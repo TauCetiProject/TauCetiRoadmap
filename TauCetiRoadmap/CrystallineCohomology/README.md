@@ -471,9 +471,9 @@ In particular the sign remains part of the integral convention at `p=2`.
   ([0EY7](https://stacks.math.columbia.edu/tag/0EY7)). Its
   `finiteEtale_extend_of_regular_codimTwo` and fully faithful restriction give unique extension
   from an open `U ⊆ X` when every `x ∈ X ∖ U` has a regular local stalk of dimension at least two.
-- **PurityOfBranchLocus**, §§0.1 and 2.1–2.2: §0.1's `Scheme.Hom.unramifiedAt_iff_stalkMap`
-  (for a morphism locally of finite type, unramified at a point iff the stalk map is formally
-  unramified) and pointwise Zariski–Nagata branch purity (SGA 1 X,
+- Tau Ceti’s `AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`: for a morphism locally
+  of finite type, unramified at a point iff the stalk map is formally unramified.
+- **PurityOfBranchLocus**, §§2.1–2.2: pointwise Zariski–Nagata branch purity (SGA 1 X,
   Théorème 3.1; Stacks [0BMB](https://stacks.math.columbia.edu/tag/0BMB)). For a morphism of
   locally noetherian schemes, at a point x with normal source stalk, regular target stalk,
   quasi-finiteness, equal positive stalk dimensions and unramifiedness at all codimension-one
@@ -632,7 +632,8 @@ filtration. CR.DDR.4.5 and CR.DDR.5.18, CR.DDR.5.20–CR.DDR.5.22 then build der
 and quasiregular crystalline theory; CR.3:duality uses its top-degree sheaf to build the trace.
 Layer CR.5:log-algebra is
 independent of all crystalline layers and can be built in parallel with CR.1–CR.4. Its
-componentwise branch-purity adapter uses PurityOfBranchLocus §§0.1 and 2.2; the SNC Abhyankar
+componentwise branch-purity adapter uses Tau Ceti `AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`
+and PurityOfBranchLocus §2.2. The SNC Abhyankar
 targets also use LocalPurity §§2.1–2.2 and AbhyankarLemma Layers 0–3 as specified in
 *Exact supplier contracts*. Layer CR.5
 combines it with Layer CR.1 and the PD foundations to build log crystalline cohomology. CR.DDR.6 develops
@@ -3607,9 +3608,10 @@ sites* (Layer CR.1) states the localisation only for open subschemes. T, a thick
 U, is affine, and p is locally nilpotent on T, so p is nilpotent on T; since
 ℙ^r_T is a smooth lift of ℙ^r_U over T, *Smooth-lift comparison and PD filtration* (Layer CR.2) identifies RΓ_crys(ℙ^r_U/T)
 with RΓ(ℙ^r_T,Ω^•_(ℙ^r_T/T)), whose cohomology is free over Γ(T,O_T) on the powers 1,h,…,h^r of
-the de Rham first Chern class h of O(1) and zero in odd degrees (the de Rham cohomology of
-projective space over any ring in (a) of *Proper smooth tests and a crystalline torsion
-surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
+the de Rham first Chern class h of O(1) and zero in odd degrees, by the projective-space
+de Rham calculation over the affine base ring `Γ(T,O_T)`
+([Stacks, Lemma 50.11.4](https://stacks.math.columbia.edu/tag/0FMJ), also used in (a) of
+*Proper smooth tests and a crystalline torsion surface*); by (4) and (5) of *The crystalline first Chern class and the hyperplane class*, ξ
 restricts to h. Applying RΓ((X/S)_crys,−), with RΓ((X/S)_crys,Rπ_crys,*O_(P/S))=RΓ_crys(P/S),
 gives (2). (3) follows from the naturality of c₁ and of cup products for pullback along the
 morphisms f_cris of *Morphisms and comparisons of crystalline sites*, the projection ℙ(g^*E)→P
@@ -7437,14 +7439,10 @@ Theorem 4.1; I.5; II.Lemma 2.1, p.199.) *Needs:*
 *Finite and infinite crystalline de Rham–Witt comparison* (Layer CR.4); *Semilinear crystalline
 Frobenius and linearization* (Layer CR.3); *Graded and crystalline Frobenius conventions* (Layer
 CR.4); EnhancedDerivedSheaves Layer E1 (*The enhanced derived
-category*); SchemeAndStackFoundations Layer 2 (*Coherent Grothendieck duality*,
-from which this target constructs the coherent external-product and counit comparison);
-SchemeAndStackFoundations Layer 2 (*Coherent Grothendieck duality*: f^! ≅ f^*(−) ⊗ Ω^d[d] for
-smooth f); SchemeAndStackFoundations Layer 2 (*Proper coherent trace*); SchemeAndStackFoundations
-Layer 2 (*Coherent Grothendieck duality*: the formula for finite morphisms);
-SchemeAndStackFoundations Layer 2 (*Coherent Grothendieck duality*: (g∘f)^! ≅ f^!g^!);
-SchemeAndStackFoundations Layer 2; *Vanishing of the top coherent de Rham differential* (Layer
-CR.3).
+category*); SchemeAndStackFoundations §§2.18–2.19 (derived quasi-coherent categories,
+the proper coherent trace, and the smooth, finite and composition formulas for the upper
+shriek functor, used to construct the coherent external-product and counit comparison);
+*Vanishing of the top coherent de Rham differential* (Layer CR.3).
 
 **Checks.**
 
@@ -8304,7 +8302,7 @@ source. ([Stacks,
 Lemma 28.7.7](https://stacks.math.columbia.edu/tag/033N), normal locally noetherian schemes as
 disjoint unions of normal integral schemes; [Lemma
 58.21.4](https://stacks.math.columbia.edu/tag/0BMB), the pointwise purity behind the supplied
-corollary.) *Needs:* PurityOfBranchLocus §0.1 (stalk form of unramifiedness) and §2.2
+corollary.) *Needs:* Tau Ceti `AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`; PurityOfBranchLocus §2.2
 (`Scheme.Hom.etale_of_etaleAt_codimOne`); SchemeAndStackFoundations §0.30 (normal schemes).
 
 **Checks.**

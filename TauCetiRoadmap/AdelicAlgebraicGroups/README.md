@@ -72,17 +72,19 @@ measure-theoretic later is an instance of it. Layer 1 takes the adelic points of
 with Tau Ceti's point topology, compares them with a restricted product of local groups through
 an integral model, and
 establishes the discrete rational diagonal, Weil restriction, the concrete groups, unimodularity
-and compact open levels. Layer 2 separates the positive split centre from the norm-one subgroup
+and compact open levels, with the stabilizers of lattices. Layer 2 separates the positive split
+centre from the norm-one subgroup
 through the character lattice, applies the right-Haar quotient integration of
 AnalyticNumberTheoryPartII §5.3k to rational and central quotients, and fixes the Tamagawa normalization through gauge forms and convergence
 factors. Layer 3 is reduction theory: rational parabolics and Iwasawa integration, real Siegel
 coordinates for a fixed maximal compact, the primitive `GL_n` and closed-orbit reductions, their
 adelic consequences (finite class sets, finite volume, compactness), heights, cusps and subgroup
 orbit maps. Layer 4 is approximation, neatness, level quotients, Hecke maps and the residual
-quotient. Layer 5 works the conventions out on `GL_1`, `GL_2` over `ℚ` and definite quaternion
-groups. In *Needs* clauses, `§k.n` is a subsection of this roadmap, a slug in italics such as
-*local-haar-character* is the target of that name, and roadmap layers are cited as in the supplier
-contracts.
+quotient, including strong approximation for finite sets `S` of places that need not contain the
+archimedean ones (the density of `G(F)·∏_{v∈S} G(F_v)` in `G(𝔸_F)`). Layer 5 works the
+conventions out on `GL_1`, `GL_2` over `ℚ` and definite quaternion groups. In *Needs* clauses,
+`§k.n` is a subsection of this roadmap, a slug in italics such as *local-haar-character* is the
+target of that name, and roadmap layers are cited as in the supplier contracts.
 
 ## Conventions
 
@@ -1010,13 +1012,14 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
     statement is not always trivial.
 - **Local unimodularity of reductive groups.** For a connected reductive group `G` over a local
   field `E` of characteristic `0`, prove that the locally compact group `G(E)` is unimodular
-  ([Borel], §5.5, p. 20). *Needs:* Mathlib `MeasureTheory.Measure.modularCharacter`;
+  ([Oesterlé], Chapter I, proof of Proposition 5.3 and Corollary 5.4, p. 23).
+  *Needs:* Mathlib `MeasureTheory.Measure.modularCharacter`;
   ReductiveGroupsPartII, RG2.4 (`Decomposition.modularCharacter_eq_one`, nonarchimedean);
   RepresentationTheory/LieGroups, layer 9 (archimedean); §1.5.
   *Lean:* none; specified in the README only.
 - **Adelic groups of reductive groups are unimodular.** For a connected reductive group `G` over
-  a number field `F`, prove that `G(𝔸_F)`, `G(𝔸_{F,f})` and `G(F_∞)` are unimodular ([Borel],
-  §5.5, p. 20). *Needs:* §1.5; §0.3; §1.2.
+  a number field `F`, prove that `G(𝔸_F)`, `G(𝔸_{F,f})` and `G(F_∞)` are unimodular ([Oesterlé],
+  Chapter I, Proposition 5.3 and Corollary 5.4, p. 23). *Needs:* §1.5; §0.3; §1.2.
   *Lean:* none; specified in the README only.
 - **Compact open subgroups and product levels.** For finitely generated `H`, prove that every
   compact open subgroup `U ⊂ G(𝔸_{F,f})` contains a product subgroup `∏_v U_v` with
@@ -1032,6 +1035,53 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
   supported on a finite set `B` of places and `u ∈ ∏_v 𝓗(𝒪_v)` ([Borel], §1.2, p. 7). *Needs:*
   §1.2; §1.5.
   *Lean:* none; specified in the README only.
+
+### 1.5a Lattice stabilizers
+
+In this subsection `F` is a number field, `G = Spec H` an affine algebraic group over `F` with `H`
+finitely generated, `V` a finite-dimensional `F`-vector space of dimension `n` and
+`ρ : G → GL(V)` a closed immersion (a faithful algebraic representation). An `𝒪_F`-lattice in `V`
+is a finitely generated `𝒪_F`-submodule spanning `V` (Mathlib `Submodule.IsFullLattice`); at a finite
+place `v`, an `𝒪_v`-lattice in `V_v = V ⊗_F F_v` is a finitely generated `𝒪_v`-submodule spanning
+`V_v`, and `L_v` is the closure of an `𝒪_F`-lattice `L` in `V_v`. For an `𝒪_v`-lattice `M_v` put
+`Stab_G(M_v) = {g ∈ G(F_v) : ρ(g)M_v = M_v}`; for a family `M = (M_v)_v` of `𝒪_v`-lattices, one at
+every finite place, put `Stab_G(M) = {g ∈ G(𝔸_{F,f}) : ρ(g_v)M_v = M_v for every finite v}`, and
+`Stab_G(L) = Stab_G((L_v)_v)`.
+
+- **Lattice stabilizers are compact open.** (*lattice-stabilizers*) Prove:
+  (a) `Stab_G(M_v)` is compact open in `G(F_v)` (that a compact subgroup of `GL_n(ℚ_p)` preserves
+  a full `ℤ_p`-lattice is *Stable lattices for compact p-adic matrix groups*, §4.3);
+  (b) for an `𝒪_F`-lattice `L ⊂ V` and a family `M` of `𝒪_v`-lattices with `M_v = L_v` for all but
+  finitely many `v`, `Stab_G(M)` is a compact open subgroup of `G(𝔸_{F,f})`; in particular
+  `Stab_G(L)` is;
+  (c) for an `𝒪_F`-lattice `L ⊂ V`, every compact open subgroup `U ⊂ G(𝔸_{F,f})` lies in
+  `Stab_G(M)` for a family `M` of `𝒪_v`-lattices with `M_v = L_v` for all but finitely many `v`
+  ([Borel], §2.1, p. 11, for lattices and their completions, and §8.7, pp. 28–29, for the
+  stability groups of the completions of a lattice, which are open and compact, and for the
+  stable lattice obtained as the sum of the finitely many transforms of a lattice under a compact
+  group).
+
+  *Route.* (a) `ρ` gives a closed embedding `G(F_v) → GL(V_v)` (Tau Ceti
+  `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`), and `Stab_G(M_v)` is the preimage
+  of the compact open subgroup `GL(M_v)`, which is `GL_n(𝒪_v)` in an `𝒪_v`-basis of `M_v`.
+  (b) Choose an `F`-basis of `V` and `d ∈ 𝒪_F ∖ 0` with `d·𝒪_F^n ⊆ L ⊆ d^{−1}𝒪_F^n` in that basis;
+  then `M_v = L_v = 𝒪_v^n` for all but finitely many `v`, so `∏_v GL(M_v)` is a compact open
+  subgroup of `GL_n(𝔸_{F,f})` (§1.4, *The general linear group*), and `Stab_G(M)` is its preimage
+  under the closed embedding `G(𝔸_{F,f}) → GL_n(𝔸_{F,f})` induced by `ρ`. (c) Let `U_v` be the
+  projection of `U` to `G(F_v)`, a compact subgroup. As `U` is compact and `Stab_G(L)` is open,
+  finitely many cosets `u_j Stab_G(L)` cover `U`, so `U_v ⊆ Stab_G(L_v)` for all but finitely many
+  `v`. Put `M_v = Σ_{c ∈ U_v/(U_v ∩ Stab_G(L_v))} ρ(c)L_v`, a finite sum, stable under `U_v` and
+  equal to `L_v` when `U_v ⊆ Stab_G(L_v)`; then `U ⊆ ∏_v U_v ⊆ Stab_G(M)`.
+  *Needs:* §1.2; §1.3 (*Functoriality of adelic points*); §1.4 (*The general linear
+  group*); §1.5 (*Compact open subgroups and product levels*); Tau Ceti
+  `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`; Mathlib `Submodule.IsFullLattice`.
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `GL₂/ℚ`, `L = ℤ²` and `U = g GL₂(ℤ̂) g^{−1}` with `g` equal to `diag(p, 1)` at `p` and `1`
+    elsewhere, `U` fixes `M_p = pℤ_p ⊕ ℤ_p` and `M_ℓ = ℤ_ℓ²` for `ℓ ≠ p`, but not `ℤ_p²`: its
+    elements at `p` have the lower-left entry `c/p` for `c ∈ ℤ_p`. The family of (c) need not be
+    that of `L`.
 
 ### 1.6 Local components and product levels
 
@@ -1268,7 +1318,8 @@ over `ℚ` has closed image of infinite index that is not open. `Res_{ℚ(i)/ℚ
 Layer 0; Tau Ceti's Hopf-algebra points, point topology, concrete-group comparisons, Weil
 restriction and adelic base change; ReductiveGroupsPartII, RG2.1 and RG2.4;
 GlobalNumberFields, layers 4, 5, 6 and 8; RepresentationTheory/LieGroups, layers 2 and 9;
-ReductiveGroups, layers 1 and 7. §1.6 also uses ReductiveGroupsPartII §RG2.3.1 for
+ReductiveGroups, layers 1 and 7; Mathlib's lattices in vector spaces (`Submodule.IsFullLattice`),
+for §1.5a. §1.6 also uses ReductiveGroupsPartII §RG2.3.1 for
 hyperspecial subgroups, and Tau Ceti's adelic points at one finite place, single-index maps of
 restricted products, matrices at one finite place, hyperspecial subgroups and Hecke cosets along
 a subgroup intersection.
@@ -3817,7 +3868,10 @@ Siegel property of §3.4.
 Weak and strong approximation have different hypotheses and obstructions. Develop torsors and
 arithmetic closure lemmas explicitly, then construct neat levels, actual topological level
 quotients, stabilizer-aware fibre formulas and Hecke maps. The final abelian calculations isolate
-quaternion norms and compact abelian Fourier limits.
+quaternion norms and compact abelian Fourier limits. For `G` connected, simply connected and
+absolutely almost simple over `F`, and every nonempty finite set `S` of places, archimedean or
+not, for which `∏_{v∈S} G(F_v)` is noncompact, `G(F)·∏_{v∈S} G(F_v)` is dense in `G(𝔸_F)`
+(§4.2a).
 
 ### 4.1 Weak approximation and torsors
 
@@ -4326,6 +4380,32 @@ quaternion norms and compact abelian Fourier limits.
   - For a product of `SL₂` and that definite norm-one group, the full real point group is
     noncompact but the second quotient is compact. Noncompactness of the whole group alone
     does not imply strong approximation.
+
+### 4.2a Strong approximation for an arbitrary finite set of places
+
+- **Strong approximation away from any finite set of places.** (*strong-approximation-any-places*)
+  Let `G` be connected, absolutely almost simple and simply connected over a number field `F`, and
+  `S` a nonempty finite set of places of `F`, archimedean or not (`S` need not contain the
+  archimedean places), with `G_S = ∏_{v∈S} G(F_v)` noncompact, embedded in `G(𝔸_F)` with component
+  `1` outside `S`. Prove that `G(F)·G_S` is dense in `G(𝔸_F)`, the full adele group ([Rapinchuk],
+  Theorem 2.3, p. 12, stated for any finite set of places and attributed there to [Kneser] and
+  [Platonov] in characteristic zero). When `S` contains
+  the archimedean places this is *strong-approximation-sufficiency* (§4.2), and the density is
+  `Approximation.HasStrongApproximation`; for the other `S`, `G_S` lacks the factors at the
+  archimedean places outside `S`, and the density at those places is proved as part of this target.
+  *Needs:* §4.2 (*strong-approximation-sufficiency*, which is the case of an `S` containing the
+  archimedean places); §1.2; §0.3; for the other `S`, the density at the archimedean places
+  outside `S` is proved as part of this target ([Platonov–Rapinchuk], §7.4).
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For the norm-one group `D¹` of a definite quaternion algebra `D` over `ℚ` and `S = {p}` with
+    `p` split in `D`, `D¹(ℚ_p) ≅ SL₂(ℚ_p)` is noncompact
+    (*quaternion-norm-one-strong-approximation*), so `D¹(ℚ)·D¹(ℚ_p)` is dense in `D¹(𝔸_ℚ)`,
+    although `S` contains no archimedean place and `D¹(ℝ)` is compact; for `S = {∞}` the
+    noncompactness hypothesis fails (Checks of *strong-approximation-sufficiency*).
+  - `S = ∅` is excluded: `G_∅` is trivial, hence compact, and `G(F)` is discrete in `G(𝔸_F)`
+    (§1.3), so it is not dense when `G` is nontrivial.
 
 ### 4.3 Neat elements and levels
 
@@ -5808,8 +5888,8 @@ The roadmap owns:
 - the adelic points of an affine algebraic `F`-group (carrying Tau Ceti's point topology),
   integral models, the restricted-product comparison, the discreteness of the rational diagonal, the
   Lie group structure and the finiteness of the component group of the archimedean points, Weil
-  restriction and the concrete groups `G_a`, `G_m`, `GL_n`, unimodularity and compact open levels
-  (Layer 1);
+  restriction and the concrete groups `G_a`, `G_m`, `GL_n`, unimodularity, compact open levels
+  and lattice stabilizers (Layer 1);
 - rational characters, the Harish-Chandra map `H_G`, the split component `A_G(ℝ)^0` and the
   norm-one subgroup, right-Haar quotient integration on the quotient measures of
   AnalyticNumberTheoryPartII §5.3k, rational quotient measures,
@@ -5826,7 +5906,10 @@ The roadmap owns:
   for simply connected semisimple groups, neat elements
   and neat compact open levels, level quotients with their covering and fibre formulas, Hecke
   correspondences, volumes under level change, reductive abelianization, quaternion norms,
-  idele classes modulo squares and Fourier limits on compact abelian groups (Layer 4);
+  idele classes modulo squares and Fourier limits on compact abelian groups, and strong
+  approximation for simply connected absolutely almost simple groups and finite sets `S` of
+  places that need not contain the archimedean ones, as the density of `G(F)·∏_{v∈S} G(F_v)` in
+  `G(𝔸_F)` (Layer 4);
 - the analytic identification of the `GL_2` level quotients over `ℚ` with quotients of the upper
   half-plane by congruence groups, together with its behaviour under change of level, and the
   `GL_1` and definite-quaternion checks of the centre, determinant, measure and stabilizer
@@ -6176,6 +6259,8 @@ Double cosets, actions and quotients: `DoubleCoset.Quotient`, `DoubleCoset.eq`,
 `CongruenceSubgroup.Gamma1`, `Subgroup.IsArithmetic`, `Subgroup.IsArithmetic.conj`,
 `Subgroup.IsArithmetic.properlyDiscontinuous`, `Subgroup.IsArithmetic.discreteTopology`.
 
+Lattices in vector spaces: `Submodule.IsFullLattice` (§1.5a).
+
 Mathlib has no measure on a restricted product (AnalyticNumberTheoryPartII §5.3f builds it), no
 evaluation topology on the points of a Hopf algebra (Tau Ceti's `TauCeti.PointTopology` supplies
 it), no Harish-Chandra map, no Tamagawa measure, no Siegel sets and no neatness; the others are
@@ -6417,3 +6502,7 @@ number-field sources named there.
   [04SK](https://stacks.math.columbia.edu/tag/04SK).
 - **Dasgupta–Kakde**: Samit Dasgupta, Mahesh Kakde, *On the Brumer–Stark Conjecture*,
   arXiv:2010.00657 (2020); locators use arXiv:2010.00657v3. <https://arxiv.org/abs/2010.00657>
+- **Kneser**: M. Kneser, *Starke Approximation in algebraischen Gruppen. I*. J. reine angew. Math.
+  218 (1965), pp. 190–203.
+- **Oesterlé**: J. Oesterlé, *Nombres de Tamagawa et groupes unipotents en caractéristique p*.
+  Inventiones Mathematicae 78 (1984), pp. 13–88. <https://eudml.org/doc/143164>
