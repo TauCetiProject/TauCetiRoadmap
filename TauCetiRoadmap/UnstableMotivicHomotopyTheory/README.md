@@ -63,8 +63,13 @@ cohomology of motivic spaces.
 - **Quotients.** For a monomorphism `A → X` of presheaves, `X/A` is the pointed presheaf pushout of
   `∗ ← A → X`; `X/∅ = X_+` is `X` with a disjoint base point.
 - **Sources.** Morel and Voevodsky's paper restarts its numbering in each section, so its results
-  are cited as, for example, "Morel–Voevodsky §3.2, Theorem 2.23". Results of Haesemeyer and Weibel
-  are cited by the numbers of the authors' version of 27 June 2018.
+  are cited as, for example, "Morel–Voevodsky §3.2, Theorem 2.23"; they work with simplicial
+  sheaves and the injective model structure, and a citation of them for a statement about
+  presheaves refers to the corresponding statement for sheaves, to which §1.3 and §2.1 reduce.
+  Results of Haesemeyer and Weibel are cited by the numbers of the authors' version of 27 June
+  2018; their Chapter 12 treats `Sch/k`, `Sm/k` and `Norm/k` over a field, and a citation of it for
+  an admissible category includes `Sm/S`, where the same proof applies because it uses only the
+  closure properties listed under **Schemes** and the finite Krull dimension of the objects.
 - **Homes.** The model-categorical material of Layer 0 belongs under
   `TauCeti/AlgebraicTopology/ModelCategory/SimplicialPresheaf/`, and Layers 1 to 5 under
   `TauCeti/AlgebraicGeometry/MotivicHomotopy/`.
@@ -161,8 +166,8 @@ Targets.
    of `h_c` over the non-degenerate `n`-simplices of `K`; more generally `X ⊠ K` is split for split
    `X`. Hence these objects are projectively cofibrant.
 3. *The resolution `L_*`.* Let `ι : C^δ → C` be the inclusion of the discrete category on the
-   objects of `C`. Left Kan extension along `ι` followed by restriction is a comonad `L` on
-   presheaves, with `L(F) = ∐_{c} ∐_{F(c)} h_c`. For a presheaf `F`, `L_* F` is the associated
+   objects of `C`. Restriction along `ι` followed by left Kan extension along `ι` is a comonad `L`
+   on presheaves, with `L(F) = ∐_{c} ∐_{F(c)} h_c`. For a presheaf `F`, `L_* F` is the associated
    simplicial resolution, with
    `L_n F = ∐_{c_0 → ⋯ → c_n} ∐_{F(c_n)} h_{c_0}`, the first coproduct over the `n`-simplices of the
    nerve of `C`. For a simplicial presheaf `F`, `L_* F` is the diagonal of the bisimplicial
@@ -173,9 +178,11 @@ Targets.
    extra degeneracy of a comonadic resolution after restriction along `ι`, and restriction along
    `ι` detects global weak equivalences; the simplicial case follows because the diagonal of a
    map of bisimplicial sets that is a weak equivalence in each row is a weak equivalence.
-5. `L_n` commutes with coproducts and with filtered colimits. For a monomorphism `F_1 → F_2` of
-   pointed presheaves with quotient `F_3`, the map `L_* F_1 → L_* F_2` is termwise the inclusion of
-   a summand, and `L_* F_2 / L_* F_1 ≅ L_* F_3 / L_* pt` (Haesemeyer–Weibel, Lemmas 12.9 and 12.10).
+5. `L_n` commutes with coproducts and with filtered colimits, both being computed objectwise in
+   presheaves. For a monomorphism `F_1 → F_2` of pointed presheaves with quotient `F_3`, the map
+   `L_* F_1 → L_* F_2` is termwise the inclusion of a summand, and
+   `L_* F_2 / L_* F_1 ≅ L_* F_3 / L_* pt` (Haesemeyer–Weibel, Lemmas 12.9 and 12.10, Remark
+   12.19.1).
 6. Every projective cofibration is a retract of a map `A → B` such that each `A_n → B_n` is the
    inclusion of a summand whose complement is a coproduct of representables (Haesemeyer–Weibel,
    Corollary 12.13).
@@ -205,7 +212,8 @@ Targets.
 
 1. Representable presheaves are radditive, the Yoneda embedding `C → rad(C)` preserves finite
    coproducts, and `rad(C)` is closed in presheaves under limits, filtered colimits and reflexive
-   coequalizers (Haesemeyer–Weibel, Example 12.14.1, Lemma 12.16).
+   coequalizers, since each of these commutes with finite products of sets (Haesemeyer–Weibel,
+   Examples 12.14.1 and 12.14.4, Lemma 12.16).
 2. The inclusion `rad(C) → (Cᵒᵖ ⥤ Type)` has a left adjoint `F ↦ F^rad`, so `rad(C)` is complete
    and cocomplete. The functor `(−)^rad` is the identity on radditive presheaves and sends the
    presheaf coproduct `h_a ⨿ h_b` to `h_{a ⨿ b}` (Haesemeyer–Weibel, Proposition 12.17, Corollary
@@ -214,7 +222,7 @@ Targets.
    finite coproduct of objects of `C_0` and, for `c` in `C_0`,
    `Hom(c, a) ⨿ Hom(c, b) → Hom(c, a ⨿ b)` is bijective and `Hom(c, ∅)` is empty. Then restriction
    is an equivalence `rad(C) ≃ (C_0ᵒᵖ ⥤ Type)`. This applies to every admissible category of
-   schemes with `C_0` the connected schemes (Haesemeyer–Weibel, Example 12.14.3).
+   schemes with `C_0` the nonempty connected schemes (Haesemeyer–Weibel, Example 12.14.3).
 4. *Additive case.* If `C` is additive, `rad(C)` is the category of additive functors
    `Cᵒᵖ → Ab`. In particular presheaves with transfers are the radditive presheaves on finite
    correspondences (Haesemeyer–Weibel, Lemma 12.21, Example 12.21.1).
@@ -228,19 +236,24 @@ Targets.
    Construction 12.19).
 7. *Model structure.* The classes of maps in `s·rad(C)` that are global weak equivalences and
    projective fibrations of underlying simplicial presheaves, with cofibrations defined by lifting,
-   are a model structure. It is simplicial, with tensor `X ⊗ K = (X ⊠ K)^rad`, right proper, and
-   generated by `I_C^rad = {h_c ⊗ ∂Δ[n] → h_c ⊗ Δ[n]}` and `J_C^rad`. The adjunction
-   `(−)^rad ⊣ incl` is a Quillen adjunction from the projective structure of §0.1, and
-   `L^res(F) → F` is a functorial cofibrant replacement in `s·rad(C)` (Haesemeyer–Weibel, Lemmas
-   12.24 and 12.25). The existence proof is Quillen's theorem on simplicial objects in a category
-   with a set of small projective generators, here the representables, for which
-   `Hom(h_c, X) = X(c)` (Quillen, Homotopical Algebra, Chapter II §4); the model structure is
-   equally the one induced along the adjunction from §0.1.
+   are a model structure, generated by `I_C^rad = {h_c ⊗ ∂Δ[n] → h_c ⊗ Δ[n]}` and `J_C^rad`
+   (Haesemeyer–Weibel, Lemma 12.24). It is simplicial, with tensor `X ⊗ K = (X ⊠ K)^rad`; right
+   proper, because limits, fibrations and weak equivalences are objectwise; and combinatorial,
+   because `rad(C)` is locally finitely presentable, being a reflective subcategory of presheaves
+   closed under filtered colimits (targets 1 and 2), and the representables are finitely
+   presentable in it. The adjunction `(−)^rad ⊣ incl` is a Quillen adjunction from the projective
+   structure of §0.1, and `L^res(F) → F` is a functorial cofibrant replacement in `s·rad(C)`
+   (Haesemeyer–Weibel, Lemma 12.25). The existence proof is Quillen's theorem on simplicial
+   objects in a category with a set of small projective generators, here the representables, for
+   which `Hom(h_c, X) = X(c)` (Quillen, Homotopical Algebra, Chapter II §4); the model structure
+   is equally the one induced along the adjunction from §0.1.
 8. *Left properness.* Under the hypothesis of target 3 the equivalence `s·rad(C) ≃ sPSh(C_0)`
    identifies the model structure of target 7 with the projective structure of §0.1, so it is left
-   proper. If `C` is additive it is left proper, the cofibrations being the monomorphisms with
-   termwise projective cokernel (Haesemeyer–Weibel, Example 12.24.1, Remark 12.24.2). No left
-   properness is claimed for a general `C`.
+   proper (Haesemeyer–Weibel, Remark 12.24.2). If `C` is additive it is left proper: the
+   cofibrations are the monomorphisms with termwise projective cokernel, and the pushout of a weak
+   equivalence along such a map is one by the five lemma on homotopy groups (for presheaves with
+   transfers, Haesemeyer–Weibel, Example 12.24.1). No left properness is claimed for a general
+   `C`.
 9. *Functoriality.* If `f : C → C′` preserves finite coproducts, then `f_*` preserves radditive
    presheaves and has the left adjoint `f^rad = (f^* −)^rad`, which agrees with `f^*` on
    representables and commutes with coproducts, filtered colimits and reflexive coequalizers;
@@ -275,27 +288,51 @@ Let `E` be a category with small colimits. A class `𝓔` of morphisms of simpli
 4. it is closed under finite coproducts and under filtered colimits.
 
 An intersection of `Δ̄`-closed classes is `Δ̄`-closed, so every class of morphisms has a
-`Δ̄`-closure (Haesemeyer–Weibel, Definition 12.29).
+`Δ̄`-closure (Haesemeyer–Weibel, Definition 12.29). A class is *weakly `Δ̄`-closed* if it satisfies
+conditions 1, 2 and 3 and is closed under filtered colimits; this is the notion that Voevodsky calls
+`Δ̄`-closed (Simplicial radditive functors, Definitions 2.2 and 2.18). Closure under finite
+coproducts is the one condition that does not pass to preimages under a functor that fails to
+preserve finite coproducts, and targets 2 and 6 separate the two notions for that reason.
 
 Targets.
 
 1. The weak homotopy equivalences of simplicial sets are the smallest `Δ̄`-closed class of maps of
    simplicial sets (Haesemeyer–Weibel, Example 12.29.2).
-2. If `Φ : E → E′` commutes with filtered colimits and finite coproducts and `𝓔′` is `Δ̄`-closed
-   for `E′`, then the class of `f` with `Φ(f)` in `𝓔′` is `Δ̄`-closed (Haesemeyer–Weibel, Theorem
-   12.30). Conditions 1, 2, 3 and closure under filtered colimits pass to the preimage for every
-   `Φ` commuting with filtered colimits; closure under finite coproducts is where preservation of
-   finite coproducts is used, and for a functor without it that condition is checked directly.
+2. *Preimages.* Let `Φ : E → E′` be a functor commuting with filtered colimits, applied termwise to
+   simplicial objects. If `𝓔′` is weakly `Δ̄`-closed for `E′`, then the class of `f` with `Φ(f)` in
+   `𝓔′` is weakly `Δ̄`-closed, because `Φ` preserves simplicial homotopies, diagonals of
+   bisimplicial objects and filtered colimits. If `Φ` also preserves finite coproducts and `𝓔′` is
+   `Δ̄`-closed, the preimage is `Δ̄`-closed. (Haesemeyer–Weibel, Theorem 12.30, states the second
+   conclusion for every `Φ` commuting with filtered colimits; its proof gives the first. The
+   symmetric power functors of MotivicSteenrodOperations §5.3 do not preserve finite coproducts,
+   and that section uses the first conclusion together with target 6.)
 3. The global weak equivalences between simplicial objects of `C^ind` are the smallest `Δ̄`-closed
    class of morphisms of simplicial objects of `C^ind` (Haesemeyer–Weibel, Theorem 12.31). In
    particular the maps of `J_C^rad` lie in every `Δ̄`-closed class.
 4. If `f : C → C′` preserves finite coproducts, then `f^rad` maps simplicial objects of `C^ind` to
    simplicial objects of `C′^ind` and preserves global weak equivalences between them
-   (Haesemeyer–Weibel, Corollary 12.33).
+   (Haesemeyer–Weibel, Corollary 12.33). More generally, every functor `Φ : C^ind → C′^ind` that
+   commutes with filtered colimits preserves global weak equivalences between simplicial objects,
+   with no hypothesis on coproducts: the class of `f` with `Φ(f)` a global weak equivalence is
+   weakly `Δ̄`-closed by target 2, and target 6 with `𝓢` empty applies.
 5. *Homotopy pushouts.* For a diagram `B ← A → A′` of simplicial objects of `C^ind` in which
    `A → B` is termwise the inclusion of a summand, the pushout is a homotopy pushout, and the class
-   of global weak equivalences is closed under pushout along such maps (Haesemeyer–Weibel,
-   Proposition 12.36 and Corollary 12.37).
+   of global weak equivalences is closed under pushout along such maps (Haesemeyer–Weibel, Lemma
+   12.35, Proposition 12.36 and Corollary 12.37).
+6. *Weakly `Δ̄`-closed classes.* Let `𝓢` be a class of morphisms of simplicial objects of `C^ind`
+   and `𝓔` a weakly `Δ̄`-closed class of such morphisms. If `f ⨿ id_{h_c}` lies in `𝓔` for every
+   `f` in `𝓢` and every object `c` of `C`, then `𝓔` contains the `Δ̄`-closure of `𝓢`. For `𝓢`
+   empty: every weakly `Δ̄`-closed class of morphisms of simplicial objects of `C^ind` contains the
+   global weak equivalences between them (Voevodsky, Simplicial radditive functors, Proposition
+   2.21 and Corollary 2.22). Proof: let `𝓔₀` be the smallest weakly `Δ̄`-closed class containing
+   the maps `f ⨿ id_{h_c}`; it suffices to show that `𝓔₀` is closed under finite coproducts, for
+   then it is `Δ̄`-closed and contains `𝓢` (take `c = ∅`). Since
+   `f ⨿ g = (id ⨿ g) ∘ (f ⨿ id)`, it suffices that `f ⨿ id_X ∈ 𝓔₀` for `f ∈ 𝓔₀` and every
+   simplicial object `X` of `C^ind`. This map is the diagonal of the bisimplicial map whose rows
+   are `f ⨿ id_{X_i}`, each `X_i` is a filtered colimit of representables, and `− ⨿ Y` commutes
+   with filtered colimits, so it suffices that `f ⨿ id_{h_c} ∈ 𝓔₀` for `c` in `C`. By target 2
+   the class of `f` with `f ⨿ id_{h_c} ∈ 𝓔₀` is weakly `Δ̄`-closed, and it contains the generators
+   of `𝓔₀` because `h_{c′} ⨿ h_c = h_{c′ ⨿ c}` in `rad(C)`.
 
 *Needs:* §§0.2, 0.3; Mathlib `CategoryTheory.SimplicialObject`,
 `CategoryTheory.IsFiltered`.
@@ -305,6 +342,11 @@ Targets.
 - The class of isomorphisms satisfies conditions 2, 3 and 4 and fails condition 1: for simplicial
   sets, `Δ[1] → Δ[0]` is a simplicial homotopy equivalence that is not an isomorphism.
 - The class of all morphisms is `Δ̄`-closed, so `Δ̄`-closures exist.
+- For `C` the category of finite sets, where simplicial objects of `C^ind` are simplicial sets, let
+  `Φ(K) = K × K`. It commutes with filtered colimits and not with finite coproducts:
+  `Φ(K ⨿ L) = Φ(K) ⨿ (K × L) ⨿ (L × K) ⨿ Φ(L)`. The preimage of the weak equivalences under `Φ`
+  is weakly `Δ̄`-closed by target 2, and target 6 with `𝓢` empty shows that it contains all weak
+  equivalences, as it must.
 - Target 1 uses condition 4 for a sequential colimit: the fibrant replacement `K → K^{(∞)}` built
   by attaching horns is a sequential colimit of pushouts of coproducts of the simplicial homotopy
   equivalences `Λ[n, k] → Δ[n]`, and a weak equivalence of Kan complexes is a simplicial homotopy
@@ -324,36 +366,90 @@ Targets.
 1. *Existence.* If `M` is left proper, there is a model structure `L_Σ M` on the category `M` whose
    cofibrations are those of `M`, whose weak equivalences are the `Σ`-local equivalences and whose
    fibrant objects are the `Σ`-local objects. It is left proper, simplicial and combinatorial, and
-   the identity `M → L_Σ M` is left Quillen (Haesemeyer–Weibel, Theorem 12.39, quoting Hirschhorn,
-   Theorem 4.1.1). The hypothesis holds for `sPSh(C)` and `sPSh•(C)` always, and for `s·rad(C)` in
-   the two cases of §0.3 target 8. The proof here goes through Smith's recognition theorem in its
-   left proper form: the `Σ`-local equivalences are an accessibly embedded accessible class closed
-   under two-out-of-three, contain the maps with the right lifting property against the generating
-   cofibrations, and their intersection with the cofibrations is closed under pushout and
-   transfinite composition by left properness.
+   the identity `M → L_Σ M` is left Quillen. The hypothesis holds for `sPSh(C)` and `sPSh•(C)`
+   always, and for `s·rad(C)` in the two cases of §0.3 target 8. (Barwick, On left and right model
+   categories and left and right Bousfield localizations, arXiv:0708.2067v2, Theorem 2.11, for left
+   proper combinatorial model categories; Lurie, Higher Topos Theory, §A.3.7, for the simplicial
+   case. Haesemeyer–Weibel, Theorem 12.39, quote Hirschhorn's theorem, which is stated for left
+   proper cellular model categories.) The proof is the following, in which `W` denotes the weak
+   equivalences of `M`, `W_Σ` the `Σ`-local equivalences, and three properties of `M` are used: it
+   is combinatorial (§0.1 target 3, §0.3 target 7), it is left proper, and `W` is closed under
+   filtered colimits, weak equivalences and filtered colimits being objectwise.
+   - *Reduction.* Replacing each map of `Σ` by a cofibration between cofibrant objects that is
+     isomorphic to it in `Ho(M)` changes neither the `Σ`-local objects nor `W_Σ`. Assume this done.
+   - *Local objects by lifting.* For fibrant `Z` and `A → B` in `Σ`, the map
+     `Map(B, Z) → Map(A, Z)` is a Kan fibration, and it is a weak equivalence if and only if `Z`
+     has the right lifting property against the pushout-products of `A → B` with the maps
+     `∂Δ[n] → Δ[n]`. So the `Σ`-local objects are the objects with the right lifting property
+     against `J ∪ Λ(Σ)` of target 3, and the small object argument gives a functor `L_Σ` and a
+     natural relative `J ∪ Λ(Σ)`-cell complex `X → L_Σ X` with `L_Σ X` `Σ`-local. The functor
+     `L_Σ` is accessible, being built from colimits and from `Hom` out of a set of objects.
+   - *Local trivial cofibrations.* By left properness a pushout square along a cofibration is
+     homotopy cocartesian (ModelCategories §3.3), so for `Σ`-local `Z` the functor `Map(−, Z)`,
+     applied after cofibrant replacement, converts it into a homotopy pullback of simplicial sets.
+     Hence the cofibrations in `W_Σ` are closed under pushout. They are closed under transfinite
+     composition: a sequence of cofibrations has a cofibrant replacement that is a sequence of
+     cofibrations between cofibrant objects, the map of colimits is in `W` because `W` is closed
+     under filtered colimits, and `Map(−, Z)` converts the replacement into a tower of trivial
+     fibrations. The maps of `J ∪ Λ(Σ)` are cofibrations in `W_Σ`, so `X → L_Σ X` is in `W_Σ`.
+   - *Local Whitehead.* A map of `W_Σ` between `Σ`-local objects is in `W`, by the Yoneda lemma
+     in `Ho(M)` and `π_0 Map(X′, Z) = Hom_{Ho(M)}(X, Z)`. With the previous step, `f` is in `W_Σ`
+     if and only if `L_Σ f` is in `W`.
+   - *Smith's theorem.* `W_Σ` is therefore the preimage of `W` under an accessible functor on the
+     arrow category; `W` is accessible and accessibly embedded (ModelCategories §4.1), so `W_Σ` is
+     (AccessibleLimits §6.2) and satisfies the solution-set condition (ModelCategories §4.2). It
+     has the two-out-of-three property, is closed under retracts and contains `W`, in particular
+     the maps with the right lifting property against the generating cofibrations `I`. Smith's
+     theorem (ModelCategories §4.2) gives a combinatorial model structure with cofibrations those
+     of `M` and weak equivalences `W_Σ`.
+   - *Fibrant objects.* A fibrant object of `L_Σ M` has the right lifting property against
+     `J ∪ Λ(Σ)`, so it is `Σ`-local. Conversely let `Z` be `Σ`-local and factor `Z → pt` in
+     `L_Σ M` as a trivial cofibration `j : Z → Z′` and a fibration. Then `Z′` is `Σ`-local, `j` is
+     in `W` by the local Whitehead step, and `Z` is fibrant in `M`, so `j` has a retraction and `Z`
+     is a retract of the fibrant object `Z′`.
+   - *Left proper and simplicial.* The pushout of a map of `W_Σ` along a cofibration is in `W_Σ`
+     by the homotopy pullback argument above. For a cofibration `i` in `W_Σ` and `n ≥ 0`, the
+     pushout-product of `i` with `∂Δ[n] → Δ[n]` is a cofibration, and it is in `W_Σ` because for
+     `Σ`-local `Z` the functor `Map(−, Z)` converts it, after cofibrant replacement, into the
+     pullback-corner map of a trivial fibration of simplicial sets with `∂Δ[n] → Δ[n]`.
 2. *Universal property.* A left Quillen functor `F : M → N` whose left derived functor inverts the
    maps of `Σ` is left Quillen on `L_Σ M`, and a Quillen adjunction `F ⊣ G` between `M` and `M′`
    with `F(Σ) ⊂ Σ′` up to cofibrant replacement is a Quillen adjunction `L_Σ M ⇄ L_{Σ′} M′`.
 3. *Horns.* Assume the maps `A → B` of `Σ` are cofibrations between cofibrant objects. Let `Λ(Σ)`
    be the set of pushout-products
-   `A ⊠ Δ[n] ⊔_{A ⊠ ∂Δ[n]} B ⊠ ∂Δ[n] → B ⊠ Δ[n]`. An object is `Σ`-local if and only if it has the
-   right lifting property against `J ∪ Λ(Σ)`, where `J` generates the trivial cofibrations of `M`,
-   and every object `X` has a `Σ`-local replacement `X → L_Σ X` that is a relative
-   `J ∪ Λ(Σ)`-cell complex (Haesemeyer–Weibel, Theorem 12.41).
+   `A ⊗ Δ[n] ⊔_{A ⊗ ∂Δ[n]} B ⊗ ∂Δ[n] → B ⊗ Δ[n]`, where `⊗` is the simplicial tensor of `M`, equal
+   to `⊠` for presheaves and to `(− ⊠ −)^rad` for radditive presheaves. An object is `Σ`-local if
+   and only if it has the right lifting property against `J ∪ Λ(Σ)`, where `J` generates the
+   trivial cofibrations of `M`, and every object `X` has a functorial `Σ`-local replacement
+   `X → L_Σ X` that is a relative `J ∪ Λ(Σ)`-cell complex (Haesemeyer–Weibel, Theorem 12.41 and
+   Remark 12.41.1).
 4. *Local equivalences between local objects.* A `Σ`-local equivalence between `Σ`-local objects is
    a weak equivalence of `M`, and `f` is a `Σ`-local equivalence if and only if `L_Σ f` is a weak
-   equivalence of `M`.
+   equivalence of `M`. Both are steps of the proof of target 1.
 5. *Fibrations.* A map between `Σ`-local objects is a fibration of `L_Σ M` if and only if it is a
    fibration of `M`.
 6. *`Δ̄`-closure.* In `s·rad(C)`, when the localization exists, the `Σ`-local equivalences between
    simplicial objects of `C^ind` form a `Δ̄`-closed class, provided the domains and codomains of
-   the maps of `Σ` are simplicial objects of `C^ind` (Haesemeyer–Weibel, Theorem 12.47).
+   the maps of `Σ` are simplicial objects of `C^ind` (Haesemeyer–Weibel, Theorem 12.47). Simplicial
+   homotopy equivalences and two-out-of-three are immediate, and finite coproducts follow from
+   `Map(X ⨿ Y, Z) = Map(X, Z) × Map(Y, Z)` after cofibrant replacement by `L^res`, which commutes
+   with coproducts. For filtered colimits, global weak equivalences are closed under filtered
+   colimits, so the diagrams may be replaced by projectively cofibrant ones, and `Map(−, Z)`
+   converts the colimit of such a diagram into the limit of a fibrant diagram of simplicial sets.
+   For diagonals, apply `L^res` to the columns and then the wrapping functor of Haesemeyer–Weibel,
+   Construction 12.46, to the rows; this changes the diagonals by global weak equivalences (§0.4
+   target 3) and makes the bisimplicial objects split in the row direction with cofibrant columns.
+   The diagonal is then the sequential colimit of the diagonals of the row skeleta, each obtained
+   from the previous one by a pushout of cofibrant objects along a cofibration built from the
+   non-degenerate part of one column tensored with `∂Δ[n] → Δ[n]`, and induction on the skeleton
+   gives the claim.
 7. *Homotopy category.* `Ho(L_Σ M)` is the full subcategory of `Ho(M)` on the `Σ`-local objects,
    and the localization functor is left adjoint to the inclusion; this is a Bousfield localization
    in the sense of Mathlib's `ObjectProperty.isLocal` and `MorphismProperty.isLocal`.
 
-*Needs:* §§0.1, 0.3, 0.4; ModelCategories §4.2, ModelCategories §3.3, ModelCategories §2.1,
-ModelCategories §2.2; Mathlib `CategoryTheory.ObjectProperty.isLocal`,
+*Needs:* §§0.1, 0.3, 0.4; ModelCategories §4.1, ModelCategories §4.2, ModelCategories §3.3,
+ModelCategories §2.1, ModelCategories §2.2, AccessibleLimits §6.2; Mathlib
+`CategoryTheory.ObjectProperty.isLocal`,
 `CategoryTheory.MorphismProperty.IsStableUnderTransfiniteComposition`.
 
 **Checks.**
@@ -407,7 +503,10 @@ Targets.
    localization of the projective structure at `Σ_Nis`; likewise `sPSh•(C)_Nis` at `(Σ_Nis)_+`, and
    `s·rad(C)_Nis` at the image of the `s_Q` under `(−)^rad`. In the radditive case `e^rad` is an
    isomorphism, so only the squares are inverted. Each is left proper, simplicial and
-   combinatorial.
+   combinatorial. The pointed category `sPSh•(C)` is the category of pointed objects of `sPSh(C)`;
+   Haesemeyer and Weibel write `Δ^op Pshv(C_+)` for the pointed case and localize at the maps
+   `s_Q` alone (Proposition 12.54), and the map `e` is added here because the condition at `∅`
+   in §1.2 does not follow from the squares, by the first Check of §1.2.
 2. *Stalks.* A map `f` is a Nisnevich-local weak equivalence if and only if, for every `X` in `C`
    and every point `x` of `X`, the map of stalks `f(Spec O^h_{X,x})` is a weak equivalence of
    simplicial sets, where the stalk of a presheaf is the filtered colimit over Nisnevich
@@ -416,25 +515,14 @@ Targets.
    square of Nisnevich sheaves in which `h_W → h_V` is a monomorphism, and `V/W → X/U` is an
    isomorphism of pointed Nisnevich sheaves (Morel–Voevodsky §3.1, Lemma 1.6). Hence `s_Q` is a
    Nisnevich-local weak equivalence, and so is `e`.
-4. *Identification of the weak equivalences.* The weak equivalences of `sPSh(C)_Nis`,
-   `sPSh•(C)_Nis` and `s·rad(C)_Nis` are exactly the Nisnevich-local weak equivalences
-   (Haesemeyer–Weibel, Lemma 12.50 and Proposition 12.54, for `Sch/k`, `Sm/k`, `Norm/k`; Blander's
-   theorem for `Sm/S`). The proof has two halves. The Nisnevich-local weak equivalences that are
-   projective cofibrations are closed under pushout and transfinite composition, because stalks
-   commute with colimits, so by target 3 and §0.5 target 3 the localization map `X → L X` is a
-   Nisnevich-local weak equivalence, and therefore every `Σ_Nis`-local equivalence is one.
-   Conversely a Nisnevich-local weak equivalence between `Σ_Nis`-local objects is a global weak
-   equivalence by §1.2 target 3.
-5. *Functoriality in the category.* The inclusion `i : Sm/k → Norm/k` gives Quillen adjunctions
+4. *Functoriality in the category.* The inclusion `i : Sm/k → Norm/k` gives Quillen adjunctions
    `i^* ⊣ i_*` between the Nisnevich-local structures on simplicial presheaves and on simplicial
    radditive presheaves, and `(−)^rad ⊣ incl` is a Quillen adjunction
-   `sPSh(C)_Nis ⇄ s·rad(C)_Nis`.
-6. *`Δ̄`-closure.* The Nisnevich-local weak equivalences between simplicial objects of `C^ind` are
-   the smallest `Δ̄`-closed class containing the maps `s_Q^rad` (Haesemeyer–Weibel, Theorem 12.55).
-   Consequently a `Δ̄`-closed class of maps of simplicial objects of `C^ind` contains every
-   Nisnevich-local weak equivalence as soon as it contains the `s_Q^rad`; and `i^rad` for
-   `i : Sm/k → Norm/k` preserves Nisnevich-local weak equivalences between simplicial objects of
-   `(Sm/k)^ind` (Haesemeyer–Weibel, Application 12.55.1).
+   `sPSh(C)_Nis ⇄ s·rad(C)_Nis` (Haesemeyer–Weibel, Theorem 12.56 and the display after Remark
+   12.50.2).
+
+The identification of the weak equivalences of these model structures with the Nisnevich-local
+weak equivalences is §1.2 target 6; it uses the Brown–Gersten theorem.
 
 *Needs:* §§0.1, 0.3, 0.4, 0.5; SchemeAndStackFoundations §2.12, SchemeAndStackFoundations §2.13,
 SchemeAndStackFoundations §2.14, SchemeAndStackFoundations §0.12; Tau Ceti
@@ -467,9 +555,10 @@ Targets.
 
 1. *Fibrant objects.* A simplicial presheaf is fibrant in `sPSh(C)_Nis` if and only if it is
    projectively fibrant and has the Brown–Gersten property (Haesemeyer–Weibel, Lemma 12.50,
-   following Blander; Morel–Voevodsky §3.1, Definition 1.13 and Proposition 1.16). The proof is
-   §0.1 targets 2 and 9: `Map(K_Q, F)` is the homotopy pullback of `F(U) → F(W) ← F(V)`, and
-   `Map(h_X, F) = F(X)`.
+   following Blander, where the condition at `∅` is left implicit; the Brown–Gersten property for
+   simplicial sheaves is Morel–Voevodsky §3.1, Definition 1.13). The proof is §0.1 targets 2 and
+   9 and §0.5 target 1: `Map(K_Q, F)` is the homotopy pullback of `F(U) → F(W) ← F(V)`,
+   `Map(h_X, F) = F(X)`, and `Map(∅, F) → Map(h_∅, F)` is `F(∅) → pt`.
 2. *Invariance.* The Brown–Gersten property is invariant under global weak equivalence, and a
    simplicial Nisnevich sheaf whose restriction maps along open immersions are Kan fibrations has it
    (Morel–Voevodsky §3.1, Remarks 1.14 and 1.15).
@@ -486,8 +575,45 @@ Targets.
    square there is a long exact sequence
    `⋯ → π_{n+1} F(W) → π_n F(X) → π_n F(U) × π_n F(V) → π_n F(W) → ⋯`, ending with an exact sequence
    of pointed sets at `π_0`.
+6. *Identification of the weak equivalences.* The weak equivalences of `sPSh(C)_Nis`,
+   `sPSh•(C)_Nis` and `s·rad(C)_Nis` are exactly the Nisnevich-local weak equivalences
+   (Haesemeyer–Weibel, Lemma 12.50 and Proposition 12.54, for `Sch/k`, `Sm/k`, `Norm/k`; Blander,
+   Local projective model structures on simplicial presheaves, for a general site). The proof has
+   two halves. The Nisnevich-local weak equivalences that are projective cofibrations are closed
+   under pushout and transfinite composition, because stalks commute with colimits, also in
+   `rad(C)` since `(−)^rad` is sheafification for a topology coarser than the Nisnevich topology,
+   and the trivial cofibrations of simplicial sets are so closed; the maps of `J ∪ Λ(Σ_Nis)` are among
+   them by §1.1 target 3; so by §0.5 target 3 the localization map `X → L_Σ X` is a
+   Nisnevich-local weak equivalence, and by §0.5 target 4 a `Σ_Nis`-local equivalence `f` is one
+   because `L_Σ f` is a global weak equivalence. Conversely, for a Nisnevich-local weak
+   equivalence `f`, the map `L_Σ f` is a Nisnevich-local weak equivalence between objects with
+   the Brown–Gersten property (target 1), hence a global weak equivalence by target 3, and `f` is
+   a `Σ_Nis`-local equivalence by §0.5 target 4.
+7. *`Δ̄`-closure.* The Nisnevich-local weak equivalences between simplicial objects of `C^ind` are
+   the smallest `Δ̄`-closed class containing the maps `s_Q^rad` (Haesemeyer–Weibel, Theorem 12.55;
+   Voevodsky, Simplicial radditive functors, Theorem 3.51, which states that the local
+   equivalences between simplicial objects of `C^ind` for a set `𝓢` are the smallest weakly
+   `Δ̄`-closed class containing the maps `f ⨿ id_{h_c}` for `f` in `𝓢` and `c` in `C`). The proof is §0.5 target 6 for one
+   inclusion. For the other, let `𝓔` be the `Δ̄`-closure of the `s_Q^rad`. It contains the
+   cofibrations `K_Q → cyl(s_Q)` by two-out-of-three, and then the localization maps `X → L X` of
+   §0.5 target 3 for this set of cofibrations, with `X` a simplicial object of `C^ind`: each stage
+   of the small object argument is a pushout, along a termwise inclusion of a summand, of a
+   coproduct of horns, the horns lie in `𝓔`, and `𝓔` is closed under such pushouts and under
+   sequential colimits (Haesemeyer–Weibel, Lemma 12.42, Proposition 12.43 and Example 12.44, which also show
+   that `L X` is again a simplicial object of `C^ind`). For a Nisnevich-local weak equivalence
+   `f`, the map `L f` is a global weak equivalence by target 6, so it lies in `𝓔` by §0.4 target
+   3, and `f` lies in `𝓔` by two-out-of-three. Consequences:
+   - `i^rad` for `i : Sm/k → Norm/k` preserves Nisnevich-local weak equivalences between
+     simplicial objects of `(Sm/k)^ind` (Haesemeyer–Weibel, Application 12.55.1).
+   - A weakly `Δ̄`-closed class of maps of simplicial objects of `C^ind` that contains the maps
+     `s_Q^rad` for all elementary distinguished squares `Q` contains every Nisnevich-local weak
+     equivalence between such objects. Proof: for a square `Q` and `c` in `C`, adding `c` as a
+     disjoint summand to the four corners gives an elementary distinguished square `Q ⨿ c`, and
+     `K_{Q ⨿ c}^rad = K_Q^rad ⨿ (h_c ⊗ Δ[1])`, so `s_{Q ⨿ c}^rad` is the composite of
+     `id ⨿ (h_c ⊗ Δ[1] → h_c)`, a simplicial homotopy equivalence, with `s_Q^rad ⨿ id_{h_c}`.
+     Hence the class contains every `s_Q^rad ⨿ id_{h_c}`, and §0.4 target 6 applies.
 
-*Needs:* §§0.1, 0.5, 1.1; SchemeAndStackFoundations §2.13, SchemeAndStackFoundations §2.14;
+*Needs:* §§0.1, 0.4, 0.5, 1.1; SchemeAndStackFoundations §2.13, SchemeAndStackFoundations §2.14;
 GeneralizedCohomology §2.1.
 
 **Checks.**
@@ -593,14 +719,23 @@ Targets.
    2.3). If `f, g : X → Y` are joined by a map `X × 𝔸¹ → Y` they are equal in `H(C)`, and a strict
    `𝔸¹`-homotopy equivalence is an `𝔸¹`-weak equivalence (Morel–Voevodsky §2.3, Lemma 3.6).
 6. *Rigid schemes.* If `X` in `C` satisfies `Hom(U × 𝔸¹, X) = Hom(U, X)` for all `U`, then `h_X` is
-   `𝔸¹`-local and `Hom_{H(C)}(U, X) = Hom_C(U, X)`. This holds for `𝔾_m` over a reduced base, and
-   over an integral base for a smooth `X → S` whose fibres are smooth curves of genus at least `1`
-   (Morel–Voevodsky §3.2, Example 2.4).
+   `𝔸¹`-local and `Hom_{H(C)}(U, X) = Hom_C(U, X)` (Morel–Voevodsky §3.2, Example 2.4, which
+   names, over an integral base, the smooth `X → S` whose fibres are smooth curves of genus at
+   least `1` or the affine line minus a point). The hypothesis holds for `𝔾_m` over a reduced
+   base, because the units of `A[t]` are the units of `A` when `A` is reduced.
 7. *`Δ̄`-closure.* The `𝔸¹`-weak equivalences between simplicial objects of `C^ind` are the
    smallest `Δ̄`-closed class containing the Nisnevich-local weak equivalences and the projections
-   `X × 𝔸¹ → X` (Haesemeyer–Weibel, Theorem 12.66). The left derived functor of `i^*` for
-   `i : Sm/k → Norm/k` is a fully faithful functor `H•(Sm/k) → H•(Norm/k)` with a right adjoint
-   (Haesemeyer–Weibel, Corollary 12.67).
+   `X × 𝔸¹ → X` (Haesemeyer–Weibel, Lemma 12.65 and Theorem 12.66). The proof is that of §1.2
+   target 7, with the zero sections `X → X × 𝔸¹` added to the set of cofibrations. Consequences:
+   - A weakly `Δ̄`-closed class of maps of simplicial objects of `C^ind` contains every
+     `𝔸¹`-weak equivalence between such objects as soon as it contains the maps `s_Q^rad` for all
+     elementary distinguished squares and the maps `(X × 𝔸¹) ⨿ c → X ⨿ c` for all `X` and `c` in
+     `C`, the empty scheme being allowed for `c`. Proof: by the second consequence of §1.2
+     target 7 it contains the Nisnevich-local weak equivalences, in particular their coproducts
+     with identity maps, so §0.4 target 6 applies to the class `𝓢` of Nisnevich-local weak
+     equivalences and projections.
+   - The left derived functor of `i^*` for `i : Sm/k → Norm/k` is a fully faithful functor
+     `H•(Sm/k) → H•(Norm/k)` with a right adjoint (Haesemeyer–Weibel, Corollary 12.67).
 
 *Needs:* §§0.4, 0.5, 1.1, 1.2, 1.3; SchemeAndStackFoundations §5.13; Mathlib
 `AlgebraicGeometry.AffineSpace`.
@@ -622,14 +757,15 @@ simplicial presheaf `X`, `Sing_*(X)` is the diagonal of `(m, n) ↦ X_m(− × �
 Targets.
 
 1. `Sing_*` commutes with limits and filtered colimits, and the natural map `X → Sing_*(X)` is a
-   monomorphism and an `𝔸¹`-weak equivalence (Morel–Voevodsky §2.3, Corollary 3.8).
+   monomorphism and an `𝔸¹`-weak equivalence (Morel–Voevodsky §2.3, Corollary 3.8, and the construction of
+   `Sing_*` preceding it).
 2. `Sing_*` sends `𝔸¹`-homotopic maps to simplicially homotopic maps, so it sends strict
    `𝔸¹`-homotopy equivalences to simplicial homotopy equivalences, and `Sing_*(X × 𝔸¹) → Sing_*(X)`
    is a global weak equivalence (Morel–Voevodsky §2.3, Proposition 3.4 and Corollary 3.5).
 3. *Explicit localization.* Let `Ex` be a functorial Nisnevich-local fibrant replacement. The
    functor `Ex ∘ (Ex ∘ Sing_*)^{ℕ} ∘ Ex`, with the middle term the sequential colimit of iterates,
    takes values in `𝔸¹`-local objects on `Sm/S`, and the map from the identity to it is an
-   `𝔸¹`-weak equivalence (Morel–Voevodsky §3.2, Lemma 2.6).
+   `𝔸¹`-weak equivalence (Morel–Voevodsky §3.2, Lemma 2.6 and the construction before it).
 4. *Sections of the localization.* For `U` in `Sm/S`, `Hom_{H(S)}(U, X)` is `π_0` of the value at
    `U` of the functor of target 3, and two maps `U → X` joined by a chain of `𝔸¹`-homotopies have
    the same image in it.
@@ -681,8 +817,9 @@ Targets.
 **Checks.**
 
 - `ℙ¹` is covered by two copies of `𝔸¹` with intersection `𝔾_m`; the homotopy pushout of
-  `pt ← 𝔾_m → pt` is `S¹_s ∧ 𝔾_m`, giving `(ℙ¹, ∞) ≅ S¹_s ∧ S¹_t`. A formula with `S¹_s ∧ S¹_s`
-  would make `ℙ¹` have weight `0`, contradicting `H̃^{2,1}(ℙ¹, ℤ) = ℤ` in §5.3.
+  `pt ← 𝔾_m → pt` is `S¹_s ∧ 𝔾_m`, giving `(ℙ¹, ∞) ≅ S¹_s ∧ S¹_t`. The two circles are different
+  objects: `Hom_{H(k)}(Spec k, S¹_t) = k^×` by §2.1 target 6, while `S¹_s` is a constant
+  simplicial presheaf.
 - `𝔸¹ − 0 = S¹_t = S^{1,1}` is the case `n = 1` of the last formula of target 5, and for `n = 2`
   the formula gives `𝔸² − 0 ≅ S^{3,2}`.
 - Objectwise smash product with a fixed pointed simplicial presheaf preserves global weak
@@ -699,8 +836,9 @@ Targets.
    coproducts, elementary distinguished squares and products with `𝔸¹`. The adjunction `f^* ⊣ f_*`
    of §0.1 target 7 is a Quillen adjunction for the Nisnevich-local and the `𝔸¹`-local structures,
    giving `Lf^* ⊣ Rf_*` between `H(S)` and `H(S′)` and between the pointed categories, with
-   `Lf^*(X) = X ×_S S′` on smooth schemes and `Lf^*` symmetric monoidal on `H•`
-   (Morel–Voevodsky §3.2, Proposition 2.8).
+   `Lf^*(X) = X ×_S S′` on smooth schemes and `Lf^*` symmetric monoidal on `H•`. The Quillen
+   property is §0.5 target 2, the left adjoint carrying `Σ_Nis ∪ Σ_𝔸¹` for `S` into the same set
+   for `S′`; the adjunction on `𝔸¹`-homotopy categories is Morel–Voevodsky §3.2, Proposition 2.8.
 2. *Smooth maps.* If `f` is smooth, composition with `f` is a functor `Sm/S′ → Sm/S`, and it
    induces `f_# ⊣ f^*` with `f_#(X → S′) = (X → S)`. The functor `f^*` is restriction along this
    functor, preserves `𝔸¹`-weak equivalences and `𝔸¹`-local objects, and `Lf_# ⊣ f^*` on homotopy
@@ -787,10 +925,12 @@ Targets.
 2. *Deformation space.* The isomorphism is the zig-zag of the two fibres of the deformation to the
    normal cone: with `B` the blow-up of `X × 𝔸¹` along `Z × 0` and
    `D = B − (strict transform of X × 0)`, the inclusions of the fibres over `1` and `0` give maps
-   `X/(X − Z) → D/(D − Z × 𝔸¹) ← N_{X,Z}/(N_{X,Z} − Z)`, and both are `𝔸¹`-weak equivalences. The
-   proof reduces by excision (§3.1 target 6) and an étale map to `𝔸^d_Z`-coordinates to the case of
-   the zero section of a trivial bundle, where both maps are explicit (Morel–Voevodsky §3.2, Lemmas
-   2.25 to 2.28).
+   `X/(X − Z) → D/(D − Z × 𝔸¹) ← N_{X,Z}/(N_{X,Z} − Z)`, and both are `𝔸¹`-weak equivalences
+   (Morel–Voevodsky §3.2, Proposition 2.24). Morel and Voevodsky state this with `B` in place of
+   `D`; the two quotients are isomorphic pointed sheaves by §3.1 target 6, because `D` is an open
+   neighbourhood of `Z × 𝔸¹` in `B`. The proof reduces by excision (§3.1 target 6) and an étale
+   map to `𝔸^d_Z`-coordinates to the case of the zero section of a trivial bundle, where both
+   maps are explicit (Morel–Voevodsky §3.2, Lemmas 2.25 to 2.28).
 3. *Naturality.* The isomorphism is natural for cartesian squares of closed pairs
    `(X′, Z′) → (X, Z)` with `Z′ = Z ×_X X′` and `N_{X′,Z′} = f^* N_{X,Z}` (transversal pullback),
    and compatible with products of closed pairs through §3.1 target 2.
@@ -807,9 +947,9 @@ Targets.
   and the complement `ℙ^d − x`, which retracts by an `𝔸¹`-weak equivalence onto `ℙ^{d−1}`, this
   recovers `ℙ^d/ℙ^{d−1} ≅ T^{∧d}`.
 - For `Z = X` the normal bundle has rank zero and both sides are `X_+`.
-- The statement is false with the Zariski topology in place of the Nisnevich topology and false on
-  the category of all schemes of finite type (Morel–Voevodsky §3.2, the paragraph before Theorem
-  2.21); the proof uses an étale map to affine space that is not a Zariski-local isomorphism.
+- The proof uses an étale map to affine space that is not a Zariski-local isomorphism: the
+  excision isomorphism of §3.1 target 6 for an étale neighbourhood is an isomorphism of Nisnevich
+  sheaves and not of Zariski sheaves.
 - For a smooth divisor `Z ⊂ X` with trivial normal bundle, target 5 reads
   `(X − Z)_+ → X_+ → T ∧ Z_+`.
 
@@ -870,20 +1010,23 @@ Targets.
    the set of isomorphism classes of principal `G`-bundles over `X`: sheaves `E → aX` over the
    sheafification with a free `G`-action whose quotient is `aX`. Then
    `P(X, G) → Hom_{H_s(Sm/S)}(X, BG)` is a bijection, natural in `X`; for a smooth scheme `U`,
-   `Hom_{H_s}(U, BG) = H¹_Nis(U, G)` (Morel–Voevodsky §4.1, Proposition 1.15).
+   `Hom_{H_s}(U, BG) = H¹_Nis(U, G)` (Morel–Voevodsky §4.1, Propositions 1.15 and 1.16).
 2. *Loop space.* `Hom_{H_{s,•}}(S¹_s ∧ U_+, BG) = G(U)`, and
-   `Hom_{H_{s,•}}(S^n_s ∧ U_+, BG)` is trivial for `n ≥ 2`.
+   `Hom_{H_{s,•}}(S^n_s ∧ U_+, BG)` is trivial for `n ≥ 2` (Morel–Voevodsky §4.1, Proposition
+   1.16).
 3. *The étale classifying space.* Let `π : (Sm/S)_ét → (Sm/S)_Nis` be the change of topology. For
    an étale sheaf of groups `G`, `B_ét G` is the Nisnevich-local object `Rπ_* π^* BG`: the
    restriction of an étale-local fibrant replacement of `BG`. Then
    `Hom_{H_s}(U, B_ét G) = H¹_ét(U, G)`, and the map `BG → B_ét G` is an isomorphism in `H_s` if and
    only if `H¹_ét(Spec O^h_{X,x}, G)` is trivial for all smooth `X` and points `x`
    (Morel–Voevodsky §4.1, Lemma 1.18).
-4. *Models from free actions.* For an étale sheaf of groups `G` and a Nisnevich sheaf `F` with a
-   free `G`-action, the map `B(F, G)_ét → B_ét G` from the étale quotient sheaf `(F/G)_ét` is an
-   isomorphism in `H_s` if and only if, for every smooth `X` and every étale principal `G`-bundle
-   `E → X`, the map `((E × F)/G)_ét → X` is an epimorphism of Nisnevich sheaves
-   (Morel–Voevodsky §4.1, Proposition 1.20).
+4. *Models from free actions.* Let `G` be an étale sheaf of groups and `F` an étale sheaf with a
+   free `G`-action. Let `E(F)` be the simplicial sheaf `n ↦ F^{n+1}` with the diagonal action and
+   `B(F, G)_ét = (E(F)/G)_ét` the quotient in étale sheaves; there is a map
+   `B(F, G)_ét → B_ét G` in `H_s`, classifying the étale principal `G`-bundle `E(F)`, and it is a
+   monomorphism there. It is an isomorphism in `H_s` if and only if, for every smooth `X` and
+   every étale principal `G`-bundle `E → X`, the map `((E × F)/G)_ét → X` is an epimorphism of
+   Nisnevich sheaves (Morel–Voevodsky §4.1, Lemma 1.19 and Proposition 1.20).
 5. *Functoriality.* A homomorphism `G → H` induces `BG → BH` and `B_ét G → B_ét H`; for a closed
    subgroup these correspond to extension of structure group of torsors.
 
@@ -922,9 +1065,19 @@ Targets.
    `U_m ⊂ 𝔸^{nm}` be the open subscheme on which the diagonal action of `G` on `(𝔸ⁿ)^m` is free,
    `V_m = U_m/G` the quotient, a smooth `S`-scheme, and
    `B_gm(G, ρ) = colim_m V_m` with respect to the closed embeddings induced by
-   `𝔸^{nm} × 0 → 𝔸^{n(m+1)}`. The `U_m` form an admissible gadget with a nice action, so
-   `B_gm(G, ρ) ≅ B_ét G` in `H(S)`; in particular `B_gm G` does not depend on `ρ` up to canonical
-   isomorphism in `H(S)` (Morel–Voevodsky §4.2, Example 2.2, Remark 2.7).
+   `𝔸^{nm} × 0 → 𝔸^{n(m+1)}`. The `U_m` form an admissible gadget (Morel–Voevodsky §4.2, Example
+   2.2), and the action of `G` on it is nice. Freeness holds by construction. For the third
+   condition, let `E → X` be an étale `G`-torsor over a henselian local `X` with closed point
+   `x`; the twist `W = (E × 𝔸ⁿ)/G` is a vector bundle on `X`, `(E × U_m)/G` is open in `W^m`, and
+   a section of `W^m` over `X` with values in this open set exists as soon as one exists over
+   `x`. For `GL_n`, `𝔾_m` and `μ_ℓ` the open set is the set of spanning `m`-tuples, respectively
+   of non-zero vectors, and has a rational point for `m ≥ n`. For a finite étale `G` of order
+   `g`, the complement is, over a separable closure of `κ(x)`, a union of at most `g` subspaces
+   `L^m` with `L ⊂ 𝔸ⁿ` a proper linear subspace, so over a residue field with `q` elements it
+   has at most `g q^{(n−1)m}` rational points and the open set has a rational point when
+   `2^m > g`; over an infinite residue field every non-empty open of affine space has one.
+   Hence `B_gm(G, ρ) ≅ B_ét G` in `H(S)` by target 2; in particular `B_gm G` does not depend on
+   `ρ` up to canonical isomorphism in `H(S)` (Morel–Voevodsky §4.2, Remark 2.7).
 4. *Other models.* More generally, for a faithful representation `G → GL(W)` on a vector bundle
    and `G`-invariant opens `U_i ⊂ W^i` with free action satisfying the conditions of target 2,
    `colim U_i/G ≅ B_ét G` in `H(S)`; any two such models are canonically isomorphic in `H(S)`.
@@ -957,8 +1110,9 @@ Targets.
 
 1. *Infinite projective space.* `ℙ^∞ = colim ℙ^m ≅ B_gm 𝔾_m ≅ B𝔾_m` in `H(S)`. If `S` is regular,
    `B𝔾_m` is `𝔸¹`-local and for smooth `U`: `Hom_{H(S)}(U, ℙ^∞) = Pic(U)`,
-   `Hom_{H•(S)}(S¹_s ∧ U_+, ℙ^∞) = O(U)^×`, and the higher groups vanish
-   (Morel–Voevodsky §4.3, Proposition 3.8).
+   `Hom_{H•(S)}(S¹_s ∧ U_+, ℙ^∞) = O(U)^×`, and `Hom_{H•(S)}(S^n_s ∧ U_+, ℙ^∞)` is trivial for
+   `n ≥ 2` (Morel–Voevodsky §4.3, Proposition 3.7 with `n = 1` for the isomorphism and Proposition
+   3.8 for the values).
 2. *Grassmannians.* `Gr(n, ∞) = colim_m Gr(n, m)` satisfies `BGL_n ≅ B_ét GL_n ≅ Gr(n, ∞)` in
    `H(S)` (Morel–Voevodsky §4.3, Proposition 3.7). The model is that of §4.2 target 4 with
    `U_m` the scheme of injective linear maps `𝔸ⁿ → 𝔸^m`. The tautological bundle on `Gr(n, ∞)` is
@@ -1022,7 +1176,8 @@ Targets.
    `s·rad(Sm/k)` and simplicial presheaves with transfers, where `u` forgets transfers. It is a
    Quillen adjunction for the global, Nisnevich-local and `𝔸¹`-local structures, and `R_tr`
    preserves global weak equivalences between simplicial objects of `(Sm/k)^ind`
-   (Haesemeyer–Weibel, Example 12.28 and Example 12.33.1).
+   (Haesemeyer–Weibel, Example 12.28 for the adjunction, Remark 12.69.3 for the local structures,
+   and Corollary 12.33 with Example 12.33.1 for the preservation).
 2. *The motive.* For a simplicial presheaf `X` on `Sm/k`, `M(X)` is the image in `DM` of the
    normalized chain complex of `R_tr(L^res X)`. For pointed `X`, the reduced motive `M̃(X)` is the
    image of the cokernel of `R_tr(L^res pt) → R_tr(L^res X)`, so `M(X) = M̃(X) ⊕ R` and
@@ -1078,8 +1233,9 @@ Targets.
 4. *Reduced motivic cohomology.* For a pointed simplicial presheaf `X` and integers `p`, `q` with
    `q ≥ 0`, define `H̃^{p,q}(X, R) = Hom_DM(M̃(X), R(q)[p])`, and `H^{p,q}(X, R) = H̃^{p,q}(X_+, R)`
    for unpointed `X`. For `p ≥ q` there is a natural isomorphism
-   `H̃^{p,q}(X, R) ≅ Hom_{H•(k)}(X, K(R(q), p))` (Haesemeyer–Weibel, Definition 13.1). The proof
-   is the derived adjunction of §5.1 target 1 with §5.1 target 4.
+   `H̃^{p,q}(X, R) ≅ Hom_{H•(k)}(X, K(R(q), p))` (Haesemeyer–Weibel, Example 12.69.1; their
+   Definition 13.1 takes the right-hand side as the definition). The proof is the derived
+   adjunction of §5.1 target 1 with §5.1 target 4.
 5. *Loop spaces.* `Ω_s K(R(q), p + 1) ≅ K(R(q), p)` in `H•(k)` for `p ≥ q`, and
    `Ω_t K(R(q + 1), p + 1) ≅ K(R(q), p)`; the first is `u(M[1]) ≅ B(uM)` and the second is the
    cancellation theorem.
@@ -1172,18 +1328,26 @@ Targets.
 4. *Thom class.* For `E` of rank `d` there is a unique class `t_E ∈ H̃^{2d,d}(Th(E), ℤ)` whose
    image under `ℙ(E ⊕ O)_+ → ℙ(E ⊕ O)/ℙ(E) ≅ Th(E)` has the form
    `(−σ)^d + Σ_{i<d} a_i σ^i` with `a_i ∈ H^{2(d−i),d−i}(X)`. It is natural for pullback,
-   multiplicative, `t_{E × E′} = t_E ∧ t_{E′}` under §3.1 target 2, and restricts on each fibre
-   over a point `x` to the `d`-fold suspension class in `H̃^{2d,d}(T^{∧d}, ℤ)` over the residue
-   field (Voevodsky, Reduced power operations, §4, Lemma 4.2 and Corollary 4.4).
+   multiplicative, `t_{E × E′} = t_E ∧ t_{E′}` under §3.1 target 2, and for the trivial bundle of
+   rank `d` it is the `d`-fold `T`-suspension of `1` (Voevodsky, Reduced power operations, §4,
+   Lemma 4.2). Consequently its pullback along a closed point `Spec κ(x) → X`, a morphism of
+   smooth `k`-schemes because `k` is perfect, is the suspension class of
+   `H̃^{2d,d}(T^{∧d} ∧ Spec κ(x)_+, ℤ)`. For connected `X`, a class of `H̃^{2d,d}(Th(E), ℤ)` whose
+   restriction to a non-empty open subset of `X` trivializing `E` is the suspension class equals
+   `t_E` (Voevodsky, Reduced power operations, Corollary 4.4, stated there with the generic
+   point): by target 5 the class is `a · t_E` with `a ∈ H^{0,0}(X, ℤ) = ℤ`, and `a` is detected
+   on any non-empty open subset.
 5. *Thom isomorphism.* For every pointed simplicial presheaf `F`, the map `a ↦ a · t_E`, defined
    through the Thom diagonal of §3.1 target 5, is an isomorphism
    `H̃^{*,*}(F ∧ X_+) → H̃^{*+2d,*+d}(F ∧ Th(E))` (Voevodsky, Reduced power operations, Proposition
    4.3).
 6. *Euler class.* The Euler class `e(E) ∈ H^{2d,d}(X, ℤ)` is the restriction of `t_E` along the
    zero section `X_+ → Th(E)`. Then `e(L) = c_1(L)` for a line bundle,
-   `e(E ⊕ E′) = e(E) e(E′)`, and `e(E) = c_d(E)` (Voevodsky, Reduced power operations, Lemmas 4.5
-   and 4.6; the last by the splitting principle from target 2 and `𝔸¹`-invariance on an affine
-   bundle torsor splitting the filtration).
+   `e(E ⊕ E′) = e(E) e(E′)` (Voevodsky, Reduced power operations, Lemmas 4.5 and 4.6), and
+   `e(E) = c_d(E)`. The last follows from the first two: pull back to the flag bundle, where the
+   map on cohomology is injective by target 2 and `E` has a filtration with line bundle
+   quotients, then to a torsor under a vector bundle over the flag bundle on which the
+   filtration splits, which is an `𝔸¹`-weak equivalence by §2.1 target 5.
 7. *Gysin sequence.* For a smooth closed `Z ⊂ X` of codimension `c`, purity (§3.2) and target 5
    give the long exact sequence
    `⋯ → H^{p−2c,q−c}(Z) → H^{p,q}(X) → H^{p,q}(X − Z) → H^{p−2c+1,q−c}(Z) → ⋯`, and the composite
@@ -1228,8 +1392,8 @@ triangles.
 The MotivicSteenrodOperations roadmap constructs the reduced power operations from the lens space
 model and symmetric group models of §4.3, the Thom isomorphism and Euler classes of §5.4, the
 suspension isomorphisms of §5.3 and the Eilenberg–MacLane spaces of §5.2, and uses the radditive
-presheaves on normal schemes and the `Δ̄`-closed classes of §§0.3, 0.4, 1.1 and 2.1 to prove that
-symmetric powers preserve `𝔸¹`-weak equivalences. The SchemeKTheoryOperations roadmap uses `H•(S)`
+presheaves on normal schemes and the `Δ̄`-closed and weakly `Δ̄`-closed classes of §§0.3, 0.4,
+1.2 and 2.1 to prove that symmetric powers preserve `𝔸¹`-weak equivalences. The SchemeKTheoryOperations roadmap uses `H•(S)`
 of §2.3 and the Grassmannians of §4.3 for the representability of algebraic K-theory.
 
 ## Scope and ownership
@@ -1289,10 +1453,15 @@ The following belong elsewhere.
   generators `D(d, −) · i` and inherited properness. §6.2: the Quillen adjunction of left Kan
   extension and restriction.
 - §5.1: induced model structures along an adjunction, used for radditive presheaves.
-- §4.1, §4.2: combinatorial model categories and Smith's recognition theorem in left proper form,
-  used for §0.5.
+- §4.1, §4.2: combinatorial model categories, accessibility of their weak equivalences, the
+  solution-set condition and Smith's recognition theorem, used for §0.5 target 1.
 - §§2.1, 2.2, 3.2, 3.3: Quillen adjunctions and equivalences, homotopy cocartesian squares,
   properness.
+
+### From TauCetiRoadmap.ModelCategoryTheory, Part AccessibleLimits
+
+- §6.2: the preimage of an accessible, accessibly embedded full subcategory under an accessible
+  functor is accessible and accessibly embedded, used for §0.5 target 1.
 
 ### From TauCetiRoadmap.GeneralizedCohomology
 
@@ -1324,8 +1493,15 @@ The following belong elsewhere.
   those of the authors' version of 27 June 2018.
 - V. Voevodsky, *Reduced power operations in motivic cohomology*, Publ. Math. IHÉS 98 (2003),
   1–57; arXiv:math/0107109. Sections 2, 3, 4 and 6; numbers are those of the arXiv version.
-- V. Voevodsky, *Simplicial radditive functors*, J. K-Theory 5 (2010), 201–244. The source of
-  §§0.3 and 0.4, cited here through Haesemeyer–Weibel's Chapter 12.
+- V. Voevodsky, *Simplicial radditive functors*, J. K-Theory 5 (2010), 201–244; arXiv:0805.4434.
+  The source of §§0.3 and 0.4, cited through Haesemeyer–Weibel's Chapter 12 except for
+  Definitions 2.2 and 2.18, Proposition 2.21, Corollary 2.22 and Theorem 3.51, whose numbers are
+  those of the arXiv version.
+- C. Barwick, *On left and right model categories and left and right Bousfield localizations*,
+  Homology Homotopy Appl. 12 (2010), 245–320; arXiv:0708.2067. Theorem 2.11 of version 2 of the
+  arXiv text.
+- J. Lurie, *Higher Topos Theory*, Annals of Mathematics Studies 170, Princeton University Press,
+  2009. Appendix A.3.7.
 - B. Blander, *Local projective model structures on simplicial presheaves*, K-Theory 24 (2001),
   283–301.
 - P. Hirschhorn, *Model Categories and Their Localizations*, Mathematical Surveys and Monographs
