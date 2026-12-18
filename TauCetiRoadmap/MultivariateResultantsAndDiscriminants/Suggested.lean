@@ -20,7 +20,9 @@ formula refer to. The universal resultant and the universal discriminant are def
 solution, so that `universalResultant_spec` and `universalDiscriminant_spec` hold.
 
 The README's other targets are stated there in prose: the Kronecker-substitution description of
-the inertia forms (§1.2), the resultant as a generator of the degree-zero inertia ideal over every
+the inertia forms (§1.2), Koszul syzygies of regular sequences, regularity of the generic forms,
+Hurwitz's theorem and inertia forms free of one coefficient (§1.3), the decomposition of a
+finite-dimensional quotient by local multiplicities (§4.1), the resultant as a generator of the degree-zero inertia ideal over every
 coefficient ring (§2.1), the corollary of §5.2 for Mathlib's resultant of polynomials, the
 derivative form of the binary discriminant (§6.5), and the description of the inertia forms of
 `f, ∂₁f, …, ∂ₙf` (§6.3).
@@ -273,6 +275,44 @@ def localMultiplicity {K τ ι : Type*} [Field K] (f : ι → MvPolynomial τ K)
   (Module.length (MvPolynomial τ K)
     (LocalizedModule (RingHom.ker (MvPolynomial.eval ξ)).primeCompl
       (MvPolynomial τ K ⧸ Ideal.span (Set.range f)))).toNat
+
+/-- The ideal of the dehomogenizations at `X_last = 1` of the forms of index `< last`. -/
+def chartIdeal {K : Type*} [Field K] {n : ℕ} (F : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K) :
+    Ideal (MvPolynomial (Fin n) K) :=
+  Ideal.span (Set.range fun i : Fin n ↦ TauCeti.dehomogenize (Fin.last n) (F i.castSucc))
+
+/-- Finiteness of the affine algebra of the chart when the first forms have no common zero at
+infinity, that is when `Res(F₁, …, Fₙ, X_last) ≠ 0`. -/
+theorem finite_quotient_chartIdeal {K : Type*} [Field K] {n : ℕ} {d : Fin (n + 1) → ℕ}
+    (hd : ∀ i, 0 < d i) (F : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K)
+    (hF : ∀ i, (F i).IsHomogeneous (d i))
+    (hres : resultant (Function.update d (Fin.last n) 1)
+      (Function.update F (Fin.last n) (X (Fin.last n))) ≠ 0) :
+    Module.Finite K (MvPolynomial (Fin n) K ⧸ chartIdeal F) := by
+  sorry
+
+/-- The Bézout count for the affine algebra of the chart. -/
+theorem finrank_quotient_chartIdeal {K : Type*} [Field K] {n : ℕ} {d : Fin (n + 1) → ℕ}
+    (hd : ∀ i, 0 < d i) (F : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K)
+    (hF : ∀ i, (F i).IsHomogeneous (d i))
+    (hres : resultant (Function.update d (Fin.last n) 1)
+      (Function.update F (Fin.last n) (X (Fin.last n))) ≠ 0) :
+    Module.finrank K (MvPolynomial (Fin n) K ⧸ chartIdeal F) = ∏ i : Fin n, d i.castSucc := by
+  sorry
+
+/-- The norm formula: the resultant is `Res(F₁, …, Fₙ, X_last) ^ d_last` times the norm of the
+dehomogenized last form in the affine algebra of the chart. -/
+theorem resultant_eq_mul_norm {K : Type*} [Field K] {n : ℕ} {d : Fin (n + 1) → ℕ}
+    (hd : ∀ i, 0 < d i) (F : Fin (n + 1) → MvPolynomial (Fin (n + 1)) K)
+    (hF : ∀ i, (F i).IsHomogeneous (d i))
+    (hres : resultant (Function.update d (Fin.last n) 1)
+      (Function.update F (Fin.last n) (X (Fin.last n))) ≠ 0) :
+    resultant d F =
+      resultant (Function.update d (Fin.last n) 1)
+          (Function.update F (Fin.last n) (X (Fin.last n))) ^ d (Fin.last n) *
+        Algebra.norm K (Ideal.Quotient.mk (chartIdeal F)
+          (TauCeti.dehomogenize (Fin.last n) (F (Fin.last n)))) := by
+  sorry
 
 /-- The Poisson formula, with the last variable as the variable at infinity. -/
 theorem resultant_eq_mul_prod {K : Type*} [Field K] [IsAlgClosed K] {n : ℕ}
