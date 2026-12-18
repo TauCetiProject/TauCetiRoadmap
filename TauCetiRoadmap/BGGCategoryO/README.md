@@ -578,7 +578,7 @@ by `ξ(z) − z ∈ U(𝔤)𝔫⁺` (Soergel §1.2). Prove:
   a commutative graded local algebra of dimension `|W/W_λ|`.
 
 Route: (i) is classical invariant theory (Soergel, Bemerkung 2 after Endomorphismensatz 3); (ii)
-by deformation of `λ` over the power series ring, following Soergel §2.
+by deformation of `λ` over a power series ring, following Soergel's proof of Endomorphismensatz 3.
 
 *Needs:* §§2.3, 3.2; ReflectionInvariantTheory §3.5; Tau Ceti `TauCeti.harishChandraIso`.
 
