@@ -14,10 +14,10 @@ The headline theorems are these. Throughout, `f` is a rational map of degree `d 
   equation is a rational map of degree `d`, and `t ↦ f_{tμ}` is a holomorphic family whose
   derivative at `t = 0` is `v ∘ f − f′ · v`, where `v` is the normalized solution of
   `∂̄v = μ`.
-- **The dimension bound.** If `V` is a complex vector space of invariant Beltrami coefficients
-  of `f` of dimension greater than `2d − 2`, then some nonzero `μ ∈ V` is infinitesimally
-  trivial: `∂̄v = μ` has a continuous solution `v` on the sphere with `v ∘ f = f′ · v`, and
-  such a `v` vanishes at every point of the Julia set.
+- **The dimension bound.** If `V` is a complex vector space of coefficients `μ ∈ L^∞(ℂ)`
+  invariant under `f` (`f^*μ = μ`), of dimension greater than `2d − 2`, then some nonzero
+  `μ ∈ V` is infinitesimally trivial: `∂̄v = μ` has a continuous solution `v` on the sphere with
+  `v ∘ f = f′ · v`, and such a `v` vanishes at every point of the Julia set.
 - **Straightening.** A polynomial-like map of degree `d` is hybrid equivalent to a polynomial
   of degree `d`, and when its filled Julia set is connected that polynomial is unique up to
   conjugation by an affine map (Douady and Hubbard).
@@ -53,18 +53,22 @@ rings and assembles the structure theorem.
 - **Rational maps.** As in FatouComponentsOfRationalMaps: the sphere is Mathlib's
   `OnePoint ℂ` with Tau Ceti's complex structure, a rational map is a holomorphic map
   `f : OnePoint ℂ → OnePoint ℂ`, its degree is `TauCeti.RiemannSurface.degree f`, and
-  `F(f)`, `J(f)` are its Fatou and Julia sets (ArithmeticDynamics §2.18 for the uniformity
-  `uniformSpaceOfCompactR1`). Fatou components, periodic, eventually periodic and wandering
-  components are those of ArithmeticDynamics §2.28a. A rational map of degree `d ≥ 1` is
-  written `f = P/Q` with `P, Q ∈ ℂ[X]` coprime and `max(deg P, deg Q) = d`
-  (FatouComponentsOfRationalMaps §0.1); the pair is unique up to a common nonzero scalar. `f′`
-  is the derivative of `P/Q` on `ℂ ∖ f⁻¹(∞)`.
+  `F(f)`, `J(f)` are its Fatou and Julia sets (`fatouSet`, `juliaSet`; ArithmeticDynamics
+  §2.18 for the uniformity `uniformSpaceOfCompactR1`). Fatou components (`IsFatouComponent`),
+  periodic, eventually periodic and wandering components are those of ArithmeticDynamics
+  §2.28a. A rational map of degree `d ≥ 1` is written `f = P/Q` with `P, Q ∈ ℂ[X]` coprime and
+  `max(deg P, deg Q) = d` (FatouComponentsOfRationalMaps §0.1); the pair is unique up to a
+  common nonzero scalar. `f′` is the derivative of `P/Q` on `ℂ ∖ f⁻¹(∞)`.
 - **Beltrami coefficients and pullbacks.** As in PlanarQuasiconformalMaps: a Beltrami
-  coefficient on the sphere is a class of measurable `μ : ℂ → ℂ` with `‖μ‖_∞ < 1`, and for a
-  rational map `f` that is not constant, `(f^*μ)(z) = μ(f(z)) · \overline{f′(z)}/f′(z)` for
-  `z ∈ ℂ` with `f(z) ≠ ∞` and `f′(z) ≠ 0` (PlanarQuasiconformalMaps §4.1). The same formula
-  defines `f^*μ` for every `μ ∈ L^∞(ℂ)`, and `f^*` is a complex linear isometric embedding of
-  `L^∞(ℂ)` into itself.
+  coefficient on the sphere is a class of measurable `μ : ℂ → ℂ` with `‖μ‖_∞ < 1`
+  (`IsBeltramiCoefficientOn`); a quasiconformal map with complex dilatation `μ` is an injective
+  continuous map with locally square integrable weak derivative solving `f_z̄ = μ f_z`
+  (`IsQuasiconformalOn`, through `SolvesBeltramiOn`; TeichmullerGeometry §7.4); and for a
+  rational map `f` that is not constant, `(f^*μ)(z) = μ(f(z)) · conj(f′(z))/f′(z)` for
+  `z ∈ ℂ` with `f(z) ≠ ∞` and `f′(z) ≠ 0` (`pullbackCoefficient`; PlanarQuasiconformalMaps
+  §4.1). The same formula defines `f^*μ` for every `μ ∈ L^∞(ℂ)`, and `f^*` is a complex linear
+  isometric embedding of `L^∞(ℂ)` into itself. Here `conj(w)`, also written `w̄`, is the
+  complex conjugate of `w`.
 - **Vector fields.** A *vector field* on an open `Ω ⊆ ℂ` is a function `v : Ω → ℂ`, standing
   for `v(z) ∂/∂z`. Under a holomorphic change of coordinate `w = A(z)` it becomes
   `(A_*v)(w) = A′(z) v(z)`; in the coordinate `w = 1/z` at `∞` it is `−w² v(1/w)`. A vector
@@ -72,10 +76,10 @@ rings and assembles the structure theorem.
   continuously to `w = 0`; it *vanishes* at a point of the sphere when its expression in a
   chart at that point does. `𝔰` is the three-dimensional space of polynomials of degree at most
   2, the holomorphic vector fields on the sphere. `v_μ` is the normalized solution of
-  `∂̄v = μ` of PlanarQuasiconformalMaps §5.1, and `φ_μ` is the normalized solution of the
-  Beltrami equation of PlanarQuasiconformalMaps §3.2.
-- **Topological discs.** A *topological disc* is an open subset of `ℂ` homeomorphic to the
-  open unit disc, as in ArithmeticDynamics §2.28b.
+  `∂̄v = μ` of PlanarQuasiconformalMaps §5.1 (`qcVectorField μ`), and `φ_μ` is the normalized
+  solution of the Beltrami equation of PlanarQuasiconformalMaps §3.2.
+- **Topological discs.** A *topological disc* (`IsTopologicalDisc`) is an open subset of `ℂ`
+  homeomorphic to the open unit disc, as in ArithmeticDynamics §2.28b.
 - **Homes.** `TauCeti/Dynamics/RationalMap/Deformation/` for Layers 1 to 3,
   `TauCeti/Dynamics/Holomorphic/PolynomialLike/` for Layer 4 and
   `TauCeti/Dynamics/RationalMap/FatouComponent/` for Layer 5.
@@ -124,7 +128,7 @@ Geometry*, §5.10):
 ### 1.2 The coboundary of a vector field
 
 For a rational map `f` of degree `d ≥ 1` and a function `v : ℂ → ℂ` define the
-**coboundary**
+**coboundary** (`coboundary`)
 
     (δ_f v)(z) = v(f(z)) − f′(z) v(z)      for z ∈ ℂ with f(z) ≠ ∞.
 
@@ -161,17 +165,20 @@ Prove (McMullen, §5.10, where the opposite sign is used):
 Let `f` be a rational map of degree `d ≥ 2`. Prove (McMullen, Proposition 5.31 and Corollary
 5.32):
 
-- If `v` is a vector field continuous on the sphere with `δ_f v = 0` on `ℂ ∖ f⁻¹(∞)`, then `v`
-  vanishes at every point of `J(f)`.
-- If `a ∈ 𝔰` and `δ_f a = 0`, then `a = 0`. Hence `δ_f : 𝔰 → T_f` is injective and
-  `dim T_f / δ_f(𝔰) = 2d − 2`.
+- If `v : ℂ → ℂ` is continuous with `δ_f v = 0` on `ℂ ∖ f⁻¹(∞)`, then `v` vanishes at every
+  point of `J(f) ∩ ℂ` (`apply_eq_zero_of_mem_juliaSet`). If `v` is moreover continuous on the
+  sphere, it vanishes at every point of `J(f)`.
+- If `a ∈ 𝔰` and `δ_f a = 0`, then `a = 0` (`eq_zero_of_coboundary_eq_zero`). Hence
+  `δ_f : 𝔰 → T_f` is injective and `dim T_f / δ_f(𝔰) = 2d − 2`.
 
 Route: let `z₀ ∈ ℂ` be a repelling periodic point of period `n` whose orbit avoids `∞`. By the
 cocycle rule `v(z₀) = v(f^[n](z₀)) = (f^[n])′(z₀) v(z₀)`, and the multiplier is not `1`, so `v(z₀) =
 0`. At most one cycle contains `∞`. The repelling periodic points are dense in `J(f)`
 (ArithmeticDynamics §2.35) and `J(f)` is perfect (ArithmeticDynamics §2.47), so those with orbit in
-`ℂ` are dense in `J(f)`, and `v` is continuous on the sphere. The second item follows because `J(f)`
-is infinite and a nonzero polynomial of degree at most 2 has at most two zeros.
+`ℂ` are dense in `J(f)`. At the points of `J(f) ∩ ℂ` the continuity of `v` on `ℂ` then gives
+`v = 0`; at `∞`, when `∞ ∈ J(f)`, the continuous extension of `−w² v(1/w)` to `w = 0` vanishes
+there for the same reason. The second item follows because `J(f)` is infinite and a nonzero
+polynomial of degree at most 2 has at most two zeros.
 
 *Needs:* §§1.1, 1.2; ArithmeticDynamics §§2.14, 2.23a, 2.35, 2.47.
 
@@ -221,7 +228,7 @@ a closed complex linear subspace of `L^∞(ℂ)`; its elements of norm less than
 **Checks.**
 
 - `f(z) = z²`: `μ(z) = c · z/z̄` is invariant for every constant `c`, since
-  `μ(z²) · \overline{2z}/(2z) = c (z²/z̄²)(z̄/z) = c z/z̄`.
+  `μ(z²) · conj(2z)/(2z) = c (z²/z̄²)(z̄/z) = c z/z̄`.
 - `f(z) = z²`: a nonzero constant `μ = c` is not invariant, since `f^*μ = c z̄/z`.
 - `M(f)` is a complex vector space, but `f^*` is not linear over functions: `f^*(hμ) =
   (h ∘ f) f^*μ`. So `μ · 1_E` is invariant only for invariant `E`.
@@ -280,14 +287,16 @@ For `μ ∈ M(f)` define `D_f(μ) = δ_f(v_μ)`, with `v_μ` the normalized solu
 - **Dimension bound.** If `V ⊆ M(f)` is a complex linear subspace with `dim V > 2d − 2`, there
   are a nonzero `μ ∈ V` and `a ∈ 𝔰` with `D_f(μ) = δ_f(a)`. For such a pair the vector field
   `v = v_μ − a` is continuous on the sphere, satisfies `∂̄v = μ` weakly and `δ_f v = 0`, and
-  vanishes at every point of `J(f)`.
+  vanishes at every point of `J(f)`. The first sentence is equivalent to the following
+  (`exists_trivial_combination`): for any `n > 2d − 2` elements `μ_1, …, μ_n` of `M(f)` there
+  are scalars `(c_1, …, c_n) ≠ 0` and `a ∈ 𝔰` with `δ_f(v_μ − a) = 0` for `μ = ∑ c_i μ_i`.
 
 Route for holomorphy. Let `v` be continuous on the sphere with `∂̄v = μ` weakly; `v_μ` is such
 a field, with weak derivatives locally in every `L^p`, `p < ∞` (PlanarQuasiconformalMaps §5.1).
 Put `u = δ_f v`, continuous on `ℂ ∖ f⁻¹(∞)`, and let `Z ⊆ ℂ` be the finite set of poles and
 critical points of `f`. Near a point of `ℂ ∖ Z` the map `f` is conformal, so the change of
-variable of PlanarQuasiconformalMaps §5.1 gives `∂̄(v ∘ f) = (μ ∘ f) \overline{f′}` weakly, and
-`∂̄u = (μ ∘ f) \overline{f′} − f′ μ = f′ · (f^*μ − μ)`. Since `f′ ≠ 0` off `Z`, this vanishes
+variable of PlanarQuasiconformalMaps §5.1 gives `∂̄(v ∘ f) = (μ ∘ f) · conj(f′)` weakly, and
+`∂̄u = (μ ∘ f) · conj(f′) − f′ μ = f′ · (f^*μ − μ)`. Since `f′ ≠ 0` off `Z`, this vanishes
 almost everywhere exactly when `μ ∈ M(f)`. If it does, `u` is holomorphic on `ℂ ∖ Z` by Weyl's
 lemma; it is continuous at the critical points, and its expressions `−u/f²` at the poles and
 in the chart `1/z` at `∞` are continuous (§1.2), so all these singularities are removable and
@@ -323,7 +332,7 @@ TeichmullerGeometry §7.4) and the first variation `φ_{tμ} = id + t v_μ + O(t
   item predicts.
 - In the dimension bound `v_μ` itself need not vanish on the Julia set: the correction
   `a ∈ 𝔰` is part of the statement. For `g(z) = (z − 2)² + 2`, the conjugate of `z²` by
-  `z ↦ z + 2`, the coefficient `μ(z) = (z − 2)/\overline{(z − 2)}` is invariant, and the field
+  `z ↦ z + 2`, the coefficient `μ(z) = (z − 2)/conj(z − 2)` is invariant, and the field
   with `∂̄v = μ` and `δ_g v = 0` is `(z − 2) log|z − 2|²`; it vanishes on the Julia set
   `|z − 2| = 1` and takes the value `−2 log 4` at `0`, so it is not `v_μ`.
 
@@ -389,7 +398,9 @@ McMullen and Sullivan, §6):
   neighbourhood of each point of `D`, with `f_{tμ} = P_t/Q_t`. In particular
   `(t, z) ↦ f_{tμ}(z)` is holomorphic as a map from `D × OnePoint ℂ` to `OnePoint ℂ`.
 - **Derivative.** For `z ∈ ℂ` with `f(z) ≠ ∞`, `∂/∂t f_{tμ}(z)` at `t = 0` is
-  `D_f(μ)(z) = v_μ(f(z)) − f′(z) v_μ(z)`.
+  `D_f(μ)(z) = v_μ(f(z)) − f′(z) v_μ(z)` (`hasDerivAt_deformation`, for `f = P/Q`, with
+  `φ_{tμ}` the quasiconformal map of the plane with complex dilatation `tμ` fixing `0` and `1`,
+  and `f_{tμ}` given by `f_{tμ} ∘ φ_{tμ} = φ_{tμ} ∘ f` off the poles of `f`).
 - More generally, for a holomorphic map `t ↦ μ_t` from an open `T ⊆ ℂⁿ` into the invariant
   Beltrami coefficients of `f`, of norm at most `k < 1`, the maps `f_{μ_t}` form a holomorphic
   family in the same sense.
@@ -424,18 +435,18 @@ FatouComponentsOfRationalMaps §§0.1, 3.1, 5.1, 5.2.
 Let `d ≥ 2`. A **polynomial-like map of degree `d`** is a triple `(g, U, V)` of topological
 discs `U, V ⊆ ℂ` with `closure U` compact and contained in `V`, and a map `g : ℂ → ℂ`
 holomorphic on `U` with `g(U) ⊆ V`, such that the restriction `U → V` of `g` is proper and
-every `w ∈ V` has exactly `d` preimages in `U` counted with multiplicity. Its **filled Julia
-set** is `K(g, U) = {z ∈ U : g^[n](z) ∈ U for every n ≥ 0}`. For `d = 2` these are the
-quadratic-like maps and filled Julia sets of ArithmeticDynamics §2.28b, with the same
-definitions. Prove (Douady and Hubbard, *On the dynamics of polynomial-like mappings*, §I.1,
-pp. 294 to 296):
+every `w ∈ V` has exactly `d` preimages in `U` counted with multiplicity (`IsPolynomialLike`).
+Its **filled Julia set** is `K(g, U) = {z ∈ U : g^[n](z) ∈ U for every n ≥ 0}`
+(`filledJuliaSet`). For `d = 2` these are the quadratic-like maps and filled Julia sets of
+ArithmeticDynamics §2.28b, with the same definitions. Prove (Douady and Hubbard, *On the
+dynamics of polynomial-like mappings*, §I.1, pp. 294 to 296):
 
 - `K(g, U)` is compact and nonempty, `g(K) = K` and `g⁻¹(K) ∩ U = K`. With `U_0 = V` and
   `U_{n+1} = g⁻¹(U_n) ∩ U`, the `U_n` decrease, `closure U_{n+1} ⊆ U_n`, and
   `K = ⋂_n U_n`.
 - **The disc model.** With Riemann maps `χ_U : 𝔻 → U` and `χ_V : 𝔻 → V`, the map
   `B = χ_V⁻¹ ∘ g ∘ χ_U` is a finite Blaschke product of degree `d`:
-  `B(z) = c ∏_{i=1}^d (z − a_i)/(1 − \overline{a_i} z)` with `|c| = 1` and `|a_i| < 1`.
+  `B(z) = c ∏_{i=1}^d (z − a_i)/(1 − conj(a_i) z)` with `|c| = 1` and `|a_i| < 1`.
 - `g` has exactly `d − 1` critical points in `U`, counted with multiplicity.
 - **Restriction.** For `r < 1` close enough to 1, `V_r = χ_V(D(0, r))` and
   `U_r = g⁻¹(V_r) ∩ U` are topological discs bounded by real-analytic Jordan curves,
@@ -507,8 +518,9 @@ Polynomial-like maps `(g, U, V)` and `(g′, U′, V′)` of degree `d` are **hy
 when there are open sets `W ⊇ K(g, U)`, `W′ ⊇ K(g′, U′)` with `W ⊆ U`, `W′ ⊆ U′`, and a
 quasiconformal homeomorphism `φ : W → W′` such that `φ(g(z)) = g′(φ(z))` for all
 `z ∈ W ∩ g⁻¹(W)`, and `μ_φ = 0` almost everywhere on `K(g, U)`. Such a `φ` is a **hybrid
-equivalence**. A polynomial `P` is regarded as the polynomial-like map
-`(P, P⁻¹(D(0, R)), D(0, R))` for any `R ≥ R₀` (§4.1). Prove (Douady and Hubbard, §I.1, p. 296):
+equivalence** (`IsHybridEquivalence`, with `W′ = φ(W)`). A polynomial `P` is regarded as the
+polynomial-like map `(P, P⁻¹(D(0, R)), D(0, R))` for any `R ≥ R₀` (§4.1). Prove (Douady and
+Hubbard, §I.1, p. 296):
 
 - A hybrid equivalence maps `K(g, U)` onto `K(g′, U′)`.
 - Hybrid equivalence is an equivalence relation, and the restrictions `(g, U_r, V_r)` of §4.1
@@ -535,11 +547,13 @@ Prove (Douady and Hubbard, §I.1, Theorem 1, p. 296; §I.4, Proposition 5; §I.5
 with Lemmas 1 and 2 and Corollary 2, pp. 301 to 303):
 
 - **(a) Existence.** Every polynomial-like map `(g, U, V)` of degree `d` is hybrid equivalent
-  to a polynomial `P` of degree `d`. The hybrid equivalence can be taken to be the restriction
-  of a quasiconformal homeomorphism of the sphere that is conformal outside `V`.
+  to a polynomial `P` of degree `d` (`exists_isHybridEquivalence_polynomial`). The hybrid
+  equivalence can be taken to be the restriction of a quasiconformal homeomorphism of the
+  sphere that is conformal outside `V`.
 - **(b) Uniqueness.** If polynomials `P`, `Q` of degree `d` with `K_P` and `K_Q` connected are
   hybrid equivalent, there are `a ≠ 0` and `b` with `Q(az + b) = a P(z) + b`. Hence when
-  `K(g, U)` is connected the polynomial of (a) is unique up to affine conjugation.
+  `K(g, U)` is connected the polynomial of (a) is unique up to affine conjugation
+  (`exists_affine_conj_of_isHybridEquivalence`).
 
 Route for (a). Replace `(g, U, V)` by a restriction `(g, U_r, V_r)` with real-analytic
 boundaries (§4.1), and fix `R > 1`. Let `χ_e` be the conformal map of
@@ -593,18 +607,20 @@ PlanarQuasiconformalMaps Layers 2, 3, 4 and 6.
 
 ## Layer 5: the structure of the Fatou set
 
-Throughout this layer `f` is a rational map of degree `d ≥ 2`.
+Throughout this layer `f` is a rational map of degree `d ≥ 2`. The layer does not use Layers 3
+and 4, and so neither the solutions `φ_μ` of the Beltrami equation nor the measurable Riemann
+mapping theorem.
 
 ### 5.1 Trivial coefficients supported in a disc
 
 Let `U ⊆ ℂ` be a bounded open set, `a ∈ U` and `ρ > 0` with the closed disc
 `B = {|z − a| ≤ ρ}` contained in `U`. For `k ≥ 0` put
 
-    ν_k(z) = (k + 1) \overline{(z − a)}^k   for z ∈ B,      ν_k(z) = 0   otherwise,
+    ν_k(z) = (k + 1) conj(z − a)^k   for z ∈ B,      ν_k(z) = 0   otherwise,
 
 and
 
-    u_k(z) = \overline{(z − a)}^(k+1)          for z ∈ B,
+    u_k(z) = conj(z − a)^(k+1)                 for z ∈ B,
     u_k(z) = ρ^(2k+2) (z − a)^(−(k+1))         otherwise.
 
 Prove (McMullen, the Examples after Theorem 5.28, Proposition 5.29 and Theorem 5.30; Zakeri,
@@ -615,11 +631,11 @@ by a Riemann map, while the form below, on a round disc inside the domain, needs
   weakly on `ℂ`. The `ν_k` are linearly independent in `L^∞(ℂ)`.
 - **Recognition of triviality.** Let `c_0, …, c_n ∈ ℂ` and let `v : closure U → ℂ` be
   continuous with `v = 0` on the boundary of `U` and `∂̄v = ∑_{k=0}^n c_k ν_k` weakly on `U`.
-  Then `c_0 = ⋯ = c_n = 0`.
+  Then `c_0 = ⋯ = c_n = 0` (`eq_zero_of_hasWeakConjWirtingerDerivOn`).
 
 Route, step by step.
 
-1. `u_k` is continuous because `\overline{(z − a)} = ρ²/(z − a)` on the circle `|z − a| = ρ`.
+1. `u_k` is continuous because `conj(z − a) = ρ²/(z − a)` on the circle `|z − a| = ρ`.
    It is smooth on the open disc and off the closed disc, with `∂̄u_k = ν_k` there. For a test
    function `ξ`, Green's formula on the disc `B` and on a large disc minus `B` (the latter as
    the difference of the formulas for the discs of radii `R` and `ρ`, applied to `ξ` times a
@@ -654,7 +670,7 @@ disc); Mathlib `Complex.eqOn_of_eqOn_frontier`, `analyticOrderAt`.
 
 **Checks.**
 
-- Continuity of `u_k` across `|z − a| = ρ`: there `\overline{(z − a)} = ρ²/(z − a)`.
+- Continuity of `u_k` across `|z − a| = ρ`: there `conj(z − a) = ρ²/(z − a)`.
 - The hypothesis `v = 0` on the boundary cannot be dropped: `v = u_0` restricted to
   `closure U` solves `∂̄v = ν_0` with `c_0 = 1`.
 - The coefficients must be the specific `ν_k`: for a smooth `v` with compact support in `U`
@@ -715,7 +731,7 @@ the injectivity of `δ_f` on `𝔰`, which is used again in §5.4.
 Prove (Sullivan, *Quasiconformal homeomorphisms and dynamics I*; McMullen, Theorem 5.33;
 Zakeri, §1, Theorem): a rational map of degree at least 2 has no wandering Fatou
 component. Every Fatou component `U` is eventually periodic: there are `m ≥ 0` and `p ≥ 1`
-with `f^[m+p](U) = f^[m](U)`.
+with `f^[m+p](U) = f^[m](U)` (`exists_iterate_image_eq_of_isFatouComponent`).
 
 Route, step by step.
 
@@ -758,7 +774,8 @@ Fatou components and new proofs of no-wandering-domain theorems*, §3.
 
 ### 5.4 Herman rings
 
-Prove: `f` has at most `2d − 2` cycles of Herman rings. McMullen states this in Theorem 5.35
+Prove: `f` has at most `2d − 2` cycles of Herman rings (`card_le_of_isHermanRing`, stated for
+Herman rings in pairwise different cycles). McMullen states this in Theorem 5.35
 and its proof only sketches the reason, that each cycle of rings contributes one complex
 parameter of deformation; the argument below makes the sketch precise with the dimension bound
 of §2.3 and an annulus version of §5.1.
@@ -810,7 +827,7 @@ Route, step by step.
 9. So `c = 0`, a contradiction.
 
 This is the recognition argument of §5.1 adapted to an annulus: the coefficient must now be
-invariant under the rotation `R_i`, which rules out the coefficients `\overline{(z − a)}^k` on
+invariant under the rotation `R_i`, which rules out the coefficients `conj(z − a)^k` on
 a disc and leaves the rotation-invariant `w/w̄` on a round annulus, with the explicit solution
 `u`; the two boundary circles of the ring give the two reflection steps.
 
@@ -824,7 +841,7 @@ circle (`TauCeti/Analysis/Complex/Conformal/Reflection/Circle/Principle.lean`).
 - `∂̄(w log(|w|²/s²)) = w · (1/w̄) = w/w̄`, and `u` is continuous at `|w| = s_i` and at
   `|w| = s_i′`.
 - Rotation invariance of `σ`: for `R(w) = e^{iθ} w`,
-  `σ(Rw) \overline{R′}/R′ = (e^{2iθ} w/w̄) e^{−2iθ} = w/w̄`.
+  `σ(Rw) conj(R′)/R′ = (e^{2iθ} w/w̄) e^{−2iθ} = w/w̄`.
 - The same construction on a Siegel disc, with `σ` supported in a round annulus
   `s ≤ |w| ≤ s′` inside `𝔻`, gives no contradiction: the reflection step at the unit circle
   gives `H = −c κ w` on `𝔻`, and on `|w| < s` the field `G/π′ = −c κ w` is the rotation field
@@ -841,12 +858,16 @@ Prove (McMullen, Theorems 5.20 and 5.35; McMullen and Sullivan, §6):
 
 - **Finiteness.** `f` has at most `8d − 8` cycles of periodic Fatou components: at most
   `2d − 2` of attracting, superattracting or parabolic type, at most `4d − 4` of Siegel discs
-  (FatouComponentsOfRationalMaps §5.4) and at most `2d − 2` of Herman rings (§5.4). In
-  particular the set of periodic Fatou components is finite.
+  (FatouComponentsOfRationalMaps §5.4) and at most `2d − 2` of Herman rings (§5.4)
+  (`card_le_of_isFatouComponent`, stated for periodic components in pairwise different
+  cycles). In particular the set of periodic Fatou components is finite.
 - **Structure.** For every Fatou component `U` of `f` there are `m ≥ 0` and `p ≥ 1` such that
   `f^[m](U)` is a Fatou component with `f^[p](f^[m](U)) = f^[m](U)`, and `(f^[m](U), p)` is of
-  exactly one of the five types of FatouComponentsOfRationalMaps §5.1: attracting,
-  superattracting, parabolic, Siegel disc, Herman ring.
+  exactly one of the five types of FatouComponentsOfRationalMaps §5.1: attracting
+  (`IsAttractingBasin`), superattracting (`IsSuperattractingBasin`), parabolic
+  (`IsParabolicBasin`), Siegel disc (`IsSiegelDisc`), Herman ring (`IsHermanRing`); the
+  multipliers are those of `multiplier` and the rotation domains those of `IsRotationDomain`
+  (`exists_iterate_image_periodic_type`, which states that one of the five holds).
 - **Limits of orbits.** For every `z ∈ F(f)` the set of accumulation points of the orbit of
   `z` is an attracting or superattracting cycle, or a parabolic cycle, or a finite union of
   real-analytic Jordan curves in a cycle of Siegel discs or Herman rings, or the centre cycle
@@ -858,7 +879,7 @@ Prove (McMullen, Theorems 5.20 and 5.35; McMullen and Sullivan, §6):
   `n ∈ ℕ`, is uniformly equicontinuous for the uniformity `uniformSpaceOfCompactR1`
   (Mathlib's `UniformEquicontinuousOn`). Then for every `x ∈ Φ` the connected component
   `C = connectedComponentIn Φ x` satisfies `g^[m+p](C) = g^[m](C)` for some `m ≥ 0` and
-  `p ≥ 1`.
+  `p ≥ 1` (`exists_iterate_image_connectedComponentIn_eq`).
 
 The plain form is Sullivan's theorem with every definition unfolded: by
 FatouComponentsOfRationalMaps §0.1 the map `g` is a rational map of degree
@@ -885,9 +906,7 @@ ArithmeticDynamics §§2.18, 2.28a.
 ### Dependencies
 
 Layer 5 uses Layers 1 and 2, FatouComponentsOfRationalMaps Layers 0, 3 and 5,
-PlanarQuasiconformalMaps §§4.1, 5.1 and ArithmeticDynamics §§2.18, 2.28, 2.28a. It does not use
-Layers 3 and 4, and so neither the solutions `φ_μ` of the Beltrami equation nor the measurable
-Riemann mapping theorem.
+PlanarQuasiconformalMaps §§4.1, 5.1 and ArithmeticDynamics §§2.18, 2.28, 2.28a.
 
 ## Scope and ownership
 
@@ -910,15 +929,19 @@ The following belong elsewhere.
 - ArithmeticDynamics §§2.18, 2.28, 2.28a own the Fatou set and the definitions of Fatou
   component, periodic, eventually periodic and wandering component; §2.28b owns quadratic-like
   maps, their filled Julia sets and renormalization. This roadmap defines no Fatou-component
-  predicate, and its polynomial-like maps of degree 2 are the quadratic-like maps of §2.28b.
+  predicate of its own (`fatouSet`, `juliaSet` and `IsFatouComponent` in `Suggested.lean`
+  repeat §§2.18 and 2.28a), and its polynomial-like maps of degree 2 are the quadratic-like
+  maps of §2.28b.
 - FatouComponentsOfRationalMaps owns every statement about Fatou components proved without
   quasiconformal maps: images of components, Baker's lemma, the local theory at periodic
-  points, the five types and their classification, and the bounds on the cycles of components
-  other than Herman rings.
+  points, the five types (whose definitions `Suggested.lean` repeats) and their
+  classification, and the bounds on the cycles of components other than Herman rings.
 - PlanarQuasiconformalMaps owns Beltrami coefficients and their pullbacks, the solutions
   `φ_μ` and `v_μ`, Stoilow factorization, the conjugation theorem for invariant coefficients,
-  and the gluing and interpolation theorems. TeichmullerGeometry §7.4 owns the measurable
-  Riemann mapping theorem behind them.
+  and the gluing and interpolation theorems. TeichmullerGeometry §7.4 owns the definition of
+  quasiconformal maps and the measurable Riemann mapping theorem behind them.
+  `Suggested.lean` repeats, in the form PlanarQuasiconformalMaps gives them, the definitions of
+  Beltrami coefficients, quasiconformal maps, the pullback by a holomorphic map and `v_μ`.
 - The following are not part of this roadmap: Shishikura's sharp bounds (at most `2d − 2`
   nonrepelling cycles, at most `d − 2` cycles of Herman rings) and the surgery that turns
   Herman rings into Siegel discs; the Teichmüller space of a rational map and the description
@@ -952,6 +975,7 @@ The following belong elsewhere.
 All paths are relative to the Tau Ceti repository.
 
 - `TauCeti/Analysis/Complex/RiemannSurface/Degree.lean`: `TauCeti.RiemannSurface.degree`.
+- `TauCeti/Analysis/Sobolev/WeakDeriv/Basic.lean`: `TauCeti.HasWeakFDerivOn`.
 - `TauCeti/Analysis/Complex/Wirtinger/Weak.lean`: `TauCeti.HasWeakConjWirtingerDerivOn`.
   `TauCeti/Analysis/Complex/Wirtinger/Weyl.lean`:
   `TauCeti.HasWeakConjWirtingerDerivOn.differentiableOn`.
@@ -978,6 +1002,8 @@ All paths are relative to the Tau Ceti repository.
 
 ### From TauCetiRoadmap.PlanarQuasiconformalMaps
 
+- Conventions: Beltrami coefficients and quasiconformal maps of plane domains (after
+  TeichmullerGeometry §7.4).
 - §§2.2, 2.3: the calculus of complex dilatations; a quasiconformal map with coefficient zero
   is conformal. §3.2: the normalized solution `φ_μ` and uniqueness up to Möbius maps. §3.4:
   continuous and holomorphic dependence of `φ_μ` on parameters.
@@ -1019,7 +1045,10 @@ All paths are relative to the Tau Ceti repository.
   [arXiv:math/9201272](https://arxiv.org/abs/math/9201272): §17 (the Böttcher coordinate of a
   polynomial with connected filled Julia set).
 - M. Shishikura, *On the quasiconformal surgery of rational functions*, Ann. Sci. École Norm.
-  Sup. (4) 20 (1987), 1–29: §2, Corollary 2 and Theorem 3 (the sharp bounds).
+  Sup. (4) 20 (1987), 1–29: §2, Corollary 1 (at most `2d − 2` nonrepelling cycles, p. 5),
+  Corollary 2 (the cycles of periodic Fatou components, Herman rings counted twice, and the
+  Cremer cycles number at most `2d − 2`, p. 5; the sharp form of the count of §5.5) and
+  Theorem 3 (at most `d − 2` cycles of Herman rings, p. 6).
 - D. Sullivan, *Quasiconformal homeomorphisms and dynamics I: Solution of the Fatou–Julia
   problem on wandering domains*, Ann. of Math. (2) 122 (1985), 401–418.
 - Z. Ye, *Hyperbolic area of Fatou components and new proofs of no-wandering-domain theorems*,
@@ -1041,7 +1070,7 @@ All paths are relative to the Tau Ceti repository.
   families: points with a neighbourhood on which every sequence of iterates has a subsequence
   converging locally uniformly for the spherical metric. The route is the one of
   §§5.1 to 5.3: a reduction to a wandering component with injective iterates, its orbit
-  avoiding `∞` and the critical points; the coefficients `(k + 1) \overline{(z − a)}^k` on a
+  avoiding `∞` and the critical points; the coefficients `(k + 1) conj(z − a)^k` on a
   round disc for `0 ≤ k ≤ 2d + 1`, spread along the grand orbit; the solution of `∂̄v = μ` on
   the sphere by the Cauchy transform; the coboundary into the `(2d + 1)`-dimensional space of
   sections, without the quotient by `𝔰`; vanishing at repelling cycles; and the recognition
