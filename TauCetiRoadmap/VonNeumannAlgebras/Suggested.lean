@@ -55,9 +55,13 @@ Headline theorems of the README that are not statable at the pins, and the carri
   (`ContinuousLinearMap.holderL`), Koopman unitaries (`MeasureTheory.Lp.compMeasurePreservingₗᵢ`)
   and the completed tensor product would be a long ad hoc encoding. Group von Neumann algebras
   and their factoriality criterion are stated below.
-* Layer 9: formal degrees of discrete series and the covolume formula (no square-integrable
-  representation or formal degree, and the covolume formula is an identity between Layer 7
-  coupling dimensions).
+* Layer 9: the covolume formula `dim_(LΓ) H_π = d_π · covol(Γ)`, an identity between Layer 7
+  coupling dimensions. Its formal degree `d_π` is the pinned Tau Ceti's
+  `ContRepresentation.formalDegree`. Tau Ceti proves that a square-integrable irreducible unitary
+  representation of a unimodular group has one
+  (`ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`) and computes it for the
+  holomorphic discrete series (`TauCeti.formalDegree_holomorphicDiscreteSeriesContRepresentation`),
+  so neither is stated below.
 * Layer 10: the closed-operator form of Tomita–Takesaki theory (the Tomita operator
   `S = JΔ^{1/2}` and the imaginary powers `Δ^{it}` of the modular operator), the
   finite-dimensional identification `σ_t = Ad(h^{it})` and the Bost–Connes type III theorem.

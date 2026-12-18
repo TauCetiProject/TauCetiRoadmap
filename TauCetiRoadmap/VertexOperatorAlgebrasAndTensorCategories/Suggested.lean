@@ -8,12 +8,13 @@ acceptance targets and the canonical objects their signatures require.
 It is not an exhaustive checklist of the mathematics to develop.
 
 Mathlib's `HVertexOperator` and `VertexOperator` describe formal fields.
-The AffineLieAlgebras roadmap specifies the formal vertex-algebra state carrier
-`FormalVertexAxioms` and its full weak actions. That roadmap's Suggested file is
-a specification, not an importable library implementation. The headline targets
-here require the library realization of those objects, conformal VOA and module
-carriers, and full intertwiner interfaces. An arbitrary linear state-to-field
-map does not supply those axioms.
+TauCeti provides the formal vertex-algebra state carrier `FormalVertexAxioms`,
+its morphisms and full weak modules, including mode-stable restriction, quotient
+and pullback constructions. Reuse those existing library carriers. The headline
+targets here still require canonical conformal VOA data, admissible/ordinary/
+generalized module carriers and full intertwiner interfaces. The AffineLieAlgebras
+roadmap's Suggested file remains a specification, rather than an extra import.
+An arbitrary linear state-to-field map does not supply the required axioms.
 
 The headline targets require the following canonical mathematical objects:
 
