@@ -115,13 +115,14 @@ theorem card_le_of_isHermanRing {f : OnePoint ℂ → OnePoint ℂ}
   sorry
 
 /-- README 5.5, the structure theorem: every Fatou component is mapped by an iterate onto a
-periodic component of one of the types of the classification. -/
+periodic component of one of the five types of the classification. -/
 theorem exists_iterate_image_periodic_type {f : OnePoint ℂ → OnePoint ℂ}
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) (hd : 2 ≤ TauCeti.RiemannSurface.degree f)
     {U : Set (OnePoint ℂ)} (hU : IsFatouComponent f U) :
     ∃ m p : ℕ, 1 ≤ p ∧ f^[p] '' (f^[m] '' U) = f^[m] '' U ∧
-      (IsAttractingBasin f (f^[m] '' U) p ∨ IsParabolicBasin f (f^[m] '' U) p ∨
-        IsSiegelDisc f (f^[m] '' U) p ∨ IsHermanRing f (f^[m] '' U) p) := by
+      (IsAttractingBasin f (f^[m] '' U) p ∨ IsSuperattractingBasin f (f^[m] '' U) p ∨
+        IsParabolicBasin f (f^[m] '' U) p ∨ IsSiegelDisc f (f^[m] '' U) p ∨
+        IsHermanRing f (f^[m] '' U) p) := by
   sorry
 
 /-- README 5.5, the plain form of Sullivan's theorem. Let `P`, `Q` be coprime complex polynomials
