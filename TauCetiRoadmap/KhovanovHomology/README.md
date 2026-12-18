@@ -34,31 +34,33 @@ connected-sum formula.
 
 Tau Ceti supplies the floor: PD-codes, planarity, Reidemeister moves and the Jones polynomial;
 the resolution circles and the Frobenius algebra; the signed cube complex; and the normalized
-Khovanov complex with its homology and the Jones comparison. LinkDiagrams supplies the theory of
-diagrams that does not involve the invariant: circles, components, move words, marks, disc/band
-models and the local planar calculus, plane realizations, the relative labelled Reidemeister
-theorem in `ℝ³`, based connected sums, collared link cobordisms and movies of plane diagrams.
-GeometricTopology supplies Reidemeister's theorem, braid closures and the Jones value at `t = 1`
-(its Layer 4). DGAInfinity supplies the DG modules against which the connected-sum tensor product
-is compared, and AlgebraicTopology supplies the cellular Euler characteristic of a cobordism. Foams
-builds on the formal surface category constructed here.
+Khovanov complex with its homology and the Jones comparison. GeometricTopology supplies smooth
+links, diagrams and Reidemeister's theorem (its Layer 4) and collars and tubes (Layer 1); this
+roadmap proves their labelled, relative extension. DifferentialGeometry and ConformalMapping
+supply orientations, flows and Jordan separation for the plane geometry. DGAInfinity supplies the
+DG modules against which the connected-sum tensor product is compared, and AlgebraicTopology
+supplies the cellular Euler characteristic of a cobordism. Foams builds on the formal surface
+category constructed here.
 
 ## How to read the build
 
-Layers 2–3 are algebraic, built on the diagram combinatorics of LinkDiagrams Layer 1 (the circles,
-components and marks of a diagram and the local planar calculus of diagrams with boundary). Layer 2
-has the Frobenius object, circle tensors and the formal category of surfaces modulo the sphere,
-torus and four-tube relations; Layer 3 the signed cube complex, Khovanov homology, its Euler
-characteristic, and the complexes of diagrams with boundary with their closed evaluation. The plane
-geometry, the relative labelled Reidemeister theorem, link cobordisms and movies of plane diagrams
-are LinkDiagrams Layers 2 and 3. Layer 4 proves Reidemeister invariance, first for diagrams and then
-for smooth links. Layer 5 proves the coefficient, duality and symmetry theorems, the parity and
-Euler value, and the reduced and connected-sum theory. Layer 6 computes: the homology of finite free
-integral complexes through the Smith normal form, the small links, the torus links `T(2, m)` and the
-crossing-number application. Layer 7 proves the movie presentation of link cobordisms and the
-functoriality theorem. The Jones polynomial enters Layer 3 through Tau Ceti's state-sum definition,
-independently of its geometric invariance. Each subsection's *Needs:* line lists its inputs, so that
-a target proved by another route is not blocked behind an unrelated section.
+Layers 1–3 are combinatorial and algebraic. Layer 1 has the circles, components and marks of a
+diagram and the local planar calculus of diagrams with boundary; Layer 2 the Frobenius object,
+circle tensors and the formal category of surfaces modulo the sphere, torus and four-tube
+relations; Layer 3 the signed cube complex, Khovanov homology, its Euler characteristic, and the
+complexes of diagrams with boundary with their closed evaluation. Layer 8, the plane geometry,
+uses only Layer 1 and the differential-topology suppliers; it is placed before Layer 4, the first
+layer that uses it. Layer 8 realizes PD-codes in the plane and in `ℝ³`, builds a common
+finite-dimensional general-position and ambient-extension floor, and proves the relative labelled
+Reidemeister theorem. Layer 4 proves Reidemeister invariance, first for diagrams and then for
+smooth links. Layer 5 proves the coefficient, duality and symmetry theorems, the parity and Euler
+value, and the reduced and connected-sum theory. Layer 6 computes: the homology of finite free
+integral complexes through the Smith normal form, the small links, the torus links `T(2, m)` and
+the crossing-number application. Layer 7 proves the movie
+presentation of link cobordisms and the functoriality theorem. The Jones polynomial enters Layer 3
+through Tau Ceti's state-sum definition, independently of its geometric invariance. Each
+subsection's *Needs:* line lists its inputs, so that a target proved by another route is not
+blocked behind an unrelated section.
 
 The finished roadmap provides the full signed differential and crossing-reordering interface; the
 planarity and circle-set comparisons; all the local Reidemeister homotopies; the Jones identities
@@ -66,11 +68,8 @@ for nonempty and empty diagrams; the integral torsion and reduced examples; the 
 coefficient, Künneth and mirror Hom/Ext comparisons; and a boundary-fixed projective cobordism
 functor respecting every movie relation.
 
-In the former numbering of this roadmap, sections K2, K3, K4, K5, K6 and K7 are now Layers 2, 3,
-4, 5, 6 and 7. The diagram theory formerly here is the LinkDiagrams roadmap: K1 and Layer 1 are
-its Layer 1 (same section numbers), the planar move relation of §4.2 is its §1.9, G and Layer 8
-are its Layer 2 (§8.k is its §2.k), §4.3 is its §2.9, §5.10 is its §2.10, and §§7.1–7.4 are its
-§§3.1–3.4.
+In the former numbering of this roadmap, sections K1, K2, K3, K4, K5, K6 and K7 are now Layers 1,
+2, 3, 4, 5, 6 and 7, and section G is now Layer 8.
 
 ## Conventions
 
@@ -129,6 +128,256 @@ are its Layer 2 (§8.k is its §2.k), §4.3 is its §2.9, §5.10 is its §2.10, 
    namespace `TauCetiRoadmap.KhovanovHomology`; every other target of this roadmap is described in
    prose. Library declarations are written with their full names.
 
+## Layer 1: resolution circles and local planar calculus
+
+### 1.1 Resolution circles of a state
+
+For a state `s : Fin n → Bool` of a PD-code `D`, the crossing-bearing circles are
+`TauCeti.PDCode.CrossingCircle D s`, the quotient of the half-edges by the equivalence relation
+generated by `TauCeti.PDCode.CircleStep D s`, which follows either the arc matching `D.edgePair`
+or the smoothing `D.smoothingTurn (D.smoothingChoice s)`. The resolution circles are
+`TauCeti.PDCode.ResolvedCircle D s`, the crossing-bearing circles together with
+`Fin D.crossinglessComponentCount`, one label for each crossing-free component. The facts used
+below are Tau Ceti's:
+
+- the circle type is finite with decidable equality, and two half-edges give the same circle
+  exactly when they are related by the generated relation, independently of the representatives;
+- `TauCeti.PDCode.crossingCircleEquiv` identifies the crossing-bearing circles with the directed
+  traversal classes of `TauCeti.PDCode.statePerm D s` modulo reversal; reversal has no fixed class
+  (`TauCeti.PDCode.isPerfectMatching_stateCycleReversal`, using both perfect matchings), so every
+  circle, the degenerate circles through two half-edges included, carries exactly two directed
+  cycles (`TauCeti.PDCode.two_mul_card_crossingCircle`);
+- the number of resolution circles is the native loop count,
+  `TauCeti.PDCode.card_resolvedCircle : Fintype.card (D.ResolvedCircle s) = D.stateLoopCount s`,
+  and it is at least one when `D` has a crossing (`TauCeti.PDCode.one_le_card_resolvedCircle`).
+
+*Needs:* Tau Ceti `TauCeti.PDCode.CircleStep`, `TauCeti.PDCode.CrossingCircle`,
+`TauCeti.PDCode.ResolvedCircle`, `TauCeti.PDCode.crossingCircleEquiv`,
+`TauCeti.PDCode.two_mul_card_crossingCircle`, `TauCeti.PDCode.card_resolvedCircle`,
+`TauCeti.PDCode.one_le_card_resolvedCircle`.
+
+**Checks.**
+- For the closure of the positive two-strand braid `σ₁³` (the right-handed trefoil, three
+  positive crossings), the all-`A` state has two circles, each state with one `B`-smoothing has
+  one, each state with two has two, and the all-`B` state has three. A count of directed traversal
+  cycles instead of circles would give four and six at the two extreme states.
+- For the one-crossing kink, the smoothing that cuts off the loop has two circles and the other
+  has one. The cut-off loop meets only two half-edges, joined both by an arc and by the
+  smoothing; both of its directed cycles are fixed points of the state permutation, and it is one
+  circle, not two.
+
+### 1.2 Transport of circles
+
+A transport of resolution circles is Tau Ceti's `TauCeti.PDCode.SmoothingEquiv D s D' s'`: a
+bijection of half-edges intertwining the arc matchings and the smoothings, with a bijection of the
+crossing-free labels. It has identities, inverses and composites
+(`TauCeti.PDCode.SmoothingEquiv.refl`, `.symm`, `.trans`) with their laws, and it induces the
+bijection of resolution circles `TauCeti.PDCode.SmoothingEquiv.resolvedCircleCongr`, compatible
+with identities, inverses and composites and with the circles through each crossing. Its
+instances cover relabelling of half-edges and crossings (`TauCeti.PDCode.SmoothingEquiv.relabel`),
+reading a crossing from another slot (`TauCeti.PDCode.SmoothingEquiv.rotateCrossing`), the mirror,
+which exchanges each state with its complement (`TauCeti.PDCode.SmoothingEquiv.mirror`), and
+permutations of the crossing-free labels (`TauCeti.PDCode.SmoothingEquiv.crossinglessPerm`); the
+same transports for all states at once are `TauCeti.PDCode.ResolutionEquiv`, and disjoint union is
+`TauCeti.PDCode.disjointUnionResolvedCircleEquiv`. Every adapter to an actual diagram in this
+roadmap supplies the bijection of crossing-free circles explicitly, as the structure requires.
+
+*Needs:* Tau Ceti `TauCeti.PDCode.SmoothingEquiv` and its instances listed above,
+`TauCeti.PDCode.ResolutionEquiv`, `TauCeti.PDCode.disjointUnionResolvedCircleEquiv`.
+
+**Checks.**
+- The mirror transport pairs the state `s` of `D` with the complementary state of the mirror. For
+  the trefoil of §1.1, the all-`A` state of `D` (two circles) is carried to the all-`B` state of the
+  mirror, which also has two circles; a transport keeping the state would compare two circles
+  with the three of the mirror's all-`A` state, and no bijection exists.
+
+### 1.3 Link components and words of moves
+
+The components of an oriented PD-code are Tau Ceti's `TauCeti.OrientedPDCode.Component`: the
+classes of outgoing half-edges under `TauCeti.OrientedPDCode.componentPermOutgoing`, together with
+the crossing-free labels; their number is the native component count
+(`TauCeti.OrientedPDCode.card_component`). They are transported by
+`TauCeti.OrientedPDCode.componentEquiv`, with identities and composites, and in particular along
+relabelling and mirror (`TauCeti.OrientedPDCode.relabelComponentEquiv`,
+`TauCeti.OrientedPDCode.mirrorComponentEquiv`). The crossing-free labels are decorated by
+`TauCeti.OrientedPDCode.CrossinglessLabeling`, a function to `Bool` whose multiset is the
+orientation multiset `crossinglessComponents`; such labellings exist, and any two differ by a
+permutation of the labels.
+
+Construct component bijections for every generator of `TauCeti.OrientedPDCode.IsReidemeisterMove`:
+relabelling, reading a crossing from another slot, the first move on an arc
+(`TauCeti.OrientedPDCode.reidemeisterOne`) and on a crossing-free circle
+(`TauCeti.OrientedPDCode.adjoinKink`), the second move between two arcs, an arc and a circle, and
+two circles (`TauCeti.OrientedPDCode.insertClasp`, `TauCeti.OrientedPDCode.insertCircleClasp`,
+`TauCeti.OrientedPDCode.adjoinTwoCircleClasp`), and the third move
+(`TauCeti.OrientedPDCode.reidemeisterThree`). The moves that turn a crossing-free circle into a
+crossing-bearing component carry that circle's label to the new component's traversal class.
+Prove the identity and composition laws.
+
+Define the *move data* of a generator: the generator together with all its parameters (the
+half-edges, Booleans, the clasp's face or component witness, the triangle hypothesis). Define finite
+*move words*, sequences of move data traversed forwards or backwards with matching endpoints, with
+a forgetful map to `TauCeti.OrientedPDCode.IsReidemeisterMove` on each letter and to
+`TauCeti.OrientedPDCode.ReidemeisterEquiv` on each word; prove that every Reidemeister equivalence
+is the image of a word. Component transports, and later the complex transports of Layer 4, are
+defined on words and keep the chosen data and path. Layer 8 supplies the realized plane geometry,
+orientations and component data; Layer 4 constructs the comparison words between native moves and
+supported plane events.
+
+*Needs:* Tau Ceti `TauCeti.OrientedPDCode.Component`, `TauCeti.OrientedPDCode.componentEquiv`,
+`TauCeti.OrientedPDCode.CrossinglessLabeling`, `TauCeti.OrientedPDCode.IsReidemeisterMove` and its
+constructors, `TauCeti.OrientedPDCode.ReidemeisterEquiv`; Mathlib `Relation.EqvGen`.
+
+**Checks.**
+- The first move on a crossing-free circle replaces a crossing-free component by a
+  crossing-bearing one: the component count stays one, while the crossing-free count drops from
+  one to zero. A component bijection that sent crossing-free labels to crossing-free labels
+  would have no target.
+- The trefoil closure of §1.1 has one component and the closure of `σ₁²` (the Hopf link) has two:
+  `TauCeti.OrientedPDCode.componentPermOutgoing` has one and two orbits.
+
+### 1.4 Marks and based moves
+
+A mark on a PD-code is Tau Ceti's `TauCeti.PDCode.Mark D`: an arc, given by a half-edge up to the
+arc matching (`TauCeti.PDCode.Mark.onArc`), or a crossing-free label
+(`TauCeti.PDCode.Mark.onCircle`). In each state it selects the resolution circle through it,
+`TauCeti.PDCode.Mark.resolvedCircle`, compatibly with saddles, transports
+(`TauCeti.PDCode.SmoothingEquiv.markCongr`) and disjoint unions.
+
+Construct *based moves*: move data (§1.3) together with a mark on the source, and the transported
+mark on the target, given explicitly for every generator, including the position of the mark when
+a move subdivides the marked arc (the first move on an arc and the second move cut arcs into
+pieces; the mark goes to a specified piece). Construct the *slide* comparison of two marks on the
+two arcs meeting at a crossing along one strand, as data used by §5.9. Prove the identity and
+composition laws for based words. Layer 8 supplies the comparison of a mark with a point of the
+realized link.
+
+*Needs:* §1.3; Tau Ceti `TauCeti.PDCode.Mark`, `TauCeti.PDCode.Mark.resolvedCircle`,
+`TauCeti.PDCode.SmoothingEquiv.markCongr`.
+
+### 1.5 Adjacent states, merges and splits
+
+For two states `s`, `t` that differ exactly at the crossing `c`, the circles through `c` are
+`TauCeti.PDCode.circlesAt D s c`, at most two of them, two exactly when slots `0` and `2` of `c`
+lie on different circles (`TauCeti.PDCode.card_circlesAt_eq_two_iff`). The circles avoiding `c`
+are identified across the edge by `TauCeti.PDCode.unchangedCircleEquiv`, and the saddle
+correspondence `TauCeti.PDCode.saddleResolvedCircleMap` maps the circles of `s` onto those of `t`.
+Three exterior pairings of the four endpoints at `c` are possible: two circles merge, one circle
+splits, or, for a nonplanar code, one circle becomes one circle; at most three circles pass
+through `c` in the two smoothings together
+(`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`). For a planar code, defined by the
+Euler characteristic of its ribbon graph, every cube edge is a merge or a split
+(`TauCeti.PDCode.IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two`), the circle count
+changes by exactly one along it, and the parity of `#B-smoothings + #circles` is the same at every
+vertex (`TauCeti.PDCode.IsPlanar.card_false_add_stateLoopCount_mod_two_eq`). The finite
+combinatorial characterization of planarity is Tau Ceti's as well: a connected code is planar
+exactly when the bands of a spanning-tree contraction of its ribbon graph do not interleave
+(`TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`), from the boundary-count lemmas for
+one-vertex chord diagrams (two interleaved bands have one boundary cycle, and each further band
+raises the count by at most one, so `m` bands with an interleaved pair have fewer than `m + 1`
+boundary cycles).
+
+*Needs:* §1.1; Tau Ceti `TauCeti.PDCode.circlesAt`, `TauCeti.PDCode.unchangedCircleEquiv`,
+`TauCeti.PDCode.saddleResolvedCircleMap`,
+`TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`,
+`TauCeti.PDCode.IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two`,
+`TauCeti.PDCode.IsPlanar.card_false_add_stateLoopCount_mod_two_eq`,
+`TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`.
+
+**Checks.**
+- The one-crossing code whose two arcs join opposite slots (`0` with `2`, `1` with `3`) has one
+  vertex, two edges and one face, so Euler characteristic `0`, and is not planar. Each of its two
+  states has exactly one circle, so its only cube edge is a one-to-one change: the third exterior
+  pairing, which a definition of the edge maps by "merge if the count drops, split otherwise"
+  would misread as a split.
+- In the trefoil of §1.1 every edge changes the circle count by one, and `#B + #circles` is
+  `0 + 2`, `1 + 1`, `2 + 2`, `3 + 3`, always even.
+
+### 1.6 Disc/band models of planar codes
+
+On each connected component of the ribbon graph of a planar code, contract a spanning tree
+(`TauCeti.PDCode.nonempty_spanningTreeContraction`), retaining the cyclic orders, boundary cycles
+and the inverse vertex-expansion data. The contracted one-vertex chord diagram is noncrossing
+(§1.5); construct its planar *disc/band model*, a disc with untwisted bands attached along
+noninterleaved boundary arcs, and expand the tree again, obtaining a disc/band model of the whole
+code whose boundary cycles are the faces. Prove that smoothing a crossing and the local
+exterior-matching dictionary of §1.5 preserve this model.
+
+These models are the local diagram carriers. An *open model* is a finite piecewise-affine
+realization in an oriented closed disc, with labelled ports on its boundary in a specified cyclic
+order and standard boundary collars; its arcs meet the boundary exactly at the ports, each
+crossing patch contains exactly its prescribed transverse double point with its over/under label,
+and the remaining arc interiors and isolated circles are embedded and pairwise disjoint. Prove
+the gluing, relabelling and full-resolution comparisons for these finite models. The case of
+empty boundary is the finite PL plane-diagram carrier. Layer 8 compares these models with
+arbitrary generic smooth diagrams.
+
+*Needs:* §1.5; Tau Ceti `TauCeti.PDCode.nonempty_spanningTreeContraction`,
+`TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`, `TauCeti.PDCode.toPermutationTriple`;
+Mathlib affine maps and convex hulls in `ℝ²`.
+
+**Checks.**
+- The standard trefoil code is connected with three crossings, so its ribbon graph has three
+  vertices and six edges; a spanning tree has two edges, and the contracted chord diagram has four
+  bands and five boundary cycles, the five faces of the trefoil diagram (`3 − 6 + 5 = 2`). Four
+  bands with an interleaved pair would have at most three boundary cycles.
+
+### 1.7 Partial resolution and vertex resolution
+
+Define partial resolution at a selected crossing in the local calculus of §1.6, with its
+unoriented finite arc and boundary data, and prove its compatibility with the complete state
+smoothing of §1.1 and that it preserves the disc/band model. After every other crossing has been
+resolved, prove the four-endpoint consequence: for a planar code the exterior pairing at a cube
+edge is never the opposite-slot pairing. This is the local form of the merge-or-split theorem of
+§1.5 that the planar saddle constructions use.
+
+The vertex resolution, which removes a crossing, is Tau Ceti's
+`TauCeti.PDCode.resolveCrossing D c t`: for a crossing `c` of a `PDCode (n + 1)` and a smoothing
+`t` it is a `PDCode n`, with the degree-two vertices suppressed, every newly detached
+crossing-free circle counted (`TauCeti.PDCode.detachedCircleCount`), and the remaining crossings
+relabelled by `c.succAbove`; it is planar when `D` is (`TauCeti.PDCode.IsPlanar.resolveCrossing`),
+and its resolution circles are those of the corresponding states of `D`
+(`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`). Layer 5 owns the orientation choices of the
+oriented skein inputs.
+
+*Needs:* §§1.5–1.6; Tau Ceti `TauCeti.PDCode.resolveCrossing`,
+`TauCeti.PDCode.detachedCircleCount`, `TauCeti.PDCode.IsPlanar.resolveCrossing`,
+`TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`.
+
+### 1.8 The local planar calculus
+
+Build a finite local planar calculus: objects are finite sets of boundary endpoints with a cyclic
+order; a diagram is an open model of §1.6, its crossingless resolutions are matchings of the
+endpoints together with isolated circles; diagrams compose by gluing along matched boundary
+pieces, and a closed diagram arises from an arbitrary exterior planar closure. Prove that the
+circle construction of §1.1 and the saddle correspondences of §1.5 commute with closure and with
+gluing. Prove the gluing comparison of the vertex resolution of §1.7: the vertex resolution of a
+code at a crossing `c` is the closure of the partial resolution of the one-crossing disc around
+`c`. Classify the local configurations used later: the two-crossing face configurations of Layer 3
+and the one-, two- and three-crossing configurations of the Reidemeister moves in Layer 4. Layer 8
+compares these models with actual smooth plane diagrams and proves each matching and cyclic-order
+dictionary.
+
+*Needs:* §§1.5–1.7; Tau Ceti `TauCeti.PDCode.resolveCrossing` for the gluing comparison.
+
+**Checks.**
+- Four endpoints on the boundary of a disc have two crossingless matchings. Closing one of them
+  by the same matching in the exterior disc gives two circles, and closing it by the other gives
+  one: the circles are the cycles of the glued matching. Counting the arcs of one half instead
+  gives two in both cases.
+
+### Examples
+
+- The closure of `σ₁³`, of `σ₁²` and of `σ₁` on two strands: one, two and one components; their
+  cube edges are all merges or splits.
+- The one-crossing nonplanar code of §1.5, whose single cube edge is neither a merge nor a split.
+
+### Dependencies
+
+Tau Ceti: PD-codes and oriented PD-codes, planarity through the Euler characteristic and the
+chord-diagram criterion, resolution circles, their transports, components and marks, the
+adjacent-state analysis and vertex resolution. Mathlib: quotients, finite types, equivalence
+relations generated by a relation, and affine geometry of `ℝ²`.
 
 <a id="k2-the-rank-two-frobenius-object-and-circle-tensors"></a>
 
@@ -227,18 +476,18 @@ the graded tensor acting by reindexing.
 
 ### 2.4 Merge and split maps on resolutions
 
-Along a cube edge of a planar code (LinkDiagrams §1.5) the edge map is Tau Ceti's
-`TauCeti.PDCode.resolutionEdgeMap`: the merge `TauCeti.PDCode.resolutionMergeMap` (multiplication on
-the two merged factors) or the split `TauCeti.PDCode.resolutionSplitMap` (comultiplication on the
-split factor), the identity on the other factors through the unchanged-circle correspondence. Both
-have quantum degree `−1`. Because they are defined along the saddle map of circle sets, they do not
-depend on representatives, circle orders or tensor parenthesizations; they are compatible with the
-transports of LinkDiagrams §1.2 and with base change; and the two routes around every square face of
-the cube agree, in all merge, split and mixed configurations
+Along a cube edge of a planar code (§1.5) the edge map is Tau Ceti's
+`TauCeti.PDCode.resolutionEdgeMap`: the merge `TauCeti.PDCode.resolutionMergeMap` (multiplication
+on the two merged factors) or the split `TauCeti.PDCode.resolutionSplitMap` (comultiplication on
+the split factor), the identity on the other factors through the unchanged-circle
+correspondence. Both have quantum degree `−1`. Because they are defined along the saddle map of
+circle sets, they do not depend on representatives, circle orders or tensor parenthesizations;
+they are compatible with the transports of §1.2 and with base change; and the two routes around
+every square face of the cube agree, in all merge, split and mixed configurations
 (`TauCeti.PDCode.resolutionEdgeMap_comp_resolutionEdgeMap_comm`), with the unaffected circles
 retained.
 
-*Needs:* §2.3; LinkDiagrams §1.5; Tau Ceti `TauCeti.PDCode.resolutionEdgeMap`,
+*Needs:* §§1.2, 1.5, 2.3; Tau Ceti `TauCeti.PDCode.resolutionEdgeMap`,
 `TauCeti.PDCode.resolutionMergeMap`, `TauCeti.PDCode.resolutionSplitMap`,
 `TauCeti.PDCode.resolutionEdgeMap_comp_resolutionEdgeMap_comm`.
 
@@ -249,10 +498,10 @@ retained.
 
 ### 2.5 Formal surface presentations
 
-For each finite, cyclically ordered, based set `B` of boundary ports, construct the integral *formal
-local cobordism category*. Its objects are the finite planar crossingless arc-and-circle diagrams
-with boundary `B` (LinkDiagrams §1.8), with their plane placement and boundary collars. Its
-morphisms are finite combinatorial presentations of abstract surfaces with these marked boundaries,
+For each finite, cyclically ordered, based set `B` of boundary ports, construct the integral
+*formal local cobordism category*. Its objects are the finite planar crossingless arc-and-circle
+diagrams with boundary `B` (§1.8), with their plane placement and boundary collars. Its morphisms
+are finite combinatorial presentations of abstract surfaces with these marked boundaries,
 generated by the planar identity, birth, death and untwisted saddle templates, and retaining the
 seam and collar orientation data that keep them in the orientable, planar-surgery-generated
 category. Every template and composite carries finite triangle adjacency tables with labelled
@@ -277,7 +526,7 @@ boundary collars.
 These are two-dimensional relations between surface presentations, established before the movie
 theorem.
 
-*Needs:* LinkDiagrams §1.8; Mathlib `CategoryTheory.Category`, finite types.
+*Needs:* §1.8; Mathlib `CategoryTheory.Category`, finite types.
 
 ### 2.6 The formal Euler characteristic
 
@@ -342,7 +591,7 @@ biproducts.
 
 ### Dependencies
 
-LinkDiagrams §§1.5 and 1.8. Tau Ceti: the Khovanov coalgebra on the dual numbers with its Frobenius
+Layer 1 (§§1.5 and 1.8). Tau Ceti: the Khovanov coalgebra on the dual numbers with its Frobenius
 structure, quantum grading and graded maps, circle tensors with their basis, merge and split, and
 the merge and split maps on resolutions with their face relations. Mathlib: dual numbers,
 coalgebras and the Frobenius class, piecewise tensor products, graded objects and their monoidal
@@ -417,16 +666,16 @@ cochain support in `[−n₋, n₊]` (`TauCeti.OrientedPDCode.khovanovComplex_is
 the cube of resolutions along a ring map (`TauCeti.PDCode.resolutionCubeBaseChangeIso`). All
 circle, merge, split, complex and differential statements carry the planarity hypothesis.
 
-*Needs:* §§2.4, 3.1; LinkDiagrams §1.5; Tau Ceti `TauCeti.PDCode.resolutionCube`,
+*Needs:* §§1.5, 2.4, 3.1; Tau Ceti `TauCeti.PDCode.resolutionCube`,
 `TauCeti.PDCode.khovanovBracket`, `TauCeti.OrientedPDCode.khovanovComplex`,
 `TauCeti.OrientedPDCode.khovanovComplexShiftIso`, `TauCeti.OrientedPDCode.ι_khovanovComplex_d`,
 `TauCeti.PDCode.resolutionCubeBaseChangeIso`.
 
 **Checks.**
-- For the right-handed trefoil closure of LinkDiagrams §1.1 (`n₊ = 3`, `n₋ = 0`) the integral ranks
-  of the cochain modules, summed over quantum degrees, are `4, 6, 12, 8` in degrees `0, 1, 2, 3`:
-  the states with `0, 1, 2, 3` `B`-smoothings have `2, 1, 2, 3` circles, and there are `1, 3, 3, 1`
-  of them. Their alternating sum `4 − 6 + 12 − 8 = 2` is the value at `q = 1` of §5.6.
+- For the right-handed trefoil closure of §1.1 (`n₊ = 3`, `n₋ = 0`) the integral ranks of the
+  cochain modules, summed over quantum degrees, are `4, 6, 12, 8` in degrees `0, 1, 2, 3`: the
+  states with `0, 1, 2, 3` `B`-smoothings have `2, 1, 2, 3` circles, and there are `1, 3, 3, 1` of
+  them. Their alternating sum `4 − 6 + 12 − 8 = 2` is the value at `q = 1` of §5.6.
 - A normalization with cochain degree `|S| + n₋` instead would put the left-handed trefoil
   (`n₋ = 3`) in degrees `3` to `6`, and the mirror duality of §5.4 would fail.
 
@@ -515,11 +764,11 @@ invariance of the polynomial and its value at `t = 1` (§4.5), from which §5.6 
 ### 3.6 Formal complexes of diagrams with boundary
 
 Construct the finite open-diagram carrier from the finite PL embeddings in the oriented disc of
-LinkDiagrams §1.6: exactly the marked boundary ports in their cyclic order, boundary collars and the
-specified crossing patches, retaining local crossing signs, component data and the boundary marking.
-Prove the empty-boundary comparison with the closed PL carrier of LinkDiagrams §1.6. Construct its
-normalized finite formal cube and bounded cochain complex in the native `CochainComplex` category of
-the degree-zero additive envelope of §2.8, with the `A`-to-`B` convention, cube signs and quantum
+§1.6: exactly the marked boundary ports in their cyclic order, boundary collars and the specified
+crossing patches, retaining local crossing signs, component data and the boundary marking. Prove
+the empty-boundary comparison with the closed PL carrier of §1.6. Construct its normalized finite
+formal cube and bounded cochain complex in the native `CochainComplex` category of the
+degree-zero additive envelope of §2.8, with the `A`-to-`B` convention, cube signs and quantum
 shifts of the conventions.
 
 Construct planar insertion of these complexes by finite totalization, with differential sign
@@ -538,7 +787,7 @@ permutation the constant `(-1)^(Σ_(inverted pairs i,j) aᵢ aⱼ)`. Prove compo
 coherence with these constants, rather than identifying raw cube reordering with normalized
 Koszul braiding.
 
-*Needs:* §§2.8, 3.1; LinkDiagrams §§1.6, 1.8; Mathlib `CochainComplex`, `HomologicalComplex₂.total`.
+*Needs:* §§1.6, 1.8, 2.8, 3.1; Mathlib `CochainComplex`, `HomologicalComplex₂.total`.
 
 **Checks.**
 - Two one-crossing blocks with `n₋ = 1` each, inserted in this order: on the state with both
@@ -593,7 +842,7 @@ complexes of §3.2 (Bar-Natan, *Khovanov's homology for tangles and cobordisms*,
 
 ### Dependencies
 
-Layer 2; LinkDiagrams §§1.5, 1.6, 1.8. Tau Ceti: the signed cube complex with its mapping-cone,
+Layers 1 (§§1.5, 1.6, 1.8) and 2. Tau Ceti: the signed cube complex with its mapping-cone,
 reordering and dual constructions; the cube of resolutions, the bracket, the normalized complex,
 its support, base change and homology; the enhanced state sum, the graded Euler characteristic and
 the Jones comparison; the Koszul braiding of cochain complexes. Mathlib: cochain complexes and
@@ -601,6 +850,223 @@ their homology, graded objects with their total object and monoidal structure, a
 `CategoryTheory.Mat_`. The Jones polynomial enters only through Tau Ceti's state-sum definition.
 
 <a id="g-plane-geometry-relative-extension-and-smooth-link-comparison"></a>
+
+## Layer 8: plane geometry, relative extension and smooth link comparison
+
+This layer uses only Layer 1 and the differential-topology suppliers, and comes before Layer 4 in
+the build. Its smooth links are Tau Ceti's `TauCeti.SmoothLinkEmbedding I M n` (the empty link
+included) with the simultaneous ambient-isotopy relation `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`;
+component labels and orientations are transported explicitly, and one simultaneous
+ambient-isotopy witness serves the whole finite family. The ambient space of the classical
+comparisons is `ℝ³`; its inclusion in `S³` is an explicit chart comparison, with the avoidance data
+of §7.2.
+
+### 8.1 Plane realizations of PD-codes
+
+Construct the smooth plane-diagram adapter from the finite PL models of §1.6: a realized plane
+diagram is a native code together with an actual finite realization of its arcs and crossing
+patches in `ℝ²`, compatible with the cyclic orders and the over/under data. The spatial projection
+is `(x, y, z) ↦ (x, y)`, and at a crossing the strand with larger `z` is over. Prove the
+crossing-sign dictionary in these coordinates (a crossing is positive exactly when the determinant
+of the over-strand and under-strand directions is positive), with its comparison with
+GeometricTopology's presentation interface and with the native `TauCeti.rightHandedTrefoilPDCode`.
+Require exactly the recorded transverse double points, with no other intersections, triple points
+or tangencies; away from the crossing patches the realized arcs and isolated circles are disjoint.
+
+Prove the equivalence of these realizations with generic smooth immersions of the finite oriented
+circle family, after a controlled smoothing. Construct relative polygonalization and smoothing of
+the finitely many arcs, by compactness and GeometricTopology's Layer 1 tubular charts, preserving
+the crossing patches, the isolated-circle labels and the actual complement regions. The
+polygonal-to-smooth comparison uses continuous or PL ambient isotopies and keeps a chosen
+controlled smooth rounding; smooth ambient isotopies between two roundings come from the relative
+extension of §8.5.
+
+*Needs:* §1.6; GeometricTopology Layer 1 (tubular neighbourhoods) and Layer 4 (diagram
+presentations); Tau Ceti `TauCeti.OrientedPDCode`, `TauCeti.OrientedPDCode.crossingSign`,
+`TauCeti.rightHandedTrefoilPDCode`; Mathlib `EuclideanSpace ℝ (Fin 2)`, smooth immersions.
+
+**Checks.**
+- An over-strand along `(1, 0)` at height `z = 1` crossing an under-strand along `(0, 1)` at
+  `z = 0` has determinant `1` and is positive; exchanging the heights makes it negative. A
+  dictionary taking the strand with smaller `z` as over would reverse every sign and realize
+  `TauCeti.rightHandedTrefoilPDCode`, of writhe `3`, as a left-handed trefoil.
+
+### 8.2 Complement regions, faces and orientation
+
+Using ConformalMapping's Layer 5 Jordan separation and filled-hull theory (`TauCeti.filledHull`),
+construct the finite dictionary between a realized polygonal diagram, its plane graph and its
+complement regions, with the PL-disc and boundary-orientation comparisons. Construct finite
+diagonal (ear) triangulations of polygonal regions and their cell refinements from that
+separation theorem. For a connected crossing-bearing component identify the native face cycles
+(`TauCeti.PDCode.face`) with its complement regions; for disconnected diagrams keep the
+containing-region and nesting data instead of identifying individual face cycles with global
+regions. Bridges, loops, parallel edges and isolated circles are included.
+
+A simple oriented polygonal circle with vertices `v₁, …, vₖ` is *counterclockwise* when its signed
+shoelace sum `Σ det(vᵢ, vᵢ₊₁)` is positive in the standard orientation of `ℝ²`. Prove that the sum
+never vanishes, changes sign under reversal, and is invariant under cyclic relabelling and
+subdivision, and prove the boundary-orientation dictionary. Define the counterclockwise convention
+for controlled smooth roundings by transport and prove its independence of the admissible rounding.
+Keep the unbounded region and the relative placement and nesting of split components and
+crossing-free circles, described through the realized complement, the empty diagram and its
+unbounded region included. Export the forgetful map to the native code, the component labels, the
+outer-face dictionary for crossing-bearing components, and transport under actual plane ambient
+isotopies; when a relabelling or a slot rotation is realized geometrically, keep the actual
+ambient-isotopy witness.
+
+*Needs:* §8.1; ConformalMapping Layer 5 (Jordan separation, filled hulls); Tau Ceti
+`TauCeti.filledHull`, `TauCeti.PDCode.face`; Mathlib `Matrix.det`, `Finset.sum`.
+
+**Checks.**
+- The square `(0,0), (1,0), (1,1), (0,1)` has shoelace sum `0 + 1 + 1 + 0 = 2 > 0` and is
+  counterclockwise; reversed, the sum is `−2`. Subdividing the edge from `(1,0)` to `(1,1)` at
+  `(1, ½)` replaces `det((1,0),(1,1)) = 1` by `½ + ½`.
+
+### 8.3 Orientation bits of crossing-free circles
+
+For every native circle constructor (Tau Ceti's `TauCeti.OrientedPDCode.adjoinCircle`, the circle
+moves `TauCeti.OrientedPDCode.adjoinKink`, `TauCeti.OrientedPDCode.insertCircleClasp`,
+`TauCeti.OrientedPDCode.adjoinTwoCircleClasp`, and the braid closure of §8.7), prove the
+translation of its orientation bit from its outgoing-slot orientation data, its local frame and the
+placement of its bounded side. In the arc-left-to-right circle-clasp frame, with the first slot
+`0` west and the second slot `1` west, `o = true` traverses the upper arc left to right and the
+lower arc right to left: the small-lune circle is clockwise, while the enclosing-circle placement
+is counterclockwise; for `o = false` both conclusions are reversed. Every comparison between
+constructor parameters and plane-adapter bits keeps the placement data. Construct the orientation
+translations and component maps for each supported geometric event, keeping the unaffected
+component bijections and the explicit changed-component incidences. This layer owns these frame,
+bit and placement dictionaries; Layer 4 owns their comparison words with native moves. A raw native
+circle generator need not be a single supported plane second-move event in every chosen
+realization. Construct explicit geometric comparison movies for changes of the outer region or of
+the nesting of components.
+
+*Needs:* §§1.3, 8.2; Tau Ceti `TauCeti.OrientedPDCode.adjoinCircle` and the circle-move
+constructors.
+
+### 8.4 Relative general position
+
+Construct a common finite-dimensional relative general-position floor for the one-parameter link
+comparison of §8.6 and the two-parameter movie comparison of §7.5. For each fixed finite jet
+order and sheet bound, construct the finite-jet and multijet evaluation maps for compact smooth
+families of the given link or surface embeddings; the collision strata and normal forms specific to
+each theorem are constructed in its own section. Build finite polynomial and bump perturbations in
+one common finite-dimensional parameter space for those bounds, and prove that evaluation is a
+submersion at every distinct-point configuration, deriving the polynomial degree bound by finite
+jet interpolation at those points (Golubitsky–Guillemin, *Stable Mappings and Their
+Singularities*, §II.4, Theorem 4.13, for multijet transversality).
+
+Exhaust the critical and failure loci in countably many configuration charts by compact pieces.
+Construct each bad-stratum incidence manifold and its projection to the parameter space, and prove
+that failure of slice transversality is equivalent to criticality of the projection. Apply Tau
+Ceti's Morse–Sard theorem `TauCeti.interior_image_criticalPoints_eq_empty` on these
+finite-dimensional charts, with the sufficient regularity bound `dim(source)² + 1`, met by
+smoothness; compact critical pieces then have closed images with empty interior, hence nowhere
+dense. Apply finite-dimensional Baire (`dense_iInter_of_isOpen`) to obtain one generic parameter in
+every sufficiently small parameter ball, simultaneously for all the configuration charts. Treat
+coincident-point strata and mixed configurations with prescribed collar jets separately, checking
+the corresponding relative transversality conditions. Construct the local projection and family
+adapters against native smooth charts, bump functions, and the finite-dimensional implicit-function
+and Sard theorems with their actual hypotheses. This floor is entirely finite-dimensional and
+independent of the Khovanov maps and movie relations.
+
+*Needs:* Tau Ceti `TauCeti.interior_image_criticalPoints_eq_empty`; Mathlib
+`dense_iInter_of_isOpen`, `ContDiffBump`, the implicit-function theorem; DifferentialGeometry
+Layer 3; GeometricTopology Layer 1.
+
+### 8.5 Relative ambient extension
+
+Construct the relative ambient-extension adapter. Consume the finite-dimensional
+maximal-integral-curve smoothness, flow-domain openness and escape results of DifferentialGeometry
+§§3.2, 3.3 and 3.5 and GeometricTopology's Layer 1 tubular neighbourhoods. For joint
+finite-dimensional parameter dependence, adjoin stationary parameter coordinates and the
+evolution-time coordinate to the vector field, keeping its finite-time confinement and endpoint
+extension hypotheses. For compact smooth families of embeddings fixed on specified open germs,
+construct parameter-dependent tubular and slice extensions of their velocity, using finite local
+inverse-function charts, partitions of unity and compact cutoffs. Prove one compact spatial
+support and joint smoothness, and construct the extension in time from endpoint-constant germs.
+Prove that the time-dependent flow exists on the whole compact parameter interval, from that
+support and the maximal-flow continuation and escape criterion.
+
+Bundle the result as Tau Ceti's `TauCeti.Diffeotopy`, with the original velocity equation along
+every component, the identity on the fixed germs and simultaneous component transport. Construct
+the jointly smooth inverse by reverse evolution and uniqueness. For the suspended field `(1, V)`,
+prove confinement on each compact time band; its time component is constant, and the coordinate
+preserved by the diffeotopy is evolution time, distinct from the physical height of a movie.
+Include the parameter-family version and the subdivision and composition laws (Hirsch,
+*Differential Topology*, Ch. 8, §1, Theorems 1.3–1.4). Layer 7 constructs the separate boundary
+jet, collar and cylindrical-end adapters before applying this boundaryless flow construction.
+
+*Needs:* DifferentialGeometry §§3.2, 3.3, 3.5; GeometricTopology Layer 1; Tau Ceti
+`TauCeti.Diffeotopy`; Mathlib smooth partitions of unity and the inverse-function theorem.
+
+### 8.6 The relative labelled Reidemeister theorem
+
+Prove the relative finite-labelled smooth one-parameter projection theorem in `ℝ³`. Its endpoints
+are realized plane diagrams (§8.1) with finite component labels and orientation-compatible
+parametrizations. Given one simultaneous smooth ambient isotopy, make its parameter constant near
+the endpoints and use §§8.4–8.5 to construct a small generic perturbation preserving the endpoints
+and any prescribed generic fixed germs. Prove the local normal forms of planar isotopy and of the
+first, second and third moves, with all orientations and over-strand possibilities, and a finite
+event subdivision. Export an actual supported plane-move word with its component and endpoint
+transports. Prove the converse by constructing simultaneous smooth ambient realizations of the
+supported moves. Construct generic representatives and chosen comparison isotopies for arbitrary
+finite labelled smooth links, and prove the polygonal-to-smooth bridge with its relative
+parametrization laws (Lickorish, *An Introduction to Knot Theory*, Ch. 1, for the PL theorem).
+Compare this labelled relative theorem with GeometricTopology's geometric and diagram presentation
+definitions, and export its oriented, framing-forgotten, single-component specialization after
+forgetting the component label, with the comparison of its presentations.
+
+*Needs:* §§8.1–8.5; GeometricTopology Layer 4 (diagrams and Reidemeister's theorem); Tau Ceti
+`TauCeti.SmoothLinkEmbedding`, `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`.
+
+### 8.7 Geometric braid closures
+
+Construct the chosen smooth geometric closure of every native braid word `TauCeti.BraidWord`:
+strands run upward at increasing rightward positions, with disjoint nested return arcs on the
+left. Build the corresponding plane diagram and spatial PL realization with crossing heights, and
+then its controlled smooth rounding as a finite native `TauCeti.SmoothLinkEmbedding`, keeping the
+component labelling and orientation-compatible parametrizations. Prove its comparison with the
+native PD closure `TauCeti.BraidWord.closure`, including unused strands and the cases of the
+empty word and of no strands. The single-component case admits GeometricTopology's knot
+presentation comparison; the general closure is a labelled link.
+
+*Needs:* §§8.1–8.2; Tau Ceti `TauCeti.BraidWord.closure`, `TauCeti.BraidWord.closure_nil`,
+`TauCeti.SmoothLinkEmbedding`.
+
+**Checks.**
+- The closure of the empty word on `k` strands is `TauCeti.OrientedPDCode.unlink` of `k` copies
+  of `true` (`TauCeti.BraidWord.closure_nil`); geometrically each strand goes up on the right and
+  returns down on the left, so each circle is counterclockwise, which is the meaning of `true` in
+  the conventions. Return arcs on the right would make every bit clockwise.
+
+### 8.8 Reparametrizing circles
+
+For each orientation-preserving smooth diffeomorphism of the standard circle, construct an
+increasing smooth period-one lift `F : ℝ → ℝ`, and interpolate by `(1 − ρ(t))x + ρ(t)F(x)` with
+endpoint-constant `ρ`. Prove positive derivative, descent to the native circle and a jointly
+smooth inverse by the finite-dimensional inverse-function theorem, and reuse Tau Ceti's
+`TauCeti.SmoothEmbedding.compDiffeomorph`. Apply the relative extension of §8.5 to a finite family
+of these embedded circle isotopies at once, and export one ambient `TauCeti.Diffeotopy` satisfying
+the pointwise `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic` equation for all component parameters. Keep the
+chosen lifts and paths as comparison data, with component permutations recorded separately.
+
+*Needs:* §8.5; Tau Ceti `TauCeti.SmoothEmbedding.compDiffeomorph`, `TauCeti.Diffeotopy`,
+`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`.
+
+### Examples
+
+- The plane realization of `TauCeti.rightHandedTrefoilPDCode`: three positive crossings and five
+  complement regions, one of them unbounded, matching its five faces (`3 − 6 + 5 = 2`).
+- The closure of `σ₁³` on two strands as a smooth knot, and of the empty word on two strands as the
+  two-component unlink with both circles counterclockwise.
+
+### Dependencies
+
+Layer 1 (§§1.3, 1.6). GeometricTopology Layers 1 and 4; DifferentialGeometry Layer 2 and
+DifferentialGeometry §§3.2, 3.3 and 3.5; ConformalMapping Layer 5. Tau Ceti: smooth links and their ambient isotopy,
+diffeotopies, smooth embeddings and their reparametrization, the Morse–Sard theorem, filled hulls,
+braid closures. Mathlib: Baire category, bump functions, the implicit- and inverse-function
+theorems, and affine geometry of `ℝ²` and `ℝ³`.
 
 ## Layer 4: Reidemeister chain homotopies and link invariance
 
@@ -610,42 +1076,76 @@ In the quantum-degree-zero additive category of §2.8, construct the local forma
 inverses and the homotopies for every oriented first, second and third move, their mirrors,
 placement variants and inverses, on the formal complexes of §3.6. Establish the formal homotopy
 identities before applying closed evaluation (Bar-Natan, *Khovanov's homology for tangles and
-cobordisms*, §4.3). Then prove the closed comparison through the Frobenius evaluation of §3.7: maps
-of degree `(0, 0)` and homotopies of degree `(−1, 0)` between the native complexes
+cobordisms*, §4.3). Then prove the closed comparison through the Frobenius evaluation of §3.7:
+maps of degree `(0, 0)` and homotopies of degree `(−1, 0)` between the native complexes
 `TauCeti.OrientedPDCode.khovanovComplex` of the two diagrams. Include crossing-free components,
-relabelling and the rotation of local slots. Use the actual native local moves of LinkDiagrams §1.3
-with their face and locality hypotheses, and keep the planar locality condition on clasp insertions
-used as second moves.
+relabelling and the rotation of local slots. Use the actual native local moves of §1.3 with their
+face and locality hypotheses, and keep the planar locality condition on clasp insertions used as
+second moves.
 
-*Needs:* §§2.7–2.8, 3.6–3.7; LinkDiagrams §§1.3, 1.8; Tau Ceti
-`TauCeti.OrientedPDCode.IsReidemeisterMove` and its constructors,
-`TauCeti.OrientedPDCode.khovanovComplex`; Mathlib `Homotopy`, `HomotopyEquiv`.
+*Needs:* §§1.3, 1.8, 2.7–2.8, 3.6–3.7; Tau Ceti `TauCeti.OrientedPDCode.IsReidemeisterMove` and its
+constructors, `TauCeti.OrientedPDCode.khovanovComplex`; Mathlib `Homotopy`, `HomotopyEquiv`.
 
-### 4.2 Local comparisons for the planar move relation
+### 4.2 The planar move relation
 
-The planar move relation, with the planarity of every generator in both directions, is
-LinkDiagrams §1.9. For a clasp joining two different graph components, keep a placement-chosen
-planar closure and prove its local comparison directly by the formal surface identities of §2.7.
-For a second move between two parts of one arc, construct the derived sequence kink, clasp,
-inverse kink, with its local exterior comparison and the distinct-arc hypotheses of the native
-clasp.
+Construct the planar-restricted move relation: the generators of
+`TauCeti.OrientedPDCode.IsReidemeisterMove` between planar codes. Planarity holds in both
+directions for every generator: for relabelling, slot rotation, the first move on an arc and on a
+circle, the three clasps and the third move these are Tau Ceti's `TauCeti.PDCode.isPlanar_relabel`,
+`TauCeti.PDCode.isPlanar_rotateCrossing`, `TauCeti.PDCode.isPlanar_reidemeisterOne`,
+`TauCeti.PDCode.isPlanar_adjoinKink_iff`, `TauCeti.PDCode.isPlanar_insertClasp_iff_face_eq_or_not_mem_orbit`,
+`TauCeti.PDCode.isPlanar_insertCircleClasp_iff`, `TauCeti.PDCode.isPlanar_adjoinTwoCircleClasp` and
+`TauCeti.PDCode.isPlanar_reidemeisterThree_iff`. Deduce that a Reidemeister equivalence between
+planar codes passes through planar codes only, so that the planar relation and
+`TauCeti.OrientedPDCode.ReidemeisterEquiv` agree on planar codes. Graph components of the
+underlying ribbon graph are kept separate from link components throughout; the clasp generator
+keeps its exact clasp-side face equation, and the third move the full
+`TauCeti.PDCode.HasReidemeisterThreeTriangle` hypothesis, including its over-strand constraint.
 
-*Needs:* §2.7; LinkDiagrams §§1.3, 1.9.
+For a clasp joining two different graph components, keep a placement-chosen planar closure and
+prove its local comparison directly by the formal surface identities of §2.7. For a second move
+between two parts of one arc, construct the derived sequence kink, clasp, inverse kink, with its
+local exterior comparison and the distinct-arc hypotheses of the native clasp.
+
+*Needs:* §§1.3, 2.7; Tau Ceti the planarity lemmas listed above,
+`TauCeti.PDCode.faceCount_insertClasp_of_face_ne`, `TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`.
+
+**Checks.**
+- The first move on an arc adds one vertex and two edges and one face, so `V − E + F` is unchanged;
+  a clasp between two different graph components adds two vertices and four edges, keeps the
+  faces and lowers the number of graph components by one, so `V − E + F` drops by `2`, exactly as
+  twice the component count does. A clasp inserted across two different faces of one component
+  keeps the components and lowers `V − E + F` by `2`, so the result is not planar
+  (`TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`).
+
+### 4.3 The dictionary of moves
+
+Construct the dictionary between GeometricTopology's diagram relation, the native
+`TauCeti.OrientedPDCode.IsReidemeisterMove` and the geometric moves of the plane-diagram adapter of
+§8.1, with the placement hypotheses and actual move words needed to compare the three equivalence
+relations and the geometric witness of each plane event. Every local plane move keeps its actual
+changing disc, the specified diagram inside it and the identification of the unchanged exterior;
+the disc contains no further split component or isolated circle, and this empty-disc witness is
+supplied in addition to the intrinsic face condition. Abstract planarity of a code is kept separate
+from admissibility of a move in a fixed plane realization; when only an existence comparison is
+required, supply compatible placements and their comparison movies explicitly.
+
+*Needs:* §§4.2, 8.1–8.3; GeometricTopology Layer 4 (the diagram relation).
 
 ### 4.4 Cancellation and the closed comparisons
 
 Construct the formal deformation retractions from the local surface relations of §2.7 and Mathlib's
 homotopy and mapping-cone constructions, and prove their closed cancellation comparisons. After
-Frobenius evaluation, the first move gives `C(D′) ≃ C(D) ⊕ Cone(id)`, with its actual grading shifts
-and surviving summand `C(D)`; the second move removes two contractible summands and keeps the
-closure; for the third move construct the formal comparison maps and homotopies and prove the
+Frobenius evaluation, the first move gives `C(D′) ≃ C(D) ⊕ Cone(id)`, with its actual grading
+shifts and surviving summand `C(D)`; the second move removes two contractible summands and keeps
+the closure; for the third move construct the formal comparison maps and homotopies and prove the
 compatible comparison of the surviving complexes and cones after evaluation. The formal
 cancellations use the formal surface identities, and the separate closed cancellation uses the
 evaluated rank-two module. Prove the equations on generators and all quantum and cochain shifts,
-carry every admissible exterior closure of LinkDiagrams §1.8 and its cube maps, and prove each
-oriented variant and the crossing-reordering signs with explicit parameter transport.
+carry every admissible exterior closure of §1.8 and its cube maps, and prove each oriented variant
+and the crossing-reordering signs with explicit parameter transport.
 
-*Needs:* §§3.1, 3.6–3.7, 4.1–4.2; Mathlib `HomotopyEquiv`,
+*Needs:* §§1.8, 3.1, 3.6–3.7, 4.1–4.2; Mathlib `HomotopyEquiv`,
 `CochainComplex.mappingCone`.
 
 **Checks.**
@@ -657,18 +1157,20 @@ oriented variant and the crossing-reordering signs with explicit parameter trans
 ### 4.5 Invariance for diagrams
 
 Deduce chain homotopy equivalences along finite move words, and the graded homology isomorphisms.
-Prove *Reidemeister invariance*, `nonempty_homotopyEquiv_khovanovComplex_of_reidemeisterEquiv`: if
-`D` and `D'` are planar oriented PD-codes with `TauCeti.OrientedPDCode.ReidemeisterEquiv D D'`, then
-for every commutative ring `R` and every quantum degree `j` the complexes `D.khovanovComplex hD R j`
-and `D'.khovanovComplex hD' R j` are chain homotopy equivalent; in particular `Khⁱʲ(D; R) ≅ Khⁱʲ(D';
-R)` for all `i`, `j` (Khovanov, *A categorification of the Jones polynomial*, §4.2, Theorem 1, and
-§7.1, Theorem 2; Bar-Natan, *Khovanov's homology for tangles and cobordisms*, §4.2, Theorem 1). The
-equivalences are attached to move words (LinkDiagrams §1.3): prove the identity and concatenation
-laws for the specified comparison words in the homotopy category, and keep the words in the maps.
-Before the movie relations of Layer 7 this is invariance of the complex up to homotopy and of
-homology up to isomorphism; Layer 7 constructs the projective laws of the comparison maps.
+Prove *Reidemeister invariance*,
+`nonempty_homotopyEquiv_khovanovComplex_of_reidemeisterEquiv`: if `D` and `D'` are planar oriented
+PD-codes with `TauCeti.OrientedPDCode.ReidemeisterEquiv D D'`, then for every commutative ring `R`
+and every quantum degree `j` the complexes `D.khovanovComplex hD R j` and
+`D'.khovanovComplex hD' R j` are chain homotopy equivalent; in particular
+`Khⁱʲ(D; R) ≅ Khⁱʲ(D'; R)` for all `i`, `j` (Khovanov, *A categorification of the Jones
+polynomial*, §4.2, Theorem 1, and §7.1, Theorem 2; Bar-Natan, *Khovanov's homology for tangles and
+cobordisms*, §4.2, Theorem 1). The equivalences are attached to move words (§1.3): prove the
+identity and concatenation laws for the specified comparison words in the homotopy category, and
+keep the words in the maps. Before the movie relations of Layer 7 this is invariance of the
+complex up to homotopy and of homology up to isomorphism; Layer 7 constructs the projective laws of
+the comparison maps.
 
-*Needs:* §§4.1–4.4; LinkDiagrams §1.3; Tau Ceti `TauCeti.OrientedPDCode.ReidemeisterEquiv`,
+*Needs:* §§1.3, 4.1–4.4; Tau Ceti `TauCeti.OrientedPDCode.ReidemeisterEquiv`,
 `TauCeti.OrientedPDCode.khovanovComplex`; Mathlib `HomotopyEquiv`,
 `HomotopyEquiv.toHomologyIso`.
 
@@ -683,16 +1185,16 @@ homology up to isomorphism; Layer 7 constructs the projective laws of the compar
 ### 4.6 Invariance for smooth links
 
 Prove invariance under simultaneous smooth ambient isotopy in `ℝ³`, using the relative labelled
-Reidemeister theorem and the move dictionary of LinkDiagrams §§2.6 and 2.9. For a native
+Reidemeister theorem of §8.6 and the move dictionary of §4.3. For a native
 `TauCeti.SmoothLinkEmbedding` in `ℝ³`, choose a generic realized diagram and a simultaneous
-pointwise ambient comparison, using the reparametrization theorem of LinkDiagrams §2.8 when the
-oriented component images were matched first. Define the Khovanov complex and homology of the smooth
-link from that presentation, and prove that any two choices give graded chain homotopy equivalences
+pointwise ambient comparison, using the reparametrization theorem of §8.8 when the oriented
+component images were matched first. Define the Khovanov complex and homology of the smooth link
+from that presentation, and prove that any two choices give graded chain homotopy equivalences
 and graded module isomorphisms. Export a chosen generic representative for each native smooth link
 with its chosen comparison equivalences, and prove the identity and composition laws for the
 specified comparison words in the homotopy category.
 
-*Needs:* §4.5; LinkDiagrams §§2.6, 2.8–2.9; Tau Ceti `TauCeti.SmoothLinkEmbedding`,
+*Needs:* §§4.3, 4.5, 8.6, 8.8; Tau Ceti `TauCeti.SmoothLinkEmbedding`,
 `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`.
 
 ### Examples
@@ -703,18 +1205,19 @@ specified comparison words in the homotopy category.
 
 ### Dependencies
 
-Layers 2–3; LinkDiagrams Layer 1 and §§2.6, 2.8–2.9. Tau Ceti: Reidemeister moves and equivalence of
-oriented PD-codes, the normalized Khovanov complex, smooth links and ambient isotopy. Mathlib:
-homotopy equivalences of complexes, mapping cones and their homology.
+Layers 1–3 and 8. Tau Ceti: Reidemeister moves and equivalence of oriented PD-codes, the planarity
+lemmas for every generator, the normalized Khovanov complex, smooth links and ambient isotopy.
+GeometricTopology Layer 4 (the diagram relation). Mathlib: homotopy equivalences of complexes,
+mapping cones and their homology.
 
 ## Layer 5: exact sequences, coefficients, symmetry and based links
 
 ### 5.1 The skein exact sequence
 
 For a selected crossing `c` of a planar code, put `c` first in the crossing order (§3.1) and
-decompose the cube of resolutions into its `0`- and `1`-faces in the direction of `c`. The faces are
-the cubes of the two vertex resolutions `D₀`, `D₁` of LinkDiagrams §1.7. Prove the unnormalized
-short exact sequence of complexes
+decompose the cube of resolutions into its `0`- and `1`-faces in the direction of `c`. The faces
+are the cubes of the two vertex resolutions `D₀`, `D₁` of §1.7. Prove the unnormalized short exact
+sequence of complexes
 
 ```
 0 → C̄(D₁)⟨1⟩[−1] → C̄(D) → C̄(D₀) → 0,
@@ -724,18 +1227,19 @@ with the differential sign of the shift, construct the saddle map `C̄(D₀) →
 comparison of `C̄(D)` with its mapping cone, with its sign on the `1`-face summand, and export the
 long exact sequence of homology.
 
-Translate every normalized version through the actual `n₊`, `n₋` of the three oriented diagrams. The
-coherent smoothing inherits the orientation of `D`; on the other smoothing choose an orientation of
-every component, keeping the crossing-free Boolean labels as explicit orientation and placement data
-(derived from LinkDiagrams Layer 2 when a geometric realization is used); the unnormalized complex
-does not depend on these choices. For the face `r ∈ {0, 1}` set `a_r = n₋(D) − n₋(D_r) − r` and `b_r
-= r + n₊(D) − 2n₋(D) − n₊(D_r) + 2n₋(D_r)`. The normalized face term is `C(D_r)[a_r]⟨b_r⟩`. On a
-residual state `S′` its identification with the full cube face has the sign `(-1)^((n₋(D) −
-n₋(D_r))|S′|)`: the face differential has sign `(-1)^r`, whereas the shifted differential has sign
-`(-1)^(a_r)`. Prove this signed identification, the inclusion of the `1`-face and the quotient onto
-the `0`-face, and the resulting signs of the connecting maps for the chosen orientations.
+Translate every normalized version through the actual `n₊`, `n₋` of the three oriented diagrams.
+The coherent smoothing inherits the orientation of `D`; on the other smoothing choose an
+orientation of every component, keeping the crossing-free Boolean labels as explicit orientation
+and placement data (derived from Layer 8 when a geometric realization is used); the unnormalized
+complex does not depend on these choices. For the face `r ∈ {0, 1}` set
+`a_r = n₋(D) − n₋(D_r) − r` and `b_r = r + n₊(D) − 2n₋(D) − n₊(D_r) + 2n₋(D_r)`. The normalized face
+term is `C(D_r)[a_r]⟨b_r⟩`. On a residual state `S′` its identification with the full cube face has
+the sign `(-1)^((n₋(D) − n₋(D_r))|S′|)`: the face differential has sign `(-1)^r`, whereas the shifted
+differential has sign `(-1)^(a_r)`. Prove this signed identification, the inclusion of the
+`1`-face and the quotient onto the `0`-face, and the resulting signs of the connecting maps for the
+chosen orientations.
 
-*Needs:* §§3.1–3.2; LinkDiagrams §1.7; Tau Ceti `TauCeti.PDCode.resolveCrossing`,
+*Needs:* §§1.7, 3.1–3.2; Tau Ceti `TauCeti.PDCode.resolveCrossing`,
 `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`,
 `CategoryTheory.Functor.cubeComplexMappingConeIso`; Mathlib `CochainComplex.mappingCone`,
 `CategoryTheory.ShortComplex.ShortExact.δ`.
@@ -896,15 +1400,15 @@ its printed `H^{i+2l, j+2l}(L)` should read `H^{i−2l, j−6l}(L)` in his conve
 
 Construct this integer diagram linking count. Prove that the sum of the mixed crossing signs is
 even, by the finite mod-2 cycle and face-boundary calculus of a genus-zero native rotation system:
-build the incidence and face-boundary comparison, with loops and parallel edges, and prove that the
-selected union of link components bounds a face 2-chain. Translate this into mod-2 parity of
-plane-curve intersections through the realization dictionary of LinkDiagrams Layer 2. Prove its
-Reidemeister and relabelling invariance, its law under orientation reversal and its additivity over
-the other components, and use this explicit diagram invariant, with its intersection-sign
-normalization, in the regrading formula. For disconnected diagrams apply the face calculation
-componentwise and use the containing-region data of LinkDiagrams §2.2 in the geometric comparison.
+build the incidence and face-boundary comparison, with loops and parallel edges, and prove that
+the selected union of link components bounds a face 2-chain. Translate this into mod-2 parity of
+plane-curve intersections through the realization dictionary of Layer 8. Prove its Reidemeister
+and relabelling invariance, its law under orientation reversal and its additivity over the other
+components, and use this explicit diagram invariant, with its intersection-sign normalization, in
+the regrading formula. For disconnected diagrams apply the face calculation componentwise and use
+the containing-region data of §8.2 in the geometric comparison.
 
-*Needs:* §3.2; LinkDiagrams §§1.3, 1.5, 2.2; Tau Ceti `TauCeti.OrientedPDCode.reverse`,
+*Needs:* §§1.3, 1.5, 3.2, 8.2; Tau Ceti `TauCeti.OrientedPDCode.reverse`,
 `TauCeti.OrientedPDCode.crossingSign`, `TauCeti.PDCode.face`.
 
 **Checks.**
@@ -944,8 +1448,8 @@ counts are `c` and `c + 1`); and induct on crossings from the unlink value, acco
 for the reorientations of the smoothings. Deduce that `Kh(D; ℤ)` and `Kh(D; ℚ)` are nonzero, the
 empty diagram included, before the support-length arguments of §6.5.
 
-*Needs:* §3.5; LinkDiagrams §§1.5, 1.7; GeometricTopology §§4.2 and 4.5 (for the first route); Tau
-Ceti `TauCeti.OrientedPDCode.seifertState`, `TauCeti.OrientedPDCode.enhancedQuantumDegree_mod_two`,
+*Needs:* §§1.5, 1.7, 3.5; GeometricTopology §§4.2 and 4.5 (for the first route); Tau Ceti
+`TauCeti.OrientedPDCode.seifertState`, `TauCeti.OrientedPDCode.enhancedQuantumDegree_mod_two`,
 `TauCeti.OrientedPDCode.enhancedStateSum`,
 `TauCeti.OrientedPDCode.enhancedStateSum_eq_mul_eval₂_jonesPolynomial`,
 `TauCeti.OrientedPDCode.enhancedStateSum_eq_pow`,
@@ -972,12 +1476,11 @@ graded tensor product, its unit and associativity comparisons, and the scalar an
 comparisons; its commutativity is unsigned in quantum degrees. These carriers come before the
 graded periodic resolution of §5.9 and the connected sum of §5.11.
 
-For a mark on an arc or on a crossing-free labelled circle (LinkDiagrams §1.4), its selected
-resolution circle gives an action of `X` on the complex, a chain map of quantum degree `−2`
-(multiplication by `X` on the selected factor). Prove that its square is zero and that it commutes
-with every saddle.
+For a mark on an arc or on a crossing-free labelled circle (§1.4), its selected resolution circle
+gives an action of `X` on the complex, a chain map of quantum degree `−2` (multiplication by `X` on
+the selected factor). Prove that its square is zero and that it commutes with every saddle.
 
-*Needs:* §§2.2, 3.2; LinkDiagrams §1.4; Mathlib `GradedObject`, `DualNumber`; Tau Ceti
+*Needs:* §§1.4, 2.2, 3.2; Mathlib `GradedObject`, `DualNumber`; Tau Ceti
 `TauCeti.PDCode.Mark.resolvedCircle`.
 
 ### 5.8 The reduced complex
@@ -1002,11 +1505,10 @@ the integral finite-link construction and the proof by periodic resolutions are 
 ### 5.9 Invariance of the reduced complex and mark slides
 
 Prove based Reidemeister invariance of the reduced complex, with the transport of the mark along
-based words (LinkDiagrams §1.4). For a slide of the mark across one crossing, from the arc `p` to
-the arc `q`, construct the signed reverse-saddle homotopy `H` of cochain degree `−1` and quantum
-degree `−2` with `X_p + X_q = dH + Hd`, verifying `Δm = X ⊗ id + id ⊗ X`, `mΔ = 2X`, the full
-signed-cube cancellation with the unaffected edges, and the further identities `H² = 0` and `H X_p =
-X_q H`.
+based words (§1.4). For a slide of the mark across one crossing, from the arc `p` to the arc `q`,
+construct the signed reverse-saddle homotopy `H` of cochain degree `−1` and quantum degree `−2`
+with `X_p + X_q = dH + Hd`, verifying `Δm = X ⊗ id + id ⊗ X`, `mΔ = 2X`, the full signed-cube
+cancellation with the unaffected edges, and the further identities `H² = 0` and `H X_p = X_q H`.
 
 Use Tau Ceti's `TauCeti.dualNumberProjectiveResolution R` of the residue module
 `TauCeti.dualNumberResidue R` over `W = DualNumber R`: its projectivity, its augmentation
@@ -1035,7 +1537,7 @@ identity and concatenation laws for mark-slide words, construct the comparisons 
 the same component, and the comparisons of the reduced and unreduced exact sequences, with their
 action-twist signs and commuting homotopies.
 
-*Needs:* §§4.5, 5.7–5.8; LinkDiagrams §1.4; Tau Ceti `TauCeti.dualNumberProjectiveResolution`,
+*Needs:* §§1.4, 4.5, 5.7–5.8; Tau Ceti `TauCeti.dualNumberProjectiveResolution`,
 `TauCeti.dualNumberProjectiveResolutionXIso`, `TauCeti.dualNumberResidue`; Mathlib
 `CategoryTheory.ProjectiveResolution`, `HomotopyEquiv`.
 
@@ -1045,6 +1547,37 @@ action-twist signs and commuting homotopies.
   `mΔ(X) = 0`. So `X_p + X_q` is the null-homotopic composite through the saddle, while, unless
   `2 = 0` in `R`, `X_p − X_q` is not of this form: on `1 ⊗ 1` it is `X ⊗ 1 − 1 ⊗ X`, which lies in
   the image of `Δm` only when `2 = 0`, and then `X_p − X_q = X_p + X_q`.
+
+### 5.10 Based connected sum of codes
+
+In a link of several components the marked component is kept as part of the invariant. Construct
+the oriented based connected sum on native codes, with the plane-placement, labelled mark and
+comparison data of Layer 8. A crossing-bearing mark is an actual marked arc, represented by its
+outgoing half-edge; a crossing-free mark is a labelled occurrence of the orientation multiset, not
+merely a Boolean value. Supply a compatible exposed plane placement: the marked arcs or circle
+portions lie on the specified exterior faces or a common complementary region, and a standard
+untwisted rectangular band is embedded in that actual region with oriented ends and empty
+interior; an intrinsic native face is not by itself this band witness. Construct the needed based
+comparison movies from the original plane placements. The operation is parameterized by these
+data; prove its independence through based comparison maps that keep the band and outer-region
+data.
+
+For two crossing-bearing marks, form the oriented disjoint union
+`TauCeti.OrientedPDCode.disjointUnion`, choose the first marked outgoing endpoint `p` and the second
+marked incoming endpoint `q`, and apply the reconnection `TauCeti.OrientedPDCode.reconnect p q`;
+the orientation of the unchanged half-edges is compatible because the new pairs are
+outgoing/incoming, and the crossing and over-strand blocks are kept. If exactly one selected
+component is crossing-free, remove that labelled circle occurrence and lengthen the other marked
+arc, keeping the crossing matching of the disjoint union. If both are crossing-free, remove the two
+marked occurrences and insert the one oriented output-circle occurrence fixed by the band
+presentation. Construct the occurrence-label bijections, the output mark and the maps of the
+untouched components in every case. Prove planarity of these constructions (from Tau Ceti's
+`TauCeti.PDCode.isPlanar_disjointUnion`), their comparison with the standard geometric oriented
+connected sum, the decrease of the component count by one, and additivity of `n₊` and `n₋` for the
+actual input and output codes.
+
+*Needs:* §§1.3–1.4, 8.1–8.3; Tau Ceti `TauCeti.OrientedPDCode.disjointUnion`,
+`TauCeti.OrientedPDCode.reconnect`, `TauCeti.PDCode.isPlanar_disjointUnion`.
 
 ### 5.11 The connected-sum isomorphism and the derived tensor product
 
@@ -1082,9 +1615,9 @@ modules, and compare the resulting semi-free module and tensor product with DGAI
 under that layer's hypotheses. The graded chain isomorphism and its graded homology maps stay the
 separately constructed quantum comparison.
 
-*Needs:* §§5.7, 5.9; LinkDiagrams §2.10; DerivedModuleAlgebra §0.2 (the derived tensor product);
-Mathlib `CochainComplex.mappingCone`, `CochainComplex.isKProjective_of_projective`, `TensorProduct`;
-Tau Ceti `CochainComplex.isKFlat_of_bounded_flat`, `CochainComplex.quasiIso_id_tensorHom`,
+*Needs:* §§5.7, 5.9–5.10; DerivedModuleAlgebra §0.2 (the derived tensor product); Mathlib
+`CochainComplex.mappingCone`, `CochainComplex.isKProjective_of_projective`, `TensorProduct`; Tau
+Ceti `CochainComplex.isKFlat_of_bounded_flat`, `CochainComplex.quasiIso_id_tensorHom`,
 `TauCeti.koszulSymmetricCategory`; DGAInfinity Layers 1 and 5.
 
 **Checks.**
@@ -1100,15 +1633,16 @@ Tau Ceti `CochainComplex.isKFlat_of_bounded_flat`, `CochainComplex.quasiIso_id_t
 
 ### Dependencies
 
-Layers 2–4; LinkDiagrams Layer 1 and §§2.2, 2.10. Tau Ceti: vertex resolution, the mapping cone of a
-cube, the mirror of the cube of resolutions and dual cubes, reversal and disjoint union of oriented
-codes, reconnection, Seifert states and the parity of quantum degrees, the enhanced state sum,
-marks, the Koszul braiding of cochain complexes, the post-composition action on Hom complexes, the
-Hom/Ext universal coefficient and Künneth sequences for chain complexes, free cycles over a
-principal ideal domain, `Tor₁` and `Ext¹` from presentations of length one, K-flat complexes, and
-the periodic projective resolution over the dual numbers. Mathlib: `Tor`, `Ext`, Hom complexes,
-mapping cones, homology sequences, projective resolutions and K-projective complexes.
-GeometricTopology §§4.2 and 4.5; DerivedModuleAlgebra §0.2; DGAInfinity Layers 1 and 5.
+Layers 1–4 and 8. Tau Ceti: vertex resolution, the mapping cone of a cube, the mirror of the cube
+of resolutions and dual cubes, reversal and disjoint union of oriented codes, reconnection,
+Seifert states and the parity of quantum degrees, the enhanced state sum, marks, the Koszul
+braiding of cochain complexes, the post-composition action on Hom complexes, the Hom/Ext
+universal coefficient and Künneth sequences for chain complexes, free cycles over a principal ideal
+domain, `Tor₁` and `Ext¹` from presentations of length one, K-flat complexes, and the periodic
+projective resolution over the dual numbers. Mathlib: `Tor`, `Ext`, Hom complexes, mapping cones,
+homology sequences,
+projective resolutions and K-projective complexes. GeometricTopology §§4.2 and 4.5;
+DerivedModuleAlgebra §0.2; DGAInfinity Layers 1 and 5.
 
 ## Layer 6: integral computations and applications
 
@@ -1140,16 +1674,16 @@ cycles `Zⁱ = ker dⁱ` embeds in `Cⁱ⁺¹`, it is torsion-free, so the torsi
 
 Fix concrete native PD-codes or specified braid closures for the empty link, the unknots, the
 crossing-free unlinks, the positive and negative Hopf links and both trefoils, and prove their
-planarity, orientations and realization comparisons (LinkDiagrams §2.7). Give every nonzero bigraded
-group and prove that all others vanish. For the empty diagram, the crossing-free unknot and the
-crossing-free unlinks these are Tau Ceti's: `R` in `(0, 0)`
+planarity, orientations and realization comparisons (§8.7). Give every nonzero bigraded group and
+prove that all others vanish. For the empty diagram, the crossing-free unknot and the crossing-free
+unlinks these are Tau Ceti's: `R` in `(0, 0)`
 (`TauCeti.OrientedPDCode.khovanovComplexHomologyEmptyIso`), `R` in `(0, ±1)`
-(`TauCeti.OrientedPDCode.khovanovComplexHomologyUnknotIso`), and in cochain degree zero the quantum
-pieces of the circle tensor, of rank the coefficient of `qʲ` in `(q + q⁻¹)ᵏ`
+(`TauCeti.OrientedPDCode.khovanovComplexHomologyUnknotIso`), and in cochain degree zero the
+quantum pieces of the circle tensor, of rank the coefficient of `qʲ` in `(q + q⁻¹)ᵏ`
 (`TauCeti.OrientedPDCode.coeff_pow_eq_finrank_homology_khovanovComplex`).
 
-*Needs:* §3.4; LinkDiagrams §2.7; Tau Ceti `TauCeti.OrientedPDCode.empty`,
-`TauCeti.OrientedPDCode.unknot`, `TauCeti.OrientedPDCode.unlink`, `TauCeti.BraidWord.closure`.
+*Needs:* §§3.4, 8.7; Tau Ceti `TauCeti.OrientedPDCode.empty`, `TauCeti.OrientedPDCode.unknot`,
+`TauCeti.OrientedPDCode.unlink`, `TauCeti.BraidWord.closure`.
 
 ### 6.3 Trefoils and Hopf links
 
@@ -1171,23 +1705,23 @@ tests that distinguish rational ranks from integral torsion (§5.2).
 
 ### 6.4 Two-strand torus links
 
-For `m ≥ 0`, the native diagram of `T(2, m)` is `TauCeti.BraidWord.closure` of `List.replicate m (0,
-1) : BraidWord 2`, with all crossings positive; for `m < 0` it uses `|m|` copies of `(0, −1)`. Use
-`TauCeti.BraidWord.crossingSign_closure`, `TauCeti.BraidWord.writhe_closure` and the arc equations
-of `TauCeti.BraidWord.nextCrossing`: for positive word length, slot `1` of crossing `k` is joined to
-slot `0` of crossing `k + 1`, and slot `2` of crossing `k` to slot `3` of crossing `k + 1`,
-cyclically. Prove planarity from the two-strand strip, with positions increasing rightward, strands
-running upward, and the closing arcs on the left in their explicit nonintersecting nested placement;
-at `m = 0` the crossing-free circles are counterclockwise, as required by
-`TauCeti.BraidWord.closure_nil` and its all-`true` bits. For every `m` compare this diagram with the
-labelled smooth closure of LinkDiagrams §2.7, through its plane-to-spatial PL and controlled smooth
-rounding adapters, keeping the orientations and the left closing arcs. When `|m|` is odd, prove that
-the native closure agrees with the knot that GeometricTopology §4.2 realizes from it
+For `m ≥ 0`, the native diagram of `T(2, m)` is `TauCeti.BraidWord.closure` of
+`List.replicate m (0, 1) : BraidWord 2`, with all crossings positive; for `m < 0` it uses `|m|`
+copies of `(0, −1)`. Use `TauCeti.BraidWord.crossingSign_closure`, `TauCeti.BraidWord.writhe_closure`
+and the arc equations of `TauCeti.BraidWord.nextCrossing`: for positive word length, slot `1` of
+crossing `k` is joined to slot `0` of crossing `k + 1`, and slot `2` of crossing `k` to slot `3` of
+crossing `k + 1`, cyclically. Prove planarity from the two-strand strip, with positions increasing
+rightward, strands running upward, and the closing arcs on the left in their explicit
+nonintersecting nested placement; at `m = 0` the crossing-free circles are counterclockwise, as
+required by `TauCeti.BraidWord.closure_nil` and its all-`true` bits. For every `m` compare this
+diagram with the labelled smooth closure of §8.7, through its plane-to-spatial PL and controlled
+smooth rounding adapters, keeping the orientations and the left closing arcs. When `|m|` is odd,
+prove that the native closure agrees with the knot that GeometricTopology §4.2 realizes from it
 (GeometricTopology compares braid closures through that realization, §4.2.3), with the
 single-component spatial PL and smooth comparison; for even `m`, keep the two-component labelled
-link of LinkDiagrams §2.7 rather than a knot carrier. None of these word, diagram or plane and
-spatial comparisons is an identification of types. Each crossing swaps the two strand positions, so
-the component count is two for even `m` and one for odd `m` (with `TauCeti.BraidWord.closure_nil`
+link of §8.7 rather than a knot carrier. None of these word, diagram or plane and spatial
+comparisons is an identification of types. Each crossing swaps the two strand positions, so the
+component count is two for even `m` and one for odd `m` (with `TauCeti.BraidWord.closure_nil`
 separately at `m = 0`).
 
 Construct the recurrence of complexes from the skein cone of §5.1 and the cancellation of §4.4, and
@@ -1210,7 +1744,7 @@ one-crossing cases included. Khovanov's displayed family (*A categorification of
 polynomial*, §6.2, Proposition 26, and §7.6, Proposition 35) is the left-handed one in these
 conventions; its specialized integral formula is translated through this mirror comparison.
 
-*Needs:* §§4.4, 5.1, 5.4, 6.1; LinkDiagrams §2.7; Tau Ceti `TauCeti.BraidWord.closure`,
+*Needs:* §§4.4, 5.1, 5.4, 6.1, 8.7; Tau Ceti `TauCeti.BraidWord.closure`,
 `TauCeti.BraidWord.crossingSign_closure`, `TauCeti.BraidWord.writhe_closure`,
 `TauCeti.BraidWord.nextCrossing`, `TauCeti.BraidWord.closure_nil`; GeometricTopology §§4.2
 and 4.2.3 (realization of diagrams and braid closures).
@@ -1243,9 +1777,9 @@ at `q = 1` of §5.6, the empty diagram included.
 
 Define the integral cochain support length of `Kh(D; ℤ)` as its largest supported cochain degree
 minus its smallest, using finiteness (§3.4) and nonvanishing. Construct the presentation-minimum
-adapter: using the generic-presentation theorem of LinkDiagrams §2.6, define the crossing number of
-a smooth link as the least crossing count among the planar oriented PD-codes realizing it, and prove
-its minimum, isotopy and diagram-comparison laws, keeping the actual realization witnesses and
+adapter: using the generic-presentation theorem of §8.6, define the crossing number of a smooth
+link as the least crossing count among the planar oriented PD-codes realizing it, and prove its
+minimum, isotopy and diagram-comparison laws, keeping the actual realization witnesses and
 comparing against the native carriers. Deduce that the support length is at most the crossing
 number, and prove *crossing minimality of adequate diagrams*,
 `le_of_isAdequate_of_reidemeisterEquiv`: if `D` is an adequate planar oriented PD-code with `n`
@@ -1253,7 +1787,7 @@ crossings, every oriented PD-code Reidemeister equivalent to `D` has at least `n
 adequate `n`-crossing diagram realizes crossing number `n` (Khovanov, *loc. cit.*, Proposition 37
 and Corollary 13, after Thistlethwaite).
 
-*Needs:* §§3.4, 4.5, 5.6; LinkDiagrams §2.6; GeometricTopology §4.8.1 (adequacy); Tau Ceti
+*Needs:* §§3.4, 4.5, 5.6, 8.6; GeometricTopology §4.8.1 (adequacy); Tau Ceti
 `TauCeti.PDCode.circlesAt`, `TauCeti.PDCode.card_circlesAt_eq_two_iff`,
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
 
@@ -1276,29 +1810,147 @@ and Corollary 13, after Thistlethwaite).
 
 ### Dependencies
 
-Layers 3–5; LinkDiagrams §§2.6–2.7. Tau Ceti: braid words and their closures with crossing signs,
-writhe and arc equations, the trefoil code, the empty, unknot and unlink codes and their homology,
-and the circles through a crossing. GeometricTopology §§4.2 and 4.2.3 (realization of diagrams and
-braid closures). Mathlib: integer matrices, the Smith normal form and finitely generated abelian
-groups.
+Layers 3–5 and 8. Tau Ceti: braid words and their closures with crossing signs, writhe and arc
+equations, the trefoil code, the empty, unknot and unlink codes and their homology, and the circles
+through a crossing. GeometricTopology §§4.2 and 4.2.3 (realization of diagrams and braid
+closures). Mathlib: integer matrices, the Smith normal form and finitely generated abelian groups.
 
 ## Layer 7: movies and projective cobordism maps
 
+### 7.1 Collared link cobordisms
+
+Construct the carrier of link cobordisms: for smooth links `L₀`, `L₁` (finite families
+`TauCeti.SmoothLinkEmbedding` with component labels and parametrizations), a *link cobordism* is a
+compact smooth oriented surface embedded in `S³ × [0, 1]` (and, through §7.3, in `ℝ³ × [0, 1]`),
+meeting the two ends exactly in `L₀ × {0}` and `L₁ × {1}`, with boundary parametrizations by the
+source and target link families and product collars matching those parametrizations. The boundary
+orientation is outward-normal-first, `∂Σ = −L₀ ⊔ L₁` (Conventions). Define equivalence by
+boundary-fixed ambient isotopies preserving the prescribed collar germs. Construct identities,
+collar-compatible composition and its comparison isotopies, keeping simultaneous component labels
+and the incoming and outgoing boundary orientation signs; prove the category laws by collar
+rescaling and that composition is well defined on the isotopy quotient. Construct the forgetful
+comparison with plain embedded surfaces using GeometricTopology's Layer 1 gluing, and these
+decorations and relative equivalences against that plain carrier. The boundary markings here are
+the component-labelled boundary parametrizations; the based-link point of Layer 5 is separate
+data.
+
+The knot case is Tau Ceti's `TauCeti.KnotCobordism K₀ K₁` in collared form: a connected orientable
+surface embedded in `Sⁿ × ℝ`, compact over `Sⁿ × [0, 1]` and equal near the two ends to the
+cylinders over the images of `K₀` and `K₁`. The carrier here differs in allowing links with
+labelled components and disconnected surfaces, and in recording an orientation of `Σ` and the
+boundary parametrizations. Prove the comparison in `S³`: a Tau Ceti knot cobordism with an
+orientation of its surface inducing `−K₀ ⊔ K₁` restricts over `S³ × [0, 1]` to a link cobordism
+between the two one-component links, and a connected link cobordism between one-component links
+extends along its product collars to a Tau Ceti knot cobordism.
+
+The objects of the movie category of §7.4 are the realized plane diagrams of §8.1, carrying the
+corresponding native labelled smooth links and their orientation-compatible parametrizations, so
+their prescribed endpoint projections are generic; the generic representatives and comparison
+isotopies of §8.6 compare them with arbitrary smooth links, keeping the chosen generic endpoints.
+
+*Needs:* §§8.1, 8.6; GeometricTopology Layer 1 (collars and gluing along the boundary);
+DifferentialGeometry Layer 2 (orientations) and Layer 5 (boundary orientation); Tau Ceti
+`TauCeti.SmoothEmbedding`, `TauCeti.SmoothLinkEmbedding`, `TauCeti.KnotCobordism`.
+
+**Checks.**
+- The product cobordism `L × [0, 1]` with its product collars is the identity, and composing it
+  with any `Σ` and rescaling the collars recovers `Σ` up to the equivalence; with
+  `∂Σ = L₀ ⊔ L₁` instead of `−L₀ ⊔ L₁`, the product cylinder of an oriented knot would not be an
+  oriented cobordism from the knot to itself.
+
+### 7.2 Collars, cylindrical ends and ambient extension
+
+For neat embedded surfaces construct collar straightening relative to the marked boundary: from the
+actual collar coordinates and the transverse normal-coordinate derivative, build a
+boundary-preserving local displacement and its smooth parameter-family extension, proving the
+required inverse-function and cutoff estimates in those coordinates. Construct the boundary and
+collar extension data used by the ambient extension of §8.5, including the matching jets and the
+open collar coordinate formulas.
+
+For a product-collared surface in `ℝ³ × [0, 1]`, attach constant cylindrical ends at both boundary
+links, giving a proper smooth boundaryless embedding in `ℝ³ × ℝ` with closed image, with its
+compact-family version. Extend fixed-collar embedding isotopies constantly over the ends, so that
+the velocity vanishes on open neighbourhoods of the physical heights `0` and `1` and on the tails.
+Apply the closed-submanifold tube and slice construction to the extended surface and the velocity
+extension of §8.5 to its compact moving core; choose its ambient compact support away from the
+fixed hyperplane neighbourhoods and extend the field by zero there. Apply the finite-dimensional
+flow results of DifferentialGeometry §§3.2, 3.3 and 3.5 in boundaryless `ℝ⁴`, prove finite-band
+confinement and construct the smooth inverse evolution. Uniqueness fixes the open hyperplane
+neighbourhoods and shows that forward and inverse evolution preserve the closed slab; restrict the
+jointly smooth total maps to the product boundary model of the slab to obtain an actual
+`TauCeti.Diffeotopy` (its generic spatial model with corners allows this model), and prove that it
+realizes the original isotopy and fixes the marked collars. For isotopies between product-collared
+surfaces, straighten relative to their endpoint collar germs and fixed marked boundary; prove the
+relative-family version, and compare boundary-fixed isotopy with the fixed-collar equivalence,
+keeping the choices and their comparison isotopies.
+
+*Needs:* §§7.1, 8.5; DifferentialGeometry §§3.2, 3.3, 3.5; GeometricTopology Layer 1 (tubular
+neighbourhoods); Tau Ceti `TauCeti.Diffeotopy`.
+
+### 7.3 The affine chart
+
+Construct the category of compact surfaces in `ℝ³ × [0, 1]` by affine-chart restriction of §§7.1–7.2,
+supplying the point at infinity, the chart and the avoidance of its cylinder, and prove that
+pullback preserves embeddings, boundary identifications, collars, isotopies, identities and gluing,
+keeping these chart data under composition. Identify the round `S³` with
+`{(v, w) ∈ ℝ³ × ℝ : ‖v‖² + w² = 1}` in the standard coordinate order and fix the point at infinity
+`p = (0, 0, 0, 1)`. Use the chart `φ(v, w) = v/(1 − w)`, with inverse
+`y ↦ (2y/(1 + ‖y‖²), (‖y‖² − 1)/(1 + ‖y‖²))`; prove that the denominators are nonzero on the specified
+domains and construct the restricted smooth diffeomorphism. Compare it with Mathlib's
+`stereographic'` through its actual orthonormal-coordinate identification: the comparison is `1/2`
+times an orthogonal map `U` (Mathlib's `stereographic` has numerator `2`); construct `U` from the
+chosen bases and track its determinant, whose sign the positive scale does not fix. Prove the
+restricted smoothness and inverse laws.
+
+Orient `S³` outward-normal-first in standard oriented `ℝ⁴`, and `ℝ³` by its standard basis. Prove
+that the chart preserves orientation: at the south pole the tangent basis `(e₀, e₁, e₂)` is
+positive and the derivative is `1/2` times the identity; extend the sign over the connected domain.
+Transport link and surface orientations through this chart. Fix this point and chart for the
+category. All surface traces avoid the infinity cylinder, and the chosen ambient comparison
+isotopies fix a neighbourhood of it, so that their restrictions are actual affine ambient
+diffeotopies. Using the relative velocity extension of §8.5, prove that a compact surface-isotopy
+trace avoiding the cylinder admits such a witness, with the boundary and collar conditions.
+
+*Needs:* §§7.1–7.2, 8.5; Mathlib `stereographic'`, `EuclideanSpace`, `Metric.sphere`;
+DifferentialGeometry Layer 2.
+
+**Checks.**
+- The inverse lands on the sphere: `‖2y‖² + (‖y‖² − 1)² = (1 + ‖y‖²)²`, and
+  `φ` of it is `(2y/(1 + ‖y‖²)) / (2/(1 + ‖y‖²)) = y`. At the south pole `(0, 0, 0, −1)` the chart is
+  `v ↦ v/2` to first order, so its derivative is `½·id`. The chart `v/(1 + w)` would instead send
+  the south pole to infinity.
+
+### 7.4 Local events and movies
+
+A *local event* is a first, second or third Reidemeister move, a birth, a death or a saddle in a
+specified changing disc. Two local events are *distant* when their actual changing discs are
+disjoint, each modification is the identity outside its own disc, and the other disc lies in that
+unchanged exterior before and after the event; the common exterior and boundary identifications
+are kept. Construct finite movies on the plane-diagram adapter of §8.1, from actual planar
+isotopies and these local events, with explicit source and target diagrams, orientations, boundary
+markings and composition. Birth and death events specify the actual complementary region and local
+disc, and the crossing-free bits of the plane adapter have the counterclockwise meaning of the
+conventions; use the placement-sensitive translation of native circle constructors of §8.3 and the
+move dictionary of §4.3, keeping the unaffected and changed component incidences. Construct the
+realization of movies as link cobordisms (§7.1).
+
+*Needs:* §§4.3, 7.1, 8.1–8.3.
+
 ### 7.5 The movie presentation theorem
 
-Prove presentation and completeness for the decorated category of LinkDiagrams §3.1: boundary-fixed
-ambient isotopic cobordisms are represented by movies related by sequences of the fifteen
-Carter–Saito movie moves, interchanges of distant local events, and the following planar-isotopy
-relations: identity and concatenation, stationary reparametrization, and homotopy relative to the
-endpoints of planar-isotopy paths through generic diagrams, every path and homotopy stationary on
-the specified endpoint collar neighbourhoods; conjugation of a local event by a planar isotopy that
-transports its changing disc; and shrinking or enlarging that disc through an annulus carrying only
-the unchanged identity strands and no new components, with the same supported event and boundary
+Prove presentation and completeness for the decorated category of §7.1: boundary-fixed ambient
+isotopic cobordisms are represented by movies related by sequences of the fifteen Carter–Saito
+movie moves, interchanges of distant local events, and the following planar-isotopy relations:
+identity and concatenation, stationary reparametrization, and homotopy relative to the endpoints of
+planar-isotopy paths through generic diagrams, every path and homotopy stationary on the specified
+endpoint collar neighbourhoods; conjugation of a local event by a planar isotopy that transports
+its changing disc; and shrinking or enlarging that disc through an annulus carrying only the
+unchanged identity strands and no new components, with the same supported event and boundary
 identification (Carter–Saito, *Reidemeister moves for surface isotopies and their interpretation as
 moves to movies*; Jacobsson, *An invariant of link cobordisms from Khovanov homology*, §4.2, the
 theorem of Carter–Saito as reformulated there). Construct the boundary-relative isotopies of traces
-witnessing these relations and prove their compatibility with collars, markings and composition. A
-general loop of planar isotopies is not identified with the constant path without the stated
+witnessing these relations and prove their compatibility with collars, markings and composition.
+A general loop of planar isotopies is not identified with the constant path without the stated
 homotopy or another proved trace relation.
 
 Use Jacobsson's numbering (*loc. cit.*, §3.2), with the time reversals, the mirror and crossing
@@ -1314,18 +1966,18 @@ with the word presentation of Carter–Rieger–Saito, with its precise generato
 correspondences. The surface-projection moves are Roseman's, with their height-sensitive movie
 refinements here.
 
-Build this relative movie theorem from local generic projection and transversality and compactness
-with fixed collars. Apply the common relative finite-jet, incidence, interpolation, Sard and Baire
-floor of LinkDiagrams §2.4 to the surface and isotopy families here; construct all movie-specific
+Build this relative movie theorem from local generic projection and transversality and
+compactness with fixed collars. Apply the common relative finite-jet, incidence, interpolation,
+Sard and Baire floor of §8.4 to the surface and isotopy families here; construct all movie-specific
 bad strata and verify the distinct-point, coincident-point and fixed-collar hypotheses. Prove
 compact-set openness of the embedding and collar conditions, and use the relative extension of
-LinkDiagrams §2.5 for the small perturbations, avoiding the fixed infinity cylinder. Prove the
-codimension estimates, the finite determinacy and the coordinate reductions for every movie normal
-form, and derive a finite event subdivision from those forms and compactness; list every oriented
-and time-reversed movie relation with its boundary identification. The two-parameter completeness
-proof uses the one-parameter comparison of LinkDiagrams §2.6.
+§8.5 for the small perturbations, avoiding the fixed infinity cylinder. Prove the codimension
+estimates, the finite determinacy and the coordinate reductions for every movie normal form, and
+derive a finite event subdivision from those forms and compactness; list every oriented and
+time-reversed movie relation with its boundary identification. The two-parameter completeness
+proof uses the one-parameter comparison of §8.6.
 
-*Needs:* LinkDiagrams §§2.4–2.6, 3.1–3.4.
+*Needs:* §§7.1–7.4, 8.4–8.6.
 
 ### 7.6 The movie Euler count
 
@@ -1344,7 +1996,7 @@ boundary link has Euler characteristic `0`. Use Tau Ceti's cellular comparison
 and 7.1, constructing the movie-handle comparison here and obtaining `χ(Σ)` and its handle-count
 formula.
 
-*Needs:* §7.5; LinkDiagrams §3.4; AlgebraicTopology §§4.3, 7.1; GeometricTopology Layer 1; Tau Ceti
+*Needs:* §§7.4–7.5; AlgebraicTopology §§4.3, 7.1; GeometricTopology Layer 1; Tau Ceti
 `TauCeti.cellularSingularHomologyIso`, `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`.
 
 **Checks.**
@@ -1391,7 +2043,7 @@ its normalized cochain degree as in §3.6. Keep one common integral sign for the
 complex and every exterior closure, and extend the integral identity to every commutative
 coefficient ring.
 
-*Needs:* §§2.4–2.7, 3.1, 3.6–3.7, 4.1, 4.5, 5.3, 7.5–7.6; LinkDiagrams §3.4.
+*Needs:* §§2.4–2.7, 3.1, 3.6–3.7, 4.1, 4.5, 5.3, 7.4–7.6.
 
 ### 7.8 The projective functor
 
@@ -1441,9 +2093,10 @@ deformation.
 
 ### Dependencies
 
-Layers 2–5; LinkDiagrams §§2.4–2.6 and Layer 3. GeometricTopology Layer 1; AlgebraicTopology
-§§4.3 and 7.1. Tau Ceti: the cellular comparison and the Euler characteristic of finite CW
-complexes. Mathlib: homotopy categories, induced and quotient categories.
+Layers 2–5 and 8. GeometricTopology Layer 1; DifferentialGeometry Layers 2 and 5 and
+DifferentialGeometry §§3.2, 3.3, 3.5; AlgebraicTopology §§4.3 and 7.1. Tau Ceti: smooth embeddings and links, diffeotopies,
+knot cobordisms, the cellular comparison and the Euler characteristic of finite CW complexes.
+Mathlib: the stereographic projection, homotopy categories, induced and quotient categories.
 
 ## Downstream consumers
 
@@ -1458,66 +2111,74 @@ complexes. Mathlib: homotopy categories, induced and quotient categories.
 
 ## Scope and ownership
 
-**This roadmap owns** the ordinary integral Khovanov theory of classical links built on the Tau Ceti
-and LinkDiagrams floors listed below: insertion and deletion of circle factors and the comparison
-with iterated graded tensors (§2.3); the formal surface category with its Euler characteristic,
-relations, grading and additive envelope (§§2.5–2.8); face restriction of cubes (§3.1); the total
-complex, the enhanced-state model and the graded tensor structure (§3.3); finiteness of Khovanov
-homology (§3.4); the complexes of diagrams with boundary and their closed evaluation (§§3.6–3.7);
-Reidemeister invariance for diagrams and smooth links, with the formal local comparisons of the
-planar moves (Layer 4); the skein sequence, the transport of Tau Ceti's universal coefficient,
-Hom/Ext and Künneth sequences to bounded integral cochain complexes with their `Tor'`/`Tor`
-comparisons and `R`-linearity, block symmetry, mirror duality, orientation reversal and the diagram
-linking count, the value at `q = 1`, graded `W`-modules, the action at a mark, the reduced complex
-and its invariance, and the connected-sum isomorphism with its derived tensor comparison (Layer 5);
-the Smith-normal-form description of the homology of bounded finite free integral complexes, the
-computations of small links and of `T(2, m)`, and the crossing-number application (Layer 6); and the
-movie presentation, the movie Euler count and the projective cobordism functor (Layer 7).
+**This roadmap owns** the ordinary integral Khovanov theory of classical links built on the Tau
+Ceti floor listed below: move words, component bijections and based moves (§§1.3–1.4); the
+disc/band models, PL disc models, partial resolution and local planar calculus (§§1.6–1.8);
+insertion and deletion of circle factors and the comparison with iterated graded tensors (§2.3);
+the formal surface category with its Euler characteristic, relations, grading and additive
+envelope (§§2.5–2.8); face restriction of cubes (§3.1); the total complex, the enhanced-state model
+and the graded tensor structure (§3.3); finiteness of Khovanov homology (§3.4); the complexes of
+diagrams with boundary and their closed evaluation (§§3.6–3.7); all of Layer 8; Reidemeister
+invariance for diagrams and smooth links (Layer 4); the skein sequence, the transport of Tau
+Ceti's universal coefficient, Hom/Ext and Künneth sequences to bounded integral cochain complexes
+with their `Tor'`/`Tor` comparisons and `R`-linearity, block symmetry, mirror duality, orientation
+reversal and the
+diagram linking count, the value at `q = 1`, graded `W`-modules, the action at a mark, the reduced
+complex and its invariance, based connected sum and the connected-sum isomorphism with its derived
+tensor comparison (Layer 5); the Smith-normal-form description of the homology of bounded finite
+free integral complexes, the computations of small links and of `T(2, m)`, and the crossing-number
+application (Layer 6); and the carrier of collared link cobordisms in `S³ × [0, 1]`
+and `ℝ³ × [0, 1]`, the movie presentation, the movie Euler count and the projective cobordism
+functor (Layer 7).
 
 **Already in the library and used by name.** Tau Ceti has, and this roadmap consumes without
 planning again: oriented PD-codes, planarity through the Euler characteristic and its chord-diagram
 criterion, Reidemeister moves and equivalence with the planarity of every generator, the Jones
 polynomial through its state weights, components and crossing-free labellings, resolution circles
 with their count and transports, marks, the adjacent-state analysis and the merge-or-split theorem
-for planar codes, vertex resolution, Seifert states and the parity of quantum degrees (§5.6, and
-LinkDiagrams Layer 1); the Khovanov coalgebra on the dual numbers with its Frobenius structure,
-quantum grading, graded maps, circle tensors with their basis, merge, split, base change and
-disjoint union, and the merge and split maps on resolutions with their face relations (§§2.1–2.4);
-the signed cube complex with its mapping cone, reordering and dual (§3.1); the cube of resolutions,
-the bracket, the normalized complex with its support, base change and mirror comparison, Khovanov
-homology, the enhanced state sum, the graded Euler characteristic and Khovanov's theorem comparing
-it with the Jones polynomial, and the homology of the empty diagram, the unknot and the
-crossing-free unlinks (§§3.2, 3.4–3.5, 5.4, 6.2); the Koszul braiding of cochain complexes, the
-post-composition action on Hom complexes, the Hom/Ext universal coefficient and Künneth sequences
-for chain complexes with their naturality and splittings, the freeness and splitting of cycles over
-a principal ideal domain, `Tor₁` and `Ext¹` from presentations of length one, the periodic
-projective resolution over the dual numbers, and the K-flatness of bounded complexes of flat modules
-with the preservation of quasi-isomorphisms by tensoring with a K-flat complex (§§3.3, 5.2–5.3, 5.9,
-5.11); smooth links and their ambient isotopy, and braid closures (§§4.6, 6.2, 6.4); and the
-cellular comparison and Euler–Poincaré theorem of finite CW complexes (§7.6). The exact declarations
-are listed under the supplier contracts.
+for planar codes, vertex resolution, Seifert states and the parity of quantum degrees (§§1.1–1.2,
+1.5, 1.7, 5.6); the Khovanov coalgebra on the dual numbers with its Frobenius structure, quantum
+grading, graded maps, circle tensors with their basis, merge, split, base change and disjoint union,
+and the merge and split maps on resolutions with their face relations (§§2.1–2.4); the signed cube
+complex with its mapping cone, reordering and dual (§3.1); the cube of resolutions, the bracket, the
+normalized complex with its support, base change and mirror comparison, Khovanov homology, the
+enhanced state sum, the graded Euler characteristic and Khovanov's theorem comparing it with the
+Jones polynomial, and the homology of the empty diagram, the unknot and the crossing-free unlinks
+(§§3.2, 3.4–3.5, 5.4, 6.2); the Koszul braiding of cochain complexes, the post-composition action on
+Hom complexes, the Hom/Ext universal coefficient and Künneth sequences for chain complexes with
+their naturality and splittings, the freeness and splitting of cycles over a principal ideal
+domain, `Tor₁` and `Ext¹` from presentations of length one, the periodic projective resolution over
+the dual numbers, and the K-flatness of bounded complexes of flat modules with the preservation of
+quasi-isomorphisms by tensoring with a K-flat complex (§§3.3, 5.2–5.3, 5.9, 5.11); smooth links and
+their ambient
+isotopy, diffeotopies, reparametrization of smooth embeddings, the Morse–Sard theorem, filled hulls
+and braid closures (Layer 8); collared knot cobordisms (§7.1); and the cellular comparison and
+Euler–Poincaré theorem of finite CW complexes (§7.6). The exact declarations are listed under the
+supplier contracts.
 
 **Owned elsewhere.**
 
-- [LinkDiagrams](../LinkDiagrams/README.md) owns the theory of diagrams that does not involve
-  the invariant: circles, components, move words, marks and based moves, adjacent states,
-  disc/band models, partial resolution and the local planar calculus, the planar move relation
-  (Layer 1); plane realizations, faces and orientations, relative general position and ambient
-  extension, the relative labelled Reidemeister theorem, geometric braid closures, the dictionary
-  of moves and based connected sums (Layer 2); and collared link cobordisms, the affine chart and
-  movies of plane diagrams (Layer 3).
 - [KnottedSurfaceMovies](../KnottedSurfaceMovies/README.md) owns the movie theorem relative to
   the boundary in thickened surfaces.
 - [GeometricTopology](../GeometricTopology/README.md) owns the geometric link and diagram carriers
   and presentation definitions, Reidemeister's theorem (§4.2), braid closures (§4.2.3), the other
   Jones algorithms with their agreements, the geometric invariance of the Jones polynomial and its
   value at `t = 1` (Layer 4, §4.5; §5.6 here deduces from it the value of the Euler characteristic
-  at `q = 1`), and collars, tubes and gluing (Layer 1). GeometricTopology §4.8.1 develops adequate
+  at `q = 1`), and collars, tubes and gluing (Layer 1). Layer 8 here is the corresponding
+  finite-labelled, relative extension of its geometric-to-diagram comparison: its inputs from
+  GeometricTopology are the carrier and presentation definitions, and the additional labelled,
+  relative and actual-plane comparisons are built here. GeometricTopology §4.8.1 develops adequate
   diagrams on the Kauffman bracket and proves crossing minimality of adequate knot diagrams through
   coloured Jones polynomials; §6.5 here differs in proving it for adequate diagrams of links of any number of
   components through the support of integral Khovanov homology, with adequacy stated through the
   extreme resolutions, which is GeometricTopology's state-graph condition (a crossing meeting a
-  single circle of an extreme state is a loop of its state graph).
+  single circle of an extreme state is a loop of its state graph). GeometricTopology Layer 6 states
+  concordance; the general collared link cobordisms are §7.1's.
+- [DifferentialGeometry](../DifferentialGeometry/README.md) owns manifold, pullback and product
+  orientations (Layer 2), boundary orientation (Layer 5) and flows (§§3.2, 3.3, 3.5); the link,
+  surface and chart sign comparisons are built here.
+- [ConformalMapping](../../Completed/ConformalMapping/README.md) owns Jordan separation and the
+  filled-hull topology (Layer 5); the finite polygonal and native-face adapters are §8.2's.
 - [DGAInfinity](../DGAInfinity/README.md) owns DG algebras and modules (Layer 1) and derived DG
   modules (Layer 5), with its generic cochain infrastructure where it extends the native library.
   §5.11 builds the ordinary bounded-free derived-tensor comparison over every commutative base and
@@ -1539,7 +2200,7 @@ are listed under the supplier contracts.
   Frobenius identities `Δ ∘ m = (m ⊗ id) ∘ α ∘ (id ⊗ Δ)` and its mirror), `PiTensorProduct`,
   `PiTensorProduct.tmulEquiv`, `TensorProduct`, `Module.Free`, `Module.Finite`, `Module.Dual`,
   `IsNoetherianRing`, `HasRankNullity`, `LaurentPolynomial`, `LaurentPolynomial.eval₂`, `ZMod`,
-  `ULift.ringEquiv`, `Matrix`, `Submodule.smithNormalForm`.
+  `ULift.ringEquiv`, `Matrix`, `Submodule.smithNormalForm`, `Relation.EqvGen`.
 - *Categories and complexes.* `ModuleCat`, `ModuleCat.uliftFunctor`, `CategoryTheory.GradedObject`
   with `CategoryTheory.GradedObject.total`, `CategoryTheory.GradedObject.Monoidal.tensorObj`,
   `CategoryTheory.GradedObject.Monoidal.braiding` and `CategoryTheory.GradedObject.HasTensor`;
@@ -1552,25 +2213,56 @@ are listed under the supplier contracts.
   K-projective), `CategoryTheory.ProjectiveResolution`, `CategoryTheory.Mat_`,
   `CategoryTheory.Mat_.embedding`,
   `CategoryTheory.Mat_.lift`, `CategoryTheory.InducedCategory`, `CategoryTheory.Quotient`.
+- *Analysis and topology.* `EuclideanSpace`, `Metric.sphere`, `stereographic'`, `ContDiffBump`,
+  `dense_iInter_of_isOpen` (Baire: a countable intersection of dense open sets is dense).
 
 ### From Tau Ceti
 
 - *PD-codes.* `TauCeti.PDCode`, `TauCeti.OrientedPDCode`, `TauCeti.PDCode.IsPlanar` (Euler
-  characteristic of the ribbon graph), `TauCeti.PDCode.face`, `TauCeti.PDCode.isPlanar_mirror`,
-  `TauCeti.PDCode.smoothingTurn`, `TauCeti.PDCode.smoothingChoice`,
+  characteristic of the ribbon graph), `TauCeti.PDCode.face`, `TauCeti.PDCode.toPermutationTriple`,
+  `TauCeti.PDCode.nonempty_spanningTreeContraction`,
+  `TauCeti.PDCode.isPlanar_iff_isNoncrossingMatching`, `TauCeti.PDCode.isPlanar_mirror`,
+  `TauCeti.PDCode.isPlanar_disjointUnion`, `TauCeti.PDCode.smoothingTurn`,
+  `TauCeti.PDCode.smoothingChoice`, `TauCeti.PDCode.statePerm`, `TauCeti.PDCode.stateLoopCount`,
   `TauCeti.OrientedPDCode.crossingSign`, `TauCeti.OrientedPDCode.mirror`,
   `TauCeti.OrientedPDCode.reverse`, `TauCeti.OrientedPDCode.disjointUnion`,
+  `TauCeti.OrientedPDCode.reconnect`, `TauCeti.OrientedPDCode.adjoinCircle`,
   `TauCeti.OrientedPDCode.unlink`, `TauCeti.OrientedPDCode.empty`, `TauCeti.OrientedPDCode.unknot`,
   `TauCeti.OrientedPDCode.jonesPolynomial`, `TauCeti.rightHandedTrefoilPDCode`.
 - *Reidemeister moves.* `TauCeti.OrientedPDCode.IsReidemeisterMove`,
-  `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
-- *Circles, smoothings and marks.* `TauCeti.PDCode.circlesAt`,
-  `TauCeti.PDCode.card_circlesAt_eq_two_iff`, `TauCeti.PDCode.resolveCrossing`,
-  `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`, `TauCeti.PDCode.Mark`,
-  `TauCeti.PDCode.Mark.resolvedCircle`, `TauCeti.OrientedPDCode.seifertState`,
+  `TauCeti.OrientedPDCode.ReidemeisterEquiv`, the constructors
+  `TauCeti.OrientedPDCode.reidemeisterOne`, `TauCeti.OrientedPDCode.adjoinKink`,
+  `TauCeti.OrientedPDCode.insertClasp`, `TauCeti.OrientedPDCode.insertCircleClasp`,
+  `TauCeti.OrientedPDCode.adjoinTwoCircleClasp`, `TauCeti.OrientedPDCode.reidemeisterThree`,
+  `TauCeti.PDCode.HasReidemeisterThreeTriangle`, and the planarity lemmas
+  `TauCeti.PDCode.isPlanar_relabel`, `TauCeti.PDCode.isPlanar_rotateCrossing`,
+  `TauCeti.PDCode.isPlanar_reidemeisterOne`, `TauCeti.PDCode.isPlanar_adjoinKink_iff`,
+  `TauCeti.PDCode.isPlanar_insertClasp_iff_face_eq_or_not_mem_orbit`,
+  `TauCeti.PDCode.isPlanar_insertCircleClasp_iff`, `TauCeti.PDCode.isPlanar_adjoinTwoCircleClasp`,
+  `TauCeti.PDCode.isPlanar_reidemeisterThree_iff`, `TauCeti.PDCode.faceCount_insertClasp_of_face_ne`,
+  `TauCeti.PDCode.not_isPlanar_insertClasp_of_face_ne`.
+- *Circles, components and marks.* `TauCeti.PDCode.CircleStep`, `TauCeti.PDCode.CrossingCircle`,
+  `TauCeti.PDCode.ResolvedCircle`, `TauCeti.PDCode.crossingCircleEquiv`,
+  `TauCeti.PDCode.isPerfectMatching_stateCycleReversal`, `TauCeti.PDCode.two_mul_card_crossingCircle`,
+  `TauCeti.PDCode.card_resolvedCircle`, `TauCeti.PDCode.one_le_card_resolvedCircle`,
+  `TauCeti.PDCode.SmoothingEquiv` with `.refl`, `.symm`, `.trans`, `.resolvedCircleCongr`,
+  `.relabel`, `.rotateCrossing`, `.mirror`, `.crossinglessPerm`, `TauCeti.PDCode.ResolutionEquiv`,
+  `TauCeti.PDCode.disjointUnionResolvedCircleEquiv`, `TauCeti.PDCode.circlesAt`,
+  `TauCeti.PDCode.card_circlesAt_eq_two_iff`, `TauCeti.PDCode.unchangedCircleEquiv`,
+  `TauCeti.PDCode.saddleResolvedCircleMap`,
+  `TauCeti.PDCode.card_circlesAt_add_card_circlesAt_le_three`,
+  `TauCeti.PDCode.IsPlanar.card_circlesAt_eq_two_or_card_circlesAt_eq_two`,
+  `TauCeti.PDCode.IsPlanar.card_false_add_stateLoopCount_mod_two_eq`,
+  `TauCeti.PDCode.resolveCrossing`, `TauCeti.PDCode.detachedCircleCount`,
+  `TauCeti.PDCode.IsPlanar.resolveCrossing`, `TauCeti.PDCode.resolveCrossingResolvedCircleEquiv`,
+  `TauCeti.OrientedPDCode.Component`, `TauCeti.OrientedPDCode.card_component`,
+  `TauCeti.OrientedPDCode.componentPermOutgoing`, `TauCeti.OrientedPDCode.componentEquiv`,
+  `TauCeti.OrientedPDCode.relabelComponentEquiv`, `TauCeti.OrientedPDCode.mirrorComponentEquiv`,
+  `TauCeti.OrientedPDCode.CrossinglessLabeling`, `TauCeti.PDCode.Mark`, `TauCeti.PDCode.Mark.onArc`,
+  `TauCeti.PDCode.Mark.onCircle`, `TauCeti.PDCode.Mark.resolvedCircle`,
+  `TauCeti.PDCode.SmoothingEquiv.markCongr`, `TauCeti.OrientedPDCode.seifertState`,
   `TauCeti.OrientedPDCode.seifertState_eq_true_iff`,
-  `TauCeti.OrientedPDCode.even_seifertCircleCount_sub_crossingCount_add_componentCount`; the rest
-  of Tau Ceti's circle, component and mark library through LinkDiagrams Layer 1.
+  `TauCeti.OrientedPDCode.even_seifertCircleCount_sub_crossingCount_add_componentCount`.
 - *The Frobenius algebra and circle tensors.* `TauCeti.Khovanov.coalgebra` (a scoped instance in
   `TauCeti.Khovanov`), `TauCeti.Khovanov.isCocomm`, `TauCeti.Khovanov.isFrobenius`,
   `TauCeti.Khovanov.mul_compr₂_counit`, `TauCeti.Khovanov.counit_basis_mul_basis_rev`,
@@ -1632,31 +2324,33 @@ are listed under the supplier contracts.
   `CochainComplex.quasiIso_id_tensorHom` (tensoring with a K-flat complex preserves
   quasi-isomorphisms), `TauCeti.dualNumberProjectiveResolution`,
   `TauCeti.dualNumberProjectiveResolutionXIso`, `TauCeti.dualNumberResidue`.
-- *Braids, smooth links and topology.* `TauCeti.BraidWord`, `TauCeti.BraidWord.closure`,
+- *Braids, smooth links and geometry.* `TauCeti.BraidWord`, `TauCeti.BraidWord.closure`,
   `TauCeti.BraidWord.crossingSign_closure`, `TauCeti.BraidWord.writhe_closure`,
   `TauCeti.BraidWord.nextCrossing`, `TauCeti.BraidWord.closure_nil`, `TauCeti.SmoothLinkEmbedding`,
-  `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`, `TauCeti.cellularSingularHomologyIso`,
+  `TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`, `TauCeti.SmoothEmbedding`, `TauCeti.SmoothEmbedding.compDiffeomorph`,
+  `TauCeti.KnotCobordism` (a connected orientable surface in `Sⁿ × ℝ`, compact over the slab, with
+  cylindrical ends over the images of two knots),
+  `TauCeti.Diffeotopy`, `TauCeti.interior_image_criticalPoints_eq_empty` (Morse–Sard on
+  finite-dimensional charts), `TauCeti.filledHull`, `TauCeti.cellularSingularHomologyIso`,
   `TauCeti.eulerChar_eq_finsum_finrank_singularHomology`.
 
 ### From TauCetiRoadmap.GeometricTopology
 
-Layer 1 (§1.3: gluing along the boundary) and Layer 4 (§4.2: diagrams, their realization as
-links and Reidemeister's theorem; §4.2.3: braid closures; §4.5: the value `V_L(1) = (−2)^(μ−1)` of
-the Jones polynomial of a `μ`-component link; §4.8.1: adequate diagrams, by loopless state graphs
-of the all-`A` and all-`B` states). They are consumed in §7.6 (Layer 1) and in §§5.6, 6.4 and 6.5
-(Layer 4).
+Layer 1 (§§1.1, 1.3 and 1.5: collars, gluing along the boundary, tubular neighbourhoods) and Layer 4
+(§4.2: diagrams, their realization as links and Reidemeister's theorem; §4.2.3: braid closures;
+§4.5: the value `V_L(1) = (−2)^(μ−1)` of the Jones polynomial of a `μ`-component link; §4.8.1:
+adequate diagrams, by loopless state graphs of the all-`A` and all-`B` states). They are consumed
+in §§7.1–7.2 and 7.6 (Layer 1) and in §§4.3, 5.6, 6.4, 6.5 and 8.1–8.6 (Layer 4).
 
-### From TauCetiRoadmap.LinkDiagrams
+### From TauCetiRoadmap.DifferentialGeometry
 
-Layer 1 (resolution circles, transports, components and move words, marks and based moves,
-adjacent states, disc/band models, partial and vertex resolution, the local planar calculus and
-the planar move relation), consumed throughout Layers 2–6; §2.2 (complement regions and
-orientation), consumed in §5.5; §§2.4–2.6 (relative general position, relative ambient extension
-and the relative labelled Reidemeister theorem), consumed in §§4.6, 6.5 and 7.5; §2.7 (geometric
-braid closures), consumed in §§6.2 and 6.4; §2.8 (reparametrizing circles) and §2.9 (the
-dictionary of moves), consumed in §4.6; §2.10 (based connected sum of codes), consumed in §5.11;
-and Layer 3 (collared link cobordisms, the affine chart, and local events and movies of plane
-diagrams), consumed in §§7.5–7.7.
+Layer 2 (orientations of manifolds, pullbacks and products), §§3.2, 3.3 and 3.5 (maximal flows,
+completeness and time-dependent flows in finite dimensions) and Layer 5 (boundary orientation),
+consumed in §§7.1–7.3 and 8.4–8.5.
+
+### From TauCetiRoadmap.ConformalMapping
+
+Layer 5 (Jordan separation and filled hulls of Jordan curves), consumed in §8.2.
 
 ### From TauCetiRoadmap.DGAInfinity
 
@@ -1700,7 +2394,12 @@ Euler–Poincaré theorem), consumed in §7.6 through the Tau Ceti declarations 
 - M. Golubitsky and V. Guillemin,
   [Stable Mappings and Their Singularities](https://doi.org/10.1007/978-1-4615-7904-5),
   §II.4, Theorem 4.13, for multijet transversality; the relative finite-parameter, fixed-collar and
-  collision-stratum adapters are §7.5's and LinkDiagrams §2.4's.
+  collision-stratum adapters are §§7.5 and 8.4.
+- M. W. Hirsch, [Differential Topology](https://doi.org/10.1007/978-1-4684-9449-5),
+  Ch. 8 §1, Theorems 1.3–1.4, for compact-submanifold isotopy extension; the finite-family support
+  and the collar and slab adapters are §§7.2 and 8.5.
+- W. B. R. Lickorish, *An Introduction to Knot Theory*, Ch. 1, for the PL Reidemeister theorem; its
+  smooth, labelled, relative comparison is §8.6.
 - D. Roseman,
   [Reidemeister-type moves for surfaces in four-dimensional space](https://doi.org/10.4064/-42-1-347-380),
   for the surface-projection moves; their height-sensitive movie refinements are §7.5's.
