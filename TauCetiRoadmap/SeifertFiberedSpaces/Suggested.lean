@@ -24,7 +24,8 @@ space of finite CW type.
 
 Stated here: signatures and cone orbifolds with their orbifold Euler characteristic (§1.1),
 orbifold covers and the multiplicativity of `χ°` (§1.2), the arithmetic of the `χ° = −1/42` check
-(§1.1), the badness of the teardrop and the spindles (§1.5), the infinite cyclic normal fibre
+(§1.1), the badness of the teardrop and the spindles (§1.5, for orbifold covers, which have
+finite degree by the README's convention), the infinite cyclic normal fibre
 subgroup of an aspherical Seifert fibred space (§2.2), the six geometries of closed orientable
 Seifert fibred spaces (§4.2), the Seifert fibre space theorem for closed manifolds (§6.2), virtual
 positive first Betti number (§7.2), and residual finiteness (§7.3).
@@ -35,9 +36,13 @@ The following headline theorems are not stated here, each for the reason given.
   `e(M)`, Lemma 4.12, the big centre theorem with its exceptional bases): they need the quotient
   `M/r` with its cone orbifold structure, whose construction is §2.1, and the orbifold fundamental
   group of §1.4. The six-geometry statement below records the conclusion without the table.
-- The boundary action, fibre slips and the gluing number (§§5.3–5.5): they need the oriented
-  boundary tori of a Seifert piece with their fibre classes, which GraphManifolds §§1.2 and 2.1
-  construct.
+- The boundary action, fibre slips with the local and global forms of Calegari–Freedman–Walker's
+  Lemma 6.16, and the gluing number (§§5.3–5.5): they need the oriented boundary tori of a Seifert
+  piece with their fibre classes, which GraphManifolds §§1.2 and 2.1 construct, and the regluing of
+  a manifold along tori.
+- Scott's Theorems 3.8 and 3.9 and the uniqueness of fibrations (§§2.4, 4.4), and the
+  Dehn–Nielsen–Baer theorem for cone orbifolds (§2.4): they compare fibrations through their base
+  orbifolds and `π₁ᵒʳᵇ`, as in the first item.
 - LERF (§7.3): neither Mathlib nor Tau Ceti has a carrier for subgroup separability; residual
   finiteness is stated instead.
 -/
@@ -63,6 +68,10 @@ structure OrbifoldSignature where
   boundary : ℕ
   /-- The orders of the cone points. -/
   orders : Multiset ℕ
+  /-- A nonorientable surface has at least one cross-cap. -/
+  genus_pos : orientable = false → 0 < genus
+  /-- Cone points have order at least `2`. -/
+  two_le_orders : ∀ m ∈ orders, 2 ≤ m
 
 namespace OrbifoldSignature
 
@@ -79,7 +88,7 @@ def IsBad (σ : OrbifoldSignature) : Prop :=
 
 /-- The `(2, 3, 7)` triangle orbifold has `χ° = −1/42` (§1.1, Checks). -/
 theorem eulerChar_two_three_seven :
-    (⟨true, 0, 0, {2, 3, 7}⟩ : OrbifoldSignature).eulerChar = -1 / 42 := by
+    (⟨true, 0, 0, {2, 3, 7}, by simp, by simp⟩ : OrbifoldSignature).eulerChar = -1 / 42 := by
   simp [eulerChar]
   norm_num
 
