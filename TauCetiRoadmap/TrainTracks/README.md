@@ -65,7 +65,9 @@ stretch factor, and Layer 8 is examples.
   `(a, true)` the generator and `(a, false)` its inverse; the inverse of a letter `x` is written
   `x⁻¹`. Words are lists of letters, as for Mathlib's `FreeGroup.mk` and `FreeGroup.toWord`.
 - **Endomorphisms.** `φ : FreeGroup α →* FreeGroup α`. Powers are powers in the monoid
-  `Monoid.End (FreeGroup α)`.
+  `Monoid.End (FreeGroup α)`; `Suggested.lean` writes `(φ ^ k) g` as the iterate `(⇑φ)^[k] g`.
+  An automorphism with given values on the generators enters `Suggested.lean` as a variable with
+  hypotheses on these values.
 - **Length.** `FreeGroup.norm g` is the length of the reduced word of `g`.
 - **Transition matrix.** `φ.transitionMatrix : Matrix α α ℕ` has entry `(i, j)` the number of
   letters `(i, true)` and `(i, false)` in the reduced word of `φ (of j)`. Column `j` describes
@@ -99,12 +101,12 @@ stretch factor, and Layer 8 is examples.
 Define `φ.subst l`, for a word `l`: replace each letter `(a, true)` by the reduced word of
 `φ (of a)` and each `(a, false)` by the reduced word of its inverse, and concatenate, without
 reducing. Define `φ.transitionMatrix`. Prove:
-- `FreeGroup.mk (φ.subst l) = φ (FreeGroup.mk l)`; `subst` commutes with concatenation and
-  with `FreeGroup.invRev`;
+- `FreeGroup.mk (φ.subst l) = φ (FreeGroup.mk l)` (`mk_subst`); `subst` commutes with
+  concatenation and with `FreeGroup.invRev`;
 - with `count l : α → ℕ` the number of letters at each `a`,
   `count (φ.subst l) = φ.transitionMatrix *ᵥ count l`;
-- `FreeGroup.norm (φ g) ≤ (φ.subst g.toWord).length`, with equality iff `φ.subst g.toWord` is
-  reduced;
+- `FreeGroup.norm (φ g) ≤ (φ.subst g.toWord).length` (`norm_apply_le`), with equality iff
+  `φ.subst g.toWord` is reduced;
 - `(ψ.comp φ).transitionMatrix ≤ ψ.transitionMatrix * φ.transitionMatrix` entrywise, with
   equality iff `ψ.subst (φ (of a)).toWord` is reduced for every `a`.
 
@@ -125,8 +127,12 @@ reducing. Define `φ.transitionMatrix`. Prove:
 Suppose `φ (of a) ≠ 1` for all `a`. Define:
 - `φ.dir x`, for a direction `x`: the first letter of `φ.subst [x]`; it acts on turns;
 - a turn is *illegal* for `φ` when some iterate of `φ.dir` makes it degenerate, and *legal*
-  otherwise; a word is *legal* when it is reduced and takes only legal turns;
+  (`IsLegalTurn`) otherwise; a word is *legal* (`IsLegal`) when it is reduced and takes only
+  legal turns;
 - `φ.IsTrainTrack`: for every `a`, the reduced word of `φ (of a)` is legal.
+
+`Suggested.lean` makes the hypothesis `φ (of a) ≠ 1` a part of `IsTrainTrack`, lets `dir φ x` be
+`x` when `φ.subst [x]` is empty, and writes `IsLegalTurn φ x y` for the turn `{x, y}`.
 
 Prove:
 - for a reduced word `l`, `φ.subst l` is reduced iff `φ.dir` makes no turn taken by `l`
@@ -134,10 +140,10 @@ Prove:
   the turns taken by the words `φ.subst [x]`, `x` in `l`;
 - legality of a turn is decidable, as the set of turns is finite;
 - if `φ.IsTrainTrack` and `l` is legal, then `φ.subst l` is legal;
-- the **criterion**: `φ.IsTrainTrack` iff for all `k` and `a` the word `φ.subst^[k] [(a, true)]`
-  is reduced;
+- the **criterion** (`isTrainTrack_iff`): `φ.IsTrainTrack` iff for all `k` and `a` the word
+  `φ.subst^[k] [(a, true)]` is reduced;
 - if every `φ (of a)` has a nonempty reduced word without letters `(·, false)`, then
-  `φ.IsTrainTrack`.
+  `φ.IsTrainTrack` (`isTrainTrack_of_positive`).
 
 *Needs:* §1.1; Mathlib `Sym2`, `Function.iterate`.
 
@@ -157,10 +163,11 @@ Prove:
 For `φ.IsTrainTrack` with `M = φ.transitionMatrix`, prove:
 - for a legal word `l`, `(φ ^ k) (FreeGroup.mk l)` has reduced word `φ.subst^[k] l`, and
   `FreeGroup.norm ((φ ^ k) (FreeGroup.mk l)) = ∑ i, (M ^ k *ᵥ count l) i`;
-- `(φ ^ k).transitionMatrix = M ^ k`, and `FreeGroup.norm ((φ ^ k) (of a)) = ∑ i, (M ^ k) i a`;
+- `(φ ^ k).transitionMatrix = M ^ k`, and `FreeGroup.norm ((φ ^ k) (of a)) = ∑ i, (M ^ k) i a`
+  (`norm_iterate_of`);
 - if `ℓ : α → ℝ` satisfies `ℓ ᵥ* M = λ • ℓ`, then for a legal word `l` the `ℓ`-length
   `∑ x ∈ l, ℓ x.1` of the reduced word of `(φ ^ k) (FreeGroup.mk l)` is `λ ^ k` times that of
-  `l` (clayMargalit17, §6.3);
+  `l` (`sum_map_toWord_iterate_mk`; clayMargalit17, §6.3);
 - if `l ++ l` is legal, then `(φ ^ k) (FreeGroup.mk l)` is cyclically reduced for every `k`.
 
 *Needs:* §§1.1, 1.2; Mathlib `Matrix.vecMul`.
@@ -188,7 +195,9 @@ For `M : Matrix α α ℕ`, nonempty `α`, whose image in `Matrix α α ℝ` is 
 - `1 ≤ λ`, and `λ` is a root of the characteristic polynomial of `M`, an algebraic integer;
 - `λ = 1` iff `M` is a permutation matrix.
 
-Write `M.perronRoot` for `λ`.
+Write `M.perronRoot` for `λ`. `Suggested.lean` declares `perronRoot M` as the spectral radius of
+`M`, and states for it the existence of `v` and `ℓ` and `1 ≤ λ`
+(`exists_mulVec_eq_perronRoot_smul`).
 
 *Needs:* Mathlib `Matrix.IsIrreducible`, `Matrix.IsIrreducible.transpose`, `Matrix.charpoly`;
 Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`,
@@ -205,10 +214,10 @@ Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`,
 
 For `φ.IsTrainTrack` with irreducible `M = φ.transitionMatrix` and `λ = M.perronRoot`, prove:
 - there are `c, C > 0` with `c * λ ^ k ≤ FreeGroup.norm ((φ ^ k) (of a)) ≤ C * λ ^ k` for all
-  `k` and `a`;
+  `k` and `a` (`exists_growth_bounds`);
 - `FreeGroup.norm ((φ ^ k) g) ≤ C * λ ^ k * FreeGroup.norm g` for all `g`;
 - if `λ = 1` then every `φ (of a)` is a letter, `φ` is an automorphism and `φ ^ n = 1` for
-  some `n ≥ 1`.
+  some `n ≥ 1` (`exists_iterate_eq_id_of_perronRoot_eq_one`).
 
 *Proof sketch.* With `ℓ` as in §2.1, `∑ i, ℓ i * (M ^ k) i a = λ ^ k * ℓ a`, and the entries of
 `ℓ` lie between two positive constants.
@@ -224,16 +233,18 @@ For `φ.IsTrainTrack` with irreducible `M = φ.transitionMatrix` and `λ = M.per
 
 Define `φ.growthRate : ℝ`, the limit of `(N k) ^ (1 / k)` for
 `N k = max over a of FreeGroup.norm ((φ ^ k) (of a))`. Prove:
-- the limit exists, as `N (j + k) ≤ N j * N k`;
+- the limit exists (`tendsto_growthRate`), as `N (j + k) ≤ N j * N k`;
 - `FreeGroup.norm ((φ ^ k) g) ≤ N k * FreeGroup.norm g`;
-- for `ψ : MulAut (FreeGroup α)`, the conjugate `ψ ∘ φ ∘ ψ⁻¹` has the growth rate of `φ`;
+- for `ψ : MulAut (FreeGroup α)`, the conjugate `ψ ∘ φ ∘ ψ⁻¹` has the growth rate of `φ`
+  (`growthRate_conj`);
 - `φ.growthRate ≤ ρ` for every `ρ > 0` that has a vector `v` with positive entries and
   `φ.transitionMatrix *ᵥ v ≤ ρ • v`; in particular `φ.growthRate ≤ M.perronRoot` when the
   transition matrix `M` is irreducible;
-- if `φ.IsTrainTrack` and `M` is irreducible, then `φ.growthRate = M.perronRoot`; hence two
-  train track bases for one automorphism, with irreducible matrices, give the same `λ`.
+- if `φ.IsTrainTrack` and `M` is irreducible, then `φ.growthRate = M.perronRoot`
+  (`growthRate_eq_perronRoot`); hence two train track bases for one automorphism, with
+  irreducible matrices, give the same `λ`.
 
-*Needs:* §§1.1, 2.2; Mathlib `Subadditive.tendsto_lim`, `MulAut`.
+*Needs:* §§1.1, 2.1, 2.2; Mathlib `Subadditive.tendsto_lim`, `MulAut`.
 
 **Checks.**
 
@@ -256,16 +267,20 @@ Let `φ` be the automorphism of `FreeGroup (Fin 3)`, with basis `a, b, c`, given
 `a ↦ a⁻¹ b`, `b ↦ c`, `c ↦ c a`, and let `ψ` be the automorphism `x ↦ c a`, `y ↦ b`, `z ↦ c`.
 Prove (clayMargalit17, §6.3):
 - `φ` is an automorphism, with inverse `a ↦ b⁻¹ c`, `b ↦ b⁻¹ c a`, `c ↦ b`;
-- `φ` is not a train track map: `φ.subst` of the reduced word of `φ (of c)` is `c a a⁻¹ b`;
-- `ψ⁻¹ ∘ φ ∘ ψ` is `x ↦ z y`, `y ↦ z`, `z ↦ x`, a train track map with irreducible transition
-  matrix of characteristic polynomial `X³ − X − 1`;
-- `φ.growthRate` is the real root of `X³ − X − 1`, which is less than the Perron–Frobenius
-  eigenvalue of `φ.transitionMatrix`, the largest real root of `X³ − 2 X² + X − 1`;
+- `φ` is not a train track map (`not_isTrainTrack_of_book`): `φ.subst` of the reduced word of
+  `φ (of c)` is `c a a⁻¹ b`;
+- `ψ⁻¹ ∘ φ ∘ ψ` is `x ↦ z y`, `y ↦ z`, `z ↦ x` (`conj_eq_bookExample`, for the endomorphism
+  `bookExample` with these values), a train track map (`isTrainTrack_bookExample`) with
+  irreducible transition matrix of characteristic polynomial `X³ − X − 1`
+  (`charpoly_transitionMatrix_bookExample`);
+- `φ.growthRate` is the real root of `X³ − X − 1` (`growthRate_of_book`), which is less than the
+  Perron–Frobenius eigenvalue of `φ.transitionMatrix`, the largest real root of
+  `X³ − 2 X² + X − 1`;
 - the inverse of `ψ⁻¹ ∘ φ ∘ ψ` is `x ↦ z`, `y ↦ y⁻¹ x`, `z ↦ y`, a train track map with
-  characteristic polynomial `X³ − X² − 1`; so `φ⁻¹.growthRate` is its real root, and
-  `φ.growthRate < φ⁻¹.growthRate`.
+  characteristic polynomial `X³ − X² − 1`; so `φ⁻¹.growthRate` is its real root
+  (`growthRate_of_book`), and `φ.growthRate < φ⁻¹.growthRate`.
 
-*Needs:* §§1.2, 2.3; Mathlib `FreeGroup.lift`, `Matrix.charpoly`.
+*Needs:* §§1.2, 2.1, 2.3; Mathlib `FreeGroup.lift`, `Matrix.charpoly`.
 
 **Checks.**
 
@@ -299,21 +314,24 @@ Layers 1–2.
 
 ### 4.1 Path maps
 
-Define a *path map* `f : Γ → Δ` of Serre graphs: a map `f` on vertices and, for each dart `e`, a
-path `f(e)` in `Δ` from `f(src e)` to `f(tgt e)`, such that `f(ē)` is the reverse of `f(e)`. It
-is a morphism from the quiver of `Γ` to the paths of `Δ` that commutes with reversal. The path
-`f(e)` may be empty and need not be reduced. A path map acts on paths by concatenation. Define:
-- the identity, and the composition `(g ∘ f)(e) = g(f(e))`, without reducing; the path map of a
-  morphism of Serre graphs;
+Define a *path map* `f : Γ → Δ` of Serre graphs (`PathMap Γ Δ`): a map `f` on vertices and, for
+each dart `e`, a path `f(e)` in `Δ` from `f(src e)` to `f(tgt e)`, such that `f(ē)` is the reverse
+of `f(e)`. It is a morphism from the quiver of `Γ` to the paths of `Δ` that commutes with
+reversal. The path `f(e)` (`f.mapDart e`) may be empty and need not be reduced. A path map acts on
+paths by concatenation (`f.mapPath`). Define:
+- the identity (`PathMap.id Γ`), and the composition `(g ∘ f)(e) = g(f(e))` (`g.comp f`), without
+  reducing; the path map of a morphism of Serre graphs (`PathMap.ofHom`);
 - `f.tighten`, which replaces each `f(e)` by its reduced form; `f` is *tight* when it equals
-  `f.tighten`;
-- *homotopy*: `f ≃ g` when there are paths `h(a)` from `f(a)` to `g(a)`, one for each vertex `a`,
-  such that `f(e) · h(tgt e)` is homotopic to `h(src e) · g(e)` for each dart `e`.
+  `f.tighten` (`f.IsTight`, stated as: every `f(e)` is reduced);
+- *homotopy*: `f ≃ g` (`f.Homotopic g`) when there are paths `h(a)` from `f(a)` to `g(a)`, one for
+  each vertex `a`, such that `f(e) · h(tgt e)` is homotopic to `h(src e) · g(e)` for each dart
+  `e`.
 
 Prove:
 - composition is associative and unital; a path map sends the reverse of a path to the reverse
   of its image, and homotopic paths to homotopic paths;
-- `f` induces `f_* : π₁(Γ, v) →* π₁(Δ, f(v))`, with `(g ∘ f)_* = g_* ∘ f_*`;
+- `f` induces `f_* : π₁(Γ, v) →* π₁(Δ, f(v))` (`f.mapPathGroup v`), with
+  `(g ∘ f)_* = g_* ∘ f_*`;
 - `f ≃ f.tighten`, with all `h(a)` empty; homotopy is an equivalence relation compatible with
   composition;
 - a homotopy `h` from `f` to `g` makes `g_*` the composite of `f_*` with the change of base
@@ -335,18 +353,18 @@ Prove:
 
 ### 4.2 Homotopy equivalences
 
-A path map `f : Γ → Δ` is a *homotopy equivalence* when there is a path map `g : Δ → Γ` with
-`g ∘ f` and `f ∘ g` homotopic to the identities. For connected `Γ` and `Δ` prove:
+A path map `f : Γ → Δ` is a *homotopy equivalence* (`f.IsHomotopyEquiv`) when there is a path map
+`g : Δ → Γ` with `g ∘ f` and `f ∘ g` homotopic to the identities. For connected `Γ` and `Δ` prove:
 - `f` is a homotopy equivalence iff `f_*` is an isomorphism at one vertex, iff it is one at every
-  vertex; then sending a reduced path `γ` from `a` to `b` to the reduced form of `f(γ)` is a
-  bijection onto the reduced paths from `f(a)` to `f(b)`;
+  vertex (`PathMap.isHomotopyEquiv_iff`); then sending a reduced path `γ` from `a` to `b` to the
+  reduced form of `f(γ)` is a bijection onto the reduced paths from `f(a)` to `f(b)`;
 - homotopy equivalences are closed under composition and homotopy, and if two of `f`, `g`,
   `g ∘ f` are homotopy equivalences then so is the third;
 - *collapse*: for a reversal-closed set `S` of darts that is a forest, the collapse map
   `π_S : Γ → Γ/S`, which sends the darts of `S` to empty paths and every other dart to itself,
   is a homotopy equivalence;
-- *fold*: for darts `c`, `c'` with the same source and different targets, the folding map onto
-  `Γ.fold c c'` is a homotopy equivalence;
+- *fold* (`PathMap.isHomotopyEquiv_ofHom_foldHom`): for darts `c`, `c'` with the same source and
+  different targets, the folding map onto `Γ.fold c c'` is a homotopy equivalence;
 - if `f` is a homotopy equivalence and `c ≠ c'` are darts with the same source and
   `f(c) = f(c')`, then `c` and `c'` have different targets and lie on different edges.
 
@@ -369,10 +387,10 @@ nonempty reduced closed path with trivial image.
 ### 4.3 Marked graphs and topological representatives
 
 Let `ι` be finite. A *marked graph* is a finite connected Serre graph `Γ` with a vertex `v` and
-an isomorphism `m : FreeGroup ι ≃* π₁(Γ, v)`, the *marking*. Let `φ` be an outer automorphism, an
-element of `TauCeti.OuterAut (FreeGroup ι)`. A path map `f : Γ → Γ` *represents* `φ` when, for
-some path `δ` from `f(v)` to `v`, the composite of `m`, of `f_*`, of the change of base vertex
-along `δ` and of `m⁻¹` is an automorphism of class `φ`. Prove:
+an isomorphism `m : FreeGroup ι ≃* π₁(Γ, v)`, the *marking* (`Marking ι Γ`). Let `φ` be an outer
+automorphism, an element of `TauCeti.OuterAut (FreeGroup ι)`. A path map `f : Γ → Γ` *represents*
+`φ` (`Marking.Represents`) when, for some path `δ` from `f(v)` to `v`, the composite of `m`, of
+`f_*`, of the change of base vertex along `δ` and of `m⁻¹` is an automorphism of class `φ`. Prove:
 - this then holds for every path `δ` from `f(v)` to `v`; `f` represents some `φ` iff it is a
   homotopy equivalence, and `φ` is then unique and depends only on the homotopy class of `f`;
 - the identity represents `1`, and if `f` and `g` represent `φ` and `ψ` then `g ∘ f` represents
@@ -385,7 +403,8 @@ along `δ` and of `m⁻¹` is an automorphism of class `φ`. Prove:
   marking that sends `of i` to the petal `i`.
 
 A *topological representative* of `φ` is a path map `f : Γ → Γ` of a marked graph that represents
-`φ` and for which every `f(e)` is reduced and nonempty. The map in the last item is one.
+`φ` and for which every `f(e)` is reduced and nonempty (`f.IsTopological`). The map in the last
+item is one.
 
 *Needs:* §4.2; FreeGroupsAndLimitGroups §2.2; Tau Ceti `TauCeti.OuterAut`,
 `SerreGraph.PathGroup.mulEquivOfPath`, `SerreGraph.rosePathGroupEquivFreeGroup`.
@@ -404,13 +423,13 @@ A *topological representative* of `φ` is a path map `f : Γ → Γ` of a marked
 ### 4.4 Subgraphs, free factors and valences
 
 For a group `G` and a finite family of subgroups `A_k`, define: the family is a *free factor
-family* when there is a subgroup `K` such that the homomorphism from the free product of all the
-`A_k` and `K` to `G` given by the inclusions is an isomorphism. A *free factor* is a family with
-one member. Prove:
+family* (`IsFreeFactorFamily`) when there is a subgroup `K` such that the homomorphism from the
+free product of all the `A_k` and `K` to `G` given by the inclusions is an isomorphism. A *free
+factor* is a family with one member. Prove:
 - subfamilies of a free factor family, and images of one under an automorphism, are free factor
   families;
 - if `G` is free of finite rank, `A` is a free factor and `Ψ : MulAut G` has `Ψ(A) ≤ A`, then
-  `Ψ(A) = A`;
+  `Ψ(A) = A` (`map_eq_of_map_le`);
 - for a finite connected graph `Γ` with a vertex `v`, and pairwise vertex-disjoint connected
   subgraphs `C_k` with vertices `c_k`, there are paths `δ_k` from `v` to `c_k` such that the
   subgroups `δ_k π₁(C_k, c_k) δ̄_k` of `π₁(Γ, v)` form a free factor family; other paths give
@@ -418,7 +437,8 @@ one member. Prove:
 - if moreover `Γ` has no vertex of valence one and `C` is a connected subgraph other than `Γ`,
   then `δ π₁(C, c) δ̄` is not all of `π₁(Γ, v)`;
 - a finite connected graph of rank `n ≥ 2` in which every vertex has valence at least three has
-  at most `3n − 3` edges.
+  at most `3n − 3` edges (`card_geomEdge_le`, where the rank is given by `E + 1 = V + n` for the
+  numbers `E` of edges and `V` of vertices).
 
 *Proof sketch.* For the second item, `A` is free, and it has finite rank because it is a retract of
 `G`. The retraction of `G` onto `Ψ(A)` restricts to a surjection from `A` onto `Ψ(A) ≤ A` that
@@ -454,16 +474,17 @@ For a path map `f : Γ → Δ` of finite graphs, define `f.transitionMatrix`, in
 `e` on the edge `j`. For a path map `f : Γ → Γ` with every `f(e)` reduced and nonempty, define:
 - `f.dir`, the map on darts that sends `e` to the first dart of `f(e)`;
 - a *turn*, an unordered pair of darts with the same source; it is *degenerate* if they coincide,
-  *illegal* if some iterate of `f.dir` makes it degenerate, and *legal* otherwise; a path
-  `… x y …` takes the turn `{x̄, y}`;
+  *illegal* if some iterate of `f.dir` makes it degenerate, and *legal* (`f.IsLegalTurn`)
+  otherwise; a path `… x y …` takes the turn `{x̄, y}`;
 - a *legal* path, which is reduced and takes only legal turns;
 - `f.IsTrainTrack`: every `f(e)` is legal.
 
 Prove:
-- `(g ∘ f).transitionMatrix = g.transitionMatrix * f.transitionMatrix`;
+- `(g ∘ f).transitionMatrix = g.transitionMatrix * f.transitionMatrix`
+  (`PathMap.transitionMatrix_comp`);
 - the matrix of `f.tighten` is entrywise at most that of `f`, with equality iff `f` is tight;
-- the criterion: `f.IsTrainTrack` iff for all `k` and `e` the path `f^k(e)`, formed without
-  reducing, is reduced;
+- the criterion (`PathMap.isTrainTrack_iff`): `f.IsTrainTrack` iff for all `k` and `e` the path
+  `f^k(e)`, formed without reducing, is reduced;
 - if `f.IsTrainTrack`, then `f` maps legal paths to legal paths; if moreover `ℓ` is a vector on
   the edges with `ℓ ᵥ* f.transitionMatrix = λ • ℓ`, then the `ℓ`-length of `f^k(γ)` is `λ ^ k`
   times that of `γ`, for a legal path `γ`;
@@ -485,14 +506,15 @@ Prove:
 An outer automorphism `φ` of `FreeGroup ι`, `ι` finite, is *reducible* when there are a nonempty
 free factor family `A_k` whose members are neither trivial nor the whole group, and a permutation
 `σ` of its index set, such that for each `k` some automorphism of class `φ` maps `A_k` onto
-`A_{σ k}`. Otherwise `φ` is *irreducible*. For a path map `f : Γ → Γ`, a reversal-closed set `S`
-of darts is *invariant* when the darts of `f(e)` lie in `S` for every `e` in `S`. Prove:
+`A_{σ k}`. Otherwise `φ` is *irreducible* (`IsIrreducibleOuter φ`). For a path map `f : Γ → Γ`, a
+reversal-closed set `S` of darts is *invariant* when the darts of `f(e)` lie in `S` for every `e`
+in `S`. Prove:
 - irreducibility is invariant under conjugation in `OuterAut (FreeGroup ι)`, under `φ ↦ φ⁻¹` and
   under `OuterAut.congr`;
-- the **graph criterion**, for `ι` nonempty: `φ` is irreducible iff for every topological
-  representative `f : Γ → Γ` of `φ` such that `Γ` has no vertex of valence one and the only
-  invariant forest is empty, the transition matrix of `f` is irreducible (bestvinaHandel92, §1;
-  lyman22, Proposition 2.11).
+- the **graph criterion** (`isIrreducibleOuter_iff`), for `ι` nonempty: `φ` is irreducible iff
+  for every topological representative `f : Γ → Γ` of `φ` such that `Γ` has no vertex of valence
+  one and the only invariant forest is empty (`f.HasNoInvariantForest`), the transition matrix of
+  `f` is irreducible (bestvinaHandel92, §1; lyman22, Proposition 2.11).
 
 *Proof sketch.* Suppose the matrix of such an `f` is not irreducible. The darts crossed by the
 iterates of a suitable `e` span a nonempty proper invariant subgraph, which is not a forest. Its
@@ -537,8 +559,9 @@ Let `f : Γ → Γ` be a tight path map that represents `φ`, and `S` an invaria
   representative whose only invariant forest is empty; and if `Γ` has no vertex of valence one
   then neither has `Γ/S`.
 
-A topological representative with an irreducible transition matrix is an *irreducible
-representative*. Deduce, for `φ` irreducible and `ι` nonempty:
+A topological representative with an irreducible transition matrix (`f.IsIrreducible`) is an
+*irreducible representative* (`IrreducibleRepresentative φ`). Deduce, for `φ` irreducible and `ι`
+nonempty:
 - if `Γ` has no vertex of valence one and `S` is maximal, then `f_S` is an irreducible
   representative (bestvinaHandel92, p. 7; lyman22, Lemma 2.1);
 - the transition matrix of every automorphism of class `φ`, in the sense of §1.1, is irreducible;
@@ -570,7 +593,7 @@ Layers 1, 4; Mathlib `Matrix.IsIrreducible`.
 
 In this layer `ι` is finite and nonempty, `φ` is an irreducible outer automorphism of
 `FreeGroup ι`, and `λ(f)` is the Perron–Frobenius eigenvalue (§2.1) of the transition matrix of a
-path map `f`, when that matrix is irreducible.
+path map `f`, when that matrix is irreducible (`IrreducibleRepresentative.eigenvalue`).
 
 ### 6.1 Tightening, collapsing and comparison of eigenvalues
 
@@ -578,9 +601,10 @@ Prove, for square matrices `A`, `B` with nonempty index types and entries in `�
 are irreducible:
 - *subinvariance*: if `w` has positive entries and `A *ᵥ w ≤ r • w`, then `A.perronRoot ≤ r`, with
   equality iff `A *ᵥ w = r • w` (seneta06, Theorem 1.6);
-- *comparison*: if `j` is an injection of the index type of `A` into that of `B` and
-  `A i i' ≤ B (j i) (j i')` for all `i`, `i'`, then `A.perronRoot ≤ B.perronRoot`, with equality
-  iff `j` is a bijection and `A i i' = B (j i) (j i')` for all `i`, `i'`.
+- *comparison* (`perronRoot_le_of_injective`): if `j` is an injection of the index type of `A`
+  into that of `B` and `A i i' ≤ B (j i) (j i')` for all `i`, `i'`, then
+  `A.perronRoot ≤ B.perronRoot`, with equality iff `j` is a bijection and
+  `A i i' = B (j i) (j i')` for all `i`, `i'`.
 
 Deduce: if `g : Γ → Γ` represents `φ` and has an irreducible matrix, and an irreducible
 representative `f` arises from `g` by tightening and collapsing an invariant forest `S`, then
@@ -605,7 +629,8 @@ without reducing. Let `f' = b ∘ a`. Prove:
 - `f' ∘ b = b ∘ f`, so `f'` represents `φ` for the transported marking;
 - the matrices of `f` and `f'` are `A * B` and `B * A`, for the matrices `A` of `a` and `B` of
   `b`; if the first is irreducible, no `a(e')` is empty and every edge of `Γ'` is crossed by some
-  `b(e)`, then the second is irreducible and `λ(f') = λ(f)`.
+  `b(e)`, then the second is irreducible and `λ(f') = λ(f)` (`isIrreducible_mul_comm`, stated
+  for matrices `A` without a zero column and `B` without a zero row).
 
 The map `f'` need not be tight.
 
@@ -740,9 +765,10 @@ Layers 4–5; §2.1.
 ### 7.1 Finiteness
 
 For `M` a matrix of size `k ≥ 1` with entries in `ℕ` and irreducible real image, prove that every
-entry of `M` is at most `M.perronRoot ^ k`. Deduce that for `m : ℕ` and `r : ℝ` there are finitely
-many such matrices of size at most `m` with eigenvalue at most `r`; in particular every nonempty
-set of eigenvalues of such matrices of size at most `m` has a least element.
+entry of `M` is at most `M.perronRoot ^ k` (`entry_le_perronRoot_pow`). Deduce that for `m : ℕ`
+and `r : ℝ` there are finitely many such matrices of size at most `m` with eigenvalue at most
+`r`; in particular every nonempty set of eigenvalues of such matrices of size at most `m` has a
+least element.
 
 *Proof sketch.* For an entry `M i j`, a shortest path from `j` to `i` in the graph of `M` gives
 `s < k` with `(M ^ s) j i ≥ 1`. Then `M i j ≤ (M ^ (s + 1)) j j ≤ M.perronRoot ^ (s + 1)`.
@@ -760,13 +786,18 @@ set of eigenvalues of such matrices of size at most `m` has a least element.
 Let `ι` be finite and nonempty and `φ` an irreducible outer automorphism of `FreeGroup ι`. Prove
 (bestvinaHandel92, §1; lyman22, Theorem 2.2):
 - the set of the eigenvalues `λ(f)` of the irreducible representatives `f` of `φ` has a least
-  element;
-- every irreducible representative whose eigenvalue is least is a train track map;
+  element (`exists_eigenvalue_le`);
+- every irreducible representative whose eigenvalue is least is a train track map
+  (`exists_eigenvalue_lt`, in the form: one that is not a train track map has another with a
+  smaller eigenvalue);
 - hence `φ` is represented by a train track map with irreducible transition matrix on a finite
-  marked graph, which has one vertex and one edge if `ι` has one element, and in which every vertex
-  has valence at least three otherwise;
+  marked graph (`exists_isTrainTrack`), which has one vertex and one edge if `ι` has one element,
+  and in which every vertex has valence at least three otherwise;
 - if the least eigenvalue is `1`, such a map is an automorphism of the graph, and `φ` has finite
   order.
+
+bestvina11 proves the existence of train track maps by another route, through the Lipschitz
+metric on outer space, which is not in scope.
 
 *Proof sketch.* Representatives exist by §5.3. In rank one the rose gives the eigenvalue `1`, which
 is least by §2.1. For rank at least two, §6.4 reduces the first item to representatives with at
@@ -798,10 +829,14 @@ of `FreeGroup ι` let `‖g‖` be the length of the cyclic reduction of its red
 only on the conjugacy class of `g`. Prove, for an automorphism `Φ` of class `φ` and an irreducible
 representative `f` of `φ` that is a train track map:
 - for every `g` there is a `C` with `‖(Φ ^ k) g‖ ≤ C * λ(f) ^ k` for all `k`, and there are `g ≠ 1`
-  and `c > 0` with `c * λ(f) ^ k ≤ ‖(Φ ^ k) g‖` for all `k`;
-- hence `λ(f) = λ(φ)`: all irreducible train track representatives of `φ` have the same eigenvalue;
-- `Φ.growthRate = λ(φ)`, for the growth rate of §2.3;
-- `λ(ψ * φ * ψ⁻¹) = λ(φ)`, and `λ(φ) = 1` iff `φ` has finite order.
+  and `c > 0` with `c * λ(f) ^ k ≤ ‖(Φ ^ k) g‖` for all `k` (`growth_conjugacy`);
+- hence `λ(f) = λ(φ)` (`eigenvalue_le_of_isTrainTrack`): all irreducible train track
+  representatives of `φ` have the same eigenvalue;
+- `Φ.growthRate = λ(φ)`, for the growth rate of §2.3 (`growthRate_eq_eigenvalue`);
+- `λ(ψ * φ * ψ⁻¹) = λ(φ)`, and `λ(φ) = 1` iff `φ` has finite order (`eigenvalue_eq_one_iff`).
+
+`Suggested.lean` states the second item as `λ(f) ≤ λ(f')` for every irreducible representative
+`f'` of `φ`, and writes `λ(φ)` as `λ(f)` in the items after it.
 
 *Proof sketch.* Homotopy equivalences change cyclic lengths by bounded factors, and `f` stretches
 the length of a path given by a left eigenvector by at most `λ(f)`. If `λ(f) > 1`, the entries of
@@ -867,9 +902,11 @@ members of rank one permuted cyclically, and `φ³` would have finite order on `
 Let `φ` be the class of `a ↦ b`, `b ↦ b⁻¹ a⁻¹` in `OuterAut (FreeGroup (Fin 2))`. Prove:
 - `φ` has order three and is irreducible, and `λ(φ) = 1`;
 - the rotation of the theta graph of §4.3 is a train track representative of `φ` with irreducible
-  transition matrix;
+  transition matrix (`exists_isTrainTrack_of_order_three`, as the existence of such a
+  representative with eigenvalue `1` on a graph with two vertices and three edges);
 - no automorphism of class `φ` is a train track map in any basis: for `Φ` of class `φ` and
-  `ψ : MulAut (FreeGroup (Fin 2))`, the conjugate `ψ⁻¹ * Φ * ψ` does not satisfy `IsTrainTrack`.
+  `ψ : MulAut (FreeGroup (Fin 2))`, the conjugate `ψ⁻¹ * Φ * ψ` does not satisfy `IsTrainTrack`
+  (`not_isTrainTrack_of_order_three`, together with the irreducibility of `φ`).
 
 *Proof sketch.* Such a conjugate would have an irreducible matrix by §5.3 and the eigenvalue `1` by
 §7.3. So it would permute the generators and their inverses by §2.2, and its fourth power would be
@@ -888,9 +925,10 @@ Layers 2–7.
 
 ## Downstream consumers
 
-- **AutomorphismsOfFreeGroups**: the growth rate is an invariant of conjugacy classes in
-  `Aut(Fₙ)`, and the stretch factor is one of conjugacy classes of irreducible elements in
-  `Out(Fₙ)`.
+- The growth rate (§2.3) is an invariant of conjugacy classes in `Aut(Fₙ)`, and the stretch
+  factor (§7.3) is one of conjugacy classes of irreducible elements in `Out(Fₙ)`. A roadmap on
+  the dynamics of `Out(Fₙ)` would build on them. AutomorphismsOfFreeGroups is a supplier of this
+  roadmap and states neither.
 
 ## Scope and ownership
 

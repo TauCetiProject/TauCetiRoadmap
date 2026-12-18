@@ -15,15 +15,29 @@ It states the roadmap's main definitions and headline theorems against the pinne
 Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 
 A turn `{x, y}` is given by its two directions. Iterates of an endomorphism are written with
-function iteration, `(⇑φ)^[k]`.
+function iteration, `(⇑φ)^[k]`. An automorphism with prescribed values on the generators is given
+by hypotheses on these values, so that it does not have to be constructed here. The stretch
+factor of §7.3 is written as the eigenvalue of a train track representative, which is the least
+eigenvalue by `eigenvalue_le_of_isTrainTrack`.
 
 Stated here: substitution and the transition matrix (§1.1); legal turns, the train track
-property, its criterion and positive endomorphisms (§1.2); exact stretching (§1.3); growth
-(§2.2); the example of the book (§3.1); path maps, homotopy equivalences, markings and free factor
-families (Layer 4); train track maps of graphs and the graph criterion for irreducibility (§§5.1,
-5.2); comparison and exchange (§§6.1, 6.2); the entry bound, the existence theorem and the growth
-of conjugacy classes (Layer 7); the class without a train track map on a rose (§8.2). Not stated
-here: the growth rate (§2.3); the moves as constructions (§§5.3, 6.2–6.5); the folds of §8.1.
+property, its criterion and positive endomorphisms (§1.2); exact stretching (§1.3); the
+Perron–Frobenius eigenvalue (§2.1); growth (§2.2); the growth rate (§2.3); the example of the book
+(§3.1); path maps, homotopy equivalences, markings and free factor families (Layer 4); train track
+maps of graphs and the graph criterion for irreducibility (§§5.1, 5.2); irreducible
+representatives (§5.3); comparison and exchange (§§6.1, 6.2); the entry bound, the existence
+theorem and the stretch factor (Layer 7); the class with a train track map on a graph and none on
+a rose (§8.2).
+
+Not stated here, each with the reason:
+* the rank two examples (§3.2): they are instances of the statements of Layers 1 and 2 for
+  explicit maps;
+* the moves on representatives, which are collapsing (§5.3), subdivision (§6.2), the valence
+  homotopies (§§6.3, 6.4) and folding (§6.5): they are statements about the constructions `f_S`,
+  `f^σ` and their analogues, which are targets of the roadmap with proof obligations of their own.
+  `isIrreducible_mul_comm` is the exchange of §6.2 for matrices, and the consequences that §7.2
+  draws from the moves are `exists_eigenvalue_le` and `exists_eigenvalue_lt`;
+* the folds of §8.1: they apply these constructions to explicit graphs.
 -/
 
 namespace TauCetiRoadmap.TrainTracks
@@ -91,16 +105,79 @@ theorem norm_iterate_of [Fintype α] (φ : FreeGroup α →* FreeGroup α) (h : 
     FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) = ∑ i, (transitionMatrix φ ^ k) i a := by
   sorry
 
+/-- For a train track map, the length of legal words given by a left eigenvector of the
+transition matrix for `r` is multiplied by exactly `r` (§1.3). -/
+theorem sum_map_toWord_iterate_mk [Fintype α] (φ : FreeGroup α →* FreeGroup α)
+    (h : IsTrainTrack φ) (ℓ : α → ℝ) (r : ℝ)
+    (hℓ : Matrix.vecMul ℓ ((transitionMatrix φ).map (Nat.cast : ℕ → ℝ)) = r • ℓ)
+    (l : List (α × Bool)) (hl : IsLegal φ l) (k : ℕ) :
+    (((⇑φ)^[k] (FreeGroup.mk l)).toWord.map fun x ↦ ℓ x.1).sum =
+      r ^ k * (l.map fun x ↦ ℓ x.1).sum := by
+  sorry
+
 /-! ## Layer 2: growth -/
 
-/-- A train track map with irreducible transition matrix grows like the powers of a number
-`r ≥ 1`, the Perron–Frobenius eigenvalue (§§2.1, 2.2). -/
+/-- The Perron–Frobenius eigenvalue of a matrix with entries in `ℕ`, as its spectral radius
+(§2.1). -/
+noncomputable def perronRoot {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℕ) : ℝ :=
+  (spectralRadius ℂ (M.map (Nat.cast : ℕ → ℂ))).toReal
+
+/-- For an irreducible matrix, the eigenvalue is at least `1` and has positive right and left
+eigenvectors (§2.1). -/
+theorem exists_mulVec_eq_perronRoot_smul {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+    (M : Matrix n n ℕ) (hM : (M.map (Nat.cast : ℕ → ℝ)).IsIrreducible) :
+    1 ≤ perronRoot M ∧ ∃ v ℓ : n → ℝ, (∀ i, 0 < v i) ∧ (∀ i, 0 < ℓ i) ∧
+      (M.map (Nat.cast : ℕ → ℝ)).mulVec v = perronRoot M • v ∧
+      Matrix.vecMul ℓ (M.map (Nat.cast : ℕ → ℝ)) = perronRoot M • ℓ := by
+  sorry
+
+/-- A train track map with irreducible transition matrix grows like the powers of the
+Perron–Frobenius eigenvalue (§2.2). -/
 theorem exists_growth_bounds [Fintype α] [Nonempty α] (φ : FreeGroup α →* FreeGroup α)
     (h : IsTrainTrack φ)
     (hM : ((transitionMatrix φ).map (Nat.cast : ℕ → ℝ)).IsIrreducible) :
-    ∃ r : ℝ, 1 ≤ r ∧ ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ (k : ℕ) (a : α),
-      c * r ^ k ≤ FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) ∧
-      (FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) : ℝ) ≤ C * r ^ k := by
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ (k : ℕ) (a : α),
+      c * perronRoot (transitionMatrix φ) ^ k ≤ FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) ∧
+      (FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) : ℝ) ≤
+        C * perronRoot (transitionMatrix φ) ^ k := by
+  sorry
+
+/-- If the eigenvalue is `1`, the map sends every generator to a letter, and it is an automorphism
+of finite order (§2.2). -/
+theorem exists_iterate_eq_id_of_perronRoot_eq_one [Fintype α] [Nonempty α]
+    (φ : FreeGroup α →* FreeGroup α) (h : IsTrainTrack φ)
+    (hM : ((transitionMatrix φ).map (Nat.cast : ℕ → ℝ)).IsIrreducible)
+    (h1 : perronRoot (transitionMatrix φ) = 1) :
+    (∀ a, FreeGroup.norm (φ (FreeGroup.of a)) = 1) ∧ Function.Bijective φ ∧
+      ∃ n ≥ 1, (⇑φ)^[n] = id := by
+  sorry
+
+/-- The growth rate: the limit of the `k`-th roots of the largest length of the image of a
+generator under the `k`-th iterate (§2.3). -/
+noncomputable def growthRate [Fintype α] (φ : FreeGroup α →* FreeGroup α) : ℝ :=
+  Filter.limUnder Filter.atTop fun k : ℕ ↦
+    ((Finset.univ.sup fun a ↦ FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) : ℕ) : ℝ) ^
+      (1 / (k : ℝ))
+
+/-- The limit defining the growth rate exists (§2.3). -/
+theorem tendsto_growthRate [Fintype α] (φ : FreeGroup α →* FreeGroup α) :
+    Filter.Tendsto (fun k : ℕ ↦
+      ((Finset.univ.sup fun a ↦ FreeGroup.norm ((⇑φ)^[k] (FreeGroup.of a)) : ℕ) : ℝ) ^
+        (1 / (k : ℝ))) Filter.atTop (nhds (growthRate φ)) := by
+  sorry
+
+/-- The growth rate is invariant under conjugation by an automorphism (§2.3). -/
+theorem growthRate_conj [Fintype α] (φ : FreeGroup α →* FreeGroup α)
+    (ψ : MulAut (FreeGroup α)) :
+    growthRate ((ψ.toMonoidHom.comp φ).comp ψ⁻¹.toMonoidHom) = growthRate φ := by
+  sorry
+
+/-- The growth rate of a train track map with irreducible transition matrix is the eigenvalue
+(§2.3). -/
+theorem growthRate_eq_perronRoot [Fintype α] [Nonempty α] (φ : FreeGroup α →* FreeGroup α)
+    (h : IsTrainTrack φ)
+    (hM : ((transitionMatrix φ).map (Nat.cast : ℕ → ℝ)).IsIrreducible) :
+    growthRate φ = perronRoot (transitionMatrix φ) := by
   sorry
 
 /-! ## Layer 3: examples -/
@@ -117,6 +194,35 @@ theorem isTrainTrack_bookExample : IsTrainTrack bookExample := by
 theorem charpoly_transitionMatrix_bookExample :
     ((transitionMatrix bookExample).map (Nat.cast : ℕ → ℤ)).charpoly =
       Polynomial.X ^ 3 - Polynomial.X - 1 := by
+  sorry
+
+/-- The automorphism `a ↦ a⁻¹ b`, `b ↦ c`, `c ↦ c a` of the book, with `a, b, c = 0, 1, 2`, is not
+a train track map (§3.1). -/
+theorem not_isTrainTrack_of_book (Φ : MulAut (FreeGroup (Fin 3)))
+    (ha : Φ (FreeGroup.of 0) = (FreeGroup.of 0)⁻¹ * FreeGroup.of 1)
+    (hb : Φ (FreeGroup.of 1) = FreeGroup.of 2)
+    (hc : Φ (FreeGroup.of 2) = FreeGroup.of 2 * FreeGroup.of 0) :
+    ¬ IsTrainTrack Φ.toMonoidHom := by
+  sorry
+
+/-- Its conjugate by `x ↦ c a`, `y ↦ b`, `z ↦ c` is `bookExample` (§3.1). -/
+theorem conj_eq_bookExample (Φ ψ : MulAut (FreeGroup (Fin 3)))
+    (ha : Φ (FreeGroup.of 0) = (FreeGroup.of 0)⁻¹ * FreeGroup.of 1)
+    (hb : Φ (FreeGroup.of 1) = FreeGroup.of 2)
+    (hc : Φ (FreeGroup.of 2) = FreeGroup.of 2 * FreeGroup.of 0)
+    (hx : ψ (FreeGroup.of 0) = FreeGroup.of 2 * FreeGroup.of 0)
+    (hy : ψ (FreeGroup.of 1) = FreeGroup.of 1) (hz : ψ (FreeGroup.of 2) = FreeGroup.of 2) :
+    (ψ⁻¹ * Φ * ψ).toMonoidHom = bookExample := by
+  sorry
+
+/-- Its growth rate is the real root of `X³ − X − 1`, and that of its inverse is the real root of
+`X³ − X² − 1` (§3.1). -/
+theorem growthRate_of_book (Φ : MulAut (FreeGroup (Fin 3)))
+    (ha : Φ (FreeGroup.of 0) = (FreeGroup.of 0)⁻¹ * FreeGroup.of 1)
+    (hb : Φ (FreeGroup.of 1) = FreeGroup.of 2)
+    (hc : Φ (FreeGroup.of 2) = FreeGroup.of 2 * FreeGroup.of 0) :
+    growthRate Φ.toMonoidHom ^ 3 - growthRate Φ.toMonoidHom - 1 = 0 ∧
+      growthRate Φ⁻¹.toMonoidHom ^ 3 - growthRate Φ⁻¹.toMonoidHom ^ 2 - 1 = 0 := by
   sorry
 
 /-! ## Layer 4: marked graphs -/
@@ -331,11 +437,6 @@ theorem isIrreducibleOuter_iff [Finite ι] [Nonempty ι] (φ : OuterAut (FreeGro
 
 /-! ## Layer 6: moves on representatives -/
 
-/-- The Perron–Frobenius eigenvalue of a matrix with entries in `ℕ`, as its spectral radius
-(§2.1). -/
-noncomputable def perronRoot {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℕ) : ℝ :=
-  (spectralRadius ℂ (M.map (Nat.cast : ℕ → ℂ))).toReal
-
 /-- Comparison of eigenvalues, with the case of equality (§6.1). -/
 theorem perronRoot_le_of_injective {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
     [DecidableEq n] (A : Matrix m m ℕ) (B : Matrix n n ℕ)
@@ -416,6 +517,26 @@ theorem growth_conjugacy [Finite ι] [Nonempty ι] [DecidableEq ι] {φ : OuterA
       c * R.eigenvalue ^ k ≤ ((FreeGroup.reduceCyclically ((Φ ^ k) g).toWord).length : ℝ) := by
   sorry
 
+/-- The eigenvalue of a train track representative is the least one, the stretch factor
+(§7.3). -/
+theorem eigenvalue_le_of_isTrainTrack [Finite ι] [Nonempty ι] {φ : OuterAut (FreeGroup ι)}
+    (hφ : IsIrreducibleOuter φ) (R : IrreducibleRepresentative φ) (h : R.map.IsTrainTrack)
+    (R' : IrreducibleRepresentative φ) : R.eigenvalue ≤ R'.eigenvalue := by
+  sorry
+
+/-- The growth rate of every automorphism in the class is the stretch factor (§7.3). -/
+theorem growthRate_eq_eigenvalue [Fintype ι] [Nonempty ι] [DecidableEq ι]
+    {φ : OuterAut (FreeGroup ι)} (hφ : IsIrreducibleOuter φ) (R : IrreducibleRepresentative φ)
+    (h : R.map.IsTrainTrack) (Φ : MulAut (FreeGroup ι)) (hΦ : OuterAut.mk Φ = φ) :
+    growthRate Φ.toMonoidHom = R.eigenvalue := by
+  sorry
+
+/-- The stretch factor is `1` iff the outer automorphism has finite order (§7.3). -/
+theorem eigenvalue_eq_one_iff [Finite ι] [Nonempty ι] {φ : OuterAut (FreeGroup ι)}
+    (hφ : IsIrreducibleOuter φ) (R : IrreducibleRepresentative φ) (h : R.map.IsTrainTrack) :
+    R.eigenvalue = 1 ↔ IsOfFinOrder φ := by
+  sorry
+
 /-! ## Layer 8: examples on graphs -/
 
 /-- The class of an automorphism `Φ` with `Φ a = b` and `Φ b = b⁻¹ a⁻¹` is irreducible, and no
@@ -426,6 +547,15 @@ theorem not_isTrainTrack_of_order_three (Φ : MulAut (FreeGroup (Fin 2)))
     IsIrreducibleOuter (OuterAut.mk Φ) ∧
       ∀ Ψ : MulAut (FreeGroup (Fin 2)), OuterAut.mk Ψ = OuterAut.mk Φ →
         ∀ ψ : MulAut (FreeGroup (Fin 2)), ¬ IsTrainTrack (ψ⁻¹ * Ψ * ψ).toMonoidHom := by
+  sorry
+
+/-- This class has a train track representative with eigenvalue `1` on a graph with two vertices
+and three edges (§8.2). -/
+theorem exists_isTrainTrack_of_order_three (Φ : MulAut (FreeGroup (Fin 2)))
+    (ha : Φ (FreeGroup.of 0) = FreeGroup.of 1)
+    (hb : Φ (FreeGroup.of 1) = (FreeGroup.of 1)⁻¹ * (FreeGroup.of 0)⁻¹) :
+    ∃ R : IrreducibleRepresentative (OuterAut.mk Φ), R.map.IsTrainTrack ∧ R.eigenvalue = 1 ∧
+      Nat.card R.graph.V = 2 ∧ Nat.card R.graph.GeomEdge = 3 := by
   sorry
 
 end Graphs
