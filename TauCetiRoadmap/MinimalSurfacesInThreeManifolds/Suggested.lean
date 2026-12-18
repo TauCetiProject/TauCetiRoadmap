@@ -201,28 +201,32 @@ theorem exists_equivariant_essential_sphere (M : Type u) [TopologicalSpace M]
 Meeks–Simon–Yau; README §8.5 item 3 with §7.4): in a closed hyperbolic three-manifold, a smoothly
 embedded closed incompressible surface with infinite fundamental group and connected complement is
 smoothly isotopic to an embedded minimal surface whose area (`immersionArea`) is least among the
-smooth embeddings isotopic to it. -/
+smooth embeddings isotopic to it. The tangent bundle of `M` carries the metric of `g` (`hg`); the
+`C¹` instance on it, which the smoothness of `g` implies, is listed for instance search. -/
 theorem smoothIsotopic_minimalImmersion_of_incompressible
     (M : Type*) [TopologicalSpace M] [T3Space M] [PreconnectedSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
+    [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x)]
+    [IsContMDiffRiemannianBundle (𝓡 3) 1 (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x)]
     (g : TauCeti.HyperbolicMetric (I := 𝓡 3) (M := M))
+    (hg : RiemannianBundle.g = g.metric.toRiemannianMetric)
+    (cov : CovariantDerivative (𝓡 3) (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x))
+    (hcov : cov.IsLeviCivitaConnection)
     (S : Type) [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
     [IsManifold (𝓡 2) ∞ S] [CompactSpace S] [ConnectedSpace S] [MeasurableSpace S] [BorelSpace S]
     (f₀ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯) (hemb : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f₀)
     (hinc : ∀ s : S, Function.Injective (FundamentalGroup.map ⟨f₀, f₀.contMDiff.continuous⟩ s))
     (hπ : ∀ s : S, Infinite (FundamentalGroup S s))
     (hns : IsConnected (Set.range f₀)ᶜ) :
-    letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x) := ⟨g.metric.toRiemannianMetric⟩
-    ∀ cov : CovariantDerivative (𝓡 3) (EuclideanSpace ℝ (Fin 3))
-        (fun x : M ↦ TangentSpace (𝓡 3) x),
-      cov.IsLeviCivitaConnection →
-      ∃ (_ : RiemannianBundle (fun x : S ↦ TangentSpace (𝓡 2) x)) (f₁ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯),
-        TauCeti.SmoothIsotopic f₀ f₁ ∧ TauCeti.IsMinimalImmersion (𝓡 2) cov f₁ ∧
-        ∃ hinj₁ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₁ x),
-          ∀ (f₂ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯)
-            (hinj₂ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₂ x)),
-            TauCeti.SmoothIsotopic f₀ f₂ →
-              immersionArea g.metric f₁ hinj₁ ≤ immersionArea g.metric f₂ hinj₂ := by
+    ∃ (_ : RiemannianBundle (fun x : S ↦ TangentSpace (𝓡 2) x)) (f₁ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯),
+      TauCeti.SmoothIsotopic f₀ f₁ ∧ TauCeti.IsMinimalImmersion (𝓡 2) cov f₁ ∧
+      ∃ hinj₁ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₁ x),
+        ∀ (f₂ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯)
+          (hinj₂ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₂ x)),
+          TauCeti.SmoothIsotopic f₀ f₂ →
+            immersionArea g.metric f₁ hinj₁ ≤ immersionArea g.metric f₂ hinj₂ := by
   sorry
 
 /-! ## Layer 9: cusped hyperbolic three-manifolds -/
@@ -231,15 +235,24 @@ theorem smoothIsotopic_minimalImmersion_of_incompressible
 complete hyperbolic three-manifold of finite volume, a smoothly embedded closed orientable
 incompressible surface with nonabelian fundamental group (neither a sphere nor a torus) and
 connected complement is smoothly isotopic to an embedded minimal surface whose area
-(`immersionArea`) is least among the smooth embeddings isotopic to it. -/
+(`immersionArea`) is least among the smooth embeddings isotopic to it. The tangent bundle of `M`
+carries the metric of `g` (`hg`); the `C¹` instance on it, which the smoothness of `g` implies, is
+listed for instance search. -/
 theorem smoothIsotopic_minimalImmersion_of_incompressible_of_finiteVolume
     (M : Type*) [TopologicalSpace M] [T3Space M] [PreconnectedSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
     (hor : ∃ A : Set (OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))),
       TauCeti.IsOrientedAtlas (𝓡 3) ∞ A)
-    (g : TauCeti.HyperbolicMetric (I := 𝓡 3) (M := M)) (hfin : g.HasFiniteVolume)
     (hnc : ¬ CompactSpace M)
+    [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x)]
+    [IsContMDiffRiemannianBundle (𝓡 3) 1 (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x)]
+    (g : TauCeti.HyperbolicMetric (I := 𝓡 3) (M := M)) (hfin : g.HasFiniteVolume)
+    (hg : RiemannianBundle.g = g.metric.toRiemannianMetric)
+    (cov : CovariantDerivative (𝓡 3) (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x))
+    (hcov : cov.IsLeviCivitaConnection)
     (S : Type) [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
     [IsManifold (𝓡 2) ∞ S] [CompactSpace S] [ConnectedSpace S] [MeasurableSpace S] [BorelSpace S]
     (hSor : ∃ A : Set (OpenPartialHomeomorph S (EuclideanSpace ℝ (Fin 2))),
@@ -248,37 +261,37 @@ theorem smoothIsotopic_minimalImmersion_of_incompressible_of_finiteVolume
     (hinc : ∀ s : S, Function.Injective (FundamentalGroup.map ⟨f₀, f₀.contMDiff.continuous⟩ s))
     (hπ : ∀ s : S, ¬ ∀ a b : FundamentalGroup S s, a * b = b * a)
     (hns : IsConnected (Set.range f₀)ᶜ) :
-    letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x) := ⟨g.metric.toRiemannianMetric⟩
-    ∀ cov : CovariantDerivative (𝓡 3) (EuclideanSpace ℝ (Fin 3))
-        (fun x : M ↦ TangentSpace (𝓡 3) x),
-      cov.IsLeviCivitaConnection →
-      ∃ (_ : RiemannianBundle (fun x : S ↦ TangentSpace (𝓡 2) x)) (f₁ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯),
-        TauCeti.SmoothIsotopic f₀ f₁ ∧ TauCeti.IsMinimalImmersion (𝓡 2) cov f₁ ∧
-        ∃ hinj₁ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₁ x),
-          ∀ (f₂ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯)
-            (hinj₂ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₂ x)),
-            TauCeti.SmoothIsotopic f₀ f₂ →
-              immersionArea g.metric f₁ hinj₁ ≤ immersionArea g.metric f₂ hinj₂ := by
+    ∃ (_ : RiemannianBundle (fun x : S ↦ TangentSpace (𝓡 2) x)) (f₁ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯),
+      TauCeti.SmoothIsotopic f₀ f₁ ∧ TauCeti.IsMinimalImmersion (𝓡 2) cov f₁ ∧
+      ∃ hinj₁ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₁ x),
+        ∀ (f₂ : C^∞⟮𝓡 2, S; 𝓡 3, M⟯)
+          (hinj₂ : ∀ x, Function.Injective (mfderiv (𝓡 2) (𝓡 3) f₂ x)),
+          TauCeti.SmoothIsotopic f₀ f₂ →
+            immersionArea g.metric f₁ hinj₁ ≤ immersionArea g.metric f₂ hinj₂ := by
   sorry
 
 /-- **Collin–Hauswirth–Mazet–Rosenberg, Theorem A** (README §9.5): an orientable noncompact
 complete hyperbolic three-manifold of finite volume contains a compact embedded minimal
-surface. -/
+surface. The tangent bundle of `M` carries the metric of `g` (`hg`); the `C¹` instance on it, which
+the smoothness of `g` implies, is listed for instance search. -/
 theorem exists_closedEmbeddedMinimalSurface_of_finiteVolume_hyperbolic
     (M : Type*) [TopologicalSpace M] [T3Space M] [PreconnectedSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
     (hor : ∃ A : Set (OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))),
       TauCeti.IsOrientedAtlas (𝓡 3) ∞ A)
+    (hnc : ¬ CompactSpace M)
+    [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x)]
+    [IsContMDiffRiemannianBundle (𝓡 3) 1 (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x)]
     (g : TauCeti.HyperbolicMetric (I := 𝓡 3) (M := M)) (hfin : g.HasFiniteVolume)
-    (hnc : ¬ CompactSpace M) :
-    letI : RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 3) x) := ⟨g.metric.toRiemannianMetric⟩
-    ∀ cov : CovariantDerivative (𝓡 3) (EuclideanSpace ℝ (Fin 3))
-        (fun x : M ↦ TangentSpace (𝓡 3) x),
-      cov.IsLeviCivitaConnection →
-      ∃ (S : Type) (_ : TopologicalSpace S) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) S)
-        (_ : IsManifold (𝓡 2) 2 S) (_ : RiemannianBundle (fun x : S ↦ TangentSpace (𝓡 2) x))
-        (f : S → M), IsClosedEmbeddedMinimalSurface cov S f := by
+    (hg : RiemannianBundle.g = g.metric.toRiemannianMetric)
+    (cov : CovariantDerivative (𝓡 3) (EuclideanSpace ℝ (Fin 3))
+      (fun x : M ↦ TangentSpace (𝓡 3) x))
+    (hcov : cov.IsLeviCivitaConnection) :
+    ∃ (S : Type) (_ : TopologicalSpace S) (_ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) S)
+      (_ : IsManifold (𝓡 2) 2 S) (_ : RiemannianBundle (fun x : S ↦ TangentSpace (𝓡 2) x))
+      (f : S → M), IsClosedEmbeddedMinimalSurface cov S f := by
   sorry
 
 /-! ## Layer 10: min-max -/
