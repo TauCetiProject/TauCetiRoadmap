@@ -77,9 +77,10 @@ induction and states the theorems.
   absolute Galois group with discrete coefficients (ProfiniteCohomology), identified with étale
   cohomology of `Spec k` by SchemeAndStackFoundations §2.15.
 - A field `k` containing `1/ℓ` is *`ℓ`-special* when it has no finite extension of degree prime
-  to `ℓ` other than itself. Such a field contains the `ℓ`-th roots of unity and is perfect when
-  its characteristic is zero or it is algebraic over a perfect field; every finite extension of
-  it is a tower of cyclic extensions of degree `ℓ`.
+  to `ℓ` other than itself (SeveriBrauerVarietiesAndMerkurjevSuslin §1.4). Such a field contains
+  the `ℓ`-th roots of unity and is perfect, since a purely inseparable extension has degree a
+  power of the characteristic, which is prime to `ℓ`; every finite extension of it is a tower of
+  cyclic extensions of degree `ℓ`.
 - The conditions `BL(n)` of §1.1 quantify over perfect fields, because the sheaf-theoretic results
   of MotivesAndAlgebraicCycles Layer 4 that enter them are proved over perfect fields. The
   conditions `H90(n)` and `BK(n)` quantify over all fields containing `1/ℓ`. §1.2 shows that each
@@ -291,6 +292,16 @@ Fix `ℓ` and `n ≥ 0`. Define three conditions.
 - `BL(n)`: for every perfect field `k` containing `1/ℓ`, the map `αₙ : ℤ/ℓ(n) → L/ℓ(n)` of §0.3
   is a quasi-isomorphism of complexes of Zariski sheaves on `Sm/k` (HW, Definition 1.28).
 
+Each condition has a *relative form* over a field `k₀` containing `1/ℓ`: `BK(n)` over `k₀` and
+`H90(n)` over `k₀` quantify over the fields that contain `k₀`, and `BL(n)` over `k₀` over the
+perfect fields that contain `k₀`. A condition holds if and only if its relative forms over the
+prime fields of characteristic different from `ℓ` hold, and the relative form over `ℚ` is the
+condition for fields of characteristic zero. Every statement of this section, of §§1.3–1.6 and of
+Layer 2 that derives one condition from another is stated and proved for the relative forms over
+an arbitrary `k₀`: each proof passes from a field only to fields that contain it, namely
+extensions, function fields, perfect closures and residue fields of points of schemes over it.
+The passage to characteristic zero in §1.2 is the one argument that leaves the fields over `k₀`.
+
 Prove the following first properties.
 
 - (HW, Lemma 1.6) For `p > q` the group `H^p_ét(k, ℤ(q))` is torsion with `ℓ`-primary part
@@ -334,9 +345,10 @@ SchemeAndStackFoundations §2.11; ProfiniteCohomology §9.5.
   functors.
 - **`ℓ`-special fields** (HW, Definition 1.9). Every field `k` containing `1/ℓ` has a maximal
   algebraic extension all of whose finite subextensions have degree prime to `ℓ`; it is
-  `ℓ`-special, and corresponds to a Sylow pro-`ℓ` subgroup of the absolute Galois group. A field
-  is `ℓ`-special exactly when its absolute Galois group is a pro-`ℓ` group. The union of a chain
-  of `ℓ`-special fields is `ℓ`-special.
+  `ℓ`-special, and it is the fixed field of a Sylow pro-`ℓ` subgroup of the absolute Galois group
+  of the perfect closure of `k`. A field containing `1/ℓ` is `ℓ`-special exactly when it is
+  perfect and its absolute Galois group is a pro-`ℓ` group. The union of a chain of `ℓ`-special
+  fields is `ℓ`-special.
 - **Perfect fields.** For a purely inseparable algebraic extension `k′/k` of fields containing
   `1/ℓ`, restriction is an isomorphism on each of the functors above. Hence `BK(n)` and `H90(n)`
   hold for all fields containing `1/ℓ` as soon as they hold for perfect ones.
@@ -460,10 +472,12 @@ Prove:
   perfect field containing `1/ℓ`, `H^{p,q}(X_•, ℤ/ℓ^ν) → H^p_ét(X_•, μ_{ℓ^ν}^{⊗q})` is an
   isomorphism for `p ≤ q ≤ n`.
 
-Conclude that for each `n` the conditions `BK(n)`, `H90(n)` and `BL(n)` are equivalent, that each
-implies the same condition in every smaller weight, and that each is equivalent to the bijectivity
-of the norm residue homomorphism modulo `ℓ` in degree `n` for all fields of characteristic zero
-(§1.2). State this as one theorem with the six implications named.
+Conclude that for each `n` and each field `k₀` containing `1/ℓ` the conditions `BK(n)`, `H90(n)`
+and `BL(n)` over `k₀` are equivalent and each implies the same condition in every smaller weight;
+that the same holds for the absolute conditions; and that each absolute condition is equivalent
+to its relative form over `ℚ`, the bijectivity of the norm residue homomorphism modulo `ℓ` in
+degree `n` for all fields of characteristic zero (§1.2). State this as one theorem with the six
+implications named.
 
 *Needs:* §§1.1–1.5.
 
@@ -577,8 +591,9 @@ Let `X` be a smooth scheme over `k` and `𝔛 = Č(X)`. Prove:
 
 - If `X` has a rational point every group `H^{*,*}(Σ̃𝔛, A)` is zero.
 - For `X = Spec E` with `E/k` cyclic of degree `ℓ`, `H^{*,*}(𝔛, A)` is the cohomology of the
-  cyclic group with coefficients in the motivic cohomology of `E`, in the sense of the spectral
-  sequence of §0.4; `H^{2,1}(Σ̃𝔛, ℤ) = k×/N(E×)`.
+  cyclic group `G` with coefficients in the motivic cohomology of `E`, in the sense of the
+  spectral sequence of §0.4; in weight one `H^{p,1}(𝔛, ℤ) = H^{p−1}(G, E×)`, so
+  `H^{3,1}(𝔛, ℤ) = H^{4,1}(Σ̃𝔛, ℤ) = H²(G, E×) = k×/N(E×)`.
 
 ### 3.2 The classes δ and μ of a symbol
 
@@ -590,9 +605,11 @@ nonzero symbol.
   If `X` splits `a`, that is `a = 0` in `Kₙᴹ(k(X))/ℓ`, then the image of `a` under the norm
   residue homomorphism and the isomorphism `μ_ℓ^{⊗n} ≅ μ_ℓ^{⊗(n−1)}` given by a primitive root
   of unity lifts to a unique class `δ ∈ H^{n,n−1}(𝔛, ℤ/ℓ)`, and `δ ≠ 0`, by §2.3.
-- (HW, Corollary 3.16) If `X` is a Rost variety for `a`, define
+- (HW, Corollary 3.16) If `X` is smooth and projective, satisfies conditions (R-a) and (R-b) of
+  NormVarietiesAndRostVarieties §0.3 for `a` and has a closed point of degree `ℓ`, define
   `μ = β̃ Q_{n−2} ⋯ Q₁(δ) ∈ H^{2b+1,b}(𝔛, ℤ)`, whose reduction modulo `ℓ` is
   `Q_{n−2} ⋯ Q₁Q₀(δ)`. Then `μ ≠ 0` and `Q_{n−1}` of its reduction is not zero, by §3.3.
+  Condition (R-c) is not used in this section or in §3.3.
 
 *Needs:* §§0.4, 1.1, 2.3, 3.1; MotivicSteenrodOperations §3.3;
 NormVarietiesAndRostVarieties §0.3.
@@ -608,11 +625,13 @@ NormVarietiesAndRostVarieties §0.3.
 
 ### 3.3 Injectivity of the Milnor operations
 
-Let `X` be a Rost variety for a sequence of `n` units and suppose `BL(n − 1)` holds. Using the
-exactness of the Margolis sequences of `Qᵢ` on `H^{*,*}(Σ̃𝔛, ℤ/ℓ)` for `i < n`
-(MotivicSteenrodOperations §4.4, which applies because a Rost variety receives a map from a
-`νᵢ`-variety for each `1 ≤ i < n` and is itself a `ν_{n−1}`-variety) and the vanishing of §3.1,
-prove:
+Let `X` be a smooth projective variety that satisfies conditions (R-a) and (R-b) of
+NormVarietiesAndRostVarieties §0.3 for a sequence of `n` units with nonzero symbol and has a
+closed point of degree `ℓ`, and suppose `BL(n − 1)` holds. Using the exactness of the Margolis
+sequences of `Qᵢ` on `H^{*,*}(Σ̃𝔛, ℤ/ℓ)` for `i < n` (MotivicSteenrodOperations §4.4, which
+applies for `1 ≤ i < n` because by (R-b) the variety `X` receives a map from a `νᵢ`-variety for
+each `1 ≤ i ≤ n − 2` and is itself a `ν_{n−1}`-variety, and for `i = 0` because the closed point
+of degree `ℓ` is a `ν₀`-variety mapping to `X`) and the vanishing of §3.1, prove:
 
 - (HW, Proposition 3.15) the operations `Q₀`, `Q = Q_{n−2} ⋯ Q₀` and `Q_{n−1}Q` are injective on
   `H^{n,n−1}(𝔛, ℤ/ℓ)`, with values in `H^{2b+1,b}(𝔛, ℤ/ℓ)` and `H^{2bℓ+2,bℓ}(𝔛, ℤ/ℓ)`; and
@@ -621,9 +640,10 @@ prove:
 - (HW, Proposition 3.17) `Q_{n−1} ⋯ Q₁` is injective from `H^{n+1,n}(𝔛, ℤ)` to
   `H^{2bℓ+2,bℓ+1}(𝔛, ℤ)`.
 
-Here the `Qᵢ` with `i ≥ 1` act on integral classes through reduction modulo `ℓ` followed by the
-lift along the integral Bockstein, which is defined because the groups `H^{*,*}(Σ̃𝔛, ℤ)` have
-exponent `ℓ` when `X` has a point of degree `ℓ` (MotivicSteenrodOperations §4.3).
+Here the `Qᵢ` with `i ≥ 1` act on integral classes as follows: the groups `H^{*,*}(Σ̃𝔛, ℤ)` have
+exponent `ℓ` because `X` has a point of degree `ℓ` (MotivicSteenrodOperations §4.3), so
+`H^{p,q}(𝔛, ℤ)` for `p > q` is the kernel of the Bockstein on `H^{p,q}(𝔛, ℤ/ℓ)`, and `Qᵢ`
+preserves these kernels because `βQᵢ = −Qᵢβ`.
 
 *Needs:* §§3.1, 3.2; MotivicSteenrodOperations §§3.3, 4.3, 4.4;
 NormVarietiesAndRostVarieties §0.3.
@@ -821,10 +841,12 @@ Write `φ_V = φ_{ℓ−1}`.
 
 ### 6.2 Rost motives
 
-Let `X` be a Rost variety for a sequence `a` of `n ≥ 2` units of a field `k` of characteristic
-zero (NormVarietiesAndRostVarieties §0.3), so `dim X = d = ℓ^{n−1} − 1`, and let `R` be `ℤ_(ℓ)`
-or `ℤ[1/(ℓ − 1)!]`. A *Rost motive* for `a` with coefficients `R` is a direct summand `M` of
-`R_tr(X)` such that (HW, Definition 4.11):
+Let `a` be a sequence of `n ≥ 2` units of a field `k` of characteristic zero, let `X` be a smooth
+projective variety that satisfies conditions (R-a) and (R-b) of NormVarietiesAndRostVarieties
+§0.3 for `a`, so `dim X = d = ℓ^{n−1} − 1`, and let `R` be `ℤ_(ℓ)` or `ℤ[1/(ℓ − 1)!]`. A *Rost
+motive* for `a` on `X` with coefficients `R` is a direct summand `M` of `R_tr(X)` such that
+(HW, Definition 4.11, where `X` is a Rost variety; condition (R-c) enters only where it is named
+below):
 
 1. `M = (X, e)` is a symmetric Chow motive;
 2. the structure map `R_tr(X) → R` factors through the projection `R_tr(X) → M`;
@@ -839,10 +861,15 @@ or `ℤ[1/(ℓ − 1)!]`. A *Rost motive* for `a` with coefficients `R` is a dir
 Prove the first consequences:
 
 - given the first triangle, the second is equivalent to `D^† ⊗ L^{d−b} ≅ D` (HW, Remark 4.11.1);
-- (HW, Lemma 4.14) `H₋₁,₋₁(M) → H₋₁,₋₁(k) = k×` is injective, using property (c) of a Rost
-  variety and `H₋₁,₋₁(𝔛) ≅ H̄₋₁,₋₁(X)` (NormVarietiesAndRostVarieties §1.1 and HW, Lemma 1.34);
-- (HW, Lemma 4.15) `H^{2d+1,d+1}(D, R) = 0`;
-- (HW, Lemma 4.16 and Corollary 4.17) `H^{2bℓ+2,bℓ+1}(𝔛, ℤ_(ℓ)) = 0`.
+- (HW, Lemma 4.16) for every `ℤ_(ℓ)`-module `A` and all `p > q + d`, the map
+  `H^{p−2b,q−b}(D, A) ≅ H^{p,q}(D ⊗ L^b, A) → H^{p+1,q}(𝔛, A)` of the first triangle is an
+  isomorphism, because `H^{p,q}(M, A)` is a summand of `H^{p,q}(X, A)`, which vanishes in this
+  range; this uses neither (R-c) nor the second triangle;
+- (HW, Lemma 4.14) if `X` is a Rost variety, that is, if it also satisfies (R-c), then
+  `H₋₁,₋₁(M) → H₋₁,₋₁(k) = k×` is injective, by (R-c) and `H₋₁,₋₁(𝔛) ≅ H̄₋₁,₋₁(X)`
+  (NormVarietiesAndRostVarieties §1.1 and HW, Lemma 1.34);
+- (HW, Lemma 4.15) if `X` is a Rost variety, `H^{2d+1,d+1}(D, R) = 0`;
+- (HW, Corollary 4.17) if `X` is a Rost variety, `H^{2bℓ+2,bℓ+1}(𝔛, ℤ_(ℓ)) = 0`.
 
 *Needs:* §6.1; §3.1; NormVarietiesAndRostVarieties §§0.3, 1.1, 1.2;
 MotivesAndAlgebraicCycles §4.18.
@@ -858,8 +885,9 @@ MotivesAndAlgebraicCycles §4.18.
 
 ### 6.3 Rost motives give injectivity on étale cohomology
 
-Let `X` be a Rost variety for `a` over a field `k` of characteristic zero and suppose that
-`BL(n − 1)` holds and that a Rost motive `(X, e)` with coefficients `ℤ_(ℓ)` exists. Prove:
+Let `X` be a Rost variety for `a` over a field `k` of characteristic zero, with a closed point of
+degree `ℓ`, and suppose that `BL(n − 1)` holds and that a Rost motive `(X, e)` for `a` on `X` with
+coefficients `ℤ_(ℓ)` exists. Prove:
 
 - (HW, Proposition 4.18) `H^{n+1,n}(𝔛, ℤ_(ℓ)) = 0`, by §3.3 and §6.2;
 - (HW, Lemma 4.19) for every smooth `Y` and every `q`,
@@ -900,18 +928,22 @@ Definition 5.5). Prove:
 - (HW, Proposition 5.12) for `R = ℤ_(ℓ)`, `z` nonzero modulo `ℓ` and `1 ≤ i < ℓ`, the ring
   `End(Sⁱ A)` is local, with residue field `ℤ/ℓ`;
 - `z` is *suitable* when its reduction `z̄` has `Q_{n−1}(z̄) ≠ 0` and `Qᵢ(z̄) = 0` for
-  `0 ≤ i ≤ n − 2` (HW, Definition 5.13); the class `μ` of §3.2 is suitable when `BL(n − 1)` holds
-  and `X` is a Rost variety (HW, Example 5.13.1);
+  `0 ≤ i ≤ n − 2` (HW, Definition 5.13); the class `μ` of §3.2 is suitable under the
+  hypotheses of §3.2 (HW, Example 5.13.1): `Q_{n−1}(μ̄) ≠ 0` by §3.3, and `Qᵢ(μ̄) = 0` for
+  `i ≤ n − 2` because `μ̄ = Q_{n−2} ⋯ Q₀(δ)`, the `Qᵢ` anticommute and `Qᵢ² = 0`;
 - (HW, Proposition 5.16) for `R = ℤ/ℓ`, `z` with `Q_{n−1}(z) ≠ 0` and `Qᵢ(z) = 0` for `i ≤ n − 2`,
   and `s_d(X) ≢ 0` modulo `ℓ²`, the composite of the fundamental class
   `τ : R_tr(𝔛) ⊗ L^d → R_tr(X)` with `λ` is not zero; this uses §5.2 and the motivic degree
   theorem (MotivicSteenrodOperations §4.5);
 - (HW, Theorem 5.18 and Corollary 5.19) for `R = ℤ_(ℓ)`, `z` suitable and `s_d(X) ≢ 0` modulo
   `ℓ²`, the composite of `λ` with its twisted dual `λ^D : M → R_tr(X)` is an automorphism of `M`,
-  so `M ≅ (X, e)` is a symmetric Chow motive;
-- (HW, Corollary 5.20 and Theorem 4.12) if `BL(n − 1)` holds and `X` is a Rost variety for `a`
-  over a field of characteristic zero containing the `ℓ`-th roots of unity, then with `z = μ` the
-  motive `M = S^{ℓ−1}(A)` is a Rost motive for `a` with coefficients `ℤ_(ℓ)`.
+  so `M ≅ (X, e)` is a symmetric Chow motive; and there is a unit `c` of `ℤ_(ℓ)` with
+  `λ ∘ τ = c · S^{ℓ−1}x`, where `S^{ℓ−1}x : R_tr(𝔛) ⊗ L^d → M` is the map of the second triangle;
+- (HW, Corollary 5.20 and Theorem 4.12) if `BL(n − 1)` holds, `k` has characteristic zero and
+  contains the `ℓ`-th roots of unity, the symbol of `a` is not zero, and `X` is a smooth
+  projective variety that satisfies (R-a) and (R-b) for `a` and has a closed point of degree `ℓ`,
+  then with `z = μ` the motive `M = S^{ℓ−1}(A)` is a Rost motive for `a` on `X` with coefficients
+  `ℤ_(ℓ)`. Condition (R-c) is not used.
 
 *Needs:* §§3.2, 3.3, 4.4, 5.1, 5.2, 6.1, 6.2; MotivicSteenrodOperations §§3.3, 4.5, 5.5;
 NormVarietiesAndRostVarieties §§0.2, 0.3.
@@ -938,18 +970,31 @@ variety `X_a` over `k`, geometrically irreducible, with function field `K_a`, su
 
 Proof: by §§1.3 and 1.6, `BL(m)` and `BK(m)` hold for every `m ≤ n − 1`, which is the hypothesis
 `BK(<n, ℓ)` of NormVarietiesAndRostVarieties §5.4. By that section a geometrically irreducible
-norm variety for `a` exists and is a Rost variety for `a`; for `n = 2` it is the Severi–Brauer
-variety of the cyclic algebra of `a` (NormVarietiesAndRostVarieties §0.3). It has a Rost motive by
-§6.4, and §6.3 gives the injection.
+norm variety `X_a` for `a` exists and is a Rost variety for `a`; for `n = 2` it is the
+Severi–Brauer variety of the cyclic algebra of `a` (NormVarietiesAndRostVarieties §0.3). It has a
+closed point of degree `ℓ`: the number `s_d(X_a)` is the degree of a zero-cycle on `X_a` and is
+not divisible by `ℓ²`, the degree of every closed point is a power of `ℓ` because `k` is
+`ℓ`-special, and no closed point is rational, because a rational point `x` of the smooth variety
+`X_a` gives, by iterated specialisation along a regular system of parameters at `x`
+(SeveriBrauerVarietiesAndMerkurjevSuslin §1.3), a retraction of `Kₙᴹ(k)/ℓ → Kₙᴹ(K_a)/ℓ`, and `a`
+is not zero. An `ℓ`-special field contains the `ℓ`-th roots of unity. So `X_a` has a Rost motive
+by §6.4, and §6.3 gives the injection.
 
-*Needs:* §§1.3, 1.6, 6.3, 6.4; NormVarietiesAndRostVarieties §§0.3, 5.4.
+The induction on the weight is carried by the hypotheses alone: every statement of Layers 3–6 and
+every statement of NormVarietiesAndRostVarieties about symbols of length `n` assumes `BL(n − 1)`
+or `BK(<n, ℓ)` and proves nothing about weight `n` for all fields; the passage from weight `n − 1`
+to weight `n` happens only in §7.2.
+
+*Needs:* §§1.3, 1.6, 6.3, 6.4; NormVarietiesAndRostVarieties §§0.2, 0.3, 5.4;
+SeveriBrauerVarietiesAndMerkurjevSuslin §1.3.
 
 **Checks.**
 
 - For `n = 2` the variety is the Severi–Brauer variety of the cyclic algebra `(a₁, a₂)_ζ`, which
   is split by its function field.
-- For `ℓ = 2`, `k = ℝ` and `a = {−1, …, −1}` one may take the quadric `x₀² + ⋯ + x_d² = 0` with
-  `d + 1 = 2^{n−1} + 1`, which has no real point and whose function field makes `−1` a sum of
+- For `ℓ = 2`, `k = ℝ` and `a = {−1, …, −1}` one may take the quadric defined by the sum of
+  `2^{n−1} + 1` squares, of dimension `2^{n−1} − 1`, which has no real point, has the closed
+  points of degree `2` with residue field `ℂ`, and whose function field makes `−1` a sum of
   `2^{n−1}` squares.
 
 ### 7.2 H90(n) holds for every n
@@ -957,9 +1002,13 @@ variety of the cyclic algebra of `a` (NormVarietiesAndRostVarieties §0.3). It h
 (HW, Theorem 1.12.) If `H90(n − 1)` holds then `H90(n)` holds; hence `H90(n)`, `BL(n)` and
 `BK(n)` hold for every prime `ℓ` and every `n ≥ 0`.
 
-Proof of the step, for `n ≥ 2`. By §1.2 it suffices to prove
-`H^{n+1}_ét(k, ℤ_(ℓ)(n)) = 0` for fields `k` of characteristic zero: this gives `BK(n)` in
-characteristic zero by §1.6, hence for all fields, hence `H90(n)`. Fix such a `k`. Construct an
+Proof of the step, for `n ≥ 2`. It suffices to prove `H^{n+1}_ét(k, ℤ_(ℓ)(n)) = 0` for fields `k`
+of characteristic zero, which is `H90(n)` over `ℚ` in the sense of §1.1: by §1.6 in its relative
+form this gives `BK(n)` over `ℚ`, the bijectivity of the norm residue homomorphism for all fields
+of characteristic zero; by the characteristic zero reduction of §1.2 this gives `BK(n)` for all
+fields containing `1/ℓ`; and `BK(n)` implies `H90(n)` by §1.1. So the fields of positive
+characteristic are reached through `BK(n)` and the Witt vector lift, and no Rost variety over
+such a field is used. Fix a field `k` of characteristic zero. Construct an
 extension `k′/k` such that `k′` is `ℓ`-special, every symbol of `Kₙᴹ(k)/ℓ` vanishes in
 `Kₙᴹ(k′)/ℓ`, and `H^{n+1}_ét(k, ℤ_(ℓ)(n)) → H^{n+1}_ét(k′, ℤ_(ℓ)(n))` is injective: well-order
 the symbols of `Kₙᴹ(k)`; by transfinite recursion build a chain of `ℓ`-special fields `k_λ`,
@@ -979,8 +1028,10 @@ The induction starts from `H90(1)` (§1.1).
 
 - The step from `n − 1 = 1` to `n = 2` reproves the Merkurjev–Suslin theorem, with
   Severi–Brauer varieties as the only Rost varieties used.
-- The field `L` is not algebraic over `k` in general: over `ℝ` with `ℓ = 2` no algebraic
-  extension other than `ℂ` kills `{−1, −1}`, and `ℂ` has degree `2`.
+- The field `L` is not algebraic over `k` in general: for `k = ℝ`, `ℓ = 2` and `n = 2` the first
+  step adjoins the function field of the conic `x² + y² + z² = 0`, which kills `{−1, −1}`; the
+  extension `ℂ/ℝ` also kills it but has degree `ℓ`, where the transfer argument of §1.2 gives no
+  injectivity.
 
 ### 7.3 The norm residue isomorphism
 
@@ -1096,8 +1147,12 @@ MotivesAndAlgebraicCycles §§4.4, 4.17.
   coefficient sequence, the `ℓ^ν`-torsion of `H^{n,n}(F, ℤ)` is the image of
   `H^{n−1,n}(F, ℤ/ℓ^ν) ≅ H^{n−1}(F, μ_{ℓ^ν}^{⊗n}) ≅ H^{n−1}(F, μ_{ℓ^ν}^{⊗(n−1)}) ⊗ μ_{ℓ^ν}`,
   and the last group is `K_{n−1}ᴹ(F)/ℓ^ν ⊗ μ_{ℓ^ν}` by §7.3. Prove as part of this item that the
-  integral Bockstein sends `x ⊗ ζ` to `{ζ} · x`, by multiplicativity of the Bockstein against
-  integral classes and its value `{ζ}` on `ζ ∈ H^{0,1}(F, ℤ/ℓ^ν) = μ_{ℓ^ν}(F)`.
+  integral Bockstein `H^{n−1,n}(F, ℤ/ℓ^ν) → H^{n,n}(F, ℤ)` sends `x ⊗ ζ`, for `x` the reduction of
+  an integral class `x̃ ∈ H^{n−1,n−1}(F, ℤ) = K_{n−1}ᴹ(F)`, to `{ζ′} · x̃` for a generator `ζ′` of
+  `μ_{ℓ^ν}(F)` that does not depend on `x`: the Bockstein is linear over integral classes up to
+  the sign `(−1)^{n−1}`, and on `H^{0,1}(F, ℤ/ℓ^ν) = μ_{ℓ^ν}(F)` it is an isomorphism onto the
+  `ℓ^ν`-torsion of `H^{1,1}(F, ℤ) = F×`, because `H^{0,1}(F, ℤ) = 0`. Since
+  `{ζ′} · K_{n−1}ᴹ(F) = {ζ} · K_{n−1}ᴹ(F)` for every generator `ζ′`, no sign has to be fixed.
 
 *Needs:* §§2.1, 2.2, 7.2–7.4; ProfiniteCohomology §§11.1, 11.4; ProfiniteCohomology Layer 12;
 Tau Ceti `TauCeti.gradedCohomF2`, `TauCeti.kummerClass`.
@@ -1114,10 +1169,15 @@ Tau Ceti `TauCeti.gradedCohomF2`, `TauCeti.kummerClass`.
 
 ## Downstream consumers
 
-KTheoryFiniteLocalFields §3.0b uses §§7.3 and 7.4 and carries the comparison of §7.4 from the
-transfer complexes to Bloch's cycle complexes. QuadraticFormInvariantsPartII §3.5 uses the case `m = 2` of §7.3 (§7.5)
-to pass from Milnor K-theory modulo `2` to Galois cohomology. ArithmeticKTheory uses §§7.3 and 7.4
-in its descent arguments. LogicAndDefinabilityInNumberTheoryPartII uses §7.3.
+KTheoryFiniteLocalFields §3.0b uses §§7.3 and 7.4: from §7.3 it proves the comparison of §7.4 on
+Bloch's cycle complexes over every field, and over perfect fields it identifies the result with
+§7.4. QuadraticFormInvariantsPartII §3.5 uses the case
+`m = 2` of §7.3 (§7.5) to pass from Milnor K-theory modulo `2` to Galois cohomology.
+ArithmeticKTheory uses §§7.3 and 7.4 in its descent arguments.
+LogicAndDefinabilityInNumberTheoryPartII uses §7.3. SeveriBrauerVarietiesAndMerkurjevSuslin §3.4
+uses §§1.6 and 2.2 in degree two. NormVarietiesAndRostVarieties §1.4 uses §§1.6, 3.2, 3.3, 5.2,
+6.2 and 6.4, in the parts of them that assume only conditions (R-a) and (R-b); those parts use
+nothing of that roadmap beyond its §§0.2 and 0.3.
 
 ## Scope and ownership
 
@@ -1153,7 +1213,7 @@ The following belong elsewhere.
   effective, bounded above categories of complexes of étale sheaves with transfers, and no
   statement here depends on a comparison of the two.
 - §7.4 is stated on the complexes of sheaves with transfers. KTheoryFiniteLocalFields §3.0b
-  carries it to Bloch's cycle complexes; Bloch's complexes themselves and the motivic-to-K-theory
+  proves the same comparison on Bloch's cycle complexes; Bloch's complexes themselves and the motivic-to-K-theory
   tower are in KTheoryFiniteLocalFields §3.0a, and the Quillen–Lichtenbaum statements in
   ArithmeticKTheory.
 - The Milnor conjecture on quadratic forms, `Kₙᴹ(F)/2 ≅ Iⁿ(F)/I^{n+1}(F)`:
