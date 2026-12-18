@@ -31,14 +31,17 @@ Stated here:
   martingale property (§§11.5, 11.7);
 * Layer 12: Harris's theorem (§12.1).
 
-Not stated here, with what each lacks:
+Not stated here, each with the reason:
 
-* the strong Markov property of Feller processes (§4.3) and localization (§6.6): stopping times
-  and stopped laws on `Cadlag E`;
-* the convergence theorems (§§4.2, 8.1–8.4, Layer 10): weak convergence of laws on `Cadlag E`
-  stated through the semigroups or martingale problems, which would fit beside
-  `exists_fellerProcess`;
-* Stroock's theorem (§7.6): the time-dependent martingale problem of §6.8;
+* the strong Markov property of Feller processes (§4.3) and localization (§6.6): nothing is
+  lacking, they are left out to keep this file short. They would be stated with Mathlib's
+  `MeasureTheory.IsStoppingTime` for `coordFiltration` and with SkorokhodSpace's `Cadlag.shift`
+  and `Cadlag.stop`;
+* the convergence theorems (§§4.2, 8.1–8.4, Layer 10): the limit is a law on `Cadlag E`, and weak
+  convergence to it is Mathlib's, for the topology of SkorokhodSpace. But the approximating
+  processes live on other probability spaces, with their own filtrations (§§8.2–8.4, 10.1) or
+  state spaces (§8.1), and this file does not set them up, nor the families `Â_n` of §8.2;
+* Stroock's theorem (§7.6): the time-dependent martingale problem of §6.8, not defined here;
 * PDMPs with several components or an active boundary (§§11.1–11.6): the ambient space `Ē`, the
   boundary traces and the extended generator;
 * the ergodicity theorems of §§12.3–12.6: the PDMP semigroup as a constructed object.

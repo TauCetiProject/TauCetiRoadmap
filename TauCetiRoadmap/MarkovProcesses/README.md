@@ -2270,9 +2270,11 @@ For a Markov semigroup `(P_t)` on `E`, prove:
 
 FiniteGibbsPointProcesses §§7.2–7.3 proves the convergence bounds of these two theorems for a
 Markov kernel with a given invariant law, on an absorbing set of full measure, under a multistep
-minorization on every level set of `V`. Here the existence and uniqueness of `π` are conclusions,
-the minorization is one-step on one sublevel set, the constants depend only on `ρ, C, α, R`, and
-the continuous-time and drift statements are added; the weighted contraction is the same.
+minorization: on the absorbing set itself for Doeblin's bound, and on every level set of `V` for
+the drift theorem. Here the existence and uniqueness of `π` are conclusions, the minorization is
+one-step (at every point for Doeblin, on one sublevel set of `V` for Harris), the constants of
+Harris depend only on `ρ, C, α, R`, and the continuous-time and drift statements are added; the
+weighted contraction is the same.
 
 Route: Hairer–Mattingly: `P` contracts the weighted total variation distance with weight `1 + βV`
 for a suitable `β > 0`; completeness gives `π`. Continuous time: `πP_s` is invariant for `P_h`, so

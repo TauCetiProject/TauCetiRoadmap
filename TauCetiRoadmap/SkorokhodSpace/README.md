@@ -761,7 +761,7 @@ containment event of probability at most `η`, 2.5 applied to `h ∘ X_α` for s
 controls `w'`) and the compact containment event, with (9.4) for the condition at `0`. Corollary
 9.3: for `f ∈ C(E^Δ)`, `f − f(Δ)` restricted to `E` is in `C₀(E)`; compact containment is automatic
 in the compact `E^Δ`; Theorem 9.1 in `E^Δ`, then 2.6 in `E^Δ` and the embedding (EK, Corollary 3.2,
-p. 108, which transfers weak convergence to a subspace carrying all the laws). The embedding: for
+p. 110, which transfers weak convergence to a subspace carrying all the laws). The embedding: for
 `x ∈ D([0,∞);E)` the closure of `x([0,T])` is a compact subset of `E`, near which the metrics of
 `E` and of `E^Δ` are uniformly equivalent, so 1.2's convergence criterion transfers in both
 directions for sequences converging to such an `x`. The image is Borel: `E` has a compatible
@@ -1694,7 +1694,7 @@ finite-dimensional laws only at times from a dense set.
 - S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley Series
   in Probability and Mathematical Statistics, Wiley, 1986 edition. Chapter 3, "Convergence of
   probability measures", §§5–8, pp. 116–139, and the notes, p. 154, read; for 2.8–2.10 and 3.5 also
-  Chapter 3, Corollary 3.2, p. 108, §9 (Theorems 9.1 and 9.4, Corollary 9.3, Remark 9.5, pp.
+  Chapter 3, Corollary 3.2, p. 110, §9 (Theorems 9.1 and 9.4, Corollary 9.3, Remark 9.5, pp.
   142–147), §10 (Lemma 10.1, Theorem 10.2, pp. 147–148), Problems 13 and 23, pp. 151 and 153, and
   Chapter 2, Problem 25.
 - O. Kallenberg, *Foundations of Modern Probability*, third edition, Probability Theory and Stochastic
