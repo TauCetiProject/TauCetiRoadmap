@@ -5280,8 +5280,8 @@ On `𝒯={T(p,q):2≤p<q, gcd(p,q)=1, (p,q)∉{(2,3),(2,5),(3,4)}}`, `u(T(p,q))=
 bound is 4.11's standard unknotting movie, the lower bound the Milnor conjecture
 `g₄(T(p,q))=(p−1)(q−1)/2` with `g₄≤u` (Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*,
 Topology 32 (1993); Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010),
-Corollary 1), consumed as stated; its proof is CombinatorialHeegaardFloer's (Lane G, items 7
-and 10, through its Lane K comparison with Layer 4's knots). Prove the coordinatewise adjacency
+Corollary 1), consumed as stated; 6.6 derives it from any function `ν` with `ν ≤ 2g_s` and the
+torus values, and CombinatorialHeegaardFloer §3.10 supplies one, twice its grid invariant `τ`. Prove the coordinatewise adjacency
 T(a,b) ≼ T(p,q) for coprime
 positive a ≤ p, b ≤ q by monotone lifted diagrams and local crossing changes
 ([Feller, Theorems 2–3 and their thickened-torus proof](https://arxiv.org/html/1301.5248v2)).
@@ -7074,7 +7074,9 @@ notions are `TauCeti.IsSmoothlySlice`, `TauCeti.IsTopologicallySlice` and
 `TauCeti.sliceGenus`. This layer builds the concordance group, the signature invariants, the
 concordance invariance of the knot Arf invariant and the theorems of Kirby's list about
 concordance.
-It also defines link cobordisms and proves the slice genus inequalities for them (6.5).
+It also defines link cobordisms and proves the slice genus inequalities for them (6.5), and
+derives the Milnor conjecture and the computations of Livingston and Lewark from the axioms of a
+slice-torus invariant (6.6).
 
 ### 6.1 The concordance group
 
@@ -7638,9 +7640,8 @@ Hypothesis 6.4 and Freedman's theorem (6.4), `W_(+,0)(T(2,3))`, of Seifert genus
   is why its non-sliceness in 6.1's Checks uses the Arf invariant (6.2.1, item 5) instead.
 - *Torus knots.* `T(2, 5)` has `σ = −4` and genus `2`, so `g_s = 2`; the bound is sharp for the
   two-strand torus knots `T(2, 2k + 1)`, of signature `−2k` and genus `k`. The Milnor
-  conjecture, `g_s(T(p, q)) = (p − 1)(q − 1)/2` (`2` for `T(2, 5)`, as above), is consumed as
-  stated in 4.8.3; its proof is CombinatorialHeegaardFloer's (Lane G, items 7 and 10), and it is
-  not proved here.
+  conjecture, `g_s(T(p, q)) = (p − 1)(q − 1)/2` (`2` for `T(2, 5)`, as above), needs an invariant
+  sharp on every torus knot, which the signature is not (6.6, Checks).
 - *Unknot to trefoil.* A genus-one cobordism between the unknot and the trefoil exists (the
   trefoil's genus-one Seifert surface with an open disc removed, pushed into `S³ × [0, 1]`),
   consistent with `|0 − (−2)| ≤ 2`.
@@ -7649,6 +7650,112 @@ Hypothesis 6.4 and Freedman's theorem (6.4), `W_(+,0)(T(2,3))`, of Seifert genus
 `Manifold.IsSmoothEmbedding`; Layer 1.7 (the genus of a compact surface), Layer 2.1 (locally
 flat surfaces in `S³ × [0, 1]`), Layer 6.1 (concordance and the slice genera), Layer 6.2 and
 6.2.1 (the signature functions and their bounds).
+
+### 6.6 Slice-torus invariants and the Milnor conjecture
+
+A **slice-torus invariant** is a group homomorphism `ν : C → ℝ` from the smooth concordance group
+of 6.1 such that
+
+- *(slice)* `ν(K) ≤ 2g_s(K)` for every knot `K`, and
+- *(torus)* `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1`, that is `2g(T(p, q))` (4.11),
+
+in Lewark's normalization (Lewark, *Rasmussen's spectral sequences and the sl_N-concordance
+invariants*, the Definition in §1); Livingston's axioms for the Ozsváth–Szabó invariant `τ` are
+those of `ν/2` (Livingston, *Computations of the Ozsváth–Szabó knot concordance invariant*,
+Theorem 1). The slice-torus invariants form a convex subset of the real vector space of
+homomorphisms `C → ℝ`, closed under pointwise limits. Twice the Ozsváth–Szabó invariant,
+Rasmussen's `s` and Lobb's `s_N` are slice-torus invariants; constructing them and verifying the
+two conditions belongs to the roadmaps that define them, and this section proves what follows
+from the conditions alone. Two hypotheses on a function `ν` from knots in `S³` (Tau Ceti's
+`SmoothCircleEmbedding (𝓡 3) S³`) to `ℝ` recur below: the *cobordism bound*
+`|ν(K₀) − ν(K₁)| ≤ 2g` for knots `K₀`, `K₁` joined by a connected link cobordism of genus `g`
+(6.5), and the *torus values* `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1`. Neither
+asks `ν` to be a homomorphism or to vanish on slice knots.
+
+**Cobordism distance and the slice genus.** Prove `cobordismDistance_unknot_eq_sliceGenus`: the
+cobordism distance of a knot `K` to the unknot (Tau Ceti's `TauCeti.cobordismDistance`, the
+least genus of a knot cobordism, on the images of the knots) is `g_s(K)`. Route: removing from
+a slice surface a small disc about a point where it meets a small round ball transversally
+leaves a knot cobordism from the unknot in the boundary of that ball, of the same genus, after
+the radial identification of the shell with `S³ × [0, 1]`; conversely capping a knot cobordism
+from the unknot with the flat disc gives a slice surface of the same genus (6.1, 6.5). Prove
+that a crossing change is realized by a connected genus-one cobordism, the composite of two
+cobordisms of Euler characteristic `−1`, each a first Reidemeister move followed by a saddle,
+one resolving the crossing and one inserting the crossing of the other sign (Lewark, Lemma 5.2
+and its figure); so `g_s(K) ≤ g_s(J) + 1` for knots differing by one crossing change, and
+`g_s(K) ≤ u(K)` for the unknotting number of 4.7.1.
+
+**The Milnor conjecture.** Prove `sliceGenus_torusKnot_of_le_two_mul_sliceGenus`: let `ν` be a
+function from knots in `S³` to `ℝ` with `ν(K) ≤ 2g_s(K)` for every knot `K`, and let `p, q ≥ 1`
+be coprime with `ν(T(p, q)) ≥ (p − 1)(q − 1)`. Then `g_s(T(p, q)) = (p − 1)(q − 1)/2` and
+`ν(T(p, q)) = (p − 1)(q − 1)`. Route: `(p − 1)(q − 1) ≤ ν(T(p, q)) ≤ 2g_s(T(p, q)) ≤ 2g(T(p, q))`
+by 6.1, and `2g(T(p, q)) = (p − 1)(q − 1)` by 4.11 (for `p = 1` or `q = 1` the torus knot is the
+unknot and both sides vanish). With `g_s ≤ u` above, `u(T(p, q)) ≥ (p − 1)(q − 1)/2`, which with
+the upper bound by explicit crossing changes that 4.8.3 uses is Milnor's conjecture
+`u(T(p, q)) = g_s(T(p, q)) = (p − 1)(q − 1)/2`. Every slice-torus invariant satisfies the two
+hypotheses, and so does every function with the cobordism bound and the torus values: the torus
+values give `ν(unknot) = 0` (`T(1, q)` is the unknot), and a slice surface of genus `g` with a
+small disc removed is a connected link cobordism of genus `g` from the unknot to `K`. This is the
+one proof of the Milnor conjecture in the library: a roadmap that constructs an invariant with
+these properties obtains the conjecture by applying this theorem.
+
+**Consequences of the cobordism bound.** For a function `ν` with the cobordism bound and the
+torus values prove the following (Livingston, Theorem 4 and Corollary 7; Lewark, Lemma 5.4).
+
+- *Subsurfaces of torus knot surfaces.* Let `F` be the canonical Seifert surface (4.3.5) of the
+  closure of the positive braid `(σ₁ ⋯ σ_{n−1})^q`, which is `T(n, q)` for `q` coprime to `n`
+  (4.11), and let a knot `K` in the interior of `F` bound a subsurface `G ⊂ F`. Then
+  `ν(K) = 2g_s(K) = 2g(K) = 2g(G)`. Route: `F ∖ int(G)` is connected, since `F` is and `K` is
+  connected, and a Morse function on it equal to `0` on `K` and `1` on `∂F`, paired with the
+  inclusion of `F` in `S³`, gives a connected cobordism of genus `g(F) − g(G)` between `T(n, q)`
+  and `K`; with the torus value,
+  `2g(F) − ν(K) ≤ 2(g(F) − g(G))`, so `2g(G) ≤ ν(K) ≤ 2g_s(K) ≤ 2g(K) ≤ 2g(G)`, the second
+  inequality by the cobordism bound to the unknot, where `ν` vanishes, and the last two by 6.1
+  and because `G` is a Seifert surface of `K`.
+- *Positive braids.* If a positive braid word with `n` strands and `k` letters closes to a knot
+  `K`, then `ν(K) = 2g_s(K) = 2g(K) = 1 + k − n`. Route: the word is a subword of
+  `(σ₁ ⋯ σ_{n−1})^q` for `q ≥ k`, chosen with `q ≡ 1 mod n`; deleting the bands of the remaining
+  letters exhibits its canonical surface, of Euler characteristic `n − k` (4.3.5), as a
+  subsurface of that of `T(n, q)`, whose boundary pushed into the interior is isotopic to `K`.
+
+**Consequences for slice-torus invariants.** For a slice-torus invariant `ν` prove:
+
+- `|ν(K)| ≤ 2g_s(K)` (Livingston, Corollary 2; Lewark, Proposition 5.1 (i)), from
+  `ν(−K̄) = −ν(K)` and `g_s(−K̄) = g_s(K)` (6.1);
+- the cobordism bound (Lewark, Proposition 5.1 (ii)): for a connected link cobordism of genus
+  `g` between knots `K₀` and `K₁`, `K₀ # (−K̄₁)` bounds a slice surface of genus `g`, as in 6.5,
+  so `|ν(K₀) − ν(K₁)| ≤ 2g`; in particular the two consequences above hold for `ν`;
+- the crossing-change inequality `0 ≤ ν(K₊) − ν(K₋) ≤ 2` for knots with diagrams differing in one
+  crossing, positive in `K₊` and negative in `K₋` (Livingston, Corollary 3; Lewark, Proposition
+  5.3). Route, following Livingston's proof: the genus-one cobordism above gives
+  `|ν(K₊) − ν(K₋)| ≤ 2`; changing that crossing of `K₊` and one negative crossing of
+  `−T(2, 3)` to the unknot gives an immersed disc in `D⁴` with two double points of opposite
+  signs bounded by `K₊ # (−T(2, 3)) # (−K₋)`, and tubing them together along an arc of the disc
+  gives a slice surface of genus one, so `|ν(K₊) − 2 − ν(K₋)| ≤ 2`;
+- the slice-Bennequin inequality for braids: if a braid word with `n` strands and writhe `w`
+  closes to a knot `K`, then `ν(K) ≥ 1 + w − n` (Livingston, Corollary 11, there for more
+  positive than negative letters). Route: changing each of the `k₋` negative letters to the
+  positive one keeps the permutation, so the closure `K′` is a knot with
+  `ν(K′) = 1 + k₊ + k₋ − n` by the positive-braid formula, and the crossing-change inequality
+  gives `ν(K′) − ν(K) ≤ 2k₋` (the route of Lewark's proof of Proposition 5.6). With (slice) this
+  is Rudolph's slice-Bennequin inequality `2g_s(K) ≥ 1 + w − n`.
+
+**Checks.**
+- *A positive braid that is not a torus knot.* `10₁₃₉` is the closure of a positive braid word
+  on `3` strands with `10` letters (Livingston, Example 8), so `ν(10₁₃₉) = 1 + 10 − 3 = 8` and
+  `g_s(10₁₃₉) = g(10₁₃₉) = 4`; the count `k − n = 7` without the `1` would be odd, impossible for
+  `2g`. On `T(2, 3)`, the closure of `σ₁³`, the formula gives `1 + 3 − 2 = 2`, the torus value.
+- *(slice) does not give (torus).* Minus the signature of 6.2 is a homomorphism `C → ℤ` with
+  `−σ ≤ 2g_s` (6.5), equal to `2` on `T(2, 3)` and `6` on `T(3, 4)`, but `−σ(T(3, 7)) = 8`
+  while `(3 − 1)(7 − 1) = 12`: the eigenvalues of 6.2's `V⁻¹Vᵀ` for the tensor-product Seifert
+  matrix are `e^{2πi(i/3 + j/7)}`, `1 ≤ i ≤ 2`, `1 ≤ j ≤ 6`, and ten of the twelve exponents
+  `i/3 + j/7` lie within `1/2` of `1`, each contributing `−1`, the other two `+1`; so it is not a slice-torus invariant, and the
+  theorem above needs the torus value at every `(p, q)` it is applied to.
+
+*Needs:* Layer 4.3 (Seifert genus), 4.3.5 (canonical surfaces of braid closures), 4.7.1 (the
+unknotting number), 4.11 (torus knots, their braid presentation and genus), Layer 6.1, 6.2 (the
+signature, for the Check), 6.5 (link cobordisms); Tau Ceti `TauCeti.torusKnot`,
+`TauCeti.sliceGenus`, `TauCeti.cobordismDistance`, `TauCeti.unknot`, `TauCeti.BraidWord.closure`.
 
 ### Examples
 
@@ -10484,8 +10591,9 @@ Part II, and is no input of this layer.
   neighbourhoods; it builds its own collared, component-labelled link cobordisms, with boundary
   `∂Σ = −L₀ ⊔ L₁` (6.5 relates this convention to its own).
   CombinatorialHeegaardFloer's Lane K also consumes Layer 4's polynomials; nothing of
-  CombinatorialHeegaardFloer is consumed here as a supplier. Its Lane G, items 7 and 10, proves
-  the Milnor conjecture that 4.8.3 consumes as stated, and its `τ` with the bound `|τ(K)| ≤ g_s(K)` enters
+  CombinatorialHeegaardFloer is consumed here as a supplier. Its §3.10 verifies for `2τ` the
+  hypotheses of 6.6's Milnor theorem, giving the Milnor conjecture that 4.8.3 consumes as stated,
+  and its `τ` with the bound `|τ(K)| ≤ g_s(K)` enters
   GeometricTopology, Part II's Mazur-satellite formulas.
 - **FourManifolds** consumes Layers 1, 2, 3, 5 and 6, Layer 4's Seifert surfaces, Seifert
   matrices and Alexander polynomial, Layer 4.3.1's finite quadratic Arf algebra and its knot
@@ -10617,6 +10725,12 @@ This roadmap owns the following, by layer.
   It also owns the bounds `g_s^{top} ≤ g_s ≤ g` between the slice genera and the Seifert genus
   (Layer 6.1), and link cobordisms with the slice genus inequalities, among them
   `|σ(K₀, ω) − σ(K₁, ω)| ≤ 2g` for a cobordism of genus `g` between knots (Layer 6.5).
+  It owns slice-torus invariants as an axiomatic theory: the identification of the slice genus
+  with the cobordism distance to the unknot, `g_s ≤ u`, the derivation of the Milnor conjecture
+  from any function bounded by `2g_s` and sharp on the torus knots, and the consequences of the
+  axioms (Livingston's subsurface and positive-braid computations, the crossing-change and
+  slice-Bennequin inequalities) (Layer 6.6). The construction of particular slice-torus
+  invariants and the verification of their axioms belong to the roadmaps that define them.
 - **Layer 7.** Hyperbolic manifolds, Mostow rigidity and the finite-volume Mostow–Prasad
   theorem in dimension three with their volume and isometry-group consequences, Thurston's
   smooth measure homology with Löh's isometric comparison to singular homology, through the
@@ -10823,9 +10937,11 @@ This roadmap leaves the following to other roadmaps.
   TeichmullerGeometry, TangentialBordism or FourManifolds, every one of which consumes this
   roadmap.
 - **The Milnor conjecture** `u(T(p, q)) = g₄(T(p, q)) = (p − 1)(q − 1)/2` for coprime
-  `p, q ≥ 1`, which 4.8.3 consumes as stated, is CombinatorialHeegaardFloer's: its end goal v1,
-  through Lane G, items 7 (`|τ(K)| ≤ u(K)` and `τ(T(p, q))`) and 10 (`|τ(K)| ≤ g_s(K)`), carried
-  to Layer 4's knots by its Lane K. That roadmap consumes this one, so it is not a supplier here.
+  `p, q ≥ 1`, which 4.8.3 consumes as stated, is proved in 6.6 from any function `ν` with
+  `ν ≤ 2g_s` and the torus values, in particular from any slice-torus invariant. The invariants
+  that satisfy these hypotheses are constructed elsewhere: CombinatorialHeegaardFloer §3.10
+  verifies them for twice its grid invariant `τ`, carried to Layer 4's knots by its Lane K. That
+  roadmap consumes this one, so it is not a supplier here.
 - **The Kirby–Siebenmann theorem** lies outside this roadmap and outside GeometricTopology, Part II:
   a closed topological manifold `M` of dimension at least five has a PL structure exactly when its
   class `ks(M) ∈ H⁴(M; ℤ/2)` vanishes, the PL structures up to concordance then forming a torsor
@@ -11784,6 +11900,14 @@ unit disc, where the gauge is the norm.
   AMS GSM 20 (1999), Section 4.1. J. Milnor, *Lectures on the h-cobordism Theorem*, Princeton
   (1965), Section 3; *A procedure for killing homotopy groups of differentiable manifolds*, Proc.
   Sympos. Pure Math. 3 (1961), 39–55, Section 1.
+- C. Livingston, [Computations of the Ozsváth–Szabó knot concordance invariant](https://arxiv.org/abs/math/0311036),
+  Geom. Topol. 8 (2004), 735–742: Theorem 1 (the three properties of `τ`), Corollaries 2 and 3,
+  Theorem 4 (knots on torus knot fibre surfaces), Corollaries 7 and 11, Example 8 (Layer 6.6).
+  L. Lewark,
+  [Rasmussen's spectral sequences and the sl_N-concordance invariants](https://arxiv.org/abs/1310.3100),
+  Adv. Math. 260 (2014), 59–83 (locators to arXiv v3): the Definition of slice-torus invariants
+  in §1, Proposition 5.1, Lemma 5.2, Proposition 5.3, Lemma 5.4 and the proof of Proposition 5.6
+  (Layer 6.6).
 - C. Livingston, *A survey of classical knot concordance*, arXiv math/0307077, Theorem 2.2.
   A. Conway, *The Levine–Tristram signature: a survey*, arXiv 1903.04477, Propositions 2.3
   and 2.7, Theorems 2.9 and 2.12. L. Piccirillo, *The Conway knot is not slice*, Ann. of

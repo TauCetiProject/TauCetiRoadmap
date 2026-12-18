@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Manifold.Irreducible
 public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Foliation.EulerClass
 public import TauCeti.KnotTheory.Slice.Freedman
+public import TauCeti.KnotTheory.Slice.Genus
+public import TauCeti.KnotTheory.Cobordism.Basic
+public import TauCeti.KnotTheory.TorusKnot
 public import TauCeti.KnotTheory.HomologyConcordance
 public import TauCeti.KnotTheory.SmoothLink.Isotopy
 public import TauCeti.KnotTheory.Markov.Basic
@@ -285,6 +288,34 @@ knot in the boundary of a smooth compact contractible `4`-manifold is not integr
 concordant to any knot in `S³`. -/
 theorem levine_homology_concordance_theorem : TauCeti.LevineHomologyConcordanceTheorem := by
   sorry
+
+section SliceTorus
+
+open TauCeti
+
+attribute [local instance] finrank_euclideanSpace_fin_succ_fact
+
+/-- The slice genus of a knot in `S³` is its cobordism distance to the unknot: remove a small disc
+from a slice surface, or cap a cobordism from the unknot with the flat disc (Layer 6.6). -/
+theorem cobordismDistance_unknot_eq_sliceGenus
+    (K : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
+    TauCeti.cobordismDistance K TauCeti.unknot = TauCeti.sliceGenus K := by
+  sorry
+
+/-- **The Milnor conjecture from a sharp slice bound** (Layer 6.6): if a real function `ν` on
+knots in `S³` is bounded by twice the slice genus and reaches `(p − 1)(q − 1)` on the torus knot
+`T(p, q)`, then `T(p, q)` has slice genus `(p − 1)(q − 1)/2`. The upper bound is the genus of the
+canonical Seifert surface of the positive braid closure (Layers 4.3.5, 4.11, 6.1). Every
+slice-torus invariant satisfies the hypotheses. -/
+theorem sliceGenus_torusKnot_of_le_two_mul_sliceGenus
+    {ν : SmoothCircleEmbedding (𝓡 3) (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) → ℝ}
+    (hν : ∀ K (g : ℕ), TauCeti.sliceGenus K ≤ g → ν K ≤ 2 * g)
+    {p q : ℤ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : IsCoprime p q)
+    (htorus : ((p - 1) * (q - 1) : ℝ) ≤ ν (TauCeti.torusKnot p q hpq)) :
+    TauCeti.sliceGenus (TauCeti.torusKnot p q hpq) = (((p - 1) * (q - 1) / 2).toNat : ℕ∞) := by
+  sorry
+
+end SliceTorus
 
 /-! ## Layer 7: hyperbolic structures -/
 
