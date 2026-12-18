@@ -96,23 +96,23 @@ groups, Salvetti complexes and specialness.
 For n ≥ 0 the model space M_κⁿ is the following metric space (LR24, §2.1, p. 12).
 
 - κ = 0: Mathlib `EuclideanSpace ℝ (Fin n)`.
-- κ > 0: the unit sphere of ℝⁿ⁺¹ with the angle metric, LengthSpacesAndPointedLimitsDictionary 3.1
-  (`AngleSphere (n + 1)`), rescaled by κ^(−1/2) (LengthSpacesAndPointedLimitsDictionary 2.1,
+- κ > 0: the unit sphere of ℝⁿ⁺¹ with the angle metric, LengthSpacesAndPointedLimitsDictionary §3.1
+  (`AngleSphere (n + 1)`), rescaled by κ^(−1/2) (LengthSpacesAndPointedLimitsDictionary §2.1,
   `Rescaled`).
 - κ < 0: the hyperboloid ℍⁿ = {x ∈ ℝⁿ⁺¹ : [x, x] = 1, x₀ > 0} with the distance arcosh [x, y]
-  (SpecialFunctionsRankOneSymmetricSpaces 2.1, `hyperboloid` and `hyperbolicDist`), rescaled by
+  (SpecialFunctionsRankOneSymmetricSpaces §2.1, `hyperboloid` and `hyperbolicDist`), rescaled by
   (−κ)^(−1/2).
 
 An m-plane is an m-dimensional affine subspace when κ = 0, and the intersection of M_κⁿ with an
 (m + 1)-dimensional linear subspace of ℝⁿ⁺¹ that meets it when κ ≠ 0. *Needs:* Mathlib
 `EuclideanSpace`, `InnerProductGeometry.angle`, `Real.arcosh`, `Dilation`; Tau Ceti
-`TauCeti.riemannianEDist_sphere`; LengthSpacesAndPointedLimitsDictionary 2.1 and 3.1;
-SpecialFunctionsRankOneSymmetricSpaces 2.1.
+`TauCeti.riemannianEDist_sphere`; LengthSpacesAndPointedLimitsDictionary §§2.1 and 3.1;
+SpecialFunctionsRankOneSymmetricSpaces §2.1.
 
 API, proved here:
 
 - Each M_κⁿ is a metric space. For κ < 0 and n ≥ 1 this is the statement of
-  SpecialFunctionsRankOneSymmetricSpaces 2.1 that arcosh [x, y] is a metric on ℍⁿ, transported to
+  SpecialFunctionsRankOneSymmetricSpaces §2.1 that arcosh [x, y] is a metric on ℍⁿ, transported to
   the subtype; M_κ⁰ is one point.
 - For κ and κ′ both positive or both negative, the identity of the underlying set is a dilation of ratio
   √(κ/κ′) from M_κⁿ to M_κ′ⁿ (Mathlib `Dilation`), and it carries m-planes to m-planes.
@@ -122,7 +122,7 @@ API, proved here:
 - *Agreement.* For κ > 0 and n ≥ 1, the distance is κ^(−1/2) times the Riemannian distance of the
   round unit sphere (`TauCeti.riemannianEDist_sphere`). For n = 0 the round sphere puts its two
   points at infinite Riemannian distance, while M_κ⁰ puts them at D_κ. For κ < 0 and n ≥ 1,
-  SpecialFunctionsRankOneSymmetricSpaces 2.1 identifies arcosh [x, y] with the Riemannian distance
+  SpecialFunctionsRankOneSymmetricSpaces §2.1 identifies arcosh [x, y] with the Riemannian distance
   of the hyperboloid model.
 - *Segments.* For κ ≠ 0 and points x ≠ y with d(x, y) < D_κ, the radial normalisation of the
   linear segment from x to y, parametrised by arc length, is a geodesic segment of length d(x, y);
@@ -203,8 +203,8 @@ polygons and polytopes, the spherical octant triangle, arcs and hyperbolic segme
 ### Dependencies
 
 1.1 uses Mathlib's Euclidean spaces, angles and dilations, Tau Ceti's round distance on spheres,
-rescaling and the angle sphere from LengthSpacesAndPointedLimitsDictionary 2.1 and 3.1, and the
-hyperboloid distance from SpecialFunctionsRankOneSymmetricSpaces 2.1. 1.2 uses 1.1, Mathlib's
+rescaling and the angle sphere from LengthSpacesAndPointedLimitsDictionary §§2.1 and 3.1, and the
+hyperboloid distance from SpecialFunctionsRankOneSymmetricSpaces §2.1. 1.2 uses 1.1, Mathlib's
 convex hulls and exposed sets, and Tau Ceti's convex polyhedra, their faces and the Minkowski–Weyl
 theorem.
 
@@ -302,7 +302,7 @@ complete exactly when there is no infinite ascending chain of cells (Lea13, Theo
 **Checks.**
 
 - Two vertices a ≠ b joined, for every n ≥ 1, by an edge of length 1/n form a regular M_0-complex in
-  which d_K(a, b) = 0: d_K is only a pseudometric. (LengthSpacesAndPointedLimitsDictionary 4.2 has
+  which d_K(a, b) = 0: d_K is only a pseudometric. (LengthSpacesAndPointedLimitsDictionary §4.2 has
   the simplicial version.)
 - The boundary of the unit square, four unit edges glued cyclically, has opposite corners at
   d_K-distance 2, not √2.
@@ -316,7 +316,7 @@ complete exactly when there is no infinite ascending chain of cells (Lea13, Theo
   M_0-complex with infinitely many shapes and no infinite ascending chain of cells, in which
   d_K(v_m, v_n) = 2^(1−m) − 2^(1−n) for m ≤ n, so (v_n) is Cauchy, and it has no limit: a point of
   [v_k, v_(k+1)] is at distance at least 2^(−k−1) from every v_n with n ≥ k + 2. Leary's criterion
-  needs unit cells. (LengthSpacesAndPointedLimitsDictionary 4.2 has the same ray.)
+  needs unit cells. (LengthSpacesAndPointedLimitsDictionary §4.2 has the same ray.)
 
 ### Examples
 
@@ -346,7 +346,7 @@ coordinates* of x are the coefficients tᵢ ≥ 0 with Σ tᵢ = 1 such that x i
 normalisation of Σ tᵢvᵢ (κ ≠ 0). *Needs:* 2.1, 2.2, 1.2; Mathlib `AbstractSimplicialComplex`;
 Tau Ceti `AbstractSimplicialComplex.Realization`, `AbstractSimplicialComplex.faceInclusion`,
 `AbstractSimplicialComplex.isQuotientMap_sigma_faceInclusion`,
-`AbstractSimplicialComplex.standardGeometricComplex`; LengthSpacesAndPointedLimitsDictionary 4.1
+`AbstractSimplicialComplex.standardGeometricComplex`; LengthSpacesAndPointedLimitsDictionary §§4.1
 and 4.2.
 
 API, proved here:
@@ -365,10 +365,10 @@ API, proved here:
   Conversely, the realization of every abstract simplicial complex is a simplicial M_0-complex of
   regular simplices with edges of length √2, the convex hulls of standard basis vectors.
 - *Agreement with piecewise Euclidean metrics.* For a flat piecewise Riemannian metric g on an
-  abstract simplicial complex L (LengthSpacesAndPointedLimitsDictionary 4.1), the M_0-complex of
+  abstract simplicial complex L (LengthSpacesAndPointedLimitsDictionary §4.1), the M_0-complex of
   Euclidean simplices with the edge lengths of g is simplicial with vertex scheme L, and under the
   homeomorphism above its string pseudometric is the length pseudometric d_g of
-  LengthSpacesAndPointedLimitsDictionary 4.2: a string is a simplexwise affine path of the same
+  LengthSpacesAndPointedLimitsDictionary §4.2: a string is a simplexwise affine path of the same
   length, and each simplexwise C¹ piece of a path is at least as long as the segment between its
   ends.
 
@@ -502,7 +502,7 @@ length 3 and 4.
 ### Dependencies
 
 3.1 uses 2.1, 2.2 and 1.2, Mathlib's abstract simplicial complexes, Tau Ceti's realizations, and the
-piecewise Riemannian metrics of LengthSpacesAndPointedLimitsDictionary 4.1 and 4.2. 3.2 uses 3.1,
+piecewise Riemannian metrics of LengthSpacesAndPointedLimitsDictionary §§4.1 and 4.2. 3.2 uses 3.1,
 2.2, 2.1 and Tau Ceti's barycentric subdivision. 3.3 uses 3.2, 3.1, 2.1 and 1.2, Mathlib's CW
 complexes and gauge rescaling, and Tau Ceti's Hausdorffness and CW structure of realizations and its
 cellular compression. 3.4 uses Mathlib's graphs and cliques and Tau Ceti's restrictions, joins and
@@ -1419,7 +1419,7 @@ Research roadmaps would use the following; none of them supplies anything to thi
 | OS24 | p. 12 | 3.4, 9.1 |
 
 A roadmap on special cube complexes and cubulation (Haglund–Wise, Agol's theorem, Wise's
-quasiconvex hierarchies), of which GeometricTopology 7.4 states the consequences and leaves special
+quasiconvex hierarchies), of which GeometricTopology §7.4 states the consequences and leaves special
 cube complexes out of scope, would cite Layers 6 to 9. A roadmap computing the homology of
 right-angled Artin groups from S_Γ, a geometric `K(G, 1)` that is not one of the pinned models of
 ClassifyingSpaces, would cite 9.1 and 9.2 here and ClassifyingSpaces Layer 2. A roadmap on the
@@ -1467,8 +1467,8 @@ Stated elsewhere and used here, not restated:
   `TauCeti.SerreGraph.Hom.isCyclicallyReduced_mapPath_iff`, stated for morphisms injective on the
   darts issuing from each vertex, which is the condition defining an immersion;
 - rescaled metric spaces and the angle metric on spheres: LengthSpacesAndPointedLimitsDictionary
-  2.1 and 3.1;
-- the hyperboloid model and its distance: SpecialFunctionsRankOneSymmetricSpaces 2.1;
+  §§2.1 and 3.1;
+- the hyperboloid model and its distance: SpecialFunctionsRankOneSymmetricSpaces §2.1;
 - the kernel of the map of fundamental groups induced by attaching 2-cells to any space along loops
   at a point, and the fundamental group of a wedge of circles with 2-cells attached along arbitrary
   loops, used in 9.2: AlgebraicTopology §1.7, whose subject, van Kampen's theorem and its
@@ -1480,9 +1480,9 @@ Compared, not consumed:
 - the finite rational polyhedral complexes of Tau Ceti (`TauCeti.FinitePolyhedralComplex`), whose
   cells may be unbounded; those in `EuclideanSpace ℝ (Fin n)` with bounded cells are finite strict
   M_0-complexes (2.1);
-- the lattice polytopal complexes of ConeComplexesAndSubdivisions 9.1, glued by lattice-preserving
+- the lattice polytopal complexes of ConeComplexesAndSubdivisions §9.1, glued by lattice-preserving
   affine maps rather than isometries;
-- the sublevel complexes of lattice cubes of CombinatorialHeegaardFloer 4.1, unions of unit cubes
+- the sublevel complexes of lattice cubes of CombinatorialHeegaardFloer §4.1, unions of unit cubes
   of ℤ^s in ℝ^s used through their cellular chains, which are strict cube complexes as in 4.2;
 - the piecewise Riemannian simplicial complexes of LengthSpacesAndPointedLimitsDictionary Layer 4,
   whose flat case is the agreement of 3.1;
