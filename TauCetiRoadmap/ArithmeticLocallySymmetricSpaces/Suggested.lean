@@ -33,8 +33,8 @@ cuspidality, degree-range and semisimplicity theorems (ALS.5b) additionally requ
 forms, compatible `(𝔤,K)`-modules and relative Lie algebra cohomology. None of these results is
 stated here. Kostant's theorem (ALS.4.5) is derived from the finite-type case of the
 Garland–Lepowsky theorem of CohomologyOfGroupSchemesAndCurrentAlgebras 4.4, which that roadmap
-does not state at the pins (the Levi subalgebras and nilradicals of a Kac–Moody parabolic and the
-Weyl group of a realization are absent), so it is not stated here either.
+does not state at the pins (the Levi subalgebras and nilradicals of a Kac–Moody parabolic are
+absent), so it is not stated here either.
 -/
 
 namespace TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
