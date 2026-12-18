@@ -559,7 +559,7 @@ Layers 0–2; SchemeAndStackFoundations §4.15. Within the layer, 3.1 → 3.2 an
 
 ## Downstream consumers
 
-AbelianSchemesAndArithmeticModuli uses §§1.1 and 1.4; GroupSchemesOverABase, §§1.1 and 1.3; MotivicStructuresInModuliOfCurves, §§2.1–2.3 and 3.3; ProjectiveModelsAndPeriodBoundsOnShimuraVarieties, §1.1; StableReductionPartII, §§1.4, 2.1, 2.2 and 2.4; VirtualFundamentalClassPartII, §§2.1–2.2. VirtualFundamentalClass cites Layer 2 as the owner of the integral Edidin–Graham groups.
+AbelianSchemesAndArithmeticModuli uses §§1.1 and 1.4; GroupSchemesOverABase, §§1.1 and 1.3; MotivicStructuresInModuliOfCurves, §§2.1–2.3 and 3.3; ProjectiveModelsAndPeriodBoundsOnShimuraVarieties, §1.1; StableReductionPartII, §§1.4, 2.1, 2.2 and 2.4; VirtualFundamentalClassPartII, §§2.1–2.2; WeakFactorizationOfBirationalMaps, Conventions item 2; WeightedBlowUps, Conventions items 2–3 and §§0.3, 1.1, 1.4 and 3.2. VirtualFundamentalClass cites Layer 2 as the owner of the integral Edidin–Graham groups.
 
 ## Scope and ownership
 
