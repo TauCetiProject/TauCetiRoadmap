@@ -83,7 +83,7 @@ refinement and height reduction. Layer 11 proves the separation theorems and Lay
   points. The Dictionary's dynamical form needs at least three points and excludes elementary
   pairs; statements in this roadmap say which they cover.
 - **Word metrics and geometry.** Word metrics are not geodesic. Group-level uses of geodesic-space
-  theory go through the Cayley graph of GromovHyperbolicGroups (pull request #7168) §1.3, and
+  theory go through the Cayley graph of GromovHyperbolicGroups §1.3, and
   through graph distances `SimpleGraph.dist` of connected graphs.
 - **Fillings.** A family of *filling kernels* is `N : ι → Subgroup G` with `N i` normal in `P i`;
   the filling is `G → G(N) := G ⧸ K(N)`, `K(N) = Subgroup.normalClosure (⋃ i, N i)`. A statement
@@ -91,10 +91,10 @@ refinement and height reduction. Layer 11 proves the separation theorems and Lay
   holds for every filling with `N i ∩ B = ∅` for all `i` (AGM16, Definition 7.1). Agol's
   Definition A.14 takes `B` inside the union of the peripheral subgroups; the two notions agree,
   since only the part of `B` in `⋃ P i` constrains the `N i`.
-- **Height.** `height H : ℕ∞` is the height of GromovHyperbolicGroups (pull request #7168) §9.1
+- **Height.** `height H : ℕ∞` is the height of GromovHyperbolicGroups §9.1
   (GMRS, Definition 0.2), for any group. The relative height of Hruska–Wise is a separate notion.
 - **Separability.** Separability, residual finiteness and LERF are those of
-  ResidualFinitenessAndSubgroupSeparability (pull request #7164) §§1.1, 1.2, 1.3, 1.5. A group is
+  ResidualFinitenessAndSubgroupSeparability §§1.1, 1.2, 1.3, 1.5. A group is
   *slender* if all its subgroups are finitely generated.
 - **Bounded packing.** Bounded packing of a subgroup of a finitely generated group is the
   definition of CATZeroCubeComplexes (HW14, Definition 3.26; HW09, Definition 2.1), stated
@@ -382,7 +382,7 @@ growing with `k`, so (2) fails.
   many orbits of rays, which is hyperbolic.
 
 *Needs:* 2.1, 2.2, 2.3, 3.2; CoarseGeometryOfGroupsDictionary §§3.1, 3.3, 6.2;
-GromovHyperbolicGroups (pull request #7168) §§1.3, 3.3.
+GromovHyperbolicGroups §§1.3, 3.3.
 
 ### 3.4 The Bowditch boundary
 
@@ -390,7 +390,7 @@ For a relatively hyperbolic `(G, P)` define the *Bowditch boundary* `∂(G, P)` 
 (CoarseGeometryOfGroupsDictionary §3.2) of the vertex set of `cuspedSpace S P∞` for a compatible
 generating set `S` of `(G, P∞)`. Prove: it is compact metrisable; it does not depend on `S` up to
 `G`-equivariant homeomorphism (3.2 and Dictionary §3.2 boundary extension through
-GromovHyperbolicGroups (pull request #7168) §4.3; Hruska, Theorem 7.2, which is Bow99, Theorem 9.4);
+GromovHyperbolicGroups §4.3; Hruska, Theorem 7.2, which is Bow99, Theorem 9.4);
 the boundary of `cuspedSpace S P` is `∂(G, P)` together with one isolated point for each coset of
 each finite member (Agol, proof of Proposition A.22).
 
@@ -400,8 +400,7 @@ each finite member (Agol, proof of Proposition A.22).
 - For a free product `A ∗ B` of infinite finitely generated groups relative to `(A, B)`, the
   Bowditch boundary is the end space of the Bass–Serre tree with one point for each vertex added.
 
-*Needs:* 3.2, 3.3; CoarseGeometryOfGroupsDictionary §3.2; GromovHyperbolicGroups (pull request
-#7168) §§4.1, 4.3.
+*Needs:* 3.2, 3.3; CoarseGeometryOfGroupsDictionary §3.2; GromovHyperbolicGroups §§4.1, 4.3.
 
 ### Examples
 
@@ -419,18 +418,17 @@ Horoballs over Cayley graphs of `ℤ` and `ℤ²`; cusped spaces of free product
 Prove: an action of a group by isometries on a proper geodesic hyperbolic space that is properly
 discontinuous induces a convergence action (CoarseGeometryOfGroupsDictionary §5.1) on its Gromov
 boundary, when the boundary has at least three points (Tukia; Freden; stated in Hruska, §3.1).
-GromovHyperbolicGroups (pull request #7168) §7.1 proves the cocompact case; this is the general
+GromovHyperbolicGroups §7.1 proves the cocompact case; this is the general
 case, needed for the cusped space, whose action is not cocompact.
 
 **Checks.**
 
 - The trivial group acting on three rays glued at a point has a convergence action on the three
-  boundary points (GromovHyperbolicGroups (pull request #7168) §7.1 Check); `ℤ` acting by
+  boundary points (GromovHyperbolicGroups §7.1 Check); `ℤ` acting by
   translation on the horoball over its Cayley graph fixes the unique boundary point, and the
   boundary has one point.
 
-*Needs:* CoarseGeometryOfGroupsDictionary §§2.2, 3.2, 5.1; GromovHyperbolicGroups (pull request
-#7168) §§4.1, 7.1.
+*Needs:* CoarseGeometryOfGroupsDictionary §§2.2, 3.2, 5.1; GromovHyperbolicGroups §§4.1, 7.1.
 
 ### 4.2 Geometrically finite actions and Yaman's theorem
 
@@ -487,7 +485,7 @@ Prove, for a relatively hyperbolic `(G, P)`:
 - *elementary pairs*: `(G, P)` is elementary if and only if `G` is finite, or `G` is virtually
   infinite cyclic and `P∞` is empty, or `P∞ = (G)`. Route: if `P∞` is empty, `G` is hyperbolic (3.3)
   and `∂(G, P) = ∂G` has at most two points exactly when `G` is finite or virtually `ℤ`
-  (GromovHyperbolicGroups (pull request #7168) §§4.4, 7.2); if `P∞ = (G)` the cusped space is a
+  (GromovHyperbolicGroups §§4.4, 7.2); if `P∞ = (G)` the cusped space is a
   horoball with one boundary point (3.1); otherwise a member `P_i ≠ G` of infinite index has
   infinitely many cosets and so infinitely many parabolic points (4.2), and a proper infinite member
   of finite index contradicts almost malnormality (the first item).
@@ -499,7 +497,7 @@ Prove, for a relatively hyperbolic `(G, P)`:
   `(ℤ × 0) ∩ g(ℤ × 0)g⁻¹ = ℤ × 0` for `g = (0, 1) ∉ ℤ × 0` (compare the 3.3 Check).
 
 *Needs:* 1.1, 1.2, 3.1, 3.3, 4.2; CoarseGeometryOfGroupsDictionary §5.2; GromovHyperbolicGroups
-(pull request #7168) §§4.4, 7.2.
+§§4.4, 7.2.
 
 ### 5.2 The absolute case
 
@@ -508,7 +506,7 @@ Prove:
 - *Bowditch–Osin* (AGM16, Theorem 2.6): for a hyperbolic group `G` and a finite family `P`, `(G, P)`
   is relatively hyperbolic if and only if every member is quasiconvex
   (CoarseGeometryOfGroupsDictionary §4.2) and the members form an almost malnormal collection
-  (GromovHyperbolicGroups (pull request #7168) §9.1). The forward direction is 5.1; the converse is
+  (GromovHyperbolicGroups §9.1). The forward direction is 5.1; the converse is
   Bow12, Theorem 7.11;
 - a relatively hyperbolic `(G, P)` with every member hyperbolic has `G` hyperbolic (Osin,
   Corollary 2.41);
@@ -521,8 +519,7 @@ Prove:
   has image `0`.
 - `F(a, b)` relative to `(⟨a²⟩)` is not: `⟨a²⟩ ∩ a⟨a²⟩a⁻¹ = ⟨a²⟩` with `a ∉ ⟨a²⟩`.
 
-*Needs:* 5.1; CoarseGeometryOfGroupsDictionary §§4.1, 4.2; GromovHyperbolicGroups (pull request
-#7168) §§8.1, 9.1.
+*Needs:* 5.1; CoarseGeometryOfGroupsDictionary §§4.1, 4.2; GromovHyperbolicGroups §§8.1, 9.1.
 
 ### Examples
 
@@ -592,7 +589,7 @@ A.26): `H` is relatively quasiconvex and each `H ∩ gP_ig⁻¹` is finite or of
 - in a hyperbolic `G`, a quasiconvex subgroup is relatively quasiconvex for every relatively
   hyperbolic structure (AGM16, Proposition 7.5, from Hruska, Theorem 1.5);
 - for `H` quasiconvex in hyperbolic `G`, with malnormal core `D` and induced peripheral structure
-  `P` (GromovHyperbolicGroups (pull request #7168) §9.4), `(H, D)` and `(G, P)` are relatively
+  `P` (GromovHyperbolicGroups §9.4), `(H, D)` and `(G, P)` are relatively
   hyperbolic and `H` is fully relatively quasiconvex in `(G, P)` (Agol, Proposition A.10, citing
   AGM09, Proposition 3.12 for torsion-free `G` and MP12, Corollary 1.9 for the general case). Route
   for the general case: prove MP12, Theorem 1.1 (for relatively hyperbolic structures `(G, H_1)` and
@@ -602,10 +599,9 @@ A.26): `H` is relatively quasiconvex and each `H ∩ gP_ig⁻¹` is finite or of
   family `H` with `(G, H)` relatively hyperbolic, `Q` relatively quasiconvex, each `Q ∩ H` of finite
   index in `H`, and every maximal infinite intersection of essentially distinct conjugates of `Q`
   conjugate into a member as a finite-index subgroup). By MP12, Remark 1.10, statements (1), (3) and
-  (4) follow from the construction through finite height (GromovHyperbolicGroups (pull request
-  #7168) §9.2) and finite index in commensurators (GromovHyperbolicGroups (pull request #7168)
-  §8.3), and (2) from Theorem 1.1 applied to `∅ ⊆ H`. Then `(H, D)` is relatively hyperbolic by 6.2
-  (Hruska, Theorem 9.1).
+  (4) follow from the construction through finite height (GromovHyperbolicGroups §9.2) and finite
+  index in commensurators (GromovHyperbolicGroups §8.3), and (2) from Theorem 1.1 applied to
+  `∅ ⊆ H`. Then `(H, D)` is relatively hyperbolic by 6.2 (Hruska, Theorem 9.1).
 
 **Checks.**
 
@@ -615,7 +611,7 @@ A.26): `H` is relatively quasiconvex and each `H ∩ gP_ig⁻¹` is finite or of
 - `ℤ ≅ ⟨(1, 0)⟩` in `ℤ²` relative to `(ℤ²)` is relatively quasiconvex but not fully: it is
   infinite of infinite index in the peripheral subgroup.
 
-*Needs:* 5.2, 6.1, 6.2; GromovHyperbolicGroups (pull request #7168) §§8.1, 8.3, 9.2, 9.4.
+*Needs:* 5.2, 6.1, 6.2; GromovHyperbolicGroups §§8.1, 8.3, 9.2, 9.4.
 
 ### Examples
 
@@ -623,8 +619,7 @@ Subgroups of free products; malnormal cores in free groups.
 
 ### Dependencies
 
-6.1 uses 2.3 and Layer 3; 6.2 uses 5.1 and 6.1; 6.3 uses 5.2, 6.2 and GromovHyperbolicGroups (pull
-request #7168) §9.4.
+6.1 uses 2.3 and Layer 3; 6.2 uses 5.1 and 6.1; 6.3 uses 5.2, 6.2 and GromovHyperbolicGroups §9.4.
 
 ## Layer 7: Packing and height
 
@@ -636,13 +631,13 @@ likewise with pairwise intersections; `H` is *relatively malnormal* if `H ∩ gH
 parabolic for `g ∉ H` (HW09, Definition 9.1). Prove: relatively quasiconvex subgroups have finite
 relative height (HW09, Theorem 1.4); an infinite relatively quasiconvex subgroup that is not
 parabolic has finite index in its commensurator (HW09, Theorem 1.6); for `P = ∅` the relative height
-equals the height of GromovHyperbolicGroups (pull request #7168) §9.1, since elliptic means finite.
+equals the height of GromovHyperbolicGroups §9.1, since elliptic means finite.
 
 **Checks.**
 
 - A peripheral subgroup has relative height `0`, and so does every finite subgroup.
 
-*Needs:* 1.1, 6.2; GromovHyperbolicGroups (pull request #7168) §9.1.
+*Needs:* 1.1, 6.2; GromovHyperbolicGroups §9.1.
 
 ### 7.2 Bounded packing
 
@@ -661,8 +656,7 @@ close relatively quasiconvex sets have a common nearby point or a common nearby 
   of a virtually nilpotent group has bounded packing (HW09, Theorem 2.12, in
   CATZeroCubeComplexes).
 
-*Needs:* 6.2, 7.1; CATZeroCubeComplexes (bounded packing, its general lemmas, and HW09, Theorem
-2.12).
+*Needs:* 6.2, 7.1; CATZeroCubeComplexes §8.3.
 
 ### 7.3 Separability and relative malnormality
 
@@ -675,7 +669,7 @@ cosets `Hg_iH` with `H ∩ g_iHg_i⁻¹` neither elliptic nor parabolic) and sep
 
 - For `P = ∅` and `H = ⟨a⟩ ≤ F(a, b)`, `H` is malnormal and `K = G`.
 
-*Needs:* 7.1; ResidualFinitenessAndSubgroupSeparability (pull request #7164) §1.2.
+*Needs:* 7.1; ResidualFinitenessAndSubgroupSeparability §1.2.
 
 ### 7.4 Hulls and multiplicity
 
@@ -689,7 +683,7 @@ Corollary A.33 (GMRS): quasiconvex subgroups of hyperbolic groups have finite he
 
 - For `G` hyperbolic, `P = ∅` and `H` finite, the multiplicity is `0`, as is the height.
 
-*Needs:* 3.2, 4.2, 6.3; GromovHyperbolicGroups (pull request #7168) §9.1; Tau Ceti
+*Needs:* 3.2, 4.2, 6.3; GromovHyperbolicGroups §9.1; Tau Ceti
 `TauCeti.GraphOfGroups.π₁` for fundamental groups of graphs.
 
 ### Examples
@@ -726,7 +720,7 @@ index in `P_i`.
 - For a free product `A ∗ B` of finitely generated groups relative to `(A, B)`,
   `G(N) = A/N_1 ∗ B/N_2`, and (1) and (2) hold for every filling (2.1).
 
-*Needs:* 1.3, 3.3, 5.1, 5.2; GromovHyperbolicGroups (pull request #7168) §5.1.
+*Needs:* 1.3, 3.3, 5.1, 5.2; GromovHyperbolicGroups §5.1.
 
 ### 8.2 Uniform hyperbolicity of quotient cusped spaces
 
@@ -741,13 +735,13 @@ constant `3C` (Osin07, Lemma 5.3); the coned-off Cayley complex of `G(N)` then h
 isoperimetric function with constant `3(M + 1)C + 1`, `M` the longest relator (AGM09, Lemma 2.2);
 the cusped space then has a linear isoperimetric function with constant depending only on that
 (GM08, Theorem 3.24); and a linear isoperimetric function with bounded relator length bounds the
-hyperbolicity constant (BH III.H.2.9, through GromovHyperbolicGroups (pull request #7168) §5.2).
+hyperbolicity constant (BH III.H.2.9, through GromovHyperbolicGroups §5.2).
 
 **Checks.**
 
 - For `P = (G)` and `N = G`, the quotient of the horoball over `G` is a ray with loops.
 
-*Needs:* 1.2, 3.2, 3.3, 8.1; GromovHyperbolicGroups (pull request #7168) §5.2.
+*Needs:* 1.2, 3.2, 3.3, 8.1; GromovHyperbolicGroups §5.2.
 
 ### Examples
 
@@ -788,7 +782,7 @@ infinite. For hyperbolic `G` with the induced structures of 6.3 this is Agol, Th
 - For `H` finite, every filling is an `H`-filling, and the statement says `φ` is injective on `H`,
   which is 8.1(3).
 
-*Needs:* 8.2, 9.1; GromovHyperbolicGroups (pull request #7168) §2.3.
+*Needs:* 8.2, 9.1; GromovHyperbolicGroups §2.3.
 
 ### 9.3 Separation after filling
 
@@ -853,15 +847,15 @@ Prove AGM09, Theorem 0.1: if every hyperbolic group is residually finite, then e
 subgroup of every hyperbolic group is separable. Route (AGM09, §4.5 and the proof of Theorem 0.1):
 induction on height through 10.2 and 9.3, reducing to the torsion-free case by passing to a
 finite-index torsion-free subgroup, which exists since `G` is residually finite with finitely many
-conjugacy classes of finite subgroups (GromovHyperbolicGroups (pull request #7168) §5.5).
+conjugacy classes of finite subgroups (GromovHyperbolicGroups §5.5).
 
 **Checks.**
 
 - For finite `H`, separability is residual finiteness of `G`
-  (ResidualFinitenessAndSubgroupSeparability (pull request #7164) §1.3).
+  (ResidualFinitenessAndSubgroupSeparability §1.3).
 
-*Needs:* 9.3, 10.2; GromovHyperbolicGroups (pull request #7168) §5.5;
-ResidualFinitenessAndSubgroupSeparability (pull request #7164) §§1.2, 1.3.
+*Needs:* 9.3, 10.2; GromovHyperbolicGroups §5.5;
+ResidualFinitenessAndSubgroupSeparability §§1.2, 1.3.
 
 ### Examples
 
@@ -899,7 +893,7 @@ Prove MMP10, Theorem 1.7: if the members of `P` are slender and LERF, every rela
 - The LERF hypothesis is used to separate `g` inside a peripheral subgroup; for `P = ∅` the
   theorem is trivial with `H = Q`.
 
-*Needs:* 6.3, 11.1; ResidualFinitenessAndSubgroupSeparability (pull request #7164) §1.5.
+*Needs:* 6.3, 11.1; ResidualFinitenessAndSubgroupSeparability §1.5.
 
 ### 11.3 Separation by hyperbolic quotients
 
@@ -939,8 +933,7 @@ finite-dimensional when each `H_i ∩ gP_jg⁻¹` has bounded packing in `gP_jg�
 
 - For `P = ∅` the theorem is Sageev's cocompactness for quasiconvex walls, in CATZeroCubeComplexes.
 
-*Needs:* 6.2, 7.2; CATZeroCubeComplexes (wallspaces, `H`-walls, the dual cube complex, HW14
-Theorems 3.30 and 7.1).
+*Needs:* 6.2, 7.2; CATZeroCubeComplexes §§6.1, 6.2, 8.1, 8.3, 9.1.
 
 ### 12.2 Properness, the convex core property and truncation
 
@@ -951,7 +944,7 @@ convex `G`-cocompact subset. Prove:
 
 - HW14, Example 9.2: a virtually `ℤⁿ` group acting properly by semisimple isometries on a proper
   CAT(0) space has the convex core property, using closed neighbourhoods of an invariant flat
-  (CATZeroSpacesPartII (pull request #7160) §§10.3, 11.1);
+  (CATZeroSpacesPartII §§10.3, 11.1);
 - HW14, Theorem 9.3: for a finitely generated `G` acting properly on a complete CAT(0) space `C`
   with a locally finite family of translates of closed convex `C_i`, `C = GK ∪ ⋃ GC_i` for a
   compact `K`, and `g_iC_i ∩ g_jC_j ⊆ GK` unless `C_i = C_j` and `g_j⁻¹g_i ∈ Stab(C_i)`, the action
@@ -961,7 +954,7 @@ convex `G`-cocompact subset. Prove:
 - HW14, Corollary 9.5 (Theorem 1.3): if the members of `P` are virtually abelian and `G` acts
   properly on the cube complex dual to walls of quasi-isometrically embedded subgroups, then `G`
   acts properly and cocompactly on a CAT(0) space. Route: 12.1 with Corollary 9.4 and Example 9.2,
-  the cube complex carrying its CAT(0) metric (CATZeroSpacesPartII (pull request #7160) §9.4).
+  the cube complex carrying its CAT(0) metric (CATZeroSpacesPartII §9.4).
 
 **Checks.**
 
@@ -972,8 +965,7 @@ convex `G`-cocompact subset. Prove:
   subcomplex, but the diagonal line is a cocompact subset convex for the CAT(0) metric, as the
   convex core property allows.
 
-*Needs:* 12.1; CATZeroCubeComplexes (metric properness and linear separation of wallspaces);
-CATZeroSpacesPartII (pull request #7160) §§9.4, 10.3, 11.1.
+*Needs:* 12.1; CATZeroCubeComplexes §8.2; CATZeroSpacesPartII §§9.4, 10.3, 11.1.
 
 ### 12.3 The relative boundary criterion
 
@@ -1013,8 +1005,7 @@ cusped space (3.4), `U` sitting at depth `0`. Prove:
   the criterion reduces to the peripheral hypothesis, which the coordinate walls of the 12.2 Check
   meet.
 
-*Needs:* 3.4, 4.2, 5.1, 6.2, 12.1; CATZeroCubeComplexes (`H`-walls, the properness criterion with
-axis separation, and the wall form of Bergeron–Wise, Theorem 1.4).
+*Needs:* 3.4, 4.2, 5.1, 6.2, 12.1; CATZeroCubeComplexes §§8.1, 8.2, 9.3.
 
 ### 12.4 Relatively geometric actions
 
@@ -1043,8 +1034,7 @@ stabiliser is finite or conjugate to a finite-index subgroup of a member of `P`.
   vertex stabilisers the conjugates of `ℤ²` and trivial groups; on its Bass–Serre tree it does
   not, the vertex `ℤ` having infinite stabiliser not conjugate into `ℤ²`.
 
-*Needs:* 2.2, 3.3, 5.1, 6.3, 12.1; CATZeroSpacesPartII (pull request #7160) §9.4;
-CATZeroCubeComplexes (codimension-1 subgroups and the dual cube complex).
+*Needs:* 2.2, 3.3, 5.1, 6.3, 12.1; CATZeroSpacesPartII §9.4; CATZeroCubeComplexes §§6.2, 7.4.
 
 ### 12.5 Quotients of cube complexes by long fillings
 
@@ -1065,14 +1055,14 @@ Proposition 2.3 for relatively geometric actions. Route (GM18, proof of Corollar
   `p_1(Q_1 ∖ B_1) ⋯ p_n(Q_n ∖ B_n)`" make the links of `K\X` simplicial and flag;
 - GM18, Theorem 6.7 (a Greendlinger lemma for long fillings, using 8.2) and Theorem 6.5 (long
   `Q`-fillings satisfy those conditions, generalising 9.3);
-- Gromov's link condition (CATZeroSpacesPartII (pull request #7160) §§9.3, 9.4) then makes `K\X`
+- Gromov's link condition (CATZeroSpacesPartII §§9.3, 9.4) then makes `K\X`
   nonpositively curved, and simple connectivity makes it CAT(0).
 
 **Checks.**
 
 - For `P = ∅`, every filling is trivial and `K\X = X`.
 
-*Needs:* 8.2, 9.2, 9.3, 12.4; CATZeroSpacesPartII (pull request #7160) §§9.3, 9.4.
+*Needs:* 8.2, 9.2, 9.3, 12.4; CATZeroSpacesPartII §§9.3, 9.4.
 
 ### Examples
 
@@ -1210,8 +1200,10 @@ Pull request #7164. §1.1 the profinite topology; §1.2 separable subsets and su
 
 ### From TauCetiRoadmap.CATZeroCubeComplexes
 
-Cited by name and result; that roadmap is written alongside this one. Wallspaces, `H`-walls and
-the dual cube complex (12.1, 12.3, 12.4); the definition of bounded packing for subgroups of
+Written alongside this one; its section numbers are those of its draft. §6.1 wallspaces, §6.2
+the dual cube complex and §8.1 `H`-walls (12.1, 12.3, 12.4); §7.4 codimension-1 subgroups (12.4);
+§8.2 properness (12.2, 12.3); §8.3 bounded packing; §9.1 Sageev's cocompactness (12.1); §9.3 the
+Bergeron–Wise criterion in wall form (12.3). the definition of bounded packing for subgroups of
 finitely generated groups, its general lemmas and HW09, Theorem 2.12 (7.2, 12.1), with the
 hyperbolic case (7.2); HW14, Theorems 3.30 and 7.1 (12.1); metric properness and linear separation
 of wallspaces (12.2); the properness criterion with axis separation (HW14, Theorem 5.5),
