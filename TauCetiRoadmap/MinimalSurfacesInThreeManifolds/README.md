@@ -58,17 +58,18 @@ curvature bounds) every existence proof here ends in; on Poincare3D Layer 9, who
 area, discs in manifolds with `π₂ = 0` and least nontrivial sphere area it generalizes; on
 Varifolds and GeometricCurrents for the measure-theoretic limits of Layers 7 and 10; and on
 GeometricTopology Layer 8, whose topological Dehn's lemma, loop and sphere theorems the
-least-area and equivariant forms here strengthen. It supplies TamenessAndTheCoveringTheorem
-(least-area surfaces with mean-convex barriers, for shrinkwrapping), ScalarCurvatureAndHyperbolicVolume
-(least-area incompressible surfaces in closed and cusped hyperbolic manifolds and orbifolds,
-and their limits) and PositivityOfUniversalPairings (the equivariant Dehn's lemma, loop theorem
-and sphere theorem). These roadmaps belong to the family on the path to Agol's virtual Haken
-theorem and the Calegari–Freedman–Walker positivity theorem.
+least-area and equivariant forms here strengthen. It is written for three planned roadmaps on
+the path to Agol's virtual Haken theorem and the Calegari–Freedman–Walker positivity theorem:
+TamenessAndTheCoveringTheorem (least-area surfaces with mean-convex barriers, for
+shrinkwrapping), ScalarCurvatureAndHyperbolicVolume (least-area incompressible surfaces in closed
+and cusped hyperbolic manifolds and orbifolds, and their limits) and PositivityOfUniversalPairings
+(the equivariant Dehn's lemma, loop theorem and sphere theorem).
 
-Layer 1 fixes the ambient: weakly mean-convex boundary, the barrier principle and the flaring
-extension that reduces a manifold with such boundary to a manifold without boundary. Layer 2
-is the analysis of finite-energy maps of surfaces. Layer 3 solves the Plateau problem, Layer 4
-constructs minimal spheres and Layer 5 incompressible minimal surfaces of higher genus, with
+Layer 1 fixes the ambient: weakly mean-convex boundary, the barrier principle, the flaring
+extension that reduces a manifold with strictly mean-convex boundary to a manifold without
+boundary, and the approximation of a weakly mean-convex boundary by strictly mean-convex ones.
+Layer 2 is the analysis of finite-energy maps of surfaces. Layer 3 solves the Plateau problem,
+Layer 4 constructs minimal spheres and Layer 5 incompressible minimal surfaces of higher genus, with
 the scalar curvature theorem. Layer 6 proves embeddedness and the equivariant theorems of
 Meeks–Yau. Layer 7 minimizes area in isotopy classes and proves the compactness of least-area
 surfaces under smooth convergence of metrics. Layer 8 proves the Freedman–Hass–Scott and
@@ -84,7 +85,7 @@ cusped hyperbolic manifolds. Layer 10 is the Simon–Smith min-max theory.
   statement says otherwise `M` is a connected Riemannian three-manifold and `N` a connected
   Riemannian manifold of dimension `n ≥ 3` without boundary.
 - **Mean curvature.** For an immersed surface the mean curvature vector is the unaveraged
-  trace `H⃗ = tr II`, as in MeanCurvatureFlowDictionary (open, pull request #6329); it is twice
+  trace `H⃗ = tr II`, as in MeanCurvatureFlowDictionary; it is twice
   RiemannianGeometry's averaged vector and twice `TauCeti.immersionMeanCurvatureVector` in
   dimension two. Minimality, `H⃗ = 0`, does not depend on the normalization. For the boundary of
   `M` with inward unit normal `ν_in` (`TauCeti.inwardUnitNormal`), the scalar mean curvature is
@@ -108,7 +109,9 @@ cusped hyperbolic manifolds. Layer 10 is the Simon–Smith min-max theory.
   `E(u) = ½ ∫_Σ |du|² dμ` for any metric in the conformal class of `Σ`, and the *area* is
   `A(u) = ∫_Σ J(u) dμ`, `J(u)` the two-dimensional Jacobian. In a chart these are Tau Ceti's
   `TauCeti.mapDirichletEnergyOn` and `TauCeti.parametricAreaOn`. For an embedded surface the
-  area is its two-dimensional Riemannian area.
+  area is its two-dimensional Riemannian area: for a smooth immersion `f` of a closed surface into
+  `M`, the Riemannian volume of the source for the metric `(v, w) ↦ g(df v, df w)` pulled back by
+  `f`, which is `immersionArea`.
 - **Surfaces in `M`.** An *embedded surface* in `M` is the image of a smooth embedding of a
   surface; a *properly embedded* one meets `∂M` exactly in its boundary, transversally. It is
   *two-sided* if its normal bundle is trivial and *one-sided* otherwise (for closed surfaces this
@@ -137,7 +140,7 @@ cusped hyperbolic manifolds. Layer 10 is the Simon–Smith min-max theory.
 ### 1.1 Weakly mean-convex boundary
 
 Define `IsWeaklyMeanConvex M` by `0 ≤ TauCeti.boundaryMeanCurvature q` for every boundary point
-`q`. MeanCurvatureFlowDictionary (open, pull request #6329) §6.1 defines strict mean convexity as
+`q`. MeanCurvatureFlowDictionary §6.1 defines strict mean convexity as
 `IsMeanConvex` (`0 < TauCeti.boundaryMeanCurvature q` for every `q`) and names weak mean convexity
 (`H ≥ 0`) only in prose; this roadmap owns the Lean predicate for the weak notion, states that it
 agrees with that prose, and proves `IsMeanConvex M → IsWeaklyMeanConvex M`. A named predicate
@@ -226,12 +229,12 @@ they do not increase length, energy or area.
 
 ### 1.4 The flaring extension
 
-Prove: every compact Riemannian three-manifold `M` with weakly mean-convex boundary is, by an
+Prove: every compact Riemannian three-manifold `M` with strictly mean-convex boundary is, by an
 isometric embedding onto a compact domain, contained in a complete Riemannian three-manifold
 `N` without boundary such that
 
 1. `N ∖ int M` is a product collar `∂M × [0, ∞)`, with `∂M × {0} = ∂M`, whose leaves
-   `∂M × {t}`, `t > 0`, are strictly mean convex as seen from `M ∪ ∂M × [0, t]`;
+   `∂M × {t}`, `t ≥ 0`, are strictly mean convex as seen from `M ∪ ∂M × [0, t]`;
 2. on `∂M × [1, ∞)` the metric is `dt² + e^(2(t − 1)) h₁`, where `h₁` is the metric that the
    collar metric built in the route below induces on the leaf at `t = 1`, so that `N` has bounded curvature and injectivity radius bounded below;
 3. for `K_s = M ∪ ∂M × [0, s]` and `s ≥ 1`, there is a `1`-Lipschitz retraction `N → K_s`
@@ -240,33 +243,66 @@ isometric embedding onto a compact domain, contained in a complete Riemannian th
 4. every compact branched minimal surface in `N` with boundary in `M`, and every closed one,
    lies in `M`, and lies in `int M` unless it is contained in a component of `∂M`.
 
+Prove the approximation of a weakly mean-convex boundary from inside: if `∂M` is weakly mean
+convex for the metric `g` of the compact `M`, there are smooth metrics `g_k`, `k ≥ 1`, on `M`,
+equal to `g` outside a fixed collar of `∂M` and inducing the same metric on `∂M`, such that
+`g_k → g` in `C^∞` and `∂M` has mean curvature `H + 1/k > 0` for `g_k`; they extend to smooth
+metrics `g̃_k` on the collar extension `M̃` of RiemannianManifoldsWithConvexBoundary §3.3
+converging in `C^∞` to an extension `g̃` of `g`. Route: in boundary normal coordinates of `g̃`
+(RiemannianManifoldsWithConvexBoundary §3.4, §4.4), `g̃ = ds² + h_s` for `|s| < δ`, `s ≥ 0` in `M`;
+put `g̃_k = ds² + e^(2φ_k(s)) h_s` with `φ_k(s) = −s χ(s)/(2k)`, `χ` a cutoff equal to `1`
+near `0` and supported in `(−δ, δ)`; the computation of §1.1's product formula gives the mean
+curvature `H − 2φ_k'(0) = H + 1/k` on `∂M`, and `φ_k → 0` in `C^∞`.
+
 Consequently, for every variational problem of Layers 3–8 posed in `M` (a homotopy class, a
 class of maps inducing a given homomorphism of `π₁`, a class of discs spanning a curve in `M`,
-an isotopy class), minimizing sequences in `N` may be replaced by sequences in the compact set
-`K₂` of no larger area or energy, the infimum over `N` equals the infimum over `M`, and a
-minimizer in `N` lies in `M`. This is the reduction by which every existence theorem below is
+an isotopy class): when `∂M` is strictly mean convex, minimizing sequences in `N` may be replaced
+by sequences in the compact set `K₂` of no larger area or energy, the infimum over `N` equals the
+infimum over `M`, and a minimizer in `N` lies in `M`. When `∂M` is only weakly mean convex, the
+problem is solved for each `g_k` and the minimizers, which lie in `M`, are passed to the limit
+`k → ∞`: since `(1 + ε_k)⁻¹ g ≤ g_k ≤ (1 + ε_k) g` with `ε_k → 0`, their `g`-areas and
+`g`-energies tend to the infimum for `g` over maps into `M`; the compactness argument by which the
+layer extracts its minimizer applies to them with constants uniform in `k`, because its estimates
+read the metric only near the image, which lies in `M`, and are taken for the `g̃_k` on `M̃`; and
+the limit is a minimizer for `g` in `M`, which lies in `int M` unless it is contained in a
+component of `∂M` (§1.2). This is the reduction by which every existence theorem below is
 proved first for closed ambient manifolds, where the analysis of Layer 2 applies to maps into a
 compact subset of `N`, and then read in mean-convex ambients.
 
-Route: by RiemannianManifoldsWithConvexBoundary §3.4 extend the metric across a collar
-`∂M × [0, 1]` with leaf metrics `h_t`, `∂_t h_t |_(t=0) = 2 S` for the Weingarten map `S` of
-`∂M` with respect to `ν_in` reversed, and `h_t` modified by a factor `e^(2λt)` with `λ` large so
-that the leaf mean curvature `H(t) ≥ H(0) + t` on `(0, 1]`; continue by item 2; item 3 is §1.3's
+Route for `N`: extend `g` across `∂M` (RiemannianManifoldsWithConvexBoundary §3.3, §3.4) and
+write the extension as `dt² + h_t` in boundary normal coordinates (§4.4 there), `t ≥ 0` outside
+`M`; since `H > 0` on the compact `∂M`, the leaves with `0 ≤ t ≤ t₀` are strictly mean convex for
+some `t₀ ∈ (0, 1)` inside the range of these coordinates. On `∂M × [0, ∞)` take the metric
+`dt² + e^(2ψ(t)) h_(σ(t))`, with `σ` smooth and nondecreasing, `σ(t) = t` on `[0, t₀/2]` and
+`σ ≡ t₀` on `[t₀, ∞)`, and `ψ` smooth with `ψ ≡ 0` on `[0, t₀/2]`, `ψ' > 0` on `(t₀/2, ∞)` and `ψ' = 1` on `[1, ∞)`. The metric is smooth
+across `∂M`, since it equals the extension for `t ≤ t₀/2`, and the leaf at `t` has mean curvature
+`2ψ'(t) + σ'(t) H(σ(t))`, with `H(σ(t))` the positive mean curvature of the leaf `σ(t)` of the
+extension, so every leaf is strictly mean convex; on `[1, ∞)` this is item 2. Item 3 is §1.3's
 flaring-end maps; item 4 is §1.3 applied to `f = t` on the collar.
 
-*Needs:* §1.1, §1.3; RiemannianManifoldsWithConvexBoundary §3.3, §3.4; GeometricTopology §1.1.
+*Needs:* §1.1, §1.3; RiemannianManifoldsWithConvexBoundary §3.3, §3.4, §4.4; GeometricTopology
+§1.1.
 
 **Checks.**
 
-- For the unit ball of `ℝ³` one choice of `N` is `ℝ³` with the metric `dr² + r² e^(2λ(r−1)) g_(S²)`
-  for `r ≥ 1`, Euclidean inside; every sphere `|x| = r` is mean convex as seen from inside.
+- For the unit ball of `ℝ³` one choice of `N` is `ℝ³` with the metric `dr² + ρ(r)² g_(S²)`, where
+  `ρ` is smooth with `ρ(r) = r` near `[0, 1]`, `ρ' > 0`, and `ρ(r) = ρ(2) e^(r−2)` for `r ≥ 2`
+  (possible because `log ρ` need only pass from slope `1/r` to slope `1` with positive slope); the
+  sphere `|x| = r` has `H = 2ρ'(r)/ρ(r) > 0` as seen from inside, and `H = 2` at `r = 1`. By
+  contrast, `dr² + r² e^(2λ(r−1)) g_(S²)` for `r ≥ 1`, Euclidean inside, is only Lipschitz across
+  the unit sphere: the `r`-derivative of its angular coefficient is `2 + 2λ` outside and `2` inside.
+- Strict mean convexity is needed for `N`: the closed round hemisphere of `S³` has minimal
+  boundary with Jacobi operator `Δ + 2`. The metric of a smooth `N` agrees to all orders at `∂M`
+  with the round metric of `S³`, so a leaf near `∂M`, a normal graph of `tφ + O(t²)` with
+  `φ > 0`, has `∫ H = −2t ∫ φ + O(t²) < 0`, and no `N` satisfies item 1; the hemisphere is
+  reached through the metrics `g_k`, for which its boundary has `H = 1/k`.
 - Item 4 needs mean convexity: for the shell `M = {1 ≤ |x| ≤ 3}` of `ℝ³`, whose inner boundary
   sphere has `H = −2`, the flat disc `{x₃ = 1/2, x₁² + x₂² ≤ 4}` has boundary in `M` and passes
   through the inner ball, so no extension `N` of `M` satisfies item 4.
 
 ### Dependencies
 
-RiemannianManifoldsWithConvexBoundary Layers 1–3; MeanCurvatureFlowDictionary §6.1;
+RiemannianManifoldsWithConvexBoundary Layers 1–3 and §4.4; MeanCurvatureFlowDictionary §6.1;
 MinimalSurfaces §6.3b; PDE §3.2. Layers 3–10 use §1.4 to pass from closed
 to mean-convex ambients.
 
@@ -406,8 +442,9 @@ general theory of the same objects.
 Let `N` be closed of dimension `n ≥ 3`, or a mean-convex ambient (`n = 3`), and let `Γ ⊂ N` be
 a rectifiable Jordan curve that is null-homotopic in `N` (in `M`, for a mean-convex ambient).
 Let `𝒟(Γ)` be the set of `u ∈ W^{1,2}(D, K)` (§2.1, with `K = N` for closed `N` and `K = K₂` of
-§1.4 for a mean-convex ambient) whose `L²` trace on `∂D` (§2.2) has a continuous representative
-that is a *weakly monotone parametrization* of `Γ`: a continuous surjection `∂D → Γ` that is a
+§1.4 for a mean-convex ambient with strictly mean-convex boundary, the weakly mean-convex case
+following by the approximation of §1.4) whose `L²` trace on `∂D` (§2.2) has a continuous
+representative that is a *weakly monotone parametrization* of `Γ`: a continuous surjection `∂D → Γ` that is a
 uniform limit of homeomorphisms `∂D → Γ` of one fixed orientation. Prove (Douglas, Radó, Morrey
 [Morrey, the existence theorem for Plateau's problem in a homogeneously regular Riemannian
 manifold]): `𝒟(Γ)` is nonempty, and
@@ -546,8 +583,14 @@ represents the class as a sum, in `π₂`, of classes of lower or equal energy a
 
 - `N = S² × S¹`: `π₂ ≅ ℤ` is generated by the totally geodesic `S² × {θ}`, of area `4π` for the
   unit round factor.
-- `N = T³` or a closed hyperbolic manifold: aspherical, so there are no nonconstant harmonic
-  spheres.
+- `N = T³` with a flat metric, or a closed hyperbolic manifold: nonpositively curved, so a
+  harmonic sphere lifts to the universal cover, a Hadamard manifold, where the squared distance
+  from a fixed point, composed with the sphere, has Laplacian at least `2|du|²`; integrating over
+  `S²` gives `du = 0`, so there are no nonconstant harmonic spheres. Asphericity alone does not
+  exclude them: a metric on `T³` equal to `dρ² + φ(ρ)² g_(S²)` on a ball, with `φ(ρ) = ρ` near the
+  centre and near the boundary of the ball and `φ'(ρ₀) = 0` at an interior `ρ₀`, makes the sphere
+  `ρ = ρ₀` totally geodesic, a nonconstant conformal harmonic sphere, nullhomotopic since
+  `π₂(T³) = 0`.
 - Strict inequality `a(N) < W₂(N)` needs a nullhomotopic harmonic sphere of small area: in
   `S²(R) × S³(r)` with `r` much smaller than `R`, a totally geodesic `{p} × S²` inside the
   `S³(r)` factor has area `4πr² < 4πR²`, the area of the essential `S²(R) × {q}`, which realizes
@@ -705,7 +748,9 @@ read with the induced metric, and exchange and roundoff (§6.1) at the top of th
   parallel such circles bound disjoint discs.
 - The barrier is needed: a trefoil knot in `ℝ³` bounds least-area discs (§3.1), none of them
   embedded since a knotted curve bounds no embedded disc; correspondingly it lies on the boundary
-  of no mean-convex ambient in which it is null-homotopic.
+  of no mean-convex domain of `ℝ³` in which it is null-homotopic. (It does lie on the boundary of
+  a thin round solid torus, which is strictly mean convex, as a curve that is not null-homotopic
+  there.)
 
 ### 6.3 Least-area compressing discs and the loop theorem
 
@@ -931,7 +976,7 @@ and project.
 
 **Checks.**
 
-- DiffeomorphismGroupsOfThreeManifolds (open, pull request #4019) §5.2 proves the case of an
+- DiffeomorphismGroupsOfThreeManifolds §5.2 proves the case of an
   incompressible torus bounding no twisted `I`-bundle over a Klein bottle in a closed orientable
   irreducible manifold, which is this theorem with `Σ = T²` once the double-cover alternative is
   excluded, and its Klein-bottle Check (a torus bounding twisted `I`-bundles on both sides, whose
@@ -953,8 +998,9 @@ homotopic to `S_i` (§8.1; an embedding, since `S_i` bounds no twisted `I`-bundl
 surfaces `hS_i'`, `h ∈ H_i`, are least area in the class of `S_i` and pairwise disjoint or equal
 by (i).
 
-(iii) *Invariance.* Suppose moreover that `M` is a closed hyperbolic three-manifold and that no
-element of `H_i` exchanges the two sides of `S_i`.
+(iii) *Invariance.* Suppose moreover that `M` is a closed hyperbolic three-manifold, that no two
+components of `S` are homotopic in `M`, even after reparametrization, and that no element of
+`H_i` exchanges the two sides of `S_i`.
 Then `S_i'` can be chosen `H_i`-invariant, and `S' = ⋃_i G S_i'`, over representatives `S_i` of
 the `G`-orbits of components, is a `G`-invariant embedded surface isotopic to `S`, least area in
 the homotopy class of `S` and so least area among `G`-invariant surfaces in that class. Route:
@@ -969,8 +1015,10 @@ each side of `S̃_i`; hence finitely many pairwise disjoint such surfaces are li
 one side to the other. The lifts of the finitely many distinct surfaces `hS_i'` are such surfaces,
 and the lifted `H_i` permutes them preserving the order, since it preserves the sides. An order-preserving permutation of a finite totally ordered set is
 the identity, so every `hS_i'` equals `S_i'`. The surfaces `gS_i'` for `g` in different cosets of
-`H_i`, and for different orbits, are disjoint by (i), since the corresponding components of `S`
-are. Isotopy to `S` is [FHS, the section on isotopy of least-area surfaces] in irreducible `M`.
+`H_i`, and for different orbits, are disjoint by (i): the corresponding components of `S` are
+disjoint and not homotopic, so these two-sided embedded least-area surfaces are neither equal nor
+a double cover of one another. Isotopy to `S` is [FHS, the section on isotopy of least-area
+surfaces] in irreducible `M`.
 
 *Needs:* §8.1; §6.1; GeometricTopology §8.3.
 
@@ -984,6 +1032,11 @@ are. Isotopy to `S` is [FHS, the section on isotopy of least-area surfaces] in i
   flat example illustrates (ii); (iii) is stated for hyperbolic `M`.)
 - `G = ℤ/2` acting by `(x, y, t) ↦ (x + ½, y, t)` preserves the sides of every `{t = c}`, and every
   least-area torus in the class is invariant, the conclusion of (iii) in this flat case.
+- The hypothesis that no two components of `S` are homotopic is needed: if `F` is a closed
+  non-separating totally geodesic surface in a closed hyperbolic `M`, `G` is trivial and `S` is two
+  parallel copies of `F`, each component is incompressible, two-sided and bounds no twisted
+  `I`-bundle, but `F` is the only least-area surface homotopic to either, so `S' = F` has one
+  component and is not isotopic to `S`.
 
 ### 8.3 The Hass–Scott theorems in mean-convex ambients
 
@@ -1019,9 +1072,10 @@ subgroup of finite index (one exists by Selberg's lemma, BallQuotientsAndComplex
 of `S̃` in `M` is a closed embedded incompressible surface whose `G`-translates are disjoint or
 equal. Call `S̃` *two-sided in `O`* if no element of `Γ` maps a component of `S̃` to itself
 exchanging its two sides; this holds when the image of `S̃` separates `O` into two parts that
-`Γ` does not exchange, as for a gluing surface. If `S̃` is two-sided in `O` and its components bound
-no twisted `I`-bundle in `M`, §8.2 (iii) gives a `G`-invariant least-area `S'`, and its preimage
-in `ℍ³` is a `Γ`-invariant surface isotopic to `S̃` through `Γ`-invariant surfaces, least area in
+`Γ` does not exchange, as for a gluing surface. If `S̃` is two-sided in `O`, its components bound
+no twisted `I`-bundle in `M` and no two components of `S` are homotopic in `M`, §8.2 (iii) gives
+a `G`-invariant least-area `S'`, and its preimage in `ℍ³` is a `Γ`-invariant surface,
+`Γ'`-equivariantly isotopic to `S̃` (the lift of the isotopy of `S'` to `S` in `M`), least area in
 its class among `Γ'`-quotients and among `Γ`-invariant surfaces: a *least-area orbifold surface*
 in the class of `S̃`. Without the two-sidedness hypothesis the theorem gives only §8.2 (ii): a
 least-area `S'` whose translates are equal or disjoint. CFW (§5.3, the paragraph before Lemma
@@ -1093,9 +1147,9 @@ if `Ψ'(z₁) = 0`, the torus `T(z₁)` is minimal and `{z ≤ z₁}` has weakly
 the truncation `M(z₁)` of `M` at `T(z₁)` is a mean-convex ambient. Prove the maximum principles of
 Collin–Hauswirth–Mazet–Rosenberg [CHMR, Propositions 7 and 8]: (I) given `k₀, ε₀ > 0` there is
 `Λ₀ > 0` such that if `Λ(C) ≤ Λ₀`, an embedded minimal surface in `(C, g_Ψ)` with `|A| ≤ k₀` whose
-height `z` has a local maximum at a point at intrinsic distance at least `ε₀` from its boundary is
-a torus `T(z)` with `Ψ'(z) = 0`; (II) given `0 < t₀ < 1/2` there is `Λ₀` such that if `Λ(C) ≤ Λ₀`,
-a compact embedded minimal surface in `(C, g_Ψ)` with boundary in `T(1 − t₀)` lies in `{z ≤ 1}`.
+height `z` attains, at a point `p` at intrinsic distance at least `ε₀` from its boundary, its
+maximum over the intrinsic `ε₀`-disc about `p` is the torus `T(z(p))`, and `Ψ'(z(p)) = 0`;
+(II) given `0 < t₀ < 1/2` there is `Λ₀` such that if `Λ(C) ≤ Λ₀`, a compact embedded minimal surface in `(C, g_Ψ)` with boundary in `T(1 − t₀)` lies in `{z ≤ 1}`.
 Prove the transversality estimate [CHMR, Proposition 9]: for `k₀, ε₀ > 0` there are `Λ₀, θ₀ > 0`
 such that a hyperbolic embedded minimal surface with `|A| ≤ k₀` meets `T(1)` at angle at least
 `θ₀` at points at intrinsic distance at least `ε₀` from its boundary, when `Λ(C) ≤ Λ₀`. Every cusp
@@ -1169,8 +1223,9 @@ a properly immersed minimal surface of finite topology in `M` has finite total c
 `∫_Σ K_Σ = 2πχ(Σ)`, and each of its ends is asymptotic to a totally geodesic cusp end
 `{ax + by = c}` of a cusp of `M`; a properly embedded minimal surface of bounded curvature has
 finite topology, so every properly embedded stable minimal surface has finite topology; a proper
-minimal immersion of a thrice-punctured sphere is totally geodesic. ScalarCurvatureAndHyperbolicVolume
-uses the asymptotics for CFW's Sublemma 5.12. The Gauss–Bonnet formula for a noncompact surface
+minimal immersion of a thrice-punctured sphere is totally geodesic. CFW, Sublemma 5.12, on the
+osculating planes of a least-area quasi-Fuchsian surface at a cusp, is an asymptotic statement of
+the same kind. The Gauss–Bonnet formula for a noncompact surface
 of finite topology is proved here: apply the boundary Gauss–Bonnet theorem of PositiveMass §3.1
 to the truncations `Σ ∩ {z ≤ L}` of the ends, and show from the asymptotics that the total
 geodesic curvature of the boundary curves `Σ ∩ T(L)` and the curvature integral over
@@ -1181,8 +1236,12 @@ geodesic curvature of the boundary curves `Σ ∩ T(L)` and the curvature integr
 **Checks.**
 
 - The totally geodesic annuli `{ax + by = c}` with `(a, b)` in the dual of the cusp lattice are
-  the model ends, of total curvature `0` each; a minimal surface with `k` such ends and Euler
-  characteristic `χ` has `∫K = 2πχ`, the ends contributing no boundary term.
+  the model ends. The part `{z ≥ L}` of such an end, the quotient of a vertical half-plane by the
+  lattice translation `v` along it, has `K ≡ −1` and area `|v|/L`, so curvature integral
+  `−|v|/L`; its boundary horocycle `z = L` has geodesic curvature `1` and length `|v|/L`, and the
+  two terms cancel in Gauss–Bonnet. Both tend to `0` as `L → ∞`, so a minimal surface with `k`
+  such ends and Euler characteristic `χ` has `∫K = 2πχ`, the ends contributing no boundary term
+  in the limit.
 
 ### 9.5 Compact minimal surfaces in cusped manifolds
 
@@ -1209,10 +1268,11 @@ Throughout this layer `M` is a closed Riemannian three-manifold.
 
 Define, after Colding–De Lellis [CdL, Definitions 1.1 and 1.2]: a *generalized family of surfaces*
 `{Σ_t}_(t ∈ [0, 1])`, with `t ↦ H²(Σ_t)` continuous, `Σ_t → Σ_(t₀)` in the Hausdorff topology,
-`Σ_t` a smooth closed embedded surface except for finitely many `t`, at which it is a surface off
-finitely many points, the number of such points bounded across the family; *saturated* sets `Λ`
-of such families, closed under `Σ_t ↦ ψ(t, Σ_t)` for smooth `ψ : [0, 1] × M → M` with
-`ψ(t, ·) ∈ Diff₀(M)`; the *width* `m₀(Λ) = inf_({Σ_t} ∈ Λ) max_t H²(Σ_t)`; min-max sequences.
+`Σ_t` a smooth closed embedded surface except for `t` in a finite set `T`, at which it is a surface
+off a finite set `P` of points; *saturated* sets `Λ` of such families, closed under
+`Σ_t ↦ ψ(t, Σ_t)` for smooth `ψ : [0, 1] × M → M` with `ψ(t, ·) ∈ Diff₀(M)`, and with a bound
+`N(Λ)` on the number of points of `P` over all families of `Λ` [CdL, Remark 1.3]; the *width*
+`m₀(Λ) = inf_({Σ_t} ∈ Λ) max_t H²(Σ_t)`; min-max sequences.
 Prove [CdL, Proposition 1.4]: the smallest saturated set containing the level sets of a Morse
 function on `M` has positive width.
 
@@ -1241,11 +1301,21 @@ Theorem 1.6).
 
 ### 10.3 Genus bounds and minimal spheres in three-spheres
 
-Prove the genus bound (De Lellis–Pellandini [DLP], for orientable limits; Ketover [Ketover] in
-general): if `{Σ^k_(t_k)}` is the min-max sequence of §10.2 and `Σ_∞ = Σ n_i Γ_i` its limit, then
-`Σ_i g(Γ_i) ≤ liminf g(Σ^k_(t_k))`, `g` the genus counted for nonorientable components as
-Ketover does. Deduce Simon–Smith's theorem: every Riemannian metric on `S³` admits an embedded
-minimal two-sphere, by §10.2 applied to the sweep-out by the level sets of `x₄` [CdL, Example 1.5].
+Prove the genus bound of De Lellis–Pellandini [DLP, Theorem 0.6]: if every family of `Λ` is
+smooth, that is `Σ_t` varies smoothly in `t` off `T`, converges smoothly off `P` as `t` tends to a
+point of `T`, and is orientable for `t ∉ T` [DLP, Definition 0.5], then the min-max sequence
+`{Σ^j_(t_j)}` of §10.2 and its limit `Σ n_i Γ_i` satisfy
+
+    Σ_(Γ_i orientable) g(Γ_i) + ½ Σ_(Γ_i nonorientable) (g(Γ_i) − 1) ≤ liminf_j liminf_(τ → t_j) g(Σ^j_τ),
+
+where the genus of a connected nonorientable surface is its number of cross-caps (`1` for `ℝP²`,
+`2` for the Klein bottle). Ketover [Ketover, Theorem 1.2] proves the bound with the multiplicities
+`n_i` on the left for sweep-outs by Heegaard surfaces; that sharper bound is outside this roadmap.
+Deduce Simon–Smith's theorem: every Riemannian metric on `S³` admits an embedded minimal
+two-sphere, by §10.2 applied to the saturation of the sweep-out by the level sets of `x₄`
+[CdL, Example 1.5]. Its families are smooth with spheres as slices, so the right side is `0`:
+every orientable `Γ_i` is a sphere, and a nonorientable one would be a projective plane, which
+`S³` does not contain.
 
 *Needs:* §10.2.
 
@@ -1253,6 +1323,9 @@ minimal two-sphere, by §10.2 applied to the sweep-out by the level sets of `x�
 
 - For the round `S³` the sphere produced is a great sphere, of area `4π`, the width of the
   sweep-out by `x₄`.
+- The weight on nonorientable components: if tori converged with multiplicity two to a Klein
+  bottle `K`, the bound would read `½(g(K) − 1) = ½ ≤ 1`, whereas counting the two cross-caps of
+  `K` without the weight would give `2 ≤ 1`.
 
 ### Dependencies
 
@@ -1271,8 +1344,7 @@ MinimalSurfaces §5.2, §7.5, §7.7.
   CFW, Theorem 5.1); in cusped manifolds (§9.3, for CFW, Theorem 5.5); in closed hyperbolic
   orbifolds through finite manifold covers, invariant under the orbifold group when the orbifold
   surface is two-sided, as for CFW's separating gluing surfaces (§8.4); limits under geometric convergence (§7.5, for
-  CFW, Lemma 5.7); and the asymptotics of ends in cusps (§9.4, for CFW, Sublemma 5.12, which that
-  roadmap owns).
+  CFW, Lemma 5.7); and the asymptotics of ends in cusps (§9.4, for CFW, Sublemma 5.12).
 - **PositivityOfUniversalPairings** (planned, CFW §7.2): the equivariant Dehn's lemma and loop
   theorem (§6.4) and the equivariant sphere theorem (§6.6), for matching compressing discs and
   prime decompositions of good orbifolds presented as quotients of manifolds by finite groups.
@@ -1307,7 +1379,7 @@ Boundaries:
   Plateau problem without the hypothesis `π₂ = 0` and in mean-convex ambients (§3.1, of which
   Poincare3D §9.3's disc statement is a case), and does not treat annuli. Layer 2 is the general
   analysis of the objects Poincare3D builds for its cases.
-- **DiffeomorphismGroupsOfThreeManifolds** (open, pull request #4019) §5.2 owns the
+- **DiffeomorphismGroupsOfThreeManifolds** §5.2 owns the
   Freedman–Hass–Scott least-area tori and the least-area annuli in mean-convex solid tori in the
   two forms McCullough and Soma use, and least-area annuli of bounded deviation. §8.1 and §8.3 here
   are the general theorems, which contain those two forms; this roadmap does not restate them
@@ -1331,19 +1403,22 @@ Boundaries:
   excludes harmonic maps; this roadmap owns harmonic maps of surfaces and maps of surfaces with
   boundary into compact sets (Layer 2). Harmonic maps from domains of dimension at least three
   (Eells–Sampson, Schoen–Uhlenbeck regularity) are outside this roadmap.
-- **MeanCurvatureFlowDictionary** (open, pull request #6329) owns strict mean convexity
+- **MeanCurvatureFlowDictionary** owns strict mean convexity
   `IsMeanConvex` of Riemannian manifolds with boundary (§6.1), which §1.1 consumes; §1.1 owns the
-  Lean predicate `IsWeaklyMeanConvex` for the weak notion, which #6329 names only in prose.
+  Lean predicate `IsWeaklyMeanConvex` for the weak notion, which MeanCurvatureFlowDictionary names
+  only in prose.
   RiemannianManifoldsWithConvexBoundary owns the second fundamental form of the boundary and the
   realisation and extension theorems.
 - **PositiveMass** §3.1 owns Gauss–Bonnet and the torus obstruction to positive scalar curvature
   by homological minimization; §5.4 here is the `π₁`-injective obstruction by homotopy
   minimization.
-- **TamenessAndTheCoveringTheorem** owns Γ-minimal surfaces, shrinkwrapping and the modified
-  metrics of Calegari–Gabai; **ScalarCurvatureAndHyperbolicVolume** owns CFW, Theorems 5.1 and 5.5
-  and all of CFW §5.3, including Sublemma 5.12, consuming Layers 7–9.
+- Γ-minimal surfaces, shrinkwrapping and the modified metrics of Calegari–Gabai, and CFW,
+  Theorems 5.1 and 5.5 and the rest of CFW §5.3, including Sublemma 5.12, are outside this roadmap
+  and in no roadmap; they are the subject of the planned roadmaps TamenessAndTheCoveringTheorem
+  and ScalarCurvatureAndHyperbolicVolume, which would consume Layers 7–9.
 
-Outside this roadmap: free-boundary min-max and Almgren–Pitts theory in higher dimensions; the
+Outside this roadmap: free-boundary min-max and Almgren–Pitts theory in higher dimensions;
+Ketover's genus bound with multiplicities; the
 Willmore conjecture and Marques–Neves theory; minimal surfaces in `ℝ³` (classification, Weierstrass
 representation); constant mean curvature surfaces; harmonic maps from higher-dimensional domains;
 mean curvature flow (MeanCurvatureFlowDictionary).
@@ -1383,15 +1458,21 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 - `TauCeti/Geometry/Manifold/Riemannian/Immersion/Minimal.lean`: `TauCeti.IsMinimalImmersion`
   (a `C²` immersion, isometric for the given source metric, with vanishing mean curvature vector
   for a given Levi-Civita connection): the smooth minimal surfaces of Layers 7–10, and the
-  statements of §8.5, §9.5, §10.2 and §10.3 in `Suggested.lean`, which imports it.
+  statements of §8.5, §9.2, §9.5, §10.2 and §10.3 in `Suggested.lean`, which imports it.
+- `TauCeti/Geometry/Manifold/Riemannian/Pullback/Basic.lean`:
+  `Bundle.ContMDiffRiemannianMetric.pullback` (the metric pulled back along a smooth immersion),
+  and `TauCeti/Geometry/Manifold/Riemannian/VolumeDensity/Volume.lean`: `TauCeti.riemannianVolume`;
+  the area of an immersed surface (Conventions), `immersionArea` in `Suggested.lean`, which
+  imports both.
 - `TauCeti/Geometry/Manifold/LocallyFlat/Basic.lean`: `TauCeti.IsLocallyFlat`, and
   `TauCeti/Geometry/Manifold/Orientation/OrientedAtlas.lean`: `TauCeti.IsOrientedAtlas`, imported
   through `TauCeti/Geometry/Manifold/Orientation/Atlas.lean`; the form of the
   equivariant sphere theorem (§6.6) in `Suggested.lean`, following GeometricTopology's
-  `sphere_theorem`. Both imported by `Suggested.lean`.
+  `sphere_theorem`, and the orientability hypotheses of the §9.2 and §9.5 statements there. Both
+  imported by `Suggested.lean`.
 - `TauCeti/Geometry/Manifold/SmoothIsotopy/Basic.lean`: `TauCeti.SmoothIsotopy`,
-  `TauCeti.SmoothIsotopic`; Conventions, and the §8.5 statement in `Suggested.lean`, which imports
-  it.
+  `TauCeti.SmoothIsotopic`; Conventions, and the §8.5 and §9.2 statements in `Suggested.lean`,
+  which imports it.
 - `TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/FiniteCWType.lean`: `TauCeti.eulerChar`;
   Conventions.
 
@@ -1420,9 +1501,9 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 
 - §1.4, §1.5 (second fundamental form, Weingarten map and averaged mean curvature of the
   boundary), §2.1 (convexity predicates), §3.1 (regular domains), §3.3, §3.4 (collar extension and
-  extension of metrics), §3.5 (realisation): Layer 1.
+  extension of metrics), §3.5 (realisation), §4.4 (boundary normal coordinates): Layer 1, §6.4.
 
-### From TauCetiRoadmap.MeanCurvatureFlowDictionary (open, pull request #6329)
+### From TauCetiRoadmap.MeanCurvatureFlowDictionary
 
 - §6.1: `IsMeanConvex`, strict mean convexity of a Riemannian manifold with boundary, with
   `H = n · TauCeti.boundaryMeanCurvature`, and the prose definition of weak mean convexity that
@@ -1433,7 +1514,7 @@ mean curvature flow (MeanCurvatureFlowDictionary).
 - G5 (mass-minimizing integral fillings): the comparison Check of §3.1.
 - G6.1 (the strong one-sided maximum principle for smooth minimal hypersurfaces): §7.2.
 
-### From TauCetiRoadmap.DiffeomorphismGroupsOfThreeManifolds (open, pull request #4019)
+### From TauCetiRoadmap.DiffeomorphismGroupsOfThreeManifolds
 
 - §5.2 (Freedman–Hass–Scott least-area tori in the McCullough–Soma form, and its Klein-bottle
   Check): the Checks of §8.1.
@@ -1505,31 +1586,27 @@ mean curvature flow (MeanCurvatureFlowDictionary).
   Math. Soc. 19 (2006), 385–446; §1, Lemmas 1.20 and 1.24.
 - [CdL] T. H. Colding, C. De Lellis, *The min-max construction of minimal surfaces*, Surveys in
   Differential Geometry VIII (2003), 75–107, arXiv:math/0303305; Definitions 1.1–1.2,
-  Proposition 1.4, Example 1.5, Theorem 1.6, Propositions 4.1, 5.1, 6.3.
+  Remark 1.3, Proposition 1.4, Example 1.5, Theorem 1.6, Propositions 4.1, 5.1, 6.3.
 - [CHMR] P. Collin, L. Hauswirth, L. Mazet, H. Rosenberg, *Minimal surfaces in finite volume
   noncompact hyperbolic 3-manifolds*, Trans. Amer. Math. Soc. 369 (2017), 4293–4309,
   arXiv:1405.1324; Theorems A, B, C, D, 2 and 10, Propositions 7–9, Remarks 1–3.
 - [CHR] P. Collin, L. Hauswirth, H. Rosenberg, *Minimal surfaces in finite volume hyperbolic
   3-manifolds N and in M × S¹, M a finite area hyperbolic surface*, arXiv:1304.1773.
-- [CM] T. H. Colding, W. P. Minicozzi II, *A Course in Minimal Surfaces*, Graduate Studies in
-  Mathematics 121, AMS, 2011.
 - [DLP] C. De Lellis, F. Pellandini, *Genus bounds for minimal surfaces arising from min-max
-  constructions*, J. reine angew. Math. 644 (2010), 47–99.
+  constructions*, J. reine angew. Math. 644 (2010), 47–99, arXiv:0905.4035; Definition 0.5 and
+  Theorem 0.6, numbered as in the arXiv version.
 - [Dunwoody] M. J. Dunwoody, *An equivariant sphere theorem*, Bull. London Math. Soc. 17 (1985),
   437–448.
 - [FHS] M. Freedman, J. Hass, P. Scott, *Least area incompressible surfaces in 3-manifolds*,
   Invent. Math. 71 (1983), 609–642.
 - [Gulliver] R. Gulliver, *Regularity of minimizing surfaces of prescribed mean curvature*,
   Ann. of Math. 97 (1973), 275–305.
-- [HRW] J. Hass, J. H. Rubinstein, S. Wang, *Boundary slopes of immersed surfaces in
-  3-manifolds*, J. Differential Geom. 52 (1999), 303–325.
 - [HS] J. Hass, P. Scott, *The existence of least area surfaces in 3-manifolds*, Trans. Amer. Math.
   Soc. 310 (1988), 87–114; Theorems 5.1 and 6.12, as cited in [CHMR].
 - [Hildebrandt] S. Hildebrandt, *Boundary behavior of minimal surfaces*, Arch. Rational Mech.
   Anal. 35 (1969), 47–82.
-- [Jost] J. Jost, *Two-dimensional Geometric Variational Problems*, Wiley, 1991.
 - [Ketover] D. Ketover, *Genus bounds for min-max minimal surfaces*, J. Differential Geom. 112
-  (2019), 555–590.
+  (2019), 555–590, arXiv:1312.2666; Theorem 1.2, numbered as in the arXiv version.
 - [Morrey] C. B. Morrey, *The problem of Plateau on a Riemannian manifold*, Ann. of Math. 49
   (1948), 807–851.
 - [MSY] W. Meeks III, L. Simon, S.-T. Yau, *Embedded minimal surfaces, exotic spheres, and
@@ -1546,8 +1623,6 @@ mean curvature flow (MeanCurvatureFlowDictionary).
   Plateau's problem*, Ann. of Math. 91 (1970), 550–569.
 - [Pitts] J. T. Pitts, *Existence and Regularity of Minimal Surfaces on Riemannian Manifolds*,
   Mathematical Notes 27, Princeton University Press, 1981.
-- [Schoen] R. Schoen, *Estimates for stable minimal surfaces in three-dimensional manifolds*, in
-  *Seminar on Minimal Submanifolds*, Ann. of Math. Stud. 103 (1983), 111–126.
 - [Smith] F. Smith, *On the existence of embedded minimal 2-spheres in the 3-sphere, endowed with
   an arbitrary Riemannian metric*, PhD thesis, University of Melbourne, 1982.
 - [SU1] J. Sacks, K. Uhlenbeck, *The existence of minimal immersions of 2-spheres*, Ann. of Math.
