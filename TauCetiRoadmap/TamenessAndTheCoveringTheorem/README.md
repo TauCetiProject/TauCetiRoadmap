@@ -468,19 +468,20 @@ laminations are not used. Prove:
   antipodal directions of `g(α)*`, so the total angle is at least `2π`. Every essential simple
   closed curve is an edge loop of some one-vertex triangulation (add disjoint non-homotopic edges at
   a vertex on it); when `g` is `π₁`-injective every such triangulation is useful;
-- *useful triangulations exist* (Canary's IHP notes, §4.2, assert this without proof; a target
-  here): if `π₁(N)` is torsion-free and `g(α)` is nontrivial, some one-vertex triangulation
-  containing `α` as an edge loop is useful for `g`. Route: the kernel `Q` of `g_*` is normal and
-  does not contain `α`. Start from any one-vertex triangulation `T` containing `α` and change it by
-  powers of Dehn twists about simple closed curves `β` disjoint from `α` and the vertex, with `g(β)`
-  nontrivial. An edge loop `e` crossing `β` once becomes `c^k e` for a conjugate `c` of `β`; as `Q`
-  is normal and `π₁(N)` is torsion-free, `c^k e ∈ Q` for at most one `k`. An edge crossing `β`
-  several times becomes a word `x₀ y^{±k} x₁ y^{±k} ⋯` with `y` a conjugate of `g(β)`; in the
-  torsion-free Kleinian group `π₁(N)` such a word is either independent of `k` or nontrivial for all
-  large `|k|` (ping-pong at the fixed points of `y`, after merging the letters `x_i` that commute
-  with `y`). The remaining work is to choose finitely many curves `β` so that every edge that the
-  twists change crosses one of them in this way, and exponents that make all the edges nontrivial at
-  once;
+- *useful exiting surfaces* (Canary, *A covering theorem for hyperbolic 3-manifolds and its
+  applications*, 1996, Proposition 4.1, stated there as part of the main theorem of Canary 1993): a
+  simply degenerate end `E` of a topologically tame `N` has a sequence of simplicial hyperbolic
+  surfaces exiting `E`, homotopic in a product neighbourhood to its level surface, each realizing a
+  curve with one vertex for a useful triangulation. Canary calls these surfaces *useful* (one
+  vertex, and one edge, the *distinguished edge*, mapped to a closed geodesic); his construction
+  `F(h, T)` of 1996, §5, needs every edge loop at the vertex to have nontrivial image, which is
+  usefulness in the sense of the Conventions. The proof is that of Canary 1993, and is a target
+  here. For `π₁`-injective maps it is the realization above, every triangulation being useful.
+  Without injectivity a route: the kernel `Q` of `g_*` is normal, does not contain the realized
+  curve `α`, and `π₁(N)` is torsion-free, so for a Dehn twist about a simple closed curve `β`
+  disjoint from `α` with `g(β)` nontrivial, an edge loop crossing `β` once lies in `Q` after at most
+  one power of the twist; the choice of twisting curves making all edges nontrivial at once is the
+  remaining step;
 - *pleated surfaces*: every `π₁`-injective map of a closed surface into `N` whose image contains no
   parabolic element is homotopic to a pleated surface realizing any maximal finite-leaved geodesic
   lamination whose closed leaves are mapped to loxodromics (Thurston's notes, chapter 8; spin the
@@ -513,25 +514,29 @@ Prove:
   quadrilateral it bounds. Route: Hatcher's contractibility argument for the arc complex, or the
   connectivity of the flip graph through a common refinement;
 - *interpolation without `π₁`-injectivity* (Canary 1993 and Canary–Minsky, as used in
-  Calegari–Gabai §6; the statement of Canary's IHP notes, §4.7): let `U ⊆ N` be a closed
-  submanifold, `g, g' : S → U` simplicial hyperbolic surfaces realizing curves `α, α'` with one
-  vertex for useful triangulations, homotopic within `U`, and suppose that every compressible curve
-  of `g` is nontrivial in `π₁(U)` (a property of the homotopy class of `g` in `U`). Then either (1)
-  there is a continuous family `h_t : S → U`, `t ∈ [0, 1]`, of simplicial hyperbolic surfaces with
-  at most two vertices with `h_0 = g` and `h_1 = g'`, or (2) there are continuous families
-  `h_t, j_t : S → U` of such surfaces with `h_0 = g`, `j_0 = g'`, and `h_1(S)`, `j_1(S)` both
-  meeting the frontier of `U`. Every surface in the families is homotopic within `U` to `g`. If
-  `U = N` and `g` is `π₁`-injective, (1) holds. Route: follow a sequence of elementary moves from
-  the triangulation of `g` to that of `g'` (Hatcher). Each move between useful triangulations is
-  realized by a family with at most two vertices, sliding a vertex along a geodesic edge. Run these
-  families forwards from `g` and stop at the first contact with the frontier of `U`. If a
-  triangulation on the way is not useful, its new edge `e` is compressible, and the two-vertex
-  family approaching it degenerates, the length of the image of `e` tending to `0`; up to the
-  stopping time `e` is nontrivial in `π₁(U)`, so by the coning bound the image of `e` comes within a
-  quarter of its length of the frontier, and the family meets the frontier before it degenerates. If
-  the forward run reaches `g'`, (1) holds. Otherwise run the families backwards from `g'` along the
-  same sequence of moves, as `j_t`, again stopping at the first contact with the frontier; if this
-  run reaches `g`, (1) holds after reversing it, and otherwise (2) holds;
+  Calegari–Gabai §6; the statement of Canary's IHP notes, §4.7; the construction is Canary 1996, §5,
+  Lemmas 5.1–5.5, and the proof of the Filling Theorem in §6, with Canary's *workable* pairs): let
+  `U ⊆ N` be a closed submanifold, `g, g' : S → U` simplicial hyperbolic surfaces realizing curves
+  `α, α'` with one vertex for useful triangulations, homotopic within `U`, and suppose that every
+  compressible curve of `g` is nontrivial in `π₁(U)` (a property of the homotopy class of `g` in
+  `U`). Then either (1) there is a continuous family `h_t : S → U`, `t ∈ [0, 1]`, of simplicial
+  hyperbolic surfaces with at most two vertices with `h_0 = g` and `h_1 = g'`, or (2) there are
+  continuous families `h_t, j_t : S → U` of such surfaces with `h_0 = g`, `j_0 = g'`, and `h_1(S)`,
+  `j_1(S)` both meeting the frontier of `U`. Every surface in the families is homotopic within `U`
+  to `g`. If `U = N` and `g` is `π₁`-injective, (1) holds. Route: follow a sequence of elementary
+  moves from the triangulation of `g` to that of `g'` (Hatcher). Each move between useful
+  triangulations is realized by a family with at most two vertices, dragging a vertex along a
+  geodesic arc (Canary 1996, Lemmas 5.2 and 5.3; every vertex stays *NLSC*, not contained with its
+  edges in an open half-space, which gives total angle at least `2π`, Lemma 4.2). Run these families
+  forwards from `g` and stop at the first contact with the frontier of `U`. If a triangulation on
+  the way is not useful, its new edge `e` is compressible, and the two-vertex family approaching it
+  degenerates, the length of the image of `e` tending to `0` (Canary 1996, Lemma 5.5; Lemma 5.4 for
+  an accidental parabolic); up to the stopping time `e` is nontrivial in `π₁(U)`, so by the coning
+  bound the image of `e` comes within a quarter of its length of the frontier, and the family meets
+  the frontier before it degenerates. If the forward run reaches `g'`, (1) holds. Otherwise run the
+  families backwards from `g'` along the same sequence of moves, as `j_t`, again stopping at the
+  first contact with the frontier; if this run reaches `g`, (1) holds after reversing it, and
+  otherwise (2) holds;
 - *bounded diameter modulo the collar*: let `D`, `μ` be the constants of §3.2 for `A = −χ(S)` and
   `ε`, and for `U ⊆ N` and `r > 0` let `U_r = {x ∈ U : d(x, N ∖ U) ≤ r}`. If `f : S → U` is a
   simplicial hyperbolic surface every compressible curve of which is nontrivial in `π₁(U)`, then
@@ -668,35 +673,42 @@ With the definitions of the Conventions, prove:
   there for topologically tame `N` without cusps and attributed to Canary 1996; Canary's IHP
   notes, §4.7): if `E` is simply degenerate with neighbourhood `U ≅ S × [0, ∞)`, every point of some
   smaller neighbourhood `U'` lies on a simplicial hyperbolic surface `f_x : S → U` homotopic within
-  `U` to `S × {0}`; for every `A > 0` there is `U^A` on which every compressible curve of such an
-  `f_x` has image of length at least `A`. Route (Canary's IHP notes, §4.7, with the usefulness,
-  bounded diameter and sweep-out steps written out). Every compressible curve of a map homotopic in
-  `U` to `S × {0}` is nontrivial in `π₁(U) = π₁(S)`, so §3.4 applies in `U`; write `U_r` for the
-  `r`-collar of the frontier `S × {0}` as in §3.4.
-  - *Exiting realizations*: let `g_n` be simplicial hyperbolic surfaces realizing `κ_n` with one
-    vertex for useful triangulations (§3.3; `g_n(κ_n)` is nontrivial by (a)), homotopic in `U` to
-    `S × {0}`. By §3.4 (bounded diameter modulo the collar), `g_n(S)` lies within `D` of `κ_n*` in
-    the path metric in which `N_{(0, ε]}` and `U_μ` have length zero. The `κ_n*` exit by (c) and the
-    points within `D` of the compact `U_μ` form a compact set, so for large `n` the surfaces
-    `g_n(S)` miss `U_μ`, and then they exit `E`.
+  `U` to `S × {0}`; for every `A > 0` there is `U^A` on which every compressible curve and every
+  accidental parabolic (a closed curve of `S`, not homotopic into a cusp of `S`, whose image is
+  homotopic into a cusp of `N`) of such an `f_x` has image of length at least `A`; this holds for
+  all homotopically nontrivial closed curves, not only simple ones. Route (Canary 1996, §6, proof of
+  the Filling Theorem; Canary's IHP notes, §4.7). Every compressible curve of a map homotopic in `U`
+  to `S × {0}` is nontrivial in `π₁(U) = π₁(S)`, so §3.4 applies in `U`; write `U_r` for the
+  `r`-collar of the frontier `S × {0}` as in §3.4.  - *Exiting realizations*: let `g_n` be useful
+  simplicial hyperbolic surfaces exiting `E`, homotopic in `U` to `S × {0}` (§3.3, Canary 1996,
+  Proposition 4.1); for the surfaces realizing the `κ_n`, which exist when every triangulation is
+  useful, the following argument shows that they exit. By §3.4 (bounded diameter modulo the collar),
+  `g_n(S)` lies within `D` of `κ_n*` in the path metric in which `N_{(0, ε]}` and `U_μ` have length
+  zero. The `κ_n*` exit by (c) and the points within `D` of the compact `U_μ` form a compact set, so
+  for large `n` the surfaces `g_n(S)` miss `U_μ`, and then they exit `E`.
   - *Sweep-out*: fix `m` large and let `n > m`. Apply §3.4 to `g_m` and `g_n`, stopping each family
     at its first contact with `U_{μ/2}` instead of the frontier (a degenerating family meets
     `U_{μ/2}` first, by the same coning argument). A stopped surface meets `U_{μ/2}`, so by bounded
-    diameter modulo the collar it lies in the compact set `K₁` of points within `D` of `U_μ`, and
-    `K₁ ⊆ S × [0, T]` for some `T` independent of `m, n`. If one run reaches the other end, it is a
-    homotopy `H` from `g_m` to `g_n` in `U`. Otherwise join the two stopped surfaces by a homotopy
-    inside `S × [0, T]`, which exists because they are homotopic in `U` and `U` retracts onto
-    `S × [0, T]` along the product structure, and let `H` be the concatenation, from `g_m` to `g_n`.
-    For `x = (y, t)` with `t > T` and `x` beyond `g_m(S)` and before `g_n(S)` in the product
-    structure, the degree of `H : (S × [0, 1], S × {0, 1}) → (U, U ∖ {x})` at `x` is `±1`: two
-    homotopies between the same maps differ at `x` by the degree of a map `S × S¹ → U`, which is
-    zero as `U` is noncompact, and the homotopy through the product structure, passing through
-    `S × {t}` once, has degree `±1`. So `x` lies on a surface of the families. As `n → ∞` these `x`
-    fill a neighbourhood `U'` of `E`.
+    diameter modulo the collar it lies in the compact set `K₁` of points within `D` of `U_μ` (Canary
+    1996, Lemma 6.1, with the strengthened bounded diameter lemma, Lemma 4.5), and `K₁ ⊆ S × [0, T]`
+    for some `T` independent of `m, n`. If one run reaches the other end, it is a homotopy `H` from
+    `g_m` to `g_n` in `U`. Otherwise join the two stopped surfaces by a homotopy inside
+    `S × [0, T]`, which exists because they are homotopic in `U` and `U` retracts onto `S × [0, T]`
+    along the product structure, and let `H` be the concatenation, from `g_m` to `g_n`. For
+    `x = (y, t)` with `t > T` and `x` beyond `g_m(S)` and before `g_n(S)` in the product structure,
+    the degree of `H : (S × [0, 1], S × {0, 1}) → (U, U ∖ {x})` at `x` is `±1`: two homotopies
+    between the same maps differ at `x` by the degree of a map `S × S¹ → U`, which is zero as `U` is
+    noncompact, and the homotopy through the product structure, passing through `S × {t}` once, has
+    degree `±1`. So `x` lies on a surface of the families. As `n → ∞` these `x` fill a neighbourhood
+    `U'` of `E`. Canary phrases this step with points *enclosed* by the surfaces in place of the
+    degree.
   - *Long compressible curves*: if a compressible curve of `f_x` has image of length less than `A`,
     that image lies within `3A/4` of `S × {0}` (§3.4), and by bounded diameter modulo the collar `x`
     lies within `D` of the compact `3A/4`-neighbourhood of `S × {0}` together with `U_μ`. Let `U^A`
-    be `U'` minus the compact set of such points. With cusps, the same in `U^P` with `S^P`,
+    be `U'` minus the compact set of such points. An accidental parabolic of length less than `A`
+    far out is homotopic, by the horoball argument of (b), into the halves `∂S × [t, ∞)` of the
+    annuli of `P`, so it is peripheral in `U^P ≃ S^P`, which excludes it; Canary 1996, Lemma 3.3,
+    quotes this clause from Canary 1993, Lemma 7.1. With cusps, the same in `U^P` with `S^P`,
     distances being measured from the curves as in (a).
 
 **Checks.**
@@ -1091,63 +1103,70 @@ end `E`: (1) genus `T_i` = genus `∂_E C`; (2) `T_i ⊆ Z_E`, exiting `E`; (3) 
 6.3) that (1)–(4) imply that `E` is topologically tame:
 - reduce to an end-manifold `M` with core `C = ∂M × [0, 1] ∪ 1-handles` (§1.5) and `Z` the closure
   of `M ∖ C`;
-- replace `T_i` by simplicial hyperbolic surfaces realizing a short curve `κ_i` with one vertex for
-  a useful triangulation (§§3.1, 3.3; in the compressible case `κ_i` is not compressible for large
-  `i`, by the coning bound and the first step of the compact-set bullet below): the geodesics `κ_i*`
-  exit `E` by the argument of §4.2 (c), and the realizing surfaces lie within a bounded distance of
-  `κ_i*` modulo the thin part (§3.2), so they still exit;
+- in the incompressible case, replace `T_i` by simplicial hyperbolic surfaces realizing a short
+  curve `κ_i` with one vertex (§§3.1, 3.3): the geodesics `κ_i*` exit `E` by the argument of §4.2
+  (c), and the realizing surfaces lie within a bounded distance of `κ_i*` modulo the thin part
+  (§3.2), so they still exit;
 - *the dichotomy*: either `∂_E C` is incompressible in `N`, and then `M ≃ ∂_E C × [0, ∞)`, or every
   `T_i` is compressible in `N`. Route, Calegari–Gabai's: `T_i` is homotopic into `C` (`C` carries
   `π₁`, `N` is irreducible); if it is incompressible it can be homotoped off the cocores of the
   1-handles and into a component of `∂M`, by a map of degree one by (3), hence homotopic to a
   homeomorphism, and (1) forces `C = ∂M × [0, 1]`;
-- *a compact set met by homotopic surfaces*: there is a compact `K₁ ⊆ Z` such that each `T_i` is
-  homotopic within `Z` to a simplicial hyperbolic surface `T_i'` with `T_i'(S) ⊆ K₁`. Calegari–Gabai
-  cite Canary and Canary–Minsky for this (and the proposition of Souto they cite as Proposition 3).
-  Route:
-  - *compressible curves are nontrivial in `π₁(Z)`*: if an essential simple closed curve on `T_i`
-    were null-homotopic in `Z`, surgery of `T_i` along a singular disc in `Z` would give one
-    singular surface of genus `g − 1`, or two of genera `g₁ + g₂ = g` with `g₁, g₂ ≥ 1`,
-    representing `[∂_E C]`, respectively classes `n₁[∂_E C]` and `n₂[∂_E C]` with `n₁ + n₂ = 1`
-    (§7.1, `[∂_E C]` generates `H₂(Z)`; a singular sphere is null-homologous, `π₂(Z)` being zero).
-    Either way some surface represents `n[∂_E C]`, `n ≠ 0`, with `|χ| < |n| |χ(∂_E C)|`, against the
-    singular form of Lemma 6.1 (§7.1). The same holds for every map homotopic to `T_i` within `Z`;
-  - *starting surfaces* (a target of this roadmap; it is the input Calegari–Gabai take from Canary,
-    Canary–Minsky and Souto): there is a compact `K₀ ⊆ N` such that each `T_i` is homotopic in `N`
-    to a simplicial hyperbolic surface whose image meets `K₀`. In the incompressible case this
-    holds: `T_i` is homotopic within `Z` to a homeomorphism `φ_i` onto `∂Z` (the argument of the
-    dichotomy, within `Z ≃ ∂Z`), and the realization of `φ_i^{-1}(α)`, for a fixed curve `α` on
-    `∂Z`, contains the fixed closed geodesic `α*`. In the compressible case, a route: `T_i` is
-    homotopic in `N` to a map `h_i : S → C`, and a curve `α_i` on `S` with `h_i(α_i)` nontrivial of
-    length at most `λ`, for `λ` independent of `i`, has geodesic `α_i*` meeting the compact union of
-    the `R(λ)`-neighbourhood of `C` and the finitely many Margulis tubes meeting it (a loop of
-    length `λ` through `y` and its geodesic `δ*` satisfy `d(y, δ*) ≤ R(λ)`, unless `δ*` is shorter
-    than `ε` and `y` lies in its Margulis tube); its realization (§3.3) meets that set. What has to
-    be supplied is such a `λ` together with a useful triangulation containing `α_i`;
-  - *interpolation*: let `K ⊆ Z` be a compact set containing `K₀ ∩ Z` and the collar
-    `{x ∈ Z : d(x, ∂Z) ≤ μ/2}`. Run the families of the route of §3.4, which needs only a homotopy
-    in `N`, along a sequence of elementary moves from the realization of `κ_i` of the previous
-    bullet, which lies in `Z ∖ K` for large `i`, to the starting surface, and stop at the first
-    contact with `K`, which occurs because the starting surface meets `K` or `N ∖ Z` and `K`
-    separates `Z ∖ K` from `N ∖ Z`. Up to that time the family lies in `Z`, so it is a homotopy
-    within `Z` and its compressible curves are nontrivial in `π₁(Z)` (first step); a degenerating
-    family therefore approaches `∂Z` (coning bound) and contacts `K` first. The stopped surface
-    `T_i'` misses the interior of the `μ/2`-collar, so its compressible curves have length at least
-    `2μ` (coning bound), §3.2 for maps applies, and `T_i'` meets `K`; so `T_i'(S)` lies in the
-    compact set `K₁` of points within `D` of `K` in the path metric in which the thin part has
-    length zero (§3.4);
-- *product regions*: by §7.1 (`x = x_sg`), there are disjoint embedded genus-`g` surfaces `A_i` near
-  `T_i` with `[A_i] = [∂_E C]`, separating `E` from `K₁`; they are norm-minimizing by Lemma 6.1, so
-  `π₁`-injective in `Z`. For each `p`, a homotopy `F : T × [0, 1] → Z` from a surface in `K₁` to a
-  `T_j` beyond `A_{p+1}` is made transverse to `A_p ∪ A_{p+1}` with `π₁`-injective preimages,
-  isotopic to levels `T × {b}` (Waldhausen, *On irreducible 3-manifolds which are sufficiently
-  large*, p. 60 and §3, as Calegari–Gabai cite them); a degree-one restriction
-  `T × [b, b'] → A_{[p, p+1]}` that is a homeomorphism on the boundary is homotopic rel boundary to
-  a homeomorphism (Waldhausen, GeometricTopology §8.3.1), so the region `A_{[p, p+1]}` between `A_p`
-  and `A_{p+1}` is a product.
+- *the compressible case* (Souto, *A note on the tameness of hyperbolic 3-manifolds*, Topology 44
+  (2005), Theorem 1; Calegari–Gabai cite its preprint for their Theorem 6.3 and, as its Proposition
+  3, for the compact set below): by §7.1 (`x = x_sg`) there are disjoint embedded genus-`g` surfaces
+  `A_i` near `T_i` with `[A_i] = [∂_E C]`; they are norm-minimizing by Lemma 6.1, so incompressible
+  in `Z`, and they exit `E`. Souto's Theorem 1 (embedded surfaces incompressible in `N ∖ C`, of
+  bounded Euler characteristic and converging to an end, make it tame) gives tameness. Prove it by
+  Souto's §4:
+  - Souto's Proposition 6 (§2.1, from Bonahon's relative compression body and the work of Masur and
+    Otal on curves on the boundary of compression bodies; Souto attributes it to Canary's thesis and
+    Canary 1993): a collection `η` of disjoint simple closed curves on `∂C` meeting every essential
+    compressible simple closed curve at least three times and the boundary of every essential
+    annulus, null-homologous, and freely homotopic to primitive geodesics `η*`;
+  - Lemma 14 (Canary 1993): a metric of pinched negative curvature equal to the hyperbolic one off a
+    small neighbourhood of `η*`, in which `η` is homotopic to disjoint simple geodesics; these bound
+    an embedded surface, which defines a 3-fold cyclic branched cover `N³ → N`, carrying a metric of
+    pinched negative curvature (Gromov–Thurston), so `N³` is irreducible;
+  - Lemma 15: the lifts `A_i³` of the `A_i`, which miss a compact set containing `C`, the surface
+    and the homotopy, are incompressible in `N³` (equivariant Dehn lemma of Meeks–Yau, and the
+    Riemann–Hurwitz formula: a compressing disc would meet the branch locus at least three times),
+    and curves of `A_i³` homotopic into cusps project to curves homotopic into cusps within `N ∖ C`;
+  - Proposition 16: the `A_i³` represent finitely many homotopy classes in `N³`. Route: Lemma 18
+    (cut `A_i³` along curves homotopic into cusps; each piece is homotopic to a simplicial ruled
+    surface meeting a fixed compact set, by Souto's Proposition 13, interpolation of simplicial
+    hyperbolic surfaces from Canary 1996, §5, and Canary–Minsky, Proposition 4.5, and his Corollary
+    9, which uses Thurston's hyperbolization theorem for the relative core, as Souto cites it from
+    Otal), and Proposition 8 (finitely many proper homotopy classes of type-preserving
+    `π₁`-injective simplicial ruled surfaces of bounded `|χ|` meeting a compact set, by bounded
+    diameter, Lemmas 10–12, and proper discontinuity), the annuli between pieces being matched
+    because tori through curves homotopic into cusps are compressible (Lemma 17);
+  - so on a subsequence `A_i³` and `A_j³` are homotopic, incompressible and embedded in the
+    irreducible `N³`, and bound a product (Waldhausen; GeometricTopology §8.3.1), on which the
+    branched cover is injective, so `A_i` and `A_j` bound a product in `N`;
+- *a compact set met by homotopic surfaces* (incompressible case): there is a compact `K₁ ⊆ Z` such
+  that each `T_i` is homotopic within `Z` to a simplicial hyperbolic surface `T_i'` with
+  `T_i'(S) ⊆ K₁`. Route: `T_i` is homotopic within `Z` to a homeomorphism `φ_i` onto `∂Z` (the
+  argument of the dichotomy, within `Z ≃ ∂Z`), and the realization of `φ_i^{-1}(α)`, for a fixed
+  curve `α` on `∂Z`, contains the fixed closed geodesic `α*`. Let `K ⊆ Z` be a compact set
+  containing `α* ∩ Z` and a collar of `∂Z`. Run the families of §3.4 from the realization of `κ_i`
+  (previous bullet), which lies in `Z ∖ K` for large `i`, towards this realization, and stop at the
+  first contact with `K`, which occurs because `K` separates `Z ∖ K` from `N ∖ Z`; up to that time
+  the family lies in `Z`. All triangulations are useful, the maps being `π₁`-injective, so §3.2 for
+  maps applies and the stopped surface lies in the compact set `K₁` of points within `D` of `K` in
+  the path metric in which the thin part has length zero (§3.4);
+- *product regions* (incompressible case): by §7.1 (`x = x_sg`), there are disjoint embedded
+  genus-`g` surfaces `A_i` near `T_i` with `[A_i] = [∂_E C]`, separating `E` from `K₁`; they are
+  norm-minimizing by Lemma 6.1, so `π₁`-injective in `Z`. For each `p`, a homotopy
+  `F : T × [0, 1] → Z` from a surface in `K₁` to a `T_j` beyond `A_{p+1}` is made transverse to
+  `A_p ∪ A_{p+1}` with `π₁`-injective preimages, isotopic to levels `T × {b}` (Waldhausen, *On
+  irreducible 3-manifolds which are sufficiently large*, p. 60 and §3, as Calegari–Gabai cite them);
+  a degree-one restriction `T × [b, b'] → A_{[p, p+1]}` that is a homeomorphism on the boundary is
+  homotopic rel boundary to a homeomorphism (Waldhausen, GeometricTopology §8.3.1), so the region
+  `A_{[p, p+1]}` between `A_p` and `A_{p+1}` is a product.
 
-Calegari–Gabai's Theorem 6.3 (Souto: criteria (1)–(3) alone imply tameness) rests on the work of
-Bonahon and Canary, and the argument above replaces it.
+Calegari–Gabai's Theorem 6.3 (criteria (1)–(3) alone imply tameness) follows from Souto's proof;
+only his Theorem 1 is used, in the compressible case.
 
 **Checks.**
 - In `Σ_g × ℝ` with level surfaces `T_i = Σ_g × {i}`, all four criteria hold and the conclusion is
@@ -1155,7 +1174,7 @@ Bonahon and Canary, and the argument above replaces it.
 - For the interior of a genus-two handlebody with a Schottky metric, `∂_E C` is compressible and
   every `T_i` satisfying (1)–(3) is compressible, the compressible case of the dichotomy.
 
-*Needs:* §§1.5, 3.1–3.4, 4.2, 7.1; GeometricTopology §§7.3, 8.3.1.
+*Needs:* §§1.5, 3.1–3.4, 4.2, 7.1; GeometricTopology §§7.3, 8.1, 8.3.1.
 
 ### 7.4 The parabolic case
 
@@ -1197,7 +1216,7 @@ of `N` (§1.1); `M` is a compact core of `N` after removing a collar.
 ### Dependencies
 
 Layer 7 uses Layers 1–6, SuturedManifoldsAndTautFoliations §§1.2–1.3, 7.1 and
-GeometricTopology §§7.3, 8.3.1.
+GeometricTopology §§7.3, 8.1, 8.3.1.
 
 ## Layer 8: covering theorems and subgroups
 
@@ -1212,65 +1231,63 @@ Canary 1996): let `N̂` be a hyperbolic 3-manifold with finitely generated `π�
   cover of `N'` associated to the fibre subgroup, `N̂` is finitely covered by `N_S`; if `N̂ ≠ N_S`,
   then `N̂` is homeomorphic to the interior of a twisted `I`-bundle doubly covered by `N_S`.
 
-Route: Thurston's argument for freely indecomposable `π₁(N̂)` (Thurston's notes, chapter 9) and
-Canary's extension to the compressible case, following the outline of Canary's IHP notes, §4.7
-(stated there without cusps). By §7.5, `Ê` is simply degenerate, with a neighbourhood
+Route: Canary 1996, §7 (the Covering Theorem there is stated for topologically tame `N̂`, which §7.5
+provides, and includes cusps), extending Thurston's argument for freely indecomposable `π₁(N̂)`
+(Thurston's notes, chapter 9). By §7.5, `Ê` is simply degenerate, with a neighbourhood
 `Û ≅ S × [0, ∞)`.
 - *Filling*: by Canary's Filling Theorem (§4.2) there is a smaller neighbourhood `U` of `Ê` every
-  point of which lies on a simplicial hyperbolic surface `S → Û` with at most two vertices,
-  homotopic within `Û` to `S × {0}`.
+  point of which lies on a simplicial hyperbolic surface `S → Û^P` with at most two vertices,
+  homotopic within `Û^P` to `S × {0}`.
 - *Accumulation*: suppose `p` is infinite-to-one on every neighbourhood of `Ê`. Then some `x ∈ N`
-  has infinitely many preimages `x_i ∈ U`, exiting `Ê`; let `f_i` be filling surfaces through them,
-  with induced metrics `τ_i`. For large `i` every compressible curve of `f_i` has length greater
-  than `μ`, by the `U^A` clause of §4.2.
-- *Compactness* (a target of this roadmap; Canary's IHP notes, §4.7, only say that one may pass to a
-  subsequence so that `p(f_i(S))` converges): for `N` without cusps, there are homeomorphisms `φ_i`
-  of `S` such that a subsequence of the metrics `φ_i^* τ_i` converges uniformly to a metric `τ_∞`,
-  and of the maps `p ∘ f_i ∘ φ_i` converges uniformly. Route: (1) the surfaces have at most two
-  vertices, so after remarking their triangulations coincide; (2) the injectivity radius of `τ_i` is
-  bounded below: a short essential loop of `S` has nontrivial image, its compressible curves being
-  long, so it maps into one of the Margulis tubes meeting the compact set of points within `D` of
-  `x` modulo the thin part (§3.4), finitely many, with cores of length bounded below; (3) with the
-  area bound (§3.1) this bounds the diameter of `τ_i`, so `π₁(S)` is generated by loops of bounded
-  `τ_i`-length, which have bounded intersection numbers and so, after remarking, form a fixed system
-  of curves; their images are loops at `x` of bounded length, finitely many elements of `π₁(N, x)`
-  (proper discontinuity), so on a subsequence the homomorphisms `(p ∘ f_i ∘ φ_i)_*` coincide; (4)
-  the metrics, CAT(−1) with bounded area and injectivity radius bounded below, and the 1-Lipschitz
-  maps converge on a further subsequence (Arzelà–Ascoli). With cusps in `N`, short curves of `S^P`
-  with parabolic image are treated like the cusps of `S^P`.
-- *Short homotopy*: for `i ≠ j` large the maps `p ∘ f_i ∘ φ_i` and `p ∘ f_j ∘ φ_j` are joined by a
-  short homotopy (closer than the injectivity radius along the compact limit image), while `f_i(S)`
-  and `f_j(S)` are far apart in `Û`.
-- *Incompressible case* (`π₁(S) → π₁(N̂)` injective): concatenating the `p`-image of the product
-  homotopy in `Û` from `f_i` to `f_j` with the short homotopy gives a map `g : M → N` of a closed
-  3-manifold fibring over the circle with fibre `S`, injective on `π₁` (the lift to `N̂` of a closed
-  fibre-transverse loop is an arc from `f_i(S)` to `f_j(S)`, not a loop). Let `N'` be the cover of
-  `N` corresponding to `g_*(π₁(M))`; the lift `M → N'` is a homotopy equivalence of aspherical
-  manifolds, so `H₃(N'; ℤ/2) ≅ ℤ/2` and `N'` is closed, hence a finite cover of `N` (finite covolume
-  and `Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex`), and the lift is
-  homotopic to a homeomorphism by Waldhausen's theorem (GeometricTopology §8.3.1). The fibre
-  subgroup is `π₁(S)`, which `π₁(N̂)` contains with index one or two, giving (b).
-- *Compressible case*: let `Q ≠ 1` be the kernel of `π₁(S) → π₁(N̂)`. It contains a simple closed
-  curve, by the loop theorem (GeometricTopology §8.1) for the embedded `S × {0}` in `N̂`; `Q ≠ 1`
-  alone would not give one. The kernel of `(f_i)_*` is `Q` for all `i` (the `f_i` are homotopic in
-  `Û` to `S × {0}`), so the kernel of `(p ∘ f_i ∘ φ_i)_*` is `φ_i^{-1}(Q)`; homotopic maps have
-  equal kernels, so for large `i` these kernels coincide with a fixed `Q'`, which contains a simple
-  closed curve `c`. Let `L_i` be the length, in `τ_i`, of the shortest compressible curve; `L_i → ∞`
-  by the `U^A` clause of §4.2, as `x_i` exits. But `φ_i(c)` is compressible for `f_i`, and its
-  `τ_i`-length, the `φ_i^* τ_i`-length of `c`, converges to the `τ_∞`-length of `c`, a finite
-  number. So `p` is finite-to-one on some neighbourhood: (a).
+  has infinitely many preimages `x_i ∈ U`, exiting `Ê`; moving `x` and lifting the path, `x` may be
+  taken with injectivity radius at least `ε₃`. Let `f̂_i` be filling surfaces through the `x_i`,
+  with induced metrics `τ_i`, and `f_i = p ∘ f̂_i`.
+- *Bounded generators* (Canary 1996, Lemma 7.1): the part of `(S, τ_i)` outside the noncompact
+  components of its thin part maps into the compact set of points joined to `x` by paths whose
+  length outside the compact components of the thin part of `N` is at most the constant of the
+  strengthened bounded diameter lemma (Canary 1996, Lemma 4.5; §3.4), so it has injectivity radius
+  at least a uniform `δ > 0`, and `π₁(S, y_i)`, `y_i ∈ f_i^{-1}(x)`, has a *minimal generating
+  system* (loops at `y_i`, disjoint except there, cutting `S` into one polygon and punctured
+  monogons) of `τ_i`-length at most a uniform `C`. There are finitely many topological types of
+  minimal generating systems, so on a subsequence there are isomorphisms
+  `F_ij : π₁(S, y_i) → π₁(S, y_j)` matching them.
+- *Compressible curves or accidental parabolics* (Canary 1996, Lemma 7.2 and the paragraph after
+  it): the images under `(f_i)_*` of the generators are loops at `x` of length at most `C`, so they
+  range over finitely many tuples of elements of `π₁(N, x)` (proper discontinuity). If `S` has
+  compressible curves or accidental parabolics, each of these tuples has a trivial or
+  accidental-parabolic word of length at most a uniform `R`, so `(S, τ_i)` has a compressible curve
+  or accidental parabolic of length at most `CR` for every `i`; this contradicts the `U^A` clause
+  of §4.2, as the `x_i` exit.
+- *Incompressible case*: on a subsequence the tuples coincide, so
+  `G = (f_i)_*(π₁(S, y_i)) ⊆ π₁(N, x)` is fixed. An arc of `Û` from `x_i` to `x_j` projects to a
+  loop at `x` whose class `h_ij` is not in `G` (its lift is not closed), and conjugation by `h_ij`
+  is an automorphism `H_ij` of `G`, not inner (`G` contains loxodromics with distinct axes), with
+  `H_ik = H_jk ∘ H_ij`. Choosing `j < k` with `H_ij` and `H_ik` acting equally on `H₁(S; ℤ/2)`,
+  `H_jk` acts trivially there, so no power of it is inner, by the lemma of Canary–Epstein–Green
+  quoted as Canary 1996, Lemma 7.3. Realize `H_jk` by a homeomorphism `φ` of `S` (Dehn–Nielsen–Baer;
+  it preserves the peripheral structure). The homomorphism `π₁(M_φ) ≅ π₁(S) ⋊ ℤ → Γ' = ⟨G, h_jk⟩` is
+  an isomorphism, since an element `y αⁿ` of the kernel would make a power of `H_jk` inner, so it
+  comes from a homotopy equivalence `M_φ → N' = ℍ³/Γ'`. For closed `S`, `N'` is closed
+  (`H₃(N'; ℤ/2) ≅ ℤ/2`), the map is homotopic to a homeomorphism (Waldhausen,
+  GeometricTopology §8.3.1), and `N'` is a finite cover of `N`
+  (`Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex`). Finally `G ⊆ π₁(N̂) ∩ Γ'`,
+  and an element of `(π₁(N̂) ∩ Γ') ∖ G` has the form `y h_jkⁿ` with `n ≠ 0`, which would give
+  `π₁(N̂) ∩ Γ'` finite index in `Γ'` and `N̂` finite volume; so `G = π₁(N̂) ∩ Γ'` has finite index
+  in `π₁(N̂)`, at most two since `π₁(N̂)` is then a surface group (Hempel, *3-manifolds*, Theorem
+  10.5, as Canary cites it), and when the index is two `N̂` is the interior of a twisted `I`-bundle:
+  (b).
 - *Cusps*: with cusps, `Ê` is an end of `N̂₀`, the surfaces are the `S^P → Û^P` of the Conventions,
-  and the closed fibred `M` is replaced by the compact mapping torus `M̄` of `S` with torus
-  boundary, `g` taking `∂M̄` into the cusps of `N`. The lift `M̄ → N'` is a homotopy equivalence
-  taking the boundary tori to rank-two cusps; a relative core of `N'₀` (§1.4) is then irreducible
-  with incompressible boundary and Euler characteristic zero, so its boundary consists of tori, each
-  carrying a `ℤ²` that is parabolic (§4.1). Each lies in `P`: a torus of `∂C'` containing an annulus
-  of `P` would put that annulus's maximal rank-one parabolic subgroup inside the parabolic `ℤ²`,
-  against maximality; and a frontier torus whose `ℤ²` is parabolic would be parallel to a torus of
-  `P`, forcing `C' ≅ T² × I`, against `π₁(M̄) ≅ π₁(S) ⋊ ℤ` with `χ(S) < 0`. So `N'₀` has no ends
-  (§4.1): `N'` has finite volume. Waldhausen's theorem relative to the boundary
-  (GeometricTopology §8.3.1) gives the homeomorphism. This replaces the homological argument of the
-  closed case.
+  and the closed fibred `M_φ` is replaced by the compact manifold `M̄` obtained by removing fibred
+  neighbourhoods of its ends, with torus boundary taken into the cusps of `N` (Canary 1996, §7). The
+  lift `M̄ → N'` is a homotopy equivalence taking the boundary tori to rank-two cusps; a relative
+  core of `N'₀` (§1.4) is then irreducible with incompressible boundary and Euler characteristic
+  zero, so its boundary consists of tori, each carrying a `ℤ²` that is parabolic (§4.1). Each lies
+  in `P`: a torus of `∂C'` containing an annulus of `P` would put that annulus's maximal rank-one
+  parabolic subgroup inside the parabolic `ℤ²`, against maximality; and a frontier torus whose `ℤ²`
+  is parabolic would be parallel to a torus of `P`, forcing `C' ≅ T² × I`, against
+  `π₁(M̄) ≅ π₁(S) ⋊ ℤ` with `χ(S) < 0`. So `N'₀` has no ends (§4.1): `N'` has finite volume.
+  Waldhausen's theorem relative to the boundary (GeometricTopology §8.3.1) gives the homeomorphism.
+  Canary gives a homological argument for this step.
 
 Prove also the criterion used to exclude (a) (`not_finiteToOne_of_finite_closedGeodesics`): if for
 every `L` only finitely many closed geodesics of `N` have length at most `L`, then (a) fails for
@@ -1795,7 +1812,18 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 - R. D. Canary, *Ends of hyperbolic 3-manifolds*, J. Amer. Math. Soc. 6 (1993), 1–35 (cited as [Ca]
   by Calegari–Gabai).
 - R. D. Canary, *A covering theorem for hyperbolic 3-manifolds and its applications*, Topology 35
-  (1996), 751–778.
+  (1996), 751–778 (Lemmas 3.3, 4.2, 4.5, 5.1–5.5, 6.1, 7.1–7.3, Proposition 4.1, the Filling Theorem
+  in §6 and the Covering Theorem in §7).
+- R. D. Canary, D. B. A. Epstein and P. Green, *Notes on notes of Thurston*, in *Analytical and
+  geometric aspects of hyperbolic space*, LMS Lecture Note Ser. 111, Cambridge Univ. Press, 1987
+  (cited by Canary 1996 for Lemma 7.3).
+- J. Hempel, *3-manifolds*, Ann. of Math. Studies 86, Princeton Univ. Press, 1976 (Theorem 10.5, as
+  cited by Canary 1996).
+- M. Gromov and W. P. Thurston, *Pinching constants for hyperbolic manifolds*, Invent. Math. 89
+  (1987), 1–12.
+- W. H. Meeks and S.-T. Yau, *The equivariant Dehn's lemma and loop theorem*, Comment. Math. Helv.
+  56 (1981), 225–239.
+- W. H. Meeks and P. Scott, *Finite group actions on 3-manifolds*, Invent. Math. 86 (1986), 287–346.
 - R. D. Canary and Y. N. Minsky, *On limits of tame hyperbolic 3-manifolds and deformation theory of
   Kleinian groups*, J. Differential Geom. 43 (1996), 1–41 (cited as [CaM] by Calegari–Gabai).
 - F. Bonahon, *Bouts des variétés hyperboliques de dimension 3*, Ann. of Math. 124 (1986), 71–158.
@@ -1829,7 +1857,7 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 - D. Gabai, *Foliations and the topology of 3-manifolds*, J. Differential Geom. 18 (1983), 445–503
   (cited as [G1] by Calegari–Gabai).
 - J. Souto, *A note on the tameness of hyperbolic 3-manifolds*, Topology 44 (2005), 459–474 (cited
-  as [So] by Calegari–Gabai).
+  as [So] by Calegari–Gabai; Theorem 1, Propositions 6, 8, 13, 16, Corollary 9, Lemmas 10–18).
 - F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of Math. (2) 87
   (1968), 56–88.
 - R. Myers, *Excellent 1-manifolds in compact 3-manifolds*, Topology Appl. 49 (1993), 115–127.
