@@ -441,8 +441,9 @@ average of `c(γ) − (Ad γ X − X)` over `Γ'/Γ₁`, which is defined since 
 cosets of `Γ₁`, exhibits `c` as a coboundary (the corestriction–restriction identity in degree one;
 `[Γ' : Γ₁]` is invertible in `ℝ`).
 
-*Needs:* BallQuotientsAndComplexHyperbolicLattices §6.3; CohomologyOfGroups §7.1; Tau Ceti
-`Subgroup.fg_of_compactSpace_quotient`, `TauCeti.groupCohomology.corestriction`.
+*Needs:* BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti
+`Subgroup.fg_of_compactSpace_quotient`, `TauCeti.groupCohomology.corestriction`,
+`TauCeti.groupCohomology.map_subtype_id_comp_corestriction`.
 
 ### 4.2 Group cohomology as cohomology of invariant forms
 
@@ -592,8 +593,8 @@ of its own beyond the Checks.
 
 Layers 2 and 3; RealSemisimpleLieGroups §§0.1, 0.3, 2.1, 5.2, 5.4, 5.6; ArithmeticLocallySymmetricSpaces
 ALS.F.5; ComplexKahlerGeometry §5.7; DifferentialGeometry Layers 6 and 8;
-BallQuotientsAndComplexHyperbolicLattices §6.3; CohomologyOfGroups §7.1; Tau Ceti
-`Subgroup.fg_of_compactSpace_quotient`.
+BallQuotientsAndComplexHyperbolicLattices §6.3; Tau Ceti `Subgroup.fg_of_compactSpace_quotient`,
+`TauCeti.groupCohomology.map_subtype_id_comp_corestriction`.
 
 ## Downstream consumers
 
@@ -631,7 +632,7 @@ It consumes, and does not rebuild: the representation scheme `Hom(Γ, G)` and it
 topology (SurfaceGroupCharacterVarieties §§4.1–4.2); Lie groups, `Ad`, Cartan decompositions and
 the symmetric space `G/K` with quotients by discrete subgroups (RepresentationTheory/LieGroups,
 RealSemisimpleLieGroups); Selberg's lemma (BallQuotientsAndComplexHyperbolicLattices §6.3);
-corestriction (CohomologyOfGroups §7.1); relative Lie algebra cochains and invariant forms
+relative Lie algebra cochains and invariant forms
 (ArithmeticLocallySymmetricSpaces ALS.F.5); elliptic theory and the Hodge theorem for Laplace-type
 systems (ComplexKahlerGeometry §5.7); differential forms and the de Rham theorem
 (DifferentialGeometry Layers 6 and 8); local dimension and the fibre-dimension formula
@@ -674,7 +675,9 @@ profinite groups.
 - Point topology: `TauCeti.PointTopology.topology`, `TauCeti.PointTopology.isEmbedding_coeFn`.
 - Uniform lattices: `Subgroup.fg_of_compactSpace_quotient`
   (`TauCeti/Topology/Algebra/Group/Cocompact.lean`).
-- Group cohomology: `TauCeti.groupCohomology.corestriction`.
+- Group cohomology: `TauCeti.groupCohomology.corestriction`,
+  `TauCeti.groupCohomology.map_subtype_id_comp_corestriction` (corestriction after restriction is
+  multiplication by the index).
 
 ### From SurfaceGroupCharacterVarieties
 
@@ -697,11 +700,6 @@ cover `X` and deck group `Λ`.
 §6.3: Selberg's lemma in eigenvalue form: a finitely generated subgroup of `GL_ι(F)` over a field
 has a normal subgroup of finite index whose elements have no nontrivial roots of unity as
 eigenvalues, in particular a torsion-free one.
-
-### From CohomologyOfGroups
-
-§7.1: corestriction for subgroups of finite index, with corestriction after restriction equal to
-multiplication by the index.
 
 ### From ArithmeticLocallySymmetricSpaces
 
