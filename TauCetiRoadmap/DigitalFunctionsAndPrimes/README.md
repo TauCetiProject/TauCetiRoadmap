@@ -1104,11 +1104,8 @@ Prove, for every `a₀ ∈ {0, …, 9}`:
 - For `k → ∞`: `#{p ∈ 𝒜_k} ≥ (1/1000 + o(1)) κ_𝒜 9^k/(k log 10)` and
   `#{p ∈ 𝒜_k} ≤ C 9^k/k`. Route: §6.1 at `(θ₁, θ₂) = (9/25 + ε, 17/40 − ε)` with `ε ≤ ε₀` of §6.2.
 - `maynard_missingDigit` (Maynard 2019, Theorem 1.1): there are `0 < c₁` and `c₂` such that for
-  every real `X ≥ 4`,
-
-  ```text
-  c₁ X^{log 9/log 10}/log X ≤ #{p < X : p prime, a₀ ∉ Nat.digits 10 p} ≤ c₂ X^{log 9/log 10}/log X.
-  ```
+  every real `X ≥ 4` the number `#{p < X : p prime, a₀ ∉ Nat.digits 10 p}` lies between
+  `c₁ X^{log 9/log 10}/log X` and `c₂ X^{log 9/log 10}/log X`.
 
   Route: for `10^k ≤ X < 10^{k+1}` the set contains the primes of `𝒜_k` and is contained in the
   union of the `𝒜_j`, `j ≤ k + 1`; §0.1 compares `9^k` with `X^{log 9/log 10}`. For the
