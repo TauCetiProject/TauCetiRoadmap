@@ -781,7 +781,7 @@ the extensions of `F` unramified for its discrete valuation [Fesenko 2000c, §10
 ### 4.7 Dimension one
 
 For `n = 1`, `Ψ_F({x}) = TauCeti.ClassFieldTheory.artinMap F x`, by the characterization of the
-local Artin map (ClassFieldTheory §7.2): `x ↦ Ψ_F({x})` is a homomorphism `Fˣ → G_F^ab` that sends
+local Artin map (ClassFieldTheory §7.3): `x ↦ Ψ_F({x})` is a homomorphism `Fˣ → G_F^ab` that sends
 every uniformizer to a lift of arithmetic Frobenius (4.6), and for every finite abelian `L/F` it
 is trivial on `L` exactly on `N_{L/F}Lˣ` (4.5).
 
@@ -790,7 +790,7 @@ is trivial on `L` exactly on `N_{L/F}Lˣ` (4.5).
 - For `F` a finite extension of `ℚ_p` or of `𝔽_p⸨X⸩`, `K_1^top(F) = Fˣ`, `v_F` is the valuation,
   and `Ψ_F` is `artinMap F`.
 
-*Needs:* §§4.5–4.6; ClassFieldTheory §7.2.
+*Needs:* §§4.5–4.6; ClassFieldTheory §7.3.
 
 ### Examples
 
@@ -799,7 +799,7 @@ On `F = 𝔽_p((t₁))((t₂))`, `Ψ_F({1 − t_1, t_2})` sends a root `y` of `y
 
 ### Dependencies
 
-Layers 1–3; HigherLocalClassFieldTheoryFoundations Layers 0–1; ClassFieldTheory §7.2.
+Layers 1–3; HigherLocalClassFieldTheoryFoundations Layers 0–1; ClassFieldTheory §7.3.
 
 ## Layer 5: pairings, existence and injectivity
 
@@ -955,7 +955,7 @@ It does not own:
 - Artin–Schreier–Witt theory of fields of characteristic `p` and the one-dimensional Schmid–Witt
   symbol: FunctionFieldArithmetic.
 - Local class field theory of one-dimensional local fields, and the characterization of the local
-  Artin map by Frobenius and norm groups (§7.2): ClassFieldTheory. Its existence
+  Artin map by Frobenius and norm groups (§7.3): ClassFieldTheory. Its existence
   theorem and injectivity (Layer 8, `localAbelianExistence`, `injective_artinMap`) are for
   characteristic `0`, and 5.4–5.5 are stated for `n ≥ 2`. For one-dimensional fields of
   characteristic `p`, existence and injectivity are FunctionFieldArithmetic §4.2.
@@ -1024,7 +1024,7 @@ It does not own:
 - `TauCeti.ClassFieldTheory.artinMap`, `denseRange_artinMap`, `continuous_artinMap`,
   `classField`, `exists_openSubgroup_artinMap_mem_iff`, and
   `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`; the Frobenius convention, Conventions C.6.
-- §7.2: a homomorphism `Kˣ → G_K^ab` sending every uniformizer to a lift of arithmetic Frobenius
+- §7.3: a homomorphism `Kˣ → G_K^ab` sending every uniformizer to a lift of arithmetic Frobenius
   and trivial on each finite abelian `L/K` exactly on `N_{L/K}Lˣ` is `artinMap K`.
 - `TauCeti.kummerMap`, Kummer theory over any field; `TauCeti.zHat`.
 

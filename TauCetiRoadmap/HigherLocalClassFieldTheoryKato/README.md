@@ -498,7 +498,7 @@ finite abelian `L/F`, `Ψ_{L/F}` induces an isomorphism `K_n(F)/N_{L/F}K_n(L) �
 ### 2.4 Dimension one
 
 For `n = 1`, `Ψ_F(x) = TauCeti.ClassFieldTheory.artinMap F x` for `x ∈ Fˣ`, by the
-characterization of the local Artin map (ClassFieldTheory §7.2): `Ψ_F` restricted to
+characterization of the local Artin map (ClassFieldTheory §7.3): `Ψ_F` restricted to
 `K_1(F) = Fˣ` is a homomorphism `Fˣ → G_F^ab` that sends every uniformizer `π` to a lift of
 arithmetic Frobenius, as `Ψ_F(π)` acts on `F^pur` as `Frob_F^{v_F(π)} = Frob_F` (§2.1), and for
 every finite abelian `L/F` it is trivial on `L` exactly on `N_{L/F}Lˣ` (§2.3).
@@ -508,7 +508,7 @@ every finite abelian `L/F` it is trivial on `L` exactly on `N_{L/F}Lˣ` (§2.3).
 - For `F = ℚ_p`, `Ψ_F(p)` fixes `ℚ_p(μ_{p^∞})` and `Ψ_F(u)` acts on it through `u^{−1}` for
   `u ∈ ℤ_pˣ`, as `artinMap` does under Conventions C.6.
 
-*Needs:* §§2.1, 2.3; ClassFieldTheory §7.2.
+*Needs:* §§2.1, 2.3; ClassFieldTheory §7.3.
 
 ### Examples
 
@@ -518,7 +518,7 @@ ramified ones, which HigherLocalClassFieldTheoryFesenko does not reach at `p = 2
 
 ### Dependencies
 
-Layers 0–1; HigherLocalClassFieldTheoryFoundations §§0.3, 0.5, 0.6, 1.1; ClassFieldTheory §7.2.
+Layers 0–1; HigherLocalClassFieldTheoryFoundations §§0.3, 0.5, 0.6, 1.1; ClassFieldTheory §7.3.
 
 ## Layer 3: Kato's continuity
 
@@ -1004,7 +1004,7 @@ It does not own:
 
 ### From ClassFieldTheory and Tau Ceti
 
-- §7.2: a homomorphism `Kˣ → G_K^ab` sending every uniformizer to a lift of arithmetic Frobenius
+- §7.3: a homomorphism `Kˣ → G_K^ab` sending every uniformizer to a lift of arithmetic Frobenius
   and trivial on each finite abelian `L/K` exactly on `N_{L/K}Lˣ` is `artinMap K`.
 - §5.1 and Layer 7: `TauCeti.ClassFieldTheory.Br`, `brauerGroupEquivBr`, `invMap`, `artinMap`,
   `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`, `exists_openSubgroup_artinMap_mem_iff`;

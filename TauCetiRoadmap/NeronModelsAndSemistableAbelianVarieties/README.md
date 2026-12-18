@@ -293,7 +293,7 @@ group. Products of smooth `S`-schemes are smooth, so multiplication, inverse and
 identity are extensions in the sense of 1.3, and the group axioms and the compatibility of
 homomorphisms follow from `hom_ext`. A generic isogeny extends to a homomorphism of models; it is
 not asserted to extend to a finite flat morphism. *Needs:* 1.3, 1.4;
-`AbelianSchemesAndArithmeticModuli:A0.1–A1` for the abelian-variety and abelian-scheme carriers over a
+`AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1` for the abelian-variety and abelian-scheme carriers over a
 base and the group objects of `Over S`; Mathlib `GrpObj`, `IsCommMonObj`.
 
 **Checks.**
@@ -389,7 +389,7 @@ quasi-compactness and bijective restriction for every smooth test scheme.
 ### 1.8 Abelian schemes are Néron models
 
 Prove `AbelianSchemeModel`: an abelian scheme `𝒜` over `S` (smooth proper group scheme with
-geometrically connected fibres, `AbelianSchemesAndArithmeticModuli:A0.1–A1`) satisfies the Néron
+geometrically connected fibres, `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`) satisfies the Néron
 mapping property, hence is the marked Néron model of its generic fibre
 (Bosch–Lütkebohmert–Raynaud, §1.2, Proposition 8, p. 15). The proof is the extension theorem for
 rational maps from a smooth `S`-scheme into an abelian scheme over the connected Dedekind
@@ -397,7 +397,7 @@ base, supplied by AbelianSchemesAndArithmeticModuli A1.8 (Weil's extension theor
 followed by 1.4. Define `GoodReduction` of `A` at a closed point
 `s` as the existence of an abelian scheme over the local ring at `s` with generic fibre
 `A`; it is not the equation-level predicate of EllipticCurves, and 6.5 proves the comparison.
-*Needs:* 1.4; AbelianSchemesAndArithmeticModuli A0.1–A1.2 (abelian schemes, pointed
+*Needs:* 1.4; AbelianSchemesAndArithmeticModuli A0.1–A0.3, A1.1–A1.2 (abelian schemes, pointed
 rigidity), A1.8 (Weil extension over a connected Dedekind base).
 
 *Lean:* `HasGoodModel` in `Suggested.lean` is this predicate over a discrete valuation ring,
@@ -429,7 +429,7 @@ property; the gluing spreads each local model and its marking to an open neighbo
 and their cocycle condition, and checks the mapping property locally on the finite open cover
 (Bosch–Lütkebohmert–Raynaud, §1.4, Proposition 1 and Theorem 3, pp. 18–20). Apply it to the ring
 of integers and the rings of `S`-integers of a number field. *Needs:* 1.4, 1.7, 1.8;
-`AbelianSchemesAndArithmeticModuli:A0.1–A1`; Mathlib `AlgebraicGeometry.Scheme.OpenCover`, `Scheme.GlueData`.
+`AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`; Mathlib `AlgebraicGeometry.Scheme.OpenCover`, `Scheme.GlueData`.
 
 *Lean:* `DedekindExistence` in `Suggested.lean` states the resulting global existence theorem
 for every connected Dedekind scheme and abelian variety over its function field. The base is
@@ -482,7 +482,7 @@ variety `𝒜_s`; that an `S`-flat closed subscheme of `𝒜` smooth over `S` is
 generic fibre, so good reduction of `H` over `S` is the same as the extension of `H` to a smooth
 relative divisor of `𝒜/S`; and that good reduction of `H` at `s` depends only on `H ⊆ A` and
 the local ring at `s`, not on `S` (uniqueness of the model, 1.4 and 1.8). *Needs:* 1.4, 1.8, 1.9;
-`AbelianSchemesAndArithmeticModuli:A0.1–A1`; FiniteFlatGroupsAndIntegralPadicHodgeTheory
+`AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 §R07.1.20; AlgebraicModuliForArithmeticGeometry §5.4; Mathlib `AlgebraicGeometry.Scheme.Hom.image`,
 `Scheme.Hom.imageι`, `Scheme.Hom.smoothLocus`, `AlgebraicGeometry.Smooth`, `Flat`;
 Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`
@@ -592,7 +592,7 @@ affine charts.
 
 ### Dependencies
 
-Mathlib's scheme-morphism classes and `Over.pullback`; `AbelianSchemesAndArithmeticModuli:A0.1–A1`
+Mathlib's scheme-morphism classes and `Over.pullback`; `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`
 for abelian schemes over a base; SchemeAndStackFoundations §§0.16, 0.20–0.21 (excellent rings) and §§4.11–4.13
 (modifications) for 1.7; ReductiveGroupsPartII RG2.3.2 is a sibling, not an input: its
 locally-finite-type Néron models of tori share the mapping property of 1.1 and are compared with
@@ -3709,13 +3709,14 @@ Let `R` be a discrete valuation ring and `W` a minimal integral Weierstrass mode
 curve `E` over `K`. Prove `EquationGoodComparison`: Mathlib's `WeierstrassCurve.HasGoodReduction R W`
 (the multiplicative valuation of the discriminant is `1`, that is, `ord(Δ) = 0`; equivalently
 `hasGoodReduction_iff_isElliptic_reduction`) holds if and only if the smooth proper Weierstrass
-scheme of `W` over `R` (ModularCurves Layer 1 and `AbelianSchemesAndArithmeticModuli:A0.1–A1`) is an
+scheme of `W` over `R` (ModularCurves Layer 1 and `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`) is an
 abelian scheme, if and only if `E` has good reduction in the sense of 1.8; the scheme-level
 property is independent of the chosen minimal model (Bosch–Lütkebohmert–Raynaud, §1.5,
 pp. 20–23). The smooth-locus comparison 2.7 is stated over an arbitrary discrete valuation
 ring, so it is applied over `R` itself, with no passage to a larger residue field.
 *Needs:* 1.8, 2.7; Mathlib `WeierstrassCurve.HasGoodReduction`,
-`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1.
+`hasGoodReduction_iff_isElliptic_reduction`; EllipticCurves Layer 4; ModularCurves Layer 1;
+AbelianSchemesAndArithmeticModuli §§A0.1 (abelian schemes) and A1.6 (relative elliptic equivalence).
 
 *Lean:* `EquationGoodComparison` in `Suggested.lean` states these equivalences for every DVR
 and minimal elliptic equation. It expresses the abelian-scheme model as an object of
@@ -4093,7 +4094,7 @@ good) is the `N = 3`, `k = 𝔽₂` instance used by the abelian-surface modular
 All earlier layers; ReductiveGroups Layer 4; EllipticCurves Layers 1 and 4; ModularCurves
 Layer 1; StableReduction Layer 7; SchemeAndStackFoundations §3.8;
 ArithmeticGaloisRepresentations §§2.1–2.5, 3.1–3.7, 6.1–6.2,
-§6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**; `AbelianSchemesAndArithmeticModuli:A0.1–A1`,
+§6.3 **The Tate curve**/**Local Euler factors**, §6.6 **Serre's wild bound**; `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`,
 `A3`, `A4.4`; CrystallineCohomology CR.2.1, CR.2.3, CR.3.4;
 SmoothRepresentationsOfLocalGroups SR.5.2, `classical-llc-normalization`;
 Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems.
@@ -4352,7 +4353,7 @@ It leaves to other roadmaps, and consumes from them:
   The quotient by the period lattice belongs to 3.14 here; polarised algebraisation
   uses AbelianSchemesAndArithmeticModuli A4.8. Finite analytic isogeny quotients do not
   supply a quotient by an infinite lattice.
-- **AbelianSchemesAndArithmeticModuli** A0.1–A1 (abelian schemes over a base, rigidity, homomorphisms,
+- **AbelianSchemesAndArithmeticModuli** A0.1–A0.3, A1 (abelian schemes over a base, rigidity, homomorphisms,
   products), A2 (the dual abelian scheme and the Poincaré biextension) and A3 (finite flat
   torsion, isogenies and the Weil pairing), together with A4.1,
   A4.5, A4.3 and A4.2 (integral Tate modules, the minimal
@@ -4502,7 +4503,7 @@ lattice theory.
 
 ## Exact supplier contracts
 
-The library pins are Mathlib `1b1ccf4b` and Tau Ceti `2fd255d9`.
+The library pins are Mathlib `9a422c5b` and Tau Ceti `f98bd9c3`.
 Roadmap section contracts describe the requested mathematics independently of implementation.
 
 ### From Mathlib
@@ -4536,7 +4537,7 @@ on which the canonical morphism is an isomorphism; this is the input for 3.3.
 
 The declarations listed under "Already in Tau Ceti" above, with these contracts:
 `TauCeti.AlgebraicGeometry.AbelianVariety` is over a field and supplies the generic fibre; abelian schemes over a
-base are `AbelianSchemesAndArithmeticModuli:A0.1–A1`. `TauCeti.Model` carries a flat finitely presented
+base are `AbelianSchemesAndArithmeticModuli:A0.1–A0.3, A1`. `TauCeti.Model` carries a flat finitely presented
 model with a generic-fibre marking over `Spec R`; `Model.subsingleton_iso` needs a separated
 target; `ext_of_genericFiberι_eq` needs a flat source and a separated target over `Spec R`.
 `componentGroupScheme` and `identityComponentSpec` require an affine finite-type group over an
@@ -4555,7 +4556,11 @@ the formal group. `tateCurve` is the Tate curve over `ℤ⟦q⟧`; `tateModuleGa
 the Galois representation on `T_ℓ(E)`.
 The abelian-variety carrier and base change are in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; its rigidity supplier is
-`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `AbelianVariety/Hom/Rigidity.lean`.
+`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` in `Rigidity/GroupScheme.lean`.
+The abelian-scheme carrier of AbelianSchemesAndArithmeticModuli A0.1 is
+`TauCeti.AlgebraicGeometry.AbelianScheme`, in `TauCeti/AlgebraicGeometry/AbelianScheme/Basic.lean`:
+a group object of `Over S` whose structure morphism is proper and smooth with geometrically
+connected fibres.
 `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`, in
 `TauCeti/AlgebraicGeometry/AbelianVariety/Isogeny/Basic.lean`, is the predicate that the underlying
 scheme morphism of a homomorphism is finite and surjective; it includes inseparable isogenies,
@@ -4571,7 +4576,7 @@ For a symmetric nondegenerate integral lattice, use
 `TauCeti.IntegralLattice.discriminantPairing` and `discriminantPairing_mk` in
 `TauCeti/LinearAlgebra/IntegralLattice/Discriminant/Bilinear.lean`;
 `TauCeti.IntegralLattice.rankOneClass` and `TauCeti.IntegralLattice.discriminantPairing_zsmul_rankOneClass`
-in `TauCeti/LinearAlgebra/IntegralLattice/RankOne.lean` pin the positive rank-one
+in `TauCeti/LinearAlgebra/IntegralLattice/RankOne/Discriminant.lean` pin the positive rank-one
 value `kl/(2m)` modulo integers for `m : ℤ` with `m ≠ 0`: its lattice is `⟨2m⟩`,
 not `⟨m⟩`. Thus at `m = 2` its generator has self-pairing `1/4`, whereas the scalar
 pairing `rankOne 5` in 4.3 has coefficient `5` and inverse value `1/5`.
@@ -4718,7 +4723,8 @@ finitely presented and universal-global-functions hypotheses; §§C3.2f.1–C3.2
 `picardZeroSheaf` and `picardZeroCriterion` for fibrewise Picard identity components. Sections 3.8–3.9 here
 establish the stronger separated semi-abelian curve case and its Néron comparison.
 AbelianSchemesAndArithmeticModuli A0.1 supplies abelian schemes over bases, A1 supplies
-products and rigidity, A2 supplies dual abelian schemes and Poincaré biextensions,
+products and rigidity, and its A1.6 the equivalence between abelian schemes of relative dimension
+one and elliptic curves over a base, used in 6.5; A2 supplies dual abelian schemes and Poincaré biextensions,
 and A3 supplies isogenies, finite flat quotients, Cartier-dual kernels and Weil pairings.
 Its A4.1, A4.2, A4.3, A4.5 and A4.10 supply integral Tate modules, universal vector
 extensions, degree-one de Rham cohomology, Barsotti–Tate towers and ordinary coordinates,
