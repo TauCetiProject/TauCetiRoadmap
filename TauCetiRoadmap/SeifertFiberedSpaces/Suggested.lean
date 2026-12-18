@@ -99,13 +99,14 @@ theorem eulerChar_eq_mul_of_isOrbifoldCover [TauCeti.FiniteCWType X] [TauCeti.Fi
   sorry
 
 /-- **The teardrop and the spindles are bad** (§1.5): a cone orbifold structure on the `2`-sphere
-with one cone point, or with two cone points of distinct orders, is covered by no surface without
-cone points. -/
+with one cone point, or with two cone points of distinct orders, is covered by no compact connected
+surface without cone points. -/
 theorem not_isOrbifoldCover_of_sphere (Q : ConeOrbifold Y)
     (hY : Nonempty (Y ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     (hQ : (∃ y, Q.conePoints = {y}) ∨
       ∃ y z, Q.conePoints = {y, z} ∧ Q.order y ≠ Q.order z)
     (Z : Type u) [TopologicalSpace Z] [ChartedSpace (EuclideanHalfSpace 2) Z]
+    (hZ : TauCeti.IsCompactConnectedSurface Z)
     (Qt : ConeOrbifold Z) (hQt : ∀ z, Qt.order z = 1) (p : Z → Y) (B : Finset Y) (e : Z → ℕ) :
     ¬ IsOrbifoldCover Qt Q p B e := by
   sorry
@@ -144,9 +145,8 @@ theorem fiber_orderOf_eq_zero_and_normal {M : Type*} [TopologicalSpace M]
 
 /-- **The Seifert fibre space theorem for Haken manifolds** (§6.1; Waldhausen): a compact
 connected orientable Haken `3`-manifold, closed or with boundary, whose fundamental group has an
-infinite cyclic normal subgroup is Seifert fibred. Tau Ceti's Haken predicate asks for an
-incompressible surface that is not a disc, which leaves out, among the manifolds of §6.1, only the
-solid torus. -/
+infinite cyclic normal subgroup is Seifert fibred. Tau Ceti's Haken predicate accepts a properly
+embedded disc as its surface, so for `M` with nonempty boundary it asks only for irreducibility. -/
 theorem isSeifertFibered_of_normal_zpowers_of_isHaken {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
     [TauCeti.Orientable (𝓡∂ 3) M] (hM : TauCeti.IsCompactConnectedThreeManifold M)

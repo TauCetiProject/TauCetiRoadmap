@@ -125,9 +125,12 @@ under the hypothesis of geometrization. Layer 7 treats finite covers and separab
   convention above) and *bad* otherwise.
 - **Sufficiently large.** A compact Seifert fibred `M` is *sufficiently large* when
   `TauCeti.IsPossiblyNonorientableHakenThreeManifold M` holds: `M` is irreducible and contains a
-  properly embedded bicollared incompressible surface that is not a sphere or a disc
-  (`TauCeti.IsHakenSurfaceEmbedding`). This is Calegari–Freedman–Walker's Definition 4.10, with the
-  irreducibility that their standing hypotheses supply.
+  properly embedded bicollared compact surface, injective on `π₁`, that has nonempty boundary or
+  infinite `π₁` (`TauCeti.IsHakenSurfaceEmbedding`). The frontier in `M` of a small half-ball
+  around a point of `∂M` is such a surface, a disc, so every irreducible `M` with `∂M ≠ ∅`, the
+  solid torus included, is sufficiently large. For closed orientable `M` this is Calegari–Freedman–Walker's
+  Definition 4.10, with the irreducibility that their standing hypotheses supply; for `∂M ≠ ∅`
+  their definition excludes discs and this one does not.
 - **`I`-bundles.** An `I`-bundle over a compact surface `F` is a map `p : N → F` such that every
   point of `F` lies in the base set of a Mathlib `Trivialization (Set.Icc (0 : ℝ) 1) p`. Its
   *horizontal boundary* `∂ₕN` is the union of the endpoints of the fibres, a double cover of `F`;
@@ -246,9 +249,9 @@ are `T²`, the Klein bottle `K`, `S²(2, 2, 2, 2)`, `S²(3, 3, 3)`, `S²(2, 4, 4
 band and `D²(2, 2)`. Route: `π₁ᵒʳᵇ(S²(p, q))` is cyclic of order `d = gcd(p, q)` and `π₁ᵒʳᵇ(S²(p))` is trivial
 (§1.3), so the loop `c` around a cone point of order `q > d` (with `q = p` and `d = 1` for the
 teardrop) has order dividing `d`. For a manifold cover attached to a finite-index subgroup
-`H` (§1.4), the local degree over that cone point is the index of `g⁻¹Hg ∩ ⟨c⟩` in `⟨c⟩`, which
-divides `d`, so the preimage has order `q/d > 1`: a cone point survives. The lists are arithmetic
-on `Σ (1 − 1/mᵢ)`.
+`H` (§1.4), the local degree `ℓ` over that cone point is the index of `g⁻¹Hg ∩ ⟨c⟩` in `⟨c⟩`,
+which divides `d`, so the preimage has order `q/ℓ ≥ q/d > 1`: a cone point survives. The lists
+are arithmetic on `Σ (1 − 1/mᵢ)`.
 
 **Checks.**
 - The teardrop `S²(p)` has `χ° = 1 + 1/p > 0` but no cover by `S²` of degree `d`: that would need
@@ -319,8 +322,8 @@ torsion-free subgroup of finite index, orientation preserving after intersecting
 **Checks.**
 - `S²(2, 2, 2, 2)` is covered by `T²` with degree `2`, and `P²(2, 2)` by `T²` with degree `4`.
 - `D²(2, 3)` has `π₁ᵒʳᵇ = ℤ/2 ∗ ℤ/3 ≅ PSL(2, ℤ)`; the map to `ℤ/2 × ℤ/3` has kernel free of rank
-  `2` and index `6`, a manifold cover with `χ = 6 · (1 − 1/2 − 2/3) = −1`, a once-holed torus or
-  thrice-holed sphere.
+  `2` and index `6`, a manifold cover with `χ = 6 · (1 − 1/2 − 2/3) = −1`; the boundary loop maps
+  to an element of order `6`, so the cover has one boundary circle and is the once-holed torus.
 
 *Needs:* §§1.3–1.6; ResidualFinitenessAndSubgroupSeparability §3.3 (Selberg's lemma);
 FreeGroupsAndLimitGroups §§4.7, 4.9 (the Bass–Serre tree and fixed points of finitely generated
@@ -440,29 +443,33 @@ is homotopic to a fibre-preserving homeomorphism. Prove moreover, by the bounded
 `f` is isotopic to a fibre-preserving homeomorphism when `∂M ≠ ∅`.
 
 Route, `∂M ≠ ∅` (topological, giving isotopies). Then `M` is irreducible with incompressible
-boundary (GeometricTopology §8.4, the irreducibility bullet; the boundary tori are incompressible
-since the fibre has infinite order, §2.2), and its base `Q` is not a disc with at most one cone
-point, an annulus, a Möbius band or `D²(2, 2)`. Choose disjoint properly embedded arcs `α₁, …, α_s`
-in `Q`, avoiding the cone points, cutting `Q` into discs with at most one cone point and none of
-them cutting off a disc without cone points. The vertical annuli `Aᵢ` over them are essential:
-incompressible as the fibre has infinite order, and not boundary parallel since a boundary
-parallel vertical annulus lies over an arc cutting off a disc without cone points (Hatcher [Hat],
-Proposition 1.14). For a homeomorphism `f`, the annulus `f(A₁)` is essential, hence isotopic to a
-vertical or a horizontal annulus of `N` (GeometricTopology §8.4, the bullet on essential surfaces);
-a horizontal annulus has `χ = 0 = n χ°(Q_N)` (§3.1), which the excluded bases are exactly the bases
-with `χ° = 0` and nonempty boundary rule out, so `f(A₁)` is isotopic to a vertical annulus. Cut along
-`A₁` and `f(A₁)` and repeat with `A₂` in the cut manifolds, which are again Seifert fibred with the
-annuli vertical in their boundary. After the `s` steps `f` carries `∪ Aᵢ` onto a union of vertical
-annuli; isotope `f` near `∪ Aᵢ` and then near `∂M` to be fibre-preserving there (a homeomorphism of
-annuli or tori carrying fibre slopes to fibre slopes is isotopic, rel the curves already arranged,
-to a fibre-preserving one, GeometricTopology §1.7.2). The complementary pieces are fibred solid
-tori, and a homeomorphism of fibred solid tori that is fibre-preserving on the boundary carries
-meridians to meridians, hence is isotopic rel boundary to a fibre-preserving one: extend the
-boundary map radially in the model `V(p, q)`, and note that two homeomorphisms of a solid torus
-agreeing on the boundary are isotopic rel boundary (an innermost-disc argument makes them agree on
-a meridian disc, GeometricTopology §8.1, and Alexander's coning trick on the remaining ball). This
-proves Theorem 3.9 with isotopy, and, applied to the identity of `M` with two fibrations, Theorem
-3.8 for `∂M ≠ ∅`: two fibrations are then isotopic.
+boundary (GeometricTopology §8.4, the irreducibility bullet; the boundary tori and Klein bottles are
+incompressible since the fibre has infinite order, §2.2), and its base `Q` is not a disc with at
+most one cone point, an annulus, a Möbius band or `D²(2, 2)`. Choose disjoint properly embedded arcs
+`α₁, …, α_s` in `Q`, avoiding the cone points, cutting `Q` into discs with at most one cone point
+and none of them cutting off a disc without cone points. The vertical annuli `Aᵢ` over them are
+essential: incompressible as the fibre has infinite order, and not boundary parallel since a
+boundary parallel vertical annulus lies over an arc cutting off a disc without cone points (Hatcher
+[Hat], Proposition 1.14). For a homeomorphism `f`, the annulus `f(A₁)` is essential, hence isotopic
+to a vertical or a horizontal annulus of `N` (GeometricTopology §8.4, the bullet on essential
+surfaces); a horizontal annulus has `χ = 0 = n χ°(Q_N)` (§3.1), which the excluded bases are exactly
+the bases with `χ° = 0` and nonempty boundary rule out, so `f(A₁)` is isotopic to a vertical
+annulus. Cut along `A₁` and `f(A₁)` and repeat with `A₂` in the cut manifolds, which are again
+Seifert fibred with the annuli vertical in their boundary. After the `s` steps `f` carries `∪ Aᵢ`
+onto a union of vertical annuli; isotope `f` near `∪ Aᵢ` and then near `∂M` to be fibre-preserving
+there. Every boundary torus or Klein bottle of `M` contains an end of some `Aᵢ` (a boundary circle
+of `Q` missed by the arcs would bound one of the discs, which would then be all of `Q`), and a
+homeomorphism of annuli, tori or Klein bottles that carries these fibres to fibres is isotopic, rel
+them, to a fibre-preserving one: cut along them into annuli, where a homeomorphism fixing the
+boundary is isotopic rel boundary to a power of the twist about the core, which preserves the
+circles parallel to the core (`Mod(annulus) ≅ ℤ`, GeometricTopology §1.7.2). The complementary
+pieces are fibred solid tori, and a homeomorphism of fibred solid tori that is fibre-preserving on
+the boundary carries meridians to meridians, hence is isotopic rel boundary to a fibre-preserving
+one: extend the boundary map radially in the model `V(p, q)`, and note that two homeomorphisms of a
+solid torus agreeing on the boundary are isotopic rel boundary (an innermost-disc argument makes
+them agree on a meridian disc, GeometricTopology §8.1, and Alexander's coning trick on the remaining
+ball). This proves Theorem 3.9 with isotopy, and, applied to the identity of `M` with two
+fibrations, Theorem 3.8 for `∂M ≠ ∅`: two fibrations are then isotopic.
 
 Route, `M` closed with infinite `π₁` (Scott, §3). Outside the listed cases the base is good with
 `χ° < 0`, or is `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`, or has `χ° = 0` and `e(M) ≠ 0`, so by
@@ -571,8 +578,11 @@ essential-surface bullets).
 ### 3.2 Sufficiently large Seifert fibred spaces
 
 Prove: a compact orientable irreducible Seifert fibred `M` with `∂M ≠ ∅` is sufficiently large
-unless it is a solid torus; a closed orientable irreducible Seifert fibred `M` is sufficiently
-large exactly when `e(M) = 0` and `π₁(M)` is infinite, or its base is not `S²` with at most three
+(Conventions) and, unless it is a solid torus, contains an essential surface other than a disc: a
+vertical annulus over an arc of the base that cuts off no disc without cone points (§3.1,
+Proposition 1.14), and such an arc exists unless the base is a disc with at most one cone point; a
+closed orientable irreducible Seifert fibred `M` is sufficiently large exactly when `e(M) = 0` and
+`π₁(M)` is infinite, or its base is not `S²` with at most three
 cone points and not `P²` with at most one cone point (Hatcher [Hat], p. 39). Route: vertical
 incompressible tori lie over essential two-sided curves of the base, which exist exactly outside
 the listed bases (§3.1, Proposition 1.14); horizontal incompressible surfaces exist exactly when
@@ -601,9 +611,9 @@ orientable `I`-bundle, `F × I` or `F ×~ I`; `∂ₕN → F` is the correspondi
 `p_* : π₁(N) → π₁(F)` is an isomorphism; `∂ₕN` is incompressible in `N` unless `F` is a disc, a
 sphere or `P²`, because `π₁(∂ₕN) → π₁(N)` is the inclusion of an index-two or index-one subgroup
 (Hatcher, proof of Proposition 1.14); `N` is the mapping cylinder of `∂ₕN → F`. Prove that the
-`I`-bundles over the annulus, the Möbius band, the torus and the Klein bottle are Seifert fibred:
-the solid torus `A × I`, the solid torus `Mb ×~ I` with the fibration `M(0, 1; 1/2)`, `T² × I` and
-`K̃` (Hatcher, Lemma 1.16 and its proof).
+orientable `I`-bundles over the annulus, the Möbius band, the torus and the Klein bottle are Seifert
+fibred: the solid torus `A × I`, the solid torus `Mb ×~ I` with the fibration `M(0, 1; 1/2)`,
+`T² × I` and `K̃` (Hatcher, Lemma 1.16 and its proof).
 
 **Checks.**
 - `P² ×~ I` is `ℝP³` minus a ball, with `∂ₕ = S²`; a sphere is not an incompressible surface in the
@@ -703,20 +713,30 @@ orbifold homeomorphism of `Q` and a sign recording whether it preserves the fibr
 fibre-preserving homeomorphism either preserves the orientations of base and fibre or reverses
 both (when both are orientable). A class in the kernel of the map from fibre-preserving mapping
 classes to orbifold mapping classes of `Q` is represented by a homeomorphism covering the identity
-of `Q`, which carries every fibre to itself with one and the same degree `±1`; this sign is defined
-whether or not the fibres are coherently orientable, and it is a homomorphism on the kernel.
-Prove that its kernel, the classes preserving the orientation of every fibre, is generated by
-*vertical twists*: twists along vertical tori over two-sided curves of `Q` and along vertical
-annuli over properly embedded arcs of `Q`, the latter being the arcs of Dehn twists (ADTs) of
-Calegari–Freedman–Walker §6.3, which twist positively at one end of the annulus and negatively at
-the other. The whole kernel is generated by the vertical twists and any one class of degree `−1`,
-when there is one.
+of `Q`, which carries every fibre to itself with one and the same degree `±1`. This sign is
+constant along isotopies through homeomorphisms covering the identity of `Q`. It is defined on the
+kernel, and is a homomorphism there, when the fibres are coherently orientable (it records whether
+the fibre orientation is preserved) or when `M` is orientable (in a product chart a homeomorphism
+covering the identity of `Q` preserves the orientation of `M` exactly when it has degree `+1` on
+the fibres, so the sign is the orientation character of `M`). For nonorientable `M` whose fibres are
+not coherently orientable it is not defined on the kernel (Checks). When the fibres are coherently
+orientable, prove that the kernel of the sign, the classes preserving the fibre orientation, is
+generated by *vertical twists*: twists along vertical tori over two-sided curves of `Q` and along
+vertical annuli over properly embedded arcs of `Q`, the latter being the arcs of Dehn twists (ADTs)
+of Calegari–Freedman–Walker §6.3, which twist positively at one end of the annulus and negatively at
+the other. The whole kernel is then generated by the vertical twists and any one class of degree
+`−1`, when there is one.
 
 **Checks.**
 - For `M = S¹ × Σ₂` the reflection `(θ, x) ↦ (θ̄, x)` covers the identity of `Σ₂` and sends the
   fibre class `h` to `−h` in `H₁(M; ℤ)`, while every vertical twist acts on `H₁(M; ℤ)` by
   `x ↦ x + (x · c) h` and fixes `h`: it lies in the kernel but not in the subgroup generated by
   vertical twists, so the sign cannot be dropped.
+- For `M = K × S¹` over `T²`, with `K = [0, 1] × S¹ / (0, θ) ∼ (1, −θ)` and fibres
+  `{t} × S¹ × {b}` (not coherently orientable), the fibre-preserving homeomorphisms
+  `Φ_s(t, θ, b) = (t + s, θ, b)` join the identity to `Φ_1(t, θ, b) = (t, −θ, b)`, which covers the
+  identity of `T²` with degree `−1` on every fibre: the trivial class of the kernel has
+  representatives of both signs.
 
 *Needs:* §2.1; GraphManifolds §§2.1, 2.4; GeometricTopology §1.7.2.
 
@@ -942,30 +962,55 @@ sections.
   torsion-free groups, and such a free product has no infinite cyclic normal subgroup (on its
   Bass–Serre tree, FreeGroupsAndLimitGroups §§4.7, 4.9, `z` would fix the whole tree, whose edge
   groups are trivial, or translate along an invariant line, which needs factors of order `2`). If
-  `∂M` is incompressible, `M` is aspherical (GeometricTopology §8.1) and collapses onto a
-  `2`-complex (GeometricTopology §11.2), so `π₁(M)` has cohomological dimension at most `2`. For a
-  boundary component `S`, a subgroup `L` of index at most two in `π₁(S)` centralizes `z`; as
-  `⟨z⟩ × L` would have cohomological dimension `3`, some `zᵏ ≠ 1` lies in `L` and is central
-  there, so `S` is a torus. Take `k` common to all boundary tori. The double `DM` along `∂M` is
+  `∂M` is incompressible, `M` is aspherical (GeometricTopology §8.1) and triangulable
+  (GeometricTopology §11.2), and it collapses onto a `2`-dimensional subcomplex (derived here:
+  remove the `3`-simplices one at a time, each through a free `2`-face, which exists while
+  `3`-simplices remain because `M` is connected with nonempty boundary). So `π₁(M)` has geometric,
+  hence cohomological, dimension at most `2` (FinitenessAndDualityOfGroups §5.2). A boundary
+  component `S` is not a sphere, `M` being irreducible and not a ball; a subgroup `L` of index at
+  most two in `π₁(S)` centralizes `z`. If `⟨z⟩ ∩ L = 1`, then `⟨z⟩ × L` is the fundamental group
+  of the closed aspherical `S¹ × S'`, `S'` the cover of `S` with group `L`, so it has
+  cohomological dimension `3` (FinitenessAndDualityOfGroups §§6.2 and 6.6) and is not a subgroup
+  of `π₁(M)` (FinitenessAndDualityOfGroups §2.3). So some `zᵏ ≠ 1` lies in `L` and is central
+  there, and `S` is a torus. Take `k` common to all boundary tori. The double `DM` along `∂M` is
   closed, irreducible (innermost discs, GeometricTopology §8.1) and Haken, and `⟨zᵏ⟩`, which lies
   in every boundary torus subgroup, is normal in `π₁(DM)` (GraphsOfSpaces §6.2). Once `DM` is
   Seifert fibred, the incompressible tori `∂M` are vertical or horizontal in it (GeometricTopology
   §8.4, the essential-surface bullet); cutting along vertical tori leaves Seifert fibred pieces,
   and a horizontal torus cuts `DM` into `I`-bundles over the torus or the Klein bottle
-  (GraphManifolds §2.8), which are Seifert fibred (§3.3).
+  (GraphManifolds §2.8), orientable as `DM` is, which are Seifert fibred (§3.3).
 - *A surface relative to `⟨z⟩`.* Let `M` be closed and `F ⊂ M` a closed two-sided incompressible
   surface of positive genus. `π₁(M)` acts on the Bass–Serre tree dual to `F` (GraphsOfSpaces §6.2;
-  FreeGroupsAndLimitGroups §§4.7, 4.9), and the fixed subtree or the axis of `z` is invariant,
-  `⟨z⟩` being normal. If `z` fixes a vertex, it fixes the whole tree, so a power `zᵏ ≠ 1` lies in a
-  conjugate of `π₁(F)` and generates a normal subgroup there, and `F` is a torus (§2.2: the
-  orbifold group of a compact orbifold with `χ° < 0` has no nontrivial normal cyclic subgroup).
-  Otherwise the tree is the axis of `z`, `π₁(F)` is normal in `π₁(M)` with quotient `ℤ` or
-  `ℤ/2 ∗ ℤ/2`, and `z`, a translation of the axis, centralizes `π₁(F)`. So the monodromy of the
-  bundle, or the two involutions of the semi-bundle, generate a finite subgroup of
-  `Out(π₁(F)) ≅ Mod±(F)` (TeichmullerGeometry §5.4), Nielsen realization (TeichmullerGeometry
-  §8.2) realizes it by periodic diffeomorphisms of `F`, the corresponding mapping torus or
-  semi-bundle has the same fundamental group and is Seifert fibred by the orbits, and Waldhausen's
-  theorem (GeometricTopology §8.3) makes `M` homeomorphic to it.
+  FreeGroupsAndLimitGroups §§4.7, 4.9), and the fixed subtree or the axis of `z` is invariant, `⟨z⟩`
+  being normal. If `z` fixes a vertex, it fixes the whole tree, so a power `zᵏ ≠ 1` lies in a
+  conjugate of `π₁(F)` and generates a normal subgroup there, and `F` is a torus (§2.2: the orbifold
+  group of a compact orbifold with `χ° < 0` has no nontrivial normal cyclic subgroup). Otherwise the
+  tree is the axis of `z`, `π₁(F)` is normal in `π₁(M)` with quotient `ℤ` or `ℤ/2 ∗ ℤ/2`, and `z`, a
+  translation of the axis, centralizes `π₁(F)`. So the monodromy of the bundle, or the two
+  involutions of the semi-bundle, generate a finite subgroup of `Out(π₁(F))`. If `F` has genus at
+  least two, `Out(π₁(F)) ≅ Mod±(F)` (TeichmullerGeometry §5.4), Nielsen realization
+  (TeichmullerGeometry §8.2) realizes that subgroup by periodic diffeomorphisms of `F`, and the
+  realizing involutions are free: a fixed point would give an element of order two in `π₁(M)`, which
+  is torsion free, `M` being closed and aspherical (GeometricTopology §8.1;
+  FinitenessAndDualityOfGroups §§2.7 and 6.6). The corresponding mapping torus or semi-bundle is
+  Seifert fibred by the orbits, and it has the same fundamental group, because `π₁(F)` has trivial
+  centre, so that an extension of `ℤ` or `ℤ/2 ∗ ℤ/2` by `π₁(F)` is determined by its outer action.
+  Waldhausen's theorem (GeometricTopology §8.3) makes `M` homeomorphic to it. If `F` is a torus and
+  the quotient is `ℤ`, `π₁(M) ≅ ℤ² ⋊_A ℤ` with `A ∈ GL₂(ℤ)` of finite order, and `M` is
+  homeomorphic, by Waldhausen's theorem, to the mapping torus of the linear map `A`, which is
+  Seifert fibred by the orbits. If `F` is a torus and the quotient is `ℤ/2 ∗ ℤ/2`, `F` separates `M`
+  and `π₁(M) = A₁ ∗_{ℤ²} A₂`, each `Aᵢ` torsion free and containing `ℤ² = π₁(F)` with index two. No
+  `Aᵢ` is abelian, as half lives, half dies for its side of `F` (GraphManifolds §1.2) leaves
+  `H₁(F; ℚ) → H₁(Aᵢ; ℚ)` with image of dimension one, and an involution acting by `−I` or by the
+  swap `[[0, 1], [1, 0]]` gives a split extension, which has torsion; so `Aᵢ` is the Klein bottle
+  group `π₁(K̃)`, its involution acting by a reflection with a basis of eigenvectors, the two fibre
+  slopes of `K̃` (§3.4). In such a basis write the two actions as `α = diag(1, −1)` and
+  `β = [[p, q], [r, −p]]`. Then `αβ = [[p, q], [−r, p]]` has finite order and even trace `2p`, so it
+  is `±I` or has order `4`; order `4` forces `p = 0` and `β = ±[[0, 1], [1, 0]]`, whose eigenvectors
+  span a sublattice of index `2`, not all of `ℤ²`. So `β = ±α`, the two copies of `K̃` glued along
+  their boundary tori so as to realize `π₁(M)` (GeometricTopology §1.7.2; GraphsOfSpaces §6.2) have
+  matching fibre slopes, their fibrations glue to a Seifert fibration of the union
+  (GraphManifolds §2.5), and Waldhausen's theorem makes `M` homeomorphic to that union.
 - *Assembly along the JSJ tori.* For closed `M`, let `π₁(M)` act on the tree dual to its JSJ tori
   (GeometricTopology §8.5). If `z` translates along an axis, the tree is that line, there is one
   JSJ torus, and the previous item applies to it. Otherwise `z` fixes the tree and lies in every
@@ -990,9 +1035,10 @@ sections.
   (it is hyperbolic, GeometricTopology §7.3): no contradiction.
 - `T² × I` has normal `ℤ²` and many fibrations; the theorem asserts existence only.
 
-*Needs:* §§2.2, 3.3; GeometricTopology §§8.1, 8.3, 8.3.1, §8.4 (the essential-surface bullet),
-§§8.5, 11.2; GraphManifolds §§1.2, 2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
-TeichmullerGeometry §§5.4, 8.2.
+*Needs:* §§2.2, 3.3, 3.4; GeometricTopology §§1.7.2, 8.1, 8.3, 8.3.1, §8.4 (the essential-surface
+bullet), §§8.5, 11.2; GraphManifolds §§1.2, 2.5, 2.8; GraphsOfSpaces §6.2;
+FreeGroupsAndLimitGroups §§4.7, 4.9; TeichmullerGeometry §§5.4, 8.2;
+FinitenessAndDualityOfGroups §§2.3, 2.7, 5.2, 6.2 and 6.6.
 
 ### 6.2 The general case
 
@@ -1025,9 +1071,9 @@ roadmap takes geometrization as a hypothesis instead.
 
 ### Dependencies
 
-Layers 2–3; AlgebraicTopology §6.4; GeometricTopology §§7.3, 8.1, 8.3, 8.3.1, 8.4, 8.5, 8.6, 11.2;
-GraphManifolds §§1.2, 2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
-TeichmullerGeometry §§5.4, 8.2.
+Layers 2–3; AlgebraicTopology §6.4; GeometricTopology §§1.7.2, 7.3, 8.1, 8.3, 8.3.1, 8.4, 8.5, 8.6,
+11.2; GraphManifolds §§1.2, 2.5, 2.8; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §§4.7, 4.9;
+TeichmullerGeometry §§5.4, 8.2; FinitenessAndDualityOfGroups §§2.3, 2.7, 5.2, 6.2 and 6.6.
 
 ## Layer 7: finite covers and separability
 
@@ -1117,19 +1163,26 @@ ResidualFinitenessAndSubgroupSeparability §§1.2, 2.2, 4.5, 6.1, 7.2, 12.5.
 
 ## Downstream consumers
 
-The consumers below are planned roadmaps outside this one.
-
-- The positivity of the universal pairing in dimension three (Calegari–Freedman–Walker, Theorem A)
-  consumes: `χ°` and its multiplicativity and additivity (§§1.1–1.3), good orbifolds as quotients
-  `Σ/F` (§§1.6–1.7), Lemma 4.12 (§3.1), `I`-bundles and the two fibrations of `K̃` with their
-  gluings (§§3.3–3.4), transverse geometric structures (§4.1), the big centre theorem with its
-  corrected hypothesis (§5.2), the boundary action through `P̃` and ADTs (§5.3), Lemma 6.16 in
-  local and global form and Remark 6.17 (§5.4), and the gluing number with Lemma 6.18 in abstract
-  form (§5.5); it supplies the markings from its JSJ decomposition.
-- The virtual Haken theorem for closed aspherical 3-manifolds (Agol [Ago13], Theorem 9.1) consumes
-  §7.2 (finite covers with `b₁ > 0`, virtually Haken) in its Seifert case, and §7.3.
-- Hempel's theorem that the fundamental groups of compact 3-manifolds are residually finite
-  consumes §7.3 (residual finiteness of Seifert groups).
+- PositivityOfUniversalPairings, the positivity of the universal pairing in dimension three
+  (Calegari–Freedman–Walker, Theorem A), consumes `χ°` and its multiplicativity (§1.2), Lemma 4.12,
+  sufficiently large spaces, `I`-bundles and the two fibrations of `K̃` with their gluings
+  (§§3.1–3.4), fibre-preserving homeomorphisms (§5.1), the big centre theorem with its corrected
+  hypothesis (§5.2), the boundary action through `P̃` and ADTs (§5.3), Lemma 6.16 in local and
+  global form and Remark 6.17 (§5.4), and the gluing number with Lemma 6.18 in abstract form
+  (§5.5); it supplies the markings from its JSJ decomposition.
+- VirtualPropertiesOfThreeManifoldGroups, whose headline is the virtual Haken theorem for closed
+  aspherical 3-manifolds (Agol [Ago13], Theorem 9.1), consumes §7.2 (finite covers with `b₁ > 0`,
+  virtually Haken) in its Seifert case, and §7.3.
+- GeometrizationAndItsConsequences, which proves Hempel's theorem that the fundamental groups of
+  compact 3-manifolds are residually finite, consumes Layer 2 (the fibre subgroup and the
+  invariants read off `π₁`), §3.3 (`I`-bundles), §6.2 (the Seifert fibre space theorem), §7.1
+  (virtual circle bundles) and §7.3 (residual finiteness and LERF of Seifert groups).
+- CharacteristicSubmanifoldsOfThreeManifolds, which owns the `I`-bundle theorem and characteristic
+  submanifold theory, consumes §§2.1–2.2 (base orbifolds and the fibre exact sequence), §3.1
+  (horizontal surfaces), §3.3 (`I`-bundles) and §3.4 (`K̃` and its fibrations).
+- SuturedManifoldsAndTautFoliations consumes §2.2 (the fibre exact sequence) and §3.2 (vertical
+  incompressible tori in closed Seifert fibred spaces) to show that a closed manifold it builds is
+  not Seifert fibred.
 
 ## Scope and ownership
 
@@ -1157,8 +1210,8 @@ with three cone points (GeometricTopology §8.4); the eight model geometries, th
 closed orientable Seifert fibred spaces with the six Seifert geometries by `χ°` and the Euler
 number, its converse, the uniqueness of the geometry and its determination by `π₁`, and the
 statement of geometrization (GeometricTopology §8.6); the `I`-bundle theorem (Hempel, Theorem
-10.5) and characteristic submanifold theory, planned outside this roadmap; Seifert pieces with
-boundary, boundary sections, the
+10.5) and characteristic submanifold theory (CharacteristicSubmanifoldsOfThreeManifolds, which
+consumes this roadmap); Seifert pieces with boundary, boundary sections, the
 relative Euler number, Neumann invariants and their classification, the `π₁` presentation, `H₁`,
 the fibre subgroup of an oriented Seifert piece, the horizontal-surface criterion, graph
 manifolds, plumbing and Waldhausen's classification of
@@ -1241,7 +1294,8 @@ finite subgroups of `Mod±(F)` by finite groups of diffeomorphisms).
 Conventions 1, 3–8; §1.1 (intersection numbers on tori), §1.2 (half lives, half dies, for torus
 boundary), §1.3 (gluing
 along tori), §§2.1–2.2 (boundary structure, Seifert pairs), §2.4 (relative Euler number, change of
-section, filling), §2.3 (sections over a base with boundary), §2.5 (additivity), §2.6
+section, filling), §2.3 (sections over a base with boundary), §2.5 (additivity; Seifert fibrations
+glue along tori whose fibre slopes match), §2.6
 (classification relative to sections, the Hatcher dictionary), §2.7 (`π₁`, the fibre subgroup,
 `H₁`, `|H₁| = |e| ∏ αᵢ`, Euler number under covers), §2.8 (horizontal surfaces exist exactly when
 `e = 0`; cut along one, a Seifert space is an `I`-bundle).
@@ -1250,6 +1304,14 @@ section, filling), §2.3 (sections over a base with boundary), §2.5 (additivity
 
 §2.1 (area and covolume), §2.3 (Poincaré's polygon theorem), §2.6 (triangle groups), §4.5 (the
 orbifold area formula), §5.6 (multiplicativity of `χ_orb` for cofinite Fuchsian groups).
+
+### From TauCetiRoadmap.FinitenessAndDualityOfGroups
+
+§2.3 (a subgroup has cohomological dimension at most that of the group), §2.7 (a group of finite
+cohomological dimension over `ℤ` is torsion free), §5.2 (cohomological dimension is at most
+geometric dimension), §6.2 (a duality group of dimension `n` has cohomological dimension `n`),
+§6.6 (the fundamental group of a closed aspherical smooth `n`-manifold is a Poincaré duality group
+of dimension `n`) (§6.1).
 
 ### From TauCetiRoadmap.SurfaceBundlesAndMappingClassGroupsOfSpheres
 
