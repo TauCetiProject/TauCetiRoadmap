@@ -144,15 +144,22 @@ abbrev EvenLGroup (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoratio
 
 /-! ## Layer 7: split formations and the odd L-groups -/
 
-/-- The span of the first `r` rows of a `2r × 2r` matrix: the image of the lagrangian
-`R^r ⊕ 0` under `x ↦ x ᵥ* M`. -/
-def rowsSpan {r : ℕ} (M : Matrix (Fin (r + r)) (Fin (r + r)) R) :
-    Submodule R (Fin (r + r) → R) :=
-  Submodule.span R (Set.range fun i : Fin r => M (Fin.castAdd r i))
+/-- The first `r` rows of a `2r × 2r` matrix. For an isometry `α` of the hyperbolic form these rows
+are the basis of the lagrangian `(R^r ⊕ 0)α`, the image of the standard basis of `R^r ⊕ 0`. -/
+def topRows {r : ℕ} (M : Matrix (Fin (r + r)) (Fin (r + r)) R) : Matrix (Fin r) (Fin (r + r)) R :=
+  M.submatrix (Fin.castAdd r) id
 
-/-- The standard lagrangian `R^r ⊕ 0` of the hyperbolic form. -/
-def standardLagrangian (R : Type u) [Ring R] (r : ℕ) : Submodule R (Fin (r + r) → R) :=
-  Submodule.span R (Set.range fun i : Fin r => (Pi.single (Fin.castAdd r i) 1 : Fin (r + r) → R))
+/-- The square matrix whose rows are the rows of `P` followed by the rows of `Q`. -/
+def stackRows {r : ℕ} (P Q : Matrix (Fin r) (Fin (r + r)) R) :
+    Matrix (Fin (r + r)) (Fin (r + r)) R :=
+  (Matrix.fromRows P Q).submatrix finSumFinEquiv.symm id
+
+/-- Two based lagrangians, given by the rows of `P` and of `Q`, are `X`-simply complementary: the
+rows of `P` and `Q` together form a basis of `R^r ⊕ R^r` whose change-of-basis matrix from the
+standard basis has class in `X`. -/
+def IsSimpleComplement (X : Decoration R) {r : ℕ} (P Q : Matrix (Fin r) (Fin (r + r)) R) : Prop :=
+  ∃ U : GL (Fin (r + r)) R, (U : Matrix (Fin (r + r)) (Fin (r + r)) R) = stackRows P Q ∧
+    AlgebraicK1.mk R (r + r) U ∈ X.carrier
 
 /-- An `X`-simple isometry of the hyperbolic `ε`-quadratic form on `R^r ⊕ R^r`. -/
 structure HyperbolicIsometry (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration R)
@@ -180,15 +187,21 @@ def formationSumMatrix {r s : ℕ} (A : Matrix (Fin (r + r)) (Fin (r + r)) R)
     Matrix (Fin ((r + s) + (r + s))) (Fin ((r + s) + (r + s))) R :=
   (Matrix.fromBlocks A 0 0 B).submatrix (formationShuffle r s) (formationShuffle r s)
 
-/-- The formation `K` is isomorphic to the formation with second lagrangian `rowsSpan M`: an
-`X`-simple isometry of the hyperbolic form preserves the standard lagrangian and carries
-`rowsSpan M` to the second lagrangian of `K`. -/
+/-- The based formation `K` is isomorphic to the based formation whose second lagrangian has basis
+the first `r` rows of `M` (README §7.3; Ranicki, *Algebraic and geometric surgery*, Definition
+12.1). The isomorphism is an `X`-simple isometry `ι` of the hyperbolic form that carries the
+standard lagrangian to itself by an `X`-simple change of basis `A`, and carries the basis of the
+second lagrangian to an `X`-simple change of basis `C` of the basis of the second lagrangian of
+`K`. Both lagrangians thus keep their bases up to `X`-simple change, as in Ranicki's isomorphisms
+of based formations. -/
 def FormationIsoTo {ε : ℤˣ} {X : Decoration R} {r : ℕ} (K : SplitFormation R ε X r)
     (M : Matrix (Fin (r + r)) (Fin (r + r)) R) : Prop :=
-  ∃ ι : HyperbolicIsometry R ε X r,
-    rowsSpan (ι.α : Matrix (Fin (r + r)) (Fin (r + r)) R) = standardLagrangian R r ∧
-    rowsSpan (M * (ι.α : Matrix (Fin (r + r)) (Fin (r + r)) R)) =
-      rowsSpan (K.α : Matrix (Fin (r + r)) (Fin (r + r)) R)
+  ∃ (ι : HyperbolicIsometry R ε X r) (A C : GL (Fin r) R),
+    AlgebraicK1.mk R r A ∈ X.carrier ∧ AlgebraicK1.mk R r C ∈ X.carrier ∧
+    topRows (ι.α : Matrix (Fin (r + r)) (Fin (r + r)) R) =
+      (A : Matrix (Fin r) (Fin r) R) * topRows (1 : Matrix (Fin (r + r)) (Fin (r + r)) R) ∧
+    topRows (M * (ι.α : Matrix (Fin (r + r)) (Fin (r + r)) R)) =
+      (C : Matrix (Fin r) (Fin r) R) * topRows (K.α : Matrix (Fin (r + r)) (Fin (r + r)) R)
 
 /-- A formation with its rank, the generators of the odd L-group. -/
 abbrev SomeFormation (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration R) :=
@@ -208,16 +221,20 @@ def oddRelations (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration
           x = FreeAddCommGroup.of ⟨r + s, K⟩ - FreeAddCommGroup.of ⟨r, F⟩ -
             FreeAddCommGroup.of ⟨s, G⟩) ∨
       (∃ (r : ℕ) (F : SplitFormation R ε X r),
-          (IsCompl (standardLagrangian R r)
-              (rowsSpan (F.α : Matrix (Fin (r + r)) (Fin (r + r)) R)) ∨
+          (IsSimpleComplement X (topRows (1 : Matrix (Fin (r + r)) (Fin (r + r)) R))
+              (topRows (F.α : Matrix (Fin (r + r)) (Fin (r + r)) R)) ∨
             ∃ β : HyperbolicIsometry R ε X r,
-              IsCompl (standardLagrangian R r)
-                (rowsSpan (β.α : Matrix (Fin (r + r)) (Fin (r + r)) R)) ∧
-              IsCompl (rowsSpan (F.α : Matrix (Fin (r + r)) (Fin (r + r)) R))
-                (rowsSpan (β.α : Matrix (Fin (r + r)) (Fin (r + r)) R))) ∧
+              IsSimpleComplement X (topRows (1 : Matrix (Fin (r + r)) (Fin (r + r)) R))
+                (topRows (β.α : Matrix (Fin (r + r)) (Fin (r + r)) R)) ∧
+              IsSimpleComplement X (topRows (F.α : Matrix (Fin (r + r)) (Fin (r + r)) R))
+                (topRows (β.α : Matrix (Fin (r + r)) (Fin (r + r)) R))) ∧
           x = FreeAddCommGroup.of ⟨r, F⟩)}
 
-/-- The odd L-group `L^X_{2k+1}(R)` for `ε = (-1)^k` (README §7.3). -/
+/-- The odd L-group `L^X_{2k+1}(R)` for `ε = (-1)^k` (README §7.3). Formations are based: both
+lagrangians carry bases, and the isomorphism and boundary relations ask the induced changes of basis
+to have class in `X`, following Ranicki's based formations. This is what the `s`-decorated
+Shaneson statements below need. For `X = h` the basis conditions only ask for invertibility, so the
+relations depend on the lagrangians alone. -/
 abbrev OddLGroup (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration R) :=
   FreeAddCommGroup (SomeFormation R ε X) ⧸ AddSubgroup.closure (oddRelations R ε X)
 
@@ -286,13 +303,23 @@ theorem nonempty_oddLGroup_laurent_neg_one_addEquiv_zmod_two :
 
 /-! ## Layer 13: PL homotopy tori -/
 
-/-- The standard torus `Tⁿ`, as a topological space. -/
+/-- The torus `Tⁿ = ℝⁿ/ℤⁿ`, as a topological space. -/
 abbrev Torus (n : ℕ) : Type := Fin n → AddCircle (1 : ℝ)
 
 /-- The boundaryless Euclidean model in dimension `n`. -/
 abbrev EuclideanModel (n : ℕ) : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n))
     (EuclideanSpace ℝ (Fin n)) :=
   𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+
+/-- The quotient map `ℝⁿ → Tⁿ`. A PL structure on `Tⁿ` for which this map is PL is the standard
+one (README §13.1): local inverses of the quotient map are then PL, being inverses of PL
+homeomorphisms onto open subsets. -/
+def torusQuotient (n : ℕ) : EuclideanSpace ℝ (Fin n) → Torus n :=
+  fun x i => ((x i : ℝ) : AddCircle (1 : ℝ))
+
+/-- The covering `p₂ : Tⁿ → Tⁿ` that squares every coordinate, `x ↦ 2x` in additive notation. -/
+def torusDoubling (n : ℕ) : C(Torus n, Torus n) :=
+  ⟨fun x => (2 : ℕ) • x, continuous_const_smul _⟩
 
 /-- A finite PL covering of a closed PL `n`-manifold `M`: a closed PL `n`-manifold `M'` with a PL
 covering map `M' → M` with finite fibres. -/
@@ -312,19 +339,26 @@ structure FinitePLCover (n : ℕ) (M : Type) [TopologicalSpace M]
 attribute [instance] FinitePLCover.topologicalSpace FinitePLCover.t2Space
   FinitePLCover.compactSpace FinitePLCover.chartedSpace FinitePLCover.hasGroupoid
 
-/-- **Homotopy tori become standard on a finite covering** (README §13.3; Wall, §15A). Two closed
-PL manifolds of dimension `n ≥ 5`, each homotopy equivalent to `Tⁿ`, have finite coverings that are
-PL homeomorphic. Taking `N` to be `Tⁿ` with its standard PL structure, every PL homotopy torus has a
-finite covering, of degree `2ⁿ`, PL homeomorphic to the standard torus. -/
-theorem exists_finitePLCover_plHomeomorph_of_homotopyEquiv_torus {n : ℕ} (hn : 5 ≤ n)
-    (M N : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M]
+/-- **Fake tori become standard on the `2ⁿ`-fold covering** (README §13.3; Wall, §15A). Let `Tⁿ`
+carry its standard PL structure, characterized by the hypothesis that the quotient map `ℝⁿ → Tⁿ`
+is PL. For `n ≥ 5`, every closed PL manifold `M` with a homotopy equivalence `f : M → Tⁿ` has a
+PL covering `M'` of degree `2ⁿ` and a PL homeomorphism `e : M' → Tⁿ` such that `f` composed with the
+covering is homotopic to the doubling covering `p₂` composed with `e`. So `M'` is the covering
+pulled back from `p₂` along `f`, and the lift of `f` to it is homotopic to a PL homeomorphism. -/
+theorem exists_finitePLCover_two_pow_plHomeomorph_torus {n : ℕ} (hn : 5 ≤ n)
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) (Torus n)]
+    [HasGroupoid (Torus n) (PLGroupoid (EuclideanModel n))]
+    (hstd : IsPLMap (EuclideanModel n) (EuclideanModel n) (torusQuotient n))
+    (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [HasGroupoid M (PLGroupoid (EuclideanModel n))]
-    [TopologicalSpace N] [T2Space N] [CompactSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] [HasGroupoid N (PLGroupoid (EuclideanModel n))]
-    (f : ContinuousMap.HomotopyEquiv M (Torus n)) (g : ContinuousMap.HomotopyEquiv N (Torus n)) :
-    ∃ (M' : FinitePLCover n M) (N' : FinitePLCover n N) (e : M'.carrier ≃ₜ N'.carrier),
+    (f : ContinuousMap.HomotopyEquiv M (Torus n)) :
+    ∃ (M' : FinitePLCover n M) (e : M'.carrier ≃ₜ Torus n),
+      (∀ x, (M'.proj ⁻¹' {x}).ncard = 2 ^ n) ∧
       IsPLMap (EuclideanModel n) (EuclideanModel n) e ∧
-        IsPLMap (EuclideanModel n) (EuclideanModel n) e.symm := by
+      IsPLMap (EuclideanModel n) (EuclideanModel n) e.symm ∧
+      ContinuousMap.Homotopic
+        (f.toFun.comp ⟨M'.proj, M'.isCoveringMap.continuous⟩)
+        ((torusDoubling n).comp e.toContinuousMap) := by
   sorry
 
 end TauCetiRoadmap.SurgeryTheory
