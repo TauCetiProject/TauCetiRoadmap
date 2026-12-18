@@ -12,9 +12,7 @@ README §2.1's locally convex compact-finite density is proved at the pinned Tau
 any compact group and continuous orbit maps, and is not restated here. The pin also has the
 orbit-span predicate `Representation.IsGFinite`, its submodule `Representation.gFiniteSubmodule`
 and the Banach case `ContRepresentation.dense_gFiniteSubmodule`.
-Local convexity is expressed on the underlying real space. The topology-free orbit-span
-predicate, its submodule and the Banach density theorem that this extends are a
-CompactGroups Layer 5 gap and are not restated here.
+Local convexity is expressed on the underlying real space.
 
 README §2.2 consumes the reductive centre and Harish-Chandra isomorphisms recorded as a
 LieHighestWeight Layer 9 gap, with Layer 7's raw/dot and translated/ordinary invariant
