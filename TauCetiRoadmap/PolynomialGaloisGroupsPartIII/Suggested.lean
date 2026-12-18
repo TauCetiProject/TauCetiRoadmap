@@ -694,8 +694,8 @@ theorem MvPolynomial.permAlgEquivHom_injective : Function.Injective (permAlgEqui
   rw [this]
 
 /-- **The fixed field of `Sₙ` is `F(s₁, …, sₙ)`** (Lang, Chapter VI, §2, Example 4, p. 272;
-Escofier, §12.5.4, p. 211). The content is in Tau Ceti in the vocabulary of symmetric algebras:
-for a faithful representation `ρ` of a finite group `G`, `Frac(Sym M)` is Galois over
+Escofier, §12.5.4, p. 211, over `ℚ`). The content is in Tau Ceti in the vocabulary of symmetric
+algebras: for a faithful representation `ρ` of a finite group `G`, `Frac(Sym M)` is Galois over
 `Frac(Sym(M)^G)` with group `G`
 (`Representation.isGaloisGroup_fractionRing_symmetricAlgebraInvariants`,
 `TauCeti/RepresentationTheory/SymmetricAlgebra/Galois.lean`), and for the permutation
@@ -768,7 +768,7 @@ theorem hasFullSymmetricGaloisGroup_genericPolynomial :
   sorry
 
 /-- **The theorem of Abel and Ruffini** (Stewart, Theorem 18.16, p. 211; Escofier, §12.5.4,
-p. 211): for `n ≥ 5` no root of the general polynomial in an algebraic closure of
+p. 211, over `ℚ`): for `n ≥ 5` no root of the general polynomial in an algebraic closure of
 `F(a₁, …, aₙ)` is expressible by radicals, over every field. It is derived from
 `irreducible_genericPolynomial` and `hasFullSymmetricGaloisGroup_genericPolynomial`: a root
 expressible by radicals would make the Galois group solvable, and the group is isomorphic to the
