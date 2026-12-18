@@ -3,21 +3,25 @@ import TauCeti.Topology.MetricSpace.Length
 import TauCeti.GroupTheory.TrivialIntersection
 import TauCeti.GroupTheory.Amenable.FreeGroup
 import TauCeti.GroupTheory.SurfaceGroup.Basic
+import TauCeti.AlgebraicTopology.SimplicialComplex.CechRips.Basic
+import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
+import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Distance
 
 /-!
 # Gromov hyperbolic groups: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-few definitions they need; every definition has a real body.
+**This file is not the roadmap.** The roadmap is `README.md`. This file gives suggested forms of
+some of the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`,
+together with the few definitions they need; it is not an exhaustive checklist of the README's
+targets. Every definition has a real body.
 
 The vocabulary (quasi-isometries, geometric actions, Gromov and Rips hyperbolicity, the Gromov
 boundary, hyperbolic groups, quasiconvex subgroups, convergence actions) belongs to
-CoarseGeometryOfGroupsDictionary, which is not yet implemented in Tau Ceti. The definitions below
-that it owns are copied from it verbatim or, where its `Suggested.lean` states none, from its README
-in the form described there; each such docstring names the owning section. The names
-`IsHyperbolicWithGenerators` and `IsHyperbolicGroup` stand for `Group.Generators.IsHyperbolicWith`
-and `Group.IsHyperbolic` of the open Mathlib pull request mathlib4#44339, with the same bodies.
+CoarseGeometryOfGroupsDictionary. The definitions below that it owns are copied from it verbatim
+or, where its `Suggested.lean` states none, from its README in the form described there; each such
+docstring names the owning section. The names `IsHyperbolicWithGenerators` and `IsHyperbolicGroup`
+stand for `Group.Generators.IsHyperbolicWith` and `Group.IsHyperbolic` of the open Mathlib pull
+request mathlib4#44339, with the same bodies.
 
 The boundary is the sequential Gromov boundary at a base point. Its topology is stated through
 visual metrics (README 4.2): `IsVisualMetric` pins the two-sided bound, and the theorems quantify
@@ -27,24 +31,25 @@ with left multiplication on representing sequences.
 
 The headline theorems stated here are, by README section:
 
-* 1.1 the Švarc–Milnor lemma;
-* 2.1 the comparison of `d(p, [x, y])` with `(x|y)_p`;
+* 1.2 the Švarc–Milnor lemma for coarsely geodesic spaces; 1.3 the Cayley graph as a proper
+  geodesic space;
+* 2.1 the comparison of `d(p, [x, y])` with `(x|y)_p`; 2.4 the hyperbolicity of `ℍ` and `ℍⁿ`;
 * 3.2 the Morse lemma; 3.3 quasi-isometry invariance of hyperbolicity; 3.4 local geodesics;
 * 4.1 rays reach every boundary point; 4.2 existence of visual metrics, compactness, and
-  independence of the topology; 4.3 boundary extension of quasi-isometries; 4.5 the boundaries of
-  free groups, of the upper half-plane and of surface groups;
+  independence of the topology; 4.3 boundary extension of quasi-isometries; 4.4 elements of
+  infinite order; 4.5 the boundaries of free groups, of the upper half-plane and of surface groups;
 * 5.1 independence of the generating family; 5.2 Dehn presentations and finite presentability;
   5.3 the word and conjugacy problems; 5.4 contractibility of the Rips complex; 5.5 finitely many
   conjugacy classes of finite subgroups;
-* 6.1 undistorted cyclic subgroups; 6.2 centralizers and `ℤ²`; 6.3 `E(g)`; 6.4 the Tits
-  alternative and nonamenability;
-* 7.1 the uniform convergence action on the boundary; 7.3 Bowditch's characterization;
+* 6.1 undistorted cyclic subgroups; 6.2 centralizers and `ℤ²`; 6.3 `E(g)`; 6.4 nonamenability;
+* 7.1 the uniform convergence action on the boundary; 7.2 infinite subgroups and the Tits
+  alternative; 7.6 Bowditch's characterization;
 * 8.1 quasiconvex iff undistorted; 8.2 intersections and limit sets; 8.3 commensurators; 8.4
   nowhere density;
 * 9.2 finite height and width;
 * 10.1 Gitik's ping-pong; 10.2 free products of conjugates;
-* 11.1 quasi-isometrically embedded vertex groups; 11.2 Bestvina–Feighn for malnormal amalgams;
-  11.3 Mitra's height criterion.
+* 11.1 quasi-isometrically embedded vertex groups; 11.5 Bestvina–Feighn for malnormal amalgams;
+  11.6 Mitra's height criterion.
 -/
 
 noncomputable section
@@ -194,7 +199,16 @@ def IsWordVisualMetric {G ι : Type*} [Group G] (P : Group.Generators G ι) (ε 
   letI := P.normedGroup
   IsVisualMetric (1 : G) ε m
 
-/-- README 1.3: `H` is finitely generated and undistorted in `G`. -/
+/-- README 1.1: the Rips graph of `X` at scale `r`, adjacency being distance at most `r`. -/
+def ripsGraph (X : Type*) [PseudoMetricSpace X] (r : ℝ) : SimpleGraph X :=
+  SimpleGraph.fromRel fun x y => dist x y ≤ r
+
+/-- README 1.1: `X` is `(r, L, C)`-coarsely geodesic: any two points are joined by an `r`-chain of
+length at most `L·d(x, y) + C`. -/
+def IsCoarselyGeodesic (X : Type*) [PseudoMetricSpace X] (r L C : ℝ) : Prop :=
+  ∀ x y : X, ∃ w : (ripsGraph X r).Walk x y, (w.length : ℝ) ≤ L * dist x y + C
+
+/-- README 1.5: `H` is finitely generated and undistorted in `G`. -/
 def IsUndistorted {G : Type*} [Group G] (H : Subgroup G) : Prop :=
   ∃ (n m : ℕ) (P : Group.Generators G (Fin n)) (T : Group.Generators H (Fin m)) (L C : ℝ),
     ∀ h : H, (T.wordLength h : ℝ) ≤ L * P.wordLength (h : G) + C
@@ -249,25 +263,27 @@ def IsDehnPresentation {G ι : Type*} [Group G] [DecidableEq ι] (P : Group.Pres
     ∃ r ∈ P.rel, ∃ e : Bool, ∃ k : ℕ, ∃ u v : List (ι × Bool),
       (cond e r r⁻¹).toWord.rotate k = u ++ v ∧ v.length < u.length ∧ u <:+: w.toWord
 
-/-- README 5.4: the Rips complex of `G` at scale `d` for the generating family `P`, as a simplicial
-set: `k`-simplices are maps `Fin (k + 1) → G` with values pairwise at word distance at most `d`. -/
-def ripsComplex {G : Type u} {ι : Type v} [Group G] (P : Group.Generators G ι) (d : ℕ) :
-    SSet.{u} where
-  obj n := {f : Fin (n.unop.len + 1) → G // ∀ i j, P.wordLength ((f i)⁻¹ * f j) ≤ d}
-  map φ := TypeCat.ofHom fun f => ⟨f.1 ∘ φ.unop.toOrderHom, fun _ _ => f.2 _ _⟩
-
 end Defs
 
 /-! ## Layer 1 -/
 
-/-- README 1.1, the Švarc–Milnor lemma: a group acting geometrically on a geodesic space is
-finitely generated, and every orbit map is a quasi-isometry for every finite word metric
-(DK18, Theorem 8.37). -/
+/-- README 1.2, the Švarc–Milnor lemma: a group acting geometrically on a coarsely geodesic space
+is finitely generated, and every orbit map is a quasi-isometry for every finite word metric
+(DK18, Theorem 8.37; QuasiIsometries, TauCetiRoadmap pull request #6800, §§4.2–4.3). -/
 theorem isQuasiIsometry_orbit_of_isGeometricAction {G X : Type*} [Group G] [PseudoMetricSpace X]
-    [IsGeodesicSpace X] [MulAction G X] (h : IsGeometricAction G X) :
+    [MulAction G X] {r L C : ℝ} (hX : IsCoarselyGeodesic X r L C) (h : IsGeometricAction G X) :
     Group.FG G ∧ ∀ {n : ℕ} (P : Group.Generators G (Fin n)) (x : X),
       letI := P.normedGroup
       ∃ L C : ℝ, IsQuasiIsometry (fun g : G => g • x) L C := sorry
+
+/-- README 1.3: for a finite generating family `P`, the Cayley realization is a proper geodesic
+metric space with a geometric action of `G`, containing `(G, d_P)` equivariantly and isometrically
+as a `½`-dense subset. -/
+theorem exists_cayleyRealization {G : Type u} [Group G] {n : ℕ} (P : Group.Generators G (Fin n)) :
+    ∃ (Y : Type u) (_ : MetricSpace Y) (_ : MulAction G Y) (v : G → Y),
+      IsGeodesicSpace Y ∧ ProperSpace Y ∧ IsGeometricAction G Y ∧
+      (letI := P.normedGroup; Isometry v) ∧ (∀ g h : G, v (g * h) = g • v h) ∧
+      ∀ y : Y, ∃ g : G, dist (v g) y ≤ 1 / 2 := sorry
 
 /-! ## Layer 2 -/
 
@@ -276,6 +292,17 @@ theorem isQuasiIsometry_orbit_of_isGeometricAction {G X : Type*} [Group G] [Pseu
 theorem infDist_geodesic_le {X : Type*} [PseudoMetricSpace X] {δ : ℝ}
     (hX : IsRipsHyperbolicWith X δ) {x y : X} {γ : ℝ → X} (hγ : IsGeodesicSegment γ x y) (p : X) :
     infDist p (γ '' Icc 0 1) ≤ gromovProduct p x y + 2 * δ := sorry
+
+/-- README 2.4: Mathlib's upper half-plane is a geodesic space. -/
+theorem isGeodesicSpace_upperHalfPlane : IsGeodesicSpace UpperHalfPlane := sorry
+
+/-- README 2.4 (after HyperbolicGroups, TauCetiRoadmap pull request #6802, §2.3): the upper
+half-plane satisfies Gromov's inequality with constant `log 24`. -/
+theorem isHyperbolicWith_upperHalfPlane : IsHyperbolicWith UpperHalfPlane (Real.log 24) := sorry
+
+/-- README 2.4: Tau Ceti's upper half-space model of `ℍⁿ⁺¹` has `3 log 24`-slim triangles. -/
+theorem isRipsHyperbolicWith_upperHalfSpace (n : ℕ) :
+    IsRipsHyperbolicWith (UpperHalfSpace (EuclideanSpace ℝ (Fin n))) (3 * Real.log 24) := sorry
 
 /-! ## Layer 3 -/
 
@@ -367,11 +394,16 @@ theorem surfaceGroup_isHyperbolicGroup_and_boundary {g : ℕ} (hg : 2 ≤ g) :
         ∀ m : MetricSpace (WordBoundary P), IsWordVisualMetric P ε m →
           (letI := m; Nonempty (WordBoundary P ≃ₜ Circle)) := sorry
 
-/-! ## Layer 5 -/
-
 section HyperbolicGroups
 
 variable {G : Type*} [Group G]
+
+/-- README 4.4: an infinite hyperbolic group has an element of infinite order (Cannon's cone
+types; Ghys–de la Harpe, Chapitre 8, §3). -/
+theorem exists_orderOf_eq_zero [IsHyperbolicGroup G] [Infinite G] : ∃ g : G, orderOf g = 0 :=
+  sorry
+
+/-! ## Layer 5 -/
 
 /-- README 5.1: hyperbolicity does not depend on the finite generating family. -/
 theorem isHyperbolicGroup_iff {ι : Type*} [Finite ι] (P : Group.Generators G ι) :
@@ -401,11 +433,18 @@ theorem computablePred_isConj [IsHyperbolicGroup G] {n : ℕ} (P : Group.Generat
     ComputablePred fun uv : List (Fin n × Bool) × List (Fin n × Bool) =>
       IsConj (P.wordProd uv.1) (P.wordProd uv.2) := sorry
 
-/-- README 5.4: the Rips complex at a large scale has contractible geometric realization
-(BH III.Γ.3.23; DK18, Theorem 11.211). -/
+/-- README 5.4: the Rips complex at a large scale, Tau Ceti's `ripsComplex` of the word metric
+with faces of diameter at most `d`, has contractible geometric realization (BH III.Γ.3.23;
+DK18, Theorem 11.211). The hypothesis is the Rips constant of the Cayley realization (README 1.3),
+stated here through `(G, d_P)` with the constant of README 1.3's transfer. -/
 theorem contractibleSpace_ripsComplex {G : Type u} [Group G] {n : ℕ}
-    (P : Group.Generators G (Fin n)) {δ : ℝ} (hP : letI := P.normedGroup; IsRipsHyperbolicWith G δ)
-    {d : ℕ} (hd : 4 * δ + 2 ≤ d) : ContractibleSpace (SSet.toTop.obj (ripsComplex P d)) := sorry
+    (P : Group.Generators G (Fin n)) {δ : ℝ} (hδ : 0 ≤ δ) (hP : IsHyperbolicWithGenerators P δ)
+    {d : ℝ} (hd : 12 * (δ + 3) + 2 ≤ d) :
+    letI := P.normedGroup
+    ContractibleSpace (AbstractSimplicialComplex.Realization
+      (PreAbstractSimplicialComplex.toAbstractSimplicialComplex G
+        (ripsComplex (fun g : G => g) (d / 2)) fun _ =>
+          singleton_mem_ripsComplex.2 (by linarith))) := sorry
 
 /-- README 5.5: a hyperbolic group has finitely many conjugacy classes of finite subgroups
 (DK18, Theorem 11.212). -/
@@ -434,7 +473,12 @@ theorem elementarySubgroup_isVirtuallyCyclic_and_isAlmostMalnormal [IsHyperbolic
     Group.IsVirtuallyCyclic (Subgroup.Commensurable.commensurator (Subgroup.zpowers g)) ∧
       IsAlmostMalnormal (Subgroup.Commensurable.commensurator (Subgroup.zpowers g)) := sorry
 
-/-- README 6.4, the Tits alternative: every subgroup is finite, virtually infinite cyclic, or
+/-- README 7.2: every infinite subgroup of a hyperbolic group contains an element of infinite
+order. -/
+theorem exists_mem_orderOf_eq_zero [IsHyperbolicGroup G] (H : Subgroup G) [Infinite H] :
+    ∃ g ∈ H, orderOf g = 0 := sorry
+
+/-- README 7.2, the Tits alternative: every subgroup is finite, virtually infinite cyclic, or
 contains a free group of rank two. -/
 theorem tits_alternative [IsHyperbolicGroup G] (H : Subgroup G) :
     Finite H ∨ Group.IsVirtuallyCyclic H ∨
@@ -461,7 +505,7 @@ theorem exists_isUniformConvergenceAction [IsHyperbolicGroup G] (hG : ¬ Group.I
 
 end HyperbolicGroups
 
-/-- README 7.3, Bowditch's characterization (DK18, Theorem 11.134): a group acting faithfully as a
+/-- README 7.6, Bowditch's characterization (DK18, Theorem 11.134): a group acting faithfully as a
 uniform convergence group on a perfect compact metrizable space with more than one point is
 hyperbolic and not virtually cyclic. -/
 theorem isHyperbolicGroup_of_isUniformConvergenceAction {G Y : Type*} [Group G]
@@ -525,7 +569,7 @@ theorem gitik_ping_pong {δ : ℝ} (hδ : IsHyperbolicWithGenerators P δ) (K : 
 
 /-- README 10.2, the ping-pong input to Agol's Lemma 4.1: in a non-elementary hyperbolic group,
 given quasiconvex subgroups `H₀, …, Hₘ` of infinite index and a finite `F` disjoint from `H₀`, some
-conjugates `Hᵢ^{gᵢ}` (with `g₀ = 1`) generate a quasiconvex subgroup disjoint from `F`, which is
+conjugates `gᵢHᵢgᵢ⁻¹` (with `g₀ = 1`) generate a quasiconvex subgroup disjoint from `F`, which is
 their free product when the `Hᵢ` are torsion-free. -/
 theorem exists_conj_free_product (hG : ¬ Group.IsVirtuallyCyclic G) {m : ℕ}
     (H : Fin (m + 1) → Subgroup G) (hqc : ∀ i, ∃ K, IsQuasiconvex P (H i) K)
@@ -533,7 +577,7 @@ theorem exists_conj_free_product (hG : ¬ Group.IsVirtuallyCyclic G) {m : ℕ}
     ∃ g : Fin (m + 1) → G, g 0 = 1 ∧
       (∃ K, IsQuasiconvex P (⨆ i, (H i).map (MulAut.conj (g i)).toMonoidHom) K) ∧
       (∀ f ∈ F, f ∉ ⨆ i, (H i).map (MulAut.conj (g i)).toMonoidHom) ∧
-      ((∀ x : G, x ≠ 1 → orderOf x = 0) →
+      ((∀ i, ∀ x ∈ H i, x ≠ 1 → orderOf x = 0) →
         Function.Injective (Monoid.CoprodI.lift
           (fun i => ((H i).map (MulAut.conj (g i)).toMonoidHom).subtype))) := sorry
 
@@ -551,15 +595,15 @@ theorem isUndistorted_of_of_isUndistorted_base [Group.FG (Monoid.PushoutI φ)]
     (h : IsUndistorted (Monoid.PushoutI.base φ).range) (i : Bool) :
     IsUndistorted (Monoid.PushoutI.of (φ := φ) i).range := sorry
 
-/-- README 11.2 (Bestvina–Feighn): an amalgam of hyperbolic groups along a subgroup quasiconvex in
-both factors and almost malnormal in one is hyperbolic. -/
+/-- README 11.5 (Bestvina–Feighn, Corollary 7; Kapovich 2001): an amalgam of hyperbolic groups
+along a subgroup quasiconvex in both factors and almost malnormal in one is hyperbolic. -/
 theorem isHyperbolicGroup_pushoutI_of_isAlmostMalnormal [∀ i, IsHyperbolicGroup (A i)]
     (hφ : ∀ i, Function.Injective (φ i))
     (hqc : ∀ i, ∃ (n : ℕ) (P : Group.Generators (A i) (Fin n)) (K : ℝ),
       IsQuasiconvex P (φ i).range K)
     (hmal : IsAlmostMalnormal (φ true).range) : IsHyperbolicGroup (Monoid.PushoutI φ) := sorry
 
-/-- README 11.3 (Mitra, Theorem 4.6): in a hyperbolic amalgam of hyperbolic groups along a
+/-- README 11.6 (Mitra, Theorem 4.6): in a hyperbolic amalgam of hyperbolic groups along a
 hyperbolic subgroup whose inclusions are undistorted, the edge group is quasiconvex iff it has
 finite height. -/
 theorem exists_isQuasiconvex_base_iff_height_lt_top [IsHyperbolicGroup (Monoid.PushoutI φ)]
