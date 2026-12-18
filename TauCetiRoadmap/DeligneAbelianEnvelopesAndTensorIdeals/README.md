@@ -37,7 +37,7 @@ Source: CO11 §6, labels `calculations`, `zeroblock`, `blocksfixd`, `blocksviama
 
 ### 0.3 Quotient and specialization
 
-Construct the full specialization D_d→Rep_k(S_d), with kernel the negligible ideal, and prove its tensor-ideal quotient equivalent to ordinary Rep_k(S_d). Identify surviving L₀ objects with ordinary irreducibles and all other indecomposables with zero. Prove every ordinary irreducible occurs in a power of the permutation representation. Include idempotent-splitting descent and essential surjectivity; do not assume every additive quotient is Karoubian.
+Consume DeligneInterpolationCategories §4.1 for the full specialization D_d→Rep_k(S_d), its negligible-kernel identification and the equivalence of the tensor-ideal quotient with ordinary Rep_k(S_d); that section owns the ideal and quotient-equivalence theorem. Here identify surviving L₀ objects with ordinary irreducibles and all other indecomposables with zero, and prove every ordinary irreducible occurs in a power of the permutation representation. Establish the idempotent-splitting descent needed for these label statements using the supplied quotient equivalence; do not assume every additive quotient is Karoubian or reconstruct the negligible ideal and equivalence here.
 
 Source: CO13 §1.2; CO11 Theorem 2.6, label `sw`, and integral-parameter specialization.
 
