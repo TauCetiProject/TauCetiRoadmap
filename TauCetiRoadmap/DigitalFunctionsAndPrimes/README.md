@@ -20,17 +20,17 @@ large bases: for `b > 2 000 000` and `D` the complement of one digit,
 primes `p < X` with no decimal digit equal to `a₀` lies between `c₁ X^{log 9/log 10}/log X` and
 `c₂ X^{log 9/log 10}/log X`; in particular there are infinitely many such primes.
 
-The base-10 theorem rests on three numerical inputs, each specified here as a finite computation
+The base-10 theorem rests on three numerical inputs, each stated here as an explicit inequality
 with its margin (§§4.1, 6.2): two bounds for the transfer matrix of size `10⁴` built from windows of
 five digits, `λ ≤ 10^{27/77}` at exponent `1` and `λ ≤ 10^{59/433}` at exponent `235/154`, and the
 bound `I₁ + ⋯ + I₉ < 1` for nine integrals of the Buchstab function.
 
 PrimeDetectingSieves supplies the sieve: comparison families, the hypotheses (S), (I_γ) and
-(II_{α₁,α₂}), the sieve asymptotic terms, the Type II terms and the lower bound for discarded
+`(II_{α₁,α₂})`, the sieve asymptotic terms, the Type II terms and the lower bound for discarded
 terms. CircleMethodThreePrimes supplies Vinogradov's bound for the exponential sum over primes.
-AnalyticNumberTheoryPartI supplies the Siegel–Walfisz theorem. SuccessiveMinima supplies
-Minkowski's second theorem. IntervalArithmeticAndVerifiedEnclosures supplies enclosures of real
-expressions. Tau Ceti supplies the additive character `e` and the distance to the nearest integer.
+AnalyticNumberTheoryPartI supplies the Siegel–Walfisz theorem.
+IntervalArithmeticAndVerifiedEnclosures supplies enclosures of real expressions. Tau Ceti supplies
+the additive character `e`, the distance to the nearest integer and Minkowski's second theorem.
 Mathlib supplies `Nat.digits`.
 
 Layer 0 builds the sets `𝒜_k`, the product formula and the sum of digits. Layer 1 proves the Fourier
@@ -69,11 +69,11 @@ decomposition with its nine integrals.
 9. **Small parameters.** A statement "for all sufficiently small `ε > 0`" has the form: there is
    `ε₀ > 0` such that for every `0 < ε ≤ ε₀` the statement holds, with constants depending on `ε`.
 10. **Sieve vocabulary.** Sifted sums `S(w; d, z)`, comparison families, the weights `Λ_ℛ`, the
-    boxes `ℛ_X(t)` and the hypotheses (S), (I_γ), (II_{α₁,α₂}) are those of
+    boxes `ℛ_X(t)` and the hypotheses (S), (I_γ), `(II_{α₁,α₂})` are those of
     PrimeDetectingSieves §§0.1 and 3.1.
 11. **Names.** The declarations of [`Suggested.lean`](Suggested.lean) live in
-    `TauCetiRoadmap.DigitalFunctionsAndPrimes`. That file declares the definitions and the headline
-    theorems; a backticked theorem name that it does not declare is the suggested name of a target
+    `TauCetiRoadmap.DigitalFunctionsAndPrimes`. That file declares the headline theorems that are
+    statable against Mathlib and Tau Ceti and the definitions they need; the other targets are
     stated here in prose. The suggested home in Tau Ceti is `TauCeti/NumberTheory/Digital/`.
 
 ## Layer 0: digits and the Fourier transform
@@ -189,7 +189,7 @@ Define `digitL1 b D = L(D) = sup_θ ∑_{t<b} |φ_D(θ + t/b)|` and
   points `θ + t/b` modulo `1`, the two nearest to `0` contribute at most `b` each, and the others
   lie at distances at least `1/b, 1/b, 2/b, 2/b, …`; `∑_{j ≤ (b−1)/2} 1/j ≤ log b`.
 - With `s = b − |D|`: `L(D) ≤ b(log b + 2 + s)`; and if `{0, …, b − 1} ∖ D` is an interval of
-  integers, `L(D) ≤ 2b(log b + 2)` (Maynard 2022, Lemma 5.1 and Section 8).
+  integers, `L(D) ≤ 2b(log b + 2)` (Maynard 2022, Lemma 5.1 and Section 9).
 - `b ≤ L(D) ≤ b√|D|`, so `1 − log|D|/log b ≤ α_D ≤ 1 − log|D|/(2 log b)`. Route:
   `∑_{t<b} |φ_D(θ + t/b)|² = b|D|` for every `θ`, with `|φ_D| ≤ |D|` for the lower bound and the
   Cauchy–Schwarz inequality for the upper.
@@ -365,9 +365,11 @@ Route (Gelfond 1968, Lemme I and the proof of Théorème I). Write `ψ(x) = ∑_
 - One-step bound. Let `0 < h < m` and `x` real, and put `β = x + h/m`, `β₁ = bx + h/m`. Then
   `bβ − β₁ = (b − 1)h/m`, which is not an integer because `gcd(m, b − 1) = 1`, so
   `‖bβ − β₁‖ ≥ 1/m` and hence `‖β‖ ≥ 1/(2bm)` or `‖β₁‖ ≥ 1/(2bm)`. On
-  `1/(2bm) ≤ ‖y‖ ≤ 1/2` one has `|ψ(y)| ≤ sin(π/(2m))/sin(π/(2bm)) < b`, the left side being the
-  value of `|ψ|` at `‖y‖ = 1/(2bm)`, where `|sin(πby)| = sin(π/(2m))`; for this, `|ψ|` is decreasing
-  on `[0, 1/(2bm)]` and `|ψ(y)| ≤ 1/sin(π‖y‖)` elsewhere. Since `|ψ| ≤ b`,
+  `1/(2bm) ≤ ‖y‖ ≤ 1/2` one has `|ψ(y)| ≤ sin(π/(2m))/sin(π/(2bm)) < b`, the bound being the
+  value of `|ψ|` at `‖y‖ = 1/(2bm)`, where `|sin(πby)| = sin(π/(2m))`. For this, `|ψ(y)|` is
+  decreasing in `‖y‖` on `[0, 1/(2b)]`, because `tan(πbx) > b tan(πx)` for `0 < x < 1/(2b)`; and on
+  `1/(2b) ≤ ‖y‖ ≤ 1/2`, `|ψ(y)| ≤ 1/sin(π‖y‖) ≤ 1/sin(π/(2b)) ≤ b/√2`, while the bound is at least
+  `b sin(π/4)/(π/4) > 0.9b`, because `sin x/x` decreases and `π/(2m) ≤ π/4`. Since `|ψ| ≤ b`,
   `|ψ(β) ψ(β₁)| ≤ b sin(π/(2m))/sin(π/(2bm)) = b^{2λ}`.
 - Blocks. For `r ≥ 0` and every real `θ`, by §0.3,
   `|∑_{n < b^r} e(h s_b(n)/m + nθ)| = ∏_{i<r} |ψ(h/m + b^i θ)| ≤ b · b^{λr}`, pairing consecutive
@@ -401,7 +403,7 @@ Layers 0 and 1.
 
 Throughout this layer `D` contains two consecutive integers, `α = α_D` is the exponent of §1.2,
 `X = b^k`, and `S_Λ(θ) = ∑_{n=1}^{X} Λ(n) e(nθ)` is `primeExpSum X θ` of CircleMethodThreePrimes
-§2.1. Source: Maynard 2022, Sections 4 to 8, where `D` is the complement of one digit; Section 8
+§2.1. Source: Maynard 2022, Sections 4 to 8, where `D` is the complement of one digit; Section 9
 of the source describes the changes for a general `D`.
 
 ### 3.1 The exponential sum over primes near a rational
@@ -497,8 +499,11 @@ with `2b(log b + 2) < (b − s) b^{1/5}`; these are explicit forms of the condit
   integers below `b^k` with no digit `0` are the union of `𝒜_1, …, 𝒜_k` and `{0}`, and the sum of
   `Λ` over them is `κ_D (b − 1)^k (b − 1)/(b − 2) (1 + o(1))`, not `κ_D (b − 1)^k (1 + o(1))`.
 - Two consecutive digits are needed: for `D ⊆ 3ℤ` and `b ≡ 1` modulo `3`, every element of `𝒜_k`
-  is divisible by `3` and the sum is at most `k log b`, from the powers of `3`, while
-  `κ_D |D|^k > 0` for `b = 10` and `D = {0, 3, 6, 9}`.
+  is divisible by `3` and the sum is at most `k log b`, from the powers of `3`. For
+  `b = 10^{10}` and `D = 3ℤ ∩ [0, b)` this is far below `κ_D |D|^k`, which is positive because
+  `3 ∈ D` is coprime to `b`, although `α_D < 1/5`: the points `3(θ + t/b)`, `t < b`, are again `b`
+  equally spaced points modulo `1`, so the argument of §1.2 gives `L(D) ≤ 2|D| + b log b`, and
+  `|D| > b/3` gives `α_D ≤ log(2 + 3 log b)/log b ≈ 0.185`.
 - The threshold: `log((b/(b − 1))(log b + 3))/log b` is decreasing in `b` and is `≈ 0.1973` at
   `b = 2 000 001`. At `b = 10` it is `≈ 0.770`.
 
@@ -536,10 +541,10 @@ Checks, exceed the thresholds). Here `10^{27/77} = 2.2420709…` and `10^{59/433
 exponents `27/77` and `59/433` enter all subsequent estimates only through these two
 inequalities.
 
-Margins. Certified enclosures (ball arithmetic, with entrywise upper and lower bounds for `G` and
-the Collatz–Wielandt bounds `min_τ (M_t v)(τ)/v(τ) ≤ λ_{t,4} ≤ max_τ (M_t v)(τ)/v(τ)`) give the
-following upper bounds for the Perron eigenvalues, the worst cases being `a₀ = 4` and `a₀ = 5`,
-which give equal values by the symmetry `a₀ ↦ 9 − a₀`:
+Margins. The Collatz–Wielandt bounds `min_τ (M_t v)(τ)/v(τ) ≤ λ_{t,4} ≤ max_τ (M_t v)(τ)/v(τ)`, for
+positive `v`, with entrywise upper and lower bounds for `G`, give the following upper bounds for the
+Perron eigenvalues, the worst cases being `a₀ = 4` and `a₀ = 5`, which give equal values by the
+symmetry `a₀ ↦ 9 − a₀`:
 
 | `a₀`               | 0, 9        | 1, 8        | 2, 7        | 3, 6        | 4, 5        |
 |--------------------|-------------|-------------|-------------|-------------|-------------|
@@ -547,23 +552,20 @@ which give equal values by the symmetry `a₀ ↦ 9 − a₀`:
 | `λ_{235/154,4} ≤`  | 1.33286283  | 1.35655263  | 1.36462419  | 1.36645257  | 1.36853949  |
 
 For `a₀ = 4` the enclosures are `λ_{1,4} ∈ [2.241894034, 2.241894068]` and
-`λ_{235/154,4} ∈ [1.368539472, 1.368539487]`. The vectors that certify these bounds have
-`max v/min v < 1.43`. The margins are therefore about `1.8 · 10^{−4}` for `λ₁`, relative
+`λ_{235/154,4} ∈ [1.368539472, 1.368539487]`, and these upper bounds are values of certificates
+with `max v/min v < 1.43`. The margins are therefore about `1.8 · 10^{−4}` for `λ₁`, relative
 `8 · 10^{−5}`, and about `4.2 · 10^{−6}` for `λ₂`, relative `3 · 10^{−6}`. The rationals
 `224207/100000` and `1368543/1000000` lie `1.8 · 10^{−4}` and `3.5 · 10^{−6}` above the certified
 values. The source's stated bounds `2.24190` and `1.36854` leave `6 · 10^{−6}` and `5 · 10^{−7}`.
 
-Route for the computation. For each of the `10⁵` windows compute a rational `Ḡ ≥ G`, and for the
-second target a rational `Ḡ₂` with `Ḡ₂^{154} ≥ Ḡ^{235}`; find `v` numerically, as a rational
-approximation to the Perron eigenvector of the matrix with entries `Ḡ` or `Ḡ₂`; check the `10⁴`
-inequalities of §1.3, each with ten terms, in exact rational arithmetic. Since the relative margin
-for `λ₂` is `3 · 10^{−6}` and `G` enters to the power `235/154`, the enclosures `Ḡ` must be
-accurate to about `10^{−7}` on the windows that carry the Perron mass; a uniform accuracy of
-`2 · 10^{−7}` suffices. For `Ḡ`: the function `f = |φ_D|²` is a trigonometric polynomial with
-`|f″| ≤ 81 (18π)²`, and `sup_{[x, x+h]} f ≤ max(f(x), f(x + h)) + h² sup|f″|/8`; with the window
-`[x, x + 10^{−5}]` cut into four pieces this bounds `81 G²` to within `2.1 · 10^{−7}`, given
-enclosures of `cos` and `sin` at the `4 · 10⁵` endpoints, and a finer subdivision is available for
-the windows where `G` is small.
+Route. The inequalities of a certificate are monotone in `G`, so a certificate for upper bounds
+`Ḡ ≥ G` is one for `G`. Upper bounds for `G` come from the following: the function `f = |φ_D|²`
+is a trigonometric polynomial with `|f″| ≤ 81 (18π)²`, and
+`sup_{[x, x+h]} f ≤ max(f(x), f(x + h)) + h² sup|f″|/8`; with the window `[x, x + 10^{−5}]` cut into
+four pieces this bounds `81 G²` by the largest value of `f` at the five endpoints plus
+`2.1 · 10^{−7}`. The values of `f` at the endpoints are enclosed by the interval extension of `f`
+with rational endpoints (IntervalArithmeticAndVerifiedEnclosures §§2.2 and 4.2), with the Taylor
+bounds `Real.cos_bound` and `Real.sin_bound`.
 
 *Needs:* §1.3; IntervalArithmeticAndVerifiedEnclosures §2.2, §4.2; Mathlib `Real.cos_bound`,
 `Real.sin_bound`.
@@ -766,7 +768,7 @@ N(a, d) = #{q ∼ Q₁ : |a/X − r/(qdg)| ≤ E₀/X for some g ∼ G₂ and so
 In `S₁` and `S₂` the variable `ν` runs over the reals with `|ν| ≤ E₀/X` for which `X` times the
 argument of `F_X` is an integer.
 
-*Needs:* §4.2, §4.3, §5.2.
+*Needs:* §4.2, §4.3, §5.2; Tau Ceti `TauCeti.exists_pos_card_divisors_le_rpow`.
 
 **Checks.**
 
@@ -831,8 +833,9 @@ uniformly in sets `ℰ′ ⊆ [0, X)` of integers,
 X^{−1} ∑_{a ∈ ℰ′, a ∉ 𝔐(C)} S_𝒜(a/X) S_{ℛ_X(t)}(−a/X) ≪_{η,A,α₁,α₂} #𝒜 (log X)^{−A}.
 ```
 
-The source states this for `#ℰ′ ≤ X^{23/40}` and the window `[9/25 + ε, 17/40 − ε]`; the form here
-follows from the same argument. Route for the second from the first: the part `a ∈ ℰ′ ∖ ℰ` is
+The source states this for `#ℰ′ ≤ X^{23/40}` and the windows
+`[9/25 + ε/2, 17/40 − ε/2] ∪ [23/40 + ε/2, 16/25 − ε/2]`; the form here follows from the same
+argument. Route for the second from the first: the part `a ∈ ℰ′ ∖ ℰ` is
 `≪_η #𝒜 X^{−ε}` by §5.2; for `a ∈ ℰ′ ∩ ℰ` apply the first item with
 `ε = min(ε₀, α₁ − 9/25, 17/40 − α₂)` and `γ_a` the indicator of `ℰ′`. By Dirichlet's theorem
 every `a` lies in some `ℱ(Q, E)` with `Q ≤ X^{1/2}`, and `a ∉ 𝔐(C)` forces `Q + E ≥ (log X)^C`.
@@ -861,7 +864,8 @@ covolume `N/δ`. Then `|φ(v)|² = |v − (v·u)u|² + (N/δ)²(v·u)² ≤ 2N²
 integer points of the slab span `ℝ³`. Then the third successive minimum of `Λ₁` for the unit ball
 is at most `2N`. Take a basis `v₁, v₂, v₃` of `Λ₁` with `|v_i| ≤ max(1, i/2) λ_i ≤ 3N`
 (`ZLattice.exists_basis_mem_smul_successiveMin`). The upper half of Minkowski's second theorem
-gives `|v₁||v₂||v₃| ≤ (3/2) λ₁λ₂λ₃ ≤ (9/π) N/δ`. The lower half (SuccessiveMinima §2.1),
+gives `|v₁||v₂||v₃| ≤ (3/2) λ₁λ₂λ₃ ≤ (9/π) N/δ`. The lower half
+(`ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal`),
 `λ₁λ₂λ₃ · (4π/3) ≥ (8/3!) N/δ`, with `|v₁||v₂||v₃| ≥ λ₁λ₂λ₃` (the `i`-th shortest of three
 independent vectors has length at least `λ_i`), gives `|v₁||v₂||v₃| ≥ N/(πδ)`. By Cramer's rule the
 coordinates of `x ∈ Λ₁` with `|x| ≤ 2N` in this basis satisfy
@@ -879,12 +883,14 @@ is at most `(2N + 1)²(2δ + 1)`. Apply the lemma with radius `10N`, `u = a/|a|`
 
 *Needs:* §5.2, §5.3, §5.4; PrimeDetectingSieves §3.1; Tau Ceti `TauCeti.distInt`,
 `ZLattice.successiveMin`, `ZLattice.exists_basis_mem_smul_successiveMin`,
-`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`; SuccessiveMinima §2.1.
+`ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`,
+`ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal`,
+`TauCeti.norm_truncatedPerron_LSeries_sub_sum_le`.
 
 **Checks.**
 
 - The two intervals for `∑_{j ∈ I} t_j` are exchanged by `x ↦ 1 − x`, and
-  `[α₁, α₂] ∪ [1 − α₂, 1 − α₁]` is the hypothesis on `t` in (II_{α₁,α₂}) of PrimeDetectingSieves
+  `[α₁, α₂] ∪ [1 − α₂, 1 − α₁]` is the hypothesis on `t` in `(II_{α₁,α₂})` of PrimeDetectingSieves
   §3.1; at the endpoints, `1 − 17/40 = 23/40` and `1 − 9/25 = 16/25`.
 - `u = (0, 0, 1)` and `0 < δ < 1`: the integer points of the slab are the `(v₁, v₂, 0)` with
   `v₁² + v₂² ≤ N²`, about `πN² = δ(π/δ)N²` of them. They span a plane, so rank `2` cannot be
@@ -896,9 +902,9 @@ Let `a₀ ∈ {0, …, 9}`. The *digit family* is the comparison family of Prime
 index `k ∈ ℕ`, `k ≥ 1`, filter `atTop`, `X = 10^k`, `P = 10`, `a(n) = 1` if `n ∈ 𝒜_k`, `n ≥ 1` and
 `gcd(n, 10) = 1` and `a(n) = 0` otherwise, and `ρ = κ_𝒜 9^k/10^k`; so `M = κ_𝒜 #𝒜`. Prove:
 
-- (II_{α₁,α₂}) holds for the digit family for all `9/25 < α₁ < α₂ < 17/40`
-  (`digitFamily_typeII`). Route: for `n` in the support of `Λ_{ℛ_X(t)}` every prime factor is at
-  least `X^{η/4}`, so `gcd(n, 10) = 1` for large `k` and
+- `(II_{α₁,α₂})` holds for the digit family for all `9/25 < α₁ < α₂ < 17/40`. Route: for `n` in
+  the support of `Λ_{ℛ_X(t)}` every prime factor is at least `X^{η/4}`, so `gcd(n, 10) = 1` for
+  large `k` and
   `∑_n w(n) Λ_{ℛ_X(t)}(n) = ∑_{n ∈ 𝒜} Λ_{ℛ_X(t)}(n) − κ_𝒜 (#𝒜/X) ∑_{n<X} Λ_{ℛ_X(t)}(n)`. Split
   the frequencies `a < X` into `𝔐(C)`, the complement of `ℰ ∪ 𝔐(C)`, and `ℰ ∖ 𝔐(C)`, and apply
   §5.1, §5.2 and §5.5 (with `ℰ′ = ℰ` and `C ≥ max(A, C₀)`).
@@ -915,8 +921,7 @@ index `k ∈ ℕ`, `k ≥ 1`, filter `atTop`, `X = 10^k`, `P = 10`, `a(n) = 1` i
 
 ### Dependencies
 
-Layers 0, 1, 2 and 4; PrimeDetectingSieves §3.1; SuccessiveMinima §2.1;
-AnalyticNumberTheoryPartI §0.32.
+Layers 0, 1, 2 and 4; PrimeDetectingSieves §3.1; AnalyticNumberTheoryPartI §0.32.
 
 ## Layer 6: base 10, the sieve and Maynard's theorem
 
@@ -938,7 +943,7 @@ section are `o(M/log X)`, and by PrimeDetectingSieves §3.5
 
 where `∑_{p<X} a(p)` is the number of primes in `𝒜` other than `2` and `5`.
 
-Prove the decomposition (`siftedSum_digitFamily_ge`):
+Prove the decomposition:
 
 ```text
 S(w; 1, z₄) ≥ −(I₁(θ₁, θ₂) + ⋯ + I₉(θ₁, θ₂) + o(1)) M/log X,
@@ -1031,35 +1036,30 @@ integral `I_j` with `ω̄` in place of `ω`, satisfies `I_j ≤ Ī_j`.
 
 Targets:
 
-- `buchstabIntegrals_base`: the nine integrands are integrable on their regions, and
+- The base point: the nine integrands are integrable on their regions, and
   `I₁ + ⋯ + I₉ ≤ 998/1000` at `(θ₁, θ₂) = (9/25, 17/40)`, where `θ = 13/200`. It follows from the
-  certified bounds below for the `Ī_j`.
+  bounds below for the `Ī_j`.
 - Continuity: each `I_j` is continuous in `(θ₁, θ₂)` at `(9/25, 17/40)`. Route: the integrands do
   not depend on `(θ₁, θ₂)` and are bounded by `(13/400)^{−5}` where all variables are at least
   `13/400`, which holds on the regions for parameters near the base point; the
   regions are defined by finitely many affine inequalities in `(u, v, w, t, θ₁, θ₂)`, so their
   indicator functions converge off a set of measure zero; dominated convergence.
-- `buchstabIntegrals_lt_one`: there is `ε₀ > 0` such that `I₁ + ⋯ + I₉ ≤ 999/1000` at
+- Nearby parameters: there is `ε₀ > 0` such that `I₁ + ⋯ + I₉ ≤ 999/1000` at
   `(9/25 + ε, 17/40 − ε)` for every `0 < ε ≤ ε₀`. Route: the first two targets.
 
-Where the numbers come from. Maynard 2019 requires `I₁ + ⋯ + I₉ ≤ 0.999` at the parameters used,
-which gives `#{p ∈ 𝒜} ≥ (1 + o(1)) κ_𝒜 #𝒜/(1000 log X)`, and reports, from numerical integration
-at `(9/25, 17/40)`, the values in the first row below as upper bounds, with the conclusion
-`I₁ + ⋯ + I₉ < 0.996`. The second row gives upper bounds for the `Ī_j` certified in interval
-arithmetic (Arb, 80 bits) by the route below.
+Where the numbers come from. Maynard 2019, Section 6, requires `I₁ + ⋯ + I₉ ≤ 0.999` at the
+parameters used, which gives `#{p ∈ 𝒜} ≥ (1 + o(1)) κ_𝒜 #𝒜/(1000 log X)`, and concludes from
+numerical integration at `(9/25, 17/40)` that `I₁ + ⋯ + I₉ < 0.996`. At `(9/25, 17/40)` the `Ī_j`
+have the following upper bounds:
 
-| | `I₁` | `I₂` | `I₃` | `I₄` | `I₅` | `I₆` | `I₇` | `I₈` | `I₉` |
+| | `Ī₁` | `Ī₂` | `Ī₃` | `Ī₄` | `Ī₅` | `Ī₆` | `Ī₇` | `Ī₈` | `Ī₉` |
 |---|---|---|---|---|---|---|---|---|---|
-| Maynard | 0.02895 | 0.35718 | 0.01402 | 0.04238 | 0.05547 | 0.06622 | 0.21879 | 0.20339 | 0.00924 |
-| `Ī_j ≤` | 0.0289424 | 0.3571734 | 0.0140115 | 0.0423728 | 0.0555246 | 0.0664856 | 0.2187813 | 0.2033884 | 0.0092360 |
+| `≤` | 0.0289424 | 0.3571734 | 0.0140115 | 0.0423728 | 0.0555246 | 0.0664856 | 0.2187813 | 0.2033884 | 0.0092360 |
 
-The nine reported values sum to `0.99564`, and the certified bounds sum to `0.9959157`, leaving a
-margin of `0.0020843` below `998/1000`. The certified bound for `I₆` exceeds the reported value by
-`2.7 · 10^{−4}`; the reported values are floating-point estimates and are not targets, and only the
-sum enters the theorem. With `ω` itself in place of `ω̄` floating-point estimates of the sum lie
-between `0.9932` and `0.9951`, the difference coming almost entirely from `I₈`.
+These bounds sum to `0.9959160`, leaving a margin of `0.0020840` below `998/1000`. The bound for
+`Ī₆` lies above the source's bound for `I₆`; only the sum enters the theorem.
 
-Route for the computation. The innermost integration is exact. With `s` the sum of the outer
+Route for the bounds on the `Ī_j`. The innermost integration is exact. With `s` the sum of the outer
 variables and `x = (1 − s − t)/t`,
 
 ```text
@@ -1072,9 +1072,8 @@ functions built from `Ω̄(x) = ∫₁^x ω̄` evaluated at the endpoints of the
 inner variable, which is a finite union of intervals with endpoints affine in the outer variables.
 For `I₂` the inner integral is `∫ dv/(v(1 − u − v)) = (1 − u)^{−1} log(v/(1 − u − v))`. On
 `[1, 2]`, `Ω̄(x) = log x`; on `[2, 3]`, `Ω̄(x) = log 2 + ∫₂^x (1 + log(y − 1)) dy/y`; for `x ≥ 3`,
-`Ω̄(x) = Ω̄(3) + (x − 3) ω(3)`. Evaluate `Ω̄` itself at both endpoints: the arguments reach about
-`14`, and bounding the lower endpoint with slope `1/2` instead loses too much. Partition the outer
-domain into boxes, adaptively in the dimensions `2` and `3`, and bound the integral over each box:
+`Ω̄(x) = Ω̄(3) + (x − 3) ω(3)`. The integral over a box of the outer variables is bounded as
+follows:
 
 - on a box on which every outer constraint holds throughout and the order of the endpoints of the
   inner range does not change, the reduced integrand `G` is `C¹`, and the integral is at most
@@ -1082,12 +1081,6 @@ domain into boxes, adaptively in the dimensions `2` and `3`, and bound the integ
   `∂_i G` an interval enclosure of the partial derivative over the box;
 - on any other box, the supremum of `G` over the box, with the inner range replaced by a superset,
   times an upper bound for the volume of the part of the box in the region.
-
-The second-order bound on the smooth boxes is what makes the margin reachable: with the supremum
-on every box, `10⁷` boxes still give `Ī₅ ≤ 0.0583` and `Ī₆ ≤ 0.0712`, and the sum exceeds
-`998/1000`. Every number and every decision (box outside the region, constraint cutting the box,
-order of the endpoints) is an interval computation. The certificate used `2 · 10⁴` boxes for
-`Ī₁, Ī₇, Ī₈`, `10⁶` for `Ī₂`, `2 · 10⁶` for `Ī₃, Ī₄` and `10⁷` for `Ī₅, Ī₆, Ī₉`.
 
 *Needs:* PrimeDetectingSieves §1.1; IntervalArithmeticAndVerifiedEnclosures §2.2, §4.2; Mathlib
 `Real.log`, interval integrals, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
@@ -1103,12 +1096,6 @@ order of the endpoints) is an interval computation. The certificate used `2 · 1
 - The arguments of `ω` are at least `1` on every region: `v < (1 − u)/2` gives `(1 − u − v)/v > 1`,
   and likewise `w < (1 − u − v)/2` and `u + v + w + 2t < 1`. On `ℛ₄` this last inequality follows
   from `u + v < θ₁` and `t < w < v`: `u + v + w + 2t < θ₁ + 3θ₁/2 < 1`.
-- The parameters leave little room: along `(9/25 + ε, 17/40 − ε)` every `I_j` increases, and
-  floating-point estimates of the sum are about `1.065` at `ε = 10^{−3}`, so the sum grows at a
-  rate near `70` per unit of `ε` and an explicit `ε₀` in `buchstabIntegrals_lt_one` is at most
-  about `5 · 10^{−5}`. The largest change is in `I₆`, from about `0.066` to about `0.088`.
-- Each certified bound is at least the corresponding floating-point midpoint estimate of the box
-  sums, and `Ī₁` and `Ī₇` agree with an independent adaptive quadrature (mpmath) to `10^{−10}`.
 
 ### 6.3 Maynard's theorem
 
@@ -1169,10 +1156,10 @@ IntervalArithmeticAndVerifiedEnclosures §§2.2, 4.2.
   sums and the lower bound for discarded terms (§3.5). Harman's sieve is not reproved here.
 - From CircleMethodThreePrimes §2.1: `primeExpSum` and Vinogradov's bound.
 - From AnalyticNumberTheoryPartI §0.32: the Siegel–Walfisz theorem.
-- From SuccessiveMinima §2.1: the lower half of Minkowski's second theorem, in dimension `3`.
 - From IntervalArithmeticAndVerifiedEnclosures §§2.2, 4.2: enclosures of real expressions.
 - From Tau Ceti: `TauCeti.expTwoPiI`, `TauCeti.distInt`; successive minima of a lattice, a basis
-  adapted to them, and the upper half of Minkowski's second theorem.
+  adapted to them, and both halves of Minkowski's second theorem; the divisor bound; the truncated
+  Perron formula.
 - From Mathlib: `Nat.digits`, `Nat.ofDigits`, `ArithmeticFunction.vonMangoldt`.
 
 **Not owned here.**
@@ -1209,7 +1196,16 @@ primes with prescribed binary digits (Bourgain).
 - `ZLattice.successiveMin L K i`; `ZLattice.exists_basis_mem_smul_successiveMin`, an integral
   basis with `b_i ∈ (max 1 ((i+1)/2) · λ_i) · K` for symmetric `K`; and
   `ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume`,
-  `(∏ λ_i) · vol(K) ≤ 2^d · covolume`.
+  `(∏ λ_i) · vol(K) ≤ 2^d · covolume`; and
+  `ZLattice.two_pow_div_factorial_mul_covolume_le_prod_successiveMin_mul_measureReal`,
+  `(2^d/d!) · covolume ≤ (∏ λ_i) · vol(K)` for a convex body `K` symmetric about `0` with `0` in its
+  interior. Module `TauCeti.NumberTheory.GeometryOfNumbers.MinkowskiSecond` for the two halves.
+- `TauCeti.exists_pos_card_divisors_le_rpow`: for every `ε > 0` there is `C > 0` with
+  `#{d : d ∣ n} ≤ C n^ε` for every `n`.
+- `TauCeti.norm_truncatedPerron_LSeries_sub_sum_le`: for `x, c, T > 0`, an `f` whose L-series
+  converges absolutely at `c`, and `x` equal to no `n` with `f(n) ≠ 0`, the integral of
+  `LSeries f (c + it) x^{c+it}/(c + it)` over `|t| ≤ T`, divided by `2π`, differs from
+  `∑_{1 ≤ n < x} f(n)` by at most `∑_n |f(n)| (x/n)^c/(πT |log(x/n)|)`.
 
 ### From TauCetiRoadmap.PrimeDetectingSieves
 
@@ -1218,7 +1214,7 @@ primes with prescribed binary digits (Bourgain).
   `u ω(u) = 1 + ∫₁^{u−1} ω`, the bounds `1/2 ≤ ω ≤ 1`, and `buchstab_le_of_three_le`.
 - §3.1: `ComparisonFamily`, `Sparse`, `TypeI`, `TypeII`, `primePatternWeight`,
   `patternBox`.
-- §3.4: `sum_siftedSum_typeII_isLittleO`, under (S), (I_γ) and (II_{α₁,α₂}) with
+- §3.4: `sum_siftedSum_typeII_isLittleO`, under (S), (I_γ) and `(II_{α₁,α₂})` with
   `α₁ < θ₁ < θ₂ < α₂`, and `sum_siftedSum_isLittleO`, under these and `θ₂ ≤ 1/2`, `2θ₂ ≤ 3θ₁` and
   `γ > 1 − θ₁`.
 - §3.5: `sum_primes_le`, the reduction `∑_{p<X} a(p) = M/log X + S(w; 1, X^{1/2}) + o(M/log X)`,
@@ -1236,11 +1232,6 @@ primes with prescribed binary digits (Bourgain).
   `q ≤ (log x)^A`. Used at moduli dividing a power of `b`, and by differencing for primes in
   intervals `[y, y + y (log y)^{−A}]`.
 
-### From TauCetiRoadmap.SuccessiveMinima
-
-- §2.1, `minkowski_second_lower`: `λ₁ ⋯ λ_d · vol(K) ≥ (2^d/d!) · covolume`, used for `d = 3` and
-  the Euclidean unit ball.
-
 ### From TauCetiRoadmap.IntervalArithmeticAndVerifiedEnclosures
 
 - §2.2: `IntervalExpr.definedAt_and_eval_mem_enclosure`, the inclusion theorem for the natural
@@ -1253,7 +1244,7 @@ primes with prescribed binary digits (Bourgain).
   Propositions 7.1 and 7.2; Section 8; Propositions 9.1 to 9.3; Lemmas 10.1 to 10.7; Sections 11
   to 15. The published version and arXiv:1604.01041v2 number the statements alike, within sections.
 - J. Maynard, "Primes and polynomials with restricted digits", *Int. Math. Res. Not.* 2022, no. 14,
-  10626–10648, arXiv:1510.07711. Theorem 1.1; Lemmas 4.2, 5.1 to 5.4, 6.1, 7.1, 7.2; Section 8.
-  Numbering as in the arXiv version.
+  10626–10648, arXiv:1510.07711. Theorem 1.1; Lemmas 4.2, 5.1 to 5.4, 6.1, 7.1, 7.2; Sections 8
+  and 9. Numbering as in the arXiv version.
 - A. O. Gelfond, "Sur les nombres qui ont des propriétés additives et multiplicatives données",
   *Acta Arith.* 13 (1968), 259–265: Lemme I (p. 261) and Théorème I (p. 263).

@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import TauCeti.NumberTheory.CircleMethod.AdditiveCharacter
-public import TauCetiRoadmap.PrimeDetectingSieves.Suggested
 
 /-!
 # Digital functions and primes: target signatures
@@ -23,10 +22,17 @@ Design choices made explicit here:
 * the window supremum is over the one-sided interval `[0, b^{-(J+1)}]`;
 * a window certificate records a bound `M` for the ratios of the values of its vector, so that the
   constant of the moment bound is explicit;
-* uniform bounds quantify their constants before the uniform parameters;
-* the comparison family of the base-10 layers is the `ComparisonFamily` of the suggested
-  signatures of PrimeDetectingSieves, imported from that roadmap's `Suggested.lean`; the digit
-  family is indexed by `k : ℕ` with `X = 10^(k+1)`, so that index `k` is the README's `k + 1`.
+* uniform bounds quantify their constants before the uniform parameters.
+
+Not statable at the pins:
+
+* the hypotheses (S), (I_γ) with `γ = 50/77` and (II) on every `[α₁, α₂] ⊂ (9/25, 17/40)` for the
+  digit family (5.6), and the lower bound `(1/1000 + o(1)) κ_𝒜 #𝒜 / log X` for its primes (6.3):
+  they are statements about a comparison family of PrimeDetectingSieves §3.1, and neither Mathlib
+  nor Tau Ceti has comparison families with their hypotheses (S), (I_γ) and (II);
+* the bounds `I₁ + ⋯ + I₉ ≤ 998/1000` at `(9/25, 17/40)` and `I₁ + ⋯ + I₉ ≤ 999/1000` at
+  `(9/25 + ε, 17/40 − ε)` for small `ε > 0` (6.2): the integrands contain the Buchstab function
+  `ω` of PrimeDetectingSieves §1.1, which neither Mathlib nor Tau Ceti has.
 -/
 
 @[expose] public section
@@ -153,12 +159,35 @@ end Layer1
 
 section Layer2
 
-/-- Gelfond's theorem on the sum of digits in arithmetic progressions (2.3). -/
+/-- The Type I estimate (2.2): if `D` contains two consecutive integers and `(b, D)` has an `ℓ¹`
+bound `(α, C₀)` with `α < 1/2`, then, with `X = b^k`, the elements of `𝒜_k` coprime to `b`, and all
+the elements of `𝒜_k`, are equidistributed in the classes `0 mod q` on average over the `q < Q`
+coprime to `b`, for every `Q ≤ X^{1−α} (log X)^{−2A−2}` (Maynard 2019, Proposition 7.1, for
+`b = 10`). -/
+theorem sum_abs_card_dvd_sub_le {b : ℕ} {D : Finset ℕ} (hD : ∀ d ∈ D, d < b)
+    (hcons : ∃ d, d ∈ D ∧ d + 1 ∈ D) {α C₀ : ℝ} (hα : α < 1 / 2) (hL1 : HasL1Bound b D α C₀)
+    (A : ℝ) (hA : 0 < A) :
+    ∃ C : ℝ, ∀ (k : ℕ) (Q : ℝ), 2 ≤ k →
+      Q ≤ (b : ℝ) ^ ((1 - α) * k) * Real.log ((b : ℝ) ^ k) ^ (-2 * A - 2) →
+      (∑ q ∈ Finset.Ico 1 ⌈Q⌉₊ with q.Coprime b,
+          |(((restrictedDigits b D k).filter fun n => q ∣ n ∧ n.Coprime b).card : ℝ)
+            - (((restrictedDigits b D k).filter fun n => n.Coprime b).card : ℝ) / q|
+        ≤ C * (D.card : ℝ) ^ k * Real.log ((b : ℝ) ^ k) ^ (-A)) ∧
+      ∑ q ∈ Finset.Ico 1 ⌈Q⌉₊ with q.Coprime b,
+          |(((restrictedDigits b D k).filter fun n => q ∣ n).card : ℝ) - (D.card : ℝ) ^ k / q|
+        ≤ C * (D.card : ℝ) ^ k * Real.log ((b : ℝ) ^ k) ^ (-A) := by
+  sorry
+
+/-- Gelfond's theorem on the sum of digits in arithmetic progressions (2.3), with Gelfond's
+exponent `λ(b, m) = log(b sin(π/(2m)) / sin(π/(2bm))) / (2 log b)` and a constant depending on `b`
+and `m` only (Gelfond 1968, Théorème I). -/
 theorem gelfond_digitSum (b m : ℕ) (hb : 2 ≤ b) (hm : 2 ≤ m) (h : Nat.Coprime m (b - 1)) :
-    ∃ lam < (1 : ℝ), ∃ C : ℝ, ∀ (N k : ℕ) (l a : ℤ), 1 ≤ N → 1 ≤ k →
+    ∃ C : ℝ, ∀ (N k : ℕ) (l a : ℤ), 1 ≤ N → 1 ≤ k →
       |(((Finset.range N).filter fun n : ℕ =>
             (n : ℤ) ≡ l [ZMOD k] ∧ (digitSum b n : ℤ) ≡ a [ZMOD m]).card : ℝ)
-          - (N : ℝ) / (k * m)| ≤ C * (N : ℝ) ^ lam := by
+          - (N : ℝ) / (k * m)|
+        ≤ C * (N : ℝ) ^ (Real.log (b * Real.sin (Real.pi / (2 * m)) /
+            Real.sin (Real.pi / (2 * b * m))) / (2 * Real.log b)) := by
   sorry
 
 end Layer2
@@ -191,9 +220,9 @@ theorem sum_vonMangoldt_missingDigit (b a₀ : ℕ) (hb : 2000000 < b) (ha : a�
 
 end Layer3
 
-/-! ## Layers 4 to 6: base 10 -/
+/-! ## Layer 4: base 10, the Fourier input -/
 
-section BaseTen
+section Layer4
 
 /-- The first verified eigenvalue bound (4.1): a window certificate at exponent `1` with value
 `224207/100000` and ratio bound `2`, a value below `10^{27/77}`. -/
@@ -214,151 +243,11 @@ theorem hasL1Bound_ten (a₀ : ℕ) (ha : a₀ < 10) :
     ∃ C : ℝ, HasL1Bound 10 (missingDigitSet 10 a₀) (27 / 77) C := by
   sorry
 
-/-- The constant `κ_𝒜`: `10/9` if `gcd(a₀, 10) ≠ 1` and `5/6` otherwise (Convention 8). -/
-def kappaTen (a₀ : ℕ) : ℝ := if Nat.Coprime a₀ 10 then 5 / 6 else 10 / 9
+end Layer4
 
-/-- The digit family (5.6): index `k`, scale `X = 10^(k+1)`, modulus `P = 10`, `a` the indicator
-of the elements of `𝒜_{k+1}` coprime to `10`, and `ρ = κ_𝒜 9^(k+1) / 10^(k+1)`. -/
-def digitFamily (a₀ : ℕ) : TauCetiRoadmap.PrimeDetectingSieves.ComparisonFamily ℕ where
-  l := atTop
-  X k := 10 ^ (k + 1)
-  P := 10
-  a k n := if n ∈ restrictedDigits 10 (missingDigitSet 10 a₀) (k + 1) ∧ 1 ≤ n ∧ n.Coprime 10
-    then 1 else 0
-  ρ k := kappaTen a₀ * 9 ^ (k + 1) / 10 ^ (k + 1)
-  three_le_X := sorry
-  tendsto_X := sorry
-  one_le_P := by norm_num
-  a_nonneg := sorry
-  a_le_one := sorry
-  a_support := sorry
-  ρ_pos := sorry
-  tendsto_mass := sorry
+/-! ## Layer 6: base 10, the sieve and Maynard's theorem -/
 
-/-- Sparsity (S) for the digit family (5.6). -/
-theorem digitFamily_sparse (a₀ : ℕ) (ha : a₀ < 10) : (digitFamily a₀).Sparse := by
-  sorry
-
-/-- Type I information of level `50/77` for the digit family (4.4, 5.6). -/
-theorem digitFamily_typeI (a₀ : ℕ) (ha : a₀ < 10) : (digitFamily a₀).TypeI (50 / 77) := by
-  sorry
-
-/-- Type II information on `[α₁, α₂]` for the digit family, for `9/25 < α₁ < α₂ < 17/40` (5.6). -/
-theorem digitFamily_typeII (a₀ : ℕ) (ha : a₀ < 10) {α₁ α₂ : ℝ} (h₁ : 9 / 25 < α₁)
-    (h₁₂ : α₁ < α₂) (h₂ : α₂ < 17 / 40) : (digitFamily a₀).TypeII α₁ α₂ := by
-  sorry
-
-/-- `x ∉ [a, b]`, written so that the regions of 6.2 are defined by strict inequalities. -/
-def Avoids (a b x : ℝ) : Prop := x < a ∨ b < x
-
-/-- The integrand `ω((1 − u − v)/v)/(u v²)` of `I₁, I₇, I₈` (6.2), with `(u, v) = (x 0, x 1)`. -/
-def buchstabKernelTwo (x : Fin 2 → ℝ) : ℝ :=
-  TauCetiRoadmap.PrimeDetectingSieves.buchstab ((1 - x 0 - x 1) / x 1) / (x 0 * x 1 ^ 2)
-
-/-- The integrand `1/(u v (1 − u − v))` of `I₂` (6.2). -/
-def rationalKernelTwo (x : Fin 2 → ℝ) : ℝ := 1 / (x 0 * x 1 * (1 - x 0 - x 1))
-
-/-- The integrand `ω((1 − u − v − w)/w)/(u v w²)` of `I₃, I₄` (6.2). -/
-def buchstabKernelThree (x : Fin 3 → ℝ) : ℝ :=
-  TauCetiRoadmap.PrimeDetectingSieves.buchstab ((1 - x 0 - x 1 - x 2) / x 2) /
-    (x 0 * x 1 * x 2 ^ 2)
-
-/-- The integrand `ω((1 − u − v − w − t)/t)/(u v w t²)` of `I₅, I₆, I₉` (6.2). -/
-def buchstabKernelFour (x : Fin 4 → ℝ) : ℝ :=
-  TauCetiRoadmap.PrimeDetectingSieves.buchstab ((1 - x 0 - x 1 - x 2 - x 3) / x 3) /
-    (x 0 * x 1 * x 2 * x 3 ^ 2)
-
-/-- The region of `I₁` (6.2), with `(u, v) = (x 0, x 1)`. -/
-def regionOne (θ₁ θ₂ : ℝ) : Set (Fin 2 → ℝ) :=
-  {x | θ₂ - θ₁ < x 1 ∧ x 1 < x 0 ∧ x 0 < θ₁ ∧ x 1 < (1 - x 0) / 2 ∧ 1 - θ₁ < x 0 + x 1}
-
-/-- The region of `I₂` (6.2). -/
-def regionTwo (θ₁ θ₂ : ℝ) : Set (Fin 2 → ℝ) :=
-  {x | θ₂ - θ₁ < x 1 ∧ x 1 < x 0 ∧ x 0 < θ₁ ∧ θ₂ < x 0 + x 1 ∧ x 0 + x 1 < 1 - θ₂ ∧
-    1 - θ₁ < x 0 + 2 * x 1 ∧ x 0 + 2 * x 1 < 1}
-
-/-- The regions `ℛ₁` (`small = true`, `v + w < θ₁`) and `ℛ₂` (`small = false`, `v + w > θ₂`) of
-`I₃, I₄` (6.2), with `(u, v, w) = (x 0, x 1, x 2)`; here `w > v`. -/
-def regionThree (small : Bool) (θ₁ θ₂ : ℝ) : Set (Fin 3 → ℝ) :=
-  {x | θ₂ - θ₁ < x 1 ∧ x 1 < x 0 ∧ x 0 < θ₁ ∧ θ₂ < x 0 + x 1 ∧ x 0 + x 1 < 1 - θ₂ ∧
-    1 - θ₁ < x 0 + 2 * x 1 ∧ x 0 + 2 * x 1 < 1 ∧ x 1 < x 2 ∧ x 2 < (1 - x 0 - x 1) / 2 ∧
-    if small then x 1 + x 2 < θ₁ else θ₂ < x 1 + x 2}
-
-/-- The conditions shared by `ℛ₃` and `ℛ₅` (6.2), with `(u, v, w, t) = (x 0, x 1, x 2, x 3)`:
-`θ < t < w < v < u`, the three upper bounds, `θ₂ < u + v < 1 − θ₂` and no pair sum in
-`[θ₁, θ₂]`. -/
-def regionFourCommon (θ₁ θ₂ : ℝ) : Set (Fin 4 → ℝ) :=
-  {x | θ₂ - θ₁ < x 3 ∧ x 3 < x 2 ∧ x 2 < x 1 ∧ x 1 < x 0 ∧ x 0 + 2 * x 1 < 1 - θ₁ ∧
-    x 0 + x 1 + 2 * x 2 < 1 ∧ x 0 + x 1 + x 2 + 2 * x 3 < 1 ∧ θ₂ < x 0 + x 1 ∧
-    x 0 + x 1 < 1 - θ₂ ∧ ∀ i j : Fin 4, i < j → Avoids θ₁ θ₂ (x i + x j)}
-
-/-- The region `ℛ₃` of `I₅` (6.2). -/
-def regionFive (θ₁ θ₂ : ℝ) : Set (Fin 4 → ℝ) := regionFourCommon θ₁ θ₂ ∩ {x | x 0 < θ₁}
-
-/-- The region `ℛ₄` of `I₆` (6.2). -/
-def regionSix (θ₁ θ₂ : ℝ) : Set (Fin 4 → ℝ) :=
-  {x | θ₂ - θ₁ < x 3 ∧ x 3 < x 2 ∧ x 2 < x 1 ∧ x 1 < x 0 ∧ x 0 + x 1 < θ₁ ∧
-    Avoids θ₁ θ₂ (∑ i, x i) ∧ Avoids (1 - θ₂) (1 - θ₁) (∑ i, x i) ∧
-    ∀ j : Fin 4, Avoids θ₁ θ₂ (∑ i, x i - x j)}
-
-/-- The region of `I₇` (6.2). -/
-def regionSeven (θ₁ θ₂ : ℝ) : Set (Fin 2 → ℝ) :=
-  {x | θ₂ < x 0 ∧ x 0 < 1 / 2 ∧ θ₂ - θ₁ < x 1 ∧ x 1 < (1 - x 0) / 2 ∧ 1 - θ₁ < x 0 + x 1}
-
-/-- The region of `I₈` (6.2). -/
-def regionEight (θ₁ θ₂ : ℝ) : Set (Fin 2 → ℝ) :=
-  {x | θ₂ < x 0 ∧ x 0 < 1 / 2 ∧ θ₂ - θ₁ < x 1 ∧ x 1 < (1 - x 0) / 2 ∧ θ₂ < x 0 + x 1 ∧
-    x 0 + x 1 < 1 - θ₂ ∧ 1 - θ₁ < x 0 + 2 * x 1}
-
-/-- The region `ℛ₅` of `I₉` (6.2). -/
-def regionNine (θ₁ θ₂ : ℝ) : Set (Fin 4 → ℝ) :=
-  regionFourCommon θ₁ θ₂ ∩ {x | θ₂ < x 0 ∧ x 0 < 1 / 2}
-
-/-- The nine integrals `I₁, …, I₉` of 6.2, indexed by `Fin 9`. -/
-def buchstabIntegral (θ₁ θ₂ : ℝ) : Fin 9 → ℝ
-  | 0 => ∫ x in regionOne θ₁ θ₂, buchstabKernelTwo x
-  | 1 => ∫ x in regionTwo θ₁ θ₂, rationalKernelTwo x
-  | 2 => ∫ x in regionThree true θ₁ θ₂, buchstabKernelThree x
-  | 3 => ∫ x in regionThree false θ₁ θ₂, buchstabKernelThree x
-  | 4 => ∫ x in regionFive θ₁ θ₂, buchstabKernelFour x
-  | 5 => ∫ x in regionSix θ₁ θ₂, buchstabKernelFour x
-  | 6 => ∫ x in regionSeven θ₁ θ₂, buchstabKernelTwo x
-  | 7 => ∫ x in regionEight θ₁ θ₂, buchstabKernelTwo x
-  | 8 => ∫ x in regionNine θ₁ θ₂, buchstabKernelFour x
-
-/-- The nine integrands are integrable on their regions, so that the Bochner integrals in
-`buchstabIntegral` are the integrals of 6.2 and not the junk value `0`. -/
-def BuchstabIntegrable (θ₁ θ₂ : ℝ) : Prop :=
-  MeasureTheory.IntegrableOn buchstabKernelTwo (regionOne θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn rationalKernelTwo (regionTwo θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelThree (regionThree true θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelThree (regionThree false θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelFour (regionFive θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelFour (regionSix θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelTwo (regionSeven θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelTwo (regionEight θ₁ θ₂) ∧
-    MeasureTheory.IntegrableOn buchstabKernelFour (regionNine θ₁ θ₂)
-
-/-- The certified bound at the base point `(9/25, 17/40)` (6.2). -/
-theorem buchstabIntegrals_base :
-    BuchstabIntegrable (9 / 25) (17 / 40) ∧
-      ∑ j, buchstabIntegral (9 / 25) (17 / 40) j ≤ 998 / 1000 := by
-  sorry
-
-/-- The bound at the perturbed parameters `(9/25 + ε, 17/40 − ε)` (6.2). -/
-theorem buchstabIntegrals_lt_one :
-    ∃ ε₀ > 0, ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ →
-      BuchstabIntegrable (9 / 25 + ε) (17 / 40 - ε) ∧
-        ∑ j, buchstabIntegral (9 / 25 + ε) (17 / 40 - ε) j ≤ 999 / 1000 := by
-  sorry
-
-/-- The lower bound for the primes of the digit family (6.3): at least `(1/1000 + o(1)) M/log X`.
--/
-theorem digitFamily_primes_ge (a₀ : ℕ) (ha : a₀ < 10) :
-    ∀ ε > 0, ∀ᶠ k in atTop,
-      (1 / 1000 - ε) * (digitFamily a₀).mass k / Real.log ((digitFamily a₀).X k)
-        ≤ ∑ p ∈ Finset.range ⌈(digitFamily a₀).X k⌉₊ with p.Prime, (digitFamily a₀).a k p := by
-  sorry
+section Layer6
 
 /-- Maynard's theorem: the number of primes below `X` with no decimal digit `a₀` is of order
 `X^{log 9/log 10}/log X` (6.3). -/
@@ -376,6 +265,6 @@ theorem infinite_primes_missingDigit (d : ℕ) :
     {p : ℕ | p.Prime ∧ d ∉ Nat.digits 10 p}.Infinite := by
   sorry
 
-end BaseTen
+end Layer6
 
 end TauCetiRoadmap.DigitalFunctionsAndPrimes
