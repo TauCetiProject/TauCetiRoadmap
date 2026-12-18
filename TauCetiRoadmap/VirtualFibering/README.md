@@ -18,20 +18,25 @@ graph. The headline theorems are these.
   group is finitely generated exactly when every character vanishing on `N` lies in `Σ¹(G)`. In
   particular the kernel of a surjection `χ : G → ℤ` is finitely generated exactly when `χ` and `−χ`
   both lie in `Σ¹(G)`; and `χ ∈ Σ¹(G)` exactly when `G` is an ascending HNN extension, with finitely
-  generated base in `ker χ` and stable letter of value one.
-- *Stallings' fibration theorem.* Let `M` be a compact connected orientable irreducible `3`-manifold
-  whose boundary is empty or a union of tori, and `φ : π₁(M) → ℤ` a surjection with finitely
-  generated kernel. Then `φ` is induced by a fibration of `M` over the circle.
-- *Fibred cones and `Σ¹` of `3`-manifold groups.* For such `M`, the classes of `H¹(M; ℝ)` induced by
-  fibrations, and their positive multiples, fill the open cones over a symmetric union of top
-  dimensional faces of the unit ball of the Thurston norm (the fibred faces), and `Σ¹(π₁(M))` is
-  exactly the set of characters in these cones (Bieri–Neumann–Strebel). In particular `Σ¹(π₁(M))` is
-  symmetric.
+  generated base in `ker χ` and stable letter of value one. `Σ¹(G)` is also detected by the
+  fundamental group of half of the universal abelian cover of a complex with fundamental group `G`.
+- *Stallings' fibration theorem, one-sided.* Let `M` be a compact connected orientable irreducible
+  `3`-manifold and `φ : π₁(M) → ℤ` a surjection with `φ ∈ Σ¹(π₁(M))`. Then `φ` is induced by a
+  fibration of `M` over the circle (Bieri–Neumann–Strebel). In particular this holds when `ker φ` is
+  finitely generated (Stallings).
+- *Tischler's theorem and fibred cones.* A closed `1`-form vanishing nowhere on `M` and on `∂M` can
+  be perturbed into one with rational periods, so `M` fibres over the circle. For `M` as above, the
+  classes of `H¹(M; ℝ)` represented by such forms fill the open cones over a symmetric union of
+  top-dimensional faces of the unit ball of the Thurston norm (the fibred faces), and the rational
+  ones are the fibred classes (Thurston).
+- *`Σ¹` of `3`-manifold groups.* For `M` as above, `Σ¹(π₁(M))` is the set of classes represented by
+  such forms, hence the set of characters in the fibred cones: it is symmetric, and a finite
+  disjoint union of open convex rational polyhedra (Bieri–Neumann–Strebel, with Thurston).
 - *Agol's virtual fibering theorem.* Let `M` be compact, connected, orientable and irreducible, with
   boundary empty or a union of tori (equivalently `χ(M) = 0`), and with `π₁(M)` virtually RFRS.
   Every nonzero class `φ ∈ H¹(M; ℚ)` pulls back, in some finite cover `M̃`, into the closure of a
   fibred cone of `M̃`. If `π₁(M)` is infinite, `M` has a finite cover that fibres over the circle.
-  So does every such `M` whose fundamental group is a subgroup of a right-angled Artin or Coxeter
+  So does every such `M` with infinite `π₁(M)` that is a subgroup of a right-angled Artin or Coxeter
   group on a finite graph, or is virtually compact special.
 - *Many fibred faces and virtual depth one.* A compact orientable `M` with empty or toral boundary
   whose interior is a finite-volume hyperbolic manifold, and whose `π₁` is virtually RFRS, has
@@ -44,59 +49,71 @@ the RFRS property, its closure properties and the virtual RFRS of right-angled A
 groups and of virtually special groups. SuturedManifoldsAndTautFoliations supplies taut surfaces,
 sutured decompositions, depth-one foliations, the cover formula for the Thurston norm, and the
 normal-surface theory of least-weight taut surfaces with Agol's lemmas on guts.
-GeometricTopologyPartII §11.1 supplies the Thurston norm, its polyhedral unit ball, Thurston's
-fibred face theorem for fibrations whose fibres have negative Euler characteristic, and Tischler's
-theorem. GeometricTopology supplies the carriers of fibrations and of virtual fibering, and the
-sphere and loop theorems. VirtualPropertiesOfThreeManifoldGroups consumes Agol's theorem to prove
-that closed and cusped hyperbolic `3`-manifolds are virtually fibred.
+GeometricTopologyPartII supplies the Thurston norm, its polyhedral unit ball and Thurston's fibred
+face theorem for fibrations whose fibres have negative Euler characteristic. GeometricTopology
+supplies the carriers of fibrations and of virtual fibering, finite-volume hyperbolic manifolds, and
+the sphere and loop theorems. VirtualPropertiesOfThreeManifoldGroups consumes Agol's theorem to
+prove that closed and cusped hyperbolic `3`-manifolds are virtually fibred.
 
-Layer 1 is the theory of `Σ¹` for finitely generated groups. Layer 2 proves Stallings' theorem and
-the behaviour of fibred classes under covers. Layer 3 identifies the fibred classes with the fibred
-cones in all cases, and `Σ¹(π₁(M))` with them. Layer 4 is the homological side of RFRS: positive
-Betti numbers, detection of elements and subgroups in abelian quotients, and growth of Betti
-numbers. Layer 5 proves Agol's theorem through least-weight taut surfaces and the guts of their
-branched surfaces, and its corollaries. Layer 6 proves the existence of many fibred faces and Agol's
-virtual depth-one theorem for taut sutured manifolds.
+Layer 1 is the theory of `Σ¹` for finitely generated groups, including its characterization by HNN
+extensions and by abelian covers. Layer 2 proves Stallings' theorem in its one-sided form and the
+behaviour of fibred classes under covers. Layer 3 proves Tischler's theorem, identifies the fibred
+classes with the fibred cones in all cases, and computes `Σ¹(π₁(M))`. Layer 4 is the homological
+side of RFRS: positive Betti numbers, detection of elements and subgroups in abelian quotients, and
+growth of Betti numbers. Layer 5 proves Agol's theorem through least-weight taut surfaces and the
+guts of their branched surfaces, and its corollaries. Layer 6 proves the existence of many fibred
+faces and Agol's virtual depth-one theorem for taut sutured manifolds.
 
 ## Conventions
 
 - **Manifolds.** Three-manifolds are smooth, compact, connected and oriented unless a statement says
   otherwise, with Mathlib's `ModelWithCorners` charts (`𝓡 3`, and `𝓡∂ 3` with boundary). Irreducible
-  means Tau Ceti's `TauCeti.IsSphereBoundsBall`. Surfaces in a `3`-manifold are smooth, compact,
-  oriented and properly embedded, and may be disconnected. "Toral boundary" means boundary empty or
-  a union of tori.
+  means Tau Ceti's `TauCeti.IsSphereBoundsBall`: every embedded sphere bounds a ball. This excludes
+  fake `3`-cells, so the hypothesis "no fake cells" of Stallings and of Bieri–Neumann–Strebel holds
+  without the Poincaré conjecture. Surfaces in a `3`-manifold are smooth, compact, oriented and
+  properly embedded, and may be disconnected. "Toral boundary" means boundary empty or a union of
+  tori.
 - **Characters.** A *character* of a group `G` is a homomorphism `χ : G → ℝ`. In Lean it is a `G →*
   Multiplicative ℝ`, read through `Multiplicative.toAdd`, with `1` the zero character and `χ⁻¹` the
   character `−χ`. Its *rank* is the rank of the free abelian group `χ(G)`; a character of rank one
   is *discrete*, a positive multiple of a surjection `G → ℤ`. For finitely generated `G`, `Hom(G,
   ℝ)` is a finite-dimensional real vector space, and the *character sphere* is `S(G) = (Hom(G, ℝ) ∖
   {0}) / ℝ_{>0}`; for `N ⊆ G`, `S(G, N)` is the subsphere of characters vanishing on `N` (Strebel,
-  *Notes on the Sigma invariants*, §A1).
-- **The sign of `Σ¹`.** `Σ¹(G)` is defined by the submonoid `G_χ = {g : χ(g) ≥ 0}` (Strebel,
-  (A2.1)–(A2.2)). With this sign, for the Baumslag–Solitar group `⟨a, u | u a u⁻¹ = a²⟩` and `χ(u) =
-  1`, `χ ∉ Σ¹` and `−χ ∈ Σ¹` (§1.2). The invariant `Σ_{G'}(G)` of Bieri–Neumann–Strebel's paper is
-  the antipodal set; on `3`-manifold groups the two agree (§3.4).
-- **Fibred classes.** A fibration of `M` over the circle is a smooth submersion `p : M → S¹`, a
-  locally trivial bundle by Ehresmann's theorem. Its class `φ_p ∈ H¹(M; ℤ) = Hom(π₁(M), ℤ)` is `p_*`
-  on fundamental groups. A class `φ ∈ H¹(M; ℚ)` is *fibred* when some positive multiple `nφ` is
-  `φ_p` for a fibration `p` (Friedl–Kitayama, §2.1). A class `φ ∈ H¹(M; ℝ)` is *fibred* when it is
-  represented by a nowhere-vanishing closed `1`-form; on rational classes the two definitions agree
-  by Tischler's theorem (§3.3).
+  *Notes on the Sigma invariants*, §A1). A *rational convex polyhedron* in `S(G)` is an intersection
+  of finitely many hemispheres defined by rational linear forms (Bieri–Neumann–Strebel, Corollary
+  F).
+- **The sign of `Σ¹`.** `Σ¹(G)` is defined by the submonoid `G_χ = {g : χ(g) ≥ 0}` and the Cayley
+  graph with edges joining `g` and `g s` (Strebel, (A2.1)–(A2.2); Mathlib's `SimpleGraph.mulCayley`
+  has the same edges). With this sign, for the Baumslag–Solitar group `⟨a, u | u a u⁻¹ = a²⟩` and
+  `χ(u) = 1`, `χ ∉ Σ¹` and `−χ ∈ Σ¹` (§1.2). Bieri–Neumann–Strebel let `G` act on modules on the
+  right, `a^g = g⁻¹ a g` (Bieri–Neumann–Strebel, p. 456), and with that convention their invariant
+  `Σ_{G'}(G)` is the antipodal set `−Σ¹(G)`: their example `⟨a, x | a^x = a²⟩` has `x = u⁻¹`.
+  Strebel's introduction identifies `Σ¹(G)` with `Σ_{G'}(G)` using the left action. Statements
+  quoted from Bieri–Neumann–Strebel are translated to the sign of `Σ¹` here; on `3`-manifold groups
+  the two agree (§3.4).
+- **Fibred classes.** A fibration of `M` over the circle is a smooth submersion `p : M → S¹` whose
+  restriction to `∂M` is a submersion, a locally trivial bundle by Ehresmann's theorem. Its class
+  `φ_p ∈ H¹(M; ℤ) = Hom(π₁(M), ℤ)` is `p_*` on fundamental groups. A class `φ ∈ H¹(M; ℚ)` is
+  *fibred* when some positive multiple `nφ` is `φ_p` for a fibration `p` (Friedl–Kitayama, §2.1).
+  `Σ(M) ⊆ H¹(M; ℝ)` is the set of classes represented by a closed `1`-form that vanishes nowhere on
+  `M` and whose restriction to `∂M` vanishes nowhere (Bieri–Neumann–Strebel, p. 453); its elements
+  are the *real fibred classes*. On rational classes the two notions agree (§3.3).
 - **The Thurston norm.** `x` is the Thurston norm of GeometricTopologyPartII §11.1 on `H₂(M, ∂M;
   ℝ)`, transported to `H¹(M; ℝ)` by Poincaré–Lefschetz duality with the sign fixed by the
   orientation and the outward-normal-first convention. A *Thurston cone* is either the open cone
   `ℝ_{>0} · F` over an open face `F` of the unit ball `B_x`, or a maximal connected subset of `H¹(M;
   ℝ) ∖ {0}` on which `x` vanishes (Friedl–Kitayama, §2.1). The Thurston cones are disjoint, cover
-  `H¹(M; ℝ) ∖ {0}`, and are closed under addition and positive scaling. A class `φ` is *subordinate*
-  to a nonzero class `ψ` when `φ` lies in the closure of the Thurston cone of `ψ`
-  (Friedl–Kitayama, §2.2, whose notation suppresses the closure). A *fibred cone* is a Thurston cone
-  all of whose rational points are fibred; a *fibred face* is a face of `B_x` whose open cone is a
-  fibred cone.
+  `H¹(M; ℝ) ∖ {0}`, are closed under addition and positive scaling, and their rational points are
+  dense in them. A class `φ` is *subordinate* to a nonzero class `ψ` when `φ` lies in the closure of
+  the Thurston cone of `ψ` (Friedl–Kitayama, §2.2, whose notation suppresses the closure). A *fibred
+  cone* is a Thurston cone all of whose rational points are fibred; a *fibred face* is a face of
+  `B_x` whose open cone is a fibred cone.
 - **RFRS.** `G_r^{(1)}`, the rational derived subgroup (elements with a positive power in `[G, G]`),
   RFRS sequences and the predicates `IsRFRS` and `IsVirtuallyRFRS` are those of
   RightAngledArtinGroupsAndSpecialCubeComplexes (Conventions and §8.1, after Agol 2008, Definition
   2.1). An RFRS sequence is `G = G₀ ≥ G₁ ≥ ⋯`, with each `Gᵢ` normal of finite index in `G`, `⋂ Gᵢ =
-  1`, and `(Gᵢ)_r^{(1)} ≤ Gᵢ₊₁`.
+  1`, and `(Gᵢ)_r^{(1)} ≤ Gᵢ₊₁`. A *rational tower* is a sequence with all these properties except
+  possibly `⋂ Gᵢ = 1`.
 - **Covers.** A finite cover is Tau Ceti's `TauCeti.IsFiniteCover`; virtually fibred is
   `TauCeti.IsVirtuallyFibered` (a connected finite cover fibres over the circle); fibring over the
   circle is `TauCeti.FibersOverCircle` (homeomorphic to a mapping torus).
@@ -169,12 +186,24 @@ generated base and stable letter `t`. Deduce that `ker χ` is finitely generated
 and `[−χ]` both lie in `Σ¹(G)` (Strebel, Corollary A4.3). `Suggested.lean` states these as
 `realCharacter_mem_sigmaOne_iff` and `fg_ker_iff`.
 
-*Needs:* §1.3; Mathlib `MonoidHom.ker`, `Subgroup.FG`, `MulAut.conj`.
+Prove the form for a given HNN decomposition (Bieri–Neumann–Strebel, Proposition 4.4, translated to
+the sign of the Conventions): let `G = ⟨B, t | t⁻¹ c t = θ(c), c ∈ C⟩` be an HNN extension with
+finitely generated base `B`, associated subgroups `C` and `D = θ(C)` of `B`, and `χ(B) = 0`, `χ(t) =
+1`. Then `[χ] ∈ Σ¹(G)` exactly when `C = B`. Route: if `C = B` then `t⁻¹ B t = D ⊆ B` and `ker χ =
+⋃_{ℓ ≥ 0} t^ℓ B t^{−ℓ}`, so the first part applies with `H = B`. Conversely, by the first part `ker
+χ` is generated by the conjugates `t^ℓ B t^{−ℓ}` with `ℓ` bounded below; by Bass–Serre theory `ker
+χ` is the iterated amalgamated product of these conjugates along the line, and it is generated by
+the half-line of conjugates beyond any index only if every amalgamation is ascending in that
+direction, that is, `C = B` (Bieri–Neumann–Strebel, proof of Proposition 4.4).
+
+*Needs:* §1.3; FreeGroupsAndLimitGroups §4.5; Mathlib `MonoidHom.ker`, `Subgroup.FG`, `MulAut.conj`.
 
 **Checks.**
 - *Baumslag–Solitar.* In `⟨a, u | u a u⁻¹ = a²⟩` the base `⟨a⟩` satisfies `u ⟨a⟩ u⁻¹ ⊆ ⟨a⟩`, so the
   criterion holds for `−χ` with stable letter `u⁻¹`, and `ker χ = ℤ[1/2]` is not finitely generated,
-  matching `Σ¹ = {[−χ]}` (§1.2).
+  matching `Σ¹ = {[−χ]}` (§1.2). In the HNN form, `t = u⁻¹` gives `t⁻¹ a t = a²`, `C = B = ⟨a⟩`, and
+  the character with `t ↦ 1` is `−χ`, in `Σ¹`; `t = u` gives `t⁻¹ a² t = a`, `C = ⟨a²⟩ ≠ B`, and `χ`
+  is not.
 - *Surface bundles.* For the mapping torus group `π₁(F) ⋊_h ℤ` of a closed surface `F`, with `χ` the
   projection, `H = π₁(F)` works for both `t` and `t⁻¹`, so `±χ ∈ Σ¹`.
 
@@ -184,9 +213,9 @@ Prove: for a finitely generated `G` and a normal subgroup `N` with `G/N` abelian
 generated exactly when `S(G, N) ⊆ Σ¹(G)` (Strebel, Theorem A4.1; Bieri–Neumann–Strebel, Theorem B1).
 Route: Strebel's §A4.2, after Bieri, using compactness of `S(G, N)` and the openness of §1.3 to
 cover it by finitely many criterion neighbourhoods. Deduce that `[G, G]` is finitely generated
-exactly when `Σ¹(G) = S(G)`, and that the set of surjections `G → ℤ` with finitely generated kernel
-is the set of rank-one points of `Σ¹(G) ∩ −Σ¹(G)`, an open subset of `S(G)` (Strebel, Corollary
-A5.2's argument). `Suggested.lean` states the theorem as `fg_iff_forall_mem_sigmaOne`.
+exactly when `Σ¹(G) = S(G)`. By §1.4 and §1.3 (Strebel, Corollary A4.3 and Theorem A3.3), the
+surjections `G → ℤ` with finitely generated kernel are the rank-one points of the open set `Σ¹(G) ∩
+−Σ¹(G)`. `Suggested.lean` states the theorem as `fg_iff_forall_mem_sigmaOne`.
 
 *Needs:* §1.4; Mathlib `commutator`, `Subgroup.FG`.
 
@@ -195,7 +224,7 @@ A5.2's argument). `Suggested.lean` states the theorem as `fg_iff_forall_mem_sigm
   by Schreier's lemma, consistent with the theorem.
 - *`F₂`.* `[F₂, F₂]` is not finitely generated, consistent with `Σ¹(F₂) = ∅ ≠ S(F₂)`.
 
-### 1.6 Products, centres, free products and finite index
+### 1.6 Products, centres, free products, quotients and finite index
 
 Prove: if the centre `ζ(G)` of finitely generated `G` contains an element with `χ ≠ 0`, then `[χ] ∈
 Σ¹(G)` (Strebel, Proposition A2.4); so `Σ¹(G) = S(G)` for `G` finitely generated abelian
@@ -203,9 +232,12 @@ Prove: if the centre `ζ(G)` of finitely generated `G` contains an element with 
 A2.6). For `G = G₁ × G₂`, `Σ¹(G)^c` is the union of the images of `Σ¹(G₁)^c` and `Σ¹(G₂)^c` under
 the projections (Strebel, Proposition A2.7). A free product of two nontrivial finitely generated
 groups has empty `Σ¹` (Strebel, Example 3 of A2.1a), in particular every free group of rank at least
-two (`sigmaOne_freeGroup`). For a subgroup `H` of finite index, restriction carries `S(G)` onto
-`S(H, H ∩ [G, G])` and `Σ¹(G)^c` onto `Σ¹(H)^c ∩ S(H, H ∩ [G, G])` (Strebel, Proposition B1.11);
-`Suggested.lean` states the consequence `mem_sigmaOne_iff_comp_subtype`.
+two (`sigmaOne_freeGroup`). For an epimorphism `π : G ↠ Q` of finitely generated groups, `π*` maps
+`S(Q)` onto `S(G, ker π)` and `π*(Σ¹(Q)^c) ⊆ Σ¹(G)^c`: a character of `Q` whose pullback lies in
+`Σ¹(G)` lies in `Σ¹(Q)` (Strebel, Corollary B1.8; Bieri–Neumann–Strebel, Proposition 3.3(i)). For a
+subgroup `H` of finite index, restriction carries `S(G)` onto `S(H, H ∩ [G, G])` and `Σ¹(G)^c` onto
+`Σ¹(H)^c ∩ S(H, H ∩ [G, G])` (Strebel, Proposition B1.11); `Suggested.lean` states the consequence
+`mem_sigmaOne_iff_comp_subtype`.
 
 *Needs:* §1.2, §1.3, §1.5; Mathlib `Subgroup.center`, `Subgroup.FiniteIndex`,
 `Subgroup.fg_of_index_ne_zero`, `Monoid.Coprod`.
@@ -216,6 +248,8 @@ two (`sigmaOne_freeGroup`). For a subgroup `H` of finite index, restriction carr
 - *The subsphere is needed.* For `G = F₂ × ℤ` and `H = K × ℤ` with `K ≤ F₂` of index two, `K ≅ F₃`,
   so `b₁(H) = 4 > b₁(G) = 3`. Restriction lands in the great subsphere `S(H, H ∩ [G, G])` of
   dimension two, and points of `Σ¹(H)` off it say nothing about `Σ¹(G)`.
+- *Quotients only in one direction.* `F₂ ↠ ℤ²` and `Σ¹(ℤ²) = S(ℤ²)`, while `Σ¹(F₂) = ∅`: the
+  inclusion of complements does not reverse.
 
 ### 1.7 One-relator groups and Brown's algorithm
 
@@ -243,10 +277,11 @@ route.
 
 For a finite graph `Δ` and the right-angled Artin group `A_Δ` of
 RightAngledArtinGroupsAndSpecialCubeComplexes (Conventions), define the living subgraph `L(χ)` (the
-full subgraph on the vertices `v` with `χ(v) ≠ 0`). Prove the theorem of Meier–VanWyk and Meinert:
-for `Δ` not complete, `[χ] ∈ Σ¹(A_Δ)` exactly when `L(χ)` is connected and dominating (every vertex
-outside it is adjacent to one in it), and `Σ¹(A_Δ)^c` is the union of the subspheres `S(A_Δ, ⟨S⟩)`
-over the minimal separating vertex sets `S` (Strebel, Theorem B1.17).
+full subgraph on the vertices `v` with `χ(v) ≠ 0`). Prove, for `Δ` not complete: `[χ] ∈ Σ¹(A_Δ)`
+exactly when `L(χ)` is connected and dominating (every vertex outside it is adjacent to one in it),
+a theorem of Meier–VanWyk and of Meinert; and `Σ¹(A_Δ)^c` is the union of the subspheres `S(A_Δ,
+⟨S⟩)` over the minimal separating vertex sets `S`, observed by Papadima and Suciu (Strebel, Theorem
+B1.17 and Remark B1.18(a)).
 
 *Needs:* §1.6; RightAngledArtinGroupsAndSpecialCubeComplexes §1.2.
 
@@ -254,94 +289,158 @@ over the minimal separating vertex sets `S` (Strebel, Theorem B1.17).
 - *Free and free abelian.* For `Δ` with two vertices and no edge, `A_Δ = F₂` and the empty set
   separates, so `Σ¹ = ∅`; for `Δ` complete, `A_Δ` is free abelian and `Σ¹ = S`.
 
+### 1.9 The abelian-cover characterization
+
+Let `Y` be a finite connected CW complex with `π₁(Y) = G`, `X → Y` the regular covering
+corresponding to `[G, G]`, with deck group `G/[G, G]`, and, for a nonzero character `χ`, let `χ' : X
+→ ℝ` be a continuous map compatible with the deck action through `χ`, which exists and is unique up
+to equivariant bounded homotopy (Bieri–Neumann–Strebel, §5, Construction). Prove: for every `r`,
+`χ'⁻¹([r, ∞))` has exactly one component on which `χ'` is unbounded (Bieri–Neumann–Strebel, Lemma
+5.2), and `[χ] ∈ Σ_{G'}(G)`, that is `[−χ] ∈ Σ¹(G)` (Conventions), exactly when the inclusion of
+that component `X(χ) ⊆ X` induces an epimorphism `π₁(X(χ)) → π₁(X) = [G, G]` (Bieri–Neumann–Strebel,
+Theorem G and Theorem 5.1). Route (Bieri–Neumann–Strebel, proof of Theorem 5.1):
+- the condition depends only on the homotopy type of `Y`, so `Y` may be taken with one `0`-cell and
+  the `1`-cells a finite generating set `X₀` of `G`;
+- a word in `X₀^{±1}` representing an element of `[G, G]` lifts to a path in `X` from the base
+  point, and its `χ'`-values differ from the partial sums of `χ` along the word (its `χ`-track) by
+  at most a constant `C₂` of Lemma 5.2;
+- so the condition is equivalent to: every element of `[G, G]` is represented by a word whose
+  `χ`-track is bounded below by a fixed constant, which is Bieri–Neumann–Strebel's Proposition
+  3.4(ii) characterization of `Σ_{G'}`; translated to Cayley graphs, every element of `[G, G]` is
+  joined to `1` by an edge path in the full subgraph on `{g : −χ(g) ≥ −d}` for some `d`, and this is
+  equivalent to `[−χ] ∈ Σ¹(G)` by the translation argument behind Strebel, Theorem A2.3, which is
+  proved here.
+
+*Needs:* §1.2, §1.3; Mathlib `IsCoveringMap`, `FundamentalGroup`, `SimpleGraph.mulCayley`.
+
+**Checks.**
+- *Circle.* `Y = S¹`, `G = ℤ`, `X = ℝ` and `χ' = id`: `X(χ) = [r, ∞)` is contractible and `[G, G] =
+  1`, so both `±χ` satisfy the condition, as `Σ¹(ℤ) = S(ℤ)`.
+- *Wedge of two circles.* For `F₂ = ⟨a, b⟩`, `χ(a) = 1` and `χ(b) = 0`, `X` is the grid `ℤ² ⊆ ℝ²`,
+  the covering of the wedge with group `ℤ²`, whose fundamental group `[F₂, F₂]` is free on loops
+  around the unit squares; with `χ'` the first coordinate, `X(χ)` is a half-grid, whose fundamental
+  group is the proper free factor on the squares inside it. So neither `χ` nor `−χ` satisfies the
+  condition, matching `Σ¹(F₂) = ∅` (§1.2).
+
 ### Dependencies
 
-Mathlib's finitely generated groups, abelianizations, Cayley graphs and presented groups;
-FreeGroupsAndLimitGroups §4.5 and RightAngledArtinGroupsAndSpecialCubeComplexes §1.2 for §1.7
-and §1.8.
+Mathlib's finitely generated groups, abelianizations, Cayley graphs, presented groups and covering
+spaces; FreeGroupsAndLimitGroups §4.5 for §1.4 and §1.7;
+RightAngledArtinGroupsAndSpecialCubeComplexes §1.2 for §1.8.
 
 ## Layer 2: fibrations over the circle and Stallings' theorem
 
-### 2.1 Fibrations and their classes
+### 2.1 Fibrations, their classes and dual surfaces
 
 For a fibration `p : M → S¹` of a compact connected `3`-manifold, prove: the fibre `F` is a compact
 surface, two-sided, and `M` is homeomorphic to the mapping torus of a monodromy `h : F → F`, so
 `TauCeti.FibersOverCircle M` (with `TauCeti.MappingTorusPresentation` and
-`TauCeti.MappingTorus.proj` corresponding to `p`); each component of `∂M` is a torus fibred by the
-components of `∂F` (for orientable `M`); the long exact sequence of the fibration gives `1 → π₁(F_0)
-→ π₁(M) → π₁(S¹)`, with `F_0` a component, and the image of `p_*` is `dℤ` with `d` the number of
-components of `F`. So the fibre is connected exactly when `φ_p` is primitive, and then `ker φ_p ≅
-π₁(F)` is finitely generated. Prove conversely that a space homeomorphic to the mapping torus of a
-homeomorphism of a compact surface is a topological `3`-manifold carrying, by
-GeometricTopology §11.2, a smooth structure and a smooth fibration with that fibre. Prove that the
-fibre of a fibration of an orientable `M` with `χ(F) < 0` is incompressible
-(`TauCeti.IsIncompressible`) and that `M` is then irreducible.
+`TauCeti.MappingTorus.proj` corresponding to `p`); each component of `∂M` is a torus or Klein bottle
+fibred by the components of `∂F`, a torus for orientable `M`; the long exact sequence of the
+fibration gives `1 → π₁(F_0) → π₁(M) → π₁(S¹)`, with `F_0` a component, and the image of `p_*` is
+`dℤ` with `d` the number of components of `F`. So the fibre is connected exactly when `φ_p` is
+primitive, and then `ker φ_p ≅ π₁(F)` is finitely generated. Prove conversely that a space
+homeomorphic to the mapping torus of a homeomorphism of a compact surface is a topological
+`3`-manifold carrying, by GeometricTopology §11.2, a smooth structure and a smooth fibration with
+that fibre. For closed `M` and a fibre of infinite fundamental group, the fibre is incompressible
+(`TauCeti.IsIncompressible`) and `M` is irreducible by GeometricTopology §7.4; prove the same for
+fibres with nonempty boundary and `χ(F) ≤ 0`, through the same covering argument.
 
-*Needs:* GeometricTopology §7.4, GeometricTopology §8.1, GeometricTopology §11.2; Tau Ceti
-`TauCeti.FibersOverCircle`, `TauCeti.MappingTorusPresentation`, `TauCeti.MappingTorus.proj`,
-`TauCeti.IsIncompressible`; Mathlib `FundamentalGroup`, `IsCoveringMap`.
+Prove the dual surface lemma: for `M` compact, connected, orientable and irreducible, every nonzero
+`φ ∈ H¹(M; ℤ)` is dual to a properly embedded two-sided incompressible surface with no sphere
+components. Route: realize `φ` by a smooth map `(M, ∂M) → S¹` transverse to a point, compress its
+preimage along discs (each compression keeps the class), and discard sphere components, which bound
+balls; the compressions terminate since each lowers a nonnegative complexity. This is the argument
+behind GeometricTopology §8.3's theorem that infinite first homology makes `M` Haken.
+
+*Needs:* GeometricTopology §7.4, GeometricTopology §8.1, GeometricTopology §8.3,
+GeometricTopology §11.2; Tau Ceti `TauCeti.FibersOverCircle`, `TauCeti.MappingTorusPresentation`,
+`TauCeti.MappingTorus.proj`, `TauCeti.IsIncompressible`; Mathlib `FundamentalGroup`,
+`IsCoveringMap`.
 
 **Checks.**
 - *Disconnected fibres.* The composite of `Σ₂ × S¹ → S¹` with the double cover `z ↦ z²` of the
   circle is a fibration with fibre two copies of `Σ₂` and class twice a primitive class.
-- *Not every fibre is incompressible.* `S¹ × D²` fibres with fibre `D²` and `S² × S¹` with fibre
-  `S²`; the latter is reducible, so the hypothesis `χ(F) < 0` matters.
+- *Not every fibre is incompressible.* `S² × S¹` fibres with fibre `S²` and is reducible, so the
+  hypothesis on `π₁` of the fibre matters.
 
 ### 2.2 Products detected by fundamental groups
 
-Prove the sutured form of the `I`-bundle theorem: let `(W, γ)` be a compact irreducible sutured
-manifold whose sutures `γ` are annuli, with `R₋` and `R₊` incompressible and each component of `R₋`
-meeting `γ`, or `γ` empty, and suppose `π₁(R₋) → π₁(W)` is an isomorphism (`R₋` connected). Then
-`(W, γ)` is the product sutured manifold `R₋ × [0, 1]`. Route: double `W` along `γ`; the double `DW`
-is irreducible with incompressible boundary (CharacteristicSubmanifoldsOfThreeManifolds §3.1), its
-boundary component `DR₋` has `π₁(DR₋) → π₁(DW)` an isomorphism (the amalgams of isomorphic pieces
-over the same annulus groups), so `DW ≅ DR₋ × [0, 1]`
-(CharacteristicSubmanifoldsOfThreeManifolds §2.3, the case `n = 1`); the doubling annuli are
-essential vertical annuli of this product, isotopic to vertical ones
-(CharacteristicSubmanifoldsOfThreeManifolds §2.2), and cutting along them leaves `W` as a product.
-The closed form is Hempel, *3-Manifolds*, Theorem 10.5; the passage through the double is this
-roadmap's.
+Prove the product theorem: let `W` be a compact connected orientable irreducible `3`-manifold and `F
+⊆ ∂W` a compact connected surface, not a sphere, such that `π₁(F) → π₁(W)` is an isomorphism. Then
+`(W, F) ≅ (F × [0, 1], F × {1})` (Hempel, *3-Manifolds*, Theorem 10.2; Bieri–Neumann–Strebel use it
+on p. 469, attributing it to Stallings). Route: if `F` is a disc, `π₁(W) = 1`, every component of
+`∂W` is then a sphere, and irreducibility makes `W` a ball, which is `D² × [0, 1]` with `F` on the
+top. If `F` is closed, `F` is a component of `∂W` and the statement is
+CharacteristicSubmanifoldsOfThreeManifolds §2.3 for `n = 1`. Otherwise Hempel's proof in Chapter 10.
 
-*Needs:* CharacteristicSubmanifoldsOfThreeManifolds §2.2,
-CharacteristicSubmanifoldsOfThreeManifolds §2.3, CharacteristicSubmanifoldsOfThreeManifolds §3.1;
-SuturedManifoldsAndTautFoliations §2.1.
+Deduce the two-sided form (Bieri–Neumann–Strebel, p. 469): if moreover `F' ⊆ ∂W ∖ int F` is a
+compact connected surface homeomorphic to `F` with `π₁(F') → π₁(W)` injective, then `(W, F, F') ≅ (F
+× [0, 1], F × {1}, F × {0})`. Route: `F₂ = ∂W ∖ int F` is homeomorphic to `F` by the first part, and
+`F' ⊆ F₂` is an inclusion of homeomorphic compact connected surfaces that is injective on `π₁`; so
+`F₂ ∖ int F'` has no disc components and Euler characteristic zero, hence consists of annuli and
+Möbius bands, and a Möbius band would give `F'` more boundary components than `F₂`. In sutured
+language: a sutured manifold `(W, γ)` with `R₋` connected and not a sphere, `π₁(R₋) → π₁(W)` an
+isomorphism, `R₊` homeomorphic to `R₋` and incompressible, and `γ` annuli, is the product sutured
+manifold of SuturedManifoldsAndTautFoliations §2.1.
+
+*Needs:* CharacteristicSubmanifoldsOfThreeManifolds §2.3; SuturedManifoldsAndTautFoliations §2.1.
 
 **Checks.**
 - *Index three on an annulus.* An annulus in `∂(S¹ × D²)` winding three times along the core, with
   complementary annulus, is not a product region although its `π₁` has finite index; the hypothesis
   asks for an isomorphism.
+- *Not a sphere.* `W = B³` and `F = ∂W` satisfy the `π₁` hypothesis, but `B³` is not `S² × [0, 1]`.
+- *Discs.* The taut sutured ball `(D² × [0, 1], ∂D² × [0, 1])` is the disc case.
 
-### 2.3 Stallings' fibration theorem
+### 2.3 Stallings' fibration theorem, one-sided
 
-Prove: let `M` be a compact connected orientable irreducible `3`-manifold with toral boundary, and
-`φ : π₁(M) → ℤ` surjective with finitely generated kernel. Then there is a fibration `p : M → S¹`
-with `φ_p = φ`, and its fibre is connected (Stallings, *On fibering certain 3-manifolds*, 1962;
-Hempel, *3-Manifolds*, Chapter 11). Route: represent `φ` by a map `M → S¹` transverse to a point,
-and replace the preimage by an incompressible surface `S` dual to `φ` with `M ∖∖ S` connected and
-`S` connected (compressing and discarding components, Hempel, Chapter 11). Then `π₁(M)` is an HNN
-extension of `π₁(M ∖∖ S)` over `π₁(S)` with stable letter of `φ`-value one, and `ker φ` is the
-infinite iterated amalgam of copies of `π₁(M ∖∖ S)` over `π₁(S)`. A finitely generated subgroup of
-it lies in a finite stretch, so finite generation forces both maps `π₁(S_±) → π₁(M ∖∖ S)` to be
-onto, hence isomorphisms (`S` incompressible). By §2.2, `M ∖∖ S` is a product `S × [0, 1]`, and
-regluing gives the fibration. `Suggested.lean` states the closed case as
-`fibersOverCircle_of_fg_ker`.
+Prove: let `M` be a compact connected orientable irreducible `3`-manifold and `φ : π₁(M) → ℤ`
+surjective with `[φ] ∈ Σ¹(π₁(M))`, or with `[−φ] ∈ Σ¹(π₁(M))`. Then there is a fibration `p : M →
+S¹` with `φ_p = φ`, and its fibre is connected (Bieri–Neumann–Strebel, proof of Theorem E, p. 469).
+Deduce Stallings' theorem: if `ker φ` is finitely generated, `φ` is induced by a fibration with
+connected fibre (Stallings, *On fibering certain 3-manifolds*, 1962), by §1.4. Route
+(Bieri–Neumann–Strebel, p. 469), stated for `[φ] ∈ Σ¹`, the other case by replacing `φ` with `−φ`
+and reversing the circle:
+- by §2.1, choose an incompressible surface `F` dual to `φ` with as few components as possible, and
+  let `Y₁, …, Y_m` be the components of `M ∖∖ F`. Then `π₁(M)` is the fundamental group of a graph
+  of groups `Γ` with vertex groups `π₁(Yⱼ)` and edge groups `π₁(Fᵢ)`, injective by
+  incompressibility, and `φ` factors through `π₁(M) ↠ π₁(Γ)`, a free group;
+- by §1.6 (quotients) the induced character of `π₁(Γ)` lies in `Σ¹(π₁(Γ))`, so `π₁(Γ) ≅ ℤ` (§1.6,
+  free groups). As `φ` is surjective, some component of `F` is already dual to `φ`, so by minimality
+  `F` is connected, and `M ∖∖ F = Y₀` is connected with two copies `F₀, F₁` of `F` in its boundary;
+- `π₁(M)` is the HNN extension of `π₁(Y₀)` along `π₁(F₀)` and `π₁(F₁)` with stable letter of
+  `φ`-value one. By §1.4 (HNN form) it is ascending, so `π₁(F₁) → π₁(Y₀)` is an isomorphism for the
+  copy `F₁` on the side fixed by the sign of `φ`;
+- by §2.2, `(Y₀, F₁) ≅ (F × [0, 1], F × {1})`, and by the two-sided form of §2.2, with `F' = F₀`
+  incompressible, `Y₀ ≅ F × [0, 1]` with both copies as ends; regluing `F₀` to `F₁` gives the
+  fibration.
 
-*Needs:* §2.1, §2.2; GeometricTopology §8.1, GeometricTopology §8.3; FreeGroupsAndLimitGroups §4.5.
+`Suggested.lean` states the closed cases as `fibersOverCircle_of_fg_ker` and
+`fibersOverCircle_of_realCharacter_mem_sigmaOne`.
+
+*Needs:* §1.4, §1.6, §2.1, §2.2.
 
 **Checks.**
-- *Toral boundary.* For a genus-two handlebody, `π₁ = F₂` and no surjection to `ℤ` has finitely
-  generated kernel (`Σ¹(F₂) = ∅`, §1.6), consistent with its boundary not being a union of tori.
+- *Handlebodies.* For a genus-two handlebody, `π₁ = F₂` and `Σ¹(F₂) = ∅` (§1.6), so no class
+  satisfies the hypothesis, and indeed the handlebody does not fibre: a fibre would be a compact
+  surface with nonempty boundary whose free fundamental group is a finitely generated normal
+  subgroup of infinite index in `F₂`, hence trivial, making `π₁ = ℤ`.
 - *Reducible manifolds.* `(Σ₂ × S¹) # (S² × S¹)` has `π₁ = (π₁Σ₂ × ℤ) ∗ ℤ`, a free product with
   empty `Σ¹` (§1.6), so no surjection to `ℤ` has finitely generated kernel and the manifold does not
-  fibre, although `Σ₂ × S¹` does. Irreducibility is used in the route to keep `M ∖∖ S` irreducible
-  for §2.2.
+  fibre, although `Σ₂ × S¹` does.
+- *One side suffices.* `BS(1, 2)` is an ascending HNN extension with `−χ ∈ Σ¹` (§1.2) and kernel
+  `ℤ[1/2]`, not finitely generated. If it were `π₁(M)` for `M` as in the hypothesis, the theorem
+  would make `−χ` fibred, with finitely generated kernel (§2.1); so it is not.
 
 ### 2.4 Fibred classes under finite covers
 
-For a finite cover `q : M̃ → M` of manifolds as in §2.3 and `φ ∈ H¹(M; ℚ)`, prove: `φ` is fibred
-exactly when `q*φ` is fibred (Aschenbrenner–Friedl–Wilton, *3-manifold groups*, Proposition 8.11,
-first statement). Route: `ker(q*φ) = ker φ ∩ π₁(M̃)` has finite index in `ker φ`, so one is finitely
-generated exactly when the other is, and §2.3 applies on both sides.
+For a finite cover `q : M̃ → M` of compact connected orientable irreducible `3`-manifolds with toral
+boundary and `φ ∈ H¹(M; ℚ)`, prove: `φ` is fibred exactly when `q*φ` is fibred
+(Aschenbrenner–Friedl–Wilton, *3-manifold groups*, Proposition 8.11, first statement). Route:
+`ker(q*φ) = ker φ ∩ π₁(M̃)` has finite index in `ker φ`, so one is finitely generated exactly when
+the other is, and §2.3 applies on both sides, `M̃` being irreducible by
+GeometrizationAndItsConsequences §4.1.
 
 *Needs:* §2.3; GeometrizationAndItsConsequences §4.1; Tau Ceti `TauCeti.IsFiniteCover`.
 
@@ -365,22 +464,25 @@ the twisted `I`-bundle over the Klein bottle and the torus bundles.
 
 ### Dependencies
 
-Layer 1 for §2.3's checks; GeometricTopology §§7.4, 8.1, 8.3, 11.2;
-CharacteristicSubmanifoldsOfThreeManifolds §§2.2, 2.3, 3.1; SuturedManifoldsAndTautFoliations §2.1;
-GeometrizationAndItsConsequences §4.1 for §2.4.
+Layer 1; GeometricTopology §§7.4, 8.1, 8.3, 11.2; CharacteristicSubmanifoldsOfThreeManifolds §2.3;
+SuturedManifoldsAndTautFoliations §2.1; GeometrizationAndItsConsequences §4.1 for §2.4.
 
 ## Layer 3: fibred cones and `Σ¹` of `3`-manifold groups
 
+Throughout this layer `M` is compact, connected, orientable and irreducible, with arbitrary
+boundary.
+
 ### 3.1 Thurston cones and subordination
 
-For `M` compact connected orientable irreducible with toral boundary, prove the properties of
-Thurston cones of the Conventions: they partition `H¹(M; ℝ) ∖ {0}`, are convex cones, and `x` is
-additive exactly on the closure of each, `x(φ + ψ) = x(φ) + x(ψ)` exactly when `φ, ψ` lie in the
-closure of one Thurston cone (Friedl–Kitayama, §2.1, (1)–(3)). Prove Friedl–Kitayama's Lemma 2.1:
-subordination is transitive; for nonzero `φ, ψ` there is `m` with `φ` subordinate to `mφ + ψ`, and
-then to `kφ + ψ` for all `k ≥ m`; and for a finite cover `q` of degree `d`, `x(q*φ) = d · x(φ)`
-(SuturedManifoldsAndTautFoliations §7.2), so `q*` maps Thurston cones into Thurston cones and `φ` is
-subordinate to `ψ` exactly when `q*φ` is subordinate to `q*ψ`.
+Prove the properties of Thurston cones of the Conventions: they partition `H¹(M; ℝ) ∖ {0}`, are
+convex cones with dense rational points, and if `φ, ψ` lie in the closure of one Thurston cone then
+`x(φ + ψ) = x(φ) + x(ψ)`; conversely, if `x(φ + ψ) = x(φ) + x(ψ) > 0` then `φ` and `ψ` lie in the
+closure of one Thurston cone (Friedl–Kitayama, §2.1, (1)–(3), with the positivity that their (3)
+omits). Prove Friedl–Kitayama's Lemma 2.1: subordination is transitive; for nonzero `φ, ψ` there is
+`m` with `φ` subordinate to `mφ + ψ`, and then to `kφ + ψ` for all `k ≥ m`; and for a finite cover
+`q` of degree `d`, `x(q*φ) = d · x(φ)` (SuturedManifoldsAndTautFoliations §7.2), so `q*` maps
+Thurston cones into Thurston cones and `φ` is subordinate to `ψ` exactly when `q*φ` is subordinate
+to `q*ψ`.
 
 *Needs:* GeometricTopologyPartII §11.1; SuturedManifoldsAndTautFoliations §7.2.
 
@@ -388,17 +490,18 @@ subordinate to `ψ` exactly when `q*φ` is subordinate to `q*ψ`.
 - *`Σ₂ × S¹`.* With `b = φ(pt × S¹)`, `x(φ) = 2|b|`: classes with `b = 0` are carried by vertical
   tori. `H¹` has dimension five, and the Thurston cones are `{b > 0}`, `{b < 0}` and `{b = 0} ∖
   {0}`, connected since `{b = 0}` has dimension four.
+- *Positivity in the converse.* On `S¹ × D²`, `x ≡ 0`, and `φ`, `−φ` satisfy `x(φ − φ) = x(φ) +
+  x(−φ) = 0` while their Thurston cones, the two open rays, have closures meeting only in `0`.
 
 ### 3.2 The fibred cone theorem
 
-Prove: for `M` compact connected orientable irreducible with toral boundary, the fibred classes of
-`H¹(M; ℚ)` are the rational points of a union of top-dimensional Thurston cones, the fibred cones,
-and this union is invariant under `φ ↦ −φ`. Route: if some fibration has a fibre of nonnegative
-Euler characteristic, §2.5 gives that every nonzero class is fibred and `x ≡ 0`, so the fibred cones
-are the components of `H¹(M; ℝ) ∖ {0}`. Otherwise every fibration has fibre of negative Euler
-characteristic (a sphere fibre is excluded by irreducibility), and the integral case is Thurston's
-fibred face theorem of GeometricTopologyPartII §11.1; rational classes follow by scaling. Symmetry:
-reversing the circle.
+Prove: the fibred classes of `H¹(M; ℚ)` are the rational points of a union of top-dimensional
+Thurston cones, the fibred cones, and this union is invariant under `φ ↦ −φ`. Route: if some
+fibration has a fibre of nonnegative Euler characteristic, §2.5 gives that every nonzero class is
+fibred and `x ≡ 0`, so the fibred cones are the components of `H¹(M; ℝ) ∖ {0}`. Otherwise every
+fibration has fibre of negative Euler characteristic (a sphere fibre is excluded by irreducibility),
+and the integral case is Thurston's fibred face theorem of GeometricTopologyPartII §11.1; rational
+classes follow by scaling. Symmetry: reversing the circle.
 
 *Needs:* §2.1, §2.5, §3.1; GeometricTopologyPartII §11.1.
 
@@ -408,68 +511,101 @@ reversing the circle.
 - *A non-fibred knot.* The exterior of `5₂` has Alexander polynomial `2t² − 3t + 2`, not monic, so
   its commutator subgroup is not finitely generated and neither cone is fibred.
 
-### 3.3 Real fibred classes and closed `1`-forms
+### 3.3 Tischler's theorem and real fibred classes
 
-Prove: a class of `H¹(M; ℝ)` is represented by a nowhere-vanishing closed `1`-form exactly when it
-lies in a fibred cone, and on rational classes this agrees with fibredness in the sense of the
-Conventions (Tischler, *On fibering certain foliated manifolds over S¹*, Topology 9 (1970);
-Thurston, *A norm for the homology of 3-manifolds*, Theorem 5, in the form of Kielak, *The
-Bieri–Neumann–Strebel invariants via Newton polytopes*, Theorem 5.33). Route: Tischler's
-approximation of a nonsingular closed form by ones with rational periods, consumed from
-GeometricTopologyPartII §11.1, gives the rational case; a class in an open fibred cone is a positive
-combination of rational fibred classes of one fibred face, and Thurston's argument produces a
-nonsingular form for it; conversely a nonsingular form has nonsingular rational perturbations, whose
-classes lie in fibred cones, and the norm is linear near the class. Deduce that the set of real
-fibred classes is open.
+Prove Tischler's theorem: if a compact manifold `N` carries a closed `1`-form `ω` vanishing nowhere
+on `N` and nowhere on `∂N`, then `N` fibres over the circle, by a fibration whose class is a
+positive multiple of a rational class arbitrarily close to `[ω]` (Tischler, *On fibering certain
+foliated manifolds over S¹*, Topology 9 (1970)). Route: realize an integral basis of `H¹(N; ℤ) = [N,
+S¹]` by smooth maps `gᵢ : N → S¹` and set `αᵢ = gᵢ* dθ`, closed forms whose period vectors span
+`Hom(H₁(N; ℤ), ℝ)`; by compactness `ω + Σ εᵢ αᵢ` vanishes nowhere on `N` and on `∂N` for small `ε`,
+so choose `ε` making its periods rational, multiply by an integer making them integral, and
+integrate to `f : N → ℝ/ℤ`, a submersion whose restriction to `∂N` is a submersion, hence a
+fibration by Ehresmann's theorem for manifolds with boundary. Deduce: `Σ(M)` is open in `H¹(M; ℝ)`;
+a rational class is fibred exactly when it lies in `Σ(M)` (one direction by taking `ε = 0` for a
+form with rational periods, the other by pulling back `dθ` along a fibration); and `Σ(M) = −Σ(M)`.
 
-*Needs:* §3.2; GeometricTopologyPartII §11.1.
+Prove that `Σ(M)` is the union of the fibred cones (Thurston, *A norm for the homology of
+3-manifolds*, Theorem 5, in the form of Kielak, *The Bieri–Neumann–Strebel invariants via Newton
+polytopes*, Theorem 5.33). Route:
+- `Σ(M)` is contained in the union of the fibred cones: let `ψ ∈ Σ(M)` lie in the Thurston cone `C`.
+  Since `Σ(M)` is open and the rational points of `C` are dense in `C`, `Σ(M)` contains a rational
+  point of `C`, which is fibred; by §3.2, `C` is a top-dimensional fibred cone;
+- each open fibred cone is contained in `Σ(M)`: the cone is convex and every point of it is a
+  positive combination of finitely many of its rational points, which lie in `Σ(M)`; closed forms
+  that are positive on a fixed vector field `ξ` tangent to `∂M` are closed under positive
+  combinations and vanish nowhere on `M` and on `∂M`, so it suffices to find, for each fibred face,
+  one such `ξ` on which representatives of all its rational classes are positive. Take `ξ` to
+  generate the suspension flow of the monodromy of one fibration of the face, and prove that the
+  fibre of every fibration whose class lies in the same open cone is isotopic to a surface
+  transverse to `ξ` (Thurston, proof of Theorem 5).
+
+*Needs:* §3.2; GeometricTopology §11.2; Mathlib `IsManifold`.
 
 ### 3.4 The BNS invariant of a `3`-manifold group
 
-Prove the theorem of Bieri–Neumann–Strebel: for `M` compact connected orientable irreducible with
-toral boundary and `G = π₁(M)`, `Σ¹(G)` is the image in `S(G)` of the union of the fibred cones; in
-particular `Σ¹(G) = −Σ¹(G)` (Bieri–Neumann–Strebel, Theorem E and Corollary F, as stated by
-Dunfield, *Alexander and Thurston norms of fibered 3-manifolds*, Theorem 1.6, and by
-Aschenbrenner–Friedl–Wilton, (K.9)). Route: a character in a fibred cone is represented by a
-nonsingular closed `1`-form `ω` (§3.3); flowing along a vector field `v` with `ω(v) > 0` in the
-universal cover moves each path of the Cayley graph to one on which `χ` has increased, which gives
-the criterion of §1.3 (Bieri–Neumann–Strebel; Levitt, *1-formes fermées singulières et groupe
-fondamental*, Invent. Math. 88 (1987), for the use of closed `1`-forms). For the converse inclusion
-and the symmetry, the proof of Bieri–Neumann–Strebel, which at rational points combines §1.4 with
-Stallings' theorem (§2.3), and then uses the openness of §1.3 and the density of rational points.
-Deduce: a discrete character in `Σ¹(G)` is fibred (`fibersOverCircle_of_realCharacter_mem_sigmaOne`
-in the closed case), and the fibred cones are open. `Suggested.lean` states the symmetry in the
-closed case as `inv_mem_sigmaOne_fundamentalGroup`.
+Prove Bieri–Neumann–Strebel's Theorem E for orientable irreducible manifolds: for `G = π₁(M)`, the
+image of `Σ(M)` in `S(G)` is `Σ¹(G)` (Bieri–Neumann–Strebel, Theorem E, stated for any smooth
+compact `3`-manifold with no fake cells, with `Σ(M) = Σ_{G'}(G)` except possibly when `π₁(M) ≅ ℤ ⊕
+ℤ/2`). The exception does not arise here: `π₁(M)` is finite, when `S(G)` is empty, or torsion-free
+(GeometricTopology §8.1). Route (Bieri–Neumann–Strebel, pp. 468–469):
+- `Σ(M) ⊆ Σ¹(G)`: for `ω` representing `χ ∈ Σ(M)`, lift `ω` to the covering `X` of §1.9, where it is
+  `df` for a map `f : X → ℝ` compatible with `χ`, and choose a vector field `ξ` on `M` tangent to
+  `∂M` with `ω(ξ) = 1`. Its flow is complete, and its lift identifies `X` with `ℝ × f⁻¹(0)`,
+  carrying `f⁻¹([0, ∞))` to `[0, ∞) × f⁻¹(0)`; so the inclusion of `X(χ)` is a homotopy equivalence,
+  and by §1.9, applied to a triangulation of `M` (GeometricTopology §11.2), `[χ] ∈ Σ_{G'}(G)`. The
+  same for `−ω` gives `±χ ∈ Σ¹(G)`;
+- at rational points, `Σ¹(G) ⊆ Σ(M)`: a rational `χ ∈ Σ¹(G)` is fibred by §2.3, so lies in `Σ(M)`
+  by §3.3;
+- at irrational points: by §3.3, `Σ(M)` is the union of the fibred cones, so its complement in
+  `S(G)` is the union of the images of the other Thurston cones, a closed set in which rational
+  points are dense. `Σ¹(G) ∖ Σ(M)` is open in this complement (§1.3) and has no rational point, so
+  it is empty.
 
-*Needs:* §1.3, §1.4, §2.3, §3.2, §3.3.
+Deduce, for these `M`: `Σ¹(G)` is the image of the union of the fibred cones (Bieri–Neumann–Strebel,
+Theorem E, with Thurston's Theorem 5; Dunfield, *Alexander and Thurston norms of fibered
+3-manifolds*, Theorem 1.6), so `Σ¹(G) = −Σ¹(G)`, and `Σ¹(G)` is a disjoint union of finitely many
+open convex rational polyhedra (Bieri–Neumann–Strebel, Corollary F): the open cones over the
+finitely many fibred faces of the polyhedron `B_x`, or, when `x ≡ 0`, the components of `S(G)` given
+by §2.5. A discrete character in `Σ¹(G)` is fibred (`fibersOverCircle_of_realCharacter_mem_sigmaOne`
+in the closed case). `Suggested.lean` states the symmetry in the closed case as
+`inv_mem_sigmaOne_fundamentalGroup`.
+
+*Needs:* §1.3, §1.9, §2.3, §3.3; GeometricTopology §8.1, GeometricTopology §11.2.
 
 **Checks.**
 - *Baumslag–Solitar.* `BS(1, 2)` has asymmetric `Σ¹` (§1.2), so it is the fundamental group of no
-  compact orientable irreducible `3`-manifold with toral boundary.
+  compact orientable irreducible `3`-manifold.
 - *Pants times circle.* For `P × S¹`, `P` a pair of pants, `π₁ = F₂ × ℤ`, and `Σ¹` is the set of
   characters nonzero on the circle (§1.6); these are exactly the fibred classes, with fibres
   covering `P`, while the classes killing the circle are represented by vertical tori and annuli,
   where `x` vanishes, and are not fibred.
 - *Knots.* For a knot exterior, `S(G)` is two points and `Σ¹` is both of them when the knot is
   fibred and empty otherwise: the trefoil and figure-eight have both, `5₂` neither.
+- *Non-toral boundary.* For a genus-two handlebody `Σ¹(F₂) = ∅`, and `Σ(M) = ∅` since the handlebody
+  does not fibre (§2.3).
 
 ### Dependencies
 
-Layers 1 and 2; GeometricTopologyPartII §11.1; SuturedManifoldsAndTautFoliations §7.2.
+Layers 1 and 2; GeometricTopology §§8.1, 11.2; GeometricTopologyPartII §11.1;
+SuturedManifoldsAndTautFoliations §7.2.
 
 ## Layer 4: RFRS groups and homology
 
 ### 4.1 Positive Betti numbers and detection
 
-For an RFRS sequence `(Gᵢ)` of a group `G`, prove: `G/Gᵢ` is solvable of derived length at most `i`;
-`Gᵢ/Gᵢ₊₁` is abelian and a quotient of `H₁(Gᵢ; ℤ)/torsion`; if `G` is finitely generated and
-nontrivial then `b₁(G) > 0` (if `b₁(G) = 0` then `G_r^{(1)} = G`, so every `Gᵢ = G`, contradicting
-`⋂ Gᵢ = 1`), so `G` maps onto `ℤ` (`IsRFRS.exists_surjective_int`). Prove the detection property:
-for every nontrivial subgroup `Γ ≤ Gₖ` there is `ℓ ≥ 0` with `Γ ≤ G_{k+ℓ}` and `H₁(Γ; ℤ) →
-H₁(G_{k+ℓ}; ℤ)/torsion` nonzero; the least such `ℓ` is the *invisibility* of `Γ`
-(Friedl–Kitayama, §5.1). In particular an element `g ≠ 1` of `Gₖ` has infinite order in `H₁(Gⱼ; ℤ)`
-for the `j` with `g ∈ Gⱼ ∖ Gⱼ₊₁`. Prove that the regular covers `Mᵢ → M` of a space `M` with `π₁(M)
-= G` corresponding to an RFRS sequence form a tower of abelian covers.
+For a rational tower `(Gᵢ)` of a group `G` (Conventions), prove: `G/Gᵢ` is solvable of derived
+length at most `i`; `Gᵢ/Gᵢ₊₁` is abelian and a quotient of `H₁(Gᵢ; ℤ)/torsion`. For an RFRS
+sequence, if `G` is finitely generated and nontrivial then `b₁(G) > 0` (if `b₁(G) = 0` then
+`G_r^{(1)} = G`, so every `Gᵢ = G`, contradicting `⋂ Gᵢ = 1`), so `G` maps onto `ℤ`
+(`IsRFRS.exists_surjective_int`). Prove the detection property in relative form: for a rational
+tower and a nontrivial subgroup `Γ ≤ Gₖ` with `⋂ᵢ (Γ ∩ Gᵢ) = 1`, there is `ℓ ≥ 0` with `Γ ≤ G_{k+ℓ}`
+and `H₁(Γ; ℤ) → H₁(G_{k+ℓ}; ℤ)/torsion` nonzero (take the largest `j` with `Γ ≤ Gⱼ`; then `Γ ⊄ Gⱼ₊₁
+⊇ (Gⱼ)_r^{(1)}`); the least such `ℓ` is the *invisibility* of `Γ` (Friedl–Kitayama, §5.1). In
+particular, for an RFRS sequence, an element `g ≠ 1` of `Gₖ` has infinite order in `H₁(Gⱼ; ℤ)` for
+the `j` with `g ∈ Gⱼ ∖ Gⱼ₊₁`. Prove that the regular covers `Mᵢ → M` of a space `M` with `π₁(M) = G`
+corresponding to a rational tower form a tower of abelian covers, and that the preimage of a
+rational tower under a homomorphism is a rational tower.
 
 *Needs:* RightAngledArtinGroupsAndSpecialCubeComplexes §8.1; Mathlib `Group.Abelianization`,
 `derivedSeries`.
@@ -479,6 +615,8 @@ for the `j` with `g ∈ Gⱼ ∖ Gⱼ₊₁`. Prove that the regular covers `M�
   so its rational derived subgroup is trivial), and `dim_ℚ H₁(ℤ[1/3]; ℚ) = 1`, but it has no nonzero
   homomorphism to `ℤ`: the conclusion needs finite generation.
 - *`ℤ`.* The sequence `2^i ℤ` is RFRS, and each `g ≠ 0` leaves it at the `2`-adic valuation of `g`.
+- *Relative hypothesis.* For the tower `Gᵢ = G` the intersection condition fails for every
+  nontrivial `Γ`, and no detection is possible.
 
 ### 4.2 Virtual retractions and growth of Betti numbers
 
@@ -548,29 +686,31 @@ SuturedManifoldsAndTautFoliations §8.3.
 
 ### 5.2 The descent lemma
 
-Let `(Gᵢ)` be a decreasing sequence of finite-index normal subgroups of `π₁(M)` with `(Gᵢ)_r^{(1)} ≤
-Gᵢ₊₁`, `Mᵢ` the corresponding covers, and `f₀ ∈ H¹(M; ℤ)` as in §5.1. Suppose that for every
-component `Q` of `Guts(B_{f₀})` with `π₁(Q) ≠ 1`, `⋂ᵢ (π₁(Q) ∩ Gᵢ) = 1` (Friedl–Kitayama, Lemma 5.4,
-which states this form for their complexity). Let `fᵢ₊₁` be produced from `fᵢ` by §5.1 for `Mᵢ₊₁ →
-Mᵢ`. Prove that `fᵢ` is fibred for all large `i`. Route (Agol, proof of Theorem 5.1):
+Let `(Gᵢ)` be a rational tower of `π₁(M)` (Conventions), `Mᵢ` the corresponding covers, and `f₀ ∈
+H¹(M; ℤ)` as in §5.1. Suppose that for every component `Q` of `Guts(B_{f₀})` with `π₁(Q) ≠ 1`, `⋂ᵢ
+(π₁(Q) ∩ Gᵢ) = 1` (after Friedl–Kitayama, Lemma 5.4, which states this form for their complexity).
+Let `fᵢ₊₁` be produced from `fᵢ` by §5.1 for `Mᵢ₊₁ → Mᵢ`. Prove that `fᵢ` is fibred for all large
+`i`. Route (Agol, proof of Theorem 5.1):
 - by Agol's Lemma 4.1 (SuturedManifoldsAndTautFoliations §8.4) `H¹(Mᵢ) → H¹(Guts(B_{fᵢ}))` is zero,
-  so every component of the guts lifts to `Mᵢ₊₁`;
+  so with `(Gᵢ)_r^{(1)} ≤ Gᵢ₊₁` every component of `Guts(B_{fᵢ})`, and so of `Guts(B^{fᵢ}) ⊆
+  Guts(B_{fᵢ})`, lifts homeomorphically to `Mᵢ₊₁`;
+- the guts of later stages lie over those of `f₀`: `C_{q*fᵢ}` is a facet of `C_{fᵢ₊₁}`, so `B^{q*fᵢ}
+  ⊆ B^{fᵢ₊₁}` and `Guts(B^{fᵢ₊₁}) ⊆ q⁻¹ Guts(B^{fᵢ})` (SuturedManifoldsAndTautFoliations §8.4); by
+  the previous step and induction, each component `Q'` of a later guts maps homeomorphically into a
+  component `Q` of `Guts(B_{f₀})`, with `π₁(Q') ≤ g π₁(Q) g⁻¹`, so the hypothesis transfers to `Q'`,
+  each `Gⱼ` being normal;
 - a component `Q` with `π₁(Q) ≠ 1` injects on `π₁` (Oertel, SuturedManifoldsAndTautFoliations §8.3),
-  and by the hypothesis and §4.1 there is `j` with `π₁(Q) ≤ Gⱼ` and some `g ∈ π₁(Q)` of infinite
-  order in `H₁(Mⱼ)`;
+  and by the hypothesis and §4.1 (relative form) there is `j` with `π₁(Q) ≤ Gⱼ` and some `g ∈ π₁(Q)`
+  of infinite order in `H₁(Mⱼ)`;
 - the preimage of the canonical lw-taut surface of `fᵢ` in `Mⱼ` is lw-taut (Tollefson,
-  SuturedManifoldsAndTautFoliations §8.2) and `B^{q*fᵢ} ⊆ B^{fⱼ}`
-  (SuturedManifoldsAndTautFoliations §8.4); Agol's Corollary 4.2 for `fⱼ` forbids `Q` from remaining
-  a component of `Guts(B^{fⱼ})`, so a new normal disc type of `C_{fⱼ}` cuts every lift of `Q` and
-  the complexity `c` of SuturedManifoldsAndTautFoliations §8.4 drops strictly on every lift (the
-  cover is regular);
+  SuturedManifoldsAndTautFoliations §8.2) and `B^{q*fᵢ} ⊆ B^{fⱼ}`; Agol's Corollary 4.2 for `fⱼ`
+  forbids `Q` from remaining a component of `Guts(B^{fⱼ})`, so a new normal disc type of `C_{fⱼ}`
+  cuts every lift of `Q` and the complexity `c` of SuturedManifoldsAndTautFoliations §8.4 drops
+  strictly on every lift (the cover is regular);
 - the complexity takes values in `ℕ` and does not increase, so it stabilizes; once it is stable,
   every component of the guts is simply connected, hence a taut sutured ball
   (SuturedManifoldsAndTautFoliations §2.1), so `Guts(B_{fᵢ})` is a product and `fᵢ` is fibred by
   Agol's Lemma 4.3 (SuturedManifoldsAndTautFoliations §8.4).
-
-Prove also that the guts of later stages embed in those of `f₀` under the covering maps, which is
-why the hypothesis is needed only on the guts of `f₀`.
 
 *Needs:* §4.1, §5.1; SuturedManifoldsAndTautFoliations §2.1, SuturedManifoldsAndTautFoliations §8.2,
 SuturedManifoldsAndTautFoliations §8.3, SuturedManifoldsAndTautFoliations §8.4.
@@ -582,11 +722,11 @@ Prove: let `M` be compact, connected, orientable and irreducible with toral boun
 such that `q*φ` is subordinate to a fibred class of `M̃`, that is, lies in the closure of a fibred
 cone; in particular it is a limit of fibred classes (Agol, *Criteria for virtual fibering*, Theorem
 5.1; Friedl–Kitayama, Theorems 1.1 and 5.1). If `π₁(M)` is RFRS, the cover can be taken among the
-covers `Mᵢ` of any RFRS sequence (Agol, Theorem 5.1). Route: pass to the RFRS finite-index
-subgroup (§3.1 transports subordination, §4.3 irreducibility); apply §5.1 to a multiple of `φ`
-and §5.2 to an RFRS sequence, whose terms meet every subgroup in a sequence with trivial
-intersection; `qᵢ*φ` is subordinate to `fᵢ` at every stage (§3.1, transitivity), hence to the fibred
-`fᵢ`.
+covers `Mᵢ` of any RFRS sequence (Agol, proof of Theorem 5.1; Aschenbrenner–Friedl– Wilton, (G.20)).
+Route: pass to the RFRS finite-index subgroup (§3.1 transports subordination, §4.3 irreducibility);
+apply §5.1 to a multiple of `φ` and §5.2 to an RFRS sequence, whose terms meet every subgroup in a
+sequence with trivial intersection; `qᵢ*φ` is subordinate to `fᵢ` at every stage (§3.1,
+transitivity), hence to the fibred `fᵢ`.
 
 Agol states the theorem for `M` with `χ(M) = 0`. For compact orientable irreducible `M` this is
 equivalent to toral boundary, `B³` aside: a boundary sphere bounds a ball, making `M = B³` with `χ =
@@ -614,11 +754,13 @@ infinite and virtually RFRS, is virtually fibred (`TauCeti.IsVirtuallyFibered`):
 cover has `b₁ > 0`, and §5.3 applied to a nonzero class gives a further cover with a fibred class,
 since `q*φ` subordinate to a fibred class means in particular that `M̃` has a fibred class.
 `Suggested.lean` states the closed case as `isVirtuallyFibered_of_isVirtuallyRFRS`. Deduce, through
-RightAngledArtinGroupsAndSpecialCubeComplexes §8.3: such `M` with `π₁(M)` isomorphic to a subgroup
-of a right-angled Artin or Coxeter group on a finite graph is virtually fibred (Agol, Theorem 1.1,
-with infinite `π₁` added); and so is such `M` with `π₁(M)` virtually compact special, or finitely
-generated and virtually special (with the stand-ins `IsVirtuallyConvexInRAAG` and
-`IsVirtuallyRAAGSubgroup` of RightAngledArtinGroupsAndSpecialCubeComplexes).
+RightAngledArtinGroupsAndSpecialCubeComplexes §8.3: such `M` with infinite `π₁(M)` isomorphic to a
+subgroup of a right-angled Artin or Coxeter group on a finite graph is virtually fibred (Agol,
+Theorem 1.1, with infinite `π₁` added; Aschenbrenner–Friedl–Wilton state the corollary for
+aspherical `M`, (G.20), equivalent here); and so is such `M` with `π₁(M)` infinite and virtually
+compact special, or finitely generated and virtually special (with the stand-ins
+`IsVirtuallyConvexInRAAG` and `IsVirtuallyRAAGSubgroup` of
+RightAngledArtinGroupsAndSpecialCubeComplexes).
 
 *Needs:* §4.3, §5.3; RightAngledArtinGroupsAndSpecialCubeComplexes §8.3; Tau Ceti
 `TauCeti.IsVirtuallyFibered`, `TauCeti.FibersOverCircle`, `TauCeti.IsFiniteCover`.
@@ -645,12 +787,19 @@ has at least `k` fibred faces no two of which are equal or opposite. Route
 - `π₁(M)` is not virtually abelian (a finite-index abelian subgroup would be `ℤ`, `ℤ²` or `ℤ³`, and
   no finite cover with such `π₁` has hyperbolic interior of finite volume, GeometricTopology §7.3),
   so §4.2 gives a finite cover `N` with `b₁(N) ≥ k`;
-- every finite cover of `M` has finite-volume hyperbolic interior, so it is irreducible, atoroidal
-  (GeometricTopology §7.3) and anannular: an essential annulus would have a core curve parabolic in
-  two cusp subgroups, which then share a fixed point and coincide, and the annulus would be parallel
-  into the boundary (CharacteristicSubmanifoldsOfThreeManifolds §1.3). So `x` is a norm on `H¹(N;
-  ℝ)` (GeometricTopologyPartII §11.1), whose unit ball, a centrally symmetric polytope of dimension
-  at least `k`, has at least `k` pairwise non-opposite facets;
+- `x` is a norm on `H¹(N; ℝ)`: by GeometricTopologyPartII §11.1 it suffices that `N` contains no
+  essential sphere, disc, torus or annulus of nonzero class in `H₂(N, ∂N)`. `N` has finite-volume
+  hyperbolic interior, so it is irreducible and atoroidal (GeometricTopology §7.3), which disposes
+  of spheres and tori (a boundary-parallel torus has class zero), and its boundary tori are
+  `π₁`-injective, which disposes of discs. For an essential annulus `A`, its core is parabolic and
+  lies, up to conjugacy, in the peripheral subgroups of the tori containing the two components of
+  `∂A`. Parabolic elements have a unique fixed point at infinity (GeometricTopology §7.1), and
+  distinct cusps have peripheral subgroups that are not conjugate (GeometricTopology §7.3), so both
+  components lie on one torus `T` with peripheral subgroup `P`. An arc of `A` across it, closed up
+  in `T`, gives `g` with `g c g⁻¹ ∈ P` for the core `c ∈ P`, so `g` fixes the fixed point of `P` and
+  `g ∈ P`. Since `N` is aspherical and `π₁(T)` injects, `A` is then homotopic rel `∂A` into `T`, and
+  its class in `H₂(N, ∂N)` is zero. The unit ball of `x` is a centrally symmetric polytope of
+  dimension at least `k`, with at least `k` pairwise non-opposite facets;
 - choose classes `φ₁, …, φ_k` in the interiors of such facets, apply §5.3 to each, and pass to a
   common finite cover: pullbacks stay subordinate to fibred classes (§2.4, §3.1), and two of them in
   the closure of one fibred cone, or of opposite ones, would make `x` additive on `±φᵢ, φⱼ` (§3.1),
@@ -662,31 +811,43 @@ has at least `k` fibred faces no two of which are equal or opposite. Route
   finite cover is a product `Σ × S¹`, whose unit ball has exactly two faces
   (Aschenbrenner–Friedl–Wilton, Remark (1) after Proposition 8.15). Agol's Theorem 7.2, which
   assumes only that `π₁` is virtually RFRS and not virtually abelian, is false as stated, and this
-  section replaces it.
+  section replaces it in the hyperbolic case.
 
-*Needs:* §2.4, §3.1, §4.2, §5.3; GeometricTopology §7.3; GeometricTopologyPartII §11.1;
-CharacteristicSubmanifoldsOfThreeManifolds §1.3.
+*Needs:* §2.4, §3.1, §4.2, §5.3; GeometricTopology §7.1, GeometricTopology §7.3,
+GeometricTopology §8.1; GeometricTopologyPartII §11.1.
 
 ### 6.2 Virtual depth one
 
 Prove Agol's theorem: a connected taut sutured manifold `(M, γ)` with `π₁(M)` RFRS has a finite
 cover `(M̃, γ̃)` carrying a taut transversely oriented foliation of depth at most one (Agol,
-*Criteria for virtual fibering*, Theorem 6.1). Route (Agol, proof of Theorem 6.1): double `M` along
-`R(γ)` to `DM_γ`, with toral boundary from `T(γ)` and the doubled annuli; choose a triangulation in
-which `R₊ ∪ R₋` is, up to isotopy, the only lw-taut surface of its class (Agol's stellar
-subdivision); pull back an RFRS sequence of `π₁(M)` along the retraction `r : DM_γ → M`; every
-component of the guts of the surface `F = R₊ ∪ R₋` has `π₁` conjugate into `π₁(M)` up to the
-involution, so the hypothesis of §5.2 holds; §5.2 gives a cover `N` and a fibred class `f`
-perturbing the pullback of `[F]`, each component of `N ∖∖ p⁻¹(F)` covers `M`, and the spiralling
-construction (Agol, Theorem 3.7; SuturedManifoldsAndTautFoliations §2.3, §2.4 and §4.4) gives the
-foliation. Deduce Agol's Theorem 6.2: a taut sutured compression body has a finite cover with a taut
-foliation of depth at most one, since its fundamental group, a free product of surface groups and a
-free group, is virtually RFRS (RightAngledArtinGroupsAndSpecialCubeComplexes §§8.1, 8.3, the free
-product of finite-index RFRS subgroups giving one of finite index by the Kurosh theorem).
+*Criteria for virtual fibering*, Theorem 6.1). Route (Agol, proof of Theorem 6.1):
+- double `M` along `R(γ)` to `DM_γ`, with toral boundary from `T(γ)` and the doubled annuli of
+  `A(γ)`, and an involution exchanging the copies. `DM_γ` is irreducible: the innermost-disc
+  argument for gluing along incompressible surfaces
+  (CharacteristicSubmanifoldsOfThreeManifolds §3.1) applies verbatim to gluing along the
+  incompressible subsurface `R(γ)` of `∂M`, and this extension is proved here;
+- choose a triangulation in which `R₊ ∪ R₋` is, up to isotopy, the only lw-taut surface of its class
+  (Agol's stellar subdivision), and let `F = R₊ ∪ R₋`, oriented to be homologous; then `B_F = B^F =
+  F` and `Guts(B^F) = DM_γ ∖∖ F`, each component of which is a copy of `M`;
+- pull back an RFRS sequence of `π₁(M)` along the retraction `r : DM_γ → M`, a rational tower of
+  `π₁(DM_γ)` (§4.1); let `f₀` be the perturbation of `[F]` given by §5.1. `C_F` is a face of
+  `C_{f₀}`, so `Guts(B^{f₀}) ⊆ Guts(B^F)`, whose components lie in one copy of `M`, and the
+  hypothesis of §5.2 holds since `r` is injective on each copy;
+- §5.2 gives a cover `N` and a fibred class `f` perturbing the pullback of `[F]`; each component of
+  `N ∖∖ p⁻¹(F)` covers `M`, and the spiralling construction (Agol, Theorem 3.7;
+  SuturedManifoldsAndTautFoliations §2.3, §2.4 and §4.4) gives the foliation.
 
-*Needs:* §5.2; SuturedManifoldsAndTautFoliations §2.3, SuturedManifoldsAndTautFoliations §2.4,
-SuturedManifoldsAndTautFoliations §4.4, SuturedManifoldsAndTautFoliations §8.4;
-RightAngledArtinGroupsAndSpecialCubeComplexes §8.1,
+Deduce Agol's Theorem 6.2: a taut sutured compression body has a finite cover with a taut foliation
+of depth at most one. Its fundamental group, a free product of surface groups and a free group, is
+virtually RFRS (RightAngledArtinGroupsAndSpecialCubeComplexes §§8.1, 8.3, the free product of
+finite-index RFRS subgroups giving one of finite index by the Kurosh theorem), and the finite cover
+with RFRS fundamental group is taut (SuturedManifoldsAndTautFoliations §7.2), so Theorem 6.1 applies
+to it.
+
+*Needs:* §4.1, §5.1, §5.2; CharacteristicSubmanifoldsOfThreeManifolds §3.1;
+SuturedManifoldsAndTautFoliations §2.3, SuturedManifoldsAndTautFoliations §2.4,
+SuturedManifoldsAndTautFoliations §4.4, SuturedManifoldsAndTautFoliations §7.2,
+SuturedManifoldsAndTautFoliations §8.4; RightAngledArtinGroupsAndSpecialCubeComplexes §8.1,
 RightAngledArtinGroupsAndSpecialCubeComplexes §8.3; FreeGroupsAndLimitGroups §4.11.
 
 **Checks.**
@@ -698,9 +859,9 @@ RightAngledArtinGroupsAndSpecialCubeComplexes §8.3; FreeGroupsAndLimitGroups §
 
 ### Dependencies
 
-Layer 5; GeometricTopology §7.3; GeometricTopologyPartII §11.1;
-CharacteristicSubmanifoldsOfThreeManifolds §1.3; SuturedManifoldsAndTautFoliations §§2.3, 2.4, 4.4,
-8.4; RightAngledArtinGroupsAndSpecialCubeComplexes §§8.1, 8.3; FreeGroupsAndLimitGroups §4.11.
+Layer 5; GeometricTopology §§7.1, 7.3, 8.1; GeometricTopologyPartII §11.1;
+CharacteristicSubmanifoldsOfThreeManifolds §3.1; SuturedManifoldsAndTautFoliations §§2.3, 2.4, 4.4,
+7.2, 8.4; RightAngledArtinGroupsAndSpecialCubeComplexes §§8.1, 8.3; FreeGroupsAndLimitGroups §4.11.
 
 ## Downstream consumers
 
@@ -718,31 +879,34 @@ CharacteristicSubmanifoldsOfThreeManifolds §1.3; SuturedManifoldsAndTautFoliati
 ## Scope and ownership
 
 This roadmap owns: the invariant `Σ¹` of finitely generated groups, its independence of generators,
-openness, the ascending HNN characterization, the Bieri–Neumann–Strebel theorem, the product,
-centre, free product and finite-index formulas, Brown's theorem for one-relator groups and the
-computation for right-angled Artin groups (Layer 1); fibrations of `3`-manifolds over the circle and
-their classes, the sutured product criterion detected by `π₁`, Stallings' fibration theorem, fibred
-classes under covers, and the polycyclic case (Layer 2); Thurston cones and subordination, the
-fibred cone theorem in all cases, real fibred classes, and `Σ¹` of `3`-manifold groups (Layer 3);
-the homological consequences of RFRS, growth of Betti numbers and irreducibility of finite covers in
-the form used (Layer 4); Agol's virtual fibering theorem and its corollaries (Layer 5); many fibred
-faces and virtual depth one (Layer 6).
+openness, the ascending HNN characterizations, the Bieri–Neumann–Strebel theorem, the product,
+centre, free product, quotient and finite-index formulas, Brown's theorem for one-relator groups,
+the computation for right-angled Artin groups and the abelian-cover characterization (Layer 1);
+fibrations of `3`-manifolds over the circle and their classes, dual incompressible surfaces, the
+product theorem detected by `π₁`, Stallings' fibration theorem in its one-sided form, fibred classes
+under covers, and the polycyclic case (Layer 2); Thurston cones and subordination, the fibred cone
+theorem in all cases, Tischler's theorem, Thurston's description of real fibred classes, and `Σ¹` of
+orientable irreducible `3`-manifold groups with its polyhedrality (Layer 3); the homological
+consequences of RFRS, growth of Betti numbers and irreducibility of finite covers in the form used
+(Layer 4); Agol's virtual fibering theorem and its corollaries (Layer 5); many fibred faces in the
+hyperbolic case and virtual depth one (Layer 6).
 
 Stated elsewhere and used here, not restated:
 
 - RFRS, its closure properties and cofinal criterion, Agol's Theorem 2.2 and Corollary 2.3, and
   virtual RFRS of virtually (compact) special groups: RightAngledArtinGroupsAndSpecialCubeComplexes
   Layer 8;
-- the Thurston norm on `H₂(M, ∂M; ℝ)`, polyhedrality, Thurston's fibred face theorem for fibres of
-  negative Euler characteristic and Tischler's theorem: GeometricTopologyPartII §11.1;
+- the Thurston norm on `H₂(M, ∂M; ℝ)`, polyhedrality, and Thurston's fibred face theorem for fibres
+  of negative Euler characteristic: GeometricTopologyPartII §11.1;
 - taut surfaces, sutured manifolds and decompositions, the spiralling construction, the cover
   formula, normal and branched surfaces, least-weight taut surfaces, guts and Agol's Lemmas 4.1, 4.3
   and Corollary 4.2 (Agol 2008, §§3–4): SuturedManifoldsAndTautFoliations;
-- the `I`-bundle theorem and gluing along incompressible surfaces:
+- the `I`-bundle theorem for closed surfaces and gluing along incompressible boundary components:
   CharacteristicSubmanifoldsOfThreeManifolds;
 - irreducibility of finite covers: GeometrizationAndItsConsequences §4.1;
 - the carriers `TauCeti.FibersOverCircle`, `TauCeti.IsVirtuallyFibered`,
-  `TauCeti.VirtualFiberingConjecture` and the sphere theorem: GeometricTopology §§7.4, 8.1.
+  `TauCeti.VirtualFiberingConjecture`, finite-volume hyperbolic manifolds and the sphere theorem:
+  GeometricTopology §§7.1, 7.3, 7.4, 8.1.
 
 Left to other roadmaps: the virtual fibering of hyperbolic `3`-manifolds, and the virtual compact
 specialness of their fundamental groups on which it rests (VirtualPropertiesOfThreeManifoldGroups
@@ -750,11 +914,16 @@ and the cubulation roadmaps it consumes); separability of fibre subgroups
 (ResidualFinitenessAndSubgroupSeparability).
 
 Not treated here: Kielak's `L²` criterion for virtual algebraic fibring and the Friedl–Kitayama
-proof through Gabai's sutured complexity as a second proof; the higher invariants `Σⁿ` and `Σⁿ(G;
-ℤ)`; Brown's `ℝ`-tree characterization of `Σ¹`; reflection orbifolds that are not right-angled and
-arithmetic groups (Agol's Theorem 5.2, which needs Coxeter groups beyond the right-angled case);
-virtual fibering of graph manifolds (Liu, Przytycki–Wise); the Alexander norm and twisted Alexander
-polynomials; Fried's suspension flows and the Teichmüller polynomial.
+proof through Gabai's sutured complexity as a second proof; Sikorav's characterization of `Σ¹`
+through Novikov homology; the higher invariants `Σⁿ` and `Σⁿ(G; ℤ)`; Brown's `ℝ`-tree
+characterization of `Σ¹`; Bieri–Neumann–Strebel's Theorem E and Corollary F for non-orientable or
+reducible compact `3`-manifolds; many fibred faces in finite covers of irreducible manifolds with
+toral boundary that are not graph manifolds but not hyperbolic (Aschenbrenner–Friedl–Wilton,
+Propositions 8.12, 8.14 and 8.15, which need the largeness theorem of Cooper–Long–Reid and the JSJ
+decomposition); reflection orbifolds that are not right-angled and arithmetic groups (Agol's Theorem
+5.2, which needs Coxeter groups beyond the right-angled case); virtual fibering of graph manifolds
+(Liu, Przytycki–Wise); the Alexander norm and twisted Alexander polynomials; Fried's suspension
+flows and the Teichmüller polynomial.
 
 ## Exact supplier contracts
 
@@ -806,15 +975,16 @@ polynomials; Fried's suspension flows and the Teichmüller polynomial.
 
 ### From TauCetiRoadmap.GeometricTopologyPartII
 
-- §11.1: the Thurston norm on `H₂(M, ∂M; ℝ)` and `H¹(M; ℝ)`, its polyhedral unit ball, the criterion
-  for it to be a norm, Thurston's fibred face theorem when no fibre is a sphere, disc, annulus or
-  torus, and Tischler's correspondence between fibrations and nonsingular closed `1`-forms.
+- §11.1: the Thurston norm on `H₂(M, ∂M; ℝ)` and `H¹(M; ℝ)` for compact oriented `M`, its polyhedral
+  unit ball, the criterion for it to be a norm (no essential sphere, disc, torus or annulus of
+  nonzero class), and Thurston's fibred face theorem when no fibre is a sphere, disc, annulus or
+  torus.
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
-- §1.3: anannular and atoroidal manifolds. §2.2: essential surfaces in `I`-bundles are vertical or
-  horizontal up to isotopy. §2.3: the `I`-bundle theorem. §3.1: gluing along incompressible surfaces
-  preserves irreducibility.
+- §2.3: the `I`-bundle theorem, used for closed surfaces. §3.1: gluing along incompressible boundary
+  components preserves irreducibility, through the innermost-disc argument extended here to
+  incompressible subsurfaces in §6.2.
 
 ### From TauCetiRoadmap.GeometrizationAndItsConsequences
 
@@ -823,10 +993,12 @@ polynomials; Fried's suspension flows and the Teichmüller polynomial.
 
 ### From TauCetiRoadmap.GeometricTopology
 
-- §7.3: finite-volume hyperbolic `3`-manifolds are irreducible and atoroidal. §7.4: the carriers of
-  fibring and virtual fibring and `S³` not virtually fibred. §8.1: the sphere theorem and
-  asphericity of irreducible orientable manifolds with infinite `π₁`. §8.3: incompressible
-  surfaces. §11.2: triangulations and smoothing of `3`-manifolds.
+- §7.1: parabolic isometries of `ℍ³` have a unique fixed point at infinity. §7.3: finite-volume
+  hyperbolic `3`-manifolds are irreducible and atoroidal, with torsion-free fundamental group, and
+  their cusps. §7.4: the carriers of fibring and virtual fibring, incompressibility of closed fibres
+  with infinite `π₁`, and manifolds with finite `π₁` not virtually fibred. §8.1: the sphere theorem
+  and asphericity of irreducible orientable manifolds with infinite `π₁`. §8.3: incompressible
+  surfaces and Haken manifolds. §11.2: triangulations and smoothing of `3`-manifolds.
 
 ### From TauCetiRoadmap.FreeGroupsAndLimitGroups
 
@@ -854,7 +1026,6 @@ polynomials; Fried's suspension flows and the Teichmüller polynomial.
 - J. Hempel, *3-Manifolds*, Ann. of Math. Studies 86, Princeton (1976).
 - D. Kielak, *The Bieri–Neumann–Strebel invariants via Newton polytopes*, Invent. Math. 219 (2020),
   arXiv:1802.07049.
-- G. Levitt, *1-formes fermées singulières et groupe fondamental*, Invent. Math. 88 (1987).
 - D. D. Long and A. W. Reid, *Subgroup separability and virtual retractions of groups*, Topology 47
   (2008).
 - J. Stallings, *On fibering certain 3-manifolds*, in *Topology of 3-manifolds and related topics*,

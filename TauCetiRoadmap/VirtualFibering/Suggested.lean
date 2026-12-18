@@ -20,7 +20,7 @@ elements on which the character is nonnegative (Strebel's convention, README Con
 
 The `3`-manifold statements are stated for closed manifolds: compact, connected, Hausdorff,
 smooth and orientable, charted on `ℝ³` with the boundaryless model, irreducible in the sense of
-Tau Ceti's `TauCeti.IsSphereBoundsBall`. The cases with toral boundary, the Thurston norm and its
+Tau Ceti's `TauCeti.IsSphereBoundsBall`. The cases with boundary, the Thurston norm and its
 fibred cones, and Agol's theorem in its relative form (a class becomes subordinate to a fibred
 class in a finite cover) are stated in the README only: their carriers (`H¹(M, ∂M)` of a compact
 manifold with boundary, the Thurston norm on real cohomology) have no Lean form at the pins.
@@ -188,15 +188,16 @@ theorem fibersOverCircle_of_fg_ker (hM : IsSphereBoundsBall M) (x : M)
     (hker : φ.ker.FG) : FibersOverCircle M := by
   sorry
 
-/-- README §3.4 (Bieri–Neumann–Strebel, Corollary F): `Σ¹` of the fundamental group of a closed
-orientable irreducible `3`-manifold is symmetric. -/
+/-- README §3.4 (Bieri–Neumann–Strebel, Theorem E and Corollary F): `Σ¹` of the fundamental group
+of a closed orientable irreducible `3`-manifold is symmetric. -/
 theorem inv_mem_sigmaOne_fundamentalGroup (hM : IsSphereBoundsBall M) (x : M)
     {χ : FundamentalGroup M x →* Multiplicative ℝ} (hχ : χ ∈ sigmaOne (FundamentalGroup M x)) :
     χ⁻¹ ∈ sigmaOne (FundamentalGroup M x) := by
   sorry
 
-/-- README §3.4: a closed orientable irreducible `3`-manifold fibres over the circle as soon as
-some discrete character of its fundamental group lies in `Σ¹`. -/
+/-- README §2.3, **Stallings' theorem, one-sided** (Bieri–Neumann–Strebel, proof of Theorem E,
+p. 469): a closed orientable irreducible `3`-manifold fibres over the circle as soon as some
+discrete character of its fundamental group lies in `Σ¹`. -/
 theorem fibersOverCircle_of_realCharacter_mem_sigmaOne (hM : IsSphereBoundsBall M) (x : M)
     (φ : FundamentalGroup M x →* Multiplicative ℤ) (hφ : Function.Surjective φ)
     (hmem : realCharacter φ ∈ sigmaOne (FundamentalGroup M x)) : FibersOverCircle M := by
