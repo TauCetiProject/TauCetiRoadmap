@@ -68,14 +68,15 @@ Bernstein's theorem. Layer 5 constructs the Bombieri–De Giorgi–Giusti graph.
   `TauCeti.outerNormal`, with `Dχ_F = −ν_F |Dχ_F|`.
 - **The boundary of a measurable set.** For a Lebesgue measurable `F`, `∂F` denotes the set of
   points every neighbourhood of which meets both `F` and its complement in positive measure:
-  `(volume.restrict F).support ∩ (volume.restrict Fᶜ).support`, with Mathlib's
-  `MeasureTheory.Measure.support`. It is closed, depends only on the class of `F` modulo null sets,
-  and is contained in the topological frontier of every representative. `F` is *trivial* in an open
-  set when `∂F` does not meet it. The topological frontier is written `frontier F`.
+  `(volume.restrict F).support ∩ (volume.restrict Fᶜ).support` (`measureBoundary F`), with
+  Mathlib's `MeasureTheory.Measure.support`. It is closed, depends only on the class of `F` modulo
+  null sets, and is contained in the topological frontier of every representative. `F` is
+  *trivial* in an open set when `∂F` does not meet it. The topological frontier is written
+  `frontier F`.
 - **Convergence of sets.** `F_k → F` in `L¹_loc(Ω)` means `volume ((F_k ∆ F) ∩ K) → 0` for every
   compact `K ⊆ Ω`.
 - **Half-spaces.** A half-space is a set `{x | ⟪x, ν⟫ < c}` with `‖ν‖ = 1`; "`F` is a half-space"
-  means equality almost everywhere with one. Its outer normal is `ν`
+  means equality almost everywhere with one (`IsHalfSpace F`). Its outer normal is `ν`
   (`TauCeti.perimeter_setOf_inner_lt` computes its perimeter).
 - **Cones.** A measurable `C ⊆ E` is a *cone* (with vertex `0`) when `t • C` equals `C` almost
   everywhere for every `t > 0`, and a cone with vertex `x` when `C − x` is a cone.
@@ -84,8 +85,9 @@ Bernstein's theorem. Layer 5 constructs the Bombieri–De Giorgi–Giusti graph.
 - **Graphs.** The minimal surface equation is posed for functions on a finite-dimensional real
   inner product space `G` with `m = finrank ℝ G`; graphs and subgraphs live in `WithLp 2 (G × ℝ)`,
   the orthogonal sum, of dimension `m + 1`, with `e = (0, 1)` the vertical unit vector. The
-  subgraph of `u` is `{(x, t) | t < u x}`. The equation is the second form of
-  RiemannianGeometry/MinimalSurfaces §2.1, `(1 + ‖∇u‖²) Δu − D²u(∇u, ∇u) = 0`, with Mathlib's
+  subgraph of `u` is `{(x, t) | t < u x}` (`subgraph u`). The equation is the second form of
+  RiemannianGeometry/MinimalSurfaces §2.1, `(1 + ‖∇u‖²) Δu − D²u(∇u, ∇u) = 0`
+  (`MinimalSurfaceEquationAt u x` at a point `x`), with Mathlib's
   `gradient`, Laplacian `Laplacian.laplacian` (notation `Δ`) and second derivative, for `u` of class `C²`; it is
   equivalent to `div(∇u/√(1 + ‖∇u‖²)) = 0`, and `Q u` denotes the left side of the latter.
 - **Dimension.** Statements name the dimensions for which they hold. In dimension one a set of
@@ -111,7 +113,7 @@ sets") and of Maggi (Part III, with `Λ = 0`). Prove:
   an affine isometry or a dilation `φ` of `E`, `φ(F)` is locally perimeter minimizing in `φ(Ω)`.
 - *Reduction of the competitors.* It suffices to test the inequality for `U` relatively
   compact in `Ω` and `F'` of finite perimeter in `U`.
-- *Calibration by a divergence-free field* (`isLocalPerimeterMinimizer_of_calibration`). Let `F`
+- *Calibration by a divergence-free field.* Let `F`
   be Lebesgue measurable with locally finite perimeter in `Ω`, and let `X : Ω → E` be of class `C¹`
   with `‖X‖ ≤ 1`, `div X = 0` on `Ω`, and `X = ν_F` at `Hⁿ⁻¹`-almost every point of `∂*F ∩ Ω`. Then
   `F` is locally perimeter minimizing in `Ω`. Route: for a competitor `F'` of finite perimeter in
@@ -119,7 +121,8 @@ sets") and of Maggi (Part III, with `Λ = 0`). Prove:
   for `F` and for `F'` with the field `ηX` gives `∫ η ⟪X, ν_F⟫ d|Dχ_F| = ∫ η ⟪X, ν_F'⟫ d|Dχ_F'|`,
   because `div(ηX) = 0` on a neighbourhood of `K ⊇ F ∆ F'`; the left side is `∫ η d|Dχ_F|`, the
   right side is at most `∫ η d|Dχ_F'|`, and the two perimeter measures agree on `U ∖ K`.
-- *Half-spaces.* Every half-space is locally perimeter minimizing in `E`, by the constant field.
+- *Half-spaces* (`isLocalPerimeterMinimizer_halfSpace`). Every half-space is locally perimeter
+  minimizing in `E`, by the constant field.
 - *Agreement with GeometricCurrents G7.* For `m ≥ 4`, G7's `simonsRegion m` is locally perimeter
   minimizing in `EuclideanSpace ℝ (Fin (m + m))`: G7's `perimeter_simonsRegion_le` is the
   inequality, and its perimeter is locally finite by the frontier bound of
@@ -225,11 +228,11 @@ Let `n ≥ 2` and let `F` be locally perimeter minimizing in `Ω`. Prove:
   compact support in `Ω`. It is the varifold of the boundary current `∂[[F]]`
   (GeometricCurrents G6.2 and Varifolds §9.3), which is locally mass minimizing and hence
   stationary (GeometricCurrents G6.1).
-- *Monotonicity* (`IsLocalPerimeterMinimizer.perimeter_ball_div_pow_sub`). For `x ∈ Ω` and
+- *Monotonicity.* For `x ∈ Ω` and
   `0 < s < r` with `B_r(x) ⊆ Ω`,
   `r^{1−n} P(F; B_r(x)) − s^{1−n} P(F; B_s(x)) = ∫_{∂*F ∩ (B_r(x) ∖ B_s(x))} ⟪ν_F(y), y − x⟫² ‖y − x‖^{−n−1} dHⁿ⁻¹(y)`,
-  the monotonicity identity of Varifolds §6.1 for this varifold (Cozzi–Figalli, Theorem 6.6; Maggi,
-  Chapter 28).
+  the monotonicity identity of Varifolds §6.1 for this varifold (Maggi, Chapter 28). In particular
+  `r^{1−n} P(F; B_r(x))` is non-decreasing in `r` (Cozzi–Figalli, Theorem 6.6).
 - *Density.* `Θ(F, x) = lim_{r → 0} P(F; B_r(x))/(ω_{n−1} r^{n−1})` exists for every `x ∈ Ω`; it is
   `0` off `∂F`, equals `1` on `∂*F` (GeometricMeasureTheory §5.2), and satisfies
   `1 ≤ Θ(F, x) ≤ n ω_n/(2 ω_{n−1})` on `∂F ∩ Ω`. It is upper semicontinuous under the convergence of
@@ -271,7 +274,7 @@ Let `n ≥ 2`. Prove:
 - *Comparison with currents.* For a tangent or blow-down cone `C` of `F`, the current `∂[[C]]` is
   a tangent cone of `∂[[F]]` in the sense of GeometricCurrents G4i, respectively a tangent cone
   at infinity in the sense of G4j.
-- *Rigidity* (`IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_density_infty_eq_one`). For `F` locally
+- *Rigidity.* For `F` locally
   perimeter minimizing in `E` and not trivial, the following are equivalent: `F` is a half-space;
   `Θ_∞(F) = 1`; some blow-down cone of `F` is a half-space. Route for the second implying the
   first: `1 ≤ Θ(F, x) ≤ Θ_∞(F) = 1` makes `F` a cone with vertex `x` for every `x ∈ ∂F`; a set
@@ -299,7 +302,7 @@ Prove, for `n ≥ 2`:
 - *Cones.* For a locally perimeter-minimizing cone `C` in `E` that is not trivial: `0 ∈ ∂C`; `∂C`
   and `∂*C` are invariant under `x ↦ t x`, `t > 0`; `⟪ν_C(y), y⟫ = 0` for `Hⁿ⁻¹`-almost every
   `y ∈ ∂*C`; and `P(C; B_r(0)) = Θ(C, 0) ω_{n−1} r^{n−1}`.
-- *Cylinders* (`isLocalPerimeterMinimizer_cylinder_iff`). Let `V` be a linear subspace of `E` with
+- *Cylinders.* Let `V` be a linear subspace of `E` with
   `Vᗮ ≠ 0` and `F' ⊆ Vᗮ` Lebesgue measurable. Then `F' × V` is locally perimeter minimizing in `E`
   if and only if `F'` is locally perimeter minimizing in `Vᗮ`; `∂(F' × V) = ∂F' × V`; and
   `Θ(F' × V, y + v) = Θ(F', y)` when `dim Vᗮ ≥ 2` (Maggi, Chapter 28; Giusti,
@@ -330,11 +333,14 @@ Prove, for `n ≥ 2`:
 ### 2.2 Regular points
 
 Let `n ≥ 2` and let `F` be locally perimeter minimizing in `Ω`. A point `x ∈ ∂F ∩ Ω` is *regular*
-when `∂F ∩ B_r(x)` is, for some `r > 0`, a `C¹` embedded hypersurface of `B_r(x)`; `reg ∂F` is the
-set of regular points and `sing ∂F = (∂F ∩ Ω) ∖ reg ∂F`. For the boundary current these are the
-`C¹`-regular and `C¹`-singular points of GeometricCurrents G4k. Prove:
+(`IsRegularBoundaryPoint F x`) when, for some `r > 0`, some unit vector `ν` and some `C¹` function
+`φ : E → ℝ`, `∂F ∩ B_r(x)` is the graph `{y ∈ B_r(x) | ⟪y, ν⟫ = φ(y − ⟪y, ν⟫ ν)}` over the
+hyperplane `νᗮ`; equivalently, `∂F ∩ B_r(x)` is, for some `r > 0`, a `C¹` embedded hypersurface of
+`B_r(x)`. `reg ∂F` is the set of regular points and `sing ∂F = (∂F ∩ Ω) ∖ reg ∂F`. For the
+boundary current these are the `C¹`-regular and `C¹`-singular points of GeometricCurrents G4k.
+Prove:
 
-- *Characterization* (`IsLocalPerimeterMinimizer.mem_reg_iff`). For `x ∈ ∂F ∩ Ω` the following are
+- *Characterization.* For `x ∈ ∂F ∩ Ω` the following are
   equivalent: `x` is regular; `x ∈ ∂*F`; `Θ(F, x) = 1`; some tangent cone of `F` at `x` is a
   half-space; every tangent cone of `F` at `x` is the half-space `{⟪y, ν_F(x)⟫ < 0}`. Route: a
   regular point is in the reduced boundary; there the density is `1`
@@ -370,7 +376,7 @@ set of regular points and `sing ∂F = (∂F ∩ Ω) ∖ reg ∂F`. For the boun
 Prove, by applying GeometricCurrents G6.5 and G6.6 to the boundary current through the
 correspondence of GeometricCurrents G6.2:
 
-- `IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_isCone`: for `1 ≤ n ≤ 7`, every locally
+- For `1 ≤ n ≤ 7`, every locally
   perimeter-minimizing cone in `E` that is not trivial is a half-space (Simons 1968; Cozzi–Figalli,
   Theorem 6.8; Giusti, Chapter 10, for cones regular away from the vertex, the general case
   following by the descent of §2.1).
@@ -394,12 +400,16 @@ it is also G6.6 for the boundary current.
 
 ### 2.4 Dimension reduction and the singular set
 
-Prove Federer's theorem (`IsLocalPerimeterMinimizer.hausdorffMeasure_sing_eq_zero`; Cozzi–Figalli,
-Corollary 6.9; Giusti, Chapter 11): for `F` locally perimeter minimizing in an open `Ω ⊆ E`,
+Prove Federer's theorem (Cozzi–Figalli, Corollary 6.9; Giusti, Chapter 11): for `F` locally
+perimeter minimizing in an open `Ω ⊆ E`,
 
 - `sing ∂F = ∅` if `n ≤ 7`;
-- `sing ∂F` has no accumulation point in `Ω` if `n = 8`;
-- `Hˢ(sing ∂F) = 0` for every real `s > n − 8` if `n ≥ 9`, with Mathlib's `μH[s]`.
+- `sing ∂F` has no accumulation point in `Ω` if `n = 8`, that is, it meets every compact subset
+  of `Ω` in a finite set (`IsLocalPerimeterMinimizer.finite_sing_inter_of_finrank_eq_eight`);
+- `Hˢ(sing ∂F) = 0` for every real `s > n − 8`, with Mathlib's `μH[s]`
+  (`IsLocalPerimeterMinimizer.hausdorffMeasure_sing_eq_zero`). This holds in every dimension: for
+  `n ≤ 7` the exponent `s = 0` is allowed and `μH[0]` is the counting measure, so it gives the
+  first statement, and for `n = 8` it follows from the second.
 
 The steps are targets:
 
@@ -430,7 +440,8 @@ The steps are targets:
 ### 2.5 Entire minimizers in dimension at most seven
 
 Prove `IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_finrank_le_seven`: for `1 ≤ n ≤ 7`, a set that
-is locally perimeter minimizing in `E` and not trivial is a half-space. For `n ≥ 2` a blow-down
+is locally perimeter minimizing in `E` and not trivial is a half-space (Simons 1968; Savin survey,
+§1). For `n ≥ 2` a blow-down
 cone (§1.5) is a minimizing cone that is not trivial, a half-space by §2.3, and the rigidity
 statement of §1.5 applies; `n = 1` is §1.2.
 
@@ -454,7 +465,7 @@ Let `A ⊆ G` be open and `u : G → ℝ`, with subgraph `U_u = {(x, t) | t < u 
 - *Graphs minimize in the cylinder* (`isLocalPerimeterMinimizer_subgraph`). If `u` is `C²` on `A`
   and solves the minimal surface equation there, `U_u` is locally perimeter minimizing in `A × ℝ`.
   Route: §1.1's calibration with `X(x, t) = (−∇u x, 1)/√(1 + ‖∇u x‖²)`, whose divergence is
-  `−Q u = 0` (Giusti, Chapters 12 and 14).
+  `−Q u = 0` (Giusti, Chapters 12 and 14; Mooney, §5.2).
 - *Converse.* If `u` is `C²` on `A` and `U_u` is locally perimeter minimizing in `A × ℝ`, then `u`
   solves the minimal surface equation on `A`.
 - *Area bound.* For a `C²` solution on `A` and a ball `B` of `WithLp 2 (G × ℝ)` of radius `r` with
@@ -536,7 +547,7 @@ Prove, for `m ≥ 1`, a ball `B = B_R(x₀) ⊆ G` and `φ` continuous on its sp
   smooth `η` with compact support in `A` (for `C²` functions: `Q u₁ ≥ Q u₂`), and `u₁ ≤ u₂` on the
   frontier of `A`. Then `u₁ ≤ u₂` in `A`. Route: `p ↦ p/√(1 + |p|²)` is strictly monotone; test
   with `(u₁ − u₂ − ε)⁺`.
-- *Existence and uniqueness* (`existsUnique_minimalSurfaceEquation_ball`; Gilbarg–Trudinger,
+- *Existence and uniqueness* (Gilbarg–Trudinger,
   Theorem 16.8 for `C^{2,γ}` data, and Chapter 16 for continuous data). There is a unique `u`,
   continuous on the closed ball and `C²` inside, solving the minimal surface equation in `B` with
   `u = φ` on the sphere.
@@ -548,11 +559,19 @@ Route for existence. For `φ` the restriction of a `C^{2,γ}` function: the boun
 convex; the global gradient bound `sup_B ‖∇u‖ = sup_{∂B} ‖∇u‖`, each derivative of a solution
 satisfying a linear equation with a maximum principle; a global Hölder bound for `∇u`, the equation
 being uniformly elliptic on bounded gradients, and the Schauder estimate of PDE §5.6; then the
-Leray–Schauder adapter of PDE §9.2 applied to the family `Q_τ u = 0`, `u = τφ`. For continuous
+Leray–Schauder principle: a compact map `T` of a Banach space into itself for which the solutions
+of `u = τ T u`, `0 ≤ τ ≤ 1`, are bounded has a fixed point, by Schauder's theorem (BanachAlgebras
+§8.2) applied to the radial truncation of `T` at a radius larger than the norm of every such
+solution. It is applied on `C^{1,β}` of the closed ball to a map built here: `T v` is the solution
+`w` of the linear problem `((1 + ‖∇v‖²) δ_ij − ∂_i v ∂_j v) ∂_ij w = 0` in `B`, `w = φ` on the
+sphere (PDE §5.6), and `T` is compact by the Schauder estimate; `u = τ T u` holds exactly when `u`
+solves the minimal surface equation in `B` with `u = τφ` on the sphere, so the bounds above,
+uniform in `τ`, bound these solutions in `C^{1,β}`. For continuous
 `φ`: approximate uniformly by such data, use comparison for uniform convergence on the closed
 ball, and §3.2 for convergence of derivatives inside.
 
-*Needs:* §3.2; PDE §3.2, §5.4, §5.6, §9.2; RiemannianGeometry/MinimalSurfaces §2.1, §2.2.
+*Needs:* §3.2; PDE §3.2, §5.4, §5.6; BanachAlgebras §8.2; RiemannianGeometry/MinimalSurfaces §2.1,
+§2.2.
 
 **Checks.**
 - `φ` the restriction of an affine function: the solution is that function.
@@ -568,7 +587,7 @@ ball, and §3.2 for convergence of derivatives inside.
 ### 4.1 Monotone sets
 
 Let `e ∈ E` be a unit vector. A Lebesgue measurable `F ⊆ E` is **monotone in the direction `e`**
-when `volume ((F + t e) ∖ F) = 0` for every `t > 0`. Prove:
+(`IsMonotoneIn e F`) when `volume ((F + t e) ∖ F) = 0` for every `t > 0`. Prove:
 
 - *Equivalent forms.* `F` is monotone in the direction `e` if and only if
   `∫_F ∂_e η ≤ 0` for every nonnegative smooth compactly supported `η`; for `F` of locally finite
@@ -602,7 +621,7 @@ when `volume ((F + t e) ∖ F) = 0` for every `t > 0`. Prove:
 
 ### 4.2 Monotone minimizing cones in dimension at most eight
 
-Prove `IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_isCone_of_monotone`: for `1 ≤ n ≤ 8`, a locally
+Prove that, for `1 ≤ n ≤ 8`, a locally
 perimeter-minimizing cone `C` in `E` that is not trivial and is monotone in some direction `e` is
 a half-space. For `n ≤ 7` it is §2.3. For `n = 8` the cone is smooth away from its vertex, and the
 route below works on the smooth part alone, with the Jacobi field of the translations in the
@@ -763,7 +782,8 @@ a smooth `F : G → ℝ` solving the minimal surface equation on `G` such that
 - `F₀ ≤ F ≤ C(‖z‖² + ‖z‖³)` on the closure of `T`, for a constant `C`.
 
 Consequently `F` vanishes on the Simons cone `{‖x‖ = ‖y‖}`, is positive on `T` and negative on
-`simonsRegion 4`, satisfies `|F(z)| ≥ c ‖z‖ |‖y‖² − ‖x‖²|`, and is not affine. Route:
+`simonsRegion 4`, satisfies `|F(z)| ≥ c ‖z‖ |‖y‖² − ‖x‖²|`, and is not affine. Route (for steps 2
+to 4, Mooney, §6.2, there with other barriers):
 
 1. *The supersolution.* For `λ > 1` and `A, B > 0` put
    `H(s) = ∫_0^s exp(B ∫_{|w|}^∞ τ^{λ−2} (1 + τ^{3λ−3})⁻¹ dτ) dw` and
@@ -857,8 +877,8 @@ Owned elsewhere:
   by the curvature estimate for stable surfaces (7.6), and the theory of smooth minimal surfaces
   in three-manifolds. This roadmap owns entire graphs over `ℝᵐ` for `m ≥ 3` and the measure-theoretic
   proof that covers `m ≤ 7`.
-- PDE owns maximum principles, Harnack inequalities, Schauder estimates and the Leray–Schauder
-  adapter.
+- PDE owns maximum principles, Harnack inequalities and Schauder estimates, and BanachAlgebras
+  owns Schauder's fixed-point theorem.
 - AllenCahnPhaseTransitions and FlatLevelSetsInPhaseTransitions own the semilinear equation
   `Δu = W'(u)` and the regularity of flat level sets; the second gives, by a Harnack inequality, a
   proof of the `C^{1,α}` regularity of flat minimal boundaries independent of G6.3.
@@ -938,7 +958,13 @@ rate, and the uniqueness of the Bombieri–De Giorgi–Giusti solution.
 
 - §3.2: the strong maximum principle and the comparison principle. §5.4: the Harnack inequality for
   nonnegative weak solutions of divergence-form equations. §5.6: Schauder estimates and the
-  classical Dirichlet problem. §9.2: the Leray–Schauder adapter.
+  classical Dirichlet problem.
+
+### From TauCetiRoadmap.BanachAlgebras
+
+- §8.2: `schauder_fixedPoint`, Schauder's theorem: a continuous map of a nonempty closed bounded
+  convex subset of a real Banach space into itself with relatively compact range has a fixed
+  point.
 
 ## References
 
@@ -955,7 +981,7 @@ rate, and the uniqueness of the Bombieri–De Giorgi–Giusti solution.
   Theorem 6.3, Theorem 6.6, Proposition 6.7, Theorem 6.8, Corollary 6.9.
 - O. Savin, *Phase transitions, minimal surfaces and a conjecture of De Giorgi* (cited as
   "Savin survey"), in Current Developments in Mathematics 2009, International Press, 2010,
-  59–113. Theorems 4.1, 4.2 and 5.1.
+  59–113. §1, and Theorems 4.1, 4.2 and 5.1.
 - O. Savin, *Regularity of flat level sets in phase transitions*, Ann. of Math. 169 (2009),
   41–78. Proof of Theorem 2.4.
 - G. Alberti, L. Ambrosio, X. Cabré, *On a long-standing conjecture of E. De Giorgi: symmetry in

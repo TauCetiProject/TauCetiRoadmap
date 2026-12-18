@@ -15,7 +15,9 @@ checklist.
 The perimeter is Tau Ceti's `TauCeti.perimeter volume U F`, the Laplacian is Mathlib's
 `Laplacian.laplacian` (the instance `InnerProductSpace.instLaplacian`) and the gradient is
 Mathlib's `gradient`. The boundary `∂F` of a measurable set, in the sense of the README's
-Conventions, is `measureBoundary F`.
+Conventions, is `measureBoundary F`. A point of `∂F` is regular when `∂F` is, near it, the graph
+of a `C¹` function over a hyperplane (`IsRegularBoundaryPoint`), and the singular set of a
+minimizer in `Ω` is the set of points of `∂F ∩ Ω` that are not regular.
 -/
 
 @[expose] public section
@@ -27,7 +29,7 @@ open scoped RealInnerProductSpace ContDiff
 
 /-! ## Layer 1: local perimeter minimizers -/
 
-section Sets
+section Layer1
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
@@ -52,11 +54,6 @@ structure IsLocalPerimeterMinimizer (Ω : Opens E) (F : Set E) : Prop where
 def IsHalfSpace (F : Set E) : Prop :=
   ∃ (ν : E) (c : ℝ), ‖ν‖ = 1 ∧ F =ᵐ[volume] {x | inner ℝ x ν < c}
 
-/-- README 4.1. `F` is monotone in the direction `e`: its translates by positive multiples of `e`
-are contained in it up to null sets. -/
-def IsMonotoneIn (e : E) (F : Set E) : Prop :=
-  ∀ t : ℝ, 0 < t → volume (((fun x => x + t • e) '' F) \ F) = 0
-
 /-- README 1.1. Half-spaces are locally perimeter minimizing. -/
 theorem isLocalPerimeterMinimizer_halfSpace (ν : E) (hν : ‖ν‖ = 1) (c : ℝ) :
     IsLocalPerimeterMinimizer (⊤ : Opens E) {x | inner ℝ x ν < c} := by
@@ -69,13 +66,53 @@ theorem IsLocalPerimeterMinimizer.le_volume_inter_ball (hn : 2 ≤ finrank ℝ E
     volume (Metric.ball x r) ≤ 2 ^ finrank ℝ E * volume (F ∩ Metric.ball x r) := by
   sorry
 
-/-- README 1.3. An `L¹_loc` limit of locally perimeter-minimizing sets is locally perimeter
-minimizing. -/
-theorem IsLocalPerimeterMinimizer.of_tendsto {Ω : Opens E} {F : ℕ → Set E} {F₀ : Set E}
-    (hF : ∀ k, IsLocalPerimeterMinimizer Ω (F k)) (hF₀ : NullMeasurableSet F₀ volume)
+/-- README 1.3. Let `Ω'_k` and `Ω` be open, with every compact subset of `Ω` contained in `Ω'_k`
+for all large `k`, and let `F_k` be locally perimeter minimizing in `Ω'_k`. An `L¹_loc(Ω)` limit
+of the `F_k` is locally perimeter minimizing in `Ω`. Blow-ups `(F − x)/r_k` are the case
+`Ω'_k = (Ω − x)/r_k`, which exhausts `E`. -/
+theorem IsLocalPerimeterMinimizer.of_tendsto {Ω : Opens E} {Ω' : ℕ → Opens E} {F : ℕ → Set E}
+    {F₀ : Set E}
+    (hΩ : ∀ K : Set E, IsCompact K → K ⊆ (Ω : Set E) →
+      ∀ᶠ k in Filter.atTop, K ⊆ (Ω' k : Set E))
+    (hF : ∀ k, IsLocalPerimeterMinimizer (Ω' k) (F k)) (hF₀ : NullMeasurableSet F₀ volume)
     (hlim : ∀ K : Set E, IsCompact K → K ⊆ (Ω : Set E) →
       Filter.Tendsto (fun k => volume (symmDiff (F k) F₀ ∩ K)) Filter.atTop (nhds 0)) :
     IsLocalPerimeterMinimizer Ω F₀ := by
+  sorry
+
+end Layer1
+
+/-! ## Layer 2: minimizing cones and the singular set -/
+
+section Layer2
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+
+/-- README 2.2. `x` is a regular point of `∂F`: it lies on `∂F`, and for some `r > 0`, some unit
+vector `ν` and some `C¹` function `φ`, the points of `∂F` in `B_r(x)` are the points `y` of
+`B_r(x)` with `⟪y, ν⟫ = φ (y − ⟪y, ν⟫ ν)`, so that `∂F` is, near `x`, the graph of a `C¹` function
+over the hyperplane `νᗮ`. -/
+def IsRegularBoundaryPoint (F : Set E) (x : E) : Prop :=
+  x ∈ measureBoundary F ∧ ∃ r > 0, ∃ ν : E, ‖ν‖ = 1 ∧ ∃ φ : E → ℝ, ContDiff ℝ 1 φ ∧
+    measureBoundary F ∩ Metric.ball x r =
+      {y ∈ Metric.ball x r | inner ℝ y ν = φ (y - inner ℝ y ν • ν)}
+
+/-- README 2.4, **Federer's theorem**: the singular set of a local perimeter minimizer in `Ω`,
+the points of `∂F ∩ Ω` that are not regular, has `s`-dimensional Hausdorff measure zero for every
+real `s > n − 8`. For `n ≤ 7` the exponent `s = 0` is allowed, and `μH[0]` is the counting
+measure, so the singular set is empty there. -/
+theorem IsLocalPerimeterMinimizer.hausdorffMeasure_sing_eq_zero {Ω : Opens E} {F : Set E}
+    (hF : IsLocalPerimeterMinimizer Ω F) {s : ℝ} (hs : (finrank ℝ E : ℝ) - 8 < s) :
+    μH[s] {x ∈ measureBoundary F ∩ (Ω : Set E) | ¬ IsRegularBoundaryPoint F x} = 0 := by
+  sorry
+
+/-- README 2.4. In dimension eight the singular set of a local perimeter minimizer in `Ω` has no
+accumulation point in `Ω`: it meets every compact subset of `Ω` in a finite set. -/
+theorem IsLocalPerimeterMinimizer.finite_sing_inter_of_finrank_eq_eight (hn : finrank ℝ E = 8)
+    {Ω : Opens E} {F : Set E} (hF : IsLocalPerimeterMinimizer Ω F) {K : Set E}
+    (hK : IsCompact K) (hKΩ : K ⊆ (Ω : Set E)) :
+    ({x ∈ measureBoundary F ∩ (Ω : Set E) | ¬ IsRegularBoundaryPoint F x} ∩ K).Finite := by
   sorry
 
 /-- README 2.5. In dimension at most seven a nontrivial entire local perimeter minimizer is a
@@ -85,19 +122,11 @@ theorem IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_finrank_le_seven (hn : finr
     (hne : (measureBoundary F).Nonempty) : IsHalfSpace F := by
   sorry
 
-/-- README 4.3 (De Giorgi). In dimension at most eight a nontrivial entire local perimeter
-minimizer that is monotone in some direction is a half-space. -/
-theorem IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_monotone (hn : finrank ℝ E ≤ 8)
-    {F : Set E} (hF : IsLocalPerimeterMinimizer (⊤ : Opens E) F)
-    (hne : (measureBoundary F).Nonempty) {e : E} (he : ‖e‖ = 1) (hmono : IsMonotoneIn e F) :
-    IsHalfSpace F := by
-  sorry
+end Layer2
 
-end Sets
+/-! ## Layer 3: the minimal surface equation on a Euclidean space -/
 
-/-! ## Layers 3 to 5: the minimal surface equation -/
-
-section Graphs
+section Layer3
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
@@ -132,6 +161,30 @@ theorem exists_affine_of_minimalSurfaceEquation_of_le {u : G → ℝ} (hu : Cont
     ∃ (a : G) (b : ℝ), ∀ x, u x = inner ℝ a x + b := by
   sorry
 
+end Layer3
+
+/-! ## Layer 4: monotone minimizers and Bernstein's theorem -/
+
+section Layer4
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E]
+
+/-- README 4.1. `F` is monotone in the direction `e`: its translates by positive multiples of `e`
+are contained in it up to null sets. -/
+def IsMonotoneIn (e : E) (F : Set E) : Prop :=
+  ∀ t : ℝ, 0 < t → volume (((fun x => x + t • e) '' F) \ F) = 0
+
+/-- README 4.3 (De Giorgi). In dimension at most eight a nontrivial entire local perimeter
+minimizer that is monotone in some direction is a half-space. -/
+theorem IsLocalPerimeterMinimizer.ae_eq_halfSpace_of_monotone (hn : finrank ℝ E ≤ 8)
+    {F : Set E} (hF : IsLocalPerimeterMinimizer (⊤ : Opens E) F)
+    (hne : (measureBoundary F).Nonempty) {e : E} (he : ‖e‖ = 1) (hmono : IsMonotoneIn e F) :
+    IsHalfSpace F := by
+  sorry
+
+variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+
 /-- README 4.4, **Bernstein's theorem**: an entire `C²` solution of the minimal surface equation
 on a space of dimension at most seven is affine. -/
 theorem exists_affine_of_minimalSurfaceEquation_of_finrank_le_seven (hm : finrank ℝ G ≤ 7)
@@ -139,13 +192,9 @@ theorem exists_affine_of_minimalSurfaceEquation_of_finrank_le_seven (hm : finran
     ∃ (a : G) (b : ℝ), ∀ x, u x = inner ℝ a x + b := by
   sorry
 
-/-- README 4.4 on coordinates, with the equation written out. -/
-theorem exists_affine_of_minimalSurfaceEquation_euclideanSpace {m : ℕ} (hm : m ≤ 7)
-    {u : EuclideanSpace ℝ (Fin m) → ℝ} (hu : ContDiff ℝ 2 u)
-    (h : ∀ x, (1 + ‖gradient u x‖ ^ 2) * Laplacian.laplacian u x
-      - iteratedFDeriv ℝ 2 u x ![gradient u x, gradient u x] = 0) :
-    ∃ (a : EuclideanSpace ℝ (Fin m)) (b : ℝ), ∀ x, u x = inner ℝ a x + b := by
-  sorry
+end Layer4
+
+/-! ## Layer 5: the Bombieri–De Giorgi–Giusti graph -/
 
 /-- README 5.3 (Bombieri–De Giorgi–Giusti). A smooth entire solution on `ℝ⁴ × ℝ⁴` that is
 positive where `|x| < |y|`, negative where `|y| < |x|`, and of at most cubic growth. -/
@@ -166,7 +215,5 @@ theorem exists_minimalSurfaceEquation_not_affine {m : ℕ} (hm : 8 ≤ m) :
       (∀ x, MinimalSurfaceEquationAt u x) ∧
       ¬ ∃ (a : EuclideanSpace ℝ (Fin m)) (b : ℝ), ∀ x, u x = inner ℝ a x + b := by
   sorry
-
-end Graphs
 
 end TauCetiRoadmap.MinimalConesAndBernsteinProblem
