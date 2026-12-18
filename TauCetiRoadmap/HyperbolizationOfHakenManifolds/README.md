@@ -1365,19 +1365,26 @@ Prove **Andreev's theorem** in Morgan's form (Theorem 15.1 and Corollary 15.2; A
 polyhedra in Lobachevskii spaces* and *On convex polyhedra of finite volume in Lobachevskii space*,
 Math. USSR Sb. 10 and 12 (1970); the corrected proof of the compact case by Roeder, Hubbard and
 Dunbar, *Andreev's theorem on hyperbolic polyhedra*, Ann. Inst. Fourier 57 (2007)). Let `τ` be a
-triangulation of `S²`, not the boundary of a tetrahedron, and `θ : E(τ) → [0, π/2]`, such that
-(a) three edges forming a closed loop with angle sum greater than `π` bound a 2-simplex of `τ`, and
-(b) four edges of angle `π/2` forming a closed loop bound the union of two adjacent 2-simplices.
-Then `τ` is realized as a geodesic triangulation of `S²` with a circle centred at each vertex, the
+triangulation of `S²`, not the boundary of a tetrahedron, and `θ : E(τ) → [0, π/2]`, such that (a)
+three edges forming a closed loop with angle sum greater than `π` bound a 2-simplex of `τ`, and (b)
+four edges of angle `π/2` forming a closed loop bound the union of two adjacent 2-simplices. Then
+`τ` is realized as a geodesic triangulation of `S²` with a circle centred at each vertex, the
 circles at the ends of an edge `e` meeting at angle `θ(e)`, unique up to Möbius transformations
 (Theorem 15.1). If moreover the three angles of every 2-simplex have sum greater than `π` or are
 `(0, π/2, π/2)`, the ball `B³` with the angled pattern dual to `(τ, θ)` has a geometric realization,
 unique up to isometry (Corollary 15.2). Route for the corollary (Morgan): realize the circles on the
 sphere at infinity and take the complement in `ℍ³` of the open half-spaces bounded by their planes.
-Route for the theorem (Thurston, *The geometry and topology of three-manifolds*, Chapter 13, where
-Morgan places the proof): parametrize configurations of circles with the combinatorics of `τ` and
-intersection angles `θ` by their radii, show that the map from radii to the cone angles at the
-vertices is injective by a maximum principle and proper by (a) and (b), and count dimensions.
+Route for the theorem: Morgan places its proof in Thurston, *The geometry and topology of
+three-manifolds*, Chapter 13, but the notes do not prove it. They state Andreev's theorem in
+orbifold form (Theorem 13.6.1, p. 13.44: a Haken orbifold with underlying space `D³` and all of
+`∂D³` mirrored is hyperbolic if and only if it has no incompressible Euclidean suborbifold, with a
+part (b) for deleted vertices with Euclidean links and complete finite volume), derive circle
+packings from it (Corollaries 13.6.2 and 13.6.3, pp. 13.44–13.47), and announce that 13.6.1 is
+proved in the notes' §13.7 ("§??" at p. 13.44, and p. 13.49); that section proves only the case
+`χ(S) ≤ 0` of its Theorem 13.7.1, concluding with 13.6.4 and 13.6.5 but not 13.6.1 (p. 13.60). The
+route here is therefore Roeder, Hubbard and Dunbar for the compact case and Andreev's second paper
+for ideal vertices; adapting Thurston's radii method to `S²`, where the radii are determined only up
+to Möbius transformations, is not carried out in the notes.
 
 **Checks.**
 - *Prismatic circuits.* For all angles `π/2`, (a) and (b) are the absence of prismatic 3- and
@@ -1409,16 +1416,38 @@ convex hyperbolic structure of finite volume, totally geodesic on `S × {0}` and
 angled pattern on `S × {1}`, unique up to isometry. Route for the corollary (Morgan): take the
 Fuchsian group of the structure, realize the circles equivariantly on the upper hemisphere at
 infinity, and cut out the region bounded below by the equatorial plane and above by the planes of
-the circles. Route for the theorem: Thurston's notes, Chapter 13 (as for §10.2), on the universal
-cover with the hyperbolic structure as an unknown, `χ(S) < 0` making the total angle defect
-negative. The case of vertices at the punctures, needed for surfaces with punctures at a parabolic
-locus, is not confirmed to be treated there (the copy of the notes available for this roadmap could
-not be read). The roadmap's step for it: give each puncture vertex the radius `∞`, its circle a
+the circles. For `S = Ŝ` closed this is Thurston's **Theorem 13.7.1** (*The geometry and topology of
+three-manifolds*, §13.7, pp. 13.51–13.52), stated there for `χ(S) ≤ 0` and a cell division into
+triangles and quadrangles, with hypothesis (ii) asking also that three edges with angle sum equal to
+`π` bound a triangle; Corollary 15.4 for closed `S` is Thurston's Theorem 13.6.5 (p. 13.48), which
+allows vertices of `M² × 0` with Euclidean links deleted, that is, edges of angle `0`. Route for the
+closed case (Thurston, pp. 13.52–13.60): split each quadrangle by an edge of angle `0`; for radii
+`R ∈ ℝ₊^V` build a hyperbolic cone metric on `S` from the triangles of centres given by **Lemma
+13.7.2** (three circles with given radii meeting at given angles in `[0, π/2]` exist, unique up to
+isometry, the distance `l_k` between the centres of the two circles meeting at angle `θ_k` lying in
+`(max(R_i, R_j), R_i + R_j]`); let `F(R)(v)` be the curvature `2π − (cone angle)` at `v`; restrict
+to the simplex `Δ` of radii of total area `2π|χ(S)|`, which meets every ray once by **Lemma 13.7.3**
+(shrinking one radius at fixed angles moves its centre into the triangle of centres, so
+`∂α₁/∂R₁ < 0` and `∂α₂/∂R₁, ∂α₃/∂R₁ > 0`); `F` is injective on `Δ` by Gauss–Bonnet on a
+neighbourhood of the subcomplex spanned by the vertices whose radius decreases; and as the radii of
+a set `V₀` tend to `0`, Gauss–Bonnet gives
+`lim Σ_{v ∈ V₀} κ(v) = −Σ_{e ∈ L(τ_{V₀})} (π − θ(e)) + 2πχ(S_{V₀})`, negative by hypotheses (ii) and
+(iii) when the link has length `3` or `4`, so `F(Δ)` is the interior of the polyhedron cut out by
+these inequalities and contains `0`. The uniqueness is the injectivity of `F`.
+
+The notes treat closed surfaces only: vertices at punctures, needed for surfaces with punctures at a
+parabolic locus, do not occur in the notes' §13.7, and Corollary 13.7.4 (p. 13.61) extends 13.6.4
+and 13.6.5 to compact orbifolds, not to punctured surfaces. The roadmap's step for them, assuming no
+edge of `τ` joins two points of `Ŝ ∖ S`: give each puncture vertex the radius `∞`, its circle a
 horocycle, so that a triangle with one such vertex is a hyperbolic triangle with one ideal vertex,
-determined by the two finite radii and the angles; the unknowns are the radii at the other vertices,
-the cone angle at a puncture vertex is `0` for every choice, and the maximum principle and the
-properness argument run over the finite vertices only, the horocyclic triangles contributing to the
-angle sums at their finite vertices continuously in the radii.
+determined by the two finite radii and the angles; the analogue of Lemma 13.7.2 is that the signed
+distances `d₂, d₃` of the two finite centres from the horocycle satisfy `|d₂ − d₃| < l₁`, `l₁` the
+finite side, and must be proved, as must the analogue of Lemma 13.7.3. The horocycle of a puncture
+vertex sits at the same place on each edge from it, being determined by the angle and the radius at
+the other end, so the horocyclic arcs close up and the cusp is complete. The unknowns are the radii
+at the finite vertices, and the injectivity and boundary arguments above run over finite vertices
+only, the links `L(τ_{V₀})` now possibly passing through puncture vertices, which is why the
+hypotheses concern loops null-homotopic in `Ŝ`.
 
 **Checks.**
 - *Pants.* For `S` a thrice-punctured sphere the theorem applies to any fine triangulation; the
@@ -2038,7 +2067,8 @@ Pull request #7164.
 - R. Skora, *Splittings of surfaces*, J. Amer. Math. Soc. 9 (1996).
 - D. Sullivan, *On the ergodic theory at infinity of an arbitrary discrete group of hyperbolic
   motions*, in *Riemann surfaces and related topics*, Ann. of Math. Stud. 97 (1981).
-- W. P. Thurston, *The geometry and topology of three-manifolds*, lecture notes (1980), Chapter 13.
+- W. P. Thurston, *The geometry and topology of three-manifolds*, lecture notes (1980), Chapter
+  13, §§13.6–13.7, whose page numbers (13.44–13.61) are used here.
 - W. P. Thurston, *Three dimensional manifolds, Kleinian groups and hyperbolic geometry*, Bull.
   Amer. Math. Soc. 6 (1982).
 - W. P. Thurston, *Hyperbolic structures on 3-manifolds I: deformation of acylindrical manifolds*,
