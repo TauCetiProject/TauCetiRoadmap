@@ -513,8 +513,8 @@ Definition 3.10 and Notation 3.11), symmetric monoidal under `∧_{Hk}`, generat
 finite colimits and tensors with finite spectra (Cohn, Proposition 3.14), with associated
 ∞-category `Perf(Hk)` (Cohn, Definition 4.43 and Proposition 4.44). Define
 `Mod_{Perf(Hk)^cell}(Spcat)`, the spectral categories with a `Perf(Hk)^cell`-action preserving
-finite colimits and tensors with finite spectra in each variable, and its Morita equivalences, those of the underlying spectral categories (Cohn,
-Definitions 3.17–3.19).
+finite colimits and tensors with finite spectra in each variable, and its Morita equivalences,
+those of the underlying spectral categories (Cohn, Definitions 3.17–3.19).
 
 Prove:
 
@@ -524,22 +524,35 @@ Prove:
    one-object spectral category `*/Hk`; the `Perf(Hk)^cell`-action is its enriched left Kan
    extension along `*/Hk → Perf(Hk)^cell`, which exists because the category is closed under the
    finite colimits and tensors that generate `Perf(Hk)^cell` from `Hk`.
-2. `N(Hk-Cat)[Mor⁻¹] ≃ N(Mod_{Perf(Hk)^cell}(Spcat))[W'⁻¹]` (Cohn, Proposition 4.3). On both sides
-   the inclusion of categories closed under finite colimits and tensors with finite spectra
-   induces an equivalence of localizations (HA Proposition 1.3.4.16, p. 116), since the Morita
-   fibrant replacement by perfect cofibrant modules lands there (Cohn, Remark 2.32 and Proposition
-   2.33), and item 1 identifies the two subcategories. In particular
+2. `N(Hk-Cat)[Mor⁻¹] ≃ N(Mod_{Perf(Hk)^cell}(Spcat))[W'⁻¹]` (Cohn, Proposition 4.3). The
+   argument is the following localization lemma, applied on each side to the inclusion `i` of the
+   categories closed under finite colimits and tensors with finite spectra, with `R` the Morita
+   fibrant replacement, which lands there (Cohn, Remark 2.32 and Proposition 2.33): if `i : A' → A`
+   preserves weak equivalences and `R : A → A'` preserves weak equivalences and comes with natural
+   weak equivalences `X → iRX` and `Y → RiY`, then `i` and `R` induce inverse equivalences of
+   relative localizations. Proof: by the universal property of relative localization
+   (GeneralizedCohomology §2.11) both functors descend, and the two natural transformations, whose
+   components are weak equivalences, become natural equivalences. Item 1 identifies the two
+   subcategories. Cohn cites HA Remark 1.3.4.16 here; that remark is about cofibrant, fibrant and
+   bifibrant objects of a model category and is an instance of the same lemma. In particular
    `N(Mod_{Perf(Hk)^cell}(Spcat))[W'⁻¹]` is presentable, being equivalent to `Hmo_∞` (§§4.3,
    5.1); Cohn deduces this from a combinatorial Morita model structure on `Hk-Cat` instead
    (Cohn, Corollary 4.4).
 3. The inclusion of the module categories whose underlying spectral category is pointwise
    cofibrant (`Mod_{Perf(Hk)^cell}(Spcat)^flat`) induces an equivalence of localizations at `W'`.
-   Cohn uses this in §5 without comment. The available input is BGT2 Proposition 4.1 (1): a
-   functorial Morita replacement by a pointwise-cofibrant spectral category with the same objects,
-   given by cofibrant replacement in the Dwyer–Kan structure. What is not in the literature is
-   that this replacement can be chosen compatibly with a `Perf(Hk)^cell`-action; a proof must
-   supply it, for instance by a lax monoidal cofibrant replacement on `Spcat`. This is the one
-   step of Cohn's route that this roadmap states without a source.
+   Cohn uses this in §5 without comment. By the lemma of item 2 it suffices to give a functor
+   `Q' : Mod_{Perf(Hk)^cell}(Spcat) → Mod_{Perf(Hk)^cell}(Spcat)^flat` with a natural Morita
+   equivalence `Q'M → M`. On underlying spectral categories such a functor exists: BGT2
+   Proposition 4.1 (1) gives a functorial Morita replacement by a pointwise-cofibrant spectral
+   category with the same objects, namely cofibrant replacement in the Dwyer–Kan structure. The
+   standard results that would carry a module structure along do not apply here: HA Remark
+   1.3.4.16 (p. 116), Example 4.1.7.6 (p. 487), Proposition 4.3.3.15 and Theorem 4.3.3.17 all
+   assume a monoidal model category, and the Dwyer–Kan structure on `Spcat` is not monoidal for
+   the pointwise smash product (Cohn, §4.6, first paragraphs; BGT2 §4, first paragraphs); and a
+   `Perf(Hk)^cell`-module category in Cohn's sense carries coherence isomorphisms, so it is not a
+   strict module over a monoid in `Spcat`. A proof must therefore construct `Q'` directly, for
+   instance from a cofibrant replacement on `Spcat` that is lax monoidal for the pointwise smash
+   product. This is the one step of Cohn's route that this roadmap states without a source.
 
 Cohn's proofs of items 1 and 2 are brief; the routes above are his, with the inputs named.
 
@@ -905,7 +918,8 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 - J. Lurie, *Higher Algebra*, version of September 2017. Definition 1.2.1.1 (p. 37), Lemma 1.2.4.6
   (p. 69), Theorem 1.1.2.14 (p. 27), Proposition 1.1.3.4 (p. 31), Theorem 1.1.4.4 and Proposition
   1.1.4.6 (p. 35), Remarks 1.3.1.11–1.3.1.12 (p. 83), Propositions 1.3.1.19–1.3.1.20 (p. 86),
-  Propositions 1.3.4.16 (p. 116) and 1.3.4.22 (p. 118), Proposition 4.1.7.4 (p. 486), Corollaries
+  Remark 1.3.4.16 (p. 116), Proposition 1.3.4.22 (p. 118), Proposition 4.1.7.4 (p. 486), Example
+  4.1.7.6 (p. 487), Proposition 4.3.3.15, Theorem 4.3.3.17, Corollaries
   4.2.3.2 (p. 527), 4.2.3.5 (p. 528), 4.2.3.7 (p. 529), 4.2.4.8 (p. 531), Corollary 4.7.3.16
   (p. 689), Proposition 4.8.1.15 (p. 712), Proposition 4.8.2.18 (p. 722), Lemma 5.3.2.11
   (pp. 901–902), Proposition 7.1.2.8 (p. 1209), Proposition 7.1.2.11 (p. 1212), Proposition 7.1.4.3
