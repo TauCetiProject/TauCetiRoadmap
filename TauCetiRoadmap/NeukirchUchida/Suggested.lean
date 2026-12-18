@@ -50,8 +50,9 @@ noncomputable def correspond {K Ω_K L Ω_L : Type*} [Field K] [Field Ω_K] [Alg
 
 /-! ## 0.3 Normal fields -/
 
-/-- **Neukirch's normal-field theorem** [Neukirch 1969, Theorem 2]: for `Ω` solvably closed and
-Galois over `ℚ`, every open normal subgroup of `G(Ω/ℚ)` is characteristic. -/
+/-- **Neukirch's normal-field theorem** [Neukirch 1969, Theorem 2 and Satz 14, for `Ω = ℚ̄`;
+Neukirch 1977, Lemma 4 and the closing Bemerkung, for solvably closed `Ω`]: for `Ω` solvably
+closed and Galois over `ℚ`, every open normal subgroup of `G(Ω/ℚ)` is characteristic. -/
 theorem map_eq_of_isOpen_of_normal {Ω : Type*} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω]
     (hΩ : IsSolvablyClosed Ω) (σ : (Ω ≃ₐ[ℚ] Ω) ≃ₜ* (Ω ≃ₐ[ℚ] Ω)) (N : Subgroup (Ω ≃ₐ[ℚ] Ω))
     [N.Normal] (hN : IsOpen (N : Set (Ω ≃ₐ[ℚ] Ω))) :
