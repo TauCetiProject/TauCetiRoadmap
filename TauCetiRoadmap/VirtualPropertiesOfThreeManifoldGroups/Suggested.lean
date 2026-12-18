@@ -23,7 +23,7 @@ virtual compact specialness of lattices with its consequences, and the virtual f
 finite-volume hyperbolic 3-manifolds.
 
 Every definition has a real body; every theorem is an honest `sorry`. The definitions of
-subgroup separability, virtual retracts, the virtual properties, geometric finiteness and virtual
+subgroup separability, the virtual properties, geometric finiteness and virtual
 fibre subgroups are owned by ResidualFinitenessAndSubgroupSeparability,
 RightAngledArtinGroupsAndSpecialCubeComplexes, GeometricallyFiniteKleinianGroups and
 TamenessAndTheCoveringTheorem, whose roadmaps are open pull requests; they are copied verbatim, in
@@ -79,12 +79,6 @@ def _root_.Subgroup.IsSeparable (H : Subgroup G) : Prop :=
 /-- ResidualFinitenessAndSubgroupSeparability 1.5 (copied): a group is LERF (subgroup separable)
 when every finitely generated subgroup is separable. -/
 def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable
-
-/-- ResidualFinitenessAndSubgroupSeparability 6.1 (copied): a virtual retract, a retract of a
-finite-index subgroup containing it. -/
-def IsVirtualRetract (H : Subgroup G) : Prop :=
-  ∃ K : Subgroup G, K.FiniteIndex ∧ H ≤ K ∧
-    ∃ ρ : K →* K, (∀ k, ρ k ∈ H.subgroupOf K) ∧ ∀ h : K, h ∈ H.subgroupOf K → ρ h = h
 
 end ResidualFinitenessAndSubgroupSeparability
 
@@ -326,14 +320,6 @@ theorem isVirtuallyConvexInRAAG_of_isCofiniteKleinian (Γ : Subgroup PSL(2, ℂ)
     IsVirtuallyConvexInRAAG Γ ∧
       (∃ (n : ℕ) (σ : Γ →* Matrix.GeneralLinearGroup (Fin n) ℤ), Function.Injective σ) ∧
       IsLarge Γ ∧ IsVirtuallyRFRS Γ ∧ HasInfiniteVirtualBettiNumber Γ := by
-  sorry
-
-/-- README 7.4 (Chesebro–DeBlois–Wilton, Theorem 1.3): a geometrically finite subgroup of a
-torsion-free lattice with parabolic elements is a virtual retract. -/
-theorem isVirtualRetract_of_isGeometricallyFinite {Γ H : Subgroup PSL(2, ℂ)}
-    (hΓ : Γ.IsTorsionFreeKleinian) (hcof : Γ.IsCofiniteKleinian)
-    (hpar : ∃ g ∈ Γ, ProjectiveSpecialLinearGroup.IsParabolic g) (hH : H ≤ Γ)
-    (hgf : IsGeometricallyFinite H) : IsVirtualRetract (H.subgroupOf Γ) := by
   sorry
 
 /-- README 7.5 (Groves–Manning, *Quasiconvexity and Dehn filling*, Corollary B, with Agol,
