@@ -651,7 +651,7 @@ Hypothesis `H` for all solvable totally real extensions of `F`.
 
 By base change it suffices to treat `F⁺`, the maximal totally real subfield of `F(χ)`; there `χ|_{D_v} ≠ 1` for `v | p` and `χ` is quadratic.
 
-By the abelian-tower construction (a) of ClassicalSerreModularity `I.1/residually-reducible-ordinary-lifting`, from the proof of Theorem A, using §5.1a over the abelian field `F⁺`, find a solvable permissible `E` of even degree with `L_p(E, −1, χω) ∈ 𝒪 ∖ 𝒪^×` and the ramification condition (4.21).
+By the abelian-tower construction (a) of ClassicalSerreModularity `I.1/residually-reducible-ordinary-lifting`, applied over `F⁺`, which need not be abelian over `ℚ` (SW99 §4.6, proof of Theorem `B`, p. 78), find a solvable permissible `E` of even degree with `L_p(E, −1, χω) ∈ 𝒪 ∖ 𝒪^×` and the ramification condition (4.21).
 
 Hypothesis `H` gives totally imaginary quadratic characters `ψ` over `E` with prescribed local behaviour and small relative class groups; the splitting field of `χψ` is a totally real quadratic `L_1/E`, and iterating gives `L_n` with (4.22).
 
@@ -663,7 +663,7 @@ For `n_0` as in `(4.23), L = L_{n_0}` satisfies (4.24) and (4.25) (with Waldschm
 
 ([SW99](<https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf>) §4.5, Theorem `B`, p. 75 (Numdam PDF page 72; printed page `=` PDF page `+ 3`); [SW99](<https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf>) §4.6, proof of Theorem `B`, p. 78 (Numdam PDF page 75; printed page `=` PDF page `+ 3`); [SW99](<https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf>) §4.6, end of the proof of Theorem `B`, p. 79 (Numdam PDF page 76; printed page `=` PDF page `+ 3).`)
 
-*Needs:* ClassicalSerreModularity `I.1/pseudo-deformation-rings-and-pro-modularity` (the Main Theorem) and `I.1/residually-reducible-ordinary-lifting` (the abelian-tower construction (a)); §5.1; §5.1a; GL2AutomorphicRepresentationsAndTransfer:§§R17.4.8–R17.4.11; §6.14; §4.6a; §3.38.
+*Needs:* ClassicalSerreModularity `I.1/pseudo-deformation-rings-and-pro-modularity` (the Main Theorem) and `I.1/residually-reducible-ordinary-lifting` (the abelian-tower construction (a)); §5.1; GL2AutomorphicRepresentationsAndTransfer:§§R17.4.8–R17.4.11; §6.14; §4.6a; §3.38.
 
 ### 5.8 Full-scope irreducible lifting conditional on component support
 
