@@ -265,10 +265,8 @@ K6.1, K6.0, K7.2.
 Prove the coherent Künneth formula for schemes over a field: for quasi-compact schemes X, Y over
 k with affine diagonal and quasi-coherent F on X, G on Y,
 H^n(X ×_k Y, pr₁*F ⊗ pr₂*G) ≅ ⊕_(p+q=n) H^p(X, F) ⊗_k H^q(Y, G), naturally in F and G (Stacks,
-Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here. This is
-the statement that CrystallineCohomologyPartII (§6.8, and `gap:quasi-coherent-kunneth` in its
-supplier contract "From TauCetiRoadmap.SchemeAndStackFoundations") asks SchemeAndStackFoundations to
-provide; this section proves it.
+Lemma 33.29.1, tag 0BED). SchemeAndStackFoundations does not state it, so it is built here.
+CrystallineCohomologyPartII §6.8 consumes it, for A ×_k A with A an abelian variety.
 
 For schemes X, Y smooth over k prove Ω¹_(X×Y) ≅ pr₁*Ω¹_X ⊕ pr₂*Ω¹_Y, hence
 Ω^p_(X×Y) ≅ ⊕_(i+j=p) pr₁*Ω^i_X ⊗ pr₂*Ω^j_Y, ω_(X×Y) ≅ pr₁*ω_X ⊗ pr₂*ω_Y and
