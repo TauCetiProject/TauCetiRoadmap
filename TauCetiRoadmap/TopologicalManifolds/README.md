@@ -411,7 +411,7 @@ bundle being classified by an element of `π₅(BO) = π₄(O) = 0` (HomotopySph
 framing of `Σ` gives a class in the framed bordism group `π₅ˢ`, which is zero (HomotopySpheres §§5.1
 and 9.2), so `Σ = ∂W` for a compact framed 6-manifold `W`. (3) The framing makes the collapse
 `(W, Σ) → (D⁶, S⁵)` a degree-one normal map that is a homotopy equivalence on the boundary
-(SurgeryTheory §5.1); surgery below the middle dimension makes it 2-connected (SurgeryTheory §6.2),
+(SurgeryTheory §5.1); surgery below the middle dimension makes it 3-connected (SurgeryTheory §6.2),
 and the obstruction to completing surgery relative to the boundary is its Kervaire–Arf invariant in
 `L₆(ℤ) = ℤ/2` (SurgeryTheory §§8.4 and 8.5). (4) If this invariant is one, replace `W` by its
 boundary connected sum with `S³ × S³ − int D⁶`, carrying the restriction of a framing of `S³ × S³`
@@ -435,10 +435,88 @@ GeometricTopology §11.3.
   divided by eight, and cannot always be cancelled without changing the boundary: `Θ₇ ≅ ℤ/28`
   (HomotopySpheres §9A.2).
 
+### 3.5 Engulfing and the inputs of the end theorems
+
+This section owns the external theorems that the end theorems of §4.1 use; no other roadmap supplies
+them. Each statement is given in the form used.
+
+- *Stallings' engulfing theorem* (Stallings, *The piecewise-linear structure of Euclidean space*,
+  Proc. Cambridge Philos. Soc. 58 (1962), the engulfing theorem). Let `V` be a PL manifold of
+  dimension `w ≥ 5` without boundary, `U ⊆ V` open and `P ⊆ V` a compact polyhedron of dimension
+  `p ≤ w − 3` such that the pair `(V, U)` is `p`-connected. Then there is a PL ambient isotopy of
+  `V` with compact support whose final map carries `U` onto a set containing `P`. Route: induction
+  on the skeleta of a triangulation of `P`; a simplex is pushed into `U` along a null-homotopy of it
+  rel `U`, put in general position (SurgeryTheory §1.1), whose singular set has dimension at most
+  `2p + 1 − w ≤ p − 2`, so it is engulfed at an earlier stage of the induction.
+- *Stallings' characterization of Euclidean space* (Stallings, 1962, main theorem). A contractible
+  PL manifold `W` of dimension `w ≥ 5` without boundary that is simply connected at infinity is PL
+  homeomorphic to `ℝ^w`. Route: for a compact set `C ⊆ W`, take a triangulation of a compact
+  neighbourhood, engulf its 2-skeleton into the interior of a small PL ball (the pair `(W, int B)`
+  is `∞`-connected, `W` being contractible) and its dual `(w − 3)`-skeleton into the complement of a
+  large compact set (the pair being `(w − 3)`-connected by simple connectivity at infinity,
+  Lefschetz duality and the Hurewicz theorem); the two engulfings together put `C` in the interior
+  of a PL ball. So `W` is an increasing union of PL balls `B_i ⊆ int B_(i+1)`, and
+  `B_(i+1) − int B_i ≅ S^(w−1) × [0, 1]` by the uniqueness of regular neighbourhoods
+  (SurgeryTheory §1.2), so `W ≅ ℝ^w`.
+- *An h-cobordism with one end removed is a product* (Stallings, *On infinite processes leading to
+  differentiability in the complement of a point*, in *Differential and Combinatorial Topology*,
+  Princeton University Press, 1965; statement as Wall, 1967, p. 67, uses it). If `(Z; A, B)` is a
+  compact PL h-cobordism of dimension at least five, then `Z − B` is PL homeomorphic to
+  `A × [0, 1)`. Route: by engulfing (with the 2-skeleton engulfed by a collar of `A` and the dual
+  skeleton by a neighbourhood of `B`, the pairs being highly connected because `Z` is an
+  h-cobordism) every compact subset of `Z − B` lies in a collar of `A`; so `Z − B` is an increasing
+  union of collars of `A`, consecutive differences being products by the uniqueness of collars and
+  regular neighbourhoods (SurgeryTheory §1.2).
+- *Simply connected separating hypersurfaces* (Siebenmann's thesis, as Wall, 1967, p. 67, uses it).
+  Let `V` be a simply connected PL or smooth manifold of dimension `v ≥ 5` without boundary with two
+  ends, and `P ⊆ V` a closed codimension-one submanifold separating them, for instance a regular
+  level of a proper map `V → ℝ` (SurgeryTheory §2.3 in the PL case). Then there is a simply
+  connected such `P′`, and the closures of both sides of `P′` are simply connected. Route: represent
+  generators of `π₁(P)` by embedded circles; each bounds an embedded 2-disc in `V` (`v ≥ 5`) meeting
+  `P` transversally in circles; for an innermost circle, do ambient surgery on `P` along the subdisc
+  it bounds, with the framing that extends over the subdisc; each surgery replaces `S¹ × D^(v−2)` by
+  `D² × S^(v−3)` with `v − 3 ≥ 2`, so it adds no fundamental group, and finitely many surgeries kill
+  `π₁(P)`. Van Kampen's theorem then makes both sides simply connected, `V` being simply connected.
+- *Wall's realization of isometries by h-cobordisms* (Wall, *On simply-connected 4-manifolds*, J.
+  London Math. Soc. 39 (1964), as Wall, 1967, p. 67, uses it; the form stated is the one needed, not
+  checked against the 1964 paper). For closed simply connected smooth 4-manifolds `M`, `M′` and an
+  isometry `φ : H₂(M) → H₂(M′)` of intersection forms, there is a compact simply connected smooth
+  h-cobordism from `M` to `M′` inducing `φ`. Route (Wall's): `M` and `M′` have equal signatures, so
+  they are oriented cobordant (TangentialBordism §§3.1–3.4); surgery on the interior of a cobordism
+  below the middle dimension makes it simply connected, and surgery on embedded 2-spheres, guided by
+  `φ`, makes both inclusions homology isomorphisms. Consequence used in §4.1: if `H₂(M) = K₁ ⊕ K₂`
+  with `K₁` and `K₂` isotropic, the form is hyperbolic, and `M` bounds a compact simply connected
+  5-manifold `V′` with `ker(H₂(M) → H₂(V′)) = K₂`: take an isometry to `#_r (S² × S²)` carrying `K₂`
+  to the classes of the second factors, and glue the h-cobordism to the boundary connected sum of
+  copies of `S² × D³`. PL 4-manifolds are smoothable here, the obstructions lying in
+  `H^(i+1)(−; Γ_i) = 0` (SurgeryTheory §3.3).
+- *Browder–Levine–Livesay, relative form* (Browder, Levine and Livesay, *Finding a boundary for an
+  open manifold*, Amer. J. Math. 87 (1965); statement as recalled, not checked against the paper).
+  Let `W` be a smooth manifold of dimension at least six with compact simply connected boundary and
+  one end, with `π₁(W) = 0`, simply connected at infinity, and with `H_*(W; ℤ)` finitely generated.
+  Then there is a compact smooth codimension-zero submanifold `K ⊇ ∂W` with `W − int K`
+  diffeomorphic to `∂′K × [0, ∞)`, where `∂′K` is the frontier of `K`. Route: choose `K` with simply
+  connected frontier by the previous lemma; trade handles in a neighbourhood of the end, using the
+  finite generation of homology, until the frontier includes into the complement of `K` by a
+  homotopy equivalence; two such frontiers far apart then bound a simply connected h-cobordism, a
+  product (HomotopySpheres §1.7), and stacking these products gives the collar.
+
+*Needs:* SurgeryTheory §§1.1, 1.2, 2.3 and 3.3; TangentialBordism §§3.1–3.4; HomotopySpheres §1.7.
+
+**Checks.**
+
+- For `w = 4` the engulfing theorem allows only `p ≤ 1`, so the 2-skeleton and the dual skeleton
+  cannot both be engulfed, and Stallings' characterization is not proved in dimension four by this
+  route.
+- Simple connectivity at infinity is needed in Stallings' characterization: the Whitehead manifold
+  is a contractible open 3-manifold not homeomorphic to `ℝ³`, and its products with `ℝ²` are,
+  consistently with the theorem, `ℝ⁵`.
+
 ### Dependencies
 
 Layer 3 uses Layers 1–2, GeometricTopology §§1.1, 2.2 and 11.3, HomotopySpheres §§1.7, 4B.8, 5.1,
-9.2 and 9.5, SurgeryTheory §§3.3, 5.1, 6.2, 8.4 and 8.5, and Tau Ceti.
+9.2 and 9.5, SurgeryTheory §§1.1, 1.2, 2.3, 3.3, 5.1, 6.2, 8.4 and 8.5, TangentialBordism §§3.1–3.4,
+and Tau Ceti.
 
 ## Layer 4: stable homeomorphisms, handle straightening and the product structure theorem
 
@@ -456,31 +534,36 @@ homeomorphic to `S^(n−1) × ℝ`.
 - *End theorem, `n ≥ 6`.* Prove that a smooth manifold `E` of dimension `n ≥ 6` homeomorphic to
   `S^(n−1) × ℝ` has a smooth closed submanifold `N` separating its ends such that the closure of the
   inner side is diffeomorphic to `N × (−∞, 0]`; `N` is then a smooth homotopy `(n − 1)`-sphere.
-  Route: the handle-cancellation argument of Browder, Levine and Livesay (*Finding a boundary for an
-  open manifold*, Amer. J. Math. 87 (1965)) in a neighbourhood of the inner end, which is simply
-  connected at infinity, with the smooth h-cobordism theorem (HomotopySpheres §1.7). Kirby applies
-  Browder–Levine–Livesay to `T̃` itself; their theorem is stated for simply connected manifolds with
-  one end, and `T₀` is not simply connected, so it is applied here to `E`, whose ends and whose
-  total space are simply connected. `N` is diffeomorphic to `S⁵` when `n = 6` (§3.4) and PL
-  homeomorphic to `S^(n−1)` for its Whitehead triangulation when `n ≥ 7` (SurgeryTheory §1.5;
-  GeometricTopology §11.3).
+  Route. Kirby applies Browder–Levine–Livesay to `T̃` itself; their theorem is for simply connected
+  manifolds with one end, and `T₀` is not simply connected, so a one-ended simply connected piece of
+  `E` is produced first. A regular level `P` of a smooth proper map `E → ℝ` close to the projection
+  separates the ends; by the separating-hypersurface lemma of §3.5, `P` may be taken simply
+  connected, and then the closure `E₋` of its inner side is simply connected. `E₋` has compact
+  boundary `P` and one end, simply connected at infinity since `E ≅ S^(n−1) × ℝ`, and `H_*(E₋)` is
+  finitely generated by the Mayer–Vietoris sequence of `E = E₋ ∪_P E₊`. The relative form of
+  Browder–Levine–Livesay (§3.5) gives the collar `N × (−∞, 0]` of the inner end. `N` is
+  diffeomorphic to `S⁵` when `n = 6` (§3.4) and PL homeomorphic to `S^(n−1)` for its Whitehead
+  triangulation when `n ≥ 7` (SurgeryTheory §1.5; GeometricTopology §11.3).
 - *End theorem, `n = 5`* (Wall, *On bundles over a sphere with fibre euclidean space*, Fund. Math.
   61 (1967), the Proposition on p. 67, which Kirby's addendum cites). Prove that a PL 5-manifold `V`
-  properly homotopy equivalent to `S⁴ × ℝ` is PL homeomorphic to `S⁴ × ℝ`. Route (Wall, pp. 67–69).
-  Make a proper map `V → ℝ` PL transverse to `0` (SurgeryTheory §2.3) and do surgery on the preimage
-  inside `V`, as in Siebenmann's thesis, to obtain a simply connected closed PL 4-manifold `M ⊆ V`
-  separating the ends; let `V₁` be the closure of one side. Wall's Lemma 3 (p. 69, by the
-  Mayer–Vietoris argument for signature invariance under cobordism, with compactly supported
-  cohomology) gives `σ(M) = 0`, and `K = ker(H₂(M) → H₂(V₁))` is isotropic with `H₂(M) = K ⊕ K̂`. By
-  Wall's theorem on simply connected 4-manifolds (*On simply-connected 4-manifolds*, J. London Math.
-  Soc. 39 (1964)), `M` bounds a compact simply connected PL 5-manifold `V′` with
-  `ker(H₂(M) → H₂(V′)) = K̂`. Then `V₁ ∪_M V′` is contractible and simply connected at infinity, so
-  PL homeomorphic to `ℝ⁵` by Stallings (*The piecewise-linear structure of Euclidean space*, Proc.
-  Cambridge Philos. Soc. 58 (1962)); the compact set `V′` lies in a PL 5-disc with boundary a PL
-  4-sphere `Σ⁴ ⊆ V₁`, which separates the ends of `V`; one complementary region is PL homeomorphic
-  to `Σ⁴ × [0, ∞)`, and Stallings (*On infinite processes leading to differentiability in the
-  complement of a point*, in *Differential and Combinatorial Topology*, Princeton, 1965) gives the
-  other.
+  properly homotopy equivalent to `S⁴ × ℝ` is PL homeomorphic to `S⁴ × ℝ`. Route, after Wall (pp.
+  67–69), with its last step replaced. By the separating-hypersurface lemma (§3.5) applied to a
+  regular level of a proper map `V → ℝ` (SurgeryTheory §2.3), `V` contains a simply connected closed
+  PL 4-manifold `M` separating the ends, with simply connected sides `V₁` and `V₂`. As Wall shows
+  (p. 67, with Lemma 3 on p. 69, the Mayer–Vietoris argument for the invariance of signature under
+  cobordism, with compactly supported cohomology), `K_a = ker(H₂(M) → H₂(V_a))` is isotropic for
+  `a = 1, 2`, and the Mayer–Vietoris sequence of `V ≃ S⁴` gives `H₂(M) = K₁ ⊕ K₂`. By Wall's
+  realization theorem (§3.5), `M` bounds compact simply connected PL 5-manifolds `V′` and `V″` with
+  kernels `K₂` and `K₁`. Then `V₁ ∪_M V′` and `V₂ ∪_M V″` are contractible and simply connected at
+  infinity, so PL homeomorphic to `ℝ⁵` (Stallings' characterization, §3.5). The compact set `V′`
+  lies in a PL 5-ball `D₁ ⊆ V₁ ∪_M V′` with boundary a PL 4-sphere `Σ₁ ⊆ V₁`, and the complement of
+  `int D₁` is `Σ₁ × [0, ∞)`; likewise for `V″`, `D₂` and `Σ₂ ⊆ V₂`. So
+  `V = (Σ₁ × (−∞, 0]) ∪ Z ∪ (Σ₂ × [0, ∞))`, where `Z = (D₁ − int V′) ∪_M (D₂ − int V″)` is a compact
+  cobordism from `Σ₁` to `Σ₂`. `Z` is a simply connected h-cobordism: `V` deformation retracts to
+  `Z`, and each `Σ_a` separates the ends of `V ≃ S⁴`, so its inclusion has degree one. By §3.5,
+  `Z ∪ (Σ₂ × [0, ∞)) ≅ Z − Σ₂ ≅ Σ₁ × [0, 1)`, so `V ≅ Σ₁ × ℝ` with `Σ₁` a PL 4-sphere. Wall finishes
+  instead by applying Stallings' infinite-process theorem directly to the side of `Σ₁` containing
+  `V₂`.
 
 Apply the end theorem to `E` (for `n = 5`, with the Whitehead PL structure of `T̃`, `E` being
 homeomorphic, hence properly homotopy equivalent, to `S⁴ × ℝ`): it gives a compact PL manifold
@@ -515,7 +598,7 @@ the isotopy `h_t` with the translations by `−h_t(0)` gives an isotopy in `TOP(
 `π₁(BTOP(n)) = ℤ/2` and `BSTOP(n)` is the universal cover of `BTOP(n)` for `n ≥ 5`; the cases
 `n ≤ 4` are not stated here, `n = 4` being FourManifolds' (FNOP, Proposition 7.6, through Quinn).
 
-*Needs:* §§1.3, 3.1, 3.2 and 3.4; SurgeryTheory §§1.5, 2.3 and 13.3; HomotopySpheres §1.7;
+*Needs:* §§1.3, 3.1, 3.2, 3.4 and 3.5; SurgeryTheory §§1.5, 2.3 and 13.3; HomotopySpheres §1.7;
 GeometricTopology §§2.2, 2.3 and 11.3; Tau Ceti `TauCeti.AnnulusConjecture`,
 `TauCeti.CoboundAnnulus`, `TauCeti.coboundAnnulus_iff`, `TauCeti.coboundAnnulus_congr`,
 `TauCeti.brownBicollaring`, `TauCeti.IsLocallyFlat`.
@@ -645,6 +728,12 @@ the two constructions are inverse on concordance classes, relative to `C`, is th
 Lemma (KS, Essay IV, Lemma 9.5), proved by the product structure theorem relative to the boundary
 and concordance extension (§4.2).
 
+Deduce the form near a closed set (KS, Essay IV, §§10.8–10.9): for closed sets `B ⊆ A` of a
+topological manifold of dimension at least five without boundary and a CAT structure near `B`, there
+is a CAT structure on a neighbourhood of `A` agreeing with the given one near `B` when the
+successive obstructions, which lie in the Čech cohomology groups `Ȟ^(i+1)(A, B; π_i(TOP/CAT))`,
+vanish; apply the theorem to open neighbourhoods of `A` and pass to the limit over them.
+
 Prove that `TOP/PL` is an Eilenberg–MacLane space `K(ℤ/2, 3)` (KS, Essay IV, §10.12, pp. 200–202;
 Essay V, §5; FNOP, §9.2 and Proposition 7.5). Route. Fix `k ≥ 0` and `n ≥ 3` with `k + n ≥ 6`. By
 the classification theorem, `π_k(TOP/PL)` is the set of concordance classes of PL structures on
@@ -669,17 +758,25 @@ coverings.
   h-cobordism relative to the boundary from `B² × Tⁿ` to itself, a product by the PL s-cobordism
   theorem (SurgeryTheory §1.4) since `Wh(ℤⁿ) = 0` (WhiteheadTorsionAndSCobordism §1.3). So `h` is
   determined by a PL automorphism `α` of `B² × Tⁿ` rel ∂, homotopic rel ∂ to the identity, and the
-  class of `h` is zero exactly when `α` is PL pseudo-isotopic rel ∂ to the identity. The class is
-  fixed by `p_λ` for every `λ ≥ 2` (SurgeryTheory §13.3), so `α` is PL pseudo-isotopic rel ∂ to its
-  lift `α_λ` along `p_λ`. Siebenmann's infinite iteration (Siebenmann, *Topological manifolds*,
-  Proc. Internat. Congress Math. Nice 1970, §3, as KS quote it): placing the lift of one such
-  pseudo-isotopy along `p_(λ^j)`, a pseudo-isotopy from `α_(λ^j)` to `α_(λ^(j+1))` that moves points
-  by at most `c λ^(−j)`, in the time interval `[1 − 2^(−j), 1 − 2^(−j−1)]`, and the identity at time
-  one, gives a topological pseudo-isotopy rel ∂ from `α` to the identity. So `W` is homeomorphic to
-  `B³ × Tⁿ` rel ∂ by a homeomorphism homotopic to `h`, and transporting the PL structure of `W`
-  along it gives a PL structure on `B³ × Tⁿ` rel ∂ whose image in `S_PL` is the nonzero element. Its
-  class in `[B³ × Tⁿ rel ∂, TOP/PL] ≅ π₃` is therefore nonzero, a zero class giving a structure
-  concordant, hence isotopic (§4.2), to the standard one.
+  class of `h` is zero exactly when `α` is PL pseudo-isotopic rel ∂ to the identity. For an integer
+  `λ ≥ 2` define the scaled lift `α^[λ]`: lift `α` to the `ℤⁿ`-equivariant map `ᾱ` of `B² × ℝⁿ`,
+  conjugate it by the homothety `x ↦ x/λ` of `ℝ² × ℝⁿ`, which gives a `(λ⁻¹ℤ)ⁿ`-equivariant, hence
+  `ℤⁿ`-equivariant, map of `λ⁻¹B² × ℝⁿ`, descend to `λ⁻¹B² × Tⁿ` and extend by the identity to
+  `B² × Tⁿ`; this is a PL automorphism rel ∂ because `α` is the identity near `∂B² × Tⁿ`. Since `ᾱ`
+  is bounded, `α^[λ]` moves points by at most `c/λ`, and `(α^[λ])^[μ] = α^[λμ]`. The class of
+  `α^[λ]` is that of `α`, by naturality for the covering `id × p_λ` (SurgeryTheory §13.3) and for
+  the codimension-zero embedding `λ⁻¹B² × Tⁿ ⊆ B² × Tⁿ`, outside which the structure is the
+  identity; so there is a PL pseudo-isotopy `P` rel ∂ from `α` to `α^[λ]`. Applying the same
+  construction to `P` in the `B² × Tⁿ` factor gives PL pseudo-isotopies `P^[λ^j]` rel ∂ from
+  `α^[λ^j]` to `α^[λ^(j+1)]` moving points by at most `c′ λ^(−j)`. Siebenmann's infinite iteration
+  (Siebenmann, *Topological manifolds*, Proc. Internat. Congress Math. Nice 1970, §3, as KS, Essay
+  IV, p. 202, refers to it): placing `P^[λ^j]` in the time interval `[1 − 2^(−j), 1 − 2^(−j−1)]` and
+  the identity at time one gives a homeomorphism of `[0, 1] × B² × Tⁿ`, continuous at time one
+  because all displacements tend to zero, that is a topological pseudo-isotopy rel ∂ from `α` to the
+  identity. So `W` is homeomorphic to `B³ × Tⁿ` rel ∂ by a homeomorphism homotopic to `h`, and
+  transporting the PL structure of `W` along it gives a PL structure on `B³ × Tⁿ` rel ∂ whose image
+  in `S_PL` is the nonzero element. Its class in `[B³ × Tⁿ rel ∂, TOP/PL] ≅ π₃` is therefore
+  nonzero, a zero class giving a structure concordant, hence isotopic (§4.2), to the standard one.
 
 So `π₃(TOP/PL) ≅ ℤ/2` and `TOP/PL ≃ K(ℤ/2, 3)`. Prove that `TOP/PL` is an infinite loop space and
 `BPL → BTOP` an infinite loop map, by GeneralizedCohomology §2.8's Γ-space machine applied to
@@ -891,21 +988,26 @@ PL homeomorphic to `S^(4k−1)` (SurgeryTheory §1.5), so the cone is a PL disc 
 manifold with intersection form `−E₈` and signature `−8`. Suppose `σ` is a smoothing of `M`. Its
 stable tangent bundle restricted to `P⁴ᵏ ≃ ⋁₈ S²ᵏ` has trivial image in `BPL`, the stable PL tangent
 bundle of `P⁴ᵏ` being trivial since `P⁴ᵏ` is stably parallelizable as a smooth manifold; so on each
-core sphere it lies in the kernel of `π_(2k)(BO) → π_(2k)(BPL)`, the image of `π_(2k)(PL/O)`. That
-kernel is zero. If `π_(2k)(BO) = π_(2k−1)(O)` is `ℤ`, the image of the finite group
-`π_(2k)(PL/O)` (§6.3) in it is zero. If it is `ℤ/2`, which happens for `2k − 1 ≡ 1 (mod 8)`, the
-kernel lies in the kernel of the J-homomorphism `π_(2k−1)(O) → π_(2k−1)ˢ`, since `BO → BG` factors
-through `BPL` (SurgeryTheory §3.1), and J is injective on `π_(8j+1)(O)` (Adams, *On the groups J(X)
-IV*, Topology 5 (1966), where the image is detected by the real K-theory `d`-invariant). Otherwise
-`π_(2k)(BO) = 0` (HomotopySpheres §4B.8). So `(M, σ)` is a closed smooth `4k`-manifold whose stable
-tangent bundle is trivial on the complement of a disc and whose signature is `−8`. Rerun the
-argument of HomotopySpheres §9A.4, which is stated for the plumbing capped by a disc, for this
-smoothing, using only the stable trivialization over `P⁴ᵏ`: it shows that the signature is a
-multiple of an integer of 2-adic valuation at least four for `k ≥ 3`, and gives the integrality
-contradiction `7p₂ = −360` for `k = 2`. So no smoothing exists.
+core sphere it lies in the kernel of `π_(2k)(BO) → π_(2k)(BPL)`, the image of `π_(2k)(PL/O)`. If
+`π_(2k)(BO) = π_(2k−1)(O)` is `ℤ`, that kernel is zero, being the image of the finite group
+`π_(2k)(PL/O)` (§6.3). Otherwise `π_(2k)(BO)` is `0` or `ℤ/2` (HomotopySpheres §4B.8), and it is
+`ℤ/2` only for `2k − 1 ≡ 1 (mod 8)`, where `k` is odd. Outside that case `(M, σ)` is a closed smooth
+`4k`-manifold whose stable tangent bundle is trivial on the complement of a disc and whose signature
+is `−8`. Rerun the argument of HomotopySpheres §9A.4, which is stated for the plumbing capped by a
+disc, for this smoothing, using only the stable trivialization over `P⁴ᵏ`: it shows that the
+signature is a multiple of an integer of 2-adic valuation at least four for `k ≥ 3`, and gives the
+integrality contradiction `7p₂ = −360` for `k = 2`. In the case `ℤ/2`, use the Â-genus instead,
+which needs no information about the tangent bundle on the core spheres. `M` is
+`(2k − 1)`-connected, so the smoothing is a spin manifold, and `H^(4i)(M; ℚ) = 0` for `0 < i < k`
+because `2k` is not divisible by four; so `⟨p_k, [M]⟩` is the only nonzero Pontryagin number, the
+signature is `s_k⟨p_k, [M]⟩` and `Â(M) = â_k⟨p_k, [M]⟩`, where `s_k` and `â_k` are the coefficients
+of `p_k` in the L and Â polynomials. Computing `â_k` from the series `(x/2)/sinh(x/2)` as
+HomotopySpheres §9A.4 computes `s_k` from `x/tanh x` gives `â_k/s_k = ±1/(2^(2k+1)(2^(2k−1) − 1))`,
+so `Â(M) = ±8/(2^(2k+1)(2^(2k−1) − 1))`, which is not an integer. This contradicts the integrality
+of the Â-genus of closed spin manifolds (IndexTheory §7.5). So no smoothing exists.
 
-*Needs:* §§6.2 and 6.3; HomotopySpheres §§4B.8, 6B and 9A.4; SurgeryTheory §§1.5, 3.1 and 3.3;
-GeometricTopologyPartII §12.1.
+*Needs:* §§6.2 and 6.3; HomotopySpheres §§4B.8, 6B and 9A.4; SurgeryTheory §§1.5 and 3.3;
+GeometricTopologyPartII §12.1; IndexTheory §7.5.
 
 **Checks.**
 
@@ -919,8 +1021,8 @@ GeometricTopologyPartII §12.1.
 
 ### Dependencies
 
-Layer 6 uses Layers 1–5, SurgeryTheory §§1.5, 3.1, 3.2, 3.3, 3.4, 8.5 and 11.1,
-HomotopySpheres §§2.2, 2.4, 4B.8, 6B, 9.2, 9.7, 9A.2 and 9A.4, IndexTheory §7.2,
+Layer 6 uses Layers 1–5, SurgeryTheory §§1.5, 3.2, 3.3, 3.4, 8.5 and 11.1,
+HomotopySpheres §§2.2, 2.4, 4B.8, 6B, 9.2, 9.7, 9A.2 and 9A.4, IndexTheory §§7.2 and 7.5,
 GeometricTopologyPartII §12.1, WhiteheadTorsionAndSCobordism §5.4, PseudoIsotopy §3.4,
 AlgebraicTopology §8.9 and GeometricTopology §§3.3, 6.4 and 11.3.
 
@@ -1060,21 +1162,30 @@ torsion invariant on which that classification rests, whose proof uses only this
 
 For a group π, define the Whitehead spectrum `S(π)` as the cofibre of the assembly map
 `A_π : Σ^∞Bπ₊ ∧ Kᴮ(ℤ) → Kᴮ(ℤ[π])`, where `Kᴮ` is the nonconnective Bass K-theory spectrum
-(GeneralAlgebraicKTheory §10.10) and `A_π` is the `Kᴮ(ℤ)`-module map determined by the map of spaces
-`Bπ → BGL₁(ℤ[π]) → Ω^∞K(ℤ[π])` given by the units `g ∈ π`, through the pairing of
-GeneralAlgebraicKTheory §7.4 and its extension to Bass spectra (GeneralAlgebraicKTheory §13.7).
-Prove that `S` is a functor from groups and homomorphisms to spectra, and that `π₁ S(π) = Wh(π)`,
-`π₀ S(π) = K̃₀(ℤ[π])` and `π_(−i) S(π) = K_(−i)(ℤ[π])` for `i ≥ 1`, naturally in π, the negative
-groups being Bass's (GeneralAlgebraicKTheory §§10.3 and 10.11). Route. By the Atiyah–Hirzebruch
-spectral sequence (StableHomotopyKTheory §7.27), with `K₀(ℤ) = ℤ`, `K₁(ℤ) = {±1}` and
-`K_(−i)(ℤ) = 0` (GeneralAlgebraicKTheory §10.13), the source of `A_π` has no homotopy in negative
-degrees, has `π₀ = ℤ`, mapped injectively to the class of the free module of rank one, and has `π₁`
-generated by `−1` and the classes of the elements of π, mapped onto the subgroup of `K₁(ℤ[π])`
-generated by the units `±g`. The long exact sequence of the cofibre gives the three groups, `Wh(π)`
-being WhiteheadTorsionAndSCobordism §1.1's quotient of `K₁(ℤ[π])` by those units. This spectrum is
-the coefficient system of the controlled h-cobordism theory of Freedman and Quinn (*Topology of
-4-manifolds*, §7.4; Quinn, *Ends of maps I*, Ann. of Math. 110 (1979)), whose four-dimensional use
-is FourManifolds'.
+(GeneralAlgebraicKTheory §10.10). Define `A_π` as the `Kᴮ(ℤ)`-module map, through the pairing of
+GeneralAlgebraicKTheory §7.4 and its extension to Bass spectra (GeneralAlgebraicKTheory §13.7),
+determined by the map of spaces `Bπ → B Aut(ℤ[π]) → |iso(free ℤ[π]-modules)| → Ω^∞K(ℤ[π])`, where π
+acts on the free module `ℤ[π]` by right multiplication; this map lands in the component of the class
+`[ℤ[π]]`, not in the zero component. Equivalently, `A_π` comes from the biexact functor from free
+π-sets of finite type and finitely generated free ℤ-modules to ℤ[π]-modules, `(X, A) ↦ ℤ[X] ⊗ A`.
+Prove that `S` is a functor from groups and homomorphisms to spectra, that an inner automorphism of
+π induces a self-map of `S(π)` homotopic to the identity (conjugation by `h` is realized on `Bπ` by
+a map homotopic to the identity, along the loop `h`, and on `ℤ[π]`-modules by the automorphism
+`x ↦ h⁻¹xh`, which is naturally isomorphic to the identity functor through multiplication by the
+unit `h`), and that `π₁ S(π) = Wh(π)`, `π₀ S(π) = K̃₀(ℤ[π])` and `π_(−i) S(π) = K_(−i)(ℤ[π])` for
+`i ≥ 1`, naturally in π, the negative groups being Bass's (GeneralAlgebraicKTheory §§10.3 and
+10.11). Route. By the Atiyah–Hirzebruch spectral sequence (StableHomotopyKTheory §7.27), with
+`Kᴮ(ℤ)` connective, `K₀(ℤ) = ℤ`, `K₁(ℤ) = {±1}` and `K_(−i)(ℤ) = 0`
+(GeneralAlgebraicKTheory §10.13), the source of `A_π` has no homotopy in negative degrees and has
+`π₀ = ℤ`, mapped to the class of the free module of rank one, injectively since the augmentation
+`ℤ[π] → ℤ` splits it. Its `π₁` is generated by `−1` and the classes of the elements of π (the
+differential `d²` into `E_(0,1)` is dual to `Sq²` on `H⁰`, hence zero), mapped onto the subgroup of
+`K₁(ℤ[π])` generated by the units `±g`. The long exact sequence of the cofibre gives the three
+groups, `Wh(π)` being WhiteheadTorsionAndSCobordism §1.1's quotient of `K₁(ℤ[π])` by those units.
+This spectrum is the coefficient system of the controlled h-cobordism theory of Freedman and Quinn
+(*Topology of 4-manifolds*, §7.4; Quinn, *Ends of maps I*, Ann. of Math. 110 (1979)), whose
+four-dimensional use is FourManifolds'; the invariance under inner automorphisms is what lets the
+neighbourhood fundamental groups of a reference map define a coefficient cosheaf.
 
 *Needs:* WhiteheadTorsionAndSCobordism §1.1; GeneralAlgebraicKTheory §§7.4, 10.3, 10.10, 10.11,
 10.13 and 13.7; StableHomotopyKTheory §7.27.
@@ -1170,28 +1281,76 @@ GeneralizedCohomology §2.7; GeometricTopology §1.1.
 
 ### 8.4 Topological general position in codimension at least three
 
-Prove the general position theorem for maps of polyhedra into topological manifolds (KS, Essay III,
-Appendix C, §§C.1–C.3, Edwards' general position for open immersions and engulfing; Essay III,
-Appendix B, the Miller–Bryant straightening of polyhedra of codimension at least three): let `M` be
-a topological manifold of dimension `n ≥ 5`, `P` a compact polyhedron of dimension `p ≤ n − 3` and
-`g : P → M` a map. Then `g` is homotopic, by an arbitrarily small homotopy, to a map `g′` such that
-`g′(P)` has an open neighbourhood `U` with a PL structure for which `g′` is a PL map in general
-position: its singular set has dimension at most `2p − n`, and it is an embedding when `2p < n`. The
-relative form holds rel a closed subpolyhedron near which `g` already has this property. Route:
-approximate `g` by a map that is PL in the PL structure of a neighbourhood of each simplex in turn,
-using that a closed set of dimension at most two has a neighbourhood with a PL structure (KS, Essay
-III, C.5, from §5.3 and `π_i(TOP/PL) = 0` for `i ≤ 2`) and Edwards' general position (KS, Essay III,
-C.1–C.3), and straighten the image by the theorem of Miller (*Approximating codimension 3
-embeddings*, Ann. of Math. 95 (1972)) and Bryant (*Approximating embeddings of polyhedra in
-codimension three*, Trans. Amer. Math. Soc. 170 (1972)), as KS, Essay III, Appendix B, quotes it.
+This section owns the topological general position theory of KS, Essay III, Appendix C (pp.
+145–151), and its form for maps of polyhedra that §9.2 uses; no other roadmap supplies it. KS state
+the general position lemma for open immersions (their C.1, C.2 and C.6), which need topological
+immersion theory, not treated here; the form for maps of polyhedra replaces them. General position
+gives no CAT structure near the image of a map (see the Checks); §9.2 builds its smoothings from
+bundle data and from the vanishing of `π_i(TOP/O)` for `i ≤ 2`. Throughout, `M` is a topological
+manifold of dimension `n ≥ 5` without boundary.
 
-*Needs:* §§4.3 and 5.3.
+- *Štan'ko's demension* (KS, Essay III, Appendix C, pp. 146–147, after Štan'ko). Define: a closed
+  set `A ⊆ M` is `k`-LC embedded if each neighbourhood `N` of a point of `A` contains a
+  neighbourhood `N′` such that every map `S^k → N′ − A` is null-homotopic in `N − A`, and `LC^k`
+  embedded if it is `j`-LC embedded for `j = 0, …, k`; `dem A = m` if `−1 < dim A < n` and `A` is
+  `LC^(n−m−2)` embedded but not `LC^(n−m−1)` embedded, and `dem A = dim A` if `A` is empty or
+  `dim A = n`. Prove KS's list of properties: `dem` is local and is a topological invariant of the
+  pair; `dem = dim` for a subpolyhedron of a chart with its PL structure; `dem A ≤ n − 1` if and
+  only if `A` is nowhere dense; `dem A ≤ n − 2` if and only if `dim A ≤ n − 2`; if `dem A ≤ n − 1`
+  and `A` is `LC¹` embedded then `dem A = dim A ≤ n − 3`; a closed subset of a set of `dem ≤ k` has
+  `dem ≤ k`; and a closed countable union of closed sets of `dem ≤ k` has `dem ≤ k`. Route. For `A`
+  nowhere dense, `A` is `LC^k` embedded if and only if for each open `V₀` the inclusion
+  `V₀ − A → V₀` is `(k + 1)`-connected, by Alexander duality in small open discs; polyhedra are
+  handled by PL general position in the chart (SurgeryTheory §1.1); for subsets and unions, small
+  spheres in the complement and their small null-homotopies are pushed off the other sets by the
+  next theorem.
+- *Noncompact general position for closed sets* (KS, Essay III, C.3, which KS attribute to Edwards,
+  Sullivan and Ursell). Let `X` and `Y` be closed subsets of an open set `V₀` with a PL structure,
+  of dimension `n ≥ 5`, with `dem X ≤ x` and `dem Y ≤ y`, where `x, y ≥ 2` (a set of `dem ≤ 1` has
+  `dem ≤ 2`). Then for every continuous `ε : V₀ → (0, ∞)` there are homeomorphisms `f_∞` and `g_∞`
+  of `V₀`, `ε`-isotopic to the identity, with `dem(f_∞X ∩ g_∞Y) ≤ x + y − n`. Route (KS's). The
+  `x`-skeleton `P` of a sufficiently fine triangulation of `V₀` is an `ε`-spine of `X`: `X` lies in
+  the `ε`-neighbourhood of `P` and can be moved arbitrarily near `P` by `ε`-isotopies, because the
+  dual skeleton `P*`, of dimension `n − x − 1 ≤ n − 3`, can be pushed a little to miss `X` by
+  Edwards' simplex-by-simplex engulfing of `P*` with `V₀ − X`, using Stallings' engulfing
+  theorem (§3.5) and the connectivity of `V₀ − X` given by `dem X ≤ x`. Likewise `Y` has an
+  `ε`-spine `Q` of dimension `y`, with `P` and `Q` in PL general position. If `f` and `g` are
+  `ε`-pushes of `X` and `Y` close enough to `P` and `Q`, then `fX ∩ gY` has `P ∩ Q`, of dimension at
+  most `x + y − n`, as an `ε`-spine. Composing such pushes for spines with `ε_j → 0`, applied to the
+  one-point compactification so that the limits `f_∞` and `g_∞` are homeomorphisms, gives
+  `f_∞X ∩ g_∞Y` with `ε_j`-spines of dimension at most `x + y − n` for every `j`, so it is `LC`
+  embedded as highly as needed and `dem(f_∞X ∩ g_∞Y) ≤ x + y − n`. KS note that the argument needs
+  `x ≥ 2`, so that `P*` has codimension at least three.
+- *General position for maps of polyhedra.* Let `P` be a compact polyhedron and `p` an integer with
+  `dim P ≤ p`, `2 ≤ p ≤ n − 3`, and let `g : P → M` be a map. Then `g` is homotopic, by an
+  arbitrarily small homotopy, to a map `g′` with `dem g′(P) ≤ p` such that the closure `S(g′) ⊆ P`
+  of the set of points `a` with `g′⁻¹(g′(a)) ≠ {a}` and its image `g′(S(g′))` have dimension at most
+  `2p − n`. In particular `g′` is an embedding when `2p < n`, and `S(g′)` is a closed set of
+  dimension zero when `2p = n`. Route, adapted from KS's proof of C.1. Triangulate `P` finely, so
+  that each simplex maps into a chart, and approximate `g`, simplex by simplex in order of
+  increasing dimension, by a map that is PL on each simplex in the PL structure of its chart and in
+  general position there (SurgeryTheory §1.1); each image of a simplex then has `dem ≤ p`, and so
+  has `g(P)`, by the properties above. Then treat the top simplices `σ₁, …, σ_m` in turn: apply the
+  theorem above in the chart of `σ_i` minus the image of `σ_i ∩ (σ₁ ∪ … ∪ σ_(i−1))`, with `X` the
+  image of the earlier simplices, `Y = g(σ_i)` and `ε` tending to zero at the frontier, so that
+  `f_∞` and `g_∞` extend by the identity to homeomorphisms of `M`; replace `g` on the earlier
+  simplices by `f_∞ ∘ g` and on `σ_i` by `g_∞ ∘ g`, which agree on the common faces. The new double
+  points form a set of `dem ≤ 2p − n` in that open set, and the remaining point is to show that
+  their closure adds only points of `S` already controlled, which is arranged by first making `g`
+  injective, or with finitely many double points when `2p = n`, near each common face.
+
+*Needs:* §3.5; SurgeryTheory §1.1.
 
 **Checks.**
 
-- For `M` a PL manifold the theorem is PL general position (SurgeryTheory §1.1), with `U = M`.
-- For `p = 0` the theorem moves finitely many points to distinct points, each with a chart
-  neighbourhood, and is immediate.
+- For `M` a PL manifold and `g` PL, `dem = dim` for the images, and the theorem is PL general
+  position (SurgeryTheory §1.1).
+- A point has `dem 0`: small punctured balls are `(n − 2)`-connected, so a point is `LC^(n−2)`
+  embedded.
+- The conclusion gives no PL structure near `g′(P)`, and none can be given in general for `p ≥ 4`:
+  for §9.3's closed 7-manifold `M ≃ S⁴ × S³` with `ks(M)` restricting nontrivially to `S⁴ × pt`, and
+  `g` that inclusion, every open `U ⊇ g′(S⁴)` has `g′*ks(U) = g*ks(M) ≠ 0`, so `U` has no PL
+  structure (§5.3).
 
 ### Dependencies
 
@@ -1238,22 +1397,38 @@ The inputs of SurgeryTheory that depend on the category are their topological fo
 invariants and the identification of `T_TOP(X)` rest on transversality (§§8.1 and 9.1); handle
 decompositions and the s-cobordism theorem (§§7.1 and 7.3) give exactness at the structure set and
 the last step of the π-π theorem; simple Poincaré duality is §7.2. The surgeries are smooth
-surgeries in smoothable open sets. For an element of the kernel in degree `k ≤ n/2`, represented by
-`g : Sᵏ → M` with a null-homotopy of `f ∘ g` covered by the bundle data, apply §8.4 to `g` together
-with the 2-dimensional polyhedron of Whitney discs and arcs that the smooth construction uses, which
-has codimension at least three since `n ≥ 5`. This gives an open neighbourhood `U` of the image, a
-regular neighbourhood in a PL structure, homotopy equivalent to `Sᵏ` with cells of dimension at most
-two attached. `U` is smoothable (§6.3; `U` is open, of dimension at least five). The bundle data
-make `τ_M` stably trivial on `Sᵏ`, so `τ_U` lifts to `BO` over `Sᵏ`, and the obstructions to
-extending the lift over `U` lie in `H^(i+1)(U, Sᵏ; π_i(TOP/O))`, which vanish because the relative
-cells have dimension at most two and `π_i(TOP/O) = 0` for `i ≤ 2` (§6.3; AlgebraicTopology §8.9). In
-a smoothing of `U`, immersion theory and Whitney's normal form (SurgeryTheory §2.5) give an
-immersion homotopic to `g` with transverse double points, and the smooth constructions of
-SurgeryTheory §§6.1, 8.1 and 9.1 are performed in `U`. Prove that the forgetful maps from the PL
+surgeries in smoothable open sets, built in the following order. Let an element of the kernel in
+degree `k ≤ n/2` be represented by `g : Sᵏ → M` with a null-homotopy of `f ∘ g` covered by the
+bundle data. (1) By §8.4, applied with `p = max(k, 2)`, `g` is homotopic to a map `g′` whose set
+`D = S(g′) ⊆ Sᵏ` of non-injectivity is closed of dimension zero, and empty when `2k < n`; put
+`X = g′(Sᵏ)`, the pushout of `Sᵏ` and `g′(D)` along `D`. (2) The bundle data make `g*τ_M` stably
+trivial, so they give a lift of `τ_M` to `BO` over `Sᵏ`, that is, a section over `Sᵏ` of the bundle
+with fibre `TOP/O` associated to `τ_M`. Choose a section over the zero-dimensional set `g′(D)`. Its
+pullback to `D` and the restriction of the given section are vertically homotopic, the obstructions
+lying in `Ȟ^i(D; π_i(TOP/O))`, which vanishes for `i ≥ 1` since `D` has dimension zero and for
+`i = 0` since `TOP/O` is connected (§6.3); extending the homotopy over `Sᵏ`, the two sections glue
+to a section over `X`. (3) This section extends to an open neighbourhood `U` of `X` (sections over
+closed sets extend to neighbourhoods, the fibre having the homotopy type of a CW complex), so `τ_U`
+lifts to `BO`, and `U`, an open manifold of dimension at least five, is smoothable (§6.3). (4) In
+this smoothing, immersion theory and Whitney's normal form (SurgeryTheory §2.5) give an immersion
+`g″` homotopic to `g′` in `U` with transverse double points. (5) The Whitney discs and arcs that the
+smooth construction uses are maps of polyhedra of dimension at most two with boundary on `g″(Sᵏ)`;
+make them smooth in `U` near their boundaries, and approximate them rel a collar of their boundaries
+by maps that are PL on each simplex in the PL structure of a chart (the first step of the route
+of §8.4), so that their union `A` of images has covering dimension at most two. (6) Let `B` be the
+union of `g″(Sᵏ)` and the images of the collars, near which the smoothing of `U` is given. The
+smoothing extends to a neighbourhood of `A ∪ B`, agreeing with the given one near `B`, by the
+argument of KS, Essay III, Lemma C.5: by §5.1 (the Čech form) the obstructions lie in
+`Ȟ^(i+1)(A ∪ B, B; π_i(TOP/O)) ≅ Ȟ^(i+1)(A, A ∩ B; π_i(TOP/O))`, which vanishes for `i ≥ 3` since
+`A` and `A ∩ B` have dimension at most two, and for `i ≤ 2` since `π_i(TOP/O) = 0` (§6.3). (7) In
+this neighbourhood, smooth approximation and general position rel the collars (SurgeryTheory §2.5)
+make the discs and arcs smooth embeddings, disjoint from each other and from `g″(Sᵏ)` away from
+their collars since `2 + 2 < n` and `2 + k < n`, and the smooth constructions of
+SurgeryTheory §§6.1, 8.1 and 9.1 are performed there. Prove that the forgetful maps from the PL
 sequence to the topological one commute with all maps of both sequences.
 
-*Needs:* §§6.3, 7.1, 7.2, 7.3, 8.1, 8.4 and 9.1; SurgeryTheory §§2.5, 6.1, 6.2, 8.1–8.5, 9.1, 9.2
-and 10.1–10.4; AlgebraicTopology §8.9.
+*Needs:* §§5.1, 6.3, 7.1, 7.2, 7.3, 8.1, 8.4 and 9.1; SurgeryTheory §§2.5, 6.1, 6.2, 8.1–8.5,
+9.1, 9.2 and 10.1–10.4.
 
 **Checks.**
 
@@ -1290,7 +1465,7 @@ C, §2, as cited by FNOP, Theorem 3.6); dimension five is not reached by this ro
 ### Dependencies
 
 Layer 9 uses Layers 1–8, SurgeryTheory §§2.5, 3.4, 4.1, 4.3, 5.1, 5.2, 6.1, 6.2, 8.1–8.5, 9.1, 9.2,
-10.1–10.4, 11.1 and 12.3, WhiteheadTorsionAndSCobordism §1.2 and AlgebraicTopology §8.9.
+10.1–10.4, 11.1 and 12.3 and WhiteheadTorsionAndSCobordism §1.2.
 
 ## Downstream consumers
 
@@ -1322,19 +1497,23 @@ This roadmap owns topological manifolds in the sense of the Conventions in all d
 structure theory of Kirby and Siebenmann: topological `ℝⁿ`-bundles, `TOP(n)`, Kister's theorem,
 `BTOP(n)`, `BTOP`, `BPL → BTOP`, `BTOP → BG`, `TOP/PL`, `TOP/O` and `G/TOP` (Layer 1); CW type and
 stable normal microbundles (Layer 2); the punctured-torus immersion, stable homeomorphisms in every
-dimension, local contractibility and `Θ₅ = 0` (Layer 3); the stable homeomorphism and annulus
-theorems in dimensions at least five with the two end theorems they use, `π₀ TOP(n)` for `n ≥ 5`,
-concordance handle straightening, concordance implies isotopy, the product structure theorem and the
-Cairns–Hirsch theorem (Layer 4); the classification theorem, `TOP/PL ≃ K(ℤ/2, 3)`, the
-Kirby–Siebenmann class, the classification of PL structures and fake tori (Layer 5); `Γ_n → Θ_n`,
-`Γ₅ = Γ₆ = 0`, smoothing PL manifolds of dimension at most seven, `TOP/O` smoothing, the topological
-invariance of rational Pontryagin classes, PL surfaces in smooth 4-manifolds and non-smoothable PL
-manifolds (Layer 6); topological handles, simple homotopy type, the topological s-cobordism theorem,
-the Poincaré conjecture in dimensions at least five, lens spaces up to homeomorphism and the
-Whitehead spectrum (Layer 7); transversality away from dimension four, normal bundles in codimension
-two and in Stern's range, `MSPL`, `MSTOP`, Pontryagin–Thom and topological general position in
-codimension at least three (Layer 8); topological surgery in dimensions at least five and closed
-non-PL manifolds (Layer 9).
+dimension, local contractibility, `Θ₅ = 0`, Stallings' engulfing theorem and characterization of
+Euclidean space, the product theorem for an h-cobordism with one end removed, simply connected
+separating hypersurfaces, Wall's realization of isometries of simply connected 4-manifolds by
+h-cobordisms and the relative Browder–Levine–Livesay theorem (Layer 3); the stable homeomorphism and
+annulus theorems in dimensions at least five with the two end theorems they use, `π₀ TOP(n)` for
+`n ≥ 5`, concordance handle straightening, concordance implies isotopy, the product structure
+theorem and the Cairns–Hirsch theorem (Layer 4); the classification theorem, `TOP/PL ≃ K(ℤ/2, 3)`,
+the Kirby–Siebenmann class, the classification of PL structures and fake tori (Layer 5);
+`Γ_n → Θ_n`, `Γ₅ = Γ₆ = 0`, smoothing PL manifolds of dimension at most seven, `TOP/O` smoothing,
+the topological invariance of rational Pontryagin classes, PL surfaces in smooth 4-manifolds and
+non-smoothable PL manifolds (Layer 6); topological handles, simple homotopy type, the topological
+s-cobordism theorem, the Poincaré conjecture in dimensions at least five, lens spaces up to
+homeomorphism and the Whitehead spectrum (Layer 7); transversality away from dimension four, normal
+bundles in codimension two and in Stern's range, `MSPL`, `MSTOP`, Pontryagin–Thom, Štan'ko's
+demension, noncompact general position for closed sets and topological general position for maps of
+polyhedra in codimension at least three (Layer 8); topological surgery in dimensions at least five
+and closed non-PL manifolds (Layer 9).
 
 `Θ₅ = 0` is proved here (§3.4) and not in HomotopySpheres: HomotopySpheres §6C.2 states the
 Kervaire–Milnor exact sequence only in dimensions at least six, and this roadmap needs `Θ₅ = 0` for
@@ -1346,8 +1525,8 @@ constructs `BTOP → BG` and `G/TOP` (its §3.6). This roadmap owns both (§§3.
 FourManifolds' copies are to be consumed from here. Of FourManifolds' supplier gaps,
 `laurent-l-group-splitting` (Shaneson's splitting with its geometric realization, and
 `Wh(1) = Wh(ℤ) = 0`) is SurgeryTheory's Layer 12 (§§12.1–12.3) with
-WhiteheadTorsionAndSCobordism §§1.2–1.3, and `controlled-k-whitehead-spectrum` is owned here in its
-high-dimensional statement (§7.6).
+WhiteheadTorsionAndSCobordism §§1.2–1.3, and `controlled-k-whitehead-spectrum` is discharged, as
+stated, by §7.6.
 
 Already in the pinned libraries and not restated: the annulus theorem in dimensions at most two
 (`TauCeti.annulusConjecture_of_le_one`), Brown's bicollaring theorem, the compactness and second
@@ -1423,16 +1602,16 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 ### From TauCetiRoadmap.SurgeryTheory
 
 - SurgeryTheory (PR #7227).
-- §1.1 PL general position; a Check of 8.4. §1.3 PL handle decompositions; 7.1 and 7.3. §1.4 the PL
-  h- and s-cobordism theorems; 4.2, 5.1 and 7.3. §1.5 the PL Poincaré conjecture in dimensions at
-  least six; 4.1, 6.5 and 7.4.
+- §1.1 PL general position; 3.5 and 8.4. §1.2 regular neighbourhoods and collars; 3.5. §1.3 PL
+  handle decompositions; 7.1 and 7.3. §1.4 the PL h- and s-cobordism theorems; 4.2, 5.1 and
+  7.3. §1.5 the PL Poincaré conjecture in dimensions at least six; 4.1, 6.5 and 7.4.
 - §2.1 the microbundle carrier, the tangent microbundle, `PL(n)`, `BPL(n)`, `BPL`, Kuiper–Lashof,
-  `BO(n) → BPL(n)`; Layer 1. §2.2 stable normal PL bundles; 2.2. §2.3 PL transversality; 4.1 and
-  8.3. §2.5 immersions in the surgery range and Whitney's normal form; 9.2.
-- §3.1 `BG_n`, `BG`, Thom classes and Stiefel–Whitney classes of spherical fibrations; 1.4 and
-  6.5. §3.2 `G/O`, `G/PL`, `PL/O`, the group structure on `[K, G/CAT]` and the Γ-space delooping;
-  1.4, 5.1 and 6.3. §3.3 `Γ_i`, Hirsch–Mazur, `Γ_i = 0` for `i ≤ 4`; 3.4, 4.4 and Layer 6. §3.4
-  `π_i(G/PL)` for `i ≤ 5`; 6.3 and 9.1.
+  `BO(n) → BPL(n)`; Layer 1. §2.2 stable normal PL bundles; 2.2. §2.3 PL transversality; 3.5, 4.1
+  and 8.3. §2.5 immersions in the surgery range and Whitney's normal form; 9.2.
+- §3.1 `BG_n`, `BG`, Thom classes and Stiefel–Whitney classes of spherical fibrations; 1.4. §3.2
+  `G/O`, `G/PL`, `PL/O`, the group structure on `[K, G/CAT]` and the Γ-space delooping; 1.4, 5.1 and
+  6.3. §3.3 `Γ_i`, Hirsch–Mazur, `Γ_i = 0` for `i ≤ 4`; 3.4, 3.5, 4.4 and Layer 6. §3.4 `π_i(G/PL)`
+  for `i ≤ 5`; 6.3 and 9.1.
 - §§4.1–4.3 Poincaré complexes, simple Poincaré duality of manifolds and the Spivak fibration; 7.2
   and 9.1. §§5.1–5.2 normal maps and normal invariants; 3.4 and 9.1.
 - §§6.1–6.2, 8.1–8.5, 9.1–9.2 and 10.1–10.4 surgery below the middle dimension, the surgery
@@ -1447,8 +1626,8 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ### From TauCetiRoadmap.HomotopySpheres
 
-- §1.7 the smooth product theorem for simply connected h-cobordisms of dimension at least six; 3.4
-  and 4.1.
+- §1.7 the smooth product theorem for simply connected h-cobordisms of dimension at least six; 3.4,
+  3.5 and 4.1.
 - §2.4 `Θ_n`, with equality equivalent to orientation-preserving diffeomorphism for `n ≥ 5`; 6.1 and
   7.4. §2.2 `Θ₁ = Θ₂ = 0`; a Check of 6.1.
 - §4B.8 the stable orthogonal groups (Bott periodicity); 3.4, 6.3 and 6.5.
@@ -1496,7 +1675,7 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 ### From TauCetiRoadmap.AlgebraicTopology
 
 - §6.4 Poincaré–Lefschetz duality; 1.4 and 7.2. §8.8 classifying spaces; 1.2. §8.8c functorial
-  Eilenberg–MacLane models; 5.1. §8.9 relative obstruction theory; 5.2, 5.3, 6.2 and 9.2. §8.11 (its
+  Eilenberg–MacLane models; 5.1. §8.9 relative obstruction theory; 5.2, 5.3 and 6.2. §8.11 (its
   block 8.11a) ANR domination and CW type; 2.1.
 
 ### From TauCetiRoadmap.GeneralizedCohomology
@@ -1521,12 +1700,13 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ### From TauCetiRoadmap.IndexTheory
 
-- §7.2 the signature theorem; 6.3.
+- §7.2 the signature theorem; 6.3. §7.5 the integrality of the Â-genus of closed spin manifolds;
+  6.5.
 
 ### From TauCetiRoadmap.TangentialBordism
 
-- §§3.1–3.4 bordism as a homology theory; 8.3. §4.3 Thom and Wu classes; 1.4. §5.1 the normal
-  classifier and collapse; 8.3.
+- §§3.1–3.4 bordism as a homology theory; 3.5 and 8.3. §4.3 Thom and Wu classes; 1.4. §5.1 the
+  normal classifier and collapse; 8.3.
 
 ## References
 
@@ -1558,10 +1738,8 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
   (1963), 326–338 (Lemma 5, as cited by Kirby; not consulted).
 - L. C. Siebenmann, *Topological manifolds*, Proc. Internat. Congress Math. (Nice, 1970), vol. 2,
   133–163 (§3, the infinite iteration, as cited by KS; not consulted).
-- R. T. Miller, *Approximating codimension 3 embeddings*, Ann. of Math. 95 (1972), 406–416, and J.
-  L. Bryant, *Approximating embeddings of polyhedra in codimension three*, Trans. Amer. Math. Soc.
-  170 (1972), 85–95 (as quoted in KS, Essay III, Appendix B; not consulted).
-- J. F. Adams, *On the groups J(X) IV*, Topology 5 (1966), 21–71 (not consulted).
+- M. A. Štan'ko, Mat. Sb. 83 (1970), on the demension of embedded compacta (not consulted; as
+  cited by KS, Essay III, Appendix C).
 - S. P. Novikov, *Topological invariance of rational Pontrjagin classes*, Dokl. Akad. Nauk SSSR 163
   (1965), 298–300 (not consulted).
 - F. Quinn, *Ends of maps I*, Ann. of Math. 110 (1979), 275–331 (not consulted).
