@@ -27,7 +27,7 @@ Layers 7–10 use Layers 1, 2 and 4. Layers 5 and 6 are final results of the met
   - A CN point of x, y satisfies it at every z.
   - A metric midpoint m of x, y has d(x, m) = d(m, y) = d(x, y)/2.
 - **Geodesic segments.** Tau Ceti `TauCeti.IsGeodesicSegment γ x y` for γ : ℝ → X: γ(0) = x, γ(1) = y, and d(γ(s), γ(t)) = abs(s − t)·d(x, y) for s, t ∈ [0, 1].
-- **Convex sets and projections.** Convex means geodesically convex in the sense of CATZeroSpaces 3.1. In a Hadamard space, proj_K(y) is the nearest point of a closed convex nonempty K (CATZeroSpaces 3.3). For any nonempty C, d(y, C) is the infimum of d(y, c) over c ∈ C.
+- **Convex sets and projections.** Convex means geodesically convex in the sense of CATZeroSpaces §3.1. In a Hadamard space, proj_K(y) is the nearest point of a closed convex nonempty K (CATZeroSpaces §3.3). For any nonempty C, d(y, C) is the infimum of d(y, c) over c ∈ C.
 - **Concave functions.** f : X → ℝ is geodesically concave if t ↦ f(γ(t)) is concave on [0, 1] for every geodesic segment γ. Equivalently, −f is 0-convex along geodesics in the sense of Tau Ceti `TauCeti.ConvexAlongGeodesics`.
 - **Group actions.** A group G acts on X by isometries: Mathlib `[Group G] [MulAction G X] [IsIsometricSMul G X]`.
 - **Weights.** A probability vector is a finite family w_1, …, w_k ≥ 0 with sum 1.
@@ -55,7 +55,7 @@ Layers 7–10 use Layers 1, 2 and 4. Layers 5 and 6 are final results of the met
   - a cone structure is a point together with a map ℝ≥0 × X → X satisfying the laws of a monoid action and the axioms of 4.1 (`IsConeStructure`), and the pairing based at the cone point is `basedPairing`; for a Mathlib action `MulAction ℝ≥0 X` the map is the action;
   - the filtration strand restates, with the same bodies, the definitions of ContinuousRankLatticesAndFiltrations that its statements need (`IsRealValuedLattice`, `IsContinuousRankLattice`, `rankDist`, `relRank`, `IsSquareIntegrableFiltration`, `SquareIntegrableFiltration`, `IsJointRankMeasure`, `filtrationDist`, `supConv`, `degreeIntegral`), together with const_c, 1_S and the dilation of base 3.2 and 3.3 (`constFiltration`, `oneStepFiltration`, `filtrationDilation`); as there, L carries its complete-lattice structure, moments are integrals against joint rank measures, and a metric on 𝔉(L) is tied to `filtrationDist` by a hypothesis;
   - the rescaled ultralimit is the separation quotient of the type of admissible families (`AdmissibleFamily`), for a pseudometric tied to the 𝒰-limit by a hypothesis, whose existence is 6.2(a);
-  - the geodesically convex sets of CATZeroSpaces 3.1 are restated as `IsGeodesicallyConvexSet`.
+  - the geodesically convex sets of CATZeroSpaces §3.1 are restated as `IsGeodesicallyConvexSet`.
 
   Every headline statement is in the Lean file. The other targets, their Checks and the worked examples are not restated there.
 
@@ -103,9 +103,9 @@ Route:
   - The inequality of m_n at z = x_n gives d(x_n, m_n) ≤ D_n/2. So d(m_n, x_k) ≤ D_n/2 + d(x_n, x_k), and likewise for y.
   - The inequality of m_k at z = m_n gives d(m_n, m_k)² ≤ ((D_n/2 + d(x_n, x_k))² + (D_n/2 + d(y_n, y_k))²)/2 − D_k²/4.
   - The right side tends to 0, because D_n and D_k tend to d(x, y). So (m_k) is Cauchy. Its limit is a CN point of x, y, by continuity of both sides.
-- *Conclusion.* X is complete and every pair has a CN point. CATZeroSpaces 1.1, (ii) ⇒ (i), concludes.
+- *Conclusion.* X is complete and every pair has a CN point. CATZeroSpaces §1.1, (ii) ⇒ (i), concludes.
 
-*Needs:* CATZeroSpaces 1.1; Mathlib `cauchySeq_tendsto_of_complete`.
+*Needs:* CATZeroSpaces §1.1; Mathlib `cauchySeq_tendsto_of_complete`.
 
 **Checks.**
 
@@ -121,7 +121,7 @@ Real inner product spaces, with p_t the affine combination; ℚ² ⊆ ℝ² as a
 
 ### Dependencies
 
-1.1 uses Tau Ceti's CAT(0) class and its strong convexity inequality along geodesic segments. 1.2 uses CATZeroSpaces 1.1.
+1.1 uses Tau Ceti's CAT(0) class and its strong convexity inequality along geodesic segments. 1.2 uses CATZeroSpaces §1.1.
 
 ## Layer 2: Projections, barycentres and fixed points
 
@@ -141,13 +141,13 @@ Route:
   - f(K) is complete, hence closed;
   - f maps geodesic segments to geodesic segments, and Y has unique geodesics (1.1(b)), so f(K) is convex.
 - (b) Put r_n = d(x, p_n), an increasing sequence. If K ≠ ∅, r_n ≤ d(x, K).
-  - Conversely, let r_n increase to r < ∞. For k ≥ n, p_k ∈ K_n. The Pythagoras inequality of CATZeroSpaces 3.3 gives d(p_n, p_k)² ≤ r_k² − r_n². So (p_n) is Cauchy. Its limit p lies in every K_n, hence in K, and d(x, p) = r.
+  - Conversely, let r_n increase to r < ∞. For k ≥ n, p_k ∈ K_n. The Pythagoras inequality of CATZeroSpaces §3.3 gives d(p_n, p_k)² ≤ r_k² − r_n². So (p_n) is Cauchy. Its limit p lies in every K_n, hence in K, and d(x, p) = r.
   - Every q ∈ K has d(x, q) ≥ r_n for all n. So p is the nearest point.
-- (c) ⋃ K_n is convex, since any two of its points lie in one K_n. Its closure is convex by Busemann convexity (CATZeroSpaces 2.1): segments between limits are limits of segments.
+- (c) ⋃ K_n is convex, since any two of its points lie in one K_n. Its closure is convex by Busemann convexity (CATZeroSpaces §2.1): segments between limits are limits of segments.
   - r_n = d(x, proj_(K_n)(x)) decreases to d(x, C).
   - For k ≥ n, the point proj_(K_n)(x) lies in K_k. Pythagoras gives d(proj_(K_n)(x), proj_(K_k)(x))² ≤ r_n² − r_k². Conclude as in (b).
 
-*Needs:* 1.1; CATZeroSpaces 2.1, 3.1, 3.3.
+*Needs:* 1.1; CATZeroSpaces §§2.1, 3.1, 3.3.
 
 **Checks.**
 
@@ -160,23 +160,23 @@ Route:
 
 ### 2.2 Barycentres in convex sets and along isometric embeddings
 
-Let X be a Hadamard space, x_1, …, x_k ∈ X, and w a probability vector. The barycentre b_w(x) is the minimiser of G(z) = Σ_i w_i·d(z, x_i)². CATZeroSpaces 3.2 gives:
+Let X be a Hadamard space, x_1, …, x_k ∈ X, and w a probability vector. The barycentre b_w(x) is the minimiser of G(z) = Σ_i w_i·d(z, x_i)². CATZeroSpaces §3.2 gives:
 
 - its existence, since G is continuous and midpoint 1-strongly convex;
 - the variance inequality d(z, b)² + Σ_i w_i·d(b, x_i)² ≤ Σ_i w_i·d(z, x_i)²;
 - uniqueness, by the variance inequality at a second minimiser.
 
-CATZeroSpaces 3.4 gives d(b_w(x), b_w(y)) ≤ Σ_i w_i·d(x_i, y_i). In Tau Ceti's terms, b_w(x) is the quadratic Fréchet barycentre of the measure Σ_i w_i·δ_(x_i): `TauCeti.isFrechetBarycenter_sum_smul_dirac_iff` identifies the barycentres of `TauCeti.IsFrechetBarycenter` at exponent 2 with the minimisers of G, and `TauCeti.subsingleton_frechetBarycenters_two` gives uniqueness on a CAT(0) space. New here:
+CATZeroSpaces §3.4 gives d(b_w(x), b_w(y)) ≤ Σ_i w_i·d(x_i, y_i). In Tau Ceti's terms, b_w(x) is the quadratic Fréchet barycentre of the measure Σ_i w_i·δ_(x_i): `TauCeti.isFrechetBarycenter_sum_smul_dirac_iff` identifies the barycentres of `TauCeti.IsFrechetBarycenter` at exponent 2 with the minimisers of G, and `TauCeti.subsingleton_frechetBarycenters_two` gives uniqueness on a CAT(0) space. New here:
 
 - (a) b_w(x) lies in every closed convex set C containing x_1, …, x_k.
 - (b) For every distance-preserving f : X → Y into a Hadamard space Y, f(b_w(x)) = b_w(f(x_1), …, f(x_k)).
 
 Route:
 
-- (a) Put q = proj_C(b_w(x)). Projections are 1-Lipschitz (CATZeroSpaces 3.3, remark) and fix each x_i ∈ C. So d(q, x_i) ≤ d(b_w(x), x_i), hence G(q) ≤ G(b_w(x)). By uniqueness, q = b_w(x).
+- (a) Put q = proj_C(b_w(x)). Projections are 1-Lipschitz (CATZeroSpaces §3.3, remark) and fix each x_i ∈ C. So d(q, x_i) ≤ d(b_w(x), x_i), hence G(q) ≤ G(b_w(x)). By uniqueness, q = b_w(x).
 - (b) f(X) is closed and convex in Y (2.1(a)). By (a) in Y, the barycentre of the f(x_i) lies in f(X), say at f(z). The function G_Y equals G on f(X) through f. So z minimises G, and z = b_w(x).
 
-*Needs:* 2.1; CATZeroSpaces 3.2, 3.3, 3.4; Tau Ceti `TauCeti.IsFrechetBarycenter`, `TauCeti.isFrechetBarycenter_sum_smul_dirac_iff`, `TauCeti.subsingleton_frechetBarycenters_two`.
+*Needs:* 2.1; CATZeroSpaces §§3.2, 3.3, 3.4; Tau Ceti `TauCeti.IsFrechetBarycenter`, `TauCeti.isFrechetBarycenter_sum_smul_dirac_iff`, `TauCeti.subsingleton_frechetBarycenters_two`.
 
 **Checks.**
 
@@ -191,13 +191,13 @@ Route:
 Let a group G act on X by isometries, and write Fix(G) for its fixed set.
 
 - (a) If X is CAT(0), Fix(G) is closed and convex.
-- (b) Let X be a Hadamard space, x ∈ X and r ≥ 0 with d(g·x, x) ≤ r for every g ∈ G. Then G has a fixed point q with d(q, x) ≤ r, lying in every closed convex set that contains the orbit G·x. The existence of a fixed point is the fixed point theorem CATZeroSpaces 4.2; new here are the bound d(q, x) ≤ r and the location of q, both of which hold for the circumcentre of the orbit.
+- (b) Let X be a Hadamard space, x ∈ X and r ≥ 0 with d(g·x, x) ≤ r for every g ∈ G. Then G has a fixed point q with d(q, x) ≤ r, lying in every closed convex set that contains the orbit G·x. The existence of a fixed point is the fixed point theorem CATZeroSpaces §4.2; new here are the bound d(q, x) ≤ r and the location of q, both of which hold for the circumcentre of the orbit.
 - (c) Let X be a Hadamard space, G finite, and y ∈ X. The barycentre of the family (g·y)_(g∈G) with uniform weights is proj_(Fix(G))(y).
 
 Route:
 
 - (a) Fix(G) is an intersection of closed sets. For fixed points x, y and g ∈ G, 1.1(d) gives g·p_t(x, y) = p_t(g·x, g·y) = p_t(x, y).
-- (b) The orbit is nonempty and bounded. Let c be its circumcentre (CATZeroSpaces 4.1). Each g is an isometry and permutes the orbit, so g·c is again a circumcentre of it, and g·c = c by the uniqueness in CATZeroSpaces 4.1; this is the route of CATZeroSpaces 4.2. Its circumradius is at most the circumradius at x, which is at most r. Since x lies in the orbit, d(c, x) ≤ r.
+- (b) The orbit is nonempty and bounded. Let c be its circumcentre (CATZeroSpaces §4.1). Each g is an isometry and permutes the orbit, so g·c is again a circumcentre of it, and g·c = c by the uniqueness in CATZeroSpaces §4.1; this is the route of CATZeroSpaces §4.2. Its circumradius is at most the circumradius at x, which is at most r. Since x lies in the orbit, d(c, x) ≤ r.
   - For a closed convex C containing the orbit, proj_C(c) has circumradius at most that of c, because projections are 1-Lipschitz and fix the orbit.
   - So proj_C(c) is also a circumcentre, and equals c by uniqueness.
 - (c) Write b for the barycentre.
@@ -205,7 +205,7 @@ Route:
   - For q ∈ Fix(G), (1/#G)·Σ_g d(q, g·y)² = (1/#G)·Σ_g d(g⁻¹·q, y)² = d(q, y)².
   - So b minimises d(·, y)² over Fix(G), and b = proj_(Fix(G))(y).
 
-*Needs:* 1.1, 2.2; CATZeroSpaces 3.3, 4.1, 4.2; Mathlib `IsIsometricSMul`, `isometry_smul`.
+*Needs:* 1.1, 2.2; CATZeroSpaces §§3.3, 4.1, 4.2; Mathlib `IsIsometricSMul`, `isometry_smul`.
 
 **Checks.**
 
@@ -222,7 +222,7 @@ Nested discs and half-planes in ℝ²; weighted means in ℝⁿ; the tripod; fin
 
 ### Dependencies
 
-2.1 uses 1.1 and CATZeroSpaces 2.1, 3.1 and 3.3. 2.2 uses 2.1 and CATZeroSpaces 3.2–3.4. 2.3 uses 1.1, 2.2 and CATZeroSpaces 3.3, 4.1 and 4.2.
+2.1 uses 1.1 and CATZeroSpaces §§2.1, 3.1 and 3.3. 2.2 uses 2.1 and CATZeroSpaces §§3.2–3.4. 2.3 uses 1.1, 2.2 and CATZeroSpaces §§3.3, 4.1 and 4.2.
 
 ## Layer 3: Busemann limits in squared form
 
@@ -298,13 +298,13 @@ Route:
   - Apply that bound to the pair (y, a·x): a²⟨x, y⟩ = ⟨a·y, a·x⟩ ≥ a⟨y, a·x⟩. So ⟨a·x, y⟩ ≤ a⟨x, y⟩ for a > 0. The case a = 0 is ⟨0, y⟩ = 0.
   - For a > 1 apply the case 1/a to a·x.
 - (c) The triangle inequality gives abs(‖x‖ − ‖y‖) ≤ d(x, y) ≤ ‖x‖ + ‖y‖.
-- (d) *Lipschitz bound.* Reshetnyak's inequality (CATZeroSpaces 1.3) for (z, 0, x, y) reads d(z, x)² + ‖y‖² ≤ ‖x‖² + d(y, z)² + 2‖z‖·d(x, y). That is ⟨z, y⟩ − ⟨z, x⟩ ≤ ‖z‖·d(x, y).
+- (d) *Lipschitz bound.* Reshetnyak's inequality (CATZeroSpaces §1.3) for (z, 0, x, y) reads d(z, x)² + ‖y‖² ≤ ‖x‖² + d(y, z)² + 2‖z‖·d(x, y). That is ⟨z, y⟩ − ⟨z, x⟩ ≤ ‖z‖·d(x, y).
 - (e) ⟨t·z, n⟩ = t⟨z, n⟩ by (b). So f_t(n) = (t²‖z‖² − d(n, t·z)²)/(2t) = ⟨z, n⟩ − ‖n‖²/(2t).
 - (d) *Concavity.* By (e) and 3.1(c), ⟨z, ·⟩ = b_γ is geodesically concave.
 
 Lean: `IsConeStructure` records the point 0 and the scaling as a function ℝ≥0 → X → X with the action laws 1·x = x and (ab)·x = a·(b·x) among its fields, so it carries the same data as a `MulAction` with the axioms above. `basedPairing` is the pairing, and `IsConeStructure.basedPairing_smul_smul` states (b).
 
-*Needs:* 1.1, 3.1; CATZeroSpaces 1.3, which Tau Ceti has as `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`; Mathlib `MulAction`, `NNReal`.
+*Needs:* 1.1, 3.1; CATZeroSpaces §1.3, which Tau Ceti has as `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`; Mathlib `MulAction`, `NNReal`.
 
 **Checks.**
 
@@ -341,12 +341,12 @@ Route: let m = p_(1/2)(x, y), so that d(x, m) = d(m, y) = d(x, y)/2.
 - (d) Midpoints are symmetric, and the midpoint of x and 0 is (1/2)·x by 4.1(a).
   - Scaling by a > 0 multiplies distances by a, so it maps metric midpoints to metric midpoints.
   - The midpoint of a·x and b·x is ((a + b)/2)·x, because d(a·x, c·x) = abs(a − c)·‖x‖.
-- (e) Busemann convexity (CATZeroSpaces 2.1) bounds d(m, m′) by half the right side.
+- (e) Busemann convexity (CATZeroSpaces §2.1) bounds d(m, m′) by half the right side.
 - (f) By (b), d(w, x ⊞ y)² = ‖w‖² + ‖x ⊞ y‖² − 2⟨w, x ⊞ y⟩ ≤ ‖w‖² − ‖x ⊞ y‖² ≤ 0.
 
 Lean: `IsBoxSum` says that a point is 2·m for a point m satisfying the inequality of 1.1(a) at time 1/2, and `IsConeStructure.basedPairing_add_le` states (b).
 
-*Needs:* 1.1, 4.1; CATZeroSpaces 2.1, which Tau Ceti has as `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace`.
+*Needs:* 1.1, 4.1; CATZeroSpaces §2.1, which Tau Ceti has as `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace`.
 
 **Checks.**
 
@@ -371,14 +371,14 @@ Let X be a CAT(0) metric space with a cone structure.
 Route:
 
 - (a) *First identity.* The points a·p, a ≥ 0, lie in K. By 4.1(b), d(z, a·p)² = ‖z‖² + a²‖p‖² − 2a⟨z, p⟩, and this is least at a = 1. If ‖p‖ > 0 its derivative vanishes there; if ‖p‖ = 0 both sides are 0.
-- (a) *Second inequality.* Expand the Pythagoras inequality d(z, p)² + d(p, u)² ≤ d(z, u)² of CATZeroSpaces 3.3 in norms and pairings. With the first identity it becomes ⟨z, u⟩ ≤ ⟨p, u⟩.
+- (a) *Second inequality.* Expand the Pythagoras inequality d(z, p)² + d(p, u)² ≤ d(z, u)² of CATZeroSpaces §3.3 in norms and pairings. With the first identity it becomes ⟨z, u⟩ ≤ ⟨p, u⟩.
 - (b) Put τ = t/(1 + t).
   - By 4.2(c), (d), x ⊞ t·v = (1 + t)·p_τ(x, v).
   - For 0 ≤ σ ≤ τ < 1, the point p_τ(x, v) lies on the segment from p_σ(x, v) to v at time (τ − σ)/(1 − σ), by 1.1(b).
-  - Busemann convexity (CATZeroSpaces 2.1) for the segments from p_σ(x, v) and from p_σ(y, v) to v gives d(p_τ(x, v), p_τ(y, v)) ≤ ((1 − τ)/(1 − σ))·d(p_σ(x, v), p_σ(y, v)).
+  - Busemann convexity (CATZeroSpaces §2.1) for the segments from p_σ(x, v) and from p_σ(y, v) to v gives d(p_τ(x, v), p_τ(y, v)) ≤ ((1 − τ)/(1 − σ))·d(p_σ(x, v), p_σ(y, v)).
   - Multiply by 1 + t = 1/(1 − τ).
 
-*Needs:* 1.1, 4.1, 4.2; CATZeroSpaces 2.1, 3.3.
+*Needs:* 1.1, 4.1, 4.2; CATZeroSpaces §§2.1, 3.3.
 
 **Checks.**
 
@@ -503,7 +503,7 @@ Real inner product spaces; the half-line; the tripod cone with infinite legs, wh
 
 ### Dependencies
 
-4.1 uses 1.1, 3.1 and CATZeroSpaces 1.3. 4.2 uses 1.1, 4.1 and CATZeroSpaces 2.1. 4.3 uses 1.1, 4.1–4.2 and CATZeroSpaces 2.1, 3.3. 4.4 and 4.5 use 4.1–4.2. 4.6 uses 4.1–4.2 and 4.4–4.5.
+4.1 uses 1.1, 3.1 and CATZeroSpaces §1.3. 4.2 uses 1.1, 4.1 and CATZeroSpaces §2.1. 4.3 uses 1.1, 4.1–4.2 and CATZeroSpaces §§2.1, 3.3. 4.4 and 4.5 use 4.1–4.2. 4.6 uses 4.1–4.2 and 4.4–4.5.
 
 ## Layer 5: Three inequalities
 
@@ -513,7 +513,7 @@ Let X be a pseudometric space with the quadrilateral inequality: for all w, x, y
 
 d(w, y)² + d(x, z)² ≤ d(w, x)² + d(x, y)² + d(y, z)² + d(z, w)².
 
-Every CAT(0) pseudometric space has this property, with no completeness, and so does every ultrametric space (CATZeroSpaces 1.3).
+Every CAT(0) pseudometric space has this property, with no completeness, and so does every ultrametric space (CATZeroSpaces §1.3).
 
 For q ≥ 0 and every map s ↦ x_s from {0, 1}^q to X:
 
@@ -531,7 +531,7 @@ Route: induction on q.
 
 Lean: `sum_dist_sq_compl_le`, with the quadrilateral inequality as a hypothesis. There a vertex s is the set of its coordinates equal to 1, so s̄ is its complement and s ⊕ e_i its symmetric difference with {i} (Mathlib `symmDiff`).
 
-*Needs:* CATZeroSpaces 1.3.
+*Needs:* CATZeroSpaces §1.3.
 
 **Checks.**
 
@@ -555,14 +555,14 @@ Route:
 
 - *The recursion.* Let a_k be the weighted average of d(m_k, b)² over (j_0, …, j_k), so a_0 = V. Put t = 1/(k + 2).
   - 1.1(a) at z = b gives d(b, m_(k+1))² ≤ (1 − t)·d(b, m_k)² + t·d(b, z_(j_(k+1)))² − t(1 − t)·d(m_k, z_(j_(k+1)))².
-  - Average over j_(k+1). The variance inequality at z = m_k bounds Σ_j w_j·d(m_k, z_j)² below by d(m_k, b)² + V. It holds for any minimiser b of G with no completeness: G is midpoint 1-strongly convex by the CN inequality, and CATZeroSpaces 3.2 gives the variance inequality for such a minimiser on a geodesic space.
+  - Average over j_(k+1). The variance inequality at z = m_k bounds Σ_j w_j·d(m_k, z_j)² below by d(m_k, b)² + V. It holds for any minimiser b of G with no completeness: G is midpoint 1-strongly convex by the CN inequality, and CATZeroSpaces §3.2 gives the variance inequality for such a minimiser on a geodesic space.
   - This gives a_(k+1) ≤ ((k + 1)/(k + 2))²·a_k + V/(k + 2)².
 - *Induction.* If a_k ≤ V/(k + 1), then a_(k+1) ≤ V·((k + 1) + 1)/(k + 2)² = V/(k + 2).
 - *Group orbits.* Take z_g = g·y with uniform weights. Then b = p by 2.3(c), and V = (1/#G)·Σ_g d(y, g⁻¹·p)² = d(y, p)².
 
 Lean: `sum_prod_mul_dist_sq_le` states the weighted bound, with b given as a minimiser and the inductive means given through the inequality of 1.1(a).
 
-*Needs:* 1.1, 2.2, 2.3; CATZeroSpaces 3.2.
+*Needs:* 1.1, 2.2, 2.3; CATZeroSpaces §3.2.
 
 **Checks.**
 
@@ -585,13 +585,13 @@ Here d(y, A) = d(y, proj_A(y)). When B is also closed and convex, d(y, B) = d(y,
 Route:
 
 - *A lemma.* For u, v ∈ X, d(u, proj_A(v))² ≤ d(u, proj_A(u))² + d(u, v)². To see it, put p = proj_A(u) and p′ = proj_A(v).
-  - The quadrilateral inequality (CATZeroSpaces 1.3) for (u, p, p′, v) gives d(u, p′)² + d(p, v)² ≤ d(u, p)² + d(p, p′)² + d(p′, v)² + d(v, u)².
-  - The Pythagoras inequality at v (CATZeroSpaces 3.3) gives d(v, p′)² + d(p′, p)² ≤ d(v, p)².
+  - The quadrilateral inequality (CATZeroSpaces §1.3) for (u, p, p′, v) gives d(u, p′)² + d(p, v)² ≤ d(u, p)² + d(p, p′)² + d(p′, v)² + d(v, u)².
+  - The Pythagoras inequality at v (CATZeroSpaces §3.3) gives d(v, p′)² + d(p′, p)² ≤ d(v, p)².
 - *Conclusion.* For v ∈ B, the point proj_A(v) lies in C, so the lemma at u = y gives d(y, C)² ≤ d(y, A)² + d(y, v)². Take the infimum over v ∈ B.
 
-Lean: `IsGeodesicallyConvexSet` restates the convexity of CATZeroSpaces 3.1, and `infDist_sq_le_add_of_nearest_mem` is the statement, with C given as a set containing every nearest point in A of a point of B.
+Lean: `IsGeodesicallyConvexSet` restates the convexity of CATZeroSpaces §3.1, and `infDist_sq_le_add_of_nearest_mem` is the statement, with C given as a set containing every nearest point in A of a point of B.
 
-*Needs:* CATZeroSpaces 1.3, 3.1, 3.3; Mathlib `Metric.infDist`.
+*Needs:* CATZeroSpaces §§1.3, 3.1, 3.3; Mathlib `Metric.infDist`.
 
 **Checks.**
 
@@ -608,16 +608,16 @@ Squares and cubes in ℝ and in ultrametric spaces; the ℓ¹ plane as a non-exa
 
 ### Dependencies
 
-5.1 uses CATZeroSpaces 1.3. 5.2 uses 1.1, 2.2, 2.3 and CATZeroSpaces 3.2. 5.3 uses CATZeroSpaces 1.3, 3.1 and 3.3.
+5.1 uses CATZeroSpaces §1.3. 5.2 uses 1.1, 2.2, 2.3 and CATZeroSpaces §3.2. 5.3 uses CATZeroSpaces §§1.3, 3.1 and 3.3.
 
 ## Layer 6: Products, rescaling and ultralimits
 
 ### 6.1 Finite products and rescaled spaces
 
 - (a) Let ι be a finite type and X_i CAT(0) metric spaces. Then the L² product `PiLp 2 X`, with d(x, y)² = Σ_i d(x_i, y_i)², is CAT(0). Its geodesic points are coordinatewise, and it is a Hadamard space if every X_i is.
-- (b) Let X be CAT(0) and c > 0. Then the rescaled space of X by c of LengthSpacesAndPointedLimitsDictionary 2.1 (a copy of X with distance c·d) is CAT(0), with the same geodesic points. It is a Hadamard space if X is, by the completeness statement of 2.1 there.
+- (b) Let X be CAT(0) and c > 0. Then the rescaled space of X by c of LengthSpacesAndPointedLimitsDictionary §2.1 (a copy of X with distance c·d) is CAT(0), with the same geodesic points. It is a Hadamard space if X is, by the completeness statement of 2.1 there.
 
-Real inner product spaces (`TauCeti.instIsCATZeroSpace`), binary L² products and convex subsets (CATZeroSpaces 6.1 and its remark) are imported, not restated.
+Real inner product spaces (`TauCeti.instIsCATZeroSpace`), binary L² products and convex subsets (CATZeroSpaces §6.1 and its remark) are imported, not restated.
 
 Route:
 
@@ -625,15 +625,15 @@ Route:
 - (a) *Geodesics.* The family of geodesic segments of the factors is a geodesic segment of the product, since d² = (s − t)²·Σ_i d(x_i, y_i)².
 - (a) *Midpoints.* A metric midpoint of the product is a metric midpoint in each coordinate. Let d_i be the coordinate distances of the two points and a_i, b_i those to the midpoint. Then Σ a_i² = Σ b_i² = d²/4 and d_i ≤ a_i + b_i. So d² ≤ Σ(a_i + b_i)² ≤ d², and equality forces a_i = b_i = d_i/2. The CN inequality is the sum of those of the factors.
 - (a) *Completeness.* `PiLp.completeSpace`.
-- (b) The identification with X is a dilation of ratio c (LengthSpacesAndPointedLimitsDictionary 2.1). So geodesic segments and metric midpoints correspond, and the CN inequality is homogeneous of degree 2 in the distance. The rescaled space is complete exactly when X is (2.1 there).
+- (b) The identification with X is a dilation of ratio c (LengthSpacesAndPointedLimitsDictionary §2.1). So geodesic segments and metric midpoints correspond, and the CN inequality is homogeneous of degree 2 in the distance. The rescaled space is complete exactly when X is (2.1 there).
 
-*Needs:* 1.1; CATZeroSpaces 6.1; LengthSpacesAndPointedLimitsDictionary 2.1; Mathlib `PiLp`, `PiLp.dist_eq_sum`, `PiLp.completeSpace`.
+*Needs:* 1.1; CATZeroSpaces §6.1; LengthSpacesAndPointedLimitsDictionary §2.1; Mathlib `PiLp`, `PiLp.dist_eq_sum`, `PiLp.completeSpace`.
 
 **Checks.**
 
 - *Euclidean space.* `PiLp 2` of n copies of ℝ is Euclidean ℝⁿ.
 - *Degenerate products.* For ι empty, the product is one point. For one factor it is isometric to that factor.
-- *The ℓ¹ product fails.* CATZeroSpaces 6.1 checks that the ℓ¹ product of two lines is not CAT(0). So the exponent 2 is needed.
+- *The ℓ¹ product fails.* CATZeroSpaces §6.1 checks that the ℓ¹ product of two lines is not CAT(0). So the exponent 2 is needed.
 - *Rescaling ℝ.* Rescaling ℝ by c is isometric to ℝ through x ↦ cx.
 
 (AAC26, MU/CAT0Ultralimits/MetricSpaceDist.lean.)
@@ -666,7 +666,7 @@ Route:
 
 Lean: `AdmissibleFamily` is the type of admissible families, the subtype of the product cut out by Mathlib `Filter.IsBoundedUnder` along 𝒰, and `exists_pseudoMetricSpace_admissibleFamily` states (a): some pseudometric on it is the 𝒰-limit of the rescaled distances.
 
-*Needs:* Mathlib `Ultrafilter`, `CountableInterFilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`; in the Checks only, base 11.4.
+*Needs:* Mathlib `Ultrafilter`, `CountableInterFilter`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `isCompact_iff_ultrafilter_le_nhds`, `tendsto_nhds_limUnder`, `Metric.complete_of_convergent_controlled_sequences`; in the Checks only, ContinuousRankLatticesAndFiltrations §11.4.
 
 **Checks.**
 
@@ -692,16 +692,16 @@ In the setting of 6.2:
 
 Route:
 
-- (a) *Well-defined.* The family (p_t(x_i, y_i)) is admissible, since d(o_i, p_t(x_i, y_i)) ≤ d(o_i, x_i) + d(x_i, y_i). Its class depends only on [x] and [y], by Busemann convexity (CATZeroSpaces 2.1).
+- (a) *Well-defined.* The family (p_t(x_i, y_i)) is admissible, since d(o_i, p_t(x_i, y_i)) ≤ d(o_i, x_i) + d(x_i, y_i). Its class depends only on [x] and [y], by Busemann convexity (CATZeroSpaces §2.1).
 - (a) *The inequality.* Multiply the inequality of 1.1(a) in each coordinate by s_i² and take 𝒰-limits. So the class satisfies 1.1(a) in X_𝒰 at every [z]. In particular CN points exist.
-- (a) *Conclusion.* X_𝒰 is complete by 6.2(b), and CATZeroSpaces 1.1 makes it CAT(0). The uniqueness in 1.1(a) identifies the geodesic points.
+- (a) *Conclusion.* X_𝒰 is complete by 6.2(b), and CATZeroSpaces §1.1 makes it CAT(0). The uniqueness in 1.1(a) identifies the geodesic points.
 - (b) *Scaling.* a·x is admissible, since d(a·x_i, 0_i) = a‖x_i‖. Its class depends only on [x], since d(a·x_i, a·y_i) = a·d(x_i, y_i). The three axioms pass to 𝒰-limits.
 - (b) *Formulas.* The norm and pairing are polynomials in distances.
 - (b) *Box sums.* The inequality of 1.1(a) at z = x_i gives d(x_i, m_i) ≤ d(x_i, y_i)/2, so (m_i) is admissible. Multiplying the inequality by s_i² and taking 𝒰-limits, as in (a), gives it at every [z]. The family (2·m_i) is the scaling of (m_i) and agrees with u on a member of 𝒰, so [u] = 2·[m] by 6.2(a). For Hadamard factors, the uniqueness in 1.1(a), applied in X_𝒰, makes [m] the midpoint of [x] and [y].
 
 Lean: `separationQuotient_admissibleFamily_hadamard` states (a) and `exists_isConeStructure_separationQuotient` states (b) without the two limit formulas, which follow from the distance formula; there the factors are metric spaces with cone structures, and box sums are the predicate `IsBoxSum`. Both take the pseudometric on the admissible families as a hypothesis tied to the 𝒰-limit, so they do not depend on how 6.2(a) is proved.
 
-*Needs:* 1.1, 4.1, 4.2, 6.2; CATZeroSpaces 1.1, 2.1.
+*Needs:* 1.1, 4.1, 4.2, 6.2; CATZeroSpaces §§1.1, 2.1.
 
 **Checks.**
 
@@ -718,7 +718,7 @@ Euclidean spaces as L² products; rescaled lines; the asymptotic cone of ℝ; pr
 
 ### Dependencies
 
-6.1 uses 1.1, CATZeroSpaces 6.1 and LengthSpacesAndPointedLimitsDictionary 2.1. 6.2 uses Mathlib's ultrafilters and separation quotients. 6.3 uses 1.1, 4.1–4.2, 6.2 and CATZeroSpaces 1.1 and 2.1.
+6.1 uses 1.1, CATZeroSpaces §6.1 and LengthSpacesAndPointedLimitsDictionary §2.1. 6.2 uses Mathlib's ultrafilters and separation quotients. 6.3 uses 1.1, 4.1–4.2, 6.2 and CATZeroSpaces §§1.1 and 2.1.
 
 ## Layer 7: The cone of L² filtrations
 
@@ -740,7 +740,7 @@ Route: write w = x ∗ y.
 - (b) Expand both sides of the CN inequality with base 5.1(c) and the identities above. Every term cancels except M(z, w) − M(z, x) − M(z, y).
 - (c) Base 8.3.
 
-*Needs:* base 3.3, 4.4, 5.1, 7.1, 7.2, 8.3.
+*Needs:* ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1, 7.1, 7.2, 8.3.
 
 **Checks.**
 
@@ -770,7 +770,7 @@ Route:
 
 Lean: `isCATZeroSpace_squareIntegrableFiltration` states (a) and `exists_isConeStructure_squareIntegrableFiltration` states (b), each for a metric on the L² filtrations given as a hypothesis equal to the distance of base 5.1. `constFiltration` is const_c and `filtrationDilation` is the dilation of base 3.3.
 
-*Needs:* 1.1, 1.2, 4.1, 4.2, 7.1; base 3.3, 4.4, 5.1, 5.3, 6.2, 6.4; in the Checks only, base 1.4(b) and Tau Ceti `TauCeti.FiniteMeasuredSets`.
+*Needs:* 1.1, 1.2, 4.1, 4.2, 7.1; ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1, 5.3, 6.2, 6.4; in the Checks only, ContinuousRankLatticesAndFiltrations §1.4(b) and Tau Ceti `TauCeti.FiniteMeasuredSets`.
 
 **Checks.**
 
@@ -810,7 +810,7 @@ The Hilbert space L² of a probability space; weighted flags and the vector buil
 
 ### Dependencies
 
-7.1 uses base 3.3, 4.4, 5.1, 7.1–7.2 and 8.3. 7.2 uses 1.1, 1.2, 4.1–4.2, 7.1 and base 3.3, 4.4, 5.1, 5.3, 6.2 and 6.4. 7.3 uses 4.2 and 7.1–7.2.
+7.1 uses ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1, 7.1–7.2 and 8.3. 7.2 uses 1.1, 1.2, 4.1–4.2, 7.1 and ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1, 5.3, 6.2 and 6.4. 7.3 uses 4.2 and 7.1–7.2.
 
 ## Layer 8: Functional calculus and maps of lattices
 
@@ -835,7 +835,7 @@ Route:
 - (e) d² = ∫ (s − max(−A, min(s, A)))² dμ_x ≤ ∫_(abs(s)>A) s² dμ_x, which tends to 0 by dominated convergence.
 - (f) x_a ≤ y_(a−δ) for every a. By base 4.3(c), ν_(x,y)([a, ∞) × (−∞, a − δ)) = rel(x_a, y_(a−δ)) = 0. The set {t < s − δ} is the union of these sets over rational a, so s − t ≤ δ for ν_(x,y)-almost every (s, t). Symmetrically t − s ≤ δ, and base 5.1(b) concludes.
 
-*Needs:* 4.2, 4.4, 7.2; base 3.2, 3.3, 4.3, 4.4, 5.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`; in the Checks only, base 6.4.
+*Needs:* 4.2, 4.4, 7.2; ContinuousRankLatticesAndFiltrations §§3.2, 3.3, 4.3, 4.4, 5.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`; in the Checks only, ContinuousRankLatticesAndFiltrations §6.4.
 
 **Checks.**
 
@@ -873,7 +873,7 @@ Route:
 - (d) Base 12.1: rank-preserving morphisms preserve rank and meets, and preserve the total mass, so they send ⊤ to ⊤.
 - (e) rel′(f(u), f(v)) ≤ val′(f(u)) − val′(f(u ⊓ v)) ≤ C·rel(u, v). So d² does not increase by more than the factor C.
 
-*Needs:* 1.1, 2.3, 7.2; base 1.3, 3.1, 3.4, 4.2, 5.1, 10.3, 12.1.
+*Needs:* 1.1, 2.3, 7.2; ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.4, 4.2, 5.1, 10.3, 12.1.
 
 **Checks.**
 
@@ -894,7 +894,7 @@ Functions of a random variable; the functional calculus of one flag as a flat se
 
 ### Dependencies
 
-8.1 uses 4.2, 4.4, 7.2 and base 3.2–3.3, 4.3, 4.4 and 5.1. 8.2 uses 1.1, 2.3, 7.2 and base 1.3, 3.1, 3.4, 4.2, 5.1, 10.3 and 12.1.
+8.1 uses 4.2, 4.4, 7.2 and ContinuousRankLatticesAndFiltrations §§3.2–3.3, 4.3, 4.4 and 5.1. 8.2 uses 1.1, 2.3, 7.2 and ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.4, 4.2, 5.1, 10.3 and 12.1.
 
 ## Layer 9: Opposite filtrations
 
@@ -924,7 +924,7 @@ Route:
 
 Lean: `supConv_eq_constFiltration_zero_iff` states (a).
 
-*Needs:* 7.2; base 4.2, 4.3, 7.1; Mathlib `Dense.exists_countable_dense_subset`.
+*Needs:* 7.2; ContinuousRankLatticesAndFiltrations §§4.2, 4.3, 7.1; Mathlib `Dense.exists_countable_dense_subset`.
 
 **Checks.**
 
@@ -965,7 +965,7 @@ Route:
 
 Lean: `integral_mul_add_integral_mul_eq_zero_iff` states (a) and (b) together: ⟨z, x⟩ + ⟨z, x′⟩ = 0 exactly when every value of z satisfies the join condition of (a). There the condition μ_x({a}) = 0 is written val(x_a) = val(⨆_(c>a) x_c), its form by base 1.3(b) and 4.2.
 
-*Needs:* 4.5, 7.2, 9.1; base 1.3, 3.2, 4.2, 4.3, 8.1; Mathlib `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion`; in the Checks only, base 7.2.
+*Needs:* 4.5, 7.2, 9.1; ContinuousRankLatticesAndFiltrations §§1.3, 3.2, 4.2, 4.3, 8.1; Mathlib `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion`; in the Checks only, ContinuousRankLatticesAndFiltrations §7.2.
 
 **Checks.**
 
@@ -988,7 +988,7 @@ Let (x_j, x′_j), j ∈ J, be opposite pairs in 𝔉(L), with D_j as in 9.2. Su
 
 Route: by 9.2(b) and (d), the hypothesis says x_k, x′_k ∈ E(x_j, x′_j) for all j, k. Then 4.6 gives K, and 9.2(d) translates its properties.
 
-*Needs:* 4.6, 9.2; in the Checks only, base 7.2.
+*Needs:* 4.6, 9.2; in the Checks only, ContinuousRankLatticesAndFiltrations §7.2.
 
 **Checks.**
 
@@ -1006,7 +1006,7 @@ X and −X in the measure algebra; the opposite pairs of a line in K² and their
 
 ### Dependencies
 
-9.1 uses 7.2 and base 4.2–4.3 and 7.1. 9.2 uses 4.5, 7.2, 9.1 and base 1.3, 3.2, 4.2–4.3 and 8.1. 9.3 uses 4.6 and 9.2.
+9.1 uses 7.2 and ContinuousRankLatticesAndFiltrations §§4.2–4.3 and 7.1. 9.2 uses 4.5, 7.2, 9.1 and ContinuousRankLatticesAndFiltrations §§1.3, 3.2, 4.2–4.3 and 8.1. 9.3 uses 4.6 and 9.2.
 
 ## Layer 10: Slope maximisers and the canonical filtration
 
@@ -1029,7 +1029,7 @@ Route:
 - *Equality.* Equality holds exactly when y_b ≤ S for almost every b > 0 and S ≤ y_b for almost every b ≤ 0. By monotonicity and left-continuity this is ⨆_(b>0) y_b ≤ S ≤ y_0.
 - *Uniqueness at non-atoms.* At a non-atom, val(⨆_(b>a) x_b) = val(x_a), and strict monotonicity gives equality.
 
-*Needs:* 7.2; base 3.2, 4.4, 8.1.
+*Needs:* 7.2; ContinuousRankLatticesAndFiltrations §§3.2, 4.4, 8.1.
 
 **Checks.**
 
@@ -1069,7 +1069,7 @@ Route:
 
 Lean: `IsClosedDegree` is the closedness condition, with the lim inf written as an eventual bound c − ε.
 
-*Needs:* base 1.3; Mathlib `Monotone.ae_differentiableAt`, `ConvexOn.continuousOn`.
+*Needs:* ContinuousRankLatticesAndFiltrations §1.3; Mathlib `Monotone.ae_differentiableAt`, `ConvexOn.continuousOn`.
 
 **Checks.**
 
@@ -1116,7 +1116,7 @@ Route: take h_a from 10.2.
 
 Lean: `oneStepFiltration` is 1_S, and `filtrationPairing` is the pairing of 7.2 written through distances to const_0. `existsUnique_canonicalFiltration` states (b) with the bound of (c), and `degreeIntegral_le_mul_of_canonical` states the converse of (c).
 
-*Needs:* 4.1, 7.2, 10.1, 10.2; base 1.3, 3.1, 3.2, 4.3, 8.1; Mathlib `MeasureTheory.lintegral_iSup`, `AntitoneOn.integral_le_sum`, `AntitoneOn.sum_le_integral`; in the Checks only, Tau Ceti `TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries`.
+*Needs:* 4.1, 7.2, 10.1, 10.2; ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 4.3, 8.1; Mathlib `MeasureTheory.lintegral_iSup`, `AntitoneOn.integral_le_sum`, `AntitoneOn.sum_le_integral`; in the Checks only, Tau Ceti `TauCeti.RankDegree.DegreeMaxAttained.existsUnique_isHNSeries`.
 
 **Checks.**
 
@@ -1174,7 +1174,7 @@ const_c as the canonical filtration of c·val; the rank-two example with slopes 
 
 ### Dependencies
 
-10.1 uses 7.2 and base 3.2, 4.4 and 8.1. 10.2 uses base 1.3. 10.3 uses 4.1, 7.2, 10.1–10.2 and base 1.3, 3.1, 3.2, 4.3 and 8.1. 10.4 uses 10.3.
+10.1 uses 7.2 and ContinuousRankLatticesAndFiltrations §§3.2, 4.4 and 8.1. 10.2 uses ContinuousRankLatticesAndFiltrations §1.3. 10.3 uses 4.1, 7.2, 10.1–10.2 and ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 3.2, 4.3 and 8.1. 10.4 uses 10.3.
 
 ## Downstream consumers
 
@@ -1200,7 +1200,7 @@ This roadmap owns:
   - fixed sets, fixed points near an orbit, and orbit barycentres as projections;
 - metric cone structures on CAT(0) spaces: their pairing, box sum, projections onto scaling-stable sets, flat sets, opposite pairs, cancellation sets, and flat sets through compatible opposite pairs;
 - three inequalities: the cube inequality in spaces with the quadrilateral inequality, inductive means, and projections onto three sets;
-- finite L² products, which extend the binary product of CATZeroSpaces 6.1 to finite families and identify their geodesic points, and the CAT(0) property of rescaled spaces; rescaled ultralimits of pointed pseudometric spaces along any ultrafilter, with their completeness for countably incomplete ultrafilters or complete factors; ultralimits of Hadamard spaces and of cones;
+- finite L² products, which extend the binary product of CATZeroSpaces §6.1 to finite families and identify their geodesic points, and the CAT(0) property of rescaled spaces; rescaled ultralimits of pointed pseudometric spaces along any ultrafilter, with their completeness for countably incomplete ultrafilters or complete factors; ultralimits of Hadamard spaces and of cones;
 - in the space of L² filtrations of a continuous rank lattice:
   - the cone structure of the cone theorem, with its box sum and pairing (7.2(b)), and superadditivity of the mixed moment;
   - functional calculus and maps of lattices;
@@ -1218,7 +1218,7 @@ Stated elsewhere and used here, not restated:
   - geodesic segments and geodesic spaces;
   - Busemann functions of isometric rays;
   - convexity of the squared distance along geodesics;
-  - Reshetnyak's inequality and Busemann convexity, the statements of CATZeroSpaces 1.3 and 2.1;
+  - Reshetnyak's inequality and Busemann convexity, the statements of CATZeroSpaces §§1.3 and 2.1;
   - quadratic Fréchet barycentres of finite weighted families and their uniqueness in CAT(0) spaces.
 - *CATZeroSpaces:*
   - the midpoint characterisation (1.1);
@@ -1280,8 +1280,8 @@ Not in this roadmap:
 ### From Tau Ceti
 
 - `TauCeti/Topology/MetricSpace/CATZero.lean`: `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment.dist_sq_le` (for a geodesic segment from x to y, every z and t ∈ [0, 1], d(z, γ(t))² ≤ (1 − t)·d(z, x)² + t·d(z, y)² − t(1 − t)·d(x, y)²), `TauCeti.instIsCATZeroSpace`. Used throughout and in 6.1.
-- `TauCeti/Topology/MetricSpace/CATZero.lean`: `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` (Reshetnyak's inequality d(x₁, x₃)² + d(x₂, x₄)² ≤ d(x₂, x₃)² + d(x₄, x₁)² + 2·d(x₁, x₂)·d(x₃, x₄) on a CAT(0) space), the statement of CATZeroSpaces 1.3, used in 4.1.
-- `TauCeti/Topology/MetricSpace/CATZero/Geodesic.lean`: `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` (for geodesic segments γ from x to y and σ from x′ to y′ and t ∈ [0, 1], d(γ(t), σ(t)) ≤ (1 − t)·d(x, x′) + t·d(y, y′)), the statement of CATZeroSpaces 2.1, used in 4.2.
+- `TauCeti/Topology/MetricSpace/CATZero.lean`: `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` (Reshetnyak's inequality d(x₁, x₃)² + d(x₂, x₄)² ≤ d(x₂, x₃)² + d(x₄, x₁)² + 2·d(x₁, x₂)·d(x₃, x₄) on a CAT(0) space), the statement of CATZeroSpaces §1.3, used in 4.1.
+- `TauCeti/Topology/MetricSpace/CATZero/Geodesic.lean`: `TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace` (for geodesic segments γ from x to y and σ from x′ to y′ and t ∈ [0, 1], d(γ(t), σ(t)) ≤ (1 − t)·d(x, x′) + t·d(y, y′)), the statement of CATZeroSpaces §2.1, used in 4.2.
 - `TauCeti/MeasureTheory/Measure/FrechetMean/Basic.lean`: `TauCeti.IsFrechetBarycenter`; `TauCeti/MeasureTheory/Measure/FrechetMean/Selection.lean`: `TauCeti.isFrechetBarycenter_sum_smul_dirac_iff` (the Fréchet barycentres of Σ_j w_j·δ_(y_j) at a finite exponent p are the minimisers of Σ_j w_j·d(·, y_j)^p); `TauCeti/MeasureTheory/Measure/FrechetMean/CATZero.lean`: `TauCeti.subsingleton_frechetBarycenters_two` (on a CAT(0) metric space a nonzero measure has at most one quadratic Fréchet barycentre). Used in 2.2.
 - `TauCeti/Topology/MetricSpace/CATZero/Geodesic.lean`: `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace` (two geodesic segments with the same ends in a CAT(0) metric space agree on [0, 1]), cited in 1.1(b).
 - `TauCeti/Topology/MetricSpace/Length.lean`: `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSpace`, used in the Conventions and 1.1.
