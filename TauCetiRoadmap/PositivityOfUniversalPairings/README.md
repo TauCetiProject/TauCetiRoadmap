@@ -43,8 +43,13 @@ The headline theorems are these.
   dominated form, the tensor complexity is complex-valued, and the change of the gluing number
   under a fibre slip is misstated. The cusped case of the length-spectrum rigidity lemma, whose
   published proof treats every arc as orthogeodesic, is proved after adding a theta-function term
-  for the cusp shapes. Two counting steps of the Seifert fibred Lemma Schema have no complete
-  argument in the literature or here and are targets with routes.
+  for the cusp shapes. The published Seifert fibred complexity fails its Lemma Schema, and with it
+  the published Theorem 3.20: two manifolds built from the same Seifert fibred piece with its
+  frontier annuli paired differently glue to a manifold with fewer JSJ tori than either double, a
+  failure of the proof and not of Theorem A. The roadmap replaces the torus counts by counts of JSJ
+  tori by the types of their adjacent pieces and proves the averaging of the base orbifold term;
+  three steps of the corrected Lemma Schema, on the JSJ tori, the Euler genus term and the
+  equality case, have no complete argument and are targets with routes.
 - *Hyperbolic gluing rigidity.* If `(A, S)` and `(B, S)` are pared acylindrical, the complexity
   made of minus the volume, the number of cusps, theta functions of the cusp shapes and the real
   length spectrum is strictly larger on one of the doubles `AA`, `BB` than on `AB`, unless
@@ -603,7 +608,8 @@ Calegari–Freedman–Walker's `c₃` still agree.
 Assume a function `c_p : Ṗ → O_p` with `c_p(M̄) = c_p(M)` and the property `(PC)`: for distinct
 connected, orientable, irreducible `(A, S)`, `(B, S)` with `S` nonempty, incompressible and
 without sphere components, `c_p(AB) < max(c_p(AA), c_p(BB))` (the conclusion of
-Calegari–Freedman–Walker's Theorem 3.20; `AB`, `AA`, `BB` lie in `Ṗ` by
+Calegari–Freedman–Walker's Theorem 3.20, which is false for their prime complexity and is proved
+here for a corrected one; `AB`, `AA`, `BB` lie in `Ṗ` by
 CharacteristicSubmanifoldsOfThreeManifolds §3.1). Prove that `c = (c₀, c₁, c₂, c₃)` is then
 diagonally dominant for every closed oriented surface `S` (Calegari–Freedman–Walker, Theorem 3.27
 and the end of §3.4). Route, for pairs indistinguishable by `C₀`, `C₁`, `C₂`, so that the
@@ -693,7 +699,7 @@ manifold, closed with vanishing Euler number, must be added to them.
 - *Two fiberings of `K̃`.* `K̃` fibres over the disc with two cone points of order `2` and over the
   Möbius band, with boundary fibre slopes at distance `1`; as a piece only the first is used.
 
-### 8.2 The complexity `c_S`
+### 8.2 The complexity `c_S♯`
 
 Write `eg(Q)` for the Euler genus of the underlying surface of an orbifold `Q`: `2g` for an
 orientable surface of genus `g`, the number of cross-caps for a nonorientable one, and `o(Q)` for
@@ -701,16 +707,27 @@ orientable surface of genus `g`, the number of cross-caps for a nonorientable on
 a sufficiently large oriented Seifert fibred `X` over the orbifold `Q` (Calegari–Freedman–Walker,
 Definition 4.19, with `o` added), with `#sing` the list over a fixed enumeration of
 `(ℚ/ℤ ∖ 0)/±1` of the pairs (number of singular fibres of type `±α/β`, minus the absolute
-difference of the numbers of type `α/β` and `−α/β`), `−∞` on other pieces; and
-`c_S(X) = (m, −m', Σ −χ°(Q_i), Σ eg(Q_i), n, desc{c_CS(X_i)})` for closed irreducible `X`
-(Definition 4.20, with the Euler genus in place of the genus), with `m` the maximal number of
-disjoint non-parallel incompressible tori (CharacteristicSubmanifoldsOfThreeManifolds §3.2) and
-`m'` the number of JSJ tori. Then `c_CS` determines the unoriented Seifert invariants of a piece
-up to the Euler number. On orientable bases the Euler genus is twice the genus, so the
-comparisons of Calegari–Freedman–Walker between orientable bases are unchanged.
+difference of the numbers of type `α/β` and `−α/β`), `−∞` on other pieces. For a closed
+irreducible `X` with Seifert fibred JSJ pieces `X_1, …, X_n` over orbifolds `Q_1, …, Q_n`, let
+`t_HH`, `t_SH` and `t_SS` be the numbers of JSJ tori of `X` with a Seifert fibred piece on neither
+side, on exactly one side, and on both sides, a torus with the same piece on both sides counting
+by the type of that piece, and define
 
-*Needs:* CharacteristicSubmanifoldsOfThreeManifolds §3.2; SeifertFiberedSpaces §§1.2,
-3.1–3.4.
+`c_S♯(X) = (Σ −χ°(Q_i), t_HH, t_SH, Σ eg(Q_i), −t_SS, n, desc{c_CS(X_i)})`.
+
+Calegari–Freedman–Walker's `c_S = (m, −m', Σ −χ°(Q_i), Σ genus(Q_i), n, desc{c_CS(X_i)})`
+(Definition 4.20), with `m` the maximal number of disjoint non-parallel incompressible tori and
+`m'` the number of JSJ tori, does not satisfy their Lemma 4.22, the Lemma Schema it is built for.
+`c_S♯` drops `m`, splits the JSJ tori by the types of their adjacent pieces, places these counts
+after `Σ −χ°`, and uses the Euler genus in place of the genus. The three counts are intrinsic and
+invariant under orientation reversal. Then `c_CS` determines the unoriented Seifert invariants of
+a piece up to the Euler number. On orientable bases the Euler genus is twice the genus, so the
+comparisons of Calegari–Freedman–Walker between orientable bases are unchanged. Two copies of
+`F × I`, for `F` of negative Euler characteristic, may glue to a hyperbolic mapping torus, below
+the doubles `F × S¹` at `Σ −χ°`, so `c_S♯` still has to precede the hyperbolic complexity, as
+Calegari–Freedman–Walker's Remark 4.23 requires.
+
+*Needs:* SeifertFiberedSpaces §§1.2, 3.1–3.4.
 
 **Checks.**
 - *Orientation invariance.* `c_CS(X̄) = c_CS(X)`: reversing orientation negates singular fibre
@@ -723,21 +740,21 @@ comparisons of Calegari–Freedman–Walker between orientable bases are unchang
 ### 8.3 Exceptional closed pieces
 
 Prove that the pieces outside the corrected big centre theorem, `T² × I`, `T³`, `M(−2, 0; )` and
-the Hantzsche–Wendt manifold, satisfy the alternative `c_S(AB) < max(c_S(AA), c_S(BB))` or
+the Hantzsche–Wendt manifold, satisfy the alternative `c_S♯(AB) < max(c_S♯(AA), c_S♯(BB))` or
 `A = B` relative to `S` when they arise in `AA`, `AB` or `BB` from gluings along `S`
 (Calegari–Freedman–Walker assert this in the proof of Lemma 4.22). By
 CharacteristicSubmanifoldsOfThreeManifolds §6.4, with Convention 4.18 a proper `T² × [0, 1]` lies
 in `A_I` and a torus component of `S` bounding an acylindrical piece has its collar in `A_F`; so
 the closed Euclidean components arise from two families of gluings, each compared through the
-terms `−m'`, `Σ eg`, `o`, `−|e|` of §8.2 (all of them have `m = 1` and `χ° = 0`):
+terms `Σ eg`, `o`, `−|e|` of §8.2 (all of them have `Σ −χ° = 0` and `t_HH = t_SH = 0`):
 
-- `A = B = T² × [0, 1]` with `S` both ends, the end identifications differing by `φ ∈ GL(2, ℤ)`:
-  `AA = BB = T³` over the torus (`eg = 2`, `o = 1`, `e = 0`) and `AB` the torus bundle with
-  monodromy `φ`. For `φ = −I` it is `M(−2, 0; )` over the Klein bottle, below at `o`; for `φ` of
-  order `3`, `4` or `6` it is fibred over `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`, below at
-  `eg = 0`; for `φ` parabolic it is a Nil manifold, over the torus with `e ≠ 0` (below at `−|e|`)
-  or over the Klein bottle (below at `o`); for `φ` Anosov it is a Sol manifold with one JSJ torus,
-  below at `−m'`; and `φ = I` exactly when `A = B` relative to `S`.
+- `A = B = T² × [0, 1]` with `S` both ends, the end identifications differing by `φ ∈ GL(2, ℤ)`: `AA
+  = BB = T³` over the torus (`eg = 2`, `o = 1`, `e = 0`) and `AB` the torus bundle with monodromy
+  `φ`. For `φ = −I` it is `M(−2, 0; )` over the Klein bottle, below at `o`; for `φ` of order `3`,
+  `4` or `6` it is fibred over `S²(3, 3, 3)`, `S²(2, 4, 4)` or `S²(2, 3, 6)`, below at `eg = 0`; for
+  `φ` parabolic it is a Nil manifold, over the torus with `e ≠ 0` (below at `−|e|`) or over the
+  Klein bottle (below at `o`); for `φ` Anosov it is a Sol manifold with one JSJ torus and one piece
+  `T² × I` over the annulus, below at `Σ eg = 0`; and `φ = I` exactly when `A = B` relative to `S`.
 - `A = B = K̃` with `S = ∂K̃`, the identifications differing by `φ`, with `f₁`, `f₂` the boundary
   fibre slopes of the fiberings over `D²(2, 2)` and the Möbius band: `AA = BB = M(−2, 0; )` over the
   Klein bottle (`eg = 2`, `o = 0`, `e = 0`). If `φ(f₁) = ±f₁`, `AB` fibres over `S²(2, 2, 2, 2)`,
@@ -745,7 +762,8 @@ terms `−m'`, `Σ eg`, `o`, `−|e|` of §8.2 (all of them have `m = 1` and `χ
   Klein bottle by §8.1; then `φ` extends over `K̃` and `A = B`); if `φ(f₁) = ±f₂` or `φ(f₂) = ±f₁`,
   `AB` fibres over `P²(2, 2)` and is the Hantzsche–Wendt manifold when its Euler number vanishes,
   below at `eg = 1`; if `φ(f₂) = ±f₂`, `AB` fibres over the Klein bottle, below at `−|e|` unless `e
-  = 0`, when `φ` extends over `K̃`; otherwise `AB` has one JSJ torus, below at `−m'`.
+  = 0`, when `φ` extends over `K̃`; otherwise `AB` has one JSJ torus between two pieces
+  `K̃` over `D²(2, 2)`, below at `Σ eg = 0`.
 
 Gluings of these with further pieces are not Euclidean. *(Proof not in the
 literature: the Euclidean comparisons with the Hantzsche–Wendt manifold and the identification of
@@ -762,67 +780,150 @@ the gluings `φ` with `e = 0` as those extending over `K̃`.)*
   number `0`, `AB` is the Hantzsche–Wendt manifold over `P²(2, 2)` (SeifertFiberedSpaces §5.2,
   Checks), with `eg = 1` against `eg = 2` for the doubles `M(−2, 0; )` over the Klein bottle.
 - *An Anosov gluing.* With `[[2, 1], [1, 1]]` in place of `−I`, `AB` is a Sol torus bundle with one
-  JSJ torus, `m' = 1` against `0` for `T³`.
+  JSJ torus and one piece `T² × I` over the annulus, `Σ eg = 0` against `2` for `T³`.
 
-### 8.4 The Lemma Schema for `c_S`
+### 8.4 The Lemma Schema for `c_S♯`
 
-Prove the Lemma Schema for `c_S` (Calegari–Freedman–Walker, Lemma 4.22) in this form: for `(A, S)`,
-`(B, S)` with `A`, `B` irreducible and `S` incompressible, either `c_S(AB) < max(c_S(AA), c_S(BB))`,
-or the three values agree, `S ∩ A_S = S ∩ B_S`, and the components of `A_S` and `B_S` meeting `S`
-correspond, corresponding components being homeomorphic relative to `S` up to *fibre slips*,
-regluings along their frontier tori by fibre-preserving homeomorphisms (Calegari–Freedman–Walker,
-Definition 6.14). Route: Calegari–Freedman–Walker's proof, with its multiplicity comparisons for
-pieces done by the lexicographic comparison lemma of §1.3, the count `m` by
-CharacteristicSubmanifoldsOfThreeManifolds §3.2, the compatibility of the relative and closed
-decompositions by CharacteristicSubmanifoldsOfThreeManifolds §6.6, the Gauss–Bonnet identity in
-the corrected form `χ(S ∩ X_h) = n · χ°(Q)` for a piece `X_h` meeting `S` horizontally in `n`
-sheets, and the closed Euclidean pieces by §8.3.
+Prove the Lemma Schema for `c_S♯` (Calegari–Freedman–Walker, Lemma 4.22, for `c_S♯` in place of
+their `c_S`) in this form: for `(A, S)`, `(B, S)` with `A`, `B` irreducible and `S`
+incompressible, either `c_S♯(AB) < max(c_S♯(AA), c_S♯(BB))`, or the three values agree,
+`S ∩ A_S = S ∩ B_S`, and the components of `A_S` and `B_S` meeting `S` correspond, corresponding
+components being homeomorphic relative to `S` up to *fibre slips*, regluings along their frontier
+tori by fibre-preserving homeomorphisms (Calegari–Freedman–Walker, Definition 6.14). Route:
+Calegari–Freedman–Walker's proof, with its multiplicity comparisons for pieces done by the
+lexicographic comparison lemma of §1.3, the compatibility of the relative and closed
+decompositions by CharacteristicSubmanifoldsOfThreeManifolds §6.6, the closed Euclidean pieces
+by §8.3, and the following steps, of which the first two are proved here and the other three are
+open.
+
+- *Free pieces.* The Seifert fibred pieces of `A` and `B` disjoint from `S` enter `AB` once and
+  the doubles twice, and a free piece keeps its neighbours in `AB`, since atoroidal acylindrical
+  pieces are never absorbed into Seifert fibred pieces (enclosing and gluing,
+  CharacteristicSubmanifoldsOfThreeManifolds §§6.3, 6.6).
+- *The base orbifold term* (proved).
+  - *Definition.* For a Seifert fibred `W ⊂ A` over `Q_W` meeting `S` in vertical annuli and tori,
+    with `a_W` annuli, set `κ(W) = −χ°(Q_W) + a_W/2`.
+  - *Additivity.* Cutting `Q_W` along `r` disjoint arcs with ends on the arcs of `∂Q_W` in `S`
+    gives pieces `p` with `χ°(Q_W) = Σ χ°(p) − r` and `Σ a_p = a_W + 2r`, so `κ` is additive;
+    cutting along closed curves changes neither side.
+  - *Sign.* A piece `p` cut off by essential arcs has `κ(p) ≥ 0`, with equality only for a
+    rectangle with two arcs in `S` and no cone point, a disc with one cone point of order `2` and
+    one arc in `S` (a `D(2)` cap), and an annulus or Möbius band without cone points or arcs in
+    `S`. `κ < 0` only for a disc with one arc in `S` and no cone point, whose cutting arc is
+    inessential, and a disc with at most one cone point bounded by a closed curve, whose torus is
+    compressible.
+  - **Lemma.** `Σ −χ°(AB) ≤ (Σ −χ°(AA) + Σ −χ°(BB))/2`, with equality exactly when (H) every
+    piece `X_h` of `AB` meeting `S` horizontally has two sheets and
+    `−χ(S ∩ X_h) = −χ(S ∩ A_I) = −χ(S ∩ B_I)`, so that these surfaces agree up to annuli, and (V)
+    for every component `Z` of `A_F` (or `B_F`) meeting `S`, the parts in `A` (or `B`) of the
+    vertical Seifert fibred pieces of `AB` cover `Q_Z` up to pieces with `κ = 0`. Such parts lie
+    in components of `A_F`, in Euclidean components of `A_I`, or in hyperbolic components `F × I`
+    of `A_I` as `N(γ) × I` or its twisted form over a one-sided curve `γ`, where `κ = 0`.
+  - *Proof, vertical pieces.* A vertical piece `Y` of `AB` is cut by `S ∩ Y` into parts `W` in `A`
+    and in `B`, each annulus of `S ∩ Y` bounding one part on each side, so
+    `−χ°(Q_Y) = Σ_{W ⊂ Y} κ(W)` (Calegari–Freedman–Walker, (4.3.1), with each annulus shared
+    `½ + ½`). Each `W` has essential frontier, so by enclosing
+    (CharacteristicSubmanifoldsOfThreeManifolds §6.3) it is isotopic into a component of `A_S` as
+    listed in (V), its fibres matching on the annuli of `S`, which are fibred by their cores. By
+    additivity and the sign of the leftover pieces, the parts in a component `Z` of `A_F` have
+    total `κ` at most `κ(Z)`, while in `AA` each part is a whole `Z` and the doubles give exactly
+    `2 Σ_Z κ(Z)`, merging of doubled pieces being harmless by additivity.
+  - *Proof, horizontal pieces.* A horizontal piece `Y` of `AB` has `χ(S ∩ Y) = n_Y · χ°(Q_Y)` with
+    `n_Y ≥ 2` sheets (the Gauss–Bonnet identity), and `S ∩ Y` is an essential subsurface of both
+    `S ∩ A_I` and `S ∩ B_I` by enclosing, on which `−χ` is monotone. So these pieces give at most
+    `min(−χ(S ∩ A_I), −χ(S ∩ B_I))/2`, against `−χ(S ∩ A_I)/2` and `−χ(S ∩ B_I)/2` for the
+    doubles, which have two sheets.
+- *The JSJ tori* (open).
+  - *Target.* When `Σ −χ°` ties, prove `t_HH(AB)` and `t_SH(AB)` at most the averages for the
+    doubles, with equality only if no leftover piece with `κ = 0` occurs in (V) and every chain
+    of frontier annuli crossing `S` has length `2`, that is, every JSJ torus of `AB` crossing `S`
+    meets it in two circles.
+  - *Leftovers are excluded, not bounded.* A leftover cut off inside a component `Z` of `A_F`
+    creates, through its cutting arcs, JSJ tori of `AB` with a Seifert fibred piece on one side,
+    which `AA` lacks since `Z` is whole in its double, so leftovers raise `t_SH(AB)`.
+  - *Known.* Free tori and torus components of `S` average exactly, and chains have length at
+    least `2`.
+  - *Caps.* The cutting annulus `c` of a `D(2)` cap is completed in `AB` by an annulus `b` of `B`
+    with `∂b = ∂σ_c`, `σ_c` the annulus of the cap in `S`. Then `b ∪ σ_c` bounds, alone or with a
+    push-off, a Seifert pair `T² × I` or solid torus in `B` containing `σ_c`, so by enclosing
+    `σ_c ⊂ S ∩ B_S` up to isotopy, and the annuli of caps in `S` never face `B_C`. The same
+    argument is the route for rectangles.
+  - *Remaining cases.* A leftover facing a horizontal `I`-bundle of `B_S`, a cap also being the
+    twisted `I`-bundle over the Möbius band and able to merge horizontally; and the hyperbolic
+    `I`-bundle case of (V), whose shape is `A_I = F × I`, `B_I = F' × I` with `F' = F ∖ N(γ)` and
+    a component `Z_B` of `B_F` on `N(γ) × ∂I`, which ties `Σ −χ°` on average and is decided there
+    unless `κ(Z_B) = 0`.
+  - *A tool for merges* of components of `A_F` through components of `B_F` along annuli: no
+    product `annulus × I`, in `A_I` or a complementary product region, joins a frontier annulus of
+    `A_F` to another frontier annulus of `A_F` or of a product `I`-bundle, since the union would
+    be a Seifert JS pair, against the minimality of the essential frontier
+    (CharacteristicSubmanifoldsOfThreeManifolds §6.2, with parallel components identified).
+- *The Euler genus* (open). Each Seifert fibred piece has `eg = 2 − χ − b` for its underlying
+  surface with `b` boundary circles, `Σ b = t_SH + 2t_SS`, and `χ = χ° + C` summed over the pieces,
+  with `C = Σ (1 − 1/q)` over the cone points, so
+  `Σ eg = 2(n − t_SS) − t_SH − Σ χ° − C`. With `Δ` the value on `AB` minus the average of the
+  doubles and the earlier terms tied, prove `2Δ(n − t_SS) ≤ ΔC`, and `Δt_SS ≥ 0` when `Σ eg` ties.
+  A `D(2)` cap left over in (V) loses a cone point of order `2` in `AB` and raises `Σ eg(AB)` by `½`
+  per cap, which is why the previous step must exclude caps.
+- *The equality case* (open). Prove that equality in all terms gives the conclusion: with no
+  leftovers and every chain of length `2`, a piece of `B_S` containing one annulus of `S` of a
+  piece of `A_S` contains all of them, by walking along the chains, so the components meeting `S`
+  correspond; with (H) and the hyperbolic `I`-bundle case of (V), `S ∩ A_S = S ∩ B_S`; and
+  corresponding components, with equal `c_CS` by §1.3, are homeomorphic relative to `S` up to
+  fibre slips.
 
 Calegari–Freedman–Walker's Lemma 4.22 concludes `(A_S, S_S) = (B_S, S_S)` in `Ṁ(S_S)`, which is
 not well formed: `A_S` has frontier off `S`, so it is not an element of `Ṁ(S_S)`. The statement
-above is what their proof can give. Its step comparing free pieces by their multiplicities in the
-doubles fails: `c_S` is invariant under orientation reversal and under fibre slips, so for
-`A = A₀ ∪_T X` and `B = A₀ ∪_T X̄`, with `X` a chiral free Seifert piece glued to `A₀` along a JSJ
-torus `T` disjoint from `S` by maps related by the reflection, `c_CS(X̄) = c_CS(X)`, `AB` contains
-`X` twice where `AA` contains `X ⊔ X̄`, and all three values of `c_S` agree. Both ambiguities, the
-orientation of free pieces and fibre slips, are left to the assembly complexity
-(Calegari–Freedman–Walker, §6). The proof also leaves two steps to be written, each a target here
-with no complete argument:
+above is what a proof can give. Their Lemma 4.22 is false for their `c_S` (first Check), and with
+it their Theorem 3.20 for `c_p = (c_S, c_h, c_a)`, whose hypotheses the pair of that Check meets.
+Theorem A is not refuted: their proof of Theorem 3.27 applies Theorem 3.20 only to pairs on which
+`c₀`, `c₁` and `c₂` agree, and whether some such pair defeats their `c_S` is not decided here. The
+mechanism that fails is the claim of their §6.1 that every JSJ torus crossing `S` meets it in two
+circles. Their step comparing free pieces by their multiplicities in the doubles fails as well:
+`c_S♯` is invariant under orientation reversal and under fibre slips, so for `A = A₀ ∪_T X` and
+`B = A₀ ∪_T X̄`, with `X` a chiral free Seifert piece glued to `A₀` along a JSJ torus `T` disjoint
+from `S` by maps related by the reflection, `c_CS(X̄) = c_CS(X)`, `AB` contains `X` twice where
+`AA` contains `X ⊔ X̄`, and all three values of `c_S♯` agree. Both ambiguities, the orientation of
+free pieces and fibre slips, are left to the assembly complexity (Calegari–Freedman–Walker, §6).
+The framing of the glued annuli of (4.3.1) as a step taken after the equalities
+`S ∩ A_F = S ∩ B_F` is circular, since the base orbifold term is what produces them; the Lemma
+above needs no such equality. *(Proof not in the literature: the statement as corrected, the
+complexity `c_S♯`, the counterexample, the Euler genus and orientability terms and the base
+orbifold Lemma; the steps on the JSJ tori, the Euler genus and the equality case are open.)*
 
-- *the torus counts* `m` *and* `m'`. The Lemma Schema needs `m(AB) ≤ (m(AA) + m(BB))/2`, with
-  equality with the maximum only if `m(AA) = m(BB)`, and the same for `−m'` when the values of `m`
-  agree. Route: put a maximal family of disjoint non-parallel incompressible tori of `AB` in
-  minimal position with `S`, with `t_A`, `t_B` tori inside `A`, `B` and `c` tori crossing `S`,
-  each crossing torus meeting `A` in annuli; doubling the tori and annuli on the side of `A`
-  gives `2t_A` tori and at least `c` crossing tori in `AA`, and likewise in `BB`, so that
-  `2m(AB) ≤ m(AA) + m(BB)` once the doubled tori are shown to be pairwise non-parallel. They can
-  be parallel, through torus components of `S` and through product `I`-bundles of `A_I` whose
-  two frontier annuli double to parallel tori, so the count has to be made by parallelism classes,
-  and the inequality for classes is the open point;
-- *the glued annuli in the* `Σ −χ°` *term* (Calegari–Freedman–Walker, (4.3.1)). The step is
-  taken after the equalities `S ∩ A_I = S ∩ B_I` and `S ∩ A_F = S ∩ B_F`, with fibres, which the
-  `χ°` and Euler genus terms give. Route: count the vertical annuli of `A_F` and `B_F` on `S` by
-  parallelism classes in the doubles; form the overlap graph on the annulus components of
-  `S ∩ A_F` and `S ∩ B_F`, joined when they meet; show that its components are single edges,
-  since a gap annulus between two overlaps would lie in an `I`-bundle over an annulus with
-  frontier parallel to frontier annuli of `B_F`, against the frontier property of `Σ_CFW`
-  (CharacteristicSubmanifoldsOfThreeManifolds §6.4); then the number of glued annuli in `AB` is
-  at most the average of those of the doubles, with equality only if the annuli are paired. The
-  count by crossing tori alone does not suffice: a product `I`-bundle `P_A ≅ annulus × I` in
-  `A_I` doubles to `T² × I` with two parallel frontier annuli, one torus, while glued to a solid
-  torus of `B_F` winding `p ≥ 2` times it gives a cable space with two non-parallel crossing tori;
-  in that configuration `S ∩ A_I ≠ S ∩ B_I`, and the earlier term already puts `AB` below.
-
-*(Proof not in the literature: the statement as corrected, the Euler genus and orientability
-terms; and these two steps, which are open.)*
-
-*Needs:* §§1.3, 8.1–8.3; CharacteristicSubmanifoldsOfThreeManifolds §§3.2, 6.4, 6.6;
+*Needs:* §§1.3, 8.1–8.3; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 6.2, 6.3, 6.4, 6.6;
 SeifertFiberedSpaces §§1.2, 3.1–3.4.
 
 **Checks.**
-- *A JSJ torus meeting `S` in four circles.* In `AB` a vertical JSJ torus may meet `S` in four
-  circles (CharacteristicSubmanifoldsOfThreeManifolds §6.6), while in a double an invariant one
-  meets it in at most two, the fixed set of an orientation-reversing involution of the torus.
+- *Calegari–Freedman–Walker's `c_S` fails Lemma 4.22.* Let `Z` be Seifert fibred over the disc
+  `D(2, 3)`, with the boundary of the base divided into arcs `s₁, f₁, s₂, f₂` in cyclic order and
+  `σ_i`, `f_i` the vertical annuli over them, `p₁, p₂` the boundary circles of `σ₁` and `p₃, p₄`
+  those of `σ₂`, `f₁` joining `p₂` to `p₃` and `f₂` joining `p₄` to `p₁`. Let `R` be connected of
+  genus at least `1` with boundary `p₁ ⊔ p₂ ⊔ p₃ ⊔ p₄` and `S = R ∪ σ₁ ∪ σ₂`. Let
+  `A = Z ∪_{f₁ ∪ f₂} C_A` and `B = Z' ∪_{g₁ ∪ g₂} C_B`, with `Z' ≅ Z` meeting `S` in `σ₁ ∪ σ₂`
+  and with frontier annuli `g₁` from `p₂` to `p₄` and `g₂` from `p₃` to `p₁`, the boundary of its
+  base reading `s₁, g₁, s₂⁻¹, g₂`, and `(C_A, f₁ ∪ f₂)`, `(C_B, g₁ ∪ g₂)` pared acylindrical with
+  the rest of their boundary `R` (CharacteristicSubmanifoldsOfThreeManifolds §1.5; for instance
+  a hyperbolic manifold with totally geodesic boundary of genus `g(R) + 2`, the cores of `f₁`,
+  `f₂` or of `g₁`, `g₂` being two disjoint curves on it whose union does not separate). Then
+  `A_F = Z`, `A_I = ∅`, `A_C = C_A`, likewise for `B`, and `A ≠ B` relative to `S`, the frontier
+  annuli pairing the circles `p_i` differently. In each double the Seifert fibred piece is the
+  double of `Z` over an annulus with four cone points, with two JSJ tori, the rest hyperbolic:
+  `m' = 2`, `m = 5`, `n = 1`, `Σ eg = 0`. In `AB` the Seifert fibred piece `Z ∪ Z'` lies over a
+  Möbius band with four cone points, its boundary torus `f₁ ∪ g₂ ∪ f₂ ∪ g₁` meets `S` in four
+  circles, and `C_A ∪_R C_B` is hyperbolic: `m' = 1`, `m = 5`, `n = 1`, `Σ eg = 1`. All three have
+  `Σ −χ° = 2(½ + ⅔) = 7/3`. So `c_S(AB)` is above both doubles at `−m'`. In `c_S♯` the three
+  agree at `Σ −χ°` and `t_HH = 0`, and `t_SH` is `1` for `AB` against `2` for each double.
+- *Invariant tori.* In a double an invariant JSJ torus meets `S` in at most two circles, the fixed
+  set of an orientation-reversing involution of the torus.
+- *A torus component of `S`.* If `S₀ ⊂ S` is a torus with `A_C` on its side in `A` and a Seifert
+  fibred `Z_B` on its side in `B`, with `Σ −χ°` tied, `AA` has a JSJ torus with hyperbolic pieces on
+  both sides, `Z_B ∪ Z̄_B` merges in `BB`, and `AB` has one torus of type `SH`: `AB` is below at
+  `t_HH`, by `½` from the average, where `t_SH` alone would put it above.
+- *Fibre mismatches.* If `B` is `A` with a torus component of `S` reglued so that the fibres of the
+  adjacent Seifert fibred pieces do not match, `AB` has one more torus of type `SS` and one more
+  piece, and is below at `−t_SS`; with two such components, or a piece glued to itself, `Σ eg`
+  drops by `2` and decides.
 
 ## Layer 9: hyperbolic complexity
 
@@ -920,7 +1021,7 @@ Calegari–Freedman–Walker state Theorem 5.23 for `S` without sphere or torus 
 (ScalarCurvatureAndHyperbolicVolume §8.5, Checks), which these hypotheses state.
 
 Prove the Lemma Schema for `c_h` used in the prime complexity: for `(A, S)`, `(B, S)` with `A`,
-`B` irreducible and `S` incompressible, such that `c_S(AB) = c_S(AA) = c_S(BB)` and
+`B` irreducible and `S` incompressible, such that `c_S♯(AB) = c_S♯(AA) = c_S♯(BB)` and
 `S ∩ A_S = S ∩ B_S` (§8.4), either `c_h(AB) < max(c_h(AA), c_h(BB))`, or the three values agree
 and `A_C = B_C` relative to `S_C`, with `S_C = S ∩ A_C = S ∩ B_C` (Conventions 7). The hypothesis
 `S ∩ A_S = S ∩ B_S` excludes Calegari–Freedman–Walker's case of an `I`-bundle of `A` glued to a
@@ -1050,13 +1151,13 @@ excludes. Prove that no `T² × I` piece occurs in the JSJ decomposition of a cl
 3-manifold other than a torus bundle (GeometricTopology §8.5). Torus bundles need no separate
 treatment: a connected `A` with `S` incompressible in a torus bundle is `T² × I`, whose double is
 `T³`, so a Sol torus bundle is never a double, and it occurs only as a gluing `AB` below its
-doubles at `−m'` (§8.3) or as a closed component, a free term.
+doubles at `Σ eg` (§8.3) or as a closed component, a free term.
 
 *Needs:* §8.3; SeifertFiberedSpaces §5.4; GraphManifolds §§2.4–2.6; GeometricTopology §8.5.
 
 **Checks.**
-- *Fibre slips are invisible to `c_S`.* A fibre slip changes the relative Euler numbers of the two
-  adjacent pieces by opposite amounts; `c_S` sees `−|e|` only for closed pieces.
+- *Fibre slips are invisible to `c_S♯`.* A fibre slip changes the relative Euler numbers of the
+  two adjacent pieces by opposite amounts; `c_S♯` sees `−|e|` only for closed pieces.
 
 ### 11.2 The gluing number
 
@@ -1125,33 +1226,33 @@ application `O'` is block positive, the contraction of suitable tensors.
 
 Call a JSJ torus of a closed irreducible 3-manifold *reflective* when an orientation-reversing
 involution of the torus with exactly two fixed circles extends over the pieces on both sides, and
-let `c_r(M)` be the number of reflective JSJ tori (Calegari–Freedman–Walker, Definitions
-6.23–6.24). Prove (Lemma 6.25): if `AB`, `AA`, `BB` are closed, irreducible and connected with equal
-`c_S` and `c_h`, then `c_r(AB) < max(c_r(AA), c_r(BB))`, or the three agree and the geometric middle
-thirds are homeomorphic relative to their boundary up to fibre slips. Route: Calegari–Freedman–
-Walker's count `c_r = c_r(A) + c_r(B) + c_m`, the vertical JSJ tori of a double being reflective
-with fixed set `T ∩ S`; for a torus between hyperbolic or vertically fibred pieces, the reflections
-extending over a hyperbolic piece lie in `R_h = {diag(±1, ∓1)}` (with the two swaps on a square
-cusp, which fix one circle and are excluded by the definition), and those over a vertically fibred
-piece in `R_v = {[[±1, 0], [2k, ∓1]]}`. A reflection `P` on one side is carried across the
-gluing twisted by `U_n = [[1, n], [0, 1]]` to `Q = U_n P U_n⁻¹`. For `P = diag(1, −1)`,
-`Q = [[1, −2n], [0, −1]]`, in `R_h ∪ R_v` only for `n = 0`; for `P = [[1, 0], [2k, −1]]`,
-`Q = [[1 + 2kn, −2n − 2kn²], [2k, −1 − 2kn]]`, in `R_h` only for `n = 0` and in `R_v` for `n = 0`
-and for `kn = −1`, when `Q = [[−1, 0], [2k, 1]]` (`(k, n) = (±1, ∓1)`). That case
-needs vertically fibred pieces on both sides of the torus, which does not occur (Calegari–
-Freedman–Walker, proof of Lemma 6.25: "a vertical JSJ torus can bound a VSF piece on at most one
-side in AA, and therefore also in AB"). In `AA` the reflection restricts to `diag(1, −1)` on `T`,
-with `e₁` the direction of `T ∩ S`, and extends over both adjacent pieces `X`, `X'`; their
-fiberings are unique (§8.1), so it carries each fibre `f`, `f'` to `±` itself; a vertical fibre
-meets `e₁` once, so `f = (a, ±1)`, and `±f = diag(1, −1)f` forces `a = 0`; likewise for `f'`, so
-`f = ±f'` and `X ∪_T X'` is Seifert fibred, against `T` being a JSJ torus. The vertical JSJ tori
-of the middle thirds of `AB` and `AA` correspond, with the same adjacent pieces and the same
-vertical or horizontal fiberings: the components of `A_S`, `B_S` meeting `S` correspond (§8.4) and
-`A_C = B_C` relative to `S_C` (§9.2), and the middle thirds are built from these pieces. So no
-vertical JSJ torus of `AB` has vertically fibred pieces on both sides either. Next to a
-horizontally fibred piece every regluing is a fibre slip. *(Proof not in the literature: the
-computation of the case `kn = −1`, which Calegari–Freedman–Walker's statement of the solutions
-omits, and the deduction that the vertical JSJ tori of the middle thirds correspond.)*
+let `c_r(M)` be the number of reflective JSJ tori (Calegari–Freedman–Walker, Definitions 6.23–6.24).
+Prove (Lemma 6.25): if `AB`, `AA`, `BB` are closed, irreducible and connected with equal `c_S♯` and
+`c_h`, then `c_r(AB) < max(c_r(AA), c_r(BB))`, or the three agree and the geometric middle thirds
+are homeomorphic relative to their boundary up to fibre slips. Route: Calegari–Freedman– Walker's
+count `c_r = c_r(A) + c_r(B) + c_m`, the vertical JSJ tori of a double being reflective with fixed
+set `T ∩ S`; for a torus between hyperbolic or vertically fibred pieces, the reflections extending
+over a hyperbolic piece lie in `R_h = {diag(±1, ∓1)}` (with the two swaps on a square cusp, which
+fix one circle and are excluded by the definition), and those over a vertically fibred piece in `R_v
+= {[[±1, 0], [2k, ∓1]]}`. A reflection `P` on one side is carried across the gluing twisted by `U_n
+= [[1, n], [0, 1]]` to `Q = U_n P U_n⁻¹`. For `P = diag(1, −1)`, `Q = [[1, −2n], [0, −1]]`, in `R_h
+∪ R_v` only for `n = 0`; for `P = [[1, 0], [2k, −1]]`, `Q = [[1 + 2kn, −2n − 2kn²], [2k, −1 −
+2kn]]`, in `R_h` only for `n = 0` and in `R_v` for `n = 0` and for `kn = −1`, when `Q = [[−1, 0],
+[2k, 1]]` (`(k, n) = (±1, ∓1)`). That case needs vertically fibred pieces on both sides of the
+torus, which does not occur (Calegari– Freedman–Walker, proof of Lemma 6.25: "a vertical JSJ torus
+can bound a VSF piece on at most one side in AA, and therefore also in AB"). In `AA` the reflection
+restricts to `diag(1, −1)` on `T`, with `e₁` the direction of `T ∩ S`, and extends over both
+adjacent pieces `X`, `X'`; their fiberings are unique (§8.1), so it carries each fibre `f`, `f'` to
+`±` itself; a vertical fibre meets `e₁` once, so `f = (a, ±1)`, and `±f = diag(1, −1)f` forces `a =
+0`; likewise for `f'`, so `f = ±f'` and `X ∪_T X'` is Seifert fibred, against `T` being a JSJ torus.
+The vertical JSJ tori of the middle thirds of `AB` and `AA` correspond, with the same adjacent
+pieces and the same vertical or horizontal fiberings: the components of `A_S`, `B_S` meeting `S`
+correspond and every JSJ torus crossing `S` meets it in two circles (§8.4, the steps on the JSJ tori
+and the equality case), and `A_C = B_C` relative to `S_C` (§9.2), and the middle thirds are built
+from these pieces. So no vertical JSJ torus of `AB` has vertically fibred pieces on both sides
+either. Next to a horizontally fibred piece every regluing is a fibre slip. *(Proof not in the
+literature: the computation of the case `kn = −1`, which Calegari–Freedman–Walker's statement of the
+solutions omits, and the deduction that the vertical JSJ tori of the middle thirds correspond.)*
 
 *Needs:* §§8.1, 8.4, 9.2, 11.1; CharacteristicSubmanifoldsOfThreeManifolds §6.6.
 
@@ -1170,9 +1271,9 @@ the Seifert pieces, the hyperbolic networks of Layer 10 and the identities on th
 JSJ graph of `M`, with values in the ordered field `K` of §11.3, and `c_t = (c_t^m)_{m ≥ 2}`
 lexicographically. The contraction has values in `K(i)` and `c_t^m(M̄)` is the conjugate of
 `c_t^m(M)` before the real part is taken; Calegari–Freedman–Walker use it unreduced, which is not
-ordered and does not satisfy `c_p(M̄) = c_p(M)`. Define `c_p = (c_S, c_h, c_r, c_t)` on `Ṗ`.
-Prove that `c_p` satisfies `(PC)` of §7.2 (Calegari–Freedman–Walker, Theorem 3.20). Route,
-assuming `c_S`, `c_h`, `c_r` equal:
+ordered and does not satisfy `c_p(M̄) = c_p(M)`. Define `c_p = (c_S♯, c_h, c_r, c_t)` on `Ṗ`.
+Prove that `c_p` satisfies `(PC)` of §7.2 (Calegari–Freedman–Walker, Theorem 3.20, false for their
+`c_p = (c_S, c_h, c_a)` by the first Check of §8.4). Route, assuming `c_S♯`, `c_h`, `c_r` equal:
 
 - by §8.4, §9.2 and §12.1 the middle thirds of `AB`, `AA`, `BB` differ by fibre slips, and `gn`
   vanishes on the Seifert pieces of the middle thirds of the doubles (§11.2);
@@ -1217,16 +1318,20 @@ Deduce:
 - with §2.2: for distinct `(A, S)`, `(B, S)` there is no lightlike vector `A − B`, and every
   nonzero `v ∈ M(S)` has `⟨v, v⟩_S ≠ 0`.
 
-The proof of Theorem A rests on two steps that have neither a published argument nor a complete
-one here, and which are targets with routes: the two counting steps of the Lemma Schema for `c_S`
-(§8.4), the averaging inequality for the torus counts `m`, `m'` by parallelism classes, and the
-count of glued annuli in the `Σ −χ°` term. The steps marked *(proof not in the literature)* in
-Layers 7–12 that are argued here, and on which Theorem A also rests, are these: the term `c_κ` and
-the order of the steps of §7.2; the Euler genus and orientability terms and the Euclidean cases
-(§§8.2–8.3); the cusp term `Θ`, the arc dichotomy and the modified Lemma 5.4 (§9.1), with the
-monotonicity of `g` from Faulhuber–Steinerberger; the count `q` and the Lemma Schema for `c_h`
-(§9.2); the pairwise weighting of §10.2; the uniform perturbation of §11.3; the correspondence of
-vertical JSJ tori in §12.1; and the equality branch and real part of §12.2.
+The proof of Theorem A rests on three steps that have neither a published argument nor a complete
+one here, and which are targets with routes, the open steps of the Lemma Schema for `c_S♯`
+(§8.4): that once `Σ −χ°` ties no leftover piece with `κ = 0` occurs and every chain of frontier
+annuli crossing `S` has length `2`, which compares `t_HH` and `t_SH`; the inequality
+`2Δ(n − t_SS) ≤ ΔC` for the Euler genus term, `C` the cone point term; and that equality in every
+term gives the conclusion of §8.4. Calegari–Freedman–Walker's Lemma 4.22 and Theorem 3.20 are false
+as stated (§8.4, Checks), and the published proof of Theorem A breaks there, though Theorem A is
+not refuted. The steps marked *(proof not in the literature)* in Layers 7–12 that are argued here,
+and on which Theorem A also rests, are these: the term `c_κ` and the order of the steps of §7.2;
+the Euler genus and orientability terms, the complexity `c_S♯`, the base orbifold Lemma and the
+Euclidean cases (§§8.2–8.4); the cusp term `Θ`, the arc dichotomy and the modified Lemma 5.4
+(§9.1), with the monotonicity of `g` from Faulhuber–Steinerberger; the count `q` and the Lemma
+Schema for `c_h` (§9.2); the pairwise weighting of §10.2; the uniform perturbation of §11.3; the
+correspondence of vertical JSJ tori in §12.1; and the equality branch and real part of §12.2.
 
 Theorem A does not say that some unitary TQFT separates `A` and `B`
 (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Problem 1a); that question is not a target here.
@@ -1448,17 +1553,18 @@ ends are not required to carry the boundary orientations, and the theory of §14
 
 ## Scope and ownership
 
-This roadmap owns: universal pairings of manifolds, manifold–submanifold pairs, tangles and
-labelled graphs, and their positivity, in dimensions at most four; diagonal dominance and the
-lexicographic comparison lemma; Freedman–Kitaev–Nayak–Slingerland–Walker–Wang's Lemma 2.3,
-Theorems 2.1, 3.1, 3.3, 4.1, 4.2 and Lemma 3.2; Calegari–Freedman–Walker's Theorem A, its
-complexities `c₀`, `c₁`, `c₂`, `c₃`, `c_S`, `c_h`, `c_r`, `c_t` and their Lemma Schemas, Lemma 5.4,
-Theorem 5.23, Lemma 3.18 with its Claim, the graph positivity theorems 6.6–6.9 with Lemmas 6.5 and
-6.10, the tensors of §§6.3–6.4 and Lemmas 6.12, 6.13, 6.18, 6.21, 6.22, 6.25, and the reductions
-and counterexample of §13.1; Wall's h-cobordism theorem for simply connected 4-manifolds, the
+This roadmap owns: universal pairings of manifolds, manifold–submanifold pairs, tangles and labelled
+graphs, and their positivity, in dimensions at most four; diagonal dominance and the lexicographic
+comparison lemma; Freedman–Kitaev–Nayak–Slingerland–Walker–Wang's Lemma 2.3, Theorems 2.1, 3.1, 3.3,
+4.1, 4.2 and Lemma 3.2; Calegari–Freedman–Walker's Theorem A, its complexities `c₀`, `c₁`, `c₂`,
+`c₃`, `c_h`, `c_r`, `c_t` and their Lemma Schemas, the corrected Seifert fibred complexity `c_S♯`
+and its Lemma Schema, the counterexample to Lemma 4.22 and Theorem 3.20, Lemma 5.4, Theorem 5.23,
+Lemma 3.18 with its Claim, the graph positivity theorems 6.6–6.9 with Lemmas 6.5 and 6.10, the
+tensors of §§6.3–6.4 and Lemmas 6.12, 6.13, 6.18, 6.21, 6.22, 6.25, and the reductions and
+counterexample of §13.1; Wall's h-cobordism theorem for simply connected 4-manifolds, the
 elimination of 0- and 1-handles from 5-dimensional h-cobordisms and the cork decomposition, in the
-forms of §14.2; the Kähler form on the blown-up quartic and Novikov additivity along closed
-boundary components (§§14.1, 14.3).
+forms of §14.2; the Kähler form on the blown-up quartic and Novikov additivity along closed boundary
+components (§§14.1, 14.3).
 
 Not here:
 
@@ -1525,8 +1631,9 @@ compact 3-manifold groups).
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds (pull request 7202)
 
-§3.1 (the gluing lemma, Calegari–Freedman–Walker's Remark 3.21), §3.2 (independent tori), §4.3
-(small pieces), §6.4 (`Σ_CFW`, insulators, the decomposition of Remark 4.21, uniqueness), §6.6
+§1.5 (pared manifolds), §3.1 (the gluing lemma, Calegari–Freedman–Walker's Remark 3.21), §4.3
+(small pieces), §6.2 (uniqueness, and the minimality of the essential frontier), §6.3 (the
+enclosing theorem), §6.4 (`Σ_CFW`, insulators, the decomposition of Remark 4.21, uniqueness), §6.6
 (characteristic submanifolds and gluing; a JSJ torus meets `S` in a nonempty even number of
 circles).
 
