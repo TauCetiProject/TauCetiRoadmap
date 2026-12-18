@@ -129,13 +129,77 @@ def boostMatrix (t : ℝ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := fun i j =>
   else if (i.val = 0 ∧ j.val = 1) ∨ (i.val = 1 ∧ j.val = 0) then Real.sinh t
   else if i = j then 1 else 0
 
-/-- README Conventions. For `n ≥ 1` the boost matrix lies in `SO₀(n, 1)`. -/
-theorem exists_boost {n : ℕ} (hn : 1 ≤ n) (t : ℝ) :
-    ∃ a : lorentzGroup n, (a : Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ).1 = boostMatrix n t :=
-  sorry
-
-/-- The boost `a_t ∈ SO₀(n, 1)`. -/
-def boost {n : ℕ} (hn : 1 ≤ n) (t : ℝ) : lorentzGroup n := (exists_boost hn t).choose
+/-- The boost `a_t ∈ SO₀(n, 1)`, `n ≥ 1`: the element with matrix `boostMatrix n t` (README
+Conventions). Its determinant is `cosh² t − sinh² t = 1` (expansion along the first row), it
+preserves the Lorentz form, and it maps `ℍⁿ` onto itself, with `a_{−t}` giving the preimages. -/
+def boost {n : ℕ} (hn : 1 ≤ n) (t : ℝ) : lorentzGroup n :=
+  ⟨⟨boostMatrix n t, by
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    have h0 : (boostMatrix (m + 1) t).submatrix Fin.succ Fin.succ =
+        Matrix.diagonal (Fin.cons (Real.cosh t) fun _ => 1) := by
+      ext i j
+      refine Fin.cases ?_ (fun k => ?_) i <;> refine Fin.cases ?_ (fun l => ?_) j <;>
+        simp [boostMatrix, Matrix.diagonal_apply, Fin.ext_iff]
+    have h1 : (boostMatrix (m + 1) t).submatrix Fin.succ (Fin.succAbove 1) =
+        Matrix.diagonal (Fin.cons (Real.sinh t) fun _ => 1) := by
+      ext i j
+      refine Fin.cases ?_ (fun k => ?_) i <;> refine Fin.cases ?_ (fun l => ?_) j <;>
+        simp [boostMatrix, Matrix.diagonal_apply, Fin.ext_iff]
+    rw [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.sum_univ_succ]
+    simp only [Fin.succAbove_zero, Fin.succ_zero_eq_one, h0, h1, Matrix.det_diagonal,
+      Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, Finset.prod_const_one, mul_one]
+    simp [boostMatrix, Fin.ext_iff]
+    linear_combination Real.cosh_sq_sub_sinh_sq t⟩, by
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    have hB : ∀ (s : ℝ) (x : Fin (m + 1 + 1) → ℝ),
+        (boostMatrix (m + 1) s *ᵥ x) 0 = Real.cosh s * x 0 + Real.sinh s * x 1 ∧
+        (boostMatrix (m + 1) s *ᵥ x) 1 = Real.sinh s * x 0 + Real.cosh s * x 1 ∧
+        ∀ k : Fin m, (boostMatrix (m + 1) s *ᵥ x) k.succ.succ = x k.succ.succ := by
+      intro s x
+      refine ⟨?_, ?_, fun k => ?_⟩ <;>
+        simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, boostMatrix, Fin.ext_iff,
+          -Fin.val_eq_zero_iff]
+      simp [Fin.val_inj]
+    have hL : ∀ (s : ℝ) (x y : Fin (m + 1 + 1) → ℝ),
+        lorentz (boostMatrix (m + 1) s *ᵥ x) (boostMatrix (m + 1) s *ᵥ y) = lorentz x y := by
+      intro s x y
+      obtain ⟨hx0, hx1, hx2⟩ := hB s x
+      obtain ⟨hy0, hy1, hy2⟩ := hB s y
+      simp only [lorentz, Fin.sum_univ_succ, Fin.succ_zero_eq_one, hx0, hx1, hy0, hy1, hx2, hy2]
+      linear_combination (x 0 * y 0 - x 1 * y 1) * Real.cosh_sq_sub_sinh_sq s
+    have hmaps : ∀ (s : ℝ) (x : Fin (m + 1 + 1) → ℝ), x ∈ hyperboloid (m + 1) →
+        boostMatrix (m + 1) s *ᵥ x ∈ hyperboloid (m + 1) := by
+      rintro s x ⟨hxx, hx0⟩
+      refine ⟨(hL s x x).trans hxx, ?_⟩
+      rw [(hB s x).1]
+      have hq : 1 ≤ x 0 * x 0 - x 1 * x 1 := by
+        have hsum : 0 ≤ ∑ k : Fin m, x k.succ.succ * x k.succ.succ :=
+          Finset.sum_nonneg fun k _ => mul_self_nonneg _
+        simp only [lorentz, Fin.sum_univ_succ, Fin.succ_zero_eq_one] at hxx
+        linarith
+      have hc := Real.cosh_pos s
+      have hid : (Real.cosh s * x 0 + Real.sinh s * x 1) * (Real.cosh s * x 0 - Real.sinh s * x 1) =
+          Real.cosh s ^ 2 * (x 0 * x 0 - x 1 * x 1 - 1) + Real.cosh s ^ 2 + x 1 ^ 2 := by
+        linear_combination x 1 ^ 2 * Real.cosh_sq_sub_sinh_sq s
+      have hPQ : Real.cosh s ^ 2 ≤
+          (Real.cosh s * x 0 + Real.sinh s * x 1) * (Real.cosh s * x 0 - Real.sinh s * x 1) := by
+        rw [hid]
+        nlinarith [mul_nonneg (sq_nonneg (Real.cosh s)) (sub_nonneg.2 hq), sq_nonneg (x 1)]
+      nlinarith [mul_pos hc hx0, pow_pos hc 2]
+    refine (show (∀ x y, lorentz (boostMatrix (m + 1) t *ᵥ x) (boostMatrix (m + 1) t *ᵥ y) =
+        lorentz x y) ∧ (fun x => boostMatrix (m + 1) t *ᵥ x) '' hyperboloid (m + 1) =
+        hyperboloid (m + 1) from ⟨hL t, ?_⟩)
+    refine Set.Subset.antisymm ?_ fun y hy => ⟨boostMatrix (m + 1) (-t) *ᵥ y, hmaps (-t) y hy, ?_⟩
+    · rintro _ ⟨x, hx, rfl⟩
+      exact hmaps t x hx
+    · show boostMatrix (m + 1) t *ᵥ (boostMatrix (m + 1) (-t) *ᵥ y) = y
+      refine funext fun i => Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => ?_) j) i
+      · rw [(hB t _).1, (hB (-t) y).1, (hB (-t) y).2.1, Real.cosh_neg, Real.sinh_neg]
+        linear_combination y 0 * Real.cosh_sq_sub_sinh_sq t
+      · rw [Fin.succ_zero_eq_one, (hB t _).2.1, (hB (-t) y).1, (hB (-t) y).2.1, Real.cosh_neg,
+          Real.sinh_neg]
+        linear_combination y 1 * Real.cosh_sq_sub_sinh_sq t
+      · rw [(hB t _).2.2, (hB (-t) y).2.2]⟩
 
 /-- README Conventions. `t ↦ a_t` is a one-parameter subgroup and `d(o, a_t o) = |t|`. -/
 theorem boost_add {n : ℕ} (hn : 1 ≤ n) (s t : ℝ) :

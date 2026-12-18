@@ -64,8 +64,8 @@ Layer 7 into the counting theorems used by the good-pants method.
   index `0` is the time coordinate. `o = e₀` (`basePoint n`), `d(x, y) = arcosh [x, y]`
   (`hyperbolicDist`). `K = rotationSubgroup n ≅ SO(n)` is the stabilizer of `o`.
 - **The Cartan subgroup.** `a_t` is the boost `a_t e₀ = cosh t e₀ + sinh t e₁`,
-  `a_t e₁ = sinh t e₀ + cosh t e₁`, `a_t eᵢ = eᵢ` for `i ≥ 2` (`boost`, with matrix `boostMatrix`,
-  which lies in `G` by `exists_boost`); `t ↦ a_t` is a one-parameter subgroup,
+  `a_t e₁ = sinh t e₀ + cosh t e₁`, `a_t eᵢ = eᵢ` for `i ≥ 2` (`boost`, for `n ≥ 1` the element of
+  `G` with matrix `boostMatrix`); `t ↦ a_t` is a one-parameter subgroup,
   `a_t o = (cosh t, sinh t, 0, …)` and `d(o, a_t o) = |t|` (`boost_add`). `A = {a_t}`.
   `M = Z_K(A)`, the rotations fixing `e₀` and `e₁`, `≅ SO(n − 1)`. `ρ = (n − 1)/2`.
 - **Horospherical subgroups.** `N⁺ = {u ∈ G : a_t u a_{−t} → 1 as t → +∞}` and
