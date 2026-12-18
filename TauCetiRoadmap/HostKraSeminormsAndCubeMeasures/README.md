@@ -586,8 +586,8 @@ Let `𝕜` be `ℝ` or `ℂ` (`RCLike 𝕜`) and `H` an inner product space over
 ergodic averages and nilmanifolds*, Lemmas D.1 and D.2):
 
 - **finite form.** For `x : ℤ → H`, `M : ℤ` and `N L : ℕ`,
-  `L² ‖∑_{M < n ≤ M + N} x n‖² ≤ (N + L - 1) * (L ∑_{M < n ≤ M + N} ‖x n‖²
-  + 2 Re ∑_{h = 1}^{L - 1} (L - h) ∑_{M < n ≤ M + N - h} ⟪x n, x (n + h)⟫)`
+  `L² ‖∑_{M < n ≤ M + N} x n‖² ≤ (N + L - 1) * (L ∑_{M < n ≤ M + N} ‖x n‖² + 2 Re R)`, where
+  `R = ∑_{h = 1}^{L - 1} (L - h) ∑_{M < n ≤ M + N - h} ⟪x n, x (n + h)⟫`
   (`sq_mul_norm_sum_Ioc_sq_le_inner`). For `H = 𝕜` this is Tau Ceti
   `TauCeti.sq_mul_norm_sum_Ioc_sq_le`, since `⟪b n, b (n + h)⟫ = b (n + h) * conj (b n)`, and its
   proof applies verbatim: `L ∑ x n` is the sum of the `N + L - 1` window sums
@@ -641,10 +641,9 @@ and nilmanifolds*, Theorem 12.1 and its proof, and the first paragraph of §12.2
   has the same invariant σ-algebras on every `X^[j]` as `T`, hence the same cube measures and
   seminorms, and the inductive hypothesis for `T⁻¹` and `g_k, …, g_1` with the index `k` gives
   `γ h ≤ c * |||g_1|||_k` with `c = max k (√k) = k`. In both cases
-  `|||g_ℓ|||_k = |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k`, and as these numbers are nonnegative, for
-  every `M ≥ 1`
-  `M⁻¹ ∑_{h < M} |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k
-  ≤ ℓ * (ℓ M)⁻¹ ∑_{h < ℓ M} |||f_ℓ * conj (f_ℓ ∘ T^h)|||_k`.
+  `|||g_ℓ|||_k = β (ℓ h)` with `β m = |||f_ℓ * conj (f_ℓ ∘ T^m)|||_k`, and as the numbers `β m`
+  are nonnegative, for every `M ≥ 1`
+  `M⁻¹ ∑_{h < M} β (ℓ h) ≤ ℓ * (ℓ M)⁻¹ ∑_{m < ℓ M} β m`.
   By the power mean inequality and §1.3 for the intervals `[0, M)`, the upper limit of the right
   side as `M → ∞` is at most `ℓ * |||f_ℓ|||_{k+1} ^ 2`. So §3.1 gives
   `limsup_N ‖N⁻¹ ∑_{n < N} ξ n‖ ^ 2 ≤ c * ℓ * |||f_ℓ|||_{k+1} ^ 2`, and
@@ -776,7 +775,7 @@ All paths are relative to the Tau Ceti repository.
   `TauCeti.condExp_aeSMulInvariants_ae_eq_integral_actionComponentKernel`.
 - `TauCeti/Dynamics/Ergodic/Action/Factor.lean`: `TauCeti.IsFactorMapSMul`.
 - `TauCeti/GroupTheory/Amenable/Abelian.lean`: `TauCeti.Amenable.of_commGroup`.
-  `TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`: `TauCeti.amenable_iff_exists_seq`.
+- `TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`: `TauCeti.amenable_iff_exists_seq`.
 - `TauCeti/NumberTheory/ExponentialSum/VanDerCorput.lean`: `TauCeti.sq_mul_norm_sum_Ioc_sq_le`, the
   finite van der Corput inequality for scalar sequences.
 
