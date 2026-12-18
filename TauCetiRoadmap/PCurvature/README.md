@@ -638,6 +638,9 @@ needs 4.3.
 GaussManinAndKatzPCurvature globalizes 1.1–1.3, 1.5 and 2.0–2.2 to schemes and uses them for the
 `p`-curvature of Gauss–Manin connections and Katz's `p`-curvature formula. K3Surfaces §0.2
 uses 0.1–0.3 for the restricted structure on the vector fields of a scheme in characteristic `p`.
+DiophantineApproximationAndTranscendence §5.8 uses 1.1 and 1.3–1.5 for the matrix formula, the
+behaviour under duals and the nilpotence of the `p`-curvature of the reductions modulo primes of a
+system satisfying Galochkin's condition.
 The research that uses Layers 0–2 is listed under *Research context*.
 
 ## Research context
