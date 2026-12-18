@@ -24,7 +24,8 @@ Stated here:
   equivalence, and its invariants (connectivity, `#edges − #vertices`, fat label counts).
 * Layer 1 and Layer 4: smoothly embedded spheres in a closed 3-manifold, bounding a ball,
   parallelism, isotopy by a Tau Ceti diffeotopy; null-homotopic spheres bound balls; Laudenbach's
-  homotopy-implies-isotopy theorem for spheres and for systems.
+  homotopy-implies-isotopy theorem in `#ₙ(S¹ × S²)` for spheres that are not null-homotopic and
+  for systems.
 * Layer 5: Laudenbach's exact sequence for `#ₙ(S¹ × S²)` with its `(ℤ/2)ⁿ` kernel and the
   Brendle–Broaddus–Putman splitting, through Tau Ceti's mapping class group and outer action.
 * Layer 6: the sphere complex as an abstract simplicial complex and Hatcher's contractibility.
@@ -33,7 +34,8 @@ Stated here:
 Not stated here, because their carriers are not in Mathlib or Tau Ceti and would need more than a
 signature: the geometric sum graph of a sphere system (whose labels are diffeomorphism classes of
 capped pieces), relative sum graphs, Outer space and its spine, the groups `Γ_{n,s}`, and the
-virtual cohomological dimension (owned by FinitenessAndDualityOfGroups). Manifolds with boundary
+virtual cohomological dimension of `Out(F_n)` (README 7.5; the notion of `vcd` is
+FinitenessAndDualityOfGroups'). Manifolds with boundary
 (`M_{n,s}` for `s ≥ 1`) are in the README only; the statements below are for closed manifolds.
 -/
 
@@ -120,7 +122,9 @@ abbrev EmbeddedSphere (M : Type) [TopologicalSpace M]
 def EmbeddedSphere.toCont (f : EmbeddedSphere M) : C(S2, M) :=
   ⟨f, f.toContMDiffMap.contMDiff.continuous⟩
 
-/-- **1.1.** `f` bounds a ball: it extends to a closed embedding of the closed unit 3-ball. -/
+/-- **1.1.** `f` bounds a ball: it extends to a topological closed embedding of the closed unit
+3-ball. README 1.1 proves that for a smooth sphere this agrees with bounding a smoothly embedded
+ball, the notion of the README's Conventions. -/
 def BoundsBall (f : EmbeddedSphere M) : Prop :=
   ∃ g : C(Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1, M), Topology.IsClosedEmbedding g ∧
     ∀ x : S2, g ⟨x, Metric.sphere_subset_closedBall x.2⟩ = f x
@@ -135,22 +139,33 @@ def Parallel (f g : EmbeddedSphere M) : Prop :=
 def SphereIsotopic (f g : EmbeddedSphere M) : Prop :=
   ∃ Φ : Diffeotopy (𝓡 3) ∞ M, ∀ x, Φ ((1 : unitInterval), f x) = g x
 
+/-- `M` is a connected sum of `n` copies of `S¹ × S²`: an iterated connected sum of `n` closed
+prime manifolds none of which is irreducible (each is then `S¹ × S²`, GeometricTopology §8.2). -/
+def IsSumOfS1S2 (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    (n : ℕ) : Prop :=
+  ∃ (P : Fin n → Type) (_ : ∀ i, TopologicalSpace (P i)) (_ : ∀ i, T2Space (P i))
+    (_ : ∀ i, CompactSpace (P i)) (_ : ∀ i, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (P i))
+    (_ : ∀ i, IsManifold (𝓡 3) ∞ (P i)),
+    (∀ i, IsPrimeManifold 3 (P i) ∧ ¬ IsSphereBoundsBall (P i)) ∧ IsIteratedConnectedSum 3 P M
+
 /-- **4.1.** In an orientable closed 3-manifold, an embedded sphere is null-homotopic exactly when
-it bounds a ball. The proof uses the Poincaré conjecture (Poincare3D §15.1). -/
+it bounds a ball. The proof uses the Poincaré conjecture (Poincare3D §13.1). -/
 theorem nullhomotopic_iff_boundsBall [Orientable (𝓡 3) M] (f : EmbeddedSphere M) :
     (∃ y : M, f.toCont.Homotopic (ContinuousMap.const S2 y)) ↔ BoundsBall f := by
   sorry
 
-/-- **4.3.** Laudenbach's theorem: homotopic embedded spheres in an orientable closed 3-manifold
-are isotopic (Laudenbach, Astérisque 12, Théorème III.1.3). -/
-theorem laudenbach_isotopic_of_homotopic [Orientable (𝓡 3) M] (f g : EmbeddedSphere M)
-    (h : f.toCont.Homotopic g.toCont) : SphereIsotopic f g := by
+/-- **4.3.** Laudenbach's theorem: in `#ₙ(S¹ × S²)`, homotopic embedded spheres that do not bound
+a ball (equivalently, by 4.1, are not null-homotopic) are isotopic as maps (Laudenbach,
+Astérisque 12, Théorème III.1.3; Brendle–Broaddus–Putman, §1). The hypothesis `hball` is needed:
+a small sphere and its precomposition with a reflection are homotopic but not isotopic as maps. -/
+theorem laudenbach_isotopic_of_homotopic {n : ℕ} (hM : IsSumOfS1S2 M n) (f g : EmbeddedSphere M)
+    (hball : ¬ BoundsBall f) (h : f.toCont.Homotopic g.toCont) : SphereIsotopic f g := by
   sorry
 
-/-- **4.3.** Laudenbach's theorem for systems: two systems of pairwise disjoint, pairwise
-non-parallel spheres none of which bounds a ball, homotopic member by member, are carried onto
-each other by one diffeotopy (Laudenbach, Astérisque 12, Lemme V.4.2). -/
-theorem laudenbach_system_isotopic [Orientable (𝓡 3) M] {ι : Type} [Finite ι]
+/-- **4.3.** Laudenbach's theorem for systems: in `#ₙ(S¹ × S²)`, two systems of pairwise disjoint,
+pairwise non-parallel spheres none of which bounds a ball, homotopic member by member, are carried
+onto each other by one diffeotopy (Laudenbach, Astérisque 12, Lemme V.4.2). -/
+theorem laudenbach_system_isotopic {n : ℕ} (hM : IsSumOfS1S2 M n) {ι : Type} [Finite ι]
     (S S' : ι → EmbeddedSphere M)
     (hS : Pairwise fun i j => Disjoint (range (S i)) (range (S j)) ∧ ¬ Parallel (S i) (S j))
     (hS' : Pairwise fun i j => Disjoint (range (S' i)) (range (S' j)) ∧ ¬ Parallel (S' i) (S' j))
@@ -162,15 +177,6 @@ theorem laudenbach_system_isotopic [Orientable (𝓡 3) M] {ι : Type} [Finite �
 /-! ## Layer 5: the mapping class group of `#ₙ(S¹ × S²)` -/
 
 variable [PathConnectedSpace M]
-
-/-- `M` is a connected sum of `n` copies of `S¹ × S²`: an iterated connected sum of `n` closed
-prime manifolds none of which is irreducible (each is then `S¹ × S²`, GeometricTopology §8.2). -/
-def IsSumOfS1S2 (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    (n : ℕ) : Prop :=
-  ∃ (P : Fin n → Type) (_ : ∀ i, TopologicalSpace (P i)) (_ : ∀ i, T2Space (P i))
-    (_ : ∀ i, CompactSpace (P i)) (_ : ∀ i, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (P i))
-    (_ : ∀ i, IsManifold (𝓡 3) ∞ (P i)),
-    (∀ i, IsPrimeManifold 3 (P i) ∧ ¬ IsSphereBoundsBall (P i)) ∧ IsIteratedConnectedSum 3 P M
 
 /-- **5.2.** The action of the orientation-preserving mapping class group on outer automorphisms
 of `π₁(M, x)`. -/
@@ -215,7 +221,8 @@ def SphereClass (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace �
   Quot (ImageIsotopic (M := M))
 
 /-- **6.1.** A finite set of isotopy classes is realized by pairwise disjoint, pairwise
-non-parallel representatives. -/
+non-parallel representatives. The `¬ Parallel` clause is implied by the distinctness of the
+classes, parallel spheres being isotopic; it is kept to match the README's definition. -/
 def IsRealizedDisjointly (t : Finset (SphereClass M)) : Prop :=
   ∃ s : SphereClass M → EssentialSphere M, (∀ v ∈ t, Quot.mk _ (s v) = v) ∧
     ∀ v ∈ t, ∀ w ∈ t, v ≠ w →
@@ -237,7 +244,7 @@ theorem contractibleSpace_sphereComplex {n : ℕ} (hn : 1 ≤ n) (hM : IsSumOfS1
 
 /-! ## Layer 8: homological stability -/
 
-/-- **8.4.** Hatcher–Vogtmann: the stabilization `Aut(F_n) → Aut(F_{n+1})`, extending an
+/-- **8.5.** Hatcher–Vogtmann: the stabilization `Aut(F_n) → Aut(F_{n+1})`, extending an
 automorphism by fixing the new basis element, induces isomorphisms on `H_i(−; ℤ)` for
 `n ≥ 2i + 2` (Hatcher–Vogtmann 2004, Theorem 4). The stabilization is pinned by its values on the
 basis; the coefficient map `φ` is the identity of `ℤ`. -/
@@ -250,7 +257,7 @@ theorem autFreeGroup_homology_stable (i n : ℕ) (hn : 2 * i + 2 ≤ n) :
         ψ.hom.toLinearMap = LinearMap.id → Function.Bijective (groupHomology.map stab ψ i) := by
   sorry
 
-/-- **8.5.** Hatcher–Vogtmann: the quotient `Aut(F_n) → Out(F_n)` induces isomorphisms on
+/-- **8.6.** Hatcher–Vogtmann: the quotient `Aut(F_n) → Out(F_n)` induces isomorphisms on
 `H_i(−; ℤ)` for `n ≥ 2i + 4` (Hatcher–Vogtmann 2004, Corollary 1, with the erratum of
 Hatcher–Vogtmann–Wahl). The coefficient map `φ` is the identity of `ℤ`. -/
 theorem autToOut_homology_bijective (i n : ℕ) (hn : 2 * i + 4 ≤ n)
