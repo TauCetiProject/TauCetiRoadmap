@@ -13,10 +13,10 @@ definitions and targets against Mathlib alone, with proofs left as `sorry`.
 
 namespace TauCetiRoadmap.StateDimensionalUncertaintyOnStarAlgebras
 
-open scoped ComplexOrder Kronecker
+open scoped ComplexOrder Kronecker MatrixOrder
 open Matrix
 
-/-! ## Layer 1: Two matrix lemmas -/
+/-! ## Layer 1: A matrix lemma -/
 
 /-- `README.md`, Layer 1, `1.1`: if `S + i W` is positive semidefinite with `S`, `W` real, then
 `|det W| ≤ det S`. -/
@@ -30,27 +30,23 @@ theorem abs_det_le_det_of_posSemidef {n : Type*} [Fintype n] [DecidableEq n]
 
 section Star
 
-variable {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
+variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A] [Algebra ℂ A]
+  [StarModule ℂ A]
 
-/-- A state on `A`: a linear functional with `ω 1 = 1` and `0 ≤ ω (star x * x)`. -/
-structure IsState (ω : A →ₗ[ℂ] ℂ) : Prop where
-  map_one : ω 1 = 1
-  nonneg : ∀ x : A, 0 ≤ ω (star x * x)
-
-/-- The fluctuation `x - ω x • 1`. -/
-def fluctuation (ω : A →ₗ[ℂ] ℂ) (x : A) : A := x - ω x • 1
+/-- The fluctuation `x - ω x • 1` of `x` in the state `ω`. -/
+def fluctuation (ω : A →ₚ[ℂ] ℂ) (x : A) : A := x - ω x • 1
 
 /-- The real part of `ω (star (fluctuation a) * fluctuation b)`, as a matrix over `ι × ι`. -/
-noncomputable def covarianceMatrix {ι : Type*} (ω : A →ₗ[ℂ] ℂ) (a : ι → A) : Matrix ι ι ℝ :=
+noncomputable def covarianceMatrix {ι : Type*} (ω : A →ₚ[ℂ] ℂ) (a : ι → A) : Matrix ι ι ℝ :=
   Matrix.of fun i j => (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).re
 
 /-- The imaginary part of `ω (star (fluctuation a) * fluctuation b)`, as a matrix over `ι × ι`. -/
-noncomputable def bracketMatrix {ι : Type*} (ω : A →ₗ[ℂ] ℂ) (a : ι → A) : Matrix ι ι ℝ :=
+noncomputable def bracketMatrix {ι : Type*} (ω : A →ₚ[ℂ] ℂ) (a : ι → A) : Matrix ι ι ℝ :=
   Matrix.of fun i j => (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).im
 
 /-- `README.md`, Layer 2, `2.1`: the matrix `Σ + i Ω` is positive semidefinite. -/
 theorem posSemidef_covarianceMatrix_add_bracketMatrix {ι : Type*} [Fintype ι]
-    {ω : A →ₗ[ℂ] ℂ} (hω : IsState ω) (a : ι → A) :
+    {ω : A →ₚ[ℂ] ℂ} (hω : ω 1 = 1) (a : ι → A) :
     ((covarianceMatrix ω a).map ((↑) : ℝ → ℂ) +
       Complex.I • (bracketMatrix ω a).map ((↑) : ℝ → ℂ)).PosSemidef := by
   sorry
@@ -58,12 +54,12 @@ theorem posSemidef_covarianceMatrix_add_bracketMatrix {ι : Type*} [Fintype ι]
 /-- `README.md`, Layer 2, `2.2`: Robertson's relation `|det Ω| ≤ det Σ` for any finite family of
 self-adjoint elements. -/
 theorem abs_det_bracketMatrix_le_det_covarianceMatrix {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {ω : A →ₗ[ℂ] ℂ} (hω : IsState ω) {a : ι → A} (ha : ∀ i, IsSelfAdjoint (a i)) :
+    {ω : A →ₚ[ℂ] ℂ} (hω : ω 1 = 1) {a : ι → A} (ha : ∀ i, IsSelfAdjoint (a i)) :
     |(bracketMatrix ω a).det| ≤ (covarianceMatrix ω a).det := by
   sorry
 
 /-- `README.md`, Layer 2, `2.3`: for two self-adjoint elements, `Σ_ab² + Ω_ab² ≤ Σ_aa Σ_bb`. -/
-theorem covariance_sq_add_bracket_sq_le {ω : A →ₗ[ℂ] ℂ} (hω : IsState ω) {a b : A}
+theorem covariance_sq_add_bracket_sq_le {ω : A →ₚ[ℂ] ℂ} (hω : ω 1 = 1) {a b : A}
     (ha : IsSelfAdjoint a) (hb : IsSelfAdjoint b) :
     (covarianceMatrix ω ![a, b] 0 1) ^ 2 + (bracketMatrix ω ![a, b] 0 1) ^ 2 ≤
       covarianceMatrix ω ![a, b] 0 0 * covarianceMatrix ω ![a, b] 1 1 := by
@@ -75,12 +71,13 @@ end Star
 
 section Schur
 
-variable {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
+variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A] [Algebra ℂ A]
+  [StarModule ℂ A]
   {Γ : Type*} [Group Γ]
 
 /-- `README.md`, Layer 3, `3.2`: elements transforming under different unitary characters of a
 group fixing the state have covariance form zero. -/
-theorem covariance_eq_zero_of_character {ω : A →ₗ[ℂ] ℂ} (hω : IsState ω)
+theorem covariance_eq_zero_of_character {ω : A →ₚ[ℂ] ℂ} (hω : ω 1 = 1)
     (α : Γ → A ≃⋆ₐ[ℂ] A) (hα : ∀ g x, ω (α g x) = ω x) {a b : A} {χ χ' : Γ → ℂ}
     (hχ : ∀ g, ‖χ g‖ = 1) (ha : ∀ g, α g a = χ g • a) (hb : ∀ g, α g b = χ' g • b)
     (hne : χ ≠ χ') :
@@ -90,7 +87,7 @@ theorem covariance_eq_zero_of_character {ω : A →ₗ[ℂ] ℂ} (hω : IsState 
 /-- `README.md`, Layer 3, `3.3`: **Schur's lemma for covariances.** Two finite families
 transforming under inequivalent irreducible unitary representations of a group fixing the state
 have covariance form zero. -/
-theorem covariance_eq_zero_of_irreducible {ω : A →ₗ[ℂ] ℂ} (hω : IsState ω)
+theorem covariance_eq_zero_of_irreducible {ω : A →ₚ[ℂ] ℂ} (hω : ω 1 = 1)
     (α : Γ → A ≃⋆ₐ[ℂ] A) (hα : ∀ g x, ω (α g x) = ω x)
     {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (ρ : Representation ℂ Γ (ι → ℂ)) (π : Representation ℂ Γ (κ → ℂ))
@@ -109,10 +106,12 @@ end Schur
 /-- The algebra `M_d(ℂ)`. -/
 abbrev MatAlg (d : ℕ) := Matrix (Fin d) (Fin d) ℂ
 
-/-- `README.md`, Layer 4, `4.1`: a state on `M_d(ℂ)` is `x ↦ trace (D * x)` with `D` positive
+/-- `README.md`, Layer 4, `4.1`: a linear functional on `M_d(ℂ)` is nonnegative on positive
+semidefinite matrices with value `1` at `1` exactly when it is `x ↦ trace (D * x)` with `D` positive
 semidefinite of trace `1`. -/
-theorem isState_iff_exists_density (d : ℕ) (ω : MatAlg d →ₗ[ℂ] ℂ) :
-    IsState ω ↔ ∃ D : MatAlg d, D.PosSemidef ∧ D.trace = 1 ∧ ∀ x, ω x = (D * x).trace := by
+theorem nonneg_and_map_one_iff_exists_density (d : ℕ) (ω : MatAlg d →ₗ[ℂ] ℂ) :
+    ((∀ x : MatAlg d, 0 ≤ x → 0 ≤ ω x) ∧ ω 1 = 1) ↔
+      ∃ D : MatAlg d, D.PosSemidef ∧ D.trace = 1 ∧ ∀ x, ω x = (D * x).trace := by
   sorry
 
 /-! ## Layer 5: The cube `d × d × d` -/
@@ -153,8 +152,8 @@ def sixElements {d : ℕ} (p q : MatAlg d) : Fin 3 × Fin 2 → Matrix (Cube d) 
 
 /-- `README.md`, Layer 5, `5.2`: in every state of the cube, `Ω` of the six elements is block
 diagonal and `|det Ω|` is the product of the three squared `2 × 2` brackets. -/
-theorem det_bracketMatrix_sixElements {d : ℕ} {ω : Matrix (Cube d) (Cube d) ℂ →ₗ[ℂ] ℂ}
-    (hω : IsState ω) {p q : MatAlg d} (hp : p.IsHermitian) (hq : q.IsHermitian) :
+theorem det_bracketMatrix_sixElements {d : ℕ} {ω : Matrix (Cube d) (Cube d) ℂ →ₚ[ℂ] ℂ}
+    (hω : ω 1 = 1) {p q : MatAlg d} (hp : p.IsHermitian) (hq : q.IsHermitian) :
     |(bracketMatrix ω (sixElements p q)).det| =
       ∏ i : Fin 3, (bracketMatrix ω (sixElements p q) (i, 0) (i, 1)) ^ 2 := by
   sorry
@@ -172,7 +171,7 @@ along the first factor transforming under an irreducible unitary representation 
 family along the second factor transforming under an irreducible unitary representation `π` of
 `G₂`, not both trivial, have covariance form zero. -/
 theorem covariance_eq_zero_alongX_alongY {d : ℕ}
-    {ω : Matrix (Cube d) (Cube d) ℂ →ₗ[ℂ] ℂ} (hω : IsState ω)
+    {ω : Matrix (Cube d) (Cube d) ℂ →ₚ[ℂ] ℂ} (hω : ω 1 = 1)
     {G₁ G₂ G₃ : Type*} [Group G₁] [Group G₂] [Group G₃]
     (U₁ : G₁ →* Matrix.unitaryGroup (Fin d) ℂ) (U₂ : G₂ →* Matrix.unitaryGroup (Fin d) ℂ)
     (U₃ : G₃ →* Matrix.unitaryGroup (Fin d) ℂ)
@@ -191,54 +190,5 @@ theorem covariance_eq_zero_alongX_alongY {d : ℕ}
       ∑ l, LinearMap.toMatrix' (π g₂) l k • alongY (b l)) (i : ι) (k : κ) :
     ω (star (fluctuation ω (alongX (a i))) * fluctuation ω (alongY (b k))) = 0 := by
   sorry
-
-/-! ## Layer 6: Formally self-adjoint operators with domain -/
-
-section Domain
-
-open scoped InnerProductSpace
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-
-/-- The real part of `⟪ψ, A ψ⟫` for `ψ` in the domain of `A`. -/
-noncomputable def domainExpectation (A : E →ₗ.[ℂ] E) (ψ : E) (hψ : ψ ∈ A.domain) : ℝ :=
-  (⟪ψ, A ⟨ψ, hψ⟩⟫_ℂ).re
-
-/-- The vector `A ψ - ⟪ψ, A ψ⟫.re • ψ`. -/
-noncomputable def domainCentered (A : E →ₗ.[ℂ] E) (ψ : E) (hψ : ψ ∈ A.domain) : E :=
-  A ⟨ψ, hψ⟩ - (domainExpectation A ψ hψ : ℂ) • ψ
-
-/-- The norm of `domainCentered A ψ`. -/
-noncomputable def domainStddev (A : E →ₗ.[ℂ] E) (ψ : E) (hψ : ψ ∈ A.domain) : ℝ :=
-  ‖domainCentered A ψ hψ‖
-
-/-- `README.md`, Layer 6, `6.1`: for `A` formally self-adjoint, `⟪ψ, A ψ⟫` is real. -/
-theorem inner_self_apply_eq_ofReal_domainExpectation {A : E →ₗ.[ℂ] E}
-    (hA : A.IsFormalAdjoint A) (ψ : E) (hψ : ψ ∈ A.domain) :
-    ⟪ψ, A ⟨ψ, hψ⟩⟫_ℂ = ((domainExpectation A ψ hψ : ℝ) : ℂ) := by
-  sorry
-
-/-- `README.md`, Layer 6, `6.2`: **Robertson–Schrödinger for operators with domain.** -/
-theorem robertson_schrodinger_le_domain {A B : E →ₗ.[ℂ] E}
-    (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) (a b : ℝ) {ψ : E}
-    (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)
-    (hAB : B ⟨ψ, hψB⟩ ∈ A.domain) (hBA : A ⟨ψ, hψA⟩ ∈ B.domain) :
-    ((1 / 2 : ℝ) * ‖⟪ψ, A ⟨B ⟨ψ, hψB⟩, hAB⟩ - B ⟨A ⟨ψ, hψA⟩, hBA⟩⟫_ℂ‖) ^ 2 +
-        (⟪A ⟨ψ, hψA⟩ - (a : ℂ) • ψ, B ⟨ψ, hψB⟩ - (b : ℂ) • ψ⟫_ℂ).re ^ 2 ≤
-      (‖A ⟨ψ, hψA⟩ - (a : ℂ) • ψ‖ * ‖B ⟨ψ, hψB⟩ - (b : ℂ) • ψ‖) ^ 2 := by
-  sorry
-
-/-- `README.md`, Layer 6, `6.3`: the instance `a = domainExpectation A ψ`,
-`b = domainExpectation B ψ`. -/
-theorem robertson_schrodinger_domainExpectation_le {A B : E →ₗ.[ℂ] E}
-    (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) {ψ : E}
-    (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)
-    (hAB : B ⟨ψ, hψB⟩ ∈ A.domain) (hBA : A ⟨ψ, hψA⟩ ∈ B.domain) :
-    ((1 / 2 : ℝ) * ‖⟪ψ, A ⟨B ⟨ψ, hψB⟩, hAB⟩ - B ⟨A ⟨ψ, hψA⟩, hBA⟩⟫_ℂ‖) ^ 2 +
-        (⟪domainCentered A ψ hψA, domainCentered B ψ hψB⟫_ℂ).re ^ 2 ≤
-      (domainStddev A ψ hψA * domainStddev B ψ hψB) ^ 2 := by
-  sorry
-
-end Domain
 
 end TauCetiRoadmap.StateDimensionalUncertaintyOnStarAlgebras

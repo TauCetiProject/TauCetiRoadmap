@@ -1,20 +1,21 @@
 # Roadmap: State dimensional uncertainty on star algebras
 
-**Summary.** This roadmap builds, over `Mathlib`, the covariance matrix `Σ` and the bracket matrix `Ω` of a state `ω` on a unital `*`-algebra `A` over `ℂ`, and proves `|det Ω| ≤ det Σ` for every finite family of self-adjoint elements. It then adds the invariance of `Σ + iΩ` under a group of `*`-automorphisms fixing `ω`, and Schur's lemma for covariances. It specializes to `A = M_d(ℂ)` and to the cube `M_d(ℂ) ⊗ M_d(ℂ) ⊗ M_d(ℂ)` with its three factors, where `Ω` is block diagonal and Schur's lemma applies once per factor. Finally it proves the Robertson–Schrödinger inequality for formally self-adjoint operators with domain on a complex inner product space.
+**Summary.** This roadmap builds, over `Mathlib`, the covariance matrix `Σ` and the bracket matrix `Ω` of a state `ω` on a unital star-ordered algebra `A` over `ℂ` (for instance a unital C*-algebra, or `M_d(ℂ)` with the Loewner order), and proves `|det Ω| ≤ det Σ` for every finite family of self-adjoint elements. It then adds the invariance of `Σ + iΩ` under a group of `*`-automorphisms fixing `ω`, and Schur's lemma for covariances. It specializes to `A = M_d(ℂ)` and to the cube `M_d(ℂ) ⊗ M_d(ℂ) ⊗ M_d(ℂ)` with its three factors, where `Ω` is block diagonal and Schur's lemma applies once per factor.
 
 ## Conventions
 
-- **State.** A state on `A` is a `ℂ`-linear `ω : A →ₗ[ℂ] ℂ` with `ω 1 = 1` and `0 ≤ ω (star x * x)` for all `x : A` (order `ℂ` as in `Complex.partialOrder`, scoped `ComplexOrder`). Witness: on `A = ℂ`, `ω = id`.
+- **Algebras.** `A` is a unital ring with `[PartialOrder A] [StarRing A] [StarOrderedRing A] [Algebra ℂ A] [StarModule ℂ A]`. `ℂ` carries the order of the scoped `ComplexOrder`, and matrix algebras the Loewner order of the scoped `MatrixOrder` (`Matrix.instStarOrderedRing`).
+- **State.** A state on `A` is a positive linear functional `ω : A →ₚ[ℂ] ℂ` (Mathlib's `PositiveLinearMap`) with `ω 1 = 1`. Since `0 ≤ star x * x` (`star_mul_self_nonneg`), `0 ≤ ω (star x * x)` for all `x`. On a unital C*-algebra these are exactly the states of VonNeumannAlgebras Layer 0, which proves the equivalence of `ω 1 = 1` with operator norm one. Witness: on `A = ℂ`, the identity.
 - **Fluctuation.** `fluctuation ω x = x - ω x • 1`. Witness: `fluctuation ω 1 = 0`.
 - **Covariance and bracket matrices.** For `a : ι → A`, `covarianceMatrix ω a i j = (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).re` and `bracketMatrix ω a i j = (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).im`, both `Matrix ι ι ℝ`. Witness: for `A = ℂ` and `a = fun _ => 1` both are `0`.
 - **Cube.** `Cube d = Fin d × Fin d × Fin d`, `MatAlg d = Matrix (Fin d) (Fin d) ℂ`, and `alongX x = x ⊗ₖ (1 ⊗ₖ 1)`, `alongY x = 1 ⊗ₖ (x ⊗ₖ 1)`, `alongZ x = 1 ⊗ₖ (1 ⊗ₖ x)`, using `Matrix.kroneckerMap` (`⊗ₖ`). Witness: `alongX 1 = 1`.
-- **Operators with domain.** For `A : E →ₗ.[ℂ] E` on a complex inner product space `E` and `ψ ∈ A.domain`, `domainExpectation A ψ = (⟪ψ, A ψ⟫).re`, `domainCentered A ψ = A ψ - domainExpectation A ψ • ψ`, and `domainStddev A ψ = ‖domainCentered A ψ‖`. Witness: for `A = 0` on its full domain, `domainExpectation A ψ = 0` and `domainStddev A ψ = 0`.
 
 ## Layer 1: A matrix lemma
 
 ### 1.1 `|det W| ≤ det S` (`abs_det_le_det_of_posSemidef`)
 
 For `S W : Matrix n n ℝ` with `S + i W` positive semidefinite (`Matrix.PosSemidef`, entries mapped to `ℂ`), prove `|W.det| ≤ S.det`.
+*Proof sketch:* `S` is positive semidefinite and `W` is antisymmetric. If `S v = 0` for a real `v ≠ 0`, then `(S + i W) v = 0` by positivity, so `W v = 0` and `W.det = 0`. Otherwise `S` is positive definite; `K = S^(-1/2) W S^(-1/2)` is real antisymmetric with `1 + i K` positive semidefinite, so its eigenvalues `i μ` satisfy `|μ| ≤ 1`, and `W.det = S.det * K.det` with `|K.det| ≤ 1`. This is the route of the Ostrowski–Taussky inequality (`re_det_le_norm_det_of_posSemidef`) in EigenvalueAndSingularValueInequalities §4.2, which bounds `det` of the Hermitian part from above by `|det|` of the matrix, the opposite comparison.
 *Needs:* Mathlib `Matrix.PosSemidef`, `Matrix.PosDef`, `Matrix.IsHermitian`, `Matrix.det`.
 
 ## Layer 2: Covariance and bracket matrices of a state
@@ -22,8 +23,8 @@ For `S W : Matrix n n ℝ` with `S + i W` positive semidefinite (`Matrix.PosSemi
 ### 2.1 The Gram matrix (`posSemidef_covarianceMatrix_add_bracketMatrix`)
 
 For a state `ω`, prove that `covarianceMatrix ω a + i • bracketMatrix ω a` is positive semidefinite for every `a : ι → A` with `ι` finite.
-*Proof sketch:* it is the matrix of `ω (star x * y)`, the Gram matrix of the fluctuations for the positive semidefinite sesquilinear form `(x, y) ↦ ω (star x * y)`; use `Matrix.posSemidef_gram` after quotienting by the null space, or prove positivity directly from `0 ≤ ω (star x * x)` with `x = ∑ c_i • fluctuation ω (a i)`.
-*Needs:* the definition of state; Mathlib `Matrix.PosSemidef`.
+*Proof sketch:* it is the matrix of `ω (star x * y)`, the Gram matrix of the fluctuations for the positive semidefinite sesquilinear form `(x, y) ↦ ω (star x * y)`; positivity is `0 ≤ ω (star x * x)` with `x = ∑ c_i • fluctuation ω (a i)`.
+*Needs:* the definition of state; Mathlib `Matrix.PosSemidef`, `PositiveLinearMap`, `star_mul_self_nonneg`.
 
 ### 2.2 Robertson's relation (`abs_det_bracketMatrix_le_det_covarianceMatrix`)
 
@@ -56,11 +57,11 @@ If families `a : ι → A` and `b : κ → A` transform under the irreducible re
 
 ## Layer 4: Matrices of size `d`
 
-### 4.1 States on `M_d(ℂ)` (`isState_iff_exists_density`)
+### 4.1 States on `M_d(ℂ)` (`nonneg_and_map_one_iff_exists_density`)
 
-Prove that `ω : MatAlg d →ₗ[ℂ] ℂ` is a state if and only if `ω x = (D * x).trace` for a positive semidefinite `D` of trace `1`.
-*Proof sketch:* `D` is determined by `D j i = ω (Matrix.single i j 1)`; positivity of `D` is `0 ≤ ω (star x * x)` on rank-one `x`.
-*Needs:* Mathlib `Matrix.trace`, `Matrix.PosSemidef`, `Matrix.single`.
+Prove that a linear functional `ω : MatAlg d →ₗ[ℂ] ℂ` is nonnegative on positive semidefinite matrices with `ω 1 = 1` if and only if `ω x = (D * x).trace` for a positive semidefinite `D` of trace `1`.
+*Proof sketch:* Tau Ceti's trace duality `LinearMap.existsUnique_trace_mul_eq` (`TauCeti/LinearAlgebra/Matrix/Trace/Duality.lean`) gives the unique `D` with `ω x = (D * x).trace`. Positivity of `D` is positivity of `ω` on the rank-one matrices `vecMulVec v (star v)`, and `D.trace = ω 1`. Conversely `(D * x).trace` is nonnegative for positive semidefinite `D` and `x`.
+*Needs:* `LinearMap.existsUnique_trace_mul_eq`; Mathlib `Matrix.trace`, `Matrix.PosSemidef`, `Matrix.vecMulVec`.
 
 ### 4.2 Layer 2 on `M_d(ℂ)`
 
@@ -86,33 +87,14 @@ Let `G₁ × G₂ × G₃` act on `Matrix (Cube d) (Cube d) ℂ` by conjugation 
 *Proof sketch:* extend `ρ` to `G₁ × G₂ × G₃` through the first projection and `π` through the second; the two extensions are irreducible and inequivalent unless both are trivial one-dimensional; apply 3.3.
 *Needs:* 3.3, 5.1; Mathlib `Representation.IsIrreducible`.
 
-## Layer 6: Formally self-adjoint operators with domain
-
-Here `A B : E →ₗ.[ℂ] E` are `LinearPMap`s with `A.IsFormalAdjoint A` and `B.IsFormalAdjoint B`, and `ψ` lies in `A.domain`, `B.domain`, and the domains of `A ∘ B` and `B ∘ A` at `ψ`.
-
-### 6.1 Reality (`inner_self_apply_eq_ofReal_domainExpectation`)
-
-Prove `⟪ψ, A ψ⟫ = (domainExpectation A ψ : ℂ)`; that is, `Im ⟪ψ, A ψ⟫ = 0`.
-*Needs:* Mathlib `LinearPMap.IsFormalAdjoint`; and the identity `⟪ψ, A ψ⟫ = conj ⟪A ψ, ψ⟫` from formal adjointness.
-
-### 6.2 The inequality with real shifts (`robertson_schrodinger_le_domain`)
-
-For real `a b`, prove
-`((1/2) * ‖⟪ψ, (A B - B A) ψ⟫‖)² + (Re ⟪(A - a) ψ, (B - b) ψ⟫)² ≤ (‖(A - a) ψ‖ * ‖(B - b) ψ‖)²`.
-*Proof sketch:* `|2 Im ⟪(A - a) ψ, (B - b) ψ⟫| = ‖⟪ψ, (A B - B A) ψ⟫‖` by formal adjointness, then Cauchy–Schwarz for `⟪(A - a) ψ, (B - b) ψ⟫`.
-*Needs:* 6.1; Mathlib `norm_inner_le_norm`.
-
-### 6.3 The centred form (`robertson_schrodinger_domainExpectation_le`)
-
-Take `a = domainExpectation A ψ` and `b = domainExpectation B ψ` in 6.2, stated with `domainCentered` and `domainStddev`.
-*Needs:* 6.2.
-
 ## Scope and ownership
 
-- This roadmap owns `IsState`, `fluctuation`, `covarianceMatrix`, `bracketMatrix`, `MatAlg`, `Cube`, `alongX`, `alongY`, `alongZ`, `sixElements`, `cubeConj`, `domainExpectation`, `domainCentered`, and `domainStddev`.
+- This roadmap owns `fluctuation`, `covarianceMatrix`, `bracketMatrix`, `MatAlg`, `Cube`, `alongX`, `alongY`, `alongZ`, `sixElements`, and `cubeConj`.
+- The state space of a C*-algebra, its topology and the GNS construction are VonNeumannAlgebras Layer 0.
+- Vector states of unbounded operators on a Hilbert space, with the Robertson–Schrödinger inequality for formally self-adjoint `LinearPMap`s, are QuantumFoundations §4.2.
 
 ## References
 
 - H. P. Robertson, *The uncertainty principle*, Phys. Rev. 34 (1929) 163.
 - E. Wigner, *Group Theory and its Application to the Quantum Mechanics of Atomic Spectra*, Chapter 21 (Schur's lemma for matrices intertwining irreducible representations).
-- `Mathlib` modules `Mathlib/LinearAlgebra/Matrix/PosDef.lean`, `Mathlib/LinearAlgebra/Matrix/Kronecker.lean`, `Mathlib/RepresentationTheory/Irreducible.lean`.
+- `Mathlib` modules `Mathlib/LinearAlgebra/Matrix/PosDef.lean`, `Mathlib/LinearAlgebra/Matrix/Kronecker.lean`, `Mathlib/RepresentationTheory/Irreducible.lean`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean`, `Mathlib/Analysis/Matrix/Order.lean`.
