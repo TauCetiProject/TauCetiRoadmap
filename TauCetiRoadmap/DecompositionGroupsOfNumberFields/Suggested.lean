@@ -19,8 +19,9 @@ layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti: solvably closed fields (0.1), F. K. Schmidt's
 theorem (1.1), the trivial intersection of decomposition groups (1.2), centre-freeness (1.3),
-Neukirch's recognition theorem with existence, uniqueness and finite index (3.2), the characterisation of
-decomposition groups as the maximal local subgroups (3.3) and the bijection of primes (4.1).
+Neukirch's recognition theorem with existence, uniqueness and finite index (3.2),
+the characterisation of decomposition groups as the maximal local subgroups (3.3) and the
+bijection of primes (4.1).
 
 Primes are the finite places of ArithmeticGaloisRepresentations §2.1, Tau Ceti's
 `AbsoluteValue.Place` with `IsNonarchimedean`; the decomposition group of `P` in `Ω ≃ₐ[K] Ω` is
