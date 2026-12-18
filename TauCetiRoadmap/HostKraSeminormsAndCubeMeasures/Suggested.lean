@@ -224,13 +224,15 @@ variable {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
   [MulAction (Multiplicative ℤ) X] [MeasurableConstSMul (Multiplicative ℤ) X]
 
 /-- **The seminorms control the averages along arithmetic progressions** (README 3.2). The
-functions are indexed by `j : Fin k`, and the `j`-th is composed with the power `(j + 1) * n`. -/
+functions are indexed by `j : Fin k`, and the `j`-th is composed with the power `(j + 1) * n`, so
+the constant `max (ℓ + 1) (√k)` is README's `max ℓ (√k)` for the function in position `ℓ + 1`. -/
 theorem limsup_norm_average_le_hostKraSeminorm (μ : Measure X) [IsProbabilityMeasure μ]
     [ErgodicSMul (Multiplicative ℤ) X μ] {k : ℕ} (f : Fin k → X → ℂ)
     (hf : ∀ j, Measurable (f j)) (hb : ∀ j x, ‖f j x‖ ≤ 1) (ℓ : Fin k) :
     limsup (fun N : ℕ => eLpNorm (fun x => (N : ℂ)⁻¹ * ∑ n ∈ Finset.range N,
         ∏ j : Fin k, f j (Multiplicative.ofAdd ((((j : ℕ) : ℤ) + 1) * n) • x)) 2 μ) atTop ≤
-      ENNReal.ofReal ((k : ℝ) * hostKraSeminorm (Multiplicative ℤ) μ k (f ℓ)) :=
+      ENNReal.ofReal
+        (max ((ℓ : ℕ) + 1 : ℝ) (Real.sqrt k) * hostKraSeminorm (Multiplicative ℤ) μ k (f ℓ)) :=
   sorry
 
 end Characteristic

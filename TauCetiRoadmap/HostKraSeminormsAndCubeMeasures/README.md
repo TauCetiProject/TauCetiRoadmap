@@ -24,9 +24,9 @@ The headline theorems are these.
   order `k`, and `Z_k(X)` is the largest factor of `X` of order `k`.
 - **Characteristic factors.** For an ergodic invertible measure-preserving map `T` and functions
   `f_1, …, f_k` bounded by `1`, the `L²` norm of the averages
-  `N⁻¹ ∑_{n < N} ∏_j f_j ∘ T^{jn}` has upper limit at most `k * min_ℓ |||f_ℓ|||_k`. So these
-  averages are unchanged in the limit when each `f_j` is replaced by its conditional expectation
-  on `Z_{k-1}`.
+  `N⁻¹ ∑_{n < N} ∏_j f_j ∘ T^{jn}` has upper limit at most `max ℓ (√k) * |||f_ℓ|||_k` for each
+  `ℓ`, so at most `k * min_ℓ |||f_ℓ|||_k`. So these averages are unchanged in the limit when
+  each `f_j` is replaced by its conditional expectation on `Z_{k-1}`.
 - **Comparison with Gowers norms.** For an ergodic rotation of a compact metrizable abelian group
   `K`, the measure `μ^[k]` is the image of Haar measure of `K × K^k` under
   `(x, h) ↦ (x + ω·h)_ω`, and `|||f|||_k` is the Gowers norm of `f` on `K`.
@@ -591,27 +591,34 @@ Let `T : X ≃ᵐ X` be an ergodic measure-preserving map of a standard Borel pr
 `Γ = Multiplicative ℤ` acting by its powers. Prove (Host–Kra, *Nonconventional ergodic averages
 and nilmanifolds*, Theorem 12.1 and its proof, and the first paragraph of §12.2):
 
-- for `k ≥ 1` and measurable `f_1, …, f_k` with `‖f_j‖_∞ ≤ 1`,
-  `limsup_N ‖N⁻¹ ∑_{n < N} ∏_{j=1}^k f_j ∘ T^(j n)‖_{L²(μ)} ≤ k * min_ℓ |||f_ℓ|||_k`
-  (`limsup_norm_average_le_hostKraSeminorm`). *Route:* induction on `k`. For `k = 1` the averages
+- for `k ≥ 1`, measurable `f_1, …, f_k` with `‖f_j‖_∞ ≤ 1` and every `ℓ`,
+  `limsup_N ‖N⁻¹ ∑_{n < N} ∏_{j=1}^k f_j ∘ T^(j n)‖_{L²(μ)} ≤ max ℓ (√k) * |||f_ℓ|||_k`
+  (`limsup_norm_average_le_hostKraSeminorm`). Theorem 12.1 there states the constant `ℓ`; its
+  proof treats `ℓ ≥ 2` and calls the case `ℓ = 1` similar. In the argument below the case
+  `ℓ = 1` passes through the case `ℓ = k` for `T⁻¹` and gives only `√k`, and the case `ℓ = 2`
+  uses the case `ℓ = 1` one dimension lower, so the argument proves `max ℓ (√k)`, which is `ℓ`
+  for `ℓ ≥ √k` and at most `k` always. *Route:* induction on `k`. For `k = 1` the averages
   converge to `E(f_1 | 𝓘)` (ClassicalErgodicTheory §2.5), whose norm is `|||f_1|||_1` (§1.2). For
   the step from `k` to `k + 1` fix `ℓ ≤ k + 1`, put `ξ n = ∏_{j=1}^{k+1} f_j ∘ T^(j n)` in `L²(μ)`
   and, for `h : ℕ`, `g_j = f_j * conj (f_j ∘ T^(j h))`, so that `‖g_j‖_∞ ≤ 1` and
   `⟪ξ (n + h), ξ n⟫ = ∫ ∏_j g_j ∘ T^(j n) dμ`. If `ℓ ≥ 2`, composing with `T^(-n)` writes this as
   `∫ g_1 * ∏_{i=1}^{k} g_{i+1} ∘ T^(i n) dμ`, and the Cauchy–Schwarz inequality and the inductive
-  hypothesis for `g_2, …, g_{k+1}` with the index `ℓ - 1` give `γ h ≤ k * |||g_ℓ|||_k`, `γ` as in
-  §3.1. If `ℓ = 1`, composing with `T^(-(k+1) n)` writes it as
-  `∫ g_{k+1} * ∏_{i=1}^{k} g_{k+1-i} ∘ T^(-i n) dμ`; the map `T⁻¹` has the same invariant
-  σ-algebras on every `X^[j]` as `T`, hence the same cube measures and seminorms, and the
-  inductive hypothesis for `T⁻¹` and `g_k, …, g_1` with the index `k` gives
-  `γ h ≤ k * |||g_1|||_k`. In both cases `|||g_ℓ|||_k = |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k`, and as
-  these numbers are nonnegative, for every `M ≥ 1`
+  hypothesis for `g_2, …, g_{k+1}` with the index `ℓ - 1` give
+  `γ h ≤ c * |||g_ℓ|||_k` with `c = max (ℓ - 1) (√k)`, `γ` as in §3.1. If `ℓ = 1`, composing with
+  `T^(-(k+1) n)` writes it as `∫ g_{k+1} * ∏_{i=1}^{k} g_{k+1-i} ∘ T^(-i n) dμ`; the map `T⁻¹`
+  has the same invariant σ-algebras on every `X^[j]` as `T`, hence the same cube measures and
+  seminorms, and the inductive hypothesis for `T⁻¹` and `g_k, …, g_1` with the index `k` gives
+  `γ h ≤ c * |||g_1|||_k` with `c = max k (√k) = k`. In both cases
+  `|||g_ℓ|||_k = |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k`, and as these numbers are nonnegative, for
+  every `M ≥ 1`
   `M⁻¹ ∑_{h < M} |||f_ℓ * conj (f_ℓ ∘ T^(ℓ h))|||_k
   ≤ ℓ * (ℓ M)⁻¹ ∑_{h < ℓ M} |||f_ℓ * conj (f_ℓ ∘ T^h)|||_k`.
   By the power mean inequality and §1.3 for the intervals `[0, M)`, the upper limit of the right
   side as `M → ∞` is at most `ℓ * |||f_ℓ|||_{k+1} ^ 2`. So §3.1 gives
-  `limsup_N ‖N⁻¹ ∑_{n < N} ξ n‖ ^ 2 ≤ k * ℓ * |||f_ℓ|||_{k+1} ^ 2`, which is at most
-  `(k + 1) ^ 2 * |||f_ℓ|||_{k+1} ^ 2`;
+  `limsup_N ‖N⁻¹ ∑_{n < N} ξ n‖ ^ 2 ≤ c * ℓ * |||f_ℓ|||_{k+1} ^ 2`, and
+  `c * ℓ ≤ (max ℓ (√(k + 1))) ^ 2`: for `ℓ = 1` it is `k`; for `ℓ ≥ 2` it is `(ℓ - 1) * ℓ` when
+  `ℓ - 1 ≥ √k`, and otherwise `√k * ℓ`, which is at most `k` when `ℓ ≤ √k` and less than `ℓ ^ 2`
+  when `ℓ > √k`;
 - **characteristic factor.** If `E(f_ℓ | Z_{k-1}) = 0` for some `ℓ`, the averages tend to `0` in
   `L²(μ)`. Hence for bounded `f_j`,
   `N⁻¹ ∑_{n < N} (∏_j f_j ∘ T^(j n) - ∏_j E(f_j | Z_{k-1}) ∘ T^(j n)) → 0` in `L²(μ)`
@@ -630,7 +637,7 @@ and nilmanifolds*, Theorem 12.1 and its proof, and the first paragraph of §12.2
   `k = 3` and `f_1 = f ^ 3`, `f_2 = conj f ^ 3`, `f_3 = f` the averages are constantly `f`, of
   norm `1`, although `|||f_3|||_2 = 0`; and `|||f_ℓ|||_3 = 1` for each `ℓ`, in agreement with
   the bound.
-- For a weakly mixing `T` the right-hand side is `k * min_ℓ ‖∫ f_ℓ‖`, and the averages converge
+- For a weakly mixing `T` the right-hand side is `max ℓ (√k) * ‖∫ f_ℓ‖`, and the averages converge
   to `∏_j ∫ f_j`.
 
 ## Layer 4: comparison with Gowers norms
