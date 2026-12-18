@@ -1,0 +1,1118 @@
+# Roadmap: Lusztig's perverse sheaves on quiver representation spaces and the geometric realization of KLR algebras
+
+**Summary.** Let `Γ` be a quiver with finite vertex set `I` and no loops, and let `𝐟` be Lusztig's
+algebra for the symmetric Cartan matrix `aᵢⱼ = 2δᵢⱼ − hᵢⱼ − hⱼᵢ` (`hᵢⱼ` the number of arrows
+`i → j`), with its integral form `_𝒜𝐟` over `𝒜 = ℤ[q, q⁻¹]`. For an `I`-graded vector space `V` the
+group `G_V = Πᵢ GL(Vᵢ)` acts on the space `E_V = ⊕_(h : i → j) Hom(Vᵢ, Vⱼ)` of representations of
+`Γ` on `V`, and for every sequence `𝐢` of vertices the variety `F̃_𝐢` of pairs (representation,
+complete flag of subrepresentations of type `𝐢`) maps properly to `E_V`. Lusztig's sheaves are the
+direct images `L_𝐢` of the constant sheaves along these maps. By the decomposition theorem they
+are direct sums of shifted simple perverse sheaves; the simple perverse sheaves that occur form a
+finite set `𝒫_V`, and their shifts span an additive category `𝒬_V`. Induction and restriction
+along the varieties of short exact sequences make `⊕_V K(𝒬_V)` a twisted bialgebra over `𝒜`.
+
+This roadmap builds that theory and its algebraic shadow. Its headline theorems are these.
+
+- *Lusztig's theorem.* `θᵢ^(m) ↦ [L_(i^(m))]` extends to an isomorphism of `𝒜`-algebras
+  `_𝒜𝐟 ≅ ⊕_V K(𝒬_V)`, compatible with the forms and coproducts, independent of the orientation of
+  `Γ`. The classes of the simple perverse sheaves form an `𝒜`-basis, Lusztig's canonical basis `𝐁`.
+  Every `L ∈ 𝒫_V` is Verdier self-dual, so each `b ∈ 𝐁` is bar-invariant; the structure constants
+  of multiplication and comultiplication lie in `ℕ[q, q⁻¹]`, and the form takes values in
+  `δ_(bb′) + qℕ[[q]]`.
+- *Comparison with Kashiwara* (Grojnowski–Lusztig). `𝐁` is Kashiwara's global basis
+  `{G(b) : b ∈ B(∞)}`, and for dominant `Λ` the nonzero `b·v_Λ` are the global basis of `V(Λ)`.
+  In particular, in every symmetric type the global basis is an `𝒜`-basis of `_𝒜𝐟`.
+- *Geometric realization* (Varagnolo–Vasserot, Rouquier). Over `ℂ` with `ℚ̄_ℓ` coefficients, the
+  KLR algebra `R(ν)` with the parameters `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ+hⱼᵢ)` is isomorphic,
+  as a graded algebra, to the `G_V`-equivariant Ext algebra of `⊕_𝐢 L_𝐢[dim F̃_𝐢]`, by an
+  isomorphism sending `e(𝐢)` to the projection onto `L_𝐢`, the dots to Chern classes of the
+  tautological line bundles and duality of modules to Verdier duality.
+- *The Varagnolo–Vasserot theorem.* Over any field of characteristic `0`, with these parameters,
+  the categorification isomorphism `γ : _𝒜𝐟 ≅ K₀(R)` maps `𝐁` onto the set of classes of the
+  indecomposable graded projective `R(ν)`-modules `P` with `P ≅ P^#`; every indecomposable
+  graded projective is such a `P` shifted, uniquely. The graded simple modules give the dual
+  basis. `R(ν)` is graded Morita equivalent to a non-negatively graded algebra with semisimple
+  degree-zero part.
+- *Cyclotomic consequence.* For dominant `Λ`, the isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` maps the global
+  basis of `V(Λ)` onto the classes of the self-dual indecomposable projective `R^Λ(ν)`-modules, and
+  the divided-power operators act on it with coefficients in `ℕ[q, q⁻¹]`.
+- *Weighted KLR algebras* (Webster). For a weighting `ϑ` of the arrows, Webster's weighted KLR
+  algebra `W^ϑ(ν)` has a basis of permutation type, and for parameters `Q_e(u, v) = u − v` it is the
+  equivariant Ext algebra of the direct images from varieties of loaded flags; it is graded Morita
+  equivalent to a non-negatively graded algebra with semisimple degree-zero part, and so is its
+  reduced quotient for a Crawley-Boevey quiver.
+
+**Neighbouring roadmaps.** **KLRAlgebras** supplies the KLR algebras, their gradings and
+symmetries, induction and restriction, simple modules, the categorification `_𝒜𝐟 ≅ K₀(R)` and the
+cyclotomic quotients with `V_𝒜(Λ) ≅ K₀(R^Λ)`; this roadmap identifies the bases.
+**KacMoodyPartII** supplies Kashiwara's crystals and global bases, which Layer 3 compares with the
+geometric basis. **EtaleDualityAndPerverseSheaves** supplies perverse sheaves, intersection
+complexes, weights, the decomposition theorem over `𝔽̄_q` and over `ℂ`, and the transfer between
+them. **FourierDeligneTransform** supplies the transform that changes the orientation of `Γ`.
+The open **CyclotomicHeckeAlgebras** and **TensorProductAlgebrasAndKnotHomology** roadmaps consume
+Layers 5, 6 and 8.
+
+**Layers.**
+
+- **Layer 0** builds equivariant cohomology and Borel–Moore homology of varieties with an action of
+  a product of general linear groups, through finite-dimensional approximations, with Chern
+  classes, pushforward, pullback, localization to torus-fixed points, equivariant formality for
+  paved varieties, and convolution algebras with their comparison to Ext algebras.
+- **Layer 1** builds the representation spaces, the quiver flag varieties and the varieties of
+  pairs of flags, with their stratification by relative position.
+- **Layer 2** builds Lusztig's sheaves, the categories `𝒬_V`, induction, restriction, the
+  geometric pairing and the Fourier–Deligne transform between orientations, over `𝔽̄_p`.
+- **Layer 3** proves Lusztig's theorem, constructs the canonical basis, its positivity and its
+  compatibility with the integrable modules, compares it with Kashiwara's global basis, and
+  transfers everything to `ℂ`.
+- **Layer 4** proves the geometric realization of KLR algebras and its non-equivariant
+  quotient.
+- **Layer 5** proves the Varagnolo–Vasserot theorem over every field of characteristic `0`, and
+  its consequences for simple modules and positivity.
+- **Layer 6** proves the cyclotomic consequence.
+- **Layer 7** defines Webster's weighted KLR algebras and proves their basis theorem.
+- **Layer 8** proves the geometric realization of weighted KLR algebras and their reduced
+  quotients.
+
+## Conventions
+
+- **Quivers.** A quiver is `Γ = (I, H, s, t)` with `I` and `H` finite and `s(h) ≠ t(h)` for every
+  arrow. `hᵢⱼ = #{h : s(h) = i, t(h) = j}`, `aᵢⱼ = 2` if `i = j` and `−hᵢⱼ − hⱼᵢ` otherwise, and all
+  symmetrizers are `1`, so `(αᵢ, αⱼ) = aᵢⱼ`. This is the `SymmetrizedCartanMatrix` of KLRAlgebras
+  with `dᵢ = 1` (`LooplessQuiver` and `quiverCartan` in `Suggested.lean`). Every symmetric generalized Cartan matrix on a
+  finite set arises from some quiver. For `ν ∈ ℕ[I]`, `|ν| = Σνᵢ`, and the Euler form is
+  `⟨ν, ν′⟩ = Σᵢ νᵢν′ᵢ − Σ_h ν_(s(h))ν′_(t(h))`, with `(ν, ν′) = ⟨ν, ν′⟩ + ⟨ν′, ν⟩`.
+- **Infinite vertex sets.** KLRAlgebras works with an arbitrary index type. A statement of Layers
+  5–6 in degree `ν` concerns only the finite full subquiver on the support of `ν` (KLRAlgebras,
+  Conventions and §6.1), so for a quiver with infinitely many vertices and finitely many arrows
+  between any two (such as the linear quiver with vertex set `ℤ`) the statements below hold degree
+  by degree.
+- **Geometric parameters.** For a quiver `Γ` over a commutative ring `k`, the *geometric KLR
+  parameters* are `tᵢⱼ = (−1)^(hᵢⱼ)` and, for `p + q = −aᵢⱼ` with `0 < p` and `0 < q`,
+  `sᵢⱼ^(pq) = (−1)^(hᵢⱼ + q) binom(−aᵢⱼ, p)`, the others zero, so that
+  `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ+hⱼᵢ)` (Varagnolo–Vasserot §3.3(c); Rouquier, *Quiver Hecke
+  algebras*, §3.2.4; Webster, *Canonical bases*, (8.21)); in `Suggested.lean` they are
+  `geometricParameters`. They are homogeneous. Reversing arrows
+  changes them by a rescaling of KLRAlgebras §1.3 (`κᵢⱼ = −1` for one ordering of each pair whose
+  arrow count `hᵢⱼ` changes parity), so `R(ν)` depends up to graded isomorphism only on the
+  underlying graph; every statement below is invariant under that isomorphism, because it
+  commutes with `ω` and with induction.
+- **Geometry.** `𝕜` is an algebraically closed field, `ℓ` a prime invertible in `𝕜`, and `D(X)`
+  the bounded constructible derived category of `ℚ̄_ℓ`-sheaves on a separated `𝕜`-scheme `X` of
+  finite type, as in EtaleDualityAndPerverseSheaves §§3.1 and 3.3, with the six operations of
+  EtaleCohomologyFoundations §§F.1, F.2.1–F.2.5 and F.5, Verdier duality `D`, the middle perverse
+  `t`-structure (EtaleCohomologyFoundations §F.8) and shift `[n]`. Tate twists are suppressed over
+  `𝕜`; over a finite field `𝔽_q` they are kept and `[n]` is accompanied by `(n/2)` as in Lusztig,
+  for a fixed square root of `q` in `ℚ̄_ℓ`. Varieties are reduced separated schemes of finite type
+  over `𝕜`.
+- **Graded Ext.** `Ext^•(A, B) = ⊕_n Hom(A, B[n])`, with `Hom(A, B[n])` in degree `n` and Yoneda
+  product `Ext^•(B, C) × Ext^•(A, B) → Ext^•(A, C)`. For a graded algebra `E` acting on the left of
+  `Ext^•(A, −)` by precomposition, `Ext^•(A, B)` is a graded right `E`-module; Layer 4 makes it a
+  left module over `E^op`, and pins which side is used.
+- **`q`, `v` and shifts.** KLRAlgebras writes `𝒜 = ℤ[q, q⁻¹]` with `[M⟨1⟩] = q[M]`, `M⟨1⟩_d =
+  M_(d−1)`, and identifies KacMoodyPartII's parameter as `v = q⁻¹`. On `K(𝒬_V)` this roadmap lets
+  `v = q⁻¹` act by `[L] ↦ [L[1]]` (Lusztig's and Schiffmann's convention, `vⁿb_P = b_(P[n])`).
+  Then `Ext^•(A, B[1])` is `Ext^•(A, B)⟨−1⟩` as a graded vector space, so the functors of Layer 5
+  are `𝒜`-linear. The bar involution of `𝐟` fixes every `θᵢ^(m)` and is semilinear for `q ↦ q⁻¹`;
+  on `K(𝒬_V)` it is `[L] ↦ [DL]`.
+- **Independence of the `q`-convention.** If `λ : K(𝒬) → _𝒜𝐟` is an isomorphism of algebras,
+  linear for `v`, with `λ[L_(i^(m))] = θᵢ^(m)` (each `L_(i^(m))` self-dual), then `λ ∘ ¯`, with `¯`
+  the bar involution of `K(𝒬)`, is an isomorphism of rings, linear for `v ↦ v⁻¹`, with the same
+  values on the self-dual objects. Since every `L ∈ 𝒫_V` is self-dual (§3.2), both send `[L]` to
+  the same element. So the subset `𝐁 ⊂ _𝒜𝐟` does not depend on whether `v` or `v⁻¹` is matched with
+  the shift, and the same holds for the sets of classes of self-dual indecomposable projectives in
+  Layers 5–6. The forms are pinned: KLRAlgebras' form has `(θᵢ, θᵢ) = (1 − q²)⁻¹`, Lusztig's
+  `(θᵢ, θᵢ)_L = (1 − v⁻²)⁻¹`, and they agree under `v = q⁻¹` (KLRAlgebras, Conventions).
+- **Self-dual modules.** For a graded `R(ν)`-module `M`, finite-dimensional or projective,
+  `M^#` is the graded dual twisted by `ω` (KLRAlgebras §4.3) for finite-dimensional modules, and
+  `P^# = Hom_(R(ν))(P, R(ν))^ω` for finitely generated graded projectives, so that
+  `R(ν)e(𝐢)^# ≅ R(ν)e(𝐢)` and `[P^#] = [P]‾` in `K₀(R) ≅ _𝒜𝐟`. "Self-dual" means `M ≅ M^#` with no
+  shift.
+
+## Layer 0: equivariant cohomology, Borel–Moore homology and convolution (GKLR0)
+
+Throughout, `G` is a product `Π_(i ∈ I) GL_(nᵢ)` over `𝕜`, or a parabolic subgroup, Levi subgroup
+or maximal torus of one, and a *`G`-variety* is a `G`-stable locally closed subvariety of `P × W`,
+where `P` is a product of partial flag varieties of the `𝕜^(nᵢ)` (AlgebraicModuliForArithmeticGeometry
+§1.3) and `W` a finite-dimensional linear representation of `G`. Every variety of Layers 1, 2, 4
+and 8 is of this kind, and nothing else is needed.
+
+### 0.1 Approximation spaces and the Borel model
+
+For `N ≥ max nᵢ`, put `U_N = Πᵢ Inj(𝕜^(nᵢ), 𝕜^N)`, an open subvariety of a representation of
+`G` with complement of codimension `N − max nᵢ + 1`, on which `G` acts freely with quotient the
+product of Grassmannians `Πᵢ Gr(nᵢ, N)`. For a `G`-variety `X ⊂ P × W`, the *mixed space*
+`X_N = X ×^G U_N` is the corresponding locally closed subscheme of the relative product of the
+flag bundles of the tautological bundles with the vector bundle `U_N ×^G W` over `Πᵢ Gr(nᵢ, N)`;
+for a subgroup `G′ ⊂ G` of the listed kinds, `U_N` is used with its restricted action and quotient
+`U_N/G′`, a partial flag bundle over `Πᵢ Gr(nᵢ, N)` (for a maximal torus, the complete flag bundle
+composed with the frame bundle of lines, `Πᵢ (ℙ^(N−1))^(nᵢ)` up to an affine bundle). Define
+
+    H^j_G(X) = H^j(X_N),   H^G_j(X) = H^(BM)_(j + 2 dim(U_N/G))(X_N)    for N ≫ j,
+
+with `H^(BM)_j(Y) = H^(−j)(Y, D_Y)` and `D_Y` the dualizing complex (EtaleCohomologyFoundations
+§F.5). Prove that the transition maps along `U_N ⊂ U_(N+1)` (an open immersion into a vector bundle,
+followed by a smooth pullback) are isomorphisms in each fixed degree once `N` exceeds a bound
+depending on the degree, so that the groups are well defined; that they are independent of the
+choice of `(P, W)` presenting `X`; and that `H^*_G(X)` is a graded ring and `H^G_*(X)` a graded
+`H^*_G(pt)`-module. For a complex `K` on `X` that is a direct sum of shifts of `G`-equivariant
+perverse sheaves (§2.1), the same construction gives `H^j_G(X, K)` (Schiffmann §1.5, (1.33), with
+`Γ = U_N`). Gradings: Varagnolo–Vasserot (1.4) put `H^G_*(X)` in the grading of `H^(−*)_G(X, D)`; Layer 4 states
+which grading it uses at each step.
+
+*Needs:* AlgebraicModuliForArithmeticGeometry §1.3; EtaleCohomologyFoundations §§F.2.2, F.2.5, F.5,
+F.6; EtaleDualityAndPerverseSheaves §4.4.
+
+**Checks.** `G = GL₁`: `X_N = ℙ^(N−1)` for `X` a point, so `H^*_(GL₁)(pt) = ℚ̄_ℓ[c]` with `deg c = 2`
+in the limit; truncating at a fixed `N` would make `c^N = 0`. `X = 𝔸¹` with weight-one action:
+`X_N = O(−1)` over `ℙ^(N−1)`, and `H^(GL₁)_*(𝔸¹)` is free of rank one over `ℚ̄_ℓ[c]`, generated by the
+fundamental class in degree `2`.
+
+### 0.2 The equivariant cohomology of a point and Chern classes
+
+Prove `S_G := H^*_G(pt) ≅ ⊗ᵢ ℚ̄_ℓ[c₁, …, c_(nᵢ)]` with `deg c_r = 2r`, the Chern classes of the
+tautological bundles; for the maximal torus `T`, `P_T := H^*_T(pt) = ℚ̄_ℓ[χ₁, …, χ_m]` with the
+`χ`'s the first Chern classes of the coordinate characters (degree `2`); and restriction
+`S_G → P_T` is an isomorphism onto the invariants of the Weyl group `Πᵢ S_(nᵢ)` (Varagnolo–Vasserot
+(2.2)). Define equivariant Chern classes of `G`-equivariant vector bundles on `X` as the Chern classes
+of the induced bundles on `X_N` (EtaleDualityAndPerverseSheaves §1.2). For a `G`-variety `X`, prove
+that forgetting from `G` to `T` gives `H^G_*(X) ≅ H^T_*(X)^W` (Varagnolo–Vasserot (2.3)), using that
+`X ×^T U_N → X ×^G U_N` is a `G/T`-bundle and `H^*(G/T)` is the regular representation of `W` in
+characteristic `0`.
+
+*Needs:* §0.1; EtaleDualityAndPerverseSheaves §§1.2, 4.4.
+
+**Checks.** `G = GL₂`, `T` diagonal: `P_T = ℚ̄_ℓ[χ₁, χ₂]`, `S_G = ℚ̄_ℓ[χ₁ + χ₂, χ₁χ₂]`, and
+`P_T` is free of rank `2` over `S_G` with basis `1, χ₁`.
+
+### 0.3 Pushforward, pullback, fundamental classes and Gysin maps
+
+For a `G`-equivariant proper map `f : X → Y` define `f_* : H^G_*(X) → H^G_*(Y)`; for `f` smooth of
+relative dimension `d`, `f^* : H^G_j(Y) → H^G_(j−2d)(X)`; for `X` of pure dimension `d` the cap
+product `H^j_G(X) → H^G_(2d−j)(X)`, an isomorphism for `X` smooth, and the fundamental class `[X]`,
+the image of `1`; the fundamental class of a `G`-stable closed subvariety in `H^G_*` of the ambient
+space, defined from the union of its top-dimensional components (Varagnolo–Vasserot §1.2); and for
+a regular embedding of smooth `G`-varieties the Gysin map. Prove functoriality, base change for
+proper `f` against smooth `g`, the projection formula, and the self-intersection formula
+`i^*i_*a = e(N) ∪ a` for the zero section of a `G`-equivariant vector bundle with normal bundle `N`.
+All are the corresponding statements on the mixed spaces `X_N`, compatible with the transition maps.
+
+*Needs:* §0.1; EtaleCohomologyFoundations §§F.2.1, F.5, F.6, F.7.
+
+### 0.4 Pavings and equivariant formality
+
+A *`G`-paving* of a `G`-variety `X` is a filtration by closed `G`-stable subvarieties
+`∅ = X₋₁ ⊂ X₀ ⊂ ⋯ ⊂ X_r = X` such that each `X_k ∖ X_(k−1)` is a `G`-equivariant affine-space
+bundle over a variety `G/B_k` or `G ×^(B_k) pt` with `B_k` a Borel subgroup containing `T`. Prove:
+for `X` with a `G`-paving, `H^(BM)_*(X)` vanishes in odd degrees, `H^G_*(X)` is a free graded
+`S_G`-module, the long exact sequences of the filtration split, the classes of the closures of the
+strata form an `S_G`-basis of `H^T_*(X)` over `P_T` and generate `H^G_*(X)` as stated in
+Varagnolo–Vasserot Lemma 2.18(a), and forgetting the action gives an isomorphism
+`(S_G/S_G^+) ⊗_(S_G) H^G_*(X) ≅ H^(BM)_*(X)` (Varagnolo–Vasserot §4.10, citing Chriss–Ginzburg
+Ch. 6 and Goresky–Kottwitz–MacPherson §1 for the method). Over `𝔽̄_q`, prove moreover that the
+Frobenius acts on `H^(BM)_(2j)(X)` by `q^j` for a paving defined over `𝔽_q`.
+
+*Needs:* §§0.1–0.3; EtaleDualityAndPerverseSheaves §4.4.
+
+**Checks.** `X = ℙ¹` with `GL₂` acting: `H^(GL₂)_*(ℙ¹) = H^(T)_*(pt)` up to the degree shift, free of
+rank `2` over `S_(GL₂)`; the forgetful map sends it onto `H^(BM)_*(ℙ¹)`, of rank `2`. `X = 𝔾_m` with
+the trivial action of `GL₁` admits no paving, and `H^(BM)_1(𝔾_m) ≠ 0`.
+
+### 0.5 Localization to torus-fixed points
+
+For a `T`-variety `X` with finite fixed-point set `X^T` and `i : X^T → X`, prove that
+`i_* : H^T_*(X^T) → H^T_*(X)` becomes an isomorphism after inverting the nonzero characters
+appearing in the tangent representations at the fixed points; for `X` smooth at `x ∈ X^T`, the
+restriction of `[X]` to `x` is the Euler class `eu(T*_xX)`, the product of the weights of the
+cotangent space (Varagnolo–Vasserot §2.10, §2.17). Combined with §0.4, `H^T_*(X)` is torsion-free
+over `P_T` and embeds into `⊕_(x ∈ X^T) Frac(P_T)` (Varagnolo–Vasserot Lemma 2.18).
+
+*Needs:* §§0.1–0.4.
+
+**Checks.** `X = ℙ¹` with `T` acting by `(t₁, t₂)·[x : y] = [t₁x : t₂y]`: two fixed points, Euler
+classes `±(χ₁ − χ₂)`, and `[ℙ¹] = [0]/(χ₂ − χ₁) + [∞]/(χ₁ − χ₂)` in the localized module, up to the
+sign convention for cotangent weights fixed in the statement.
+
+### 0.6 Convolution algebras and Ext algebras
+
+Let `M₁, M₂, M₃` be smooth `G`-varieties, `π_a : M_a → N` proper `G`-maps to a `G`-variety `N`, and
+`Z_(ab) = M_a ×_N M_b`. Define the convolution product
+`H^G_*(Z₁₂) × H^G_*(Z₂₃) → H^G_*(Z₁₃)`, `c ⋆ c′ = p₁₃*(p₁₂^*c ∩ p₂₃^*c′)`, with the refined
+intersection relative to the smooth `M₁ × M₂ × M₃` (Chriss–Ginzburg §2.7, as cited by Webster,
+*Weighted KLR algebras*, §4.2). Prove associativity, that `[Δ_(M_a)]` is the unit of
+`H^G_*(Z_(aa))`, and that `H^G_*(M_a)` (with `Z_(a,pt) = M_a`) is a left module. Prove the
+comparison (Chriss–Ginzburg Prop. 8.6.35, as cited by Varagnolo–Vasserot Lemma 1.8(b), there in the
+non-equivariant form, and extended to the equivariant one by the same proof):
+
+    H^G_*(M_a ×_N M_b) ≅ Ext^•_G(π_(b!)ℚ̄_ℓ[2 dim M_b], π_(a!)ℚ̄_ℓ) up to the shift recorded in the statement,
+
+compatible with convolution and Yoneda product, where `Ext^•_G(A, B)` for direct sums of shifted
+`G`-equivariant semisimple complexes means `H^•_G(N, RHom(A, B))` in the Borel model of §0.1. The
+non-equivariant version is the same with `G` trivial. The comparison is the only place where an
+equivariant Ext group is used, and it is used as a definition of the left side; no equivariant
+derived category is built here.
+
+*Needs:* §§0.1–0.3; EtaleCohomologyFoundations §§F.2.1, F.5.
+
+**Checks.** `M₁ = M₂ = N` and `π` the identity: `Z = N`, convolution is cup product and the
+comparison is `H^G_*(N) ≅ H^(2 dim N − *)_G(N)`. `N = pt`, `M = ℙ¹`: `H_*(ℙ¹ × ℙ¹) ≅ End(H^*(ℙ¹))`,
+the `2 × 2` matrices.
+
+### Dependencies
+
+Layer 0 uses EtaleCohomologyFoundations §§F.1–F.8, EtaleDualityAndPerverseSheaves §§1.2, 4.4 and
+AlgebraicModuliForArithmeticGeometry §1.3.
+
+## Layer 1: representation spaces and quiver flag varieties (GKLR1)
+
+Layer 1 is algebraic geometry over any algebraically closed `𝕜`.
+
+### 1.1 Representation spaces
+
+For an `I`-graded vector space `V` with dimension vector `ν`, define `E_V = ⊕_h Hom(V_(s(h)), V_(t(h)))`
+with the action `(g·x)_h = g_(t(h)) x_h g_(s(h))⁻¹` of `G_V = Πᵢ GL(Vᵢ)` (`RepSpace` in
+`Suggested.lean`, as a vector space). Prove
+`dim E_V − dim G_V = −⟨ν, ν⟩` (Schiffmann Lemma 1.2), that `G_V`-orbits are the isomorphism
+classes of representations of dimension `ν`, and that the nilpotent representations form a closed
+`G_V`-stable subvariety. An isomorphism `V ≅ V′` of graded spaces induces compatible isomorphisms
+`E_V ≅ E_(V′)`, `G_V ≅ G_(V′)`.
+
+*Needs:* Mathlib `Module.finrank`, Mathlib `LinearMap`.
+
+**Checks.** `Γ` of type `A₂` (`1 → 2`), `ν = α₁ + α₂`: `E_V = 𝕜`, `G_V = 𝔾_m²`, two orbits, and
+`dim E_V − dim G_V = −1 = −⟨ν, ν⟩`.
+
+### 1.2 Flag types and the varieties `F̃_𝐲`
+
+Let `Y_ν` be the set of pairs `𝐲 = (𝐢, 𝐚)` of a sequence `𝐢 = (i₁, …, i_k)` in `I` and positive
+integers `𝐚` with `Σ a_l α_(i_l) = ν`; `I^ν ⊂ Y_ν` those with all `a_l = 1`, identified with
+KLRAlgebras' `Seq(ν)`. A flag of type `𝐲` in `V` is `V = V_k ⊃ ⋯ ⊃ V₀ = 0` of graded subspaces
+with `V_l/V_(l−1)` of dimension `a_l α_(i_l)` (Varagnolo–Vasserot §1.1). Define the smooth
+projective `G_V`-homogeneous variety `F_𝐲`, the smooth variety `F̃_𝐲 ⊂ E_V × F_𝐲` of pairs
+`(x, φ)` with `φ` `x`-stable, a vector bundle over `F_𝐲`, its dimension `d_𝐲`, the proper map
+`π_𝐲 : F̃_𝐲 → E_V`, and for `𝐢 ∈ I^ν` the tautological line bundles `O_(F̃_𝐢)(l)` with fibre
+`V_l/V_(l−1)`. The flag `φ` is `x`-stable if `x_h(V_l) ⊂ V_l` for all `h` and `l`, that is, every
+`V_l` is a subrepresentation (Varagnolo–Vasserot §1.1). Prove the dimension formula
+`d_𝐢 = ℓ_ν + Σ_h #{(l′, l) : l′ < l, i_l = s(h), i_(l′) = t(h)}` for `𝐢 ∈ I^ν`, with
+`ℓ_ν = dim F_𝐢 = Σᵢ νᵢ(νᵢ − 1)/2` (Varagnolo–Vasserot §1.1) and the second term the rank of the
+bundle of `x` stabilizing a fixed flag, and the isomorphism `F̃_𝐢 ≅ G_V ×^(B_𝐢) e_𝐢` with
+`e_𝐢 ⊂ E_V` the subspace of representations stabilizing a fixed flag and `B_𝐢` its stabilizer, a
+Borel subgroup of `G_V` (Varagnolo–Vasserot §2.11).
+
+*Needs:* §1.1; AlgebraicModuliForArithmeticGeometry §1.3.
+
+**Checks.** `A₂` (one arrow `1 → 2`), `ν = α₁ + α₂`: for `𝐢 = (1, 2)` the flag is
+`0 ⊂ V₁ ⊂ V` with `V₁` the vertex-`1` space, and stability forces `x = 0`, so `F̃_(12)` is a point,
+`d_(12) = 0` and `π_(12)` is the inclusion of `0`; for `𝐢 = (2, 1)` every `x` stabilizes the flag,
+`d_(21) = 1` and `π_(21)` is an isomorphism onto `E_V = 𝔸¹`. Both agree with the formula for `d_𝐢`.
+
+### 1.3 Pairs of flags and their stratification
+
+For `𝐲, 𝐲′ ∈ Y_ν` put `Z_(𝐲𝐲′) = F̃_𝐲 ×_(E_V) F̃_(𝐲′)` (reduced) and `Z_V = ⊔_(𝐢,𝐢′ ∈ I^ν) Z_(𝐢𝐢′)`.
+The `G_V`-orbits on `F_𝐢 × F_(𝐢′)` are indexed by relative position, a permutation `w ∈ S_m`
+(`m = |ν|`) with `w(𝐢′) = 𝐢` in the convention of Varagnolo–Vasserot §2.3; let `Z^w` be the closure
+of the preimage of the orbit `O^w` and `Z^(≤w)` the union over the Bruhat interval. Prove
+(Varagnolo–Vasserot §§2.5–2.8, Lemma 2.6; Rouquier, *Quiver Hecke algebras*, §5.3.6): the
+restriction of `Z_(𝐢𝐢′) → F_𝐢 × F_(𝐢′)` to each orbit is a vector bundle; `Z^(≤w)` is a closed
+`G_V`-stable subvariety; the closure of `O^s` for a simple reflection `s` is smooth, equal to
+`O^s ∪ O^e`, and isomorphic to `G_V ×^(B) (P/B)` for the corresponding minimal parabolic; and the
+`T_V`-fixed points of `O^w` are the pairs of coordinate flags in relative position `w`.
+
+The relative position of two complete flags in a vector space is the elementary linear-algebra
+statement that `GL_n`-orbits on pairs of complete flags are indexed by `S_n` (the dimensions
+`dim(V_a ∩ V′_b)`), with the orbit closures given by the rank conditions; it is proved here, not
+imported.
+
+*Needs:* §1.2.
+
+### 1.4 Freeness and graded ranks
+
+Prove that `Z_V` admits a `G_V`-paving in the sense of §0.4 refining the stratification of §1.3;
+hence `H^(G_V)_*(Z_(𝐢𝐢′))` is a free graded `S_V`-module (`S_V = S_(G_V)`), the classes `[Z^w]`
+over the `w` with `w(𝐢′) = 𝐢` form a basis over `H^*_(G_V)(F_𝐢)` in the sense of Webster,
+*Weighted KLR algebras*, Lemma 4.9, and its graded rank is the one computed by Rouquier, *Quiver
+Hecke algebras*, §5.3.6 (the sum over `w ∈ S_m` with `w(𝐢′) = 𝐢` of `q` to the power of the
+dimension count there, times the Poincaré series of `G_V/T_V`). Prove that
+`(S_V/S_V^+) ⊗_(S_V) H^(G_V)_*(Z_V) ≅ H^(BM)_*(Z_V)` (§0.4) and that `H^(T_V)_*(F̃_V)` and
+`H^(T_V)_*(Z_V)` are free over `P_V = P_(T_V)` (Varagnolo–Vasserot Lemma 2.18(a)).
+
+*Needs:* §§1.3, 0.4, 0.5.
+
+**Checks.** One vertex, `ν = 2α`: `E_V = 0`, `Z_V = F × F` with `F = ℙ¹`, two strata, and
+`H^(GL₂)_*(ℙ¹ × ℙ¹)` is free of rank `4` over `S_(GL₂)`, matching `NH₂` free of rank `4 = (2!)²`
+over its centre (KLRAlgebras Layer 2).
+
+### 1.5 Varieties of extensions
+
+For `ν = ν′ + ν″` and `V = V′ ⊕ V″` define, as in Schiffmann §1.3 (diagrams (1.10) and (1.13)):
+the variety `E_(ν′,ν″)` of pairs `(x, W)` with `W ⊂ V` an `x`-stable graded subspace of dimension
+`ν″`, its maps `q : E_(ν′,ν″) → E_V` (proper) and `q′` to the Grassmannian (a vector bundle); the
+variety `E^(1)_(ν′,ν″)` with chosen isomorphisms `V/W ≅ V′`, `W ≅ V″`, the principal
+`G_(V′) × G_(V″)`-bundle `r : E^(1) → E_(ν′,ν″)` and the smooth map `p : E^(1) → E_(V′) × E_(V″)`,
+with `dim p = dim G_V − ⟨ν′, ν″⟩` (Schiffmann Lemma 1.5); and for restriction, the closed
+subvariety `F_(ν′,ν″) ⊂ E_V` of representations preserving a fixed `W₀`, its inclusion `ι` and the
+vector bundle `κ : F_(ν′,ν″) → E_(V′) × E_(V″)` of rank `Σᵢ ν′ᵢν″ᵢ − ⟨ν′, ν″⟩` (Schiffmann (1.14)).
+Prove the iterated versions (Schiffmann (1.24)–(1.27)) identifying the two composites of three
+steps with one diagram of chains `U ⊂ W ⊂ V`, and the compatibility `F̃_𝐲 ×` (extension diagram)
+`= F̃_(𝐲𝐲′)` used in §2.3.
+
+*Needs:* §§1.1–1.2.
+
+### Dependencies
+
+Layer 1 uses Layer 0 only in §1.4.
+
+## Layer 2: Lusztig's sheaves and the categories `𝒬_V` (GKLR2)
+
+Throughout this layer `𝕜 = 𝔽̄_p` with the `𝔽_p`-structures of all varieties of Layer 1 (they are
+defined over `ℤ`), `ℓ ≠ p`, and the coefficients and weights of EtaleDualityAndPerverseSheaves
+§§5.1–5.6. This is the setting of Lusztig 1991 and of Schiffmann's lectures; Layer 3.7 transfers
+the results to `ℂ`.
+
+### 2.1 Equivariant perverse sheaves and semisimple complexes
+
+For a connected group `G` acting on `X`, call a perverse sheaf `L` on `X` *`G`-equivariant* if
+`a^*L ≅ pr^*L` on `G × X` (a property, not a structure). Prove: equivariance is preserved by
+subquotients and extensions in the perverse heart, intermediate extension of an equivariant local
+system on a `G`-stable stratum is equivariant, and for a principal `H`-bundle `r : X → Y` of
+`G`-varieties with `H` connected, `r^*[dim H]` is fully faithful on perverse sheaves and its essential
+image consists of the `H`-equivariant ones (EtaleDualityAndPerverseSheaves §2.7, BBD 4.2.5–4.2.6).
+Define the additive category `D(X)^ss_G` of finite direct sums of shifts of simple `G`-equivariant
+perverse sheaves (with morphisms in `D(X)`), and for `r` as above the functor `r_#` on objects:
+`r_#(r^*L[dim H]) = L` for each `G`-equivariant simple perverse `L` on `Y`, extended additively and
+by shifts, well defined on isomorphism classes (Schiffmann §1.3, with `r_# = r^♭[−dim r]`).
+
+*Needs:* EtaleDualityAndPerverseSheaves §§2.7, 2.10, 3.3.
+
+### 2.2 Lusztig's sheaves, `𝒫_V` and `𝒬_V`
+
+Define `L_𝐲 = π_(𝐲!)ℚ̄_ℓ[d_𝐲]` on `E_V` for `𝐲 ∈ Y_ν` (Varagnolo–Vasserot (1.5) writes `δL_𝐲` for
+this normalization and `L_𝐲` for the unshifted one; Schiffmann (1.28) writes `L_(α₁,…,α_n)`). Prove:
+`L_𝐲`, with its `𝔽_q`-structure, is pure of weight `0` (proper direct image, EtaleDualityAndPerverseSheaves §5.6
+decomposition theorem); over `𝔽̄_p` it is a finite direct sum of shifts of simple `G_V`-equivariant
+perverse sheaves; it is Verdier self-dual; and for `𝐲 = (𝐢, 𝐚)` with expansion `𝐢′ ∈ I^ν` (each
+`i_l` repeated `a_l` times), `L_(𝐢′) ≅ ⊕_(w ∈ S_𝐚) L_𝐲[ℓ(𝐚) − 2ℓ(w)]` in the normalization fixed in
+the statement, so `[L_(𝐢′)] = [𝐚]! [L_𝐲]` (Varagnolo–Vasserot Remark 1.5 and (4.7); Lusztig 1991
+§2.4 as cited there). Define `𝒫_V` as the set of isomorphism classes of simple perverse sheaves `L`
+such that some shift `L[r]` is a summand of some `L_𝐢`, `𝐢 ∈ I^ν` (equivalently of some `L_𝐲`), and
+`𝒬_V` as the full subcategory of finite direct sums of shifts of members of `𝒫_V`
+(Varagnolo–Vasserot §4.6; Schiffmann §1.4). Every member of `𝒫_V` is `G_V`-equivariant and
+supported on the nilpotent representations; `𝒫_V` is finite; an isomorphism `V ≅ V′` induces
+bijections `𝒫_V ≅ 𝒫_(V′)`.
+
+*Needs:* §§1.2, 2.1; EtaleDualityAndPerverseSheaves §§2.10, 5.3, 5.6; DeligneWeightsAndPurity §8.12.
+
+**Checks.** One vertex: `E_V = 0` and `𝒫_V = {ℚ̄_ℓ}` for every `ν = nα`, and
+`L_(α,…,α) = H^*(Fl_n)[ℓ_n]`, whose Poincaré polynomial `[n]!` (in `v`) recovers
+`θ^n = [n]!θ^(n)`. `A₂`, `ν = α₁ + α₂`: `𝒫_V` has two elements, the skyscraper at `0` and the
+constant sheaf `ℚ̄_ℓ[1]` on `E_V = 𝔸¹`; `IC` of the open orbit with a nontrivial local system does not
+occur (the orbit is `𝔾_m`, whose equivariant fundamental group under `G_V = 𝔾_m²` is trivial).
+
+### 2.3 Induction
+
+For `ν = ν′ + ν″` define the induction `L′ ⋆ L″ = q_! r_# p^*(L′ ⊠ L″)[dim p]` on objects of
+`D(E_(V′))^ss × D(E_(V″))^ss` with equivariant summands (§§1.5, 2.1; Schiffmann (1.11)). Prove:
+`⋆` is associative up to isomorphism (Schiffmann Prop. 1.9, via §1.5); it commutes with Verdier
+duality (Schiffmann Lemma 1.7); `L_𝐲 ⋆ L_(𝐲′) ≅ L_(𝐲𝐲′)` (Schiffmann proof of Prop. 1.11;
+Varagnolo–Vasserot (4.6), there with Lusztig's twist `m_(ν,ν′)`, which this roadmap records as the
+normalization of the product on `K(𝒬)`); and `𝒬` is stable under `⋆`. With Frobenius structures,
+`⋆` preserves purity of weight `0` (Schiffmann proof of Prop. 3.23).
+
+*Needs:* §§1.5, 2.1, 2.2; EtaleCohomologyFoundations §§F.2.1–F.2.2.
+
+### 2.4 Restriction
+
+Define `Δ_(ν′,ν″)(L) = κ_! ι^*L[−⟨ν′, ν″⟩]` (Schiffmann (1.15)). Prove coassociativity (Schiffmann
+Prop. 1.9), the formula of Schiffmann Lemma 1.12 for the restriction of a Lusztig sheaf as a direct
+sum of external products of Lusztig sheaves with explicit shifts, hence that `𝒬` is stable under
+`Δ` (Schiffmann Prop. 1.11), and `Δ(1_γ) = 1_α ⊠ 1_β[−⟨β, α⟩]` for constant sheaves
+(Schiffmann Lemma 1.8).
+
+*Needs:* §§1.5, 2.2, 2.3.
+
+### 2.5 The geometric pairing
+
+For `P, Q ∈ 𝒬_V` define `{P, Q} = Σ_j dim H^j_(G_V)(E_V, P ⊗ Q) v^j` (Schiffmann (1.33), §0.1).
+Prove symmetry, additivity and `{P[n], Q} = vⁿ{P, Q}` (Schiffmann (1.34)); for simple `P, P′`,
+`{P, P′} ∈ 1 + vℕ[[v]]` if `P ≅ DP′` and `∈ vℕ[[v]]` otherwise, so `{P, Q} ∈ ℕ((v))` (Schiffmann
+Prop. 1.14, citing Grojnowski–Lusztig); and adjunction `{P ⋆ Q, R} = {P ⊠ Q, Δ(R)}` (Schiffmann
+Prop. 1.15). The source of Prop. 1.14 is the purity of `H^*_(G_V)(E_V, P ⊗ DP′)`; the proof route
+here is: `H^*_(G_V)(E_V, P ⊗ DP′)` is dual to `Ext^•_(G_V)(P′, P)` up to the dimension shift, which
+vanishes in negative degrees and has degree-zero part `Hom(P′, P)` by perversity and equivariance
+(§2.1), and the series has non-negative coefficients because it is a Poincaré series.
+
+*Needs:* §§0.1, 2.1–2.4; EtaleCohomologyFoundations §F.5.
+
+**Checks.** One vertex, `ν = α`: `{1_α, 1_α} = Σ_j dim H^j(BGL₁) v^j = 1/(1 − v²)`, Schiffmann (3.2),
+which is Lusztig's `(θ, θ)_L = (1 − v⁻²)⁻¹` after `v ↦ v⁻¹` and KLRAlgebras' `(1 − q²)⁻¹` at `v = q⁻¹`:
+the three conventions of the Conventions section are consistent on this example.
+
+### 2.6 Change of orientation
+
+For two orientations `Γ, Γ′` of the same graph, prove that the Fourier–Deligne transform along the
+arrows that differ (FourierDeligneTransform §§3.2, 3.4–3.6, 4.2) gives an equivalence
+`Θ : D(E_V)^ss_(G_V) → D(E′_V)^ss_(G_V)` commuting with `⋆` up to isomorphism (Schiffmann
+Prop. 3.14), sending `L_𝐲` to `L′_𝐲` and restricting to a bijection `𝒫_V ≅ 𝒫′_V` and an equivalence
+`𝒬_V ≅ 𝒬′_V` (Schiffmann Thm. 3.13, Cor. 3.16), commuting with Verdier duality up to the Tate twist
+of Schiffmann Thm. 3.13.
+
+*Needs:* §§2.2–2.3; FourierDeligneTransform §§3.2, 3.4, 3.5, 3.6, 4.2.
+
+### 2.7 The sink stratification
+
+For a sink `i` of `Γ` and `d ≥ 0`, let `E_V^(i;d)` be the locally closed set of `x` with
+`codim(Σ_(t(h) = i) Im x_h ⊂ Vᵢ) = d`, and `𝒫_(V,i;d)` the members of `𝒫_V` whose support meets
+`E^(i;d)` densely, in the sense of Schiffmann (3.36). Prove (Schiffmann §3.5, (3.37)–(3.38),
+Lemma 3.19): `E^(i;d) ≅ E^(i;0)_(V − dαᵢ) ×^(P) G_V` is smooth; for `P ∈ 𝒫_(V,i;d)` there is `R ∈
+𝒫_(V−dαᵢ,i;0)` with `Δ_(dαᵢ, ν−dαᵢ)(P) ≅ 1_(dαᵢ) ⊠ R ⊕ Q′` and `1_(dαᵢ) ⋆ R ≅ P ⊕ T` with `Q′`, `T`
+in `𝒬` supported on `E^(i;≥1)`, resp. `E^(i;≥d+1)`; `P ↦ R` is a bijection
+`𝒫_(V,i;d) ≅ 𝒫_(V−dαᵢ,i;0)`; and every member of `𝒫_V`, `ν ≠ 0`, lies in `𝒫_(V,i;≥1)` for the
+reorientation (§2.6) making `i₁` a sink, `i₁` the first entry of a sequence `𝐢` with `L` a summand
+of `L_𝐢` (Schiffmann, proof of Thm. 3.6). State also the source version (Schiffmann, proof of
+Thm. 3.9).
+
+*Needs:* §§2.2–2.4, 2.6.
+
+### Dependencies
+
+Layer 2 uses Layers 0–1 and EtaleDualityAndPerverseSheaves §§2.7, 2.10, 3.3, 5.3, 5.6.
+
+## Layer 3: Lusztig's canonical basis (GKLR3)
+
+`K(𝒬_V)` is the split Grothendieck group of `𝒬_V`, an `𝒜`-module by `v[L] = [L[1]]`, `v = q⁻¹`;
+`K(𝒬) = ⊕_ν K(𝒬_V)` over one `V` for each `ν`, the transition isomorphisms of §2.2 making it
+independent of the choices (Varagnolo–Vasserot §4.6). `b_P = [P]` for `P ∈ 𝒫`.
+
+### 3.1 The twisted bialgebra `K(𝒬)`
+
+Prove that `⋆` (with Lusztig's normalization of §2.3) and `Δ` make `K(𝒬)` an associative algebra
+and coassociative coalgebra over `𝒜` (Schiffmann Prop. 3.1), that `[L] ↦ [DL]` with `v ↦ v⁻¹` is a
+ring involution (Schiffmann Prop. 3.2), that `{−, −}` is a Hopf pairing (Schiffmann Prop. 3.4), and
+the positivity of the structure constants of `⋆`, `Δ` and `{−,−}` in the basis `{b_P}`
+(Schiffmann (3.3)–(3.5)): they lie in `ℕ[v, v⁻¹]`, `ℕ[v, v⁻¹]` and `ℕ((v))`, because products and
+restrictions of members of `𝒫` are direct sums of shifts of members of `𝒫` and §2.5. Prove the
+quantum Serre relations in `K(𝒬)` (Schiffmann (3.12)–(3.13)) from the rank-two computation of
+Schiffmann §2.2.
+
+*Needs:* §§2.3–2.5.
+
+### 3.2 Lusztig's theorem and the canonical basis
+
+Prove (Lusztig; Schiffmann Thm. 3.6, whose proof is in §3.5; Lusztig 1993, Thm. 13.2.11, as cited
+by Varagnolo–Vasserot (4.5)): there is a unique isomorphism of `𝒜`-algebras
+`λ : K(𝒬) ≅ _𝒜𝐟` with `λ[L_(𝐲)] = θ_𝐲 = θ_(i₁)^(a₁) ⋯ θ_(i_k)^(a_k)` for every `𝐲`; it
+intertwines `{−,−}` with Lusztig's form `(−,−)_L` and `Δ` with Lusztig's coproduct `r`, and the
+bar involutions. Route: Schiffmann §3.5. Injectivity from the Hopf pairing and the
+nondegeneracy of Lusztig's form on `𝐟` (QuantumEnvelopingAlgebras §1.0); surjectivity by induction
+on `ν` using §2.7 and descending induction on `d`. Define the *canonical basis*
+`𝐁 = {λ(b_P) : P ∈ 𝒫}`, an `𝒜`-basis of `_𝒜𝐟`, `𝐁_ν = 𝐁 ∩ _𝒜𝐟_ν`. Prove: every `P ∈ 𝒫` is
+Verdier self-dual (Schiffmann Prop. 3.3), so every `b ∈ 𝐁` is bar-invariant; `𝐁` does not depend
+on the orientation (Schiffmann Thm. 3.7, from §2.6); `θᵢ^(n) ∈ 𝐁`, and for pairwise distinct
+`i₁, …, iₙ` every `θ_(i₁)^(a₁) ⋯ θ_(iₙ)^(aₙ)` lies in `𝐁` (Schiffmann Example 3.11). The resulting
+`𝐁` is the same subset of `_𝒜𝐟` for either matching of `v` with the shift (Conventions).
+
+*Needs:* §§2.6–2.7, 3.1; QuantumEnvelopingAlgebras §§1.0, 1.3a.
+
+**Checks.** `A₂`, degree `α₁ + α₂`: `𝐁 = {θ₁θ₂, θ₂θ₁}` (KacMoodyPartII §5.3, Checks), the classes
+of the two members of `𝒫_V` of §2.2, Checks. One vertex: `𝐁 = {θ^(n)}`.
+
+### 3.3 Almost orthonormality, positivity and the characterization
+
+Prove, for `b, b′ ∈ 𝐁` (Schiffmann (3.19)–(3.21), in Lusztig's normalization with `ν = v⁻¹` there):
+`bb′ ∈ ⊕_(b″) ℕ[v, v⁻¹]b″`; `r(b) ∈ ⊕ ℕ[v, v⁻¹] b′ ⊗ b″`; `(b, b)_L ∈ 1 + v⁻¹ℕ[[v⁻¹]]` and
+`(b, b′)_L ∈ v⁻¹ℕ[[v⁻¹]]` for `b ≠ b′`. In KLRAlgebras' normalization the last two read
+`(b, b′) ∈ δ_(bb′) + qℕ[[q]]`. Prove Lusztig's characterization
+`𝐁 ∪ −𝐁 = {x ∈ _𝒜𝐟 : x̄ = x, (x, x)_L ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (Schiffmann Thm. 3.8, citing Lusztig
+1993 Thm. 14.2.3; the proof is the leading-coefficient argument of KacMoodyPartII §6.3).
+
+*Needs:* §§3.1–3.2.
+
+### 3.4 String compatibility
+
+For `i ∈ I` and `n ≥ 0`, prove that `θᵢ^(n)𝐟 = ⊕_(b ∈ 𝐁_(i;≥n)) ℚ(v) b` and
+`𝐟θᵢ^(n) = ⊕_(b ∈ 𝐁^(i;≥n)) ℚ(v)b` for subsets `𝐁_(i;≥n)`, `𝐁^(i;≥n)` of `𝐁`, the same statements
+over `𝒜` for `_𝒜𝐟` (Schiffmann, proof of Thm. 3.9, for the right ideal with `i` a source); and that
+for `b ∈ 𝐁_(i;d)` there is a unique `b₀ ∈ 𝐁_(i;0)` with `b − θᵢ^(d)b₀ ∈ θᵢ^(d+1)𝐟`, and
+`b ↦ b₀` is a bijection `𝐁_(i;d) ≅ 𝐁_(i;0) ∩ 𝐟_(ν−dαᵢ)`. Route: make `i` a sink by §2.6; then `1_(dαᵢ)
+⋆ R ≅ P ⊕ T` of §2.7 gives `θᵢ^(d)b_R = b_P + b_T` with `T` supported on `E^(i;≥d+1)`. The image of
+`θᵢ^(d) ⋆ −` is supported on `E^(i;≥d)` (a representation with quotient `S_i^(⊕d)` at a sink), so
+`θᵢ^(d)𝐟` lies in the span of `𝐁_(i;≥d)`; conversely each `b_P`, `P ∈ 𝒫_(i;≥d)`, lies in
+`θᵢ^(d)𝐟` by descending induction on the stratum, since `E^(i;d′) = ∅` for `d′ > νᵢ`. The side
+(left or right ideal) on which `θᵢ^(n)` acts is fixed by the convention of §2.3 for `⋆`; the other
+side follows by applying the anti-automorphism of `𝐟` fixing the `θᵢ`, under which `𝐁` is stable
+(Lusztig's `σ`; its geometric form is the transpose duality `E_V ≅ E_V^*` of the opposite quiver
+composed with §2.6).
+
+*Needs:* §§2.6–2.7, 3.2.
+
+### 3.5 Integrable modules
+
+For dominant `Λ` (the KacMoodyPartII §1.2 module `V(Λ)` at `v = q⁻¹`, as in KLRAlgebras §6.1),
+prove that the nonzero elements `b·v_Λ`, `b ∈ 𝐁`, form an `𝒜`-basis `𝐁(Λ)` of `V_𝒜(Λ)` and the
+others span the kernel `Σᵢ _𝒜𝐟 θᵢ^(⟨hᵢ,Λ⟩+1)` (Schiffmann Thm. 3.9, with its proof via §3.4). In
+KLRAlgebras' convention, where `_𝒜𝐟 → V_𝒜(Λ)` is `x ↦ σ(x)v_Λ` (KLRAlgebras §6.2), the same holds for
+`σ(b)v_Λ`, since `σ(𝐁) = 𝐁` (§3.4).
+
+*Needs:* §3.4; KacMoodyPartII §§1.2, 5.2; KLRAlgebras §6.1.
+
+### 3.6 Comparison with Kashiwara's global basis
+
+Prove (Grojnowski–Lusztig 1993, as stated by Schiffmann Thms. 4.3 and 4.7 and the paragraph after
+them): `𝐁 = {G(b) : b ∈ B(∞)}` as subsets of `𝐟`, with KacMoodyPartII's `G` of §5.3 transported by
+`v = q⁻¹`; and `𝐁(Λ) = {G_Λ(b) : b ∈ B(Λ)}`. Consequences, in every symmetric type: `{G(b)}` is an
+`𝒜`-basis of `_𝒜𝐟` (KacMoodyPartII §6.3 proves this in finite type only), `{G_Λ(b)}` an `𝒜`-basis of
+`V_𝒜(Λ)`, and Lusztig's characterization of §3.3 holds for `{G(b)}`.
+
+Route, by induction on the height of `ν`, the case `ν = 0` being `1 = G(1)`. Let `b ∈ 𝐁_ν`,
+`ν ≠ 0`. By §2.7 and §3.4 there are `i` and `d ≥ 1` with `b ∈ 𝐁_(i;d)`, `b − θᵢ^(d)b₀ ∈ θᵢ^(d+1)𝐟`
+and `b₀ ∈ 𝐁_(i;0)`; by induction `b₀ = G(b̃₀)`, and `b₀ ∉ θᵢ𝐟 = ⊕_(εᵢ(b′) ≥ 1) ℚ(v)G(b′)`
+(KacMoodyPartII §5.5 with `*`) gives `εᵢ(b̃₀) = 0`. By the string property of KacMoodyPartII §5.5,
+`θᵢ^(d)G(b̃₀) ≡ G(f̃ᵢ^d b̃₀)` modulo `θᵢ^(d+1)𝐟`. Hence
+`b − G(b̃) = Σ_(εᵢ(b′) ≥ d+1) c_(b′)G(b′)` with `b̃ = f̃ᵢ^d b̃₀`, and the `c_(b′)` lie in
+`ℚ[v, v⁻¹]` (both sides lie in `𝐟_(𝒜_ℚ)`, of which the `G(b′)` are a basis by KacMoodyPartII §5.5)
+and are bar-invariant. Write `(−,−)` for KacMoodyPartII's form, for which
+`(G(b′), G(b″)) ∈ δ + vA₀` (KacMoodyPartII §§3.3, 5.6) and `(b, b) ∈ 1 + vℤ[[v]]` (§3.3 with the
+dictionary of KacMoodyPartII §5.4). If some `c_(b′)` has a pole of order `m ≥ 1` at `v = 0`, the
+coefficient of `v^(−2m)` in `(b, b)` is a positive sum of squares of rationals, a contradiction;
+so the `c_(b′)` are constants, and comparing constant terms gives `Σ c_(b′)² = 0`. So `b = G(b̃)`,
+with the sign. Distinct `b` give distinct `b̃` because both families are bases. The statement for
+`V(Λ)` follows from §3.5 and KacMoodyPartII §5.5 (`κ(G(b))u_Λ = G_Λ(π_Λ b)` or `0`).
+
+*Needs:* §§2.7, 3.3–3.5; KacMoodyPartII §§3.3, 5.3, 5.4, 5.5, 5.6.
+
+**Checks.** `A₂`: both sides of degree `α₁ + α₂` are `{θ₁θ₂, θ₂θ₁}`. A negative control for the
+integrality step: KacMoodyPartII §5.6, Checks, gives the bar-invariant almost orthonormal
+`(3θ₁θ₂ + 4θ₂θ₁)/5`, which is not in `_𝒜𝐟`; the route uses that each `b ∈ 𝐁` lies in `_𝒜𝐟`.
+
+### 3.7 Transfer to `ℂ`
+
+Prove that Layers 2–3 hold verbatim over `𝕜 = ℂ` with `ℚ̄_ℓ` coefficients, with the same
+`𝐁 ⊂ _𝒜𝐟`: for each `ν`, the finitely many varieties `F̃_𝐲` and maps `π_𝐲` and the diagrams of §1.5
+are defined over `ℤ`; choose a finitely generated `A ⊂ ℂ` and a stratification of `E_V` adapted to
+all `L_𝐲` (the `G_V`-orbit stratification refined as needed) and apply the restricted specialization
+equivalences of EtaleDualityAndPerverseSheaves §5.9, which are compatible with `π_!`, `⊗`, `RHom`,
+the perverse `t`-structure, Verdier duality and the finitely many operations of §§2.3–2.4. They send
+`L_𝐲` over `ℂ` to `L_𝐲` over `𝔽̄_p`, so they match `𝒫_V`, `⋆`, `Δ` and `{−,−}` and the map `λ`
+(Schiffmann Remark 3.27 states this transfer). The decomposition theorem over `ℂ` used for `L_𝐲`
+is EtaleDualityAndPerverseSheaves §5.10. With `ℂ ≅ ℚ̄_ℓ` and EtaleDualityAndPerverseSheaves §3.5,
+the same holds with complex coefficients in the analytic topology, the setting of
+Varagnolo–Vasserot.
+
+*Needs:* §§3.1–3.2; EtaleDualityAndPerverseSheaves §§3.5, 5.9, 5.10.
+
+### Dependencies
+
+Layer 3 uses Layer 2, KacMoodyPartII §§1.2, 3.3, 5.2–5.6, QuantumEnvelopingAlgebras §§1.0, 1.3a
+and KLRAlgebras §6.1 as listed per section.
+
+## Layer 4: the geometric realization of KLR algebras (GKLR4)
+
+Throughout, `𝕜 = ℂ`, coefficients `ℚ̄_ℓ` (Rouquier, *Quiver Hecke algebras*, §5.3.1) or, through
+§3.7, complex coefficients (Varagnolo–Vasserot §1.2), and `R(ν)` is KLRAlgebras' algebra over
+`ℚ̄_ℓ` with the geometric parameters. `δL_𝐢 = L_𝐢` of §2.2 and `δL_V = ⊕_(𝐢 ∈ I^ν) δL_𝐢`.
+
+### 4.1 The Ext algebra and its Morita class
+
+Define the graded algebra `δZ_V = Ext^•_(G_V)(δL_V, δL_V)` (§0.6; Varagnolo–Vasserot §1.9) with its
+idempotents `1_𝐢`, the projections onto `δL_𝐢`, and `δZ′_V` the same for `⊕_(𝐲 ∈ Y_ν) δL_𝐲`.
+Prove that `δZ_V` and `δZ′_V` are graded Morita equivalent (Varagnolo–Vasserot Prop. 1.4, from
+§2.2), and by §0.6 that `δZ_V ≅ H^(G_V)_*(Z_V)` with convolution, the grading of
+Varagnolo–Vasserot (1.11) (`δZ_(𝐢𝐢′) = Z_(𝐢𝐢′)[d_𝐢 − d_(𝐢′)]`), compatible with the action on
+`δF_V = Ext^•_(G_V)(δL_V, D) ≅ ⊕_𝐢 H^*_(G_V)(F̃_𝐢)` up to shifts (Varagnolo–Vasserot (1.7)–(1.11),
+Lemma 1.8).
+
+*Needs:* §§0.6, 1.4, 2.2, 3.7.
+
+### 4.2 The polynomial representation
+
+Prove `H^*_(G_V)(F̃_𝐢) = ℚ̄_ℓ[x_𝐢(1), …, x_𝐢(m)]`, `x_𝐢(l) = c₁(O(l))` (Varagnolo–Vasserot §2.14),
+so that `δF_V = ⊕_𝐢 ℚ̄_ℓ[x_𝐢]`; that `δF_V` is a faithful `δZ_V`-module (Varagnolo–Vasserot
+Lemma 1.8(a), Remark 2.21, by §0.5 and §1.4); and compute the action of the classes
+`1_𝐢 = [Z^e_(𝐢𝐢)]`, `κ_𝐢(k)` (multiplication by `x_𝐢(k)`) and `σ_𝐢(l) = [Z^(s_l)_(s_l𝐢, 𝐢)]` on
+`δF_V` by localization to `T_V`-fixed points: `σ_𝐢(l)` acts by the Demazure operator
+`(x(l+1) − x(l))⁻¹(s_l − 1)` when `s_l𝐢 = 𝐢` and by
+`(x_(s_l𝐢)(l+1) − x_(s_l𝐢)(l))^(h_𝐢(l)) s_l` otherwise, `h_𝐢(l)` the number of arrows `i_(l+1) → i_l`
+in the convention of Varagnolo–Vasserot (Prop. 2.23, (3.2)).
+
+*Needs:* §§0.2, 0.5, 1.4, 4.1.
+
+### 4.3 The isomorphism `R(ν) ≅ δZ_V`
+
+Prove (Varagnolo–Vasserot Thm. 3.6; Rouquier, *Quiver Hecke algebras*, Thm. 5.7): there is a
+unique isomorphism of graded `S_V`-algebras `Ψ_V : R(ν) → δZ_V` intertwining the polynomial
+representation of KLRAlgebras Layer 2 with §4.2 under `ℚ̄_ℓ[y]e(𝐢) ↔ ℚ̄_ℓ[x_𝐢]`; it sends
+`e(𝐢) ↦ 1_𝐢`, `y_r e(𝐢) ↦ κ_𝐢(r)`, and `ψ_r e(𝐢) ↦ (−1)^(h_𝐢(r)) σ_𝐢(r)` in the sign convention of
+Varagnolo–Vasserot §3.3(c), up to the rescaling isomorphisms of KLRAlgebras §1.3 that match
+Varagnolo–Vasserot's relations with KLRAlgebras' presentation (the same-colour crossing differs
+by the sign of KLRAlgebras §1.3). Route (Varagnolo–Vasserot §§3.4–3.8): `Ψ_V` is well defined and
+injective because KLRAlgebras' polynomial representation is faithful (KLRAlgebras Layer 2) and the
+operators of §4.2 generate an algebra acting faithfully; surjectivity by comparing the filtrations
+`R^(≤x)` (KLRAlgebras' basis) and `Z^(≤x)` (§1.3) and the freeness of §1.4, the leading terms
+`[Z^w]` being reached by products of the `σ_𝐢(l)` along reduced words (Varagnolo–Vasserot
+Lemmas 2.9, 2.27, 3.7, 3.8). Rouquier's route instead identifies the `Hom`-spaces of the monoidal
+category generated by the `L_i` by the graded rank count of §1.4. Restricting the action to
+`S_V ⊂ ℚ̄_ℓ[x]` identifies `S_V` with the centre of `R(ν)` (KLRAlgebras Layer 2).
+
+*Needs:* §§1.3–1.4, 4.1–4.2; KLRAlgebras §§1.1, 1.3, Layer 2.
+
+**Checks.** One vertex, `ν = 2α`: `δZ_V = Ext^•_(GL₂)(H^*(ℙ¹)[1] ⊗ ℚ̄_ℓ, −)` on a point is
+`End_(S_(GL₂))(P_T)`, which is `NH₂` (KLRAlgebras §0.3); the crossing `σ` has degree `−2`.
+`A₂`, `ν = α₁ + α₂`: `δZ_V` is `End` of `ℚ̄_ℓ_0 ⊕ ℚ̄_ℓ[1]` on `𝔸¹` equivariantly, with
+`Ext^•(δL_(12), δL_(21))` and `Ext^•(δL_(21), δL_(12))` each free of rank one over `S_V` generated in
+degree `1`, matching `ψ₁e(12)`, `ψ₁e(21)` of degree `−(α₁, α₂) = 1`, and their composite `Q₁₂(y₁, y₂)`
+of degree `2`.
+
+### 4.4 Duality
+
+Prove that under `Ψ_V`, Verdier duality on `D(E_V)^ss` corresponds to the anti-involution `ω`
+(Webster, *Weighted KLR algebras*, Thm. 4.5, last sentence, for the weighted case; Rouquier,
+*Quiver Hecke algebras*, §5.4.2 with the duality `Δ` of B(Γ)): for `L ∈ 𝒬_V`,
+`Ext^•_(G_V)(δL_V, DL) ≅ Ext^•_(G_V)(δL_V, L)^#` as graded `R(ν)`-modules, with `#` of Conventions.
+
+*Needs:* §4.3; EtaleCohomologyFoundations §F.5.
+
+### 4.5 The non-equivariant quotient and mixedness
+
+Let `R⁰(ν) = (S_V/S_V^+) ⊗_(S_V) R(ν)` and `R¹(ν) = Ext^•(δL_V, δL_V)` (non-equivariant). Prove
+(Varagnolo–Vasserot Lemma 4.8, §4.10): forgetting the action induces `R⁰(ν) ≅ R¹(ν)`, by §1.4. Write
+`δL_V ≅ ⊕_(L ∈ 𝒫_V, r ∈ ℤ) M_(L,r) ⊗ L[r]` with finite-dimensional multiplicity spaces; prove
+`R¹(ν) ≅ ⊕_(L, L′) Hom(M_(L′), M_L) ⊗ Ext^•(L′, L)` with `M_L = ⊕_r M_(L,r)`, a finite-dimensional
+algebra that is non-negatively graded after the regrading by `r`, with degree-zero part
+`⊕_L End(M_L)` semisimple (Varagnolo–Vasserot §4.7, after Lemma 4.8). Deduce *mixedness*: there is a
+complete family `(e_a, m_a)` of orthogonal primitive idempotents `e_a` of `R(ν)₀` with `Σ e_a = 1`
+and integers `m_a`, such that `e_a R(ν)_d e_c = 0` for `d < m_c − m_a` and
+`dim e_a R(ν)_(m_c−m_a) e_c ≤ 1` (equivalently, `R(ν)` is graded Morita equivalent to a
+non-negatively graded algebra with semisimple degree-zero part; `IsMixedGrading` in `Suggested.lean`;
+Webster, *Weighted KLR algebras*, Cor. 4.7, for the weighted case, and *Canonical bases*, Def. 1.11 and the remark after it).
+
+*Needs:* §§1.4, 2.2, 4.3; EtaleDualityAndPerverseSheaves §§2.10, 5.10.
+
+**Checks.** One vertex, `ν = 2α`: `R⁰ = NH₂/(sym⁺) ≅ Mat₂(H^*(ℙ¹))`, which is
+`End(H^*(ℙ¹)[1])`, non-negatively graded after the shift, with degree-zero part `ℚ̄_ℓ`; `NH₂`
+itself has elements of degree `−2`, so the regrading is needed.
+
+### Dependencies
+
+Layer 4 uses Layers 0–3 and KLRAlgebras §§1.1, 1.3, Layer 2.
+
+## Layer 5: indecomposable projectives and the canonical basis (GKLR5)
+
+### 5.1 The functor `Y`
+
+Over `ℚ̄_ℓ` and `𝕜 = ℂ`, define `Y_V : 𝒬_V → R(ν)`-proj, `L ↦ Ext^•_(G_V)(δL_V, L)` with the
+`R(ν)`-action through `Ψ_V` (Varagnolo–Vasserot §4.7). Prove: `Y_(L ⊕ L′) = Y_L ⊕ Y_(L′)`,
+`Y_(L[1]) = Y_L⟨−1⟩` (Conventions), `Y_(δL_𝐢) ≅ R(ν)e(𝐢)` (Varagnolo–Vasserot (4.8)), and
+`Y_(δL_𝐲) ≅ R(ν)e(𝐲)` for the divided-power idempotent of KLRAlgebras Layer 3 shifted as there
+(Varagnolo–Vasserot Remark 4.9(a)); `Y_V` is fully faithful on graded morphisms
+(`Ext^•_(G_V)(L, L′) ≅ Hom^•_(R(ν))(Y_L, Y_(L′))`) and essentially surjective onto graded projectives
+(Rouquier, *Quiver Hecke algebras*, Thm. 5.7 and §5.4.7; Varagnolo–Vasserot Remark 4.9(c)); `Y_(L ⋆
+L′) ≅ Y_L ∘ Y_(L′)` (Varagnolo–Vasserot Remark 4.9(b)); and `Y_(DL) ≅ Y_L^#` (§4.4). For
+`L ∈ 𝒫_V`, `Y_L` has simple head `M_L` (§4.5), so it is indecomposable (Varagnolo–Vasserot §4.7).
+
+*Needs:* §§2.3, 4.3–4.5; KLRAlgebras Layer 3.
+
+### 5.2 The Varagnolo–Vasserot theorem over `ℚ̄_ℓ`
+
+Prove (Varagnolo–Vasserot Thm. 4.5; Rouquier, *Quiver Hecke algebras*, Cor. 5.8): `[Y_L] =
+γ(λ[L])` for `L ∈ 𝒬_V`, with `γ` of KLRAlgebras §5.1; hence `γ(b)`, `b ∈ 𝐁_ν`, is the class of an
+indecomposable graded projective `P_b = Y_L`, `b = λ[L]`, with `P_b ≅ P_b^#`; every indecomposable
+graded projective `R(ν)`-module is `P_b⟨m⟩` for a unique `(b, m)`; and the self-dual indecomposable
+graded projectives are exactly the `P_b`. Route: `μ = [Y] ∘ λ⁻¹` is `𝒜`-linear and agrees with the
+algebra map `γ` on the `θ_𝐢`, which span `𝐟` over `ℚ(q)`, and `_𝒜𝐟`, `K₀(R)` are torsion-free
+(KLRAlgebras §5.2), so `μ = γ`; indecomposability is §5.1; exhaustion because `γ` is surjective
+(KLRAlgebras §5.2) and the `[P]` of indecomposables are a basis; self-duality from `DL ≅ L` (§3.2)
+and §4.4. The pairing `([P], [P′]) = gdim(P^ω ⊗ P′)` gives `(γb, γb′) ∈ δ_(bb′) + qℕ[[q]]`, the
+form of §3.3 (KLRAlgebras §5.1).
+
+*Needs:* §§3.2, 5.1; KLRAlgebras §§5.1, 5.2.
+
+**Checks.** `A₂`, `ν = α₁ + α₂`: `R(ν)e(12)` and `R(ν)e(21)` are indecomposable, self-dual, with
+classes `γ(θ₁θ₂)`, `γ(θ₂θ₁)`, the two elements of `𝐁_ν`. One vertex, `ν = 2α`:
+`R(2α)e(1,1) ≅ P⟨1⟩ ⊕ P⟨−1⟩` with `P = P(α^(2))` self-dual of class `θ^(2)`, and `θ² = [2]θ^(2)`.
+
+### 5.3 Every field of characteristic `0`
+
+Prove the statement of §5.2 for `R(ν)` over every field `k` of characteristic `0`, with the
+geometric parameters. Route, written out here and not in the sources: over a field, KLRAlgebras
+§4.3 makes every graded simple module absolutely irreducible, so projective covers of simples
+are absolutely indecomposable and base change along a field extension `k ⊂ k′` gives a bijection
+on isomorphism classes of indecomposable graded projectives, compatible with `#`, with `γ` and with
+`K₀(R_k) ≅ K₀(R_(k′))` (both are `_𝒜𝐟` by KLRAlgebras §5.2). The parameters are defined over `ℚ`;
+apply this to `ℚ ⊂ ℚ̄_ℓ` and to `ℚ ⊂ k`. For the parameters of another orientation, compose with the
+isomorphism of KLRAlgebras §1.3 (Conventions). Varagnolo–Vasserot state the theorem for any field
+of characteristic `0` with coefficients in that field (Varagnolo–Vasserot §0, before §1).
+
+*Needs:* §5.2; KLRAlgebras §§1.3, 4.3, 5.2.
+
+### 5.4 The global-basis form
+
+Combine §§3.6, 5.3: for a quiver without loops with finite vertex set `J`, a field `k` of
+characteristic `0` and the geometric parameters, `γ : _𝒜𝐟 → K₀(R)` sends each element `G(b)` of the
+global basis of KacMoodyPartII §5.3 to the class of an indecomposable graded projective module
+`P_b ≅ P_b^#`, and every indecomposable graded projective `R(ν)`-module is `P_b⟨m⟩` for a unique `b`
+and `m`. By the Conventions on infinite vertex sets the same holds degree by degree for a quiver
+with infinitely many vertices and finitely many arrows between any two.
+
+*Needs:* §§3.6, 5.3.
+
+### 5.5 Simple modules, the dual canonical basis and positivity
+
+Over a field of characteristic `0` with the geometric parameters, prove:
+
+- The heads `L_b` of the `P_b` are the self-dual graded simple modules (KLRAlgebras §4.3), and under
+  `G₀(R) ≅ _𝒜𝐟*` (KLRAlgebras §5.2) the classes `[L_b]` form the basis dual to `𝐁` for the pairing
+  `([P], [M]) = gdim(P^ω ⊗_R M)`.
+- The structure constants of `𝐁` for the product and for `r` lie in `ℕ[q, q⁻¹]` (from
+  `P_b ∘ P_(b′)` and `Res P_b` being graded projective, KLRAlgebras Layer 3), and the graded
+  multiplicities `[M : L_b⟨m⟩]` of a finite-dimensional module are the coefficients of `[M]` in
+  the dual basis, so the characters of the `L_b` have coefficients in `ℕ[q, q⁻¹]`.
+- The orthodox basis (classes of self-dual indecomposable projectives) is canonical for the
+  pre-canonical structure (bar involution, standard basis of monomials `θ_𝐢`, KLRAlgebras form) if
+  and only if `R` is mixed (Webster, *Canonical bases*, Lemma 1.13, Def. 1.12); here it is both
+  (§§4.5, 5.2), and Webster, *Canonical bases*, Cor. 1.14, gives the resulting positivity.
+
+*Needs:* §§4.5, 5.2–5.3; KLRAlgebras §§4.3, 5.2, Layer 3.
+
+### Dependencies
+
+Layer 5 uses Layers 3–4 and KLRAlgebras Layers 3–5 and §1.3.
+
+## Layer 6: cyclotomic quotients (GKLR6)
+
+Fix a quiver without loops, a field `k` of characteristic `0`, the geometric parameters and a
+dominant `Λ : I → ℕ`, with `R^Λ(ν)` and `V_𝒜(Λ) ≅ K₀(R^Λ)` of KLRAlgebras §6.2.
+
+### 6.1 Projective covers over the cyclotomic quotient
+
+Let `K_ν = ker(R(ν) → R^Λ(ν))` and `P` an indecomposable graded projective `R(ν)`-module with
+simple head `L`. Prove: `R^Λ(ν) ⊗_(R(ν)) P = P/K_νP`; if `K_νL = 0` it is the projective cover of `L`
+over `R^Λ(ν)`; if `K_νL = L` it is `0`; every graded simple `R^Λ(ν)`-module is a simple `R(ν)`-module
+killed by `K_ν`; so `P ↦ P/K_νP` is a bijection from the indecomposable projectives whose head is
+killed by `K_ν` onto the indecomposable projective `R^Λ(ν)`-modules, preserving heads and shifts,
+and compatible with `#` (KLRAlgebras §6.2 for the finite-dimensionality of `R^Λ(ν)`). The argument
+is the elementary one: a simple quotient of `P/K_νP` is a quotient of `P` killed by `K_ν`, hence
+`≅ L` with `K_νL = 0`.
+
+*Needs:* KLRAlgebras §§4.2, 6.2.
+
+### 6.2 The cyclotomic theorem
+
+Prove: the isomorphism `V_𝒜(Λ) ≅ K₀(R^Λ)` of KLRAlgebras §6.2 maps `{G_Λ(b) : b ∈ B(Λ)}` onto the
+classes of the self-dual indecomposable graded projective `R^Λ(ν)`-modules, and every indecomposable
+graded projective is one of them shifted, uniquely. Route, written out here (Rouquier, *Quiver
+Hecke algebras*, the paragraph after Cor. 5.12, states the unlabelled form through Zheng's sheaves;
+Webster, *Canonical bases*, Thm. 8.5, states it through Lemma 1.15): `_𝒜𝐟 → K₀(R) → K₀(R^Λ) ≅
+V_𝒜(Λ)` is `x ↦ σ(x)v_Λ` (KLRAlgebras §6.2); by §5.4 it sends `G(b)` to `[P_b/K_νP_b]`, which is a
+self-dual indecomposable projective or `0` by §6.1; by §3.5 and §3.6 (`σ(G(b)) = G(b*)` and
+`G(b*)v_Λ` is `G_Λ(b′)` or `0`, every `G_Λ(b′)` arising once, KacMoodyPartII §5.5) the nonzero
+images are exactly the `G_Λ(b′)`.
+
+The graded simple `R^Λ(ν)`-modules that are self-dual give the basis of `G₀(R^Λ)` dual to
+`{G_Λ(b)}` for the pairing `⟨[P], [M]⟩ = gdim Hom(P, M)` of KLRAlgebras §6.2, which is the upper
+global basis of `V(Λ)` for the transported form `⟨−,−⟩_Λ` of KLRAlgebras §6.2.
+
+*Needs:* §§3.5–3.6, 5.4, 6.1; KLRAlgebras §6.2; KacMoodyPartII §5.5.
+
+**Checks.** `A₁`, `Λ = 2ϖ`: `R^Λ(α) = k[y]/(y²)` is local, with one indecomposable projective,
+self-dual after the shift of KLRAlgebras §6.2, matching `G_Λ = Fv_Λ`;
+`R^Λ(2α)` is a matrix algebra over `k` up to grading, one self-dual indecomposable projective,
+matching `F^(2)v_Λ`; `R^Λ(3α) = 0`, matching `F^(3)v_Λ = 0`. `A₂` with `Λ = ϖ₁`, degree
+`α₁ + α₂`: `e(21) ∈ K` (the cyclotomic relation `y₁^(Λ₂)e(2, …) = e(2, …)` with `Λ₂ = 0`), so
+`P(21)/K = 0`, while `P(12)/K ≠ 0`; on the other side `θ₂θ₁ ↦ σ(θ₂θ₁)v_Λ = f₁f₂v_Λ = 0` and
+`θ₁θ₂ ↦ f₂f₁v_Λ`, which is the global basis element of weight `ϖ₁ − α₁ − α₂`.
+
+### 6.3 Positivity and mixedness of cyclotomic quotients
+
+Prove: the divided-power operators `Eᵢ^(n)`, `Fᵢ^(n)` act on `{G_Λ(b)}` with matrix coefficients in
+`ℕ[q, q⁻¹]` (the functors of KLRAlgebras §6.2 send projectives to projectives, and §6.2); and
+`R^Λ(ν)` is mixed in the sense of §4.5 (Webster, *Canonical bases*, Lemma 1.15 applied to
+`R(ν)`-proj `→ R^Λ(ν)`-proj, which is full and essentially surjective and intertwines `#`).
+
+*Needs:* §6.2; KLRAlgebras §6.2.
+
+### Dependencies
+
+Layer 6 uses Layers 3 and 5, KLRAlgebras §§4.2, 6.2 and KacMoodyPartII §5.5.
+
+## Layer 7: weighted KLR algebras (GKLR7)
+
+Layer 7 is algebra over a commutative ring `k` and follows Webster, *Weighted Khovanov–Lauda–Rouquier
+algebras* (arXiv:1209.2463v4), §2, whose numbering is used.
+
+### 7.1 Weightings, loadings and the algebra
+
+A *weighted graph* is a quiver `(I, Ω)` with multiplicities `c_e, c_ē`, symmetrizable by `dᵢ`
+(`d_(h(e))c_e = d_(t(e))c_ē`), a weighting `ϑ : Ω → ℝ` (extended by `ϑ_ē = −ϑ_e`), and polynomials
+`Q_e ∈ k[u, v]` homogeneous of degree `d_(h(e))c_e` (`u` of degree `d_(h(e))`, `v` of degree
+`d_(t(e))`) with unit coefficients on the pure powers, `Q_ē(u, v) = Q_e(v, u)`, and
+`Q_e = (u − v)P_e` for loops of weight `0` (Webster §2.1). A *loading* is a finitely supported
+`ℝ → I ∪ {0}`; genericity as in Def. 2.1; assumption (†) and Def. 2.6 for the general case.
+Define wKLR diagrams (Def. 2.3) with ghosts, their degree, and the algebra `W^ϑ_B` on a finite set
+`B` of loadings as the quotient by the local relations (1)–(4) of Def. 2.4, as a path algebra of the
+category whose objects are loadings. Define the anti-automorphism `a ↦ a*` (reflection) and prove
+the "Fourier transform" isomorphism for reversing an edge (Prop. 2.5).
+
+*Needs:* Mathlib `FreeAlgebra`, Mathlib `RingQuot`; KLRAlgebras §1.1.
+
+### 7.2 Polynomial representation and basis
+
+Prove that `W^ϑ_B` acts on `⊕_(𝐢 ∈ B) k[y₁, …, y_d]` by the rules of Prop. 2.7, faithfully, and that
+for each pair of loadings and each choice of diagrams `b_π`, one for each permutation `π` relating
+their labels, `e_𝐢W^ϑe_𝐣` is free over `k[y₁, …, y_m]` on the `b_π` (Thm. 2.8, with its proof:
+spanning by reducing double crossings and triple points, independence by the leading term in the
+smash product with the rational functions). Prove that the grading of Def. 2.3 makes `W^ϑ` a graded
+algebra when the `Q_e` are homogeneous.
+
+*Needs:* §7.1; KLRAlgebras Layer 0.
+
+### 7.3 Equivalent loadings and the standard algebra `W^ϑ(ν)`
+
+Prove: equivalent loadings (Def. 2.9) give isomorphic projectives (Prop. 2.11); the equivalence
+classes of loadings of content `ν` are the chambers of the hyperplane arrangement of Prop. 2.12,
+finitely many; `W^ϑ(ν)` built on a set `B(ν)` of representatives (Def. 2.13) is well defined up to
+canonical isomorphism, and adding loadings gives a Morita equivalent algebra; for a quiver without
+loops and `ϑ` arbitrary, the loadings `B_s` spaced more than `max |ϑ_e|` apart give the KLR algebra
+with `Qᵢⱼ(u, v) = Π_(h(e)=i, t(e)=j) Q_e(u, v)` (Prop. 2.14), which for `Q_e = u − v` on every arrow
+is the KLR algebra with the geometric parameters of Conventions; shifting by a `0`-cochain is an
+isomorphism (Prop. 2.15), so for a tree `W^ϑ(ν)` is Morita equivalent to `R(ν)` (Cor. 2.16).
+
+*Needs:* §§7.1–7.2; KLRAlgebras §1.1.
+
+**Checks.** The Kronecker quiver with weights `±1` and `ν = α₀ + α₁` has three classes of loadings
+(Webster Example 2.10), of which `B_s` meets two; so `W^ϑ(ν)` is not Morita equivalent to `R(ν)`
+there, unlike the tree case.
+
+### 7.4 Crawley-Boevey quivers and reduced quotients
+
+For a quiver `Γ` and `w : I → ℕ`, define the Crawley-Boevey quiver `Γ^w` with a new vertex `0` and
+`wᵢ` arrows `0 → i`, all with `c = 1` and `Q = u − v` (Webster §3.1); for dominant `λ`, `Γ^λ` with
+`wᵢ = ⟨hᵢ, λ⟩`. For a weighting `ϑ` of `Γ^w` and `ν̃ = ν + α₀`, define the *reduced quotient*
+`W̄^ϑ(ν̃)` of `W^ϑ(ν̃)` by the ideal generated by the dots on the strand labelled `0`, and the
+*tensor product weightings* of Webster §3.2 (the weights on the new arrows chosen as in the
+statement of Thm. 3.5 there, in increasing order for the factors `λ₁, …, λ_ℓ` with `Σλ_j = λ`).
+
+*Needs:* §§7.1–7.3.
+
+### Dependencies
+
+Layer 7 uses KLRAlgebras Layers 0–2.
+
+## Layer 8: the geometric realization of weighted KLR algebras (GKLR8)
+
+Throughout, `𝕜 = ℂ` with `ℚ̄_ℓ` coefficients (or complex ones, §3.7), the quiver is
+multiplicity-free with `c_e = 1` and `Q_e(u, v) = u − v` on every arrow (multiple arrows allowed),
+as in Webster, *Weighted KLR algebras*, §4.
+
+### 8.1 Loaded flags
+
+For a loading `𝐢` of content `ν` define the variety `Fl_𝐢` of `𝐢`-loaded flags on `V`, real-indexed
+flags `(F_a)` of graded subspaces with the dimension jumps prescribed by `𝐢` (Def. 4.1); the variety
+`X_𝐢 = {(f, F) ∈ E_V × Fl_𝐢 : f_e(F_a) ⊂ F_(a−ϑ_e)}` (Def. 4.2), smooth, a vector bundle over
+`Fl_𝐢`; the proper map `p : X_𝐢 → E_V`; the integer `u(𝐢) = dim X_𝐢/G_V` of Webster §4.1; and
+`Y_𝐢 = p_*ℚ̄_ℓ[u(𝐢)]`, a direct sum of shifts of simple `G_V`-equivariant perverse sheaves by the
+decomposition theorem. For `ϑ = 0` the `X_𝐢` are the `F̃_𝐢` of §1.2. Prove the analogues of §§1.3–1.4
+for `Z = ⊔_(𝐢,𝐣 ∈ B(ν)) X_𝐢 ×_(E_V) X_𝐣`: stratification by relative position of the unloadings, each
+stratum an affine bundle over a `G_V`-orbit, a `G_V`-paving, and the basis of classes `[X^τ_(𝐢;𝐣)]`
+over `H^*_(G_V)(Fl_𝐢)` (Webster Lemma 4.9).
+
+*Needs:* §§0.4, 1.1–1.4; EtaleDualityAndPerverseSheaves §5.10.
+
+### 8.2 The isomorphism
+
+Prove (Webster, *Weighted KLR algebras*, Thm. 4.5): there are isomorphisms of graded algebras
+
+    Ext^•_(G_V)(⊕_(𝐢 ∈ B(ν)) Y_𝐢, ⊕ Y_𝐢) ≅ H^(G_V)_*(Z) ≅ W^ϑ(ν),
+
+the second sending `e_𝐢b₁e_𝐣 ↦ [X¹_(𝐢;𝐣)]`, `e_𝐢ψ_ke_𝐣 ↦ [X^(s_k)_(𝐢;𝐣)]`, `y_k ↦ c₁(L_k)`, and
+intertwining Verdier duality with `a ↦ a*`. Route: the first isomorphism is §0.6; the second is
+constructed on the polynomial representations (§7.2 and §4.2 for loaded flags, Webster Lemma 4.10)
+and is upper unitriangular in the bases `b_τ` and `[X^τ_(𝐢;𝐣)]` (proof of Webster Thm. 4.5). For
+`ϑ = 0` it is §4.3. Deduce the fully faithful functor `W^ϑ(ν)`-proj `→ D(E_V)`, `W^ϑ e_𝐢 ↦ Y_𝐢`
+(Webster Cor. 4.11).
+
+*Needs:* §§0.6, 4.3, 7.2–7.3, 8.1.
+
+### 8.3 Mixedness
+
+Prove that `W^ϑ(ν)` is mixed in the sense of §4.5 (Webster, *Weighted KLR algebras*, Cor. 4.7):
+there is a graded projective generator with no negative-degree endomorphisms whose degree-zero
+endomorphisms are spanned by the projections onto its indecomposable summands, chosen to contain
+every indecomposable summand of every `W^ϑ e_𝐢`. Route as in §4.5: replace `⊕ Y_𝐢` by the sum of
+the simple perverse sheaves occurring in it.
+
+*Needs:* §§4.5, 8.2.
+
+### 8.4 Reduced quotients and tensor product weightings
+
+For `Γ` a quiver as above and the Crawley-Boevey quiver `Γ^w` (§7.4), let `G′_ν ⊂ G_(ν̃)` be the
+subgroup acting only on the old vertices, of codimension one. Prove (Webster, *Weighted KLR
+algebras*, Cor. 4.12): with `Y′_𝐢` the pullback of `Y_𝐢` to the `G′_ν`-equivariant setting,
+`Ext^•_(G′_ν)(⊕Y′_𝐢, ⊕Y′_𝐢) ≅ ⊕ H^(BM,G′_ν)_*(X_𝐢 ×_(E) X_𝐣) ≅ W̄^ϑ(ν̃)`, the dot on the `0`-labelled
+strand corresponding to the Chern class killed by passing to `G′_ν`; the isomorphism intertwines
+Verdier duality with `*`; and `W̄^ϑ(ν̃)` is mixed (§8.3 for `G′_ν`). For a tensor product weighting
+this is the geometric input of Webster, *Canonical bases*, Prop. 8.6 and Thm. 8.7, once the
+algebra `T̃^λ` there is identified with `W̄^ϑ(ν̃)` (Webster, *Weighted KLR algebras*, Thm. 3.5).
+
+*Needs:* §§7.4, 8.2–8.3.
+
+### Dependencies
+
+Layer 8 uses Layers 0, 1, 4 and 7.
+
+## Downstream consumers
+
+- **CyclotomicHeckeAlgebras** (open roadmap PR 7174): its §4.1 (Ariki's categorification theorem in
+  graded form) consumes §5.4, and its steps 2–4 there are §§6.1–6.2 here specialized to the cyclic
+  quiver `Γ_e` (`e ≥ 2`) and the linear quiver (`e = 0`).
+- **TensorProductAlgebrasAndKnotHomology** (open roadmap PR 4041): its Layer 10 consumes §§5.2–5.3
+  for `ℓ = 1`, §§8.2–8.4 for the geometric realization of `T̃^λ` with Webster, *Weighted KLR
+  algebras*, Thm. 3.5, and §5.5 for the orthodox–canonical comparison.
+
+## Scope and ownership
+
+This roadmap owns:
+
+- Layer 0: equivariant cohomology and Borel–Moore homology of varieties with actions of products of
+  general linear groups and their parabolic, Levi and torus subgroups, in the Borel model with
+  explicit approximation spaces; Chern classes, pushforward, pullback, pavings and equivariant
+  formality, localization, convolution and the Ext comparison, to the extent used here.
+- Layer 1: representation spaces of quivers, quiver flag varieties, pairs of flags, extension
+  varieties.
+- Layers 2–3: Lusztig's sheaves, `𝒫_V`, `𝒬_V`, induction, restriction, pairing, change of
+  orientation, the sink stratification, Lusztig's theorem, the canonical basis with its
+  positivity, characterization, string compatibility and integrable modules, the identification
+  with Kashiwara's global basis and the integrality of the global basis in every symmetric type,
+  and the transfer to `ℂ`.
+- Layers 4–6: the geometric realization of KLR algebras with the geometric parameters, the
+  Varagnolo–Vasserot theorem over every field of characteristic `0`, simple modules as the dual
+  canonical basis, positivity and mixedness, and the cyclotomic theorem.
+- Layers 7–8: weighted KLR algebras, their basis theorem, reduced quotients for Crawley-Boevey
+  quivers, and their geometric realization and mixedness.
+
+What this roadmap leaves to named roadmaps:
+
+- KLRAlgebras owns KLR algebras for every symmetrizable datum and all parameters, their basis
+  theorem, induction and restriction, simple modules, the categorification `_𝒜𝐟 ≅ K₀(R)` and
+  cyclotomic quotients with `V_𝒜(Λ) ≅ K₀(R^Λ)`. Its Scope names geometric realizations as the
+  subject of this roadmap.
+- KacMoodyPartII owns crystals, global bases and, in finite type, the algebraic characterization of
+  the canonical basis; §3.6 here proves the identification and integrality in symmetric type, which
+  KacMoodyPartII lists as not treated.
+- QuantumEnvelopingAlgebras owns `𝐟`, its form and the Serre presentation.
+- EtaleCohomologyFoundations and EtaleDualityAndPerverseSheaves own constructible complexes, the six
+  operations, perverse sheaves, intersection complexes, weights, the decomposition theorem and the
+  transfer between `𝔽̄_q` and `ℂ`; FourierDeligneTransform owns the transform.
+- TwoKacMoodyAlgebras (open roadmap PR 4043) owns the 2-categories and Rouquier's and
+  Kang–Kashiwara's universality; Rouquier's Cor. 5.12 and Zheng's sheaves are therefore not used
+  here, and Layer 6 proves the cyclotomic theorem algebraically.
+- TensorProductAlgebrasAndKnotHomology (open roadmap PR 4041) owns the tensor product algebras
+  `T^λ`, `T̃^λ` and their identification with reduced steadied quotients of weighted KLR algebras;
+  CyclotomicHeckeAlgebras (open roadmap PR 7174) owns cyclotomic Hecke algebras and the
+  Brundan–Kleshchev isomorphism.
+
+This roadmap does not specify the following. They are natural subjects for their own roadmaps;
+work on them is welcome, and a roadmap specifying one of them cites this one for the material
+above.
+
+- Equivariant derived categories in the sense of Bernstein–Lunts and the six operations on quotient
+  stacks; here equivariant Ext groups of semisimple complexes are defined through the Borel model
+  (§0.6) and only used there.
+- Non-symmetric Cartan matrices (quivers with automorphisms, Lusztig's folding) and quivers with
+  loops (generalized Kac–Moody algebras).
+- The Hall algebra and the trace map to it (Schiffmann Thm. 3.24), purity of the stalks (Lusztig's
+  Thm. 3.25–3.26 in Schiffmann), Lusztig's Lagrangian and the Kashiwara–Saito crystal on its
+  irreducible components, and singular supports.
+- Parity sheaves, positive characteristic coefficients and the failure of the
+  Varagnolo–Vasserot theorem there (Williamson's examples), and KLR algebras over `ℤ`.
+- Nakajima quiver varieties, Zheng's sheaves and the geometric 2-representations of Rouquier's
+  §5.5; quiver Schur algebras; the steadied quotients of weighted KLR algebras and their categorical
+  actions (Webster, *Weighted KLR algebras*, §§2.6–3.1), apart from the reduced quotients of §7.4.
+- PBW and cuspidal theory of KLR algebras in symmetric affine type (Kato, McNamara).
+
+## Exact supplier contracts
+
+### From Mathlib
+
+`Module.finrank`, `LinearMap`, `FreeAlgebra`, `RingQuot`, `MvPolynomial`, `Module.Grassmannian`,
+`DirectSum.Decomposition`, `IsIdempotentElem`.
+
+### From Tau Ceti
+
+None beyond what KLRAlgebras imports.
+
+### From TauCetiRoadmap.KLRAlgebras
+
+`SymmetrizedCartanMatrix`, `KLRParameters`, `KLRParameters.IsHomogeneous`, `KLRAlgebra`,
+`klrGrading`; §1.1 (presentation), §1.2 (`ω`, grading), §1.3 (rescalings and orientation signs),
+Layer 0 (Demazure operators), Layer 2 (faithful polynomial representation, basis, centre), Layer 3
+(induction, restriction, divided-power idempotents), §4.2 (projective covers), §4.3 (absolute
+irreducibility, duality `#`), §5.1 (`γ` and the form), §5.2 (surjectivity of `γ`, `G₀(R) ≅ _𝒜𝐟*`),
+§6.1 (`V_𝒜(Λ)` for arbitrary `I`), §6.2 (`R^Λ`, its functors, `V_𝒜(Λ) ≅ K₀(R^Λ)`, `x ↦ σ(x)v_Λ`, the
+form `⟨−,−⟩_Λ`).
+
+### From TauCetiRoadmap.KacMoodyPartII
+
+§1.2 (`V(λ)`), §3.3 (`L(∞)`, `B(∞)`, orthonormality), §5.2 (`V_A(λ)`), §5.3 (global bases), §5.4
+(Lusztig's normalization), §5.5 (bar and `*` invariance, `κ(G(b))u_λ`, string property, the ideals
+`θᵢ^m𝐟`, `𝐟θᵢ^m`), §5.6 (almost orthonormality).
+
+### From TauCetiRoadmap.QuantumEnvelopingAlgebras
+
+§1.0 (`𝐟` and its form), §1.3a (Serre presentation).
+
+### From TauCetiRoadmap.EtaleCohomologyFoundations
+
+§F.1 (derived sheaves), §§F.2.1–F.2.5 (base change, compact supports), §F.5 (exceptional inverse
+image and duality), §F.6 (purity, Gysin maps, cycle classes), §F.7 (projective bundles), §F.8
+(perverse `t`-structures).
+
+### From TauCetiRoadmap.EtaleDualityAndPerverseSheaves
+
+§1.2 (Chern classes), §§2.7, 2.10 (smooth pullback, intersection complexes), §§3.1, 3.3 (ℓ-adic
+coefficients), §3.5 (Betti comparison), §4.4 (projective and flag bundles), §5.3 (purity of
+intersection complexes), §5.6 (decomposition theorem over `𝔽̄_q`), §5.9 (specialization), §5.10
+(decomposition theorem over `ℂ`).
+
+### From TauCetiRoadmap.DeligneWeightsAndPurity
+
+§8.12 (proper direct image preserves purity).
+
+### From TauCetiRoadmap.FourierDeligneTransform
+
+§§3.2, 3.4, 3.5, 3.6 (the transform, inversion, duality, functoriality), §4.2 (equivalence of
+hearts).
+
+### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
+
+§1.3 (Grassmannians and partial flag schemes).
+
+## References
+
+- M. Varagnolo and E. Vasserot, *Canonical bases and KLR-algebras*, J. reine angew. Math. 659 (2011),
+  67–100, arXiv:0901.3992v2. Numbering of arXiv v2: §§1.1–1.9, Prop. 1.4, Lemma 1.8, §§2.3–2.27,
+  Lemma 2.18, Prop. 2.23, §3.3, Thm. 3.6, §§4.1–4.10, Thm. 4.5, Lemma 4.8, Remark 4.9.
+- R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Algebra Colloq. 19 (2012), 359–410,
+  arXiv:1112.3619v1: §3.2.4, §5.3, Thm. 5.7, Cor. 5.8, Cor. 5.12 and the paragraph after it.
+- O. Schiffmann, *Lectures on canonical and crystal bases of Hall algebras*, arXiv:0910.4460v1:
+  Lemma 1.2, §1.3 (Lemmas 1.5, 1.7, 1.8, Prop. 1.9, Lemma 1.10), §1.4 (Prop. 1.11, Lemma 1.12),
+  §1.5 (Props. 1.14, 1.15), §3.1 (Props. 3.1–3.4, (3.3)–(3.5)), §3.2 (Thms. 3.6–3.9, (3.19)–(3.22),
+  Example 3.11), §3.4 (Thm. 3.13, Prop. 3.14, Cor. 3.16), §3.5 (Lemma 3.19, proofs of Thms. 3.6, 3.7,
+  3.9, Prop. 3.3), Remark 3.27, Thms. 4.3, 4.7.
+- G. Lusztig, *Quivers, perverse sheaves, and quantized enveloping algebras*, J. Amer. Math. Soc. 4
+  (1991), 365–421. Cited through Schiffmann and Varagnolo–Vasserot.
+- G. Lusztig, *Introduction to quantum groups*, Birkhäuser, 1993: Thm. 13.2.11 (as cited by
+  Varagnolo–Vasserot §4.6), Thm. 14.2.3 (as cited by Schiffmann Thm. 3.8).
+- I. Grojnowski and G. Lusztig, *A comparison of bases of quantized enveloping algebras*, Contemp.
+  Math. 153 (1993), 11–19. Cited through Schiffmann Thms. 4.3, 4.7 and Prop. 1.14.
+- N. Chriss and V. Ginzburg, *Representation theory and complex geometry*, Birkhäuser, 1997: §2.7,
+  §8.6, Prop. 8.6.35 (as cited by Varagnolo–Vasserot and Webster).
+- B. Webster, *Weighted Khovanov–Lauda–Rouquier algebras*, Doc. Math. 24 (2019), arXiv:1209.2463v4:
+  §2 (Defs. 2.1–2.6, 2.9, 2.13, Props. 2.5, 2.7, 2.11–2.15, Thm. 2.8, Cor. 2.16, Example 2.10),
+  §3.1, Thm. 3.5, §4 (Defs. 4.1–4.2, Thm. 4.5, Cor. 4.7, Lemmas 4.9–4.10, Cors. 4.11–4.12).
+- B. Webster, *Canonical bases and higher representation theory*, Compos. Math. 151 (2015),
+  arXiv:1209.0051: Def. 1.11, Def. 1.12, Lemma 1.13, Cor. 1.14, Lemma 1.15, (8.21), Thm. 8.5,
+  Prop. 8.6, Thm. 8.7.
+- J. Bernstein and V. Lunts, *Equivariant sheaves and functors*, LNM 1578, Springer, 1994
+  (background for §0.6; not used as a supplier).
+- M. Goresky, R. Kottwitz and R. MacPherson, *Equivariant cohomology, Koszul duality, and the
+  localization theorem*, Invent. Math. 131 (1998), 25–83, §1 (as cited by Varagnolo–Vasserot §4.10).
