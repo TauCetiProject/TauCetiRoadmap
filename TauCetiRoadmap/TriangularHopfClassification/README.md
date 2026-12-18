@@ -23,8 +23,10 @@ a triangular Hopf algebra with rank-at-most-two R-matrix.
 Layer 0 builds finite supergroup models. Layer 1 relates ordinary and super
 Hopf structures and their modules. Layer 2 develops minimal triangular parts,
 group twists and finite odd exponentials. Layer 3 constructs and classifies
-septuples under the Chevalley hypothesis. Layer 4 uses Deligne to remove
-that hypothesis and computes minimal, pointed and semisimple consequences.
+septuples under the Chevalley hypothesis, using Deligne for the semisimple
+triangular input. Layer 4 applies its stronger finite-category consequence
+to remove the Chevalley hypothesis and computes minimal, pointed and
+semisimple consequences.
 
 ## Conventions
 
@@ -37,6 +39,9 @@ that hypothesis and computes minimal, pointed and semisimple consequences.
   is (a⊗b)(a'⊗b') = (−1)^(|b||a'|) aa'⊗bb'.
   Hopf superalgebras are native Hopf objects in this symmetric category.
   No ordinary primitive exterior bialgebra is declared in characteristic zero.
+- [AEG] and [EG-C] state their results over ℂ. Use their arguments over k
+  with the algebraically closed characteristic-zero hypotheses fixed here,
+  as in [EG-U]; retain these hypotheses in every classification statement.
 - For an ordinary triangular Hopf algebra, R ∈ (H⊗H)ˣ obeys the native
   three R-matrix equations and R_21 R = 1. Its Drinfeld element u implements
   S² = Ad(u). R-rank here means the dimension of the minimal triangular
@@ -69,13 +74,15 @@ that hypothesis and computes minimal, pointed and semisimple consequences.
 
 Consume the bicharacter-graded Koszul category. Compare parity decompositions
 with involution eigenspaces and prove the tensor sign, super flip, dual and
-evaluation formulas used here. Construct the exterior Hopf object ΛW on
-an odd vector space, with generators primitive in the super sense.
-Reuse Mathlib's exterior universal property and supply its increasing-subset
-basis, homogeneous pieces, parity action and dimension 2^dimW. Construct
-the G-action induced by a representation on W and its Hopf naturality.
+evaluation formulas used here. Consume the exterior Hopf object,
+increasing-subset basis, homogeneous pieces, parity action and dimension
+of ExteriorBosonizationTensorCategories §0.1. Transport its rank-dimW
+model along a basis of W and prove independence of that basis. Construct
+the G-action induced by a representation on W and its Hopf naturality,
+using Mathlib’s exterior functoriality ([AEG] §§2.1–2.2).
 
-*Needs:* HopfologicalAlgebra §7.3; Mathlib `ExteriorAlgebra`, finite bases,
+*Needs:* ExteriorBosonizationTensorCategories §0.1;
+HopfologicalAlgebra §7.3; Mathlib `ExteriorAlgebra.map`, finite bases,
 graded modules, tensor products and linear duals.
 
 **Check.** For one odd generator x, the mixed terms in Δ(x)² cancel
@@ -91,8 +98,13 @@ super coproduct, counit and antipode, with the inherited algebra structure.
 Identify its supermodules with G-representations carrying compatible
 odd exterior actions, and give the tensor formula, morphisms and
 base-extension comparison. Prove S² = id in the super Hopf model.
+For G = C₂ acting by −1, identify the underlying crossed-product algebra
+with ExteriorBosonizationTensorCategories §0.2’s E(dimW), retaining the
+distinction between the super coproduct here and its ordinary bosonization
+([AEG] §2.2, supergroup algebra construction).
 
-*Needs:* §0.1; Mathlib group algebras, representations and finite bases;
+*Needs:* §0.1; ExteriorBosonizationTensorCategories §0.2; Mathlib
+group algebras, representations and finite bases;
 HopfologicalAlgebra §3.1 for the smash-algebra universal property.
 
 ### 0.3 Finite supercocommutative reconstruction
@@ -101,9 +113,14 @@ Prove the finite super Kostant theorem: every finite-dimensional
 supercocommutative Hopf algebra is k[G]⋉ΛW, where G is its group of
 grouplikes and W its purely odd primitive space. Construct both maps,
 prove the primitive and group decomposition, and give functoriality
-under Hopf maps. Supply the local-super-Hopf exterior theorem and
+under Hopf maps ([AEG] Corollary 2.3.5 and Theorem 5.2.1).
+Supply the local-super-Hopf exterior theorem and
 finite-generation argument required in this finite proof; do not assume
-the full infinite-dimensional super Kostant theorem. Compare its algebraic
+the full infinite-dimensional super Kostant theorem. Apply
+CoalgebraFiltrationsAndChevalley §§0.2 and 1.2 to the underlying ordinary
+coalgebra: its coassociativity and counit survive forgetting parity.
+Its multiplication remains super and is not made into an ordinary
+bialgebra by that forgetful operation. Compare its algebraic
 dual with the function Hopf superalgebra of the finite supergroup.
 
 *Needs:* §§0.1–0.2; Mathlib finite duals, primitive elements and group
@@ -120,7 +137,7 @@ For homogeneous h, split Δh = Δ_0h + Δ_1h by the second tensorand's
 parity and put Δ̃h = Δ_0h − (−1)^|h|(u⊗1)Δ_1h and
 S̃h = u^|h| Sh. Prove all Hopf equations, the reverse formulas, maps,
 inverse comparisons and naturality. Homogeneous formulas must be extended
-linearly, not applied to vectors without a parity.
+linearly, not applied to vectors without a parity ([AEG] Theorem 3.1.1).
 
 *Needs:* §§0.1–0.2; Mathlib Hopf structures, eigenspace projectors,
 linear maps and tensor algebras.
@@ -135,7 +152,8 @@ Construct the inverse triangular-super correspondence and prove the super
 Drinfeld element is 1. For even 𝓙 = 𝓙_0 + 𝓙_1, the corresponding
 ordinary twist is J = 𝓙_0 − (g⊗1)𝓙_1. Prove normalization, twist
 identities, inverse transport and compatibility with twisted Hopf structures.
-Identify R-rank-at-most-two ordinary objects with supercocommutative pairs.
+Identify R-rank-at-most-two ordinary objects with supercocommutative pairs
+([AEG] Proposition 3.2.1, Theorem 3.3.1 and Corollaries 3.3.2–3.3.3).
 
 *Needs:* §1.1; HopfBraidingAndDoubles §§1.1, 2.1;
 QuasiHopfAlgebrasAndTwists §§2.1–2.2; Mathlib tensor flips and parity.
@@ -149,14 +167,17 @@ tensorators, both duals and evaluations. Construct the modified ordinary
 Hopf model for each (G,W,u) with u central and acting as −1 on W,
 and identify its finite supergroup representation category and simple unit.
 Its dimension is |G|2^dimW, not twice that number: the parity element
-already belongs to G. For a general super Hopf object without g, the
+already belongs to G ([AEG] Corollaries 3.3.2–3.3.3).
+For a general super Hopf object without g, the
 bosonization adjoins C₂ and doubles the dimension; distinguish the models.
 
 *Needs:* §§0.2–0.3, 1.1–1.2; HopfBraidingAndDoubles §0.1;
 Mathlib monoidal functors, symmetric categories and finite modules.
 
 **Check.** G = C₂, W a one-dimensional sign representation, gives
-Sweedler's dimension-four model. W = 0, G = {1} gives k, not k[C₂].
+Sweedler’s dimension-four model ([AEG] Example 3.4.2).
+W = 0, G = {1} gives k, not k[C₂]. If u = 1 acts as −1 on W,
+then W = 0 in characteristic zero.
 
 ## Layer 2: support, projective group twists and odd exponentials
 
@@ -166,7 +187,7 @@ Construct the Hopf subalgebra generated by the left and right tensor
 coefficients of R, prove basis independence and the universal smallest
 support property, and define minimality and R-rank. Prove triangular
 Hopf maps and isomorphisms transport these parts. Establish the finite
-nondegenerate R-pairing with the appropriate opposite finite dual and
+nondegenerate R-pairing ([AEG] §2.2) with the appropriate opposite finite dual and
 the induced subalgebra/quotient comparisons. Give the super version with
 super flip; do not replace a Hopf subalgebra by a bare vector subspace.
 
@@ -181,7 +202,8 @@ identifies its twisted group algebra with End(V), and give the converse.
 Supply factor-set rescaling, projective equivalence, subgroup transport,
 trace and regular-module decompositions needed for twist construction.
 The scalar factor set alone does not determine a general projective module;
-prove the special uniqueness for the central-simple twisted algebra.
+prove the special uniqueness for the central-simple twisted algebra
+([EG-S] §4, construction; [M], Proposition 5; [EGNO] Corollary 7.12.24).
 
 *Needs:* InductionRestriction §§7.2–7.4; Mathlib finite-dimensional
 simple algebras, matrix algebras and projective modules.
@@ -198,31 +220,70 @@ Establish the bijection between minimal group twists and central-type
 projective data, including extraction of subgroup support. Prove the
 symmetric-twist coboundary theorem used to compare two reconstructions,
 and the group-isomorphism-plus-inner-gauge form of their triangular
-Hopf isomorphisms. Construct these results here; the generic twisting
-supplier supplies formulas, not this classification.
+Hopf isomorphisms ([EG-S] Theorem 3.1 and Corollary 3.3).
+For the symmetric-twist step, use TannakianCategories §§1.3 and 3.2
+for the torsor of tensor isomorphisms between the two symmetric fiber
+functors. Prove that a torsor under a finite group over algebraically
+closed k has a k-point; this trivializes the torsor and produces the
+counit-normalized gauge. This is [EG-S] Lemma 3.2’s fiber-functor
+argument. The generic twisting supplier supplies formulas.
 
 *Needs:* §§2.1–2.2; QuasiHopfAlgebrasAndTwists §2.2;
-Mathlib finite group algebras, algebra isomorphisms and units.
+TannakianCategories §§1.3, 3.2; Mathlib finite group algebras, finite
+étale algebras over algebraically closed fields, algebra isomorphisms and units.
 
 ### 2.4 Finite odd exponentials and minimal support
 
 For B ∈ S²Y in the super exterior tensor square define
 𝓙_B = Σ_(j=0)^dimY (B/2)^j/j!. Prove B^(dimY+1) = 0,
 normalization and the super twist identity, and
-(𝓙_B)_21⁻¹𝓙_B = exp(B). Prove finite exponential addition,
-inverse and logarithm identities for the nilpotent ideals used here.
+(𝓙_B)_21⁻¹𝓙_B = exp(B) ([AEG] Proposition 3.4.1 and Lemma 5.3.2).
+Consume Mathlib’s `IsNilpotent.exp`, `IsNilpotent.exp_eq_sum`,
+`IsNilpotent.exp_add_of_commute`, `IsNilpotent.exp_mul_exp_neg_self`
+and `IsNilpotent.isUnit_exp` for truncation, addition and inverse.
+Prove the finite logarithm and super tensor identities for the
+nilpotent ideals used here.
 Identify the support of this triangular structure by contraction Y*→Y;
 it is minimal on ΛY iff B is nondegenerate. If B is A-invariant, prove
-𝓙_BJ_V is a twist in k[A]⋉ΛY and its minimal triangular part is the
-whole algebra. Account for super tensor signs and noncommuting group factors.
+𝓙_BJ_V is a twist in k[A]⋉ΛY; if B is moreover nondegenerate,
+prove its minimal triangular part is the whole algebra ([EG-C]
+Proposition 2.5). Account for super tensor signs and noncommuting group factors.
 
-*Needs:* §§0.1–0.2, 2.1–2.3; Mathlib factorials, rational scalars,
-nilpotence and finite tensor products.
+*Needs:* §§0.1–0.2, 2.1–2.3; Mathlib `IsNilpotent.exp`,
+`IsNilpotent.exp_eq_sum`, `IsNilpotent.exp_add_of_commute`,
+`IsNilpotent.exp_mul_exp_neg_self`, `IsNilpotent.isUnit_exp`, factorials,
+rational scalars, nilpotence and finite tensor products.
 
 **Check.** For one odd generator and B = λx⊗x, exp(B/2) = 1 + λx⊗x/2.
-The super flip sends B to −B, although B is an ordinary symmetric tensor.
+The super flip sends B to −B, although B is an ordinary symmetric tensor
+([AEG] Example 3.4.2). For A = 1, Y one-dimensional and B = 0,
+the twist and R-matrix are 1⊗1; the minimal part is k, whereas ΛY
+has dimension two. A-invariance alone does not imply minimality.
 
 ## Layer 3: septuple classification with the Chevalley property
+
+### 3.0 Semisimple triangular input and Larson–Radford
+
+For a finite-dimensional semisimple triangular Hopf algebra over k,
+construct a finite group G, a counit-normalized group-algebra twist J
+and a central involution u, with a triangular Hopf isomorphism to
+(k[G]^J, J_21⁻¹R_uJ). Derive the finite-group reconstruction from
+TannakianCategories §4.4 and semisimplicity of its representation
+category: the odd part of the finite supergroup is zero. Retain the
+modified symmetry R_u, rather than identifying it with permutation
+symmetry ([EG-U] Theorem 4.1; [EGNO] Proposition 9.9.28).
+
+*Needs:* §§0.3, 1.2–1.3; TannakianCategories §4.4;
+HopfBraidingAndDoubles §0.1; QuasiHopfAlgebrasAndTwists §§2.1–2.2.
+
+Prove Larson–Radford: a finite-dimensional semisimple Hopf algebra
+in characteristic zero is cosemisimple and has S² = id. Construct the
+integral/cointegral and antipode-trace identities needed for this proof,
+and apply the result to semisimple quotients and finite duals in §3.3
+([LR]; [AEG] proof of Proposition 5.3.6 and Remark 5.5.2).
+
+*Needs:* Mathlib finite-dimensional Hopf algebras, finite duals,
+linear-map trace and semisimple algebras.
 
 ### 3.1 Septuples and their isomorphism groupoid
 
@@ -232,7 +293,8 @@ comparison using bases, with the correct tensor versus inverse-form
 transformation of B. Define the quotient by actual septuple isomorphism.
 Show that the projective component is well defined under scalar lift
 changes and group/subgroup transport. At Y = 0, nondegeneracy means the
-unique map 0*→0 is bijective; it does not exclude the semisimple case.
+unique map 0*→0 is bijective; it does not exclude the semisimple case
+([EG-C] Definition 2.1).
 
 *Needs:* §§0.1–0.2, 2.2; Mathlib representations, invariant submodules,
 linear equivalences, symmetric tensors and quotient groupoids.
@@ -245,7 +307,8 @@ parity modification using u. Construct the resulting actual triangular
 Hopf algebra H(G,W,A,Y,B,V,u), its R-matrix, coproduct and antipode,
 dimension |G|2^dimW and Drinfeld element u. Prove it has the Chevalley
 property and is independent of group-twist gauge choices up to specified
-triangular Hopf isomorphism. Septuple isomorphisms induce actual isomorphisms.
+triangular Hopf isomorphism. Septuple isomorphisms induce actual
+isomorphisms ([EG-C] §2, construction and Proposition 2.5).
 
 *Needs:* §§1.2–1.3, 2.3–2.4, 3.1; Mathlib subgroup embeddings and
 exterior functoriality; CoalgebraFiltrationsAndChevalley §2.1.
@@ -259,9 +322,12 @@ central-type group twist, the local exterior part and nondegenerate
 symmetric tensor. Untwist to a supercocommutative model, apply §0.3,
 and extract the inclusions A ≤ G, Y ≤ W and the parity element.
 Prove all septuple conditions and an isomorphism back to H. Provide the
-local-super-Hopf and unipotent-R support arguments required in this step.
+local-super-Hopf and unipotent-R support arguments required in this step
+([EG-C] Propositions 2.4 and 2.6; [AEG] Theorem 5.1.1).
+Use §3.0 for the semisimple triangular input and the involutive
+antipode of its semisimple quotient.
 
-*Needs:* §§0.3, 1.2, 2.1–2.4, 3.1–3.2;
+*Needs:* §§0.3, 1.2, 2.1–2.4, 3.0–3.2;
 CoalgebraFiltrationsAndChevalley §§0.2, 2.1; Mathlib radicals,
 semisimple quotients and finite duals.
 
@@ -270,11 +336,13 @@ semisimple quotients and finite duals.
 Prove two constructed Hopf algebras are triangular-isomorphic iff their
 septuples are isomorphic. Track the Drinfeld element, minimal part,
 semisimple support and projective group twist under an isomorphism;
-remove its inner gauge using §2.3, recover B by finite logarithm, and
+remove its inner gauge using §2.3 ([EG-C] Proposition 2.7), recover B by finite logarithm, and
 then recover G,W and their actions by untwisting. Prove inverse maps
 on the quotients, independence of extraction choices, and scalar-extension
 compatibility. This is a triangular Hopf isomorphism classification,
 not the quotient by all tensor equivalences of representation categories.
+
+Source: [EG-C] Theorem 2.2 and Proposition 2.7.
 
 *Needs:* §§2.3–2.4, 3.1–3.3; Mathlib quotients and isomorphism transport.
 
@@ -291,6 +359,8 @@ using enough projectives; then give its concrete representation comparison
 through §§0.3/1.3. Prove the Chevalley property by the split finite-group
 semisimple quotient, and identify the Hopf-radical criterion for Rep(H).
 Do not demand that the ordinary vector-space fiber functor preserve symmetry.
+
+Source: [EG-U] Theorem 3.1, Corollary 3.2, Theorems 4.3 and 5.1, and Remark 5.3.
 
 *Needs:* §§0.3, 1.3; TannakianCategories §4.4;
 FiniteTensorAndExactModuleCategories §0.1;
@@ -311,22 +381,32 @@ chosen ordinary monoidal fiber functor, whose R-rank can be larger.
 State the actual marked-model comparisons; do not claim septuples classify
 unmarked symmetric tensor categories up to equivalence.
 
+Source: [EG-U] Theorems 4.4 and 5.2.
+
 *Needs:* §§1.2–1.3, 3.4, 4.1; HopfBraidingAndDoubles §§0.1, 1.1.
 
 ### 4.3 Drinfeld element, antipode and odd dimension
 
-Prove u² = 1 and S⁴ = id for every classified H, retaining S² = Ad(u).
+Prove `drinfeld_sq` and `antipode_pow_four`: u² = 1 and S⁴ = id
+for every finite-dimensional triangular H, retaining S² = Ad(u).
+`TriangularStructure` uses actual tensor-algebra units, the three
+R-matrix equations and R_21R = 1; `TriangularStructure.drinfeld` is
+the native contraction Σ S(b_i)a_i.
 For odd-dimensional H, its dimension formula forces W = 0 and the
 finite group G has odd order; hence u = 1 and H is semisimple.
-Give the converse semisimplicity criterion W = 0 and its reduction to
+State `semisimple_of_odd` on this native Hopf carrier. Give the converse
+semisimplicity criterion W = 0 and its reduction to
 the quadruple (G,A,V,u). Compute the modified symmetry explicitly,
 rather than replacing it with ordinary permutation symmetry.
+
+Source: [EG-U] Theorem 4.6.
 
 *Needs:* §§1.2, 3.2, 4.2; Mathlib parity, finite group orders and
 semisimple finite-dimensional algebras.
 
 **Check.** Sweedler has u² = 1 and S⁴ = id, but S²x = −x ≠ x.
 Thus involutivity of u does not mean involutivity of the antipode.
+If |G|2^m is odd then m = 0, testing the dimension formula.
 
 ### 4.4 Minimal and minimal-pointed parameter criteria
 
@@ -338,6 +418,8 @@ alternative abelian data: a nondegenerate skew bicharacter on G and
 weight multiplicities n_g on the elements with bicharacter diagonal −1,
 with n_g = n_(g⁻¹). Give explicit mutually inverse parameter conversions
 and prove their resulting triangular Hopf models are isomorphic.
+
+Source: [EG-C] Proposition 3.1 and the two parameter types of §3.
 
 *Needs:* §§2.1–2.3, 3.2, 3.4, 4.2; Mathlib finite abelian characters,
 bicharacters, representation weights and subgroup generation.
@@ -353,6 +435,8 @@ orthogonal G-module are unique up to intertwining automorphism.
 This is finiteness of isomorphism classes, not a formal-deformation
 vanishing statement inferred just from finitely many geometric points.
 
+Source: [EG-C] Remark 3.2.
+
 *Needs:* §§2.2–2.3, 3.1, 4.3–4.4; InductionRestriction §§7.2–7.4;
 Mathlib finite enumeration, algebraically closed symmetric forms and
 semisimple representation decompositions.
@@ -360,7 +444,14 @@ semisimple representation decompositions.
 ## Scope and ownership
 
 This roadmap owns the concrete finite triangular/septuple classification
-and its finite symmetric-category realization. TannakianCategories owns
+and its finite symmetric-category realization. It owns the general finite-G
+supergroup algebra and representation category of §§0.2 and 1.3, and the
+G-action and basis-independent exterior transport of §0.1.
+ExteriorBosonizationTensorCategories §0.1 supplies the exterior Hopf
+object and its basis/parity theory; §0.2 there owns the C₂ sign crossed
+product. ExactModuleCategoriesForFiniteSupergroupsAndTaftAlgebras §0.2
+consumes the general-G algebra and representation category of §§0.2 and
+1.3 here. TannakianCategories owns
 Deligne's abstract theorem and positive-characteristic Frobenius/Verlinde
 criteria. Generic Hopf braiding, Drinfeld and twist dictionaries retain
 their existing owners. General Nichols algebras, arbitrary Hopf liftings,
@@ -374,6 +465,16 @@ ordinary Rep(G) with permutation symmetry. Its plain tensor equivalence
 with Rep(C₂) does not remove this obstruction.
 
 ## Exact supplier contracts
+
+### From ExteriorBosonizationTensorCategories
+
+§0.1 supplies the exterior Hopf object on odd generators, its
+increasing-subset basis, homogeneous pieces, parity action and dimension.
+§0.1 here transports this model to arbitrary finite-dimensional W and
+constructs the G-action. §0.2 there supplies the E(n) sign crossed-product
+algebra for the C₂ specialization of §0.2 here. The general finite-G
+crossed product, supermodule dictionary and parity modification remain
+the targets of this roadmap.
 
 ### From HopfologicalAlgebra
 
@@ -398,8 +499,11 @@ new projective-action or Schur-multiplier convention.
 
 ### From TannakianCategories
 
+§§1.3 and 3.2 provide tensor-isomorphism torsors and the neutral
+fiber-functor gerbe, used in §2.3’s symmetric-twist coboundary argument.
 §4.4 provides characteristic-zero Schur/moderate-growth and super-fiber-functor
-existence. §4.1 here supplies the concrete finite reconstruction, enough-
+existence, used by §3.0’s semisimple triangular reconstruction and §4.1’s
+unconditional finite reconstruction. §4.1 here supplies the concrete finite reconstruction, enough-
 projectives argument and Chevalley consequence. Symmetric and ordinary
 monoidal fiber functors remain distinct.
 
@@ -416,26 +520,45 @@ retain those actual finite hypotheses.
 Reuse native Hopf objects, algebras, tensor products, group representations,
 exterior algebras, finite matrices, invariant submodules and linear duals.
 Missing finite-super-Kostant, minimal-support, finite-group-twist,
-nilpotent-exponential and parameter-isomorphism arguments are explicit
+finite-logarithm and parameter-isomorphism arguments are explicit
 targets above, not hidden assumptions or fake carriers.
+`Module.Basis.ExteriorAlgebra`, its disjoint/overlap multiplication
+lemmas and exterior grading are consumed through the exterior provider.
+`IsNilpotent.exp`, `IsNilpotent.exp_eq_sum`,
+`IsNilpotent.exp_add_of_commute`, `IsNilpotent.exp_mul_exp_neg_self`
+and `IsNilpotent.isUnit_exp` supply §2.4’s existing exponential API.
 
 ## References
 
-- Andruskiewitsch, Etingof, Gelaki, *Triangular Hopf Algebras With The
-  Chevalley Property*, [arXiv:math/0008232v2](https://arxiv.org/abs/math/0008232v2),
-  §§2–5, labels `kostantf`, `cores0`, `1a`, `cores`, `cores'`, `st`,
-  `chev`, `main`, `1`, `6` (super models, parity, twists and conditional classification).
-- Etingof, Gelaki, *Classification of Finite-Dimensional Triangular Hopf
-  Algebras With The Chevalley Property*, [arXiv:math/0101049v1](https://arxiv.org/abs/math/0101049v1),
-  §2, `ept`, `main1`, `p1`, `p2`, `p4`, `p5`; §3, `p6`
-  (septuples, construction, inverse and minimal-pointed criteria).
-- Etingof, Gelaki, *The classification of finite-dimensional triangular
-  Hopf algebras over an algebraically closed field of characteristic 0*,
-  [arXiv:math/0202258v3](https://arxiv.org/abs/math/0202258v3),
-  §§3–5, `c2`, `c3`, `main2`, `main3`, `main4`, `main6`, `main7`
-  (Deligne consequences, unconditional classification, finite symmetric realization).
-- Deligne, *Catégories tensorielles*, Moscow Mathematical Journal 2
-  (2002), 227–248. Its abstract theorem is the named supplier above.
-- EGNO, *Tensor Categories*, AMS 2015, §§8.3 and 9.9 for the Hopf
-  braiding/symmetric-category context. The original papers above are the
-  proof sources; this roadmap is not a nodewise transcription of the book.
+- **[AEG]** Andruskiewitsch, Etingof, Gelaki, *Triangular Hopf Algebras
+  With The Chevalley Property*, [arXiv:math/0008232v2](https://arxiv.org/abs/math/0008232v2):
+  Corollary 2.3.5, Theorem 3.1.1, Proposition 3.2.1, Theorem 3.3.1,
+  Corollaries 3.3.2–3.3.3, Proposition 3.4.1, Example 3.4.2,
+  Theorems 5.1.1 and 5.2.1, Lemma 5.3.2, Proposition 5.3.6 and
+  Remark 5.5.2.
+- **[EG-C]** Etingof, Gelaki, *Classification of Finite-Dimensional
+  Triangular Hopf Algebras With The Chevalley Property*,
+  [arXiv:math/0101049v1](https://arxiv.org/abs/math/0101049v1):
+  Definition 2.1, Theorem 2.2, Propositions 2.4–2.7 and 3.1,
+  and Remark 3.2.
+- **[EG-U]** Etingof, Gelaki, *The classification of finite-dimensional
+  triangular Hopf algebras over an algebraically closed field of
+  characteristic 0*, [arXiv:math/0202258v3](https://arxiv.org/abs/math/0202258v3):
+  Theorem 3.1, Corollary 3.2, Theorems 4.1, 4.3, 4.4, 4.6, 5.1
+  and 5.2, and Remark 5.3.
+- **[EG-S]** Etingof, Gelaki, *The Classification of Triangular
+  Semisimple and Cosemisimple Hopf Algebras Over an Algebraically
+  Closed Field*, International Mathematics Research Notices **5**
+  (2000), 223–234, [arXiv:math/9905168v1](https://arxiv.org/abs/math/9905168v1):
+  Theorem 3.1, Lemma 3.2, Corollary 3.3 and §4’s group-twist construction.
+- **[M]** Movshev, *Twisting in group algebras of finite groups*,
+  Functional Analysis and Its Applications **27** (1994), 240–244,
+  Proposition 5; the construction is also detailed in [EG-S] §4.
+- **[LR]** Larson, Radford, *Semisimple Cosemisimple Hopf Algebras*,
+  American Journal of Mathematics **110** (1988), 187–195.
+- Deligne, *Catégories tensorielles*, Moscow Mathematical Journal **2**
+  (2002), 227–248. Its abstract theorem is consumed through TannakianCategories.
+- **[EGNO]** Etingof, Gelaki, Nikshych, Ostrik, *Tensor Categories*,
+  AMS 2015: Corollary 7.12.24 for central-type projective data,
+  Proposition 9.9.28 for semisimple triangular classification, and
+  §§8.3 and 9.9 for Hopf braiding and symmetric-category context.
