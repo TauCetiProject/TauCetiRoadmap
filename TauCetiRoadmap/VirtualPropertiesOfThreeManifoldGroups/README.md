@@ -664,17 +664,17 @@ geometrically finite and finitely generated. Route:
   theorem without naming the hemiwallspace; this form is the one used here. It remains to show that
   each `P_i` acts cocompactly on `C*(P_i)`;
 - *which walls give hyperplanes of `C*(P_i)`.* By SurfaceSubgroupsOfHyperbolicThreeManifolds §11.8
-  (restrictions of the walls) and its §11.7, the restriction of any `Γ`-translate of one of the
-  walls to a coset `P_i b = b (b⁻¹P_i b)` is one-sided finite, or, up to finite Hausdorff distance,
-  a half-plane wall along a line in the direction `α_i` or `β_i`. Since `N_r(P_i)` is a finite union
-  of such cosets, each at bounded distance from `P_i`, the walls contributing both halfspaces to
-  `U*(P_i)` are exactly the translates of the walls of `H_{α,i}` and `H_{β,i}` whose stabilizers
-  meet `P_i` in an infinite subgroup; the walls of closed surfaces and the translates meeting `P_i`
-  trivially contribute one halfspace each, hence no hyperplane. The contributing translates of the
-  wall of one `H` correspond to cosets `γH` with `P_i ∩ γHγ⁻¹` infinite, which lie in finitely many
-  double cosets `P_i γ H` (RelativelyHyperbolicGroupsAndDehnFilling §6.2, finitely many
-  `H`-conjugacy classes of infinite peripheral intersections), so they fall into finitely many
-  `P_i`-orbits;
+  (restrictions of the walls, with GeometricallyFiniteKleinianGroups §§4.1, 4.3) and its §11.7, the
+  restriction of any `Γ`-translate of one of the walls to a coset `P_i b = b (b⁻¹P_i b)` is
+  one-sided finite, or, up to finite Hausdorff distance, a half-plane wall along a line in the
+  direction `α_i` or `β_i`. Since `N_r(P_i)` is a finite union of such cosets, each at bounded
+  distance from `P_i`, the walls contributing both halfspaces to `U*(P_i)` are exactly the
+  translates of the walls of `H_{α,i}` and `H_{β,i}` whose stabilizers meet `P_i` in an infinite
+  subgroup; the walls of closed surfaces and the translates meeting `P_i` trivially contribute one
+  halfspace each, hence no hyperplane. The contributing translates of the wall of one `H` correspond
+  to cosets `γH` with `P_i ∩ γHγ⁻¹` infinite, which lie in finitely many double cosets `P_i γ H`
+  (RelativelyHyperbolicGroupsAndDehnFilling §6.2, finitely many `H`-conjugacy classes of infinite
+  peripheral intersections), so they fall into finitely many `P_i`-orbits;
 - *product.* Every `α_i`-wall crosses every `β_i`-wall in `U*(P_i)`: the four intersections of
   their halfspaces contain quadrants between two non-parallel lines, of infinite diameter. Prove
   here the product lemma: if the walls of a wallspace split into two families with every wall of
@@ -695,7 +695,7 @@ geometrically finite and finitely generated. Route:
 
 *Needs:* §§2.1, 2.2; SurfaceSubgroupsOfHyperbolicThreeManifolds §§7.1, 7.2, 7.3, 11.7, 11.8;
 RelativelyHyperbolicGroupsAndDehnFilling §§6.2, 12.1, 12.3; CATZeroCubeComplexes §§4.2, 6.2, 6.3,
-7.1, 8.1, 9.1, 10.2; GeometricallyFiniteKleinianGroups §4.3.
+7.1, 8.1, 9.1, 10.2; GeometricallyFiniteKleinianGroups §§4.1, 4.3.
 
 **Checks.**
 
