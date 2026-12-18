@@ -117,10 +117,7 @@ Chapman, *Lectures on Hilbert Cube Manifolds*): for every Q-manifold `M`, the pr
 
 Targets:
 
-- for every open `U ⊆ Q`, the projection `U × Q → U` is a near-homeomorphism: the homeomorphisms
-  are reindexings of the coordinates of `Q × Q` that leave the first `k` coordinates of the first
-  factor in place, with `k` chosen by a continuous function on `U` tending to infinity at the
-  frontier of `U`;
+- for every open `U ⊆ Q`, the projection `U × Q → U` is a near-homeomorphism;
 - the stability theorem, by gluing the local statement over a locally finite cover with the
   inductive convergence criterion (CellLikeMapsAndNearHomeomorphisms §1.2), or by Bing's
   shrinking criterion (CellLikeMapsAndNearHomeomorphisms §1.3) applied to the projection;
@@ -210,8 +207,10 @@ Define the disjoint cells property as in the Conventions and prove the API, for 
 ### 2.2 Z-embeddings in ANRs with the disjoint cells property
 
 Let `X` be a locally compact separable ANR. Prove that the following are equivalent (Toruńczyk,
-*On CE-images of the Hilbert cube and characterization of Q-manifolds*; van Mill,
-*Infinite-Dimensional Topology*, Chapter 7, section "The Disjoint-Cells Property").
+*On CE-images of the Hilbert cube and characterization of Q-manifolds*, §2: Theorem 1, p. 34, with
+Remarks 2 and 3 and the proof of Remark 3, p. 36, for the equivalence of 1 and 3, and Lemma 1,
+p. 34, for the passage from cubes to compacta in 3; van Mill, *Infinite-Dimensional Topology*,
+Chapter 7, section "The Disjoint-Cells Property").
 
 1. `X` has the disjoint cells property.
 2. For every compact metrizable space `K`, every continuous `f : K → X` and every open cover `𝒰`
@@ -386,11 +385,11 @@ from a Q-manifold onto `X`.
    ANR `X` is the image of a compact Q-manifold under a cell-like map. Route: let `f : Q → C(X)` be
    the cell-like map of item 3 onto the cone; by item 2 `M(f)` is homeomorphic to `Q`, and `C(X)`
    is a Z-set in it by item 1. By item 5 (first part, for the resolution `f`) the double
-   `M(f) ∪_{C(X)} M(f)` is a Q-manifold factor. Slit it along `X × [1/2, 1] ⊆ C(X)`; away from
+   `M(f) ∪_{C(X)} M(f)` is a Q-manifold factor. Slit it along `X × [0, 1/2] ⊆ C(X)`; away from
    `X × {1/2}` the slit space is locally the double, and the homeomorphism extension theorem in
-   `M(f) ≅ Q` (HilbertCubeAndZSets §3.1) applied to the reflection of `X × [1/2, 1]` about
-   `X × {3/4}` moves `X × {1/2}` to `X × {1}`, so the slit space, the union of two copies of `M(f)`
-   along `X × [1/2, 1]`, is a Q-manifold factor. Item 5 (second part) resolves `X × [1/2, 1]`, and
+   `M(f) ≅ Q` (HilbertCubeAndZSets §3.1) applied to the reflection of `X × [0, 1/2]` about
+   `X × {1/4}` moves `X × {1/2}` to `X × {0}`, so the slit space, the union of two copies of `M(f)`
+   along `X × [0, 1/2]`, is a Q-manifold factor. Item 5 (second part) resolves `X × [0, 1/2]`, and
    composing with the projection resolves `X`.
 7. **Edwards's theorem for compact ANRs.** For every compact ANR `X`, the product `X × Q` is a
    Q-manifold. Proof: by item 6 there is a cell-like `f : M → X` with `M` a compact Q-manifold;
@@ -472,9 +471,9 @@ Corollaries, each a target.
 
 Prove **Toruńczyk's characterisation of the Hilbert cube**: a compact metrizable space is
 homeomorphic to `Q` if and only if it is an absolute retract with the disjoint cells property
-(Toruńczyk, the same paper, Theorem 1 and Remark 3 combined with Chapman's theorem that
-contractible Q-manifolds are homeomorphic to `Q`, item (E) of its §1; van Mill,
-*Infinite-Dimensional Topology*, Corollary 7.8.4).
+(Toruńczyk, the same paper, Theorem 1 and Remark 3 combined with Chapman's theorem that compact
+contractible Q-manifolds are homeomorphic to `Q`, item (E) of its §1, p. 34, which omits the
+compactness hypothesis; van Mill, *Infinite-Dimensional Topology*, Corollary 7.8.4).
 
 Proof from the earlier layers: `Q` is an AR (HilbertCubeAndZSets §1.1) with the property (§2.1).
 Conversely a compact AR `X` with the property is a Q-manifold by §5.1, it is compact and

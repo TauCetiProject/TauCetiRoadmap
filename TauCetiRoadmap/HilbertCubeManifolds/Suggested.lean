@@ -1,65 +1,123 @@
 module
 
 public import Mathlib
-public import TauCetiRoadmap.AbsoluteRetractsAndExtensors.Suggested
-public import TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms.Suggested
-public import TauCetiRoadmap.HilbertCubeAndZSets.Suggested
+public import TauCeti.Topology.Homotopy.MappingCylinder
 
 /-!
 # Hilbert cube manifolds and the characterisation of the Hilbert cube: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-principal definitions and headline theorems against the pinned Mathlib, every theorem with `sorry`;
-every definition has a real body. The README's remaining targets, API lists, routes and Checks are
-not restated, and the forms below are suggestions, not an exhaustive checklist.
+headline theorems against the pinned Mathlib and Tau Ceti, every theorem with `sorry`, together with
+the definitions their statements need, each with a real body. The README's remaining targets, API
+lists, routes and Checks are not restated, and the forms below are suggestions, not an exhaustive
+checklist. No headline theorem of the README's summary lacks a carrier at the pins.
 
-A Q-manifold is a second countable Hausdorff space `M` with a `ChartedSpace HilbertCube M`
-structure. ANRs and control by open covers are those of the AbsoluteRetractsAndExtensors roadmap,
-near-homeomorphisms and cell-like maps those of the CellLikeMapsAndNearHomeomorphisms roadmap, and
-the Hilbert cube and Z-sets those of the HilbertCubeAndZSets roadmap, imported from their
-`Suggested.lean` files.
+The Hilbert cube `Q` is `ℕ → unitInterval`, and a Q-manifold is a second countable Hausdorff space
+`M` with a `ChartedSpace (ℕ → unitInterval) M` structure. ANRs, ARs, open covers and closeness are
+those of the AbsoluteRetractsAndExtensors roadmap (Conventions and §1.1), near-homeomorphisms and
+cell-like maps those of the CellLikeMapsAndNearHomeomorphisms roadmap (§§1.1, 3.1, 3.2), and Z-sets
+those of the HilbertCubeAndZSets roadmap (Conventions): the definitions below repeat the definitions
+of those READMEs so that the statements here can be written. Mapping cylinders are
+`TauCeti.MappingCylinder`, and the cone over `X` is the mapping cylinder of the map from `X` to a
+point.
 -/
 
 @[expose] public section
 
-universe u
+universe u v
 
 namespace TauCetiRoadmap.HilbertCubeManifolds
 
 open Set Topology TopologicalSpace unitInterval
-open TauCetiRoadmap.AbsoluteRetractsAndExtensors
-open TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms
-open TauCetiRoadmap.HilbertCubeAndZSets
+
+/-! ## Conventions: the notions of the supplier roadmaps -/
+
+/-- An absolute neighbourhood retract (AbsoluteRetractsAndExtensors, Conventions and §1.1): a
+metrizable space `X` such that for every closed embedding `e : X → Z` into a metrizable space there
+are an open set `U ⊇ range e` and a continuous `r : U → X` with `r (e x) = x` for all `x`. The empty
+space is an ANR. -/
+def IsAbsoluteNeighborhoodRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ (U : Set Z) (r : C(U, X)), IsOpen U ∧ ∀ x, ∃ h : e x ∈ U, r ⟨e x, h⟩ = x
+
+/-- An absolute retract (AbsoluteRetractsAndExtensors, Conventions and §1.1): a metrizable space
+`X` such that for every closed embedding `e : X → Z` into a metrizable space there is a continuous
+`r : Z → X` with `r (e x) = x` for all `x`. An absolute retract is nonempty. -/
+def IsAbsoluteRetract (X : Type u) [TopologicalSpace X] : Prop :=
+  MetrizableSpace X ∧
+    ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
+      ∃ r : C(Z, X), ∀ x, r (e x) = x
+
+/-- An open cover of `Y`, as a set of open sets whose union is `Y` (AbsoluteRetractsAndExtensors,
+Conventions). -/
+def IsOpenCoverSet {Y : Type*} [TopologicalSpace Y] (𝒰 : Set (Set Y)) : Prop :=
+  (∀ U ∈ 𝒰, IsOpen U) ∧ ⋃₀ 𝒰 = univ
+
+/-- Two maps into `Y` are `𝒰`-close when at every point their values lie in a common member of `𝒰`
+(AbsoluteRetractsAndExtensors, Conventions). -/
+def CoverClose {T Y : Type*} (𝒰 : Set (Set Y)) (f g : T → Y) : Prop :=
+  ∀ t, ∃ U ∈ 𝒰, f t ∈ U ∧ g t ∈ U
+
+/-- A near-homeomorphism (CellLikeMapsAndNearHomeomorphisms §1.1): a map that is `𝒰`-close to a
+homeomorphism for every open cover `𝒰` of its target. -/
+def IsNearHomeomorph {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) : Prop :=
+  ∀ 𝒰 : Set (Set Y), IsOpenCoverSet 𝒰 → ∃ h : X ≃ₜ Y, CoverClose 𝒰 h f
+
+/-- A cell-like compactum (CellLikeMapsAndNearHomeomorphisms §3.1): a nonempty compact metrizable
+space every map of which into an ANR is null-homotopic. -/
+def IsCellLike (K : Type u) [TopologicalSpace K] : Prop :=
+  Nonempty K ∧ CompactSpace K ∧ MetrizableSpace K ∧
+    ∀ (P : Type u) [TopologicalSpace P], IsAbsoluteNeighborhoodRetract P →
+      ∀ f : C(K, P), f.Nullhomotopic
+
+/-- A cell-like map (CellLikeMapsAndNearHomeomorphisms §3.2): a proper surjection all of whose
+fibres are cell-like. -/
+structure IsCellLikeMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) : Prop where
+  isProperMap : IsProperMap f
+  surjective : Function.Surjective f
+  isCellLike_fiber : ∀ y, IsCellLike (f ⁻¹' {y})
+
+/-- A Z-set (HilbertCubeAndZSets, Conventions): a closed set `A` such that for every open cover `𝒰`
+the identity is `𝒰`-close to a map into the complement of `A`. -/
+def IsZSet {X : Type u} [TopologicalSpace X] (A : Set X) : Prop :=
+  IsClosed A ∧ ∀ 𝒰 : Set (Set X), IsOpenCoverSet 𝒰 →
+    ∃ f : C(X, X), (∀ x, f x ∉ A) ∧ CoverClose 𝒰 f id
+
+/-- A Z-embedding (HilbertCubeAndZSets, Conventions): a closed embedding whose range is a Z-set. -/
+def IsZEmbedding {K : Type v} {X : Type u} [TopologicalSpace K] [TopologicalSpace X]
+    (e : K → X) : Prop :=
+  IsClosedEmbedding e ∧ IsZSet (range e)
 
 /-! ## Layer 1: Hilbert cube manifolds -/
 
 section Manifolds
 
 variable {M : Type u} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
-  [ChartedSpace HilbertCube M]
+  [ChartedSpace (ℕ → unitInterval) M]
 
 /-- README 1.1: a Q-manifold is an ANR. -/
 theorem isAbsoluteNeighborhoodRetract_of_chartedSpace_hilbertCube :
     IsAbsoluteNeighborhoodRetract M := by
   sorry
 
-/-- README 1.2, the stability theorem: the projection `M × Q → M` is a near-homeomorphism. -/
+/-- README 1.2, the stability theorem: the projection `M × Q → M` is a near-homeomorphism; in
+particular `M × Q` is homeomorphic to `M`. -/
 theorem isNearHomeomorph_fst_prod_hilbertCube :
-    IsNearHomeomorph (ContinuousMap.fst : C(M × HilbertCube, M)) := by
+    IsNearHomeomorph (ContinuousMap.fst : C(M × (ℕ → unitInterval), M)) := by
   sorry
 
-/-- README 1.2: `M × Q` is homeomorphic to `M`. -/
-theorem nonempty_homeomorph_prod_hilbertCube : Nonempty (M × HilbertCube ≃ₜ M) := by
-  sorry
-
-/-- README 1.3, Z-set unknotting: a homeomorphism between Z-sets joined to the inclusion by a
-sufficiently small homotopy extends to a homeomorphism close to the identity. -/
+/-- README 1.3, Z-set unknotting: for every open cover `𝒰` there is an open cover `𝒱` such that a
+homeomorphism between Z-sets that is joined to the inclusion by a `𝒱`-homotopy extends to a
+homeomorphism of `M` that is `𝒰`-close to the identity. -/
 theorem exists_cover_forall_exists_homeomorph_extension {𝒰 : Set (Set M)}
     (h𝒰 : IsOpenCoverSet 𝒰) :
     ∃ 𝒱 : Set (Set M), IsOpenCoverSet 𝒱 ∧
       ∀ (A B : Set M) (h : A ≃ₜ B), IsZSet A → IsZSet B →
-        CoverHomotopic 𝒱 (⟨fun a : A => (a : M), by fun_prop⟩ : C(A, M))
-          ⟨fun a : A => (h a : M), by fun_prop⟩ →
+        (∃ H : ContinuousMap.Homotopy (⟨fun a : A => (a : M), by fun_prop⟩ : C(A, M))
+            ⟨fun a : A => (h a : M), by fun_prop⟩, ∀ a, ∃ V ∈ 𝒱, ∀ s, H (s, a) ∈ V) →
         ∃ H : M ≃ₜ M, (∀ a : A, H a = h a) ∧ CoverClose 𝒰 H id := by
   sorry
 
@@ -84,15 +142,15 @@ def HasDisjointCells (X : Type u) [TopologicalSpace X] : Prop :=
 /-- README 2.1: the Hilbert cube form of the disjoint cells property. -/
 theorem hasDisjointCells_iff_hilbertCube (X : Type u) [TopologicalSpace X] [MetrizableSpace X] :
     HasDisjointCells X ↔
-      ∀ (f g : C(HilbertCube, X)) (𝒰 : Set (Set X)), IsOpenCoverSet 𝒰 →
-        ∃ f' g' : C(HilbertCube, X),
+      ∀ (f g : C(ℕ → unitInterval, X)) (𝒰 : Set (Set X)), IsOpenCoverSet 𝒰 →
+        ∃ f' g' : C(ℕ → unitInterval, X),
           CoverClose 𝒰 f' f ∧ CoverClose 𝒰 g' g ∧ Disjoint (range f') (range g') := by
   sorry
 
 /-- README 2.1: the product of a metrizable space with the Hilbert cube has the disjoint cells
 property. -/
 theorem hasDisjointCells_prod_hilbertCube (X : Type u) [TopologicalSpace X] [MetrizableSpace X] :
-    HasDisjointCells (X × HilbertCube) := by
+    HasDisjointCells (X × (ℕ → unitInterval)) := by
   sorry
 
 /-- README 2.2: in a locally compact separable ANR with the disjoint cells property, maps of
@@ -109,31 +167,51 @@ theorem hasDisjointCells_iff_forall_exists_isZEmbedding {X : Type u} [Topologica
 /-- README 3.1, Toruńczyk's approximation theorem: a cell-like map from a Q-manifold onto a locally
 compact ANR with the disjoint cells property is a near-homeomorphism. -/
 theorem IsCellLikeMap.isNearHomeomorph {M X : Type u} [TopologicalSpace M] [T2Space M]
-    [SecondCountableTopology M] [ChartedSpace HilbertCube M] [TopologicalSpace X]
-    [LocallyCompactSpace X] [SecondCountableTopology X] (hX : IsAbsoluteNeighborhoodRetract X)
-    (hd : HasDisjointCells X) (f : C(M, X)) (hf : IsCellLikeMap f) : IsNearHomeomorph f := by
+    [SecondCountableTopology M] [ChartedSpace (ℕ → unitInterval) M] [TopologicalSpace X]
+    [LocallyCompactSpace X] [SecondCountableTopology X] {f : C(M, X)} (hf : IsCellLikeMap f)
+    (hX : IsAbsoluteNeighborhoodRetract X) (hd : HasDisjointCells X) : IsNearHomeomorph f := by
   sorry
 
 /-! ## Layer 4: products with the Hilbert cube -/
+
+/-- README 4.2, item 2, the manifold mapping cylinder theorem: the mapping cylinder of a cell-like
+map from a Q-manifold onto a locally compact separable ANR is homeomorphic to that Q-manifold, and
+is therefore a Q-manifold. -/
+theorem nonempty_homeomorph_mappingCylinder {M X : Type u} [TopologicalSpace M] [T2Space M]
+    [SecondCountableTopology M] [ChartedSpace (ℕ → unitInterval) M] [TopologicalSpace X]
+    [LocallyCompactSpace X] [SecondCountableTopology X] (hX : IsAbsoluteNeighborhoodRetract X)
+    {f : C(M, X)} (hf : IsCellLikeMap f) : Nonempty (M ≃ₜ TauCeti.MappingCylinder f) := by
+  sorry
+
+/-- README 4.2, item 3, Miller's cone theorem: the cone over a compact ANR, the mapping cylinder of
+its map to a point, is the image of the Hilbert cube under a cell-like map. -/
+theorem exists_isCellLikeMap_mappingCylinder_const {X : Type u} [TopologicalSpace X]
+    [CompactSpace X] (hX : IsAbsoluteNeighborhoodRetract X) :
+    ∃ f : C(ℕ → unitInterval,
+        TauCeti.MappingCylinder (ContinuousMap.const X (PUnit.unit : PUnit.{u + 1}))),
+      IsCellLikeMap f := by
+  sorry
 
 /-- README 4.2, item 6, West's resolution theorem: every compact ANR is the image of a compact
 Q-manifold under a cell-like map. -/
 theorem exists_isCellLikeMap_of_compactSpace {X : Type u} [TopologicalSpace X] [CompactSpace X]
     (hX : IsAbsoluteNeighborhoodRetract X) :
     ∃ (M : Type u) (_ : TopologicalSpace M) (_ : T2Space M) (_ : SecondCountableTopology M)
-      (_ : CompactSpace M) (_ : ChartedSpace HilbertCube M) (f : C(M, X)), IsCellLikeMap f := by
+      (_ : CompactSpace M) (_ : ChartedSpace (ℕ → unitInterval) M) (f : C(M, X)),
+      IsCellLikeMap f := by
   sorry
 
 /-- README 4.2, item 7, Edwards's theorem for compact ANRs: the product of a compact ANR with the
 Hilbert cube is a Q-manifold. -/
 theorem nonempty_chartedSpace_prod_hilbertCube {X : Type u} [TopologicalSpace X] [CompactSpace X]
     (hX : IsAbsoluteNeighborhoodRetract X) :
-    Nonempty (ChartedSpace HilbertCube (X × HilbertCube)) := by
+    Nonempty (ChartedSpace (ℕ → unitInterval) (X × (ℕ → unitInterval))) := by
   sorry
 
 /-- README 4.2, item 8: the product of a compact AR with the Hilbert cube is the Hilbert cube. -/
 theorem nonempty_homeomorph_prod_hilbertCube_of_isAbsoluteRetract {X : Type u} [TopologicalSpace X]
-    [CompactSpace X] (hX : IsAbsoluteRetract X) : Nonempty (X × HilbertCube ≃ₜ HilbertCube) := by
+    [CompactSpace X] (hX : IsAbsoluteRetract X) :
+    Nonempty (X × (ℕ → unitInterval) ≃ₜ (ℕ → unitInterval)) := by
   sorry
 
 /-! ## Layer 5: the characterisation theorems -/
@@ -141,12 +219,12 @@ theorem nonempty_homeomorph_prod_hilbertCube_of_isAbsoluteRetract {X : Type u} [
 /-- README 5.1, Toruńczyk's characterisation of compact Q-manifolds. -/
 theorem nonempty_chartedSpace_hilbertCube_iff {X : Type u} [TopologicalSpace X] [CompactSpace X]
     (hX : IsAbsoluteNeighborhoodRetract X) :
-    Nonempty (ChartedSpace HilbertCube X) ↔ HasDisjointCells X := by
+    Nonempty (ChartedSpace (ℕ → unitInterval) X) ↔ HasDisjointCells X := by
   sorry
 
 /-- README 5.2, Toruńczyk's characterisation of the Hilbert cube. -/
 theorem nonempty_homeomorph_hilbertCube_iff {X : Type u} [TopologicalSpace X] [CompactSpace X] :
-    Nonempty (X ≃ₜ HilbertCube) ↔ IsAbsoluteRetract X ∧ HasDisjointCells X := by
+    Nonempty (X ≃ₜ (ℕ → unitInterval)) ↔ IsAbsoluteRetract X ∧ HasDisjointCells X := by
   sorry
 
 /-- README 5.2, the characterisation of the Hilbert cube stated in Mathlib's vocabulary alone: a
@@ -168,7 +246,7 @@ theorem nonempty_homeomorph_nat_unitInterval {X : Type} [MetricSpace X] [Compact
 Hilbert cube. -/
 theorem nonempty_homeomorph_pi_hilbertCube {X : ℕ → Type u} [∀ n, TopologicalSpace (X n)]
     [∀ n, CompactSpace (X n)] [∀ n, Nontrivial (X n)] (hX : ∀ n, IsAbsoluteRetract (X n)) :
-    Nonempty ((∀ n, X n) ≃ₜ HilbertCube) := by
+    Nonempty ((∀ n, X n) ≃ₜ (ℕ → unitInterval)) := by
   sorry
 
 /-- README 6.2, Keller's theorem: an infinite-dimensional compact metrizable convex subset of a
@@ -177,7 +255,19 @@ theorem nonempty_homeomorph_hilbertCube_of_convex {E : Type u} [AddCommGroup E] 
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E]
     [T2Space E] {K : Set E} (hK : IsCompact K) (hconv : Convex ℝ K) [MetrizableSpace K]
     (hdim : ¬ ∃ S : Submodule ℝ E, FiniteDimensional ℝ S ∧ K ⊆ S) :
-    Nonempty (K ≃ₜ HilbertCube) := by
+    Nonempty (K ≃ₜ (ℕ → unitInterval)) := by
+  sorry
+
+/-- README 6.3: the cone over the Hilbert cube, the mapping cylinder of its map to a point, is
+homeomorphic to the Hilbert cube. -/
+theorem nonempty_homeomorph_mappingCylinder_const_hilbertCube :
+    Nonempty (TauCeti.MappingCylinder
+      (ContinuousMap.const (ℕ → unitInterval) (PUnit.unit : PUnit.{1})) ≃ₜ (ℕ → unitInterval)) := by
+  sorry
+
+/-- README 6.3: the Hilbert cube with a point removed is homeomorphic to `Q × [0, 1)`. -/
+theorem nonempty_homeomorph_compl_singleton (p : ℕ → unitInterval) :
+    Nonempty (({p}ᶜ : Set (ℕ → unitInterval)) ≃ₜ (ℕ → unitInterval) × Ico (0 : ℝ) 1) := by
   sorry
 
 end TauCetiRoadmap.HilbertCubeManifolds
