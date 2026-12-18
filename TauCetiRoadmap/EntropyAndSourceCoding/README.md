@@ -227,7 +227,9 @@ Conversely, under that injectivity every term vanishes.
 
 *Needs:* 1.1 (relabelling by a map injective on the values of the label, nonnegativity of
 conditional entropy);
-ProbabilisticAndMetricNumberTheory §5.1a (the chain rule).
+ProbabilisticAndMetricNumberTheory §5.1a (the chain rule); Tau Ceti
+`TauCeti.labelEntropy_le_labelEntropy_pair`, `TauCeti.labelEntropy_comp_of_injective` (the
+inequality, for `TauCeti.labelEntropy`).
 
 ### Examples
 
