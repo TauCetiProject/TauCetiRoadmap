@@ -775,12 +775,38 @@ assembled here. Route:
   §4.1 such a submanifold of a Seifert JS pair or an `I`-pair is itself a Seifert JS pair or an
   `I`-pair, which a simple piece is not.
 
+Prove that the complementary pieces are **pared acylindrical relative to their frontier**. Let `C`
+be a component of the closure of `M ∖ Σ`, `P_C` its frontier in `M` (essential annuli and tori, and
+inner boundaries of collars), and `R_C = C ∩ ∂M`, with the pattern induced from `m` (§1.4). Then:
+- every incompressible annulus in `C` with both boundary circles in `P_C` is parallel into `P_C`;
+- every incompressible annulus in `C` with one boundary circle in `P_C` and one in `R_C` (a *mixed*
+  annulus) is parallel, relative to the pattern, into `P_C ∪ R_C`, that is, cobounds with an
+  annulus of `P_C ∪ R_C` meeting `∂P_C` in one circle a solid torus in which it is parallel;
+- no component of `R_C` is an annulus with boundary in `∂P_C`;
+- together with the simplicity of `C` (atoroidal, acylindrical relative to `R_C`, neither a
+  Seifert JS pair nor an `I`-pair), `(C, P_C)` is a pared manifold in the sense of §1.5 with
+  `R_C` incompressible, and is pared acylindrical.
+This is Johannson's statement that the complementary pieces of the characteristic submanifold,
+with their induced boundary patterns, are simple (LNM 761); the statement number was not checked.
+Route: maximality of `Σ`. An annulus `E` of the first or second kind that is not parallel into
+`P_C ∪ R_C` has its boundary circles parallel to the cores of the frontier annuli it meets (they are
+essential there). For an adjacent Seifert component the circles `∂E` are fibres, and a regular
+neighbourhood of `E` together with that component is a Seifert JS pair; for an adjacent `I`-pair,
+`E` together with the frontier annuli it meets yields an essential annulus or torus of `M` meeting
+`C`, whose regular neighbourhood is a Seifert JS pair (§4.3 for products over annuli). Either way
+an essential JS pair arises that is not isotopic into `Σ`, its part in `C` not being so, against
+the embedded enclosing theorem above. An
+annulus component `Q` of `R_C` with `∂Q ⊂ ∂P_C` gives, pushed into `C`, an annulus of the first
+kind, so it is parallel into `P_C`, and then `C` is the product region between them, a JS pair,
+against simplicity. The case analysis by the type of the adjacent components is written out here
+following Johannson's maximality argument, not taken from a stated lemma.
+
 **Checks.**
 - *A JSJ torus.* For a closed `M` with one JSJ torus `T` separating two hyperbolic pieces, `T` is
   carried onto the frontier of the product component `T × [0, 1]` of `Σ`; the isotopy cannot carry
   `T` into a simple piece.
 
-*Needs:* §§2.1, 4.1, 4.2, 6.2.
+*Needs:* §§1.5, 2.1, 4.1–4.3, 6.2.
 
 ### 6.4 The characteristic submanifold relative to an incompressible boundary
 
