@@ -1824,8 +1824,8 @@ The following belong elsewhere.
 - G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
   1978: X.2.2, cited by HW for the group completion lemma.
 - V. Voevodsky, *Motivic cohomology with `ℤ/2`-coefficients*, Publ. Math. IHÉS 98 (2003),
-  59–104: Theorem 2.11 (the collapse map), §3 (Margolis homology), Theorem 10.2 (Adem relations
-  for `ℓ = 2`).
+  59–104: Theorem 2.11 (the collapse map), cited through HW Theorem 13.18. The Adem relations
+  for `ℓ = 2` are Theorem 10.2 of *Reduced power operations*.
 - V. Voevodsky, *Motivic Eilenberg–MacLane spaces*, Publ. Math. IHÉS 112 (2010), 1–99;
   [arXiv:0805.4432](https://arxiv.org/abs/0805.4432), numbering of the arXiv version: Theorem 2.58
   (the `ℓ`-th symmetric power of `𝕃ⁿ` over a perfect field of characteristic `≠ ℓ`), Lemma 2.75
