@@ -192,4 +192,53 @@ theorem covariance_eq_zero_alongX_alongY {d : ℕ}
     ω (star (fluctuation ω (alongX (a i))) * fluctuation ω (alongY (b k))) = 0 := by
   sorry
 
+/-! ## Layer 6: Formally self-adjoint operators with domain -/
+
+section Domain
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- The real part of `⟪ψ, A ψ⟫` for `ψ` in the domain of `A`. -/
+noncomputable def domainExpectation (A : E →ₗ.[ℂ] E) (ψ : E) (hψ : ψ ∈ A.domain) : ℝ :=
+  (⟪ψ, A ⟨ψ, hψ⟩⟫_ℂ).re
+
+/-- The vector `A ψ - ⟪ψ, A ψ⟫.re • ψ`. -/
+noncomputable def domainCentered (A : E →ₗ.[ℂ] E) (ψ : E) (hψ : ψ ∈ A.domain) : E :=
+  A ⟨ψ, hψ⟩ - (domainExpectation A ψ hψ : ℂ) • ψ
+
+/-- The norm of `domainCentered A ψ`. -/
+noncomputable def domainStddev (A : E →ₗ.[ℂ] E) (ψ : E) (hψ : ψ ∈ A.domain) : ℝ :=
+  ‖domainCentered A ψ hψ‖
+
+/-- `README.md`, Layer 6, `6.1`: for `A` formally self-adjoint, `⟪ψ, A ψ⟫` is real. -/
+theorem inner_self_apply_eq_ofReal_domainExpectation {A : E →ₗ.[ℂ] E}
+    (hA : A.IsFormalAdjoint A) (ψ : E) (hψ : ψ ∈ A.domain) :
+    ⟪ψ, A ⟨ψ, hψ⟩⟫_ℂ = ((domainExpectation A ψ hψ : ℝ) : ℂ) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.2`: **Robertson–Schrödinger for operators with domain.** -/
+theorem robertson_schrodinger_le_domain {A B : E →ₗ.[ℂ] E}
+    (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) (a b : ℝ) {ψ : E}
+    (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)
+    (hAB : B ⟨ψ, hψB⟩ ∈ A.domain) (hBA : A ⟨ψ, hψA⟩ ∈ B.domain) :
+    ((1 / 2 : ℝ) * ‖⟪ψ, A ⟨B ⟨ψ, hψB⟩, hAB⟩ - B ⟨A ⟨ψ, hψA⟩, hBA⟩⟫_ℂ‖) ^ 2 +
+        (⟪A ⟨ψ, hψA⟩ - (a : ℂ) • ψ, B ⟨ψ, hψB⟩ - (b : ℂ) • ψ⟫_ℂ).re ^ 2 ≤
+      (‖A ⟨ψ, hψA⟩ - (a : ℂ) • ψ‖ * ‖B ⟨ψ, hψB⟩ - (b : ℂ) • ψ‖) ^ 2 := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.3`: the instance `a = domainExpectation A ψ`,
+`b = domainExpectation B ψ`. -/
+theorem robertson_schrodinger_domainExpectation_le {A B : E →ₗ.[ℂ] E}
+    (hA : A.IsFormalAdjoint A) (hB : B.IsFormalAdjoint B) {ψ : E}
+    (hψA : ψ ∈ A.domain) (hψB : ψ ∈ B.domain)
+    (hAB : B ⟨ψ, hψB⟩ ∈ A.domain) (hBA : A ⟨ψ, hψA⟩ ∈ B.domain) :
+    ((1 / 2 : ℝ) * ‖⟪ψ, A ⟨B ⟨ψ, hψB⟩, hAB⟩ - B ⟨A ⟨ψ, hψA⟩, hBA⟩⟫_ℂ‖) ^ 2 +
+        (⟪domainCentered A ψ hψA, domainCentered B ψ hψB⟫_ℂ).re ^ 2 ≤
+      (domainStddev A ψ hψA * domainStddev B ψ hψB) ^ 2 := by
+  sorry
+
+end Domain
+
 end TauCetiRoadmap.StateDimensionalUncertaintyOnStarAlgebras

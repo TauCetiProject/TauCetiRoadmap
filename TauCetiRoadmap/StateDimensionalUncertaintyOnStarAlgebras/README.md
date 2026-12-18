@@ -1,6 +1,6 @@
 # Roadmap: State dimensional uncertainty on star algebras
 
-**Summary.** This roadmap builds, over `Mathlib`, the covariance matrix `Σ` and the bracket matrix `Ω` of a state `ω` on a unital `*`-algebra `A` over `ℂ`, and proves `|det Ω| ≤ det Σ` for every finite family of self-adjoint elements. It then adds the invariance of `Σ + iΩ` under a group of `*`-automorphisms fixing `ω`, and Schur's lemma for covariances. It specializes to `A = M_d(ℂ)` and to the cube `M_d(ℂ) ⊗ M_d(ℂ) ⊗ M_d(ℂ)` with its three factors, where `Ω` is block diagonal and Schur's lemma applies once per factor.
+**Summary.** This roadmap builds, over `Mathlib`, the covariance matrix `Σ` and the bracket matrix `Ω` of a state `ω` on a unital `*`-algebra `A` over `ℂ`, and proves `|det Ω| ≤ det Σ` for every finite family of self-adjoint elements. It then adds the invariance of `Σ + iΩ` under a group of `*`-automorphisms fixing `ω`, and Schur's lemma for covariances. It specializes to `A = M_d(ℂ)` and to the cube `M_d(ℂ) ⊗ M_d(ℂ) ⊗ M_d(ℂ)` with its three factors, where `Ω` is block diagonal and Schur's lemma applies once per factor. Finally it proves the Robertson–Schrödinger inequality for formally self-adjoint operators with domain on a complex inner product space.
 
 ## Conventions
 
@@ -8,6 +8,7 @@
 - **Fluctuation.** `fluctuation ω x = x - ω x • 1`. Witness: `fluctuation ω 1 = 0`.
 - **Covariance and bracket matrices.** For `a : ι → A`, `covarianceMatrix ω a i j = (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).re` and `bracketMatrix ω a i j = (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).im`, both `Matrix ι ι ℝ`. Witness: for `A = ℂ` and `a = fun _ => 1` both are `0`.
 - **Cube.** `Cube d = Fin d × Fin d × Fin d`, `MatAlg d = Matrix (Fin d) (Fin d) ℂ`, and `alongX x = x ⊗ₖ (1 ⊗ₖ 1)`, `alongY x = 1 ⊗ₖ (x ⊗ₖ 1)`, `alongZ x = 1 ⊗ₖ (1 ⊗ₖ x)`, using `Matrix.kroneckerMap` (`⊗ₖ`). Witness: `alongX 1 = 1`.
+- **Operators with domain.** For `A : E →ₗ.[ℂ] E` on a complex inner product space `E` and `ψ ∈ A.domain`, `domainExpectation A ψ = (⟪ψ, A ψ⟫).re`, `domainCentered A ψ = A ψ - domainExpectation A ψ • ψ`, and `domainStddev A ψ = ‖domainCentered A ψ‖`. Witness: for `A = 0` on its full domain, `domainExpectation A ψ = 0` and `domainStddev A ψ = 0`.
 
 ## Layer 1: A matrix lemma
 
@@ -85,9 +86,30 @@ Let `G₁ × G₂ × G₃` act on `Matrix (Cube d) (Cube d) ℂ` by conjugation 
 *Proof sketch:* extend `ρ` to `G₁ × G₂ × G₃` through the first projection and `π` through the second; the two extensions are irreducible and inequivalent unless both are trivial one-dimensional; apply 3.3.
 *Needs:* 3.3, 5.1; Mathlib `Representation.IsIrreducible`.
 
+## Layer 6: Formally self-adjoint operators with domain
+
+Here `A B : E →ₗ.[ℂ] E` are `LinearPMap`s with `A.IsFormalAdjoint A` and `B.IsFormalAdjoint B`, and `ψ` lies in `A.domain`, `B.domain`, and the domains of `A ∘ B` and `B ∘ A` at `ψ`.
+
+### 6.1 Reality (`inner_self_apply_eq_ofReal_domainExpectation`)
+
+Prove `⟪ψ, A ψ⟫ = (domainExpectation A ψ : ℂ)`; that is, `Im ⟪ψ, A ψ⟫ = 0`.
+*Needs:* Mathlib `LinearPMap.IsFormalAdjoint`; and the identity `⟪ψ, A ψ⟫ = conj ⟪A ψ, ψ⟫` from formal adjointness.
+
+### 6.2 The inequality with real shifts (`robertson_schrodinger_le_domain`)
+
+For real `a b`, prove
+`((1/2) * ‖⟪ψ, (A B - B A) ψ⟫‖)² + (Re ⟪(A - a) ψ, (B - b) ψ⟫)² ≤ (‖(A - a) ψ‖ * ‖(B - b) ψ‖)²`.
+*Proof sketch:* `|2 Im ⟪(A - a) ψ, (B - b) ψ⟫| = ‖⟪ψ, (A B - B A) ψ⟫‖` by formal adjointness, then Cauchy–Schwarz for `⟪(A - a) ψ, (B - b) ψ⟫`.
+*Needs:* 6.1; Mathlib `norm_inner_le_norm`.
+
+### 6.3 The centred form (`robertson_schrodinger_domainExpectation_le`)
+
+Take `a = domainExpectation A ψ` and `b = domainExpectation B ψ` in 6.2, stated with `domainCentered` and `domainStddev`.
+*Needs:* 6.2.
+
 ## Scope and ownership
 
-- This roadmap owns `IsState`, `fluctuation`, `covarianceMatrix`, `bracketMatrix`, `MatAlg`, `Cube`, `alongX`, `alongY`, `alongZ`, `sixElements`, and `cubeConj`.
+- This roadmap owns `IsState`, `fluctuation`, `covarianceMatrix`, `bracketMatrix`, `MatAlg`, `Cube`, `alongX`, `alongY`, `alongZ`, `sixElements`, `cubeConj`, `domainExpectation`, `domainCentered`, and `domainStddev`.
 
 ## References
 
