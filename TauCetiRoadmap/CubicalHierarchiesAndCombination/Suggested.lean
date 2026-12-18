@@ -463,12 +463,13 @@ def IsLocallyAlmostMalnormal : {H : Subgroup G} → Hierarchy G H → Prop
 end Hierarchy
 
 variable (G) in
-/-- README 6.4: the class QVH (Wise, Definition 11.5; Agol 2013, Definition 2.6; AGM, Definition
-10.1), relative to an ambient group: the smallest family of hyperbolic subgroups of `G` that
-contains the trivial group, contains `H` whenever `H` is hyperbolic and splits as a finite graph
-of groups with vertex groups in the family and edge groups undistorted in `H`, and contains every
-hyperbolic subgroup containing a member of the family with finite index. Every derivation of
-membership stays among subgroups, so `IsQVH G ⊤` is membership of `G` in Wise's class. -/
+/-- README 6.4: the class QVH (Agol 2013, Definition 2.6; AGM, Definition 10.1), relative to an
+ambient group: the smallest family of hyperbolic subgroups of `G` that contains the trivial group,
+contains `H` whenever `H` is hyperbolic and splits as a finite graph of groups with vertex groups
+in the family and edge groups undistorted in `H`, and contains every hyperbolic subgroup
+containing a member of the family with finite index. Every derivation of membership stays among
+subgroups, so `IsQVH G ⊤` is membership of `G` in Agol's class. Wise's class (`IsWiseQVH`) drops
+the hyperbolicity requirements; the two agree on hyperbolic groups (`isQVH_iff_isWiseQVH`). -/
 inductive IsQVH : Subgroup G → Prop
   /-- The trivial group. -/
   | bot : IsQVH ⊥
@@ -479,6 +480,20 @@ inductive IsQVH : Subgroup G → Prop
   /-- A hyperbolic group containing a group in QVH with finite index. -/
   | of_le {H H' : Subgroup G} (hH' : IsHyperbolicGroup H') (hle : H ≤ H')
       (hidx : H.relIndex H' ≠ 0) (h : IsQVH H) : IsQVH H'
+
+variable (G) in
+/-- README 6.4: Wise's class QVH (Wise, Definition 11.5), relative to an ambient group: as `IsQVH`
+without the requirement that the groups be hyperbolic. It contains `ℤ²`. -/
+inductive IsWiseQVH : Subgroup G → Prop
+  /-- The trivial group. -/
+  | bot : IsWiseQVH ⊥
+  /-- A group splitting over undistorted edge groups with vertex groups in the class. -/
+  | split {H : Subgroup G} (S : Splitting G H)
+      (hS : ∀ e, IsUndistorted ((S.edgeSubgroup e).subgroupOf H))
+      (hv : ∀ b, IsWiseQVH (S.vertexSubgroup b)) : IsWiseQVH H
+  /-- A group containing a member of the class with finite index. -/
+  | of_le {H H' : Subgroup G} (hle : H ≤ H') (hidx : H.relIndex H' ≠ 0) (h : IsWiseQVH H) :
+      IsWiseQVH H'
 
 end Definitions
 
@@ -528,6 +543,19 @@ theorem IsVirtuallyConvexInRAAG.exists_finiteIndex_isTISubgroup_subgroupOf [IsHy
     ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧ TauCeti.IsTISubgroup (H.subgroupOf G₀) := by
   sorry
 
+/-- README 4.4 (AGM, proof of Theorem 3.30, in the form used in the proofs of AGM Theorem 10.2
+and Agol 2013, Theorem A.42): for a quasiconvex hierarchy of a hyperbolic virtually torsion-free
+group whose edge groups are separable, there is a normal subgroup of finite index `G₀` such that,
+for every finite-index `G' ≤ G₀`, the intersection with `G'` of every conjugate of every edge group
+is malnormal in `G'`. -/
+theorem Hierarchy.exists_isTISubgroup_induced [IsHyperbolicGroup G]
+    (hG : IsVirtuallyTorsionFree G) (𝓗 : Hierarchy G ⊤) (h𝓗 : 𝓗.IsQuasiconvex)
+    (hsep : ∀ K ∈ 𝓗.edgeSubgroups, K.IsSeparable) :
+    ∃ G₀ : Subgroup G, G₀.Normal ∧ G₀.FiniteIndex ∧
+      ∀ G' : Subgroup G, G' ≤ G₀ → G'.FiniteIndex → ∀ K ∈ 𝓗.edgeSubgroups, ∀ g : G,
+        TauCeti.IsTISubgroup ((K.map (MulAut.conj g).toMonoidHom).subgroupOf G') := by
+  sorry
+
 /-- README 4.4 (AGM, Theorem 3.30): for a quasiconvex hierarchy of a hyperbolic virtually compact
 special group there is a normal subgroup of finite index `G₀` such that, for every finite-index
 `G' ≤ G₀`, the intersection with `G'` of every conjugate of every edge group is malnormal in `G'`.
@@ -562,6 +590,10 @@ theorem Splitting.isVirtuallyTorsionFree (S : Splitting G ⊤)
     (hV : ∀ b, IsVirtuallyTorsionFree (S.vertexSubgroup b)) : IsVirtuallyTorsionFree G := by
   sorry
 
+/-- README 6.4: on hyperbolic groups Agol's class QVH and Wise's agree. -/
+theorem isQVH_iff_isWiseQVH [IsHyperbolicGroup G] : IsQVH G ⊤ ↔ IsWiseQVH G ⊤ := by
+  sorry
+
 /-- README 6.4 (Agol 2013, Lemma 2.8): an extension of a group in QVH by a finite group is in
 QVH. -/
 theorem IsQVH.of_surjective {G' : Type u} [Group G'] (hG : IsQVH G ⊤) (φ : G' →* G)
@@ -576,7 +608,8 @@ section Layer8to9
 
 variable {G : Type u} [Group G]
 
-/-- README 8.6 (Hsu–Wise 2015, Main Theorem 8.1 with Remark 8.3, hyperbolic case): a hyperbolic
+/-- README 8.9 (Hsu–Wise 2015, Main Theorem 8.1 with Remark 8.3, hyperbolic case, through README
+8.8): a hyperbolic
 group splitting as a finite graph of groups with undistorted almost malnormal edge groups, in which
 distinct darts with a common terminal vertex have stabilizers with finite intersection, and with
 virtually compact special vertex groups, acts properly and cocompactly on a CAT(0) cube
