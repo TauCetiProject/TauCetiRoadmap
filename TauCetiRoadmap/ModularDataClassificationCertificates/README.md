@@ -1198,22 +1198,60 @@ additional branch; it does not replace §3.3.1's independently owned raw-order
 divisibility statement or establish the categorical inputs for arbitrary
 `FullAdmissible` raw data.
 
-**Finite-group comparison.** Given actual factorization through SL₂(ℤ/n),
-use that exact carrier or its specified image. SL₂(ℤ/n) injects into all
-2×2 matrices over the n-element ring ℤ/n, so its cardinality is at most n⁴.
-A surjection onto a specified image gives the same bound for that image.
-Consequently this branch can supply the common group-order bound
-`B=(5159780352)^4` once the native finite-carrier, factorization and
-surjective-cardinality adapters are proved. The n=1 case is retained.
-No feasible enumeration of all groups up to B is asserted.
+**Finite-group statement.** Let Γ and H be groups, n>0, and let
+q:Γ→SL₂(ℤ/n), ρ:Γ→H and ρₙ:SL₂(ℤ/n)→H be homomorphisms with
+ρ(γ)=ρₙ(q(γ)) for every γ. Then the native range of ρ is finite and
+`|range(ρ)|≤n⁴`. The original group Γ and the target H may be infinite;
+surjectivity of q is unnecessary. If q is surjective, additionally prove
+`range(ρ)=range(ρₙ)`. Retain the native quotient by any normal subgroup of
+SL₂(ℤ/n), whose cardinality has the same bound. At n=1 the source, every
+such range and every such quotient have exactly one element.
+
+**Proof and native interfaces.** For any finite commutative ring R, forgetting
+the determinant-one proof injects SL₂(R) into the functions
+`Fin 2→Fin 2→R`. Their cardinality is `|R|⁴`. For R=ℤ/n, positivity of n
+supplies the finite n-element carrier. The native range restriction of ρₙ
+is surjective, so its range is finite with cardinality at most n⁴.
+Pointwise factorization gives `range(ρ)⊆range(ρₙ)`; inclusion of these
+native subtype carriers is injective and transfers finiteness and the bound.
+Surjectivity of q supplies the reverse inclusion when equality of ranges
+is needed. The native quotient map is surjective and gives the quotient
+case. At level one, the bound is1 and each group carrier contains its
+identity, giving equality. Use the existing finite-carrier injection and
+surjection cardinality lemmas; introduce no new representation or quotient
+notion.
+
+**Uniform and enumeration interfaces.** If n≤L, the same representation has
+`|range(ρ)|≤L⁴`. In the categorical branch above take L=5159780352 and
+`B=L⁴`. For an independently defined predicate P on retained raw data A,
+supply congruence factorization for each a and `P(a)→n(a)≤L`; the resulting
+bound is the group-order input for that same a's image. This input indexes
+the bounded group-isomorphism family, while an isomorphism-coverage proof
+must identify a group model in the family with each admissible datum's
+actual image. It does not supply the finite raw parameter sets.
+
+For each group index C, give its retained parameter carrier X_C, a finite
+subset Z_C and a reconstruction map f_C:X_C→A. Use the original raw
+setoid, not a new equivalence relation. Require coverage of admissible
+images by the group family, reduction of every admissible datum to some
+f_C(z) with z∈Z_C, soundness `P(f_C(z))`, and invariance of P under that
+setoid. The union of the f_C(Z_C) is then finite and classifies P up to
+raw equivalence. Selecting one member of each equivalence class in this
+union produces a finite pairwise inequivalent set Q such that
+`P(a)↔∃!c∈Q, a∼c`. This is uniqueness of the selected representative;
+it asserts no uniqueness of a relabeling witness. None of coverage,
+reduction, soundness or invariance follows from the cardinality bound.
 
 **Owner, dependencies and acceptance.** The modular-order owner supplies the
 categorical raw-order adapter and the exact chosen lift. The representation
-and group-family owners supply the positive-level carrier, factorization,
-cardinality comparison and isomorphism transport to the bounded family.
-Acceptance requires these statements on the same retained raw datum and
-representation. The elementary carrier comparison has no new categorical
-premise; its proposed native proof is a separate verification obligation.
+and group-family owners supply the positive-level carrier, pointwise
+factorization, cardinality comparison and isomorphism coverage. The raw
+classification owner supplies X_C, Z_C, f_C, reduction, soundness and the
+original equivalence invariance. Acceptance requires the finite-range,
+level-one, quotient and uniform bounds on the same retained raw datum and
+representation, followed by the finite-union and unique-representative
+statements with all reconstruction inputs explicitly verified. No feasible
+enumeration of all groups up to B is asserted.
 
 This only supplies finite group indices. For every chosen group-isomorphism
 witness, complete raw reconstruction still needs every allowed representation,
