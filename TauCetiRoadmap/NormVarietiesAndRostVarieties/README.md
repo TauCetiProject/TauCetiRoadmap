@@ -34,7 +34,8 @@ consumes.
 * `BK(m, ℓ)` is the condition of SeveriBrauerVarietiesAndMerkurjevSuslin §1.4: the Galois symbol
   `K^M_m(F)/ℓ → H^m(F, μ_ℓ^{⊗m})` is bijective for every field `F` of characteristic different
   from `ℓ`. `BK(<n, ℓ)` means `BK(m, ℓ)` for every `m < n`. Hypotheses written "BL(n−1)" in
-  Haesemeyer–Weibel are stated here as `BK(<n, ℓ)`.
+  Haesemeyer–Weibel are stated here as `BK(<n, ℓ)`, which is equivalent by
+  NormResidueIsomorphism §1.6; §1.4 states its hypothesis in its own terms.
 * For a locally free sheaf `E` on `X`, `ℙ(E) = Proj Sym E^∨` is the bundle of lines in `E`,
   with tautological subsheaf `O(−1) ⊂ π^*E` (SchemeAndStackFoundations §5.4). `𝕍(E)` is the
   geometric vector bundle whose sections are those of `E`. `E|_x` is the fibre at a point `x`.
@@ -115,10 +116,13 @@ SeveriBrauerVarietiesAndMerkurjevSuslin §§1.3, 1.4; Tau Ceti `TauCeti.MilnorK`
 
 ### 0.2 ν_i-varieties
 
-For `i ≥ 1` put `d = ℓ^i − 1`. A *`ν_i`-variety* over a field `k` is a smooth projective variety
+For `i ≥ 0` put `d = ℓ^i − 1`. A *`ν_i`-variety* over a field `k` is a smooth projective variety
 `X` of dimension `d` with `s_d(X) ≢ 0 (mod ℓ²)`, where `s_d(X) = deg s_d(T_X)` is the
 characteristic number of the tangent bundle for the power sum `Σ t_j^d` of the Chern roots.
-The number `s_d(X)` is always divisible by `ℓ` for `d = ℓ^i − 1`. (HW, Definition 1.17.)
+For `i ≥ 1` the number `s_d(X)` is always divisible by `ℓ`. For `i = 0` the number `s_0(X)` is
+the degree of `X` over `k`, so a `ν_0`-variety is `Spec L` for a finite separable extension `L/k`
+of degree not divisible by `ℓ²`. (HW, Definition 1.17.) This is the one definition of
+`ν_i`-varieties; MotivicSteenrodOperations §4.4 states its exactness theorem for them.
 
 Prove:
 
@@ -133,10 +137,13 @@ Prove:
   `deg(f) = 0` if `f` is not dominant. Hence if `W` is a `ν_i`-variety then `f` is dominant of
   degree prime to `ℓ` and `X` is a `ν_i`-variety; and if `X` is a `ν_i`-variety and `deg(f)` is
   prime to `ℓ` then `W` is one. This is Rost's degree formula in the form used in Layer 4.
-* **Equivariant transfer.** Let `k` have characteristic zero and contain `μ_ℓ`, and let
-  `G = μ_ℓ^m`. If `X` and `Y` are smooth projective `G`-varieties of dimension `d = ℓ^i − 1`
-  that are `G`-fixed point equivalent, then `X` is a `ν_i`-variety if and only if `Y` is.
-  (HW, Corollary 8.17.)
+* **Equivariant transfer.** Let `k` have characteristic zero and contain `μ_ℓ`, let `i ≥ 1` and
+  let `G = μ_ℓ^i`, of rank equal to the index `i`. If `X` and `Y` are smooth projective
+  `G`-varieties of dimension `d = ℓ^i − 1` that are `G`-fixed point equivalent, then `X` is a
+  `ν_i`-variety if and only if `Y` is. (HW, Corollary 8.17.) The supplier states this for
+  `k ⊆ ℂ`; it is applied over a finitely generated subfield of definition of `X`, `Y`, the
+  actions and the fixed points, embedded in `ℂ`, `s_d` being unchanged by extension of the base
+  field.
 
 *Needs:* AlgebraicCobordismAndDegreeFormulas §§3.2, 3.3, 4.3; SchemeAndStackFoundations §§5.1,
 5.3, 5.4.
@@ -168,8 +175,9 @@ Let `n ≥ 2` and let `a = (a_1, …, a_n)` be a sequence of units of `k` with s
 
 A *Rost variety* for `a` is a smooth projective variety satisfying all three. (HW, Definition
 1.24.) The conditions are named separately because (R-a) and (R-b) are what the construction of
-the classes of a symbol and of Rost motives consume, while (R-c) enters only through the exact
-sequence of §1.4.
+the classes of a symbol and of Rost motives and the exact sequence of §1.4 consume, while (R-c)
+enters only where a Rost motive is shown to detect étale cohomology (NormResidueIsomorphism
+§§6.2 and 6.3).
 
 Prove the formal properties:
 
@@ -215,9 +223,10 @@ Let `a = {a_1, …, a_n}` be a nonzero symbol over `k`.
   inseparable extension need not be smooth over `k`.
 * **Field of constants** (HW, Proposition 10.2). Let `n ≥ 2`, let `X` be an `ℓ`-generic
   splitting variety for `a`, and let `k_c` be the algebraic closure of `k` in `k(X)`. Then
-  `[k_c : k]` is prime to `ℓ`, and `X` is a geometrically irreducible `ℓ`-generic splitting
-  variety for `a` over `k_c`. In particular, if `k` is `ℓ`-special and `n ≥ 2`, every norm
-  variety over `k` is geometrically irreducible. The proof compares with a geometrically
+  `[k_c : k]` is prime to `ℓ`. If `X` is normal, then `k_c ⊂ Γ(X, O_X)`, so `X` is a variety over
+  `k_c`, and as such it is a geometrically irreducible `ℓ`-generic splitting variety for
+  `a_{k_c}`. In particular, if `k` is `ℓ`-special and `n ≥ 2`, every norm variety over `k` is
+  geometrically irreducible. The proof compares with a geometrically
   irreducible splitting variety, which exists: the affine hypersurface of the third check of
   §0.1 for `{a_1, a_2}`.
 * **Passage to an `ℓ`-special field.** Let `k″/k` be a maximal prime-to-`ℓ` extension (§0.1).
@@ -227,8 +236,11 @@ Let `a = {a_1, …, a_n}` be a nonzero symbol over `k`.
   `X′` is a norm variety for `a` over `k` by (1) and (2).
 * **Birational invariance** (HW, Proposition 10.4). If `X` is a norm variety for `a` and `X′` is
   a smooth projective variety over `k` birational to `X`, then `X′` is a norm variety for `a`.
-  It has the same function field, and it is `ℓ`-generic by the Lang–Nishimura lemma applied over
-  each field `E` with `X(E) ≠ ∅`.
+  It has the same function field, and it is `ℓ`-generic by the Lang–Nishimura lemma: for a field
+  `E` with a point `x ∈ X(E)`, apply it to the connected component `Y` of the smooth `E`-scheme
+  `X_E` through `x`, which is integral and regular at `x`, and to the rational map
+  `Y ⇢ X′_E` induced by the birational map; it is defined on a dense open subset of `Y` because
+  `Y` dominates `X`. This holds in every characteristic; HW state it in characteristic zero.
 * **Length two** (HW, Corollary 10.5). If `μ_ℓ ⊂ k` or `char k = 0`, every nonzero symbol
   `{a_1, a_2}` has a geometrically irreducible norm variety over `k`. With `μ_ℓ ⊂ k` it is the
   Severi–Brauer variety. In characteristic zero it is a smooth projective completion `Ȳ` of the
@@ -324,10 +336,9 @@ Let `k` be perfect and `X` smooth of pure dimension `d` over `k`.
   homotopy invariant sheaf with transfers `ℋ^{d+1}(ℤ(d+1))`, using on fields `F` the
   isomorphisms `H^{1,1}(F, ℤ) ≅ Fˣ` and `H^{2,2}(F, ℤ) ≅ K^M_2(F)` and the identification of the
   Gersten differential between them with the tame symbol. The isomorphism
-  `K^M_2(F) ≅ H^{2,2}(F, ℤ)` is induced by the product `H^{1,1} ⊗ H^{1,1} → H^{2,2}`; prove it
-  here in this degree: the Steinberg relation holds in `H^{2,2}(F, ℤ)`, the resulting map is
-  compatible with norms for finite extensions, and it is bijective. (HW, Proposition 1.19;
-  Mazza–Voevodsky–Weibel, Lecture 5 and Theorem 24.11.)
+  `K^M_2(F) ≅ H^{2,2}(F, ℤ)`, induced by the product `H^{1,1} ⊗ H^{1,1} → H^{2,2}`, and its
+  compatibility with norms of finite extensions and with residues are
+  NormResidueIsomorphism §0.5. (HW, Proposition 1.19; Mazza–Voevodsky–Weibel, Theorem 24.11.)
 * **Borel–Moore homology.** For `char k = 0` and any variety `X`, put
   `H^{BM}_{−1,−1}(X) = Hom(ℤ, M^c(X)(1)[1])` in the category of motives. It is covariant for
   proper maps and contravariant for finite flat maps, and has a localization sequence
@@ -354,7 +365,8 @@ Let `k` be perfect and `X` smooth of pure dimension `d` over `k`.
   `H^{2d+1,d+1}(X, ℤ/ℓ) ≅ A₀(X, K₁)/ℓ`. (HW, Lemma 7.6.)
 
 *Needs:* §1.1; MotivesAndAlgebraicCycles §§4.4, 4.5, 4.17, 4.18, 4.19;
-SeveriBrauerVarietiesAndMerkurjevSuslin §§2.1, 2.3; K2SymbolsBrauer §§9.11, 10.24.
+SeveriBrauerVarietiesAndMerkurjevSuslin §§2.1, 2.3; K2SymbolsBrauer §§9.11, 10.24;
+NormResidueIsomorphism §0.5.
 
 **Checks.**
 
@@ -417,42 +429,54 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 ### 1.4 The exact sequence of a norm variety
 
 Let `k` be an `ℓ`-special field of characteristic zero, `n ≥ 2`, and `a = {a_1, …, a_n}` a
-nonzero symbol. Assume `BK(<n, ℓ)`. Let `X` be a norm variety for `a` satisfying (R-b) of §0.3.
-Then the sequence
+nonzero symbol. Assume `BK(m, ℓ)` for every `m ≤ n`. Let `X` be a norm variety for `a` satisfying
+(R-b) of §0.3. Then the sequence
 
 `A₀(X, K₁) → kˣ → K^M_{n+1}(k)/ℓ`,
 
 with first map the norm `N` and second map `β ↦ {a_1, …, a_n, β}`, is exact. (HW, Proposition
-7.7.)
+7.7. The hypothesis in degree `n` itself is used in step 4 below; wherever this section is
+applied, in §§4.3 and 5.3, it is available.)
 
 The composite vanishes by the projection formula: `{a, N_{k(x)/k}β} = N_{k(x)/k}{a_{k(x)}, β}`
-and `k(x)` splits `a` (§0.1). For exactness, `X` has a point over `k(a_1^{1/ℓ})`, so the image of
-`N` contains `k^{×ℓ}`. A unit `β` with `{a, β} = 0` in `K^M_{n+1}(k)/ℓ` has `[a] ∪ [β] = 0` in
-`H^{n+1}(k, μ_ℓ^{⊗(n+1)})`, so it suffices to prove that the sequence
-`A₀(X, K₁)/ℓ → kˣ/k^{×ℓ} → H^{n+1}(k, μ_ℓ^{⊗(n+1)})`, with second map the cup product with the
-Galois symbol of `a`, is exact. Write
-`𝔛` for the Čech simplicial scheme of `X`, `d = ℓ^{n−1} − 1` and `b = d/(ℓ − 1)`. The proof
-assembles:
+and `k(x)` splits `a` (§0.1). For exactness, `X` has a point over `k(a_1^{1/ℓ})`, an `ℓ`-special
+splitting field of `a` of degree `ℓ` over `k`, so `X` has a closed point of degree `ℓ` and the
+image of `N` contains `k^{×ℓ}`. Since the Galois symbol of length `n + 1` sends `{a, β}` to the
+cup product of the Galois symbol of `a` with the Kummer class of `β`, it suffices to prove that
+the sequence `A₀(X, K₁)/ℓ → kˣ/k^{×ℓ} → H^{n+1}(k, μ_ℓ^{⊗(n+1)})`, with second map this cup
+product, is exact. Write `𝔛` for the Čech simplicial scheme of `X`, `d = ℓ^{n−1} − 1` and
+`b = d/(ℓ − 1)`, and fix a primitive `ℓ`-th root of unity to identify the twists `μ_ℓ^{⊗j}`. By
+NormResidueIsomorphism §1.6 the hypothesis gives the conditions `BL(m)` of NormResidueIsomorphism
+§1.1 for `m ≤ n`. The proof assembles:
 
-1. the class `δ ∈ H^{n, n−1}(𝔛, ℤ/ℓ)` lifting the image of `a` in `H^n(k, μ_ℓ^{⊗n})`, and
-   `μ = Q_{n−2} ⋯ Q_0(δ) ∈ H^{2b+1, b}(𝔛, ℤ)`, with `Q_{n−1}(μ) ≠ 0`;
-2. the Rost motive `M = Sym^{ℓ−1}` of the motive attached to `μ`, its map `λ : M(X) → M`, and
-   the identification of the composite `H^{2d+1,d+1}(M, ℤ/ℓ) → H^{2d+1,d+1}(X, ℤ/ℓ) →
-   H^{1,1}(k, ℤ/ℓ)` (pull-back along `λ`, then `τ`) with a unit multiple of the map of the
-   defining triangle of `M`;
-3. the exact sequence `H^{2d+1,d+1}(M, ℤ/ℓ) → H^{1,1}(𝔛, ℤ/ℓ) → H^{2bℓ+3, bℓ+1}(𝔛, ℤ/ℓ)` of
-   that triangle, whose second map is multiplication by `φ_V(μ)`, and the identities
-   `φ_V = βP^b` and `βP^b(μ) = (−1)^{n−1} Q_{n−1}(μ)`;
-4. the `K^M_*(k)`-linearity of the operations `Q_i`, which gives
-   `Q_{n−1} ⋯ Q_0(δ ∪ β) = Q_{n−1}(μ) ∪ β` for `β ∈ kˣ`, and the injectivity of
-   `Q_{n−1} ⋯ Q_0` on `H^{n+1, n}(𝔛, ℤ/ℓ)`;
-5. the identification of `τ` with `N` (§1.2) and `H^{1,1}(𝔛, ℤ/ℓ) = kˣ/k^{×ℓ}`.
+1. the class `δ ∈ H^{n, n−1}(𝔛, ℤ/ℓ)` lifting the image of `a` in `H^n(k, μ_ℓ^{⊗n})`, the class
+   `μ ∈ H^{2b+1, b}(𝔛, ℤ)` with reduction `μ̄ = Q_{n−2} ⋯ Q_0(δ)`, and `Q_{n−1}(μ̄) ≠ 0`
+   (NormResidueIsomorphism §§3.2, 3.3);
+2. the motive `A` attached to `μ`, `M = S^{ℓ−1}(A)` and `D = S^{ℓ−2}(A)` with their two triangles,
+   the map `λ : R_tr(X) → M`, and the identity `λ ∘ τ = c · S^{ℓ−1}x` for a unit `c` of `ℤ_(ℓ)`,
+   where `τ : R_tr(𝔛) ⊗ L^d → R_tr(X)` is the fundamental class and `S^{ℓ−1}x` the first map of
+   the triangle `R_tr(𝔛) ⊗ L^d → M → D` (NormResidueIsomorphism §6.4);
+3. the exact sequence `H^{2d+1,d+1}(M, ℤ/ℓ) → H^{1,1}(𝔛, ℤ/ℓ) → H^{2d+2,d+1}(D, ℤ/ℓ)` of that
+   triangle; the isomorphism `H^{2d+2,d+1}(D, ℤ/ℓ) ≅ H^{2bℓ+3, bℓ+1}(𝔛, ℤ/ℓ)` of the other
+   triangle (NormResidueIsomorphism §6.2, the case `p = 2bℓ + 2`, `q = bℓ + 1`); the fact that
+   the composite `H^{1,1}(𝔛, ℤ/ℓ) → H^{2bℓ+3, bℓ+1}(𝔛, ℤ/ℓ)` is multiplication by `φ_V(μ̄)`
+   (NormResidueIsomorphism §6.4); and the identities `φ_V = βP^b` and
+   `βP^b(μ̄) = (−1)^{n−1} Q_{n−1}(μ̄)` (NormResidueIsomorphism §5.2);
+4. the `K^M_*(k)`-linearity of the operations `Q_i` up to sign (MotivicSteenrodOperations §3.3),
+   which gives `Q_{n−1} ⋯ Q_0(δ ∪ β) = ± Q_{n−1}(μ̄) ∪ β` for `β ∈ kˣ`, and the injectivity of
+   `H^{n+1, n}(𝔛, ℤ/ℓ) → H^{n+1}_ét(𝔛, μ_ℓ^{⊗n}) = H^{n+1}(k, μ_ℓ^{⊗n})`, which is `BL(n)` for the
+   smooth simplicial scheme `𝔛` (NormResidueIsomorphism §1.1); this map is multiplicative and
+   sends `δ ∪ β` to the cup product of the Galois symbol of `a` with the Kummer class of `β`;
+5. the identification of composition with `τ` on `H^{2d+1,d+1}(X, ℤ/ℓ) ≅ A₀(X, K₁)/ℓ` with `N`
+   (§1.2) and `H^{1,1}(𝔛, ℤ/ℓ) = kˣ/k^{×ℓ}` (MotivicSteenrodOperations §4.3).
 
-Together these show that `β ∈ kˣ` with `{a, β} = 0` maps to zero in the last group of (3),
-hence comes from `H^{2d+1,d+1}(M, ℤ/ℓ)`, hence is a norm from `A₀(X, K₁)/ℓ`.
+Let `β ∈ kˣ` have `{a, β} = 0`. By (4), `δ ∪ β = 0`, hence `Q_{n−1}(μ̄) ∪ β = 0`; by (3) the
+class of `β` in `H^{1,1}(𝔛, ℤ/ℓ)` maps to zero in `H^{2d+2,d+1}(D, ℤ/ℓ)`, so it is the image of
+some `m ∈ H^{2d+1,d+1}(M, ℤ/ℓ)`; by (2) and (5), `β` is the norm of `c^{−1} λ^*(m)` modulo
+`ℓ`-th powers.
 
-*Needs:* §§0.1, 0.3, 1.1, 1.2; SeveriBrauerVarietiesAndMerkurjevSuslin §§1.3, 1.4;
-MotivicSteenrodOperations §§3.3, 4.3; NormResidueIsomorphism §§1.6, 3.2, 3.3, 5.2, 6.3, 6.4.
+*Needs:* §§0.1, 0.3, 1.1, 1.2; SeveriBrauerVarietiesAndMerkurjevSuslin §§1.2, 1.3, 1.4;
+MotivicSteenrodOperations §§3.3, 4.3; NormResidueIsomorphism §§1.1, 1.6, 3.2, 3.3, 5.2, 6.2, 6.4.
 
 **Checks.**
 
@@ -476,14 +500,16 @@ MotivicSteenrodOperations §§3.3, 4.3; NormResidueIsomorphism §§1.6, 3.2, 3.3
 
 Let `k` have characteristic zero and contain `μ_ℓ`, let `G = μ_ℓ^n` and `d = ℓ^n − 1`. Let
 `u_1, …, u_r` be symbols in `K^M_{n+1}(k)/ℓ` and `X_1, …, X_r` smooth projective `G`-varieties
-of dimension `d` such that for each `i`:
+of dimension `d`, all of whose partial products `X_1 × ⋯ × X_i` are irreducible, such that for
+each `i`:
 
 1. `k(X_i)` splits `u_i`;
 2. `u_i` is nonzero over `k(X_1 × ⋯ × X_{i−1})`;
 3. `s_d(X_i) ≢ 0 (mod ℓ²)`.
 
-Put `X = X_1 × ⋯ × X_r` and let `Y` be a smooth projective `G`-variety that is `G`-fixed point
-equivalent to the disjoint union of `m` copies of `X`, with `ℓ ∤ m`. If `g : W → Y` is a
+Put `X = X_1 × ⋯ × X_r`, with the diagonal action of `G`, and let `Y` be a smooth projective
+`G`-variety that is `G`-fixed point equivalent to the disjoint union of `m` copies of `X`, with
+`ℓ ∤ m`. If `g : W → Y` is a
 dominant morphism from a smooth projective variety of dimension `rd`, of degree prime to `ℓ`,
 then every morphism `f : W → X` is dominant of degree prime to `ℓ`; more precisely
 `deg(f) ≡ m · deg(g) (mod ℓ)`. (HW, Theorem 8.18.)
@@ -493,7 +519,11 @@ The proof applies the higher degree formula to `f` and the tower of partial prod
 of the generic fibre of each step has degree divisible by `ℓ`, so `t_{d,r}(W) = deg(f)
 t_{d,r}(X)` in `𝔽_ℓ`. The generalized degree formula for `g` gives `t_{d,r}(W) = deg(g)
 t_{d,r}(Y)`, fixed point equivalence gives `t_{d,r}(Y) = m · t_{d,r}(X)`, and (3) gives
-`t_{d,r}(X) ≠ 0`. Hence `deg(f) = m · deg(g) ≠ 0` in `𝔽_ℓ`.
+`t_{d,r}(X) ≠ 0`. Hence `deg(f) = m · deg(g) ≠ 0` in `𝔽_ℓ`. The equality for fixed point
+equivalent varieties is stated in AlgebraicCobordismAndDegreeFormulas §4.3 over subfields of `ℂ`;
+it is applied to models of `X`, `Y`, the actions and the fixed points over a finitely generated
+subfield of `k` containing `μ_ℓ`, embedded in `ℂ`, the classes in the Lazard ring and hence the
+numbers `t_{d,r}` being unchanged by extension of the base field.
 
 Also record the preliminary construction: given varieties `X`, `Y` over a field of
 characteristic zero, a finite extension `F/k(Y)` and an `F`-point of `X`, there are a smooth
@@ -501,13 +531,14 @@ projective variety `W` with `k(W) = F`, a dominant morphism `g : W → Y` of deg
 inducing the given extension, and a morphism `f : W → X` inducing the given point (for `X`, `Y`
 projective).
 
-*Needs:* §§0.1, 0.2; AlgebraicCobordismAndDegreeFormulas §§3.1, 3.2, 3.3, 4.3;
+*Needs:* §§0.1, 0.2; AlgebraicCobordismAndDegreeFormulas §§2.4, 3.1, 3.2, 3.3, 4.3;
 ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 
 **Checks.**
 
-* `r = 1`, `n = 1`, `ℓ = 2`, `G = μ_2`: `X_1` a conic without rational point splitting
-  `u_1 = {a_1, a_2} ≠ 0`, with `s_1 = 2`. For `Y = W = X_1` and `g` the identity the theorem
+* `r = 1`, `n = 1`, `ℓ = 2`, `G = μ_2`: `X_1` the conic `X² − a_1Y² = a_2T²` for
+  `u_1 = {a_1, a_2} ≠ 0`, with `μ_2` acting by the sign of `Y`, so that the fixed points are the
+  two points with `Y = 0`, and with `s_1 = 2`. For `Y = W = X_1` and `g` the identity the theorem
   says every morphism `X_1 → X_1` has odd degree, which is also Rost's degree formula
   `2 ≡ 2 deg(f) (mod 4)` of §0.2.
 * Hypothesis (2) is needed. Take `r = 2`, `X_2 = X_1`, `u_2 = u_1`, `Y = W = X_1 × X_1` and `g`
@@ -523,17 +554,24 @@ In this section `k` contains `μ_ℓ`.
 * **Quotients by finite groups.** For a finite group `Γ` acting on a quasi-projective variety
   `X` over `k`, construct the quotient variety `X/Γ` with its finite surjective map
   `π : X → X/Γ`: every orbit lies in an invariant affine open `Spec A`, the quotient is glued
-  from the `Spec A^Γ`, it is quasi-projective, projective if `X` is, normal if `X` is, and
-  `k(X/Γ) = k(X)^Γ` when `Γ` acts faithfully on the variety `X`. The map `π` is étale over the
+  from the `Spec A^Γ`, it is quasi-projective, projective if `X` is, normal if `X` is,
+  `k(X/Γ) = k(X)^Γ`, and `k(X)/k(X)^Γ` is Galois with group `Γ` when `Γ` acts faithfully on the
+  variety `X`. The map `π` is étale over the
   image of the locus where `Γ` acts freely, and `X/Γ` is smooth there if `X` is. Morphisms
   `X → Z` constant on orbits factor uniquely through `X/Γ`, and formation of the quotient
   commutes with extension of the base field.
 * **Pseudo-Galois covers** (HW, Definition 8.19 and Examples 8.20). A finite surjective morphism
   `p : X → S` of varieties is a *pseudo-Galois cover* with group `Γ` if `k(X)/k(S)` is Galois
   with group `Γ` and the action of `Γ` on `k(X)` extends to an action on `X` over `S`. Such a
-  cover is étale over a dense open subset of `S`. The map `X → X/Γ` is a pseudo-Galois cover,
-  the canonical map `X/Γ → S` is finite and birational, and it is an isomorphism when `S` is
-  normal.
+  cover is étale over a dense open subset of `S`, and over every open `U ⊂ S` over which `p` is
+  étale, `p^{−1}(U) → U` is a `Γ`-torsor. For a faithful action of `Γ` on a quasi-projective
+  variety `X` the map `X → X/Γ` is a pseudo-Galois cover. For a pseudo-Galois cover `X → S` with
+  `X` quasi-projective the canonical map `X/Γ → S` is finite and birational, and it is an
+  isomorphism when `S` is normal.
+* **Torsors over a normal base.** Let `V` be a normal variety and `P`, `P′` two `Γ`-torsors over
+  `V`, with `P` irreducible. A `Γ`-equivariant rational map `P ⇢ P′` over `V` extends to an
+  isomorphism `P ≅ P′` over `V`: it extends to a morphism because `P` is normal and `P′` is
+  finite over `V`, and an equivariant morphism of torsors is an isomorphism.
 * **The line bundle.** Let `p : X → S` be a pseudo-Galois cover with group `Γ ≅ ℤ/ℓ`, and fix an
   isomorphism `Γ ≅ μ_ℓ`, so that `Γ` acts on `𝔸¹` by scalars. Over the open set `U ⊂ S` where
   `p` is étale, `L = 𝔸¹ ×^Γ p^{−1}(U)` is a line bundle on `U`.
@@ -542,7 +580,8 @@ In this section `k` contains `μ_ℓ`.
   degree map induces `deg_U : CH_0(U) → ℤ/ℓ`. If `f : S′ → S` is a projective morphism of
   varieties of the same dimension, `U′ ⊂ f^{−1}(U)` is open, and every closed point of `S′ − U′`
   has degree divisible by `ℓ`, then `deg_{U′}(f_U^* z) = deg(f) · deg_U(z)` in `ℤ/ℓ` for every
-  zero-cycle `z` on `U`, where `f_U : U′ → U` and `f_U^*` is the pull-back to the smooth `U′`.
+  zero-cycle `z` on `U`, where `f_U : U′ → U`, `f_U^*` is the pull-back to the smooth `U′`, and
+  `deg(f) = 0` if `f` is not surjective.
 * **The invariant** (HW, Definition 8.22). For a pseudo-Galois cover `p : X → S` with group
   `ℤ/ℓ` and `S` projective, say that `η(X/S)` *is defined* if there is a smooth open `U ⊂ S`
   over which `p` is étale and such that every closed point of `S − U` has degree divisible by
@@ -558,7 +597,8 @@ In this section `k` contains `μ_ℓ`.
 * **Equivariant morphisms** (HW, Lemma 8.24 and Corollary 8.24.1). Let `p : X → S` be
   pseudo-Galois with group `Γ ≅ ℤ/ℓ`, `f : X′ → X` a `Γ`-equivariant morphism of projective
   varieties of the same dimension, and `S′ = X′/Γ`. If `η(X/S)` and `η(X′/S′)` are defined, then
-  `η(X′/S′) = deg(f) · η(X/S)`. In particular `η(X/S) = η(X/(X/Γ))`.
+  `η(X′/S′) = deg(f) · η(X/S)`, where `deg(f) = 0` if `f` is not surjective. In particular
+  `η(X/S) = η(X/(X/Γ))`.
 
 *Needs:* SchemeAndStackFoundations §§1.17, 1.26, 5.1, 5.3; Mathlib `IsGalois`,
 `AlgebraicGeometry.IsFinite`, `AlgebraicGeometry.Etale`.
@@ -585,16 +625,21 @@ covers with group `Γ ≅ ℤ/ℓ`, with `X` and `X′` projective of the same d
 where `deg(f) = 0` if `f` is not dominant. (HW, Theorem 8.25.)
 
 The map `f` induces a rational map `f̄ : S′ ⇢ S` of the same degree. Choose a smooth projective
-`S̃` with a birational morphism to `S′` on which `f̄` becomes a morphism, let `X̃` be the
-normalization of `X′ ×_{S′} S̃` in `k(X′)`, apply birational base change of §2.2 to pass from
-`X′/S′` to `X̃/S̃`, and then the pull-back formula for degrees on open sets to the morphism
-`S̃ → S`, over which `X̃` and `X ×_S S̃` agree above the étale locus.
+`S̃` with a birational morphism `π : S̃ → S′` on which `f̄` becomes a morphism `f̃ : S̃ → S`, and
+let `X̃` be the normalization of `X′ ×_{S′} S̃` in `k(X′)`. By birational base change (§2.2),
+`η(X̃/S̃)` is defined and equals `η(X′/S′)`. Let `U ⊂ S` and `U′ ⊂ S′` be open sets as in the
+definition of `η(X/S)` and `η(X′/S′)`, and `Ũ = f̃^{−1}(U) ∩ π^{−1}(U′)`; every closed point of
+`S̃ − Ũ` has degree divisible by `ℓ`, because it maps to a closed point of `S − U` or of
+`S′ − U′`. Over the smooth variety `Ũ` both `X̃` and `X ×_S Ũ` are `Γ`-torsors, and `f` is an
+equivariant rational map between them, so they are isomorphic (§2.2) and the line bundle of
+`X̃/S̃` on `Ũ` is the pull-back of that of `X/S`. The pull-back formula for degrees on open sets,
+applied to `f̃`, gives `η(X̃/S̃) = deg(f̃) · η(X/S)`.
 
 *Needs:* §2.2; ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 
 **Checks.**
 
-* `f` the identity gives independence of the choices in the definition.
+* `X′ = X`, `f` the identity and `S′ = X/Γ` recover `η(X/S) = η(X/(X/Γ))` of §2.2.
 * If `η(X/S) ≠ 0` and `η(X′/S′) ≠ 0` then every equivariant rational map `X′ ⇢ X` is dominant
   of degree prime to `ℓ`.
 * If `X′ → S′` is a Galois cover of a smooth projective `S′` of positive dimension then
@@ -605,13 +650,17 @@ normalization of `X′ ×_{S′} S̃` in `k(X′)`, apply birational base change
 
 ### 3.1 Forms on line bundles and Kummer algebras
 
-* **Forms.** An *`ℓ`-form* on a locally free sheaf `E` on a scheme `X` is an `O_X`-linear map
-  `φ : Sym^ℓ E → O_X`; its *associated `ℓ`-ary form* is `e ↦ φ(e^ℓ)`. On an invertible sheaf `L`
-  the two notions coincide: locally `φ(tv) = c t^ℓ` for a generator `v`, with `c = φ(v)`. Forms
-  pull back, and forms `φ_i` on invertible sheaves `L_i` have a tensor product form on
-  `⊗ L_i`. Write `V(φ) = {x : φ|_x = 0}`, a closed subset. On a one-dimensional vector space
-  over a field `F`, nonzero `ℓ`-forms up to isometry are the classes in `Fˣ/F^{×ℓ}`.
-  (HW, §9.1 and Definition 9.3.)
+* **Forms.** An *`ℓ`-form* on a locally free sheaf `E` of finite rank on a scheme `X` is a
+  section `φ` of `Sym^ℓ(E^∨)`, that is, a homogeneous polynomial function of degree `ℓ` on
+  `𝕍(E)`, written `e ↦ φ(e)`. An `O_X`-linear map `Sym^ℓ E → O_X` gives the `ℓ`-form
+  `e ↦ φ(e^ℓ)`, and every `ℓ`-form arises so when `ℓ!` is invertible on `X`. On an invertible
+  sheaf `L` an `ℓ`-form is the same as an `O_X`-linear map `L^{⊗ℓ} → O_X`: locally
+  `φ(tv) = c t^ℓ` for a generator `v`, with `c = φ(v)`. Forms pull back along morphisms of
+  schemes and restrict along `O_X`-linear maps `E′ → E`, and forms `φ_i` on invertible sheaves
+  `L_i` have a tensor product form on `⊗ L_i`. Write `V(φ) = {x : φ|_x = 0}`, a closed subset.
+  On a one-dimensional vector space over a field `F`, nonzero `ℓ`-forms up to isometry are the
+  classes in `Fˣ/F^{×ℓ}`. (HW, §9.1 and Definition 9.3, where forms are maps `Sym^ℓ E → O_X`;
+  the definition here includes the norm of a Kummer algebra in every characteristic.)
 * **Symbols of forms** (HW, Definition 9.4 and Lemma 9.5). For invertible sheaves
   `H_1, …, H_n` with `ℓ`-forms `α_i` and a point `x` with all `α_i|_x ≠ 0`, define
   `{α_1, …, α_n}|_x = {α_1|_x(u_1), …, α_n|_x(u_n)} ∈ K^M_n(k(x))/ℓ` for generators `u_i` of
@@ -619,7 +668,8 @@ normalization of `X′ ×_{S′} S̃` in `k(X′)`, apply birational base change
   generic point, the set of such `x` is open and the symbol at `x` is the specialization of the
   symbol at the generic point.
 * **The canonical form on `ℙ(E)`** (HW, Definition 9.6). An `ℓ`-form `ψ` on `E` induces the
-  `ℓ`-form `ε : O(−1)^{⊗ℓ} → Sym^ℓ π^*E → O` on the tautological sheaf of `ℙ(E)`.
+  `ℓ`-form `ε` on the tautological sheaf of `ℙ(E)`, the restriction of `π^*ψ` along
+  `O(−1) ⊂ π^*E`; it is the image of `ψ` under `π^* Sym^ℓ(E^∨) → O(ℓ)`.
 * **The line bundle case** (HW, Example 9.7 and Lemma 9.9). For an invertible sheaf `L` with
   `ℓ`-form `φ`, give `O ⊕ L` the form `ψ(t, u) = t^ℓ − φ(u)` and `O(−1)` on `ℙ(O ⊕ L)` the form
   `ε`. At a point `(1 : u)` the form `ε` takes the value `1 − φ(u)` on the generator `(1, u)`,
@@ -631,9 +681,9 @@ normalization of `X′ ×_{S′} S̃` in `k(X′)`, apply birational base change
   `L^{⊗i} ⊗ L^{⊗j} → L^{⊗(i+j)}` for `i + j < ℓ` and
   `L^{⊗i} ⊗ L^{⊗j} → L^{⊗(i+j−ℓ)}` induced by `φ` otherwise; locally it is `O[u]/(u^ℓ − φ(u))`.
   It is a finite locally free commutative `O_X`-algebra of rank `ℓ`, étale over `X − V(φ)`.
-  Its fibre at `x ∉ V(φ)` is `k(x)[u]/(u^ℓ − c)`, a field if `c ∉ k(x)^{×ℓ}`. Its norm is an
-  `ℓ`-form `N : Sym^ℓ A_φ(L) → O`, and the canonical form on `O(−1)` over `ℙ(A_φ(L))` is the
-  norm of the tautological section. With `μ_ℓ ⊂ k`, `μ_ℓ` acts on `A_φ(L)` through its action on
+  Its fibre at `x ∉ V(φ)` is `k(x)[u]/(u^ℓ − c)`, a field if `c ∉ k(x)^{×ℓ}`. Its norm `N` is
+  an `ℓ`-form on `A_φ(L)`, and the canonical form on `O(−1)` over `ℙ(A_φ(L))` is the norm of
+  the tautological section. With `μ_ℓ ⊂ k`, `μ_ℓ` acts on `A_φ(L)` through its action on
   `L` by scalars, and `Spec A_φ(L) → X` is the quotient by this action.
 * **Symmetric powers of the projective line bundle.** `Sym^{ℓ−1}_X ℙ(O ⊕ L) ≅ ℙ(A_φ(L))` over
   `X`, the isomorphism sending `((t_1 : u_1), …, (t_{ℓ−1} : u_{ℓ−1}))` to the line spanned by
@@ -666,9 +716,10 @@ normalization of `X′ ×_{S′} S̃` in `k(X′)`, apply birational base change
 * **The forms** (HW, Definition 9.16). Given `ℓ`-forms `φ_{−1}` on `L_{−1}` and `φ_0` on `L_0`,
   the form `φ_{r−1}` on `L_{r−1}` gives the form `ε` on each `O(−1)` (§3.1), their product
   `Ψ_r` on `O_{Y_r}(−1, …, −1)`, and `φ_r = (f_{r−1} f_r)^* φ_{r−2} ⊗ Ψ_r` on `L_r`.
-* **The `k`-tower.** For units `a_1, a_2 ∈ kˣ` take `Y_0 = Spec k`, `L_{−1} = L_0 = k`,
-  `φ_{−1}(t) = a_1 t^ℓ` and `φ_0(t) = a_2 t^ℓ`. Put `S = Y_ℓ`, `J = J_1 = L_ℓ`,
-  `J_1′ = f_ℓ^* L_{ℓ−1}`, `γ = γ_1 = φ_ℓ`, `γ_1′ = f_ℓ^* φ_{ℓ−1}`.
+* **The `k`-tower** (HW, Example 9.11 and Remark 9.11.1). For units `a_1, a_2 ∈ kˣ` take
+  `Y_0 = Spec k`, `L_{−1} = L_0 = k`, `φ_{−1}(t) = a_1 t^ℓ` and `φ_0(t) = a_2 t^ℓ`. Put
+  `S = Y_ℓ`, `J = J_1 = L_ℓ`, `J_1′ = f_ℓ^* L_{ℓ−1}`, `γ = γ_1 = φ_ℓ`,
+  `γ_1′ = f_ℓ^* φ_{ℓ−1}`.
 * **Chow ring** (HW, Lemmas 9.12 and 9.14, Proposition 9.15). With `λ_r = c_1(L_r)` and
   `z_{r,j}` the first Chern class of the `j`-th tautological sheaf,
   `CH^*(Y_r) = CH^*(Y_{r−1})[z_{r,1}, …, z_{r,ℓ−1}]/(z_{r,j}² − λ_{r−1} z_{r,j})`,
@@ -867,7 +918,7 @@ Fix a base variety `S′` over `k`.
      particular every `γ_i`, `γ_i′` is nonzero at every `k`-point of `S`, and for `s ∈ S(k)`
      `a = {γ(s), γ_1′(s), …, γ′_{n−1}(s)}` in `K^M_n(k)/ℓ` and
      `{a_1, …, a_{i−1}, γ_i(s)} = {γ(s), γ_1′(s), …, γ′_{i−1}(s)}`;
-  6. `deg c_1(J_i)^{dim S_i} ≡ −1 (mod ℓ)` on `S_i` for every `i < n`; in particular
+  6. `deg c_1(J_i)^{dim S_i} ≡ (−1)^{n−i} (mod ℓ)` on `S_i` for every `i ≤ n`; in particular
      `deg c_1(J)^{dim S}` is prime to `ℓ`.
   Parts (2) and (4) follow from the model lemma and "zeros split" of §3.4; (3) and (5) follow
   from (2), (4) and §0.1.
@@ -876,10 +927,25 @@ Fix a base variety `S′` over `k`.
   λ_i − λ_{i−2} − z_i : 1 ≤ i ≤ r)` and `Ā_r = A_r/λ_{−1}A_r`, with all generators in degree
   one. When `H_1, …, H_{m−2}` are trivial there is a ring homomorphism `A_ℓ → ch(Y_ℓ)` sending
   `λ_i` to `c_1(L_i)^{ℓ^{m−2}}` and `z_i` to `c_1(O_{Y_i}(−1, …, −1))^{ℓ^{m−2}}`. Prove: in
-  `Ā_r` every element `u` of degree one satisfies `u^{ℓ²} = u^ℓ λ_0^{ℓ²−ℓ}`; in `Ā_ℓ`,
-  `λ_ℓ^{ℓ^N − ℓ} = λ_0^{ℓ^N − ℓ²}(∏ z_i^{ℓ−1} + Tλ_0)` for `N ≥ 2` and some `T`; and deduce
-  first `deg c_1(J_{n−1})^{dim S_{n−1}} ≡ −1` and then
-  `deg c_1(J_{i−1})^{dim S_{i−1}} ≡ deg c_1(J_i)^{dim S_i} (mod ℓ)` for `i ≤ n − 1`.
+  `Ā_r` every element `u` of degree one satisfies `u^{ℓ²} = u^ℓ λ_0^{ℓ²−ℓ}`; and in `Ā_ℓ`,
+  `λ_ℓ^{ℓ^N − ℓ} = λ_0^{ℓ^N − ℓ²}(∏ z_i^{ℓ−1} + Tλ_0)` for `N ≥ 2` and some `T`. For the first,
+  `Ā_r` embeds in a product of rings `𝔽_ℓ[λ_0][v_1, …, v_k]/(v_1^ℓ, …, v_k^ℓ)` in each of which
+  the image of every element of degree one is `bλ_0 + v` with `b ∈ 𝔽_ℓ` and `v` in the span of
+  the `v_j`, so that its `ℓ`-th power is `bλ_0^ℓ`. One proves by induction on `r` that such an
+  embedding exists with the pair `(λ_{r−1}, λ_r)` of the form `(cw, c′w)` in each factor, where
+  `(c, c′) ≠ (0, 0)` in `𝔽_ℓ²` and `w = λ_0 + v`: when `c′ ≠ 0` the relation
+  `z_{r+1}^ℓ − λ_r^{ℓ−1}z_{r+1} = ∏_{e ∈ 𝔽_ℓ}(z_{r+1} − eλ_r)` splits the factor into `ℓ`
+  factors, the differences of the roots being non-zero-divisors, and when `c′ = 0` the relation
+  is `z_{r+1}^ℓ = 0` and `z_{r+1}` is a new variable `v_j`.
+  Now apply the homomorphism for the step from `T = S_i` to `S_{i−1}`, `2 ≤ i ≤ n`, in which
+  `m = i`, `L_{−1} = H_{i−1}` is trivial, so that it factors through `Ā_ℓ`, and `λ_0` maps to
+  `c_1(J_i)^{ℓ^{i−2}}`. With `N = n − i + 2` it gives
+  `c_1(J_{i−1})^{dim S_{i−1}} = y · ∏_{r=1}^{ℓ} c_1(O_{Y_r}(−1, …, −1))^D` in `ch_0(S_{i−1})`,
+  where `y = c_1(J_i)^{dim S_i}` is a zero-cycle on `S_i`, so that `y · c_1(J_i) = 0`, and
+  `D = ℓ^{i−1} − ℓ^{i−2}` is the relative dimension of each `Y_r → Y_{r−1}`. The push-forward of
+  `c_1(O_{Y_r}(−1, …, −1))^D` to `Y_{r−1}` is its degree on a fibre, which is `−1` by §3.4.
+  Hence `deg c_1(J_{i−1})^{dim S_{i−1}} ≡ (−1)^ℓ deg c_1(J_i)^{dim S_i} (mod ℓ)`, and
+  `(−1)^ℓ ≡ −1 (mod ℓ)` for every prime `ℓ`. Since `deg c_1(J_n)^0 = 1`, part (6) follows.
 
 *Needs:* §§0.1, 3.2, 3.3, 3.4; SchemeAndStackFoundations §§5.1, 5.3, 5.4, 5.6.
 
@@ -888,7 +954,10 @@ Fix a base variety `S′` over `k`.
 * `n = 2` recovers §3.2: `m = 2`, `T = Spec k`, `L_{−1} = H_1` with `a_1t^ℓ`, `L_0 = H_2` with
   `a_2t^ℓ`.
 * `n = 1`: `S = Spec k`, `dim S = ℓ − ℓ = 0`, `γ = a_1`, and (3) says `a_1 ∉ k^{×ℓ}`, which is
-  `{a_1} ≠ 0`. Part (6) is empty and `deg c_1(J)^0 = 1`.
+  `{a_1} ≠ 0`. Part (6) reads `deg c_1(J)^0 = 1`.
+* Part (6) for `n = 2`, `i = 1` is `deg c_1(J)^{ℓ²−ℓ} ≡ −1` of §3.2. For `ℓ = 3`, `n = 3` the
+  degrees on `S_2` and on `S = S_1` are `≡ −1` and `≡ 1` modulo `3`: the sign alternates along
+  the tower for odd `ℓ`.
 * Dimension: `Σ_{i=1}^{n−1} (ℓ^{i+1} − ℓ^i) = ℓ^n − ℓ`. For `ℓ = 2`, `n = 3`: `dim S = 6`,
   `dim S_2 = 4`.
 * Sign in the model lemma: each of the `ℓ` moves changes the symbol
@@ -910,26 +979,34 @@ In this section `k` contains `μ_ℓ`, so that `μ_ℓ^n` is a constant group.
   nontrivial subgroups of the factors.
 * **Stability** (HW, Remark 9.44.1, Examples 9.45, 9.46 and 9.46.1). A fibre product of nice
   `G`-varieties over a `G`-variety is nice. If `G` acts nicely on `L` over `X`, it acts nicely
-  on `ℙ(O ⊕ L)` and on its tautological sheaf: above a fixed point `x` the fixed points are
-  `[O]` and `[L]`, with characters `ρ` and `ρ^{−1}` on `O(−1)` where `ρ` is the character on
-  `L|_x`. If moreover `G` is an `ℓ`-group and `L` carries a `G`-invariant `ℓ`-form, `G` acts
-  nicely on `ℙ(A)` for the Kummer algebra `A = A_φ(L)`: above `x` the fixed points are the `ℓ`
-  points `[L^{⊗i}]`, `0 ≤ i < ℓ`, and the vertical tangent space at each is
-  `ρ ⊕ ρ² ⊕ ⋯ ⊕ ρ^{ℓ−1}`, the reduced regular representation of `μ_ℓ` when `G = μ_ℓ`. The
-  action on `ℙ(O ⊕ A)` is not nice: its fixed locus contains the line `ℙ(O ⊕ O)` above `x`.
+  on `ℙ(O ⊕ L)`: above a fixed point `x` the fixed points are `[O]` and `[L]`, and `G` acts on
+  the fibre of the tautological sheaf `O(−1)` there by the trivial character and by `ρ`, where
+  `ρ` is the character on `L|_x`; so the action on `O(−1)` is not nice. If moreover `G` is an
+  `ℓ`-group and `L` carries a `G`-invariant `ℓ`-form `φ`, `G` acts nicely on `ℙ(A)` for the
+  Kummer algebra `A = A_φ(L)`: above `x` the fixed points are the `ℓ` points `[L^{⊗i}]`,
+  `0 ≤ i < ℓ`, and the vertical tangent space at `[L^{⊗i}]` is `⊕_{j ≠ i} ρ^{j−i}`. When
+  `ρ^ℓ = 1`, in particular when `G = μ_ℓ^n` or `φ|_x ≠ 0`, this is
+  `ρ ⊕ ρ² ⊕ ⋯ ⊕ ρ^{ℓ−1}` at each of the `ℓ` points, the pull-back of the reduced regular
+  representation of `μ_ℓ` along `ρ`. The action on `ℙ(O ⊕ A)` is not nice: its fixed locus
+  contains the line `ℙ(O ⊕ O)` above `x`.
 * **Characters of `μ_ℓ^n`** (HW, Lemma 9.47). Every nontrivial character of `μ_ℓ^n` is the
   composite of a surjection `μ_ℓ^n → μ_ℓ` and the standard character.
 * **The towers** (HW, Lemma 9.48 to Corollary 9.51). `∏ Aut(H_i)` acts on the towers of §3.4
   and §3.5 by functoriality. If `G = μ_ℓ^n` acts nicely on `S′` and on `{H_1, …, H_r}`, then it
-  acts nicely on `P_r`, `Q_r` and the sheaf `H_r ⊠ K_{r−1}`. If `G = G_0 × μ_ℓ^m` acts nicely on
-  `T` and on `{H_1, …, H_{m−2}, L_0, L_{−1}}`, it acts nicely on each `Y_r` of the model of
-  §3.5 and on `{H_1, …, H_{m−2}, L_r, L_{r−1}}`. Consequently `G = μ_ℓ^n`, acting through the
-  scalar actions on `H_1, …, H_n` over `S_n = Spec k`, acts nicely on the chain variety `S` and
-  on `J`, and it leaves all the forms `γ_i`, `γ_i′` invariant.
+  acts nicely on `P_r`, `Q_r` and the sheaf `H_r ⊠ K_{r−1}`: at a fixed point the characters of
+  `G` on `H_1, …, H_r` are linearly independent in the character group, and that on `K_{r−1}`
+  lies in the span of the first `r − 1`. If `G = μ_ℓ^n` acts nicely on `T` and on
+  `{H_1, …, H_{m−2}, L_0, L_{−1}}`, it acts nicely on each `Y_r` of the model of §3.5 and on
+  `{H_1, …, H_{m−2}, L_r, L_{r−1}}`: the character on `L_{r+1}` is that on `L_{r−1}` times one
+  in the span of those on `H_1, …, H_{m−2}, L_r`, so independence is preserved. Consequently
+  `G = μ_ℓ^n`, acting through the scalar actions on `H_1, …, H_n` over `S_n = Spec k`, acts
+  nicely on each `S_i` and on `{H_1, …, H_{i−1}, J_i, J_i′}`, in particular on the chain variety
+  `S` and on `J`, and it leaves all the forms `γ_i`, `γ_i′` invariant.
 * **The bundle of Kummer algebras.** Let `S`, `J`, `γ` be the output of §3.5 for a nonzero
   symbol `a` of length `n`, and `A = A_γ(J)`. Write `S(γ^{1/ℓ}) = Spec A`, finite and flat of
-  degree `ℓ` over `S`. For `s ∈ S(k)`, `A|_s = k[u]/(u^ℓ − γ(s))` is a field (the chain lemma,
-  parts (3) and (5), applied at `s`), written `k(γ(s)^{1/ℓ})`, and it splits `a`. The group
+  degree `ℓ` over `S`. For `s ∈ S(k)`, `A|_s = k[u]/(u^ℓ − γ(s))` is a field, written
+  `k(γ(s)^{1/ℓ})`, and it splits `a`: by part (5) of the chain lemma `a = {γ(s), γ_1′(s), …}` is
+  nonzero in `K^M_n(k)/ℓ`, so `γ(s) ∉ k^{×ℓ}`. The group
   `μ_ℓ^n` acts nicely on `ℙ(A)`, with `ℓ` fixed points above each fixed point of `S`.
 * **The Kummer cover is pseudo-Galois with `η ≠ 0`** (HW, Lemma 9.54). `S(γ^{1/ℓ})` is a variety
   and `S(γ^{1/ℓ}) → S` is a pseudo-Galois cover with group `μ_ℓ`; `η(S(γ^{1/ℓ})/S)` is defined,
@@ -944,34 +1021,43 @@ In this section `k` contains `μ_ℓ`, so that `μ_ℓ^n` is a constant group.
   `ℓ` over `F`; it is a pseudo-Galois cover of `S̃` with group `μ_ℓ`, mapping equivariantly to
   `S(γ^{1/ℓ})`; `η(S̃(γ^{1/ℓ})/S̃)` is defined, with `U = h^{−1}(S − V(γ))`, and equals
   `deg(h) · deg c_1(J)^{dim S}`, by the pull-back formula for degrees on open sets (§2.2).
-* **Cyclic powers** (HW, Remark 9.55.1 and Proposition 9.56). Let `k` have characteristic zero
-  and `X` be a geometrically irreducible norm variety for `a`. Write `C^ℓX = X^ℓ/C_ℓ` for the
-  quotient of `X^ℓ` by cyclic permutation (§2.2). Then `X^ℓ → C^ℓX` is pseudo-Galois with group
-  `C_ℓ ≅ μ_ℓ`, étale away from the diagonal, `C^ℓX` is smooth away from the image of the
-  diagonal, and `η(X^ℓ/C^ℓX)` is defined because closed points of `X` have degree divisible by
-  `ℓ`. The field `k(S)(γ^{1/ℓ})` splits `a`, so, passing to a maximal prime-to-`ℓ` extension of
+* **Cyclic powers** (HW, Remark 9.55.1 and Proposition 9.56). Let `k` have characteristic zero,
+  `n ≥ 2`, and `X` be a geometrically irreducible norm variety for `a`. Write `C^ℓX = X^ℓ/C_ℓ`
+  for the quotient of `X^ℓ` by cyclic permutation (§2.2). Then `X^ℓ → C^ℓX` is pseudo-Galois
+  with group `C_ℓ ≅ μ_ℓ`, étale away from the diagonal, `C^ℓX` is smooth away from the image of
+  the diagonal, the diagonal `X → C^ℓX` is a closed immersion because `ℓ` is invertible, and
+  `η(X^ℓ/C^ℓX)` is defined because closed points of `X` have degree divisible by `ℓ`. The
+  field `k(S)(γ^{1/ℓ})` splits `a`, so, passing to a maximal prime-to-`ℓ` extension of
   `k(S)` and using that `X` is `ℓ`-generic, there is a finite extension `F/k(S)` of degree prime
   to `ℓ` with `X(F(γ^{1/ℓ})) ≠ ∅`. With `S̃` as in the previous item this point is a rational
   map `φ : S̃(γ^{1/ℓ}) ⇢ X`; for a generator `σ` of `μ_ℓ` the map
   `g = (φ, φσ, …, φσ^{ℓ−1}) : S̃(γ^{1/ℓ}) ⇢ X^ℓ` is equivariant, and by §2.3
   `η(S̃(γ^{1/ℓ})/S̃) = deg(g) · η(X^ℓ/C^ℓX)`. The left side is nonzero, so `g` is dominant of
   degree prime to `ℓ`, and so is the induced rational map `ḡ : S̃ ⇢ C^ℓX`.
-* **Theorem (**HW, Theorem 9.52**).** Let `k` be an `ℓ`-special field of characteristic zero and
-  `a` a nonzero symbol of length `n ≥ 1` that admits a norm variety `X`. For every extension
-  `E/k` of degree `ℓ` that splits `a` there is a point `s ∈ S(k)` with `E ≅ k(γ(s)^{1/ℓ})`.
-  For `n = 1` this is Kummer theory. For `n ≥ 2`, `X` is geometrically irreducible (§0.4) and
-  has an `E`-point `ψ`; the points `ψσ^i` give a `k`-point `z` of `C^ℓX` off the image of the
-  diagonal, because `X(k) = ∅`, hence in the smooth locus, and the fibre of `X^ℓ → C^ℓX` over
-  `z` is `Spec E`. After a blow-up of `S̃` the map `ḡ` is a morphism of projective varieties of
-  the same dimension and degree prime to `ℓ`, so §1.3 lifts `z` to a point `s̃ ∈ S̃(k)`; its
-  image `s ∈ S(k)` has `γ(s) ≠ 0`, the Kummer cover is étale above `s̃`, and its fibre there
-  maps to `Spec E`, so `k(γ(s)^{1/ℓ}) ≅ E`.
+* **Theorem (**HW, Theorem 9.52**).** Let `k` be an `ℓ`-special field of characteristic zero and `a`
+  a nonzero symbol of length `n ≥ 1` that admits a norm variety `X`. Let `(a_1, …, a_n)` be any
+  sequence of units with `a = {a_1, …, a_n}` and `S`, `J`, `γ` its chain variety. For every
+  extension `E/k` of degree `ℓ` that splits `a` there is a point `s ∈ S(k)` with `E ≅
+  k(γ(s)^{1/ℓ})`. For `n = 1` this is Kummer theory. For `n ≥ 2`, `X` is geometrically irreducible
+  (§0.4) and has an `E`-point `ψ`; the points `ψσ^i` give a `k`-point `z` of `C^ℓX` off the image of
+  the diagonal, because `X(k) = ∅`, hence in the smooth locus, and the fibre of `X^ℓ → C^ℓX` over
+  `z` is `Spec E`. After a blow-up of `S̃` the map `ḡ` is a morphism of projective varieties of the
+  same dimension and degree prime to `ℓ`, so §1.3 lifts `z` to a point `s̃ ∈ S̃(k)`; its image `s ∈
+  S(k)` has `γ(s) ≠ 0`. Over the open subset of `S̃` where `γ ≠ 0` and `ḡ` avoids the image of the
+  diagonal, `S̃(γ^{1/ℓ})` and the pull-back of `X^ℓ → C^ℓX` along `ḡ` are `μ_ℓ`-torsors and `g` is
+  an equivariant rational map between them, hence they are isomorphic (§2.2). The fibres at `s̃` are
+  `Spec k(γ(s)^{1/ℓ})` and `Spec E`, so `k(γ(s)^{1/ℓ}) ≅ E`.
 * **Corollary (**HW, Corollary 9.53**).** With `k`, `a`, `X` as in the theorem, let
   `E_1, …, E_n` be extensions of `k` of degree `ℓ` that split `a`. Then there are
   `a_1′, …, a_n′ ∈ kˣ` with `a = {a_1′, …, a_n′}` such that `E_i` splits `{a_1′, …, a_i′}` for
-  every `i`.
+  every `i`. The proof is by induction on the number `j` of fields treated. Given a sequence
+  `(a_1, …, a_n)` with symbol `a` such that `E_i` splits `{a_1, …, a_{i−1}}` for `2 ≤ i ≤ j`,
+  which the case `j − 1` applied to `E_2, …, E_j` provides, the theorem for the chain variety of
+  this sequence gives `s ∈ S(k)` with `E_1 ≅ k(γ(s)^{1/ℓ})`, and `a_1′ = γ(s)`,
+  `a_i′ = γ′_{i−1}(s)` for `2 ≤ i ≤ n` have the property for `E_1, …, E_j`, by part (5) of the
+  chain lemma.
 
-*Needs:* §§0.1, 1.3, 2.2, 2.3, 3.1, 3.4, 3.5; AlgebraicCobordismAndDegreeFormulas §4.3;
+*Needs:* §§0.1, 0.4, 1.3, 2.2, 2.3, 3.1, 3.4, 3.5;
 ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
 
 **Checks.**
@@ -1127,9 +1213,10 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2; SchemeAndStackFoundati
 
 **Checks.**
 
-* The construction fails for `n = 2`: then `Y = Spec k(a_1^{1/ℓ})`, `S^ℓY` is a finite set of
-  points, and `X^o` is not connected. Over each point `u` the hypersurface `N = a_2` in
-  `𝔸^ℓ_{k(u)}` is the affine norm hypersurface of §0.1 over `k(u)`. (HW, Example 10.20.1.)
+* The construction fails for `n = 2`: then `Y = Spec E` with `E = k(a_1^{1/ℓ})`, `S^ℓY` is a
+  finite set of more than one point, and `X^o` is not connected. Over the `k`-point of `S^ℓY`
+  given by the cycle `[Spec E]` the algebra `𝒜` has fibre `E`, and the fibre of `X^o` is the
+  affine norm hypersurface of §0.1. (HW, Example 10.20.1.)
 * Dimension count: `dim S^ℓY = ℓ(ℓ^{n−2} − 1) = ℓ^{n−1} − ℓ`, the rank of `𝒜` adds `ℓ`, and the
   equation removes `1`: `ℓ^{n−1} − 1`.
 * `ℓ = 2`, `n = 3`: `Y` is a conic, `S²Y ≅ ℙ²` is smooth so `U = S²Y`, and `X^o` is a
@@ -1139,7 +1226,7 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2; SchemeAndStackFoundati
 
 ## Layer 5: The norm principle and Rost varieties
 
-Throughout this layer `k` is an `ℓ`-special field of characteristic zero, `a = {a_1, …, a_n}`
+Throughout §§5.1–5.3 `k` is an `ℓ`-special field of characteristic zero, `a = {a_1, …, a_n}`
 is a nonzero symbol with `n ≥ 2`, and `X` is a norm variety for `a`; it is geometrically
 irreducible by §0.4, and `X(k) = ∅`. `S`, `J`, `γ`, `A = A_γ(J)` are the chain variety and
 Kummer algebra of `a` (§3.5, §3.6), so `dim S = ℓ^n − ℓ` and `ℙ(A)` is a `ν_n`-variety (§4.1
@@ -1157,7 +1244,8 @@ for the symbol `a` in the role of `{a_1, …, a_{n−1}}`).
   Severi–Brauer variety of a central division algebra `D` of degree `ℓ` over `F`. Then
   `A₀(Y, K₁) = Ā₀(Y, K₁)`, `N` is injective with image `Nrd(Dˣ)`, and every element of
   `A₀(Y, K₁)` equals `[y, λ]` for a closed point `y` of degree `ℓ` and `λ ∈ F(y)ˣ`: write
-  `N(θ) = Nrd(λ)` and take `y` with `F(y) = F(λ) ⊂ D`.
+  `N(θ) = Nrd(λ)` with `λ ∈ Dˣ`, choose a maximal subfield `L ⊂ D` containing `λ`, which is
+  `F(λ)` unless `λ ∈ F`, and take `y` with `F(y) ≅ L`; then `N[y, λ] = N_{L/F}(λ) = Nrd(λ)`.
 * **Multiplication principle** (HW, Theorem 11.5). `Ã₀(k)` is a subgroup of `Ā₀(X, K₁)`. It is
   nonempty since `k(a_1^{1/ℓ})` splits `a`, and closed under inverses. Given `[x_1, α_1]` and
   `[x_2, α_2]`, use the corollary of §3.6 to write `a = {a_1′, …, a_n′}` with `k(x_1)` splitting
@@ -1199,16 +1287,20 @@ for the symbol `a` in the role of `{a_1, …, a_{n−1}}`).
   immersions, `Res_{E/k}(V)(F) = V(E ⊗_k F)`, and for `E/k` Galois with group `Γ`,
   `Res_{E/k}(V) ×_k E ≅ ∏_{g ∈ Γ} V^g`. Write `𝔸^E = Res_{E/k}𝔸¹ ≅ 𝔸^{[E:k]}`, with
   `𝔸^E(F) = E ⊗_k F`. (HW, Definition 11.12, Example 11.13, Lemma 11.14.)
-* **A second pencil** (HW, Definitions 11.15 and 11.16, 11.17). Fix `E = k[ε]`, `ε^ℓ = c ∈ k`,
-  a field of degree `ℓ` with `a_E ≠ 0`. Let `B = A ⊕ O_S·ε ⊂ A ⊗_k E`, locally free of rank
-  `ℓ + 1` over `O_S`, with `N_B : B → O_S ⊗_k E` the restriction of the norm of `A ⊗_k E` over
-  `O_S ⊗_k E`. Let `U = ℙ(A) × ℙ(B)^{ℓ−1}` over `S^ℓ`, of dimension `ℓ^{n+1} − 1`, `L` the
-  external tensor product of the tautological sheaves, and `N : L → O ⊗_k E` the product of
-  `N_A` on the first factor and `N_B` on the others. Let
-  `Y ⊂ ℙ(L ⊕ O) × 𝔸^E` be the closed subscheme of points `([α : t], w)` with
-  `N(α) = t^ℓw`, and `Y^w` its fibre over `w ∈ 𝔸^E`. A `k`-point of `Y^w` with `t = 1` is given
-  by points `s_0, …, s_{ℓ−1} ∈ S(k)`, `b_0 ∈ A|_{s_0}`, `b_i ∈ A|_{s_i}` and `t_i ∈ k` with
-  `N_{A_0/k}(b_0) ∏_{i=1}^{ℓ−1} N_{A_i ⊗ E/E}(b_i + t_iε) = w`, where `A_i = A|_{s_i}`.
+* **A second pencil** (HW, Definitions 11.15 and 11.16, Notation 11.17). Fix `E = k[ε]`, `ε^ℓ = c ∈
+  k`, a field of degree `ℓ` with `a_E ≠ 0`. Let `B = A ⊕ O_S·ε ⊂ A ⊗_k E`, locally free of rank `ℓ +
+  1` over `O_S`, with `N_B : B → O_S ⊗_k E` the restriction of the norm of `A ⊗_k E` over `O_S ⊗_k
+  E`. Let `U = ℙ(A) × ℙ(B)^{ℓ−1}` over `S^ℓ`, of dimension `ℓ^{n+1} − 1`, `L` the external tensor
+  product of the tautological sheaves, and `N : L → O ⊗_k E` the product of `N_A` on the first
+  factor and `N_B` on the others. Let `Y ⊂ ℙ(L ⊕ O) × 𝔸^E` be the closure of the locally closed
+  subscheme of points `([α : t], w)` with `t ≠ 0` and `N(α) = t^ℓw`, which is the graph of `N : 𝕍(L)
+  → 𝔸^E`, and `Y^w` its fibre over a point `w` of `𝔸^E`. Then `Y` is a variety of dimension
+  `ℓ^{n+1}`, projective over `𝔸^E`, every point `([α : t], w)` of `Y` satisfies `N(α) = t^ℓw`, and
+  `Y → 𝔸^E` is dominant with generic fibre of dimension `ℓ^{n+1} − ℓ`. The closed subscheme defined
+  by `N(α) = t^ℓw` alone is larger: it contains all points with `t = 0` and `N_A(b_0) = 0`, a set of
+  dimension `ℓ^{n+1} + ℓ − 2`. A `k`-point of `Y^w` with `t = 1` is given by points `s_0, …, s_{ℓ−1}
+  ∈ S(k)`, `b_0 ∈ A|_{s_0}`, `b_i ∈ A|_{s_i}` and `t_i ∈ k` with `N_{A_0/k}(b_0) ∏_{i=1}^{ℓ−1}
+  N_{A_i ⊗ E/E}(b_i + t_iε) = w`, where `A_i = A|_{s_i}`.
 * **Fixed points** (HW, Lemmas 11.18, 11.19, 11.21, Proposition 11.22, Theorem 11.23, Corollary
   11.24). `G = μ_ℓ^n` acts on `B`, `U`, `Y` over `𝔸^E`. If `Y` has a `k`-point with `t = 0`
   then `a_E = 0`. For every `w`, `Fix_G(Y^w)` does not meet `{t = 0}`; for `w` outside a proper
@@ -1219,19 +1311,35 @@ for the symbol `a` in the role of `{a_1, …, a_{n−1}}`).
 * **The correspondence** (HW, (11.25), Lemma 11.26, Theorem 11.27, Lemma 11.28). Let `Q` be
   the pencil of §4.1 formed from `a`, `Q̃ → Q` the canonical resolution, which is equivariant
   for `G` and an isomorphism where `t ≠ 0`, and `RQ̃ = Res_{E/k}(Q̃_E)` with its morphism
-  `Rq : RQ̃ → 𝔸^E`. The `k`-points of `RQ̃` with `t ≠ 0` are the triples `([α : 1], w)` with
-  `w ∈ E`, `α` in `A|_s ⊗_k E` for a point `s ∈ S(E)`, and `N(α) = w`; the image of `Ã₀(E)` in
-  `Eˣ` (§5.1 over `E`) is the set of nonzero `w` so obtained. By §5.1 over a maximal
-  prime-to-`ℓ` extension of `k(Y)`, there are a finite extension `K` of `k(Y)` of degree prime
-  to `ℓ` and a point `ξ ∈ RQ̃(K)` whose image in `𝔸^E(K)` is that of the generic point of `Y`.
+  `Rq : RQ̃ → 𝔸^E`; it is a smooth geometrically irreducible variety of dimension `ℓ^{n+1}`,
+  proper over `𝔸^E`. The `k`-points of `RQ̃` with `t ≠ 0` are the triples `([α : 1], w)` with
+  `w ∈ E`, `α` in the fibre of `A_E` at a point `s ∈ S(E)`, and `N(α) = w`; the image of
+  `Ã₀(E)` in `Eˣ` (§5.1 over `E`) is the set of nonzero `w` so obtained.
+  Put `F = k(Y)`, which is purely transcendental over `k`, being the function field of `𝕍(L)`,
+  and let `F′` be a maximal prime-to-`ℓ` extension of `F`. Then `E ⊗_k F′` is an `ℓ`-special
+  field over which `a` is nonzero, because `E ⊗_k F` is purely transcendental over `E` and
+  `F′` is a union of extensions of `F` of degree prime to `ℓ`, and `X` base changes to a norm
+  variety over it (§0.4). The image `v ∈ E ⊗_k F` of the generic point of `Y` is nonzero and is
+  a product of values of the norm on `𝕍(A)(E ⊗_k F)`, namely those at `b_0`, at the
+  `b_i + t_iε` and at a scalar, so by §5.1 over `E ⊗_k F′` it is a single value `N(β)`,
+  `β ∈ 𝕍(A)(E ⊗_k F′)`. Hence there are a finite extension `K` of `F` of degree prime
+  to `ℓ` and a point `ξ = ([β : 1], v) ∈ RQ̃(K)` whose image in `𝔸^E(K)` is that of the generic
+  point of `Y`.
   Let `Z` be a resolution of the closure of the image of `Spec K` in `Y ×_{𝔸^E} RQ̃`, with its
-  morphisms `f : Z → Y` and `g : Z → RQ̃`; `g` is proper because `Y` is projective over `𝔸^E`.
-  Then `g` is dominant of degree prime to `ℓ`. This is the DN theorem of §2.1 over the field
+  morphisms `f : Z → Y` and `g : Z → RQ̃`. Then `f` is dominant and generically finite of degree
+  dividing `[K : F]`, and `g` is proper because `Y` is projective over `𝔸^E`.
+  The morphism `g` is dominant of degree prime to `ℓ`. This is the DN theorem of §2.1 over the field
   `k′ = E(ω_1, …, ω_ℓ)`, the function field of `𝔸^E ×_k E` with the coordinates `ω_i` permuted by
-  `Gal(E/k)`, with `r = ℓ`, the symbols `u_i = {a_1, …, a_n, ω_i}`, the varieties
-  `X_i = Q̃_{ω_i}`, the product `∏ X_i` being the generic fibre of `RQ̃` over `𝔸^E` extended to
-  `k′`, and with a resolution of the generic fibre `Y^ω`, which is `G`-fixed point equivalent to
-  `(ℓ − 1)!` copies of `∏ X_i`. The hypotheses hold: `X_i` is smooth projective of dimension
+  `Gal(E/k)`, with `r = ℓ` and `n` there equal to the length `n` of `a`, the symbols
+  `u_i = {a_1, …, a_n, ω_i}`, the varieties `X_i = Q̃_{ω_i}`, the product `∏ X_i` being the
+  generic fibre of `RQ̃` over `𝔸^E` extended to `k′`, with `m = (ℓ − 1)!`, with `Ỹ` an equivariant
+  resolution of the generic fibre of `Y → 𝔸^E` extended to `k′`, which is `G`-fixed point
+  equivalent to `(ℓ − 1)!` copies of `∏ X_i`, and with `W` the generic fibre of `Z → 𝔸^E`
+  extended to `k′` and blown up so as to map to `Ỹ`. The generic fibres of `Y` and of `Z`
+  extended to `k′` are integral, because their function rings `F ⊗_k E` and `k(Z) ⊗_k E` are
+  fields, `[k(Z) : F]` being prime to `ℓ`; the first has dimension `ℓ^{n+1} − ℓ = ℓ(ℓ^n − 1)`,
+  and `W` is smooth and projective over `k′`. The degree of `W → ∏ X_i` is the degree of `g`.
+  The hypotheses hold: `a` is nonzero over `k′`, `X_i` is smooth projective of dimension
   `ℓ^n − 1`, splits `u_i`, and is `G`-fixed point equivalent to `ℙ(A)`, hence `s_d(X_i) ≢ 0
   (mod ℓ²)` (§4.1, §0.2). The function field of the generic fibre `Q_{ω_j}` over `E(ω_j)` is
   the function field of `Q_E`, that is of the projective bundle `ℙ_S(A ⊕ O)_E`, which is purely
@@ -1241,10 +1349,13 @@ for the symbol `a` in the role of `{a_1, …, a_{n−1}}`).
   `ω_i = 0` is `a`.
 * **Expressing norms** (HW, Theorem 11.10). For each `[z, α] ∈ Ã₀(E)` there are finitely many
   closed points `x_i ∈ X` of degree `ℓ` over `k`, `t_i ∈ k` and `b_i ∈ k(x_i)` with
-  `N_{E(z)/E}(α) = ∏_i N_{E(x_i)/E}(b_i + t_iε)`, where `E(x_i) = E ⊗_k k(x_i)` is a field. The
-  point `([α : 1], w)` of `RQ̃(k)`, `w = N_{E(z)/E}(α)`, lies in the smooth variety `RQ̃` and
-  lifts to `Z(k)` by §1.3; its image in `Y^w(k)` has `t ≠ 0` because `a_E ≠ 0`, and it is such
-  an expression, the fields `A|_{s_i}` being residue fields of points of `X` of degree `ℓ`.
+  `N_{E(z)/E}(α) = ∏_i N_{E(x_i)/E}(b_i + t_iε)`, where `E(x_i) = E ⊗_k k(x_i)` is a field
+  because `k(x_i)` splits `a` and `E` does not. By the previous item `w = N_{E(z)/E}(α)` is the
+  image of a point `([α′ : 1], w)` of `RQ̃(k)`; it lifts to `Z(k)` by §1.3, `g` being proper,
+  dominant and generically finite of degree prime to `ℓ` onto a smooth variety. Its image in
+  `Y^w(k)` has `t ≠ 0` because `a_E ≠ 0`, and it is such an expression, with
+  `N_{A_0/k}(b_0) = N_{A_0 ⊗ E/E}(b_0 + 0 · ε)` for the first factor, the fields `A|_{s_i}` being
+  residue fields of points of `X` of degree `ℓ`.
 * **Push-forward preserves Kummer elements** (HW, Theorem 11.11). If `[E : k] = ℓ^ν` then
   `Ā₀(X_E, K₁) → Ā₀(X, K₁)` sends `Ã₀(E)` into `Ã₀(k)`. One reduces to `[E : k] = ℓ`,
   `E = k[ε]`; if `a_E = 0` the claim is §1.1; otherwise
@@ -1257,7 +1368,7 @@ for the symbol `a` in the role of `{a_1, …, a_{n−1}}`).
   `X` in the sense of §4.3. For a generator `[z, α]`, choose `k ⊂ E ⊂ k(z)` with
   `[k(z) : E] = ℓ`; `z` lifts to a point of degree `ℓ` on `X_E`, and the previous item applies.
 
-*Needs:* §§0.1, 0.4, 1.1, 1.3, 2.1, 3.5, 3.6, 4.1, 5.1; AbelianSchemesAndArithmeticModuli
+*Needs:* §§0.1, 0.2, 0.4, 1.1, 1.3, 2.1, 3.5, 3.6, 4.1, 5.1; AbelianSchemesAndArithmeticModuli
 §§A6.30, A6.31; AlgebraicCobordismAndDegreeFormulas §4.3;
 ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2, 7.1, 7.6.
 
@@ -1266,13 +1377,16 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2, 7.1, 7.6.
 * `n = 2`: with `Y` the Severi–Brauer variety and `Y ← W → X` as in §0.4, both maps have
   degree prime to `ℓ` (§0.2), so `Ā₀(X, K₁) ≅ Ā₀(W, K₁) ≅ Ā₀(Y, K₁)` by §1.3, points of degree
   `ℓ` correspond, and the theorem follows from "length two" of §5.1.
-* Dimensions: `ℙ(L ⊕ O)` has dimension `ℓ^{n+1}`, `Y` has the same dimension, and
-  `dim Y^w = ℓ^{n+1} − ℓ = ℓ(ℓ^n − 1) = ℓ · dim Q_w`, equal to `dim ∏ X_i`.
-* `𝔸^E(k) = E` and `Res_{E/k}(𝔸¹ − 0)(k) = Eˣ`; `Res_{E/k}(V) ×_k E ≅ V^ℓ` for `E/k` cyclic of
-  degree `ℓ`, which is the shape of `X = ∏ X_i` in the DN theorem.
-* The count of fixed points: the map `𝔸^ℓ → 𝔸^E`, `b ↦ b_0^ℓ ∏_{i ≥ 1}(b_i + ε)^ℓ`, is finite
-  of degree `ℓ^ℓ (ℓ − 1)!`, matching `(ℓ − 1)!` copies of the `ℓ^ℓ` fixed points of `ℙ(A)^ℓ`
-  above a fixed point of `S^ℓ`.
+* Dimensions: `ℙ(L ⊕ O)` has dimension `ℓ^{n+1}`, `Y` has the same dimension, and the generic
+  fibre of `Y → 𝔸^E` has dimension `ℓ^{n+1} − ℓ = ℓ(ℓ^n − 1) = ℓ · dim Q_w`, equal to
+  `dim ∏ X_i`.
+* The closure in the definition of `Y` matters for `ℓ ≥ 3`: the locus `t = 0`, `N_A(b_0) = 0`
+  has fibres of dimension `ℓ^{n+1} − 2` over `𝔸^E`, larger than `ℓ^{n+1} − ℓ`.
+* `𝔸^E(k) = E` and `Res_{E/k}(𝔸¹ − 0)(k) = Eˣ`; `Res_{E/k}(V_E) ×_k E ≅ V^ℓ` for `E/k` cyclic
+  of degree `ℓ` and a `k`-variety `V`, which is the shape of `X = ∏ X_i` in the DN theorem.
+* The count of fixed points: the map `𝔸^ℓ → 𝔸^E`, `b ↦ b_0^ℓ ∏_{i ≥ 1}(b_i + ε)^ℓ`, is
+  generically finite of degree `ℓ^ℓ (ℓ − 1)!`, matching `(ℓ − 1)!` copies of the `ℓ^ℓ` fixed
+  points of `ℙ(A)^ℓ` above a fixed point of `S^ℓ`.
 
 ### 5.3 Norm varieties are Rost varieties
 
@@ -1284,7 +1398,7 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2, 7.1, 7.6.
   (R-a) is part of the definition; (R-c) follows from §5.2, which gives `Ã₀(k) = Ā₀(X, K₁)`,
   and the injectivity of `N` on `Ã₀(k)` (§5.1); (R-b) is §4.2.
 * **Corollary: the exact sequence with the reduced group.** Under the hypotheses of the theorem
-  including those for (R-b), and `BK(<n, ℓ)`, the sequence
+  including those for (R-b), and `BK(m, ℓ)` for every `m ≤ n`, the sequence
   `0 → Ā₀(X, K₁) → kˣ → K^M_{n+1}(k)/ℓ` is exact (§1.4), and every element of `Ā₀(X, K₁)` is
   `[x, α]` with `[k(x) : k] = ℓ`.
 
@@ -1316,8 +1430,9 @@ characteristic zero.
 * **Theorem (norm varieties are Rost varieties).** Let `k` be `ℓ`-special of characteristic
   zero, `n ≥ 2`, and assume `BK(<n, ℓ)`. Then every norm variety for a nonzero symbol
   `{a_1, …, a_n}` is a Rost variety for `(a_1, …, a_n)`, such varieties exist, they are
-  geometrically irreducible `ν_{n−1}`-varieties, and the exact sequence of §5.3 holds for them.
-  This is §5.3 with its hypothesis on shorter symbols supplied by the first theorem.
+  geometrically irreducible `ν_{n−1}`-varieties, and, if `BK(n, ℓ)` also holds, the exact
+  sequence of §5.3 holds for them. This is §5.3 with its hypothesis on shorter symbols supplied
+  by the first theorem.
 * **Corollary (the form consumed in degree `n`).** Let `k` be `ℓ`-special of characteristic
   zero, `n ≥ 2`, assume `BK(<n, ℓ)`, and let `a_1, …, a_n ∈ kˣ` with `{a_1, …, a_n} ≠ 0`. Then
   there is a smooth projective geometrically irreducible variety `X` of dimension
@@ -1346,8 +1461,10 @@ characteristic zero.
 ## Downstream consumers
 
 * NormResidueIsomorphism: the Čech scheme of a variety satisfying (R-a) and (R-b), the classes
-  `δ` and `μ` of a symbol, and Rost motives are built on §0.3; the splitting of a symbol by a
-  Rost variety and the proof of the Hilbert 90 condition in degree `n` use §5.4.
+  `δ` and `μ` of a symbol, and Rost motives are built on §§0.2 and 0.3; its §6.2 uses §§1.1 and
+  1.2 for condition (R-c); the splitting of a symbol by a Rost variety and the proof of the
+  Hilbert 90 condition in degree `n` use §5.4.
+* MotivicSteenrodOperations §§4.4 and 4.5 are stated for the `ν_i`-varieties of §0.2.
 
 ## Scope and ownership
 
@@ -1355,7 +1472,7 @@ This roadmap owns: splitting varieties, `ℓ`-generic splitting varieties and no
 symbols; `ν_i`-varieties and the three Rost conditions; the reduced group `Ā₀(X, K₁)` and its
 elementary properties, its motivic description, and the exact sequence of a norm variety;
 pseudo-Galois covers, the invariant `η` and its degree formula; the DN theorem; `ℓ`-forms on
-line bundles, Kummer algebra sheaves, the towers `P_r`, `Q_r` and Rost's chain lemma with its
+locally free sheaves, Kummer algebra sheaves, the towers `P_r`, `Q_r` and Rost's chain lemma with its
 equivariant refinement; the norm pencils `Q` and `Y`; the construction of norm varieties from
 symmetric powers; the multiplication principle and the norm principle; quotients of
 quasi-projective varieties by finite groups and symmetric powers of varieties, at the level
@@ -1407,6 +1524,9 @@ isomorphism to characteristic zero consumes.
   `d = ℓ^i − 1`, `s_d(ℙ^d) = d + 1`, the hypersurface value, and Rost's degree formula
   `s_d(W) ≡ deg(f) s_d(X) (mod ℓ · I(X))`. §3.3: the numbers `t_{d,r}` and the higher degree
   formula.
+* §2.4: base change `Ω_*(k) → Ω_*(F)` is an isomorphism for an extension of fields of
+  characteristic zero, so the classes in the Lazard ring and the numbers `t_{d,r}` are unchanged
+  by extension of the base field.
 * §4.3: `G`-fixed point equivalence and the equality of `t_{d,r}` for fixed point equivalent
   `(ℤ/ℓ)^n`-varieties.
 
@@ -1424,13 +1544,19 @@ isomorphism to characteristic zero consumes.
 
 ### From NormResidueIsomorphism
 
-* §1.6: the equivalence of `BK(n, ℓ)` with the Beilinson–Lichtenbaum condition in weight `n`.
+* §0.5: `K^M_n(F) ≅ H^{n,n}(F, ℤ)` with its norms and residues.
+* §1.1: the conditions `BL(n)` and the injectivity of
+  `H^{n+1,n}(X_•, ℤ/ℓ) → H^{n+1}_ét(X_•, μ_ℓ^{⊗n})` for smooth simplicial schemes under `BL(n)`.
+  §1.6: the equivalence of `BK(n, ℓ)` with `BL(n)`.
 * §3.2: the classes `δ` and `μ` of a symbol on the Čech scheme of a variety satisfying (R-a) and
-  (R-b). §3.3: injectivity of the Milnor operations there and `Q_{n−1}(μ) ≠ 0`.
-* §5.2: `φ_V = βP^b`. §6.3: the isomorphisms in the cohomology of the symmetric powers of the
-  Rost motive. §6.4: existence of the Rost motive of a variety satisfying (R-a) and (R-b), its
-  defining triangles and the map `λ`.
-  These sections use only §§0.1–0.3 and §§1.1–1.3 of this roadmap.
+  (R-b) with a closed point of degree `ℓ`. §3.3: injectivity of the Milnor operations there and
+  `Q_{n−1}(μ̄) ≠ 0`.
+* §5.2: `φ_V = βP^b` and `βP^b(μ̄) = (−1)^{n−1}Q_{n−1}(μ̄)`. §6.2: for a Rost motive on a variety
+  satisfying (R-a) and (R-b), the isomorphism `H^{p−2b,q−b}(D, A) ≅ H^{p+1,q}(𝔛, A)` for
+  `p > q + d`. §6.4: existence of that Rost motive, its two triangles, the map `λ` and
+  `λ ∘ τ = c · S^{ℓ−1}x`.
+  The parts of these sections used here assume only (R-a) and (R-b) and use only §§0.2 and 0.3
+  of this roadmap.
 
 ### From ResolutionOfSingularitiesCharacteristicZero
 
