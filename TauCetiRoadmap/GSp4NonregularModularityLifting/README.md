@@ -815,7 +815,7 @@ For sufficiently regular shifted weight and the labelled non-Eisenstein block, p
 
 (CG20, Theorem 7.3 and proof, pp.847–848, with inverse as specified in §6.2; BCGP21, p.21 and Proposition 2.4.6, for the no-newforms step.)
 
-For no newforms, nonzero Klingen invariants give nonzero Iwahori invariants, so the representation is a constituent of an unramified principal series χ₁×χ₂⋊σ (SmoothRepresentationsOfLocalGroups SR.2.3); it is reducible only if χ₁, χ₂ or χ₁χ₂^(±1) is |·|^(±1), which makes the ratio of two Frobenius eigenvalues x^(∓1)≡1 mod p, while Assumption 7.1, through the semisimplified local comparison of AutomorphicGaloisRepresentationsPartII AG2.5, makes the four reductions distinct. Apply regular-weight cohomological vanishing and identify the integral lattice in the characteristic-zero decomposition. Show that v_Q=tr∘prQ∘i lies in the completed spherical Hecke algebra at Q, compute it modulo m∅ from the regular residual Satake parameters (each prime contributes d_x·(1/4)≡1, using x≡1 mod p), and deduce that v_Q⁻¹∘tr is an O-integral inverse commuting with h.
+For no newforms, nonzero Klingen invariants give nonzero Iwahori invariants, so the representation is a constituent of an unramified principal series χ₁×χ₂⋊σ (SmoothRepresentationsOfLocalGroups SR.2.3); it is reducible only if χ₁, χ₂ or χ₁χ₂^(±1) is |·|^(±1), which makes the ratio of two Frobenius eigenvalues x^(∓1)≡1 mod p, while the four reductions are distinct: an eigenform of regular weight in the non-Eisenstein block has a Galois representation whose reduction is the absolutely irreducible residual one, so it is absolutely irreducible and satisfies local–global compatibility at x (CG20, Proposition 6.8(5), p.839; AutomorphicGaloisRepresentationsPartII §AG2.6.42, under its symplectic classification premise), and the Frobenius eigenvalues of the semisimplified parameter of the component at x of its automorphic representation reduce to αx,βx,γx,δx, pairwise distinct by Assumption 7.1. Apply regular-weight cohomological vanishing and identify the integral lattice in the characteristic-zero decomposition. Show that v_Q=tr∘prQ∘i lies in the completed spherical Hecke algebra at Q, compute it modulo m∅ from the regular residual Satake parameters (each prime contributes d_x·(1/4)≡1, using x≡1 mod p), and deduce that v_Q⁻¹∘tr is an O-integral inverse commuting with h.
 
 **Checks.**
 
@@ -825,7 +825,7 @@ For no newforms, nonzero Klingen invariants give nonzero Iwahori invariants, so 
 
 A characteristic-zero isomorphism alone does not give the integral comparison. In the GL₂ analogue (q+1)⁻¹tr(prα f)=(qα−β)f/((q+1)(α−β)), which is not f; the degree-normalized trace is not the inverse.
 
-*Needs:* §6.1; §3.1; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; AutomorphicGaloisRepresentationsPartII AG2.5; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4.
+*Needs:* §6.1; §3.1; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; AutomorphicGaloisRepresentationsPartII §AG2.6.42; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4.
 
 ### 6.3 Descent through the nonordinary strata
 
@@ -869,7 +869,7 @@ At one Taylor–Wiles prime x≡1 modulo 7 the Klingen degree reduces to 4 and t
 
 ### Dependencies
 
-AutomorphicBundles Layer 5; AutomorphicBundlesPartII Layers 1–3; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; Layer 0; Layer 1; Layer 3; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; AutomorphicGaloisRepresentationsPartII AG2.5. The subsection *Needs* lines give the statement and route inputs separately.
+AutomorphicBundles Layer 5; AutomorphicBundlesPartII Layers 1–3; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; Layer 0; Layer 1; Layer 3; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; AutomorphicGaloisRepresentationsPartII §AG2.6.42. The subsection *Needs* lines give the statement and route inputs separately.
 
 ## Layer 7: Coherent defect and selected balance
 
@@ -1297,7 +1297,7 @@ On the regular residual Satake block, use the projective finite-group module com
 
 (BCGP25, Lemmas 7.4.11–7.4.12, pp.171–172; Lemma 7.4.15, p.173.)
 
-Apply the norm/invariants/coinvariants comparison only to the supplied projective finite-group module. Prove the block comparison at each auxiliary prime q here: if q≡1 mod p, the residual roots α_q,1, α_q,2, α_q,2⁻¹, α_q,1⁻¹ are pairwise distinct, and for all compact open K₂⊴K₁ the K₂-invariants of the smooth GSp₄(ℚ_q)-module over R are finite projective over R[K₁/K₂], then for each of the eight Weyl elements w the projection from the spherical invariants localized at the residual Satake ideal to the Iwahori invariants localized at the maximal ideal m_w over it is an isomorphism. After reduction to residue-field coefficients by Nakayama and the coefficient change of DeformationAndDerivedPatchingAlgebra §5.9, the operator [GSp₄(ℤ_q)], which the Bruhat decomposition writes as the sum of the eight Weyl elements, is its inverse (BCGP25, Lemma 7.4.12 and proof, pp.172–173). Impose the central conditions in the order used by the projectivity theorem, then identify the augmented Hecke and Galois actions.
+Apply the norm/invariants/coinvariants comparison only to the supplied projective finite-group module. Prove the block comparison at each auxiliary prime q here: if q≡1 mod p, the residual roots α_q,1, α_q,2, α_q,2⁻¹, α_q,1⁻¹ are pairwise distinct, and for all compact open K₂⊴K₁ the K₂-invariants of the smooth GSp₄(ℚ_q)-module over R, a complete Noetherian local O-algebra with residue field k, are finite projective over R[K₁/K₂], then for each of the eight Weyl elements w the projection from the spherical invariants localized at the residual Satake ideal to the Iwahori invariants localized at the maximal ideal m_w over it is an isomorphism. After reduction to residue-field coefficients by Nakayama and the coefficient change of DeformationAndDerivedPatchingAlgebra §5.9, the operator [GSp₄(ℤ_q)], which the Bruhat decomposition writes as the sum of the eight Weyl elements, is its inverse (BCGP25, Lemma 7.4.12 and proof, pp.172–173). Impose the central conditions in the order used by the projectivity theorem, then identify the augmented Hecke and Galois actions.
 
 **Checks.**
 
@@ -1407,7 +1407,7 @@ Apply the source after a finite coefficient extension L/E containing E′ and th
 
 A point on another local deformation component is not covered by the conductor/refinement argument.
 
-*Needs:* §11.1; §10.2; §2.6; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); SmoothRepresentationsOfLocalGroups SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.5 (the paramodular newvector contract).
+*Needs:* §11.1; §10.2; §2.6; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); SmoothRepresentationsOfLocalGroups SR.2.2–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.5 (the paramodular newvector contract).
 
 ### 11.4 Support through the singular point
 
@@ -1473,7 +1473,7 @@ Choose a regular supported point with R=3 and (h₁,h₂)=(−4,−1); its two g
 
 ### Dependencies
 
-ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; EndoscopicTransferAndUnitaryTraceComparison §13.2; Layer 10; Layer 2; GlobalGaloisDeformations G7 (the torus Taylor–Wiles contract); PadicFamiliesPartII E6/four-pieces and F8; ShimuraData §§5.9–5.10, 5.18; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; OrdinaryAutomorphicFormsAndModularityLiftingPartII §§1.3, 4.7–4.8 (the dyadic ordinary-support contract) and §§5.2, 6.3–6.4 (the symplectic component-support contract); PotentialAutomorphyInfrastructurePartII PL.4. The subsection *Needs* lines give the statement and route inputs separately.
+ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; EndoscopicTransferAndUnitaryTraceComparison §13.2; Layer 10; Layer 2; GlobalGaloisDeformations G7 (the torus Taylor–Wiles contract); PadicFamiliesPartII E6/four-pieces and F8; ShimuraData §§5.9–5.10, 5.18; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; OrdinaryAutomorphicFormsAndModularityLiftingPartII §§1.3, 4.7–4.8 (the dyadic ordinary-support contract) and §§5.2, 6.3–6.4 (the symplectic component-support contract); PotentialAutomorphyInfrastructurePartII PL.4; SmoothRepresentationsOfLocalGroups SR.2.2–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.5 (the paramodular newvector contract). The subsection *Needs* lines give the statement and route inputs separately.
 
 ## Downstream consumers
 
