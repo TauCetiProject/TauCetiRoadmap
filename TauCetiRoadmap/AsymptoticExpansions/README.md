@@ -972,10 +972,8 @@ uniform sense, for every `ε > 0` there is `η > 0` with `φ(x) ≥ φ(x₀) + �
 - **The expansion** (`hasAsymptoticExpansion_laplace_interiorMin`). If moreover `φ` and `A` are
   `C^∞` on a neighbourhood of `x₀`, then as `λ → +∞`, in the scale `λ^{−m/2−j}`,
 
-  ```text
-  e^{λφ(x₀)} ∫_U e^{−λφ(x)} A(x) dx
-      ∼ ∑_j (2π)^{m/2} (det H)^{−1/2} criticalPointCoeff (−1) φ A x₀ j · λ^{−m/2−j}.
-  ```
+      e^{λφ(x₀)} ∫_U e^{−λφ(x)} A(x) dx
+          ∼ ∑_j (2π)^{m/2} (det H)^{−1/2} criticalPointCoeff (−1) φ A x₀ j · λ^{−m/2−j}.
 
   Wong, Chapter IX, Theorem 3 (p. 495), (5.2)–(5.3), for `φ` and `A` smooth on `U`, and
   Chapter VIII, §10 (p. 459), for `m = 2`; the coefficients are those of Hörmander, Theorem 7.7.5
@@ -1173,10 +1171,8 @@ with `det H ≠ 0`, `H = hessianMatrix φ x₀`, such that `∇φ ≠ 0` on `K �
   such that for every `C^∞` amplitude `A` with support in `K`, every `S` bounding `‖D^j A‖` on
   `ℝ^m` for `j ≤ 2k + m + 1`, and every `λ ≥ 1`,
 
-  ```text
-  |∫ e^{iλφ} A dx − e^{iλφ(x₀)} (2π/λ)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4}
-                    ∑_{j<k} λ^{−j} criticalPointCoeff i φ A x₀ j|  ≤  C S λ^{−m/2−k}.
-  ```
+      |∫ e^{iλφ} A dx − e^{iλφ(x₀)} (2π/λ)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4}
+                        ∑_{j<k} λ^{−j} criticalPointCoeff i φ A x₀ j|  ≤  C S λ^{−m/2−k}.
 
   Here `sgn H = Matrix.signature H`. Zworski, Theorem 3.16 (pp. 49–50), with the derivative count
   `2N + n + 1` of (3.5.8); Grigis–Sjöstrand, Proposition 2.3 (p. 22); the coefficients are
@@ -1189,10 +1185,8 @@ with `det H ≠ 0`, `H = hessianMatrix φ x₀`, such that `∇φ ≠ 0` on `K �
   (it identifies the coefficients `c_j`, given there only as determined by finitely many
   derivatives at `x₀`, of the expansion of DispersiveHarmonicAnalysis §10.2),
 
-  ```text
-  e^{−iλφ(x₀)} ∫ e^{iλφ} A
-      ∼ ∑_j (2π)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4} criticalPointCoeff i φ A x₀ j · λ^{−m/2−j},
-  ```
+      e^{−iλφ(x₀)} ∫ e^{iλφ} A
+          ∼ ∑_j (2π)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4} criticalPointCoeff i φ A x₀ j · λ^{−m/2−j},
 
   a corollary of the remainder estimate with `S` fixed (Hörmander, (7.7.12), p. 220).
 
