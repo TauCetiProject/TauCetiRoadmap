@@ -16,11 +16,11 @@ Below, Layers 1–2 treat shift lattices; Layers 3–7 lattice and closed system
 ## Conventions
 
 - **Rings, index types and matrices.** R is a commutative ring. ι, κ, μ and J are finite types, and 1 is a one-element type ("one coordinate"). A κ × ι matrix t over R acts on W^ι as in ContinuousRankLatticesAndFiltrations (Conventions). tA is the image of a submodule A, t⁻¹B the preimage of B, and ker t = t⁻¹(0). An integer matrix acts through ℤ → R.
-- **Lattices.** ⊔ and ⊓ are join and meet; "increasing" and "decreasing" are weak. On a real-valued lattice (ContinuousRankLatticesAndFiltrations 1.1), rel(a, b) = val(a) − val(a ⊓ b) and rd(a, b) = rel(a, b) + rel(b, a).
-- **Submodule systems.** Sub(ι) is the set of distinguished subspaces of W^ι of a submodule system (ContinuousRankLatticesAndFiltrations 9.1), with sum + and intersection ∩ as its lattice operations, A ⊕ B the direct sum in Sub(ι ⊕ κ) and U^ι the power (9.2). The relative size rel of a measured system (10.1) takes values in [0, ∞]. The log index ind, the local rank lr, the rate and the local height h are real.
-- **Filtrations.** For a continuous rank lattice 𝔏, 𝔉(𝔏) is its set of L² filtrations (ContinuousRankLatticesAndFiltrations 3.1), with const_c, finite-step filtrations, shift_c(x)_a = x_(a−c) (3.2) and the dilation ξ·x for ξ ≥ 0 (3.3). m(x) and M(x, y) are the first and mixed moments and ν_(x,y) the joint rank measure (4.2–4.3), I(x, y, r) and d the integrated relative rank and the distance (5.1). We write ‖x‖ = d(x, const_0), so that ‖x‖² = M(x, x), and, at total rank 1, x° = shift_(−m(x))(x) for the centred filtration (7.2(d)).
+- **Lattices.** ⊔ and ⊓ are join and meet; "increasing" and "decreasing" are weak. On a real-valued lattice (ContinuousRankLatticesAndFiltrations §1.1), rel(a, b) = val(a) − val(a ⊓ b) and rd(a, b) = rel(a, b) + rel(b, a).
+- **Submodule systems.** Sub(ι) is the set of distinguished subspaces of W^ι of a submodule system (ContinuousRankLatticesAndFiltrations §9.1), with sum + and intersection ∩ as its lattice operations, A ⊕ B the direct sum in Sub(ι ⊕ κ) and U^ι the power (9.2). The relative size rel of a measured system (10.1) takes values in [0, ∞]. The log index ind, the local rank lr, the rate and the local height h are real.
+- **Filtrations.** For a continuous rank lattice 𝔏, 𝔉(𝔏) is its set of L² filtrations (ContinuousRankLatticesAndFiltrations §3.1), with const_c, finite-step filtrations, shift_c(x)_a = x_(a−c) (3.2) and the dilation ξ·x for ξ ≥ 0 (3.3). m(x) and M(x, y) are the first and mixed moments and ν_(x,y) the joint rank measure (4.2–4.3), I(x, y, r) and d the integrated relative rank and the distance (5.1). We write ‖x‖ = d(x, const_0), so that ‖x‖² = M(x, x), and, at total rank 1, x° = shift_(−m(x))(x) for the centred filtration (7.2(d)).
 - **Direction of the flows.** shift_s raises val; on the lattices of a lattice system scale_t = shift_(−t), so scale_t shrinks for t ≥ 0. Witness: in the system of Layer 6 with E = K a field, o is K on (−∞, 0] and 0 after, shift_1(o) is K on (−∞, 1], scale_1(o) is K on (−∞, −1], and rel(shift_1 o, o) = rel(o, scale_1 o) = 1.
-- **CAT(0).** CAT(0) means Tau Ceti `TauCeti.IsCATZeroSpace`, which includes being geodesic and does not include completeness; a Hadamard space is a complete CAT(0) metric space. Geodesic segments are Tau Ceti `TauCeti.IsGeodesicSegment`, unique between two points of a CAT(0) metric space (`TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`). Geodesically convex sets are those of CATZeroSpaces 3.1. A function f on X is geodesically concave if t ↦ f(γ(t)) is concave on [0, 1] for every geodesic segment γ.
+- **CAT(0).** CAT(0) means Tau Ceti `TauCeti.IsCATZeroSpace`, which includes being geodesic and does not include completeness; a Hadamard space is a complete CAT(0) metric space. Geodesic segments are Tau Ceti `TauCeti.IsGeodesicSegment`, unique between two points of a CAT(0) metric space (`TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`). Geodesically convex sets are those of CATZeroSpaces §3.1. A function f on X is geodesically concave if t ↦ f(γ(t)) is concave on [0, 1] for every geodesic segment γ.
 - **Busemann functions.** For an isometric ray ρ : [0, ∞) → X, Tau Ceti `TauCeti.busemann` gives at x the supremum over t of t − d(ρ(t), x), positive along the ray. Witness: on ℝ with ρ(t) = t it is x ↦ x.
 - **Partial objects.** Least closed upper bounds (n(s), saturations), greatest closed lower bounds, the measure of a pair of L² points and the reduction of Layer 9 are given by existence and uniqueness statements. A formalisation may give junk values outside the hypotheses, and no statement depends on them.
 - **Names.** "Lattice system" and "closed system" always mean the systems of Layers 3–4 of a measured submodule system, not the lattice systems of statistical mechanics or the closed systems of control theory. A "place" is a place for a continuous rank lattice in the sense of 12.2, not a place of a number field, and the local height of 13.1 is the local height of a pure subspace at a one-coordinate lattice, not a Weil local height of a point.
@@ -40,7 +40,7 @@ Below, Layers 1–2 treat shift lattices; Layers 3–7 lattice and closed system
 
 ### 1.1 Shift lattices
 
-A shift lattice is a real-valued lattice L (ContinuousRankLatticesAndFiltrations 1.1; no least or greatest element and no completeness assumed) together with:
+A shift lattice is a real-valued lattice L (ContinuousRankLatticesAndFiltrations §1.1; no least or greatest element and no completeness assumed) together with:
 
 - a real number rank;
 - for each real s an order automorphism shift_s of L, with shift_(s+t) = shift_s ∘ shift_t and val(shift_s a) = val(a) + s·rank for all a;
@@ -50,7 +50,7 @@ Prove that shift_0 is the identity, that shift_(−s) is the inverse of shift_s,
 
 Lean: `IsShiftLattice`, over `IsRealValuedLattice`, with rel as `relRank`.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 1.1; Mathlib `OrderIso`.
+*Needs:* ContinuousRankLatticesAndFiltrations §1.1; Mathlib `OrderIso`.
 
 **Checks.**
 
@@ -74,10 +74,10 @@ Lean: `IsSquareIntegrablePoint`, for the L² points.
 Route:
 
 - (a) shift_s(F) ≤ shift_(s+t)(F) for t ≥ 0. The integrands for shift_s(F) are those of F moved by s (1.1), and a decreasing nonnegative function integrable on (0, ∞) stays integrable after a translation.
-- (b) ρ_FG ≥ 0 and is decreasing because shift_r G increases with r and rel decreases in its second argument (ContinuousRankLatticesAndFiltrations 1.2(a)). *Convexity:* put F′ = shift_(−h)(F) ≤ F for h ≥ 0 and a = shift_r G ≤ b = shift_(r+h) G. Modularity gives val(F ⊓ b) − val(F ⊓ a) = val((F ⊓ b) ⊔ a) − val(a), which is at least the same expression for F′. Rewriting through 1.1 gives ρ_FG(r) + ρ_FG(r + 2h) ≥ 2ρ_FG(r + h); a monotone midpoint-convex function is convex, and a finite convex function on ℝ is continuous. *Integrability:* the triangle inequality for rel gives ρ_FG(r) ≤ rel(F, shift_(r/2) o) + rel(o, shift_(r/2) G), and a decreasing integrable nonnegative function tends to 0.
+- (b) ρ_FG ≥ 0 and is decreasing because shift_r G increases with r and rel decreases in its second argument (ContinuousRankLatticesAndFiltrations §1.2(a)). *Convexity:* put F′ = shift_(−h)(F) ≤ F for h ≥ 0 and a = shift_r G ≤ b = shift_(r+h) G. Modularity gives val(F ⊓ b) − val(F ⊓ a) = val((F ⊓ b) ⊔ a) − val(a), which is at least the same expression for F′. Rewriting through 1.1 gives ρ_FG(r) + ρ_FG(r + 2h) ≥ 2ρ_FG(r + h); a monotone midpoint-convex function is convex, and a finite convex function on ℝ is continuous. *Integrability:* the triangle inequality for rel gives ρ_FG(r) ≤ rel(F, shift_(r/2) o) + rel(o, shift_(r/2) G), and a decreasing integrable nonnegative function tends to 0.
 - (c) rel(F, shift_(−r) G) = rel(shift_r F, G) by 1.1, and val(shift_r F) = val(F) + r·rank; expand rel(shift_r F, G) through val(G ⊓ shift_r F) = val(G) − ρ_GF(r). Subadditivity is the triangle inequality for rel at shift_r G. The limit in (b) follows from the reflection and ρ_GF(r) → 0.
 
-*Needs:* 1.1; ContinuousRankLatticesAndFiltrations 1.1, 1.2; Mathlib `MeasureTheory.IntegrableOn`, `ConvexOn`, `ConvexOn.continuousOn_interior`.
+*Needs:* 1.1; ContinuousRankLatticesAndFiltrations §§1.1, 1.2; Mathlib `MeasureTheory.IntegrableOn`, `ConvexOn`, `ConvexOn.continuousOn_interior`.
 
 **Checks.**
 
@@ -120,12 +120,12 @@ Lean: `shiftDist` for d, defined by the formula above, and `IsShiftLattice.exist
 Route:
 
 - (a) ∫_0^∞ max(a − r, 0) dr = max(a, 0)²/2, by Tonelli and 1.3.
-- (b) *Triangle inequality.* Integrate the subadditivity 1.2(c) as in ContinuousRankLatticesAndFiltrations 5.3: for s, t > 0 with s + t = 1, d(F, H)² ≤ d(F, G)²/s + d(G, H)²/t, then optimise s. *Separation:* if d(F, G) = 0 then μ_FG is carried by 0 by (a), so ρ_FG(0) = ρ_GF(0) = 0, that is F ≤ G and G ≤ F. Shift invariance is 1.1.
+- (b) *Triangle inequality.* Integrate the subadditivity 1.2(c) as in ContinuousRankLatticesAndFiltrations §5.3: for s, t > 0 with s + t = 1, d(F, H)² ≤ d(F, G)²/s + d(G, H)²/t, then optimise s. *Separation:* if d(F, G) = 0 then μ_FG is carried by 0 by (a), so ρ_FG(0) = ρ_GF(0) = 0, that is F ≤ G and G ≤ F. Shift invariance is 1.1.
 - (c) ρ_(shift_s F, G)(r) = ρ_FG(r − s), so μ_(shift_s F, G) is μ_FG moved by s; expand ∫ (a + s)² with 1.3.
-- (d) rd(F, G) = ρ_FG(0) + ρ_GF(0) = ∫ abs(a) dμ_FG, and the Cauchy–Schwarz inequality for a measure of mass rank. val is 1-Lipschitz for rd (ContinuousRankLatticesAndFiltrations 1.2(b)).
+- (d) rd(F, G) = ρ_FG(0) + ρ_GF(0) = ∫ abs(a) dμ_FG, and the Cauchy–Schwarz inequality for a measure of mass rank. val is 1-Lipschitz for rd (ContinuousRankLatticesAndFiltrations §1.2(b)).
 - (e) ρ_FG(δ) = 0 and ρ_GF(δ) = 0 say that μ_FG has no mass on (δ, ∞) and none on (−∞, −δ). Then a² ≤ δ·abs(a) on the support, and abs(a) ≤ δ.
 
-*Needs:* 1.1–1.3; ContinuousRankLatticesAndFiltrations 1.2, 5.3; Mathlib `MeasureTheory.lintegral_prod`, `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, `MetricSpace`.
+*Needs:* 1.1–1.3; ContinuousRankLatticesAndFiltrations §§1.2, 5.3; Mathlib `MeasureTheory.lintegral_prod`, `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, `MetricSpace`.
 
 **Checks.**
 
@@ -163,7 +163,7 @@ Euclidean space ℝⁿ, where every point is an L² point and d is Euclidean; th
 
 ### Dependencies
 
-1.1 uses ContinuousRankLatticesAndFiltrations 1.1. 1.2 uses 1.1 and the rank distance of 1.2 there. 1.3 uses 1.2 and Mathlib's Stieltjes measures. 1.4 uses 1.1–1.3 and the route of ContinuousRankLatticesAndFiltrations 5.3. 1.5 uses 1.1–1.4.
+1.1 uses ContinuousRankLatticesAndFiltrations §1.1. 1.2 uses 1.1 and the rank distance of ContinuousRankLatticesAndFiltrations §1.2. 1.3 uses 1.2 and Mathlib's Stieltjes measures. 1.4 uses 1.1–1.3 and the route of ContinuousRankLatticesAndFiltrations §5.3. 1.5 uses 1.1–1.4.
 
 ## Layer 2: The Hadamard space of L² points
 
@@ -178,13 +178,13 @@ Let τ ∈ [0, 1] and put P_s = shift_(τs)(F) ⊓ shift_(−(1−τ)s)(G) for r
 
 Route:
 
-- (a) For s ≤ 0, P_s ≤ shift_(τs)(F) ≤ F, and for s ≥ 0, P_s ≤ shift_(−(1−τ)s)(G) ≤ G. So F ⊔ G bounds the directed set of finite joins of the P_s, and ContinuousRankLatticesAndFiltrations 1.3(b) gives M_τ. Since P_0 = F ⊓ G ≤ M_τ ≤ F ⊔ G, the two integrands of M_τ are squeezed by those of F ⊔ G and F ⊓ G (1.5(a)). Each P_s satisfies P_s ≤ shift_r(P_s) ≤ shift_r(M_τ) for r ≥ 0, so M_τ ≤ shift_r(M_τ). At τ = 0 the terms F ⊓ shift_(−s)(G) increase to F as s → −∞, since rel(F, shift_r G) = ρ_FG(r) → 0 (1.2(b)), and 1.1 of ContinuousRankLatticesAndFiltrations gives M_0 = F; τ = 1 is symmetric.
+- (a) For s ≤ 0, P_s ≤ shift_(τs)(F) ≤ F, and for s ≥ 0, P_s ≤ shift_(−(1−τ)s)(G) ≤ G. So F ⊔ G bounds the directed set of finite joins of the P_s, and ContinuousRankLatticesAndFiltrations §1.3(b) gives M_τ. Since P_0 = F ⊓ G ≤ M_τ ≤ F ⊔ G, the two integrands of M_τ are squeezed by those of F ⊔ G and F ⊓ G (1.5(a)). Each P_s satisfies P_s ≤ shift_r(P_s) ≤ shift_r(M_τ) for r ≥ 0, so M_τ ≤ shift_r(M_τ). At τ = 0 the terms F ⊓ shift_(−s)(G) increase to F as s → −∞, since rel(F, shift_r G) = ρ_FG(r) → 0 (1.2(b)), and 1.1 of ContinuousRankLatticesAndFiltrations gives M_0 = F; τ = 1 is symmetric.
 - (b) Outlined, in three steps.
   - *Grid joins.* For a grid a, a + δ, …, a + kδ, let J be the join of the P_s at the grid points. J ≤ M_τ, and as the mesh tends to 0 and the grid covers more of ℝ, rel(P_s, J) → 0 for each s, because rel(P_s, P_(s′)) ≤ rank·abs(s − s′). Since the finite joins of the P_s are directed with join M_τ, this gives rd(J, M_τ) → 0.
   - *The grid estimate.* d(H, J)² is at most the right side of (b) plus an error that tends to 0 with the mesh and the grid. Build J one grid point at a time and apply the join inequality 1.5(a) at each step. Expand each new distance through the shift formula 1.4(c), and pass to the limit in the resulting sums by a telescoping mean-value lemma for the continuous functions s ↦ d(H, shift_s F)² and s ↦ d(H, shift_s G)² (Mathlib `exists_hasDerivAt_eq_slope`). This step carries the difficulty.
   - *Lower semicontinuity.* If rd(J_n, M) → 0 for L² points J_n, M, then d(H, M)² ≤ liminf d(H, J_n)². Indeed ρ_(H, J_n)(r) → ρ_(H, M)(r) and ρ_(J_n, H)(r) → ρ_(M, H)(r) for every r, since rel changes by at most rd when an argument moves, and Fatou's lemma applies to the integral defining d.
 
-*Needs:* 1.1–1.5; ContinuousRankLatticesAndFiltrations 1.1–1.3; Mathlib `MeasureTheory.lintegral_liminf_le`, `exists_hasDerivAt_eq_slope`.
+*Needs:* 1.1–1.5; ContinuousRankLatticesAndFiltrations §§1.1–1.3; Mathlib `MeasureTheory.lintegral_liminf_le`, `exists_hasDerivAt_eq_slope`.
 
 **Checks.**
 
@@ -202,15 +202,15 @@ Lean: `IsShiftLattice.completeSpace_and_isCATZeroSpace` for (a), for a metric on
 
 Route:
 
-- (a) *Completeness.* A d-Cauchy sequence (F_n) is rd-Cauchy by 1.4(d), so it has an rd-limit F in L (ContinuousRankLatticesAndFiltrations 1.3(c)). The set of pairs a ≤ b is rd-closed (1.2(c) there), and each shift is an rd-isometry, so F ≤ shift_s(F) for s ≥ 0. The integrands of F_n converge pointwise to those of F, and Fatou's lemma with the bound on d(F_n, o) gives integrability, so F is an L² point; Fatou again gives d(F_n, F)² ≤ liminf_m d(F_n, F_m)², which tends to 0. *CAT(0).* At τ = 1/2, 2.1(b) is the CN inequality at M_(1/2) for every H, and CATZeroSpaces 1.1, (ii) ⇒ (i), on the complete space gives the Tau Ceti class `TauCeti.IsCATZeroSpace`.
+- (a) *Completeness.* A d-Cauchy sequence (F_n) is rd-Cauchy by 1.4(d), so it has an rd-limit F in L (ContinuousRankLatticesAndFiltrations §1.3(c)). The set of pairs a ≤ b is rd-closed (1.2(c) there), and each shift is an rd-isometry, so F ≤ shift_s(F) for s ≥ 0. The integrands of F_n converge pointwise to those of F, and Fatou's lemma with the bound on d(F_n, o) gives integrability, so F is an L² point; Fatou again gives d(F_n, F)² ≤ liminf_m d(F_n, F_m)², which tends to 0. *CAT(0).* At τ = 1/2, 2.1(b) is the CN inequality at M_(1/2) for every H, and CATZeroSpaces §1.1, (ii) ⇒ (i), on the complete space gives the Tau Ceti class `TauCeti.IsCATZeroSpace`.
 - (b) Put D = d(F, G). 2.1(b) at H = F and H = G gives d(F, M_τ) ≤ τD and d(M_τ, G) ≤ (1 − τ)D. At H = γ(τ), for a geodesic segment γ from F to G, its right side is (1 − τ)τ²D² + τ(1 − τ)²D² − τ(1 − τ)D² = 0. So γ(τ) = M_τ, and τ ↦ M_τ is that segment, by `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`.
 
-*Needs:* 1.4, 2.1; ContinuousRankLatticesAndFiltrations 1.2, 1.3; CATZeroSpaces 1.1; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`; Mathlib `MeasureTheory.lintegral_liminf_le`, `CompleteSpace`.
+*Needs:* 1.4, 2.1; ContinuousRankLatticesAndFiltrations §§1.2, 1.3; CATZeroSpaces §1.1; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`; Mathlib `MeasureTheory.lintegral_liminf_le`, `CompleteSpace`.
 
 **Checks.**
 
 - *Euclidean space.* The L² points of ℝⁿ form Euclidean space, a Hadamard space whose geodesics are affine segments.
-- *Shift lines.* For an L² point F, s ↦ shift_s(F) satisfies d(shift_s F, shift_t F) = rank^(1/2)·abs(s − t) by 1.4(c). So it has speed rank^(1/2): when rank > 0, s ↦ shift_(s·rank^(−1/2))(F) is a geodesic line, an isometry from ℝ to the L² points, and its range is a convex set (CATZeroSpaces 3.1, Checks).
+- *Shift lines.* For an L² point F, s ↦ shift_s(F) satisfies d(shift_s F, shift_t F) = rank^(1/2)·abs(s − t) by 1.4(c). So it has speed rank^(1/2): when rank > 0, s ↦ shift_(s·rank^(−1/2))(F) is a geodesic line, an isometry from ℝ to the L² points, and its range is a convex set (CATZeroSpaces §3.1, Checks).
 - *The space is not flat.* In the L² filtrations of K² with normalised dimension (2.4), take three distinct lines, F = 1_(ℓ₁), G = 1_(ℓ₂) and H = 1_(ℓ₃). Then M_(1/2) = const_(1/2) (2.4, Checks), d(H, M_(1/2))² = 1/4, and the right side of 2.1(b) is 1/2 + 1/2 − 1/4 = 3/4. In Euclidean space the two sides are equal.
 
 (AAC26, CG/IntegralIdentityIdentity.lean for the CAT(0) property and for M_τ as the geodesic point, CG/InstCompleteSpaceSub.lean for completeness, CG/IsLUBLeDist.lean, CG/SubmoduleEqTop.lean.)
@@ -218,14 +218,14 @@ Route:
 ### 2.3 The rank along geodesics and its level sets
 
 - (a) val(M_τ) = (1 − τ)·val(F) + τ·val(G) for τ ∈ [0, 1]. Equivalently, val is affine along every geodesic segment of L² points.
-- (b) For every real c, the sets {F : val(F) = c}, {F : val(F) ≤ c} and {F : val(F) ≥ c} of L² points are closed and geodesically convex (CATZeroSpaces 3.1). The first is nonempty when rank > 0.
+- (b) For every real c, the sets {F : val(F) = c}, {F : val(F) ≤ c} and {F : val(F) ≥ c} of L² points are closed and geodesically convex (CATZeroSpaces §3.1). The first is nonempty when rank > 0.
 
 Route:
 
 - (a) Apply 2.1(b) at H = shift_s(F) and expand both sides with the shift formula 1.4(c). The terms in s² cancel, leaving d(F, M_τ)² + 2s·(val F − val M_τ) ≤ τ²·d(F, G)² + 2sτ·(val F − val G) for every real s. A linear function of s bounded above by another for all s has the same slope.
 - (b) val is continuous by 1.4(d). Geodesic segments are unique (2.2(b)), and val is affine along them by (a). If rank > 0, the point shift_s(o) with s = c/rank has val c.
 
-*Needs:* 1.4, 2.1, 2.2; CATZeroSpaces 3.1.
+*Needs:* 1.4, 2.1, 2.2; CATZeroSpaces §3.1.
 
 **Checks.**
 
@@ -239,14 +239,14 @@ Route:
 Let 𝔏 be a continuous rank lattice of total rank c. Let L_𝔏 be the set of maps y : ℝ → 𝔏 that are decreasing and left-continuous, y_a = ⨅_(b<a) y_b, with a ↦ val(y_a) − c·1_(a<0) integrable. Give it the pointwise order, val(y) = ∫ (val(y_a) − c·1_(a<0)) da, rank c, shift_s(y)_a = y_(a−s) and base const_0.
 
 - (a) L_𝔏 is a shift lattice.
-- (b) Its L² points are exactly the L² filtrations of 𝔏 (ContinuousRankLatticesAndFiltrations 3.1). For them, ρ_xy(r) = I(x, y, r), the distance of 1.4 is the distance d of ContinuousRankLatticesAndFiltrations 5.1, and val(x) = m(x).
+- (b) Its L² points are exactly the L² filtrations of 𝔏 (ContinuousRankLatticesAndFiltrations §3.1). For them, ρ_xy(r) = I(x, y, r), the distance of 1.4 is the distance d of ContinuousRankLatticesAndFiltrations §5.1, and val(x) = m(x).
 
 Route:
 
-- (a) Pointwise meets are decreasing and left-continuous. Pointwise joins are too: ⨅_(b<a) (x_b ⊔ y_b) ≥ x_a ⊔ y_a, and the two sides have the same val by modularity and the continuity of val along monotone families (ContinuousRankLatticesAndFiltrations 1.3). Modularity of val is pointwise. Strict monotonicity: if x_a < y_a, left-continuity keeps val(y_b) − val(x_b) positive on an interval (a − ε, a]. For monotone sequences take pointwise meets, and pointwise joins regularised on the left; these differ from the pointwise join at countably many a, and monotone convergence gives the limit of val. Integrability forces val(y_a) → c at −∞ and → 0 at +∞, so ⨆ y_a = ⊤ and ⨅ y_a = ⊥ by 1.3(b) there.
-- (b) Every decreasing y satisfies y ≤ shift_s(y) for s ≥ 0. rel(y, shift_r(const_0)) = ∫_(a>r) val(y_a) da and rel(const_0, shift_r y) = ∫_(b≤−r) (c − val(y_b)) db, whose integrals over r > 0 are ∫_0^∞ a·val(y_a) da and ∫_(−∞)^0 abs(b)·(c − val(y_b)) db: conditions (5) and (6) of ContinuousRankLatticesAndFiltrations 3.1, with (1)–(4) shown in (a). rel(x, shift_r y) = ∫ rel(x_a, y_(a−r)) da is I(x, y, r) by definition, and val(x) = ∫ a dμ_x by the layer-cake formula.
+- (a) Pointwise meets are decreasing and left-continuous. Pointwise joins are too: ⨅_(b<a) (x_b ⊔ y_b) ≥ x_a ⊔ y_a, and the two sides have the same val by modularity and the continuity of val along monotone families (ContinuousRankLatticesAndFiltrations §1.3). Modularity of val is pointwise. Strict monotonicity: if x_a < y_a, left-continuity keeps val(y_b) − val(x_b) positive on an interval (a − ε, a]. For monotone sequences take pointwise meets, and pointwise joins regularised on the left; these differ from the pointwise join at countably many a, and monotone convergence gives the limit of val. Integrability forces val(y_a) → c at −∞ and → 0 at +∞, so ⨆ y_a = ⊤ and ⨅ y_a = ⊥ by 1.3(b) there.
+- (b) Every decreasing y satisfies y ≤ shift_s(y) for s ≥ 0. rel(y, shift_r(const_0)) = ∫_(a>r) val(y_a) da and rel(const_0, shift_r y) = ∫_(b≤−r) (c − val(y_b)) db, whose integrals over r > 0 are ∫_0^∞ a·val(y_a) da and ∫_(−∞)^0 abs(b)·(c − val(y_b)) db: conditions (5) and (6) of ContinuousRankLatticesAndFiltrations §3.1, with (1)–(4) shown in (a). rel(x, shift_r y) = ∫ rel(x_a, y_(a−r)) da is I(x, y, r) by definition, and val(x) = ∫ a dμ_x by the layer-cake formula.
 
-*Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations 1.1, 1.3, 3.1, 4.2, 4.3, 5.1; Mathlib `MeasureTheory.lintegral_iSup`, `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`.
+*Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations §§1.1, 1.3, 3.1, 4.2, 4.3, 5.1; Mathlib `MeasureTheory.lintegral_iSup`, `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`.
 
 **Checks.**
 
@@ -255,7 +255,7 @@ Route:
 - *Two lines.* In K² with normalised dimension, d(1_(ℓ₁), 1_(ℓ₂))² = 1, and the midpoint of 1_(ℓ₁) and 1_(ℓ₂) is the least upper bound of the shifted meets. For s > 0 the meet is ⊤ up to −s/2, ℓ₂ on (−s/2, min(s/2, 1 − s/2)] and 0 after, and symmetrically with ℓ₁ for s < 0. So the join over s is ⊤ on (−∞, 1/2] and 0 after, which is const_(1/2). Its squared distance to each end is (1/2)·(1/2)² + (1/2)·(1/2)² = 1/4, so the distance is 1/2, half of d(1_(ℓ₁), 1_(ℓ₂)) = 1.
 - *Non-L² elements.* Take 𝔏 = [0, 1] with val the identity and y_a = 1 − F(a) for a distribution function F with density proportional to abs(a)^(−3) for abs(a) ≥ 1, made left-continuous. Then y ∈ L_𝔏, since the first moment is finite, but y is not an L² point, since the second moment is infinite.
 
-(No source: the source treats abstract shift lattices only. The identification with L² filtrations is checked against ContinuousRankLatticesAndFiltrations 3.1 and 5.1.)
+(No source: the source treats abstract shift lattices only. The identification with L² filtrations is checked against ContinuousRankLatticesAndFiltrations §§3.1 and 5.1.)
 
 ### Examples
 
@@ -263,13 +263,13 @@ Euclidean space, with affine geodesics; shift lines s ↦ shift_s(F); the Hadama
 
 ### Dependencies
 
-2.1 uses 1.1–1.5 and ContinuousRankLatticesAndFiltrations 1.3. 2.2 uses 1.4, 2.1, CATZeroSpaces 1.1 and the Tau Ceti CAT(0) class and geodesic segments. 2.3 uses 1.4, 2.1, 2.2 and CATZeroSpaces 3.1. 2.4 uses 1.1, 1.2 and ContinuousRankLatticesAndFiltrations 1.1, 1.3, 3.1, 4.2, 4.3, 5.1; its Checks use 2.1 and 2.2.
+2.1 uses 1.1–1.5 and ContinuousRankLatticesAndFiltrations §1.3. 2.2 uses 1.4, 2.1, CATZeroSpaces §1.1 and the Tau Ceti CAT(0) class and geodesic segments. 2.3 uses 1.4, 2.1, 2.2 and CATZeroSpaces §3.1. 2.4 uses 1.1, 1.2 and ContinuousRankLatticesAndFiltrations §§1.1, 1.3, 3.1, 4.2, 4.3, 5.1; its Checks use 2.1 and 2.2.
 
 ## Layer 3: Lattice systems
 
 ### 3.1 Lattice systems, chain and tails
 
-A lattice system over R is a complete strict measured submodule system over R (ContinuousRankLatticesAndFiltrations 10.1; the mass may be infinite) with the following data and axioms, for all finite ι, κ:
+A lattice system over R is a complete strict measured submodule system over R (ContinuousRankLatticesAndFiltrations §10.1; the mass may be infinite) with the following data and axioms, for all finite ι, κ:
 
 - (L1) a one-coordinate distinguished subspace o, the unit lattice;
 - (L2) a sublattice L(ι) of Sub(ι), the lattices, containing o^ι, with rel(A, o^ι) and rel(o^ι, A) finite for every A ∈ L(ι);
@@ -288,7 +288,7 @@ Neither is an axiom; both hold in the lattice system of every closed system (4.4
 
 Lean: `IsLatticeSystem`, over `IsStrictCompleteSystem`, with o^ι as `coordPower`, A ⊕ B as `coordSum` and ind as `latticeLogIndex`. The order automorphisms of (L5) are stated through shift_0 = id, the flow law, and the condition that each shift_s preserves and reflects inclusion of lattices.
 
-*Needs:* ContinuousRankLatticesAndFiltrations 9.1, 9.2, 10.1; Mathlib `Sublattice`, `OrderIso`, `Matrix`.
+*Needs:* ContinuousRankLatticesAndFiltrations §§9.1, 9.2, 10.1; Mathlib `Sublattice`, `OrderIso`, `Matrix`.
 
 **Checks.**
 
@@ -309,11 +309,11 @@ Lean: `IsLatticeSystem.isShiftLattice`, for (c) together with the last formula o
 
 Route:
 
-- (a) Finiteness is the triangle inequality through o^ι (ContinuousRankLatticesAndFiltrations 10.1). For lattices D ⊆ A ∩ B, axiom (iii) for D ⊆ A ∩ B ⊆ A and for D ⊆ A ∩ B ⊆ B, with (ii), gives rel(A, B) − rel(B, A) = rel(A, D) − rel(B, D). Apply it with D = A ∩ B ∩ o^ι to the pairs (A, o^ι), (B, o^ι) and (A, B).
+- (a) Finiteness is the triangle inequality through o^ι (ContinuousRankLatticesAndFiltrations §10.1). For lattices D ⊆ A ∩ B, axiom (iii) for D ⊆ A ∩ B ⊆ A and for D ⊆ A ∩ B ⊆ B, with (ii), gives rel(A, B) − rel(B, A) = rel(A, D) − rel(B, D). Apply it with D = A ∩ B ∩ o^ι to the pairs (A, o^ι), (B, o^ι) and (A, B).
 - (b) Modularity is rel(A + B, B) = rel(A, A ∩ B), which is (iv) with t the identity, and (ii). Strict monotonicity: for A ⊊ B, ind(B) − ind(A) = rel(B, A) > 0 by strictness. By (L5), ind(shift_s A) − ind(shift_s o^ι) = ind(A), and ind(shift_s o^ι) = s·card ι by (L6) for s ≥ 0 and by inversion for s < 0. For an increasing sequence, rel(A_n, A_0) = ind(A_n) − ind(A_0) is bounded, completeness gives B with A_n ⊆ B and rel(B, A_n) → 0, and B is a lattice by (L4).
 - (c) (L5) and (L6) are the remaining axioms of 1.1, and rel = ind − ind(· ∩ ·) by (a).
 
-*Needs:* 1.1, 3.1; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 1.1, 3.1; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -331,15 +331,15 @@ Route:
 Route:
 
 - (a) Since D ⊆ Y, Y ∩ p⁻¹(pD) = D + (Y ∩ ker p). Axiom (iv) and (ii) give rel(pY, pD) = rel(Y, D + (Y ∩ ker p)), and (iii) for D ⊆ D + (Y ∩ ker p) ⊆ Y adds rel(D + (Y ∩ ker p), D) = rel(Y ∩ ker p, D ∩ ker p).
-- (b) Every matrix maps o^ι into o^κ, so p·o^ι = o^κ (using s) and j⁻¹(o^ι) = o^μ (using r). pA and j⁻¹A are lattices by (L3). The kernel of p is the image of j, and j maps j⁻¹X onto X ∩ ker p preserving rel (ContinuousRankLatticesAndFiltrations 10.1, contractions). Apply (a) to D = A ∩ o^ι inside A and inside o^ι and subtract, using ind(X) = rel(X, D′) − rel(o, D′) for lattices D′ ⊆ X ∩ o (3.2(a)).
+- (b) Every matrix maps o^ι into o^κ, so p·o^ι = o^κ (using s) and j⁻¹(o^ι) = o^μ (using r). pA and j⁻¹A are lattices by (L3). The kernel of p is the image of j, and j maps j⁻¹X onto X ∩ ker p preserving rel (ContinuousRankLatticesAndFiltrations §10.1, contractions). Apply (a) to D = A ∩ o^ι inside A and inside o^ι and subtract, using ind(X) = rel(X, D′) − rel(o, D′) for lattices D′ ⊆ X ∩ o (3.2(a)).
 - (c) ∏_j A_j is an iterated direct sum up to a permutation of coordinates, which is an invertible matrix; (L3) and (L7) give the claims, and A^ι is the case of constant A_j.
 
-*Needs:* 3.1, 3.2; ContinuousRankLatticesAndFiltrations 9.2, 10.1.
+*Needs:* 3.1, 3.2; ContinuousRankLatticesAndFiltrations §§9.2, 10.1.
 
 **Checks.**
 
 - *Coordinate splitting.* For ι = μ ⊕ κ with j and s the inclusions and r and p the projections, (b) reads ind(A ⊕ B) = ind(A) + ind(B).
-- *Rank–nullity needs D ⊆ Y.* In the field system of ContinuousRankLatticesAndFiltrations 10.1 on K², let ℓ₁, ℓ₂, ℓ₃ be distinct lines and p : K² → K a map with kernel ℓ₃. For Y = ℓ₁ and D = ℓ₂, rel(Y, D) = 1, while pY = pD = K and Y ∩ ker p = D ∩ ker p = 0, so the right side of (a) is 0. For D = 0 ⊆ Y = ℓ₁ both sides are 1.
+- *Rank–nullity needs D ⊆ Y.* In the field system of ContinuousRankLatticesAndFiltrations §10.1 on K², let ℓ₁, ℓ₂, ℓ₃ be distinct lines and p : K² → K a map with kernel ℓ₃. For Y = ℓ₁ and D = ℓ₂, rel(Y, D) = 1, while pY = pD = K and Y ∩ ker p = D ∩ ker p = 0, so the right side of (a) is 0. For D = 0 ⊆ Y = ℓ₁ both sides are 1.
 
 (AAC26, LSD/LatticeSystem.lean.)
 
@@ -364,7 +364,7 @@ The real filtrations of a module of finite positive length (Layer 6); the coordi
 
 ### Dependencies
 
-3.1 uses ContinuousRankLatticesAndFiltrations 9.1, 9.2, 10.1. 3.2 uses 1.1 and 3.1. 3.3 uses 3.1, 3.2 and ContinuousRankLatticesAndFiltrations 9.2, 10.1. 3.4 uses 1.4, 2.2, 2.3 and 3.2.
+3.1 uses ContinuousRankLatticesAndFiltrations §§9.1, 9.2, 10.1. 3.2 uses 1.1 and 3.1. 3.3 uses 3.1, 3.2 and ContinuousRankLatticesAndFiltrations §§9.2, 10.1. 3.4 uses 1.4, 2.2, 2.3 and 3.2.
 
 ## Layer 4: Closed systems: axioms, truncation and the scaling flow
 
@@ -384,7 +384,7 @@ Only the values of scale on closed subspaces enter the statements below.
 
 Lean: `IsClosedSystem`.
 
-*Needs:* 3.1; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 3.1; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -427,11 +427,11 @@ Let S, S′ be closed in ι coordinates.
 
 Route:
 
-- (a) rel(S + C, S′ + C) = rel(S, S′ + C) (ContinuousRankLatticesAndFiltrations 10.1), which increases as C = scale_φ(o^ι) decreases; (C5) gives the supremum.
+- (a) rel(S + C, S′ + C) = rel(S, S′ + C) (ContinuousRankLatticesAndFiltrations §10.1), which increases as C = scale_φ(o^ι) decreases; (C5) gives the supremum.
 - (b) If S ⊆ trunc_n(S′) for all n, (a) and (C5) give rel(S, S′) = 0, and strictness gives S ⊆ S′.
 - (c) rel(S, o^ι) = rel(trunc_0 S, o^ι), finite by (C4) and (L2). If rel(o^ι, S) < ∞, apply (C5) to the closed pair (o^ι, S ∩ o^ι): rel(o^ι, (S ∩ o^ι) + scale_n(o^ι)) increases to rel(o^ι, S ∩ o^ι). Axiom (iii) for S ∩ o^ι ⊆ (S ∩ o^ι) + scale_n(o^ι) ⊆ o^ι then gives rel(scale_n(o^ι), S) → 0. So rel(trunc_n S, S) → 0, and S is a lattice by (L4). Finally ind(trunc_φ A) − ind(A) = rel(scale_φ(o^ι), A) by 3.2(a).
 
-*Needs:* 3.2, 4.1; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 3.2, 4.1; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -471,12 +471,12 @@ Let R′ → R be a map of commutative rings. A submodule system, lattice system
 
 Route: every R-submodule is an R′-submodule, every axiom quantifies over matrices only through their action, and an R′-matrix acts as its image in R. The integers act through ℤ → R′ → R, which is the map ℤ → R.
 
-*Needs:* 3.1, 4.1, 4.2; ContinuousRankLatticesAndFiltrations 9.1.
+*Needs:* 3.1, 4.1, 4.2; ContinuousRankLatticesAndFiltrations §9.1.
 
 **Checks.**
 
 - *ℚ read over ℤ.* The system of 6.1 with R = E = ℚ is a closed system over ℤ, and it satisfies the trivial scalar condition there.
-- *The distinguished subspaces do not change.* Along ℤ → ℚ, the distinguished subspaces of the field system of ContinuousRankLatticesAndFiltrations 10.1 over ℚ stay the ℚ-subspaces of ℚ^ι, although ℚ² has ℤ-submodules, such as ℤ·(1, 0), that are not distinguished.
+- *The distinguished subspaces do not change.* Along ℤ → ℚ, the distinguished subspaces of the field system of ContinuousRankLatticesAndFiltrations §10.1 over ℚ stay the ℚ-subspaces of ℚ^ι, although ℚ² has ℤ-submodules, such as ℤ·(1, 0), that are not distinguished.
 
 (No source: the source has closed systems over ℤ only.)
 
@@ -500,7 +500,7 @@ Throughout, the system is a closed system over R, S and S′ are closed in ι co
 
 Route: for each n ∈ ℕ the truncations trunc_n A_t are lattices, monotone in t, with ind bounded by ind(scale_n o^ι) below in (a) and by ind(trunc_n U) above in (b). So 3.2(b) gives their limit B_n ∈ L(ι), which is also their bound among all distinguished subspaces, by strictness and the triangle inequality for rel. The B_n satisfy B_n = B_(n+1) + scale_n(o^ι): one inclusion is order, and the other follows from rel(trunc_n X, trunc_n Y) ≤ rel(X, Y). Then (C6) gives a closed subspace with truncations B_n, and 4.3(b) turns the bounds on truncations into the bounds of (a) and (b). For real φ ≤ n, trunc_φ contains trunc_n.
 
-*Needs:* 3.2, 4.1, 4.3; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 3.2, 4.1, 4.3; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -522,14 +522,14 @@ Lean: `IsClosedSystem.rel_scale_eq_mul_scalingRate` for the first sentence of (b
 
 Route:
 
-- *Truncations of the rate.* For real φ and t ≥ 0, (C3) gives trunc_φ(scale_t S) = scale_t(trunc_(φ−t) S) = shift_(−t)(trunc_(φ−t) S), a lattice contained in trunc_φ(S). By 3.2(a), (b) and rel(A + E, E) = rel(A, E) (ContinuousRankLatticesAndFiltrations 10.1), rel(trunc_φ S, trunc_φ scale_t S) = t·card ι − rel(scale_(φ−t)(o^ι), trunc_φ S). By 4.3(a) the left side increases to rel(S, scale_t S) as φ → ∞, so rel(S, scale_t S) ≤ t·card ι, and rel(S, scale_t S) increases with S because the right side does.
+- *Truncations of the rate.* For real φ and t ≥ 0, (C3) gives trunc_φ(scale_t S) = scale_t(trunc_(φ−t) S) = shift_(−t)(trunc_(φ−t) S), a lattice contained in trunc_φ(S). By 3.2(a), (b) and rel(A + E, E) = rel(A, E) (ContinuousRankLatticesAndFiltrations §10.1), rel(trunc_φ S, trunc_φ scale_t S) = t·card ι − rel(scale_(φ−t)(o^ι), trunc_φ S). By 4.3(a) the left side increases to rel(S, scale_t S) as φ → ∞, so rel(S, scale_t S) ≤ t·card ι, and rel(S, scale_t S) increases with S because the right side does.
 - *A splitting.* For S ⊆ o^ι and closed B ⊆ S, rel(S, scale_φ o^ι) = rel(S, trunc_φ B) + rel(B, scale_φ o^ι), by axiom (iii) for scale_φ(o^ι) ⊆ trunc_φ(B) ⊆ trunc_φ(S). With B = scale_t(S) and 4.4(c), this reads N_S(φ + t) − N_S(φ) = rel(trunc_(φ+t) S, trunc_(φ+t) scale_t S), which increases to rel(S, scale_t S) by 4.3(a). The same increment equals rel(S ∩ scale_φ o^ι, scale_(φ+t) o^ι), which lies between 0 and t·card ι by (L6).
 - (a) Increasing increments of size at most t·card ι give continuity and convexity.
 - (b) Additivity in t comes from (iii) for scale_(a+b)(S) ⊆ scale_a(S) ⊆ S and 4.4(c), and an additive increasing function on [0, ∞) that is finite, by the first step, is linear. Increments converging to t·rate(S) give the limit of N_S(φ)/φ, and increasing increments give the bound.
 - (c) Monotonicity is the first step at t = 1. Modularity: for distinguished B ⊆ A and B′ ⊆ A′, rel(A + A′, B + B′) + rel(A ∩ A′, B ∩ B′) = rel(A, B) + rel(A′, B′) in [0, ∞], by axiom (iii) along B + B′ ⊆ A + B′ ⊆ A + A′ and the modular law for submodules. Apply it to scale_1(S) ⊆ S and scale_1(S′) ⊆ S′ with 4.4(b); the four rates are finite by (b). Rank–nullity: 3.3(a) for scale_1(S) ⊆ S, with g·scale_1(S) = scale_1(gS) and scale_1(S) ∩ ker g = scale_1(S ∩ ker g) by 4.4(b); gS and S ∩ ker g are closed by (C1).
 - (d) scale_t commutes with scale_1 and preserves rel on closed subspaces (4.4(a), (c)), so rel(scale_t S, scale_1(scale_t S)) = rel(S, scale_1 S).
 
-*Needs:* 3.2, 3.3, 4.1–4.4; ContinuousRankLatticesAndFiltrations 10.1; Mathlib `ConvexOn`.
+*Needs:* 3.2, 3.3, 4.1–4.4; ContinuousRankLatticesAndFiltrations §10.1; Mathlib `ConvexOn`.
 
 **Checks.**
 
@@ -576,11 +576,11 @@ Lean: `IsClosedSystem.exists_saturation`, for (a).
 
 Route:
 
-- (a) Existence is 5.1(b) for the increasing family D_t = o^ι ∩ scale_(−t)(S), bounded by o^ι, and D_0 = S. For pure P ⊇ S, D_t ⊆ o^ι ∩ scale_(−t)(P) = P. *Purity.* For n ≥ 0 the modular law gives trunc_n(o^ι ∩ X) = o^ι ∩ trunc_n(X). By 5.1(c) and the distributivity of meets over directed least upper bounds in L(ι) (the route of ContinuousRankLatticesAndFiltrations 1.3(d), which uses only 1.2(c) and 1.3(b) there), trunc_n(o^ι ∩ scale_(−t) sat S) is the least upper bound of the trunc_n(D_(t+u)), u ≥ 0, which is trunc_n(sat S). So o^ι ∩ scale_(−t)(sat S) = sat(S), which is purity after applying scale_t. *Local rank.* rate(D_t) = rate(S): by modularity (5.2(c)), rate(o^ι ∩ X) + rate(o^ι + X) = rate(o^ι) + rate(X) for X = scale_(−t)(S), where rate(X) = rate(S) by 5.2(d), and rate(o^ι + X) = card ι because o^ι ⊆ o^ι + X ⊆ scale_(−t)(o^ι). So lr(sat S) = rate(sat S) ≥ rate(S). Conversely N_(sat S)(φ) ≤ rel(sat S, trunc_φ D_t) + N_(D_t)(φ), whose first term tends to 0 by 5.1(b) and whose second is at most φ·rate(S) by 5.2(b).
+- (a) Existence is 5.1(b) for the increasing family D_t = o^ι ∩ scale_(−t)(S), bounded by o^ι, and D_0 = S. For pure P ⊇ S, D_t ⊆ o^ι ∩ scale_(−t)(P) = P. *Purity.* For n ≥ 0 the modular law gives trunc_n(o^ι ∩ X) = o^ι ∩ trunc_n(X). By 5.1(c) and the distributivity of meets over directed least upper bounds in L(ι) (the route of ContinuousRankLatticesAndFiltrations §1.3(d), which uses only 1.2(c) and 1.3(b) there), trunc_n(o^ι ∩ scale_(−t) sat S) is the least upper bound of the trunc_n(D_(t+u)), u ≥ 0, which is trunc_n(sat S). So o^ι ∩ scale_(−t)(sat S) = sat(S), which is purity after applying scale_t. *Local rank.* rate(D_t) = rate(S): by modularity (5.2(c)), rate(o^ι ∩ X) + rate(o^ι + X) = rate(o^ι) + rate(X) for X = scale_(−t)(S), where rate(X) = rate(S) by 5.2(d), and rate(o^ι + X) = card ι because o^ι ⊆ o^ι + X ⊆ scale_(−t)(o^ι). So lr(sat S) = rate(sat S) ≥ rate(S). Conversely N_(sat S)(φ) ≤ rel(sat S, trunc_φ D_t) + N_(D_t)(φ), whose first term tends to 0 by 5.1(b) and whose second is at most φ·rate(S) by 5.2(b).
 - (b) sat(S) ∩ sat(S′) is pure and contains S ∩ S′, and its local rank is rate(S) + rate(S′) − rate(sat S + sat S′) ≤ rate(S ∩ S′) by modularity and monotonicity of rate; 5.3(e) gives equality. For the second identity, gS ⊆ g·sat(S) gives one inclusion, and sat(S) ⊆ o^ι ∩ g⁻¹(sat gS), a pure subspace containing S (5.3(d)), gives the other.
 - (c) lr ∘ sat = rate by (a), and 5.2(c).
 
-*Needs:* 4.3, 4.4, 5.1–5.3; ContinuousRankLatticesAndFiltrations 1.2, 1.3.
+*Needs:* 4.3, 4.4, 5.1–5.3; ContinuousRankLatticesAndFiltrations §§1.2, 1.3.
 
 **Checks.**
 
@@ -626,7 +626,7 @@ Route:
 - (b) q·[V] = [qV_ω] by pointwise choice. If q is bijective on E it is bijective on every submodule of E^ι, an injective endomorphism of a module of finite length being bijective. Conversely q·o = o forces qE = E. If v(q) > 0, then q·o = scale_(v(q))(o) would need qE = E on (−∞, −v(q)] and qE = 0 on (−v(q), 0], so E = 0.
 - (c) S ∩ scale_t(o^ι) = scale_t(S) for all t ≥ 0 says V_ω = V_(ω+t) for ω ≤ −t, that is, V is constant on (−∞, 0]. lr is the integral over (−1, 0]. For the rate, rel([V], scale_1[V]) = (1/len E)·∫ (len V_ω − len V_(ω+1)) dω, which telescopes to len(V_(−∞))/len E. The family o^ι ∩ scale_(−t)[V] is V_(ω−t) on (−∞, 0], which equals V_(−∞) there once t ≥ −ω₀.
 
-*Needs:* 3.1, 4.1, 4.2; ContinuousRankLatticesAndFiltrations 1.4(a), 9.1, 10.1; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `IsArtinian`, `IsNoetherian`, `MeasureTheory.lintegral_iSup`.
+*Needs:* 3.1, 4.1, 4.2; ContinuousRankLatticesAndFiltrations §§1.4(a), 9.1, 10.1; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `IsArtinian`, `IsNoetherian`, `MeasureTheory.lintegral_iSup`.
 
 **Checks.**
 
@@ -639,17 +639,17 @@ Route:
 
 ### 6.2 Its space X
 
-Let 𝔏_E be the submodule lattice of E with val = len/len E, a continuous rank lattice of total rank 1 (ContinuousRankLatticesAndFiltrations 1.4(a), rescaled by 1/len E).
+Let 𝔏_E be the submodule lattice of E with val = len/len E, a continuous rank lattice of total rank 1 (ContinuousRankLatticesAndFiltrations §1.4(a), rescaled by 1/len E).
 
 - (a) X = L(1): every one-coordinate lattice is an L² point.
-- (b) y ↦ [y] is a bijection from the L² filtrations of 𝔏_E onto X, with rel([y], shift_r[y′]) = I(y, y′, r). So the distance of X is the distance d of ContinuousRankLatticesAndFiltrations 5.1, and ind([y]) = m(y).
+- (b) y ↦ [y] is a bijection from the L² filtrations of 𝔏_E onto X, with rel([y], shift_r[y′]) = I(y, y′, r). So the distance of X is the distance d of ContinuousRankLatticesAndFiltrations §5.1, and ind([y]) = m(y).
 - (c) More precisely, y ↦ [y] is an isomorphism of shift lattices from the shift lattice of 2.4 for 𝔏_E onto L(1).
 
 Lean: `isRealisation_unitStep_and_unitBracket` states the bijection and the distance of (b) together with 12.5, with `unitBracket` for [y] and `lengthRatio` for len/len E: [y] is the least closed upper bound n(y) and a point of X, every point of X is some [y], and y ↦ [y] preserves d.
 
 Route: an L² filtration of 𝔏_E is a decreasing left-continuous family of submodules equal to E for small a and to 0 for large a, by finite length; this is the description of L(1). The map preserves the order, sends val of 2.4 to ind (both are ∫ (val y_a − 1_(a<0)) da), and commutes with the shifts and the base, which is (c). Then 2.4(b) and 1.5(b) give (a) and (b).
 
-*Needs:* 1.5, 2.4, 3.4, 6.1; ContinuousRankLatticesAndFiltrations 1.4, 3.1, 4.3, 5.1.
+*Needs:* 1.5, 2.4, 3.4, 6.1; ContinuousRankLatticesAndFiltrations §§1.4, 3.1, 4.3, 5.1.
 
 **Checks.**
 
@@ -664,7 +664,7 @@ E = K² over a field: pure subspaces are a subspace on (−∞, 0]; X is the spa
 
 ### Dependencies
 
-6.1 uses 3.1, 4.1, 4.2 and ContinuousRankLatticesAndFiltrations 1.4, 9.1, 10.1. 6.2 uses 1.5, 2.4, 3.4, 6.1 and ContinuousRankLatticesAndFiltrations 1.4, 3.1, 4.3, 5.1.
+6.1 uses 3.1, 4.1, 4.2 and ContinuousRankLatticesAndFiltrations §§1.4, 9.1, 10.1. 6.2 uses 1.5, 2.4, 3.4, 6.1 and ContinuousRankLatticesAndFiltrations §§1.4, 3.1, 4.3, 5.1.
 
 ## Layer 7: Scalar conditions and determinants
 
@@ -674,9 +674,9 @@ Throughout, the closed system satisfies the v-scalar condition (4.2), and intege
 
 Let t be an integer κ × ι matrix that is injective on ℤ^ι. Then S ∩ ker t = 0 for every closed S ∈ C(ι), and rel(tS, tS′) = rel(S, S′) for closed S, S′ ∈ C(ι).
 
-Route: t has a rational left inverse; clearing denominators gives an integer ι × κ matrix s and an integer q ≠ 0 with st = q·1. The subspace K = S ∩ ker t is closed (C1), and scale_(v(q))(K) = q·K = s(tK) = 0, so K = 0 because scale_(v(q)) is an order automorphism of C(ι) fixing 0 (4.4). For the second claim, rel(tS, tS′) ≤ rel(S, S′) = rel(qS, qS′) = rel(s tS, s tS′) ≤ rel(tS, tS′), using 4.4(c) and ContinuousRankLatticesAndFiltrations 10.1.
+Route: t has a rational left inverse; clearing denominators gives an integer ι × κ matrix s and an integer q ≠ 0 with st = q·1. The subspace K = S ∩ ker t is closed (C1), and scale_(v(q))(K) = q·K = s(tK) = 0, so K = 0 because scale_(v(q)) is an order automorphism of C(ι) fixing 0 (4.4). For the second claim, rel(tS, tS′) ≤ rel(S, S′) = rel(qS, qS′) = rel(s tS, s tS′) ≤ rel(tS, tS′), using 4.4(c) and ContinuousRankLatticesAndFiltrations §10.1.
 
-*Needs:* 4.1, 4.2, 4.4; ContinuousRankLatticesAndFiltrations 10.1; Mathlib `Matrix.det`, `Matrix.adjugate`, `Matrix.adjugate_mul`.
+*Needs:* 4.1, 4.2, 4.4; ContinuousRankLatticesAndFiltrations §10.1; Mathlib `Matrix.det`, `Matrix.adjugate`, `Matrix.adjugate_mul`.
 
 **Checks.**
 
@@ -711,7 +711,7 @@ Scalar condition at 2: rel(o, 2·o) = 1, rel(o², diag(2, 3)·o²) = 1. Trivial 
 
 ### Dependencies
 
-7.1 uses 4.1, 4.2, 4.4 and ContinuousRankLatticesAndFiltrations 10.1. 7.2 uses 3.3, 4.2, 4.4, 7.1 and Mathlib's Smith normal form.
+7.1 uses 4.1, 4.2, 4.4 and ContinuousRankLatticesAndFiltrations §10.1. 7.2 uses 3.3, 4.2, 4.4, 7.1 and Mathlib's Smith normal form.
 
 ## Layer 8: Group actions on closed systems
 
@@ -760,7 +760,7 @@ Throughout, T is a closed system over R.
 
 ### 9.1 The reduction
 
-There are a finite-mass system M over R of mass 1 (ContinuousRankLatticesAndFiltrations 10.1) and order embeddings e : Sub_M(ι) → Sub_T(ι), for every finite ι, with:
+There are a finite-mass system M over R of mass 1 (ContinuousRankLatticesAndFiltrations §10.1) and order embeddings e : Sub_M(ι) → Sub_T(ι), for every finite ι, with:
 
 - the image of e is the set of closed S with scale_1(o^ι) ⊆ S ⊆ o^ι;
 - rank(X′) = lr(e X′) for X′ ∈ Sub_M(ι);
@@ -769,14 +769,14 @@ There are a finite-mass system M over R of mass 1 (ContinuousRankLatticesAndFilt
 
 Lean: `IsClosedSystem.exists_reduction`, with M, its module and the maps e existentially quantified, and mass 1 written as rel(W′, 0) = 1 in one coordinate.
 
-Route: take the sub-quotient o/scale_1(o) of T (ContinuousRankLatticesAndFiltrations 12.3), which is a finite-mass system of mass rel(o, scale_1 o) = 1, by (L6) and 4.4(c). Its distinguished subspaces in ι coordinates correspond to the distinguished subspaces of T between scale_1(o)^ι = scale_1(o^ι) (4.4(b)) and o^ι. Keep those that correspond to closed subspaces, and let e send a subspace to its preimage. These form a submodule system: scale_1(o^ι) is closed, and closed subspaces are stable under +, ∩, S ↦ tS + scale_1(o^κ) and S′ ↦ t⁻¹S′ ∩ o^ι by (C1). They form a measured, strict system with the same rel. They are complete by 5.1: for a monotone sequence of closed subspaces between scale_1(o^ι) and o^ι, the closed bound of 5.1 lies between them as well, and trunc_1 is the identity there. rank(X′) = rel(eX′, scale_1 o^ι) = lr(eX′).
+Route: take the sub-quotient o/scale_1(o) of T (ContinuousRankLatticesAndFiltrations §12.3), which is a finite-mass system of mass rel(o, scale_1 o) = 1, by (L6) and 4.4(c). Its distinguished subspaces in ι coordinates correspond to the distinguished subspaces of T between scale_1(o)^ι = scale_1(o^ι) (4.4(b)) and o^ι. Keep those that correspond to closed subspaces, and let e send a subspace to its preimage. These form a submodule system: scale_1(o^ι) is closed, and closed subspaces are stable under +, ∩, S ↦ tS + scale_1(o^κ) and S′ ↦ t⁻¹S′ ∩ o^ι by (C1). They form a measured, strict system with the same rel. They are complete by 5.1: for a monotone sequence of closed subspaces between scale_1(o^ι) and o^ι, the closed bound of 5.1 lies between them as well, and trunc_1 is the identity there. rank(X′) = rel(eX′, scale_1 o^ι) = lr(eX′).
 
-*Needs:* 4.1–4.4, 5.1; ContinuousRankLatticesAndFiltrations 10.1, 10.2, 12.3.
+*Needs:* 4.1–4.4, 5.1; ContinuousRankLatticesAndFiltrations §§10.1, 10.2, 12.3.
 
 **Checks.**
 
 - *The finite-length system.* For 6.1 with E = K, the closed subspaces between scale_1(o) and o are the subspaces K on (−∞, a] with −1 ≤ a ≤ 0, and the corresponding element of Sub_M(1) has rank a + 1. So Sub_M(1) is the chain [0, 1] with val the identity.
-- *Mass 1 in every number of coordinates.* rank(⊤) = lr(o^ι) = card ι, so M has mass 1 and rank(W^ι) = card ι, as in ContinuousRankLatticesAndFiltrations 10.2.
+- *Mass 1 in every number of coordinates.* rank(⊤) = lr(o^ι) = card ι, so M has mass 1 and rank(W^ι) = card ι, as in ContinuousRankLatticesAndFiltrations §10.2.
 
 (AAC26, FMS/Lift.lean for the reduction over ℤ, which the source states only for R = ℤ.)
 
@@ -790,7 +790,7 @@ For closed S ⊆ o^ι let ρ(S) be the X′ ∈ Sub_M(ι) with e(X′) = trunc_1
 
 Route: trunc_1(S) is closed and lies between scale_1(o^ι) and o^ι. Images: g·scale_1(o^ι) ⊆ scale_1(o^κ) (4.4(b)), so trunc_1(gS) = g·trunc_1(S) + scale_1(o^κ). Preimages: e(ρS ∩ t⁻¹ρB) = trunc_1(S) ∩ t⁻¹trunc_1(B) ∩ o^ι, and trunc_1(S) ⊆ o^ι. rank ρ(S) = rel(S + scale_1 o^ι, scale_1 o^ι) = rel(S, scale_1 o^ι), and rel(S + C, S′ + C) = rel(S, S′ + C).
 
-*Needs:* 4.4, 9.1; ContinuousRankLatticesAndFiltrations 10.1.
+*Needs:* 4.4, 9.1; ContinuousRankLatticesAndFiltrations §10.1.
 
 **Checks.**
 
@@ -824,11 +824,11 @@ Route:
 
 ### 9.4 Induced actions
 
-An action of a group Γ on T (8.1) induces an action of Γ on M by rank-preserving morphisms (ContinuousRankLatticesAndFiltrations 12.1), with b_g(ρS) = ρ(a_g S). In the situations of 9.3 this holds over F_P and over ℚ.
+An action of a group Γ on T (8.1) induces an action of Γ on M by rank-preserving morphisms (ContinuousRankLatticesAndFiltrations §12.1), with b_g(ρS) = ρ(a_g S). In the situations of 9.3 this holds over F_P and over ℚ.
 
 Route: a_g fixes scale_1(o^ι) and o^ι and preserves inclusion, so it preserves the image of e; put b_g = e⁻¹ ∘ a_g ∘ e. It commutes with the operations of 9.1 because a_g commutes with images, with S ∩ t⁻¹B and with +, and it preserves rank = lr ∘ e (8.1). Over F_P, matrices act through integer lifts; over ℚ, a rational matrix acts through an integer matrix and a preimage under q·1, both of which commute with b_g. Finally e(b_g ρS) = a_g(trunc_1 S) = trunc_1(a_g S).
 
-*Needs:* 8.1, 9.1–9.3; ContinuousRankLatticesAndFiltrations 9.3, 12.1.
+*Needs:* 8.1, 9.1–9.3; ContinuousRankLatticesAndFiltrations §§9.3, 12.1.
 
 **Checks.**
 
@@ -842,7 +842,7 @@ For the finite-length system with E = K, M is the system of closed subspaces bet
 
 ### Dependencies
 
-9.1 uses 4.1–4.4, 5.1 and ContinuousRankLatticesAndFiltrations 10.1, 10.2, 12.3. 9.2 uses 4.4 and 9.1. 9.3 uses 4.2, 7.1 and 9.1. 9.4 uses 8.1, 9.1–9.3 and ContinuousRankLatticesAndFiltrations 9.3, 12.1.
+9.1 uses 4.1–4.4, 5.1 and ContinuousRankLatticesAndFiltrations §§10.1, 10.2, 12.3. 9.2 uses 4.4 and 9.1. 9.3 uses 4.2, 7.1 and 9.1. 9.4 uses 8.1, 9.1–9.3 and ContinuousRankLatticesAndFiltrations §§9.3, 12.1.
 
 ## Layer 10: The closed system around a lattice system
 
@@ -860,14 +860,14 @@ Lean: `IsLatticeSystem.exists_isClosedSystem`, with the closed system, its modul
 Route, outlined in five steps.
 
 - *Towers.* Put P_q = shift_(−q)(o^ι) for q ∈ ℕ. A tower is a compatible sequence of submodules of the quotients W^ι/P_q; the towers of lattices modulo P_q form the candidate closed subspaces.
-- *A measured system.* Measure a tower by the limit of the relative sizes of its levels against P_q (the length of the tower), which satisfies axioms (i)–(iv) of ContinuousRankLatticesAndFiltrations 10.1.
-- *Completion.* Complete it to a strict complete measured system (ContinuousRankLatticesAndFiltrations 11.6).
+- *A measured system.* Measure a tower by the limit of the relative sizes of its levels against P_q (the length of the tower), which satisfies axioms (i)–(iv) of ContinuousRankLatticesAndFiltrations §10.1.
+- *Completion.* Complete it to a strict complete measured system (ContinuousRankLatticesAndFiltrations §11.6).
 - *The embedding.* Send a lattice A of N to the class of the constant tower (A, A, …), and define scale_t on towers by shifting each level. Chain makes the constant tower compatible with the scaling, and tails makes its truncations converge.
 - *Closed subspaces.* Define C(ι) as the limits of decreasing towers of lattices, and check (C1)–(C7).
 
 The two steps that carry the difficulty are the closedness of the image of e under limits, which gives (L4) in T and the surjectivity onto L_T(ι), and the lemma that limits of decreasing towers of lattices are stable under images, preimages and ⊕, which gives (C1).
 
-*Needs:* 3.1–3.3, 4.1, 4.4; ContinuousRankLatticesAndFiltrations 10.1, 11.6.
+*Needs:* 3.1–3.3, 4.1, 4.4; ContinuousRankLatticesAndFiltrations §§10.1, 11.6.
 
 **Checks.**
 
@@ -882,7 +882,7 @@ The lattice system of any closed system, such as the finite-length system of Lay
 
 ### Dependencies
 
-10.1 uses 3.1–3.3, 4.1, 4.4 and ContinuousRankLatticesAndFiltrations 10.1, 11.6.
+10.1 uses 3.1–3.3, 4.1, 4.4 and ContinuousRankLatticesAndFiltrations §§10.1, 11.6.
 
 ## Layer 11: The lattice of a filtration
 
@@ -920,11 +920,11 @@ Lean: `IsFiltrationLattice` for "n is the least closed upper bound of F_s", and 
 Route:
 
 - *Finite steps.* Let s take the value S_i on (β_(i−1), β_i] for i = 1, …, p, with β₀ = −∞ and S₁ = ⊤, and the value ⊥ after β_p. Then n(s) is the finite sum G = Σ_i scale_(−β_i)(r(S_i)), a lattice, whose first term is scale_(−β₁)(o) = shift_(β₁)(o), of log index β₁ (11.1, 3.2(b)). Let G_i be the sum of the first i terms. Adding one step at a time, purity gives G_(i−1) ∩ scale_(−β_i) r(S_i) = scale_(−β_(i−1)) r(S_i) for i ≥ 2, so ind rises by rel(scale_(−β_i) r(S_i), scale_(−β_(i−1)) r(S_i)) = (β_i − β_(i−1))·val(S_i) (5.3(b)). Summing gives β₁ + Σ_(i≥2) (β_i − β_(i−1))·val(S_i), which is the integral.
-- *Bounded families.* Let s be ⊤ below a and ⊥ above c. Every upper bound of F_s contains shift_a(o), and its meet with shift_c(o) is again an upper bound. The distinguished subspaces between shift_a(o) and shift_c(o) form the one-coordinate lattice of the sub-quotient shift_c(o)/shift_a(o), a complete lattice (ContinuousRankLatticesAndFiltrations 12.3, 10.3, 1.3(d)); a closed subspace between two lattices is a lattice (4.3(c)). On a grid of mesh δ, the step families s⁻ ≤ s ≤ s⁺ with the values of s at the right and left ends of each grid interval have n(s⁻) and n(s⁺) squeezing both the least upper bound of F_s and its least closed upper bound, with ind n(s⁺) − ind n(s⁻) ≤ δ. So the two bounds coincide, which gives (a) and (c) for such s.
+- *Bounded families.* Let s be ⊤ below a and ⊥ above c. Every upper bound of F_s contains shift_a(o), and its meet with shift_c(o) is again an upper bound. The distinguished subspaces between shift_a(o) and shift_c(o) form the one-coordinate lattice of the sub-quotient shift_c(o)/shift_a(o), a complete lattice (ContinuousRankLatticesAndFiltrations §§12.3, 10.3, 1.3(d)); a closed subspace between two lattices is a lattice (4.3(c)). On a grid of mesh δ, the step families s⁻ ≤ s ≤ s⁺ with the values of s at the right and left ends of each grid interval have n(s⁻) and n(s⁺) squeezing both the least upper bound of F_s and its least closed upper bound, with ind n(s⁺) − ind n(s⁻) ≤ δ. So the two bounds coincide, which gives (a) and (c) for such s.
 - *Two monotone limits.* Cut s to ⊥ above c and let c → ∞: the bounds increase with log index bounded by integrability, and 3.2(b) gives their limit. Then cut s to ⊤ below a and let a → −∞: the bounds decrease, and their limit M is a closed upper bound of F_s. For a closed upper bound U of F_s, U + shift_a(o) bounds the family cut at a, so M ⊆ trunc_n(U) for every n and M ⊆ U (4.3(b)).
-- (b) The rank measure of y has a finite second moment (ContinuousRankLatticesAndFiltrations 3.1, 5.1(c)), hence a finite first moment, and ∫ (val(y_β) − 1_(β<0)) dβ = ∫ a dμ_y by the layer-cake formula.
+- (b) The rank measure of y has a finite second moment (ContinuousRankLatticesAndFiltrations §§3.1, 5.1(c)), hence a finite first moment, and ∫ (val(y_β) − 1_(β<0)) dβ = ∫ a dμ_y by the layer-cake formula.
 
-*Needs:* 3.2, 4.3, 4.4, 5.3, 11.1; ContinuousRankLatticesAndFiltrations 1.3, 3.1, 4.3, 5.1, 10.3, 12.3; Mathlib `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`.
+*Needs:* 3.2, 4.3, 4.4, 5.3, 11.1; ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 4.3, 5.1, 10.3, 12.3; Mathlib `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`.
 
 **Checks.**
 
@@ -967,9 +967,9 @@ Route:
 
 - (a) By 11.3, n(β ↦ y_β ⊓ y′_(β−u)) ⊆ F ∩ shift_u(G). So rel(F, shift_u G) = ind F − ind(F ∩ shift_u G) ≤ ∫ (val(y_β) − val(y_β ⊓ y′_(β−u))) dβ = I(y, y′, u), by 11.2(a) and 3.2(a). With y′ = const_0, for which G = o, this bounds both integrands of F, so F ∈ X (with chain, 4.4(d)), and integrating gives d(F, G) ≤ d(y, y′). For y′ = const_0 the hypothesis of (b) holds, since r(⊤) = o contains every r(y_a).
 - (b) Under the hypothesis, n(β ↦ y_β ⊔ y′_(β−u)) = F + shift_u(G), as in 11.3(c). Modularity of ind then gives rel(F, shift_u G) = ind(F + shift_u G) − ind(shift_u G) = I(y, y′, u).
-- (c) n is 1-Lipschitz by (a), and the finite-step filtrations are dense (ContinuousRankLatticesAndFiltrations 6.4(a)), so Λ = n is the unique continuous extension. The remaining identities are 11.2(b), 11.3(b) and (a).
+- (c) n is 1-Lipschitz by (a), and the finite-step filtrations are dense (ContinuousRankLatticesAndFiltrations §6.4(a)), so Λ = n is the unique continuous extension. The remaining identities are 11.2(b), 11.3(b) and (a).
 
-*Needs:* 3.2, 3.4, 4.4, 11.1–11.3; ContinuousRankLatticesAndFiltrations 3.2, 4.3, 5.1, 6.4.
+*Needs:* 3.2, 3.4, 4.4, 11.1–11.3; ContinuousRankLatticesAndFiltrations §§3.2, 4.3, 5.1, 6.4.
 
 **Checks.**
 
@@ -985,7 +985,7 @@ The realisation of 𝔏_E in the finite-length system, where n(y) = [y] and Λ i
 
 ### Dependencies
 
-11.1 uses 4.2 and 5.3. 11.2 uses 3.2, 4.3, 4.4, 5.3, 11.1 and ContinuousRankLatticesAndFiltrations 1.3, 3.1, 4.3, 5.1, 10.3, 12.3. 11.3 uses 4.4, 11.1 and 11.2. 11.4 uses 3.2, 3.4, 4.4, 11.1–11.3 and ContinuousRankLatticesAndFiltrations 3.2, 4.3, 5.1, 6.4.
+11.1 uses 4.2 and 5.3. 11.2 uses 3.2, 4.3, 4.4, 5.3, 11.1 and ContinuousRankLatticesAndFiltrations §§1.3, 3.1, 4.3, 5.1, 10.3, 12.3. 11.3 uses 4.4, 11.1 and 11.2. 11.4 uses 3.2, 3.4, 4.4, 11.1–11.3 and ContinuousRankLatticesAndFiltrations §§3.2, 4.3, 5.1, 6.4.
 
 ## Layer 12: Places, the point ev(y) and the pairing b
 
@@ -1019,7 +1019,7 @@ Route:
 
 ### 12.2 Places and the point ev(y)
 
-Let 𝔏 be a continuous rank lattice of total rank 1. A place for 𝔏 consists of a closed system T over R, a realisation r of 𝔏 in T (11.1), a closed, geodesically convex, nonempty B ⊆ X (CATZeroSpaces 3.1), and a continuous Λ from the L² filtrations of 𝔏 into B such that, for every finite-step y, Λ(y) is the least upper bound of {scale_(−β)(r(y_β)) : β ∈ ℝ} among all one-coordinate distinguished subspaces. Put ev(y) = Λ(y°), with y° the centred filtration.
+Let 𝔏 be a continuous rank lattice of total rank 1. A place for 𝔏 consists of a closed system T over R, a realisation r of 𝔏 in T (11.1), a closed, geodesically convex, nonempty B ⊆ X (CATZeroSpaces §3.1), and a continuous Λ from the L² filtrations of 𝔏 into B such that, for every finite-step y, Λ(y) is the least upper bound of {scale_(−β)(r(y_β)) : β ∈ ℝ} among all one-coordinate distinguished subspaces. Put ev(y) = Λ(y°), with y° the centred filtration.
 
 - (a) Λ is the map of 11.4(c). Every closed system with a realisation is a place with B = X.
 - (b) Λ is 1-Lipschitz, ind Λ(y) = m(y), Λ(shift_c y) = shift_c Λ(y) and d(Λ(y), o) = ‖y‖. Moreover ev(y) = scale_(m(y))(Λ(y)), Λ(const_0) = ev(const_0) = o, ev(y) ∈ B, ind ev(y) = 0 and d(ev(y), o) = ‖y°‖.
@@ -1029,11 +1029,11 @@ Let 𝔏 be a continuous rank lattice of total rank 1. A place for 𝔏 consists
 Route:
 
 - (a) By 11.2(c), Λ(y) = n(y) for finite-step y, which take the value ⊤; continuity and 11.4(c) give Λ = n. With B = X the conditions hold by 11.4.
-- (b) 11.4(c), with ev(y) = Λ(shift_(−m(y)) y) = shift_(−m(y)) Λ(y) and m(y°) = 0 (ContinuousRankLatticesAndFiltrations 7.2(d)).
+- (b) 11.4(c), with ev(y) = Λ(shift_(−m(y)) y) = shift_(−m(y)) Λ(y) and m(y°) = 0 (ContinuousRankLatticesAndFiltrations §7.2(d)).
 - (c) The level set of ind is closed and convex in X (2.3(b)), and o ∈ B.
-- (d) (ξ·y)° = ξ·y°, because m(ξ·y) = ξ·m(y) and dilations commute with shifts up to scaling (ContinuousRankLatticesAndFiltrations 3.3, 4.4). The upper bound is d(ξ·y°, ξ′·y°) = abs(ξ − ξ′)·‖y°‖ (ContinuousRankLatticesAndFiltrations 4.4, 5.1(b)) with Λ 1-Lipschitz. The lower bound is abs(d(ev(ξ y), o) − d(ev(ξ′ y), o)) = abs(ξ − ξ′)·‖y°‖.
+- (d) (ξ·y)° = ξ·y°, because m(ξ·y) = ξ·m(y) and dilations commute with shifts up to scaling (ContinuousRankLatticesAndFiltrations §§3.3, 4.4). The upper bound is d(ξ·y°, ξ′·y°) = abs(ξ − ξ′)·‖y°‖ (ContinuousRankLatticesAndFiltrations §§4.4, 5.1(b)) with Λ 1-Lipschitz. The lower bound is abs(d(ev(ξ y), o) − d(ev(ξ′ y), o)) = abs(ξ − ξ′)·‖y°‖.
 
-*Needs:* 2.3, 3.4, 11.2, 11.4; CATZeroSpaces 3.1; ContinuousRankLatticesAndFiltrations 3.3, 4.4, 5.1, 7.2.
+*Needs:* 2.3, 3.4, 11.2, 11.4; CATZeroSpaces §3.1; ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1, 7.2.
 
 **Checks.**
 
@@ -1058,9 +1058,9 @@ Route:
 
 - (a), (b), (e) 12.1 with γ(0) = o and γ(1) = ev(y). For shift_c(ξ·y) the centred filtration is ξ·y°, so its ray is ξ′ ↦ γ(ξξ′), and 12.1(d) applies.
 - (c) For the rays γ, γ′ of y and y′, both starting at o, the combination of the four values of f_t is [d(n′, γ t)² + d(n, γ′ t)² − d(n, γ t)² − d(n′, γ′ t)²]/(2t). Reshetnyak's inequality (`TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`) bounds it by d(n, n′)·d(γ t, γ′ t)/t ≤ d(n, n′)·d(y°, y′°), by 12.2(d) at the parameter t. Exchange n and n′, and let t → ∞.
-- (d) d(o, ev(t·y))² = t²‖y°‖², and d(ev z, ev(t·y))² ≤ d(z°, t·y°)² = ‖z°‖² + t²‖y°‖² − 2t·M(z°, y°) (ContinuousRankLatticesAndFiltrations 4.3(b), 4.4, 5.1(c)). So f_t(ev z) ≥ M(y°, z°) − ‖z°‖²/(2t).
+- (d) d(o, ev(t·y))² = t²‖y°‖², and d(ev z, ev(t·y))² ≤ d(z°, t·y°)² = ‖z°‖² + t²‖y°‖² − 2t·M(z°, y°) (ContinuousRankLatticesAndFiltrations §§4.3(b), 4.4, 5.1(c)). So f_t(ev z) ≥ M(y°, z°) − ‖z°‖²/(2t).
 
-*Needs:* 12.1, 12.2; Tau Ceti `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`; ContinuousRankLatticesAndFiltrations 4.3, 4.4, 5.1.
+*Needs:* 12.1, 12.2; Tau Ceti `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`; ContinuousRankLatticesAndFiltrations §§4.3, 4.4, 5.1.
 
 **Checks.**
 
@@ -1074,9 +1074,9 @@ Route:
 
 Let g be an isometry of X and σ a continuous self-map of the L² filtrations of 𝔏 with σ(ξ·y) = ξ·σ(y) for ξ ≥ 0, σ(y°) = σ(y)°, and Λ(σ(y)) = g(Λ(y)) for finite-step y. Then ev(σ(y)) = g(ev y) and b_(σ(y))(g(n)) = b_y(n) for every y and every n ∈ X.
 
-Route: Λ ∘ σ and g ∘ Λ are continuous and agree on the dense finite-step filtrations (ContinuousRankLatticesAndFiltrations 6.4(a)). So ev(σ y) = Λ(σ(y°)) = g(ev y), the ray of σ(y) is g applied to the ray of y, and f_t is invariant under the isometry g.
+Route: Λ ∘ σ and g ∘ Λ are continuous and agree on the dense finite-step filtrations (ContinuousRankLatticesAndFiltrations §6.4(a)). So ev(σ y) = Λ(σ(y°)) = g(ev y), the ray of σ(y) is g applied to the ray of y, and f_t is invariant under the isometry g.
 
-*Needs:* 12.2, 12.3; ContinuousRankLatticesAndFiltrations 6.4.
+*Needs:* 12.2, 12.3; ContinuousRankLatticesAndFiltrations §6.4.
 
 **Checks.**
 
@@ -1108,7 +1108,7 @@ The place of real filtrations of K², where ev(1_ℓ) is a centred one-step filt
 
 ### Dependencies
 
-12.1 uses Tau Ceti CAT(0) spaces, geodesic segments and Busemann functions. 12.2 uses 2.3, 3.4, 11.2, 11.4, CATZeroSpaces 3.1 and ContinuousRankLatticesAndFiltrations 3.3, 4.4, 5.1, 7.2. 12.3 uses 12.1, 12.2, Reshetnyak's inequality from Tau Ceti and ContinuousRankLatticesAndFiltrations 4.3, 4.4, 5.1. 12.4 uses 12.2, 12.3 and ContinuousRankLatticesAndFiltrations 6.4. 12.5 uses 6.1, 6.2, 11.4 and 12.2.
+12.1 uses Tau Ceti CAT(0) spaces, geodesic segments and Busemann functions. 12.2 uses 2.3, 3.4, 11.2, 11.4, CATZeroSpaces §3.1 and ContinuousRankLatticesAndFiltrations §§3.3, 4.4, 5.1, 7.2. 12.3 uses 12.1, 12.2, Reshetnyak's inequality from Tau Ceti and ContinuousRankLatticesAndFiltrations §§4.3, 4.4, 5.1. 12.4 uses 12.2, 12.3 and ContinuousRankLatticesAndFiltrations §6.4. 12.5 uses 6.1, 6.2, 11.4 and 12.2.
 
 ## Layer 13: Local heights of pure subspaces
 
