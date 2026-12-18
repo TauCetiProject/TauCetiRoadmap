@@ -407,33 +407,40 @@ associative and commutative, and the inverse-bundle argument (choose a bundle τ
 `τ ⊕ ν ≅ εᵐ` and add the identity reduction of τ) gives inverses. Prove by the same argument that
 when `R(ξ)` is nonempty it is a torsor for `R(ε) = [K, G/CAT]`, naturally in K.
 
-Prove that `G/PL` is a loop space: there is a pointed space Y and a homotopy equivalence
-`G/PL ≃ ΩY` under which the group structure of the previous paragraph on `[K, G/PL]` is the
-loop-space one (Boardman–Vogt, *Homotopy everything H-spaces*, Bull. Amer. Math. Soc. 74 (1968),
-cited by Wall, §15A, p. 232). Route, not taken from Wall or Boardman–Vogt: apply the Γ-space
-machine of GeneralizedCohomology §2.8 to the symmetric monoidal topological categories whose
-automorphism spaces are `PL(n)` under Whitney sum and `G(n)` under fibrewise join, rectified to
-permutative categories, and to the forgetful functor between them. By the group-completion theorem
-cited there their group completions are `ℤ × BPL` and `ℤ × BG`, and `G/PL` is the zeroth space of
-the fibre of the induced map of connective Ω-spectra, hence the loop space of its first space. The
-H-structure of that zeroth space is the one induced by the sum, which is the structure of the
-previous paragraph.
+Prove that `G/PL` is a loop space: there is a pointed space Y and a homotopy equivalence `G/PL ≃ ΩY`
+(Boardman–Vogt, *Homotopy everything H-spaces*, Bull. Amer. Math. Soc. 74 (1968), cited by Wall,
+§15A, p. 232). Route, not taken from Wall or Boardman–Vogt. Let `|PL_n|` be the realization of the
+simplicial group `PL(n)` of §2.1, and `F(n)` the monoid of based self homotopy equivalences of
+`Sⁿ = (ℝⁿ)⁺`. One-point compactification `|PL_n| → F(n)` sends product to smash product strictly, so
+it is a strict monoidal functor between the symmetric monoidal topological categories with objects
+`n ∈ ℕ` and these automorphism spaces. Rectify both to permutative categories and apply the Γ-space
+machine of GeneralizedCohomology §2.8. By the group-completion theorem cited there the zeroth spaces
+are `ℤ × (colim B|PL_n|)⁺` and `ℤ × (colim BF(n))⁺`; the plus constructions do nothing, since both
+colimits are H-spaces under the sum and hence simple. Prove that `colim B|PL_n|` is the `BPL` of
+§2.1 and that `colim BF(n)` is the `BG` of §3.1, compatibly with the maps from `BPL`: for the first,
+both classify stable PL microbundles over polyhedra (§2.1); for the second,
+`colim F(n) ≃ colim G(n)` by suspension of the unbased self-equivalences of `S^(n−1)`. Then `G/PL`
+is the zeroth space of the fibre of the induced map of connective Ω-spectra, hence the loop space of
+its first space. Only the existence of Y is used (§§13.1–13.2). The group structure of the previous
+paragraph is not compared with the loop-space one; where both appear, on `[ΣK, G/PL]`, they agree
+with the suspension structure by the Eckmann–Hilton argument.
 
 Prove the extension lemma for tori. Let ΩY be a loop space, `k ≥ 0`, and `K ⊆ Tⁿ` a subcomplex
 that is a union of coordinate subtori `T^A`, `A ⊆ {1, …, n}`, where `T^A` has coordinates outside A
-equal to the base point. Then restriction `[Σᵏ(Tⁿ₊), ΩY] → [Σᵏ(K₊), ΩY]` is onto. Route, which is
-mine; Wall uses only its last sentence. Since `[Σᵏ(K₊), ΩY] = [Σ^(k+1)(K₊), Y]`, it suffices that
-`Σ(K₊) → Σ(Tⁿ₊)` has a left homotopy inverse. For each nonempty A compose the projection
+equal to the base point; K contains the base point `T^∅`. Then restriction
+`[Σᵏ(Tⁿ₊), ΩY] → [Σᵏ(K₊), ΩY]` is onto. Route, which is mine; Wall uses only its last sentence.
+Since `[Σᵏ(K₊), ΩY] = [Σ^(k+1)(K₊), Y]` and `Σ(X₊) ≃ ΣX ∨ S¹` naturally for based X, it suffices
+that `ΣK → ΣTⁿ` has a left homotopy inverse. For each nonempty A compose the projection
 `Tⁿ → T^A` with the collapse of the fat wedge of `T^A`, a map `Tⁿ → S^|A|`; suspend these maps and
-the collapse `Tⁿ₊ → S⁰`, and add them with the co-H structure, to obtain
-`Σ(Tⁿ₊) → ⋁_A S^(|A|+1)`. It is an isomorphism on integral homology between simply connected
-complexes, hence a homotopy equivalence. On K the components with `T^A ⊄ K` are constant, since for
-`T^B ⊆ K` and `A ⊄ B` the image of `T^B` in `T^A` lies in the fat wedge. The remaining components
-give a homology isomorphism, hence an equivalence, from `Σ(K₊)` to the subwedge indexed by the A
-with `T^A ⊆ K`, because `H_*(K)` is free on the cells `e^A` with `T^A ⊆ K`. The projection of the
-full wedge onto that subwedge, followed by the inverse equivalence, is the retraction. In
-particular `ΣTⁿ` is homotopy equivalent to a wedge of `C(n, i)` spheres of dimension `i + 1`,
-`1 ≤ i ≤ n`.
+add them with the co-H structure, to obtain `ΣTⁿ → ⋁_(A≠∅) S^(|A|+1)`. It is an isomorphism on
+integral homology between simply connected complexes, because the cellular differentials of the
+torus vanish, hence a homotopy equivalence. On K the components with `T^A ⊄ K` are constant, since
+for `T^B ⊆ K` and `A ⊄ B` the image of `T^B` in `T^A` lies in the fat wedge. The remaining
+components give a homology isomorphism of simply connected complexes, hence an equivalence, from
+`ΣK` to the subwedge indexed by the nonempty A with `T^A ⊆ K`, because `H̃_*(K)` is free on the
+cells `e^A ⊆ K`, `A ≠ ∅`. The projection of the full wedge onto that subwedge, a co-H map, followed
+by the inverse equivalence, is the retraction. In particular `ΣTⁿ` is homotopy equivalent to a
+wedge of `C(n, i)` spheres of dimension `i + 1`, `1 ≤ i ≤ n`.
 
 *Needs:* §§2.1 and 3.1; GeneralizedCohomology §2.8; AlgebraicTopology §§4.4, 4.5 and 4.8.
 
@@ -794,8 +801,11 @@ Define a based ε-quadratic formation of rank r as a nonsingular form together w
 lagrangians, normalized as `(H_ε(R^r); R^r ⊕ 0, G)` with `G = (R^r ⊕ 0)α` for an X-isometry α of the
 hyperbolic form (Ranicki, *Algebraic and geometric surgery*, Definition 12.1 and Proposition 12.3).
 Define isomorphisms of formations, sums, and boundary formations, those admitting a lagrangian
-complementary to both (Ranicki, Proposition 12.19). Define `L^X_(2k+1)(R)` as the group of cobordism
-classes of `(−1)^k`-quadratic X-based formations, with inverse
+complementary to both (Ranicki, Proposition 12.19). Ranicki's formations there are unbased; the
+based version, with every change of basis of a lagrangian and every complement required to have
+class in X, is an adaptation made here, matching Wall's simple unitary groups for `X = s`. Define
+`L^X_(2k+1)(R)` as the group of cobordism classes of `(−1)^k`-quadratic X-based formations, with
+inverse
 `−(K, λ, μ; F, G) = (K, −λ, −μ; F, G)` (Ranicki, Definition 12.23 and Proposition 12.21). Prove that
 it agrees with Wall's odd group, the stable special unitary group `SU(Λ)` modulo the subgroup
 `RU(Λ)` generated by `TU(Λ)` and the element σ (Wall, §6, Lemma 6.2 and Theorem 6.3).
@@ -836,7 +846,8 @@ forms with the `ℤ[π′]`-linear projection `ℤ[π] → ℤ[π′]` that keep
 Prove that this is well defined and additive, that a change of coset representatives changes bases
 by monomial matrices with entries in `±π′`, whose classes lie in `s′`, and that it carries `s` into
 `s′`, since in the coset basis left multiplication by g is such a monomial matrix. Prove
-transitivity for `π″ ⊆ π′ ⊆ π`. Wall treats the geometric transfer (Wall, §17A, p. 252) and uses it
+transitivity for `π″ ⊆ π′ ⊆ π`. Since `s` maps into `s′`, the `K₁` transfer descends to a transfer
+`Wh(π) → Wh(π′)`. Wall treats the geometric transfer (Wall, §17A, p. 252) and uses it
 in Theorem 15A.2; the algebraic definition is that of Lück and Ranicki (*Surgery transfer*, in
 *Algebraic topology, Göttingen 1987*, Lecture Notes in Math. 1361 (1988)), from which no theorem
 numbers are taken. Define the projective groups `L^p_n(R)` from finitely generated projective
@@ -1041,8 +1052,9 @@ with `p₁` of PL bundles as in §3.3. In particular, if P is stably paralleliza
 the pulled-back normal map has `σ₁ = d σ₁(f, b)`, since `p₁` is natural and the fundamental class
 of `P̃` maps to `d[P]`. For smooth normal maps of closed smooth 4j-manifolds prove multiplicativity
 under finite coverings in every j by the same argument with the full L-class. The formula is Wall's
-Proposition 13B.8 specialized to dimension four with `L(M)` in place of the characteristic classes
-of `G/PL`; the specialization and the route are mine.
+Proposition 13B.8, `θ = ⅛⟨ℓ(M) f*(x) g*ℓ(G/PL), [M]⟩`, in dimension four, with `g*ℓ₁(G/PL)`
+replaced by `(p₁(ν_P) − p₁(ξ))/3`, which turns Wall's `1/8` into `1/24`; the specialization and the
+route are mine.
 
 *Needs:* §§3.3 and 8.4; HomotopySpheres §§7C.2, 7C.3 and 8.4; IndexTheory §7.2;
 CharacteristicClasses §3.3; AlgebraicTopology §6.4.
@@ -1176,10 +1188,15 @@ manifolds of dimension `n ≥ 5` with `π₁X̃ = π′ ⊆ π`. Pulling back ho
 defines `p* : S^s_CAT(X, ∂X) → S^s_CAT(X̃, ∂X̃)`, and with `p*` on normal invariants (§5.3) and the
 transfer τ on L-groups (§7.4) the maps of the sequence commute: `η(p* s) = p* η(s)`,
 `θ(p* x) = τ(θ(x))` (§8.4), and `p*(y · s) = τ(y) · p* s` for `y ∈ L^s_(n+1)(ℤ[π]^w)`, because the
-pullback of a normal bordism realizing y on s realizes `τ(y)` on `p* s`. Wall uses this diagram in
-the proof of Theorem 15A.2 (Wall, §15A, p. 234); its proof here is mine.
+pullback of a normal bordism realizing y on s realizes `τ(y)` on `p* s`. That `p*` preserves simple
+homotopy equivalences is the transfer formula for Whitehead torsion: for a homotopy equivalence f of
+finite complexes over X, the torsion of the pulled-back equivalence over X̃ is the image of the
+torsion of f under the transfer `Wh(π) → Wh(π′)` of §7.4, because the cellular chain complexes of
+the universal covers agree, with scalars restricted to `ℤ[π′]`. For `π = ℤⁿ` this is vacuous, since
+`Wh(ℤⁿ) = 0`. Wall uses this diagram in the proof of Theorem 15A.2 (Wall, §15A, p. 234); its proof
+here, including the torsion formula, is mine.
 
-*Needs:* §§5.3, 8.4, 9.1 and 10.1–10.2.
+*Needs:* §§5.3, 7.4, 8.4, 9.1 and 10.1–10.2; WhiteheadTorsionAndSCobordism §§2.1–2.2 and 3.1.
 
 **Checks.**
 
@@ -1195,7 +1212,8 @@ the proof of Theorem 15A.2 (Wall, §15A, p. 234); its proof here is mine.
 
 Prove Wall's Proposition 10.7: for a CAT manifold X, θ restricted to `[Σ(X/∂X), G/CAT]`, the normal
 invariants of `X × I` relative to `X × ∂I ∪ ∂X × I`, is a homomorphism for the group structure from
-the suspension, which agrees with the H-space structure of §3.2 (Wall, §10, p. 114). Wall notes
+the suspension, which agrees with the group structure of §3.2 on this set by the Eckmann–Hilton
+argument (Wall, §10, p. 114). Wall notes
 that θ is not a homomorphism on `[X, G/CAT]` in general, with the quaternionic projective plane as
 the simplest example (Wall, §10, p. 114).
 
@@ -1210,7 +1228,7 @@ the simplest example (Wall, §10, p. 114).
 
 ### Dependencies
 
-Layer 10 uses Layers 1, 3, 5, 7, 8 and 9 and WhiteheadTorsionAndSCobordism §5.4.
+Layer 10 uses Layers 1, 3, 5, 7, 8 and 9 and WhiteheadTorsionAndSCobordism §§2.1–2.2, 3.1 and 5.4.
 
 ## Layer 11: the homotopy of G/PL
 
@@ -1242,7 +1260,8 @@ of dimension at least six, hence PL standard (§1.5), so the bordism closes up t
 - `π₄(G/PL) → L₄(ℤ)` is not onto: a normal map over `S⁴` has spin source, so the `E₈` form is not
   its kernel.
 - The generator of `π₄(G/PL)` is represented by a normal map from a smooth 4-manifold of signature
-  `±16`, the signature of the K3 surface, with `⟨p₁, [M]⟩ = ∓48`.
+  `±16`, up to sign the signature of the K3 surface, with `⟨p₁(TM), [M]⟩ = ±48`; the K3 surface
+  itself has `σ = −16` and `p₁ = −48` (IndexTheory §7.2).
 
 ### 11.2 The Postnikov stage through dimension five
 
@@ -1383,23 +1402,28 @@ a normal map, a PL isomorphism on the boundary, to the family of simply connecte
 of its restrictions over `T^A × Dᵏ` (§§2.3 and 5.3). Prove that Φ is injective with image
 `∏_A I_(|A|+k)`.
 
-Route, by induction over the subcomplexes `K ⊆ Tⁿ` that are unions of coordinate subtori, adding
-the subtori `T^B` in order of increasing `|B|`. Each step adds one cell `e^B`, with quotient sphere
-`S^(|B|+k)` after `Σᵏ`. By the Puppe sequence, two maps `Σᵏ(K′₊) → G/PL`, `K′ = K ∪ T^B`, with the
-same restriction to K differ by the pinch action of some `α ∈ π_(|B|+k)(G/PL)`. By the pinch
-compatibility of §5.3 that action is the connected sum with a normal map over a disc in
-`T^B × Dᵏ`, so by additivity (§8.5) it changes `σ₁` over `T^B × Dᵏ` by `θ(α)` and changes no
-component indexed by a subtorus of K. Injectivity of θ on homotopy groups (§11.1) gives injectivity
-of Φ by induction. Every map from `Σᵏ(K₊)` extends over `Σᵏ(Tⁿ₊)` by the extension lemma of §3.2,
-since `G/PL` is a loop space; the pinch action then moves `σ₁` over `T^B × Dᵏ` by any element of
-`I_(|B|+k)`. Finally `σ₁` over `T^B × Dᵏ` always lies in `I_(|B|+k)`. This is clear except for
-`|B| + k = 4` and `|B| + k = 0`. For `|B| + k = 0` the normal map is over a point. For
-`|B| + k = 4`, gluing the normal map to the identity of `T^B × Dᵏ` along the boundary gives a
-closed PL 4-manifold of signature `8σ₁`, smoothable (§3.3) and spin, since its `w₂` is pulled back
-from a fibre homotopy trivial bundle, so Rokhlin's theorem (IndexTheory §7.5) gives `16 | 8σ₁`.
-Prove that under §12.3's identification of `L_(n+k)(ℤ[ℤⁿ])` with `∏_A L_(|A|+k)(ℤ)`, the obstruction
-θ on `[Σᵏ(Tⁿ₊), G/PL]` is Φ. This route replaces Wall's use of Proposition 13B.8 and the
-characteristic classes of `G/PL` in the proof of Lemma 15A.1; it is mine.
+Route, by induction over the subcomplexes `K ⊆ Tⁿ` that are unions of coordinate subtori, adding the
+subtori `T^B` in order of increasing `|B|`. For such K and `g : Σᵏ(K₊) → G/PL` define `Φ_K(g)` as
+the family, over the `T^A ⊆ K`, of `σ₁` of the normal map over `T^A × Dᵏ` relative to the boundary
+classified by the restriction of g to `Σᵏ(T^A₊)` (§5.3 for the manifold `T^A × Dᵏ`); `Φ = Φ_(Tⁿ)`.
+Each step adds one cell `e^B`, with quotient sphere `S^(|B|+k)` after `Σᵏ`. By the Puppe sequence,
+two maps `Σᵏ(K′₊) → G/PL`, `K′ = K ∪ T^B`, with the same restriction to K differ by the pinch action
+of some `α ∈ π_(|B|+k)(G/PL)` along `Σᵏ(K′₊) → Σᵏ(K′₊) ∨ S^(|B|+k)`. Restricted to `Σᵏ(T^B₊)` this
+cell pinch is the pinch of the top cell of `T^B × Dᵏ` relative to the boundary, which is homotopic
+to the pinch of a small disc in its interior. By the pinch compatibility of §5.3 the action is
+therefore the connected sum with a normal map over that disc, so by additivity (§8.5) it changes
+`σ₁` over `T^B × Dᵏ` by `θ(α)` and changes no component indexed by a subtorus of K. Injectivity of θ
+on homotopy groups (§11.1) gives injectivity of `Φ_(K′)` from that of `Φ_K`. Every map from `Σᵏ(K₊)`
+extends over `Σᵏ(Tⁿ₊)` by the extension lemma of §3.2, since `G/PL` is a loop space; the pinch
+action then moves `σ₁` over `T^B × Dᵏ` by any element of `I_(|B|+k)`. Finally `σ₁` over `T^B × Dᵏ`
+always lies in `I_(|B|+k)`. This is clear except for `|B| + k = 4` and `|B| + k = 0`. For
+`|B| + k = 0` the normal map is over a point. For `|B| + k = 4`, gluing the normal map to the
+identity of `T^B × Dᵏ` along the boundary gives a closed PL 4-manifold of signature `8σ₁`,
+smoothable (§3.3) and spin, since its `w₂` is pulled back from a fibre homotopy trivial bundle, so
+Rokhlin's theorem (IndexTheory §7.5) gives `16 | 8σ₁`. Prove that under §12.3's identification of
+`L_(n+k)(ℤ[ℤⁿ])` with `∏_A L_(|A|+k)(ℤ)`, the obstruction θ on `[Σᵏ(Tⁿ₊), G/PL]` is Φ. This route
+replaces Wall's use of Proposition 13B.8 and the characteristic classes of `G/PL` in the proof of
+Lemma 15A.1; it is mine.
 
 *Needs:* §§2.3, 3.2, 3.3, 5.3, 8.5, 11.1 and 12.3; GeometricTopology §1.6; IndexTheory §7.5;
 AlgebraicTopology §§4.5 and 5.4.

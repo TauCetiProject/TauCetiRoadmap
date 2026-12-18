@@ -188,12 +188,13 @@ def formationSumMatrix {r s : ℕ} (A : Matrix (Fin (r + r)) (Fin (r + r)) R)
   (Matrix.fromBlocks A 0 0 B).submatrix (formationShuffle r s) (formationShuffle r s)
 
 /-- The based formation `K` is isomorphic to the based formation whose second lagrangian has basis
-the first `r` rows of `M` (README §7.3; Ranicki, *Algebraic and geometric surgery*, Definition
-12.1). The isomorphism is an `X`-simple isometry `ι` of the hyperbolic form that carries the
-standard lagrangian to itself by an `X`-simple change of basis `A`, and carries the basis of the
-second lagrangian to an `X`-simple change of basis `C` of the basis of the second lagrangian of
-`K`. Both lagrangians thus keep their bases up to `X`-simple change, as in Ranicki's isomorphisms
-of based formations. -/
+the first `r` rows of `M` (README §7.3). The isomorphism is an `X`-simple isometry `ι` of the
+hyperbolic form that carries the standard lagrangian to itself by an `X`-simple change of basis
+`A`, and carries the basis of the second lagrangian to an `X`-simple change of basis `C` of the
+basis of the second lagrangian of `K`. Ranicki's formations in *Algebraic and geometric surgery*,
+§12, are unbased (Definition 12.2 asks only that the lagrangians correspond); this based version
+is an adaptation of them, keeping bases up to `X`-simple change as Wall's simple unitary groups do
+for `L^s` (Wall, *Surgery on compact manifolds*, §6). -/
 def FormationIsoTo {ε : ℤˣ} {X : Decoration R} {r : ℕ} (K : SplitFormation R ε X r)
     (M : Matrix (Fin (r + r)) (Fin (r + r)) R) : Prop :=
   ∃ (ι : HyperbolicIsometry R ε X r) (A C : GL (Fin r) R),
@@ -232,7 +233,7 @@ def oddRelations (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration
 
 /-- The odd L-group `L^X_{2k+1}(R)` for `ε = (-1)^k` (README §7.3). Formations are based: both
 lagrangians carry bases, and the isomorphism and boundary relations ask the induced changes of basis
-to have class in `X`, following Ranicki's based formations. This is what the `s`-decorated
+to have class in `X`, adapting Ranicki's unbased formations as described at `FormationIsoTo`. This is what the `s`-decorated
 Shaneson statements below need. For `X = h` the basis conditions only ask for invertibility, so the
 relations depend on the lagrangians alone. -/
 abbrev OddLGroup (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration R) :=
