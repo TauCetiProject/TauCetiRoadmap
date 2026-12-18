@@ -331,7 +331,7 @@ This layer stands beside §3.4 of AdelicAlgebraicGroups (finiteness of volumes, 
   *Needs:* AdelicAlgebraicGroups §2.1; AdelicAlgebraicGroups §2.4; AdelicAlgebraicGroups §3.4; AdelicAlgebraicGroups §5.1;
   AnalyticNumberTheoryPartII §§5.3h, 5.3j; Tau Ceti
   `TauCeti.dedekindZeta_eulerProduct_hasProd`; Mathlib `NumberField.dedekindZeta_residue`,
-  `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`.
+  `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`, `NumberField.absNorm_differentIdeal`.
 
   **Checks.**
   - `F = ℚ`: `κ_ℚ = 1`; `ℚ^×\𝔸_ℚ^1` has the fundamental domain `{1} × ℤ̂^×`, of `μ^1`-measure

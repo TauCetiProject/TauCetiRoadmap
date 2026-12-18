@@ -1,3 +1,5 @@
+module
+
 import Mathlib
 import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.Connected.GroupScheme
@@ -6,14 +8,16 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
 import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 import TauCeti.Algebra.AlgebraicGroup.Representation.SemisimplePoint.Basic
 import TauCeti.Algebra.AlgebraicGroup.SimplyConnected.Basic
+import TauCeti.NumberTheory.NumberField.Global.Ideles.Haar
+import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 
 /-!
 # Orbit measures on adelic groups: target signatures
 
 This file is not the roadmap. The definitive document for this folder is `README.md`. This file
 states the roadmap's headline theorems against the pinned Mathlib and Tau Ceti. Of the four
-headlines, the first three are not statable at the pins, and the fourth is stated below in two of
-its clauses.
+headlines, the first is stated below in its volume form, the second and third are not statable at
+the pins, and the fourth is stated below in two of its clauses.
 
 The first three headlines are statements about Tamagawa measures: Haar measures on the adelic
 points `G(𝔸_F)` of a linear algebraic group `G` over a number field `F`, built as restricted
@@ -22,18 +26,20 @@ factors and a power of the discriminant (AdelicAlgebraicGroups §§0.3, 2.4). Ta
 groups in Hopf coordinates with the topology of their points, the idele norm
 `TauCeti.GlobalNumberFields.ideleNorm` and the local compactness of the adeles; Mathlib has the
 adele ring `NumberField.AdeleRing`, the idele group `NumberField.IdeleGroup`, the idele class group
-`NumberField.IdeleClassGroup` and the residue `NumberField.dedekindZeta_residue`. Neither has a
-normalised Haar measure on the adeles or on the ideles (a restricted product of local Haar
-measures), the measure `|ω|_v` of a top form on the points of a smooth variety over a local field,
+`NumberField.IdeleClassGroup` and the residue `NumberField.dedekindZeta_residue`. Tau Ceti has the
+normalised Haar measures `TauCeti.GlobalNumberFields.adeleHaar` on the adeles and
+`TauCeti.GlobalNumberFields.ideleHaar` on the ideles, each a restricted product of local Haar
+measures. Neither library has the measure `|ω|_v` of a top form on the points of a smooth variety over a local field,
 gauge forms, convergence factors, the Tamagawa measure or the Tamagawa number. A Haar measure
 fixed only up to a scalar does not suffice: the normalisation is the content of each statement.
 
 * The Tamagawa number of `G_m` (3.4a): for every number field `F`, `τ(G_m) = 1`; equivalently, for
   the measure induced on the norm-one ideles by the idele measure `d^×x` that gives the local units
   mass `1` at every finite place, `F^×\𝔸_F^1` has volume `|d_F|^{1/2} κ_F` with
-  `κ_F = Res_{s=1} ζ_F(s)`. It lacks the measure `d^×x` (the restricted product of the
-  normalised local multiplicative Haar measures), the measure it induces on the norm-one ideles and
-  on their quotient by `F^×`, and the Tamagawa measure of `G_m`.
+  `κ_F = Res_{s=1} ζ_F(s)`. The measure `d^×x` is `TauCeti.GlobalNumberFields.ideleHaar`. The pins
+  lack the measure it induces on the norm-one ideles and on their quotient by `F^×`, and the
+  Tamagawa measure of `G_m`, so `τ(G_m) = 1` is not stated; the volume is stated below through a
+  fundamental domain of `F^×` in the ideles.
 * The comparison of Tamagawa measures on a homogeneous space (2.6): for a smooth connected affine
   group `G` over `F` acting on an affine variety, an `F`-point `x` with smooth connected stabilizer
   `H`, both unimodular in the algebraic sense, and an injective restriction `X^*(G) → X^*(H)` with
@@ -75,6 +81,24 @@ namespace TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.OrbitMeasuresOn
 open TauCeti
 
 universe u
+
+/-! ## Layer 3: The Tamagawa number of the multiplicative group -/
+
+open NumberField MeasureTheory TauCeti.GlobalNumberFields in
+/-- **The volume of the norm-one idele classes** (3.4a). Let `K` be a number field and `D` a
+fundamental domain for the principal ideles `K^×` in the idele group, for the idele measure `d^×x`
+that gives the local units mass `1` at every finite place. Then the part of `D` whose idele norm
+lies in `[1, e]` has measure `|d_K|^{1/2} κ_K`, with `κ_K` the residue of `ζ_K` at `1`. The idele
+norm is trivial on `K^×`, and `d^×x` is the product of the measure on the norm-one ideles with
+`dt/t` on the norm, whose integral over `[1, e]` is `1`; so this measure is the volume of
+`K^×\𝔸_K^1`, and it does not depend on `D`. -/
+theorem normOne_ideleClass_volume (K : Type*) [Field K] [NumberField K]
+    (D : Set (IdeleGroup (𝓞 K) K))
+    (hD : IsFundamentalDomain (IdeleGroup.principalSubgroup (𝓞 K) K) D (ideleHaar K)) :
+    ideleHaar K (D ∩ {x | 1 ≤ ((ideleNorm x : NNReal) : ℝ) ∧
+        ((ideleNorm x : NNReal) : ℝ) ≤ Real.exp 1}) =
+      ENNReal.ofReal (Real.sqrt |(discr K : ℝ)| * dedekindZeta_residue K) := by
+  sorry
 
 /-! ## Layer 4: Centralisers of semisimple elements in reductive groups -/
 
