@@ -7,9 +7,9 @@ import TauCeti.RingTheory.MvPolynomial.LineRestriction
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-few definitions they need; every definition has a real body. The README's API lists, the tangent
-derivations of 2.3, the asymptotic forms of higher order of 3.1, the multiplication matrix of
-4.1 and the Checks are not restated.
+few definitions they need; every definition has a real body. Every headline theorem of the
+README is statable at the pins and is stated here. The README's API lists, the tangent
+derivations of 2.3, the multiplication matrix of 4.1 and the Checks are not restated.
 
 Points of `K³` are functions `Fin 3 → K`, polynomials are Mathlib's `MvPolynomial (Fin 3) K`, and
 a line is an affine subspace whose direction has dimension `1`.
@@ -38,6 +38,13 @@ def lineRestriction (P : MvPolynomial (Fin 3) K) (p v : Fin 3 → K) : Polynomia
 /-- 1.1 The coefficient of `t ^ s` in the restriction to a line. -/
 def taylorCoeff (P : MvPolynomial (Fin 3) K) (s : ℕ) (p v : Fin 3 → K) : K :=
   (lineRestriction P p v).coeff s
+
+/-- 1.1 The Taylor form of order `s`: the coefficient of `t ^ s` in `P(x + t v)`, a polynomial in
+the direction `v` whose coefficients are polynomials in the point `x`. -/
+def taylorForm (P : MvPolynomial (Fin 3) K) (s : ℕ) :
+    MvPolynomial (Fin 3) (MvPolynomial (Fin 3) K) :=
+  (aeval (fun i => Polynomial.C (MvPolynomial.C (X i)) + Polynomial.C (X i) * Polynomial.X)
+    P).coeff s
 
 /-- 1.1 Over an infinite field a line through `p` with direction `v` lies in the zero set exactly
 when the restriction to it is the zero polynomial. -/
@@ -74,6 +81,12 @@ def hessian (P : MvPolynomial (Fin 3) K) : Matrix (Fin 3) (Fin 3) (MvPolynomial 
 def tangentFrame (P : MvPolynomial (Fin 3) K) (c : Fin 3) : Fin 3 → MvPolynomial (Fin 3) K :=
   crossProduct (Pi.single c 1) (grad P)
 
+/-- 2.1 An asymptotic vector at a point: a nonzero tangent vector on which the Hessian form
+vanishes. -/
+def IsAsymptotic (P : MvPolynomial (Fin 3) K) (p v : Fin 3 → K) : Prop :=
+  v ≠ 0 ∧ ∑ a, eval p (grad P a) * v a = 0 ∧
+    ∑ a, ∑ b, v a * eval p (hessian P a b) * v b = 0
+
 /-- 2.2 The flatness vector `(H (e_j × ∇P)) × ∇P`; its components for the three `j` are the nine
 flatness polynomials. -/
 def flatnessVector (P : MvPolynomial (Fin 3) K) (j : Fin 3) :
@@ -84,8 +97,8 @@ def flatnessVector (P : MvPolynomial (Fin 3) K) (j : Fin 3) :
 def IsSpecialLine (P : MvPolynomial (Fin 3) K) (ℓ : AffineSubspace K (Fin 3 → K)) : Prop :=
   IsLine ℓ ∧ ∀ p ∈ ℓ, ∀ j a, eval p (flatnessVector P j a) = 0
 
-/-- 2.1 A point on three distinct lines of the zero set is critical or all flatness polynomials
-vanish there. -/
+/-- 2.2 All nine flatness polynomials vanish at a point lying on three distinct lines of the zero
+set. -/
 theorem flatnessVector_eval_eq_zero_of_three_lines [CharZero K] (P : MvPolynomial (Fin 3) K)
     (p : Fin 3 → K) (ℓ₁ ℓ₂ ℓ₃ : AffineSubspace K (Fin 3 → K))
     (h₁ : IsLine ℓ₁ ∧ p ∈ ℓ₁ ∧ (ℓ₁ : Set (Fin 3 → K)) ⊆ zeroLocus P)
@@ -111,7 +124,7 @@ theorem card_special_lines_le [IsAlgClosed K] [CharZero K] {P : MvPolynomial (Fi
     𝓛.card ≤ P.totalDegree * (3 * P.totalDegree - 4) := by
   sorry
 
-/-! ## Layer 3: asymptotic directions -/
+/-! ## Layer 3: asymptotic directions and the passage from a point to a line -/
 
 /-- The two indices other than `i`, in increasing order. -/
 def otherIndices (i : Fin 3) : Fin 3 × Fin 3 :=
@@ -127,11 +140,27 @@ def asymptoticDiscriminant (P : MvPolynomial (Fin 3) K) (i : Fin 3) : MvPolynomi
     asymptoticCoeff P (otherIndices i).1 (otherIndices i).1 *
       asymptoticCoeff P (otherIndices i).2 (otherIndices i).2
 
-/-- 3.1 An asymptotic vector at a point: a nonzero tangent vector on which the Hessian form
-vanishes. -/
-def IsAsymptotic (P : MvPolynomial (Fin 3) K) (p v : Fin 3 → K) : Prop :=
-  v ≠ 0 ∧ ∑ a, eval p (grad P a) * v a = 0 ∧
-    ∑ a, ∑ b, v a * eval p (hessian P a b) * v b = 0
+/-- 3.1 The asymptotic form `g_s` of order `s` in the chart `i`: the Taylor form of order `s` at
+the direction `α_j u_j + α_k u_k`, where `u_j, u_k` are the tangent vector fields `e_j × ∇P`,
+`e_k × ∇P` of the two indices other than `i` and `α_j, α_k` are the variables `X 0, X 1`. -/
+def asymptoticForm (P : MvPolynomial (Fin 3) K) (i : Fin 3) (s : ℕ) :
+    MvPolynomial (Fin 2) (MvPolynomial (Fin 3) K) :=
+  aeval (fun m => MvPolynomial.C (tangentFrame P (otherIndices i).1 m) * X 0 +
+    MvPolynomial.C (tangentFrame P (otherIndices i).2 m) * X 1) (taylorForm P s)
+
+/-- 3.2 From a point to a line: let `P` be irreducible and generically nondegenerate in the chart
+`i` (`P ∤ Nᵢ Δᵢ`), and flecnodal in both directions there (some `e ∉ (P)` and some linear form
+`h = h₀ α_j + h₁ α_k` make every coefficient of `e g₃ − q h` divisible by `P`, where `q = 2 g₂`).
+Then at every point of the zero set where `Nᵢ Δᵢ` does not vanish, the line in every asymptotic
+direction lies in the zero set. -/
+theorem asymptotic_lines_subset_zeroLocus [CharZero K] {P : MvPolynomial (Fin 3) K}
+    (hP : Irreducible P) (i : Fin 3) (hnd : ¬ P ∣ grad P i * asymptoticDiscriminant P i)
+    (hflec : ∃ e h₀ h₁ : MvPolynomial (Fin 3) K, ¬ P ∣ e ∧ ∀ m, P ∣
+      (MvPolynomial.C e * asymptoticForm P i 3 - MvPolynomial.C 2 * asymptoticForm P i 2 *
+        (MvPolynomial.C h₀ * X 0 + MvPolynomial.C h₁ * X 1)).coeff m) :
+    ∀ p ∈ zeroLocus P, eval p (grad P i * asymptoticDiscriminant P i) ≠ 0 →
+      ∀ v, IsAsymptotic P p v → ∀ t : K, p + t • v ∈ zeroLocus P := by
+  sorry
 
 /-! ## Layer 4: detecting two lines through a point -/
 
