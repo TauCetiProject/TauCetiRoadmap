@@ -800,8 +800,8 @@ Compare the fat realization of U_•^an with the realization of diag Sing(U_•^
 
 - For the nodal affine curve V: xy=0 and U = V × 𝔸¹ → V, Čech degree n is V × ℂ^(n+1), and the augmentation is an equivalence onto the union of two complex lines, which is contractible. V is singular, so §5.3a does not apply.
 - For V=Spec(ℂ[ε]/ε²) and U=𝔸¹_V, every Čech degree has contractible analytic space ℂ^(n+1), and the augmentation is an equivalence to a point.
-- For U the affine line with doubled origin over V=Spec ℂ, smooth and surjective but not separated, Čech degree n is the non-Hausdorff space (U^an)^(n+1). A complex point of U gives an extra degeneracy, so the diagonal realization is contractible; separatedness is needed of V only.
-- For V the affine line with doubled origin and U = 𝔸¹ ⊔ 𝔸¹ its two charts, U→V is an étale surjection, but V is not separated and V^an is not Hausdorff: the statement does not cover it.
+- For U the affine line with doubled origin over V=Spec ℂ, smooth and surjective but not separated, Čech degree n is the non-Hausdorff space (U^an)^(n+1). A complex point of U gives an extra degeneracy, so the diagonal realization is contractible; the route uses separatedness of V only.
+- For V the affine line with doubled origin and U = 𝔸¹ ⊔ 𝔸¹ its two charts, U→V is an étale surjection, but V is not separated and the statement does not cover it. Every continuous function on V^an takes the same value at the two origins, so no partition of unity on V^an is subordinate to the two charts, and the topological step does not apply. The conclusion still holds here: U_• is the Čech nerve of an open cover, its diagonal realization is the homotopy pushout of ℂ ← ℂ* → ℂ, which is S², and the topological hypercover realization used in §5.3b makes it weakly equivalent to V^an. In this example separatedness is needed by the route, not by the conclusion.
 - For the continuous bijection p:[0,1)⊔[1,2]→[0,2], every Čech degree is E=[0,1)⊔[1,2], so the fat realization is homotopy equivalent to E, which has two components while B=[0,2] is connected. No continuous section of p exists over a neighbourhood of 1, so the topological step cannot drop the local sections.
 
 *Needs:* §5.2; Orbifolds §4.3 (the barycentric method of its realisation descent for numerable surjective submersions, carried over to the topological step); Orbifolds §4.9 (the generic fat/thin comparison block only: the lemma on proper simplicial spaces, the fat–thin comparison and the diagonal of a bisimplicial set); CharacteristicClasses C1.2b (the counit weak equivalence); ComplexComparisonPartII §C-1.1 (fibre-product, smooth-chart and Hausdorff comparisons of `complexSchemeAnalytification`); GeneralizedCohomology §G2.1 (weak equivalences of simplicial sets).
@@ -813,6 +813,8 @@ For constant 𝔸¹_ℂ the Betti type is contractible, while its discrete point
 ### Dependencies
 
 ComplexComparisonPartII §C-1.1; native Mathlib singular sets, diagonal and continuous-function algebra maps; Orbifolds O4-N, item 3; Orbifolds §§4.9 and 4.10; GeneralizedCohomology §G2.1; EnhancedDerivedSheaves §E2.6 (gap:topological-hypercover-realization); AlgebraicTopology Stage 8 (gap:multisimplicial-diagonal). The item-level Needs lines separate smooth Čech descent from étale hypercover descent.
+
+Section 5.4 also uses CharacteristicClasses C1.2b (the counit weak equivalence |Sing X|→X).
 
 ## Layer 6: p-completion and Betti–étale comparison
 
@@ -961,6 +963,8 @@ Layers 0–5; AdicSpacesPartII §§R0.19.9 and R0.19.12; Tau Ceti `TauCeti.IsCof
 
 EllAdicHomotopyTypesAndWeights consumes the pro-space reindexing and universe interfaces of Layer 0, the cohomology convention of §0.5, the rigid pro-simplicial carrier of §3.3 with the local-coefficient comparison of §3.4, and the homotopy-limit Betti comparison of §§6.4–6.8 for quasi-projective complex schemes. ArithmeticKTheoryPartII consumes the specified-graded complex comparison of §§6.6–6.8, its mod-p homology isomorphism under the stated finite-type conditions, and the coherent and rectified automorphism actions of §6.9 for spectrum-level applications. The raw K(π,1) recognition of §1.9, the finite-cover transport of §3.5, the raw and finite fundamental-group comparison of §3.6, the effacement criterion of §3.9b, the elementary-fibration sequence of §3.9d and the arithmetic adapters and orbit theorems of §§4.0a–4.7 are the interfaces on which finite-coefficient K(π,1) applications and arithmetic fundamental-group applications rest.
 
+DonaldsonThomasTheoryDictionary §4.5 uses the Betti realization of §5.2 and the Betti descent of §5.4 for the topological realization of a stack with a smooth atlas whose Čech nerve consists of schemes, and applies the topological step of §5.4 to the atlas of a quotient stack.
+
 ## Scope and ownership
 
 This roadmap owns homotopy pro-local systems, Isaksen’s pro-space model, pro-coverings and pro-classifying spaces, the rigid simultaneous étale construction, its raw comparisons and fiber theorem, arithmetic relative mapping-class adapters, and the p-finite model comparison and complex comparison zigzag. Ordinary spaces, the generic Pro carrier, finite étale Galois categories, analytic spaces and ordinary sheaf cohomology are supplied objects.
@@ -1051,7 +1055,11 @@ What StableHomotopyKTheory must provide (gap:surjective-nerve-fibration): Supply
 
 ### From TauCetiRoadmap.Orbifolds
 
-Section O4-N, under O4 item 3, supplies realization descent for the Čech nerve of a numerable surjective submersion using actual local sections and a subordinate partition of unity. The smooth quasi-projective complex application in §5.3a verifies those hypotheses on its analytic carrier. General hypercover realization is the EnhancedDerivedSheaves contract below; the multisimplicial diagonal comparison is the AlgebraicTopology contract above.
+Section O4-N, under O4 item 3, supplies realization descent for the Čech nerve of a numerable surjective submersion using actual local sections and a subordinate partition of unity. The smooth quasi-projective complex application in §5.3a verifies those hypotheses on its analytic carrier. General hypercover realization is the EnhancedDerivedSheaves contract below; the multisimplicial diagonal comparison is the AlgebraicTopology contract above. Section 5.4 carries the barycentric argument of O4-N over to arbitrary spaces with continuous local sections and a subordinate locally finite partition of unity, and uses the lemma on proper simplicial spaces, the fat–thin comparison and the diagonal of a bisimplicial set from Orbifolds §4.9.
+
+### From TauCetiRoadmap.CharacteristicClasses
+
+Section C1.2b supplies Milnor's theorem that the counit |Sing X|→X of Mathlib's `sSetTopAdj` is a weak equivalence for every topological space X. Section 5.4 applies it to each analytic space U_n^an of its Čech nerve.
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
@@ -1086,6 +1094,8 @@ What EtaleCohomologyFoundations must provide (gap:constructible-set-continuity):
 ### From TauCetiRoadmap.ComplexComparisonPartII
 
 Section C-1.1 supplies `complexSchemeAnalytification` on all locally finite-type complex schemes, including infinite disjoint unions. Its complex-points, fibre-product, reduction, étale-local-isomorphism and smooth-chart comparisons, stated in §C-1.1 for `complexSchemeAnalytification`, supply the point topology, finite fibre products, nilpotent compatibility, étale local analytic isomorphisms and smooth local product charts. Those product charts give local sections through each chosen point of a smooth morphism and manifold charts when the scheme is smooth; surjectivity supplies a point above each base point. Sections C5.1 and C6.1 supply analytic sheaf/singular comparison with their local-contractibility hypotheses; §§C6.2–C6.3 supply finite-cover Riemann existence and finite-coefficient Artin comparison. On Spec ℂ the constant-coefficient degree-zero comparison is the identity. On Gₘ, the positive loop and ζₙ=exp(2πi/n) identify the coordinate’s Kummer class with 1; no inverse normalization is introduced here.
+
+Section 5.4 also uses the Hausdorff comparison of §C-1.1: a separated complex scheme locally of finite type has Hausdorff analytification.
 
 ### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
 
