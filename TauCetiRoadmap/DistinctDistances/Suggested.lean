@@ -32,8 +32,8 @@ def distinctDistances {α : Type*} [MetricSpace α] (P : Finset α) : Finset ℝ
   P.offDiag.image fun x => dist x.1 x.2
 
 /-- 1.1 Erdős's elementary bound in the plane. -/
-theorem card_le_two_mul_sq_add_two (P : Finset (EuclideanSpace ℝ (Fin 2))) (hP : 2 ≤ P.card) :
-    P.card ≤ 2 * (distinctDistances P).card ^ 2 + 2 := by
+theorem card_sub_two_le_two_mul_sq (P : Finset (EuclideanSpace ℝ (Fin 2))) (hP : 2 ≤ P.card) :
+    P.card - 2 ≤ 2 * (distinctDistances P).card ^ 2 := by
   sorry
 
 /-- 1.2 The quadruples `(p, q, r, s)` of points of `P` with `p ≠ q` and

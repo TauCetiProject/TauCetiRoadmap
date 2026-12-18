@@ -194,7 +194,8 @@ Prove:
 - `rotationCoord_mem_esLine_iff`: for a rotation `g`, `rotationCoord g ∈ esLine p q` if and only
   if `g p = q` (Guth–Katz, Proposition 2.7; Guth, lecture of 5 October 2012, Propositions 1 and
   2, whose parametrization is the one used here).
-- `esLine_injective`: `(p, q) ↦ esLine p q` is injective, so `#(esLines P) = N²`.
+- `esLine_injective`: `(p, q) ↦ esLine p q` is injective; `card_esLines`:
+  `#(esLines P) = N²`.
 - `motionCount_eq_card_lines`: for a rotation `g`, `motionCount P g` is the number of lines of
   `esLines P` through `rotationCoord g`; hence `rotationCoord` maps the rotations in
   `richMotions P k` bijectively onto `richPoints (esLines P) k` (Guth–Katz, Lemma 2.6).
@@ -291,8 +292,10 @@ Layer 1; LinesOnSurfacesInThreeSpace §1.1, §1.2, §1.3 and §2.1 for §2.3.
 Prove, for finite sets `S` of points and `𝔏` of lines in `ℝ³`, with `L = #𝔏`:
 
 - `incidences_lines_le`: there is `C` with
-  `incidences S 𝔏 ≤ C (#S^(2/3) L^(2/3) + #S + L)` (Guth–Katz, Theorem 4.6, in `ℝⁿ`).
-- `card_richPoints_le`: there is `C` with `#P_k(𝔏) ≤ C (L²/k³ + L/k)` for all `k ≥ 2`.
+  `incidences S 𝔏 ≤ C (#S^(2/3) L^(2/3) + #S + L)` (by the generic projection described after
+  Guth–Katz, Theorem 4.6).
+- `card_richPoints_le`: there is `C` with `#P_k(𝔏) ≤ C (L²/k³ + L/k)` for all `k ≥ 2`
+  (Guth–Katz, Theorem 4.6, in `ℝⁿ`).
 - `card_richPoints_succ`: for a line `ℓ ∈ 𝔏` and `k ≥ 2`,
   `#P_k(𝔏) ≤ #P_k(𝔏 ∖ {ℓ}) + #(ℓ ∩ P_k(𝔏))`; `richPoints_anti`: `P_{k+1}(𝔏) ⊆ P_k(𝔏)` and
   `P_k(𝔏') ⊆ P_k(𝔏)` for `𝔏' ⊆ 𝔏`.
@@ -300,8 +303,10 @@ Prove, for finite sets `S` of points and `𝔏` of lines in `ℝ³`, with `L = #
 Route. Choose a linear map `π : ℝ³ → E` whose kernel is spanned by a vector `w` that is not a
 direction of a line of `𝔏`, not a multiple of a difference of two points of `S`, and not in the
 direction plane of any plane containing two lines of `𝔏`; finitely many proper subspaces do not
-cover `ℝ³`. Then `π` is injective on `S`, maps the lines of `𝔏` to distinct lines of `E`, and
-preserves incidences. Apply the incidence theorem and the bound for rich points of
+cover `ℝ³`. Then `π` is injective on `S` and maps the lines of `𝔏` to distinct lines of `E`;
+every incidence of `S` and `𝔏` gives an incidence of `π(S)` and `π(𝔏)`, so incidences do not
+decrease, and a point on `k` lines of `𝔏` maps to a point on `k` lines of `π(𝔏)` (for rich
+points take `S = P_k(𝔏)`, which is finite). Apply the incidence theorem and the bound for rich points of
 PolynomialPartitioningAndIncidences to lines, a family with `HasDegreesOfFreedom Γ 2 1`.
 
 *Needs:* PolynomialPartitioningAndIncidences §3.1, §3.2, §3.3; Mathlib `LinearMap.ker`,
@@ -337,7 +342,7 @@ suffices. Let `A > 20 √L`; note `A < L`. For each `ℓ ∈ 𝔏` fix `m = ⌈A
 other lines and, for each, one other line through it; these `m` lines are distinct. Choose a
 random subset `𝔏₀ ⊆ 𝔏`, each line independently with probability `p = 144 L / A² < 1`.
 
-- `#𝔏₀` has mean `p L`, so `#𝔏₀ < 4 p L` with probability more than `3/4` (Markov).
+- `#𝔏₀` has mean `p L`, so `#𝔏₀ < 4 p L` with probability at least `3/4` (Markov).
 - For `ℓ ∈ 𝔏` the number `Y_ℓ` of its `m` chosen lines that fall in `𝔏₀` is binomial with mean
   `μ = p m ≥ 144 L / A` and variance at most `μ`, so `Y_ℓ ≤ μ/2` has probability at most
   `4/μ ≤ 1/36` (Chebyshev). The expected number of such lines is at most `L/36`, so fewer than
