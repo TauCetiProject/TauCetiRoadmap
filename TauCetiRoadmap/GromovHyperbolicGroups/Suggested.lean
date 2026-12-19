@@ -56,7 +56,7 @@ The headline theorems stated here are, by README section:
 * 8.1 quasiconvex iff undistorted; 8.2 intersections and limit sets; 8.3 commensurators; 8.4
   nowhere density;
 * 9.2 finite height and width;
-* 10.1 Gitik's ping-pong; 10.2 free products of conjugates in torsion-free groups;
+* 10.1 Gitik's ping-pong; 10.2 free products of conjugates of torsion-free subgroups;
 * 11.1 quasi-isometrically embedded vertex groups of finite graphs of groups; 11.5 Bestvina–Feighn
   for almost malnormal amalgams; 11.6 Mitra's height criterion for amalgams and HNN extensions.
 
@@ -654,13 +654,15 @@ theorem gitik_ping_pong {δ : ℝ} (hδ : IsHyperbolicWithGenerators P δ) (K : 
         l.IsChain (fun x y => (x ∈ A ∧ y ∈ B) ∨ (x ∈ B ∧ y ∈ A)) → l.prod ∉ A ⊓ B) ∧
       ∃ K', IsQuasiconvex P (A ⊔ B) K' := sorry
 
-/-- README 10.2, the ping-pong step in the proof of Agol's Lemma 4.1, for torsion-free groups: in a
-non-elementary torsion-free hyperbolic group, given quasiconvex subgroups `H₀, …, Hₘ` of infinite
-index and a finite `F` disjoint from `H₀`, some conjugates `gᵢHᵢgᵢ⁻¹` (with `g₀ = 1`) generate a
-quasiconvex subgroup disjoint from `F` which is their free product. -/
-theorem exists_conj_free_product [IsMulTorsionFree G] (hG : ¬ Group.IsVirtuallyCyclic G) {m : ℕ}
+/-- README 10.2, the ping-pong step in the proof of Agol's Lemma 4.1, for torsion-free subgroups:
+in a non-elementary hyperbolic group, which may have torsion, given torsion-free quasiconvex
+subgroups `H₀, …, Hₘ` of infinite index and a finite `F` disjoint from `H₀`, some conjugates
+`gᵢHᵢgᵢ⁻¹` (with `g₀ = 1`) generate a quasiconvex subgroup disjoint from `F` which is their free
+product. -/
+theorem exists_conj_free_product (hG : ¬ Group.IsVirtuallyCyclic G) {m : ℕ}
     (H : Fin (m + 1) → Subgroup G) (hqc : ∀ i, ∃ K, IsQuasiconvex P (H i) K)
-    (hi : ∀ i, (H i).index = 0) (F : Finset G) (hF : ∀ f ∈ F, f ∉ H 0) :
+    (hi : ∀ i, (H i).index = 0) (htf : ∀ i, IsMulTorsionFree (H i)) (F : Finset G)
+    (hF : ∀ f ∈ F, f ∉ H 0) :
     ∃ g : Fin (m + 1) → G, g 0 = 1 ∧
       (∃ K, IsQuasiconvex P (⨆ i, (H i).map (MulAut.conj (g i)).toMonoidHom) K) ∧
       (∀ f ∈ F, f ∉ ⨆ i, (H i).map (MulAut.conj (g i)).toMonoidHom) ∧

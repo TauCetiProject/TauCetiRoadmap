@@ -45,14 +45,14 @@ The headline theorems are these.
   ΛH ∩ ΛK`; an infinite quasiconvex subgroup has finite index in its commensurator; one of infinite
   index has nowhere dense limit set. Quasiconvex subgroups have finite height and width
   (Gitik–Mitra–Rips–Sageev), which yields the malnormal core and the induced peripheral structure.
-- *Combination.* In a torsion-free hyperbolic group, quasiconvex subgroups of infinite index combine
-  by ping-pong into quasiconvex free products, after conjugating them far apart. The fundamental
-  group of a finite graph of hyperbolic groups with quasi-isometrically embedded edge groups whose
-  hallways flare is hyperbolic (Bestvina–Feighn), as is in particular an amalgam along a subgroup
-  quasiconvex in both factors and almost malnormal in one; in a hyperbolic one-edge splitting with
-  hyperbolic vertex and edge groups and quasi-isometrically embedded edge group, the edge group is
-  quasiconvex exactly when it has finite height (Mitra), and quasi-isometrically embedded edge
-  groups make the vertex groups quasi-isometrically embedded.
+- *Combination.* In a non-elementary hyperbolic group, torsion-free quasiconvex subgroups of
+  infinite index combine by ping-pong into quasiconvex free products, after conjugating them far
+  apart. The fundamental group of a finite graph of hyperbolic groups with quasi-isometrically
+  embedded edge groups whose hallways flare is hyperbolic (Bestvina–Feighn), as is in particular an
+  amalgam along a subgroup quasiconvex in both factors and almost malnormal in one; in a hyperbolic
+  one-edge splitting with hyperbolic vertex and edge groups and quasi-isometrically embedded edge
+  group, the edge group is quasiconvex exactly when it has finite height (Mitra), and
+  quasi-isometrically embedded edge groups make the vertex groups quasi-isometrically embedded.
 
 The roadmap rests on CoarseGeometryOfGroupsDictionary for every definition named above, on Mathlib's
 Gromov product, generating families, word length and presentations, and on Tau Ceti's geodesic
@@ -418,13 +418,13 @@ A subset `Y ⊆ X` is *`R`-quasiconvex* if every geodesic with endpoints in `Y` 
 `IsQuasiconvex P H K` is the subgroup notion through the vertices of geodesic words, and 8.1
 compares them. Prove, for a Rips `δ`-hyperbolic geodesic space:
 
-- balls are `δ`-quasiconvex; geodesics are `0`-quasiconvex; the union of an `R₁`- and an
-  `R₂`-quasiconvex set that meet is `(R₁ + R₂ + δ)`-quasiconvex; the union of the geodesics with
-  endpoints in `Y` is `2δ`-quasiconvex (DK18, §11.6 and Exercise 11.48);
-- *coarse nearest-point projections.* For nonempty `R`-quasiconvex `Y` and `ε > 0`, any map `π` with
-  `d(x, π x) ≤ d(x, Y) + ε` is coarse Lipschitz with constants depending only on `δ, R, ε` (DK18,
-  Lemma 11.53), and for `x` with `d(π x, π x') > C(δ, R)` every geodesic `[x, x']` passes within
-  `C(δ, R)` of `π x` and `π x'`;
+- balls are `δ`-quasiconvex; the union of an `R₁`- and an `R₂`-quasiconvex set that meet is
+  `(R₁ + R₂ + δ)`-quasiconvex; the union of the geodesics with endpoints in `Y` is `2δ`-quasiconvex
+  (DK18, §11.6 and Exercise 11.48); geodesics are `δ`-quasiconvex, by the bigon bound of 2.2;
+- *coarse nearest-point projections.* For nonempty `R`-quasiconvex `Y` and `ε > 0`, any map
+  `π : X → Y` with `d(x, π x) ≤ d(x, Y) + ε` is coarse Lipschitz with constants depending only on
+  `δ, R, ε` (DK18, Lemma 11.53), and for `x, x'` with `d(π x, π x') > C(δ, R, ε)` every geodesic
+  `[x, x']` passes within `C(δ, R, ε)` of `π x` and `π x'`;
 - a subset at finite Hausdorff distance (`Metric.hausdorffEDist ≠ ⊤`) from a quasiconvex set is
   quasiconvex.
 
@@ -434,8 +434,11 @@ compares them. Prove, for a Rips `δ`-hyperbolic geodesic space:
   geodesic between `−t + i` and `t + i` rises to height `√(t² + 1)`.
 - In `ℝ²`, which is not hyperbolic, the boundary of a square is not uniformly quasiconvex as the
   square grows, while in a tree every connected subtree is `0`-quasiconvex.
+- Geodesics need not be `0`-quasiconvex: on the circle of length `4` with its arc metric, Rips
+  `1`-hyperbolic (3.4 Check), the two half circles between antipodal points are geodesics with the
+  same endpoints, and the midpoint of one is at distance `1` from the other.
 
-*Needs:* §2.1; CoarseGeometryOfGroupsDictionary §§3.1, 3.3; Mathlib `Metric.cthickening`,
+*Needs:* §§2.1, 2.2; CoarseGeometryOfGroupsDictionary §§3.1, 3.3; Mathlib `Metric.cthickening`,
 `Metric.infDist`, `Metric.hausdorffEDist`.
 
 ### 2.4 Examples of hyperbolic spaces
@@ -492,7 +495,8 @@ non-examples.
 
 ### Dependencies
 
-Dictionary Layer 3 and Tau Ceti geodesic segments. 2.2 and 2.3 need 2.1; 2.4 needs 1.3, 2.1 and 2.2.
+Dictionary Layer 3 and Tau Ceti geodesic segments. 2.2 needs 2.1; 2.3 needs 2.1 and 2.2; 2.4 needs
+1.3, 2.1 and 2.2.
 
 ## Layer 3: quasi-geodesics
 
@@ -548,8 +552,9 @@ Prove:
   hyperbolicity of geodesic spaces is a quasi-isometry invariant;
 - the image of a quasi-isometric embedding of a geodesic space into a hyperbolic geodesic space is
   quasiconvex (DK18, Theorem 11.49);
-- conversely a `c`-coarsely connected (1.1) quasiconvex subset `Y`, with the path metric of its Rips
-  graph at scale `C ≥ 2c + 1`, is quasi-isometrically embedded (DK18, Theorem 11.50).
+- conversely a nonempty `R`-quasiconvex subset `Y` (2.3), with the graph metric of its Rips graph
+  (1.1) at scale `C > 2R + 1`, which is then connected, is quasi-isometrically embedded (DK18,
+  Theorem 11.50, with `c` the quasiconvexity constant, as its proof takes it).
 
 **Checks.**
 
@@ -557,6 +562,12 @@ Prove:
   metric is bi-Lipschitz to `ℝ` but not Gromov hyperbolic. For the points `(±t, t)` and `(±t/2,
   t/2)` the three pair sums are `3t`, `√2 t` and `√10 t`, and the two largest differ by `(√10 − 3)
   t`, unbounded.
+- The scale of the converse is set by the quasiconvexity constant, not by a constant of coarse
+  connectedness. Let `X` be the ladder, two copies of `ℝ` joined at each integer by a segment of
+  length `3` (quasi-isometric to `ℝ`), and `Y` the two half-lines over `[0, ∞)` with the segment at
+  `0`. `Y` is path connected, so its Rips graph is connected at every scale, and it is
+  `3/2`-quasiconvex. At scale `2`, a chain in `Y` between the two points over `n` must pass through
+  the segment at `0`, so it has at least `n` steps, while the two points are at distance `3`.
 
 *Needs:* §§1.1, 2.3, 3.2; CoarseGeometryOfGroupsDictionary §§1.2, 3.1, 3.3.
 
@@ -1470,32 +1481,43 @@ form). Route: a reduced word in `A ∗_L B`, written with shortest coset represe
 ### 10.2 Free products of conjugates
 
 Prove `exists_conj_free_product` (the ping-pong step in the proof of Agol's Lemma 4.1, for
-torsion-free groups): let `G` be non-elementary hyperbolic and torsion-free, `H₀, H₁, …, Hₘ`
+torsion-free subgroups): let `G` be non-elementary hyperbolic, `H₀, H₁, …, Hₘ` torsion-free
 quasiconvex subgroups of infinite index, and `F ⊆ G ∖ H₀` finite. Then there are `g₁, …, gₘ ∈ G`
 such that `H = ⟨H₀, g₁H₁g₁⁻¹, …, gₘHₘgₘ⁻¹⟩` is quasiconvex, `F ∩ H = ∅`, and `H` is the free product
-`H₀ ∗ g₁H₁g₁⁻¹ ∗ ⋯ ∗ gₘHₘgₘ⁻¹` (Mathlib `Monoid.CoprodI`). Proved here.
+`H₀ ∗ g₁H₁g₁⁻¹ ∗ ⋯ ∗ gₘHₘgₘ⁻¹` (Mathlib `Monoid.CoprodI`). Proved here. `G` itself may have torsion.
+Subgroups with torsion are not treated: the last two Checks show that the conclusion can then fail
+whatever the conjugators.
 
-Route. By 8.4 choose loxodromics `k₁, …, kₘ` (6.4, density of fixed pairs) with pairwise distinct
-fixed points outside `⋃ ΛHⱼ`; then each `E(kᵢ) ∩ Hⱼ` has empty limit set (8.2, 6.3), so is finite
-(7.3), hence trivial as `G` is torsion-free. Put `gᵢ = kᵢⁿ`. A reduced word `h₀ (gᵢ x gᵢ⁻¹) h₁ ⋯`
-of the free product traces in `X_P` (1.3) a broken geodesic in which translates of geodesics for
-`gᵢ` and `gᵢ⁻¹`, of length growing with `n` (6.1), alternate with geodesics between elements of the
-`Hⱼ`. The Gromov products at its breaks are bounded independently of `n`: nearest-point projections
-(2.3) to the quasiconvex `Hⱼ` of geodesics towards `kᵢ^{±∞}` are bounded, the finitely many short
-nontrivial elements of the `Hⱼ` move `kᵢ^{±∞}`, and the fixed points of different `kᵢ` are distinct.
-For large `n`, 3.4 makes the path a uniform quasi-geodesic: the word is not `1`, `H` is
-quasiconvex, and every element of `H ∖ H₀` is longer than every element of `F`.
+Route. By 8.4 and 6.4 (density of fixed pairs) choose loxodromics `k₁, …, kₘ` one after another, the
+fixed points of `kᵢ` outside `⋃ ΛHⱼ` and outside the orbit `H₀ · {kⱼ^{±∞} : j < i}`. The closure of
+that orbit lies in the orbit together with `ΛH₀` (7.1, 7.3), so the closed set to be avoided is a
+countable set together with the nowhere dense `⋃ ΛHⱼ`; it is nowhere dense, since a nonempty open
+subset of the perfect compact metrizable space `∂G` (4.4) is uncountable. Each `E(kᵢ) ∩ Hⱼ` has
+empty limit set (8.2, 6.3), so is finite (7.3), hence trivial as `Hⱼ` is torsion-free. Put
+`gᵢ = kᵢⁿ`. A reduced word `h₀ (gᵢ x gᵢ⁻¹) h₁ ⋯` of the free product traces in `X_P` (1.3) a broken
+geodesic in which translates of geodesics for `gᵢ` and `gᵢ⁻¹`, of length growing with `n` (6.1),
+alternate with geodesics between elements of the `Hⱼ`. The Gromov products at its breaks are bounded
+independently of `n`: nearest-point projections (2.3) to the quasiconvex `Hⱼ` of geodesics towards
+`kᵢ^{±∞}` are bounded; the points `x kᵢ^{±∞}`, `x ∈ Hᵢ ∖ {1}`, stay uniformly away from `kᵢ^{±∞}`;
+and at a break `kᵢ⁻ⁿ h kⱼⁿ` with `h ∈ H₀` (`h = 1` allowed when `i ≠ j`), the points `kᵢ^{±∞}` and
+`h kⱼ^{±∞}` stay uniformly apart as `h` ranges over `H₀`, by the choice of the `kᵢ` when `i ≠ j` and
+because `E(kᵢ) ∩ H₀ = 1` when `i = j`. For large `n`, 3.4 makes the path a uniform quasi-geodesic:
+the word is not `1`, `H` is quasiconvex, and every element of `H ∖ H₀` is longer than every element
+of `F`.
 
 **Checks.**
 
 - With `G = FreeGroup (Fin 2)`, `H₀ = ⟨a⟩`, `H₁ = ⟨a⟩`, `F = {b}`: `g₁ = b⁻³` gives `⟨a, b⁻³ a b³⟩ ≅
   ℤ ∗ ℤ`, quasiconvex, not containing `b`.
 - Infinite index is needed: with `H₁ = G`, `H ⊇ g₁H₁g₁⁻¹ = G` meets every nonempty `F`.
-- Torsion-freeness is needed: in `FreeGroup (Fin 2) × ℤ/2` with central involution `z`, `H₀ = 1`,
-  `H₁ = ⟨a⟩ × ⟨z⟩` and `F = {z}` satisfy the other hypotheses, and `z = gzg⁻¹` lies in every
-  conjugate `gH₁g⁻¹`.
+- Torsion-freeness of the `Hᵢ` is needed: in `FreeGroup (Fin 2) × ℤ/2` with central involution `z`,
+  `H₀ = 1`, `H₁ = ⟨a⟩ × ⟨z⟩` and `F = {z}` satisfy the other hypotheses, and `z = gzg⁻¹` lies in
+  every conjugate `gH₁g⁻¹`.
+- It is needed even when the conjugates meet trivially: in `FreeGroup (Fin 2) × (ℤ/2)²`, with
+  `H₀ = ⟨a⟩ × ⟨z₁⟩` and `H₁ = ⟨b⟩ × ⟨z₂⟩`, `H₀ ∩ gH₁g⁻¹ = 1` for every `g`, while `z₁z₂` has order
+  `2` in `G` and infinite order in `H₀ ∗ gH₁g⁻¹`.
 
-*Needs:* §§1.3, 2.3, 3.4, 6.1, 6.3, 6.4, 7.3, 8.2, 8.4; Mathlib `Monoid.CoprodI`,
+*Needs:* §§1.3, 2.3, 3.4, 4.4, 6.1, 6.3, 6.4, 7.1, 7.3, 8.2, 8.4; Mathlib `Monoid.CoprodI`,
 `IsMulTorsionFree`.
 
 ### Examples
@@ -1504,7 +1526,7 @@ Powers of generators in free groups; `ℤ/2 ∗ ℤ/3`.
 
 ### Dependencies
 
-Layers 1–3 and 6–8. 10.1 and 10.2 do not use each other.
+Layers 1–4 and 6–8. 10.1 and 10.2 do not use each other.
 
 ## Layer 11: combination theorems
 
@@ -1573,11 +1595,12 @@ In 11.2's setting, a *hallway* of length `2m` is a sequence `σ_{−m}, …, σ_
 each lying in an edge space `X_{ẽᵢ}` and a geodesic for the path metric of that edge space (a
 translate of `X_{P_{eᵢ}}`), with the edges `ẽ_{−m}, …, ẽ_m` forming a path without backtracking in
 `T` (the Britton-reduced condition), together with paths of length at most `ρ` joining corresponding
-endpoints of `σᵢ` and `σᵢ₊₁` through the vertex space between them; the hallway is *`ρ`-thin*. Write
-`|σ|` for the length of `σ` in the path metric of its edge space. Hallways are *`λ`-hyperbolic* if
-`λ |σ₀| ≤ max(|σ_{−m}|, |σ_m|)`. *Hallways flare* if there are `λ > 1` and `m ≥ 1` such that for
-every `ρ` there is `H(ρ)` with every `ρ`-thin hallway of length `2m` with `|σ₀| ≥ H(ρ)`
-`λ`-hyperbolic (Bestvina–Feighn 1992, §1, the annuli flare condition in this form). Prove:
+endpoints of `σᵢ` and `σᵢ₊₁` through the vertex space between them; the hallway is *`ρ`-thin*, and
+the `σᵢ` are its *rungs*. Write `|σ|` for the length of `σ` in the path metric of its edge space.
+Hallways are *`λ`-hyperbolic* if `λ |σ₀| ≤ max(|σ_{−m}|, |σ_m|)`. *Hallways flare* if there are
+`λ > 1` and `m ≥ 1` such that for every `ρ` there is `H(ρ)` with every `ρ`-thin hallway of length
+`2m` with `|σ₀| ≥ H(ρ)` `λ`-hyperbolic (Bestvina–Feighn 1992, §1, the annuli flare condition in
+this form). Prove:
 
 - the condition does not depend on the finite generating families, up to changing `λ, m, H`
   (Dictionary §1.4);
@@ -1593,8 +1616,8 @@ every `ρ` there is `H(ρ)` with every `ρ`-thin hallway of length `2m` with `|�
 
 **Checks.**
 
-- In `ℤ² = ⟨a⟩ ∗_{⟨a⟩}`, the hallway `σᵢ = [tⁱ, tⁱaⁿ]` (rungs `t`) is `1`-thin with `|σᵢ| = n` for
-  every `i`: hallways do not flare.
+- In `ℤ² = ⟨a⟩ ∗_{⟨a⟩}`, the hallway with rungs `σᵢ = [tⁱ, tⁱaⁿ]`, consecutive rungs joined at their
+  endpoints by edges labelled `t`, is `1`-thin with `|σᵢ| = n` for every `i`: hallways do not flare.
 - For an amalgam `A ∗ B` over the trivial group, every edge space is a point, so `|σ| = 0` and
   hallways flare vacuously.
 
@@ -1784,9 +1807,12 @@ uniformly quasiconformal groups, Sullivan, Schwartz); asymptotic cones, and the 
 subquadratic isoperimetric function is linear; small cancellation theory and random groups;
 automatic and biautomatic structures; residual finiteness and separability of hyperbolic groups
 (ResidualFinitenessAndSubgroupSeparability and the cubulation roadmaps); virtual specialness of
-cubulated hyperbolic groups, with Agol's Lemma 4.1 and Theorem 3.1 themselves; acylindrical
-hyperbolicity; Gromov's and Sela's results on the isomorphism problem and Hopficity; boundaries of
-specific groups beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
+cubulated hyperbolic groups, with Agol's Lemma 4.1 and Theorem 3.1 themselves; free products of
+conjugates of quasiconvex subgroups with torsion, which the conjugates can fail to form whatever the
+conjugators (10.2, last Check), so that a roadmap that needs 10.2 for such subgroups applies it to
+torsion-free subgroups of finite index in them, which it has to supply; acylindrical hyperbolicity;
+Gromov's and Sela's results on the isomorphism problem and Hopficity; boundaries of specific groups
+beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 
 ## Exact supplier contracts
 
