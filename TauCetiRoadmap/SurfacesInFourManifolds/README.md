@@ -87,7 +87,7 @@ theorem. Layer 3 needs Layer 2 and the characteristic-class and duality supplier
 Layers 2 and 3. Layer 5 needs Layers 1 and 2 and GeometricTopology 3.3; Layers 3 and 4 use
 Layer 5 only for their isotopy-invariance statements, which are proved after Layer 5.2. The
 order is target by target: the relative existence criterion of 2.4 uses 3.2, which uses the
-push-offs of 4.1, which use only the definitions of 2.2 and 2.4; the gluing formulas for Euler
+push-offs of 4.1, which use only the definitions of 2.1–2.3 and 3.1; the gluing formulas for Euler
 characteristics, normal Euler numbers and relative classes of pairs are stated in 6.3. Layer 6
 needs Layers 1 to 5. Layer 7 needs Layers 1, 5 and 6 and GeometricTopology 1.3.1. Each layer ends
 with its examples and dependencies.
@@ -711,7 +711,7 @@ mod-`2` fundamental class.
 - *`ℂP²`.* The line generates `H₂(ℂP²) = ℤ` with `Q = [1]`, so a surface of degree `d` has
   `e = d²`; the null-homologous surfaces of `ℂP²` are those of degree `0`.
 
-*Needs:* §§3.1–3.2; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`,
+*Needs:* §3.1; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`,
 `TopPair.singularHomology`, `TopPair.singularHomologyFunctor`, `TopPair.singularHomologyδ`;
 AlgebraicTopology 2.1, 2.4 (relative singular homology), 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
 CharacteristicClasses 2.4 (embedding Gysin maps, self-intersection formula); FourManifolds
@@ -778,7 +778,7 @@ smooth section `s` of `ν_f` with `|s| < 1`, the **push-off** is `f_s = τ ∘ s
   link `∂f` along `s|∂Σ`, so for `∂W = S³` the boundary of a push-off along a section
   extending a framing `φ` is `L^φ` (GeometricTopology 4.1).
 
-*Needs:* §§2.2, 2.4; GeometricTopology 4.1.
+*Needs:* §§2.1–2.3, 3.1; GeometricTopology 4.1.
 
 ### 4.2 Parallel copies and oppositely oriented pairs
 
