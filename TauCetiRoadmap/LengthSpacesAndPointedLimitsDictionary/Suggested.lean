@@ -36,15 +36,24 @@ Headline theorems stated here:
 * the cone formula is a metric on the Euclidean cone `C(Z)` of every metric space `Z`, proper
   exactly when `Z` is compact (README 3.1–3.2), and the cone over the unit sphere `S^(n−1)` of
   `ℝⁿ` with its angle metric is `ℝⁿ`, through `[r, u] ↦ r·u` (README 3.1);
-* a pointed metric space is isometric to such a cone, its base point going to the vertex, exactly
-  when it has maps `δ c`, `c ≥ 0`, that multiply the inner product at the base point by `c`
-  (README 3.2);
+* a pointed metric space is isometric to the cone `C(Z)` of some metric space `Z`, its base point
+  going to the vertex, exactly when it has maps `δ c`, `c ≥ 0`, that multiply the inner product at
+  the base point by `c` (README 3.2);
 * the Carnot–Carathéodory distance of a sub-Riemannian structure on a Hausdorff finite-dimensional
   manifold is positive between distinct points, bracket-generating or not (README 5.3), and the
   Rashevskii–Chow theorem (README 5.4).
 
-Headline theorem not statable at the pins:
+Headline theorems not statable at the pins:
 
+* *Ultralimits* (README 1.7) and *ultralimits of cones* (README 3.6): along every ultrafilter a
+  family of pointed metric spaces has an ultralimit, complete when the spaces are; a proper pointed
+  Gromov–Hausdorff limit along a filter is the ultralimit along every countably incomplete
+  ultrafilter finer than the filter; and an ultralimit of cones `C(Z_i)` is the cone over the
+  ultralimit of the spaces `(Z_i, min(π, d))`. Mathlib has `Ultrafilter`, `Filter.Product` and
+  `SeparationQuotient`, but the pins have no ultralimit of metric spaces: the pseudometric
+  `lim d(x_i, x'_i)` along the ultrafilter on the bounded families, with its finiteness and its
+  triangle inequality, is the first target of README 1.7, not a simple definition, and each of
+  these statements needs it.
 * *Finite piecewise Riemannian complexes* (README 4.3): on a connected finite simplicial complex
   every piecewise Riemannian metric gives a compact geodesic metric inducing the topology of the
   realization, and any two are bi-Lipschitz equivalent. Tau Ceti's realization
@@ -62,7 +71,8 @@ Euclidean cone is carried by the vertex (`none`) together with `(0, ∞) × Z`. 
 `exists_metricSpace_euclideanCone`, so a statement about `C(Z)` as a metric space quantifies over a
 metric structure on `EuclideanCone Z` whose distance is `coneDist`, as
 `properSpace_euclideanCone_iff` does, or is stated with `coneDist` itself, as
-`exists_equiv_euclideanCone_angleSphere` is. Admissible curves of a sub-Riemannian structure are
+`exists_equiv_euclideanCone_angleSphere` and `exists_crossSection_iff` are. Admissible curves of a
+sub-Riemannian structure are
 parametrised by `[0, 1]`; an affine reparametrisation changes neither admissibility nor length, so
 the infimum is that of README 5.3.
 -/

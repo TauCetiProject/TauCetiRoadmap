@@ -9,9 +9,9 @@ Carnot–Carathéodory distance of a family of vector fields. This roadmap is a 
 notions. It defines each one at the generality that this work needs and proves the elementary
 facts and examples that show the formal definition is the intended one. It proves no theorem of
 the papers that use them. Metric spaces are arbitrary unless a statement says otherwise; a limit
-space is required to be proper exactly where uniqueness of limits is used. Beside these limits the
-roadmap defines the ultralimit of a family of pointed metric spaces along an ultrafilter, which
-exists for arbitrary spaces.
+space is required to be proper where uniqueness of limits is used and where a limit is compared
+with an ultralimit. Beside these limits the roadmap defines the ultralimit of a family of pointed
+metric spaces along an ultrafilter, which exists for arbitrary spaces.
 
 The headline statements are these.
 
@@ -33,7 +33,7 @@ The headline statements are these.
   `d((r,z),(s,w))² = r² + s² − 2rs·cos(min(π, d_Z(z,w)))` is a metric on the cone `C(Z)`, which is
   proper exactly when `Z` is compact. Over the unit sphere `S^(n−1)` of `ℝⁿ` with its angle
   metric, the map `[r, u] ↦ r·u` is an isometry of the cone onto `ℝⁿ`. A pointed metric space
-  `(Y, y)` is isometric to such a cone, `y` going to the vertex, exactly when it has maps `δ_c`,
+  `(Y, y)` is isometric to a cone `C(Z)`, `y` going to the vertex, exactly when it has maps `δ_c`,
   `c ≥ 0`, with `⟪δ_c x, x′⟫ = c ⟪x, x′⟫` for `⟪x, x′⟫ = (d(x, y)² + d(x′, y)² − d(x, x′)²)/2`; and
   an ultralimit of cones `C(Z_i)` is the cone over the ultralimit of the spaces `(Z_i, min(π, d))`.
 - *Piecewise Riemannian complexes and Carnot–Carathéodory distances.* On a connected finite
@@ -59,7 +59,8 @@ on which the piecewise Riemannian metrics live. The guide to the five layers fol
 Layer 1 defines pointed Gromov–Hausdorff convergence, its equivalent forms, the uniqueness of
 proper limits, the ball criterion, the capped distance, the measured version and the ultralimit of
 pointed metric spaces along an ultrafilter, with its comparison with these limits. Layer 2 defines
-rescaled spaces, tangent cones (also along moving base points and measured) and asymptotic cones.
+rescaled spaces, tangent cones (also along moving base points and measured) and asymptotic cones,
+and shows that each such cone is the ultralimit of the rescalings that converge to it.
 Layer 3 builds the Euclidean cone, its cross-sections, its products with Euclidean factors, its
 measures (over the round sphere `S^(n−1)`, `n ≥ 1`, with its surface measure `σ`, the isometry onto
 `ℝⁿ` carries the cone measure `r^(n−1) dr ⊗ σ` to Lebesgue measure), its flat examples and the
@@ -117,7 +118,7 @@ which Layers 1 and 2 apply.
   `InnerProductGeometry.angle u v = arccos⟨u, v⟩`, which for `n ≥ 2` is the intrinsic metric of the
   chordal sphere; for `n = 1` it makes `S⁰ = {±1}` the two-point space of diameter `π`, while the
   intrinsic distance of `S⁰` is `∞`. Mathlib's `Metric.sphere 0 1` carries the chordal metric
-  `|u − v|`, and for `n ≥ 1` the cone over the chordal sphere is not `ℝⁿ` (3.1, Checks).
+  `|u − v|`, and for `n ≥ 1` the cone over the chordal sphere is not `ℝⁿ` (3.1 and 3.2, Checks).
 - **Simplicial complexes** are Mathlib's `AbstractSimplicialComplex ι`, realized by Tau Ceti's
   `AbstractSimplicialComplex.Realization` in `ι →₀ ℝ` with the weak topology; closed simplices are
   `AbstractSimplicialComplex.StandardSimplex` in barycentric coordinates.
@@ -444,7 +445,8 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
   `d(f_i(x_i), f_i(x′_i)) ≤ K·d(x_i, x′_i)` passes to the limit. Composites induce composites and
   identities the identity; if the `f_i` preserve distances, so does `f_𝒰`; so isometries
   `X_i ≃ Y_i` that match the base points induce such an isometry `X_𝒰 ≃ Y_𝒰`.
-- *Actions.* Let a monoid `G` act on every `X_i` by maps that preserve distances and fix `p_i`.
+- *Actions.* Let a monoid `G` act on every `X_i` (Mathlib `MulAction`) by maps that preserve
+  distances (Mathlib `IsIsometricSMul`) and fix `p_i`.
   Then `g · [x] = [(g · x_i)]` is well defined, and it is an action of `G` on `X_𝒰` by maps that
   preserve distances and fix `p_𝒰`: these are the induced maps of `x ↦ g · x`, and
   `1 · x_i = x_i`, `(gh) · x_i = g · (h · x_i)` hold at every index.
@@ -482,9 +484,7 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
   on `I`, to a proper `(Y, q)`, and `𝒰` is a countably incomplete ultrafilter finer than `l`
   (`𝒰 ≤ l`), then there is an isometry of `X_𝒰` onto `Y` that sends `p_𝒰` to `q`. In particular a
   proper limit of a sequence is its ultralimit along every ultrafilter on `ℕ` that is not
-  principal; so a tangent cone (2.2) or an asymptotic cone (2.4) along `t_n` is the ultralimit of
-  the rescalings along `t_n` for every such ultrafilter, while that ultralimit exists for every
-  space and every `t_n`. Route. (i) For `R, ε > 0` choose finitely many points
+  principal. Route. (i) For `R, ε > 0` choose finitely many points
   `ξ^1 = p_𝒰, …, ξ^m` such that every point of the compact ball `B̄(p_𝒰, R + 1)` is within `ε/6`
   of one of them, and representatives `x^a`, with `x^1 = (p_i)`. For `𝒰`-almost all `i` the
   distances `d(x^a_i, x^b_i)` are within `ε/6` of `d(ξ^a, ξ^b)`, and every point of `B̄(p_i, R)`
@@ -507,9 +507,9 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
 *Needs:* 1.1 (for the comparison); Mathlib `Ultrafilter`, `Filter.Tendsto`, `Filter.Eventually`,
 `Filter.IsBoundedUnder`, `Filter.limUnder`, `Filter.Product`, `IsCompact.ultrafilter_le_nhds'`,
 `SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `LipschitzWith`, `Isometry`,
-`IsometryEquiv`, `CompleteSpace`, `Metric.complete_of_convergent_controlled_sequences`,
-`ProperSpace`, `CountableInterFilter`, `Filter.hyperfilter`, `Ultrafilter.eq_pure_of_finite`; for
-the Checks, 1.1, 1.3 and the third Check of 2.2.
+`IsometryEquiv`, `MulAction`, `IsIsometricSMul`, `CompleteSpace`,
+`Metric.complete_of_convergent_controlled_sequences`,
+`ProperSpace`, `CountableInterFilter`, `Filter.hyperfilter`, `Ultrafilter.eq_pure_of_finite`.
 
 **Checks.**
 
@@ -537,19 +537,13 @@ the Checks, 1.1, 1.3 and the third Check of 2.2.
 - One Lipschitz constant is needed: for `f_i(x) = i·x` on `ℝ`, `i ≥ 1`, the families `(1/i)` and
   `(0)` represent the same point of the ultrapower of `(ℝ, 0)` along an ultrafilter on `ℕ` that
   is not principal, and their images `(1)` and `(0)` do not.
-- The ultralimit exists where no limit does. For `X = {0} ∪ {4^(−k) : k ≥ 0}` (2.2, third Check)
-  let `t_n = 4^(−n)` for even `n` and `t_n = 2·4^(−n)` for odd `n`. The rescalings `(X, t_n⁻¹d, 0)`
-  converge to no proper space, since by 1.3 it would be both of the tangent cones found there.
-  Their ultralimit along an ultrafilter `𝒰` on `ℕ` that is not principal is `({0} ∪ 4^ℤ, 0)` if the
-  even numbers form a set of `𝒰` and `({0} ∪ 2·4^ℤ, 0)` if not, by (ii) for the filter of the
-  subsets of `ℕ` that contain all large even, respectively odd, numbers.
 
 ### Examples
 
 Intervals `[−i, i]` with central or end base points; round spheres of growing radius; the scaled
 lattices `(1/i)ℤ`; finite spaces `{0, a}`; Lebesgue measure on growing intervals; the measures
 `Leb/i + (1 − 1/i)δ₀` on `[0, 1]`; the ultrapowers of `ℚ`, of `ℝ` and of a countable discrete
-space; the rescalings of `{0} ∪ {4^(−k)}` along an alternating sequence of scales.
+space.
 
 ### Dependencies
 
@@ -560,8 +554,7 @@ limits and compact isometries. 1.4 uses 1.1 and Tau Ceti's length spaces, and it
 example of 2.2. 1.5 uses 1.1–1.3 and Tau Ceti's
 couplings. 1.6 uses 1.1, 1.3, Tau Ceti's metric measure spaces and, for the uniqueness of proper
 limits, Mathlib's determination of regular measures by their integrals. 1.7 uses Mathlib's
-ultrafilters and metric quotient, 1.1 for the comparison, and in its Checks 1.1, 1.3 and the
-example of 2.2.
+ultrafilters and metric quotient, and 1.1 for the comparison and in its Checks.
 
 ## Layer 2: Rescaled spaces, tangent cones and asymptotic cones
 
@@ -600,7 +593,7 @@ Sun–Zhang §2.1). A tangent cone along base points `x_n → x` uses
 its tangent cones at `x` are pointed-isometric. A point `x` is regular of dimension `n` if `(ℝⁿ, 0)`
 is the unique tangent cone of `X` at `x`, and singular if it is regular of no dimension (BPS, §1,
 after (1.3); DSS, condition (1.3); Székelyhidi, Theorem 36). *Needs:* 1.1, 1.3, 2.1; Mathlib
-`ProperSpace`; for the second Check only, the cones of 3.2.
+`ProperSpace`.
 
 API, proved here:
 
@@ -620,7 +613,7 @@ API, proved here:
   `([0, ∞), 0)`.
 - A proper pointed space `(Y, y)` with, for every `c > 0`, a surjective dilation of ratio `c` fixing
   `y` is its own unique tangent cone at `y`: every rescaling is pointed-isometric to `(Y, y)`.
-  Finite-dimensional normed spaces and cones over compact spaces (3.2) are examples.
+  Finite-dimensional normed spaces are examples.
 - Tangent cones need not be unique: `X = {0} ∪ {4^(−k) : k ≥ 0} ⊂ ℝ` has the tangent cones
   `({0} ∪ 4^ℤ, 0)` along `t_k = 4^(−k)` and `({0} ∪ 2·4^ℤ, 0)` along `t_k = 2·4^(−k)`, which are not
   pointed-isometric: `1` is a distance from the base point in the first and not in the second.
@@ -686,18 +679,37 @@ unique asymptotic cone if it has one and all are pointed-isometric. *Needs:* 1.1
 - `{0} ∪ {4^k : k ≥ 0} ⊂ ℝ` has the two asymptotic cones `({0} ∪ 4^ℤ, 0)` and `({0} ∪ 2·4^ℤ, 0)`, as
   in 2.2.
 
+### 2.5 Tangent and asymptotic cones as ultralimits
+
+Prove (proved here): let `X` be a metric space, `x ∈ X`, `t_n > 0` with `t_n → 0⁺` or `t_n → ∞`,
+and `𝒰` an ultrafilter on `ℕ` that is not principal. If the rescalings `(X, t_n⁻¹d, x)` converge
+to a proper `(Y, y)`, that is, if `(Y, y)` is a tangent cone of `X` at `x` (2.2) or an asymptotic
+cone of `X` (2.4) along `t_n`, then there is an isometry onto `Y` of the ultralimit along `𝒰` of
+the rescalings (1.7) that sends its base point to `y` (1.7, comparison (ii), for the filter
+`atTop`). That ultralimit exists for every `X`, `x` and `t_n`, also where the rescalings converge
+to no proper space (Check). *Needs:* 1.3, 1.7, 2.1, 2.2, 2.4.
+
+**Checks.**
+
+- The ultralimit exists where no limit does. For `X = {0} ∪ {4^(−k) : k ≥ 0}` (2.2, third Check)
+  let `t_n = 4^(−n)` for even `n` and `t_n = 2·4^(−n)` for odd `n`. The rescalings `(X, t_n⁻¹d, 0)`
+  converge to no proper space, since by 1.3 it would be both of the tangent cones found there.
+  Their ultralimit along an ultrafilter `𝒰` on `ℕ` that is not principal is `({0} ∪ 4^ℤ, 0)` if the
+  even numbers form a set of `𝒰` and `({0} ∪ 2·4^ℤ, 0)` if not, by 1.7, comparison (ii), for the
+  filter of the subsets of `ℕ` that contain all large even, respectively odd, numbers.
+
 ### Examples
 
 Tangent cones of intervals, of Riemannian manifolds and of the lacunary sets `{0} ∪ {4^(−k)}` and
 `{0} ∪ {2^(−2^j)}`; limits along moving base points in `[0, 1]`; Lebesgue measure; asymptotic
-cones of compact spaces, of `ℤ`, of a half-line and of `{0} ∪ {4^k}`.
+cones of compact spaces, of `ℤ`, of a half-line and of `{0} ∪ {4^k}`; the rescalings of
+`{0} ∪ {4^(−k)}` along an alternating sequence of scales.
 
 ### Dependencies
 
 2.1 uses 1.1, 1.6, Mathlib's dilations and Tau Ceti's length spaces. 2.2 uses 1.1, 1.3 and 2.1;
-its Riemannian Check uses Tau Ceti's distance comparisons and Completed/HopfRinow Layer 0, and its
-second Check the cones of 3.2. 2.3
-uses 1.6, 2.1 and 2.2. 2.4 uses 1.1, 1.3 and 2.1.
+its Riemannian Check uses Tau Ceti's distance comparisons and Completed/HopfRinow Layer 0. 2.3
+uses 1.6, 2.1 and 2.2. 2.4 uses 1.1, 1.3 and 2.1. 2.5 uses 1.3, 1.7, 2.1, 2.2 and 2.4.
 
 ## Layer 3: The Euclidean cone over a metric space
 
@@ -716,8 +728,7 @@ the triangle inequality follows by placing three points in the plane with angles
 `d(1,2) + d(2,3) ≥ r₁ + r₃ ≥ d(1,3)`. *Needs:* Mathlib `Real.cos`, `MetricSpace`; for the API
 below, Mathlib `Dilation`, `EuclideanSpace`, `Metric.sphere`, `InnerProductGeometry.angle`,
 `InnerProductGeometry.eq_of_angle_eq_zero_of_norm_eq`,
-`InnerProductGeometry.angle_le_angle_add_angle` and Tau Ceti `TauCeti.intrinsicEDist`; for the first
-Check only, the length criterion of 3.2.
+`InnerProductGeometry.angle_le_angle_add_angle` and Tau Ceti `TauCeti.intrinsicEDist`.
 
 API, proved here:
 
@@ -739,13 +750,10 @@ API, proved here:
 
 **Checks.**
 
-- With the chordal metric of `Metric.sphere 0 1` the cone is not `ℝⁿ` for `n ≥ 1` (for `n = 0` the
-  sphere is empty and both cones are a point). The map `[r, u] ↦ r·u` is not an isometry: for
+- With the chordal metric of `Metric.sphere 0 1` the map `[r, u] ↦ r·u` is not an isometry of the
+  cone onto `ℝⁿ` for `n ≥ 1` (for `n = 0` the sphere is empty and both cones are a point): for
   antipodal `u, −u`, at chordal distance `2 < π`, the points `[1, u]` and `[1, −u]` are at distance
-  `√(2 − 2cos 2) = 2 sin 1 ≈ 1.683`, not `2`. Nor is any other map: every curve joining two
-  distinct points of the chordal sphere is longer than their chord, which is less than `π` (for
-  `n = 1` no curve joins them), so by the length criterion of 3.2 the cone is not a length space,
-  while `ℝⁿ` is.
+  `√(2 − 2cos 2) = 2 sin 1 ≈ 1.683`, not `2`.
 - Two points at distance `π`, or at distance `4`, give the line `ℝ`; without the truncation at `π`
   the second would put `[1, a]` and `[1, b]` at distance `2|sin 2| ≈ 1.819` instead of `2`.
 - The cone over a point is `[0, ∞)`, and the cone over the empty space is the vertex alone.
@@ -828,21 +836,27 @@ Prove (proved here unless cited):
   on each component: let `Z` be two disjoint unit circles, with the Riemannian distance on each and
   distance `π` between them. Points at radius `1` over different circles are at cone distance `2`
   but at infinite Riemannian distance in the smooth cone, whose positive-radius part is disconnected.
-- In the plane at `0`, the half-line at `0` and the tripod at its centre, `δ_c` multiplies by `c`
-  along every ray from the base point; the unit spheres with `arccos ⟪u, u′⟫` are the circle with
-  its angle metric, a point, and three points at mutual distance `π` (3.5, fourth Check). `[0, 1]`
+- In the plane at `0`, the half-line at `0` and the tripod at its centre (the cone over three
+  points at mutual distance `π`, at its vertex), `δ_c` multiplies by `c` along every ray from the
+  base point; the unit spheres with `arccos ⟪u, u′⟫` are the circle with its angle metric, a
+  point, and three points at mutual distance `π`. `[0, 1]`
   pointed at `0` has the maps `δ_c x = cx` for `c ≤ 1` and no `δ_c` for `c > 1`: `δ_c(1)` would
   be at distance `c` from `0`. The closed quarter plane pointed at `p = (1, 1)` has no `δ_2`
   either: there `⟪x, x′⟫ = (x − p)·(x′ − p)`, which forces `δ_2 x = 2x − p`, and `2·(0, 0) − p`
   lies outside; pointed at `(0, 0)` it is the cone over an arc of length `π/2`.
-- The `δ_c` are particular dilations (Mathlib `Dilation`) fixing `y`, and to have dilations is
-  not enough. In the plane a rotation about `0` followed by `x ↦ cx` is a surjective dilation of
-  ratio `c` fixing `0` that is not `δ_c`. The plane with the sup norm has the surjective dilations
+- The `δ_c` with `c > 0` are particular dilations (Mathlib `Dilation`) fixing `y`, and to have
+  dilations is not enough. In the plane a rotation about `0` followed by `x ↦ cx` is a surjective
+  dilation of ratio `c` fixing `0` that is not `δ_c`. The plane with the sup norm has the
+  surjective dilations
   `x ↦ cx` of every ratio, so that it is its own tangent cone at `0` (2.2, second Check), and no
   cross-section at `0`: its unit points `(1, 1)`, `(1, 0)`, `(1, −1)` have the inner products
   `1/2`, `1/2`, `−1`, so `arccos ⟪·, ·⟫` takes the values `π/3`, `π/3`, `π` and violates the
   triangle inequality, which it satisfies on the unit sphere of every space with a cross-section;
   and `⟪2u, e⟫ = 1/2`, while `2⟪u, e⟫ = 1`, for `u = (1, 1)`, `e = (1, 0)`.
+- The cone over the chordal sphere `Metric.sphere 0 1` of `ℝⁿ`, `n ≥ 1`, is not isometric to `ℝⁿ`
+  by any map, `[r, u] ↦ r·u` (3.1, first Check) or another: every curve joining two distinct
+  points of the chordal sphere is longer than their chord, which is less than `π` (for `n = 1` no
+  curve joins them), so by the length criterion the cone is not a length space, while `ℝⁿ` is.
 
 ### 3.3 Cones with Euclidean factors
 
@@ -996,8 +1010,8 @@ circles and over a countable discrete space.
 
 ### Dependencies
 
-3.1 uses Mathlib's angles, Euclidean spaces and dilations, and Tau Ceti's intrinsic distance, and
-its first Check the length criterion of 3.2. 3.2 uses 2.2, 2.4,
+3.1 uses Mathlib's angles, Euclidean spaces and dilations, and Tau Ceti's intrinsic distance.
+3.2 uses 2.2, 2.4,
 3.1, Tau Ceti's smooth cone metric and Mathlib's Riemannian distance. 3.3 uses 2.2, 3.1, 3.2 and
 Mathlib's `WithLp` products. 3.4 uses 3.1, 3.2, Tau Ceti's metric measure spaces and Mathlib's
 polar decomposition. 3.5 uses 2.2, 3.1, 3.2, Tau Ceti's length spaces and Mathlib's Mazur–Ulam
@@ -1337,7 +1351,8 @@ metric spaces, their equivalent forms, the uniqueness of proper limits, the ball
 capped pointed distance; pointed measured Gromov–Hausdorff convergence and the uniqueness of its
 proper limits; ultralimits of pointed metric spaces along an ultrafilter and their comparison with
 pointed Gromov–Hausdorff limits; rescaled spaces, tangent cones (also along moving base points and
-measured), regular points and asymptotic cones; the Euclidean cone over a metric space with its
+measured), regular points and asymptotic cones, with the description of these cones as
+ultralimits of rescalings; the Euclidean cone over a metric space with its
 cross-sections and their recognition from dilations, the angle metric of the round sphere, cones
 with Euclidean factors, cone measures, locally Euclidean points, flat cones and ultralimits of
 cones; piecewise Riemannian metrics on simplicial complexes and their length
@@ -1399,7 +1414,8 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
   `GromovHausdorff.ghDist`.
 - `Topology/MetricSpace/Dilation.lean`: `Dilation`; `Topology/MetricSpace/Isometry.lean`:
   `Isometry`, `IsometryEquiv`; `Topology/MetricSpace/ProperSpace.lean`: `ProperSpace`;
-  `Metric.closedBall`, `Metric.cthickening`, `CompleteSpace`.
+  `Topology/MetricSpace/IsometricSMul.lean`: `IsIsometricSMul` (an action by maps that preserve
+  distances); `MulAction`, `Metric.closedBall`, `Metric.cthickening`, `CompleteSpace`.
 - `Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`, with `pure` for the principal ones;
   `Order/Filter/Ultrafilter/Basic.lean`: `Filter.hyperfilter` (an ultrafilter that contains the
   cofinite sets), `Ultrafilter.eq_pure_of_finite`; `Order/Filter/CountableInter.lean`:
