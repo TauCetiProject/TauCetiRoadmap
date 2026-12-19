@@ -224,7 +224,7 @@ A route to the result is as follows. Choose N with Γ(N)≤Γ. The comparison of
 
 (lrs95, Theorem 1.1 p.387 and §1 pp.389–390.)
 
-*Needs:* §§0.2 and 0.5a–0.5c; AutomorphicSpectralTheory §4.6; AutomorphicFormsOnReductiveGroups §§3.1 and 4.5; AutomorphicLFunctionsAndLocalFactors AL.3 boundary regularity.
+*Needs:* §§0.2 and 0.5a–0.5c; AutomorphicSpectralTheory §4.6; AutomorphicFormsOnReductiveGroups §§3.1 and 4.5; AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 boundary regularity.
 
 ### 0.7 Rayleigh and clipped spectrum comparison
 
@@ -262,7 +262,7 @@ For allowed Γ and an eigenvalue 0<λ<1/4, a cuspidal GL₂(Aℚ) unitary repres
 
 Assume Γ≤SL₂(ℤ) contains Γ(N) for some N≥1; its effective image acts on ℍ. Metric ds²=(dx²+dy²)/y² has curvature −1; all functions are complex-valued. u is a nonzero positive exceptional eigenfunction.
 
-A route to the result is as follows. Apply AutomorphicLFunctionsAndLocalFactors AL.3/global-whittaker-factorization to the cuspidal GLn representation to obtain genericity of every local component before invoking the generic unitary classification. Cuspidality alone is not a definition of genericity. Use Layer 0 residual classification to identify u as an element of `MaassCuspForm(Γ,λ)` (AutomorphicFormsOnReductiveGroups §4.5). Regard u as Γ(N)-invariant and apply the principal-level comparison of §0.5a, which extends §4.5's level-one comparison through §3.1 at K(N), then extract a cuspidal constituent using ArithmeticLocallySymmetricSpaces ALS.F.6 cuspidal discreteness, not merely the definition of a cuspidal representation. Compute the normalized Casimir on the SO(2)-fixed line using AutomorphicFormsOnReductiveGroups §2.6 real local classification. Write the unitary principal-series characters as sgn^ε|.|^r and sgn^ε|.|^−r after the central norm normalization. Allow both ε=0 and ε=1; the geometric eigenvalue does not force reflection-even parity.
+A route to the result is as follows. Apply AutomorphicLFunctionsAndLocalFactors §AL.3.4.2 to the cuspidal GLn representation to obtain genericity of every local component before invoking the generic unitary classification. Cuspidality alone is not a definition of genericity. Use Layer 0 residual classification to identify u as an element of `MaassCuspForm(Γ,λ)` (AutomorphicFormsOnReductiveGroups §4.5). Regard u as Γ(N)-invariant and apply the principal-level comparison of §0.5a, which extends §4.5's level-one comparison through §3.1 at K(N), then extract a cuspidal constituent using ArithmeticLocallySymmetricSpaces ALS.F.6 cuspidal discreteness, not merely the definition of a cuspidal representation. Compute the normalized Casimir on the SO(2)-fixed line using AutomorphicFormsOnReductiveGroups §2.6 real local classification. Write the unitary principal-series characters as sgn^ε|.|^r and sgn^ε|.|^−r after the central norm normalization. Allow both ε=0 and ε=1; the geometric eigenvalue does not force reflection-even parity.
 
 **Checks.**
 
@@ -272,7 +272,7 @@ A route to the result is as follows. Apply AutomorphicLFunctionsAndLocalFactors 
 
 (lrs95, §1 pp.389–390, GL₂ eigenvalue and GL₃ lift discussion.)
 
-*Needs:* §0.6; AutomorphicFormsOnReductiveGroups §§2.5–2.7, 3.1 and 4.5; §0.5a; ArithmeticLocallySymmetricSpaces ALS.F.6; AutomorphicLFunctionsAndLocalFactors AL.3 Global Whittaker factorization.
+*Needs:* §0.6; AutomorphicFormsOnReductiveGroups §§2.5–2.7, 3.1 and 4.5; §0.5a; ArithmeticLocallySymmetricSpaces ALS.F.6; AutomorphicLFunctionsAndLocalFactors §AL.3.4.2 Global Whittaker factorization.
 
 ### 1.2 Monomial archimedean temperance
 
@@ -316,7 +316,7 @@ For r=1/5 and either common parity the GL₂ exponents are ±1/5 and the adjoint
 
 ### Dependencies
 
-Layer 0; AutomorphicFormsOnReductiveGroups §§2.5–2.7 and 3.1; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields Layers 9–10; GL2AutomorphicRepresentationsAndTransfer R17.4.13; AutomorphicLFunctionsAndLocalFactors AL.1 and AL.3.
+Layer 0; AutomorphicFormsOnReductiveGroups §§2.5–2.7 and 3.1; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields Layers 9–10; GL2AutomorphicRepresentationsAndTransfer R17.4.13; AutomorphicLFunctionsAndLocalFactors AL.1 and §AL.3.3.9.
 
 ## Layer 2: Self-pair factors and forced zeros
 
@@ -326,7 +326,7 @@ No ramified self-pair factor is discarded. The only good-prime restriction selec
 
 Consume AutomorphicLFunctionsAndLocalFactors AL.3.3.9: for every m≥1 and irreducible generic unitary representation σ of GL_m(ℚ_p), the canonical analytic self-pair factor L(s,σ×σ∨), expanded in T=p⁻ˢ, has constant coefficient one and nonnegative real coefficients, including ramified σ. Its formal logarithm also has nonnegative real coefficients. The supplied normalized-induction calculation expresses the essentially square-integrable pair factors from their supercuspidal blocks: a unitary supercuspidal ρ has self-pair factor (1−T^e)⁻¹, where e is the order of its finite unramified self-twist group; inequivalent unramified twist classes contribute no mixed factor. For blocks St(n,ρ) and St(n′,ρ′), use the product over shifts (n+n′)/2−h, 1≤h≤min(n,n′), of the supercuspidal pair factors. These are the analytic-factor descriptions of AL.3.3.9; they require no ramified local Langlands comparison (rs96, Appendix §5.2, (5.4)–(5.6), manuscript pp.52–53; rs96 line 3181).
 
-Within one twist class let its blocks have lengths nⱼ and complex shifts sⱼ, and put zⱼ=p^(−nⱼ/2−sⱼ), using the unitary classification to pair the shifts correctly. The supplied coefficient of T^(ea) in its formal logarithm is (1/a)Σₕ≥₁p^(eah)|Σⱼ:nⱼ≥ₕ zⱼ^(ea)|² for a≥1; other degrees are zero. The h-sum is finite. AL.3.3.9, over twist classes, and AL.3.6.4, over primes, include preservation of nonnegativity under exponentiation and multiplication, giving b(n)≥0 and b(1)=1 for the full global finite self-pair series. Its simple pole at 1, supplied by AL.3, has positive residue: for real s>1 the series is positive, so the nonzero real limit (s−1)L(s) is positive (rs96, (5.10)–(5.14), Lemma 5.1 and its deduction, manuscript pp.53–55; rs96 line 3254, line 3302 and line 3339).
+Within one twist class let its blocks have lengths nⱼ and complex shifts sⱼ, and put zⱼ=p^(−nⱼ/2−sⱼ), using the unitary classification to pair the shifts correctly. The supplied coefficient of T^(ea) in its formal logarithm is (1/a)Σₕ≥₁p^(eah)|Σⱼ:nⱼ≥ₕ zⱼ^(ea)|² for a≥1; other degrees are zero. The h-sum is finite. AL.3.3.9, over twist classes, and AL.3.6.4, over primes, include preservation of nonnegativity under exponentiation and multiplication, giving b(n)≥0 and b(1)=1 for the full global finite self-pair series. Its simple pole at 1, supplied by §AL.3.6.4, has positive residue: for real s>1 the series is positive, so the nonzero real limit (s−1)L(s) is positive (rs96, (5.10)–(5.14), Lemma 5.1 and its deduction, manuscript pp.53–55; rs96 line 3254, line 3302 and line 3339).
 
 **Checks.**
 
@@ -345,7 +345,7 @@ Use the supplied epsilon multiplicativity for irreducible generic normalized pri
 - At m=1 the local formula is τ(χ)q⁻ˢ. At s=1/2 its norm is sqrt(q)/sqrt(q)=1; at m=2 the norm is q²/q²=1.
 - At a ramified place away from q with factor (1−T)⁻¹ and conductor exponent 2, unramified η(p)=−1 gives (1+T)⁻¹ and epsilon multiplier (−1)²=1. The linear coefficient changes from 1 to −1 and the place is retained.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10 and AL.3.6.4; AutomorphicSpectralTheory §7.0b, Unitary induction classification, finite-place prefix only; SmoothRepresentationsOfLocalGroups SR.2–SR.3 for normalized induction and tempered support, and SR.5.2, Segments and their two representations, for the generalized Steinberg blocks; AutomorphicLFunctionsAndLocalFactors AL.3 Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, The local Rankin–Selberg functional equation and Continuation and the Rankin–Selberg pole criterion; AutomorphicLFunctionsAndLocalFactors Layer AL.1 rank-one local functional equation and explicit epsilon factors; formal power series over ℂ and nonnegative real series.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10 and AL.3.6.4; AutomorphicSpectralTheory §7.0b, Unitary induction classification, finite-place prefix only; SmoothRepresentationsOfLocalGroups SR.2–SR.3 for normalized induction and tempered support, and SR.5.2, Segments and their two representations, for the generalized Steinberg blocks; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2 and AL.3.6.1; AutomorphicLFunctionsAndLocalFactors Layer AL.1 rank-one local functional equation and explicit epsilon factors; formal power series over ℂ and nonnegative real series.
 
 ### 2.1 Prime-twist functional equation
 
@@ -353,7 +353,7 @@ Write Lχ(s)=L(s,(π⊗χ)×π̃)=∑n≥1 b(n)χ(n)n⁻ˢ on Re s>1, with self-
 
 Assume m≥2 and π is unitary cuspidal on GLm(Aℚ). π∞ is O(m)-spherical; L∞(s,π)=∏j Γℝ(s−μj). d=m², β₀=2 maxj Re μj; unitarity gives β₀∈[0,1). χ is a nonprincipal even character of prime conductor q>2, q∤fπ, where fπ is the standard conductor.
 
-A route to the result is as follows. Apply AutomorphicLFunctionsAndLocalFactors AL.3/global-whittaker-factorization to the cuspidal GLn representation to obtain genericity of every local component before invoking the generic unitary classification. Cuspidality alone is not a definition of genericity. Import AutomorphicLFunctionsAndLocalFactors AL.3 global poles, functional equation and strip estimates for this equal-rank pair and the canonical local factors. Apply AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10 and AL.3.6.4 as specified in §2.0 before forming the global product. At q, πq is unramified but πq⊗χq is ramified, so no global norm self-twist can hold. The local twisted L factor is 1 and its epsilon factor is τ(χ)^d q⁻ᵈˢ: the m² exponent shifts sum to zero. At p≠q, twisting by the unramified character substitutes χ(p)p⁻ˢ in the local polynomial and multiplies epsilon by χ(p^ap). Even parity leaves the infinite factor unchanged. Multiply these factors. Obtain the positive partial-sum asymptotic from the simple positive self-pair pole and the full Wiener–Ikehara theorem, with boundary continuity of the pole-subtracted finite function deduced from AL.3, Continuation and the Rankin–Selberg pole criterion and Rankin–Selberg nonvanishing on the boundary. Indeed every gamma argument on Re s≥1 has real part at least 1−β₀>0, so A is regular and nonzero there. Dividing the meromorphic completion by A gives a finite function with its sole boundary pole simple at 1; subtracting its residue times (s−1)⁻¹ removes that pole. A self norm-twist with parameter t would shift the central character by |·|^(imt), forcing t=0.
+A route to the result is as follows. Apply AutomorphicLFunctionsAndLocalFactors §AL.3.4.2 to the cuspidal GLn representation to obtain genericity of every local component before invoking the generic unitary classification. Cuspidality alone is not a definition of genericity. Import AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.2 and AL.3.9.2 for global poles, functional equation and strip estimates for this equal-rank pair and the canonical local factors. Apply AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10 and AL.3.6.4 as specified in §2.0 before forming the global product. At q, πq is unramified but πq⊗χq is ramified, so no global norm self-twist can hold. The local twisted L factor is 1 and its epsilon factor is τ(χ)^d q⁻ᵈˢ: the m² exponent shifts sum to zero. At p≠q, twisting by the unramified character substitutes χ(p)p⁻ˢ in the local polynomial and multiplies epsilon by χ(p^ap). Even parity leaves the infinite factor unchanged. Multiply these factors. Obtain the positive partial-sum asymptotic from the simple positive self-pair pole and the full Wiener–Ikehara theorem, with boundary continuity of the pole-subtracted finite function deduced from §§AL.3.6.1 and AL.3.6.3. Indeed every gamma argument on Re s≥1 has real part at least 1−β₀>0, so A is regular and nonzero there. Dividing the meromorphic completion by A gives a finite function with its sole boundary pole simple at 1; subtracting its residue times (s−1)⁻¹ removes that pole. A self norm-twist with parameter t would shift the central character by |·|^(imt), forcing t=0.
 
 Apply AutomorphicLFunctionsAndLocalFactors AL.3.9.7 to the twisted canonical pair: its coefficients are b(n)χ(n), conductor fq^d, gamma factor A and unit root number τπχ(f)τ(χ)^d(fq^d)^(−1/2). The local ramification at q excludes a global norm self-twist. The adapter supplies the entire finite-order completion and the LFunctions Layer 0 predicates, including the absolute average coefficient bound. Apply ZerosOfLFunctions Layer 3 to this record's finite function. The local target is the displayed prime-twist functional equation and its use in the Mellin argument; the general analytic-data adapter has the single supplier named above.
 
@@ -367,7 +367,7 @@ Apply AutomorphicLFunctionsAndLocalFactors AL.3.9.7 to the twisted canonical pai
 
 (lrs95, §2.1 pp.391–392 and Lemma 2.1 pp.392–394.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3 Rankin–Selberg analytic card (AL.3.9.7), Global Whittaker factorization, Rankin–Selberg local factors, induced products, poles, functional equation, boundary nonvanishing and Hecke, eigensystem and Rankin–Selberg data; AutomorphicLFunctionsAndLocalFactors Layer AL.1 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.3.9.7, AL.3.4.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.6.3 and AL.3.9.4; AutomorphicLFunctionsAndLocalFactors Layer AL.1 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
 
 ### 2.2 Archimedean trivial zero
 
@@ -393,7 +393,7 @@ For a spherical rank-two example with parameters r,−r, the self-pair gamma shi
 
 ### Dependencies
 
-AutomorphicFormsOnReductiveGroups §2.6; AutomorphicLFunctionsAndLocalFactors AL.1–AL.3 for the canonical local and global factors, continuation and functional equations; its AL.3.3.9, AL.3.3.10 and AL.3.6.4, applied in §2.0, and AL.3.9.7, applied in §2.1; SmoothRepresentationsOfLocalGroups SR.2–SR.3 and SR.5.2 and AutomorphicSpectralTheory §7.0b, finite-place unitary-classification prefix, for §2.0; Mathlib nonvanishing of Γ; ZerosOfLFunctions Layer 1; Tau Ceti Wiener–Ikehara. This layer does not use the final parameter bound.
+AutomorphicFormsOnReductiveGroups §2.6; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.2, AL.2.4.1, AL.3.2.3, AL.3.3.2, AL.3.4.2, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.9.7 for the canonical local and global factors, continuation and functional equations; its AL.3.3.9, AL.3.3.10 and AL.3.6.4, applied in §2.0, and AL.3.9.7, applied in §2.1; SmoothRepresentationsOfLocalGroups SR.2–SR.3 and SR.5.2 and AutomorphicSpectralTheory §7.0b, finite-place unitary-classification prefix, for §2.0; Mathlib nonvanishing of Γ; ZerosOfLFunctions Layer 1; Tau Ceti Wiener–Ikehara. This layer does not use the final parameter bound.
 
 ## Layer 3: Mellin cutoffs and the exact two-kernel identity
 
@@ -478,7 +478,7 @@ A route to the result is as follows. Put k(s)=mellin(φ,s) and integrate k(s)Lχ
 
 (lrs95, Lemma 3.2 and its proof pp.396–397.)
 
-*Needs:* §§2.1 and 3.1–3.3; AutomorphicLFunctionsAndLocalFactors AL.3, Hecke, eigensystem and Rankin–Selberg data, and §2.1 finite-function analytic-data adapter; ZerosOfLFunctions Layer 3, items 1–3.
+*Needs:* §§2.1 and 3.1–3.3; AutomorphicLFunctionsAndLocalFactors §AL.3.9.4, Hecke, eigensystem and Rankin–Selberg data, and §2.1 finite-function analytic-data adapter; ZerosOfLFunctions Layer 3, items 1–3.
 
 ### Examples
 
@@ -486,7 +486,7 @@ A smooth nonnegative nonzero cutoff supported inside [1,2] can be divided by its
 
 ### Dependencies
 
-Layer 2; Mathlib Mellin inversion; AutomorphicLFunctionsAndLocalFactors AL.1 gamma parameters, AL.3 Rankin–Selberg data and §2.1 finite-function analytic-data adapter; LFunctions Layer 0; ZerosOfLFunctions Layers 1 and 3; convergent contour calculus.
+Layer 2; Mathlib Mellin inversion; AutomorphicLFunctionsAndLocalFactors AL.1 gamma parameters, §AL.3.9.4 Rankin–Selberg data and §2.1 finite-function analytic-data adapter; LFunctions Layer 0; ZerosOfLFunctions Layers 1 and 3; convergent contour calculus.
 
 ## Layer 4: Even prime twists and their first moment
 
@@ -903,7 +903,7 @@ R17.4.13, adjoint-lift, supplies Ad(π)=Sym²(π)⊗ωπ⁻¹, self-duality, tri
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Use AL.3, Global Whittaker factorization, for local genericity. The named AL.3 sections Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, Continuation and the Rankin–Selberg pole criterion, The global Rankin–Selberg functional equation, and Rankin–Selberg nonvanishing on the boundary supply the local product, global continuation, poles, equation and regular boundary factors. AL.1, Canonical archimedean factors, supplies the gamma parameters and normalization. AL.3, Hecke, eigensystem and Rankin–Selberg data, supplies `rsDatum` and `IsNicePinned`: outside the norm-twist pole case, the entire completed pair function, bounded on finite vertical strips, with its functional equation, specified root number and conductor; AL.3, L-function data and derived products, supplies the underlying `LDatum` record, which carries no analytic assertion. These completed bounds are kept distinct from the polynomial strip bounds of the finite function, which come from ZerosOfLFunctions Layer 3.
+Use §AL.3.4.2, for local genericity. The sections Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, Continuation and the Rankin–Selberg pole criterion, The global Rankin–Selberg functional equation, and Rankin–Selberg nonvanishing on the boundary supply the local product, global continuation, poles, equation and regular boundary factors. AL.1, Canonical archimedean factors, supplies the gamma parameters and normalization. §AL.3.9.4, supplies `rsDatum` and `IsNicePinned`: outside the norm-twist pole case, the entire completed pair function, bounded on finite vertical strips, with its functional equation, specified root number and conductor; §AL.3.9.1, supplies the underlying `LDatum` record, which carries no analytic assertion. These completed bounds are kept distinct from the polynomial strip bounds of the finite function, which come from ZerosOfLFunctions Layer 3.
 
 AL.3.6.4, Nonnegative coefficients and positive residue of the finite self-pair function, supplies for unitary cuspidal GLₘ/ℚ the full finite self-pair coefficients b(n)≥0 and b(1)=1, including ramified primes, and the positive residue at 1 of the finite self-pair function. AL.3.3.9, Block factors and positivity of the self-pair factor, supplies the local input on every irreducible generic unitary GLₘ(ℚ_p), m≥1: nonnegativity of both the coefficients and the formal logarithmic coefficients of its canonical analytic self-pair factor, with constant coefficient one, and the block-factor and sum-of-squares descriptions used in §2.0 (rs96, Appendix §5.2, (5.4)–(5.14), Lemma 5.1, pp.52–55; rs96 line 3181 and line 3302).
 
