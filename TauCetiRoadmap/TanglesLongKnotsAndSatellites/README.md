@@ -48,7 +48,8 @@ identities of [SurfaceGroupCharacterVarieties](../SurfaceGroupCharacterVarieties
 Chebyshev powers drive the recursion for the Riley polynomial; on
 [KnottedSurfaceMovies](../KnottedSurfaceMovies/README.md) (Layer 1.1), whose tangles in a
 3-manifold rel boundary points, with isotopy rel boundary, specialize to the tangles in the
-cylinder and the ball here; on [DiagrammaticCoherence](../DiagrammaticCoherence/README.md)
+cylinder and the ball here; on [TangentialBordism](../TangentialBordism/README.md) (Layer 2.1),
+whose corner rounding makes the cylinder a manifold with boundary for that purpose; on [DiagrammaticCoherence](../DiagrammaticCoherence/README.md)
 (Layer 1.1), whose geometric gluing laws give stacking and juxtaposition of tangles; and on Tau
 Ceti's knot groups, torus knots, solid-torus neighbourhoods and van Kampen theorem. The hyperbolic
 structures and character varieties of the knots `J(k, l)` belong to the GeometricTopologyPartII
@@ -79,20 +80,24 @@ Alexander polynomial and Riley's polynomial.
 - **The cylinder and the ball.** `C = D² × [0, 1]` with `D²` the closed unit disc of `ℂ`; its
   faces are `D² × {0}` (bottom) and `D² × {1}` (top) and its side wall is `∂D² × [0, 1]`. The
   ball is `B³ = Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1`. `C` is a smooth manifold with
-  corners (Mathlib `modelWithCornersEuclideanQuadrant` along the two corner circles); a smoothing
-  of the corners gives a diffeomorphism `C ≅ B³` fixed away from a neighbourhood of the corners,
-  which is how statements are transported between the two (Layer 1.1). The standard marked points
+  corners (Mathlib `modelWithCornersEuclideanQuadrant` along the two corner circles
+  `Γ = ∂D² × {0, 1}`). KnottedSurfaceMovies' Convention 1 admits no corners, so its results are
+  applied to the **rounded cylinder** `C°`: the space `C` with TangentialBordism §2.1's corner
+  rounding of the product `D² × [0, 1]`, done in a collar of `Γ` disjoint from the vertical
+  collars of the marked points below, oriented as `C`, with its boundary collar vertical near the
+  marked points. Layer 1.1 compares tangles in `C` and in `C°` and fixes a diffeomorphism
+  `C° ≅ B³`, which is how statements are transported between cylinder and ball. The standard marked points
   of the faces are `pᵢ = (−1 + 2i/(n + 1), 0)` for `i = 1, …, n`, on the real diameter in
   increasing order, matching GeometricTopology 4.2.8 (Artin.P).
 - **Tangles are relative embeddings.** A tangle is the image of a smooth embedding of a compact
   1-manifold (a disjoint union of closed intervals and circles) meeting `∂C` exactly in the marked
   points of the faces, transversally, and vertical (of the form `{pᵢ} × [0, ε)` or
   `{pᵢ} × (1 − ε, 1]`) in collars of the faces. This is GeometricTopology 4.2.8's relative tangle
-  (Artin.T), and it is the tangle in `M = C` rel `E` = the marked points, in the oriented setting,
-  of KnottedSurfaceMovies' Conventions (the marked points lie away from the corners of `C`).
-  Tangles are oriented by their parametrizations and compared by **relative isotopy**: ambient
-  isotopy of `C` through diffeomorphisms fixed on a neighbourhood of `∂C`, which is
-  KnottedSurfaceMovies' isotopy rel boundary. No tangle type
+  (Artin.T). Tangles are oriented by their parametrizations and compared by **relative
+  isotopy**: ambient isotopy of `C` through diffeomorphisms fixed on a neighbourhood of `∂C`. By
+  the corner comparison of Layer 1.1 these are exactly the oriented tangles in `M = C°` rel
+  `E` = the marked points, and their isotopy rel boundary, of KnottedSurfaceMovies' Conventions
+  1–2. No tangle type
   is privileged beyond these carriers; combinatorial presentations (diagrams, braid words, the
   Conway words of GeometricTopology 4.10) are related to them by realization maps.
 - **Long knots.** A long knot is a smooth embedding `ℝ → ℝ³` equal to the first coordinate axis
@@ -151,15 +156,25 @@ Alexander polynomial and Riley's polynomial.
 
 ### 1.1 Tangles in the cylinder and in the ball
 
-An `(m, n)`-tangle in `C` is a tangle in `M = C` rel the `m` marked points of the bottom face and
-the `n` of the top, in the sense of KnottedSurfaceMovies §1.1 (Conventions); a tangle in `B³` is
-a tangle in `M = B³` rel a fixed finite set of marked points on the equator. KnottedSurfaceMovies
-§1.1 proves, for every compact 3-manifold `M`, that relative isotopy is an equivalence relation,
-invariant under reparametrization of the components and equal to "joined by a path of tangles",
-and that diffeomorphisms fixed near `∂M` act; these are used here in the cases `M = C` and
-`M = B³` and are not reproved. Record the endpoint data of a tangle: the matching of the `m + n`
-endpoints by the arcs, the number of closed components, and the orientation sign of each
-endpoint. Prove:
+An `(m, n)`-tangle in `C` is a tangle in the sense of the Conventions rel the `m` marked points
+of the bottom face and the `n` of the top; a tangle in `B³` is a tangle in `M = B³` rel a fixed
+finite set of marked points on the equator, in the sense of KnottedSurfaceMovies §1.1
+(Conventions 1–2). First prove the **corner comparison** with the rounded cylinder `C°` of the
+Conventions: the identity of `C` restricts to a diffeomorphism `C ∖ Γ ≅ C° ∖ Γ` (TangentialBordism
+§2.1 rounds in polar coordinates `(r, θ)` of a product collar of `Γ` and changes only the angular
+coordinate, so nothing changes off `r = 0`); a tangle in `C` misses `Γ`, since it meets `∂C` only
+at marked points of the open faces; and a diffeomorphism fixed on a neighbourhood of `∂C`, or of
+`∂C°`, is the identity near `Γ`, so it is smooth for one structure iff for the other. Hence the
+`(m, n)`-tangles in `C` are exactly the tangles in `M = C°` rel the same marked points, with the
+same orientations, relative isotopy in `C` is exactly isotopy rel boundary in `C°`, and the
+diffeomorphisms of `C` and of `C°` fixed near the boundary coincide; in particular none of this
+depends on the choices in the rounding. KnottedSurfaceMovies §1.1 proves, for every `M` of its
+Convention 1, that isotopy rel boundary is an equivalence relation, invariant under
+reparametrization of the components and equal to "joined by a path of tangles", and that
+diffeomorphisms fixed near `∂M` act; these are used here, through the corner comparison, in the
+cases `M = C°` and `M = B³` and are not reproved. Record the endpoint data of a tangle: the
+matching of the `m + n` endpoints by the arcs, the number of closed components, and the
+orientation sign of each endpoint. Prove also:
 
 - relative isotopy preserves the endpoint data;
 - **stacking**: an `(l, m)`-tangle below an `(m, n)`-tangle, rescaled to `D² × [0, 1/2]` and
@@ -178,11 +193,13 @@ endpoint. Prove:
   isotopic as tangles iff they are isotopic as braids (Artin.T); so the braid group
   `TauCeti.BraidGroup n` embeds in the monoid of `(n, n)`-tangle classes under stacking, with
   image consisting of units;
-- **ball tangles**: a corner smoothing `C ≅ B³` carrying the faces' marked points to the
-  equatorial points in a fixed cyclic order induces, through the action of diffeomorphisms of
-  KnottedSurfaceMovies §1.1, a bijection of relative isotopy classes between `(m, n)`-tangles in
-  `C` and tangles in `B³` with `m + n` marked points, independent of the smoothing up to relative
-  isotopy. The four-ended ball tangles of GeometricTopology 4.10 are the case `m = n = 2`, with the
+- **ball tangles**: fix a diffeomorphism `φ : C° ≅ B³` (`C°` is diffeomorphic to the solid
+  cylinder with rounded edges, a compact convex body with smooth boundary, which radial projection
+  from its centre carries onto `B³`) carrying the faces' marked points to the equatorial points in
+  a fixed cyclic order and the collar of `C°` to that of `B³` near them. Conjugation by `φ` carries
+  tangles rel boundary and their isotopies in `C°` to those in `B³`, so with the corner comparison
+  it induces a bijection of relative isotopy classes between `(m, n)`-tangles in `C` and tangles
+  in `B³` with `m + n` marked points. The four-ended ball tangles of GeometricTopology 4.10 are the case `m = n = 2`, with the
   cyclic port order NW, NE, SE, SW of GeometricTopology 4.6.5.
 
 The tangle categories (with cups, caps, framings and coherence) are DiagrammaticCoherence's; this
@@ -197,8 +214,9 @@ comparison of cylinder and ball tangles.
 - *Pure braid.* `σ₁²` is not relatively isotopic to the vertical tangle (GeometricTopology
   4.2.8, Check *Pure braid*), although its endpoint matching is trivial.
 
-*Needs:* KnottedSurfaceMovies §1.1 (tangles rel boundary points, isotopy rel boundary,
-diffeomorphism action); DiagrammaticCoherence §1.1 (spatial realizations, gluing laws);
+*Needs:* KnottedSurfaceMovies Conventions 1–2 and §1.1 (tangles rel boundary points, isotopy rel
+boundary, diffeomorphism action); TangentialBordism §2.1 (corner rounding of a product of
+manifolds with boundary); DiagrammaticCoherence §1.1 (spatial realizations, gluing laws);
 GeometricTopology 1.1 (collars), 1.5 (tubular neighbourhoods), 3.3 (relative isotopy
 extension), 4.2.8 (geometric braids, Artin.T); Tau Ceti `TauCeti.SmoothEmbedding`,
 `TauCeti.Diffeotopy`, `TauCeti.BraidGroup`; Mathlib `modelWithCornersEuclideanQuadrant`.
@@ -270,7 +288,7 @@ Prove:
 - *Hopf link.* The closure of `σ₁² ∈ B₂` has group `⟨x₁, x₂ | x₁ = x₁x₂x₁x₂⁻¹x₁⁻¹, x₂ =
   x₁x₂x₁⁻¹⟩`, which is `ℤ²`, as GeometricTopology 4.4.7's presentation for `n = 2` requires.
 
-*Needs:* §1.2; GraphsOfSpaces 6.2 (self-gluing along collared boundary pieces);
+*Needs:* §§1.2, 3.1 (the loops `βᵢ, τᵢ`); GraphsOfSpaces 6.2 (self-gluing along collared boundary pieces);
 GeometricTopology 4.2.8 (Artin action, based markings), 4.10 (closures of four-ended tangles), 5.2
 (filling).
 
@@ -902,6 +920,7 @@ It does not own:
   (GeometricTopology Layers 1, 4, 5, 8, in particular 4.4.8, 4.11 and 8.5.2);
 - tangles in a compact 3-manifold rel boundary points, isotopy rel boundary as an equivalence
   relation and the action of diffeomorphisms (KnottedSurfaceMovies §1.1);
+- corner rounding of products of manifolds with boundary (TangentialBordism §2.1);
 - the geometric gluing of spatial diagrams with its associativity, unit and interchange laws
   (DiagrammaticCoherence §1.1), and the tangle categories with cups, caps and framings, and their
   coherence theorems (DiagrammaticCoherence); diagrammatic tangles in Khovanov homology (KhovanovHomology);
@@ -993,8 +1012,14 @@ Layer 4.3 (normal form theorem for amalgams and free products).
 
 §1.1: tangles in a compact 3-manifold `M` rel a finite set `E ⊂ ∂M` (Conventions 1–2), isotopy rel
 boundary as an equivalence relation invariant under reparametrization and equal to "joined by a
-path of tangles", and the action of diffeomorphisms fixed near `∂M`; used for `M = C` and
-`M = B³` in §1.1.
+path of tangles", and the action of diffeomorphisms fixed near `∂M`; used for the rounded
+cylinder `M = C°` and for `M = B³` in §1.1.
+
+### From TangentialBordism
+
+§2.1: corner rounding of a product of manifolds with boundary in polar coordinates of a product
+collar of the corner, fixed off a collar of the corner; applied to `D² × [0, 1]` to give the
+rounded cylinder `C°` of the Conventions, compared with `C` in §1.1.
 
 ### From DiagrammaticCoherence
 
