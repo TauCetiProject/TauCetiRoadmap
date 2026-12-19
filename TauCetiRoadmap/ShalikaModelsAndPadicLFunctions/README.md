@@ -387,7 +387,29 @@ of AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 is
 Indeed, on O_v^× the self-dual additive measure satisfies
 `du = q_v^(−δ_v/2)(1−q_v⁻¹) d×u`. Pull the uniformizer value of χ_v
 out of the integral and compare the resulting factor q_v^(c_v+δ_v/2)
-with q_v^((c_v+δ_v)/2) in §AL.1.3.4. In the stated signed normalization,
+with q_v^((c_v+δ_v)/2) in §AL.1.3.4.
+
+**Comparison with Tate's epsilon factor.** For c_v > 0, let du be the
+ψ_v-self-dual additive Haar measure, of volume q_v^(−δ_v/2) on O_v.
+Use the Fourier kernel ψ_v(xy) in Tate's local functional equation.
+AutomorphicLFunctionsAndLocalFactors §AL.1.3.5 gives
+
+    ε(s, χ_v⁻¹, ψ_v, du)
+      = χ_v(ϖ_v)^(−c_v−δ_v) q_v^((1/2−s)(c_v+δ_v)) 𝔤(χ_v⁻¹,ψ_v)
+      = q_v^(−s c_v+(1/2−s)δ_v) τ(χ_v,ψ_v).
+
+Thus the value at s = 1/2 is q_v^(−c_v/2) τ(χ_v,ψ_v). At s = 0,
+rescaling du to give O_v additive volume 1 gives
+q_v^δ_v τ(χ_v,ψ_v), by linearity of the epsilon factor in the additive
+measure. For the Deligne–Langlands interpretation take the rank-one Weil
+character r with r ∘ rec_geom = χ_v⁻¹, where rec_geom sends ϖ_v to
+geometric Frobenius. Equivalently r ∘ rec_arith = χ_v for the arithmetic
+Artin map of ClassFieldTheory §7.1. The Weil epsilon factor of
+`r ⊗ |·|^s`, with the chosen additive measure, is the Tate factor
+displayed above with that measure. Use Deligne §§2.3, 3.3–3.4 and 4.1
+for these identifications.
+
+In the stated signed normalization,
 e_∞(π,χ,j) = i^(−jnd) L(π_∞⊗χ_∞,j+1/2) and Ω_π^ε is the period of §0.3
 for ε = (χχ_cyc^jη)_∞. The local interpolation
 factors E_v, written e_v(π̃,χ,j) in BDW, are those of §§1.1 and 2.3.
@@ -404,7 +426,8 @@ Distinguish uniqueness on the cyclotomic quotient from uniqueness on
 cyclotomic observation, with Leopoldt for the full group assertion.
 
 *Needs:* §§0.3, 1.3, 2.1–2.3; LocallyAnalyticDistributions §§2.1–2.3, 3.3;
-AutomorphicLFunctionsAndLocalFactors §AL.1.3.4.
+AutomorphicLFunctionsAndLocalFactors §§AL.1.3.4–AL.1.3.5;
+ClassFieldTheory §7.1.
 
 **Checks.** For F_v = ℚ_p, δ_v = 0, c_v = 1 and χ_v(p) = 1, the
 conversion gives τ(χ_v,ψ_v) = √p 𝔤(χ_v⁻¹,ψ_v), the ordinary residue-field
@@ -529,8 +552,9 @@ Use §§3.4 and 4.2 of AutomorphicFormsOnReductiveGroups for restricted
 tensor products and cuspidal occurrences. Use AutomorphicLFunctionsAndLocalFactors
 §AL.2.4.1 for the standard complex L-function, §AL.4.1.1 for unramified
 Satake factors and §AL.2.1.4 for standard local factors. Use §AL.1.3.4's
-Gauss integral with the measure and character conversion of §2.4 and
-§AL.3.6.3 with a GL₁ factor for the boundary nonvanishing in §2.5. The
+Gauss integral and §AL.1.3.5's Tate epsilon factor for the
+measure and character comparisons in §2.4. Use §AL.3.6.3 with a GL₁
+factor for the boundary nonvanishing in §2.5. The
 Shalika and linear-period integral comparisons are targets here.
 
 ### From AdelicAlgebraicGroups and AutomorphicGaloisRepresentationsPartII
@@ -556,9 +580,10 @@ evaluation maps are targets here.
 
 ### From ClassFieldTheory and PeriodsAndSpecialValues
 
-Use ClassFieldTheory §13.1 for ray class fields with real places in the
-modulus and their Artin isomorphisms, and PeriodsAndSpecialValues
-§§PS.0.3, PS.1.3 for period classes and criticality. The narrow tower and
+Use ClassFieldTheory §7.1 for the local Artin maps in the epsilon-factor
+comparison and §13.1 for ray class fields with real places in the modulus
+and their Artin isomorphisms. Use PeriodsAndSpecialValues §§PS.0.3, PS.1.3
+for period classes and criticality. The narrow tower and
 unit exact sequence are assembled in §1.2. The Shalika period comparison
 and the branching criterion are targets here.
 
@@ -595,6 +620,9 @@ targets here.
   C. Williams, *On the GL(2n) eigenvariety: branching laws, Shalika
   families and p-adic L-functions*, J. Assoc. Math. Res. 3 (2025), 161–236.
   https://doi.org/10.56994/jamr.003.002.002
+- P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*,
+  Lecture Notes in Mathematics 349 (1973), 501–597, §§2.3, 3.3–3.4 and 4.1.
+  https://publications.ias.edu/sites/default/files/Number20.pdf
 - F. Chen and B. Sun, *Uniqueness of twisted linear periods and twisted
   Shalika periods*, Sci. China Math. 63 (2020), Theorem A.
   https://arxiv.org/abs/1703.06238
