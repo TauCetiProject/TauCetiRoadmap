@@ -643,13 +643,12 @@ Boundaries with other roadmaps:
   `AVaR_t(X)` is the supremum of `E_Q[−X]` over the `Q = t⁻¹ 1_A P` with `P(A) = t`, the
   indicator densities of 4.3. The statements here are for signed positions, any probability
   space and all densities, and are proved from Layer 3 and 4.1 without that roadmap.
-- UtilityRepresentationTheorems 4.1 defines certainty equivalents, `IsCertaintyEquivalent D u μ c`:
-  `c ∈ D` and `u c = ∫ x, u x ∂μ`. For a probability measure `P` on a finite `Ω` with the
-  discrete σ-algebra, `β > 0` and every position `X`,
-  `IsCertaintyEquivalent Set.univ (fun x => -Real.exp (-(β * x))) (P.map X) c` holds exactly
-  for `c = -entropicRisk P β X`, since `∫ exp(−βX) dP > 0`: the entropic risk measure of 2.3 is
+- For a probability measure `P` on a finite `Ω` with the discrete σ-algebra, `β > 0` and every
+  position `X`, the only real `c` with
+  `-Real.exp (-(β * c)) = ∫ x, -Real.exp (-(β * x)) ∂(P.map X)` is
+  `c = -entropicRisk P β X`, since `∫ exp(−βX) dP > 0`: the entropic risk measure of 2.3 is
   minus the certainty equivalent of the law of `X` for the exponential utility `x ↦ −exp(−βx)`
-  on ℝ, which is unique as that utility is strictly increasing. Nothing of that roadmap is used.
+  on ℝ, which is unique as that utility is strictly increasing.
 - DiscreteTimeFinance 3.2, `superhedging_duality`, states that on a finite `Ω` with measurable
   singletons, for a probability measure `P` and adapted discounted prices without arbitrage up to
   a horizon, the least superhedging price of a claim is the greatest of its means over the
