@@ -86,7 +86,7 @@ theorem exists_projectiveModelStructure :
 /-- **The projective model structure is monoidal and satisfies the monoid axiom** (README §1.2;
 Lurie, *Higher Algebra*, Propositions 7.1.2.11 and 7.1.4.3). For the model structure with
 quasi-isomorphisms as weak equivalences and degreewise surjections as fibrations: the
-pushout-product of two cofibrations is a cofibration, which is trivial if the first one is; the
+pushout-product of two cofibrations is a cofibration, which is trivial if either one is; the
 unit `k[0]` is cofibrant; and transfinite compositions, indexed by well-ordered types in the
 universe of `k`, of pushouts of maps `j ▷ Z`, with `j` a trivial cofibration, are
 quasi-isomorphisms. -/
@@ -99,7 +99,7 @@ theorem projectiveModelStructure_monoidal
     (∀ f g : Arrow (CochainComplex (ModuleCat.{u} k) ℤ),
       cofibrations _ f.hom → cofibrations _ g.hom →
         cofibrations _ ((Arrow.pushoutProduct.obj f).obj g).hom ∧
-          (weakEquivalences _ f.hom →
+          (weakEquivalences _ f.hom ∨ weakEquivalences _ g.hom →
             weakEquivalences _ ((Arrow.pushoutProduct.obj f).obj g).hom)) ∧
       cofibrations _ (initial.to (𝟙_ (CochainComplex (ModuleCat.{u} k) ℤ))) ∧
       MorphismProperty.transfiniteCompositions.{u}
