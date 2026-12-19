@@ -52,7 +52,7 @@ geometric basis. **EtaleDualityAndPerverseSheaves** supplies perverse sheaves, i
 complexes, weights, the decomposition theorem over `𝔽̄_q` and over `ℂ`, and the transfer between
 them. **FourierDeligneTransform** supplies the transform that changes the orientation of `Γ`.
 The **CyclotomicHeckeAlgebras** and **TensorProductAlgebrasAndKnotHomology** roadmaps consume
-Layers 5, 6 and 8.
+Layers 3, 5, 6 and 8.
 
 **Layers.**
 
@@ -155,8 +155,10 @@ composed with the frame bundle of lines, `Πᵢ (ℙ^(N−1))^(nᵢ)` up to an a
     H^j_G(X) = H^j(X_N),   H^G_j(X) = H^(BM)_(j + 2 dim(U_N/G))(X_N)    for N ≫ j,
 
 with `H^(BM)_j(Y) = H^(−j)(Y, D_Y)` and `D_Y` the dualizing complex (EtaleCohomologyFoundations
-§F.5). Prove that the transition maps along `U_N ⊂ U_(N+1)` (an open immersion into a vector bundle,
-followed by a smooth pullback) are isomorphisms in each fixed degree once `N` exceeds a bound
+§F.5). Prove that the transition maps along `U_N ⊂ U_(N+1)` (restriction to the open subset of
+`X_(N+1)` where the injections stay injective after projecting `𝕜^(N+1)` onto its first `N`
+coordinates, which is a vector bundle over `X_N`, followed by the inverse of the pullback along that
+bundle) are isomorphisms in each fixed degree once `N` exceeds a bound
 depending on the degree, so that the groups are well defined; that they are independent of the
 choice of `(P, W)` presenting `X`; and that `H^*_G(X)` is a graded ring and `H^G_*(X)` a graded
 `H^*_G(pt)`-module. For a complex `K` on `X` that is a direct sum of shifts of `G`-equivariant
@@ -195,7 +197,7 @@ characteristic `0`.
 ### 0.3 Pushforward, pullback, fundamental classes and Gysin maps
 
 For a `G`-equivariant proper map `f : X → Y` define `f_* : H^G_*(X) → H^G_*(Y)`; for `f` smooth of
-relative dimension `d`, `f^* : H^G_j(Y) → H^G_(j−2d)(X)`; for `X` of pure dimension `d` the cap
+relative dimension `d`, `f^* : H^G_j(Y) → H^G_(j+2d)(X)`; for `X` of pure dimension `d` the cap
 product `H^j_G(X) → H^G_(2d−j)(X)`, an isomorphism for `X` smooth, and the fundamental class `[X]`,
 the image of `1`; the fundamental class of a `G`-stable closed subvariety in `H^G_*` of the ambient
 space, defined from the union of its top-dimensional components (Varagnolo–Vasserot §1.2); and for
@@ -220,13 +222,15 @@ degree, and `P_T` is free of rank `|W|` over `S_G = P_T^W` (§0.2); likewise `H^
 action gives an isomorphism
 `(S_G/S_G^+) ⊗_(S_G) H^G_*(X) ≅ H^(BM)_*(X)` (Varagnolo–Vasserot §4.10, citing Chriss–Ginzburg
 Ch. 6 and Goresky–Kottwitz–MacPherson §1 for the method). Over `𝔽̄_q`, prove moreover that the
-Frobenius acts on `H^(BM)_(2j)(X)` by `q^j` for a paving defined over `𝔽_q`.
+geometric Frobenius acts on `H^(BM)_(2j)(X)` by `q^(−j)` for a paving defined over `𝔽_q`.
 
 *Needs:* §§0.1–0.3; EtaleDualityAndPerverseSheaves §4.4.
 
 **Checks.** `X = ℙ¹` with `GL₂` acting: `H^(GL₂)_*(ℙ¹) = H^(T)_*(pt)` up to the degree shift, free of
 rank `2` over `S_(GL₂)`; the forgetful map sends it onto `H^(BM)_*(ℙ¹)`, of rank `2`. `X = 𝔾_m` with
-the trivial action of `GL₁` admits no paving, and `H^(BM)_1(𝔾_m) ≠ 0`.
+the trivial action of `GL₁` admits no paving, and `H^(BM)_1(𝔾_m) ≠ 0`. Over `𝔽_q`,
+`H^(BM)_2(𝔸¹) = ℚ̄_ℓ(1)`, on which the geometric Frobenius acts by `q⁻¹`
+(EtaleDualityAndPerverseSheaves, Conventions) and the arithmetic one by `q`.
 
 ### 0.5 Localization to torus-fixed points
 
@@ -796,9 +800,11 @@ Def. 1.11 and the remark after it).
 
 *Needs:* §§1.4, 2.2, 4.3; EtaleDualityAndPerverseSheaves §§2.10, 5.10.
 
-**Checks.** One vertex, `ν = 2α`: `R⁰ = NH₂/(sym⁺) ≅ Mat₂(H^*(ℙ¹))`, which is
-`End(H^*(ℙ¹)[1])`, non-negatively graded after the shift, with degree-zero part `ℚ̄_ℓ`; `NH₂`
-itself has elements of degree `−2`, so the regrading is needed. The sign of the shift:
+**Checks.** One vertex, `ν = 2α`: `R⁰ = NH₂/(sym⁺) ≅ End(H^*(ℙ¹)[1]) ≅ Mat₂(ℚ̄_ℓ)`, of
+dimension `4` (`NH₂` is free of rank `4` over its centre, §1.4, Checks), in degrees `−2, 0, 0, 2`;
+after the regrading by `r` it is `End(M_L)` with `M_L` two-dimensional, concentrated in degree `0`
+and semisimple. `Mat₂(H^*(ℙ¹))` would have dimension `8`. `NH₂` itself has elements of degree
+`−2`, so the regrading is needed. The sign of the shift:
 `R(2α)` has the orthogonal degree-zero idempotents `e₁ = 1 + y₁ψ₁`, `e₂ = −y₁ψ₁`, with
 `R(2α)e₁ ≅ P⟨1⟩` and `R(2α)e₂ ≅ P⟨−1⟩` for `P` of §5.2, Checks; `e₁R(2α)_d e₂` vanishes below
 `d = −2` and `e₂R(2α)_d e₁` below `d = 2`, so the conditions hold with `m = (1, −1)`, and
@@ -960,45 +966,96 @@ Layer 6 uses Layers 3 and 5, KLRAlgebras §§4.2, 6.2 and KacMoodyPartII §5.5.
 
 ## Layer 7: weighted KLR algebras (GKLR7)
 
-Layer 7 is algebra over a commutative ring `k` and follows Webster, *Weighted Khovanov–Lauda–Rouquier
-algebras* (arXiv:1209.2463v4), §2, whose numbering is used.
+Layer 7 is algebra over a commutative ring `k`. In this layer a locator with no author (Def. 2.1,
+Prop. 2.7, …) is to Webster, *Weighted Khovanov–Lauda–Rouquier algebras* (arXiv:1209.2463v4).
 
 ### 7.1 Weightings, loadings and the algebra
 
-A *weighted graph* is a quiver `(I, Ω)` with multiplicities `c_e, c_ē`, symmetrizable by `dᵢ`
-(`d_(h(e))c_e = d_(t(e))c_ē`), a weighting `ϑ : Ω → ℝ` (extended by `ϑ_ē = −ϑ_e`), and polynomials
-`Q_e ∈ k[u, v]` homogeneous of degree `d_(h(e))c_e` (`u` of degree `d_(h(e))`, `v` of degree
-`d_(t(e))`) with unit coefficients on the pure powers, `Q_ē(u, v) = Q_e(v, u)`, and
-`Q_e = (u − v)P_e` for loops of weight `0` (Webster §2.1). A *loading* is a finitely supported
-`ℝ → I ∪ {0}`; genericity as in Def. 2.1; assumption (†) and Def. 2.6 for the general case.
-Define wKLR diagrams (Def. 2.3) with ghosts, their degree, and the algebra `W^ϑ_B` on a finite set
-`B` of loadings as the quotient by the local relations (1)–(4) of Def. 2.4, as a path algebra of the
-category whose objects are loadings. Define the anti-automorphism `a ↦ a*` (reflection) and prove
-the "Fourier transform" isomorphism for reversing an edge (Prop. 2.5).
+A *weighted graph* is a quiver `(I, Ω)` without loops, as in the Conventions, written with the tail
+`t(e)` (the source) and the head `h(e)` (the target) of each arrow `e`, together with multiplicities
+`c_e, c_ē ≥ 0` symmetrizable by positive integers `dᵢ` (`d_(h(e))c_e = d_(t(e))c_ē`), a weighting
+`ϑ : Ω → ℝ`, and for each arrow a polynomial `Q_e ∈ k[u, v]`, homogeneous of degree `d_(h(e))c_e`
+when `u` has degree `d_(h(e))` and `v` degree `d_(t(e))`, whose coefficients of the pure powers of
+`u` and of `v` are units (Webster, *Weighted KLR algebras*, §2.1); for the reversed arrow `ē`
+(`h(ē) = t(e)`, `t(ē) = h(e)`) put `Q_ē(u, v) = Q_e(v, u)`. A *loading* is a finite set of points of
+`ℝ` labelled by elements of `I` (a finitely supported map `ℝ → I ∪ {0}`, Def. 2.1); its *content* is
+the sum of the simple roots of its labels. The *ghost* for `e` of a point labelled `h(e)` is the point
+`ϑ_e` to its right (to its left if `ϑ_e < 0`). A loading is *generic* if no point labelled `t(e)` lies
+on a ghost for `e` and no two ghosts for arrows of different weights coincide (Def. 2.1). Assume that no two arrows with the same
+tail and head have the same weight and that no arrows `i → j` and `j → i` have opposite weights
+(Webster's assumption (†)); in general such arrows are first merged into one arrow carrying the
+product of their polynomials, after reversing one of a pair `i → j`, `j → i` as below (Def. 2.6).
+
+A *wKLR diagram* (Def. 2.3) is a finite set of strands in `ℝ × [0, 1]`, each the graph of a smooth
+function of the height, labelled by `I`, with distinct endpoints on each boundary line and finitely
+many dots; each strand labelled `h(e)` carries, for each arrow `e`, a ghost, its translate by `ϑ_e`.
+Strands and ghosts have no tangencies and no triple points, no dot lies on a crossing, and diagrams
+are taken up to isotopy through such diagrams. The bottom and the top of a diagram are loadings, and
+`ab` stacks `a` on top of `b`, or is `0` when the bottom of `a` is not the top of `b`. The *degree* of
+a diagram is the sum of `2dᵢ` for each dot on a strand labelled `i`, `−2dᵢ` for each crossing of two
+strands labelled `i`, and `d_(h(e))c_e` for each crossing of a strand labelled `t(e)` with a ghost for
+`e`; every other crossing has degree `0`. The value `d_(h(e))c_e` is the one that makes relation (2)
+below homogeneous.
+
+For a finite set `B` of generic loadings, define `W^ϑ_B` as the span of the diagrams with bottom and
+top in `B` modulo the following local relations (Def. 2.4); equivalently, a category whose objects
+are the loadings in `B`. Write `y_m` for a dot on the `m`-th strand from the left.
+
+1. Dots commute with crossings of differently labelled strands and with crossings of a strand and a
+   ghost. At a crossing of two strands with the same label, moving a dot along the strand that
+   starts on the left (resp. right) from below the crossing to above it subtracts (resp. adds) the
+   diagram in which the two strands do not cross.
+2. A bigon of the `m`-th strand, labelled `t(e)`, with the ghost for `e` of the `n`-th strand is
+   removed at the cost of the factor `Q_e(y_n, y_m)`. A strand not labelled `t(e)` passes ghosts for
+   `e` freely.
+3. A bigon of two strands is removed if their labels differ, and is `0` if they agree.
+4. Strands and ghosts pass through triple points freely, with two exceptions. When the ghost for `e`
+   of the `m`-th strand passes the crossing of the `n`-th and `(n+1)`-st strands, both labelled `t(e)`,
+   the diagram with the ghost on the left minus the one with it on the right is
+   `(Q_e(y_m, y_n) − Q_e(y_m, y_(n+1)))/(y_n − y_(n+1))` times the diagram in which those two strands
+   do not cross. When the `m`-th strand, labelled `t(e)`, passes the crossing of the ghosts for `e` of
+   the `n`-th and `(n+1)`-st strands, the diagram with that strand on the left minus the one with
+   it on the right is `(Q_e(y_n, y_m) − Q_e(y_(n+1), y_m))/(y_n − y_(n+1))` times that diagram.
+
+Reflection of diagrams in a horizontal line is an anti-automorphism `a ↦ a*`. Prove that reversing an
+arrow `e`, with weight `−ϑ_e` and polynomial `Q_e(v, u)`, gives an isomorphism of the algebras that
+leaves the diagrams unchanged (the "Fourier transform", Prop. 2.5).
 
 *Needs:* Mathlib `FreeAlgebra`, Mathlib `RingQuot`; KLRAlgebras §1.1.
 
 ### 7.2 Polynomial representation and basis
 
-Prove that `W^ϑ_B` acts on `⊕_(𝐢 ∈ B) k[y₁, …, y_d]` by the rules of Prop. 2.7, faithfully, and that
-for each pair of loadings and each choice of diagrams `b_π`, one for each permutation `π` relating
-their labels, `e_𝐢W^ϑe_𝐣` is free over `k[y₁, …, y_m]` on the `b_π` (Thm. 2.8, with its proof:
-spanning by reducing double crossings and triple points, independence by the leading term in the
-smash product with the rational functions). Prove that the grading of Def. 2.3 makes `W^ϑ` a graded
-algebra when the `Q_e` are homogeneous.
+Prove that `W^ϑ_B` acts on `⊕_(𝐢 ∈ B) k[y₁, …, y_n]`, a polynomial ring for each loading in `B`
+with one variable for each of its `n` points, numbered from the left, as follows when a diagram is
+read from bottom to top (Prop. 2.7): a dot on the `j`-th strand multiplies by `y_j`; the `j`-th
+strand, labelled `t(e)`, passing from the left of the ghost for `e` of the `l`-th strand to its right
+multiplies by `Q_e(y_l, y_j)`, and every other passage of a strand through a ghost acts as the
+identity; a crossing of the `j`-th and `(j+1)`-st strands acts by the transposition `s_j` if their
+labels differ and by the Demazure operator `(s_j − 1)/(y_(j+1) − y_j)` if they agree. Prove that the
+action is faithful, and that for each pair of loadings and each choice of diagrams `b_π`, one for
+each permutation `π` relating their labels, `e_𝐢W^ϑe_𝐣` is free over `k[y₁, …, y_n]` on the `b_π`
+(Thm. 2.8, with its proof: spanning by reducing double crossings and triple points, independence by
+the leading term in the smash product with the rational functions). Prove that the degree of §7.1
+makes `W^ϑ` a graded algebra.
 
 *Needs:* §7.1; KLRAlgebras Layer 0.
 
 ### 7.3 Equivalent loadings and the standard algebra `W^ϑ(ν)`
 
-Prove: equivalent loadings (Def. 2.9) give isomorphic projectives (Prop. 2.11); the equivalence
-classes of loadings of content `ν` are the chambers of the hyperplane arrangement of Prop. 2.12,
-finitely many; `W^ϑ(ν)` built on a set `B(ν)` of representatives (Def. 2.13) is well defined up to
-canonical isomorphism, and adding loadings gives a Morita equivalent algebra; for a quiver without
-loops and `ϑ` arbitrary, the loadings `B_s` spaced more than `max |ϑ_e|` apart give the KLR algebra
-with `Qᵢⱼ(u, v) = Π_(h(e)=i, t(e)=j) Q_e(u, v)` (Prop. 2.14), which for `Q_e = u − v` on every arrow
-is the KLR algebra with the geometric parameters of Conventions; shifting by a `0`-cochain is an
-isomorphism (Prop. 2.15), so for a tree `W^ϑ(ν)` is Morita equivalent to `R(ν)` (Cor. 2.16).
+Call two loadings *equivalent* if, for every arrow `e` and all `f` and `g`, the ghost for `e` of the
+`f`-th point labelled `h(e)` lies on the same side of the `g`-th point labelled `t(e)` in both
+(Def. 2.9). Prove: equivalent loadings give isomorphic projectives, through the diagram that moves
+the points along straight lines (Prop. 2.11); identifying the loadings of content `ν` with points of
+the product over `i ∈ I` of the cones `x₁ < ⋯ < x_(νᵢ)`, the equivalence classes are the connected
+components of the complement of the hyperplanes on which a point labelled `t(e)` lies on the ghost
+for `e` of a point labelled `h(e)` (Prop. 2.12), finitely many; `W^ϑ(ν)` built on a set `B(ν)` of
+generic representatives (Def. 2.13) is well defined up to canonical isomorphism, and adding loadings
+gives a Morita equivalent algebra; for every `ϑ`, the loadings `B_s` spaced more than `max |ϑ_e|`
+apart give the KLR algebra with `Qᵢⱼ(u, v) = Π_(h(e)=i, t(e)=j) Q_e(u, v)`, the product over the
+arrows and the reversed arrows (Prop. 2.14), which for `Q_e = u − v` on every arrow is the KLR
+algebra with the geometric parameters of Conventions; changing `ϑ` by the coboundary of a function
+`I → ℝ` gives an isomorphic algebra (Prop. 2.15), so for a tree `W^ϑ(ν)` is Morita equivalent to
+`R(ν)` (Cor. 2.16).
 
 *Needs:* §§7.1–7.2; KLRAlgebras §1.1.
 
@@ -1061,10 +1118,19 @@ and is upper unitriangular in the bases `b_τ` and `[X^τ_(𝐢;𝐣)]` (proof o
 Prove that `W^ϑ(ν)` is mixed in the sense of §4.5 (Webster, *Weighted KLR algebras*, Cor. 4.7):
 there is a graded projective generator with no negative-degree endomorphisms whose degree-zero
 endomorphisms are spanned by the projections onto its indecomposable summands, chosen to contain
-every indecomposable summand of every `W^ϑ e_𝐢`. Route as in §4.5: replace `⊕ Y_𝐢` by the sum of
-the simple perverse sheaves occurring in it.
+every indecomposable summand `P` of a `W^ϑ e_𝐢` such that no other grading shift of `P` is a summand
+of that `W^ϑ e_𝐢`. Route as in §4.5: replace `⊕ Y_𝐢` by `⊕_L L[−dim G_V]`, over the simple perverse
+sheaves `L` occurring in some `Y_𝐢`. Since `u(𝐢) = dim X_𝐢 − dim G_V` and `X_𝐢` is smooth, relative
+hard Lefschetz for the projective map `p` (EtaleDualityAndPerverseSheaves §5.10) shows that
+`L[−dim G_V + r]` and `L[−dim G_V − r]` occur in `Y_𝐢` with the same multiplicity; so a summand
+`P` as above comes from `r = 0` and is a summand of the generator.
 
-*Needs:* §§4.5, 8.2.
+*Needs:* §§4.5, 8.1–8.2; EtaleDualityAndPerverseSheaves §5.10.
+
+**Checks.** `ϑ = 0`, one vertex, `ν = 2α`: `W^ϑ(ν) = R(2α)` and `R(2α)e(1,1) ≅ P⟨1⟩ ⊕ P⟨−1⟩`
+(§5.2, Checks), so neither summand is required, and the generator `P` has non-negatively graded
+endomorphisms with degree-zero part `ℚ̄_ℓ`; a generator containing both `P⟨1⟩` and `P⟨−1⟩` would have
+a nonzero homomorphism `P⟨1⟩ → P⟨−1⟩` of degree `−2`.
 
 ### 8.4 Reduced quotients and tensor product weightings
 
@@ -1081,13 +1147,13 @@ algebra `T̃^λ` there is identified with `W̄^ϑ(ν̃)` (Webster, *Weighted KLR
 
 ### Dependencies
 
-Layer 8 uses Layers 0, 1, 4 and 7.
+Layer 8 uses Layers 0, 1, 4 and 7 and EtaleDualityAndPerverseSheaves §5.10.
 
 ## Downstream consumers
 
 - **CyclotomicHeckeAlgebras**: its §4.1 (Ariki's categorification theorem in
-  graded form) consumes §5.4, and its steps 2–4 there are §§6.1–6.2 here specialized to the cyclic
-  quiver `Γ_e` (`e ≥ 2`) and the linear quiver (`e = 0`).
+  graded form) consumes §6.2 (with §§5.4 and 6.1 behind it) for the cyclic quiver `Γ_e` (`e ≥ 2`)
+  and the linear quiver (`e = 0`), and its §3.4 consumes §3.6.
 - **TensorProductAlgebrasAndKnotHomology**: its Layer 10 consumes §§5.2–5.3
   for `ℓ = 1`, §§8.2–8.4 for the geometric realization of `T̃^λ` with Webster, *Weighted KLR
   algebras*, Thm. 3.5, and §5.5 for the orthodox–canonical comparison.
