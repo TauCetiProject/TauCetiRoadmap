@@ -35,17 +35,16 @@ locality of the conditional laws; and rank reduction (Proposition 3.13) as a joi
 enrichment and the top colours, in a sampled form, and in arity three.
 
 Proved here: codings by symmetric functions are jointly exchangeable; the explicit arity-three
-coding is the general coding at `k = 3`, through `tripleViewEquiv`; the arity-three
-representation from the general one; measurability of the enrichment; pointwise symmetry of a
-symmetric kernel sampled by Tau Ceti's `unitIntervalCoding`; rank reduction as a joint law, from
-relative independence and locality, through Tau Ceti's finite-family gluing
-`iCondIndepFun.map_prod_pi_eq_of_map_prod_eq` and uniqueness from finite-dimensional marginals;
-the sampled form of rank reduction from the joint-law form and invariance under restriction; the
+coding is the general coding at `k = 3`, through `tripleViewEquiv`; the arity-three representation
+from the general one; measurability of the enrichment; rank reduction as a joint law, from relative
+independence and locality, through Tau Ceti's finite-family gluing
+`iCondIndepFun.map_prod_pi_eq_of_map_prod_eq` and uniqueness from finite-dimensional marginals; the
+sampled form of rank reduction from the joint-law form and invariance under restriction; the
 measurable equivalence `localViewThreeEquiv`, which commutes with the local views
-(`localToThree_view`); that two triples through a pair read the same pair entry
-(`viewThree_pair_eq`); and rank reduction in arity three from the general theorem. Admitted: the
-representation theorem in general arity, invariance under restriction, exchangeability of the
-enrichment, relative independence and locality.
+(`localToThree_view`); and rank reduction in arity three from the general theorem. Three sanity
+checks hold by unfolding the definitions: `unitIntervalCoding_perm`, `viewThree_pair_eq` and
+`toThree_enrich_embedThree`. Admitted: the representation theorem in general arity, invariance under
+restriction, exchangeability of the enrichment, relative independence and locality.
 -/
 
 @[expose] public section
@@ -418,7 +417,8 @@ def IsSymmetricKernel {n : ℕ} {Z : Fin (n + 1) → Type*} {β : Type*} [Measur
   ∀ (π : Equiv.Perm (Fin (n + 1))) v, P (v.perm π) = P v
 
 /-- Sampling a symmetric kernel with Tau Ceti's coding map gives a pointwise symmetric
-function. -/
+function. A sanity check that `sampleTop` and `IsSymmetricKernel` fit together: it holds by
+rewriting with the symmetry. -/
 theorem unitIntervalCoding_perm {n : ℕ} {Z : Fin (n + 1) → Type*} {β : Type*}
     [MeasurableSpace β] [StandardBorelSpace β] [Nonempty β]
     {P : LocalView n Z → ProbabilityMeasure β} (hP : IsSymmetricKernel P)
@@ -620,7 +620,8 @@ def viewThree (y : TripleEnrichment β) (e : KSet 3) : TripleView β :=
       rw [Finset.card_erase_of_mem (by simp [KSet.enum]), e.2]⟩)
 
 /-- **The pair entry is shared.** Two triples through the same pair read literally the same
-entry of the enrichment at that pair. -/
+entry of the enrichment at that pair. A sanity check on the filing of `viewThree`: it holds by
+congruence. -/
 theorem viewThree_pair_eq (y : TripleEnrichment β) {e e' : KSet 3} {m m' : Fin 3}
     (h : e.1.erase (e.enum m) = e'.1.erase (e'.enum m')) :
     (viewThree y e).2.2 m = (viewThree y e').2.2 m' :=
@@ -633,6 +634,8 @@ def embedThree (x : KSet 3 → β) : Layered 2 (fun _ => Unit) β := (fun _ _ =>
 def toThree (y : GradedArray 2 (Enriched (fun _ : Fin 3 => Unit) β)) : TripleEnrichment β :=
   ((y 0 ⟨∅, rfl⟩).2, fun a => (y 1 a).2, fun a => (y 2 a).2)
 
+/-- The general enrichment of an array with trivial lower levels is the arity-three enrichment. A
+sanity check on `toThree`: it holds by `rfl`. -/
 theorem toThree_enrich_embedThree (x : KSet 3 → β) :
     toThree (enrich (embedThree x)) = enrichThree x :=
   rfl

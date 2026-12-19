@@ -285,14 +285,15 @@ Prove:
 - `enrich` is measurable;
 - `assemble (enrich x) (topEven x) = evenRestrict x`;
 - `LayeredExchangeable.map_enrich`: the enrichment of an exchangeable law is exchangeable,
-  because a permutation of the even vertices extends to `ℕ` by fixing the reservoir;
-- `unitIntervalCoding_perm`: a symmetric kernel sampled by `unitIntervalCoding` is pointwise
-  symmetric.
+  because a permutation of the even vertices extends to `ℕ` by fixing the reservoir.
 
 *Needs:* §§1.1, 1.3; Tau Ceti `unitIntervalCoding`, `measurable_uncurry_unitIntervalCoding`.
 
 **Checks.**
 
+- `unitIntervalCoding_perm`: a symmetric kernel sampled by `unitIntervalCoding` is pointwise
+  symmetric. It holds by rewriting with the symmetry, and checks that `sampleTop` and
+  `IsSymmetricKernel` fit together.
 - At level `0` the enrichment of `x` is the whole array on the reservoir, at every grade. A
   variant recording only the top colours through the reservoir loses the colours of reservoir
   vertices. With independent fair vertex colours and constant top colours, it records nothing.
@@ -471,8 +472,6 @@ Prove:
 
 - `localToThree_view`: the equivalence commutes with the views,
   `localToThree (view e y) = viewThree (toThree y) e` for every triple `e`;
-- `viewThree_pair_eq`: two triples through the same pair read literally the same entry of the
-  enrichment at that pair;
 - `exists_rankReduction_three`, from §2.4: a measurable kernel on `TripleView β`, invariant under
   one permutation of the vertex and pair slots, gives the joint law of `enrichThree` and the
   triples on the even vertices.
@@ -481,8 +480,9 @@ Prove:
 
 **Checks.**
 
-- `{a, b, c}` and `{a, b, d}` read the same entry at `{a, b}`. For Austin's red-pair hypergraph,
-  that entry decides whether `{a, b}` is red.
+- `viewThree_pair_eq`: `{a, b, c}` and `{a, b, d}` read literally the same entry of the
+  enrichment at `{a, b}`. It holds by congruence and checks that `viewThree` files the pair entries
+  as intended. For Austin's red-pair hypergraph, that entry decides whether `{a, b}` is red.
 - The general view at a triple has `Unit` in every lower-grade slot, so `localViewThreeEquiv`
   loses nothing.
 
