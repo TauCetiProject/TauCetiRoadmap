@@ -215,7 +215,7 @@ def quotientMap (H : Subgroup G) : G →ₜ* G ⧸ H :=
 
 /-- The inclusion of a subgroup as a continuous homomorphism. -/
 def inclusion (H : Subgroup G) : H →ₜ* G :=
-  ⟨H.subtype, continuous_subtype_val⟩
+  ⟨H.subtype, continuous_subtypeVal⟩
 
 /-- The dual of a quotient is the annihilator: the dual of the quotient map is a closed embedding
 (README §1.3). -/
