@@ -236,6 +236,59 @@ each pull request that touches a roadmap, fails on a new error, and writes the
 findings to the job summary; it reads only the changed roadmaps and what they
 need, usually a few seconds.
 
+## `check_fingerprint_changes.py`
+
+Checks that a change classifies every section whose fingerprint it alters,
+in a file of `goals/fingerprint-changes/`, one per change, as `editorial`
+(completion carries forward) or `strengthened` (the section is open for
+its new text);
+[`goals/README.md`](../../goals/README.md) gives the format and the rule.
+
+    python3 .github/scripts/check_fingerprint_changes.py --base REV
+
+reads the roadmaps at the commit `REV` and compares each active roadmap whose
+`README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit, over
+every unit a goal can publish as an item (`gen_goals.assignable_titles`):
+the structural sections and layers `gen_goals.py --changed` compares, and
+each line inside them that an id of a section's shape resolves to, such as
+a numbered item (`Alpha.1.1.1`) or a labelled paragraph, whether or not
+anything cites it, or that a citation or id on a `*Needs:*` line or in a
+`Dependencies` subsection, or a goal root, names by any other id
+(`**aux. Auxiliary bound.**` cited as `Alpha §aux`) at either commit
+(`gen_goals.named_ids`).
+An edit to such an item changes its section's fingerprint too, and both are
+listed. A key that two lines of a README have (`**A.**` and `**Aα.**`,
+`### 1.1` and `- Bound (§1.1): ...`) names each, as `gen_goals.py
+--material` says when it calls the key ambiguous: each line is compared
+with each line one of its ids reaches at `REV`, or else with each line of the
+key that no id pairs (`paired_lines`), and each that
+changes is a transition of its own. A unit whose id is at both commits and whose
+fingerprint differs is classified by an entry of any of those files: a
+`[[section]]` entry with its
+`key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`
+(`bulk_digest`) is of exactly the roadmap's sections that no `[[section]]`
+entry classifies. A new unit needs no entry, and a removed one is
+`check_sections.py`'s to report. For each unclassified section it prints
+`UNCLASSIFIED: path:line: key: fp FROM → TO (parts changed)`, ten per
+roadmap and a count of the rest, then the entries that would classify them
+(a `[[section]]` entry per section for a roadmap with ten or fewer, a
+`[[roadmap]]` entry for each roadmap) and a file name for them. Their kind
+is `"editorial or strengthened"`, which the check refuses, so an entry
+pasted unedited classifies nothing. It fails as well on a malformed entry,
+a file `REV` has that the change edits or removes, an entry of a file the
+change adds that classifies nothing in it, a section classified both ways,
+a file in the directory other than `NAME.toml` and its `README.md`, and a
+goal file the change edits or renames so that it publishes an item from
+another line of the item's key than at `REV` (`moved_items`: a root moved
+from `Aα` to `A`), which would carry the item's mark to another section.
+
+The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
+`--base HEAD^1` on GitHub's merge of each pull request that touches a
+roadmap and writes its output to the job summary;
+`test_check_fingerprint_changes.py` runs in the `check` job. It fingerprints
+only the roadmaps whose files differ: about seventeen seconds for a change
+that alters thirteen thousand units of 232 roadmaps (`--base 51d880d50`).
+
 ## `gen_umbrella.py`
 
 An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; the
