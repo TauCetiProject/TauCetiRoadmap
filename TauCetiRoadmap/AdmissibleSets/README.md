@@ -383,21 +383,41 @@ in `KP⁺` as a relation of `(X, φ, s)`, with formulas coded in `V_ω`.
 
 ### 2.4 Condensation
 
-For an admissible ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺ (L_α, ∈)` (full elementarity),
-prove that the Mostowski collapse of `X` is `L_β` for some `β ≤ α`. Route: `L_α` satisfies `KP`
-and "every set lies in some `L_γ`", with "`y = L_γ`" in the `Δ₁` form of §2.3. By elementarity the
-collapse, a transitive set, satisfies both. A formula that `KP` proves equivalent to a `Σ` and to
-a `Π` formula is absolute between a transitive model of `KP` and a transitive admissible superset
-such as `H(κ)` for a large regular `κ` (§§0.2, 1.2), in which "`y = L_γ`" has its true meaning.
-So the collapse is the union of the true `L_γ` for its ordinals `γ`.
+For a limit ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺_{Σ₁} (L_α, ∈)` (elementary for `Σ`
+formulas with parameters from `X`), prove that the Mostowski collapse of `X` is `L_β` for some
+`β ≤ α` (Gödel's condensation lemma, in the form of Devlin, *Constructibility*, Chapter II, §5).
+Full elementarity and admissibility of `α` are special cases; this is the generality in which the
+lemma is used for `L`, so it is stated here.
 
-*Needs:* Mathlib `FirstOrder.Language.ElementarySubstructure`; §§1.6, 2.3.
+Route. First prove, without `KP`, that there is a `Σ` formula `Λ(y, γ)` such that for every limit
+`α > ω` and all `y, γ ∈ L_α`, `L_α ⊨ Λ(y, γ)` iff `γ` is an ordinal and `y = L_γ`. `Λ` says that
+there is a sequence `⟨L_ν : ν ≤ γ⟩` with unions at limits and each successor step given by the
+Gödel operations of §2.3 together with a witnessing satisfaction relation for `Def`; every clause
+is `Δ₀` in the witnesses. Correctness: a `Σ` formula true in the transitive set `L_α` is true
+(§1.2), and the true witnesses for `γ < α` lie in `L_{γ+ω} ⊆ L_α` since `α` is a limit. Then:
+
+1. `X` is extensional, since `L_α` satisfies the `Σ` sentence `∃ z, z ∈ x ↔ z ∉ y` for distinct
+   `x, y ∈ X`; let `π : X → M` be the collapse (§1.6). Being an ordinal is `Δ₀`, so `π` maps the
+   ordinals of `X` onto those of `M`, an ordinal `β ≤ α`; `β` is a limit, since `γ + 1` is
+   `Σ`-definable from `γ`.
+2. For an ordinal `γ ∈ X`, `L_α ⊨ ∃ y, Λ(y, γ)`, so the same holds in `X` and, transporting along
+   `π`, `M` contains some `y` with `M ⊨ Λ(y, π γ)`; by upward persistence `y = L_{π γ}`. As `M` is
+   transitive, `L_β ⊆ M`.
+3. For `x ∈ X`, `L_α ⊨ ∃ γ ∃ y, Λ(y, γ) ∧ x ∈ y`, so `π x` lies in some `L_{π γ}`, hence
+   `M ⊆ L_β`.
+
+*Needs:* Mathlib `FirstOrder.Language.ElementarySubstructure`; §§1.2, 1.6, 2.1, 2.3.
 
 **Checks.**
 
 - For a countable elementary substructure of `L_{ω₁}` from
   `FirstOrder.Language.exists_elementarySubstructure_card_eq`, the collapse is a countable
   `L_β`.
+- Some elementarity is needed: `X = {∅, {∅}, {{∅}}} ⊆ L_ω` is transitive, so it is its own
+  collapse, and it is no `L_β`, since `L_2` has two elements and `L_3` has four. It is not
+  `Σ`-elementary: `L_ω` satisfies `∃ z, z = {∅, {∅}}`, and `X` has no such element.
+- At `α = ω` every element of `L_ω` is `Σ`-definable without parameters, so `X ≺_{Σ₁} L_ω` forces
+  `X = L_ω`.
 
 ### Examples
 
@@ -1293,6 +1313,7 @@ Outside this roadmap:
 | §1.4 `Σ` recursion | Barwise §§I.6, V.3 |
 | §1.6 collapse and truncation | Barwise §§I.7, II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
 | §2.3 absoluteness of `L` | Barwise §II.6; Marks Ex. 5.4 |
+| §2.4 condensation | Devlin Ch. II, §5 |
 | §3.2 least admissible | Marks Lemma 5.2 (p. 44), Cor. 5.3, Thm 5.9, Exs. 5.7–5.8 (p. 45) |
 | §3.4 Spector–Gandy | Marks Thm 5.11 (p. 46) |
 | §3.5 relativization | Marker Def. 9.37 and footnote (p. 120) |
@@ -1312,6 +1333,7 @@ Outside this roadmap:
 
 - J. Barwise, *Admissible Sets and Structures*, Perspectives in Mathematical Logic, Springer,
   1975.
+- K. J. Devlin, *Constructibility*, Perspectives in Mathematical Logic, Springer, 1984.
 - R. B. Jensen, *Subcomplete Forcing and L-Forcing*, lectures at the National University of
   Singapore, World Scientific book manuscript of 2012-07-21, Chapters 0–2, cited by printed page;
   <https://www.math.uni-bonn.de/~raesch/jensen/jensen/pdf/Singapore_Lectures_final_version.pdf>.
