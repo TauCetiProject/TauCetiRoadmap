@@ -1644,6 +1644,51 @@ ArithmeticGaloisRepresentations §2.1 / **Decomposition and inertia groups**
 - For `K = ℚ`, `v = 2` and `M = ℤ/2`, the class of `ℚ₂(i)/ℚ₂` in `H¹(ℚ₂, ℤ/2)` is not in `H¹_un`,
   while the class of `ℚ₂(√5) = ℚ₂(√−3)` is.
 
+### R02.3.1a Spaces of primes and free products of local groups
+
+**Spaces of primes of an infinite extension.** Let `K` be a number field, `𝓛 ⊆ K^s` a Galois
+extension of `K`, and `T` a set of finite places of `K`. The set `T(𝓛)` of primes of `𝓛` above `T`
+is the inverse limit of the finite sets `T(L)` over the finite subextensions `L` of `𝓛/K` when `T` is
+finite, and of their one-point compactifications `T(L) ∪ {∗}` when `T` is infinite, with the
+limit topology [NSW, §10.1, Def. 10.1.8]; it is a profinite space on which `Gal(𝓛/K)` acts
+continuously, with quotient `T`, respectively its one-point compactification. For Galois
+extensions `𝓜 ⊇ 𝓛` of `K`, restriction `T(𝓜) → T(𝓛)` is the quotient by `Gal(𝓜/𝓛)` and has a
+continuous section `s`. For a prime `𝔔` of `𝓜` above `T`, the decomposition group
+`D_𝔔(𝓜/𝓛)` (resp. inertia group `I_𝔔(𝓜/𝓛)`) is the image under restriction
+`Gal(K^s/𝓛) → Gal(𝓜/𝓛)` of `D_Q ∩ Gal(K^s/𝓛)` (resp. `I_Q ∩ Gal(K^s/𝓛)`), where `Q` is a prime of
+`K^s` above `𝔔` and `D_Q`, `I_Q` are ArithmeticGaloisRepresentations §2.1's
+`GaloisRep.decompositionGroup` and `GaloisRep.inertiaGroup`; the image does not depend on `Q`.
+The inertia groups `I_{s(𝔓)}(𝓜/𝓛)`, `𝔓 ∈ T(𝓛)`, with the trivial group at `∗`, are a continuous
+family of subgroups of `Gal(𝓜/𝓛)` indexed by `T(𝓛)` (ProfiniteCohomology §14.1); so are the
+decomposition groups `D_{s(𝔓)}(𝓜/𝓛)` when `T` is finite. When `T` is infinite the decomposition
+groups, with the trivial group at `∗`, are continuous at `∗` exactly when every finite
+subextension of `𝓜/𝓛` is, at some finite level `L`, completely split at all but finitely many
+primes of `T(L)`; this condition is part of the definition below. `Gal(𝓜/𝓛)` is **the free product
+of the decomposition (resp. inertia) groups over `T`** when the family is continuous and for some
+such `s` the canonical map from the free pro-`c` product of this family, `c` a full class
+containing `Gal(𝓜/𝓛)`'s finite quotients, is an isomorphism [NSW, Def. 10.1.9].
+
+*Proof sketch.* The transition maps `T(L') → T(L)` are surjective with finite fibres, and the
+one-point compactifications make them proper when `T` is infinite. The action of `Gal(𝓜/𝓛)` on
+`T(𝓜)` is continuous and transitive on fibres, so the quotient map is open and ProfiniteCohomology
+§0.3 gives the section. At a prime `𝔓` both families are continuous, because `D_{s(𝔓)} ⊆ U` for
+an open subgroup `U` is a condition at a finite level. At `∗`, `{𝔓 : I_{s(𝔓)} ⊆ U}` contains a
+neighbourhood of `∗` because the fixed field of `U` is defined over some finite `L` and ramifies at
+only finitely many primes of `L`; for the decomposition groups the same set is a neighbourhood of
+`∗` exactly under the splitting condition above. *Needs:* §R02.3.1; ArithmeticGaloisRepresentations
+§2.1; ProfiniteCohomology §0.3 and §14.1.
+
+**Checks.**
+
+- For `K = ℚ`, `T = {p}` and `𝓛 = ℚ(μ_{ℓ^∞})` with `ℓ ≠ p`, `T(𝓛)` is finite: the closure of `p^ℤ`
+  in `ℤ_ℓ^×` is open. An infinite extension need not have infinitely many primes above a place.
+- For `T` all finite places and `𝓛 = K`, `T(K)` is `T ∪ {∗}`, and `∗` is not a prime: a family
+  indexed by `T(K)` must carry the trivial group there.
+- The decomposition groups need not be continuous at `∗`: for `K = 𝓛 = ℚ`, `𝓜 = ℚ(i)`, `T` all
+  finite primes and `U = 1`, `{p : D_p ⊆ U} ∪ {∗}` is `{p ≡ 1 mod 4} ∪ {∗}`, which is not open,
+  since infinitely many `p ≡ 3 mod 4` lie in every cofinite neighbourhood of `∗`. The inertia
+  groups are continuous: only `p = 2` ramifies.
+
 ### R02.3.2 Global function fields: class-field inputs
 
 **Function-field places, ideles and `S`-units.** Let `F` be a global function field: a field
@@ -3601,6 +3646,50 @@ exact sequence*; *The dual `M^D = Hom(M, E_S)`*; ProfiniteCohomology Layers 7 an
   is `1 · 1/3`, and the right side is `χ(ℚ₃, ℤ/3) · χ(ℝ, ℤ/3) = 1/3 · 1` with Tate groups at `∞`
   (ordinary groups at `∞` would give `1/3 · 3`).
 
+### R02.4.4a Neumann's theorem on `p`-closed fields
+
+**Neumann's theorem.** Let `p` be a prime. An algebraic extension `F` of `ℚ` is `p`-`(S, T)`-closed,
+for sets `S` and `T` of places of `F` (archimedean places always allowed to ramify), if it has no
+nontrivial Galois `p`-extension unramified outside `S` and completely split at `T`, and
+`p`-`S`-closed when `T = ∅` [NSW, Def. 10.4.1]. Let `𝓜/𝓛` be a Galois extension of algebraic
+extensions of `ℚ`, `S ⊇ S_p` a set of places of `𝓛`, and suppose that `𝓜 ⊆ 𝓛_S`, that is, `𝓜/𝓛`
+is unramified outside `S`. If `𝓜` is `p`-`S`-closed and `𝓛` is `p`-`S_p`-closed, then
+`Hⁱ(Gal(𝓜/𝓛), ℤ/p) = 0` for all `i ≥ 2`; in particular `cd_p Gal(𝓜/𝓛) ≤ 1` when `𝓜/𝓛` is a
+pro-`p` extension [NSW, Thm. 10.4.2]. Both consequences below satisfy `𝓜 ⊆ 𝓛_S`:
+`k_S(p) ⊆ (k_T(p))_S` and `k_S ⊆ (k_S(c))_S`. Consequences, for a number field `k`:
+
+- `cd_p Gal(k_S(p)/k_T(p)) ≤ 1` for `S ⊇ T ⊇ S_p` [NSW, Cor. 10.4.4];
+- for a full class `c` of finite groups containing `ℤ/p` and `S ⊇ S_p`, inflation
+  `Hⁱ(G_{k,S}(c), M)(p) → Hⁱ(G_{k,S}, M)(p)` is an isomorphism for every `i` and every discrete
+  `G_{k,S}(c)`-module `M` [NSW, Cor. 10.4.8].
+
+*Proof sketch.* [NSW, §10.4.] For `S ⊇ S_p`, the inflation of the `p`-parts of the cohomology of the
+`S`-units from `Gal(𝓛_S/𝓛)` to `Gal(𝓜_S/𝓛)` is an isomorphism [NSW, Lemma 10.4.6]: in the limit the
+`S`-class groups of `𝓛_S` vanish, and the Galois cohomology of `𝓛̄/𝓛_S` with values in the `S`-units
+has trivial `p`-part in degrees `≥ 1` by Hilbert 90, the vanishing of the `p`-part of local Brauer
+groups of local fields of degree divisible by `p^∞`, and `scd_p ≤ 2`. Then, over
+`𝓛' = 𝓛(μ_p)`, the Kummer sequence identifies `H²(𝓜/𝓛')` with `H¹` of the `S`-units mod `p`, the
+principal ideal theorem kills the `S`-class groups along the `p`-`S_p`-closed tower, and taking
+`Gal(𝓛'/𝓛)`-invariants of the twist, of order prime to `p`, gives `H²(𝓜/𝓛) = 0`. For the
+consequences, `k_S(p)` is `p`-`S`-closed and `k_T(p)` is `p`-`S_p`-closed, and the
+Hochschild–Serre spectral sequence reduces Cor. 10.4.8 to `M = ℤ/p`. *Needs:* §R02.4.4;
+§R02.3.3; §R02.2.1; ClassFieldTheory Layers 5 and 11; ClassFieldTheory §13.1; ProfiniteCohomology
+Layers 9 and 11.
+
+**Checks.**
+
+- The hypothesis on `𝓛` is needed: `𝓛 = ℚ` is not `2`-`{2}`-closed, and for `𝓜 = ℚ_{{2}}(2)`,
+  which is `2`-`{2}`-closed and contains `ℚ(i)`, complex conjugation is an element of order `2` of
+  `Gal(𝓜/ℚ)`, so `cd₂ Gal(𝓜/ℚ) = ∞` and `Hⁱ(Gal(𝓜/ℚ), ℤ/2) ≠ 0` for infinitely many `i`.
+- For `k = ℚ`, `p = 2`, `S ⊇ T ⊇ {2}`: `Gal(ℚ_S(2)/ℚ_T(2))` has `cd₂ ≤ 1`, though `G_{ℚ,S}(2)`
+  itself contains complex conjugation and has `cd₂ = ∞`.
+- The hypothesis `𝓜 ⊆ 𝓛_S` is needed: take `p = 3`, `S = {3, ∞}`, `𝓛 = ℚ_S(3)`, which is
+  `3`-`S_3`-closed, and `𝓜` the compositum of the finite Galois `3`-extensions of `ℚ` unramified
+  outside `{3, 7, ∞}` whose ramification index at `7` divides `3` (stable under composita, since
+  tame inertia at `7` in a pro-`3` group is procyclic). `𝓜` is `3`-`S`-closed and contains the
+  cubic subfield of `ℚ(μ_7)`, while `𝓛/ℚ` is unramified at `7`; so `Gal(𝓜/𝓛)` is a pro-`3` group
+  with an inertia subgroup of order `3`, its `cd₃` is infinite, and `H²(Gal(𝓜/𝓛), ℤ/3) ≠ 0`.
+
 ### R02.4.5 Global function fields and finite compact support
 
 **Prime-to-characteristic function-field Poitou–Tate duality.** Let `F` be a global function field
@@ -3872,6 +3961,32 @@ proof of Lemma 7.7).
 - Outside the exceptional case the group vanishes: `Ш¹_T(K, μ_p) = 0` for every prime `p` and every
   finite `T`, since `8 ∤ p`. So the order-two alternative must not be asserted in general, and must not
   be dropped when `8 | m`.
+
+### R02.4.5c The localization defect for restricted ramification
+
+**The localization defect for possibly infinite `S`.** Let `K` be a number field, `S` a set of
+places, possibly infinite, containing the archimedean places, `A` a finite `G_S`-module with `#A`
+a unit in `R_{K,S}`, `A^D` its dual, and `T ⊆ S` finite. Write `Ш¹_S(K, S ∖ T; A^D)` for the
+classes of `H¹(G_S, A^D)` that vanish at every place of `S ∖ T`. There is a canonical exact sequence
+
+```text
+0 → Ш¹_S(K, A^D) → Ш¹_S(K, S ∖ T; A^D) → coker(H¹(G_S, A) → ∏_{v∈T} H¹(K_v, A))^∨ → 0
+```
+
+[NSW, Lemma 9.2.2]. Here `T` is the set of places where the classes are prescribed; in §R02.4.5a,
+with `S` all places, the corresponding statement is (2) with the roles named the other way.
+
+*Proof sketch.* Exactness of §R02.4.3 at `P¹_S(K, A)`, with the self-duality of `P¹_S` (§R02.4.2),
+makes the image of `H¹(G_S, A)` in `P¹_S(K, A)` the exact annihilator of the image of `H¹(G_S, A^D)`.
+A family over `T`, extended by zero, annihilates the image of `H¹(G_S, A)` exactly when it is the
+localization of a class of `Ш¹_S(K, S ∖ T; A^D)`, and two such classes give the same family exactly
+when they differ by an element of `Ш¹_S(K, A^D)`; this is the argument of §R02.4.5a (2) with `G_S` in
+place of `Γ_K`. *Needs:* §R02.4.2; §R02.4.3.
+
+**Checks.**
+
+- `T = ∅`: the cokernel is `0` and the first map is the identity.
+- `S` all places: this is §R02.4.5a (2).
 
 ### R02.4.6 All-place kernels, Grunwald–Wang and character roots
 
@@ -6227,7 +6342,7 @@ whose dual module is `T^D[pⁿ]`; at finite level `P²_S(F, M) = ⊕_{v∈S} H²
 `Ш²_S(F, T)` is the kernel of the first map by definition. Equivalently, (b) is the exactness of
 the lattice sequence of §D7.6 at `H¹(G_{F,S}, T^D)^*` and at `H²(G_{F,S}, T)`, read with local
 duality, and (d) its exactness at `⊕_{v∈S} Ĥ²(F_v, T)` and at the end. (Finite coefficients:
-Milne, *Arithmetic Duality Theorems*, Chapter I, §4, Theorem 4.10 (a), p. 56. Lattices, where the
+Milne, *Arithmetic Duality Theorems*, Chapter I, §4, Theorem 4.10 (a), pp. 56–57. Lattices, where the
 duality is stated for the complexes with compact support and (b) is its statement on the kernels
 of localisation: Lim, *Poitou–Tate duality over extensions of global fields*, Theorem 4.2.6;
 Nekovář, *Selmer complexes*, Proposition 5.4.3 (i), as quoted in the introduction of Lim's paper.
@@ -7525,6 +7640,9 @@ Brauer obstructions* (Layer R02.4); ClassFieldTheory Layers 7 and 12; Chebotarev
   `G_{F,S}` at every `p`, is the `G_{F,S}` part of what its §§1.2–1.3 need.
 - **FaltingsFinitenessAndIsogenyTheoremsPartII**: its §3.4 consumes §R02.4.8, the cyclic maximal
   subfield and cyclic presentation of a central division algebra over a number field.
+- **StableSetsOfPrimes**: its §3.2 consumes §R02.4.5c, the localization defect for infinite `S`;
+  its §4.1 consumes §R02.3.1a, spaces of primes and free products of local groups; its §§4.2–4.3
+  consume §R02.4.4a, Neumann's theorem on `p`-closed fields.
 
 ## Scope and ownership
 
@@ -7554,7 +7672,8 @@ vanishing of cocycles of bounded exponent, global finiteness, cohomological dime
 high-degree cohomology of units, the decomposition map, the
 rationalized modular Artin theorem (a corollary of RepresentationTheory/ModularInduction), the global Euler characteristic, the function-field
 Poitou–Tate and Euler theorems, finite compact support, all-place `Ш` duality with transfer
-adjunction, Grunwald–Wang with its dyadic obstruction (ClassFieldTheory expressly leaves it out),
+adjunction, Grunwald–Wang with its dyadic obstruction (ClassFieldTheory expressly leaves it out), spaces of primes of infinite extensions and free products of local groups indexed by them,
+Neumann's theorem on `p`-closed fields, the localization defect for possibly infinite `S`,
 character roots and their local Brauer obstructions, totally real base change with prescribed
 local behaviour, Tate's vanishing of `H²(G_K, ℚ/ℤ)`, torus duality and function-field central
 obstructions. The derived coefficient algebra the duality theorems need (perfect amplitude,
@@ -7586,7 +7705,8 @@ and Khare–Wintenberger numerics of Layer R02.6.
   Layer 10); restriction, corestriction and conjugation (Layers 2, 6 and 10); coinduced modules and
   Shapiro's lemma in all degrees (Layers 7 and 10); cup products (Layer 8 in degrees `p + q ≤ 2`,
   Layer 12 in all degrees);
-  Hilbert 90 and Kummer theory (Layer 9); cohomological dimension (Layer 11). That roadmap excludes
+  Hilbert 90 and Kummer theory (Layer 9); cohomological dimension (Layer 11). Free products over a profinite
+  space and their cohomology (Layer 14). That roadmap excludes
   the Hochschild–Serre spectral sequence and all theorems for non-discrete coefficients, profinite
   Sylow theory and Schur multipliers. The spectral sequence is supplied by
   NoncommutativeAndEquivariantIwasawa §F.3 and the arithmetic coefficient theory is owned here,
