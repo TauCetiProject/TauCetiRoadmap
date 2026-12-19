@@ -128,6 +128,14 @@ Prove that `pathRatioSq` is strictly increasing on `{d | 3 ≤ d}` and tends to 
 *Proof sketch:* `(d + 1)² sin²θ → π²` and `cos θ → 1` in the closed form.
 *Needs:* the closed form `pathRatioSq`; Mathlib `Filter.Tendsto` for `sin` and `cos` at `0`.
 
+### 6.7 The hyperbola off the spectrum (`det_two_cosh_smul_one_sub_adjMatrix_pathGraph`, `sinh_mul_eq_zero_iff`, `cosh_mul_periodic_iff`)
+
+For `φ : ℂ` with `sinh φ ≠ 0`, prove `det(2 cosh φ • 1 - A_d) = sinh((d + 1)φ)/sinh φ`, the Chebyshev polynomial `U_d(cosh φ)`. Prove that the zeros of `sinh((d + 1)φ)` are `φ = k (π/(d + 1)) i`, `k : ℤ`, and that the positive imaginary periods of `τ ↦ cosh((d + 1)τ)` are exactly the multiples of `(2π/(d + 1)) i`. So the spectrum `2 cos(kθ) = 2 cosh(kθ i)`, `k = 1, …, d`, of `A_d` is the image under `2 cosh` of the zeros in one period strip, spaced by the imaginary antiperiod `θ i` of `τ ↦ sinh((d + 1)τ)`, and off the spectrum (`|λ| > 2`, `φ` real) the determinant is a ratio of hyperbolic sines.
+*Proof sketch:* expansion along the last row gives `D_{d+1} = 2 cosh φ D_d - D_{d-1}`, `D_0 = 1`, `D_1 = 2 cosh φ`, solved by `sinh((d + 1)φ)/sinh φ` from `sinh((n + 2)φ) + sinh(nφ) = 2 cosh φ sinh((n + 1)φ)`. The zeros and periods come from `Complex.sin_eq_zero_iff` through `sinh(iz) = i sin z`, `cosh(iz) = cos z`; minimality of the period is `cos(aβ) = 1 ⇒ aβ ∈ 2πℤ`.
+*Needs:* `adjSpectrum_pathGraph`; Mathlib `Complex.sinh_antiperiodic`, `Complex.cosh_antiperiodic`, `Complex.cosh_mul_I`, `Complex.sinh_mul_I`, `Complex.sin_eq_zero_iff`, `Real.cos_eq_one_iff`, `Matrix.det_succ_row`.
+
+**Checks.** `d = 3`, `φ = 0.3`: both sides `4.956849…`; `d = 4`, `φ = 1.1`: both sides `91.598962…`; `d = 4`: `2 cosh(iπ/5) = (1 + √5)/2`.
+
 **Checks.** `pathRatioSq 4 = 1.017029…`, `pathRatioSq 5 = 1.037037…`, `pathRatioSq 6 = 1.056223…`, `pathRatioSq 10 = 1.114727…`, below `π²/3 - 2 = 1.289868…`.
 
 ## Layer 7: The path on each factor of the cube

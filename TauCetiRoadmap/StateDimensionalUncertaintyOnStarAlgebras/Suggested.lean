@@ -274,6 +274,29 @@ theorem pathRatioSq_strictMonoOn : StrictMonoOn pathRatioSq {d : ℕ | 3 ≤ d} 
 theorem tendsto_pathRatioSq : Tendsto pathRatioSq atTop (𝓝 (Real.pi ^ 2 / 3 - 2)) := by
   sorry
 
+/-- `README.md`, Layer 6, `6.7`: off the spectrum the characteristic polynomial of the path is
+hyperbolic, `det (2 cosh φ • 1 - A_d) = sinh ((d + 1) φ) / sinh φ`. -/
+theorem det_two_cosh_smul_one_sub_adjMatrix_pathGraph (d : ℕ) {φ : ℂ}
+    (hφ : Complex.sinh φ ≠ 0) :
+    ((2 * Complex.cosh φ) • (1 : MatAlg d) -
+        ((SimpleGraph.pathGraph d).adjMatrix ℝ).map ((↑) : ℝ → ℂ)).det =
+      Complex.sinh (((d : ℂ) + 1) * φ) / Complex.sinh φ := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.7`: the zeros of `sinh ((d + 1) φ)` are the integer multiples of the
+imaginary antiperiod `(π / (d + 1)) i`. -/
+theorem sinh_mul_eq_zero_iff (d : ℕ) (φ : ℂ) :
+    Complex.sinh (((d : ℂ) + 1) * φ) = 0 ↔
+      ∃ k : ℤ, φ = k * ((Real.pi / (d + 1) : ℝ) * Complex.I) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.7`: the positive imaginary periods of `τ ↦ cosh ((d + 1) τ)` are the
+positive multiples of `(2 π / (d + 1)) i`. -/
+theorem cosh_mul_periodic_iff (d : ℕ) {β : ℝ} (hβ : 0 < β) :
+    Function.Periodic (fun τ : ℂ => Complex.cosh (((d : ℂ) + 1) * τ)) (β * Complex.I) ↔
+      ∃ n : ℕ, 0 < n ∧ β = n * (2 * Real.pi / (d + 1)) := by
+  sorry
+
 end Path
 
 /-! ## Layer 7: The path on each factor of the cube -/
