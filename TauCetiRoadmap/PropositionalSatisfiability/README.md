@@ -47,9 +47,10 @@ learning, Layer 5 learning, restarts and conflict analysis, and Layer 6 the clau
 - `V` is an arbitrary type of **variables**. Statements that erase, insert or unite clauses assume
   `[DecidableEq V]`; the semantic notions of 1.1 and the compactness theorem 1.3 assume nothing.
   No statement assumes `V` finite or nonempty.
-- A **literal** is an element of `Std.Sat.Literal V`, which is `V × Bool`: `(v, true)` is the
-  positive and `(v, false)` the negative literal of `v`, and `Std.Sat.Literal.negate` flips the
-  second component. In prose `¬l` is the negation of the literal `l`.
+- A **literal** is an element of `Literal V := V × Bool`: `(v, true)` is the positive and
+  `(v, false)` the negative literal of `v`, and `Literal.negate` flips the second component. Both
+  are defined here, following the literal type of Lean core's SAT library, which is internal to
+  Lean core and is not depended on. In prose `¬l` is the negation of the literal `l`.
 - A **clause** is a finite set of literals, `Clause V := Finset (Literal V)`; the **empty clause**
   is `∅`. A **formula in conjunctive normal form** is a finite set of clauses,
   `CNF V := Finset (Clause V)`; a **clause set** is any `S : Set (Clause V)`, and a `CNF V` is
@@ -108,7 +109,7 @@ when the other is. Prove that:
 - The clause set of both unit clauses of `x` is unsatisfiable and entails every clause, including
   `∅`.
 
-*Needs:* Lean core `Std.Sat.Literal`, `Std.Sat.Literal.negate`.
+*Needs:* nothing beyond the definitions above.
 
 ### 1.2 Restriction and splitting
 
@@ -168,7 +169,7 @@ three-clause subsets has exactly one model.
 
 ### Dependencies
 
-Layer 1 uses Lean core's literal type and Mathlib's compactness of product spaces.
+Layer 1 uses Mathlib's compactness of product spaces.
 
 ## Layer 2: formulas and normal forms
 
@@ -852,23 +853,6 @@ and Schneider-Kamp 2017, Section 2. Proved here.)
 
 *Needs:* 1.1, 3.1, 3.3, 6.1, 6.2.
 
-### 6.4 Comparison with the conjunctive normal forms of Lean core
-
-Define `ofStd f : CNF V` for `f : Std.Sat.CNF V` as the finite set of the finite sets of literals
-of the clauses of `f` (`Std.Sat.CNF.clauses`, `Std.Sat.CNF.Clause.literals`). Prove
-`sat_iff_models_ofStd`: `Std.Sat.CNF.Sat τ f` if and only if `Models τ (ofStd f)`, by
-`Std.Sat.CNF.sat_iff_all_mem_sat` and `Std.Sat.CNF.Clause.sat_iff_exists_mem_eq`. Hence
-`Std.Sat.CNF.Unsat f` if and only if `ofStd f` is unsatisfiable, and every formula in the sense
-of 1.1 is `ofStd f` for some `f`. (Proved here.)
-
-**Checks.**
-
-- A formula of Lean core with the clause `x ∨ x` listed twice is sent to `{{x}}`: order and
-  repetition are forgotten and the models are the same.
-
-*Needs:* 1.1; Lean core `Std.Sat.CNF`, `Std.Sat.CNF.Sat`, `Std.Sat.CNF.sat_iff_all_mem_sat`,
-`Std.Sat.CNF.Clause.sat_iff_exists_mem_eq`.
-
 ### Examples
 
 For `F = {{x, y}, {¬x, y}, {x, ¬y}, {¬x, ¬y}}` and a variable `z` not in `F`, the list
@@ -879,7 +863,7 @@ them unsatisfiable.
 
 ### Dependencies
 
-Layer 6 uses 1.1, 3.1, 3.3, 3.4, 4.1 and 5.2, and Lean core's `Std.Sat.CNF` in 6.4.
+Layer 6 uses 1.1, 3.1, 3.3, 3.4, 4.1 and 5.2.
 
 ## Downstream consumers
 
@@ -888,7 +872,7 @@ whose clauses have at most three literals and whose size is linear. Lower bounds
 use the sequence form of derivations of 3.1, with the length of the list as the measure of size,
 and the pigeonhole formulas of 3.5. Statements about the power of clause learning relative to
 resolution use the input derivations of 5.2. The comparison of clausal proof systems with
-resolution uses 6.1 to 6.3, and statements about Lean core's formulas are transported by 6.4.
+resolution uses 6.1 to 6.3.
 
 ## Scope and ownership
 
@@ -931,17 +915,11 @@ Relation to what Lean and Mathlib contain:
   over natural-number variables, clauses and formulas as lists, and valuations with values in
   `Prop`. They are the internal vocabulary of that command; this roadmap states nothing about
   them.
-- Lean core's `Std.Sat.Literal` is the plain product `V × Bool` and is reused as the literal
-  type. Its `Std.Sat.CNF` stores a clause as an array of atoms with a byte array of polarities
-  and a formula as an array of clauses: order and multiplicity are data, there are no infinite
-  clause sets, and the lemmas are those needed by a checker. It is therefore not used as the
-  carrier; 6.4 above relates the two semantics exactly.
-- Lean core proves `Std.Sat.CNF.exists_sat_add_of_rat`, the preservation of satisfiability by a
-  clause whose resolvents on a literal are entailed, for `Std.Sat.CNF`; 6.2 above states it for
-  arbitrary clause sets with the explicit model. Lean core's
-  `Std.Tactic.BVDecide.LRAT.check_sound` states that a successful run of its checker on
-  `cnf : Std.Sat.CNF ℕ` implies `cnf.Unsat`; by 6.4 that conclusion is unsatisfiability of
-  `ofStd cnf`. The checker itself is outside this roadmap.
+- Lean core has a SAT library, with its own literals, array-based formulas and a verified LRAT
+  checker, but it is internal to Lean core (from Lean v4.38 it lives under an `Internal`
+  namespace) and is not a supported library. This roadmap therefore defines its own literal type,
+  following core's, and states nothing about core's formulas or checker; a comparison with them
+  is out of scope.
 
 No roadmap of this repository states any of the material above. ComputabilityTheory treats
 computable functions and degrees and has no propositional logic.
@@ -969,17 +947,6 @@ core named above.
   finite types with `Fintype.card β < Fintype.card α` takes the same value at two distinct points.
 - `Relation.ReflTransGen` (`Mathlib/Logic/Relation.lean`), `Function.update`, `Set.ncard` and
   `Finset.image₂`, as the vocabulary of the statements.
-
-### From Lean core
-
-- `Std.Sat.Literal` and `Std.Sat.Literal.negate` (`Std/Sat/CNF/Literal.lean`): `Literal α` is
-  `α × Bool` and `negate l = (l.1, !l.2)`.
-- `Std.Sat.CNF`, its field `clauses`, and `Std.Sat.CNF.Clause.literals` (`Std/Sat/CNF/Basic.lean`):
-  the list of literals of a clause; membership of a literal in a clause is membership in this
-  list.
-- `Std.Sat.CNF.Sat`, `Std.Sat.CNF.sat_iff_all_mem_sat` (a formula is satisfied if and only if all
-  its clauses are) and `Std.Sat.CNF.Clause.sat_iff_exists_mem_eq` (a clause is satisfied by `a`
-  if and only if some literal `lit` of it has `a lit.1 = lit.2`) (`Std/Sat/CNF/Sat.lean`).
 
 ## References
 
