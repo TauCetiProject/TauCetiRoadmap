@@ -36,6 +36,9 @@ Headline theorems stated here:
 * the cone formula is a metric on the Euclidean cone `C(Z)` of every metric space `Z`, proper
   exactly when `Z` is compact (README 3.1–3.2), and the cone over the unit sphere `S^(n−1)` of
   `ℝⁿ` with its angle metric is `ℝⁿ`, through `[r, u] ↦ r·u` (README 3.1);
+* a pointed metric space is isometric to such a cone, its base point going to the vertex, exactly
+  when it has maps `δ c`, `c ≥ 0`, that multiply the inner product at the base point by `c`
+  (README 3.2);
 * the Carnot–Carathéodory distance of a sub-Riemannian structure on a Hausdorff finite-dimensional
   manifold is positive between distinct points, bracket-generating or not (README 5.3), and the
   Rashevskii–Chow theorem (README 5.4).
@@ -255,6 +258,20 @@ theorem exists_equiv_euclideanCone_angleSphere (n : ℕ) :
         (∀ (r : {r : ℝ // 0 < r}) (u : AngleSphere n),
           e (some (r, u)) = (r : ℝ) • (u.val : EuclideanSpace ℝ (Fin n))) ∧
         ∀ a b, dist (e a) (e b) = coneDist a b := by
+  sorry
+
+/-- 3.2, recognition from dilations: a pointed metric space `(Y, y)` has a cross-section, a metric
+space `Z` all of whose distances are at most `π` with a bijection of `C(Z)` onto `Y` that sends the
+vertex to `y` and carries the cone distance to the distance of `Y`, exactly when there are maps
+`δ c : Y → Y`, one for every `c ≥ 0`, with `⟪δ c x, x'⟫ = c ⟪x, x'⟫` for the inner product at `y`,
+`⟪x, x'⟫ = (d(x, y)² + d(x', y)² − d(x, x')²)/2`. The cross-section can be taken in the universe
+of `Y`: the unit sphere about `y` with the metric `arccos ⟪u, u'⟫` is one. -/
+theorem exists_crossSection_iff (Y : Type u) [MetricSpace Y] (y : Y) :
+    (∃ (Z : Type u) (_ : MetricSpace Z), (∀ z w : Z, dist z w ≤ Real.pi) ∧
+      ∃ e : EuclideanCone Z ≃ Y, e none = y ∧ ∀ a b, dist (e a) (e b) = coneDist a b) ↔
+      ∃ δ : ℝ≥0 → Y → Y, ∀ (c : ℝ≥0) (x x' : Y),
+        (dist (δ c x) y ^ 2 + dist x' y ^ 2 - dist (δ c x) x' ^ 2) / 2 =
+          (c : ℝ) * ((dist x y ^ 2 + dist x' y ^ 2 - dist x x' ^ 2) / 2) := by
   sorry
 
 /-- 3.2: `C(Z)` with the cone distance is proper exactly when `Z` is compact. The statement holds
