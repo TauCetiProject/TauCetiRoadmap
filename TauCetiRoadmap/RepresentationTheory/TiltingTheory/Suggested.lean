@@ -42,7 +42,9 @@ T3.4–7 use the bounded cohomology comparison, the Ext classes, both torsion
 sequences and the tilted heart. Identifying the inverse cohomology with Tor
 as a functor with its outer module action uses the outer action on balanced Tor of
 NoncommutativeFlatness §1.1 and the comparison in T3.4.
-T0.0e tests the injective model and stalk criterion. T3.8 transports T3.4–6 by Artin duality.
+T0.0e tests the injective model and stalk criterion.
+T3.8 transports T3.4–6 by Artin duality. We omit signatures for T3.8 because its
+functors and module classes use the derived Artin duality to be constructed in T0.0e.
 The Artin signatures take the base ring, algebra and module carriers in one universe.
 -/
 
