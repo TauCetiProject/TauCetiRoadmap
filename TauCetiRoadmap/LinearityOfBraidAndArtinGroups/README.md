@@ -151,7 +151,9 @@ Prove the two facts that make evaluations usable.
 Let `M` be simply laced of spherical type. Prove the facts on `Φ⁺` that the construction uses.
 
 - `Φ` is finite, `Φ = Φ⁺ ∪ -Φ⁺` disjointly, every root has integer coefficients, and
-  `⟨β, β⟩ = 2` for every root.
+  `⟨β, β⟩ = 2` for every root. The dichotomy `Φ = Φ⁺ ∪ -Φ⁺`, and the fact that `s i` permutes the
+  positive roots other than `α i` (the third bullet), are RootSystems §1.5, carried to `B →₀ ℤ` by
+  the comparison map of RootSystems §1.4.
 - For distinct positive roots `β`, `γ`: `⟨β, γ⟩ ∈ {-1, 0, 1}`; `β + γ` is a root exactly when
   `⟨β, γ⟩ = -1`; `β - γ` is a root exactly when `⟨β, γ⟩ = 1`.
 - For `i : B` and `β ∈ Φ⁺` with `β ≠ α i`: `s i • β = β - ⟨α i, β⟩ • α i` is a positive root and
@@ -179,7 +181,8 @@ Let `M` be simply laced of spherical type. Prove the facts on `Φ⁺` that the c
   elements, while the Coxeter group has order `8` and `8` roots: the simply laced hypothesis is
   needed for these conventions.
 
-*Needs:* GarsideTheory §5.1; RootSystems §1.1; RootSystems §1.2; RootSystems §1.4; Mathlib
+*Needs:* GarsideTheory §5.1; RootSystems §1.1; RootSystems §1.2; RootSystems §1.4;
+RootSystems §1.5; Mathlib
 `CoxeterMatrix.A`; Tau Ceti `CoxeterMatrix.integralGramMatrix`,
 `CoxeterSystem.reflectionRepresentation`, `CoxeterSystem.reflectionRoots`,
 `CoxeterSystem.geometricRepresentation_single_pos_iff`, `CoxeterSystem.IsLongest`,
@@ -774,6 +777,8 @@ Birman-Murakami-Wenzl algebra; and consequences of linearity such as residual fi
 - §1.4: `integral_geometric_realization`, the integral form of the geometric representation for an
   integer matrix equal to twice the standard form, which for a simply laced matrix is
   `CoxeterMatrix.integralGramMatrix`.
+- §1.5: every root is positive or negative, and `s i` permutes the positive roots other than
+  `α i`; through the comparison map of §1.4 both hold in `B →₀ ℤ`.
 
 ### From TauCetiRoadmap.NoncongruenceModularForms
 
