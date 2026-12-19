@@ -27,18 +27,20 @@ all `p`, every zero modulo `p` lifts to a zero in `ℤ_p`. With it, Lang's conje
 polynomials over `ℤ` without constant term, whose degrees sum to less than the number of variables,
 have a common nontrivial zero in `ℚ_p` for almost all `p`. The exceptional set of Artin's conjecture is computable from `d`.
 
-The roadmap builds on LogicAndDefinabilityInNumberTheory, which supplies the transfer between
-`ℚ_p` and `𝔽_p((t))` for large `p`; on AxKochenErshov, which supplies the theory of henselian
-fields of residue characteristic `0` and the axioms of `Th(ℚ_p)`, used for the computability of
-the exceptional set; on GeometricMotivicIntegration, which supplies Greenberg's approximation
-theorem; on PadicallyClosedFields, whose fields of `p`-rank `1` inherit
-Artin's conjecture from `ℚ_p`; and on Mathlib's Chevalley–Warning theorem. SchemeAndStackFoundations
-states Tsen's theorem with its consequences for the Brauer group.
+The roadmap builds on QuadraticFormInvariantsPartII, which supplies `C_i` fields for single forms,
+Lang–Nagata and the Tsen–Lang theorem; on LogicAndDefinabilityInNumberTheory, which supplies the
+transfer between `ℚ_p` and `𝔽_p((t))` for large `p`; on AxKochenErshov, which supplies the theory
+of henselian fields of residue characteristic `0` and the axioms of `Th(ℚ_p)`, used for the
+computability of the exceptional set; on GeometricMotivicIntegration, which supplies Greenberg's
+approximation theorem; on PadicallyClosedFields, whose fields of `p`-rank `1` inherit Artin's
+conjecture from `ℚ_p`; and on Mathlib's Chevalley–Warning theorem. SchemeAndStackFoundations states
+Tsen's theorem with its consequences for the Brauer group.
 
-Layer 0 is the theory of `C_i` fields: definitions, systems, finite fields, algebraic extensions
-and the Tsen–Lang theorem. Layer 1 applies Greenberg's approximation theorem to forms and proves
-Lang's theorems on complete discretely valued fields. Layer 2 is Artin's conjecture for almost all `p`, Ax–Kochen's
-lifting theorem, and the computability of the exceptional set.
+Layer 0 extends QuadraticFormInvariantsPartII's theory of `C_i` fields to `C_i(d)` and to systems
+of forms of several degrees: definitions, finite fields, algebraic extensions and norms, and the
+Tsen–Lang theorem for systems. Layer 1 applies Greenberg's approximation theorem to forms and
+proves Lang's theorems on complete discretely valued fields. Layer 2 is Artin's conjecture for
+almost all `p`, Ax–Kochen's lifting theorem, and the computability of the exceptional set.
 
 ## Conventions
 
@@ -48,12 +50,13 @@ lifting theorem, and the computability of the exceptional set.
   `x ≠ 0` and `MvPolynomial.eval x f = 0`. For `d : Fin r → ℕ`, `HasCommonZeros K d n` says that
   every family `f : Fin r → MvPolynomial (Fin n) K` with `f j` a form of degree `d j` has a common
   nontrivial zero.
-- **`C_i`.** `IsCiOfDegree K i d` (Lang's `C_i(d)`) is `HasCommonZeros K ![d] n` for every
-  `n > dⁱ`. `IsCi K i` is `IsCiOfDegree K i d` for every `d ≥ 1`. Degree `0` is excluded, since a
-  nonzero constant has no zero. This is Serre's property `(C_i)` (Serre II.4.5) and Fried–Jarden's
-  `C_i` (Def. 21.2.1, which counts the variables `X₀, …, X_n`).
-- **`C_i` for systems.** `IsCiForSystems K i` is `HasCommonZeros K d n` for every `r`, every
-  `d : Fin r → ℕ` with all `d j ≥ 1`, and every `n > ∑ j, d j ^ i`. It implies `IsCi K i` (the case
+- **`C_i`.** `IsCi i K` is QuadraticFormInvariantsPartII's predicate (§5.1), with its argument
+  order: every form of degree `d ≥ 1` in `n > dⁱ` variables has a nontrivial zero. Degree `0` is
+  excluded, since a nonzero constant has no zero. This is Serre's property `(C_i)` (Serre II.4.5) and
+  Fried–Jarden's `C_i` (Def. 21.2.1, which counts the variables `X₀, …, X_n`). `IsCiOfDegree i d K`
+  (Lang's `C_i(d)`) is `HasCommonZeros K ![d] n` for every `n > dⁱ`.
+- **`C_i` for systems.** `IsCiForSystems i K` is `HasCommonZeros K d n` for every `r`, every
+  `d : Fin r → ℕ` with all `d j ≥ 1`, and every `n > ∑ j, d j ^ i`. It implies `IsCi i K` (the case
   `r = 1`). The sharp bound in Ax–Kochen's Theorem 5 is this property for `i = 2`.
 - **Local fields.** `ℚ_p` is Mathlib's `ℚ_[p]` with `ℤ_[p]` and `PadicInt.toZMod`, and `𝔽_p((t))`
   is `LaurentSeries (ZMod p)`. A *complete discrete valuation ring* is an `R` with
@@ -63,57 +66,44 @@ lifting theorem, and the computability of the exceptional set.
 
 ## Layer 0: C_i fields
 
+QuadraticFormInvariantsPartII Layer 5 owns `C_i` fields for single forms: the predicate `IsCi i K`
+(§5.1), the projective dimension theorem (§5.2), finite fields (§5.3), Lang–Nagata for systems of
+one degree (§5.4), algebraic extensions (§5.5) and the Tsen–Lang theorem (§5.6). This layer adds
+`C_i(d)`, the property for systems of several degrees, and norms over `C_1` fields.
+
 ### 0.1 Definitions and first properties
 
-`HasCommonZeros`, `IsCiOfDegree`, `IsCi`, `IsCiForSystems` as in the conventions. API:
+`IsCi i K` is QuadraticFormInvariantsPartII's `IsCi` (§5.1), with its monotonicity in `i` and
+`IsCi 0 K ↔ IsAlgClosed K`. `HasCommonZeros`, `IsCiOfDegree` and `IsCiForSystems` are defined here,
+as in the conventions. API:
 
-- `IsCi K i → IsCi K j` for `i ≤ j`, and the same for systems (Fried–Jarden Def. 21.2.1);
+- `IsCi i K ↔ ∀ d ≥ 1, IsCiOfDegree i d K`, by unfolding;
+- `IsCiForSystems i K → IsCi i K` (the case `r = 1`), and `IsCiForSystems i K → IsCiForSystems j K`
+  for `i ≤ j`, since `d_jⁱ ≤ d_jʲ` (Fried–Jarden Def. 21.2.1);
 - the properties are invariant under ring isomorphism, and adding variables preserves a common
-  nontrivial zero: `HasCommonZeros K d n → HasCommonZeros K d m` for `n ≤ m`. So `IsCiOfDegree K i d`
+  nontrivial zero: `HasCommonZeros K d n → HasCommonZeros K d m` for `n ≤ m`. So `IsCiOfDegree i d K`
   holds as soon as forms in `dⁱ + 1` variables have nontrivial zeros;
-- `IsCi K 0 ↔ IsAlgClosed K` (Fried–Jarden Ex. 21.2.2; Serre II.4.5): for `→`, a monic `g` of degree
-  `d ≥ 1` gives the form `Y^d g(X/Y)` in two variables, whose nontrivial zero has `Y ≠ 0`;
-- *Algebraically closed fields are `C_0` for systems*: `r` forms of positive degree in `n > r`
-  variables over an algebraically closed field have a common nontrivial zero. Their ideal is
-  homogeneous, of height at most `r` by Krull's height theorem, and `MvPolynomial (Fin n) K` has
-  dimension `n`, so it lies in a homogeneous prime other than the irrelevant ideal, and the
-  Nullstellensatz gives a nonzero point;
-- *Normic forms*: if `K` is not algebraically closed, then for every `e₀` there is a form of degree
-  `e > e₀` in `e` variables whose only zero is `0`. For `L/K` of degree `l > 1` with basis
-  `w₁, …, w_l`, the norm `N_{L/K}(∑ X_k w_k)` (Mathlib `Algebra.norm`) is such a form of degree `l`.
-  Substituting the form into itself, in `l` disjoint blocks of variables, gives degree `l²`, and so on
-  (Fried–Jarden Lem. 21.2.10, whose Galois form is not needed here).
+- *Algebraically closed fields are `C_0` for systems*: `∑ d_j⁰ = r`, so this is the projective
+  dimension theorem of QuadraticFormInvariantsPartII §5.2, that `r` forms of positive degree in
+  `n > r` variables over an algebraically closed field have a common nontrivial zero.
 
-*Needs:* Mathlib `MvPolynomial.IsHomogeneous`, `IsAlgClosed`, `Algebra.norm`,
-`Ideal.height_le_spanRank`, `MvPolynomial.ringKrullDim_of_isNoetherianRing`,
-`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`.
+*Needs:* QuadraticFormInvariantsPartII §§5.1–5.2; Mathlib `MvPolynomial.IsHomogeneous`,
+`MvPolynomial.eval`.
 
 **Checks.**
 
-- `ℝ` is `C_i` for no `i`: `x₁² + ⋯ + x_n²` has no nontrivial zero for any `n`.
 - `ℚ_p` is not `C_1`: the quaternary quadratic form `x² − u y² − p z² + u p w²`, `p` odd and
   `u ∈ ℤ` a non-square modulo `p`, and `x² + y² + z² + w²` for `p = 2`, have no nontrivial zero
   over `ℚ_p`, and `4 > 2`. These are the reduced norms of the quaternion division algebra.
 - `𝔽_q` is not `C_0`: `x² − c y²` with `c` a non-square of `𝔽_q`, `q` odd, and
   `x² + x y + c y²` with `X² + X + c` irreducible, `q` even, has no nontrivial zero.
 
-### 0.2 Systems of forms of one degree
-
-*Lang–Nagata for systems* (Fried–Jarden Lem. 21.2.11): if `K` is `C_i` and `f₁, …, f_r` are forms
-over `K` of degree `d ≥ 1` in `n > r·dⁱ` variables, then they have a common nontrivial zero. If `K`
-is algebraically closed this is 0.1. Otherwise take a normic form `h` (0.1) of degree `e > r` large enough for the source's
-inequality (4), substitute `f₁(X₁), …, f_r(X₁), f₁(X₂), …` for its variables, and iterate. The `k`-th iterate has
-degree `dᵏe` in `n_k` variables with `n_k > (dᵏe)ⁱ` for large `k`, by the estimate (5)–(6) of the
-source, and its nontrivial zeros give common zeros of the `f_j`.
-
-*Needs:* §0.1.
-
-### 0.3 Finite fields
+### 0.2 Finite fields
 
 *Chevalley–Warning*: a finite field is `C_1` for systems (Fried–Jarden Lem. 21.2.3,
 Prop. 21.2.4; Serre II.3.3(a)). For forms `f_j` of degrees `d_j ≥ 1` with `∑ d_j < n`, Mathlib's
 `char_dvd_card_solutions_of_sum_lt` makes the number of common zeros divisible by the
-characteristic, and `0` is one of them.
+characteristic, and `0` is one of them. The case of one form is QuadraticFormInvariantsPartII §5.3.
 
 *Needs:* Mathlib `char_dvd_card_solutions_of_sum_lt`; §0.1.
 
@@ -124,41 +114,42 @@ characteristic, and `0` is one of them.
 - For `d = 2`, `n = 3` this agrees with Tau Ceti's `QuadraticForm.not_anisotropic_of_finite`: a
   quadratic form in three variables over a finite field is isotropic.
 
-### 0.4 Algebraic extensions and norms
+### 0.3 Algebraic extensions and norms
 
-- *Algebraic extensions* (Serre II.3.2 Prop. 8(a) for `i = 1`, II.4.5(a) in general; Fried–Jarden
-  Prop. 21.2.12, Part B): an algebraic extension of a `C_i` field is `C_i`, and an algebraic extension of a field
-  that is `C_i` for systems is `C_i` for systems. A form has finitely many coefficients, so it
-  suffices that `L/K` is finite, of degree `e` with basis `w₁, …, w_e`. Writing each variable as
-  `∑ Z_k w_k` turns a form of degree `d` in `n` variables over `L` into `e` forms of degree `d` in `n e`
-  variables over `K`. For a single form this is §0.2 with `r = e`; for systems the forms of all the
-  `f_j` together number `e` per `j`, and `e ∑ d_j^i < n e`.
+- *Algebraic extensions, for systems* (Fried–Jarden Prop. 21.2.12, Part B; Serre II.4.5(a) for
+  single forms): an algebraic extension of a field that is `C_i` for systems is `C_i` for systems.
+  For single forms this is QuadraticFormInvariantsPartII §5.5. A system has finitely many
+  coefficients, so it suffices that `L/K` is finite, of degree `e` with basis `w₁, …, w_e`. Writing
+  each variable as `∑ Z_k w_k` turns a form of degree `d_j` in `n` variables over `L` into `e` forms
+  of degree `d_j` in `n e` variables over `K`. The forms coming from all the `f_j` number `e` per `j`,
+  and `e ∑ d_j^i < n e`, so the hypothesis on systems applies directly.
 - *Norms* (Serre II.3.2 Prop. 8(b)): if `K` is algebraic over a `C_1` field and `L/K` is finite, then
-  `Algebra.norm K : L → K` maps `Lˣ` onto `Kˣ`. For `a ∈ Kˣ` and `[L : K] = d`, the form
-  `N_{L/K}(x) − a x₀ᵈ` in `d + 1` variables has a nontrivial zero, and `x₀ ≠ 0` there.
+  `Algebra.norm K : L → K` maps `Lˣ` onto `Kˣ`. `K` is `C_1` by QuadraticFormInvariantsPartII §5.5.
+  For `a ∈ Kˣ` and `[L : K] = d`, the form `N_{L/K}(x) − a x₀ᵈ` in `d + 1` variables has a nontrivial
+  zero, and `x₀ ≠ 0` there.
 
-*Needs:* Mathlib `Algebra.IsAlgebraic`, `Algebra.norm`, `Module.finrank`; §§0.1–0.2.
+*Needs:* QuadraticFormInvariantsPartII §5.5; Mathlib `Algebra.IsAlgebraic`, `Algebra.norm`,
+`Module.finrank`; §0.1.
 
-### 0.5 The Tsen–Lang theorem
+### 0.4 The Tsen–Lang theorem for systems
 
-*Tsen–Lang* (Fried–Jarden Prop. 21.2.12; Serre II.4.5(b), Lang 1952 completed by Nagata 1957): if
-`K` is `C_i` and `L/K` has transcendence degree `j`, then `L` is `C_{i+j}`. The same holds with "`C_i`
-for systems" throughout. `L` is algebraic over `K(x₁, …, x_j)` for a transcendence basis (Mathlib
-`IsTranscendenceBasis`), so by §0.4 it suffices that `K(t)` is `C_{i+1}`. Clear denominators so the
-form `f` of degree `d` in `n > d^{i+1}` variables has coefficients in `K[t]` of degree at most `ρ`.
-Substitute `x_m = ∑_{k ≤ s} Y_{m k} tᵏ` and compare coefficients of powers of `t`. This gives
-`d s + ρ + 1` forms of degree `d` over `K` in `n(s + 1)` variables, and for large `s`,
-`n(s + 1) > (d s + ρ + 1)·dⁱ`, so §0.2 applies. For systems, the forms coming from `f_j` number
-`d_j s + ρ + 1`, and `n(s + 1) > s ∑ d_j^{i+1} + (ρ + 1) ∑ d_j^i` once `s ≥ (ρ + 1) ∑ d_j^i`, so the
-hypothesis on systems applies directly.
+*Tsen–Lang for systems* (the systems form of Fried–Jarden Prop. 21.2.12): if `K` is `C_i` for
+systems and `L/K` has transcendence degree `j`, then `L` is `C_{i+j}` for systems. For single forms
+this is QuadraticFormInvariantsPartII §5.6 (Serre II.4.5(b), Lang 1952 completed by Nagata 1957).
+`L` is algebraic over `K(x₁, …, x_j)` for a transcendence basis (Mathlib `IsTranscendenceBasis`), so
+by §0.3 it suffices that `K(t)` is `C_{i+1}` for systems. Clear denominators so that the forms
+`f_j` of degrees `d_j` in `n > ∑ d_j^{i+1}` variables have coefficients in `K[t]` of degree at most
+`ρ`. Substitute `x_m = ∑_{k ≤ s} Y_{m k} tᵏ` and compare coefficients of powers of `t`. The forms
+coming from `f_j` number `d_j s + ρ + 1`, all of degree `d_j` over `K`, in `n(s + 1)` variables, and
+`n(s + 1) > s ∑ d_j^{i+1} + (ρ + 1) ∑ d_j^i` once `s ≥ (ρ + 1) ∑ d_j^i`, so the hypothesis on systems
+applies directly.
 
-- *Tsen's theorem*: a field of transcendence degree `1` over an algebraically closed field is
-  `C_1`, and it is `C_1` for systems (the case `i = 0` with §0.1). Its `C_1` statement is
-  SchemeAndStackFoundations §2.16 (`tsen_theorem`), obtained here as a corollary of Tsen–Lang.
-- *Lang–Nagata*: a field of transcendence degree `j` over an algebraically closed field is `C_j`;
-  `𝔽_q(t₁, …, t_j)` and its algebraic extensions are `C_{j+1}` for systems.
+- *Tsen's theorem for systems*: a field of transcendence degree `1` over an algebraically closed
+  field is `C_1` for systems (the case `i = 0` with §0.1). Its `C_1` statement is
+  SchemeAndStackFoundations §2.16 (`tsen_theorem`) and a case of QuadraticFormInvariantsPartII §5.6.
+- `𝔽_q(t₁, …, t_j)` and its algebraic extensions are `C_{j+1}` for systems (§0.2).
 
-*Needs:* Mathlib `IsTranscendenceBasis`, `RatFunc`, `Polynomial`; §§0.1–0.4.
+*Needs:* Mathlib `IsTranscendenceBasis`, `RatFunc`, `Polynomial`; §§0.1–0.3.
 
 **Checks.**
 
@@ -196,17 +187,19 @@ subscheme of projective space over `R` cut out by forms, as the proof of his Thm
 
 *Greenberg's Theorem 2* (p.62): if `k` is `C_i`, then `k((t))` is `C_{i+1}`. The same holds for
 systems. A form, or a system, over `k((t))` may be taken over `k[[t]]`. Its truncation modulo `tᵛ`
-has coefficients in `k[t]`, and `k(t)` is `C_{i+1}` (for systems) by §0.5. Clearing a power of `t`
-from a nontrivial zero over `k[t]` gives one with a coordinate not divisible by `t`. That is a zero
+has coefficients in `k[t]`, and `k(t)` is `C_{i+1}` by QuadraticFormInvariantsPartII §5.6, and
+`C_{i+1}` for systems by §0.4. Clearing a power of `t` from a nontrivial zero over `k[t]` gives one
+with a coordinate not divisible by `t`. That is a zero
 modulo `tᵛ` with a unit coordinate, and §1.1 gives one over `k[[t]]`. Lang did the cases `k` finite
 and `k` algebraically closed (Greenberg p.62). For `k` of characteristic `0` the statement is also
 Ax–Kochen III's Lemma (p.444), through the henselization of `k(t)`.
 
 - `𝔽_q((t))` is `C_2` for systems: every system of forms of degrees `d₁, …, d_r ≥ 1` in
-  `n > ∑ d_j²` variables has a common nontrivial zero (§0.3).
+  `n > ∑ d_j²` variables has a common nontrivial zero (§0.2).
 - `k((t))` is `C_1` for systems when `k` is algebraically closed.
 
-*Needs:* Mathlib `LaurentSeries`, `PowerSeries`; §§0.3, 0.5 and 1.1.
+*Needs:* QuadraticFormInvariantsPartII §5.6; Mathlib `LaurentSeries`, `PowerSeries`; §§0.2, 0.4 and
+1.1.
 
 **Checks.**
 
@@ -218,12 +211,17 @@ Ax–Kochen III's Lemma (p.444), through the henselization of `k(t)`.
 
 *Lang's theorem* (Lang 1952; Serre II.3.3(c)): for `k` algebraically closed of characteristic `p`,
 the fraction field of Mathlib's `WittVector p k` is `C_1`, and so is every finite extension of it
-(§0.4). The route is Greenberg's Note 1 (p.62). For a form `f` of degree `d` in `n > d` variables over
-`W(k)`, Lang's argument gives a zero modulo `pᵛ` with a unit coordinate for every `ν`. §1.1 then
-lifts it to `W(k)`. The equal-characteristic analogue is §1.2 with `i = 0`.
+(QuadraticFormInvariantsPartII §5.5). The route is Greenberg's Note 1 (p.62), in two steps.
 
-*Needs:* Mathlib `WittVector`, `WittVector.isDiscreteValuationRing`, `FractionRing`; §§0.4 and
-1.1.
+- For a form `f` of degree `d` in `n > d` variables over `W(k)`, there is for every `ν` a zero of
+  `f` modulo `pᵛ` with a unit coordinate. This step is Lang 1952, p.384, cited by its locator alone:
+  Greenberg's Note 1 gives no more than the reference, and the page was not read for this roadmap.
+- §1.1 lifts these approximate zeros to a zero over `W(k)` with a unit coordinate.
+
+The equal-characteristic analogue is §1.2 with `i = 0`.
+
+*Needs:* QuadraticFormInvariantsPartII §5.5; Mathlib `WittVector`,
+`WittVector.isDiscreteValuationRing`, `FractionRing`; §1.1.
 
 **Checks.**
 
@@ -304,7 +302,7 @@ every `d ≥ 1` and every prime `p`, `ℚ_p` fails to be `C_2(d)` exactly when `
   `q ≠ 0` for the primes `q ≤ m`; it is computable from `m`. `T` is `T₀` with all the `α_m`, so by
   compactness (Mathlib `models_iff_finset_models`) `T₀ ⊨ α_m → σ(![d], d² + 1)` for some `m`. One
   enumeration of the consequences of `T₀` (SaturationAndQuantifierElimination §4.2) finds such an
-  `m`. `ℚ_p` is a model of `T₀` and `α_m` for `p > m`, by §0.3, so `ℚ_p` is `C_2(d)` for `p > m`.
+  `m`. `ℚ_p` is a model of `T₀` and `α_m` for `p > m`, by §0.2, so `ℚ_p` is `C_2(d)` for `p > m`.
 - For `p ≤ m`, decide `ℚ_p ⊨ σ(![d], d² + 1)`. Let `β_p` say that `p ≠ 0`, that the residue field
   has `p` elements, and that `p` generates the maximal ideal; it is computable from `p`. By
   AxKochenErshov §6.1 the models of `T₀` and `β_p` are the valued fields elementarily equivalent to
@@ -313,7 +311,7 @@ every `d ≥ 1` and every prime `p`, `ℚ_p` fails to be `C_2(d)` exactly when `
   fails.
 
 *Needs:* AxKochenErshov §§0.2, 5.3, 6.1; SaturationAndQuantifierElimination §§3.3, 4.2;
-Mathlib `Computable`, `FirstOrder.Language.Theory.models_iff_finset_models`; §§0.3, 1.2 and 2.1.
+Mathlib `Computable`, `FirstOrder.Language.Theory.models_iff_finset_models`; §§0.2, 1.2 and 2.1.
 
 **Checks.**
 
@@ -333,21 +331,25 @@ Mathlib `Computable`, `FirstOrder.Language.Theory.models_iff_finset_models`; §�
 
 ## Scope and ownership
 
-This roadmap owns: the definitions of `C_i` fields, `C_i(d)` and `C_i` for systems; normic forms;
-Lang–Nagata for systems of one degree; Chevalley's theorem as a `C_1` statement; algebraic
-extensions and norms of `C_1` fields; the Tsen–Lang theorem, for single forms and for systems;
-the consequence of Greenberg's approximation theorem for forms over complete discrete valuation
-rings; `C_i` of
+This roadmap owns: the definitions of `C_i(d)` and of `C_i` for systems of several degrees;
+Chevalley–Warning as "finite fields are `C_1` for systems"; algebraic extensions of fields that are
+`C_i` for systems, and norms over `C_1` fields; the Tsen–Lang theorem for systems; the consequence
+of Greenberg's approximation theorem for forms over complete discrete valuation rings; `C_i` of
 power series fields and Lang's theorem for `W(k)`; Artin's conjecture for almost all `p`, over
 `ℚ_p` and over completions of a number field; Ax–Kochen's lifting theorem and Lang's conjecture; and
 the computability of the exceptional set.
 
 Boundaries:
 
+- **QuadraticFormInvariantsPartII** Layer 5 owns `C_i` fields for single forms: the predicate
+  `IsCi` (§5.1, with monotonicity and `C_0`), the projective dimension theorem (§5.2), finite
+  fields (§5.3), Lang–Nagata for systems of one degree with normic forms (§5.4), algebraic
+  extensions (§5.5) and the Tsen–Lang theorem (§5.6). Layer 0 here adds the forms for systems of
+  several degrees and does not restate these.
 - **SchemeAndStackFoundations** §2.16 owns Tsen's theorem as a statement about function fields of
-  curves, with `Br(K) = 0` and the vanishing of `H^q(G_K, K^{s×})` for `q ≥ 2`. §0.5 here contains
-  its `C_1` statement (`tsen_theorem`) as a corollary of Tsen–Lang, the case `i = 0`, `j = 1`.
-  The consequences of `C_1` for Brauer groups and Galois cohomology are not restated here.
+  curves, with `Br(K) = 0` and the vanishing of `H^q(G_K, K^{s×})` for `q ≥ 2`. §0.4 here states
+  only the form for systems. The consequences of `C_1` for Brauer groups and Galois cohomology are
+  not restated here.
 - **LogicAndDefinabilityInNumberTheory** owns the Denef–Pas language and the transfer between
   `ℚ_p`, or a finite extension of a completion of a number field, and the power series field over
   its residue field, for large residue characteristic (§1.5).
@@ -361,6 +363,13 @@ Boundaries:
 - Mathlib owns Chevalley–Warning (`char_dvd_card_solutions_of_sum_lt`).
 
 ## Exact supplier contracts
+
+### From QuadraticFormInvariantsPartII
+
+§5.1: `IsCi i F`, monotone in `i`, and `IsCi 0 F ↔ IsAlgClosed F`. §5.2: over an algebraically
+closed field, `r` forms of positive degree in more than `r` variables have a common nontrivial zero.
+§5.3: finite fields are `C_1`. §5.5: an algebraic extension of a `C_i` field is `C_i`. §5.6
+(`IsCi.of_trdeg`): an extension of transcendence degree `t` of a `C_i` field is `C_{i+t}`.
 
 ### From LogicAndDefinabilityInNumberTheory
 
@@ -401,8 +410,7 @@ such that every zero modulo `tᵛ`, `ν ≥ N`, lies within `t^{⌊ν/c⌋ − s
 
 `MvPolynomial.IsHomogeneous`, `MvPolynomial.eval`, `MvPolynomial.rename`, `char_dvd_card_solutions_of_sum_lt`,
 `IsAlgClosed`, `Algebra.norm`, `Algebra.IsAlgebraic`, `IsTranscendenceBasis`, `RatFunc`,
-`Ideal.height_le_spanRank`, `MvPolynomial.ringKrullDim_of_isNoetherianRing`,
-`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`, `IsDiscreteValuationRing`, `IsAdicComplete`,
+`IsDiscreteValuationRing`, `IsAdicComplete`,
 `PowerSeries`, `LaurentSeries`,
 `WittVector`, `Padic`, `PadicInt`, `PadicInt.toZMod`, `FirstOrder.Language.ring`,
 `FirstOrder.Ring.CompatibleRing`, `FirstOrder.Language.Theory.models_iff_finset_models`,
@@ -417,7 +425,7 @@ such that every zero modulo `tᵛ`, `ν ≥ N`, lies within `t^{⌊ν/c⌋ − s
 - M. J. Greenberg, Rational points in henselian discrete valuation rings, *Publ. Math. IHÉS* 31
   (1966), 59–64. Cited: Thm. 1, Cors. 1–2 (p.59), Thm. 2 and its proof, Note 1 (p.62).
 - M. D. Fried and M. Jarden, *Field Arithmetic*, 3rd ed., Ergebnisse 11, Springer, 2008. Cited:
-  §21.2, Def. 21.2.1, Ex. 21.2.2, Lem. 21.2.3, Prop. 21.2.4, Lems. 21.2.10–21.2.11,
+  §21.2, Def. 21.2.1, Lem. 21.2.3, Prop. 21.2.4,
   Prop. 21.2.12 (pp.455–459).
 - J.-P. Serre, *Cohomologie galoisienne*, 5th ed., LNM 5, Springer, 1994. Cited: II.3.2 Prop. 8
   (p.89), II.3.3(a)–(c) (p.90), II.4.5 (pp.97–98).
