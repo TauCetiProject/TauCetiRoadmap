@@ -763,12 +763,18 @@ Prove:
   `ℤ`-modules, and likewise for `V_A(λ)`, `L(λ)` and `𝓛_ℤ(λ)`. Hence each `G(b)` lies in `f_A` (the
   lift over `A` lies in `f_(A_ℚ) ∩ L(∞) ∩ L(∞)‾` and is congruent to `b`, so it is the `G(b)` of
   5.3), `{G(b)}` is an `A`-basis of `f_A`, the nonzero `G_λ(b)` form an `A`-basis of `V_A(λ)`, and,
-  by the third item, the kernel of `f_A → V_A(λ)` is the `A`-span of `{G(b) : π_λ(b) = 0}`. Route:
-  Kashiwara's induction on the height of `ν` (Kashiwara 1991, §7.2–7.5: the statements (G.1)–(G.3),
-  Lemmas 7.1.1, 7.3.4, 7.5.1 and 7.5.2, Corollary 7.4.2), which Kashiwara states over `ℚ[q, q⁻¹]`,
-  run with the `A`-forms in place of the `ℚ[q, q⁻¹]`-forms; `lie-lean` carries out this induction
-  over `ℤ[v, v⁻¹]` (Provenance). Lean, for `V_A(λ)`: `exists_integralBasis_irreducible`. The
-  description of the kernel as `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)` over `A` is 6.3, in finite type;
+  by the third item, the kernel of `f_A → V_A(λ)` is the `A`-span of `{G(b) : π_λ(b) = 0}`. Moreover
+  `Σ_(k≥n) f_A θᵢ^(k) = ⊕_(εᵢ(b*)≥n) A G(b)` for every `i` and `n`, so the kernel equals
+  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: Kashiwara 1991 works over `ℤ[q, q⁻¹]` throughout §§6–7. The
+  image `ℤB(∞)` is §6.1: (6.1.3), (6.1.6)–(6.1.7) and Proposition 6.1.1(i), from the integrality of
+  the form, (6.1.9)–(6.1.11); `ℤB(λ)` is the remark after (6.1.17). The isomorphisms are the
+  statements (G_l.1)–(G_l.3) of §7.2, proved by induction on the height (Lemmas 7.1.1 and 7.1.2 of
+  §7.1, Lemmas 7.3.1 and 7.3.4, Proposition 7.4.1, Corollary 7.4.2, Lemmas 7.5.1 and 7.5.2), and the
+  `A`-bases are Theorem 7 with `n = 0`, that is (7.3.2), (7.3.4) and (7.5.6). The kernel: Theorem
+  7(i) with (6.1.5) gives `Σ_(k≥n) θᵢ^(k) f_A = ⊕_(εᵢ(b)≥n) A G(b)`; apply `*` and `G(b)* = G(b*)`,
+  and use that `π_λ(b) = 0` if and only if `εᵢ(b*) > ⟨λ, hᵢ⟩` for some `i` (Saito Lemma 3.4.1).
+  `lie-lean` formalizes this induction over `ℤ[v, v⁻¹]` (Provenance). Lean, for `V_A(λ)`:
+  `exists_integralBasis_irreducible`;
 - the string property: `fᵢG(b) = [εᵢ(b) + 1]ᵢG(f̃ᵢb) + Σ F^i_(b,b')G(b')` over `b'` with
   `εᵢ(b') ≥ εᵢ(b) + 2`, and the dual formula for `eᵢ` on `G_λ` (Banff Lemma 12.1);
   `fᵢ^m V(λ) = ⊕_(εᵢ(b)≥m) ℚ(v)G_λ(b)` and `eᵢ^m V(λ) = ⊕_(φᵢ(b)≥m) ℚ(v)G_λ(b)` (Banff
@@ -829,7 +835,7 @@ QuantumEnvelopingAlgebras 1.0.
 - Rank one: `(θ^(n), θ^(n))_L = Π_(s=1)^n (1 − vᵢ^(−2s))⁻¹ ∈ 1 + v⁻¹ℤ[[v⁻¹]]`, while
   `(θⁿ, θⁿ)_L = ([n]ᵢ!)²(θ^(n), θ^(n))_L` has leading term `vᵢ^(n(n−1))` for `n ≥ 2`; almost
   orthonormality picks `θ^(n)`, not `θⁿ`.
-- Negative control: over `A_ℚ` the characterization of 6.3 fails. In `A₂`, degree `α₁ + α₂`, the
+- Negative control: over `A_ℚ` the characterization above fails. In `A₂`, degree `α₁ + α₂`, the
   element `x = (3θ₁θ₂ + 4θ₂θ₁)/5` of `f_(A_ℚ)` is bar-invariant with
   `(x, x)_L ∈ (9 + 16)/25 + v⁻¹ℚ[[v⁻¹]] = 1 + v⁻¹ℚ[[v⁻¹]]`, and is not `±G(b)`; integrality over
   `ℤ` is what excludes it.
@@ -961,8 +967,8 @@ every interval is finite. Put `𝓛_ℤ = f_A ∩ L(∞)`, and let `i ↦ i*` be
   of Kashiwara's induction; what it adds is the unitriangularity and the description of `𝓛_ℤ`.
 - **Weyl lattices.** `{G_λ(b)}` is an `A`-basis of `V_A(λ)`, so `V_A(λ)` is free over `A` in each
   weight; the kernel of `f_A → V_A(λ)` is the `A`-span of `{G(b) : π_λ(b) = 0}`, and equals
-  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: the first two statements are 5.5 (and also follow from the
-  `A_ℚ` statements of 5.5 and the `A`-basis above); for the third, if `π_λ(b) = 0` then
+  `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: all three are 5.5; in finite type they also follow from the
+  `A_ℚ` statements of 5.5 and the `A`-basis above, the third as follows: if `π_λ(b) = 0` then
   `εᵢ(b*) > ⟨λ, hᵢ⟩` for some `i` (5.5; Saito Lemma 3.4.1); for `𝐢` with `i₁ = i`, `εᵢ(b_𝐢(c)) = c₁`
   (6.2: `x_𝐢^(c) = θᵢ^(c₁)y` with `e'ᵢy = 0`), so `G(b*)` lies in `Σ_(m>⟨λ,hᵢ⟩) θᵢ^(m)f_A` by
   unitriangularity, and `*` gives `G(b) ∈ Σ_m f_A θᵢ^(m)`.
@@ -1066,11 +1072,13 @@ in Lusztig's normalization, with its grading variable equal to `v⁻¹`, and con
 - **3.2:** `π_λ` and its kernel.
 - **5.2:** `f_A`, `V_A(λ) = U⁻_A u_λ`, and the stability of `V_A(λ)` under the `Eᵢ^(n)`,
   `Fᵢ^(n)` and `K_y`, for every symmetrizable datum.
-- **5.5–5.6:** for every symmetrizable datum, the `A`-bases `{G(b)}` of `f_A` and
-  `{G(b)⁻u_λ ≠ 0}` of `V_A(λ)`, the kernel of `U⁻_A → V_A(λ)`, and Lusztig's characterization of
-  the canonical basis, which the comparison of indecomposable projectives with canonical bases, in
-  roadmaps after KLRAlgebras, needs in affine type.
 - **6.4:** in finite type, the identification of `V_A(λ)` with QuantumEnvelopingAlgebras 4.1's.
+
+**Comparison with canonical bases.** GeometricKLRAlgebras (its §3.6 and Layer 6) and
+CyclotomicHeckeAlgebras, both in review, consume 5.5–5.6 for every symmetrizable datum: the
+`A`-bases `{G(b)}` of `f_A` and `{G(b)⁻u_λ ≠ 0}` of `V_A(λ)`, the kernel of `U⁻_A → V_A(λ)`, and
+Lusztig's characterization of the canonical basis, which the comparison of indecomposable
+projectives with canonical bases needs in affine type.
 
 ## Provenance: existing formalizations outside Tau Ceti
 
@@ -1083,16 +1091,17 @@ loop after Hong–Kang, §5.3, with a separate errata file for the printed proof
 of 3.5), of 4.2 (the crystal of `V(λ)` is Littelmann's path crystal, after Kashiwara 1996), of
 Layer 5 (Kashiwara's global bases over `ℚ(v)` and Lusztig's canonical bases, with integral forms
 over `ℤ[v, v⁻¹]`) and of 6.2–6.3 (PBW bases in finite type). In particular its `negGlobalAt` and
-`hwGlobalAt` carry out the induction of Kashiwara 1991, §7, over `ℤ[v, v⁻¹]` for every Cartan datum
-with finite index set (the route of 5.5), with the integrality of crystal coordinates as
-`exists_integer_crystal_residue_coordinates`, and its `integralCanonicalBasis` is the canonical
-basis as an `𝒜`-basis of `𝒜f`. Its conventions differ: crystal
-lattices are at `v = ∞`, with Lusztig's coproduct, so its statements are compared with the targets
-here through the dictionary of 5.4 and the Lusztig-normalization item of 6.3. Its README lists no
-counterpart of signed modules (1.5), Joseph's closed families (4.1), Saito's operators on modules
-(6.1) or the comparison at `v = 1` (6.4). It is not a dependency: nothing is imported from it, a
-statement read there is compared with the target here before it is used, adaptation is agreed with
-its maintainers first, and adapted code keeps its Apache-2.0 notices.
+`hwGlobalAt` carry out the induction of Kashiwara 1991, §7, over `ℤ[v, v⁻¹]` (the route of 5.5):
+`negGlobalAt` for every Cartan datum with finite index set, through its extended root datum, and
+`hwGlobalAt` for root data with fundamental weights. The integrality of crystal coordinates,
+Kashiwara 1991 Proposition 6.1.1, is its `exists_integer_crystal_residue_coordinates`, and its
+`integralCanonicalBasis` is the canonical basis as an `𝒜`-basis of `𝒜f`. Its conventions differ:
+crystal lattices are at `v = ∞`, with Lusztig's coproduct, so its statements are compared with the
+targets here through the dictionary of 5.4 and the Lusztig-normalization item of 6.3. Its README
+lists no counterpart of signed modules (1.5), Joseph's closed families (4.1), Saito's operators on
+modules (6.1) or the comparison at `v = 1` (6.4). It is not a dependency: nothing is imported from
+it, a statement read there is compared with the target here before it is used, adaptation is agreed
+with its maintainers first, and adapted code keeps its Apache-2.0 notices.
 
 ## Scope and ownership
 
@@ -1258,8 +1267,8 @@ Read for this roadmap:
 Cited by locator:
 
 - M. Kashiwara, *On crystal bases of the q-analogue of universal enveloping algebras*, Duke Math.
-  J. 63 (1991), 465–516: §§2–7 (the grand loop, polarizations, global bases over `ℚ[q, q⁻¹]`;
-  5.5 runs the induction of §7 over `ℤ[q, q⁻¹]`).
+  J. 63 (1991), 465–516: §§2–7 (the grand loop, polarizations, global bases over `ℤ[q, q⁻¹]`,
+  Theorems 6 and 7).
 - M. Kashiwara, *Crystal bases of modified quantized enveloping algebra*, Duke Math. J. 73 (1994),
   383–413: crystal bases of the modified algebra `U̇` (Scope and ownership).
 - G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993:

@@ -522,10 +522,11 @@ theorem isBalancedTriple_irreducible (lam : X) (hlam : IsDominant D lam)
         IsBalancedTriple VQ (crystalLattice D lam fT) Linf := by
   sorry
 
-/-- **Integrality of the global basis of `V(λ)`** (5.5; Kashiwara 1991, §7, run over `ℤ[v, v⁻¹]`):
-for every symmetrizable datum, the Weyl lattice `V_A(λ) = U⁻_A u_λ` (the `ℤ[v, v⁻¹]`-span of all
-`fᵢ`-divided-power words on `u_λ`) has an `A`-basis of `β`-invariant vectors of the crystal lattice
-`L(λ)`: the nonzero `G_λ(b)`. -/
+/-- **Integrality of the global basis of `V(λ)`** (5.5; Kashiwara 1991, §7 and Theorem 7 with
+`n = 0`, over `ℤ[q, q⁻¹]`): for every symmetrizable datum, the Weyl lattice `V_A(λ) = U⁻_A u_λ` (the
+`ℤ[v, v⁻¹]`-span of all `fᵢ`-divided-power words on `u_λ`) has an `A`-basis of `β`-invariant
+vectors of the crystal lattice `L(λ)`, each congruent modulo `vL(λ)` to a Kashiwara-operator word
+on `u_λ`: the nonzero `G_λ(b)`. -/
 theorem exists_integralBasis_irreducible (lam : X) (hlam : IsDominant D lam)
     (eT fT : ι → Module.End (RatFunc ℚ) (IrreducibleIntegrable D v lam))
     (hop : ∀ i, IsKashiwaraOperators D v (IrreducibleIntegrable D v lam) i (eT i) (fT i))
@@ -538,7 +539,9 @@ theorem exists_integralBasis_irreducible (lam : X) (hlam : IsDominant D lam)
       Submodule.span laurentZ (Set.range G) = Submodule.span laurentZ {m | ∃ (w : List (ι × ℕ)),
         m = (w.map (fun p => dividedPower (v ^ D.symmetrizer p.1) (kF D v p.1) p.2)).prod •
           highestVector D lam} ∧
-      ∀ k, G k ∈ crystalLattice D lam fT ∧ β (G k) = G k := by
+      ∀ k, G k ∈ crystalLattice D lam fT ∧ β (G k) = G k ∧
+        ∃ w : List ι, G k - (w.map fT).prod (highestVector D lam) ∈
+          (Ideal.span {vA₀} : Ideal A₀) • crystalLattice D lam fT := by
   sorry
 
 end CrystalBasis
