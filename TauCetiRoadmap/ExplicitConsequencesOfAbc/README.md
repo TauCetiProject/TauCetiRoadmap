@@ -33,7 +33,7 @@ How it sits in Tau Ceti. EllipticCurves supplies minimal models, Tate's algorith
 - **The Faltings height.** h_Fal(E/F) is the Faltings height of ArakelovGeometryAndAbelianHeights §3.1. EllipticCurvePeriodsAndModularParametrizations §5.2 writes it for every equation W as (1/d)·(−(1/12)·log(abs(N_(F/ℚ) Δ)/N(𝔇)) − (1/2)·Σ_σ log covol Λ_σ(W)), where 𝔇 is the minimal discriminant ideal and Λ_σ(W) is the period lattice of σW (Tau Ceti `WeierstrassCurve.periodLattice`, covolume Mathlib `ZLattice.covolume`). This lattice expression is what Layers 7 and 10 bound.
 - **Names.** The quantity n(W) = δ(W) + h_∞(j) of 5.1 has no name here. EllipticCurves Layer 8 uses "naive height" for another quantity, the height of the minimal pair. The predicate N is called "the predicate with the discriminant outside the bracket". It is not a relative statement over an extension L/K.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of the supplier roadmaps and earlier sections, with one exception: the one-field statement of 3.3 is the source's theorem, and 3.3 outlines its induction, saying what each of the functions q₁, …, q₁₅ of 3.2 bounds, while their explicit values are the source's computations. Where a route is not the source's, the section says so.
-- **Formal statements.** `Suggested.lean` states the headline theorems 6.2, 7.1, 9.2 and 10.1(a), with the definitions of 1.1, 1.3, 2.2, 2.3, 4.1, 5.1 and 8.1 that they need; the Lean names are given at those sections. The Faltings-height bounds of 7.2, 7.3 and 10.1(b) are not stated there: neither Mathlib nor Tau Ceti has the Faltings height of an elliptic curve at the pins, and no formula-defined height is put in its place. Their analytic input, the covolume bound 7.1, is stated. The other targets are stated in this README only: they are steps toward these theorems or short consequences of them, not headline theorems. Among them, the reduction of 3.3 is what the Part II of this roadmap consumes, and the Tamagawa bounds 10.2 and 10.4 follow in a few lines from 8.3(a), 9.1, the divisor bound 10.3 and Tau Ceti's index bound.
+- **Formal statements.** `Suggested.lean` states the headline theorems 6.2, 7.1, 9.2 and 10.1(a), with the definitions of 1.1, 1.3, 2.2, 2.3, 4.1, 5.1 and 8.1 that they need; the Lean names are given at those sections. The Faltings-height bounds of 7.2, 7.3 and 10.1(b) are not stated there: neither Mathlib nor Tau Ceti has the Faltings height of an elliptic curve at the pins, and no formula-defined height is put in its place. Their analytic input, the covolume bound 7.1, is stated. The other targets are stated in this README only, and none of them is a headline theorem. Outside Layer 3 they are steps toward these theorems or short consequences of them; the Tamagawa bounds 10.2 and 10.4, for instance, follow in a few lines from 8.3(a), 9.1, the divisor bound 10.3 and Tau Ceti's index bound. Layer 3 is a separate branch: no later layer uses it, and its reduction 3.3 is what the Part II of this roadmap consumes.
 - **Sources.** AAC26 locates the statements. Write P5 = projects/05-szpiro-fueter-polya-faltings-cosets/src/P and P10 = projects/10-szpiro-over-rationals/src/P. Below them, MD = SzpiroConjecture/MinimalDiscriminants, SA = SzpiroConjecture/SzpiroFromAbc, AS = AbcPolynomialMethod/AbcStatements and PVR = DiophantineApplications/PolynomialValueRadicals. ST = statements and FS = further/statements. The statements here are self-contained, and none of the source's machine-made identifiers is used.
 
 ## Layer 1: Heights and radicals on a number field
@@ -660,7 +660,7 @@ Route (ours). 7.2 and 6.1 with ε = 1/(3m + 8): (1 + ε)/(2(1 − 5ε)) = 1/2 + 
 - m → ∞: slope → 1/2.
 - The arithmetic at m = 1: ε = 1/11, (12/11)/(2·6/11) = 1 = 1/2 + 1/2.
 
-(AAC26, ST/SzpiroConjectureSharp.lean; P5/AS/SzpiroIndex.lean; P5/SA/CorollariesCondition.lean.)
+(AAC26, ST/SzpiroConjectureSharp.lean (the area integral and the height built from it over ℤ); P5/AS/SzpiroIndex.lean; P5/SA/CorollariesCondition.lean.)
 
 ### Examples
 
@@ -695,7 +695,7 @@ Route. Prime by prime.
 - T(48, 64) = 4 and T(0, k) = rad(k)².
 - T(1, k) = rad(k).
 
-(AAC26, ST/SzpiroConjecture.lean (the divisor T(W)); P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean.)
+(AAC26, P10/MD/WeierstrassCurveHeightOneSpectrum.lean (the divisor T(W)); P10/SzpiroConjecture/LSeriesBounds/SizeRoot.lean.)
 
 ### 8.2 x³ − y² on minimal pairs
 
