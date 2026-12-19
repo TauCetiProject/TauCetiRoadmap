@@ -2525,7 +2525,7 @@ structure; [Jones, Definition 2.3.1, p. 6][jones-planar] makes ordinary planar i
 2.10, p. 8][etw] supplies the foam insertion model.
 
 *Needs:* Statement: 7.1, finite planar diagrams with marked boundary collars and the state
-categories of Layer 2. Proof: LinkDiagrams §§1.6, 1.8, 2.1, 2.2 and 2.5, GeometricTopology 2.2 and 3.3,
+categories of Layer 2. Proof: LinkDiagrams §§1.6, 1.8, 2.1, 2.2 and 2.5, GeometricTopology §§2.2 and 3.3,
 plus the interior-arc and boundary-relative extensions, subdivision comparisons
 and contextual local identities proved here.
 
