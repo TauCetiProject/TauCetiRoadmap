@@ -243,7 +243,15 @@ objects and `Hom((X, Y), (X', Y')) = (X ⟶ X') ⊗[k] (Y ⟶ Y')`. It is abelia
 with `SimpleClasses (C ⊠ D) ≃ SimpleClasses C × SimpleClasses D`. Universal property: `k`-linear
 functors out of `C ⊠ D` correspond to functors out of `C × D` that are `k`-linear in each variable,
 into additive `k`-linear idempotent-complete categories. For monoidal `k`-linear `C` and `D`,
-`(X ⊠ Y) ⊗ (X' ⊠ Y') = (X ⊗ X') ⊠ (Y ⊗ Y')`; for fusion `C` and `D`, `C ⊠ D` is fusion. *Needs:*
+`(X ⊠ Y) ⊗ (X' ⊠ Y') = (X ⊗ X') ⊠ (Y ⊗ Y')`; for fusion `C` and `D`, `C ⊠ D` is fusion.
+For braided factors, construct the braiding on simple pairs from the tensor product of their
+braiding morphisms, extend through the additive/idempotent-complete envelope, and prove
+naturality and both hexagons. Extend pivotal structures and twists componentwise; ribbon
+factors give a ribbon Deligne product. Match evaluation/coevaluation maps and prove that the
+squared norm of a simple pair is the product of the two squared norms. Consequently the
+global dimension of the product is the product of global dimensions. Provide the actual
+structure instances and pair-object comparison maps, including braided and ribbon coherence,
+so concrete products such as two Fibonacci factors can use these interfaces directly. *Needs:*
 Layer 3; Mathlib `Mat_`.
 
 ### 6.5 The canonical algebra and Hopf bimodules
