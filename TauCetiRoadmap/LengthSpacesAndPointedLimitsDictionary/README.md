@@ -96,7 +96,8 @@ which Layers 1 and 2 apply.
   spaces are arbitrary metric spaces. Ultralimits (1.7, 3.6) are along an ultrafilter `𝒰` on an
   arbitrary index set, principal or not; "for `𝒰`-almost all `i`" means on a set of `𝒰`, and a
   statement that needs `𝒰` countably incomplete says so. Witness: along the principal ultrafilter
-  at `i₀` the ultralimit of the `(X_i, p_i)` is `(X_(i₀), p_(i₀))`.
+  at `i₀` the ultralimit of the `(X_i, p_i)` is `(X_(i₀), p_(i₀))` for metric spaces, and in
+  general the metric quotient of `X_(i₀)`, pointed at the class of `p_(i₀)`.
 - **Rescaling.** For `c > 0`, `(X, c·d)` is the rescaled space (2.1), indexed by the scale factor
   `c`. Tangent cones use `c = t⁻¹` with `t → 0⁺`, that is `c → ∞`, which blows up: the rescalings
   of `[0, 1]` at `0` by `t = 1/n` are `[0, n]`. Asymptotic cones use `t → ∞`, that is `c → 0⁺`.
@@ -536,7 +537,8 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
 **Checks.**
 
 - On a finite index set every ultrafilter is principal (Mathlib `Ultrafilter.eq_pure_of_finite`),
-  and the ultralimit is one of the spaces. For `I = {0, 1, 2}` and spaces of `3`, `2` and `4`
+  and the ultralimit is one of the spaces for metric spaces, and in general the metric quotient of
+  one of them. For `I = {0, 1, 2}` and metric spaces of `3`, `2` and `4`
   points, the `24` families fall into `3`, `2` and `4` classes for the principal ultrafilters at
   `0`, `1` and `2`.
 - The ultrapower of `(ℚ, 0)` along a principal ultrafilter is `ℚ`, which is not complete. Along an
