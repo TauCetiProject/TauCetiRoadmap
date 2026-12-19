@@ -44,11 +44,12 @@ restriction of the unoriented statement to coherent data. The headline theorems 
   `ℝ³ × [0, 1]`; `F` a disc gives tangle cobordisms in `B³ × [0, 1]`; `E = ∅` gives link
   cobordisms in thickened surfaces; `F` an annulus gives annular link cobordisms.
 
-The [KhovanovHomology](../KhovanovHomology/README.md) roadmap supplies the movie theorem for link
-cobordisms in `ℝ³ × [0, 1]` together with its relative general-position floor, relative ambient
-extension and numbered list of movie moves; this roadmap localizes that analysis to discs of an
-arbitrary compact surface and does not rebuild it. The CerfTheory roadmap supplies Cerf's
-one-parameter theorem on cornered triads, which drives the Morse movie theorem, and the
+The [KhovanovHomology](../KhovanovHomology/README.md) roadmap supplies plane diagrams and their
+movies, the relative general-position floor, the relative ambient extension and the relative
+Reidemeister theorem in `ℝ³`; this roadmap does the two-parameter analysis of movies once, in
+discs of an arbitrary compact surface, and KhovanovHomology takes its movie theorem for link
+cobordisms in `ℝ³ × [0, 1]` from the specialization to a disc. The CerfTheory roadmap supplies
+Cerf's one-parameter theorem on cornered triads, which drives the Morse movie theorem, and the
 SurfacesInFourManifolds roadmap the neat surfaces, isotopies rel boundary and Morse position in
 products. [GeometricTopology](../GeometricTopology/README.md) supplies collars, gluing, compact
 surfaces, isotopy extension and diffeomorphism groups. The GlNLinkHomologyFunctoriality and
@@ -376,7 +377,7 @@ corresponding point of `E`; realize it by finite polygonal models in charts, as 
   with all over/under choices (and all orientations, in the oriented setting), in the normal
   forms of KhovanovHomology §8.6.
 
-*Needs:* §1.1; KhovanovHomology §§1.6, 8.1–8.2; GeometricTopology §§1.1, 1.7; Tau Ceti
+*Needs:* §1.1; KhovanovHomology §§1.6, 8.1–8.2, 8.6; GeometricTopology §§1.1, 1.7; Tau Ceti
 `TauCeti.OrientedPDCode`, `TauCeti.PDCode.toPermutationTriple`.
 
 **Checks.**
@@ -427,25 +428,30 @@ the realization of a diagram movie as a Morse movie (§2.2) of lifts, hence as a
 `(F × I) × [0, 1]`; diagrammatic Morse events realize the Morse events of §2.1 with supports the
 balls over their discs.
 
-Define the *movie relations* by transporting the relations of KhovanovHomology §7.5 to `F`:
+Define the *movie relations*:
 
-- the fifteen Carter–Saito movie moves in Jacobsson's numbering, with their time reversals,
-  mirror and crossing variants, strand-position variants of moves 6 and 15 and the reductions for
-  move 7, on unoriented diagrams (with every orientation, in the oriented setting), each a local
-  schema in a disc of the interior of `F`, transported
-  there by an orientation-preserving coordinate chart, over every exterior diagram that has no
-  further components in that disc;
+- the fifteen Carter–Saito movie moves in Jacobsson's numbering (Jacobsson, *An invariant of link
+  cobordisms from Khovanov homology*, §3.2), with their time reversals, mirror and crossing
+  variants, the additional strand-position variants of moves 6 and 15 and the reductions for move
+  7, on unoriented diagrams (with every compatible orientation, in the oriented setting). Each is a
+  *local schema*: a pair of explicit finite words in the elementary movie generators in the closed
+  unit disc of `ℝ²`, with matching source and target diagrams, boundary points on the circle and
+  collars there, transported into a disc of the interior of `F` by an orientation-preserving
+  coordinate chart, over every exterior diagram that has no further components in that disc;
 - interchanges of distant events;
 - the planar-isotopy relations: identity and concatenation of planar isotopies, stationary
   reparametrization, and homotopy of the inducing paths `φ_s` relative to their endpoint
   diffeomorphisms; conjugation of an event by a planar isotopy that transports its disc; and
   shrinking or enlarging the disc of an event through an annulus carrying only unchanged identity
-  strands.
+  strands and no new components, with the same supported event and boundary identification.
 
-The dictionary with Bar-Natan's numbering MM1–MM15 and with Carter–Rieger–Saito's word
-presentation is KhovanovHomology §7.5's and is used unchanged.
+Export the numbered classification into fifteen types and all variant transports. Construct the
+dictionary between Jacobsson's and Bar-Natan's numbering MM1–MM15 and variants, including
+Jacobsson's move 7 against Bar-Natan's MM10 for the quadruple-point move (Bar-Natan, *Khovanov's
+homology for tangles and cobordisms*, §8.3), and the separate dictionary with the word
+presentation of Carter–Rieger–Saito, with its precise generator and relation correspondences.
 
-*Needs:* §§2.1–2.2, 3.1; KhovanovHomology §§7.4–7.5.
+*Needs:* §§2.1–2.2, 3.1.
 
 ### 4.2 The movie theorem
 
@@ -470,16 +476,32 @@ composite of the schemata involving one Morse event and distant interchanges; (c
 relations of §2.4, after the transport of (b) shrinking the embedded disc `D` ∪ band to a
 neighbourhood of an arc, project to Jacobsson's move 9 (a birth beside a strand followed by the
 saddle joining the new circle to it) and its time reversal, up to planar-isotopy relations; (d) distant
-interchange of Morse events projects to distant interchange. For (a) and (b) apply the
-two-parameter codimension analysis, finite determinacy and normal forms of KhovanovHomology §7.5 in
-the coordinate discs, through the relative general-position floor of KhovanovHomology §8.4 and the
-relative extension of KhovanovHomology §8.5, fixed on the collar of `∂F × I × [0, 1]` and on the
-end collars; the local models are those of the `ℝ²` case and are not rebuilt. The global input is
-the homotopy relation on paths of diffeomorphisms of `F`, which (a) produces from the two-parameter
-family of planar isotopies over the complement of the singular points.
+interchange of Morse events projects to distant interchange. The local analysis behind (a) and (b)
+is done once, in `ℝ² × ℝ × [0, 1]` over the unit disc, and transported
+into the coordinate discs of `F`. Apply the common relative finite-jet, incidence, interpolation,
+Sard and Baire floor of KhovanovHomology §8.4 to the two-parameter families of tangles and of
+paths here; construct all movie-specific bad strata of the projection and of the time function
+(the codimension-two coincidences of the Reidemeister strata of KhovanovHomology §8.6 with each
+other, with Morse events and with critical points of the time function on the double-point set)
+and verify the distinct-point, coincident-point and fixed-collar hypotheses. Prove compact-set
+openness of the embedding and collar conditions, and use the relative extension of KhovanovHomology
+§8.5 for the small perturbations, fixed on the collar of `∂F × I × [0, 1]` and on the end collars.
+Prove the codimension estimates, the finite determinacy and the coordinate reductions for every
+movie normal form; identify the normal forms of codimension two with the fifteen local schemata of
+§4.1 and their variants, listing every oriented and time-reversed relation with its boundary
+identification; and derive a finite event subdivision from those forms and compactness. The
+one-parameter strata are those of §3.2. The global input is the homotopy relation on paths of
+diffeomorphisms of `F`, which (a) produces from the two-parameter family of planar isotopies over
+the complement of the singular points. For the "if" half of completeness, prove for each schema of
+§4.1 and each variant that the realizations of its two sides are equivalent in
+`(D² × I) × [0, 1]`, `D²` the closed unit disc of `ℝ²` (the isotopy of surfaces across the normal
+form of codimension two identified with it above gives the diffeotopy, by isotopy extension);
+transport the equivalence by the chart and extend it by the identity over the exterior, where the
+two realizations agree. For the interchanges and the planar-isotopy relations it is the "if" half
+of §2.4, applied to the underlying Morse movies.
 
-The movie Euler count of KhovanovHomology §7.6, `#births − #saddles + #deaths`, of any diagram
-movie presenting `Σ` is `χ(Σ) − |E|/2`, by §2.3.
+The movie Euler count `#births − #saddles + #deaths` of any diagram movie presenting `Σ` is
+`χ(Σ) − |E|/2`, by §2.3.
 
 The unoriented form is not a separate theorem: the local schemata and the two-parameter analysis
 never use an orientation of `Σ`, and the published movie theorem is stated for every closed
@@ -487,7 +509,7 @@ surface, with no orientability hypothesis and with unoriented diagrams (Carter�
 as restated in Graham, *Grid movies*, §1 and Theorem 1.7), as is Roseman's theorem (Roseman, §1 and §2, Theorem 1). The
 oriented form follows by Convention 7.
 
-*Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §§7.5, 8.4–8.5; GeometricTopology §§1.7, 3.1, 3.3.
+*Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §§8.4–8.6; GeometricTopology §§1.7, 3.1, 3.3.
 
 **Checks.**
 - *Loops of planar isotopies are not trivial.* On `F = T²`, let `K` be a knot diagram in a disc
@@ -531,7 +553,7 @@ finitely many jets over a ball, and Carter–Saito obtain the movie moves by sli
 (*Reidemeister moves for surface isotopies and their interpretation as moves to movies*, main
 theorem, restated as Graham, *Grid movies*, Theorem 1.7).
 
-*Needs:* §§4.1–4.2; KhovanovHomology §§7.5, 8.4–8.5.
+*Needs:* §§4.1–4.2; KhovanovHomology §§8.4–8.5.
 
 ### 4.4 Gluing and planar insertion
 
@@ -571,8 +593,18 @@ relations.
   cobordisms in `ℝ³ × [0, 1]` (KhovanovHomology §7.3) contained in `int(F × J) × [0, 1]`, and
   every link cobordism in `ℝ³ × [0, 1]` and every isotopy between two of them is contained in
   `int(F × J) × [0, 1]` for some such disc and interval (compactness, of the surfaces of the
-  isotopy together). Under this identification §4.2 is KhovanovHomology §7.5, with the same movies
-  and relations.
+  isotopy together). The identification keeps component labels and orientations, and sends a
+  boundary link with its parametrization to its class up to reparametrization; morphism sets do
+  not change, since equivalences fix a neighbourhood of the boundary pointwise. Construct the
+  comparison of the movies of plane diagrams of KhovanovHomology §7.4 with diagram movies on `F`
+  for every `R` with the disc of radius `R` containing the diagrams: planar isotopies, the three
+  Reidemeister events and births, saddles and deaths in their changing discs go to the letters of
+  §4.1, compatibly with source and target diagrams, composition, enlarging `R`, and realization
+  (KhovanovHomology §7.4 against §4.1). Transport the movie relations of §4.1 on the disc, with
+  the homotopy relation on inducing paths reduced as in the Check below (the inducing paths being
+  paths of diffeomorphisms of the disc fixing its collar), to the movies of KhovanovHomology §7.4;
+  §4.2 then becomes the presentation and completeness theorem for those
+  movies and relations, which KhovanovHomology §7.5 states.
 - *Tangles in a ball.* For `F = D²`, `Cob(D² × I, E)` is the category of tangle cobordisms in
   `B³ × [0, 1]` up to isotopy rel boundary: a corner smoothing `D² × I ≅ B³`, fixed near `E`,
   carries tangles in `D² × I` rel `E` to tangles in `B³` with endpoints on the equator. In the
@@ -584,7 +616,7 @@ relations.
   `F × [0, 1]²` (Queffelec–Wedrich, *Khovanov homology and categorification of skein modules*,
   Definition 4.1 and Lemma 4.2), with the planar-isotopy relations made explicit.
 
-*Needs:* §§4.2, 4.4; KhovanovHomology §§7.1, 7.3, 7.5.
+*Needs:* §§4.2, 4.4; KhovanovHomology §§7.1, 7.3–7.4.
 
 **Checks.**
 - For `F` a disc, the group of diffeomorphisms of `F` fixing its collar is contractible (Smale,
@@ -609,7 +641,9 @@ relations.
 - The AnnularKhovanovHomology roadmap consumes §§3.1–3.2 and 4.1–4.4 for arbitrary `F`: diagrams
   on surfaces, the Reidemeister theorem in `F × I`, and the movie theorem in `(F × I) × [0, 1]`
   relative to `∂F`, with the annular closure of §4.4.
-- KhovanovHomology §7.5 is the case of §4.5's first bullet. SurfacesInFourManifolds §7.1's
+- KhovanovHomology §7.5 states the case of §4.5's first bullet, the movie theorem for link
+  cobordisms in `ℝ³ × [0, 1]`, for its projective functor, and KhovanovHomology §7.6 takes the
+  movie normal forms of §4.2 for its movie-handle cell model. SurfacesInFourManifolds §7.1's
   corollary on link cobordisms in `S³ × [0, 1]` is the Euler-count half of §2.3 for `M = S³` and
   `E = ∅`; this roadmap consumes from that section its Morse-position statement and its Euler
   count, and builds the event-by-event description that §7.1 leaves downstream.
@@ -630,17 +664,20 @@ equivalence rel boundary in the unoriented setting and isotopy extension rel bou
 their presentation and completeness theorems and the Euler count relative to the boundary
 (Layer 2); diagrams on compact oriented surfaces rel boundary points and the relative
 Reidemeister theorem in `F × I` (Layer 3); and the relative movie theorem in `(F × I) × [0, 1]`
-in its movie and Roseman forms, its gluing and its specializations (Layer 4).
+in its movie and Roseman forms, with the fifteen Carter–Saito schemata in Jacobsson's numbering,
+their dictionaries with Bar-Natan's numbering and with Carter–Rieger–Saito's word presentation, and
+the two-parameter codimension analysis, finite determinacy and normal forms of movies, its gluing
+and its specializations, the movie theorem for link cobordisms in `ℝ³ × [0, 1]` included (Layer 4).
 
-Owned elsewhere and consumed: the local two-parameter analysis of movies in `ℝ³ × [0, 1]`, the
-numbered list of movie moves with its dictionaries, the relative general-position floor and the
-relative ambient extension (KhovanovHomology §§7.4–7.6, 8.4–8.6); Cerf's one-parameter theory on
-cornered triads (CerfTheory Layers 1–2); neat surfaces, isotopy rel boundary and Morse position in
-products `Y × [0, 1]` (SurfacesInFourManifolds Layers 1 and 5 and the Morse-position statement
-and Euler count of §7.1); generic one-parameter families of
-diagrams with coupons (DiagrammaticCoherence §1.3); collars, gluing, compact surfaces,
-diffeomorphism groups and isotopy extension (GeometricTopology Layers 1 and 3); corner rounding
-(TangentialBordism §2.1); the canopolis structure (Foams §7.1).
+Owned elsewhere and consumed: plane diagrams, their movies and the link-cobordism category of
+`ℝ³ × [0, 1]`, the relative general-position floor, the relative ambient extension and the one-parameter
+normal forms (KhovanovHomology §§1.5–1.6, 7.1, 7.3–7.4, 8.1–8.2, 8.4–8.6); Cerf's one-parameter
+theory on cornered triads (CerfTheory Layers 1–2); neat surfaces, isotopy rel boundary and Morse
+position in products `Y × [0, 1]` (SurfacesInFourManifolds Layers 1 and 5 and the Morse-position
+statement and Euler count of §7.1); generic one-parameter families of diagrams with coupons
+(DiagrammaticCoherence §1.3); collars, gluing, compact surfaces, diffeomorphism groups and isotopy
+extension (GeometricTopology Layers 1 and 3); corner rounding (TangentialBordism §2.1); the
+canopolis structure (Foams §7.1).
 
 Outside this roadmap: link homology and its functoriality (KhovanovHomology,
 GlNLinkHomologyFunctoriality, AnnularKhovanovHomology); surfaces in 4-manifolds that are not
@@ -665,12 +702,13 @@ immersed surfaces; and diagrammatic presentations of tangles in
 
 ### From TauCetiRoadmap.KhovanovHomology
 
-[KhovanovHomology](../KhovanovHomology/README.md) §§1.5–1.6 (open models of tangle diagrams), §7.3
-(the affine chart), §7.4 (local events and movies), §7.5 (the movie presentation theorem in
-`ℝ³ × [0, 1]`, its local schemata, codimension analysis, normal forms and numbering dictionaries),
-§7.6 (the movie Euler count), §8.1 (plane realizations and the crossing convention), §8.4 (relative
-general position), §8.5 (relative ambient extension) and §8.6 (the relative labelled Reidemeister
-theorem and its normal forms). Used in Layers 3 and 4.
+[KhovanovHomology](../KhovanovHomology/README.md) §§1.5–1.6 (open models of tangle diagrams), §7.1
+(collared link cobordisms), §7.3 (the affine chart), §7.4 (local events and movies of plane
+diagrams, and their realization), §8.1 (plane realizations and the crossing convention), §8.2
+(complement regions and orientation), §8.4 (relative general position), §8.5 (relative ambient
+extension) and §8.6 (the relative labelled Reidemeister theorem and its normal forms). Used in
+Layers 3 and 4. KhovanovHomology §7.5 consumes §4.5 in return, and KhovanovHomology §7.6 the movie
+normal forms of §4.2; none of the sections listed here needs either.
 
 ### From TauCetiRoadmap.CerfTheory
 

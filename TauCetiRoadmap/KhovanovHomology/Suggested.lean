@@ -33,7 +33,7 @@ Three headlines are not statable at the pins, and nothing is stated in their pla
   realization of a PD-code as a smooth link, which Layer 8 constructs.
 * Functoriality of Khovanov homology, up to one global sign, under boundary-fixed isotopy classes
   of link cobordisms in `ℝ³ × [0, 1]` (§7.8): the pins have neither the category of collared link
-  cobordisms of §7.1 nor the movie presentation of §7.5.
+  cobordisms of §7.1 nor the movie presentation of §7.5 (KnottedSurfaceMovies §4.5).
 * Mark independence of reduced Khovanov homology and its connected-sum formula (§§5.9, 5.11): the
   pins have marks (`TauCeti.PDCode.Mark`) but not the action of `X` at a mark on the complex,
   which is a chain map of §5.7, nor the reduced complex built from it.
