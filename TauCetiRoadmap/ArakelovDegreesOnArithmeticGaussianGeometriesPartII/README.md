@@ -550,7 +550,7 @@ Route:
 - *Constants.* For y = const_c, ‖y°‖ = 0 and b^ℓ_(const_c) = 0, so both sides of (c) vanish.
 - *Shifts.* For z = shift_c(y), z° = y°, and D and D_ν do not change under shifts (3.1(b), LatticeSystemsWithRealScalingAndPlaces §12.3(a)), so both sides of (d) vanish.
 
-(AAC26, FH/MvPolynomialLog.lean for (a), FH/PsiLeSupp.lean for (b) and (d), FH/BoundedDegree.lean for (c).)
+(AAC26, FH/MvPolynomialLog.lean for (a), FH/PsiLeSupp.lean for (b)–(d).)
 
 ### Examples
 
