@@ -2757,17 +2757,34 @@ If E is bounded below, with π_qE=0 for q<b, then π_n(E_hG)=0 for n<b, the filt
 
 *Needs:* §1.3, §1.24, §1.26, §1.28, §1.32, §7.21, §7.23, §7.24, BordismFormalGroups F6.5 (BG-diagrams and their homotopy orbits), GeneralizedCohomology G2.3–G2.6 and G3.4, M.
 
+### 7.36 The stable stems in degrees four to six
+
+Prove π₄S=0, π₅S=0 and π₆S≅ℤ/2 for GeneralizedCohomology's sphere spectrum S (Ravenel, *Complex cobordism and stable homotopy groups of spheres*, 2nd ed., table after Def. 1.1.6, p. 3). Each πₙS is finitely generated (TangentialBordism B4.2), so it is determined by its localizations πₙS⊗ℤ_(p)=πₙ(S_(p)) (GeneralizedCohomology G3.9), which are computed prime by prime.
+
+At p=2 use TangentialBordism B4.2's mod-2 Adams spectral sequence of S, with E₂^(s,t)=Ext_A^(s,t)(F₂,F₂) and convergence to πₙS⊗ℤ₂. In the stems t−s=4 and 5 its E₂-term is zero, and in stem 6 it is F₂, spanned by h₂² in (s,t)=(2,8) (Ravenel, Thm. 3.2.11 and Cor. 3.2.12, pp. 72–74). No differential touches stem 6: dᵣ, r≥2, sends h₂² into stem 5, which is zero, and every class of stem 7 has s≥1, so its image lies in filtration at least 3 of stem 6, which is zero. Hence π₄S⊗ℤ₂=π₅S⊗ℤ₂=0 and π₆S⊗ℤ₂=ℤ/2.
+
+At an odd prime p use BordismFormalGroups F4.3's Adams–Novikov spectral sequence of S_(p), with E₂^(s,t)=Ext_(BP_*BP)^(s,t)(BP_*,BP_*) computed by the normalized cobar complex on F3.1's Hazewinkel generators, and F4.4's strong convergence. Put q=2p−2. Since BP_* and BP_*BP are concentrated in degrees divisible by q, E₂^(s,t)=0 unless q divides t; since the augmentation ideal of BP_*BP lies in degrees at least q, E₂^(s,t)=0 for s≥1 and t<qs. In the stems 4, 5 and 6: for s=0, E₂^(0,t) consists of the a∈BP_t with η_R(a)=a, and BP_t is zero for t=4, 5, 6 except BP₄=ℤ_(3)v₁ at p=3, where η_R(v₁)−v₁=3t₁≠0; for s≥1, t−s≥(q−1)s forces p=3 and s≤2, and divisibility of t by 4 leaves only (s,t)=(2,8). There the cochains are ℤ_(3)[t₁|t₁], and [t₁|t₁]=−½d[t₁²], because Δ(t₁²)=t₁²⊗1+2t₁⊗t₁+1⊗t₁² and 2 is a unit in ℤ_(3). So E₂ vanishes in stems 4 to 6, and π₄S⊗ℤ_(p)=π₅S⊗ℤ_(p)=π₆S⊗ℤ_(p)=0 for every odd p.
+
+Combine: π₄S and π₅S are finitely generated with every localization zero, hence zero; π₆S is finitely generated and zero at every odd prime, hence a finite 2-group, equal to its 2-adic completion ℤ/2.
+
+**Checks.**
+
+- h₂² is not hit: d₂(h₃) from stem 7 would land in (s,t)=(3,9), filtration 3 of stem 6, where E₂ is zero. A value π₆S=0 would need a differential that the E₂-term does not allow.
+- At p=2 the same cochain gives d[t₁²]=−2[t₁|t₁] in (s,t)=(2,4), stem 2, where 2 is not a unit: [t₁|t₁] survives as α₁², and the Adams–Novikov E₂-term of stem 2 is ℤ/2, in agreement with π₂S=ℤ/2 of §7.1. The vanishing at p=3 uses that 2 is invertible.
+
+*Needs:* §7.1, TangentialBordism B4.2, BordismFormalGroups F3.1, F4.3 and F4.4, GeneralizedCohomology G3.9.
+
 ### Examples
 
 For E = Hℤ, E/p has π₀ = ℤ/p and no extra degree-zero summand. For E = H(ℤ/p), its Bockstein sequence has a quotient term in degree zero and a torsion term in degree one. The doubling tower of ℤ has lim¹ = ℤ₂/ℤ. An exact couple can have E = 0 and nonzero D, and its i-map need not square to zero.
 
 ### Dependencies
 
-Layer 1 (§1.32) and Layer 5, BordismFormalGroups F6.5 for the fracture square, abelian/spectral-object APIs, Tau Ceti's countable-tower algebra (`TauCeti.ModuleTower`) and the local Ext comparison, TangentialBordism's Steenrod squares and Adams tower, §§7.29–7.31's obstruction tower, deformation and HF₂-synthetic vanishing lines, and EllipticCohomology E4.A's MU-case machinery extended to the HF₂ site in §7.31; prime, finiteness and convergence conditions remain explicit. Section 7.35 uses BordismFormalGroups F6.5's homotopy orbits of finite-group actions, §§1.3, 1.24, 1.26, 1.28 and 1.32 for the group-homology E² page, and Mathlib's `groupHomology`.
+Layer 1 (§1.32) and Layer 5, BordismFormalGroups F6.5 for the fracture square, abelian/spectral-object APIs, Tau Ceti's countable-tower algebra (`TauCeti.ModuleTower`) and the local Ext comparison, TangentialBordism's Steenrod squares and Adams tower, §§7.29–7.31's obstruction tower, deformation and HF₂-synthetic vanishing lines, and EllipticCohomology E4.A's MU-case machinery extended to the HF₂ site in §7.31; prime, finiteness and convergence conditions remain explicit. Section 7.35 uses BordismFormalGroups F6.5's homotopy orbits of finite-group actions, §§1.3, 1.24, 1.26, 1.28 and 1.32 for the group-homology E² page, and Mathlib's `groupHomology`. Section 7.36 uses TangentialBordism B4.2's mod-2 Adams spectral sequence, BordismFormalGroups F3.1, F4.3 and F4.4 for the Adams–Novikov spectral sequence at odd primes, GeneralizedCohomology G3.9 and §7.1.
 
 ## Downstream consumers
 
-General algebraic K-theory uses these category constructions, plus comparisons, K-theory spectra, products and coefficients. Low-degree K-theory and regulators use the central-extension comparisons. Étale and motivic K-theory use coherent spectra and filtered convergence: the filtered-diagram, exact-couple, functorial-page and convergence interfaces are §§7.21–7.26, including the hypotheses of the convergence theorems. Abstract derived-sheaf theory uses the concrete stable presentation and operadic comparisons; arithmetic-duality developments use §7.9's spectral comparison with the shared tower algebra. Each consumer imports these interfaces with the connectivity, prime and finiteness conditions. ArithmeticKTheory §3.5 uses §7.35's homotopy-orbit spectral sequence at G=C₂ for the finite generation of the Grothendieck–Witt groups of number rings.
+General algebraic K-theory uses these category constructions, plus comparisons, K-theory spectra, products and coefficients. Low-degree K-theory and regulators use the central-extension comparisons. Étale and motivic K-theory use coherent spectra and filtered convergence: the filtered-diagram, exact-couple, functorial-page and convergence interfaces are §§7.21–7.26, including the hypotheses of the convergence theorems. Abstract derived-sheaf theory uses the concrete stable presentation and operadic comparisons; arithmetic-duality developments use §7.9's spectral comparison with the shared tower algebra. Each consumer imports these interfaces with the connectivity, prime and finiteness conditions. ArithmeticKTheory §3.5 uses §7.35's homotopy-orbit spectral sequence at G=C₂ for the finite generation of the Grothendieck–Witt groups of number rings. SurgeryTheory §3.4 uses §7.36's stems in degrees four to six for the low homotopy groups of G/O and G/PL.
 
 The following contracts export the general constructions here. GeneralAlgebraicKTheory and GeometryOfNumbersAndQuadraticArithmetic are downstream consumers, not prerequisites.
 
@@ -2866,6 +2883,8 @@ Consume [GeneralizedCohomology](../GeneralizedCohomology/README.md) at the follo
 
 [GrothendieckEulerForms](../GrothendieckEulerForms/README.md), Layer 2, supplies algebraic split K₀ and its universal additive invariant, with the pinned `TauCeti.SplitK0.grothendieckAddGroupEquiv` in `TauCeti.CategoryTheory.GrothendieckGroup.Split`. Mathlib supplies the algebraic component completion `Algebra.GrothendieckGroup`, the iso-class monoids `Skeleton.instMonoid`, `Skeleton.instCommMonoid`, and maps `Skeleton.monoidHom` and `Skeleton.mulEquiv` in `CategoryTheory.Monoidal.Skeleton`. The space-level component comparisons are new here. [IntegralLattices](../IntegralLattices/README.md), 0A, supplies integral forms, isometries and orthogonal sums; 0E supplies signatures, 2C supplies O(L), SO(L) and orthogonal-sum embeddings on arbitrary integral forms, and 6A supplies indefinite unimodular classification. Use `LinearMap.isometryGroup` from `TauCeti.LinearAlgebra.BilinearForm.Isometry` on the restricted integral bilinear form. [OrthogonalSpinGroups](../../Completed/OrthogonalSpinGroups/README.md), 0C, supplies the bilinear/quadratic base-change comparison. [BordismFormalGroups](../BordismFormalGroups/README.md), F6.2, supplies the little-2-cubes operad; F6.5 supplies Sp∞, symmetric coherence, infinity-operads and the monoidal localization comparison; `spectraInfinityCategory` denotes this supplied carrier. [EllipticCohomology](../EllipticCohomology/README.md), E4.A, supplies the MU case and its reusable enriched-presheaf, finite-sum localization, Čech descent and Day-tensor machinery. Section 7.31 proves the HF₂-site hypotheses and the HF₂ versions of these constructions, with the same Adams coordinates `S^(n,s) = Σ^(−s) ν(S^(n+s))` and τ:S^(0,−1)→S^(0,0). It does not consume a parameterized synthetic-spectrum theorem from E4.A. Section 7.35 uses BordismFormalGroups F6.5's BG-diagrams for a finite group G and their homotopy orbits.
 
+[BordismFormalGroups](../BordismFormalGroups/README.md), F3.1, F4.3 and F4.4, supplies Brown–Peterson homology with its Hazewinkel generators, the Adams–Novikov spectral sequence with its normalized cobar complex, and its strong convergence, used by §7.36 at odd primes.
+
 ## References
 
 - Niles Johnson and Angélica M. Osorno, [Modeling Stable One-Types](https://arxiv.org/abs/1201.2686v3), arXiv:1201.2686v3 (2012), Prop. 3.4 and Remark 3.5, pp. 10–11 (JO).
@@ -2885,6 +2904,7 @@ Consume [GeneralizedCohomology](../GeneralizedCohomology/README.md) at the follo
 - Robert Burklund, Jeremy Hahn, Andrew Senger, [On the boundaries of highly connected, almost closed manifolds](https://arxiv.org/abs/1910.14116v3), arXiv:1910.14116v3; manuscript pages.
 - Irakli Patchkoria, Piotr Pstrągowski, [Adams spectral sequences and Franke's algebraicity conjecture](https://arxiv.org/abs/2110.03669v2), arXiv:2110.03669v2; manuscript pages.
 - Piotr Pstrągowski, [Synthetic spectra and the cellular motivic category](https://arxiv.org/abs/1803.01804v3), arXiv:1803.01804v3; manuscript pages.
+- Douglas C. Ravenel, [Complex cobordism and stable homotopy groups of spheres](https://www.sas.rochester.edu/mth/sites/doug-ravenel/mybooks/ravenel.pdf), 2nd ed., AMS Chelsea Publishing (2004), author’s online edition; printed pages.
 - Jacob Lurie, [Higher Algebra](https://www.math.ias.edu/~lurie/papers/HA.pdf), September 2017 author’s edition; printed pages.
 - Allen Hatcher, [Spectral Sequences (Chapter 1 of the book project 'Spectral Sequences in Algebraic Topology')](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf), author’s SSch1.pdf, 67-page version; chapter pages.
 - Bruno Kahn, [Around Quillen's Theorem A](https://arxiv.org/abs/1108.2441v3), arXiv:1108.2441v3; manuscript pages.

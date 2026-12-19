@@ -53,13 +53,13 @@ For `k = 3` the set is `ℤ/2` and no finite covering changes it. This is the in
 Siebenmann's torus trick needs.
 
 In Tau Ceti, GeometryOfNumbersAndQuadraticArithmetic supplies `L_n(ℤ)` through the signature over
-eight and the Arf invariant, TopologicalKTheory and StringOrientation the stable orthogonal group,
-the low stable stems and J, WhiteheadTorsionAndSCobordism the Whitehead group and the smooth
-s-cobordism theorem, and HermitianKTheoryOfPoincareCategories the quadratic L-theory with which the
-algebraic L-groups here are compared. TopologicalManifolds consumes the classification of homotopy
-tori, `G/PL` and the PL classifying spaces. FourManifolds needs the decorated L-groups, `BG`, `G/PL`
-through dimension five and Shaneson's splitting, which it lists among its own supplier
-requirements without citing this roadmap; the sections below state them.
+eight and the Arf invariant, TopologicalKTheory the stable orthogonal group, StableHomotopyKTheory
+and StringOrientation the low stable stems and J, WhiteheadTorsionAndSCobordism the Whitehead group
+and the smooth s-cobordism theorem, and HermitianKTheoryOfPoincareCategories the quadratic L-theory
+with which the algebraic L-groups here are compared. TopologicalManifolds consumes the
+classification of homotopy tori, `G/PL` and the PL classifying spaces. FourManifolds needs the
+decorated L-groups, `BG`, `G/PL` through dimension five and Shaneson's splitting, which it lists
+among its own supplier requirements without citing this roadmap; the sections below state them.
 
 Layer 1 builds the PL topology that surgery needs, ending with the PL s-cobordism theorem.
 Layer 2 builds microbundles, PL bundles, stable normal bundles, transversality, Pontryagin–Thom and
@@ -221,13 +221,15 @@ free abelian groups (WhiteheadTorsionAndSCobordism §1.3).
 
 - The product `M₀ × [0, 1]` has torsion zero.
 - The dimension bound is needed: Wall records an argument of Siebenmann and Hsiang showing that
-  the s-cobordism theorem fails for PL s-cobordisms of `T³` and of `T⁴` (Wall, §15A, p. 236).
+  the s-cobordism theorem fails for PL s-cobordisms of `T³` or of `T⁴`, that is, in at least one
+  of the dimensions four and five (Wall, §15A, p. 236).
 
 ### 1.5 The Alexander trick and the PL Poincaré conjecture in dimensions at least six
 
 Prove the Alexander trick: every PL homeomorphism of `S^(m−1)` extends conewise to a PL
 homeomorphism of `D^m`, and every PL homeomorphism h of `D^m` that is the identity on the boundary
-is PL isotopic to the identity relative to the boundary. Route: with `D^m = [−1, 1]^m` and the
+is PL isotopic to the identity relative to the boundary (Lurie, *Topics in geometric topology*,
+lecture notes, MIT 18.937, 2009, Lecture 22, Theorem 3). Route: with `D^m = [−1, 1]^m` and the
 maximum norm, put `h_t(x) = t·h(x/t)` for `|x| ≤ t` and `h_t(x) = x` otherwise; on
 `{(x, t) : |x| ≤ t}` the map `(x, t) ↦ (h_t(x), t)` is the cone from `(0, 0)` on h over
 `D^m × 1`, it agrees with the identity where `|x| = t` because h fixes `∂D^m`, and so it is a
@@ -252,7 +254,7 @@ relative form: a compact contractible PL m-manifold W, `m ≥ 6`, with a PL home
 ### Dependencies
 
 Layer 1 uses GeometricTopology §§1.6, 2.1 and 11.3, AlgebraicTopology §§1.4, 4.3, 8.3 and 8.5,
-CerfTheory §3.2a and WhiteheadTorsionAndSCobordism Layers 1, 2, 3 and 5.
+CerfTheory §3.2a and WhiteheadTorsionAndSCobordism §§1.1–1.3, 2.1–2.2, 3.1–3.3 and 5.1–5.5.
 
 ## Layer 2: microbundles, PL bundles, transversality and immersions
 
@@ -424,16 +426,25 @@ when `R(ξ)` is nonempty it is a torsor for `R(ε) = [K, G/CAT]`, naturally in K
 
 Prove that `G/PL` is a loop space: there is a pointed space Y and a homotopy equivalence `G/PL ≃ ΩY`
 (Boardman–Vogt, *Homotopy everything H-spaces*, Bull. Amer. Math. Soc. 74 (1968), cited by Wall,
-§15A, p. 232). Route, not taken from Wall or Boardman–Vogt. Let `|PL_n|` be the realization of the
-simplicial group `PL(n)` of §2.1, and `F(n)` the monoid of based self homotopy equivalences of
-`Sⁿ = (ℝⁿ)⁺`. One-point compactification `|PL_n| → F(n)` sends product to smash product strictly, so
-it is a strict monoidal functor between the symmetric monoidal topological categories with objects
-`n ∈ ℕ` and these automorphism spaces. Rectify both to permutative categories and apply the Γ-space
-machine of GeneralizedCohomology §2.8. By the group-completion theorem cited there the zeroth spaces
-are `ℤ × (colim B|PL_n|)⁺` and `ℤ × (colim BF(n))⁺`; the plus constructions do nothing, since both
-colimits are H-spaces under the sum and hence simple. Prove that `colim B|PL_n|` is the `BPL` of
-§2.1 and that `colim BF(n)` is the `BG` of §3.1, compatibly with the maps from `BPL`: for the first,
-both classify stable PL microbundles over polyhedra (§2.1); for the second,
+§15A, p. 232). Route, not taken from Wall or Boardman–Vogt. Let `PL₀(n)` be the simplicial group of
+PL homeomorphisms of `ℝⁿ` fixing the origin: its k-simplices are the PL homeomorphisms of
+`Δᵏ × ℝⁿ` over `Δᵏ` that are the identity on `Δᵏ × 0`. Let `|PL₀(n)|` be its realization and
+`F(n)` the monoid of based self homotopy equivalences of `Sⁿ = (ℝⁿ)⁺`. A homeomorphism of
+`Δᵏ × ℝⁿ` over `Δᵏ` is proper, so it extends to a homeomorphism of `Δᵏ × Sⁿ` over `Δᵏ` fixing
+`Δᵏ × ∞`. This one-point compactification `|PL₀(n)| → F(n)` sends product to smash product
+strictly, since `(ℝⁿ × ℝᵐ)⁺ = (ℝⁿ)⁺ ∧ (ℝᵐ)⁺`, so it is a strict monoidal functor between the
+symmetric monoidal topological categories with objects `n ∈ ℕ` and these automorphism spaces.
+Rectify both to permutative categories and apply the Γ-space machine of GeneralizedCohomology §2.8.
+By the group-completion theorem cited there the zeroth spaces are `ℤ × (colim B|PL₀(n)|)⁺` and
+`ℤ × (colim BF(n))⁺`; the plus constructions do nothing, since both colimits are H-spaces under the
+sum and hence simple. Prove that `colim B|PL₀(n)|` is the `BPL` of §2.1 and that `colim BF(n)` is
+the `BG` of §3.1, compatibly with the maps from `BPL`. For the first, restriction to germs along
+`Δᵏ × 0` is a homomorphism `PL₀(n) → PL(n)` to the germ group of §2.1, compatible with products.
+`BPL₀(n) = B|PL₀(n)|` classifies PL `ℝⁿ`-bundles with zero section over compact polyhedra, and by
+the Kuiper–Lashof theorem of §2.1 every PL microbundle contains such a bundle, unique up to
+isomorphism. So the induced H-map `colim BPL₀(n) → BPL` is a bijection on `[P, −]` for every
+compact polyhedron P; as both spaces are simple, taking P a sphere shows that it is a weak
+equivalence. For the second,
 `colim F(n) ≃ colim G(n)` by suspension of the unbased self-equivalences of `S^(n−1)`. Then `G/PL`
 is the zeroth space of the fibre of the induced map of connective Ω-spectra, hence the loop space of
 its first space. Only the existence of Y is used (§§13.1–13.2). The group structure of the previous
@@ -519,13 +530,15 @@ Compute `π_i(G/O)` for `i ≤ 6` from the exact sequence
 `π_i(O) → π_i(G) → π_i(G/O) → π_(i−1)(O) → π_(i−1)(G)`, where `π_i(G) = π_i^s` for `i ≥ 1` and
 `π₀(O) → π₀(G)` is the bijection of `{±1}`, with `π_i(O) = ℤ/2, ℤ/2, 0, ℤ, 0, 0, 0` for
 `i = 0, …, 6` (TopologicalKTheory T7.1), the stems `π₁^s = π₂^s = ℤ/2` (StableHomotopyKTheory
-§7.1), `π₃^s = ℤ/24`, `π₄^s = π₅^s = 0` and `π₆^s = ℤ/2` (StringOrientation §2.3, the last three in
-its Checks) and the J of §3.1: `π_i(G/O) = 0, ℤ/2, 0, ℤ, 0, ℤ/2` for `i = 1, …, 6`. Here
-`π₄(G/O) ≅ ℤ` maps
-isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/24`. By §3.3,
+§7.1), `π₃^s = ℤ/24` (StringOrientation §2.3), `π₄^s = π₅^s = 0` and `π₆^s = ℤ/2`
+(StableHomotopyKTheory §7.36; Ravenel, *Complex cobordism and stable homotopy groups of spheres*,
+2nd ed., the table after Definition 1.1.6, p. 3, and Theorem 3.2.11 with Corollary 3.2.12,
+pp. 72–74) and the J of §3.1: `π_i(G/O) = 0, ℤ/2, 0, ℤ, 0, ℤ/2` for `i = 1, …, 6`. Here
+`π₄(G/O) ≅ ℤ` maps isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/24`. By §3.3,
 `π_i(G/PL) ≅ π_i(G/O)` for `i ≤ 4` and `π₅(G/PL) = 0`.
 
-*Needs:* §§3.1–3.3; TopologicalKTheory §T7.1; StableHomotopyKTheory §7.1; StringOrientation §2.3.
+*Needs:* §§3.1–3.3; TopologicalKTheory §T7.1; StableHomotopyKTheory §§7.1 and 7.36;
+StringOrientation §2.3.
 
 **Checks.**
 
@@ -534,7 +547,7 @@ isomorphically onto the kernel `24ℤ` of `J : π₃(O) = ℤ → π₃^s = ℤ/
 
 ### Dependencies
 
-Layer 3 uses Layers 1–2, TopologicalKTheory §§T1.6a and T7.1, StableHomotopyKTheory §7.1,
+Layer 3 uses Layers 1–2, TopologicalKTheory §§T1.6a and T7.1, StableHomotopyKTheory §§7.1 and 7.36,
 StringOrientation §2.3, GeometricTopology §§3.4 and 11.3, CerfTheory §5.3, TangentialBordism §4.3,
 CharacteristicClasses §3.3, GeneralizedCohomology §§2.5 and 2.8 and AlgebraicTopology §§4.4, 4.5,
 4.8, 8.8 and 8.9.
@@ -633,7 +646,7 @@ and X are simple Poincaré complexes (Wall, Lemmas 2.3–2.6, pp. 25–27).
 ### Dependencies
 
 Layer 4 uses Layers 1–3, AlgebraicTopology §§2.6, 4.3, 6.1–6.4, 8.3, 8.4 and 8.18, GeometricTopology
-§11.3 and WhiteheadTorsionAndSCobordism Layers 2 and 3.
+§11.3 and WhiteheadTorsionAndSCobordism §§2.1–2.2 and 3.1–3.2.
 
 ## Layer 5: normal maps and normal invariants
 
@@ -859,10 +872,10 @@ well defined.
 Prove that a morphism of rings with involution `f : R → S` with `f_*(X) ⊆ Y` induces homomorphisms
 `L^X_n(R) → L^Y_n(S)`, functorially. For `X = s` or `X = h`, both invariant under conjugation and
 containing the classes of `±g`, prove that conjugation by `g ∈ π` acts on `L^X_n(ℤ[π]^w)` as
-multiplication by `w(g)`: left multiplication by g on `ℤ[π]^r` has class `[g]^r ∈ s` and is an
-isometry from ψ to `g ψ ḡ = w(g) g ψ g⁻¹`. For a general decoration in the sense of the
-Conventions the conjugate decoration may differ from X, and the statement is not claimed. This
-argument is not taken from a source.
+multiplication by `w(g)`: the scalar matrix `gI`, acting on `ℤ[π]^r` by `x ↦ xg`, has class
+`[g]^r ∈ s` and is an isometry from `g ψ ḡ` to ψ in the sense of §7.2, and `g ψ ḡ = w(g) g ψ g⁻¹`.
+For a general decoration in the sense of the Conventions the conjugate decoration may differ from X,
+and the statement is not claimed. This argument is not taken from a source.
 
 Define the transfer for a subgroup `π′ ⊆ π` of finite index d, with `w′` the restriction of w:
 `L^X_n(ℤ[π]^w) → L^(X′)_n(ℤ[π′]^(w′))` for `(X, X′) = (s, s′)` and `(h, h′)`. Restrict scalars along
@@ -871,9 +884,9 @@ forms with the `ℤ[π′]`-linear projection `ℤ[π] → ℤ[π′]` that keep
 `π′`, which commutes with the involutions; for formations, restrict the form and both lagrangians.
 Prove that this is well defined and additive, that a change of coset representatives changes bases
 by monomial matrices with entries in `±π′`, whose classes lie in `s′`, and that it carries `s` into
-`s′`, since in the coset basis left multiplication by g is such a monomial matrix. Prove
-transitivity for `π″ ⊆ π′ ⊆ π`. Since `s` maps into `s′`, the `K₁` transfer descends to a transfer
-`Wh(π) → Wh(π′)`. Wall treats the geometric transfer (Wall, §17A, p. 252) and uses it
+`s′`, since in the coset basis the scalar matrix `gI`, acting by `x ↦ xg`, is such a monomial
+matrix. Prove transitivity for `π″ ⊆ π′ ⊆ π`. Since `s` maps into `s′`, the `K₁` transfer descends
+to a transfer `Wh(π) → Wh(π′)`. Wall treats the geometric transfer (Wall, §17A, p. 252) and uses it
 in Theorem 15A.2; the algebraic definition is that of Lück and Ranicki (*Surgery transfer*, in
 *Algebraic topology, Göttingen 1987*, Lecture Notes in Math. 1361 (1988)), from which no theorem
 numbers are taken. Define the projective groups `L^p_n(R)` from finitely generated projective
@@ -1627,19 +1640,20 @@ with its naturality for linear coverings and automorphisms (Layer 13).
 
 It consumes, without redefining: the stable orthogonal group, `BO` and the groups `π_i(O)`
 (TopologicalKTheory); the stable stems as a colimit, the Γ-space machine and the quaternionic Hopf
-line over `S⁴` (GeneralizedCohomology); `π₁^s` and `π₂^s` (StableHomotopyKTheory); `π₃^s` through
-`π₆^s`, J in degree three and framed Pontryagin–Thom (StringOrientation); the Wall groups of ℤ
-through the signature over eight and the Arf invariant (GeometryOfNumbersAndQuadraticArithmetic);
-the Whitehead group, torsion, the handle chain complex and the smooth s-cobordism theorem
-(WhiteheadTorsionAndSCobordism); quadratic L-theory of Poincaré categories and odd groups by
-formations (HermitianKTheoryOfPoincareCategories); smooth transversality and Pontryagin–Thom
-(TangentialBordism); PL manifolds through charts, local flatness of PL embeddings in codimension at
-least three, smooth handle attachment, Whitehead triangulations, tubular neighbourhoods and Cerf's
-theorem (GeometricTopology, CerfTheory); the signature theorem and Rokhlin's theorem (IndexTheory);
-Pontryagin classes of vector bundles and of adjoint bundles (CharacteristicClasses); `K₀` and
-Laurent invariance (GeneralAlgebraicKTheory); and homotopy theory (AlgebraicTopology). The symmetric
-formations and the unbased Wall formations of GeometryOfNumbersAndQuadraticArithmetic §6.8 are not
-reused as carriers, for the reasons given in §7.3.
+line over `S⁴` (GeneralizedCohomology); `π₁^s`, `π₂^s` and `π₄^s` through `π₆^s`
+(StableHomotopyKTheory); `π₃^s`, J in degree three and framed Pontryagin–Thom (StringOrientation);
+the Wall groups of ℤ through the signature over eight and the Arf invariant
+(GeometryOfNumbersAndQuadraticArithmetic); the Whitehead group, torsion, the handle chain complex
+and the smooth s-cobordism theorem (WhiteheadTorsionAndSCobordism); quadratic L-theory of Poincaré
+categories and odd groups by formations (HermitianKTheoryOfPoincareCategories); smooth
+transversality and Pontryagin–Thom (TangentialBordism); PL manifolds through charts, local flatness
+of PL embeddings in codimension at least three, smooth handle attachment, Whitehead triangulations,
+tubular neighbourhoods and Cerf's theorem (GeometricTopology, CerfTheory); the signature theorem and
+Rokhlin's theorem (IndexTheory); Pontryagin classes of vector bundles and of adjoint bundles
+(CharacteristicClasses); `K₀` and Laurent invariance (GeneralAlgebraicKTheory); and homotopy theory
+(AlgebraicTopology). The symmetric formations and the unbased Wall formations of
+GeometryOfNumbersAndQuadraticArithmetic §6.8 are not reused as carriers, for the reasons given in
+§7.3.
 
 Outside this roadmap: surgery in the topological category, `TOP(n)`, `BTOP`, `TOP/PL`, `G/TOP`,
 the bordism theories `MSPL` and `MSTOP`, the identification `Γ_i ≅ Θ_i` for `i ≥ 5` and the values
@@ -1676,12 +1690,11 @@ first Pontryagin class of §3.3.
 ### From TauCetiRoadmap.StableHomotopyKTheory
 
 - §7.1: the stable Hopf class η, with `π₁^s = ℤ/2` generated by η and `π₂^s = ℤ/2` generated by
-  `η²`.
+  `η²`. §7.36: `π₄^s = π₅^s = 0` and `π₆^s = ℤ/2`.
 
 ### From TauCetiRoadmap.StringOrientation
 
-- §2.3: `Ω^fr_n ≅ π^s_n`, `π₃^s = ℤ/24`, and the stable J on `π₃(O)`, onto with kernel `24ℤ`; its
-  Checks record `π₄^s = π₅^s = 0` and `π₆^s = ℤ/2`.
+- §2.3: `Ω^fr_n ≅ π^s_n`, `π₃^s = ℤ/24`, and the stable J on `π₃(O)`, onto with kernel `24ℤ`.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -1783,3 +1796,6 @@ sections.
 - J. Stasheff, *A classification theorem for fibre spaces*, Topology 2 (1963).
 - R. Williamson, *Cobordism of combinatorial manifolds*, Ann. of Math. 83 (1966).
 - W. Browder, *Surgery on simply-connected manifolds*, Springer (1972).
+- D. C. Ravenel, *Complex cobordism and stable homotopy groups of spheres*, 2nd ed., AMS Chelsea
+  Publishing (2004).
+- J. Lurie, *Topics in geometric topology*, lecture notes, MIT 18.937 (2009).
