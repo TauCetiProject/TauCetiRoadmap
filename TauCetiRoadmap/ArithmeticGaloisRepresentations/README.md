@@ -2062,7 +2062,7 @@ use exactly these normalisations.
 positive-kernel Fourier transforms (AnalyticNumberTheoryPartII §5.3g), evaluate
 `z_v(g,ω,s) = ∫_{F_v^×} g(x) ω(x) |x|_v^s d^×x` in its convergence half-plane and
 continue the resulting expressions meromorphically. For a quasi-character `ω = ω₀ |·|_v^t` with
-`ω₀` unitary and the standard character `ψ_v`, `z_v(g,ω,s)` is AnalyticNumberTheoryPartII §5.3j's
+`ω₀` unitary, `z_v(g,ω,s)` is AnalyticNumberTheoryPartII §5.3j's
 local zeta integral `z(g,ω₀,s+t)`, convergent on `Re(s+t) > 0`; `d^×x` and `z_v` do not depend
 on the additive character, while for `ψ_v(b·)` the self-dual measure is multiplied by `|b|_v^(1/2)`. Use
 `Γ_ℝ(u) = π^(−u/2) Γ(u/2)` and `Γ_ℂ(u) = 2(2π)^(−u) Γ(u)`, Mathlib's
