@@ -3171,6 +3171,40 @@ multiplication by `3` is not surjective although `3` is prime to `2`.
 *Needs:* Tau Ceti's class-module package `CohomologicalDimension/ClassModule/` and
 `CohomologicalDimension/Corestriction.lean`.
 
+### 11.9 Fields of characteristic `p`
+
+For a prime `p` and every field `K` of characteristic `p`,
+`TauCeti.cohomologicalDimensionAt p (Field.absoluteGaloisGroup K) ≤ 1`
+[Serre, *Galois Cohomology*, II §2.2, Proposition 3 and Corollary 1]. Three steps, on the carrier
+`AbsoluteGaloisGroup K` of 9.1, read on `Field.absoluteGaloisGroup K` through
+`absoluteGaloisGroupRestrictEquiv`:
+
+1. **Additive Hilbert 90 in every degree.** `Hⁱ(G_K, Kˢ) = 0` for `i ≥ 1`, `Kˢ` with its discrete
+   topology. Degree one is Tau Ceti's `TauCeti.additiveHilbert90`. In every degree: for each finite
+   Galois `L/K`, the normal basis theorem makes `L` the coinduced module `K[Gal(L/K)]`, so
+   `Hⁱ(Gal(L/K), L) = 0` for `i ≥ 1` by Shapiro (10.4), and `Kˢ` is the colimit of the `L`, so its
+   cohomology is the colimit of theirs (10.1).
+2. **`H²(G_K, ℤ/p) = 0`.** `℘(x) = x^p − x` is additive and onto `Kˢ`, since `X^p − X − a` is
+   separable, with kernel `𝔽_p`; so `0 → ℤ/p → Kˢ → Kˢ → 0` is an exact sequence of discrete
+   `G_K`-modules, and its long exact sequence (10.3) with step 1 gives `H²(G_K, ℤ/p) = 0`, for every
+   field of characteristic `p`.
+3. **`cd_p ≤ 1`.** Let `P` be a Sylow pro-`p` subgroup of `G_K` (`TauCeti.exists_isProPSylow`). It
+   is closed, so `P = G_{K'}` for its fixed field `K'` (Mathlib's infinite Galois correspondence),
+   a field of characteristic `p`, and `H²(P, ℤ/p) = 0` by step 2. As `P` is pro-`p`,
+   `cd_p P ≤ 1` by `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`, and
+   `cd_p G_K = cd_p P` by `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`.
+
+**Checks.**
+
+- `K = 𝔽_p`: `G_K = Ẑ` and `cd_p Ẑ = 1` (11.6); the bound is attained.
+- `K` separably closed of characteristic `p`: `G_K = 1` and `cd_p = 0`.
+- The bound is at the prime `p` only: for `K = 𝔽_p((t))` and `ℓ ≠ p`, `cd_ℓ G_K = 2`.
+
+*Needs:* §9.1, §§10.1, 10.3, 10.4, §11.6; Tau Ceti `TauCeti.additiveHilbert90`,
+`TauCeti.exists_isProPSylow`, `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`,
+`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`; Mathlib
+`InfiniteGalois.fixingSubgroup_fixedField`.
+
 ### Examples
 
 For `G=1`, both invariants are `0`; both vanishing predicates hold at `n=0`.
@@ -4340,7 +4374,8 @@ Locators refer to the editions listed.
   corestriction), Cor. 7.2.5(a) (five-term), §7.1 (cd definitions), Thm. 7.3.1 (closed subgroups),
   §7.9 (cup products, with `Cor(a ∪ Res b) = Cor(a) ∪ b` at 7.9.6/7.9.7).
 - J-P. Serre, *Galois Cohomology*, Springer (1997), Ch. I §§2-4: the compact exposition this
-  layer structure follows; §2.2 Prop. 8 (the cohomology of a projective limit).
+  layer structure follows; §2.2 Prop. 8 (the cohomology of a projective limit); Ch. II §2.2,
+  Proposition 3 and Corollary 1 (`cd_p ≤ 1` in characteristic `p`, §11.9).
 - J-P. Serre, *Local Fields*, Springer GTM 67 (1979), Part Three: Ch. VII (basic facts; §5 change
   of group; §7 Prop. 6 `Cor ∘ Res = n`; §8 the transfer), Ch. VIII (finite groups; §2 Props. 3-4;
   §3 cup products), Ch. X §3 (the profinite theory *defined* by the colimit over open normal

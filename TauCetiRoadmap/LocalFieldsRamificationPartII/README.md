@@ -34,8 +34,8 @@ henselian and `E` a maximal purely wild extension of `K` inside `Kᵃ`. Then mul
 `Kᵗ ⊗_K E → Kᵃ` is an isomorphism. In height one this holds without the henselian hypothesis. One
 input is proved here: for a prime `p`, a continuous surjective homomorphism of profinite groups with
 pro-`p` kernel, onto a group of `p`-cohomological dimension at most one, has a continuous
-homomorphic section. The other input, `cd_p(G_F) ≤ 1` for fields of characteristic `p`, belongs to
-ProfiniteCohomology.
+homomorphic section. The other input, `cd_p(G_F) ≤ 1` for fields of characteristic `p`, is ProfiniteCohomology
+§11.9.
 
 The roadmap also proves the Abhyankar inequality: for an extension of valued fields `L/K`, the
 rational rank of the value group quotient `Γ_L/Γ_K`, plus the transcendence degree of the residue
@@ -1031,12 +1031,12 @@ Temkin 2017, Theorem 2.4.9, p. 109). For `p = 1` it reduces to `Kᵗ = Kˢ` and 
 Route for prime `p`: the Sylow pro-`p` subgroups of `G_K/W` map isomorphically onto those of
 `G_κ` (the kernel `I/W` has order prime to `p`, and `TauCeti.IsProPSylow.map_of_surjective`), so
 `cd_p(G_K/W) = cd_p(G_κ) ≤ 1` by `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq` and the bound
-`cd_p(G_κ) ≤ 1` for the residue field `κ` of characteristic `p` (ProfiniteCohomology,
-gap:char-p-galois-h2-vanishing); §3.1 gives a section of `G_K → G_K/W` through any closed subgroup
+`cd_p(G_κ) ≤ 1` for the residue field `κ` of characteristic `p` (ProfiniteCohomology §11.9);
+§3.1 gives a section of `G_K → G_K/W` through any closed subgroup
 surjecting onto `G_K/W`, which is the group form (ii) of Kuhlmann–Pank–Roquette; Galois theory over
 the perfection and §3.4 translate it to the field statement for every maximal choice. No finite
 generation and no Schur–Zassenhaus argument is used. *Needs:* §§2.2, 2.4, 2.10, §3.1, §3.4;
-ProfiniteCohomology (gap:char-p-galois-h2-vanishing); Tau Ceti `TauCeti.IsProPSylow`,
+ProfiniteCohomology §11.9; Tau Ceti `TauCeti.IsProPSylow`,
 `TauCeti.exists_isProPSylow`, `TauCeti.IsProPSylow.map_of_surjective`,
 `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`.
 
@@ -1063,8 +1063,8 @@ unramified quadratic extension is tame but no tame complement (§3.3).
 
 Layers 0 and 2; Tau Ceti Sylow theory, `TauCeti.cohomologicalDimensionAt` and the embedding-problem
 modules (`TauCeti.HasPGroupSolutions`, `TauCeti.exists_continuous_lift_of_compatible_levelSolutions`);
-ProfiniteProPGroups, Layers 2, 5 and 6; ProfiniteCohomology, Layer 11 and the bound
-`cd_p(G_F) ≤ 1` in characteristic `p` (gap:char-p-galois-h2-vanishing, §3.5).
+ProfiniteProPGroups, Layers 2, 5 and 6; ProfiniteCohomology Layer 11 (with §11.9, the bound
+`cd_p(G_F) ≤ 1` in characteristic `p`).
 
 ## Layer 4: height one
 
@@ -1648,8 +1648,8 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
   `TauCeti.CohomologicalDimensionLE.hasElementaryAbelianSolutions`; §3.1 proves only the
   compatibility of the level solutions for a pro-`p` kernel.
 - The bound `cd_p(G_F) ≤ 1` for every field `F` of characteristic `p`, from the Artin–Schreier
-  sequence and the vanishing of `Hⁱ(G_F, Fˢ)` for `i ≥ 1`, belongs to ProfiniteCohomology, Layer 9,
-  through the supplier contract below; §3.5 applies it to the residue field. The additive Hilbert 90
+  sequence and the vanishing of `Hⁱ(G_F, Fˢ)` for `i ≥ 1`, is ProfiniteCohomology §11.9, through
+  the supplier contract below; §3.5 applies it to the residue field. The additive Hilbert 90
   `H¹(G_F, Fˢ) = 0` is at the pinned Tau Ceti (`TauCeti.additiveHilbert90`).
 - Descent of finite presentation and descent of étaleness from the source of a faithfully flat
   morphism (EGA IV, 17.7.5(iv) and 17.7.7) belong to SchemeAndStackFoundations, Layer 1; §2.1 uses
@@ -1899,11 +1899,10 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
   `TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_subsingleton_succ` and
   `TauCeti.cohomologicalDimensionAt_le_of_isClosed` (Tau Ceti contract above). Used in §§3.1
   and 3.5.
-- What ProfiniteCohomology must provide (gap:char-p-galois-h2-vanishing): for every prime `p` and
-  every field `F` of characteristic `p`, `H²(G_F, ℤ/p) = 0` for the trivial module, so that
+- §11.9: for every prime `p` and every field `F` of characteristic `p`, `H²(G_F, ℤ/p) = 0` and
   `TauCeti.cohomologicalDimensionAt p (Field.absoluteGaloisGroup F) ≤ 1`, from the Artin–Schreier
   sequence `0 → 𝔽_p → Fˢ → Fˢ → 0` and the vanishing of `Hⁱ(G_F, Fˢ)` for `i ≥ 1` (Serre, *Galois
-  Cohomology*, II §2.2, Proposition 3 and Corollary 1).
+  Cohomology*, II §2.2, Proposition 3 and Corollary 1). Used in §3.5.
 
 ## References
 
