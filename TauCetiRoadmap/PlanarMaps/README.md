@@ -79,7 +79,7 @@ words decodes the blossoming tree of a simple triangulation. The topological sid
 combinatorial map on a surface, the Heffter–Edmonds–Ringel correspondence between cellular
 drawings and rotation systems, Euler's formula for graphs embedded in surfaces, planarity of
 graphs) is outside this roadmap. The relations with
-PlanarTopology and SurfaceTopology, with GeometricTopology and with Foams and LinkDiagrams
+the topology of surfaces, with GeometricTopology and with Foams and LinkDiagrams
 are each stated once, in Scope and ownership.
 
 Layer 1 defines combinatorial maps and their invariants. Layer 2 builds labelled trees, the
@@ -1874,15 +1874,15 @@ Stated elsewhere and used here:
 
 Related roadmaps, compared here and not used:
 
-- **PlanarTopology and SurfaceTopology.** The topological side of maps is outside this roadmap:
+- **The topology of maps.** The topological side of maps is outside this roadmap:
   drawing a combinatorial map on a surface and identifying its cells, the Heffter–Edmonds–Ringel
   correspondence between cellular drawings and rotation systems, Euler's formula for graphs
   embedded in a surface, generalized maps and non-orientable surfaces, the classification of
   surfaces, and the planarity of graphs (Kuratowski, Wagner, the five-colour theorem). Here planar
   means connected with `V − E + F = 2`, and no statement refers to a surface. The oriented dart
   carrier `CombinatorialMap` and its map `toPermutationTriple` to permutation triples are this
-  roadmap's (1.1). SurfaceTopology Layer 2 can cite PlanarMaps 1.1 for the carrier and the map to
-  permutation triples, and keep its conversions to and from generalized maps. The conversion from
+  roadmap's (1.1). A presentation of surfaces by generalized maps converts to and from this
+  carrier and cites 1.1 for it. The conversion from
   a generalized map to `CombinatorialMap` needs a closed surface with a chosen orientation. Here
   `equivMapTriple` identifies oriented dart maps with triples whose second permutation is a
   fixed-point-free involution.
