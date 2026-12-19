@@ -29,9 +29,9 @@ normalized solution of `∂̄v = μ` (§5.1).
 Two parts of the headline on deformations are not stated here. That the deformed map
 `f_μ = φ_μ ∘ f ∘ φ_μ⁻¹` is a rational map of degree `d` (README 3.1) is the conjugation theorem of
 PlanarQuasiconformalMaps §4.3 applied to `f`. That `t ↦ f_{tμ}` is a holomorphic family (README
-3.2) is not statable at the pins: it needs the rational maps of degree `d` as a complex manifold,
-or holomorphic families of rational maps, and neither pinned library has them. The file states the
-derivative of the family at `t = 0`, `hasDerivAt_deformation`.
+3.2) is specified in `README.md` only, through polynomials `P_t`, `Q_t` whose coefficients are
+holomorphic in `t`. The file states the derivative of the family at `t = 0`,
+`hasDerivAt_deformation`.
 
 The last theorem, `exists_iterate_image_connectedComponentIn_eq`, is Sullivan's theorem with every
 definition unfolded to Mathlib declarations.

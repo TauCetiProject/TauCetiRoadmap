@@ -278,7 +278,7 @@ Route for the second: if `N(p) = 0` every `e_j × N(p)` is `0`. If `N(p) ≠ 0`,
 if the symmetric bilinear form of `II_p` vanishes, which in characteristic other than `2` means
 `II_p = 0`.
 
-*Needs:* §2.1; Mathlib `crossProduct`, `Matrix.mulVec`.
+*Needs:* §1.1, §2.1; Mathlib `crossProduct`, `Matrix.mulVec`.
 
 **Checks.**
 - For a polynomial of degree `1` all flatness polynomials are `0`: every point of a plane is
@@ -405,7 +405,7 @@ of `K³` and is `0` because `K` is infinite.
 **Checks.**
 - `P = x₁ x₂ − x₃`, `i = 3`: `u₁ = (0, 1, x₁)`, `u₂ = (−1, 0, −x₂)`, `a = c = 0`, `b = −1`,
   `q = −2 α₁ α₂` and `Δ₃ = 1`. The asymptotic directions at every point are `u₁` and `u₂`, the
-  directions of the two lines of §1 through the point, and `N₃ Δ₃ = −1 ∉ (P)`.
+  directions of the two lines of Layer 1 through the point, and `N₃ Δ₃ = −1 ∉ (P)`.
 - `P = x₃ − x₁²` (a cylinder, `e₂ · N = 0`): `Δᵢ Nᵢ = 0` for all `i`.
 - `P = x₁² + x₂² − x₃²`, `i = 3`: the second fundamental form at a regular point is degenerate,
   with kernel the direction of the line through the vertex, and `N₃ Δ₃ ∈ (P)`.
@@ -621,7 +621,7 @@ Route. Let `𝓜` be the set of such lines. By §4.1 every regulus minor vanishe
   So each `ℓ ∈ 𝓜` has more than `9d − 12 ≥ 3d − 4` critical or flat points and is special
   (§2.2), and `#𝓜 ≤ d (3d − 4)` by §2.4.
 
-*Needs:* §1.3, §2.1, §2.2, §2.4, §3.2, §4.1, §4.2.
+*Needs:* §1.1, §1.3, §2.1, §2.2, §2.4, §3.2, §4.1, §4.2.
 
 **Checks.**
 - The hypothesis `d ≥ 3` is needed: every line of `Z(x₁ x₂ − x₃)` consists of points on a
@@ -783,7 +783,8 @@ lines in two zero sets; the second fundamental form at a regular point, asymptot
 critical and flat points, the flatness polynomials and special lines; tangent derivations and
 their constants; the theorem that flat surfaces are planes and the count of special lines;
 asymptotic forms in a chart and the passage from flecnodal asymptotic directions at a general
-point to lines through every nondegenerate regular point; the multiplication matrix and its
+point to lines through every point of `Z(P)` where `Nᵢ Δᵢ` does not vanish; the multiplication
+matrix and its
 minors; the theorem that doubly ruled surfaces are quadrics; the count of lines with many points
 on a second line; and the two structure theorems of Layer 5 over fields of characteristic zero.
 It owns no count of incidences for a finite set of points or lines.
@@ -810,8 +811,8 @@ Left to other roadmaps:
   plane zero set. The count of lines of a plane in a zero set is §1.2 here, over every infinite
   field; the real plane is its case of a polynomial not involving `x₃` and the plane `x₃ = 0`.
 - DistinctDistances owns the polynomial of low degree through a configuration of lines in `ℝ³`
-  and all counts of points on several lines of a finite configuration; it consumes §5.2 and
-  §5.3.
+  and all counts of points on several lines of a finite configuration; it consumes §§1.1–1.3,
+  §2.1, §5.2 and §5.3.
 
 Not treated here: the flecnode polynomial of Salmon and its degree `11d − 24`; the theorem of
 Monge, Cayley and Salmon in the degenerate case, that is, for surfaces whose second fundamental

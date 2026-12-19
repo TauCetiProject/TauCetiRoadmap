@@ -78,6 +78,16 @@ end Slices
 
 /-! ## Layer 3: transcendence degree one -/
 
+/-- **Domains of transcendence degree one** (README 3.1): if `φ` is a nontrivial exponential map on
+a domain `A` of transcendence degree one over a field `k`, then the ring of invariants is the
+algebraic closure `L` of `k` in `A`, and `A` is a polynomial ring in one variable over `L`. -/
+theorem ExponentialMap.invariants_eq_algebraicClosure_of_trdeg_one {k A : Type*} [Field k]
+    [CommRing A] [IsDomain A] [Algebra k A] (h : Algebra.trdeg k A = 1) (φ : ExponentialMap k A)
+    (hφ : φ.invariants ≠ ⊤) :
+    φ.invariants = Subalgebra.algebraicClosure k A ∧
+      ∃ s : A, Function.Bijective (aeval s : φ.invariants[X] →ₐ[φ.invariants] A) := by
+  sorry
+
 /-- An integrally closed subalgebra of transcendence degree one of a polynomial ring over a field
 is a polynomial ring in one variable (README 3.2). -/
 theorem nonempty_algEquiv_polynomial_of_isIntegrallyClosed {k σ : Type*} [Field k]
@@ -110,6 +120,36 @@ theorem nonempty_algEquiv_of_mvPolynomial_algEquiv_of_trdeg_one {k A₁ A₂ : T
     [CommRing A₂] [IsDomain A₂] [Algebra k A₂] [Algebra.FiniteType k A₂]
     (h₁ : Algebra.trdeg k A₁ = 1) (h₂ : Algebra.trdeg k A₂ = 1) {n : ℕ}
     (e : MvPolynomial (Fin n) A₁ ≃ₐ[k] MvPolynomial (Fin n) A₂) : Nonempty (A₁ ≃ₐ[k] A₂) := by
+  sorry
+
+/-- **Danielewski surfaces** (README 4.5): over any field `k`, for `n ≥ 2` and `h ∈ k[X]` with
+`h(0) ≠ 0`, the Makar-Limanov invariant of `k[x, y, z]/(xⁿ y − z² − h(x) z)` is `k[x]`
+(Crachiola, *On automorphisms of Danielewski surfaces*, Theorem 3.1 and Corollary 3.2). -/
+theorem makarLimanov_danielewski {k : Type*} [Field k] {n : ℕ} (hn : 2 ≤ n) (h : k[X])
+    (h0 : h.eval 0 ≠ 0) :
+    makarLimanov k (MvPolynomial (Fin 3) k ⧸ Ideal.span
+      ({MvPolynomial.X 0 ^ n * MvPolynomial.X 1 - MvPolynomial.X 2 ^ 2 -
+        aeval (MvPolynomial.X 0) h * MvPolynomial.X 2} : Set (MvPolynomial (Fin 3) k))) =
+      Algebra.adjoin k {Ideal.Quotient.mk _ (MvPolynomial.X 0)} := by
+  sorry
+
+/-- **The Koras–Russell cubic** (README 4.6): over an algebraically closed field `k`, the
+Makar-Limanov invariant of `k[x, y, z, w]/(x + x² y + z² + w³)` is `k[x]` (Crachiola 2006,
+Theorem 3.1). -/
+theorem makarLimanov_korasRussell {k : Type*} [Field k] [IsAlgClosed k] :
+    makarLimanov k (MvPolynomial (Fin 4) k ⧸ Ideal.span
+      ({MvPolynomial.X 0 + MvPolynomial.X 0 ^ 2 * MvPolynomial.X 1 + MvPolynomial.X 2 ^ 2 +
+        MvPolynomial.X 3 ^ 3} : Set (MvPolynomial (Fin 4) k))) =
+      Algebra.adjoin k {Ideal.Quotient.mk _ (MvPolynomial.X 0)} := by
+  sorry
+
+/-- **The Koras–Russell cubic is not affine three-space** (README 4.6): over every field `k`,
+`k[x, y, z, w]/(x + x² y + z² + w³)` is not isomorphic to `k[x₁, x₂, x₃]` as a `k`-algebra
+(Crachiola 2006, Corollary 3.2). -/
+theorem isEmpty_algEquiv_korasRussell_mvPolynomial {k : Type*} [Field k] :
+    IsEmpty ((MvPolynomial (Fin 4) k ⧸ Ideal.span
+      ({MvPolynomial.X 0 + MvPolynomial.X 0 ^ 2 * MvPolynomial.X 1 + MvPolynomial.X 2 ^ 2 +
+        MvPolynomial.X 3 ^ 3} : Set (MvPolynomial (Fin 4) k))) ≃ₐ[k] MvPolynomial (Fin 3) k) := by
   sorry
 
 /-! ## Layer 5: surfaces, the plane and cancellation -/

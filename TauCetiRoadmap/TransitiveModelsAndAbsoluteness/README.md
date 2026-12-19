@@ -65,10 +65,10 @@ embeddings between transitive classes and their direct limits.
   membership symbol `FirstOrder.Language.mem`. `ZFSet` is a structure for it by
   `ZFSet.instStructureSet`, a set `M` by `ZFSet.instStructureCoe`, and a class by the instance of
   §0.1. ZF and ZFC are Tau Ceti's `FirstOrder.Language.Theory.zf` and `Theory.zfc`, whose axioms
-  follow Kunen's formulation: Pairing, Union and Power Set assert a set containing the required
+  are stated in weak forms: Pairing, Union and Power Set assert a set containing the required
   elements, and Replacement asserts a set containing the image.
-- **Formulas.** Bounded formulas are Tau Ceti's `BoundedFormula.IsDeltaZero`, built from atomic
-  formulas by implication and the bounded universal quantifier `allMem`. The language has no
+- **Formulas.** Bounded formulas are Tau Ceti's `BoundedFormula.IsDeltaZero`, built from `⊥` and
+  atomic formulas by implication and the bounded universal quantifier `allMem`. The language has no
   function symbols, so every term is a variable.
 - **Elementarity.** Elementary embeddings and elementary substructures are Mathlib's
   `M ↪ₑ[L] N` and `L.ElementarySubstructure M`. An elementary embedding between classes is an
@@ -128,7 +128,8 @@ transitive class satisfies Extensionality and every class satisfies Foundation.
 For a transitive class `C`, prove that `{α : Ordinal | α.toZFSet ∈ C}` is a lower set, and that an
 element `x` of `C` satisfies Tau Ceti's `isOrdinalFormula` in `C` exactly when `x.IsOrdinal`.
 
-Define, for a class `C` and an ordinal `α`, using Tau Ceti's `ZFSet.IsInjFunc` and `ZFSet.IsFunc`:
+Define, for a class `C` and an ordinal `α`, using Tau Ceti's `ZFSet.IsInjFunc` and Mathlib's
+`ZFSet.IsFunc`:
 
 - `IsCardinalIn C α`: for no `β < α` does `C` contain an injection of `α.toZFSet` into
   `β.toZFSet`;
@@ -189,7 +190,7 @@ Mathlib characterizes `V_ α` by the rank and computes its cardinality. Prove in
 
 ### 0.4 Transitive closure and hereditary cardinality
 
-Define `ZFSet.transitiveClosure x`, the least transitive set that includes `x`, and prove:
+Define `transitiveClosure x`, the least transitive set that includes `x`, and prove:
 
 - `x ⊆ transitiveClosure x`, it is transitive, and it is included in every transitive set that
   includes `x`;
@@ -197,7 +198,7 @@ Define `ZFSet.transitiveClosure x`, the least transitive set that includes `x`, 
 - `rank (transitiveClosure x) = rank x`; monotonicity; `transitiveClosure x = x` for transitive
   `x`; `(rank x).card ≤ card (transitiveClosure x)`.
 
-Define, for a cardinal `κ`, the set `ZFSet.hereditarilyLT κ`, written `H_κ`, of the sets `x` with
+Define, for a cardinal `κ`, the set `hereditarilyLT κ`, written `H_κ`, of the sets `x` with
 `card (transitiveClosure x) < κ`, as a subset of `V_ κ.ord` cut out by `ZFSet.sep`, and prove:
 
 - `x ∈ H_κ ↔ card (transitiveClosure x) < κ`, for every cardinal `κ`;
@@ -220,7 +221,7 @@ Define, for a cardinal `κ`, the set `ZFSet.hereditarilyLT κ`, written `H_κ`, 
 
 ### Dependencies
 
-§§0.1–0.3 use Mathlib and the Tau Ceti library only. §0.4 uses §0.3.
+§0.1 and §0.3 use Mathlib and the Tau Ceti library only. §0.2 uses §0.1. §0.4 uses §0.3.
 
 ## Layer 1: the Lévy hierarchy and absoluteness
 
@@ -307,10 +308,14 @@ For structures `M` and `N` of the language of set theory, a map `f : M → N` is
 
 ### 1.3 The standard absolute notions
 
-Tau Ceti supplies `Δ₀` formulas, with their realization in transitive sets, for singletons,
-unordered and ordered pairs, functions, injections, surjections, transitive sets and ordinals.
+Tau Ceti supplies `Δ₀` formulas, with their realization in transitive sets, for transitive sets
+and ordinals. Its formulas for singletons, unordered and ordered pairs, functions, injections and
+surjections have realization lemmas in transitive sets and are not `Δ₀`: `set.singletonFormula`
+is `∀ t, t ∈ y ↔ t = x`, whose quantifier is not bounded.
 Define `Δ₀` formulas for the following notions, prove that each is `Δ₀`, and prove for each the
-realization lemma in a transitive class: `x = ∅`; `x ⊆ y`; `z = x ∪ y`; `z = x ∩ y`; `y = ⋃ x`;
+realization lemma in a transitive class: `y = {x}`; `z = {x, y}`; `z` is the ordered pair of `x`
+and `y`; `f` is a function from `x` to `y`; `f` is an injection of `x` into `y`; `f` is a
+surjection of `x` onto `y`; `x = ∅`; `x ⊆ y`; `z = x ∪ y`; `z = x ∩ y`; `y = ⋃ x`;
 `y = x ∪ {x}`; `x` is a successor ordinal; `x` is a limit ordinal; `x` is a natural number;
 `x = ω`; `x` is a set of ordered pairs; `y` is the domain of `x`; `y` is the range of `x`;
 `z = x × y`; `g` is the restriction of the function `f` to `x`; `y` is the image of `x` under
@@ -337,9 +342,9 @@ transitive class `C`:
 
 **Checks.**
 
-- If `C` is a countable transitive class and the set `y` of the subsets of `ω` lying in `C` is a
-  member of `C`, then `C` satisfies "`y` is the power set of `ω`" and `y ≠ ZFSet.powerset ω`:
-  the notion is not absolute.
+- If `C` is a countable transitive class with `ω ∈ C` and the set `y` of the subsets of `ω` lying
+  in `C` is a member of `C`, then `C` satisfies "`y` is the power set of `ω`" and
+  `y ≠ ZFSet.powerset ω`: the notion is not absolute.
 - "`x` is countable" holds of `ℵ₁.ord` in no transitive class, and holds of an infinite countable
   ordinal `α` in the universe while failing in the transitive class `(α + 1).toZFSet`, whose only
   member that is a function is `∅`.
@@ -455,9 +460,7 @@ Prove (Jech, Chapter 12; Kanamori, §1):
 - The closure condition holds at `λ = ω` and at `λ = 1` and fails at `λ = 2`, where
   `x = {∅}` and `f ∅ = {∅}` have range `{{∅}} ∉ V_ 2`: the hypothesis `λ > ω` is needed for the
   equivalence.
-- If `κ` is the least ordinal with `V_ κ ⊨ Theory.zfc`, then `κ` has cofinality `ω`, so it is
-  not `κ'.ord` for an inaccessible `κ'`: satisfaction of ZFC by `V_ κ` does not imply the closure
-  condition.
+
 
 ### 2.3 The sets `H_κ`
 
@@ -492,8 +495,8 @@ and satisfies `Theory.zf`. Prove:
 - for an inner model `C`: `(rank x).toZFSet ∈ C` and `V_ α ∩ C ∈ C` (§1.4); every cardinal of the
   universe is a cardinal in `C`, every regular cardinal is regular in `C`, and every inaccessible
   cardinal is inaccessible in `C`;
-- for an inner model `C` satisfying `Theory.zfc`, every set of `C` is the range of a function in
-  `C` whose domain is an ordinal.
+- for a transitive class `C` satisfying `Theory.zfc`, every set of `C` is the range of a function
+  in `C` whose domain is an ordinal.
 
 *Needs:* Mathlib `Small`, `ZFSet.rank`; Tau Ceti `ZFSet.model_zfc`,
 `FirstOrder.Language.Theory.zf`; §§0.1–0.2, 1.4, 2.1.
@@ -559,8 +562,8 @@ Tau Ceti `ZFSet.model_zfc`; §§0.3, 1.4, 2.4, 3.1.
 
 **Checks.**
 
-- The least `β` with `V_ β` an elementary substructure of `ZFSet` has cofinality `ω`, so it is
-  not `c.ord` for a regular cardinal `c`, although `V_ β ⊨ Theory.zfc`.
+- The least `β` with `V_ β` an elementary substructure of `ZFSet` is above `ω` and has cofinality
+  `ω`, so it is not `c.ord` for a regular cardinal `c`, although `V_ β ⊨ Theory.zfc`.
 
 ### 3.3 Elementary substructures of `H_θ`
 
@@ -690,8 +693,8 @@ For a `Σ₀`-elementary `j`, prove:
   `M`, so `α ≤ j α`; write `j α` also for the ordinal `β` with `j α.toZFSet = β.toZFSet`;
 - if `ω ∈ M` then `j ω = ω` and `j n = n` for every natural number `n`;
 - if `f ∈ M` is a function and `x` is in its domain then `j f` is a function and
-  `(j f) (j x) = j (f x)`; the domain and range of `j f` are the images under `j` of the domain
-  and range of `f`;
+  `(j f) (j x) = j (f x)`; if the domain `d` and the range `r` of `f` are members of `M`, then
+  the domain of `j f` is `j d` and its range is `j r`;
 - if `x ∈ M` is finite then `j x = {j y | y ∈ x}`.
 
 For an elementary embedding `j` between transitive classes satisfying ZF, prove
@@ -722,7 +725,7 @@ every member of `x`, take in `M` a bijection `f` from an ordinal `α` onto `x`; 
 bijection from `α` onto `j x` with `(j f) ξ = j (f ξ) = f ξ`, so `j x = x`.
 
 *Needs:* Mathlib `FirstOrder.Language.ElementaryEmbedding`; Tau Ceti
-`FirstOrder.Language.Theory.zfc`; §§1.4, 2.4, 5.1.
+`FirstOrder.Language.Theory.zfc`; §§1.4, 2.4, 4.2, 5.1.
 
 **Checks.**
 
@@ -846,11 +849,7 @@ This roadmap owns:
 - reflection for cumulative hierarchies, the elementary levels of the universe, and elementary
   substructures of `H_θ` (Layer 3);
 - the transitive collapse of a set-like well-founded relation on a type of any universe, with its
-  uniqueness and rigidity statements, and the collapse of classes of sets (Layer 4). The
-  AdmissibleSets roadmap of https://github.com/TauCetiProject/TauCetiRoadmap/pull/6756 states the
-  collapse of a well-founded extensional relation on a `Small.{0}` type into `ZFSet.{0}` in its
-  §1.6. That is the case `u = 0` of §4.1, and when both are in the repository the two are
-  reconciled: the more general statement is the one owned, and the other is derived from it;
+  uniqueness and rigidity statements, and the collapse of classes of sets (Layer 4);
 - elementary embeddings between transitive classes: preservation, critical points, embeddings of
   the universe, and direct limits (Layer 5).
 
