@@ -111,7 +111,7 @@ the filtration invariants of knots.
 7. **Knots in `S³`.** Knots are Tau Ceti's
    `SmoothCircleEmbedding (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`, compared with
    diagrams through the affine chart of LinkDiagrams §3.3 and the generic presentations of
-   KhovanovHomology §4.6. Linking numbers of disjoint sets of components are half the signed count
+   LinkDiagrams §2.6. Linking numbers of disjoint sets of components are half the signed count
    of the crossings between them.
 8. **Normalization of filtration invariants.** The matrix factorization literature computes the
    homology of the mirror (Rose–Wedrich, Theorem 2), and Lewark–Lobb define their reduced
@@ -459,10 +459,11 @@ local equivalences along the move word. For colored PD-codes `D`, `D'` with
 `KhR_N(D; φ) ≅ KhR_N(D'; φ)` for every coefficient system, bigraded when `φ` is graded, and filtered
 when `φ` is constant (Layer 6), through the planar move relation and dictionary of LinkDiagrams
 §§1.9, 2.9. Define the colored complex of a smooth colored link in `ℝ³` and of a knot in `S³`
-through the generic presentations of KhovanovHomology §4.6 and the affine chart of LinkDiagrams
-§3.3, with comparison equivalences between choices.
+through the generic presentations of LinkDiagrams §2.6 and the affine chart of LinkDiagrams §3.3,
+with comparison equivalences between choices, as KhovanovHomology §4.6 does for Khovanov's complex
+of a smooth link in `ℝ³`.
 
-*Needs:* §3.1; KhovanovHomology §4.6; LinkDiagrams §§1.9, 2.9, 3.3; Tau Ceti
+*Needs:* §3.1; KhovanovHomology §4.6; LinkDiagrams §§1.9, 2.6, 2.9, 3.3; Tau Ceti
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`; Mathlib `HomotopyEquiv`.
 
 ### 3.3 Fork slides and the fork-compatible normalization
@@ -559,7 +560,7 @@ moves a `c`-labelled strand, over or under, across a merge `(a, b) → a + b` (o
 
 ### Dependencies
 
-Layers 1–2. KhovanovHomology §4.6. LinkDiagrams §§1.9, 2.9, 3.3. Foams §§2.6–2.8. Tau Ceti:
+Layers 1–2. KhovanovHomology §4.6. LinkDiagrams §§1.9, 2.6, 2.9, 3.3. Foams §§2.6–2.8. Tau Ceti:
 Reidemeister equivalence of codes. Mathlib: homotopy equivalences, shift functors and total
 complexes.
 
@@ -1081,7 +1082,8 @@ adjunctions); §6.5 (relations as the kernel of compilation, for §5.2); §§7.1
 ### From LinkDiagrams
 
 §§1.6, 1.8 (open models of tangle diagrams, the local planar calculus); §§1.9, 2.9 (the planar move
-relation and its dictionary); §3.3 (the affine chart).
+relation and its dictionary); §2.6 (generic presentations of labelled smooth links and the move
+words comparing two of them); §3.3 (the affine chart).
 
 ### From SpectralSequencesAndConvergence
 
