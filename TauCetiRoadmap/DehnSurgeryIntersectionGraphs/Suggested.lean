@@ -29,8 +29,10 @@ Not statable at the pins, and specified in `README.md` only:
 * the combinatorial dichotomies of Layer 3 (Culler–Gordon–Luecke–Shalen's Proposition 2.5.6,
   Gordon–Luecke's Proposition 2.0.1, Gordon's Theorems 5.1 and 5.6), the topology of their faces
   (README 4.1, 4.2) and the realisation of graph pairs by surfaces in Layer 1: they are statements
-  about the labelled fat-vertex graphs and graph pairs of README 1.3, combinatorial maps that are
-  not declarations of the pinned libraries;
+  about the labelled graph pairs of README 1.3. Tau Ceti's `TauCeti.BipartiteRibbonGraph` carries
+  a connected fat-vertex graph with at least one edge, but the pins have neither the labels, signs
+  and edge correspondence of a graph pair nor disconnected planar maps with isolated vertices and
+  components placed in faces, which the subgraphs of README 3.4 are;
 * Culler–Gordon–Luecke–Shalen's theorems on compressing surfaces under filling (README 4.3): the
   cable spaces in the conclusion of their Theorem 2.0.1, and the essential planar surfaces of a
   compact `3`-manifold with their boundary slopes in their Theorem 2.4.6, are not declarations of

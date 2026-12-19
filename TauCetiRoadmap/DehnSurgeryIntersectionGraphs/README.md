@@ -222,6 +222,15 @@ boundary cycle for each vertex with no darts (an isolated vertex). Each connecte
   edge of `G_P` joins parallel vertices exactly when the corresponding edge of `G_Q` joins
   antiparallel vertices. A **trivial loop** is a disc face with exactly one edge.
 
+A connected fat-vertex graph with at least one edge is Tau Ceti's `TauCeti.BipartiteRibbonGraph`,
+with the darts as its edges, the vertices as its black vertices with rotation `σ`, and the edges as
+its white vertices, all of degree two, with rotation `ι`. Its faces, the orbits of
+`TauCeti.BipartiteRibbonGraph.facePerm = (ι ∘ σ)⁻¹`, correspond under `ι` to the boundary cycles,
+`TauCeti.BipartiteRibbonGraph.eulerChar` is `V − E + F`, and planarity is genus `0`
+(`TauCeti.BipartiteRibbonGraph.IsConnected.two_sub_two_mul_genus`). This section adds to that
+carrier the isolated vertices, the placement of components in faces, the boundary darts of a graph
+in a disc, and the labels, signs and edge correspondence of graph pairs.
+
 Prove the realisation theorem: surfaces satisfying (A1) and (A2) of §1.2 determine a graph pair,
 with the fat vertices the discs `P̂ ∖ int P` and `Q̂ ∖ int Q`, the edges the arc components of
 `P ∩ Q`, the labels the numbers of the boundary components of the other surface in their order
@@ -253,7 +262,10 @@ graph in a closed surface `S` with all faces discs, `V − E + F = χ(S)`, and i
   rule forces every edge of `G_P` to join labels of opposite parity; so with `q = 2` and `Δ = 1`
   each edge joins the label `1` at one end to the label `2` at the other.
 
-*Needs:* §§1.1, 1.2; Mathlib `Equiv.Perm`, `Equiv.Perm.cycleType`, `ZMod`.
+*Needs:* §§1.1, 1.2; Tau Ceti `TauCeti.BipartiteRibbonGraph`,
+`TauCeti.BipartiteRibbonGraph.facePerm`, `TauCeti.BipartiteRibbonGraph.eulerChar`,
+`TauCeti.BipartiteRibbonGraph.IsConnected.two_sub_two_mul_genus`; Mathlib `Equiv.Perm`,
+`Equiv.Perm.cycleType`, `ZMod`.
 
 ### 1.4 Glass's index lemma
 
@@ -469,10 +481,11 @@ The great `x`-cycles that the induction produces are converted into Scharlemann 
 
 ### 3.4 Webs and great webs
 
-A **`k`-web** in `G_Q` is a subgraph `Λ` all of whose vertices have the same sign, such that at most
-`k` dart ends of `G_Q` at vertices of `Λ` are not ends of edges of `Λ`. It is **great** if it lies
-in the interior of a disc `D_Λ ⊂ Q̂` every vertex of `G_Q` in which is a vertex of `Λ`. Prove
-(Gordon, *Combinatorial methods*, §§5–6):
+Let `(G_P, G_Q)` be a graph pair (§1.3) without trivial loops, `G_P` in the closed surface `P̂` and
+`G_Q` in `Q̂`. A **`k`-web** in `G_Q` is a subgraph `Λ` with at least one vertex, all of whose
+vertices have the same sign, such that at most `k` dart ends of `G_Q` at vertices of `Λ` are not
+ends of edges of `Λ`. It is **great** if it lies in the interior of a disc `D_Λ ⊂ Q̂` every vertex
+of `G_Q` in which is a vertex of `Λ`. Prove (Gordon, *Combinatorial methods*, §§5–6):
 
 - Theorem 5.1. If `Δ > 1 − χ(P̂)/p`, then either `G_P` represents all types or `G_Q` contains a
   `(p − χ(P̂))`-web. Route: the trivial type by an Euler count on the subgraph of `G_P` of edges
@@ -497,6 +510,16 @@ in the interior of a disc `D_Λ ⊂ Q̂` every vertex of `G_Q` in which is a ver
   `Q̂`, then `G_Q` itself is a `0`-web: every dart end lies on an edge of `G_Q`.
 - For a sphere `P̂`, `1 − χ(P̂)/p = 1 − 2/p < 1`, so Theorem 5.1 applies for every `Δ ≥ 1`; for a
   torus `P̂` it needs `Δ > 1`.
+- Both hypotheses on the graphs are needed. Take `p = q = 2`, `Δ = 1`, both surfaces spheres, `G_P`
+  two vertices of one sign, each with a loop joining its labels `1` and `2`, neither loop inside
+  the other, and `G_Q` two vertices of opposite signs joined by an edge labelled `1` at both ends
+  and one labelled `2` at both ends; every edge joins darts of opposite character, so this is a
+  graph pair. The disc faces of `G_P` are its two trivial loops, with `[D] = ±e_λ` and
+  `Σ|aᵢ| = 1`, so `G_P` represents no type; `G_Q` has no `x`-cycle, hence no Scharlemann cycle, and
+  a web of one vertex leaves `2 > p − χ(P̂) = 0` dart ends unused. So the three statements above
+  fail for this pair. If the empty subgraph were a web, it would be a great `0`-web, in a disc
+  missing `G_Q`: Theorems 5.1 and 5.6 would hold for every graph pair, and this great
+  `(p − 2)`-web would contain no Scharlemann cycle.
 
 *Needs:* §§1.3, 1.4, 2.2, 3.1, 3.3.
 
@@ -508,8 +531,8 @@ subgraph `Σ` with all vertices parallel and a vertex `y₀` such that every occ
 **great** if a disc bounded by it contains only vertices of the sign of `Σ` (Gordon–Luecke,
 *Reducible manifolds*, §2, p. 390). If a great `k`-web of §3.4 has a label `x` all of whose
 occurrences at all its vertices are on edges of the web, each component of the web is a great
-`x`-web. Prove, assuming that the
-vertices of the other graph alternate in sign along `T` (the separating case of §1.2):
+`x`-web. Prove, assuming that the other graph has at least four vertices and that they alternate
+in sign along `T` (the separating case of §1.2):
 
 - Theorem 2.3. A great `x`-web in `G` gives two Scharlemann cycles on distinct label pairs
   (pp. 390–391): every face of the web inside its disc is an `x`-face and contains a Scharlemann
@@ -517,13 +540,17 @@ vertices of the other graph alternate in sign along `T` (the separating case of 
   number of edges of the web is at least `2V − 1` because each vertex carries the label `x` at
   least `Δ ≥ 2` times and, by the parity rule, no edge between parallel vertices has the label `x`
   at both ends, produces an `x`-face with no Scharlemann cycle. Gordon (*Combinatorial methods*,
-  sketch of proof of Theorem 6.5) applies the theorem under the sole hypothesis `Δ ≥ 2`; the
-  count uses `Δ` only through the bound `E ≥ (V − 1)Δ + 1 ≥ 2V − 1`.
+  sketch of proof of Theorem 6.5) applies the theorem when the other graph has `p ≥ 4` vertices,
+  using of the distance only `Δ ≥ 2`; the count uses `Δ` only through the bound
+  `E ≥ (V − 1)Δ + 1 ≥ 2V − 1`.
 
 **Checks.**
 
-- With two labels there is only one label pair, so two Scharlemann cycles on distinct label pairs
-  cannot exist: in §6.4 the case `p = 2` is treated separately.
+- Four labels are needed. Let `G` be two positive vertices joined by four edges, each labelled `1`
+  at one end and `2` at the other, the labels alternating around each vertex, and the other graph
+  two vertices of opposite signs joined by the four corresponding edges, with `Δ = 2`: a graph pair
+  without trivial loops. `G` itself is a great `1`-web, and its four bigons are Scharlemann cycles,
+  all on the one label pair `{1, 2}`. In §6.4 the case `p = 2` is treated separately.
 - With `Δ = 1` a vertex carries the label `x` once, the count gives only `E ≥ V`, and the theorem is
   not claimed.
 
@@ -533,9 +560,9 @@ vertices of the other graph alternate in sign along `T` (the separating case of 
 
 ### 4.1 Scharlemann cycles and lens space summands
 
-Let `D` be a Scharlemann cycle of order `k` in `G_P` with label pair `{i, i + 1}`, whose edges lie
-in a disc `E ⊂ Q̂` (automatic when `Q̂` is a sphere), with `int D ∩ E = ∅`. Let `H_{(i,i+1)}` be
-the part of `V_β` between the meridian discs bounded by the components `i` and `i + 1` of `∂Q`.
+Let `D` be a Scharlemann cycle of order `k ≥ 2` in `G_P` with label pair `{i, i + 1}`, whose edges
+lie in a disc `E ⊂ Q̂` (automatic when `Q̂` is a sphere), with `int D ∩ E = ∅`. Let `H_{(i,i+1)}`
+be the part of `V_β` between the meridian discs bounded by the components `i` and `i + 1` of `∂Q`.
 Prove that a regular neighbourhood `N(E, D)` of `E ∪ H_{(i,i+1)} ∪ D` is a punctured lens space with
 fundamental group `ℤ/k` (Gordon, *Combinatorial methods*, Theorem 4.1; Culler–Gordon–Luecke–Shalen,
 Lemma 2.5.2(b), pp. 280–281: a `0`-handle, a `1`-handle and a `2`-handle running `k` times over it).
@@ -637,11 +664,13 @@ punctured discs `P₁`, `P₂` are incompressible and give graphs in discs as in
 
 **Cable spaces** are GraphManifolds §3.2's `C(p, q)`, `q ≥ 2`; a
 closed `3`-manifold is **Haken** if it is irreducible and contains an incompressible surface
-(GeometricTopology §8.3). The incompressibility of a surface in `T² × I` used for Lemma 2.5.3 and for
-§6.1 is Waldhausen's: a connected incompressible surface in `F × I` disjoint from `F × {1}` is a
-boundary-parallel annulus or parallel to `F × {0}` (Waldhausen, *On irreducible 3-manifolds which
-are sufficiently large*, Proposition 3.1, as cited by Culler–Gordon–Luecke–Shalen, p. 286); prove
-it here for `F` a torus.
+(GeometricTopology §8.3). The incompressibility of a surface in `T² × I` used for Lemma 2.5.3 is
+Waldhausen's: a connected incompressible surface in `F × I`, other than a sphere or a disc, disjoint
+from `F × {1}` is a boundary-parallel annulus or parallel to `F × {0}` (Waldhausen, *On irreducible
+3-manifolds which are sufficiently large*, Proposition 3.1, as cited by Culler–Gordon–Luecke–Shalen,
+p. 286). For `F` a torus the closed case is GeometricTopology §8.1's product theorem, that a closed
+incompressible torus in the interior of `T² × [0, 1]` cobounds with `T² × {0}` a region homeomorphic
+to `T² × [0, 1]`; prove here the case with boundary.
 
 **Checks.**
 
@@ -752,7 +781,15 @@ the functions `h|F(λ)` by moving `F(λ)` vertically in `S² × ℝ` by `g_λ`, 
 generic approximation of paths of functions of CerfTheory §2.5 with the collars kept fixed. The
 triad hypotheses of CerfTheory (the function constant on the boundary) fail for `h|F(λ)`, so the
 argument is run on the surface cut along the collars, with the local models of births, deaths and
-crossings from CerfTheory §§2.1–2.4, which are local and do not use the triad boundary.
+crossings from CerfTheory §§2.1–2.4, which are local and do not use the triad boundary. That gives
+every condition but the slopes of the graphic. No branch is vertical: the graphic is an immersion
+with semicubical cusps (CerfTheory §2.4), and at a cusp of normal form `c(λ) + x³ + σ(λ)x`
+(CerfTheory §2.2) its tangent has slope `c′(λ₀)`. The slopes at the finitely many singular points
+(the speeds of the two values at a crossing, `c′(λ₀)` at a cusp) are made nonzero by one more
+perturbation `a(λ)β`, with `β` equal to `1` near the critical points and `0` on the collars and `a`
+small: it adds `a(λ)` to every critical value and `a′(λ)` to every slope, changes neither the
+critical points nor the coincidences of values, and `a′` at the singular parameters is chosen to
+avoid the finitely many values that make a slope zero.
 
 Prove Gordon–Luecke's Proposition 1: if `K ⊂ S³` is nontrivial and `M_K(n) ≅ S³` for a slope
 `n ≠ μ_K` at distance `Δ` from `μ_K`, then there are planar surfaces `P` and `Q` in `M_K` with
@@ -769,8 +806,8 @@ a parameter where no arc is boundary-parallel in either surface (Lemmas 1.3–1.
 - The proposition gives `Q` a level surface of a thin presentation of `K`, which is what §6.2 needs
   for (Sa) and (Ta): its capped-off sphere is a Heegaard sphere of `S³`.
 
-*Needs:* §§1.2, 5.1, 5.2, 5.3; CerfTheory §2.1, CerfTheory §2.3, CerfTheory §2.4, CerfTheory §2.5;
-GeometricTopology §3.3 (isotopy extension).
+*Needs:* §§1.2, 5.1, 5.2, 5.3; CerfTheory §2.1, CerfTheory §2.2, CerfTheory §2.3, CerfTheory §2.4,
+CerfTheory §2.5; GeometricTopology §3.3 (isotopy extension).
 
 ## Layer 6: knots in the three-sphere
 
@@ -795,8 +832,9 @@ smooth tubular neighbourhood `N` of `K` (GeometricTopology §1.5), a slope `s'` 
   `Φ_r((D² ∖ 0) × S¹) ≅ T² × (0, 1]`; both boundary tori are locally flat and separating, so the
   taming lemma below, applied to their union in the open set `Φ((int D² ∖ 0) × S¹)`, carries them
   onto smooth tori by a homeomorphism, and `∂N` is incompressible in `T² × (0, 1]` since its
-  meridian and longitude generate `π₁`. By Waldhausen's theorem (§4.3) `W ≅ T² × [0, 1]`, with the
-  meridian of `N` going to the meridian of `Φ_r` (each bounds a disc meeting `K` once).
+  meridian and longitude generate `π₁`. By GeometricTopology §8.1's product theorem, applied in
+  `T² × [ε, 1]` for small `ε > 0` with the end `T² × {1}`, `W ≅ T² × [0, 1]`, with the meridian of
+  `N` going to the meridian of `Φ_r` (each bounds a disc meeting `K` once).
 
 Prove the **taming lemma** that the comparison uses: if `X` is a smooth `3`-manifold without
 boundary and `S ⊂ X` a compact surface, locally flat and two-sided (as is a surface each of whose
@@ -824,10 +862,11 @@ This is the essential sphere from which §§6.3 and 6.4 start.
 - The shrinking `Φ_r` is needed: `Φ` itself may have a wild boundary torus, and then
   `S³ ∖ Φ(int D² × S¹)` is not homeomorphic to the exterior of `N`.
 
-*Needs:* §4.3 (Waldhausen's theorem for `T² × I`); GeometricTopology §1.5 (tubular neighbourhoods),
-GeometricTopology §2.1 (Brown's collaring theorem), GeometricTopology §5.2 (uniqueness of fillings
-along a slope), GeometricTopology §11.2 (existence relative to a closed subset and uniqueness of
-smooth structures on `3`-manifolds), GeometricTopology §11.2.1 (smooth structures on surfaces);
+*Needs:* GeometricTopology §8.1 (the product theorem for tori in `T² × [0, 1]`),
+GeometricTopology §1.5 (tubular neighbourhoods), GeometricTopology §2.1 (Brown's collaring
+theorem), GeometricTopology §5.2 (uniqueness of fillings along a slope), GeometricTopology §11.2
+(existence relative to a closed subset and uniqueness of smooth structures on `3`-manifolds),
+GeometricTopology §11.2.1 (smooth structures on surfaces);
 Tau Ceti `TauCeti.IsSphereBoundsBall`, `TauCeti.IsSolidTorusNeighborhood`, `TauCeti.SolidTorus`,
 `TauCeti.SolidTorus.boundaryInclusion`, `TauCeti.knotExterior`, `TauCeti.DehnFilling`,
 `TauCeti.IsLocallyFlat`, `TauCeti.IsTubularNeighborhood`.
@@ -1099,6 +1138,13 @@ The following belong elsewhere.
   `TauCeti.LensSpace.instChartedSpace` and `TauCeti.LensSpace.instIsManifold`.
 - `TauCeti/Geometry/Manifold/Morse/Generic/Relative.lean`:
   `ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl`.
+- `TauCeti/Combinatorics/RibbonGraph/Basic.lean`: `TauCeti.BipartiteRibbonGraph` with `facePerm`,
+  `eulerChar` and `IsConnected`; `TauCeti/Combinatorics/RibbonGraph/Genus.lean`:
+  `TauCeti.BipartiteRibbonGraph.genus`,
+  `TauCeti.BipartiteRibbonGraph.IsConnected.two_sub_two_mul_genus`. A connected fat-vertex graph of
+  §1.3 above with at least one edge is such a graph, its edges being white vertices of degree two;
+  isolated vertices, placements of components in faces, labels, signs and the edge correspondence
+  of graph pairs are §1.3's.
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -1110,7 +1156,9 @@ The following belong elsewhere.
 - §5.1: the exterior of a knot. §5.2: Dehn filling along a slope, its uniqueness up to
   homeomorphism for every gluing, its smooth structure, `H₁(S³_{p/q}(K)) ≅ ℤ/p`, and the fillings
   of the unknot.
-- §8.1: Alexander's theorem, Dehn's lemma, the loop theorem, the knot-group theorem. §8.2: prime
+- §8.1: Alexander's theorem, Dehn's lemma, the loop theorem, the knot-group theorem, and the
+  product theorem: a closed incompressible torus in the interior of `T² × [0, 1]` cobounds with
+  `T² × {0}` a region homeomorphic to `T² × [0, 1]`. §8.2: prime
   decomposition. §8.3: incompressible surfaces and Haken manifolds. §8.4: Seifert fibred spaces,
   uniqueness of Seifert fibrations.
 - §11.2: a topological `3`-manifold has a smooth structure, which may be prescribed near a closed
@@ -1131,9 +1179,9 @@ The following belong elsewhere.
 ### From TauCetiRoadmap.CerfTheory
 
 - §1.2: bump perturbations separating critical values.
-- §§2.1, 2.3, 2.4: the local models of birth–death points and crossings, and the graphic of a
-  generic path of functions. §2.5: generic approximation of paths of functions, by jet
-  transversality and separation of critical values.
+- §§2.1–2.4: the local models of birth–death points, of paths through them and of crossings, and
+  the graphic of a generic path of functions. §2.5: generic approximation of paths of functions,
+  by jet transversality and separation of critical values.
 
 ### From TauCetiRoadmap.MorseTheory
 
