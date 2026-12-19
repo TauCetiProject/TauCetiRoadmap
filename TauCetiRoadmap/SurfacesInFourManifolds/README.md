@@ -531,9 +531,9 @@ orientation.
   the generator of `H²(ℂP^{m−1}; ℤ)`, so it has no framing; `S^{k+1} × {0} ⊂ S^{k+1} × ℝ²` has
   positive framings forming a single class for `k ≥ 1`.
 
-*Needs:* §§2.1–2.3; Tau Ceti `TauCeti.SmoothEmbedding`; GeometricTopology 11.3 (smooth
-triangulations); AlgebraicTopology 8.9 (relative obstruction theory) and 8.10 (representability);
-CharacteristicClasses 2.2 (Euler class as the primary obstruction) and 2.3 (transverse sections);
+*Needs:* §§2.1–2.3; Tau Ceti `TauCeti.SmoothEmbedding`; GeometricTopology §11.3 (smooth
+triangulations); AlgebraicTopology §§8.9 (relative obstruction theory) and 8.10 (representability);
+CharacteristicClasses §§2.2 (Euler class as the primary obstruction) and 2.3 (transverse sections);
 Layers 3.1–3.2 for the surface case; Layer 5.2 for transport along isotopies.
 
 ### Examples
@@ -713,10 +713,10 @@ mod-`2` fundamental class.
 
 *Needs:* §3.1; Tau Ceti `TauCeti.HomologicalOrientation.mapFundamentalClass`,
 `TopPair.singularHomology`, `TopPair.singularHomologyFunctor`, `TopPair.singularHomologyδ`;
-AlgebraicTopology 2.1, 2.4 (relative singular homology), 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
-CharacteristicClasses 2.4 (embedding Gysin maps, self-intersection formula); FourManifolds
-(Conventions: the intersection form of closed four-manifolds); GeometricTopology 4.1, 4.3
-(linking numbers, Seifert surfaces); TangentialBordism 2.1 (compact neighbourhoods); Layer 4.1.
+AlgebraicTopology §§2.1, 2.4 (relative singular homology), 6.3 (relative fundamental classes), 6.4 (Poincaré–Lefschetz duality);
+CharacteristicClasses §2.4 (embedding Gysin maps, self-intersection formula); FourManifolds
+(Conventions: the intersection form of closed four-manifolds); GeometricTopology §§4.1, 4.3
+(linking numbers, Seifert surfaces); TangentialBordism §2.1 (compact neighbourhoods); Layer 4.1.
 
 ### 3.4 Euler characteristic bookkeeping
 
@@ -778,7 +778,7 @@ smooth section `s` of `ν_f` with `|s| < 1`, the **push-off** is `f_s = τ ∘ s
   link `∂f` along `s|∂Σ`, so for `∂W = S³` the boundary of a push-off along a section
   extending a framing `φ` is `L^φ` (GeometricTopology 4.1).
 
-*Needs:* §§2.1–2.3, 3.1; GeometricTopology 4.1.
+*Needs:* §§2.1–2.3, 3.1; GeometricTopology §4.1.
 
 ### 4.2 Parallel copies and oppositely oriented pairs
 
