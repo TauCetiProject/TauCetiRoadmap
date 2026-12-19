@@ -98,8 +98,8 @@ the reader could not settle.
 - [ ] `AlgebraicModuliForArithmeticGeometry.3.4` — §3.4 Relative Hom and Weil restriction (fp: af82c052f50a; needs: ReductiveGroupsPartII.RG2.0a.1, SchemeAndStackFoundations.1.1, SchemeAndStackFoundations.1.1a, SchemeAndStackFoundations.1.2, SchemeAndStackFoundations.1.3, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.7, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.9a, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.12, SchemeAndStackFoundations.1.13, SchemeAndStackFoundations.1.14, SchemeAndStackFoundations.1.14a, SchemeAndStackFoundations.1.15, SchemeAndStackFoundations.1.16, SchemeAndStackFoundations.1.17, SchemeAndStackFoundations.1.18, SchemeAndStackFoundations.1.19, SchemeAndStackFoundations.1.20, SchemeAndStackFoundations.1.21, SchemeAndStackFoundations.1.22, SchemeAndStackFoundations.1.22a, SchemeAndStackFoundations.1.23, SchemeAndStackFoundations.1.24, SchemeAndStackFoundations.1.25, SchemeAndStackFoundations.1.26, SchemeAndStackFoundations.1.27, SchemeAndStackFoundations.1.31, SchemeAndStackFoundations.1.32)
 - [ ] `AlgebraicModuliForArithmeticGeometry.3.5` — §3.5 Geometric comparisons and polarized descent (fp: 1c1c79c5ed81; needs: AlgebraicModuliForArithmeticGeometry.3.1, ReductiveGroupsPartII.RG2.0a.1, ModularCurves.0.3, ModularCurves.0.5, ModularCurves.0.6, SchemeAndStackFoundations.1.4, SchemeAndStackFoundations.1.5, SchemeAndStackFoundations.1.6, SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.1.14a, StableReduction.2.1, StableReduction.2.2, StableReduction.2.3, StableReduction.2.4, StableReduction.2.5, StableReduction.2.6, StableReduction.2.7, StableReduction.2.8)
 - [ ] `AlgebraicModuliForArithmeticGeometry.6.1` — §6.1 Approximation and common étale neighborhoods (fp: 9c9a8c9caf66; needs: SchemeAndStackFoundations.0.12, SchemeAndStackFoundations.0.14, SchemeAndStackFoundations.0.15, SchemeAndStackFoundations.0.21)
-- [ ] `AlgebraicModuliForArithmeticGeometry.7.6.1` — §7.6.1 Relative classes and section rigidifications (fp: 6eecefa47ca9; needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11)
-- [ ] `AlgebraicModuliForArithmeticGeometry.7.7` — §7.7 Ringed étale sites, invertible modules and derived objects (fp: 60270a0b3084; needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.9a, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.2.1, SchemeAndStackFoundations.2.18)
+- [ ] `AlgebraicModuliForArithmeticGeometry.7.6.1` — §7.6.1 Relative classes and section rigidifications (fp: c9f48f780db6; needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11)
+- [ ] `AlgebraicModuliForArithmeticGeometry.7.7` — §7.7 Ringed étale sites, invertible modules and derived objects (fp: 856c9774802e; needs: SchemeAndStackFoundations.1.8, SchemeAndStackFoundations.1.9, SchemeAndStackFoundations.1.9a, SchemeAndStackFoundations.1.10, SchemeAndStackFoundations.1.11, SchemeAndStackFoundations.2.1, SchemeAndStackFoundations.2.18)
 
 ## AlgebraicVectorBundles
 - [ ] `AlgebraicVectorBundles.1.1` — §1.1 Stalks of a pulled-back module (fp: 20dd7eb9811a; needs: none)
@@ -237,10 +237,10 @@ the reader could not settle.
 - [ ] `PDE.2.4` — §2.4 [B11] Gehring, BMO and VMO (fp: 878aeca86948; needs: none)
 
 ## PolynomialGaloisGroupsPartIII
-- [ ] `PolynomialGaloisGroupsPartIII.1.1` — §1.1 Conjugacy classes of transitive subgroups (fp: 6c08400fea1b; needs: none)
-- [ ] `PolynomialGaloisGroupsPartIII.1.2` — §1.2 Completeness by descent through transitive maximal subgroups (fp: 53fdd0cfc0ee; needs: PolynomialGaloisGroupsPartIII.1.3)
-- [ ] `PolynomialGaloisGroupsPartIII.1.3` — §1.3 The reference family through degree eleven (serves: BelyiMaps; fp: 46c08f824149; needs: none)
-- [ ] `PolynomialGaloisGroupsPartIII.1.4` — §1.4 Completeness and separation of the rows through degree eleven (serves: BelyiMaps; fp: fb3b2650054f; needs: PolynomialGaloisGroupsPartIII.1.1, PolynomialGaloisGroupsPartIII.1.2, PolynomialGaloisGroupsPartIII.1.3)
+- [ ] `PolynomialGaloisGroupsPartIII.1.1` — §1.1 Conjugacy classes of transitive subgroups (fp: 17868207300c; needs: none)
+- [ ] `PolynomialGaloisGroupsPartIII.1.2` — §1.2 Completeness by descent through transitive maximal subgroups (fp: 0cefa0edd19b; needs: PolynomialGaloisGroupsPartIII.1.3)
+- [ ] `PolynomialGaloisGroupsPartIII.1.3` — §1.3 The reference family through degree eleven (serves: BelyiMaps; fp: aaf75de691c0; needs: none)
+- [ ] `PolynomialGaloisGroupsPartIII.1.4` — §1.4 Completeness and separation of the rows through degree eleven (serves: BelyiMaps; fp: 2f17e164f415; needs: PolynomialGaloisGroupsPartIII.1.1, PolynomialGaloisGroupsPartIII.1.2, PolynomialGaloisGroupsPartIII.1.3)
 
 ## ProfiniteCohomology
 - [ ] `ProfiniteCohomology.0.1` — §0.1 Openness (fp: 5304eec21745; needs: none)
@@ -324,7 +324,7 @@ the reader could not settle.
 - [ ] `ReductiveGroups.3A.5e` — §3A.5e The complex Lie group G[ℂ] (fp: fde01f8b2743; needs: ReductiveGroups.Layer1, ReductiveGroups.1.1, ReductiveGroups.Layer2, ReductiveGroups.3A.5b, ReductiveGroups.3A.5c, ReductiveGroups.3A.5d)
 
 ## ReductiveGroupsPartII
-- [ ] `ReductiveGroupsPartII.RG2.0a.1` — §RG2.0a.1 the functor and its representing algebra (fp: 4e8ca1115c47; needs: ReductiveGroups.Layer0, ModularCurves.0.6)
+- [ ] `ReductiveGroupsPartII.RG2.0a.1` — §RG2.0a.1 the functor and its representing algebra (fp: c3c5d8e52772; needs: ReductiveGroups.Layer0, ModularCurves.0.6)
 
 ## RiemannianManifoldsWithConvexBoundary
 - [ ] `RiemannianManifoldsWithConvexBoundary.1.1` — §1.1 Tangent, inward and outward directions (fp: dad911ca255c; needs: DifferentialGeometry.5.1)
