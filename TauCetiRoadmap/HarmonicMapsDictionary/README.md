@@ -1093,11 +1093,18 @@ preimage of Z in the universal cover. The extension is continuous exactly when |
 continuously by 0; for TW20's notion below this is part of the definition. A nonzero ℤ/2 harmonic
 1-form is non-trivial if v is not ±α for a continuous single-valued 1-form α on M ∖ Z. It is
 singular at a point p if no neighbourhood U of p carries a continuous 1-form α on U ∖ Z with
-v = ±α there, and singular if it is singular at some point (HWZ26 p. 3). On an oriented
-3-manifold, TW20's triple (Z, I, v), with dim_H Z ≤ 1 and |v| extending Hölder-continuously by 0,
-is the same notion up to regularity theorems that are cited (TW20 p. 1). One direction of (iii) is
-elementary: if |v| is Hölder continuous with exponent α and vanishes on Z, then
-∫ over B_r(x) of |v|² ≤ C r^(3+2α) for x ∈ Z, which is (iii) with ε = 2α.
+v = ±α there, and singular if it is singular at some point (HWZ26 p. 3). On a closed connected
+oriented 3-manifold, TW20's triple (Z, I, v), with dim_H Z ≤ 1 and |v| extending
+Hölder-continuously by 0 (TW20 p. 1), is the same notion once Z is taken to be the zero set of v,
+which TW20 does not require. A ℤ/2 harmonic 1-form gives such a triple: I is the line bundle of
+its sign cover (7.1); Z is 1-rectifiable with locally finite 1-dimensional Hausdorff measure, so
+dim_H Z ≤ 1 (HWZ26 Theorem 3.3, p. 7, for connected M of dimension at most 4); and |v| is Hölder
+continuous (HWZ26 p. 9, citing Taubes, for closed M). Conversely, for a triple with v not
+identically zero, (i) holds off the zero set of v, and (ii) holds: |v| is bounded, and
+∫ |∇v|² ≤ K ∫ |v|² when Ric ≥ −K, by the Weitzenböck identity (HWZ26 (7), p. 8) integrated
+against the cutoffs ρ_i(ln|v|) of the proof of HWZ26 Proposition 3.4, whose derivative term is
+nonnegative. Condition (iii) is elementary: if |v| is Hölder continuous with exponent α and
+vanishes on Z, then ∫ over B_r(x) of |v|² ≤ C r^(3+2α) for x ∈ Z, which is (iii) with ε = 2α.
 
 *Needs:* 7.1; RiemannianGeometry §R4.6; Tau Ceti `TauCeti.SmoothForm.codifferential`,
 `TauCeti.SmoothForm.exists_local_harmonic_primitive`, `TauCeti.Manifold.injectivityRadiusAt`,
