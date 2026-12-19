@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import TauCeti.Algebra.BrauerGroup.Group
-public import TauCeti.Algebra.CentralSimple.Index
 public import TauCeti.Algebra.CentralSimple.Splitting
 
 /-!
@@ -10,7 +9,7 @@ public import TauCeti.Algebra.CentralSimple.Splitting
 
 The roadmap is README.md; this file is not the roadmap. It states the headline theorem of the
 roadmap against the pinned APIs: Skolem–Noether for a simple source in a finite-dimensional
-central simple ambient algebra, and equality of the prime supports of Brauer period and index.
+central simple ambient algebra.
 
 The semisimple block dictionary, Wedderburn uniqueness, density, central-simple tensor and
 opposite theory, degree, Brauer operations, splitting fields, index, and real Brauer classification
@@ -47,18 +46,5 @@ theorem skolemNoether {K : Type u} {A : Type v} {B : Type w}
     [Algebra.IsCentral K A] [IsSimpleRing A] [FiniteDimensional K A]
     [IsSimpleRing B] (f g : B →ₐ[K] A) :
     ∃ u : Aˣ, ∀ x : B, g x = (u : A) * f x * (↑u⁻¹ : A) := sorry
-
-/-! ## Layer 6: the Brauer group and splitting fields -/
-
-/-- Brauer's prime-divisor theorem: over an arbitrary field, the period and index of a central
-simple algebra have exactly the same prime divisors. Equality of period and index is not asserted. -/
-theorem prime_dvd_orderOf_iff_prime_dvd_index (K : Type u) [Field K]
-    (A : CSA.{u, u} K) {p : ℕ} (hp : p.Prime) :
-    p ∣ orderOf (TauCeti.BrauerGroup.mk A) ↔ p ∣ TauCeti.Algebra.index K A := sorry
-
-/-- In particular, a Brauer class of order dividing two has 2-power index. -/
-theorem index_eq_two_pow_of_orderOf_dvd_two (K : Type u) [Field K]
-    (A : CSA.{u, u} K) (hA : orderOf (TauCeti.BrauerGroup.mk A) ∣ 2) :
-    ∃ m : ℕ, TauCeti.Algebra.index K A = 2 ^ m := sorry
 
 end TauCetiRoadmap.RepresentationTheory.SemisimpleAlgebras
