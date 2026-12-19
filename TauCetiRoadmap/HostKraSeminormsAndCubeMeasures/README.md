@@ -108,7 +108,8 @@ For `k : ℕ` and a type `X` define the cube space `X^[k]` and its halves as in 
   its image index, and a reflection in a coordinate other than `i` commutes with
   `sideSMul i g`.
 
-(Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §2.1 and Definition 2.1.)
+(Host–Kra, *Nonconventional ergodic averages and nilmanifolds*, §2.1 and Definition 2.1, and
+Definition 3.2 for the side transformations.)
 
 *Needs:* Mathlib `Fin.cons`, `Fin.consEquiv`, `MeasurableEquiv.piFinSuccAbove`,
 `StandardBorelSpace`; Tau Ceti `TauCeti.DiscreteCube.conjPow`, `TauCeti.DiscreteCube.prod_cons`.
@@ -811,7 +812,7 @@ All paths are relative to the Tau Ceti repository.
 - V. Bergelson, T. Tao and T. Ziegler, *An inverse theorem for the uniformity seminorms
   associated with the action of `F_p^∞`*, Geom. Funct. Anal. 19 (2010), 1539–1596: Appendix A.
 - B. Host and B. Kra, *Nonconventional ergodic averages and nilmanifolds*, Ann. of Math. 161
-  (2005), 397–488: §§2–4 (Definitions 2.1, 4.1, 4.10; Lemmas 3.3, 3.9, 4.2, 4.3, 4.5;
+  (2005), 397–488: §§2–4 (Definitions 2.1, 3.2, 4.1, 4.10; Lemmas 3.3, 3.9, 4.2, 4.3, 4.5;
   Propositions 3.4, 3.7, 4.6, 4.7, 4.11; Corollaries 3.5, 3.8, 4.4, 4.12; formulas (3), (5), (7),
   (9)–(11), (13), (14)), §12 (Theorem 12.1) and Appendix D (Lemmas D.1, D.2). The section,
   result and formula numbers cited in this roadmap are those of this paper, as in the authors'
