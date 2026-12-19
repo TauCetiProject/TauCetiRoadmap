@@ -89,6 +89,7 @@ abbrev SubsetIndex (k : ℕ) := {s : Finset ℕ // s.card ≤ k}
 def subsetNoise (k : ℕ) : Measure (SubsetIndex k → I) :=
   Measure.infinitePi fun _ => (volume : Measure I)
 
+/-- The subset noise is a probability measure. -/
 instance (k : ℕ) : IsProbabilityMeasure (subsetNoise k) := by
   unfold subsetNoise; infer_instance
 
@@ -96,6 +97,7 @@ instance (k : ℕ) : IsProbabilityMeasure (subsetNoise k) := by
 def KSet.enum {k : ℕ} (e : KSet k) : Fin k ↪ ℕ :=
   (e.1.orderEmbOfFin e.2).toEmbedding
 
+/-- The image of a set of positions under an embedding into `ℕ` has at most `k` elements. -/
 theorem card_map_le {k : ℕ} (f : Fin k ↪ ℕ) (a : Finset (Fin k)) : (a.map f).card ≤ k := by
   rw [Finset.card_map]
   exact (Finset.card_le_univ a).trans_eq (Fintype.card_fin k)
@@ -241,13 +243,16 @@ def ofTriple (t : I × (Fin 3 → I) × (Fin 3 → I) × I) (a : Finset (Fin 3))
       rw [← Finset.card_pos, Finset.card_sdiff_of_subset (Finset.subset_univ a)]; simp [h']))
   else t.2.2.2
 
+/-- The explicit noise reads the global variable at the empty set. -/
 @[simp] theorem ofTriple_empty (t : I × (Fin 3 → I) × (Fin 3 → I) × I) : ofTriple t ∅ = t.1 := by
   simp [ofTriple]
 
+/-- The explicit noise reads the variable of vertex `m` at `{m}`. -/
 @[simp] theorem ofTriple_singleton (t : I × (Fin 3 → I) × (Fin 3 → I) × I) (m : Fin 3) :
     ofTriple t {m} = t.2.1 m := by
   simp [ofTriple]
 
+/-- The explicit noise reads the variable of the pair opposite `m` at the complement of `{m}`. -/
 @[simp] theorem ofTriple_erase (t : I × (Fin 3 → I) × (Fin 3 → I) × I) (m : Fin 3) :
     ofTriple t (Finset.univ.erase m) = t.2.2.1 m := by
   have h2 : (Finset.univ.erase m).card = 2 := by simp
@@ -256,21 +261,26 @@ def ofTriple (t : I × (Fin 3 → I) × (Fin 3 → I) × I) (a : Finset (Fin 3))
   have hc : Finset.univ \ Finset.univ.erase m = {m} := by ext; simp
   simp [ofTriple, hne, h2, hc]
 
+/-- The explicit noise reads the triple variable at the whole triple. -/
 @[simp] theorem ofTriple_univ (t : I × (Fin 3 → I) × (Fin 3 → I) × I) :
     ofTriple t Finset.univ = t.2.2.2 := by
   simp [ofTriple]
 
+/-- The explicit view of the explicit noise is the original tuple. -/
 theorem tripleView_ofTriple (t : I × (Fin 3 → I) × (Fin 3 → I) × I) : tripleView (ofTriple t) = t :=
   by simp [tripleView]
 
+/-- The explicit noise of the explicit view is the original noise. -/
 theorem ofTriple_tripleView (v : Finset (Fin 3) → I) : ofTriple (tripleView v) = v := by
   funext a
   fin_cases a <;> simp [tripleView, ofTriple] <;> rfl
 
+/-- The explicit view of the noise of a triple is measurable. -/
 theorem measurable_tripleView : Measurable tripleView :=
   (measurable_pi_apply _).prodMk ((Measurable.of_eval fun _ => measurable_pi_apply _).prodMk
     ((Measurable.of_eval fun _ => measurable_pi_apply _).prodMk (measurable_pi_apply _)))
 
+/-- The noise of a triple built from its explicit view is measurable. -/
 theorem measurable_ofTriple : Measurable ofTriple := by
   refine Measurable.of_eval fun a => ?_
   unfold ofTriple
@@ -359,6 +369,7 @@ def evenEmb : ℕ ↪ ℕ := ⟨fun m => 2 * m, fun a b h => by simpa using h⟩
 /-- The odd vertices, Austin's reservoir `S₂`. -/
 def oddEmb : ℕ ↪ ℕ := ⟨fun m => 2 * m + 1, fun a b h => by simpa using h⟩
 
+/-- Sets of even vertices and sets of reservoir vertices are disjoint. -/
 theorem disjoint_even_odd (a b : Finset ℕ) : Disjoint (a.map evenEmb) (b.map oddEmb) := by
   rw [Finset.disjoint_left]
   intro x hx hy
@@ -462,6 +473,7 @@ section Measurability
 variable {n : ℕ} {α : Fin (n + 1) → Type*} {β : Type*} [∀ i, MeasurableSpace (α i)]
   [MeasurableSpace β]
 
+/-- The enrichment is measurable. -/
 theorem measurable_enrich : Measurable (enrich (α := α) (β := β)) := by
   refine Measurable.of_eval fun i => Measurable.of_eval fun a => ?_
   refine (Measurable.of_eval fun j => Measurable.of_eval fun c => ?_).prodMk
@@ -469,15 +481,18 @@ theorem measurable_enrich : Measurable (enrich (α := α) (β := β)) := by
   · exact (measurable_pi_apply _).comp ((measurable_pi_apply _).comp measurable_fst)
   · exact (measurable_pi_apply _).comp measurable_snd
 
+/-- The top colours on the even vertices depend measurably on the array. -/
 theorem measurable_topEven : Measurable (topEven (α := α) (β := β)) :=
   Measurable.of_eval fun _ => (measurable_pi_apply _).comp measurable_snd
 
+/-- Relabelling a layered array is measurable. -/
 theorem measurable_layered_relabel (τ : Equiv.Perm ℕ) :
     Measurable (Layered.relabel (α := α) (β := β) τ) :=
   (Measurable.of_eval fun i => Measurable.of_eval fun _ =>
     (measurable_pi_apply _).comp ((measurable_pi_apply i).comp measurable_fst)).prodMk
     (Measurable.of_eval fun _ => (measurable_pi_apply _).comp measurable_snd)
 
+/-- Assembling an enriched graded array and a top level is measurable. -/
 theorem measurable_assemble :
     Measurable fun q : GradedArray n (Enriched α β) × (KSet (n + 1) → β) => assemble q.1 q.2 :=
   (Measurable.of_eval fun i => Measurable.of_eval fun a =>
@@ -485,11 +500,14 @@ theorem measurable_assemble :
       ((measurable_pi_apply a).comp ((measurable_pi_apply i).comp measurable_fst))))).prodMk
     measurable_snd
 
+/-- The local view of a top-level set is measurable in the graded array. -/
 theorem measurable_view {Z : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (Z i)]
     (e : KSet (n + 1)) : Measurable (view (Z := Z) e) :=
   Measurable.of_eval fun i => Measurable.of_eval fun _ =>
     (measurable_pi_apply _).comp (measurable_pi_apply i)
 
+/-- Sampling the top level from a measurable kernel is jointly measurable in the graded array and
+the uniforms. -/
 theorem measurable_sampleTop {Z : Fin (n + 1) → Type*} [∀ i, MeasurableSpace (Z i)]
     [StandardBorelSpace β] [Nonempty β] {P : LocalView n Z → ProbabilityMeasure β}
     (hP : Measurable P) :
@@ -682,6 +700,8 @@ theorem localToThree_view (e : KSet 3) (y : GradedArray 2 (Enriched (fun _ : Fin
     apply Finset.coe_injective
     simp [KSet.enum]
 
+/-- Permuting the positions of a general local view permutes the vertex and pair slots of the
+arity-three view. -/
 theorem localToThree_perm (π : Equiv.Perm (Fin 3))
     (w : LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β)) :
     localToThree (w.perm π) =
@@ -692,6 +712,7 @@ theorem localToThree_perm (π : Equiv.Perm (Fin 3))
   · exact apply_subtype_mk (fun b => (w 2 b).2) _ _
       (by rw [Finset.map_erase, Finset.map_univ_equiv]; rfl)
 
+/-- Reading a general local view as an arity-three one and back recovers it. -/
 theorem localFromThree_localToThree (w : LocalView 2 (Enriched (fun _ : Fin 3 => Unit) β)) :
     localFromThree (localToThree w) = w := by
   funext i b
@@ -710,6 +731,7 @@ theorem localFromThree_localToThree (w : LocalView 2 (Enriched (fun _ : Fin 3 =>
       (by simp only [hb', ← Finset.compl_singleton, compl_compl, Finset.min'_singleton])
   | ⟨k + 3, h⟩, _, _ => exact absurd h (by omega)
 
+/-- Reading an arity-three view as a general one and back recovers it. -/
 theorem localToThree_localFromThree (v : TripleView β) : localToThree (localFromThree v) = v := by
   obtain ⟨g, x, y⟩ := v
   refine Prod.ext rfl (Prod.ext (funext fun m => ?_) (funext fun m => ?_))
@@ -720,6 +742,7 @@ theorem localToThree_localFromThree (v : TripleView β) : localToThree (localFro
 
 variable [MeasurableSpace β]
 
+/-- The arity-three reading of a general local view is measurable. -/
 theorem measurable_localToThree :
     Measurable (localToThree (β := β)) :=
   (measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 0))).prodMk
@@ -728,6 +751,7 @@ theorem measurable_localToThree :
       (Measurable.of_eval fun _ =>
         measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 2))))
 
+/-- The general reading of an arity-three view is measurable. -/
 theorem measurable_localFromThree :
     Measurable (localFromThree (β := β)) := by
   refine Measurable.of_eval fun i => Measurable.of_eval fun b => measurable_const.prodMk ?_
@@ -747,6 +771,7 @@ def localViewThreeEquiv :
   measurable_toFun := measurable_localToThree
   measurable_invFun := measurable_localFromThree
 
+/-- The arity-three reading of a general enrichment is measurable. -/
 theorem measurable_toThree : Measurable (toThree (β := β)) :=
   (measurable_snd.comp ((measurable_pi_apply _).comp (measurable_pi_apply 0))).prodMk
     ((Measurable.of_eval fun a =>
@@ -754,15 +779,19 @@ theorem measurable_toThree : Measurable (toThree (β := β)) :=
       (Measurable.of_eval fun a =>
         measurable_snd.comp ((measurable_pi_apply a).comp (measurable_pi_apply 2))))
 
+/-- The embedding of arrays of arity three as layered arrays is measurable. -/
 theorem measurable_embedThree : Measurable (embedThree (β := β)) :=
   measurable_const.prodMk measurable_id
 
+/-- The arity-three local view of a triple is measurable in the enrichment. -/
 theorem measurable_viewThree (e : KSet 3) :
     Measurable fun y : TripleEnrichment β => viewThree y e :=
   measurable_fst.prodMk ((Measurable.of_eval fun _ =>
       (measurable_pi_apply _).comp (measurable_fst.comp measurable_snd)).prodMk
     (Measurable.of_eval fun _ => (measurable_pi_apply _).comp (measurable_snd.comp measurable_snd)))
 
+/-- An exchangeable law of arity three is exchangeable as a layered law with trivial lower
+levels. -/
 theorem layeredExchangeable_embedThree {ρ : Measure (KSet 3 → β)}
     (hρ : JointlyExchangeable ρ fun e x => x e) : LayeredExchangeable (ρ.map embedThree) := by
   intro τ
@@ -947,6 +976,7 @@ theorem IsDissociated.exists_hypergraphon {k : ℕ} (hk : 1 ≤ k) {ρ : Measure
 def pairArray (x : KSet 2 → Bool) : ℕ × ℕ → Bool :=
   fun p => if h : p.1 ≠ p.2 then x ⟨{p.1, p.2}, Finset.card_pair h⟩ else false
 
+/-- Reading an array on pairs as an array on `ℕ × ℕ` is measurable. -/
 theorem measurable_pairArray : Measurable pairArray :=
   Measurable.of_eval fun p => by
     by_cases h : p.1 ≠ p.2
@@ -958,6 +988,7 @@ theorem measurable_pairArray : Measurable pairArray :=
 def toSimpleGraph (x : KSet 2 → Bool) : SimpleGraph ℕ :=
   TauCeti.DenseGraphLimits.graphOfArray (pairArray x)
 
+/-- The graph of an array on pairs depends measurably on the array. -/
 theorem measurable_toSimpleGraph : Measurable toSimpleGraph :=
   TauCeti.DenseGraphLimits.measurable_graphOfArray.comp measurable_pairArray
 
@@ -980,6 +1011,7 @@ def graphLaw (ρ : Measure (KSet 2 → Bool)) [IsProbabilityMeasure ρ]
 def ofPair (q : I × I × I × I) : Finset (Fin 2) → I :=
   fun a => if a = ∅ then q.1 else if a = {0} then q.2.1 else if a = {1} then q.2.2.1 else q.2.2.2
 
+/-- The arity-two noise built from its four variables is measurable. -/
 theorem measurable_ofPair : Measurable ofPair :=
   Measurable.of_eval fun a => by
     unfold ofPair
