@@ -29,7 +29,7 @@ Headline theorems stated here:
 * Weil's lemma on the image of a map into a common level set (§2.1), in the chart form;
 * Weil's local rigidity theorem for real Lie groups (§2.3);
 * local rigidity for the points of a smooth affine group over a complete nontrivially normed field
-  of characteristic zero (§3.3);
+  (§3.3);
 * the rationality of representations with open orbit into the real or complex points of an affine
   algebraic group over a number field (§3.4);
 * Weil's vanishing theorem `H¹(Γ, 𝔤) = 0` for uniform lattices in semisimple Lie groups without
@@ -170,11 +170,11 @@ universe u
 
 open TauCeti.PointTopology in
 /-- **Local rigidity over a complete field** (§3.3). Let `k` be a complete nontrivially normed
-field of characteristic zero, `A` the coordinate Hopf algebra of a smooth affine algebraic group
+field, `A` the coordinate Hopf algebra of a smooth affine algebraic group
 `G` over `k`, and `ρ : Γ → G(k)` with `Γ` finitely generated and `H¹(Γ, Lie(G)_{Ad ∘ ρ}) = 0`.
 Then `ρ` is locally rigid for the point topology of `G(k)`. -/
 theorem isLocallyRigid_points_of_subsingleton_H1
-    {k : Type u} [NontriviallyNormedField k] [CompleteSpace k] [CharZero k]
+    {k : Type u} [NontriviallyNormedField k] [CompleteSpace k]
     {A : Type u} [CommRing A] [HopfAlgebra k A] [Algebra.FiniteType k A] [Algebra.Smooth k A]
     {Γ : Type u} [Group Γ] [Group.FG Γ] (ρ : Γ →* WithConv (A →ₐ[k] k))
     (h : Subsingleton (H1 (Rep.of (adRep

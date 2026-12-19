@@ -26,7 +26,7 @@ and the headline criterion follows.
   scheme `Hom(Γ, G)` is smooth at `ρ` of local dimension `dim G − dim 𝔤^{Ad ρ(Γ)}`, and the image of
   the orbit morphism `G → Hom(Γ, G)` contains an open neighbourhood of `ρ`. In characteristic zero
   the converse holds: an open orbit at a point where `Hom(Γ, G)` is reduced forces
-  `H¹(Γ, 𝔤_{Ad ∘ ρ}) = 0`. Over a complete nontrivially normed field of characteristic zero the
+  `H¹(Γ, 𝔤_{Ad ∘ ρ}) = 0`. Over a complete nontrivially normed field the
   conclusion holds for the analytic topology on `Hom(Γ, G(k))`.
 - **Weil's vanishing theorem and rigidity of uniform lattices.** If `G` is a connected semisimple
   Lie group without compact factors and `Γ` is a discrete subgroup with `G/Γ` compact, then
@@ -406,8 +406,8 @@ field). Route for the converse: in characteristic zero the orbit map `G → O` i
 
 ### 3.3 The analytic form over complete fields
 
-Let `k` be a complete nontrivially normed field of characteristic zero (for instance `ℝ`, `ℂ` or a
-finite extension of `ℚ_p`), `G` a smooth affine algebraic group over `k`, `Γ` finitely generated and
+Let `k` be a complete nontrivially normed field (for instance `ℝ`, `ℂ`, a finite extension of `ℚ_p`
+or `𝔽_p((t))`), `G` a smooth affine algebraic group over `k`, `Γ` finitely generated and
 `ρ : Γ → G(k)` with `H¹(Γ, 𝔤_{Ad ∘ ρ}) = 0`. Give `G(k)` Tau Ceti's point topology
 (`TauCeti.PointTopology.topology`) and `Hom(Γ, G(k))` the topology of pointwise convergence. Prove
 that `ρ` is locally rigid. Route: §2.1 holds verbatim for `k`-analytic maps between `k`-analytic
@@ -633,7 +633,8 @@ of its own beyond the Checks.
   local rigidity for every uniform lattice satisfying §4.6, including those to which Mostow's
   theorem as owned there does not apply (Raghunathan, Remark 7.68, p. 138).
 - Non-uniform lattices: Garland and Raghunathan prove the analogue of §4.6 for non-uniform lattices
-  in groups of real rank one (Raghunathan, Remark 7.68), while non-uniform lattices in `SL₂(ℂ)` are
+  in groups of real rank one not locally isomorphic to `SL₂(ℝ)` or `SL₂(ℂ)` (Raghunathan,
+  Remark 7.68), while non-uniform lattices in `SL₂(ℂ)` are
   not locally rigid: the holonomy of a cusped hyperbolic `3`-manifold deforms in a family of
   complex dimension the number of cusps (GeometricTopologyPartII §3.2, Thurston's hyperbolic Dehn
   surgery).
@@ -675,7 +676,7 @@ This roadmap owns:
   rigidity theorem for real Lie groups with the submanifold structure of `Hom(Γ, G)` near `ρ`
   (§2.3);
 - the algebraic form over every field for smooth groups, the converse in characteristic zero, the
-  analytic form over complete fields of characteristic zero, and the rationality of locally rigid
+  analytic form over complete fields, and the rationality of locally rigid
   representations over number fields (Layer 3);
 - the reduction steps for uniform lattices, group cohomology as cohomology of invariant forms on
   `G/K`, Hodge theory of the flat bundle `E(ρ)` over a compact locally symmetric manifold, the
