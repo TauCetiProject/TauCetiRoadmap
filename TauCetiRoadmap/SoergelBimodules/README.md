@@ -1169,9 +1169,13 @@ conventions (Hogancamp §1.6, *Notation*, and §3.1), translated as follows.
   `Hom_{R_n^e}(K_n, M) = M ⊗ Λ(θ₁*, …, θ_n*)`, where `K_n` is the Koszul bimodule resolution of
   `R_n` on the regular sequence `x_i ⊗ 1 − 1 ⊗ x_i` (HochschildHomologyAndHKR §8.2, a resolution
   by finitely generated free `R_n^e`-modules over every `k`) and `θ_i*` has internal degree `−2` and
-  Hochschild degree `1`; the identification with `Ext` is HochschildHomologyAndHKR §4.4. Prove that
-  `HH` is an additive functor from graded bimodules to bigraded `k`-modules, compatible with the
-  internal shift.
+  Hochschild degree `1`; the identification with `Ext` is HochschildHomologyAndHKR §4.4. The
+  internal grading is that of `K_n`: give the basis vector `e_i` of `K_1` internal degree `2`, the
+  degree of `x_i ⊗ 1 − 1 ⊗ x_i`, and the basis wedge `e_I` of `K_j` degree `2j`. Prove that the
+  differentials of `K_n` then have degree `0`, and that, `K_j` being free of finite rank,
+  `Hom_{R_n^e}(K_j, M)` is the direct sum over `i` of its maps homogeneous of degree `i`, which the
+  differential preserves. Prove that `HH` is an additive functor from graded bimodules to bigraded
+  `k`-modules, compatible with the internal shift.
 - **Base change.** `K_n` over `k` is `k ⊗_ℤ` of `K_n` over `ℤ`; hence for a graded
   `R_{n,ℤ}`-bimodule `M`, `Hom_{R_{n,k}^e}(K_{n,k}, k ⊗_ℤ M) = k ⊗_ℤ Hom_{R_{n,ℤ}^e}(K_{n,ℤ}, M)`
   as complexes, naturally in `M`.
@@ -1191,8 +1195,8 @@ conventions (Hogancamp §1.6, *Notation*, and §3.1), translated as follows.
   `U = (1 + q⁻²a)/(1 − q²)`. For `n = 2`, `HH(B_s)` has Poincaré series
   `U · (q + q⁻³a)/(1 − q²) = q⁻⁵(a + q²)(a + q⁴)/(1 − q²)²`.
 
-*Needs:* HochschildHomologyAndHKR §§1.2, 4.4, 4.5, 8.2, 8.4; KhovanovArcAlgebras §6.1; Tau Ceti
-`TauCeti.GradedBimoduleCat`; Mathlib `MvPolynomial`, `ExteriorAlgebra`.
+*Needs:* HochschildHomologyAndHKR §§1.2, 4.4, 4.5, 8.2, 8.4; Tau Ceti `TauCeti.GradedBimoduleCat`;
+Mathlib `MvPolynomial`, `ExteriorAlgebra`.
 
 **Checks.**
 
@@ -1394,8 +1398,9 @@ its invariance, normalization and Euler characteristic (Layer 6).
   case, and adds Krull–Schmidt over complete local rings (§2.4) beside it.
 - TemperleyLieb owns the one-colored algebras and projectors (via Tau Ceti), and cellular algebras.
 - HochschildHomologyAndHKR owns Hochschild homology and cohomology, their `Tor` and `Ext`
-  descriptions and the Koszul resolution of polynomial algebras; KhovanovArcAlgebras owns
-  the bigraded Hochschild homology of internally graded algebras with graded bimodule coefficients.
+  descriptions and the Koszul resolution of polynomial algebras, without internal gradings; the
+  internal grading of that resolution for `R_n` with `deg x_i = 2`, and the bigrading it puts on
+  Hochschild cohomology, are stated here (§6.1).
 - TypeAHeckeAlgebras owns the Ocneanu trace and the normalized braid-closure invariant;
   GeometricTopology owns links, Markov's theorem and the skein-theoretic HOMFLYPT polynomial.
 - EquivariantGlNLinkHomology owns Gaussian elimination for complexes in additive categories (§1.5).
@@ -1516,11 +1521,6 @@ Layer 2 (Temperley–Lieb diagrams), §5.1 (cellular algebras), Layer 6 (Jones�
 `Ext` over the enveloping algebra), §4.5 (Hochschild homology as `Tor` over the enveloping
 algebra), §8.2 (the Koszul bimodule resolution of a polynomial algebra), §8.4 (Hochschild homology
 and cohomology of polynomial algebras).
-
-### From the KhovanovArcAlgebras roadmap
-
-§6.1 (bigraded Hochschild homology of internally graded algebras with coefficients in
-`TauCeti.GradedBimoduleCat`).
 
 ### From the TypeAHeckeAlgebras roadmap
 

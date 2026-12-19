@@ -48,8 +48,8 @@ Not statable at the pins:
   satisfy in type `A` (§3.3), Rouquier's formula (§3.4), Hodge theory (Layer 4) and faithfulness
   (§5.2) need the graded `B_s`; the monoidal homotopy category of §3.1 is not in Mathlib.
 * Triply graded homology and the expression of its Euler characteristic through the Ocneanu trace
-  (Layer 6) need graded Hochschild cohomology (HochschildHomologyAndHKR, KhovanovArcAlgebras) and
-  the Rouquier complexes.
+  (Layer 6) need the graded Hochschild cohomology of §6.1 (the Koszul resolution of
+  HochschildHomologyAndHKR §8.2 with its internal grading) and the Rouquier complexes.
 -/
 
 noncomputable section
