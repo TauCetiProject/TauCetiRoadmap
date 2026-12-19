@@ -45,14 +45,16 @@ Of these, the proofs of Markov's theorem in its combinatorial form (Layer 4.2), 
 chirally cosmetic surgeries (Layer 5.3), Mostow rigidity (Layer 7.2), Alexander's theorem, the
 sphere theorem and the knot-group theorem (Layer 8.1), the Kneser–Milnor theorem (Layer 8.2),
 Waldhausen's theorem (Layer 8.3), Radó's triangulation theorem (Layer 11.2.1) and Moise's
-triangulation theorem (Layer 11.2) are targets of this roadmap. Levine's homology-concordance
-theorem (Layer 6.4) is reduced here to Levine's satellite theorem, whose proof is
-GeometricTopology, Part II's. The proofs of Cerf's theorem and of the Smale conjecture
-(Layer 3.4) are CerfTheory's and DiffeomorphismGroupsOfThreeManifolds'. The proofs of the
-cyclic surgery theorem (Layer 5.4), the Gordon–Luecke theorem in its filling
-form (Layer 5.3) and on complements (Layer 8.1), the JSJ theorem (Layer 8.5), and of Thurston's
-Euler class inequality on irreducible manifolds and Yazdi's theorem (Layer 10.3) are
-GeometricTopology, Part II's, which starts from these statements; the closed hyperbolic form of
+triangulation theorem (Layer 11.2) are targets of this roadmap, and so is the deduction of the
+Gordon–Luecke theorem on complements from its filling form (Layer 8.1). Levine's
+homology-concordance theorem (Layer 6.4) is reduced here to Levine's satellite theorem, whose
+proof is GeometricTopology, Part II's. The proofs of Cerf's theorem and of the Smale conjecture
+(Layer 3.4) are CerfTheory's and DiffeomorphismGroupsOfThreeManifolds', and those of the
+Gordon–Luecke theorem in its filling form and of Property P (Layer 5.3) are
+DehnSurgeryIntersectionGraphs'. The proofs of the cyclic surgery theorem (Layer 5.4), the JSJ
+theorem (Layer 8.5), and of Thurston's Euler class inequality on irreducible manifolds and
+Yazdi's theorem (Layer 10.3) are GeometricTopology, Part II's, which starts from these statements;
+the closed hyperbolic form of
 Thurston's inequality is deduced here from the irreducible one (Layers 7.3 and 10.3). The annulus
 theorem is proved here in dimension at most three; its proof in dimension at least five lies
 outside this roadmap and outside GeometricTopology, Part II, and its four-dimensional proof is
