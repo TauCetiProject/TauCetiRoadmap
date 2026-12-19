@@ -111,9 +111,9 @@ Prove the basic properties of a Q-manifold `M`.
 
 ### 1.2 Stability
 
-Prove the **stability theorem** (Anderson and Schori, *Factors of infinite-dimensional manifolds*;
-Chapman, *Lectures on Hilbert Cube Manifolds*): for every Q-manifold `M`, the projection
-`M × Q → M` is a near-homeomorphism.
+Prove the **stability theorem** (Anderson and Schori, *Factors of infinite-dimensional manifolds*,
+Theorem II, for `M × Q ≅ M`; Chapman, *Lectures on Hilbert Cube Manifolds*, Theorem 15.1): for
+every Q-manifold `M`, the projection `M × Q → M` is a near-homeomorphism.
 
 Targets:
 
@@ -289,8 +289,10 @@ Targets:
 
 Prove **West's theorem**: for every countable locally finite simplicial complex `K`, the product
 `|K| × Q` of its metric realization with `Q` is a Q-manifold; if `K` is finite and `|K|` is
-contractible, `|K| × Q` is homeomorphic to `Q` (West, *Infinite products which are Hilbert cubes*;
-van Mill, *Infinite-Dimensional Topology*, Chapter 6, section "Hilbert Cube Factors").
+contractible, `|K| × Q` is homeomorphic to `Q` (West, *Infinite products which are Hilbert cubes*,
+Theorem 4.2 for the homeomorphism `|L| × Q ≅ |L'| × Q` when a complex `L` collapses to its
+subcomplex `L'`; van Mill, *Infinite-Dimensional Topology*, Chapter 6, section "Hilbert Cube
+Factors").
 
 Targets:
 
@@ -509,9 +511,10 @@ the disjoint cells property in its compact metric form (§2.1).
 ### 6.1 Infinite products
 
 Prove: if `X n`, `n : ℕ`, are compact metrizable absolute retracts each with at least two points,
-then `∀ n, X n` with the product topology is homeomorphic to `Q` (West; van Mill,
-*Infinite-Dimensional Topology*, Chapter 8, section "Infinite Products"; Sakai, *Topology of
-Infinite-Dimensional Manifolds*, §3.9).
+then `∀ n, X n` with the product topology is homeomorphic to `Q` (West, *Infinite products which
+are Hilbert cubes*, for factors `X n` with `X n × Q` homeomorphic to `Q`, for dendrites and for
+contractible compact polyhedra; van Mill, *Infinite-Dimensional Topology*, Chapter 8, section
+"Infinite Products"; Sakai, *Topology of Infinite-Dimensional Manifolds*, §3.9).
 
 Proof from the earlier layers: the product is a compact AR (AbsoluteRetractsAndExtensors §1.4).
 For the disjoint cells property, two maps of a cube into the product are changed in one far
@@ -537,7 +540,7 @@ homeomorphic to `Q`.
 Prove **Keller's theorem** in the form of Klee: let `E` be a real Hausdorff locally convex
 topological vector space and `K ⊆ E` a compact convex metrizable subset that is not contained in a
 finite-dimensional subspace of `E`. Then `K` is homeomorphic to `Q` (Keller, *Die Homoiomorphie
-der kompakten konvexen Mengen im Hilbertschen Raum*, for `E = ℓ²`; van Mill,
+der kompakten konvexen Mengen im Hilbertschen Raum*, §6, p. 756, for `E = ℓ²`; van Mill,
 *Infinite-Dimensional Topology*, Chapter 8, section "Keller's Theorem"; Sakai, *Topology of
 Infinite-Dimensional Manifolds*, §3.9).
 
