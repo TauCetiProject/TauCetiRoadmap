@@ -57,6 +57,11 @@ structure LogNormalization where
     (principalModulus ℓ : ℤ_[ℓ]) ∣ y - 1 → log (x * y) = log x + log y
   bijOn : Set.BijOn log {x | (principalModulus ℓ : ℤ_[ℓ]) ∣ x - 1} Set.univ
 
+/-- Logarithm normalizations exist: `x ↦ log(x) / q`, with the `ℓ`-adic logarithm, is one
+(Conventions, Checks). -/
+theorem LogNormalization.nonempty : Nonempty (LogNormalization ℓ) :=
+  sorry
+
 /-- The label `log_ℓ(1 + α ℓ^n) mod ℓ^n` prescribed from `v_ℓ(1)` to a vertex with `f = n` and
 `g = α`. It depends on `α` only modulo `ℓ` (modulo `4` when `ℓ = 2`), and is used only for `ℓ` odd
 or `n ≥ 2`. -/
@@ -128,8 +133,9 @@ def scale (γ : (v : V) → (ZMod (ℓ ^ level v))ˣ) (Φ : DecoratedGraph ℓ L
   labelOne_eq := Φ.labelOne_eq
   labelTwo_odd_iff := Φ.labelTwo_odd_iff
 
-/-- Scaling preserves the reciprocity law: units of `ℤ/2^m` are odd. -/
-theorem IsReciprocity.scale {Φ : DecoratedGraph ℓ L V level} (hΦ : Φ.IsReciprocity)
+/-- At `ℓ = 2`, scaling preserves the reciprocity law: units of `ℤ/2^m` are odd. The law is a
+parity condition on representatives and is not preserved at odd `ℓ`. -/
+theorem IsReciprocity.scale (h2 : ℓ = 2) {Φ : DecoratedGraph ℓ L V level} (hΦ : Φ.IsReciprocity)
     (γ : (v : V) → (ZMod (ℓ ^ level v))ˣ) : (Φ.scale γ).IsReciprocity :=
   sorry
 
@@ -241,7 +247,7 @@ def toStructure (Φ : DecoratedGraph ℓ L V level) : (language ℓ).Structure V
 /-- Isomorphisms of decorated graphs are the equivalences of the encoded structures (2.1). -/
 theorem nonempty_iso_iff (Φ : DecoratedGraph ℓ L V level) (Ψ : DecoratedGraph ℓ L W level') :
     Nonempty (Φ.Iso Ψ) ↔
-      letI := Φ.toStructure; letI := Ψ.toStructure; Nonempty ((language ℓ).Equiv V W) :=
+      Nonempty (@FirstOrder.Language.Equiv (language ℓ) V W Φ.toStructure Ψ.toStructure) :=
   sorry
 
 /-- **Rado as an extension pair** (2.2): `Φ` is Rado exactly when it is a reciprocity graph at
@@ -250,7 +256,15 @@ theorem isRado_iff_isExtensionPair (Φ : DecoratedGraph ℓ L V level) :
     Φ.IsRado ↔ (ℓ = 2 → Φ.IsReciprocity) ∧
       ∀ (U : Type) [Finite U] (levelU : U → ℕ) (Ψ : DecoratedGraph ℓ L U levelU),
         (ℓ = 2 → Ψ.IsReciprocity) →
-          letI := Ψ.toStructure; letI := Φ.toStructure; (language ℓ).IsExtensionPair U V :=
+          @FirstOrder.Language.IsExtensionPair (language ℓ) U V Ψ.toStructure Φ.toStructure :=
+  sorry
+
+/-- A Rado graph is the target of an extension pair from every decorated (reciprocity) graph,
+finite or not (2.2): a finitely generated partial equivalence has finite domain, and a new point
+over it is a request over its finite image. -/
+theorem isExtensionPair_of_isRado {U : Type} {levelU : U → ℕ} {Φ : DecoratedGraph ℓ L V level}
+    (hΦ : Φ.IsRado) (Ψ : DecoratedGraph ℓ L U levelU) (hΨ : ℓ = 2 → Ψ.IsReciprocity) :
+    @FirstOrder.Language.IsExtensionPair (language ℓ) U V Ψ.toStructure Φ.toStructure :=
   sorry
 
 /-- **KP Thms. 2.6 and 3.8**: any two countable Rado graphs are isomorphic (2.3). -/
@@ -266,10 +280,11 @@ theorem exists_equiv_extending_of_isRado [Countable V] {Φ : DecoratedGraph ℓ 
     ∀ g : (language ℓ).FGEquiv V V, ∃ e : (language ℓ).Equiv V V, g ≤ e.toEmbedding.toPartialEquiv :=
   sorry
 
-/-- **KP Rem. 2.7** (2.4): in a Rado graph the labels out of `v_ℓ(2)` are not those out of
-`v_ℓ(1)`, so no bijection exchanging the two infinite vertices preserves the labels. -/
+/-- **KP Rem. 2.7** (2.4): in a Rado graph the labels out of `v_ℓ(2)` differ from those out of
+`v_ℓ(1)` at a vertex where the latter are forced by `f` and `g`, so no bijection exchanging the two
+infinite vertices preserves the labels. -/
 theorem exists_labelTwo_ne_labelOne {Φ : DecoratedGraph ℓ L V level} (hΦ : Φ.IsRado) :
-    ∃ w, Φ.labelTwo w ≠ Φ.labelOne w :=
+    ∃ w, (ℓ ≠ 2 ∨ 2 ≤ level w) ∧ Φ.labelTwo w ≠ Φ.labelOne w :=
   sorry
 
 /-- In a Rado graph every fibre of `f` is infinite (2.4). -/
@@ -288,7 +303,9 @@ section Layer3
 variable {L : LogNormalization ℓ} {V : Type*} (level : V → ℕ)
 
 variable (V) in
-/-- The coordinates of the free data of a decorated graph on `(V, f)` for odd `ℓ`. -/
+/-- The coordinates of the free data of a decorated graph on `(V, f)` for odd `ℓ`. The diagonal
+coordinates `label v v` are carried along for uniformity and ignored by `ofCoords`; they do not
+affect the law of the graph. -/
 inductive Coord : Type _
   | gen (v : V)
   | labelTwo (w : V)
@@ -433,6 +450,8 @@ structure TwoNilpotentGroupOn (G : Type*) [Group G] [TopologicalSpace G] [IsTopo
   χTwo : G →ₜ* Multiplicative ℤ_[ℓ]
   /-- `π_v` for a finite vertex `v`. -/
   χ : (v : V) → G →ₜ* Multiplicative (ZMod (ℓ ^ level v))
+  /-- Finite levels are at least `1` (Conventions). -/
+  level_pos : ∀ v, 1 ≤ level v
   /-- (C1) -/
   isProP : TauCeti.IsProP ℓ G
   /-- (C1) -/
@@ -484,7 +503,8 @@ def IsGraph (S : TwoNilpotentGroupOn L level gen G) (Φ : DecoratedGraph ℓ L V
       Φ.labelTwo w * theta (gen w) ⟪S.χ w g⟫ ⟪S.χ w h⟫)
 
 /-- **KP Props. 4.7, 5.2**, order-free (5.3): `S` has exactly one decorated graph. -/
-theorem existsUnique_isGraph (S : TwoNilpotentGroupOn L level gen G) :
+theorem existsUnique_isGraph [CompactSpace G] [TotallyDisconnectedSpace G]
+    (S : TwoNilpotentGroupOn L level gen G) :
     ∃! Φ : DecoratedGraph ℓ L V level, S.IsGraph Φ :=
   sorry
 
@@ -522,7 +542,8 @@ theorem nonempty_iso_of_iso [CompactSpace G] [TotallyDisconnectedSpace G]
 
 /-- **Scaling** (KP (4.4), 5.8): multiplying each `π_v` by `γ_v` gives a two-step nilpotent group
 on the same `(Ω, f, g)` whose graph is the scaled graph. -/
-theorem exists_scale (S : TwoNilpotentGroupOn L level gen G)
+theorem exists_scale [CompactSpace G] [TotallyDisconnectedSpace G]
+    (S : TwoNilpotentGroupOn L level gen G)
     (γ : (v : V) → (ZMod (ℓ ^ level v))ˣ) :
     ∃ S' : TwoNilpotentGroupOn L level gen G, S'.χOne = S.χOne ∧ S'.χTwo = S.χTwo ∧
       (∀ v g, ⟪S'.χ v g⟫ = (γ v : ZMod (ℓ ^ level v)) * ⟪S.χ v g⟫) ∧

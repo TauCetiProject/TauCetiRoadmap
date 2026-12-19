@@ -68,7 +68,10 @@ reconstruction from the graph, and the two headline theorems.
   `ℤ_ℓ`-linear, and maps `1 + qℓ^n ℤ_ℓ` onto `ℓ^n ℤ_ℓ`. Every object of the roadmap is relative to
   one normalization, and every theorem holds for each. The label prescribed from `v_ℓ(1)` to a
   vertex with `f = n`, `g = α` is `logLabel n α = log_ℓ(1 + α ℓ^n) mod ℓ^n`, which depends on `α` only
-  modulo `ℓ` (modulo `4` if `ℓ = 2`), and is used only for `ℓ` odd or `n ≥ 2`.
+  modulo `ℓ` (modulo `4` if `ℓ = 2`), and is used only for `ℓ` odd or `n ≥ 2`. Normalizations exist
+  (`LogNormalization.nonempty`): the `ℓ`-adic logarithm maps `1 + qℤ_ℓ` isomorphically onto `qℤ_ℓ`,
+  so `x ↦ log(x)/q` is one. For it, `log(4)/3` is a unit of `ℤ₃`, since `log(4) = log(1 + 3)` has
+  valuation exactly `1`; this is the value used in the Checks of 1.1.
 - **Order-free labels.** Labels are indexed by ordered pairs of distinct vertices and are defined
   from a group by a relation symmetric under exchanging the two vertices (5.3). KP fixes a
   well-ordering of `Ω` with `v_ℓ(1) < v_ℓ(2)` minimal and labels `λ^KP`; for `v < w` the two are
@@ -138,8 +141,10 @@ reads `λ(v, w) + λ(w, v) ≡ [f(v) = f(w) = 1] mod 2`. The condition is impose
 
 [KP §2, before Def. 2.3]. For `γ ∈ ∏_{v ∈ Ω_fin} (ℤ/ℓ^{f(v)})^×`, `Φ.scale γ` multiplies every label
 `λ(v, w)` with finite source `v` by `γ_v`; labels out of `v_ℓ(1)`, `v_ℓ(2)` are unchanged. It is an
-action of the product group, and it preserves the axioms of 1.1 and, since units of `ℤ/2^m` are
-odd, the reciprocity law (`IsReciprocity.scale`).
+action of the product group, and it preserves the axioms of 1.1. At `ℓ = 2` it also preserves the
+reciprocity law, since units of `ℤ/2^m` are odd (`IsReciprocity.scale`, with the hypothesis
+`ℓ = 2`). At odd `ℓ` the law is neither imposed nor preserved: at `ℓ = 3`, two vertices of level `1`
+with `λ(v, w) = λ(w, v) = 1` and `λ(v₃(2), ·) = 0` satisfy it, and scaling by `γ_v = −1` breaks it.
 
 *Needs:* 1.1, 1.2.
 
@@ -231,13 +236,19 @@ Layers 1, 3 and 5 are stated for `DecoratedGraph`, and the encoding serves Layer
 (reciprocity) graph `Ψ`, the pair `(Ψ, Φ)` is an extension pair in Mathlib's sense
 (`isRado_iff_isExtensionPair`). A request over `S` is the one-point extension of the finite graph
 induced on `S`, and conversely the data of a new point over a partial isomorphism is a request.
+The same argument gives the extension pair `(Ψ, Φ)` for every decorated (reciprocity) graph `Ψ`,
+finite or not, when `Φ` is Rado (`isExtensionPair_of_isRado`): the language is relational, so a
+finitely generated partial equivalence has finite domain, and a new point of `Ψ` over it is a
+request over its finite image in `Φ`.
 
 *Needs:* 1.4, 2.1; Mathlib `FirstOrder.Language.IsExtensionPair`.
 
 ### 2.3 Uniqueness and homogeneity
 
-[KP Thms. 2.6, 3.8]. Two countable Rado graphs are isomorphic (`nonempty_iso_of_isRado`), from
-2.2 and Mathlib's `equiv_between_cg` started at the empty partial isomorphism; levels and units
+[KP Thms. 2.6, 3.8]. Two countable Rado graphs `Φ`, `Ψ` are isomorphic (`nonempty_iso_of_isRado`),
+from Mathlib's `equiv_between_cg` started at the empty partial isomorphism, whose two hypotheses,
+that `(Φ, Ψ)` and `(Ψ, Φ)` are extension pairs, are `isExtensionPair_of_isRado` applied both ways
+(2.2); countable relational structures are countably generated; levels and units
 may be given on different vertex types. In a countable Rado graph every finite partial isomorphism
 extends to an automorphism (`exists_equiv_extending_of_isRado`).
 
@@ -253,11 +264,13 @@ extends to an automorphism (`exists_equiv_extending_of_isRado`).
 
 In a Rado graph every fibre `{v : f(v) = n}`, `n ≥ 1`, is infinite (`infinite_setOf_level_eq`), each
 request has infinitely many realizers, and (KP Rem. 2.7) the labels out of `v_ℓ(2)` differ from those
-out of `v_ℓ(1)` at some vertex (`exists_labelTwo_ne_labelOne`): request a vertex with
+out of `v_ℓ(1)` at some vertex `w` at which the latter are forced, that is with `ℓ` odd or
+`f(w) ≥ 2` (`exists_labelTwo_ne_labelOne`): request a vertex with
 `λ(v_ℓ(2), v) ≠ logLabel n α`, possible for every `n ≥ 1` at odd `ℓ` and for `n ≥ 2` at `ℓ = 2`.
 Consequently a bijection of `Ω` preserving `f`, `g` and the labels between two Rado graphs fixes
 `v_ℓ(1)` and `v_ℓ(2)`: exchanging them would carry the labels out of one to the labels out of the
-other, while the labels out of `v_ℓ(1)` are determined by `f` and `g` and those out of `v_ℓ(2)` are not.
+other, so `λ(v_ℓ(2), w) = logLabel(f(w), g(w)) = λ(v_ℓ(1), w)` at every such `w`. At `ℓ = 2` a vertex of
+level `1` does not serve, since `λ(v₂(1), w)` is free there.
 
 *Needs:* 1.4, 2.3.
 
@@ -278,7 +291,9 @@ infinite vertices.
   is a compact group, a product of finite discrete groups. `decoratedGraphLaw ℓ level` is
   Mathlib's `Measure.infinitePi` of the uniform measures `uniformOn univ` of the factors, and is the
   normalized Haar measure of that group (uniqueness of Haar measure, the product being translation
-  invariant on cylinders). `ofCoords` is the decorated graph of a point.
+  invariant on cylinders). `ofCoords` is the decorated graph of a point. The Lean index type `Coord`
+  also has the diagonal coordinates `label v v`, which `ofCoords` ignores; they change neither the
+  law of the graph nor the Rado set beyond a product factor.
 - **`ℓ = 2`.** The free data are `g(v)`, `λ(v₂(1), w)` for `f(w) = 1`, `λ(v₂(2), w)` and `λ(v, w)`; the
   reciprocity graphs are the coset, in the product group, of the closed subgroup `K` cut out by the
   homomorphism to `∏ 𝔽₂` sending the data to `λ(v, w) + λ(w, v) mod 2` on pairs of finite vertices and
@@ -340,21 +355,29 @@ enters only in examples and in 4.6.
 ### 4.1 The finite case
 
 For an abelian group `A`, `∧²A` is Mathlib's `⋀[ℤ]^2 A`, with the universal alternating map. For
-finite abelian `A` and finite `B` with trivial action, the split exact sequence of KP (4.1)
+abelian `A` and `B` with trivial action, the split exact sequence of KP (4.1)
 
 ```
-0 → Ext¹(A, B) → H²(A, B) → Hom(∧²A, B) → 0,
+0 → Ext¹(A, B) → H²(A, B) → Hom(∧²A, B) → 0
 ```
 
-on Tau Ceti's explicit `H²` (ProfiniteCohomology §2.1, discrete `A`). Here `Ext¹(A, B)` is the
-subgroup of classes of symmetric cocycles, the classes of abelian extensions, and the second map
-sends a class to the alternating map `(a, b) ↦ [ã, b̃]` computed in the extension, equivalently
-`c(a, b) − c(b, a)` for a cocycle `c`. For `A = ℤ/m × ℤ/n` and `B = ℤ/k` with `k ∣ gcd(m, n)`,
+is not proved here. It is CohomologyOfGroups §5.2 (the cohomological universal coefficient
+sequence, `k = ℤ`, `n = 2`, `G = A`), with `H₁(A, ℤ) = A` and with `H₂(A, ℤ) ≅ ∧²A` from
+InductionRestrictionPartII RS.6.8, which sends `a ∧ b` to the class of `[a|b] − [b|a]`. It is
+transported to Tau Ceti's explicit `H²` for discrete `A` by ProfiniteCohomology §3.1
+(`TauCeti.ContCohomology.explicitH2IsoGroupCohomology`). This section's own content is the reading
+of the sequence on explicit cocycles: `Ext¹(A, B)` is the subgroup of classes of symmetric cocycles,
+the classes of abelian extensions, and the second map sends the class of a cocycle `c` to the
+alternating map `a ∧ b ↦ c(a, b) − c(b, a)`, the commutator `[ã, b̃]` computed in the extension.
+The second is the evaluation of `c` on the cycle `[a|b] − [b|a]`. The first follows from it:
+coboundaries are symmetric for abelian `A`, so the kernel of the second map is the set of classes
+of symmetric cocycles, and these are the classes of abelian extensions. For `A = ℤ/m × ℤ/n` and `B = ℤ/k` with `k ∣ gcd(m, n)`,
 `H²(A, B)` is generated by the reductions of the two classes `θ` of the factors (the Ext part) and
 the cup class `π₁ ∪ π₂` (whose image is the determinant). With `B = ℚ/ℤ`, discrete, `Ext¹` vanishes
 and `H²(A, ℚ/ℤ) ≅ Hom(∧²A, ℚ/ℤ)` (KP (4.2)).
 
-*Needs:* ProfiniteCohomology §2.1; Mathlib `exteriorPower`.
+*Needs:* CohomologyOfGroups §5.2; InductionRestrictionPartII RS.6.8; ProfiniteCohomology §2.1, §3.1;
+Mathlib `exteriorPower`.
 
 **Checks.**
 
@@ -387,11 +410,29 @@ For profinite abelian `A` and finite discrete `B`, the split exact sequence
 `0 → Ext¹(A, B) → H²(A, B) → Hom_cont(∧²_prof A, B) → 0`, the colimit of 4.1 over the finite
 quotients (ProfiniteCohomology §4.2), with `Ext¹` the classes of symmetric continuous cocycles. With
 `B = ℚ/ℤ` discrete: `H²(A, ℚ/ℤ) ≅ Hom_cont(∧²_prof A, ℚ/ℤ)`, naturally in `A`; this is KP's
-`e_A : ∧²_prof A ≅ H²(A, ℚ/ℤ)^∨`, read on the dual side. Profinite coefficients: for
-`A = ℤ_ℓ^r` and `B = ℤ_ℓ`, `Ext¹` vanishes and `H²(A, ℤ_ℓ)` (continuous cochains, `ℤ_ℓ` with its
-topology) is `Hom_cont(∧²_prof A, ℤ_ℓ)`.
+`e_A : ∧²_prof A ≅ H²(A, ℚ/ℤ)^∨`, read on the dual side.
 
-*Needs:* 4.1, 4.2; ProfiniteCohomology §4.2.
+Profinite coefficients, in the one case 5.2 uses: for `A = ℤ_ℓ²` with coordinates `π₁, π₂`,
+`H²(A, ℤ_ℓ)` (continuous cochains, `ℤ_ℓ` with its topology) is free of rank one over `ℤ_ℓ`,
+generated by the class of the cup cochain `π₁ ∪ π₂`, and the only class of a symmetric cocycle is
+`0`. This does not follow from ProfiniteCohomology §4.2, which is for discrete coefficients, and is
+proved here. Route:
+
+1. At finite level, `H²(A, ℤ/ℓ^n) ≅ ℤ/ℓ^n`, generated by the reduction of `π₁ ∪ π₂`: by the first
+   paragraph, `Hom_cont(∧²_prof A, ℤ/ℓ^n) ≅ ℤ/ℓ^n` (4.2, Checks), and the `Ext¹` term, the colimit of
+   `Ext¹((ℤ/ℓ^m)², ℤ/ℓ^n)` along the inflations, vanishes, since inflation from `ℤ/ℓ^m` to
+   `ℤ/ℓ^{m+n}` is multiplication by `ℓ^n` on `Ext¹(·, ℤ/ℓ^n) ≅ ℤ/ℓ^n`.
+2. Continuous cochains into `ℤ_ℓ` are the compatible families of continuous cochains into the
+   `ℤ/ℓ^n`. Let `c` be a continuous cocycle into `ℤ_ℓ`. Its reductions have classes
+   `a_n (π₁ ∪ π₂)` with `a_{n+1} ≡ a_n mod ℓ^n`; put `a = lim a_n ∈ ℤ_ℓ`. Every reduction of
+   `c' = c − a (π₁ ∪ π₂)` is a coboundary `dφ_n`. The set of such `φ_n` is a coset of
+   `Hom_cont(A, ℤ/ℓ^n)`, which is finite. These nonempty finite sets form an inverse system under
+   reduction, so its limit is nonempty, and a compatible family `(φ_n)` is a continuous `φ` with
+   `dφ = c'`.
+3. The coefficient `a` is unique, since the antisymmetrization of `a (π₁ ∪ π₂)` is `a` times the
+   determinant, nonzero for `a ≠ 0`. The same computation shows that a symmetric cocycle has `a = 0`.
+
+*Needs:* 4.1, 4.2; ProfiniteCohomology §2.1, §4.2; Mathlib `PadicInt.toZModPow`.
 
 ### 4.4 The commutator map
 
@@ -467,7 +508,8 @@ convention after Rem. 4.2). `π_x ∪ π_y` is the cup cochain of the Convention
 
 ### 5.2 Groups on `(Ω, f, g)`
 
-[KP Defs. 4.1, 5.1, Rem. 4.2]. `TwoNilpotentGroupOn L level gen G`: characters
+[KP Defs. 4.1, 5.1, Rem. 4.2]. `TwoNilpotentGroupOn L level gen G`: finite levels `f(v) ≥ 1`
+(the field `level_pos`; a vertex of level `0` would admit no decorated graph), characters
 `π_{v_ℓ(1)}, π_{v_ℓ(2)} : G → ℤ_ℓ` and `π_v : G → ℤ/ℓ^{f(v)}` with
 
 - (C1) `G` pro-`ℓ` of class at most `2`;
@@ -488,7 +530,7 @@ classifies topological extensions, is Tau Ceti's
 `(φ, γ)` (`TwoNilpotentGroupOn.Iso`) is `φ : G ≃ₜ* G'` with a bijection `γ` of finite vertices
 preserving `f`, `g`, fixing the infinite ones, and `π_v = π′_{γ(v)} ∘ φ`.
 
-*Needs:* 5.1; ProfiniteCohomology §2.1, §8.1; Tau Ceti `TauCeti.IsProP`,
+*Needs:* 4.1, 4.3, 4.4, 5.1; ProfiniteCohomology §2.1, §8.1; Tau Ceti `TauCeti.IsProP`,
 `TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv`.
 
 **Checks.**
@@ -498,7 +540,8 @@ preserving `f`, `g`, fixing the infinite ones, and `π_v = π′_{γ(v)} ∘ φ`
 
 ### 5.3 Order-free labels and the graph of a group
 
-[KP Props. 4.7, 5.2, repaired]. Every `S` has exactly one decorated graph `Φ_S` on `(Ω, f, g)`
+[KP Props. 4.7, 5.2, repaired]. For profinite `G`, every `S` has exactly one decorated graph `Φ_S`
+on `(Ω, f, g)`
 (`IsGraph`, `existsUnique_isGraph`) with, for distinct finite `x, y`,
 `π_x ∪ π_y + λ(x, y) θ̃_y − λ(y, x) θ̃_x = 0` in `H²(G, ℤ/ℓ^{f(x,y)})`, and
 `π_{v_ℓ(i)} ∪ π_w + λ(v_ℓ(i), w) θ̃_w = 0`. The relation is invariant under exchanging `x` and `y`
@@ -593,6 +636,14 @@ it is again a group on the same `(Ω, f, g)` (`θ̃_v` becomes `γ_v θ̃_v`, so
 `ℓ = 2` this includes the reciprocity law, so a weakly Rado group at `2` is a reciprocity group in
 KP's sense (Def. 5.6).
 
+This is the roadmap's own definition, through the order-free labels, and 5.9 and 5.10 are proved
+for it. KP's Defs. 4.12, 5.7 ask weak Rado of the labels `λ^KP` of a fixed well-ordering. For a
+well-ordering of type `ω` the two notions agree: a request has infinitely many realizers (enlarge
+`S` by those found), all but finitely many lie above `S`, and for those the translation of the
+Conventions negates only outgoing labels, which the unit `γ` absorbs. For other well-orderings the
+realizers of a request may lie on either side of the elements of `S`, and the roadmap claims no
+equivalence. The arithmetic application verifies the order-free notion directly.
+
 *Needs:* 1.3, 1.4, 5.3.
 
 ### 5.9 Weakly Rado groups are isomorphic
@@ -646,7 +697,8 @@ to the proof of Proposition 4.14". At `ℓ = 2` it is not identical: the propert
 ### Dependencies
 
 Layers 1–2 need Mathlib only. Layer 3 needs Layers 1–2 and Mathlib's measure theory. Layer 4 needs
-ProfiniteCohomology §§2.1, 4.2, 5.5 and no other layer. Layer 5 needs Layers 1, 2 and 4 and
+ProfiniteCohomology §§2.1, 3.1, 4.2, 5.5, CohomologyOfGroups §5.2 and InductionRestrictionPartII
+RS.6.8, and no other layer. Layer 5 needs Layers 1, 2 and 4 and
 ProfiniteCohomology §§2.1, 8.1.
 
 ## Downstream consumers
@@ -676,6 +728,9 @@ It does not own:
 - **Codes of countable structures** and `G_δ` model classes: CountableStructureSpaces.
 - **Continuous cohomology** of profinite groups, its colimit description, the five-term sequence
   and cup products: ProfiniteCohomology.
+- **The universal coefficient sequence** for abstract groups and `∧²A ≅ H₂(A, ℤ)`: CohomologyOfGroups
+  §5.2 and InductionRestrictionPartII RS.6.8. This roadmap reads them on explicit cocycles (4.1) and
+  passes to profinite `A` (4.3).
 - **Pro-`ℓ` groups** and topological extensions: the profinite pro-`p` groups roadmap, implemented
   in Tau Ceti (`TauCeti.IsProP`, `TauCeti.ProfiniteGroupExtension`).
 - **Galois groups.** No number field appears here.
@@ -687,10 +742,24 @@ It does not own:
 - **§2.1** The explicit complex `TauCeti.ContCohomology.Z2`, `B2`, `H2` for a topological group with
   continuous multiplication and topological coefficients (discrete `ℤ/ℓ^n`, `ℚ/ℤ`, and `ℤ_ℓ` with its
   topology), with the coboundary convention of Mathlib's `groupCohomology.d₁₂`.
-- **§4.2** `Hⁱ(G, M) ≅ colim_U Hⁱ(G/U, M^U)` for `i ≤ 2`, used for profinite abelian `A` in 4.3.
+- **§3.1** `TauCeti.ContCohomology.explicitH2IsoGroupCohomology`, the explicit `H²` of a discrete group
+  against Mathlib's `groupCohomology`, used to transport the sequence of 4.1.
+- **§4.2** `Hⁱ(G, M) ≅ colim_U Hⁱ(G/U, M^U)` for `i ≤ 2` and discrete `M`, used for profinite abelian
+  `A` and finite `B` in 4.3; the `ℤ_ℓ`-coefficient statement of 4.3 is proved there.
 - **§5.5** The five-term inflation–restriction–transgression sequence for profinite `G` and closed
   normal `N`, with discrete coefficients, used with `N = [G, G]` and `ℚ/ℤ` in 4.4.
 - **§8.1** The `(1, 1)` cup product `TauCeti.ContCohomology.explicitCup11` with its cochain formula.
+
+### From CohomologyOfGroups
+
+- **§5.2** The cohomological universal coefficient sequence
+  `0 → Ext¹_k(Hₙ₋₁(G, k), A) → Hⁿ(G, A) → Hom_k(Hₙ(G, k), A) → 0` (`universalCoefficient_cohomology`),
+  split, for `k` of global dimension at most one; used with `k = ℤ`, `n = 2` and `G = A` abelian in 4.1.
+
+### From InductionRestrictionPartII
+
+- **RS.6.8** `∧²A ≅ H₂(A, ℤ)` for every abelian group `A`, sending `a ∧ b` to the class of
+  `[a|b] − [b|a]`; used in 4.1.
 
 ### From Mathlib
 
