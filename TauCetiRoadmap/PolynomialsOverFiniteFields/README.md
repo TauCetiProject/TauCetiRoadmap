@@ -45,9 +45,9 @@ Galois groups over finite fields.
 ## Conventions
 
 - **Finite fields.** `K` is a field with `[Finite K]`, `q = Nat.card K` and `p = ringChar K`.
-  Statements use `Nat.card`; three statements assume `[Fintype K]` instead: the two with a sum
-  over `K` (the power-sum and the character criterion of 3.2) and the binomial family of 3.3,
-  whose statement uses Mathlib's `quadraticChar`. An extension of degree `k` is a finite field `L`
+  Statements use `Nat.card`, and the two with a sum over `K` (the power-sum and the character
+  criterion of 3.2) use Mathlib's `finsum`, which needs no `Fintype` instance on `K`. An
+  extension of degree `k` is a finite field `L`
   with `[Algebra K L]` and `Module.finrank K L = k`; no particular model of `𝔽_{q^k}` is fixed.
 - **Counting irreducibles.** `N_q(n)` is the `ncard` of Tau Ceti's
   `Polynomial.monicIrreduciblesOfDegree K n`. It is `0` for `n = 0`, so counts are stated for

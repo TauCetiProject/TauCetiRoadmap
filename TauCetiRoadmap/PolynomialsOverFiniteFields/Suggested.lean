@@ -338,18 +338,21 @@ theorem isPermutationPolynomial_dickson_iff (k : ℕ) {a : K} (ha : a ≠ 0) :
     IsPermutationPolynomial (dickson 1 a k) ↔ Nat.Coprime k (Nat.card K ^ 2 - 1) := by
   sorry
 
+-- Supplier declaration of 3.3: the Dickson polynomial under a ring homomorphism.
+#check @Polynomial.map_dickson
+
 end Permutation
 
 section PermutationFintype
 
-variable {K : Type*} [Field K] [Fintype K]
+variable {K : Type*} [Field K] [Finite K]
 
 /-- 3.2 **Distinctness by power sums** (Lidl–Niederreiter, Lemma 7.3): a map `a : 𝔽_q → 𝔽_q` is
 injective exactly when `∑ a(c)^t = 0` for `0 ≤ t ≤ q − 2` and `∑ a(c)^(q−1) ≠ 0`. The route
 uses Tau Ceti's `TauCeti.FiniteField.sum_pow_of_lt`. -/
 theorem injective_iff_sum_pow (a : K → K) :
     Function.Injective a ↔
-      (∀ t < Nat.card K - 1, ∑ c, a c ^ t = 0) ∧ ∑ c, a c ^ (Nat.card K - 1) ≠ 0 := by
+      (∀ t < Nat.card K - 1, ∑ᶠ c, a c ^ t = 0) ∧ ∑ᶠ c, a c ^ (Nat.card K - 1) ≠ 0 := by
   sorry
 
 -- Supplier declaration of 3.2.
@@ -357,15 +360,15 @@ theorem injective_iff_sum_pow (a : K → K) :
 
 /-- 3.2 **Criterion by additive characters** (Lidl–Niederreiter, Theorem 7.7). -/
 theorem isPermutationPolynomial_iff_sum_addChar {f : K[X]} :
-    IsPermutationPolynomial f ↔ ∀ ψ : AddChar K ℂ, ψ ≠ 1 → ∑ c, ψ (f.eval c) = 0 := by
+    IsPermutationPolynomial f ↔ ∀ ψ : AddChar K ℂ, ψ ≠ 1 → ∑ᶠ c, ψ (f.eval c) = 0 := by
   sorry
 
 /-- 3.3 (Lidl–Niederreiter, Theorem 7.11) For odd `q`, `X^((q+1)/2) + aX` is a permutation
 polynomial exactly when `a² − 1` is a nonzero square. -/
-theorem isPermutationPolynomial_X_pow_add_C_mul_X_iff [DecidableEq K]
+theorem isPermutationPolynomial_X_pow_add_C_mul_X_iff
     (hK : ringChar K ≠ 2) (a : K) :
     IsPermutationPolynomial (X ^ ((Nat.card K + 1) / 2) + C a * X) ↔
-      quadraticChar K (a ^ 2 - 1) = 1 := by
+      IsSquare (a ^ 2 - 1) ∧ a ^ 2 - 1 ≠ 0 := by
   sorry
 
 end PermutationFintype
