@@ -1560,7 +1560,8 @@ Proof of record (stationary phase): write `d = u(1 + p^h v)` with `h = ⌈k/2⌉
 points contribute the two terms of the formula, with the quadratic Gauss sum 1.4 entering for odd
 `k` (Iwaniec–Kowalski Ch. 12 §12.3, their evaluation (12.39)). For `p = 2`, `k ≥ 1` and `m n` odd,
 prove the **dyadic bound** `|S(m, n; 2^k)| ≤ 2^{(k+3)/2} = 2√2 · 2^{k/2}`
-(`norm_kloostermanSum_zmod_twoPow_le`). Proof of record: `S(m, n; 2^k) = S(1, mn; 2^k)` depends
+(`norm_kloostermanSum_zmod_twoPow_le`; for `k ≥ 2` Dąbrowski–Fisher, inequality (3.5) at `p = 2` and
+the sentence after it, p. 35, and `|S| = 1` at `k = 1`). Proof of record: `S(m, n; 2^k) = S(1, mn; 2^k)` depends
 only on `mn` modulo `2^k`, so `k ≤ 5` is a finite computation. For `k ≥ 6` write `d = u(1 + 2^h v)`
 with `u` over the units modulo `2^h` and `v` modulo `2^{k−h}`, where `h = k/2 − 1` for `k` even and
 `h = (k − 1)/2` for `k` odd; then `3h ≥ k`, and modulo `2^k` the phase `m d + n d̄` is
@@ -1599,7 +1600,7 @@ prime-power bound** `|S_χ(m, n; p^k)| ≤ τ(p^k) (m, n, p^k)^{1/2} 𝔠_χ^{1/
 formula and the Hecke eigenvalues of Maass forms*, §9.1, Theorem 9.3, inequality (9.7); their (9.8)
 sharpens the conductor factor to `𝔠_χ^{1/4} p^{1/4}`, which is not a target here; for `p = 2` the
 trivial bound `φ(2^k)` covers `k ≤ 6` and the stationary phase, with at most eight critical
-classes, the rest). *Needs:* 1.4, 5.5, 5.6, Mathlib's `ZMod` and `legendreSym`.
+classes, the rest). *Needs:* 1.4, 5.5, 5.6, 7.3, Mathlib's `ZMod` and `legendreSym`.
 
 **Checks.**
 
@@ -2489,6 +2490,11 @@ Mem. Amer. Math. Soc. 224 (2013), no. 1055 (arXiv:1202.0189).** §9.1, Theorem 9
 the Weil bound for twisted Kloosterman sums to a prime-power modulus with the conductor factor
 `𝔠_χ^{1/2}`; Theorem 9.2 (with `n = 1`): the same for every modulus; Example 9.9: `|S_χ(a, b; p³)| = p²`
 for primitive `χ` modulo `p³`, so the untwisted constant fails for twisted sums (7.5–7.6).
+
+**R. Dąbrowski and B. Fisher, *A stationary phase formula for exponential sums over ℤ/p^mℤ and
+applications to GL(3)-Kloosterman sums*, Acta Arith. 80 (1997), 1–48.** §3, inequality (3.5) and
+the sentence after it, p. 35: `|S(1, ν; 2^m)| ≤ 2^{(m+3)/2}` for odd `ν` and `m ≥ 2`, which they
+read off their dyadic evaluation in Example 1.15, pp. 15–16 (the dyadic bound of 7.5).
 
 **N. M. Katz, *Gauss Sums, Kloosterman Sums, and Monodromy Groups*, Annals of Math. Studies 116.**
 Cited only as the boundary for the equidistribution of Kloosterman angles; nothing is consumed.
