@@ -52,9 +52,11 @@ Chern classes.
   which every character of `G` defined over `ℚ` has absolute value one, is good relative to the
   canonical extension, and every top-degree Chern number of canonical extensions of such bundles is `κ_K`
   times the corresponding Chern number of the homogeneous bundles on the compact dual. It lacks
-  Shimura data and Shimura varieties, toroidal compactifications, automorphic vector bundles with
-  their canonical extensions and invariant metrics, good metrics, compact duals, Chern classes and
-  Chern numbers, topological Euler characteristics of complex varieties, and flag bundles.
+  Shimura varieties, toroidal compactifications, automorphic vector bundles with their canonical
+  extensions and invariant metrics, good metrics, compact duals, Chern classes and Chern numbers,
+  topological Euler characteristics of complex varieties, and flag bundles; pure Shimura data are
+  at the pin (`TauCeti.Shimura.PureDatum`, in
+  `TauCeti/Geometry/Shimura/ShimuraData/Pure.lean`).
 
 The kernel bound 2.4a (a), an inequality between `Φ_λ(k⁻¹·exp(X)·k)` and `‖X‖_HS` for matrices,
 and the bound 6.8a for Poincaré series of a discrete subgroup of `U(p, q)^f` on products of the

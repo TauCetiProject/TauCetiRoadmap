@@ -86,7 +86,7 @@ Bianchini and Bressan (2005), Kawashima (1983), Shizuta and Kawashima (1985), Ma
   support; the same identity with `Σⱼ ∂ⱼφ fⱼ(u)` defines weak solutions in several dimensions.
   `riemannData a b` is the datum equal to `a` on `x < 0` and to `b` on `x ≥ 0`. `Suggested.lean`
   restates both definitions verbatim; Tau Ceti realises them in
-  `TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean`, which is not at the pinned
+  `TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean`, which is at the pinned
   revision.
 - **Variation.** For `v : ℝ → ℝᵐ`, `TV(v) = eVariationOn v univ` (Mathlib, in `ℝ≥0∞`), the
   pointwise variation; statements about solutions use the right-continuous representative of each

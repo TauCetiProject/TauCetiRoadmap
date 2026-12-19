@@ -67,8 +67,11 @@ Headline theorems that are not statable at the pins, and what each lacks:
   theorem that 5.4 yields is stated below;
 * the spectral sequence of an exact couple, its towers and its identification with the spectral
   sequence of a spectral object (README 6.1–6.3), and Boardman's conditional-convergence theorems
-  (README 7.4): neither library has bigraded exact couples (planned in StableHomotopyKTheory
-  §7.22), and 7.4 also needs `E_∞` and the `lim¹` of the cycle tower of README 1.2;
+  (README 7.4): the pinned Tau Ceti has bigraded exact couples with their derived couples and
+  their spectral sequence (`TauCeti.ExactCouple`, graded by an additive group such as `ℤ × ℤ`, in
+  `TauCeti/Algebra/Homology/SpectralSequence/ExactCouple.lean`), but neither library has morphisms
+  of exact couples, which 6.1 and 6.3 use, and 6.2 needs the towers and the limit page of README
+  1.2 and 1.4 named above; 7.4 also needs `E_∞` and the `lim¹` of the cycle tower of README 1.2;
 * Boardman's double-tower short exact sequence `0 → lim¹_s Q^s → lim¹_s A^s → lim_s RQ^s → 0`
   (README 7.3): it needs the image system `Im^r A^s = im(A^{s+r} ⟶ A^s)` as a functor of `(r, s)`,
   the towers `s ↦ Q^s = lim_r Im^r A^s` and `s ↦ RQ^s = lim¹_r Im^r A^s` with their transition

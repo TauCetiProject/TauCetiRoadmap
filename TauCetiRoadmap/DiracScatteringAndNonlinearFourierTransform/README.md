@@ -2609,7 +2609,7 @@ All at the pinned Tau Ceti; paths under `TauCeti/`.
   for an additive Haar measure) and `TauCeti.lintegral_rpow_maximalFunction_le` (line 439, strong
   type `(p,p)` for `1 < p`), applied on `ℝ` with Lebesgue measure.
 - `TauCeti.norm_convolutionLp_le` and `TauCeti.convolutionLp_ae_eq_convolution`
-  (`MeasureTheory/Function/Lp/Convolution.lean` lines 117, 197): Young's inequality. On a
+  (`MeasureTheory/Function/Lp/Convolution/Basic.lean` lines 117, 197): Young's inequality. On a
   finite-dimensional real normed space with an additive Haar measure, for `1 ≤ p < ∞` and a real
   integrable kernel `k`, convolution with `k` is a continuous linear operator on `Lᵖ` of norm at most
   `∫ |k|`, represented almost everywhere by the pointwise convolution `∫ k(y) f(x − y) dy` for a
@@ -2637,7 +2637,7 @@ All at the pinned Tau Ceti; paths under `TauCeti/`.
   `TauCeti.klDiv_eq_iSup_boundedContinuousFunction_integral_sub_integral_exp_sub_one` (line 457): on a
   normal Borel space, for finite `σ`, `ν` with `σ + ν` weakly regular, `klDiv σ ν` is the supremum of
   `∫ f dσ − ∫ (e^f − 1) dν` over bounded continuous real `f`. `TauCeti.lowerSemicontinuous_klDiv_finiteMeasure`
-  (line 499): on a pseudometrizable Borel space, `(σ, ν) ↦ klDiv σ ν` is jointly lower semicontinuous on
+  (line 545): on a pseudometrizable Borel space, `(σ, ν) ↦ klDiv σ ν` is jointly lower semicontinuous on
   pairs of finite measures with the topology of weak convergence (Mathlib's `MeasureTheory.FiniteMeasure`).
   §6.7 and §6.8 apply them on the circle.
 - `TauCeti.rouche_exists_eq_zero_iff` (`Analysis/Complex/Conformal/Rouche.lean` line 359): Rouché's theorem

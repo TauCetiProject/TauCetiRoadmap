@@ -749,7 +749,7 @@ dependencies of Tau Ceti, so the statements here remain the targets for the libr
   `(2π)^(−d/2) (det S)^(−1/2) exp(−⟪x − m, S⁻¹(x − m)⟫/2)`, and
   `TauCeti.Probability.multivariateGaussian_eq_withDensity` (for positive definite `S`, the
   Gaussian law has that density).
-- `TauCeti/Probability/Moments/Covariance.lean`: `TauCeti.covMatrix μ`, the matrix of the
+- `TauCeti/Probability/Moments/Covariance/Basic.lean`: `TauCeti.covMatrix μ`, the matrix of the
   covariances `cov[x ↦ x i, x ↦ x j; μ]` of the coordinates of a measure on
   `EuclideanSpace ℝ ι`, used in 1.3; and `TauCeti.posSemidef_covMatrix` (for a finite measure
   with `MemLp id 2 μ`, the covariance matrix is positive semidefinite), used in 2.3.

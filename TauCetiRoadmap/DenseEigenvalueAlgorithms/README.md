@@ -707,7 +707,7 @@ Every result that is not listed in a layer belongs to the
 - `LinearMap.singularValues_adjoint` (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`)
   and `LinearMap.hermitianDilation`
   (`TauCeti/Analysis/InnerProductSpace/HermitianDilation/Basic.lean`).
-- `Submodule.projectionGap` (`TauCeti/Analysis/InnerProductSpace/Projection/Gap.lean`), the gap
+- `Submodule.projectionGap` (`TauCeti/Analysis/InnerProductSpace/Projection/Gap/Basic.lean`), the gap
   in which §3.3 measures convergence.
 
 ### From MatrixFactorizationsAndSparseElimination

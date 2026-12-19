@@ -3829,7 +3829,7 @@ example
     haveI : Finite P := Finite.of_equiv _ eP.symm.toEquiv
     haveI : ContinuousSMul G P := ⟨continuous_snd.congr fun z ↦ (hPsmul z.1 z.2).symm⟩
     I M hM = (padicValNat p (Nat.card M) : ℤ) *
-      I P (TauCeti.forall_exists_nsmul_eq_zero_of_addEquiv_zmod eP) :=
+      I P ((ZModModule.isAddPGroup p (ZMod p)).of_equiv eP.symm) :=
   (TauCeti.invariant_eq_padicValNat_nsmul_of_isProP I hExact hG hM eP hPsmul).trans
     (nsmul_eq_mul _ _)
 

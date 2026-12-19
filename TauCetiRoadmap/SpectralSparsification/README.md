@@ -566,11 +566,11 @@ problem.
 
 ### From Tau Ceti
 
-- `TauCeti/LinearAlgebra/Matrix/SchurComplement.lean`: `Matrix.inv_add_vecMulVec` (Sherman–Morrison
+- `TauCeti/LinearAlgebra/Matrix/SchurComplement/Basic.lean`: `Matrix.inv_add_vecMulVec` (Sherman–Morrison
   over a commutative ring: for invertible `A` with `1 + vᵀ A⁻¹ u` a unit,
   `(A + u vᵀ)⁻¹ = A⁻¹ − (1 + vᵀ A⁻¹ u)⁻¹ (A⁻¹ u)(vᵀ A⁻¹)`) and `Matrix.isUnit_add_vecMulVec_iff`
   (the update is invertible exactly when that denominator is a unit).
-- `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`: `LinearMap.IsSymmetric.eigenvalue_mono`
+- `TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`: `LinearMap.IsSymmetric.eigenvalue_mono`
   (Loewner-ordered symmetric operators have ordered sorted eigenvalues), named in the scope
   section.
 

@@ -827,7 +827,7 @@ invariants or polynomials.
 ### From Tau Ceti
 
 - `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`): the max–min formula. Used in 1.1.
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`): the max–min formula. Used in 1.1.
 - `Matrix.IsHermitian.eigenvalues₀_add_le` (`TauCeti/Analysis/Matrix/Eigenvalues/Basic.lean`):
   Weyl's inequality. Used in 6.1.
 - `Matrix.posSemidef_iff_eq_conjTranspose_mul_self`

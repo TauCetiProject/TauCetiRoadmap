@@ -545,7 +545,7 @@ and the elimination arguments of `Bareiss.lean`; nothing is taken from these fil
   (`TauCeti/Analysis/Matrix/Eigenvalues/Basic.lean`): for Hermitian `A`, `B` with
   `rank (A − B) ≤ r` and `i + r ≤ k`, `λ_k(A) ≤ λ_i(B)`.
 - `LinearMap.IsSymmetric.eigenvalue_mono`
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`): if the form of `T` is dominated by
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`): if the form of `T` is dominated by
   that of `S`, every sorted eigenvalue of `T` is at most that of `S`.
 
 ## References

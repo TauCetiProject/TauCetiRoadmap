@@ -2,7 +2,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import TauCeti.AlgebraicGeometry.LocalModel.StandardChain
+public import TauCeti.AlgebraicGeometry.LocalModel.StandardChain.Basic
 
 /-!
 # Geometric Satake and fusion, part II: target signatures

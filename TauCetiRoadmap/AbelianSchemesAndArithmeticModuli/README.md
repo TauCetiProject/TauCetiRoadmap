@@ -5097,7 +5097,7 @@ The field carrier, additive endomorphism ring, multiplication and products are i
 and the tangent-dimension comparison in `.TangentSpace`. Relative kernels use
 `TauCeti.GroupScheme.kernelBaseChangeSchemeIso` and
 `TauCeti.GroupScheme.isPullback_kernel_left` from
-`TauCeti.AlgebraicGeometry.GroupScheme.Kernel`, on `Grp (Over S)` over any scheme `S`. The affine-base
+`TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic`, on `Grp (Over S)` over any scheme `S`. The affine-base
 isogeny predicate is in `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic`.
 Rigidified line bundles and their classes are in
 `TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Basic`, and their presheaf is

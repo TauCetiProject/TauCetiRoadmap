@@ -574,9 +574,10 @@ form of a reducible matrix; the convergence of powers; Markov kernels.
   `r • y ≤ A *ᵥ y` forces `A *ᵥ y = r • y`);
   `Matrix.IsIrreducible.rootMultiplicity_charpoly_eq_one` (for `[DecidableEq n] [Nonempty n]`
   and a positive eigenvector for `r`, `A.charpoly.rootMultiplicity r = 1`).
-- `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Positive.lean`: `Matrix.norm_le_of_mulVec_le_smul`
+- `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/CollatzWielandt.lean`: `Matrix.norm_le_of_mulVec_le_smul`
   (for nonnegative `A` and positive `v` with `A *ᵥ v ≤ r • v`, every complex eigenvalue of
-  `A.map (↑)` has modulus at most `r`); `Matrix.spectralRadius_eq_of_mulVec_eq_smul` (the
+  `A.map (↑)` has modulus at most `r`); `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Positive.lean`:
+  `Matrix.spectralRadius_eq_of_mulVec_eq_smul` (the
   eigenvalue of a positive eigenvector is `spectralRadius ℂ (A.map (↑))`).
 - `TauCeti/NumberTheory/FrobeniusNumber.lean`: `Nat.eventually_mem_of_setGcd_dvd` (a set of
   naturals closed under addition contains every sufficiently large multiple of its gcd) and

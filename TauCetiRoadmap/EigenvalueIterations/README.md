@@ -510,7 +510,7 @@ operators.
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/InnerProductSpace/Projection/Gap.lean`: `Submodule.projectionGap`
+- `TauCeti/Analysis/InnerProductSpace/Projection/Gap/Basic.lean`: `Submodule.projectionGap`
   (`‖P_U − P_V‖`), `Submodule.directedProjectionGap` (`‖P_{V⊥} P_U‖`),
   `Submodule.projectionGap_le_one`; imported by `Suggested.lean`.
 - `TauCeti/Analysis/InnerProductSpace/Projection/GraphSubspace.lean`:

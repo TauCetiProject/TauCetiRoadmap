@@ -882,7 +882,7 @@ every procedure for computing eigenvalues or cuts.
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`:
+- `TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`:
   `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner` (the `k`-th largest eigenvalue of a
   symmetric operator is the supremum over `(k + 1)`-dimensional subspaces of the infimum of the
   quadratic form on their unit vectors);

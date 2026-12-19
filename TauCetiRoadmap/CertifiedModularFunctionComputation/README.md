@@ -611,8 +611,8 @@ replace them. The analytic Taylor-series supplier can provide smaller
 cusp-disk convergence domains; radius and height witnesses are part of the analytic comparison.
 
 The raw-function declaration
-`TauCeti.UpperHalfPlane.qExpansion_coeff_unique` in
-`TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean` consumes an
+`UpperHalfPlane.qExpansion_coeff_unique` in
+`Mathlib/NumberTheory/ModularForms/QExpansion.lean` consumes an
 analytic cusp function and a complete HasSum **at every τ∈ℍ**. Do not
 pass a cusp-only sum to that premise. One local-to-global adapter chooses
 a vertical shift U>0 above both actual and formal sum thresholds, increasing

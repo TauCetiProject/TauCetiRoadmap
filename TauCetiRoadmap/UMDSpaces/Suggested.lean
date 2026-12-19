@@ -10,9 +10,9 @@ public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Process.Filtration
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
-public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean
+public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 public import TauCeti.Analysis.Normed.Module.FinitelyRepresentable
-public import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder
+public import TauCeti.Analysis.SpecialFunctions.Pow.Burkholder.Basic
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Relative
 
 /-!

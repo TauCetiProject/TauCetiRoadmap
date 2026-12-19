@@ -912,7 +912,7 @@ finiteness.
 - `TauCeti/Combinatorics/SimpleGraph/Connectivity/EdgeSide.lean`:
   `SimpleGraph.Walk.IsPath.mem_edges_iff_not_reachable_deleteEdges`: for an acyclic `G`, a path
   `p : G.Walk s t` and `e : Sym2 V`, `e ∈ p.edges ↔ ¬(G.deleteEdges {e}).Reachable s t`.
-- `TauCeti/Combinatorics/Quiver/PathWeight.lean`: `Quiver.Path.addWeight_const`,
+- `TauCeti/Combinatorics/Quiver/Path/Weight.lean`: `Quiver.Path.addWeight_const`,
   `p.addWeight (fun _ => c) = p.length • c`.
 - `TauCeti/Combinatorics/Network/Basic.lean`: `TauCeti.Assignment Q K`, a value in `K` for every
   arrow of the family `Q`, with strict-implicit endpoints.

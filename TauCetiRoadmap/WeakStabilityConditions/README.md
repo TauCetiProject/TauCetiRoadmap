@@ -502,10 +502,13 @@ its `Suggested.lean` or names it proposes.
 ### From Tau Ceti
 
 Paths are under `TauCeti/` on `main`. At the roadmap repository's pin, stability functions are the
-single module `CategoryTheory/Abelian/StabilityFunction.lean`, and the interval subcategories and
-extreme phases of slicings, the slicing of a bounded t-structure, and
-`CategoryTheory.Triangulated.TStructure.isHomological_homologyZero` do not exist; they are on
-`main`.
+folder `CategoryTheory/Abelian/StabilityFunction/`, with `CategoryTheory.StabilityFunction` in
+`Basic.lean`; the extreme phases of slicings are in
+`CategoryTheory/Triangulated/Slicing/Phases.lean`, the slicing of a bounded t-structure is in
+`CategoryTheory/Triangulated/TStructure/Slicing.lean`, and
+`CategoryTheory.Triangulated.TStructure.isHomological_homologyZero` is in
+`CategoryTheory/Triangulated/TStructure/Homology.lean`. The interval subcategories of slicings do
+not exist at the pin; they are on `main`.
 
 - *Abelian `K₀`* (`CategoryTheory/GrothendieckGroup/Abelian.lean`): `TauCeti.AbelianK0`,
   `AbelianK0.of`, `AbelianK0.of_shortExact`.

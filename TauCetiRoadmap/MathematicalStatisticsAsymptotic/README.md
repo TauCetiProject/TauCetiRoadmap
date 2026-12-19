@@ -2479,7 +2479,7 @@ its Brownian motion files (`Mathlib/Probability/BrownianMotion/`) define `IsPreB
 
 ### From Tau Ceti
 
-- **Covariance:** `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance.lean`) and the
+- **Covariance:** `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance/Basic.lean`) and the
   Moore–Penrose inverse of a covariance matrix `Matrix.covariancePseudoInverse`
   (`TauCeti/Analysis/Matrix/CovariancePseudoInverse.lean`), whose Euclidean operator is Tau Ceti's
   `LinearMap.moorePenroseInverse`. The general finite-dimensional Moore–Penrose theory is owned by

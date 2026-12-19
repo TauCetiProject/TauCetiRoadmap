@@ -655,7 +655,7 @@ implementations, stopping rules and operation counts.
   ring with summable geometric series, `‖x‖ < 1` implies
   `‖Ring.inverse (1 − x)‖ ≤ ‖1‖ − 1 + (1 − ‖x‖)⁻¹`; for continuous linear endomorphisms of a
   nonzero Banach space `‖1‖ = 1`).
-- `TauCeti/LinearAlgebra/Matrix/SchurComplement.lean`: `Matrix.inv_add_vecMulVec` (for an invertible
+- `TauCeti/LinearAlgebra/Matrix/SchurComplement/Basic.lean`: `Matrix.inv_add_vecMulVec` (for an invertible
   `A` over a commutative ring and `1 + vᵀA⁻¹u` a unit, `(A + u vᵀ)⁻¹` is given by the
   Sherman–Morrison formula), an alternative route in 3.3.
 

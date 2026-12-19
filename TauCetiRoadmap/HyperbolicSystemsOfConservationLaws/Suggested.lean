@@ -42,7 +42,7 @@ FiniteVolumeSchemesAndHyperbolicSystems, and `IsEntropySolution` of the roadmap
 HamiltonJacobiAndConservationLaws (§6.1), and the Sobolev definitions of the roadmap
 CompressibleEulerEquations (§4.1), are verbatim copies; the docstrings of the copies name
 them. Tau Ceti realises `IsWeakConservationLaw` and `riemannData` in
-`TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean`, which is not at the pinned
+`TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean`, which is at the pinned
 revision.
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti declarations
 that the README names. Every theorem is a `sorry` target.

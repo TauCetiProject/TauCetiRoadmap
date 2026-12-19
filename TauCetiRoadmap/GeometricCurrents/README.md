@@ -298,7 +298,7 @@ supported integral currents are Tau Ceti's `Distribution.IsIntegerRectifiable`
 (`TauCeti/Analysis/Distribution/Rectifiable/IntegerRectifiable.lean`),
 `Distribution.IsLocallyIntegral`, `Distribution.IsIntegralCurrent` and
 `Distribution.IsCompactlySupportedIntegralCurrent`, with their subgroups and the boundary
-preservation of the last three (`TauCeti/Analysis/Distribution/Rectifiable/Integral.lean`).
+preservation of the last three (`TauCeti/Analysis/Distribution/Rectifiable/Integral/Basic.lean`).
 Ambrosio–Kirchheim's integral currents on a complete metric space are G3c's, a carrier
 of their own, and integral currents modulo p are G4f's.
 

@@ -613,7 +613,7 @@ numbers; Latin hypercube and quasi-Monte Carlo sampling; optimal strata; costs a
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Moments/Covariance.lean`: `TauCeti.covMatrix μ`, the matrix of coordinate
+- `TauCeti/Probability/Moments/Covariance/Basic.lean`: `TauCeti.covMatrix μ`, the matrix of coordinate
   covariances of a measure `μ` on `EuclideanSpace ℝ ι`. It is not imported: 3.1 states the same
   matrix in random-vector form as `controlCovMatrix P Z`, which equals `TauCeti.covMatrix` of the
   law of `Z` when every `Zⱼ` is a.e. measurable.

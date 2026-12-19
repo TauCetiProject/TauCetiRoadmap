@@ -1849,7 +1849,7 @@ Every result that is not listed in a layer belongs to the
 - **Matrices and operators:** `TauCeti.sampleSecondMoment` with
   `TauCeti.isHermitian_sampleSecondMoment` (`TauCeti/Analysis/Matrix/SampleSecondMoment.lean`),
   for 1.3 and 8.3; Weyl's inequality `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm`
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`), for 8.1; the residual `sin Θ`
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`), for 8.1; the residual `sin Θ`
   theorem `TauCeti.UnitarilyInvariantSeminorm.mul_map_starProjection_comp_le_map_sylvester_apply`
   (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/SinTheta/Basic.lean`) in the
   operator norm `TauCeti.UnitarilyInvariantSeminorm.opNorm`, for 8.1; the nuclear seminorm

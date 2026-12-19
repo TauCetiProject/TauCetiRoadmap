@@ -510,7 +510,7 @@ codes on the two sides; and the existence of base graphs for the zig-zag family.
   `LinearMap.norm_apply_le_of_mem_spanIndices_of_adjoint_comp_self_eigenbasis` (a bound on the
   eigenvalues of `A† A` on selected basis vectors bounds `‖A x‖` on their span),
   `LinearMap.rightSingularBasis`, `LinearMap.leftSingularVector`.
-- `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`:
+- `TauCeti/Analysis/InnerProductSpace/Spectrum.lean`:
   `LinearMap.IsSymmetric.eigenvalues_eq_of_eigenbasis` (a sorted orthonormal eigenbasis computes
   the sorted eigenvalues).
 

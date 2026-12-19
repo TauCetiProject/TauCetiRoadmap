@@ -482,7 +482,7 @@ item:
   (`TauCeti.posSemidef_covMatrix`); positive semidefiniteness of the softmax Jacobian is that
   fact and is not restated.
 - Tau Ceti owns the log-sum-exp shift identity and the bounds `max ≤ log Σ e^{z_i} ≤ max + log n`
-  (`TauCeti/Analysis/SpecialFunctions/Log/SumExp.lean`), the Donsker–Varadhan (Gibbs
+  (`TauCeti/Analysis/SpecialFunctions/Log/SumExp/Basic.lean`), the Donsker–Varadhan (Gibbs
   variational) formula for the Kullback–Leibler divergence
   (`TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp`) and the change of reference to a tilted
   measure (`TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`). On a finite type with the uniform
