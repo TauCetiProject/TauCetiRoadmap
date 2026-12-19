@@ -441,6 +441,12 @@ extension `K′/K₀` of degree at most `D`, the subgroup of `E₀(K′)` of poi
 has at most `(1 + Q^{D/2})²` elements. In particular, for a prime `p ≠ ℓ`, the orders of the
 points of `p`-power order of `E₀` over all extensions of `K₀` of degree at most `D` are bounded.
 
+*Source:* Kamienny–Mazur 1995, §1, the lemma in the proof of the proposition (p. 84), which bounds
+the whole torsion subgroup and omits its proof. The bound here is derived from the sections the
+*Needs:* line cites: a prime of `K′` above `𝔮` has a residue field of `Q^f` elements with
+`f ≤ D`, `E₀` has good reduction there, the points of order prime to `ℓ` inject into the points
+of the reduction, and the Hasse bound counts at most `(1 + Q^{f/2})²` of them.
+
 *Needs:* EllipticCurves Layer 3, RelativeJacobiansAndIntegralCurveModels §4.2,
 NeronModelsAndSemistableAbelianVarieties §6.5.
 
@@ -962,8 +968,10 @@ Hence `q² N ≥ φ(q) √M ((1 − ε)√M − c_p κ q^{3/2})`, which is posit
 `√M ≥ c_p q^{3/2}` and `κ < 1 − ε`: for `n = 1`, `ε = 0` and `κ = 1 − 1/p`; for `n ≥ 2`,
 `1 − κ > 1/p − p^{−3/2} > 1/(32(p − 1))`.
 
-The corollary is the case `n = 1`: it follows for `p ≥ 17`, where `log⁴ p ≥ 64`; for
-`5 ≤ p ≤ 13` and for `p = 3` its hypothesis cannot hold, and for `p = 2` the sets are `{1}`.
+The corollary is the case `n = 1`: it follows for `p ≥ 17`, where `log⁴ p ≥ 64`. For
+`5 ≤ p ≤ 13` the inequality `p > a²b² log⁴ p` fails, since `log⁴ p > p` there; for `p = 3` it
+forces `ab < 1.44`, hence `|A| ≥ 3/a > 2`, which no interval of `{1, 2}` satisfies; and for
+`p = 2` the sets are `{1}`.
 
 *Source:* Parent, Lemme 5.3, for the statement; Parent credits its constants to an unpublished
 computation of Oesterlé and does not prove them. Merel 1996, Lemme 5, and Rebolledo, Lemma 2, for
@@ -989,7 +997,10 @@ the prime case and the corollary. The proof above is the proof of record.
 - For `q ∈ {9, 27, 81, 25, 125, 49, 121, 16, 32, 64, 128}` the largest `|A||B|/q^{3/2}` over pairs
   of intervals without a solution is at most `1.06` (at `q = 25`): the constants `8` and `8√2`
   come from the method, not from examples.
-- In the corollary with `a = b = 1` the sets are all of `{1, …, p − 1}`.
+- In the corollary no intervals satisfy the hypothesis with `a = 1`, since `|A| ≥ p` is
+  impossible in `{1, …, p − 1}`. The whole set `A = B = {1, …, p − 1}` needs
+  `a, b ≥ p/(p − 1)`; at `a = b = p/(p − 1)` the inequality `p > a²b² log⁴ p` holds exactly for
+  the primes `p ≥ 5519`, and there `k = 1`, `k_* = p − 1` is a solution.
 
 ### 4.5 Independence of the Hecke translates of `{0, ∞}`
 
