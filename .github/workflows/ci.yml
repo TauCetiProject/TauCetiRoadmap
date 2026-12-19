@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: read
-  # The scope step reads earlier `build` check runs and merge-queue CI runs to reuse their result.
+  # The scope step reads earlier build checks and merge-queue runs.
   checks: read
   actions: read
 
@@ -89,9 +89,34 @@ jobs:
         with:
           fetch-depth: 2
 
+      # Both cache actions use the same exact key and pin-compatible prefix.
+      - name: Fingerprint roadmap sources
+        id: roadmap_sources
+        shell: bash
+        env:
+          CACHE_PREFIX: roadmap-build-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lakefile.lean') }}-
+        run: |
+          set -euo pipefail
+          # Include paths as well as contents so additions, removals and renames get a new key.
+          source_hash=$(git ls-files --stage -- '*.lean' | sha256sum | cut -d ' ' -f 1)
+          {
+            echo "key=$CACHE_PREFIX$source_hash"
+            echo "prefix=$CACHE_PREFIX"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Look up the exact compiled roadmap snapshot
+        id: roadmap_lookup
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        continue-on-error: true
+        with:
+          path: .lake/build
+          key: ${{ steps.roadmap_sources.outputs.key }}
+          lookup-only: true
+
       # Decide whether this run needs the Lean build, for `pull_request` and `push`. A merge-queue
-      # candidate is always built in full, so whatever reaches `main` through the queue has been
-      # built, and the cases below only ever skip work that the queue will repeat or has just done.
+      # candidate always runs Lake over the whole target set (reusing valid cached outputs), so
+      # whatever reaches main through the queue has been checked against that candidate.
       #
       # 1. A pull request that changes only Markdown (roadmap READMEs, progress reports, the
       #    repository's own docs) changes nothing `lake build` reads. The checkout is GitHub's merge
@@ -114,14 +139,10 @@ jobs:
       #    `build` check run from GitHub Actions on the previous head concluded `success`, so a
       #    later failed re-run counts against it.
       #
-      # 3. A push to `main` whose exact commit the merge queue has already built. A merge-queue
-      #    merge fast-forwards `main` to the candidate the queue just built, so the push build
-      #    repeated it on the same tree; on 2026-11-18 that was 39 of the 87 queue merges. Only a
-      #    successful `merge_group` run of this workflow on that commit counts: a pull request's
-      #    check is reported on its head but tests a merge with its base, so it says nothing about
-      #    the head alone. A commit that lands outside the queue is built in full.
-      #
-      # Any error, an empty diff, or an unreadable answer builds in full.
+      # 3. A push can skip Lean when this workflow passed under merge_group for the pushed
+      #    commit and main already has the exact snapshot. Queue refs cannot publish main's
+      #    shared snapshot, so a miss or failed lookup still builds and attempts to publish it.
+      # Any error, an empty diff, or an unreadable answer runs Lake.
       #
       # The Lean steps below test `github.event_name` before this step's output, and the output is
       # a word, not a number. The first version of this step wrote `0`/`1` and the steps tested
@@ -142,6 +163,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.pull_request.head.sha }}
           SHA: ${{ github.sha }}
+          EXACT_SNAPSHOT: ${{ steps.roadmap_lookup.outcome == 'success' && steps.roadmap_lookup.outputs.cache-hit == 'true' }}
         run: |
           set -uo pipefail
           build() { echo "lean=build" >> "$GITHUB_OUTPUT"; exit 0; }
@@ -159,17 +181,12 @@ jobs:
             echo "newest completed build on ${1:0:7}: ${conclusion:-none}"
             [ "$conclusion" = success ]
           }
-          queue_built() {
-            local runs
-            runs="$(gh api "repos/$REPO/actions/runs?head_sha=$1&event=merge_group&status=success&per_page=100" \
-              --jq '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml")] | length' 2>/dev/null)" || return 1
-            echo "successful merge-queue CI runs on ${1:0:7}: ${runs:-none}"
-            [ "${runs:-0}" -gt 0 ] 2>/dev/null
-          }
-
           if [ "$EVENT" = push ]; then
-            if queue_built "$SHA"; then
-              skip "the merge queue already built ${SHA:0:7}"
+            if [ "$EXACT_SNAPSHOT" = true ] \
+                && runs="$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&event=merge_group&status=success&per_page=100" \
+                  --jq '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml")] | length')" \
+                && [ "$runs" -gt 0 ] 2>/dev/null; then
+              skip "The merge queue already built ${SHA:0:7} and main has its exact roadmap snapshot"
             fi
             build
           fi
@@ -345,11 +362,74 @@ jobs:
             echo "enabled=0" >> "$GITHUB_OUTPUT"
           fi
 
+      # A prefix hit reuses compatible outputs. Lake still checks changed modules and dependents.
+      - name: Restore compiled roadmaps
+        id: roadmaps_cache
+        if: github.event_name == 'merge_group' || steps.scope.outputs.lean != 'skip'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        continue-on-error: true
+        with:
+          path: .lake/build
+          key: ${{ steps.roadmap_sources.outputs.key }}
+          restore-keys: ${{ steps.roadmap_sources.outputs.prefix }}
+
+      - name: Prune and measure restored compiled roadmaps
+        id: roadmap_prune
+        if: github.event_name == 'merge_group' || steps.scope.outputs.lean != 'skip'
+        continue-on-error: true
+        shell: bash
+        env:
+          CACHE_HIT: ${{ steps.roadmaps_cache.outputs.cache-hit }}
+          MATCHED_KEY: ${{ steps.roadmaps_cache.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          {
+            printf '### Compiled roadmap snapshot\n\n'
+            if [ "$CACHE_HIT" = true ]; then
+              echo "- Restore: exact hit"
+            elif [ -n "$MATCHED_KEY" ]; then
+              echo "- Restore: compatible prefix hit"
+            else
+              echo "- Restore: miss or unavailable"
+            fi
+            if [ -d .lake/build ]; then
+              size=$(du -sb .lake/build | cut -f1)
+              echo "- Restored size: $size bytes"
+              python3 .github/scripts/prune_roadmap_cache.py
+              size=$(du -sb .lake/build | cut -f1)
+              echo "- Size after pruning: $size bytes"
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       # Build only. The roadmap's Lean targets carry `sorry` on purpose (they are goals),
       # so there is no axiom audit or warning-as-error here.
       - name: Build
+        id: roadmap_build
         if: github.event_name == 'merge_group' || steps.scope.outputs.lean != 'skip'
-        run: lake build
+        run: lake build --log-level=warning
+
+      - name: Measure compiled roadmap outputs
+        if: steps.roadmap_build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          size=$(du -sb .lake/build | cut -f1)
+          echo "- Built size: $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Only successful default-branch pushes publish shared outputs. Neither a PR nor a queue
+      # candidate can replace the trusted main baseline. Cache-save failures are an optimisation
+      # failure, not a reason to reject a successfully checked candidate.
+      - name: Save compiled roadmaps
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          steps.roadmap_build.outcome == 'success' && steps.roadmap_prune.outcome == 'success' &&
+          steps.roadmaps_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        continue-on-error: true
+        with:
+          path: .lake/build
+          key: ${{ steps.roadmap_sources.outputs.key }}
 
       # Keep degradation visible without turning a cache-service outage into a correctness failure.
       - name: Report Tau Ceti cache use
