@@ -3799,8 +3799,8 @@ ALS.0.10.
 ### Dependencies
 
 Layers ALS.0–ALS.3; the first four targets of Layer ALS.5a; IntegralHeckeAndGaloisDeterminants,
-Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.1; ReductiveGroupsPartII
-RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2, ALS.F.5 and ALS.F.7);
+Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups §§SR.2.2 and SR.4.1; ReductiveGroupsPartII
+§§RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2, ALS.F.5 and ALS.F.7);
 CohomologyOfGroupSchemesAndCurrentAlgebras §4.4, KacMoody Layers 0–3, ReductiveGroups §§6.2, 7.2,
 7.3, 7.6 and 10B, and Tau Ceti (`TauCeti.serreLiftEquiv`) (ALS.4.5); Mathlib (`groupCohomology`,
 `CategoryTheory.IsIdempotentComplete`).
