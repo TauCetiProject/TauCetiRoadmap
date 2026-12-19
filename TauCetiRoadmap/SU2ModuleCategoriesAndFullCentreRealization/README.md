@@ -72,8 +72,10 @@ graph isomorphism. Compute nonnegativity for 0 ≤ a ≤ h−2 and
 N_(h−1) = 0 on every family, with explicit chain formulas and
 branching recurrences.
 
-*Needs:* Mathlib `Fin`, `Fintype`, `Matrix`, polynomials, finite sums,
-finite undirected graph paths and natural-number arithmetic.
+*Needs:* SU2ModularInvariantClassification §§0.1–0.2 for the label and
+height conventions; Mathlib `Fin`, `Fintype`, `Matrix`, polynomials,
+finite sums, finite undirected graph paths and natural-number
+arithmetic.
 
 **Check.** E7 has N_17 = 0, not N_16 = 0. T_1 has A = [1] and
 N_2 = 0 at height 3: fusion-ring recurrence alone does not give an action.
@@ -103,7 +105,10 @@ Smith's theorem and the Coxeter-number index of LineSystemsAndSwitching
 §§2.2, 2.4. Consume the A–D–E spectra with multiplicities from
 SU2ModularInvariantClassification §3.4. The tadpole spectra, their
 height restrictions and the matrix-to-graph reduction remain targets
-here. State the classification using `fused`, `chainAdjacency` and
+here. The conclusion is that A is, up to relabelling of its index
+type, the adjacency matrix of the chain A_(h−1); of D_r with
+h = 2r−2 and r ≥ 4; of E6, E7 or E8 with h = 12, 18 or 30; or of the
+tadpole T_r with h = 2r+1. State it using `fused`, `chainAdjacency` and
 `tadpoleAdjacency` as `fusionGraph_classification` in Suggested.lean.
 
 *Needs:* §0.1; GraphSpectra §3.2; LineSystemsAndSwitching §§2.2, 2.4;
@@ -359,9 +364,10 @@ QuantumGroupModularData §4.3 for normalized sine orthogonality.
 Source: [FRS1] §5.7, Theorem 5.18, and §5.8, Theorem 5.20(iv),
 Remark 5.21(ii)–(iii), Proposition 5.22. Their coefficient convention
 has Tr(C Z_FRS); the general supplier proves its conversion to Tr(M_A).
-[KR]'s local-coupling construction identifies the diagonal dimensions
-with Hom(Z(A),U_i ⊠ U_i∨). [O] §5.3 Claim 4 is historical context;
-it is not consumed as a proved categorical theorem.
+[KR] §4.2, in the paragraph after (4.6), identifies the diagonal
+dimensions with Hom(Z(A),U_i ⊠ U_i∨); it quotes that count from
+[FRS1] Lemma 5.6, which is where it is proved. [O] §5.3 Claim 4 is
+historical context; it is not consumed as a proved categorical theorem.
 
 ### 3.3 Realize every CIZ matrix
 
@@ -375,7 +381,7 @@ E7 compute its D10 type-I parent at height 18 via α⁺ and α⁻,
 with actual centre maps and algebra inclusions, not just a matrix.
 
 *Needs:* §§2.4, 3.1–3.2; FullCentresAndModularInvariants §§0.2, 1.1;
-TauCetiRoadmap.SU2ModularInvariantClassification §§3.1–3.4.
+SU2ModularInvariantClassification §§3.1–3.4.
 
 **Check.** E7's internal-End algebra at height 18 has support {0,8,16}.
 Its CIZ matrix has a negative quadratic value; a Gram-matrix-only
@@ -451,8 +457,8 @@ quantum pivotal/self-duality comparison.
 ### From TensorMoritaAndCentres
 
 §§0.1–0.3 supply relative tensors, module/bimodule functors and
-source-composition Eilenberg–Watts; §§1.2–1.3 supply double
-centralizer and braided induction; §2.2 supplies Morita witnesses.
+source-composition Eilenberg–Watts; §1.3 supplies braided induction;
+§2.2 supplies Morita witnesses.
 
 ### From FullCentresAndModularInvariants
 
@@ -462,6 +468,11 @@ matrices. Section 2.3 supplies the general alpha-induction/full-centre
 comparison with its side/sign/index adapters; §2.4 the general
 simple-module count and spectral multiplicities. Sections 2.2–2.3 here
 discharge the simple trace-nondegenerate algebra hypotheses.
+
+### From QuantumGroupModularData
+
+§4.3 supplies the normalized sine orthogonality used by the spectral
+multiplicity count of §3.2.
 
 ### From SU2ModularInvariantClassification
 
@@ -516,8 +527,9 @@ and computes the SU(2) internal-End support and algebra properties.
   tensor categories*, Advances in Mathematics **219** (2008), 1548–1576,
   doi:10.1016/j.aim.2008.07.004;
   [arXiv](https://arxiv.org/abs/0708.1897).
-  Proposition 2.7 and the local-coupling construction in the proof of
-  Theorem 1.1(ii) ⇒ (i), including the diagonal full-centre coefficient.
+  Proposition 2.7, and the local-coupling construction of §4.2, in the
+  paragraph after (4.6), for the diagonal full-centre coefficient, which
+  it quotes from [FRS1] Lemma 5.6 rather than proving.
 - [G] T. Gannon, *The Cappelli–Itzykson–Zuber A–D–E classification*,
   [arXiv v2](https://arxiv.org/abs/math/9902064v2), developed in
   SU2ModularInvariantClassification §§3.1–3.4.
