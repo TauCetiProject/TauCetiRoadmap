@@ -1,7 +1,9 @@
 import Mathlib
 import TauCeti.CategoryTheory.DG.Twisted.OneSided
 import TauCeti.CategoryTheory.DG.Twisted.Pretriangulated
+import TauCeti.CategoryTheory.DG.Twisted.QuasiEquivalence
 import TauCeti.CategoryTheory.DG.QuasiEquivalence
+import TauCeti.CategoryTheory.Enriched.EnrichedCat
 import TauCeti.CategoryTheory.DG.FullSubcategory
 import TauCeti.CategoryTheory.DG.Functor.Basic
 import TauCeti.CategoryTheory.DG.CochainComplex.Basic
@@ -16,11 +18,12 @@ import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
 It states, against the pinned Mathlib and Tau Ceti, the headline theorems of the roadmap that are
 statable there: the projective model structure on cochain complexes of `k`-modules and its
-monoidal properties (Layer 1), and the dg-nerve theorems of Layers 1 and 2, on Tau Ceti's carriers
-`TauCeti.DGCategory`, `TauCeti.DGTwistedObject` with its one-sided objects
-`TauCeti.DGTwistedObject.oneSided`, `CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`,
-`TauCeti.dgNerve` with `CategoryTheory.EnrichedFunctor.mapDGNerve`, `SSet.IsStable` and
-`SSet.IsFullyFaithful`.
+monoidal properties, and Tabuada's Dwyer–Kan and Morita model structures on the category of small
+DG categories, Tau Ceti's `CategoryTheory.EnrichedCat.category` (Layer 1); and the dg-nerve
+theorems of Layers 1 and 2, on Tau Ceti's carriers `TauCeti.DGCategory`, `TauCeti.DGTwistedObject`
+with its one-sided objects `TauCeti.DGTwistedObject.oneSided`,
+`CategoryTheory.EnrichedFunctor.IsQuasiEquivalence`, `TauCeti.dgNerve` with
+`CategoryTheory.EnrichedFunctor.mapDGNerve`, `SSet.IsStable` and `SSet.IsFullyFaithful`.
 
 Declared here, to make these statable:
 
@@ -31,25 +34,27 @@ Declared here, to make these statable:
 * `IsPretriangulated`: every one-sided twisted complex is homotopy equivalent to an object of `C`
   (README §1.4).
 * `IsMoritaFibrant`: pretriangulated with idempotent-complete `H⁰` (README §1.5).
+* `IsMoritaEquivalence`: the induced functor of idempotent completions of `H⁰(pretr C)` and
+  `H⁰(pretr D)` is an equivalence (README Convention 6).
 
-Theorems (README §§1.1, 1.2, 1.4, 2.2, 2.3): the projective model structure exists and is a
-monoidal model structure satisfying the monoid axiom; invariance of `IsPretriangulated` under
-quasi-equivalence; the envelope and the DG category of complexes are pretriangulated;
-quasi-equivalences out of a pretriangulated DG category are detected on `H⁰`; the dg nerve of a
-pretriangulated DG category is stable; a DG functor out of a pretriangulated DG category is a
-quasi-equivalence exactly when its dg nerve is fully faithful and essentially surjective.
+Theorems (README §§1.1–1.5, 2.2, 2.3): the projective model structure exists and is a monoidal
+model structure satisfying the monoid axiom; Tabuada's Dwyer–Kan model structure exists, with the
+quasi-equivalences as weak equivalences and the stated fibrations, and so does the Morita model
+structure, with the Morita equivalences as weak equivalences, the same cofibrations and the Morita
+fibrant DG categories as fibrant objects; `IsPretriangulated` is invariant under quasi-equivalence;
+the envelope and the DG category of complexes are pretriangulated; quasi-equivalences out of a
+pretriangulated DG category are detected on `H⁰`; the dg nerve of a pretriangulated DG category is
+stable; a DG functor out of a pretriangulated DG category is a quasi-equivalence exactly when its
+dg nerve is fully faithful and essentially surjective.
 
 Not statable at the pins, and nothing is stated in their place:
 
-* Tabuada's Dwyer–Kan and Morita model structures on small DG categories and the description of
-  the Morita fibrant objects (§§1.3, 1.5): there is no category of small DG categories at the
-  pins.
 * The comparison `H⁰(C) ≃ h N_dg(C)` as triangulated categories (§2.2): there is no triangulated
   structure on the homotopy category of a stable quasicategory at the pins.
 * `Hk`-module spectra and spectral categories (Layer 4): there is no model structure on symmetric
   spectra at the pins.
-* The comparison theorem (Layer 5): there is no category of small DG categories to localize to
-  `Hmo_∞`, and no ∞-category `Cat^perf_∞` of idempotent-complete stable ∞-categories, at the pins.
+* The comparison theorem (Layer 5): there is no ∞-category `Cat^perf_∞` of idempotent-complete
+  small stable ∞-categories, and no `Perf(k)`-module structure on one, at the pins.
 * The comparison of the Drinfeld quotient with the ∞-categorical Verdier quotient (Layer 6): there
   is no DG quotient at the pins.
 * The compatibility statements of Layer 7: there is no `Ind` of a quasicategory at the pins, and
@@ -104,6 +109,29 @@ theorem projectiveModelStructure_monoidal
         weakEquivalences _ := by
   sorry
 
+/-- **Tabuada's Dwyer–Kan model structure** (README §1.3; Tabuada, C. R. note, Théorème 2.1;
+Keller, ICM 2006, Theorem 4.1): small DG categories carry a model structure whose weak
+equivalences are the quasi-equivalences and whose fibrations are the DG functors that are
+degreewise surjective on every Hom complex and lift isomorphisms of `H⁰`: for `X` in `C` and an
+isomorphism `e : F X ≅ Y` in `H⁰(D)` there is an isomorphism `u : X ≅ X'` in `H⁰(C)` with
+`F X' = Y` and `H⁰(F) u = e`, stated as an equality of arrows of `H⁰(D)` (which contains the
+equality `F X' = Y` of targets). -/
+theorem exists_dwyerKanModelStructure :
+    ∃ M : ModelCategory (EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ)),
+      @weakEquivalences _ _ M.categoryWithWeakEquivalences =
+          (fun (C D : EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ))
+              (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D) ↦
+            F.IsQuasiEquivalence) ∧
+        @fibrations _ _ M.categoryWithFibrations =
+          (fun (C D : EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ))
+              (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D) ↦
+            (∀ (X Y : C) (n : ℤ), Function.Surjective ((F.map X Y).f n)) ∧
+              ∀ (X : C) (Y : D)
+                (e : DGHomotopyCategory.of k (F.obj X) ≅ DGHomotopyCategory.of k Y),
+                ∃ (X' : C) (u : DGHomotopyCategory.of k X ≅ DGHomotopyCategory.of k X'),
+                  Arrow.mk (F.mapDGHomotopyCategory.map u.hom) = Arrow.mk e.hom) := by
+  sorry
+
 /-- The DG embedding `X ↦ X[0]` of `C` into the twisted objects of the additive closure of the
 shift closure of `C`, the composite of the three embeddings of Tau Ceti. It is an isomorphism on
 Hom complexes, and its image generates `H⁰(pretr C)` as a triangulated category
@@ -134,12 +162,44 @@ idempotent complete: the fibrant objects of Tabuada's Morita model structure. -/
 def IsMoritaFibrant (C : Type w) [DGCategory k C] : Prop :=
   IsPretriangulated k C ∧ IsIdempotentComplete (DGHomotopyCategory k C)
 
+/-- A DG functor `F : C ⥤ D` is a **Morita equivalence** when the functor it induces between the
+idempotent completions of the homotopy categories `H⁰(pretr C)` and `H⁰(pretr D)` of the
+pretriangulated envelopes is an equivalence (README Convention 6; Keller, ICM 2006, §4.6). -/
+def IsMoritaEquivalence {C D : Type w} [DGCategory k C] [DGCategory k D]
+    (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D) : Prop :=
+  ((Idempotents.functorExtension₂ _ _).obj F.mapOneSided).IsEquivalence
+
+/-- **Tabuada's Morita model structure** (README §1.5; Tabuada, *Invariants additifs*,
+Théorème 5.1; Keller, ICM 2006, Theorem 4.10): small DG categories carry a model structure whose
+weak equivalences are the Morita equivalences and whose cofibrations are those of the Dwyer–Kan
+structure, the DG functors with the left lifting property against the DG functors that are
+surjective on objects and surjective quasi-isomorphisms on Hom complexes. Its fibrant objects are
+the Morita fibrant DG categories. -/
+theorem exists_moritaModelStructure :
+    ∃ M : ModelCategory (EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ)),
+      @weakEquivalences _ _ M.categoryWithWeakEquivalences =
+          (fun (C D : EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ))
+              (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D) ↦
+            IsMoritaEquivalence k F) ∧
+        @cofibrations _ _ M.categoryWithCofibrations =
+          MorphismProperty.llp
+            (fun (C D : EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ))
+                (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D) ↦
+              Function.Surjective F.obj ∧
+                ∀ X Y : C, QuasiIso (F.map X Y) ∧ ∀ n : ℤ, Function.Surjective ((F.map X Y).f n)) ∧
+        ∀ (C T : EnrichedCat.{u, u + 1, u} (CochainComplex (ModuleCat.{u} k) ℤ))
+          (hT : IsTerminal T),
+          @fibrations _ _ M.categoryWithFibrations C T (hT.from C) ↔ IsMoritaFibrant k C := by
+  sorry
+
 variable {k}
 
-/-- Being pretriangulated is invariant under quasi-equivalence. -/
-theorem IsPretriangulated.of_isQuasiEquivalence {C D : Type w} [DGCategory k C] [DGCategory k D]
-    (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D) (hF : F.IsQuasiEquivalence)
-    (hC : IsPretriangulated k C) : IsPretriangulated k D := by
+/-- Being pretriangulated is invariant under quasi-equivalence, in both directions: a
+quasi-equivalence induces an equivalence `H⁰(pretr C) ≌ H⁰(pretr D)` that is compatible with the
+embeddings `X ↦ X[0]` up to isomorphism. -/
+theorem isPretriangulated_iff_of_isQuasiEquivalence {C D : Type w} [DGCategory k C]
+    [DGCategory k D] (F : EnrichedFunctor (CochainComplex (ModuleCat.{u} k) ℤ) C D)
+    (hF : F.IsQuasiEquivalence) : IsPretriangulated k C ↔ IsPretriangulated k D := by
   sorry
 
 /-- The pretriangulated envelope is pretriangulated: a one-sided twisted complex of one-sided
@@ -169,7 +229,8 @@ theorem isQuasiEquivalence_of_isEquivalence_mapDGHomotopyCategory {C D : Type w}
 /-! ## Layer 2: The dg nerve of pretriangulated dg categories -/
 
 /-- **The dg nerve of a pretriangulated DG category is stable** (Faonte, Theorem 4.3.1, for the
-strict notion; README §2.2 transfers it along `C ⥤ pretr(C)`). -/
+strict notion and his big dg nerve, which his Proposition 3.3.2 identifies with the dg nerve up to
+equivalence; README §2.2 transfers it along `C ⥤ pretr(C)`). -/
 theorem isStable_dgNerve (C : Type w) [DGCategory k C] (hC : IsPretriangulated k C) :
     (dgNerve k C).IsStable := by
   sorry
