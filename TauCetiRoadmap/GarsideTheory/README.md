@@ -326,9 +326,10 @@ Let `M` be a Garside monoid and `G` its group of fractions, with `M` identified 
   and also `a' * Δ ^ (-k)`.
 - `τ` extends to the inner automorphism `g ↦ Δ⁻¹ * g * Δ` of `G`, and `Δ ^ e` is central in `G`.
 - Define `g ≤_L h` on `G` by `g⁻¹ * h ∈ M` and `g ≤_R h` by `h * g⁻¹ ∈ M`. Each is a lattice order
-  on `G` that restricts to the divisibility order of `M`; `≤_L` is invariant under left
-  multiplication and `≤_R` under right multiplication; `g ≤_L h` exactly when `h⁻¹ ≤_R g⁻¹`; and
-  conjugation by `Δ` preserves both.
+  on `G` that restricts to the divisibility order of `M` (`IsGarsideMonoid.exists_lub_and_glb`:
+  any two elements have a least upper bound and a greatest lower bound for `≤_L`); `≤_L` is
+  invariant under left multiplication and `≤_R` under right multiplication; `g ≤_L h` exactly
+  when `h⁻¹ ≤_R g⁻¹`; and conjugation by `Δ` preserves both.
 - **Irreducible fractions.** Every `g : G` is uniquely `a⁻¹ * b` with `a, b ∈ M` and
   `a ∧_L b = 1`, and uniquely `c * d⁻¹` with `c ∧_R d = 1` (Dehornoy, Lemme 3.7). If
   `g = a'⁻¹ * b'` with `a', b' ∈ M` then `a' = c * a` and `b' = c * b` for some `c ∈ M`.
@@ -410,9 +411,9 @@ Let `G` be the group of fractions of a Garside monoid `M` with more than one ele
   (`IsGarsideMonoid.existsUnique_leftNormalForm`). This is the *left normal form*; define
   `inf g = p`, the *canonical length* `ℓ_c g = r` and `sup g = p + r`.
 - `inf g` is the greatest `p` with `Δ ^ p ≤_L g` and `sup g` is the least `q` with
-  `g ≤_L Δ ^ q`; these two descriptions are the definitions `garsideInf Δ g` and
-  `garsideSup Δ g`. If `g = Δ ^ p' * y₁ * ⋯ * y_k` with the `y_i` simple, then `p' ≤ inf g` and
-  `p' + k ≥ sup g`.
+  `g ≤_L Δ ^ q` (`IsGarsideMonoid.garsideInf_eq_and_garsideSup_eq`); these two descriptions are
+  the definitions `garsideInf Δ g` and `garsideSup Δ g`. If `g = Δ ^ p' * y₁ * ⋯ * y_k` with the
+  `y_i` simple, then `p' ≤ inf g` and `p' + k ≥ sup g`.
 - `g ∈ M` exactly when `inf g ≥ 0`, and then the left normal form is the greedy normal form of
   §3.1 with its initial factors `Δ` collected.
 - **Inverse.** If `g` has left normal form `Δ ^ p * x₁ * ⋯ * x_r` then `g⁻¹` has left normal form
