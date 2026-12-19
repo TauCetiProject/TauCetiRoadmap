@@ -440,7 +440,7 @@ theorem TorusSurgery.surjective_abelianization_map_inl {Φ : ℂ × Torus2 → X
     (γ : Path x₀ x₀)
     (hγ : ∀ t : unitInterval, (γ t : X) =
       Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
-    Function.Surjective (Abelianization.map
+    Function.Surjective (Group.Abelianization.map
       (FundamentalGroup.map (Regluing.inlCM (g := torus3Homeomorph A)) x₀)) :=
   sorry
 
@@ -449,9 +449,9 @@ theorem TorusSurgery.ker_abelianization_map_inl {Φ : ℂ × Torus2 → X} (hΦ 
     (γ : Path x₀ x₀)
     (hγ : ∀ t : unitInterval, (γ t : X) =
       Φ ((AddCircle.toCircle (torus3Map A ((t : ℝ), 0)).1 : ℂ), (torus3Map A ((t : ℝ), 0)).2)) :
-    (Abelianization.map
+    (Group.Abelianization.map
       (FundamentalGroup.map (Regluing.inlCM (g := torus3Homeomorph A)) x₀)).ker =
-      Subgroup.zpowers (Abelianization.of (FundamentalGroup.fromPath ⟦γ⟧)) :=
+      Subgroup.zpowers (Group.Abelianization.of (FundamentalGroup.fromPath ⟦γ⟧)) :=
   sorry
 
 /-- **Torus surgery does not change the Euler characteristic.** -/

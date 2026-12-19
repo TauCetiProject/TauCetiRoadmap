@@ -42,12 +42,10 @@ on the **SurfaceBundlesAndMappingClassGroupsOfSpheres** roadmap for linear
 representatives of torus diffeomorphisms and torus bundles over the circle; on the
 **GraphsOfSpaces** roadmap for the fundamental group of a manifold glued along
 bicollared pieces; on the **SurfacesInFourManifolds** roadmap for normal Euler
-numbers and framings of embedded tori; on the **GeometricTopologyPartII** roadmap
-for the theorem that every diffeomorphism of `T³` is diffeotopic to a linear one; and on
-**FourManifolds** for the intersection form and signature of closed oriented four-manifolds. It
-feeds four-manifold constructions that cut along tori and reglue, such as products of the circle
-with Seifert-fibred or graph-manifold pieces (the three-dimensional pieces being the
-**GraphManifolds** roadmap's).
+numbers and framings of embedded tori; and on **FourManifolds** for the intersection form and
+signature of closed oriented four-manifolds. It feeds four-manifold constructions that cut along
+tori and reglue, such as products of the circle with Seifert-fibred or graph-manifold pieces (the
+three-dimensional pieces being the **GraphManifolds** roadmap's).
 
 Layer 0 fixes the tori, the cap and the integral linear maps. Layer 1 builds the regluing of a
 manifold along a framed codimension-two submanifold `Φ : ℂ × F → X` by a homeomorphism of
@@ -395,18 +393,14 @@ Prove:
 - **Trivial slope.** `X_A ≃ X` when `surgerySlope A = μ`
   (`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq_one`), by §1.1's trivial regluing.
 - **Gluings diffeotopic to linear ones.** If a diffeomorphism `g` of `T³` is diffeotopic to `L_A`,
-  then `Regluing Φ g ≃ X_A` (§1.5). Every diffeomorphism `g` of `T³` is diffeotopic to `L_A` for
-  the matrix `A` of `g_*` on `H₁` (Waldhausen's theorem for the Haken manifold `T³`, proved in
-  the GeometricTopologyPartII roadmap, §8.3), so every regluing by a diffeomorphism
-  of `T³` is some `X_A`. The constructions are stated in linear form, as they are throughout the
-  literature cited below, and §8.3 there is used only for this corollary.
+  then `Regluing Φ g ≃ X_A` (§1.5). The constructions are stated in linear form, as they are
+  throughout the literature cited below.
 - **Homotopy is enough for homotopy invariants.** For every homeomorphism `g` of `T³`,
   `Regluing Φ g` has the fundamental group, homology and Euler characteristic computed in Layer 4
   from the matrix `A` of `g_*` on `H₁` (§0.1), since these computations depend on `g` only up to
   homotopy.
 
-*Needs:* §§0.1–0.3, 1.3–1.5; GeometricTopologyPartII §8.3 for the corollary on
-arbitrary diffeomorphisms of `T³`.
+*Needs:* §§0.1–0.3, 1.3–1.5.
 
 **Checks.**
 - `A = 1` and `A = [[−1, 0, 0], [0, 0, 1], [0, 1, 0]]` both have trivial slope; for the second
@@ -839,10 +833,14 @@ along boundaries and faces, tubular neighbourhoods, isotopy extension, smooth kn
 dimension three and torus bundles over the circle (the SurfaceBundlesAndMappingClassGroupsOfSpheres
 roadmap); the fundamental group of glued and self-glued spaces (the GraphsOfSpaces
 roadmap); normal Euler numbers and framings of surfaces in four-manifolds (the
-SurfacesInFourManifolds roadmap); the classification of diffeomorphisms of `T³` up
-to diffeotopy (the GeometricTopologyPartII roadmap, §8.3); the intersection form and
-signature of closed oriented four-manifolds (FourManifolds); corner rounding for products
-(TangentialBordism); faces of manifolds with corners (DifferentialGeometry 5.5b).
+SurfacesInFourManifolds roadmap); the intersection form and signature of closed oriented
+four-manifolds (FourManifolds); corner rounding for products (TangentialBordism); faces of
+manifolds with corners (DifferentialGeometry 5.5b).
+
+The classification of diffeomorphisms of `T³` up to diffeotopy (each is diffeotopic to the linear
+map of its action on `H₁`) is the GeometricTopologyPartII roadmap's, §8.3, and is not used here:
+§2.1 treats gluings diffeotopic to linear ones, and the fundamental group, homology and Euler
+characteristic of Layer 4 depend on a gluing only through its action on `H₁` (§2.1).
 
 The complex-analytic logarithmic transforms of elliptic fibrations, built from cyclic quotients and
 holomorphic gauges, are the ComplexTori roadmap's (Milestones 5 and 6); this roadmap treats the
@@ -925,12 +923,6 @@ formula for self-gluings).
 existence exactly when the normal Euler number vanishes, and their `H¹(Σ; ℤ)`-torsor structure),
 §4.3 (product framings of `T² × {0}` in `T² × D²` and their change by maps to the circle); used in
 §1.6.
-
-### From GeometricTopologyPartII
-
-§8.3 (every diffeomorphism of `T³` is diffeotopic to the linear map of its action on `H₁`), used
-in §2.1 only for the corollary that every regluing by a diffeomorphism of `T³` is a linear torus
-surgery.
 
 ### From AlgebraicTopology
 
