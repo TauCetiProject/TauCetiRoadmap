@@ -111,10 +111,10 @@ def chainDist {N : ℕ} (S : Set (EuclideanSpace ℂ (Fin N))) (p q : EuclideanS
     ENNReal :=
   ⨅ (L : ℝ) (_ : HasChain S p q L), ENNReal.ofReal L
 
-/-- `S` is hyperbolic modulo `Δ` (EntireCurvesAndGeneralType §1.2(c)): whenever `p, q ∈ S` have
-`d_S(p, q) = 0`, either `q` is a multiple of `p`, or `p` and `q` both lie in `Δ`. -/
-def IsHyperbolicModulo {N : ℕ} (S Δ : Set (EuclideanSpace ℂ (Fin N))) : Prop :=
-  ∀ p ∈ S, ∀ q ∈ S, chainDist S p q = 0 → (∃ c : ℂ, q = c • p) ∨ (p ∈ Δ ∧ q ∈ Δ)
+/-- `S` is hyperbolic modulo `Θ` (EntireCurvesAndGeneralType §1.2(c), which writes `Δ`): whenever
+`p, q ∈ S` have `d_S(p, q) = 0`, either `q` is a multiple of `p`, or `p` and `q` both lie in `Θ`. -/
+def IsHyperbolicModulo {N : ℕ} (S Θ : Set (EuclideanSpace ℂ (Fin N))) : Prop :=
+  ∀ p ∈ S, ∀ q ∈ S, chainDist S p q = 0 → (∃ c : ℂ, q = c • p) ∨ (p ∈ Θ ∧ q ∈ Θ)
 
 /-- The pluricanonical forms of weight `m` in dimension `n` (EntireCurvesAndGeneralType §1.3(d)):
 `P_m = (Λ^n_K Ω_(K/k))^(⊗m)`, the `m`-th tensor power over `K` of the `n`-th exterior power of the
