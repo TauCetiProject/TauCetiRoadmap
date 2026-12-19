@@ -53,7 +53,8 @@ proof is GeometricTopology, Part II's. The proofs of Cerf's theorem and of the S
 Gordon–Luecke theorem in its filling form and of Property P (Layer 5.3) are
 DehnSurgeryIntersectionGraphs'. The proofs of the cyclic surgery theorem (Layer 5.4), the JSJ
 theorem (Layer 8.5), and of Thurston's Euler class inequality on irreducible manifolds and
-Yazdi's theorem (Layer 10.3) are GeometricTopology, Part II's, which starts from these statements; the closed hyperbolic form of
+Yazdi's theorem (Layer 10.3) are GeometricTopology, Part II's, which starts from these statements;
+the closed hyperbolic form of
 Thurston's inequality is deduced here from the irreducible one (Layers 7.3 and 10.3). The annulus
 theorem is proved here in dimension at most three; its proof in dimension at least five lies
 outside this roadmap and outside GeometricTopology, Part II, and its four-dimensional proof is
