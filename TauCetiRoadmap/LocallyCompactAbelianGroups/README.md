@@ -1542,9 +1542,9 @@ compactification, almost periodic functions and the duality between the discrete
 topologies, beyond the example `ℝ_d` used in Checks. The converse of §2.3, that `ℝ^n × 𝕋^I` and
 `ℝ^n` times a free discrete group are the only injective and projective LCA groups. The theorem
 that a locally Euclidean topological group has no small subgroups, the theorem that a locally
-compact group with no small subgroups is a Lie group, and the Gleason–Yamabe structure theory of
-locally compact groups that are not commutative, which belong to
-LocallyCompactGroupsAndGleasonYamabe. Cardinal invariants (weight, density,
+compact group with no small subgroups is a Lie group beyond the commutative case of §2.5, and the
+Gleason–Yamabe structure theory of locally compact groups that are not commutative, which belong
+to LocallyCompactGroupsAndGleasonYamabe. Cardinal invariants (weight, density,
 dimension) and their behaviour under duality. Locally connected and arcwise connected groups.
 Self-dual groups and their classification. Mackey's theory of induced representations and of
 group extensions. Spectral synthesis. Bochner's theorem and positive definite functions, which
