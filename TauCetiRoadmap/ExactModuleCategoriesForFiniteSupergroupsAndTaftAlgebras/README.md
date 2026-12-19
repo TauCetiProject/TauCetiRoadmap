@@ -33,9 +33,11 @@ The primary source is Etingof–Ostrik [EO] §4, with EGNO §7.25.1 as the book-
 - HopfologicalAlgebra §7.3 owns the super graded ambient, Nichols and Taft constructions;
   Mathlib owns Clifford grading and graded tensor products. This roadmap owns their modules
   and right-ideal comparisons, not a second construction of those carriers.
-- TriangularHopfClassification §§0.2, 1.3 owns the characteristic-zero supergroup carrier.
-  Section 0.2 below consumes it in characteristic zero and owns the extension of the same
-  explicit equations to `char(k) ≠ 2`. Its triangular/septuple classification remains there.
+- Section 0.2 below owns the supergroup carrier `k[G] ⋉ ΛW` and its superrepresentation
+  category over `char(k) ≠ 2`, the wider hypothesis, so a roadmap that needs only the
+  characteristic-zero case cites 0.2 rather than building the carrier a second time. The
+  triangular and septuple classifications are not owned here; 2.3 supplies their
+  fibre-functor input only.
 - FiniteTensorAndExactModuleCategories supplies finite exact-module and internal-End
   interfaces; TensorMoritaAndCentres §3.3 supplies the simple-algebra exactness theorem.
   The ordinary right-simple finite-group lemma needed here is stated in 2.1, not attributed
@@ -57,15 +59,16 @@ Mathlib `LinearAlgebra/CliffordAlgebra/Grading.lean` and
 
 ### 0.2 Finite supergroup tensor categories
 
-Consume TriangularHopfClassification §§0.2, 1.3 in characteristic zero. Extend its explicit
-`k[G] ⋉ ΛW` construction and parity-restricted superrepresentation category to algebraically
-closed fields of characteristic different from two, proving finite abelian and rigid structures,
-the symmetric tensor structure, and the tensor action
+Construct the Hopf superalgebra `k[G] ⋉ ΛW` from the bicharacter category of 0.1 and the
+group algebra, over an algebraically closed field with `char(k) ≠ 2`. Construct its
+parity-restricted superrepresentation category `Rep(G ⋉ W,u)`, and prove it finite, abelian
+and rigid, with the symmetric tensor structure and the tensor action
 `v(s ⊗ z) = (vs) ⊗ z + (−1)^|s| s ⊗ vz`.
-This extension does not assert a positive-characteristic super Kostant or triangular classification.
+Construction over `char(k) ≠ 2` asserts no super Kostant theorem and no triangular
+classification in positive characteristic; both are stated elsewhere and neither is used below.
 At `W = 0`, compare ordinary `Rep(G)` with the transported super symmetry.
 
-*Needs:* 0.1; TriangularHopfClassification §§0.2, 1.3;
+*Needs:* 0.1;
 FiniteTensorAndExactModuleCategories §§0.1–0.4; HopfologicalAlgebra §§2.1, 3.1, 7.3.
 Source: [EO] §4.2, p. 20.
 
@@ -203,12 +206,13 @@ projective factor set (`k_ψ[H]` simple), including the spin/factor conversion f
 Construct the resulting fibre functors and prove the converse using the actual module carrier.
 
 In characteristic zero compare these fibre functors with the triangular Hopf algebras having
-the given representation category. The triangular/septuple classification is owned by
-TriangularHopfClassification Layer 3; this section supplies its fibre-functor comparison only.
-No positive-characteristic triangular classification follows from Theorem 4.5 alone.
+the given representation category. This section supplies the fibre-functor side of that
+comparison only: the classification of triangular Hopf algebras with the Chevalley property,
+by the septuple of [EG], is not a target of this roadmap, and nothing stated here depends on
+it. No positive-characteristic triangular classification follows from Theorem 4.5 alone.
 
 *Needs:* 1.2, 2.2; TensorFibreFunctorsAndReconstruction §0.2;
-TannakianCategories §4.4; TriangularHopfClassification §§1.3, 3.1–3.4.
+TannakianCategories §4.4.
 Source: [EO] pp. 23–24; [EG].
 
 ## Layer 3: Taft module categories
@@ -295,8 +299,9 @@ Source: [EO] Examples 4.7, 4.9 and Remark 4.11; the corrected C₂ controls are 
 - RepresentationTheory/InductionRestriction §§0.1, 7.2–7.3, 7.7 supplies induction,
   projective factor sets, twisted algebras and the action adapters. Section 2.1 owns the
   ordinary right-simple finite-group classification used by the super derivation proof.
-- TriangularHopfClassification §§0.2, 1.3 supplies the characteristic-zero carrier;
-  0.2 here extends it to `char(k) ≠ 2`. Its Layer 3 owns triangular/septuple classification.
+- Section 0.2 owns the supergroup carrier over `char(k) ≠ 2`, which covers the
+  characteristic-zero case, so no other roadmap is needed for it here. The triangular and
+  septuple classifications are outside this roadmap; 2.3 supplies fibre functors to them.
 - TensorFibreFunctorsAndReconstruction §0.2 supplies ordinary reconstruction;
   TannakianCategories §4.4 supplies the super fibre-functor comparison.
 
