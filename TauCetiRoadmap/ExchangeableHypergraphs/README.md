@@ -809,7 +809,8 @@ The following are outside this roadmap:
   (`Probability/Process/IIDMixture/Basic.lean`), for the `k = 1` check of §0.2.
 - `FinitaryPerm` (`Algebra/GroupAction/FiniteSupportPerm.lean`); `FullyExchangeable`
   (`Probability/Exchangeability/Basic.lean`).
-- `AldousHoover.jointArray`, `AldousHoover.noiseMeasure`,
+- `AldousHoover.jointArray`, `AldousHoover.noiseMeasure`
+  (`Probability/Process/Array/AldousHoover/Basic.lean`);
   `jointlyExchangeable_iff_exists_map_jointArray_eq`
   (`Probability/Exchangeability/Arrays/AldousHoover/Joint/Representation.lean`);
   `JointlyDissociated`, `AldousHoover.ae_map_jointArray_eq_of_jointlyDissociated`,
