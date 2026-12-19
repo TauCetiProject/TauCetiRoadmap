@@ -28,13 +28,16 @@ The headline theorems are:
   Walker use.
 - **The Seifert fibre space theorem**: a compact orientable irreducible 3-manifold with infinite
   fundamental group containing an infinite cyclic normal subgroup is Seifert fibred, with no Haken
-  hypothesis; and the torus theorem in its general form.
+  hypothesis; and the torus theorem: a closed orientable irreducible 3-manifold whose fundamental
+  group contains `ℤ²` contains an incompressible torus or is Seifert fibred.
 - **Residual finiteness** (Hempel, Thurston): the fundamental group of every compact 3-manifold is
   residually finite.
-- **Basic properties of 3-manifold groups**, after Aschenbrenner–Friedl–Wilton, Chapters 1–3:
-  torsion, Kneser's conjecture, Scott's compact core theorem and coherence, centralizers and roots,
-  the solvable and abelian groups that occur, the finite groups that occur, and the extent to which
-  the fundamental group determines the manifold.
+- **3-manifold groups**: the fundamental group of a closed orientable irreducible 3-manifold with
+  infinite fundamental group is torsion-free; every finitely generated subgroup of the fundamental
+  group of a 3-manifold is finitely presented (Scott); and closed orientable prime 3-manifolds with
+  isomorphic fundamental groups are homeomorphic unless they are lens spaces. Around these stand
+  Kneser's conjecture, centralizers and roots, and the solvable, abelian and finite groups that
+  occur.
 - **Laudenbach's theorem**: in a compact orientable 3-manifold, homotopic embedded 2-spheres have
   isotopic images, and so do homotopic systems of such spheres.
 
@@ -54,13 +57,13 @@ this roadmap discharges.
 
 Layer 1 is the topology of assembling a geometric torus decomposition from a hyperbolic part and a
 graph-manifold part, together with the torus-ended manifolds in which the torus-boundary theorems
-are stated. Layer 2 turns finite extinction into connected sums and proves elliptization. Layer 3
-proves geometrization of closed manifolds, including the collapsing statement for the thin part of
-a late slice. Layer 4 treats torus boundary and hyperbolization with
-cusps. Layer 5 treats acylindrical manifolds and totally geodesic boundary. Layer 6 proves the
-Seifert fibre space theorem and the torus theorem. Layer 7 proves Hempel's residual finiteness.
-Layer 8 develops the basic properties of 3-manifold groups. Layer 9 proves Laudenbach's theorem for
-spheres in general compact orientable 3-manifolds.
+are stated and the `ℍ² × ℝ` structures on Seifert pieces with torus boundary. Layer 2 turns finite
+extinction into connected sums and proves elliptization. Layer 3 proves geometrization of closed
+manifolds, including the collapsing statement for the thin part of a late slice. Layer 4 treats
+torus boundary and hyperbolization with cusps. Layer 5 treats acylindrical manifolds and totally
+geodesic boundary. Layer 6 proves the Seifert fibre space theorem and the torus theorem. Layer 7
+proves Hempel's residual finiteness. Layer 8 develops the basic properties of 3-manifold groups.
+Layer 9 proves Laudenbach's theorem for spheres in general compact orientable 3-manifolds.
 
 ## Conventions
 
@@ -256,11 +259,70 @@ the interiors of the Seifert pieces of the `Gⱼ`, which are Seifert fibred.
 §§7.3, 8.4; Tau Ceti `TauCeti.IsGeometricTorusDecomposition`, `TauCeti.IsFiniteVolumeHyperbolic`,
 `TauCeti.IsSeifertFibered`, `TauCeti.exists_opens_eq_connectedComponentIn_compl_iUnion_range`.
 
+### 1.5 Seifert pieces with torus boundary
+
+Prove the bounded case of Aschenbrenner–Friedl–Wilton, Theorem 1.17: let `M̄` be a compact
+connected orientable Seifert fibred 3-manifold whose boundary is a nonempty union of tori, other
+than `S¹ × D²`, `T² × [0, 1]` and the twisted `I`-bundle over the Klein bottle. Then the interior of
+`M̄` carries a complete Riemannian metric of finite volume locally isometric to `ℍ² × ℝ`. The
+statement belongs in SeifertFiberedSpaces Layer 4, whose §4.1 gives transverse structures on the
+base only; it is stated here for Thurston's form of the decomposition in §§3.5 and 4.1, since
+GeometricTopology §8.6 treats closed Seifert fibred manifolds only.
+
+Route.
+
+- Let `Q` be the base orbifold of a Seifert fibration of `M̄` (SeifertFiberedSpaces §2.1), with
+  cone points of orders `α₁, …, α_k` and nonempty boundary, so that `χ(|Q|) ≤ 1`. Then
+  `χ°(Q) ≥ 0` holds only for the disc with at most one cone point, the disc with two cone points of
+  order two, the annulus and the Möbius band, and the orientable total spaces over these are, in
+  order, the solid torus, the twisted `I`-bundle over the Klein bottle, `T² × [0, 1]` and again the
+  twisted `I`-bundle over the Klein bottle (SeifertFiberedSpaces §§2.1 and 3.4, GeometricTopology
+  §8.4's classification). So `χ°(Q) < 0`.
+- The interior of `Q` then carries a complete hyperbolic orbifold structure of finite area with a
+  cusp at each boundary circle, so it is `ℍ²/Δ` for a discrete group `Δ ≅ π₁ᵒʳᵇ(Q)` of isometries of
+  `ℍ²` whose nontrivial point stabilizers are the conjugates of the cyclic groups of order `αᵢ` of
+  the cone points. The construction is SeifertFiberedSpaces §1.6's, from generalized pairs of pants
+  glued along geodesics, with a hole of length `0`, a cusp, at each boundary circle of `Q`: the side
+  of the generalized hexagon there is replaced by an ideal vertex, as a side of length `0` at a cone
+  point is replaced by a vertex of angle `π/αᵢ`. This cusped variant is proved here.
+- Since `∂Q ≠ ∅`, the product relation of GraphManifolds §2.7's presentation of `π₁(M̄)` eliminates
+  a boundary generator, and what remains are the relations `cᵢ^{αᵢ} h^{βᵢ} = 1` between the loop
+  `cᵢ` around the `i`-th cone point and the fibre `h`, and the relations saying that `h` commutes
+  with the other generators or, for a cross-cap generator, is inverted by it. So there is a
+  homomorphism `λ` from `π₁(M̄)` to the isometries of `ℝ` sending `h` to `s ↦ s + 1`, `cᵢ` to
+  `s ↦ s − βᵢ/αᵢ`, a cross-cap generator to `s ↦ −s` and every other generator to the identity.
+- `γ · (x, s) = (γ̄ x, λ(γ) s)`, where `γ̄` is the image of `γ` in `Δ` under SeifertFiberedSpaces
+  §2.2's fibre sequence, is an action of `π₁(M̄)` on `ℍ² × ℝ` by isometries. It is free: an element
+  whose image fixes a point of `ℍ²` lies in `⟨h⟩` or in a conjugate of some `⟨cᵢ, h⟩`, on which `λ`
+  is injective with image in the translations (`cᵢ^a h^b` acts by `b − aβᵢ/αᵢ`, which vanishes only
+  when `(a, b)` is a multiple of `(αᵢ, βᵢ)`). It is properly discontinuous, `Δ` being discrete and
+  `⟨h⟩` acting on `ℝ` by the integer translations. The quotient is complete, of volume the area of
+  `ℍ²/Δ` (a fundamental domain is `D × [0, 1)` for a fundamental domain `D` of `Δ`), and fibred over
+  `ℍ²/Δ` by the images of the lines `{x} × ℝ`, with the same relations between the cone loops and
+  the fibre. Removing the preimages of disjoint open cusp neighbourhoods leaves a compact Seifert
+  fibred space with the base and the Seifert invariants of `M̄`, homeomorphic to `M̄` by
+  GeometricTopology §8.4's classification (with nonempty boundary there is no Euler obstruction),
+  and the removed parts are product ends; so the quotient is homeomorphic, hence (Convention 1)
+  diffeomorphic, to the interior of `M̄`.
+
+**Checks.**
+- *Trefoil exterior.* Its base is `D²(2, 3)` with `χ° = 1 − 1/2 − 2/3 = −1/6`, `Δ` is the modular
+  group `PSL₂(ℤ)` of covolume `π/3 = −2π χ°`, and with regular fibres of length `1` its interior is
+  an `ℍ² × ℝ`-manifold of volume `π/3`.
+- *Closed pieces are different.* The unit tangent bundle of a closed surface of genus two is Seifert
+  fibred over a base with `χ° = −2`, but its geometry is `SL₂~`, not `ℍ² × ℝ` (GeometricTopology
+  §8.6's Checks). With closed base no boundary generator absorbs the product relation
+  `c₁ ⋯ c_k = [a₁, b₁] ⋯ [a_g, b_g]`, and `λ` would send its left side to the translation by
+  `−Σ βᵢ/αᵢ`, the Euler number in GraphManifolds' convention, and its right side to the identity;
+  so `λ` exists only when the Euler number vanishes, and here it is `±2`.
+
+*Needs:* SeifertFiberedSpaces §§1.6, 2.1, 2.2, 3.4; GraphManifolds §2.7; GeometricTopology §8.4.
+
 ### Dependencies
 
-GeometricTopology §§1.3, 2.1, 7.3, 8.1–8.4; GraphManifolds §§2.1, 4.1, 6.1; GeometricTopologyPartII
-§§8.1–8.2; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §4.3;
-CharacteristicSubmanifoldsOfThreeManifolds §2.1.
+GeometricTopology §§1.3, 2.1, 7.3, 8.1–8.4; GraphManifolds §§2.1, 2.7, 4.1, 6.1;
+GeometricTopologyPartII §§8.1–8.2; GraphsOfSpaces §6.2; FreeGroupsAndLimitGroups §4.3;
+CharacteristicSubmanifoldsOfThreeManifolds §2.1; SeifertFiberedSpaces §§1.6, 2.1, 2.2, 3.4.
 
 ## Layer 2: extinction and elliptization
 
@@ -268,8 +330,10 @@ CharacteristicSubmanifoldsOfThreeManifolds §2.1.
 
 Prove (Morgan–Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 0.1 in the orientable
 case): a closed connected orientable 3-manifold `M` whose prime decomposition has no aspherical
-summand is diffeomorphic to a connected sum of spherical space forms and copies of `S² × S¹`;
-equivalently (the sphere theorem, GeometricTopology §8.1, and Kneser–Milnor, §8.2) one whose
+summand is diffeomorphic to a connected sum of spherical space forms and copies of `S² × S¹`
+(`exists_isIteratedConnectedSum_of_forall_not_isAspherical` in `Suggested.lean`, the decompositions
+being `TauCeti.IsIteratedConnectedSum` into `TauCeti.IsPrimeManifold` summands); equivalently (the
+sphere theorem, GeometricTopology §8.1, and Kneser–Milnor, GeometricTopology §8.2) one whose
 fundamental group is a free product of finite and infinite cyclic groups. Route: a Ricci flow with
 surgery from a normalized metric on `M` (Convention 9) is extinct in finite time
 (SingularRicciFlows §7.2 item 2); its finitely many surgery events (Poincare3D §7.2) form a finite
@@ -292,12 +356,14 @@ infinite cohomological dimension.
   theorem gives the connected sum of two spherical space forms, which it is.
 
 *Needs:* SingularRicciFlows §7.2; Poincare3D §§1.3, 6.2, 7.2, 12.1; GeometricTopology §§8.1, 8.2;
-FreeGroupsAndLimitGroups §4.11 (Kurosh).
+FreeGroupsAndLimitGroups §4.11 (Kurosh); Tau Ceti `TauCeti.IsIteratedConnectedSum`,
+`TauCeti.IsPrimeManifold`, `TauCeti.IsAspherical`.
 
 ### 2.2 Elliptization and the Poincaré conjecture
 
 Prove the **elliptization theorem**: a closed connected orientable 3-manifold with finite
-fundamental group is a spherical space form (`TauCeti.HasGeometricStructure M .spherical`). Route:
+fundamental group is a spherical space form (`TauCeti.HasGeometricStructure M .spherical`;
+`hasGeometricStructure_spherical_of_finite_fundamentalGroup` in `Suggested.lean`). Route:
 by §2.1 `M` is a connected sum of spherical space forms and copies of `S² × S¹`; no copy of
 `S² × S¹` occurs and at most one summand has nontrivial `π₁`, since a free product of two
 nontrivial groups is infinite; a summand with trivial `π₁` is a spherical space form `S³/Γ` with
@@ -352,17 +418,18 @@ Prove: two spherical space forms with isomorphic fundamental groups are homeomor
 group is cyclic; a spherical space form with cyclic fundamental group `ℤ/p` is a lens space
 `L(p, q)`, and lens spaces are classified by GeometricTopology §5.4.2 (`L(p, q) ≅ L(p, q′)` exactly
 when `q′ ≡ ±q^{±1} mod p`). Route: classify the free orthogonal actions on `S³` of each group in
-§2.3's list up to conjugacy in `O(4)` (Orlik, *Seifert manifolds*, LNM 291 (1972), Chapter 6,
-Theorems 1 and 2, as cited by Aschenbrenner–Friedl–Wilton, §1.5; Scott, *The geometries of
-3-manifolds*, §4). Every free orthogonal action preserves a Hopf fibration of `S³` (left or right
-multiplication by unit quaternions), so the quotient is Seifert fibred over `S²` with at most three
-exceptional fibres; compare the Seifert invariants of the quotients (GeometricTopology §8.4) and
-show that for a non-cyclic group they are determined by the group up to orientation. A spherical
-space form is the quotient of `S³` by a conjugate of such an action (it is the quotient of its
-universal cover by the deck group, and an isometry of `S³` is orthogonal), so its homeomorphism
-type is determined by the conjugacy class of the action. Deduce that the Poincaré homology sphere
-is the only closed orientable 3-manifold other than `S³` with finite fundamental group and trivial
-first homology (§2.3 for the group `P₁₂₀`).
+§2.3's list up to conjugacy in `O(4)` (the classical classification of spherical 3-manifolds: Orlik,
+*Seifert manifolds*, LNM 291 (1972), p. 113, as cited by Aschenbrenner–Friedl–Wilton, §2.1; Scott,
+*The geometries of 3-manifolds*, §4). Every free orthogonal action preserves a Hopf fibration of
+`S³` (left or right multiplication by unit quaternions), so the quotient is Seifert fibred over `S²`
+with at most three exceptional fibres (Orlik, Chapter 6, Theorem 2, as cited by
+Aschenbrenner–Friedl–Wilton, §1.5); compare the Seifert invariants of the quotients
+(GeometricTopology §8.4) and show that for a non-cyclic group they are determined by the group up to
+orientation. A spherical space form is the quotient of `S³` by a conjugate of such an action (it is
+the quotient of its universal cover by the deck group, and an isometry of `S³` is orthogonal), so
+its homeomorphism type is determined by the conjugacy class of the action. Deduce that the Poincaré
+homology sphere is the only closed orientable 3-manifold other than `S³` with finite fundamental
+group and trivial first homology (§2.3 for the group `P₁₂₀`).
 
 **Checks.**
 - *Lens spaces are the exception.* `L(5, 1)` and `L(5, 2)` have group `ℤ/5` and are not
@@ -480,8 +547,9 @@ Route: take `H_t` from §3.2 and intersect it with the component; a torus incomp
 
 Prove `TauCeti.GeometrizationConjecture`: every closed connected orientable irreducible smooth
 3-manifold `M` (given as in its statement, a `MetricSpace` with a smooth atlas) has a geometric
-torus decomposition. Route: if `π₁(M)` is finite, `M` is a spherical space form (§2.2), hence
-Seifert fibred (§2.3), and the empty family is a geometric torus decomposition
+torus decomposition (`geometrizationConjecture` in `Suggested.lean`). Route: if `π₁(M)` is finite,
+`M` is a spherical space form (§2.2), hence Seifert fibred (§2.3), and the empty family is a
+geometric torus decomposition
 (`TauCeti.isGeometricTorusDecomposition_of_isEmpty_of_isSeifertFibered`). Otherwise `M` is
 aspherical (GeometricTopology §8.1); choose a smooth Riemannian metric and rescale it to be
 normalized (Poincare3D §1.3), run the Ricci flow with surgery, and apply §1.4 to a component of a
@@ -515,28 +583,30 @@ GeometricTopologyPartII §§8.1, 8.4; Tau Ceti `TauCeti.GeometrizationConjecture
 
 Prove the **hyperbolization theorem for closed manifolds**: a closed connected orientable
 irreducible smooth 3-manifold that is atoroidal and not Seifert fibred carries a hyperbolic metric
-for its given smooth structure (`TauCeti.IsHyperbolic`). Route: a geometric torus decomposition
-(§3.4) has no tori, since they would be incompressible; so `M` is Seifert fibred or finite-volume
-hyperbolic, hence hyperbolic (`TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`). Deduce the
-form that SuturedManifoldsAndTautFoliations §9.6 uses: a closed
-orientable atoroidal Haken manifold that is not Seifert fibred is hyperbolic. Prove that `M` is
-hyperbolic exactly when it is irreducible, has infinite fundamental group and `π₁(M)` contains no
-subgroup isomorphic to `ℤ²` (homotopically atoroidal, Convention 4). A closed hyperbolic manifold
-has no `ℤ²` (GeometricTopology §7.2), infinite `π₁`, and is irreducible: its universal cover is
-`ℍ³`, so `π₂ = 0` and every embedded sphere is null-homotopic; a null-homotopic embedded sphere
-bounds a homotopy ball (Morgan–Tian, proof of Claim 18.8, as used in SingularRicciFlows §7.2), which
-is a ball by the Poincaré conjecture (§2.2). Conversely an
-incompressible torus or a Seifert fibration with infinite `π₁` gives a `ℤ²` (the fibre and a lift
-of an infinite-order element of the base orbifold group).
+for its given smooth structure (`TauCeti.IsHyperbolic`; `isHyperbolic_of_isAtoroidal` in
+`Suggested.lean`). Route: a geometric torus decomposition (§3.4) has no tori, since they would be
+incompressible; so `M` is Seifert fibred or finite-volume hyperbolic, hence hyperbolic
+(`TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`). Deduce the form that
+SuturedManifoldsAndTautFoliations §9.6 uses: a closed orientable atoroidal Haken manifold that is
+not Seifert fibred is hyperbolic. Prove that `M` is hyperbolic exactly when it is irreducible, has
+infinite fundamental group and `π₁(M)` contains no subgroup isomorphic to `ℤ²` (homotopically
+atoroidal, Convention 4; `isHyperbolic_iff_isSphereBoundsBall_infinite_noZSq` in `Suggested.lean`).
+A closed hyperbolic manifold has no `ℤ²` (GeometricTopology §7.2), infinite `π₁`, and is
+irreducible: its universal cover is `ℍ³`, so `π₂ = 0` and every embedded sphere is null-homotopic; a
+null-homotopic embedded sphere bounds a homotopy ball (Morgan–Tian, proof of Claim 18.8, as used in
+SingularRicciFlows §7.2), which is a ball by the Poincaré conjecture (§2.2). Conversely an
+incompressible torus or a Seifert fibration with infinite `π₁` gives a `ℤ²` (the fibre and a lift of
+an infinite-order element of the base orbifold group).
 
 Deduce Thurston's form (Aschenbrenner–Friedl–Wilton, Theorem 1.19, closed case): every closed
 orientable irreducible 3-manifold that is not a Sol manifold is cut by a finite family of disjoint
 incompressible tori and Klein bottles, unique up to isotopy for a minimal family, into pieces each
 of which has a geometric structure of finite volume modelled on one of the eight geometries; a Sol
 manifold is itself geometric. Route: Aschenbrenner–Friedl–Wilton's proof of Theorem 1.19, from
-§3.4, GeometricTopology §8.6 (Seifert pieces carry one of six geometries; Sol manifolds) and the
-replacement of a JSJ torus bounding a twisted `I`-bundle over the Klein bottle by its core Klein
-bottle.
+§3.4, §1.5 (Seifert pieces with torus boundary carry finite-volume `ℍ² × ℝ` structures),
+GeometricTopology §8.6 (closed Seifert fibred manifolds carry one of six geometries; Sol manifolds)
+and the replacement of a JSJ torus bounding a twisted `I`-bundle over the Klein bottle by its core
+Klein bottle.
 
 **Checks.**
 - *Small Seifert spaces.* The Seifert fibred space over `S²` with exceptional fibres of orders
@@ -548,7 +618,7 @@ bottle.
 - *Anosov torus bundles.* They are toroidal (the fibre); Thurston's form leaves them whole as Sol
   manifolds while the torus decomposition cuts them along the fibre.
 
-*Needs:* §§2.2, 3.4; SingularRicciFlows §7.2; GeometricTopology §§7.2, 7.3, 8.4, 8.6;
+*Needs:* §§1.5, 2.2, 3.4; SingularRicciFlows §7.2; GeometricTopology §§7.2, 7.3, 8.4, 8.6;
 GeometricTopologyPartII §8.1; Tau Ceti
 `TauCeti.IsHyperbolic`, `TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`, `TauCeti.IsAtoroidal`.
 
@@ -562,8 +632,9 @@ Layers 1–2; SingularRicciFlows §7.2; Poincare3D §§1.3, 7.2, 12.1; Geometric
 ### 4.1 Geometrization with torus boundary
 
 Prove: every torus-ended (Convention 5), connected, orientable, irreducible smooth 3-manifold `N`
-has a geometric torus decomposition; equivalently (§1.3) the interior of every compact connected
-orientable irreducible 3-manifold `M̄` whose boundary is a union of tori. Route: if a boundary torus
+has a geometric torus decomposition (`exists_isGeometricTorusDecomposition_of_hasTorusEnds` in
+`Suggested.lean`); equivalently (§1.3) the interior of every compact connected orientable
+irreducible 3-manifold `M̄` whose boundary is a union of tori. Route: if a boundary torus
 of `M̄` is compressible then `M̄` is a solid torus (irreducibility and the loop theorem,
 GeometricTopology §8.1), Seifert fibred. Otherwise the relative JSJ theorem (GeometricTopologyPartII
 §8.2) gives a characteristic torus family with Seifert fibred or atoroidal pieces; an atoroidal
@@ -582,7 +653,9 @@ through the double. Deduce Aschenbrenner–Friedl–Wilton's Theorem 1.19 with t
 `M̄` other than `S¹ × D²`, `T² × [0, 1]` and the twisted `I`-bundle over the Klein bottle, a minimal
 family of disjoint incompressible tori and Klein bottles cuts `M̄` into geometric pieces, by their
 proof from the decomposition above and the identification of Seifert fibred and Sol pieces with
-geometries (GeometricTopology §8.6, which states their Theorems 1.17 and 1.18). Route for the JSJ
+geometries (§1.5 for Seifert pieces with torus boundary, the bounded case of their Theorem 1.17;
+GeometricTopology §8.6 for closed Seifert fibred manifolds and for Sol manifolds, their Theorem
+1.18). Route for the JSJ
 statements: Aschenbrenner–Friedl–Wilton's Proposition 1.9 (tori with Seifert or atoroidal pieces,
 and distinct fibres across tori between Seifert pieces, are the JSJ tori), which
 CharacteristicSubmanifoldsOfThreeManifolds §6.5 proves from the enclosing theorem.
@@ -595,13 +668,14 @@ CharacteristicSubmanifoldsOfThreeManifolds §6.5 proves from the enclosing theor
 - *Figure-eight knot exterior.* Its interior is finite-volume hyperbolic, with the empty
   decomposition.
 
-*Needs:* §§1.3, 3.4; GeometricTopology §8.1; GeometricTopologyPartII §§8.2, 8.4;
+*Needs:* §§1.3, 1.5, 3.4; GeometricTopology §§8.1, 8.6; GeometricTopologyPartII §§8.2, 8.4;
 MinimalSurfacesInThreeManifolds §6.6; CharacteristicSubmanifoldsOfThreeManifolds §6.5.
 
 ### 4.2 Hyperbolization with cusps
 
 Prove: a torus-ended, connected, orientable, irreducible smooth 3-manifold `N` that is atoroidal and
-not Seifert fibred is finite-volume hyperbolic (`TauCeti.IsFiniteVolumeHyperbolic`). This is
+not Seifert fibred is finite-volume hyperbolic (`TauCeti.IsFiniteVolumeHyperbolic`;
+`isFiniteVolumeHyperbolic_of_isAtoroidal` in `Suggested.lean`). This is
 Thurston's hyperbolization theorem for Haken manifolds with torus boundary (Thurston, *Three
 dimensional manifolds, Kleinian groups and hyperbolic geometry*, Bull. Amer. Math. Soc. 6 (1982),
 Theorem 2.6), together with the closed case of §3.5. Route: with no ends, §3.5; with ends, the
@@ -637,7 +711,7 @@ of the base orbifold group) not homotopic into the boundary.
 
 ### Dependencies
 
-Layers 1, 3; GeometricTopology §§7.3, 8.1; GeometricTopologyPartII §§8.2, 8.4;
+Layers 1, 3; GeometricTopology §§7.3, 8.1, 8.6; GeometricTopologyPartII §§8.2, 8.4;
 MinimalSurfacesInThreeManifolds §6.6; CharacteristicSubmanifoldsOfThreeManifolds §6.5.
 
 ## Layer 5: acylindrical manifolds and totally geodesic boundary
@@ -662,19 +736,19 @@ Suppose `M` is atoroidal and acylindrical (Conventions 3–4). Let `DM = M ∪_�
   already arranged); vertical surfaces are tori or annuli, so every component is horizontal, and
   cutting a Seifert fibred space along a horizontal surface gives an `I`-bundle (GraphManifolds
   §2.8), so `M` would be an `I`-bundle over a compact surface of negative Euler characteristic.
-  Such an `I`-bundle contains the vertical annulus over an essential simple closed curve, which
-  is essential (SeifertFiberedSpaces §3.3), contradicting acylindricity.
+  Such an `I`-bundle is not acylindrical: the vertical annulus over an essential two-sided simple
+  closed curve of the base is essential (CharacteristicSubmanifoldsOfThreeManifolds §2.2),
+  contradicting acylindricity.
 
 **Checks.**
 - *Products.* `S × [0, 1]` for `S` closed of genus two has incompressible boundary and is
   atoroidal, but contains essential annuli; its double `S × S¹` is Seifert fibred, which is why
   acylindricity is assumed.
-- *Handlebodies.* A genus-two handlebody is irreducible, atoroidal and acylindrical in the weak
-  sense of having no incompressible annuli, but its boundary compresses; its double
-  `#₂(S² × S¹)` is reducible. Incompressible boundary is assumed.
+- *Handlebodies.* A genus-two handlebody is irreducible and atoroidal, but its boundary
+  compresses; its double `#₂(S² × S¹)` is reducible. Incompressible boundary is assumed.
 
-*Needs:* GeometricTopology §§8.3, 8.4; GraphManifolds §2.8; SeifertFiberedSpaces §3.3;
-CharacteristicSubmanifoldsOfThreeManifolds §3.1.
+*Needs:* GeometricTopology §§8.3, 8.4; GraphManifolds §2.8;
+CharacteristicSubmanifoldsOfThreeManifolds §§2.2, 3.1.
 
 ### 5.2 Totally geodesic boundary
 
@@ -738,11 +812,11 @@ compact, connected, orientable and irreducible; `P = ∂_v Â ⊂ ∂Â` a disjo
 incompressible annuli and tori containing every torus component of `∂Â`; every `ℤ² ≤ π₁(Â)`
 conjugate into `π₁` of a component of `P`; every `π₁`-injective map of an annulus with boundary
 in `P` homotopic rel boundary into `P`. Suppose it is *pared acylindrical* in Thurston's sense
-(Thurston, *Hyperbolic structures on 3-manifolds I*, §7; the definition of Convention 3 of
-HyperbolizationOfHakenManifolds): `∂_h Â = ∂Â ∖ int P` is incompressible, and every
-`π₁`-injective map of a cylinder `(S¹ × [0, 1], S¹ × {0, 1}) → (Â, ∂_h Â)` is homotopic rel
-boundary into `∂Â`. The definition quantifies over maps; the embedded-annulus wording of
-CharacteristicSubmanifoldsOfThreeManifolds §1.5 is weaker (Checks). Suppose `∂_h Â ≠ ∅` and
+(Thurston, *Hyperbolic structures on 3-manifolds I*, §7): `∂_h Â = ∂Â ∖ int P` is incompressible,
+and every `π₁`-injective map of a cylinder `(S¹ × [0, 1], S¹ × {0, 1}) → (Â, ∂_h Â)` is homotopic
+rel boundary into `∂Â`. The definition quantifies over maps; the wording with embedded annuli,
+that `Â` has no essential annulus in the sense of Convention 3 (not parallel into `∂Â`) with
+boundary in `∂_h Â`, is weaker (Checks). Suppose `∂_h Â ≠ ∅` and
 `π₁(Â)` is not virtually abelian. Then every component of `∂_h Â` has negative Euler
 characteristic, and `Â ∖ P` carries a complete hyperbolic metric of finite volume with totally
 geodesic boundary `∂_h Â ∖ ∂P`, unique up to isometry.
@@ -789,16 +863,12 @@ Route for the metric (the roadmap's own, after §5.2):
 
 **Checks.**
 - *Closed case.* With `P = ∅` this is §5.2.
-- *`∂_h Â ≠ ∅` is needed.* For `Â = T² × [0, 1]` with `P = ∂Â` the other conditions concern only
-  tori and the empty surface `∂_h Â`, and the conclusion would make `T² × (0, 1)` finite-volume
-  hyperbolic, which it is not; CharacteristicSubmanifoldsOfThreeManifolds §1.5's Check shows that
-  this pair already fails the annulus condition of a pared manifold.
 - *Map-based acylindricity is needed.* For `P₀` a pair of pants, `(P₀ × [0, 1], ∂P₀ × [0, 1])` has
-  no essential embedded annulus with boundary in `∂_h Â = P₀ × {0, 1}`, every simple closed curve of
-  `P₀` being peripheral, so it is acylindrical in the embedded-annulus wording; but the cylinder
-  over a figure-eight curve of `P₀` is essential, so it is not pared acylindrical in Thurston's
-  sense, and its double along `∂_h Â` is `P₀ × S¹`, Seifert fibred. It has no hyperbolic structure
-  with totally geodesic boundary.
+  no essential embedded annulus (Convention 3) with boundary in `∂_h Â = P₀ × {0, 1}`, every
+  simple closed curve of `P₀` being peripheral, so it is acylindrical in the embedded wording; but
+  the cylinder over a figure-eight curve of `P₀` is essential, so it is not pared acylindrical in
+  Thurston's sense, and its double along `∂_h Â` is `P₀ × S¹`, Seifert fibred. It has no
+  hyperbolic structure with totally geodesic boundary.
 - *Annuli in `∂_h Â`.* For `Â = S¹ × D²` and `P` one longitudinal annulus, `∂_h Â` is an annulus
   and `Â ∖ P` has no hyperbolic metric with totally geodesic boundary; the pair is not pared, since
   the boundary torus is not contained in `P`, as the annulus case of the argument above says.
@@ -814,8 +884,7 @@ CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 2.1, 3.1.
 ### Dependencies
 
 Layers 1, 3–4; GeometricTopology §§7.1–7.3, 8.3, 8.4, 11.2; GraphManifolds §2.8;
-SeifertFiberedSpaces §3.3; TeichmullerGeometry §5.1; CharacteristicSubmanifoldsOfThreeManifolds
-§§1.5, 2.1, 2.2, 3.1.
+TeichmullerGeometry §5.1; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 2.1, 2.2, 3.1.
 
 ## Layer 6: the Seifert fibre space theorem and the torus theorem
 
@@ -829,7 +898,8 @@ statement for `∂M ≠ ∅` or `M` Haken and, for closed `M`, under the hypothe
 Theorem 3.5 for manifolds with empty or toroidal boundary in the same form, and the converse for
 `π₁` infinite (the fibre subgroup of a Seifert fibration with infinite `π₁` is infinite cyclic and
 normal, SeifertFiberedSpaces Layer 2). For closed `M` with infinite `π₁`: `M` is Seifert fibred if
-and only if `π₁(M)` has an infinite cyclic normal subgroup.
+and only if `π₁(M)` has an infinite cyclic normal subgroup
+(`isSeifertFibered_iff_exists_normal_infiniteCyclic` in `Suggested.lean`).
 
 **Checks.**
 - *Weeks manifold.* Closed, irreducible, not Haken, hyperbolic; its `π₁` has trivial centre and no
@@ -837,17 +907,21 @@ and only if `π₁(M)` has an infinite cyclic normal subgroup.
 - *Finite groups.* `S³/Q₈` has finite `π₁`, so the hypothesis "infinite" fails; it is nonetheless
   Seifert fibred (§2.3), and `π₁` has no infinite subgroup at all.
 
-*Needs:* §3.4; SeifertFiberedSpaces §6.2, Layer 2; Tau Ceti `TauCeti.IsSeifertFibered`.
+*Needs:* §3.4; SeifertFiberedSpaces §6.2 and SeifertFiberedSpaces Layer 2; Tau Ceti
+`TauCeti.IsSeifertFibered`.
 
 ### 6.2 The torus theorem
 
 Prove: a closed connected orientable irreducible 3-manifold `M` with `ℤ² ≤ π₁(M)` contains an
-incompressible torus or is Seifert fibred; and for compact `M` with incompressible torus boundary, a
-`ℤ² ≤ π₁(M)` not conjugate into a peripheral subgroup gives an essential torus or a Seifert
-fibration. Route: Scott's group form for closed `M` (`ℤ² ≤ π₁(M)` gives an incompressible torus or a
-nontrivial cyclic normal subgroup; CharacteristicSubmanifoldsOfThreeManifolds §5.4) and the Haken
-form (CharacteristicSubmanifoldsOfThreeManifolds §5.3), with §6.1 in the cyclic-normal-subgroup case
-(a nontrivial cyclic normal subgroup of `π₁(M)` is infinite cyclic, `M` being aspherical,
+incompressible torus or is Seifert fibred (`not_isAtoroidal_or_isSeifertFibered` in
+`Suggested.lean`: for closed `M`, `TauCeti.IsAtoroidal` fails exactly when there is a locally flat
+incompressible torus, `TauCeti.isAtoroidal_iff_of_compactSpace`); and for compact `M` with
+incompressible torus boundary, a `ℤ² ≤ π₁(M)` not conjugate into a peripheral subgroup gives an
+essential torus or a Seifert fibration. Route: Scott's group form for closed `M` (`ℤ² ≤ π₁(M)` gives
+an incompressible torus or a nontrivial cyclic normal subgroup;
+CharacteristicSubmanifoldsOfThreeManifolds §5.4) and the Haken form
+(CharacteristicSubmanifoldsOfThreeManifolds §5.3), with §6.1 in the cyclic-normal-subgroup case (a
+nontrivial cyclic normal subgroup of `π₁(M)` is infinite cyclic, `M` being aspherical,
 GeometricTopology §8.1, so that `π₁(M)` is torsion-free).
 
 **Checks.**
@@ -855,11 +929,12 @@ GeometricTopology §8.1, so that `π₁(M)` is torsion-free).
   incompressible torus; the theorem gives the Seifert alternative.
 - *Closed hyperbolic manifolds.* They have no `ℤ²`, so the theorem says nothing about them.
 
-*Needs:* §6.1; GeometricTopology §8.1; CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 5.4.
+*Needs:* §6.1; GeometricTopology §8.1; CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 5.4;
+Tau Ceti `TauCeti.IsAtoroidal`, `TauCeti.IsSeifertFibered`.
 
 ### Dependencies
 
-Layer 3; SeifertFiberedSpaces §6.2, Layer 2; GeometricTopology §§7.3, 8.1;
+Layer 3; SeifertFiberedSpaces §6.2 and SeifertFiberedSpaces Layer 2; GeometricTopology §§7.3, 8.1;
 CharacteristicSubmanifoldsOfThreeManifolds §§5.3, 5.4.
 
 ## Layer 7: residual finiteness
@@ -959,7 +1034,8 @@ ResidualFinitenessAndSubgroupSeparability §9.2.
 ### 7.4 Residual finiteness of all compact 3-manifold groups
 
 Prove (Hempel 1987; Thurston): the fundamental group of every compact 3-manifold, orientable or not,
-with or without boundary, is residually finite. Route (Aschenbrenner–Friedl–Wilton, §1.3): for a
+with or without boundary, is residually finite (`residuallyFinite_fundamentalGroup` in
+`Suggested.lean`). Route (Aschenbrenner–Friedl–Wilton, §1.3): for a
 nonorientable `M` pass to the orientation double cover (DifferentialGeometry Layer 2), residual
 finiteness passing to finite-index overgroups (ResidualFinitenessAndSubgroupSeparability §2.2); for
 `M` with boundary, `π₁(M)` is a retract of `π₁(DM)` (Aschenbrenner–Friedl–Wilton, Lemma 1.6), and a
@@ -999,11 +1075,12 @@ Prove:
   Milnor's uniqueness, which GeometricTopology §8.2 proves for closed manifolds and whose proofs
   (normal spheres for existence, innermost-disc exchange for uniqueness) do not use that the
   manifold is closed; then remove the balls again, which can be isotoped into any one summand;
-- the fundamental group of a compact connected orientable irreducible 3-manifold with infinite
-  `π₁` is torsion-free (it is aspherical, GeometricTopology §8.1, of finite cohomological
-  dimension); every finite-order element of the fundamental group of a closed orientable
-  3-manifold is conjugate into the fundamental group of a spherical prime summand (§2.2, and the
-  Kurosh subgroup theorem, FreeGroupsAndLimitGroups §4.11, for the free product);
+- the fundamental group of a compact connected orientable irreducible 3-manifold with infinite `π₁`
+  is torsion-free (it is aspherical, GeometricTopology §8.1, of finite cohomological dimension;
+  `eq_one_of_isOfFinOrder` in `Suggested.lean` for closed manifolds); every finite-order element of
+  the fundamental group of a closed orientable 3-manifold is conjugate into the fundamental group of
+  a spherical prime summand (§2.2, and the Kurosh subgroup theorem, FreeGroupsAndLimitGroups §4.11,
+  for the free product);
 - Aschenbrenner–Friedl–Wilton, Lemma 1.5: for every compact 3-manifold `N` there are compact
   3-manifolds `N₁, …, N_k` with incompressible boundary and a free group `F` with
   `π₁(N) ≅ π₁(N₁) ∗ ⋯ ∗ π₁(N_k) ∗ F`, by induction on `(−χ(∂N), b₀(∂N))` with the loop theorem
@@ -1015,7 +1092,7 @@ Prove:
 
 **Checks.**
 - *`ℝP² × S¹`.* Nonorientable, with `π₁ = ℤ/2 × ℤ` containing torsion and no spherical summand;
-  orientability is needed in the third item.
+  orientability is needed in the second item.
 - *Sphere boundary.* A punctured lens space `L(p, q) ∖ B³` is prime and its boundary is a sphere;
   capping off returns `L(p, q)`, so the first item's statement with balls removed is the right one.
 - *`ℤ/2 ∗ ℤ/2`.* The group of `ℝP³ # ℝP³`, infinite with torsion; irreducibility is needed in the
@@ -1026,16 +1103,17 @@ Prove:
 
 ### 8.2 Scott's compact core theorem and coherence
 
-Prove Scott's compact core theorem: every 3-manifold (connected, boundary allowed, possibly
-noncompact) with finitely generated fundamental group contains a compact connected codimension-zero
-submanifold whose inclusion induces an isomorphism on `π₁` (Scott, *Compact submanifolds of
-3-manifolds*, J. London Math. Soc. (2) 7 (1973)). Route: Scott's: start from a compact submanifold
-whose `π₁` surjects; enlarge to kill the kernel element by element, and use Dehn's lemma and the
-loop theorem (GeometricTopology §8.1) to compress, with termination from Grushko's theorem bounding
-the number of free factors (FreeGroupsAndLimitGroups §4.11). Deduce coherence: every finitely
-generated subgroup of the fundamental group of a 3-manifold is finitely presented (apply the core
-theorem to the covering space). The relative core theorem of McCullough and the tameness theory of
-ends are TamenessAndTheCoveringTheorem's.
+Prove Scott's compact core theorem: every 3-manifold (connected, orientable or not, boundary
+allowed, possibly noncompact) with finitely generated fundamental group contains a compact connected
+codimension-zero submanifold whose inclusion induces an isomorphism on `π₁` (Scott, *Compact
+submanifolds of 3-manifolds*, J. London Math. Soc. (2) 7 (1973)). Route: Scott's: start from a
+compact submanifold whose `π₁` surjects; enlarge to kill the kernel element by element, and use
+Dehn's lemma and the loop theorem (GeometricTopology §8.1) to compress, with termination from
+Grushko's theorem bounding the number of free factors (FreeGroupsAndLimitGroups §4.11). Deduce
+coherence: every finitely generated subgroup of the fundamental group of a 3-manifold is finitely
+presented (apply the core theorem to the covering space; `isFinitelyPresented_of_fg` in
+`Suggested.lean`, with Mathlib's `Group.IsFinitelyPresented`). The relative core theorem of
+McCullough and the tameness theory of ends are TamenessAndTheCoveringTheorem's.
 
 **Checks.**
 - *`F₂ × F₂` is not a 3-manifold group.* It is not coherent; consistently, it is not the fundamental
@@ -1043,7 +1121,8 @@ ends are TamenessAndTheCoveringTheorem's.
 - *Infinitely generated groups.* `ℚ` is the fundamental group of a noncompact 3-manifold (a
   telescope of solid tori); the theorem does not apply, `ℚ` not being finitely generated.
 
-*Needs:* GeometricTopology §§1.3, 8.1; FreeGroupsAndLimitGroups §§4.3, 4.11.
+*Needs:* GeometricTopology §§1.3, 8.1; FreeGroupsAndLimitGroups §§4.3, 4.11; Mathlib
+`Group.IsFinitelyPresented`.
 
 ### 8.3 Centralizers and roots
 
@@ -1072,8 +1151,8 @@ in a hyperbolic JSJ piece, and of a JSJ torus both of whose sides are hyperbolic
 two cusp points `∞` and `g∞`, which forces `g∞ = ∞` and `g ∈ π₁(S)`, the stabilizer of `∞` being
 `π₁(S)`; across the JSJ graph of groups, reduced words (FreeGroupsAndLimitGroups §4.3) reduce the
 general case to the piece. Prove Lemma 3.10: in a CA group (centralizers of nontrivial elements
-abelian) an infinite cyclic centralizer is self-normalizing (if `y` normalizes `⟨x⟩` then `yxy⁻¹ =
-x^{±1}`, so `x` commutes with `y²`, hence with `y` by commutative transitivity). Deduce
+abelian) an infinite cyclic centralizer is self-normalizing (if `y` normalizes `⟨x⟩` then
+`yxy⁻¹ = x^{±1}`, so `x` commutes with `y²`, hence with `y` by commutative transitivity). Deduce
 Aschenbrenner–Friedl–Wilton's Theorems 3.3 (roots), 3.6 (infinite conjugacy classes off Seifert
 manifolds), 3.7 (boundary and JSJ torus groups are maximal abelian), 3.9 (direct products: `π₁(N) ≅
 A × B` nontrivially forces `N = S¹ × Σ`), Corollary 3.4 (no infinitely divisible elements in
@@ -1122,13 +1201,15 @@ the solid Klein bottle, among others), and the nonorientable case is not a targe
   `T² × [0, 1]` for `ℤ²`.
 
 *Needs:* §§2.2, 2.3, 3.4, 3.5, 4.1, 8.1, 8.3; GeometricTopology §§8.2, 8.4, 8.6;
-FreeGroupsAndLimitGroups §4.11, Layer 4.
+FreeGroupsAndLimitGroups §4.11 and FreeGroupsAndLimitGroups Layer 4.
 
 ### 8.5 How far the fundamental group determines the manifold
 
 Prove Aschenbrenner–Friedl–Wilton's Theorems 2.2 and 2.3: closed orientable prime 3-manifolds with
-isomorphic fundamental groups are homeomorphic unless they are lens spaces, and when they are not
-spherical every isomorphism is induced by a homeomorphism; and closed oriented 3-manifolds with
+isomorphic fundamental groups are homeomorphic unless they are lens spaces
+(`nonempty_homeomorph_of_mulEquiv_fundamentalGroup` in `Suggested.lean`, the lens spaces being Tau
+Ceti's `TauCeti.LensSpace`), and when they are not spherical every isomorphism is induced by a
+homeomorphism; and closed oriented 3-manifolds with
 isomorphic fundamental groups differ only by orientations of prime summands and by the lens space
 summands. Route: theirs, from §3.4, Mostow–Prasad (GeometricTopology §7.3), Waldhausen's theorem
 (GeometricTopology §8.3), Scott's theorem on Seifert fibred spaces (SeifertFiberedSpaces Layer 2,
@@ -1145,13 +1226,14 @@ homotopic to a homeomorphism.
 - *Granny and square knots.* Their exteriors have isomorphic groups and are not homeomorphic;
   boundary is excluded from the theorem (Aschenbrenner–Friedl–Wilton, §2.2).
 
-*Needs:* §§2.4, 3.4, 8.1; GeometricTopology §§7.3, 8.3; SeifertFiberedSpaces Layer 2.
+*Needs:* §§2.4, 3.4, 8.1; GeometricTopology §§7.3, 8.3; SeifertFiberedSpaces Layer 2; Tau Ceti
+`TauCeti.LensSpace`, `TauCeti.IsPrimeManifold`.
 
 ### Dependencies
 
 Layers 2–4, 6; GeometricTopology §§1.3, 7.3, 8.1–8.4, 8.6; GeometricTopologyPartII §8.1;
-SeifertFiberedSpaces Layer 2; FreeGroupsAndLimitGroups §§4.3, 4.11, Layer 4;
-CharacteristicSubmanifoldsOfThreeManifolds §§6.5, 7.1–7.2.
+SeifertFiberedSpaces Layer 2; FreeGroupsAndLimitGroups §§4.3, 4.11 and FreeGroupsAndLimitGroups
+Layer 4; CharacteristicSubmanifoldsOfThreeManifolds §§6.5, 7.1–7.2.
 
 ## Layer 9: Laudenbach's theorem in general compact 3-manifolds
 
@@ -1181,7 +1263,9 @@ Astérisque 12 (1974), Théorème III.1.3, and Lemme V.4.2 for systems): in a co
 3-manifold `M`,
 
 - two embedded spheres in the interior that are homotopic as maps have isotopic images: there is a
-  diffeotopy `Φ` with `Φ₁(f(S²)) = g(S²)`;
+  diffeotopy `Φ` with `Φ₁(f(S²)) = g(S²)` (`exists_diffeotopy_image_eq_of_homotopic` in
+  `Suggested.lean`, with Mathlib's `Manifold.IsSmoothEmbedding` and Tau Ceti's
+  `TauCeti.Diffeotopy`);
 - if `𝒮 = (Sᵢ)` and `𝒮′ = (S′ᵢ)` are sphere systems indexed by the same finite set, no member
   bounding a ball and no two members parallel, and `Sᵢ` is homotopic to `S′ᵢ` for every `i`, then
   one diffeotopy carries each `Sᵢ` onto `S′ᵢ`.
@@ -1217,10 +1301,11 @@ Route: Laudenbach's (Chapter III), in the presentation of §9.1.
 - *Orientation.* SphereSystemsInThreeManifolds §4.3's Checks (the core sphere of `S² × S¹` with
   reversed orientation) apply unchanged.
 - *Irreducible `M`.* Every embedded sphere is null-homotopic and bounds a ball, and any two such
-  spheres are isotopic as images by the second item; the first item is vacuous.
+  spheres are isotopic as images by the first item; the second item is vacuous, since no member of
+  a system may bound a ball.
 
 *Needs:* §§2.2, 9.1; SingularRicciFlows §7.2; SphereSystemsInThreeManifolds §§4.2, 4.3;
-GeometricTopology §3.3.
+GeometricTopology §3.3; Tau Ceti `TauCeti.Diffeotopy`; Mathlib `Manifold.IsSmoothEmbedding`.
 
 ### Dependencies
 
@@ -1239,33 +1324,35 @@ GeometricTopology §§3.3, 8.2.
 - **SuturedManifoldsAndTautFoliations**: closed atoroidal Haken
   manifolds that are not Seifert fibred are hyperbolic for their given smooth structure, §3.5 (its
   §9.6, for Yazdi's manifolds).
-- **SeifertFiberedSpaces**: §3.4 discharges the hypothesis
-  `TauCeti.GeometrizationConjecture` of its §§5.4 and 6.2.
-- **GeometricTopologyPartII**: §3.4 discharges the hypothesis of its §8.4.
 - **TamenessAndTheCoveringTheorem**: §4.2 for the hyperbolic structure on the Kleinian embedding
   manifold, §5.2 for the acylindrical manifolds `N_g` with totally geodesic boundary, and §8.2 for
   Scott's core theorem.
-- **GeometricTopology**: §3.4 proves its §8.6 target `geometrization_conjecture`.
+
+§3.4 also discharges the hypothesis `TauCeti.GeometrizationConjecture` that SeifertFiberedSpaces
+§§5.4 and 6.2 and GeometricTopologyPartII §8.4 take, and proves the geometrization target of
+GeometricTopology §8.6. Those three roadmaps supply this one and do not consume it.
 
 ## Scope and ownership
 
 This roadmap owns: the topological assembly of a geometric torus decomposition from a hyperbolic
 part with incompressible cusp tori and a graph-manifold part, torus-ended manifolds and their
-compact cores (Layer 1); the passage from finite extinction to connected sums, elliptization, and
-the finite fundamental groups of closed 3-manifolds (Layer 2); the deduction of geometrization of
-closed orientable irreducible 3-manifolds from the long-time behaviour of Ricci flow with surgery,
-including the statement that the thin part of a late slice is a graph manifold with incompressible
-boundary tori and its route through the collapsing theorem for manifolds with almost cuspidal
-boundary (§3.2; this analytic statement would naturally live in SingularRicciFlows §7.2, which
-states only the closed collapsing theorem), closed hyperbolization and Thurston's geometric form
-(Layer 3); geometrization with torus boundary and hyperbolization with cusps as consequences of the
-closed case (Layer 4); hyperbolization of acylindrical manifolds with totally geodesic boundary,
-closed and pared (Layer 5); the Seifert fibre space theorem without Haken hypothesis and the general
-torus theorem (Layer 6); Hempel's residual finiteness, with the `n`-characteristic subgroups of
-hyperbolic and Seifert pieces (Layer 7); the group-theoretic consequences of
-Aschenbrenner–Friedl–Wilton, Chapters 1–3, listed in Layer 8, Scott's compact core theorem and
-coherence; Laudenbach's homotopy-implies-isotopy theorem for spheres in general compact orientable
-3-manifolds (Layer 9).
+compact cores, and the finite-volume `ℍ² × ℝ` structures on Seifert pieces with torus boundary
+(Layer 1; §1.5 belongs in SeifertFiberedSpaces Layer 4 and is stated here); the passage from finite
+extinction to connected sums, elliptization, and the finite fundamental groups of closed 3-manifolds
+(Layer 2); the deduction of geometrization of closed orientable irreducible 3-manifolds from the
+long-time behaviour of Ricci flow with surgery, including the statement that the thin part of a late
+slice is a graph manifold with incompressible boundary tori and its route through the collapsing
+theorem for manifolds with almost cuspidal boundary (§3.2; this analytic statement would naturally
+live in SingularRicciFlows §7.2, which states only the closed collapsing theorem), closed
+hyperbolization and Thurston's geometric form (Layer 3); geometrization with torus boundary and
+hyperbolization with cusps as consequences of the closed case (Layer 4); hyperbolization of
+acylindrical manifolds with totally geodesic boundary, closed and pared (Layer 5); the Seifert fibre
+space theorem without Haken hypothesis and the general torus theorem (Layer 6); Hempel's residual
+finiteness, with the `n`-characteristic subgroups of hyperbolic and Seifert pieces (Layer 7); the
+group theory of Layer 8: torsion and free decompositions, Kneser's conjecture, Scott's compact core
+theorem and coherence, centralizers and roots, the solvable and abelian 3-manifold groups, and the
+extent to which the fundamental group determines a closed 3-manifold; Laudenbach's
+homotopy-implies-isotopy theorem for spheres in general compact orientable 3-manifolds (Layer 9).
 
 It does not own:
 
@@ -1304,9 +1391,10 @@ It does not own:
 
 ### From Mathlib
 
-`FundamentalGroup`, `SimplyConnectedSpace`, `Group.ResiduallyFinite`, `IsOfFinOrder`,
-`Subgroup.Normal`, `IsClosedEmbedding`, `NNReal`, `Circle`, `EuclideanSpace`, `IsManifold`,
-`ChartedSpace`, `Matrix.specialOrthogonalGroup`, `QuaternionGroup`.
+`FundamentalGroup`, `SimplyConnectedSpace`, `Group.ResiduallyFinite`, `Group.IsFinitelyPresented`,
+`IsOfFinOrder`, `Subgroup.Normal`, `IsClosedEmbedding`, `NNReal`, `Circle`, `EuclideanSpace`,
+`EuclideanHalfSpace`, `IsManifold`, `ChartedSpace`, `Manifold.IsSmoothEmbedding`,
+`Matrix.specialOrthogonalGroup`, `QuaternionGroup`.
 
 ### From Tau Ceti
 
@@ -1319,7 +1407,9 @@ It does not own:
 `TauCeti.IsIncompressible`, `TauCeti.IsAtoroidal`, `TauCeti.IsPeripheralTorus`,
 `TauCeti.IsLocallyFlat`, `TauCeti.Orientable`, `TauCeti.IsPrimeManifold`,
 `TauCeti.LensSpace.hasGeometricStructure_spherical`, `TauCeti.IsJSJDecomposition`,
-`TauCeti.isJSJDecomposition_of_isEmpty`.
+`TauCeti.isJSJDecomposition_of_isEmpty`, `TauCeti.isAtoroidal_iff_of_compactSpace`,
+`TauCeti.IsIteratedConnectedSum`, `TauCeti.IsAspherical`, `TauCeti.LensSpace`,
+`TauCeti.Diffeotopy`.
 
 ### From TauCetiRoadmap.SingularRicciFlows
 
@@ -1347,7 +1437,7 @@ Mostow–Prasad, cusps), §8.1 (loop and sphere theorems, asphericity), §8.2 (p
 surfaces), §8.6 (the statement of geometrization, the eight geometries), §11.2 (smoothing in
 dimension three).
 
-### From TauCetiRoadmap.GeometricTopologyPartII (pull request 3784)
+### From TauCetiRoadmap.GeometricTopologyPartII
 
 §1.2 (lifting the holonomy to `SL(2, ℂ)`), §8.1 (the JSJ theorem), §8.2 (the relative JSJ theorem
 and the comparison of `TauCeti.IsPeripheralTorus` with boundary parallelism), §8.4 ("Hyperbolicity
@@ -1355,27 +1445,30 @@ of atoroidal pieces", derived there from the statement `TauCeti.GeometrizationCo
 
 ### From TauCetiRoadmap.GraphManifolds
 
-§2.1 (boundary structure, interior comparison), §2.7 (`π₁` of Seifert pieces), §2.8 (cutting along
+§2.1 (boundary structure, interior comparison), §2.7 (`π₁` of Seifert pieces and its
+presentation), §2.8 (cutting along
 horizontal surfaces gives `I`-bundles), §4.1 (graph-manifold
 decompositions), §6.1 (graph manifolds have graph torus decompositions).
 
-### From TauCetiRoadmap.SeifertFiberedSpaces (pull request 7165)
+### From TauCetiRoadmap.SeifertFiberedSpaces
 
-Layer 2 (fibre subgroup, recovery of invariants from `π₁`), §3.3 (`I`-bundles), §6.2 (the Seifert
-fibre space theorem, Haken case and conditional closed case), §7.1 (virtual circle bundles and
-products), §7.3 (LERF of Seifert groups).
+Layer 2 (fibre subgroup, recovery of invariants from `π₁`), §1.6 (hyperbolic structures on cone
+orbifolds from generalized pairs of pants), §2.1 (the base orbifold), §2.2 (the fibre exact
+sequence), §3.4 (the twisted `I`-bundle over the Klein bottle and its two fibrations), §6.2 (the
+Seifert fibre space theorem, Haken case and conditional closed case), §7.1 (virtual circle bundles
+and products), §7.3 (LERF of Seifert groups).
 
-### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability (pull request 7164)
+### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
 §2.2 (finite-index overgroups), §3.1 (finitely generated rings), §3.2 (Malcev), §8.2 (free products,
 Gruenberg), §9.2 (Hempel's criterion).
 
-### From TauCetiRoadmap.SphereSystemsInThreeManifolds (pull request 7149)
+### From TauCetiRoadmap.SphereSystemsInThreeManifolds
 
 §1.3 (the manifolds `M_{n,s}`), §4.2 (Hatcher normal form), §4.3 (Laudenbach's theorem in
 `M_{n,s}`).
 
-### From TauCetiRoadmap.MinimalSurfacesInThreeManifolds (pull request 7158)
+### From TauCetiRoadmap.MinimalSurfacesInThreeManifolds
 
 §6.6 (the equivariant sphere theorem).
 
@@ -1396,7 +1489,7 @@ theory).
 
 Layer 2 (the orientation double cover).
 
-### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds (pull request 7202)
+### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
 §1.5 (pared manifolds, pared acylindrical), §2.1 (parallel surfaces; Waldhausen's theorem that
 homotopic incompressible surfaces are isotopic, for disjoint families and relative to a boundary
