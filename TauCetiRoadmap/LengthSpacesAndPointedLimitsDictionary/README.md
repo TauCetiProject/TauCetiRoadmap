@@ -462,7 +462,8 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
 - *Principal ultrafilters.* If `𝒰` is the principal ultrafilter at `i₀` (Mathlib's
   `pure i₀ : Ultrafilter I`), then every family is bounded, `lim_𝒰` is the value at `i₀`, and
   `[x] ↦ x_(i₀)` is an isometry of `X_𝒰` onto `X_(i₀)` that sends `p_𝒰` to `p_(i₀)` when `X_(i₀)` is
-  a metric space; in general `[x]` goes to the class of `x_(i₀)` in the metric quotient of `X_(i₀)`.
+  a metric space; in general, sending `[x]` to the class of `x_(i₀)` is such an isometry onto the
+  metric quotient of `X_(i₀)`.
 - *Constant families.* In the ultrapower of `(X, p)` write `[a]` for the class of the constant
   family with value `a ∈ X`. The map `a ↦ [a]` from `X` to `X_𝒰` preserves distances, sends `p`
   to `p_𝒰`, and satisfies `[g · a] = g · [a]` for an action as above. It is onto when `X` is
