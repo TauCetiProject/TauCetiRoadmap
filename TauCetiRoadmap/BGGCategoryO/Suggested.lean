@@ -32,8 +32,9 @@ Stated here:
   subcategory of Tau Ceti's category `TauCeti.LieModuleCat` of Lie modules, that `O` has enough
   projectives and that `M(λ)` is projective in `O` when `λ` is dominant;
 * symmetrizable Kac–Moody type (README Layer 1), for Tau Ceti's presented Kac–Moody algebra on a
-  finite-dimensional realization over a field of characteristic zero: the Kac–Kazhdan simplicity
-  criterion and the Kac–Kazhdan composition-factor theorem.
+  finite-dimensional realization over a field of characteristic zero: the Gabber–Kac theorem (an
+  ideal meeting the Cartan subalgebra trivially is zero), the Kac–Kazhdan simplicity criterion and
+  the Kac–Kazhdan composition-factor theorem.
 
 Not statable at the pins:
 
@@ -44,7 +45,6 @@ Not statable at the pins:
   the highest weight category structure, translation and projective functors (built from the
   projections onto blocks), twisting functors and the Bernstein–Gelfand classification have no
   carrier;
-* the Gabber–Kac theorem (README §1.1): the pins have no contragredient Lie algebra `𝔤̃(A)/𝔯`;
 * Soergel's Endomorphismensatz, Struktursatz and the Kazhdan–Lusztig conjecture (README
   Layers 4 and 5): the pins have neither the coinvariant algebra of a Weyl group action nor
   Kazhdan–Lusztig polynomials;
@@ -95,8 +95,8 @@ def IsDominant (lam : Dual K H) : Prop :=
   ∀ i, b.IsPos i → ∀ n : ℕ, 0 < n →
     (lam + weylVector (IsKilling.rootSystem H) b) ((IsKilling.rootSystem H).coroot i) ≠ -(n : K)
 
-/-- One **reflection step** below `λ` (README §1.4): `μ = s_α · λ = λ - n α` for a positive root
-`α` with `n = ⟨λ + ρ, α^∨⟩` a positive integer. -/
+/-- One **reflection step** below `λ` (README Conventions): `μ = s_α · λ = λ - n α` for a positive
+root `α` with `n = ⟨λ + ρ, α^∨⟩` a positive integer. -/
 def IsReflectionStep (mu lam : Dual K H) : Prop :=
   ∃ i, b.IsPos i ∧ ∃ n : ℕ, 0 < n ∧
     (lam + weylVector (IsKilling.rootSystem H) b) ((IsKilling.rootSystem H).coroot i) = n ∧ mu = lam - (n : K) • (IsKilling.rootSystem H).root i
@@ -176,12 +176,21 @@ variable {I : Type*} [Fintype I] {K : Type*} [Field K] [CharZero K]
   (B : CartanRealization.InvariantForm A R) (hB : B.form.Nondegenerate)
   (rho : Dual K H)
 
+/-- **The Gabber–Kac theorem** (README §1.1; Kumar Corollary 3.2.10): for a symmetrizable
+generalized Cartan matrix and a realization over a field of characteristic zero, an ideal of the Lie
+algebra presented by the Chevalley and Serre relations that meets the Cartan subalgebra `H`
+trivially is zero; that is, `𝔯 = 0`, and the Serre relations generate the kernel of the map from
+the algebra presented by the Chevalley relations alone to `𝔤(A)/𝔯`. -/
+theorem eq_bot_of_disjoint_cartanSubalgebra (J : LieIdeal K (PresentedLieAlgebra R))
+    (hJ : Disjoint J.toSubmodule (cartanSubalgebra R).toSubmodule) : J = ⊥ :=
+  sorry
+
 /-- `β` is a **positive root** of the presented Kac–Moody algebra (README Conventions): a nonzero
 element of `Q₊` with nonzero root space. -/
 def IsPositiveRoot (β : Dual K H) : Prop :=
   β ∈ R.posRootCone ∧ β ≠ 0 ∧ rootSpace R β ≠ ⊥
 
-/-- One **Kac–Kazhdan step** below `λ` (README §1.3): `μ = λ - n β` for a positive root `β` and a
+/-- One **Kac–Kazhdan step** below `λ` (README §1.4): `μ = λ - n β` for a positive root `β` and a
 positive integer `n` with `2 (λ + ρ, β) = n (β, β)`, the form being the dual of a nondegenerate
 standard invariant form. -/
 def IsKacKazhdanStep (mu lam : Dual K H) : Prop :=

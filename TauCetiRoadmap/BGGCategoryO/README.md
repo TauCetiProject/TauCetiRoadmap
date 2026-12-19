@@ -70,9 +70,9 @@ translation, wall-crossing, projective and twisting functors. Layer 4 is Soergel
 the Kazhdan–Lusztig conjecture, Layer 6 Koszul duality, Layer 7 the parabolic category.
 Layers 2–7 are finite type; the Kac–Moody theory stops at §2.1. `Suggested.lean` states the
 finite-type Verma theorems of Layers 1–2, that `O` has enough projectives and that dominant Verma
-modules are projective, and the two Kac–Kazhdan theorems; the rest of the categorical theory
-needs carriers the pins do not provide (an abelian structure on `O`, standard-filtration
-multiplicities, blocks).
+modules are projective, the Gabber–Kac theorem and the two Kac–Kazhdan theorems; the rest of the
+categorical theory needs carriers the pins do not provide (an abelian structure on `O`,
+standard-filtration multiplicities, blocks).
 
 ## Conventions
 
@@ -241,8 +241,9 @@ Lemma 2.1.12). For `V` of finite length the two definitions of `[V : L(μ)]` agr
 ### 1.1 The Gabber–Kac theorem
 
 Let `𝔯 ⊆ 𝔤(A)` be the sum of all ideals meeting `H` trivially and `𝔤̄(A) = 𝔤(A)/𝔯` (Kumar
-Definition 1.5.6). Prove **the Gabber–Kac theorem**: for symmetrizable `A`, `𝔯 = 0`, so the Serre
-relations generate the kernel of `𝔤̃(A) → 𝔤̄(A)`, `𝔤̃(A)` being the algebra presented by the
+Definition 1.5.6). Prove **the Gabber–Kac theorem**: for symmetrizable `A`, `𝔯 = 0`, that is, an
+ideal of `𝔤(A)` meeting `H` trivially is zero (`eq_bot_of_disjoint_cartanSubalgebra`), so the
+Serre relations generate the kernel of `𝔤̃(A) → 𝔤̄(A)`, `𝔤̃(A)` being the algebra presented by the
 Chevalley relations alone (Kumar Corollary 3.2.10).
 
 Route: KacMoody §1.3, base changed to `K` by §0.2, gives an invariant form on `𝔤(A)` whose
@@ -447,11 +448,11 @@ Prove:
 - **Each block is a finite highest weight category** (Cline–Parshall–Scott Example 3.3(c) and
   Theorem 3.6; Humphreys §§3.13, 13.7). For a block `O_λ` let
   `P = ⊕_{x} P(x · λ)`, over coset representatives of `W_[λ]/W_λ°`, and `A_λ = End_O(P)^op`. Then
-  `Hom_O(P, −) : O_λ ≃ mod-A_λ` (finitely generated modules), and `A_λ` is a split
-  quasi-hereditary `K`-algebra whose standard modules are the images of the Verma modules, with the
-  order `≤`. Route: feed the data of §§2.2–2.3 (Verma modules with simple heads and lower support,
-  the kernel flags of `P(λ) → M(λ)` by higher Vermas, the duality fixing simples) into
-  StratifiedAlgebras S8.1, and apply its S2.2 and S2.3.
+  `Hom_O(P, −) : O_λ ≃ A_λ-mod` (finitely generated left modules, `A_λ` acting by precomposition),
+  and `A_λ` is a split quasi-hereditary `K`-algebra whose standard modules are the images of the
+  Verma modules, with the order `≤`. Route: feed the data of §§2.2–2.3 (Verma modules with simple
+  heads and lower support, the kernel flags of `P(λ) → M(λ)` by higher Vermas, the duality fixing
+  simples) into StratifiedAlgebras S8.1, and apply its S2.2 and S2.3.
 - **Finite global dimension** (Humphreys Theorem 6.9): the principal block `O_0` has global
   dimension `2ℓ(w₀)`; every block has finite global dimension, by StratifiedAlgebras S2.3.
 
@@ -552,7 +553,7 @@ to `O` (Bernstein–Gelfand Definition 3.1; Humphreys §10.5). Prove:
 - **classification** (Bernstein–Gelfand Theorem 3.3; Humphreys Theorem 10.8): every projective
   functor is a finite direct sum of indecomposable ones. Let `Ξ` be the set of pairs `(μ, λ)` with
   `μ − λ` integral, modulo the diagonal dot action of `W`; each class has a representative with
-  `λ` dominant and `μ` maximal in `W_λ° · μ` (Bernstein–Gelfand state this in `ρ`-shifted
+  `λ` dominant and `μ` minimal in `W_λ° · μ` (Bernstein–Gelfand state this in `ρ`-shifted
   weights). For each such representative there is an indecomposable projective functor `F_{μ,λ}`,
   unique up to isomorphism, with `F_{μ,λ} M(λ) ≅ P(μ)` and `F_{μ,λ} M(ν) = 0` for `χ_ν ≠ χ_λ`, and
   `(μ, λ) ↦ F_{μ,λ}` is a bijection from `Ξ` onto the isomorphism classes of indecomposable
@@ -573,6 +574,13 @@ The functors `Θ_s` of §3.2 are the `θ_s`.
 - `sl₂`, principal block: the indecomposable projective functors are the identity and
   `θ_s = Θ_s`, with `θ_s M(0) = P(−2)` and `θ_s θ_s ≅ θ_s ⊕ θ_s`: on `K₀(O_0)` with basis
   `[M(0)], [M(−2)]`, `θ_s` acts by the matrix with all entries `1`, whose square is twice itself.
+- `sl₂`, `λ = −1`, dominant with `W_λ° = {1, s}`: the class of `(0, −1)` is
+  `{(0, −1), (−2, −1)}`, and its representative has `μ = −2`, the minimal element of
+  `W_λ° · 0 = {0, −2}`; its functor is translation out of the wall, with value `P(−2)` on `M(−1)`
+  (§3.1, Checks). The maximal choice `μ = 0` would ask for `F M(−1) ≅ P(0) = M(0)`, which no
+  projective functor gives: `F M(−1)` is a direct summand of the projective
+  `pr_{χ_0}(E ⊗ M(−1))`, whose standard filtration has as many factors `M(0)` as `M(−2)`, so it is
+  a direct sum of copies of `P(−2)`.
 - `sl₂`, principal block: multiplication by `c − χ(c)`, `c` the Casimir element, is an
   endomorphism of the identity functor that vanishes on every Verma module of the block but not
   on `P(−2)`, since `Z(𝔤) → End P(−2) ≅ K[x]/(x²)` is onto (§4.1). `P(−2)` is annihilated by
@@ -604,9 +612,9 @@ by `ξ(z) − z ∈ U(𝔤)𝔫⁺` (Soergel §1.2). Prove:
 
 - (Soergel Proposition 1) for `P` an antidominant projective (projective cover of a simple Verma
   module), multiplication `Z(𝔤) → End_O P` is surjective;
-- **Endomorphismensatz** (Soergel Endomorphismensatz 3; Humphreys §13.12): the image of
+- **Endomorphismensatz** (Soergel Endomorphismensatz 3; Humphreys §13.12): (i) the image of
   `Z(𝔤) → S → C`, the composite of `ξ`, translation by `λ` and the projection, is `C^{W_λ}`, and
-  its kernel is the annihilator of `P(w₀ · λ)`. Hence `End_O P(w₀ · λ) ≅ C^{W_λ}` canonically,
+  (ii) its kernel is the annihilator of `P(w₀ · λ)`. Hence `End_O P(w₀ · λ) ≅ C^{W_λ}` canonically,
   a commutative graded local algebra of dimension `|W/W_λ|`.
 
 Route: (i) is classical invariant theory (Soergel, Bemerkung 2 after Endomorphismensatz 3); (ii)
@@ -787,7 +795,9 @@ for left finite Koszul `A`, `E(A)` is Koszul and `E(E(A)) ≅ A` (BGS Theorem 1.
 ### 6.2 Koszulity of the blocks
 
 For `λ` integral dominant let `S_λ = {s ∈ S : s · λ = λ}`, `L_λ` the sum of the simple objects
-`L(x · λ)` of `O_λ` and `P_λ` the sum of their projective covers, `A_λ = End_O(P_λ)`. Prove:
+`L(x · λ)` of `O_λ`, `P_λ` the sum of their projective covers and `A_λ = End_O(P_λ)^op` the algebra
+of §2.4. BGS work with `End_O(P_λ)`, whose finitely generated right modules form `O_λ` (BGS §1.1);
+the duality of §2.2 gives `A_λ ≅ End_O(P_λ)` (BGS §1.3). Prove:
 
 - (BGS Theorem 1.1.1) `End_O P_0 ≅ Ext^•_O(L_0, L_0)` and this ring is Koszul;
 - (BGS Theorems 3.9.1 and 3.10.2) the algebras `A_λ` carry Koszul gradings, compatible with the idempotents of the simple objects, and the
@@ -878,8 +888,8 @@ integral (with `w` such that `w · λ ∈ Λ_I^+`), Humphreys §9.7.
 
 **Checks.**
 
-- `𝔭 = 𝔤` and `λ` dominant integral: `M_I(λ) = L(λ)` is finite-dimensional and the character
-  formula is Weyl's.
+- `𝔭 = 𝔤` and `λ ∈ Λ_I^+`, that is, `⟨λ, α^∨⟩ ∈ ℕ` for every simple `α`: `M_I(λ) = L(λ)` is
+  finite-dimensional and the character formula is Weyl's.
 - `𝔭 = 𝔟`: `M_∅(λ) = M(λ)`.
 
 ### 7.3 Projectives and reciprocity in O^𝔭
@@ -909,8 +919,9 @@ Prove:
 
 - `O^𝔭 = ⊕_χ O^𝔭_χ`, and each block in `O^𝔭_χ` contains a simple parabolic Verma module
   (Humphreys §9.15, Proposition);
-- **the BGG–Lepowsky resolution** (Humphreys Theorem 9.16): for `λ` dominant integral there is an
-  exact sequence `0 → C_m → ⋯ → C_0 → L(λ) → 0`, `C_k = ⊕ M_I(w · λ)` over `w ∈ ^I W`, the minimal
+- **the BGG–Lepowsky resolution** (Humphreys Theorem 9.16): for `λ` dominant integral with `L(λ)`
+  finite-dimensional (`⟨λ, α^∨⟩ ∈ ℕ` for every simple `α`), as in §2.6, there is an exact
+  sequence `0 → C_m → ⋯ → C_0 → L(λ) → 0`, `C_k = ⊕ M_I(w · λ)` over `w ∈ ^I W`, the minimal
   length representatives of `W_I \ W`, with `ℓ(w) = k`, `m = ℓ(w₀) − ℓ(w_I)`.
 
 *Needs:* §§2.1, 2.6, 7.2.
