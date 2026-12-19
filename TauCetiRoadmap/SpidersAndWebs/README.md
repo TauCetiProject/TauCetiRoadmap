@@ -249,6 +249,34 @@ Mathlib `HopfAlgebra`, `ModuleCat`, `ModuleCat.restrictScalars`, `ObjectProperty
 - For `R = ℤ`, `H = ℤ[ℤ/2]`, the sign module `ℤ` with the generator acting by `−1` is an object;
   the module `ℤ/2` with trivial action is not, being torsion.
 
+### 0.5 Presentation base change and integral basis descent
+
+For an A-linear planar graph presentation with fixed graph generators and
+A-linear local relations, construct the presentation over every A-algebra R.
+For each boundary type, construct the natural R-linear isomorphism
+R⊗_A H_A ≅ H_R, compatible with composition, tensor and pivotal bending.
+Write H_A as the free graph module modulo the span of all generating
+relations in diagram contexts. Prove that scalar extension of that relation
+module has image exactly the R-span of the specialized contextual relations.
+Use right exactness of tensor products; R need not be flat over A.
+
+Prove the reusable basis lemma: if A→K is injective, K is a field,
+(dᵢ) spans an A-module H and an A-linear map H→M into a K-vector
+space sends (dᵢ) to a K-linearly independent family, then (dᵢ)
+is an A-basis. Finite coefficient relations and coefficient injectivity
+suffice; do not assume H torsion-free or flat. Scalar extension yields
+an R-basis of H_R for every A-algebra R. Finite-freeness additionally
+requires finiteness of the index family.
+
+*Needs:* §§0.1–0.3; Mathlib free modules, Finsupp, module quotients,
+tensor products, Basis and linear independence.
+
+**Checks.** Generic dimension alone does not suffice: for A=ℤ[x],
+H=A·f⊕A/(x)·g has generic dimension one but specialization at x=0
+has a second summand. The spanning hypothesis is indispensable.
+This section is a reusable linear-algebra construction, not an assumption
+of flatness of graph quotients.
+
 ### Dependencies
 
 Mathlib `CategoryTheory.Free`, monoidal and linear categories, Hopf algebras; Tau Ceti
@@ -882,6 +910,65 @@ of `A`, which this target determines.
   changes the bigon's sign, while circles and squares (an even number of sinks) are unchanged.
 - `G₂`: the circle is `q⁵ + q⁴ + q + 1 + q⁻¹ + q⁻⁴ + q⁻⁵`, which at `q = 1` is `7`.
 
+### 7.4 The polynomial one-colour G₂ basis over arbitrary rings
+
+For every commutative ring R and x∈R, construct the one-colour pivotal
+presentation G₂(R,x) on a symmetric self-dual object and rotational
+trivalent vertex, following Snyder–Spencer §3. Its local relations are:
+circle x⁵+x⁴−5x³−4x²+6x+3; lollipop zero;
+bigon −(x+1)(x²−2); triangle x²−1;
+square −x(I+H)+(x+1)(A+B);
+pentagon the sum of the five cyclic trivalent trees minus the sum of
+the five cyclic forests. Use fixed counterclockwise boundary flags:
+A={0,3}|{1,2}, B={0,1}|{2,3}, I has cherries {0,1},{2,3},
+and H is its quarter-turn. At five flags in ℤ/5, tree Tᵢ has central
+leaf i and cherries {i+1,i+2},{i+3,i+4}; forest Fᵢ has the arc
+{i,i+1} and a trivalent tree on the remaining flags.
+Include these relations in all planar diagram contexts.
+
+Prove non-elliptic one-colour webs are a finite R-basis of every box
+space, for arbitrary R,x without inverting x−dependent coefficients.
+Construct the proof universally over A=ℤ[x].
+Monic local reductions decrease graph complexity and give spanning;
+prove termination, handle closed components and bridges, and identify
+the irreducibles as the relative-boundary graph classes with no
+applicable circle, lollipop or internal face of fewer than six sides.
+Use cyclic face walks with multiplicity where an edge occurs twice,
+not an informal polygon test.
+
+For independence construct the graph functor to the localized
+two-colour G₂ spider over K=ℚ(Q), with x↦Q+Q⁻¹ and all edges
+of the first colour. Verify the actual generating relations, corrected
+pentagon signs and boundary/vertex conventions. Prove that each
+one-colour irreducible maps to a distinct supplied basis web:
+there are no internal double edges and each trivalent angle is 120°,
+so Kuperberg's non-elliptic condition is the six-sided-face condition.
+Check the extra two-colour and annular rules cannot identify these
+disk basis webs; do not presume a subbasis from a colour label alone.
+
+The map ℤ[x]→ℚ(Q) is injective by the highest Laurent coefficient
+of a nonzero polynomial. Both localized coefficients of §7.1 are
+nonzero in K, so §7.2 supplies independence. Apply §0.5 and the
+actual presentation base-change isomorphism to every R,x.
+Finiteness follows by extending the generic comparison to ℂ(t),
+Q=t⁶, and embedding the independent graph family into the
+finite-dimensional fundamental Hom space of §7.3.
+Construct this finite index family rather than assuming it from spanning.
+
+Expose bases, coefficient maps, scalar extension, composition, tensor
+and bending. The small box bases are the empty diagram, empty family,
+bent identity, bent vertex, {H,I,A,B} and {Tᵢ,Fᵢ}; their sizes
+are 1,0,1,1,4,10.
+
+*Needs:* §§0.3, 0.5, 7.1–7.3; Mathlib polynomial rings,
+rational-function fields, finite bases and scalar extension.
+
+Source: Snyder–Spencer §3, polynomial G₂ definition and basis statement;
+Kuperberg §4, elimination of internal double edges and formal face
+angles, and Theorem 6.10; Sikora–Westbury Definition 7.1 and
+Theorem 7.2. The universal-coefficient argument builds the arbitrary-ring
+extension, rather than applying the localized theorem directly to R.
+
 ### Dependencies
 
 Layers 0 and 2–3; QuantumGroupsAtRootsOfUnity 1.1, 3.2.
@@ -1179,3 +1266,5 @@ Paths are under `TauCeti/`.
 - L.-H. Robert and E. Wagner, [*A closed formula for the evaluation of foams*
   (arXiv:1702.04140)](https://arxiv.org/abs/1702.04140), Quantum Topol. 11 (2020), 411–487:
   Theorem 3.30, for the exclusion in the Scope.
+
+- N. Snyder and B. Spencer, [Skein theory and deformations, arXiv:2609.19329v1](https://arxiv.org/abs/2609.19329v1), §3: one-colour polynomial G₂ presentation and basis statement.
