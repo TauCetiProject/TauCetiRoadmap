@@ -9,19 +9,22 @@ group are virtually special, and every splitting is along a quasiconvex subgroup
 conjugates in finite groups, then the whole group is virtually special. The steps are combination
 theorems: Haglund and Wise glue special cube complexes along a hyperplane whose fundamental group
 is malnormal and find a special finite cover, and Hsu and Wise cubulate amalgams and HNN
-extensions along such subgroups. Agol, Groves and Manning use the resulting malnormal quasiconvex
-hierarchy theorem, together with the malnormal special quotient theorem, to prove that hyperbolic
-cubulated groups are virtually special.
+extensions along such subgroups. Agol's theorem that hyperbolic cubulated groups are virtually
+special uses the resulting malnormal quasiconvex hierarchy theorem, and Agol, Groves and Manning
+use it to reprove the malnormal special quotient theorem and, with that theorem, Wise's quasiconvex
+hierarchy theorem.
 
 The headline theorems are these.
 
 - *Hierarchies and finite index (Agol–Groves–Manning).* A hierarchy of `G` induces a hierarchy of
-  every normal subgroup of finite index, whose edge and terminal groups are the intersections
-  with it of conjugates of those of `G`. If the hierarchy is quasiconvex, every group at every
-  level is undistorted in `G`.
+  every normal subgroup of finite index, each of whose edge and terminal groups is the
+  intersection with that subgroup of a conjugate of an edge, respectively terminal, group of the
+  hierarchy of `G`. If the hierarchy is quasiconvex, every group at every level is undistorted in
+  `G`.
 - *Separable quasiconvex subgroups are virtually malnormal.* A separable quasiconvex subgroup of a
-  hyperbolic group is almost malnormal in a finite-index subgroup containing it (Haglund–Wise),
-  and malnormal in one if the group is virtually torsion-free. So a quasiconvex hierarchy of a
+  hyperbolic group is almost malnormal in a finite-index subgroup containing it (Haglund–Wise)
+  and, if the group is virtually torsion-free, virtually malnormal: its intersection with some
+  finite-index subgroup is malnormal there. So a quasiconvex hierarchy of a
   hyperbolic virtually compact special group induces a malnormal hierarchy on some, and then every
   smaller, normal subgroup of finite index; the same holds for fully `P`-elliptic hierarchies
   relative to a peripheral structure.
@@ -33,9 +36,10 @@ The headline theorems are these.
   hyperbolic fundamental group is virtually special as soon as its hyperplane subgroups are
   separable.
 - *The Hsu–Wise cubulation.* A hyperbolic group splitting as a finite graph of groups with
-  quasiconvex almost malnormal edge groups, in which edge groups at a common vertex form an almost
-  malnormal collection, and with virtually compact special vertex groups, acts properly and
-  cocompactly on a CAT(0) cube complex, with a hyperplane for each edge group.
+  quasiconvex edge groups, in which the edge groups at each vertex form an almost malnormal
+  collection (so that each edge group is almost malnormal in the group), and with virtually compact
+  special vertex groups, acts properly and cocompactly on a CAT(0) cube complex, with a hyperplane
+  for each edge group.
 - *Malnormal special combination and the MQH theorem (Wise; Agol–Groves–Manning).* A hyperbolic
   group splitting as a finite graph of groups with quasiconvex almost malnormal edge groups and
   virtually compact special vertex groups is virtually compact special. Hence a hyperbolic group
@@ -43,17 +47,19 @@ The headline theorems are these.
   splits, terminating in virtually compact special groups, is virtually compact special. Groups
   with such a hierarchy terminating in finite groups are hyperbolic, so they are virtually
   compact special.
-- *QVH.* The class QVH of Agol and Agol–Groves–Manning, of hyperbolic groups with a quasiconvex
-  virtual hierarchy, consists of the hyperbolic members of Wise's class and is closed under
-  extensions by finite groups (Agol); finite graphs of virtually torsion-free groups with finite
-  edge groups are virtually torsion-free.
+- *QVH.* The class QVH of Wise, Agol and Agol–Groves–Manning, of hyperbolic groups with a
+  quasiconvex virtual hierarchy, contains every hyperbolic group built by its defining operations
+  even when the groups built along the way are not required to be hyperbolic, and it is closed
+  under extensions by finite groups (Agol); finite graphs of virtually torsion-free groups with
+  finite edge groups are virtually torsion-free.
 - *Quasiconvexity in almost malnormal splittings (Bigdely–Wise).* In a hyperbolic group splitting
   over quasiconvex edge groups that form an almost malnormal collection at each vertex, a subgroup
   acting on a cocompact subtree with quasiconvex vertex stabilizers is quasiconvex.
 - *Applications.* Amalgams of free groups along finitely generated malnormal subgroups, and
-  hyperbolic amalgams and HNN extensions of cubulated groups along malnormal cyclic subgroups, act
-  properly and cocompactly on CAT(0) cube complexes; a uniform lattice in `Isom(ℍⁿ)` with enough
-  cocompact totally geodesic hyperplanes is cubulated and virtually special.
+  hyperbolic amalgams and HNN extensions of cubulated groups along malnormal infinite cyclic
+  subgroups, act properly and cocompactly on CAT(0) cube complexes; a uniform lattice in
+  `Isom(ℍⁿ)` with enough cocompact totally geodesic hyperplanes is cubulated and virtually
+  special.
 
 The roadmap consumes GraphsOfSpaces for graphs of spaces, their total spaces, the van Kampen
 theorem, asphericity and splitting along bicollared subspaces, and Tau Ceti's Bass–Serre theory of
@@ -73,7 +79,8 @@ finite-index subgroups. Layer 4 defines quasiconvex and malnormal hierarchies an
 separable quasiconvex subgroups are virtually malnormal. Layer 5 treats hierarchies relative to a
 peripheral structure. Layer 6 cuts and glues cube complexes along hyperplanes, proves that
 quasiconvex almost malnormal hierarchies of hyperbolic groups give hyperbolic groups, and treats
-the class QVH, virtual torsion-freeness and the Bigdely–Wise quasiconvexity criterion. Layer 7
+the class QVH, virtual torsion-freeness, quasiconvexity through a peripheral structure and the
+Bigdely–Wise quasiconvexity criterion. Layer 7
 is the Haglund–Wise combination theorem.
 Layer 8 is the Hsu–Wise cubulation. Layer 9 proves the malnormal special combination theorem and
 the malnormal quasiconvex hierarchy theorem. Layer 10 collects examples and applications.
@@ -120,9 +127,10 @@ the malnormal quasiconvex hierarchy theorem. Layer 10 collects examples and appl
   GromovHyperbolicGroups §1.5); in a hyperbolic group quasiconvex and undistorted subgroups coincide
   (GromovHyperbolicGroups §8.1), and the Lean statements use `IsUndistorted`. Group-level uses of
   geodesic-space theory go through the Cayley graph realization of GromovHyperbolicGroups §1.3.
-- **Separability.** The profinite topology and separable subgroups (`Subgroup.IsSeparable`) are
-  those of ResidualFinitenessAndSubgroupSeparability §§1.1–1.2. *Virtually torsion-free* means
-  having a torsion-free subgroup of finite index (`IsVirtuallyTorsionFree`).
+- **Separability.** The profinite topology and separable subsets (`IsSeparable`; a subgroup is
+  separable when its carrier is) are those of ResidualFinitenessAndSubgroupSeparability §§1.1–1.2.
+  *Virtually torsion-free* means having a torsion-free subgroup of finite index
+  (`IsVirtuallyTorsionFree`).
 - **Cube complexes.** Cube complexes, vertex links, combinatorial maps, local isometries,
   coverings, nonpositive curvature (NPC) and CAT(0) cube complexes are those of
   PolyhedralAndCubicalComplexesDictionary §§4.1, 5.2, 6.3, 7.1, 7.2; hyperplanes, carriers, the
@@ -136,7 +144,7 @@ the malnormal quasiconvex hierarchy theorem. Layer 10 collects examples and appl
   compact special groups are those of PolyhedralAndCubicalComplexesDictionary §§9.3–9.4. AGM's
   "special group" (their Definition 2.1) is the fundamental group of a compact special cube
   complex, so AGM's "virtually special" is "virtually compact special" here. The Lean statements
-  use RightAngledArtinGroupsAndSpecialCubeComplexes's stand-in `IsVirtuallyConvexInRAAG`, a
+  use RightAngledArtinGroupsAndSpecialCubeComplexes's `IsVirtuallyConvexInRAAG` in its place, a
   group with a finite-index subgroup isomorphic to a convex subgroup of a right-angled Artin group
   on a finite graph, equivalent to virtually compact special by
   RightAngledArtinGroupsAndSpecialCubeComplexes §4.4.
@@ -229,7 +237,7 @@ edge map at every level is π₁-injective. Prove:
 Let `M` be path connected and locally path connected and `N₁, …, Nₖ` pairwise disjoint closed
 subspaces, each with a bicollar in the complement of the previous ones meeting the closedness
 hypothesis of GraphsOfSpaces §6.1. Prove that cutting successively along `N₁`, then along the
-components of `Nᵢ` in the pieces obtained so far, gives a hierarchy of spaces of `M` of length `k`
+components of `Nᵢ` in the pieces already obtained, gives a hierarchy of spaces of `M` of length `k`
 whose edge spaces at level `i` are the components of `Nᵢ` and whose level `i` consists of the path
 components of `M` minus the open collars of `N₁, …, Nᵢ` (GraphsOfSpaces §6.1 applied in each
 piece, with §6.2 to restore the collars).
@@ -332,7 +340,7 @@ trivial group:
 - the fundamental group of a closed orientable surface of genus `g ≥ 1`, as an HNN extension of a
   free group of rank `2g − 1` along `ℤ` (cutting along a nonseparating curve), followed by the free
   group's hierarchy;
-- free products and amalgams `A ∗_C B` of groups with such hierarchies, when `C` has one, by
+- free products and amalgams `A ∗_C B` of groups `A`, `B` with such hierarchies, by
   concatenation;
 - `ℤⁿ`, by `n` successive HNN splittings `ℤᵏ = ℤᵏ⁻¹ ∗_{ℤᵏ⁻¹}`.
 
@@ -406,9 +414,10 @@ minimal subtree.
 
 ### 3.2 Induced hierarchies
 
-Prove `Hierarchy.exists_induced` (AGM Corollary 3.19): for a hierarchy of `G` and `G₀ ⊴˙ G` there
-is a hierarchy of `G₀` of the same length whose groups at level `i` are the groups `gKg⁻¹ ∩ G₀`
-for `K` at level `i` and `g ∈ G`, and likewise for edge groups and terminal groups. Route:
+Prove (AGM Corollary 3.19): for a hierarchy of `G` and `G₀ ⊴˙ G` there is a hierarchy of `G₀` of
+the same length each of whose groups at level `i` is `gKg⁻¹ ∩ G₀` for some `K` at level `i` and
+`g ∈ G`, and likewise each edge group and each terminal group. `Hierarchy.exists_induced` states
+the part about edge groups and terminal groups. Route:
 induction on the hierarchy with 3.1, conjugating the hierarchy of `A` (2.2) to obtain one of
 `gAg⁻¹` and using `gAg⁻¹ ∩ G₀ = g(A ∩ G₀)g⁻¹`, which needs `G₀` normal.
 
@@ -462,7 +471,7 @@ GromovHyperbolicGroups §9.1), and that the refinement of 2.4 preserves all four
 - For genus `g ≥ 2` the surface group hierarchy of 2.3 is quasiconvex and malnormal: the cyclic
   subgroup of a nonseparating simple closed curve is maximal cyclic, hence malnormal
   (GromovHyperbolicGroups §6.3), and the free group's edge groups are trivial. For `g = 1` it is
-  the hierarchy of `ℤ²` in the next check.
+  the hierarchy of `ℤ²` in the previous check.
 - Local almost malnormality is strictly weaker. Let `A = ⟨x, y, z⟩ ∗_{⟨x, y⟩} ⟨x, y, w⟩`, free on
   `x, y, z, w`, and `G = A ∗_{⟨x⟩}` with stable letter `t` and `t x t⁻¹ = y`, free on
   `x, z, w, t`. The hierarchy splitting `G` along `⟨x⟩` (malnormal in `G`) and then `A` along
@@ -586,8 +595,9 @@ For a family `P` of subgroups of `G`, define (AGM Definition 3.31): a hierarchy 
 if for every group `L` of the hierarchy, with its splitting, every `G`-conjugate `P'` of a member
 of `P` with `P' ≤ L` fixes a vertex of the tree of the splitting of `L`
 (`TauCeti.GTree.IsEllipticSubgroup`; equivalently, it is `L`-conjugate into a vertex group); and
-*fully `P`-elliptic* if moreover, for every `G`-conjugate `P'` of a member of `P` and every edge
-group `E` at any level (`Hierarchy.edgeSubgroups`), either `P' ∩ E` is finite or `P' ≤ E`. Since
+*fully `P`-elliptic* (`Hierarchy.IsFullyElliptic`, for a family indexed by a type) if moreover,
+for every `G`-conjugate `P'` of a member of `P` and every edge group `E` at any level
+(`Hierarchy.edgeSubgroups`), either `P' ∩ E` is finite or `P' ≤ E`. Since
 `P'` ranges over all `G`-conjugates, the condition is the same for the `G`-conjugates of the edge
 groups. Define `(G₀, P₀) ⊴˙ (G, P)` as in the Conventions.
 
@@ -623,15 +633,20 @@ dichotomy for `P'' ∩ G₀` and `E ∩ G₀` follows from that for `P''` and `E
 
 ### 5.3 Malnormal relative hierarchies
 
-Prove (AGM Theorem 3.33): let `G` be hyperbolic and virtually compact special, `(G, P)` relatively
-hyperbolic (RelativelyHyperbolicGroupsAndDehnFilling §2.1; by §5.2 there, `P` is an almost
-malnormal family of quasiconvex subgroups), and let `G` have a quasiconvex fully `P`-elliptic
-hierarchy terminating in `P`. Then there is `(G₀, P₀) ⊴˙ (G, P)` such that for every
-`(G', P') ⊴˙ (G, P)` with `G' ≤ G₀` the induced hierarchy is quasiconvex, malnormal, fully
-`P'`-elliptic and terminates in `P'`. Route: 4.4 for `G₀`; 4.2 and GromovHyperbolicGroups §9.1 for
-`G'`; 5.2; the terminal groups of the induced hierarchy are among the conjugates of members of
-`P'` (3.2), and conversely every member of `P'` is elliptic at every level, so is conjugate into
-a terminal group, and equals it.
+Prove `IsVirtuallyConvexInRAAG.exists_isFullyElliptic_induced` (AGM Theorem 3.33): let `G` be
+hyperbolic and virtually compact special, `P` a finite family of subgroups with `(G, P)` relatively
+hyperbolic (RelativelyHyperbolicGroupsAndDehnFilling §2.1), which for hyperbolic `G` means that the
+members of `P` are quasiconvex and form an almost malnormal collection
+(RelativelyHyperbolicGroupsAndDehnFilling §5.2; AGM Theorem 2.6), the form the Lean statement uses,
+and let `G` have a quasiconvex fully `P`-elliptic hierarchy terminating in `P`. Then there is
+`(G₀, P₀) ⊴˙ (G, P)` such that for every `(G', P') ⊴˙ (G, P)` with `G' ≤ G₀` the induced hierarchy
+is quasiconvex, malnormal, fully `P'`-elliptic and terminates in `P'`. The Lean statement records
+of the induced hierarchy that each of its edge groups is `gKg⁻¹ ∩ G'` for an edge group `K` and
+`g ∈ G` (3.2), and takes for `P'` all the groups `gPg⁻¹ ∩ G'`, not one from each
+`G'`-conjugacy class, which changes neither full ellipticity nor termination. Route: 4.4 for
+`G₀`; 4.2 and GromovHyperbolicGroups §9.1 for `G'`; 5.2; the terminal groups of the induced
+hierarchy are among the conjugates of members of `P'` (3.2), and conversely every member of `P'`
+is elliptic at every level, so is conjugate into a terminal group, and equals it.
 
 *Needs:* 4.4, 5.2; RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2.
 
@@ -696,7 +711,7 @@ CATZeroSpacesPartII §§9.4, 13.3; CATZeroCubeComplexes §§5.1, 5.3.
 
 Prove (AGM Example 3.15, for special complexes): let `X` be a compact NPC cube complex all of whose
 hyperplanes are embedded and two-sided, with hyperplanes ordered `H₁, …, Hₙ`. Cutting
-successively along `H₁`, then along the components of `Hₖ` in the pieces obtained so far, gives a
+successively along `H₁`, then along the components of `Hₖ` in the pieces already obtained, gives a
 hierarchy of spaces of length `n` whose level `k` consists of the components of
 `X − ⋃_{i ≤ k} N°(Hᵢ)`, whose edge spaces at level `k` are the components of
 `Hₖ − ⋃_{i < k} N°(Hᵢ)`, and whose terminal spaces are points. Route: each piece is a locally
@@ -755,18 +770,19 @@ conjugate separation here is this roadmap's.
 
 ### 6.4 The class QVH
 
-Define `IsQVH` (Agol 2013, Definition 2.6; AGM Definition 10.1): the smallest class of hyperbolic
-groups containing the trivial group, closed under hyperbolic amalgams `A ∗_B C` and HNN extensions
-`A ∗_B` with `B` finitely generated and undistorted in the result, and under hyperbolic
-finite-index overgroups. The Lean form is relative to an ambient group `G`, with finite graphs of
-groups in place of one-edge splittings; prove that `IsQVH G ⊤` is equivalent to Agol's
-definition for `G` (by 2.4 and 4.1, and since every derivation stays among subgroups of `G`).
-Define also `IsWiseQVH` (Wise, Definition 11.5), the same class without the requirement that its
-members be hyperbolic. Prove:
+Define `IsQVH` (Agol 2013, Definition 2.6; AGM Definition 10.1; both cite Wise's Definition 11.5
+for it): the smallest class of hyperbolic groups containing the trivial group, closed under
+hyperbolic amalgams `A ∗_B C` and HNN extensions `A ∗_B` with `B` finitely generated and
+undistorted in the result, and under hyperbolic finite-index overgroups. The Lean form is relative
+to an ambient group `G`, with finite graphs of groups in place of one-edge splittings; prove that
+`IsQVH G ⊤` is equivalent to Agol's definition for `G` (by 2.4 and 4.1, and since every derivation
+stays among subgroups of `G`). Define also `IsWeakQVH`, this roadmap's *weak QVH*: the smallest
+class of groups closed under the same operations, without the requirement that its members be
+hyperbolic. Prove:
 
-- `isQVH_iff_isWiseQVH`: a hyperbolic group is in Agol's class if and only if it is in Wise's.
-  "Only if" is immediate. For "if", induct on Wise's derivation with the statement "if the group
-  is hyperbolic, it is in Agol's class": at a splitting of a hyperbolic group over undistorted edge
+- `isQVH_iff_isWeakQVH`: a hyperbolic group is in QVH if and only if it is in weak QVH.
+  "Only if" is immediate. For "if", induct on the derivation in weak QVH with the statement "if
+  the group is hyperbolic, it is in QVH": at a splitting of a hyperbolic group over undistorted edge
   groups the vertex groups are undistorted (4.2), hence hyperbolic (GromovHyperbolicGroups §8.1),
   and a finite-index subgroup of a hyperbolic group is hyperbolic. The two classes differ off
   hyperbolic groups (Checks);
@@ -790,8 +806,8 @@ CubulatedHyperbolicGroupsAreVirtuallySpecial's.
 **Checks.**
 
 - Finite groups are in QVH: `1` has finite index in them.
-- `ℤ²` is in Wise's class and not in Agol's: `ℤ = 1 ∗_1` and `ℤ² = ℤ ∗_ℤ` with `ℤ` finitely
-  generated and undistorted, but `ℤ²` is not hyperbolic. So `isQVH_iff_isWiseQVH` needs
+- `ℤ²` is in weak QVH and not in QVH: `ℤ = 1 ∗_1` and `ℤ² = ℤ ∗_ℤ` with `ℤ` finitely
+  generated and undistorted, but `ℤ²` is not hyperbolic. So `isQVH_iff_isWeakQVH` needs
   hyperbolicity.
 
 ### 6.5 Virtual torsion-freeness
@@ -815,26 +831,52 @@ is torsion-free of finite index.
 - Finiteness of edge groups is used: with infinite edge groups the quotient graph of groups need
   not have injective boundary maps after dividing by `N_v`.
 
-### 6.6 Quasiconvex subgroups of almost malnormal splittings
+### 6.6 Quasiconvexity through a peripheral structure
+
+Let `G` be hyperbolic and `P` a finite family of subgroups with `(G, P)` relatively hyperbolic
+(RelativelyHyperbolicGroupsAndDehnFilling §2.1), that is, an almost malnormal collection of
+quasiconvex subgroups (RelativelyHyperbolicGroupsAndDehnFilling §5.2). Prove (Martínez-Pedroza
+2012, Theorem 1.1 (2), for the structures `∅ ⊆ P`): a subgroup `H` that is relatively quasiconvex
+in `(G, P)` (RelativelyHyperbolicGroupsAndDehnFilling §6.1), and whose intersections `H ∩ gQg⁻¹`
+with the conjugates of the members `Q` of `P` are quasiconvex in `G`, is quasiconvex in `G`. Here
+`G` is hyperbolic relative to `∅` (RelativelyHyperbolicGroupsAndDehnFilling §2.1), and relative
+quasiconvexity for `∅` is quasiconvexity (RelativelyHyperbolicGroupsAndDehnFilling §6.1,
+Checks). The statement belongs to the theory of relative quasiconvexity,
+RelativelyHyperbolicGroupsAndDehnFilling Layer 6.
+
+*Needs:* RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2, 6.1;
+CoarseGeometryOfGroupsDictionary §4.2.
+
+**Checks.**
+
+- The hypothesis on the intersections is needed. `F(a, b)` is hyperbolic relative to `(F(a, b))`
+  (RelativelyHyperbolicGroupsAndDehnFilling §2.1), and for that structure every subgroup is
+  relatively quasiconvex (RelativelyHyperbolicGroupsAndDehnFilling §6.1, Checks), among them the
+  commutator subgroup, which is not finitely generated, hence not quasiconvex; its intersection
+  with the peripheral subgroup is itself.
+
+### 6.7 Quasiconvex subgroups of almost malnormal splittings
 
 Let `G` split as a finite graph of groups with Bass–Serre tree `T`, vertex groups `G_v` and, for
 each vertex `v` of the quotient graph, the family `E_v` of edge groups at `v`, one for each dart of
 the quotient graph at `v` (Conventions). Define (Bigdely–Wise 2013, Definition 0.1, for hyperbolic
-vertex groups with no peripheral subgroups): `H ≤ G` is *tamely generated* if there is an
-`H`-invariant subtree `T' ⊆ T` with finitely many `H`-orbits of vertices and edges such that, for
-each vertex `w` of `T'`, the stabilizer `H_w` is quasiconvex in the stabilizer `G_w`. Bigdely and
-Wise phrase this as a finite subgraph of groups of the induced graph of groups with the same
-fundamental group, which is the quotient `H \ T'`. Define also (Bigdely–Wise 2013, Definition 2.1)
-*fine-graph relative quasiconvexity*: for `G` hyperbolic relative to `P` in the graph form of
-CoarseGeometryOfGroupsDictionary §6.2, witnessed by a fine hyperbolic graph `K`, a subgroup `H` is
-relatively quasiconvex if `K` has a nonempty connected `H`-cocompact quasi-isometrically embedded
-subgraph.
+vertex groups with no peripheral subgroups): `H ≤ G` is *tamely generated*
+(`Splitting.IsTamelyGenerated`) if there is an `H`-invariant subtree `T' ⊆ T` with finitely many
+`H`-orbits of vertices and edges such that, for each vertex `w` of `T'`, the stabilizer `H_w` is
+quasiconvex, that is, undistorted, in the hyperbolic stabilizer `G_w`. The Lean form gives `T'` by
+its vertex set, nonempty and convex (TauCeti `TauCeti.SerreGraph.IsConvex`), its edges being the
+darts joining two of its vertices. Bigdely and Wise phrase this as a finite subgraph of groups of
+the induced graph of groups with the same fundamental group, which is the quotient `H \ T'`. Define
+also (Bigdely–Wise 2013, Definition 2.1) *fine-graph relative quasiconvexity*: for `G` hyperbolic
+relative to `P` in the graph form of CoarseGeometryOfGroupsDictionary §6.2, witnessed by a fine
+hyperbolic graph `K`, a subgroup `H` is relatively quasiconvex if `K` has a nonempty connected
+`H`-cocompact quasi-isometrically embedded subgraph.
 
 Prove:
 
 - fine-graph relative quasiconvexity does not depend on `K` and agrees with Osin's relative
   quasiconvexity (RelativelyHyperbolicGroupsAndDehnFilling §6.1). Bigdely and Wise cite this from
-  Martínez-Pedroza–Wise 2011 (after their Definition 2.1);
+  Martínez-Pedroza–Wise 2011 (before their Definition 2.1);
 - (Bigdely–Wise 2013, Corollary 1.6 and Theorem 2.6, the case where each `G_v` is hyperbolic
   relative to `E_v`) if each `G_v` is hyperbolic relative to `E_v`, then `G` is hyperbolic relative
   to the family `P` obtained from the union of the `E_v` by omitting repeated conjugacy classes,
@@ -850,11 +892,14 @@ Prove:
   representatives `w` of the `H`-orbits of vertices of the minimal `H`-subtree, containing the
   ends of its edges; the union of their `H`-translates and those edges is quasi-isometrically
   embedded in `K̄`, as a tree of quasi-isometrically embedded subgraphs;
-- (Bigdely–Wise 2013, Theorem 4.12, with no peripheral subgroups, where their totality condition
-  is vacuous) let `G` be hyperbolic, with edge groups quasiconvex in `G` and each `E_v` an almost
-  malnormal collection in `G_v`. Then every tamely generated subgroup of `G` is quasiconvex.
-  Route (Bigdely–Wise's three steps, in which Yang's Theorem 4.7 is replaced by its hyperbolic
-  cases in RelativelyHyperbolicGroupsAndDehnFilling):
+- `Splitting.IsTamelyGenerated.isUndistorted` (Bigdely–Wise 2013, Theorem 4.12, with no peripheral
+  subgroups, where their totality condition is vacuous): let `G` be hyperbolic, with edge groups
+  quasiconvex in `G` and each `E_v` an almost malnormal collection in `G_v`. Then every tamely
+  generated subgroup of `G` is quasiconvex. The Lean statement writes the collection hypothesis on
+  the tree: distinct darts of `T` with a common target have stabilizers with finite intersection,
+  which says the same, since the darts with target a vertex `gv` form one `gG_vg⁻¹`-orbit for each
+  member of `E_v`. Route (Bigdely–Wise's three steps, in which Yang's Theorem 4.7 is replaced by its
+  hyperbolic cases in RelativelyHyperbolicGroupsAndDehnFilling):
   - the vertex groups are undistorted (4.2), hence quasiconvex and hyperbolic, and the members of
     `E_v` are quasiconvex in `G_v` (GromovHyperbolicGroups §8.1); so `G_v` is hyperbolic relative
     to `E_v`, finite members omitted (RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2), and
@@ -865,10 +910,8 @@ Prove:
     equals `gKg⁻¹ ∩ H_u` for the vertex `u` of `T'` nearest to `gv`, whose `H`-stabilizer contains
     that of `gv`. Both are quasiconvex in `G` (GromovHyperbolicGroups §8.1, `H_u` being
     quasiconvex in the quasiconvex `G_u`), so their intersection is quasiconvex
-    (GromovHyperbolicGroups §8.2). As `G` is hyperbolic relative to `∅`, Martínez-Pedroza's
-    theorem for the structures `∅ ⊆ P` (RelativelyHyperbolicGroupsAndDehnFilling §6.3, the MP12
-    Theorem 1.1 item) makes `H` relatively quasiconvex relative to `∅`, that is, quasiconvex
-    (RelativelyHyperbolicGroupsAndDehnFilling §6.1, Checks).
+    (GromovHyperbolicGroups §8.2). So 6.6, applied to the structure `(G, P)` of the previous
+    item, makes `H` quasiconvex.
 
   The nearest-vertex step in the third item is this roadmap's; Bigdely and Wise intersect with
   `H_{gv}` directly.
@@ -878,8 +921,9 @@ Bigdely and Wise note after Definition 0.1 that a finitely generated `H` with fi
 group, is tamely generated, and that the converse fails; Hsu and Wise state the criterion (their
 Proposition 6.11) with that sufficient condition.
 
-*Needs:* 2.1, 4.2; RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2, 6.1, 6.3;
-CoarseGeometryOfGroupsDictionary §§6.1, 6.2; GromovHyperbolicGroups §§8.1, 8.2.
+*Needs:* 2.1, 4.2, 6.6; RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 5.2, 6.1, 6.3;
+CoarseGeometryOfGroupsDictionary §§6.1, 6.2; GromovHyperbolicGroups §§8.1, 8.2; Tau Ceti
+`TauCeti.SerreGraph.IsConvex`.
 
 **Checks.**
 
@@ -892,14 +936,15 @@ CoarseGeometryOfGroupsDictionary §§6.1, 6.2; GromovHyperbolicGroups §§8.1, 8
 
 ### Examples
 
-The square torus and the rose; finite groups in QVH; `PSL(2, ℤ)`; free products for 6.6.
+The square torus and the rose; finite groups in QVH; `PSL(2, ℤ)`; `F(a, b)` relative to itself for
+6.6; free products for 6.7.
 
 ### Dependencies
 
 Layers 1, 2 and 4; PolyhedralAndCubicalComplexesDictionary Layers 7 to 9;
 CATZeroSpacesPartII §§9.4, 13.3; CATZeroCubeComplexes §§5.3, 9.4; GromovHyperbolicGroups Layers 8
 and 11; ResidualFinitenessAndSubgroupSeparability §9.1; RelativelyHyperbolicGroupsAndDehnFilling
-Layers 2, 5 and 6; CoarseGeometryOfGroupsDictionary Layer 6.
+Layers 2, 5 and 6; CoarseGeometryOfGroupsDictionary Layers 4 and 6.
 
 ## Layer 7: the Haglund–Wise combination theorem
 
@@ -1186,7 +1231,7 @@ the additive constant, and their Theorem 5.13 provides the affine form). Two wal
   map (GromovHyperbolicGroups §1.2) each wall is at finite Hausdorff distance from a coset of its
   quasiconvex stabilizer, so a family of pairwise transverse walls, which pairwise meet, gives
   pairwise close cosets of finitely many quasiconvex subgroups, which have a common point within a
-  uniform distance `M` (CATZeroCubeComplexes §9.1, Haglund–Wise's Lemma 7.3 there); all walls of
+  uniform distance `M` (CATZeroCubeComplexes §9.1, Hruska–Wise's Lemma 7.3 there); all walls of
   the family then meet a ball of radius `M'` about a point of an orbit, which is compact and meets
   finitely many walls, so there are finitely many orbits of such families, and
   CATZeroCubeComplexes §9.1 (Lemma 7.2 there) concludes. Hsu–Wise cite Hruska–Wise, Theorem 7.12,
@@ -1456,8 +1501,8 @@ Prove, for a tree of wallspaces:
   (CATZeroCubeComplexes §6.2);
 - (Proposition 6.11) Hsu–Wise state Bigdely–Wise's criterion with the hypothesis that `H` is
   finitely generated with finitely many `H`-orbits of vertices of `T` with nontrivial stabilizer.
-  That hypothesis does not hold for wall stabilizers in general (6.6, Checks), so Theorem 6.12
-  below uses 6.6, with tame generation, instead;
+  That hypothesis does not hold for wall stabilizers in general (6.7, Checks), so Theorem 6.12
+  below uses 6.7, with tame generation, instead;
 - (Lemma 6.13) if each `X_v` and `X_e` is a proper geodesic space on which `G_v`, `G_e` act
   properly and cocompactly, and the attaching maps are equivariant and `κ`-Lipschitz, the infimum
   of lengths of paths that are concatenations of geodesics in vertex spaces, in slices
@@ -1503,7 +1548,7 @@ Prove, for a tree of wallspaces:
     quasiconvex in `G_w` by 4; two vertices or edges of `T(W)` in one `G`-orbit are in one
     `Stab(W)`-orbit, since `gW_w = W_{w'}` forces `gΛ = Λ`, so `T(W)` has finitely many orbits
     (Hsu–Wise 2015, Remark 6.15, last paragraph). So `Stab(W)` is tamely generated, and quasiconvex
-    by 6.6;
+    by 6.7;
   - *cocompact walls* (this roadmap's): `W` is the union of finitely many `Stab(W)`-orbits of
     pieces `N_r(W_v)` and `W_e × [−1, 1]`, each cocompact under its stabilizer by 4 and properness
     of `X_v` and `X_e`;
@@ -1515,9 +1560,9 @@ Prove, for a tree of wallspaces:
 
   Hsu–Wise assume only a length metric and a proper action on the duals of the vertex spaces, and
   edge groups almost malnormal in `G`; hypotheses 1, 4 and the collection form of 3 are the ones
-  their proof uses, through 8.1 and 6.6.
+  their proof uses, through 8.1 and 6.7.
 
-*Needs:* 6.6, 8.1; CATZeroCubeComplexes §§6.2, 7.1, 7.5, 8.2; GromovHyperbolicGroups §§7.2, 8.1.
+*Needs:* 6.7, 8.1; CATZeroCubeComplexes §§6.2, 7.1, 7.5, 8.2; GromovHyperbolicGroups §§7.2, 8.1.
 
 **Checks.**
 
@@ -1620,7 +1665,7 @@ ResidualFinitenessAndSubgroupSeparability §1.2.
 Prove (Hsu–Wise 2015, Main Theorem 8.1 with Remarks 8.3 and 8.4, hyperbolic case): let `G` be
 hyperbolic and split as a finite graph of groups such that
 
-- the edge groups are quasiconvex and almost malnormal in `G`;
+- the edge groups are quasiconvex in `G`;
 - the edge groups at each vertex form an almost malnormal collection in the vertex group;
 - each vertex group acts properly and cocompactly on a CAT(0) cube complex;
 - each vertex group has the extension property for quasiconvex walls relative to each of its
@@ -1630,7 +1675,10 @@ hyperbolic and split as a finite graph of groups such that
 Then `G` acts properly and cocompactly on a CAT(0) cube complex `Q̃` with a `G`-equivariant map to
 the Bass–Serre tree, and for each edge `e` of the tree there is a hyperplane `D_e`, dual to the
 wall `X_e × {0}`, with stabilizer `G_e`, which preserves the halfspaces of `D_e`, and with
-`gD_e ∩ D_e = ∅` for `g ∉ G_e`. Route (Hsu–Wise's proof):
+`gD_e ∩ D_e = ∅` for `g ∉ G_e`. The second hypothesis makes each edge group almost malnormal in
+`G`: an infinite subgroup of `G_e ∩ gG_eg⁻¹` with `ge ≠ e` fixes the edges `e` and `ge` of the
+Bass–Serre tree and the path between them, hence two distinct darts of that path with a common
+target, whose stabilizers meet in a finite group. Route (Hsu–Wise's proof):
 
 - edge groups are hyperbolic (GromovHyperbolicGroups §8.1); the separability hypothesis makes
   them residually finite and, with finitely many conjugacy classes of finite subgroups
@@ -1864,16 +1912,19 @@ Layers 2, 4, 6, 7 and 8; RightAngledArtinGroupsAndSpecialCubeComplexes §§4.4, 
 
 ### 10.1 Malnormal amalgams of free groups
 
-Prove (Hsu–Wise 2015, Corollary B): an amalgam `F₁ ∗_M F₂` of finitely generated free groups along
-a finitely generated subgroup `M` malnormal in both factors acts properly and cocompactly on a
-CAT(0) cube complex and is virtually compact special. Route: finitely generated subgroups of free
-groups are quasiconvex; `M` malnormal in each factor is malnormal in `G` (7.7), which is
-hyperbolic (GromovHyperbolicGroups §11.5); `M` is quasiconvex in `G`
-(GromovHyperbolicGroups §11.6); free groups are virtually compact special; 8.9 and 9.1. Prove the
-HNN analogue `F ∗_M`
-with `M` and its image conjugately separated, and Hsu–Wise 2015, Corollary C: a hyperbolic
-amalgam or HNN extension of groups acting properly and cocompactly on CAT(0) cube complexes along
-a malnormal infinite cyclic subgroup acts properly and cocompactly on a CAT(0) cube complex.
+Prove `Splitting.exists_cubeComplex_and_isVirtuallyConvexInRAAG_of_free` (Hsu–Wise 2015,
+Corollary B): an amalgam `F₁ ∗_M F₂` of finitely generated free groups along a finitely generated
+subgroup `M` malnormal in both factors acts properly and cocompactly on a CAT(0) cube complex and
+is virtually compact special. In the Lean statement the amalgam is a splitting whose quotient
+graph has two vertices and one geometric edge. Route: finitely generated subgroups of free groups
+are quasiconvex; `M` malnormal in each factor is malnormal in `G` (7.7), which is hyperbolic
+(GromovHyperbolicGroups §11.5); `M` is quasiconvex in `G` (GromovHyperbolicGroups §11.6); free
+groups are virtually compact special; 8.9 and 9.1. Prove the HNN analogue `F ∗_M` with `M` and its
+image conjugately separated, and `Splitting.exists_cubeComplex_of_isCyclic` (Hsu–Wise 2015,
+Corollary C): a hyperbolic amalgam or HNN extension, that is, a splitting with one geometric edge
+in its quotient graph, of groups acting properly and cocompactly on CAT(0) cube complexes along
+an infinite cyclic subgroup malnormal in `G` acts properly and cocompactly on a CAT(0) cube
+complex.
 Route for Corollary C: 8.8, whose hypotheses hold: infinite cyclic subgroups of hyperbolic groups
 are quasiconvex (GromovHyperbolicGroups §6.1); the collection at a vertex is `{C}` or `{C, tCt⁻¹}`,
 almost malnormal since `C` is malnormal in `G`; the extension property is the cyclic case of 8.7;
@@ -1947,15 +1998,10 @@ ResidualFinitenessAndSubgroupSeparability Layers 1, 3, 7 and 9.
   also in the form for hyperbolic virtually torsion-free groups with separable edge groups used in
   the proofs of AGM Theorem 10.2 and Agol 2013, Theorem A.42), fully `P`-elliptic hierarchies
   (Layer 5: AGM Definition 3.31, Lemma 3.32 and Theorem 3.33), the class QVH of Agol and AGM, its
-  agreement with Wise's class on hyperbolic groups, Agol's Lemma 2.8 and AGM Lemma 10.6 (6.4,
-  6.5), the malnormal special combination
-  theorem and the malnormal quasiconvex hierarchy theorem in AGM's forms (9.1, 9.2: AGM Theorems
-  6.1 and 6.2), and the Haglund–Wise combination theorem with torsion (7.8).
-- VirtualFibering and VirtualPropertiesOfThreeManifoldGroups use the virtual compact specialness
-  of hyperbolic groups with malnormal quasiconvex hierarchies (9.2, 9.3), and the hyperplane
-  hierarchy of special cube complexes (6.2).
-- SurfaceSubgroupsOfHyperbolicThreeManifolds uses Layer 1 and 2.3 for hierarchies of surfaces and
-  the language of quasiconvex hierarchies.
+  agreement with weak QVH on hyperbolic groups, Agol's Lemma 2.8 and AGM Lemma 10.6 (6.4, 6.5),
+  the malnormal special combination theorem and the malnormal quasiconvex hierarchy theorem in
+  AGM's forms (9.1, 9.2: AGM Theorems 6.1 and 6.2), and the Haglund–Wise combination theorem with
+  torsion (7.8).
 
 ## Scope and ownership
 
@@ -1964,18 +2010,22 @@ hierarchies of spaces and of groups (Layer 1); splittings and hierarchies of gro
 terminal groups and refinement to one-edge splittings (Layer 2); induced hierarchies (Layer 3);
 quasiconvex, malnormal and locally almost malnormal hierarchies, the finite generation of vertex
 groups, Haglund–Wise's Lemma 9.1 and AGM Proposition 3.27, Corollary 3.29 and Theorem 3.30
-(Layer 4); fully `P`-elliptic hierarchies and AGM Lemma 3.32 and Theorem 3.33 (Layer 5); cutting
-and gluing NPC cube complexes along hyperplanes, the hyperplane hierarchy of a special cube
-complex, hyperbolicity of quasiconvex almost malnormal hierarchies, the class QVH, Agol's Lemma
-2.8, AGM Lemma 10.6, and the hyperbolic case of the Bigdely–Wise quasiconvexity criterion with
-its fine-graph combination (Layer 6); the Haglund–Wise combination theorem of 2012, with wall
+(Layer 4); fully `P`-elliptic hierarchies and AGM Lemma 3.32 and Theorem 3.33 (Layer 5); cutting and
+gluing NPC cube complexes along hyperplanes, the hyperplane hierarchy of a special cube complex,
+hyperbolicity of quasiconvex almost malnormal hierarchies, the class QVH and weak QVH, Agol's Lemma
+2.8, AGM Lemma 10.6, and the hyperbolic case of the Bigdely–Wise quasiconvexity criterion with its
+fine-graph combination (Layer 6); the Haglund–Wise combination theorem of 2012, with wall
 projections, elevations, virtually connected intersections and Theorem 9.2 (Layer 7); the Hsu–Wise
 cubulation in the hyperbolic case, with topological wallspaces, the divergence lemma, turns,
-collared wallspaces and recubulation, trees of wallspaces, the extension property through
-Wise's quasiconvex extension theorem, and the structure of the cube complex of a splitting
-(Layer 8); the malnormal special combination theorem and Wise's malnormal quasiconvex
-hierarchy theorem and class MQH (Layer 9); amalgams of free groups along malnormal subgroups and
-hyperbolic lattices with many totally geodesic hyperplanes (Layer 10).
+collared wallspaces and recubulation, trees of wallspaces, the extension property through Wise's
+quasiconvex extension theorem, and the structure of the cube complex of a splitting (Layer 8); the
+malnormal special combination theorem and Wise's malnormal quasiconvex hierarchy theorem and class
+MQH (Layer 9); amalgams of free groups along malnormal subgroups and hyperbolic lattices with many
+totally geodesic hyperplanes (Layer 10).
+
+Section 6.6, the case `∅ ⊆ P` of Martínez-Pedroza's theorem on nested peripheral structures for a
+hyperbolic group, belongs to RelativelyHyperbolicGroupsAndDehnFilling Layer 6, which owns that
+theorem and uses it in the route of its §6.3 without stating it; 6.7 needs it.
 
 Stated elsewhere and used here, not restated:
 
@@ -1987,8 +2037,8 @@ Stated elsewhere and used here, not restated:
 - hyperbolic groups, quasiconvexity, height and width, the double coset bound, the
   Bestvina–Feighn combination theorem, malnormal amalgams and quasiconvexity of vertex groups:
   GromovHyperbolicGroups and CoarseGeometryOfGroupsDictionary;
-- relatively hyperbolic pairs and Hruska–Wise's Theorem 9.3 in its relative form:
-  RelativelyHyperbolicGroupsAndDehnFilling (§§2.1, 5.2, 7.3);
+- relatively hyperbolic pairs, relative quasiconvexity and Hruska–Wise's Theorem 9.3 in its
+  relative form: RelativelyHyperbolicGroupsAndDehnFilling (§§2.1, 5.2, 6.1, 6.3, 7.3);
 - cube complexes, hyperplanes, special cube complexes and special groups:
   PolyhedralAndCubicalComplexesDictionary; CAT(0) cube complexes, wallspaces, Sageev's
   construction, the Bergeron–Wise criterion and convex cores: CATZeroCubeComplexes; metric gluing
@@ -2022,12 +2072,15 @@ hierarchy theorem.
 - `Mathlib/Algebra/Group/Subgroup/*`, `Mathlib/GroupTheory/Index.lean`: `Subgroup.FiniteIndex`,
   `Subgroup.Normal`, `Subgroup.subgroupOf`, `Subgroup.relIndex`, `Subgroup.map`; Layers 2 to 6
   and the Lean statements.
-- `Mathlib/GroupTheory/GroupAction/Basic.lean`: `MulAction.stabilizer`; 2.1.
+- `Mathlib/GroupTheory/GroupAction/Defs.lean`: `MulAction.stabilizer`; 2.1, 6.7, 10.1.
 - `Mathlib/Algebra/Group/End.lean` (`MulAut.conj`); conjugate subgroups in 2.2, 3.2, 4.4.
 - `Mathlib/Algebra/Group/Monoid.lean` (`IsMulTorsionFree`); 4.3, 6.5.
-- `Mathlib/Geometry/Group/WordMetric.lean`: `Group.Generators`, `Group.Generators.wordLength`,
-  `Group.Generators.normedGroup`; through the copied `IsUndistorted` and `IsHyperbolicGroup`.
-- `Mathlib/GroupTheory/Finiteness.lean` (`Group.FG`); 4.1.
+- `Mathlib/GroupTheory/Generators.lean` (`Group.Generators`),
+  `Mathlib/Geometry/Group/WordMetric.lean` (`Group.Generators.wordLength`,
+  `Group.Generators.normedGroup`); through the copied `IsUndistorted` and `IsHyperbolicGroup`.
+- `Mathlib/GroupTheory/Finiteness.lean` (`Group.FG`, `Subgroup.FG`); 4.1, 10.1.
+- `Mathlib/GroupTheory/FreeGroup/Basic.lean` (`FreeGroup`),
+  `Mathlib/Algebra/Group/DivInvMonoid.lean` (`IsCyclic`); 10.1.
 - `Mathlib/GroupTheory/PresentedGroup.lean`, `Mathlib/Combinatorics/SimpleGraph/Cayley.lean`:
   `PresentedGroup`, `SimpleGraph.mulCayley`; through the copied `IsVirtuallyConvexInRAAG`.
 - `Mathlib/Topology/Homotopy/Equiv.lean` (`ContinuousMap.HomotopyEquiv`); 1.1.
@@ -2057,6 +2110,7 @@ hierarchy theorem.
 - `TauCeti/Combinatorics/Graph/Serre/Basic.lean`,
   `TauCeti/Combinatorics/Graph/Serre/SpanningTree.lean`:
   `TauCeti.SerreGraph`, `TauCeti.SerreGraph.SpanningTree`; Conventions.
+- `TauCeti/Combinatorics/Graph/Serre/Convex/Basic.lean`: `TauCeti.SerreGraph.IsConvex`; 6.7.
 - `TauCeti/GroupTheory/TrivialIntersection.lean`: `TauCeti.IsTISubgroup`; 4.1, 4.3, 4.4, 9.1.
 
 ### From TauCetiRoadmap.GraphsOfSpaces
@@ -2102,21 +2156,21 @@ hierarchy theorem.
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
 - Hyperbolic groups and quasiconvex subgroups (§§4.1, 4.2), through `IsHyperbolicWith`,
-  `IsHyperbolicWithGenerators` and `IsHyperbolicGroup` as copied in GromovHyperbolicGroups.
-- Fine graphs and the graph form of relative hyperbolicity (§§6.1, 6.2); 6.6.
+  `IsHyperbolicWithGenerators` and `IsHyperbolicGroup` as copied in GromovHyperbolicGroups; 6.6.
+- Fine graphs and the graph form of relative hyperbolicity (§§6.1, 6.2); 6.7.
 
 ### From TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling
 
-- Relatively hyperbolic pairs (§2.1) and the absolute case (§5.2); 5.3, 6.6.
-- Osin's relative quasiconvexity (§6.1), and the hyperbolic case of relative quasiconvexity,
-  including Martínez-Pedroza's theorem on nested structures, MP12 Theorem 1.1 (§6.3); 6.6.
+- Relatively hyperbolic pairs (§2.1) and the absolute case (§5.2); 5.3, 6.6, 6.7.
+- Osin's relative quasiconvexity, with its form for the empty structure (§6.1); 6.6, 6.7.
+  Quasiconvex subgroups of a hyperbolic group are relatively quasiconvex (§6.3, first item); 6.7.
 - Hruska–Wise 2009, Theorem 9.3 (§7.3), whose case without peripheral subgroups is Haglund–Wise
   2012, Lemma 9.1, proved directly in 4.3; cited there, not needed.
 
 ### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
-- The profinite topology and separability, `profiniteTopology`, `IsSeparable`,
-  `Subgroup.IsSeparable`; preimages and intersections of separable subgroups (§§1.1, 1.2); 4.3,
+- The profinite topology and separability, `profiniteTopology`, `IsSeparable`; preimages and
+  intersections of separable subgroups (§§1.1, 1.2); 4.3,
   8.3, 8.4, 8.7, 10.2.
 - Residual finiteness (§1.3); 8.8. Separability across finite index (§2.2); 9.1.
 - Malcev's theorem (§3.2) and Selberg's lemma (§3.3); 10.2.
@@ -2166,13 +2220,14 @@ hierarchy theorem.
 
 ## References
 
-- I. Agol, D. Groves and J. F. Manning, *The virtual Haken conjecture*, with an appendix,
-  Documenta Math. 18 (2013), 1045–1087; arXiv:1204.2810. The appendix and Section 2 (Definition
-  2.6, Theorem 2.7, Lemma 2.8, Theorem A.42) are cited as Agol 2013.
+- I. Agol, *The virtual Haken conjecture*, with an appendix by I. Agol, D. Groves and J. F.
+  Manning, Documenta Math. 18 (2013), 1045–1087; arXiv:1204.2810. Cited as Agol 2013, with the
+  statement numbers of arXiv:1204.2810v1 (Definition 2.6, Lemma 2.8, Theorem A.42), which differ
+  from those of the published version.
 - I. Agol, D. Groves and J. F. Manning, *An alternate proof of Wise's malnormal special quotient
-  theorem*, Forum Math. Pi 4 (2016), e1; arXiv:1405.0726. Cited as AGM; Section 3 (Definitions
-  3.1–3.31, Proposition 3.18 to Theorem 3.33), Section 6 (Theorems 6.1, 6.2, Remark 6.4) and
-  Section 10 (Definition 10.1, Theorem 10.2, Lemma 10.6).
+  theorem*, Forum Math. Pi 4 (2016), e1; arXiv:1405.0726. Cited as AGM; Theorem 2.6, Section 3
+  (Definitions 3.1–3.31, Proposition 3.18 to Theorem 3.33), Section 6 (Theorems 6.1, 6.2, Remark
+  6.4) and Section 10 (Definition 10.1, Theorem 10.2, Lemma 10.6).
 - F. Haglund and D. T. Wise, *A combination theorem for special cube complexes*, Ann. of Math.
   176 (2012), 1427–1482; statement numbers of the 2011 preprint.
 - F. Haglund and D. T. Wise, *Special cube complexes*, Geom. Funct. Anal. 17 (2008), 1551–1620.
@@ -2198,6 +2253,9 @@ hierarchy theorem.
   Corollary 1.6, Theorem 2.6, Theorems 4.12 and 4.13).
 - E. Martínez-Pedroza and D. T. Wise, *Relative quasiconvexity using fine hyperbolic graphs*,
   Algebr. Geom. Topol. 11 (2011), 477–501.
+- E. Martínez-Pedroza, *On quasiconvexity and relatively hyperbolic structures on groups*, Geom.
+  Dedicata 157 (2012), 269–290; arXiv:0811.2384 (Theorem 1.1, numbering of arXiv version 4). Cited
+  as Martínez-Pedroza 2012.
 - G. C. Hruska and D. T. Wise, *Finiteness properties of cubulated groups*, Compositio Math. 150
   (2014), 453–506 (Theorem 7.12, cited by Hsu–Wise for sparse cubulation).
 - M. Sageev and D. T. Wise, *Cores for quasiconvex actions*, Proc. Amer. Math. Soc. 143 (2015),

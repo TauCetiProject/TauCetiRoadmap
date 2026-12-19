@@ -1,14 +1,14 @@
 import Mathlib
+import TauCeti.Combinatorics.Graph.Serre.Convex.Basic
 import TauCeti.GroupTheory.GTree.Basic
 import TauCeti.GroupTheory.TrivialIntersection
 
 /-!
 # Cubical hierarchies and combination theorems: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states some of the
-roadmap's headline theorems that are statable at the pinned Mathlib and Tau Ceti, each with
-`sorry`, together with the definitions they need; every definition has a real body. It is not an
-exhaustive checklist of the README's targets.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems that are statable at the pinned Mathlib and Tau Ceti, each with `sorry`, together
+with the definitions they need; every definition has a real body.
 
 A graph of groups structure on a subgroup `H` of `G` (README 2.1) is a `Splitting G H`: an action
 of `H` without inversions on a tree (Tau Ceti's `TauCeti.GTree`) with finitely many orbits of
@@ -22,31 +22,40 @@ each vertex group. Hierarchies of groups are faithful by construction.
 The vocabulary of other roadmaps is copied verbatim into the marked sections below, each with a
 docstring naming its owner, and is owned there:
 
-* `relators`, `RightAngledArtinGroup` and `of` from RightAngledArtinGroups (TauCetiRoadmap PR
-  #6806);
+* `relators`, `RightAngledArtinGroup` and `of` from RightAngledArtinGroups;
 * cube complexes, nonpositive curvature and CAT(0) cube complexes from
-  PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), and cubical actions,
-  intervals and convex sets of graphs from CATZeroCubeComplexes (TauCetiRoadmap PR #7208), as
-  copied there;
-* the profinite topology and separability from ResidualFinitenessAndSubgroupSeparability
-  (TauCetiRoadmap PR #7164); in the body of `Subgroup.IsSeparable` only the namespace of the
-  referenced `IsSeparable` is changed;
-* hyperbolicity from CoarseGeometryOfGroupsDictionary as copied in GromovHyperbolicGroups
-  (TauCetiRoadmap PR #7168), and undistorted and almost malnormal subgroups from
-  GromovHyperbolicGroups;
+  PolyhedralAndCubicalComplexesDictionary, and cubical actions, intervals and convex sets of graphs
+  from CATZeroCubeComplexes, as copied there;
+* the profinite topology and separability from ResidualFinitenessAndSubgroupSeparability; a
+  subgroup is separable when its carrier is, and the statements below say so through
+  `IsSeparable (H : Set G)`;
+* hyperbolicity from CoarseGeometryOfGroupsDictionary as copied in GromovHyperbolicGroups, and
+  undistorted and almost malnormal subgroups from GromovHyperbolicGroups;
 * `cayleyGraph`, `IsConvexSubgroup` and `IsVirtuallyConvexInRAAG` from
-  RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239).
+  RightAngledArtinGroupsAndSpecialCubeComplexes.
 
 Malnormal subgroups are Tau Ceti's `TauCeti.IsTISubgroup`. Virtually compact special groups are
 stated through RightAngledArtinGroupsAndSpecialCubeComplexes's stand-in `IsVirtuallyConvexInRAAG`
 (equivalent by its §4.4). In a hyperbolic group quasiconvex subgroups are the undistorted ones
-(GromovHyperbolicGroups §8.1), so quasiconvexity is stated as `IsUndistorted`. Hyperplanes of cube
-complexes have no Lean form in the copied vocabulary, so the Haglund–Wise theorems of README
-Layer 7, stated for cube complexes and their hyperplanes, appear here only through their
-group-theoretic consequences in Layers 8 and 9; graphs and hierarchies of spaces (README Layer 1)
-are stated in the README against GraphsOfSpaces and are not repeated here.
--/
+(GromovHyperbolicGroups §8.1), so quasiconvexity is stated as `IsUndistorted`. A relatively
+hyperbolic structure `(G, P)` on a hyperbolic group is stated in its equivalent form
+(RelativelyHyperbolicGroupsAndDehnFilling §5.2): a finite almost malnormal family of quasiconvex
+subgroups.
 
+Two headline theorems are not statable at the pins:
+
+* the Haglund–Wise combination theorem (README 7.7), with its form for actions with torsion (7.8)
+  and its consequence that a compact nonpositively curved cube complex with hyperbolic fundamental
+  group and separable hyperplane subgroups is virtually special (7.9): hyperplanes of cube
+  complexes, their carriers and the complex cut along a hyperplane have no Lean form in the copied
+  vocabulary; their group-theoretic consequences appear here through Layers 8 to 10;
+* the cubulation of uniform lattices in `Isom(ℍⁿ)` with many totally geodesic hyperplanes
+  (README 10.2): neither pinned library has hyperbolic `n`-space, its isometry group or its totally
+  geodesic hyperplanes.
+
+Graphs and hierarchies of spaces (README Layer 1) are stated in the README against GraphsOfSpaces
+and are not repeated here.
+-/
 noncomputable section
 
 open Set Metric Topology
@@ -59,7 +68,7 @@ namespace TauCetiRoadmap.CubicalHierarchiesAndCombination
 /-! ## Copied from RightAngledArtinGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroups (TauCetiRoadmap PR #6806), §1.1, and are owned there. -/
+RightAngledArtinGroups, §1.1, and are owned there. -/
 
 section RightAngledArtinGroups
 
@@ -84,8 +93,8 @@ end RightAngledArtinGroups
 /-! ## Copied from PolyhedralAndCubicalComplexesDictionary and CATZeroCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-CATZeroCubeComplexes (TauCetiRoadmap PR #7208). Those up to `IsCAT0` are owned by
-PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), §§4.1, 5.2, 6.3, 7.1 and 7.2,
+CATZeroCubeComplexes. Those up to `IsCAT0` are owned by
+PolyhedralAndCubicalComplexesDictionary, §§4.1, 5.2, 6.3, 7.1 and 7.2,
 and the cubical actions, `interval` and `IsConvexSet` by CATZeroCubeComplexes (its Conventions
 and §1.1). The section references in their docstrings are to the owners' READMEs. -/
 
@@ -259,9 +268,8 @@ end CubeComplexes
 
 /-! ## Copied from ResidualFinitenessAndSubgroupSeparability
 
-The definitions in this section are copied from the `Suggested.lean` of
-ResidualFinitenessAndSubgroupSeparability (TauCetiRoadmap PR #7164), §§1.1 and 1.2, and are
-owned there. -/
+The definitions in this section are copied verbatim from the `Suggested.lean` of
+ResidualFinitenessAndSubgroupSeparability, §§1.1 and 1.2, and are owned there. -/
 
 section ResidualFinitenessAndSubgroupSeparability
 
@@ -278,17 +286,12 @@ def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
 closed in the profinite topology. -/
 def IsSeparable (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability 1.2 (copied, with the namespace of `IsSeparable` in
-the body changed to this file's): a subgroup is separable when its carrier is. -/
-def _root_.Subgroup.IsSeparable (H : Subgroup G) : Prop :=
-  TauCetiRoadmap.CubicalHierarchiesAndCombination.IsSeparable (H : Set G)
-
 end ResidualFinitenessAndSubgroupSeparability
 
 /-! ## Copied from GromovHyperbolicGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-GromovHyperbolicGroups (TauCetiRoadmap PR #7168). The first three are owned by
+GromovHyperbolicGroups. The first three are owned by
 CoarseGeometryOfGroupsDictionary, as their docstrings say; `IsUndistorted` and
 `IsAlmostMalnormal` are owned by GromovHyperbolicGroups (§§1.5, 9.1). -/
 
@@ -328,7 +331,7 @@ end GromovHyperbolicGroups
 /-! ## Copied from RightAngledArtinGroupsAndSpecialCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239), its Conventions and
+RightAngledArtinGroupsAndSpecialCubeComplexes, its Conventions and
 §§1.1, 1.4 and 4.4, and are owned there. The section references in their docstrings are to that
 README. -/
 
@@ -460,16 +463,46 @@ def IsLocallyAlmostMalnormal : {H : Subgroup G} → Hierarchy G H → Prop
       (∀ e, CubicalHierarchiesAndCombination.IsAlmostMalnormal ((S.edgeSubgroup e).subgroupOf H)) ∧
         ∀ b, (sub b).IsLocallyAlmostMalnormal
 
+/-- README 5.1 (AGM, Definition 3.31): the hierarchy is fully `P`-elliptic for the family `P`. At
+the splitting of each group `L` of the hierarchy, every `G`-conjugate of a member of `P` contained
+in `L` fixes a vertex of the tree of the splitting (`P`-ellipticity), and every `G`-conjugate of a
+member of `P` meets each edge group of the splitting in a finite group or lies in it. -/
+def IsFullyElliptic {ι : Type*} (P : ι → Subgroup G) : {H : Subgroup G} → Hierarchy G H → Prop
+  | _, leaf _ => True
+  | H, node S sub =>
+      (∀ i (g : G), (P i).map (MulAut.conj g).toMonoidHom ≤ H →
+        S.tree.IsEllipticSubgroup (((P i).map (MulAut.conj g).toMonoidHom).subgroupOf H)) ∧
+      (∀ i (g : G) (e : S.tree.E),
+        Finite ↥((P i).map (MulAut.conj g).toMonoidHom ⊓ S.edgeSubgroup e) ∨
+          (P i).map (MulAut.conj g).toMonoidHom ≤ S.edgeSubgroup e) ∧
+      ∀ b, (sub b).IsFullyElliptic P
+
 end Hierarchy
 
+/-- README 6.7 (Bigdely–Wise 2013, Definition 0.1, for hyperbolic vertex groups): `K` is tamely
+generated with respect to the splitting `S` of `G`. It preserves a nonempty convex set `T'` of
+vertices of the tree, the vertex set of a subtree, with finitely many `K`-orbits of vertices and
+of darts joining two of its vertices, and for each vertex `w ∈ T'` the stabilizer `K_w` is
+undistorted (for hyperbolic vertex groups, quasiconvex) in the stabilizer `G_w`. -/
+def Splitting.IsTamelyGenerated (S : Splitting G ⊤) (K : Subgroup G) : Prop :=
+  ∃ T' : Set S.tree.V, T'.Nonempty ∧ S.tree.IsConvex T' ∧
+    (∀ g : (⊤ : Subgroup G), (g : G) ∈ K → ∀ v ∈ T', g • v ∈ T') ∧
+    (∃ F : Finset S.tree.V, ∀ v ∈ T', ∃ g : (⊤ : Subgroup G), (g : G) ∈ K ∧ ∃ w ∈ F, v = g • w) ∧
+    (∃ F : Finset S.tree.E, ∀ e : S.tree.E, S.tree.src e ∈ T' → S.tree.tgt e ∈ T' →
+      ∃ g : (⊤ : Subgroup G), (g : G) ∈ K ∧ ∃ d ∈ F, e = g • d) ∧
+    ∀ w ∈ T', IsUndistorted ((K ⊓ (MulAction.stabilizer (⊤ : Subgroup G) w).map
+      (⊤ : Subgroup G).subtype).subgroupOf
+        ((MulAction.stabilizer (⊤ : Subgroup G) w).map (⊤ : Subgroup G).subtype))
+
 variable (G) in
-/-- README 6.4: the class QVH (Agol 2013, Definition 2.6; AGM, Definition 10.1), relative to an
-ambient group: the smallest family of hyperbolic subgroups of `G` that contains the trivial group,
-contains `H` whenever `H` is hyperbolic and splits as a finite graph of groups with vertex groups
-in the family and edge groups undistorted in `H`, and contains every hyperbolic subgroup
-containing a member of the family with finite index. Every derivation of membership stays among
-subgroups, so `IsQVH G ⊤` is membership of `G` in Agol's class. Wise's class (`IsWiseQVH`) drops
-the hyperbolicity requirements; the two agree on hyperbolic groups (`isQVH_iff_isWiseQVH`). -/
+/-- README 6.4: the class QVH (Agol 2013, Definition 2.6; AGM, Definition 10.1, both citing Wise,
+Definition 11.5), relative to an ambient group: the smallest family of hyperbolic subgroups of `G`
+that contains the trivial group, contains `H` whenever `H` is hyperbolic and splits as a finite
+graph of groups with vertex groups in the family and edge groups undistorted in `H`, and contains
+every hyperbolic subgroup containing a member of the family with finite index. Every derivation of
+membership stays among subgroups, so `IsQVH G ⊤` is membership of `G` in QVH. The weak class
+(`IsWeakQVH`) drops the hyperbolicity requirements; the two agree on hyperbolic groups
+(`isQVH_iff_isWeakQVH`). -/
 inductive IsQVH : Subgroup G → Prop
   /-- The trivial group. -/
   | bot : IsQVH ⊥
@@ -482,18 +515,19 @@ inductive IsQVH : Subgroup G → Prop
       (hidx : H.relIndex H' ≠ 0) (h : IsQVH H) : IsQVH H'
 
 variable (G) in
-/-- README 6.4: Wise's class QVH (Wise, Definition 11.5), relative to an ambient group: as `IsQVH`
-without the requirement that the groups be hyperbolic. It contains `ℤ²`. -/
-inductive IsWiseQVH : Subgroup G → Prop
+/-- README 6.4: the weak class QVH, this roadmap's variant, relative to an ambient group: the
+smallest family of subgroups of `G` closed under the operations defining `IsQVH`, without the
+requirement that its members be hyperbolic. It contains `ℤ²`. -/
+inductive IsWeakQVH : Subgroup G → Prop
   /-- The trivial group. -/
-  | bot : IsWiseQVH ⊥
+  | bot : IsWeakQVH ⊥
   /-- A group splitting over undistorted edge groups with vertex groups in the class. -/
   | split {H : Subgroup G} (S : Splitting G H)
       (hS : ∀ e, IsUndistorted ((S.edgeSubgroup e).subgroupOf H))
-      (hv : ∀ b, IsWiseQVH (S.vertexSubgroup b)) : IsWiseQVH H
+      (hv : ∀ b, IsWeakQVH (S.vertexSubgroup b)) : IsWeakQVH H
   /-- A group containing a member of the class with finite index. -/
-  | of_le {H H' : Subgroup G} (hle : H ≤ H') (hidx : H.relIndex H' ≠ 0) (h : IsWiseQVH H) :
-      IsWiseQVH H'
+  | of_le {H H' : Subgroup G} (hle : H ≤ H') (hidx : H.relIndex H' ≠ 0) (h : IsWeakQVH H) :
+      IsWeakQVH H'
 
 end Definitions
 
@@ -504,8 +538,9 @@ section Layer2to4
 variable {G : Type u} [Group G]
 
 /-- README 3.2 (AGM, Corollary 3.19): a hierarchy of `G` induces a hierarchy of each normal
-subgroup of finite index `G₀`, whose edge and terminal groups are the intersections with `G₀` of
-conjugates of those of the given hierarchy. -/
+subgroup of finite index `G₀`, each of whose edge groups and terminal groups is the intersection
+with `G₀` of a conjugate of an edge group, respectively a terminal group, of the given hierarchy.
+The length and the groups at each level, which README 3.2 also describes, are not recorded. -/
 theorem Hierarchy.exists_induced (𝓗 : Hierarchy G ⊤) (G₀ : Subgroup G) [G₀.Normal]
     [G₀.FiniteIndex] :
     ∃ 𝓗₀ : Hierarchy G₀ ⊤,
@@ -524,7 +559,7 @@ theorem Hierarchy.IsQuasiconvex.isUndistorted {𝓗 : Hierarchy G ⊤} (h𝓗 : 
 /-- README 4.3 (Haglund–Wise 2012, Lemma 9.1): a separable quasiconvex subgroup of a hyperbolic
 group is almost malnormal in some finite-index subgroup containing it. -/
 theorem exists_finiteIndex_isAlmostMalnormal_subgroupOf [IsHyperbolicGroup G] {H : Subgroup G}
-    (hH : IsUndistorted H) (hsep : H.IsSeparable) :
+    (hH : IsUndistorted H) (hsep : IsSeparable (H : Set G)) :
     ∃ K : Subgroup G, K.FiniteIndex ∧ H ≤ K ∧ IsAlmostMalnormal (H.subgroupOf K) := by
   sorry
 
@@ -532,7 +567,7 @@ theorem exists_finiteIndex_isAlmostMalnormal_subgroupOf [IsHyperbolicGroup G] {H
 quasiconvex subgroup is virtually malnormal. -/
 theorem exists_finiteIndex_isTISubgroup_subgroupOf [IsHyperbolicGroup G]
     (hG : IsVirtuallyTorsionFree G) {H : Subgroup G} (hH : IsUndistorted H)
-    (hsep : H.IsSeparable) :
+    (hsep : IsSeparable (H : Set G)) :
     ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧ TauCeti.IsTISubgroup (H.subgroupOf G₀) := by
   sorry
 
@@ -550,7 +585,7 @@ for every finite-index `G' ≤ G₀`, the intersection with `G'` of every conjug
 is malnormal in `G'`. -/
 theorem Hierarchy.exists_isTISubgroup_induced [IsHyperbolicGroup G]
     (hG : IsVirtuallyTorsionFree G) (𝓗 : Hierarchy G ⊤) (h𝓗 : 𝓗.IsQuasiconvex)
-    (hsep : ∀ K ∈ 𝓗.edgeSubgroups, K.IsSeparable) :
+    (hsep : ∀ K ∈ 𝓗.edgeSubgroups, IsSeparable (K : Set G)) :
     ∃ G₀ : Subgroup G, G₀.Normal ∧ G₀.FiniteIndex ∧
       ∀ G' : Subgroup G, G' ≤ G₀ → G'.FiniteIndex → ∀ K ∈ 𝓗.edgeSubgroups, ∀ g : G,
         TauCeti.IsTISubgroup ((K.map (MulAut.conj g).toMonoidHom).subgroupOf G') := by
@@ -570,7 +605,44 @@ theorem IsVirtuallyConvexInRAAG.exists_isTISubgroup_induced [IsHyperbolicGroup G
 
 end Layer2to4
 
-/-! ## Layer 6: hyperbolicity of hierarchies, QVH and virtual torsion-freeness -/
+/-! ## Layer 5: fully P-elliptic hierarchies -/
+
+section Layer5
+
+variable {G : Type u} [Group G]
+
+/-- README 5.3 (AGM, Theorem 3.33): let `G` be hyperbolic and virtually compact special and `P` a
+finite family of subgroups with `(G, P)` relatively hyperbolic, in the form
+RelativelyHyperbolicGroupsAndDehnFilling §5.2 gives it for hyperbolic `G`: the members are
+quasiconvex and form an almost malnormal collection. If `G` has a quasiconvex fully `P`-elliptic
+hierarchy terminating in `P`, there is a normal subgroup of finite index `G₀` such that every
+normal finite-index `G' ≤ G₀` has a hierarchy, each of whose edge groups is the intersection with
+`G'` of a conjugate of an edge group of the given one (as the induced hierarchy's are), which is
+quasiconvex, malnormal, fully elliptic for the family `P'` of the groups `gPg⁻¹ ∩ G'` and
+terminates in `P'`. -/
+theorem IsVirtuallyConvexInRAAG.exists_isFullyElliptic_induced [IsHyperbolicGroup G]
+    (hG : IsVirtuallyConvexInRAAG G) {ι : Type*} [Finite ι] (P : ι → Subgroup G)
+    (hPq : ∀ i, IsUndistorted (P i))
+    (hPm : ∀ i j (g : G), (i ≠ j ∨ g ∉ P i) →
+      Finite ↥(P i ⊓ (P j).map (MulAut.conj g).toMonoidHom))
+    (𝓗 : Hierarchy G ⊤) (hqc : 𝓗.IsQuasiconvex) (hell : 𝓗.IsFullyElliptic P)
+    (hterm : 𝓗.TerminatesIn (Set.range P)) :
+    ∃ G₀ : Subgroup G, G₀.Normal ∧ G₀.FiniteIndex ∧
+      ∀ G' : Subgroup G, G' ≤ G₀ → G'.Normal → G'.FiniteIndex →
+        ∃ 𝓗' : Hierarchy G' ⊤,
+          (∀ K' ∈ 𝓗'.edgeSubgroups, ∃ K ∈ 𝓗.edgeSubgroups, ∃ g : G,
+            K' = (K.map (MulAut.conj g).toMonoidHom).subgroupOf G') ∧
+          𝓗'.IsQuasiconvex ∧ 𝓗'.IsMalnormal ∧
+          𝓗'.IsFullyElliptic
+            (fun x : ι × G => ((P x.1).map (MulAut.conj x.2).toMonoidHom).subgroupOf G') ∧
+          𝓗'.TerminatesIn (Set.range
+            fun x : ι × G => ((P x.1).map (MulAut.conj x.2).toMonoidHom).subgroupOf G') := by
+  sorry
+
+end Layer5
+
+/-! ## Layer 6: hyperbolicity of hierarchies, QVH, virtual torsion-freeness and quasiconvexity in
+splittings -/
 
 section Layer6
 
@@ -590,14 +662,27 @@ theorem Splitting.isVirtuallyTorsionFree (S : Splitting G ⊤)
     (hV : ∀ b, IsVirtuallyTorsionFree (S.vertexSubgroup b)) : IsVirtuallyTorsionFree G := by
   sorry
 
-/-- README 6.4: on hyperbolic groups Agol's class QVH and Wise's agree. -/
-theorem isQVH_iff_isWiseQVH [IsHyperbolicGroup G] : IsQVH G ⊤ ↔ IsWiseQVH G ⊤ := by
+/-- README 6.4: a hyperbolic group is in QVH exactly when it is in the weak class, built by the
+same operations without requiring hyperbolicity at the intermediate steps. -/
+theorem isQVH_iff_isWeakQVH [IsHyperbolicGroup G] : IsQVH G ⊤ ↔ IsWeakQVH G ⊤ := by
   sorry
 
 /-- README 6.4 (Agol 2013, Lemma 2.8): an extension of a group in QVH by a finite group is in
 QVH. -/
 theorem IsQVH.of_surjective {G' : Type u} [Group G'] (hG : IsQVH G ⊤) (φ : G' →* G)
     (hφ : Function.Surjective φ) (hK : Finite φ.ker) : IsQVH G' ⊤ := by
+  sorry
+
+/-- README 6.7 (Bigdely–Wise 2013, Theorem 4.12, hyperbolic case): let a hyperbolic group split as
+a finite graph of groups with undistorted edge groups, in which distinct darts with a common
+terminal vertex have stabilizers with finite intersection (the edge groups at each vertex form an
+almost malnormal collection in the vertex group). Then every tamely generated subgroup is
+undistorted, that is, quasiconvex. -/
+theorem Splitting.IsTamelyGenerated.isUndistorted [IsHyperbolicGroup G] {S : Splitting G ⊤}
+    (hund : ∀ e, IsUndistorted (S.edgeSubgroup e))
+    (hcoll : ∀ e e' : S.tree.E, S.tree.tgt e = S.tree.tgt e' → e ≠ e' →
+      Finite ↥(S.edgeSubgroup e ⊓ S.edgeSubgroup e'))
+    {K : Subgroup G} (hK : S.IsTamelyGenerated K) : IsUndistorted K := by
   sorry
 
 end Layer6
@@ -609,13 +694,12 @@ section Layer8to9
 variable {G : Type u} [Group G]
 
 /-- README 8.9 (Hsu–Wise 2015, Main Theorem 8.1, hyperbolic case, through README 8.8): a hyperbolic
-group splitting as a finite graph of groups with undistorted almost malnormal edge groups, in which
-distinct darts with a common terminal vertex have stabilizers with finite intersection, and with
-virtually compact special vertex groups, acts properly and cocompactly on a CAT(0) cube
-complex. -/
+group splitting as a finite graph of groups with undistorted edge groups, in which distinct darts
+with a common terminal vertex have stabilizers with finite intersection (which makes each edge
+group almost malnormal in `G`, README 8.8), and with virtually compact special vertex groups, acts
+properly and cocompactly on a CAT(0) cube complex. -/
 theorem Splitting.exists_cubeComplex [IsHyperbolicGroup G] (S : Splitting G ⊤)
     (hund : ∀ e, IsUndistorted (S.edgeSubgroup e))
-    (hmal : ∀ e, IsAlmostMalnormal (S.edgeSubgroup e))
     (hcoll : ∀ e e' : S.tree.E, S.tree.tgt e = S.tree.tgt e' → e ≠ e' →
       Finite ↥(S.edgeSubgroup e ⊓ S.edgeSubgroup e'))
     (hV : ∀ b, IsVirtuallyConvexInRAAG (S.vertexSubgroup b)) :
@@ -667,5 +751,41 @@ theorem Hierarchy.isHyperbolicGroup_and_isVirtuallyConvexInRAAG {𝓗 : Hierarch
   sorry
 
 end Layer8to9
+
+/-! ## Layer 10: examples and applications -/
+
+section Layer10
+
+variable {G : Type u} [Group G]
+
+/-- README 10.1 (Hsu–Wise 2015, Corollary B): an amalgam of two free groups of finite rank along a
+finitely generated subgroup malnormal in both factors, given as a splitting whose quotient graph has
+two vertices and one geometric edge (two darts), acts properly and cocompactly on a CAT(0) cube
+complex and is virtually compact special. -/
+theorem Splitting.exists_cubeComplex_and_isVirtuallyConvexInRAAG_of_free (S : Splitting G ⊤)
+    (hV : Nat.card S.tree.quotient.V = 2) (hE : Nat.card S.tree.quotient.E = 2)
+    (hfree : ∀ b, ∃ n : ℕ, Nonempty (S.vertexSubgroup b ≃* FreeGroup (Fin n)))
+    (hfg : ∀ e, (S.edgeSubgroup e).FG)
+    (hmal : ∀ e, TauCeti.IsTISubgroup ((S.edgeSubgroup e).subgroupOf
+      ((MulAction.stabilizer (⊤ : Subgroup G) (S.tree.tgt e)).map (⊤ : Subgroup G).subtype))) :
+    (∃ (X : CubeComplex.{u}) (ρ : G →* Equiv.Perm X.Space), X.IsCAT0 ∧ X.IsCubicalAction ρ ∧
+      X.IsProperCubicalAction ρ ∧ X.IsCocompactCubicalAction ρ) ∧ IsVirtuallyConvexInRAAG G := by
+  sorry
+
+/-- README 10.1 (Hsu–Wise 2015, Corollary C): a hyperbolic group splitting as an amalgam or an HNN
+extension (a quotient graph with one geometric edge) along an infinite cyclic subgroup malnormal
+in `G`, whose vertex groups act properly and cocompactly on CAT(0) cube complexes, acts properly
+and cocompactly on a CAT(0) cube complex. -/
+theorem Splitting.exists_cubeComplex_of_isCyclic [IsHyperbolicGroup G] (S : Splitting G ⊤)
+    (hE : Nat.card S.tree.quotient.E = 2)
+    (hcyc : ∀ e, IsCyclic ↥(S.edgeSubgroup e) ∧ Infinite ↥(S.edgeSubgroup e))
+    (hmal : ∀ e, TauCeti.IsTISubgroup (S.edgeSubgroup e))
+    (hV : ∀ b, ∃ (Y : CubeComplex.{u}) (σ : S.vertexSubgroup b →* Equiv.Perm Y.Space),
+      Y.IsCAT0 ∧ Y.IsCubicalAction σ ∧ Y.IsProperCubicalAction σ ∧ Y.IsCocompactCubicalAction σ) :
+    ∃ (X : CubeComplex.{u}) (ρ : G →* Equiv.Perm X.Space), X.IsCAT0 ∧ X.IsCubicalAction ρ ∧
+      X.IsProperCubicalAction ρ ∧ X.IsCocompactCubicalAction ρ := by
+  sorry
+
+end Layer10
 
 end TauCetiRoadmap.CubicalHierarchiesAndCombination
