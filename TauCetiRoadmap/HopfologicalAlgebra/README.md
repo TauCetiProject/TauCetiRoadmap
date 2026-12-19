@@ -652,6 +652,61 @@ GrothendieckEulerForms, Layer 6.
 - Taft with `N = 3`: `α(K) = q` and `dim = 9`; `N = 4`: `1 + q + q² + q³ = Φ₂Φ₄`, not `Φ₄`, so the
   Taft category does not categorify the fourth cyclotomic integers.
 
+### 7.3a The opposite Taft generator convention
+
+For the Taft model of §7.3 write its primitive root as Q and set
+g = K⁻¹, x = dK⁻¹, q = Q⁻¹. Prove q is still a primitive Nth root,
+g^N = 1, x^N = 0, gxg⁻¹ = qx, and the generated universal presentation.
+Prove Δg = g⊗g, Δx = x⊗g + 1⊗x, εg = 1, εx = 0,
+Sg = g⁻¹, Sx = −xg⁻¹, and S²x = qx. Construct the inverse change
+K = g⁻¹, d = xg⁻¹ and mutually inverse Hopf maps between the actual
+presentations, with their underlying algebra, coalgebra and antipode maps.
+Transport the finite basis: prove
+x^b = Q^(−b(b−1)/2) d^b K^(−b), its nonzero coefficient, and the
+monomial reindexing identifying the N²-dimensional bases. This is the
+convention of EGNO Example 5.5.6; the parameter must invert as well as K.
+Noncommutativity, noncocommutativity and S² ≠ id for N ≥ 2 follow
+from the independent generator basis, not just from a displayed relation.
+Transport both integral lines and the modular character through the Hopf
+isomorphism, preserving the left/right orientations of Layer 1.
+
+*Needs:* §§1.1–1.3, 7.3; Mathlib units, powers, primitive roots, finite
+bases, Hopf maps and scalar multiplication.
+
+**Checks.** Q of order three distinguishes q = Q⁻¹ from Q and gives
+S²x = Q⁻¹x. N = 2, Q = −1 gives x = dK and the E(1) convention.
+Replacing just K by K⁻¹ while retaining x = d leaves Δd unchanged;
+it does not give Δx = x⊗g + 1⊗x.
+
+### 7.3b Left modules, tensor differentials and dual transport
+
+Construct the k-linear monoidal equivalence of all left modules along
+§7.3a and its finite-dimensional restriction. If K,d act by P,D,
+then g,x act by U = P⁻¹ and X = DU. Prove UX = qXU and X^N = 0,
+the inverse formulas P = U⁻¹ and D = XU⁻¹, and the morphism comparison.
+On tensor products prove U_(M⊗L) = U_M⊗U_L and
+X_(M⊗L) = X_M⊗U_L + id_M⊗X_L. Obtain this by composing the
+existing D_M⊗id_L + P_M⊗D_L with U_M⊗U_L; no flip of the module
+factors is involved. Construct unit, tensorator, coherence and both dual
+comparisons using the transported antipode and its inverse. On a left
+module algebra prove X(ab) = X(a)U(b) + aX(b), X(1) = 0, and transport
+the corresponding smash product by its universal property.
+
+For the graded model, retain the same degree r: P acts by Q^r and U
+acts by q^r, while X still raises degree by one. Transport simple modules,
+indecomposable projectives, the projective-factorization ideal and graded
+stable tensor category. Identify the Laurent grading-shift variable and
+its relation 1+t+⋯+t^(N−1), keeping t distinct from the coefficient
+field's root q. This changes a presentation, not the graded Grothendieck ring.
+
+*Needs:* §§2.1–2.2, 3.1, 6.1, 7.3, 7.3a; HopfBraidingAndDoubles §0.1;
+Mathlib linear maps, tensor products, duals and primitive-root eigenspaces.
+
+**Checks.** At order three the module tensor formula has U on the
+second factor, whereas the original D formula has P on the first.
+For a chain with D e_i = e_(i+1), P e_i = Q^i e_i, one gets
+X e_i = Q^(−i)e_(i+1); no reversal of the grading is necessary.
+
 ### Examples
 
 `E(d)`, `H₄`, `k[d]/(d^p)` in characteristic `p`, and the Taft algebras.
