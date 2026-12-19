@@ -84,9 +84,14 @@ ANRs. Layer 5 treats homotopy dense subsets.
   Mathlib's `Cube.boundary (Fin n)`, the points of `Iⁿ` with some coordinate `0` or `1` (empty for
   `n = 0`).
 - **Dimension.** `dim` is Tau Ceti's covering dimension `TauCeti.coveringDimension`.
-- **Simplicial complexes.** A simplicial complex and its metric realization are those of
-  AlgebraicTopology §8.11: the barycentric points of finite support with the distance
-  `d(a, b) = Σ_v |a_v − b_v|`.
+- **Simplicial complexes.** A simplicial complex is Mathlib's `AbstractSimplicialComplex`, and its
+  metric realization is that of AlgebraicTopology §8.11: the points of Tau Ceti's
+  `AbstractSimplicialComplex.Realization`, the barycentric points of finite support, with the
+  distance `d(a, b) = Σ_v |a_v − b_v|` in place of the weak topology that the declaration carries.
+  On these points the distance gives the coarsest topology making every barycentric coordinate
+  continuous, `metricRealizationTopology`: if the coordinates of `a` on the finite support `S` of
+  `b` differ from those of `b` by less than `δ` in total, the coordinates of `a` off `S` sum to less
+  than `δ`, so `d(a, b) < 2δ`.
 - **Homes.** `TauCeti/Topology/Retract/Absolute/` for Layers 1 and 3,
   `TauCeti/Topology/Homotopy/CoverControl/` for Layer 2,
   `TauCeti/Topology/Retract/LocalConnectedness/` for Layer 4 and
@@ -148,8 +153,9 @@ Consequences, each a target.
   metrizable one is an AR.
 - Every open subset of a metrizable convex subset of a locally convex real topological vector space
   is an ANR.
-- `ℝ`, `unitInterval`, every real normed space and every closed or open ball in it, `ℕ → ℝ` with
-  the product topology, `ℕ → unitInterval`, every simplex and every Fréchet space are ARs.
+- `ℝ`, `unitInterval`, every real normed space and every closed ball of radius at least `0` and
+  every open ball of positive radius in it, `ℕ → ℝ` with the product topology, `ℕ → unitInterval`,
+  every simplex and every Fréchet space are ARs.
 - The **linear extension operator**: for `Z` metrizable and `A ⊆ Z` closed and nonempty there is a
   linear map `C(A, E) → C(Z, E)` extending functions and preserving convex hulls of ranges, which
   for normed `E` and bounded continuous functions is an isometry for the sup norms (Dugundji,
@@ -347,9 +353,9 @@ Let `X` be an ANR. Prove:
 
 Prove **Hanner's open cover theorem**: a metrizable space that is the union of a family of open
 subsets, each of which is an ANR in the subspace topology, is an ANR (Hanner, *Some theorems on
-absolute neighborhood retracts*, for separable spaces; Sakai, *Geometric Aspects*, §6.2 and §2.6
-for the passage from local to global in paracompact spaces). No countability is assumed on the
-family or the space.
+absolute neighborhood retracts*, Theorem 3.3, for separable spaces; Sakai, *Geometric Aspects*,
+§6.2 and §2.6 for the passage from local to global in paracompact spaces). No countability is
+assumed on the family or the space.
 
 Route (Michael's local-to-global principle): a property of open subsets of a paracompact Hausdorff
 space that passes to open subsets, to unions of two open sets and to discrete unions holds for the
@@ -425,11 +431,14 @@ Prove:
   `v ∘ u` `𝒰`-homotopic to the identity. Here `K` is the nerve of a locally finite open cover of
   `X` and `u` a canonical map; `K` is countable and locally finite when `X` is separable and
   locally compact, and finite when `X` is compact;
-- **characterisation**: a metrizable space is an ANR if and only if for every open cover `𝒰` it is
-  `𝒰`-dominated by the metric realization of a simplicial complex. This combines the previous item
-  with §3.2.
+- **characterisation**: a metrizable space `X` is an ANR if and only if for every open cover `𝒰` it
+  is `𝒰`-dominated by the metric realization of a simplicial complex whose vertex type lies in the
+  universe of `X` (Dugundji, *Absolute neighborhood retracts and local connectedness in arbitrary
+  metric spaces*, Theorem 14.3, p. 243, where the complex carries the weak topology). This combines
+  the previous item with §3.2.
 
-*Needs:* Mathlib `PartitionOfUnity`, `LocallyFinite`; AlgebraicTopology §8.11; §§2.3, 3.2.
+*Needs:* Mathlib `PartitionOfUnity`, `LocallyFinite`, `AbstractSimplicialComplex`; Tau Ceti
+`AbstractSimplicialComplex.Realization`; AlgebraicTopology §8.11; §§2.3, 3.2.
 
 **Checks.**
 
@@ -460,8 +469,9 @@ Prove:
   `TauCeti.MappingCylinder f` is a compact ANR, and it is an AR when `Y` is. The same holds for
   locally compact second countable ANRs and proper `f`, with "locally compact second countable
   ANR" in the conclusion.
-- **Cones and suspensions.** The cone and the suspension of a compact ANR are compact, the cone is
-  an AR and the suspension is an ANR.
+- **Cones and suspensions.** The cone of `X` is the mapping cylinder of the map from `X` to a
+  point, so the cone of the empty space is a point. The cone and the suspension of a compact ANR
+  are compact, the cone is an AR and the suspension is an ANR.
 - **Quotients by AR subsets.** If `X` is a compact ANR and `A ⊆ X` is a closed AR, then `X / A` is
   an ANR and the quotient map is a homotopy equivalence.
 
@@ -547,11 +557,12 @@ path connected ANR all of whose homotopy groups vanish is contractible.
 Route: by §3.3 the ANR `X` is dominated by the metric realization `|K|` of a simplicial complex,
 through `u : X → |K|` and `v : |K| → X`. The map `v` on `|K| × {0}` and a constant map on
 `|K| × {1}` extend over `|K| × unitInterval` skeleton by skeleton because `X` is `Cⁿ` for all `n`;
-the extension is continuous on the weak realization, and passes to the metric realization through
+the extension is continuous on the weak realization, Tau Ceti's
+`AbstractSimplicialComplex.Realization`, and passes to the metric realization through
 the homotopy equivalence between the two realizations (AlgebraicTopology §8.11). Composing with
 `u` contracts `X`.
 
-*Needs:* §§1.3, 3.3, 4.1; AlgebraicTopology §8.11.
+*Needs:* Tau Ceti `AbstractSimplicialComplex.Realization`; §§1.3, 3.3, 4.1; AlgebraicTopology §8.11.
 
 **Checks.**
 
@@ -713,6 +724,7 @@ The following belong elsewhere.
 - `Mathlib/Topology/Homotopy/HomotopyGroup.lean`: `Cube.boundary`, for `∂Iⁿ`.
 - `Mathlib/Topology/Category/TopCat/Limits/Basic.lean`: colimits in `TopCat`, whose pushout of
   `X ← A → Y` is the adjunction space of §3.4.
+- `Mathlib/AlgebraicTopology/SimplicialComplex/Basic.lean`: `AbstractSimplicialComplex`.
 - Mathlib has no absolute retracts, no extensors, no Dugundji theorem and no closeness with respect
   to a cover.
 
@@ -730,6 +742,9 @@ All paths are relative to the Tau Ceti repository.
   `TauCeti.coveringDimension_le_iff`.
 - `TauCeti/Topology/Homotopy/MappingCylinder.lean`: `TauCeti.MappingCylinder`, with the convention
   `mkCyl f (1, x) = mkBase f (f x)`.
+- `TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Basic.lean`:
+  `AbstractSimplicialComplex.Realization`, the weak realization, whose points carry the metric
+  realization of the Conventions.
 
 ### From TauCetiRoadmap.AlgebraicTopology
 

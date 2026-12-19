@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.Topology.Homotopy.LocallyEquiconnected.Basic
 public import TauCeti.Topology.EuclideanNeighborhoodRetract
 public import TauCeti.Topology.Dimension.Covering
+public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 
 /-!
 # Absolute retracts and extensors: target signatures
@@ -15,9 +16,10 @@ and Checks are not restated, and the forms below are suggestions, not an exhaust
 
 Metric ANRs and ANEs belong to the AlgebraicTopology roadmap (§8.11) and are not declarations of
 the pinned libraries; `IsAbsoluteNeighborhoodRetract` and `IsAbsoluteNeighborhoodExtensor` below
-repeat its definitions so that the statements here can be written. Simplicial complexes and their
-metric realizations (README 3.3) are also that roadmap's, and the statements that mention them are
-not restated here.
+repeat its definitions so that the statements here can be written. The metric realization of a
+simplicial complex is also that roadmap's; `metricRealizationTopology` below puts its topology on
+the points of Tau Ceti's weak realization `AbstractSimplicialComplex.Realization`, so that the
+characterisation of README 3.3 can be stated.
 -/
 
 @[expose] public section
@@ -211,12 +213,33 @@ def IsCoverDominatedBy (X : Type u) [TopologicalSpace X] (𝒰 : Set (Set X)) (Y
     [TopologicalSpace Y] : Prop :=
   ∃ (p : C(X, Y)) (q : C(Y, X)), CoverHomotopic 𝒰 (q.comp p) (ContinuousMap.id X)
 
-/-- README 3.2, Hanner's domination theorem. -/
+/-- README 3.2, Hanner's domination theorem: a metrizable space that is `𝒰`-dominated by an ANR
+for every open cover `𝒰` is an ANR. The dominating ANRs may lie in any universe. -/
 theorem isAbsoluteNeighborhoodRetract_of_forall_isCoverDominatedBy {X : Type u}
     [TopologicalSpace X] [MetrizableSpace X]
-    (h : ∀ 𝒰 : Set (Set X), IsOpenCoverSet 𝒰 → ∃ (Y : Type u) (_ : TopologicalSpace Y),
+    (h : ∀ 𝒰 : Set (Set X), IsOpenCoverSet 𝒰 → ∃ (Y : Type v) (_ : TopologicalSpace Y),
       IsAbsoluteNeighborhoodRetract Y ∧ IsCoverDominatedBy X 𝒰 Y) :
     IsAbsoluteNeighborhoodRetract X := by
+  sorry
+
+/-- The topology of the metric realization of a simplicial complex `K` (README Conventions and
+3.3, AlgebraicTopology §8.11), on the points of Tau Ceti's realization, whose own instance is the
+weak topology: the coarsest topology making every barycentric coordinate continuous. On points
+with nonnegative coordinates of sum `1` it is the topology of the distance
+`d(a, b) = Σ_v |a_v − b_v|`. -/
+abbrev metricRealizationTopology {ι : Type u} (K : AbstractSimplicialComplex ι) :
+    TopologicalSpace K.Realization :=
+  TopologicalSpace.induced (fun a v => (a : ι →₀ ℝ) v) inferInstance
+
+/-- README 3.3, the characterisation by simplicial complexes: a metrizable space `X` is an ANR
+exactly when, for every open cover `𝒰`, it is `𝒰`-dominated by the metric realization of a
+simplicial complex (Dugundji 1958, Theorem 14.3, where the complex carries the weak topology). The
+vertices are taken in the universe of `X`, which holds the nerves of its covers. -/
+theorem isAbsoluteNeighborhoodRetract_iff_forall_isCoverDominatedBy_realization {X : Type u}
+    [TopologicalSpace X] [MetrizableSpace X] :
+    IsAbsoluteNeighborhoodRetract X ↔ ∀ 𝒰 : Set (Set X), IsOpenCoverSet 𝒰 →
+      ∃ (ι : Type u) (K : AbstractSimplicialComplex ι),
+        @IsCoverDominatedBy X _ 𝒰 K.Realization (metricRealizationTopology K) := by
   sorry
 
 /-- README 3.4: a metrizable space that is the union of two closed ANRs meeting in an ANR is an
@@ -228,7 +251,8 @@ theorem isAbsoluteNeighborhoodRetract_of_union {X : Type u} [TopologicalSpace X]
   sorry
 
 /-- The adjunction space `X ∪_f Y` (README 3.4): the pushout in `TopCat` of the inclusion of a
-subset `A` of `X` and of a map `f : C(A, Y)`. -/
+subset `A` of `X` and of a map `f : C(A, Y)`. The pushout is taken in `TopCat.{u}`, so `X` and `Y`
+lie in one universe. -/
 noncomputable def adjunctionSpace {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (A : Set X) (f : C(A, Y)) : TopCat.{u} :=
   CategoryTheory.Limits.pushout
