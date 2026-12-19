@@ -530,7 +530,7 @@ Construct this syntax here, following [Goertz–Marino–Wedrich v1, Definition 
 4.6, pp. 30, 32][gmw]. Its closure and structural quotient are inputs to the higher construction,
 whose tensorator remains a 2-morphism.
 
-*Needs:* Statement: 0.1 and 0.5, signed words and Laurent polynomials. Proof: LinkDiagrams Layer 1
+*Needs:* Statement: 0.1 and 0.5, signed words and Laurent polynomials. Proof: LinkDiagrams §§1.6 and 1.8
 and TemperleyLieb Layer 2 for ordinary planar-presentation infrastructure.
 
 ### 0.10 Coefficient modules, tensor products and ordinary grading shifts
@@ -984,7 +984,7 @@ cyclic-order compatibility.
 *Needs:* Statement: 0.1, effective rotations and native bipartite ribbon graphs.
 Proof: the native permutation-triple/ribbon-graph and Euler-count comparisons and
 spanning-tree contraction;
-the subdivision and component-count adapter constructed here; 0.9 and LinkDiagrams Layer 1
+the subdivision and component-count adapter constructed here; 0.9 and LinkDiagrams §§1.6 and 1.8
 for planar presentations.
 
 ### 2.5 Change of normalization on planar abstract webs
@@ -2465,7 +2465,7 @@ allowed. Prove independence under compatible changes of parametrizations and
 collars, and construct the relative-boundary comparisons used in gluing.
 Use LinkDiagrams §§1.6 and 1.8's finite planar
 calculus and its plane realizations, complement and boundary-orientation
-dictionaries, controlled smoothing and relative extension (§§2.1, 2.2 and 2.5). Use GeometricTopology
+dictionaries, controlled smoothing and relative extension (LinkDiagrams §§2.1, 2.2 and 2.5). Use GeometricTopology
 2.2's boundary-parametrized Schoenflies theorem and 3.3's relative isotopy
 extension with their collar and regularity hypotheses. Prove the interior-arc,
 boundary-relative disk-with-holes and subdivision statements here, including
@@ -2525,7 +2525,7 @@ structure; [Jones, Definition 2.3.1, p. 6][jones-planar] makes ordinary planar i
 2.10, p. 8][etw] supplies the foam insertion model.
 
 *Needs:* Statement: 7.1, finite planar diagrams with marked boundary collars and the state
-categories of Layer 2. Proof: LinkDiagrams Layers 1 and 2, GeometricTopology 2.2 and 3.3,
+categories of Layer 2. Proof: LinkDiagrams §§1.6, 1.8, 2.1, 2.2 and 2.5, GeometricTopology 2.2 and 3.3,
 plus the interior-arc and boundary-relative extensions, subdivision comparisons
 and contextual local identities proved here.
 
@@ -2641,7 +2641,7 @@ Use [Bar-Natan v2, Definition 7.1/Proposition 7.2, p. 1470, Definition 8.1, pp. 
 [Goertz–Wedrich v2, Lemma 8/Propositions 10–11, pp. 3–4][gw-cob]. The functor and its compatibility
 with the evaluated foam construction are Foams targets.
 
-*Needs:* Statement: KH1–KH3, 7.2–7.3, KhovanovHomology Layer 2’s formal surface category and K3’s closed
+*Needs:* Statement: KH1–KH3, 7.2–7.3, LinkDiagrams §1.8, KhovanovHomology Layer 2’s formal surface category and K3’s closed
 evaluation. Proof: abstract interpretation of its templates, all closing tests and the circle
 dual-basis decomposition.
 
@@ -2847,7 +2847,7 @@ integral graded-freeness and circle-algebra Schur-basis headlines as acceptance 
 | Supplier and section | Contract consumed | Foams construction |
 | --- | --- | --- |
 | [KhovanovHomology, Layer 2 and the closed evaluation of §3.7][khovanov] | Formal surface category and relations, and closed evaluation | The formal-surface comparison KH4 |
-| [LinkDiagrams, §§1.6 and 1.8][link-diagrams] | Finite planar calculus | Planar web calculus in 0.9 and 2.4, disk diagrams in 7.2 |
+| [LinkDiagrams, §§1.6 and 1.8][link-diagrams] | Finite planar calculus | Planar web calculus in 0.9 and 2.4, disk diagrams in 7.2, and the crossingless models of KH4 |
 | [TemperleyLieb, Layer 2][tl] | Ordinary monoidal presentations and their interpretation property | The planar web-presentation infrastructure of 0.9 |
 | [LinkDiagrams, §§2.1, 2.2 and 2.5][link-diagrams-geometry] | Finite plane realizations, polygonal complement and boundary-orientation dictionaries, controlled smoothing and relative extension | Relative-boundary disk diagrams, collar transport and insertion in Layer 7 |
 | [GeometricTopology, 2.2][geometric-schoenflies] and [3.3][geometric-isotopy] | Boundary-parametrized Schoenflies and relative isotopy extension with their collar and regularity hypotheses | Prove the interior-arc and boundary-relative disk-with-holes comparisons in Layer 7 |
