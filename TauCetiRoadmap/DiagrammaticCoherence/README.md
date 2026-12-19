@@ -616,7 +616,9 @@ and its depth reversal exponent −1 and writhe −1.
   in C5 and is a genuine additional relation in C6.
 
 *Needs:* §§0.1–0.3 and 1.1–1.3; PivotalSpherical Layer 10 for the exact
-curl/twist formula; the chosen-dual and monoidal structural comparisons.
+curl/twist formula; the chosen-dual and monoidal structural comparisons;
+LinkDiagrams §2.1 and GeometricTopology Layer 4 for the crossing-sign
+comparison and the plane-picture dictionary.
 
 ### 1.5 Morse words
 
@@ -1334,7 +1336,7 @@ planar and three-dimensional diagram applications.
 | [PivotalSpherical, Layers 0–2, 7 and 10](../PivotalSpherical/README.md) | Owns double duals, pivotal structures/functors, traces, representation-category rigidity, balanced/ribbon structures and their algebraic relationships. This roadmap owns their free constructions and graphical coherence. The functor-level compatibility of the Drinfeld comparison is constructed in Layer 0.3 here. |
 | [GeometricTopology, Layers 1–4](../GeometricTopology/README.md) | Owns general manifold/embedding/isotopy foundations, knot presentations and braid groups. Its closed Reidemeister comparison is shared with LinkDiagrams §2.6. This roadmap constructs boundary- and coupon-labelled tangles and their Morse-word presentation against those same realization and isotopy definitions. |
 | [LinkDiagrams, §§2.1, 2.4–2.6](../LinkDiagrams/README.md#layer-2-plane-geometry-relative-extension-and-smooth-link-comparison) | Owns the common finite-dimensional relative jet/multijet general-position floor, relative ambient extension and finite-labelled smooth projection/Reidemeister comparison. Consume these in their shared manifold namespaces, independent of any link invariant. G0 adds strip/boundary/coupon adapters, height/progressive constraints and framing sections; the closed coupon-free specialization compares with LinkDiagrams' supported plane-event words and GT's presentations. |
-| [DifferentialGeometry, Layers 3 and 10.2](../DifferentialGeometry/README.md), [MorseTheory, M1 and M3](../MorseTheory/README.md) | Supply flows, Sard, Morse normal forms and approximation at their actual hypotheses, also used by LinkDiagrams' common floor. G0 constructs the diagram-specific normal forms and adapters. |
+| [DifferentialGeometry, Layers 3 and 10.2](../DifferentialGeometry/README.md), [MorseTheory, M1 and M3](../MorseTheory/README.md) | Supply flows, Sard, Morse normal forms and approximation at their actual hypotheses, of which LinkDiagrams' common floor also uses the flows (DifferentialGeometry §§3.2, 3.3, 3.5). G0 constructs the diagram-specific normal forms and adapters. |
 | [TemperleyLieb, Layer 2](../TemperleyLieb/README.md) | Owns the generic monoidal presentation/congruence construction. C0 pins its consumer interface and extends it to the other five structures, using one shared API in the general category-theory namespace. TL owns its matching diagrams, extra relations, linearization and special self-duality; its TL presentation is not a premise of free rigid or pivotal coherence. |
 | [QuantumGroups, Q8](../QuantumGroups/README.md) | Its braided representation examples are consumers of the general evaluation theorem. No quantum-group construction is a premise of coherence. |
 
