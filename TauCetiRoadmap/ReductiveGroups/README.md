@@ -747,7 +747,7 @@ R-algebra structure on B and a coordinate Hopf map H → K, the derivation Lie
 algebra of K modulo the kernel Hopf ideal is the kernel of the differential
 from the counit-valued derivations of K to those of H. No smoothness, field or
 finite-type hypothesis is required. Layer 3 transports this equivalence to
-scheme tangent spaces through Layers 0 and 2.
+scheme tangent spaces through Layers 0 and 2. `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule` and `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` in `TauCeti/Algebra/AlgebraicGroup/Dynamic/Tangent/Weights.lean` identify the Lie algebras of the dynamic parabolic, unipotent and Levi subgroups of a cocharacter with the sums of its adjoint weight spaces of nonnegative, positive and zero weight, for a Hopf algebra over a commutative ring whose augmentation cotangent module is finite and projective; §7.6 uses them.
 
 ### Native orbit geometry
 
@@ -3369,6 +3369,77 @@ diagonalizable subgroups, derived subgroup and simply connected semisimple predi
   torus.
 - `SL₂`, `s = −1`: `s` is central and `C_G(s) = SL₂`.
 
+### 7.6 Root spaces of the Lie algebra and the Lie algebras of standard parabolics
+
+Let `G` be a connected reductive group over a field `k`, `T` a split maximal torus with root
+datum `(X*(T), Φ, X_*(T), Φ^∨)` (§7.2), `B ⊇ T` a Borel subgroup with positive roots `Φ⁺` and
+base `Δ`, `𝔤 = Lie(G)` and `𝔱 = Lie(T)` (Layer 2), and for `α ∈ X*(T)` let `𝔤_α` be the subspace
+of `𝔤` on which `T` acts through `α` under `Ad`. For a cocharacter `y` write `dy(1) ∈ 𝔱` for its
+differential at the unit tangent vector of `𝔾_m`, and for a character `χ` write `dχ : 𝔱 → k` for
+its differential. Prove:
+
+1. `𝔤 = 𝔱 ⊕ ⊕_{α ∈ Φ} 𝔤_α` with every root space `𝔤_α` one-dimensional (Milne, Theorem 21.11,
+   p. 428); `y ⊗ c ↦ c·dy(1)` is an isomorphism `X_*(T) ⊗ k → 𝔱`, and `dχ(dy(1)) = ⟨χ, y⟩`.
+2. `[𝔤_α, 𝔤_{−α}] = k·dα^∨(1)` for every `α ∈ Φ`, and `dα(dα^∨(1)) = 2`.
+3. For a parabolic subgroup `P ⊇ B` with `k`-unipotent radical `U`, and `M` the Levi
+   `k`-subgroup of `P` containing `T` (§7.3), put `J = Δ ∩ Φ(M, T)` and `Φ_J = Φ ∩ ℤJ`. Then
+   `Φ(M, T) = Φ_J`, `Lie(M) = 𝔱 ⊕ ⊕_{α ∈ Φ_J} 𝔤_α`, `Lie(U) = ⊕_{α ∈ Φ⁺ ∖ Φ_J} 𝔤_α` and
+   `Lie(P) = Lie(M) ⊕ Lie(U)`.
+4. If `k` has characteristic zero, put `𝔱' = span{dα^∨(1) : α ∈ Φ}` and `𝔠 = ⋂_{α ∈ Φ} ker dα`.
+   Then `[𝔤, 𝔤] = 𝔱' ⊕ ⊕_{α ∈ Φ} 𝔤_α` is semisimple, `𝔱'` is a splitting Cartan subalgebra of
+   it whose roots are the restrictions of the `dα`, `α ∈ Φ`, with Lie-algebraic coroots
+   `dα^∨(1)`, and `𝔠` is the centre of `𝔤`, with `𝔱 = 𝔱' ⊕ 𝔠` and `𝔤 = [𝔤, 𝔤] ⊕ 𝔠`.
+
+A route. For 1, the split torus `T` decomposes `𝔤` into weight spaces (Layer 4); the zero weight
+space is the Lie algebra of the centralizer of `T`, which is `T`, and each root space is the Lie
+algebra of the root group `U_α ≅ 𝔾_a`; `χ ∘ y` is `t ↦ t^{⟨χ, y⟩}`, with differential `⟨χ, y⟩`.
+For 2, the proof of Milne's Theorem 21.11 gives a central isogeny `v_α` from `SL₂` onto the
+derived group of the rank-one subgroup `G_α`, mapping the upper and lower unitriangular subgroups
+isomorphically onto `U_α` and `U_{−α}`, with `α^∨ = v_α ∘ (t ↦ diag(t, t⁻¹))`; its differential
+is a homomorphism of Lie algebras (Layer 2) sending `E₁₂` and `E₂₁` to spanning vectors of `𝔤_α`
+and `𝔤_{−α}`, and `[E₁₂, E₂₁] = diag(1, −1)` to `dα^∨(1)`; and `dα(dα^∨(1)) = ⟨α, α^∨⟩` by 1.
+For 3, §7.3 writes `P = P_G(μ)` for a cocharacter `μ`, with `U = U_G(μ)` and `Z_G(μ)` a Levi
+`k`-subgroup; the point of `U(k)` conjugating `Z_G(μ)` to `M` conjugates `μ` to a cocharacter `λ`
+with `P_G(λ) = P`, `U_G(λ) = U` and `Z_G(λ) = M`. As `λ` is central in `M ⊇ T`, `T·λ(𝔾_m)` is a
+torus containing `T`, so `λ ∈ X_*(T)`, and `Ad ∘ λ` acts on `𝔤_α` with weight `⟨α, λ⟩` and
+trivially on `𝔱`. The Lie algebras of `P_G(λ)`, `U_G(λ)` and `Z_G(λ)` are the sums of its weight
+spaces of nonnegative, positive and zero weight (the pinned theorems below). Since
+`Lie(B) ⊆ Lie(P)` and the roots of `T` on `Lie(B)` are `Φ⁺` (§7.2), `⟨α, λ⟩ ≥ 0` for `α ∈ Φ⁺`,
+and a positive root, a nonnegative integral combination of `Δ`, has `⟨α, λ⟩ = 0` exactly when it
+lies in `ℤJ`, where `J = {β ∈ Δ : ⟨β, λ⟩ = 0}`. For 4, by 1 and 2 `[𝔤, 𝔤]` is spanned by the
+`[𝔱, 𝔤_α] = 𝔤_α`, the `[𝔤_α, 𝔤_{−α}]` and the `[𝔤_α, 𝔤_β] ⊆ 𝔤_{α+β}`. The matrix
+`(⟨α_j, α_i^∨⟩)` of `Δ` is a Cartan matrix of finite type, invertible in characteristic zero, so
+the `dα_i^∨(1)` form a basis of `𝔱'`, the `dα_i` are independent on `𝔱`, `𝔱 = 𝔱' ⊕ 𝔠`, and the
+restrictions of the `dα` to `𝔱'` are nonzero and pairwise distinct. A solvable ideal of `[𝔤, 𝔤]`
+is the sum of its intersections with `𝔱'` and the `𝔤_α`; containing `𝔤_α` would put `dα^∨(1)`,
+then `𝔤_{−α}`, and so a copy of `sl₂` in it; so it lies in `𝔱'`, is killed by every `dα`, and is
+zero. An element of the centre of `𝔤` has no root components and is killed by every `dα`.
+
+*Needs:* §7.2's root datum and the positive system of a Borel subgroup; §7.3's cocharacter
+description of parabolic subgroups, their `k`-unipotent radicals and the simply transitive action
+of `U(k)` on their Levi `k`-subgroups; Layer 2's adjoint representation and differentials;
+Layer 4's weight decomposition for split tori; the pinned Lie algebras of dynamic subgroups,
+`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`,
+`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule` and
+`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` (supplier contracts); Mathlib's
+`LieAlgebra.IsSemisimple` and `LieSubalgebra.IsCartanSubalgebra`.
+
+**Checks.**
+- `GL₂` with the diagonal torus and the upper triangular Borel: `𝔤_α = kE₁₂`, `𝔤_{−α} = kE₂₁`,
+  `α^∨(t) = diag(t, t⁻¹)` and `[E₁₂, E₂₁] = diag(1, −1) = dα^∨(1)`, with `dα(diag(1, −1)) = 2`.
+  In characteristic zero `𝔠 = k·1` and `gl₂ = sl₂ ⊕ k·1`. In characteristic `2`,
+  `diag(1, −1) = 1` lies in both `[gl₂, gl₂]` and `𝔠 = k·1`, so the decomposition of 4 fails
+  without characteristic zero.
+- `PGL₂` in characteristic `2`: in `gl₂/k·1` the bracket `[E₁₂, E₂₁] = diag(1, −1)` is the class
+  of `1`, which is `0`, and the coroot `t ↦ diag(t², 1)` has `dα^∨(1) = 0`, so 2 holds with both
+  sides zero and "`[𝔤_α, 𝔤_{−α}]` is a line" would be false; in characteristic zero both sides
+  are the line spanned by the class of `diag(1, −1)`.
+- `GL₃` with the upper triangular Borel and `P` the block upper triangular subgroup of type
+  `(1, 2)`: `M = GL₁ × GL₂`, `J = {e₂ − e₃}`, `Φ_J = {±(e₂ − e₃)}` and `Lie(U) = kE₁₂ ⊕ kE₁₃`,
+  of roots `e₁ − e₂` and `e₁ − e₃`, which is `Φ⁺ ∖ Φ_J`; the non-simple root `e₁ − e₃` shows that
+  `Lie(U)` is not spanned by the simple root spaces outside `J`. Here `λ(t) = diag(t, 1, 1)` has
+  `⟨e₁ − e₂, λ⟩ = 1` and `⟨e₂ − e₃, λ⟩ = 0`.
+
 ### Examples
 
 **Checks.**
@@ -3424,7 +3495,7 @@ diagonalizable subgroups, derived subgroup and simply connected semisimple predi
 
 Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
 and Coxeter groups. Each section states its needs. §§7.1–7.2 need no other section of this layer;
-§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells.
+§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells. §7.6 uses §§7.2–7.3, Layers 2 and 4, and Tau Ceti's Lie algebras of dynamic subgroups.
 
 ## Layer 7C: ordered unipotent factors and the contraction proof of Bruhat coordinates
 
@@ -7601,7 +7672,7 @@ NilpotentOrbits and SchubertGeometry consume the orbit theorems of Layer 3A, whi
 Tau Ceti declarations, and Layer 7's structure theory.
 GeometricTopology Layer 4.2.8 and InverseGaloisAndArithmeticFundamentalGroups IG.5.1 consume
 11A's plane and disc configuration spaces, Artin's theorem and the ordered-cover
-identification.
+identification. ArithmeticLocallySymmetricSpaces ALS.4.5 consumes §§6.2, 7.2, 7.3, 7.6 and 10B.
 
 
 DeligneLusztigTheory consumes Layers 4, 7, 7C, 7a–7e, 7h, 7i and 9E for Deligne–Lusztig induction
