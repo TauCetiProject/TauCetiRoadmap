@@ -44,6 +44,13 @@ weakly group-theoretical cores, or braid-image property F.
 - `ExactSequencesOfTensorCategories` §§0.1–0.2, 1.1 supplies normal tensor
   functors, tensor kernels and their equivariantization examples. A restricted
   de-equivariantization functor must use that normality carrier.  No second normality predicate is introduced here.
+- Two suppliers, `FusionArithmeticAndLifting` (pull request #6418) and
+  `ExactSequencesOfTensorCategories` (pull request #6942), are still open, so
+  no heading carries their ids yet and a `*Needs:*` line cannot cite them.
+  Each consuming section names the one it uses in the prose before its
+  `*Needs:*` paragraph, and "Exact supplier contracts" records the sections
+  taken from each.  When a supplier merges, its citations move into the
+  `*Needs:*` lines of those sections in the same pull request.
 - Tau Ceti already provides `TauCeti.GroupCompositionSeries`, its factor
   multiset `Multiset TauCeti.IsoClass`, `TauCeti.GroupCompositionSeries.factors_eq`,
   `TauCeti.compositionFactors` and `TauCeti.compositionLength`.  `Suggested.lean` packages exactly this output shape
@@ -92,8 +99,10 @@ intermediate categories.
 is a composition series of length zero and has no nontrivial refinement.
 This convention excludes trivial extension steps in [Natale] Definition 3.1.
 
-*Needs:* FusionArithmeticAndLifting §0.1;
-FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories
+The extension towers this section refines come from `FusionArithmeticAndLifting`
+§0.1, which is still open (pull request #6418); see "Exact supplier contracts".
+
+*Needs:* FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories
 §§0.1, 4.1; Tau Ceti `TauCeti.GroupCompositionSeries` and
 `TauCeti.GroupCompositionSeries.extension`.  Source: [Natale] Definition 3.1,
 Lemma 3.2, Remark 3.3 and Example 3.4.
@@ -122,7 +131,11 @@ and faithful-extension dimension multiplication to derive
 dimension, so a `Vect` endpoint has no positive-length composition series.
 Central terms are not asserted to form a chain of fusion subcategories.
 
-*Needs:* §0.4; FusionArithmeticAndLifting §§0.1–0.2; TensorMoritaAndCentres §§3.1–3.3;
+The extension towers and the weakly-group-theoretical and nilpotent predicates
+used here come from `FusionArithmeticAndLifting` §§0.1–0.2, which is still open
+(pull request #6418); see "Exact supplier contracts".
+
+*Needs:* §0.4; TensorMoritaAndCentres §§3.1–3.3;
 TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.1–3.2;
 BraidedFusionAndModularData §0.1.  Source: [Natale] Definition 3.5.
 
@@ -137,7 +150,10 @@ identifies the new definition with §0.1 on its overlap and proves existence
 for every weakly group-theoretical category after transport along a Morita
 witness.
 
-*Needs:* §§0.1–0.2, 0.4; FusionArithmeticAndLifting §0.2;
+The nilpotent predicate compared here comes from `FusionArithmeticAndLifting`
+§0.2, which is still open (pull request #6418); see "Exact supplier contracts".
+
+*Needs:* §§0.1–0.2, 0.4;
 TensorMoritaAndCentres §§2.2, 3.2–3.3;
 FusionExtensionsAndBrauerPicard §1.1.  Source: [Natale] Remark 3.6 and the
 characterization recalled immediately before Definition 3.5.
@@ -206,8 +222,11 @@ actual central injection `k^G→H`; `H_g=p_g H` encodes the grading and
 For `kG` and `k^G`, prove that the reduced Hopf factors are respectively
 the group algebras and dual group algebras of the native group factors.
 
-*Needs:* ExactSequencesOfTensorCategories §1.3;
-FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories §0.1;
+The Hopf exact sequences this section reads come from
+`ExactSequencesOfTensorCategories` §1.3, which is still open (pull request
+#6942); see "Exact supplier contracts".
+
+*Needs:* FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories §0.1;
 Tau Ceti `TauCeti.GroupCompositionSeries`.
 
 ### 0.6 Matched pairs and bicrossed-product Morita witnesses
@@ -266,8 +285,10 @@ dimension count or faithfulness alone does not establish fullness.  The
 normality and tensor-kernel carriers are consumed from
 `ExactSequencesOfTensorCategories` §§0.1–0.2, 1.1.
 
-*Needs:* ExactSequencesOfTensorCategories §§0.1–0.2, 1.1;
-TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2;
+`ExactSequencesOfTensorCategories` is still open (pull request #6942); see
+"Exact supplier contracts".
+
+*Needs:* TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2;
 BraidedFusionAndModularData §0.1.  Source: [Natale] Proposition 4.2 and
 Lemma 2.3.
 
@@ -349,7 +370,11 @@ The conclusion is not an ordered list and not merely a multiset of group
 orders.  `Suggested.lean` checks the exact profile interface against Tau
 Ceti's native group Jordan–Hölder factors.
 
-*Needs:* §2.1; FusionArithmeticAndLifting §0.2; TensorMoritaAndCentres §§2.2, 3.2–3.3; Tau Ceti
+The closure properties of the weakly-group-theoretical predicate used here come
+from `FusionArithmeticAndLifting` §0.2, which is still open (pull request
+#6418); see "Exact supplier contracts".
+
+*Needs:* §2.1; TensorMoritaAndCentres §§2.2, 3.2–3.3; Tau Ceti
 `TauCeti.GroupCompositionSeries.factors_eq`.  Source: [Natale] Theorem 4.4
 and the opening of §5.
 
@@ -368,7 +393,10 @@ and §0.1 to refine the group factor before concatenating series.
 Prove that the opposite tensor category has the same factor profile using
 its Morita witness with `C`; do not confuse it with opposite arrows.
 
-*Needs:* §§0.1, 0.3–0.4, 2.2; FusionArithmeticAndLifting §0.2;
+The solvable predicate used here comes from `FusionArithmeticAndLifting` §0.2,
+which is still open (pull request #6418); see "Exact supplier contracts".
+
+*Needs:* §§0.1, 0.3–0.4, 2.2;
 TensorMoritaAndCentres §2.2. Source: solvability in [Natale] opening of §5;
 the central-step length formula is derived from [Natale] subsection 5.1 using §0.4;
 opposite-tensor invariance is in the proof of Corollary 5.5.
@@ -393,7 +421,10 @@ not a claim that Corollary 5.1 already has the wider signature.
 For equivariantization, construct the crossed-product category and its Morita
 witness; do not identify extension and equivariantization directly.
 
-*Needs:* §§0.1, 0.4, 2.2–2.3; FusionArithmeticAndLifting §0.2;
+`FusionArithmeticAndLifting` §0.2 is still open (pull request #6418); see
+"Exact supplier contracts".
+
+*Needs:* §§0.1, 0.4, 2.2–2.3;
 TensorGroupActionsAndEquivariantization §§1.1, 1.3;
 FusionExtensionsAndBrauerPicard §4.2; `TauCeti.GroupCompositionSeries.factors_add`.  Source: [Natale] Corollary 5.1.
 
@@ -419,8 +450,12 @@ length is 2. For `n=5`, the categorical factors are `A₅,ℤ/2`, but the Hopf
 factors are `k^(ℤ/2), k^(ℤ/2), k^(ℤ/3), k^(ℤ/2), k(ℤ/5)`, with length 5,
 because `A₄` is not simple. Keep this endpoint correction as a source check.
 
-*Needs:* §§0.5–0.6, 2.2, 3.1; ConcreteFusionCategories §§0.1, 4.1;
-ExactSequencesOfTensorCategories §1.3.  Source: [Natale] Corollaries
+The Hopf exact sequences behind the reduced Hopf factors come from
+`ExactSequencesOfTensorCategories` §1.3, which is still open (pull request
+#6942); see "Exact supplier contracts".
+
+*Needs:* §§0.5–0.6, 2.2, 3.1; ConcreteFusionCategories §§0.1, 4.1.
+Source: [Natale] Corollaries
 5.2–5.3 and Example 5.4.
 
 ### 3.3 Centres and twisted doubles
@@ -513,10 +548,12 @@ hypotheses remain in the numbered sections above.
   group-theoretical categories with actual Morita witnesses.
 - `FusionExtensionsAndBrauerPicard` §§2.1 and 4.1–4.2 supplies faithful
   extension components, crossed extensions and crossed products.
-- `FusionArithmeticAndLifting` §§0.1–0.2 supplies extension towers and
-  weakly-group-theoretical, nilpotent and solvable predicates with closure.
-- `ExactSequencesOfTensorCategories` §§0.1–0.2, 1.1 supplies normal tensor
-  functors and tensor kernels; §1.3 supplies Hopf exact sequences.
+- `FusionArithmeticAndLifting` (open, pull request #6418) §§0.1–0.2 supplies
+  extension towers and weakly-group-theoretical, nilpotent and solvable
+  predicates with closure. Consumed by §§0.1–0.3, 2.2–2.3 and 3.1.
+- `ExactSequencesOfTensorCategories` (open, pull request #6942) §§0.1–0.2, 1.1
+  supplies normal tensor functors and tensor kernels; §1.3 supplies Hopf exact
+  sequences. Consumed by §§0.5, 1.1 and 3.2.
 - `QuasiHopfAlgebrasAndTwists` §4.2 supplies the actual braided equivalence
   `Rep(D^ω(G))≃Z(Vec_G^ω)`; the ordinary Hopf double is insufficient.
 - §§0.4–0.6 here supply the central-step bridge and the Hopf and
