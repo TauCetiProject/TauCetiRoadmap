@@ -1386,7 +1386,7 @@ A proof route is as follows. Substitute the open integral and change y to y det 
 - At y ∈ O× the extra Mellin factor is one and the remaining coefficient integral has the stated group measure.
 - Zero Φ or zero f makes both sides zero; analytic continuation is used only after equality in a common convergence region.
 
-*Needs:* §1.4; AutomorphicLFunctionsAndLocalFactors AL.2, Godement–Jacquet standard functions; AutomorphicLFunctionsAndLocalFactors AL.3.1–AL.3.2 for the Whittaker realization and the local Rankin–Selberg integrals.
+*Needs:* §1.4; AutomorphicLFunctionsAndLocalFactors AL.2.1.2 and AL.2.1.3, Godement–Jacquet standard functions; AutomorphicLFunctionsAndLocalFactors AL.3.1–AL.3.2 for the Whittaker realization and the local Rankin–Selberg integrals.
 
 ### 12.2 Function-field zeta comparison
 
@@ -1411,7 +1411,7 @@ On a uniformizer shell the Kirillov power s−1/2 combined with its extra y fact
 
 ### Dependencies
 
-§1.4; AutomorphicLFunctionsAndLocalFactors AL.2, Godement–Jacquet standard functions; AutomorphicLFunctionsAndLocalFactors AL.3.1–AL.3.2 for the Whittaker realization and the local Rankin–Selberg integrals; §8.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; AutomorphicLFunctionsAndLocalFactors AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, and AL.2.4.2, Absolute convergence of global GL₂ matrix integrals over a function field; FunctionFieldArithmetic §6.1. The within-layer dependencies are the Needs lines above.
+§1.4; AutomorphicLFunctionsAndLocalFactors AL.2.1.2, AL.2.1.3, AL.2.1.4 and AL.2.1.5, Godement–Jacquet standard functions; AutomorphicLFunctionsAndLocalFactors AL.3.1–AL.3.2 for the Whittaker realization and the local Rankin–Selberg integrals; §8.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; AutomorphicLFunctionsAndLocalFactors AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, and AL.2.4.2, Absolute convergence of global GL₂ matrix integrals over a function field; FunctionFieldArithmetic §6.1. The within-layer dependencies are the Needs lines above.
 
 ## Downstream consumers
 

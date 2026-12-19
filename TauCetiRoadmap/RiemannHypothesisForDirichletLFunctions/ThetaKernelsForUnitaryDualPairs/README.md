@@ -673,7 +673,7 @@ by `g ↦ ᵗg′⁻¹g`; the left law of `P` from `X₀ · ᵗp⁻¹ = ᵗA⁻�
 which turns `β_w(det p)|det p|^{−a/2}` into the law above), that of `P′` from `Y₀p = DY₀` and `g ↦ gD⁻¹` (factor
 `ν_w(det D)⁻¹|det D|^{−N/2}`, turning `α_w(det p)|det p|^{a′/2}` into the same law; `α/ν = β`); the shells of `P` are finite
 in number by Godement–Jacquet's theory for the ramified character `ν_w ∘ det` (its `L`-factor is `1`, so the zeta integral is
-a Laurent polynomial in `q^{−s}`; AutomorphicLFunctionsAndLocalFactors §§AL.1, AL.2); `P(Φ)(1) ≠ 0` and `P′(Φ′)(1) ≠ 0` for `Φ`,
+a Laurent polynomial in `q^{−s}`; AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2–AL.2.1.4); `P(Φ)(1) ≠ 0` and `P′(Φ′)(1) ≠ 0` for `Φ`,
 `Φ′` supported near `X₀`, `Y₀`. The dependence on the data: the substitutions `g ↦ gg₀⁻¹`, `g ↦ gg₁⁻¹`; a change of basis
 of `R` or `R′` is `ω(k₁⁻¹, 1)` or `ω′(k′⁻¹, 1)` up to the displayed factor, and `P`, `P′` are invariant; a change of basis of `Q`
 writes `h` as `k⁻¹hk` and the arguments as `X₀ᵗ(k⁻¹h)⁻¹`, `Y₀k⁻¹h`. Irreducibility: the stratum of matrices of
@@ -989,7 +989,7 @@ For `n = 0` the Weil representation is the character `χ̃_V ∘ det` of `U(W)` 
 
 ### Dependencies
 
-MetaplecticAutomorphicForms §§0.1, 0.15, 0.17, 0.18, 1.1, 1.3, 2.4c, 2.5, 2.6a, 3.2a, 3.3, 3.3b, 3.4, 3.6, 3.7, 3.12, 3.14, 3.18 (Layers 0–3); SmoothRepresentationsOfLocalGroups §§SR.2.1, SR.2.2, SR.3.1, SR.4.1–SR.4.4, *segment-representations*; LocalFactorsOfTwistsAndTypes §4.1; TensorInductionAndFiniteGroupInputs §7.1; AutomorphicLFunctionsAndLocalFactors §§AL.1, AL.2; AutomorphicFormsOnReductiveGroups §§2.1, 2.2, 2.4, 5.4; LieHighestWeight §9.2; RepresentationTheory/CompactGroups Layers 4–5; OrthogonalL2Bases Parts A, D.
+MetaplecticAutomorphicForms §§0.1, 0.15, 0.17, 0.18, 1.1, 1.3, 2.4c, 2.5, 2.6a, 3.2a, 3.3, 3.3b, 3.4, 3.6, 3.7, 3.12, 3.14, 3.18 (Layers 0–3); SmoothRepresentationsOfLocalGroups §§SR.2.1, SR.2.2, SR.3.1, SR.4.1–SR.4.4, *segment-representations*; LocalFactorsOfTwistsAndTypes §4.1; TensorInductionAndFiniteGroupInputs §7.1; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2, AL.1.4.3, AL.2.1.4, AL.2.1.5; AutomorphicFormsOnReductiveGroups §§2.1, 2.2, 2.4, 5.4; LieHighestWeight §9.2; RepresentationTheory/CompactGroups Layers 4–5; OrthogonalL2Bases Parts A, D.
 
 ## Layer 4: Global Weil representation of a unitary pair
 
@@ -1456,7 +1456,7 @@ the product of its two factors: on the first variable by `χ_X(t)|t|_E^{n/2}` an
 with the scaling of the Fourier transform), `K_X`-invariance from the invariance of `dk`, and `K_{X₁}`-invariance of
 the images because `K_{X₁}` fixes `u₀` and commutes with the `m_X(l)`. (a): `t ↦ r₁^{(t)}(ω(k)Ψ)` is a Schwartz–Bruhat
 function of `t` with values in the Schwartz space, continuous in `k`, and the integrals are Tate's zeta integrals with
-their functional equation (AutomorphicLFunctionsAndLocalFactors §AL.1). (U): the Iwasawa decomposition writes every `g` as
+their functional equation (AutomorphicLFunctionsAndLocalFactors §AL.1.3.2). (U): the Iwasawa decomposition writes every `g` as
 `u·m_X(l)g₁·k` with `u` in the adelic unipotent radical of `P′`, `g₁ ∈ U(X₁)(𝔸)`, `k ∈ K_X`; the rest (the Haar measure in these
 coordinates, `|l|_E^{1−n}` being the inverse modulus of `P′` on `m_X(l)`, and the passage from the absolute bound to the
 convergence of the orbit sum): the unfolding is the integration in stages of AdelicAlgebraicGroups §2.2
@@ -1769,7 +1769,7 @@ For `U(1) × U(1, 1)` over `ℚ`, a cusp form on `U(1)` is a character `μ`, and
 
 ### Dependencies
 
-Layers 3–4; MetaplecticAutomorphicForms §§1.3, 3.2a, 3.3, 5.1, 5.2, 5.5, 5.6, 5.7; AdelicAlgebraicGroups §§2.2, 3.1, 3.4, 3.5; AutomorphicFormsOnReductiveGroups §§2.1, 4.1, 4.2; ArithmeticLocallySymmetricSpaces §ALS.F.6; AutomorphicLFunctionsAndLocalFactors §AL.1; AnalyticNumberTheoryPartII §§5.3g, 5.3h; SmoothRepresentationsOfLocalGroups §§SR.2.1, SR.2.2, *segment-representations*; LocalFactorsOfTwistsAndTypes §4.1; ClassicalGroups §6.1; Mathlib's characteristic functions of finite measures.
+Layers 3–4; MetaplecticAutomorphicForms §§1.3, 3.2a, 3.3, 5.1, 5.2, 5.5, 5.6, 5.7; AdelicAlgebraicGroups §§2.2, 3.1, 3.4, 3.5; AutomorphicFormsOnReductiveGroups §§2.1, 4.1, 4.2; ArithmeticLocallySymmetricSpaces §ALS.F.6; AutomorphicLFunctionsAndLocalFactors §AL.1.3.1 and AL.1.4.2; AnalyticNumberTheoryPartII §§5.3g, 5.3h; SmoothRepresentationsOfLocalGroups §§SR.2.1, SR.2.2, *segment-representations*; LocalFactorsOfTwistsAndTypes §4.1; ClassicalGroups §6.1; Mathlib's characteristic functions of finite measures.
 
 ## Layer 6: Siegel–Weil, doubling integrals and the Rallis inner product
 
@@ -2158,7 +2158,7 @@ Not owned here. The targets 3.3b and 6.11 extend MetaplecticAutomorphicForms §�
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-§AL.1: Tate's local zeta integrals, their functional equation and the local `γ`-factors. §AL.2: Godement–Jacquet zeta integrals and the standard local `L`-factor.
+§§AL.1.1.2, AL.1.3.1 and AL.1.3.2: Tate's local zeta integrals, their functional equation and the local `γ`-factors. §§AL.2.1.2 and AL.2.1.4: Godement–Jacquet zeta integrals and the standard local `L`-factor.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactorsPartII
 

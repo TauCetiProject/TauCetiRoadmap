@@ -308,7 +308,7 @@ A route to the result is as follows. Use the monomial temperance theorem to excl
 
 (lrs95, §1 pp.389–390 and Theorem 1.2 p.389.)
 
-*Needs:* §§1.1–1.2; GL2AutomorphicRepresentationsAndTransfer R17.4.13, adjoint-lift; AutomorphicFormsOnReductiveGroups §§2.5–2.7; AutomorphicLFunctionsAndLocalFactors AL.1 Canonical archimedean factors.
+*Needs:* §§1.1–1.2; GL2AutomorphicRepresentationsAndTransfer R17.4.13, adjoint-lift; AutomorphicFormsOnReductiveGroups §§2.5–2.7; AutomorphicLFunctionsAndLocalFactors AL.1.4.2 Canonical archimedean factors.
 
 ### Examples
 
@@ -316,7 +316,7 @@ For r=1/5 and either common parity the GL₂ exponents are ±1/5 and the adjoint
 
 ### Dependencies
 
-Layer 0; AutomorphicFormsOnReductiveGroups §§2.5–2.7 and 3.1; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields Layers 9–10; GL2AutomorphicRepresentationsAndTransfer R17.4.13; AutomorphicLFunctionsAndLocalFactors AL.1 and §AL.3.3.9.
+Layer 0; AutomorphicFormsOnReductiveGroups §§2.5–2.7 and 3.1; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields Layers 9–10; GL2AutomorphicRepresentationsAndTransfer R17.4.13; AutomorphicLFunctionsAndLocalFactors AL.1.4.2 and §AL.3.3.9.
 
 ## Layer 2: Self-pair factors and forced zeros
 
@@ -345,7 +345,7 @@ Use the supplied epsilon multiplicativity for irreducible generic normalized pri
 - At m=1 the local formula is τ(χ)q⁻ˢ. At s=1/2 its norm is sqrt(q)/sqrt(q)=1; at m=2 the norm is q²/q²=1.
 - At a ramified place away from q with factor (1−T)⁻¹ and conductor exponent 2, unramified η(p)=−1 gives (1+T)⁻¹ and epsilon multiplier (−1)²=1. The linear coefficient changes from 1 to −1 and the place is retained.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10 and AL.3.6.4; AutomorphicSpectralTheory §7.0b, Unitary induction classification, finite-place prefix only; SmoothRepresentationsOfLocalGroups SR.2–SR.3 for normalized induction and tempered support, and SR.5.2, Segments and their two representations, for the generalized Steinberg blocks; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2 and AL.3.6.1; AutomorphicLFunctionsAndLocalFactors Layer AL.1 rank-one local functional equation and explicit epsilon factors; formal power series over ℂ and nonnegative real series.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3.3.9, AL.3.3.10 and AL.3.6.4; AutomorphicSpectralTheory §7.0b, Unitary induction classification, finite-place prefix only; SmoothRepresentationsOfLocalGroups SR.2–SR.3 for normalized induction and tempered support, and SR.5.2, Segments and their two representations, for the generalized Steinberg blocks; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2 and AL.3.6.1; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.2 and AL.1.3.5 rank-one local functional equation and explicit epsilon factors; formal power series over ℂ and nonnegative real series.
 
 ### 2.1 Prime-twist functional equation
 
@@ -367,7 +367,7 @@ Apply AutomorphicLFunctionsAndLocalFactors AL.3.9.7 to the twisted canonical pai
 
 (lrs95, §2.1 pp.391–392 and Lemma 2.1 pp.392–394.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.3.9.7, AL.3.4.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.6.3 and AL.3.9.4; AutomorphicLFunctionsAndLocalFactors Layer AL.1 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.3.9.7, AL.3.4.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.6.3 and AL.3.9.4; AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
 
 ### 2.2 Archimedean trivial zero
 
@@ -460,7 +460,7 @@ A route to the result is as follows. Integration by parts in log y makes k(s)=me
 
 (lrs95, Lemma 3.1 p.396, contour-shift proof.)
 
-*Needs:* §§2.1 and 3.1–3.2; AutomorphicLFunctionsAndLocalFactors AL.1 Canonical archimedean factors; ZerosOfLFunctions Layer 1, items 3 and 5; `Complex.Gamma_ne_zero`; meromorphic orders and rectangle contour limits.
+*Needs:* §§2.1 and 3.1–3.2; AutomorphicLFunctionsAndLocalFactors AL.1.4.2 Canonical archimedean factors; ZerosOfLFunctions Layer 1, items 3 and 5; `Complex.Gamma_ne_zero`; meromorphic orders and rectangle contour limits.
 
 ### 3.4 Approximate functional equation
 
@@ -486,7 +486,7 @@ A smooth nonnegative nonzero cutoff supported inside [1,2] can be divided by its
 
 ### Dependencies
 
-Layer 2; Mathlib Mellin inversion; AutomorphicLFunctionsAndLocalFactors AL.1 gamma parameters, §AL.3.9.4 Rankin–Selberg data and §2.1 finite-function analytic-data adapter; LFunctions Layer 0; ZerosOfLFunctions Layers 1 and 3; convergent contour calculus.
+Layer 2; Mathlib Mellin inversion; AutomorphicLFunctionsAndLocalFactors AL.1.4.2 gamma parameters, §AL.3.9.4 Rankin–Selberg data and §2.1 finite-function analytic-data adapter; LFunctions Layer 0; ZerosOfLFunctions Layers 1 and 3; convergent contour calculus.
 
 ## Layer 4: Even prime twists and their first moment
 

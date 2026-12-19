@@ -100,7 +100,7 @@ Use the attachment of GSp4NonregularModularityLifting §2.5 and its pure monodro
 
 The root number is ±1 because H¹(A) is self-dual up to the twist ε⁻¹. (BCGP25 Remark 1.8.26, §1.8.24, p. 16; BCGP25 Theorem A, §1.1, pp. 2–3; BCGP25 Remark 1.8.20, §1.8.12, p. 14; BCGP25 §1.8.22, p. 15.)
 
-*Needs:* GSp4NonregularModularityLifting §2.5; EndoscopicTransferAndUnitaryTraceComparison §11.1; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; FaltingsFinitenessAndIsogenyTheorems R28.4; AutomorphicLFunctionsAndLocalFactors AL.2, Global Godement–Jacquet theory; AutomorphicFormsOnReductiveGroups §§2.3–2.7; GSp4NonregularModularityLifting §§2.5–2.6 and 2.9; ModularityAndLanglandsExtensions §§3.9, 3.26 and 3.28; ArithmeticGaloisRepresentations §5.3; §0.1.
+*Needs:* GSp4NonregularModularityLifting §2.5; EndoscopicTransferAndUnitaryTraceComparison §11.1; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; FaltingsFinitenessAndIsogenyTheorems R28.4; AutomorphicLFunctionsAndLocalFactors AL.2.4.1, Global Godement–Jacquet theory; AutomorphicFormsOnReductiveGroups §§2.3–2.7; GSp4NonregularModularityLifting §§2.5–2.6 and 2.9; ModularityAndLanglandsExtensions §§3.9, 3.26 and 3.28; ArithmeticGaloisRepresentations §5.3; §0.1.
 
 ### Examples
 

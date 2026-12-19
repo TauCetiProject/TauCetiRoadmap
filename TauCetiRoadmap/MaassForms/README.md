@@ -1265,7 +1265,7 @@ At s=5/4 the weighted Cauchy–Schwarz exponent can be 5/4 on both sides.
 
 ### Dependencies
 
-Layers 2 and 4; AutomorphicLFunctionsAndLocalFactors AL.R.1–AL.R.3, AL.2 and AL.3.5–AL.3.6; LFunctions Layer 0.
+Layers 2 and 4; AutomorphicLFunctionsAndLocalFactors AL.R.1–AL.R.3, AL.2.1.4, AL.2.6.1, AL.2.6.2, AL.3.16.1, AL.3.16.2 and AL.3.5–AL.3.6; LFunctions Layer 0.
 
 ## Layer 7: Maass forms on `PSL₂(ℤ[i])\H³`
 

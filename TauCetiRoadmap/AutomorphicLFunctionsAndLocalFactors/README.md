@@ -484,7 +484,7 @@ For `n=1` the prerequisites reduce to rank one. The restricted tensor of an idel
 
 ### Dependencies
 
-AutomorphicFormsOnReductiveGroups §§2.3–2.7 and 3.4–3.5; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields layers 5–6; SmoothRepresentationsOfLocalGroups SR.1–SR.4; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; ArithmeticGaloisDuality §R02.3.2; IntegralHeckeAndGaloisDeterminants §3a.1; ReductiveGroupsPartII RG2.5; AL.0, through Curve additive analysis (AL.0.6.1).
+AutomorphicFormsOnReductiveGroups §§2.3–2.7 and 3.4–3.5; ArithmeticLocallySymmetricSpaces ALS.F.6; GlobalNumberFields layers 5–6; SmoothRepresentationsOfLocalGroups SR.1–SR.4; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; ArithmeticGaloisDuality §R02.3.2; IntegralHeckeAndGaloisDeterminants §3a.1; ReductiveGroupsPartII RG2.5; §AL.0.6.1.
 
 ## Layer AL.1: Local eigendistributions and Hecke L-functions
 
@@ -997,7 +997,7 @@ Over `ℂ`, the trace Gaussian gives `πΓ_C`, while a weight-two real discrete-
 
 ### Dependencies
 
-AL.0; AnalyticNumberTheoryPartI §2.3a; AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; ArithmeticGaloisRepresentations §2.7; GlobalNumberFields layers 9–10; ClassFieldTheory layer 7; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; the archimedean representation/parameter and restricted tensor prerequisites here.
+AnalyticNumberTheoryPartI §2.3a; AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; ArithmeticGaloisRepresentations §2.7; GlobalNumberFields layers 9–10; ClassFieldTheory layer 7; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; the archimedean representation/parameter and restricted tensor prerequisites here.
 
 ## Layer AL.2: Godement–Jacquet standard functions
 
@@ -1076,7 +1076,7 @@ The theorem `AL2.godementJacquetLocal` states the finite-place assertions of thi
 
 With positive trace Fourier transform Φ̂(Y)=∫Φ(X)ψ(tr(XY))dX and self-dual additive measure, `Z(1−s,β̌,Φ̂)/L(1−s,π∨)=ε(s,π,ψ)Z(s,β,Φ)/L(s,π), β̌(g)=β(g^(−1))`. `ε` is a nonzero monomial in `q^(−s)` at finite places.
 
-Work under the following hypotheses. Haar and `ψ` conventions agree with AL.1; convert explicitly from native negative Fourier kernel.
+Work under the following hypotheses. Haar and `ψ` conventions agree with the local Tate normalization in §AL.1.3.1; convert explicitly from native negative Fourier kernel.
 
 `AL2.godementJacquetLocal` states this equation at a finite place with `P_(π∨)(0)=1` and `ε·q^(−ks)` the nonzero monomial: `Z(1−s,β̌,Φ̂)·P_(π∨)(q^(s−1))` and `ε·q^(−ks)·Z(s,β,Φ)·P_π(q^(−s))` agree as germs at every point, with `Φ̂` the native negative-kernel Fourier integral against Tau Ceti's trace form `TauCeti.traceBilinForm`, `(X,Y)↦tr(XY)`, evaluated at `−Y`. Its `ε` is relative to the additive Haar measure chosen on `Mat_n(F)` and equals `ε(s,π,ψ)` when that measure is self-dual for `ψ∘tr`.
 
@@ -1176,7 +1176,7 @@ For `π` as above and every `n≥0, dimℂ π^{K₁(pⁿ)}=max(0,n−c(π)+1)`. 
 
 **Checks.** Over `𝔽_q((T))`, a generic unramified principal series has fixed-space dimension `n+1` at level n; an unramified Steinberg twist has dimension n; at every field and positive conductor c the dimension is zero at `n=c−1` and one at `n=c`.
 
-*Needs:* GL₂ newvector-conductor (AL.2.2.3); SmoothRepresentationsOfLocalGroups SR.3 and the `GL₂` Kirillov construction in Casselman’s proof; the `K₀` subgroup of this section; the last-row `K₁` subgroup of this section; SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals; AL.2's local integral/factor prefix through The standard local L-factor (AL.2.1.4), before newform tests.
+*Needs:* GL₂ newvector-conductor (AL.2.2.3); SmoothRepresentationsOfLocalGroups SR.3 and the `GL₂` Kirillov construction in Casselman’s proof; the `K₀` subgroup of this section; the last-row `K₁` subgroup of this section; SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals; §§AL.2.1.2, AL.2.1.3 and AL.2.1.4.
 
 *Source:* Casselman, Theorem 1, p. 302; Corollary to the Proof, p. 306; Kirillov construction in the proof, pp. 303–306.
 
@@ -1288,7 +1288,7 @@ At rank one the matrix integral is the Tate integral; at rank two its determinan
 
 ### Dependencies
 
-AL.0–AL.1; AnalyticNumberTheoryPartI §§2.1a and 2.3a; AnalyticNumberTheoryPartII §5.3h; SmoothRepresentationsOfLocalGroups SR.3–SR.5; the archimedean representation/parameter and restricted tensor prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §2.3; AlgebraicCurves §3.3; IntegralHeckeAndGaloisDeterminants §3a.1; completed ArithmeticDirichletSeries layers 3 and 8.
+AnalyticNumberTheoryPartI §§2.1a and 2.3a; AnalyticNumberTheoryPartII §5.3h; SmoothRepresentationsOfLocalGroups SR.3–SR.5; the archimedean representation/parameter and restricted tensor prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §2.3; AlgebraicCurves §3.3; IntegralHeckeAndGaloisDeterminants §3a.1; completed ArithmeticDirichletSeries layers 3 and 8.
 
 ## Layer AL.3: Rankin–Selberg theory and function-field factors
 
@@ -2292,7 +2292,7 @@ For the normalized level-one Hecke–Maass cusp eigenform with `r∈ℝ`, let `�
 
 (Source: Humphries–Nordentoft, §4.1.1, (4.5), p.21; Cogdell, Fields lectures, Lecture 9 §3 and §6, pp.71–74, self-pair pole; the gamma comparison uses the real gamma reflection formula.)
 
-*Needs:* The normalized Maass standard L-function (AL.2.6.1); The Rankin–Selberg local L-factor (AL.3.2.3); §§AL.3.5.3 and AL.3.6.1; AnalyticNumberTheoryPartI §2.3a at the trivial character, and AL.1’s canonical archimedean factors.
+*Needs:* The normalized Maass standard L-function (AL.2.6.1); The Rankin–Selberg local L-factor (AL.3.2.3); §§AL.3.5.3 and AL.3.6.1; AnalyticNumberTheoryPartI §2.3a at the trivial character, and §AL.1.4.2 (canonical archimedean factors).
 
 #### AL.3.16.2 The Maass Fourier and Petersson normalization
 
@@ -2312,7 +2312,7 @@ For `GL₂×GL₁` the exponent is `s−1/2`; in equal rank one the product-char
 
 ### Dependencies
 
-AL.0–AL.2; Mathlib `Matrix.charpolyRev` and `Matrix.kronecker` for the function-field local determinants; SmoothRepresentationsOfLocalGroups SR.2–SR.5; the representation prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §§2.2–2.4; LFunctions §0.1 and ZerosOfLFunctions §§0.2–0.3 and 1.2 for the Rankin–Selberg analytic card; ArithmeticLocallySymmetricSpaces ALS.5b; AlgebraicCurves layers 0, 4, 5, 9 and 12; JacobianChallenge A and D–F; SchemeAndStackFoundations layers 0–3; AlgebraicVectorBundles L0B and L2B; AlgebraicModuliForArithmeticGeometry layers 1–5; SchemeAndStackFoundations §0.29 (scheme Frobenius); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and F.10.1–F.10.5; EtaleCohomologyFoundations §0.11 (smooth trace and curve duality), with §§0.9–0.10 for cycle classes and smooth-boundary purity; DeligneWeightsAndPurity DWP.0–DWP.1 and DWP.5–DWP.7, with §§0.17, 1.7, 1.10, 6.4, 7.15 and 10.1–10.3 for the weight-facing acceptance suite; EtaleCohomologyFoundations §§F.5–F.7 for that suite's duality, cycle classes and projective-space cohomology.
+Mathlib `Matrix.charpolyRev` and `Matrix.kronecker` for the function-field local determinants; SmoothRepresentationsOfLocalGroups SR.2–SR.5; the representation prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §§2.2–2.4; LFunctions §0.1 and ZerosOfLFunctions §§0.2–0.3 and 1.2 for the Rankin–Selberg analytic card; ArithmeticLocallySymmetricSpaces ALS.5b; AlgebraicCurves layers 0, 4, 5, 9 and 12; JacobianChallenge A and D–F; SchemeAndStackFoundations layers 0–3; AlgebraicVectorBundles L0B and L2B; AlgebraicModuliForArithmeticGeometry layers 1–5; SchemeAndStackFoundations §0.29 (scheme Frobenius); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and F.10.1–F.10.5; EtaleCohomologyFoundations §0.11 (smooth trace and curve duality), with §§0.9–0.10 for cycle classes and smooth-boundary purity; DeligneWeightsAndPurity DWP.0–DWP.1 and DWP.5–DWP.7, with §§0.17, 1.7, 1.10, 6.4, 7.15 and 10.1–10.3 for the weight-facing acceptance suite; EtaleCohomologyFoundations §§F.5–F.7 for that suite's duality, cycle classes and projective-space cohomology.
 
 ## Layer AL.4: Parameters and local determinant comparisons
 
@@ -2626,7 +2626,7 @@ At `s=0, 1−p^(−s)` has derivative `log(p)`, and its square has second deriva
 
 ### Dependencies
 
-AL.1–AL.4; the generic finite-place newform target; Tau Ceti's modular coefficient and L-function APIs; the actual critical-value algebraicity input with nonzero period and Gauss sum specified in AL.5. AL.5.1.3 also uses SmoothRepresentationsOfLocalGroups SR.5.2 *classical-llc-normalization* and Archimedean `GLₙ` parameters (AL.R.2) for the parameters of the local components.
+The earlier analytic targets are cited under the individual results. §AL.5.1.3 also uses SmoothRepresentationsOfLocalGroups SR.5.2 *classical-llc-normalization* and the archimedean `GLₙ` parameters (§AL.R.2) for the parameters of the local components. §AL.5.2.1 uses Tau Ceti's modular coefficient and L-function APIs and the stated critical-value algebraicity input with its nonzero period and Gauss sum.
 
 ## Downstream consumers
 

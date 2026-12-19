@@ -100,7 +100,7 @@ of ψ.
 Prove `c(π) = a(rec π)` on generic classes and, separately, the compatibility of all
 character-twisted standard L- and ε-factors: for every quasi-character χ of `Fˣ`,
 `L(s,π⊗χ∘det) = L(s,rec π ⊗ χ)` and `ε(s,π⊗χ∘det,ψ) = ε(s,rec π ⊗ χ,ψ)`, where the left sides are
-AutomorphicLFunctionsAndLocalFactors AL.2.1.4's standard factors and AL.2's epsilon factor with
+AutomorphicLFunctionsAndLocalFactors §§AL.2.1.4 and AL.2.1.5 for the standard and epsilon factors with
 the self-dual measure, and the right sides are the Weil–Deligne L-factor of
 ArithmeticGaloisRepresentations §2.5 and the Weil–Deligne local constant defined above.
 R16.3.5 records the ε-exponent formula as a comparison theorem with the independently defined
@@ -457,7 +457,7 @@ For irreducible supercuspidal π with central character ω and nontrivial ψ, re
 
 Smooth characteristic-zero supercuspidal; additive-character and central-character choices visible.
 
-*Needs:* R16.2/local-classification; SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals; AutomorphicLFunctionsAndLocalFactors AL.0.3.1; AutomorphicLFunctionsAndLocalFactors AL.2.
+*Needs:* R16.2/local-classification; SmoothRepresentationsOfLocalGroups SR.2.3/whittaker-functionals; AutomorphicLFunctionsAndLocalFactors AL.0.3.1; AutomorphicLFunctionsAndLocalFactors AL.2.1.5.
 
 *Source:* [casselman73], p. 302, equation (1.2). [dlb17], §7.5, Remark 7.10, p. 39; §11.2, proof of Theorem 11.7, p. 62, for the L∞/Γ smooth comparison.
 
@@ -663,7 +663,7 @@ of epsilon factors. Prove the conductor comparison `c(π) = a(r_π,N_π)`, where
 
 Separately, with ψ of conductor O and self-dual additive measure, prove
 `ε(s,π,ψ) = ε(1/2,π,ψ) q^{−c(π)(s−1/2)}` using the normalized
-AutomorphicLFunctionsAndLocalFactors AL.2 epsilon factors. For `ψ_a(x)=ψ(ax)`,
+AutomorphicLFunctionsAndLocalFactors §AL.2.1.5 epsilon factors. For `ψ_a(x)=ψ(ax)`,
 `ε(s,π,ψ_a)=ωπ(a)|a|^{2s−1}ε(s,π,ψ)`; the measure is changed to the corresponding
 self-dual one. An unramified twist by `ν^t` replaces s by s+t and leaves the inertial type,
 monodromy and conductor unchanged. For a ramified χ, use the full tensor-parameter
@@ -674,7 +674,7 @@ For sufficiently ramified χ, prove the stability formula
 of `π⊗χdet` and its contragredient. Here c_χ is chosen with valuation `a(χ)+n(ψ)` and
 `χ(1+x)=ψ(x/c_χ)` on deep units; the conductor threshold depends on π and ψ.
 This is the explicit local constant used in R17.4/outside-s-gl2-converse, and the
-rank-one constants come from AutomorphicLFunctionsAndLocalFactors AL.1 and
+rank-one constants come from AutomorphicLFunctionsAndLocalFactors §AL.1.3.1 and
 ArithmeticGaloisRepresentations §2.7. No formula for arbitrary low-conductor twists
 is inferred from this stability statement.
 
@@ -793,7 +793,7 @@ For a Steinberg twist at q=4 and α=1, geometric Frobenius is diag(1/2,2) and N=
 
 ### Dependencies
 
-R16.2; ClassFieldTheory Layers 7 and 9; ArithmeticGaloisRepresentations Layers 2–3; AutomorphicLFunctionsAndLocalFactors AL.1–AL.2; AutomorphicSpectralTheory §§0.48–0.49; R16.0/local-langlands.
+R16.2; ClassFieldTheory Layers 7 and 9; ArithmeticGaloisRepresentations Layers 2–3; AutomorphicLFunctionsAndLocalFactors AL.1.3.1, AL.1.4.4, AL.2.1.4, AL.2.1.5, AL.2.2.3 and AL.2.2.4; AutomorphicSpectralTheory §§0.48–0.49; R16.0/local-langlands.
 
 ## Layer R16.4: Global cuspidal representations
 
@@ -951,11 +951,11 @@ R16.1–R16.3; ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; ArithmeticGaloisR
 
 ### R16.5.1 The GL₂ Whittaker Mellin comparison
 
-For factorizable cusp φ and Wφ=⊗vWv, the integral `∫_{F×\𝔸×}φ(diag(a,1))χ(a)|a|^{s−1/2}d×a` unfolds to `∫_{𝔸×}Wφ(diag(a,1))χ(a)|a|^{s−1/2}d×a` and factors into the AutomorphicLFunctionsAndLocalFactors AL.2 local Whittaker zeta integrals in a common right half-plane. At unramified places with normalized spherical Wv the factor is L(s,πv⊗χv); at ramified places a imported test vector realizes the L-factor, rather than every newvector doing so for every ramified twist. Compare this integral with AutomorphicLFunctionsAndLocalFactors AL.2’s Godement–Jacquet standard factor and AutomorphicLFunctionsAndLocalFactors §AL.3.5.3’s GL₂×GL₁ Rankin–Selberg integral, using their shared LLC normalization.
+For factorizable cusp φ and Wφ=⊗vWv, the integral `∫_{F×\𝔸×}φ(diag(a,1))χ(a)|a|^{s−1/2}d×a` unfolds to `∫_{𝔸×}Wφ(diag(a,1))χ(a)|a|^{s−1/2}d×a` and factors into the AutomorphicLFunctionsAndLocalFactors §AL.3.2.1 local Whittaker zeta integrals in a common right half-plane. At unramified places with normalized spherical Wv the factor is L(s,πv⊗χv); at ramified places a imported test vector realizes the L-factor, rather than every newvector doing so for every ramified twist. Compare this integral with AutomorphicLFunctionsAndLocalFactors §AL.2.1.4’s Godement–Jacquet standard factor and AutomorphicLFunctionsAndLocalFactors §AL.3.5.3’s GL₂×GL₁ Rankin–Selberg integral, using their shared LLC normalization.
 
 Cuspidal φ, Hecke character χ; factorizable measures with standard unit volume at almost all finite places; absolute convergence first.
 
-*Needs:* R16.4/global-whittaker-expansion; R16.2/spherical-whittaker-values; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); ArithmeticGaloisRepresentations §2.7 (Global inputs: scalar adelic Schwartz–Bruhat space); AutomorphicLFunctionsAndLocalFactors AL.1; AutomorphicLFunctionsAndLocalFactors AL.2; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.1, AL.3.2.3, AL.3.3.6, AL.3.5.3.
+*Needs:* R16.4/global-whittaker-expansion; R16.2/spherical-whittaker-values; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors); ArithmeticGaloisRepresentations §2.7 (Global inputs: scalar adelic Schwartz–Bruhat space); AutomorphicLFunctionsAndLocalFactors AL.1.3.1; AutomorphicLFunctionsAndLocalFactors AL.2.1.2, AL.2.1.4, AL.2.2.5 and AL.3.3.7; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.1, AL.3.2.3, AL.3.3.6, AL.3.5.3.
 
 *Source:* [jl70], Theorem11.1 p.180; formula (11.1.2) and its Euler product, pp.183–184; Lemma11.1.3 p.184.
 
@@ -965,7 +965,7 @@ Let Π=⊗′vΠv be an irreducible admissible generic GL₂(𝔸F) tensor, with
 
 Number field F; uniform bound |χᵢ,v(ϖv)| between `qv^{−r}` and `qv^r` for a common r at principal-series unramified places; all local constituents infinite-dimensional/generic; full archimedean and analytic conditions above.
 
-*Needs:* R16.5/whittaker-integral-comparison; R16.2/archimedean-classification; AutomorphicLFunctionsAndLocalFactors AL.1; AutomorphicLFunctionsAndLocalFactors AL.2; AutomorphicSpectralTheory §§0.48–0.49; ArithmeticLocallySymmetricSpaces ALS.F.6; AutomorphicLFunctionsAndLocalFactors AL.3.9.5.
+*Needs:* R16.5/whittaker-integral-comparison; R16.2/archimedean-classification; AutomorphicLFunctionsAndLocalFactors AL.1.3.1 and AL.1.4.2; AutomorphicLFunctionsAndLocalFactors AL.2.1.4, AL.2.1.5, AL.2.4.1 and AL.3.3.8; AutomorphicSpectralTheory §§0.48–0.49; ArithmeticLocallySymmetricSpaces ALS.F.6; AutomorphicLFunctionsAndLocalFactors AL.3.9.5.
 
 *Source:* [jl70], Theorem 11.3, p. 186; [converse], §2 pp. 5–6; §3 Theorem 3.1, p. 6, n=2.
 
@@ -981,11 +981,11 @@ f in the existing Γ₁(N) normalized newform carrier, nebentypus compatible wit
 
 ### R16.5.4 Global functional equation and conductor normalization
 
-For the standard global additive character obtained from the trace F/ℚ and compatible self-dual local measures, put A(π)=|Disc(F)|²·N(𝔣π) in rank two. In the unitary variable, `Λ(s,π)=A(π)^{s/2}L_f(s,π)L_∞(s,π)`. Its functional equation is Λ(s,π)=ε(1/2,π)Λ(1−s,π̃), with ε(1/2,π) the product of the local root numbers in AutomorphicLFunctionsAndLocalFactors AL.1/AutomorphicLFunctionsAndLocalFactors §AL.3.3.2’s convention. For a weight-k form over ℚ and t=s+(k−1)/2, the exchange is t↔k−t. Changing local `ψ_v` by a global a∈F× multiplies each local epsilon by `ω_v(a)|a|_v^{2s−1}`; their product is one by central-character automorphy and the product formula. The discriminant square is the rank-two conductor contribution; for F=ℚ it is one.
+For the standard global additive character obtained from the trace F/ℚ and compatible self-dual local measures, put A(π)=|Disc(F)|²·N(𝔣π) in rank two. In the unitary variable, `Λ(s,π)=A(π)^{s/2}L_f(s,π)L_∞(s,π)`. Its functional equation is Λ(s,π)=ε(1/2,π)Λ(1−s,π̃), with ε(1/2,π) the product of the local root numbers in AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1 and AL.3.3.2’s convention. For a weight-k form over ℚ and t=s+(k−1)/2, the exchange is t↔k−t. Changing local `ψ_v` by a global a∈F× multiplies each local epsilon by `ω_v(a)|a|_v^{2s−1}`; their product is one by central-character automorphy and the product formula. The discriminant square is the rank-two conductor contribution; for F=ℚ it is one.
 
 Use AutomorphicLFunctionsAndLocalFactors §AL.2.4.1 global completion, the trace-normalized global ψ and self-dual measures; finite conductor from conductorEpsilon.
 
-*Needs:* R16.3/conductor-epsilon-comparison; R16.5/classical-l-function-comparison; AutomorphicLFunctionsAndLocalFactors AL.1; AutomorphicLFunctionsAndLocalFactors §AL.2.4.1.
+*Needs:* R16.3/conductor-epsilon-comparison; R16.5/classical-l-function-comparison; AutomorphicLFunctionsAndLocalFactors AL.1.3.1, AL.1.4.2 and AL.1.6.1; AutomorphicLFunctionsAndLocalFactors §AL.2.4.1.
 
 *Source:* [jl70], Theorem 11.1, p. 180.
 
@@ -995,7 +995,7 @@ At weight k=2 the unitary variable s becomes t=s+1/2, so s↦1−s becomes t↦2
 
 ### Dependencies
 
-R16.2–R16.4; AutomorphicLFunctionsAndLocalFactors §§AL.0, AL.1, AL.2, AL.3.2.1, AL.3.2.3, AL.3.3.6, AL.3.5.3, AL.3.9.5; ArithmeticGaloisRepresentations §2.7 (Global inputs); AutomorphicSpectralTheory §§0.48–0.50; ArithmeticLocallySymmetricSpaces ALS.F.6; R16.1/finite-level-comparison; ModularForms Layers 4 and 7.
+R16.2–R16.4; AutomorphicLFunctionsAndLocalFactors §§AL.0.3.1, AL.1.3.1, AL.1.4.2, AL.1.6.1, AL.2.1.4, AL.2.1.5, AL.2.2.5, AL.2.4.1, AL.3.3.7, AL.3.3.8, AL.3.2.1, AL.3.2.3, AL.3.3.6, AL.3.5.3, AL.3.9.5; ArithmeticGaloisRepresentations §2.7 (Global inputs); AutomorphicSpectralTheory §§0.48–0.50; ArithmeticLocallySymmetricSpaces ALS.F.6; R16.1/finite-level-comparison; ModularForms Layers 4 and 7.
 
 ## Layer R16.6: Classical and Hilbert weights
 
@@ -1106,7 +1106,7 @@ For N>0 and odd nebentypus χ, the existing primitive normalized weight-one cusp
 
 N>0; χ(−1)=−1; existing primitive newform carrier with k=1 and exact conductor; chosen AutomorphicSpectralTheory §§0.48–0.49 limit globalization and R16.1/finite-level-comparison dictionary.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §§7.2–7.3; R16.2/archimedean-classification; R16.4/global-multiplicity-one; R16.1/finite-level-comparison; AutomorphicSpectralTheory §§0.48–0.49; AutomorphicLFunctionsAndLocalFactors AL.1; ModularForms Layer 4; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors).
+*Needs:* AutomorphicFormsOnReductiveGroups §§7.2–7.3; R16.2/archimedean-classification; R16.4/global-multiplicity-one; R16.1/finite-level-comparison; AutomorphicSpectralTheory §§0.48–0.49; AutomorphicLFunctionsAndLocalFactors AL.1.4.4; ModularForms Layer 4; AutomorphicLFunctionsAndLocalFactors AL.2.2 (GL₂ newvectors).
 
 **Checks.**
 - A weight-one classical cusp eigenform returns its own q-expansion after normalized descent.
@@ -2322,7 +2322,7 @@ Let E/F be a supplied solvable normal extension with specified embeddings of com
 
 ### R17.4.12 Completing the excluded places in the GL₃ converse argument
 
-Let T be a finite set of finite places of a number field F. Give irreducible admissible generic local GL₃ representations `Π_v` for every v∉T, including generic archimedean modules with their smooth moderate-growth globalizations, with trivial central character, spherical almost everywhere, and convergent partial Euler products in a right half-plane. Use AutomorphicLFunctionsAndLocalFactors AL.2–3's factors and duals, including all archimedean factors. Suppose that, for every Hecke quasicharacter χ whose unit restriction at each v∈T has conductor above a fixed threshold, `L^T(s,Π⊗χ)` and `L^T(s,Π̃⊗χ⁻¹)` are entire, bounded in finite vertical strips, and satisfy
+Let T be a finite set of finite places of a number field F. Give irreducible admissible generic local GL₃ representations `Π_v` for every v∉T, including generic archimedean modules with their smooth moderate-growth globalizations, with trivial central character, spherical almost everywhere, and convergent partial Euler products in a right half-plane. Use AutomorphicLFunctionsAndLocalFactors §§AL.1.4.2, AL.2.1.4, AL.2.1.5, AL.3.2.3 and AL.3.3.2 for the standard and pair factors, duals and archimedean factors. Suppose that, for every Hecke quasicharacter χ whose unit restriction at each v∈T has conductor above a fixed threshold, `L^T(s,Π⊗χ)` and `L^T(s,Π̃⊗χ⁻¹)` are entire, bounded in finite vertical strips, and satisfy
 
 `L^T(s,Π⊗χ)=ε^T(s,Π⊗χ)·∏_{v∈T}ε(s,χ_v,ψ_v)³·L^T(1−s,Π̃⊗χ⁻¹)`.
 
@@ -2428,9 +2428,9 @@ genuine central weights cancel in the integrand; at a spherical good place the q
 roots α/β,1,β/α, whereas the pole exclusions at bad places require the prescribed ramification.
 
 *Needs:* ArithmeticGaloisRepresentations §2.7 (Global inputs: scalar adelic Schwartz–Bruhat
-space, Fourier inversion and Poisson); AutomorphicLFunctionsAndLocalFactors AL.0
+space, Fourier inversion and Poisson); AnalyticNumberTheoryPartII §§5.3g and 5.3h
 (local and vector-space Fourier/Poisson refinements for the Weil representation);
-AutomorphicLFunctionsAndLocalFactors AL.1 (local Tate factors and distribution refinements);
+AutomorphicLFunctionsAndLocalFactors AL.1.3.1, AL.1.3.2 and AL.1.3.3 (local Tate factors and distribution refinements);
 AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2, AL.3.2.1, AL.3.2.3 (Whittaker and pair integrals);
 ArithmeticLocallySymmetricSpaces ALS.F.6 (cusp forms); R16.1/haar-quotient-comparison.
 
@@ -2651,7 +2651,7 @@ For A=diag(2,3), residue degree two gives diag(4,9) with trace 13 and determinan
 
 ### Dependencies
 
-R16.1–R16.5; R17.2; GlobalNumberFields Layers 8–9; ArithmeticGaloisRepresentations §2.7 (Global inputs); ClassicalArithmeticCompletion §§7.12b–7.12c; ClassFieldTheory Layers 9 and 11; AutomorphicLFunctionsAndLocalFactors AL.1–AL.4; AutomorphicSpectralTheory §§0.48–0.50; ArithmeticLocallySymmetricSpaces ALS.F.6; R16.0/local-langlands.
+R16.1–R16.5; R17.2; GlobalNumberFields Layers 8–9; ArithmeticGaloisRepresentations §2.7 (Global inputs); ClassicalArithmeticCompletion §§7.12b–7.12c; ClassFieldTheory Layers 9 and 11; AutomorphicLFunctionsAndLocalFactors AL.1.3.1, AL.1.4.4, AL.2.1.4, AL.2.1.5, AL.2.4.1, AL.3.2.3, AL.3.3.2, AL.3.7.2, AL.4.1.1 and AL.4.2.1; AutomorphicSpectralTheory §§0.48–0.50; ArithmeticLocallySymmetricSpaces ALS.F.6; R16.0/local-langlands.
 
 ## Layer R17.5: Automorphic induction and solvable Artin representations
 
@@ -2722,13 +2722,13 @@ Let `ρ:G_F→GL₂(ℂ)` be continuous, irreducible and finite-image, and π a 
 
 Proof: Let `π_v^ρ` be the generic tempered local representation of `ρ^∨|W_Fv` (N=0), using R16.0/local-langlands. Under geometric reciprocity the central character of π corresponds to (detρ)⁻¹; its uniformizer value is detρ at arithmetic Frobenius: their quotient agrees with 1 almost everywhere, hence is 1 by the GL₁ Hecke pole criterion. ArithmeticGaloisRepresentations §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula) supplies the arithmetic character constants, standard-function evaluations and finite-sum root-number identity. Every global twist used below is a finite-image Hecke character χ₀ times a power `|·|^{s₀}` of the norm (R16.1/full-local-character-prescription and its one-place quasi-character variant), so ρ⊗χ₀ has finite image, and ClassicalArithmeticCompletion §7.12c, applied to ρ⊗χ₀ and shifted by s₀, gives the completed meromorphic functional equation of the twist with root number the product of the local constants of its §7.12b. Artin entireness is not used. Transport all character twists through the dual bridge: the geometric datum compared with `π_v⊗χ_v` is `ρ^∨|W_Fv⊗χ_v`. Its factors are the classical arithmetic Artin factors of ρ with the reciprocal scalar twist. Compare the resulting functional equation with the cuspidal equation of π.
 
-Fix a bad finite place v and any unitary local `χ_v`. Prescribe `χ_v` there and sufficiently ramified characters at the other bad finite places. The full-local prescription and its one-place quasi-character variant produce a global χ; extra ramification at good places causes no difficulty because matching parameters give matching factors for every twist. At the other bad places, GL₂ stability gives identical γ-factors for `π_w` and `π_w^ρ`, since their central characters agree, and their twisted L-factors are 1. For supercuspidals stability follows by the finite type Gauss sum; for principal series and special representations it follows from the rank-one stability and product formulas supplied by AutomorphicLFunctionsAndLocalFactors AL.1 and ArithmeticGaloisRepresentations §2.7. Cancellation of the good, archimedean and other bad factors isolates `γ(s,π_v⊗χ_v,ψ_v)=γ(s,π_v^ρ⊗χ_v,ψ_v)`.
+Fix a bad finite place v and any unitary local `χ_v`. Prescribe `χ_v` there and sufficiently ramified characters at the other bad finite places. The full-local prescription and its one-place quasi-character variant produce a global χ; extra ramification at good places causes no difficulty because matching parameters give matching factors for every twist. At the other bad places, GL₂ stability gives identical γ-factors for `π_w` and `π_w^ρ`, since their central characters agree, and their twisted L-factors are 1. For supercuspidals stability follows by the finite type Gauss sum; for principal series and special representations it follows from the rank-one stability and product formulas supplied by AutomorphicLFunctionsAndLocalFactors §AL.1.3.1 and ArithmeticGaloisRepresentations §2.7. Cancellation of the good, archimedean and other bad factors isolates `γ(s,π_v⊗χ_v,ψ_v)=γ(s,π_v^ρ⊗χ_v,ψ_v)`.
 
 Recover each L-factor from this identity. For a unitary generic GL₂ representation every pole of its local L-function has real part <1/2; poles of the dual factor at 1−s have real part >1/2. Thus they cannot cancel in γ=εL(1−s,dual)/L(s), and the zeros in the left half-plane determine the polynomial with constant term 1. Equality of γ gives equality of L and then ε. Nonunitary character twists follow by translating s. Rank-two factor recognition now identifies the representations: principal-series factors recover the unordered inducing characters and distinguish special representations; for supercuspidals the twisted ε Gauss sums recover the type character on minimal elements by finite Fourier inversion, then the inducing type and compact induction. This is the GL₂ argument of Bushnell–Henniart §27, including wild dyadic types.
 
 **Checks.** Twist Std(S₃) for x³−2 by the cubic character modulo 7 with χ(3)=ζ₃. At p=31 the roots 4,7,20 show split Frobenius, so arithmetic eigenvalues are ζ₃,ζ₃ and geometric eigenvalues of ρ are ζ₃⁻¹,ζ₃⁻¹; rec π uses `ρ^∨`. Matching almost everywhere without matching infinity does not allow archimedean cancellation. A ramified auxiliary global character is harmless at a good place only after comparing the whole local parameter. L=1 does not distinguish two supercuspidals; twisted ε-factors and type recognition do.
 
-*Needs:* R17.5/global-weil-group; R16.1/full-local-character-prescription; R16.3; R16.0/local-langlands; R16.2/archimedean-classification (unitary GL₂ classification); AutomorphicLFunctionsAndLocalFactors AL.1 (Hecke pole criterion and normalization refinements), AutomorphicLFunctionsAndLocalFactors AL.2 (local/global functional equations); ArithmeticGaloisRepresentations §§2.4–2.5 (local parameters), §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); ClassicalArithmeticCompletion §7.12b (inductive local constants of Weil representations) and §7.12c (the completed meromorphic functional equation of finite-image Artin functions, with root number the product of those constants).
+*Needs:* R17.5/global-weil-group; R16.1/full-local-character-prescription; R16.3; R16.0/local-langlands; R16.2/archimedean-classification (unitary GL₂ classification); AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors AL.2.1.5 and AL.2.4.1 (local/global functional equations); ArithmeticGaloisRepresentations §§2.4–2.5 (local parameters), §2.7 (Local-constant Gauss sum, Standard-test-function evaluations and Root-number product formula: arithmetic character constants, standard-function evaluations and the finite-sum root-number identity); ClassicalArithmeticCompletion §7.12b (inductive local constants of Weil representations) and §7.12c (the completed meromorphic functional equation of finite-image Artin functions, with root number the product of those constants).
 
 *Source:* [jl70], Theorem 12.2 and Lemma 12.5, pp. 208–213; [bh06], §23.8 pp. 146–147, §25.7 p. 162, §26.1 p. 162, §27.1–8 pp. 170–176. The cancellation and unitary pole separation are the derivation used here; the cited theorem does not remove the archimedean hypothesis.
 
