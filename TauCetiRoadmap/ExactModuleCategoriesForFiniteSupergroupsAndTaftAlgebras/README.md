@@ -1,305 +1,315 @@
 # Roadmap: exact module categories for finite supergroups and Taft algebras
 
-**Summary.** This roadmap classifies indecomposable exact module categories
-over two basic nonsemisimple finite tensor categories.  For a finite
-supergroup tensor category `Rep(G ⋉ W, u)`, the classification data are an
-`H`-stable subspace `Y ⊂ W`, an invariant quadratic form `B` on `Y`, a
-subgroup `H ≤ G` and a projective factor set `ψ`.  The resulting module
-category is built from the Clifford algebra of `(Y,B)` and the twisted group
-algebra of `(H,ψ)`.  For the Taft Hopf algebra `H_ℓ`, every divisor `d ∣ ℓ`
-supports one nonsemisimple indecomposable exact module category and a
-one-parameter family of semisimple ones, all with `d` simple objects.
+**Summary.** Classify indecomposable exact module categories over `Rep(G ⋉ W,u)` and
+over the Taft Hopf algebra `H_ℓ`. Supergroup data consist of `H ≤ G`, an `H`-stable
+`Y ⊂ W`, an invariant quadratic form `B` and a projective factor set. The classification
+objects are **right modules in the tensor category over the right-simple normal-form
+algebras**, with their tensor action. Their identification with graded or ungraded
+Clifford-projective modules is a further comparison involving both Clifford rank and `u ∈ H`.
+For every positive divisor `d ∣ ℓ`, the Taft classification has one nonsemisimple category
+and one scalar-parameter family of semisimple categories, each with `d` simple objects.
 
-The proofs classify simple algebra objects through their module categories,
-using internal Ends and filtrations by odd or skew derivations.  They retain
-the module action, exactness witness and equivalence relation; a list of
-ordinary algebras is not the categorical conclusion.
+Retain the full algebra-object structure, exactness, internal Ends and module equivalences;
+an ordinary algebra list or a count of simples is not the categorical classification.
 
-**Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
-and authorized publication.  The roadmap was developed with **Muse Spark and
-Codex**, from EGNO §7.25.1 and the primary Etingof--Ostrik paper cited below.
-This attribution does not claim independent expert review.
+The primary source is Etingof–Ostrik [EO] §4, with EGNO §7.25.1 as the book-level target.
 
-## Conventions and ownership boundary
+## Conventions and ownership
 
-- The base `k` is algebraically closed.  In the supergroup layers
-  `char(k) ≠ 2`.  The Taft layers fix `ℓ ≥ 2` and a primitive `ℓ`-th root
-  `ζ ∈ kˣ`, so `char(k) ∤ ℓ`.
-- A finite supergroup datum is a finite group `G`, a finite-dimensional
-  representation `W`, and a central element `u ∈ G` with `u²=1` acting as
-  `−1` on `W`.  The category `Rep(G ⋉ W,u)` consists of superrepresentations
-  on which `u` is the parity automorphism.  It is not ordinary `Rep(G)`.
-- `Cl(Y,B)` uses the relation `y²=B(y,y)`.  Tensor products of its graded
-  algebras and modules use the Koszul sign.  An ordinary ungraded Clifford
-  algebra cannot silently replace this carrier.
-- `FiniteTensorAndExactModuleCategories` supplies finite tensor categories,
-  exact module categories, internal Homs and their algebra realization.
-  `TensorMoritaAndCentres` §3.3 supplies the characteristic-independent
-  theorem that simple algebra objects are exact and its categorical radical
-  criterion.  Those general results are consumed, not reproved.
-- `TensorMoritaAndCentres` §4.4--§4.5 proposed in PR #6631 owns the ordinary
-  finite-group classification by `(H,ψ)`.  This roadmap imports it as the
-  `W=0` boundary case and owns only the supergroup and Taft extensions.
-- `HopfologicalAlgebra` supplies finite Hopf-module categories, module
-  algebras and smash products.  Its Taft and Sweedler examples do not classify
-  their exact module categories.  The pointed-Hopf and distinguished-object
-  targets proposed in PR #6418 are likewise suppliers, not competing owners.
-- A right-simple algebra means an algebra object with no nonzero proper right
-  ideal object.  This is stronger than having no ordinary invariant right
-  ideal after forgetting the tensor-category structure; every comparison
-  below proves the dictionary it uses.
+- `k` is algebraically closed; supergroup layers assume `char(k) ≠ 2`.
+  Taft layers assume `ℓ ≥ 2` and a primitive `ℓ`-th root `ζ`, hence `char(k) ∤ ℓ`.
+- `FiniteSupergroupDatum` consists of a finite group `G`, finite-dimensional representation
+  `W`, and central `u` with `u² = 1` and `u|_W = −1`. Objects of `Rep(G ⋉ W,u)` have
+  `u` equal to parity. At `W = 0` this is ordinary `Rep(G)` as a tensor category;
+  its symmetry differs when `u ≠ 1`.
+- `StableSubdatum` records the subgroup and stable subspace; `StableQuadraticSubdatum` adds
+  the invariant form. `Cl(Y,B)` has `y² = B(y,y)`;
+  all super tensor products use the Koszul sign. Graded and ungraded module categories
+  must be compared with their tensor actions, not identified by changing a parity convention.
+- `SupergroupModuleAlgebraData` records the actual group automorphisms, odd derivations,
+  signed Leibniz law and covariance. A right ideal object is a linear subspace closed under
+  **right multiplication** and stable under every group action and odd derivation.
+  This is not the ordinary two-sided-simple or ordinary semisimple condition.
+- HopfologicalAlgebra §7.3 owns the super graded ambient, Nichols and Taft constructions;
+  Mathlib owns Clifford grading and graded tensor products. This roadmap owns their modules
+  and right-ideal comparisons, not a second construction of those carriers.
+- TriangularHopfClassification §§0.2, 1.3 owns the characteristic-zero supergroup carrier.
+  Section 0.2 below consumes it in characteristic zero and owns the extension of the same
+  explicit equations to `char(k) ≠ 2`. Its triangular/septuple classification remains there.
+- FiniteTensorAndExactModuleCategories supplies finite exact-module and internal-End
+  interfaces; TensorMoritaAndCentres §3.3 supplies the simple-algebra exactness theorem.
+  The ordinary right-simple finite-group lemma needed here is stated in 2.1, not attributed
+  to TensorMoritaAndCentres §§4.4–4.5, which do not classify such algebras.
 
 ## Layer 0: super and algebra carriers
 
-### 0.1 Super vector spaces and odd linear algebra
+### 0.1 Supermodules and odd linear algebra
 
-Construct finite-dimensional `ℤ/2`-graded vector spaces as a symmetric
-monoidal category with Koszul braiding.  Supply even morphisms, parity shift,
-graded tensor products, graded algebras and their module categories.  Prove
-that the tensor product of homogeneous maps has the required sign and that
-the parity automorphism is monoidal.
+Consume the bicharacter category of HopfologicalAlgebra §7.3 with `G = ℤ/2` and
+`χ(i,j) = (−1)^(ij)`. Supply parity shift, supermodules over its graded algebras and
+restriction along isometric inclusions. Consume Mathlib `CliffordAlgebra.evenOdd`,
+`CliffordAlgebra.gradedAlgebra` and `GradedTensorProduct`, proving the generator and
+universal-property adapters to the categorical supermodule carrier.
 
-Construct the graded Clifford algebra `Cl(Y,B)` of a finite-dimensional
-space with quadratic form.  Identify its even/odd grading with Mathlib's
-`CliffordAlgebra.evenOdd`, including the generator and universal-property
-comparisons.  Give the supermodule carrier and restriction along an
-isometric inclusion.  Do not infer the super tensor product from the
-ordinary multiplication on `CliffordAlgebra`.
-
-*Needs:* Mathlib `CliffordAlgebra`, its `Grading` and `Even` files;
-`TensorProductCombinatorics` §1.1.  Source: [EO] §4.2, pp. 20--21.
+*Needs:* HopfologicalAlgebra §7.3;
+Mathlib `LinearAlgebra/CliffordAlgebra/Grading.lean` and
+`LinearAlgebra/TensorProduct/Graded/Internal.lean`. Source: [EO] §4.2, pp. 20–21.
 
 ### 0.2 Finite supergroup tensor categories
 
-For `(G,W,u)` as above construct the Hopf superalgebra representing
-`G ⋉ W`, with the odd primitive action of `W`, and its finite-dimensional
-superrepresentation category `Rep(G ⋉ W,u)`.  Prove the tensor product action
+Consume TriangularHopfClassification §§0.2, 1.3 in characteristic zero. Extend its explicit
+`k[G] ⋉ ΛW` construction and parity-restricted superrepresentation category to algebraically
+closed fields of characteristic different from two, proving finite abelian and rigid structures,
+the symmetric tensor structure, and the tensor action
+`v(s ⊗ z) = (vs) ⊗ z + (−1)^|s| s ⊗ vz`.
+This extension does not assert a positive-characteristic super Kostant or triangular classification.
+At `W = 0`, compare ordinary `Rep(G)` with the transported super symmetry.
 
-`v · (s ⊗ z) = (v · s) ⊗ z + (−1)^|s| s ⊗ (v · z)`
-
-and the restriction to representations on which `u` acts by parity.  Supply
-the finite abelian, rigid and symmetric monoidal structures and compare the
-case `W=0` with ordinary `Rep(G)`.
-
-*Needs:* §0.1; `FiniteTensorAndExactModuleCategories` §§0.1--0.4;
-`HopfologicalAlgebra` §§2.1, 7.1.  Source: [EO] §4.2, p. 20.
+*Needs:* 0.1; TriangularHopfClassification §§0.2, 1.3;
+FiniteTensorAndExactModuleCategories §§0.1–0.4; HopfologicalAlgebra §§2.1, 3.1, 7.3.
+Source: [EO] §4.2, p. 20.
 
 ### 0.3 Right-simple internal Ends
 
-For an indecomposable exact module category `M` and a simple object `m`,
-prove that `A=internalEnd(m)` has no nontrivial right ideal object.  Conversely,
-use `TensorMoritaAndCentres` §3.3 to prove that a right-simple algebra gives
-an exact module category and identify the distinguished simple regular
-module.  State precisely the hypotheses under which the two constructions
-are mutually inverse up to Morita equivalence.
+For an indecomposable exact module category and simple object `m`, identify
+`A = internalEnd(m)` with a right-simple algebra object and `m` with its regular right module.
+Conversely, a nonzero right-simple algebra has no nontrivial two-sided ideal object, so
+TensorMoritaAndCentres §3.3 supplies exactness; use the regular module and reconstruction to
+prove indecomposability. Keep these implications separate from the ordinary radical argument.
+For reconstruction through FiniteTensorAndExactModuleCategories §3.2, establish both
+that `[m,−]` is right exact and that every object is a quotient of `X ⋅ m` for some `X`.
+For the simple object in an indecomposable exact module category, prove the module-generator
+condition; exactness alone must not replace it.
 
-For a Hopf or Hopf-superalgebra representation category, identify categorical
-right ideals with ordinary right ideals stable under the full action.  This
-dictionary is required before the filtration arguments below.
+In supergroup or Hopf representation categories, prove that right ideal objects are exactly
+ordinary right ideals stable under the complete action. `SupergroupModuleAlgebraData.IsRightSimple`
+is the native linear-subspace contract for this comparison; it never uses left ideals instead.
 
-*Needs:* `FiniteTensorAndExactModuleCategories` §§2.1--2.3, 3.1--3.2;
-`TensorMoritaAndCentres` §3.3.  Source: [EO] Lemma 4.2 and §4.
+For a homogeneous right module element `m` and odd generator `t`, keep the actual right
+action `R_t(m) = m·t`. Its compatibility is `D(m·t) = D(m)·t + (−1)^|m|m·δ(t)`.
+If converting to a left graded-opposite operator, put `T_t(m) = (−1)^|m|m·t`; then
+`t² = c` gives `T_t² = −c`, and `δ(t) = 1` gives `DT_t + T_tD = 1`.
+This sign must be transported in every Clifford realization; a left matrix with square
+`c` is not automatically a right module for that same quadratic form. The tensor action
+is the action on `S ⊗ M`, with right multiplication on the second factor and the odd
+operator `D_S ⊗ 1 + parity_S ⊗ D_M`; verify its associator and full `G`-covariance.
+
+*Needs:* FiniteTensorAndExactModuleCategories §§2.1–2.2, 3.1–3.2;
+TensorMoritaAndCentres §3.3. Source: [EO] Lemma 4.2, p. 20; the converse consumes the supplier.
 
 ## Layer 1: finite-supergroup module categories
 
-### 1.1 Clifford--projective construction
+The dependency order is 1.1 → 1.3 → 1.2; the algebra construction does not depend on an
+asserted decomposition of the raw supermodule category.
 
-Let `H ≤ G`, let `Y ⊂ W` be `H`-stable, let `B` be an `H`-invariant
-quadratic form on `Y`, and let `ψ` be a normalized multiplicative
-`kˣ`-valued factor set on `H`.  Construct the graded smash product
+### 1.1 Raw Clifford–projective supermodules
 
-`k_ψ[H] ⋉ Cl(Y,B)`
+For stable `Y`, invariant `B` and normalized factor set `ψ_raw` on `H`, construct
+`M₀(Y,B,H,ψ_raw)`, the finite supermodules of `k_ψ_raw[H] ⋉ Cl(Y,B)`.
+The even projective `H`-operators and odd Clifford operators satisfy
+`h∂ᵥ = ∂_(hv)h`. Give the tensor action of [EO] §4.2 with its associator and unit.
+Prove exactness using projectivity over the twisted group algebra and freeness over
+`Λ(ker B)`, with all hypotheses stated. Do not declare this category indecomposable.
 
-and its finite-dimensional supermodule category `M₀(Y,B,H,ψ)`.  An object
-has compatible Clifford operators `∂ᵥ` and projective `H`-operators, with
-`h∂ᵥ=∂_(hv)h`.  Construct the `Rep(G ⋉ W,u)`-action by the formulas of
-[EO] §4.2, together with its associator and unit constraints.
+*Needs:* 0.1–0.3; RepresentationTheory/InductionRestriction §§7.2–7.3.
+Source: [EO] §4.2, p. 21.
 
-Prove exactness directly: projectivity is equivalent to the stated
-projectivity over `k_ψ[H]` and freeness over the exterior algebra on
-`ker(B)`.  No semisimplicity of the ambient finite tensor category is used.
+### 1.2 The classification object and realization problem
 
-*Needs:* §§0.1--0.3; `InductionRestriction` §§7.2--7.3 for factor sets and
-twisted group algebras; Mathlib Clifford algebras.  Source: [EO] §4.2,
-pp. 20--21.
+Define `M(Y,B,H,ψ) = RightMod_C(A(Y,B,H,V))`, where `C = Rep(G ⋉ W,u)` and
+`A` is the right-simple algebra of 1.3. Here `V` is an irreducible projective
+`H`-representation of multiplier `ψ` in the **normal-form algebra convention**.
+Prove independence of `V` up to module equivalence and of auxiliary splittings.
 
-### 1.2 Indecomposable summand and simple objects
+Give the complete realization dictionary to graded or ungraded modules over
+`k_ψ_raw[H] ⋉ Cl(Y,B)`. Its cases involve both `r = dim(Y/ker B)` modulo two
+and `u ∈ H`, with projective lifts, the spin multiplier and the extension to `Ĥ` retained.
+Prove the conversion between `ψ` and `ψ_raw`, including the factor orientation
+`ψ_raw ψ₀⁻¹` in the applicable spinor convention. Do not assume the raw and normal-form
+factor sets have identical meanings before that comparison is proved.
+In a fixed compatible spinor lift, diagonal tensor actions multiply multipliers:
+`ψ_raw = ψ_V ψ_S`, hence `ψ_V = ψ_raw ψ_S⁻¹`. This elementary identity does not
+prove the general realization dictionary: parity-homogeneous lifts, right/left conversion
+and the `u ∈ H` branches must first be constructed. Do not use it as a new assumption
+or identify the normal-form class with the raw class without that construction.
 
-Put `r=dim(Y/ker(B))`.  If `r` is odd, retain `M₀(Y,B,H,ψ)` as the
-indecomposable category `M(Y,B,H,ψ)`.  If `r` is even, construct its two
-equivalent indecomposable summands and choose one only up to module
-equivalence.  Prove that the definition is independent of auxiliary
-splittings.
+The parity-only rule in [EO] p. 21 is contradicted by the C₂ checks in 4.1.
+The definition here therefore uses the right-module carrier, not that rule, a reversed rule,
+or an arbitrary summand of `M₀`. Classify simples and supply the complete realization
+equivalences as targets; the general case table is not inferred from the C₂ computation.
 
-For the unique irreducible graded or ungraded Clifford module `S` in the
-appropriate parity, construct the spin factor set `ψ₀` of the `H`-action.
-Classify the simple objects as `V ⊗ S`, where `V` runs over irreducible
-projective `H`-representations with factor set `ψ ψ₀⁻¹`.  Keep the factor-set
-orientation explicit.
+*Needs:* 1.1, 1.3; RepresentationTheory/InductionRestriction §7.3;
+Mathlib Clifford grading. Source: [EO] §4.2, pp. 21–22, with the source issue stated above.
 
-*Needs:* §1.1; `InductionRestriction` §7.3; Mathlib
-`CliffordAlgebra.even`.  Source: [EO] §4.2, pp. 21--22.
+### 1.3 Normal-form algebra and internal-End formula
 
-### 1.3 Internal-End formula
+Put `K = ker B ⊂ Y ⊂ W`, `X = W/K`, and `Ĥ = ⟨H,u⟩`. The nondegenerate form on
+`Y/K` induces its dual form; pull it back along `X∗ → (Y/K)∗` to obtain `q` on `X∗`.
+Construct the algebra object
 
-For a simple `V ⊗ S`, compute its internal End as the induced algebra built
-from `End(V)` and the Clifford algebra on `(W/ker(B))∗`, with the actual
-`G ⋉ W` action.  Prove it is right-simple and recover the input datum from
-it.  This is an algebra-object isomorphism, not merely a vector-space
-dimension formula.
+`A(Y,B,H,V) = Ind_Ĥ^G(Ind_H^Ĥ End(V) ⊗ₛ Cl(X∗,q))`.
 
-*Needs:* §§0.3, 1.1--1.2; `InductionRestriction` §§0.1, 7.2--7.3, 7.7;
-`FiniteTensorAndExactModuleCategories` §3.2.  Source: [EO] §4.2, formula
-preceding Theorem 4.5.
+`End(V)` is an ordinary algebra with its honest conjugation action; induced algebras are
+function algebras with pointwise multiplication. The `u`-action on `Ind_H^Ĥ End(V)` supplies
+its grading, the Clifford generators are odd, and the tensor product is the signed one.
+The `W`-action is the odd derivation obtained by evaluation on `X∗`, compatible with the
+group action and the quadratic relations. Prove the algebra-object equations and right
+simplicity directly. The difference between `Ĥ = H` and `[Ĥ:H] = 2` is part of the carrier.
+
+After 1.2's realization comparison, identify this normal form with the internal End of a
+simple object, with its complete action. The converse recovery of data belongs to 2.1–2.2.
+
+*Needs:* 0.3, 1.1; RepresentationTheory/InductionRestriction §§0.1, 7.2–7.3, 7.7;
+FiniteTensorAndExactModuleCategories §3.2. Source: [EO] formula immediately before
+Theorem 4.5, pp. 21–22. Projective-factor conventions are compared in 1.2.
 
 ## Layer 2: supergroup classification
 
-### 2.1 Derivation filtration and reconstruction
+### 2.1 Ordinary core and derivation reconstruction
 
-Let `A` be a right-simple algebra in `Rep(G ⋉ W,u)`.  Define
+State the ordinary core explicitly: over an algebraically closed field of any characteristic,
+a nonzero right-simple algebra in `Rep_k(G)` is `Ind_H^G End(V)`, with `V` irreducible
+projective over `H`. Prove [EO] Lemma 4.3, p. 20: the radical vanishes by invariance;
+the group acts transitively on central primitive idempotents; a block is a matrix algebra;
+its projective stabilizer representation is irreducible by right simplicity.
+This is the `W = 0` core, not a supplied classification from TensorMoritaAndCentres.
 
-`A₋₁=0`, `Aᵢ={a | ∂ᵥ(a)∈Aᵢ₋₁ for every v∈W}`.
+For a right-simple supergroup algebra, define `A₋₁ = 0` and
+`Aᵢ = {a | ∂ᵥa ∈ Aᵢ₋₁ for every v ∈ W}`. Prove exhaustion, multiplicativity and
+group stability, and apply the ordinary core to `A₀`. Recover the stabilizer, projective
+multiplier, quotient `W/W′` and odd intertwiners. Their squares produce the invariant form.
+Prove generation, right simplicity and identification with the normal form of 1.3, not
+merely a surjection onto the algebra. Preserve the `Ĥ` reduction in the source's proof.
 
-Prove that this filtration is exhaustive, multiplicative and `G`-stable, and
-that its bottom algebra `A₀` is semisimple with no nontrivial `G`-stable
-right ideals.  Recover the stabilizer `H`, the projective representation
-with factor set `ψ`, and the effective quotient `W/W′`.
-
-Identify the odd degree-one intertwiners with `(W/W′)∗`.  Their squares are
-central scalars, defining the invariant quadratic form `B`; prove that `A`
-is the corresponding induced Clifford algebra rather than only a quotient.
-
-*Needs:* §§0.3, 1.3; ordinary finite-group classification from PR #6631;
-finite filtrations and semisimple finite-dimensional algebras.  Source: [EO]
-proof of Theorem 4.5, pp. 22--24.
+*Needs:* 0.3, 1.3; finite filtrations and semisimple algebra blocks.
+Source: [EO] Lemma 4.3 and proof of Theorem 4.5, pp. 22–23.
 
 ### 2.2 Classification and equivalence relation
 
-Prove every indecomposable exact module category over `Rep(G ⋉ W,u)` is
-equivalent to some `M(Y,B,H,ψ)`.  Prove
-`M(Y,B,H,ψ) ≃ M(Y′,B′,H′,ψ′)` exactly when some `g∈G` transports `Y` to
-`Y′`, `B` to `B′`, `H` to `H′`, and the transported factor set differs from
-`ψ′` by a coboundary.  Construct the module equivalence and its inverse in
-the forward direction, and recover the conjugacy witness from internal Ends
-in the reverse direction.
+Every indecomposable exact module category is equivalent to a right-module category `M`
+of 1.2. In the normal-form parameter convention, equivalence holds exactly when some
+`g ∈ G` transports `H,Y,B` and the projective multiplier class to the corresponding primed
+data. Construct the module equivalence and inverse; recover the conjugacy and cohomology
+witnesses from internal Ends and Morita comparison. The dictionary to the raw `M₀` tuples
+is part of 1.2, not an assumed identification of incorrectly selected summands.
 
-*Needs:* §§1.1--1.3, 2.1.  Source: [EO] Theorem 4.5.
+*Needs:* 1.2–1.3, 2.1. Source: [EO] Theorem 4.5 with the corrected carrier.
 
-### 2.3 Fibre functors and triangular Hopf algebras
+### 2.3 Fibre functors and the triangular comparison
 
-Prove `M(Y,B,H,ψ)` is equivalent to finite-dimensional vector spaces exactly
-when `B` is nondegenerate and `k_ψ[H]` is simple.  Identify the latter with
-nondegeneracy of `ψ` and construct the irreducible projective representation.
-Classify the resulting fibre functors.
+Classify which right-module categories `M` are equivalent to finite-dimensional vector spaces.
+Prove the criterion in the normal-form convention: nondegenerate `B` and nondegenerate
+projective factor set (`k_ψ[H]` simple), including the spin/factor conversion from 1.2.
+Construct the resulting fibre functors and prove the converse using the actual module carrier.
 
-In characteristic zero, compare this output with finite-dimensional
-triangular Hopf algebras with the Chevalley property.  Keep the statement
-restricted to the source's hypotheses; Theorem 4.5 alone does not classify
-all triangular Hopf algebras in positive characteristic.
+In characteristic zero compare these fibre functors with the triangular Hopf algebras having
+the given representation category. The triangular/septuple classification is owned by
+TriangularHopfClassification Layer 3; this section supplies its fibre-functor comparison only.
+No positive-characteristic triangular classification follows from Theorem 4.5 alone.
 
-*Needs:* §2.2; `TensorFibreFunctorsAndReconstruction` §§1.1--2.3;
-`TannakianCategories` §4.  Source: [EO] pp. 23--24 and [EG].
+*Needs:* 1.2, 2.2; TensorFibreFunctorsAndReconstruction §0.2;
+TannakianCategories §4.4; TriangularHopfClassification §§1.3, 3.1–3.4.
+Source: [EO] pp. 23–24; [EG].
 
 ## Layer 3: Taft module categories
 
-### 3.1 Taft Hopf algebra and module-algebra action
+### 3.1 Supplied Taft algebra and right ideals
 
-Construct `H_ℓ` with generators `g,x` and relations
+Consume the Taft algebra of HopfologicalAlgebra §7.3 with dictionary
+`g = K`, `x = d`, `ζ = q`, `ℓ = N`. Its relations and coproduct are
+`g^ℓ = 1`, `x^ℓ = 0`, `gxg⁻¹ = ζx`,
+`Δg = g ⊗ g`, `Δx = x ⊗ 1 + g ⊗ x`, `Sx = −g⁻¹x`.
+For its module algebras, identify `g` with an automorphism and `x` with a skew derivation
+`∂(ab) = ∂(a)b + g(a)∂(b)`, `∂^ℓ = 0`, `∂g = ζ⁻¹g∂`.
+Prove the stable-right-ideal/right-ideal-object dictionary.
 
-`g^ℓ=1`, `x^ℓ=0`, `gxg⁻¹=ζx`,
-
-`Δg=g⊗g`, `Δx=x⊗1+g⊗x`, `εg=1`, `εx=0`,
-`Sg=g⁻¹`, `Sx=−g⁻¹x`.
-
-For an `H_ℓ`-module algebra `A`, identify the action of `g` with an
-automorphism and the action of `x` with a `g`-skew derivation `∂` satisfying
-`∂^ℓ=0` and `∂g=ζ⁻¹g∂`.  Prove that stable right ideals are exactly right
-ideal objects in `Rep(H_ℓ)`.
-
-*Needs:* `HopfologicalAlgebra` §§2.1, 3.1, 7.3; the Taft/Nichols carrier
-proposed in PR #6418.  Source: [EO] §4.3, p. 24.
+*Needs:* HopfologicalAlgebra §§2.1, 3.1, 7.3; 0.3.
+Source: [EO] §4.3, p. 24. No second Taft or unspecified Nichols carrier is planned here.
 
 ### 3.2 Filtration and normal forms
 
-For a right-simple `H_ℓ`-module algebra define
-`A₋₁=0`, `Aᵢ={a | ∂a∈Aᵢ₋₁}`.  Prove the filtration is exhaustive,
-multiplicative and `g`-stable.  Show `A₀≅k[G/H]`, where
-`G=⟨g⟩` and `H` is its unique subgroup of order `d` for a divisor `d∣ℓ`.
+For a right-simple Taft module algebra use `A₋₁ = 0`, `Aᵢ = {a | ∂a ∈ Aᵢ₋₁}`.
+Prove exhaustion, multiplicativity and `g`-stability, and
+`A₀ ≅ k[G/H]` for the subgroup of order `d ∣ ℓ` in `G = ⟨g⟩`.
+If `A = A₀`, obtain the nonsemisimple family. Otherwise construct the normalized generator
+`y`, with `∂y = 1`, `g(y) = ζ⁻¹y` and the source's idempotent covariance relations.
+Prove `y^ℓ = λ·1` and define `A(d,λ)` with the actual module-algebra action.
+`TaftRank` records the positive divisor and `TaftSemisimpleParameter` its scalar label.
 
-Separate the two cases.  If `A=A₀`, obtain the unique nonsemisimple module
-category with `d` simple objects.  Otherwise construct the normalized
-degree-one generator `y` with `∂y=1` and `g(y)=ζ⁻¹y`, derive all covariance
-relations with the primitive idempotents of `k[G/H]`, and prove
-`y^ℓ=λ·1` for a unique `λ∈k`.  Define the resulting algebra as `A(d,λ)`;
-the relations must be derived with the source's left-action convention.
-
-*Needs:* §§0.3, 3.1; finite cyclic actions and idempotent decompositions.
-Source: [EO] proof of Theorem 4.10, pp. 24--25.
+*Needs:* 0.3, 3.1; finite cyclic actions and idempotents.
+Source: [EO] proof of Theorem 4.10, pp. 24–25.
 
 ### 3.3 Classification theorem
 
-Prove `A(d,λ)` is right-simple, projective as an object of `Rep(H_ℓ)`, and
-has a semisimple module category with exactly `d` simple objects.  Prove the
-algebras for different `(d,λ)` are pairwise nonisomorphic as module algebras
-and the resulting module categories are pairwise inequivalent.  Include the
-internal-End argument showing independence from the chosen simple object.
+Prove `A(d,λ)` is right-simple and projective as a Taft representation and has a semisimple
+module category with `d` simples, including `λ = 0`. Distinct `(d,λ)` give inequivalent
+module categories; preserve the internal-End argument and independence of the chosen simple.
+For each positive divisor there is exactly one nonsemisimple category and one `k`-parameter
+semisimple family. Normalization `∂y = 1` forbids arbitrary rescaling of the parameter.
 
-Conclude: for every `d∣ℓ` there is exactly one nonsemisimple indecomposable
-exact module category with `d` simples, and exactly one `k`-parameter family
-of semisimple indecomposable module categories with `d` simples.
-
-*Needs:* §§0.3, 3.2; `FiniteTensorAndExactModuleCategories` §3.2.  Source:
-[EO] Theorem 4.10.
+*Needs:* 0.3, 3.2; FiniteTensorAndExactModuleCategories §3.2.
+Source: [EO] Theorem 4.10, pp. 24–25.
 
 ## Layer 4: checks and comparisons
 
-### 4.1 Boundary and low-rank checks
+### 4.1 Boundary and C₂ controls
 
-- At `W=0`, prove §2.2 reduces to the finite-group `(H,ψ)` classification
-  owned by PR #6631.
-- For `G=⟨u⟩≅C₂`, check the two parity types in [EO] Example 4.7 and prove
-  semisimplicity is equivalent to nondegeneracy of `B`.
-- At `ℓ=2`, identify `H₂` with Sweedler's Hopf algebra and enumerate the
-  `d=1,2` families.  Keep the scalar parameter `λ`; scaling `y` is not
-  automatically an allowed module-algebra equivalence.
-- For `d=ℓ`, check `A(ℓ,λ)` against the Montgomery--Schneider algebra named
-  in [EO] Remark 4.11.
-- Verify exactness in a genuinely nonsemisimple case.  It must follow from
-  the projective-action criterion, not from semisimplicity of `Rep(H_ℓ)`.
+- At `W = 0`, reduce 2.2 to the ordinary core of 2.1 and [EO] Proposition 4.1.
+- For `G = C₂ = ⟨u⟩`, `W` a line, trivial factor set, the corrected right-module objects
+  have the following cases (the scalar `b` is nonzero in the nondegenerate cases).
 
-*Needs:* §§2.2, 3.3; `HopfologicalAlgebra` §7.3.  Source: [EO] Examples 4.7,
-4.9 and Remark 4.11.
+```text
+H   Y  B     Realization                    Simples  Semisimple
+C₂  0  zero  super vector spaces            2        yes
+C₂  W  zero  super exterior modules Rep(W)  2        no
+C₂  W  b≠0   ungraded Clifford modules      2        yes
+1   0  zero  ungraded vector spaces         1        yes
+1   W  zero  ungraded exterior modules      1        no
+1   W  b≠0   graded Clifford modules        1        yes
+```
+
+  Prove these by the right-module algebra and odd derivation, including the induced algebra
+  at `[Ĥ:H] = 2`. They are not a general parity rule. In raw `M₀(0,0,1,1) = sVec`, the
+  tensor odd line interchanges the two simples, so it is indecomposable but is not the
+  one-simple classification object. For raw `M₀(W,b,C₂,1)`, `u·parity` is a module
+  automorphism with both eigenvalues, so it splits despite odd Clifford rank.
+- Example 4.7 has two kinds, with one and two simple objects; semisimplicity corresponds
+  to nondegenerate `B`. The six cases above also distinguish the zero form's nonsemisimple
+  categories from the nondegenerate ones.
+- At `ℓ = 2`, retain all four Taft families: `d = 1,2`, nonsemisimple and semisimple
+  `λ ∈ k`, including zero. Match the four right-simple supergroup algebra families
+  `k`, `Cl₁` with zero derivation, `k[x]/(x²−c)` with `∂x = 1`, and its signed product
+  with `Cl₁`; the parity-only rule misses one family.
+- Compare `d = ℓ` with the Montgomery–Schneider algebra in Remark 4.11. Check exactness
+  in a nonsemisimple category using projective action, not semisimplicity of the ambient.
+
+*Needs:* 1.2–1.3, 2.1–2.3, 3.3; HopfologicalAlgebra §7.3.
+Source: [EO] Examples 4.7, 4.9 and Remark 4.11; the corrected C₂ controls are derived here.
 
 ## Exact supplier contracts
 
-### From Mathlib and Tau Ceti
-
-Mathlib supplies quadratic forms, Clifford algebras and their `ℤ/2` grading,
-finite-dimensional linear algebra, subgroups and cyclic groups.  Tau Ceti
-supplies factor sets, projective representations, twisted group algebras,
-finite Hopf-module categories, module algebras and smash products.  Neither
-library currently supplies the assembled supergroup category, the Taft
-classification data or the classification theorems; Layers 0--3 build them.
-
-### From existing roadmaps and live suppliers
-
-`FiniteTensorAndExactModuleCategories` supplies exact-module and internal-End
-interfaces.  `TensorMoritaAndCentres` §3.3 supplies simple-algebra exactness.
-PR #6631 supplies the ordinary finite-group boundary.  `HopfologicalAlgebra`
-and PR #6418 supply the underlying Hopf/Taft infrastructure.  Publication
-must rebase on any live supplier it cites and use its landed section names.
+- Mathlib owns Clifford grading and `GradedTensorProduct`; HopfologicalAlgebra §7.3 owns
+  the bicharacter ambient and Taft algebra. Sections 0.1, 3.1 supply their module adapters.
+- FiniteTensorAndExactModuleCategories §§2.1–2.2, 3.1–3.2 supplies exactness and internal
+  Ends; TensorMoritaAndCentres §3.3 supplies categorical simple-algebra exactness.
+- RepresentationTheory/InductionRestriction §§0.1, 7.2–7.3, 7.7 supplies induction,
+  projective factor sets, twisted algebras and the action adapters. Section 2.1 owns the
+  ordinary right-simple finite-group classification used by the super derivation proof.
+- TriangularHopfClassification §§0.2, 1.3 supplies the characteristic-zero carrier;
+  0.2 here extends it to `char(k) ≠ 2`. Its Layer 3 owns triangular/septuple classification.
+- TensorFibreFunctorsAndReconstruction §0.2 supplies ordinary reconstruction;
+  TannakianCategories §4.4 supplies the super fibre-functor comparison.
 
 ## References
 
-- [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, Moscow
-  Mathematical Journal 4 (2004), 627--654,
-  [arXiv:math/0301027v2](https://arxiv.org/abs/math/0301027), especially §4,
-  Proposition 4.1 and Theorems 4.5 and 4.10.
-- [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor
-  Categories*, AMS, 2015, §7.25.1.
-- [CSZ] K. Coulembier, M. Stroiński and T. Zorman, *Simple algebras and exact
-  module categories*, [arXiv:2501.06629v2](https://arxiv.org/abs/2501.06629),
-  Theorem 7.1; consumed through `TensorMoritaAndCentres` §3.3.
-- [EG] P. Etingof and S. Gelaki, *Classification of finite-dimensional
-  triangular Hopf algebras with the Chevalley property*, Mathematical
-  Research Letters 8 (2001), 249--255.
+- [EO] P. Etingof and V. Ostrik, *Finite tensor categories*, Moscow Mathematical Journal
+  4 (2004), 627–654, [arXiv:math/0301027v2](https://arxiv.org/abs/math/0301027v2).
+  Every page locator above refers to **arXiv v2**, not the journal pagination;
+  the proof of Theorem 4.5 is on pp. 22–23.
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, AMS, 2015,
+  §7.25.1.
+- [CSZ] K. Coulembier, M. Stroiński, T. Zorman, *Simple algebras and exact module
+  categories*, [arXiv:2501.06629v2](https://arxiv.org/abs/2501.06629v2), Theorem 7.1;
+  consumed through TensorMoritaAndCentres §3.3.
+- [EG] P. Etingof and S. Gelaki, *Classification of finite-dimensional triangular Hopf
+  algebras with the Chevalley property*, Mathematical Research Letters 8 (2001), 249–255.
