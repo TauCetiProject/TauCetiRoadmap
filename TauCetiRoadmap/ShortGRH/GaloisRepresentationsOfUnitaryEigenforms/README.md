@@ -26,13 +26,15 @@ Frobenius elements, in the sense of a filter on Frobenius data (1.2, 1.5); a rep
 sense is attached in this sense, and when one exists the representations attached in the two senses are the same
 (10.2). At a place, the route records a polynomial that annihilates the image of a Frobenius or inertia element (on
 the periods, above `ℓ`), not its characteristic polynomial; Weil–Deligne representations do not appear in the route,
-and 10.3 reads its local conditions in their terms. The construction does not pass through base change to `GL_n`: odd
+and 10.3 reads its local conditions in their terms. In the source proof, which avoids base change to `GL_n`, odd
 rank comes from the cohomology of PEL models (AbelianSchemesWithThetaStructuresAndTheirCohomology §9.8; that
 cohomology is compared with the standard one in CohomologyOfFunctorsOnTestRings Layer 8 (Comparison with the standard
 theory) and AbelianSchemesWithThetaStructuresAndTheirCohomology Layer 10 (Comparison with the standard theory)), cut
 down to the right rank by a criterion on free Hodge–Tate weights, then reaches all weights by `ℓ`-adic limits, all
 stably unramified CM fields by quadratic base change between definite unitary groups, and every rank by theta lifts to
-odd rank followed by the cancellation of strings of characters.
+odd rank followed by the cancellation of strings of characters. Here §7.3 instead uses the attached
+representation of weak base change through §10.4. The descent, trace-limit and matching results below retain
+their own hypotheses and conclusions.
 
 The headline statements are these.
 
@@ -94,7 +96,7 @@ Layer 2 is the algebra of semisimple representations, lattices, pseudocharacters
 the congruences that change the weight. Layer 4 gives the criterion on free weights, the Hodge–Tate cocharacter,
 cuspidal types and multiplicity-free sums. Layer 5 is base change of prime degree between definite unitary groups.
 Layer 6 constructs the representations in odd rank, and from those of rank one the local behaviour of the `ℓ`-adic
-avatars of algebraic Hecke characters; Layer 7 constructs the representations in every rank. Layer 8 is local–global
+avatars of algebraic Hecke characters; Layer 7 imports the attached representations in every rank through 10.4. Layer 8 is local–global
 compatibility at split places. Layer 9 holds the Taylor–Wiles operators and the Selmer groups, with their local
 conditions, that the lower bound uses. Layer 10 compares the objects of the route with the standard ones and states
 the results of Layers 5 and 7–9 in standard terms.
@@ -457,17 +459,12 @@ forms of low weight* (1991), Theorem 1; Rouquier, *Caractérisation des caractè
 hypothesis here is the whole set of polynomial relations satisfied by the traces of `n`-dimensional representations,
 which is stronger than the pseudocharacter relations and lets the reconstruction proceed without invariant theory.
 
-*Method of the formal proof:* extend `T` linearly to the group algebra `k[G]` and divide by the kernel of the pairing
-`(x, y) ↦ T(xy)`; trace identities show that the quotient is finite-dimensional and semiprime and that `T` takes
-natural values at most `n` on its idempotents (a Newton polynomial of degree `n + 1` vanishes on traces); the
-Wedderburn decomposition then gives the representation (2.1).
-
 Let `k` be an algebraically closed field of characteristic `0`, `G` a group and `n ≥ 0`. Let `T : G → k` be such that
 every polynomial `B` in variables indexed by `G` that vanishes at `(tr x(g))_{g∈G}` for every homomorphism
 `x : G → GL_n(k)` also vanishes at `(T(g))_{g∈G}`. Then `T = tr r` for a semisimple `r : G → GL_n(k)`.
 
-**In standard terms.** The statement is also a consequence of the semisimple reconstruction of field determinants,
-IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2, 0.5: for `n = 0` the polynomial `X_g` vanishes at the traces of
+*Proof route:* use the semisimple reconstruction of field determinants in
+IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2 and 0.5. For `n = 0` the polynomial `X_g` vanishes at the traces of
 the representations of rank `0`, so `T = 0`, the trace of the representation of rank `0`. Let `n ≥ 1` and extend `T`
 linearly to `k[G]`. The polynomials `X_1 − n`, `X_{gh} − X_{hg}` and, for `g_1, …, g_{n+1} ∈ G`,
 `Σ_{σ∈S_{n+1}} sgn(σ) Π X_{g_{j_1}⋯g_{j_s}}`, the product over the cycles `(j_1 … j_s)` of `σ`, vanish at the traces of
@@ -479,7 +476,8 @@ determinants are pseudocharacters*); as `k` is algebraically closed, `D = det �
 `ρ : k[G] → M_n(k)` that makes `kⁿ` a semisimple `k[G]`-module (§1.2 there, *Semisimple reconstruction of field
 determinants*). Then `r = ρ|_G` takes values in `GL_n(k)`, is semisimple, and has trace `T`, the trace of `D = det ∘ ρ`.
 
-*Needs:* 2.1.
+*Needs:* IntegralHeckeAndGaloisDeterminants §§0.2, 0.5 and 1.2 (pseudocharacters, the
+determinant comparison and semisimple reconstruction).
 
 [ShortProof], `Lib/GaloisRep/Pseudocharacter/Pseudorepresentations` (`New.exists_rep_of_trace_identities`, `New.newtonPoly`, `New.eval_newtonPoly`), with `Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations` (`New.exists_rep_of_trace`)
 
@@ -865,7 +863,7 @@ identity of twisted and stable orbital integrals (`EndoscopicTransferAndUnitaryT
 to `GL_n` is the cyclic base change of that one, and which is spherical at the places not split over `E′⁺` above the
 step-unramified places where `f` is spherical, contains a weak base change of `f` in the sense above (10.6). For a
 cuspidal cyclic base change, 10.6 (b) gives this descent, with a weak base change off a finite set of places that it
-does not control; 6.4 (d) applies 5.9 off `∅` to every form of odd rank, among them the theta lifts of 7.3, whose base
+does not control; 6.4 (d) applies 5.9 off `∅` to every form of odd rank, among them the theta lifts of 7.1, whose base
 change to the general linear group is not cuspidal, and 5.10 (c), 5.11 (b) prescribe the data at a given place.
 
 *Needs:* AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 2.1, 2.4, 3.1 (operators of functions; `Ô`; the
@@ -1287,17 +1285,18 @@ limits).
 3.2.3, with Labesse, *Changement de base CM et séries discrètes* (2011), Corollary 5.3, and Barnet-Lamb, Gee, Geraghty
 and Taylor, *Potential automorphy and change of weight* (2014), Theorem 2.1.1: here in odd rank over a CM field
 containing a primitive `5040`-th root of unity, with attachment in the sense of 1.5 and compatibility at every place
-where the form is spherical; the representations come from quadratic steps between definite unitary groups and are
-glued on open subgroups, with no base change to `GL_n`. (e) is adapted from the theory of `ℓ`-adic characters attached
+where the form is spherical. The source proof uses quadratic steps between definite unitary groups and glues
+representations on open subgroups. (e) is adapted from the theory of `ℓ`-adic characters attached
 to algebraic Hecke characters (Serre, *Abelian ℓ-adic representations and elliptic curves* (1968), II–III; for the
 crystalline case, Conrad, *Lifting global representations with local properties*, App. B): here for CM fields
 containing a primitive `5040`-th root of unity, at every finite place, those above `ℓ` included, and derived from (d)
 in rank one.
 
-*Method of the formal proof:* for `T ∈ ℕ` a quadratic step (6.1 (b)) over `n_T = ℓ·(T + q_w + max_{v∈S} q_v)!` puts the places
-over `n_T` above split primes of an imaginary quadratic field; the base change of `f` (5.9) has a representation by the
-split case (6.3); its restriction to the open subgroup `N_T` is attached to the polynomials of `f` (a); these restrictions
-are glued by (c), and (b), applied to a single step, gives the compatibility at `w`. For (e), the step `L/E` of 6.1 (b)
+*Proof route:* the descent and gluing statements (a)–(c) use the matching Hecke polynomials on the open
+subgroups and uniqueness of their attached semisimple representations. For (d), use 10.4 (d) directly in odd rank.
+The stably unramified assumption is the primitive `5040`-th root of unity condition in 10.4.
+
+For (e), the step `L/E` of 6.1 (b)
 for `n = q_w` has `D_A ⊆ U` by (iv) there, so the place `u` of `L` below `A` has norm `q_w`, and it is split by (iii).
 There `θ∘N_{L/E}` is the product of the character `θ₁` of an eigenform of rank one over `L`, spherical at `u`
 (IdelicReciprocityCountsAndCyclotomicClassGroups §9.1 (b)), with the infinity type of `θ∘N_{L/E}` at the embeddings
@@ -1329,7 +1328,7 @@ geometric Frobenius of norm `q_w` if `m = 1`) there is `x ∈ E_w^×` of valuati
 `X − ι(θ(x))` killing `s` at `A`; here `θ(x)` is the value of `θ` at the finite idele equal to `x` at `w` and `1`
 elsewhere.
 
-**In standard terms.** (d) is, in odd rank, the consequence of the standard theorem stated in 10.4 (d). By 10.3, (e)
+**In standard terms.** By 10.3, (e)
 says that `r_θ|_{D_A}` has a Weil–Deligne representation with `N = 0`, equal to `ι∘θ_w∘Art_A^{−1}` (`θ_w` the
 restriction of `θ` to `E_w^×`), with labelled Hodge–Tate weight `−n_σ` at the embedding to which 10.3 (b) attaches the
 complex embedding `σ` (cyclotomic character of weight `−1`). This is the standard local behaviour of the `ℓ`-adic
@@ -1348,7 +1347,7 @@ exact characteristic polynomials at every place away from `ℓ` at which the bas
 how the
 statements here are related to it.
 
-*Needs:* 1.4, 1.5, 1.6, 2.1, 5.1, 5.9, 6.1, 6.3; 1.2; IdelicReciprocityCountsAndCyclotomicClassGroups §§2.1, 7.5, 9.1
+*Needs:* 1.2, 1.4–1.6, 2.1, 5.1, 6.1, 10.4; IdelicReciprocityCountsAndCyclotomicClassGroups §§2.1, 7.5, 9.1
 (local Artin maps at places of `Ω` and their compatibility with norms; algebraic Hecke characters; `ℓ`-adic avatars,
 their restriction to a CM extension, eigenforms of rank one); CrystallineRepresentationsAndKisinModules §§4.4, 4.5
 (characters trivial on inertia near `1`; twists by characters).
@@ -1357,8 +1356,9 @@ their restriction to a CM extension, eigenforms of rank one); CrystallineReprese
 
 ## Layer 7: Every rank
 
-A form of rank `n` is lifted to rank `2n + 1` by theta lifts along two characters of `U(1)`; the representations of the two
-lifts, twisted, have the Hecke polynomials of the form times two disjoint strings of linear factors, which are cancelled.
+Sections 7.1–7.2 record the theta lift to rank `2n + 1` and the cancellation of its extra character factors.
+Section 7.3 obtains the attached representations in all ranks from weak base change and the standard Galois
+representation theorem through 10.4.
 
 ### 7.1 Theta lift to a larger definite unitary group
 
@@ -1426,43 +1426,21 @@ and Taylor, *Potential automorphy and change of weight* (2014), Theorem 2.1.1: h
 field with Weil data and for every `ℓ`, with attachment in the sense of 1.5; at every place where the form is spherical,
 split or not, every attached representation is compatible with the form in the sense of 1.5, above `ℓ` included.
 
-*Method of the formal proof:* with `t = n + 1`, lift `f` to rank `2n + 1` along `μ_0` and `μ_1` of 7.2 (a) (7.1); each lift has
-a representation by 6.4 (d), twisted by the avatar of `θ_{t,t}(μ_i)` (7.2 (b)); it is attached to `P_w` times the string of
-the `t` characters `θ_{n+t,t−l}(μ_i)`; cancel the two strings (7.2 (c)); the local clauses pass by 7.2 (d), with those of
-the avatars from 6.4 (e), and the two killing polynomials `P_w·R_{i,w}`, with coprime strings `R_{0,w}`, `R_{1,w}`, give
-that `P_w` kills.
-
 Let `E` be a CM field with Weil data, `n ≥ 1` and `w` any finite place. Then `SphCompat(E, n, w)` holds: every eigenform `f`
 of any weight `κ` on `U(n)`, for a system `P`, has an attached `r : G_E → GL_n(ℚ̄_ℓ)`; and if `f` is spherical at `w`, every `r`
 attached to `P` is, at every place `A` over `w`, unramified (crystalline if `A` lies above `ℓ`), has the jumps `J_κ` in rank `n`,
 and, if `w` is split with Hecke polynomial `Q`, `ι(Q)` kills every geometric Frobenius at `A`.
 
-**In standard terms.** Let `Π` be an automorphic representation in which `f` has a nonzero component (10.4 (a)) and
-`BC(Π)` its weak base change to `GL_n(𝔸_E)`. Every `r` attached to `P` is conjugate to the representation `r_{ℓ,ι}(Π)`
-of `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1`, attached in the
-usual sense to `BC(Π)`; at every finite `w` where `f` is spherical it is unramified, with `ι(P_w(BC(Π)_w; X))` as
-characteristic polynomial of geometric Frobenius, if `w ∤ ℓ`, and crystalline with the labelled Hodge–Tate weights
-`J_κ` if `w ∣ ℓ`, with `ι(Q)` as characteristic polynomial of geometric Frobenius on its Weil–Deligne representation
-when `w` is moreover split with Hecke polynomial `Q` (10.4). These properties of `r_{ℓ,ι}(Π)` follow from the standard
-theorems: `EndoscopicTransferAndUnitaryTraceComparison §6.29` for `BC(Π)`, and, for each of its blocks,
-`AutomorphicGaloisRepresentationsPartII` AG2.3 (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of
-the early polynomial with normalized local Langlands) and AG2.6 (Polarized admissibility at the coefficient prime), as
-assembled in §16.1 and in 10.4; for `ℓ` odd with every place above `ℓ` split in `E`,
-`PotentialAutomorphyInfrastructurePartII §3.6` states the same representation with its properties at the split places.
-The statement above is a consequence of them through 10.2 and 10.3; the route proves the statement above without them.
+*Proof route:* apply 10.4 (a)–(d). It realizes the eigenform in a definite unitary automorphic representation,
+uses its weak base change to `GL_n`, and takes the attached representation of
+RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1.
+The Weil data include a primitive `5040`-th root of unity, so `[E⁺:ℚ] ≥ 2`, as required by the supplier.
+Section 10.2 identifies attachment on the route's Frobenius filter with the standard attachment, including uniqueness
+up to conjugation. Section 10.3 converts the supplier's local properties to the local conditions in 1.5, with the
+labelled jump convention and geometric Frobenius. In particular, above `ℓ` the polynomial-killing condition follows
+from the Frobenius characteristic polynomial on the Weil–Deligne representation computed in 10.4 (c).
 
-`RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1` is the form through
-weak base change to `GL_n`: for an automorphic representation `Π` of a definite unitary group with algebraic archimedean
-component, over a CM field with `[E⁺:ℚ] ≥ 2`, it gives a continuous semisimple `r_{ℓ,ι}(Π)`, unramified with the exact
-characteristic polynomial `P_w(BC(Π)_w; X)` of Frobenius at every `w ∤ ℓ` at which `BC(Π)_w` is unramified, split or not,
-de Rham with labelled weights `{i − 1 − λ_{τ,i}}` at every `w ∣ ℓ`, and crystalline at each `w ∣ ℓ` at which `BC(Π)_w` is
-unramified. (Its `ι` is an isomorphism `ℚ̄_ℓ ≅ ℂ`, the inverse of the `ι` of this roadmap.) Here `[E⁺:ℚ] ≥ 2` holds, since
-`E` contains `ℚ(ζ_5040)`. The route does not use §16.1, and the statement above is the target of the route; it is also
-a consequence of §16.1, through the comparisons of 10.2 and 10.3: the route of 10.4 gives the derivation, and 10.4 (d)
-states the result.
-
-*Needs:* 6.4, 7.1, 7.2; 1.6; IdelicReciprocityCountsAndCyclotomicClassGroups §§8.5, 9.1 (unramified `θ_{k,j}(μ)`;
-`ℓ`-adic avatars).
+*Needs:* 1.5, 10.4.
 
 [ShortProof], `Lib/GaloisRep/Main/AllRanks` (`New.GaloisRep.sphericalCompat_std`)
 
@@ -1934,7 +1912,7 @@ are those of AutomorphicGaloisRepresentationsPartII, EndoscopicTransferAndUnitar
 PotentialAutomorphyInfrastructurePartII, assembled for definite unitary groups in
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 15.1, 16.1`; the
 `p`-adic notions of CrystallineRepresentationsAndKisinModules are identified with Fontaine's in its
-§§3.1, 3.4, 3.5, 3.7. The route does not use this layer.
+§§3.1, 3.4, 3.5, 3.7. The attachment theorem in 7.3 uses 10.4, including the comparisons in 10.2–10.3.
 
 ### 10.1 Semisimplicity and the non-degenerate trace form
 
@@ -2071,7 +2049,7 @@ semistable periods and Fontaine's recipe).
 ### 10.4 The representation attached to an eigenform is the one attached to its base change to `GL_n`
 
 *Origin:* the standard theorem from which 7.3 is adapted (7.3, *Origin*), in its form for definite unitary groups
-through weak base change to `GL_n`; not part of the formal proof.
+through weak base change to `GL_n`. This is the supplier comparison used for all-rank attachment.
 
 *Route:* (a) By `AutomorphicFormsOnReductiveGroups §7.5` (automorphic realisation of the forms with `F(γg) = ρ(γ)F(g)`;
 `π_∞ ≅ V_ℂ^∨` for irreducible coefficients), an eigenform `f` has a nonzero component in an automorphic representation
@@ -2139,21 +2117,18 @@ weight `−1`, the multiset `J_κ(ι⁻¹ ∘ g⁻¹ ∘ e|_E)` in rank `n`: `{i
 has Hecke polynomial `Q` at `w`, the operator of `j(s)` in `WD(r_A)` has characteristic polynomial `ι(Q)` for every
 geometric Frobenius `s` at `A` of norm `q_w`.
 (d) By 10.3 (c), (c) says that every `r` attached to `P` is compatible with `f` in rank `n` at every place over every
-`w` at which `f` is spherical; with (b), (a)–(c) give `SphCompat(E, n, w)` for every finite `w`, which for `E` with
-Weil data is the statement of 7.3. `SphCompat` alone does not give (c): a polynomial that kills an operator need not
+`w` at which `f` is spherical; with (b), (a)–(c) give `SphCompat(E, n, w)` for every finite `w`. `SphCompat` alone does not give (c): a polynomial that kills an operator need not
 be its characteristic polynomial, and (c) comes from (b).
 
-*Needs:* 1.1, 1.5, 7.3, 10.2, 10.3; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (the coefficient
+*Needs:* 1.1, 1.5, 10.2, 10.3; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (the coefficient
 representation); `AutomorphicFormsOnReductiveGroups §7.5` (Finite stabilizers, base change and automorphic
 realization); `EndoscopicTransferAndUnitaryTraceComparison §6.29` (Public cohomological unitary weak base change and
 descent);
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1` (Galois
-representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` AG2.0 (Automorphic
-specialization of the integral Hecke polynomial), AG2.0 (The Hodge–Tate multiset attached to a weight:
-`HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`), AG2.2 (Twisting an essentially self-dual form into
-unitary type), AG2.3 (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of the early polynomial with
-normalized local Langlands), AG2.5 (Temperedness of regular unitary-type cuspidal forms), AG2.6 (Polarized
-admissibility at the coefficient prime); `AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks);
+representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` §§AG2.0.6–AG2.0.7 (labelled weights and integral Hecke polynomials),
+AG2.2.3 (unitary twist), AG2.3.1 (arbitrary regular conjugate-self-dual existence), AG2.5.1 and AG2.5.12
+(early-polynomial comparison and temperedness), and AG2.6.3 (coefficient-prime admissibility);
+`AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks);
 `AutomorphicSpectralTheory §7.0b` (Local matching and twisted character transfer);
 `AutomorphicLFunctionsAndLocalFactors §AL.R.4` (`GLₙ` isobaric sums);
 `EndoscopicTransferAndUnitaryTraceComparison §10.26` (The trace-defined Weil–Deligne parameter);
