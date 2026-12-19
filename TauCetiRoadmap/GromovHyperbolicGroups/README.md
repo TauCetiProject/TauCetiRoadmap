@@ -58,9 +58,8 @@ The roadmap rests on CoarseGeometryOfGroupsDictionary for every definition named
 Gromov product, generating families, word length and presentations, and on Tau Ceti's geodesic
 segments, Rips complexes, Whitehead's theorem, ping-pong lemmas and amenability.
 FreeGroupsAndLimitGroups supplies graphs of groups and Bass–Serre trees for the combination
-theorems; FinitenessAndDualityOfGroups supplies the finiteness types that the Rips complex realizes;
-PolyhedralAndCubicalComplexesDictionary supplies the string metric of the Cayley graph. It feeds
-RelativelyHyperbolicGroupsAndDehnFilling (convergence groups, quasiconvexity, height, the induced
+theorems; FinitenessAndDualityOfGroups supplies the finiteness types that the Rips complex realizes.
+It feeds RelativelyHyperbolicGroupsAndDehnFilling (convergence groups, quasiconvexity, height, the induced
 peripheral structure), GeometricallyFiniteKleinianGroups (boundaries and limit sets), and
 CATZeroCubeComplexes and the cubulation roadmaps (quasiconvex subgroups, ping-pong, combination
 theorems).
@@ -223,21 +222,22 @@ bi-Lipschitz (Dictionary §1.4).
 
 For a generating family `P : Group.Generators G ι` let its *Cayley Serre graph* be the Tau Ceti
 `TauCeti.SerreGraph` with vertices `G` and darts `G × ι × Bool`, the dart `(g, i, b)` going from `g`
-to `g·(P i)^{±1}` (the sign `+` for `b = true`), with reverse `(g·(P i)^{±1}, i, !b)`. Its cube
-complex of dimension at most `1` (PolyhedralAndCubicalComplexesDictionary §4.1, which identifies
-Serre graphs with cube complexes of dimension at most `1`), with the string metric of its §§2.2 and
-7.3 (on a complex of dimension at most `1` its `d₁` and `d₂` agree), is the *Cayley realization*
-`X_P`. Prove:
+to `g·(P i)^{±1}` (the sign `+` for `b = true`), with reverse `(g·(P i)^{±1}, i, !b)`. Its
+realization with unit edges is the *Cayley realization* `X_P`. Its points are the vertices and, for
+each dart `e` and `0 < s < 1`, a point `(e, s)`, with `(e, s) = (ē, 1 − s)` for the reverse `ē` of
+`e`; a vertex `u` is also the point `(e, 0)` of every dart `e` leaving it. The distance between
+vertices `a, b` is `|a⁻¹b|_P`. Between `p = (e, s)`, with `e` from `u` to `u'`, and `q = (f, t)`,
+with `f` from `v` to `v'`, it is the least of the numbers `σ + |a⁻¹b|_P + τ` over
+`(a, σ) ∈ {(u, s), (u', 1 − s)}` and `(b, τ) ∈ {(v, t), (v', 1 − t)}`, together with `|s − t|`
+when `f = e` and `|s + t − 1|` when `f = ē`. Prove:
 
-- `X_P` is a metric space and a geodesic space (`TauCeti.IsGeodesicSpace`): a point on a unit edge
-  with ends `u, u'` at parameter `s` is at distance `s` from `u` and `1 − s` from `u'`, and the
-  distance between points `p, q` on edges with ends `{u, u'}`, `{v, v'}` is the least of `d(p, a) +
-  |a⁻¹b|_P + d(b, q)` over `a ∈ {u, u'}`, `b ∈ {v, v'}`, and, on a common edge, the difference of
-  parameters; a geodesic is an edge path between the minimizing ends with the two partial edges;
-- the vertex map `G → X_P` is an isometric embedding of `(G, d_P)`, by
-  PolyhedralAndCubicalComplexesDictionary §7.3 (on vertices the string metric is the combinatorial
-  distance) and Dictionary §1.4 (`dist_cayleySimpleGraph`; loops, from `P i = 1`, and parallel edges
-  change no distance), and its image is `½`-dense;
+- `X_P` is a metric space and a geodesic space (`TauCeti.IsGeodesicSpace`): the distance does not
+  depend on how `p` and `q` are written and satisfies the triangle inequality, and a geodesic is an
+  edge path between the minimizing ends with the two partial edges, vertices `a, b` being joined by
+  an edge path of length `|a⁻¹b|_P` by Dictionary §1.4 (`dist_cayleySimpleGraph`; loops, from
+  `P i = 1`, and parallel edges change no distance);
+- the vertex map `G → X_P` is an isometric embedding of `(G, d_P)`, by the definition of the
+  distance, and its image is `½`-dense;
 - `X_P` is proper when `ι` is finite (the graph is locally finite), and not proper when infinitely
   many `P i` are distinct;
 - `G` acts on `X_P` by left multiplication on vertices and darts, isometrically; for finite `ι` the
@@ -264,9 +264,8 @@ directly, as prior art. Proved here.
 - For `ℤ` with the family `(n)_{n ∈ ℕ}`, the closed unit ball about `0` contains infinitely many
   edges and is not compact.
 
-*Needs:* §1.2; PolyhedralAndCubicalComplexesDictionary §§2.2, 4.1, 7.3;
-CoarseGeometryOfGroupsDictionary §§1.4, 2.2, 3.1, 3.2, 3.3; Tau Ceti `TauCeti.SerreGraph`,
-`TauCeti.IsGeodesicSpace`; Mathlib `ProperSpace`.
+*Needs:* §1.2; CoarseGeometryOfGroupsDictionary §§1.4, 2.2, 3.1, 3.2, 3.3; Tau Ceti
+`TauCeti.SerreGraph`, `TauCeti.IsGeodesicSpace`; Mathlib `ProperSpace`.
 
 ### 1.4 Commensurable groups and examples
 
@@ -336,9 +335,8 @@ dihedral group; `BS(1, 2)`; the Heisenberg group; retracts of free products.
 
 ### Dependencies
 
-Dictionary Layers 1–3; Tau Ceti geodesic spaces and Serre graphs;
-PolyhedralAndCubicalComplexesDictionary §§2.2, 4.1, 7.3. 1.2 needs 1.1; 1.3 and 1.4 need 1.2; 1.5
-needs 1.4.
+CoarseGeometryOfGroupsDictionary Layers 1–3; Tau Ceti geodesic spaces and Serre graphs. 1.2 needs
+1.1; 1.3 and 1.4 need 1.2; 1.5 needs 1.4.
 
 ## Layer 2: geometry of hyperbolic spaces
 
@@ -495,8 +493,8 @@ non-examples.
 
 ### Dependencies
 
-Dictionary Layer 3 and Tau Ceti geodesic segments. 2.2 needs 2.1; 2.3 needs 2.1 and 2.2; 2.4 needs
-1.3, 2.1 and 2.2.
+CoarseGeometryOfGroupsDictionary Layer 3 and Tau Ceti geodesic segments. 2.2 needs 2.1; 2.3 needs
+2.1 and 2.2; 2.4 needs 1.3, 2.1 and 2.2.
 
 ## Layer 3: quasi-geodesics
 
@@ -606,7 +604,8 @@ Circles; the Euclidean plane; `t + sin t`; the graph of `|x|`.
 
 ### Dependencies
 
-Layer 2. 3.1 uses Dictionary §1.3 only; 3.2 needs 3.1 and Layer 2; 3.3 and 3.4 need 3.2.
+Layer 2. 3.1 uses CoarseGeometryOfGroupsDictionary §1.3 only; 3.2 needs 3.1 and Layer 2; 3.3 and
+3.4 need 3.2.
 
 ## Layer 4: the Gromov boundary
 
@@ -777,8 +776,8 @@ GeometricTopology §7.1; FuchsianOrbifolds §2.3; Mathlib `UpperHalfPlane`, `Sim
 
 ### Dependencies
 
-Layer 3 and Dictionary §3.2. 4.2 needs 4.1; 4.3 needs 4.1 and Layer 1; 4.4 needs 4.3; 4.5 needs 2.4,
-4.1–4.4, 5.1, GeometricTopology §7.1 and FuchsianOrbifolds §2.3.
+Layer 3 and CoarseGeometryOfGroupsDictionary §3.2. 4.2 needs 4.1; 4.3 needs 4.1 and Layer 1; 4.4
+needs 4.3; 4.5 needs 2.4, 4.1–4.4, 5.1, GeometricTopology §7.1 and FuchsianOrbifolds §2.3.
 
 ## Layer 5: hyperbolic groups
 
@@ -1776,6 +1775,9 @@ Left to other roadmaps:
 - CubicalHierarchiesAndCombination: graphs of spaces and hierarchies.
 - FreeGroupsAndLimitGroups: graphs of groups, Bass–Serre theory, free-group centralizers, and the
   `ℝ`-tree and Rips machine material used for limit groups.
+- PolyhedralAndCubicalComplexesDictionary: the realization of a graph with unit edges in general, as
+  a cube complex of dimension at most `1` with the string metric (its §§2.2, 4.1 and 7.3). 1.3
+  builds only the Cayley realization, by its explicit distance, and uses nothing from it.
 
 Prior art and overlap. HyperbolicGroups and QuasiIsometries, from a series of roadmaps following
 *Office Hours with a Geometric Group Theorist* [CM17], also state parts of Layers 1–6. The objects
@@ -1890,11 +1892,6 @@ beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 - `TauCeti/GroupTheory/TrivialIntersection.lean`: `TauCeti.IsTISubgroup` (malnormal); used in 9.1.
 - `TauCeti/GroupTheory/Commensurable.lean`: commensurators under injective maps; used in 8.3.
 - `TauCeti/GroupTheory/SurfaceGroup/Basic.lean`: `TauCeti.SurfaceGroup.Orientable`; used in 4.5.
-
-### From TauCetiRoadmap.PolyhedralAndCubicalComplexesDictionary
-
-- §2.2 the string metric of a cube complex, §4.1 Serre graphs as cube complexes of dimension at most
-  `1`, §7.3 the string metric on vertices as the combinatorial distance. Used in 1.3.
 
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
