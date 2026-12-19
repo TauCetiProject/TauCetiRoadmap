@@ -158,7 +158,10 @@ Prove:
   - Edges `12` and `13` have equal values almost surely, while `12` and `23` do not.
   - A permutation sending `1, 2, 3` to `2, 3, 1` maps the first pair of edges to the second. So
     the law is not exchangeable.
-- At `k = 1` the easy direction gives Tau Ceti's i.i.d.-given-`U_∅` construction for sequences.
+- At `k = 1` the easy direction is the i.i.d.-given-`U_∅` construction for sequences. With
+  `h t c := F (t, c)`, Tau Ceti's `Measure.map_prod_infinitePi_eq_iidMixtureLaw` identifies the
+  law of `(U_∅, (F (U_∅, U_m))_m)` with `iidMixtureLaw` of the uniform law and
+  `t ↦ volume.map (h t)`. It keeps the global uniform.
 
 ### 0.3 Arity three
 
@@ -802,6 +805,8 @@ The following are outside this roadmap:
   (`Probability/Kernel/ConditionalRandomization.lean`);
   `TauCeti.MeasureTheory.Measure.ext_prod_pi_of_forall_finset_map_restrict_eq`
   (`MeasureTheory/Constructions/ProdProjective.lean`).
+- `MeasureTheory.Measure.map_prod_infinitePi_eq_iidMixtureLaw`
+  (`Probability/Process/IIDMixture/Basic.lean`), for the `k = 1` check of §0.2.
 - `FinitaryPerm` (`Algebra/GroupAction/FiniteSupportPerm.lean`); `FullyExchangeable`
   (`Probability/Exchangeability/Basic.lean`).
 - `AldousHoover.jointArray`, `AldousHoover.noiseMeasure`,
