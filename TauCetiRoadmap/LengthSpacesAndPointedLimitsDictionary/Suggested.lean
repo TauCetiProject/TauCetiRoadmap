@@ -11,7 +11,10 @@ import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.Order.Filter.CountableInter
+import Mathlib.Order.Filter.Ultrafilter.Basic
 import Mathlib.Topology.EMetricSpace.Lipschitz
+import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Thickening
@@ -33,27 +36,24 @@ Headline theorems stated here:
 * the ball criterion for pointed limits that are length spaces (README 1.4);
 * the capped pointed distance satisfies the triangle inequality and its convergence to `0` is
   pointed Gromov–Hausdorff convergence (README 1.5);
+* along every ultrafilter `𝒰` on every index type, `lim_𝒰 d(x i, x' i)` is a pseudometric on the
+  bounded families of a family of pointed pseudometric spaces, whose metric quotient, the
+  ultralimit, is complete when the spaces are complete for `𝒰`-almost all `i` or `𝒰` is
+  countably incomplete; and a proper pointed Gromov–Hausdorff limit along a filter is the
+  ultralimit along every countably incomplete ultrafilter finer than the filter (README 1.7);
 * the cone formula is a metric on the Euclidean cone `C(Z)` of every metric space `Z`, proper
   exactly when `Z` is compact (README 3.1–3.2), and the cone over the unit sphere `S^(n−1)` of
   `ℝⁿ` with its angle metric is `ℝⁿ`, through `[r, u] ↦ r·u` (README 3.1);
 * a pointed metric space is isometric to the cone `C(Z)` of some metric space `Z`, its base point
   going to the vertex, exactly when it has maps `δ c`, `c ≥ 0`, that multiply the inner product at
-  the base point by `c` (README 3.2);
+  the base point by `c` (README 3.2); and an ultralimit of cones `C(Z i)` is the cone over the
+  ultralimit of the spaces `(Z i, min(π, d))` (README 3.6);
 * the Carnot–Carathéodory distance of a sub-Riemannian structure on a Hausdorff finite-dimensional
   manifold is positive between distinct points, bracket-generating or not (README 5.3), and the
   Rashevskii–Chow theorem (README 5.4).
 
-Headline theorems not statable at the pins:
+Headline theorem not statable at the pins:
 
-* *Ultralimits* (README 1.7) and *ultralimits of cones* (README 3.6): along every ultrafilter a
-  family of pointed metric spaces has an ultralimit, complete when the spaces are; a proper pointed
-  Gromov–Hausdorff limit along a filter is the ultralimit along every countably incomplete
-  ultrafilter finer than the filter; and an ultralimit of cones `C(Z_i)` is the cone over the
-  ultralimit of the spaces `(Z_i, min(π, d))`. Mathlib has `Ultrafilter`, `Filter.Product` and
-  `SeparationQuotient`, but the pins have no ultralimit of metric spaces: the pseudometric
-  `lim d(x_i, x'_i)` along the ultrafilter on the bounded families, with its finiteness and its
-  triangle inequality, is the first target of README 1.7, not a simple definition, and each of
-  these statements needs it.
 * *Finite piecewise Riemannian complexes* (README 4.3): on a connected finite simplicial complex
   every piecewise Riemannian metric gives a compact geodesic metric inducing the topology of the
   realization, and any two are bi-Lipschitz equivalent. Tau Ceti's realization
@@ -71,8 +71,13 @@ Euclidean cone is carried by the vertex (`none`) together with `(0, ∞) × Z`. 
 `exists_metricSpace_euclideanCone`, so a statement about `C(Z)` as a metric space quantifies over a
 metric structure on `EuclideanCone Z` whose distance is `coneDist`, as
 `properSpace_euclideanCone_iff` does, or is stated with `coneDist` itself, as
-`exists_equiv_euclideanCone_angleSphere` and `exists_crossSection_iff` are. Admissible curves of a
-sub-Riemannian structure are
+`exists_equiv_euclideanCone_angleSphere` and `exists_crossSection_iff` are. Ultralimits are
+treated in the same way: the bounded families `BoundedFamily 𝒰 X p` (and, for spaces without base
+points, the families `PartialFamily 𝒰 Z` defined for `𝒰`-almost all `i`) carry no pseudometric
+instance; that `lim_𝒰 d(x i, x' i)` is a pseudometric is the theorem
+`exists_pseudoMetricSpace_boundedFamily`, and a statement about the ultralimit quantifies over a
+pseudometric on the families whose distance is that limit (Mathlib `limUnder`) and is made on its
+`SeparationQuotient`. Admissible curves of a sub-Riemannian structure are
 parametrised by `[0, 1]`; an affine reparametrisation changes neither admissibility nor length, so
 the infimum is that of README 5.3.
 -/
@@ -164,6 +169,58 @@ theorem pointedGHConverges_iff_tendsto_cappedPointedDist {ι : Type*} {l : Filte
     {X : ι → Type u} [∀ i, MetricSpace (X i)] {p : ∀ i, X i} {Y : Type v} [MetricSpace Y] {q : Y} :
     PointedGHConverges l X p Y q ↔ Tendsto (fun i => cappedPointedDist (p i) q) l (𝓝 0) := by
   sorry
+
+/-- 1.7: the bounded families of pointed pseudometric spaces `(X i, p i)` along an ultrafilter `𝒰`:
+the families `x`, `x i ∈ X i` for every `i`, such that for some `R`, `d(x i, p i) ≤ R` for
+`𝒰`-almost all `i`. The ultralimit is the metric quotient (`SeparationQuotient`) of this type for
+the pseudometric `lim_𝒰 d(x i, x' i)`. -/
+def BoundedFamily {I : Type*} (𝒰 : Ultrafilter I) (X : I → Type u) [∀ i, PseudoMetricSpace (X i)]
+    (p : ∀ i, X i) : Type _ :=
+  {x : ∀ i, X i // ∃ R : ℝ, ∀ᶠ i in (𝒰 : Filter I), dist (x i) (p i) ≤ R}
+
+/-- 1.7: along every ultrafilter `𝒰`, principal or not, on every index type, the limit along `𝒰`
+of `d(x i, x' i)` is a pseudometric on the bounded families. -/
+theorem exists_pseudoMetricSpace_boundedFamily {I : Type*} (𝒰 : Ultrafilter I) (X : I → Type u)
+    [∀ i, PseudoMetricSpace (X i)] (p : ∀ i, X i) :
+    ∃ m : PseudoMetricSpace (BoundedFamily 𝒰 X p), ∀ x y : BoundedFamily 𝒰 X p,
+      m.dist x y = limUnder (𝒰 : Filter I) (fun i => dist (x.1 i) (y.1 i)) := by
+  sorry
+
+/-- 1.7, completeness: the ultralimit is complete if `X i` is complete for `𝒰`-almost all `i`, and
+for arbitrary `X i` if `𝒰` is countably incomplete (not a `CountableInterFilter`), for instance a
+non-principal ultrafilter on `ℕ` (Kleiner–Leeb, Lemma 2.4.2). The statement holds for every
+pseudometric on the bounded families whose distance is the limit along `𝒰`; one exists by
+`exists_pseudoMetricSpace_boundedFamily`. -/
+theorem completeSpace_separationQuotient_boundedFamily {I : Type*} (𝒰 : Ultrafilter I)
+    {X : I → Type u} [∀ i, PseudoMetricSpace (X i)] (p : ∀ i, X i)
+    [PseudoMetricSpace (BoundedFamily 𝒰 X p)]
+    (hd : ∀ x y : BoundedFamily 𝒰 X p,
+      dist x y = limUnder (𝒰 : Filter I) (fun i => dist (x.1 i) (y.1 i)))
+    (h : (∀ᶠ i in (𝒰 : Filter I), CompleteSpace (X i)) ∨ ¬ CountableInterFilter (𝒰 : Filter I)) :
+    CompleteSpace (SeparationQuotient (BoundedFamily 𝒰 X p)) := by
+  sorry
+
+/-- 1.7, comparison (ii): if `(X i, p i)` converges in the pointed Gromov–Hausdorff sense along a
+filter `l` to a proper pointed space `(Y, q)`, then along every countably incomplete ultrafilter
+`𝒰` finer than `l` the ultralimit is isometric to `Y` by an isometry sending the class of `p` to
+`q`. The statement holds for every pseudometric on the bounded families whose distance is the limit
+along `𝒰`. -/
+theorem PointedGHConverges.exists_isometryEquiv_ultralimit {I : Type*} {l : Filter I}
+    {X : I → Type u} [∀ i, MetricSpace (X i)] {p : ∀ i, X i}
+    {Y : Type v} [MetricSpace Y] [ProperSpace Y] {q : Y} (h : PointedGHConverges l X p Y q)
+    (𝒰 : Ultrafilter I) (hl : (𝒰 : Filter I) ≤ l) (h𝒰 : ¬ CountableInterFilter (𝒰 : Filter I))
+    [PseudoMetricSpace (BoundedFamily 𝒰 X p)]
+    (hd : ∀ x y : BoundedFamily 𝒰 X p,
+      dist x y = limUnder (𝒰 : Filter I) (fun i => dist (x.1 i) (y.1 i))) :
+    ∃ e : SeparationQuotient (BoundedFamily 𝒰 X p) ≃ᵢ Y,
+      e (SeparationQuotient.mk ⟨p, 0, by simp⟩) = q := by
+  sorry
+
+/-- 1.7, spaces without base points: the families `z` of points `z i ∈ Z i` defined for
+`𝒰`-almost all `i`, written as families of optional points that are `some` on a set of `𝒰`. Some
+of the `Z i` may be empty. -/
+def PartialFamily {I : Type*} (𝒰 : Ultrafilter I) (Z : I → Type u) : Type _ :=
+  {z : ∀ i, Option (Z i) // ∀ᶠ i in (𝒰 : Filter I), (z i).isSome}
 
 end Layer1
 
@@ -290,6 +347,29 @@ exists by `exists_metricSpace_euclideanCone`. -/
 theorem properSpace_euclideanCone_iff (Z : Type u) [MetricSpace Z] [MetricSpace (EuclideanCone Z)]
     (h : ∀ a b : EuclideanCone Z, dist a b = coneDist a b) :
     ProperSpace (EuclideanCone Z) ↔ CompactSpace Z := by
+  sorry
+
+/-- 3.6, ultralimits of cones: for metric spaces `Z i`, some of which may be empty, and every
+ultrafilter `𝒰`, the ultralimit of the cones `(C(Z i), o)` is the cone over the ultralimit `Z_𝒰` of
+the spaces `(Z i, min(π, d))`, whose points are the classes of the families defined for
+`𝒰`-almost all `i`: there is a bijection of `C(Z_𝒰)` onto the ultralimit of the cones that sends
+the vertex to the class of the vertices and carries the cone distance to the distance of the
+ultralimit. The statement holds for all metric structures on the `C(Z i)` whose distance is
+`coneDist` and all pseudometrics on the two types of families whose distances are the limits
+along `𝒰`. -/
+theorem exists_equiv_euclideanCone_ultralimit {I : Type*} (𝒰 : Ultrafilter I) (Z : I → Type u)
+    [∀ i, MetricSpace (Z i)] [∀ i, MetricSpace (EuclideanCone (Z i))]
+    (hC : ∀ i (a b : EuclideanCone (Z i)), dist a b = coneDist a b)
+    [PseudoMetricSpace (PartialFamily 𝒰 Z)]
+    (hZ : ∀ z w : PartialFamily 𝒰 Z, dist z w = limUnder (𝒰 : Filter I)
+      (fun i => (Option.map₂ (fun a b => min Real.pi (dist a b)) (z.1 i) (w.1 i)).getD 0))
+    [PseudoMetricSpace (BoundedFamily 𝒰 (fun i => EuclideanCone (Z i)) (fun _ => none))]
+    (hd : ∀ x y : BoundedFamily 𝒰 (fun i => EuclideanCone (Z i)) (fun _ => none),
+      dist x y = limUnder (𝒰 : Filter I) (fun i => dist (x.1 i) (y.1 i))) :
+    ∃ e : EuclideanCone (SeparationQuotient (PartialFamily 𝒰 Z)) ≃
+        SeparationQuotient (BoundedFamily 𝒰 (fun i => EuclideanCone (Z i)) (fun _ => none)),
+      e none = SeparationQuotient.mk ⟨fun _ => none, 0, .of_forall fun _ => (dist_self _).le⟩ ∧
+        ∀ a b, dist (e a) (e b) = coneDist a b := by
   sorry
 
 end Layer3

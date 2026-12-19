@@ -11,7 +11,7 @@ facts and examples that show the formal definition is the intended one. It prove
 the papers that use them. Metric spaces are arbitrary unless a statement says otherwise; a limit
 space is required to be proper where uniqueness of limits is used and where a limit is compared
 with an ultralimit. Beside these limits the roadmap defines the ultralimit of a family of pointed
-metric spaces along an ultrafilter, which exists for arbitrary spaces.
+pseudometric spaces along an ultrafilter, which exists for arbitrary spaces.
 
 The headline statements are these.
 
@@ -24,11 +24,12 @@ The headline statements are these.
   convergence of the closed balls of every radius about the base points; and the distance of
   Sun–Zhang, with values in `[0, 1/2]`, is a pseudometric on pointed metric spaces whose
   convergence is pointed Gromov–Hausdorff convergence.
-- *Ultralimits.* Along every ultrafilter a family of pointed metric spaces has an ultralimit, a
-  pointed metric space that is complete when the spaces are. If the family converges to a proper
-  pointed space along a filter, that space is the ultralimit along every countably incomplete
-  ultrafilter finer than the filter, for a sequence along every ultrafilter on `ℕ` that is not
-  principal.
+- *Ultralimits.* Along every ultrafilter on every index set a family of pointed pseudometric
+  spaces has an ultralimit, a pointed metric space that is complete when the spaces are, and for
+  arbitrary spaces when the ultrafilter is countably incomplete. If a family of pointed metric
+  spaces converges to a proper pointed space along a filter, that space is the ultralimit along
+  every countably incomplete ultrafilter finer than the filter, for a sequence along every
+  ultrafilter on `ℕ` that is not principal.
 - *Euclidean cones.* For every metric space `Z` the formula
   `d((r,z),(s,w))² = r² + s² − 2rs·cos(min(π, d_Z(z,w)))` is a metric on the cone `C(Z)`, which is
   proper exactly when `Z` is compact. Over the unit sphere `S^(n−1)` of `ℝⁿ` with its angle
@@ -58,9 +59,9 @@ on which the piecewise Riemannian metrics live. The guide to the five layers fol
 
 Layer 1 defines pointed Gromov–Hausdorff convergence, its equivalent forms, the uniqueness of
 proper limits, the ball criterion, the capped distance, the measured version and the ultralimit of
-pointed metric spaces along an ultrafilter, with its comparison with these limits. Layer 2 defines
-rescaled spaces, tangent cones (also along moving base points and measured) and asymptotic cones,
-and shows that each such cone is the ultralimit of the rescalings that converge to it.
+pointed pseudometric spaces along an ultrafilter, with its comparison with these limits. Layer 2
+defines rescaled spaces, tangent cones (also along moving base points and measured) and asymptotic
+cones, and shows that each such cone is the ultralimit of the rescalings that converge to it.
 Layer 3 builds the Euclidean cone, its cross-sections, its products with Euclidean factors, its
 measures (over the round sphere `S^(n−1)`, `n ≥ 1`, with its surface measure `σ`, the isometry onto
 `ℝⁿ` carries the cone measure `r^(n−1) dr ⊗ σ` to Lebesgue measure), its flat examples and the
@@ -206,7 +207,7 @@ Prove that the following are equivalent for pointed metric spaces `(X_i, p_i)` a
 coupling of `X` with `Y` (`TauCeti.IsMetricCoupling`), and `φ(x′, y′) ≤ η` for every `(x′, y′) ∈ C`.
 The two inequalities that move one point are triangle inequalities inside the infimum; the two that
 bound `d(x, x″)` or `d(y, y″)` by two cross distances use the distortion bound on pairs of `C`. For
-the empty relation `φ` is `∞` everywhere. GromovHausdorffProkhorov 1.4 is the case of a
+the empty relation `φ` is `∞` everywhere. GromovHausdorffProkhorov §1.4 is the case of a
 correspondence between carriers in `Type`.
 
 Route, proved here: (a) gives (c) through the graph of an `(R + ε, ε)`-approximation `f` on its
@@ -219,7 +220,7 @@ gives (b) through the coupling of a relation (above), applied to `C` with `η = 
 `φ(p_i, q) ≤ η`, and related points are at cross distance at most `η`. (b) gives (a) by
 sending `x` to a point at cross distance less than `ε`: the triangle inequality in the glued space
 bounds the distortion by `2ε`, and a point of `B̄(q, R − 3ε)` is within `2ε` of the image of a
-point of `B̄(p_i, R)`. *Needs:* 1.1; GromovHausdorffProkhorov 1.4 (the formula); Tau Ceti
+point of `B̄(p_i, R)`. *Needs:* 1.1; GromovHausdorffProkhorov §1.4 (the formula); Tau Ceti
 `TauCeti.IsMetricCoupling`, `TauCeti.IsMetricCoupling.pseudoEMetricSpace`, `TauCeti.distortion`.
 
 **Checks.**
@@ -381,26 +382,31 @@ API, proved here:
 ### 1.7 Ultralimits of pointed metric spaces
 
 Let `𝒰` be an ultrafilter on a set `I` (Mathlib `Ultrafilter`; every ultrafilter is allowed, the
-principal ones included) and `(X_i, p_i)`, `i ∈ I`, pointed metric spaces. A statement holds for
+principal ones included) and `(X_i, p_i)`, `i ∈ I`, pointed pseudometric spaces (Mathlib
+`PseudoMetricSpace`), metric spaces in particular. A statement holds for
 `𝒰`-almost all `i` if the set of the `i` at which it holds belongs to `𝒰`. A real family that is
 bounded for `𝒰`-almost all `i` has exactly one limit along `𝒰`, written `lim_𝒰`, because closed
 bounded intervals are compact (Mathlib `IsCompact.ultrafilter_le_nhds'`). A family `x = (x_i)`,
-`x_i ∈ X_i` for every `i`, is bounded if for some `R`, `d(x_i, p_i) ≤ R` for `𝒰`-almost all `i`.
-On the bounded families `d_𝒰(x, x′) = lim_𝒰 d(x_i, x′_i)` is a pseudometric with finite values,
-and the ultralimit `(X_𝒰, p_𝒰)`, `Ultralimit 𝒰 X p`, is its metric quotient, the set of classes of
-bounded families for the relation `d_𝒰(x, x′) = 0` with the distance induced by `d_𝒰` (Mathlib
-`SeparationQuotient`), pointed at the class `p_𝒰` of `(p_i)`. `[x]` is the class of a bounded
-family `x`, and `x` represents `ξ ∈ X_𝒰` if `x` is bounded and `[x] = ξ`. The ultralimit of a
-constant family `(X, p)` is the ultrapower of `(X, p)` along `𝒰`. The `X_i` are arbitrary metric
-spaces: neither properness nor completeness is assumed, and no convergence is asked.
+`x_i ∈ X_i` for every `i`, is bounded if for some `R`, `d(x_i, p_i) ≤ R` for `𝒰`-almost all `i`;
+the bounded families form the type `BoundedFamily 𝒰 X p`. On the bounded families
+`d_𝒰(x, x′) = lim_𝒰 d(x_i, x′_i)` is a pseudometric with finite values, and the ultralimit
+`(X_𝒰, p_𝒰)` is its metric quotient, the set of classes of bounded families for the relation
+`d_𝒰(x, x′) = 0` with the distance induced by `d_𝒰` (Mathlib `SeparationQuotient`), pointed at the
+class `p_𝒰` of `(p_i)` (Kleiner–Leeb, §2.4.2, p. 131, for a sequence of pointed metric spaces
+along an ultrafilter on `ℕ` that is not principal, with the families bounded at every index, which
+give the same space by the second bullet below). `[x]` is the class of a bounded family `x`, and
+`x` represents `ξ ∈ X_𝒰` if `x` is bounded and `[x] = ξ`. The ultralimit of a constant family
+`(X, p)` is the ultrapower of `(X, p)` along `𝒰`. The `X_i` are arbitrary pseudometric spaces:
+neither properness nor completeness is assumed, and no convergence is asked.
 
 **Spaces without base points.** Let `Z_i`, `i ∈ I`, be metric spaces, some of which may be empty,
 such that for some `D` all distances of `Z_i` are at most `D` for `𝒰`-almost all `i`. Their
 ultralimit `Z_𝒰` is formed in the same way from the families `z = (z_i)` that are defined for
-`𝒰`-almost all `i`, that is, with `z_i ∈ Z_i` for the `i` of some set of `𝒰`:
-`d_𝒰(z, z′) = lim_𝒰 d(z_i, z′_i) ≤ D`, taken over the indices at which both families are defined,
-is a pseudometric on them, and `Z_𝒰` is its metric quotient. Families defined at every index would
-not do: there is none as soon as one `Z_i` is empty.
+`𝒰`-almost all `i`, that is, with `z_i ∈ Z_i` for the `i` of some set of `𝒰` (the type
+`PartialFamily 𝒰 Z`, whose families take values `z_i` in `Option Z_i` and are defined where the
+value is not `none`): `d_𝒰(z, z′) = lim_𝒰 d(z_i, z′_i) ≤ D`, taken over the indices at which both
+families are defined, is a pseudometric on them, and `Z_𝒰` is its metric quotient. Families
+defined at every index would not do: there is none as soon as one `Z_i` is empty.
 
 **Countably incomplete ultrafilters.** `𝒰` is countably incomplete if some sequence of sets of `𝒰`
 has empty intersection. Equivalently, some `n : I → ℕ` tends to infinity along `𝒰`
@@ -412,9 +418,10 @@ particular every ultrafilter on `ℕ` finer than `atTop`, such as Mathlib's `Fil
 
 Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a condition on it:
 
-- *The pseudometric.* For bounded `x, x′`, `d(x_i, x′_i) ≤ d(x_i, p_i) + d(p_i, x′_i)` is bounded
-  for `𝒰`-almost all `i`, so `d_𝒰` has finite values; `d_𝒰(x, x) = 0`, the symmetry and the
-  triangle inequality are limits along `𝒰` of the same statements at every index. The same holds
+- *The pseudometric* (`exists_pseudoMetricSpace_boundedFamily`). For bounded `x, x′`,
+  `d(x_i, x′_i) ≤ d(x_i, p_i) + d(p_i, x′_i)` is bounded for `𝒰`-almost all `i`, so `d_𝒰` has
+  finite values; `d_𝒰(x, x) = 0`, the symmetry and the triangle inequality are limits along `𝒰`
+  of the same statements at every index. The same holds
   for the families of the second paragraph, at the indices at which the families are defined.
 - *Representatives.* The distance of two points of `X_𝒰` is the limit along `𝒰` of the distances
   of any representatives, `d(ξ, ξ′) = lim_𝒰 d(x_i, x′_i)`; in particular
@@ -430,15 +437,17 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
 - *Near representatives.* If `x` represents `ξ` and `d(ξ, ξ′) < ε`, then `ξ′` has a representative
   `x′` with `d(x_i, x′_i) < ε` at every index `i`: take a representative of `ξ′` and replace its
   term by `x_i` at the indices, forming a set outside `𝒰`, where it is not within `ε` of `x_i`.
-- *Completeness.* If `X_i` is complete for `𝒰`-almost all `i`, then `X_𝒰` is complete. Route: a
-  sequence with `d(ξ_n, ξ_(n+1)) < 2^(−n)` has, by the previous bullet, representatives `x^n`
-  with `d(x^n_i, x^(n+1)_i) < 2^(−n)` at every index; at the indices where `X_i` is complete the
+- *Completeness* (`completeSpace_separationQuotient_boundedFamily`). If `X_i` is complete for
+  `𝒰`-almost all `i`, then `X_𝒰` is complete. Route: a sequence with `d(ξ_n, ξ_(n+1)) < 2^(−n)`
+  has, by the previous bullet, representatives `x^n` with `d(x^n_i, x^(n+1)_i) < 2^(−n)` at every
+  index; at the indices where `X_i` is complete the
   sequence `(x^n_i)_n` has a limit `x_i`, with `d(x^n_i, x_i) ≤ 2^(1−n)`, so `x` is bounded and
   `d(ξ_n, [x]) ≤ 2^(1−n)` (Mathlib `Metric.complete_of_convergent_controlled_sequences`). If `𝒰` is
-  countably incomplete, `X_𝒰` is complete whatever the `X_i` are: for `n : I → ℕ` tending to
+  countably incomplete, `X_𝒰` is complete whatever the `X_i` are (Kleiner–Leeb, Lemma 2.4.2,
+  p. 132, for an ultrafilter on `ℕ` that is not principal): for `n : I → ℕ` tending to
   infinity along `𝒰`, the family `x_i = x^(n(i))_i` has `d(x^k_i, x_i) ≤ 2^(1−k)` at the indices
   with `n(i) ≥ k`.
-- *Induced maps.* Let `(Y_i, q_i)` be pointed metric spaces and `f_i : X_i → Y_i` maps such that,
+- *Induced maps.* Let `(Y_i, q_i)` be pointed pseudometric spaces, `f_i : X_i → Y_i` maps such that,
   for one `K ≥ 0` and for `𝒰`-almost all `i`, `f_i` is `K`-Lipschitz (Mathlib `LipschitzWith`) and
   `f_i(p_i) = q_i`. Then `f_𝒰([x]) = [(f_i(x_i))]` is a well defined `K`-Lipschitz map
   `X_𝒰 → Y_𝒰` with `f_𝒰(p_𝒰) = q_𝒰`: `d(f_i(x_i), q_i) ≤ K·d(x_i, p_i)` bounds the family, and
@@ -452,7 +461,8 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
   `1 · x_i = x_i`, `(gh) · x_i = g · (h · x_i)` hold at every index.
 - *Principal ultrafilters.* If `𝒰` is the principal ultrafilter at `i₀` (Mathlib's
   `pure i₀ : Ultrafilter I`), then every family is bounded, `lim_𝒰` is the value at `i₀`, and
-  `[x] ↦ x_(i₀)` is an isometry of `X_𝒰` onto `X_(i₀)` that sends `p_𝒰` to `p_(i₀)`.
+  `[x] ↦ x_(i₀)` is an isometry of `X_𝒰` onto `X_(i₀)` that sends `p_𝒰` to `p_(i₀)` when `X_(i₀)` is
+  a metric space; in general `[x]` goes to the class of `x_(i₀)` in the metric quotient of `X_(i₀)`.
 - *Constant families.* In the ultrapower of `(X, p)` write `[a]` for the class of the constant
   family with value `a ∈ X`. The map `a ↦ [a]` from `X` to `X_𝒰` preserves distances, sends `p`
   to `p_𝒰`, and satisfies `[g · a] = g · [a]` for an action as above. It is onto when `X` is
@@ -479,12 +489,23 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
   `Z′_i` is bounded, and restricting families to those indices is an isometry of the ultralimit
   of the pointed spaces `(Z′_i, b′_i)` onto `Z_𝒰`. So the statements above hold for `Z_𝒰`, which
   does not depend on base points.
-- *Comparison with 1.1.* (i) If `X_𝒰` is proper, then `(X_i, p_i)` converges to `(X_𝒰, p_𝒰)` along
-  `𝒰` in the sense of 1.1. (ii) If `(X_i, p_i)` converges in the sense of 1.1, along a filter `l`
-  on `I`, to a proper `(Y, q)`, and `𝒰` is a countably incomplete ultrafilter finer than `l`
-  (`𝒰 ≤ l`), then there is an isometry of `X_𝒰` onto `Y` that sends `p_𝒰` to `q`. In particular a
-  proper limit of a sequence is its ultralimit along every ultrafilter on `ℕ` that is not
-  principal. Route. (i) For `R, ε > 0` choose finitely many points
+- *Rescaled ultralimits.* For real numbers `s_i`, any of which may vanish, the rescaled ultralimit
+  of the `(X_i, p_i)` with the scales `s_i` is the ultralimit of the pointed pseudometric spaces
+  `(X_i, |s_i|·d, p_i)`: its bounded families are those with `|s_i|·d(x_i, p_i)` bounded for
+  `𝒰`-almost all `i`, its distance is `lim_𝒰 |s_i|·d(x_i, x′_i)`, and the statements above apply
+  to it. `(X_i, |s_i|·d)` is complete when `X_i` is complete or `s_i = 0`, so the rescaled
+  ultralimit is complete if `X_i` is complete for `𝒰`-almost all `i`; it is a point if `s_i = 0`
+  for `𝒰`-almost all `i`. Where `s_i > 0` and `X_i` is a metric space, `(X_i, s_i·d)` is the
+  rescaled space of 2.1.
+- *Comparison with 1.1.* Let the `X_i` be metric spaces. (i) If `X_𝒰` is proper, then
+  `(X_i, p_i)` converges to `(X_𝒰, p_𝒰)` along `𝒰` in the sense of 1.1. (ii) If `(X_i, p_i)`
+  converges in the sense of 1.1, along a filter `l` on `I`, to a proper `(Y, q)`, and `𝒰` is a
+  countably incomplete ultrafilter finer than `l` (`𝒰 ≤ l`), then there is an isometry of `X_𝒰`
+  onto `Y` that sends `p_𝒰` to `q` (`PointedGHConverges.exists_isometryEquiv_ultralimit`; compare
+  Kleiner–Leeb, Lemma 2.4.3, p. 132, where for a precompact sequence the ultralimit is a limit
+  point of the sequence in the pointed Gromov–Hausdorff topology). In particular a proper limit of
+  a sequence is its ultralimit along every ultrafilter on `ℕ` that is not principal. Route.
+  (i) For `R, ε > 0` choose finitely many points
   `ξ^1 = p_𝒰, …, ξ^m` such that every point of the compact ball `B̄(p_𝒰, R + 1)` is within `ε/6`
   of one of them, and representatives `x^a`, with `x^1 = (p_i)`. For `𝒰`-almost all `i` the
   distances `d(x^a_i, x^b_i)` are within `ε/6` of `d(ξ^a, ξ^b)`, and every point of `B̄(p_i, R)`
@@ -504,10 +525,10 @@ Prove (proved here), for every ultrafilter `𝒰` unless a statement puts a cond
   `d(f_i(x_i), y) ≤ 2/m(i)` (the factor `2` as in the third Check of 1.1); then
   `d(x_i, p_i) ≤ d(y, q) + 3/m(i)`, so `x` is bounded, and `Φ([x]) = y`.
 
-*Needs:* 1.1 (for the comparison); Mathlib `Ultrafilter`, `Filter.Tendsto`, `Filter.Eventually`,
-`Filter.IsBoundedUnder`, `Filter.limUnder`, `Filter.Product`, `IsCompact.ultrafilter_le_nhds'`,
-`SeparationQuotient`, `SeparationQuotient.instMetricSpace`, `LipschitzWith`, `Isometry`,
-`IsometryEquiv`, `MulAction`, `IsIsometricSMul`, `CompleteSpace`,
+*Needs:* 1.1 (for the comparison); Mathlib `PseudoMetricSpace`, `Ultrafilter`, `Filter.Tendsto`,
+`Filter.Eventually`, `Filter.IsBoundedUnder`, `Filter.limUnder`, `Filter.Product`,
+`IsCompact.ultrafilter_le_nhds'`, `SeparationQuotient`, `SeparationQuotient.instMetricSpace`,
+`LipschitzWith`, `Isometry`, `IsometryEquiv`, `MulAction`, `IsIsometricSMul`, `CompleteSpace`,
 `Metric.complete_of_convergent_controlled_sequences`,
 `ProperSpace`, `CountableInterFilter`, `Filter.hyperfilter`, `Ultrafilter.eq_pure_of_finite`.
 
@@ -549,7 +570,7 @@ space.
 
 1.1 uses Mathlib's balls and thickenings and, for the comparison with Dong–Song, Tau Ceti's length
 spaces. 1.2 uses 1.1, Tau Ceti's metric couplings and
-distortion, and the formula of GromovHausdorffProkhorov 1.4. 1.3 uses 1.1 and Tau Ceti's ultrafilter
+distortion, and the formula of GromovHausdorffProkhorov §1.4. 1.3 uses 1.1 and Tau Ceti's ultrafilter
 limits and compact isometries. 1.4 uses 1.1 and Tau Ceti's length spaces, and its first Check the
 example of 2.2. 1.5 uses 1.1–1.3 and Tau Ceti's
 couplings. 1.6 uses 1.1, 1.3, Tau Ceti's metric measure spaces and, for the uniqueness of proper
@@ -564,7 +585,7 @@ For `c > 0` define the rescaled space `Rescaled c X` of a metric space `X` as a 
 point `⟨x⟩` stands for `x`, carrying the metric `c·d` (`Rescaled.instMetricSpace`); under the
 identification it has the same topology, uniformity and Borel sets as `X`. For a measure `m` on `X`
 and `a > 0`, the rescaled metric measure space carries `a·m`. No pinned library has rescaling of
-noncompact spaces; GromovHausdorffProkhorov 3.7 scales compact classes. Prove (proved here):
+noncompact spaces; GromovHausdorffProkhorov §3.7 scales compact classes. Prove (proved here):
 
 - the identification `x ↦ ⟨x⟩` is a dilation of ratio `c` (Mathlib `Dilation`), and rescaling by
   `c` and then by `c′` is rescaling by `cc′`;
@@ -686,8 +707,10 @@ and `𝒰` an ultrafilter on `ℕ` that is not principal. If the rescalings `(X,
 to a proper `(Y, y)`, that is, if `(Y, y)` is a tangent cone of `X` at `x` (2.2) or an asymptotic
 cone of `X` (2.4) along `t_n`, then there is an isometry onto `Y` of the ultralimit along `𝒰` of
 the rescalings (1.7) that sends its base point to `y` (1.7, comparison (ii), for the filter
-`atTop`). That ultralimit exists for every `X`, `x` and `t_n`, also where the rescalings converge
-to no proper space (Check). *Needs:* 1.3, 1.7, 2.1, 2.2, 2.4.
+`atTop`). For `t_n → ∞` that ultralimit is the asymptotic cone of Kleiner–Leeb, §2.4.3, p. 133,
+with the scale factors `t_n` and the constant base point `x`. That ultralimit exists for every
+`X`, `x` and `t_n`, also where the rescalings converge to no proper space (Check). *Needs:* 1.3,
+1.7, 2.1, 2.2, 2.4.
 
 **Checks.**
 
@@ -788,9 +811,10 @@ Prove (proved here unless cited):
   isometry of every cross-section of `(Y, y)` carries the dilations `[r, z] ↦ [cr, z]` of 3.1 to
   the `δ_c` with `c > 0`, which are therefore called the dilations of `(Y, y)`; and the unit sphere
   `S(y, 1)` with the metric `arccos ⟪u, u′⟫`, which is `2 arcsin(d(u, u′)/2)`, is a cross-section,
-  through `[r, u] ↦ δ_r u`. Route: in `C(Z)` the dilations, with the constant `o` for `c = 0`,
-  satisfy the identity by the formula for `⟪·, ·⟫`. Conversely a point is determined by its inner
-  products: if `⟪x, x′⟫ = ⟪x″, x′⟫` for `x′ = x` and for `x′ = x″`, then
+  through `[r, u] ↦ δ_r u`. This criterion is the roadmap's own; no source cited here states it,
+  and the route proves it in full. Route: in `C(Z)` the dilations, with the constant `o` for
+  `c = 0`, satisfy the identity by the formula for `⟪·, ·⟫`. Conversely a point is determined by
+  its inner products: if `⟪x, x′⟫ = ⟪x″, x′⟫` for `x′ = x` and for `x′ = x″`, then
   `d(x, x″)² = ⟪x, x⟫ − 2⟪x, x″⟫ + ⟪x″, x″⟫ = 0`. This gives the uniqueness and the three laws, and
   with them `d(δ_a x, δ_b x′)² = a² d(x, y)² + b² d(x′, y)² − 2ab ⟪x, x′⟫`. On the unit sphere
   `⟪u, u′⟫ = 1 − d(u, u′)²/2` lies in `[−1, 1]`, as `d(u, u′) ≤ 2`, so `θ(u, u′) = arccos ⟪u, u′⟫`
@@ -887,7 +911,9 @@ the ball about the vertex has mass `m_Z(Z)·R^N/N`; and the dilation `δ_c([r, z
 multiplies the mass of every Borel set by `c^N`, `μ(δ_c(A)) = c^N μ(A)`, so that the push-forward
 of the cone measure `μ` by `δ_c` is `c^(−N) μ`.
 *Needs:* 3.1, 3.2; Tau Ceti `TauCeti.MetricMeasureSpace`; Mathlib `MeasureTheory.Measure.prod`,
-`MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.map`.
+`MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.map`; for the first Check only, Mathlib
+`MeasureTheory.Measure.toSphere`, `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd`
+and `homeomorphUnitSphereProd`.
 
 **Checks.**
 
@@ -955,7 +981,8 @@ distance is `lim_𝒰 min(π, d(z_i, z′_i)) ≤ π`. Prove (proved here), for 
   (1.7). For `c ≥ 0` the family `(δ^i_c x_i)` represents a point `δ_c ξ` that depends only on `ξ`
   (1.7, induced maps: `δ^i_c` is `c`-Lipschitz and fixes `o_i`), and `⟪δ_c ξ, ξ′⟫ = c ⟪ξ, ξ′⟫`.
 - *The ultralimit is a cone.* `(C_𝒰, o_𝒰)` has a cross-section, and the maps `δ_c` with `c > 0`
-  are its dilations (3.2, recognition). `Z_𝒰` is a cross-section: `o ↦ o_𝒰`,
+  are its dilations (3.2, recognition). `Z_𝒰` is a cross-section
+  (`exists_equiv_euclideanCone_ultralimit`): `o ↦ o_𝒰`,
   `[r, [z]] ↦ [([r, z_i])]` is an isometry of `C(Z_𝒰)` onto `C_𝒰`, where the family `([r, z_i])`
   is completed by `o_i` at the indices at which `z_i` is not defined. Route: the squared distance
   of `[r, z_i]` and `[s, z′_i]` is `r² + s² − 2rs·cos(min(π, d(z_i, z′_i)))`, which tends along
@@ -1349,7 +1376,8 @@ supplies anything to this roadmap.
 This roadmap owns: pointed approximations and pointed Gromov–Hausdorff convergence of arbitrary
 metric spaces, their equivalent forms, the uniqueness of proper limits, the ball criterion and the
 capped pointed distance; pointed measured Gromov–Hausdorff convergence and the uniqueness of its
-proper limits; ultralimits of pointed metric spaces along an ultrafilter and their comparison with
+proper limits; ultralimits of pointed pseudometric spaces along an arbitrary ultrafilter on an
+arbitrary index set, at arbitrary scales, with their completeness and their comparison with
 pointed Gromov–Hausdorff limits; rescaled spaces, tangent cones (also along moving base points and
 measured), regular points and asymptotic cones, with the description of these cones as
 ultralimits of rescalings; the Euclidean cone over a metric space with its
@@ -1358,6 +1386,14 @@ with Euclidean factors, cone measures, locally Euclidean points, flat cones and 
 cones; piecewise Riemannian metrics on simplicial complexes and their length
 pseudometric; bracket-generating families, sub-Riemannian structures, admissible curves, the
 Carnot–Carathéodory distance and the Rashevskii–Chow theorem.
+
+The ultralimit of 1.7 is the general carrier of ultralimits of pointed pseudometric spaces: a
+rescaled ultralimit with scales `s_i` is the ultralimit of 1.7 of the spaces `(X_i, |s_i|·d)` (1.7,
+rescaled ultralimits), which are the rescaled spaces of 2.1 where `s_i > 0` and `X_i` is a metric
+space, and an ultralimit of spaces with more structure is this carrier with that structure passed
+to the limit. The rescaled ultralimits of pointed pseudometric spaces on which
+ContinuousRankLatticesAndFiltrationsPartII forms ultralimits of CAT(0) spaces and of cone
+structures are of this kind.
 
 DifferentialGeometry Layer 4 owns smooth distributions of constant rank, involutivity, the
 Frobenius theorem and leaves. The sub-Riemannian notions are owned here: the bracket-generating
@@ -1375,13 +1411,13 @@ Stated elsewhere and used here, not restated:
   by Mathlib's completion;
 - correspondences, distortion and `ghDist = ½·inf distortion`: Tau Ceti (TopologicalDataAnalysis
   5.4); metric couplings and their gluing: Tau Ceti; the coupling of a correspondence:
-  GromovHausdorffProkhorov 1.4, whose formula 1.2 verifies for relations between carriers in any
+  GromovHausdorffProkhorov §1.4, whose formula 1.2 verifies for relations between carriers in any
   universe;
 - compact spaces up to isometry and the Gromov–Hausdorff distance: Mathlib's `GromovHausdorff`;
   compact measured spaces, their Polish class space and scaling: GromovHausdorffProkhorov, whose
   scope excludes the noncompact and pointed locally finite case owned here;
 - metric measure spaces with a reference measure finite on bounded sets: Tau Ceti
-  `TauCeti.MetricMeasureSpace` (OptimalTransport 3.9);
+  `TauCeti.MetricMeasureSpace` (OptimalTransport §3.9);
 - the Riemannian distance and its piecewise `C¹` comparison: Mathlib `Manifold.riemannianEDist`
   and Completed/HopfRinow Layer 0; the smooth warped cone metric: Tau Ceti
   `Bundle.ContMDiffRiemannianMetric.cone`, compared with in 3.2;
@@ -1391,8 +1427,8 @@ Stated elsewhere and used here, not restated:
   fields with smooth dependence on the initial point: Tau Ceti `ODE.exists_contDiffOn_localFlow`.
 
 Compared, not consumed: the measured Gromov–Hausdorff convergence on supports of OptimalTransport
-§15.6 and GromovHausdorffProkhorov 6.3 (1.6, Checks), and the pointed measured Gromov convergence
-used by OptimalTransport 14.5.
+§15.6 and GromovHausdorffProkhorov §6.3 (1.6, Checks), and the pointed measured Gromov convergence
+used by OptimalTransport §14.5.
 
 Not treated here: Gromov's precompactness theorem and the compactness and connectedness of sets of
 tangent cones (Sun–Zhang, Lemmas 2.2 and 2.3); the Polish structure of pointed classes and the
@@ -1415,7 +1451,8 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
 - `Topology/MetricSpace/Dilation.lean`: `Dilation`; `Topology/MetricSpace/Isometry.lean`:
   `Isometry`, `IsometryEquiv`; `Topology/MetricSpace/ProperSpace.lean`: `ProperSpace`;
   `Topology/MetricSpace/IsometricSMul.lean`: `IsIsometricSMul` (an action by maps that preserve
-  distances); `MulAction`, `Metric.closedBall`, `Metric.cthickening`, `CompleteSpace`.
+  distances); `PseudoMetricSpace`, `MulAction`, `Metric.closedBall`, `Metric.cthickening`,
+  `CompleteSpace`.
 - `Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`, with `pure` for the principal ones;
   `Order/Filter/Ultrafilter/Basic.lean`: `Filter.hyperfilter` (an ultrafilter that contains the
   cofinite sets), `Ultrafilter.eq_pure_of_finite`; `Order/Filter/CountableInter.lean`:
@@ -1429,7 +1466,9 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
   `Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`;
   `Analysis/SpecialFunctions/Trigonometric/Inverse.lean`: `Real.arccos`.
 - `Analysis/Normed/Lp/ProdLp.lean`: `WithLp`, `WithLp.prod_dist_eq_of_L2` (the `ℓ²` product
-  metric); `EuclideanSpace`.
+  metric); `EuclideanSpace`; `Analysis/Normed/Affine/MazurUlam.lean`:
+  `IsometryEquiv.toRealLinearIsometryEquivOfMapZero` (an isometry of real normed spaces fixing `0`
+  is linear).
 - `Geometry/Euclidean/Angle/Unoriented/TriangleInequality.lean`:
   `InnerProductGeometry.angle_le_angle_add_angle`; `Geometry/Euclidean/Angle/Unoriented/Basic.lean`:
   `InnerProductGeometry.angle`, `InnerProductGeometry.eq_of_angle_eq_zero_of_norm_eq` (unit vectors
@@ -1440,7 +1479,11 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
   `MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` (Lebesgue measure off the
   origin is `toSphere ⊗ r^(n−1) dr`).
 - `MeasureTheory.Measure.map`, `MeasureTheory.Measure.restrict`, `MeasureTheory.Measure.prod`,
-  `MeasureTheory.Measure.withDensity`, `MeasureTheory.lintegral`, `BorelSpace`.
+  `MeasureTheory.Measure.withDensity`, `MeasureTheory.lintegral`, `BorelSpace`;
+  `MeasureTheory/Integral/RieszMarkovKakutani/Real.lean`:
+  `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported` (regular Borel measures on a
+  locally compact Hausdorff space with the same integrals of continuous functions with compact
+  support are equal).
 - `Geometry/Manifold/Riemannian/PathELength.lean`: `Manifold.riemannianEDist` (infimum over `C¹`
   paths); `Geometry/Manifold/Riemannian/Basic.lean`: `IsRiemannianManifold`;
   `Bundle.ContMDiffRiemannianMetric`; `VectorBundle`, `ContMDiffVectorBundle`, `extChartAt`,
@@ -1557,5 +1600,7 @@ spaces of Lee–Naber–Neumayer, Definition 2.2.
   for entropy and scalar curvature lower bounds*, Geom. Topol. (2023); arXiv:2010.15663v2.
 - [BBI] D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Graduate Studies in
   Mathematics 33, AMS, 2001.
+- [Kleiner–Leeb] B. Kleiner, B. Leeb, *Rigidity of quasi-isometries for symmetric spaces and
+  Euclidean buildings*, Publ. Math. IHÉS 86 (1997), 115–197.
 - [Bridson–Haefliger] M. R. Bridson, A. Haefliger, *Metric Spaces of Non-Positive Curvature*,
   Grundlehren 319, Springer, 1999.
