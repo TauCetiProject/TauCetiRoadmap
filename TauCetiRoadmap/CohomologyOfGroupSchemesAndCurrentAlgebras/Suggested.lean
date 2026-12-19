@@ -8,6 +8,7 @@ import TauCeti.Algebra.Coalgebra.Comodule.Trivial
 import TauCeti.Algebra.HopfAlgebra.WeilRestriction
 import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 import TauCeti.Algebra.Lie.GeneralLinear.Radical
+import TauCeti.Algebra.Lie.Cohomology.Relative.Basic
 
 /-!
 # Cohomology of group schemes and current algebras: target signatures
@@ -33,8 +34,9 @@ counit-derivation Lie algebra) through `TauCeti.Comodule.differential`. The jet 
 higher cohomology of the jet groups `J_N SL₂` for `N ≥ 2` (5.2); for a finite-dimensional Lie
 algebra `L` with trivial radical (that is, semisimple) in characteristic zero, the isomorphism
 `Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as restriction to the constant currents),
-with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from it; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1`
-(4.5).
+with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from it, and the relative vanishing
+`Hⁿ(L[t], L; k) = 0` for `n > 0` with all cochains (4.5), on Tau Ceti's relative Chevalley–Eilenberg
+complex; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
 
 *Not stated here.*
 
@@ -51,18 +53,20 @@ with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived fro
   of this roadmap (1.2, 2.4, 2.6). At the pins the pullback is only `Functor.mapExtAddHom` of
   `TauCeti.ComoduleCat.corestrict`, under which the trivial comodule is preserved only up to
   isomorphism. Mathlib has no spectral sequence of a composite functor.
-* The relative vanishing `Hⁿ(𝔤[t], 𝔤; k) = 0` for `n > 0` (4.5), Hochschild's theorem for
-  connected groups (3.4) and the jet-group comparison (5.2): they are statements about relative
-  Chevalley–Eilenberg cohomology, which neither pinned library has.
+* Hochschild's theorem for connected groups (3.4) and the jet-group comparison (5.2): they compute
+  `Hⁿ(G, M)` as `Hⁿ(𝔤, 𝔩; M)` with `𝔩` the Lie algebra of a Levi complement `L` of `G`, and
+  neither pinned library has Levi complements of smooth connected affine groups (ReductiveGroups
+  6A). Tau Ceti has the unipotent radical and the Levi decomposition of the dynamic parabolic of a
+  cocharacter, not the decomposition `G = R_u(G) ⋊ L` of an arbitrary smooth connected group.
 * The Garland–Lepowsky theorem for the parabolics of symmetrizable Kac–Moody algebras whose Levi
   factor is of finite type, and its finite-type case, Kostant's theorem with coefficients (4.4):
   Tau Ceti has the presented algebra `TauCeti.KacMoody.PresentedLieAlgebra` of a realization and
   its simple highest-weight modules `TauCeti.KacMoody.IrreducibleModule`, but neither pinned
-  library has the Levi subalgebras and nilradicals of a parabolic, the Weyl group of a realization
-  with its minimal coset representatives, or Lie algebra homology, which KacMoody and 4.4 supply.
+  library has the Levi subalgebras and nilradicals of a parabolic other than the Borel, or Lie
+  algebra homology, which KacMoody and 4.4 supply.
 * Garland's decomposition of `Hⁿ(t𝔤[t], k)` as a graded `𝔤`-module and the Laplacian identity
-  for `𝔰𝔩₂` (4.5): `Ext` over `U(t𝔤[t])` carries neither the action of `𝔤` nor the weight
-  grading, and the pinned Chevalley–Eilenberg complex exists only in degrees at most two.
+  for `𝔰𝔩₂` (4.5): neither `Ext` over `U(t𝔤[t])` nor the pinned Chevalley–Eilenberg cohomology of
+  `t𝔤[t]` carries the action of the constant `𝔤` or the weight grading.
 * The arc-group theorem `H^*(L⁺G, k) = k` (5.4) and the low-weight results with coefficients
   (5.5): the coordinate Hopf algebra of the positive loop group `L⁺G` is absent at the pins.
 -/
@@ -169,6 +173,25 @@ constant currents; this form records only its target. -/
 theorem nonempty_lieCohomology_currentAlgebra_iso [CharZero k] [FiniteDimensional k L]
     [LieAlgebra.HasTrivialRadical k L] (n : ℕ) :
     Nonempty (lieCohomology k (currentAlgebra k L) n ≅ lieCohomology k L n) :=
+  sorry
+
+/-- The constant currents `1 ⊗ L ⊆ L[t]`: the image of `k ⊗ L` under scalar extension along
+`k → k[t]`. -/
+def constantCurrents : LieSubalgebra k (currentAlgebra k L) :=
+  (LieAlgebra.ExtendScalars.map (Algebra.ofId k k[X]) (LieHom.id : L →ₗ⁅k⁆ L)).range
+
+/-- **Garland's theorem, relative form (4.5).** For a finite-dimensional Lie algebra `L` with
+trivial radical over a field of characteristic zero (equivalently, `L` semisimple), the relative
+cohomology `Hⁿ(L[t], L; k)` of the current algebra relative to its constant currents, with
+trivial coefficients and all relative cochains, vanishes for `n > 0`; in degree zero it is `k`.
+The relative complex is the product over weights of the `L`-invariants of the finite-dimensional
+weight pieces of the cochain complex of `t·L[t]`; by complete reducibility their cohomology is the
+`L`-invariant part of the weight pieces of `Hⁿ(t·L[t], k)`, which Garland's theorem makes zero for
+`n > 0`. -/
+theorem subsingleton_relativeCohomology_currentAlgebra [CharZero k] [FiniteDimensional k L]
+    [LieAlgebra.HasTrivialRadical k L] (n : ℕ) (hn : 0 < n) :
+    Subsingleton (TauCeti.LieModule.Cohomology.relativeCohomology k
+      (TrivialLieModule k (currentAlgebra k L) k) (constantCurrents k L) n) :=
   sorry
 
 /-- **The `𝔰𝔩₂` case (4.5).** Over a field of characteristic zero,
