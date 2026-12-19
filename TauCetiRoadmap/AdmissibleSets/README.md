@@ -180,7 +180,11 @@ of `set⁺`. For sets `A` and `a`, `(A, a)` is the `set⁺`-structure with `P` r
   Tau Ceti's `Δ₀` formulas are those of `set⁺` without `P`;
 - `A` is admissible in `∅` iff `IsAdmissible A`;
 - if `A` is admissible and `a ∈ A`, then `A` is admissible in `a`: `P t` is the `Δ₀` formula
-  `t ∈ a` with parameter `a`.
+  `t ∈ a` with parameter `a`;
+- if `A` is admissible in `a`, then `IsAdmissible A`: the `Δ₀` formulas of
+  `FirstOrder.Language.set` map to `Δ₀` formulas of `set⁺` along
+  `FirstOrder.Language.LHom.sumInl`, with the same meaning in `(A, a)`, so the axioms of `KP` are
+  instances of those of `KP⁺`.
 
 *Needs:* Mathlib `FirstOrder.Language.sum`, `FirstOrder.Language.LHom.sumInl`; Tau Ceti
 `FirstOrder.Language.BoundedFormula.IsDeltaZero`,
@@ -1180,15 +1184,30 @@ padding, which is neutral, and equal codes give equivalent formulas (§4.1). At 
 self-stabilization ordinal the sentence is equivalent to `TauCeti.scottSentence M`, so it is a
 Scott sentence by `TauCeti.realize_scottSentence_iff`.
 
-Also prove `internalScottRank M ≤ ω₁^a + 1` for every countable `M` coded by a real `a` (Nadel,
-as stated in Marker, Theorem 11.17, where `ω₁^M` is `ω₁^a`), from §7.3 at `A = L_{ω₁^a}[a]`,
-which is admissible in `a` by §3.5 and contains the code of `M`.
+Also prove Nadel's bound relative to a real (Nadel, as stated in Marker, Theorem 11.17, where
+`ω₁^M` is `ω₁^a`). A countable structure `M` for a relational language `L` is *coded by a real
+`a ⊆ ω`* when `M` has universe `ℕ`, the relation symbols are numbered by an injection
+`k : (Σ l, L.Relations l) → ℕ`, and `a` is the set of the numbers `⟨0, k R, l⟩` for `R` of arity
+`l` and `⟨1, k R, ⌜x⌝⟩` for `M ⊨ R x`; here `⟨…⟩` is iterated `Nat.pair` and `⌜x⌝` the standard
+code of a finite sequence of numbers. Marker codes the atomic diagram; the first part records the
+language and the arities, which the atomic diagram omits for empty relations. Take
+`κ.relCode R = natCode (k R)` and `e n = natCode n`, and prove:
+
+- `structCode κ e ∈ L_{ω₁^a}[a]`. The structure `(L_ω[a], ∈, a ∩ L_ω[a])` is `(V_ω, ∈, a)`, over
+  which the decoding `⌜x⌝ ↦ tupleCode x` is definable, so each `{tupleCode x | M ⊨ R x}` is
+  definable from `k R`, uniformly, and lies in `L_{ω+1}[a]`. The set of its pairs with the codes
+  `natCode (k R)`, read off the first part of `a`, and the pair of that set with `ω` lie in
+  `L_{ω+n}[a]` for a fixed finite `n`, which is contained in `L_{ω₁^a}[a]` since `ω₁^a` is a limit
+  above `ω`.
+- `internalScottRank M ≤ ω₁^a + 1`, from §7.3 at `A = L_{ω₁^a}[a]`. It is admissible in `a` by
+  §3.5, hence admissible by §0.4, its ordinal is `ω₁^a`, and it contains `structCode κ e` by the
+  previous bullet.
 
 *Needs:* Tau Ceti `TauCeti.scottSentence`, `TauCeti.scottSentenceAt`,
 `TauCeti.realize_scottSentence_iff`, `TauCeti.selfStabilizationOrdinal`,
 `TauCeti.selfStabilizationOrdinal_le_internalScottRank`,
 `FirstOrder.Language.BoundedFormulaInf.iInfAlong`, `TauCeti.IndexCoding.ofEncodableWith`;
-§§1.4, 3.3, 3.5, 4.1, 7.1–7.3.
+§§0.4, 1.4, 2.3, 3.3, 3.5, 4.1, 7.1–7.3.
 
 **Checks.**
 
