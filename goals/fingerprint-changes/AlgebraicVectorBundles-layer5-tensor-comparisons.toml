@@ -1,7 +1,7 @@
 [[section]]
 key = "AlgebraicVectorBundles.5.1"
 from_fp = "758d3e73175b"
-to_fp = "d1a5ddab65e2"
+to_fp = "a7b0a3958890"
 fp_rule = 1
 kind = "strengthened"
 note = "At the base the id 5.1 resolved to the supplier-contract line citing PadicMeasuresIwasawaAlgebras §5.1; it now names the new section 5.1, which adds requirements."

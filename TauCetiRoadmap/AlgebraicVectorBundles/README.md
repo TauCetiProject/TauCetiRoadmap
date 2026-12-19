@@ -752,8 +752,9 @@ that structure to the equivalences.
    `ε (tilde.functor A)`. Its inverse, global sections, carries the monoidal structure
    `Equivalence.inverseMonoidal`, whose tensor comparison `Γ(F) ⊗_A Γ(G) → Γ(F ⊗ G)` goes the
    other way, and the unit and counit of `tildeEquiv A` are monoidal natural transformations
-   (`Equivalence.IsMonoidal`). This is the construction `FiniteLocallyFreeSheaf.finiteProjectiveEquiv`
-   already carries in `VectorBundle/Affine/Monoidal.lean`, on all modules.
+   (`Equivalence.IsMonoidal`). `FiniteLocallyFreeSheaf.finiteProjectiveEquiv` carries the same
+   structure on finite projective modules (`VectorBundle/Affine/Monoidal.lean`); item 1 extends it
+   to all modules.
 2. For an affine scheme `X`, the inverse functor of `QuasicoherentSheaf.affineEquiv X :
    QuasicoherentSheaf X ≌ ModuleCat Γ(X, ⊤)` is the associated-sheaf functor followed by pullback
    along `X.isoSpec.hom` (`QuasicoherentSheaf.affineEquiv_inverse`). Give it the composite of the
@@ -777,9 +778,10 @@ affine, global sections are neither an equivalence nor strong monoidal, and noth
 stated for them.
 
 *Needs:* Tau Ceti `QuasicoherentSheaf`, `Scheme.Modules.isMonoidal_isQuasicoherent`,
-`QuasicoherentSheaf.affineEquiv`, `QuasicoherentSheaf.tildeEquivFunctorCompPullbackIso`,
-`QuasicoherentSheaf.pullbackBraided`, `tildeMonoidal`, `tilde_ε`, `tilde_η`,
-`tilde_μ_app_top_toOpen`, `Scheme.Modules.bijective_μ_sectionsFunctor`; Mathlib
+`QuasicoherentSheaf.affineEquiv`, `QuasicoherentSheaf.affineEquiv_inverse`,
+`QuasicoherentSheaf.tildeEquivFunctorCompPullbackIso`, `QuasicoherentSheaf.pullbackBraided`,
+`tildeMonoidal`, `tilde_ε`, `tilde_η`, `tilde_μ_app_top_toOpen`, `Scheme.Modules.sectionsFunctor`,
+`Scheme.Modules.bijective_μ_sectionsFunctor`; Mathlib
 `AlgebraicGeometry.tildeEquiv`, `tilde.toOpen`, `ModuleCat.extendScalars`,
 `CategoryTheory.Equivalence.inverseMonoidal`.
 
