@@ -1011,9 +1011,9 @@ A proof route: for an arbitrary map, apply the orthogonality arguments of §5.3 
 
 Over `ℚ_p`, let `E₁ = LA(ℤ_p, ℚ_p)`, `E₀ = C(ℤ_p, ℚ_p)`, and `J : E₁ → E₀` the canonical dense proper continuous inclusion. Its left-heart cokernel `X = [E₁ → E₀]` is nonzero. `Hom_LH(X, ℚ_p) = 0`, and `Ext¹_LH(X, ℚ_p) = D(ℤ_p, ℚ_p)/Mes(ℤ_p, ℚ_p)`, the algebraic quotient, or its left-heart object if the non-Hausdorff topology is kept. Zero is dense in the induced quotient topology. This is an example in the left heart, not a claim that `X` is a period Pair or a qBC (CN25, Remark 4.8(ii), p. 22). The topologies are the locally analytic inductive-limit topology, the uniform topology on `C(ℤ_p, ℚ_p)` and their continuous duals. Finite-dimensional strict extensions split over the spherically complete `ℚ_p`, a fact that is not applied to arbitrary `C`-spaces.
 
-A proof route: LocallyAnalyticDistributions §§0.1, 0.3 and Layer 1 supply `LA`, `C⁰` and their duals. Give `D` the projective limit of the analytic-stage Banach dual topologies, which agrees with its strong dual topology over `ℚ_p`, and `D/Mes` the quotient topology. `LA → C⁰` is dense and proper, so its left-heart cokernel has a nonzero algebraic quotient and zero separated quotient. Apply `Hom(−, ℚ_p)` to the presentation. Finite-rank strict splitting over `ℚ_p` gives `Ext¹(C⁰, ℚ_p) = 0`, so the five-term sequence identifies `Ext¹(X, ℚ_p)` with the cokernel of `Mes → D`. Density gives `Hom(X, ℚ_p) = 0`. Prove that measures are dense for the stated distribution topology, so zero is dense in the quotient.
+A proof route: LocallyAnalyticDistributions §§0.1 and 0.3 supply `LA`, `C⁰` and their duals. Give `D` the projective limit of the analytic-stage Banach dual topologies, which agrees with its strong dual topology over `ℚ_p`, and `D/Mes` the quotient topology. `LA → C⁰` is dense and proper, so its left-heart cokernel has a nonzero algebraic quotient and zero separated quotient. Apply `Hom(−, ℚ_p)` to the presentation. Finite-rank strict splitting over `ℚ_p` gives `Ext¹(C⁰, ℚ_p) = 0`, so the five-term sequence identifies `Ext¹(X, ℚ_p)` with the cokernel of `Mes → D`. Density gives `Hom(X, ℚ_p) = 0`. Prove that measures are dense for the stated distribution topology, so zero is dense in the quotient.
 
-*Needs:* LocallyAnalyticDistributions §§0.0, 0.1, 0.2, 0.3 and Layer 1.
+*Needs:* LocallyAnalyticDistributions §§0.0, 0.1, 0.2 and 0.3.
 
 API:
 
@@ -1035,7 +1035,7 @@ The heights of `0`, `ℚ_p`, `C/ℚ_p` and a pure reasonable Pair are 0, 1, −1
 
 ### Dependencies
 
-Layers 2 and 4; LocallyAnalyticDistributions §§0.0–0.3 and Layer 1; VectorBundlesAndIsocrystals, Layer 5, *Dimension and the abelian BC category*, *Canonical curvature filtration*, *Curvature-zero finite-length modules*, *HN decomposition and connected components*, *Curvature and HN support*, *Curvature orthogonality* and *Torsion at an untilt point*.
+Layers 2 and 4; LocallyAnalyticDistributions §§0.0, 0.1, 0.2 and 0.3; VectorBundlesAndIsocrystals, Layer 5, *Dimension and the abelian BC category*, *Canonical curvature filtration*, *Curvature-zero finite-length modules*, *HN decomposition and connected components*, *Curvature and HN support*, *Curvature orthogonality* and *Torsion at an untilt point*.
 
 ## Layer 6: The period-valued height functor
 
@@ -1160,7 +1160,7 @@ It leaves to other roadmaps:
 
 - VectorBundlesAndIsocrystals, Layer 5: sympathetic algebras and Vector Spaces, classical Banach–Colmez presentations, Dimension, the abelian BC category, curvature, HN invariants, finite-length period realizations, the Artinian property, morphism calculus and Le Bras's equivalence. These are imported by section heading.
 - CompactOperators §0.5: compactoid subsets of Banach spaces and maps of compactoid image over a complete nontrivially normed ultrametric field. The `B_m`-relative notion and compact-type limits over `C` and `B_m`, with their completeness, regularity and permanence, are this roadmap's §2.5.
-- LocallyAnalyticDistributions §§0.0–0.3 and Layer 1: the generic nonarchimedean locally convex category, its strict derived category and left heart, completed tensors, three-space and functional-extension theorems, locally analytic functions, continuous functions, distributions and measures. The sympathetic functor categories and their period comparisons are what this roadmap adds.
+- LocallyAnalyticDistributions §§0.0, 0.1, 0.2 and 0.3: the generic nonarchimedean locally convex category, its strict derived category and left heart, completed tensors, three-space and functional-extension theorems, locally analytic functions, continuous functions, distributions and measures. The sympathetic functor categories and their period comparisons are what this roadmap adds.
 - PadicPeriodRings §§1.1–1.2: the continuous action of `G_K` on `ℂ_p` for finite `K/ℚ_p`, by the completion map of each automorphism, with its uniqueness, isometry, composition and joint-continuity laws, and the fixed field `ℂ_p^{G_K} = K`.
 - PadicPeriodRings §§2.1–2.8, 3.1–3.3, 5.1–5.6, 7.1–7.4: the period carriers, their topologies and Galois actions, the fixed fields and the twist invariants. Section 3.1 supplies the canonical lift of algebraic constants and its density.
 - PadicHodgeTheory §4.4 and FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.2: Sen modules and operators.
