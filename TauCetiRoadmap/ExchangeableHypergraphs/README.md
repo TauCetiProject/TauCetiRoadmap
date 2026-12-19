@@ -1,16 +1,16 @@
 # Roadmap: exchangeable hypergraphs and the Aldous–Hoover–Kallenberg theorem in every arity
 
-**Summary.** A random array `(X_e)` indexed by the `k`-element subsets `e` of `ℕ`, with values in
-a standard Borel space, is *jointly exchangeable* when relabelling the vertices by any
-permutation of `ℕ` does not change its law. The headline theorem, due to Hoover and Kallenberg,
-says these are exactly the arrays of the form `X_e = F((U_a)_{a ⊆ e})`. Here the `U_a` are
-independent uniform variables, one for every subset `a` of `ℕ` with at most `k` elements, and
-`F` is a measurable function, symmetric under the permutations of the `k` positions. For an
-exchangeable random `k`-uniform hypergraph with `k ≥ 1` this becomes a hypergraphon
-representation: `e` is an edge exactly when `U_e < W(U_∅, (U_a)_{∅ ≠ a ⊊ e})` for a symmetric
-measurable `W`. The hypergraph is a mixture, over the global variable `U_∅`, of samples from
-single hypergraphons. Among exchangeable laws, the dissociated, the ergodic and the extreme ones
-are the same, and they are exactly the samples from a single hypergraphon.
+**Summary.** A random array `(X_e)` indexed by the `k`-element subsets `e` of `ℕ`, with values in a
+standard Borel space, is *jointly exchangeable* when relabelling the vertices by any permutation of
+`ℕ` does not change its law. The headline theorem, due to Hoover and Kallenberg, says these are
+exactly the arrays that have the law of an array of the form `X_e = F((U_a)_{a ⊆ e})`. Here the
+`U_a` are independent uniform variables, one for every subset `a` of `ℕ` with at most `k` elements,
+and `F` is a measurable function, symmetric under the permutations of the `k` positions. For an
+exchangeable random `k`-uniform hypergraph with `k ≥ 1` this becomes a hypergraphon representation:
+it has the law of the hypergraph in which `e` is an edge when `U_e < W(U_∅, (U_a)_{∅ ≠ a ⊊ e})`, for
+a symmetric measurable `W`. The hypergraph is a mixture, over the global variable `U_∅`, of samples
+from single hypergraphons. Among exchangeable laws, the dissociated, the ergodic and the extreme
+ones are the same, and they are exactly the samples from a single hypergraphon.
 
 Already in arity three the representation needs a uniform for every pair. A triple reads the
 uniforms of its three pairs, and two triples sharing a pair read the same pair uniform. This
