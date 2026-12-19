@@ -1,110 +1,95 @@
-# Exact sequences of tensor categories
+# Roadmap: exact sequences of tensor categories
 
-> **Source verification.** The definitions and theorem locators below were
-> checked against line-addressed text extractions of the three primary PDFs.
-> The MASE receipts are
-> `8734119700985759888` for arXiv:1006.0569 (5,280 lines),
-> `5665344374435670643` for DOI `10.2969/jmsj/06610257` (2,944 lines), and
-> `6356198604395452855` for arXiv:1504.01300 (2,207 lines). These are
-> primary-PDF text witnesses, not hashes of the PDF bytes.
+**Summary.** Develop exact sequences of tensor categories from normal tensor
+functors and their tensor kernels, classify finite-kernel sequences through
+Hopf monads and commutative central algebras, and construct the Hopf-algebra
+and central modularization examples. Develop exactness relative to a module
+category, Morita duality, small-prime index results and the odd square-free
+braided fusion classification, retaining their explicit hypotheses.
 
-**Summary.** This roadmap will develop exact sequences of finite tensor
-categories from normal tensor functors and their tensor kernels. It will then
-connect finite-kernel sequences to Hopf monads and commutative central
-algebras, isolate the Hopf-algebra examples and central exact-sequence
-interpretation of modularization, and treat exactness relative to a module
-category. Existing roadmaps already own dominance, equivariantization,
-de-equivariantization and general tensor Morita reconstruction; they are
-consumed here rather than rebuilt.
+The finite-category and internal-End theory comes from FiniteTensorAndExactModuleCategories; TensorMoritaAndCentres supplies the central algebra and Morita comparisons. TensorGroupActionsAndEquivariantization supplies the discrete actions and braided quotients, and NonsymmetricTannakaReconstruction supplies the comodule and fibre-functor reconstruction. Layers 0–1 build normality, kernels and dimension tests; Layers 2–3 construct classification and free-module comparisons; Layers 4–5 develop relative exactness and the braided application.
 
-**Authorship and sources.** Jin-Cheng Guu <jcguu95@gmail.com> selected the
-scope. This roadmap is aided by Muse Spark and Codex. Mathematical sources are
-Bruguières–Natale and Etingof–Gelaki as listed below; no independent expert
-review is claimed.
+## Conventions and supplier boundary
 
-## Verified native and supplier boundary
+Work over a field `k`. In the Bruguières–Natale statements, a tensor category
+is a rigid abelian `k`-linear monoidal category with finite-dimensional Hom
+spaces, finite-length objects and simple tensor unit with endomorphism field
+`k`; a tensor functor is exact, `k`-linear and strong monoidal, hence faithful.
+It need not be finite unless the statement says so. Finite tensor categories
+and fusion categories have the additional finiteness and semisimplicity
+hypotheses of FiniteTensorAndExactModuleCategories. Fusion statements using
+split simple objects or their Frobenius–Perron dimensions assume `k`
+algebraically closed; §§2.3 and 5.1 additionally assume characteristic zero.
+Section 4.1 has its own finite-category/action data, and does not treat
+`End(M)` as a tensor category with simple unit.
 
-- `TauCeti.IsSumOfUnits X` means that `X` is isomorphic to a finite biproduct
-  of tensor units. `Suggested.lean` uses it for `tensorKernelObjects`, then
-  forms the honest full subcategory `TensorKernel F` and its fully faithful
-  inclusion. No monoidal structure on this full subcategory is asserted before
-  source-verified closure hypotheses are supplied.
-- `TauCeti.SubquotientPresentation A X` is the native carrier exhibiting `X`
-  as a subquotient of `A`.
-- The live #6631 revision of `TensorMoritaAndCentres` adds §§2.3–2.4 for the
-  subquotient notion of dominance and its exchange with full faithfulness
-  under tensor-functor duality. Its already-landed §3.1 separately supplies
-  the dominant centre-forgetful example and canonical central-algebra
-  reconstruction. Rebase on #6631 before publishing this roadmap.
-- `FiniteTensorAndExactModuleCategories` §0.3 supplies adjoints for exact
-  linear functors between finite categories, and §0.5 supplies general
-  Frobenius–Perron dimension.
-- `TensorGroupActionsAndEquivariantization` §1.1 supplies `C^G`, its exact
-  faithful strong-monoidal forgetful functor, induction and the central
-  embedding `Rep_k(G) → C^G`. Its §§2.1–2.2 supply the regular central algebra,
-  free-module de-equivariantization and the inverse equivalences.
-- `NonsymmetricTannakaReconstruction` owns fibre-functor reconstruction and
-  explicitly leaves exact sequences of tensor categories out of scope.
+- `TauCeti.IsSumOfUnits` supplies finite sums of tensor units. The native
+  `tensorKernelObjects`, `TensorKernel` and its fully faithful inclusion use
+  this object locus; tensor closure remains a theorem to prove.
+- `TauCeti.SubquotientPresentation` and
+  FiniteTensorAndExactModuleCategories §0.5 supply subquotient dominance.
+  Section 0.1 compares it with the monomorphism formulation.
+- FiniteTensorAndExactModuleCategories §§0.3–0.5 supply finite-category
+  adjoints, Deligne products and Frobenius–Perron theory; its §§2.1–2.2 supply
+  exact module categories and Morita duals.
+- TensorGroupActionsAndEquivariantization §1.1 supplies discrete finite-group
+  actions, their equivariantization, induction and the central kernel
+  embedding. Its §§2.1–2.2 and 3.2 supply regular central algebras,
+  de-equivariantization and braided quotients. Finite group-scheme actions
+  are a separate target in §2.2.
+- NonsymmetricTannakaReconstruction Layer 0 supplies `FGComoduleCat k H`,
+  its monoidal structure and duals. It owns fibre-functor reconstruction;
+  this roadmap owns the exactness notions and Hopf-monad interfaces below.
+- TensorMoritaAndCentres §3.1 supplies central-algebra reconstruction;
+  §§2.3–2.4 supply the tensor-functor duality exchange used in §4.1.
 
 ## Layer 0: normality, kernels and exact sequences
 
 ### 0.1 Normal tensor functors and the tensor kernel
 
-For a tensor functor `F : C → D`, define a trivial object of `D` to be a finite
-sum of copies of its tensor unit. Following Bruguières–Natale Definition 2.4,
-say that `F` is normal when, for every `X : C`, there is a subobject `X₀ ⊂ X`
-such that `F(X₀)` is the largest trivial subobject of `F(X)`. Define the tensor
-kernel as the full subcategory on the objects `X` for which `F(X)` is trivial,
-then prove the closure properties making it a tensor subcategory. Compare its
-object carrier with `tensorKernelObjects` from `Suggested.lean`.
+For a tensor functor `F:C→D`, a trivial object of `D` is a finite sum of
+copies of its tensor unit. Define normality by requiring, for every `X:C`,
+a subobject `X₀⊂X` whose image is the largest trivial subobject of `F(X)`.
+Define the tensor kernel as the full subcategory of objects with trivial
+image, and prove its tensor, dual and subquotient closure. Compare with
+`tensorKernelObjects`. Source: [BN1] Definition 2.4.
 
-The proposed native interface now expresses this without a placeholder:
-`tensorImageSubobject` maps the witnessed subobject using
-`F.PreservesMonomorphisms`; `IsLargestTrivialSubobject` uses the actual order
-on `Subobject (F.obj X)`; and `IsNormal F` asks for such a source subobject for
-every `X`. The theorem
-`tensorKernelObjects_comp_monoidalEquivalence_iff` additionally records that
-postcomposition by a monoidal equivalence preserves and reflects the kernel
-object locus. Its elaboration remains an upstream-CI obligation because the
-exact Mathlib cache is unavailable on this OD.
+`tensorImageSubobject` uses preservation of monomorphisms;
+`IsLargestTrivialSubobject` uses the order on `Subobject (F.obj X)`;
+`IsNormal F` quantifies over source subobjects. The transport, unfolding and
+unit lemmas in Suggested.lean are sanity checks of these definitions.
+Postcomposition by a monoidal equivalence preserves and reflects the kernel
+locus. Every strong monoidal functor sends the source tensor unit to an object
+isomorphic to the target tensor unit: this unit witness needs no preservation
+of finite products.
 
-As the first tensor-subcategory closure witness,
-`tensorKernelObjects_tensorUnit` uses the native
-`Functor.map_isSumOfUnits` theorem to place the source tensor unit in the
-kernel whenever the strong monoidal functor preserves finite products. Tensor
-closure and subquotient closure remain separate roadmap targets.
+Compare subquotient dominance from FiniteTensorAndExactModuleCategories §0.5
+with the equivalent monomorphism condition: every `Y:D` embeds into `F(X)`
+for some `X:C`. Use [BN1] Lemma 2.1 and Definition 2.2; the native
+`IsDominant` records this condition. Normality retains the largest-subobject
+witness and is not replaced by dominance or faithfulness.
 
-Dominance is Bruguières–Natale Definition 2.2, referring to the equivalent
-conditions of their Lemma 2.1. In the fusion setting, the fixed Appendix C
-witness spells this out as: every object of `D` admits a monomorphism into some
-`F(X)`. Consume the roadmap's existing subquotient-dominance target and prove
-the finite/fusion comparison instead of introducing a competing notion.
+**Checks.** Over an algebraically closed field of characteristic zero,
+restriction `Rep(S₃)→Rep(C₃)` is normal; restriction to `C₂` is not. For
+the three-dimensional permutation module, the largest `C₂`-trivial
+subobject has dimension two, and no `S₃`-submodule maps to that subobject.
+Prove these assertions with the actual restriction functors.
 
-Do not replace normality by essential surjectivity, faithfulness or a dummy
-predicate. In particular, normality carries the largest-trivial-subobject
-witness above.
-
-The exact-sequence package in §0.2 additionally consumes
-`TensorMoritaAndCentres` §§2.3–2.4 once #6631 lands.
-
-*Needs:* `FiniteTensorAndExactModuleCategories` §§0.1–0.3.
+*Needs:* FiniteTensorAndExactModuleCategories §§0.1–0.3, 0.5.
 
 ### 0.2 Exact sequences
 
-Following Bruguières–Natale Definition 2.7, package tensor functors
-`C′ → C → C″` such that the second functor is dominant and normal, the first
-is a full embedding, and its essential image is the tensor kernel of the
-second. Package the paper's stated equivalence relation on such sequences by a
-tensor equivalence of the middle categories compatible with both functors.
-The definition does not add faithfulness of the second functor. The acceptance
-interface already records the supporting object-level fact
-`tensorKernelObjects_naturallyIso_iff`: naturally isomorphic functors have the
-same kernel object locus.
+Package tensor functors `C′→C→C″` such that the second is dominant and
+normal, the first is a full embedding, and its essential image equals the
+second's tensor kernel. Package equivalence of sequences by a tensor
+equivalence of middle categories compatible with both functors. Faithfulness
+of tensor functors follows from the conventions; it is not an extra
+replacement for normality. Source: [BN1] Definition 2.7.
 
-Proposition 2.8 supplies the two endpoint tests: the quotient functor is an
-equivalence exactly when the kernel category is trivial, while the kernel
-embedding is an equivalence exactly when the quotient category is trivial.
-Treat these as the first structural consequences of the package.
+Prove the two endpoint tests of [BN1] Proposition 2.8: the quotient is an
+equivalence exactly when the kernel is trivial, and the kernel embedding is
+an equivalence exactly when the quotient category is trivial. The native
+naturally-isomorphic-functor kernel lemma is a transport sanity check.
 
 *Needs:* §0.1.
 
@@ -112,234 +97,302 @@ Treat these as the first structural consequences of the package.
 
 ### 1.1 Frobenius–Perron dimensions and finite-group examples
 
-Bruguières–Natale Definition 3.2 calls
-`FPdim(C) / FPdim(D)` the Frobenius–Perron index of a dominant tensor functor
-`C → D`. For fusion categories, Proposition 3.10 states that if
-`i : C′ → C` is full, `F : C → C″` is dominant, and `i(C′) ⊆ Ker(F)`, then
-`FPdim(C) ≥ FPdim(C′) FPdim(C″)`; equality holds exactly when the diagram is
-an exact sequence. Implement the inequality and use the equality as a
-dimension-based exactness criterion, without silently weakening fullness,
-dominance, or the kernel-containment hypothesis. Corollary 4.16 separately
-states that an extension of fusion categories over an algebraically closed
-field is again fusion.
+For a dominant tensor functor define its Frobenius–Perron index as
+`FPdim(C)/FPdim(D)` ([BN1] Definition 3.2). For fusion categories over
+algebraically closed `k`, let `i:C′→C` be a full tensor embedding and
+`F:C→C″` dominant, with `i(C′)⊆Ker(F)`. Prove
+`FPdim(C)≥FPdim(C′)FPdim(C″)`, and equality if and only if `F` is normal
+and the essential image of `i` is all of `Ker(F)`, hence the diagram is exact.
+Retain exactness, fullness, faithfulness, dominance and kernel containment.
+Source: [BN1] Proposition 3.10 (its hypothesis concerns the image of `C′`).
+Suggested.lean states `frobeniusPerronGlobalDim_exactness_criterion` as an
+unproved headline theorem. Its proof is a target.
 
-For the finite-group example, consume
-`TensorGroupActionsAndEquivariantization` §1.1 and prove only the additional
-exact-sequence interpretation of the supplied functors. Do not reconstruct
-equivariantization in this roadmap. Bruguières–Natale Definition 4.19 supplies
-the comparison predicate: a tensor functor `C → D` is an equivariantization
-when `C` is tensor equivalent over `D` to `D^G` for a finite-group action.
+Prove [BN1] Corollary 4.16: an exact extension whose two end categories are
+fusion over algebraically closed `k` has fusion middle category. For a
+finite group `G` acting by tensor autoequivalences on `C`, prove the exact
+sequence `Rep_k(G)→C^G→C`, using the existing action and forgetful functors.
+It is an exact sequence of fusion categories when `k` is algebraically
+closed, `C` is fusion and `char(k)` does not divide `|G|`. Source: [BN1]
+Corollary 4.22. Define an equivariantization tensor functor as one equivalent
+over its target to a finite-group equivariantization ([BN1] Definition 4.19).
 
-*Needs:* §0.2; `FiniteTensorAndExactModuleCategories` §0.5;
-`TensorGroupActionsAndEquivariantization` §1.1.
+**Checks.** In characteristic zero, the normal `C₃` restriction gives
+`Rep(C₂)→Rep(S₃)→Rep(C₃)` with `6=2·3`. For restriction to `C₂`, the
+absolute kernel is `Vec` and `6>1·2`; equality must not be inferred from
+faithfulness or dominance alone.
+
+*Needs:* §0.2; FiniteTensorAndExactModuleCategories §0.5;
+TensorGroupActionsAndEquivariantization §1.1.
 
 ### 1.2 Normal subcategories and simple fusion categories
 
-In the fusion setting, Bruguières–Natale Definition 5.16 calls a full fusion
-subcategory normal when it is tensor equivalent to the kernel of some normal
-dominant tensor functor. Record this induced notion after the kernel and exact
-sequence interfaces; it is not an independent replacement for normality of a
-functor.
-
-Definition 5.18 calls a fusion category simple when it is not tensor equivalent
-to `Vect_k` and every exact sequence with that middle category has at least one
-end tensor equivalent to `Vect_k`. Introduce this predicate and its invariance
-under tensor equivalence without conflating it with a simple object or asserting
-any unsourced classification of simple fusion categories.
+Define a normal full fusion subcategory as one tensor equivalent to the
+kernel of a normal dominant tensor functor ([BN1] Definition 5.16). Define
+simplicity by non-equivalence to `Vect_k` and the requirement that every
+exact sequence with this middle category has a trivial end category
+([BN1] Definition 5.18). Prove invariance under tensor equivalence; do not
+confuse this with simplicity of an object or assert another classification.
 
 *Needs:* §0.2.
 
 ### 1.3 Hopf-algebra exact-sequence examples
 
-Following Bruguières–Natale §2.2, define a strictly exact Hopf-algebra diagram
-`K → H → H′` by: `K` is a normal Hopf subalgebra of `H`, `H` is right
-faithfully flat over `K`, and `H → H′` is the categorical cokernel; equivalently,
-the kernel ideal is normal, `H` is right faithfully coflat over `H′`, and
-`K → H` is the categorical kernel. All Hopf algebras here have bijective
-antipode. Proposition 2.9 then gives the exact comodule sequence
-`comod-K → comod-H → comod-H′`; when `H` is finite-dimensional it also gives
-the contravariant module sequence `H′-mod → H-mod → K-mod`. Preserve these
-directions in the formal statement. Lemma 2.10 supplies the corresponding
-normality and tensor-kernel calculations. Consume the finite Hopf-algebra and
-module-category carriers of `HopfologicalAlgebra`; do not duplicate the
-specialized Hopf bi-Galois folding sequence of #6838.
+For Hopf algebras with bijective antipode, define normal Hopf subalgebras by
+stability under the left and right adjoint actions, normal Hopf ideals and
+the categorical kernel/cokernel of Hopf maps. Define right faithful
+flatness of `H` over `K` and right faithful coflatness over `H′` through
+exact faithful tensor/cotensor functors, including the required sidedness.
+These are local targets from [BN1] §2.2, not supplied by the integrals and
+finite-module theory of HopfologicalAlgebra.
 
-*Needs:* §0.2; `HopfologicalAlgebra` §§1.1–2.1.
+Define strict exactness of `K→H→H′` by normality of `K⊂H`, right faithful
+flatness over `K` and categorical cokernel `H′`; prove the equivalent
+normal-ideal, right-faithful-coflatness and categorical-kernel formulation
+under the source's assumptions. Prove the exact comodule sequence
+`comod-K→comod-H→comod-H′` of [BN1] Proposition 2.9 using
+`FGComoduleCat k H`. For finite-dimensional `H`, prove the contravariant
+module sequence `H′-mod→H-mod→K-mod`. Prove the normality and tensor-kernel
+calculations of [BN1] Lemma 2.10. The specialized sequence of
+HopfBiGaloisFoldings is not reconstructed here.
+
+*Needs:* §0.2; NonsymmetricTannakaReconstruction Layer 0;
+HopfologicalAlgebra §§1.1–2.1.
 
 ## Layer 2: finite kernels, Hopf monads and central algebras
 
+### 2.0 Hopf-monad interfaces
+
+Define monads and bimonads on a monoidal category, their opmonoidal
+structure, modules and forgetful/free adjunction, and the left and right
+fusion operators. A Hopf monad has invertible fusion operators; prove the
+monoidal module-category construction and the rigid/antipode interfaces.
+For a tensor functor with left adjoint `L`, construct `T=F∘L` and its Hopf
+monad structure, and construct the comparison with `C^T` under the explicit
+monadicity conditions. For a normal faithful `k`-linear right-exact Hopf
+monad construct the induced Hopf algebra and its finite-dimensional
+comodule kernel, distinguishing it from its dual when changing conventions.
+Source: [BN1] §§1.5–1.8, 2.3 and Lemma 4.4.
+
+Define normality by triviality of `T(𝟙)` ([BN1] Definition 4.3),
+semisimplicity of the module category in the fusion setting, and
+cocommutativity through the compatibility square for every
+`g:T(𝟙)→𝟙` and every object ([BN1] Definition 4.20). Prove invariance under
+isomorphism of Hopf monads. These definitions and their basic theory are
+local targets, not assumed pinned declarations.
+
+*Needs:* §§0.1, 1.3; FiniteTensorAndExactModuleCategories §0.3;
+NonsymmetricTannakaReconstruction Layer 0.
+
 ### 2.1 Finite-kernel classification
 
-Bruguières–Natale Theorem 4.8 classifies extensions `C′ → C → C″`, assuming
-`C′` is finite, by normal faithful k-linear right-exact Hopf monads `T` on
-`C″`, together with a tensor equivalence `C′ ≃ comod-H` for the induced Hopf
-algebra `H`. Split this equivalence into separately schedulable targets for
-the induced monad, the comparison `Ker(U) ≃ comod-H`, and both reconstruction
-directions. Corollary 4.14 gives the fusion specialization: over an
-algebraically closed field, a faithful normal semisimple Hopf monad on a fusion
-category produces an exact sequence `comod-H → C^T → C` of fusion categories.
+Prove [BN1] Theorem 4.8: extensions `C′→C→C″` with finite `C′` correspond
+to normal faithful `k`-linear right-exact Hopf monads on `C″`, together with
+`C′≃comod-H` for the induced Hopf algebra. Construct the induced monad,
+`Ker(U)≃comod-H` and both reconstruction directions. Prove [BN1]
+Corollary 4.14: a faithful normal semisimple Hopf monad on a fusion category
+over algebraically closed `k` yields the fusion exact sequence
+`comod-H→C^T→C` (the middle category is the module category over `C`).
 
-The definition corpus fixes four safe interface locators: Definition 4.3
-calls a right-exact Hopf monad normal when its value on the tensor unit is
-trivial; Definition 5.2 names the commutative central algebra induced by a
-tensor functor with right adjoint; Definition 5.13 supplies the unique trivial
-half-braiding on a trivial object. Definition 4.20 further defines
-cocommutativity of a normal right-exact Hopf monad by the compatibility square
-for every `g : T(𝟙) → 𝟙` and object `X`. These definitions may be introduced
-before the classification, but they do not prove it.
+Construct the induced commutative central algebra using §3.1 and [BN1]
+Definition 5.2; define the unique trivial half-braiding on a trivial object
+([BN1] Definition 5.13). Prove [BN1] Proposition 5.7: an exact tensor
+functor with exact right adjoint is normal exactly when the induced algebra
+is self-trivializing, and then `Ker(F)=⟨A⟩`. Prove [BN1] Corollary 5.8:
+with the same exact right adjoint, additionally faithful, the sequence is equivalent to
+`⟨A⟩→C→mod_C(A,σ)`. The comparison depends on §3.1, which is independently
+constructed and has no reverse dependency on this section.
 
-For the central-algebra presentation, Proposition 5.7 says that an exact
-tensor functor with exact right adjoint is normal exactly when its induced
-central algebra `A` is self-trivializing; then `Ker(F) = ⟨A⟩`. Corollary 5.8
-identifies an exact sequence whose quotient functor has faithful right adjoint
-with `⟨A⟩ → C → mod_C(A, σ)`. Consume the central-algebra carriers of
-`TensorMoritaAndCentres` §3.1 rather than rebuilding them.
-
-*Needs:* §1.1; `TensorMoritaAndCentres` §3.1.
+*Needs:* §§1.1, 2.0, 3.1; TensorMoritaAndCentres §3.1.
 
 ### 2.2 Central exact sequences and modularization
 
-For an exact sequence of finite tensor categories with induced commutative
-central algebra `(A, σ)`, Bruguières–Natale Theorem 2.4 identifies centrality
-with the existence of an essentially unique central lifting of the kernel
-embedding `i : C′ → C` to `Z(C)` that takes `A` to `(A, σ)`. Introduce both
-the forgetful-functor formulation and this equivalent canonical-lifting
-interface.
+For an exact sequence of finite tensor categories, define centrality by the
+forgetful equivalence on the subcategories generated by the induced central
+algebra and its underlying algebra. Prove [BN2] Theorem 2.4: centrality is
+equivalent to the existence of a central lifting of the kernel embedding to
+`Z(C)` carrying the induced algebra to its canonical central algebra. When
+these conditions hold, this lifting is essentially unique. Include the
+equivalent induced-central-coalgebra formulation; exactness alone does not
+assert that such a lifting exists.
 
-Theorem 3.6 says that the sequence is central exactly when its normal Hopf
-monad is cocommutative. Theorem 3.5 says that a normal dominant functor between
-finite tensor categories is an equivariantization under a finite group-scheme
-action exactly when its Hopf monad is exact and cocommutative; the group scheme
-is the spectrum of the induced commutative Hopf algebra. Thus perfect central
-exact sequences give group-scheme equivariantizations. Preserve the distinction
-between a finite group scheme and a discrete finite group.
+This unit also defines a tensor action of a finite group scheme and its
+equivariantization using the finite commutative coordinate Hopf algebra,
+coherent tensor action and compatible equivariant objects. Build the tensor
+structure and forgetful functor; prove the discrete finite-group comparison.
+Source: [BN2] §3.3 (and the action construction of §3.2). A discrete group
+action supplier alone does not provide this construction.
 
-For fusion categories over an algebraically closed field of characteristic
-zero, Proposition 4.2 associates to a central exact sequence a braided
-modularization sequence from the centralizer of the lifted kernel inside
-`Z(C)`, together with a dominant morphism of exact sequences to the original
-one. Both become compatible equivariantization sequences for the same finite
-group action. Formalize this domination statement rather than replacing it by
-the weaker assertion that some modular quotient exists.
+Prove [BN2] Theorem 3.6: centrality is equivalent to cocommutativity of the
+normal Hopf monad. Prove [BN2] Theorem 3.5: a normal dominant functor between
+finite tensor categories is a finite group-scheme equivariantization exactly
+when its Hopf monad is exact and cocommutative; the group scheme is the
+spectrum of the induced commutative Hopf algebra. Define a perfect functor
+or sequence by exactness of the quotient functor's left adjoint,
+equivalently its right adjoint ([BN2] §2.3); deduce that perfect central exact
+sequences give group-scheme equivariantizations, without identifying all
+finite group schemes with discrete groups.
 
-Consume Müger centralizers, transparent centres and nondegeneracy from
-`BraidedFusionAndModularData`, and consume the regular central algebra,
-de-equivariantization and braided quotient from
-`TensorGroupActionsAndEquivariantization`. This section owns their
-exact-sequence interpretation; it does not rebuild any of those
-constructions, and it does not infer a modular quotient without the source's
-field, symmetry and centrality hypotheses.
+In algebraically closed characteristic zero, prove [BN2] Proposition 4.2:
+for a central exact sequence `C′→C→C″`, put `A=ĩ(C′)⊆Z(C)`. Construct the
+braided modularization exact sequence `A→C_{Z(C)}(A)→Z(C″)`, with the
+dominant forgetful morphism to the original sequence and compatible
+equivariantizations of `Z(C″)` and `C″` for the same finite group. Consume centralizers and transparent centres from
+BraidedFusionAndModularData and the braided quotient from
+TensorGroupActionsAndEquivariantization; prove the exact-sequence domination,
+retaining symmetry, centrality and field hypotheses.
 
-*Needs:* §0.2; `BraidedFusionAndModularData` §§0.1–0.2, 1.2;
-`TensorGroupActionsAndEquivariantization` §§2.1–2.2, 3.2.
+*Needs:* §§0.2, 2.0–2.1, 3.1; TensorMoritaAndCentres §3.1;
+BraidedFusionAndModularData §§0.1–0.2, 1.2;
+TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2.
 
 ### 2.3 Small-prime Frobenius–Perron index
 
-Bruguières–Natale Theorem 6.1 states that a dominant tensor functor between
-fusion categories over a field of characteristic zero and of Frobenius–Perron
-index two is an equivariantization for a `ℤ/2`-action. Theorem 6.2 states more
-generally that if `FPdim(C)` is an integer and the index is the smallest prime
-`p` dividing `FPdim(C)`, then the functor is an equivariantization for a
-`ℤ/p`-action. Schedule both results as applications of the central-algebra and
-equivariantization criteria, retaining all integrality and characteristic
-hypotheses.
+In algebraically closed characteristic zero, prove [BN2] Theorem 6.1:
+a dominant tensor functor of fusion categories of index two is a `ℤ/2`
+equivariantization. Prove [BN2] Theorem 6.2: if `FPdim(C)` is an integer and
+the index is its smallest prime divisor `p`, the functor is a `ℤ/p`
+equivariantization. Retain integrality and characteristic hypotheses.
 
-This section owns the exact-sequence/equivariantization consequence, while
-`FusionArithmeticAndLifting` owns the underlying fusion-dimension arithmetic.
+Consume the arithmetic framework of FusionArithmeticAndLifting §0.3. This
+unit explicitly proves the additional needed fact: a weakly integral but
+nonintegral fusion category has a faithful `ℤ/2` grading and therefore even
+global dimension, as used in [BN2] §6.2, proof of Theorem 6.2. A general
+integrality/divisibility slogan is not this statement. Assemble the
+exact-sequence/equivariantization consequence using §§1.1 and 2.2.
 
-*Needs:* §§1.1, 2.2; `FusionArithmeticAndLifting` at its landed revision;
-`TensorGroupActionsAndEquivariantization` §1.1.
+*Needs:* §§1.1, 2.2; FusionArithmeticAndLifting §0.3;
+TensorGroupActionsAndEquivariantization §1.1.
 
 ## Layer 3: free-module reconstruction
 
 ### 3.1 Dominant functors as free-module functors
 
-For a tensor functor `F : C → D` with faithful exact right adjoint `R`,
-Bruguières–Natale Proposition 5.1 constructs the commutative central algebra
-`(A, σ)` with `A = R(𝟙)` and identifies `D` monoidally with
-`mod_C(A, σ)`, compatibly with `F` and the free-module functor. In the fusion
-case over an algebraically closed field, Corollary 5.6 packages this as an
-equivalence between dominant tensor functors and semisimple commutative
-central algebras satisfying `Hom_C(𝟙, A) = k`. Construct this comparison using
-the supplied free-module construction of
-`TensorGroupActionsAndEquivariantization` §2.1 where applicable.
+For a tensor functor with faithful exact right adjoint `R`, construct the
+commutative central algebra `(A,σ)` with `A=R(𝟙)` and the monoidal
+identification `D≃mod_C(A,σ)` compatible with the free-module functor
+([BN1] Proposition 5.1). Over algebraically closed `k` in the fusion setting,
+prove the correspondence between dominant tensor functors and semisimple
+commutative central algebras with `Hom_C(𝟙,A)=k` ([BN1] Corollary 5.6).
+Use the supplied central-algebra/free-module construction; neither proof
+requires the finite-kernel classification in §2.1.
 
-*Needs:* §2.1; `TensorMoritaAndCentres` §3.1;
-`TensorGroupActionsAndEquivariantization` §2.1;
-`FiniteTensorAndExactModuleCategories` §0.3.
+*Needs:* TensorMoritaAndCentres §3.1;
+TensorGroupActionsAndEquivariantization §2.1;
+FiniteTensorAndExactModuleCategories §0.3.
 
 ## Layer 4: exactness relative to a module category
 
 ### 4.1 Relative exactness and Morita duality
 
-For an indecomposable exact `A`-module category `M`, implement
-Etingof–Gelaki's exactness of `A → B → C ⊠ End(M)`. Theorem 3.4 says, for a
-surjective `F`, that `FPdim(B) = FPdim(A) FPdim(C)` is equivalent to
-`A = Ker(F)` plus normality. Theorem 3.6 identifies this condition with the
-equivalence `B ⊠_A M ≃ C ⊠ M`, and dually with the corresponding functor-
-category equivalence. Corollary 3.7 recovers the Bruguières–Natale notion at
-`M = Vec`. Theorem 3.8 says that if `A` and `C` are fusion, `B` is finite, and
-the sequence is exact relative to an indecomposable exact `M`, then `B` is
-fusion. Theorem 4.1 makes the construction self-dual with respect to an
-indecomposable exact `C`-module category and identifies double dualization
-with the original sequence. Consume finite exact module categories and Morita
-duals from their existing suppliers.
+Fix finite tensor categories `A⊆B` and `C` over algebraically closed `k`,
+with a fully faithful tensor inclusion and an indecomposable exact
+`A`-module category `M`. Extend the `C^op⊠A` action on `C⊠M` to a
+`C^op⊠B` action as in [EG] §2.8. Its action functor
+`F:B→C⊠End(M)` is exact and monoidal, sends `A` into `End(M)`, and
+evaluation `F(?)⊗(𝟙⊠m)` is exact for every `m:M`. Here `End(M)` is the
+category of right-exact endofunctors, embedded by `V↦𝟙_C⊠V`; it is not
+being identified with sums of identity functors.
 
-*Needs:* §0.2; `FiniteTensorAndExactModuleCategories` §§2.1–2.2;
-`TensorMoritaAndCentres` §§2.1–2.2.
+Define the relative kernel to consist of `X:B` such that `F(X)` belongs to
+the essential image of `End(M)`. Define relative normality by requiring
+for every `X` a subobject `X₀⊂X` whose image is the largest subobject of
+`F(X)` belonging to that image; prove the equivalent largest-quotient
+formulation. Source: [EG] Definition 3.1. These are different from the
+absolute kernel and largest-trivial-subobject definitions of §0.1; at
+`M=Vec` they reduce to those definitions ([EG] Corollary 3.7).
+
+Assume `F` is surjective/dominant. Prove [EG] Theorem 3.4:
+`FPdim(B)=FPdim(A)FPdim(C)` if and only if the relative kernel is exactly
+`A` and `F` is relatively normal. Prove [EG] Theorem 3.6: this condition
+is equivalent to `B⊠_A M≃C⊠M` and to the corresponding functor-category
+equivalence. Prove [EG] Theorem 3.8: if `A,C` are fusion, `B` finite and
+the sequence exact relative to indecomposable exact `M`, then `B` is fusion.
+Construct the dual sequence of [EG] §4.1/Theorem 4.1 relative to an
+indecomposable exact `C`-module category, using tensor-functor duality from
+TensorMoritaAndCentres §§2.3–2.4; prove self-duality and recovery of the
+original sequence after double dualization.
+
+**Check.** In characteristic zero, take `A=B=Rep(C₂)`, `C=Vec`, `M=A`
+with the regular action, and `F(a)=a⊗−`. The relative kernel is all of
+`A` and relative normality holds; `FPdim(B)=2=2·1`. The sign-action
+endofunctor is not a sum of identity functors, so the absolute kernel is
+`Vec`. Prove this comparison; substituting absolute normality/kernel in
+Theorem 3.4 must fail this Check.
+
+*Needs:* §0.2; FiniteTensorAndExactModuleCategories §§0.4–0.5, 2.1–2.2;
+TensorMoritaAndCentres §§2.1–2.4.
 
 ## Layer 5: a source-driven braided application
 
 ### 5.1 Odd square-free braided fusion categories
 
-Bruguières–Natale Theorem 0.1, proved through Lemmas 6.1–6.4, states that a
-braided fusion category over an algebraically closed field of characteristic
-zero and of odd square-free Frobenius–Perron dimension is tensor equivalent to
-the representation category of a finite group. Schedule the proof by exposing
-its exact-sequence spine: the transparent subcategory is Tannakian, the
-modularization gives `T → C → C̃`, Proposition 3.10 controls
-`FPdim(C̃)`, and Lemma 6.3 identifies the modular quotient as pointed. Keep
-the final quasitriangular-Hopf-algebra input explicit rather than claiming that
-the exact-sequence argument alone proves the classification.
+For braided fusion `C` over algebraically closed characteristic-zero `k`
+of odd square-free Frobenius–Perron dimension, prove the tensor equivalence
+`C≃Rep_k(Γ)` for a finite group ([BN1] Theorem 0.1 and Lemmas 6.1–6.4).
+After complex realization, explicitly prove that weak integrality implies
+pseudo-unitarity ([BN1] §6.1, citing [ENO] Proposition 8.24). This is an
+additional local input: PivotalSpherical §6.3 supplies the canonical spherical
+structure once pseudo-unitarity is established. Consume the transparent
+centre of BraidedFusionAndModularData §§0.1–0.2, 1.2,
+and Tannakian braided quotient of
+TensorGroupActionsAndEquivariantization §3.2. For any such algebraically closed characteristic-zero `k`, use the
+field-of-definition/complex realization and descent comparison of
+FusionArithmeticAndLifting §0.3; do not silently apply positivity over `k`.
 
-This target owns only the exact-sequence assembly. It consumes the canonical
-spherical structure, transparent centre and modularization from
-`BraidedFusionAndModularData`, and it must not duplicate the broader dimension
-arithmetic scheduled in `FusionArithmeticAndLifting`.
+This unit owns the following additional inputs of the source's route:
+prove that the odd-dimensional symmetric transparent fusion category with
+trivial twist is Tannakian ([BN1] Lemmas 6.1–6.2 and proof of Lemma 6.4).
+Use the braided pointed classification by pre-metric groups from
+ConcreteFusionCategories §2.1 to prove that the odd square-free modular
+quotient is pointed and has a fibre functor ([BN1] Lemma 6.3). Prove the
+specific squared-simple-dimension divisibility in a modular category used
+there, namely `FPdim(C)/FPdim(X)²` is an algebraic integer, in addition to
+the arithmetic framework of FusionArithmeticAndLifting §0.3.
 
-*Needs:* §1.1; `BraidedFusionAndModularData` §§0.1–0.2, 1.2;
-`FusionArithmeticAndLifting` at its landed revision.
+Prove the final Hopf-algebra theorem as an explicit local target: a
+finite-dimensional quasitriangular Hopf algebra over algebraically closed
+characteristic-zero `k` of odd square-free dimension is isomorphic to a
+group algebra ([BN1] §6.2, final paragraph, citing [N] Theorem 1.2).
+This is part of the proof, not an extra hypothesis that weakens Theorem 0.1.
+Assemble the exact sequence `T→C→C̃`, apply §1.1 to its dimensions, construct
+the fibre functor on `C`, reconstruct the quasitriangular Hopf algebra and
+apply this theorem. No modularization or canonical spherical structure is
+attributed to the transparent-centre supplier alone.
 
-## Scope and ownership
+*Needs:* §§1.1, 2.2; PivotalSpherical §6.3;
+BraidedFusionAndModularData §§0.1–0.2, 1.2;
+TensorGroupActionsAndEquivariantization §3.2;
+FusionArithmeticAndLifting §0.3; ConcreteFusionCategories §2.1;
+NonsymmetricTannakaReconstruction Layer 0.
+
+## Scope and completion
 
 This roadmap owns normal tensor functors, tensor kernels, exact-sequence
-packages, their finite-kernel Hopf-monad/central-algebra classification, the
-module-category-relative extension, and the exact-sequence assembly in §5.1.
-It does not own the construction of equivariantization or
-de-equivariantization, general fibre-functor reconstruction, general braided
-dimension arithmetic, Picard crossed modules, or general tensor Morita theory.
+packages, the Hopf-monad and Hopf-algebra exactness interfaces needed for the
+finite-kernel classification, the finite group-scheme action construction,
+relative exactness and the exact-sequence classification assembly. General
+equivariantization, de-equivariantization, fibre-functor reconstruction,
+braided arithmetic, Picard crossed modules and tensor Morita theory retain
+their supplier ownership. Every explicitly local input above is part of
+completion; source citations, unproved contracts and Checks are not proofs.
 
 ## References
 
-- Alain Bruguières and Sonia Natale, *Exact sequences of tensor categories*,
-  arXiv:1006.0569, International Mathematics Research Notices 2011(24),
-  5644–5705, DOI 10.1093/imrn/rnq294.
-- Alain Bruguières and Sonia Natale, *Central exact sequences of tensor
-  categories, equivariantization and applications*, Journal of the
-  Mathematical Society of Japan 66(1), 257–287,
-  DOI 10.2969/jmsj/06610257.
-- Pavel Etingof and Shlomo Gelaki, *Exact sequences of tensor categories with
-  respect to a module category*, arXiv:1504.01300v1, 2015, 21 pages.
-- Taiki Shibata and Kenichi Shimizu, *Exact sequences of Frobenius tensor
-  categories*, arXiv:2303.14687v1, 2023, 22 pages. This is presently a
-  follow-up lead; its body has not yet been verified.
-- Alonso Perez-Lona, Daniel Robbins, Subham Roy, Eric Sharpe, Thomas
-  Vandermeulen and Xingyang Yu, *Anomaly resolution by non-invertible
-  symmetries*, arXiv:2504.06333v1, 2025. Appendix C, pp. 51–52, restates the
-  basic exact-sequence definitions and cites Bruguières–Natale as reference
-  [12].
-
-The Bruguières–Natale and Etingof–Gelaki definitions, hypotheses and theorem
-locators used above were checked against the three line-addressed primary-PDF
-text witnesses recorded at the head of this file. The two follow-up leads
-remain outside that completed source check.
+- **[BN1]** Alain Bruguières and Sonia Natale, *Exact sequences of tensor
+  categories*, arXiv:1006.0569v1; International Mathematics Research Notices
+  2011(24), 5644–5705, DOI 10.1093/imrn/rnq294. All numbered locators here
+  use the arXiv v1 numbering, which differs from the journal numbering cited
+  by [BN2].
+- **[BN2]** Alain Bruguières and Sonia Natale, *Central exact sequences of
+  tensor categories, equivariantization and applications*, arXiv:1112.3135v1;
+  Journal of the Mathematical Society of Japan 66(1), 257–287,
+  DOI 10.2969/jmsj/06610257. Locators here use arXiv v1 numbering.
+- **[EG]** Pavel Etingof and Shlomo Gelaki, *Exact sequences of tensor
+  categories with respect to a module category*, arXiv:1504.01300v1;
+  Advances in Mathematics 308 (2017), 1187–1208. Locators here use arXiv v1.
+- **[N]** Sonia Natale, *R-matrices and Hopf algebra quotients*,
+  International Mathematics Research Notices 2006 (2006), 1–18,
+  DOI 10.1155/imrn/2006/47182; arXiv:math/0605731v1, Theorem 1.2.
+  The field throughout the arXiv version is algebraically closed of
+  characteristic zero; the theorem does not assume semisimplicity.

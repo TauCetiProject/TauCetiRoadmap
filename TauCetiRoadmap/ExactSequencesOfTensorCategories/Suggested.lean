@@ -1,3 +1,5 @@
+import TauCeti.CategoryTheory.Semisimple.FrobeniusPerron
+import Mathlib.CategoryTheory.Limits.Preserves.Finite
 import TauCeti.CategoryTheory.Monoidal.SumOfUnits
 import Mathlib.CategoryTheory.Functor.EpiMono
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
@@ -6,26 +8,35 @@ import Mathlib.CategoryTheory.Subobject.Basic
 /-!
 # Exact sequences of tensor categories
 
-The roadmap and remaining classification-theorem source gates are in
-`README.md`.
+The definitive specification is README.md. `tensorKernelObjects` and the
+ordered largest-trivial-subobject predicate carry the absolute kernel and
+normality of [BN1] Definitions 2.4 and 2.7. Dominance has a supplier in
+FiniteTensorAndExactModuleCategories 0.5; `IsDominant` records its equivalent
+monomorphism form ([BN1] Lemma 2.1).
 
-At the pinned TauCeti revision, `TauCeti.IsSumOfUnits` is the native
-non-placeholder carrier for the objects sent to trivial objects.  This file
-therefore records the object locus underlying the tensor kernel of
-Bruguières--Natale Definition 2.7.  Their Definition 2.4 characterizes
-normality by a largest trivial subobject.  This file does not replace that
-condition with a weaker placeholder: it records the corresponding ordered
-subobject interface and leaves the tensor-closure and classification theorems
-to the roadmap targets.
+The existing unfolding, transport, unit and inclusion declarations are sanity
+checks, not headline targets. `frobeniusPerronGlobalDim_exactness_criterion` below spells out [BN1]
+Proposition 3.10 using the pinned global-dimension carrier and explicit exact
+linear monoidal functors. Its theorem proof is an unfinished headline target.
+The generic relative-image definitions make the distinction from absolute
+triviality explicit; the End(M) inclusion must still be instantiated.
 
-Dominance is supplied by `TensorMoritaAndCentres`; it is not redefined here.
-
-At the pinned revisions there is no landed general dominance predicate,
-monoidal structure on the tensor-kernel full subcategory, exact tensor-sequence
-package, normal-Hopf-monad or induced-central-algebra classification package,
-or module-category-relative exactness carrier.  They remain named roadmap
-targets.  The declarations below stop at the source-fixed normality predicate,
-the kernel object locus and its presently justified invariance/unit witnesses.
+Remaining headline carrier work:
+* [BN1] Corollary 4.16: an actual exact-sequence package and finite-category
+  representation of the middle category; it is not assumed semisimple.
+* [BN1] Theorem 4.8: Hopf monads, their module category and induced Hopf
+  algebra/comodule-kernel comparison.
+* [BN2] Theorem 2.4 and Theorems 3.5–3.6: the induced central algebra,
+  central lifting, finite group-scheme action and its equivariantization.
+* [BN2] Theorems 6.1–6.2: finite-group equivariantization and a tensor
+  equivalence over the specified quotient functor.
+* [BN1] Theorem 0.1: braided/ribbon modularization, the reconstructed fibre
+  functor and group-algebra equivalence carriers.
+* [EG] Theorems 3.4, 3.6, 3.8 and 4.1: the End(M) inclusion, action/evaluation
+  exactness, finite-category FP dimensions, balanced product and dual sequence.
+  Absolute sums of units must not stand in for the relative End(M) image.
+These are absent from this acceptance file; no claim is made that the pinned
+libraries cannot state them.
 -/
 
 namespace TauCetiRoadmap.ExactSequencesOfTensorCategories
@@ -50,7 +61,7 @@ units. -/
 def IsTrivialSubobject {X : D} (S : Subobject X) : Prop :=
   TauCeti.IsSumOfUnits (S : D)
 
-/-- The chosen representative of a mapped subobject is trivial exactly when
+/-- Sanity check: the chosen representative of a mapped subobject is trivial exactly when
 the image of the source representative is a sum of tensor units. -/
 theorem isTrivialSubobject_tensorImageSubobject_iff
     (F : C ⥤ D) [F.PreservesMonomorphisms] {X : C} (S : Subobject X) :
@@ -66,7 +77,7 @@ theorem isTrivialSubobject_tensorImageSubobject_iff
 def IsLargestTrivialSubobject {X : D} (S : Subobject X) : Prop :=
   IsGreatest { T : Subobject X | IsTrivialSubobject T } S
 
-/-- Unfolding the largest-trivial-subobject condition. -/
+/-- Sanity check: unfolding the largest-trivial-subobject condition. -/
 theorem isLargestTrivialSubobject_iff {X : D} (S : Subobject X) :
     IsLargestTrivialSubobject S ↔
       IsTrivialSubobject S ∧
@@ -79,7 +90,7 @@ def IsNormal (F : C ⥤ D) [F.PreservesMonomorphisms] : Prop :=
   ∀ X : C, ∃ X₀ : Subobject X,
     IsLargestTrivialSubobject (tensorImageSubobject F X₀)
 
-/-- Unfolding normality. -/
+/-- Sanity check: unfolding normality. -/
 theorem isNormal_iff (F : C ⥤ D) [F.PreservesMonomorphisms] :
     IsNormal F ↔ ∀ X : C, ∃ X₀ : Subobject X,
       IsLargestTrivialSubobject (tensorImageSubobject F X₀) :=
@@ -90,12 +101,12 @@ is a finite direct sum of copies of the tensor unit. -/
 def tensorKernelObjects (F : C ⥤ D) : ObjectProperty C :=
   fun X ↦ TauCeti.IsSumOfUnits (F.obj X)
 
-/-- Unfolding the tensor-kernel object locus. -/
+/-- Sanity check: unfolding the tensor-kernel object locus. -/
 theorem tensorKernelObjects_iff (F : C ⥤ D) (X : C) :
     tensorKernelObjects F X ↔ TauCeti.IsSumOfUnits (F.obj X) :=
   Iff.rfl
 
-/-- Naturally isomorphic functors have the same tensor-kernel object locus. -/
+/-- Sanity check: naturally isomorphic functors have the same tensor-kernel object locus. -/
 theorem tensorKernelObjects_naturallyIso_iff
     {F G : C ⥤ D} (e : F ≅ G) (X : C) :
     tensorKernelObjects F X ↔ tensorKernelObjects G X := by
@@ -110,7 +121,7 @@ section TargetEquivalence
 variable {E : Type u''} [Category.{v''} E] [MonoidalCategory E]
   [HasZeroMorphisms E] [HasFiniteBiproducts E]
 
-/-- Postcomposing with a monoidal equivalence preserves and reflects the
+/-- Sanity check: postcomposing with a monoidal equivalence preserves and reflects the
 tensor-kernel object locus. -/
 theorem tensorKernelObjects_comp_monoidalEquivalence_iff
     (F : C ⥤ D) (e : D ≌ E) [e.functor.Monoidal] (X : C) :
@@ -121,13 +132,12 @@ end TargetEquivalence
 
 section MonoidalSource
 
-variable [MonoidalCategory C] [HasZeroMorphisms C] [HasFiniteBiproducts C]
+variable [MonoidalCategory C]
 
-/-- The tensor unit belongs to the tensor-kernel object locus. -/
-theorem tensorKernelObjects_tensorUnit (F : C ⥤ D) [F.Monoidal]
-    [PreservesFiniteProducts F] :
+/-- Sanity check: the tensor unit belongs to the tensor-kernel object locus. -/
+theorem tensorKernelObjects_tensorUnit (F : C ⥤ D) [F.Monoidal] :
     tensorKernelObjects F (𝟙_ C) :=
-  F.map_isSumOfUnits (TauCeti.isSumOfUnits_tensorUnit C)
+  (TauCeti.isSumOfUnits_tensorUnit D).of_iso (Functor.Monoidal.εIso F)
 
 end MonoidalSource
 
@@ -144,10 +154,79 @@ abbrev TensorKernel (F : C ⥤ D) :=
 abbrev tensorKernelInclusion (F : C ⥤ D) : TensorKernel F ⥤ C :=
   (tensorKernelObjects F).ι
 
-/-- The tensor-kernel inclusion is fully faithful by construction. -/
+/-- Sanity check: the tensor-kernel inclusion is fully faithful by construction. -/
 abbrev tensorKernelInclusionFullyFaithful (F : C ⥤ D) :
     (tensorKernelInclusion F).FullyFaithful :=
   (tensorKernelObjects F).fullyFaithfulι
+
+/-- Dominance in the monomorphism form of [BN1] Lemma 2.1,
+compared in README 0.1 with the supplied subquotient form. -/
+def IsDominant (F : C ⥤ D) : Prop :=
+  ∀ Y : D, ∃ (X : C) (f : Y ⟶ F.obj X), Mono f
+
+/-- Essential-image locus of a specified inclusion. In the relative
+application this inclusion is End(M) → C ⊠ End(M), not the tensor unit. -/
+def inclusionImageObjects {A : Type*} [Category A] (j : A ⥤ D) :
+    ObjectProperty D :=
+  fun Y ↦ ∃ V : A, Nonempty (j.obj V ≅ Y)
+
+/-- Relative kernel locus determined by the actual target inclusion j. -/
+def relativeKernelObjects {A : Type*} [Category A]
+    (j : A ⥤ D) (F : C ⥤ D) : ObjectProperty C :=
+  fun X ↦ inclusionImageObjects j (F.obj X)
+
+/-- The ordered largest subobject whose underlying object belongs to the
+specified inclusion image. This is not largest-trivial-subobject normality. -/
+def IsLargestInclusionImageSubobject {A : Type*} [Category A]
+    (j : A ⥤ D) {X : D} (S : Subobject X) : Prop :=
+  IsGreatest { T : Subobject X | inclusionImageObjects j (T : D) } S
+
+/-- Relative normality for a specified inclusion j. The End(M) application
+requires the action hypotheses in README 4.1 and is not supplied by this
+abstract definition alone. -/
+def IsRelativeNormal {A : Type*} [Category A] (j : A ⥤ D)
+    (F : C ⥤ D) [F.PreservesMonomorphisms] : Prop :=
+  ∀ X : C, ∃ X₀ : Subobject X,
+    IsLargestInclusionImageSubobject j (tensorImageSubobject F X₀)
+
+section FPDimCriterion
+
+universe wK uA vA wA uB vB wB uE vE wE
+
+variable (k : Type wK) [Field k] [IsAlgClosed k]
+variable {A : Type uA} [Category.{vA} A] [Abelian A]
+  [MonoidalCategory A] [MonoidalPreadditive A] [RigidCategory A] [Linear k A]
+  [TauCeti.IsFiniteSemisimpleCategory A]
+  [∀ X Y : A, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ A)]
+  [EssentiallySmall.{wA} A] [Fintype (TauCeti.SimpleClasses A)] [HasFiniteBiproducts A]
+variable {B : Type uB} [Category.{vB} B] [Abelian B]
+  [MonoidalCategory B] [MonoidalPreadditive B] [RigidCategory B] [Linear k B]
+  [TauCeti.IsFiniteSemisimpleCategory B]
+  [∀ X Y : B, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ B)]
+  [EssentiallySmall.{wB} B] [Fintype (TauCeti.SimpleClasses B)] [HasFiniteBiproducts B]
+variable {E : Type uE} [Category.{vE} E] [Abelian E]
+  [MonoidalCategory E] [MonoidalPreadditive E] [RigidCategory E] [Linear k E]
+  [TauCeti.IsFiniteSemisimpleCategory E]
+  [∀ X Y : E, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ E)]
+  [EssentiallySmall.{wE} E] [Fintype (TauCeti.SimpleClasses E)] [HasFiniteBiproducts E]
+
+/-- [BN1] Proposition 3.10, in the stated fusion-category setting.
+The inequality and equivalence are headline proof targets; the body is unfinished. -/
+theorem frobeniusPerronGlobalDim_exactness_criterion
+    (i : A ⥤ B) [i.Monoidal] [i.Linear k] [i.Full] [i.Faithful]
+    [PreservesFiniteLimits i] [PreservesFiniteColimits i]
+    (F : B ⥤ E) [F.Monoidal] [F.Linear k] [F.PreservesMonomorphisms]
+    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
+    (hF : IsDominant F) (hi : ∀ X : A, tensorKernelObjects F (i.obj X)) :
+  TauCeti.frobeniusPerronGlobalDim k A * TauCeti.frobeniusPerronGlobalDim k E ≤
+      TauCeti.frobeniusPerronGlobalDim k B ∧
+  (TauCeti.frobeniusPerronGlobalDim k B =
+      TauCeti.frobeniusPerronGlobalDim k A * TauCeti.frobeniusPerronGlobalDim k E ↔
+    IsNormal F ∧ ∀ X : B, tensorKernelObjects F X →
+      ∃ Y : A, Nonempty (i.obj Y ≅ X)) := by
+  sorry
+
+end FPDimCriterion
 
 end
 
