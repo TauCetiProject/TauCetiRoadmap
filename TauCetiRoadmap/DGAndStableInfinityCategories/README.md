@@ -319,14 +319,14 @@ Dwyer–Kan structure of §1.3 to the Joyal model structure (HA Proposition 1.3.
 - it sends fibrations of §1.3 to categorical fibrations (Tau Ceti `SSet.CategoricalFibration`);
 - a quasi-equivalence goes to a map that is fully faithful and essentially surjective on homotopy
   categories, that is, a categorical equivalence. Full faithfulness holds for every dg functor
-  that is a quasi-isomorphism on Hom complexes (DerivedInfinityCategories §1.1.3, through the
+  that is a quasi-isomorphism on Hom complexes (through the
   Dold–Kan description of mapping spaces, Tau Ceti `TauCeti.dgNerve.rightMappingSpaceIso`; HA
   Remark 1.3.1.12, p. 83), and essential surjectivity is `TauCeti.dgNerve.homotopyCategoryEquiv`
   (HA Remark 1.3.1.11, p. 83).
 
 The Joyal model structure is GeneralizedCohomology §2.11's.
 
-*Needs:* §1.3; GeneralizedCohomology §2.11; DerivedInfinityCategories §1.1.3; Tau Ceti
+*Needs:* §1.3; GeneralizedCohomology §2.11; Tau Ceti
 `TauCeti.dgNerve`, `TauCeti.dgNerve.quasicategory`, `CategoryTheory.EnrichedFunctor.mapDGNerve`,
 `TauCeti.dgNerve.rightMappingSpaceIso`, `TauCeti.dgNerve.homotopyCategoryEquiv`,
 `SSet.IsFullyFaithful`, `SSet.CategoricalFibration`.
@@ -336,8 +336,9 @@ The Joyal model structure is GeneralizedCohomology §2.11's.
 Prove that for pretriangulated `C`, `N_dg(C)` is stable (`isStable_dgNerve`). The zero object is an
 object homotopy equivalent to the empty twisted complex; the suspension of `X` is `X[1]`; the
 cofibre of a closed degree-zero `f : X → Y` is the cone of `f`, the object representing the twisted
-complex `(Y ⊕ X[1], f)`. The triangulated structure that stability puts on `h N_dg(C)`
-(StableInfinityCategories §1.7.1; HA Theorem 1.1.2.14, p. 27) is the one of §1.4 on `H⁰(C)`,
+complex `(Y ⊕ X[1], f)`. Prove that the homotopy category of a stable ∞-category is triangulated,
+with shift `Σ` and the cofibre sequences as distinguished triangles (HA Theorem 1.1.2.14, p. 27),
+and that on `h N_dg(C)` this structure is the one of §1.4 on `H⁰(C)`,
 through `TauCeti.dgNerve.homotopyCategoryEquiv`, including the signs of rotation (Faonte,
 Theorem 4.3.1, with Proposition 3.3.2).
 
@@ -357,7 +358,7 @@ pullback-pushout criterion of `SSet.IsStable` directly, by computing mapping spa
 This generalizes the stability and sign comparison stated for dg categories of complexes closed
 under shifts and cones in EnhancedDerivedSheaves §E0.6, and makes it a corollary.
 
-*Needs:* §§1.4, 2.1; StableInfinityCategories §1.7.1; Mathlib `CategoryTheory.Pretriangulated`;
+*Needs:* §§1.4, 2.1; EnhancedDerivedSheaves §E0.4; Mathlib `CategoryTheory.Pretriangulated`;
 Tau Ceti `SSet.IsStable`, `SSet.HasZeroVertex`, `TauCeti.dgNerve.mappingConeTriangle`,
 `TauCeti.dgNerve.homotopyCategoryEquiv`.
 
@@ -395,20 +396,22 @@ Prove:
 
 ### 3.1 Small stable ∞-categories
 
-`Cat^ex_∞` has small limits and filtered colimits, computed in `Cat∞` (StableInfinityCategories
-§§6.2.3–6.2.4; HA Theorem 1.1.4.4 and Proposition 1.1.4.6, p. 35), and a stable ∞-category is
-idempotent complete exactly when its homotopy category is (StableInfinityCategories §6.1.4; HA
-Lemma 1.2.4.6, p. 69). Prove that `Cat^perf_∞` is a reflective subcategory with reflector `Idem`
+Prove that `Cat^ex_∞` has small limits and filtered colimits, computed in `Cat∞` (HA Theorem
+1.1.4.4 and Proposition 1.1.4.6, p. 35), that a stable ∞-category is idempotent complete exactly
+when its homotopy category is (HA Lemma 1.2.4.6, p. 69), that `Cat^perf_∞` is a reflective
+subcategory with reflector `Idem`
 (Cohn, §4, after Notation 4.7), and that an exact functor of stable ∞-categories is fully faithful
 (respectively an equivalence) exactly when it is on homotopy categories (Blumberg–Gepner–Tabuada
 (BGT), Proposition 5.10 and Corollary 5.11, in the setting of `Cat^ex_∞`, whose morphisms are the
 exact functors, BGT §2.2).
 
-`Ind` is an equivalence from `Cat^perf_∞` to the ∞-category `Pr^L_{st,ω}` of compactly generated
+Prove that `Ind` is an equivalence from `Cat^perf_∞` to the ∞-category `Pr^L_{st,ω}` of compactly generated
 presentable stable ∞-categories and colimit-preserving functors that preserve compact objects, with
-inverse the compact objects (HA Lemma 5.3.2.9 (1), p. 900, at `κ = ω`; Cohn, Proposition 4.12).
+inverse the compact objects (Cohn, Proposition 4.12).
 This is the restriction to stable objects of the equivalence `Ind_ω` between idempotent-complete
-small ∞-categories with finite colimits and `Pr^L_ω` (PresentableNCategories §1.2 at `κ = ω`): on
+small ∞-categories with finite colimits and the ∞-category `Pr^L_ω` of all compactly generated
+presentable ∞-categories, with the same functors; prove it too (HA Lemma 5.3.2.9 (1), p. 900, at
+`κ = ω`): on
 the one side, `Ind` of a small stable ∞-category is stable (GeneralizedCohomology §2.11), and
 between stable ∞-categories the functors preserving finite colimits are the exact ones
 (EnhancedDerivedSheaves §E0.4); on the other, the compact objects of a stable compactly generated
@@ -416,8 +419,8 @@ presentable ∞-category contain zero, are closed under finite colimits, and are
 autoequivalence `Ω`, since an autoequivalence preserves compact objects; so they form a stable
 subcategory.
 
-*Needs:* GeneralizedCohomology §2.11; StableInfinityCategories §§6.1.4, 6.2.3–6.2.4;
-PresentableNCategories §1.2; EnhancedDerivedSheaves §§E0.4, E5:abstract.4, E5:presentability.1–2.
+*Needs:* GeneralizedCohomology §2.11;
+EnhancedDerivedSheaves §§E0.4, E5:abstract.4, E5:presentability.1–2.
 
 **Checks.**
 
@@ -432,18 +435,19 @@ PresentableNCategories §1.2; EnhancedDerivedSheaves §§E0.4, E5:abstract.4, E5
 
 Let `Pr^L_ω` be the ∞-category of compactly generated presentable ∞-categories and
 colimit-preserving functors that preserve compact objects, and `Pr^L_{st,ω}` its full subcategory
-of stable ones: the `Pr^L_κ` and `Pr^L_{κ,st}` of PresentableNCategories at `κ = ω`.
+of stable ones.
 
-1. `Pr^L_ω` is a symmetric monoidal subcategory of `Pr^L`, with the tensor product of
+1. Prove that `Pr^L_ω` is presentable (HA Lemma 5.3.2.9 (2), p. 900) and is a symmetric monoidal
+   subcategory of `Pr^L`, with the tensor product of
    presentable ∞-categories (HA Proposition 4.8.1.15, p. 712): the tensor product of compactly
    generated presentable ∞-categories is compactly generated, its compact objects are generated
    under finite colimits and retracts by the objects `C ⊠ D` with `C`, `D` compact, and
    `⊗ : Pr^L_ω × Pr^L_ω → Pr^L_ω` preserves small colimits separately in each variable
-   (PresentableNCategories §2.2 at `κ = ω`; HA Lemma 5.3.2.11 (1), (2) and (4), pp. 901–902).
-2. `Sp` is a commutative algebra of `Pr^L_ω`, the forgetful functor `Mod_{Sp}(Pr^L_ω) → Pr^L_ω`
-   is fully faithful with essential image `Pr^L_{st,ω}`, and `Pr^L_{st,ω}`, with the tensor product
-   and unit `Sp`, is a symmetric monoidal subcategory of the stable presentable ∞-categories
-   (PresentableNCategories §6.4 at `κ = ω`; HA Proposition 4.8.2.18, p. 722). Prove that
+   (HA Lemma 5.3.2.11 (1), (2) and (4), pp. 901–902).
+2. Prove that `Sp` is a commutative algebra of `Pr^L_ω`, the forgetful functor
+   `Mod_{Sp}(Pr^L_ω) → Pr^L_ω` is fully faithful with essential image `Pr^L_{st,ω}`, and
+   `Pr^L_{st,ω}`, with the tensor product and unit `Sp`, is a symmetric monoidal subcategory of
+   the stable presentable ∞-categories (HA Proposition 4.8.2.18, p. 722). Prove also that
    `Pr^L_{st,ω}` is closed under small colimits in `Pr^L_ω`, so that its tensor product preserves
    small colimits separately in each variable: if `Cᵢ` is a diagram of stable objects,
    `Sp ⊗ colim Cᵢ ≃ colim (Sp ⊗ Cᵢ) ≃ colim Cᵢ` by item 1, so the colimit is stable.
@@ -460,14 +464,14 @@ Define `Cat^perf_k := Mod_{Perf(k)}(Cat^perf_∞)`, with the module objects of
 EnhancedDerivedSheaves §E5:abstract.2, and `LinCat^ω_k := Mod_{D∞(k)}(Pr^L_{st,ω})`. Prove that
 `Ind` induces an equivalence `Cat^perf_k ≃ LinCat^ω_k` (Cohn, Proposition 5.6), and that
 `Cat^perf_k` is presentable. First, `Cat^perf_∞` is presentable: `Pr^L_ω` is presentable
-(PresentableNCategories §2.1 at `κ = ω`; HA Lemma 5.3.2.9 (2), p. 900) and its tensor product
+(item 1), and its tensor product
 preserves small colimits separately in each variable (item 1), so its ∞-category of `Sp`-modules,
 which is `Pr^L_{st,ω}` (item 2), is presentable (HA Corollary 4.2.3.7 (1), p. 529), and `Ind`
 identifies it with `Cat^perf_∞` (§3.1). Then the tensor product of `Cat^perf_∞` preserves small
 colimits separately (item 3), so HA Corollary 4.2.3.7 applies to `Perf(k)`-modules (Cohn,
 Corollary 4.45).
 
-*Needs:* §3.1; PresentableNCategories §§2.1, 2.2 and 6.4; EnhancedDerivedSheaves §§E1.3,
+*Needs:* §3.1; EnhancedDerivedSheaves §§E1.3,
 E5:abstract.2, E5:abstract.4, E5:presentability.1–2.
 
 **Checks.**
@@ -662,8 +666,8 @@ Cohn's proofs of items 1 and 2 are brief; the routes above are his, with the inp
 
 Define `Hqe_∞` and `Hmo_∞` as relative localizations (Convention 10). Through §§1.3 and 1.5 they are
 the underlying ∞-categories of the two model structures, with homotopy categories Mathlib's
-localizations `Hqe` and `Hmo`, and both are presentable, as underlying ∞-categories of combinatorial
-model categories (DerivedInfinityCategories §3.6.1; HA Proposition 1.3.4.22, p. 118): the structure
+localizations `Hqe` and `Hmo`, and both are presentable. Prove that the underlying ∞-category of a
+combinatorial model category is presentable (HA Proposition 1.3.4.22, p. 118); the structure
 of §1.3 is combinatorial, and so is that of §1.5 (Cohn, Proposition 2.30). Mapping spaces are
 Toën's: `Map_{Hqe_∞}(C, D)` is the nerve of the category of right quasi-representable
 `C ⊗^L Dᵒᵖ`-modules and their quasi-isomorphisms (Toën, Theorem 4.2 and Corollary 4.8), and
@@ -672,8 +676,8 @@ that is, the nerve of the category of `C ⊗^L Dᵒᵖ`-modules `M` with every `
 their quasi-isomorphisms (Toën, Theorems 4.2, 6.1 and 7.2(2), with the perfect Morita morphisms of
 Definition 7.1).
 
-*Needs:* §§1.3, 1.5; DerivedInfinityCategories §3.6.1; GeneralizedCohomology §2.11; DGAInfinity
-§§5.1, 5.5, 6.5.
+*Needs:* §§1.3, 1.5; ModelCategories §4.1.1; EnhancedDerivedSheaves §E0.8; GeneralizedCohomology
+§2.11; DGAInfinity §§5.1, 5.5, 6.5.
 
 ### 5.2 Morita invariance of the dg nerve
 
@@ -747,14 +751,14 @@ homotopy, so `N_dg(pretr C) → N_dg(pretr(C/B))` factors through the stable quo
 equivalence, and hence `Ψ(C/B) ≃ Idem(N_dg(pretr C)/N_dg(pretr B))`.
 
 *Proof route.* The homotopy category of the stable quotient, triangulated as in
-StableInfinityCategories §1.7.1, is the Verdier quotient `H⁰(pretr C)/H⁰(pretr B)`, by the filtered
+§2.2, is the Verdier quotient `H⁰(pretr C)/H⁰(pretr B)`, by the filtered
 mapping formula of GeneralizedCohomology §2.11 (BGT Proposition 5.14 at `κ = ω`, for a fully
 faithful exact functor of small stable ∞-categories). On homotopy categories the factorization is
 Drinfeld's comparison `C^tr/B^tr ≃ (C/B)^tr` (DGAInfinity §7.2; Drinfeld, Theorem 3.4). BGT
 Corollary 5.11 then gives an equivalence of stable ∞-categories.
 
 *Needs:* §§2.2–2.3, 5.2; DGAInfinity §§7.1–7.2; GeneralizedCohomology §2.11;
-StableInfinityCategories §1.7.1; Mathlib `CategoryTheory.ObjectProperty.trW`.
+Mathlib `CategoryTheory.ObjectProperty.trW`.
 
 **Checks.**
 
@@ -824,12 +828,12 @@ E5:presentability.1, E5:spectra-comparison; Tau Ceti `TauCeti.KInjectiveDGCatego
 ### 7.2 Idempotent completion
 
 Prove: for pretriangulated `C`, `N_dg(C)` is idempotent complete exactly when `H⁰(C)` is
-(StableInfinityCategories §6.1.4; HA Lemma 1.2.4.6), so `C` is Morita fibrant exactly when `N_dg(C)`
+(§3.1; HA Lemma 1.2.4.6), so `C` is Morita fibrant exactly when `N_dg(C)`
 is an idempotent-complete stable ∞-category. For every `C`, `Ψ(C) ≃ N_dg(Ĉ_perf)`, with `Ĉ_perf` the
 Morita fibrant replacement of §1.5: Morita fibrant replacement on the dg side is `Idem` on the
 ∞-side.
 
-*Needs:* §§1.5, 2.2, 5.2; StableInfinityCategories §6.1.4.
+*Needs:* §§1.5, 2.2, 3.1, 5.2.
 
 **Checks.**
 
@@ -844,7 +848,7 @@ of §1.4, in Mathlib's cohomological convention (`CategoryTheory.Triangulated.TS
 1. t-structures on `H⁰(C)` correspond to t-structures on `N_dg(C)` in the sense of
    GeneralAlgebraicKTheoryPartII §3.1 (a t-structure on its homotopy category, HA Definition
    1.2.1.4, p. 38), through the triangulated equivalence `H⁰(C) ≃ h N_dg(C)` of §2.2, with the
-   triangulated structure of StableInfinityCategories §1.7.1 on `h N_dg(C)`, after converting
+   triangulated structure of §2.2 on `h N_dg(C)`, after converting
    Mathlib's cohomological indexing to the homological one.
 2. The hearts agree (`CategoryTheory.Triangulated.TStructure.heart`), and boundedness agrees
    (`CategoryTheory.Triangulated.TStructure.bounded`).
@@ -857,7 +861,7 @@ of §1.4, in Mathlib's cohomological convention (`CategoryTheory.Triangulated.TS
 No statement is made about extending a t-structure along `C → Ψ(C)` when `H⁰(C)` is not
 idempotent complete.
 
-*Needs:* §§1.4, 2.2; GeneralAlgebraicKTheoryPartII §3.1; StableInfinityCategories §1.7.1; Mathlib
+*Needs:* §§1.4, 2.2; GeneralAlgebraicKTheoryPartII §3.1; Mathlib
 `CategoryTheory.Triangulated.TStructure`, `CategoryTheory.Functor.TExact`,
 `CategoryTheory.ObjectProperty.HasInducedTStructure`.
 
@@ -895,14 +899,7 @@ spectra, among them `Hk`-modules, and Eilenberg–Mac Lane ring spectra (General
 §§2.2–2.4, 2.7); the symmetric monoidal equivalence `D∞(k) ≃ Mod_{Hk}` (EnhancedDerivedSheaves
 §E5:spectra-comparison); Quillen equivalences and the recognition theorem for cofibrantly
 generated model structures (ModelCategories); t-structures on stable ∞-categories
-(GeneralAlgebraicKTheoryPartII §3.1); the triangulated homotopy category of a stable ∞-category,
-the idempotent-completeness criterion and limits and filtered colimits in `Cat^ex_∞`
-(StableInfinityCategories §§1.7.1, 6.1.4, 6.2.3–6.2.4); full faithfulness of the dg nerve of a dg
-functor that is a quasi-isomorphism on Hom complexes, and presentability of the underlying
-∞-category of a combinatorial model category (DerivedInfinityCategories §§1.1.3 and 3.6.1); the
-equivalence between `Pr^L_ω` and idempotent-complete small ∞-categories with finite colimits,
-presentability of `Pr^L_ω`, its symmetric monoidal structure, and `Pr^L_{st,ω}` as the `Sp`-modules
-in `Pr^L_ω` (PresentableNCategories §§1.2, 2.1, 2.2 and 6.4); exact sequences of small
+(GeneralAlgebraicKTheoryPartII §3.1); exact sequences of small
 idempotent-complete stable ∞-categories (RefinedTraceMethods §4.9).
 
 Overlaps and consumers:
@@ -923,9 +920,14 @@ Overlaps and consumers:
 - The open InfinityCategoryTheory roadmaps develop ∞-categorical localization, presentability of
   underlying ∞-categories of combinatorial model categories, and Verdier quotients of stable
   ∞-categories. For localization and Verdier quotients this roadmap uses GeneralizedCohomology
-  §2.11 and EnhancedDerivedSheaves. From the InfinityCategoryTheory roadmaps it takes only the
-  statements of StableInfinityCategories and DerivedInfinityCategories listed above, which those
-  roadmaps own.
+  §2.11 and EnhancedDerivedSheaves. The general results that §§2.1, 2.2, 3.1 and 5.1 state on the
+  dg nerve, stable ∞-categories, `Cat^ex_∞` and combinatorial model categories belong in
+  StableInfinityCategories (its §§1.7.1, 6.1.4, 6.2.3–6.2.4) and DerivedInfinityCategories (its
+  §§1.1.3, 3.6.1), which state them; this roadmap states them itself and does not use those
+  roadmaps.
+- The open roadmap PresentableNCategories states for every regular cardinal `κ` the results on
+  `Pr^L_ω` that §§3.1–3.2 state at `κ = ω` (its §§1.2, 2.1, 2.2 and 6.4). This roadmap does not
+  use it.
 
 Not in this roadmap: spectral categories beyond what Layer 4 uses (general ring spectra, the Morita
 model structure on spectral categories); Haugseng's equivalence between dg categories and categories enriched in `D∞(k)` (Haugseng,
@@ -990,6 +992,7 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 ### From EnhancedDerivedSheaves
 
 - §E0.4: fibres, cofibres, suspension and exactness in stable quasicategories.
+- §E0.8: accessible functors and presentable ∞-categories.
 - §E1.3: `D∞(k)`, the dg nerve of K-injective complexes of `k`-modules.
 - §E3.2: the adjoint functor theorem: a functor between presentable ∞-categories has a left
   adjoint exactly when it is accessible and preserves small limits.
@@ -1021,6 +1024,7 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 ### From ModelCategories
 
 - §2.2: Quillen equivalences.
+- §4.1.1: combinatorial model categories.
 - §4.1.4: the recognition theorem for cofibrantly generated model structures.
 
 ### From GeneralAlgebraicKTheoryPartII
@@ -1032,39 +1036,6 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 
 - §4.9: a sequence `A → B → C` of small idempotent-complete stable ∞-categories is exact when the
   composite is zero, `A → B` is fully faithful and `Idem(B/A) → C` is an equivalence.
-
-### From StableInfinityCategories
-
-Stated for stable ∞-categories in the sense of HA Definition 1.1.1.9, which Tau Ceti's
-`SSet.IsStable` characterizes (HA Proposition 1.1.3.4).
-
-- §1.7.1: the triangulated structure on the homotopy category of a stable ∞-category, with shift
-  `Σ` and the distinguished triangles of cofibre sequences (HA Theorem 1.1.2.14).
-- §6.1.4: a stable ∞-category is idempotent complete exactly when its homotopy category is (HA
-  Lemma 1.2.4.6).
-- §§6.2.3–6.2.4: `Cat^ex_∞` has small limits and small filtered colimits, preserved by its
-  inclusion into `Cat∞` (HA Theorem 1.1.4.4 and Proposition 1.1.4.6).
-
-### From DerivedInfinityCategories
-
-- §1.1.3: a dg functor that is a quasi-isomorphism on all Hom complexes induces a fully faithful
-  functor of dg nerves.
-- §3.6.1: the underlying ∞-category of a combinatorial model category is presentable (HA
-  Proposition 1.3.4.22).
-
-### From PresentableNCategories
-
-- §1.2: for every regular cardinal `κ`, `C ↦ C^κ` is an equivalence from `Pr^L_κ` to the
-  ∞-category of idempotent-complete small ∞-categories with `κ`-small colimits and functors
-  preserving them, with inverse `Ind_κ`; used at `κ = ω`.
-- §2.1: `Pr^L_κ` is κ-compactly generated, in particular presentable; used at `κ = ω`.
-- §2.2: `Pr^L_κ` is a symmetric monoidal subcategory of the presentable ∞-categories with their
-  tensor product; the κ-compact objects of `C ⊗ D` are generated under κ-small colimits and
-  retracts by the `c ⊠ d` with `c`, `d` κ-compact, and the tensor product preserves small colimits
-  separately in each variable; used at `κ = ω`.
-- §6.4: `Sp` is a commutative algebra of `Pr^L_κ`, and `Mod_{Sp}(Pr^L_κ) → Pr^L_κ` is fully faithful
-  with essential image the stable objects `Pr^L_{κ,st}`, a symmetric monoidal subcategory with unit
-  `Sp`; used at `κ = ω`.
 
 ## References
 
