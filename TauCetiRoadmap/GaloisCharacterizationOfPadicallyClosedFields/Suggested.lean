@@ -2,6 +2,8 @@ module
 
 public import Mathlib
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic
+public import TauCeti.Topology.Algebra.Group.OpenSubgroup.TopologicallyFinitelyGenerated
+public import TauCeti.NumberTheory.LocalField.Generation.AbsoluteGaloisGroup
 
 /-!
 # The Galois characterization of p-adically closed fields: suggested signatures
@@ -22,8 +24,9 @@ about. The theorems take `K : Type`; the README puts no universe restriction on 
 
 Some statements are in `README.md` only, for want of a carrier at the pins:
 - 1.2, the `p`-topology and V-topologies, needs topologies defined by a base of definable sets;
-- 1.3, the canonical `p`-henselian valuation, and 3.2, the canonical henselian valuation, need the
-  coarsening order on valuation subrings of LocalFieldsRamificationPartII §5.1;
+- 1.3, the canonical `p`-henselian valuation, and 3.2, the canonical henselian valuation, are
+  used only through the properties the README lists in the route of 6.2, not as headlines;
+  F. K. Schmidt's theorem of 3.2 is stated below;
 - 3.5 names the profinite groups `ℤ_p` and `ℤ₂ ⋊ C₂` up to isomorphism; the statement below
   phrases the exclusions through its Sylow subgroup directly.
 
@@ -95,10 +98,14 @@ theorem finite_powClasses_of_isSmall {q : ℕ} [Fact q.Prime] {K : Type} [Field 
     Finite (Kˣ ⧸ (powMonoidHom q : Kˣ →* Kˣ).range) :=
   sorry
 
-/-- **0.3** `G_{ℚ_p}` is small. -/
+/-- **0.3** `G_{ℚ_p}` is small. A sanity check of `IsSmall` against the library: it follows from
+Tau Ceti's topological finite generation of `G_{ℚ_p}` and finiteness of open subgroups of each
+index. -/
 theorem isSmall_absoluteGaloisGroup_padic (p : ℕ) [Fact p.Prime] :
     IsSmall (Field.absoluteGaloisGroup ℚ_[p]) :=
-  sorry
+  fun n => Set.finite_coe_iff.mp
+    ((TauCeti.isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup p ℚ_[p]
+      ).finite_openSubgroup_index_eq n)
 
 end Layer0
 
@@ -200,6 +207,15 @@ end Layer2
 /-! ## Layer 3: henselian valuations from absolute Galois groups -/
 
 section Layer3
+
+/-- **3.2** F. K. Schmidt (Gitin–Koenigsmann–Stock Thm. 2.48): a field with two independent
+nontrivial henselian valuations is separably closed. Independence: the only common coarsening is
+the trivial valuation `⊤`. -/
+theorem isSepClosed_of_henselian_of_independent {K : Type} [Field K] (V W : ValuationSubring K)
+    [HenselianLocalRing V] [HenselianLocalRing W] (hV : V ≠ ⊤) (hW : W ≠ ⊤)
+    (hind : ∀ U : ValuationSubring K, V ≤ U → W ≤ U → U = ⊤) :
+    IsSepClosed K :=
+  sorry
 
 variable (p : ℕ) [Fact p.Prime]
 

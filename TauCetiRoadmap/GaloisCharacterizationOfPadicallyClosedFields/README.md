@@ -8,7 +8,7 @@ direction is PadicallyClosedFields Layer 7: a p-adically closed field has the ab
 group of a finite extension of `ℚ_p`, of degree its p-rank. The other direction recovers from
 `G_K ≅ G_{ℚ_p}` a valuation `v` on `K` that is henselian of mixed characteristic `(0, p)`, with
 residue field `𝔽_p`, `v(p)` least positive and value group elementarily equivalent to `ℤ`; by
-the Ax–Kochen–Ershov axiomatization (AxKochenErshov 6.1) this makes `K ≡ ℚ_p`.
+the Ax–Kochen–Ershov axiomatization (AxKochenErshov §6.1) this makes `K ≡ ℚ_p`.
 
 The proof follows Gitin, Koenigsmann and Stock, which avoids Galois cohomology. Valuations are
 created from rigid elements: if the multiplicative group modulo a subgroup `S ⊇ K^{×p}` has many
@@ -88,24 +88,27 @@ closed.
 - *Normal subgroups of order two.* If `G_F` is pro-`2` and `F` is not real closed, then `G_F` has
   no normal subgroup of order `2` (Gitin–Koenigsmann–Stock Lem. 2.56). Route: the fixed field `R`
   of such a subgroup is real closed and Galois over `F`; a quadratic extension `F(√x) ⊆ R` has two
-  orderings, with `x` positive in one and negative in the other, and both extend to `R` through
+  orderings, with `√x` positive in one and negative in the other, and both extend to `R` through
   its Galois conjugates, contradicting the uniqueness of the ordering of `R`.
 
 **Checks.**
 
 - `G_ℝ ≅ C₂`, and `ℝ ∩ ℚᵃˡᵍ` is real closed with the same absolute Galois group.
 - Gitin–Koenigsmann–Stock Cor. 1.4: `1 < |G_K| < ∞` holds exactly when `K ≡ ℝ`, by the
-  completeness of the theory of real closed fields (K3BlochGroups §5.8). It is the archimedean
+  completeness of the theory of real closed fields (K3BlochGroups §5.8, cited by this Check only;
+  no target uses it). It is the archimedean
   model of the Main Theorem.
 - Lem. 2.56 needs `F` not real closed: `G_ℝ ≅ C₂` is itself a normal subgroup of order `2`.
 
 ### 0.2 Cyclic extensions of degree `p` and `p²`
 
-Hilbert 90 in its multiplicative and additive forms, Kummer theory for `C_p`-extensions when
-`ζ_p ∈ K`, and Artin–Schreier theory when `char K = p` (Gitin–Koenigsmann–Stock Thms. 3.22–3.24)
-are Mathlib's (`groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`,
-`isCyclic_tfae`) together with the Artin–Schreier form of Mathlib PR #41911
-(`isCyclic_charP_tfae`), which is built here under that name. Build:
+Multiplicative Hilbert 90 and Kummer theory for `C_p`-extensions when `ζ_p ∈ K` are Mathlib's
+(`groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`, `isCyclic_tfae`); additive
+Hilbert 90 for cyclic extensions, in the form "trace zero exactly when `x = g y − y`", is Tau
+Ceti's `TauCeti.exists_apply_sub_eq_iff_trace_eq_zero` (Gitin–Koenigsmann–Stock
+Thms. 3.22–3.24). Artin–Schreier theory when `char K = p`, the analogue of `isCyclic_tfae` for
+`C_p`-extensions in characteristic `p`, is not in Mathlib at the pin and is built here as
+`isCyclic_charP_tfae`. Build:
 
 - In characteristic `p`, every `C_p`-extension `L/K` is contained in a `C_{p²}`-extension
   (Gitin–Koenigsmann–Stock Lem. 3.25). Route: for `L = K(x)` with `x^p − x = a`,
@@ -131,12 +134,12 @@ of characteristic `p`.
 A profinite group is *small* when it has finitely many open subgroups of each index
 (Gitin–Koenigsmann–Stock, after Cor. 3.17). Build:
 
-- A topologically finitely generated profinite group is small: an open subgroup of index `n` is
-  the stabilizer of a point in a continuous transitive action on `n` points, determined by the
-  images of the generators in `Sym(n)`.
+- A topologically finitely generated compact group is small: this is Tau Ceti's
+  `TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`.
 - An open subgroup of a small group is small, and a continuous quotient of a small group is small.
-- `G_F` is small for every finite extension `F` of `ℚ_p`, since it is topologically finitely
-  generated (Completed/LocalGaloisGroups Layer 7).
+- `G_F` is small for every finite extension `F` of `ℚ_p`: it is topologically finitely generated,
+  Tau Ceti's `TauCeti.isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup`
+  (Completed/LocalGaloisGroups Layer 7), and the previous citation applies.
 - If `G_K` is small and `char K ≠ q`, then `K^×/K^{×q}` is finite (Gitin–Koenigsmann–Stock
   Lem. 3.19). Route: `L = K(ζ_q)` has finitely many `C_q`-extensions, so `L^×/L^{×q}` is finite by
   Kummer theory, and the norm `L^×/L^{×q} → K^×/K^{×q}` is surjective because `[L : K]` is prime
@@ -150,7 +153,7 @@ A profinite group is *small* when it has finitely many open subgroups of each in
 
 ### 0.4 Dependent valuations and approximation
 
-Two valuations on `K` induce the same topology exactly when they are dependent, and the
+Two nontrivial valuations on `K` induce the same topology exactly when they are dependent, and the
 approximation theorem holds for finitely many pairwise independent nontrivial valuations: given
 `x_i ∈ K` and values `γ_i`, some `x` has `v_i(x − x_i) > γ_i` for all `i` (Gitin–Koenigsmann–Stock
 Facts 2.41–2.42, citing Engler–Prestel §2.3 and Thm. 2.4.1). Route: for dependent valuations the
@@ -168,8 +171,10 @@ topologies.
 
 ### Dependencies
 
-EtaleDualityAndPerverseSheavesPartII §5.9; Completed/LocalGaloisGroups; Mathlib `IsRealClosed`,
-`ValuationSubring`,
+EtaleDualityAndPerverseSheavesPartII §5.9; Completed/LocalGaloisGroups; Tau Ceti
+`TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`,
+`TauCeti.isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup`,
+`TauCeti.exists_apply_sub_eq_iff_trace_eq_zero`; Mathlib `IsRealClosed`, `ValuationSubring`,
 `Field.absoluteGaloisGroup`, `isCyclic_tfae`,
 `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`, `Algebra.norm`,
 `Algebra.trace`, `OpenSubgroup`, `Subgroup.index`.
@@ -352,9 +357,9 @@ and the *non-`p`-rigid hull* `T_S` is generated by `S` and the elements that are
 
 - For a valuation `v` and `S = O_vˣ·K^{×p}`, every `x ∉ S` is `p`-rigid; if `vK` is `p`-divisible
   then `S = K^×` and the example is empty.
-- For `K = ℚ_q` with `q ≠ p` and `ζ_p ∈ K`, `S = K^{×p}`: `K^× ≅ q^ℤ × μ_{q−1} × (1 + qℤ_q)` with
-  the last factor `p`-divisible, so `(K^× : K^{×p}) = p²`; every `x ∉ S` is `p`-rigid, and
-  Thm. 2.69 returns the `q`-adic valuation.
+- For `K = ℚ_q` with `q ≠ p`, `ζ_p ∈ K`, and `p` odd or `p = 2` and `q ≡ 1 mod 4`, and `S = K^{×p}`:
+  `K^× ≅ q^ℤ × μ_{q−1} × (1 + qℤ_q)` with the last factor `p`-divisible, so `(K^× : K^{×p}) = p²`;
+  every `x ∉ S` is `p`-rigid, and Thm. 2.69 returns the `q`-adic valuation.
 
 ### 2.3 Strongly `p`-rigid elements
 
@@ -364,7 +369,8 @@ Setting). `a ∈ K \ K^p` is *strongly `p`-rigid* when `K^p + aⁱK^p ⊆ K^p �
 `⋃_{0 ≤ i < p} aⁱK^p`.
 
 - If `v` is `p`-henselian with `char Kv ≠ p` and `v(a) ∉ pvK`, then `a` is strongly `p`-rigid
-  (Example 1 and the remark after the Definition).
+  (Example 1 and the remark after the Definition). This holds for every prime `p`, including
+  `p = 2`: `v(x^p) ≠ v(a y^p)`, and `1 + 𝔪 ⊆ K^p` by 1.1 (a).
 - *Strongly `p`-rigid calculus* (Prop. 1.1): for `[K : K^p] > p`, `a` is strongly `p`-rigid
   exactly when `K^p + aK^p + ⋯ + a^{p−1}K^p ⊆ K^p ∪ aK^p ∪ ⋯ ∪ a^{p−1}K^p`, exactly when every sum
   `a^{i₁}K^p + ⋯ + a^{i_r}K^p` with `0 ≤ i₁ < ⋯ < i_r ≤ p − 1` lies in `a^{i₁}K^p ∪ ⋯ ∪ a^{i_r}K^p`;
@@ -436,22 +442,27 @@ Layer 1.
 
 For a valued field with a fixed prolongation to `Kˢ`, the decomposition, inertia and ramification
 groups `D_K ⊇ I_K ⊇ R_K` are LocalFieldsRamificationPartII §2.2's `D ⊇ I ⊇ W`, with
-`D/I ≅ G_{Kv}`, and §3.2 gives the tame complement. Build from them (Gitin–Koenigsmann–Stock
+`D/I ≅ G_{Kv}`, and §3.3 gives the tame complement. Build from them (Gitin–Koenigsmann–Stock
 Facts 2.20–2.22, Thm. 2.27):
 
 - `D_K/R_K ≅ Hom(wKˢ/vK, μ) ⋊ G_{Kv}`, with `G_{Kv}` acting naturally, and
   `Hom(wKˢ/vK, μ) ≅ ∏_{q ≠ char Kv} ℤ_q^{r_q}`, `r_q = dim_{𝔽_q}(vK/qvK)`. `R_K` is trivial when
   `D_K` is pro-`q` for a prime `q ≠ char Kv`.
-- Every Sylow pro-`q` subgroup of `G_{ℚ_p}`, `q ≠ p`, is isomorphic to `ℤ_q ⋊ ℤ_q`, with the
-  Frobenius acting on the inertia factor by `σ ↦ σ^p` (Prop. 2.29, Rem. 2.30). Its nontrivial
-  closed normal subgroups are `q^sℤ_q × 1` and the subgroups `q^{s₁}ℤ_q ⋊ q^{s₂}ℤ_q`, which are
-  non-abelian (proof of the Main Theorem, Step 1.1).
+- Every Sylow pro-`q` subgroup of `G_{ℚ_p}`, `q ≠ p`, is isomorphic to `ℤ_q ⋊ ℤ_q`, with a
+  topological generator of the right factor acting on the inertia factor by multiplication by the
+  component `u` of `p` in `1 + qℤ_q` under `ℤ_q^× = μ_{q−1} × (1 + qℤ_q)` (by `p` itself when
+  `q = 2`), a unit of infinite order (Prop. 2.29; Rem. 2.30 says "raising to the power `p`", which
+  is right only when `q = 2` or `p ≡ 1 mod q`: for `p = 2`, `q = 3`, `u = −2`). The generator is
+  not the Frobenius `x ↦ x^p`: the residue field of the fixed field is `⋃_{q ∤ n} 𝔽_{p^n}`. Every
+  closed normal subgroup not contained in `ℤ_q × 1` is non-abelian, because it meets `ℤ_q × 1`
+  nontrivially and the centralizer of `ℤ_q × 1` is `ℤ_q × 1` itself (proof of the Main Theorem,
+  Step 1.1, which lists only the product subgroups).
 
 **Checks.**
 
 - `G_{ℂ((t))} ≅ ℤ̂` and, for the Puiseux field over `k` of characteristic `0`, `G_K ≅ G_k`
   (Ex. 2.28).
-- `ℤ_q ⋊ ℤ_q` is non-abelian: `p` is not `1` in `ℤ_q^×`.
+- `ℤ_q ⋊ ℤ_q` is non-abelian: `u` is not `1`, since `p` is not a root of unity.
 
 ### 3.2 Dependence, F. K. Schmidt and the canonical henselian valuation
 
@@ -556,7 +567,7 @@ down to `Fix P` and then to `K`.
 
 ### Dependencies
 
-LocalFieldsRamificationPartII §§2.2, 3.2, 4.1 and 5.1; DefectOfValuedFields §1.5; Tau Ceti
+LocalFieldsRamificationPartII §§2.2, 3.3, 4.1 and 5.1; DefectOfValuedFields §1.5; Tau Ceti
 `TauCeti.IsProPSylow`; Mathlib `Field.absoluteGaloisGroup`, `ContinuousMulEquiv`, `IsRealClosed`,
 `IntermediateField.fixedField`; Layers 0–2.
 
@@ -660,6 +671,13 @@ SaturationAndQuantifierElimination §3.3; Completed/LocalGaloisGroups; Mathlib `
 
 ## Layer 5: the Transfer Lemma
 
+- *Completion in height one* (Gitin–Koenigsmann–Stock Prop. 2.34): for `(K, v)` henselian of
+  height one, `E ↦ E·K̂` is a bijection between the finite Galois extensions of `K` and of `K̂`,
+  with `Gal(E/K) ≅ Gal(E·K̂/K̂)`, and so induces `G_K ≅ G_K̂`. Route: `K̂` is henselian and `K` is
+  dense in it (LocalFieldsRamificationPartII §4.1); by Krasner's lemma `K̂ ∩ Kˢ = K`, so `Kˢ` and
+  `K̂` are linearly disjoint and the map is injective; for surjectivity, approximate the minimal
+  polynomial of a primitive element of a finite Galois `F/K̂` by a separable polynomial over `K`
+  and apply continuity of roots and Krasner's lemma again.
 - (Gitin–Koenigsmann–Stock Lem. 4.9) Let `(K, v)` have mixed characteristic `(0, p)` with
   `K^×/K^{×p}` finite, `vK` `p`-divisible of height one and `Kv` perfect. Then Frobenius is
   surjective on `O/pO`, and the completion of `K` is a perfectoid field in the sense of
@@ -670,8 +688,8 @@ SaturationAndQuantifierElimination §3.3; Completed/LocalGaloisGroups; Mathlib `
   small (0.3), and `vK` is the convex hull of `ℤ·v(p)` and `p`-divisible, then `G_K ≅ G_F` for a
   field `F` of characteristic `p`. Route: `K^×/K^{×p}` is finite by 0.3; the coarsening `v_p` of
   4.4 has `p`-divisible value group of height one and perfect residue field by Pop's lemma (4.3);
-  by Lem. 4.9 the completion `K̂` is perfectoid; `G_K ≅ G_{K̂}` by decompletion in height one
-  (LocalFieldsRamificationPartII §4.1, §4.2), and `G_{K̂} ≅ G_{K̂♭}` by PerfectoidSpaces §P3.8
+  by Lem. 4.9 the completion `K̂` is perfectoid; `G_K ≅ G_{K̂}` by the completion statement above,
+  and `G_{K̂} ≅ G_{K̂♭}` by PerfectoidSpaces §P3.8
   (`Perfectoid.fontaineWintenberger_nonempty`). Take `F = K̂♭`.
 
 The saturation–decomposition proof of the Transfer Lemma (Gitin–Koenigsmann–Stock §4.3) and its
@@ -687,7 +705,7 @@ Taming Theorem are not built here.
 
 ### Dependencies
 
-PerfectoidSpaces §P1.11 and §P3.8; LocalFieldsRamificationPartII §4.1 and §4.2; Mathlib
+PerfectoidSpaces §P1.11 and §P3.8; LocalFieldsRamificationPartII §4.1; Mathlib
 `UniformSpace.Completion`, `PerfectRing`, `frobenius`; Layers 0 and 4.
 
 ## Layer 6: the Main Theorem
@@ -696,13 +714,13 @@ PerfectoidSpaces §P1.11 and §P3.8; LocalFieldsRamificationPartII §4.1 and §4
 
 If `K ≡ ℚ_p` then `G_K ≅ G_{ℚ_p}` (Gitin–Koenigsmann–Stock Prop. 5.1). Route, through the suppliers
 instead of Klingen's lemma: the formula `∃ y, y² = 1 + p x²` (`y³ = 1 + 2x³` for `p = 2`) defines
-`ℤ_p` in `ℚ_p` (AxKochenErshov 6.1); the sentences saying that it defines a valuation ring with the
+`ℤ_p` in `ℚ_p` (AxKochenErshov §6.1); the sentences saying that it defines a valuation ring with the
 properties of the axiomatization of 6.1 hold in `ℚ_p`, hence in `K`, so `K` carries a valuation
 with `(K, O) ≡ (ℚ_p, ℤ_p)` in `valLang`. Then `(K, O)` is p-adically closed of p-rank `1`
 (PadicallyClosedFields §1.1 and §3.3), and PadicallyClosedFields Layer 7 gives `G_K ≅ G_F` with
 `[F : ℚ_p] = 1`.
 
-Conversely, a valuation `v` on `K` satisfying the four axioms of AxKochenErshov 6.1 gives
+Conversely, a valuation `v` on `K` satisfying the four axioms of AxKochenErshov §6.1 gives
 `(K, O_v) ≡ (ℚ_p, ℤ_p)` in `valLang`, whose reduct is `K ≡ ℚ_p` in `Language.ring`.
 
 **Checks.**
@@ -760,25 +778,25 @@ Theorem): for every field `K`, `G_K ≅ G_{ℚ_p}` exactly when `K ≡ ℚ_p`.
   absolute Galois groups. So the Main Theorem has no analogue "`G_K ≅ G_F` implies `K ≡ F`" for
   every finite `F/ℚ_p`.
 
-### 6.3 Corollaries
+### 6.3 Pop's theorem and Neukirch's index-one case
 
 - *Pop's theorem* (Pop 1988 Thm. E.11, as stated in Gitin–Koenigsmann–Stock Thm. 1.7): if
   `Kᵃˡᵍ = K·ℚᵃˡᵍ`, then `G_K ≅ G_{ℚ_p}` exactly when `K ≡ ℚ_p`. It is the Main Theorem under an
   extra hypothesis.
-- *Neukirch, index one* (Neukirch 1969 Theorem 1, case of index `1`): a subfield `K` of `ℚᵃˡᵍ` has
-  `G_K ≅ G_{ℚ_p}` exactly when `K` is the decomposition field in `ℚᵃˡᵍ` of a prime over `p`, that
-  is, `K ≅ ℚ_p ∩ ℚᵃˡᵍ`. Route: by the Main Theorem `K ≡ ℚ_p`, so `K` is p-adically closed of
-  p-rank `1` and algebraic over `ℚ`, hence equal to its relative algebraic closure of `ℚ`, which
-  is the henselization of `ℚ` at `p` (PadicallyClosedFields §3.3).
 
 **Checks.**
 
-- `ℚ_p ∩ ℚᵃˡᵍ` and its conjugates in `ℚᵃˡᵍ` are the fields of the second corollary; `ℚ` is not,
+- *Neukirch, index one* (Neukirch 1969 Theorem 1, case of index `1`). The Main Theorem recovers it:
+  a subfield `K` of `ℚᵃˡᵍ` has `G_K ≅ G_{ℚ_p}` exactly when `K` is the decomposition field in `ℚᵃˡᵍ`
+  of a prime over `p`, that is, `K ≅ ℚ_p ∩ ℚᵃˡᵍ`. Route: by the Main Theorem `K ≡ ℚ_p`, so `K` is
+  p-adically closed of p-rank `1` and algebraic over `ℚ`, hence equal to its relative algebraic
+  closure of `ℚ`, which is the henselization of `ℚ` at `p` (PadicallyClosedFields §3.3).
+- `ℚ_p ∩ ℚᵃˡᵍ` and its conjugates in `ℚᵃˡᵍ` are the fields of the Neukirch Check; `ℚ` is not,
   since it has infinitely many quadratic extensions and `G_{ℚ_p}` is small.
 
 ### Dependencies
 
-PadicallyClosedFields §1.1, §3.3 and Layer 7; AxKochenErshov 6.1;
+PadicallyClosedFields §1.1, §3.3 and Layer 7; AxKochenErshov §6.1;
 SaturationAndQuantifierElimination §3.3; Mathlib `FirstOrder.Language.ElementarilyEquivalent`,
 `FirstOrder.Ring.compatibleRingOfRing`, `Field.absoluteGaloisGroup`, `ContinuousMulEquiv`;
 Layers 0, 3, 4 and 5.
@@ -799,7 +817,8 @@ strongly `p`-rigid elements and the creation of valuations from them, including 
 theorem; the approximation theorem for independent Krull valuations, F. K. Schmidt's theorem, the
 canonical henselian valuation and Henseling Down; tamely branching valuations and the Galois
 characterization of henselianity; the arithmetic of `ℚ_p` listed in Layer 4, Pop's lemma and the
-standard decomposition; the Transfer Lemma; and the Main Theorem with its corollaries.
+standard decomposition; the comparison `G_K ≅ G_K̂` for henselian fields of height one and the
+Transfer Lemma; and the Main Theorem with Pop's corollary.
 
 Boundaries:
 
@@ -820,6 +839,9 @@ Boundaries:
   to an open subgroup of `G_{ℚ_p}` implies `K` p-adically closed" (Koenigsmann 1995 Thm. 4.1,
   Efrat 1995 Thm. A for `p ≠ 2`), is not built here: both published proofs rest on Pop 1988
   (Satz 1.13 and E.9), and the proof of Gitin, Koenigsmann and Stock treats `G_{ℚ_p}` only.
+- Neukirch's theorem (Neukirch 1969 Theorem 1) is not a target here;
+  DecompositionGroupsOfNumberFields (§3.4) states it. 6.3 only checks that the Main Theorem recovers
+  its index-one case.
 - The definability of the canonical `p`-henselian valuation (Koenigsmann 1995b Thm. 3.2) and the
   saturation–decomposition method with the Taming Theorem (Gitin–Koenigsmann–Stock §4.3) are not
   built here.
@@ -846,9 +868,9 @@ its relative algebraic closure of `ℚ` being the henselization of a number fiel
 ### From LocalFieldsRamificationPartII
 
 §1.3: henselization and its universal property. §2.2: the tower `D ⊇ I ⊇ W` with `D/I ≅ G_{Kv}` and
-`Gal(Kᵗ/Kᵘ)` the character group of `Γ ⊗ ℤ_(p')/Γ`. §3.2 (with 3.3): the tame complement
-`Kᵘ ⊗_K K_rt ≅ Kᵗ`. §4.1–§4.2: Krasner's lemma, continuity of roots and decompletion in height
-one. §5.1: composition and coarsening.
+`Gal(Kᵗ/Kᵘ)` the character group of `Γ ⊗ ℤ_(p')/Γ`. §3.3: the tame complement
+`Kᵘ ⊗_K K_rt ≅ Kᵗ`. §4.1: henselianity of the completion in height one, Krasner's lemma and
+continuity of roots. §5.1: composition and coarsening.
 
 ### From DefectOfValuedFields
 
@@ -871,7 +893,13 @@ Layer 7: topological finite generation of `G_F` for finite `F/ℚ_p`.
 
 ### From Tau Ceti
 
-`TauCeti.IsProPSylow` (`TauCeti/Topology/Algebra/Group/Profinite/Sylow/Basic.lean`).
+`TauCeti.IsProPSylow` (`TauCeti/Topology/Algebra/Group/Profinite/Sylow/Basic.lean`);
+`TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`
+(`TauCeti/Topology/Algebra/Group/OpenSubgroup/TopologicallyFinitelyGenerated.lean`) and
+`TauCeti.isTopologicallyFinitelyGenerated_fieldAbsoluteGaloisGroup`
+(`TauCeti/NumberTheory/LocalField/Generation/AbsoluteGaloisGroup.lean`) (0.3);
+`TauCeti.exists_apply_sub_eq_iff_trace_eq_zero` (`TauCeti/FieldTheory/Galois/Hilbert90.lean`)
+(0.2).
 
 ### From Mathlib
 
@@ -880,21 +908,20 @@ Layer 7: topological finite generation of `G_F` for finite `F/ℚ_p`.
 `IsRealClosed`, `PerfectRing`, `CharP`, `Field.absoluteGaloisGroup`, `ContinuousMulEquiv`,
 `OpenSubgroup`, `Subgroup.index`, `Padic`, `FirstOrder.Language.ring`,
 `FirstOrder.Ring.compatibleRingOfRing`, `FirstOrder.Language.ElementarilyEquivalent`,
-`isCyclic_tfae`, `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`. Mathlib PR
-#41911 (open): `isCyclic_charP_tfae`.
+`isCyclic_tfae`, `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`.
 
 ## References
 
-- R. Gitin, J. Koenigsmann and B. Stock, The Galois characterisation of p-adically closed fields —
+- L. Gitin, J. Koenigsmann and B. Stock, The Galois characterisation of p-adically closed fields —
   a modern perspective, arXiv:2602.08095v2. Cited: Thms. 1.1, 1.7, Cor. 1.4, Ex. 1.6, Ex. 2.28,
-  Facts 2.20–2.22, Thm. 2.27, Prop. 2.29, Rem. 2.30, Def. 2.36, Lem. 2.37, Cor. 2.39, Facts
-  2.41–2.42, 2.45, Thm. 2.46, Rem. 2.47, Thm. 2.48, Ex. 2.49, Def. 2.50, Lem. 2.51, Def. 2.52,
-  Ex. 2.53, Thm. 2.54, Fact 2.55, Lem. 2.56, Defs. 2.57, 2.59, 2.61, 2.63, 2.67, Props. 2.58,
-  2.60, 2.62, Lem. 2.64, Thm. 2.65, Cor. 2.66, Lem. 2.68, Thm. 2.69, Lem. 3.2, Cor. 3.3, Lem. 3.4,
-  Rem. 3.5, Lem. 3.6, Def. 3.7, Facts 3.8–3.9, Cor. 3.11, Lems. 3.12–3.15, Rem. 3.16, Cor. 3.17,
-  Lems. 3.19–3.20, Idea 3.21, Thms. 3.22–3.24, Lems. 3.25–3.27, Def. 3.28, Thms. 3.29–3.30,
-  Rem. 3.31, Lem. 3.32, Prop. 3.33, Lems. 3.34–3.36, Cor. 3.37, Lem. 4.9, Cor. 4.10, §4.3,
-  Prop. 5.1, Fact 5.2, §5 Steps 1.1–3.3, Main Theorem.
+  Facts 2.20–2.22, Thm. 2.27, Prop. 2.29, Rem. 2.30, Prop. 2.34, Def. 2.36, Lem. 2.37, Cor. 2.39,
+  Facts 2.41–2.42, 2.45, Thm. 2.46, Rem. 2.47, Thm. 2.48, Ex. 2.49, Def. 2.50, Lem. 2.51, Def.
+  2.52, Ex. 2.53, Thm. 2.54, Fact 2.55, Lem. 2.56, Defs. 2.57, 2.59, 2.61, 2.63, 2.67, Props.
+  2.58, 2.60, 2.62, Lem. 2.64, Thm. 2.65, Cor. 2.66, Lem. 2.68, Thm. 2.69, Lem. 3.2, Cor. 3.3,
+  Lem. 3.4, Rem. 3.5, Lem. 3.6, Def. 3.7, Facts 3.8–3.9, Cor. 3.11, Lems. 3.12–3.15, Rem. 3.16,
+  Cor. 3.17, Lems. 3.19–3.20, Idea 3.21, Thms. 3.22–3.24, Lems. 3.25–3.27, Def. 3.28, Thms.
+  3.29–3.30, Rem. 3.31, Lem. 3.32, Prop. 3.33, Lems. 3.34–3.36, Cor. 3.37, Lem. 4.9, Cor. 4.10,
+  §4.3, Prop. 5.1, Fact 5.2, §5 Steps 1.1–3.3, Main Theorem.
 - J. Koenigsmann, From p-rigid elements to valuations (with a Galois-characterization of p-adic
   fields), *J. reine angew. Math.* 465 (1995), 165–182. Cited: Setting, Examples 1–2, Definition
   (p. 167), Main theorem, Prop. 1.1, Lem. 1.2, Lem. 2.1, Cor. 2.2, Prop. 3.1, Thm. 4.1, Cor. 4.2.
