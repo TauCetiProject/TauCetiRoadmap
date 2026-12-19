@@ -205,7 +205,8 @@ p. 240).
 
 - Every product of AEs, over any index type, is an AE. Hence a countable product of ARs is an AR.
 - Let `X n`, `n : ℕ`, be nonempty metrizable spaces. Then `∀ n, X n` with the product topology is
-  an ANR if and only if every `X n` is an ANR and all but finitely many `X n` are ARs. From right to
+  an ANR if and only if every `X n` is an ANR and all but finitely many `X n` are ARs (Warner,
+  *Topics in Topology and Homotopy Theory*, §6, p. 6-13, stated there without proof). From right to
   left: a finite product of ANRs is an ANR (AlgebraicTopology §8.11), and the product of an ANR
   with an AR is an ANR by coordinatewise extension. From left to right: each factor is a retract of
   the product; a nonempty basic open set that is contractible in the product, which exists by the
@@ -393,8 +394,9 @@ A space `X` is *`𝒰`-dominated* by a space `Y`, for an open cover `𝒰` of `X
 `u : C(X, Y)` and `v : C(Y, X)` with `v ∘ u` `𝒰`-homotopic to the identity of `X`.
 
 Prove **Hanner's domination theorem**: a metrizable space `X` that is `𝒰`-dominated by an ANR
-(which may depend on `𝒰`) for every open cover `𝒰` of `X` is an ANR (Hanner, the same paper;
-Sakai, *Geometric Aspects*, §6.6).
+(which may depend on `𝒰`) for every open cover `𝒰` of `X` is an ANR (Hanner, *Some theorems on
+absolute neighborhood retracts*, Theorem 7.2, for separable spaces; Sakai, *Geometric Aspects*,
+§6.6).
 
 Targets:
 
@@ -776,3 +778,5 @@ All paths are relative to the Tau Ceti repository.
 - H. Toruńczyk, *Concerning locally homotopy negligible sets and characterization of
   ℓ₂-manifolds*, Fund. Math. 101 (1978), 93–110. §2 (Definition 2.1, Theorems 2.3, 2.4) for
   Layer 5.
+- G. Warner, *Topics in Topology and Homotopy Theory*, arXiv:2007.02467, 2020 (version 2,
+  2022). §6, for the product theorem of §1.4.
