@@ -2534,7 +2534,15 @@ For `p∤level(f)`, choose a nonzero root `α` of `X²−a(p)X+ε(p)p^(k+1)`, an
 
 `L(f_α,χ⁻¹,s)=(1−βχ⁻¹(p)p⁻ˢ)L(f,χ⁻¹,s)`
 
-in the absolute-convergence half-plane and then meromorphically, and compatibility with the chosen complex embedding. The coefficient adapter and its L-series reindexing identity are defined for arbitrary `β`; the `U_p`-eigenform assertion requires the Hecke-polynomial root condition above. Prove `U_p f_α=α f_α` from the good-prime Hecke recurrence. The relation uses multiplicativity of the character and absolute summability to reindex the L-series. **Checks.** `a_α(1)=a(1)` for `p>1`; at a normalized eigenform and an actual root, `a_α(p)=α`; for the weight-two level-32 form of `y²=x³−x, a(3)=0` and `ε(3)=1`: `α=1,β=3` satisfies only the product condition and gives `a_α(3)=a(3)−β·a(1)=−3≠α`, so `f_α` is not a `U₃`-eigenform with eigenvalue 1; if `χ` has p-power conductor greater than one, its zero-extended value at p is zero and the twisted correction equals 1. Its normalization is fixed independently of any construction of a p-adic distribution. The ordinary interpretation additionally requires `α` to be a p-adic unit; the complex formula itself is defined for any nonzero refinement. Prerequisites: the native `LSeries`/`LSeriesSummable` APIs, the modular coefficient and Hecke relations already in Tau Ceti, and AL.5's finite Euler correction. Source: Rodrigues Jacinto–Williams, Appendix B, pp.207–209, together with this coefficient reindexing argument. Substituting `s=j+1` supplies exactly the second factor of `E_p(χ,j)`; the p-level interpolation expression supplies the first.
+in the absolute-convergence half-plane and then meromorphically, and compatibility with the chosen complex embedding. The coefficient adapter and its L-series reindexing identity are defined for arbitrary `β`; the `U_p`-eigenform assertion requires the Hecke-polynomial root condition above. Prove `U_p f_α=α f_α` from the good-prime Hecke recurrence. The relation uses multiplicativity of the character and absolute summability to reindex the L-series.
+
+*Needs:* §AL.5.1.1 (finite Euler corrections at critical points); Mathlib `LSeries` and
+`LSeriesSummable`; Tau Ceti's modular-form coefficient and L-function APIs, level raising, the
+good-prime Hecke recurrence and the `U_p` coefficient criterion.
+
+**Checks.** `a_α(1)=a(1)` for `p>1`; at a normalized eigenform and an actual root, `a_α(p)=α`; for the weight-two level-32 form of `y²=x³−x, a(3)=0` and `ε(3)=1`: `α=1,β=3` satisfies only the product condition and gives `a_α(3)=a(3)−β·a(1)=−3≠α`, so `f_α` is not a `U₃`-eigenform with eigenvalue 1; if `χ` has p-power conductor greater than one, its zero-extended value at p is zero and the twisted correction equals 1. Its normalization is fixed independently of any construction of a p-adic distribution. The ordinary interpretation additionally requires `α` to be a p-adic unit; the complex formula itself is defined for any nonzero refinement.
+
+Source: Rodrigues Jacinto–Williams, Appendix B, pp.207–209, together with this coefficient reindexing argument. Substituting `s=j+1` supplies exactly the second factor of `E_p(χ,j)`; the p-level interpolation expression supplies the first.
 
 ### AL.5.3 Critical-value and sign interfaces
 
