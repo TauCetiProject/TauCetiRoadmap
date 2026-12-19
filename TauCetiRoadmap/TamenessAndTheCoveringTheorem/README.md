@@ -171,7 +171,8 @@ type of the frontier.
 
 **Checks.**
 - The Whitehead manifold `W = ⋃ H_n` (nested solid tori) has `π₁(W ∖ H₀)` infinitely generated
-  (Canary's survey, §3, the amalgam `π₁(B) ∗_{π₁(∂H)} π₁(B) ∗ ⋯`), in accordance with the theorem.
+  (the argument of Canary's survey, §3, for Tucker's genus-two example, with `π₁(∂H) ≅ ℤ²`: the
+  amalgam `π₁(B) ∗_{π₁(∂H)} π₁(B) ∗ ⋯`), in accordance with the theorem.
 - For `M = int(Σ_g × [0, 1])` and `C = Σ_g × [1/3, 2/3]`, both components of `M ∖ C` have
   `π₁ ≅ π₁(Σ_g)`, finitely generated, as the theorem requires of a tame manifold.
 
@@ -214,14 +215,13 @@ Scott's compact core theorem is GeometrizationAndItsConsequences §8.2. Prove:
 
 ### 1.4 McCullough's relative core
 
-Prove McCullough's relative core theorem in the form Calegari–Gabai state it (§7, citing [Mc] =
-McCullough 1986: "`N` has a compact core `C ⊂ N₀` which is also a core of `N₀` and the restriction
-to each component `P'` of `P` is a core of `P'`"): let `M` be an irreducible 3-manifold with
-finitely generated `π₁` and `P ⊆ ∂M` a union of finitely many compact or open components of `∂M`,
-each a torus or an annulus `S¹ × ℝ` or `S¹ × [0, 1]`, each `π₁`-injective. Then `M` has a compact
-core `C` with `C ∩ P` a compact core of each component of `P` (the torus itself, or `S¹ × [s, t]` in
-an annulus). Such a `C` is a *relative core* of `(M, P)`. Route (a reconstruction of the relative
-form of Scott's argument):
+Prove McCullough's relative core theorem (McCullough 1986, in the form Calegari–Gabai use in §7,
+where they cite it as [Mc]): let `M` be an irreducible 3-manifold with finitely generated `π₁` and
+`P ⊆ ∂M` a union of finitely many compact or open components of `∂M`, each a torus or an annulus
+`S¹ × ℝ` or `S¹ × [0, 1]`, each `π₁`-injective. Then `M` has a compact core `C` with `C ∩ P` a
+compact core of each component of `P` (the torus itself, or `S¹ × [s, t]` in an annulus). Such a
+`C` is a *relative core* of `(M, P)`. Route (a reconstruction of the relative form of Scott's
+argument):
 - choose a compact core `c_Q` of each component `Q` of `P` and a compact connected `X ⊆ M` with
   `X ∩ P = ⋃ c_Q` and `π₁(X) → π₁(M)` surjective (a Scott core pushed off `∂M`, joined to each `c_Q`
   by an arc and a collar of `c_Q`);
@@ -319,8 +319,9 @@ set `W_J = ⋃ W_i` (a *standard exhaustion*). Prove:
 
 **Checks.**
 - In `ℝ³` the end reduction of a ball is the interior of a ball (trivial).
-- Nested balls `J ⊆ J'` in the Whitehead manifold have end reductions that cannot be nested
-  (Calegari–Gabai, Remark 5.24).
+- For nested balls `J ⊆ J'` in the Whitehead manifold, the end reduction `W'` of `J'` cannot in
+  general be isotoped to contain a given end reduction `W` of `J`, although `W` can be isotoped rel
+  `J` into `W'` (Calegari–Gabai, Remark 5.24, with Lemma 5.23).
 
 *Needs:* §§1.1, 1.5; GeometricTopology §8.1.
 
@@ -330,10 +331,12 @@ For `J` a finite union of pairwise disjoint closed curves, none in a 3-cell, in 
 `M`, define *end nonseparable* (some compact connected *house* `H ⊇ J` has `∂H` incompressible in
 `M ∖ J`) and `W_J = W_H` (Definition 5.14). Prove Lemmas 5.15–5.20 of Calegari–Gabai: `W_J` is well
 defined up to isotopy; the decomposition into maximal end nonseparable components and their pairwise
-disjoint end reductions (Lemmas 5.16–5.18, Corollary 5.19); and Lemma 5.20, that a sequence of
-homotopically nontrivial pairwise disjoint closed curves exiting an end of an end-manifold has,
-after passing to a subsequence and grouping finitely many curves as `γ₁`, every initial union
-`Γ_i = γ₁ ∪ ⋯ ∪ γ_i` end nonseparable.
+disjoint end reductions (Lemmas 5.16–5.18, Corollary 5.19); and Lemma 5.20: for a sequence of
+homotopically nontrivial pairwise disjoint closed curves in an end-manifold `M`, after passing to a
+subsequence and grouping finitely many curves as `γ₁`, (1) every finite subset of the curves that
+contains `γ₁` is end nonseparable, in particular every initial union `Γ_i = γ₁ ∪ ⋯ ∪ γ_i`, and (2)
+each component of `γ₁` and each `γ_i`, `i ≥ 2`, represent one class in `H₁(M; ℤ/2)`, which the
+proof of Theorem 5.21 (§2.3) uses for 2-incompressibility.
 
 **Checks.**
 - In `Σ_g × ℝ`, an essential curve in `Σ_g × {0}` and one in `Σ_g × {1}` together are end
@@ -627,7 +630,7 @@ With the definitions of the Conventions, prove:
   `γ₁, γ₂`, so `π₁(S)` injects and `U` lifts homeomorphically to the quotient by `Γ(2)`, whose ends
   are geometrically finite and flare, which no sequence of surfaces of area at most `2π` exits.
   - (a) *`f_i(κ_i)` is nontrivial in `N`* for large `i`. `κ_i` is nontrivial in `π₁(U^P) ≅ π₁(S^P)`.
-    If `f_i(κ_i)` meets `N₀`, it does so far out in `E` (the `f_i` exit), so it lies within `L/2` of
+    If `f_i(κ_i)` meets `N₀`, it meets it far out in `E` (the `f_i` exit), so it lies within `L/2` of
     a point of `N₀` far out in `E`, `d(f_i(κ_i), N ∖ U^P) → ∞`, and the coning bound (§3.4) excludes
     a null-homotopy once this distance exceeds `L/4`. The distance of the whole surface `f_i(S^P)`
     from `N ∖ U^P` does not tend to `∞` when there are rank-one cusps, which is why the curve is
@@ -762,17 +765,18 @@ GeometricConvergenceOfHyperbolicManifolds §6.1; Tau Ceti `TauCeti.UpperHalfSpac
 
 ### 4.3 Bonahon's criterion
 
-Prove Bonahon's characterization in the form Calegari–Gabai state it (§7: "Francis Bonahon showed
-that if `ε` is sufficiently small, then an end `E` of `N₀^ε` is geometrically infinite if and only
-if there exists a sequence of closed geodesics lying in `N₀^ε` and exiting `E`"; Bonahon 1986). The
-direction "exiting geodesics ⇒ geometrically infinite" is the argument of §4.2 (closed geodesics lie
-in the convex core). For the converse the route is Bonahon's (Bonahon 1986, Proposition 2.3, with
-cusps, and its proof in §2.2 there), with `ε₀` a Margulis constant and `ε < ε₀` chosen so that every
-point of `∂N₀^ε` lies at distance more than `c₁(8, ε₀) + ε₀` from `N₀^{ε₀}`:
+Prove Bonahon's characterization (Bonahon 1986; Calegari–Gabai, §7): for `ε` small enough, an end
+`E` of `N₀^ε` is geometrically infinite exactly when some sequence of closed geodesics contained in
+`N₀^ε` exits `E`. The direction "exiting geodesics ⇒ geometrically infinite" is the argument of
+§4.2 (closed geodesics lie in the convex core). For the converse the route is Bonahon's (Bonahon
+1986, Proposition 2.3, with cusps, and its proof in §2.2 there), with `ε₀` a Margulis constant and
+`ε < ε₀` chosen so that every point of `∂N₀^ε` lies at distance more than `c₁(8, ε₀) + ε₀` from
+`N₀^{ε₀}`:
 - *closed geodesics are dense in the convex core up to a constant* (Bonahon 1986, §1.2, citing his
-  thesis; Brock–Bromberg, *On the density of geometrically finite Kleinian groups*, Acta Math. 192
-  (2004), proof of Theorem 3.10, citing Bowditch): `CH(Λ)` lies in the `σ`-neighbourhood of
-  `join(Λ)`, the union of the geodesics with both endpoints in `Λ`, for a universal `σ` (in `ℍ³`
+  thesis; Brock–Bromberg, *On the density of geometrically finite Kleinian groups*,
+  arXiv:math/0212189v1, Theorem 3.7, after Bowditch, and the proof of Lemma 3.8): `CH(Λ)` lies in
+  the `σ`-neighbourhood of `join(Λ)`, the union of the geodesics with both endpoints in `Λ`, for a
+  universal `σ` (in `ℍ³`
   directly: by Carathéodory in the Klein model a point of `CH(Λ)` lies in an ideal tetrahedron with
   vertices in `Λ`, and an ideal tetrahedron lies within a uniform distance of its edges); and the
   lifts of closed geodesics are dense in `join(Λ)`, pairs of fixed points of loxodromics being dense
@@ -830,8 +834,9 @@ point of `∂N₀^ε` lies at distance more than `c₁(8, ε₀) + ε₀` from `
 **Checks.**
 - In a quasi-Fuchsian manifold every closed geodesic lies in the compact convex core, so no sequence
   exits an end, consistently with both ends being geometrically finite.
-- For the fibre group of a closed fibred `M`, the lifts of a closed geodesic of `M` under the deck
-  group exit both ends, as the criterion requires of geometrically infinite ends.
+- For the fibre group of a closed fibred `M`, the lifts of a closed geodesic of `M` homotopic into
+  the fibre are closed geodesics, and their translates under the deck group exit both ends, as the
+  criterion requires of geometrically infinite ends.
 
 *Needs:* §§3.1, 4.1–4.2; GeometricallyFiniteKleinianGroups §§1.4, 2.4, 3.2; GeometricTopology §7.3.
 
@@ -850,18 +855,17 @@ Define the asymptotic length and asymptotic tube radius of a geometrically infin
   tending to `∞` by its Corollary 2; the qualitative statement is also
   GeometricConvergenceOfHyperbolicManifolds §6.1). Meyerhoff's proof has three steps. (i) The
   theorem of his §3: if `γ` has complex length `λ = ℓ + iθ` with `k = |cosh λ − 1| = cosh ℓ − cos θ`
-  less than `√2 − 1`, Jørgensen's inequality (GeometricallyFiniteKleinianGroups §1.5) for `γ` and a
-  deck transformation `δ` carrying the axis to a nearest other lift, at complex distance `D` with
-  real part `2r`, reads `2k + k²|sinh² D| ≥ 1`, using `|tr[γ, δ] − 2| = k²|sinh² D|` and
-  `|tr²γ − 4| = 2k`; hence `cosh 2r ≥ |sinh D| ≥ √(1 − 2k)/k`, which is the formula. (ii) Its
-  corollary: the same holds with a power `γⁿ`, which has the same axis and its conjugates, in place
-  of `γ`; this is needed because `k` is not small when `θ` is near `π`, however small `ℓ` is. (iii)
-  Zagier's lemma (§4): for `0 < ℓ < π√3` there is `n ≥ 1` with
+  less than `√2 − 1`, Jørgensen's inequality (GeometricallyFiniteKleinianGroups §1.5) for `γ` and
+  its conjugate `δγδ⁻¹` by a deck transformation `δ` carrying the axis to a nearest other lift, at
+  complex distance `D` with real part `2r`, reads `2k + k²|sinh² D| ≥ 1`, using
+  `|tr[γ, δγδ⁻¹] − 2| = k²|sinh² D|` (two loxodromics with the same complex length whose axes are
+  at complex distance `D`) and `|tr²γ − 4| = 2k`; hence `cosh 2r ≥ |sinh D| ≥ √(1 − 2k)/k`, which
+  is the formula. (ii) Its corollary: the same holds with a power `γⁿ`, which has the same axis
+  and its conjugates, in place of `γ`; this is needed because `k` is not small when `θ` is near
+  `π`, however small `ℓ` is. (iii) Zagier's lemma (§4): for `0 < ℓ < π√3` there is `n ≥ 1` with
   `cosh nℓ − cos nθ ≤ cosh √(4πℓ/√3) − 1`, from the fundamental domain of the modular group, on
   which imaginary parts are at least `√3/2`; equivalently, the lattice `λℤ + 2πiℤ` of covolume `2πℓ`
-  has a nonzero element `nλ + 2πim` of modulus at most `√(4πℓ/√3)`, with `n ≠ 0`. Gabai's
-  announcement (Bull. Amer. Math. Soc. 31 (1994), arXiv:math/9410218) cites the same formula and the
-  consequence that a geodesic of length less than `0.0978` has tube radius greater than `log(3)/2`;
+  has a nonzero element `nλ + 2πim` of modulus at most `√(4πℓ/√3)`, with `n ≠ 0`;
 - *Proposition 3.2*, for parabolic free `N`: the asymptotic tube radius exceeds a quarter of the
   asymptotic length; it is `∞` when the asymptotic length is `0` (from `r(t) → ∞`); and it is at
   least `η = 0.025` uniformly (from the first statement and `r`). Route for the first statement,
@@ -875,12 +879,12 @@ Define the asymptotic length and asymptotic tube radius of a geometrically infin
   `γ_i` with a non-homotopic geodesic path of length at most `10R` between its endpoints, and the
   Gauss–Bonnet bound of Calegari–Gabai, Lemma 1.4, on a least-area annulus) gives exiting geodesics
   of tube radius greater than any `R`;
-- the consequence used in Layer 6 (Calegari–Gabai §4: "By Proposition 3.2 there exists a sequence of
-  pairwise disjoint `η`-separated simple closed geodesics"): a geometrically infinite end of a
-  parabolic free `N` has an exiting sequence of pairwise disjoint simple closed geodesics whose
-  union is `η`-separated (Conventions): a geodesic with an embedded tube of radius `η` is simple,
-  and, the geodesics being far apart as they exit, a path of length at most `η` with endpoints on
-  the union stays in one tube, where it is homotopic rel endpoints into the core.
+- the consequence used in Layer 6 (the first step of Calegari–Gabai's proof of Theorem 4.1): a
+  geometrically infinite end of a parabolic free `N` has an exiting sequence of pairwise disjoint
+  simple closed geodesics whose union is `η`-separated (Conventions): a geodesic with an embedded
+  tube of radius `η` is simple, and, the geodesics being far apart as they exit, a path of length
+  at most `η` with endpoints on the union stays in one tube, where it is homotopic rel endpoints
+  into the core.
 
 Calegari–Gabai's Proposition 3.3 (tube radius greater than `log(3)/2`) is not used (their Remark
 3.4).
@@ -937,15 +941,16 @@ totally geodesic boundary.
 - `S` cannot be homotoped off every compact set, and bounds no twisted `I`-bundle in `M'`: if `S` is
   nonseparating it meets a loop `β` with algebraic intersection one; if it separates two components
   of `Δ`, an arc `α` joining them meets `S` algebraically once; both persist under homotopy.
-- If the injectivity radius of `M'` is bounded below, Meeks–Simon–Yau in isotopy classes
-  (MinimalSurfacesInThreeManifolds §§7.4, 8.3) gives `S_t`.
-- Otherwise, perturb `g_t` outside an enormous compact region `E` to a metric `g'_t` with a flaring
-  end there (MinimalSurfacesInThreeManifolds §1.4) and a `g'_t`-minimal barrier surface near `∂E`
-  separating `M' ∖ E` from `S`, and take the globally `g'_t`-least-area surface `S'_t` inside the
-  barrier. It meets `α` or `β`, and its hyperbolic area in `E` is at most that of `S`, so by the
-  bounded diameter lemma (§3.2) its diameter in `E`, modulo the Margulis tubes, is bounded
-  independently of `E`; for `E` large `S'_t` lies in the interior of `E`, where `g'_t = g_t`, so
-  `S_t = S'_t`.
+- Meeks–Simon–Yau in isotopy classes (MinimalSurfacesInThreeManifolds §§7.4, 8.3) is stated for
+  compact mean-convex ambients (MinimalSurfacesInThreeManifolds, Conventions), and `M'` is in
+  general noncompact. So, whatever the injectivity radius of `M'`, perturb `g_t` outside an enormous
+  compact region `E` to a metric `g'_t` with a flaring end there (MinimalSurfacesInThreeManifolds
+  §1.4) and a `g'_t`-minimal barrier surface near `∂E` separating `M' ∖ E` from `S`. The compact
+  region bounded by the barrier and `∂N_{f(t)}(Δ)` is a mean-convex ambient, in which §§7.4, 8.3
+  there give the globally `g'_t`-least-area surface `S'_t` isotopic to `S`. It meets `α` or `β`,
+  and its hyperbolic area in `E` is at most that of `S`, so by the bounded diameter lemma (§3.2) its
+  diameter in `E`, modulo the Margulis tubes, is bounded independently of `E`; for `E` large `S'_t`
+  lies in the interior of `E`, where `g'_t = g_t`, so `S_t = S'_t`.
 
 **Checks.**
 - If `S` is already incompressible in `M`, `S_t` is the least-area surface of
@@ -1179,9 +1184,13 @@ end `E`: (1) genus `T_i` = genus `∂_E C`; (2) `T_i ⊆ Z_E`, exiting `E`; (3) 
     `π₁`-injective simplicial ruled surfaces of bounded `|χ|` meeting a compact set, by bounded
     diameter, Lemmas 10–12, and proper discontinuity), the annuli between pieces being matched
     because tori through curves homotopic into cusps are compressible (Lemma 17);
-  - so on a subsequence `A_i³` and `A_j³` are homotopic, incompressible and embedded in the
-    irreducible `N³`, and bound a product (Waldhausen; GeometricTopology §8.3.1), on which the
-    branched cover is injective, so `A_i` and `A_j` bound a product in `N`;
+  - so on a subsequence `A_i³` and `A_j³` are homotopic, disjoint, incompressible and embedded in
+    the irreducible `N³`, and bound a product: Waldhausen's theorem that homotopic disjoint
+    incompressible closed surfaces are isotopic and then parallel
+    (CharacteristicSubmanifoldsOfThreeManifolds §2.1, for compact manifolds) applies in a compact
+    submanifold of `N³` containing both surfaces and a homotopy between them, made irreducible by
+    adding the compact components of its complement as in §7.1. The branched cover is injective on
+    the product, so `A_i` and `A_j` bound a product in `N`;
 - *a compact set met by homotopic surfaces* (incompressible case): there is a compact `K₁ ⊆ Z` such
   that each `T_i` is homotopic within `Z` to a simplicial hyperbolic surface `T_i'` with
   `T_i'(S) ⊆ K₁`. Route: `T_i` is homotopic within `Z` to a homeomorphism `φ_i` onto `∂Z` (the
@@ -1212,7 +1221,8 @@ only his Theorem 1 is used, in the compressible case.
 - For the interior of a genus-two handlebody with a Schottky metric, `∂_E C` is compressible and
   every `T_i` satisfying (1)–(3) is compressible, the compressible case of the dichotomy.
 
-*Needs:* §§1.5, 3.1–3.4, 4.2, 7.1; GeometricTopology §§7.3, 8.1, 8.3.1.
+*Needs:* §§1.5, 3.1–3.4, 4.2, 7.1; GeometricTopology §§7.3, 8.1, 8.3.1;
+CharacteristicSubmanifoldsOfThreeManifolds §2.1.
 
 ### 7.4 The parabolic case
 
@@ -1253,21 +1263,22 @@ of `N` (§1.1); `M` is a compact core of `N` after removing a collar.
 
 ### Dependencies
 
-Layer 7 uses Layers 1–6, SuturedManifoldsAndTautFoliations §§1.2–1.3, 7.1 and
-GeometricTopology §§7.3, 8.1, 8.3.1.
+Layer 7 uses Layers 1–6, SuturedManifoldsAndTautFoliations §§1.2–1.3, 7.1,
+CharacteristicSubmanifoldsOfThreeManifolds §2.1 and GeometricTopology §§7.3, 8.1, 8.3.1.
 
 ## Layer 8: covering theorems and subgroups
 
 ### 8.1 The covering theorem
 
-Prove the covering theorem (Canary's survey, §8, the statement attributed to Thurston and Canary;
-Canary 1996): let `N̂` be a hyperbolic 3-manifold with finitely generated `π₁` covering a hyperbolic
-3-manifold `N` by a local isometry `p`. If `Ê` is a geometrically infinite end of `N̂₀`, then either
+Prove the covering theorem (Thurston and Canary; Canary's survey, §8; Canary 1996): let
+`p : N̂ → N` be a covering map of hyperbolic 3-manifolds that is a local isometry, with `π₁(N̂)`
+finitely generated, and let `Ê` be a geometrically infinite end of `N̂₀`. One of the following
+holds:
 
-- (a) `Ê` has a neighbourhood `Û` on which `p` is finite-to-one, or
-- (b) `N` has finite volume and a finite cover `N'` fibring over the circle such that, for `N_S` the
-  cover of `N'` associated to the fibre subgroup, `N̂` is finitely covered by `N_S`; if `N̂ ≠ N_S`,
-  then `N̂` is homeomorphic to the interior of a twisted `I`-bundle doubly covered by `N_S`.
+- (a) `p` is finite-to-one on some neighbourhood `Û` of `Ê`;
+- (b) `N` has finite volume, some finite cover `N'` of `N` fibres over the circle, and the cover
+  `N_S` of `N'` given by the fibre group is a finite cover of `N̂`, of degree one or two; when the
+  degree is two, `N̂` is the interior of a twisted `I`-bundle.
 
 Route: Canary 1996, §7 (the Covering Theorem there is stated for topologically tame `N̂`, which §7.5
 provides, and includes cusps), extending Thurston's argument for freely indecomposable `π₁(N̂)`
@@ -1306,8 +1317,9 @@ provides, and includes cusps), extending Thurston's argument for freely indecomp
   it preserves the peripheral structure). The homomorphism `π₁(M_φ) ≅ π₁(S) ⋊ ℤ → Γ' = ⟨G, h_jk⟩` is
   an isomorphism, since an element `y αⁿ` of the kernel would make a power of `H_jk` inner, so it
   comes from a homotopy equivalence `M_φ → N' = ℍ³/Γ'`. For closed `S`, `N'` is closed
-  (`H₃(N'; ℤ/2) ≅ ℤ/2`), the map is homotopic to a homeomorphism (Waldhausen,
-  GeometricTopology §8.3.1), and `N'` is a finite cover of `N`
+  (`H₃(N'; ℤ/2) ≅ ℤ/2`) and Haken, its `H₁` being infinite, so the map is homotopic to a
+  homeomorphism (Waldhausen's theorem for closed Haken manifolds, GeometricTopology §8.3), and `N'`
+  is a finite cover of `N`
   (`Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex`). Finally `G ⊆ π₁(N̂) ∩ Γ'`,
   and an element of `(π₁(N̂) ∩ Γ') ∖ G` has the form `y h_jkⁿ` with `n ≠ 0`, which would give
   `π₁(N̂) ∩ Γ'` finite index in `Γ'` and `N̂` finite volume; so `G = π₁(N̂) ∩ Γ'` has finite index
@@ -1355,7 +1367,7 @@ distinct because the `γ_n` exit `Ê`. The hypothesis holds:
   generated cover satisfies (a).
 
 *Needs:* §§1.4, 3.1–3.4, 4.1–4.2, 7.5; GeometricallyFiniteKleinianGroups §§3.2, 4.3;
-GeometricTopology §§7.3, 8.1, 8.3.1; Tau Ceti
+GeometricTopology §§7.3, 8.1, 8.3, 8.3.1; Tau Ceti
 `Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex`.
 
 ### 8.2 The subgroup dichotomy
@@ -1386,10 +1398,12 @@ and then `K` would have finite index in `Γ₀`, contradicting `Γ₀/K ≅ ℤ`
 
 ### 8.3 Surface subgroups
 
-Prove the surface form (Thurston, Bonahon): let `Γ` be a torsion-free cocompact Kleinian group and
-`H ≤ Γ` isomorphic to the fundamental group of a closed orientable surface of genus at least two.
-Then `H` is quasi-Fuchsian or a virtual fibre subgroup, and not both. Route: §8.2, and
-GeometricallyFiniteKleinianGroups §10.3 (for such `H`, geometrically finite is equivalent to
+Prove the surface form (`isQuasiFuchsian_xor_isVirtualFibreSubgroup`; Thurston, Bonahon): let `Γ`
+be a torsion-free cocompact Kleinian group, that is, of finite covolume and without parabolic
+elements, and `H ≤ Γ` isomorphic to the fundamental group of a closed orientable surface of genus
+`g ≥ 2` (Tau Ceti's `TauCeti.SurfaceGroup.Orientable g 0`). Then `H` is quasi-Fuchsian
+(GeometricallyFiniteKleinianGroups §10.1) or a virtual fibre subgroup, and not both. Route: §8.2,
+and GeometricallyFiniteKleinianGroups §10.3 (for such `H`, geometrically finite is equivalent to
 quasi-Fuchsian).
 
 **Checks.**
@@ -1397,7 +1411,8 @@ quasi-Fuchsian).
 - The fibre of a fibred `ℍ³/Γ` gives a virtual fibre subgroup, whose limit set is `Ĉ`, so it is not
   quasi-Fuchsian.
 
-*Needs:* §8.2; GeometricallyFiniteKleinianGroups §10.3.
+*Needs:* §8.2; GeometricallyFiniteKleinianGroups §§10.1, 10.3; Tau Ceti
+`TauCeti.SurfaceGroup.Orientable`.
 
 ### 8.4 Subgroups of geometrically finite groups of infinite covolume
 
@@ -1417,9 +1432,10 @@ being geometrically finite.
 
 ### Dependencies
 
-Layer 8 uses Layers 1, 3, 4 and 7, GeometricallyFiniteKleinianGroups §§2.4, 3.2, 4.3–4.4, 10.3,
-GeometricTopology §§7.3, 8.1, 8.3.1 and Tau Ceti
-`Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex`.
+Layer 8 uses Layers 1, 3, 4 and 7, GeometricallyFiniteKleinianGroups §§2.4, 3.2, 4.3–4.4, 10.1,
+10.3, GeometricTopology §§7.3, 8.1, 8.3, 8.3.1 and Tau Ceti
+`Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex` and
+`TauCeti.SurfaceGroup.Orientable`.
 
 ## Layer 9: analytic consequences
 
@@ -1579,7 +1595,8 @@ GeometricallyFiniteKleinianGroups §2.4; GeometricTopology §8.4.
 
 ### 10.3 The embedding theorem
 
-Prove (`exists_injective_hom_cofinite`): every finitely generated, torsion-free, freely
+Prove (`exists_injective_hom_cofinite`; the embedding that Agol's proof of Corollary 9.4 in *The
+virtual Haken conjecture* takes from Morgan 1984): every finitely generated, torsion-free, freely
 indecomposable Kleinian group `Γ` is isomorphic to a subgroup of a torsion-free Kleinian group `Δ`
 of finite covolume. Route:
 
@@ -1630,11 +1647,11 @@ KleinianGroups §§3.3, 4.4; GeometricTopology §7.1; GeometricTopologyPartII §
 Prove (`exists_grushkoDecomposition_cofinite`): for every finitely generated torsion-free Kleinian
 group `Γ` and every Grushko decomposition `D` of `Γ` (Tau Ceti `TauCeti.GrushkoDecomposition`,
 Conventions), each factor `D.factor i` and the free factor `FreeGroup (Fin D.q)` are isomorphic to
-subgroups of torsion-free Kleinian groups of finite covolume; and such a decomposition exists
-(`nonempty_grushkoDecomposition`). Route: existence is Grushko's theorem
-(FreeGroupsAndLimitGroups §4.11) for the finitely generated `Γ`. Each `D.factor i` is a subgroup of
-`Γ`, finitely generated (a free factor of a finitely generated group), freely indecomposable by the
-definition of `TauCeti.GrushkoDecomposition`, and a torsion-free Kleinian group; apply §10.3. The
+subgroups of torsion-free Kleinian groups of finite covolume. Such a decomposition exists by
+Grushko's theorem, which FreeGroupsAndLimitGroups §4.11 states for every finitely generated group
+on `TauCeti.GrushkoDecomposition`. Route: each `D.factor i` is a subgroup of `Γ`, finitely
+generated (a free factor of a finitely generated group), freely indecomposable by the definition of
+`TauCeti.GrushkoDecomposition`, and a torsion-free Kleinian group; apply §10.3. The
 free factor embeds in `Γ(2 + i)`: the limit set of the lattice `Γ(2 + i)` is `Ĉ` and pairs of
 loxodromic fixed points are dense in `Ĉ × Ĉ` (GeometricallyFiniteKleinianGroups §2.4), so there are
 `q` loxodromics with pairwise disjoint fixed-point pairs, and high powers of them generate a free
@@ -1754,11 +1771,15 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
   `Suggested.lean`.
 - `Subgroup.isCofiniteKleinian_iff_isCofiniteKleinian_and_finiteIndex`: a subgroup of finite
   covolume of a group of finite covolume has finite index (§§8.1–8.2).
+- `TauCeti.SurfaceGroup.Orientable` (`TauCeti/GroupTheory/SurfaceGroup/Basic.lean`): the closed
+  orientable surface group of genus `g` is `TauCeti.SurfaceGroup.Orientable g 0` (§8.3). Imported
+  by `Suggested.lean`.
 
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
-- `CoarseGeometryOfGroupsDictionary.limitSet`, through GeometricallyFiniteKleinianGroups'
-  `limitSet`. Imported by `Suggested.lean`.
+- §5.1 (the limit set of an action, the accumulation points of orbits): the definition that
+  GeometricallyFiniteKleinianGroups §2.1 restates for the action of a subgroup of `PSL(2, ℂ)` on
+  `Ĉ`, and that `Suggested.lean` writes out in its copy of `limitSet`.
 
 ### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
 
@@ -1769,10 +1790,12 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
   pairs), §§3.1–3.3 (convex hull, convex core, closed geodesics in the core, thick part,
   cusps), §4.3 (equivalences of geometric finiteness, compact thick part of the core), §4.4 (finite
   covolume implies geometrically finite; geometrically finite with `Λ = Ĉ` implies finite
-  covolume), §6.2 (Marden), §7.4 (measure of limit sets of geometrically finite groups), §10.3 (for
-  surface subgroups of cocompact groups, geometrically finite is equivalent to quasi-Fuchsian).
-  `Suggested.lean` copies `limitSet`, `IsConicalLimitPoint`, `IsBoundedParabolicPoint` and
-  `IsGeometricallyFinite` verbatim.
+  covolume), §6.2 (Marden), §7.4 (measure of limit sets of geometrically finite groups), §10.1
+  (quasi-Fuchsian groups), §10.3 (for surface subgroups of cocompact groups, geometrically finite
+  is equivalent to quasi-Fuchsian). `Suggested.lean` copies `limitSet`, `IsConicalLimitPoint`,
+  `IsBoundedParabolicPoint`, `IsGeometricallyFinite` and `IsQuasiFuchsian` from its
+  `Suggested.lean`, the last with the domain of discontinuity written as the complement of the
+  limit set.
 
 ### From TauCetiRoadmap.GeometricConvergenceOfHyperbolicManifolds
 
@@ -1789,8 +1812,10 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
-- Conventions (atoroidal, anannular, acylindrical, homotopically atoroidal); §2.3 (the `I`-bundle
-  theorem, product regions, homotopically atoroidal implies atoroidal), used in §§1.5, 10.2; §3.3
+- Conventions (atoroidal, anannular, acylindrical, homotopically atoroidal); §2.1 (homotopic
+  disjoint incompressible closed surfaces in a compact irreducible manifold are isotopic and
+  parallel), used in §7.3; §2.3 (the `I`-bundle theorem, product regions, homotopically atoroidal
+  implies atoroidal), used in §§1.5, 10.2; §3.3
   (the union lemma for acylindrical caps), used in §10.3; §§8.1–8.2 (excellent manifolds and Myers'
   theorem), used in §10.1.
 
@@ -1824,12 +1849,15 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 
 - GeometricTopology §1.3 (manifolds with boundary), §7.1 (hyperbolic manifolds as quotients by the
   developing map, volume of a fundamental domain), §7.3 (Margulis lemma, thick–thin), §8.1 (Dehn's
-  lemma, loop theorem), §8.2 (prime decomposition, Kneser finiteness), §8.3.1 (Waldhausen), §8.4
-  (Seifert fibred spaces).
+  lemma, loop theorem), §8.2 (prime decomposition, Kneser finiteness), §8.3 (Haken manifolds, among
+  them every compact orientable irreducible one with infinite `H₁`, and Waldhausen's theorem for
+  closed Haken manifolds), §8.3.1 (Waldhausen's theorem relative to the boundary), §8.4 (Seifert
+  fibred spaces).
 - GeometricTopologyPartII §8.2 (the translation between atoroidality notions), used in §10.3.
 - KleinianGroups §5.2 (quotient manifolds), §3.3 (torsion-free congruence subgroups), §4.4 (the
   covolume of `Γ(2 + i)`).
-- FreeGroupsAndLimitGroups §4.11 (Grushko).
+- FreeGroupsAndLimitGroups §4.11 (Grushko; the existence of a `TauCeti.GrushkoDecomposition` of
+  every finitely generated group, §4.11(3)).
 - SpecialFunctionsRankOneSymmetricSpaces §2.4 (Poisson integrals).
 - DifferentialGeometry §12.3 (the Laplace–Beltrami operator).
 
@@ -1868,7 +1896,8 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 - F. Bonahon, *Bouts des variétés hyperboliques de dimension 3*, Ann. of Math. 124 (1986), 71–158
   (Propositions 1.2, 1.3, 1.5, 2.3, Lemmas 1.10, 1.11, 2.1, 2.2).
 - J. F. Brock and K. W. Bromberg, *On the density of geometrically finite Kleinian groups*, Acta
-  Math. 192 (2004), 33–93 (the proof of Theorem 3.10).
+  Math. 192 (2004), 33–93; arXiv:math/0212189 (Theorem 3.7 and the proof of Lemma 3.8, numbering
+  of arXiv v1).
 - W. P. Thurston, *The geometry and topology of three-manifolds*, Princeton lecture notes, chapters
   8–9.
 - A. Hatcher, *On triangulations of surfaces*, Topology Appl. 40 (1991), 189–194.
@@ -1876,8 +1905,7 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
   (1987), 1038–1056 (cited as [Me] by Calegari–Gabai; the theorems of §§3–4, the corollary of §3,
   Zagier's lemma and Corollaries 1–2 of §4).
 - D. Gabai, *On the geometric and topological rigidity of hyperbolic 3-manifolds*, J. Amer. Math.
-  Soc. 10 (1997), 37–74 (cited as [G2] by Calegari–Gabai); and the announcement, Bull. Amer. Math.
-  Soc. 31 (1994), arXiv:math/9410218.
+  Soc. 10 (1997), 37–74 (cited as [G2] by Calegari–Gabai).
 - D. Richardson, *Variational problems with thin obstacles*, thesis, University of British Columbia,
   1978 (cited as [Ri] by Calegari–Gabai).
 - J. Frehse, *Two dimensional variational problems with thin obstacles*, Math. Z. 143 (1975),
@@ -1905,4 +1933,8 @@ and Hausdorff dimension of limit sets, ergodicity of the geodesic flow (Canary's
 - T. Soma, *Existence of least area planes in hyperbolic 3-space with co-compact metrics*, Topology
   45 (2006) (cited by Calegari–Gabai, Remark 1.36).
 - I. Agol, *The virtual Haken conjecture*, with an appendix by I. Agol, D. Groves and J. Manning,
-  Doc. Math. 18 (2013), 1045–1087 (Theorem 9.2, Corollary 9.4).
+  Doc. Math. 18 (2013), 1045–1087; arXiv:1204.2810 (Theorem 9.2, Corollary 9.4 and its proof,
+  numbering of arXiv v1).
+- J. W. Morgan, *On Thurston's uniformization theorem for three-dimensional manifolds*, in *The
+  Smith conjecture* (New York, 1979), Academic Press, 1984, 37–125 (cited by Agol 2013 in the
+  proof of Corollary 9.4, for the embedding of §10.3).

@@ -7,18 +7,20 @@ import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import TauCeti.GroupTheory.Coprod.FreelyIndecomposable.Basic
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
+import TauCeti.GroupTheory.SurfaceGroup.Basic
 
 /-!
 # Tameness and the covering theorem: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`,
 and these declarations are suggested forms, not a checklist. They pin topological tameness, the
-hyperbolic quotient `ℍ³/Γ` and virtual fibre subgroups, and state with
-`sorry` the tameness theorem (§7.5), the subgroup dichotomy (§8.2), the theorem on subgroups of
-geometrically finite groups of infinite covolume (§8.4), the Ahlfors measure conjecture with
-ergodicity (§9.3), and the Kleinian embedding with its Grushko form (§§10.3–10.4), using Tau
-Ceti's `TauCeti.IsFreelyIndecomposable` and `TauCeti.GrushkoDecomposition`.
+hyperbolic quotient `ℍ³/Γ` and virtual fibre subgroups, and state with `sorry` the tameness
+theorem (§7.5), the subgroup dichotomy (§8.2) and its form for surface subgroups of cocompact
+groups (§8.3), the theorem on subgroups of geometrically finite groups of infinite covolume
+(§8.4), the Ahlfors measure conjecture with ergodicity (§9.3), and the Kleinian embedding with its
+Grushko form (§§10.3–10.4), using Tau Ceti's `TauCeti.SurfaceGroup.Orientable`,
+`TauCeti.IsFreelyIndecomposable` and `TauCeti.GrushkoDecomposition`. The existence of Grushko
+decompositions is FreeGroupsAndLimitGroups' theorem (§4.11) and is not restated here.
 
 Every definition has a real body. Hyperbolic space `ℍ³` is Tau Ceti's `TauCeti.UpperHalfSpace ℂ`
 with its Möbius action, and the sphere at infinity `Ĉ = OnePoint ℂ` carries Tau Ceti's
@@ -46,17 +48,18 @@ scoped notation "ℍ³" => TauCeti.UpperHalfSpace ℂ
 
 /-! ## Copied from GeometricallyFiniteKleinianGroups
 
-The following four definitions are copied verbatim from `Suggested.lean` of the roadmap
-GeometricallyFiniteKleinianGroups (owner GeometricallyFiniteKleinianGroups, TauCetiRoadmap PR
-7236), which owns them; they are to be replaced by an import once that roadmap is merged. -/
+The following five definitions are copied from `Suggested.lean` of GeometricallyFiniteKleinianGroups
+(its §§2.1, 4.1–4.3 and 10.1), which owns them. In `IsQuasiFuchsian` the domain of discontinuity
+of that file is written out as the complement of the limit set. -/
 
 section GeometricallyFiniteKleinianGroups
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: CoarseGeometryOfGroupsDictionary's `limitSet`, the
-accumulation points in `Ĉ` of orbits in `Ĉ`, for the restricted action of `Γ`. -/
-def limitSet : Set Ĉ := CoarseGeometryOfGroupsDictionary.limitSet Γ Ĉ
+/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
+action of `Γ` on `Ĉ`. -/
+def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
 /-- 4.1 A *conical limit point*, in the convergence-group form. -/
 def IsConicalLimitPoint (ξ : Ĉ) : Prop :=
@@ -73,6 +76,14 @@ def IsBoundedParabolicPoint (ξ : Ĉ) : Prop :=
 or bounded parabolic. -/
 def IsGeometricallyFinite : Prop :=
   DiscreteTopology Γ ∧ ∀ ξ ∈ limitSet Γ, IsConicalLimitPoint Γ ξ ∨ IsBoundedParabolicPoint Γ ξ
+
+/-- 10.1 A *quasi-Fuchsian group*: a finitely generated discrete group whose limit set is a
+Jordan curve, each of whose two complementary components is preserved by every element. -/
+def IsQuasiFuchsian : Prop :=
+  DiscreteTopology Γ ∧ Group.FG Γ ∧
+    (∃ e : Circle → Ĉ, Continuous e ∧ Function.Injective e ∧ range e = limitSet Γ) ∧
+    ∀ g ∈ Γ, ∀ z ∈ (limitSet Γ)ᶜ,
+      connectedComponentIn (limitSet Γ)ᶜ (g • z) = connectedComponentIn (limitSet Γ)ᶜ z
 
 end GeometricallyFiniteKleinianGroups
 
@@ -123,6 +134,18 @@ theorem not_isGeometricallyFinite_of_isVirtualFibreSubgroup {Γ H : Subgroup PSL
     (hvf : IsVirtualFibreSubgroup Γ H) : ¬ IsGeometricallyFinite H := by
   sorry
 
+/-- 8.3 **Surface subgroups of cocompact groups** (Thurston, Bonahon): let `Γ` be a torsion-free
+Kleinian group of finite covolume without parabolic elements, that is, cocompact. A subgroup
+`H ≤ Γ` isomorphic to the fundamental group `TauCeti.SurfaceGroup.Orientable g 0` of a closed
+orientable surface of genus `g ≥ 2` is quasi-Fuchsian or a virtual fibre subgroup of `Γ`, and not
+both. -/
+theorem isQuasiFuchsian_xor_isVirtualFibreSubgroup {Γ H : Subgroup PSL(2, ℂ)} {g : ℕ}
+    (hΓ : Γ.IsTorsionFreeKleinian) (hcof : Γ.IsCofiniteKleinian)
+    (hpar : ∀ γ ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic γ) (hH : H ≤ Γ) (hg : 2 ≤ g)
+    (hS : Nonempty (H ≃* TauCeti.SurfaceGroup.Orientable g 0)) :
+    Xor (IsQuasiFuchsian H) (IsVirtualFibreSubgroup Γ H) := by
+  sorry
+
 /-- 8.4 (Thurston) A finitely generated subgroup of a geometrically finite torsion-free Kleinian
 group of infinite covolume is geometrically finite. -/
 theorem isGeometricallyFinite_of_le {Γ H : Subgroup PSL(2, ℂ)} (hΓ : Γ.IsTorsionFreeKleinian)
@@ -159,12 +182,6 @@ theorem exists_injective_hom_cofinite {Γ : Subgroup PSL(2, ℂ)} (hΓ : Γ.IsTo
     (hfg : Γ.FG) (hind : TauCeti.IsFreelyIndecomposable Γ) :
     ∃ Δ : Subgroup PSL(2, ℂ), Δ.IsTorsionFreeKleinian ∧ Δ.IsCofiniteKleinian ∧
       ∃ f : Γ →* Δ, Function.Injective f := by
-  sorry
-
-/-- 10.4 A finitely generated torsion-free Kleinian group has a Grushko decomposition
-(`TauCeti.GrushkoDecomposition`, by Grushko's theorem). -/
-theorem nonempty_grushkoDecomposition {Γ : Subgroup PSL(2, ℂ)} (hΓ : Γ.IsTorsionFreeKleinian)
-    (hfg : Γ.FG) : Nonempty (TauCeti.GrushkoDecomposition Γ) := by
   sorry
 
 /-- 10.4 For every Grushko decomposition of a finitely generated torsion-free Kleinian group, each
