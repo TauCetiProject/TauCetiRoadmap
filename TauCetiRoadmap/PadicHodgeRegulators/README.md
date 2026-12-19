@@ -374,7 +374,7 @@ Let a ∈ Z_p^×, σ_a ∈ G_∞ with χ(σ_a) = a, ε' = σ_a(ε) = ε^a. (i) T
 
 See LZ2014 Remark 4.16, p. 20.
 
-*Needs:* §0.1; PhiGammaModulesAndIwasawaCohomology §§5–6; ColemanPowerSeries Layers 1–2; LocallyAnalyticDistributions §3.3.
+*Needs:* §0.1; PhiGammaModulesAndIwasawaCohomology §§5–6; ColemanPowerSeries §§1.101, 2.29 and 2.42; LocallyAnalyticDistributions §3.3.
 
 **Checks.**
 
@@ -450,7 +450,7 @@ The local sign discrepancies just identified are recorded at their precise sourc
 
 See CC99 §II.1, ThéorèmeII.1.3, p.12; TheoremIV.2.1, pp.20–22, §IV.3, p.23, LemmaV.3.1/PropositionV.3.2, pp.26–27; Berger2003 TheoremsII.3,II.6, pp.114–117, and TheoremII.16/RemarkII.17, pp.122–123; LZ2014 §2.4, p.5, §2.6, pp.6–7, AppendixB, pp.36–40.
 
-*Needs:* §§1.2,1.4,2.1–2.3; PhiGammaModulesAndIwasawaCohomology §§5.1–5.7; ColemanPowerSeries Layers 1–2; LocalGaloisGroups Layer 7.
+*Needs:* §§1.2,1.4,2.1–2.3; PhiGammaModulesAndIwasawaCohomology §§5.1–5.7; ColemanPowerSeries §§1.101, 2.29, 2.35 and 2.42; LocalGaloisGroups Layer 7.
 
 **Checks.**
 
@@ -467,7 +467,7 @@ Replacing γ by γᵃ rescales the explicit cocycle and its logarithmic normaliz
 
 ### Dependencies
 
-Layer 1; PhiGammaModulesAndIwasawaCohomology §§5–6; ColemanPowerSeries Layers 1–2; SelmerIwasawaCohomology local Kummer and Iwasawa modules; LocalGaloisGroups Layer 7.
+Layer 1; PhiGammaModulesAndIwasawaCohomology §§5–6; ColemanPowerSeries §§1.101, 2.29, 2.35 and 2.42; SelmerIwasawaCohomology local Kummer and Iwasawa modules; LocalGaloisGroups Layer 7.
 
 ## Layer 3: local logarithms and dilogarithms
 
@@ -1744,7 +1744,7 @@ Let V=E(1), d=t⁻¹v₁ and let u be an actual principal norm-compatible unit s
 
 See LZ2014 Section6.4.2 diagram and text, pp.28-29.
 
-*Needs:* §§2.4,8.7–8.8; ColemanPowerSeries Layers 1–2; LocallyAnalyticDistributions §§1.4–1.5,3.3.
+*Needs:* §§2.4,8.7–8.8; ColemanPowerSeries §3.47 (the coefficient-extended principal sequence); LocallyAnalyticDistributions §§1.4–1.5,3.3.
 
 **Checks.**
 
@@ -1780,7 +1780,7 @@ On a one-dimensional D with φ=2, the quadratic relation with a=−5 and b=6 giv
 
 ### Dependencies
 
-Layers 0–2; PhiGammaModulesAndIwasawaCohomology §§5–6; PadicMeasuresIwasawaAlgebras §§1.7,2.1–2.6,4.3–4.5 for bounded coefficients; LocallyAnalyticDistributions §§1.4–1.5,2.1,2.3,3.3 for distributions and unbounded Mellin; NoncommutativeAndEquivariantIwasawa §F.3 local duality; ColemanPowerSeries Layers 1–2.
+Layers 0–2; PhiGammaModulesAndIwasawaCohomology §§5–6; PadicMeasuresIwasawaAlgebras §§1.7,2.1–2.6,4.3–4.5 for bounded coefficients; LocallyAnalyticDistributions §§1.4–1.5,2.1,2.3,3.3 for distributions and unbounded Mellin; NoncommutativeAndEquivariantIwasawa §F.3 local duality; ColemanPowerSeries §3.47 (the coefficient-extended principal sequence).
 
 ## Layer 9: Coleman images and de Rham interpolation
 
@@ -2482,7 +2482,7 @@ SelmerIwasawaCohomology §4.7 supplies the small-weight crystalline realization;
 
 ### From TauCetiRoadmap.PhiGammaModulesAndIwasawaCohomology and the distribution suppliers
 
-From PhiGammaModulesAndIwasawaCohomology §§5–6, consume the integral D(T)^ψ=1 ≃ H¹_Iw(T), its normalization, Herr cocycles, exact twist and coefficient squares, the Wach lattice and a good basis. ColemanPowerSeries Layers 1–2 supplies norm-compatible units, their Coleman series, the norm operator and the logarithmic derivative. PadicMeasuresIwasawaAlgebras §§1.7,2.1–2.6,3.1–3.3,4.3–4.5 supplies Λ, finite-character idempotents, bounded Amice transforms and Weierstrass preparation. LocallyAnalyticDistributions §§1.1,1.4–1.5 supplies unbounded Amice, convolution, ∂ and its ψ-zero inverse; §§2.1,2.3 supplies order-r growth and locally algebraic determination. Its §3.3 supplies the unbounded Mellin Fréchet isomorphism with ℋ, bounded-measure criterion, character evaluation, convolution, generator change, weight differentiation, twists, pushforward and finite coefficient extension. Logarithmic factors above use these exact conventions.
+From PhiGammaModulesAndIwasawaCohomology §§5–6, consume the integral D(T)^ψ=1 ≃ H¹_Iw(T), its normalization, Herr cocycles, exact twist and coefficient squares, the Wach lattice and a good basis. ColemanPowerSeries §§1.101, 2.29, 2.35 and 2.42 supply the norm-compatible units and their Coleman series, the logarithmic derivative, norm-fixedness of the cyclotomic unit series and equivariance. Its §3.47 supplies the coefficient-extended principal sequence with its moment cokernel. PadicMeasuresIwasawaAlgebras §§1.7,2.1–2.6,3.1–3.3,4.3–4.5 supplies Λ, finite-character idempotents, bounded Amice transforms and Weierstrass preparation. LocallyAnalyticDistributions §§1.1,1.4–1.5 supplies unbounded Amice, convolution, ∂ and its ψ-zero inverse; §§2.1,2.3 supplies order-r growth and locally algebraic determination. Its §3.3 supplies the unbounded Mellin Fréchet isomorphism with ℋ, bounded-measure criterion, character evaluation, convolution, generator change, weight differentiation, twists, pushforward and finite coefficient extension. Logarithmic factors above use these exact conventions.
 
 For §9.30a, consume the following from PhiGammaModulesAndIwasawaCohomology: from §§3.1–3.2, the signed Herr complexes C_(φ,γ) and C_(ψ,γ), with `d0(x) = ((phi-1)x, (gamma-1)x)`, and the φ/ψ comparison (id,(−ψ,id),−ψ); from §3.4, the rational finite-torsion-convention comparison; from §3.4a, the field Herr–Galois comparison, Euler characteristic and duality; from §§1.6 and 3.9, the equivariant B-pair realization and the comparison of its cohomology with arithmetic Herr cohomology, preserving tensor cups, restriction and trace; from §5.3, the cyclotomic deformation and its specialization at η, which lands in M(η⁻¹). From PadicHodgeTheory §4.2, consume the localization maps ι_n on the Robba ring and their coefficientwise extension to finite free modules. From §4.5, consume the labelled positive de Rham realization W⁺_dR and D⁺_dR=Fil⁰D_dR and the coordinate adapter (degree-one swap, degree-two negation) for the supplied comparison. Require the equivariant comparison of PhiGammaModulesAndIwasawaCohomology §§1.6 and 3.9 on D, D[1/t], D⁺_dif(D) and D_dif(D), compatible with the localization and positive-period exact sequences and their connecting maps; on étale objects it agrees with the representation comparison (Nakamura2014 Theorem 2.21, p.27). From §5.2, consume Berger's modification and its equivalence between filtered (φ,N,G_K)-modules with finite descent and the Robba (φ,Γ)-modules whose connection is locally trivial, which are the de Rham ones.
 
