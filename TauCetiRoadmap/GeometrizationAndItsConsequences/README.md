@@ -1321,16 +1321,15 @@ GeometricTopology §§3.3, 8.2.
   form (§§5.2–5.3), geometrization of JSJ pieces (§§3.4, 4.1), and residual finiteness (§7.4).
 - **TopologicalQuantumFieldTheories**: residual finiteness of compact
   3-manifold groups, §7.4 (its §11.1), and the Haken case (its §11.4).
-- **SuturedManifoldsAndTautFoliations**: closed atoroidal Haken
-  manifolds that are not Seifert fibred are hyperbolic for their given smooth structure, §3.5 (its
-  §9.6, for Yazdi's manifolds).
 - **TamenessAndTheCoveringTheorem**: §4.2 for the hyperbolic structure on the Kleinian embedding
   manifold, §5.2 for the acylindrical manifolds `N_g` with totally geodesic boundary, and §8.2 for
   Scott's core theorem.
 
-§3.4 also discharges the hypothesis `TauCeti.GeometrizationConjecture` that SeifertFiberedSpaces
-§§5.4 and 6.2 and GeometricTopologyPartII §8.4 take, and proves the geometrization target of
-GeometricTopology §8.6. Those three roadmaps supply this one and do not consume it.
+§3.4 also proves the statement `TauCeti.GeometrizationConjecture`, which SeifertFiberedSpaces §§5.4
+and 6.2 and GeometricTopologyPartII §8.4 take as a hypothesis and SuturedManifoldsAndTautFoliations
+§9.6 uses through GeometricTopology §8.6, and so proves the geometrization target of
+GeometricTopology §8.6. None of these roadmaps takes a section of this one; SeifertFiberedSpaces,
+GeometricTopologyPartII and GeometricTopology supply it.
 
 ## Scope and ownership
 
