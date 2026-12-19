@@ -265,12 +265,17 @@ Build the combinatorics, over a fixed level `ℓ`:
   For `f = ∏_m (X − Q_m)` with the `Q_m ∈ k` (units in the non-degenerate case), `H^f_n` has a
   cellular basis `m_(𝔰𝔱)` in the sense of `TauCeti.CellularBasis`, over every commutative ring, with
   cells the `ℓ`-multipartitions of `n` ordered by dominance, the more dominant cells lower (the order
-  dual of `Multipartition ℓ n`, as for `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`), `M λ` the
-  standard `λ`-tableaux, and the anti-involution `*` of §0.3 (fixing every `s_r` and `x_r` in the
-  degenerate case). The cell module for `λ` is the **Specht module** `S(λ)`, free of rank
-  the number of standard `λ`-tableaux. At `ℓ = 1` the cellular basis is Tau Ceti's
-  `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` transported along the level-one isomorphism of
-  §0.3.
+  dual of `Multipartition ℓ n`), `M λ` the standard `λ`-tableaux, and the anti-involution `*` of
+  §0.3 (fixing every `s_r` and `x_r` in the degenerate case). The cell module for `λ` is the
+  **Specht module** `S(λ)`, free of rank the number of standard `λ`-tableaux. At `ℓ = 1` the cells
+  and index sets are those of Murphy's basis, Tau Ceti's
+  `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`, transported along the level-one isomorphism of
+  §0.3; but that cell datum orders the cells by the order dual of the
+  lexicographic order of partitions (`TauCeti.PartitionLex.partitionLinearOrder`), which refines
+  dominance. A cell datum for dominance is the stronger statement, since the cellular axiom then
+  works modulo a smaller span of lower cells (strictly smaller from `n = 6` on, where `(4,1,1)` and
+  `(3,3)` are incomparable for dominance), so it does not follow by transport, and the case `ℓ = 1`
+  is proved here with the others.
 - **Triangularity** (James–Mathas, as reviewed in DM §2; AMR Lemma 6.6). In `S(λ)`, with the basis
   indexed by standard tableaux ordered by dominance of tableaux, `X_r` (resp. `x_r`) acts
   triangularly with diagonal entries `res_𝔱(r)`: the family `X_r` is a Jucys–Murphy family for the
@@ -524,10 +529,15 @@ blocks `R^Λ_α` are graded cellular (HM Corollary 5.12).
   introduction of BKW states the degenerate analogue without proof, with the standard bases of AMR
   §6 in place of DJM's, and its proof is written out here in parallel). Over a field, the Specht
   module `S(λ)` of §0.4 for the multicharge parameters, restricted to the block `H^Λ_α` and
-  transported through §1.3, has a grading such that its standard basis vectors `v^𝔱` (BKW Theorem
-  4.2, the DJM basis) are homogeneous of degree `deg 𝔱`, making it a graded `R^Λ_α`-module, the
-  **graded Specht module** `S(λ)`, with `e(𝐢)v^𝔱 = δ_(𝐢, 𝐢^𝔱) v^𝔱` (`𝐢^𝔱` the residue sequence). Its
-  graded dimension is `Σ_𝔱 q^(deg 𝔱)`.
+  transported through §1.3, has a grading such that the vectors `v^𝔱 = ψ_(w_𝔱) z_λ` are homogeneous
+  of degree `deg 𝔱` (BKW (4.2) and Corollary 4.6: `𝔱^λ` is the initial tableau, `z_λ` the image of
+  `m_(𝔱^λ𝔱^λ)`, which generates `S(λ)`, `w_𝔱` the permutation with `𝔱 = w_𝔱 𝔱^λ`, and `ψ_(w_𝔱)` is
+  taken along a chosen reduced word of it; the `v^𝔱`, `𝔱` standard, form a basis triangular to the
+  standard basis `z_𝔱 = T_(w_𝔱) z_λ` of BKW Theorem 4.2, by BKW Proposition 4.5). The vectors
+  depend on the reduced words, the grading does not (BKW Theorem 4.10 (i)). This makes it a graded
+  `R^Λ_α`-module, the
+  **graded Specht module** `S(λ)`, with `e(𝐢)v^𝔱 = δ_(𝐢, 𝐢^𝔱) v^𝔱` (`𝐢^𝔱` the residue sequence; BKW
+  Lemma 4.4 and Theorem 4.10 (ii)). Its graded dimension is `Σ_𝔱 q^(deg 𝔱)`.
 - **Graded branching** (BKW Theorem 4.11). The restriction of `S(μ)` to `H^Λ_(n−1)` along the
   degree-preserving embedding `H^Λ_(n−1) → H^Λ_n` has a filtration `0 = V₀ ⊂ ⋯ ⊂ V_b = S(μ)` with
   `V_m/V_(m−1) ≅ S(μ_(A_m))⟨d_(A_m)(μ)⟩`, where `A_1, …, A_b` are the removable nodes of `μ` from bottom
@@ -543,7 +553,12 @@ blocks `R^Λ_α` are graded cellular (HM Corollary 5.12).
 `deg = 1`. For `λ = (1,1)` the residue sequence is also `(0, 1)`, and no addable or removable
 `1`-node lies below `(2,1)`, so `deg = 0`. In both cases `deg + codeg = def(α₀ + α₁) = 1`. The
 weight `Λ₀ − α₀ − α₁` of `V(Λ₀)` for `A₁^(1)` is one-dimensional, so `S((2))` and `S((1,1))` are
-one-dimensional, and they differ by the shift `⟨1⟩`.
+one-dimensional, and they differ by the shift `⟨1⟩`. The standard basis is not the homogeneous one.
+Write `ξ` for the Hecke parameter (the `q` of Layers 0–1) and take `ℓ = 1`, `k₁ = 0`, `ξ² ≠ 1`,
+`λ = (2,1)` and `𝔰` the tableau with rows `1 3` and `2`. Then `z_𝔰 = T₂z_λ`, and
+`X₂z_λ = ξz_λ`, `X₃z_λ = ξ⁻¹z_λ` (BKW Lemma 4.1) with `X₃T₂ = T₂X₂ + (ξ − 1)X₃` (Conventions) give
+`X₃z_𝔰 = ξz_𝔰 + (1 − ξ⁻¹)z_λ`. So `z_𝔰` lies in no generalized eigenspace of `X₃` and
+`e(0, −1, 1)z_𝔰 ≠ z_𝔰`, while `v^𝔰 = ψ₂z_λ` lies in `e(0, −1, 1)S(λ)`.
 
 ### 2.4 Graded simple modules and graded decomposition numbers
 
@@ -623,9 +638,10 @@ addable and removable `i`-nodes from row-above to row-below, cancel adjacent pai
 strictly isomorphic to `B(Λ)` of KacMoodyPartII §3.2, by Joseph's uniqueness of closed families
 (KacMoodyPartII §4.1): the multipartition crystal of `Λ + Λ′` (multicharges concatenated) is the
 tensor product, under Kashiwara's tensor rule (KacMoodyPartII Conventions), of those of `Λ` and
-`Λ′` in one of the two orders, which the proof determines from the row-above order of GDN §3.4
-across components and from the fact that Kashiwara's rule cancels `+−` pairs where GDN's cancels
-`−+` pairs. Either order makes the family `RPar(Λ)` (with weights shifted along the null root in
+`Λ′` in one of the two orders, which the proof determines from the row-above order of GDN §3.6
+across components (stacked as in GDN §3.4) and from the fact that Kashiwara's rule cancels `+−`
+pairs where GDN's cancels `−+` pairs. Either order makes the family `RPar(Λ)` (with weights
+shifted along the null root in
 affine type) closed, and it is seminormal by construction. Count: `|RPar_α(Λ)| = dim V(Λ)_(Λ−α)`. For level one this
 is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of size `n` are the
 `e`-restricted partitions of SymmetricGroupBlocks Conventions when `e = p`.
@@ -665,8 +681,9 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   `{G_Λ(b)}` of the weight space injectively into the basis `{Y_λ}`, hence onto it. The labels are not matched here; §4.1 matches them.
 - A **compatible bar involution** `x ↦ x‾` on `F(Λ)` with `M_λ‾ ∈ M_λ + Σ_(μ≺λ) 𝒜 M_μ` for a partial
   order refined by the lexicographic order (GDN Hypothesis 3.7). For `e = 0`, the tensor product
-  bar involution built from Lusztig's quasi-R-matrix (GDN §3.7, citing Lusztig's book §27.3 and
-  §24.1, and Brundan–Kleshchev, *Hecke–Clifford superalgebras* §2.3, for the triangularity); for
+  bar involution built from Lusztig's quasi-R-matrix (GDN §3.9, after Hypothesis 3.7, citing
+  Lusztig's book §27.3 and §24.1, and Brundan–Kleshchev, *The degenerate analogue of Ariki's
+  categorification theorem* §2.3, for the triangularity); for
   `e > 0`, the bar involution of GDN Theorem 3.26, constructed from Uglov's twisted Fock space and
   Yvonne's stability theorem (GDN §§3.11–3.12, Proposition 3.24). The dual canonical basis `L_λ` of `F(Λ)`
   (GDN §3.9) and `π(L_λ) = D_λ` for `λ ∈ RPar`, `0` otherwise (GDN Proposition 3.8).
@@ -674,7 +691,7 @@ is the crystal of `e`-restricted partitions (Misra–Miwa), whose elements of si
   `d_(λμ) = 0` unless `λ ⪯ μ`, and `d_(λμ) ∈ qℤ[q]` for `λ ≺ μ` (GDN Theorem 3.9); for `λ ∉ RPar`, `S_λ`
   is a `qℤ[q]`-combination of `S_μ`, `μ ∈ RPar`, `μ ≺ λ`.
 
-*Needs:* §§3.1–3.3; KacMoodyPartII §1.4, §§5.3, 5.5; GeometricKLRAlgebras §3.6; QuantumEnvelopingAlgebras
+*Needs:* §§3.1–3.3; KacMoodyPartII §§1.4, 5.3 and 5.5; GeometricKLRAlgebras §3.6; QuantumEnvelopingAlgebras
 §1.2 (comultiplication).
 
 **Checks.** `ℓ = 1`, `e = 2`, `α = α₀ + α₁`, `def(α) = 1`. From §3.2 and §4.2,
@@ -914,14 +931,17 @@ does not consume this roadmap.
   Proposition 3.18, Theorem 3.19, Corollary 3.20, Remark 3.21.
 - J. Brundan, A. Kleshchev and W. Wang, *Graded Specht modules*, J. reine angew. Math. 655 (2011),
   61–87, arXiv:0901.0218. Introduction (the degenerate case), §2.4 (equation (2.6)), §3.5,
-  Lemmas 3.11–3.12, Theorem 4.2, Theorem 4.10 (Main Theorem), Theorem 4.11.
+  Lemmas 3.11–3.12, Theorem 4.2, equation (4.2), Lemma 4.4, Proposition 4.5, Corollary 4.6,
+  Theorem 4.10 (Main Theorem), Theorem 4.11.
 - J. Brundan and A. Kleshchev, *Graded decomposition numbers for cyclotomic Hecke algebras*, Adv.
-  Math. 222 (2009), 1883–1942, arXiv:0901.4450. §3.6 (Fock space), §3.7 (crystals, dual canonical
-  basis), Hypothesis 3.7, Proposition 3.8, Theorem 3.9, Remark 3.10, Proposition 3.24, Theorem 3.26,
-  Theorem 4.1, §4.4, Theorems 4.9, 4.11, 4.12, 4.18, 4.20, Theorem 5.1 (Ariki), Corollary 5.2,
+  Math. 222 (2009), 1883–1942, arXiv:0901.4450. §3.6 (Fock space, row-above), §3.7 (crystals), §3.8
+  (the dual canonical basis), §3.9 (Hypothesis 3.7, the bar involution for `e = 0`), Proposition 3.8,
+  Theorem 3.9, Remark 3.10, §§3.11–3.12 (twisted Fock space, the bar involution for `e > 0`),
+  Proposition 3.24, Theorem 3.26, Theorem 4.1, §4.4, Theorems 4.9, 4.11, 4.12, Proposition 4.16,
+  Theorems 4.18, 4.20, Theorem 5.1 (Ariki), Corollary 5.2,
   Theorem 5.6, Theorem 5.9, Theorem 5.10, Corollary 5.11, Theorems 5.13, 5.14, Corollary 5.15,
-  Lemma 5.16, Theorem 5.17, Theorem 5.19; §2.2 (Lemmas 2.1–2.3), Corollary 2.6; §3.3 (the defect),
-  §3.10 (quasi-canonical basis), Lemma 3.12.
+  Lemma 5.16, Theorem 5.17, Theorem 5.19; §2.2 (Lemmas 2.1–2.3), Corollary 2.6; §3.1 (the quantum
+  group), §3.3 (the defect), §3.4 (multipartitions), §3.10 (quasi-canonical basis), Lemma 3.12.
 - M. Varagnolo and E. Vasserot, *Canonical bases and KLR-algebras*, J. reine angew. Math. 659
   (2011), 67–100, arXiv:0901.3992. §3.3 (the parameters `Q`).
 - R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, Algebra Colloq. 19 (2012), 359–410,
@@ -948,3 +968,6 @@ does not consume this roadmap.
   36 (1996), 789–808. Theorem 4.4 (cited through GDN Theorem 5.1).
 - J. Brundan and A. Kleshchev, *Schur–Weyl duality for higher levels*, Selecta Math. 14 (2008),
   1–57. Lemma 3.5 (cited through Brundan, *Centers*, §3).
+- J. Brundan and A. Kleshchev, *The degenerate analogue of Ariki's categorification theorem*,
+  Math. Z. 266 (2010), 877–919, arXiv:0901.0057. §2.3 (the bar involution on the Fock space for
+  `e = 0`, built from Lusztig's quasi-R-matrix, and its triangularity).
