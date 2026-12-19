@@ -32,9 +32,9 @@ The roadmap consumes Tau Ceti's Brauer algebra `TauCeti.BrauerAlgebra`, its symp
 isotopy; [QuantumGroupsAtRootsOfUnity](../QuantumGroupsAtRootsOfUnity/README.md) and
 [QuantumEnvelopingAlgebras](../QuantumEnvelopingAlgebras/README.md) for `U_q(sp₂ₘ)`, its
 integral and modified forms, canonical bases, tilting modules and the comparison at `q = 1`;
-and [SchurWeyl](../RepresentationTheory/SchurWeyl/README.md) for Brauer's relations and
-generators (§9.1), whose §9.3 has the commutant of the symplectic group `Sp₂ₘ(K)` over infinite
-fields, the group form of the `q = 1` statement here.
+and [SchurWeyl](../RepresentationTheory/SchurWeyl/README.md) for the relations between two
+cup-caps in Brauer's algebra (§9.1), consumed in Layer 4; its §9.3 owns the commutant of the
+symplectic group `Sp₂ₘ(K)` over infinite fields, the group form of the `q = 1` statement here.
 
 Layer 0 is the ring `Λ` and its specializations. Layer 1 presents `BW_n(S)`. Layer 2 builds the
 Kauffman tangle algebra and the Dubrovnik invariant. Layer 3 proves the Morton–Wassermann basis
@@ -310,26 +310,44 @@ Let `S` be a commutative `Λ`-algebra with `λ = 1` and `z = 0`. Prove that `g_i
 (`BMWAlgebra.exists_algEquiv_brauerAlgebra`). At these parameters the relations of 1.1 are
 Brauer's: `g_i² = 1`, the Coxeter relations, `g_ie_i = e_ig_i = e_i`, `e_ig_{i±1}e_i = e_i`,
 `e_i² = δe_i`, `e_ie_{i±1}e_i = e_i`, `g_ig_{i±1}e_i = e_{i±1}e_i`, `e_ig_{i±1}g_i = e_ie_{i±1}`
-and distant commutation. That the `s_i` and `e_i` of the Brauer algebra satisfy the relations of
-SchurWeyl §9.1's generator presentation and generate it is SchurWeyl §9.1 (the generation is
-`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`). The three relations above
-that its list does not contain come from Tau Ceti's diagram identities, which hold for any points
-`a ≠ b` and `c`, so for both signs in `i ± 1`, and close no loop in these stacks:
-`e_is_{i±1}e_i = e_i` is `TauCeti.composeDiagram_capCup_permToBrauer_swap_capCup`;
-`s_is_{i±1}e_i = e_{i±1}e_i` is `TauCeti.composeDiagram_permToBrauer_swap_capCup_capCup`
-(`s_ie_{i±1}e_i = s_{i±1}e_i`) multiplied on the left by `s_i`; and
-`e_is_{i±1}s_i = e_ie_{i±1}` is its mirror `TauCeti.composeDiagram_capCup_capCup_permToBrauer_swap`
-(`e_ie_{i±1}s_i = e_is_{i±1}`) multiplied on the right by `s_i`. The map is surjective by that
-generation, and both sides are free of rank `(2n − 1)!!` (3.3 and
-`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`), so it is bijective. Deduce the universal
-property of `TauCeti.BrauerAlgebra` by Brauer's generators and the relations listed above, and
-that the diagram basis is the image of the Morton–Wassermann basis (Theorem 4.3).
+and distant commutation. No diagram computation is done here: the relations among the `s_i`
+and `e_i` come from the library and from SchurWeyl. Those with at most one cup-cap are Tau
+Ceti's: `s_i² = 1`, the Coxeter relations and the distant commutation of the `s_i` because
+`TauCeti.BrauerAlgebra.ofPerm` is an algebra map;
+`e_i² = δe_i` (`TauCeti.BrauerAlgebra.of_capCup_mul_of_capCup`); `s_ie_i = e_is_i = e_i`
+(`TauCeti.BrauerAlgebra.of_permToBrauer_swap_mul_of_capCup`,
+`TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`); and `s_ie_j = e_js_i` at distance,
+by `TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`, since `s_i`
+fixes both points of `e_j`. The relations between two cup-caps, `e_ie_j = e_je_i` at distance,
+`e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i` and `e_ie_{i+1}s_i = e_is_{i+1}`, are
+SchurWeyl §9.1. The forms that 1.1 needs follow by algebra in the Brauer algebra. Multiplying
+`s_ie_{i+1}e_i = s_{i+1}e_i` on the right by `e_{i+1}` gives `s_{i+1}e_ie_{i+1} = s_ie_{i+1}`,
+and multiplying `e_ie_{i+1}s_i = e_is_{i+1}` on the left by `e_{i+1}` gives
+`e_{i+1}e_is_{i+1} = e_{i+1}s_i`, so both relations hold for `i ± 1`. Then
+`s_is_{i±1}e_i = s_i² e_{i±1}e_i = e_{i±1}e_i`,
+`e_is_{i±1}e_i = e_is_ie_{i±1}e_i = e_ie_{i±1}e_i = e_i` and
+`e_is_{i±1}s_i = e_ie_{i±1}s_i² = e_ie_{i±1}`. So `g_i ↦ s_i`, `e_i ↦ e_i` respects `Rel` and
+the universal property of 1.1 gives the algebra map. It is surjective by
+`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer` (the permutation diagrams
+and one cup-cap generate, and the permutation diagrams are products of the `s_i`), and both sides
+are free of rank `(2n − 1)!!` (3.3 and `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`), so it
+is bijective. Deduce the universal property of `TauCeti.BrauerAlgebra` by Brauer's generators and
+the relations listed above, and that the diagram basis is the image of the Morton–Wassermann
+basis (Theorem 4.3).
 
 *Needs:* 1.1, 3.3; SchurWeyl §9.1; Tau Ceti `TauCeti.BrauerAlgebra`,
+`TauCeti.BrauerAlgebra.ofPerm`, `TauCeti.BrauerAlgebra.of_capCup_mul_of_capCup`,
+`TauCeti.BrauerAlgebra.of_permToBrauer_swap_mul_of_capCup`,
+`TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`,
+`TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`,
 `TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`,
-`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`, `TauCeti.BrauerAlgebra.basis`, and the
-identities of `TauCeti.Combinatorics.Brauer.Generator` and `TauCeti.Combinatorics.Brauer.Relations`
-named above with their middle loop counts.
+`TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`, `TauCeti.BrauerAlgebra.basis`.
+
+**Checks.**
+
+- `n = 3`: `e_1s_2e_1` stacks to `e_1` with no closed loop, so its coefficient is `1`,
+  matching `e_1g_2e_1 = λ⁻¹e_1` at `λ = 1`; the derivation above gives the same from
+  `e_1s_1 = e_1` and `e_1e_2e_1 = e_1`.
 
 ### 4.2 The sign-twisted specialization
 
@@ -440,7 +458,7 @@ Construct Kashiwara's quantized coordinate algebra `A_q^ℤ(sp₂ₘ)` and its u
 quantized coordinate algebra `Ã^{sy}_A(2m)` obtained from the coalgebras of 7.1 (Hu §3), and
 prove Hu's Theorem 4.18: the comparison map `ι_A` identifies `Ã^{sy}_A(2m)` with `A_q^ℤ(sp₂ₘ)`,
 compatibly with the filtrations by degree and with the pairings with `U̇`. Deduce Hu's
-**Theorem 1.4** (its proof follows Theorem 4.18 in Hu §4, through his Lemma 2.3, which reduces
+Theorem 1.4 (its proof follows Theorem 4.18 in Hu §4, through his Lemma 2.3, which reduces
 the statement to the modified form): for every commutative `A`-algebra `K`, the image of
 `U_K(sp₂ₘ)` in `End_K(V_K^{⊗n})` is `End_{BW_n(K)_m}(V_K^{⊗n})`.
 
@@ -460,8 +478,8 @@ with `A`-free quotient. For a finite saturated set `π` of dominant weights (eve
 weight below a weight of `π` lies in `π`), define Doty's generalized `q`-Schur algebra `S_A(π)` as the
 quotient of `U̇_A` by the `A`-span of the `Ḃ[λ]` with `λ ∉ π` (Doty §5.1, as used in the proof of
 Hu's Corollary 4.20), and `S_K(π) = S_A(π) ⊗_A K`. Prove Hu's
-**Corollary 4.20**, that the kernel of `U̇_A → S^{sy}_A(2m, n)` is spanned by the canonical basis
-elements it contains, with explicit labels, and **Corollary 1.7**: `S^{sy}_K(2m, n) ≅ S_K(π)`
+Corollary 4.20, that the kernel of `U̇_A → S^{sy}_A(2m, n)` is spanned by the canonical basis
+elements it contains, with explicit labels, and Corollary 1.7: `S^{sy}_K(2m, n) ≅ S_K(π)`
 for `π` the dominant weights of `V^{⊗n}` and every commutative `A`-algebra `K` (both from
 Theorem 1.4 and a dimension count over fields, as in the proof of Corollary 4.20).
 
@@ -469,7 +487,7 @@ Theorem 1.4 and a dimension count over fields, as in the proof of Corollary 4.20
 
 ### 7.4 The commutant of `U_K`
 
-Prove Hu's **Theorem 1.5**: for every commutative `A`-algebra `K`, the image of `BW_n(K)_m` in
+Prove Hu's Theorem 1.5: for every commutative `A`-algebra `K`, the image of `BW_n(K)_m` in
 `End_K(V_K^{⊗n})` is `End_{U_K(sp₂ₘ)}(V_K^{⊗n})`. First the base change of the commutant: over a
 field `K`, `V_K^{⊗n}` is a tilting module for `S^{sy}_K(2m, n)`, and with 7.1, 7.2 and the
 base-change lemma for homomorphisms between tilting lattices of an integral quasi-hereditary algebra
@@ -495,10 +513,11 @@ Let `K` be a commutative ring, an `A`-algebra by `q ↦ 1`. Through 4.2, `BW_n(K
 intertwines the action of 6.1 at `q = 1`, transported along 4.2, with
 `TauCeti.brauerActionSymp K m n`: at `q = 1`, `β′` is the flip, which is the action of `−s_i` under
 the sign-twisted permutation action, and `γ′` is the cap with `Matrix.J` followed by the cup with
-`−Matrix.J`. Deduce Hu's **Corollary 1.6** for every commutative ring `K`: the image of the
+`−Matrix.J`. Deduce Hu's Corollary 1.6 for every commutative ring `K`: the image of the
 hyperalgebra `U_K(sp₂ₘ)` (QuantumEnvelopingAlgebras 3.3, the Kostant form) is the commutant of
 `B_n(−2m)`, and the image of `B_n(−2m)` under `TauCeti.brauerActionSymp` is the commutant of
-`U_K(sp₂ₘ)`.
+`U_K(sp₂ₘ)`. The commutant of the group `Matrix.symplecticGroup (Fin m) K` over an infinite field
+`K` is SchurWeyl §9.3's symplectic first fundamental theorem and is not stated here.
 
 *Needs:* 7.2, 7.4, 4.2; QuantumEnvelopingAlgebras 3.3; Tau Ceti `TauCeti.brauerActionSymp`,
 `TauCeti.BrauerDiagram.symplecticActionMatrix`, `TauCeti.symplecticPermTensorAction`,
@@ -558,7 +577,7 @@ Not in this roadmap:
 
 | Supplier or neighbour | Boundary |
 | --- | --- |
-| Tau Ceti `TauCeti.BrauerAlgebra`, `TauCeti.brauerActionSymp` | Consumed. Layer 4 adds the universal property of Brauer's presentation; the diagram identities it uses are Tau Ceti's. |
+| Tau Ceti `TauCeti.BrauerAlgebra`, `TauCeti.brauerActionSymp` | Consumed. Layer 4 adds the universal property of Brauer's presentation, proved from the Morton–Wassermann rank; the relations it uses are Tau Ceti's and SchurWeyl §9.1's. |
 | Tau Ceti `TauCeti.TypeAHeckeAlgebra`, `TauCeti.CellularBasis` | Consumed in Layers 1.2 and 5, with cell modules and base change of cellular bases. |
 | [TypeAHeckeAlgebras 1.2](../TypeAHeckeAlgebras/README.md) | Owns Murphy's cellular basis of `H_n(q)` with its cells ordered by dominance, the Hecke input of 5.1. |
 | [GeometricTopology 4.2, 4.6.1](../GeometricTopology/README.md) | Owns realized diagrams and Kauffman's regular-isotopy polynomial `L`. Layer 2.3 owns the Dubrovnik normalization derived from it. |
@@ -566,7 +585,7 @@ Not in this roadmap:
 | [QuantumEnvelopingAlgebras 1.1–1.2, 3.1, 3.3, 4.1, 5.3](../QuantumEnvelopingAlgebras/README.md) | Owns `U_q`, `U_A`, the Kostant form at `v = 1`, `V_A(λ)` and `U̇_A`. |
 | [QuantumGroupsAtRootsOfUnity 1.1, 1.3–1.5, 2.2, 6.1–6.4, 8.1–8.2](../QuantumGroupsAtRootsOfUnity/README.md) | Owns type-1 modules over fields, the braiding, the canonical basis of `U̇` and based modules, and tilting modules. Layer 7 owns everything specific to `sp₂ₘ` and `V^{⊗n}`, and 7.3 states the decomposition of the canonical basis of `U̇` by dominant weights and its ideals, which no section there states. |
 | [SpidersAndWebs 9.4](../SpidersAndWebs/README.md) | Owns the `q`-Brauer category; disjoint from this roadmap (Scope). |
-| [SchurWeyl 9.1, 9.3](../RepresentationTheory/SchurWeyl/README.md) | Supplies Brauer's relations for `s_i`, `e_i` and their generation of the Brauer algebra (§9.1), used in 4.1. Owns the commutant of `Matrix.symplecticGroup (Fin m) K` on `((Fin m ⊕ Fin m) → K)^{⊗n}` over every infinite field, the image of `B_n(−2m)` (§9.3); Layer 8 states the hyperalgebra form over every commutative ring and does not state the group form again. |
+| [SchurWeyl 9.1, 9.3](../RepresentationTheory/SchurWeyl/README.md) | Owns the relations between two cup-caps of `TauCeti.BrauerAlgebra` (§9.1), consumed in 4.1, which derives from them the forms the Birman–Murakami–Wenzl relations need. Owns the commutant of `Matrix.symplecticGroup (Fin m) K` on `((Fin m ⊕ Fin m) → K)^{⊗n}` over every infinite field, the image of `B_n(−2m)` (§9.3); Layer 8 states the hyperalgebra form over every commutative ring and does not state the group form again. |
 
 ## Exact supplier contracts
 
@@ -583,9 +602,11 @@ Not in this roadmap:
   `TauCeti.permToBrauer`, `TauCeti.capCup`, `TauCeti.BrauerAlgebra`, `TauCeti.BrauerAlgebra.of`,
   `TauCeti.BrauerAlgebra.of_mul_of`, `TauCeti.BrauerAlgebra.basis`,
   `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`,
-  `TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`; the diagram identities of
-  `TauCeti.Combinatorics.Brauer.Generator` and `TauCeti.Combinatorics.Brauer.Relations` named in
-  4.1, with their middle loop counts.
+  `TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`,
+  `TauCeti.BrauerAlgebra.ofPerm`, `TauCeti.BrauerAlgebra.of_capCup_mul_of_capCup`,
+  `TauCeti.BrauerAlgebra.of_permToBrauer_swap_mul_of_capCup`,
+  `TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`,
+  `TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`.
 - Symplectic action: `TauCeti.brauerActionSymp`, `TauCeti.BrauerDiagram.symplecticActionMatrix`,
   `TauCeti.symplecticPermTensorAction`, `TauCeti.symplecticCupCapAt`.
 - `TauCeti.BraidGroup`; `TauCeti.TypeAHeckeAlgebra`, `TauCeti.TypeAHeckeAlgebra.T`,
@@ -619,10 +640,11 @@ and their closure under tensor products.
 
 ### From SchurWeyl
 
-§9.1: for the adjacent `s_i` and `e_i` of `TauCeti.BrauerAlgebra`, the relations of its generator
-presentation (`s_i² = 1`, `e_i² = δe_i`, `s_ie_i = e_is_i = e_i`, the braid relations,
-`e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i` and commutation at distance), and that they
-generate the algebra.
+§9.1: for the adjacent `s_i` and `e_i` of `TauCeti.BrauerAlgebra S δ n`, the relations between two
+cup-caps: `e_ie_j = e_je_i` for `|i − j| ≥ 2`, `e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i`
+and `e_ie_{i+1}s_i = e_is_{i+1}`. §9.3 is cited in the overview, 8.1 and Scope and ownership only to
+mark that the commutant of the group `Sp₂ₘ(K)` over infinite fields is SchurWeyl's; no statement
+of §9.3 is used.
 
 ### From TypeAHeckeAlgebras
 

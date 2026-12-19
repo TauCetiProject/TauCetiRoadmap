@@ -190,7 +190,8 @@ theorem exists_hecke_quotient (q : Sˣ) (hz : algebraMap GenericRing S z = q - �
         ∀ x, φ x = 0 ↔ x ∈ TwoSidedIdeal.span (Set.range (BMWAlgebra.e (S := S) (n := n))) := sorry
 
 /-- **Brauer's algebra at `λ = 1`, `z = 0`** (Morton–Wassermann, Theorem 4.3, and Brauer's
-presentation): `g_i ↦ s_i`, `e_i ↦ e_i` is an isomorphism onto `TauCeti.BrauerAlgebra`. -/
+presentation): `g_i ↦ s_i`, `e_i ↦ e_i` is an isomorphism onto `TauCeti.BrauerAlgebra`. The
+relations between two cup-caps that make the map well defined are the roadmap SchurWeyl's (§9.1). -/
 theorem exists_algEquiv_brauerAlgebra (hlam : algebraMap GenericRing S lam = 1)
     (hz : algebraMap GenericRing S z = 0) :
     ∃ φ : TauCetiRoadmap.BMWAlgebras.BMWAlgebra S n ≃ₐ[S]
