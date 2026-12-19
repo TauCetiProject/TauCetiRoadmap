@@ -232,14 +232,15 @@ Let `a = {a_1, …, a_n}` be a nonzero symbol over `k`.
      `k′/k`, finite or not, with `a_{k′} ≠ 0`.
   Separability in (1) cannot be dropped: over an imperfect field a norm variety over a purely
   inseparable extension need not be smooth over `k`.
-* **Field of constants** (HW, Proposition 10.2). Let `n ≥ 2`, let `X` be an `ℓ`-generic
+* **Field of constants** (HW, Proposition 10.2). Let `n ≥ 2`, let `X` be a normal `ℓ`-generic
   splitting variety for `a`, and let `k_c` be the algebraic closure of `k` in `k(X)`. Then
-  `[k_c : k]` is prime to `ℓ`. If `X` is normal, then `k_c ⊂ Γ(X, O_X)`, so `X` is a variety over
-  `k_c`, and as such it is a geometrically irreducible `ℓ`-generic splitting variety for
+  `k_c ⊂ Γ(X, O_X)`, so `X` is a variety over `k_c`, and `[k_c : k]` is prime to `ℓ`; as a
+  variety over `k_c`, `X` is a geometrically irreducible `ℓ`-generic splitting variety for
   `a_{k_c}`. In particular, if `k` is `ℓ`-special and `n ≥ 2`, every norm variety over `k` is
   geometrically irreducible. The proof compares with a geometrically
   irreducible splitting variety, which exists: the affine hypersurface of the third check of
-  §0.1 for `{a_1, a_2}`.
+  §0.1 for `{a_1, a_2}`; it uses normality where a point of `X` over a field `F` embeds `k_c` in
+  `F`, through `k_c ⊂ Γ(X, O_X)`.
 * **Passage to an `ℓ`-special field.** Let `k″/k` be a maximal prime-to-`ℓ` extension (§0.1).
   A geometrically irreducible norm variety for `a` over `k` base changes to a norm variety over
   `k″`. Conversely every norm variety over `k″` is the base change of a smooth projective variety
@@ -274,6 +275,12 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 6.2, 7.5; Mathlib
 
 * The field of constants statement fails for `n = 1`: `Spec k(a^{1/ℓ})` is a norm variety for
   `{a}`, is not geometrically irreducible, and has `[k_c : k] = ℓ`. (HW, Remark 10.2.1.)
+* The field of constants statement fails without normality. Let `ℓ = 2`, `k = ℚ`,
+  `a = {−1, −1}`, `R = ℚ[x, y]/(x² + y² + 1)` and `B = R[t, √2·t]`, the polynomials over
+  `ℚ(√2) ⊗ R` whose constant term lies in `R`. Then `X = Spec B` is a `2`-generic splitting
+  variety for `a`: its function field contains that of the conic `Spec R`, setting `t = 0`
+  embeds `Spec R` in `X`, and `Spec R` has an `F`-point for every splitting field `F` of `a`.
+  But `√2 = (√2·t)/t` lies in `k(X)`, so `[k_c : k]` is even.
 * `ℙ^{ℓ−1}` is birational to no norm variety for a nonzero symbol of length two: it has a
   rational point, and the Lang–Nishimura lemma would give one on the norm variety.
 * For `ℓ = 2` and `k = ℚ`, `a = {−1, −1}`: the conic `X² + Y² + T² = 0` is a norm variety. It
@@ -462,8 +469,8 @@ NormResidueIsomorphism §1.6 the hypothesis gives the conditions `BL(m)` of Norm
 §1.1 for `m ≤ n`. The proof assembles:
 
 1. the class `δ ∈ H^{n, n−1}(𝔛, ℤ/ℓ)` lifting the image of `a` in `H^n(k, μ_ℓ^{⊗n})`, the class
-   `μ ∈ H^{2b+1, b}(𝔛, ℤ)` with reduction `μ̄ = Q_{n−2} ⋯ Q_0(δ)`, and `Q_{n−1}(μ̄) ≠ 0`
-   (NormResidueIsomorphism §§3.2, 3.3);
+   `μ ∈ H^{2b+1, b}(𝔛, ℤ)` with reduction `μ̄ = (−1)^n Q_{n−2} ⋯ Q_0(δ)`, and
+   `Q_{n−1}(μ̄) ≠ 0` (NormResidueIsomorphism §§3.2, 3.3);
 2. the motive `A` attached to `μ`, `M = S^{ℓ−1}(A)` and `D = S^{ℓ−2}(A)` with their two triangles,
    the map `λ : R_tr(X) → M`, and the identity `λ ∘ τ = c · S^{ℓ−1}x` for a unit `c` of `ℤ_(ℓ)`,
    where `τ : R_tr(𝔛) ⊗ L^d → R_tr(X)` is the fundamental class and `S^{ℓ−1}x` the first map of
@@ -591,8 +598,8 @@ In this section `k` contains `μ_ℓ`.
   degree map induces `deg_U : CH_0(U) → ℤ/ℓ`. If `f : S′ → S` is a projective morphism of
   varieties of the same dimension, `U′ ⊂ f^{−1}(U)` is open, and every closed point of `S′ − U′`
   has degree divisible by `ℓ`, then `deg_{U′}(f_U^* z) = deg(f) · deg_U(z)` in `ℤ/ℓ` for every
-  zero-cycle `z` on `U`, where `f_U : U′ → U`, `f_U^*` is the pull-back to the smooth `U′`, and
-  `deg(f) = 0` if `f` is not surjective.
+  zero-cycle `z` on `U`, where `f_U : U′ → U`, `f_U^*` is the pull-back of zero-cycles along
+  `f_U`, defined because `U` is smooth, and `deg(f) = 0` if `f` is not surjective.
 * **The invariant** (HW, Definition 8.22). For a pseudo-Galois cover `p : X → S` with group
   `ℤ/ℓ` and `S` projective, say that `η(X/S)` *is defined* if there is a smooth open `U ⊂ S`
   over which `p` is étale and such that every closed point of `S − U` has degree divisible by
@@ -1189,10 +1196,11 @@ Let `k` have characteristic zero and let `a = {a_1, …, a_n}` be a nonzero symb
   effective zero-cycles of degree `m` on `Y_F`. If `Y` is smooth of positive dimension, `S^mY`
   is smooth at the points corresponding to cycles with `m` distinct geometric points (§2.2). The
   addition map `p : Y × S^{m−1}Y → S^mY` is finite and surjective of degree `m`.
-  Over the smooth locus `U ⊂ S^mY`, `p` is flat: its source is Cohen–Macaulay, because the ring
-  of invariants of a finite group acting on a Cohen–Macaulay `ℚ`-algebra is a direct summand of
-  it and hence Cohen–Macaulay, and a finite morphism from a Cohen–Macaulay scheme onto a regular
-  scheme of the same dimension is flat. So `𝒜 = p_*O|_U` is a finite locally free
+  If `Y` is smooth, then over the smooth locus `U ⊂ S^mY` the map `p` is flat: its source
+  `Y^m/Σ_{m−1}` is Cohen–Macaulay, because `Y^m` is smooth and the ring of invariants of a
+  finite group acting on a Cohen–Macaulay `ℚ`-algebra is a direct summand of it and hence
+  Cohen–Macaulay, and a finite morphism from a Cohen–Macaulay scheme onto a regular scheme of
+  the same dimension is flat. So, for `Y` smooth, `𝒜 = p_*O|_U` is a finite locally free
   `O_U`-algebra of rank `m`; its fibre at
   the point of an effective cycle `Σ y_j` with distinct closed points `y_j` of `Y_F`,
   `Σ [F(y_j) : F] = m`, is `∏ F(y_j)`.
