@@ -351,6 +351,12 @@ trivial one. Prove, for topological groups not necessarily commutative:
 (Tao, *Hilbert's fifth problem and related topics*, author's draft, Definition 1.5.6 and
 Exercises 1.5.6 and 1.5.8.)
 
+*In Tau Ceti:* `TauCeti.HasNoSmallSubgroups` (the predicate); `TauCeti.HasNoSmallSubgroups.subgroup`,
+`TauCeti.hasNoSmallSubgroups_prod_iff`, `TauCeti.hasNoSmallSubgroups_of_discreteTopology`,
+`TauCeti.hasNoSmallAddSubgroups_of_normedAddCommGroup` (the first bullet, the normed case in
+additive form, for a normed additive group with `‖n • x‖ = |n| ‖x‖` for `n : ℤ`);
+`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup` (the last bullet).
+
 **Checks.**
 
 - `ℤ_p` has small subgroups: every neighbourhood of `0` contains some `p^nℤ_p`.
