@@ -1,0 +1,15 @@
+[[section]]
+key = "AlgebraicVectorBundles.5.1"
+from_fp = "758d3e73175b"
+to_fp = "d1a5ddab65e2"
+fp_rule = 1
+kind = "strengthened"
+note = "At the base the id 5.1 resolved to the supplier-contract line citing PadicMeasuresIwasawaAlgebras §5.1; it now names the new section 5.1, which adds requirements."
+
+[[roadmap]]
+roadmap = "AlgebraicVectorBundles"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "5858efd3db3a6c4a1bbdf6fdb4926f387d8026c00f90c372aa10e8255ef23b70"
+note = "Only the opening material changed: the guide to the layers gains a sentence on Layer 5, and the antecedent of the L0A line's reference to §1.3 is made explicit. What these sections require is unchanged."
