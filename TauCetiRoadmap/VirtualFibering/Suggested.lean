@@ -18,16 +18,23 @@ character is `1` and the negative of `χ` is `χ⁻¹`. The invariant `sigmaOne 
 Cayley graph of a finite generating set, Mathlib's `SimpleGraph.mulCayley`, restricted to the
 elements on which the character is nonnegative (Strebel's convention, README Conventions).
 
-The `3`-manifold statements are stated for closed manifolds: compact, connected, Hausdorff,
-smooth and orientable, charted on `ℝ³` with the boundaryless model, irreducible in the sense of
-Tau Ceti's `TauCeti.IsSphereBoundsBall`. The cases with boundary, the Thurston norm and its
-fibred cones, and Agol's theorem in its relative form (a class becomes subordinate to a fibred
-class in a finite cover) are stated in the README only: their carriers (`H¹(M, ∂M)` of a compact
-manifold with boundary, the Thurston norm on real cohomology) have no Lean form at the pins.
+The `3`-manifold statements are stated for compact manifolds that may have boundary: compact,
+connected, Hausdorff, smooth and orientable, charted on the half-space `EuclideanHalfSpace 3` with
+the model `𝓡∂ 3`, and irreducible in the sense of Tau Ceti's `TauCeti.IsSphereBoundsBall`; a closed
+manifold is the case of empty boundary. Agol's theorem asks for toral boundary, written as every
+connected component of `(𝓡∂ 3).boundary M` being homeomorphic to `Circle × Circle`.
+
+Not statable at the pins: the Thurston norm on `H¹(M; ℝ)`, which neither Mathlib nor Tau Ceti has
+(Tau Ceti's `TauCeti.minimalGenus` is the least genus of a closed connected surface representing an
+integral class), and with it the Thurston cones, fibred cones and fibred faces of Layer 3, Agol's
+theorem in its relative form (a class becomes subordinate to a fibred class in a finite cover,
+README §5.3) and the many-fibred-faces theorem of README §6.1; and Agol's virtual depth-one theorem
+(README §6.2), whose taut sutured manifolds and foliations of finite depth on manifolds with
+corners Tau Ceti does not have.
 
 The definitions `rationalDerivedSubgroup`, `IsRFRS` and `IsVirtuallyRFRS` are copied verbatim from
-the `Suggested.lean` of RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239),
-which owns them. The new definitions are `Character.val`, `nonnegSubgraph` and `sigmaOne`.
+the `Suggested.lean` of RightAngledArtinGroupsAndSpecialCubeComplexes, which owns them. The new
+definitions are `Character.val`, `nonnegSubgraph` and `sigmaOne`.
 -/
 
 noncomputable section
@@ -42,8 +49,7 @@ open TauCeti
 /-! ## Copied from RightAngledArtinGroupsAndSpecialCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239), Conventions and §8.3,
-and are owned there. -/
+RightAngledArtinGroupsAndSpecialCubeComplexes, Conventions and §8.3, and are owned there. -/
 
 section RFRS
 
@@ -171,48 +177,50 @@ theorem IsRFRS.exists_surjective_int [Group.FG G] [Nontrivial G] (hG : IsRFRS G)
 
 end RFRSHomology
 
-/-! ## Layers 2, 3 and 5: closed `3`-manifolds -/
+/-! ## Layers 2, 3 and 5: compact `3`-manifolds -/
 
-section Closed
+section ThreeManifolds
 
 variable {M : Type} [TopologicalSpace M] [T2Space M]
-  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
-  [ConnectedSpace M] [Orientable (𝓡 3) M]
+  [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M]
+  [ConnectedSpace M] [Orientable (𝓡∂ 3) M]
 
-/-- README §2.3, **Stallings' fibration theorem**, closed case (Stallings, *On fibering certain
-3-manifolds*, 1962): a closed orientable irreducible `3`-manifold whose fundamental group maps
-onto `ℤ` with finitely generated kernel fibres over the circle. The README states the stronger
-form, that the fibration can be chosen to induce the given map. -/
+/-- README §2.3, **Stallings' fibration theorem** (Stallings, *On fibering certain 3-manifolds*,
+1962): a compact orientable irreducible `3`-manifold, with or without boundary, whose fundamental
+group maps onto `ℤ` with finitely generated kernel fibres over the circle. The README states the
+stronger form, that the fibration can be chosen to induce the given map. -/
 theorem fibersOverCircle_of_fg_ker (hM : IsSphereBoundsBall M) (x : M)
     (φ : FundamentalGroup M x →* Multiplicative ℤ) (hφ : Function.Surjective φ)
     (hker : φ.ker.FG) : FibersOverCircle M := by
   sorry
 
 /-- README §3.4 (Bieri–Neumann–Strebel, Theorem E and Corollary F): `Σ¹` of the fundamental group
-of a closed orientable irreducible `3`-manifold is symmetric. -/
+of a compact orientable irreducible `3`-manifold, with or without boundary, is symmetric. -/
 theorem inv_mem_sigmaOne_fundamentalGroup (hM : IsSphereBoundsBall M) (x : M)
     {χ : FundamentalGroup M x →* Multiplicative ℝ} (hχ : χ ∈ sigmaOne (FundamentalGroup M x)) :
     χ⁻¹ ∈ sigmaOne (FundamentalGroup M x) := by
   sorry
 
 /-- README §2.3, **Stallings' theorem, one-sided** (Bieri–Neumann–Strebel, proof of Theorem E,
-p. 469): a closed orientable irreducible `3`-manifold fibres over the circle as soon as some
-discrete character of its fundamental group lies in `Σ¹`. -/
+p. 469): a compact orientable irreducible `3`-manifold, with or without boundary, fibres over the
+circle as soon as some discrete character of its fundamental group lies in `Σ¹`. -/
 theorem fibersOverCircle_of_realCharacter_mem_sigmaOne (hM : IsSphereBoundsBall M) (x : M)
     (φ : FundamentalGroup M x →* Multiplicative ℤ) (hφ : Function.Surjective φ)
     (hmem : realCharacter φ ∈ sigmaOne (FundamentalGroup M x)) : FibersOverCircle M := by
   sorry
 
-/-- README §5.4, **Agol's virtual fibering theorem**, closed case (Agol, *Criteria for virtual
-fibering*, Theorem 5.1, with §4.3 for the positive Betti number): a closed orientable irreducible
-`3`-manifold with infinite, virtually RFRS fundamental group has a connected finite cover that
-fibres over the circle. Infinite `π₁` is needed: `S³` and `ℝP³` are irreducible with virtually
-RFRS fundamental group and are not virtually fibred. -/
-theorem isVirtuallyFibered_of_isVirtuallyRFRS (hM : IsSphereBoundsBall M) (x : M)
-    (hinf : Infinite (FundamentalGroup M x)) (hR : IsVirtuallyRFRS (FundamentalGroup M x)) :
-    IsVirtuallyFibered M := by
+/-- README §5.4, **Agol's virtual fibering theorem** (Agol, *Criteria for virtual fibering*,
+Theorem 5.1, with §4.3 for the positive Betti number): a compact orientable irreducible
+`3`-manifold whose boundary is empty or a union of tori, with infinite, virtually RFRS fundamental
+group, has a connected finite cover that fibres over the circle. Infinite `π₁` is needed: `S³`
+and `ℝP³` are irreducible with virtually RFRS fundamental group and are not virtually fibred. -/
+theorem isVirtuallyFibered_of_isVirtuallyRFRS (hM : IsSphereBoundsBall M)
+    (hbdry : ∀ y ∈ (𝓡∂ 3).boundary M,
+      Nonempty (connectedComponentIn ((𝓡∂ 3).boundary M) y ≃ₜ (Circle × Circle)))
+    (x : M) (hinf : Infinite (FundamentalGroup M x))
+    (hR : IsVirtuallyRFRS (FundamentalGroup M x)) : IsVirtuallyFibered M := by
   sorry
 
-end Closed
+end ThreeManifolds
 
 end TauCetiRoadmap.VirtualFibering
