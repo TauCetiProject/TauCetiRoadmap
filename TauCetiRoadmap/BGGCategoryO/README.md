@@ -193,7 +193,7 @@ statement over `ℂ`.
   radical of the contravariant form of KacMoody §3.4 commutes with base change). `k' ⊗_k −` is exact
   and faithful, preserves `O`, standard filtrations and projectivity, and sends a projective cover
   `P_k(λ) → L_k(λ)` to a projective cover, since every simple object of `O` has endomorphism
-  ring `k` (Humphreys Theorem 3.3 and §0.3). Hence multiplicities `[M : L(μ)]`, `(P : M(μ))`,
+  ring `k` (Humphreys Theorem 1.3 and §0.3). Hence multiplicities `[M : L(μ)]`, `(P : M(μ))`,
   dimensions of `Hom` and `Ext` groups, and the blocks are unchanged by field extension.
 - *Algebras.* For a block `O_χ` defined over `k`, the basic algebra `End(P)^op` of §2.4 over `k'`
   is `k' ⊗_k` of that over `k`. The isomorphisms of algebras in Layers 4–6 are constructed
@@ -415,8 +415,8 @@ acting through the transpose anti-involution fixing `𝔥`; it is exact, contrav
 involutive, preserves characters and fixes every simple object
 (LocallyAnalyticRepresentationsOfLocalGroups §4.4). Prove that it preserves each block, that
 `M(λ)^∨` has simple socle `L(λ)`, that `dim Hom(M(μ), M(λ)^∨) = δ_{λμ}`, and that
-`Ext^1_O(M(μ), M(λ)^∨) = 0` (Humphreys Theorem 3.3). The Kac–Moody construction is KacMoody §3.4's
-contravariant dual; in finite type it is this one.
+`Ext^1_O(M(μ), M(λ)^∨) = 0` (Humphreys Theorem 3.3 (b)–(d)). The Kac–Moody construction is
+KacMoody §3.4's contravariant dual; in finite type it is this one.
 
 *Needs:* §0.1; KacMoody §3.4; LocallyAnalyticRepresentationsOfLocalGroups §4.4.
 
@@ -641,7 +641,7 @@ isomorphism. In particular `V` is fully faithful on projectives, and
 
 Regular case, `λ = 0`. Prove:
 
-- (Soergel Theorem 12 and the Bemerkung after it) `V ∘ Θ_s ≅ C ⊗_{C^s} V` as functors
+- (Soergel §2.4, Theorem 10 and its Korollar 1) `V ∘ Θ_s ≅ C ⊗_{C^s} V` as functors
   `O_0 → mod-C`, `Θ_s` the wall-crossing functor of §3.2;
 - hence, for a reduced expression `x = s_1 ⋯ s_r`, `P(x · 0)` is a direct summand of
   `Θ_{s_r} ⋯ Θ_{s_1} M(0)` and `V P(x · 0)` is a direct summand of
@@ -687,13 +687,15 @@ hold for this realization over `K`).
 
 ### 4.4 Equivalences of blocks
 
-Prove (Soergel Theorems 10 and 11; Humphreys §13.13): for antidominant `λ, λ'` (for Lie algebras
-`𝔤, 𝔤'` with Cartan and Borel subalgebras) and an isomorphism of Coxeter systems
+Prove (Soergel Theorem 11 and the Bemerkung after it; Humphreys §13.13): for antidominant `λ, λ'`
+(for Lie algebras `𝔤, 𝔤'` with Cartan and Borel subalgebras) and an isomorphism of Coxeter systems
 `(W_[λ], S_[λ]) ≅ (W_[λ'], S_[λ'])` carrying `S_[λ] ∩ W_λ°` onto `S_[λ'] ∩ W_{λ'}°`, there is an
 equivalence `O_λ ≃ O_{λ'}` sending `L(x · λ)` to `L(x' · λ')` and `M(x · λ)` to `M(x' · λ')`. In
 particular every block is equivalent to an integral block of a semisimple Lie algebra whose Weyl
 group is `(W_[λ], S_[λ])`. Route: `V` and the Struktursatz for nonintegral `λ` (Soergel
-Struktursatz 9), with `End P` described by the coinvariants of `W_[λ]` (Soergel Theorem 10).
+Struktursatz 9), with `End P` described by the coinvariants of `W_[λ]` (Soergel
+Endomorphismensatz 7), reducing to regular `λ` by Soergel Theorem 10 (under `V`, translation onto
+a wall becomes restriction of scalars).
 
 *Needs:* §§4.1–4.3; ReflectionInvariantTheory §3.1.
 
