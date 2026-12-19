@@ -6110,6 +6110,90 @@ A nontrivial arithmetic unipotent Jordan extension of the unit object is pure bu
 
 Layers 0–4; DeligneWeightsAndPurity §§0, 5–8 and 9.6–9.12; AutomorphicLFunctionsAndLocalFactors AL.3.10.10 (Normalized scheme intersection-complex purity: IC⁰ purity, affine weight criterion, subquotient weight bounds); FourierDeligneTransform §2.7; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1, IG.5.8; SchemeAndStackFoundations §§0.7, 0.9, 3.2, 4.11 and EtaleCohomologyFoundations §§F.0–F.6, F.10.4–F.10.5 for spreading out to arithmetic models, generic base change and torsor descent; Mathlib finite-length abelian-category and kernel/biproduct APIs.
 
+### 5.11 Equivariant Weil complexes and geometric Frobenius-aware Hom
+
+Let G₀ be a perfect unipotent group over 𝔽_q acting on a perfect variety
+X₀ of finite type up to perfection, with ℓ≠p and constructible adic
+coefficients as in §§3.1–3.3. Construct the enhanced equivariant derived
+category by descent on the quotient presentation, and its naive Weil
+category of pairs (M, φ : F* M ≅ M) on the geometric base change.
+Morphisms satisfy the Frobenius intertwining square. Lift the six functors,
+tensor and duality to these pairs with their actual natural comparison
+isomorphisms. Extend §5.1's perverse full faithfulness to equivariant objects:
+the equivariance square descends using smooth pullback shifted by dim G.
+Do not assert full faithfulness or essential surjectivity on all derived
+complexes or essential surjectivity on perverse Weil objects.
+
+Construct RHom^Weil(M,N) as the geometric derived Hom, with Frobenius
+acting by pullback and the two chosen descent isomorphisms. Compare its
+realization with the geometric Hom obtained from arithmetic objects; retain
+the Hochschild–Serre fibre for the arithmetic derived Hom separately.
+Construct finite-dimensional stalk traces, equivariant compact-support
+integration and the Verdier-duality comparison between compact-support
+tensor/dual integration and dual geometric RHom with Frobenius. Reduce
+unipotent equivariance on a point to finite component-group invariants,
+and keep the averaging projector; this comparison is what makes the
+finite-groupoid mass trace formula compatible with geometric Hom.
+
+*Needs:* §§3.1–3.3, 5.1;
+EnhancedDerivedSheaves §§0.1–0.4, E1.3–E1.4;
+EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5–F.6, F.10.1–F.10.3;
+SchemeAndStackFoundations §§0.24, 0.29, 1.18, 1.21;
+GroupSchemesOverABase §§4.6–4.8;
+DeligneWeightsAndPurity §5.2.
+
+**Checks.** At a point with trivial coefficients, geometric self-Hom
+is the coefficient line in degree zero; arithmetic self-Hom has a degree-one
+term. A geometric scalar ℓ gives a Weil line without continuous étale
+descent. An equivariant morphism must satisfy both descent and group-action
+compatibility, not just the underlying perverse morphism condition.
+
+Source: Boyarchenko, [arXiv:1006.2476v3](https://arxiv.org/abs/1006.2476v3),
+§5, `l:perverse-weil`, `l:equivariant-perverse-weil`,
+`ss:derived-homs`, `ss:proof-orthonormality`; the nonequivariant arithmetic
+comparison is BBD Proposition 5.1.2, already supplied by §5.1.
+
+### 5.12 Pure perverse duality and conjugate trace functions
+
+Let X₀ be separated of finite type over 𝔽_q and let P₀ be a pure
+perverse ℚ̄_ℓ-sheaf of weight zero. For a fixed embedding of the algebraic
+coefficient field into ℂ, prove t_{D P₀}=conj(t_{P₀}) at every rational
+point over every finite extension. The trace values lie in the maximal CM
+extension, where conjugation is independent of the complex embedding.
+Extend this statement to perfect varieties through étale invariance and
+to equivariant sheaves through their underlying complexes. It is not
+asserted for arbitrary weight-zero complexes without the perverse condition.
+
+Build the compatibility theorem needed in the proof: for compatible pure
+lisse coefficient systems on a smooth locally closed stratum, their shifted,
+weight-normalized intermediate extensions are compatible. Compatibility means
+equality of the algebraic stalk Frobenius characteristic polynomials under
+the specified coefficient embeddings at every closed point. Apply it to
+the two embeddings related by complex conjugation and to a weight-zero
+lisse local system and its dual, and use the simple intermediate-extension
+description of pure perverse sheaves. Retain the chosen rank-one line for
+half Tate normalization, and pass through finite perverse composition series
+by trace additivity. Arithmetic pure objects can retain Frobenius Jordan
+blocks; no arithmetic semisimplicity is assumed.
+This compatibility theorem is a construction target, not an appeal to a
+bare Prop recording that dual traces happen to agree.
+
+*Needs:* §§2.10, 3.1–3.3, 5.3;
+EtaleCohomologyFoundations §§F.5–F.6, F.10.1–F.10.3;
+SchemeAndStackFoundations §0.24;
+DeligneWeightsAndPurity §§0.15, 8.1–8.2, 8.19.
+
+**Checks.** On a point, a pure weight-zero line with scalar a has
+dual scalar a⁻¹=conj(a). On a smooth curve, P=L[1](1/2) retains the
+minus sign in its trace on both sides. A sheaf of another weight requires
+a Tate factor; it must not be substituted into the stated weight-zero formula.
+
+Source: Boyarchenko, arXiv:1006.2476v3, `l:dual-complex-conjugate`
+and its proof, which explicitly invokes Gabber's intermediate-extension
+compatibility theorem as stated by Fujiwara, Theorem 3. This charter uses
+that formulation as reproduced there; no independent verification of
+Fujiwara's original proof is claimed.
+
 ## Layer 6: cohomological correspondences and contracting trace formulas
 
 ### 6.1 Scheme correspondences and their fixed schemes
