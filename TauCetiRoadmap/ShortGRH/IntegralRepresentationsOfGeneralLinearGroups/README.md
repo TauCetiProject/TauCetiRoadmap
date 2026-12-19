@@ -720,8 +720,10 @@ of the representation of 1.3 (g) with value `1` at its highest weight vector (2.
 invariance under the unitary groups, for `n′ = n` (a) with `z = 1` is its contravariance over `ℂ`,
 `⟨S_κ(w)ξ, η⟩_G = ⟨ξ, S_κ(w*)η⟩_G`, and (b) bounds the operator norm of the action of `z` for these norms.
 
-*Needs:* 1.3, 2.1; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (action of rational unitary matrices); Mathlib
-`Matrix.IsHermitian` (spectral theorem, for the singular values).
+The rational unitary matrices in (d) act through the representation of 1.3 on each complex factor.
+Their invariance follows from (c) after applying the specified embeddings to the unitary matrix identity.
+
+*Needs:* 1.3, 2.1; Mathlib `Matrix.IsHermitian` (spectral theorem, for the singular values).
 
 [ShortProof], `Lib/GLn/SchurModule/SchurNorm` (`New.GL.schur_conjTranspose_weylGram_schur`, `New.weylNormSq_schur_le`,
 `New.gramForm_conjWeylRep`, `New.map_weightRep`, `New.gramForm_map_weightRep`)

@@ -160,7 +160,12 @@ of (d) is a consequence of AdelicAlgebraicGroups §2.3 (finite covolume forces u
 the unfolding identity of AnalyticNumberTheoryPartII §5.3k, and (g) of Weil's formula of §5.3k for Borel functions
 and of the unfolding over a fundamental domain.
 
-*Method of the formal proof:* the formal proof builds no measure on a quotient: for a cutoff `β` it integrates
+*Proof route on a homogeneous space:* take the supplied quotient measure of AnalyticNumberTheoryPartII §5.3k
+with the matching modular functions and Haar normalisations. Apply its Weil formula and ordinary unfolding in
+(d) and (f), and use (g) to compare the weighted integral with this measure. The cutoff lemmas below for proper
+actions and the diagonal integral in (e) supply the extra identities on the ambient space.
+
+*Method of the source proof:* the source integrates on the ambient space: for a cutoff `β` it integrates
 invariant functions against the measure `βμ` on the space itself (`New.Space.quotMeasure` of 4.3 is this measure on
 `G(s)`), whose image on the quotient is the quotient measure ((g)). (a) is Tonelli's theorem for the defining identity
 of a cutoff. (b) follows by unfolding twice: both distributions are computed from `μ` through (a). For a proper action
@@ -395,16 +400,11 @@ operators of a level by elements of the complex group algebra that preserve the 
 representation (the algebra `𝔄(G, K)` of (b) over `ℂ`), without forming the Hecke algebra; of (a) it contains the
 composition of the operators, not the last sentence, and it does not contain (b).
 
-*Proof route:* (a) The cosets `zK` in the support of `h` are finitely many, and `h(z)h′(z⁻¹y)` depends only on `zK`
-because `h′` is left `K`-invariant; so `h ∗ h′` and `m ∗ h` are finite sums of left translates of `h′` and of `h`, right
-`K`-invariant and supported on finitely many cosets in `Δ` (each `zKgK` with `z, g ∈ Δ` being a finite union of cosets),
-and `h ∗ h′` is left `K`-invariant as `h` is. For `v ∈ W^K`, `π(m)π(h)v = ∑_{zK}∑_{gK} m(z)h(g)π(zg)v`, and the
-substitution `y = zg` turns it into `∑_{yK} (m ∗ h)(y)π(y)v`. In the representation of `G` by left translation on the
-finitely supported functions on `G/K`, `π(x)1_{gK} = 1_{xgK}`, so `π(m)1_K = m`, and an `h` acting by `0` on `1_K` is
-`0`. For double cosets `D₁ = ⊔_i a_iK` and `D₂ = ⊔_j b_jK`, the coefficient of the double coset of `d` in Shimura's
-product of `D₁` and `D₂` is the number of pairs `(i, j)` with `a_ib_jK = dK` (Tau Ceti `DoubleCoset.multiplicity_def`);
-for each `i` there is such a `j` exactly when `a_i⁻¹d ∈ D₂`, and then only one, so this number is
-`(1_{D₁} ∗ 1_{D₂})(d)`, and the product of the double-coset ring is `∗`. (b) The kernel of `A[Δ] → A[Δ/K]`,
+*Proof route:* use the double-coset action on invariants of AutomorphicFormsOnReductiveGroups §0.6.
+For the coset module in (a), combine the same finite coset formula with Tau Ceti's
+`HeckeCosetModule.mul` and evaluate on `1_K` in the permutation representation on `G/K` to read
+off the coefficients. In the smooth complex case, use SmoothRepresentationsOfLocalGroups §SR.1.2
+with `vol(K)=1`, using inversion to pass from its right action to the left action here. (b) The kernel of `A[Δ] → A[Δ/K]`,
 `b ↦ 1_{bK}`, is spanned by the `b − bk = −b(k − 1)`, which span a left ideal. For `v ∈ W^K`, `π(a)v = ∑_b c_bπ(b)v`
 depends only on the cosets `bK`, so it is `π(a ⋆ 1_K)v`. In the representation on the functions on `G/K`,
 `π(a)1_K = a ⋆ 1_K`, so the first condition forces the second; conversely, when `a ⋆ 1_K` is left `K`-invariant,
@@ -474,7 +474,8 @@ AutomorphicFormsOnReductiveGroups §0.6; and `ℋ(G, K; ℂ)` is the algebra `1_
 SmoothRepresentationsOfLocalGroups §SR.1.2, `∗` being the convolution for that measure; that section lets the double
 cosets act on `W^K` on the right, `[KgK]` acting there as the operator `π(1_{Kg⁻¹K})`.
 
-*Needs:* AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants); Mathlib `HeckeRing`, `IsHeckeTriple`;
+*Needs:* AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants);
+SmoothRepresentationsOfLocalGroups §SR.1.2 (the convolution model and right action); Mathlib `HeckeRing`, `IsHeckeTriple`;
 Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `DoubleCoset.multiplicity_def`,
 `LeftCosetModule`.
 
@@ -1419,9 +1420,14 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `(1, …, 1)
   representation used on forms is `ρ(z) = ρ_{κ,e}(z̄)` on `U(n)^Φ`, as in
   IntegralRepresentationsOfGeneralLinearGroups §2.4, `z̄` the entrywise complex conjugate (`= (z^T)⁻¹` on `U(n)`); the
   hermitian form is invariant under `ρ` (IntegralRepresentationsOfGeneralLinearGroups §2.3 (c)). `U(J)(E⁺)` acts on `W` through `γ ↦ ρ((x⁻¹γx)_∞)`.
-- An *algebraic modular form of weight `(κ, e)`* on `V` is a function `φ : G_f → W` with `φ(γ_f g) = ρ(γ_∞)φ(g)` for
-  every `γ ∈ Γ_V` with components `γ_∞`, `γ_f`, and every `g ∈ G_f`, whose stabiliser under right translation is open. `G_f` acts by right translation; for a level `K` and a character `χ` of `K`, the forms of level
-  `(K, χ)` are those with `φ(gk) = χ(k)φ(g)`.
+- Use Gross's rational coefficient model of AutomorphicFormsOnReductiveGroups §7.4 for the group `U(J)`
+  over `E⁺`, with finite adelic points read in `G_f` through the frame and coefficient action
+  `γ ↦ ρ((x⁻¹γx)_∞)`. At compact open level `K`, these are the forms in that model over `ℂ`,
+  in the coordinates `φ(γ_f g) = ρ(γ_∞)φ(g)` and `φ(gk) = φ(g)`. The space with open stabiliser
+  is their directed union under restriction, with right translation. For a character `χ` of an
+  open level `K`, its `χ`-eigenspace consists of the vectors satisfying `φ(gk) = χ(k)φ(g)`.
+  Every such vector is fixed by a compact open subgroup of `ker χ`, so this is a subspace of
+  the same smooth carrier.
 - For `l = (l_τ)`, `l_τ ∈ ℤ^n`, the *highest vector* `v⁺_l ∈ W` is the evaluation vector `ev_y` of
   IntegralRepresentationsOfGeneralLinearGroups §1.1 (e) at the array `y` with entry `1` in row `i` of block `τ` and
   column `#{j : l_{τ,j} > l_{τ,i}}`, and `0` elsewhere: a highest weight vector of `ρ_{κ,e}` for the order of the
@@ -1437,11 +1443,7 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `(1, …, 1)
   elements of `K₀` trivial at `S`, and at every split place `w` with `w, w̄ ∉ S` fixed by `ι_w(GL_n(𝒪_w))` and an
   eigenvector of every `T_{w,j}`.
 
-At a fixed level these are the forms of Gross's rational model of AutomorphicFormsOnReductiveGroups §7.4
-(`F(γg) = ρ(γ)F(g)`, `F(gu) = F(g)`) for the unitary group of `(E^n, h_J)` over `E⁺`, its finite adelic points read in
-`G_f` through the frame, with complex coefficients and the coefficient representation `γ ↦ ρ((x⁻¹γx)_∞)` of
-`U(J)(E⁺)`; a form above is a function of that model for some open subgroup of `G_f` as the group of the `u`. This
-coefficient representation is, at each `τ`, the algebraic representation of highest weight `μ_τ` read through the
+This coefficient representation is, at each `τ`, the algebraic representation of highest weight `μ_τ` read through the
 conjugate embedding `x ↦ Φ_τ(x̄)`; on `U(J)` it is isomorphic to the contragredient of the one read through `Φ_τ`. So
 in the automorphic realisation of AutomorphicFormsOnReductiveGroups §7.5, where the component at infinity is the dual
 of the (irreducible) coefficient representation, the component at `τ` has highest weight `μ_τ` read through `Φ_τ`.
@@ -1451,6 +1453,10 @@ of the (irreducible) coefficient representation, the component at `τ` has highe
 after extension of scalars to `ℂ_p`, with the module `S(K, W_ι)` of §7.4 for the definite unitary group `U(1_n)` over
 `E⁺` with its `p`-adic coefficient action, the Hecke operators corresponding to those of §7.4 (8.6 (a)); and with all
 signs `+1`, 8.5 realises the forms as automorphic forms on `U(1_n)` (6.4, In standard terms).
+
+*Needs:* 3.1, 3.9; AutomorphicFormsOnReductiveGroups §§7.4–7.5 (Gross’s coefficient model and automorphic
+realization); IntegralRepresentationsOfGeneralLinearGroups §§1.1, 2.1, 2.3–2.4 (coefficient representation,
+form and highest vector).
 
 [ShortProof], `Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean` (`New.SmoothForm`, `New.Space.weightRep`,
 `New.AlgForm`, `New.algFormRep`, `New.algFormCoeff`, `New.ofAlgForm`, `New.IsHCParam`, `New.hcParameter`);
@@ -1497,8 +1503,12 @@ IntegralRepresentationsOfGeneralLinearGroups §2.4 (c), (d) (Schur orthogonality
 of the finite stabilisers (AutomorphicFormsOnReductiveGroups §7.5, `S(J, M) ≅ ⊕_i M^{Γ_i}`): here finiteness at every
 open level with a character, an invariant positive definite form, and spanning by Hecke eigenforms.
 
-*Method of the formal proof:* (a) a form is determined by its values at representatives of the finitely many classes,
-each in the invariants of a finite stabiliser. (b) the class integral of the invariant inner product of `W` (6.2 (a)).
+*Proof route:* for (a), use evaluation on the double cosets. At a representative `g`, the possible
+values are precisely the vectors on which each `γ ∈ Γ ∩ gKg⁻¹` acts by `χ(g⁻¹γg)`. In (b),
+use the finite stabiliser decomposition of AutomorphicFormsOnReductiveGroups §7.5 for the ordinary level
+spaces of 6.1. For an open kernel choose a compact open subgroup of it and take the `χ`-eigenspace in the resulting level
+space. A nonzero smooth vector of character `χ` forces `ker χ` to be open.
+The positive invariant form is the class integral of the invariant inner product of `W` (6.2 (a)).
 (c) an element of `K₀` outside `H` has some component `g_w ≠ 1`, an open condition, and `K₀ ∖ H` is compact, so
 finitely many places `w` suffice and form an `S`; for a minimal `S`, the splitting `g = ab` of 3.2 (b) along `{w, w̄}`
 shows that `w, w̄ ∉ S` when `K₀,w ⊂ H`; the second sentence follows, as `K₀,w` is trivial at `S` when `w, w̄ ∉ S`.
@@ -1529,8 +1539,8 @@ every `j`. Then `M` is spanned by Hecke eigenforms off `S` (6.1) lying in `M`.
 When all stabilisers `Γ ∩ gKg⁻¹` are trivial, the dimension in (a) is `#(Γ\G/K)·dim W`; for adelic groups this is
 DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5c.
 
-*Needs:* 1.4, 1.5, 3.1, 3.2, 4.4, 6.1, 6.2; DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5c (dimension for
-trivial stabilisers); WeilRepresentationsOnBanachSpacesOfData §9.2 (a), (b) (adjoints and commutation of the Hecke
+*Needs:* 1.4, 1.5, 3.1, 3.2, 4.4, 6.1, 6.2; AutomorphicFormsOnReductiveGroups §7.5 (finite stabilisers);
+DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5c (dimension for trivial stabilisers); WeilRepresentationsOnBanachSpacesOfData §9.2 (a), (b) (adjoints and commutation of the Hecke
 operators at split places, joint eigenvectors).
 
 [ShortProof], `Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean` (`New.deltaForm`, `New.freeLevelEquiv`,
@@ -2608,6 +2618,12 @@ single `Π`, nor for all of `ℋ(G_f, K)`.
 globalization and actual discrete occurrences).
 
 ## Results taken from other roadmaps
+
+- Quotient measures and Weil integration (1.1): AnalyticNumberTheoryPartII §5.3k and AdelicAlgebraicGroups §2.3.
+- The double-coset action on invariants and its convolution model (1.4, 8.4): AutomorphicFormsOnReductiveGroups §0.6
+  and SmoothRepresentationsOfLocalGroups §SR.1.2. Use the stated inversion convention for the right action.
+- Gross's algebraic modular forms, their finite stabiliser decomposition and their automorphic realization (6.1, 6.3, 8.6):
+  AutomorphicFormsOnReductiveGroups §§7.4–7.5.
 
 - Witt's extension theorem over a field with involution, in the matrix form used (left invertible `X, Y` with
   `X*JX = Y*JY` satisfy `gX = Y` with `g ∈ U(J)`): HermitianFormsAndLattices §1.1 (b).
