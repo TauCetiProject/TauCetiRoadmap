@@ -96,9 +96,6 @@ cancellation.
   the cited papers of Crachiola and Makar-Limanov is `AK`.
 - **Locally nilpotent derivations.** Following Tau Ceti, a derivation `D : Derivation R A A` is
   locally nilpotent when `∀ a, ∃ n, D^[n] a = 0`; no predicate is introduced.
-- **Names.** A name in code font that is neither in Mathlib or Tau Ceti, nor declared in
-  `Suggested.lean`, nor listed under another roadmap in the supplier contracts is a proposed name
-  for a target of this roadmap.
 - **Homes.** `TauCeti/RingTheory/ExponentialMap/` for Layers 1 to 4, with the examples in
   `TauCeti/RingTheory/ExponentialMap/Examples/`, and
   `TauCeti/RingTheory/ExponentialMap/Plane.lean` and `Cancellation.lean` for Layer 5.
@@ -354,13 +351,17 @@ closure of `k` in `A`, a field. Prove (Crachiola and Makar-Limanov 2005, Lemma 2
 
 - If `φ` is a nontrivial exponential map on `A`, then `A^φ = L`, every local slice `s` is a slice
   up to a unit of `L`, and `A` is a polynomial ring in `s` over `L`.
+  `ExponentialMap.invariants_eq_algebraicClosure_of_trdeg_one` states `A^φ = L`, with `L` as
+  Mathlib's `Subalgebra.algebraicClosure k A`, and that `A` is a polynomial ring in some element
+  over `A^φ`.
 - Hence either `A` is rigid, or `A ≅ L[x]` and `ML(A) = L`. In particular, if `k` is
   algebraically closed in `A`, then `ML(A) = k` if and only if `A ≅ k[x]`, and `ML(A) = A`
   otherwise.
 - Every nonzero prime ideal of `A` is maximal with residue field algebraic over `k`; if `A` is a
   `UniqueFactorizationMonoid` it is a principal ideal domain or a field.
 
-*Needs:* §§2.1, 2.2; Mathlib `Algebra.trdeg`, `Ring.KrullDimLE`, `IsPrincipalIdealRing`.
+*Needs:* §§2.1, 2.2; Mathlib `Algebra.trdeg`, `Subalgebra.algebraicClosure`, `Ring.KrullDimLE`,
+`IsPrincipalIdealRing`.
 
 **Checks.**
 
@@ -510,7 +511,7 @@ sends `a` to `∑ᵢ aᵢ tⁱ` and is nontrivial. This contradicts rigidity.
 Let `k` be an algebraically closed field. Prove (Crachiola and Makar-Limanov 2005, the Theorem
 of §1 with its proof in §4, Lemmas 4.1 to 4.5, and Corollaries 3.1 to 3.3):
 
-- `makarLimanov_tensorProduct_of_trdeg_one`: let `A` be a finitely generated `k`-domain with
+- **Tensor product theorem.** Let `A` be a finitely generated `k`-domain with
   `Algebra.trdeg k A = 1` that is not isomorphic to `k[x]`, and `B` a `k`-domain. Then `A ⊗[k] B`
   is a domain and `ML(A ⊗ B) = A ⊗ ML(B)`.
 - For `B = k[x₁, …, xₙ]`: `ML(A[x₁, …, xₙ]) = ML(A)` for every finitely generated `k`-domain `A` of
@@ -554,7 +555,8 @@ Let `k` be a field, `n ≥ 1`, `h ∈ k[X]` with `h(0) ≠ 0`, and
   `ML(R) = k`.
 - For `n ≥ 2` (Crachiola, *On automorphisms of Danielewski surfaces*, Theorem 3.1 and
   Corollary 3.2): every nontrivial exponential map `φ` on `R` has `R^φ = k[x]`, `z` is a local
-  slice, and `Dᵢ(z)` is divisible by `xⁿ` for `i ≥ 1`. Hence `ML(R) = k[x]`.
+  slice, and `Dᵢ(z)` is divisible by `xⁿ` for `i ≥ 1`. Hence `ML(R) = k[x]`
+  (`makarLimanov_danielewski`).
 - Consequently the surfaces with `n = 1` and with `n ≥ 2` are not isomorphic, and for `n ≥ 2`
   every automorphism of `R` maps `x` to `μ x`, `μ ∈ kˣ` (the same paper, Lemma 4.1).
 
@@ -580,9 +582,10 @@ Corollary 3.2 and Lemma 3.3):
   `w ↦ w + x² s`, `y ↦ y − 3w² s − 3w x² s² − x⁴ s³` (fixing `x`, `z`) are exponential maps on
   `R`, with invariants containing `k[x, w]` and `k[x, z]` respectively.
 - If `k` is algebraically closed, then `x ∈ ML(R)` (Lemma 3.3) and `ML(R) = k[x]`
-  (Theorem 3.1).
-- For every field `k`, `R` is not isomorphic to `k[x₁, x₂, x₃]` (Corollary 3.2): base change to an
-  algebraic closure `k̄` preserves the presentation, and `ML(k̄[x₁, x₂, x₃]) = k̄`.
+  (Theorem 3.1; `makarLimanov_korasRussell`).
+- For every field `k`, `R` is not isomorphic to `k[x₁, x₂, x₃]` (Corollary 3.2;
+  `isEmpty_algEquiv_korasRussell_mvPolynomial`): base change to an algebraic closure `k̄`
+  preserves the presentation, and `ML(k̄[x₁, x₂, x₃]) = k̄`.
 
 *Needs:* §§1.4, 2.1, 2.2, 3.1, 4.1, 4.2.
 
@@ -605,13 +608,13 @@ Prove the criterion of Nakai in Kuroda's form, over an algebraically closed fiel
 Theorem 1.1 and the proof of Theorem 2.1; Crachiola 2009, Theorem 3.1, as quoted by Kuroda, §2,
 and Sai Krishna, Theorem 2.9):
 
-- `bijective_aeval_of_residue_condition`: let `A` be a domain, `φ` a nontrivial exponential map
+- **Residue criterion.** Let `A` be a domain, `φ` a nontrivial exponential map
   with `B = A^φ`, and `s` a local slice with leading coefficient `c = p₁ ⋯ p_l`, where each
   `pᵢ ∈ B` is such that `A/pᵢA` is a domain and the image of `B` in `A/pᵢA` is a field that is
   algebraically closed in `A/pᵢA`. Then there is a local slice `s'` with `A` a polynomial ring in
   `s'` over `B`.
-- `bijective_aeval_of_ufd_of_isAlgClosed`: let `k` be algebraically closed and `A` a
-  `UniqueFactorizationMonoid` domain over `k` with `Algebra.trdeg k A = 2`. Then for every
+- **Factorial domains over an algebraically closed field.** Let `k` be algebraically closed and
+  `A` a `UniqueFactorizationMonoid` domain over `k` with `Algebra.trdeg k A = 2`. Then for every
   nontrivial exponential map `φ` on `A`, `A` is a polynomial ring in one variable over `A^φ`, and
   `A^φ` is a principal ideal domain. No finite generation is assumed.
 
@@ -640,7 +643,7 @@ Let `k` be a field, `k̄` an algebraic closure, `A` a `k`-algebra such that `Ā 
 domain, `φ` a nontrivial exponential map on `A` and `φ̄ = k̄ ⊗ φ`. Prove (Kuroda, Theorem 2.1,
 conditions (N1) to (N3), and Corollary 2.2):
 
-- `bijective_aeval_of_baseChange`: if the plinth ideal of `φ` is principal, generated by the
+- **Descent of a polynomial structure.** If the plinth ideal of `φ` is principal, generated by the
   leading coefficient of a local slice `F`, and `Ā` is a polynomial ring in one variable over
   `Ā^φ̄`, then `A` is a polynomial ring in `F` over `A^φ`.
 - `bijective_aeval_of_geometricallyFactorial` (Kuroda, Corollary 2.2): if `A` and `Ā` are
@@ -843,6 +846,8 @@ The following belong elsewhere or are not part of this roadmap.
 - `Mathlib/RingTheory/GradedAlgebra/Basic.lean`: `GradedAlgebra`.
   `Mathlib/Algebra/DirectSum/Decomposition.lean`: `DirectSum.decompose`.
 - `Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.lean`: `AlgebraicClosure`.
+- `Mathlib/RingTheory/Algebraic/Integral.lean`: `Subalgebra.algebraicClosure`, the elements of a
+  `k`-algebra that are algebraic over `k`.
 - `Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.lean`: `Module.FaithfullyFlat`.
 - Mathlib has no exponential maps in this sense, no factorially closed subrings and no
   Makar-Limanov invariant; they are defined here.
