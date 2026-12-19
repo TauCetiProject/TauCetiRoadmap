@@ -967,7 +967,12 @@ three- and four-term cancellations.
   factorization literature that it uses are stated and proved for the foam complexes.
 - *Triply graded (HOMFLYPT) homology* (Khovanov–Rozansky, *Matrix factorizations and link homology
   II*) and Lewark's reduced–unreduced spectral sequence and linear independence results built on
-  it (Lewark, Theorems 1–3): they rest on Soergel bimodules, which no roadmap in the library owns.
+  it (Lewark, Theorems 1–3): triply graded homology from Soergel bimodules is the SoergelBimodules
+  roadmap's (its Layer 6); the Khovanov–Rozansky matrix factorization definition and Rasmussen's
+  spectral sequences from it to `sl(N)` homology are outside that roadmap as well (its Scope and
+  ownership), since no roadmap owns graded matrix factorizations; Lewark's results, which are
+  proved with Khovanov–Rozansky's matrix factorization complexes and Rasmussen's spectral
+  sequences, are not targets here.
 - *Lewark–Lobb's sliceness obstructions beyond slice-torus invariants and computer calculations*
   (their §§4–6), and the topological applications of `ℷ_N` (their Propositions 1.11–1.12): they rest
   on computations with specific knots.
