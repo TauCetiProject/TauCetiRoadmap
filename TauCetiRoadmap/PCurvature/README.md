@@ -375,8 +375,9 @@ image of the relative Frobenius `A ⊗_{R, F_R} R → A`, `a ⊗ r ↦ r a^p`, o
 SchemeAndStackFoundations §0.29 on `Spec A`. Prove `apply_eq_zero_of_mem_frobeniusImage` (every
 derivation vanishes on it). For `A` smooth over `R` of characteristic `p`, prove that the
 relative Frobenius is injective with image `frobeniusImage R A p` (it is finite locally free of
-positive rank, `relativeFrobenius_smooth_rank`), and `kaehlerD_eq_zero_iff`: `d a = 0` if and only
-if `a ∈ frobeniusImage R A p` (degree `0` of `DerivedDeRham.smoothCartier`). Define
+positive rank, SchemeAndStackFoundations §0.29, *finrank_relativeFrobenius_of_smooth*), and
+`kaehlerD_eq_zero_iff`: `d a = 0` if and only if `a ∈ frobeniusImage R A p` (degree `0` of
+`DerivedDeRham.smoothCartier`). Define
 `horizontalSections p ∇`, the horizontal sections `M^∇ = {m | ∇ m = 0}` of a connection on `M`,
 as a `frobeniusImage R A p`-submodule of `M` (by the Leibniz rule, since `d` vanishes on
 `frobeniusImage R A p`); it is not an `A`-submodule.
@@ -792,7 +793,7 @@ and its comparison with zero curvature when `Ω¹_{A/R}` is finite projective.
 `DerivedDeRham.smoothCartier`, `H^i(Ω•_{B/A}) ≅ ∧^i Ω¹_{B^{(1)}/A}`; Layer 2.0 uses degree `0`.
 
 **From SchemeAndStackFoundations.** §0.29, `SchemeFrobenius.schemeFrobeniusTwist`,
-`SchemeFrobenius.relativeFrobenius` and `relativeFrobenius_smooth_rank` (2.0); §0.8,
+`SchemeFrobenius.relativeFrobenius` and *finrank_relativeFrobenius_of_smooth* (2.0); §0.8,
 `etale_coordinates` (2.1); §0.9, `finite_presentation_limits` and `spreading_out_models` (3.2).
 
 ## References
