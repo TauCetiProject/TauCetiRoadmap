@@ -29,8 +29,8 @@ interpretation of the residue field and value group, and the finitely ramified A
 SaturationAndQuantifierElimination, which supplies saturated extensions, model completeness,
 quantifier elimination tests, the theory of `ℤ`-groups and decidability; and on
 LocalFieldsRamificationPartII, which supplies henselization, coarsening and Krasner's lemma. It
-feeds two planned roadmaps of the same series: GaloisCharacterizationOfPadicallyClosedFields,
-which proves the converse of Layer 7, and CiFieldsAndArtinsConjecture. It is the general form of
+feeds CiFieldsAndArtinsConjecture, and GaloisCharacterizationOfPadicallyClosedFields, a planned
+roadmap of the same series, which proves the converse of Layer 7. It is the general form of
 the Macintyre elimination that LogicAndDefinabilityInNumberTheory states over a fixed finite
 extension of `ℚ_p`.
 
@@ -498,14 +498,14 @@ Layer 3.
 
 ## Downstream consumers
 
-GaloisCharacterizationOfPadicallyClosedFields and CiFieldsAndArtinsConjecture are planned roadmaps
-of the same series.
+GaloisCharacterizationOfPadicallyClosedFields is a planned roadmap of the same series.
 
 - **GaloisCharacterizationOfPadicallyClosedFields.** Layer 7 as the direction it reverses: a field
   whose absolute Galois group is an open subgroup of `G_{ℚ_p}` is p-adically closed. Layer 5's
   uniqueness and definability of the p-valuation (Thm. 6.15).
-- **CiFieldsAndArtinsConjecture.** Layer 3 for the models of `Th(ℚ_p)` and their fixed-prime
-  theory.
+- **CiFieldsAndArtinsConjecture.** 3.3: a p-adically closed field of p-rank `1` is elementarily
+  equivalent to `ℚ_p`, so for each degree vector `d` and each `p` outside the finite exceptional
+  set `A(d)` it is `C_2` for systems of degrees `d` (CiFieldsAndArtinsConjecture §2.4).
 - **LogicAndDefinabilityInNumberTheory.** Its §2.2 states Macintyre's elimination over a fixed
   finite extension `F` of `ℚ_p` in the ring language with coefficients from `F` and the power
   predicates. Thm. 5.6 here is the uniform statement for all p-adically closed fields of p-rank

@@ -37,8 +37,9 @@ henselization of a valued field and the composition and coarsening of valuations
 valuation subrings, henselian local rings and Witt vectors, and on RigidAnalyticGeometry, which
 supplies quantifier elimination for algebraically closed valued fields. It feeds
 PadicallyClosedFields, whose classification of `p`-adically closed fields of `p`-rank `d` uses the
-finitely ramified case, and the planned roadmap CiFieldsAndArtinsConjecture, which uses the fixed-prime
-theory of `ℚ_p` beside the asymptotic transfer of LogicAndDefinabilityInNumberTheory.
+finitely ramified case, and CiFieldsAndArtinsConjecture, which uses the residue characteristic `0`
+theorem and the axioms of `Th(ℚ_p)` beside the asymptotic transfer of
+LogicAndDefinabilityInNumberTheory.
 
 Layer 0 fixes the language and interprets the residue field and the value group. Layer 1 treats
 algebraically closed valued fields. Layer 2 builds pseudo-Cauchy sequences and maximal fields, and Layer 3
@@ -525,12 +526,11 @@ SaturationAndQuantifierElimination Layers 3 and 4; LocalFieldsRamificationPartII
 
 ## Downstream consumers
 
-CiFieldsAndArtinsConjecture is a planned roadmap of the same series.
-
 - **PadicallyClosedFields.** Layer 0 for the language, Layer 5.6 for the coarse valuation, Layer
   5.8 for a classification of the completions of the theory of `p`-adically closed fields of
   `p`-rank `d` by their residue rings, and Layer 6.1 for the case `d = 1`.
-- **CiFieldsAndArtinsConjecture.** Layer 6.1 for the fixed-prime theory of `ℚ_p`.
+- **CiFieldsAndArtinsConjecture.** 0.2, 5.3 and 6.1 for the computability of the exceptional set
+  of Artin's conjecture, and 5.5 for the Witt vectors of an algebraically closed field.
 - **LogicAndDefinabilityInNumberTheory.** Its §1.4 is the angular-component form of 5.3. The two
   are stated independently, in different languages.
 
