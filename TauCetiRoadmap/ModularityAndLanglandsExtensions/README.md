@@ -1387,7 +1387,7 @@ Route: Belt5.2/6.2’s exterior integral/local nonzero choices (2.2),entire in o
 
 ([Shahidi 1997](#reference-shahidi-1997), Thm. 1.1 p.312, even-rank proof §2 pp.313–317, odd-rank reduction §3 pp.317–320 and the completed functional equation Thm. 4.1 p.321; [Belt](#reference-belt-square), Thm. 2.2 p.5, proofs pp.30–32 and 36–37; Thm. 5.2 and proof pp.41–42, Thm. 6.2 p.45; [BCGP], proof of Lemma 8.3.2, p.247.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 (unramified L-group factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.3.1, Rankin–Selberg continuation/poles; SR, normalized induction; AutomorphicSpectralTheory §2.1, meromorphic local intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 supplies its unramified Euler factors.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 (unramified L-group Euler factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.3.1, Rankin–Selberg continuation/poles; SR, normalized induction; AutomorphicSpectralTheory §2.1, meromorphic local intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here.
 
 ### 3.4 Symplectic and orthogonal type of a self-dual cuspidal representation
 
