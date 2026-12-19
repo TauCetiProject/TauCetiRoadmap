@@ -814,14 +814,9 @@ element in an `E`-basis of `E′` shows that it is fixed along `F` exactly when 
 comparison maps and the predicate. Applying it after each finite extension of `K` gives the potential
 equivalence. The optional finite coefficient-field model is ArithmeticGaloisRepresentations §1.5.
 
-(a) (*the comparison criterion without a coefficient-field choice*) For any rational representation of `(Γ,j)`,
-prove that the crystalline comparison map of PadicPeriodRings §7.3 is an isomorphism if and only if
-`MaxAdmissible` holds. No finite `ℚ_p`-dimension, continuity or finite coefficient-field model is assumed.
-For the forward implication, extend the supplied crystalline comparison along `B_cris→B_max`.
-For the converse, write each `1⊗v` as a finite `B_max`-linear combination of invariant periods and apply `φ⊗1`.
-Since `φ(B_max)⊆B_cris`, the transformed coefficients and invariant periods lie in `B_cris⊗V`, proving
-surjectivity of the crystalline comparison map; injectivity is the general algebraic result of PadicPeriodRings §7.2.
-The transformation fixes `1⊗v`, so no surjectivity of `φ` on `B_max` is needed.
+(a) (*the comparison criterion without a coefficient-field choice*) Apply PadicPeriodRings §7.3's maximal-period criterion
+to the rational representation of `(Γ,j)`. Under `B_max ⊗ T ≃ B_max ⊗_{ℚ_p} (T ⊗_{ℤ_p} ℚ_p)`,
+its spanning condition is exactly `MaxAdmissible`.
 For potential crystallinity, prove equivalence with `PotentiallyMaxAdmissible` when `V` is finite-dimensional
 over any `ℚ_p`-extension `E` acting through commuting scalars. Fixed periods are `E`-stable; finitely many
 periods span the finitely generated `B_max⊗_{ℚ_p}E`-module `B_max⊗_{ℚ_p}V`, and one inverse-image subgroup
@@ -1128,12 +1123,11 @@ and `D_max(V) = (B_max ⊗_{ℚ_p} V)^{G_K}`.
 compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`-module, and with the comparison maps to
 `B_cris ⊗_{ℚ_p} V` and `B_max ⊗_{ℚ_p} V`. The comparison map `B_max ⊗_{K_0} D_max(V) → B_max ⊗_{ℚ_p} V` is injective.
 
-(d) (*the `B_max` criterion for crystallinity*) Prove a theorem, rather than a definitional identification:
-`V` satisfies the imported crystalline predicate of PadicPeriodRings §7.3 if and only if `MaxAdmissible` holds for
-the action on `T`, that is, if and only if `(B_max ⊗ T)^{G_K}` spans `B_max ⊗ T` over `B_max`. On the
-finite-dimensional `ℚ_p` domain, equivalently, `dim_{K_0} D_cris(V) = dim_{ℚ_p} V` if and only if this spanning
-condition holds. Use this equivalence to restate the route's `B_max`-admissibility results on the canonical
-crystalline predicate; do not introduce a second one.
+(d) (*the `B_max` criterion for crystallinity*) Apply PadicPeriodRings §7.3 via 3.1 (a). The crystalline predicate
+on `V` is equivalent to `MaxAdmissible` for the action on `T`, that is, to `(B_max ⊗ T)^{G_K}` spanning
+`B_max ⊗ T` over `B_max`. On the finite-dimensional continuous `ℚ_p` domain, the dimension criterion of
+PadicPeriodRings §7.3 identifies this with `dim_{K_0} D_cris(V) = dim_{ℚ_p} V`. Use this equivalence to restate
+the route's `B_max`-admissibility results on the canonical crystalline predicate.
 
 (e) (*potentially crystalline*) `D_pcris(T)` is the union, over the finite extensions `L` of `K` in `ℚ̄_p`, of the
 images under `ι ⊗ 1` of the `D_cris,L(V) = (B_cris ⊗_{ℚ_p} V)^{G_L}`; and `PotentiallyMaxAdmissible` holds for
@@ -2385,7 +2379,8 @@ of PadicPeriodRings §7.4; each implies the other. The first statement of 1.5 (c
 with `B_cris` (PadicPeriodRings §7.3), with the invariants compared for every `V`, filters, groups over `G_p`,
 automatic continuity and coefficients in `ℚ̄_p`.
 
-*Proof route:* (a)–(e) are 3.5 (c)–(g), (f) is 3.1 (b) and (g) is 3.1 (a).
+*Proof route:* (a)–(e) are 3.5 (c)–(g), (f) is 3.1 (b), and (g) uses PadicPeriodRings §7.3 for
+the maximal-period criterion and 3.1 (a) for the potential criterion.
 
 In (a)–(c), `V` is a continuous representation of `G_K`, with a commuting action of `R`, and `T` either `V` or a
 lattice in `V`.
@@ -2433,7 +2428,7 @@ PadicPeriodRings §7.3 is an isomorphism if and only if `MaxAdmissible` holds. I
 field `E ⊇ ℚ_p` acting through commuting scalars, `E/ℚ_p` not necessarily finite, then `V` is potentially
 crystalline if and only if `PotentiallyMaxAdmissible` holds.
 
-*Needs:* 3.1, 3.5; PadicPeriodRings §§7.2–7.3 (injectivity and the crystalline comparison-isomorphism predicate)
+*Needs:* 3.1, 3.5; PadicPeriodRings §§7.2–7.3 (injectivity and the maximal-period criterion for crystallinity).
 
 ### 7.3 Hodge–Tate jumps
 

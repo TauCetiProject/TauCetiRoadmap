@@ -667,9 +667,8 @@ Prove `t/ξ∈B_cris^+` by the logarithm expansion, hence `tx_n→0` there. Thus
 - `K=Frac W(𝔽_p(s)^perf)` is allowed despite being infinite over `ℚ_p`; `K₀=K`, and no finite-residue-field or local compactness assumption is inserted.
 - `ξ∈pA_max`, and the map from the principal envelope sends every `γ_n(ξ)` to
   `(p^n/n!)(ξ/p)^n`. The maximal period ring does not replace the PD completion defining `A_cris`.
-- Under the supplied embeddings, `φ(B_max)⊆B_cris⊆B_max⊆B_dR`. The auxiliary `B_max`-admissibility
-  criterion is compared with §7.3's crystalline predicate in ShortGRH/CrystallineRepresentationsAndKisinModules
-  §7.2, not by identifying `B_cris` and `B_max` as rings.
+- Under the supplied embeddings, `φ(B_max)⊆B_cris⊆B_max⊆B_dR`. Section 7.3 uses the Frobenius
+  factorisation through `B_cris` to prove the maximal-period criterion for crystallinity.
 - The ramified presentation and its comparison with `K⊗_{K₀}B_max⁺` give the same map into `B_dR⁺`;
   the `θ_v` proof uses linear coordinates, not an identification of these period rings with power-series rings.
 - `φ(t)=pt` and `N_pφ=pφN_p`; assigning `φ(u)=u` would violate the latter identity on `u`.
@@ -802,6 +801,22 @@ period action and `Γ`-invariants of §6.1. Define potential crystallinity by cr
 one finite extension of `K` (or its inverse-image subgroup in `Γ`). A stable lattice is called crystalline
 when its rational representation is; this does not define an integral or torsion crystalline condition.
 
+**Maximal-period criterion for crystallinity.** For every `K` of the Conventions and every
+`ℚ_p`-vector space `V` with a linear `G_K`-action, prove that `IsCrystalline V` holds if and only if
+`(B_max⊗_{ℚ_p}V)^{G_K}` spans `B_max⊗_{ℚ_p}V` over `B_max`. The same criterion holds for the
+pulled-back period action of a group `Γ` surjecting onto `G_K` as in §6.1, with invariants under `Γ`.
+The criterion uses the same algebraic comparison-isomorphism predicate over all these fields and actions.
+
+For the forward implication, extend the comparison isomorphism along the equivariant ring embedding
+`B_cris→B_max` of §5.2. The images of crystalline invariant periods are maximal invariant periods and
+already span. Conversely, write each `1⊗v` as a finite `B_max`-linear combination of maximal invariant
+periods. Apply `φ⊗1` to this equality. By §5.2, Frobenius commutes with the period action and factors
+through `B_cris`, so both the transformed coefficients and transformed invariant periods belong to
+the crystalline tensor expression. The left side remains `1⊗v`. Since `B_cris⊗_{ℚ_p}V→B_max⊗_{ℚ_p}V`
+is injective, this gives the same equality in `B_cris⊗_{ℚ_p}V` and makes `α_cris,V` surjective.
+Use §7.2 for its injectivity. For the pulled-back action the same argument applies since the image
+of `Γ` on the period rings is the image of `G_K`, so the coefficient fixed fields are unchanged.
+
 **Coefficient-field independence.** This definition both avoids restricting to coefficient fields finite-dimensional
 over `ℚ_p` and avoids specifying a chosen coefficient field as part of the definition. For example it applies
 directly to a finite-dimensional `ℚ̄_p`-representation, viewed as a `ℚ_p`-vector space. A commuting coefficient
@@ -841,7 +856,7 @@ This section owns the general theorems. PadicHodgeTheory and FiniteFlatGroupsAnd
 
 *Source:* Fontaine, Représentations p-adiques semi-stables, §5.1.7, pp.157–158 (the period comparison implications at perfect-residue base); Brinon–Conrad, Proposition 9.1.9, p.133, and Lemmas 9.2.12–9.2.13, p.145, at arbitrary perfect residue field. The algebraic proof above uses the general period embeddings, injective comparison maps and scalar extension, rather than a dimension count.
 
-*Needs:* §§5.4–5.5, 6.1–6.2, 7.1–7.2; Mathlib algebraic scalar extension, bases and faithful flatness.
+*Needs:* §§5.2, 5.4–5.5, 6.1–6.2, 7.1–7.2; Mathlib algebraic scalar extension, bases and faithful flatness.
 
 ### 7.4 The fundamental exact sequence
 
