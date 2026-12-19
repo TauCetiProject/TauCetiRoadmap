@@ -401,9 +401,9 @@ terminates in `P`. Route (AGM §5.6, Steps 1–5):
   with no accidental `Z̈₂`-loops, hence fully `P̈₂`-elliptic, and by 2.3 it terminates in free
   products of free groups and members of `P̈₂`;
 - *Step 5*: `G̈₂` is hyperbolic and virtually compact special, so
-  CubicalHierarchiesAndCombination §4.4, which has no terminal condition
-  (`IsVirtuallyConvexInRAAG.exists_isTISubgroup_induced`), gives `G₀ ⊴˙ G̈₂` such that for every
-  `G₃ ≤ G₀` normal of finite index in `G̈₂` the induced hierarchy of `G₃`
+  CubicalHierarchiesAndCombination §4.4, in its form for every quasiconvex hierarchy of a
+  hyperbolic virtually compact special group, which has no terminal condition, gives `G₀ ⊴˙ G̈₂`
+  such that for every `G₃ ≤ G₀` normal of finite index in `G̈₂` the induced hierarchy of `G₃`
   (CubicalHierarchiesAndCombination §3.2) is malnormal and quasiconvex; take `G₃` the normal core of
   `G₀` in `G`. The induced hierarchy is fully `P₃`-elliptic for the induced structure `P₃`
   (CubicalHierarchiesAndCombination §5.2). Its terminal groups are finite-index subgroups of
@@ -752,7 +752,8 @@ is CubicalHierarchiesAndCombination §6.4. Deduce:
   special is virtually compact special (Wise's quasiconvex hierarchy theorem; no malnormality is
   assumed);
 - a hyperbolic group with a finite normal subgroup whose quotient is virtually compact special is
-  virtually compact special (CubicalHierarchiesAndCombination §6.4, `IsQVH.of_surjective`).
+  virtually compact special (CubicalHierarchiesAndCombination §6.4: an extension of a group in QVH
+  by a finite group is in QVH).
 
 *Needs:* 6.3, 6.4; CubicalHierarchiesAndCombination §§2.4, 4.2, 6.4;
 RightAngledArtinGroupsAndSpecialCubeComplexes §4.6.
@@ -838,7 +839,8 @@ cube complex of smaller dimension. Prove the reductions used in 12.1:
 
 Otherwise every hyperplane stabiliser has infinite index in `G`, which is what 8.3 uses; no
 passage to an essential action is needed. Agol's reduction to faithful actions (Agol, Lemma 2.8)
-is replaced by CubicalHierarchiesAndCombination §6.4 (`IsQVH.of_surjective`) in 11.4.
+is replaced in 11.4 by the closure of QVH under extensions by finite groups
+(CubicalHierarchiesAndCombination §6.4).
 
 *Needs:* CATZeroCubeComplexes §§7.1, 9.4; GromovHyperbolicGroups §8.1.
 
@@ -1157,8 +1159,9 @@ hence bijective, on vertex links. The immersion gives a homomorphism `ρ : π₁
 which is connected. Then `ρ` is injective, as `π₁V_0` acts freely on `Ṽ_0`, and its image has
 finite index, as it acts cocompactly on `Ẋ` and `G/K₀` acts properly. The hierarchy of `V_0` (its
 walls, colour by colour) is quasiconvex and terminates in trivial groups, so `π₁V_0` is in QVH, and
-so is `G` (CubicalHierarchiesAndCombination §6.4, `IsQVH.of_surjective` and finite-index
-overgroups). Agol remarks that this hierarchy is malnormal (`π₁V_0` in MQH); that is not used.
+so is `G` (CubicalHierarchiesAndCombination §6.4: QVH is closed under hyperbolic finite-index
+overgroups and under extensions by finite groups). Agol remarks that this hierarchy is malnormal
+(`π₁V_0` in MQH); that is not used.
 
 *Needs:* 11.3; CATZeroCubeComplexes §5.3; CubicalHierarchiesAndCombination §6.4.
 
@@ -1593,9 +1596,12 @@ Coxeter groups are virtually special by RightAngledArtinGroupsAndSpecialCubeComp
 
 - `IsVirtuallyTorsionFree`, `Splitting`, `Hierarchy`, `Hierarchy.IsQuasiconvex`, `IsQVH` (copied).
 - Sections: CubicalHierarchiesAndCombination §§1.3, 2.1, 2.3, 2.4, 3.2, 4.2, 5.1, 5.2, 6.1, 6.2.
-- CubicalHierarchiesAndCombination §4.4 (`Hierarchy.exists_isTISubgroup_induced`,
-  `IsVirtuallyConvexInRAAG.exists_isTISubgroup_induced`).
-- CubicalHierarchiesAndCombination §6.4 (`IsQVH.of_surjective`).
+- CubicalHierarchiesAndCombination §4.4 (virtually malnormal induced hierarchies, in both its
+  forms: for a quasiconvex hierarchy with separable edge groups of a hyperbolic virtually
+  torsion-free group, and for every quasiconvex hierarchy of a hyperbolic virtually compact special
+  group).
+- CubicalHierarchiesAndCombination §6.4 (an extension of a group in QVH by a finite group is in
+  QVH).
 - CubicalHierarchiesAndCombination §6.5 (`Splitting.isVirtuallyTorsionFree`).
 - CubicalHierarchiesAndCombination §9.1 (its first item, and `Splitting.isVirtuallyConvexInRAAG`).
 - CubicalHierarchiesAndCombination §9.2 (`Hierarchy.isVirtuallyConvexInRAAG`).
@@ -1604,11 +1610,10 @@ Coxeter groups are virtually special by RightAngledArtinGroupsAndSpecialCubeComp
 
 - `IsVirtuallyConvexInRAAG`, `IsLarge`, `IsRFRS`, `IsVirtuallyRFRS` (copied).
 - Sections: RightAngledArtinGroupsAndSpecialCubeComplexes §§4.1, 4.4.
-- RightAngledArtinGroupsAndSpecialCubeComplexes §4.6
-  (`IsVirtuallyConvexInRAAG.exists_injective_toGL`, `IsVirtuallyConvexInRAAG.residuallyFinite`,
-  `IsVirtuallyConvexInRAAG.exists_finiteIndex_isMulTorsionFree`).
-- RightAngledArtinGroupsAndSpecialCubeComplexes §6.2
-  (`IsVirtuallyConvexInRAAG.isSeparable_of_isQuasiconvex`).
+- RightAngledArtinGroupsAndSpecialCubeComplexes §4.6 (virtually compact special groups are linear
+  over `ℤ`, residually finite and virtually torsion-free).
+- RightAngledArtinGroupsAndSpecialCubeComplexes §6.2 (in a hyperbolic virtually compact special
+  group every quasiconvex subgroup is separable).
 - RightAngledArtinGroupsAndSpecialCubeComplexes §6.4 (`IsVirtuallyConvexInRAAG.isLarge`).
 - RightAngledArtinGroupsAndSpecialCubeComplexes §8.3 (`IsVirtuallyConvexInRAAG.isVirtuallyRFRS`).
 
