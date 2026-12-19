@@ -10868,8 +10868,12 @@ This roadmap leaves the following to other roadmaps.
   no obstruction class (Layers 1.6, 11.2 and 11.3: dimension at most three, through Moise's
   theorem); Part II does not take up the torus trick, topological microbundles, the
   Kirby–Siebenmann obstruction, the TOP/PL comparison or the smoothing of PL discs in smooth
-  `4`-manifolds, so FourManifolds' contract
-  `gap:tangent-microbundle-stable-classifier`, addressed to this roadmap, is met by neither.
+  `4`-manifolds. So neither supplies what FourManifolds asks of this roadmap for a topological
+  `n`-manifold: its tangent microbundle as an `ℝⁿ`-bundle with structure group `TOP(n)` and its
+  stable classifying map to `BTOP`, the map `BPL → BTOP` with the Kirby–Siebenmann class as the
+  obstruction to a stable PL reduction, and a proper locally flat embedding in some Euclidean
+  space with a stable normal microbundle, unique up to stable isomorphism. TopologicalManifolds,
+  which consumes this roadmap, owns them (its §§1.2, 1.3, 1.5, 2.2 and 5.2).
 - **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
