@@ -1,7 +1,9 @@
 import Mathlib
 import TauCeti.Combinatorics.Graph.Orientation.Hakimi
 import TauCeti.Combinatorics.PermutationTriple.EulerCharacteristic
-import TauCetiRoadmap.BienaymeGaltonWatsonTrees.Suggested
+import TauCeti.Combinatorics.Tree.LocallyFinite
+import TauCeti.Combinatorics.Tree.Plane.Address
+import TauCeti.Probability.GaltonWatson.Kernel
 
 /-!
 # Planar maps: enumeration and bijections with labelled trees: target signatures
@@ -21,14 +23,15 @@ fixed-point-free involution `α`, face permutation `φ = σ * α`), read as a ma
 equivalence `equivMapTriple`. Its Euler characteristic, connectedness and genus are those of its
 triple. Maps with `n` edges are counted on `Fin (2 * n)`, rooted at `0`, up to relabellings that
 fix the root. Plane trees, their weights, the Bienaymé–Galton–Watson (BGW) law and the
-size-conditioned law are those of BienaymeGaltonWatsonTrees (imported from its `Suggested.lean`);
+size-conditioned law are those of BienaymeGaltonWatsonTrees, restated here on Tau Ceti's plane
+trees with unit labels and Tau Ceti's locally finite trees, as no roadmap module is imported;
 identities between weights are stated in `ℝ≥0∞`. The JS offspring and two-type theorems and
 the global tree pushforward `map_boltzmannLaw` assume the README's weight
 hypothesis (W) as `hq2 : ∃ k : ℕ, 2 ≤ k ∧ q k ≠ 0` together with `IsAdmissible q` (which forces
 `q k < ∞` for `k ≥ 1`); by `one_lt_jsPartition` they then have `1 < Z < ∞`. The total weights
 and the fixed-size tree pushforward are stated for every `q`. The identification of the
 fixed-size map law with global conditioning uses `1 < Z < ∞` and positive size weight. The
-simply generated law is BienaymeGaltonWatsonTrees' `simplyGeneratedLaw`, which is the zero measure
+simply generated law `simplyGeneratedLaw` (BienaymeGaltonWatsonTrees 4.1) is the zero measure
 for a size of zero or infinite weight.
 
 Coverage. Stated here: the comparison with permutation triples (one theorem whose clauses the
@@ -74,7 +77,7 @@ open scoped ENNReal NNReal
 
 namespace TauCetiRoadmap.PlanarMaps
 
-open TauCetiRoadmap.BienaymeGaltonWatsonTrees TauCetiRoadmap.PopulationDynamics
+open TauCeti (LocallyFiniteTree prune)
 
 /-! ## Layer 1: combinatorial maps -/
 
@@ -431,6 +434,25 @@ plane trees with `n + 1` vertices (BienaymeGaltonWatsonTrees 2.6). -/
 theorem natCard_rootedClass_isTree {n : ℕ} (hn : 1 ≤ n) :
     Nat.card (RootedClass (D := Fin (2 * n)) (fun M ↦ M.IsTree) ⟨0, by omega⟩) = catalan n :=
   sorry
+
+/-- 1.7: finite plane trees (BienaymeGaltonWatsonTrees 1.1) are Tau Ceti's plane trees with unit
+labels; their `vertices`, `size` and `degreeAt` are the Ulam–Harris addresses in depth-first order
+(children numbered from `1`), the number of vertices and the number of children of a vertex. -/
+abbrev PlaneTree : Type := TauCeti.PlaneTree Unit
+
+mutual
+/-- 1.7: the contour walk with values in addresses: the vertices visited by the depth-first walk
+that crosses every edge twice; its depths are the contour sequence of BienaymeGaltonWatsonTrees
+2.3 (`contourAddresses_spec` there). -/
+def PlaneTree.contourAddresses : PlaneTree → List (List ℕ)
+  | .node _ ts => [] :: PlaneForest.childContourAddresses ts 1
+/-- 1.7: the part of `contourAddresses` after the root, for the children of the root numbered
+from `i`. -/
+def PlaneForest.childContourAddresses : List PlaneTree → ℕ → List (List ℕ)
+  | [], _ => []
+  | t :: ts, i =>
+    t.contourAddresses.map (i :: ·) ++ [] :: PlaneForest.childContourAddresses ts (i + 1)
+end
 
 /-- 1.7: the address `aᵢ` in the address-valued contour `t.contourAddresses = (a₀, …, a₂ₙ)` of a
 plane tree with `n` edges (BienaymeGaltonWatsonTrees 2.3); the root `[]` past the end. -/
@@ -798,15 +820,21 @@ theorem exists_bdg_equiv {n : ℕ} (hn : 1 ≤ n) :
     ∃ f : LabelledMobile n × Bool ≃ PointedBipartiteClass hn, IsBDGEquiv hn f :=
   sorry
 
+/-- 2.6: the child counts of the vertices in depth-first order (BienaymeGaltonWatsonTrees 2.1). -/
+def PlaneTree.degrees (t : PlaneTree) : List ℕ := t.vertices.map t.degreeAt
+
+/-- 2.6: the depths of the vertices in depth-first order (BienaymeGaltonWatsonTrees 2.2). -/
+def PlaneTree.heights (t : PlaneTree) : List ℕ := t.vertices.map List.length
+
 mutual
 /-- 2.6: the Janson–Stefánsson tree of the subtree of a white vertex. -/
 def jsWhite : PlaneTree → PlaneTree
-  | .node bs => jsChain bs
+  | .node _ bs => jsChain bs
 /-- 2.6: the chain `b₁ → b₂ → ⋯ → b_m → w` built from the black children of a white vertex; each
 `bᵢ` also carries the trees of its white children, before the continuation of the chain. -/
 def jsChain : List PlaneTree → PlaneTree
-  | [] => PlaneTree.leaf
-  | .node ws :: bs => .node (jsWhiteList ws ++ [jsChain bs])
+  | [] => .leaf ()
+  | .node _ ws :: bs => .node () (jsWhiteList ws ++ [jsChain bs])
 /-- 2.6: `jsWhite` along a list. -/
 def jsWhiteList : List PlaneTree → List PlaneTree
   | [] => []
@@ -1245,6 +1273,39 @@ end CombinatorialMap
 
 /-! ## Layer 4: Boltzmann maps -/
 
+/-- 4.1: every set of plane trees is measurable (the type is countable). -/
+instance : MeasurableSpace PlaneTree := ⊤
+
+/-- 4.1: the product weight `w(t) = ∏_{v ∈ t} w(k_v(t))` (BienaymeGaltonWatsonTrees 4.1). -/
+def PlaneTree.weight (w : ℕ → ℝ≥0∞) (t : PlaneTree) : ℝ≥0∞ := (t.degrees.map w).prod
+
+/-- 4.1: the partition function `Z_n(w) = ∑_{|t| = n} w(t)` (BienaymeGaltonWatsonTrees 4.1). -/
+def partitionFunction (w : ℕ → ℝ≥0∞) (n : ℕ) : ℝ≥0∞ :=
+  ∑' t : {t : PlaneTree // t.size = n}, t.1.weight w
+
+/-- 4.1: the simply generated law on trees with `n` vertices: mass `w(t) / Z_n(w)` at each `t`, and
+the zero measure when `Z_n(w)` is `0` or `∞` (BienaymeGaltonWatsonTrees 4.1). -/
+def simplyGeneratedLaw (w : ℕ → ℝ≥0∞) (n : ℕ) : Measure PlaneTree :=
+  (partitionFunction w n)⁻¹ •
+    Measure.sum fun t : {t : PlaneTree // t.size = n} ↦ t.1.weight w • Measure.dirac t.1
+
+/-- 4.2: the BGW tree with offspring law `ν` conditioned to have `n` vertices, as a law on plane
+trees (BienaymeGaltonWatsonTrees 4.2; its tilting and geometric cases are that roadmap's
+`sizeConditionedLaw_tiltedLaw` (4.3) and `sizeConditionedLaw_geometric` (4.4)). -/
+def sizeConditionedLaw (ν : Measure ℕ) (n : ℕ) : Measure PlaneTree :=
+  simplyGeneratedLaw (fun k ↦ ν {k}) n
+
+/-- 4.2: the locally finite tree of a plane tree: its degree function, pruned. -/
+def PlaneTree.toLocallyFinite (t : PlaneTree) : LocallyFiniteTree := prune t.degreeAt
+
+/-- 4.2: the BGW law with offspring law `ν`: the image under `prune` of independent offspring
+numbers of law `ν` at all addresses (Neveu's construction; BienaymeGaltonWatsonTrees 3.1). For a
+probability measure `ν` the tree is finite with probability the extinction probability of `ν`
+(`bgwLaw_isFinite`, 3.3 there), and a finite tree `t` has probability `∏_{v ∈ t} ν{k_v(t)}`
+(`bgwLaw_singleton`, 3.4). -/
+def bgwLaw (ν : Measure ℕ) : Measure LocallyFiniteTree :=
+  (Measure.infinitePi fun _ : List ℕ ↦ ν).map prune
+
 open Classical in
 /-- 4.1: the Boltzmann weight `∏_f q_{deg f / 2}` of a map, `0` if a face has odd degree. -/
 def boltzmannWeight {D : Type*} [Fintype D] [DecidableEq D] (q : ℕ → ℝ≥0∞)
@@ -1394,7 +1455,7 @@ theorem jsOffspringLaw_spec (q : ℕ → ℝ≥0∞) (hq : IsAdmissible q) (hq2 
         partitionFunction (jsWeight q) (n + 1) ≠ 0) ∧
       (∀ t : PlaneTree, bgwLaw (jsOffspringLaw q) {t.toLocallyFinite} =
         t.weight (jsWeight q) / jsPartition q) ∧
-      (offspringMean (jsOffspringLaw q) = 1 ↔
+      ((jsOffspringLaw q).offspringMean = 1 ↔
         jsPartition q ^ 2 * ∑' k : ℕ, ((k : ℝ≥0∞) + 1) * jsWeight q (k + 2) * jsPartition q ^ k = 1) :=
   sorry
 
@@ -1408,7 +1469,8 @@ theorem map_boltzmannLaw (q : ℕ → ℝ≥0∞) (hq : IsAdmissible q) (hq2 : �
     (hf : ∀ n : ℕ, IsBDGEquiv (Nat.le_add_left 1 n) (f n)) :
     (boltzmannLaw q).map
         (fun c : PointedBipartiteMap ↦ (jsWhite ((f c.1).symm c.2).1.1.1).toLocallyFinite) =
-      (bgwLaw (jsOffspringLaw q))[|{T : LocallyFiniteTree | T ≠ PlaneTree.leaf.toLocallyFinite}] :=
+      (bgwLaw (jsOffspringLaw q))[|{T : LocallyFiniteTree |
+        T ≠ PlaneTree.toLocallyFinite (.leaf ())}] :=
   sorry
 
 /-- 4.3: the alternating two-type weight of a plane tree: `μ₀` at even depth, `μ₁` at odd depth

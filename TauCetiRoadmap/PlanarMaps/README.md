@@ -161,8 +161,9 @@ header lists which targets are stated there and which only here.
   `eulerChar = V − E + F` (1.2). `IsPlanar` means connected with `V − E + F = 2`. Plane trees are
   planar maps with one face (`IsTree`). Bipartite means a two-colouring of vertices that every edge
   changes.
-- **Trees.** Finite plane trees are BienaymeGaltonWatsonTrees' `PlaneTree` (rose trees with Ulam–Harris
-  addresses, children numbered from `1`); `size` counts vertices, so a tree with `n` edges has
+- **Trees.** Finite plane trees are BienaymeGaltonWatsonTrees' plane trees, written `PlaneTree`:
+  Tau Ceti's `TauCeti.PlaneTree` with unit labels (rose trees with Ulam–Harris addresses, children
+  numbered from `1`); `size` counts vertices, so a tree with `n` edges has
   `size = n + 1`. Labels are integers. A mobile is a plane tree whose even-depth vertices are white
   (the root among them) and odd-depth vertices black.
 - **Two label rules.** A *labelling* (2.1, the Cori–Vauquelin–Schaeffer tree) changes by at most
@@ -267,14 +268,16 @@ the numbering `Fintype.equivFin D`, and `IsPlanar` (connected with `eulerChar = 
 - **invariants of the triple** (the invariant clauses of `toPermutationTriple_spec`), for every
   numbering `e`: the Euler characteristic of the triple does not depend on `e` and equals
   `V − E + F`, and the triple is connected iff `M` is. Route: two numberings differ by a
-  permutation of `Fin n`, whose action preserves the Euler characteristic (`eulerChar_smul`) and
-  connectedness (`isConnected_smul_iff`); the cell counts of 1.1. (Proved here.)
+  permutation of `Fin n`, whose action preserves the Euler characteristic
+  (`TauCeti.PermutationTriple.eulerChar_smul`) and connectedness
+  (`TauCeti.PermutationTriple.isConnected_smul_iff`); the cell counts of 1.1. (Proved here.)
 - **Euler's inequality** (`IsConnected.eulerChar_le_two`): a connected map has `χ ≤ 2`, `χ` is
   even, and `χ = 2 − 2 · genus`. These are Tau Ceti's `IsConnected.eulerChar_le_two`,
   `even_eulerChar` and `IsConnected.two_sub_two_mul_genus` for the triple of the map (BelyiMaps),
   and are not proved again.
 - For a map with `c` connected components, `χ ≤ 2c`: Tau Ceti's
-  `eulerChar_le_two_mul_card_monodromyOrbits`, the components being the monodromy orbits.
+  `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits`, the components being the
+  monodromy orbits.
 
 **Checks.**
 
@@ -290,7 +293,7 @@ the numbering `Fintype.equivFin D`, and `IsPlanar` (connected with `eulerChar = 
   definition of planarity by `χ = 2` alone would call it planar; `IsPlanar` requires
   connectedness, and `genus` is again the junk value `0`.
 - The single edge and the loop have genus `0`; their triples have Euler characteristic `2`, while
-  the trivial triple of degree `2` has `4` (Tau Ceti's `eulerChar_one`).
+  the trivial triple of degree `2` has `4` (Tau Ceti's `TauCeti.PermutationTriple.eulerChar_one`).
 
 *Needs:* 1.1; Tau Ceti `TauCeti.PermutationTriple.isConnected_smul_iff` (BelyiMaps 0.2),
 `TauCeti.PermutationTriple.IsConnected` (BelyiMaps 0.4), `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.eulerChar_smul`,
@@ -1951,10 +1954,20 @@ Eulerian maps; the quadratic method and matrix integrals; non-separable maps and
   (`orbitCount σ0 + orbitCount σ1 + orbitCount σinf − n`), `TauCeti.PermutationTriple.eulerChar_smul`, `TauCeti.PermutationTriple.even_eulerChar`,
   `TauCeti.PermutationTriple.IsConnected.eulerChar_le_two`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits`, `genus`,
   `TauCeti.PermutationTriple.IsConnected.two_sub_two_mul_genus`, `TauCeti.PermutationTriple.eulerChar_one`.
+- `TauCeti.PlaneTree` with `leaf`, `size`, `vertices` and `degreeAt`
+  (`TauCeti/Combinatorics/Tree/Plane/Address.lean` and its imports): with unit labels, the plane
+  trees of BienaymeGaltonWatsonTrees 1.1. `TauCeti.LocallyFiniteTree` and `TauCeti.prune`
+  (`TauCeti/Combinatorics/Tree/LocallyFinite.lean`), and `MeasureTheory.Measure.offspringMean`
+  (`TauCeti/Probability/GaltonWatson/Kernel.lean`): the locally finite trees and the pruning of
+  BienaymeGaltonWatsonTrees 1.3, and the mean of PopulationDynamics 1.1.
 
 ### From TauCetiRoadmap.BienaymeGaltonWatsonTrees
 
-Imported from its `Suggested.lean` (namespace `TauCetiRoadmap.BienaymeGaltonWatsonTrees`).
+Its `Suggested.lean` is not imported. `Suggested.lean` writes the plane trees of 1.1 as Tau Ceti's
+(above) and restates, with the same meaning, the definitions its statements use:
+`PlaneTree.contourAddresses` (with `PlaneForest.childContourAddresses`), `PlaneTree.degrees`,
+`PlaneTree.heights`, `PlaneTree.weight`, `PlaneTree.toLocallyFinite`, `partitionFunction`,
+`simplyGeneratedLaw`, `sizeConditionedLaw` and `bgwLaw`. Nothing else listed below is restated.
 
 - 1.1: `PlaneTree` (`node : List PlaneTree → PlaneTree`), `PlaneTree.leaf`, `PlaneTree.vertices`
   (Ulam–Harris addresses in depth-first order, children from `1`), `PlaneTree.size` (vertices),
@@ -1975,7 +1988,8 @@ Imported from its `Suggested.lean` (namespace `TauCetiRoadmap.BienaymeGaltonWats
 
 ### From TauCetiRoadmap.PopulationDynamics
 
-Namespace `TauCetiRoadmap.PopulationDynamics`, through the import of BienaymeGaltonWatsonTrees.
+Not imported: `Suggested.lean` uses Tau Ceti's `MeasureTheory.Measure.offspringMean`, defined as
+1.1 defines `offspringMean`.
 
 - 1.1: `offspringMean ν = ∫⁻ k, k ∂ν`.
 - 1.4: `extinctionProb_eq_one_iff` (extinction is almost sure iff the mean is at most `1` and
