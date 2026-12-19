@@ -92,6 +92,7 @@ body:
         - ArithmeticTensorPrices
         - ArtinRepresentations
         - AssociationSchemes
+        - AsymptoticDimension
         - AsymptoticExpansions
         - AsymptoticSpectra
         - AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials
@@ -107,6 +108,7 @@ body:
         - AutomorphicSpectralTheory
         - AutomorphicSpectralTheoryPartII
         - AutomorphismsOfFreeGroups
+        - AutomorphismsOfTheAffinePlane
         - AutomorphyLiftingBeyondTaylorWiles
         - AxKochenErshov
         - AxiomaticCharacterizationsOfEntropy
@@ -265,6 +267,9 @@ body:
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DegreeOfRationalApproximation
+        - DegreeTheory
+        - DeligneInterpolationCategories
+        - DeligneLusztigTheory
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
@@ -295,6 +300,7 @@ body:
         - DiscriminantAnalysisAndLogisticRegression
         - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons
+        - DistinctDistances
         - DoubleAffineHeckeAlgebras
         - DrinfeldModulesAndTModulesPartII
         - DynamicalDegreesOfRationalMaps
@@ -378,6 +384,7 @@ body:
         - FaltingsFinitenessAndIsogenyTheoremsPartII
         - FarguesFontaineDiamonds
         - FastAndNonequispacedFourierTransforms
+        - FatouComponentsOfRationalMaps
         - FieldOfNorms
         - FilteredLocalGaloisGroups
         - FinancialMathematics
@@ -448,6 +455,7 @@ body:
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralEllipticBoundaryProblems
+        - GeneralTheoryOfProcesses
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
@@ -505,6 +513,7 @@ body:
         - HabiroRings
         - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
+        - HallAlgebraOfFiniteAbelianPGroups
         - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
         - HamiltonianFloerOperations
@@ -524,6 +533,7 @@ body:
         - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
+        - HigherRecursionTheory
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
@@ -645,6 +655,7 @@ body:
         - LinearMultistepMethods
         - LinearQuadraticControl
         - LinearSystemsAndControl
+        - LinesOnSurfacesInThreeSpace
         - LocalAnabelianGeometry
         - LocalAnabelianGeometryPartII
         - LocalExplicitReciprocity
@@ -656,11 +667,13 @@ body:
         - LocalPurity
         - LocalUniformization
         - LocalVariationalFieldTheory
+        - LocalWeakConvergenceOfGraphs
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
         - LocallyCompactAbelianGroups
         - LocallyConvexDuality
+        - LocallyNilpotentDerivationsAndExponentialMaps
         - LogCalabiYauPairs
         - LogConcaveFunctionalInequalities
         - LogPluricanonicalForms
@@ -714,6 +727,7 @@ body:
         - MeanFieldAndBeliefPropagation
         - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
+        - MeasurableCardinalsAndUltrapowers
         - MellinBarnesIntegralsMeijerGAndFoxH
         - MellinTransformOnWeightedSpaces
         - MetaplecticAutomorphicForms
@@ -853,6 +867,7 @@ body:
         - PhiGammaModulesAndIwasawaCohomology
         - PivotalSpherical
         - PlanarMaps
+        - PlanarQuasiconformalMaps
         - Poincare3D
         - PoincareBendixson
         - PointProcessLikelihood
@@ -866,6 +881,7 @@ body:
         - PolynomialGaloisGroupsPartIII
         - PolynomialInterpolationAndBestApproximation
         - PolynomialMethodInCombinatorics
+        - PolynomialPartitioningAndIncidences
         - PolynomialRemainderSequencesAndResultants
         - PolynomialsOverFiniteFields
         - PopulationDynamics
@@ -921,9 +937,11 @@ body:
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
+        - QuantumTypeAWebs
         - QuasiHopfAlgebrasAndTwists
         - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
+        - QuasiconformalDeformationsOfRationalMaps
         - QuasilinearHyperbolicSystems
         - QuasirandomGraphs
         - QuasiregularMaps
@@ -934,6 +952,7 @@ body:
         - QueueingNetworksAndReversibility
         - QueueingTheory
         - QuiverRepresentationsPartII
+        - RBoundedness
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
@@ -985,6 +1004,7 @@ body:
         - ResolutionOfSingularitiesCharacteristicZero
         - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
+        - ReverseMathematics
         - RicciFlow
         - RiemannHypothesisForDirichletLFunctions
         - RiemannianGeometry
@@ -997,6 +1017,7 @@ body:
         - RootSystemsPartII
         - RotationDiscrepancy
         - RuinTheory
+        - RulerAndCompassConstructions
         - RungeKuttaOrderTheoryAndBSeries
         - RungePhenomenonAndLebesgueConstants
         - RuntimeAnalysisOfEvolutionaryAlgorithms
@@ -1025,6 +1046,7 @@ body:
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
         - SemilinearWaveEquations
+        - SemimartingaleIntegration
         - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
@@ -1056,7 +1078,6 @@ body:
         - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp
-        - SolvingPolynomialEquationsByRadicals
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
@@ -1165,6 +1186,7 @@ body:
         - TensorProductCombinatorics
         - TensorTriangularGeometryDictionary
         - ThetaSeries
+        - ThompsonGroupF
         - ThresholdFunctionsAndMargins
         - TimeFrequencyAnalysis
         - TimeHarmonicScattering
@@ -1182,6 +1204,7 @@ body:
         - TotalNonnegativityAndBidiagonalFactorization
         - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
+        - TransitiveModelsAndAbsoluteness
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
         - TurningPointsAndUniformAiryExpansions
