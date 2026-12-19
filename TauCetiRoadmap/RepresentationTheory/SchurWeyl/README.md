@@ -1044,6 +1044,25 @@ Macdonald I.7 and I.9). *Needs:* §§4.4, 7.5–7.6, 8.1–8.2; ClassicalGroups 
 Tau Ceti Layer 8 suppliers; Layer 4 (§4.3 for §8.2); ClassicalGroups §2.2; Mathlib
 `DirectSum.lmap`, `TensorProduct`.
 
+### 8.4 Place-permutation commutants and polynomial multiplicity bounds
+
+For an r-dimensional complex vector space H, r≥1, construct the actual
+place-permutation action of S_t on H^⊗t, including t=0. In a tensor
+basis, its commuting matrices are constant on simultaneous S_t-orbits
+of ordered pairs of words. Construct the orbit-indicator basis and its
+linear independence, identify an orbit by its r² nonnegative letter-pair
+counts of total size t, and prove
+dim End_(S_t)(H^⊗t)=binomial(t+r²−1,r²−1).
+For H^⊗t=⊕_j m_j U_j with pairwise inequivalent simple S_t-modules,
+prove Σ_j m_j² equals this dimension and derive
+max_j dim U_j ≥ r^t/binomial(t+r²−1,r²−1).
+Retain r=1, t=0 and the distinction between the group algebra image
+and its commutant. This elementary orbit calculation is independent
+of orthogonal/symplectic invariant theory and of the Brauer algebra.
+
+*Needs:* Layer 4; §8.1; Mathlib finite tensor bases, finite permutation
+representations, finite-dimensional commutants and weak compositions.
+
 ## Layer 9: Schur-Weyl duality for the orthogonal and symplectic groups (the Brauer algebra)
 
 Layer 8 is the `GLₔ × Sₙ` duality on `V^(⊗n)` with no extra structure. Fixing a nondegenerate
