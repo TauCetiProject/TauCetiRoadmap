@@ -6,19 +6,21 @@ twisted critical standard L-values. Use the Friedberg–Jacquet integral to comp
 those values with cohomological evaluations on cycles for GLₙ × GLₙ. At a
 spherical, parabolically ordinary refinement, the evaluations give a bounded
 p-adic measure, with the moments at different critical integers related by
-cyclotomic twists. At noncritical finite slope, construct the distribution by
-parahoric overconvergent cohomology. Under the stated local and cohomological
-hypotheses, construct the étale Shalika family and its family p-adic L-function.
+cyclotomic twists. For a spherical Shalika refinement that is non-Q-critical
+at the chosen level, construct the admissible distribution and its
+interpolation at all finite-order characters of the narrow p-ray tower.
+Construct the étale family and its p-adic L-function at a strongly
+non-Q-critical, H-regular point with a nonzero critical twist ramified
+at every v | p and the stated tame test vectors.
 
 AutomorphicFormsOnReductiveGroups supplies cuspidal representations and their
 local factors as representations. AutomorphicLFunctionsAndLocalFactors supplies
 the standard complex L-function and the unramified Satake convention.
 ArithmeticLocallySymmetricSpaces supplies cohomology and Hecke correspondences.
 LocallyAnalyticDistributions and PadicFamilies supply the distribution and
-spectral machinery. Layer 0 develops the complex and arithmetic theory, Layer 1
-the fixed-representation construction of Dimitrov–Januszewski–Raghuram, and
-Layer 2 the finite-slope construction and family theory of Barrera
-Salazar–Dimitrov–Williams.
+spectral machinery. Layer 0 develops the complex and arithmetic theory.
+Layer 1 constructs the ordinary measure at a fixed representation and
+Layer 2 constructs finite-slope distributions and varies them in families.
 
 ## Conventions
 
@@ -36,8 +38,8 @@ Salazar–Dimitrov–Williams.
   by the inverse different for the trace character. Give the additive,
   multiplicative and quotient Haar measures explicitly. Normalize spherical
   vectors and local zeta integrals consistently with the standard L-factor.
-- Use arithmetic reciprocity on finite narrow ray class groups. For
-  Γ_p = lim_β Cl_F⁺(∏_(v|p) v^β_v), write χ_cyc for the cyclotomic character;
+- Use arithmetic reciprocity on the narrow ray class tower of §1.2.
+  Write χ_cyc for the cyclotomic character on Γ_p and
   check its value on an ideal prime to p using the norm and arithmetic Frobenius.
   When comparing adelic characters with Γ_p-characters, use the same Artin map
   in the component labels, Gauss sums and zeta integrals.
@@ -70,8 +72,8 @@ Jacquet–Shalika integral and the residue calculation that detects the Shalika
 functional. Keep this exterior-square integral separate from the standard
 L-integral of §0.2. The statement is Jacquet–Shalika, *Exterior square
 L-functions*, Theorem 1, as recorded in GR Theorem 3.1.1. For local uniqueness
-use the results cited in GR §3.2 and the archimedean twisted uniqueness theorem
-of Chen–Sun, which DJR §4.1 uses.
+use Jacquet–Rallis and Nien as cited in GR Remark 3.8.2, and the
+archimedean twisted uniqueness theorem of Chen–Sun used in DJR §4.1.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §§3.4, 4.2; AutomorphicLFunctionsAndLocalFactors
 §AL.4.1.1; Mathlib matrix blocks and trace.
@@ -113,7 +115,7 @@ top-degree cuspidal cohomology. Prove that each archimedean sign line is
 one-dimensional and that the comparison period is well defined up to the
 units of the coefficient field. Prove the Gauss-sum twist law for these
 periods with the same additive character. Use GR Theorem 3.6.2 and Gan's
-appendix for arithmeticity, GR §3.9 for the rational structure, and
+appendix for arithmeticity, GR §§3.7–3.8 (Lemma 3.8.1) for the rational structure, and
 GR Definition–Proposition 4.2.1 and Theorem 5.2.1 for periods and twists.
 
 **Critical coefficient maps and algebraicity.** In the dual-coefficient
@@ -123,26 +125,47 @@ exactly for the critical j and is zero otherwise. Compare the branching
 criterion with criticality of the archimedean standard factors. Equip the
 H-cycle with its orientation and evaluate after pullback and application of
 the critical coefficient map. Prove the nonvanishing of the archimedean
-cohomological functional by Sun's theorem, as used in GR §6.4. Identify
+cohomological functional by Sun's theorem, as used in GR §6.6 (Theorem 6.6.2). Identify
 the cohomological pairing with the linear period of §0.2. Deduce the
 Aut(ℂ)-equivariant algebraicity formula of GR Theorem 7.1.2, retaining the
 signed rational period, archimedean period and n-th power of the Gauss
 sum in GR's conventions. BDW Lemma 5.2 fixes the coefficient convention above.
 
+**One archimedean normalization for all critical points.** For each
+archimedean sign ε, use the same cohomology generator for all critical
+indices j and finite-order twists χ of matching sign
+ε = (χχ_cyc^jη)_∞. Compare the critical branching functionals with the
+normalized archimedean modular symbols. After division by
+i^(−jnd) L(π_∞ ⊗ χ_∞, j+1/2), their evaluations on this generator are
+one nonzero constant per sign, independent of j and χ. Rescale each
+generator once to make this constant 1 and use it in the period
+comparison defining Ω_π^ε. Use Sun Theorem 5.5 for nonvanishing and Jiang–Sun–Tian Theorem 3.12
+for the period relation with its archimedean sign. Geng Theorem 8.6
+identifies this local sign with det(w_n), where w_n is the antidiagonal
+permutation matrix. BDW Proposition 5.14 gives the compensating
+factor det(w_n)^(jd) for the change of branching law, yielding the
+formula of BDW Theorem 5.17.
+
 *Needs:* §0.2; ArithmeticLocallySymmetricSpaces §§ALS.0.12, ALS.5a.3, ALS.5b.5–ALS.5b.6;
 PeriodsAndSpecialValues §§PS.0.3, PS.1.3.
 
-## Layer 1: DJR's construction at a fixed representation
+## Layer 1: The measure at a fixed representation
 
 ### 1.1 Parahoric refinements and local test vectors
 
 **Refinement and normalization.** At v | p use the parahoric J_v
 given by reduction to Q, and the Hecke operator for
 t_v = diag(ϖ_v Iₙ,Iₙ). Relate its action on the spherical principal series
-to that on n-element Satake subsets. Prove the simple eigenline,
-opposition condition and nonvanishing of the evaluation on that line under
-DJR Definition 3.5. Normalize the vector at the translate of t_v
-prescribed by the different. Track the weight scalar converting U_v to
+to that on n-element Satake subsets. A Shalika Q-refinement is a
+choice of nonzero U_v eigenvalue α_v with one-dimensional generalized
+eigenspace in the J_v-fixed Shalika model and a generator W_v with
+W_v(t_v^(−δ_v)) = 1, where δ_v is the local different exponent.
+These are BDW Conditions 2.8 at p. For the spherical case of Conditions
+2.8′, write π_v as normalized induction of unramified θ_(v,i), ordered
+so θ_(v,i)θ_(v,n+i) = η_v for 1 ≤ i ≤ n. Require
+α_v = q_v^(n²/2) ∏_(i>n) θ_(v,i)(ϖ_v) to have multiplicity one.
+Prove that this opposition condition gives the required normalized
+eigenline, using DJR Definition 3.5 and BDW Proposition 2.7. Track the weight scalar converting U_v to
 U_v° on the integral lattice and prove that parabolic Q-ordinariness yields
 the regular refinement of DJR Lemma 4.4. DJR §3 and §4.2 supply this route.
 
@@ -152,13 +175,31 @@ integral on the translated normalized refinement vector at conductor
 volume. Use **BDW Proposition 5.20(i) and Appendix A(2)** for the corrected
 power of q_v in DJR Proposition 3.4. In the standard normalization of
 BDW Theorem 6.23 the interpolation factor at such a place is
-q_v^((nj+n(n−1)/2)β_v) α_v^(−β_v), after extracting the separately
-specified Gauss sum and different factors and the fixed measure constant.
+q_v^((nj+n(n−1)/2)β_v) α_v^(−β_v), after extracting the Gauss sum, different factor and measure constant
+in BDW equations (6.22)–(6.23).
 
 *Needs:* §§0.1–0.3; ArithmeticLocallySymmetricSpaces §§ALS.3.5, ALS.3.8;
 AutomorphicLFunctionsAndLocalFactors §AL.4.1.1.
 
 ### 1.2 Automorphic cycles, integral evaluations and distribution relations
+
+**Narrow ray class tower.** Set p^β = ∏_(v|p) v^β_v. Use the ray class
+field of ClassFieldTheory §13.1 for the modulus with finite part p^β and
+with every real place in its infinite part. Its Artin isomorphism
+identifies the Galois group with Cl_F⁺(p^β), compatibly with reduction
+in β. The kernel of Cl_F⁺(p^β) → Cl_F⁺ is the quotient of
+(O_F/p^β)^× by the image of the totally positive units O_F^{×,+}.
+Prove this by lifting residue classes to totally positive elements
+prime to p and checking the ray equivalence. In the limit obtain
+Γ_p = lim_β Cl_F⁺(p^β), the Galois group of the maximal abelian
+extension unramified outside p and the real places, and the exact sequence
+
+    1 → closure(O_F^{×,+}) → ∏_(v|p) O_v^× → Γ_p → Cl_F⁺ → 1.
+
+Here the closure is taken under the diagonal embedding in the product
+of local unit groups. The limit is unchanged by requiring every β_v ≥ 1.
+Over ℚ the tower is (ℤ/p^mℤ)^×, via arithmetic Frobenius on ideals;
+a character can distinguish the two signs in the limit.
 
 **Cycles and finite evaluations.** Use level translates ξ t_p^β of the
 H-cycle in the arithmetic quotient for G. Prove properness of the induced
@@ -174,7 +215,8 @@ fundamental class to define
 `Ev_β^(j,η) : H_c^t(S_K,V_𝒪) → 𝒪[Cl_F⁺(p^β)]`.
 Retain the trivialization and orientation when changing representatives.
 
-**One-step trace identity.** For β_v ≥ 1 and β′ = β + e_v, prove
+**One-step trace identity.** Let every β_w ≥ 1 for w | p, and let β′
+increase the exponent at v by one and leave the others fixed. Prove
 `pr_(β′,β) Ev_β′ = Ev_β ∘ U_v°`. Compare the pull-push diagrams, the
 lifts on components and the action on coefficients. The local coset
 calculation uses the additive group of n by n residue matrices, rather
@@ -187,7 +229,8 @@ with its levelwise growth bound. Use DJR §§1.2–1.4 and 2.1–2.3,
 especially Theorem 2.2 and equation (37).
 
 *Needs:* §§0.3, 1.1; ArithmeticLocallySymmetricSpaces §§ALS.0.12, ALS.1.4,
-ALS.3.5, ALS.3.8–ALS.3.9, ALS.5a.3; ClassFieldTheory §13.2.
+ALS.3.5, ALS.3.8–ALS.3.9, ALS.5a.3; ClassFieldTheory §13.1;
+AdelicAlgebraicGroups §4.2.
 
 ### 1.3 Manin relations and the interpolation theorem
 
@@ -222,7 +265,7 @@ distribution at noncritical slope is supplied by Layer 2.
 χχ_cyc. The adjacent-index formula must have that direction with the
 chosen Artin map.
 
-## Layer 2: BDW finite-slope distributions and families
+## Layer 2: Finite-slope distributions and Shalika families
 
 ### 2.1 Parahoric coefficient modules and classicality
 
@@ -239,10 +282,13 @@ change-of-weight spectral sequence. Prove the sufficient noncritical
 slope criterion from parabolic BGG and the slope bound on its other
 terms. For every v | p require
 `e_v v_p(α_v°) < min_(σ|v)(1 + λ_(σ,n) − λ_(σ,n+1))`, where e_v is the
-ramification index and α_v° = λ(t_v)α_v in BDW normalization. Distinguish non-Q-criticality in top degree from strong
-non-Q-criticality in all degrees. Sources: BDW §§3.1–3.5,
-Definitions 3.14–3.15 and Theorem 3.16, with the proof of
-parabolic classicality cited there.
+ramification index and α_v° = λ(t_v)α_v in BDW normalization. At a
+fixed admissible level K, non-Q-criticality means that specialization is
+an isomorphism on the generalized eigenspaces of compactly supported
+cohomology in every degree. Strong non-Q-criticality requires this for
+every admissible K and for both compactly supported and ordinary
+cohomology. Use BDW §§3.1–3.4, Definitions 3.14–3.15 and Theorem 3.16,
+and Barrera Salazar–Williams Theorem 4.4 and Remark 4.6.
 
 *Needs:* §1.1; ArithmeticLocallySymmetricSpaces §§ALS.1.4, ALS.3.3, ALS.3.9;
 LocallyAnalyticDistributions §§4.1–4.2; CompactOperators §§3.4, 4.3;
@@ -274,9 +320,9 @@ in particular Lemmas 6.10 and 6.18.
 
 ### 2.3 Local factors at unramified characters
 
-**Missing local case at p.** In the spherical case with a refinement
-satisfying BDW Condition 2.8′, calculate the integral for an unramified
-χ_v, using the refined Satake ordering. The ratio of factors for the
+**Unramified local character at p.** Use the spherical refinement
+of §1.1, ordered as in BDW Conditions 2.8′, and calculate its integral
+for an unramified χ_v. The ratio of factors for the
 selected block, for inducing characters θ_(v,i) and the ordering of
 BDW Theorem 6.23, is
 
@@ -297,9 +343,11 @@ the appropriate formula at each place.
 ### 2.4 The noncritical finite-slope interpolation theorem
 
 **Growth and evaluation.** For a fixed π and refinement satisfying
-BDW Definition 1.1 and the hypotheses of Theorem 6.23, evaluate the
-unique non-Q-critical overconvergent lift of the signed period
-eigenclass by §2.2. Prove admissibility of order
+the Shalika-model and local hypotheses of §§0.1 and 1.1, choose an
+admissible tame level and away-from-p test vectors as in BDW §2.6.
+Assume the refinement is non-Q-critical at that level. Evaluate the unique
+overconvergent lift of the signed period eigenclass in degree t by §2.2.
+Prove admissibility of order
 `h_p = v_p(∏_(v|p)(α_v°)^(e_v))`, where e_v is the ramification
 index of F_v/ℚ_p. Use the contraction at the common p-adic radius and the
 eigenclass equation, as in BDW Proposition 6.20. With the coefficient
@@ -310,51 +358,112 @@ prove the interpolation identity
       = A τ(χ_f)^n N_(F/ℚ)(𝔡)^(jn) (∏_(v|p) E_v(π̃,χ,j))
           · e_∞(π,χ,j) · L^(p)(π ⊗ χ,j+1/2) / Ω_π^ε.
 
-Here A is the fixed level and measure constant of BDW (6.23),
-e_∞ the modified archimedean factor in Definition 5.18,
-and ε the archimedean sign of χχ_cyc^jη. The local interpolation
+Write δ_v for the exponent of the different at v. Use the volume
+constant γ_(p𝔪) of BDW (5.16), computed in DJR (77) as
+|Cl_F⁺(𝔪)| · |GLₙ(O_F/𝔪)| · |PGLₙ(O_F/𝔪)| ·
+∏_(v|p) q_v^(−n²)|GLₙ(O_F/v)|. Equation (6.23) gives
+`A = γ_(p𝔪) ∏_(v|p) q_v^n (q_v−1)^(−n) q_v^(−δ_v(n²+n)/2)`.
+The global Gauss sum τ(χ_f) multiplies the ramified sums and the
+unramified different factors from BDW Definition 5.19 and Theorem 5.22.
+For c_v > 0 the ramified sum is the BDGJW §9.2 sum, with c_v the
+conductor exponent of χ_v and multiplicative Haar volume 1 on O_v^×:
+
+    τ(χ_v,ψ_v) = q_v^c_v (1−q_v⁻¹)
+      ∫_(O_v^×) χ_v(uϖ_v^(−c_v−δ_v)) ψ_v(uϖ_v^(−c_v−δ_v)) d×u.
+
+For c_v = 0 the local factor in the product is χ_v(ϖ_v)^(−δ_v),
+including at places away from p. Away from p the sign of this exponent
+is fixed by the substitution g = ϖ_v^(−δ_v)g′ in the normalized
+Friedberg–Jacquet integral and agrees with the global Gauss sum in
+DJR Theorem 4.7. The ramified sum is the local Gauss integral of
+AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 after inversion of its
+character argument and conversion from self-dual additive measure to
+unit-volume multiplicative measure, with the displayed uniformizer
+factor retained. In the stated signed normalization,
+e_∞(π,χ,j) = i^(−jnd) L(π_∞⊗χ_∞,j+1/2) and Ω_π^ε is the period of §0.3
+for ε = (χχ_cyc^jη)_∞. The local interpolation
 factors E_v, written e_v(π̃,χ,j) in BDW, are those of §§1.1 and 2.3.
 Use BDW Theorem 6.23 for all finite-order χ unramified outside p∞ and
 all critical j in its spherical setting. In the more general parahoric
 setting of §1.1 use the ramified formula at ramified χ_v and require
-Condition 2.8′ at each v where χ_v is unramified, as in BDW
-Proposition 5.20. Compare with §1.3 on the ordinary overlap via the
+the spherical condition of §2.3 at each v where χ_v is unramified, as in
+BDW Proposition 5.20. Here the weaker all-ramified variant of BDW Remark
+6.24 uses the unprimed Conditions 2.8. Compare with §1.3 on the ordinary overlap via the
 signed finite evaluations in the common conductor range and their
 compatible period choices.
 Distinguish uniqueness on the cyclotomic quotient from uniqueness on
 Γ_p. For h_p < #Crit(λ) use BDW Proposition 6.25 and the following
 cyclotomic observation, with Leopoldt for the full group assertion.
 
-*Needs:* §§1.3, 2.1–2.3; LocallyAnalyticDistributions §§2.1–2.3, 3.3.
+*Needs:* §§0.3, 1.3, 2.1–2.3; LocallyAnalyticDistributions §§2.1–2.3, 3.3;
+AutomorphicLFunctionsAndLocalFactors §AL.1.3.4.
+
+**Check.** For n = 1, F = ℚ, t = 1 and α = p^(1/2)θ₂(p). The ramified
+factor is p^(jβ)α^(−β), and the unramified factor is
+(1−χ(p)⁻¹p^j/α)/(1−αχ(p)p^(−j−1)). The slope condition of §2.1 becomes
+v_p(α°) < 1+λ₁−λ₂ for classical weight λ₁−λ₂+2, the bounds and
+Euler-factor ratio of the GL₂ interpolation formula in unitary notation.
 
 ### 2.5 Étaleness and density of Shalika points
 
 **The family through a classical point.** Construct the parabolic
 eigenvariety from the compactly supported cohomology and the finite
-slope blocks of §2.1. Use the Hecke algebra and levels of BDW §7 for
-Theorem 7.6. Keep the strong noncriticality and nonzero critical-value
-hypotheses where that theorem uses them, including H-regularity in the
-density assertion (c). Require absolute irreducibility of the attached
-Galois representation for the assertions of (d) at their respective levels. Prove the maximal-dimensional support
-statement using nonvanishing of the analytic evaluation to control the
-torsion of the lifted class, then the density of classical Shalika
-points and the local weight-map isomorphism under the stated hypotheses.
-The nonvanishing input for the regular-weight slope case is established
-as in BDW §§7.1 and 7.6.
+slope blocks of §2.1. Use the Hecke algebra and levels of BDW §7 for Theorem 7.6. Strong non-Q-criticality gives the point at each
+admissible level. For maximal-dimensional support also assume a
+nonzero Deligne-critical value at p, meaning that
+L(π⊗χ,j+1/2) ≠ 0 for some critical j and some finite-order χ unramified
+away from p∞ and ramified at every v | p. H-regularity means that at
+every real embedding σ each of the two blocks
+λ_(σ,1) > ⋯ > λ_(σ,n) and λ_(σ,n+1) > ⋯ > λ_(σ,2n) is strictly
+decreasing. Keep it for the density assertion (c). Prove maximal-dimensional
+support by using nonvanishing of the analytic evaluation to control
+torsion of the lifted class. For the regular-weight nonvanishing
+input use BDW Lemma 7.4 and Remark 7.7, via the Jacquet–Shalika
+nonvanishing of the standard L-function on the edge of the unitary
+strip, the GL₁ second-factor case of the Rankin–Selberg boundary
+theorem. Use the stated slope criterion to obtain the strongly
+non-Q-critical examples.
+
+**Galois comparison and tame-level switching.** Use the Galois
+representations of the regular algebraic cuspidal classical points
+to interpolate the continuous degree-2n pseudocharacter, with the
+good-prime Hecke traces, on the reduced closure
+of the classical locus with full local–global compatibility, as in
+BDW Lemma 7.24 and Chenevier (2004) Lemma 7.1.1. For BDW Theorem 7.6(d)
+assume absolute irreducibility at the base point and use
+Bellaïche–Chenevier Lemma 4.3.7 to realize this pseudocharacter by a
+representation locally there. At the essentially self-dual classical
+Shalika points obtain full away-from-p local–global compatibility,
+including monodromy, by split CM base change and twisting to the
+conjugate-self-dual case. This places the Shalika locus in the
+full-compatibility locus of BDW §7.5. Use the equality of epsilon factors
+to identify the Whittaker and Artin conductors there. Use the locally
+constant inertial Weil type and specialization of monodromy from
+purity at the base point to prove the conductor is locally constant.
+Deduce the level-switching and weight-map conclusions of BDW
+Theorem 7.6(d) via Propositions 7.23 and 7.25.
 
 **Refined tame level.** Follow BDW §§8.1–8.3 to replace the tame level
 by their subgroup preserving the line of local Shalika new vectors.
-Adjoin the tame diamond operators and prove the eigenspace and
-specialization assertions at that level. Keep BDW Hypothesis 8.6 at each
+For a bad tame place v, let J_v(c) be the preimage of Q modulo
+ϖ_v^c, and J_v(0) = GL₂ₙ(O_v). The Shalika conductor is the least c
+such that the right J_v(c)-eigenspace in the Shalika model for
+k ↦ η_v(det k₂) is nonzero, where k₂ is the lower right block.
+A Shalika new vector generates this space when it is one-dimensional
+(BDW Definition 8.2). Use the kernel of this character as the level at
+v. Adjoin the tame diamond operators for its quotient and prove the
+eigenspace and specialization assertions. Keep BDW Hypothesis 8.6 at each
 bad place as a hypothesis of Theorem 8.11. It says that a scalar multiple
 of the local Shalika new vector is a Friedberg–Jacquet test vector.
-Retain the other hypotheses of Theorem 8.11, including Conditions 2.8,
-H-regularity, strong noncriticality and a nonzero Deligne-critical
-value at p. Under those hypotheses obtain the étale component, dense
-classical Shalika points and rank-one signed eigenmodules needed in §2.6.
+Use the one-dimensional parahoric eigenspace and normalized test vector
+of §1.1 at each v | p, H-regularity, strong non-Q-criticality and a
+nonzero Deligne-critical value at p. Under those hypotheses obtain the
+étale component, dense classical Shalika points and rank-one signed eigenmodules needed in §2.6.
 There is no bad tame place to check at tame level one.
 
-*Needs:* §§2.1–2.2, 2.4; PadicFamilies §§2a.8–2a.14, 2a.17.
+*Needs:* §§2.1–2.2, 2.4; PadicFamilies §§2a.8–2a.14, 2a.17;
+AutomorphicGaloisRepresentationsPartII §§AG2.2.3, AG2.4.1,
+AG2.5.2–AG2.5.3; AutomorphicLFunctionsAndLocalFactors §AL.3.6.3.
 
 ### 2.6 The family p-adic L-function
 
@@ -362,13 +471,17 @@ There is no bad tame place to check at tame level one.
 to a weight affinoid over which the signed eigensheaves are free of
 rank one. Choose generators, evaluate by §2.2 and use the Mellin
 transform to obtain a rigid function on C × X(Γ_p) for each sign.
-At a classical non-Q-critical point y satisfying the hypotheses of
-BDW Theorem 8.21, prove that specialization gives
+At a classical point y having a Shalika model with the local
+p-refinement of §1.1 and non-Q-critical at the chosen level, prove
+that specialization gives
 `L_p^(C,ε)(y,−) = c_y^ε L_p^ε(π̃_y,−)` with c_y^ε a nonzero p-adic
 period, obtained by comparing the specialized eigenclass with the
-period-normalized lift. Combine this with §2.4 for interpolation in
-both variables. Prove the change-of-generator rule and state the
-result on the full character space and its cyclotomic restriction.
+period-normalized lift. Combine this with §2.4 for the interpolation
+in both variables at the characters in BDW Theorem 8.21, whose printed conductor
+condition is β_v > 1 at every v | p. When a specialization is
+spherical as in §2.3, its fixed-representation formula also includes
+the unramified local characters. Prove the change-of-generator rule
+and state the result on the full character space and its cyclotomic restriction.
 Use BDW §8.4, Theorem 8.21.
 
 *Needs:* §§2.2, 2.4–2.5; LocallyAnalyticDistributions §3.3.
@@ -390,9 +503,21 @@ are consumed through the following contracts.
 Use §§3.4 and 4.2 of AutomorphicFormsOnReductiveGroups for restricted
 tensor products and cuspidal occurrences. Use AutomorphicLFunctionsAndLocalFactors
 §AL.2.4.1 for the standard complex L-function, §AL.4.1.1 for unramified
-Satake factors and the local Godement–Jacquet theory of §AL.2.1 for standard
-local factors. The Shalika and linear-period integral comparisons are
-targets here.
+Satake factors and §AL.2.1.4 for standard local factors. Use §AL.1.3.4's
+Gauss integral with the measure and character conversion of §2.4 and
+§AL.3.6.3 with a GL₁ factor for the boundary nonvanishing in §2.5. The
+Shalika and linear-period integral comparisons are targets here.
+
+### From AdelicAlgebraicGroups and AutomorphicGaloisRepresentationsPartII
+
+Use AdelicAlgebraicGroups §§2.2–2.3 for adelic Haar and quotient measures
+and §4.2 for strong approximation for SLₙ. Use
+AutomorphicGaloisRepresentationsPartII §AG2.4.1 for regular algebraic
+cuspidal Galois representations over totally real fields, §AG2.5.2
+for the general semisimplified comparison, and §§AG2.2.3 and
+AG2.5.3 for the algebraic twist to unitary type and full away-from-p
+compatibility over a CM field. The split base-change deduction and
+pseudocharacter on the reduced full-compatibility locus are targets here.
 
 ### From ArithmeticLocallySymmetricSpaces
 
@@ -404,9 +529,10 @@ evaluation maps are targets here.
 
 ### From ClassFieldTheory and PeriodsAndSpecialValues
 
-Use ClassFieldTheory §13.2 for the ray class tower and its reciprocity
-identification, and PeriodsAndSpecialValues §§PS.0.3, PS.1.3 for period
-classes and the definition of criticality. The Shalika period comparison
+Use ClassFieldTheory §13.1 for ray class fields with real places in the
+modulus and their Artin isomorphisms, and PeriodsAndSpecialValues
+§§PS.0.3, PS.1.3 for period classes and criticality. The narrow tower and
+unit exact sequence are assembled in §1.2. The Shalika period comparison
 and the branching criterion are targets here.
 
 ### From LocallyAnalyticDistributions, CompactOperators and PadicFamilies
@@ -440,7 +566,28 @@ targets here.
   https://arxiv.org/abs/2103.10907v6
 - **BDGJW.** D. Barrera Salazar, M. Dimitrov, A. Graham, A. Jorza and
   C. Williams, *On the GL(2n) eigenvariety: branching laws, Shalika
-  families and p-adic L-functions*, J. Amer. Math. Res. 3 (2025).
-  https://arxiv.org/abs/2211.08126
+  families and p-adic L-functions*, J. Assoc. Math. Res. 3 (2025), 161–236.
+  https://doi.org/10.56994/jamr.003.002.002
 - F. Chen and B. Sun, *Uniqueness of twisted linear periods and twisted
   Shalika periods*, Sci. China Math. 63 (2020), for archimedean uniqueness.
+- H. Jacquet and S. Rallis, *Uniqueness of linear periods*, Compos. Math.
+  102 (1996), 65–123, §6.1. https://numdam.org/item/CM_1996__102_1_65_0/
+- C. Nien, *Uniqueness of Shalika models*, Canad. J. Math. 61 (2009),
+  1325–1340. https://doi.org/10.4153/CJM-2009-062-1
+- B. Sun, *Cohomologically induced distinguished representations and
+  cohomological test vectors*, Duke Math. J. 168 (2019), 85–126,
+  Theorems 5.1 and 5.5.
+- D. Jiang, B. Sun and F. Tian, *Period relations for standard
+  L-functions of symplectic type*, Theorem 3.12.
+  https://arxiv.org/abs/1909.03476
+- Z. Geng, *On the existence of twisted Shalika periods: the
+  archimedean case*, Theorem 8.6. https://arxiv.org/abs/2501.11917
+- D. Barrera Salazar and C. Williams, *Parabolic eigenvarieties via
+  overconvergent cohomology*, Math. Z. 299 (2021), Theorem 4.4 and Remark 4.6.
+- G. Chenevier, *Familles p-adiques de formes automorphes pour GLₙ*,
+  J. reine angew. Math. 570 (2004), 143–217, Lemma 7.1.1.
+- J. Bellaïche and G. Chenevier, *Families of Galois representations
+  and Selmer groups*, Astérisque 324 (2009), Lemmas 4.3.7, 7.8.14 and
+  7.8.17 and Proposition 7.8.19.
+- H. Jacquet and J. A. Shalika, *A non-vanishing theorem for zeta
+  functions of GLₙ*, Invent. Math. 38 (1976), 1–16.

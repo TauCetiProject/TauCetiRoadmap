@@ -7,9 +7,14 @@ public import Mathlib.Data.Matrix.Block
 
 This file only suggests forms for some statements. The README is the roadmap.
 
-The block multiplication in §0.1 uses Mathlib's matrices. The zeta integrals
-and interpolation statements use the automorphic and cohomological interfaces
-identified in the README.
+The block multiplication is a sanity check for §0.1 using Mathlib's matrices.
+The algebraicity target §0.3 needs the cuspidal automorphic representation,
+its finite Shalika model, and its rational cohomology and periods. The
+ordinary measure §1.3 needs arithmetic quotient cohomology and the
+translated cycle evaluations. The finite-slope theorem §2.4 needs that
+cohomology with parahoric distribution coefficients. The family theorem
+§2.6 further needs its eigenvariety and signed eigenclass over the weight
+affinoid. The README specifies these interfaces and their suppliers.
 -/
 
 public section
