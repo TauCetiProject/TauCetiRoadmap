@@ -15,7 +15,10 @@ finite raw fibres of each fusion key, total finiteness conditional on the
 fusion bound derived by §3.3.5 from SubspaceTheorem §8.2 and the owned
 arithmetic adapters, and finite-list bookkeeping for specified complete
 branches. Section 3.3.5 retains those unproved adapters and the separate
-effective-enumeration requirements.
+effective-enumeration requirements. Section 3.4 records the joint eight-part
+completion contract across classification, principal parts, finite equality,
+all-degree arithmetic and orbit bookkeeping, with each source limitation and
+acceptance gate kept explicit.
 
 ## Conventions
 
@@ -1182,6 +1185,384 @@ height bound. This numerical conditional reduction retains all its stated
 hypotheses; the native number-field adapters are owned here and unit-equation
 finiteness is owned by SubspaceTheorem §8.2.
 
+#### 3.3.6 A separate categorical order and congruence-image bound
+
+**Statement and hypotheses.** For the modular data of a modular category over
+ℂ of rank 1≤r≤12, Bruillard–Ng–Rowell–Wang, arXiv:1310.7050v3,
+Proposition 3.15 (p.17), gives
+`N=ord(T)≤2^(2r/3+8)·3^(2r/3)≤2^16·3^8=429981696`.
+For a chosen normalized lift satisfying Ng–Rowell–Wen v2,
+Proposition II.4(1), retain its separate congruence level
+`N∣n∣12N`, hence `0<n≤5159780352`. This categorical order bound is an
+additional branch; it does not replace §3.3.1's independently owned raw-order
+divisibility statement or establish the categorical inputs for arbitrary
+`FullAdmissible` raw data.
+
+**Finite-group statement.** Let Γ and H be groups, n>0, and let
+q:Γ→SL₂(ℤ/n), ρ:Γ→H and ρₙ:SL₂(ℤ/n)→H be homomorphisms with
+ρ(γ)=ρₙ(q(γ)) for every γ. Then the native range of ρ is finite and
+`|range(ρ)|≤n⁴`. The original group Γ and the target H may be infinite;
+surjectivity of q is unnecessary. If q is surjective, additionally prove
+`range(ρ)=range(ρₙ)`. Retain the native quotient by any normal subgroup of
+SL₂(ℤ/n), whose cardinality has the same bound. At n=1 the source, every
+such range and every such quotient have exactly one element.
+
+**Proof and native interfaces.** For any finite commutative ring R, forgetting
+the determinant-one proof injects SL₂(R) into the functions
+`Fin 2→Fin 2→R`. Their cardinality is `|R|⁴`. For R=ℤ/n, positivity of n
+supplies the finite n-element carrier. The native range restriction of ρₙ
+is surjective, so its range is finite with cardinality at most n⁴.
+Pointwise factorization gives `range(ρ)⊆range(ρₙ)`; inclusion of these
+native subtype carriers is injective and transfers finiteness and the bound.
+Surjectivity of q supplies the reverse inclusion when equality of ranges
+is needed. The native quotient map is surjective and gives the quotient
+case. At level one, the bound is1 and each group carrier contains its
+identity, giving equality. Use the existing finite-carrier injection and
+surjection cardinality lemmas; introduce no new representation or quotient
+notion.
+
+**Uniform and enumeration interfaces.** If n≤L, the same representation has
+`|range(ρ)|≤L⁴`. In the categorical branch above take L=5159780352 and
+`B=L⁴`. For an independently defined predicate P on retained raw data A,
+supply congruence factorization for each a and `P(a)→n(a)≤L`; the resulting
+bound is the group-order input for that same a's image. This input indexes
+the bounded group-isomorphism family, while an isomorphism-coverage proof
+must identify a group model in the family with each admissible datum's
+actual image. It does not supply the finite raw parameter sets.
+
+For each group index C, give its retained parameter carrier X_C, a finite
+subset Z_C and a reconstruction map f_C:X_C→A. Use the original raw
+setoid, not a new equivalence relation. Require coverage of admissible
+images by the group family, reduction of every admissible datum to some
+f_C(z) with z∈Z_C, soundness `P(f_C(z))`, and invariance of P under that
+setoid. The union of the f_C(Z_C) is then finite and classifies P up to
+raw equivalence. Selecting one member of each equivalence class in this
+union produces a finite pairwise inequivalent set Q such that
+`P(a)↔∃!c∈Q, a∼c`. This is uniqueness of the selected representative;
+it asserts no uniqueness of a relabeling witness. None of coverage,
+reduction, soundness or invariance follows from the cardinality bound.
+
+**Owner, dependencies and acceptance.** The modular-order owner supplies the
+categorical raw-order adapter and the exact chosen lift. The representation
+and group-family owners supply the positive-level carrier, pointwise
+factorization, cardinality comparison and isomorphism coverage. The raw
+classification owner supplies X_C, Z_C, f_C, reduction, soundness and the
+original equivalence invariance. Acceptance requires the finite-range,
+level-one, quotient and uniform bounds on the same retained raw datum and
+representation, followed by the finite-union and unique-representative
+statements with all reconstruction inputs explicitly verified. No feasible
+enumeration of all groups up to B is asserted.
+
+This only supplies finite group indices. For every chosen group-isomorphism
+witness, complete raw reconstruction still needs every allowed representation,
+embedding, multiplicity and basis parameter. Repeated translation eigenspaces,
+all twelve twists and full Galois orbits remain; those transformations are not
+raw relabeling. A finite level or a finite list of cyclotomic fields does not
+bound their infinitely many coordinates. Finite retained parameter sets,
+full reduction and soundness, and the rank-twelve exceptional branches remain
+separate obligations of §§3.3.2–3.3.5 and row 7 below.
+
+BNRW Theorem 3.19 (pp.17–18) gives projective S-unit finiteness only with
+nonzero coordinates and no proper nonempty vanishing subsum. Its proof of
+categorical rank-finiteness fixes scale using the unit dimension and uses
+positive squared dimensions. Those hypotheses need their own exact raw-data
+adapters. Remark 4.2 (p.20) explicitly does not give effective determination
+or counting of all modular categories of a fixed rank; Algorithm 4.1 is not
+a completed finite candidate generator or a numerical fusion-height bound.
+
+### 3.4 Cross-roadmap eight-obligation completion contract
+
+The following ledger fixes the eight logically distinct obligations used by a
+certified rank-at-most-twelve classification.  It is a specification of the
+complete theorem boundary, not a claim that the presently named native or
+prose suppliers have all been proved.  Each acceptance clause is independent:
+a green finite computation, a passing documentation build, or a proof of a
+different row does not discharge it.
+
+1. **Classification scope and exhaustive boundary.**
+   **Statement.**  Rank one has the single normalized raw member and rank two
+   has exactly the eight raw members of §3.1.  For ranks three through eleven,
+   the Appendix G list is exhaustive only for a `FullAdmissible` datum realized
+   by a modular tensor category and satisfying every categorical input listed
+   in §3.2.  Rank twelve additionally assumes `ExceptionalFree`, meaning that
+   none of the twelve lifted levels is 5, 7 or 14.  Unrestricted numerical
+   rank-twelve exhaustiveness is not asserted.
+   **Sources and assumptions.**  Ng–Rowell–Wen v2, Proposition II.1,
+   Proposition II.4, Definition II.5, §III and Appendix G, together with the
+   categorical inputs explicitly itemized in §3.2. The separate BNRW
+   categorical order bound and conditional finite congruence-image comparison
+   in §3.3.6 do not supply raw reconstruction or a stopping theorem.
+   Numerical admissibility,
+   finite search, MTC realization and the categorical hypotheses remain
+   separate assumptions.
+   **Owner and dependencies.**  This roadmap §§1.1–3.2 owns the raw predicate,
+   lift convention, membership and conditional exhaustive theorem;
+   BraidedFusionAndModularData owns only its named categorical suppliers.
+   **Acceptance.**  Produce exact member proofs and pairwise raw-inequivalence
+   proofs, plus one forward theorem whose type retains all realization,
+   categorical and exceptional-level hypotheses.  No finite search log or
+   Appendix table readback substitutes for that theorem.
+
+2. **Exponent and pole bounds.**
+   **Statement.**  Every actual function admitted to a bounded comparison must
+   carry a fixed cusp, translation eigenbasis, exponent lift and componentwise
+   integer bounds `N_i` such that every coefficient below `−N_i` vanishes.
+   These data must be transported exactly under a gauge, cusp or basis change.
+   Rank, finite translation order and a fixed representation do not supply a
+   uniform pole bound: the family `J^m` is the scalar weight-zero control.
+   **Sources and assumptions.**  VectorValuedModularFunctions §§2.1–2.2 fixes
+   actual exponents and their integer-lift transport;
+   PrincipalPartsOfVectorValuedModularForms §§1.1,4.1 fixes the bounded actual
+   space.  Gannon 2013 §2 and §3.2 supplies the exponent-dependent
+   principal-part conventions, not a uniform bound for an arbitrary family.
+   **Owner and dependencies.**  The consumer defining `Allowed` owns its
+   no-loss bounds; the two vector-valued roadmaps own the coefficient and gauge
+   dictionaries.
+   **Acceptance.**  Prove the all-object vanishing statement in the selected
+   coordinates and every required transport equivalence.  A sampled prefix,
+   asymptotic estimate or input-by-input bound is insufficient for a uniform
+   family claim.
+
+3. **Allowed-space parameterization.**
+   **Statement.**  For the bounded space `W_N=P_λ⁻¹(Q_N)`, use the actual image
+   `R_N=range(P_λ)∩Q_N` and kernel `K=ker(P_λ)`.  After choosing actual bases
+   and lifts, every `F∈W_N` has unique coordinates
+   `F=Σ_a z_a X_a+Σ_b t_b H_b`; every displayed combination lies in `W_N`.
+   The range may be proper and the kernel may be nonzero.
+   **Sources and assumptions.**  PrincipalPartsOfVectorValuedModularForms
+   §§2.1,4.1 and Gannon 2013 Theorem 3.2(a),(b), with that source's stated
+   sketch/in-preparation limitation retained.  The independently qualified
+   congruence or finite-index specializations may replace the general
+   finite-kernel input.
+   **Owner and dependencies.**  PrincipalPartsOfVectorValuedModularForms owns
+   the actual principal map, finite kernel, bounded exact sequence and lifts;
+   native finite-dimensional linear algebra owns only the abstract basis
+   manipulations.
+   **Acceptance.**  Verify the exact sequence, actual lifts, both directions of
+   the coordinate identity and uniqueness.  Coordinates over `ℂ` do not become
+   a finite integer catalogue without a separately proved lattice and bounds.
+
+4. **Finite data imply complete equality.**
+   **Statement.**  Equality follows from a finite key only inside one qualified
+   branch: an injective principal/augmented key on the same bounded actual
+   space; the unit-circle direct cutoff of
+   PrincipalPartsOfVectorValuedModularForms §4.2a; the scalar Sturm interval of
+   VectorValuedModularFunctions §§4.1–4.2 after kernel containment and all-cusp
+   pole clearing; or full initial jets for two actual solutions of the same
+   exact regular ODE.  Matching an unqualified Fourier prefix is not enough.
+   **Sources and assumptions.**  Gannon 2013 §3.2 and §3.5 provide source
+   context for principal coordinates; the Sturm branch uses the native
+   finite-index Sturm theorem with the exact subgroup width; the direct cutoff
+   is the deduction stated in PrincipalPartsOfVectorValuedModularForms §2.1d.
+   **Owner and dependencies.**  The corresponding vector-valued roadmap owns
+   each injectivity theorem; CertifiedModularFunctionComputation consumes it
+   and does not infer it from collocation.
+   **Acceptance.**  The theorem type must quantify over two actual members,
+   retain the common representation, gauge, pole and membership hypotheses,
+   and conclude equality on all of the upper half-plane.  Repeated eigenvalues,
+   zero components and linear value relations must follow the degenerate-case
+   rules of PrincipalPartsOfVectorValuedModularForms §4.2.
+
+5. **All-coefficient integrality.**
+   **Statement.**  In one fixed actual coordinate system prove
+   `∀i,n, ∃z:ℤ, c_i(n)=(z:ℂ)`.  Valid sufficient routes are membership in an
+   all-degree integer coefficient module, stabilized products of integer
+   formal units followed by the exact same-object analytic bridge, or an exact
+   recurrence with denominator clearing, all-index divisibility and separately
+   integral resonant data.
+   **Sources and assumptions.**  CertifiedModularFunctionComputation
+   §§4.1–4.2,4.6 and the native power-series coefficient/unit APIs named there.
+   This is an elementary arithmetic target; no public Gannon result is cited
+   as an automatic integrality theorem for arbitrary candidates.
+   **Owner and dependencies.**  CertifiedModularFunctionComputation owns the
+   arithmetic induction and formal-to-actual transport; any lattice, product,
+   recurrence and divisibility provider retains its own hypotheses.
+   **Acceptance.**  Kernel-check every degree, including initial and resonant
+   indices, and identify the formal realization with the same actual function.
+   Integer-looking enclosures or any fixed finite prefix do not qualify.
+
+6. **All-coefficient nonnegativity.**
+   **Statement.**  In the same fixed coordinates prove reality and
+   `0≤Re(c_i(n))` for every component and degree.  A sufficient certificate is
+   an exact finite prefix together with an effective cutoff and, for every
+   later degree, a real grouped main term and whole-tail error satisfying
+   `|c_i(n)−M_i(n)|≤E_i(n)≤M_i(n)`, with explicit zero or next-scale treatment
+   of every cancellation class.
+   **Sources and assumptions.**  CertifiedModularFunctionComputation §4.7.
+   Its Bessel/Rademacher subbranches retain their precise multiplier,
+   convergence and effective-constant hypotheses.  Whalen's convergence and
+   Kloosterman estimates do not identify an arbitrary selected function or
+   furnish the required certified constants automatically.
+   **Owner and dependencies.**  The exact coefficient-expansion provider owns
+   the main term and tail; CertifiedModularFunctionComputation owns the final
+   real-order deduction.  Integrality is independent and is combined only
+   afterwards to obtain natural-number witnesses.
+   **Acceptance.**  Verify the prefix and the quantified whole-tail theorem,
+   including the cutoff boundary and exceptional sets.  Plots, implicit
+   asymptotics and finitely many large-degree checks are not evidence for this
+   row.
+
+7. **Candidate-enumeration completeness.**
+   **Statement.**  For specified finite branch data `(I,X_i,f_i,Z_i)`, prove
+   the four hypotheses of §3.3.4: branch coverage, exact raw-fibre reduction,
+   member soundness and invariance of `FullAdmissible`; then derive the finite
+   list iff.  Abstract total finiteness additionally needs the uniform fusion
+   bound supplied by §3.3.5.  An effective enumeration further needs explicit
+   height or coordinate bounds, certified ideal/unit enumeration and a stopping
+   theorem.
+   **Sources and assumptions.**  This roadmap §§3.3.1–3.3.5; Evertse Theorem 1
+   and SubspaceTheorem §8.2 for nondegenerate affine S-unit finiteness; BNRW
+   Theorem 3.19 and Algorithm 4.1 for rank-finiteness context.  A bound on the
+   number of solutions is not an effective list.
+   **Owner and dependencies.**  This roadmap owns fixed-field transport,
+   formal-codegree integrality, ideal-support transport, the spectral fusion
+   bound and branch assembly.  SubspaceTheorem owns its S-unit theorem.
+   **Acceptance.**  Supply exact finite carriers and a no-loss/stopping proof,
+   then check every retained member and every excluded branch.  A solver's
+   termination or a list matching a published count is insufficient without
+   these proofs.
+
+8. **Equivalence, duplicates and degeneracies.**
+   **Statement.**  Quotient only by `RawEquivalent`: simultaneous relabeling
+   fixing the unit and transporting S, T and duality.  Do not quotient by
+   Galois conjugation, a different linear lift, a direct-sum decomposition or
+   a basis change unless a separate theorem explicitly enlarges the relation.
+   Choose one representative per raw orbit and prove pairwise inequivalence.
+   Preserve repeated translation eigenvalues, zero components or spaces,
+   proper principal images, nonzero kernels, resonant recurrence freedoms and
+   empty coordinate intervals exactly as specified in
+   PrincipalPartsOfVectorValuedModularForms §4.2.
+   **Sources and assumptions.**  Ng–Rowell–Wen Definition II.5/equation (41)
+   for the raw convention; this roadmap §§1.2,3.3.4 and
+   PrincipalPartsOfVectorValuedModularForms §4.2 for the degeneracies.
+   **Owner and dependencies.**  This roadmap owns raw-equivalence invariance
+   and orbit bookkeeping; each analytic or recurrence owner transports its own
+   degenerate carriers.
+   **Acceptance.**  Prove equivalence-relation laws, predicate invariance,
+   orbit coverage and pairwise inequivalence, and exercise each applicable
+   boundary case without dividing by a zero coordinate or silently deleting a
+   kernel/free parameter.
+
+The global completion theorem may compose these rows only in the forward DAG:
+actual classified input → bounded actual space and exact coordinates →
+qualified finite key and same-function reconstruction → all-degree arithmetic
+predicates → no-loss finite candidate list modulo raw equivalence.  No reverse
+edge from a surviving finite key, a formal series, or an accepted external
+certificate establishes actual modularity, categorical realization or one of
+the omitted all-index obligations.
+
+*Needs:* This roadmap §§1.1–3.3; VectorValuedModularFunctions §§2.1–2.2,
+4.1–4.2; PrincipalPartsOfVectorValuedModularForms §§1.1,2.1,4.1–4.3; and
+CertifiedModularFunctionComputation §§4.1–4.2,4.6–4.8.  This ledger records
+their joint acceptance boundary and does not transfer ownership among them.
+
+### 3.4.1 Same actual cusp function and complete coefficient transport
+
+This interface separates the formal-series, analytic-function and finite-data
+steps in rows 4–6. It does not assume that a formal Euler product is a specified
+modular function.
+
+**Complete-sum uniqueness.** Fix a positive real cusp width w and put
+q_w(τ)=exp(2πiτ/w) on the upper half-plane. Let a,b:ℕ→ℂ. Suppose that,
+eventually as Im τ→∞, both complete series Σₙ aₙq_w(τ)ⁿ and
+Σₙ bₙq_w(τ)ⁿ have the same `HasSum` value F(τ). Then aₙ=bₙ for every n.
+The premises are complete sums, not agreement of truncations. No modularity
+assumption or separate analyticity assumption on F is needed for this implication.
+
+To prove it, choose one point where both sums exist, with nonzero q-value z₀.
+The convergent-series terms aₙz₀ⁿ and bₙz₀ⁿ are bounded. Geometric comparison
+therefore gives absolute convergence of both power series on every smaller disk
+|z|<|z₀|. Their analytic sums A and B exist near zero. For every Y>0,
+q_w maps Im τ>Y onto 0<|z|<exp(−2πY/w): for an argument θ of z, take
+τ=wθ/(2π)−iw log|z|/(2π). The eventual complete sums identify A and B on a
+punctured neighborhood of zero. Continuity supplies equality at zero, and Taylor
+coefficient uniqueness gives aₙ=bₙ at every index. Constructing A and B uses only
+the two complete-sum hypotheses, not the desired coefficient equality.
+
+**Finite poles and a specified exponent.** Fix the same w and a specified
+λ∈ℂ, and let a,b:ℤ→ℂ vanish below −K, for K∈ℕ. Suppose the reindexed
+complete Laurent sums with terms aₙq_w(τ)ⁿ and bₙq_w(τ)ⁿ both represent
+exp(−2πiλτ/w)F(τ) on a cusp tail. Multiplication by q_w(τ)ᴷ gives two
+nonnegative-index complete sums with coefficients a(m−K) and b(m−K) and the
+same value. Complete-sum uniqueness proves equality for n≥−K; the supplied
+zero statements prove it for n<−K. Different lower bounds may be replaced by
+their maximum after proving zero padding and the required sum reindexing.
+The exponential gauge is a function on the upper half-plane, so complex λ does
+not require a fractional-power branch on the punctured q-disk.
+
+Equal raw indices are justified only with matched conventions. Replacing λ by
+λ+s for s∈ℤ changes the dictionary to a′ₙ=aₙ₊ₛ. Replacing w by tw for a
+positive integer t gives q_w=q_twᵗ; if the new exponent is tλ−s, the new
+coefficients are bₜₙ₊ₛ=aₙ and zero off that residue class. For instance 1+q_w
+has a nonzero coefficient at index one at width w and at index two at width 2w.
+The zero function does not determine an exponent. Changes of basis and component
+mixing require their explicit matrix and compatible exponent conventions.
+
+**The actual-function supplier.** To transport the natural coefficients of a
+formal series P to an independently specified target F, establish each of these
+obligations on the same coordinate and cusp tail:
+
+1. Bind every coefficient of P to the signed dictionary after the chosen pole
+   shift, including degree zero and all coefficients below the lower bound.
+2. Establish a positive evaluation radius and the eventual strict q-disk
+   condition, or supply the complete `HasSum` directly. A formal inverse identity
+   does not imply convergence: coefficients n! have zero radius despite natural
+   coefficients and coherent finite truncations.
+3. Prove that the actual evaluation of P equals
+   q_wᴷexp(−2πiλτ/w)F. Convergence of a product or series does not identify it
+   with the target function. Defining the target to be that evaluation does not
+   prove a claim about an independently specified F.
+4. Establish the complete Laurent expansion of F after that same pole and gauge
+   clearing, with its actual periodicity, holomorphy and cusp hypotheses.
+5. If finite data are used to obtain the function identity, supply membership in
+   the same allowed space, complete coefficient separation and a qualified finite
+   key before using finite-prefix agreement as the actual-function identity in
+   step 3. The key may itself consume an independently established actual Laurent
+   interpretation; this does not permit a reverse dependence on the identity to be proved.
+6. Apply complete-sum uniqueness and transfer the all-index formal witnesses
+   along the resulting equality. Integrality and nonnegativity remain distinct
+   obligations when the formal supplier is not a natural-series image.
+
+A finite-dimensional allowed space with an injective complete coefficient map
+has some finite separating key: descending finite-dimensional kernels stabilize
+at their common zero kernel. A prefix covering a finite separating subcollection
+then determines the actual function. A computable numerical cutoff needs a
+separate effective certificate. Dimension alone gives no uniform prefix bound,
+as the one-dimensional spaces spanned by q_wᴺ demonstrate. For any fixed prefix,
+0 and q_wᴸ agree below L but are different convergent functions. The variants
+½q_wᴸ and −q_wᴸ also prevent finite-prefix claims of all-coefficient
+integrality and nonnegativity.
+
+**Principal-part interpretation and the boundary coefficient.** Use the inclusive
+convention P_λ(F)=Σₙ≤₀aₙqⁿ. For a lower bound −K, coefficient m of the
+reversed principal polynomial is a₋ₘ for 0≤m≤K, which is coefficient K−m
+of the nonnegative-index cleared series. In particular m=0 uses coefficient K,
+not coefficient K−1. The zero statements cover n<−K and m>K.
+
+Finite support of a total formal Laurent construction does not prove that it
+is the expansion of the actual function. That interpretation still requires the
+analytic supplier above. After interpretation, the kernel of the inclusive
+principal map is the shifted holomorphic space in gauge λ+1: its new coefficients
+are a′ₙ=aₙ₊₁, so the absence of negative indices is exactly the vanishing of the
+old indices n≤0. Reconstruction exists only for principal data in the actual
+image. A nonempty fibre is a translate of the kernel; uniqueness is equivalent
+to the kernel being zero. The image may be proper and the kernel nonzero, and
+neither case may be discarded by a finite-key comparison.
+
+**Ownership, dependencies and acceptance.** The analytic owners retain the
+complete-sum, periodicity, meromorphy, actual principal-map and image/kernel
+proofs. The natural-series owner retains its all-index formal dictionary. This
+roadmap owns their consumer interface and the noncircular dependency order.
+Consume VectorValuedModularFunctions §§2.1–2.2,4.1–4.2,
+PrincipalPartsOfVectorValuedModularForms §§1.1,2.1,4.1–4.3 and
+CertifiedModularFunctionComputation §§4.1–4.2,4.6–4.8 with their exact hypotheses.
+The named native common-sum, Laurent and principal-part interfaces require their
+own source-bound kernel/type/body/axiom and genuine lint receipts before they
+count as verified proof deliveries. The argument and supplier specification here
+do not claim such receipts. Acceptance additionally exercises unequal gauges and
+widths, zero input, the inclusive boundary and nonzero kernels, and never infers
+actual modularity from a formal prefix or from a successful CI run.
+
 ## Ownership, references and credits
 
 Mathlib supplies cyclotomic fields and finite matrices. SubspaceTheorem §8.2
@@ -1246,3 +1627,74 @@ generic categorical theorems retain their existing owners.
 
 Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
 campaign. Mathematical sources: the papers and textbook above.
+
+### 3.4.2 A finite-kernel supplier from actual shifted injectivity
+
+This is a conditional consumer of the principal-map owner's analytic work.
+It does not assume finite-dimensionality in order to prove it, and it does not
+identify a formal or fitted series with an actual modular form.
+
+**Statement and assumptions.** Fix an admissible multiplier (ρ,w), diagonal T,
+and a specified exponent λ with exp(2πiλ)=T. Let W be the same space of actual
+forms holomorphic throughout the upper half-plane and meromorphic at the cusp.
+Use q=exp(2πiτ), the complete λ-gauged Laurent coefficients aₙ(F)∈ℂᵈ,
+and the inclusive actual principal map P_λ extracting n≤0. The coefficient
+maps must be linear and refer to that same actual function. Supply an integer
+S≥0 such that P_(λ+S·I) is injective on W, together with the complete gauge
+shift aₘ^(λ+S)(F)=aₘ₊ₛ^λ(F). Then
+
+J:ker P_λ→(ℂᵈ)ˢ,  F↦(a₁(F),…,aₛ(F))
+
+is linear and injective. Consequently ker P_λ is finite-dimensional and
+dim ker P_λ≤dS. At S=0 the conclusion is ker P_λ=0. No principal-image
+surjectivity, reconstruction existence or cokernel conclusion follows here.
+
+**Proof.** If F∈ker P_λ and J(F)=0, then aₙ^λ(F)=0 for n≤0 and for
+1≤n≤S. For every m≤0, the shifted coefficient aₘ^(λ+S)(F)=aₘ₊ₛ^λ(F)
+therefore vanishes. Thus the actual P_(λ+S·I)(F)=0, and its supplied
+injectivity gives F=0. Apply this argument to F−G to prove injectivity of J.
+The injection into (ℂᵈ)ˢ gives finite-dimensionality and the dimension bound.
+The algebraic deduction uses only linearity and finite coefficient separation;
+it cannot establish the analytic shifted-injectivity premise.
+
+**Source and limitation.** Gannon, arXiv:1310.4458, Definitions2.1–2.2
+(pp.5–6), equation(23) (p.10), and Theorem3.2 (p.11) use this actual space,
+any diagonal exponent, and the inclusive principal map. Theorem3.2(a)
+asserts finite-dimensional kernel and cokernel for every exponent; (b) asserts
+that bijective exponents exist. Finite image, unitarity and irreducibility
+are not extra hypotheses of that assertion. Page12 explicitly gives a sketch
+and refers to [6] for the complete proof; [6] on p.37 is Bántay–Gannon,
+“in preparation”. The high-real-part injectivity step in this version supplies
+neither a numerical threshold nor a complete high-decay proof. Lemma3.2's
+finite-dimensionality is derived from Theorem3.2 and is not an independent
+way to discharge the shifted-injectivity premise. The source statement,
+its proof availability, and a native proof remain separate statuses.
+
+**Owner, dependencies and acceptance.** PrincipalPartsOfVectorValuedModularForms
+retains ownership of the actual W and principal maps, linear coefficient
+interpretation, full gauge shift and analytic injectivity at a supplied S.
+This roadmap owns the generic truncation connection; native finite-dimensional
+algebra owns its injection-to-dimension deduction. Verify those four suppliers
+independently on the same W, exponent and coordinate before applying J. In
+particular, deriving shifted injectivity from a finite kernel that is already
+assumed would make this route circular. Check every inclusive coefficient,
+including degree zero, and preserve S=0, d=0 in the abstract algebra, and any
+nonzero-kernel case. The actual admissible source has positive rank d.
+Record source statement, analytic proof, native proof, public delivery and
+upstream acceptance separately. A conditional dS is not an effective uniform
+bound in rank, a finite candidate catalogue, or a proof of row7. Once the
+actual suppliers are proved, this route can feed row3's bounded exact sequence
+and row4's coefficient separation without replacing either owner.
+
+
+### 3.4.3 From finite reconstruction branches to final raw equivalence
+
+**From bounded group indices to exact raw representatives.** Fix the declared validity predicate P and its original raw equivalence relation ∼, using one unit-fixed simultaneous relabeling of S, T and duality over the fixed coefficient embedding. Suppose every P-admissible datum has an associated finite group of order at most B, and supply raw reconstruction transport along the group isomorphism to its representative in the finite bounded-group family I_B. For every C∈I_B, supply a reconstruction map f_C:X_C→A and an actual finite retained set Z_C⊆X_C. Require coverage, reduction of every admissible reconstructed object to some f_C(z) with z∈Z_C, soundness of all retained images, and invariance of P under ∼. Then the literal finite raw list L is obtained from the finite union ⋃C f_C(Z_C), removing only literal duplicate raw values, and satisfies P(a)↔∃b∈L, a∼b.
+
+The canonical owner separately supplies Q⊆L, normalization b∼canon(b) with canon(b)∈Q for every b∈L, and pairwise raw inequivalence in Q. These inputs give P(a)↔∃!c∈Q, a∼c and, for a,b∈L, canon(a)=canon(b)↔a∼b. For arbitrary valid inputs, selecting their unique Q-representatives likewise gives equal representatives exactly when the inputs are raw equivalent; identifying this selection with a particular canonical implementation additionally requires that implementation's normalization contract on those inputs. Uniqueness concerns the representative, not the relabeling witness. Empty families or empty retained fibres are permitted only with the same coverage/reduction obligations; when all branches are empty, those obligations force P to be empty.
+
+The finite group family, finite retained raw fibres, reconstruction coverage and canonical contracts are distinct suppliers. The conditional join does not establish the actual fibres, a uniform effective bound, a stopping algorithm or unrestricted raw modular-data classification. It does not identify Galois conjugates, gauge changes, alternative lifts or independent S/T relabelings. In the public rank-at-most-twelve scope, ranks three through eleven retain the MTC-realization and categorical hypotheses of §3.2; rank twelve additionally retains ExceptionalFree for all twelve lifted levels, excluding 5, 7 and 14. This condition is not a bound or exclusion on raw ord(T), and Appendix G's nonunitary and Galois members remain in the declared list.
+
+**Proof of the conditional join.** Finite union and finite images make L finite. Coverage, reconstruction transport and retained-fibre reduction give the forward classification implication; retained-image soundness and invariance of P give the converse. For valid a, choose b∈L with a∼b and normalize b to c∈Q. Transitivity gives a∼c. If c′∈Q also represents a, symmetry and transitivity give c∼c′; pairwise inequivalence in Q forces c=c′. For a,b∈L, normalization and transitivity show that equal canonical values imply a∼b. Conversely a∼b makes canon(a) and canon(b) equivalent, so their membership in Q forces equality. The same argument applies to the unique selected Q-representatives of arbitrary valid inputs, without identifying that selection with an unverified implementation.
+
+**Sources, owners and acceptance.** The finite index supplier is the bounded finite-group family API in Tau Ceti #61729 at 46b833273c88683a7f4864bf44809ab15e811aef; the general classification interface is #61682 at 407a0eda8021b4dfc15a80a3c45bf334643fd92f. The roadmap owns this conditional composition. Existing order-bound, reconstruction, categorical-realization and canonical proof owners retain their suppliers. Unassigned finite-fibre implementation and arbitrary-input normalization are concrete claimable tasks, requiring their full stated predicates and actual coefficient embedding. Acceptance requires exact source bindings, all defining-module owned types and bodies checked without open expressions or extra axioms, and the actual retained-fibre/normalization certificates linked to the kernel. The native composition consumer has passed an OD audit of 96 owned declarations and 90 bodies across five defining modules, using only propext, Classical.choice and Quot.sound, plus genuine pinned e925 producer and combined consumer lint. That evidence verifies the conditional algebraic composition; it does not discharge the listed mathematical suppliers, establish complete modular-data enumeration, or imply upstream acceptance.
