@@ -41,8 +41,8 @@ The headline theorems are these.
 The roadmap rests on SurgeryTheory, which supplies PL topology (regular neighbourhoods, PL handles,
 the PL s-cobordism theorem), the microbundle carrier and `BPL`, spherical fibrations and `G/PL`, the
 L-groups and the surgery exact sequence for smooth and PL manifolds, and the classification of PL
-homotopy tori, the input to Kirby's torus trick. It uses HomotopySpheres for the groups `Θₙ`,
-WhiteheadTorsionAndSCobordism for Whitehead torsion and Chapman's theorem, and GeometricTopology for
+homotopy tori, the input to Kirby's torus trick. It uses WhiteheadTorsionAndSCobordism for
+Whitehead torsion, Chapman's theorem and the smooth h-cobordism theorem, and GeometricTopology for
 collars, PL manifolds and Whitehead triangulations. It takes from FourManifolds the
 Černavskii–Edwards–Kirby theorem, which makes the homeomorphism group of a compact manifold locally
 contractible, and the stable map `BTOP → BG` with its homotopy fibre `G/TOP`. It proves the cases of
@@ -407,37 +407,38 @@ contractibility of the group of homeomorphisms of a manifold*, Math. USSR Sborni
 
 ### 3.4 Homotopy 5-spheres
 
-Prove `Θ₅ = 0`: every smooth homotopy 5-sphere `Σ` is diffeomorphic to `S⁵`. HomotopySpheres §6C.2
-states the Kervaire–Milnor exact sequence only in dimensions at least six, so the case of dimension
-five is proved here directly, by surgery on a framed 6-manifold in the manner of Kervaire and Milnor
-(*Groups of homotopy spheres I*, 1963). Route. (1) `Σ` is stably parallelizable, its stable tangent
-bundle being classified by an element of `π₅(BO) = π₄(O) = 0` (HomotopySpheres §4B.8). (2) A stable
-framing of `Σ` gives a class in the framed bordism group `π₅ˢ`, which is zero (HomotopySpheres §§5.1
-and 9.2), so `Σ = ∂W` for a compact framed 6-manifold `W`. (3) The framing makes the collapse
-`(W, Σ) → (D⁶, S⁵)` a degree-one normal map that is a homotopy equivalence on the boundary
-(SurgeryTheory §5.1); surgery below the middle dimension makes it 3-connected (SurgeryTheory §6.2),
-and the obstruction to completing surgery relative to the boundary is its Kervaire–Arf invariant in
-`L₆(ℤ) = ℤ/2` (SurgeryTheory §§8.4 and 8.5). (4) If this invariant is one, replace `W` by its
-boundary connected sum with `S³ × S³ − int D⁶`, carrying the restriction of a framing of `S³ × S³`
-with Kervaire invariant one (HomotopySpheres §9.5); the boundary is still `Σ # S⁵ = Σ`, and the
-invariant, being additive (SurgeryTheory §8.5), becomes zero. (5) Surgery relative to the boundary
-then gives a compact manifold `W′` with `∂W′ = Σ` and `W′ → D⁶` a homotopy equivalence, so `W′` is
-contractible. (6) `W′` minus an open disc in its interior is a simply connected h-cobordism of
-dimension six from `S⁵` to `Σ`, hence a product (HomotopySpheres §1.7), and `Σ` is diffeomorphic to
+Prove `Θ₅ = 0`: every smooth homotopy 5-sphere `Σ` is diffeomorphic to `S⁵` (`Θ_n` as in §6.1).
+The proof is by surgery on a framed 6-manifold in the manner of Kervaire and Milnor (*Groups of
+homotopy spheres I*, 1963). Route. (1) `Σ` is stably parallelizable, its stable tangent bundle being
+classified by an element of `π₅(BO) = π₄(O) = 0` (TopologicalKTheory T7.1). (2) A stable framing of
+`Σ` gives a class in the framed bordism group `Ω₅^fr ≅ π₅ˢ`, which is zero (StringOrientation §2.3,
+the value `π₅ˢ = 0` in its Checks), so `Σ = ∂W` for a compact framed 6-manifold `W`. (3) The
+framing makes the collapse `(W, Σ) → (D⁶, S⁵)` a degree-one normal map that is a homotopy
+equivalence on the boundary (SurgeryTheory §5.1); surgery below the middle dimension makes it
+3-connected (SurgeryTheory §6.2), and the obstruction to completing surgery relative to the boundary
+is its Kervaire–Arf invariant in `L₆(ℤ) = ℤ/2` (SurgeryTheory §§8.4 and 8.5). (4) If this invariant
+is one, replace `W` by its boundary connected sum with `S³ × S³ − int D⁶`, carrying the restriction
+of the Lie group framing of `S³ × S³`, whose Kervaire–Arf invariant is one (SurgeryTheory §11.1);
+the boundary is still `Σ # S⁵ = Σ`, and the invariant, being additive (SurgeryTheory §8.5), becomes
+zero. (5) Surgery relative to the boundary then gives a compact manifold `W′` with `∂W′ = Σ` and
+`W′ → D⁶` a homotopy equivalence, so `W′` is contractible. (6) `W′` minus an open disc in its
+interior is a simply connected h-cobordism of dimension six from `S⁵` to `Σ`, hence a product
+(WhiteheadTorsionAndSCobordism §5.4, with `Wh(1) = 0` from its §1.2), and `Σ` is diffeomorphic to
 `S⁵`. Deduce that every PL homotopy 5-sphere is PL homeomorphic to `S⁵`: it is smoothable, the
 obstructions lying in `H^(i+1)(−; Γ_i)` with `Γ_i = 0` for `i ≤ 4` (SurgeryTheory §3.3), and
 Whitehead triangulations are unique (GeometricTopology §11.3).
 
-*Needs:* HomotopySpheres §§1.7, 4B.8, 5.1, 9.2 and 9.5; SurgeryTheory §§3.3, 5.1, 6.2, 8.4 and 8.5;
-GeometricTopology §11.3.
+*Needs:* TopologicalKTheory T7.1; StringOrientation §2.3; SurgeryTheory §§3.3, 5.1, 6.2, 8.4, 8.5
+and 11.1; WhiteheadTorsionAndSCobordism §§1.2 and 5.4; GeometricTopology §11.3.
 
 **Checks.**
 
 - For `Σ = S⁵` one may take `W = D⁶`, whose normal map is the identity; the invariant is zero and
   steps (4)–(6) are trivial.
 - The corresponding obstruction for a homotopy 7-sphere lies in `L₈(ℤ) = ℤ`, the signature of `W`
-  divided by eight, and cannot always be cancelled without changing the boundary: `Θ₇ ≅ ℤ/28`
-  (HomotopySpheres §9A.2).
+  divided by eight, and cannot always be cancelled without changing the boundary: for the `E₈`
+  plumbing of §6.5 in dimension eight it is `−1`, the signature being `−8`, and the boundary, a
+  homotopy 7-sphere, is not diffeomorphic to `S⁷` (§6.1).
 
 ### 3.5 Engulfing and the inputs of the end theorems
 
@@ -547,9 +548,10 @@ theory of §8.4 use; no other roadmap supplies them. Each statement is given in 
   connected frontier. Trade handles in a neighbourhood of the end, using the finite generation of
   homology, until the frontier includes into the complement of `K` by a homotopy equivalence; two
   such frontiers far apart then bound a simply connected h-cobordism, a product
-  (HomotopySpheres §1.7), and stacking these products gives the collar.
+  (WhiteheadTorsionAndSCobordism §5.4), and stacking these products gives the collar.
 
-*Needs:* SurgeryTheory §§1.1, 1.2, 2.3, 3.3 and 6.1; TangentialBordism §8.4; HomotopySpheres §1.7.
+*Needs:* SurgeryTheory §§1.1, 1.2, 2.3, 3.3 and 6.1; TangentialBordism §8.4;
+WhiteheadTorsionAndSCobordism §§1.2 and 5.4.
 
 **Checks.**
 
@@ -565,9 +567,10 @@ theory of §8.4 use; no other roadmap supplies them. Each statement is given in 
 
 ### Dependencies
 
-Layer 3 uses Layers 1–2, GeometricTopology §§1.1, 2.2 and 11.3, HomotopySpheres §§1.7, 4B.8, 5.1,
-9.2 and 9.5, SurgeryTheory §§1.1, 1.2, 2.3, 3.3, 5.1, 6.1, 6.2, 8.4 and 8.5, TangentialBordism §8.4,
-FourManifolds §3.4 and Tau Ceti.
+Layer 3 uses Layers 1–2, GeometricTopology §§1.1, 2.2 and 11.3, SurgeryTheory §§1.1, 1.2, 2.3, 3.3,
+5.1, 6.1, 6.2, 8.4, 8.5 and 11.1, WhiteheadTorsionAndSCobordism §§1.2 and 5.4,
+TopologicalKTheory T7.1, StringOrientation §2.3, TangentialBordism §8.4, FourManifolds §3.4 and Tau
+Ceti.
 
 ## Layer 4: stable homeomorphisms, handle straightening and the product structure theorem
 
@@ -653,7 +656,7 @@ the isotopy `h_t` with the translations by `−h_t(0)` gives an isotopy in `TOP(
 `n ≤ 4` are not stated here (FNOP, Proposition 7.6, gives `π₁(BTOP(n)) = ℤ/2` for every `n ≥ 2`,
 the case `n = 4` through Freedman and Quinn).
 
-*Needs:* §§1.3, 3.1, 3.2, 3.4 and 3.5; SurgeryTheory §§1.5, 2.3 and 13.3; HomotopySpheres §1.7;
+*Needs:* §§1.3, 3.1, 3.2, 3.4 and 3.5; SurgeryTheory §§1.5, 2.3 and 13.3;
 GeometricTopology §§2.2, 2.3 and 11.3; Tau Ceti `TauCeti.AnnulusConjecture`,
 `TauCeti.CoboundAnnulus`, `TauCeti.coboundAnnulus_iff`, `TauCeti.coboundAnnulus_congr`,
 `TauCeti.brownBicollaring`, `TauCeti.IsLocallyFlat`.
@@ -759,7 +762,7 @@ the projection `M × ℝˢ → M` being a homotopy equivalence.
 
 ### Dependencies
 
-Layer 4 uses Layers 1–3, SurgeryTheory §§1.4, 1.5, 2.3, 3.3 and 13.3, HomotopySpheres §1.7,
+Layer 4 uses Layers 1–3, SurgeryTheory §§1.4, 1.5, 2.3, 3.3 and 13.3,
 WhiteheadTorsionAndSCobordism §§1.3 and 5.4, GeneralAlgebraicKTheory §10.12a,
 GeometricTopology §§2.2, 2.3 and 11.3, and Tau Ceti.
 
@@ -934,43 +937,71 @@ GeneralizedCohomology §2.8, AlgebraicTopology §§8.8c and 8.9, and GeometricTo
 
 ### 6.1 Twisted spheres
 
-For a diffeomorphism `f` of `S^(n−1)` let `Σ_f = Dⁿ ∪_f Dⁿ`. Prove that `f ↦ Σ_f` defines a
-homomorphism `Γ_n → Θ_n` from SurgeryTheory §3.3's group (composition) to HomotopySpheres §2.4's
-group (connected sum), for every `n ≥ 1`. Prove that it is injective for `n ≥ 5`, where equality in
-`Θ_n` means orientation-preserving diffeomorphism (HomotopySpheres §2.4): a diffeomorphism
-`Σ_f → Sⁿ` can be isotoped to carry one disc to a standard disc (the disc theorem,
-GeometricTopology §3.3), after which `f` extends over `Dⁿ`; for `n ≤ 4`, `Γ_n = 0`
-(SurgeryTheory §3.3). Prove that it is surjective for `n ≥ 6`, because a homotopy sphere of
-dimension at least six minus an open disc is diffeomorphic to `Dⁿ` by the smooth h-cobordism theorem
-(WhiteheadTorsionAndSCobordism §5.4). So `Γ_n ≅ Θ_n` for `n ≥ 6`. Compare with PseudoIsotopy §3.4's
-identification `π₀ Diff⁺(S^(n−1)) ≅ Γ_n`.
+For `n ≥ 5` let `Θ_n` be the set of oriented smooth homotopy `n`-spheres, closed oriented smooth
+`n`-manifolds homotopy equivalent to `Sⁿ`, up to orientation-preserving diffeomorphism. Prove that
+connected sum (GeometricTopology §1.4) makes `Θ_n` an abelian group with zero `[Sⁿ]`, in which
+`[−Σ]` is inverse to `[Σ]`: `Σ # (−Σ)` is the boundary of the contractible manifold
+`(Σ − int Dⁿ) × [0, 1]`, corners straightened, and removing an open disc from its interior leaves a
+simply connected h-cobordism from `Sⁿ` to `Σ # (−Σ)`, a product
+(WhiteheadTorsionAndSCobordism §5.4). It is Kervaire and Milnor's group of homotopy spheres, whose
+elements are h-cobordism classes, the two relations agreeing in these dimensions by the
+h-cobordism theorem.
 
-*Needs:* SurgeryTheory §3.3; HomotopySpheres §2.4; GeometricTopology §3.3;
-WhiteheadTorsionAndSCobordism §5.4; PseudoIsotopy §3.4.
+For a diffeomorphism `f` of `S^(n−1)` let `Σ_f = Dⁿ ∪_f Dⁿ`. Prove that `f ↦ Σ_f` defines a
+homomorphism `Γ_n → Θ_n` from SurgeryTheory §3.3's group (composition), for `n ≥ 5`, and that it is
+injective: a diffeomorphism `Σ_f → Sⁿ` can be isotoped to carry one disc to a standard disc (the
+disc theorem, GeometricTopology §3.3), after which `f` extends over `Dⁿ`. Prove that it is
+surjective for `n ≥ 6`, because a homotopy sphere of dimension at least six minus an open disc is
+diffeomorphic to `Dⁿ` by the smooth h-cobordism theorem (WhiteheadTorsionAndSCobordism §5.4). So
+`Γ_n ≅ Θ_n` for `n ≥ 6`. Compare with PseudoIsotopy §3.4's identification
+`π₀ Diff⁺(S^(n−1)) ≅ Γ_n`.
+
+*Needs:* SurgeryTheory §3.3; GeometricTopology §§1.4 and 3.3; WhiteheadTorsionAndSCobordism §§1.2
+and 5.4; PseudoIsotopy §3.4.
 
 **Checks.**
 
-- For `n ≤ 2`, `Γ_n = Θ_n = 0` (HomotopySpheres §2.2), and `Γ₃ = 0` by Smale (SurgeryTheory §3.3).
-- `Γ₇ ≅ Θ₇ ≅ ℤ/28` (HomotopySpheres §9A.2): every exotic 7-sphere is a twisted sphere.
+- For `Σ = Sⁿ` the construction gives `D^(n+1)` and the product h-cobordism `Sⁿ × [0, 1]`. The
+  puncture is needed: `Σ × [0, 1]` has boundary `Σ ⊔ (−Σ)`, with two components, and is not a
+  null-bordism of `Σ # (−Σ)`.
+- `Γ₇ ≅ Θ₇ ≠ 0`: the boundary of §6.5's `E₈` plumbing `P⁸` is a homotopy 7-sphere not
+  diffeomorphic to `S⁷`, since gluing `D⁸` to `P⁸` along such a diffeomorphism would smooth the PL
+  manifold `M` of §6.5 for `k = 2`; so it is a twisted sphere `Σ_f` with `f` not extending over
+  `D⁷`.
 
 ### 6.2 Γ₅, Γ₆ and smoothing PL manifolds of dimension at most seven
 
-Deduce `Γ₅ = 0` from `Θ₅ = 0` (§3.4) and the injectivity of §6.1, and `Γ₆ ≅ Θ₆ = 0` from §6.1 and
-HomotopySpheres §9.7. Hence `PL/O` is 6-connected and `BO → BPL` is 7-connected (SurgeryTheory §3.3
+Prove `Θ₆ = 0`: every smooth homotopy 6-sphere `Σ` is diffeomorphic to `S⁶`. Route, that of §3.4
+one dimension higher. `Σ` is stably parallelizable, with a unique stable framing up to homotopy,
+since `π₆(BO) = π₅(O) = 0` and `π₆(O) = 0` (TopologicalKTheory T7.1). The collapse of a closed
+framed 6-manifold onto `S⁶` is a degree-one normal map (SurgeryTheory §5.1), and a framed bordism
+gives a normal bordism of the collapses, so the surgery obstruction in `L₆(ℤ) = ℤ/2` depends only on
+the class in `Ω₆^fr ≅ π₆ˢ = ℤ/2` (SurgeryTheory §8.4; StringOrientation §2.3, the value
+`π₆ˢ = ℤ/2` in its Checks). It is one for the Lie group framing of `S³ × S³` (SurgeryTheory §11.1)
+and zero for `S⁶` with the framing that extends over `D⁷`, so these represent the two classes; it is
+zero for `Σ`, whose collapse is a homotopy equivalence, so `Σ = ∂W` for a compact framed 7-manifold
+`W`. The obstruction to completing surgery on `(W, Σ) → (D⁷, S⁶)` relative to the boundary lies in
+`L₇(ℤ) = 0` (SurgeryTheory §§7.6 and 8.4), so surgery gives a contractible `W′` with `∂W′ = Σ`, and
+`Σ` is diffeomorphic to `S⁶` as in step (6) of §3.4.
+
+Deduce `Γ₅ = 0` from `Θ₅ = 0` (§3.4) and the injectivity of §6.1, and `Γ₆ ≅ Θ₆ = 0` from §6.1.
+Hence `PL/O` is 6-connected and `BO → BPL` is 7-connected (SurgeryTheory §3.3
 for `i ≤ 4`), and by obstruction theory (AlgebraicTopology §8.9) every PL manifold of dimension at
 most seven has a smoothing, and any two smoothings of a PL manifold of dimension at most six are
 concordant, hence isotopic (Hirsch–Mazur, *Smoothings of piecewise linear manifolds*, Ann. of Math.
 Studies 80 (1974), Part II, Theorem 4.2, as quoted in the proof of FNOP, Theorem 3.5 (2); FNOP,
 §3). Prove the relative forms rel a closed set near which a smoothing is given.
 
-*Needs:* §§3.4 and 6.1; HomotopySpheres §9.7; SurgeryTheory §3.3; AlgebraicTopology §8.9.
+*Needs:* §§3.4 and 6.1; TopologicalKTheory T7.1; StringOrientation §2.3; SurgeryTheory §§3.3, 5.1,
+7.6, 8.4 and 11.1; WhiteheadTorsionAndSCobordism §§1.2 and 5.4; AlgebraicTopology §8.9.
 
 **Checks.**
 
-- The first obstruction group not shown to vanish is `H⁸(M; Γ₇)` with `Γ₇ ≅ ℤ/28`, which is nonzero
-  for closed 8-manifolds.
+- The first obstruction group not shown to vanish is `H⁸(M; Γ₇)`, which is `Γ₇ ≠ 0` (§6.1) for a
+  closed connected orientable 8-manifold `M`.
 - Uniqueness stops at dimension six: two smoothings of a PL 7-manifold differ by a class in
-  `H⁷(M; Γ₇)`, and on `S⁷` the 28 classes give the 28 smooth structures up to concordance.
+  `H⁷(M; Γ₇)`, and the smoothings of `S⁷` up to concordance form a torsor for
+  `[S⁷, PL/O] = Γ₇ ≠ 0` (SurgeryTheory §3.3), so there is more than one.
 
 ### 6.3 TOP/O, smoothing topological manifolds and rational Pontryagin classes
 
@@ -983,10 +1014,16 @@ manifold of dimension `m ≥ 6`, or `m = 5` relative to a smooth structure near 
 and only if `τ_M` lifts to `BO`; when moreover `m ≤ 7` this happens if and only if `ks(M) = 0`.
 
 Prove that every `π_i(PL/O)` is finite, and deduce Novikov's theorem in the form that follows from
-it. Route. In the fibre sequence `PL/O → G/O → G/PL` (SurgeryTheory §3.2) all homotopy groups are
-finitely generated. Since the positive stems are finite (HomotopySpheres §9.2),
+it. Route. The groups `π_i(G) = π_iˢ`, `i ≥ 1` (SurgeryTheory §3.4), are finite: they are torsion
+(GeneralizedCohomology §5.6), and finitely generated by AlgebraicTopology §8.8d's Hurewicz theorem
+modulo the Serre class of finitely generated abelian groups, applied inductively in the degree to
+the spheres `Sᵏ`, `k ≥ 2`. That class satisfies Serre's axioms, since tensor products and Tor groups
+of finitely generated groups are finitely generated, and so is the homology of `K(A, 1)` for
+finitely generated `A`, a product of circles and infinite lens spaces. So in the fibre sequences
+`O → G → G/O` and `PL/O → G/O → G/PL` (SurgeryTheory §3.2) all homotopy groups are finitely
+generated, those of `O` (TopologicalKTheory T7.1) and of `G/PL` (below) being so, and
 `π_i(G/O) ⊗ ℚ ≅ π_(i−1)(O) ⊗ ℚ`, which is `ℚ` for `i ≡ 0 (mod 4)`, `i > 0`, and zero otherwise
-(HomotopySpheres §4B.8); and `π_i(G/PL)` is `L_i(ℤ)` for `i ≠ 4` (SurgeryTheory §11.1) and `ℤ` for
+(TopologicalKTheory T7.1); and `π_i(G/PL)` is `L_i(ℤ)` for `i ≠ 4` (SurgeryTheory §11.1) and `ℤ` for
 `i = 4` (SurgeryTheory §3.4), so also `ℚ` exactly in the positive degrees divisible by four after
 tensoring with `ℚ`. In degree `4j` the composite `π_(4j)(G/O) → π_(4j)(G/PL) → L_(4j)(ℤ) = ℤ` is the
 surgery obstruction, one eighth of the signature of the normal map over `S^(4j)`
@@ -1001,15 +1038,15 @@ Akad. Nauk SSSR 163 (1965)). This route through `π_*(TOP/O)` is the one KS's co
 available; Novikov's original proof is different.
 
 *Needs:* §§1.3, 1.5, 5.1, 5.3 and 6.2; SurgeryTheory §§3.2, 3.3, 3.4, 8.5 and 11.1;
-HomotopySpheres §§4B.8 and 9.2; IndexTheory §7.2.
+TopologicalKTheory T7.1; GeneralizedCohomology §5.6; AlgebraicTopology §8.8d; IndexTheory §7.2.
 
 **Checks.**
 
 - `π₃(TOP/O) = ℤ/2` and `π₃(PL/O) = 0`, so a smooth structure and a PL structure on the same
   topological manifold of dimension at least five are obstructed by the same class `ks`, in
   dimensions at most seven.
-- `π₇(TOP/O) ≅ Γ₇ ≅ ℤ/28` while `π₇(TOP/PL) = 0`, so in dimension eight the obstruction to a
-  smoothing of a manifold with `ks(M) = 0` lies in `H⁸(M; ℤ/28)` and need not vanish.
+- `π₇(TOP/O) ≅ Γ₇ ≠ 0` (§6.1) while `π₇(TOP/PL) = 0`, so in dimension eight the obstruction to a
+  smoothing of a manifold with `ks(M) = 0` lies in `H⁸(M; Γ₇)` and need not vanish (§6.5).
 
 ### 6.4 PL surfaces in smooth four-manifolds
 
@@ -1038,38 +1075,34 @@ carries `F` to the required surface.
 
 ### 6.5 PL manifolds without smooth structures
 
-Prove that for every `k ≥ 2` the space `M = P⁴ᵏ ∪ cone(∂P⁴ᵏ)`, where `P⁴ᵏ` is HomotopySpheres §6B's
-`E₈` plumbing (an instance of GeometricTopologyPartII §12.1), is a closed PL manifold of dimension
-`4k` with no smoothing. Route. `∂P⁴ᵏ` is a smooth homotopy sphere of dimension `4k − 1 ≥ 7`, hence
-PL homeomorphic to `S^(4k−1)` (SurgeryTheory §1.5), so the cone is a PL disc and `M` is a closed PL
-manifold with intersection form `−E₈` and signature `−8`. Suppose `σ` is a smoothing of `M`. Its
-stable tangent bundle restricted to `P⁴ᵏ ≃ ⋁₈ S²ᵏ` has trivial image in `BPL`, the stable PL tangent
-bundle of `P⁴ᵏ` being trivial since `P⁴ᵏ` is stably parallelizable as a smooth manifold; so on each
-core sphere it lies in the kernel of `π_(2k)(BO) → π_(2k)(BPL)`, the image of `π_(2k)(PL/O)`. If
-`π_(2k)(BO) = π_(2k−1)(O)` is `ℤ`, that kernel is zero, being the image of the finite group
-`π_(2k)(PL/O)` (§6.3). Otherwise `π_(2k)(BO)` is `0` or `ℤ/2` (HomotopySpheres §4B.8), and it is
-`ℤ/2` only for `2k − 1 ≡ 1 (mod 8)`, where `k` is odd. Outside that case `(M, σ)` is a closed smooth
-`4k`-manifold whose stable tangent bundle is trivial on the complement of a disc and whose signature
-is `−8`. Rerun the argument of HomotopySpheres §9A.4, which is stated for the plumbing capped by a
-disc, for this smoothing, using only the stable trivialization over `P⁴ᵏ`: it shows that the
-signature is a multiple of an integer of 2-adic valuation at least four for `k ≥ 3`, and gives the
-integrality contradiction `7p₂ = −360` for `k = 2`. In the case `ℤ/2`, use the Â-genus instead,
-which needs no information about the tangent bundle on the core spheres. `M` is
-`(2k − 1)`-connected, so the smoothing is a spin manifold, and `H^(4i)(M; ℚ) = 0` for `0 < i < k`
-because `2k` is not divisible by four; so `⟨p_k, [M]⟩` is the only nonzero Pontryagin number, the
-signature is `s_k⟨p_k, [M]⟩` and `Â(M) = â_k⟨p_k, [M]⟩`, where `s_k` and `â_k` are the coefficients
-of `p_k` in the L and Â polynomials. Computing `â_k` from the series `(x/2)/sinh(x/2)` as
-HomotopySpheres §9A.4 computes `s_k` from `x/tanh x` gives `â_k/s_k = ±1/(2^(2k+1)(2^(2k−1) − 1))`,
-so `Â(M) = ±8/(2^(2k+1)(2^(2k−1) − 1))`, which is not an integer. This contradicts the integrality
-of the Â-genus of closed spin manifolds (IndexTheory §7.5). So no smoothing exists.
+Prove that for every `k ≥ 2` the space `M = P⁴ᵏ ∪ cone(∂P⁴ᵏ)`, where `P⁴ᵏ` is the plumbing of eight
+copies of the tangent disc bundle of `S²ᵏ` along the `E₈` graph (GeometricTopologyPartII §12.1), is
+a closed PL manifold of dimension `4k` with no smoothing. Route. `∂P⁴ᵏ` is a smooth homotopy sphere
+of dimension `4k − 1 ≥ 7` (GeometricTopologyPartII §12.1), hence PL homeomorphic to `S^(4k−1)`
+(SurgeryTheory §1.5), so the cone is a PL disc and `M` is a closed PL manifold with intersection
+form `−E₈` and signature `−8`. Suppose `σ` is a smoothing of `M`. Its stable tangent bundle
+restricted to `P⁴ᵏ ≃ ⋁₈ S²ᵏ` has trivial image in `BPL`, the stable PL tangent bundle of `P⁴ᵏ` being
+trivial since `P⁴ᵏ` is stably parallelizable as a smooth manifold; so on each core sphere it lies in
+the kernel of `π_(2k)(BO) → π_(2k)(BPL)`, the image of the finite group `π_(2k)(PL/O)` (§6.3), and
+its rational Pontryagin classes vanish there. As `M` minus a point deformation retracts onto
+`P⁴ᵏ`, the rational Pontryagin classes `p_i` of `(M, σ)` vanish for `0 < i < k`. `M` is
+`(2k − 1)`-connected, so the smoothing is a spin manifold; `⟨p_k, [M]⟩` is its only nonzero
+Pontryagin number, the signature is `s_k⟨p_k, [M]⟩` (IndexTheory §7.2) and
+`Â(M) = â_k⟨p_k, [M]⟩`, where `s_k = 2^(2k)(2^(2k−1) − 1)|B_(2k)|/(2k)!` and
+`â_k = −|B_(2k)|/(2·(2k)!)` are the coefficients of `p_k` in the L and Â polynomials, read from the
+series `x/tanh x` and `(x/2)/sinh(x/2)`, with `B_(2k)` the Bernoulli numbers. So
+`â_k/s_k = −1/(2^(2k+1)(2^(2k−1) − 1))` and `Â(M) = −8â_k/s_k = 1/(2^(2k−2)(2^(2k−1) − 1))`, which
+is not an integer. This contradicts the integrality of the Â-genus of closed spin manifolds
+(IndexTheory §7.5). So no smoothing exists.
 
-*Needs:* §§6.2 and 6.3; HomotopySpheres §§4B.8, 6B and 9A.4; SurgeryTheory §§1.5 and 3.3;
-GeometricTopologyPartII §12.1; IndexTheory §7.5.
+*Needs:* §§6.2 and 6.3; SurgeryTheory §§1.5 and 3.3; GeometricTopologyPartII §12.1;
+IndexTheory §§7.2 and 7.5.
 
 **Checks.**
 
-- For `k = 2` the example is an 8-dimensional PL manifold, and the obstruction lies in
-  `H⁸(M; Γ₇) = ℤ/28`, consistent with §6.2.
+- For `k = 2` the example is an 8-dimensional PL manifold. A smoothing would have `p₁ = 0`,
+  `⟨p₂, [M]⟩ = −360/7`, from `s₂ = 7/45`, and `Â(M) = 1/28`, from `â₂ = −1/1440`; the obstruction
+  lies in `H⁸(M; Γ₇) ≅ Γ₇` (§6.2), which is therefore nonzero.
 - Kervaire's 10-manifold (Kervaire, *A manifold which does not admit any differentiable structure*,
   Comment. Math. Helv. 34 (1960)), the analogous construction in dimension `10 = 4·2 + 2` from the
   plumbing of two tangent disc bundles of `S⁵`, is a closed PL manifold with no smooth structure,
@@ -1078,10 +1111,10 @@ GeometricTopologyPartII §12.1; IndexTheory §7.5.
 
 ### Dependencies
 
-Layer 6 uses Layers 1–5, SurgeryTheory §§1.5, 3.2, 3.3, 3.4, 8.5 and 11.1,
-HomotopySpheres §§2.2, 2.4, 4B.8, 6B, 9.2, 9.7, 9A.2 and 9A.4, IndexTheory §§7.2 and 7.5,
-GeometricTopologyPartII §12.1, WhiteheadTorsionAndSCobordism §5.4, PseudoIsotopy §3.4,
-AlgebraicTopology §8.9 and GeometricTopology §§3.3, 6.4 and 11.3.
+Layer 6 uses Layers 1–5, SurgeryTheory §§1.5, 3.2, 3.3, 3.4, 5.1, 7.6, 8.4, 8.5 and 11.1,
+TopologicalKTheory T7.1, StringOrientation §2.3, GeneralizedCohomology §5.6, IndexTheory §§7.2 and
+7.5, GeometricTopologyPartII §12.1, WhiteheadTorsionAndSCobordism §§1.2 and 5.4, PseudoIsotopy §3.4,
+AlgebraicTopology §§8.8d and 8.9 and GeometricTopology §§1.4, 3.3, 6.4 and 11.3.
 
 ## Layer 7: handlebodies, s-cobordism and the Poincaré conjecture
 
@@ -1178,14 +1211,14 @@ and `ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere` make `M` clo
 countable; `ks(M) ∈ H⁴(M; ℤ/2) = 0`, so `M` has a PL structure (§5.3); for `n ≥ 6` it is PL
 homeomorphic to `Sⁿ` (SurgeryTheory §1.5), and for `n = 5` it is PL homeomorphic to `S⁵` by §3.4.
 Prove the smooth statement in dimension five,
-`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 5`, from `Θ₅ = 0` (§3.4) and
-HomotopySpheres §2.4. Prove the relative form: a compact contractible topological manifold `W` of
-dimension `n ≥ 5` whose boundary is homeomorphic to `S^(n−1)` is homeomorphic to `Dⁿ`. Route:
+`ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 5`, from `Θ₅ = 0` (§3.4). Prove the
+relative form: a compact contractible topological manifold `W` of dimension `n ≥ 5` whose boundary
+is homeomorphic to `S^(n−1)` is homeomorphic to `Dⁿ`. Route:
 `W ∪ Dⁿ`, glued along the boundary, is simply connected with the homology of `Sⁿ`, hence homotopy
 equivalent and so homeomorphic to `Sⁿ`; the glued disc is collared on both sides (§1.1), so its
 complement `W` is a disc by the generalized Schoenflies theorem (GeometricTopology §2.2).
 
-*Needs:* §§1.1, 3.4 and 5.3; SurgeryTheory §1.5; HomotopySpheres §2.4; GeometricTopology §2.2; Tau
+*Needs:* §§1.1, 3.4 and 5.3; SurgeryTheory §1.5; GeometricTopology §2.2; Tau
 Ceti `ContinuousMap.HomotopyEquiv.compactSpace_of_sphere`,
 `ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere`; Mathlib
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`.
@@ -1256,7 +1289,7 @@ neighbourhood fundamental groups of a reference map define a coefficient cosheaf
 ### Dependencies
 
 Layer 7 uses Layers 1–6, SurgeryTheory §§1.3, 1.4, 1.5, 4.1 and 4.2,
-WhiteheadTorsionAndSCobordism §§1.1, 1.2, 1.3, 4.3, 5.4 and 5.5, HomotopySpheres §2.4,
+WhiteheadTorsionAndSCobordism §§1.1, 1.2, 1.3, 4.3, 5.4 and 5.5,
 GeneralAlgebraicKTheory §§7.4, 10.3, 10.10, 10.11, 10.12a, 10.13 and 13.7,
 StableHomotopyKTheory §7.27, GeometricTopology §2.2, GeometricTopologyPartII Layer 10,
 AlgebraicTopology §6.4, Tau Ceti and Mathlib.
@@ -1636,20 +1669,16 @@ the stable homeomorphism and annulus theorems in dimensions at least five with t
 they use, `π₀ TOP(n)` for `n ≥ 5`, concordance handle straightening, concordance implies isotopy,
 the product structure theorem and the Cairns–Hirsch theorem (Layer 4); the classification theorem,
 `TOP/PL ≃ K(ℤ/2, 3)`, the Kirby–Siebenmann class, the classification of PL structures and fake tori
-(Layer 5); `Γ_n → Θ_n`, `Γ₅ = Γ₆ = 0`, smoothing PL manifolds of dimension at most seven, `TOP/O`
-smoothing, the topological invariance of rational Pontryagin classes, PL surfaces in smooth
-4-manifolds and non-smoothable PL manifolds (Layer 6); topological handles, simple homotopy type,
+(Layer 5); the group `Θ_n` of homotopy spheres for `n ≥ 5`, `Γ_n → Θ_n`, `Θ₆ = 0`, `Γ₅ = Γ₆ = 0`,
+smoothing PL manifolds of dimension at most seven, `TOP/O` smoothing, the topological invariance of
+rational Pontryagin classes, PL surfaces in smooth 4-manifolds and non-smoothable PL manifolds
+(Layer 6); topological handles, simple homotopy type,
 the topological s-cobordism theorem, the Poincaré conjecture in dimensions at least five, lens
 spaces up to homeomorphism and the Whitehead spectrum (Layer 7); transversality away from dimension
 four, normal bundles in codimension two and in Stern's range, `MSPL`, `MSTOP`, Pontryagin–Thom, the
 dimension theory of separable metrizable spaces, Štan'ko's demension, noncompact general position
 for closed sets and topological general position for maps of polyhedra in codimension at least three
 (Layer 8); topological surgery in dimensions at least five and closed non-PL manifolds (Layer 9).
-
-`Θ₅ = 0` is proved here (§3.4) and not in HomotopySpheres: HomotopySpheres §6C.2 states the
-Kervaire–Milnor exact sequence only in dimensions at least six, and this roadmap needs `Θ₅ = 0` for
-the stable homeomorphism theorem in dimension six (§4.1), so §3.4 proves it directly by surgery on a
-framed 6-manifold.
 
 Already in the pinned libraries and not restated: the annulus theorem in dimensions at most two
 (`TauCeti.annulusConjecture_of_le_one`), Brown's bicollaring theorem, the compactness and second
@@ -1671,21 +1700,21 @@ Left to other roadmaps:
   `π₄(G/TOP)` and the fourth Postnikov stage of `G/TOP`, the Kirby–Siebenmann number of 4-manifolds
   and its properties, handle decompositions in dimension five (Quinn), and the controlled
   h-cobordism theory of four-manifolds.
-- HomotopySpheres owns `Θ_n`, `bP_(n+1)`, the Kervaire–Milnor exact sequence in dimensions at least
-  six and `Θ₆ = 0`; PseudoIsotopy owns `π₀ Diff(S^(n−1))` and pseudo-isotopy;
-  WhiteheadTorsionAndSCobordism owns Whitehead torsion, Chapman's theorem and the smooth s-cobordism
-  theorem; GeometricTopology owns collars, PL manifolds through charts, Whitehead triangulations and
-  the annulus theorem in dimensions at most three; GeometricTopologyPartII owns the classification
+- PseudoIsotopy owns `π₀ Diff(S^(n−1))` and pseudo-isotopy; WhiteheadTorsionAndSCobordism owns
+  Whitehead torsion, Chapman's theorem and the smooth s-cobordism theorem; GeometricTopology owns
+  collars, PL manifolds through charts, Whitehead triangulations and the annulus theorem in
+  dimensions at most three; GeometricTopologyPartII owns the classification
   of lens spaces up to diffeomorphism and plumbing; DiffeomorphismGroupsOfThreeManifolds owns
   Hanner's theorem and the CW type of second-countable finite-dimensional manifolds.
 
 Not treated here: Novikov's original analytic and surgical proof of the topological invariance of
-rational Pontryagin classes (§6.3 deduces the theorem from `π_*(TOP/O)`); the
-Galewski–Stern–Matumoto classification of triangulations, Manolescu's theorem and the double
-suspension theorem; Siebenmann's end theorem and the theory of ends beyond the two end theorems
-of §4.1; topological immersion theory (Lees, Gauld) and the unstable groups `π_*(TOP(m)/PL(m))`;
-controlled topology and the α-approximation theorem; topological manifolds that are not second
-countable; Hilbert cube manifolds beyond Chapman's theorem.
+rational Pontryagin classes (§6.3 deduces the theorem from `π_*(TOP/O)`); the Kervaire–Milnor
+computation of `Θ_n` through the subgroups `bP_(n+1)` and the stable stems, beyond `Θ₅ = Θ₆ = 0`
+and `Θ₇ ≠ 0`; the Galewski–Stern–Matumoto classification of triangulations, Manolescu's theorem and
+the double suspension theorem; Siebenmann's end theorem and the theory of ends beyond the two end
+theorems of §4.1; topological immersion theory (Lees, Gauld) and the unstable groups
+`π_*(TOP(m)/PL(m))`; controlled topology and the α-approximation theorem; topological manifolds
+that are not second countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ## Exact supplier contracts
 
@@ -1736,39 +1765,28 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
   and 8.3. §2.5 immersions in the surgery range and Whitney's normal form; 9.2.
 - §3.1 `BG_n`, `BG`, Thom classes and Stiefel–Whitney classes of spherical fibrations; 1.4. §3.2
   `G/O`, `G/PL`, `PL/O`, the group structure on `[K, G/CAT]` and the Γ-space delooping; 1.4, 5.1 and
-  6.3. §3.3 `Γ_i`, Hirsch–Mazur, `Γ_i = 0` for `i ≤ 4`; 3.4, 3.5, 4.4 and Layer 6. §3.4 `π_i(G/PL)`
-  for `i ≤ 5`; 6.3 and 9.1.
+  6.3. §3.3 `Γ_i`, Hirsch–Mazur, `Γ_i = 0` for `i ≤ 4`; 3.4, 3.5, 4.4 and Layer 6. §3.4
+  `π_i(G) = π_iˢ` and `π_i(G/PL)` for `i ≤ 5`; 6.3 and 9.1.
 - §§4.1–4.3 Poincaré complexes, simple Poincaré duality of manifolds and the Spivak fibration; 7.2
-  and 9.1. §§5.1–5.2 normal maps and normal invariants; 3.4 and 9.1.
+  and 9.1. §§5.1–5.2 normal maps and normal invariants; 3.4, 6.2 and 9.1. §7.6 the L-groups of
+  ℤ; 6.2.
 - §§6.1–6.2, 8.1–8.5, 9.1–9.2 and 10.1–10.4 surgery below the middle dimension, the surgery
   obstruction, the Kervaire–Arf invariant and its additivity, realization and the surgery exact
-  sequence; 3.4, 3.5, 6.3, 9.2 and 9.3. §11.1 `π_i(G/PL) ≅ L_i(ℤ)` for `i ≠ 4`; 6.3, 9.1 and
-  9.3. §§12.1–12.3 Shaneson's splitting and `L_*(ℤ[ℤ^r])`; a Check of 9.3.
+  sequence; 3.4, 3.5, 6.2, 6.3, 9.2 and 9.3. §11.1 `π_i(G/PL) ≅ L_i(ℤ)` for `i ≠ 4`, and the
+  Kervaire–Arf invariant one of the collapse of `S³ × S³` with its Lie group framing; 3.4, 6.2,
+  6.3, 9.1 and 9.3. §§12.1–12.3 Shaneson's splitting and `L_*(ℤ[ℤ^r])`; a Check of 9.3.
 - §§13.1–13.3 the standard PL torus, `S_PL(Tⁿ × Dᵏ, ∂) ≅ H^(3−k)(Tⁿ; ℤ/2)` for `n + k ≥ 5`, the
   action `m^(3−k)` of the coverings and the `2ⁿ`-fold cover theorem; 4.1, 4.2, 5.1 and 5.4.
 - `Suggested.lean` copies `Torus`, `EuclideanModel` and `torusQuotient` verbatim from
   SurgeryTheory's `Suggested.lean` in a marked section.
 
-### From TauCetiRoadmap.HomotopySpheres
-
-- §1.7 the smooth product theorem for simply connected h-cobordisms of dimension at least six; 3.4,
-  3.5 and 4.1.
-- §2.4 `Θ_n`, with equality equivalent to orientation-preserving diffeomorphism for `n ≥ 5`; 6.1 and
-  7.4. §2.2 `Θ₁ = Θ₂ = 0`; a Check of 6.1.
-- §4B.8 the stable orthogonal groups (Bott periodicity); 3.4, 6.3 and 6.5.
-- §5.1 stable framings and framed Pontryagin–Thom; 3.4.
-- §6B the `E₈` plumbing `P⁴ᵏ` and its framing; 6.5.
-- §9.2 `π₄ˢ = π₅ˢ = 0` and the finiteness of the positive stems; 3.4 and 6.3. §9.5 a framing of
-  `S³ × S³` with Kervaire invariant one; 3.4. §9.7 `Θ₆ = 0`; 6.2. §9A.2 `Θ₇ ≅ ℤ/28`; Checks of 3.4
-  and 6.1. §9A.4 the signature divisibility of `E₈`-capped manifolds; 6.5.
-
 ### From TauCetiRoadmap.WhiteheadTorsionAndSCobordism
 
-- §1.1 `Wh(π)`; 7.3 and 7.6. §1.2 `Wh(1) = 0`; 7.3 and 9.3. §1.3 `Wh(ℤʳ) = 0` (Bass–Heller–Swan);
-  4.2, 5.1 and 7.3.
+- §1.1 `Wh(π)`; 7.3 and 7.6. §1.2 `Wh(1) = 0`; 3.4, 3.5, 6.1, 6.2, 7.3 and 9.3. §1.3
+  `Wh(ℤʳ) = 0` (Bass–Heller–Swan); 4.2, 5.1 and 7.3.
 - §4.3 Chapman's topological invariance of Whitehead torsion; 7.2.
-- §5.4 the smooth h- and s-cobordism theorems; 4.2, 6.1 and 7.3. §5.5 realization, classification
-  and duality of h-cobordisms; 7.3.
+- §5.4 the smooth h- and s-cobordism theorems; 3.4, 3.5, 4.2, 6.1, 6.2 and 7.3. §5.5
+  realization, classification and duality of h-cobordisms; 7.3.
 
 ### From TauCetiRoadmap.PseudoIsotopy
 
@@ -1791,10 +1809,10 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ### From TauCetiRoadmap.GeometricTopology
 
-- §1.1 smooth collars; Layer 1, 2.2, 3.2 and 8.3. §1.6 PL manifolds through charts;
-  Conventions. §2.2 Brown's generalized Schoenflies theorem; 3.2, 4.1, 4.2 and 7.4. §2.3 the annulus
-  theorem in Tau Ceti's form; 4.1. §3.3 the disc theorem for arbitrary centres; 6.1. §6.4 PL discs;
-  6.4. §11.2 Moise's triangulation and Hauptvermutung for 3-manifolds and their smoothing;
+- §1.1 smooth collars; Layer 1, 2.2, 3.2 and 8.3. §1.4 connected sum; 6.1. §1.6 PL manifolds through
+  charts; Conventions. §2.2 Brown's generalized Schoenflies theorem; 3.2, 4.1, 4.2 and 7.4. §2.3 the
+  annulus theorem in Tau Ceti's form; 4.1. §3.3 the disc theorem for arbitrary centres; 6.1. §6.4 PL
+  discs; 6.4. §11.2 Moise's triangulation and Hauptvermutung for 3-manifolds and their smoothing;
   5.2. §11.3 Whitehead triangulations; 3.1, 3.4, 4.1, 4.4, 5.2 and 6.4. §11.2.1 the Hauptvermutung
   in dimension two; a Check of 5.4.
 
@@ -1806,17 +1824,26 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 ### From TauCetiRoadmap.AlgebraicTopology
 
 - §6.4 Poincaré–Lefschetz duality; 1.4 and 7.2. §8.8 classifying spaces; 1.2. §8.8c functorial
-  Eilenberg–MacLane models; 5.1. §8.9 relative obstruction theory; 5.2, 5.3 and 6.2. §8.11 (its
+  Eilenberg–MacLane models; 5.1. §8.8d Hurewicz modulo a Serre class; 6.3. §8.9 relative
+  obstruction theory; 5.2, 5.3 and 6.2. §8.11 (its
   block 8.11a) ANR domination and CW type; 2.1.
 
 ### From TauCetiRoadmap.GeneralizedCohomology
 
 - §2.7 represented theories; 8.3. §2.8 the Γ-space infinite loop machine; 5.1. §2.9 classifying
-  spaces of topological groups; 1.3. §2.10 homotopy fibres; 1.3.
+  spaces of topological groups; 1.3. §2.10 homotopy fibres; 1.3. §5.6 Serre's theorem that the
+  positive stable stems are torsion; 6.3.
 
 ### From TauCetiRoadmap.TopologicalKTheory
 
-- T1.5–T1.6 `BO(n)` and `BO`; Conventions and 1.3.
+- T1.5–T1.6 `BO(n)` and `BO`; Conventions and 1.3. T7.1 the stable orthogonal group `O`,
+  `π_(i+1)(BO) ≅ π_i(O)`, and `π_i(O) = ℤ/2, ℤ/2, 0, ℤ, 0, 0, 0, ℤ` for `i ≡ 0, …, 7 (mod 8)`;
+  3.4, 6.2 and 6.3.
+
+### From TauCetiRoadmap.StringOrientation
+
+- §2.3 the framed Pontryagin–Thom isomorphism `Ω^fr_n ≅ π_nˢ`, with the stems `π₅ˢ = 0` and
+  `π₆ˢ = ℤ/2` among its Checks; 3.4 and 6.2.
 
 ### From TauCetiRoadmap.GeneralAlgebraicKTheory
 
@@ -1831,8 +1858,8 @@ countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ### From TauCetiRoadmap.IndexTheory
 
-- §7.2 the signature theorem; 6.3. §7.5 the integrality of the Â-genus of closed spin manifolds;
-  6.5.
+- §7.2 the signature theorem; 6.3 and 6.5. §7.5 the integrality of the Â-genus of closed spin
+  manifolds; 6.5.
 
 ### From TauCetiRoadmap.TangentialBordism
 
