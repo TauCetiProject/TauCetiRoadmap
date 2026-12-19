@@ -211,7 +211,8 @@ Define `IsSigma`: the closure of the `Δ₀` formulas of `set⁺` under `⊓`, `
 *`Σ`-definable* when a `Σ` formula with parameters defines it, and *`Δ₁`-definable* when it and its
 complement are `Σ`-definable. For a `Σ` formula `φ` and a variable `a`, define `φ^(a)`, the `Δ₀`
 formula obtained by bounding every unbounded `∃ y` by `∃ y ∈ a`. Prove, in every model of `KP⁺`,
-that `φ^(a) → φ^(b)` when `a ⊆ b`, and `φ^(a) → φ`.
+that `φ^(a) → φ^(b)` when `a ⊆ b`, and `φ^(a) → φ`. `Suggested.lean` declares `IsSigma` over
+`FirstOrder.Language.set`, and states Layers 1–2 there, the case of the empty predicate.
 
 *Needs:* Tau Ceti `FirstOrder.Language.BoundedFormula.allMem`,
 `FirstOrder.Language.BoundedFormula.exMem`; §0.4.
