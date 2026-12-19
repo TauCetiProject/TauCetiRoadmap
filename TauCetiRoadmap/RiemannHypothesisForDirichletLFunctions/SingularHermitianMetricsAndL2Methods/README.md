@@ -48,7 +48,10 @@ Along the way it proves the following theorems.
 The roadmap builds on [ComplexComparisonPartII](../../ComplexComparisonPartII/README.md), whose current calculus
 (C5.4: positive currents, local convolution, the Skoda–El Mir extension, integration over analytic cycles and
 the Poincaré–Lelong formula for smooth metrics) and smooth weighted `L²` estimate on complete Kähler manifolds
-(C1.4) it extends to singular weights; on [ComplexKahlerGeometry](../../ComplexKahlerGeometry/README.md) for
+(C1.4) it uses, and whose general theorems on plurisubharmonic functions, Lelong numbers, singular metrics and
+multiplier ideals (C5.4a–C5.4j) and on `L²` estimates with plurisubharmonic weights and singular metrics (Layer C7)
+many sections of Layers 0–4 and 6–8 here state in the forms this family uses; on
+[ComplexKahlerGeometry](../../ComplexKahlerGeometry/README.md) for
 Chern connections and the Kähler and Bochner–Kodaira–Nakano identities (K4, K6.0); on
 [RealAnalyticGeometry](../../RealAnalyticGeometry/README.md) for the Stein theory and complete metrics from
 exhaustions (R3.0–R3.1); and on [AlgebraicModuliForArithmeticGeometry](../../AlgebraicModuliForArithmeticGeometry/README.md)
@@ -782,7 +785,7 @@ ComplexComparisonPartII C1.3–C1.4.
 `Θ_E = D_E² = Σ_{j,k}Θ_{jk̄}dz_j ∧ dz̄_k` (`Θ_{jk̄}` sections of `End E`, in local coordinates), the *Griffiths form* is
 `θ_E(ξ ⊗ v) = Σ_{j,k}ξ_jξ̄_k⟨Θ_{jk̄}v, v⟩` for `ξ ∈ T^{1,0}_xX`, `v ∈ E_x`, and `E` is Griffiths semipositive when it is
 `≥ 0`; `θ_E(u) = Σ_{j,k}⟨Θ_{jk̄}u_j, u_k⟩` for `u = Σ_j ∂/∂z_j ⊗ u_j ∈ T^{1,0}_xX ⊗ E_x` is the hermitian form on
-`T^{1,0}X ⊗ E` by which ComplexKahlerGeometry §6.1 (K6.0) defines Nakano positivity (the *Nakano form*). For a line
+`T^{1,0}X ⊗ E` by which ComplexKahlerGeometry §4.2a defines Nakano positivity (the *Nakano form*). For a line
 bundle with weight `φ` both are `|v|²` times the Levi form
 `Σφ_{jk̄}ξ_jξ̄_k` (Conventions). For an `E`-valued `(n,1)`-form `u = Σ_j u_j dz_1 ∧ ⋯ ∧ dz_n ∧ dz̄_j`, in coordinates
 orthonormal for `ω` at the point, `⟨[iΘ_E, Λ_ω]u, u⟩ = θ_E(Σ_j ∂/∂z_j ⊗ u_j)` (ComplexKahlerGeometry §6.1 (K6.0)).
@@ -2457,17 +2460,25 @@ Layers 1–5, 7 and 8; AlgebraicModuliForArithmeticGeometry §1.6.
 
 This sub-roadmap of [RiemannHypothesisForDirichletLFunctions](../README.md) is independently definitive.
 
-This roadmap owns, by layer:
+This roadmap owns, by layer, the subjects below. Where a bullet names, for a section here, a section of another
+roadmap, that section states the theorem in general and owns the general theorem: the part of the section here that it
+covers is a corollary of it, and what the section here states beyond it (a wider setting, a further clause) is this
+roadmap's own.
 
 - **Layer 0:** plurisubharmonic functions with values in `[−∞, ∞)` on complex manifolds and on reduced complex
   spaces, their local integrability, mean values, local regularisation by convolution and the distributional
   characterisation, the Riesz representation on balls and Hartogs' lemma, quasi-plurisubharmonic and
   `γ`-plurisubharmonic functions with `L¹`-compactness, pluripolar sets and the extension across them.
+  ComplexComparisonPartII states 0.1, 0.2 (from PDE §3.2a) and 0.3 (a), (b), (d) in §C5.4a; 0.4 (a), and 0.4 (b) for
+  closed `γ` with continuous local potentials on compact Kähler `X`, in §C5.4b; 0.5, except its countable unions, in
+  §C5.4c; and 0.6 in §C5.4d. PDE §3.4a states 0.3a for subharmonic functions on open subsets of `ℝ^m`, except the mass
+  bound by sphere means in (a) and the bound uniform on compact sets in (b).
 - **Layer 1:** Lelong numbers of plurisubharmonic functions, Skoda's integrability theorem, the complex singularity
-  exponent.
+  exponent. ComplexComparisonPartII §C5.4e states 1.1 (its (a)–(f)), 1.2 ((g)–(j)) and 1.3 ((k)).
 - **Layer 2:** singular hermitian metrics on line bundles, their curvature and Chern currents, analytic
   singularities, the Poincaré–Lelong formula for singular metrics, degrees from metrics of logarithmic growth,
-  pseudoeffective and analytically nef line bundles.
+  pseudoeffective and analytically nef line bundles. ComplexComparisonPartII §C5.4f states 2.1 (its definition, and its
+  representatives when `iΘ_h ≥ 0`), 2.2 ((c)), 2.3 ((b)), 2.4 without its clause on curves ((a)) and 2.6 ((d)).
 - **Layer 3:** Hörmander's estimate on pseudoconvex domains (also with the datum measured by the Levi form of the
   weight, and for the solution of least norm against a second weight of bounded gradient), the twisted
   Bochner–Kodaira–Nakano inequality, the curvature of holomorphic sub-bundles and quotient bundles (also for flat
@@ -2476,24 +2487,33 @@ This roadmap owns, by layer:
   extension of `∂̄`-equations across analytic sets, estimates for weights smooth off analytic sets on manifolds whose
   complement of the analytic set is complete Kähler, Bergman spaces and the sub-mean-value comparison of sup and `L²`
   norms, interpolation of jets on discrete common zero sets, Skoda's division theorem with its iteration for powers of
-  an ideal and its form with jets.
+  an ideal and its form with jets. ComplexComparisonPartII states 3.1 in §C7.1; 3.2, except the clause of (b) for
+  weakly pseudoconvex `X`, in §C7.3; 3.3 (a), for empty `Z`, on sublevel sets of the exhaustion and for exhaustions
+  strictly plurisubharmonic outside a compact set, in §C7.4; 3.5 in §C7.5; 3.8 for smooth `φ` on `Ω ⊂ ℂ^n` in §C7.2;
+  and 3.10 (a) in §C7.6. ComplexKahlerGeometry states 3.2a (a), (b) in §4.2a and 3.4 in §3.5a.
 - **Layer 4:** the Ohsawa–Takegoshi theorem (hyperplane form over a planar domain with the optimal constant
   `π/c_D(0)²`, manifold form of Manivel and Demailly; both as cited theorems, with the reduction of the first to smooth
-  data) and the Suita inequality.
+  data) and the Suita inequality. ComplexComparisonPartII states 4.1 in §C7.7 and the first form of 4.2 in §C7.8 (a).
 - **Layer 5:** Poincaré growth, good forms and good metrics in Mumford's sense, uniqueness of the extension,
   Chern–Weil theory for good metrics, Poincaré-type Kähler metrics. In rank one, condition (i) of a good metric is the
   logarithmic growth of ArakelovGeometryAndAbelianHeights §5.1, which owns that predicate on arbitrary complex analytic
   varieties with its functoriality and the height comparison; 2.5 and 5.3 use its normal-crossings form.
 - **Layer 6:** analytic multiplier ideals, Nadel's coherence, the comparison with algebraic multiplier ideals,
   restriction, subadditivity, strong openness (in dimension at least two as a cited theorem, with its reduction to the
-  local statement; in dimension one with a proof).
+  local statement; in dimension one with a proof). ComplexComparisonPartII states 6.1 in §C5.4g; 6.2 in §C7.9;
+  6.3 (a), (c) without the embedding of `V′` in `V × ℙ^m`, and (d) in §C5.4h (a)–(c); and 6.4, 6.5 and 6.6 for
+  plurisubharmonic weights in §§C7.10, C7.11 and C7.12.
 - **Layer 7:** Demailly's Bergman approximation, Siu's analyticity theorem, global approximation by analytic
   singularities, smooth regularisation with a loss controlled by Lelong numbers at a scale, regularisation in Kähler
   classes and on Stein manifolds, Richberg's theorem, regularisation of log-log singular semipositive metrics and its
   pull-back, the energy,
   boundary mass and convergence of mixed Monge–Ampère measures of log-log singular weights and of their regularisations.
+  ComplexComparisonPartII states 7.1, except the analytic singularities of `φ_m` in (d), in §C7.13; 7.2 in §C7.14;
+  7.3 for compact `X`, except the smoothness of `φ_m` off `V(J(mφ))`, in §C7.15; 7.5 in §C5.4j (a), (c); and 7.6 in
+  §C5.4i.
 - **Layer 8:** Demailly's `L²` estimate for singular metrics, Nadel vanishing, separation of points and jets by
-  multiplier ideals, the Ohsawa–Takegoshi theorem for singular weights on Stein manifolds.
+  multiplier ideals, the Ohsawa–Takegoshi theorem for singular weights on Stein manifolds. ComplexComparisonPartII
+  states 8.1 in §C7.16, 8.2 in §C7.17 and 8.3 in §C7.18.
 - **Layer 9:** peak sections, Bergman-density asymptotics at leading order (smooth positive metrics, the local
   upper bound, singular metrics on their smooth positive locus), the characterisation of big line bundles by
   singular metrics, Bergman densities for Poincaré-type metrics.
@@ -2503,10 +2523,21 @@ It leaves to named roadmaps:
 - ComplexComparisonPartII: the current calculus (positive currents, trace measures, local convolution, the
   Skoda–El Mir extension, integration over analytic cycles, the Poincaré–Lelong formula for smooth metrics,
   integral Chern classes) and the smooth weighted `L²` estimate on complete Kähler manifolds; Stein manifolds and
-  strongly 1-complete spaces with their complete metrics. RealAnalyticGeometry R3: the Stein criterion and the
+  strongly 1-complete spaces with their complete metrics. Its §§C5.4a–C5.4j: plurisubharmonic and
+  quasi-plurisubharmonic functions, pluripolar sets, plurisubharmonic functions on reduced complex spaces, Lelong
+  numbers, Skoda's integrability theorem and the complex singularity exponent, singular Hermitian metrics, multiplier
+  ideals and their comparison with algebraic multiplier ideals, Richberg's theorem and smooth regularisation. Its
+  §§C7.1–C7.18, except §C7.15a: the `L²` estimates with plurisubharmonic weights and singular metrics, the twisted
+  estimate, complete Kähler metrics off analytic subsets, Skoda's division theorem, the Ohsawa–Takegoshi theorems,
+  Nadel's coherence, restriction, subadditivity, strong openness, Demailly's approximations, Siu's theorem, Nadel
+  vanishing and the separation of points and jets. RealAnalyticGeometry R3: the Stein criterion and the
   weighted theorem it rests on.
 - ComplexKahlerGeometry: holomorphic bundles, Chern connections, the Kähler, Bochner–Kodaira–Nakano and
-  Akizuki–Nakano identities, analytic sets and coherence, the Dolbeault theorem.
+  Akizuki–Nakano identities, analytic sets and coherence, the Dolbeault theorem; its §3.5a (extension of
+  `∂̄`-equations with `L²_loc` and `L¹_loc` data across nowhere dense analytic subsets) and §4.2a (curvature of
+  holomorphic sub-bundles and quotient bundles, also for a sub-bundle of a flat bundle with a parallel indefinite form).
+- PDE §§3.2a and 3.4a: subharmonic functions with values in `[−∞, ∞)` on open subsets of `ℝ^m` (local integrability,
+  monotone means, the maximum principle), the Riesz representation on balls and Hartogs' lemma.
 - ComplexHessianEquations: the uniform exponential integrability of `C²` plurisubharmonic functions (Layer 7) and
   the `L¹` bound for quasi-plurisubharmonic functions of class `C²` (§5.4), which 0.4 and 1.2 extend.
 - CharacteristicClasses C4: smooth Chern–Weil theory.
@@ -2560,13 +2591,26 @@ semicontinuous functions with value `−∞`.
   measures, local convolution of currents and of locally integrable plurisubharmonic functions),
   `closedCurrentExtension` (Skoda–El Mir), `AnalyticCycleIntegration`, `lelongPoincareSection`,
   `integralLineBundleChernClass`, `chernFubiniStudyIntersection`.
+- §§C5.4a–C5.4j: plurisubharmonic and quasi-plurisubharmonic functions, pluripolar sets, plurisubharmonic functions on
+  reduced complex spaces, Lelong numbers, Skoda's integrability theorem and the complex singularity exponent, singular
+  Hermitian metrics, multiplier ideals and their comparison with algebraic ones, regularised maxima and Richberg's
+  theorem, smooth regularisation: the general statements of 0.1–0.3, 0.4–0.6, 1.1–1.3, 2.1–2.4, 2.6, 6.1, 6.3, 7.5 and
+  7.6, paired in Scope and ownership above.
+- §§C7.1–C7.18, except §C7.15a: the `L²` estimates with plurisubharmonic weights and singular metrics, the twisted
+  estimate, complete Kähler metrics off analytic subsets, Skoda's division theorem, the Ohsawa–Takegoshi theorems,
+  coherence, restriction, subadditivity and strong openness of multiplier ideals, Demailly's approximations, Siu's
+  theorem, Nadel vanishing and the separation of points and jets: the general statements of 3.1–3.3, 3.5, 3.8,
+  3.10 (a), 4.1, the first form of 4.2, 6.2, 6.4–6.6, 7.1–7.3 and 8.1–8.3, paired in Scope and ownership above.
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
 K2 (Dolbeault cohomology, the Dolbeault theorem and fine resolutions), K3 and K3.0 (several-variable calculus,
-holomorphic germs, analytic subsets, coherence, Noetherianity, the Riemann extension theorem), K4 (holomorphic
-bundles, frames, smooth hermitian metrics, Chern connections and their curvature; sub-bundles, quotients and second
-fundamental forms are this roadmap's 3.2a), K5a (local `L²` distributions and elliptic regularity), K6.0 (Kähler
+holomorphic germs, analytic subsets, coherence, Noetherianity, the Riemann extension theorem), §3.5a (extension of
+`∂̄`-equations across nowhere dense analytic subsets; the general statement of 3.4), K4 (holomorphic
+bundles, frames, smooth hermitian metrics, Chern connections and their curvature), §4.2a (holomorphic sub-bundles and
+quotient bundles with the induced and quotient metrics, the second fundamental form, the Griffiths and Nakano forms,
+and the curvature of sub-bundles and quotients, also for a sub-bundle of a flat bundle with a parallel indefinite form;
+the Notation of 3.2a and the general statements of 3.2a (a), (b)), K5a (local `L²` distributions and elliptic regularity), K6.0 (Kähler
 identities, the Bochner–Kodaira–Nakano and Akizuki–Nakano identities, the Nakano curvature bound on `(n,k)`-forms, the
 curvature operator `[iΘ, Λ]`), K7.2 (the Fubini–Study form).
 
@@ -2584,7 +2628,9 @@ a `C²` function on a planar disc, which 0.3a extends).
 ### From TauCetiRoadmap.PDE
 
 §3.1 (C12) (Weyl's lemma) and §3.4 (C15) (the Green and Poisson kernels of a ball and the Green representation, in every
-dimension), used in 0.3a.
+dimension), used in 0.3a; §3.2a (subharmonic functions with values in `[−∞, ∞)`: local integrability, monotone means, the
+maximum principle), from which ComplexComparisonPartII §C5.4a derives 0.2; §3.4a (the Riesz representation on balls and
+Hartogs' lemma for subharmonic functions), the general statement of 0.3a as paired in Scope and ownership above.
 
 ### From TauCetiRoadmap.ClassicalArithmeticCompletion
 

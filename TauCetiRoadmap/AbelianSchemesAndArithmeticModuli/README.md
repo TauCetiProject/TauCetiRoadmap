@@ -1172,7 +1172,7 @@ line bundle is in `Pic⁰`), AbelianNS.toSymmetricHom (the injective Mumford map
 homomorphisms `A → A^∨`), AbelianNS.pullback (contravariant, with identity, composition and
 `[n]^* = n²` on classes), AbelianNS.tensorQ, AbelianNS.picardNumber (invariant under extension of
 algebraically closed fields) and AbelianNS.ext (equality is algebraic equivalence of
-representatives). *Needs:* A2.3; AlgebraicModuliForArithmeticGeometry Layer 7 (`relativePicardSheaf`); JacobianChallenge
+representatives). *Needs:* A2.3; AlgebraicModuliForArithmeticGeometry §7.6.1 (`relativePicardSheaf`); JacobianChallenge
 Layer E.
 
 **Checks.**
@@ -1785,7 +1785,7 @@ is used. The API is AbelianH1dR.mk, AbelianH1dR.hodgeSequence, AbelianH1dR.baseC
 AbelianH1dR.pullback (contravariant in homomorphisms), AbelianH1dR.connection (on smooth `S/k`,
 with horizontal pullbacks) and AbelianH1dR.dualPairing (perfect between `A` and `A^∨`; the
 self-pairing `⟨λ^*x, y⟩` of `λ` on `H¹_dR(A^∨/S)` is perfect only when `deg λ` is invertible). *Needs:* A1.3, A2.2, A4.2;
-SchemeAndStackFoundations Layer 3; AlgebraicModuliForArithmeticGeometry Layer 7.
+SchemeAndStackFoundations Layer 3.
 
 **Checks.**
 
