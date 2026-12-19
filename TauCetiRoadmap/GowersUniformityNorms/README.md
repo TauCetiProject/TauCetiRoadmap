@@ -740,7 +740,10 @@ integer intervals, the derivative formula and Freiman transport); the quantitati
 theorem it leads to also uses Layer 5. NilmanifoldsAndNilsequences and
 NilsequenceEquidistribution, the other roadmaps behind that theorem, state nothing about Gowers
 norms. Arithmetic-regularity and density-increment arguments with several subgroups consume
-Layer 7.
+Layer 7. HostKraSeminormsAndCubeMeasures consumes 0.1, 0.2, 3.2 and 3.3 in its §4.1, which
+identifies the Host–Kra seminorms, inner products and dual functions of an ergodic rotation of a
+compact metrizable abelian group with the Gowers norms, Gowers inner products and dual functions
+of 3.2 and 3.3; its Checks also use 4.2.
 
 ## Scope and ownership
 
@@ -781,8 +784,8 @@ It does not own:
 - **HostKraSeminormsAndCubeMeasures:** the Host–Kra cube measures and seminorms of a
   measure-preserving system and the factors they define. The Gowers norm of Layer 3 on a compact
   metrizable abelian group `G` is the Host–Kra seminorm of the action on `G` by translations of
-  a countable group mapped densely into `G`, which is proved there (its §4.1) from Layer 3 of
-  this roadmap; nothing here is stated for general systems.
+  a countable commutative group mapped densely into `G`, which is proved there (its §4.1) from
+  Layer 3 of this roadmap; nothing here is stated for general systems.
 - **PolynomialOrbitsAndCubeGroups:** Host–Kra cube groups of filtered nilpotent groups and their
   Haar measures. Layer 0's cubes are configurations in abelian groups only.
 - **GowersInverseTheorem, NilsequenceEquidistribution:** every inverse theorem (for `U^3` and
