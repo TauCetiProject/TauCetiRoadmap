@@ -769,7 +769,8 @@ Néron–Popescu, G-rings and excellence), §1.1 and §1.1a (descent), §§1.3�
 `RepresentableProperty`), §1.20 (quasi-separated morphisms and inertia), §1.21 (quotient stacks),
 §1.22 (`Stacks.QCoh`, pullback, pushforward), §1.23 (tame stacks), §1.33 (the tensor product of
 `Stacks.QCoh`, its Grothendieck abelian structure and the strong symmetric monoidal pullback), §4.8
-and §4.10 (coherent formal modules and Grothendieck's existence theorem).
+and §4.10 (coherent formal modules and Grothendieck's existence theorem), §5.7 (the resolution
+property of a scheme, for a Check of §0.4 only).
 
 ### From StackPointsAndResidualGerbes
 
