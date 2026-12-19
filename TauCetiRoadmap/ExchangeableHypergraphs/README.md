@@ -590,6 +590,9 @@ Prove:
 
 - The constant fair bit is exchangeable and not dissociated. Austin's red-pair hypergraph is
   dissociated.
+- At `k = 0` the array is one value, and reading along any embedding returns it. So a law is
+  dissociated exactly when that value is independent of itself, that is, for standard Borel `α`,
+  when the law is a point mass. The three conditions of §4.3 then all say "point mass".
 
 ### 4.2 Dissociated laws and the global variable
 
