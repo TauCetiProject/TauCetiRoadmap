@@ -1007,13 +1007,13 @@ Route, after Jensen:
    instances of `L_A`, from which `⊥` is not internally derivable.
    Omit the type in one free variable
    `q(v) = {v ∈ On} ∪ {β̲ < v | β ∈ A} ∪ {v ≤ e | e ∈ E}`,
-   the negations of Jensen's `Δ(v)` (p. 26).
+   the negations of Jensen's `Δ(v)` (p. 25).
 5. The hypothesis of `model_existence_omitting`: for each member `T'_E ∪ s` and Henkin constant
    `c` some `φ ∈ q` has `T'_E ∪ s ∪ {¬φ(c)}` consistent. Otherwise `T_E ∪ s` derives every `φ(c)`.
    Pick `e ∈ E` not in `s`, by step 2. A proof object in `A` (§5.2) of `c ≤ e` uses the axioms
    `β̲ < e` only for `β` in a set in `A`, bounded by some `β₀ < o(A)`. By the internal deduction
    theorem and constant generalization (§4.5), `e` behaves as a free variable (Jensen's Claim,
-   p. 26): `T_E ∪ s` derives `∀ v, (v ∈ On ∧ ⋀_{β < β₀} β̲ < v) → c ≤ v`, so `c ≤ β̲₀`, while
+   p. 25): `T_E ∪ s` derives `∀ v, (v ∈ On ∧ ⋀_{β < β₀} β̲ < v) → c ≤ v`, so `c ≤ β̲₀`, while
    `β̲₀ < c` is in `q`. So `T_E ∪ s` derives `⊥`, against consistency.
 6. Build a model of `T'_E` omitting `q` with
    `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`; `q` is countable, indexed
