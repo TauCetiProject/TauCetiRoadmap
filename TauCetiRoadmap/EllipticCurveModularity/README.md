@@ -5,8 +5,8 @@ of its reductions modulo primes, which are the coefficients of its L-function, a
 Galois representations. Modularity says that the same numbers are the Fourier coefficients of
 a weight-two newform, and that the curve is a quotient of the Jacobian of a modular curve.
 This roadmap states modularity of every elliptic curve over ℚ in its three classical forms,
-deduces it from the modularity theorem over totally real fields, and develops the comparison
-between a curve and its newform.
+proves it through the residual representations at the primes three and five, and develops the
+comparison between a curve and its newform.
 
 The main theorem says that for every elliptic curve E over ℚ, of conductor `N_E`, there is a
 normalized newform of weight two, level exactly `N_E` and trivial character whose n-th
@@ -18,11 +18,18 @@ multiplication over ℚ̄ are included. As a consequence the completed L-functio
 `N_E^(s/2)(2π)^(−s)Γ(s)L(E,s)` extends to an entire function and is carried to itself, up to a
 sign ±1, by `s ↦ 2 − s`.
 
-The existence of the newform is the case of the rational field in the theorem that every
-elliptic curve over a totally real field is modular, proved in
-EllipticCurveModularityTotallyReal. The description of newforms over ℚ by cuspidal
-automorphic representations, from GL2AutomorphicRepresentationsAndTransfer, turns the
-automorphic representation given there into a classical newform. Everything else here holds
+The existence of the newform is proved as follows. If the 3-torsion of E is absolutely
+irreducible over `ℚ(ζ₃)`, the theorem of Langlands and Tunnell makes it modular and a
+weight-two lifting theorem makes E modular; if the 5-torsion is absolutely irreducible over
+`ℚ(ζ₅)`, a second curve with the same 5-torsion and large 3-torsion transfers modularity to it,
+and the lifting theorem applies at 5. EllipticCurveModularityTotallyReal proves these two
+statements over every totally real field. The curves over ℚ to which neither applies have one
+of seven j-invariants, obtained here from the rational points of three modular curves of levels
+15, 45 and 75; those with `j = 0` have complex multiplication, and the others are modular by
+the theorem of Skinner and Wiles on residually reducible representations, from
+ClassicalSerreModularity. The description of newforms over ℚ by cuspidal automorphic
+representations, from GL2AutomorphicRepresentationsAndTransfer, turns the resulting
+automorphic representation into a classical newform. Everything else here holds
 for any newform attached to E, meaning a newform of trivial character whose Hecke eigenvalues
 agree with the Frobenius traces of E at almost all primes. Such a form is unique, has integer
 coefficients and level `N_E`, and has the Euler factor of E at every prime, bad primes
@@ -40,7 +47,7 @@ satisfied by the j-invariant of a curve with a rational cyclic 3- or 5-isogeny, 
 j-invariants of curves with both. Over every number field it proves that the Dirichlet series
 of an elliptic curve converges absolutely for `Re s > 3/2`.
 
-Besides those two roadmaps, it builds on ModularForms for newforms, strong multiplicity one
+Besides those roadmaps, it builds on ModularForms for newforms, strong multiplicity one
 and their L-functions, on ModularCurvesPartII for modular Jacobians and their quotients, and on
 FaltingsFinitenessAndIsogenyTheorems for semisimplicity and the isogeny criterion. Modularity
 of abelian varieties of GL₂-type over ℚ, which contains the case of dimension one, is the
@@ -51,7 +58,8 @@ residual attachment of a curve to a newform at a prime. The third defines attach
 uniqueness and rationality, obtains an attached newform for every curve and selects the newform
 of the curve. The fourth compares Tate modules, conductors and Euler factors, the fifth
 constructs the isogeny and the modular parametrisation, and the sixth proves the converse, the
-equivalence of the three formulations and the functional equation of the L-function.
+equivalence of the three formulations and the functional equation of the L-function. The
+seventh, which the third uses, proves that every elliptic curve over ℚ is modular.
 
 ## How to read the build
 
@@ -59,11 +67,15 @@ Layer R29.1 proves that every endomorphism of an elliptic curve over ℚ defined
 integer and treats rational cyclic subgroups and the rational 3-, 5- and 15-isogenies. Layer
 R29.2 defines residual attachment of a curve to a newform at a prime and derives it from
 attachment. Layer R29.3 defines the attachment predicate and proves its uniqueness and
-rationality without any existence input; its existence theorem is the case `K=ℚ` of
-EllipticCurveModularityTotallyReal §4.4, read through the classical newform dictionary of
-GL2AutomorphicRepresentationsAndTransfer, and it selects the newform `F_E`. Layer R29.4
+rationality without any existence input; its existence theorem is §R29.7.8, read through the
+classical newform dictionary of GL2AutomorphicRepresentationsAndTransfer, and it selects the
+newform `F_E`. Layer R29.4
 identifies every local factor, R29.5 constructs the chosen parametrisation, and R29.6 proves
-the geometric converse and transfers the analytic continuation. Definitions that involve
+the geometric converse and transfers the analytic continuation. Layer R29.7 comes after R29.1
+in the order of work and before the existence theorem of R29.3: it classifies the residual
+images at 3 and 5 that are not absolutely irreducible over the cyclotomic field, finds the
+seven j-invariants for which this happens at both primes, and proves that every elliptic curve
+over ℚ is modular. Definitions that involve
 choices of new objects have their full mathematical specification below even when their
 carriers are not available to the representative Lean file.
 
@@ -411,8 +423,8 @@ AutomorphicGaloisRepresentations §6.2.
 
 This layer defines the attachment predicate independently of existence, proves its
 uniqueness, and determines the coefficient field. It then obtains an attached newform for
-every elliptic curve over ℚ, as the case `K=ℚ` of the modularity theorem over totally real
-fields, and selects the newform of the curve.
+every elliptic curve over ℚ, from the modularity theorem of Layer R29.7, and selects the newform
+of the curve.
 
 ### Vanishing of an algebraic integer
 
@@ -509,13 +521,14 @@ two, level `N_E` and trivial character with
 
 `A_ℓ(F)=a_ℓ(E) for every prime ℓ∤ N_E,`
 
-so that `IsNewformOf E F`. This is the case `K=ℚ` of EllipticCurveModularityTotallyReal §4.4,
-which holds for every totally real field and every elliptic curve over it, with no further
-hypothesis. For `K=ℚ` it gives a cuspidal automorphic representation `π_E` of `GL₂(𝔸_ℚ)` of
-type `(2,0)`, with trivial central character, whose attached representation is
-`H¹_ét(E_ℚ̄, ℚ̄_ℓ)` for every ℓ and every coefficient isomorphism; its newvector has exact
+so that `IsNewformOf E F`. By §R29.7.8 the curve E is modular: there is a cuspidal automorphic
+representation `π_E` of `GL₂(𝔸_ℚ)` of type `(2,0)` whose attached representation is
+`H¹_ét(E_ℚ̄, ℚ̄_ℓ)` for one ℓ and one coefficient isomorphism. By
+EllipticCurveModularityTotallyReal §4.2 for the field ℚ, which starts from such a
+representation, `π_E` has trivial central character and is unique, its attached representation
+is `H¹_ét(E_ℚ̄, ℚ̄_ℓ)` for every ℓ and every coefficient isomorphism, its newvector has exact
 level the conductor of E, and at every good prime ℓ its Hecke eigenvalue is
-`t_ℓ=a_ℓ(E)` (§4.2 there, items 6 and 7). The conductor there is the Artin conductor of the
+`t_ℓ=a_ℓ(E)` (items 1, 2, 6 and 7 there). The conductor there is the Artin conductor of the
 ℓ-adic representations of E for ℓ prime to the place, which is `N_E` of R29.4. Over ℚ the
 dictionary of GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2 identifies `π_E` with
 the cuspidal representation of a normalized newform `F` of weight two, trivial character and
@@ -524,10 +537,10 @@ classical specialization of AutomorphicGaloisRepresentations §3.10 the represen
 are those of `π_E`. Hence `A_ℓ(F)=a_ℓ(E)` at every good ℓ.
 
 Attachment does not need the exact level: R29.4 identifies the level of every attached form
-with `N_E`. The existence proof uses no residual representation of E; geometric CM curves are
-included, through the CM case of §4.4 there.
+with `N_E`. Geometric CM curves are included: §R29.7.8 has no hypothesis on E.
 
-*Source and prerequisites.* EllipticCurveModularityTotallyReal §4.4 with `K=ℚ` and its §4.2
+*Source and prerequisites.* §R29.7.8 for the modularity of E;
+EllipticCurveModularityTotallyReal §4.2 with `K=ℚ`
 for the eigenvalues and the level; GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2
 for newforms and cuspidal representations of `GL₂(𝔸_ℚ)`; AutomorphicGaloisRepresentations
 §3.10 for the classical specialization of the Hilbert attachment.
@@ -626,7 +639,7 @@ residual characteristics.
 
 ### Dependencies
 
-*Needs:* EllipticCurveModularityTotallyReal §§4.2 and 4.4,
+*Needs:* §R29.7.8, EllipticCurveModularityTotallyReal §4.2,
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2 and
 AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and §8.2;
 Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
@@ -1191,8 +1204,8 @@ For every elliptic curve `E/ℚ` of conductor
 The statement `modularity` in `Suggested.lean` presents the newform formulation.
 The first assertion is R29.3 and R29.4 for `F_E`; the second composes the
 quotient map with the isogeny in R29.5; the third is the parametrisation there.
-The existence theorem of R29.3, the case `K=ℚ` of EllipticCurveModularityTotallyReal
-§4.4, makes all three conclusions unconditional. The Lean target `modularity` exhibits a
+The existence theorem of R29.3, which rests on §R29.7.8, makes all three conclusions
+unconditional. The Lean target `modularity` exhibits a
 positive level with an attached form and the all-coefficient identity. The exact-level
 refinement at level N_E is the selected form F_E; the
 exact-conductor comparison identifies the existential level with the conductor. The residual corollary gives attachment at level N_E for every prime p,
@@ -1448,11 +1461,428 @@ norm fibres, convolution and convergence; Mathlib `NumberTheory/LSeries/Convolut
 ArithmeticGaloisRepresentations §§1.3 and 2.5; NeronModelsAndSemistableAbelianVarieties §5.3i;
 EllipticCurves Layer 5 for the quadratic base change factorization.
 
+## Layer R29.7: Modularity through the primes three and five
+
+This layer proves that every elliptic curve over ℚ is modular, along the route of Wiles and of
+Breuil, Conrad, Diamond and Taylor. An elliptic curve E over ℚ is *modular* when there is a
+cuspidal automorphic representation π of `GL₂(𝔸_ℚ)` of type `(2,0)` with
+`ρ_{π,ι} ≅ H¹_ét(E_ℚ̄, ℚ̄_ℓ)` for one prime ℓ and one coefficient isomorphism ι, equivalently for
+all of them; this is the notion of EllipticCurveModularityTotallyReal, Conventions, for the
+field ℚ, and the equivalence is its §2.1. For `p = 3` and `p = 5` that roadmap proves, over every
+totally real field, that E is modular when `E[p]` is absolutely irreducible as a representation
+of the Galois group of the p-th cyclotomic extension. Here the curves over ℚ that escape both
+statements are determined: they have one of seven j-invariants, found as rational points on
+three modular curves, and each is modular because it has complex multiplication or a rational
+isogeny at a prime of good ordinary reduction. The layer uses R29.1 and nothing of R29.2–R29.6;
+R29.3 takes from it the existence of an attached newform.
+
+Throughout, `ρ̄_{E,p} : G_ℚ → GL(E[p])` is the representation on the p-torsion of `E(ℚ̄)`, a
+*line* of `E[p]` is a subgroup of order p, and `ω_p` is the mod p cyclotomic character.
+
+### R29.7.1 Modularity under isogeny and twist, and from a newform
+
+Let E and E′ be elliptic curves over ℚ. Prove:
+
+1. If E and E′ are isogenous over ℚ, then E is modular exactly when E′ is, through the same π.
+2. For a nonzero rational number d, with `χ_d` the character of `ℚ(√d)`, the quadratic twist
+   `E^d` is modular exactly when E is, through `π ⊗ (χ_d ∘ det)`. If `j(E) = j(E′)` and this
+   value is neither 0 nor 1728, then E′ is isomorphic over ℚ to a quadratic twist of E; so for
+   such a value modularity depends only on the j-invariant.
+3. Let p be a prime, ψ a character of `G_ℚ` of finite order, and g a normalized newform of
+   weight two, of any level and character, with p-adic representation `ρ_g`, normalized so that
+   an arithmetic Frobenius at a prime ℓ not dividing p or the level has trace `A_ℓ(g)`. If
+   `V_p(E) ⊗ ψ ≅ ρ_g` after extending scalars to `ℚ̄_p`, then E is modular.
+
+An isogeny over ℚ induces an isomorphism of the representations `H¹`. The twist has
+`H¹(E^d) ≅ H¹(E) ⊗ χ_d`, the twisted representation has `ρ_{π⊗χ,ι} = ρ_{π,ι} ⊗ χ`, and a
+character of finite order does not change the type `(2,0)`. Two curves with the same
+j-invariant, not 0 or 1728, differ by a class in `H¹(G_ℚ, {±1}) = ℚ^×/ℚ^{×2}`. For item 3, the
+cuspidal representation of g twisted by `ψ⁻¹` is cuspidal with discrete series of weight two at
+the real place, its representation is the dual of `V_p(E)` up to the fixed normalization, that
+is `H¹(E)`, and its type is `(2,0)` because the determinant of `H¹(E)` is the inverse of the
+cyclotomic character.
+
+*Needs:* EllipticCurveModularityTotallyReal §2.1; AutomorphicGaloisRepresentations §§1.5 and
+3.10; GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2; EllipticCurves Layer 5;
+ArithmeticGaloisRepresentations §§5.3 and 6.1–6.2.
+
+**Checks.**
+
+- 11a1, 11a2 and 11a3 are isogenous over ℚ and share one π, with `t₃ = −1`.
+- The curves `y² = x³ + 1` and `y² = x³ + 2` both have `j = 0` and are not quadratic twists of
+  each other: the quadratic twist of `y² = x³ + D` by d is `y² = x³ + d³D`, and 2 is not a cube
+  times a sixth power. The exclusion of 0 in item 2 is needed.
+- In item 3 the determinant of `V_p(E) ⊗ ψ` is the cyclotomic character times `ψ²`, so the
+  character of g corresponds to `ψ²`; for trivial or quadratic ψ the form has trivial character.
+
+### R29.7.2 Residual images at three and five
+
+Let `p ∈ {3, 5}`, let E be an elliptic curve over ℚ, G the image of `ρ̄_{E,p}` and `G⁰` the
+image of the Galois group of `ℚ(ζ_p)`. Say that E has a *rational pair of lines at p* when
+`E[p]` has two distinct lines `L₁, L₂` such that every element of `G_ℚ` either fixes both or
+exchanges them (`HasRationalSubgroupPair E p` in `Suggested.lean`); the two lines need not be
+stable separately. Let `M₃ ⊂ GL₂(𝔽₃)` be the group of the eight monomial matrices, and
+`M₅ ⊂ GL₂(𝔽₅)` the group of the sixteen matrices that are diagonal with entries of product `±1`
+or antidiagonal with entries of product `±2`. Prove:
+
+1. `det ρ̄_{E,p} = ω_p`, which is onto `𝔽_p^×`; `G⁰ = G ∩ SL(E[p])`; and a complex conjugation
+   has image an involution of determinant `−1`.
+2. Let H be a subgroup of `GL₂(𝔽_p)` with `det H = 𝔽_p^×` that contains an involution of
+   determinant `−1` and such that `H ∩ SL₂(𝔽_p)` fixes a line of `𝔽̄_p²`. Then either H fixes a
+   line of `𝔽_p²`, or H is conjugate to `M_p`.
+3. Hence, if `E[p]` is not absolutely irreducible as a representation of the Galois group of
+   `ℚ(ζ_p)`, then exactly one of the following holds: E has a rational subgroup of order p; or G
+   is conjugate to `M_p`, so that `E[p]` is irreducible, E has a rational pair of lines at p, and
+   G has order 8 for `p = 3` and 16 for `p = 5`.
+
+For item 2, an irreducible H is absolutely irreducible, since its involution has the rational
+eigenvalues 1 and −1; its order is prime to p, since otherwise it contains `SL₂(𝔽_p)`; and the
+argument of Freitas, Le Hung and Siksek, Lemma 4.2, places H in the normalizer of a Cartan
+subgroup, with the elements of square determinant in the Cartan subgroup. For the two primes in
+question the statement is also a finite verification over the 55 subgroups of `GL₂(𝔽₃)` and the
+466 subgroups of `GL₂(𝔽₅)`, which is an acceptable proof.
+
+*Needs:* ArithmeticGaloisRepresentations §§4.1–4.2 and 6.1–6.2; Layer R29.1.
+
+**Checks.**
+
+- `GL₂(𝔽₃)` has three subgroups conjugate to `M₃`, each stabilizing two of the six pairs of
+  lines of `𝔽₃²`; `GL₂(𝔽₅)` has fifteen conjugate to `M₅`, one for each pair of lines of `𝔽₅²`.
+- `M₃ ∩ SL₂(𝔽₃)` is cyclic of order 4, generated by the antidiagonal matrix with entries `1, −1`
+  (upper right, lower left), of characteristic polynomial `X² + 1`. It fixes no line of `𝔽₃²`
+  and two lines of `𝔽₉²`: absolute reducibility, not reducibility over the prime field, is the
+  condition.
+- `M₅ ∩ SL₂(𝔽₅)` is cyclic of order 4, generated by the diagonal matrix with entries `2, 3`.
+- The normalizer of the diagonal matrices in `GL₂(𝔽₅)` has order 32 and contains `M₅` with index
+  2; its intersection with `SL₂(𝔽₅)` is a quaternion group of order 8, which is absolutely
+  irreducible. A rational pair of lines at 5 does not by itself put E in the second alternative.
+- The normalizer of a non-split Cartan subgroup of `GL₂(𝔽₃)` has order 16, contains a conjugate
+  of `M₃` with index 2, and meets `SL₂(𝔽₃)` in a quaternion group, absolutely irreducible.
+- The involution is needed in item 2: the antidiagonal matrix with entries `1, 2` generates a
+  cyclic subgroup of `GL₂(𝔽₅)` of order 8, with determinant 3 of order 4, which meets `SL₂(𝔽₅)`
+  in `{±1}`, fixes no line of `𝔽₅²` and is not conjugate to `M₅`.
+- 11a1 has a rational point of order 5: at `p = 5` it is in the first alternative of item 3.
+
+### R29.7.3 Inertia at five for the image of order sixteen
+
+Let E be an elliptic curve over ℚ such that the image of `ρ̄_{E,5}` is conjugate to `M₅`.
+Prove:
+
+1. E has potentially good reduction at 5, its reduction over an extension of `ℚ₅` where it is
+   good is supersingular, and no quadratic twist of E has good reduction at 5.
+2. Let Φ be the image in `GL(E[3])` of an inertia group at 5, and L the extension of the
+   maximal unramified extension of `ℚ₅` cut out by the kernel of inertia on `E[3]`, so that Φ
+   is the Galois group of L over it. Then E has good reduction over L, and Φ acts faithfully
+   on the reduction of E over L by automorphisms of that elliptic curve over `𝔽̄₅`,
+   compatibly with reduction on the 3-torsion. The group Φ is cyclic of order 3 or 6.
+3. Hence the image of `ρ̄_{E,3}` has order divisible by 3 and is not conjugate to `M₃`.
+
+Every matrix of `M₅` with nonsquare determinant is antidiagonal with entries of product `±2`,
+so its characteristic polynomial `X² ∓ 2` is irreducible over `𝔽₅`. The determinant `ω₅` is
+onto `𝔽₅^×` on a decomposition group at 5, so the image of that group fixes no line of `E[5]`.
+If E had potentially multiplicative or potentially good ordinary reduction at 5, the saturated
+line of `T₅(E)` on which an open subgroup of inertia acts through the cyclotomic character
+would be unique, hence stable under the decomposition group, and its reduction would be a
+stable line of `E[5]`. So the reduction is potentially good and supersingular. If a quadratic
+twist had good reduction at 5, inertia at 5 would act on its 5-torsion through a cyclic group
+of order 24; the image of a quadratic twist lies in the group generated by G and −1, which is G,
+of order 16. For item 2, inertia at 5 acts on `E[3]` through a finite quotient Φ, of order
+prime to 5 and so cyclic, inside `SL(E[3])` because `ℚ₅(ζ₃)` is unramified; a cyclic subgroup of
+`SL₂(𝔽₃)` has order 1, 2, 3, 4 or 6. Orders 1 and 2 give good reduction of E or of its twist by
+5. E has good reduction over L by the criterion of potentially good reduction with `m = 3`. An
+element of Φ acts on the generic fibre of the Néron model of E over the integers of L,
+semilinearly over its action on L; this action extends to the Néron model by the extension of
+morphisms, and it is trivial on the residue field `𝔽̄₅`, so it gives an automorphism of the
+reduction as an elliptic curve. Reduction is an isomorphism from `E[3]` onto the 3-torsion of
+the reduction and commutes with these actions, and Φ acts faithfully on `E[3]`; so it acts
+faithfully on the reduction. An elliptic curve with an automorphism of order 4 has j-invariant
+1728, which is 3 in `𝔽₅` and is ordinary there. So Φ has order 3 or 6.
+
+*Needs:* §R29.7.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.5.2–R07.5.4;
+NeronModelsAndSemistableAbelianVarieties §§1.3, 1.5, 3.10, 5.1, 5.1a and 6.11; EllipticCurves
+Layers 1, 3, 4 and 5.
+
+**Checks.**
+
+- Over `𝔽₅` the curve `y² = x³ − x`, of j-invariant 1728, has 8 points and trace −2, so it is
+  ordinary; `y² = x³ + 1`, of j-invariant 0, has 6 points and trace 0, so it is supersingular.
+- 24 does not divide 16, and 3 does not divide 8: these two divisibilities are the whole
+  comparison with the orders of `M₅` and `M₃`.
+- The analogue at 3 is false. The curve `E₀` of §R29.7.7 with `j = 11³/2³` has image `M₃` at
+  3 and good reduction at 3, ordinary because `M₃` has no element of order 8. In `M₃` the
+  diagonal matrix with entries `1, −1` has nonsquare determinant and fixes both axes, so a
+  decomposition group at 3 can fix a line.
+
+### R29.7.4 A rational subgroup of order five with a rational pair of lines at three
+
+Prove (`five_isogeny_three_pair_j` in `Suggested.lean`): if an elliptic curve E over ℚ has a
+rational subgroup of order 5 and a rational pair of lines at 3, then
+
+`j_E ∈ {11³/2³, −29³·41³/2¹⁵}.`
+
+Prove also the relation at 3 alone (`three_pair_j`): if E has a rational pair of lines at 3,
+there is `t ∈ ℚ`, `t ≠ 0`, with `j_E·t³ = 27(t+1)³(t−3)³`. Like the relations of R29.1 it is a
+necessary condition for the given curve, the special j-values included.
+
+The triples `(E, C, {L₁, L₂})`, with C a subgroup of order 5 and `{L₁, L₂}` an unordered pair
+of distinct lines of `E[3]`, have a coarse moduli curve over ℚ, which is the quotient of
+`X₀(45)` by the Atkin–Lehner involution `w₉`: a pair `(E′, C′)` with `C′` cyclic of order 45
+goes to `(E′/C′[3], C′[15]/C′[3], {C′[9]/C′[3], E′[3]/C′[3]})`. This quotient has genus one and
+four cusps, all rational: `w₉` fixes no cusp of `X₀(45)`, exchanges the cusps of denominators 1
+and 9 and those of denominators 5 and 45, and exchanges the two cusps of denominator 3, and the
+two of denominator 15, each pair being conjugate over `ℚ(√−3)`.
+
+The target is the following computation. Let v be the coordinate of R29.1, with
+`j_E·v = (v²+10v+5)³`. Since `27(t+1)³(t−3)³/t³` is the cube of `3(t+1)(t−3)/t`, the function
+`w = (v²+10v+5)t/(3(t+1)(t−3))` satisfies `w³ = v`, and the curve is given by
+
+`3(t+1)(t−3)·w = t·(w⁶+10w³+5),`
+
+a quadratic equation in t whose discriminant is
+`(w⁴−w³+2w²+w+1)²·(w⁴+2w³−w²+10w+25)`. So the curve is
+
+`y² = w⁴ + 2w³ − w² + 10w + 25,`
+
+a quartic with invariants `I = 241` and `J = −7378` and with rational points, hence isomorphic
+to its Jacobian `y² + xy + y = x³ + x² − 5x + 2`, which has `c₄ = 241`, discriminant `3²·5²`
+and conductor 15. Prove that the Mordell–Weil group of this elliptic curve is `ℤ/4 ⊕ ℤ/2`, of
+rank zero. The curve then has exactly eight rational points: the two points at infinity and
+`(w, y) = (0, ±5)`, which are the four cusps, and `(−2, ±1)` and `(−5/2, ±5/4)`. In the
+coordinates `(t, v)` the last four are
+
+`(9/2, −8), (−2/3, −8), (−32/3, −125/8), (9/32, −125/8),`
+
+two above each of the two j-invariants; the two values of v are exchanged by `v ↦ 125/v`, so the
+two j-invariants belong to curves related by an isogeny of degree 5. The target includes the
+identification of the moduli curve and the relation at 3. The sources are Freitas, Le Hung and
+Siksek, Lemma 15.4, for the Weierstrass model, its eight rational points and its Mordell–Weil
+group; Conrad, Diamond and Taylor, proof of Lemma 7.2.3, for the moduli curve and its
+conductor; and Zywina, Theorem 1.2 (the function `J₂`), for the relation at 3 on curves
+without complex multiplication. On a curve with complex multiplication the relation follows
+from the direction of ModularCurvesPartII §9.7 that holds for every curve, which makes j the
+image of a rational point of the curve of the normalizer of a split Cartan subgroup at 3, with
+the identification of that curve as the line of the parameter t with j-map `J₂`.
+
+*Needs:* Layer R29.1; ModularCurvesPartII §§3.9, 5.6, 9.4 and 9.7; AdelicImagesAndModularCurves
+§§2.1 and 5.2; EllipticCurves Layers 2 and 6.
+
+**Checks.**
+
+- `v = −8` gives `(64 − 80 + 5)³/(−8) = 11³/2³`, and `t = 9/2` gives
+  `27·(11/2)³·(3/2)³/(9/2)³ = 11³/2³`.
+- `v = −125/8` gives `v² + 10v + 5 = 5945/64 = 5·29·41/64`; the j-invariant
+  `−29³·41³/2¹⁵ = −1680914269/32768` has the cube root `−1189/32`, and
+  `3(t+1)(t−3) = −(1189/32)t` has the roots `−32/3` and `9/32`.
+- `w = −2` gives `16 − 16 − 4 − 20 + 25 = 1`, and `w = −5/2` gives
+  `(625 − 500 − 100 − 400 + 400)/16 = 25/16`. At `w = −2` the equation in t is
+  `6t² − 23t − 18 = 0`, with roots `9/2` and `−2/3`.
+- The elliptic curve `y² + xy + y = x³ + x² − 5x + 2` has 8 points over `𝔽₇`, and the rational
+  points `(3/4, −7/8)`, `(0, −2)`, `(2, −4)`, `(1, −1)`, `(−3, 1)`, `(0, 1)`, `(2, 1)` besides
+  the origin; so its torsion subgroup has order exactly 8.
+- The count is of all rational points. Four of the eight are cusps, so the curves over ℚ
+  account for four points and not eight.
+- A pair of lines at 3 alone does not bound j: the curve of j-invariant 8000, with complex
+  multiplication by `ℤ[√−2]`, satisfies the relation at 3 with `t = 9` and `t = −1/3`, and has
+  no rational subgroup of order 5.
+- The four j-invariants of R29.1 with rational subgroups of orders 3 and 5 do not satisfy the
+  relation at 3: for `j = −25/2` it would require `−25/2` to be a rational cube.
+- Every value `27(t+1)³(t−3)³/t³` is the cube of `3(t+1)(t−3)/t`, in accordance with the
+  containment of `M₃` in the normalizer of a non-split Cartan subgroup.
+
+### R29.7.5 A rational subgroup of order three with a rational pair of lines at five
+
+Prove (`three_isogeny_five_pair_j` in `Suggested.lean`): if an elliptic curve E over ℚ has a
+rational subgroup of order 3 and a rational pair of lines at 5, then `j_E = 0`.
+
+The triples `(E, C, {L₁, L₂})`, with C of order 3 and `{L₁, L₂}` an unordered pair of distinct
+lines of `E[5]`, have as coarse moduli curve the quotient of `X₀(75)` by `w₂₅`, by the
+construction of §R29.7.4 with the two primes exchanged. It has genus three and six cusps, of
+which two are rational.
+
+The target is the following computation, in either of two forms. In the first, the quotient of
+the curve by `w₃` is the elliptic curve `E₀ : y² + xy + y = x³ + x² − 5x + 2` of §R29.7.4, of
+conductor 15, with Mordell–Weil group `ℤ/4 ⊕ ℤ/2` of rank zero, and the function field of the
+curve is that of `E₀` with a function s adjoined, where
+
+`s²·(x − 1) = x² − 3y − x − 14`
+
+and `w₃` sends s to `−s`. The origin of `E₀` lies under the two rational cusps. At `(2, −4)`
+the function `s²` has a simple zero, so one point lies above it; it is rational, fixed by `w₃`,
+and has `j = 0`. At `(1, −1)` the function `s²` has a double pole and `((2y + x + 1)s)²` takes
+the value −44. At the five remaining rational points `(0, 1)`, `(0, −2)`, `(2, 1)`, `(−3, 1)`
+and `(3/4, −7/8)` the values of `s²` are `17, 8, −15, 5/4, 185/4`. None of these six numbers is
+a square, so the curve has exactly three rational points, two cusps and one point with
+`j = 0`. In the second form, the canonical model of the curve is the plane quartic
+
+`3x³z − 3x²y² + 5x²z² − 3xy³ − 19xy²z − xyz² + 3xz³ + 2y⁴ + 7y³z − 7y²z² − 3yz³ = 0,`
+
+its Jacobian is isogenous to the product of the elliptic curves 15A1, 75B1 and 75C1 of
+Cremona's tables, each of rank zero, its Mordell–Weil group is `ℤ/40 ⊕ ℤ/2`, and its rational
+points are `(0:0:1)` and `(1:0:0)`, which are cusps, and `(1:−1:2)`, which has `j = 0`. The
+target includes the identification of the moduli curve, the derivation of one of the two
+models with its j-map from q-expansions, and the Mordell–Weil computation. The sources are
+Elkies, the section on level 75, equations (150)–(153), for the first form, and Freitas,
+Le Hung and Siksek, Lemma 13.1 and its proof, for the second; Conrad, Diamond and Taylor,
+proof of Lemma 7.2.3, report the first.
+
+*Needs:* Layer R29.1; ModularCurvesPartII §§3.9, 5.6, 9.4 and 9.7; AdelicImagesAndModularCurves
+§§2.1 and 5.2; EllipticCurves Layers 2 and 6.
+
+**Checks.**
+
+- `j = 0` is consistent with both conditions: it satisfies the relation of R29.1 for a
+  subgroup of order 3 at `u = −3` and `u = −27`, and 5 is inert in `ℚ(√−3)`, so the image at 5
+  of a curve with `j = 0` lies in the normalizer of a non-split Cartan subgroup, of order 48,
+  whose Sylow 2-subgroups are the conjugates of `M₅`.
+- The seven affine rational points of `E₀` lie on it, for example
+  `(−4)² + 2·(−4) + (−4) = 4 = 8 + 4 − 10 + 2` at `(2, −4)`, and
+  `x² − 3y − x − 14` there is `4 + 12 − 2 − 14 = 0`.
+- The three points of the quartic satisfy its equation: every monomial contains x or y, and
+  every monomial contains y or z; at `(1:−1:2)` the eleven terms are
+  `6 − 3 + 20 + 3 − 38 + 4 + 24 + 2 − 14 − 28 + 24 = 0`.
+- A point fixed by `w₃` is a triple isomorphic to its quotient by C, so its curve has an
+  endomorphism of degree 3 with kernel C; `√−3` on a curve with `j = 0` is one.
+- The relation of R29.1 for a subgroup of order 5 has no rational solution at `j = 0`, so the
+  curves of this section are not among those of §R29.7.4.
+
+### R29.7.6 The seven exceptional j-invariants
+
+Prove (`seven_exceptional_j` in `Suggested.lean`, where the Galois group of `ℚ(ζ_p)` is
+`cyclotomicSubgroup p`, the automorphisms of ℚ̄ fixing the p-th roots of unity): if E is an
+elliptic curve over ℚ such that neither `E[3]` is absolutely irreducible over `ℚ(ζ₃)` nor
+`E[5]` is absolutely irreducible over `ℚ(ζ₅)`, then `j_E` is one of
+
+`0, 11³/2³, −29³·41³/2¹⁵, −25/2, −349938025/8, −121945/32, 46969655/32768.`
+
+By §R29.7.2, at each of the two primes E has a rational subgroup of that order or the image is
+conjugate to `M_p`. Two rational subgroups give the last four values, by the four-value theorem
+of R29.1. A rational subgroup of order 5 with image `M₃` at 3 gives the second and third
+values (§R29.7.4), and a rational subgroup of order 3 with image `M₅` at 5 gives 0 (§R29.7.5).
+Images `M₃` and `M₅` together are excluded by §R29.7.3.
+
+The converse is not asserted. For the six nonzero values every curve with that j-invariant
+does fail both conditions, since the conditions of §R29.7.2 are unchanged by quadratic twists
+when the j-invariant is not 0 or 1728. Every curve with `j = 0` has a rational subgroup of
+order 3; about its 5-torsion the list asserts nothing.
+
+*Needs:* §§R29.7.2–R29.7.5; Layer R29.1.
+
+**Checks.**
+
+- `−29³·41³/2¹⁵ = −1680914269/32768`, and the last four values factor as `−5²/2`,
+  `−5²·241³/2³`, `−5·29³/2⁵` and `5·211³/2¹⁵`.
+- The six nonzero values form two classes under isogeny: `11³/2³` and `−29³·41³/2¹⁵` are joined
+  by an isogeny of degree 5, and the last four by isogenies of degrees 3 and 5, in the cycle
+  `−25/2`, `−349938025/8`, `46969655/32768`, `−121945/32`.
+- 1728 is not in the list: it satisfies neither relation of R29.1, so a curve with
+  `j = 1728` has no rational subgroup of order 3 or 5, and by §R29.7.3 its images are not `M₃`
+  and `M₅` together. One of the two irreducibility conditions therefore holds for it.
+- No semistable curve has its j-invariant in the list. A curve with `j = 0` has potentially
+  good reduction everywhere and bad reduction somewhere. The last four values have 5-adic
+  valuations `2, 2, 1, 1`, as in R29.1. For `11³/2³` and `−29³·41³/2¹⁵` the number `j − 1728`
+  has 13-adic valuation 1 and j is a unit at 13, while good reduction at 13 makes the valuation
+  of `j − 1728` even and multiplicative reduction makes that of j negative. So for a semistable
+  curve one of the two primes applies, which is the situation of Wiles' proof.
+
+### R29.7.7 The exceptional curves are modular
+
+Prove: every elliptic curve E over ℚ whose j-invariant is one of the seven values of §R29.7.6
+is modular.
+
+A curve with `j = 0` has complex multiplication by `ℤ[ζ₃]` over ℚ̄, and is modular by
+EllipticCurveModularityTotallyReal §4.3 for the field ℚ.
+
+For the other six values it suffices, by §R29.7.1 and the two isogeny classes of §R29.7.6, to
+treat one curve with `j = −25/2` and one with `j = 11³/2³`. Let `(j, p)` be `(−25/2, 3)` or
+`(11³/2³, 5)`, and let `E₀` be `y² + xy = x³ − 36x/(j − 1728) − 1/(j − 1728)`, which has
+j-invariant j and discriminant `j²/(j − 1728)³`. Both j and `j − 1728` are units at p, so `E₀`
+has good reduction at p. It has a rational subgroup of order p, so `E₀[p]` is reducible; a curve
+with good supersingular reduction at p has irreducible p-torsion already for inertia, so the
+reduction is ordinary. Thus `ρ = V_p(E₀)` has, on inertia at p, the shape of an extension of the
+trivial character by the cyclotomic character, and its residual semisimplification is
+`φ₁ ⊕ φ₂` with `φ₁φ₂ = ω_p` and `φ₂` unramified at p. On a decomposition group at p the
+quotient of `V_p(E₀)` by the line on which inertia acts through the cyclotomic character is
+unramified, and its reduction is `φ₂` there, since `φ₁` is ramified at p. After the twist by
+the inverse of the Teichmüller lift of `φ₂`, the residual semisimplification is `1 ⊕ χ` with
+`χ = φ₁/φ₂`, whose restriction to inertia at p is `ω_p`, not trivial; the shape on inertia is
+unchanged; the unramified quotient reduces to the constituent 1; and the determinant is the
+cyclotomic character times a character of finite order, with value −1 at complex conjugation.
+The representation ρ is unramified outside p and the primes of bad reduction of `E₀`, and
+irreducible, since `V_p(E₀)` is semisimple with commutant `End_ℚ(E₀) ⊗ ℚ_p = ℚ_p`. The
+theorem of Skinner and Wiles on residually reducible representations, ClassicalSerreModularity
+§I.1 (`I.1/residually-reducible-ordinary-lifting`), then attaches the twist of ρ to a newform of
+weight two, and §R29.7.1, item 3, makes `E₀` modular.
+
+*Needs:* §§R29.7.1 and R29.7.6; Layer R29.1; EllipticCurveModularityTotallyReal §4.3;
+ClassicalSerreModularity §I.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.5.2–R07.5.3;
+NeronModelsAndSemistableAbelianVarieties §6.11; FaltingsFinitenessAndIsogenyTheorems
+§§R28.6.2–R28.6.3; EllipticCurves Layers 1, 4 and 5.
+
+**Checks.**
+
+- For `j = −25/2`, `j − 1728 = −59²/2`; for `j = 11³/2³`, `j − 1728 = −13·31²/2³`. Neither
+  numerator or denominator is divisible by 3 in the first case or by 5 in the second.
+- The prime must be chosen. Since `−25/2` has 5-adic valuation 2, a curve with this
+  j-invariant has potentially good reduction at 5 with supersingular reduction, of j-invariant
+  0, and no twist of it is ordinary at 5: the theorem of Skinner and Wiles does not apply at 5.
+  At 3 the curves with `j = 11³/2³` have irreducible 3-torsion, with image `M₃`.
+- `y² = x³ − x² − 8x + 112` has `c₄ = 400` and discriminant `−2¹³·5⁴`, hence `j = −25/2` and
+  good reduction at 3.
+- The curve `y² = x³ + 1` has `j = 0`, and its modularity is the induction from `ℚ(√−3)` of a
+  Hecke character; at 5, inert, its trace is 0.
+
+### R29.7.8 Every elliptic curve over ℚ is modular
+
+Prove: every elliptic curve E over ℚ is modular.
+
+If `E[3]` is absolutely irreducible over `ℚ(ζ₃)`, this is EllipticCurveModularityTotallyReal
+§2.4 for the field ℚ: the theorem of Langlands and Tunnell gives a form of weight one for a lift
+of `E[3]`, a congruent form of weight two makes the residual representation modular, and the
+weight-two lifting theorem of Breuil and Diamond, which rests on the theorems of Kisin and of
+Gee on potentially Barsotti–Tate representations and on the ordinary lifts of Barnet-Lamb, Gee
+and Geraghty, lifts modularity to E with no condition at 3. If `E[5]` is absolutely irreducible
+over `ℚ(ζ₅)`, this is §2.5 there: a curve E′ with `E′[5] ≅ E[5]` compatibly with the Weil
+pairings and with mod 3 image containing `SL₂(𝔽₃)` is modular by the first case, and the lifting
+theorem at 5 applies to E with E′ as residual witness. In the remaining case E is modular by
+§§R29.7.6 and R29.7.7.
+
+This is the theorem of Breuil, Conrad, Diamond and Taylor, with the organisation of Freitas,
+Le Hung and Siksek: their Theorem 3 is the pair of statements for 3 and 5 over a totally real
+field, and the lifting theorem they use has no local condition at the prime, which removes the
+analysis of the wild 3-adic cases. EllipticCurveModularityTotallyReal §4.4 states the same
+conclusion for every totally real field and reaches it by another route, which this section
+does not use; the representation π is the same, being unique.
+
+*Needs:* §§R29.7.6 and R29.7.7; EllipticCurveModularityTotallyReal §§2.4 and 2.5.
+
+**Checks.**
+
+- 11a1 has a rational point of order 5, so the case of 5 does not apply to it. The case of 3
+  does: its Frobenius polynomial at 2, `X² + 2X + 2`, is irreducible over `𝔽₃`, so there is no
+  rational subgroup of order 3, and a root α has `α² = α + 1` and `α⁴ = −1`, so Frobenius at 2
+  has order 8 on the 3-torsion, while `M₃` has no element of order 8.
+- The cases overlap for most curves, and the proof may use either; the uniqueness of π makes
+  the choice immaterial.
+- A curve over ℚ with complex multiplication is covered without a separate argument unless its
+  j-invariant is 0: for example `y² = x³ − x` has `j = 1728`, which is not in the list of
+  §R29.7.6, so one of the two irreducibility conditions holds for it.
+
+### Examples
+
+The curve `y² + xy = x³ − 36x/(j − 1728) − 1/(j − 1728)` with `j = 11³/2³` has a rational
+subgroup of order 5 and image `M₃` at 3; it is modular by the theorem of Skinner and Wiles at
+5 and by neither of the two irreducible cases. The curve 11a1 is modular by the case of 3.
+
+### Dependencies
+
+Every section of this layer has its own *Needs:* paragraph. The layer needs R29.1 for the
+rational-subgroup predicate, the relations satisfied by the j-invariant and the four values
+with subgroups of orders 3 and 5. It needs no other layer of this roadmap.
+
 ## Downstream consumers
 
 Within R29.3, attachment and uniqueness are defined before any selected `F_E`, and
-the existence of an attached newform is the case `K=ℚ` of
-EllipticCurveModularityTotallyReal §4.4.
+the existence of an attached newform comes from the modularity theorem §R29.7.8.
 Rationality applies to every attached form. The conditional comparison chain starts
 there, passes through R29.4 to the isogeny theorem of R29.5, and supplies the geometric
 equivalence in R29.6. The Jacobian-quotient converse also uses absolute irreducibility
@@ -1554,11 +1984,26 @@ following divisions of responsibility determine the interfaces.
   finiteness at fixed weight and level, the old/new decomposition, strong
   multiplicity one across levels, L-functions, and Galois conjugation of
   coefficients. The general theory of those constructions stays there.
-* EllipticCurveModularityTotallyReal **§4.4**, the modularity theorem over totally
-  real fields, supplies at `K=ℚ` the cuspidal automorphic representation of every
-  elliptic curve over ℚ. GL2AutomorphicRepresentationsAndTransfer **R16.6.1–R16.6.2**
-  supply the dictionary between normalized newforms and cuspidal representations of
-  `GL₂(𝔸_ℚ)` that turns it into a classical newform.
+* EllipticCurveModularityTotallyReal **§§2.4 and 2.5** supply, at `K=ℚ`, the modularity of
+  an elliptic curve whose 3-torsion, or whose 5-torsion, is absolutely irreducible over the
+  cyclotomic field; they are stated there over every totally real field, with the lifting
+  theorems and the curve with prescribed 5-torsion that they use, and are not restated here.
+  Its **§4.3** supplies the modularity of curves with complex multiplication, its **§2.1** the
+  independence of the prime, and its **§4.2** the local properties of the automorphic
+  representation of a modular curve. ClassicalSerreModularity **§I.1** supplies the theorem of
+  Skinner and Wiles on residually reducible ordinary representations. Layer R29.7 owns what
+  is special to ℚ: the classification of the residual images at 3 and 5, the rational points of
+  `X₀(45)/w₉` and `X₀(75)/w₂₅`, the seven exceptional j-invariants, their modularity, and the
+  theorem that every elliptic curve over ℚ is modular. That roadmap's §4.4 states the same
+  theorem over every totally real field and proves it by a different route, through cyclic
+  covers; this roadmap does not use §4.4, and the two proofs give the same automorphic
+  representation, which is unique. GL2AutomorphicRepresentationsAndTransfer
+  **R16.6.1–R16.6.2** supply the dictionary between normalized newforms and cuspidal
+  representations of `GL₂(𝔸_ℚ)` that turns it into a classical newform.
+* AdelicImagesAndModularCurves **§§2.1 and 5.2** and ModularCurvesPartII **§§9.4 and 9.7**
+  supply Cartan subgroups, the curves `X_H` with their points, and the Atkin–Lehner
+  involutions used for the rational points of R29.7; the general classification of images
+  and of rational points on `X_H` stays there.
 * AlgebraicModularFormsAndSerreWeights **§7.5** supplies the residual attachment
   predicate.
 * AutomorphicGaloisRepresentations **§1.5**, **§6.4** and **§§6.1–6.2** supplies
@@ -1636,7 +2081,12 @@ is part of this roadmap. Mathlib's `Field.absoluteGaloisGroup ℚ` is the acting
 abbreviated `GQ` in `Suggested.lean`. There `GQ` is written as
 `AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ`, the unfolded automorphism group, so
 the native point and torsion actions apply directly. The Krull topology is transported
-from the absolute Galois group.
+from the absolute Galois group. For §R29.7.6, `WeierstrassCurve.torsionGaloisRepresentation`,
+in the corresponding `Representation` module, is the `ZMod n`-linear representation on
+`E[n]`, and `Representation.IsAbsolutelyIrreducible`
+(`TauCeti/RepresentationTheory/Irreducible/Absolute.lean`) is Burnside's criterion: positive
+finite dimension and an image spanning every endomorphism, which in finite dimension is
+irreducibility after extension of scalars to an algebraic closure.
 
 `TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois` supplies
 `WeierstrassCurve.tateModuleGaloisRepresentation` on the existing
@@ -1722,13 +2172,34 @@ geometric CM curves.
 
 ### Totally real modularity for existence
 
-EllipticCurveModularityTotallyReal §4.4 supplies, for every totally real number field K and
-every elliptic curve E over K, a cuspidal automorphic representation `π_E` of `GL₂(𝔸_K)` of
-type `(2,0)`, with trivial central character and unique up to isomorphism, whose attached
-representation is `H¹_ét(E_K̄, ℚ̄_ℓ)` for every ℓ and every coefficient isomorphism, with all
-the local statements of its §4.2: the newvector has exact level the conductor, and at a good
-place the Hecke eigenvalue is the Frobenius trace of E. It has no hypothesis on E, and
-geometric CM curves are included. This roadmap uses the case `K=ℚ`.
+EllipticCurveModularityTotallyReal supplies the following, each for every totally real number
+field K and used here for `K=ℚ`. Its Conventions define a modular elliptic curve. Its §2.1
+makes modularity independent of the prime. Its §2.4 proves that E is modular when `E[3]` is
+absolutely irreducible over `K(ζ₃)`, and its §2.5 the same for `E[5]` and `K(ζ₅)`; these are
+Corollary 5.1 and Theorem 3 of Freitas, Le Hung and Siksek. Its §4.3 proves that a curve with
+complex multiplication over K̄ is modular, by automorphic induction of its Hecke character. Its
+§4.2 starts from a modular curve E with representation π and proves that π has trivial central
+character and is unique, that its attached representation is `H¹_ét(E_K̄, ℚ̄_ℓ)` for every ℓ
+and every coefficient isomorphism, that the newvector has exact level the conductor, and that
+at a good place the Hecke eigenvalue is the Frobenius trace of E. This roadmap does not use
+its Layers 1 and 3 or its §§4.1 and 4.4.
+
+ClassicalSerreModularity §I.1, `I.1/residually-reducible-ordinary-lifting`, supplies the
+theorem of Skinner and Wiles: for an odd prime p, a continuous, odd, irreducible, finitely
+ramified p-adic representation ρ of `G_ℚ` which, after a twist of finite order, has residual
+semisimplification `1 ⊕ χ` with χ nontrivial on a decomposition group at p, the shape of an
+extension of the trivial character by a character on inertia at p, an unramified quotient on
+the decomposition group whose reduction is the trivial constituent 1, and determinant the
+cyclotomic character to the power `k − 1` times a character of finite order, `k ≥ 2`, is
+attached to a newform of weight k. Layer R29.7 uses it for `k = 2` at `p = 3` and `p = 5`.
+
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.5.2–R07.5.4 supply the action of inertia at p
+on the p-torsion of a curve with good ordinary, good supersingular or multiplicative
+reduction, and NeronModelsAndSemistableAbelianVarieties §§3.10, 5.1, 5.1a and 6.11 the
+criteria of good and potentially good reduction and the connected–étale filtration.
+AdelicImagesAndModularCurves §§2.1 and 5.2 and ModularCurvesPartII §§3.9, 5.6, 9.4 and 9.7
+supply Cartan subgroups, level structures, the points of `X_H` and the Atkin–Lehner
+involutions.
 
 GL2AutomorphicRepresentationsAndTransfer R16.6.1, *Primitive newforms and holomorphic
 cuspidal classes*, and R16.6.2, *The complete level and Hecke dictionary*, supply over ℚ the
@@ -1740,8 +2211,10 @@ the automorphic representation of a newform with that of the newform.
 
 Names below are in the namespace `TauCetiRoadmap.EllipticCurveModularity`. The accompanying
 `Suggested.lean` states headline theorems on the pinned native carriers; it is not an
-exhaustive checklist. It defines `GQ`, `lCoeff`, `coeff`, `HasRationalCyclicSubgroup` and
-`IsNewformOf` to state those theorems. The remaining APIs are specified in mathematical prose.
+exhaustive checklist. It defines `GQ`, `lCoeff`, `coeff`, `HasRationalCyclicSubgroup`,
+`IsNewformOf`, `HasRationalSubgroupPair` and `cyclotomicSubgroup`, and declares the instance
+`fact_prime_five` that makes `ZMod 5` a field, to state those theorems. The remaining APIs are
+specified in mathematical prose.
 
 The Artin conductor of a two-dimensional ℓ-adic or residual Galois representation and
 the shared residual attachment API are absent at the pins, as are
@@ -1754,8 +2227,64 @@ target of R29.4.
 
 ## References
 
-The existence of the automorphic representation of an elliptic curve over ℚ is supplied by
-EllipticCurveModularityTotallyReal §4.4, whose references give its sources.
+The modularity of every elliptic curve over ℚ, Layer R29.7, follows these works:
+
+* A. Wiles, *Modular elliptic curves and Fermat's last theorem*, Ann. of Math. (2) 141 (1995),
+  443–551. Chapter 5: the use of the theorem of Langlands and Tunnell at 3 and, in the proof of
+  Theorem 5.2, the passage from 5 to 3 through a second curve with the same 5-torsion.
+* R. P. Langlands, *Base change for GL(2)*, Annals of Mathematics Studies 96, Princeton (1980),
+  and J. Tunnell, *Artin's conjecture for representations of octahedral type*, Bull. Amer.
+  Math. Soc. (N.S.) 5 (1981), 173–175. The modularity of the 3-torsion.
+* B. Conrad, F. Diamond and R. Taylor, *Modularity of certain potentially Barsotti–Tate Galois
+  representations*, J. Amer. Math. Soc. 12 (1999), 521–567
+  ([author's copy](https://math.stanford.edu/~conrad/papers/cdtmaster.pdf)). Lemma 7.2.3 and
+  its proof: the curves for which neither restricted residual representation is absolutely
+  irreducible, the quotients `X₀(45)/w₉` and `X₀(75)/w₂₅` with their rational points, the latter
+  by a computation of Elkies, and the local argument at 5 of §R29.7.3. The statement of the
+  lemma lists one j-invariant from each isogeny class and prints `5(29)³/2⁵` without its sign;
+  §R29.7.6 lists all seven values. The proof says that `X₀(45)/w₉` has at most four rational
+  points; the curve has eight, of which four are cusps (§R29.7.4), so the bound is for the
+  points that are not cusps.
+* N. D. Elkies, *Elliptic and modular curves over finite fields and related computational
+  issues*, in D. A. Buell and J. T. Teitelbaum (eds.), *Computational Perspectives on Number
+  Theory* (Chicago, 1995), proceedings of a conference in honor of A. O. L. Atkin, AMS/IP
+  Studies in Advanced Mathematics 7, American Mathematical Society and International Press
+  (1998) ([author's copy](https://people.math.harvard.edu/~elkies/modular.pdf), dated March 1997).
+  The section "Level 75: Rational points on the modular curve `X₀(75)/⟨w₅⟩`", equations
+  (150)–(153): the Weierstrass equation of the quotient by `w₃`, the function whose square
+  root generates the function field, and its values at the eight rational points, used in
+  §R29.7.5. The curve written `X₀(75)/⟨w₅⟩` there is `X₀(75)/w₂₅`.
+* C. Breuil, B. Conrad, F. Diamond and R. Taylor, *On the modularity of elliptic curves over
+  ℚ: wild 3-adic exercises*, J. Amer. Math. Soc. 14 (2001), 843–939
+  ([author's copy](https://virtualmath1.stanford.edu/~conrad/papers/tswfinal.pdf)). Theorem A,
+  and the three cases of the introduction, of which the third is §R29.7.6 up to isogeny.
+* N. Freitas, B. V. Le Hung and S. Siksek, *Elliptic curves over real quadratic fields are
+  modular*, Invent. Math. 201 (2015), 159–206
+  ([arXiv:1310.7088v4](https://arxiv.org/pdf/1310.7088v4)). Theorems 2 and 3, p. 3; Proposition
+  4.1 and Lemma 4.2, p. 8, used in §R29.7.2; Theorem 6 and Corollary 5.1, p. 9; Lemma 6.1 and
+  the proof of Theorem 3 for `p = 5`, p. 10; Lemma 13.1 and its proof, §13, for the quartic
+  model of `X₀(75)/w₂₅`, its Jacobian and its three rational points, used in §R29.7.5; Lemma
+  15.4 for the Weierstrass model of `X₀(45)/w₉` and its Mordell–Weil group, used in §R29.7.4.
+  Page numbers are those of v4.
+* C. Breuil and F. Diamond, *Formes modulaires de Hilbert modulo p et valeurs d'extensions
+  galoisiennes*, Ann. Sci. Éc. Norm. Supér. (4) 47 (2014), 905–974, Théorème 3.2.2, and
+  M. Kisin, *Moduli of finite flat group schemes, and modularity*, Ann. of Math. (2) 170 (2009),
+  1085–1180, Theorem (3.5.5), p. 1170. The weight-two lifting theorems behind
+  EllipticCurveModularityTotallyReal §§2.2, 2.4 and 2.5.
+* C. M. Skinner and A. J. Wiles, *Residually reducible representations and modular forms*,
+  Publ. Math. Inst. Hautes Études Sci. 89 (1999), 5–126. The Theorem of the introduction,
+  p. 6, for representations of `G_ℚ`, used in §R29.7.7 through ClassicalSerreModularity §I.1.
+  Theorem A of §4.5, p. 74, is the version over a totally real abelian field, and Theorem B,
+  p. 75, the version over any totally real field under their Hypothesis H.
+* D. Zywina, *On the possible images of the mod ℓ representations associated to elliptic
+  curves over ℚ*, [arXiv:1508.07660](https://arxiv.org/abs/1508.07660). Theorem 1.2, the
+  function `J₂(t) = 27(t+1)³(t−3)³/t³`, for the relation at 3 of §R29.7.4; the theorem is
+  stated for curves without complex multiplication.
+* J.-P. Serre and J. Tate, *Good reduction of abelian varieties*, Ann. of Math. (2) 88 (1968),
+  492–517. §2, pp. 496–498: the proof of Theorem 2, p. 497, for the faithful action of
+  inertia on the reduction of the curve over an extension where the reduction is good, and
+  Corollary 2, p. 497, for the independence of the image of inertia from the torsion level
+  `m ≥ 3` prime to the residue characteristic, both used in §R29.7.3.
 
 The proof is organized around the comparisons it needs. The main references and their
 roles are:

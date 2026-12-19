@@ -1,6 +1,8 @@
 import Mathlib
 import TauCeti.NumberTheory.ModularForms.Newforms.Newform
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Representation
+import TauCeti.RepresentationTheory.Irreducible.Absolute
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
 
@@ -13,7 +15,10 @@ headline theorems against the pinned Mathlib and Tau Ceti APIs.
 The statements cover rational endomorphisms
 and the rational 3-, 5- and 15-isogeny classifications
 (R29.1), rationality of attached newforms (R29.3), every local factor and Dirichlet
-coefficient (R29.4), and unconditional modularity, absolute irreducibility of the
+coefficient (R29.4), the j-invariants of curves with a rational pair of lines at one of the
+primes 3 and 5 and a rational subgroup at the other, and the seven j-invariants of curves whose
+3-torsion and 5-torsion both fail to be absolutely irreducible over the corresponding
+cyclotomic fields (R29.7), and unconditional modularity, absolute irreducibility of the
 rational Tate representation, number-field coefficient summability and the completed functional
 equation (R29.6). The conditional analytic comparison takes an attached form directly.
 All elliptic statements include curves with geometric complex multiplication.
@@ -94,6 +99,66 @@ The coprime stable kernels of orders 3 and 5 generate the cyclic kernel of order
 theorem fifteen_isogeny_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
     (h3 : HasRationalCyclicSubgroup E 3) (h5 : HasRationalCyclicSubgroup E 5) :
     E.j ∈ ({-25 / 2, -349938025 / 8, -121945 / 32, 46969655 / 32768} : Finset ℚ) := sorry
+
+/-! ## Layer R29.7: rational pairs of lines at three and five -/
+
+/-- Two distinct subgroups of order `p` of the geometric points, each Galois automorphism
+either fixing both or exchanging them. For `p` prime they are two lines of the `p`-torsion;
+neither is required to be stable by itself. -/
+def HasRationalSubgroupPair (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) : Prop :=
+  ∃ L₁ L₂ : AddSubgroup (E.baseChange (AlgebraicClosure ℚ)).toAffine.Point,
+    Nat.card L₁ = p ∧ Nat.card L₂ = p ∧ L₁ ≠ L₂ ∧
+      ∀ σ : GQ,
+        (L₁.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₁ ∧
+          L₂.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₂) ∨
+        (L₁.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₂ ∧
+          L₂.map ((Multiplicative.toAdd (E.pointGaloisAction σ)).toAddMonoidHom) = L₁)
+
+/-- A rational pair of lines at 3 gives a noncuspidal rational parameter on the curve of the
+normalizer of a split Cartan subgroup. Zywina, arXiv:1508.07660, Theorem 1.2, the function `J₂`,
+for curves without complex multiplication; for the others, the moduli interpretation of that
+curve (ModularCurvesPartII §9.7). -/
+theorem three_pair_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h3 : HasRationalSubgroupPair E 3) :
+    ∃ t : ℚ, t ≠ 0 ∧ E.j * t ^ 3 = 27 * (t + 1) ^ 3 * (t - 3) ^ 3 := sorry
+
+/-- The two j-invariants of elliptic curves over ℚ with a rational subgroup of order 5 and a
+rational pair of lines at 3: `11³/2³` and `−29³·41³/2¹⁵`. These are the noncuspidal rational
+points of `X₀(45)/w₉`. -/
+theorem five_isogeny_three_pair_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h5 : HasRationalCyclicSubgroup E 5) (h3 : HasRationalSubgroupPair E 3) :
+    E.j ∈ ({1331 / 8, -1680914269 / 32768} : Finset ℚ) := sorry
+
+/-- An elliptic curve over ℚ with a rational subgroup of order 3 and a rational pair of lines
+at 5 has j-invariant 0: the only noncuspidal rational point of `X₀(75)/w₂₅`. -/
+theorem three_isogeny_five_pair_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h3 : HasRationalCyclicSubgroup E 3) (h5 : HasRationalSubgroupPair E 5) :
+    E.j = 0 := sorry
+
+/-- The absolute Galois group of `ℚ(ζ_p)`: the automorphisms of `ℚ̄` fixing the `p`-th roots
+of unity. -/
+def cyclotomicSubgroup (p : ℕ) : Subgroup GQ :=
+  (IntermediateField.adjoin ℚ {x : AlgebraicClosure ℚ | x ^ p = 1}).fixingSubgroup
+
+/-- 5 is prime, so that `ZMod 5` is a field and the mod 5 representation can be asked to be
+absolutely irreducible. -/
+instance fact_prime_five : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+
+/-- The seven exceptional j-invariants: if `E[3]` is not absolutely irreducible as a
+representation of the absolute Galois group of `ℚ(ζ₃)`, and `E[5]` is not absolutely irreducible
+as a representation of that of `ℚ(ζ₅)`, then `j_E` is `0`, `11³/2³`, `−29³·41³/2¹⁵`, or one of
+the four j-invariants of curves with a rational cyclic 15-isogeny. Absolute irreducibility is
+Burnside's criterion: the image spans every endomorphism. Conrad–Diamond–Taylor, Lemma 7.2.3 and
+its proof, which name one j-invariant of each isogeny class. -/
+theorem seven_exceptional_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
+    (h3 : ¬ Representation.IsAbsolutelyIrreducible
+      ((E.torsionGaloisRepresentation (AlgebraicClosure ℚ) 3).comp
+        (cyclotomicSubgroup 3).subtype))
+    (h5 : ¬ Representation.IsAbsolutelyIrreducible
+      ((E.torsionGaloisRepresentation (AlgebraicClosure ℚ) 5).comp
+        (cyclotomicSubgroup 5).subtype)) :
+    E.j ∈ ({0, 1331 / 8, -1680914269 / 32768, -25 / 2, -349938025 / 8, -121945 / 32,
+      46969655 / 32768} : Finset ℚ) := sorry
 
 /-! ## Layer R29.3: rationality of attached newforms -/
 
