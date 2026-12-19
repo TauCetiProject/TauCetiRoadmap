@@ -473,7 +473,7 @@ handles the non-unit local volumes needed for Tamagawa measure.
   `NumberField.mixedEmbedding.norm`). *Needs:* AnalyticNumberTheoryPartII §§5.3f and 5.3j; Mathlib
   `NumberField.IdeleGroup`, `RestrictedProduct.unitsEquiv`, `NumberField.mixedEmbedding.norm`;
   GlobalNumberFields, layer 6.
-  *Lean:* none; specified in the README only.
+  *In Tau Ceti:* `TauCeti.GlobalNumberFields.ideleHaar`, `TauCeti.GlobalNumberFields.isHaarMeasure_ideleHaar`, `TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar`, `TauCeti.GlobalNumberFields.ideleHaar_preimage_mixedSpace_prod_integralUnits`, `TauCeti.GlobalNumberFields.map_infiniteIdeleHaar`, `TauCeti.mixedMultHaar_eq_withDensity`.
 
   **Checks.**
   - For `K = ℚ`, `d^×x(∏_p ℤ_p^× × [1, e]) = 1`.
