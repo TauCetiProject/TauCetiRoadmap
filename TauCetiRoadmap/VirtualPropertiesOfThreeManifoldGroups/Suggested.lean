@@ -10,7 +10,6 @@ import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 import TauCeti.Topology.VirtuallyFibered
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
 # Virtual properties of 3-manifold groups: target signatures
@@ -19,15 +18,15 @@ import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 `README.md`, and these declarations are suggested forms, not a checklist. They pin the headline
 theorems: Agol's Theorems 9.1 and 9.2 in the forms GeometricTopology §7.4 states them, subgroup
 separability (LERF) of lattices in `PSL(2, ℂ)` and of finitely generated Kleinian groups, the
-virtual compact specialness of lattices with its consequences, and the virtual fibering of
-finite-volume hyperbolic 3-manifolds.
+virtual compact specialness of lattices with its consequences, the virtual fibering of
+finite-volume hyperbolic 3-manifolds, and the answers to Thurston's Questions 15 and 17 for the
+fundamental group of every finite-volume hyperbolic 3-manifold, orientable or not.
 
 Every definition has a real body; every theorem is an honest `sorry`. The definitions of
-subgroup separability, the virtual properties, geometric finiteness and virtual
-fibre subgroups are owned by ResidualFinitenessAndSubgroupSeparability,
-RightAngledArtinGroupsAndSpecialCubeComplexes, GeometricallyFiniteKleinianGroups and
-TamenessAndTheCoveringTheorem, whose roadmaps are open pull requests; they are copied verbatim, in
-marked sections, from the `Suggested.lean` files of those pull requests.
+subgroup separability, the virtual properties and geometric finiteness are owned by
+ResidualFinitenessAndSubgroupSeparability, RightAngledArtinGroupsAndSpecialCubeComplexes and
+GeometricallyFiniteKleinianGroups; they are copied, in marked sections, from the `Suggested.lean`
+files of those roadmaps, and every copy lies in this file's namespace.
 
 Not represented here: relatively hyperbolic pairs, relative quasiconvexity, fillings and wide
 fillings (README Layers 2, 5 and 7), which would need a large part of
@@ -52,9 +51,10 @@ noncomputable section
 
 /-! ## Copied from ResidualFinitenessAndSubgroupSeparability
 
-The definitions in this section are copied verbatim from the `Suggested.lean` of
-ResidualFinitenessAndSubgroupSeparability (TauCetiRoadmap PR #7164), §§1.1, 1.2 and 1.5, and are
-owned there. -/
+The definitions in this section are copied from the `Suggested.lean` of
+ResidualFinitenessAndSubgroupSeparability, §§1.1, 1.2 and 1.5, and are owned there. Its subgroup
+predicate `Subgroup.IsSeparable` is not copied, since that name lies outside this file's
+namespace; a subgroup is separable here when its carrier is (`IsSeparable (H : Set G)`). -/
 
 section ResidualFinitenessAndSubgroupSeparability
 
@@ -71,23 +71,18 @@ def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
 closed in the profinite topology. -/
 def IsSeparable (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability 1.2 (copied, with the namespace of `IsSeparable` in
-the body changed to this file's): a subgroup is separable when its carrier is. -/
-def _root_.Subgroup.IsSeparable (H : Subgroup G) : Prop :=
-  TauCetiRoadmap.VirtualPropertiesOfThreeManifoldGroups.IsSeparable (H : Set G)
-
-/-- ResidualFinitenessAndSubgroupSeparability 1.5 (copied): a group is LERF (subgroup separable)
-when every finitely generated subgroup is separable. -/
-def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → H.IsSeparable
+/-- ResidualFinitenessAndSubgroupSeparability 1.5 (copied, with the separability of `H` written
+as that of its carrier): a group is LERF (subgroup separable) when every finitely generated
+subgroup is separable. -/
+def IsLERF (G : Type*) [Group G] : Prop := ∀ H : Subgroup G, H.FG → IsSeparable (H : Set G)
 
 end ResidualFinitenessAndSubgroupSeparability
 
 /-! ## Copied from RightAngledArtinGroupsAndSpecialCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239), Conventions and §§4.4,
-8.3, and are owned there; that file copies the first five from RightAngledArtinGroups
-(TauCetiRoadmap PR #6806) §1.1 and CATZeroCubeComplexes (TauCetiRoadmap PR #7208) §1.1. -/
+RightAngledArtinGroupsAndSpecialCubeComplexes, Conventions and §§4.4, 8.3, and are owned there;
+that file copies the first five from RightAngledArtinGroups §1.1 and CATZeroCubeComplexes §1.1. -/
 
 section RightAngledArtinGroupsAndSpecialCubeComplexes
 
@@ -162,21 +157,18 @@ def IsVirtuallyRFRS (G : Type*) [Group G] : Prop :=
 
 end RightAngledArtinGroupsAndSpecialCubeComplexes
 
-/-! ## Copied from TamenessAndTheCoveringTheorem
+/-! ## Copied from GeometricallyFiniteKleinianGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-TamenessAndTheCoveringTheorem (TauCetiRoadmap PR #7244), Conventions; the first four are copied
-there from GeometricallyFiniteKleinianGroups (TauCetiRoadmap PR #7236), §§2.1, 4.1–4.3, which owns
-them. -/
+GeometricallyFiniteKleinianGroups, §§2.1 and 4.1–4.3, and are owned there. -/
 
-section TamenessAndTheCoveringTheorem
+section GeometricallyFiniteKleinianGroups
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- GeometricallyFiniteKleinianGroups 2.1 (copied): the limit set `Λ(Γ) ⊆ Ĉ`:
-CoarseGeometryOfGroupsDictionary's `limitSet`, the accumulation points in `Ĉ` of orbits in `Ĉ`,
-for the restricted action of `Γ`. -/
-def limitSet : Set Ĉ := CoarseGeometryOfGroupsDictionary.limitSet Γ Ĉ
+/-- GeometricallyFiniteKleinianGroups 2.1 (copied): the limit set `Λ(Γ) ⊆ Ĉ`, the accumulation
+points in `Ĉ` of orbits in `Ĉ`, for the restricted action of `Γ`. -/
+def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
 /-- GeometricallyFiniteKleinianGroups 4.1 (copied): a *conical limit point*, in the
 convergence-group form. -/
@@ -195,15 +187,7 @@ is discrete and every limit point is conical or bounded parabolic. -/
 def IsGeometricallyFinite : Prop :=
   DiscreteTopology Γ ∧ ∀ ξ ∈ limitSet Γ, IsConicalLimitPoint Γ ξ ∨ IsBoundedParabolicPoint Γ ξ
 
-/-- TamenessAndTheCoveringTheorem Conventions (copied): `H` is a *virtual fibre subgroup* of `Γ`
-when some finite-index `Γ₀ ≤ Γ` has a finitely generated normal subgroup `K` with `Γ₀ / K ≅ ℤ`,
-`K ≤ H`, and `K` of finite index in `H`. -/
-def IsVirtualFibreSubgroup {G : Type*} [Group G] (Γ H : Subgroup G) : Prop :=
-  ∃ Γ₀ K : Subgroup G, Γ₀ ≤ Γ ∧ Γ₀.relIndex Γ ≠ 0 ∧ K ≤ Γ₀ ∧ K.FG ∧
-    (∃ φ : Γ₀ →* Multiplicative ℤ, Function.Surjective φ ∧ φ.ker = K.subgroupOf Γ₀) ∧
-    K ≤ H ∧ K.relIndex H ≠ 0
-
-end TamenessAndTheCoveringTheorem
+end GeometricallyFiniteKleinianGroups
 
 /-! ## Layer 1: virtual properties and finite covers -/
 
@@ -248,13 +232,6 @@ theorem isLERF_of_cocompact (Γ : Subgroup PSL(2, ℂ)) (hΓ : Γ.IsCofiniteKlei
     IsLERF Γ := by
   sorry
 
-/-- README 3.4: a virtual fibre subgroup of a torsion-free lattice is separable (the second
-case of the route, through ResidualFinitenessAndSubgroupSeparability 5.2). -/
-theorem isSeparable_of_isVirtualFibreSubgroup {Γ H : Subgroup PSL(2, ℂ)}
-    (hΓ : Γ.IsTorsionFreeKleinian) (hcof : Γ.IsCofiniteKleinian) (hH : H ≤ Γ)
-    (hvf : IsVirtualFibreSubgroup Γ H) : (H.subgroupOf Γ).IsSeparable := by
-  sorry
-
 end Layer3
 
 /-! ## Layer 4: closed aspherical 3-manifolds -/
@@ -282,10 +259,11 @@ theorem isLERF_of_isCofiniteKleinian (Γ : Subgroup PSL(2, ℂ)) (hΓ : Γ.IsCof
     IsLERF Γ := by
   sorry
 
-/-- README 5.2: a geometrically finite subgroup of a lattice is separable. -/
+/-- README 5.2: a geometrically finite subgroup of a lattice is separable, being finitely
+generated (README 2.2). -/
 theorem isSeparable_of_isGeometricallyFinite {Γ H : Subgroup PSL(2, ℂ)}
     (hΓ : Γ.IsCofiniteKleinian) (hH : H ≤ Γ) (hgf : IsGeometricallyFinite H) :
-    (H.subgroupOf Γ).IsSeparable := by
+    IsSeparable ((H.subgroupOf Γ : Subgroup Γ) : Set Γ) := by
   sorry
 
 end Layer5
@@ -298,12 +276,6 @@ section Layer6
 theorem isLERF_of_fg_kleinian (Γ : Subgroup PSL(2, ℂ)) [DiscreteTopology Γ] (hΓ : Group.FG Γ) :
     IsLERF Γ := by
   sorry
-
-/-- README 6.1: a finitely generated subgroup of a finitely generated Kleinian group is
-separable. -/
-theorem isSeparable_of_fg_kleinian (Γ : Subgroup PSL(2, ℂ)) [DiscreteTopology Γ]
-    (hΓ : Group.FG Γ) (H : Subgroup Γ) (hH : H.FG) : H.IsSeparable :=
-  isLERF_of_fg_kleinian Γ hΓ H hH
 
 end Layer6
 
@@ -332,6 +304,30 @@ theorem isVirtuallyFibered_of_isFiniteVolumeHyperbolic (M : Type u) [MetricSpace
   sorry
 
 end Layer7
+
+/-! ## Layer 8: Thurston's questions and the limits of the theory -/
+
+section Layer8
+
+/-- README 8.1 (Thurston's Question 15): the fundamental group of every hyperbolic 3-manifold of
+finite volume, closed or cusped, orientable or not, is LERF. -/
+theorem isLERF_fundamentalGroup_of_isFiniteVolumeHyperbolic (M : Type u) [MetricSpace M]
+    [ConnectedSpace M] [LindelofSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] (hM : TauCeti.IsFiniteVolumeHyperbolic (𝓡 3) M) (x : M) :
+    IsLERF (FundamentalGroup M x) := by
+  sorry
+
+/-- README 8.1 (Thurston's Question 17): the fundamental group of every hyperbolic 3-manifold of
+finite volume, closed or cusped, orientable or not, has infinite virtual first Betti number; in
+particular some finite cover has positive first Betti number. -/
+theorem hasInfiniteVirtualBettiNumber_fundamentalGroup_of_isFiniteVolumeHyperbolic (M : Type u)
+    [MetricSpace M] [ConnectedSpace M] [LindelofSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
+    (hM : TauCeti.IsFiniteVolumeHyperbolic (𝓡 3) M) (x : M) :
+    HasInfiniteVirtualBettiNumber (FundamentalGroup M x) := by
+  sorry
+
+end Layer8
 
 end
 

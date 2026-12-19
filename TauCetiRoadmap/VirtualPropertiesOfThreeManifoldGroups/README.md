@@ -33,8 +33,9 @@ GeometricTopology states.
 
 Layer 1 sets up virtual properties of groups and finite covers of manifolds. Layer 2 relates
 hyperbolic 3-manifolds to Kleinian groups, identifies geometric finiteness with relative
-quasiconvexity, and shows that relatively quasiconvex subgroups are quasiconvex when the
-peripheral subgroups are virtually cyclic. Layer 3 proves
+quasiconvexity, shows that relatively quasiconvex subgroups are quasiconvex when the
+peripheral subgroups are virtually cyclic, and states Hruska–Wise's relative cocompactness of dual
+cube complexes in the form with hemiwallspaces. Layer 3 proves
 Agol's Theorem 9.2 for closed hyperbolic manifolds, and Layer 4 his Theorem 9.1 for closed
 aspherical ones. Layer 5 proves subgroup separability for lattices by orbifold Dehn filling, and
 Layer 6 for all finitely generated Kleinian groups. Layer 7 proves that the fundamental groups of
@@ -87,16 +88,17 @@ of the theory.
   *sufficiently long* fillings (avoiding a finite set `B ⊆ G ∖ {1}`) and `H`-fillings are those of
   RelativelyHyperbolicGroupsAndDehnFilling (Conventions, §§1.3, 2.1, 6.1, 6.3).
 - **Special, large, RFRS.** Virtually compact special groups are those of
-  PolyhedralAndCubicalComplexesDictionary §9.4, stated in Lean through the stand-in
+  PolyhedralAndCubicalComplexesDictionary §9.4, stated in Lean through
   `IsVirtuallyConvexInRAAG` of RightAngledArtinGroupsAndSpecialCubeComplexes (equivalent by
   its §4.4). *Large* (`IsLarge`: a finite-index subgroup surjects onto the free group of rank two),
   `IsRFRS` and `IsVirtuallyRFRS` are those of RightAngledArtinGroupsAndSpecialCubeComplexes
   (Conventions, §8.1). *Linear over `ℤ`* means injective into some `GL(n, ℤ)`.
 - **Virtual Betti numbers.** For a group `G`, `b₁(G) ∈ ℕ∞` is the supremum of the `n` such that
   `G` surjects onto `ℤⁿ`; for finitely generated `G` it is the rank of `H₁(G; ℤ)` modulo torsion.
-  The *virtual first Betti number* `vb₁(G)` is the supremum of `b₁(K)` over finite-index `K ≤ G`.
-  For a manifold `M`, `vb₁(M) = vb₁(π₁(M))`; by covering space theory (Layer 1) it is the
-  supremum of `b₁` over connected finite covers.
+  The *virtual first Betti number* `vb₁(G)` is the supremum of `b₁(K)` over finite-index `K ≤ G`;
+  `vb₁(G) = ∞` is the predicate `HasInfiniteVirtualBettiNumber`: for every `n` some finite-index
+  subgroup of `G` surjects onto `ℤⁿ`. For a manifold `M`, `vb₁(M) = vb₁(π₁(M))`; by covering space theory
+  (Layer 1) it is the supremum of `b₁` over connected finite covers.
 - **Citations.** "Agol" is Agol, *The virtual Haken conjecture*, Doc. Math. 18 (2013), arXiv
   1204.2810, in its arXiv numbering; "Agol 2008" is Agol, *Criteria for virtual fibering*. "AFW"
   is Aschenbrenner–Friedl–Wilton, *3-manifold groups*, arXiv 1205.0202. "MMP" is
@@ -104,9 +106,10 @@ of the theory.
   "GM21" is Groves–Manning, *Quasiconvexity and Dehn filling*, Amer. J. Math. 143 (2021), arXiv
   1708.07968. "CDW" is Chesebro–DeBlois–Wilton, *Some virtually special hyperbolic 3-manifold
   groups*, arXiv 0903.5288. "HW14" is Hruska–Wise, *Finiteness properties of cubulated groups*,
-  arXiv 1209.1074. "CF" is Cooper–Futer, *Ubiquitous quasi-Fuchsian surfaces in cusped hyperbolic
-  3-manifolds*, arXiv 1705.02890. "Hruska" is Hruska, *Relative hyperbolicity and relative
-  quasiconvexity for countable groups*, arXiv 0801.4596.
+  arXiv 1209.1074. "HW09" is Hruska–Wise, *Packing subgroups in relatively hyperbolic groups*,
+  Geom. Topol. 13 (2009). "CF" is Cooper–Futer, *Ubiquitous quasi-Fuchsian surfaces in cusped
+  hyperbolic 3-manifolds*, arXiv 1705.02890. "Hruska" is Hruska, *Relative hyperbolicity and
+  relative quasiconvexity for countable groups*, arXiv 0801.4596.
 
 ## Layer 1: virtual properties and finite covers
 
@@ -120,16 +123,17 @@ some finite-index subgroup satisfies `Q`. Prove:
 - `b₁(K) ≥ b₁(G)` for finite-index `K ≤ G` (restriction of a surjection to `ℤⁿ` has finite-index
   image, again of rank `n`); hence `vb₁` is invariant under passing to finite-index subgroups and
   overgroups, and under isomorphism;
-- a large group has `vb₁ = ∞`: finite-index subgroups of the free group `F₂` have unbounded rank
-  (Schreier's formula, Mathlib `Group.rank` with FreeGroupsAndLimitGroups §2.11), and their
-  preimages in the finite-index subgroup surjecting onto `F₂` surject onto free abelian groups of
-  unbounded rank;
+- a large group has `vb₁ = ∞` (`IsLarge.hasInfiniteVirtualBettiNumber`): finite-index subgroups of
+  the free group `F₂` have unbounded rank (Schreier's formula, Mathlib `Group.rank` with
+  FreeGroupsAndLimitGroups §2.11), and their preimages in the finite-index subgroup surjecting onto
+  `F₂` surject onto free abelian groups of unbounded rank;
 - largeness, being linear over `ℤ`, residual finiteness, LERF, virtual RFRS and virtual compact
   specialness pass to finite-index overgroups (for linearity, induce the representation:
-  `G ↪ GL(n[G : K], ℤ)`) and to finite-index subgroups (for largeness, intersect the subgroup
-  surjecting onto `F₂` with the given one: the image is of finite index in `F₂`, hence free of rank
-  at least two, and surjects onto `F₂`; for virtual compact specialness, covers of compact special
-  cube complexes are compact special, RightAngledArtinGroupsAndSpecialCubeComplexes §§4.1, 4.4);
+  `G ↪ GL(n[G : K], ℤ)`) and to finite-index subgroups (for largeness, `IsLarge.subgroup`:
+  intersect the subgroup surjecting onto `F₂` with the given one: the image is of finite index in
+  `F₂`, hence free of rank at least two, and surjects onto `F₂`; for virtual compact specialness,
+  covers of compact special cube complexes are compact special,
+  RightAngledArtinGroupsAndSpecialCubeComplexes §§4.1, 4.4);
   hyperbolicity passes to and from finite-index subgroups (GromovHyperbolicGroups §5.1, by
   quasi-isometry invariance);
 - a large group is not virtually solvable.
@@ -323,11 +327,46 @@ RelativelyHyperbolicGroupsAndDehnFilling §§5.2, 6.2, 6.3; GromovHyperbolicGrou
 - In `F(a, b)` relative to `(⟨a⟩)`, the subgroup `⟨a², b⟩` is relatively quasiconvex, full
   (`⟨a²⟩` has index two in `⟨a⟩`) and quasiconvex.
 
+### 2.4 Relative cocompactness for hemiwallspaces
+
+This section belongs to RelativelyHyperbolicGroupsAndDehnFilling Layer 12 (relative cubulation),
+whose §12.1 states HW14, Theorem 7.10 with the peripheral subcomplexes left unspecified; §7.1
+needs them to be the complexes `C*(P)` below, and the theorem is stated here in that form, with
+HW14's proofs.
+
+For a wallspace `(G, V)`, a *hemiwallspace* is a set `U` of halfspaces containing at least one
+halfspace of each wall (HW14, Definition 3.18). Its dual `C(U)` has as `0`-cubes the sets of
+pairwise intersecting halfspaces of `U` containing exactly one halfspace of each wall, cubes being
+added as in Sageev's construction (HW14, Construction 3.21). Prove: `C(U)` is isomorphic to the
+cube complex dual to the wallspace `Ü` of the walls both of whose halfspaces lie in `U`, the walls
+with only one halfspace in `U` contributing no hyperplane (HW14, Remark 3.22, Lemma 3.23); and
+`C(U)` is a convex subcomplex of the dual `C(V)` (HW14, Lemma 3.24, since every halfspace of a
+vertex on a geodesic between two vertices of `C(U)` is a halfspace of one of them). For `P ⊆ G`,
+`U*(P)` is the hemiwallspace of the halfspaces `U` with `U ∩ N_r(P)` of infinite diameter for some
+`r` (HW14, Definition 7.4), and `C*(P) = C(U*(P))`.
+
+Prove HW14, Theorem 7.10 (1): for `(G, P)` relatively hyperbolic and finitely many finitely
+generated relatively quasiconvex subgroups with chosen walls, the dual cube complex `X` satisfies
+`X = GK ∪ ⋃ g C*(P_i)` for a compact `K`, with `g C*(P_i) ∩ g′ C*(P_j) ⊆ GK` unless
+`gP_i = g′P_j`. Route (HW14, proof of Theorem 7.10): walls map finite-to-one to cosets of the wall
+stabilizers, and transverse walls give `D`-close cosets (HW14, Lemma 2.8); a maximal family of
+pairwise transverse walls either has cosets with a common point within `M` of all of them, giving
+finitely many orbits of such cubes, or, by HW09, Theorem 8.9 (the dichotomy of
+RelativelyHyperbolicGroupsAndDehnFilling §7.2's route, HW09, Proposition 1.3), a unique peripheral
+coset `bP` whose `R`-neighbourhood meets every coset of the family in an unbounded set, so that the
+cube lies in `b C*(P)`; uniqueness up to `GK` is HW09, Proposition 7.8 with HW14, Lemma 7.9; and
+HW14, Proposition 7.6 assembles the two.
+
+*Needs:* RelativelyHyperbolicGroupsAndDehnFilling §§2.1, 6.1, 6.2, 7.2; CATZeroCubeComplexes §§6.2,
+8.1.
+
 ### Dependencies
 
 GeometricTopology §§7.1, 7.3; GeometricallyFiniteKleinianGroups Layers 2, 4 and 5;
 GeometrizationAndItsConsequences §§1.3, 3.5; RelativelyHyperbolicGroupsAndDehnFilling Layers 2, 5
-and 6; CubulatedHyperbolicGroupsAreVirtuallySpecial §4.1; GromovHyperbolicGroups §8.1.
+and 6 and RelativelyHyperbolicGroupsAndDehnFilling §7.2;
+CubulatedHyperbolicGroupsAreVirtuallySpecial §4.1; GromovHyperbolicGroups §8.1;
+CATZeroCubeComplexes §§6.2, 8.1.
 
 ## Layer 3: closed hyperbolic 3-manifolds
 
@@ -407,8 +446,9 @@ Prove `TauCeti.VirtualHakenConjecture` (`virtual_haken_conjecture`): a closed hy
 
 ### 3.4 Subgroup separability of cocompact lattices
 
-Prove Agol's Theorem 9.2, second part: every cocompact lattice `Γ` is LERF; in particular
-`π₁(M)` is LERF and large for every closed hyperbolic 3-manifold `M`. Route (Agol, proof of
+Prove Agol's Theorem 9.2, second part (`isLERF_of_cocompact`): every cocompact lattice `Γ`, torsion
+allowed, is LERF; in particular `π₁(M)` is LERF and large for every closed hyperbolic 3-manifold
+`M`. Route (Agol, proof of
 Theorem 9.2, completed: Agol, Corollary 1.2 gives separability only of quasiconvex subgroups):
 
 - reduce to torsion-free `Γ` by Selberg's lemma (ResidualFinitenessAndSubgroupSeparability §3.3,
@@ -462,7 +502,7 @@ Let `M` be a closed aspherical 3-manifold. Prove:
   Hatcher, Lemma 3.27);
 - if `M` is orientable, it is irreducible: smooth `M` and isotope a locally flat sphere to a smooth
   one (taming, above); it is null-homotopic (`π₂(M) = 0`), so it bounds a homotopy ball
-  (Morgan–Tian, Claim 18.8, in SingularRicciFlows §7.2), which is a ball by the Poincaré
+  (Morgan–Tian, proof of Claim 18.8, in SingularRicciFlows §7.2), which is a ball by the Poincaré
   conjecture, and the isotopy carries the ball back. This is the argument of
   GeometrizationAndItsConsequences §3.5, which uses only `π₂ = 0`, and it is stated here for
   aspherical `M`;
@@ -528,18 +568,18 @@ AlgebraicTopology §§4.7, 6.3; DifferentialGeometry Layer 2.
 
 ### 5.1 Orbifold Dehn fillings as group quotients
 
-Let `Γ` be a torsion-free lattice with parabolic elements and peripheral structure `P = (P_1, …,
-P_m)`, `P_i ≅ ℤ²` the cusp groups of the boundary tori of the compact core (§2.1). Prove: there is a
-finite set `E ⊆ ⋃ P_i ∖ {1}` such that for every choice of `n_i ∈ P_i ∖ {1}` whose nonzero powers
-avoid `E`, the filling `Γ(⟨n_1⟩, …, ⟨n_m⟩)` is isomorphic, compatibly with the quotient map from
-`Γ`, to a cocompact lattice (with torsion when some `n_i` is a proper power). Route: write `n_i =
-(μ_i^{p_i} λ_i^{q_i})^{k_i}` with `(p_i, q_i)` primitive;
+Let `Γ` be a torsion-free lattice with parabolic elements and peripheral structure
+`P = (P_1, …, P_m)`, `P_i ≅ ℤ²` the cusp groups of the boundary tori of the compact core (§2.1).
+Prove: there is a finite set `E ⊆ ⋃ P_i ∖ {1}` such that for every choice of `n_i ∈ P_i ∖ {1}`
+whose nonzero powers avoid `E`, the filling `Γ(⟨n_1⟩, …, ⟨n_m⟩)` is isomorphic, compatibly with the
+quotient map from `Γ`, to a cocompact lattice (with torsion when some `n_i` is a proper power).
+Route: write `n_i = (μ_i^{p_i} λ_i^{q_i})^{k_i}` with `(p_i, q_i)` primitive;
 GeometricConvergenceOfHyperbolicManifolds §4.2 (orbifold Dehn fillings, with every cusp filled, `J`
-the set of all cusps) gives, outside finite sets `E_i ⊆ ℤ²` of vectors, a lattice `Γ_c ≅
-π₁(M̄)/⟪n_1, …, n_m⟫` with no cusps, hence cocompact (GeometricallyFiniteKleinianGroups §4.4); the
-isomorphism is induced by the holonomy `ρ_c`, so it is compatible with the quotient map. Deduce: for
-every finite `B ⊆ Γ ∖ {1}` and every choice of primitive directions there are such fillings with all
-`n_i` avoiding `B` and `E`, by taking high powers.
+the set of all cusps) gives, outside finite sets `E_i ⊆ ℤ²` of vectors, a lattice
+`Γ_c ≅ π₁(M̄)/⟪n_1, …, n_m⟫` with no cusps, hence cocompact (GeometricallyFiniteKleinianGroups
+§4.4); the isomorphism is induced by the holonomy `ρ_c`, so it is compatible with the quotient map.
+Deduce: for every finite `B ⊆ Γ ∖ {1}` and every choice of primitive directions there are such
+fillings with all `n_i` avoiding `B` and `E`, by taking high powers.
 
 *Needs:* §2.1; GeometricConvergenceOfHyperbolicManifolds §4.2;
 GeometricallyFiniteKleinianGroups §4.4.
@@ -579,6 +619,9 @@ are LERF), with its hypothesis discharged by §3.1, and it is the lattice case o
   `π(P_i) ≅ P_i/N_i` is virtually cyclic, so `π(H)` is quasiconvex in the hyperbolic group `Γ(N)` by
   the hyperbolic case of §2.3; MMP's proof uses this step without comment. By §3.1, `π(H)` is
   separable, and composing with `π` separates `g` from `H ⊇ Q`.
+
+Deduce: a geometrically finite subgroup of a lattice is separable
+(`isSeparable_of_isGeometricallyFinite`), being finitely generated (§2.2).
 
 *Needs:* §§2.2, 2.3, 3.1, 3.4, 5.1; TamenessAndTheCoveringTheorem §8.2;
 ResidualFinitenessAndSubgroupSeparability §§2.2, 3.3, 5.2;
@@ -668,7 +711,9 @@ geometrically finite and finitely generated. Route:
   of closed quasi-Fuchsian subgroups (SurfaceSubgroupsOfHyperbolicThreeManifolds §§7.1–7.3);
 - *properness.* The relative boundary criterion (RelativelyHyperbolicGroupsAndDehnFilling §12.3)
   is applied to the walls of the closed quasi-Fuchsian subgroups together with the `2m` walls of
-  the `H_{α,i}` and `H_{β,i}`. Its separation hypothesis holds with closed surfaces
+  the `H_{α,i}` and `H_{β,i}`, all these subgroups being geometrically finite, hence undistorted
+  as the criterion requires (the undistortion item of SurfaceSubgroupsOfHyperbolicThreeManifolds
+  §11.7). Its separation hypothesis holds with closed surfaces
   (SurfaceSubgroupsOfHyperbolicThreeManifolds §7.3), and its peripheral hypothesis by the
   properness item of SurfaceSubgroupsOfHyperbolicThreeManifolds §11.7 applied to `H_{α,i}` and
   `H_{β,i}`, whose restricted walls on `P_i` run in the two directions `α_i` and `β_i`. It gives
@@ -677,30 +722,11 @@ geometrically finite and finitely generated. Route:
   (CATZeroCubeComplexes §8.2). So `Γ` acts properly on the cube complex `X` dual to this finite
   family, which contains no other cusped walls, and freely, because cube stabilizers are finite and
   `Γ` is torsion-free (CATZeroCubeComplexes §7.1);
-- *hemiwallspaces, stated here with HW14's proofs.* For a wallspace `(Γ, V)`, a *hemiwallspace* is a
-  set `U` of halfspaces containing at least one halfspace of each wall (HW14, Definition 3.18). Its
-  dual `C(U)` has as `0`-cubes the sets of pairwise intersecting halfspaces of `U` containing
-  exactly one halfspace of each wall, cubes being added as in Sageev's construction (HW14,
-  Construction 3.21). Prove: `C(U)` is isomorphic to the cube complex dual to the wallspace `Ü` of
-  the walls both of whose halfspaces lie in `U`, the walls with only one halfspace in `U`
-  contributing no hyperplane (HW14, Remark 3.22, Lemma 3.23); and `C(U)` is a convex subcomplex of
-  the dual `C(V)` (HW14, Lemma 3.24, since every halfspace of a vertex on a geodesic between two
-  vertices of `C(U)` is a halfspace of one of them). For `P ⊆ Γ`, `U*(P)` is the hemiwallspace of
-  the halfspaces `U` with `U ∩ N_r(P)` of infinite diameter for some `r` (HW14, Definition 7.4), and
-  `C*(P) = C(U*(P))`;
-- *relative cocompactness, stated here with HW14's proof.* Prove HW14, Theorem 7.10 (1): for `(Γ,
-  P)` relatively hyperbolic and finitely many finitely generated relatively quasiconvex subgroups
-  with chosen walls, `X = ΓK ∪ ⋃ g C*(P_i)` for a compact `K`, with `g C*(P_i) ∩ g′ C*(P_j) ⊆ ΓK`
-  unless `gP_i = g′P_j`. Route (HW14, proof of Theorem 7.10): walls map finite-to-one to cosets of
-  the wall stabilizers, and transverse walls give `D`-close cosets (HW14, Lemma 2.8); a maximal
-  family of pairwise transverse walls either has cosets with a common point within `M` of all of
-  them, giving finitely many orbits of such cubes, or, by HW09, Theorem 8.9 (the dichotomy of
-  RelativelyHyperbolicGroupsAndDehnFilling §7.2's route, HW09, Proposition 1.3), a unique peripheral
-  coset `bP` whose `R`-neighbourhood meets every coset of the family in an unbounded set, so that
-  the cube lies in `b C*(P)`; uniqueness up to `ΓK` is HW09, Proposition 7.8 with HW14, Lemma 7.9;
-  and HW14, Proposition 7.6 assembles the two. RelativelyHyperbolicGroupsAndDehnFilling §12.1 states
-  the conclusion of this theorem without naming the hemiwallspace; this form is the one used here.
-  It remains to show that each `P_i` acts cocompactly on `C*(P_i)`;
+- *relative cocompactness.* The walls above are walls of finitely generated relatively
+  quasiconvex subgroups (§2.2), so §2.4 (HW14, Theorem 7.10 (1)) gives
+  `X = ΓK ∪ ⋃ g C*(P_i)` for a compact `K`, with `g C*(P_i) ∩ g′ C*(P_j) ⊆ ΓK` unless
+  `gP_i = g′P_j`, the hemiwallspaces `U*(P_i)` and their duals `C*(P_i)` being those of §2.4. It
+  remains to show that each `P_i` acts cocompactly on `C*(P_i)`;
 - *which walls give hyperplanes of `C*(P_i)`.* `N_r(P_i)` is a finite union of cosets
   `P_i s = s (s⁻¹P_i s)`, each at bounded distance from `P_i`, and restricting a wall to `P_i s` is
   restricting to `P_i` the wall built with the base point `s o`. Three cases:
@@ -743,17 +769,17 @@ geometrically finite and finitely generated. Route:
   transverse to only finitely many others. Likewise for `β_i` with `B′`;
 - *cocompactness.* By (ii) and (iii) the families of pairwise transverse `α_i`-walls are finite and
   fall into finitely many `P_i/A′`-orbits, and likewise for `β_i`; by (i) a family of pairwise
-  transverse walls of `Ü*(P_i)` is a union of one of each kind, and the image of `P_i` in `P_i/A′ ×
-  P_i/B′` has finite index. So `P_i` has finitely many orbits of families of pairwise transverse
-  walls, and acts cocompactly on `C*(P_i)` (HW14, Lemma 7.2, in CATZeroCubeComplexes §9.1). Hence
-  `X/Γ` is compact;
+  transverse walls of `Ü*(P_i)` is a union of one of each kind, and the image of `P_i` in
+  `P_i/A′ × P_i/B′` has finite index. So `P_i` has finitely many orbits of families of pairwise
+  transverse walls, and acts cocompactly on `C*(P_i)` (HW14, Lemma 7.2, in CATZeroCubeComplexes
+  §9.1). Hence `X/Γ` is compact;
 - hyperplane stabilizers are wall stabilizers, commensurable with the surface subgroups
   (CATZeroCubeComplexes §8.1), hence geometrically finite (GeometricallyFiniteKleinianGroups §4.3),
   relatively quasiconvex and finitely generated (§2.2).
 
-*Needs:* §§2.1, 2.2; SurfaceSubgroupsOfHyperbolicThreeManifolds §§7.1, 7.2, 7.3, 11.7, 11.8;
-RelativelyHyperbolicGroupsAndDehnFilling §§6.2, 7.2, 12.1, 12.3; CATZeroCubeComplexes §§6.2, 7.1,
-8.1, 8.2, 9.1; GeometricallyFiniteKleinianGroups §§4.1, 4.3.
+*Needs:* §§2.1, 2.2, 2.4; SurfaceSubgroupsOfHyperbolicThreeManifolds §§7.1, 7.2, 7.3, 11.7, 11.8;
+RelativelyHyperbolicGroupsAndDehnFilling §§6.2, 12.3; CATZeroCubeComplexes §§6.2, 7.1, 8.1, 8.2,
+9.1; GeometricallyFiniteKleinianGroups §§4.1, 4.3.
 
 **Checks.**
 
@@ -772,12 +798,12 @@ RelativelyHyperbolicGroupsAndDehnFilling §§6.2, 7.2, 12.1, 12.3; CATZeroCubeCo
 ### 7.2 Wide fillings
 
 Let `(G, P)` be relatively hyperbolic. Define (GM21, Definitions 3.1–3.3): for a group `P`, `B ≤ P`
-and finite `S ⊆ P`, a normal `N ⊴ P` is *`(B, S)`-wide* if `bs ∈ N` with `b ∈ B`, `s ∈ S` implies `s
-∈ B`; for relatively quasiconvex `H` with induced peripheral structure `D`, each `D ∈ D` lying in
+and finite `S ⊆ P`, a normal `N ⊴ P` is *`(B, S)`-wide* if `bs ∈ N` with `b ∈ B`, `s ∈ S` implies
+`s ∈ B`; for relatively quasiconvex `H` with induced peripheral structure `D`, each `D ∈ D` lying in
 `c_D P_D c_D⁻¹` for some `P_D ∈ P` and a shortest such `c_D`, a filling is *`(H, S)`-wide* if each
 `N_{P_D}` is `(c_D⁻¹ D c_D, S ∩ P_D)`-wide in `P_D`; a statement holds for *all sufficiently long
-and `H`-wide fillings* if there is a finite `S ⊆ ⋃ P_i ∖ {1}` such that it holds for every `(H,
-S)`-wide filling with `N_i ∩ S = ∅`. Prove:
+and `H`-wide fillings* if there is a finite `S ⊆ ⋃ P_i ∖ {1}` such that it holds for every
+`(H, S)`-wide filling with `N_i ∩ S = ∅`. Prove:
 
 - (GM21, Proposition 4.5) for relatively quasiconvex `H`, all sufficiently long and `H`-wide
   fillings `π` make `π(H)` relatively quasiconvex in `(G(N), π(P))`, with a constant depending only
@@ -879,13 +905,13 @@ many fibred faces.
 **Checks.**
 
 - The figure-eight knot complement fibres already.
-- The Whitehead link complement fibres; the Seifert–Weber dodecahedral space is closed, with `b₁ =
-  0`, and virtually fibred by §3.2.
+- The Whitehead link complement fibres; the Seifert–Weber dodecahedral space is closed, with
+  `b₁ = 0`, and virtually fibred by §3.2.
 
 ### Dependencies
 
 Layers 1–6; SurfaceSubgroupsOfHyperbolicThreeManifolds §§7.1, 7.2, 7.3, 11.7, 11.8;
-RelativelyHyperbolicGroupsAndDehnFilling §§1.3, 3.2, 6.1, 6.2, 7.2, 8.1, 8.2, 9.1–9.3, 12.1, 12.3;
+RelativelyHyperbolicGroupsAndDehnFilling §§1.3, 3.2, 6.1, 6.2, 8.1, 8.2, 9.1–9.3, 12.3;
 CATZeroCubeComplexes §§6.2, 7.1, 8.1, 8.2, 9.1; GeometricallyFiniteKleinianGroups §§4.1, 4.3;
 RightAngledArtinGroupsAndSpecialCubeComplexes §§4.6, 7.3, 8.3; VirtualFibering §§5.4, 6.1;
 ResidualFinitenessAndSubgroupSeparability §§1.2, 3.3.
@@ -897,9 +923,10 @@ ResidualFinitenessAndSubgroupSeparability §§1.2, 3.3.
 Prove the answers to Thurston's Questions 15–18 in the form of AFW, Corollary 5.5, for every
 finite-volume hyperbolic 3-manifold `M`, closed or cusped, orientable or not:
 
-1. (Question 15) `π₁(M)` is LERF: it contains with index at most two the torsion-free lattice
-   `π₁(M')` of the orientable cover (§§1.2, 2.1), LERF by §5.2, and LERF passes to finite-index
-   overgroups (ResidualFinitenessAndSubgroupSeparability §2.2); and every finitely generated
+1. (Question 15, `isLERF_fundamentalGroup_of_isFiniteVolumeHyperbolic`) `π₁(M)` is LERF: it
+   contains with index at most two the torsion-free lattice `π₁(M')` of the orientable cover
+   (§§1.2, 2.1), LERF by §5.2, and LERF passes to finite-index overgroups
+   (ResidualFinitenessAndSubgroupSeparability §2.2); and every finitely generated
    Kleinian group is LERF (§6.1);
 2. (Question 16) for closed `M`, `M` is virtually Haken (§3.3). For cusped `M`, the statement proved
    is that the compact core `M̄` of the orientable cover `M'` is Haken in the sense of
@@ -907,7 +934,8 @@ finite-volume hyperbolic 3-manifold `M`, closed or cusped, orientable or not:
    boundary, so `H₁(M̄; ℚ) ≠ 0` by half lives, half dies (GraphManifolds §1.2), and
    GeometricTopology §8.3 applies (AFW, (C.17)). Tau Ceti's `TauCeti.IsVirtuallyHaken` concerns
    closed manifolds and is not used for cusped `M`;
-3. (Question 17) `vb₁(M) = ∞`: `π₁(M)` contains `π₁(M')` with index at most two, and
+3. (Question 17, `hasInfiniteVirtualBettiNumber_fundamentalGroup_of_isFiniteVolumeHyperbolic`)
+   `vb₁(M) = ∞`: `π₁(M)` contains `π₁(M')` with index at most two, and
    `vb₁(π₁(M')) = ∞` by §3.1 (closed) or §7.4 (cusped); `vb₁` is invariant under finite-index
    overgroups (§1.1). So some finite cover has positive first Betti number;
 4. (Question 18) `M` is virtually fibred (§7.5).
@@ -958,12 +986,6 @@ Layers 1–7; GeometricTopology §8.3.
 - **GeometricTopology** §7.4 states `TauCeti.VirtualFiberingConjecture`,
   `TauCeti.VirtualHakenConjecture` and `agol_virtually_haken_of_aspherical`; §§3.2, 3.3 and 4.2
   prove them.
-- **VirtualFibering**: §§3.2 and 7.5 apply its §5.4 to hyperbolic 3-manifolds.
-- **TamenessAndTheCoveringTheorem** and **ResidualFinitenessAndSubgroupSeparability**: §§5.2 and 6.1
-  assemble LERF for lattices and Agol's Corollary 9.4 from their dichotomy, embedding and
-  separability results.
-- **SurfaceSubgroupsOfHyperbolicThreeManifolds**: §7.1 consumes its cusped surfaces of one immersed
-  slope and their walls.
 
 ## Scope and ownership
 
@@ -975,8 +997,10 @@ peripheral subgroups; orbifold fillings of lattices as group quotients; MMP, Pro
 its hypothesis discharged; Agol's Corollary 9.4; the cocompact cubulation of cusped lattices (CF,
 Corollary 1.3 and Theorem 8.3); wide fillings and GM21's Propositions 4.5–4.7 and 6.2 and Lemmas
 5.1–5.2; GM21's Theorem A and Corollary B; HW14's hemiwallspaces (Definitions 3.18 and 7.4,
-Construction 3.21, Remark 3.22, Lemmas 3.23–3.24) and Theorem 7.10 (1) in the form used in §7.1; the
-taming of locally flat surfaces in 3-manifolds; the answers to Thurston's Questions 15–18.
+Construction 3.21, Remark 3.22, Lemmas 3.23–3.24) and Theorem 7.10 (1), in §2.4, a section that
+belongs to RelativelyHyperbolicGroupsAndDehnFilling Layer 12, whose §12.1 states Theorem 7.10 with
+the peripheral subcomplexes unspecified; the taming of locally flat surfaces in 3-manifolds; the
+answers to Thurston's Questions 15–18.
 
 Not owned here:
 
@@ -989,8 +1013,8 @@ Not owned here:
 - LERF, separability across finite index, Selberg's lemma, the virtual-fibre separability lemma and
   Burns–Romanovskii: ResidualFinitenessAndSubgroupSeparability;
 - relative hyperbolicity, relative quasiconvexity, the Dehn filling theorem, quasiconvex Dehn
-  filling, MMP's Theorem 1.7, relative cocompactness and the relative boundary criterion:
-  RelativelyHyperbolicGroupsAndDehnFilling;
+  filling, MMP's Theorem 1.7, relative cocompactness (HW14, Definition 1.2) and the relative
+  boundary criterion: RelativelyHyperbolicGroupsAndDehnFilling;
 - surface subgroups, ubiquity, cusped surfaces of one immersed slope (Cooper–Futer, Theorem 7.3)
   and peripheral walls: SurfaceSubgroupsOfHyperbolicThreeManifolds;
 - orbifold Dehn fillings as Kleinian quotients: GeometricConvergenceOfHyperbolicManifolds;
@@ -1066,16 +1090,19 @@ Liu–Markovic's homology of quasi-Fuchsian surfaces; profinite rigidity.
 
 ### From TauCetiRoadmap.TamenessAndTheCoveringTheorem
 
-- `IsGeometricallyFinite` (copied from GeometricallyFiniteKleinianGroups) and
-  `IsVirtualFibreSubgroup` (Conventions); §8.2
-  (`isGeometricallyFinite_or_isVirtualFibreSubgroup`); §10.4
-  (`exists_grushkoDecomposition_cofinite`).
+- Virtual fibre subgroups (Conventions, `IsVirtualFibreSubgroup`); §8.2
+  (`TauCetiRoadmap.TamenessAndTheCoveringTheorem.isGeometricallyFinite_or_isVirtualFibreSubgroup`);
+  §10.4 (`exists_grushkoDecomposition_cofinite`).
 
 ### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
-- §1.2, §1.5 (`IsLERF`, `IsLERF.subgroup`), §2.2 (`isSeparable_iff_subgroupOf`,
-  `isLERF_of_finiteIndex`), §3.3 (`exists_torsionFree_of_fg_PSL₂ℂ`), §5.2
-  (`isSeparable_of_le_fiber`), §7.2 (`isLERF_freeGroup`), §8.2 (`isLERF_coprod`).
+- §1.2, §1.5 (`IsLERF`, `IsLERF.subgroup`), §2.2
+  (`TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability.isSeparable_iff_subgroupOf`,
+  `TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability.isLERF_of_finiteIndex`), §3.3
+  (`exists_torsionFree_of_fg_PSL₂ℂ`), §5.2
+  (`TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability.isSeparable_of_le_fiber`), §7.2
+  (`TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability.isLERF_freeGroup`), §8.2
+  (`TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability.isLERF_coprod`).
 
 ### From TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling
 
@@ -1083,13 +1110,16 @@ Liu–Markovic's homology of quasi-Fuchsian surfaces; profinite rigidity.
   space); §5.1 (peripheral subgroups, undistortion of non-parabolic elements); §5.2 (Osin's
   hyperbolicity criterion); §§6.1–6.3 (`IsRelQuasiconvex`, `IsFullyRelQuasiconvex`); §§8.1–8.2
   (the Dehn filling theorem, uniform hyperbolicity); §§9.1–9.3 (quasiconvex Dehn filling); §11.2
-  (MMP, Theorem 1.7); §7.2 (bounded packing, with the route through HW09, Proposition 1.3); §12.1
-  (HW14, Theorem 7.10, as cocompactness relative to unspecified peripheral subcomplexes; the form
-  with the hemiwallspace `U*` is stated in §7.1 here); §12.3 (the relative boundary criterion).
+  (MMP, Theorem 1.7); §7.2 (bounded packing, with the route through HW09, Proposition 1.3); §12.3
+  (the relative boundary criterion). Its §12.1 (HW14, Theorem 7.10, as cocompactness relative to
+  unspecified peripheral subcomplexes) is not consumed: the form with the hemiwallspace `U*` is
+  §2.4 above.
 
 ### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
 
-- §2.4 (limit sets of non-elementary groups), §4.3 (geometric finiteness, elementary groups,
+- §2.1 (limit sets), §2.4 (limit sets of non-elementary groups), §§4.1–4.2 (conical and bounded
+  parabolic limit points), §4.3 (geometric finiteness, `IsGeometricallyFinite`, copied into
+  `Suggested.lean` with the definitions of §§2.1 and 4.1–4.2 it rests on; elementary groups,
   commensurability), §4.4 (lattices, cocompactness, cusp groups, finite generation), §5.2
   (geometrically finite equals quasiconvex in cocompact lattices), §5.3 (relative hyperbolicity of
   non-elementary geometrically finite groups, Bowditch boundary `Λ(Γ)`), §5.4 (geometric
@@ -1148,7 +1178,8 @@ Liu–Markovic's homology of quasi-Fuchsian surfaces; profinite rigidity.
 
 ### From TauCetiRoadmap.SingularRicciFlows
 
-- §7.2 (Morgan–Tian, Claim 18.8: a null-homotopic embedded sphere bounds a homotopy ball).
+- §7.2 (Morgan–Tian, proof of Claim 18.8: a null-homotopic embedded sphere bounds a homotopy
+  ball).
 
 ### From TauCetiRoadmap.ClassifyingSpaces
 
@@ -1163,24 +1194,53 @@ Liu–Markovic's homology of quasi-Fuchsian surfaces; profinite rigidity.
   Mathematics (2015); arXiv 1205.0202.
 - N. Bergeron and D. T. Wise, *A boundary criterion for cubulation*, Amer. J. Math. 134 (2012),
   843–859.
+- R. H. Bing, *Locally tame sets are tame*, Ann. of Math. (2) 59 (1954), 145–158.
 - R. G. Burns, *On finitely generated subgroups of free products*, J. Austral. Math. Soc. 12
   (1971), 358–364; N. S. Romanovskii, *On the residual finiteness of free products with respect to
   subgroups*, Izv. Akad. Nauk SSSR 33 (1969), 1324–1329.
+- R. G. Burns, A. Karrass and D. Solitar, *A note on groups with separable finitely generated
+  subgroups*, Bull. Austral. Math. Soc. 36 (1987), 153–160.
 - D. Cooper and D. Futer, *Ubiquitous quasi-Fuchsian surfaces in cusped hyperbolic 3-manifolds*,
   Geom. Topol. 23 (2019), 241–298; arXiv 1705.02890.
 - E. Chesebro, J. DeBlois and H. Wilton, *Some virtually special hyperbolic 3-manifold groups*,
   Comment. Math. Helv. 87 (2012), 727–787; arXiv 0903.5288.
 - D. Groves and J. F. Manning, *Quasiconvexity and Dehn filling*, Amer. J. Math. 143 (2021),
   95–124; arXiv 1708.07968.
+- D. Groves and J. F. Manning, *Specializing cubulated relatively hyperbolic groups*, J. Topol. 15
+  (2022), 398–442.
 - F. Haglund and D. T. Wise, *Special cube complexes*, Geom. Funct. Anal. 17 (2008), 1551–1620.
+- M. Hall, Jr., *Coset representations in free groups*, Trans. Amer. Math. Soc. 67 (1949),
+  421–432.
+- A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002).
+- G. C. Hruska and D. T. Wise, *Packing subgroups in relatively hyperbolic groups*, Geom. Topol. 13
+  (2009), 1945–1988 (HW09).
 - G. C. Hruska and D. T. Wise, *Finiteness properties of cubulated groups*, Compos. Math. 150
   (2014), 453–506; arXiv 1209.1074 (HW14).
 - G. C. Hruska, *Relative hyperbolicity and relative quasiconvexity for countable groups*,
   Algebr. Geom. Topol. 10 (2010), 1807–1856; arXiv 0801.4596.
+- S. Kojima, *Finite covers of 3-manifolds containing essential surfaces of Euler
+  characteristic = 0*, Proc. Amer. Math. Soc. 101 (1987), 743–747.
+- Y. Liu, *Virtual cubulation of nonpositively curved graph manifolds*, J. Topol. 6 (2013),
+  793–822.
+- Y. Liu and V. Markovic, *Homology of curves and surfaces in closed hyperbolic 3-manifolds*, Duke
+  Math. J. 164 (2015), 2723–2808.
+- J. Luecke, *Finite covers of 3-manifolds containing essential tori*, Trans. Amer. Math. Soc. 310
+  (1988), 381–391.
 - J. F. Manning and E. Martínez-Pedroza, *Separation of relatively quasiconvex subgroups*, Pacific
   J. Math. 244 (2010), 309–334; arXiv 0811.4001.
 - A. Minasyan, *Separable subsets of GFERF negatively curved groups*, J. Algebra 304 (2006),
   1090–1100.
+- E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Graduate Texts in Mathematics 47,
+  Springer (1977).
+- J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Clay Mathematics Monographs 3,
+  Amer. Math. Soc. (2007); arXiv math/0607607.
+- G. A. Niblo and D. T. Wise, *Subgroup separability, knot groups and graph manifolds*, Proc.
+  Amer. Math. Soc. 129 (2001), 685–693.
+- P. Przytycki and D. T. Wise, *Graph manifolds with boundary are virtually special*, J. Topol. 7
+  (2014), 419–435; *Mixed 3-manifolds are virtually special*, J. Amer. Math. Soc. 31 (2018),
+  319–347.
+- P. Scott, *Subgroups of surface groups are almost geometric*, J. London Math. Soc. (2) 17 (1978),
+  555–565.
 - W. P. Thurston, *Three dimensional manifolds, Kleinian groups and hyperbolic geometry*, Bull.
   Amer. Math. Soc. 6 (1982), 357–381 (Questions 15–18).
 - D. T. Wise, *The structure of groups with a quasiconvex hierarchy*, Annals of Mathematics
