@@ -726,6 +726,114 @@ is an isomorphism exactly when `q` is affine (Stacks Project, Tag 01S8).
 Tau Ceti linear schemes, graded symmetric algebras and the module structure on `Spec_X Sym F`;
 for §4.2, Tau Ceti relative Spec and quasi-coherence of qcqs pushforward.
 
+## Layer 5: elementary geometric tensor-category comparisons
+
+### 5.1 Quasi-coherent tensor categories and the chosen affine equivalence
+
+Use the existing symmetric monoidal category `X.Modules`, with unit
+`𝒪_X`, and its native full monoidal subcategory
+`TauCeti.AlgebraicGeometry.QuasicoherentSheaf X`. The tensor is the
+sheafification of the sectionwise tensor over the varying structure
+sheaf rings; do not replace it by tensor over a fixed global ring or
+declare a sectionwise presheaf already a sheaf. Reuse the monoidal
+property `Scheme.Modules.isMonoidal_isQuasicoherent`, its inclusion,
+associator, unitors and symmetry. State the chosen inclusion and its
+actual tensor/unit comparisons without constructing a second category
+carrier or second tensor structure.
+
+For affine `X`, use the native
+`QuasicoherentSheaf.affineEquiv X` with modules over `Γ(X,⊤)`;
+compare its functors with the actual global-sections and associated-sheaf
+functors. For `X=Spec A`, reuse the native strong monoidal
+`tildeMonoidal`, the unit maps `tilde_ε`, `tilde_η`, and the native
+tensor-map formula `tilde_μ_app_top_toOpen`. Upgrade this chosen
+equivalence to a strong symmetric monoidal equivalence and give its
+unit/counit monoidality and the commuting inclusion/forgetful diagrams.
+The tensorator goes from `M~⊗N~` to `(M⊗_A N)~`; the oplax map is
+its inverse. Preserve their direction rather than silently choosing an
+arbitrary isomorphism between the same objects.
+
+On a basic affine open give the localization formula
+`(m/s)⊗(n/t) ↦ (m⊗n)/(st)`, with the native localization
+identifications and restriction maps. Compare it with the existing
+affine-section tensor-map bijectivity, proving agreement with the
+chosen tensorator. Include naturality in modules and ring maps,
+the associator/unit/symmetry formulas, and the scalar-extension
+comparison for pullback along `Spec B→Spec A`. The latter consumes
+§1.2's existing pullback coherence rather than introducing new pullback
+structure. No Noetherian, finite-type or flatness assumption is imposed
+on the affine tensor equivalence. Global sections on a nonaffine
+scheme are not assumed strong monoidal or an equivalence.
+
+*Needs:* §1.2; Tau Ceti scheme `Modules/Tensor/Product`,
+`Modules/Tensor/AffineSections`, `Modules/Quasicoherent/Basic`,
+`Modules/Quasicoherent/Affine`, and `Modules/Tilde/Monoidal`;
+Mathlib `ModuleCat`, tilde, localization and monoidal full subcategories.
+
+Checks: `Spec k` gives all vector spaces, not only finite-dimensional
+ones. On `Spec ℤ`, tensoring the injective multiplication-by-two map
+`ℤ→ℤ` with `ℤ/2` gives the zero map on nonzero `ℤ/2`; the tensor
+is generally right exact, not exact. On `Spec k[t]`, the ideal `(t)`
+is a nonzero proper quasi-coherent subobject of the unit, so the unit
+is not generally simple. On `ℙ¹_k`, global sections of `𝒪(−1)` vanish
+while the sheaf is nonzero, precluding a general global-sections
+equivalence.
+
+### 5.2 Coherent and vector-bundle restrictions, with their hypotheses
+
+On every scheme use the native full subcategory
+`FinitelyPresentedSheaf X` and its finite-presentation tensor closure;
+the unit is finitely presented. On a locally Noetherian scheme identify
+this with coherent sheaves, reuse ambient kernel/cokernel and biproduct
+closure to obtain the abelian category and exact inclusion, and give
+its strong symmetric monoidal inclusion into quasi-coherent modules.
+Do not drop the locally Noetherian hypothesis from this coherent
+interpretation and kernel argument. Tensoring by an arbitrary coherent
+sheaf is right exact and need not be exact, as the `ℤ/2` example of
+§5.1 already shows.
+
+Use native `FiniteLocallyFreeSheaf X` for algebraic vector bundles,
+with `Scheme.Modules.isMonoidal_isFiniteLocallyFree` and the existing
+inclusion `toFinitelyPresented`. Construct the chosen strong symmetric
+monoidal inclusions into finitely presented and quasi-coherent sheaves,
+preserving their native tensor, unit and duals. Reuse the theorem that
+a quasi-coherent sheaf has a left or right dual precisely when it is
+finite locally free, with the actual sheaf dual, evaluation,
+coevaluation and bidual comparison. The scheme need not be Noetherian.
+Give the tensor-exactness comparison for these locally free objects
+on all module sheaves. This does not make the vector-bundle category
+abelian.
+
+Restrict the chosen affine equivalence of §5.1: finitely presented
+sheaves correspond to finitely presented `A`-modules, and finite locally
+free sheaves to finitely generated projective `A`-modules. Over
+Noetherian `A`, coherent sheaves correspond to finitely generated
+modules. Reuse the existing native finite-projective monoidal equivalence,
+its tensor/unit formulas and monoidal unit/counit from
+`VectorBundle/Affine/Monoidal`; compare it with the restriction of the
+chosen quasi-coherent affine equivalence and prove the inclusion and
+dual diagrams commute. Preserve locally varying finite
+rank on disconnected schemes, without a global constant-rank
+assumption or a fixed underlying vector-space dimension.
+
+*Needs:* §5.1; Tau Ceti `FinitelyPresentedSheaf/Basic`,
+scheme `Modules/FinitePresentation/Basic`,
+`Modules/FinitePresentation/Abelian`, `VectorBundle/FiniteLocallyFree`,
+`VectorBundle/Dual/Dualizable`, `VectorBundle/Affine/Basic`,
+`VectorBundle/Affine/Monoidal`, the native finite-projective affine
+equivalence and bidual maps; Mathlib finite presentation, projective
+modules and abelian full subcategories.
+
+Checks: on `Spec k[t]`, multiplication by `t` on the free rank-one
+bundle is a monomorphism and epimorphism in the vector-bundle category
+but is not an isomorphism; its ambient coherent cokernel is `k`, not a
+vector bundle. Prove the two categorical cancellation claims using
+torsion-freeness of finite projective `k[t]`-modules. On
+`Spec k ⨿ Spec k`, a bundle of ranks one and two is finite locally free
+and has a dual, while it has no single constant rank. These examples
+do not assert that QCoh, coherent sheaves or vector bundles satisfy
+the finite tensor-category axioms.
+
 ## Downstream consumers
 
 SchemeAndStackFoundations builds its Grothendieck group of finite locally free sheaves on
@@ -754,6 +862,14 @@ unit section has coordinate one, and pullback acts on coordinates through the ma
 ## Scope and ownership
 
 The roadmap owns:
+
+- the native quasi-coherent affine tensor equivalence, its chosen
+  tensor/unit and localization comparison, and the coherent and
+  finite-locally-free restrictions with their actual hypotheses
+  (Layer 5). This layer consumes the existing native monoidal,
+  affine, closure and dualizability theorems; earlier layers do not
+  consume it. Topological local systems and smooth/Kähler monodromy
+  are separate scopes;
 
 - the stalk `(f^* G)_y = 𝒪_{Y,y} ⊗ G_{f(y)}` of a pulled-back module and the strong symmetric
   monoidal structure on module pullback over all module sheaves, with its identity and composition
@@ -931,6 +1047,24 @@ presentation is what makes it finite.
 
 ### From Tau Ceti
 
+Layer 5 consumes the native scheme tensor and quasi-coherent monoidal
+instances in `TauCeti/AlgebraicGeometry/Modules/Tensor/Product.lean`
+and `Modules/Quasicoherent/Basic.lean`, the actual chosen
+`QuasicoherentSheaf.affineEquiv` (`Modules/Quasicoherent/Affine.lean`),
+`tildeMonoidal`, `tilde_ε`, `tilde_η`,
+`tilde_μ_app_top_toOpen` (`Modules/Tilde/Monoidal.lean`), and
+`Scheme.Modules.bijective_μ_sectionsFunctor`
+(`Modules/Tensor/AffineSections.lean`). It adds the agreement and
+restriction diagrams, not new replacements for these theorems.
+Finite-presentation closure uses `Modules/FinitePresentation/Basic.lean`
+and `Modules/FinitePresentation/Abelian.lean`; the latter's ambient
+kernel closure retains `IsLocallyNoetherian`. Vector bundles use
+`VectorBundle/FiniteLocallyFree.lean`, the native
+`FiniteLocallyFreeSheaf.finiteProjectiveEquiv` with its existing monoidal
+functor, inverse and unit/counit (`VectorBundle/Affine/Basic.lean` and
+`VectorBundle/Affine/Monoidal.lean`), and the left/right
+dualizability criteria in `VectorBundle/Dual/Dualizable.lean`.
+
 At Tau Ceti `2fd255d9`, besides the declarations listed under Scope and ownership:
 
 - monoidal structure: `Scheme.Modules.instMonoidalCategory`,
@@ -1010,6 +1144,9 @@ symmetry of graded lines, and only then is the grading forgotten.
 
 ## References
 
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
+  AMS, 2015, Example 2.3.13, for the geometric tensor-category examples
+  compared in Layer 5.
 - The Stacks Project, Sheaves on Spaces (Tag 0098), Sheaves of Modules (Tags 01AG, 01BQ, 01CD,
   01CF, 01CG, 01CH, 01CI, 02N3, 02N4, 0C6I), Schemes (Tag 01I8), More on Algebra (Tags 0FJB,
   0FJC, 0FJD, 0FJE), Constructions of Schemes (Tags 01M1, 062M, 062N), Groupoids (Tag 0EKK).

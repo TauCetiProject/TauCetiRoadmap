@@ -8,6 +8,10 @@ import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Class
 import TauCeti.AlgebraicGeometry.RelativeSpec.UniversalProperty
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
+import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Affine
+import TauCeti.AlgebraicGeometry.Modules.Tilde.Monoidal
+import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Dualizable
+import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Monoidal
 
 /-!
 # Algebraic vector bundles: target signatures
@@ -215,5 +219,12 @@ isomorphism. README §4.2. -/
 theorem isIso_unit_app_iff_isAffineHom {X : Scheme.{u}}
     (adj : (qcqsFunctions X).rightOp ⊣ relativeSpecQcqs X) (T : QcqsOver X) :
     IsIso (adj.unit.app T) ↔ IsAffineHom T.hom := sorry
+
+/-- README 5.1: the native quasi-coherent category and its actual tensor. -/
+abbrev TensorQCoh (X : Scheme.{u}) := TauCeti.AlgebraicGeometry.QuasicoherentSheaf X
+
+/-- README 5.2: locally varying finite-rank algebraic vector bundles. -/
+abbrev TensorVectorBundles (X : Scheme.{u}) :=
+  TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf X
 
 end TauCetiRoadmap.AlgebraicVectorBundles
