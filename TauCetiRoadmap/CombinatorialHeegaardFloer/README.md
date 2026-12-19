@@ -634,9 +634,10 @@ grids (`TauCeti.GridDiagram.two_mul_tau_torusLink`, for grid knots
 `TauCeti.GridLink.two_mul_tau_toGridLink_torusLink`); the upper bounds
 `u(T_{P,Q}) ≤ (P − 1)(Q − 1)/2` for `Q ≡ 1 mod P` and for `P = 2`
 (`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_mul_le`,
-`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul_le`); and the conditional
-crossing change inequality `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_homotopy`, which
-assumes the two crossing-change homotopies. Construct the crossing-change maps of a
+`TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul_le`); and the crossing change
+inequalities `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc` and
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc` for cyclically adjacent
+interleaving columns, one for each crossing sign. Construct the crossing-change maps of a
 cross-commutation `G → G′` of knot grids and prove their homotopy equations (the composites are
 homotopic to multiplication by the variables at the two columns), so that `τ` changes by at most
 one, by the source's rule `τ(K₊) − 1 ≤ τ(K₋) ≤ τ(K₊)` for a change from a positive crossing
@@ -653,11 +654,16 @@ genus. For knots in `S³` the Milnor conjecture, in its slice-genus and unknotti
 GeometricTopology §6.6's theorem, whose hypotheses §3.10 verifies for `2τ`. Kronheimer and Mrowka
 first proved it with gauge theory.
 
-*In Tau Ceti:* `TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber`, `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink`.
+*In Tau Ceti:* `TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_mem_columnArc`,
+`TauCeti.GridDiagram.unblockedDifferential_crossingChangeHomotopy_add_eq_of_notMem_columnArc`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`,
+`TauCeti.GridLink.IsKnot.natAbs_tau_le_unknottingNumber`, `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink`.
 
 *Needs:* §3.5; Tau Ceti `TauCeti.GridLink.IsCrossingChange`, `TauCeti.GridLink.unknottingNumber`,
 `TauCeti.GridLink.IsCrossingChange.unknottingNumber_le`, `TauCeti.GridDiagram.crossingChangeHomotopy`,
-`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_homotopy`, `TauCeti.GridLink.IsKnot.tau`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+`TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`, `TauCeti.GridLink.IsKnot.tau`,
 `TauCeti.GridLink.tau_unknot`, `TauCeti.GridDiagram.two_mul_tau_torusLink`,
 `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`; §2.2 only to read `u` as the
 unknotting number of the knot in `S³`.
@@ -1515,9 +1521,10 @@ Paths are under `TauCeti/`. Each item is assumed as stated in the layers.
   `TorusLink/UnknottingNumber.lean`): `TauCeti.GridDiagram.IsCrossCommutation`,
   `TauCeti.GridLink.IsCrossingChange`, `TauCeti.GridLink.unknottingNumber` (the distance to the
   unknot in the crossing change graph, `ℕ∞`), `TauCeti.GridLink.IsCrossingChange.unknottingNumber_le`,
-  `TauCeti.GridDiagram.crossingChangeHomotopy` (its homotopy equation not proved),
-  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_homotopy` (conditional on the two
-  homotopies), `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`,
+  `TauCeti.GridDiagram.crossingChangeHomotopy`,
+  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_mem_columnArc`,
+  `TauCeti.GridDiagram.IsKnot.tau_swapColumns_mem_Icc_of_notMem_columnArc`,
+  `TauCeti.GridLink.crossingChangeGraph_edist_torusLink_add_le`,
   `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_mul_le`,
   `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_one_two_mul_le`,
   `TauCeti.GridLink.unknottingNumber_toGridLink_torusLink_two_three_le_three`,
