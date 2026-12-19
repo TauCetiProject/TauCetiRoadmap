@@ -641,6 +641,10 @@ rings, completions and inertia groups.
   matching `λ_{10}{5} = {3}` in `𝔽_5^×`.
 - For a quadratic extension K of k and m = 2, `h²(N_{K|k}{x, y}) = Cor(κ(x) ∪ κ(y))`, and for y in
   k this is `κ(N x) ∪ κ(y)`.
+- The sign against K2SymbolsBrauerPartII §1.6: over `ℚ_7` with m = 3, the residue here of
+  `κ(3) ∪ κ(7)` is `κ(3)`, while the residue of K2SymbolsBrauerPartII §1.6, normalized by
+  `∂(κ(u) ∪ κ(π)) = -κ(ū)`, gives `-κ(3) = 2κ(3)`. These differ, since 3 is not a cube modulo 7, so
+  `κ(3)` has order 3 in `H¹(𝔽_7, μ_3)`; the two residues are negatives of each other in degree two.
 
 ### 1.4 Bijectivity of the Galois symbol: the condition and its formal reductions
 
@@ -879,8 +883,10 @@ Define `A_i(X, K^M_n)` as the homology of `S_n(X)` in degree i
   the Zariski cohomology `H^i(X, 𝒦_j)` of the sheaf of Quillen K-groups, by Gersten's conjecture
   for smooth varieties and the identification of Milnor and Quillen K-groups of fields in degrees
   at most two, under which the residues above are the boundary maps of the localization sequence.
-  In particular `H^i(X, 𝒦_{i+1}) = A_{d-i}(X, K^M_{i+1-d})` is the homology of
-  `⊕_{codim i-1} K₂(κ(x)) → ⊕_{codim i} κ(x)^× → ⊕_{codim i+1} ℤ`
+  For every i ≥ 0, also when i + 1 > 2, the same argument gives
+  `H^i(X, 𝒦_{i+1}) = A_{d-i}(X, K^M_{i+1-d})`, the homology of
+  `⊕_{codim i-1} K₂(κ(x)) → ⊕_{codim i} κ(x)^× → ⊕_{codim i+1} ℤ`, because only the terms `K₂`,
+  `K₁` and `K₀` of the Gersten resolution of `𝒦_{i+1}` enter its i-th cohomology
   (Gille–Szamuely, Remark 8.2.8).
 
 *Needs:* K2SymbolsBrauer §§5.4, 7.2, 9.11, 9.13, 9.18, 10.10, 10.24, 10.27, 10.29, 11.6, 11.7;
@@ -1045,9 +1051,9 @@ terms `E_2^{i,-i-1} = H^i(X, 𝒦_{i+1}) = A_{d-i}(X, K^M_{i+1-d})` map to the g
 `K_1(X)` after the differentials, which are compatible with flat pull-back and with proper
 push-forward (Gille–Szamuely, Lemma 8.3.4 to Proposition 8.3.8).
 
-Prove the injectivity theorem (Gille–Szamuely, Theorem 8.3.1): let p be a prime, with no
-hypothesis on the characteristic of k, X a Severi–Brauer variety of dimension `d = p-1` over k,
-and K a splitting field of X of degree p over k. Then for `0 ≤ i ≤ p-1` the pull-back
+Prove the injectivity theorem (Gille–Szamuely, Theorem 8.3.1): let p be a prime invertible in k,
+X a Severi–Brauer variety of dimension `d = p-1` over k, and K a splitting field of X of degree p
+over k. Then for `0 ≤ i ≤ p-1` the pull-back
 
 ```text
 A_{d-i}(X, K^M_{i+1-d}) → A_{d-i}(X_K, K^M_{i+1-d})
@@ -1062,20 +1068,14 @@ filtration. The comparison of `E_2^{i,-i-1}` with the graded piece `gr^i K_1(X)`
 terms `E_2^{j,-j} = CH^j(X)`: for `0 ≤ j ≤ p-1` the map `CH^j(X) → gr^j K_0(X)` is an
 isomorphism, because its kernel is killed by `(j-1)!`, through the j-th Chern class, and by p,
 through the push-forward from `X_K`; hence the differentials with these targets vanish
-(Gille–Szamuely, Lemma 8.3.4 to Corollary 8.3.7). Gille–Szamuely state Theorem 8.3.1 for p
-invertible in k; the proof, like its inputs, Quillen's theorem and Wang's theorem, makes no use of
-the characteristic, and the case in which p is the characteristic of k and K is an Artin–Schreier
-extension is used by §3.1. Gille–Szamuely state Theorem 8.4.1, which rests on Theorem 8.3.1,
-without a hypothesis on the characteristic, and apply it to an Artin–Schreier extension in the
-proof of their Theorem 8.4.8.
+(Gille–Szamuely, Lemma 8.3.4 to Corollary 8.3.7).
 
-Deduce, for a central simple algebra A of prime degree p, `X = SB(A)` and K a splitting field of
-degree p, which is a maximal subfield when A is a division algebra:
+Deduce, for a central simple algebra A of prime degree p invertible in k, `X = SB(A)` and K a
+splitting field of degree p, which is a maximal subfield when A is a division algebra:
 
 - For `1 ≤ i ≤ p-1` the image of `A_{d-i}(X, K^M_{i+1-d}) → A_{d-i}(X_K, K^M_{i+1-d}) ≅ K^×` is
-  `Nrd(A^×)` (Gille–Szamuely, Corollary 8.3.7 and the proof of Proposition 8.3.8, for p
-  invertible in k; the proof does not use that hypothesis). It is contained in
-  `Nrd(A^×)`: by §2.4 an element of `K_1(X)` has image `(x_0, …, x_{p-1})` in
+  `Nrd(A^×)` (Gille–Szamuely, Corollary 8.3.7 and the proof of Proposition 8.3.8). It is
+  contained in `Nrd(A^×)`: by §2.4 an element of `K_1(X)` has image `(x_0, …, x_{p-1})` in
   `K_1(X_K) = ⊕_j K^× [O(-j)]` with `x_0` in `k^×` and `x_j` in `Nrd(A^×)` for j ≥ 1; writing
   `[O(-j)] = (1 - h)^j` with `h = 1 - [O(-1)]`, the coefficient of `h^i` is the product of the
   `x_j^{±(j choose i)}` over j ≥ i, in which `x_0` does not occur. It contains `Nrd(A^×)`: for a
@@ -1120,15 +1120,15 @@ GeneralAlgebraicKTheory §7.7; K2SymbolsBrauer §§7.2, 11.6, 11.7.
 
 ### 3.1 Hilbert's Theorem 90 for K₂
 
-Prove Hilbert's Theorem 90 for K₂ (Merkurjev–Suslin; Gille–Szamuely, Theorem 8.4.1): let K be a
-cyclic Galois extension of k of prime degree p, with σ a generator of its Galois group. Then the
-complex
+Prove Hilbert's Theorem 90 for K₂ (Merkurjev–Suslin, Proposition 13.5; Gille–Szamuely,
+Theorem 8.4.1): let p be a prime different from the characteristic of k and K a cyclic Galois
+extension of k of degree p, with σ a generator of its Galois group. Then the complex
 
 ```text
 K^M_2(K) --(σ - 1)--> K^M_2(K) --N_{K|k}--> K^M_2(k)
 ```
 
-is exact. No hypothesis is made on the characteristic of k.
+is exact.
 
 For a field F over k write `V(F)` for the homology of the corresponding complex of
 `K ⊗_k F`, where for `K ⊗_k F ≅ F^p` the group `K^M_2(K ⊗_k F)` is `K^M_2(F)^p` with σ permuting
@@ -1155,8 +1155,9 @@ the factors and the norm the sum. The proof has three steps (Gille–Szamuely, �
    step 2. If `K ⊗_k F` is a field, `V(F) = 0` by step 1; otherwise it is a product of copies of F
    and `V(F) = 0` directly. Hence `V(k) = 0`.
 
-Deduce the general cyclic case (Gille–Szamuely, Remark 8.4.2 and Exercise 8.5): for a cyclic
-extension K of k of degree m invertible in k with generator σ, the same complex is exact.
+Deduce the general cyclic case (Merkurjev–Suslin, Theorem 14.1; Gille–Szamuely, Remark 8.4.2 and
+Exercise 8.5): for a cyclic extension K of k of degree m invertible in k with generator σ, the
+same complex is exact.
 
 *Needs:* §§0.3, 0.6, 2.1, 2.2, 2.5; K2SymbolsBrauer §§5.2, 5.4, 9.11, 10.5, 10.24, 10.27;
 ProfiniteCohomology §9.5; Mathlib cyclic extensions and directed unions of fields.
@@ -1274,17 +1275,14 @@ Deduce from §§3.1 and 3.2:
   symbols `{ω, b}` with b in `k^×`. For m = p prime the proof applies Hilbert's Theorem 90 for K₂
   to the cyclic extension `k((t'))` of `k((t))` with `t'^p = t` and uses the residue and
   specialization maps of Milnor K-theory; the general case is an induction on m.
-- A field of characteristic p > 0 has no p-torsion in `K^M_2` (Gille–Szamuely, Theorem 8.4.8), by
-  the same argument for the Artin–Schreier extension `x^p - x = t^{-1}` of `k((t))`.
 - If k contains no primitive ℓ-th root of unity, ℓ a prime invertible in k, the ℓ-torsion of
   `K^M_2(k)` is the image under the norm from `k(μ_ℓ)` of the ℓ-torsion there.
 - The kernel of `K^M_2(k)/p → K^M_2(K)/p` for `K = k(a^{1/p})`, k containing the p-th roots of
   unity, is the set of symbols `{a, b}` (Gille–Szamuely, Theorem 8.6.1), and the kernel of
   `Br(k) → Br(K)` is the set of classes of the algebras `A_ζ(a,b)`.
 
-The first, fourth and fifth statements are stated in `Suggested.lean`, as
-`brauer_torsion_mem_closure_symbolAlgebra`, `milnorK_two_torsion_eq_symbol` and
-`milnorK_two_no_char_torsion`.
+The first and fourth statements are stated in `Suggested.lean`, as
+`brauer_torsion_mem_closure_symbolAlgebra` and `milnorK_two_torsion_eq_symbol`.
 
 *Needs:* §§0.6, 1.3, 1.5, 3.1, 3.2; K2SymbolsBrauer §§5.4, 9.11, 10.24;
 K2SymbolsBrauerPartII §§2.1, 2.2; SemisimpleAlgebras §6.1.
@@ -1293,9 +1291,6 @@ K2SymbolsBrauerPartII §§2.1, 2.2; SemisimpleAlgebras §6.1.
 
 - For `k = ℝ` and m = 2 the 2-torsion of `K_2(ℝ)` is `{-1, b}`, which is `{-1, -1}` or zero.
 - For `k = ℚ` and m = 2, `{-1, -1}` is a nonzero 2-torsion element, of the predicted form.
-- For a finite field `K_2 = 0`, and the statement on characteristic p torsion is empty; for
-  `k = 𝔽_p(t)` the group `K_2(k)` has no p-torsion although it has torsion of every order prime
-  to p dividing `p^r - 1` for some r.
 - The first statement does not say that every algebra of period m is itself a symbol algebra: over
   suitable fields there are algebras of period 2 and index 4 that are tensor products of two
   quaternion algebras and no fewer, and indecomposable algebras of period 2 and index 8 that are
@@ -1374,10 +1369,25 @@ Deduce:
   subfield L of `A_ζ(a,b)` or an ℓ-th power, `{a, b, c} = N_{L|k}{a, b, x}`, and `{a, b}` is
   divisible by ℓ in `K^M_2(L)` because L splits the algebra. Thus `h³_{k,ℓ}` is injective on
   symbols.
+- Squarefree degree (Merkurjev–Suslin, Theorem 12.2). Let A be a central simple algebra over k
+  of squarefree degree r invertible in k. Then c in `k^×` lies in `Nrd(A^×)` if and only if
+  `[A] ∪ κ_r(c) = 0` in `H³(k, μ_r^{⊗2})`. From left to right the formal argument above applies:
+  a reduced norm is `N_{M|k}(x)` for x in a maximal subfield M of the division algebra Brauer
+  equivalent to A, and M is separable over k because its degree divides r. Conversely, let L be
+  a finite Galois extension of k that splits A, and for a prime p dividing r let `E_p` be the
+  fixed field of a Sylow p-subgroup of `Gal(L|k)`. Then `[E_p : k]` is prime to p, and the index
+  of `A_{E_p}` divides both its degree r and `[L : E_p]`, a power of p (§0.3), so `A_{E_p}` is
+  Brauer equivalent to an algebra B of degree p. Under the Chinese remainder decomposition of
+  `H³(E_p, μ_r^{⊗2})` the restriction of `[A] ∪ κ_r(c)` is the image of a unit multiple of
+  `[B] ∪ κ_p(c)` in the summand `H³(E_p, μ_p^{⊗2})`, so `[B] ∪ κ_p(c) = 0`; the prime case puts c
+  in `Nrd(B^×) = Nrd(A_{E_p}^×)`, and the norm principle of §0.7 puts `c^{[E_p:k]}` in
+  `Nrd(A^×)`. Since `c^r` lies in `Nrd(A^×)` as well (§0.7) and r and the degrees `[E_p : k]` have
+  greatest common divisor 1, c lies in `Nrd(A^×)`.
 
-*Needs:* §§0.3, 0.4, 0.6, 0.7, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.5, 3.1, 3.2, 3.5;
+*Needs:* §§0.3, 0.4, 0.6, 0.7, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.5, 3.1, 3.2, 3.5;
 K2SymbolsBrauer §§5.4, 9.11, 10.24, 10.25; ProfiniteCohomology §§10.3, 10.4, 10.5;
-ProfiniteCohomology Layer 12.
+ProfiniteCohomology Layer 12; SemisimpleAlgebras §§6.2, 6.3; Mathlib Sylow subgroups of finite
+groups and the Galois correspondence.
 
 **Checks.**
 
@@ -1390,9 +1400,9 @@ ProfiniteCohomology Layer 12.
   ℓ-torsion coefficients and reduced norms of algebras of prime degree are surjective.
 - Over ℚ and the quaternion algebra `(-1, -1)`, a rational number is a reduced norm if and only if
   it is positive, and `H³(ℚ, ℤ/2) = H³(ℝ, ℤ/2) = ℤ/2` detects exactly the sign.
-- The criterion is stated for prime degree. The implication from left to right holds for every
-  degree invertible in k, by the same argument with a separable maximal subfield of the division
-  algebra.
+- The criterion is stated for squarefree degree. The implication from left to right holds for
+  every degree invertible in k, by the same argument with a separable maximal subfield of the
+  division algebra.
 
 ### 3.5 The cohomology sequence of a cyclic extension of prime degree
 
@@ -1449,14 +1459,18 @@ ProfiniteCohomology Layer 12; Tau Ceti
 
 ## Downstream consumers
 
-NormVarietiesAndRostVarieties uses §1.4 for the condition BK(n, ℓ) and its reductions, §2.3 for
-the group `A₀(X, K₁)` and its norm map, and §§0.6 and 2.5 for the Severi–Brauer variety of a symbol
-of degree two as the first norm variety. NormResidueIsomorphism uses §§1.1 to 1.4 for the Galois
+NormVarietiesAndRostVarieties uses §§0.2 and 0.3 for the Severi–Brauer variety of a central simple
+algebra and its points, §§1.2 and 1.3 for the Galois symbol and its compatibilities, §1.4 for the
+condition BK(n, ℓ) and its reductions, §1.5 for the splitting criterion of a symbol algebra,
+§§2.1 and 2.2 for the Gersten complex with its push-forward and pull-back, §2.3 for the group
+`A₀(X, K₁)` and its norm map, and §§0.6 and 2.5 for the Severi–Brauer variety of a symbol of
+degree two as the first norm variety. NormResidueIsomorphism uses §§1.1 to 1.4 for the Galois
 symbol in every degree, and §§0.4 and 3.2 only in Checks. KTheoryFiniteLocalFields cites §1.2 for
 the definition of the Galois symbol and §3.2 for its bijectivity in degree two.
-K2SymbolsBrauerPartII §§5.0b, 5.0c, 5.1 and 5.2 use §3.2 for the bijectivity of the symbol in
-degree two, and §5.2 also uses §1.6. LogicAndDefinabilityInNumberTheoryPartII §1.6 uses §1.5 for
-the norm criterion for splitting a cyclic algebra and §3.4 for the reduced norm criterion.
+K2SymbolsBrauerPartII takes the Galois symbol in degree two from §1.2; its §§5.0b, 5.0c, 5.1 and
+5.2 use §3.2 for the bijectivity of the symbol in degree two, and §5.2 also uses §1.6.
+LogicAndDefinabilityInNumberTheoryPartII §1.6 uses §1.5 for the norm criterion for splitting a
+cyclic algebra and §3.4 for the reduced norm criterion.
 
 ## Scope and ownership
 
@@ -1506,10 +1520,16 @@ other cycle modules are not built here. SchemeKTheoryOperations
 owns the coniveau spectral sequence, Gersten exactness for Quillen K-theory and the projective
 bundle theorem; §2.4 adds Quillen's theorem for Severi–Brauer varieties.
 
-The roadmap owns Hilbert's Theorem 90 for K₂, the Merkurjev–Suslin theorem for every field and
-every m invertible in it, the description of torsion in K₂, the generation of the torsion of the
-Brauer group by cyclic algebras over fields with roots of unity, the cohomology sequence of a
-cyclic extension of prime degree in degree two, and the reduced norm criterion in prime degree.
+The roadmap owns Hilbert's Theorem 90 for K₂ of a cyclic extension whose degree is invertible in
+the base field, the Merkurjev–Suslin theorem for every field and every m invertible in it, the
+description of the torsion in K₂ of order invertible in the field, the generation of the torsion
+of the Brauer group by cyclic algebras over fields with roots of unity, the cohomology sequence of
+a cyclic extension of prime degree in degree two, and the reduced norm criterion in squarefree
+degree. The corresponding statements for a prime equal to the characteristic belong to
+KTheoryFiniteLocalFields: its §3.0 proves Izhboldin's theorem that `K^M_n(F)` has no p-torsion
+for every field F of characteristic p > 0 and every n, which for n = 2 is the absence of p-torsion
+in `K^M_2(F)`, and its §3.4 proves Hilbert's Theorem 90 for K₂ of an Artin–Schreier extension of
+degree p, with the injectivity of `K₂(F) → K₂(L)`; this roadmap states neither.
 It does not treat the Galois symbol with coefficients divisible by the characteristic, where the
 target is a group of logarithmic differential forms, nor the Severi–Brauer schemes of Azumaya
 algebras over a base other than a field.

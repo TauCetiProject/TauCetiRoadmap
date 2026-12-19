@@ -8,13 +8,14 @@ import TauCeti.NumberTheory.ClassFieldTheory.Brauer.Kummer.Symbol
 # Severi–Brauer varieties and the Merkurjev–Suslin theorem: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states, each with `sorry`, the
-headline theorems of Layer 3 that are statable against the pinned APIs: the Merkurjev–Suslin
-theorem over a field containing a primitive `n`-th root of unity, in its Brauer group form for
-Tau Ceti's Brauer symbol `TauCeti.ClassFieldTheory.brauerSymbolMod`; the generation of the
-`n`-torsion of the Brauer group by the classes of Tau Ceti's cyclic symbol algebras; and the
-description of the torsion of `K₂` of a field. The cyclic symbol algebra, the Brauer symbol and
-the identification of the class of the symbol algebra with the value of the Brauer symbol on a
-symbol are Tau Ceti's and are not restated here.
+headline theorems of Layer 3 that are statable against the pinned APIs: the
+Merkurjev–Suslin theorem over a field containing a primitive `n`-th root of unity, in its Brauer
+group form for Tau Ceti's Brauer symbol `TauCeti.ClassFieldTheory.brauerSymbolMod`; the generation
+of the `n`-torsion of the Brauer group by the classes of Tau Ceti's cyclic symbol algebras; and
+the description of the `m`-torsion of `K₂` of a field containing a primitive `m`-th root of
+unity. The cyclic symbol algebra, the Brauer symbol and the identification of the class of the
+symbol algebra with the value of the Brauer symbol on a symbol are Tau Ceti's and are not restated
+here.
 
 The remaining targets of `README.md` are not statable at the pins. Severi–Brauer varieties need
 Grassmannians and twisted forms of schemes over a field; the Galois symbol in every degree and
@@ -62,12 +63,6 @@ theorem milnorK_two_torsion_eq_symbol {F : Type u} [Field F] (m : ℕ) (hm : 2 �
     (hmF : IsUnit (m : F)) {ζ : Fˣ} (hζ : IsPrimitiveRoot ζ m)
     (x : MilnorK.degree F 2) (hx : m • x = 0) :
     ∃ b : Fˣ, (x : MilnorK F) = MilnorK.ofUnit ζ * MilnorK.ofUnit b := by
-  sorry
-
-/-- README §3.3: a field of characteristic `p > 0` has no `p`-torsion in `K₂`
-(Gille–Szamuely, Theorem 8.4.8). -/
-theorem milnorK_two_no_char_torsion {F : Type u} [Field F] (p : ℕ) [Fact p.Prime] [CharP F p]
-    (x : MilnorK.degree F 2) (hx : p • x = 0) : x = 0 := by
   sorry
 
 end TauCetiRoadmap.SeveriBrauerVarietiesAndMerkurjevSuslin
