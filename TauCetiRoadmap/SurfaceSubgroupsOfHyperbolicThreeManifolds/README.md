@@ -71,8 +71,8 @@ glues such surfaces into prefabricated manifolds to obtain surfaces with a singl
   (GeometricallyFiniteKleinianGroups Conventions and its §4.4), and *cusped* otherwise. Layers 4 to
   8 assume `Γ` torsion free (`Γ.IsTorsionFreeKleinian`); the headline theorems allow torsion,
   through a torsion-free subgroup of finite index (§5.4).
-- **Surface groups.** `π₁S_g` is Tau Ceti's `TauCeti.SurfaceGroup.Orientable g 0`. A subgroup `H ≤
-  PSL(2, ℂ)` is a *surface group of genus `g`* if `H ≃* π₁S_g` (`IsSurfaceGroup`); a *surface
+- **Surface groups.** `π₁S_g` is Tau Ceti's `TauCeti.SurfaceGroup.Orientable g 0`. A subgroup
+  `H ≤ PSL(2, ℂ)` is a *surface group of genus `g`* if `H ≃* π₁S_g` (`IsSurfaceGroup`); a *surface
   subgroup* of `Γ` is such an `H ≤ Γ` with `g ≥ 2`. Kahn–Markovic's *Counting essential surfaces*,
   Definition 1.1, takes images of injective homomorphisms `π₁S_g → Γ`, which is the same.
 - **Quasi-Fuchsian.** Limit sets `Λ`, domains of discontinuity `Ω`, quasi-Fuchsian groups and
@@ -80,38 +80,40 @@ glues such surfaces into prefabricated manifolds to obtain surfaces with a singl
   quasi-Fuchsian surface subgroup of `Γ` is a surface subgroup that is quasi-Fuchsian
   (`IsQuasiFuchsianSurfaceSubgroup`). Quasiconformal maps and their dilatation `K(f)`
   are TeichmullerGeometry §7.4's.
-- **Quasisymmetry.** For distinct `a, b, c, d ∈ Ĉ` let `[a, b, c, d] = ((a − c)(b − d))/((a − d)(b −
-  c))` be the cross ratio, extended continuously to `∞`. An embedding `f : ℝ̂ → Ĉ` is
-  *`δ`-quasi-Möbius* if `|[f a, f b, f c, f d] − [a, b, c, d]| < δ` whenever `(a, b, c, d) = A(−1,
-  1, 0, ∞)` for some `A ∈ PSL(2, ℝ)`; this is Kahn–Wright's `(1 + δ)`-quasisymmetry (their §A.7:
-  every standard quadruple is at most `δ`-distorted), stated without normalization. An embedding `f
-  : ℝ̂ → Ĉ` with `f(∞) = ∞` is *`η`-quasisymmetric*, for a homeomorphism `η : [0, ∞) → [0, ∞)`, if
+- **Quasisymmetry.** For distinct `a, b, c, d ∈ Ĉ` let
+  `[a, b, c, d] = ((a − c)(b − d))/((a − d)(b − c))` be the cross ratio, extended continuously to
+  `∞`. An embedding `f : ℝ̂ → Ĉ` is *`δ`-quasi-Möbius* if
+  `|[f a, f b, f c, f d] − [a, b, c, d]| < δ` whenever `(a, b, c, d) = A(−1, 1, 0, ∞)` for some
+  `A ∈ PSL(2, ℝ)`; this is Kahn–Wright's `(1 + δ)`-quasisymmetry (their §A.7: every standard
+  quadruple is at most `δ`-distorted), stated without normalization. An embedding `f : ℝ̂ → Ĉ` with
+  `f(∞) = ∞` is *`η`-quasisymmetric*, for a homeomorphism `η : [0, ∞) → [0, ∞)`, if
   `|f x − f a| ≤ η(t)|f x − f b|` whenever `x, a, b ∈ ℝ` and `|x − a| ≤ t|x − b|`; a general
   embedding is `η`-quasisymmetric if `m ∘ f` is for a Möbius `m` with `m(f(∞)) = ∞`, which does not
   depend on `m`, the Möbius maps fixing `∞` being similarities. A family `η_δ` *tends to the
-  identity* as `δ → 0` if `η_δ → id` uniformly on compact subsets of `[0, ∞)` and `η_δ(t) ≤ C
-  max(t^{1+τ(δ)}, t^{1/(1+τ(δ))})` with `τ(δ) → 0`; this is the sense in which this roadmap reads
-  the Tukia–Väisälä item of GeometricallyFiniteKleinianGroups §10.4.
-- **Complex length and complex distance.** The complex length of a loxodromic `g` is `λ(g) = ℓ + iθ
-  ∈ ℂ/2πiℤ` of GeometricallyFiniteKleinianGroups §1.4. For oriented geodesics `α, β` of `ℍ³` with a
-  common perpendicular `η`, oriented from `α` to `β`, the *complex distance* `d_η(α, β) ∈ ℂ/2πiℤ`
-  has real part the length of `η` and imaginary part the angle from the parallel transport of `α'`
-  along `η` to `β'`, measured by the right-hand rule about `η` (Kahn–Markovic §2.1). The same
-  notation `d_γ(η₁, η₂)` is used along a geodesic `γ` between two geodesics perpendicular to it.
+  identity* as `δ → 0` if `η_δ → id` uniformly on compact subsets of `[0, ∞)` and
+  `η_δ(t) ≤ C max(t^{1+τ(δ)}, t^{1/(1+τ(δ))})` with `τ(δ) → 0`; this is the sense in which this
+  roadmap reads the Tukia–Väisälä item of GeometricallyFiniteKleinianGroups §10.4.
+- **Complex length and complex distance.** The complex length of a loxodromic `g` is
+  `λ(g) = ℓ + iθ ∈ ℂ/2πiℤ` of GeometricallyFiniteKleinianGroups §1.4. For oriented geodesics `α, β`
+  of `ℍ³` with a common perpendicular `η`, oriented from `α` to `β`, the *complex distance*
+  `d_η(α, β) ∈ ℂ/2πiℤ` has real part the length of `η` and imaginary part the angle from the
+  parallel transport of `α'` along `η` to `β'`, measured by the right-hand rule about `η`
+  (Kahn–Markovic §2.1). The same notation `d_γ(η₁, η₂)` is used along a geodesic `γ` between two
+  geodesics perpendicular to it.
 - **Normalization of `R` and `ε`.** We follow Kahn–Wright §2. A closed geodesic is *`(R, ε)`-good*
   if its complex length is within `2ε` of `2R`; a skew pair of pants is good if its three
   half-lengths are within `ε` of `R` (§2.1); the perfect pants `P_R` has three cuffs of length `2R`.
   Kahn–Markovic's surface subgroup paper and counting paper write `R/2` for the half-length, so
   their `R` is our `2R`; their Ehrenpreis paper uses `R` as here in its §2, though its introduction
-  describes the model pants with cuffs of length `R`. The matching condition is `|foot_γ(σπ) −
-  τ(foot_γ π)| < ε/R` with `τ(v) = v + 1 + iπ` (Kahn–Wright §5.2), equivalently reduced twist-bend
-  `s` within `ε/R` of `1` (§1.3).
+  describes the model pants with cuffs of length `R`. The matching condition is
+  `|foot_γ(σπ) − τ(foot_γ π)| < ε/R` with `τ(v) = v + 1 + iπ` (Kahn–Wright §5.2), equivalently
+  reduced twist-bend `s` within `ε/R` of `1` (§1.3).
 - **Frames.** A *frame* of `ℍ³` is a positively oriented orthonormal frame `(q, w, v)` at a point;
   the frame bundle `F(ℍ³)` is identified with `PSL(2, ℂ)` and the frame flow with right
-  multiplication by `a_t = diag(e^{t/2}, e^{−t/2})`, as
-  in HomogeneousDynamicsOnHyperbolicManifolds §1.4 (frames of `ℍ²` are `PSL(2, ℝ)`). For frames `u,
-  v` the element `u → v ∈ PSL(2, ℂ)` is defined by `u · (u → v) = v`; `d` is a fixed left-invariant
-  Riemannian metric on `PSL(2, ℂ)` and `d(u, v) = d(1, u → v)` (Kahn–Wright §A.3).
+  multiplication by `a_t = diag(e^{t/2}, e^{−t/2})`, as in HomogeneousDynamicsOnHyperbolicManifolds
+  §1.4 (frames of `ℍ²` are `PSL(2, ℝ)`). For frames `u, v` the element `u → v ∈ PSL(2, ℂ)` is
+  defined by `u · (u → v) = v`; `d` is a fixed left-invariant Riemannian metric on `PSL(2, ℂ)` and
+  `d(u, v) = d(1, u → v)` (Kahn–Wright §A.3).
 - **Heights.** For `M` of finite volume, the *height* of a point
   is HomogeneousDynamicsOnHyperbolicManifolds §4.4's `ht` (the depth in a cusp, `0` on the compact
   core); the height of a closed geodesic or a geodesic segment is the maximum height of its points,
@@ -140,23 +142,23 @@ glues such surfaces into prefabricated manifolds to obtain surfaces with a singl
 
 Define the complex distance `d_η(α, β)` of the Conventions and prove: it is well defined in
 `ℂ/2πiℤ`; reversing both `α` and `β` leaves it unchanged, reversing one adds `iπ`; it is invariant
-under `PSL(2, ℂ)`; and for geodesics `α, β, γ` perpendicular to one geodesic `η`, `d_η(α, γ) =
-d_η(α, β) + d_η(β, γ)`. For a closed geodesic `γ` of a hyperbolic 3-manifold with complex length
-`λ(γ)`, define its unit normal bundle `N¹(γ)` (Kahn–Wright §2.1) and prove that it is a torsor for
-`ℂ/(2πiℤ + λ(γ)ℤ)`, the action of `x + iy` moving a normal vector a distance `x` along `γ` by
-parallel transport and rotating it by `y`. For a half-length `hl(γ)` with `2 hl(γ) = λ(γ)` define
-`N¹(√γ) = N¹(γ)/(n ∼ n + hl(γ))`, a torsor for `ℂ/(2πiℤ + hl(γ)ℤ)` (Kahn–Markovic §2.1;
+under `PSL(2, ℂ)`; and for geodesics `α, β, γ` perpendicular to one geodesic `η`,
+`d_η(α, γ) = d_η(α, β) + d_η(β, γ)`. For a closed geodesic `γ` of a hyperbolic 3-manifold with
+complex length `λ(γ)`, define its unit normal bundle `N¹(γ)` (Kahn–Wright §2.1) and prove that it is
+a torsor for `ℂ/(2πiℤ + λ(γ)ℤ)`, the action of `x + iy` moving a normal vector a distance `x` along
+`γ` by parallel transport and rotating it by `y`. For a half-length `hl(γ)` with `2 hl(γ) = λ(γ)`
+define `N¹(√γ) = N¹(γ)/(n ∼ n + hl(γ))`, a torsor for `ℂ/(2πiℤ + hl(γ)ℤ)` (Kahn–Markovic §2.1;
 Kahn–Wright §3.3), with the flat metric of `ℂ` and area `2π · Re hl(γ)`. For an oriented closed
-geodesic `γ`, `N¹(√γ)` and `N¹(√γ⁻¹)` are the same set with opposite torsor structures
-(Kahn–Wright §5.1). Proved here.
+geodesic `γ`, `N¹(√γ)` and `N¹(√γ⁻¹)` are the same set with opposite torsor structures (Kahn–Wright
+§5.1). Proved here.
 
 *Needs:* GeometricallyFiniteKleinianGroups §§1.2, 1.4.
 
 **Checks.**
 
-- With `η` the vertical axis over `0`, `α` the geodesic from `−1` to `1` and `β` its image under `z
-  ↦ e^w z`, the geodesic from `−e^w` to `e^w`, `d_η(α, β) = w`; at `w = iπ`, `β` is `α` reversed, as
-  the orientation rule requires.
+- With `η` the vertical axis over `0`, `α` the geodesic from `−1` to `1` and `β` its image under
+  `z ↦ e^w z`, the geodesic from `−e^w` to `e^w`, `d_η(α, β) = w`; at `w = iπ`, `β` is `α` reversed,
+  as the orientation rule requires.
 - For `γ` the axis of `z ↦ 4z`, `N¹(γ)` is a torus `ℂ/(2πiℤ + (log 4)ℤ)` of area `2π log 4`.
 
 ### 1.2 Skew right-angled hexagons and skew pants
@@ -166,22 +168,23 @@ perpendicular to its neighbours; its complex side lengths are the complex distan
 alternate geodesics along the ones between, the two geodesics adjacent to a side being oriented to
 point towards it when that side's complex length is computed (Kahn–Wright's convention, before their
 Lemma A.27). Prove, with this convention, the complex cosine and sine laws for right-angled
-hexagons, `cosh A = (cosh b cosh c + cosh a)/(sinh b sinh c)` and `sinh A/sinh a = sinh B/sinh b =
-sinh C/sinh c` for the complex side lengths `a, C, b, A, c, B` in cyclic order, and the cosine laws
-for right-angled pentagons, `cosh e = sinh b sinh c = coth a coth d` for side lengths `a, b, c, d,
-e` in cyclic order (Kahn–Wright, Lemmas A.27 and A.28; Fenchel, *Elementary Geometry in Hyperbolic
-Space*, §VI.2). Kahn–Markovic §2 orient the six geodesics consistently around the hexagon and write
-the law as `cosh A = (cosh a − cosh b cosh c)/(sinh b sinh c)`; the two formulas correspond under
-adding `iπ` to `a` and to `A`, and only Kahn–Wright's convention is used below. A *skew pair of
-pants* is a homomorphism `ρ : π₁(P) → PSL(2, ℂ)`, with `π₁(P) = ⟨c₀, c₁, c₂ | c₀c₁c₂ = 1⟩`, sending
-each `c_i` to a loxodromic with axis `γ_i`; its short orthogeodesics `η_i` join `γ_{i−1}` and
-`γ_{i+1}`, its *half-lengths* are `hl(γ_i) = d_{γ_i}(η_{i−1}, η_{i+1})`, and its *feet* at `γ_i` are
-the two unit normals to `γ_i` along `η_{i±1}`, which differ by `hl(γ_i)` and so define one point
+hexagons, `cosh A = (cosh b cosh c + cosh a)/(sinh b sinh c)` and
+`sinh A/sinh a = sinh B/sinh b = sinh C/sinh c` for the complex side lengths `a, C, b, A, c, B` in
+cyclic order, and the cosine laws for right-angled pentagons,
+`cosh e = sinh b sinh c = coth a coth d` for side lengths `a, b, c, d, e` in cyclic order
+(Kahn–Wright, Lemmas A.27 and A.28; Fenchel, *Elementary Geometry in Hyperbolic Space*, §VI.2).
+Kahn–Markovic §2 orient the six geodesics consistently around the hexagon and write the law as
+`cosh A = (cosh a − cosh b cosh c)/(sinh b sinh c)`; the two formulas correspond under adding `iπ`
+to `a` and to `A`, and only Kahn–Wright's convention is used below. A *skew pair of pants* is a
+homomorphism `ρ : π₁(P) → PSL(2, ℂ)`, with `π₁(P) = ⟨c₀, c₁, c₂ | c₀c₁c₂ = 1⟩`, sending each `c_i`
+to a loxodromic with axis `γ_i`; its short orthogeodesics `η_i` join `γ_{i−1}` and `γ_{i+1}`, its
+*half-lengths* are `hl(γ_i) = d_{γ_i}(η_{i−1}, η_{i+1})`, and its *feet* at `γ_i` are the two unit
+normals to `γ_i` along `η_{i±1}`, which differ by `hl(γ_i)` and so define one point
 `foot_{γ_i}(ρ) ∈ N¹(√γ_i)` (Kahn–Markovic §2.1). Prove (Kahn–Markovic §2.1, citing Kourouniotis and
 Tan):
 
-- the two skew hexagons cut out by the `γ_i` and `η_i` have equal complex side lengths, so `2
-  hl(γ_i) = λ(ρ(c_i))` in `ℂ/2πiℤ`;
+- the two skew hexagons cut out by the `γ_i` and `η_i` have equal complex side lengths, so
+  `2 hl(γ_i) = λ(ρ(c_i))` in `ℂ/2πiℤ`;
 - for every `(h₀, h₁, h₂) ∈ (ℂ/2πiℤ)³` with `sinh h_i ≠ 0` there is a skew pair of pants with
   `hl(γ_i) = h_i`, unique up to conjugacy, built by doubling the skew hexagon with alternate sides
   `h_i`; the matrices can be chosen holomorphic in `(h₀, h₁, h₂)`;
@@ -192,10 +195,10 @@ Tan):
 
 **Checks.**
 
-- For the perfect pants (`h_i = R`) the law in Kahn–Wright's convention gives `cosh a = cosh R (1 +
-  cosh R)/sinh² R` for the short orthogeodesics, so `sinh(a/2) = 1/(2 sinh(R/2))` and `a ~
-  2e^{−R/2}`, the order of Kahn–Wright §2.9; a formula with `cos` in place of `cosh` gives no
-  hexagon for large `R`.
+- For the perfect pants (`h_i = R`) the law in Kahn–Wright's convention gives
+  `cosh a = cosh R (1 + cosh R)/sinh² R` for the short orthogeodesics, so
+  `sinh(a/2) = 1/(2 sinh(R/2))` and `a ~ 2e^{−R/2}`, the order of Kahn–Wright §2.9; a formula with
+  `cos` in place of `cosh` gives no hexagon for large `R`.
 - Replacing `h_i` by `h_i + iπ` gives a different skew pants: Kahn–Wright §3.3 find exactly this
   ambiguity as the second component of their parameter set of near-perfect pants.
 
@@ -204,16 +207,16 @@ Tan):
 Let `S` be a closed oriented surface of genus at least `2` with a pants decomposition `𝒞`. A
 homomorphism `ρ : π₁S → PSL(2, ℂ)` is *viable* (Kahn–Markovic, Definition 2.1) if each pair of pants
 of the decomposition gives a skew pair of pants and the two pants at each `C ∈ 𝒞` give it the same
-half-length `hl(C)`. Its *reduced twist-bend* at `C` is `s(C) = foot_γ(Π) − foot_γ(Π′) − iπ ∈
-ℂ/(2πiℤ + hl(C)ℤ)` (Kahn–Markovic §2.1), and `(hl(C), s(C))_{C ∈ 𝒞}` are the *reduced complex
-Fenchel–Nielsen coordinates*. Prove:
+half-length `hl(C)`. Its *reduced twist-bend* at `C` is
+`s(C) = foot_γ(Π) − foot_γ(Π′) − iπ ∈ ℂ/(2πiℤ + hl(C)ℤ)` (Kahn–Markovic §2.1), and
+`(hl(C), s(C))_{C ∈ 𝒞}` are the *reduced complex Fenchel–Nielsen coordinates*. Prove:
 
 - `s(C)` does not depend on which side is called `Π`;
 - *holomorphic families* (Kahn–Markovic §2.2, from Kourouniotis and Tan; *Counting essential
   surfaces*, Proposition 3.1): given a viable `ρ₀` and a choice of lifts of its coordinates to `ℂ`,
   there is a unique family `ρ_{z,w}`, holomorphic in `(z, w) ∈ (ℂ_{Re > 0})^𝒞 × ℂ^𝒞`, of viable
-  representations, normalized at one pants, with `hl(C) = z_C` and `s(C) = w_C`, and `ρ_{z₀,w₀} =
-  ρ₀`;
+  representations, normalized at one pants, with `hl(C) = z_C` and `s(C) = w_C`, and
+  `ρ_{z₀,w₀} = ρ₀`;
 - `ρ_{z,w}` is conjugate into `PSL(2, ℝ)` when `z, w` are real, and is then the holonomy of the
   hyperbolic surface with Fenchel–Nielsen coordinates `(2z_C, w_C)` up to the marking of the cuffs
   (TeichmullerGeometry §7.3; the reduced twist is the arclength twist modulo `hl(C)`).
@@ -231,12 +234,12 @@ Fenchel–Nielsen coordinates*. Prove:
 
 With the frames of the Conventions, prove Kahn–Wright, Lemmas A.8 and A.9 (operator norm and the
 metric `d` on `SL(2, ℂ)` bound each other on bounded sets, and are uniformly comparable for
-differences), and Lemma A.10: for all `ε, D, k` there is `δ` such that frames `u_0, …, u_k`, `v_0,
-…, v_k` with `d(u_i → u_{i+1}, v_i → v_{i+1}) < δ` and `d(u_i → u_{i+1}) < D` satisfy `d(u_0 → u_k,
-v_0 → v_k) < ε`. Define, for a set `X` of frames and `ẽ : X → F(ℍ³)`, *`ε`-bounded distortion to
-distance `D`*: `d(u → v, ẽ(u) → ẽ(v)) < ε` whenever `u, v ∈ X` and `d(u, v) < D` (Kahn–Wright,
-(A.3.1)). For an oriented geodesic `γ` and `v ∈ N¹(γ)`, the *associated frame* is `(q, γ′, v)`
-completed positively, and `F(γ)` is the set of these (Kahn–Wright §A.3). Proved here.
+differences), and Lemma A.10: for all `ε, D, k` there is `δ` such that frames `u_0, …, u_k`,
+`v_0, …, v_k` with `d(u_i → u_{i+1}, v_i → v_{i+1}) < δ` and `d(u_i → u_{i+1}) < D` satisfy
+`d(u_0 → u_k, v_0 → v_k) < ε`. Define, for a set `X` of frames and `ẽ : X → F(ℍ³)`, *`ε`-bounded
+distortion to distance `D`*: `d(u → v, ẽ(u) → ẽ(v)) < ε` whenever `u, v ∈ X` and `d(u, v) < D`
+(Kahn–Wright, (A.3.1)). For an oriented geodesic `γ` and `v ∈ N¹(γ)`, the *associated frame* is
+`(q, γ′, v)` completed positively, and `F(γ)` is the set of these (Kahn–Wright §A.3). Proved here.
 
 *Needs:* §1.1; HomogeneousDynamicsOnHyperbolicManifolds §1.4; Mathlib `Matrix.SpecialLinearGroup`.
 
@@ -287,8 +290,8 @@ theorem.
   `R + 2` boundary curves has `χ = 2 − (R + 2) = −R`. Kahn–Wright §2.6 calls the cover of degree
   `2R`; with degree `2R` the cuff of length `2R` would have `2R` lifts, not the `R` inner cuffs of
   the construction, so the degree is `R`.
-- Index: the fundamental group of a perfect surface of genus `g` acts freely on the tiles with `2g −
-  2` orbits, so its index in `Γ_R` is `(2g − 2)` times the order of the tile stabilizer.
+- Index: the fundamental group of a perfect surface of genus `g` acts freely on the tiles with
+  `2g − 2` orbits, so its index in `Γ_R` is `(2g − 2)` times the order of the tile stabilizer.
 
 ### Dependencies
 
@@ -327,13 +330,14 @@ its foot (§1.2), and `foot_{γ⁻¹}(π⁻¹) = foot_γ(π)` under the identifi
 For a closed geodesic `γ` with `λ(γ) = b + iθ`, a *slow and constant turning normal field* is a
 section of `N¹(γ)` of constant slope `(θ + 2πk)/b` with `|θ + 2πk| < π` (Kahn–Wright §2.9). A
 hamster wheel component `f : H_R → M` with rims `γ_l, γ_r` and rungs `λ_i` is *`(R, ε)`-good* if
-there are slow and constant turning fields `v_l, v_r` with, for every `i`, `|d_{λ_i}(γ_l, γ_r) − (R
-− 2 log sinh 1)| < ε/R`, `|η_{il} − v_l| < ε/R` and `|d_{γ_l}(η_{il}, η_{(i+1)l}) − 2| < ε/R`, and
-likewise on the right (Kahn–Wright, (2.9.1)–(2.9.3)). Define the formal feet of each inner cuff `γ`
-(Kahn–Wright §2.9) whenever the feet `α_±` on `γ` of the short orthogeodesics to the adjacent inner
-cuffs satisfy `|α_+ − α_− − R| < 1`: they are the unique `α′_±` with `α′_+ − α_+ = α′_− − α_−` of
-modulus less than `1` and `α′_+ − α′_− = hl(γ)`. For a good pants the formal feet are the feet, and
-its slow and constant turning field is the one through them (Kahn–Wright §2.10). Proved here.
+there are slow and constant turning fields `v_l, v_r` with, for every `i`,
+`|d_{λ_i}(γ_l, γ_r) − (R − 2 log sinh 1)| < ε/R`, `|η_{il} − v_l| < ε/R` and
+`|d_{γ_l}(η_{il}, η_{(i+1)l}) − 2| < ε/R`, and likewise on the right (Kahn–Wright, (2.9.1)–(2.9.3)).
+Define the formal feet of each inner cuff `γ` (Kahn–Wright §2.9) whenever the feet `α_±` on `γ` of
+the short orthogeodesics to the adjacent inner cuffs satisfy `|α_+ − α_− − R| < 1`: they are the
+unique `α′_±` with `α′_+ − α_+ = α′_− − α_−` of modulus less than `1` and `α′_+ − α′_− = hl(γ)`. For
+a good pants the formal feet are the feet, and its slow and constant turning field is the one
+through them (Kahn–Wright §2.10). Proved here.
 
 *Needs:* §§1.5, 2.1.
 
@@ -355,16 +359,17 @@ its slow and constant turning field is the one through them (Kahn–Wright §2.1
 
 Define, for a multiset `F = {f_i : Q_i → M}` of components and a fixed-point-free involution `τ` of
 the multiset of their boundary curves pairing curves with the same image geodesic, the *assembly*
-`F/τ`, its surface `S_A`, its map `f_A : S_A → M` and, for `S_A` connected, its representation `ρ_A
-: π₁(S_A) → Γ`; *incomplete* assemblies; *oriented* components and assemblies, with `τ` reversing
-orientation (Kahn–Wright §§2.3–2.4). Prove:
+`F/τ`, its surface `S_A`, its map `f_A : S_A → M` and, for `S_A` connected, its representation
+`ρ_A : π₁(S_A) → Γ`; *incomplete* assemblies; *oriented* components and assemblies, with `τ`
+reversing orientation (Kahn–Wright §§2.3–2.4). Prove:
 
 - an orientation-reversing `τ` exists iff `∂F = 0`, where `∂F` counts, for each oriented geodesic
   `γ`, boundary curves mapping to `γ` minus those mapping to `γ⁻¹` (Kahn–Wright §2.4);
-- *the doubling trick* (Kahn–Wright §2.5): for orientable components with bijections `σ_γ : F(γ) →
-  F(γ)` of the boundary curves at each `γ`, the involution `τ(α₊) = σ(α)₋`, `τ(α₋) = σ⁻¹(α)₊` on two
-  oppositely oriented copies gives a closed oriented assembly containing each component in both
-  orientations; the same for a family of oriented partial assemblies and their reverses;
+- *the doubling trick* (Kahn–Wright §2.5): for orientable components with bijections
+  `σ_γ : F(γ) → F(γ)` of the boundary curves at each `γ`, the involution `τ(α₊) = σ(α)₋`,
+  `τ(α₋) = σ⁻¹(α)₊` on two oppositely oriented copies gives a closed oriented assembly containing
+  each component in both orientations; the same for a family of oriented partial assemblies and
+  their reverses;
 - an assembly of `2g − 2` pants and no hamster wheels has `S_A` of genus `g` when connected; in
   general `χ(S_A) = Σ χ(Q_i)`.
 
@@ -418,12 +423,12 @@ lifted cuffs and orthogeodesics in `ℍ³`.
 ### 3.1 An estimate for products of matrices
 
 Let `X = (0 1; 1 0)/2`, `X(t) = exp(tX)` (translation by `t` along the geodesic from `−1` to `1`),
-`θ(s) = exp(s (0 −1; 1 0)/2)` and `Y(t) = θ(π/2) X(t) θ(−π/2)`, one-parameter subgroups of `SL(2,
-ℂ)` for complex `t`, with the operator norm on `2 × 2` matrices. Prove Kahn–Wright, Theorem A.1,
-with Lemmas A.2–A.7 (their §A.2): let `(a_i), (b_i), (a′_i), (b′_i)`, `1 ≤ i ≤ n`, be complex
+`θ(s) = exp(s (0 −1; 1 0)/2)` and `Y(t) = θ(π/2) X(t) θ(−π/2)`, one-parameter subgroups of
+`SL(2, ℂ)` for complex `t`, with the operator norm on `2 × 2` matrices. Prove Kahn–Wright, Theorem
+A.1, with Lemmas A.2–A.7 (their §A.2): let `(a_i), (b_i), (a′_i), (b′_i)`, `1 ≤ i ≤ n`, be complex
 numbers and `A, B, ε > 0` with `ε < min(1/A, 1/e)`, `Σ_i |a_i| e^{|b_i|} ≤ B`, and for every `i`:
-`2|a_i| e^{|b_i| + 1} ≤ A`, `|b_i − b′_i| < ε` and `|a_i − a′_i| < ε|a_i|`. Then `‖Π_i Y(b_i) X(a_i)
-Y(−b_i) − Π_i Y(b′_i) X(a′_i) Y(−b′_i)‖ ≤ 12 e^{A + 2B} B ε`.
+`2|a_i| e^{|b_i| + 1} ≤ A`, `|b_i − b′_i| < ε` and `|a_i − a′_i| < ε|a_i|`. Then
+`‖Π_i Y(b_i) X(a_i) Y(−b_i) − Π_i Y(b′_i) X(a′_i) Y(−b′_i)‖ ≤ 12 e^{A + 2B} B ε`.
 
 *Needs:* §1.4; Mathlib `Matrix.exp`.
 
@@ -447,18 +452,18 @@ consecutive geodesics as `X(u_i)Y(v_i)` and apply §3.1.
 
 ### 3.3 Hamster wheel geometry and compliance
 
-Prove Kahn–Wright, Theorem A.25 (§A.9): there are universal `C, R₀, ε₀` such that every `(R,
-ε)`-good hamster wheel with `R > R₀`, `ε < ε₀` has short orthogeodesics within relative error `Cε`
-of the perfect ones, medium orthogeodesics within `Cε`, feet of short orthogeodesics within `Cε/R`
-of formal feet, feet of medium orthogeodesics on the outer cuffs within `Cε` of the slow and
+Prove Kahn–Wright, Theorem A.25 (§A.9): there are universal `C, R₀, ε₀` such that every
+`(R, ε)`-good hamster wheel with `R > R₀`, `ε < ε₀` has short orthogeodesics within relative error
+`Cε` of the perfect ones, medium orthogeodesics within `Cε`, feet of short orthogeodesics within
+`Cε/R` of formal feet, feet of medium orthogeodesics on the outer cuffs within `Cε` of the slow and
 constant turning fields, and complex distances between short or medium orthogeodesics along a cuff
 within `Cε` of the perfect ones; route through the hexagon and pentagon laws of §1.2. In particular
 the formal feet of every good hamster wheel are defined (§2.2). Then define `ε`-compliant components
 and `M, ε`-compliant maps `e : ∂_F Q̂ → ∂_F Q` from the boundary frames of the perfect model
 (Kahn–Wright §A.5) and prove Lemma A.15 (every `ε`-good component is `Cε`-compliant; for pants this
-is Kahn–Markovic, equation (8)), Theorem A.16 (for all `M` there are `K, R₀` such that every `(R,
-ε)`-good component has an `M, Kε`-compliant map from its perfect model) and Theorem A.17 (the same
-for assemblies, gluing the perfect models with shift `1` at formal feet).
+is Kahn–Markovic, equation (8)), Theorem A.16 (for all `M` there are `K, R₀` such that every
+`(R, ε)`-good component has an `M, Kε`-compliant map from its perfect model) and Theorem A.17 (the
+same for assemblies, gluing the perfect models with shift `1` at formal feet).
 
 *Needs:* §§1.2, 1.5, 2.4, 3.2.
 
@@ -498,28 +503,29 @@ Prove Kahn–Wright, Theorems A.19–A.22 (their §§A.7–A.8), in the followin
   to distance `B`, then `e` (through base points) is a `K`-quasi-isometric embedding `ℍ² ⊇ U → ℍ³`
   and extends to a `δ`-quasi-Möbius embedding `ê : ℝ̂ → Ĉ`. Route: Kahn–Wright's, with `B = 2A + 1`
   and Lemma A.10 (§1.4) for chains of frames, Theorem A.20 for the quasi-isometric embedding,
-  Theorem A.21 for `ê`, and compactness for `ê`: normalize by `PSL(2, ℝ)` on the source and `PSL(2,
-  ℂ)` on the target so that the quadruple is `(−1, 1, 0, ∞)` and `ê` fixes `−1, 1, ∞`; a sequence of
-  maps with `1/n`-bounded distortion, so normalized, converges on compact sets to the restriction of
-  an isometry `ℍ² → ℍ³`, whose boundary map is Möbius and fixes `−1, 1, ∞`, hence `0`, and Theorem
-  A.21 passes this to the boundary maps.
+  Theorem A.21 for `ê`, and compactness for `ê`: normalize by `PSL(2, ℝ)` on the source and
+  `PSL(2, ℂ)` on the target so that the quadruple is `(−1, 1, 0, ∞)` and `ê` fixes `−1, 1, ∞`; a
+  sequence of maps with `1/n`-bounded distortion, so normalized, converges on compact sets to the
+  restriction of an isometry `ℍ² → ℍ³`, whose boundary map is Möbius and fixes `−1, 1, ∞`, hence
+  `0`, and Theorem A.21 passes this to the boundary maps.
 - *Quasisymmetry*: there are a homeomorphism `η₀` and, for every `δ > 0`, a homeomorphism `η_δ` with
   `η_δ` tending to the identity (Conventions), such that the `ê` of Theorem A.19 is
   `η_δ`-quasisymmetric. Proved here. Route: apply the compactness argument of Theorem A.19 to a
-  compact set `𝒦` of quadruples of distinct points of `ℝ̂` in place of the single quadruple `(−1, 1,
-  0, ∞)`: for every compact `𝒦` and `τ > 0` there is `ε` such that `|[ê q] − [q]| < τ` for every `q
-  ∈ A𝒦`, `A ∈ PSL(2, ℝ)`. With `ê(∞) = ∞` the ratio `|ê x − ê a|/|ê x − ê b|` is `|[ê x, ∞, ê a, ê
-  b]|`, the cross ratio of the image of the quadruple `(x, ∞, a, b)`. When `a` and `b` lie on
-  opposite sides of `x` and `|x − a|/|x − b| ∈ [1/T, T]`, these quadruples lie in `PSL(2, ℝ)·𝒦_T`
-  for a compact `𝒦_T` (normalize `x = 0`, `b = 1`; then `a ∈ [−T, −1/T]`). When they lie on the same
-  side, which includes the degenerate configurations with `a` close to `b`, insert the point `c = 2x
-  − b` on the other side, with `|x − c| = |x − b|`, and write the ratio as the quotient of the
-  ratios for `(x, a, c)` and `(x, b, c)`, two opposite-side configurations with ratios in `[1/T, T]`
-  and equal to `1`. This gives `η_δ → id` uniformly on compact sets. For the power bound, take `T =
-  2`: if `|x − a| = t|x − b|` with `t ≥ 2`, the points `x_k = x + 2^k (b − x)`, `0 ≤ k ≤ ⌊log₂ t⌋`,
-  followed by `a`, have consecutive ratios in `[1/2, 2]` (with the auxiliary point when `a` lies on
-  the other side of `x`), each distorted by a factor at most `1 + τ`, so `|ê x − ê a|/|ê x − ê b| ≤
-  (1 + τ)^{log₂ t + 1} 2t ≤ C t^{1 + τ′}`; symmetrically for `t ≤ 1/2`.
+  compact set `𝒦` of quadruples of distinct points of `ℝ̂` in place of the single quadruple
+  `(−1, 1, 0, ∞)`: for every compact `𝒦` and `τ > 0` there is `ε` such that `|[ê q] − [q]| < τ` for
+  every `q ∈ A𝒦`, `A ∈ PSL(2, ℝ)`. With `ê(∞) = ∞` the ratio `|ê x − ê a|/|ê x − ê b|` is
+  `|[ê x, ∞, ê a, ê b]|`, the cross ratio of the image of the quadruple `(x, ∞, a, b)`. When `a` and
+  `b` lie on opposite sides of `x` and `|x − a|/|x − b| ∈ [1/T, T]`, these quadruples lie in
+  `PSL(2, ℝ)·𝒦_T` for a compact `𝒦_T` (normalize `x = 0`, `b = 1`; then `a ∈ [−T, −1/T]`). When they
+  lie on the same side, which includes the degenerate configurations with `a` close to `b`, insert
+  the point `c = 2x − b` on the other side, with `|x − c| = |x − b|`, and write the ratio as the
+  quotient of the ratios for `(x, a, c)` and `(x, b, c)`, two opposite-side configurations with
+  ratios in `[1/T, T]` and equal to `1`. This gives `η_δ → id` uniformly on compact sets. For the
+  power bound, take `T = 2`: if `|x − a| = t|x − b|` with `t ≥ 2`, the points
+  `x_k = x + 2^k (b − x)`, `0 ≤ k ≤ ⌊log₂ t⌋`, followed by `a`, have consecutive ratios in
+  `[1/2, 2]` (with the auxiliary point when `a` lies on the other side of `x`), each distorted by a
+  factor at most `1 + τ`, so `|ê x − ê a|/|ê x − ê b| ≤ (1 + τ)^{log₂ t + 1} 2t ≤ C t^{1 + τ′}`;
+  symmetrically for `t ≤ 1/2`.
 - *Theorem A.22*: there is `R₀` such that for every `δ > 0` there is `ε > 0` such that for `R > R₀`
   every `(R, ε)`-good representation has a perfect model `Â` and a comparison `e : ∂_F Â → ∂_F A`,
   equivariant for the deck groups and `ρ`, whose boundary map `ê` is `δ`-quasi-Möbius and
@@ -547,9 +553,9 @@ as in §3.5. Prove:
 
 - `ρ` is faithful: if `ρ(g) = 1` then `f ∘ g = f`, so `g` fixes `ℝ̂` pointwise and `g = 1`;
 - `ρ(G)` is discrete and convex cocompact with `Λ(ρG) = f(ℝ̂)`: the orbit map of `ρ(G)` is at
-  bounded distance from `e` on an orbit of `G` in `U`, so it is a quasi-isometric embedding,
-  and GeometricallyFiniteKleinianGroups §5.1, (5) ⇒ (1), applies (discreteness: elements `ρ(g_n) →
-  1` with `g_n → ∞` would move a base point boundedly, contradicting the quasi-isometric embedding);
+  bounded distance from `e` on an orbit of `G` in `U`, so it is a quasi-isometric embedding, and
+  GeometricallyFiniteKleinianGroups §5.1, (5) ⇒ (1), applies (discreteness: elements `ρ(g_n) → 1`
+  with `g_n → ∞` would move a base point boundedly, contradicting the quasi-isometric embedding);
   the boundary extension of the orbit map is `f` (GromovHyperbolicGroups §4.3);
 - `ρ(G)` is quasi-Fuchsian: it is finitely generated and `Λ(ρG) = f(ℝ̂)` is a Jordan curve; each
   `ρ(g)` acts on it as `f ∘ g ∘ f⁻¹`, and `g` preserves the orientation of `ℝ̂`, so the
@@ -606,16 +612,16 @@ extension, their Theorem A.23, in place of §3.6's last item).
 Prove the form of Kahn–Markovic, Theorems 1.3 and 2.1, that Kahn–Wright, Remark 2.3, suggests: there
 are universal `K₀, ε₀, R₀` such that for `ε < ε₀` and `R > R₀`, every viable `ρ : π₁S → PSL(2, ℂ)`
 of a closed surface with a pants decomposition and `|hl(C) − R| < ε`, `|s(C) − 1| < ε/R` for all `C`
-is faithful and conjugate to the perfect representation with the same pants decomposition by a `(1 +
-K₀ε)`-quasiconformal map of `Ĉ`. Route: apply §3.7 with `K = 2` to obtain `ε₀`; let `ζ_C = (hl(C) −
-R)/ε`, `η_C = R(s(C) − 1)/ε`, of modulus less than `1`, and consider the holomorphic family `ρ_t`
-of §1.3 with `hl(C)(t) = R + t ε₀ ζ_C`, `s(C)(t) = 1 + t ε₀ η_C / R`, `t ∈ 𝔻`, as at the end of
-Kahn–Markovic §2 (their Definition 2.2). Every `ρ_t` is `(R, ε₀)`-good, so faithful with discrete
-image by §3.7; `ρ_0` is perfect, hence Fuchsian; so GeometricallyFiniteKleinianGroups §9.2's
-holomorphic families give `K(ρ_t) ≤ (1 + |t|)/(1 − |t|)`, and `ρ = ρ_{ε/ε₀}`. For real data the
-conjugacy preserves `ℝ̂` and the upper half-plane, and descends to a `(1 + K₀ε)`-quasiconformal map
-between the surfaces (Kahn–Markovic's Ehrenpreis paper, Theorem 2.1, in the form `K = (b + ε)/(b −
-ε)`).
+is faithful and conjugate to the perfect representation with the same pants decomposition by a
+`(1 + K₀ε)`-quasiconformal map of `Ĉ`. Route: apply §3.7 with `K = 2` to obtain `ε₀`; let
+`ζ_C = (hl(C) − R)/ε`, `η_C = R(s(C) − 1)/ε`, of modulus less than `1`, and consider the holomorphic
+family `ρ_t` of §1.3 with `hl(C)(t) = R + t ε₀ ζ_C`, `s(C)(t) = 1 + t ε₀ η_C / R`, `t ∈ 𝔻`, as at
+the end of Kahn–Markovic §2 (their Definition 2.2). Every `ρ_t` is `(R, ε₀)`-good, so faithful with
+discrete image by §3.7; `ρ_0` is perfect, hence Fuchsian; so GeometricallyFiniteKleinianGroups
+§9.2's holomorphic families give `K(ρ_t) ≤ (1 + |t|)/(1 − |t|)`, and `ρ = ρ_{ε/ε₀}`. For real data
+the conjugacy preserves `ℝ̂` and the upper half-plane, and descends to a `(1 + K₀ε)`-quasiconformal
+map between the surfaces (Kahn–Markovic's Ehrenpreis paper, Theorem 2.1, in the form
+`K = (b + ε)/(b − ε)`).
 
 *Needs:* §§1.3, 3.7; GeometricallyFiniteKleinianGroups §9.2.
 
@@ -662,9 +668,9 @@ Throughout, `M = ℍ³/Γ` with `Γ` a torsion-free lattice.
 The counts of good curves are HomogeneousDynamicsOnHyperbolicManifolds §7.7, with §7.6 (ii): the
 number of `(R, ε)`-good closed geodesics satisfies `#Γ_{ε,R} ≍ e^{4R}/R`, with constants depending
 on `ε` and `M`, and the fraction of them reaching height `h` is at most `C(Γ, ε) R e^{−2h}` for `R`
-large and `h ≥ 0` (Kahn–Wright, Lemma 3.1, and (3.1.1) there, which states `#Γ_{ε,R} ~ c_ε ε²
-e^{4R}/R`; only `≍` is used below). Write `|Γ| = ε² e^{4R}/R`. This section states these for use
-below and proves nothing new.
+large and `h ≥ 0` (Kahn–Wright, Lemma 3.1, and (3.1.1) there, which states
+`#Γ_{ε,R} ~ c_ε ε² e^{4R}/R`; only `≍` is used below). Write `|Γ| = ε² e^{4R}/R`. This section
+states these for use below and proves nothing new.
 
 *Needs:* HomogeneousDynamicsOnHyperbolicManifolds §§7.6, 7.7.
 
@@ -684,9 +690,9 @@ hexagon law of §1.2. For an oriented closed geodesic `γ`, an oriented *third c
 connection from `γ` to itself in the sense of HomogeneousDynamicsOnHyperbolicManifolds §7.5) with
 invariants `I(α) = (n₀, n₁, w) ∈ I(γ)` determines a pants with cuff `γ`, and every unoriented pants
 with cuff `γ` arises from exactly two oriented third connections. Define `I_{ε,R}(γ) ⊆ I(γ)`, the
-component of the set where both new cuffs are `(R, ε)`-good that corresponds to good pants, and `π :
-I_{ε,R}(γ) → N¹(√γ)`, `π(n₀, n₁, w) = (n₀ + n₁)/2`, and prove that `u = π ∘ I` sends a pants to its
-foot at `γ`. Proved here.
+component of the set where both new cuffs are `(R, ε)`-good that corresponds to good pants, and
+`π : I_{ε,R}(γ) → N¹(√γ)`, `π(n₀, n₁, w) = (n₀ + n₁)/2`, and prove that `u = π ∘ I` sends a pants to
+its foot at `γ`. Proved here.
 
 *Needs:* §§1.2, 2.1; HomogeneousDynamicsOnHyperbolicManifolds §7.5.
 
@@ -700,18 +706,18 @@ foot at `γ`. Proved here.
 Prove Kahn–Wright, Theorem 3.3: there are `q, s > 0` depending on `Γ` such that for every `ε > 0`,
 for `R` large, every `(R, ε)`-good curve `γ` of height at most `sR` and every `B ⊆ N¹(√γ)`,
 
-`(1 − δ) Area(N_{−δ}(B)) ≤ #{π ∈ Π_{ε,R}(γ) : foot_γ(π) ∈ B} / (C_count(ε) ε⁴ e^{4R − Re
-λ(γ)}/vol(M)) ≤ (1 + δ) Area(N_δ(B))`,
+`(1 − δ) Area(N_{−δ}(B)) ≤ #{π ∈ Π_{ε,R}(γ) : foot_γ(π) ∈ B} / (C_count(ε) ε⁴ e^{4R − Re λ(γ)}/vol(M)) ≤ (1 + δ) Area(N_δ(B))`,
 
 with `δ = e^{−qR}`, `N_{±δ}` the outer and inner `δ`-neighbourhoods, `Area` the flat area of §1.1,
-and `C_count(ε) > 0` depending only on `ε`. Route: Kahn–Wright's,
-from HomogeneousDynamicsOnHyperbolicManifolds §7.5 applied to `A = π⁻¹(B) ∩ I_{ε,R}(γ)` through the
+and `C_count(ε) > 0` depending only on `ε`. Route: Kahn–Wright's, from
+HomogeneousDynamicsOnHyperbolicManifolds §7.5 applied to `A = π⁻¹(B) ∩ I_{ε,R}(γ)` through the
 two-to-one locally measure-preserving map `(n₀, n₁, w) ↦ ((n₀ + n₁)/2, n₁ − n₀, w)` and the volume
-of the parameter diamond. Prove Corollary 3.4: for bounded `B` at least `(1 − δ) Area(N_{−δ}(B))
-e^{2R} ε⁴/C − C(Γ) R e^{2R − 2h}` of these pants have a third connection without an intermediate
-cusp excursion of height at least `h`, from HomogeneousDynamicsOnHyperbolicManifolds §7.6 (iii).
-Deduce that each good curve of height at most `sR` lies on `≍ ε⁴ R e^{2R}` good pants, and `#Π_{ε,R}
-≍ ε⁶ e^{6R}`, written `|Π|` (Kahn–Wright §5.1).
+of the parameter diamond. Prove Corollary 3.4: for bounded `B` at least
+`(1 − δ) Area(N_{−δ}(B)) e^{2R} ε⁴/C − C(Γ) R e^{2R − 2h}` of these pants have a third connection
+without an intermediate cusp excursion of height at least `h`, from
+HomogeneousDynamicsOnHyperbolicManifolds §7.6 (iii). Deduce that each good curve of height at most
+`sR` lies on `≍ ε⁴ R e^{2R}` good pants, and `#Π_{ε,R} ≍ ε⁶ e^{6R}`, written `|Π|` (Kahn–Wright
+§5.1).
 
 *Needs:* §§4.1, 4.2; HomogeneousDynamicsOnHyperbolicManifolds §§7.5, 7.6.
 
@@ -728,11 +734,11 @@ Deduce that each good curve of height at most `sR` lies on `≍ ε⁴ R e^{2R}` 
 
 Prove the following; the arguments are proved here, not taken from a source.
 
-- *closing*: there are `δ₀, C` such that if `g ∈ PSL(2, ℂ)`, `x` is a frame, `t ≥ 1` and `d(x⁻¹ g x,
-  a_t) < δ ≤ δ₀`, then `g` is loxodromic with `|λ(g) − t| < Cδ` in `ℂ/2πiℤ`, and its axis passes
-  within `Cδ` of the base point of `x` with direction within `Cδ` of the first vector of `x`. Route:
-  the eigenvalues and eigenvectors of a matrix near `a_t` move by `O(δ)`, uniformly for `t ≥ 1`
-  since the eigenvalue gap of `a_t` grows;
+- *closing*: there are `δ₀, C` such that if `g ∈ PSL(2, ℂ)`, `x` is a frame, `t ≥ 1` and
+  `d(x⁻¹ g x, a_t) < δ ≤ δ₀`, then `g` is loxodromic with `|λ(g) − t| < Cδ` in `ℂ/2πiℤ`, and its
+  axis passes within `Cδ` of the base point of `x` with direction within `Cδ` of the first vector of
+  `x`. Route: the eigenvalues and eigenvectors of a matrix near `a_t` move by `O(δ)`, uniformly for
+  `t ≥ 1` since the eigenvalue gap of `a_t` grows;
 - *good curves through a frame*: for every compact set `Q` of frames of `M` and all `δ, ε > 0`, for
   `R` large and every frame `x` over `Q`, there is an `(R, ε)`-good closed geodesic of height at
   most `log R` passing within `δ` of the base point of `x` with direction within `δ` of its first
@@ -768,8 +774,8 @@ Layer 4 uses Layers 1 and 2 and HomogeneousDynamicsOnHyperbolicManifolds §§7.1
 Define `δ`-equivalence of finite Borel measures of equal mass on a metric space (`μ(A) ≤ ν(N_δ A)`
 for all Borel `A`; Kahn–Markovic, Definition 3.5) and prove its symmetry and Propositions 3.1 and
 3.2 there. Prove Kahn–Markovic, Theorem 3.2: if `f : A → X`, `g : B → X` are maps from finite sets
-of equal size whose push-forwards of counting measure are `δ`-equivalent, there is a bijection `h :
-A → B` with `d(g(h a), f(a)) ≤ δ`. Route: Mathlib's Hall theorem
+of equal size whose push-forwards of counting measure are `δ`-equivalent, there is a bijection
+`h : A → B` with `d(g(h a), f(a)) ≤ δ`. Route: Mathlib's Hall theorem
 `Finset.all_card_le_biUnion_card_iff_exists_injective` applied to the relation `d(f a, g b) ≤ δ`, an
 injection between sets of equal size being a bijection. AmenableGroups §8.2 applies the same Mathlib
 theorem to groups; this roadmap applies it directly.
@@ -800,8 +806,8 @@ distance from `A`); GeometricMeasureTheory §2.4 (its weighted form, for Riemann
 
 **Checks.**
 
-- On the torus `ℂ/(2πiℤ + Rℤ)` with `R > 2π` the band `{0 < Re z < R/2}` has `|∂A|/|A| = 2 · 2π/(πR)
-  = 4/R`, the value of Corollary 5.5 at `ε = 0`.
+- On the torus `ℂ/(2πiℤ + Rℤ)` with `R > 2π` the band `{0 < Re z < R/2}` has
+  `|∂A|/|A| = 2 · 2π/(πR) = 4/R`, the value of Corollary 5.5 at `ε = 0`.
 - A disc of radius `r` has `|∂A|/|A| = 2/r`, larger than `4/R` while `πr² ≤ πR`.
 
 ### 5.3 Matching pants around a good curve
@@ -810,9 +816,9 @@ Prove Kahn–Wright, Theorem 5.7: if `η ≥ 8Rδ` and `γ` has height less than
 then for every translation `τ` of `N¹(√γ)` there is a bijection `σ : Π_{ε,R}(γ) → Π_{ε,R}(γ)` with
 `|foot_γ(σπ) − τ(foot_γ π)| ≤ η`. Route: Hall's condition `#N_η(A) ≥ #τ(A)` from §4.3 and §5.2,
 applied to `A` or to the complement of `N_η(A)`. Deduce Theorem 5.1 (for all `W, ε`, for `R` large
-and `γ` of height at most `W log R`, a permutation with error less than `ε/R` for `τ(v) = v + 1 +
-iπ`) and Theorem 5.2 (the same for `Π_{ε,R}(γ)` augmented by a rational combination `A′` of good
-components or assemblies of total size less than `C′(ε, M) R⁻³ |Π|/|Γ|`, after clearing
+and `γ` of height at most `W log R`, a permutation with error less than `ε/R` for
+`τ(v) = v + 1 + iπ`) and Theorem 5.2 (the same for `Π_{ε,R}(γ)` augmented by a rational combination
+`A′` of good components or assemblies of total size less than `C′(ε, M) R⁻³ |Π|/|Γ|`, after clearing
 denominators), with feet of hamster wheels replaced by values of their slow and constant turning
 fields.
 
@@ -828,17 +834,17 @@ fields.
 
 Let `Γ` be a lattice without parabolic elements. Prove, for every `K > 1`, that `Γ` contains a
 `K`-quasi-Fuchsian surface subgroup (Kahn–Markovic, Theorem 1.1), and so a closed surface `S` with a
-`π₁`-injective map `S → M` (Theorem 1.2); for `ε` small and `R` large it is the image of an `(R,
-ε)`-good assembly of pants, and its quasiconformal constant is at most `1 + K₀ε` (§3.8,
+`π₁`-injective map `S → M` (Theorem 1.2); for `ε` small and `R` large it is the image of an
+`(R, ε)`-good assembly of pants, and its quasiconformal constant is at most `1 + K₀ε` (§3.8,
 Kahn–Markovic, Theorem 1.3). Route, for torsion-free `Γ`: take all of `Π_{ε,R}`, nonempty by §4.3;
-at each good curve `γ` choose the permutation of §5.3 (every height is `0`); the doubling
-trick (§2.3) gives a closed `(R, ε)`-good assembly, and a component of it is `K`-quasi-Fuchsian
-by §3.7. This is the content of Kahn–Markovic, Theorem 3.1, with Kahn–Wright's matching in place of
-their §3. For `Γ` with torsion, pass to a torsion-free normal subgroup of finite index (Selberg's
-lemma, BallQuotientsAndComplexHyperbolicLattices §6.3, for `Γ`, finitely generated
-by HomogeneousDynamicsOnHyperbolicManifolds §1.5 and linear through the isomorphism `ι₃ : PSL(2, ℂ)
-≃* SO₀(3, 1) ≤ GL(4, ℝ)` of HomogeneousDynamicsOnHyperbolicManifolds §1.4), which is again a lattice
-without parabolics; a surface subgroup of it is one of `Γ`. Lean:
+at each good curve `γ` choose the permutation of §5.3 (every height is `0`); the doubling trick
+(§2.3) gives a closed `(R, ε)`-good assembly, and a component of it is `K`-quasi-Fuchsian by §3.7.
+This is the content of Kahn–Markovic, Theorem 3.1, with Kahn–Wright's matching in place of their §3.
+For `Γ` with torsion, pass to a torsion-free normal subgroup of finite index (Selberg's lemma,
+BallQuotientsAndComplexHyperbolicLattices §6.3, for `Γ`, finitely generated by
+HomogeneousDynamicsOnHyperbolicManifolds §1.5 and linear through the isomorphism
+`ι₃ : PSL(2, ℂ) ≃* SO₀(3, 1) ≤ GL(4, ℝ)` of HomogeneousDynamicsOnHyperbolicManifolds §1.4), which is
+again a lattice without parabolics; a surface subgroup of it is one of `Γ`. Lean:
 `exists_isQuasiFuchsianSurfaceSubgroup` (with §6.5).
 
 *Needs:* §§3.7, 3.8, 4.3,
@@ -849,8 +855,8 @@ without parabolics; a surface subgroup of it is one of `Γ`. Lean:
 
 - The genus is at least `2` (§3.7), so `ℤ²` subgroups, which closed `M` does not have, are never
   produced.
-- For `M` containing a closed totally geodesic surface the theorem is trivial for that `M`, with `K
-  = 1`; the content is that every `M`, arithmetic or not, has such surfaces for all `K > 1`.
+- For `M` containing a closed totally geodesic surface the theorem is trivial for that `M`, with
+  `K = 1`; the content is that every `M`, arithmetic or not, has such surfaces for all `K > 1`.
 
 ### Dependencies
 
@@ -865,16 +871,16 @@ the constants of §4.3.
 
 ### 6.1 Good hamster wheels in `M`
 
-Prove Kahn–Wright, Lemma 3.5 (for closed geodesics `γ_l, γ_r` of height at most `sR` and normals `p,
-q`, the rung candidates with feet within `ε/(10R)` of `p, q`, complex length within `ε/(10R)` of `R
-− 2 log sinh 1`, and no intermediate cusp excursion above `h ≥ 4 log R`, number at least a constant
-times `R⁻⁶ e^{2R}`), Corollary 3.6 (the same with `3R` in place of `10R` and initial excursions at
-most `log R + C(ε, M)` above the endpoint; route through Kahn–Wright, Remark 3.7: a geodesic bent
-away from the cusp by angle `θ` rises `−log sin θ` above its start), and Theorem 3.8: for a good
-curve `γ₀` of height less than `sR` with a slow and constant turning field there is a good hamster
-wheel with `γ₀` as an outer cuff whose other outer cuff has height at most `log R` and whose rungs
-satisfy Kahn–Wright's three excursion bounds. Route: §4.1 for the other outer cuff, §4.3's
-source HomogeneousDynamicsOnHyperbolicManifolds §7.5 and §7.6 (iii) for the rungs.
+Prove Kahn–Wright, Lemma 3.5 (for closed geodesics `γ_l, γ_r` of height at most `sR` and normals
+`p, q`, the rung candidates with feet within `ε/(10R)` of `p, q`, complex length within `ε/(10R)` of
+`R − 2 log sinh 1`, and no intermediate cusp excursion above `h ≥ 4 log R`, number at least a
+constant times `R⁻⁶ e^{2R}`), Corollary 3.6 (the same with `3R` in place of `10R` and initial
+excursions at most `log R + C(ε, M)` above the endpoint; route through Kahn–Wright, Remark 3.7: a
+geodesic bent away from the cusp by angle `θ` rises `−log sin θ` above its start), and Theorem 3.8:
+for a good curve `γ₀` of height less than `sR` with a slow and constant turning field there is a
+good hamster wheel with `γ₀` as an outer cuff whose other outer cuff has height at most `log R` and
+whose rungs satisfy Kahn–Wright's three excursion bounds. Route: §4.1 for the other outer cuff,
+§4.3's source HomogeneousDynamicsOnHyperbolicManifolds §7.5 and §7.6 (iii) for the rungs.
 
 *Needs:* §§2.2, 4.1, 4.3; HomogeneousDynamicsOnHyperbolicManifolds §§7.5, 7.6.
 
@@ -887,37 +893,37 @@ source HomogeneousDynamicsOnHyperbolicManifolds §7.5 and §7.6 (iii) for the ru
 
 Prove the Umbrella Theorem, Kahn–Wright, Theorem 4.1: for `R > R₀(ε)`, an unoriented good pants `P`
 with cuff `γ₀` and `h_T ≥ 4 log R`, there is a good assembly `U(P, γ₀)` with `∂U = {γ₀} ∪ E` such
-that every good component `ε`-well-matched with `P` at `γ₀` is `2ε`-well-matched with `U`, every `α
-∈ E` has height less than `h_T`, and `#E < R² e^{K max(0, h(γ₀) − h_T)}` with `K = K(ε)` the
-quasi-Fuchsian constant that §3.7 gives for `(R, ε)`-good representations. Route:
-Kahn–Wright §§4.1–4.3, proving on the way:
+that every good component `ε`-well-matched with `P` at `γ₀` is `2ε`-well-matched with `U`, every
+`α ∈ E` has height less than `h_T`, and `#E < R² e^{K max(0, h(γ₀) − h_T)}` with `K = K(ε)` the
+quasi-Fuchsian constant that §3.7 gives for `(R, ε)`-good representations. Route: Kahn–Wright
+§§4.1–4.3, proving on the way:
 
 - the construction of the umbrella from good hamster wheels attached along the high cuffs, bending
   away from the cusp (their §4.1);
-- *height* (their Theorem 4.2): the highest geodesic of `U` has height at most `h(γ₀) + log R +
-  C(ε)`; through their Lemma 4.5 (for disjoint geodesics `γ, γ₁` with common perpendicular `η` and
-  complex distance `d + iθ`, `|θ| ≤ π/2`, the plane through `γ` and a point of `γ₁` makes dihedral
-  angle at most `|θ|/d` with the plane through `γ` and `η`) and their Lemma 4.4 (a hamster wheel
-  attached to an inner cuff of a very good hamster wheel and bending down by at least `20ε` lies
-  below the plane of the latter);
-- *finiteness* (their Theorem 4.3): the construction terminates, with at most `R e^{K max(0, h(γ₀) −
-  h_T)}` components;
+- *height* (their Theorem 4.2): the highest geodesic of `U` has height at most
+  `h(γ₀) + log R + C(ε)`; through their Lemma 4.5 (for disjoint geodesics `γ, γ₁` with common
+  perpendicular `η` and complex distance `d + iθ`, `|θ| ≤ π/2`, the plane through `γ` and a point of
+  `γ₁` makes dihedral angle at most `|θ|/d` with the plane through `γ` and `η`) and their Lemma 4.4
+  (a hamster wheel attached to an inner cuff of a very good hamster wheel and bending down by at
+  least `20ε` lies below the plane of the latter);
+- *finiteness* (their Theorem 4.3): the construction terminates, with at most
+  `R e^{K max(0, h(γ₀) − h_T)}` components;
 - *area*: for a perfect assembly the geodesics within `d` of its highest point number `O(e^d)`
-  (their Lemma 4.6); a `K`-quasiconformal `f` of `ℂ` with `diam f(S¹) ≤ 2` satisfies `|f z₀ − f z₁|
-  < 64|z₀ − z₁|^{1/K}` on `S¹` (their Theorem 4.7), from Teichmüller's modulus estimate `log(|z −
-  x|/|y − x|) ≤ 2π m(x, y; z) ≤ log(16(|z − x|/|y − x| + 1))` for the largest annulus separating `x,
-  y` from `z` (their Theorem 4.8, Ahlfors, *Lectures on Quasiconformal Mappings*, Chapter III),
-  which is PlanarQuasiconformalMaps §1.3 with `P = |z − x|/|y − x|` (the round annulus about `x`
-  for the lower bound, Teichmüller's extremal problem and its bounds for the upper bound), and the
-  distortion of moduli of ring domains by at most `K` (PlanarQuasiconformalMaps §2.4); a lower
-  bound for images of separated points under normalized `K`-quasiconformal maps, by the
-  normal-family compactness of TeichmullerGeometry §7.4 (their Lemma 4.9); the highest geodesic of
-  a good assembly has endpoints at least a universal multiple of
-  the diameter of the limit set apart (their Lemma 4.10); heights of corresponding geodesics of a
-  good assembly and its perfect model, related by a `K`-quasiconformal map fixing `∞`, satisfy `h(A)
-  − h(η′) ≥ K⁻¹(h(A_perf) − h(η)) − C₀` (their Lemma 4.11); hence a `K`-good assembly has at most
-  `C(K) e^{KΔ}` geodesics within `Δ` of its highest (their Theorem 4.12), the comparison map being
-  that of §3.7.
+  (their Lemma 4.6); a `K`-quasiconformal `f` of `ℂ` with `diam f(S¹) ≤ 2` satisfies
+  `|f z₀ − f z₁| < 64|z₀ − z₁|^{1/K}` on `S¹` (their Theorem 4.7), from Teichmüller's modulus
+  estimate `log(|z − x|/|y − x|) ≤ 2π m(x, y; z) ≤ log(16(|z − x|/|y − x| + 1))` for the largest
+  annulus separating `x, y` from `z` (their Theorem 4.8, Ahlfors, *Lectures on Quasiconformal
+  Mappings*, Chapter III), which is PlanarQuasiconformalMaps §1.3 with `P = |z − x|/|y − x|` (the
+  round annulus about `x` for the lower bound, Teichmüller's extremal problem and its bounds for the
+  upper bound), and the distortion of moduli of ring domains by at most `K`
+  (PlanarQuasiconformalMaps §2.4); a lower bound for images of separated points under normalized
+  `K`-quasiconformal maps, by the normal-family compactness of TeichmullerGeometry §7.4 (their Lemma
+  4.9); the highest geodesic of a good assembly has endpoints at least a universal multiple of the
+  diameter of the limit set apart (their Lemma 4.10); heights of corresponding geodesics of a good
+  assembly and its perfect model, related by a `K`-quasiconformal map fixing `∞`, satisfy
+  `h(A) − h(η′) ≥ K⁻¹(h(A_perf) − h(η)) − C₀` (their Lemma 4.11); hence a `K`-good assembly has at
+  most `C(K) e^{KΔ}` geodesics within `Δ` of its highest (their Theorem 4.12), the comparison map
+  being that of §3.7.
 
 *Needs:* §§3.7, 6.1; PlanarQuasiconformalMaps §§1.3, 2.4; TeichmullerGeometry §7.4.
 
@@ -935,10 +941,10 @@ Define `K`-semirandom maps between finite measure spaces and their linear extens
 10.1–10.4 there (composition multiplies the constants, sums add). Prove Kahn–Wright, Theorems 4.13
 and 4.14 in the following form: the boundary of a random hamster wheel from the family `H_γ` with
 outer cuff `γ` of height at most `sR` is `C(ε, M) R¹⁵ e^{2h(γ)}`-semirandom, and the family has
-height at most `max(h(γ) + log R, 4 log R) + C(ε, M)`; and Theorem 4.15: with `h_T > 4 log R + 2 log
-R` there is a `ℚ₊`-combination `Û(P, γ₀)` of good assemblies, each satisfying properties 1 and 2
-of §6.2, with `∂Û = γ₀ + Σ n_α α` and `n_α < C(ε, M) R^{Numb} e^{2h_T + K max(0, h(γ₀) − h_T)}/|Γ|`,
-`Numb = 17`.
+height at most `max(h(γ) + log R, 4 log R) + C(ε, M)`; and Theorem 4.15: with
+`h_T > 4 log R + 2 log R` there is a `ℚ₊`-combination `Û(P, γ₀)` of good assemblies, each satisfying
+properties 1 and 2 of §6.2, with `∂Û = γ₀ + Σ n_α α` and
+`n_α < C(ε, M) R^{Numb} e^{2h_T + K max(0, h(γ₀) − h_T)}/|Γ|`, `Numb = 17`.
 
 *Needs:* §§4.1, 6.1, 6.2.
 
@@ -947,19 +953,19 @@ of §6.2, with `∂Û = γ₀ + Σ n_α α` and `n_α < C(ε, M) R^{Numb} e^{2h_
 - A `1`-semirandom map from the uniform measure is uniform; the constants `R¹⁵` and `R²` of Theorems
   4.13 and 4.1 multiply to `R^{17} = R^{Numb}`.
 - Kahn–Wright state Theorem 4.13 with `R¹⁴` and `Numb = 16`: their proof takes the second outer cuff
-  `γ₂` of height at most `0.75 log R` but bounds its weight by `e^{2(h(γ₁) + ½ log R)}`; with `0.75
-  log R` the factor is `R^{14.5}`, and `R¹⁵` covers it.
+  `γ₂` of height at most `0.75 log R` but bounds its weight by `e^{2(h(γ₁) + ½ log R)}`; with
+  `0.75 log R` the factor is `R^{14.5}`, and `R¹⁵` covers it.
 
 ### 6.4 The bald spot
 
-Prove Kahn–Wright, Lemma 5.8 (for a geodesic of height `0` in `ℍ³` and `v ∈ N¹(γ)` with `v − v₀(γ) =
-x + iθ`, the ray from `v` reaching height `h` has `|x| < 2e^{−h}`, and `|θ| ≤ 2e^{−h}` when `h > 0`,
-with height `log z` in upper half-space coordinates), Theorem 5.9 (for `0 < h < sR` and `γ` of
-height less than `h`, the pants in `Π_{ε,R}(γ)` of height at least `h` number less than `C(ε, M) R
-e^{2(h⁺(γ) − h)} |Π_{ε,R}(γ)|`), and Theorem 5.11 (the total external boundary of the randomized
-umbrellas of all good pants crossing a cutoff `h_C` gives every good curve weight at most `C(ε, M)
-R^{Numb + 2} e^{−(2 − K)(h_C − h_T)} |Π|/|Γ|`, with `Numb = 17`). Route: §4.3
-and HomogeneousDynamicsOnHyperbolicManifolds §7.6 (iii) for intermediate excursions, Lemma 5.8 for
+Prove Kahn–Wright, Lemma 5.8 (for a geodesic of height `0` in `ℍ³` and `v ∈ N¹(γ)` with
+`v − v₀(γ) = x + iθ`, the ray from `v` reaching height `h` has `|x| < 2e^{−h}`, and `|θ| ≤ 2e^{−h}`
+when `h > 0`, with height `log z` in upper half-space coordinates), Theorem 5.9 (for `0 < h < sR`
+and `γ` of height less than `h`, the pants in `Π_{ε,R}(γ)` of height at least `h` number less than
+`C(ε, M) R e^{2(h⁺(γ) − h)} |Π_{ε,R}(γ)|`), and Theorem 5.11 (the total external boundary of the
+randomized umbrellas of all good pants crossing a cutoff `h_C` gives every good curve weight at most
+`C(ε, M) R^{Numb + 2} e^{−(2 − K)(h_C − h_T)} |Π|/|Γ|`, with `Numb = 17`). Route: §4.3 and
+HomogeneousDynamicsOnHyperbolicManifolds §7.6 (iii) for intermediate excursions, Lemma 5.8 for
 initial and terminal ones, §4.1, and §6.3.
 
 *Needs:* §§4.1, 4.3, 6.3; HomogeneousDynamicsOnHyperbolicManifolds §7.6.
@@ -989,10 +995,10 @@ as in §5.4. Lean: `exists_isQuasiFuchsianSurfaceSubgroup`.
 
 **Checks.**
 
-- The choice of `h_C` gives the margin: `2 − K ≥ ½` for `K ≤ 3/2`, so `(2 − K)(h_C − h_T) ≥ (Numb +
-  6) log R` and the factor is at most `R^{Numb + 2 − Numb − 6} = R⁻⁴`; the margin is uniform in `K ≤
-  3/2` but would be lost as `2 − K → ½` if `Numb` were understated, which is why `Numb = 17` covers
-  the `R^{14.5}` of §6.3's Check.
+- The choice of `h_C` gives the margin: `2 − K ≥ ½` for `K ≤ 3/2`, so
+  `(2 − K)(h_C − h_T) ≥ (Numb + 6) log R` and the factor is at most `R^{Numb + 2 − Numb − 6} = R⁻⁴`;
+  the margin is uniform in `K ≤ 3/2` but would be lost as `2 − K → ½` if `Numb` were understated,
+  which is why `Numb = 17` covers the `R^{14.5}` of §6.3's Check.
 - No curve of height at least `h_C` is ever a cuff of the assembly: `A₀` stops below `h_C` and the
   umbrellas' external boundaries lie below `h_T`.
 
@@ -1019,9 +1025,9 @@ route, proved here:
    vectors span the tangent plane of `Π_C`, so that `C = x · ℝ̂`.
 2. By §4.4 choose a good curve `γ` of height at most `log R` through a `δ`-box about `x`, and a good
    pants `P` with cuff `γ` whose foot on `γ` is within `δ` of the normal given by the second vector
-   of `x`; for cusped `M`, by §6.4's Theorem 5.9 with `h = 3 log R` the pants of height at least `3
-   log R` with this cuff are a fraction `C R⁻³` of `Π_{ε,R}(γ)`, smaller than the fraction `c δ²/R`
-   with foot in the box, so `P` can be taken below `3 log R < h_C`.
+   of `x`; for cusped `M`, by §6.4's Theorem 5.9 with `h = 3 log R` the pants of height at least
+   `3 log R` with this cuff are a fraction `C R⁻³` of `Π_{ε,R}(γ)`, smaller than the fraction
+   `c δ²/R` with foot in the box, so `P` can be taken below `3 log R < h_C`.
 3. Build the closed assembly of §5.4 or §6.5; it contains `P` (it contains every good pants below
    the cutoff), and its component containing `P` gives a conjugacy class of subgroups by §3.7. Let
    `H` be the member of that class determined by the lift of `P` whose foot lies near the chosen
@@ -1048,9 +1054,9 @@ route, proved here:
 ### 7.2 Separation
 
 Prove Bergeron–Wise, Corollary 5.2, for every lattice: for distinct `z, w ∈ Ĉ` there is a
-quasi-Fuchsian surface subgroup `H ≤ Γ`, `K`-quasi-Fuchsian for any prescribed `K > 1`, with `z, w ∈
-Ω(H)` in different components (`exists_separating`). Route: the round circle `C` equidistant from
-`z` and `w` (the boundary of the perpendicular bisector plane of the geodesic `zw`), and `U` a
+quasi-Fuchsian surface subgroup `H ≤ Γ`, `K`-quasi-Fuchsian for any prescribed `K > 1`, with
+`z, w ∈ Ω(H)` in different components (`exists_separating`). Route: the round circle `C` equidistant
+from `z` and `w` (the boundary of the perpendicular bisector plane of the geodesic `zw`), and `U` a
 neighbourhood of `C` missing `z` and `w`, in §7.1.
 
 *Needs:* §7.1.
@@ -1068,16 +1074,16 @@ Choose a `Γ`-invariant family of disjoint open horoballs at the parabolic fixed
 (GeometricallyFiniteKleinianGroups §3.3; empty for closed `M`) and a base point `o` at distance at
 least `1` from all of them. Let `Z = CH(Λ(H)) ⊆ ℍ³` (GeometricallyFiniteKleinianGroups §3.1) and,
 with `r` the nearest-point retraction onto `Z`, define `ψ : ℍ³ ∖ Z → Ĉ` sending `x` to the endpoint
-of the geodesic ray from `r(x)` through `x`. Let `U = {g ∈ Γ | g o ∈ O₊ ∪ Z}` and `V = {g ∈ Γ | g o
-∈ O₋ ∪ Z}` with `O_± = ψ⁻¹(Δ_±)`. Prove the following; the arguments are proved here, not taken from
-a source:
+of the geodesic ray from `r(x)` through `x`. Let `U = {g ∈ Γ | g o ∈ O₊ ∪ Z}` and
+`V = {g ∈ Γ | g o ∈ O₋ ∪ Z}` with `O_± = ψ⁻¹(Δ_±)`. Prove the following; the arguments are proved
+here, not taken from a source:
 
 - *half-spaces*: for every closed round disc `N ⊆ Ω(H)`, `ψ` maps the open half-space of `ℍ³` over
   `N` into `N`. Indeed `Z` lies in the complementary closed half-space
   (GeometricallyFiniteKleinianGroups §3.1, `Λ(H) ∩ N = ∅`), so for `x` over `N` the ray from `r(x)`
   through `x` crosses the bounding plane once and stays on the side of `N`. Hence `ψ` takes values
-  in `Ω(H)`, is continuous (as `r` is), and extends continuously by the identity to `(ℍ³ ∖ Z) ∪
-  Ω(H)`;
+  in `Ω(H)`, is continuous (as `r` is), and extends continuously by the identity to
+  `(ℍ³ ∖ Z) ∪ Ω(H)`;
 - `O₊` and `O₋` are disjoint open sets with `ℍ³ ∖ Z = O₊ ⊔ O₋`, each `H`-invariant (each element of
   `H` preserves `Δ₊` and `Δ₋`); by the first item a point of `Δ_±` has a neighbourhood in `ℍ³ ∪ Ĉ`
   whose points in `ℍ³` lie in `O_±`;
@@ -1089,10 +1095,10 @@ a source:
 - `{U, V}` is an `H`-wall of `Γ` (CATZeroCubeComplexes §8.1). `U ∪ V = Γ` and the pair is
   `H`-invariant. `U ∩ V = {g | g o ∈ Z}` is `H`-finite: `g o ∈ Z` lies outside the open horoballs,
   and the part of `Z` outside the horoballs at the parabolic points of `H` is `H`-cocompact
-  (GeometricallyFiniteKleinianGroups §4.3, (2)), so `g o` is within a constant `D` of `H o` and `h⁻¹
-  g` lies in the finite set `{γ | d(o, γ o) ≤ D}` (proper discontinuity). The frontier of `U` is
-  `H`-finite likewise: a geodesic segment of length at most `max_s d(o, s o)` from `g o ∈ O₊ ∪ Z` to
-  `g s o ∈ O₋ ∪ Z` meets `Z`, at a point outside the horoballs shrunk by that length;
+  (GeometricallyFiniteKleinianGroups §4.3, (2)), so `g o` is within a constant `D` of `H o` and
+  `h⁻¹ g` lies in the finite set `{γ | d(o, γ o) ≤ D}` (proper discontinuity). The frontier of `U`
+  is `H`-finite likewise: a geodesic segment of length at most `max_s d(o, s o)` from `g o ∈ O₊ ∪ Z`
+  to `g s o ∈ O₋ ∪ Z` meets `Z`, at a point outside the horoballs shrunk by that length;
 - *limit sets*: identify the Bowditch boundary of `Γ` relative to its cusp groups with `Ĉ`
   (GeometricallyFiniteKleinianGroups §5.3, finite volume), so that the limit set `ΛW` of `W ⊆ Γ` in
   the sense of RelativelyHyperbolicGroupsAndDehnFilling §12.3 is the set of accumulation points of
@@ -1103,11 +1109,11 @@ a source:
   second item. For closed `M` this is the geometric wall of CATZeroCubeComplexes §9.2 for the
   geometric action of `Γ` on `ℍ³`, with `ΛU` read in `∂Γ = Ĉ`
   (GeometricallyFiniteKleinianGroups §5.2);
-- with §7.2: for distinct `u, v ∈ Ĉ` there is a closed quasi-Fuchsian surface subgroup `H` with `u ∈
-  Δ₊`, `v ∈ Δ₋`, so `{U, V}` is an `H`-wall of an undistorted `H` with `u ∈ ΛU ∖ ΛV` and `v ∈ ΛV ∖
-  ΛU`: the hypothesis of CATZeroCubeComplexes §9.3 for closed `M` (where undistorted is
-  quasiconvex, GromovHyperbolicGroups §8.1) and the separation hypothesis
-  of RelativelyHyperbolicGroupsAndDehnFilling §12.3 for cusped `M`. A parabolic fixed point `u` is
+- with §7.2: for distinct `u, v ∈ Ĉ` there is a closed quasi-Fuchsian surface subgroup `H` with
+  `u ∈ Δ₊`, `v ∈ Δ₋`, so `{U, V}` is an `H`-wall of an undistorted `H` with `u ∈ ΛU ∖ ΛV` and
+  `v ∈ ΛV ∖ ΛU`: the hypothesis of CATZeroCubeComplexes §9.3 for closed `M` (where undistorted is
+  quasiconvex, GromovHyperbolicGroups §8.1) and the separation hypothesis of
+  RelativelyHyperbolicGroupsAndDehnFilling §12.3 for cusped `M`. A parabolic fixed point `u` is
   covered as well: it lies in `Ω(H)` for the closed surfaces of §7.2.
 
 The peripheral hypothesis of RelativelyHyperbolicGroupsAndDehnFilling §12.3 cannot be met by closed
@@ -1121,11 +1127,11 @@ from `p ∈ P` are boundedly many. Walls of quasi-Fuchsian surfaces with cusps a
 
 **Checks.**
 
-- For `H` Fuchsian with `Λ(H) = ℝ̂`, `Z` is the vertical half-plane over `ℝ`, `r(w, t) = (Re w, √(t²
-  + (Im w)²))` (GeometricallyFiniteKleinianGroups §3.1), the ray from `r(w, t)` through `(w, t)` is
-  a semicircle centred at `Re w`, and `ψ(w, t) = Re w + i sgn(Im w) √(t² + (Im w)²)`; `O_±` are the
-  half-spaces `±Im w > 0`, and the half-space over the disc `{Im z ≥ 1}` is mapped into it, as the
-  first item says.
+- For `H` Fuchsian with `Λ(H) = ℝ̂`, `Z` is the vertical half-plane over `ℝ`,
+  `r(w, t) = (Re w, √(t² + (Im w)²))` (GeometricallyFiniteKleinianGroups §3.1), the ray from
+  `r(w, t)` through `(w, t)` is a semicircle centred at `Re w`, and
+  `ψ(w, t) = Re w + i sgn(Im w) √(t² + (Im w)²)`; `O_±` are the half-spaces `±Im w > 0`, and the
+  half-space over the disc `{Im z ≥ 1}` is mapped into it, as the first item says.
 - `ψ` cannot be extended to `Z`: on `Z` the ray is undefined.
 - The distance of `o` from the horoballs serves the argument of the fourth item, not its
   conclusion. For `o` at height `s` in the horoball at a parabolic point of `H`, normalized to `∞`
@@ -1162,21 +1168,21 @@ loops in `M` have length at least `2s₀`.
 **Checks.**
 
 - A totally geodesic immersed surface is its own pleated surface, with empty bending.
-- Injectivity is needed: for `c` a nonseparating simple closed curve, let `ρ` be a surjection `π₁S →
-  ℤ` killing `c` followed by `ℤ ≅ ⟨γ⟩ ≤ Γ`, `γ` loxodromic. It is induced by maps `S → M` factoring
-  through the closed geodesic of `γ`, and these can be `1`-Lipschitz for hyperbolic metrics in which
-  `c` is arbitrarily short (pinch `c`; the curves crossing `c` once get long), so without
-  injectivity no lower bound on the injectivity radius of `S` follows.
+- Injectivity is needed: for `c` a nonseparating simple closed curve, let `ρ` be a surjection
+  `π₁S → ℤ` killing `c` followed by `ℤ ≅ ⟨γ⟩ ≤ Γ`, `γ` loxodromic. It is induced by maps `S → M`
+  factoring through the closed geodesic of `γ`, and these can be `1`-Lipschitz for hyperbolic
+  metrics in which `c` is arbitrarily short (pinch `c`; the curves crossing `c` once get long), so
+  without injectivity no lower bound on the injectivity radius of `S` follows.
 
 ### 8.2 The upper bound
 
-Prove the upper half of Kahn–Markovic, *Counting essential surfaces*, Theorem 1.1: `s₂(M, g) ≤ (c₂
-g)^{2g}`, where `s₂(M, g)` is the number of conjugacy classes in `Γ` of surface subgroups of genus
-between `2` and `g` (`SurfaceSubgroupClasses`), with `c₂` depending only on `s₀`; in particular
-`s₂(M, g)` is finite. Route (their §2): their Lemma 2.1 (an `s`-thick surface of genus `g` has a
-Delaunay triangulation with geodesic edges of length at most `s`, at most `kg` vertices and edges
-and degrees at most `k(s)`), applied to the pleated surface of §8.1; their Lemma 2.2 (the number of
-such triangulations of genus `g` is at most `(Cg)^{2g}`) and Lemma 2.3; and Masters' lemma
+Prove the upper half of Kahn–Markovic, *Counting essential surfaces*, Theorem 1.1:
+`s₂(M, g) ≤ (c₂ g)^{2g}`, where `s₂(M, g)` is the number of conjugacy classes in `Γ` of surface
+subgroups of genus between `2` and `g` (`SurfaceSubgroupClasses`), with `c₂` depending only on `s₀`;
+in particular `s₂(M, g)` is finite. Route (their §2): their Lemma 2.1 (an `s`-thick surface of genus
+`g` has a Delaunay triangulation with geodesic edges of length at most `s`, at most `kg` vertices
+and edges and degrees at most `k(s)`), applied to the pleated surface of §8.1; their Lemma 2.2 (the
+number of such triangulations of genus `g` is at most `(Cg)^{2g}`) and Lemma 2.3; and Masters' lemma
 (*Counting immersed surfaces in hyperbolic 3-manifolds*, Lemma 2.4, which they cite): two pleated
 maps whose triangulations agree and whose vertices land in the same balls of a fixed cover of `M` by
 balls of radius `s₀/4` are homotopic, so they give conjugate subgroups. The number of ways to assign
@@ -1272,8 +1278,9 @@ non-commensurable; their claim `s₁ ≤ s₂` shows that conjugacy is intended.
 
 **Checks.**
 
-- `(n!)^{2g₀−2} = (n/e)^{2(g − 1)} e^{O(g₀ log n)}` at `g − 1 = n(g₀ − 1)`, and `(n/e)^{2(g−1)} =
-  ((g − 1)/(e(g₀ − 1)))^{2(g−1)}`, which beats `(c₁g)^{2g}` for `c₁ < 1/(e(g₀ − 1))` and `g` large.
+- `(n!)^{2g₀−2} = (n/e)^{2(g − 1)} e^{O(g₀ log n)}` at `g − 1 = n(g₀ − 1)`, and
+  `(n/e)^{2(g−1)} = ((g − 1)/(e(g₀ − 1)))^{2(g−1)}`, which beats `(c₁g)^{2g}` for
+  `c₁ < 1/(e(g₀ − 1))` and `g` large.
 - Finiteness is part of the statement: Mathlib's `Nat.card` of an infinite type is `0`, which would
   make the upper bound vacuous.
 
@@ -1309,11 +1316,11 @@ with cuff `γ` whose other two cuffs lie in `Γ_{ε/M,R}`.
 
 ### 9.2 The equidistribution theorem
 
-Prove their Theorem 3.1: for `R` large the counting measure `μ` on `Π_{ε,R}` has `μ(Π_{ε,R}) ≍
-e^{3R}`, and for every good `γ`, `∂̂_± μ(γ)` is `Ce^{−qR}`-equivalent to `K_γ^± λ_±(γ)` with
-`|K_γ^+/K_γ^− − 1| < Ce^{−qR}` and `K_γ^± ≍ R e^R`. Route: their §3.3 through the function `h`
-of §4.2 in dimension `2` and their Theorem 3.2, which
-is HomogeneousDynamicsOnHyperbolicManifolds §7.4.
+Prove their Theorem 3.1: for `R` large the counting measure `μ` on `Π_{ε,R}` has
+`μ(Π_{ε,R}) ≍ e^{3R}`, and for every good `γ`, `∂̂_± μ(γ)` is `Ce^{−qR}`-equivalent to
+`K_γ^± λ_±(γ)` with `|K_γ^+/K_γ^− − 1| < Ce^{−qR}` and `K_γ^± ≍ R e^R`. Route: their §3.3 through
+the function `h` of §4.2 in dimension `2` and their Theorem 3.2, which is
+HomogeneousDynamicsOnHyperbolicManifolds §7.4.
 
 *Needs:* §§4.2, 9.1; HomogeneousDynamicsOnHyperbolicManifolds §§7.4, 7.7.
 
@@ -1334,17 +1341,17 @@ concatenated piecewise geodesic arc and closed curve (their §6.1). Prove their 
 - Lemma 4.2 (New Angle Lemma): for `δ, Δ > 0` there is `L` such that if `αβ` has `β` geodesic of
   length greater than `L` and `I(αβ) ≤ Δ`, the geodesic with the same endpoints makes angle at most
   `δ` with `β`;
-- Lemma 4.3: for three geodesic arcs with bending angles `θ₁, θ₂ < π/2`, `I(αβγ) ≤ log sec θ₁ + log
-  sec θ₂`;
+- Lemma 4.3: for three geodesic arcs with bending angles `θ₁, θ₂ < π/2`,
+  `I(αβγ) ≤ log sec θ₁ + log sec θ₂`;
 - the Long Segment Lemmas (their §4.3 and Lemma 4.7): for geodesic `α, β` longer than `L(δ, Δ)` with
-  `I(αβ) ≤ Δ`, `I(αβ) < I(θ) < I(αβ) + δ` for the angle `θ` between them (Lemma 4.4); `I(αβ) + I(βγ)
-  − I(αβγ) → 0` uniformly as `l(β) → ∞` with `I(αβ) + I(βγ)` bounded (Lemma 4.5); and `|I([αβ]) −
-  I(βαβ)| → 0` as `l(β) → ∞` with `I(βαβ)` bounded (Lemma 4.7, whose proof the source leaves to the
-  reader, to be written as for Lemma 4.5);
+  `I(αβ) ≤ Δ`, `I(αβ) < I(θ) < I(αβ) + δ` for the angle `θ` between them (Lemma 4.4);
+  `I(αβ) + I(βγ) − I(αβγ) → 0` uniformly as `l(β) → ∞` with `I(αβ) + I(βγ)` bounded (Lemma 4.5); and
+  `|I([αβ]) − I(βαβ)| → 0` as `l(β) → ∞` with `I(βαβ)` bounded (Lemma 4.7, whose proof the source
+  leaves to the reader, to be written as for Lemma 4.5);
 - the Sum of Inefficiencies Lemmas (Lemmas 4.8 and 4.9): for `ε, Δ > 0` and `n` there is `L` such
   that a closed piecewise geodesic curve `α₁β₁α₂β₂ ⋯ α_nβ_n` (or with blocks `β_{i1} ⋯ β_{ij_i}`)
-  with `I(α_iβ_iα_{i+1}) ≤ Δ` and `l(α_i) ≥ L` has inefficiency within `ε` of `Σ_i
-  I(α_iβ_iα_{i+1})`.
+  with `I(α_iβ_iα_{i+1}) ≤ Δ` and `l(α_i) ≥ L` has inefficiency within `ε` of
+  `Σ_i I(α_iβ_iα_{i+1})`.
 
 *Needs:* §§1.2, 4.2.
 
@@ -1357,37 +1364,37 @@ concatenated piecewise geodesic arc and closed curve (their §6.1). Prove their 
 
 ### 9.4 The square lemmas and the flipping lemma
 
-Say `s₀ = s₁` *in `Π_{Mε,R}` homology* for `s₀, s₁ ∈ ℝΓ_{ε,R}` if `s₁ − s₀ = ∂W` for some `W ∈
-ℝΠ_{Mε,R}` (their Definition 3.2). Prove their §§5–6:
+Say `s₀ = s₁` *in `Π_{Mε,R}` homology* for `s₀, s₁ ∈ ℝΓ_{ε,R}` if `s₁ − s₀ = ∂W` for some
+`W ∈ ℝΠ_{Mε,R}` (their Definition 3.2). Prove their §§5–6:
 
 - Lemmas 5.1 and 5.2: `E`-nearly homotopic geodesics, parametrized by arc length about their
   midpoints, are exponentially close in the middle (`d(a(t), b(t + t₀)) ≤ e^{|t| + E + 1 − l}` and
   the same for directions, `0 ≤ t₀ ≤ E`), and `ε`-nearly homotopic segments longer than `L` have
   endpoint directions within `ε(1 + ε₀(L))`, `ε₀(L) → 0`;
 - the Preliminary Geometric Square Lemma (their Lemma 5.3) and the Geometric Square Lemma (their
-  Lemma 5.4): for `E, ε > 0` there are `K₁, R₀` such that for oriented `C_{ij} ∈ Γ_{ε,R}`, `i, j ∈
-  {0, 1}`, with points `x^−_{ij} < x^+_{ij} < y^−_{ij} < y^+_{ij} < x^−_{ij} + l(C_{ij})` such that
-  the segments `C_{ij}[x^−, x^+]` are pairwise `E`-nearly homotopic and likewise `C_{ij}[y^−, y^+]`,
-  these segments are longer than `K₁`, `C_{0j}[x^−, y^+]` and `C_{1j}[x^−, y^+]` are `E`-nearly
-  homotopic, and `C_{i0}[y^−, x^+ + l]` and `C_{i1}[y^−, x^+ + l]` are `E`-nearly homotopic, we have
-  `Σ(−1)^{i+j} C_{ij} = 0` in `Π_{100ε,R}` homology for `R > R₀` (in `Π_{10ε,R}` homology under the
-  extra length hypothesis of Lemma 5.3);
-- the Algebraic Square Lemma (their Lemma 6.1): for `ε, Δ > 0` there are `K, R₀` such that if `A_i,
-  B_i, U, V ∈ π₁(S, ∗)` satisfy `|l([A_iUB_jV]) − 2R| < 2ε`, `I([·A_i · U · B_j · V·]) < Δ` and
-  `l(·U·), l(·V·) > K`, then `Σ_{ij}(−1)^{i+j}[A_iUB_jV] = 0` in `Π_{100ε,R}` homology, from the
+  Lemma 5.4): for `E, ε > 0` there are `K₁, R₀` such that for oriented `C_{ij} ∈ Γ_{ε,R}`,
+  `i, j ∈ {0, 1}`, with points `x^−_{ij} < x^+_{ij} < y^−_{ij} < y^+_{ij} < x^−_{ij} + l(C_{ij})`
+  such that the segments `C_{ij}[x^−, x^+]` are pairwise `E`-nearly homotopic and likewise
+  `C_{ij}[y^−, y^+]`, these segments are longer than `K₁`, `C_{0j}[x^−, y^+]` and `C_{1j}[x^−, y^+]`
+  are `E`-nearly homotopic, and `C_{i0}[y^−, x^+ + l]` and `C_{i1}[y^−, x^+ + l]` are `E`-nearly
+  homotopic, we have `Σ(−1)^{i+j} C_{ij} = 0` in `Π_{100ε,R}` homology for `R > R₀` (in `Π_{10ε,R}`
+  homology under the extra length hypothesis of Lemma 5.3);
+- the Algebraic Square Lemma (their Lemma 6.1): for `ε, Δ > 0` there are `K, R₀` such that if
+  `A_i, B_i, U, V ∈ π₁(S, ∗)` satisfy `|l([A_iUB_jV]) − 2R| < 2ε`, `I([·A_i · U · B_j · V·]) < Δ`
+  and `l(·U·), l(·V·) > K`, then `Σ_{ij}(−1)^{i+j}[A_iUB_jV] = 0` in `Π_{100ε,R}` homology, from the
   Geometric Square Lemma and Lemma 4.6;
 - the Sum of Inefficiencies Lemma in algebraic notation and its block form (their Lemmas 6.2 and
   6.3), the statements of §9.3 for loops at `∗`;
-- the Flipping Lemma (their Lemma 6.4): for `ε, Δ > 0` there is `L` such that if `I(·T · A · T̄·),
-  I(·T̄ · B · T·) ≤ Δ` and `l(·T·) ≥ L` then `|I([·T · A · T̄ · B·]) − I([·T · Ā · T̄ · B·])| < ε`
-  and so `|l([TAT̄B]) − l([TĀT̄B])| < ε`.
+- the Flipping Lemma (their Lemma 6.4): for `ε, Δ > 0` there is `L` such that if
+  `I(·T · A · T̄·), I(·T̄ · B · T·) ≤ Δ` and `l(·T·) ≥ L` then
+  `|I([·T · A · T̄ · B·]) − I([·T · Ā · T̄ · B·])| < ε` and so `|l([TAT̄B]) − l([TĀT̄B])| < ε`.
 
 *Needs:* §9.3.
 
 **Checks.**
 
-- The alternating sum in the square lemmas vanishes trivially when `C_{00} = C_{01}` and `C_{10} =
-  C_{11}`; the content is for four distinct curves.
+- The alternating sum in the square lemmas vanishes trivially when `C_{00} = C_{01}` and
+  `C_{10} = C_{11}`; the content is for four distinct curves.
 
 ### 9.5 Itemization, the XY theorem and the endgame
 
@@ -1395,9 +1402,9 @@ Prove, each with its randomization remark in the semirandom calculus of §6.3 (t
 Lemmas 10.1–10.3: the product map `G × G → G` and the projection to `Γ_{1,R}` are semirandom for the
 measures there):
 
-- their Lemma 7.1: for `ε, Δ` there is `L` such that if `I(·T · A · T̄·) ≤ Δ`, `l(·T·) ≥ L` and `2R
-  − l(·A·) − 2l(·T·) ≥ L`, the set `FConn_{ε,R}(A, T)` of `B` with `[TAT̄B], [TĀT̄B] ∈ Γ_{ε,R}` and
-  `I(·T̄ · B · T·) < 1` is nonempty, of size at least `exp(2R − l(·A·) − 2l(·T·) − Δ − L)`, and
+- their Lemma 7.1: for `ε, Δ` there is `L` such that if `I(·T · A · T̄·) ≤ Δ`, `l(·T·) ≥ L` and
+  `2R − l(·A·) − 2l(·T·) ≥ L`, the set `FConn_{ε,R}(A, T)` of `B` with `[TAT̄B], [TĀT̄B] ∈ Γ_{ε,R}`
+  and `I(·T̄ · B · T·) < 1` is nonempty, of size at least `exp(2R − l(·A·) − 2l(·T·) − Δ − L)`, and
   `[TAT̄B] − [TĀT̄B]` is the same in `Π_{100ε,R}` homology for all its members; `A_T` denotes half
   of it;
 - the Two-part Itemization Lemma (their Lemma 7.2): `[TAT̄B] = A_T + B_{T̄}` in `Π_{200ε,R}`
@@ -1407,8 +1414,8 @@ measures there):
   Lemma (their Lemma 7.4): `[AT̄BTCT̄DT] − [T̄D̄TC̄T̄B̄TĀ] = 2(A_{T̄} + B_T + C_{T̄} + D_T)`;
 - the Rotation Lemmas (their Lemmas 8.1 and 8.2): `Σ_{i=0}^{2} (R_iR̄_{i+1})_T = 0` in `Π_{300ε,R}`
   homology when `I(·T · R_i · R̄_{i+1} · T̄·) < Δ` and `l(·T·) ≥ K(ε, Δ)`; and the XY Theorem (their
-  Theorem 8.1): `(XY)_T = X_T + Y_T` in `Π_{300ε,R}` homology when `I(·T · X · Y · T̄·), I(·T · X ·
-  T̄·), I(·T · Y · T̄·) < Δ` and `l(·T·) ≥ K(ε, Δ)`;
+  Theorem 8.1): `(XY)_T = X_T + Y_T` in `Π_{300ε,R}` homology when
+  `I(·T · X · Y · T̄·), I(·T · X · T̄·), I(·T · Y · T̄·) < Δ` and `l(·T·) ≥ K(ε, Δ)`;
 - the endgame (their §9): the Good Direction Lemma 9.1 (for a finite `W ⊆ π₁(S, ∗)` there is `Δ`
   such that for every `L` some `T` with `l(·T·) > L` has `I(·T · X · T̄·) < Δ` for all `X ∈ W`),
   their Theorem 9.1 (`X_T = (q(X))_T` for the words `X` of length at most `l` in standard
@@ -1418,9 +1425,9 @@ measures there):
   Theorem 9.2 (`γ = Σ a_i (g_i)_T` in `Π_{300ε,R}` homology with `a_i ∈ ℚ`, for a `T` depending only
   on `ε` and `S`).
 
-Conclude their Theorems 3.3 and 3.4: there are `h₁, …, h_{2g} ∈ ℚΓ_{ε,R}` forming a basis of `H₁(S;
-ℚ)` and `φ : Γ_{ε,R} → ℚΠ_{300ε,R}` with `∂φ(γ) − γ ∈ ℤ{h_i}` and `Σ_γ |φ(γ)(Π)| < P(R) e^{−R}` for
-every pants `Π`, `P` a polynomial depending on `S` and `ε`.
+Conclude their Theorems 3.3 and 3.4: there are `h₁, …, h_{2g} ∈ ℚΓ_{ε,R}` forming a basis of
+`H₁(S; ℚ)` and `φ : Γ_{ε,R} → ℚΠ_{300ε,R}` with `∂φ(γ) − γ ∈ ℤ{h_i}` and
+`Σ_γ |φ(γ)(Π)| < P(R) e^{−R}` for every pants `Π`, `P` a polynomial depending on `S` and `ε`.
 
 *Needs:* §§6.3, 9.4; HomogeneousDynamicsOnHyperbolicManifolds §7.2.
 
@@ -1435,8 +1442,8 @@ Prove their Lemma 3.3 (each good curve is homologous in good pants homology to a
 `Γ_{ε/M,R}`, with bounded weights), Theorem 3.5 (`φ` with values in `ℚΠ_{ε,R}`), Lemma 3.4 and
 Theorem 2.3: for `R` large there is a measure `μ` on `Π_{ε,R}` such that for every good `γ` with
 `∂̂μ(γ) ≠ 0`, `∂̂μ(γ)` is `P(R)e^{−qR}`-equivalent to `K_γ λ(γ)`. Route (their §3.4): correct the
-counting measure `μ₀` of §9.2 by `X = φ_new(−∂μ₀)`, which is small since `‖X‖_∞ ≤ P(R)e^{−R}
-‖∂μ₀‖_∞` and `∂μ₀` is exponentially small relative to `μ₀`.
+counting measure `μ₀` of §9.2 by `X = φ_new(−∂μ₀)`, which is small since
+`‖X‖_∞ ≤ P(R)e^{−R} ‖∂μ₀‖_∞` and `∂μ₀` is exponentially small relative to `μ₀`.
 
 *Needs:* §§9.2, 9.5.
 
@@ -1458,14 +1465,14 @@ Prove Kahn–Markovic's Ehrenpreis paper, Theorem 2.2: for every `ε > 0` and `R
 finite cover `S₁` with a pants decomposition whose reduced Fenchel–Nielsen coordinates satisfy
 `|hl(C) − R| < ε` and `|s(C) − 1| < ε/R`. Route (their §2.2 and the outline after Theorem 2.3):
 clear denominators in the measure of §9.6, match the feet by Kahn–Markovic, Theorem 3.2 (§5.1), on
-each side of each curve with the shift `1`, and glue; the result is a good assembly in the sense
-of §2.4 with target `G ≤ PSL(2, ℝ)`, so by §3.7 its representation `ρ` is injective with
-quasi-Fuchsian image `H ≤ G`. Proved here: `Λ(H)` is a Jordan curve contained in `Λ(G) = ℝ̂`, hence
-equal to it; `H` is convex cocompact (§3.6), so undistorted in the hyperbolic group `G` and
-quasiconvex (GromovHyperbolicGroups §8.1); a quasiconvex `H ≤ G` with `ΛH = ΛG` has finite index
-(GromovHyperbolicGroups §8.3, first item with `L = G`), so `H = π₁S₁` for a finite cover `S₁ →
-S`. TeichmullerGeometry §5.2 realizes the isomorphism `ρ` by a diffeomorphism from the glued surface
-to `S₁`, carrying the pants decomposition to disjoint simple closed curves of `S₁`, whose reduced
+each side of each curve with the shift `1`, and glue; the result is a good assembly in the sense of
+§2.4 with target `G ≤ PSL(2, ℝ)`, so by §3.7 its representation `ρ` is injective with quasi-Fuchsian
+image `H ≤ G`. Proved here: `Λ(H)` is a Jordan curve contained in `Λ(G) = ℝ̂`, hence equal to it;
+`H` is convex cocompact (§3.6), so undistorted in the hyperbolic group `G` and quasiconvex
+(GromovHyperbolicGroups §8.1); a quasiconvex `H ≤ G` with `ΛH = ΛG` has finite index
+(GromovHyperbolicGroups §8.3, first item with `L = G`), so `H = π₁S₁` for a finite cover `S₁ → S`.
+TeichmullerGeometry §5.2 realizes the isomorphism `ρ` by a diffeomorphism from the glued surface to
+`S₁`, carrying the pants decomposition to disjoint simple closed curves of `S₁`, whose reduced
 Fenchel–Nielsen coordinates are those of the glued surface.
 
 *Needs:* §§3.6, 3.7, 5.1, 9.6; GromovHyperbolicGroups §§8.1, 8.3; TeichmullerGeometry §5.2.
@@ -1483,8 +1490,8 @@ perfect surface is a finite cover of `Orb(R)` (§1.5).
 
 Prove Kahn–Markovic's Ehrenpreis paper, Theorem 1.1, for `Orb(R) = ℍ²/Γ_R` as defined in §1.5: for
 every closed hyperbolic Riemann surface `S` and `K > 1` there is `R₀` such that for every `R > R₀`
-there are finite covers `S₁` of `S` and `O₁` of `Orb(R)` and a `K`-quasiconformal map `S₁ →
-O₁` (§§10.1, 10.2). Kahn–Markovic state it for the quotient of one perfect genus-two surface by its
+there are finite covers `S₁` of `S` and `O₁` of `Orb(R)` and a `K`-quasiconformal map `S₁ → O₁`
+(§§10.1, 10.2). Kahn–Markovic state it for the quotient of one perfect genus-two surface by its
 automorphism group, which is not shown to be covered by every perfect surface; with `Γ_R` that
 covering is §1.5, and the corollary below is unaffected. Deduce Corollary 1.1, the Ehrenpreis
 conjecture: for closed Riemann surfaces `S, T` of genus at least `2` and `K > 1` there are finite
@@ -1557,22 +1564,23 @@ points of its universal cover are joined by a geodesic. Prove:
 
 ### 11.2 The combination theorem
 
-Prove Cooper–Futer, Theorem 2.5 (*asymmetric combination theorem*): for every `ε > 0` there is `R =
-R(ε) > 8` such that if `Y = Y₀ ∪ ⋯ ∪ Y_m ⊇ M = M₀ ∪ ⋯ ∪ M_m` are connected hyperbolic 3-manifolds,
-each `M_i` and `Y_i` convex with `Y_i` a thickening of `M_i` containing `Th₈(M_i)`, `Y_i ∩ Y_j = ∅`
-unless `i = j` or one of them is `0`, and every component of `Y_i ∩ Y_j` contains a point of `M_i ∩
-M_j`, then `M` has a convex hull and `CH(M) ⊆ N_ε(M₀; Y) ∪ N_R(M₁ ∪ ⋯ ∪ M_m; Y)`. Route:
-Cooper–Futer's, with Lemma 2.6 (for a triangle `abc` of `ℍ³`, `[a, c] ⊆ N_{R̂}([a, b]) ∪ N_{ε/4}([b,
-c])` with `R̂ = π/sinh(ε/4) + 2`, by comparing areas of a rounded rectangle and the triangle, and
-the quadrilateral form) and Carathéodory's theorem (GeometricallyFiniteKleinianGroups §3.1), from
-the case `CH(M) ⊆ Th₈(M₀) ∪ ⋯ ∪ Th₈(M_m)`, which is Baker–Cooper's convex combination theorem
-(*Finite-volume hyperbolic 3-manifolds contain immersed quasi-Fuchsian surfaces*, Theorem 1.3, whose
-proof combines a thin-triangles lemma with Theorem 2.9 of their *A combination theorem for convex
-hyperbolic manifolds, with applications to surfaces in 3-manifolds*), proved here by Baker–Cooper's
-route: thin triangles in `ℍ³` show that geodesics between points of `M` stay in the `8`-thickenings,
-so the union of the thickenings, glued abstractly, is a hyperbolic manifold containing the hull. The
-manifolds are abstract: `Y` is glued from the `Y_i` along the intersections and need not lie in a
-given complete manifold; by §11.1 its convex hull embeds in `ℍ³/π₁(M)`.
+Prove Cooper–Futer, Theorem 2.5 (*asymmetric combination theorem*): for every `ε > 0` there is
+`R = R(ε) > 8` such that if `Y = Y₀ ∪ ⋯ ∪ Y_m ⊇ M = M₀ ∪ ⋯ ∪ M_m` are connected hyperbolic
+3-manifolds, each `M_i` and `Y_i` convex with `Y_i` a thickening of `M_i` containing `Th₈(M_i)`,
+`Y_i ∩ Y_j = ∅` unless `i = j` or one of them is `0`, and every component of `Y_i ∩ Y_j` contains a
+point of `M_i ∩ M_j`, then `M` has a convex hull and `CH(M) ⊆ N_ε(M₀; Y) ∪ N_R(M₁ ∪ ⋯ ∪ M_m; Y)`.
+Route: Cooper–Futer's, with Lemma 2.6 (for a triangle `abc` of `ℍ³`,
+`[a, c] ⊆ N_{R̂}([a, b]) ∪ N_{ε/4}([b, c])` with `R̂ = π/sinh(ε/4) + 2`, by comparing areas of a
+rounded rectangle and the triangle, and the quadrilateral form) and Carathéodory's theorem
+(GeometricallyFiniteKleinianGroups §3.1), from the case `CH(M) ⊆ Th₈(M₀) ∪ ⋯ ∪ Th₈(M_m)`, which is
+Baker–Cooper's convex combination theorem (*Finite-volume hyperbolic 3-manifolds contain immersed
+quasi-Fuchsian surfaces*, Theorem 1.3, whose proof combines a thin-triangles lemma with Theorem 2.9
+of their *A combination theorem for convex hyperbolic manifolds, with applications to surfaces in
+3-manifolds*), proved here by Baker–Cooper's route: thin triangles in `ℍ³` show that geodesics
+between points of `M` stay in the `8`-thickenings, so the union of the thickenings, glued
+abstractly, is a hyperbolic manifold containing the hull. The manifolds are abstract: `Y` is glued
+from the `Y_i` along the intersections and need not lie in a given complete manifold; by §11.1 its
+convex hull embeds in `ℍ³/π₁(M)`.
 
 *Needs:* §11.1; GeometricallyFiniteKleinianGroups §3.1.
 
@@ -1592,25 +1600,24 @@ For a quasi-Fuchsian group `H` (GeometricallyFiniteKleinianGroups §10.1) let `Q
 core, or a small closed convex neighbourhood of it when `H` is Fuchsian; when `H` has no parabolics
 it is a compact convex manifold `S × [−1, 1]` with boundary `∂₋Q ⊔ ∂₊Q`, and its *thickness* is
 `t(Q) = max{d(x₋, ∂₊Q), d(x₊, ∂₋Q) : x_± ∈ ∂_±Q}` (Cooper–Futer §3.1). The same definitions apply to
-any compact convex `Q` with `π₁Q = H` containing the convex core. Frames are elements of `PSL(2,
-ℂ)`, the frame `u` having base point `u · j`, `j = (0, 1) ∈ ℍ³`. Prove (proved here):
+any compact convex `Q` with `π₁Q = H` containing the convex core. Frames are elements of
+`PSL(2, ℂ)`, the frame `u` having base point `u · j`, `j = (0, 1) ∈ ℍ³`. Prove (proved here):
 
-- *thinness from localization* (in place of Cooper–Futer, Lemma 3.2): for all `τ, D > 0` there is `δ
-  > 0` such that if every point of `CH(Λ(H))` lies within `D` of the base point of a frame `u` with
-  `u⁻¹Λ(H)` contained in the chordal `δ`-neighbourhood `A_δ` of `ℝ̂` and separating the two
+- *thinness from localization* (in place of Cooper–Futer, Lemma 3.2): for all `τ, D > 0` there is
+  `δ > 0` such that if every point of `CH(Λ(H))` lies within `D` of the base point of a frame `u`
+  with `u⁻¹Λ(H)` contained in the chordal `δ`-neighbourhood `A_δ` of `ℝ̂` and separating the two
   components of `Ĉ ∖ A_δ`, then `t(Q(H)) < τ` (for Fuchsian `H` with `Q(H)` the closed
   `τ/3`-neighbourhood of the plane). Route: for such a frame, normalized to `u = 1`, `Ĉ ∖ A_δ`
   contains two closed round discs `N₊ ⊆ {Im > 0}` and `N₋ ⊆ {Im < 0}`, one in each component, that
-  tend to the two half-planes as `δ → 0`; `CH(Λ(H))` lies between
-  the two planes over `∂N_±` (GeometricallyFiniteKleinianGroups §3.1), and inside the ball `B(j, D +
-  1)` these planes lie within `σ(δ, D)` of the vertical plane `ℍ²` over `ℝ̂`, with `σ(δ, D) → 0` as
-  `δ → 0`. For `x₋ ∈ ∂₋Q` within `D` of `j`, the geodesic through `x₋` orthogonal to `ℍ²` meets
-  `CH(Λ(H))` in a segment of length at most `2σ`; its two ends tend to points of `N₊` and `N₋`,
-  which lie in different components of `Ω(H)` by the separation hypothesis (without it, a Jordan
-  curve inessential in the annulus `A_δ` would leave them in one component), so the two
-  complementary rays lie in the two
-  different components of `ℍ³ ∖ CH(Λ(H))`, and the endpoints of the segment lie on `∂₋` and on `∂₊`.
-  Hence `t(Q) ≤ 2σ(δ, D) < τ` for `δ` small;
+  tend to the two half-planes as `δ → 0`; `CH(Λ(H))` lies between the two planes over `∂N_±`
+  (GeometricallyFiniteKleinianGroups §3.1), and inside the ball `B(j, D + 1)` these planes lie
+  within `σ(δ, D)` of the vertical plane `ℍ²` over `ℝ̂`, with `σ(δ, D) → 0` as `δ → 0`. For
+  `x₋ ∈ ∂₋Q` within `D` of `j`, the geodesic through `x₋` orthogonal to `ℍ²` meets `CH(Λ(H))` in a
+  segment of length at most `2σ`; its two ends tend to points of `N₊` and `N₋`, which lie in
+  different components of `Ω(H)` by the separation hypothesis (without it, a Jordan curve
+  inessential in the annulus `A_δ` would leave them in one component), so the two complementary rays
+  lie in the two different components of `ℍ³ ∖ CH(Λ(H))`, and the endpoints of the segment lie on
+  `∂₋` and on `∂₊`. Hence `t(Q) ≤ 2σ(δ, D) < τ` for `δ` small;
 - *the hypothesis for good surface groups*: there is a universal `D` such that for every `δ > 0`
   there are `ε, R₀` such that for `R > R₀` the group `H = ρ(π₁S)` of every `(R, ε)`-good
   representation of §3.7 satisfies the hypothesis of the first item. Route: let `Â`, `e` and `ê` be
@@ -1647,13 +1654,14 @@ any compact convex `Q` with `π₁Q = H` containing the convex core. Frames are 
      to the doubled balls with `|∇φ_i| ≤ C/0.001`. On `2B_i` let `X_i` be the unit normal field of
      the plane `P_i` of the first step at a point of `∂₋Q` nearest the centre, oriented towards
      `∂₊`; its integral curves are the geodesics orthogonal to `P_i`. Where `2B_i` and `2B_j` meet,
-     `P_i` and `P_j` are within angle `4θ` and Hausdorff distance `Cτ` on `B(·, 2s)`, so `|X_i −
-     X_j| ≤ C(θ + τ)` there.
+     `P_i` and `P_j` are within angle `4θ` and Hausdorff distance `Cτ` on `B(·, 2s)`, so
+     `|X_i − X_j| ≤ C(θ + τ)` there.
   3. *Averaging.* Let `X = Σ φ_i X_i / |Σ φ_i X_i|`. It is within angle `C(θ + τ)` of every `X_i` on
      the support, hence makes an angle at most `C(θ + τ)` with the normals of all supporting planes
      of `∂Q`, so it is transverse to `∂Q`, points into `Q` along `∂₋Q` and out along `∂₊Q`. Its
-     integral curves have geodesic curvature `|∇_X X| ≤ Σ |Xφ_i| |X_i − X| + Σ φ_i |∇_X X_i| ≤ C(θ +
-     τ)/0.001 + C(θ + τ)`, using `Σ Xφ_i = 0` and `∇_{X_i} X_i = 0`.
+     integral curves have geodesic curvature
+     `|∇_X X| ≤ Σ |Xφ_i| |X_i − X| + Σ φ_i |∇_X X_i| ≤ C(θ + τ)/0.001 + C(θ + τ)`, using
+     `Σ Xφ_i = 0` and `∇_{X_i} X_i = 0`.
   4. *Product.* The integral curve from `x ∈ ∂₋Q` stays in the slab of width `Cτ` about `P_i` while
      it is in `B_i` and is nearly orthogonal to it, so it leaves `Q` through `∂₊Q` after length at
      most `Cτ`; backwards, every point of `Q` flows to `∂₋Q`. Sending `(x, t)` to the point of the
@@ -1699,13 +1707,13 @@ Prove (proved here):
   discs;
 - Cooper–Futer, Theorem 2.2: let `Y` be a convex hyperbolic 3-manifold of finite volume with compact
   nonempty boundary, and `f : S → Y` an immersion of a finite-area hyperbolic surface with `f_*`
-  injective and type-preserving. Then `f_*(π₁S)` is quasi-Fuchsian. Route: `Γ_Y = π₁Y` with `Y ⊆
-  ℍ³/Γ_Y` (§11.1); `Λ(Γ_Y) ≠ Ĉ`, for otherwise the convex core would be all of `ℍ³/Γ_Y` and lie in
-  `Y`, which has boundary; `Γ_Y` is geometrically finite since `Th₁(Y)` contains the
-  `1`-neighbourhood of the convex core and has finite volume
-  (GeometricallyFiniteKleinianGroups §4.3, (4)), and of infinite covolume
-  (GeometricallyFiniteKleinianGroups §4.4); so `f_*(π₁S)` is geometrically finite
-  (TamenessAndTheCoveringTheorem §8.4, `Γ_Y ≤ Γ` being torsion-free), and the first item applies.
+  injective and type-preserving. Then `f_*(π₁S)` is quasi-Fuchsian. Route: `Γ_Y = π₁Y` with
+  `Y ⊆ ℍ³/Γ_Y` (§11.1); `Λ(Γ_Y) ≠ Ĉ`, for otherwise the convex core would be all of `ℍ³/Γ_Y` and lie
+  in `Y`, which has boundary; `Γ_Y` is geometrically finite since `Th₁(Y)` contains the
+  `1`-neighbourhood of the convex core and has finite volume (GeometricallyFiniteKleinianGroups
+  §4.3, (4)), and of infinite covolume (GeometricallyFiniteKleinianGroups §4.4); so `f_*(π₁S)` is
+  geometrically finite (TamenessAndTheCoveringTheorem §8.4, `Γ_Y ≤ Γ` being torsion-free), and the
+  first item applies.
 
 *Needs:* §§3.6, 11.1; GeometricallyFiniteKleinianGroups §§4.3, 4.4, 5.3, 5.4,
 10.1; RelativelyHyperbolicGroupsAndDehnFilling §3.4; TamenessAndTheCoveringTheorem §8.4.
@@ -1743,8 +1751,8 @@ in five steps, the irreducibility and the no-accidental-parabolics steps proved 
    `A₀(V), A₁(V)` of the vertical annulus for a longitudinal tube. After shrinking `Q` and `V` to
    their sides of `Σ(V)`, `Y ∖ φ⁻¹(Σ(V))` is the disjoint union of the pieces `φ⁻¹(V ∖ δ)` and the
    piece `Q′ = φ⁻¹(Q ∖ (V ∪ Δ))`, and the nice product structure, in which the meridional arcs are
-   vertical and the longitudinal annuli are vertical, makes `Q′` a product `S′ × [−1, 1]` with `S′ =
-   S ∖ (V ∪ Δ)` a compact surface whose interior components are those of `F` up to a collar.
+   vertical and the longitudinal annuli are vertical, makes `Q′` a product `S′ × [−1, 1]` with
+   `S′ = S ∖ (V ∪ Δ)` a compact surface whose interior components are those of `F` up to a collar.
 2. *Irreducibility.* Every complete hyperbolic 3-manifold `N` is irreducible: an embedded `2`-sphere
    `E ⊆ N` lifts to `ℍ³ ≅ ℝ³` and bounds a ball `B` there (Alexander's
    theorem, GeometricTopology §8.1); for a deck transformation `γ ≠ 1` the spheres `E` and `γE` are
@@ -1792,11 +1800,11 @@ in five steps, the irreducibility and the no-accidental-parabolics steps proved 
 
 ### 11.6 Cusped quasi-Fuchsian surfaces with prescribed slopes
 
-Prove: for every cusp group `P ≤ Γ` and every slope `α` of `P` there is a quasi-Fuchsian subgroup `H
-≤ Γ`, isomorphic to the fundamental group of a finite-area hyperbolic surface with at least one
+Prove: for every cusp group `P ≤ Γ` and every slope `α` of `P` there is a quasi-Fuchsian subgroup
+`H ≤ Γ`, isomorphic to the fundamental group of a finite-area hyperbolic surface with at least one
 puncture, with slope `α` at `P` (Cooper–Futer, Theorem 1.5, for a single slope, without ubiquity;
-`exists_quasiFuchsian_pow_mem`). Lattices with torsion reduce to this through Selberg's lemma as
-in §5.4. Fix `η > 0` with `5η/4` less than the `τ` of Lemma 3.3 (§11.3), let `κ = κ(η/4)` be as in
+`exists_quasiFuchsian_pow_mem`). Lattices with torsion reduce to this through Selberg's lemma as in
+§5.4. Fix `η > 0` with `5η/4` less than the `τ` of Lemma 3.3 (§11.3), let `κ = κ(η/4)` be as in
 Cooper–Futer, Lemma 2.4 (§11.1) and `R = R(η/4)` as in §11.2. Route (Cooper–Futer §4.2 with their
 Remarks 4.10–4.12):
 
@@ -1809,8 +1817,8 @@ Remarks 4.10–4.12):
    carries `κ`-convex surfaces to `κ/2`-convex ones and back (Cooper–Futer, (F1)); the tori
    `φ(∂C_i)` and `φ(∂C′_i)` are `κ/2`-convex and bound nested convex tubes `W′_i ⊆ W_i` with
    `d(∂W′_i, ∂W_i) ≥ R + η` ((F4), (F5)), fat for `k` large. Each end `∂C′_i × [0, ∞)` of `M` is a
-   product, as is the solid torus `W′_i` minus its core, so `φ` extends to a diffeomorphism `φ : M →
-   N ∖ Δ`, with metric control only on `A′`.
+   product, as is the solid torus `W′_i` minus its core, so `φ` extends to a diffeomorphism
+   `φ : M → N ∖ Δ`, with metric control only on `A′`.
 2. *A closed cover.* By Selberg's lemma (BallQuotientsAndComplexHyperbolicLattices §6.3, as in §5.4)
    `Γ_k` has a torsion-free normal subgroup of finite index; the corresponding closed manifold `N̂`
    contains the preimages `Δ̂ ⊆ Ŵ′ ⊆ Ŵ`, `φ` lifts to `φ̂ : M̂ → N̂ ∖ Δ̂` for a finite cover `M̂` of
@@ -1823,10 +1831,10 @@ Remarks 4.10–4.12):
    `H₀ ≤ π₁N̂` whose core `Q₀` (immersed in `N̂`) has `t(Q₀) < η/4` and for which `δ̃` is
    meridional: its endpoints lie on the two sides of `C` outside `U`, hence in different components
    of `Ω(H₀)`.
-4. *Virtual amalgamation* (their Remark 4.11, in place of Agol's subgroup separability). Let `Q̃₀ =
-   CH(Λ(H₀))`. The tubes of `Ŵ` lift to disjoint tubes `W̃ ⊆ ℍ³` about geodesics `δ̃_W`, with `Stab
-   W̃ = ⟨c_W⟩` loxodromic along `δ̃_W`, containing the lifts `W̃′` of `Ŵ′`. *Select* the lifts with
-   `Th_{η/2}(W̃′) ∩ Q̃₀ ≠ ∅`, as Cooper–Futer do; they form finitely many `H₀`-orbits (`Q₀` is
+4. *Virtual amalgamation* (their Remark 4.11, in place of Agol's subgroup separability). Let
+   `Q̃₀ = CH(Λ(H₀))`. The tubes of `Ŵ` lift to disjoint tubes `W̃ ⊆ ℍ³` about geodesics `δ̃_W`, with
+   `Stab W̃ = ⟨c_W⟩` loxodromic along `δ̃_W`, containing the lifts `W̃′` of `Ŵ′`. *Select* the lifts
+   with `Th_{η/2}(W̃′) ∩ Q̃₀ ≠ ∅`, as Cooper–Futer do; they form finitely many `H₀`-orbits (`Q₀` is
    compact and the tubes are locally finite), with representatives `W̃_1, …, W̃_m`, among them the
    tube about `δ̃`. Let `C_j = N₈(Q̃₀) ∩ W̃_j`, convex. If `H₀ ∩ Stab W̃_j` is nontrivial (the
    longitudinal case) it is `⟨c_j^{m_j}⟩` for some `m_j ≥ 1`; otherwise both endpoints of `δ̃_j` lie
@@ -1834,40 +1842,40 @@ Remarks 4.10–4.12):
    would put a geodesic ray, asymptotic to one in `Q̃₀`, with an embedded `0.01`-collar inside the
    compact `Th₉(Q₀)`), `C_j` is compact, and `m_j` is chosen so large that `C_j` embeds in
    `W̃_j/⟨c_j^{m_j}⟩`. Put `Y₀ = Th₈(Q₀) = N₈(Q̃₀)/H₀` and `Y_j = W̃_j/⟨c_j^{m_j}⟩`, a convex tube
-   containing `Y′_j = W̃′_j/⟨c_j^{m_j}⟩` with (F5), since the metric is lifted. `C_j/(H₀ ∩ Stab
-   W̃_j)` embeds in both `Y₀` (an `h ∈ H₀` with `hC_j ∩ C_j ≠ ∅` has `hW̃_j = W̃_j`, the lifted
-   tubes being disjoint or equal) and `Y_j`, and the images in `Y₀` for different `j` are disjoint.
-   Glue `Y = Y₀ ∪ Y₁ ∪ ⋯ ∪ Y_m` along these closed sets: near every point it is the union in `ℍ³` of
-   `N₈(Q̃₀)` and a `W̃_j`, so `Y` is a Hausdorff hyperbolic manifold with a local isometry to
-   `N̂`. §11.2 applies with `M₀ = Q₀`, `M_j = Th_{η/2}(Y′_j)` and these `Y_i`: `Y_i ∩ Y_j = ∅` for
-   distinct `i, j ≥ 1`, each `Y₀ ∩ Y_j` is connected and meets `M₀ ∩ M_j` by the selection, `M` is
-   connected, and `Y_j ⊇ Th_{R+η}(Y′_j) ⊇ Th₈(M_j)` as `R > 8`. Hence `Z = Th_{η/4}(CH(M₀ ∪ ⋯ ∪
-   M_m)) ⊆ Th_{η/2}(Q₀) ∪ ⋃ Y_j`, compact and convex, and by §11.1 it embeds in the complete cover
-   `N′ = ℍ³/π₁(Z)` of `N̂`, with `π₁(Z)` generated by `H₀` and the `c_j^{m_j}`. Let `Q = Z ∩
-   Th_{η/2}(Q₀)` and `V = Z ∩ ⋃ Y_j`: `V` is a disjoint union of fat convex tubes, each meeting `Q`
-   in one convex component, and `t(Q) ≤ t(Q₀) + η < 5η/4`, so `Q` has a nice product
-   structure (§11.3). Let `Δ′ ⊆ Ŵ′_{N′} ⊆ N′` be the preimages of `Δ̂ ⊆ Ŵ′`, possibly with
-   infinitely many and noncompact components, and `φ′ : M′ → N′ ∖ Δ′` the lift of `φ̂` to the
+   containing `Y′_j = W̃′_j/⟨c_j^{m_j}⟩` with (F5), since the metric is lifted.
+   `C_j/(H₀ ∩ Stab W̃_j)` embeds in both `Y₀` (an `h ∈ H₀` with `hC_j ∩ C_j ≠ ∅` has `hW̃_j = W̃_j`,
+   the lifted tubes being disjoint or equal) and `Y_j`, and the images in `Y₀` for different `j` are
+   disjoint. Glue `Y = Y₀ ∪ Y₁ ∪ ⋯ ∪ Y_m` along these closed sets: near every point it is the union
+   in `ℍ³` of `N₈(Q̃₀)` and a `W̃_j`, so `Y` is a Hausdorff hyperbolic manifold with a local
+   isometry to `N̂`. §11.2 applies with `M₀ = Q₀`, `M_j = Th_{η/2}(Y′_j)` and these `Y_i`:
+   `Y_i ∩ Y_j = ∅` for distinct `i, j ≥ 1`, each `Y₀ ∩ Y_j` is connected and meets `M₀ ∩ M_j` by the
+   selection, `M` is connected, and `Y_j ⊇ Th_{R+η}(Y′_j) ⊇ Th₈(M_j)` as `R > 8`. Hence
+   `Z = Th_{η/4}(CH(M₀ ∪ ⋯ ∪ M_m)) ⊆ Th_{η/2}(Q₀) ∪ ⋃ Y_j`, compact and convex, and by §11.1 it
+   embeds in the complete cover `N′ = ℍ³/π₁(Z)` of `N̂`, with `π₁(Z)` generated by `H₀` and the
+   `c_j^{m_j}`. Let `Q = Z ∩ Th_{η/2}(Q₀)` and `V = Z ∩ ⋃ Y_j`: `V` is a disjoint union of fat
+   convex tubes, each meeting `Q` in one convex component, and `t(Q) ≤ t(Q₀) + η < 5η/4`, so `Q` has
+   a nice product structure (§11.3). Let `Δ′ ⊆ Ŵ′_{N′} ⊆ N′` be the preimages of `Δ̂ ⊆ Ŵ′`, possibly
+   with infinitely many and noncompact components, and `φ′ : M′ → N′ ∖ Δ′` the lift of `φ̂` to the
    corresponding cover `M′` of `M̂`, with the lifted metric.
 5. *Where `∂Z` lies* (Cooper–Futer, the paragraph after their definition of `Q` and `V`). Lift to
    `ℍ³`: the preimage of `Z` lies in the `π₁(Z)`-orbits of `N_{η/2}(Q̃₀)` and of the `W̃_j`. A lift
    `W̃′` of a tube of `Ŵ′` meeting it meets some `gW̃_j`, and then equals `gW̃′_j`, or meets some
-   `gN_{η/2}(Q̃₀)`, and then `Th_{η/2}(g⁻¹W̃′) ∩ Q̃₀ ≠ ∅`, so `g⁻¹W̃′` is selected and `W̃′ =
-   ghW̃′_j` with `h ∈ H₀`. So the components of `Ŵ′_{N′}` meeting `Z` are the images of the `Y′_j`,
-   which lie in the interior of `Z` (`Z ⊇ Th_{3η/4}(Y′_j)`), every other component misses
+   `gN_{η/2}(Q̃₀)`, and then `Th_{η/2}(g⁻¹W̃′) ∩ Q̃₀ ≠ ∅`, so `g⁻¹W̃′` is selected and
+   `W̃′ = ghW̃′_j` with `h ∈ H₀`. So the components of `Ŵ′_{N′}` meeting `Z` are the images of the
+   `Y′_j`, which lie in the interior of `Z` (`Z ⊇ Th_{3η/4}(Y′_j)`), every other component misses
    `Th_{η/2}(Q₀)` and `Z`, and `∂Z ⊆ N′ ∖ Ŵ′_{N′} = φ′(A′_{M′})`, the preimage of the region where
    `φ` has metric control. Likewise `Δ′ ∩ (Q ∪ V)` is the union of the cores of `V`, finitely many
    closed geodesics.
-6. *Drilling.* `∂Z` is `κ`-convex (`Z` is an `η/4`-thickening), so `∂Y` is `κ/2`-convex for `Y =
-   φ′⁻¹(Z ∖ Δ′)` by (F1), and `Y`, whose lifts to `ℍ³` are closed and connected with locally convex
-   boundary, is convex (§11.1). `Y` has compact boundary and finite volume: outside the horocusps at
-   the finitely many cores in `Z`, which it contains entirely since the tubes `Y′_j` lie in the
-   interior of `Z`, it is compact. By §11.5, applied to `N′`, `Q`, `V`, `Δ′`, `M′`, `φ′` and `Y`,
-   the component `F` of the drilled surface through the crossing of the image of `δ̃` (meridional
-   for `Q₀`, hence for `Q` by Lemma 3.6) is quasi-Fuchsian with a cusp that is a meridian of it; its
-   fundamental group, mapped to `Γ` through the coverings `M′ → M̂ → M`, is the required `H`,
-   quasi-Fuchsian since `π₁F → π₁M′ ≤ Γ` is injective with quasi-Fuchsian image, and its cusp loop
-   maps to a nonzero multiple of `α` by the second step.
+6. *Drilling.* `∂Z` is `κ`-convex (`Z` is an `η/4`-thickening), so `∂Y` is `κ/2`-convex for
+   `Y = φ′⁻¹(Z ∖ Δ′)` by (F1), and `Y`, whose lifts to `ℍ³` are closed and connected with locally
+   convex boundary, is convex (§11.1). `Y` has compact boundary and finite volume: outside the
+   horocusps at the finitely many cores in `Z`, which it contains entirely since the tubes `Y′_j`
+   lie in the interior of `Z`, it is compact. By §11.5, applied to `N′`, `Q`, `V`, `Δ′`, `M′`, `φ′`
+   and `Y`, the component `F` of the drilled surface through the crossing of the image of `δ̃`
+   (meridional for `Q₀`, hence for `Q` by Lemma 3.6) is quasi-Fuchsian with a cusp that is a
+   meridian of it; its fundamental group, mapped to `Γ` through the coverings `M′ → M̂ → M`, is the
+   required `H`, quasi-Fuchsian since `π₁F → π₁M′ ≤ Γ` is injective with quasi-Fuchsian image, and
+   its cusp loop maps to a nonzero multiple of `α` by the second step.
 
 *Needs:* §§5.4, 7.1, 11.1–11.5; GeometricConvergenceOfHyperbolicManifolds §§4.2,
 4.3; BallQuotientsAndComplexHyperbolicLattices §6.3.
@@ -1898,23 +1906,23 @@ Prove (proved here):
   (a relatively quasiconvex subgroup whose intersections with the conjugates of the peripheral
   subgroups are undistorted in them is undistorted), the cusp groups `ℤ²` and their subgroups being
   undistorted;
-- *strips*: let `P` be a cusp group with fixed point `∞` and `H ≤ Γ` quasi-Fuchsian with `H ∩ P =
-  ⟨a⟩`, `a : z ↦ z + v_a`, `v_a ≠ 0`. Then `∞` is a bounded parabolic point of `H` of rank one, so
-  `Λ(H) ∖ {∞}` lies in a strip `S_c = {z : |Im((z − z₀)/v_a)| ≤ c}`
-  (GeometricallyFiniteKleinianGroups §5.3, comparison of horoballs), the two half-planes `D_± =
-  {±Im((z − z₀)/v_a) > c}` lie in different components of `Ω(H)` (`Λ(H) ∖ {∞}` is a proper line in
-  `S_c` invariant under `a`, which separates its two sides), and `CH(Λ(H))` lies over `S_c`;
-- *restricted walls*: write the base point of §7.3 as `o = (o_z, s)` in `ℂ × ℝ₊`, so that `p o =
-  (o_z + v_p, s)` for `p ∈ P`. Every point over `D_±` lies in the open half-space over a closed
-  round disc contained in `D_±` (for a point `(w, s)` with `w` at distance `d` from `∂D_±`, the disc
-  of radius `ρ` centred at distance `R′` from `w` along the normal into `D_±`, with `R′² + s² < ρ² <
-  (R′ + d)²`, which is possible for `R′ > s²/(2d)`), so §7.3's half-space item gives `ψ(x) ∈ D_±`
-  for every `x` over `D_±`. Hence for the wall `{U, V}` of §7.3 of such an `H`, `P ∩ U ⊇ {p :
-  Im((v_p + o_z − z₀)/v_a) > c}` and `P ∩ V ⊇ {p : Im((v_p + o_z − z₀)/v_a) < −c}`, while `P ∩ U ∩ V
-  = {p : p o ∈ CH(Λ(H))}` lies in the strip `{p : |Im((v_p + o_z − z₀)/v_a)| ≤ c}` of `L_P` parallel
-  to `v_a`; so `{P ∩ U, P ∩ V}` is an `⟨a⟩`-wall of `P` (CATZeroCubeComplexes §8.1), and its
-  `P`-translates are, up to finite Hausdorff distance, the half-plane walls of `L_P` along lines
-  parallel to `v_a`;
+- *strips*: let `P` be a cusp group with fixed point `∞` and `H ≤ Γ` quasi-Fuchsian with
+  `H ∩ P = ⟨a⟩`, `a : z ↦ z + v_a`, `v_a ≠ 0`. Then `∞` is a bounded parabolic point of `H` of rank
+  one, so `Λ(H) ∖ {∞}` lies in a strip `S_c = {z : |Im((z − z₀)/v_a)| ≤ c}`
+  (GeometricallyFiniteKleinianGroups §5.3, comparison of horoballs), the two half-planes
+  `D_± = {±Im((z − z₀)/v_a) > c}` lie in different components of `Ω(H)` (`Λ(H) ∖ {∞}` is a proper
+  line in `S_c` invariant under `a`, which separates its two sides), and `CH(Λ(H))` lies over `S_c`;
+- *restricted walls*: write the base point of §7.3 as `o = (o_z, s)` in `ℂ × ℝ₊`, so that
+  `p o = (o_z + v_p, s)` for `p ∈ P`. Every point over `D_±` lies in the open half-space over a
+  closed round disc contained in `D_±` (for a point `(w, s)` with `w` at distance `d` from `∂D_±`,
+  the disc of radius `ρ` centred at distance `R′` from `w` along the normal into `D_±`, with
+  `R′² + s² < ρ² < (R′ + d)²`, which is possible for `R′ > s²/(2d)`), so §7.3's half-space item
+  gives `ψ(x) ∈ D_±` for every `x` over `D_±`. Hence for the wall `{U, V}` of §7.3 of such an `H`,
+  `P ∩ U ⊇ {p : Im((v_p + o_z − z₀)/v_a) > c}` and `P ∩ V ⊇ {p : Im((v_p + o_z − z₀)/v_a) < −c}`,
+  while `P ∩ U ∩ V = {p : p o ∈ CH(Λ(H))}` lies in the strip `{p : |Im((v_p + o_z − z₀)/v_a)| ≤ c}`
+  of `L_P` parallel to `v_a`; so `{P ∩ U, P ∩ V}` is an `⟨a⟩`-wall of `P` (CATZeroCubeComplexes
+  §8.1), and its `P`-translates are, up to finite Hausdorff distance, the half-plane walls of `L_P`
+  along lines parallel to `v_a`;
 - *properness*: let `H_α` and `H_β` be as above for two different slopes `α ≠ β` of `P` (conjugated
   so that they meet `P`). The walls counted are the restrictions to `P` of all `Γ`-translates of
   their two walls of §7.3, which include the `P`-translates of the restricted walls. Among the
@@ -1979,12 +1987,12 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
    excellent quasi-Fuchsian submanifolds with different slopes in every cusp meet in ideal spiders),
    and BC, Theorem 3.4 (Cooper–Futer, Theorem 5.4): if `(M, Q₁, f₁)` and `(M, Q₂, f₂)` are immersed
    quasi-Fuchsian manifolds whose cusps carried to a common cusp of `M` have linearly independent
-   slopes, and base points `q_i` have common image in a horocusp of `M`, then finite covers `Q̂_i →
-   Q_i` glue to a connected `Q̂₁ ∪ Q̂₂` with `Q̂₁ ∩ Q̂₂` an ideal spider with at least two legs and
-   holonomy `Γ₁ ∩ Γ₂`. Route: BC's self-contained proof. The truncation `R^c` of `R = (Q̃₁ ∩
-   Q̃₂)/(Γ₁ ∩ Γ₂)` has finite volume, by counting disjoint `δ`-balls over a point of `N₁(Q₁^c)`, so
-   `Γ₁ ∩ Γ₂` is finitely generated. The `Γ_i` are free (cusped surface groups), hence LERF
-   (ResidualFinitenessAndSubgroupSeparability §7.2), so `R^c` embeds in finite covers (Scott's
+   slopes, and base points `q_i` have common image in a horocusp of `M`, then finite covers
+   `Q̂_i → Q_i` glue to a connected `Q̂₁ ∪ Q̂₂` with `Q̂₁ ∩ Q̂₂` an ideal spider with at least two
+   legs and holonomy `Γ₁ ∩ Γ₂`. Route: BC's self-contained proof. The truncation `R^c` of
+   `R = (Q̃₁ ∩ Q̃₂)/(Γ₁ ∩ Γ₂)` has finite volume, by counting disjoint `δ`-balls over a point of
+   `N₁(Q₁^c)`, so `Γ₁ ∩ Γ₂` is finitely generated. The `Γ_i` are free (cusped surface groups), hence
+   LERF (ResidualFinitenessAndSubgroupSeparability §7.2), so `R^c` embeds in finite covers (Scott's
    criterion, ResidualFinitenessAndSubgroupSeparability §10.2), and excellence of the ends carries
    the embedding to `R`.
 2. *Covers of spider surfaces* (BC §2, with Baker–Cooper, *Conservative subgroup separability for
@@ -2006,21 +2014,21 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
    hyperbolic `Z = C ∪ Q₁ ∪ Q₂` of convex *pieces*, each component of `Q_i` quasi-Fuchsian with at
    least one cusp and each component of `C` a horocusp, with (P1) `Q_i ∩ C` the union of the cusps
    of `Q_i`, (P2) `Q_i ∩ ∂C` an annulus with core `α_i(C)`, (P3) `α₁(C)` and `α₂(C)` meeting once
-   transversely, (P4) every component of `Q₁ ∩ Q₂` meeting `C`. Prove Corollary 1.4 there: if `κ ≥
-   8k` with `k = |C| + |Q₁| + |Q₂| − 1` and `Z` sits in a prefabricated `Z^κ` of thickenings with
-   `C^κ = Th_κ(C)`, `Q_i^κ ⊇ N_κ(Q_i ∖ C)` and no bumping, then `Z` has a convex thickening inside
-   `Z^κ`. Route: `k` applications of the convex combination theorem, §11.2 with `m = 1`, attaching
-   the cusps one at a time and then the quasi-Fuchsian pieces in an order whose initial segments are
-   connected.
+   transversely, (P4) every component of `Q₁ ∩ Q₂` meeting `C`. Prove Corollary 1.4 there: if
+   `κ ≥ 8k` with `k = |C| + |Q₁| + |Q₂| − 1` and `Z` sits in a prefabricated `Z^κ` of thickenings
+   with `C^κ = Th_κ(C)`, `Q_i^κ ⊇ N_κ(Q_i ∖ C)` and no bumping, then `Z` has a convex thickening
+   inside `Z^κ`. Route: `k` applications of the convex combination theorem, §11.2 with `m = 1`,
+   attaching the cusps one at a time and then the quasi-Fuchsian pieces in an order whose initial
+   segments are connected.
 4. *Input surfaces* (Cooper–Futer's claim at the start of the proof of their Theorem 7.3, in the
-   form of the general case of their Theorem 6.1). For each cusp `V_j` of `M` choose slopes `α_j ≠
-   β_j`, with `α_j = α` at the cusp of `P`. By §11.6 there are quasi-Fuchsian surfaces `J_{α,j}` and
-   `J_{β,j}` with a cusp at a nonzero multiple of `α_j`, respectively `β_j`, on `V_j`. Let `𝒥₁` and
-   `𝒥₂` be two copies of the finite set of all of them, with their convex thickenings `Q(J) → M`
-   made excellent. Every cusp of a surface of `𝒥₁` carried to `V_j` has an essential intersection
-   (linearly independent slopes) with a cusp of `J_{α,j}` or of `J_{β,j}` in `𝒥₂`, and conversely,
-   and `J_{α,j₀} ∈ 𝒥₁` has a cusp at `mα`, `m ≠ 0`. After a small isotopy the horocyclic curves
-   cutting off the cusps meet in a finite set meeting every one of them (BC's ample spiders
+   form of the general case of their Theorem 6.1). For each cusp `V_j` of `M` choose slopes
+   `α_j ≠ β_j`, with `α_j = α` at the cusp of `P`. By §11.6 there are quasi-Fuchsian surfaces
+   `J_{α,j}` and `J_{β,j}` with a cusp at a nonzero multiple of `α_j`, respectively `β_j`, on `V_j`.
+   Let `𝒥₁` and `𝒥₂` be two copies of the finite set of all of them, with their convex thickenings
+   `Q(J) → M` made excellent. Every cusp of a surface of `𝒥₁` carried to `V_j` has an essential
+   intersection (linearly independent slopes) with a cusp of `J_{α,j}` or of `J_{β,j}` in `𝒥₂`, and
+   conversely, and `J_{α,j₀} ∈ 𝒥₁` has a cusp at `mα`, `m ≠ 0`. After a small isotopy the horocyclic
+   curves cutting off the cusps meet in a finite set meeting every one of them (BC's ample spiders
    condition, their Definition 3.6 (W4)).
 5. *A prefabricated manifold over `M`* (BC, Theorem 4.2, from its second paragraph, with the
    surfaces of the fourth step in place of their Proposition 4.1). Gluing finite covers of the
@@ -2035,17 +2043,17 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
    lifts `Ŵ, Ŵ′, Ŵ″`, every other cusp has a connected `3`-fold cyclic preimage, and every spider of
    `Q ∩ Q₂` lifts. It is built by cutting the midsurface of `Q` along arcs avoiding the spiders and
    regluing three copies, which the fifth step makes possible (BC, the proof of Case 2 of Theorem
-   2.16). Choose one lift of each spider, labelled so that `Ŵ` contains a leg. Glue `Q₁′ = (Q₁ ∖ Q)
-   ∪ Q̂` to `Q₂` along the corresponding spiders, then glue on: an isometric copy of each cusp of
-   `C` met by spiders away from `Q`; a lift of the cusp `C_W ⊇ W` containing `Ŵ`; and, for every
-   other cusp `C` meeting `Q`, the `3`-fold cyclic cover for `⟨3α₁(C), α₂(C)⟩`. The result `Z′ = C′
-   ∪ Q₁′ ∪ Q₂` satisfies (M1)–(M4): the conditions (P1)–(P4) except that the *special cusps* `Ŵ′,
-   Ŵ″` of the *special component* `Q̂` lie in no rank-two cusp. It has a convex thickening, obtained
-   by the same modifications of the thickened pieces, and a local isometry to `M` under which `Ŵ′`
-   and `Ŵ″` are carried to `mα`.
-7. *Cooper–Futer, Proposition 7.2*. A modified prefabricated `Z′` with a convex thickening has `∂Z′
-   ≠ ∅`, every component of `∂Z′` incompressible, and every loop of `∂Z′` with parabolic holonomy
-   homotopic into a special cusp. Route (BC, Proposition 1.6, modified).
+   2.16). Choose one lift of each spider, labelled so that `Ŵ` contains a leg. Glue
+   `Q₁′ = (Q₁ ∖ Q) ∪ Q̂` to `Q₂` along the corresponding spiders, then glue on: an isometric copy of
+   each cusp of `C` met by spiders away from `Q`; a lift of the cusp `C_W ⊇ W` containing `Ŵ`; and,
+   for every other cusp `C` meeting `Q`, the `3`-fold cyclic cover for `⟨3α₁(C), α₂(C)⟩`. The result
+   `Z′ = C′ ∪ Q₁′ ∪ Q₂` satisfies (M1)–(M4): the conditions (P1)–(P4) except that the *special
+   cusps* `Ŵ′, Ŵ″` of the *special component* `Q̂` lie in no rank-two cusp. It has a convex
+   thickening, obtained by the same modifications of the thickened pieces, and a local isometry to
+   `M` under which `Ŵ′` and `Ŵ″` are carried to `mα`.
+7. *Cooper–Futer, Proposition 7.2*. A modified prefabricated `Z′` with a convex thickening has
+   `∂Z′ ≠ ∅`, every component of `∂Z′` incompressible, and every loop of `∂Z′` with parabolic
+   holonomy homotopic into a special cusp. Route (BC, Proposition 1.6, modified).
    - *Incompressibility.* Glue a horocusp onto each special cusp to get `Z⁺ = Q₁⁺ ∪ Q₂⁺`, each
      component of `Q_i⁺` retracting to a tubed surface (a surface with each boundary component glued
      to an essential curve of its own torus), whose group is freely indecomposable and not cyclic.
@@ -2054,9 +2062,10 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
      subgroups and is freely indecomposable (Kurosh). A compression of `∂Z⁺` would split it (Dehn's
      lemma, GeometricTopology §8.1), so `∂Z⁺` is incompressible, and with it its incompressible
      subsurface, the truncation of `∂Z′`.
-   - *No parabolics at rank-two cusps.* A loop `γ ⊆ ∂Z′` homotopic to `β ⊆ ∂C`, `C ∈ C′`, has `[β] =
-     [γ] ∈ H₁(Z′)`. By (M2)–(M3), `β` has nonzero intersection number with `α₁(C)` or `α₂(C)`, and
-     this number is the intersection of `[γ]` with the midsurface of a piece, which `γ` misses.
+   - *No parabolics at rank-two cusps.* A loop `γ ⊆ ∂Z′` homotopic to `β ⊆ ∂C`, `C ∈ C′`, has
+     `[β] = [γ] ∈ H₁(Z′)`. By (M2)–(M3), `β` has nonzero intersection number with `α₁(C)` or
+     `α₂(C)`, and this number is the intersection of `[γ]` with the midsurface of a piece, which `γ`
+     misses.
 8. *Removing accidental parabolics*. Let `F` be a component of `∂Z′` with a cusp. While `F` has an
    accidental parabolic, the seventh step puts it in a special cusp. The enclosing theorem then
    gives an embedded essential annulus in the truncation of `Z′` from an essential non-peripheral
