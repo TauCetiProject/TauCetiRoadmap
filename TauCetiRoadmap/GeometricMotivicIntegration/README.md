@@ -367,14 +367,19 @@ values in M̂_k:
   (Looijenga, §2, Proposition 2.2; Denef–Loeser 2002, Appendix, Definition A.5 and Theorem A.6).
   Cylinders are measurable with the measure above, and a countable disjoint union of measurable
   sets with measures tending to 0 is measurable, with μ σ-additive;
-- integrals: for a measurable A and α : A → ℤ ∪ {∞} with measurable fibres α⁻¹(m), bounded below,
-  ∫_A 𝕃^(−α) dμ = Σ_m μ(α⁻¹(m))𝕃^(−m) when the series converges in M̂_k; with values in
-  M̂_k[𝕃^(1/r)] for α valued in (1/r)ℤ ∪ {∞}.
+- integrals: for a measurable A and α : A → ℤ ∪ {∞} with measurable fibres α⁻¹(m),
+  ∫_A 𝕃^(−α) dμ = Σ_(m∈ℤ) μ(α⁻¹(m))𝕃^(−m) when the series converges in M̂_k, and 𝕃^(−α) is then
+  called integrable on A; it is integrable when α is bounded below, since μ(B) ∈ F^c for every
+  measurable B ⊆ A once μ(A) ∈ F^c (Denef–Loeser 2002, Definition–Proposition 1.13, Proposition
+  A.7 (ii) and the definition after Theorem A.6); with values in M̂_k[𝕃^(1/r)] for α valued in
+  (1/r)ℤ ∪ {∞}.
 
-Prove the limit formula μ(A) = lim_n [π_n A]𝕃^(−(n+1)d) for every cylinder A, with μ(L(X)) ≠ 0
-when X ≠ ∅ (Denef–Loeser 1999, Theorem 7.1), and the
-dimension statement: for X smooth and a nonempty cylinder C of codimension c in the sense of
-JetSchemesAndArcSpaces §7.1, μ(C) ∈ F^c ∖ F^(c+1), proved for k = ℂ from deg E = 2 dim (§0.4) and
+Prove the limit formula μ(A) = lim_n [π_n A]𝕃^(−(n+1)d) for every cylinder A, from Lemmas 4.1
+and 4.4 of Denef–Loeser 1999 as in the proof of its Theorem 7.1 (Denef–Loeser 2001, §4.3, where
+cylinders are the constructible subsets of L(X)), μ(L(X)) ≠ 0 when X ≠ ∅ (Denef–Loeser 1999,
+Theorem 7.1), and the dimension statement: for X smooth and a nonempty cylinder C of
+codimension c in the sense of JetSchemesAndArcSpaces §7.1, μ(C) ∈ F^c ∖ F^(c+1), proved for
+k = ℂ from deg E = 2 dim (§0.4) and
 for general k by §0.5's transport applied to the finitely many varieties defining C. The relative
 version over X (values in the completion of M_X along the analogous filtration) is constructed in
 the same way (Looijenga, §2).
@@ -399,7 +404,8 @@ the same way (Looijenga, §2).
 Let h : Y → X be a proper birational morphism of reduced varieties of pure dimension d over k of
 characteristic zero with Y smooth, and A ⊆ L(Y) measurable with L(h) injective on A off a set of
 measure 0 (the latter holds automatically for A disjoint from L(V(Jac_h)) ∪ L(h⁻¹X_sing)). Prove:
-L(h)(A) is measurable, and for α : L(h)(A) → ℤ ∪ {∞} as in §1.3,
+L(h)(A) is measurable, and for α : L(h)(A) → ℤ ∪ {∞} with 𝕃^(−α) integrable (§1.3),
+𝕃^(−α∘L(h) − ord_t Jac_h) is integrable on A and
 
 ∫_(L(h)(A)) 𝕃^(−α) dμ_(L(X)) = ∫_A 𝕃^(−α∘L(h) − ord_t Jac_h) dμ_(L(Y)),
 
@@ -435,7 +441,7 @@ cylinders are strongly measurable. Prove:
   fibre 𝔸^e (Denef–Loeser 2002, Lemma 1.17, whose proof follows that of Lemma 3.4 of
   Denef–Loeser 1999);
 - the image under h of a measurable, or strongly measurable, set is measurable, or strongly
-  measurable (Theorem A.8 there);
+  measurable (Denef–Loeser 2002, Theorem A.8);
 - **change of variables.** If h maps a strongly measurable B ⊆ L(Y) bijectively onto a strongly
   measurable A ⊆ L(X), then for every α : A → ℤ ∪ {∞} with 𝕃^(−α) integrable, α∘h + ord_t Jac_h
   is integrable on B and ∫_A 𝕃^(−α) dμ_(L(X)) = ∫_B 𝕃^(−α∘h − ord_t Jac_h) dμ_(L(Y))
@@ -498,9 +504,10 @@ The computation: on Cont^m(E), ord_t D = Σ m_i(ν_i − 1), and Σ_(m≥1) (�
 ### 1.6 Products
 
 By JetSchemesAndArcSpaces §§4.2 and 4.4 (products), L_n(X × X′) = L_n(X) × L_n(X′) and
-L(X × X′) = L(X) × L(X′), compatibly with the truncations. Prove: for cylinders A ⊆ L(X),
-A′ ⊆ L(X′) the product A × A′ is a cylinder with μ(A × A′) = μ(A)μ(A′); for measurable A, A′ the
-product is measurable with the same formula; and
+L(X × X′) = L(X) × L(X′), compatibly with the truncations. Prove, for X and X′ reduced of pure
+dimensions d and d′ (X × X′ is then reduced of pure dimension d + d′, k being of characteristic
+zero): for cylinders A ⊆ L(X), A′ ⊆ L(X′) the product A × A′ is a cylinder with
+μ(A × A′) = μ(A)μ(A′); for measurable A, A′ the product is measurable with the same formula; and
 ∫_(A×A′) 𝕃^(−α(γ)−α′(γ′)) dμ = ∫_A 𝕃^(−α) dμ · ∫_(A′) 𝕃^(−α′) dμ when both converge. These
 statements are derived from §§1.2–1.3, with no separate source: the proof is the product of the
 defining partitions and the multiplicativity of classes.
@@ -514,15 +521,16 @@ defining partitions and the multiplicativity of classes.
 
 ### 1.7 Semi-algebraic sets and rationality of the arc Poincaré series
 
-Define semi-algebraic subsets of L(X) and simple functions as in Denef–Loeser 1999, §2, through
-formulas in the Denef–Pas language over k((t)) with residue field k; prove that images of
-semi-algebraic sets under L(h) are semi-algebraic (Pas's theorem, through
-LogicAndDefinabilityInNumberTheory §1.3), that semi-algebraic sets are measurable, and that
-the measure of Denef–Loeser 1999, Definition–Proposition 3.2 agrees with §1.3. Define likewise
+Let X be a reduced variety of pure dimension d over k; in the rationality of P(T) and J(T) below,
+X is any variety. Define semi-algebraic subsets of L(X) and simple functions as in Denef–Loeser
+1999, §2, through formulas in the Denef–Pas language over k((t)) with residue field k; prove that
+images of semi-algebraic sets under L(h) are semi-algebraic (Pas's theorem, through
+LogicAndDefinabilityInNumberTheory §1.3), that semi-algebraic sets are measurable, and that the
+measure of Denef–Loeser 1999, Definition–Proposition 3.2 agrees with §1.3. Define likewise
 k[t]-semi-algebraic subsets of L(X) and k[t]-simple functions, in which the polynomials inside the
 order and angular-component conditions have coefficients in k[t] (Denef–Loeser 2002, 1.4 and 1.6).
 Prove Pas's theorem for them, through the parameter form of LogicAndDefinabilityInNumberTheory
-§1.3 (Theorem 1.5 there); that their images under the k[t]-morphisms of §1.4 are
+§1.3 (Denef–Loeser 2002, Theorem 1.5); that their images under the k[t]-morphisms of §1.4 are
 k[t]-semi-algebraic and their truncations π_n(A) constructible (Proposition 1.7 there); that
 ord_t Jac_h of a k[t]-morphism, and the order along arcs of a rational d-form on an irreducible X,
 are k[t]-simple (1.14 and Lemma 1.15 there); and that k[t]-semi-algebraic sets are strongly
@@ -531,15 +539,19 @@ Prove:
 
 - **Limit formula.** μ(A) = lim_n [π_n A]𝕃^(−(n+1)d) for every semi-algebraic A (Denef–Loeser
   1999, Theorem 7.1).
-- **Rationality of integrals.** For a semi-algebraic family A_n (n ∈ ℕ^r) and a simple α, the
-  series Σ_n T^n ∫_(A_n) 𝕃^(−α(·, n)) dμ lies in the subring of M̂_k[[T]] generated by the image of
-  M_k[T], (𝕃^i − 1)⁻¹ (i ≥ 1) and (1 − 𝕃^(−a)T^b)⁻¹ (a ∈ ℕ, b ∈ ℕ^r ∖ 0) (Denef–Loeser 1999,
-  Theorem 5.1); in particular μ(A) ∈ M̄_k[((𝕃^i − 1)⁻¹)_(i≥1)] (its Corollary).
+- **Rationality of integrals.** For a semi-algebraic family A_n (n ∈ ℕ^r) and a simple α with
+  values in ℕ, the series Σ_n T^n ∫_(A_n) 𝕃^(−α(·, n)) dμ lies in the subring of M̂_k[[T]]
+  generated by the image of M_k[T], (𝕃^i − 1)⁻¹ (i ≥ 1) and (1 − 𝕃^(−a)T^b)⁻¹ (a ∈ ℕ,
+  b ∈ ℕ^r ∖ 0) (Denef–Loeser 1999, Theorem 5.1); in particular μ(A) ∈ M̄_k[((𝕃^i − 1)⁻¹)_(i≥1)]
+  (its Corollary).
 - **Rationality of P(T).** P(T) = Σ_n [π_n L(X)]T^n ∈ M_k[[T]] lies in the subring generated by
   M_k[T] and (1 − 𝕃^a T^b)⁻¹, a ∈ ℤ, b ≥ 1 (Denef–Loeser 1999, Theorem 1.1, through Theorem 5.4);
   relatively over X, P(T) and J(T) = Σ_n [L_n(X)/X]T^n are rational in M_X[[T]] with such
   denominators (Denef–Loeser 2001, Theorem 2.3.1). Every additive multiplicative invariant χ with
   χ(𝔸¹) not a zero divisor gives rational series χ(P), χ(J) (Denef–Loeser 2001, Theorem 2.2.1).
+  For X not reduced, π_n L(X) = π_n L(X_red), since every arc factors through X_red; and the proof
+  of Denef–Loeser 1999, Theorem 5.4, run on affine charts of X closed in a smooth W with the
+  family Cont^(≥n+1)(𝓘_X) ⊆ L(W) (n ∈ ℕ), whose n-th member truncates onto L_n(X), gives J(T).
 
 *Needs:* §§1.3, 1.4, 1.5; LogicAndDefinabilityInNumberTheory §§1.1, 1.3, 3.4;
 ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2.
@@ -550,6 +562,10 @@ ResolutionOfSingularitiesCharacteristicZero §§5.1–5.2.
 - X smooth of dimension d: [π_n L(X)] = [X]𝕃^(nd), so P(T) = [X]/(1 − 𝕃^d T).
 - P(T) and J(T) differ for singular X: for X = Spec k[x]/(x²), π_n L(X) is a single point (the
   only arc is x = 0), so P(T) = 1/(1 − T), while L_n(X) = {ord_t x ≥ ⌈(n+1)/2⌉} ≅ 𝔸^(⌊(n+1)/2⌋).
+- Negative control (α with values in ℕ): on X = 𝔸¹ with r = 1, A_n = L(𝔸¹) and the simple
+  function α(x, n) = −n, the series is Σ_n 𝕃^n T^n = (1 − 𝕃T)⁻¹, which for k ⊆ ℂ is not in the
+  subring: the T-coefficients of each generator, hence of each element, lie in one F^(−C), while
+  𝕃^n ∉ F^(−n+1), since deg E(𝕃^n) = 2n and deg E ≤ −2m on F^m (§0.4).
 
 ### Dependencies
 
@@ -1047,8 +1063,8 @@ Betti numbers (Batyrev 1999, Theorem 1.1); here §2.4 supplies the Betti numbers
 
 ### 5.4 Comparison with the Cluckers–Loeser motivic integral
 
-Let k be a field of characteristic zero, X a variety of dimension d over k, 𝒳₀ = X ⊗_k k⟦t⟧ and
-𝒳 = X ⊗_k k((t)). Construct the canonical volume form |ω₀| on h_𝒳 of the model 𝒳₀: on a finite
+Let k be a field of characteristic zero, X a reduced variety of pure dimension d over k,
+𝒳₀ = X ⊗_k k⟦t⟧ and 𝒳 = X ⊗_k k((t)). Construct the canonical volume form |ω₀| on h_𝒳 of the model 𝒳₀: on a finite
 cover of the locus where Ω^d_(𝒳₀/k⟦t⟧) is invertible by opens on which it is generated by a form
 ω_i, the volume forms |ω_i| (LogicAndDefinabilityInNumberTheory §3.7, volume forms on varieties)
 glue to a unique |ω₀|, independent of the cover (Cluckers–Loeser, §8.6). A definable subassignment
@@ -1300,12 +1316,13 @@ simple normal crossings divisors.
   [arXiv:math/0006050](https://arxiv.org/abs/math/0006050). Theorems 2.2.1 and 2.3.1, §§2.3–2.4,
   §§3.1–3.2, Definition 3.2.1, Theorem 3.3.1, Corollary 3.3.2, §3.3.3, §3.4 (formulas (∗), (∗∗),
   Conjectures 3.4.1–3.4.2), Theorems 3.5.1–3.5.2, Definition 3.5.3, Notation 3.5.4, Theorem 3.5.5,
-  §§4.1–4.2, Theorem 4.1.1.
+  §§4.1–4.3, Theorem 4.1.1.
 - Jan Denef and François Loeser, *Motivic integration, quotient singularities and the McKay
   correspondence*, Compositio Math. 131 (2002), 267–290;
-  [arXiv:math/9903187](https://arxiv.org/abs/math/9903187). 1.14 (order of a form along an arc),
+  [arXiv:math/9903187](https://arxiv.org/abs/math/9903187). Theorem 1.5 (Pas's theorem),
+  Definition–Proposition 1.13, 1.14 (order of a form along an arc),
   §3.1 (Gorenstein measure), §3.2, Theorem 3.6, §5 (formula (∗)), Theorem 5.1, Corollaries 5.2–5.3,
-  Appendix (Definition A.5, Theorem A.6, Theorem A.10).
+  Appendix (Definition A.5, Theorem A.6, Proposition A.7, Theorem A.8, Theorem A.10).
 - Marvin J. Greenberg, *Rational points in Henselian discrete valuation rings*, Publ. Math. IHÉS
   31 (1966), 59–64. Theorem 1, Corollaries 1–2, Remark.
 - Eduard Looijenga, *Motivic measures*, Séminaire Bourbaki 874, Astérisque 276 (2002), 267–297;
