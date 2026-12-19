@@ -557,8 +557,18 @@ Prove, for `m ≥ 1`, a ball `B = B_R(x₀) ⊆ G` and `φ` continuous on its sp
 Route for existence. For `φ` the restriction of a `C^{2,γ}` function: the bound
 `sup |u| ≤ sup |φ|`; a boundary gradient bound from affine barriers, the ball being uniformly
 convex; the global gradient bound `sup_B ‖∇u‖ = sup_{∂B} ‖∇u‖`, each derivative of a solution
-satisfying a linear equation with a maximum principle; a global Hölder bound for `∇u`, the equation
-being uniformly elliptic on bounded gradients, and the Schauder estimate of PDE §5.6; then the
+satisfying a linear equation with a maximum principle; a Hölder bound for `∇u` on the closed ball,
+the equation being uniformly elliptic on bounded gradients, proved here (Gilbarg–Trudinger, §13.4,
+for the estimate at the boundary): inside, PDE §5.4 for the derivatives of `u`; near the sphere,
+the derivatives `Xu` of `u` along the rotations about `x₀`, which are tangential to the sphere,
+solve the divergence-form equation obtained by differentiating the minimal surface equation, with
+the matching derivatives of `φ` as boundary values, so the global estimate of PDE §9.1 on `B`
+bounds them in `C^β`; with `ν` the unit radial vector, the equation bounds the gradient of
+`ψ = ⟪∇u, ν⟫/√(1 + ‖∇u‖²)` by a constant times `1 + Σ_X ‖∇(Xu)‖`, `X` running over a basis of
+the infinitesimal rotations, so `ψ` is `C^β` up to the sphere by the boundary Caccioppoli
+inequality for the `Xu` and Campanato's characterization (PDE §1.7), and
+`⟪∇u, ν⟫ = ψ √(1 + ‖∇_T u‖²)/√(1 − ψ²)`, `∇_T u` the tangential part of `∇u`; and the Schauder
+estimate of PDE §5.6; then the
 Leray–Schauder principle: a compact map `T` of a Banach space into itself for which the solutions
 of `u = τ T u`, `0 ≤ τ ≤ 1`, are bounded has a fixed point, by Schauder's theorem (BanachAlgebras
 §8.2) applied to the radial truncation of `T` at a radius larger than the norm of every such
@@ -570,8 +580,8 @@ uniform in `τ`, bound these solutions in `C^{1,β}`. For continuous
 `φ`: approximate uniformly by such data, use comparison for uniform convergence on the closed
 ball, and §3.2 for convergence of derivatives inside.
 
-*Needs:* §3.2; PDE §3.2, §5.4, §5.6; BanachAlgebras §8.2; RiemannianGeometry/MinimalSurfaces §2.1,
-§2.2.
+*Needs:* §3.2; PDE §1.7, §3.2, §5.4, §5.6, §9.1; BanachAlgebras §8.2;
+RiemannianGeometry/MinimalSurfaces §2.1, §2.2.
 
 **Checks.**
 - `φ` the restriction of an affine function: the solution is that function.
@@ -956,9 +966,12 @@ rate, and the uniqueness of the Bombieri–De Giorgi–Giusti solution.
 
 ### From TauCetiRoadmap.PDE
 
-- §3.2: the strong maximum principle and the comparison principle. §5.4: the Harnack inequality for
-  nonnegative weak solutions of divergence-form equations. §5.6: Schauder estimates and the
-  classical Dirichlet problem.
+- §1.7: Campanato's characterization of Hölder spaces on bounded Lipschitz domains.
+- §3.2: the strong maximum principle and the comparison principle. §5.4: interior Hölder
+  continuity, and the Harnack inequality for nonnegative weak solutions, of divergence-form
+  equations. §5.6: Schauder estimates and the classical Dirichlet problem.
+- §9.1: the global Hölder estimate on a bounded `C^{1,1}` domain for the weak Dirichlet solution
+  of a uniformly elliptic divergence-form equation with bounded measurable coefficients.
 
 ### From TauCetiRoadmap.BanachAlgebras
 
@@ -999,7 +1012,8 @@ rate, and the uniqueness of the Bombieri–De Giorgi–Giusti solution.
 - J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math. 14
   (1961), 577–591.
 - D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*, second
-  edition, Springer, 1983. Chapter 16 (Theorems 16.5 and 16.8).
+  edition, Springer, 1983. §13.4 (the boundary Hölder estimate for the gradient) and Chapter 16
+  (Theorems 16.5 and 16.8).
 - H. Federer, *The singular sets of area minimizing rectifiable currents with codimension one and
   of area minimizing flat chains modulo two with arbitrary codimension*, Bull. Amer. Math. Soc. 76
   (1970), 767–771.
