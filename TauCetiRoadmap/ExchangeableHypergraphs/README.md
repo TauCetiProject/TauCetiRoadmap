@@ -671,12 +671,15 @@ Prove:
 - the sample is exchangeable and dissociated;
 - **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture.** There is a measurable
   symmetric `W : I × (ProperFace k → I) → I` such that the law is the mixture over `t` uniform of
-  the samples of `W (t, ·)`;
+  the samples of `W (t, ·)`. This is Austin's form of the Elek–Szegedy theorem (Theorem 4.1,
+  p. 126), stated there through cylinder probabilities;
 - **exchangeable dissociated laws are samples of a single hypergraphon.**
 
 The threshold `W` is the conditional probability of an edge given the lower uniforms. It comes
 from §3.2 by integrating out the top uniform, with Tau Ceti's
-`map_prod_infinitePi_eq_of_ae_map_eq`.
+`map_prod_infinitePi_eq_of_ae_map_eq`. Austin's proof first outsources the noise of his kernels
+to uniform variables (Lemma 4.2, p. 127). Here §3.2 has already done that, and only the top
+uniform remains to be integrated out.
 
 *Needs:* §§3.2, 4.2; Tau Ceti `map_prod_infinitePi_eq_of_ae_map_eq`.
 
@@ -843,7 +846,8 @@ The following are outside this roadmap:
 | §3.2 `k`-set representation | Kallenberg 2005, Theorem 7.15, p. 318, last sentence |
 | §3.2 in kernel form | Austin 2008, Theorem 2.9, p. 93 |
 | §§4.1–4.3 dissociation | Derived; Tau Ceti's two-dimensional proofs |
-| §§5.2–5.3 hypergraphons, graphs | Derived; Diaconis–Janson 2008, Theorem 5.3 |
+| §5.2 hypergraphon mixture | Austin 2008, Theorem 4.1, p. 126; Lemma 4.2, p. 127 |
+| §§5.2–5.3 single samples, graphs | Derived; Diaconis–Janson 2008, Theorem 5.3 |
 
 - T. Austin, "On exchangeable random variables and the statistics of large graphs and
   hypergraphs", *Probability Surveys* 5 (2008), 80–145, <https://doi.org/10.1214/08-PS124>. The
