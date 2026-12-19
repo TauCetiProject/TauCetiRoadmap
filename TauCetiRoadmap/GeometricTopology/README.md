@@ -6340,7 +6340,7 @@ every convention of this layer.
 
 Layer 1 (surfaces, tubes, connected sums), Layer 2.2 (Schoenflies), Layer 3.3 (isotopy
 extension), Layer 5.1 (the exterior); Tau Ceti's knot-theory carriers; Mathlib's quandles and
-braid words; TypeAHeckeAlgebras H1, H2; TemperleyLieb Layers 2–6 (Layers 4–5 for 4.5.1, 4.5.3
+braid words; TypeAHeckeAlgebras Layers 1 and 2; TemperleyLieb Layers 2–6 (Layers 4–5 for 4.5.1, 4.5.3
 and 4.5.6, Layers 2–4 and 6 for 4.8.1); Subfactors §§3.1–3.3 (for 4.5.6); ReductiveGroups §11A
 (strand systems and the native braid group, for Layer 4.2.8); GarsideTheory §§3.2, 3.3 and 6.1–6.3
 (normal forms, super summit sets, centres and the type `A` dictionary, for 4.12). The signature
