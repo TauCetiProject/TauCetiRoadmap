@@ -17,10 +17,11 @@ The headline theorems are these.
   finite depth, transverse to `∂M`, having every component of `S` as a leaf, and also one with
   these properties other than finite depth that is smooth away from the toral components of `S`.
 - *Thurston's inequality on sutured manifolds and Gabai's realization.* The relative Euler class
-  of a taut foliation of a sutured manifold with toral boundary has dual sutured norm at most one.
-  A compact leaf of a taut foliation transverse to the boundary is a taut surface. Every vertex of
-  the dual unit ball of the Thurston norm of a compact orientable irreducible manifold `M` with
-  empty or toral boundary and `H₂(M, ∂M; ℝ) ≠ 0` is the Euler class of a taut foliation.
+  of a taut foliation of a sutured manifold with toral boundary, no leaf of which is a sphere or a
+  disc, has dual sutured norm at most one. A compact leaf of a taut foliation transverse to the
+  boundary is a taut surface. Every vertex of the dual unit ball of the Thurston norm of a compact
+  orientable irreducible manifold `M` other than the solid torus, with empty or toral boundary and
+  `H₂(M, ∂M; ℝ) ≠ 0`, is the Euler class of a taut foliation.
 - *Norms of maps and covers.* For `M` compact orientable with empty or toral boundary, the
   Thurston norm of a class equals the least `χ₋/n` over all continuous maps of surfaces
   representing `n` times the class, and equals half its Gromov norm; under a covering of degree
@@ -352,15 +353,15 @@ fibre exactly when its complementary sutured manifold decomposes into a product 
 a Murasugi sum of surfaces is of minimal genus when both summands are (Gabai,
 *The Murasugi sum is a natural geometric operation*, Contemp. Math. 20 (1983)), and is a fibre
 exactly when both summands are (the same paper and its sequel *II*, Contemp. Math. 44 (1985));
-and the surface of Seifert's algorithm on a reduced alternating diagram is of minimal genus, so
-that the genus of an alternating knot is half the degree span of its Alexander polynomial (Gabai,
+and the surface of Seifert's algorithm on a reduced alternating diagram is of minimal genus (Gabai,
 *Genera of the alternating links*, Duke Math. J. 53 (1986)).
 
 *Needs:* §2.4, §3.1; GeometricTopology §4.3, GeometricTopology §4.3.2.
 
 **Checks.**
-- *Figure-eight and trefoil.* Their alternating diagrams' Seifert surfaces have genus one,
-  matching half the span `2` of `t² − 3t + 1` and of `t² − t + 1` (by evaluation).
+- *Figure-eight and trefoil.* Their alternating diagrams' Seifert surfaces have genus one, and
+  half the span `2` of `t² − 3t + 1` and of `t² − t + 1` bounds the genus from below, so both
+  surfaces are of minimal genus (by evaluation).
 - *Plumbing Hopf bands.* The Murasugi sum of two Hopf bands is the fibre of the trefoil or of the
   figure-eight knot, fibred as both summands are.
 - *The unlink.* Two disjoint discs bound the two-component unlink with `χ = 2`, the largest value,
@@ -569,30 +570,40 @@ GeometricTopologyPartII §11.3; this section proves the general form for `C^{∞
 ### 6.3 The sutured Euler class inequality and taut compact leaves
 
 Prove `|⟨e(F), [S]⟩| ≤ χ_s₋(S)` for every admissible surface in a taut foliation of a sutured
-manifold with toral boundary, so that `x_s*(e(F)) ≤ 1` (Yazdi, inequality (3)); Thurston's
-relative inequality `x*(e(TF)) ≤ 1` in `H²(M)`, and in `H²(M, ∂M)` with §6.1's relative class
-when `∂M` is a union of tori, for Reebless `C^{∞,0}`
+manifold with toral boundary, so that `x_s*(e(F)) ≤ 1` (Yazdi, inequality (3), stated there with
+`|χ_s(S)|` on the right); and Thurston's relative inequality `x*(e(TF)) ≤ 1` in `H²(M)`, and in
+`H²(M, ∂M)` with §6.1's relative class when `∂M` is a union of tori, for Reebless `C^{∞,0}`
 foliations whose boundary components are leaves or transverse with Reebless induced foliation
-(Thurston, Corollary 1; Yazdi, Theorem 3.1 and §3). Prove that a compact leaf of a taut oriented
-foliation of `M` transverse to `∂M` is a taut surface (Agol, Theorem 3.5; Thurston, Corollary 2),
-and that the leaves of a finite-depth taut foliation of §5.2 realize the norm.
+(Thurston, Corollary 1; Yazdi, Theorem 3.1 and §3). Both inequalities assume that no leaf of the
+foliation is a sphere or a disc; when the boundary is transverse to the foliation, this excludes
+exactly the product foliations of `S² × S¹` and `D² × S¹`, by the Reeb stability of §4.2. Prove
+that a compact leaf of a taut oriented foliation of `M` transverse to `∂M` is a taut surface
+(Agol, Theorem 3.5; Thurston, Corollary 2), and that the leaves of a finite-depth taut foliation
+of §5.2 realize the norm.
 
-*Needs:* §1.4, §6.1, §6.2; GeometricTopologyPartII §11.3.
+*Needs:* §1.4, §4.2, §6.1, §6.2; GeometricTopologyPartII §11.3.
+
+**Checks.**
+- *Disc and sphere leaves.* The foliation of `D² × S¹` by the discs `D² × {θ}` is taut, with
+  `γ = T(γ) = ∂M`; its leaf `D` pairs to `±χ(D) = ±1` with `e(F)` (§6.1), while
+  `χ_s₋(D) = 0 = x([D])`. The product foliation of `S² × S¹` pairs to `±2` with `[S²]`, a class
+  of norm `0`. Both inequalities fail for these two foliations.
 
 ### 6.4 Gabai's realization theorem
 
-Prove: for compact orientable irreducible `M` with empty or toral boundary and
+Prove: for compact orientable irreducible `M`, not a solid torus, with empty or toral boundary and
 `H₂(M, ∂M; ℝ) ≠ 0`, every vertex of the dual unit ball of `x` in `H²(M, ∂M; ℝ)` is the Euler class
 of a taut foliation (Gabai, *Problems in foliations and laminations*, AMS/IP Stud. Adv. Math. 2
 (1997), Remark 7.3; Yazdi, Theorem 1.2; proof in Gabai–Yazdi, *The fully marked surface
 theorem*). The route is a taut surface `S` dual to the face of the norm ball on which the vertex
-is attained, Gabai's foliation with `S` as a leaf (§5.2), and the equality case of §6.3. Derive
+is attained, Gabai's foliation with `S` as a leaf (§5.2), which has no sphere or disc leaf by
+§4.2, and the equality case of §6.3. Derive
 that when `b₁(M) = 1` every integral class of dual norm one agrees modulo torsion with the Euler
 class of a taut foliation: the dual ball is an interval whose two endpoints are vertices (Yazdi,
 §1). This is the real form
 of the Euler class one conjecture, not Tau Ceti's integral `TauCeti.EulerClassOneConjecture`.
 
-*Needs:* §5.2, §6.3; GeometricTopologyPartII §11.1.
+*Needs:* §4.2, §5.2, §6.3; GeometricTopologyPartII §11.1.
 
 **Checks.**
 - *`Σ_g × S¹`.* The product foliation has Euler class pairing to `2 − 2g` with `[Σ_g]`, a vertex
@@ -601,6 +612,10 @@ of the Euler class one conjecture, not Tau Ceti's integral `TauCeti.EulerClassOn
 - *`S³`.* `H²(S³; ℝ) = 0`, so the dual unit ball is the point `0`, its only vertex; but `S³`
   carries no taut foliation, since the closed transversals of one are essential (§4.2) and
   `π₁(S³)` is trivial. Hence the hypothesis `H₂(M, ∂M; ℝ) ≠ 0`.
+- *The solid torus.* For `D² × S¹`, `H₂(M, ∂M; ℝ) = ℝ[D]` with `x([D]) = 0`, so the dual unit ball
+  is the point `0`. A foliation transverse to the boundary pairs oddly with `[D]`, its index sum
+  on `D` having the parity of the Poincaré–Hopf sum `χ(D) = 1` (§6.1), so `0` is realized by no
+  taut foliation. Hence the solid torus is excluded.
 
 ### Dependencies
 
@@ -617,8 +632,10 @@ Gromov norm on `H₂(M, ∂M; ℝ)` as the `ℓ¹`-seminorm of relative cycles, 
 and `H₂(M, ∂M; ℝ)` for `M` compact orientable with empty or toral boundary (Gabai I, Corollary
 6.18; Kitayama, Theorem 2.22). The route:
 - `x_sg ≤ x`, an embedded surface being a map.
-- `x ≤ x_sg` for irreducible `M`: take the taut foliation of §5.2 with a taut representative `S`
-  of `z` as a leaf, so `⟨e(F), z⟩ = −x(z)`, and Thurston's inequality for maps of surfaces in
+- `x ≤ x_sg` for irreducible `M`. On the solid torus `x = 0` and there is nothing to prove.
+  Otherwise `M` is closed or `∂M` is incompressible, so no component of a taut representative `S`
+  of `z` is a sphere or a disc: take the taut foliation of §5.2 with `S` as a leaf, so
+  `⟨e(F), z⟩ = χ(S) = −x(z)`, and Thurston's inequality for maps of surfaces in
   general position with respect to `F`, `|⟨e(F), f_*[S']⟩| ≤ χ₋(S')` (Gabai I, §6; §6.3 for the
   boundary case).
 - `x_sg = ‖·‖₁ / 2`, elementary in both directions: a map of a surface of genus `g ≥ 1` pushes
