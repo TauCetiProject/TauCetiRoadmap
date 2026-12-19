@@ -116,6 +116,9 @@ HilbertCubeAndZSets §§1.2, 4.1, 4.2.
   points are not distinguished from the others.
 - `Q` is not an `ℓ²`-manifold and `ℓ²` is not a Q-manifold: one is compact and the other has no
   nonempty open subset with compact closure.
+- The empty space is an `ℓ²`-manifold and an ANR: for a closed embedding `e` of it into `Z`, the
+  open set `∅ ⊇ range e` carries the empty retraction. A definition asking for the retraction as a
+  function on all of `Z` would exclude it. It is not an AR, since a point admits no map to it.
 
 ### 1.2 Stability
 
@@ -590,12 +593,18 @@ groups); left translations are isometries for `d`. Targets, following Banakh and
 Corollary 2.3 (2) recovers the theorem:
 
 - **two-sided completeness**: for a Polish group `G`, the metric
-  `ρ (x, y) = d x y + d x⁻¹ y⁻¹` induces the topology of `G` and is complete. Route: the
-  completion `Ĝ` of `(G, ρ)` carries a topological group structure extending that of `G`
-  (Raikov), and `G`, being completely metrizable, is a dense `G_δ` subgroup of it; a coset `g * G`
-  with `g ∉ G` would be a second dense `G_δ` subset of `Ĝ` disjoint from `G`, which the Baire
-  category theorem excludes, so `G = Ĝ` (Banakh and Repovš, proof of Corollary 2.2, for both
-  facts);
+  `ρ (x, y) = d x y + d x⁻¹ y⁻¹` induces the topology of `G` and is complete. Route: inversion is
+  an isometry of `ρ`, and the product `(x n * y n)` of two `ρ`-Cauchy sequences is `ρ`-Cauchy.
+  Left invariance gives
+  `d (x n * y n) (x m * y m) ≤ d (y n) (y m) + d ((y m)⁻¹ * ((x m)⁻¹ * x n) * y m) 1`,
+  where `d ((x m)⁻¹ * x n) 1 = d (x n) (x m)`, and the conjugations `a ↦ (y m)⁻¹ * a * y m` are
+  equicontinuous at `1` because the set of the `y m` is totally bounded for `d`; the same bound
+  for `(y n)⁻¹ * (x n)⁻¹` handles the inverses. So multiplication and inversion extend
+  continuously to the completion `Ĝ` of `(G, ρ)` (`UniformSpace.Completion`,
+  `IsDenseInducing.continuous_extend`) and make it a topological group with `G` a dense subgroup
+  (Raikov). Being completely metrizable, `G` is a `G_δ` in `Ĝ`; a coset `g * G` with `g ∉ G`
+  would be a second dense `G_δ` subset of `Ĝ` disjoint from `G`, which the Baire category theorem
+  excludes, so `G = Ĝ` (Banakh and Repovš, proof of Corollary 2.2, where both facts are used);
 - **no small ball is totally bounded**: if a Polish group `G` has a neighbourhood of the identity
   that is totally bounded for `d`, then `G` is locally compact. Route: some closed ball `W` about
   `1` is then totally bounded; `W` is symmetric, since `d 1 g⁻¹ = d g 1`, so every sequence in
@@ -641,7 +650,7 @@ Corollaries, each a target.
 
 *Needs:* §§4.1, 4.2, 4.3; AbsoluteRetractsAndExtensors §§1.1, 1.2, 2.4;
 LocallyCompactGroupsAndGleasonYamabe §0.3; Mathlib `IsTopologicalGroup`, `PolishSpace`,
-`LocallyCompactSpace`.
+`LocallyCompactSpace`, `UniformSpace.Completion`, `IsDenseInducing.continuous_extend`.
 
 **Checks.**
 
@@ -706,6 +715,9 @@ The following belong elsewhere.
   `Mathlib/Topology/Semicontinuity/Michael.lean`: `LowerHemicontinuous.exists_continuous_selection`,
   Michael's selection theorem for a lower hemicontinuous map from a paracompact normal space to a
   Fréchet space with closed convex nonempty values; used for the Bartle–Graves step of §5.1.
+- `Mathlib/Topology/UniformSpace/Completion.lean`: `UniformSpace.Completion`.
+  `Mathlib/Topology/DenseEmbedding.lean`: `IsDenseInducing.continuous_extend`, the continuous
+  extension of a map from a dense subspace; used for the two-sided completion of §5.3.
 - Mathlib has no manifolds modelled on `ℓ²` in the topological category beyond `ChartedSpace`,
   and no theorem identifying a space with `ℓ²` up to homeomorphism other than through linear
   isometries.

@@ -33,12 +33,14 @@ abbrev L2 : Type := lp (fun _ : ℕ => ℝ) 2
 /-! ## Conventions: the predicates of the supplier roadmaps -/
 
 /-- A metric absolute neighbourhood retract (README Conventions, after AbsoluteRetractsAndExtensors,
-Conventions): a metrizable space that is a retract of a neighbourhood of its image under every
-closed embedding into a metrizable space. -/
+Conventions): a metrizable space such that for every closed embedding `e` into a metrizable space
+there are an open set `U` containing the image and a continuous retraction `r : U → X` with
+`r (e x) = x`. The retraction is a map on `U`, so the empty space is an ANR. -/
 def IsAbsoluteNeighborhoodRetract (X : Type u) [TopologicalSpace X] : Prop :=
   MetrizableSpace X ∧
     ∀ (Z : Type u) [TopologicalSpace Z] [MetrizableSpace Z] (e : X → Z), IsClosedEmbedding e →
-      ∃ (U : Set Z) (r : Z → X), IsOpen U ∧ range e ⊆ U ∧ ContinuousOn r U ∧ ∀ x, r (e x) = x
+      ∃ (U : Set Z) (_ : IsOpen U) (hU : range e ⊆ U) (r : C(U, X)),
+        ∀ x, r ⟨e x, hU (mem_range_self x)⟩ = x
 
 /-- An absolute retract (README Conventions, after AbsoluteRetractsAndExtensors §1.1): a
 metrizable space that is a retract of every metrizable space in which it is embedded as a closed
