@@ -58,7 +58,7 @@ structure LogNormalization where
   bijOn : Set.BijOn log {x | (principalModulus ℓ : ℤ_[ℓ]) ∣ x - 1} Set.univ
 
 /-- Logarithm normalizations exist: `x ↦ log(x) / q`, with the `ℓ`-adic logarithm, is one
-(Conventions, Checks). -/
+(README, Conventions, **Logarithm**). -/
 theorem LogNormalization.nonempty : Nonempty (LogNormalization ℓ) :=
   sorry
 
@@ -275,9 +275,14 @@ theorem nonempty_iso_of_isRado [Countable V] [Countable W] {Φ : DecoratedGraph 
 /-- **Homogeneity** (2.3): in a countable Rado graph every finite partial isomorphism extends to
 an automorphism. -/
 theorem exists_equiv_extending_of_isRado [Countable V] {Φ : DecoratedGraph ℓ L V level}
-    (hΦ : Φ.IsRado) :
-    letI := Φ.toStructure
-    ∀ g : (language ℓ).FGEquiv V V, ∃ e : (language ℓ).Equiv V V, g ≤ e.toEmbedding.toPartialEquiv :=
+    (hΦ : Φ.IsRado)
+    (g : @FirstOrder.Language.FGEquiv (language ℓ) V V Φ.toStructure Φ.toStructure) :
+    ∃ e : @FirstOrder.Language.Equiv (language ℓ) V V Φ.toStructure Φ.toStructure,
+      @LE.le _ (@FirstOrder.Language.PartialEquiv.instLE (language ℓ) V V Φ.toStructure
+          Φ.toStructure) g.val
+        (@FirstOrder.Language.Embedding.toPartialEquiv (language ℓ) V V Φ.toStructure
+          Φ.toStructure (@FirstOrder.Language.Equiv.toEmbedding (language ℓ) V V Φ.toStructure
+            Φ.toStructure e)) :=
   sorry
 
 /-- **KP Rem. 2.7** (2.4): in a Rado graph the labels out of `v_ℓ(2)` differ from those out of
@@ -364,28 +369,21 @@ section Layer4
 
 universe u
 
-/-- A **continuous alternating map** `A × A → B` of topological abelian groups. -/
-structure ContinuousAlternatingMap (A B : Type*) [AddCommGroup A] [TopologicalSpace A]
-    [AddCommGroup B] [TopologicalSpace B] where
-  /-- The underlying biadditive map. -/
-  toFun : A →+ A →+ B
-  continuous_uncurry : Continuous fun p : A × A => toFun p.1 p.2
-  map_self : ∀ a, toFun a a = 0
-
 /-- `b : A × A → W` is a **profinite exterior square** of the profinite abelian group `A`
 (KP Prop. 4.3, 4.2): every continuous alternating map to a profinite abelian group factors
-uniquely through `b` by a continuous homomorphism. -/
+uniquely through `b` by a continuous homomorphism. Alternating maps are Mathlib's
+`A [⋀^Fin 2]→L[ℤ] B`, biadditive, vanishing on the diagonal and continuous on `A × A`. -/
 def IsProfiniteExteriorSquare (A W : Type u) [AddCommGroup A] [TopologicalSpace A]
-    [AddCommGroup W] [TopologicalSpace W] (b : ContinuousAlternatingMap A W) : Prop :=
+    [AddCommGroup W] [TopologicalSpace W] (b : A [⋀^Fin 2]→L[ℤ] W) : Prop :=
   ∀ (B : Type u) [AddCommGroup B] [TopologicalSpace B] [IsTopologicalAddGroup B] [CompactSpace B]
-    [TotallyDisconnectedSpace B] (c : ContinuousAlternatingMap A B),
-    ∃! φ : W →ₜ+ B, ∀ a a', φ (b.toFun a a') = c.toFun a a'
+    [TotallyDisconnectedSpace B] (c : A [⋀^Fin 2]→L[ℤ] B),
+    ∃! φ : W →ₜ+ B, ∀ a a', φ (b ![a, a']) = c ![a, a']
 
 /-- `∧²_prof A = lim_U ∧²(A/U)` with `a₁ ∧ a₂` is a profinite exterior square (4.2). -/
 theorem exists_isProfiniteExteriorSquare (A : Type u) [AddCommGroup A] [TopologicalSpace A]
     [IsTopologicalAddGroup A] [CompactSpace A] [TotallyDisconnectedSpace A] :
     ∃ (W : Type u) (_ : AddCommGroup W) (_ : TopologicalSpace W) (_ : IsTopologicalAddGroup W)
-      (_ : CompactSpace W) (_ : TotallyDisconnectedSpace W) (b : ContinuousAlternatingMap A W),
+      (_ : CompactSpace W) (_ : TotallyDisconnectedSpace W) (b : A [⋀^Fin 2]→L[ℤ] W),
       IsProfiniteExteriorSquare A W b :=
   sorry
 
@@ -439,7 +437,7 @@ def IsContCoboundary {G M : Type*} [Group G] [TopologicalSpace G] [AddCommGroup 
 variable (L : LogNormalization ℓ) {V : Type*} (level : V → ℕ)
   (gen : (v : V) → (ZMod (ℓ ^ level v))ˣ)
 
-/-- The **two-step nilpotent pro-`ℓ` groups on `(Ω, f, g)`** (KP Defs. 4.1, 5.1, 5.2): characters
+/-- The **two-step nilpotent pro-`ℓ` groups on `(Ω, f, g)`** (KP Defs. 4.1, 5.1): characters
 `π_{v_ℓ(1)}, π_{v_ℓ(2)} : G → ℤ_ℓ` and `π_v : G → ℤ/ℓ^{f(v)}` with (C1)–(C4). (C3) is stated as
 "`π_v ∪ π_w` lies in the span of `θ̃_v, θ̃_w`", equivalent to the printed form (README 5.2, via 4.1). -/
 structure TwoNilpotentGroupOn (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
