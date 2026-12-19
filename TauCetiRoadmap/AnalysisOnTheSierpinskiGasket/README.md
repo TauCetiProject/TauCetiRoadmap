@@ -32,20 +32,34 @@ the sides of the `3^m` small triangles. Its renormalised energy is
   Gauss–Green formula). The Dirichlet problem `Δf = φ` with prescribed corner values has exactly
   one solution, and among functions continuous on `K` the solutions of `Δf = 0` are the harmonic
   ones.
+- *Random walks on the level graphs.* The simple random walk on the level-`(n+1)` graph started at
+  a vertex of level `n`, watched each time it reaches a vertex of level `n` other than the last
+  one it reached, is the simple random walk on the level-`n` graph, and the times between these
+  visits are independent of it and of each other, with law `ν{k} = (1/4)(3/4)^(k−2)` for `k ≥ 2`.
+  Hence the time `τ_n` that the walk on the level-`n` graph started at `p₀` needs to reach `p₁` or
+  `p₂` has the law of generation `n` of the Galton–Watson process with offspring law `ν`, with
+  mean `5^n`; `5^(−n) τ_n` converges in law to a law of mean `1` and variance `3/5` without atom
+  at `0`; and the mean time from one corner to another is `2 · 5^n`.
 
 The gasket, its iterated function system and its self-similar measure are those of
 FractalGeometry. The level graphs are finite electrical networks in the sense of
 ElectricalNetworksAndRandomWalks, whose Dirichlet problem, Dirichlet's principle and metric
-property of effective resistance are used here.
+property of effective resistance are used here. Their random walks are Tau Ceti's walks of
+networks and Markov chain path laws, and the scaling limit of their crossing times comes from
+the limit theorem for supercritical Galton–Watson processes of PopulationDynamics.
 
 Below, Layer 1 sets up the graphs and networks, Layer 2 the energies, Layer 3 harmonic
-functions, Layer 4 effective resistance and Layer 5 the Laplacian.
+functions, Layer 4 effective resistance, Layer 5 the Laplacian and Layer 6 the random walks on
+the level graphs.
 
 ## How to read the build
 
 Layer 1 depends on no other layer. Layer 2 uses Layer 1. Layer 3 uses Layers 1 and 2. Layer 4 uses
 Layers 1 and 2 and the density statement 1.2. Layer 5 uses Layers 1 to 3; 5.3 also uses 4.1, 4.2
-and 4.4, and 5.4 also uses 4.1 and 4.2. Every target ends with a *Needs:* line, and every claim
+and 4.4, and 5.4 also uses 4.1 and 4.2. Layer 6 uses 1.1, 1.3 and the corner vertices of 5.1,
+and PopulationDynamics 1.5 for 6.7; inside it, 6.2 is a first-step computation on the level-1
+graph, and 6.4 to 6.9 rest on the decimation theorem 6.3, a statement about path laws and
+stopping times. Every target has a *Needs:* line, and every claim
 carries a locator or says that it is proved here; a statement that specialises one of Kigami's
 general theorems says which of his hypotheses the gasket meets, and the Conventions say why it
 meets them. `Suggested.lean` states the headline theorems of every layer.
@@ -105,7 +119,35 @@ meets them. `Suggested.lean` states the headline theorems of every layer.
     `r = (1, 1, 1)`, Kigami's `H_m` is the graph Laplacian of the level-`m` graph with unit
     conductances, `H_m f (p) = ∑_(q ∼ p) (f(q) − f(p))`, so the Laplacian `L_m` of the level
     network of 1.3 is `−(5/3)^m H_m`, and Kigami's form `𝓔_m(u, v) = −λ^m ᵗu H_m v`
-    (Definition 6.6, p. 742) is `∑_x u(x) (L_m v)(x)`, which is `E_m` for `u = v`.
+    (Kig93, Definition 6.6, p. 742) is `∑_x u(x) (L_m v)(x)`, which is `E_m` for `u = v`.
+- **The walk (Layer 6).** In Layer 6 the level of a graph is `n` and `m ≤ n` is a lower level.
+  `G_n` is the level-`n` graph, with vertices `V_n` and edges `edges n`, and `deg_n(y)` is the
+  number of neighbours of `y` in it (`2` at the corners and `4` elsewhere, 1.1). The simple random
+  walk on `G_n` moves from `x` to each neighbour with probability `1/deg_n(x)`; it is the walk of
+  the level network of 1.3 (6.1), whose conductance is the same on every edge. Its path law from
+  `x` is a probability measure on paths `ℕ → V_n`; `P_x` and `E_x`, or `P` and `E` when the start
+  is fixed, are probability and expectation under it (this `E` is not the energy). Points of `V_m`
+  are vertices of `G_n`, and paths on different levels are compared as paths in the plane.
+- **Successive disjoint hits.** For a set `A` and a path `ω`, `σ₀` (not the shift maps `σᵢ` of
+  the coding map) is the first time `t ≥ 0` with `ω t ∈ A`, and `σ_(k+1)` is the first time
+  `t > σ_k` with `ω t ∈ A` and `ω t ≠ ω σ_k`. A time that does not exist is `∞`, and every later
+  one is `∞`. The *skeleton* is `s_k = ω σ_k` and the *durations* are `D_k = σ_(k+1) − σ_k`. Junk
+  values: the skeleton reads `ω 0` at an infinite `σ_k`, and a duration reads `0` when
+  `σ_(k+1) = ∞`; for the walks of Layer 6 every `σ_k` is finite almost surely, so no law sees the
+  junk.
+- **Crossing time.** `τ_n` is the first time `t ≥ 0` at which the walk on `G_n` started at `p₀`
+  is at `p₁` or at `p₂`, and `∞` if there is none (read as `0` after division by `5^n`, and in the
+  mean and variance of 6.6; this happens with probability `0`). On `G₀` it is `1`.
+- **Offspring law.** `ν` is the image of the geometric law on `{0, 1, 2, …}` with success
+  probability `1/4` (mass `(3/4)^k (1/4)` at `k`) under `k ↦ k + 2`, so `ν{k} = (1/4)(3/4)^(k−2)`
+  for `k ≥ 2`. Its generating function is `Ψ(s) = s²/(4 − 3s)` for `|s| ≤ 1`. `ν_n` is generation
+  `n` of the Galton–Watson process with offspring law `ν` started from one individual (Tau Ceti's
+  `n`-th power of the generation kernel applied at `1`); `ν₀` is the point mass at `1`,
+  `ν₁ = ν`, and `ν^(∗c)` is the `c`-fold convolution power. Since `ν{0} = 0` the process never
+  dies out.
+- **Random objects.** In Layer 6, identities between random objects in Checks, routes and
+  examples hold almost surely or in law, as the context says; the theorems are identities of
+  laws or of numbers.
 
 ## Layer 1: The gasket and its approximating graphs
 
@@ -821,6 +863,359 @@ Layers 1 to 3 (1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 3.3) and, for 5.3, 4
 `Matrix.mulVec`, `dotProduct`, `LinearMap.injective_iff_surjective`,
 `IsCompact.uniformContinuousOn_of_continuous`.
 
+## Layer 6: Random walks on the level graphs
+
+### 6.1 The walk, successive disjoint hits and the crossing time
+
+The walk of ElectricalNetworksAndRandomWalks 1.1 is implemented in Tau Ceti as
+`TauCeti.ElectricalNetwork.walk`, on the network structure `TauCeti.ElectricalNetwork`, whose
+three fields are those of the copied `Network` of 1.3. So that no declaration of Layers 1 to 5
+changes, define `levelElectricalNetwork n`, the network of that structure on the points of `V_n`
+with the conductances of `levelNetwork n`, and use its walk. Define `walkLaw n x`, the path law
+from `x` of that walk (Tau Ceti's `TauCeti.Probability.markovChainLaw` of the point mass at
+`x`); `levelSet m n`, the points of `V_m` as vertices of `G_n`; `disjointHits A ω`,
+`skeleton A ω` and `durations A ω`, the successive disjoint hits of `A` with the skeleton and
+durations of the Conventions; `crossingTime n`; `scaledCrossingTime n`, the crossing time divided
+by `5^n`; and `crossingLaw`, the law `ν`. (Definitions; the bullets are proved here.)
+
+- The walk of `levelElectricalNetwork n` is the simple random walk on `G_n`: the conductance is
+  the same on every edge and there are no loops, since the two ends of an edge are different
+  corners of a cell (1.1), so from `x` it moves to each neighbour with probability `1/deg_n(x)`
+  (Tau Ceti `TauCeti.ElectricalNetwork.walk_apply_singleton`).
+- On `G_n` from `x ∈ V_n`, the successive disjoint hits of `V_n` are `σ_k = k`: every step moves
+  to a different vertex.
+- *The path lemma.* Let `ω` be a path whose successive disjoint hits `σ_k` of a set `A` are all
+  finite, with skeleton `s`. For `σ_k ≤ t < σ_(k+1)`, if `ω t ∈ A` then `ω t = s_k`, by the
+  definition of `σ_(k+1)`; before `σ₀` the path is not in `A`; and `σ_k` increases strictly, so
+  every time lies before `σ₀` or in one of these intervals. Hence for `B ⊆ A` the first time at
+  which `ω` is in `B` is `σ_N`, where `N` is the first `k` with `s_k ∈ B`, and both are infinite
+  together.
+- *Stopping times.* For a set `A` of vertices of `G_n`, every `σ_k` is a stopping time of the
+  coordinate filtration. For `k = 0` it is a first hitting time (Mathlib
+  `MeasureTheory.Adapted.isStoppingTime_hittingAfter`). For `k + 1` the set `A \ {ω σ_k}`
+  depends on the path; the event `{σ_(k+1) ≤ t}` is the union, over `s < t` and over the finitely
+  many vertices `y`, of the intersections of `{σ_k = s}`, `{ω s = y}` and the event that
+  `ω r ∈ A \ {y}` for some `r` with `s < r ≤ t`, and each of these is determined by the path up to
+  time `t`.
+- *The offspring law.* `ν` has mean `2 + (3/4)/(1/4) = 5`, variance `(3/4)/(1/4)² = 12` and
+  moments of every order, because `∑_k k^j (3/4)^k` converges for every `j` (Mathlib
+  `ProbabilityTheory.integral_geometricMeasure`, `summable_pow_mul_geometric_of_norm_lt_one`); its
+  generating function is `Ψ(s) = s²/(4 − 3s)` for `|s| ≤ 1`, so `Ψ(0) = 0`, `Ψ(1) = 1`,
+  `Ψ′(1) = 5` and `Ψ″(1) = 32`.
+
+*Needs:* 1.1, 1.3; Tau Ceti `TauCeti.ElectricalNetwork`, `TauCeti.ElectricalNetwork.walk`,
+`TauCeti.ElectricalNetwork.walk_apply_singleton`, `TauCeti.Probability.markovChainLaw`; Mathlib
+`MeasureTheory.hittingAfter`, `MeasureTheory.Adapted.isStoppingTime_hittingAfter`,
+`ProbabilityTheory.geometricMeasure`, `ProbabilityTheory.integral_geometricMeasure`,
+`summable_pow_mul_geometric_of_norm_lt_one`.
+
+**Checks.**
+- On the path `p₀, p₁, p₀, p₂, …` of `G₀` and `A = V₀`, the disjoint hits are `0, 1, 2, 3, …`.
+  On the path of `G₁` that goes `p₀, q₁, p₀, q₁, q₀, p₁` and then alternates between `p₁` and
+  `q₀`, the disjoint hits of `V₀` are `σ₀ = 0`, `σ₁ = 5` and `σ_k = ∞` for `k ≥ 2`: the return to
+  `p₀` at time `2` is not a hit, because it is at the last point reached. Counting every visit to
+  `A` instead would give `0, 2, 5, 7, …`.
+- `ν{2} = 1/4`, `ν{3} = 3/16`, `ν{4} = 9/64`, and `ν{0} = ν{1} = 0`.
+
+### 6.2 The level-one crossing
+
+Prove `map_crossingTime_one`: the crossing time `τ₁` of `G₁` for the walk started at `p₀` has law
+`ν` (Barlow, Lemma 2.16, p. 15). Equivalently `E s^(τ₁) = Ψ(s)`, so `τ₁ − 2` is geometric with
+success probability `1/4`.
+
+- `E τ₁ = Ψ′(1) = 5` and `Var τ₁ = 32 + 5 − 25 = 12`.
+- The point where the crossing ends is `p₁` or `p₂` with probability `1/2` each, independently
+  of the crossing time.
+
+*Needs:* 5.1, 6.1; Tau Ceti `TauCeti.ElectricalNetwork.walk_apply_singleton`,
+`MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`.
+
+**Checks.**
+- `P(τ₁ = 2) = 1/4`, `P(τ₁ = 3) = 3/16`, `P(τ₁ = 4) = 9/64`, and for every `d ≤ 14` the
+  probability of ending at `p₁` at time `d` is `ν{d}/2`, computed exactly from the transition
+  probabilities of `G₁`.
+- The wrong law `ν{k} = (1/4)(3/4)^(k−1)` for `k ≥ 1` (geometric started at `1`) would give
+  mean `4`, not `5`.
+
+Route (proved here; Barlow writes the equations). The neighbours of `p₀` in `G₁` are `q₁` and
+`q₂`; the reflection fixing `p₀` exchanges them and preserves `{p₁, p₂}`. Write
+`g_x(s) = E_x s^(τ₁)` for `|s| ≤ 1`, a sum over the paths of the walk weighted by their
+probabilities (Tau Ceti's cylinder formula), and let `q` stand for `q₁` or `q₂`. Conditioning on
+the first step gives `g_(p₀) = s g_q`, `g_q = (s/4)(g_(p₀) + g_q + g_(q₀) + 1)` (from `q₁` the
+neighbours are `p₀`, `q₂`, `q₀` and `p₂`) and `g_(q₀) = (s/2)(g_q + 1)`. Substituting and
+multiplying by `4` gives `g_q (4 − s − (3/2)s²) = s (1 + s/2)`; since
+`4 − s − (3/2)s² = (4 − 3s)(1 + s/2)`, `g_q = s/(4 − 3s)` and `g_(p₀) = s²/(4 − 3s) = Ψ(s)`. A
+law on `ℕ ∪ {∞}` whose generating function on `[0, 1)` is that of a probability measure on `ℕ`
+is that measure. The exit point: the reflection fixing `p₀` exchanges `p₁` and `p₂` and preserves
+the law of the path stopped at `τ₁`.
+
+### 6.3 Decimation
+
+Prove `map_skeleton_durations_succ`: let `x ∈ V_n` and run the walk on `G_(n+1)` from `x`. Watch
+it at its successive disjoint hits of `V_n`. The pair (skeleton, durations) has the law of the
+product of the path law of the walk on `G_n` from `x` and the infinite product of copies of `ν`
+(Barlow, Lemma 2.15, p. 14, for the skeleton; the paragraph after Lemma 2.16, p. 16, for the
+durations). The skeleton and the durations are compared as a path in the plane and a sequence of
+natural numbers.
+
+- Every disjoint hit is finite almost surely, and `σ₀ = 0` because `x ∈ V_n`.
+- From `y ∈ V_n` the next point of the skeleton is a neighbour of `y` in `G_n`, each with
+  probability `1/deg_n(y)`, and it is independent of the duration of the excursion, whose law
+  is `ν`.
+
+*Needs:* 1.1, 6.1, 6.2; Tau Ceti
+`MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate`,
+`MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`; Mathlib
+`MeasureTheory.Measure.infinitePi`, `MeasureTheory.isPiSystem_measurableCylinders`,
+`MeasureTheory.generateFrom_measurableCylinders`.
+
+**Checks.**
+- For `n = 0, 1, 2`, every `y ∈ V_n`, every neighbour `z` of `y` in `G_n` and every `d ≤ 12`,
+  the probability that the walk on `G_(n+1)` from `y` first reaches `V_n \ {y}` at time `d` and
+  at `z` is `ν{d}/deg_n(y)`, and it reaches no other point first; computed exactly by
+  propagating the distribution of the walk killed on `V_n \ {y}`.
+- For `y` outside `V₀` the four exits are equally likely, and for a corner `y = pᵢ` the two
+  exits are.
+
+Route (proved here; Barlow gives the symmetry argument in a few lines).
+
+1. *Local structure.* For `y ∈ V_n`, let `U(y)` be the union of the six-point sets `F_w(V₁)`
+   over the cells `F_w(T)` of level `n` with corner `y`: one cell if `y` is a corner `pᵢ`, two
+   otherwise (1.1). By induction on `n` from the definition of `F_w`, `F_(w j) = F_w ∘ F_j` for
+   the word `w j` with last letter `j`, so the vertices and edges of level `n + 1` are the
+   images under the `F_w`, `|w| = n`, of those of level `1`. Since two different cells of level
+   `n` meet at most in a common corner (1.1), a point `F_w(q)` with `q ∈ V₁ \ V₀` lies in one
+   cell of level `n` only, is not in `V_n`, and has its four neighbours in `F_w(V₁)`. Hence
+   `U(y) ∩ V_n` consists of `y` and its neighbours in `G_n`, the subgraph on `U(y)` is one or two
+   copies of `G₁` glued at `y`, and the walk from `y` stays in `U(y)` until it reaches
+   `V_n \ {y}`.
+2. *The excursion.* Fold `U(y)` onto `V₁` by sending `F_w(z)` to `g_w(z)`, where `g_w` is the
+   symmetry of the triangle that carries the corner of `F_w(T)` at `y` to `p₀`; each `g_w` maps
+   `V₁` and the level-1 edges onto themselves, since `g ∘ F_j = F_(θ j) ∘ g` for the permutation
+   `θ` of the corners induced by `g`. Until the exit, the folded path is the walk on `G₁` from
+   `p₀`: at `y` each of the two neighbours of `p₀` receives total probability `1/2`, and inside a
+   cell the fold is a graph isomorphism. So the excursion lasts a time of law `ν` (6.2). The
+   reflections inside each cell fixing `y`, and the exchange of the two cells when there are two,
+   are automorphisms of the subgraph on `U(y)` fixing `y`. They need not preserve the degrees of
+   the exits (for `n = 1` and `y = q₁` the reflection of `F₀(T)` fixing `q₁` exchanges `p₀`, of
+   degree `2` in `G₂`, with `q₂`, of degree `4`), but the law of the path stopped at the exit
+   depends only on the steps taken from the points of `U(y)` that are not exits: `y` itself and
+   the points `F_w(q)`, `q ∈ V₁ \ V₀`. By step 1 these have all their neighbours in `G_(n+1)`
+   inside `U(y)`, and the maps fix `y` and carry the others, all of degree `4`, to one another. So
+   the maps preserve the law of the stopped path, and they act transitively on the exits. Hence
+   `P_y(exit at z, duration d) = ν{d}/deg_n(y)` for every neighbour `z` of `y` in `G_n`.
+3. *Strong Markov property.* The `σ_k` are stopping times (6.1), finite almost surely by
+   induction on `k` (step 2). At `σ_k` the future path is the walk from the skeleton point
+   `s_k`, independent of the past up to `σ_k`: the strong Markov property is applied to the
+   events `{s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1)}`, which lie in the σ-algebra
+   of `σ_k` because `σ_j ≤ σ_k` for `j ≤ k`. The next skeleton point and the duration are
+   functions of the future path. By step 2 and induction on `k`,
+   `P(s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1))` is the product over `j < k` of
+   `1/deg_n(y_j)` (zero unless `y_(j+1)` is a neighbour of `y_j`) and of `ν{d_j}`, with
+   `y₀ = x`. These are the cylinder values of the product law. Both laws live on paths in the
+   finite set `V_n` and sequences in `ℕ`; cylinders form a π-system generating the product
+   σ-algebra, so the laws agree. The map from `V_n` to the plane is injective, so comparing the
+   skeletons as paths in the plane loses nothing.
+
+### 6.4 The crossing time is a Galton–Watson generation
+
+Prove `map_crossingTime`: for every `n`, `τ_n` has law `ν_n`, generation `n` of the Galton–Watson
+process with offspring law `ν` started from one individual (Barlow, p. 16, the paragraph after
+Lemma 2.16, (2.10), and Proposition 2.17). In particular `τ_n` is finite almost surely and
+`τ₀ = 1`; 6.2 is the case `n = 1`. Equivalently `E s^(τ_n) = Ψ^[n](s)` for `|s| ≤ 1`.
+
+*Needs:* 5.1, 6.1, 6.3; Tau Ceti `MeasureTheory.Measure.gwKernel`,
+`MeasureTheory.Measure.gwKernel_apply`; Mathlib `ProbabilityTheory.Kernel.comp_apply`.
+
+**Checks.**
+- For `n = 2, 3` and every `t ≤ 24`, `P(τ_n = t)` computed from the walk on `G_n` equals
+  `ν_n{t}` computed by convolving `ν`: for instance `P(τ₂ = 4) = 1/64`, `P(τ₂ = 5) = 3/128`,
+  `P(τ₂ = 6) = 15/512`, and `P(τ₃ = 8) = 1/16384`.
+- `τ_n ≥ 2^n`, the graph distance from `p₀` to `{p₁, p₂}`, and `ν_n{t} = 0` for `t < 2^n`.
+
+Route (proved here). Run the walk on `G_(n+1)` from `p₀` and apply the path lemma of 6.1 to its
+disjoint hits of `V_n` and `B = {p₁, p₂}`: `τ_(n+1) = D₀ + ⋯ + D_(C−1)`, where `C` is the crossing
+time of the skeleton. By 6.3 the skeleton is the walk on `G_n` from `p₀`, so `C` has the law of
+`τ_n`, and it is independent of the durations, which are independent with law `ν`. Hence
+`P(τ_(n+1) = t) = ∑_c P(τ_n = c) ν^(∗c){t}`: the law of `τ_(n+1)` is the law of `τ_n` followed by
+one step of the generation kernel. Starting from `τ₀ = 1` and writing the kernel's `(n+1)`-st
+power as one step after the first `n`, induction gives the law `ν_n`.
+
+### 6.5 Nesting across levels
+
+Prove `map_skeleton_durations`: for `m ≤ n` and `x ∈ V_m`, the walk on `G_n` from `x` watched at
+its successive disjoint hits of `V_m` has skeleton and durations with the law of the product of
+the path law of the walk on `G_m` from `x` and the infinite product of copies of `ν_(n−m)`
+(Barlow, (2.9), p. 15, for the skeleton, and Proposition 2.17, p. 16, for the durations, stated
+there on a space carrying all levels at once and without proof). For `m = n − 1` this is 6.3;
+for `m = n` the skeleton is the path itself and every duration is `1`.
+
+*Needs:* 6.1, 6.3, 6.4; Tau Ceti `MeasureTheory.Measure.gwKernel`; Mathlib
+`MeasureTheory.Measure.infinitePi`.
+
+**Checks.**
+- For `(m, n) = (0, 2), (1, 3), (0, 3)`, every `y ∈ V_m`, every neighbour `z` of `y` in `G_m`
+  and every `d ≤ 20`, the walk on `G_n` from `y` first reaches `V_m \ {y}` at time `d` and at
+  `z` with probability `ν_(n−m){d}/deg_m(y)`.
+- Watching on the corners: for `m = 0` the skeleton is the walk on the triangle, which at every
+  step moves to one of the two other corners with probability `1/2`.
+
+Route (proved here; induction on `n − m`). For `m = n` use the second bullet of 6.1. For
+`m < n`, write `(s, D)` for the skeleton and durations of the walk on `G_n` on `V_(n−1)`; by 6.3
+they are independent, `s` is the walk on `G_(n−1)` from `x` and `D` is independent with law `ν`.
+By induction, the skeleton `s′` and durations `D′` of `s` on `V_m` are independent, `s′` the
+walk on `G_m` from `x` and `D′` independent with law `ν_(n−1−m)`. *A path lemma:* the disjoint
+hits of `V_m` by the walk on `G_n` are `σ_(S_j)`, where `σ` are its disjoint hits of `V_(n−1)`
+and `S` the disjoint hits of `V_m` by `s`. Indeed both start at `0`; a time after `σ_(S_j)` at
+which the walk is in `V_m` and away from its last point lies in some `[σ_k, σ_(k+1))` and the walk
+is then at `s_k` with `k > S_j`, so the least such time is `σ_k` for the least `k > S_j` with
+`s_k ∈ V_m \ {s_(S_j)}`, which is `S_(j+1)`. So the skeleton on `V_m` is `s′` and the `j`-th
+duration is `Y_j = D_(S_j) + ⋯ + D_(S_(j+1)−1)`, a sum of `D′_j` of the `D`. Since `D` is
+independent of `s` and its entries are independent with law `ν`, for every event `Q` of `s′` and
+every `e₀, …, e_J`,
+`P(s′ ∈ Q, Y₀ = e₀, …, Y_J = e_J) = E[1_Q(s′) ∏_j ν^(∗D′_j){e_j}]
+= P(s′ ∈ Q) ∏_j ∑_c ν_(n−1−m){c} ν^(∗c){e_j} = P(s′ ∈ Q) ∏_j ν_(n−m){e_j}`, using the
+independence of `s′` and `D′` and the kernel step of 6.4.
+
+### 6.6 Mean and variance of the crossing time
+
+Prove `integral_crossingTime_and_variance`: `E τ_n = 5^n` and
+`Var τ_n = (3/5)(25^n − 5^n)`, which is `3 · 5^(n−1) (5^n − 1)` for `n ≥ 1` and `0` for `n = 0`
+(Barlow, p. 16, states the mean; the variance is proved here).
+
+*Needs:* 5.1, 6.1, 6.4; Tau Ceti `MeasureTheory.Measure.integral_gwKernel_pow_apply`,
+`MeasureTheory.Measure.variance_gwKernel_pow_apply`,
+`MeasureTheory.Measure.memLp_gwKernel_pow_apply`.
+
+**Checks.**
+- `(E τ_n, Var τ_n) = (1, 0), (5, 12), (25, 360), (125, 9300)` for `n = 0, 1, 2, 3`, computed by
+  solving the linear systems for the first two moments of the hitting time on `G_n`.
+- If the number of level-1 crossings making up `τ₂` were fixed at its mean `5`, the variance
+  would be `5 · 12 = 60`, not `360`; the missing `300` is the squared mean `25` of `ν` times the
+  variance `12` of that number.
+
+Route (proved here). By 6.4, `τ_n` has law `ν_n`; `ν` has mean `5`, variance `12` and a second
+moment (6.1). The pinned Galton–Watson moment formulas give mean `5^n` and variance
+`12 (5^(n−1) + 5^n + ⋯ + 5^(2n−2)) = 12 · 5^(n−1) (5^n − 1)/4 = (3/5)(25^n − 5^n)` for `n ≥ 1`,
+and the empty sum `0` for `n = 0`.
+
+### 6.7 The scaling limit
+
+Prove `exists_tendstoInDistribution_scaledCrossingTime`: there is a probability measure `ρ` on
+`ℝ` such that `5^(−n) τ_n` converges in distribution to `ρ`, with `∫ x dρ = 1`,
+`∫ x² dρ = 8/5` (so variance `3/5`) and `ρ{0} = 0` (Barlow, p. 16, from the limit theorem for
+supercritical branching processes). The limit theorem itself is PopulationDynamics 1.5; what this
+section adds is its transfer to the crossing times through the equality of laws of 6.4, so it
+is a corollary of 6.4 and PopulationDynamics 1.5.
+
+- `ρ` is carried by `[0, ∞)`, as a weak limit of laws carried by that closed set.
+- The convergence holds in law only: the walks on different levels live on different spaces.
+
+*Needs:* 5.1, 6.1, 6.4; PopulationDynamics 1.5; Tau Ceti
+`MeasureTheory.Measure.isGaltonWatson_coord`, `MeasureTheory.Measure.IsGaltonWatson.hasLaw`,
+`MeasureTheory.Measure.extinctionProb_eq_iSup`; Mathlib
+`MeasureTheory.tendstoInMeasure_of_tendsto_ae`,
+`MeasureTheory.TendstoInMeasure.tendstoInDistribution`, `MeasureTheory.integral_map`.
+
+**Checks.**
+- `E (5^(−n) τ_n)² = 1 + (3/5)(1 − 5^(−n))`: `37/25, 197/125, 997/625` for `n = 1, 2, 3`,
+  increasing to `8/5`.
+- `ν{0} = 0`, so the extinction probability is `0` and `ρ{0} = 0`. For an offspring law with a
+  mass at `0` the limit has an atom there: for `¼ δ₀ + ¼ δ₁ + ½ δ₂` (mean `5/4`) the extinction
+  probability is `1/2`, which is the mass of `{W = 0}` in PopulationDynamics 1.5.
+
+Route. Let `Z` be the coordinate process under the path law of the Galton–Watson chain with
+offspring law `ν` started at `1`. By the pinned statements it is a Galton–Watson process and
+`Z_n` has law `ν_n`; it is one also in the sense of PopulationDynamics 1.2, whose generation
+kernel, Galton–Watson predicate and extinction probability have the same bodies as the pinned
+ones. `ν` has a second moment and mean `5 > 1` (6.1), so PopulationDynamics 1.5 gives `W` in
+`L²` with `M_n = Z_n / 5^n → W` almost surely, `E W = 1`, `Var W = 12/(5 · 4) = 3/5`, hence
+`E W² = 8/5`, and `P(W = 0)` equal to the extinction probability. That probability is the
+supremum of the iterates `Ψ^[n](0)` (Tau Ceti `MeasureTheory.Measure.extinctionProb_eq_iSup`),
+and `Ψ(0) = ν{0} = 0`, so it is `0`. Almost sure convergence gives convergence in measure and
+then in distribution to the law `ρ` of `W`; the integrals of `x` and `x²` against `ρ` are `E W`
+and `E W²`, and `ρ{0} = P(W = 0)`. By 6.4, `τ_n` is finite almost surely and `5^(−n) τ_n` has the
+law of `M_n`; convergence in distribution depends on the variables only through their laws, so
+it holds for `5^(−n) τ_n`.
+
+### 6.8 The functional equation of the Laplace transform
+
+Prove `laplace_functional_equation`: if `5^(−n) τ_n` converges in distribution to `ρ` and
+`Φ(u) = ∫ e^(−ux) dρ(x)`, then `Φ(5u) = Ψ(Φ(u)) = Φ(u)²/(4 − 3Φ(u))` for every `u ≥ 0`, and `Φ`
+has right derivative `−1` at `0` (Barlow, (2.11), p. 16, stated without proof).
+
+*Needs:* 5.1, 6.1, 6.4, 6.7; Tau Ceti `MeasureTheory.Measure.isGaltonWatson_coord`,
+`MeasureTheory.Measure.IsGaltonWatson.pgf_eq_iterate`; Mathlib
+`MeasureTheory.ProbabilityMeasure.limsup_measure_closed_le_of_tendsto`,
+`MeasureTheory.ProbabilityMeasure.t2Space`.
+
+**Checks.**
+- Differentiating `Φ(5u) = Ψ(Φ(u))` at `0` gives `5 Φ′(0) = Ψ′(1) Φ′(0)`, consistent with
+  `Ψ′(1) = 5`; `Ψ(1) = 1` matches `Φ(0) = 1`.
+- For the finite levels, `E e^(−5u M_(n+1)) = Ψ(E e^(−u M_n))` exactly, where `M_n` has law
+  `ν_n` scaled by `5^(−n)`: both sides are `Ψ^[n+1](e^(−u/5^n))`.
+
+Route (proved here). Let `Γ_n(s) = E s^(Z_n) = Ψ^[n](s)` for `|s| ≤ 1` (pinned), with `Z` the
+coordinate process of 6.7. With `Φ_n(u) = E e^(−u M_n) = Γ_n(e^(−u/5^n))`, the iterate identity
+gives `Φ_(n+1)(5u) = Γ_(n+1)(e^(−u/5^n)) = Ψ(Γ_n(e^(−u/5^n))) = Ψ(Φ_n(u))`; by 6.4, `M_n` has the
+law of `5^(−n) τ_n`. For `u ≥ 0` the function
+`x ↦ e^(−u max(x, 0))` is bounded and continuous, and it equals `e^(−ux)` on `[0, ∞)`, which
+carries every law of `M_n` and, by the closed-set inequality for weak limits, `ρ`; so
+`Φ_n(u) → Φ(u)` and `Φ_(n+1)(5u) → Φ(5u)`. Since `Φ(u) ∈ [0, 1]` and `Ψ` is continuous on
+`[0, 1]` (its pole is at `4/3`), `Φ(5u) = Ψ(Φ(u))`. Weak limits of probability measures are
+unique (the space of probability measures on `ℝ` is Hausdorff), so `ρ` is the law of 6.7 and
+`∫ x dρ = 1`. For `u > 0`, `(1 − Φ(u))/u = ∫ (1 − e^(−ux))/u dρ`, the integrand lies between `0`
+and `x` on `[0, ∞)` and tends to `x` as `u ↓ 0`; dominated convergence gives the right derivative
+`−1` at `0`, with `Φ(0) = 1`.
+
+### 6.9 Hitting times between corners
+
+Prove `meanHittingTime_cornerVertex`: for `i ≠ j`, the mean hitting time of `pⱼ` by the walk on
+`G_n` started at `pᵢ` is `2 · 5^n`. (Proved here.)
+
+- The commute time between two corners is `4 · 5^n`.
+- The hitting time of `pⱼ` from `pᵢ` has the law of a sum of `N` independent copies of `τ_n`,
+  with `N` independent of them and `P(N = c) = 2^(−c)` for `c ≥ 1`.
+
+*Needs:* 5.1, 6.1, 6.5, 6.6; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_eq_lintegral`.
+
+**Checks.**
+- `2, 10, 50, 250` for `n = 0, 1, 2, 3` and every pair `i ≠ j`, by solving the hitting-time
+  linear system on `G_n`.
+- The commute time identity of ElectricalNetworksAndRandomWalks 3.2 gives the same commute time:
+  with the conductances `(5/3)^n` of the level network the total weight is
+  `2 · 3^(n+1) (5/3)^n`, each of the `3^(n+1)` edges counted twice, and the effective resistance
+  between two corners is `2/3` (4.1); the product is `4 · 5^n` (`4, 20, 100, 500`).
+- The mean time to reach either other corner, `5^n`, is half the mean time to reach a given
+  one.
+
+Route (proved here). By 6.5 with `m = 0`, the walk on `G_n` from `pᵢ` watched on `V₀` is the
+walk on the triangle from `pᵢ`, independent of its durations, which are independent with law
+`ν_n`. By the path lemma of 6.1 with `B = {pⱼ}`, the hitting time `η` of `pⱼ` is the sum of the
+first `N` durations, where `N` is the hitting time of `pⱼ` by the walk on the triangle; at each
+step that walk reaches `pⱼ` with probability `1/2`, so `P(N = c) = 2^(−c)` and `E N = 2`. By
+independence and monotone convergence (all terms are nonnegative),
+`E η = ∑_c P(N = c) · c · 5^n = 2 · 5^n`, using the mean `5^n` of `ν_n` (6.6).
+
+### Examples
+
+On `G₁` the crossing from `p₀` takes `2` steps with probability `1/4` (to `q₁` or `q₂`, then
+straight on to `p₂` or `p₁`) and `5` steps on average; on `G₂` it takes at least `4` steps and
+`25` on average. The mean time from one corner to another is `10` on `G₁` and `50` on `G₂`.
+
+### Dependencies
+
+6.1 uses 1.1 and 1.3; 6.2 uses 5.1 (the corner vertices) and 6.1; 6.3 uses 1.1, 6.1 and 6.2;
+6.4 uses 5.1, 6.1 and 6.3; 6.5 uses 6.1, 6.3 and 6.4; 6.6 uses 5.1, 6.1 and 6.4; 6.7 uses 5.1,
+6.1, 6.4 and PopulationDynamics 1.5; 6.8 uses 5.1, 6.1, 6.4 and 6.7; 6.9 uses 5.1, 6.1, 6.5 and
+6.6. Tau Ceti: the network walk, Markov chain path laws with the cylinder formula and the strong
+Markov property, the Galton–Watson kernel with its moments, process predicate, generating
+functions and extinction probability, and mean hitting times. Mathlib: `MeasureTheory.hittingAfter`
+and its stopping-time lemma, the geometric law, infinite product measures and cylinders,
+convergence in measure and in distribution, the closed-set inequality for weak limits,
+`ProbabilityTheory.Kernel.comp_apply` and `MeasureTheory.integral_map`.
+
 ## Scope and ownership
 
 This roadmap owns, for the Sierpiński gasket: the vertex and edge sets of the approximating graphs
@@ -828,7 +1223,12 @@ and their networks, the renormalised energies with the renormalisation and the `
 rule, the energy and its self-similarity, harmonic functions with their boundary value problem,
 maximum principle, oscillation decay and Hölder continuity, the resistance on `V_*` with its
 consistency, its Euclidean upper bound and the continuity of functions of finite energy, and the
-Laplacian with normal derivatives, the Gauss–Green formula and the Dirichlet problem.
+Laplacian with normal derivatives, the Gauss–Green formula and the Dirichlet problem. It owns
+also the simple random walks on the level graphs: the successive disjoint hits of a set with
+their skeleton and durations, the crossing times and the offspring law `ν`, decimation and
+nesting across levels, the crossing times as Galton–Watson generations with their mean and
+variance, their scaling limit and the functional equation of its Laplace transform, and the mean
+hitting times between corners.
 
 Taken from other roadmaps and not restated:
 
@@ -841,7 +1241,22 @@ Taken from other roadmaps and not restated:
   principle and the Dirichlet problem (1.2), effective resistance (2.1), Dirichlet's principle
   (2.2) and the metric property of effective resistance (2.5). The structure `Network` and the
   definitions of 1.3 above are copied verbatim; the level networks are instances, and Layer 4
-  consumes the theorems.
+  consumes the theorems. Its random walk (1.1) is implemented in Tau Ceti, and Layer 6 uses the
+  pinned walk; its commute time identity (3.2) enters a Check of 6.9 only. Pinned Tau Ceti has
+  the same structure, with the same three fields, as `TauCeti.ElectricalNetwork`, together with
+  its `weight`, `graph`, `laplacian`, `groundedLaplacian`, `voltage`, `effResistance` and
+  `dirichletEnergy`, and has `IFS`, `Plane`, `corner` and `cellMap` as `TauCeti.IFS` and
+  `TauCeti.SierpinskiGasket.Plane`, `corner` and `cellMap`. Layers 1 to 5 are stated on the
+  copies; 6.1 carries `levelNetwork` over to the pinned structure, conductance for conductance,
+  so that Layer 6 uses the pinned walk.
+- PopulationDynamics owns the Galton–Watson process and the convergence of `Z_n / m^n` almost
+  surely and in `L²` for a supercritical offspring law with a second moment (1.5); 6.7 applies
+  it to the crossing times. Its generation kernel, Galton–Watson predicate and extinction
+  probability have the same bodies as the pinned ones.
+- Tau Ceti implements the walk of a network, Markov chain path laws with the cylinder formula and
+  the strong Markov property, the Galton–Watson generation kernel with its moments, generating
+  functions and extinction probability, and mean hitting times; Layer 6 states its theorems on
+  these objects and does not restate them.
 - Mathlib's `SimpleGraph.lapMatrix` is the unit-conductance Laplacian; the Laplacian of a level
   network is `(5/3)^m` times it, and the gasket Laplacian of 5.1 is a different object, a limit
   over levels.
@@ -854,7 +1269,18 @@ properties of the energy (closedness, the Markov and local properties, regularit
 formulas (5.3 constructs its solution level by level without them); the converse of 5.2, that the
 weak equation `E(u, v) = −∫ φ v dμ` for all `v` vanishing on `V₀` implies `Δu = φ`; other
 post-critically finite sets and harmonic structures; energy measures, heat kernels, Brownian motion
-on the gasket and the spectral dimension.
+on the gasket and the spectral dimension. The simple random walks on the level graphs are Layer
+6; the construction of all their levels on one probability space, the almost sure convergence of
+`5^(−n) τ_n` on such a space and Brownian motion as their limit are outside.
+
+Prior formalization. google-deepmind/formal-papers-2024, `arxiv/2406.19510`, `Conjectures.lean`
+(Apache-2.0): `sgWalkDimension`, defined as `log 5/log 2`, with `2 < sgWalkDimension` and
+`(2^(−m))^(−sgWalkDimension) = 5^m` for `m ∈ ℕ`, identities between real numbers with no walk.
+Nero-17/IGS-RWDL-LEAN (Apache-2.0) is, by its own README, a formalisation, not complete, of
+random walks, resistance and diffusion limits for edge iterated graph systems (*Iterated Graph
+Systems (I)*, arXiv 2603.13798), in which every edge is replaced by a rule graph. The gasket
+graphs are not an edge substitution system, and the README describes no exact crossing law,
+decimation identity or branching identity.
 
 ## Exact supplier contracts
 
@@ -895,10 +1321,76 @@ on the gasket and the spectral dimension.
 - `Mathlib/Basic/ENNReal/Inv.lean`: `ENNReal.mul_iSup`. `Mathlib/Basic/ENNReal/BigOperators.lean`:
   `ENNReal.finsetSum_iSup_of_monotone` (a finite sum of suprema of monotone families over a
   directed order is the supremum of the sums).
+- `Mathlib/Probability/Process/HittingTime.lean`: `MeasureTheory.hittingAfter` (the first index
+  `≥ n` at which a process is in a set, in `WithTop ι`, `⊤` when there is none) and
+  `MeasureTheory.Adapted.isStoppingTime_hittingAfter` (for an adapted process with values in a
+  measurable space and a measurable set, with a countable, well-founded, conditionally complete
+  linear index, it is a stopping time).
+- `Mathlib/Probability/Distributions/Geometric.lean`: `ProbabilityTheory.geometricMeasure` (mass
+  `(1 − p)^k p` at `k`) and `ProbabilityTheory.integral_geometricMeasure` (for `p ≠ 0`, integrals
+  against it are the corresponding series). `Mathlib/Analysis/SpecificLimits/Normed.lean`:
+  `summable_pow_mul_geometric_of_norm_lt_one` (`∑ k^j r^k` converges for `‖r‖ < 1`).
+- `Mathlib/Probability/ProductMeasure.lean`: `MeasureTheory.Measure.infinitePi` (the product of a
+  family of probability measures). `Mathlib/MeasureTheory/Constructions/Cylinders.lean`:
+  `MeasureTheory.isPiSystem_measurableCylinders` and
+  `MeasureTheory.generateFrom_measurableCylinders` (measurable cylinders form a π-system
+  generating the product σ-algebra).
+- `Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean`:
+  `MeasureTheory.TendstoInDistribution` (almost everywhere measurable variables whose laws
+  converge in `ProbabilityMeasure E`) and `MeasureTheory.TendstoInMeasure.tendstoInDistribution`
+  (convergence in probability implies convergence in distribution, in a pseudo-metric Borel space
+  along a countably generated filter). `Mathlib/MeasureTheory/Function/ConvergenceInMeasure.lean`:
+  `MeasureTheory.tendstoInMeasure_of_tendsto_ae` (almost everywhere convergence of almost
+  everywhere strongly measurable functions implies convergence in measure for a finite measure).
+- `Mathlib/MeasureTheory/Measure/Portmanteau.lean`:
+  `MeasureTheory.ProbabilityMeasure.limsup_measure_closed_le_of_tendsto` (for weakly converging
+  probability measures and a closed set, the limsup of the masses is at most the mass of the
+  limit). `Mathlib/MeasureTheory/Measure/ProbabilityMeasure.lean`:
+  `MeasureTheory.ProbabilityMeasure.t2Space` (weak limits of probability measures on `ℝ` are
+  unique).
+- `Mathlib/Probability/Kernel/Composition/Comp.lean`: `ProbabilityTheory.Kernel.comp_apply`
+  (`(η ∘ₖ κ) a` is `κ a` bound with `η`); with the monoid structure of kernels,
+  `κ ^ (n + 1) = κ ∘ₖ κ ^ n`.
 
 ### From Tau Ceti
 
-Nothing is consumed; `Suggested.lean` imports no Tau Ceti module.
+- `TauCeti/Combinatorics/ElectricalNetwork/Basic.lean`, `.../RandomWalk.lean`:
+  `TauCeti.ElectricalNetwork` (a symmetric nonnegative conductance function, the fields `cond`,
+  `symm`, `nonneg`), `TauCeti.ElectricalNetwork.walk` (its random walk, a Markov kernel on a
+  finite type with measurable singletons) and `TauCeti.ElectricalNetwork.walk_apply_singleton`
+  (from a vertex of positive weight `c(x)` the walk steps to `y` with probability
+  `c(x, y)/c(x)`).
+- `TauCeti/Probability/Process/MarkovChain.lean`: `TauCeti.Probability.markovChainLaw` (the path
+  law of the chain with an initial measure and a Markov kernel).
+- `TauCeti/Probability/MarkovChain/Cylinder.lean`:
+  `MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq` (with measurable singletons, the
+  probability of prescribed states at nondecreasing times is the product of the transition
+  probabilities).
+- `TauCeti/Probability/MarkovChain/StrongMarkov/Basic.lean`:
+  `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate` (for a finite
+  initial measure, a stopping time `τ` of the coordinate filtration and a set `A` of the
+  σ-algebra of `τ`, the law of the path after `τ` on `A ∩ {τ < ∞}` is the chain law started from
+  the law of the position at `τ` on that event).
+- `TauCeti/Probability/GaltonWatson/Kernel.lean`: `MeasureTheory.Measure.gwKernel` and
+  `MeasureTheory.Measure.gwKernel_apply` (from `n` individuals, the next generation has the
+  `n`-fold convolution power of the offspring law).
+- `TauCeti/Probability/GaltonWatson/Process.lean`: `MeasureTheory.Measure.isGaltonWatson_coord`
+  (for a probability offspring law, the coordinate process under the chain law started at `1` is
+  a Galton–Watson process), `MeasureTheory.Measure.IsGaltonWatson.hasLaw` (generation `n` has law
+  `(κ ^ n) 1`), `MeasureTheory.Measure.IsGaltonWatson.pgf_eq_iterate` (on `[−1, 1]` its
+  generating function is the `n`-th iterate of the offspring one),
+  `MeasureTheory.Measure.integral_gwKernel_pow_apply` (the mean of `(κ ^ n) j` is `j m^n`),
+  `MeasureTheory.Measure.memLp_gwKernel_pow_apply` and
+  `MeasureTheory.Measure.variance_gwKernel_pow_apply` (for an offspring law with a second
+  moment, `(κ ^ n) j` has one, with variance `j σ² (m^(n−1) + ⋯ + m^(2n−2))`).
+- `TauCeti/Probability/GaltonWatson/Extinction.lean`:
+  `MeasureTheory.Measure.extinctionProb_eq_iSup` (the extinction probability is the supremum of
+  the iterates of the offspring generating function at `0`).
+- `TauCeti/Probability/MarkovChain/MeanHittingTime/Basic.lean`:
+  `ProbabilityTheory.Kernel.meanHittingTime` (the lower integral of the first entrance time of a
+  set under the chain law, in `[0, ∞]`) and `ProbabilityTheory.Kernel.meanHittingTime_eq_lintegral`
+  (for a measurable set, the mean hitting time from an initial measure is the integral of those
+  from its points).
 
 ### From TauCetiRoadmap.FractalGeometry
 
@@ -929,6 +1421,13 @@ Nothing is consumed; `Suggested.lean` imports no Tau Ceti module.
   of a function equal to `1` at `a` and `0` at `z` is `1/R(a ↔ z)`); used in 4.1, 5.3 and 5.4.
 - 2.5: effResistance_pos, effResistance_comm and effResistance_triangle; used in 4.1 and 4.2.
 
+### From TauCetiRoadmap.PopulationDynamics
+
+- 1.5: IsGaltonWatson.exists_tendsto_eLpNorm_two (for a Galton–Watson process with an offspring
+  law that has a second moment and mean `m > 1`, there is `W` in `L²` with `Z_n / m^n → W`
+  almost surely and in `L²`, `E W = 1`, `Var W = σ²/(m (m − 1))` and `P(W = 0)` equal to the
+  extinction probability); used in 6.7.
+
 ## References
 
 - [Kig93] Jun Kigami, Harmonic calculus on p.c.f. self-similar sets, Transactions of the American
@@ -939,5 +1438,11 @@ Nothing is consumed; `Suggested.lean` imports no Tau Ceti module.
   (1999), no. 10, 1199–1208, on the publisher's page,
   [fea-strichartz.pdf](https://www.ams.org/notices/199910/fea-strichartz.pdf). A survey: it states
   the formulas cited above and sketches their proofs.
+- M. T. Barlow, Diffusions on fractals, lecture notes of the Saint-Flour summer school 1995, in
+  Lectures on probability theory and statistics, Lecture Notes in Mathematics 1690, Springer, 1998,
+  1–121; the author's copy, [stfr.pdf][stfr]. Cited in Layer 6 for §2: Definition 2.14 and Lemma
+  2.15 (p. 14), (2.9) and Lemma 2.16 with its proof (p. 15), (2.10), (2.11) and Proposition 2.17
+  (p. 16); numbering and pages of the author's copy.
 
 [kig93]: https://www.ams.org/journals/tran/1993-335-02/S0002-9947-1993-1076617-1/
+[stfr]: https://personal.math.ubc.ca/~barlow/preprints/stfr.pdf

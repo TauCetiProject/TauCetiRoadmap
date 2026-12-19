@@ -1,20 +1,31 @@
 import Mathlib
+import TauCeti.Combinatorics.ElectricalNetwork.RandomWalk
+import TauCeti.Probability.GaltonWatson.Kernel
+import TauCeti.Probability.MarkovChain.MeanHittingTime.Basic
 
 /-!
 # Analysis on the Sierpiński gasket: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib, each with `sorry`, together with the few definitions they
-need, every one with a real body. The gasket is an attractor `K` of the Sierpiński system of the
-three maps `x ↦ midpoint (pᵢ, x)` of the plane, built on the iterated function systems of
-FractalGeometry 1.1 (whose structure and attractor predicate are copied verbatim below). The
-level-`m` graph is the finite set `vertices m` of images of the three corners under words of
-length `m`, with the edge set `edges m` of sides of level-`m` cells; it is turned into a network,
-in the sense of ElectricalNetworksAndRandomWalks 1.1, with conductance `(5/3)^m` on every edge
-(that structure, its Laplacian, Dirichlet energy and effective resistance are copied verbatim
-below). Functions are real functions on the plane; only their values on the vertices, or on `K`,
-enter the statements. Every headline theorem of the README's summary is statable at the pins and
-is stated here.
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions they need, every one with a real body. The gasket is an attractor `K` of the
+Sierpiński system of the three maps `x ↦ midpoint (pᵢ, x)` of the plane, built on the iterated
+function systems of FractalGeometry 1.1 (whose structure and attractor predicate are copied
+verbatim below). The level-`m` graph is the finite set `vertices m` of images of the three
+corners under words of length `m`, with the edge set `edges m` of sides of level-`m` cells; it
+is turned into a network, in the sense of ElectricalNetworksAndRandomWalks 1.1, with conductance
+`(5/3)^m` on every edge (that structure, its Laplacian, Dirichlet energy and effective
+resistance are copied verbatim below). Functions are real functions on the plane; only their
+values on the vertices, or on `K`, enter the statements. Every headline theorem of the README's
+summary is statable at the pins and is stated here.
+
+Layer 6 states the random walks on the level graphs on the pinned Tau Ceti library: the walk of a
+network is `TauCeti.ElectricalNetwork.walk`, which is defined on the pinned structure
+`TauCeti.ElectricalNetwork`; so that no earlier declaration changes, `levelElectricalNetwork n`
+carries the conductances of `levelNetwork n` over to that structure. Path laws are Tau Ceti's
+`markovChainLaw`, hitting times are Mathlib's `hittingAfter` of the coordinate process, the
+Galton–Watson generation kernel is Tau Ceti's `MeasureTheory.Measure.gwKernel` and mean hitting
+times are Tau Ceti's `ProbabilityTheory.Kernel.meanHittingTime`.
 -/
 
 noncomputable section
@@ -348,5 +359,154 @@ theorem existsUnique_isLaplacianOn {K : Set Plane} (hK : sierpinskiIFS.IsAttract
 theorem isLaplacianOn_zero_iff {K : Set Plane} {f : Plane → ℝ} (hc : ContinuousOn f K) :
     IsLaplacianOn K f 0 ↔ IsHarmonic f := by
   sorry
+
+/-! ## Layer 6: Random walks on the level graphs -/
+
+section Walks
+
+open ProbabilityTheory TauCeti.Probability
+
+/-- 6.1 The level-`n` network on the pinned structure `TauCeti.ElectricalNetwork`, with the
+conductances of `levelNetwork n`: `(5/3)^n` on every edge of `edges n` and `0` on every other
+pair. Its walk is the simple random walk on the level-`n` graph. -/
+def levelElectricalNetwork (n : ℕ) : TauCeti.ElectricalNetwork (vertices n) where
+  cond := (levelNetwork n).cond
+  symm := (levelNetwork n).symm
+  nonneg := (levelNetwork n).nonneg
+
+/-- 6.1 The path law of the simple random walk on the level-`n` graph started at `x`: the Markov
+chain whose kernel is the walk of `levelElectricalNetwork n`. -/
+def walkLaw (n : ℕ) (x : vertices n) : Measure (ℕ → vertices n) :=
+  markovChainLaw (Measure.dirac x) (levelElectricalNetwork n).walk
+
+/-- 6.1 The path law of the walk is a probability measure. -/
+instance (n : ℕ) (x : vertices n) : IsProbabilityMeasure (walkLaw n x) := by
+  unfold walkLaw
+  infer_instance
+
+/-- 6.1 The points of `V_m` as a set of vertices of the level-`n` graph. -/
+def levelSet (m n : ℕ) : Set (vertices n) := {y | (y : Plane) ∈ vertices m}
+
+/-- 6.1 The successive disjoint hits of a set `A` by a path `ω`: `σ₀` is the first time at which
+`ω` is in `A`, and `σ_{k+1}` is the first time after `σ_k` at which `ω` is in `A` and differs
+from `ω (σ_k)`; a time that does not exist is `⊤`, and every later one is `⊤` too. -/
+def disjointHits {S : Type*} (A : Set S) (ω : ℕ → S) : ℕ → ℕ∞
+  | 0 => hittingAfter (fun k (ω : ℕ → S) => ω k) A 0 ω
+  | k + 1 => WithTop.recTopCoe ⊤
+      (fun t : ℕ => hittingAfter (fun j (ω : ℕ → S) => ω j) (A \ {ω t}) (t + 1) ω)
+      (disjointHits A ω k)
+
+/-- 6.1 The path `ω` watched at its successive disjoint hits of `A`: the point `ω (σ_k)`, read
+as `ω 0` when `σ_k = ⊤`. -/
+def skeleton {S : Type*} (A : Set S) (ω : ℕ → S) (k : ℕ) : S :=
+  ω (disjointHits A ω k).toNat
+
+/-- 6.1 The durations `σ_{k+1} − σ_k` between successive disjoint hits of `A`, read as `0` when
+`σ_{k+1} = ⊤`. -/
+def durations {S : Type*} (A : Set S) (ω : ℕ → S) (k : ℕ) : ℕ :=
+  (disjointHits A ω (k + 1)).toNat - (disjointHits A ω k).toNat
+
+/-- 6.1 The crossing time of the level-`n` graph: the first time at which the path is at the
+corner `p₁` or at the corner `p₂`. -/
+def crossingTime (n : ℕ) (ω : ℕ → vertices n) : ℕ∞ :=
+  hittingAfter (fun k (ω : ℕ → vertices n) => ω k)
+    {y | (y : Plane) = corner 1 ∨ (y : Plane) = corner 2} 0 ω
+
+/-- 6.1 The crossing time divided by `5^n`, read as `0` when the crossing time is `⊤`. -/
+def scaledCrossingTime (n : ℕ) (ω : ℕ → vertices n) : ℝ :=
+  ((crossingTime n ω).toNat : ℝ) / 5 ^ n
+
+/-- 6.1 The offspring law `ν`: the law of `2 + G` for `G` geometric on `{0, 1, 2, …}` with
+success probability `1/4`, so `ν {k} = (1/4) (3/4)^(k − 2)` for `k ≥ 2`. -/
+def crossingLaw : Measure ℕ :=
+  (geometricMeasure ⟨1 / 4, by norm_num, by norm_num⟩).map (· + 2)
+
+/-- 6.1 The offspring law is a probability measure. -/
+instance : IsProbabilityMeasure crossingLaw := by
+  unfold crossingLaw
+  infer_instance
+
+/-- 6.2 **The level-one crossing.** The crossing time of the level-1 graph, for the walk started
+at `p₀`, has law `ν`. -/
+theorem map_crossingTime_one :
+    (walkLaw 1 (cornerVertex 1 0)).map (crossingTime 1) =
+      crossingLaw.map (fun k : ℕ => (k : ℕ∞)) := by
+  sorry
+
+/-- 6.3 **Decimation.** For the walk on the level-`(n + 1)` graph started at a point `x` of
+`V_n`, the path watched at its successive disjoint hits of `V_n` and the durations between them
+are independent; the first is the walk on the level-`n` graph started at `x`, and the durations
+are independent with law `ν`. -/
+theorem map_skeleton_durations_succ (n : ℕ) (x : vertices n) (x' : vertices (n + 1))
+    (hx : (x' : Plane) = x) :
+    (walkLaw (n + 1) x').map (fun ω =>
+        ((fun k => ((skeleton (levelSet n (n + 1)) ω k : vertices (n + 1)) : Plane)),
+          durations (levelSet n (n + 1)) ω)) =
+      ((walkLaw n x).map (fun ω k => (ω k : Plane))).prod
+        (Measure.infinitePi fun _ : ℕ => crossingLaw) := by
+  sorry
+
+/-- 6.4 **The crossing time is a Galton–Watson generation.** The crossing time of the level-`n`
+graph, for the walk started at `p₀`, has the law of generation `n` of the Galton–Watson process
+with offspring law `ν` started from one individual. -/
+theorem map_crossingTime (n : ℕ) :
+    (walkLaw n (cornerVertex n 0)).map (crossingTime n) =
+      ((crossingLaw.gwKernel ^ n) 1).map (fun k : ℕ => (k : ℕ∞)) := by
+  sorry
+
+/-- 6.5 **Nesting across levels.** For `m ≤ n` and the walk on the level-`n` graph started at a
+point `x` of `V_m`, the path watched at its successive disjoint hits of `V_m` and the durations
+between them are independent; the first is the walk on the level-`m` graph started at `x`, and
+the durations are independent with the law of generation `n − m` of the Galton–Watson process
+with offspring law `ν`. -/
+theorem map_skeleton_durations {m n : ℕ} (hmn : m ≤ n) (x : vertices m) (x' : vertices n)
+    (hx : (x' : Plane) = x) :
+    (walkLaw n x').map (fun ω => ((fun k => ((skeleton (levelSet m n) ω k : vertices n) : Plane)),
+        durations (levelSet m n) ω)) =
+      ((walkLaw m x).map (fun ω k => (ω k : Plane))).prod
+        (Measure.infinitePi fun _ : ℕ => (crossingLaw.gwKernel ^ (n - m)) 1) := by
+  sorry
+
+/-- 6.6 **Mean and variance of the crossing time.** The crossing time of the level-`n` graph,
+for the walk started at `p₀`, has mean `5^n` and variance `(3/5) (25^n − 5^n)`. -/
+theorem integral_crossingTime_and_variance (n : ℕ) :
+    ∫ ω, ((crossingTime n ω).toNat : ℝ) ∂(walkLaw n (cornerVertex n 0)) = 5 ^ n ∧
+      Var[fun ω => ((crossingTime n ω).toNat : ℝ); walkLaw n (cornerVertex n 0)] =
+        3 / 5 * (25 ^ n - 5 ^ n) := by
+  sorry
+
+/-- 6.7 **The scaling limit.** The crossing time of the level-`n` graph divided by `5^n`, for
+the walk started at `p₀`, converges in distribution to a law `ρ` on `ℝ` with mean `1`, second
+moment `8/5` (so variance `3/5`) and no atom at `0`. -/
+theorem exists_tendstoInDistribution_scaledCrossingTime :
+    ∃ ρ : ProbabilityMeasure ℝ,
+      TendstoInDistribution scaledCrossingTime atTop id
+          (fun n => walkLaw n (cornerVertex n 0)) (ρ : Measure ℝ) ∧
+        ∫ x, x ∂(ρ : Measure ℝ) = 1 ∧ ∫ x, x ^ 2 ∂(ρ : Measure ℝ) = 8 / 5 ∧
+        (ρ : Measure ℝ) {0} = 0 := by
+  sorry
+
+/-- 6.8 **The functional equation of the Laplace transform.** If the crossing time of the
+level-`n` graph divided by `5^n` converges in distribution to `ρ`, the Laplace transform
+`Φ(u) = ∫ e^(−u x) dρ(x)` satisfies `Φ(5u) = Ψ(Φ(u))` for `u ≥ 0`, where `Ψ(s) = s²/(4 − 3s)`,
+and its right derivative at `0` is `−1`. -/
+theorem laplace_functional_equation (ρ : ProbabilityMeasure ℝ)
+    (hρ : TendstoInDistribution scaledCrossingTime atTop id
+      (fun n => walkLaw n (cornerVertex n 0)) (ρ : Measure ℝ)) :
+    (∀ u : ℝ, 0 ≤ u →
+      ∫ x, Real.exp (-(5 * u) * x) ∂(ρ : Measure ℝ) =
+        (∫ x, Real.exp (-u * x) ∂(ρ : Measure ℝ)) ^ 2 /
+          (4 - 3 * ∫ x, Real.exp (-u * x) ∂(ρ : Measure ℝ))) ∧
+      HasDerivWithinAt (fun u => ∫ x, Real.exp (-u * x) ∂(ρ : Measure ℝ)) (-1) (Set.Ici 0) 0 := by
+  sorry
+
+/-- 6.9 **Hitting times between corners.** On the level-`n` graph, the mean hitting time of the
+corner `pⱼ` by the walk started at the corner `pᵢ`, `i ≠ j`, is `2 · 5^n`. -/
+theorem meanHittingTime_cornerVertex (n : ℕ) {i j : Fin 3} (hij : i ≠ j) :
+    (levelElectricalNetwork n).walk.meanHittingTime (Measure.dirac (cornerVertex n i))
+      {cornerVertex n j} = 2 * 5 ^ n := by
+  sorry
+
+end Walks
 
 end TauCetiRoadmap.AnalysisOnTheSierpinskiGasket
