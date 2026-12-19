@@ -248,7 +248,8 @@ two conventions) becomes an integral equation for `ψ` against the measure `dH_y
 `1 − 1/v` in place of `H_y(v)`; comparing the two gives `|ψ − λ| ≪ R(y)` uniformly in `u`
 (Fan 2023, (3.9) to the end of Section 3).
 
-*Needs:* §0.2, §1.1; ExplicitCharacterSumsAndSieves §6.4; AnalyticNumberTheoryPartI §0.26, §0.32.
+*Needs:* §0.2, §1.1; ExplicitCharacterSumsAndSieves §6.4;
+AnalyticNumberTheoryPartI §§0.26 and 0.32.
 
 **Checks.**
 
@@ -288,7 +289,7 @@ the sum over the same tuples, with `u = (log p_j/log X)_j` and `Φ′(Y, y)` the
 first statement; the term `y/log y` of §1.2 contributes `X^{g(u) − 1 + u₁ + ⋯ + u_ℓ}` relative to
 the main term, which tends to `0` off the exceptional set.
 
-*Needs:* §1.1, §1.2; AnalyticNumberTheoryPartI §0.21, §0.32.
+*Needs:* §1.1, §1.2; AnalyticNumberTheoryPartI §§0.21 and 0.32.
 
 **Checks.**
 
@@ -304,10 +305,14 @@ the main term, which tends to `0` off the exceptional set.
 ### 1.4 The limit of the Buchstab function
 
 Prove that `ω(u) → e^{−γ}` as `u → ∞`, with `γ` Euler's constant, and more
-precisely `|ω(u) − e^{−γ}| ≤ C e^{−u}` for `u ≥ 1`, with an absolute constant `C`. Route: fix `u`
-and let `x → ∞` with `y = x^{1/u}`. By §1.2, `S(1_{[1,x]}; 1, y) = (ω(u) + o(1)) u x/log x`. By
+precisely `|ω(u) − e^{−γ}| ≤ C e^{−u}` for `u ≥ 1`, with an absolute constant `C`. Route: for
+`1 ≤ u ≤ 11` the bound holds for every `C ≥ e^{11}/2`, since `1/2 ≤ ω(u) ≤ 1` (§1.1) and
+`1/2 < e^{−γ} < 1` give `|ω(u) − e^{−γ}| < 1/2`. For `u ≥ 11` fix `u` and let `x → ∞` with
+`y = x^{1/u}`. By §1.2, `S(1_{[1,x]}; 1, y) = (ω(u) + o(1)) u x/log x`. By
 Brun's fundamental estimate for the integers up to `x` sifted by the primes below `y`, with level
-`x/(log x)³`, `S(1_{[1,x]}; 1, y) = x ∏_{p<y} (1 − 1/p) (1 + O(e^{−u})) + O(x/(log x)²)`, and
+`x/(log x)³`, whose logarithm divided by `log y` is `u(1 − 3 log log x/log x)`, at least the
+threshold `9κ + 1 = 10` of SieveMethodsAndPrimePatterns §1.2 (`κ = 1`) once `x` is large,
+`S(1_{[1,x]}; 1, y) = x ∏_{p<y} (1 − 1/p) (1 + O(e^{−u})) + O(x/(log x)²)`, and
 Mertens's third theorem gives
 `∏_{p<y} (1 − 1/p) = (e^{−γ} + o(1)) u/log x`.
 
@@ -488,7 +493,9 @@ Proposition 7.2 in Section 9 reduces, which Maynard derives from Propositions 9.
 In `Suggested.lean` the family is the structure `ComparisonFamily`, with `M` its `mass` and `w`
 its `weight`, which `weightFinsupp` turns into a finitely supported weight (Conventions 1); the
 hypotheses are the propositions `Sparse`, `TypeI γ` and `TypeII α₁ α₂` about it, and `ℛ_X(t)` is
-`patternBox η δ t`.
+`patternBox η δ t`. `TypeI γ` and `TypeII α₁ α₂` are defined by the same formulas for all real
+parameters: `TypeI γ` holds trivially for `γ ≤ 0`, where no `q ≥ 1` is below `X^{γ′}`, and
+`TypeII α₁ α₂` for `α₁ > α₂`, where both intervals of the subproduct condition are empty.
 
 Define `primePatternWeight X ℛ n = Λ_ℛ(n)` for an arbitrary set `ℛ ⊆ ℝ^ℓ`, and, for a closed
 convex polytope `ℛ ⊆ 𝒬_ℓ(η)`, the indicator `1_ℛ(n)`, equal to `1` if `n = p₁⋯p_ℓ` with
@@ -573,10 +580,11 @@ conditions of (II) for all large `X`: `t_j ≥ η − 2δ ≥ η/2`, `∑ t_j �
 parts are bounded by (II) summed over `O(δ^{−(ℓ−1)})` cubes, and the `O(δ)` parts by
 `δ(S(a; 1, X^{η/4}) + ρ S(b; 1, X^{η/4})) ≤ C_η δ M/log X`, using §3.2 at `τ = η/4`, `d = 1`, and
 §1.2; (3) the `O_ℛ(δ^{−(ℓ−2)})` cubes meeting the boundary of `ℛ̄`, each bounded by
-`(log X)^{−ℓ}(|∑ w Λ_{ℛ_X(t)}| + 2ρ ∑_{n<X} Λ_{ℛ_X(t)}(n))`, by (II) and the prime number theorem
-bound `∑_{n<X} Λ_{ℛ_X(t)}(n) ≤ C δ^{ℓ−1} X (log X)^{ℓ−1}`, for a total of `O(δ M/log X)`. All three
-are `o(M/log X)`. A degenerate polytope, of dimension less than `ℓ − 1`, is allowed; then every
-cube that meets it is a boundary cube.
+`(2/η)^{ℓ−1}(4/η)(log X)^{−ℓ}(|∑ w Λ_{ℛ_X(t)}| + 2ρ ∑_{n<X} Λ_{ℛ_X(t)}(n))`, since
+`|w| ≤ a + ρb` and `(log p₁)⋯(log p_ℓ) ≥ (η/2)^{ℓ−1}(η/4)(log X)^ℓ` on the box; by (II) and the
+prime number theorem bound `∑_{n<X} Λ_{ℛ_X(t)}(n) ≤ C δ^{ℓ−1} X (log X)^{ℓ−1}` they total
+`O(δ M/log X)`. All three are `o(M/log X)`. A degenerate polytope, of dimension less than
+`ℓ − 1`, is allowed; then every cube that meets it is a boundary cube.
 
 *Needs:* §1.2, §3.1, §3.2; AnalyticNumberTheoryPartI §0.32.
 
@@ -645,8 +653,11 @@ For fixed `τ` the limit superior of the total divided by `M/log X` is at most
 
 **Checks.**
 
-- When `θ₂ ≤ 1/2` the four ranges of `d` are disjoint and in increasing order, and they cover
-  `[1, X^{1−θ₁}]`. `θ₂ ≤ 1/2` also gives `θ₂ + θ < 1`, used in range 1.
+- When `θ₂ < 1/2` the four ranges `d < X^{θ₁}`, `[X^{θ₁}, X^{θ₂}]`, `(X^{θ₂}, X^{1−θ₂})` and
+  `[X^{1−θ₂}, X^{1−θ₁}]` are disjoint and in increasing order. At `θ₂ = 1/2` the third is empty
+  and the second and fourth meet at `X^{1/2}`; range 3 is their union and counts `d = X^{1/2}`
+  once. In both cases they cover `[1, X^{1−θ₁}]`. `θ₂ ≤ 1/2` also gives `θ₂ + θ < 1`, used in
+  range 1.
 - `2θ₂ ≤ 3θ₁` cannot be dropped from the route: for `d` near `X^{1−θ₁}` and `p` near `X^θ`,
   `dp² ≈ X^{1−θ₁+2θ}` exceeds `X` when `2θ > θ₁`, and then `S(w; dp, p) = w(dp)` is not a Type II
   term.
@@ -680,7 +691,7 @@ sieve asymptotic term. For `p ≥ X^{1/3}` the summand is a Type II term (`I = {
 sieve asymptotic term, and in the second `pq ∈ [X^{1/3}, X^{2/3})`, which is the union of the two
 Type II ranges, and `pq² < X`.
 
-*Needs:* §0.1, §0.2, §1.2, §1.3, §3.4; AnalyticNumberTheoryPartI §0.32.
+*Needs:* §0.1, §0.2, §1.2, §1.3, §3.1, §3.4; AnalyticNumberTheoryPartI §0.32.
 
 **Checks.**
 
