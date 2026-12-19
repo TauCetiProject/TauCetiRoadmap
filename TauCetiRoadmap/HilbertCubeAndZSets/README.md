@@ -307,9 +307,11 @@ Prove:
 
 - `Iⁿ` is not homogeneous for `n ≥ 1`: no homeomorphism moves a boundary point to an interior
   point, since the first is a Z-set and the second is not (§2.2).
-- The estimated form for `x = y` allows the identity; for `ρ x y = 1`, the constant sequences `0`
-  and `1`, every homeomorphism with `H x = y` moves some point by at least `1`, and the theorem
-  provides one that moves no point by `1 + δ`.
+- The estimated form for `x = y` allows the identity. For `x`, `y` differing only in coordinate
+  `n`, where they are `0` and `1`, `ρ x y = 2⁻ⁿ⁻¹` (§1.1): every homeomorphism with `H x = y` moves
+  `x` by `2⁻ⁿ⁻¹`, and for every `δ > 0` the theorem provides one that moves no point by
+  `2⁻ⁿ⁻¹ + δ`, although coordinate `n` of `x` travels the whole interval; the reflection
+  `t ↦ 1 − t` of coordinate `n`, which moves `z` by `2⁻ⁿ⁻¹ * |1 − 2 * z n|`, is one.
 
 ## Layer 4: cap sets and the homeomorphism of Hilbert space with the product of lines
 
