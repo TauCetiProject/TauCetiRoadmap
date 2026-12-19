@@ -1,4 +1,4 @@
-# Reconstruction of G₂ tensor categories
+# Roadmap: reconstruction of G₂ tensor categories
 
 **Summary.** A non-symmetric split semisimple complex ribbon category
 with the marked G₂ representation ring is reconstructed as the native
@@ -44,7 +44,18 @@ Thus μ₁≥μ₂≥0. The source's displayed μᵢ≥0 alone omits the
 dominant-chamber condition.
 
 Write V for the simple of weight Λ₁, when that weight belongs to the
-label set. The finite label sets are
+label set. The level ranges over the integers k≥−2, the range
+[G] §1.5 fixes; every statement below about a finite level is made
+within it, and the small levels the Summary lists, −2,−1,0,3,6, are
+all of its finite exceptional ones. The label-set formulas below
+return a set at k≤−3 as well — the empty set at k=−3, {0,Λ₁} at
+k=−4 and {0} at k=−5 — but a label set without a seven-dimensional
+V is not a marked G₂ type in the sense fixed above, and no layer
+below claims those levels: at k=−3 and k=−5 the weight Λ₁ does not
+survive, and at k=−4 the surviving pair {0,Λ₁} is a rank-two label
+set in which 2Λ₁ and Λ₂ are both absent, so the marked G₂
+hypothesis of the Conventions fails at each of them. The
+finite label sets are
 3(a+2b)≤k for 3|k, and 2a+3b≤k+6 otherwise.
 At k=0 the category is Vec and V is absent.
 Use q for the quantum parameter and Q=q²; finite Q has order k+12.
@@ -85,21 +96,26 @@ References: [G], Definitions 1.2 and 1.4, §§1.1–1.5;
 
 ### 0.2 Path algebras and categorical decomposition maps
 
-*Needs:* §0.1.
+*Needs:* §0.1; CubicBraidAlgebrasAndPathRigidity §5.1.
 
-For a marked category and actual splitting maps of V⊗ⁿ, construct
-path sets, endpoint multiplicity spaces and matrix-algebra equivalences
-with End(V⊗ⁿ). Prove restriction by removal of the final edge and
-compatibility of inclusions. Keep paths, endpoint objects, projections,
-inclusions and changes of splitting as actual data.
+The braid action on every Hom(Y,V⊗ⁿ), the algebra map into
+End(V⊗ⁿ) and the two-step path spaces built from actual
+decomposition maps are constructed once, in
+CubicBraidAlgebrasAndPathRigidity §5.1, and are consumed here.
+This section constructs what goes beyond them: for a marked category
+and actual splitting maps of V⊗ⁿ, the path sets, the endpoint
+multiplicity spaces and the matrix-algebra equivalences with
+End(V⊗ⁿ); restriction by removal of the final edge and compatibility
+of inclusions; and paths, endpoint objects, projections, inclusions
+and changes of splitting as actual data.
 
-Construct the braid actions both on V⊗ⁿ and on Hom(Y,V⊗ⁿ).
-Prove that their local matrix blocks have common path entries outside
-the relevant two-step segment. Construct full-twist scalar maps from
-the ribbon structure, with the native associators and unitors.
+Prove that the local matrix blocks of the supplied braid actions have
+common path entries outside the relevant two-step segment. Construct
+full-twist scalar maps from the ribbon structure, with the native
+associators and unitors.
 Do not infer compatible path bases from character dimensions alone.
 
-References: [P], §§1.1–1.7; [G], Eqs. (1.9), (1.10), §2.1.
+References: [P], §§1.1–1.6; [G], Eqs. (1.9), (1.10), §2.1.
 
 ### 0.3 Coherent power categories and envelopes
 
@@ -137,14 +153,20 @@ non-negligible, its duality maps and the decomposition of its square.
 All comparisons below use this module and its actual braiding;
 they do not substitute an abstract category declared to be equivalent.
 
-References: [G], §§1.1, 1.5; [Q], the cited suppliers.
+References: [G], §§1.1, 1.5;
+[Q] §§1.1, 2.2, 2.3, 3.1–3.4, 8.1–8.4, 9.1–9.5, as in the *Needs:* line.
 
 ### 1.2 Four channels, dimensions and parameter extraction
 
 *Needs:* §§0.2, 1.1;
+CubicBraidAlgebrasAndPathRigidity §5.1;
 PivotalSpherical §§6.1, 6.2.
 
-Compute the braiding and full-twist scalars of the four square channels
+The marking of the four channels of V² and the calculation of their
+braiding and twist scalars for a proposed G₂ reconstruction are
+CubicBraidAlgebrasAndPathRigidity §5.1, and are consumed here rather
+than constructed again. Compute from them the braiding and full-twist
+scalars of the four square channels
 and the quantum dimensions from [G] Eq. (1.7). Prove every nonzero
 simple has nonzero squared norm in the stated split characteristic-zero
 setting. Match the native transpose, pivotal rotation and trivalent
@@ -157,7 +179,7 @@ non-root-of-unity conclusion from the infinite fusion rules.
 Small levels with missing or repeated channels are handled in Layer 4.
 
 References: [G], Proposition 1.6, Theorem 4.1;
-[P], §3.3 and the theorem labeled norootsofunity.
+[P], §3.3 and Theorem 3.3.
 
 ### 1.3 Explicit small-level fusion-ring comparisons
 
@@ -205,7 +227,7 @@ A fusion-rule definition and non-symmetry alone do not justify the
 four-object k=−2 case; it is excluded from this theorem.
 
 References: [G], Lemma 1.5, §§3–4;
-[B], diagonalizable cubic classification.
+[B], Theorem 4.7.
 
 ### 2.2 All-strand matrix generation with boundary cases
 
@@ -224,8 +246,8 @@ where the Cauchy formula is unavailable. The finite proof verifies
 each specialized condition; it does not import the earlier generic
 path-rigidity theorem unchanged.
 
-References: [G], Lemmas 5.7–5.9, Theorem 5.10, restricted as above;
-[P], §4.
+References: [G], Definition 5.7, Lemmas 5.8–5.9, Theorem 5.10,
+restricted as above; [P], §4.
 
 ### 2.3 Compatible path rigidity
 
@@ -283,7 +305,7 @@ all marking and finiteness conditions. State exactly which scalar
 choices of q and native braiding root give the same Q model.
 
 References: [G], Theorem 6.4(a);
-[P], the application theorem with its B₃ hypothesis supplied here.
+[P], Theorem 4.14, with its B₃ hypothesis supplied here.
 
 ### 3.3 Regular finite ribbon reconstruction
 
@@ -347,13 +369,19 @@ References: [O], §§2.1–2.5.
 
 ### 4.2 Four-object products and corrected k=−2 classification
 
-*Needs:* §§0.1, 4.1;
+*Needs:* §§0.1, 1.1, 4.1;
+CubicBraidAlgebrasAndPathRigidity §5.2;
 BraidedFusionAndModularData §§0.1, 0.2, 3.4;
 PivotalSpherical §§6.1, 6.2, 6.4.
 
-Construct the full k=−2 based ring on 1,V,A,B:
+The k=−2 based ring on 1,V,A,B,
 A²=1+A, B²=1+B, AB=V,
-VA=V+B, VB=V+A, V²=1+V+A+B.
+VA=V+B, VB=V+A, V²=1+V+A+B,
+the category Fib⊠Fib with V=X⊠X realizing it, the failure of
+ℂ[B₂]→End(V²) to be surjective and the value
+Dim(Fib⊠Fib)=(1+φ²)²=5+5φ are constructed in
+CubicBraidAlgebrasAndPathRigidity §5.2 and are consumed here. This
+section goes beyond them in classifying every realization.
 For any ribbon realization, construct its rank-two subcategory
 generated by A and prove it nondegenerate. Use the native centralizer
 decomposition, identify its rank-two centralizer as the B subcategory
@@ -363,9 +391,11 @@ Do not assume B centralizes A merely from the multiplication table.
 Classify the products of the two rank-two factor models, including
 equal factors, with their actual braiding/ribbon choices and possible
 exchange of A,B. Construct all examples and the comparison maps.
-For Fib⊠Fib prove the B₂ map fails to generate End(V²), as in the
-cubic supplier. For quantum quotients prove their squared-norm
-global dimension is 5, whereas Fib⊠Fib has 5+5φ.
+For Fib⊠Fib the failure of the B₂ map to generate End(V²) and the
+value 5+5φ are the cubic supplier's §5.2 and are cited, not proved
+again. For the quantum quotients prove their squared-norm global
+dimension is 5, and deduce from 5 ≠ 5+5φ that they are not the
+equal-factor product.
 Construct the quantum-product comparison itself; numerical dimension
 agreement alone does not identify the mixed model.
 
@@ -429,14 +459,14 @@ Verify the level/root-order notation before applying any SO(3)
 classification statement from the sources.
 
 References: [G], Lemma 1.5, with the corrected parameter convention;
-[R], §3.2; [Q], rank-one quantum suppliers.
+[R], §3.2; [Q] §§10.1, 10.2, as in the *Needs:* line.
 
 ## Layer 5: Graph and parameter comparisons
 
 ### 5.1 Trivalent graph reconstruction and negligible ideals
 
 *Needs:* §§1.2, 3.1–3.3, 4.1–4.4;
-SpidersAndWebs §§7.1–7.4;
+SpidersAndWebs §§7.1–7.3;
 G2PolynomialRecognitionAndDeformations §§0.1, 1.1, 1.2, 3.1.
 
 Construct the trivalent generator, cup and cap from the actual category,
@@ -453,7 +483,8 @@ retain their actual product graph presentations from the rank-two
 models. Do not assert [G] Corollary 6.7 for them unchanged.
 
 References: [G], §§6.4–6.6, with corrected finite scope;
-[K], rank-two spider comparison; [S], polynomial G₂ recognition.
+[K], §§5–6, Theorems 5.1 and 5.3 and the G₂ non-elliptic web count of
+Theorem 6.10; [S], §§2–3, polynomial G₂ recognition.
 
 ### 5.2 Markings and ordinary versus ribbon comparison
 
@@ -470,8 +501,46 @@ criterion Q=Q′ using the 2Λ₁ channel and the converse comparison
 functor. Prove the ordinary tensor criterion
 Q+Q⁻¹=Q′+Q′⁻¹, equivalently Q′=Q or Q⁻¹, through the
 normalized trivalent invariant and negligible-ideal comparison.
+Both criteria are for equivalences that preserve the marking: they
+classify the marked categories, and an equivalence is free to carry
+the marked generator to another simple object. Their source is
+[G3], Lemma 6.7, whose hypothesis is that the fusion ring admits no
+nontrivial automorphism.
+
+Determine the automorphism group of the finite marked fusion ring at
+each level, and settle the unmarked classification where it is not
+trivial. At k=9, where Q is a primitive 21st root, the fusion ring on
+0,Λ₁,Λ₂,Λ₁+Λ₂,2Λ₁,3Λ₁ has the order-three automorphism
+Λ₁→Λ₂→3Λ₁→Λ₁; prove the resulting identifications
+C(Q) ≃ C(Q⁻⁵) ≃ C(Q⁴), obtained by taking V_{Λ₂} as the generator and
+reading its braiding eigenvalue on the 2Λ₁ channel, so that the
+twelve primitive 21st roots give two monoidal classes and not six
+([G3], Lemma 6.8 and Theorem 6.9). At k=12 the corresponding
+order-two automorphism is realised by a braided autoequivalence and
+yields no new identification; prove that. These two are not the only
+levels with a nontrivial automorphism: in the range −2 ≤ k ≤ 30 the
+others are k=1, 2 and 4, each of order two, together with k=−2,
+whose order-two automorphism is the exchange of the two Fibonacci
+factors of §4.2, and every remaining level in that range has only
+the identity automorphism. For k=1, 2 and 4 decide, by the channel
+eigenvalues of the image of Λ₁ under the automorphism, whether it is
+realised by a monoidal equivalence, and state the resulting unmarked
+count. Prove that no level outside this list has a nontrivial
+automorphism, so that for every other level the marked and unmarked
+classifications agree.
+
 Establish uniqueness of the pivotal structure from the trivial
 universal grading before using this invariant for an ordinary functor.
+Two pivotal structures differ by a monoidal automorphism of the
+identity functor, so this step is the pinned Tau Ceti classification
+`TauCeti.monoidalAutCharacterEquiv`
+(`TauCeti/CategoryTheory/Monoidal/Grading/Classification.lean`),
+which identifies `Aut (LaxMonoidalFunctor.of (𝟭 C))` with the
+characters of `TauCeti.universalGradingGroup C`, applied to the
+grading group computed from the marked fusion ring; at the levels
+where that group is trivial the character group is trivial and the
+pivotal structure is unique. Compute the universal grading group of
+each marked ring here rather than asserting its triviality.
 
 Enumerate the small-level factor permutations separately. A Galois
 conjugate quantum parameter is not automatically an equivalent
@@ -486,16 +555,74 @@ ten unmarked products, identifying only the factor exchanges supplied
 by actual equivalences. Use the complete factor classification to
 prove that no additional identifications occur.
 
-References: [G], parameter and normalization comparisons;
-[P], §4.11; [O], the two distinct rank-two categories.
+References: [G3], Lemmas 6.7 and 6.8 and Theorem 6.9, in that
+version's numbering; [P], §4.11; [O], §2.5, the two distinct rank-two
+categories.
+
+## Exact supplier contracts
+
+### From CubicBraidAlgebrasAndPathRigidity
+
+Sections 2.1–2.3 consume §§0.1, 0.2, 2.1, 2.2, 3.1, 3.2, 4.1–4.3 and 5.1
+for the cubic quotients, the exceptional B₄ table and the AB₂ blockwise
+matrix-generation criteria. Section 5.1 there owns the braid action on
+every Hom(Y,V⊗ⁿ), the algebra map into End(V⊗ⁿ), the two-step path
+spaces, and the marking of the four channels of V² with their braiding
+and twist scalars; §§0.2 and 1.2 here consume those and are not a second
+construction of them. Section 5.2 there owns the k=−2 based ring, the
+category Fib⊠Fib with V=X⊠X, the failure of ℂ[B₂]→End(V²) to be
+surjective and Dim(Fib⊠Fib)=5+5φ; §4.2 here consumes those and adds the
+classification of every realization.
+
+### From QuantumGroupsAtRootsOfUnity
+
+Sections 0.1–0.4, 9.1–9.5 supply the level-ℓ pairing, the alcove, the
+quantum Weyl dimension and the Kac–Walton formula; §§1.1, 2.2, 2.3,
+3.1–3.4, 8.1–8.4 supply `Rep_q(G)`, its braiding and ribbon structure,
+simplicity, tensor multiplicities and the tilting classification; §§10.1,
+10.2 supply the SL₂ and Temperley–Lieb models the small levels compare
+with. The G₂ root datum, label sets and based rings are built here in
+§0.1 on top of them.
+
+### From PivotalSpherical, BraidedFusionAndModularData and TensorMoritaAndCentres
+
+PivotalSpherical §§6.1, 6.2 supply squared norms and their
+characteristic-zero nonvanishing, and §6.4 the Deligne product used for
+the rank-two factor products. BraidedFusionAndModularData §§0.1, 0.2
+supply transparent centres and the braided Deligne functor, §3.4 the
+nondegenerate-subcategory factorization that §4.2 applies to the
+rank-two subcategory generated by A, and §§2.3, 3.1, 3.3 the modular
+data and Gauss sums used in §4.1. TensorMoritaAndCentres §§0.2, 1.1, 3.1
+supply the dual tensor category and the finite centre for the canonical
+algebra of §4.1.
+
+### From SpidersAndWebs, TemperleyLieb and Tau Ceti
+
+SpidersAndWebs §§7.1–7.3 supply the combinatorial rank-two spiders and
+Kuperberg's theorem for G₂, consumed by §5.1; TemperleyLieb §§7.1, 7.5,
+8.1 supply the Karoubi envelope and the rank-one models. From the pinned
+Tau Ceti, §5.2 consumes `TauCeti.universalGradingGroup` and the
+classification `TauCeti.monoidalAutCharacterEquiv` of monoidal
+automorphisms of the identity functor by characters of that group.
 
 ## References
 
 - [G] L. Martirosyan and H. Wenzl,
   [*Reconstruction of tensor categories of type G₂*,
   arXiv:2510.09922v1](https://arxiv.org/html/2510.09922v1).
-  The blanket k=−2 braid-generation and reconstruction assertions
-  are corrected in Layer 4.
+  Every locator written `[G]` is this version. The blanket k=−2
+  braid-generation and reconstruction assertions are corrected in
+  Layer 4; the current version v3 makes the same two corrections in
+  print, restricting the reconstruction theorem to k≥1, k≠3,6 and
+  stating for k=−2 only that the fusion rules are those of a product
+  of two Fibonacci-type categories, and it renumbers, so a reader
+  holding v3 should use `[G3]` below rather than these numbers.
+- [G3] The same paper in its current version,
+  [arXiv:2510.09922v3](https://arxiv.org/abs/2510.09922v3). Its
+  numbering is independent of `[G]`: the surjectivity theorem is 5.5,
+  the reconstruction theorem 6.6, the spider corollary 6.12, and the
+  equivalence criteria of §5.2 here are its Lemmas 6.7 and 6.8 with
+  Theorem 6.9.
 - [P] L. Martirosyan and H. Wenzl,
   [*Braid Rigidity for Path Algebras*,
   arXiv:2001.11440v1](https://arxiv.org/abs/2001.11440v1).
@@ -518,7 +645,9 @@ References: [G], parameter and normalization comparisons;
   arXiv:q-alg/9712003](https://arxiv.org/abs/q-alg/9712003).
 - [S] N. Snyder and B. Spencer, [*Skein theory and deformations*,
   arXiv:2609.19329v1](https://arxiv.org/abs/2609.19329v1), §§2–3.
-- [Q] QuantumGroupsAtRootsOfUnity, the cited native supplier sections.
+- [Q] QuantumGroupsAtRootsOfUnity: §§0.1–0.4, 1.1, 2.2, 2.3, 3.1–3.4,
+  8.1–8.4, 9.1–9.5, 10.1, 10.2, as named section by section in the
+  `*Needs:*` lines above.
 - P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
   *Tensor Categories*, AMS 2015, §§4.7, 8.2, 8.20.
 
