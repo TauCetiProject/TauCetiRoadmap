@@ -84,7 +84,26 @@ isomorphisms required to compare these factorizations.
 DeligneSkeinRecognitionAndDeformations §§0.1–0.2;
 Mathlib linear categories and monoidal functors.
 
-Source: [SS] §3, polynomial G₂ definition; [K] §4, rank-two graph conventions.
+Source: [SS] Definition 3.1, polynomial G₂ definition; [K] §4, rank-two
+graph conventions.
+
+**Checks.**
+
+- Substituting the bridge of the Conventions, `x = Q + Q⁻¹`, into the
+  polynomial coefficients returns Kuperberg's Laurent ones exactly, as
+  identities in `ℤ[Q, Q⁻¹]`: the circle becomes
+  `Q⁵+Q⁴+Q+1+Q⁻¹+Q⁻⁴+Q⁻⁵` (the value used in §3.1), the bigon becomes
+  `−(Q³+Q²+Q+Q⁻¹+Q⁻²+Q⁻³)` and the triangle becomes `Q²+1+Q⁻²`. The
+  bigon is negative, so a comparison that only matches the circle does
+  not fix the vertex normalization.
+- At `Q = 1`, equivalently `v = 1` and `x = 2`, the circle is `7`, the
+  bigon `−6`, the triangle `3` and the square `−2(I+H)+3(A+B)`. The `7`
+  is the dimension of the fundamental G₂-module, which is the numerical
+  control on the whole coefficient system.
+- None of these coefficients is invertible for every `R` and `x`: the
+  triangle `x²−1` vanishes at `x = ±1` and the bigon at `x = −1`, which
+  is why the recognition theorem of §1.2 may assume only that `e₁` is a
+  unit and must avoid dividing by the square coefficient.
 
 ### 0.2 Specified small-box bases
 
@@ -111,7 +130,24 @@ in the recognition theorem.
 *Needs:* §0.1; Mathlib Basis, Finsupp and finite linear equivalences;
 Tau Ceti pivotal rotation.
 
-Source: [SS] §3, hypotheses of the G₂ recognition theorem.
+Source: [SS] Proposition 3.2 and Theorem 5, the specified bases and the
+hypotheses of the G₂ recognition theorem.
+
+**Checks.**
+
+- The two five-box families are each a single free orbit of the cyclic
+  rotation of order `5`: `Tᵢ ↦ Tᵢ₊₁` and `Fᵢ ↦ Fᵢ₊₁`, with no `Tᵢ`
+  equal to any `Fⱼ` (the forests are disconnected). The rotation-invariant
+  subspace of the ten-dimensional five-box space is therefore exactly
+  two-dimensional, spanned by `ΣᵢTᵢ` and `ΣᵢFᵢ`, which is what forces the
+  shape `pentagon = e₁ΣᵢTᵢ + e₂ΣᵢFᵢ` and makes `e₁, e₂` well defined.
+- The four-box space is four-dimensional and the quarter-turn has the two
+  orbits `{I, H}` and `{A, B}`, so its invariant subspace is spanned by
+  `I+H` and `A+B` and the shape `square = −a(I+H) + b(A+B)` likewise has
+  well-defined `a, b`.
+- The box space at one boundary point is `0`, not one-dimensional: the
+  lollipop relation kills the only diagram, so the size list is
+  `1,0,1,1,4,10` and not `1,1,1,1,4,10`.
 
 ## Layer 1: division-free recognition
 
@@ -124,8 +160,12 @@ scalar identities alone are not a substitute for diagram comparisons.
 
 Use integral rescaling to normalize e₁ to 1. Solve the resulting
 coefficient system over an arbitrary commutative ring without inverting
-the square coefficient or assuming a field. In Kuperberg's older
-coefficient names A₀,B₀,C₀,D₁,D₂,E₁,E₂, recover
+the square coefficient or assuming a field. Write the seven coefficients
+of [K0] as A₀,B₀,C₀,D₁,D₂,E₁,E₂. These capitals are this roadmap's
+renaming of Kuperberg's a,b,c,d₁,d₂,e₁,e₂ ([K0] Theorem 1.1 and §2.3),
+introduced because the lower-case a,b of §0.2 are the square
+coefficients of [SS] (a=−d₁, b=d₂) and not Kuperberg's circle and
+bigon. With that renaming, recover
 E₁=1, E₂=−1, D₁=−x, D₂=x+1,
 C₀=x²−1, B₀=−(x+1)(x²−2) and A₀=d(x).
 The circle can be recovered division-free from
@@ -143,8 +183,22 @@ polynomial relations in §0.1 after the normalized change of marking.
 DeligneSkeinRecognitionAndDeformations §0.2;
 SpidersAndWebs §7.4; Mathlib commutative-ring algebra.
 
-Source: [SS] §3, recognition proof and its division-free circle formula;
-[K0], adjacent-face coefficient calculation; [SW] §7, corrected pentagon signs.
+Source: [SS] Theorem 5, recognition proof and its division-free circle
+formula; [K0] §2.3, adjacent-face coefficient calculation;
+[SW] Definition 7.1, corrected pentagon signs.
+
+**Checks.** These are identities in `ℤ[x]`, so they hold in every `R`
+after the normalization `E₁ = 1`; `circle_division_free` in
+`Suggested.lean` is the first of them.
+
+- `2B₀ − 2 + C₀ − B₀C₀` expands to `x⁵+x⁴−5x³−4x²+6x+3`, which is the
+  circle `A₀` of §0.1. The recovery therefore uses no division and in
+  particular never inverts `D₁` or `D₂`.
+- The overlap equality `E₂D₁ = E₁D₂ + E₁E₂` holds at the recovered
+  values: both sides are `x`.
+- `E₂ = E₁²` fails at them: `E₁² = 1` and `E₂ = −1`, which differ in
+  every ring where `2 ≠ 0`. This is the inconsistency of [K0] §2.3, and
+  is why the equations are derived from graph overlaps here.
 
 ### 1.2 Recognition functor
 
@@ -165,7 +219,19 @@ with additive/Karoubi extension when the target has those completions.
 *Needs:* §§0.1–0.2, 1.1;
 TemperleyLieb §§7.1, 8.1; Mathlib monoidal functors.
 
-Source: [SS] §3, G₂ recognition theorem.
+Source: [SS] Theorem 5, G₂ recognition theorem.
+
+**Checks.**
+
+- The normalization keeps the square coefficient: `e₁ · (e₁⁻¹ a) = a`
+  for a unit `e₁`, so the target parameter `e₁⁻¹a` determines `a` and
+  the functor's source `G₂(R, e₁⁻¹a)` is not a loss of information.
+  This is `recognitionParameter_mul` in `Suggested.lean`.
+- The hypotheses constrain only the box spaces through five boundary
+  points, so they cannot see a morphism that the target kills at six or
+  more. That is why §1.2 claims fullness and not faithfulness, and why
+  the faithfulness of §2.1 is proved from lifted bases in *every* Hom
+  space instead.
 
 ## Layer 2: deformations and completion
 
@@ -205,13 +271,19 @@ A formal family is a compatible tower with fixed finite Hom bases,
 chosen transition comparisons and coherence under composition.
 Construct its h-adically complete inverse-limit category over ℂ[[h]],
 including Hom modules, composition, tensor, unit, duals and marking.
+This tower construction is the pivotal one and is carried out here: it
+differs from the inverse-limit category of
+DeligneSkeinRecognitionAndDeformations §4.2, which is built for ribbon
+towers of Sₜ deformations and carries a braiding, whereas a finite-order
+deformation of G₂(ℂ,x) is pivotal with no chosen braiding. Nothing of
+§4.2 is used; only the nilpotent lifting of §0.3 is imported.
 Compatible coefficient coordinates produce a parameter x(h) and
 a compatible tower of equivalences; construct the induced completed
 pivotal equivalence. Arbitrary unrelated finite-order equivalences
 do not constitute a formal classification.
 
 *Needs:* §§0.1–0.2, 1.2, 2.1;
-DeligneSkeinRecognitionAndDeformations §§0.3, 4.2;
+DeligneSkeinRecognitionAndDeformations §0.3;
 Mathlib power-series, inverse-limit and finite-module APIs.
 
 Source: the nilpotent argument of [SS] §3;
@@ -233,7 +305,9 @@ TemperleyLieb §§7.1, 8.1;
 DeligneSkeinRecognitionAndDeformations §0.3;
 Mathlib Karoubi and finite biproduct APIs.
 
-Source: EGNO Proposition 9.1.1 and [SS] §2.2, idempotent lifting.
+Source: [IRT] Proposition 9.1.1 (= Proposition 7.3 of arXiv:0901.0827),
+idempotent lifting modulo a nilpotent ideal, uniquely up to conjugation
+by 1+I, as cited by [SS] §2.2.
 
 ## Layer 3: the generic quantum-group comparison
 
@@ -286,12 +360,23 @@ morphisms is a different target from that tilting equivalence.
 A non-symmetric ribbon structure and the specified fusion rules are
 extra reconstruction hypotheses; they are absent from general pivotal
 deformations. Even those hypotheses alone do not give blanket braid
-surjectivity at every small level: for k=−2, Fib⊠Fib has the G₂,k
-fusion rules, but the two mixed simple channels of (X⊠X)² have the
-same braiding scalar. The B₂ group-algebra image cannot separate
-them, so it is not the full four-dimensional endomorphism algebra.
-Finite reconstruction requires the actual small-level exceptions
-and does not supply the entire Lusztig tilting comparison here.
+surjectivity at every small level. Here k is [MW]'s level index, so
+that the squared quantum parameter is a primitive (k+12)-th root of
+unity. At k=−2, the product of one braided Fibonacci category with
+itself has the G₂,k fusion rules for V=X⊠X, and the two mixed simple
+channels of V² have the same braiding scalar. For braided Fibonacci
+categories A and B, let r_A, r_B be the braiding eigenvalues on the τ
+channel of τ⊗τ, so that the unit channel carries r_A², r_B². The four
+channels 1⊠1, τ⊠1, 1⊠τ, τ⊠τ of V² then carry r_A²r_B², r_Ar_B²,
+r_A²r_B and r_Ar_B, and the two mixed ones agree exactly when
+r_A=r_B, that is for the self-product. There the B₂ group-algebra
+image cannot separate them, so it is not the full four-dimensional
+endomorphism algebra. For the product of the two Galois-conjugate
+Fibonacci categories, r_A=e^(3πi/5) and r_B=e^(πi/5), the four scalars
+are e^(8πi/5), −1, e^(7πi/5) and e^(4πi/5): all distinct, and B₂ does
+generate. Finite reconstruction therefore requires the actual
+small-level exceptions and does not supply the entire Lusztig tilting
+comparison here.
 Likewise the differential of v↦v²+v⁻² vanishes at v⁴=1:
 pivotal variation of x is not automatically ribbon variation of v.
 
@@ -300,9 +385,11 @@ pivotal variation of x is not automatically ribbon variation of v.
 - **SpidersAndWebs §§0.1–0.3, 0.5, 7.1–7.4:** actual graph presentations,
   generated tensor ideals, universal coefficient comparison, localized
   confluence, generic fundamental Hom comparison, polynomial one-colour bases.
-- **DeligneSkeinRecognitionAndDeformations §§0.1–0.3, 4.2:** marked trivalent
+- **DeligneSkeinRecognitionAndDeformations §§0.1–0.3:** marked trivalent
   evaluation and functor data, integral rescaling, nilpotent basis and
-  idempotent lifting, coherent formal category construction.
+  idempotent lifting. Its §4.2 is *not* a supplier here: that section builds
+  the inverse-limit category for ribbon towers of Sₜ deformations, and the
+  pivotal braiding-free tower of §2.2 is constructed in this roadmap.
 - **TemperleyLieb §§7.1, 8.1:** additive/Karoubi envelopes, their monoidal extension
   and uniqueness properties.
 - **QuantumGroupsAtRootsOfUnity §§1.1, 3.2:** native type-1 representation
@@ -315,29 +402,44 @@ pivotal variation of x is not automatically ribbon variation of v.
 ## References
 
 - [SS] N. Snyder and B. Spencer, [*Skein theory and deformations*,
-  arXiv:2609.19329v1](https://arxiv.org/abs/2609.19329v1), §2.1–2.2
-  and §3: polynomial G₂, specified bases, recognition and deformation.
+  arXiv:2609.19329v1](https://arxiv.org/abs/2609.19329v1): Lemma 2.2
+  (trivalent generation), Definition 2.6 and Lemma 2.7 (rescaling),
+  Definition 2.8 (marking), Definition 3.1 (the polynomial G₂
+  presentation), Proposition 3.2 (the non-elliptic basis), Theorem 5
+  (recognition), Corollary 3.5 and Remark 3.6 (the deformation
+  corollary). There is no journal version; v1 is what was read.
 - [K] G. Kuperberg, [*Spiders for rank 2 Lie algebras*,
   arXiv:q-alg/9712003](https://arxiv.org/abs/q-alg/9712003), §4,
   Theorems 5.1, 5.3 and 6.10; Comm. Math. Phys. 180 (1996), 109–151.
 - [K0] G. Kuperberg, [*The quantum G₂ link invariant*,
-  arXiv:math/9201302](https://arxiv.org/abs/math/9201302),
-  adjacent-face coefficient calculations. The fetched TeX snapshot contains
-  the inconsistent equation discussed in §1.1; derive graph identities.
+  arXiv:math/9201302](https://arxiv.org/abs/math/9201302), §2.3:
+  the adjacent-face coefficient equations. The arXiv version's second
+  two-pentagon equation of §2.3 is the inconsistent one discussed in
+  §1.1; derive the graph identities instead of quoting it.
 - [SW] A. Sikora and B. Westbury, [*Confluence theory for graphs*,
   arXiv:math/0609832](https://arxiv.org/abs/math/0609832),
   §§2–3, Definition 7.1 and Theorem 7.2.
 - [MW] L. Martirosyan and H. Wenzl,
   [*Reconstruction of tensor categories of type G₂*,
-  arXiv:2510.09922v1](https://arxiv.org/html/2510.09922v1),
-  §§6.4–6.6 for graph/representation normalization. The blanket finite
-  reconstruction assertion is not used: the k=−2 counterexample above
-  already prevents all-n braid surjectivity in Theorem 5.10.
+  arXiv:2510.09922v1](https://arxiv.org/abs/2510.09922v1),
+  §§6.4–6.6 for graph/representation normalization. Citations here are to
+  v1, and v3 changes both points this roadmap raises: the vertex bigon of
+  §6.4 becomes −[3](q⁴+q⁻⁴) in §6.6, matching Kuperberg's sign, and the
+  all-n braid surjectivity of Theorem 5.10 becomes Theorem 5.5 with the
+  hypothesis k ≥ 1. The blanket finite reconstruction assertion is not
+  used here in either version: the k=−2 counterexample above is what
+  prevents all-n braid surjectivity as v1 Theorem 5.10 states it.
 - E. C. Rowell, [*Unitarizability of premodular categories*,
   arXiv:0710.1621v3](https://arxiv.org/abs/0710.1621v3), §3.2:
   the ℓ=10 G₂ fusion rules agree with a product of two Fibonacci
   even-label SL₂ categories.
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
-  *Tensor Categories*, AMS 2015, Proposition 9.1.1.
+- [IRT] P. Etingof, O. Golberg, S. Hensel, T. Liu, A. Schwendner, D. Vaintrob
+  and E. Yudovina, *Introduction to Representation Theory*, AMS Student
+  Mathematical Library 59 (2011), Proposition 9.1.1; the same statement is
+  Proposition 7.3 of [arXiv:0901.0827](https://arxiv.org/abs/0901.0827).
+  This, not Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories*, is the
+  book [SS] §2.2 cites for idempotent lifting: Proposition 9.1.1 of
+  *Tensor Categories* is about Hochschild cohomology of separable algebras
+  and says nothing about idempotents.
 
 Author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
