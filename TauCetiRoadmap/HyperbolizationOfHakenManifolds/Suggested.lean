@@ -8,7 +8,6 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.FiniteVolume
 import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
 # Hyperbolization of Haken manifolds: target signatures
@@ -18,8 +17,8 @@ headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, to
 definitions they need, which have real bodies.
 
 Closed 3-manifolds are given as in Tau Ceti's `TauCeti.GeometrizationConjecture` and in
-GeometrizationAndItsConsequences (pull request #7213): a compact connected metric space with a
-smooth atlas modelled on `ℝ³` and an orientation. The Haken hypothesis is Tau Ceti's
+GeometrizationAndItsConsequences: a compact connected metric space with a smooth atlas modelled on
+`ℝ³` and an orientation. The Haken hypothesis is Tau Ceti's
 `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold` (irreducible, with a closed bicollared
 incompressible surface of infinite fundamental group), atoroidality is `TauCeti.IsAtoroidal`
 (embedded tori) and the conclusions are `TauCeti.IsHyperbolic` and
@@ -27,14 +26,25 @@ incompressible surface of infinite fundamental group), atoroidality is `TauCeti.
 statements of GeometrizationAndItsConsequences §§3.5 and 4.2; README §§11.5 and 11.6 prove them
 for Haken manifolds by Kleinian deformation theory, without Ricci flow.
 
-Not represented here, because their carriers are not in Tau Ceti or Mathlib at the pin:
-Teichmüller spaces of finite-type surfaces and 2-orbifolds, measured laminations, real trees as
-metric spaces with group actions and their length functions, quasiconformal maps, the deformation
-spaces `AH(M, P)` and `GF(M, P)` of pared manifolds, the skinning map, boundary patterns and
-reflection orbifolds. Those statements are in the README only.
+The other headlines are not stated here, because a carrier they need is in neither Tau Ceti nor
+Mathlib at the pin; their statements are in the README only:
 
-Two definitions are copied verbatim from supplier roadmaps that are open pull requests, in marked
-sections naming the owner; no unmerged roadmap is imported.
+- the hyperbolization theorem for pared manifolds (README §11.4): pared manifolds (incompressible
+  annuli and tori in the boundary) and the Kleinian manifold `(ℍ³ ∪ Ω(Γ))/Γ` of a geometrically
+  finite group as a manifold with boundary;
+- the totally geodesic boundary theorem (README §11.7): pared acylindrical manifolds, and
+  hyperbolic metrics with totally geodesic boundary on manifolds with boundary;
+- the hyperbolization of mapping tori (README §7.4): pseudo-Anosov homeomorphisms of surfaces;
+- Thurston's compactness theorem (README §6.2): the deformation space `AH(M, P)` of a pared
+  manifold with its topology;
+- the double limit theorem (README §7.1): Teichmüller spaces of finite-type surfaces, Thurston's
+  compactification by projective measured laminations, and the quasi-Fuchsian groups `qf(X, Y)`;
+- the bounded image theorem and McMullen's contraction theorem (README §§6.3 and 8.3): Teichmüller
+  spaces of finite-type surfaces with the Teichmüller metric, and the skinning map.
+
+Three definitions are copied from supplier roadmaps, in marked sections naming the owner:
+`HasTorusEnds` from GeometrizationAndItsConsequences, and `limitSet` and `IsConicalLimitPoint`
+from GeometricallyFiniteKleinianGroups.
 -/
 
 noncomputable section
@@ -46,10 +56,10 @@ universe u
 
 namespace TauCetiRoadmap.HyperbolizationOfHakenManifolds
 
-/-! ## Copied from GeometrizationAndItsConsequences (pull request #7213)
+/-! ## Copied from GeometrizationAndItsConsequences
 
-The owner is GeometrizationAndItsConsequences, §1.3 and Convention 5. This copy is verbatim and
-is replaced by an import once that roadmap is merged. -/
+The owner is GeometrizationAndItsConsequences, §1.3 and Convention 5; this is a verbatim copy of
+its declaration, whose section numbers are the owner's. -/
 
 /-- 1.3 A space is **torus-ended** when it has finitely many pairwise disjoint closed embeddings of
 `T² × [0, ∞)` whose open parts `T² × (0, ∞)` have compact complement. With no ends this says that
@@ -60,19 +70,20 @@ def HasTorusEnds (N : Type*) [TopologicalSpace N] : Prop :=
     (∀ i, IsClosedEmbedding (e i)) ∧ Pairwise (Disjoint on fun i ↦ range (e i)) ∧
       IsCompact (⋃ i, e i '' {p | 0 < p.2})ᶜ
 
-/-! ## Copied from GeometricallyFiniteKleinianGroups (pull request #7236)
+/-! ## Copied from GeometricallyFiniteKleinianGroups
 
-The owner is GeometricallyFiniteKleinianGroups, §§2.1 and 4.1. These copies are verbatim (with
-the notation `Ĉ` unfolded to `OnePoint ℂ`) and are replaced by an import once that roadmap is
-merged. -/
+The owner is GeometricallyFiniteKleinianGroups, §§2.1 and 4.1; these are verbatim copies of its
+declarations, with the notation `Ĉ` unfolded to `OnePoint ℂ`, and their section numbers are the
+owner's. -/
 
 section Kleinian
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: CoarseGeometryOfGroupsDictionary's `limitSet`, the
-accumulation points in `Ĉ` of orbits in `Ĉ`, for the restricted action of `Γ`. -/
-def limitSet : Set (OnePoint ℂ) := CoarseGeometryOfGroupsDictionary.limitSet Γ (OnePoint ℂ)
+/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
+action of `Γ` on `Ĉ`. -/
+def limitSet : Set (OnePoint ℂ) := {x | ∃ y : OnePoint ℂ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
 /-- 4.1 A point `ξ` is a *conical limit point* if there are elements `γ_n` and points `a ≠ b`
 with `γ_n ξ → a` and `γ_n y → b` for every `y ≠ ξ` (CoarseGeometryOfGroupsDictionary §5.2, for
