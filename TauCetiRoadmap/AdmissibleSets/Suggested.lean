@@ -385,9 +385,11 @@ theorem isSigma11_compl_iff_isSigmaDefinable (X : Set ℕ) :
 noncomputable def natCode (n : ℕ) : ZFSet.{0} :=
   ((n : ℕ) : Ordinal.{0}).toZFSet
 
+/-- §4.1: `0` is coded by the empty set. -/
 theorem natCode_zero : natCode 0 = ∅ := by
   simp [natCode, Ordinal.toZFSet_zero]
 
+/-- §4.1: distinct natural numbers have distinct codes. -/
 theorem natCode_injective : Function.Injective natCode := by
   intro m n h
   exact_mod_cast Ordinal.toZFSet_injective h
@@ -545,11 +547,13 @@ theorem exists_countable_representative {κ : SymbolCoding L} (hκ : κ.Injectiv
 
 end Coding
 
+/-- §4.2: a transitive set containing the Kuratowski pair `(x, y)` contains `x`. -/
 theorem mem_of_pair_mem_left {A x y : ZFSet.{0}} (hA : A.IsTransitive) (h : pair x y ∈ A) :
     x ∈ A := by
   have h₁ : ({x} : ZFSet.{0}) ∈ pair x y := by simp [pair]
   exact hA.subset_of_mem (hA.subset_of_mem h h₁) (by simp)
 
+/-- §4.2: a transitive set containing the Kuratowski pair `(x, y)` contains `y`. -/
 theorem mem_of_pair_mem_right {A x y : ZFSet.{0}} (hA : A.IsTransitive) (h : pair x y ∈ A) :
     y ∈ A := by
   have h₁ : ({x, y} : ZFSet.{0}) ∈ pair x y := by simp [pair]
