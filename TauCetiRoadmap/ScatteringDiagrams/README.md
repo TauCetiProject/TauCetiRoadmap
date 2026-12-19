@@ -839,26 +839,34 @@ subdivision. The pairing and Stokes targets are independent geometric API.
 
 ### 1.5 Integral-affine bases and exponent data
 
-A scattering diagram can use an atlas directly. Sections 1.6–1.7 construct the same
-structure from cells and lattice maps. The coefficient constructions in §1.8
-use the atlas directly, so the one-chart case needs no gluing theorem.
+**Underlying space.** A *PolyhedralGluing* `𝒫` consists of §1.1's nonempty
+closed rational-normal polyhedra `σ`, each spanning its own affine space
+`A_σ` with translation space `V_σ` and full tangent lattice `Λ_σ`, and coherent
+affine embeddings of all nonempty faces. Each embedding identifies the face
+lattice with the ambient lattice intersected with the face direction space.
+Let `B=|𝒫|` be the quotient of the disjoint union by these maps. Require
+`B` to be Hausdorff and the closed cells to embed as a locally finite family
+with pairwise intersections empty or a single common face. Allow unbounded
+cells and lineality.
 
-The *integralAffinePregroupoid* consists of maps between opens locally equal to
-*IntegralAffineEquiv*s (§1.1). An *IntegralAffinePolyhedralBase* has a Hausdorff
-space `B` with a locally finite pure `d`-dimensional polyhedral decomposition, a
-specified closed union `∂B` of exterior facets and a closed polyhedral subset `Δ`
-of dimension at most `d−2` (a cell union in a supplied locally finite subdivision).
+For bases require purity of dimension `d` and one or two maximal cells per
+facet. The one-sided facets form `∂B`. Fix a closed polyhedral set `Δ` of
+dimension at most `d−2`, a cell union in a supplied locally finite subdivision.
 Write `B₀=B∖Δ` and `U=B₀∖∂B`. No minimality is required of `Δ`.
 
-Give `U` an integral-affine atlas in a fixed lattice model `V` of dimension `d`.
-At `x∈B₀∩∂B` use a one-sided chart taking `x` to `p` with image a relative
-open neighborhood of `p` in `p+C` for a full-dimensional closed convex
-rational-normal polyhedral cone `C`. Require the boundary in the chart to map
-onto the part of `p+∂C` in the image. This includes half-spaces and corners.
-Changes of coordinates are locally restrictions of ambient *IntegralAffineEquiv*s,
-including on boundary overlaps. Locally the cells in a
-chart are restrictions of rational-normal polyhedra. Use `ChartedSpace` on `U`.
-At the boundary use homeomorphisms of relative opens with the stated extension law.
+**Affine structure on `(𝒫,Δ)`.** An *IntegralAffinePolyhedralBase* equips
+this pair with an integral-affine atlas on `U` in a fixed lattice model `V`
+of dimension `d` and one-sided charts at `x∈B₀∩∂B`. Such a chart takes `x`
+to `p` and maps onto a relative open neighborhood of `p` in `p+C` for a
+full-dimensional closed convex rational-normal polyhedral cone `C`, taking
+the exterior boundary onto the part of `p+∂C` in the image. Use `ChartedSpace`
+on `U` and homeomorphisms of relative opens at the boundary.
+
+Require every chart to be *cell-compatible*. After shrinking at any point,
+its restriction to each incident maximal cell `σ` extends to an ambient
+*IntegralAffineEquiv* `a_σ:A_σ→V`. Coordinate changes are locally restrictions
+of ambient *IntegralAffineEquiv*s, including on boundary overlaps. On opens
+of `V` this locality condition defines the *integralAffinePregroupoid*.
 
 Construct and prove the following.
 
@@ -880,25 +888,19 @@ Construct and prove the following.
   after fixing frames, and their deck actions. Prove `dev(gx)=h_g(dev(x))`,
   the holonomy representation law, compatibility with `ρ` and conjugacy under
   changing frames. The linear part of `h_g` gives the tangent action.
-- Recover the affine model of §§1.1–1.2 with `B=U=V`, `Γ=Λ` and `ρ=id`.
+- For a §1.1 *FinitePolyhedralComplex* use the affine spans and induced
+  lattices of its cells. Prove that the realization maps homeomorphically
+  onto its support, compatibly with §1.1 subdivisions. For the single cell
+  `V` and `Δ=∅` construct the base by the identity chart and recover
+  the usual affine coordinates and constant tangent lattice.
 
-*Needs:* §§1.1–1.2. Mathlib `ChartedSpace`, `Pregroupoid`, `StructureGroupoid`,
+*Needs:* §§1.1–1.2. Mathlib quotient topology, `ChartedSpace`, `Pregroupoid`, `StructureGroupoid`,
 `AffineEquiv`, covering spaces and fundamental groupoids. Tau Ceti
 `IsIntegralLattice.extend` and `realCharacter_comp`.
 
-### 1.6 Face gluings and tangent cones
+### 1.6 Facet maps and tangent cones
 
-Fix nonempty closed rational-normal polyhedra `σ`, each spanning its own real
-affine space `A_σ` with translation space `V_σ` and full tangent lattice `Λ_σ`.
-Allow unbounded cells and lineality. Include all nonempty faces. Give coherent
-affine face embeddings identifying the source lattice with the intersection of
-the target lattice and the direction space of the image. Form the quotient `B`
-by these maps with the gluing topology. Assume it is Hausdorff, the closed cells
-embed, their family is locally finite and each pair meets in a common face or
-is disjoint. No common ambient embedding is required.
-
-For the base construction require purity of dimension `d` and one or two maximal
-cells at every facet. The one-sided facets form `∂B`. Fix `Δ` as in §1.5.
+Fix `(𝒫,Δ)` as in §1.5 before choosing its affine structure.
 For each oriented pair `σ→σ'` across an interior facet `τ` and each connected
 component `F` of `relint(τ)∖Δ`, supply an isomorphism `T_F:Λ_σ≃Λ_σ'`. For the
 two face embeddings `j,j'` require `T_F Dj=Dj'` on `Λ_τ`. On the rank-one
@@ -911,8 +913,10 @@ Construct and prove the following.
 - *facetExtension*. For `p∈F` the map
   `g_F(y)=j'(p)+(T_F)_ℝ(y−j(p))` is independent of `p` and is the unique
   affine extension with this linear part and the prescribed face identification.
-  It places the two half-neighborhoods on opposite sides. Prove the converse
-  for a chart affine on each side. Translations in §1.1 are real. For the
+  It places the two half-neighborhoods on opposite sides. Conversely, in
+  a §1.5 chart prove that `a_σ'⁻¹ a_σ` induces such a map. Its linear part
+  is independent of the chart and locally constant along the regular facet,
+  hence constant on `F`. Translations in §1.1 are real. For the
   integral-point version fix lattice torsors of points in the affine spaces and
   require the face maps and extensions to preserve them.
 - *tangentStar*. For `x∈B` write `x_σ` for its representative in a cell through
@@ -937,8 +941,7 @@ The gluing hypotheses and the use of components follow GHS Construction 1.1.
 The prescribed `Δ` allows regular points on lower-dimensional cells as in GHS
 Examples 1.3 and GS-F Definitions 1.1–1.2.
 
-*Needs:* §1.1, §1.5. Mathlib `AffineEquiv`, `posTangentConeAt`, quotient topology
-and finite closed covers.
+*Needs:* §1.1, §1.5. Mathlib `AffineEquiv`, `posTangentConeAt` and finite closed covers.
 
 **Checks.** In `[0,1]` the tangent cone at zero is `ℝ_{≥0}` and the recession
 cone is `{0}`. An identification fixing the face but matching the two inward
@@ -946,13 +949,10 @@ classes folds two half-spaces onto the same side.
 
 ### 1.7 Reconstruction and subdivision of the affine structure
 
-Fix the gluing and maps of §1.6. A chart is *cell-compatible* if, after shrinking
-at any point, its restriction to each incident maximal cell is the restriction
-of an ambient integral-affine equivalence. With such restrictions `a_σ,a_σ'`
-it induces the linear part of `a_σ'⁻¹ a_σ` across a facet.
-
-**Reconstruction theorem.** A cell-compatible atlas of §1.5 inducing the given
-maps exists exactly when the following tests pass at every `x∈B₀`.
+**Reconstruction theorem.** Fix `(𝒫,Δ)`. Taking the linear parts in §1.6
+identifies the affine structures of §1.5 bijectively with systems of facet maps
+satisfying the following tests at every `x∈B₀`. Identify atlases defining
+the same maximal atlas on `U` and compatible boundary germs.
 
 1. `G_x` is connected and every closed walk in it has ordered product of the `T_F`
    equal to the identity. Fix a frame on one cell. Propagate lattice frames
@@ -994,11 +994,9 @@ by it. Test 1 still concerns the full lattice.
 - **Uniqueness and inverse construction.** Compare two charts at any point
   of overlap. Their ambient restrictions satisfy `a_σ' g_F=a_σ` and
   `b_σ' g_F=b_σ`. Thus `b_σ a_σ⁻¹` is constant across the connected graph
-  there. Prove compatibility of all constructed charts and uniqueness up to
-  the same maximal atlas on `U` and compatible boundary germs. Conversely,
-  show that the induced maps are locally constant along the regular facet,
-  hence constant on `F`. Prove the two constructions inverse with the cells
-  and `Δ` fixed. Identify tangent transport across each facet with `T_F`.
+  there. Prove that the charts constructed above form a compatible atlas
+  and that this construction inverts §1.6 in both directions. Identify
+  tangent transport across each facet with `T_F`.
 - **Subdivision.** For any locally finite face-to-face subdivision with
   inherited coordinates, unchanged `B,Δ,∂B`, identity maps inside parents
   and restricted maps on old interfaces, prove equivalence of the local tests
@@ -1022,14 +1020,16 @@ Subdividing a single affine space with the inherited maps recovers its atlas.
 
 ### 1.8 Coefficient diagrams and incoming data
 
-A *BasedCoefficientDiagram* is §0.7's tower `C:ℕᵒᵖ⥤Cat`, `F:∫C⥤𝒱`, `j:L⇒C`,
+Fix a §1.5 base and exponent system. A *BasedCoefficientDiagram* is §0.7's
+tower `C:ℕᵒᵖ⥤Cat`, `F:∫C⥤𝒱`, `j:L⇒C`,
 with truncation-compatible cell objects, facet spans and overlap diagrams. Overlaps
 are generated by restrictions from cell/facet objects and commuting chart
 comparisons; these intertwine actions and preserve §0.8 lifts. Every other object
 is reached by restrictions. Quotients and localizations may occur outside facet
 spans. Cooriented *slab faces* carry §0.8 correspondences; other
-interior base facets carry chart identifications. Supply coefficient monoids, ideals and
-orders where needed, their comparison maps, and `ρ_u:Γ_u→Λ_u` for each cell.
+interior base facets carry chart identifications. Supply coefficient monoids,
+ideals, orders and their comparison maps where needed. Write `ρ_u:Γ_u→Λ_u`
+for the local expression of `ρ` in a cell chart.
 
 An *ordinary wall* in a cell is a §1.2 support with nonzero integral normal and
 a *label* in the automorphism group of an object of `L` sent by `j` to that cell's
@@ -1090,9 +1090,9 @@ positions belong to the tail. A *ConstantIncomingSection* is a homogeneous match
 family of the regular coefficient tower with zero spatial velocity.
 
 Construct and prove the following.
-- Restriction, pullback along integral-affine open embeddings, and common atlas and
-  polyhedral refinements act functorially on exponent systems and
-  *BasedCoefficientDiagram*s. For a finer choice of refinements at order `k`, with
+- Lift §1.5's restriction, pullback and atlas refinement operations to
+  *BasedCoefficientDiagram*s and prove functoriality, also for polyhedral
+  refinements. For a finer choice of refinements at order `k`, with
   index category `J'_k`, let `p:J'_k→J_k` send each chamber and face to the chamber
   or face of `J_k` containing it and each copied object to its original. Prove that
   when the interior spans are jointly injective and exterior maps injective,
@@ -1116,7 +1116,9 @@ Construct and prove the following.
   Transport commutes with restriction, refinement, coefficient maps, truncation
   and regrading. Deck transformations act simultaneously on the path, the endpoint
   lift and the incoming datum; a fixed endpoint lift determines the path lift.
-- The one-chart case `Γ=Λ`, `ρ=id` recovers §§1.1–1.4.
+- On §1.5's single-cell base take `Γ=Λ` and `ρ=id`. Identify the regular
+  coefficient tower with the chamber and face diagram in `V` at each order,
+  compatibly with truncation.
 
 *Needs:* §§0.7–0.8, §§1.1–1.3, §1.5.
 
@@ -1135,8 +1137,6 @@ and `B_k^reg=B` for `Δ=Σ_k=∅`. With the exterior map of §0.8 the interior s
 - Subdivide the coordinate axes of `ℝ²` into the half-axes `w₁` (positive `x`), `w₂` (positive
   `y`), `w₃` and `w₄`, cooriented by `dy`, `dx`, `dy` and `dx`. A small counterclockwise loop
   around the joint `0`, starting in the first quadrant, has crossing word `w₁⁻¹w₄⁻¹w₃w₂`.
-- `ℝ^d` with `Δ=∅` and the single identity chart is an *IntegralAffinePolyhedralBase*, and its
-  regular coefficient tower is the one-chart case of §1.8.
 
 ### Dependencies
 
