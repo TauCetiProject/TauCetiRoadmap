@@ -1,0 +1,8 @@
+# The revised conditional application exposes additional independent hypotheses and
+# removes unpinned results formerly presented as suppliers. Classify conservatively.
+[[roadmap]]
+roadmap = "ModularDataClassificationCertificates"
+kind = "strengthened"
+fp_rule = 1
+sections = 22
+digest = "45049ac0b4be3bce4f556b71484ec34edcd30e6c97599072d29cf66d09ee3950"
