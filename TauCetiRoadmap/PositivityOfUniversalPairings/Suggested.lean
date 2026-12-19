@@ -1,38 +1,47 @@
 import Mathlib
-import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 
 /-!
 # Positivity of universal pairings: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states some of the
-roadmap's key definitions and headline theorems against the pinned Mathlib and Tau Ceti, each
-theorem with `sorry`; it is a collection of suggested forms, not an exhaustive checklist.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`,
+together with the few definitions they need.
 
-The abstract layer (Layer 1 of the README) is stated in full: gluing data, the universal pairing
-on finitely supported complex combinations, positivity, diagonal dominance, the lexicographic
-comparison lemma and the formal positivity of free commutative monoids with an involution.
+Stated here: the abstract theory of Layer 1 of the README, in which every positivity theorem of the
+roadmap is proved: gluing data and their universal pairing on finitely supported complex
+combinations, positivity, diagonal dominance and the theorem that it implies positivity, the
+lexicographic comparison lemma, and the formal positivity of free commutative monoids with an
+involution.
 
-The manifold statements use the unoriented bordism category of TopologicalQuantumFieldTheories,
-whose definitions are copied below from that roadmap's `Suggested.lean` (open pull request
-7151). The unoriented statements here are §§3.1 and 14.4 of the README.
+Not statable at the pins:
 
-The oriented headline, Calegari–Freedman–Walker's Theorem A (README §12.3), is not stated here.
-The supplier's `Suggested.lean` writes only the unoriented carriers `BordObj`, `Bordism` and
-`Bord`, without orientation data on objects or bordisms, and says that the oriented category "is
-built the same way with orientations"; stating Theorem A would mean defining `Bord_n^SO`, its
-composition and its dagger here, which is TopologicalQuantumFieldTheories §1.4's definition, not
-this roadmap's. Its statement is `(bordGluingDataSO 3 S).IsPositive` for every closed oriented
-surface `S`, with `bordGluingDataSO` defined as `bordGluingData` below with `rev` the orientation
-reversal of closed oriented 3-manifolds, once the supplier exports the oriented carriers.
+- The universal pairings of manifolds and the theorems about them: positivity in dimensions one
+  and two (README §3.1), for closed oriented 3-manifolds and along unions of 2-spheres (§3.2),
+  Calegari–Freedman–Walker's Theorem A (§12.3), and the failure of positivity in dimension four
+  (§14.4). Their carrier is the set `Ṁ_n(S)` of compact `n`-manifolds with boundary identified
+  with `S`, up to diffeomorphism relative to `S`, with the gluing `A ∪_S B̄` as a map on these
+  classes: the morphisms `∅ → S` of the bordism categories `Bord_n^O` and `Bord_n^SO` of
+  TopologicalQuantumFieldTheories §1.4, which that roadmap also records as not statable at the
+  pins. Tau Ceti glues two manifolds along their whole boundaries, with a smooth structure built
+  from chosen collars (`TauCeti.BoundaryPushout.isManifold`), but neither library proves that the
+  glued manifold is independent of the collars up to diffeomorphism, so the gluing is not a map on
+  classes.
+- The tangle pairing of knots (§3.2): Tau Ceti has smooth links up to ambient isotopy
+  (`TauCeti.SmoothLinkEmbedding.SmoothAmbientIsotopic`), but neither library has one-string tangles
+  in the ball up to isotopy relative to the boundary, or their gluing into knots.
+- The positivity of the pairings of labelled graphs (§§4.3–4.4; Calegari–Freedman–Walker,
+  Theorems 6.6–6.9): Mathlib's graphs (`SimpleGraph`, `Graph`) have no edge-ends (half-edges) at a
+  vertex, so no symmetry groups of labelled vertices, and no cut points with a gluing along them.
+- Hyperbolic gluing rigidity (§9.1): neither library has hyperbolic 3-manifolds with totally
+  geodesic boundary or the real length spectrum.
+- The statements on unitary TQFTs in dimension four (§§14.3, 14.5): they need unitary TQFTs on
+  `Bord_4^SO`, which lacks the carrier of the first item.
 
-Calegari–Freedman–Walker's unoriented three-dimensional theorem 7.1 is not stated: it is not
-proved here (README §13.1 and Scope and ownership).
+Calegari–Freedman–Walker's unoriented three-dimensional theorem 7.1 is not a target of the
+roadmap: its published sketch fails and no complete proof is known (README §13.1).
 -/
 
 noncomputable section
-
-open CategoryTheory MonoidalCategory Manifold Set
-open scoped Manifold ContDiff
 
 namespace TauCetiRoadmap.PositivityOfUniversalPairings
 
@@ -126,85 +135,5 @@ def multisetGluingData (P : Type u) (σ : P → P) (hσ : ∀ p, σ (σ p) = p) 
 (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Lemma 3.2). -/
 theorem isPositive_multisetGluingData (P : Type u) (σ : P → P) (hσ : ∀ p, σ (σ p) = p) :
     (multisetGluingData P σ hσ).IsPositive := sorry
-
-/-! ## Supplier definitions copied verbatim
-
-The following definitions are copied verbatim from the `Suggested.lean` of
-TopologicalQuantumFieldTheories (open pull request 7151), owner TopologicalQuantumFieldTheories,
-Layer 1. They are not this roadmap's definitions, and the section numbers in their docstrings
-(1.1, 1.2, 1.4, 1.6) are TopologicalQuantumFieldTheories' sections, not this roadmap's. -/
-
-/-- 1.1 A bundled closed `(n - 1)`-manifold: the objects of the `n`-dimensional bordism category.
-The carrier lives in `Type`, in the bundled design of Mathlib's `SingularManifold`. -/
-structure BordObj (n : ℕ) where
-  /-- The underlying space. -/
-  carrier : Type
-  [top : TopologicalSpace carrier]
-  [charted : ChartedSpace (EuclideanSpace ℝ (Fin (n - 1))) carrier]
-  [isManifold : IsManifold (𝓡 (n - 1)) ∞ carrier]
-  [compact : CompactSpace carrier]
-  [t2 : T2Space carrier]
-
-attribute [instance] BordObj.top BordObj.charted BordObj.isManifold BordObj.compact BordObj.t2
-
-/-- 1.2 A bordism `W : M → N`: a compact `n`-manifold with boundary and two smooth embeddings of
-the ends with disjoint ranges covering the boundary, in the shape of Tau Ceti's
-`TauCeti.IsHomologyCobordism`. Collars are not part of the data. -/
-structure Bordism {n : ℕ} [NeZero n] (M N : BordObj n) where
-  /-- The total space. -/
-  W : Type
-  [top : TopologicalSpace W]
-  [charted : ChartedSpace (EuclideanHalfSpace n) W]
-  [isManifold : IsManifold (𝓡∂ n) ∞ W]
-  [compact : CompactSpace W]
-  [t2 : T2Space W]
-  /-- The incoming end. -/
-  ιIn : TauCeti.SmoothEmbedding (𝓡 (n - 1)) (𝓡∂ n) ∞ M.carrier W
-  /-- The outgoing end. -/
-  ιOut : TauCeti.SmoothEmbedding (𝓡 (n - 1)) (𝓡∂ n) ∞ N.carrier W
-  disjoint_range : Disjoint (range ιIn) (range ιOut)
-  range_union_range : range ιIn ∪ range ιOut = (𝓡∂ n).boundary W
-
-/-- 1.4 The `n`-dimensional unoriented bordism category. Its objects are `BordObj n`; its
-morphisms are diffeomorphism classes of bordisms relative to the ends. -/
-def Bord (n : ℕ) : Type 1 := BordObj n
-
-/-- 1.4 Composition is gluing along collars (GeometricTopology §1.3), identities are cylinders. -/
-instance (n : ℕ) [NeZero n] : Category.{1} (Bord n) := sorry
-
-/-- 1.6 Disjoint union. -/
-instance (n : ℕ) [NeZero n] : MonoidalCategory (Bord n) := sorry
-
-/-- 1.2 The reversed bordism `W† : N → M`, the same manifold with its ends exchanged. -/
-def dagger {n : ℕ} [NeZero n] {M N : Bord n} (W : M ⟶ N) : N ⟶ M := sorry
-
-/-! ## Layer 2: manifold pairings (unoriented) -/
-
-/-- 2.1 The unoriented universal pairing of dimension `n` at a closed `(n - 1)`-manifold `S`:
-bounded objects are bordisms `A : ∅ → S`, closed objects are closed `n`-manifolds `∅ → ∅`, and
-`glue A B = A ≫ B†`, the closed manifold `A ∪_S B`. Reversal is the identity on closed manifolds,
-since `W† = W` for `W : ∅ → ∅`. -/
-def bordGluingData (n : ℕ) [NeZero n] (S : Bord n) : GluingData.{1} where
-  X := 𝟙_ (Bord n) ⟶ S
-  Y := 𝟙_ (Bord n) ⟶ 𝟙_ (Bord n)
-  glue A B := A ≫ dagger B
-  rev W := W
-  rev_rev _ := rfl
-  glue_swap _ _ := sorry
-
-/-! ## Layer 3: dimensions one and two -/
-
-/-- 3.1 The unoriented universal pairings of dimensions one and two are positive
-(Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Theorem 2.1 and Remark 2.4). -/
-theorem isPositive_bordGluingData_of_le_two (n : ℕ) [NeZero n] (hn : n ≤ 2) (S : Bord n) :
-    (bordGluingData n S).IsPositive := sorry
-
-/-! ## Layer 14: dimension four -/
-
-/-- 14.4 The universal pairing of dimension four is not positive: there is a closed 3-manifold
-`S` (the boundary of a cork) carrying a nonzero lightlike vector
-(Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, §4). -/
-theorem not_isPositive_bordGluingData_four : ∃ S : Bord 4, ¬ (bordGluingData 4 S).IsPositive :=
-  sorry
 
 end TauCetiRoadmap.PositivityOfUniversalPairings

@@ -129,16 +129,17 @@ is proved, and Layer 14 is dimension four.
 
 ### 1.1 Gluing data and the universal pairing
 
-Define *gluing data* as types `X` (bounded objects) and `Y` (closed objects), a map
-`glue : X → X → Y`, `glue(a, b) = A ∪_S B̄`, and an involution `rev` of `Y` with
-`glue(b, a) = rev(glue(a, b))`. Define the universal pairing on `ℂ[X] = X →₀ ℂ` by
-`⟨v, w⟩ = Σ conj(v_a) w_b [glue(b, a)] ∈ ℂ[Y]` and call it *positive* when `⟨v, v⟩ = 0` only for
-`v = 0`; a *lightlike vector* is a nonzero `v` with `⟨v, v⟩ = 0`. Prove:
+Define *gluing data* (`GluingData`) as types `X` (bounded objects) and `Y` (closed objects), a
+map `glue : X → X → Y`, `glue(a, b) = A ∪_S B̄`, and an involution `rev` of `Y` with
+`glue(b, a) = rev(glue(a, b))`. Define the universal pairing (`GluingData.pairing`) on
+`ℂ[X] = X →₀ ℂ` by `⟨v, w⟩ = Σ conj(v_a) w_b [glue(b, a)] ∈ ℂ[Y]` and call it *positive*
+(`GluingData.IsPositive`) when `⟨v, v⟩ = 0` only for `v = 0`; a *lightlike vector* is a nonzero
+`v` with `⟨v, v⟩ = 0`. Prove:
 
 - `⟨w, v⟩ = rev_*(conj ⟨v, w⟩)`, where `rev_*` is the map induced on `ℂ[Y]` and `conj` conjugates
   coefficients; so `⟨v, v⟩` is fixed by `rev_* ∘ conj`;
 - if gluing data `D'` maps to `D` by an injection `X' → X` and a map `Y' → Y` commuting with `glue`,
-  then positivity of `D` implies positivity of `D'`.
+  then positivity of `D` implies positivity of `D'` (`GluingData.IsPositive.comap`).
 
 *Needs:* Mathlib `Finsupp`.
 
@@ -153,13 +154,14 @@ Define *gluing data* as types `X` (bounded objects) and `Y` (closed objects), a 
 
 ### 1.2 Diagonal dominance
 
-A complexity `c : Y → O` into a partial order is *diagonally dominant* when for all `a ≠ b`,
-`c(glue(a, b)) < c(glue(a, a))` or `c(glue(a, b)) < c(glue(b, b))`. Prove that diagonal dominance
-implies positivity (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Lemma 2.3;
-Calegari–Freedman–Walker, Lemma 2.5): for `v ≠ 0`, choose a maximal value `m` of `c` among the
-gluings `glue(a, b)` with `a, b` in the support of `v`; every gluing with value `m` is a double,
-and the coefficient of a double `y` with `c(y) = m` in `⟨v, v⟩` is `Σ |v_a|²` over the `a` with
-`glue(a, a) = y`, which is positive.
+A complexity `c : Y → O` into a partial order is *diagonally dominant*
+(`GluingData.IsDiagonallyDominant`) when for all `a ≠ b`, `c(glue(a, b)) < c(glue(a, a))` or
+`c(glue(a, b)) < c(glue(b, b))`. Prove that diagonal dominance implies positivity
+(`GluingData.isPositive_of_isDiagonallyDominant`; Freedman–Kitaev–Nayak–Slingerland–Walker–Wang,
+Lemma 2.3; Calegari–Freedman–Walker, Lemma 2.5): for `v ≠ 0`, choose a maximal value `m` of `c`
+among the gluings `glue(a, b)` with `a, b` in the support of `v`; every gluing with value `m` is a
+double, and the coefficient of a double `y` with `c(y) = m` in `⟨v, v⟩` is `Σ |v_a|²` over the `a`
+with `glue(a, a) = y`, which is positive.
 
 Freedman–Kitaev–Nayak–Slingerland–Walker–Wang state the lemma for a partially ordered target with
 the conclusion `c(MN̄) < max(c(MM̄), c(NN̄))`; with "less than one of the two" in place of the
@@ -176,8 +178,8 @@ maximum, as here, the partial order is enough.
 
 ### 1.3 The lexicographic comparison lemma
 
-Prove, for a linear order `α`, multisets `R_A, R_B` in `α` and, for a finite index set `J`,
-values `a_j, b_j, c_j ∈ α` such that for each `j` either `c_j < max(a_j, b_j)` or
+Prove (`desc_lt_max`), for a linear order `α`, multisets `R_A, R_B` in `α` and, for a finite index
+set `J`, values `a_j, b_j, c_j ∈ α` such that for each `j` either `c_j < max(a_j, b_j)` or
 `a_j = b_j = c_j`:
 
 `desc(R_A + R_B + {c_j}) < max(desc(2R_A + {a_j}), desc(2R_B + {b_j}))`
@@ -191,13 +193,14 @@ otherwise remove the occurrences of `t` and those indices, and induct. *(Proof n
 literature; it replaces the case analyses of Calegari–Freedman–Walker's Theorem 3.27, Claim, and
 of the free-factor step after it.)*
 
-Two special cases are used by name: the *averaging lemma* (if `X + Y = Z + Z` as multisets and `X ≠
-Y` then `desc Z < max(desc X, desc Y)`: write `X = K + 2R_A`, `Y = K + 2R_B` with `R_A`, `R_B`
-disjoint, so that `Z = K + R_A + R_B`, and put the elements of `K` into `J` with `a_j = b_j = c_j`),
-and the *pair lemma* (`R_A`, `R_B` empty). Deduce the *composition of Lemma Schemas*: if `c₁`
-satisfies the Lemma Schema with criterion `C₁` on a class of pairs, and `c₂` does on the pairs
-indistinguishable by `C₁`, then the lexicographic pair `(c₁, c₂)` satisfies it with the conjunction
-of the criteria; a complexity whose final criterion is equality in `Ṁ(S)` is diagonally dominant.
+Two special cases are used by name: the *averaging lemma* (`desc_lt_max_of_add_eq`: if
+`X + Y = Z + Z` as multisets and `X ≠ Y` then `desc Z < max(desc X, desc Y)`: write
+`X = K + 2R_A`, `Y = K + 2R_B` with `R_A`, `R_B` disjoint, so that `Z = K + R_A + R_B`, and put
+the elements of `K` into `J` with `a_j = b_j = c_j`), and the *pair lemma* (`R_A`, `R_B` empty).
+Deduce the *composition of Lemma Schemas*: if `c₁` satisfies the Lemma Schema with criterion `C₁`
+on a class of pairs, and `c₂` does on the pairs indistinguishable by `C₁`, then the lexicographic
+pair `(c₁, c₂)` satisfies it with the conjunction of the criteria; a complexity whose final
+criterion is equality in `Ṁ(S)` is diagonally dominant.
 
 *Needs:* Mathlib `Multiset.sort`, `List.Lex`, the lexicographic linear order on `List`.
 
@@ -214,9 +217,10 @@ of the criteria; a complexity whose final criterion is equality in `Ṁ(S)` is d
 ### 1.4 Free commutative monoids with an involution
 
 Let `P` be a set with an involution `σ`, and give the free commutative monoid `ℕ[P]` (`Multiset P`)
-the gluing `glue(a, b) = a + σ(b)` and reversal `σ`. Prove that its universal pairing, the
-sesquilinear pairing `⟨v, w⟩ = w · σ(v̄)` on the polynomial ring `ℂ[P]`, with `v̄` the
-coefficientwise conjugate, is positive (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Lemma 3.2).
+the gluing `glue(a, b) = a + σ(b)` and reversal `σ` (`multisetGluingData`). Prove that its universal
+pairing, the sesquilinear pairing `⟨v, w⟩ = w · σ(v̄)` on the polynomial ring `ℂ[P]`, with `v̄` the
+coefficientwise conjugate, is positive (`isPositive_multisetGluingData`;
+Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Lemma 3.2).
 Route: for an orbit `o` of `σ` and a monomial `a`, let `s_o(a)` be the total exponent of `a` on `o`
 and `δ_o(a) = 0` if `o = {p}`, and `δ_o(a) = −|a_p − a_{σp}|` if `o = {p, σp}` with `p ≠ σp`; the
 complexity `desc{(s_o, δ_o) : o}`, over the orbits meeting the support of the monomial (`P` may be
@@ -244,8 +248,8 @@ this is gluing data. State the variants used below in the same form:
 
 - *pairs*: `Ṁ^{n,k}(S, L)` of pairs `(A, K)` of an `n`-manifold and a properly embedded
   `k`-submanifold with boundary `(S, L)`, glued along `(S, L)`, and the tangle pairing
-  `ℑ^{n,k}_L` in which `A` is the ball `Bⁿ` (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang,
-  equation (1) and §2);
+  `ℑ^{n,k}_L` in which `A` is the ball `Bⁿ` (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, §1,
+  equations (4) and (5));
 - *finite type*: for `n = 3` and a surface `S` of finite type, pared pairs (Conventions 6).
 
 Prove: `Ṁ_n(∅)` is the free commutative monoid on connected closed `n`-manifolds under disjoint
@@ -763,12 +767,32 @@ terms `Σ eg`, `o`, `−|e|` of §8.2 (all of them have `Σ −χ° = 0` and `t_
   = 0`, when `φ` extends over `K̃`; otherwise `AB` has one JSJ torus between two pieces
   `K̃` over `D²(2, 2)`, below at `Σ eg = 0`.
 
-Gluings of these with further pieces are not Euclidean. *(Proof not in the
-literature: the Euclidean comparisons with the Hantzsche–Wendt manifold and the identification of
-the gluings `φ` with `e = 0` as those extending over `K̃`.)*
+Gluings of these with further pieces are not Euclidean.
 
-*Needs:* §§8.1, 8.2; CharacteristicSubmanifoldsOfThreeManifolds §6.4; SeifertFiberedSpaces §§3.3,
-5.1–5.3.
+Prove also that `c_S♯(AB) < c_S♯(BB)` for the *mixed pairs*, in which exactly one side, say `A`, is
+`T² × [0, 1]` with `S` both ends or `K̃` with `S = ∂K̃`, and `B` is connected and irreducible with
+`∂B = S` incompressible. Route: the bounded orbifolds with `χ° = 0` are the annulus, the Möbius
+band and `D²(2, 2)`, over which the orientable Seifert fibred spaces are `T² × I` and `K̃`, and
+those with `χ° > 0` give solid tori (SeifertFiberedSpaces §§1.1, 3.4). As `B` is neither `T² × I`
+nor `K̃`, its Seifert fibred JSJ pieces have bases with `χ° ≤ 0`, none is `T² × I`, and a piece
+`K̃` of `B` meets no component of `S`. By the recognition of JSJ tori
+(CharacteristicSubmanifoldsOfThreeManifolds §6.5), the non-Seifert pieces of `BB` and `AB` are
+those of `B` and of its copy `B̄` in `BB`, and their Seifert fibred pieces are unions of those of
+`B`, of `B̄` and, for `A = K̃`, of `K̃`, glued along tori of `S` where the fibres match; in `AB` the
+side `A = T² × I` only identifies the two tori of `S` with each other. By the additivity of `χ°`
+(SeifertFiberedSpaces §1.3), `Σ −χ°(BB) = 2s` and `Σ −χ°(AB) = s`, with `s ≥ 0` the sum of `−χ°`
+over the Seifert fibred JSJ pieces of `B`, `K̃` adding `0`. If `s > 0`, `AB` is below `BB` at the
+first term. If `s = 0`, the Seifert fibred pieces of `B` are copies of `K̃` off `S`, so no piece of
+`B` meeting `S` is Seifert fibred, nothing merges, and every torus of `S` is a JSJ torus of `BB` of
+type `HH`; with `t` the number of JSJ tori of `B` with non-Seifert pieces on both sides,
+`t_HH(BB) = 2t + |π₀(S)|`, against `t_HH(AB) = t + 1` for `A = T² × I`, the two tori of `S`
+becoming one torus of type `HH`, and `t_HH(AB) = t` for `A = K̃`, the torus `S` being of type `SH`:
+`AB` is below `BB` at `t_HH`.
+*(Proof not in the literature: the Euclidean comparisons with the Hantzsche–Wendt manifold, the
+identification of the gluings `φ` with `e = 0` as those extending over `K̃`, and the mixed pairs.)*
+
+*Needs:* §§8.1, 8.2; CharacteristicSubmanifoldsOfThreeManifolds §§6.4, 6.5; SeifertFiberedSpaces
+§§1.1, 1.3, 3.3, 3.4, 5.1–5.3.
 
 **Checks.**
 - *Monodromy `−I`.* For `A = T² × [0, 1]` with `S` its two ends and `B` the same with one end
@@ -779,16 +803,21 @@ the gluings `φ` with `e = 0` as those extending over `K̃`.)*
   Checks), with `eg = 1` against `eg = 2` for the doubles `M(−2, 0; )` over the Klein bottle.
 - *An Anosov gluing.* With `[[2, 1], [1, 1]]` in place of `−I`, `AB` is a Sol torus bundle with one
   JSJ torus and one piece `T² × I` over the annulus, `Σ eg = 0` against `2` for `T³`.
+- *A mixed pair.* For `A = T² × [0, 1]` with `S` its two ends and `B` hyperbolic with the same two
+  boundary tori, `AA = T³` has `t_HH = 0`, the double `BB` has `t_HH = 2`, and `AB`, which is `B`
+  with its two boundary tori identified, has `t_HH = 1`, all three with `Σ −χ° = 0`: `AB` is above
+  `AA` and below `BB`, so the comparison must be made with `BB`.
 
 ### 8.4 Gluing positions, doubles and the base orbifold term
 
 In this section and the next, `(A, S)` and `(B, S)` are connected and irreducible, with
 `S = ∂A = ∂B` nonempty and incompressible, neither of them `T² × I` or `K̃` with all of its boundary
-in `S` (those are §8.3); `A = A_F ∪ A_I ∪ A_C` is the decomposition of Calegari–Freedman–Walker's
-Remark 4.21 (CharacteristicSubmanifoldsOfThreeManifolds §6.4), and `A_S = A_F ∪ A_I`. A
-*rectangle* is a component `annulus × I` of `A_I` meeting `S` in its two ends. *Seifert pieces* and
-*non-Seifert pieces* are the JSJ pieces of `AB`, `AA` or `BB` that are, or are not, Seifert
-fibred; the non-Seifert pieces are atoroidal, and nothing in this section uses their geometry.
+in `S` (pairs with one or both sides of these kinds are §8.3); `A = A_F ∪ A_I ∪ A_C` is the
+decomposition of Calegari–Freedman–Walker's Remark 4.21 (CharacteristicSubmanifoldsOfThreeManifolds
+§6.4), and `A_S = A_F ∪ A_I`. A *rectangle* is a component `annulus × I` of `A_I` meeting `S` in
+its two ends. *Seifert pieces* and *non-Seifert pieces* are the JSJ pieces of `AB`, `AA` or `BB`
+that are, or are not, Seifert fibred; the non-Seifert pieces are atoroidal, and nothing in this
+section uses their geometry.
 Prove the following, each *(proof not in the literature)* except where a source is named.
 
 - *Adapted position.* The JSJ tori of `AB` can be isotoped into the position of
@@ -912,7 +941,8 @@ SeifertFiberedSpaces §§1.2, 3.1–3.4.
 
 Prove the Lemma Schema for `c_S♯` (Calegari–Freedman–Walker, Lemma 4.22, for `c_S♯` in place of
 their `c_S`) in this form, for `(A, S)`, `(B, S)` as in §8.4: either
-`c_S♯(AB) < max(c_S♯(AA), c_S♯(BB))`, or the three values agree and, after an isotopy of `S`,
+`c_S♯(AB) < max(c_S♯(AA), c_S♯(BB))`, or the three values agree, every JSJ torus of `AB` crossing
+`S` meets it in two circles in the adapted position of §8.4 and, after an isotopy of `S`,
 `S ∩ A_S = S ∩ B_S` and the components of `A_S` and `B_S` meeting `S` correspond, corresponding
 components being homeomorphic relative to `S` up to *fibre slips*, regluings along their frontier
 tori by fibre-preserving homeomorphisms (Calegari–Freedman–Walker, Definition 6.14). The isotopy is
@@ -1124,7 +1154,7 @@ smaller on `AB` than on one of `AA`, `BB`, or `(A, S) = (B, S)`. Route:
   universal cover that are either asymptotic, sharing a parabolic fixed point, when the arc is
   homotopic relative to `S` into a cusp neighbourhood and so into every `N_p`, or ultraparallel,
   when its class has a unique, strictly shortest orthogeodesic
-  (GeometricConvergenceOfHyperbolicManifolds §5.3 items 3 and 6), in `N_{p−1}` by induction if
+  (GeometricConvergenceOfHyperbolicManifolds §5.3 items 2, 5 and 6), in `N_{p−1}` by induction if
   shorter than `ℓ_p/2`. With "short arc" read as "arc homotopic into `N_{p−1}`", the case split of
   the proof (all arcs of `A` in `N_{p−1}`, all arcs of `B` in `N_{p−1}`, or one orthogeodesic arc of
   length `ℓ_p/2` on each side) and its inequalities (5.2.3)–(5.2.4) hold as written, and
@@ -1295,17 +1325,18 @@ upper spaces `U_C`, for every `m`.
 
 ### 11.1 Fibre slips and their parameters
 
-Define *fibre slips* and *fish equivalence* of closed irreducible 3-manifolds and of elements of
-`Ṁ(S)` (Calegari–Freedman–Walker, Definitions 6.14–6.15): regluing along JSJ tori by
-fibre-preserving homeomorphisms of the cusps of Seifert pieces. Prove (Calegari–Freedman–Walker,
-Lemma 6.16, in the form of SeifertFiberedSpaces §5.4): a fibre slip covering the identity of each
-base orbifold is determined by one integer per Seifert piece, the sum of its fibre twist
-parameters; the statement needs the pieces other than `T² × I`, which SeifertFiberedSpaces §5.4
-excludes. Prove that no `T² × I` piece occurs in the JSJ decomposition of a closed irreducible
-3-manifold other than a torus bundle (GeometricTopology §8.5). Torus bundles need no separate
-treatment: a connected `A` with `S` incompressible in a torus bundle is `T² × I`, whose double is
-`T³`, so a Sol torus bundle is never a double, and it occurs only as a gluing `AB` below its
-doubles at `Σ eg` (§8.3) or as a closed component, a free term.
+*Fibre slips*, regluings along JSJ tori by fibre-preserving homeomorphisms of the cusps of Seifert
+pieces, are those of SeifertFiberedSpaces §5.4 (Calegari–Freedman–Walker, Definition 6.14).
+Define *fish equivalence* of closed irreducible 3-manifolds and of elements of `Ṁ(S)`
+(Calegari–Freedman–Walker, Definition 6.15): homeomorphism, relative to `S` for elements of
+`Ṁ(S)`, after regluing the Seifert pieces by fibre slips. By SeifertFiberedSpaces §5.4
+(Calegari–Freedman–Walker, Lemma 6.16), a fibre slip covering the identity of each base orbifold
+is determined by one integer per Seifert piece, the sum of its fibre twist parameters, for JSJ
+decompositions whose Seifert pieces are not `T² × I`. Prove that no `T² × I` piece occurs in the
+JSJ decomposition of a closed irreducible 3-manifold other than a torus bundle (GeometricTopology
+§8.5). Torus bundles need no separate treatment: a connected `A` with `S` incompressible in a torus
+bundle is `T² × I`, whose double is `T³`, so a Sol torus bundle is never a double, and it occurs
+only as a gluing `AB` below its doubles at `Σ eg` (§8.3) or as a closed component, a free term.
 
 *Needs:* §8.3; SeifertFiberedSpaces §5.4; GraphManifolds §§2.4–2.6; GeometricTopology §8.5.
 
@@ -1383,7 +1414,7 @@ involution of the torus with exactly two fixed circles extends over the pieces o
 let `c_r(M)` be the number of reflective JSJ tori (Calegari–Freedman–Walker, Definitions 6.23–6.24).
 Prove (Lemma 6.25): if `AB`, `AA`, `BB` are closed, irreducible and connected with equal `c_S♯` and
 `c_h`, then `c_r(AB) < max(c_r(AA), c_r(BB))`, or the three agree and the geometric middle thirds
-are homeomorphic relative to their boundary up to fibre slips. Route: Calegari–Freedman– Walker's
+are homeomorphic relative to their boundary up to fibre slips. Route: Calegari–Freedman–Walker's
 count `c_r = c_r(A) + c_r(B) + c_m`, the vertical JSJ tori of a double being reflective with fixed
 set `T ∩ S`; for a torus between hyperbolic or vertically fibred pieces, the reflections extending
 over a hyperbolic piece lie in `R_h = {diag(±1, ∓1)}` (with the two swaps on a square cusp, which
@@ -1393,8 +1424,9 @@ fix one circle and are excluded by the definition), and those over a vertically 
 ∪ R_v` only for `n = 0`; for `P = [[1, 0], [2k, −1]]`, `Q = [[1 + 2kn, −2n − 2kn²], [2k, −1 −
 2kn]]`, in `R_h` only for `n = 0` and in `R_v` for `n = 0` and for `kn = −1`, when `Q = [[−1, 0],
 [2k, 1]]` (`(k, n) = (±1, ∓1)`). That case needs vertically fibred pieces on both sides of the
-torus, which does not occur (Calegari– Freedman–Walker, proof of Lemma 6.25: "a vertical JSJ torus
-can bound a VSF piece on at most one side in AA, and therefore also in AB"). In `AA` the reflection
+torus, which does not occur: two vertically fibred pieces never meet along a vertical JSJ torus of
+`AA`, hence of `AB` (Calegari–Freedman–Walker, proof of Lemma 6.25, whose computation accordingly
+takes `P` in `R_h` only, where `n = 0` is the only solution). In `AA` the reflection
 restricts to `diag(1, −1)` on `T`, with `e₁` the direction of `T ∩ S`, and extends over both
 adjacent pieces `X`, `X'`; their fiberings are unique (§8.1), so it carries each fibre `f`, `f'` to
 `±` itself; a vertical fibre meets `e₁` once, so `f = (a, ±1)`, and `±f = diag(1, −1)f` forces `a =
@@ -1404,9 +1436,8 @@ pieces and the same vertical or horizontal fiberings: the components of `A_S`, `
 correspond and every JSJ torus crossing `S` meets it in two circles (§8.5), and `A_C = B_C` relative
 to `S_C` (§9.2), and the middle thirds are built from these pieces. So no vertical JSJ torus of `AB`
 has vertically fibred pieces on both sides either. Next to a horizontally fibred piece every
-regluing is a fibre slip. *(Proof not in the literature: the computation of the case `kn = −1`,
-which Calegari–Freedman–Walker's statement of the solutions omits, and the deduction that the
-vertical JSJ tori of the middle thirds correspond.)*
+regluing is a fibre slip. *(Proof not in the literature: the deduction that the vertical JSJ tori
+of the middle thirds correspond.)*
 
 *Needs:* §§8.1, 8.5, 9.2, 11.1; CharacteristicSubmanifoldsOfThreeManifolds §6.6.
 
@@ -1427,7 +1458,9 @@ lexicographically. The contraction has values in `K(i)` and `c_t^m(M̄)` is the 
 `c_t^m(M)` before the real part is taken; Calegari–Freedman–Walker use it unreduced, which is not
 ordered and does not satisfy `c_p(M̄) = c_p(M)`. Define `c_p = (c_S♯, c_h, c_r, c_t)` on `Ṗ`.
 Prove that `c_p` satisfies `(PC)` of §7.2 (Calegari–Freedman–Walker, Theorem 3.20, false for their
-`c_p = (c_S, c_h, c_a)` by the first Check of §8.5). Route, assuming `c_S♯`, `c_h`, `c_r` equal:
+`c_p = (c_S, c_h, c_a)` by the first Check of §8.5). Route: a pair with a side `T² × I` or `K̃` is
+decided by `c_S♯` alone, strictly or with `A = B` (§8.3); for pairs as in §8.4, assuming `c_S♯`,
+`c_h`, `c_r` equal:
 
 - by §8.5, §9.2 and §12.1 the middle thirds of `AB`, `AA`, `BB` differ by fibre slips, and `gn`
   vanishes on the Seifert pieces of the middle thirds of the doubles (§11.2);
@@ -1454,7 +1487,7 @@ at which the middle third of `AB` has the same gluing numbers as those of the do
 domination is not available; the averaging bound of the fourth step supplies the alternative
 there. *(Proof not in the literature: the equality branch and the real part.)*
 
-*Needs:* §§1.3, 7.1, 7.2, 8.5, 9.2, 10.3, 11.2, 11.3, 12.1.
+*Needs:* §§1.3, 7.1, 7.2, 8.3, 8.5, 9.2, 10.3, 11.2, 11.3, 12.1.
 
 **Checks.**
 - *Reversal.* The contraction on `M̄` is the conjugate of that on `M`, so its real part is reversal
@@ -1477,15 +1510,15 @@ Calegari–Freedman–Walker's Lemma 4.22 and Theorem 3.20 are false as stated (
 published proof of Theorem A breaks there, though Theorem A is not refuted. The steps marked
 *(proof not in the literature)* in Layers 7–12 that are argued here, and on which Theorem A rests,
 are these: the term `c_κ` and the order of the steps of §7.2; the Euler genus and orientability
-terms and the Euclidean cases (§§8.2–8.3); the adapted position, the doubles of simple pieces, the
-base orbifold Lemma and Lemmas 1–2 (§8.4); the complexity `c_S♯` and the steps of its Lemma Schema
-(§8.5); the cusp term `Θ`, the arc dichotomy and the modified Lemma 5.4 (§9.1), with the
-monotonicity of `g` from Faulhuber–Steinerberger; the count `q` and the Lemma Schema for `c_h`
-(§9.2); the pairwise weighting of §10.2; the uniform perturbation of §11.3; the correspondence of
-vertical JSJ tori in §12.1; and the equality branch and real part of §12.2. Two inputs come from
-CharacteristicSubmanifoldsOfThreeManifolds §6.3 in forms assembled there rather than quoted from
-the literature: the embedded, simultaneous enclosing theorem and the pared acylindricity of the
-complementary pieces.
+terms, the Euclidean cases and the mixed pairs (§§8.2–8.3); the adapted position, the doubles of
+simple pieces, the base orbifold Lemma and Lemmas 1–2 (§8.4); the complexity `c_S♯` and the steps
+of its Lemma Schema (§8.5); the cusp term `Θ`, the arc dichotomy and the modified Lemma 5.4 (§9.1),
+with the monotonicity of `g` from Faulhuber–Steinerberger; the count `q` and the Lemma Schema for
+`c_h` (§9.2); the pairwise weighting of §10.2; the uniform perturbation of §11.3; the
+correspondence of vertical JSJ tori in §12.1; and the equality branch and real part of §12.2. Two
+inputs come from CharacteristicSubmanifoldsOfThreeManifolds §6.3 in forms assembled there rather
+than quoted from the literature: the embedded, simultaneous enclosing theorem and the pared
+acylindricity of the complementary pieces.
 
 Theorem A does not say that some unitary TQFT separates `A` and `B`
 (Freedman–Kitaev–Nayak–Slingerland–Walker–Wang, Problem 1a); that question is not a target here.
@@ -1592,14 +1625,17 @@ simply-connected 4-manifolds*, Theorem 2). Route, following Wall:
   diffeomorphism and used to reglue `H`. For even forms these are the two items of
   TopologicalManifolds §3.5 on Wall's realization of the automorphisms of the form of
   `#_r (S² × S²)` and on bounding with a prescribed kernel. For odd forms, as for the pair
-  of §14.1, `H` contains twisted `D³`-bundles over `S²`, `∂H = #_r (ℂP² # ℂP²‾)`, which after one
-  stabilization is `#_{r−1} (ℂP² # ℂP²‾) # (S² × S²)`, and the realization of every automorphism of
-  its form by a diffeomorphism (Wall, *Diffeomorphisms of 4-manifolds*, Theorem 2) is proved here
-  by the handle slides of the even case.
+  of §14.1, `H` contains twisted `D³`-bundles over `S²` and `∂H = #_r (ℂP² # ℂP²‾)`. For `r ≥ 2`,
+  sliding one twisted 2-handle of `H` over another makes it untwisted, so that
+  `∂H ≅ #_{r−1} (ℂP² # ℂP²‾) # (S² × S²)` (on the boundary, `ℂP² # (S² × S²) ≅ 2ℂP² # ℂP²‾`), and
+  the realization of every automorphism of its form by a diffeomorphism (Wall, *Diffeomorphisms of
+  4-manifolds*, Theorem 2) is proved here by the handle slides of the even case. For `r = 1` the
+  automorphisms of `⟨1⟩ ⊕ ⟨−1⟩` are the four sign changes, realized by complex conjugation on the
+  summands `ℂP²` and `ℂP²‾`.
 
 Prove that a smooth 5-dimensional h-cobordism with connected ends has a handle decomposition with
 handles of index 2 and 3 only. Route: cancel 0-handles against 1-handles and 5-handles against
-4-handles (HomotopySpheres §1.2); trade each 1-handle for a 3-handle as in
+4-handles (CerfTheory §3.2a, creation and cancellation); trade each 1-handle for a 3-handle as in
 WhiteheadTorsionAndSCobordism §5.3, using that `π₁` of the incoming end maps onto `π₁(W)`, the
 attaching circle of the new 2-handle being embedded in the 4-dimensional level and isotopic to any
 homotopic circle by general position, which is what the dimension bound `n + 1 ≥ 6` is used for
@@ -1613,13 +1649,13 @@ connected 5-dimensional h-cobordism `(W; P, Q)` contains a sub-h-cobordism `(X; 
 ascending and descending spheres in the middle level in `N` homotopy equivalent to a wedge of
 2-spheres, and choose the 2-handles of `N` so that the presentations of the trivial group read from
 `M = N/A` and `M' = N/D` are Andrews–Curtis trivial, so that `M × I ≅ B⁵ ≅ M' × I`
-(HomotopySpheres §1.2 for the handle cancellation in dimension five).
+(CerfTheory §3.2a for the handle cancellation in dimension five).
 Freedman–Kitaev–Nayak–Slingerland–Walker–Wang carry out the model case and state that the general
 configuration needs only more notation. Their condition (3), an involution of `∂M`, is not used
 below. *(Proof not in the literature beyond that model case.)*
 
 *Needs:* §14.1; TopologicalManifolds §3.5; TangentialBordism §8.4; SurgeryTheory §6.1;
-HomotopySpheres §1.2; WhiteheadTorsionAndSCobordism §5.3; FourManifolds §2.4.
+CerfTheory §3.2a; WhiteheadTorsionAndSCobordism §5.3; FourManifolds §2.4.
 
 **Checks.**
 - *The double needs the choice of handles.* The double of a contractible 4-manifold `M` built
@@ -1645,8 +1681,8 @@ equivalent (they are the same manifold), and the invertible theory `Z(W) = e^{i�
 unitary as `σ(W̄) = −σ(W)`, and functorial by Novikov additivity for gluing along whole closed
 boundary components, other boundary allowed: `σ(W ∪_Y W') = σ(W) + σ(W')` for compact oriented
 4-manifolds glued along a union `Y` of closed components of their boundaries. This form is a
-target here: FourDimensionalTorusSurgery (open pull request 3780) §4.4 states additivity for a
-closed union `W ∪ W'`, and no roadmap on main states it. Route: the Mayer–Vietoris argument of the
+target here: FourDimensionalTorusSurgery §4.4 states additivity for a closed union `W ∪ W'`, and
+no roadmap on main states it. Route: the Mayer–Vietoris argument of the
 closed case, with the boundary terms that do not meet `Y` unchanged, which is Wall's
 non-additivity formula with empty corner.
 
@@ -1688,9 +1724,10 @@ the model diagram; conclude as in §14.3 with `#_k S¹ × S³` in place of `S⁴
 Freedman–Kitaev–Nayak–Slingerland–Walker–Wang carry out the model configuration. *(Proof not in
 the literature beyond that model case.)*
 
-The published statement, "smoothly s-cobordant closed oriented 4-manifolds", omits the
-orientation of the s-cobordism: `ℂP² × [0, 1]` is an s-cobordism from `ℂP²` to `ℂP²‾` when its
-ends are not required to carry the boundary orientations, and the theory of §14.3 separates them.
+The published statement, for smoothly s-cobordant 4-manifolds that its proof takes to be
+oriented, omits the orientation of the s-cobordism: `ℂP² × [0, 1]` is an s-cobordism from `ℂP²` to
+`ℂP²‾` when its ends are not required to carry the boundary orientations, and the theory of §14.3
+separates them.
 
 *Needs:* §§2.2, 14.2, 14.3; WhiteheadTorsionAndSCobordism §§3.1, 5.1–5.3; FourManifolds §3.2.
 
@@ -1701,9 +1738,11 @@ ends are not required to carry the boundary orientations, and the theory of §14
 ## Downstream consumers
 
 - No roadmap consumes this one: it is an endpoint of the family of 3-manifold roadmaps.
-- TopologicalQuantumFieldTheories states that unitary TQFTs factor through the universal pairing
-  and sends every statement about universal pairings in dimensions at most four here; Theorem
-  A (§12.3) and §§14.3–14.5 are the statements a reader of that roadmap is sent to.
+- TopologicalQuantumFieldTheories §3.2 states that a combination of bordisms with zero Gram norm
+  vanishes in every unitary TQFT. That roadmap leaves universal pairings, their positivity in every
+  dimension and every statement about them to this one, which plans dimensions at most four (Scope
+  and ownership); Theorem A (§12.3) and §§14.3–14.5 are the statements a reader of that roadmap is
+  sent to.
 
 ## Scope and ownership
 
@@ -1744,23 +1783,20 @@ Not here:
 
 `Finsupp`, `Multiset`, `Multiset.sort`, `List.Lex`, `MvPolynomial`, `AlgebraicIndependent`,
 `TensorProduct`, `Matrix.PosDef`, `Matrix.PosSemidef`, `Matrix.PosDef.det_pos`,
-`Matrix.PosSemidef.fromBlocks₁₁`, `Matrix.det_fromBlocks₁₁`, `inner_mul_le_norm_mul_norm`,
-`CategoryTheory.MonoidalCategory`.
+`Matrix.PosSemidef.fromBlocks₁₁`, `Matrix.det_fromBlocks₁₁`, `real_inner_le_norm`.
 
 ### From Tau Ceti
 
-`TauCeti.SmoothEmbedding`, `TauCeti.Manifold.Orientation`, `TauCeti.IsPrimeManifold`,
+`TauCeti.Manifold.Orientation`, `TauCeti.IsPrimeManifold`,
 `TauCeti.KneserPrimeDecompositionTheorem`, `TauCeti.MilnorPrimeDecompositionTheorem`,
 `TauCeti.JSJTheorem`, `TauCeti.IsIncompressible`, `TauCeti.MostowRigidity`,
 `TauCeti.HeegaardSplitting`.
 
-### From TauCetiRoadmap.TopologicalQuantumFieldTheories (pull request 7151)
+### From TauCetiRoadmap.TopologicalQuantumFieldTheories
 
 §1.4 (the bordism categories `Bord_n^SO`, `Bord_n^O`, the dagger), §3.1 (unitary TQFTs), §3.2
 (positivity of partition functions, the third item and the Gram matrix), §8.4 (the real
 Dijkgraaf–Witten package), §11.1 (separation by finite gauge theories, three-dimensional form).
-`Suggested.lean` copies `BordObj`, `Bordism`, `Bord`, its category and monoidal instances and
-`dagger` verbatim.
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -1769,23 +1805,23 @@ monoid), §7.2 (Mostow rigidity), §7.3 (finite-volume hyperbolic manifolds, fin
 `≅ Out(π₁)`), §§8.1–8.5 (Dehn's lemma, the loop and sphere theorems, prime decomposition, Haken
 manifolds, Seifert fibred spaces, the JSJ theorem).
 
-### From TauCetiRoadmap.GeometricTopologyPartII (pull request 3784)
+### From TauCetiRoadmap.GeometricTopologyPartII
 
 §§8.1–8.2 (the JSJ decomposition, closed and relative), §8.3 (Waldhausen's isotopy theorem,
 `π₀ Homeo ≅ Out(π₁)` for Haken manifolds).
 
-### From TauCetiRoadmap.SphereSystemsInThreeManifolds (pull request 7149)
+### From TauCetiRoadmap.SphereSystemsInThreeManifolds
 
 §1.2 (sphere and disc systems), §§2.1–2.4 (sum graphs, relative sum graphs, realization), §§3.2–3.4
 (uniqueness of sum graphs, the relative theorem, Singer moves).
 
-### From TauCetiRoadmap.GeometrizationAndItsConsequences (pull request 7213)
+### From TauCetiRoadmap.GeometrizationAndItsConsequences
 
 §3.4 (geometrization; JSJ pieces are Seifert fibred or finite-volume hyperbolic), §5.1 (doubles
 of acylindrical manifolds), §§5.2–5.3 (totally geodesic boundary structures, closed and pared),
 §7.4 (residual finiteness of compact 3-manifold groups).
 
-### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds (pull request 7202)
+### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
 §1.5 (pared manifolds), §3.1 (the gluing lemma, Calegari–Freedman–Walker's Remark 3.21), §4.1
 (essential annuli and tori in Seifert fibred spaces), §4.3 (small pieces), §5.2 (the annulus
@@ -1795,7 +1831,7 @@ embedded simultaneous forms, and the pared acylindricity of the complementary pi
 tori), §6.6 (characteristic submanifolds and gluing; a JSJ torus meets `S` in a nonempty even number
 of circles), §8.2 (Myers' theorem on excellent `1`-manifolds).
 
-### From TauCetiRoadmap.SeifertFiberedSpaces (pull request 7165)
+### From TauCetiRoadmap.SeifertFiberedSpaces
 
 §1.2 (orbifold Euler characteristic, multiplicativity), §§3.1–3.4 (horizontal surfaces,
 sufficiently large spaces, `I`-bundles, `K̃`), §5.1 (the two fiberings of `K̃`), §5.2 (big
@@ -1808,13 +1844,13 @@ repaired, with the change `−L Σⱼ nⱼ` under a fibre slip).
 §§2.4–2.6 (relative Euler number, change of section, additivity, classification relative to
 sections).
 
-### From TauCetiRoadmap.GeometricConvergenceOfHyperbolicManifolds (pull request 7235)
+### From TauCetiRoadmap.GeometricConvergenceOfHyperbolicManifolds
 
 §5.2 (the real length spectrum, its order and multiplicity convention), §5.3 (totally geodesic
 boundary, doubles, orthogeodesics, cusp-crossing arcs and their length bound, the decomposition of
 closed geodesics of the double).
 
-### From TauCetiRoadmap.ScalarCurvatureAndHyperbolicVolume (pull request 7237)
+### From TauCetiRoadmap.ScalarCurvatureAndHyperbolicVolume
 
 §7.5 and §8.8 (`2 vol(AB) ≥ vol(AA) + vol(BB)`, equality iff `S` is totally geodesic, and
 `vol(AB) ≥ min(vol(AA), vol(BB))` with equality only if the three agree and `S` is totally
@@ -1835,17 +1871,17 @@ geodesic), §8.5 (the topology of the gluing, pared hypotheses).
 Layer 6 (6A, the indefinite classification: odd indefinite unimodular forms are
 `⟨1⟩^{t₊} ⊕ ⟨−1⟩^{t₋}`).
 
-### From TauCetiRoadmap.TopologicalManifolds (pull request 7231)
+### From TauCetiRoadmap.TopologicalManifolds
 
 §3.5 (Wall's realization of the automorphisms of the form of `#_r (S² × S²)` by diffeomorphisms,
 and a simply connected 4-manifold with hyperbolic form bounding with a prescribed kernel).
 
-### From TauCetiRoadmap.WhiteheadTorsionAndSCobordism (pull request 7153)
+### From TauCetiRoadmap.WhiteheadTorsionAndSCobordism
 
 §3.1 (the torsion of a homotopy equivalence and of an h-cobordism), §5.1 (the handle chain
 complex), §5.2 (the Whitney trick with fundamental group), §5.3 (handle trading and normal form).
 
-### From TauCetiRoadmap.SurgeryTheory (pull request 7227)
+### From TauCetiRoadmap.SurgeryTheory
 
 §6.1 (surgery on embedded spheres in a manifold, here on circles in a 5-dimensional bordism).
 
@@ -1853,11 +1889,12 @@ complex), §5.2 (the Whitney trick with fundamental group), §5.3 (handle tradin
 
 §8.4 (the low bordism groups, `Ω₄^SO ≅ ℤ` detected by the signature).
 
-### From TauCetiRoadmap.HomotopySpheres
+### From TauCetiRoadmap.CerfTheory
 
-§1.2 (Morse handles: ordered handle decompositions, cancellation of a pair, handle slides).
+§3.2a (ordered handle decompositions of a Morse datum, cancellation of a pair of handles whose
+belt and attaching spheres meet in one point, handle slides).
 
-### From TauCetiRoadmap.FourDimensionalTorusSurgery (pull request 3780)
+### From TauCetiRoadmap.FourDimensionalTorusSurgery
 
 §4.4 (Novikov additivity of the signature for a closed union).
 
