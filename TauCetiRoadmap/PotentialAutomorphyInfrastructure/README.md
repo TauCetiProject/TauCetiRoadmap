@@ -1023,7 +1023,9 @@ The identity field extension fixes both base-change directions. Weight-zero mean
 
 ### Dependencies
 
-ET §6.24 and AS §7.1; AutomorphicLFunctionsAndLocalFactors §AL.3.7.1; AG2.0/AG2.2/AG2.5/AG2.6/AG2.7, CS:Layer 1 and §§2.12–2.16, AGR:§§4.3–4.7,5.1–5.3,7.6–7.7,7.10–7.12 (including Frobenius recognition, algebraic two-factor Goursat and connected monodromy); the pinned Tau Ceti Chebotarev theorem, ClassFieldTheory (Layers 11–12), ReductiveGroups (Layer 7), ReductiveGroupsPartII (RG2.0a), SmoothRepresentationsOfLocalGroups (SR.2.2, SR.3.4), IHG Layer 1, AnabelianGeometryAndNonabelianChabauty (§§0.1–0.4, 0.18) and PELModuli (§M0.9); Platonov–Rapinchuk–Rapinchuk for forms. The auxiliary CM construction supplies the prescribed extensions.
+ET §6.24 and AS §7.1; AutomorphicLFunctionsAndLocalFactors §AL.3.7.1;
+AutomorphicGaloisRepresentationsPartII §§AG2.0, AG2.2, AG2.5, AG2.6 and AG2.7;
+CS:Layer 1 and §§2.12–2.16, AGR:§§4.3–4.7,5.1–5.3,7.6–7.7,7.10–7.12 (including Frobenius recognition, algebraic two-factor Goursat and connected monodromy); the pinned Tau Ceti Chebotarev theorem, ClassFieldTheory (Layers 11–12), ReductiveGroups (Layer 7), ReductiveGroupsPartII (RG2.0a), SmoothRepresentationsOfLocalGroups (SR.2.2, SR.3.4), IHG Layer 1, AnabelianGeometryAndNonabelianChabauty (§§0.1–0.4, 0.18) and PELModuli (§M0.9); Platonov–Rapinchuk–Rapinchuk for forms. The auxiliary CM construction supplies the prescribed extensions.
 
 ## Layer 3: Ordinary cohomology and compatibility
 
