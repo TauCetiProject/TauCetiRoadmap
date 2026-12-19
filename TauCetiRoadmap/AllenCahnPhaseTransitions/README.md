@@ -105,12 +105,16 @@ Let `W` be `C²`. Prove:
 - *Existence and uniqueness* (`existsUnique_heteroclinic`). For a double-well potential `W` there
   is a unique `C¹` function `w₀ : ℝ → ℝ` with `w₀' = √(2 W(w₀))` and `w₀(0) = 0`. It is of class
   `C³`, strictly increasing, has values in `(−1, 1)`, tends to `±1` at `±∞`, and solves
-  `w₀'' = W'(w₀)`. If `W` is even, `w₀` is odd.
+  `w₀'' = W'(w₀)`. If `W` is even, `w₀` is odd. Route: `√(2W)` is Lipschitz on `[−1, 1]` (§1.1),
+  vanishes at `±1` and is positive between, so `x' = √(2W(x))` has a strictly increasing solution
+  on `ℝ` with values in `(−1, 1)` and limits `±1`, unique up to translation; translate it to
+  vanish at `0`.
 - *Classification* (`exists_eq_heteroclinic_comp_sub`). For a double-well potential `W`, every
   `C²` solution `g` of `g'' = W'(g)` on `ℝ` with `g(t) → 1` as `t → +∞` and `g(t) → −1` as
   `t → −∞` is `w₀(· − a)` for a unique `a`. Route: the first integral is a constant `c`,
   `g'² → 2c` at both ends, and boundedness of `g` forces `c = 0`; a zero of `g'` would be a point
-  where `g = ±1` and `g' = 0`, so `g` constant by uniqueness for the second-order equation.
+  where `g = ±1` and `g' = 0`, so `g` constant by uniqueness for the second-order equation. Hence
+  `g' = √(2W(g))`, and the uniqueness up to translation gives `a`.
 - *Monotone solutions for the model potential* (`exists_eq_tanh_of_deriv_pos`). Every `C²`
   solution `g` of `g'' = g³ − g` on `ℝ` with `|g| ≤ 1` and `g' > 0` is `tanh((t − c)/√2)` for some
   `c`. Route: the limits `ℓ_±` exist, `g'` and `g''` tend to `0`, so `W₀'(ℓ_±) = 0` and
@@ -124,7 +128,9 @@ Let `W` be `C²`. Prove:
   `∫_ℝ (w₀'²/2 + W(w₀)) = c_W`.
 - For `W₀`: `w₀(t) = tanh(t/√2)`.
 
-*Needs:* §1.1; Mathlib's Picard–Lindelöf theorem and Grönwall's inequality, `Real.tanh`.
+*Needs:* §1.1; Mathlib's Picard–Lindelöf theorem and Grönwall's inequality, `Real.tanh`; Tau Ceti
+`TauCeti.exists_isIntegralCurve_tendsto_of_pos`,
+`TauCeti.exists_eq_comp_add_of_isIntegralCurve_of_tendsto`.
 
 **Checks.**
 - `tanh(t/√2)` has derivative `(1 − tanh²(t/√2))/√2 = √(2 W₀(tanh(t/√2)))`, and
@@ -321,10 +327,14 @@ semicontinuous. No growth condition on `W` is needed.
 Prove: let `Ω` be open with finite measure, `ε_k → 0` and `sup_k J_{ε_k}(u_k; Ω) < ∞`. If either
 the `u_k` are uniformly bounded, or `liminf_{|t| → ∞} W(t)/|t| > 0`, then a subsequence converges
 in `L¹(Ω)`, to a function with values in `{−1, 1}` almost everywhere and with
-`P({u = 1}; Ω) < ∞` (Modica 1987, under polynomial growth). Route: for `M > 1` the
-functions `φ_W ∘ max(min(u_k, M), −M)` are bounded in `BV(Ω)` and in `L^∞`, hence compact in
-`L¹_loc`; `φ_W` has a continuous inverse, which gives convergence almost everywhere of the
-truncations along a subsequence; under the growth condition `∫_{{|u_k| > M}} |u_k| ≤ C ε_k`.
+`P({u = 1}; Ω) < ∞` (Modica 1987, under polynomial growth). Route: for `M > 1` let `θ` be
+continuous with `0 ≤ θ ≤ 1`, equal to `1` on `[−M, M]` and to `0` off `[−M − 1, M + 1]`, and
+`ψ(t) = ∫_0^t θ √(2W)`; `ψ` is `C¹`, Lipschitz, bounded, nondecreasing and strictly increasing on
+`[−M, M]`, and by the chain rule `‖∇(ψ ∘ u_k)‖ ≤ √(2W(u_k)) ‖∇u_k‖ ≤ ε_k ‖∇u_k‖²/2 + W(u_k)/ε_k`.
+So the `ψ ∘ u_k` are bounded in `BV(Ω)` and in `L^∞`, hence compact in `L¹_loc`; the truncation
+`max(min(u_k, M), −M)` is a continuous function of `ψ ∘ u_k`, which gives its convergence almost
+everywhere along a subsequence; under the growth condition `∫_{{|u_k| > M}} |u_k| ≤ C ε_k` for
+large `M`.
 
 *Needs:* §3.1; GeometricMeasureTheory §3.2; Tau Ceti
 `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`,
@@ -347,21 +357,52 @@ Lipschitz boundary (`Set.IsLipschitzDomain`) and `ε_k → 0` with `ε_k > 0`,
 - *recovery sequences.* For `u = χ_F − χ_{Fᶜ}` with `P(F; Ω) < ∞` there are `u_k ∈ H¹(Ω)` with
   `|u_k| ≤ 1`, `u_k → u` in `L¹(Ω)` and `J_{ε_k}(u_k; Ω) → c_W P(F; Ω)`; and they can be chosen
   with `∫_Ω u_k = ∫_Ω u` for every `k`;
+- *approximation by smooth sets.* For a measurable `F ⊆ E` with `P(F; Ω) < ∞` there are bounded
+  open sets `F_j = {f_j > 0}`, `f_j` smooth on `E` with `0` a regular value and `∂F_j = {f_j = 0}`
+  compact, such that `Hⁿ⁻¹(∂F_j ∩ ∂Ω) = 0`, `volume ((F_j ∆ F) ∩ Ω) → 0` and
+  `P(F_j; Ω) → P(F; Ω)`;
+- *level sets of the signed distance.* Let `G = {f > 0}` be bounded, with `f` smooth on `E`, `0`
+  a regular value and `Σ = {f = 0}` nonempty, and let `d` be the signed distance to `Σ`, positive
+  on `G`. There is `δ > 0` such that `d` is smooth on `{|d| < δ}` with `‖∇d‖ = 1`, and for every
+  open `U` with `Hⁿ⁻¹(Σ ∩ ∂U) = 0` the function `t ↦ Hⁿ⁻¹({d = t} ∩ U)` is bounded on `(−δ, δ)`
+  and tends to `Hⁿ⁻¹(Σ ∩ U) = P(G; U)` as `t → 0`;
 - *the constrained theorem.* For `|m| < volume Ω`, the restrictions of `F_{ε_k}` to
   `{u | ∫_Ω u = m}` `Γ`-converge to the restriction of `F₀`; so if `u_k` minimizes `F_{ε_k}` under
   the constraint, every `L¹(Ω)` limit point of `u_k` is `χ_F − χ_{Fᶜ}` with `F` minimizing
   `P(·; Ω)` among sets with `volume (F ∩ Ω) = (volume Ω + m)/2`, and
   `F_{ε_k}(u_k) → c_W P(F; Ω)`.
 
-Route for the recovery sequence: approximate `F` by sets `F_j` with smooth boundary meeting the
-boundary of `Ω` in a set of `Hⁿ⁻¹` measure zero, `F_j → F` in `L¹(Ω)` and
-`P(F_j; Ω) → P(F; Ω)` (Modica 1987; this uses the Lipschitz boundary); for such a set
-take `u_ε = w₀(d/ε)` cut off to `±1` at distance `√ε` from the boundary, `d` the signed distance,
-and use the coarea formula with `‖∇d‖ = 1` and the convergence of the areas of the level sets of
-`d`.
+Route for the approximation (Modica 1987; this is where the Lipschitz boundary is used): extend
+`χ_F` from `Ω` to a function `ũ` of bounded variation on `E` whose variation does not charge `∂Ω`
+(GeometricMeasureTheory §6.3). By the coarea formula on the neighbourhoods of `∂Ω`, for almost
+every `t ∈ (0, 1)` the set `G = {ũ > t}` has finite volume and perimeter, agrees with `F` on `Ω`
+up to a null set, and its perimeter measure does not charge `∂Ω`. Approximate `G` in volume and
+perimeter by bounded open sets of the stated form; since their perimeters converge to `P(G)`,
+lower semicontinuity of the perimeter in `Ω` and in the complement of the closure of `Ω` gives
+`P(F_j; Ω) → P(G; Ω) = P(F; Ω)`. Finally translate each set by a small vector: `∂Ω` is
+Lebesgue-null, since `Hⁿ⁻¹(∂Ω) < ∞` (GeometricMeasureTheory §6.2), so by Fubini's theorem almost
+every translate of `∂F_j` meets `∂Ω` in an `Hⁿ⁻¹`-null set.
 
-*Needs:* §1.2, §3.1, §3.2; GeometricMeasureTheory §2.4, §4.1, §4.2, §6.2; Tau Ceti
-`TauCeti.TendstoGamma`, `Set.IsLipschitzDomain`.
+Route for the signed distance: `d` is the second coordinate of the inverse of the normal
+exponential map `(q, r) ↦ q + r ν(q)` of `Σ`, `ν = ∇f/‖∇f‖`, on a tube about `Σ`. For `|t| < δ` the
+map `q ↦ q + t ν(q)` is a diffeomorphism of `Σ` onto `{d = t}` whose Jacobian is `1 + O(t)`
+uniformly on `Σ`; by the area formula `Hⁿ⁻¹({d = t} ∩ U)` is the integral over `Σ` of this
+Jacobian times the indicator of `U` at the image point, which tends to the indicator of `U` off
+`∂U`, and dominated convergence applies. The identity `Hⁿ⁻¹(Σ ∩ U) = P(G; U)` is the perimeter of
+a regular superlevel set.
+
+Route for the recovery sequence: by the approximation and a diagonal argument it suffices to treat
+`F = F_j`. Take `u_ε = w₀(d/ε)` where `|d| < √ε`, `d` the signed distance to `∂F`, joined to `±1`
+across `√ε ≤ |d| ≤ 2√ε`. Since `W(w₀) = w₀'²/2` and `‖∇d‖ = 1`, the coarea formula gives
+`J_ε(u_ε; Ω) = ∫ w₀'(s)² Hⁿ⁻¹({d = εs} ∩ Ω) ds` over `|s| < ε^{−1/2}`, up to a term that tends to
+`0` by the exponential convergence of §1.2; by the level-set statement it tends to
+`c_W Hⁿ⁻¹(∂F ∩ Ω) = c_W P(F; Ω)`.
+
+*Needs:* §1.2, §3.1, §3.2; GeometricMeasureTheory §2.3, §2.4, §4.2, §4.3, §6.2, §6.3;
+RiemannianManifoldsWithConvexBoundary §4.3; Tau Ceti `TauCeti.TendstoGamma`,
+`Set.IsLipschitzDomain`, `MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`,
+`TauCeti.totalVariationOn_eq_lintegral_perimeter`, `TauCeti.perimeter_le_liminf`; Mathlib
+`MeasureTheory.lintegral_lintegral_swap`, `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 **Checks.**
 - For `Ω = (−1, 1) ⊆ ℝ` and `F = (0, 1)`, the recovery sequence is `w₀(t/ε)` cut off, with energy
@@ -445,13 +486,16 @@ Prove the consequences, for a local minimizer `u` in `B_R(x)` with `|u| ≤ 1` a
 `J(u; B_R(x)) ≥ c(n, W, δ) R^{n−1}` for `R ≥ R₀(n, W, δ)`; and there is `L` depending on `n`, `W`,
 `δ` such that `u` has a zero in `B_L(x)` when `R ≥ L`. Route: both `{u > 0}` and `{u < 0}` fill a
 fixed fraction of `B_r(x)` for `r ≥ R₀`; a continuous function positive and negative on a ball
-has a zero there, and the relative isoperimetric inequality in the ball, applied to the level
-sets `{u > s}` for `|s| ≤ 1/2` and integrated with the coarea formula, bounds
-`∫_{B_r(x)} √(2W(u)) ‖∇u‖ ≤ J(u; B_r(x))` from below by `c r^{n−1}`.
+has a zero there, and for `n ≥ 2` the relative isoperimetric inequality in the ball, applied to
+the level sets `{u > s}` for `|s| ≤ 1/2` and integrated with the coarea formula, bounds
+`∫_{B_r(x)} √(2W(u)) ‖∇u‖ ≤ J(u; B_r(x))` from below by `c r^{n−1}`. For `n = 1` the interval
+`B_r(x)` contains points where `u > 1/2` and where `u < −1/2`, and the energy inequality of §1.2
+between them gives `J(u; B_r(x)) ≥ φ_W(1/2) − φ_W(−1/2) > 0`.
 
-*Needs:* §1.1, §2.1, §2.2, §2.4; GeometricMeasureTheory §3.2; Tau Ceti
+*Needs:* §1.1, §1.2, §2.1, §2.2, §2.4; GeometricMeasureTheory §3.2; Tau Ceti
 `TauCeti.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow`,
-`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`.
+`TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`,
+`TauCeti.totalVariationOn_eq_lintegral_perimeter`.
 
 **Checks.**
 - `u = w₀(x₁)`, `x = 0`: `{u > β}` is a half-space translated by `w₀⁻¹(β)`, and its volume in `B_R`
@@ -693,6 +737,8 @@ Owned elsewhere:
 - MinimalConesAndBernsteinProblem owns locally perimeter-minimizing sets, their density estimates,
   compactness and classification in low dimensions.
 - VariationalMethods owns the direct method.
+- RiemannianManifoldsWithConvexBoundary owns the tube about a hypersurface and its signed
+  distance.
 - FlatLevelSetsInPhaseTransitions owns the Harnack inequality and improvement of flatness for
   level sets of minimizers, the one-dimensional symmetry of entire solutions with uniform limits,
   of minimizers through dimension seven, and of monotone solutions with limits through dimension
@@ -712,16 +758,27 @@ not one-dimensional in dimension at least nine, and saddle-shaped and multiple-e
 - `intervalIntegral` and the fundamental theorem of calculus; the Picard–Lindelöf theorem
   (`IsPicardLindelof`) and Grönwall's inequality (`Mathlib.Analysis.ODE.Gronwall`).
 - `MeasureTheory.integral`, `MeasureTheory.lintegral`, Fatou's lemma, the Cauchy–Schwarz
-  inequality for integrals.
+  inequality for integrals, Tonelli's theorem (`MeasureTheory.lintegral_lintegral_swap`) and
+  dominated convergence (`MeasureTheory.tendsto_integral_of_dominated_convergence`).
 
 ### From Tau Ceti
 
+- `TauCeti.exists_isIntegralCurve_tendsto_of_pos` and
+  `TauCeti.exists_eq_comp_add_of_isIntegralCurve_of_tendsto`: for a field `V` Lipschitz on
+  `[a, b]`, vanishing at `a < b` and positive between, `x' = V(x)` has a strictly increasing
+  solution on `ℝ` with values in `(a, b)` and limits `a` and `b`, and every solution with these
+  limits is a time translate of it (`TauCeti/Analysis/ODE/Heteroclinic.lean`).
 - `TauCeti.W1p` and the weak gradient (`TauCeti/Analysis/Sobolev`).
 - `TauCeti.perimeter`, `TauCeti.totalVariationOn`, `TauCeti.perimeter_le_liminf`
   (`TauCeti/Analysis/BoundedVariation`); `TauCeti.totalVariationOn_le_liminf`, lower
   semicontinuity of the variation under `L¹_loc` convergence; and
   `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`, a subsequence
   converging in `L¹_loc(Ω)` for a sequence locally bounded in `L¹` and in variation on an open `Ω`.
+- `TauCeti.totalVariationOn_eq_lintegral_perimeter`, the scalar coarea formula
+  `|Du|(Ω) = ∫ P({u > t}; Ω) dt`, and
+  `MeasureTheory.NullMeasurableSet.exists_smooth_perimeter_approximation`, the approximation of a
+  set of finite volume in volume and in perimeter by bounded open sets `{u > t}` with `u` smooth
+  and compactly supported and `t` a regular value (`TauCeti/Analysis/BoundedVariation`).
 - `TauCeti.HasWeakFDerivOn.contDiff_comp_of_lipschitzWith`, the chain rule for a weakly
   differentiable function composed with a Lipschitz `C¹` function
   (`TauCeti/Analysis/Sobolev/WeakDeriv/ChainRule.lean`).
@@ -730,7 +787,8 @@ not one-dimensional in dimension at least nine, and saddle-shaped and multiple-e
 - `TauCeti.TendstoGamma`, `TauCeti.Equicoercive`
   (`TauCeti/Topology/Semicontinuity/GammaConvergence.lean`).
 - `TauCeti.finrank_pow_mul_volume_ball_mul_volume_pow_le_perimeter_pow` and
-  `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`, the isoperimetric inequalities.
+  `TauCeti.min_measure_inter_measure_sdiff_rpow_le_perimeter`, the isoperimetric inequality in
+  the whole space and the relative isoperimetric inequality in a ball, the latter for `n ≥ 2`.
 
 ### From TauCetiRoadmap.PDE
 
@@ -740,14 +798,25 @@ not one-dimensional in dimension at least nine, and saddle-shaped and multiple-e
 
 ### From TauCetiRoadmap.GeometricMeasureTheory
 
-- §2.4: the coarea formula. §3.1 and §3.2: the derivative measure, the variation measure of a
-  Sobolev function and truncation in `BV`. §4.1 and §4.2: approximation, and compactness on
-  bounded Lipschitz domains. §6.2: Lipschitz domains and the divergence theorem on balls.
+- §2.3: the tangential area formula. §2.4: the coarea formula. §3.1 and §3.2: the derivative
+  measure, the variation measure of a Sobolev function and truncation in `BV`. §4.2: compactness
+  on bounded Lipschitz domains. §4.3: the perimeter in `Ω` of a regular superlevel set is the
+  `Hⁿ⁻¹` measure of the level set in `Ω`. §6.2: Lipschitz domains, with `Hⁿ⁻¹(∂Ω) < ∞`, and the
+  divergence theorem on balls. §6.3: the extension from `BV(Ω)` to `BV` of the whole space that
+  puts no variation on `∂Ω`, for a bounded Lipschitz domain `Ω`.
 
 ### From TauCetiRoadmap.MinimalConesAndBernsteinProblem
 
 - §1.1: `IsLocalPerimeterMinimizer`. §1.2: the open representative and the density estimates.
   §1.3: compactness and the convergence of boundaries.
+
+### From TauCetiRoadmap.RiemannianManifoldsWithConvexBoundary
+
+- §4.3: for a smooth function with `0` as a regular value, the tube about its zero set by the normal
+  exponential map, and the signed distance, smooth on the tube with unit gradient and equal in
+  absolute value to the distance near the zero set; used for `N = EuclideanSpace ℝ (Fin n)` with
+  its flat metric, transported to `E` by a linear isometry, where the normal exponential map is
+  `(q, r) ↦ q + r ν(q)`.
 
 ### From TauCetiRoadmap.VariationalMethods
 
