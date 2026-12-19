@@ -191,4 +191,126 @@ theorem covariance_eq_zero_alongX_alongY {d : ℕ}
     ω (star (fluctuation ω (alongX (a i))) * fluctuation ω (alongY (b k))) = 0 := by
   sorry
 
+/-! ## Layer 6: The path on `d` points -/
+
+section Path
+
+open Filter Topology
+
+/-- `README.md`, Layer 6: the adjacency matrix of the path on `d` points divided by its largest
+eigenvalue `2 cos (π / (d + 1))`. -/
+noncomputable def pathAdjNormalized (d : ℕ) : MatAlg d :=
+  ((2 * Real.cos (Real.pi / (d + 1)))⁻¹ • (SimpleGraph.pathGraph d).adjMatrix ℝ).map
+    ((↑) : ℝ → ℂ)
+
+/-- `README.md`, Layer 6: the diagonal matrix of the `d` equally spaced points
+`p_j = (2 j - (d + 1)) / (d - 1)`, `j = 1, …, d`, of `[-1, 1]`. -/
+noncomputable def pathRamp (d : ℕ) : MatAlg d :=
+  Matrix.diagonal fun j => (((2 * ((j : ℝ) + 1) - (d + 1)) / (d - 1) : ℝ) : ℂ)
+
+/-- `README.md`, Layer 6: the vector `ψ_d (j) = (-i) ^ (j - 1) √(2 / (d + 1)) sin (j π / (d + 1))`,
+`j = 1, …, d`. -/
+noncomputable def pathSineVector (d : ℕ) : Fin d → ℂ := fun j =>
+  (-Complex.I) ^ (j : ℕ) *
+    ((Real.sqrt (2 / (d + 1)) * Real.sin (((j : ℝ) + 1) * Real.pi / (d + 1)) : ℝ) : ℂ)
+
+/-- `README.md`, Layer 6: the closed form
+`R(d)² = 2 (d - 1) / ((d + 1) cos² θ) · (((d + 1)² + 2) / 6 · sin² θ - 1)`, `θ = π / (d + 1)`. -/
+noncomputable def pathRatioSq (d : ℕ) : ℝ :=
+  2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (Real.pi / (d + 1)) ^ 2) *
+    ((((d : ℝ) + 1) ^ 2 + 2) / 6 * Real.sin (Real.pi / (d + 1)) ^ 2 - 1)
+
+/-- `README.md`, Layer 6, `6.1`: Riemann sums over the spectrum `2 cos (k π / (d + 1))`,
+`k = 1, …, d`, of the adjacency matrix of the path. -/
+theorem tendsto_sum_cos_pathSpectrum {g : ℝ → ℝ} (hg : Continuous g) :
+    Tendsto (fun d : ℕ => (1 / (d : ℝ)) *
+        ∑ k : Fin d, g (2 * Real.cos (((k : ℝ) + 1) * Real.pi / (d + 1)))) atTop
+      (𝓝 ((1 / Real.pi) * ∫ x in (0 : ℝ)..Real.pi, g (2 * Real.cos x))) := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.2`: the commutator `[T_d, P_d]` is tridiagonal, antisymmetric and
+Toeplitz. -/
+theorem pathAdjNormalized_commutator_apply (d : ℕ) (hd : 2 ≤ d) (i j : Fin d) :
+    (pathAdjNormalized d * pathRamp d - pathRamp d * pathAdjNormalized d) i j =
+      if (SimpleGraph.pathGraph d).Adj i j then
+        (((if i < j then (1 : ℝ) else -1) *
+          (2 / (((d : ℝ) - 1) * (2 * Real.cos (Real.pi / (d + 1))))) : ℝ) : ℂ)
+      else 0 := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.3`: `ψ_d` is a unit eigenvector of `i [T_d, P_d]` for its largest
+eigenvalue `2 / (d - 1)`. -/
+theorem pathSineVector_eigenvector (d : ℕ) (hd : 2 ≤ d) :
+    star (pathSineVector d) ⬝ᵥ pathSineVector d = 1 ∧
+      (Complex.I • (pathAdjNormalized d * pathRamp d - pathRamp d * pathAdjNormalized d)) *ᵥ
+        pathSineVector d = ((2 / ((d : ℝ) - 1) : ℝ) : ℂ) • pathSineVector d := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.4`: the covariance and bracket matrices of `(P_d, T_d)` in the
+vector state of `ψ_d`. -/
+theorem covarianceMatrix_pathSineVector (d : ℕ) (hd : 2 ≤ d) {ω : MatAlg d →ₚ[ℂ] ℂ}
+    (hω : ∀ x, ω x = star (pathSineVector d) ⬝ᵥ x *ᵥ pathSineVector d) :
+    covarianceMatrix ω ![pathRamp d, pathAdjNormalized d] 0 1 = 0 ∧
+      bracketMatrix ω ![pathRamp d, pathAdjNormalized d] 0 1 = 1 / ((d : ℝ) - 1) ∧
+      covarianceMatrix ω ![pathRamp d, pathAdjNormalized d] 1 1 =
+        ((d : ℝ) - 1) * Real.tan (Real.pi / (d + 1)) ^ 2 / (d + 1) ∧
+      ((d : ℝ) - 1) ^ 2 * covarianceMatrix ω ![pathRamp d, pathAdjNormalized d] 0 0 *
+        covarianceMatrix ω ![pathRamp d, pathAdjNormalized d] 1 1 = pathRatioSq d := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.5` (Niven): `R(d)² = 1` exactly for `d = 2` and `d = 3`. -/
+theorem pathRatioSq_eq_one_iff (d : ℕ) (hd : 2 ≤ d) : pathRatioSq d = 1 ↔ d = 2 ∨ d = 3 := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.5`: `1 < R(d)²` for `d ≥ 4`. -/
+theorem one_lt_pathRatioSq (d : ℕ) (hd : 4 ≤ d) : 1 < pathRatioSq d := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.6`: `R(d)²` is strictly increasing from `d = 3`. -/
+theorem pathRatioSq_strictMonoOn : StrictMonoOn pathRatioSq {d : ℕ | 3 ≤ d} := by
+  sorry
+
+/-- `README.md`, Layer 6, `6.6`: `R(d)² → π² / 3 - 2`. -/
+theorem tendsto_pathRatioSq : Tendsto pathRatioSq atTop (𝓝 (Real.pi ^ 2 / 3 - 2)) := by
+  sorry
+
+end Path
+
+/-! ## Layer 7: The path on each factor of the cube -/
+
+/-- `README.md`, Layer 7: the product vector `ψ_d ⊗ ψ_d ⊗ ψ_d` on the cube. -/
+noncomputable def cubeSineVector (d : ℕ) : Cube d → ℂ := fun x =>
+  pathSineVector d x.1 * pathSineVector d x.2.1 * pathSineVector d x.2.2
+
+/-- `README.md`, Layer 7, `7.1`: in the vector state of a product of unit vectors, elements on
+different factors have covariance form zero. -/
+theorem covariance_eq_zero_alongX_alongY_of_product {d : ℕ} {φ₁ φ₂ φ₃ : Fin d → ℂ}
+    (h₁ : star φ₁ ⬝ᵥ φ₁ = 1) (h₂ : star φ₂ ⬝ᵥ φ₂ = 1) (h₃ : star φ₃ ⬝ᵥ φ₃ = 1)
+    {ω : Matrix (Cube d) (Cube d) ℂ →ₚ[ℂ] ℂ}
+    (hω : ∀ x, ω x = star (fun y : Cube d => φ₁ y.1 * φ₂ y.2.1 * φ₃ y.2.2) ⬝ᵥ
+      x *ᵥ fun y : Cube d => φ₁ y.1 * φ₂ y.2.1 * φ₃ y.2.2)
+    (a b : MatAlg d) :
+    ω (star (fluctuation ω (alongX a)) * fluctuation ω (alongY b)) = 0 := by
+  sorry
+
+/-- `README.md`, Layer 7, `7.2`: for `(P_d, T_d)` on the three factors in the vector state of
+`ψ_d ⊗ ψ_d ⊗ ψ_d`, `det Σ = R(d)⁶ |det Ω|`. -/
+theorem det_covarianceMatrix_sixElements_path (d : ℕ) (hd : 2 ≤ d)
+    {ω : Matrix (Cube d) (Cube d) ℂ →ₚ[ℂ] ℂ}
+    (hω : ∀ x, ω x = star (cubeSineVector d) ⬝ᵥ x *ᵥ cubeSineVector d) :
+    (covarianceMatrix ω (sixElements (pathRamp d) (pathAdjNormalized d))).det =
+      pathRatioSq d ^ 3 *
+        |(bracketMatrix ω (sixElements (pathRamp d) (pathAdjNormalized d))).det| := by
+  sorry
+
+/-- `README.md`, Layer 7, `7.3`: Robertson's relation for the six elements is an equality exactly
+for `d = 2` and `d = 3`. -/
+theorem det_covarianceMatrix_sixElements_path_eq_iff (d : ℕ) (hd : 2 ≤ d)
+    {ω : Matrix (Cube d) (Cube d) ℂ →ₚ[ℂ] ℂ}
+    (hω : ∀ x, ω x = star (cubeSineVector d) ⬝ᵥ x *ᵥ cubeSineVector d) :
+    (covarianceMatrix ω (sixElements (pathRamp d) (pathAdjNormalized d))).det =
+        |(bracketMatrix ω (sixElements (pathRamp d) (pathAdjNormalized d))).det| ↔
+      d = 2 ∨ d = 3 := by
+  sorry
+
 end TauCetiRoadmap.StateDimensionalUncertaintyOnStarAlgebras

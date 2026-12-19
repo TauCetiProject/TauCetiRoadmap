@@ -1,6 +1,6 @@
 # Roadmap: State dimensional uncertainty on star algebras
 
-**Summary.** This roadmap builds, over `Mathlib`, the covariance matrix `Σ` and the bracket matrix `Ω` of a state `ω` on a unital star-ordered algebra `A` over `ℂ` (for instance a unital C*-algebra, or `M_d(ℂ)` with the Loewner order), and proves `|det Ω| ≤ det Σ` for every finite family of self-adjoint elements. It then adds the invariance of `Σ + iΩ` under a group of `*`-automorphisms fixing `ω`, and Schur's lemma for covariances. It specializes to `A = M_d(ℂ)` and to the cube `M_d(ℂ) ⊗ M_d(ℂ) ⊗ M_d(ℂ)` with its three factors, where `Ω` is block diagonal and Schur's lemma applies once per factor.
+**Summary.** This roadmap builds, over `Mathlib`, the covariance matrix `Σ` and the bracket matrix `Ω` of a state `ω` on a unital star-ordered algebra `A` over `ℂ` (for instance a unital C*-algebra, or `M_d(ℂ)` with the Loewner order), and proves `|det Ω| ≤ det Σ` for every finite family of self-adjoint elements. It then adds the invariance of `Σ + iΩ` under a group of `*`-automorphisms fixing `ω`, and Schur's lemma for covariances. It specializes to `A = M_d(ℂ)` and to the cube `M_d(ℂ) ⊗ M_d(ℂ) ⊗ M_d(ℂ)` with its three factors, where `Ω` is block diagonal and Schur's lemma applies once per factor. Finally it takes the geometric input to be the adjacency matrix of the path on `d` points with its whole spectrum: on `M_d(ℂ)` the pair `(P_d, T_d)` (the diagonal matrix of `d` equally spaced points of `[-1, 1]` and the normalized adjacency matrix) gives an explicit ratio `R(d)² = (d - 1)² Σ_PP Σ_TT` in the state of the lowest sine mode, with `R(d) = 1` exactly for `d = 2, 3` (Niven) and `R(d)² → π²/3 - 2`. On the cube, with the pair on each of the three factors, `det Σ = R(d)⁶ |det Ω|`.
 
 ## Conventions
 
@@ -9,6 +9,7 @@
 - **Fluctuation.** `fluctuation ω x = x - ω x • 1`. Witness: `fluctuation ω 1 = 0`.
 - **Covariance and bracket matrices.** For `a : ι → A`, `covarianceMatrix ω a i j = (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).re` and `bracketMatrix ω a i j = (ω (star (fluctuation ω (a i)) * fluctuation ω (a j))).im`, both `Matrix ι ι ℝ`. Witness: for `A = ℂ` and `a = fun _ => 1` both are `0`.
 - **Cube.** `Cube d = Fin d × Fin d × Fin d`, `MatAlg d = Matrix (Fin d) (Fin d) ℂ`, and `alongX x = x ⊗ₖ (1 ⊗ₖ 1)`, `alongY x = 1 ⊗ₖ (x ⊗ₖ 1)`, `alongZ x = 1 ⊗ₖ (1 ⊗ₖ x)`, using `Matrix.kroneckerMap` (`⊗ₖ`). Witness: `alongX 1 = 1`.
+- **The path.** `θ = π / (d + 1)`. `pathAdjNormalized d = (2 cos θ)⁻¹ • A_d` with `A_d = (SimpleGraph.pathGraph d).adjMatrix`, `pathRamp d = diag(p_j)` with `p_j = (2j - (d + 1))/(d - 1)`, `pathSineVector d j = (-i)^(j-1) √(2/(d + 1)) sin(jθ)` for `j = 1, …, d`, and `pathRatioSq d = 2(d - 1)/((d + 1) cos²θ) · (((d + 1)² + 2)/6 · sin²θ - 1)`. Witness: `pathRamp 3 = diag(-1, 0, 1)`, `pathRatioSq 2 = pathRatioSq 3 = 1`.
 
 ## Layer 1: A matrix lemma
 
@@ -87,9 +88,75 @@ Let `G₁ × G₂ × G₃` act on `Matrix (Cube d) (Cube d) ℂ` by conjugation 
 *Proof sketch:* extend `ρ` to `G₁ × G₂ × G₃` through the first projection and `π` through the second; the two extensions are irreducible and inequivalent unless both are trivial one-dimensional; apply 3.3.
 *Needs:* 3.3, 5.1; Mathlib `Representation.IsIrreducible`.
 
+## Layer 6: The path on `d` points
+
+The spectrum of `A_d` is on Tau Ceti's `main`: `SimpleGraph.adjSpectrum_pathGraph` (`TauCeti/Combinatorics/SimpleGraph/PathGraph/AdjSpectrum.lean`) gives the `d` simple eigenvalues `2 cos(kθ)`, `k = 1, …, d`, with eigenvectors `pathSinVec`, and `largestEigenvalue_pathGraph` gives `2 cos θ`. This layer uses that spectrum, on `M_d(ℂ)` with the states of Layer 4.
+
+### 6.1 Riemann sums over the spectrum (`tendsto_sum_cos_pathSpectrum`)
+
+For continuous `g`, prove `(1/d) ∑_{k=1}^d g(2 cos(kθ)) → (1/π) ∫₀^π g(2 cos x) dx`.
+*Proof sketch:* the points `kπ/(d + 1)` are a uniform partition of `[0, π]`; Riemann sums of the continuous function `x ↦ g(2 cos x)`.
+*Needs:* `adjSpectrum_pathGraph`; Mathlib `intervalIntegral`.
+
+### 6.2 The commutator (`pathAdjNormalized_commutator_apply`)
+
+For `d ≥ 2`, prove `[T_d, P_d]_{jk} = (T_d)_{jk}(p_k - p_j)`: the commutator is tridiagonal, antisymmetric and Toeplitz, with entries `±2/((d - 1) · 2 cos θ)`.
+*Proof sketch:* `P_d` is diagonal and `p_{j+1} - p_j = 2/(d - 1)`.
+*Needs:* Mathlib `Matrix.diagonal`, `SimpleGraph.pathGraph`.
+
+### 6.3 The lowest sine mode (`pathSineVector_eigenvector`)
+
+For `d ≥ 2`, prove that `ψ_d` is a unit vector and `i[T_d, P_d] ψ_d = (2/(d - 1)) ψ_d`.
+*Proof sketch:* conjugating `i[T_d, P_d]` by `diag((-i)^(j-1))` gives `(2/((d - 1) 2 cos θ)) A_d`, whose eigenvector for `2 cos θ` is the sine vector `pathSinVec d 1`.
+*Needs:* 6.2, `adjMatrix_pathGraph_mulVec_pathSinVec`.
+
+### 6.4 Covariances in the vector state (`covarianceMatrix_pathSineVector`)
+
+Let `ω x = ⟨ψ_d, x ψ_d⟩`, a state by 4.1 with `D = ψ_d ψ_d*`. For the family `![P_d, T_d]` prove `Σ_PT = 0`, `Ω_PT = 1/(d - 1)`, `Σ_TT = (d - 1) tan²θ/(d + 1)`, and `(d - 1)² Σ_PP Σ_TT = pathRatioSq d`. By 2.3 this is `≥ 1`.
+*Proof sketch:* `ω(P_d) = ω(T_d) = 0` since `|ψ_d(j)|² = |ψ_d(d + 1 - j)|²` and `p_{d+1-j} = -p_j`; `Ω_PT` from 6.3; `Σ_TT` from the spectral decomposition of 6.1 in the basis `pathSinVec`; `Σ_PP = ∑ p_j² (2/(d + 1)) sin²(jθ)` by the closed sums of `j² sin²(jθ)`.
+*Needs:* 2.3, 4.1, 6.3.
+
+### 6.5 Saturation (`pathRatioSq_eq_one_iff`, `one_lt_pathRatioSq`)
+
+For `d ≥ 2`, prove `pathRatioSq d = 1 ↔ d = 2 ∨ d = 3`, and `1 < pathRatioSq d` for `d ≥ 4`.
+*Proof sketch:* equality in 2.3 forces `p_j tan(jθ)` to be constant in `j`; `j = 1, 2` give `cos(2θ) = (d - 3)/2`, rational, so by Niven's theorem `cos(2θ) ∈ {0, ±1/2, ±1}`, which leaves `d = 2, 3`.
+*Needs:* 6.4; Mathlib `niven` (`Mathlib/NumberTheory/Niven.lean`).
+
+### 6.6 Monotonicity and limit (`pathRatioSq_strictMonoOn`, `tendsto_pathRatioSq`)
+
+Prove that `pathRatioSq` is strictly increasing on `{d | 3 ≤ d}` and tends to `π²/3 - 2`.
+*Proof sketch:* `(d + 1)² sin²θ → π²` and `cos θ → 1` in the closed form.
+*Needs:* the closed form `pathRatioSq`; Mathlib `Filter.Tendsto` for `sin` and `cos` at `0`.
+
+**Checks.** `pathRatioSq 4 = 1.017029…`, `pathRatioSq 5 = 1.037037…`, `pathRatioSq 6 = 1.056223…`, `pathRatioSq 10 = 1.114727…`, below `π²/3 - 2 = 1.289868…`.
+
+## Layer 7: The path on each factor of the cube
+
+`cubeSineVector d (x, y, z) = ψ_d(x) ψ_d(y) ψ_d(z)`.
+
+### 7.1 Product states (`covariance_eq_zero_alongX_alongY_of_product`)
+
+In the vector state of `φ₁ ⊗ φ₂ ⊗ φ₃` with unit `φ_i`, prove `ω(star(fluctuation ω (alongX a)) * fluctuation ω (alongY b)) = 0`, and likewise for `(X, Z)` and `(Y, Z)`.
+*Proof sketch:* the expectation factorizes, and each fluctuation has expectation `0`.
+*Needs:* 5.1.
+
+### 7.2 Robertson's relation on the cube (`det_covarianceMatrix_sixElements_path`)
+
+For `d ≥ 2` and `ω` the vector state of `cubeSineVector d`, prove `det Σ = (pathRatioSq d)³ |det Ω|` for `sixElements (pathRamp d) (pathAdjNormalized d)`.
+*Proof sketch:* by 7.1 and 5.2, `Σ` and `Ω` are block diagonal with the three blocks of 6.4; each block has `det Σ_i = Σ_PP Σ_TT` and `|det Ω_i| = (d - 1)⁻²`.
+*Needs:* 5.2, 6.4, 7.1.
+
+### 7.3 Saturation on the cube (`det_covarianceMatrix_sixElements_path_eq_iff`)
+
+Prove that `det Σ = |det Ω|` in 7.2 exactly for `d = 2` and `d = 3`.
+*Needs:* 6.5, 7.2.
+
+**Checks.** `det Σ / |det Ω| = 1.051962…` for `d = 4`, `1.115277…` for `d = 5`, `1.385178…` for `d = 10`.
+
 ## Scope and ownership
 
-- This roadmap owns `fluctuation`, `covarianceMatrix`, `bracketMatrix`, `MatAlg`, `Cube`, `alongX`, `alongY`, `alongZ`, `sixElements`, and `cubeConj`.
+- This roadmap owns `fluctuation`, `covarianceMatrix`, `bracketMatrix`, `MatAlg`, `Cube`, `alongX`, `alongY`, `alongZ`, `sixElements`, `cubeConj`, `pathAdjNormalized`, `pathRamp`, `pathSineVector`, `pathRatioSq`, and `cubeSineVector`.
+- The spectrum of the path is GraphSpectra §2.6 (on `main`).
 - The state space of a C*-algebra, its topology and the GNS construction are VonNeumannAlgebras Layer 0.
 - Vector states of unbounded operators on a Hilbert space, with the Robertson–Schrödinger inequality for formally self-adjoint `LinearPMap`s, are QuantumFoundations §4.2.
 
@@ -97,4 +164,5 @@ Let `G₁ × G₂ × G₃` act on `Matrix (Cube d) (Cube d) ℂ` by conjugation 
 
 - H. P. Robertson, *The uncertainty principle*, Phys. Rev. 34 (1929) 163.
 - E. Wigner, *Group Theory and its Application to the Quantum Mechanics of Atomic Spectra*, Chapter 21 (Schur's lemma for matrices intertwining irreducible representations).
-- `Mathlib` modules `Mathlib/LinearAlgebra/Matrix/PosDef.lean`, `Mathlib/LinearAlgebra/Matrix/Kronecker.lean`, `Mathlib/RepresentationTheory/Irreducible.lean`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean`, `Mathlib/Analysis/Matrix/Order.lean`.
+- I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956); formalized as `niven` in `Mathlib/NumberTheory/Niven.lean`.
+- `Mathlib` modules `Mathlib/NumberTheory/Niven.lean`, `Mathlib/LinearAlgebra/Matrix/PosDef.lean`, `Mathlib/LinearAlgebra/Matrix/Kronecker.lean`, `Mathlib/RepresentationTheory/Irreducible.lean`, `Mathlib/Algebra/Order/Module/PositiveLinearMap.lean`, `Mathlib/Analysis/Matrix/Order.lean`.
