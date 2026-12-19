@@ -10483,6 +10483,8 @@ Part II, and is no input of this layer.
   LinkDiagrams also consumes Layer 1's collars, gluing along the boundary and tubular
   neighbourhoods; it builds its own collared, component-labelled link cobordisms, with boundary
   `∂Σ = −L₀ ⊔ L₁` (6.5 relates this convention to its own).
+  KhovanovHomology also consumes Layer 1.3's gluing along the boundary, for the movie-handle cell
+  model of its §7.6.
   CombinatorialHeegaardFloer's Lane K also consumes Layer 4's polynomials; nothing of
   CombinatorialHeegaardFloer is consumed here as a supplier. Its Lane G, items 7 and 10, proves
   the Milnor conjecture that 4.8.3 consumes as stated, and its `τ` with the bound `|τ(K)| ≤ g_s(K)` enters
