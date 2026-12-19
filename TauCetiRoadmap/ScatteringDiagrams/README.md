@@ -18,6 +18,13 @@ The headline theorems are the following.
   series; so every Lie algebra of nilpotency class at most `c` over a commutative `ℚ`-algebra is a
   group under the BCH product. For every Lie algebra `g` over a commutative `ℚ`-algebra `R`, with no
   freeness hypothesis, symmetrization `Sym_R(g) → U_R(g)` is a linear isomorphism.
+- *Affine structures from face gluings.* Fix a locally finite polyhedral gluing with
+  embedded cells meeting face to face, one or two maximal cells per facet, and a
+  prescribed regular part. Give compatible tangent lattice identifications across
+  its interior facets. A compatible affine structure exists precisely when at each
+  regular point the incident maximal cells are connected through facets and their
+  tangent cones develop independently of the path, fitting together exactly once
+  to fill the local model. It is then unique and invariant under subdivision.
 - *Reconstruction.* For a positively graded Lie algebra `g` with grading lattice `N`, consistent
   completed diagrams in `Hom(N, ℝ)`, up to equivalence, correspond bijectively to the elements of the
   completed BCH group of `g`, compatibly with truncation (Kontsevich–Soibelman, Bridgeland).
@@ -50,7 +57,7 @@ focus-focus example (Layer 6) and positivity (Layer 7).
 | Layer | Title | What it delivers | Depends on |
 |---|---|---|---|
 | [0](#layer-0-positive-gradings-completions-and-actions) | Positive gradings, completions and actions | the group of wall labels (the completed BCH group of a positively graded Lie algebra), its PBW description by group-like elements, and the algebras on which labels act | Mathlib, Tau Ceti |
-| [1](#layer-1-polyhedral-geometry-and-paths) | Polyhedral geometry and paths | rational polyhedral complexes, generic paths and their homotopies, and integral-affine manifolds with singularities | Mathlib, Tau Ceti; 0 for §1.5 |
+| [1](#layer-1-polyhedral-geometry-and-paths) | Polyhedral geometry and paths | rational polyhedral complexes, generic paths and their homotopies, and reconstruction of integral-affine bases from facet maps | Mathlib, Tau Ceti; 0 for §1.8 |
 | [2](#layer-2-general-scattering-diagrams) | General scattering diagrams | path products and consistency; the Kontsevich–Soibelman reconstruction of consistent diagrams from group elements | 0, 1 |
 | [3](#layer-3-directed-scattering-and-completion) | Directed scattering and completion | existence and uniqueness of the consistent completion of initial walls, including degrees whose geometric direction is zero | 0–2 |
 | [4](#layer-4-realizations-and-specializations) | Realizations and specializations | wall crossing on commutative, quantum and slab algebras, and the comparison of the conical and directed descriptions | 0–3 |
@@ -544,6 +551,13 @@ Construct and prove the following.
   `u,v:B→U` and jointly injective spans, construct a linear equivalence between
   matching families and families `(s_x)_{x∈U}` satisfying
   `(s_{u(b)},s_{v(b)})∈S_b` for every `b`.
+  Extend the equivalence to additional objects `e` with a single generating
+  arrow `e→u(e)` acting by an injection `r_e:N_e^∂→M_{u(e)}`. The extra condition
+  is `s_{u(e)}∈range(r_e)` for every `e`. Prove the same criterion for maps
+  out of a semimodule, by factoring through the range. With extra overlap
+  arrows impose their equations on the recovered values. For a commuting
+  square of boundary injections the equation on chambers implies the one
+  on boundary values by injectivity at the target.
 - **Products.** For a diagram of algebras over a commutative ring, the matching
   equivalence is an algebra equivalence. Independently of joint injectivity, if
   the gradings are multiplicative and admissible lifts satisfy
@@ -553,6 +567,8 @@ Construct and prove the following.
 
 **Checks.**
 
+- For a nonzero commutative ring `K`, the exterior incidence
+  `K[x^{±1},y]→K[x^{±1},y^{±1}]` admits `x⁻¹y` and excludes `y⁻¹`.
 - For `M_u=M_v=ℚ` concentrated in degree `0∈ℤ` and `θ(a)=2a`, the graph
   correspondence has `B^{0,0}(1)=2` and `B^{0,η}(1)=0` for `η≠0`; the transfer in the other
   direction, through the lift `θ⁻¹∘inclusion`, is `1/2`.
@@ -823,16 +839,188 @@ subdivision. The pairing and Stokes targets are independent geometric API.
 
 ### 1.5 Integral-affine bases and exponent data
 
+A scattering diagram can use an atlas directly. Sections 1.6–1.7 construct the same
+structure from cells and lattice maps. The coefficient constructions in §1.8
+use the atlas directly, so the one-chart case needs no gluing theorem.
+
 The *integralAffinePregroupoid* consists of maps between opens locally equal to
-*IntegralAffineEquiv*s (§1.1). An *IntegralAffinePolyhedralBase* (GS §2; GHS §§1 and 3) is a pure
-`d`-dimensional space `B` with a polyhedral decomposition locally finite on compact
-sets, a closed cell union `Δ` of dimension at most `d−2` after refinement, and an
-integral-affine atlas on `B₀=B∖Δ` whose chart cells are rational-normal polyhedra.
-The tangent lattice local system is `Λ`; an *ExponentSystem* is a lattice local
-system `Γ` with `ρ:Γ→Λ` and `T_Λρ=ρ'T_Γ` on overlaps. On each connected component,
-choose a universal cover `π:B̃₀→B₀`, a locally integral-affine developing map
-`dev:B̃₀→V` and trivializations of the lifted lattice systems, equivariant under
-deck transformations: `dev(gx)=h_g(dev(x))` for integral-affine holonomy `h_g`.
+*IntegralAffineEquiv*s (§1.1). An *IntegralAffinePolyhedralBase* has a Hausdorff
+space `B` with a locally finite pure `d`-dimensional polyhedral decomposition, a
+specified closed union `∂B` of exterior facets and a closed polyhedral subset `Δ`
+of dimension at most `d−2` (a cell union in a supplied locally finite subdivision).
+Write `B₀=B∖Δ` and `U=B₀∖∂B`. No minimality is required of `Δ`.
+
+Give `U` an integral-affine atlas in a fixed lattice model `V` of dimension `d`.
+At `x∈B₀∩∂B` use a one-sided chart taking `x` to `p` with image a relative
+open neighborhood of `p` in `p+C` for a full-dimensional closed convex
+rational-normal polyhedral cone `C`. Require the boundary in the chart to map
+onto the part of `p+∂C` in the image. This includes half-spaces and corners.
+Changes of coordinates are locally restrictions of ambient *IntegralAffineEquiv*s,
+including on boundary overlaps. Locally the cells in a
+chart are restrictions of rational-normal polyhedra. Use `ChartedSpace` on `U`.
+At the boundary use homeomorphisms of relative opens with the stated extension law.
+
+Construct and prove the following.
+
+- *integralAffineGroupoid* gives the `Pregroupoid` axioms and its `StructureGroupoid`.
+  Extend each member uniquely on each nonempty connected domain component to
+  an *IntegralAffineEquiv* with linear part `IsIntegralLattice.extend` of the
+  lattice map. Prove the same uniqueness for boundary germs using dense interior.
+  Global self-equivalences form a group surjecting onto lattice automorphisms
+  with translation kernel. They preserve rational-normal polyhedra, complexes
+  and admissible paths.
+- Construct the tangent lattice local system `Λ` on `U` by the linear parts of
+  transitions. An *ExponentSystem* is a lattice local system `Γ` with a morphism
+  `ρ:Γ→Λ`, so `T_Λρ=ρ'T_Γ` on overlaps. Prove restriction, pullback along
+  integral-affine open embeddings and compatibility with common atlas refinements.
+- On each connected component of `U`, given a universal cover `π:Ũ→U` and a
+  lifted base chart, continue the chart along paths. Prove homotopy invariance
+  by subdivision into chart neighborhoods. Construct the locally integral-affine
+  developing map `dev:Ũ→V`, the trivializations of the lifted lattice systems
+  after fixing frames, and their deck actions. Prove `dev(gx)=h_g(dev(x))`,
+  the holonomy representation law, compatibility with `ρ` and conjugacy under
+  changing frames. The linear part of `h_g` gives the tangent action.
+- Recover the affine model of §§1.1–1.2 with `B=U=V`, `Γ=Λ` and `ρ=id`.
+
+*Needs:* §§1.1–1.2. Mathlib `ChartedSpace`, `Pregroupoid`, `StructureGroupoid`,
+`AffineEquiv`, covering spaces and fundamental groupoids. Tau Ceti
+`IsIntegralLattice.extend` and `realCharacter_comp`.
+
+### 1.6 Face gluings and tangent cones
+
+Fix nonempty closed rational-normal polyhedra `σ`, each spanning its own real
+affine space `A_σ` with translation space `V_σ` and full tangent lattice `Λ_σ`.
+Allow unbounded cells and lineality. Include all nonempty faces. Give coherent
+affine face embeddings identifying the source lattice with the intersection of
+the target lattice and the direction space of the image. Form the quotient `B`
+by these maps with the gluing topology. Assume it is Hausdorff, the closed cells
+embed, their family is locally finite and each pair meets in a common face or
+is disjoint. No common ambient embedding is required.
+
+For the base construction require purity of dimension `d` and one or two maximal
+cells at every facet. The one-sided facets form `∂B`. Fix `Δ` as in §1.5.
+For each oriented pair `σ→σ'` across an interior facet `τ` and each connected
+component `F` of `relint(τ)∖Δ`, supply an isomorphism `T_F:Λ_σ≃Λ_σ'`. For the
+two face embeddings `j,j'` require `T_F Dj=Dj'` on `Λ_τ`. On the rank-one
+quotients by the facet lattices require the induced map to send the primitive
+inward class of `σ` to the negative of that of `σ'`. Reversal gives the inverse.
+Exterior facets have no crossing maps.
+
+Construct and prove the following.
+
+- *facetExtension*. For `p∈F` the map
+  `g_F(y)=j'(p)+(T_F)_ℝ(y−j(p))` is independent of `p` and is the unique
+  affine extension with this linear part and the prescribed face identification.
+  It places the two half-neighborhoods on opposite sides. Prove the converse
+  for a chart affine on each side. Translations in §1.1 are real. For the
+  integral-point version fix lattice torsors of points in the affine spaces and
+  require the face maps and extensions to preserve them.
+- *tangentStar*. For `x∈B` write `x_σ` for its representative in a cell through
+  it. Prove that `C_{x,σ}={v | x_σ+tv∈σ for all sufficiently small t>0}` is
+  cut out by the active inequalities, agrees in translated coordinates with
+  Mathlib's `posTangentConeAt`, and coincides with `σ−x_σ` near zero.
+  Identify face cones by the differentials of the face embeddings. Glue them
+  to `C_x B` and prove that its germ at zero is homeomorphic to the germ of
+  `B` at `x`, respecting every incident cell. Use local finiteness to discard
+  nonincident cells and shrink simultaneously on the finite closed cover.
+- At `x∈B₀` form the finite graph `G_x` of incident maximal cells joined by
+  the interior facets containing `x`. Prove each edge has a unique nearby
+  component `F` with `x∈closure(F)` by closedness of `Δ` and local convexity
+  within the facet. Prove separately that the GHS `S₂` condition implies
+  connectivity. For each cell `ω` of codimension at least two and `x∈relint(ω)`
+  it gives a basis of open neighborhoods `W` with `W∖ω` connected. Induct on
+  codimension. In a sufficiently small star, cells meeting off `ω` belong to
+  the same graph component by induction at their common coface. Distinct
+  components would partition `W∖ω` into disjoint nonempty relatively closed sets.
+
+The gluing hypotheses and the use of components follow GHS Construction 1.1.
+The prescribed `Δ` allows regular points on lower-dimensional cells as in GHS
+Examples 1.3 and GS-F Definitions 1.1–1.2.
+
+*Needs:* §1.1, §1.5. Mathlib `AffineEquiv`, `posTangentConeAt`, quotient topology
+and finite closed covers.
+
+**Checks.** In `[0,1]` the tangent cone at zero is `ℝ_{≥0}` and the recession
+cone is `{0}`. An identification fixing the face but matching the two inward
+classes folds two half-spaces onto the same side.
+
+### 1.7 Reconstruction and subdivision of the affine structure
+
+Fix the gluing and maps of §1.6. A chart is *cell-compatible* if, after shrinking
+at any point, its restriction to each incident maximal cell is the restriction
+of an ambient integral-affine equivalence. With such restrictions `a_σ,a_σ'`
+it induces the linear part of `a_σ'⁻¹ a_σ` across a facet.
+
+**Reconstruction theorem.** A cell-compatible atlas of §1.5 inducing the given
+maps exists exactly when the following tests pass at every `x∈B₀`.
+
+1. `G_x` is connected and every closed walk in it has ordered product of the `T_F`
+   equal to the identity. Fix a frame on one cell. Propagate lattice frames
+   with real extensions `A_σ:V_σ≃V` by `A_σ' (T_F)_ℝ=A_σ`. Prove path
+   independence by checking the edges outside a spanning tree.
+2. For every pair of incident maximal cells and vectors in their cones,
+   `A_σ v=A_σ' v'` **iff** the vectors represent the same point of `C_x B`.
+   Check both agreement on the entire common face cone and absence of further
+   intersections, including for cells meeting only in higher codimension.
+3. The union of the developed cones is `V` at an interior point. At a boundary
+   point it is a full-dimensional closed convex polyhedral cone with frontier
+   exactly the image of the exterior face cones. At the relative interior of
+   an exterior facet it is a half-space.
+
+Only walks in the star of a regular point enter the test. A loop in `U`
+around `Δ` can have nontrivial holonomy. Prove independence of the initial
+frame and constancy of the tests on each connected component of `relint(ω)∖Δ`
+for every cell `ω`. At the relative interiors of maximal cells and facets the
+tests follow from §1.6 alone. In particular, if `Δ` contains the entire
+`(d−2)`-skeleton, the facet data suffice.
+
+For `x∈relint(ω)∖Δ` prove that the frames identify the directions of `ω`
+by the given face maps. Each incident cone is invariant by translation along
+this common subspace. Deduce that tests 2 and 3 can be checked in the quotient
+by it. Test 1 still concerns the full lattice.
+
+- **Necessity.** In a chart choose interior points of any two maximal pieces
+  in a sufficiently small convex neighborhood of the chart center. Join
+  generic such points by a segment in the interior avoiding faces of
+  codimension at least two. This proves connectivity. The chart derivatives
+  telescope along walks. Its injectivity and image give the other tests by
+  restricting to short rays.
+- **Sufficiency.** Develop each piece by `y↦A_σ(y−x_σ)`. The induced continuous
+  bijection on the glued cones is closed since each restriction is a closed
+  embedding and there are finitely many cones. Apply *tangentStar* to get a chart.
+  For the integral-point version choose a torsor identification on the
+  reference cell and add back the coordinates of `x` in that frame. Prove
+  preservation of integral points by propagation along the maps `g_F`.
+- **Uniqueness and inverse construction.** Compare two charts at any point
+  of overlap. Their ambient restrictions satisfy `a_σ' g_F=a_σ` and
+  `b_σ' g_F=b_σ`. Thus `b_σ a_σ⁻¹` is constant across the connected graph
+  there. Prove compatibility of all constructed charts and uniqueness up to
+  the same maximal atlas on `U` and compatible boundary germs. Conversely,
+  show that the induced maps are locally constant along the regular facet,
+  hence constant on `F`. Prove the two constructions inverse with the cells
+  and `Δ` fixed. Identify tangent transport across each facet with `T_F`.
+- **Subdivision.** For any locally finite face-to-face subdivision with
+  inherited coordinates, unchanged `B,Δ,∂B`, identity maps inside parents
+  and restricted maps on old interfaces, prove equivalence of the local tests
+  and equality of the resulting structures. At each point prove connectivity
+  of the incident maximal children inside each parent by a generic segment in
+  its tangent cone. Prove that their cones cover the parent cone and each
+  old facet germ is covered by its pieces. Thus child frames descend uniquely
+  within each parent and satisfy every old interface equation. In the other
+  direction restrict parent frames. Prove compatibility with iterated subdivision.
+  Transfer integral-point structures on the maximal cells without requiring
+  new vertices to be integral.
+
+*Needs:* §§1.1–1.2, §§1.5–1.6. Mathlib `StructureGroupoid.maximalAtlas`
+and closed embeddings.
+
+**Checks.** Develop four copies of the standard quadrant cyclically, matching
+successive boundary rays by quarter-turns. They give a chart at the center.
+Eight copies turn twice, with identity loop product and full image, but the
+first and fifth interiors coincide. Removing the center admits both atlases.
+Subdividing a single affine space with the inherited maps recovers its atlas.
+
+### 1.8 Coefficient diagrams and incoming data
 
 A *BasedCoefficientDiagram* is §0.7's tower `C:ℕᵒᵖ⥤Cat`, `F:∫C⥤𝒱`, `j:L⇒C`,
 with truncation-compatible cell objects, facet spans and overlap diagrams. Overlaps
@@ -840,18 +1028,22 @@ are generated by restrictions from cell/facet objects and commuting chart
 comparisons; these intertwine actions and preserve §0.8 lifts. Every other object
 is reached by restrictions. Quotients and localizations may occur outside facet
 spans. Cooriented *slab faces* carry §0.8 correspondences; other
-base facets carry chart identifications. Supply coefficient monoids, ideals and
+interior base facets carry chart identifications. Supply coefficient monoids, ideals and
 orders where needed, their comparison maps, and `ρ_u:Γ_u→Λ_u` for each cell.
 
 An *ordinary wall* in a cell is a §1.2 support with nonzero integral normal and
 a *label* in the automorphism group of an object of `L` sent by `j` to that cell's
 coefficient object. It is *active* at order `k` if its label is nonidentity there.
-Choose compatible locally finite refinements adapted to facets and active walls,
-with a closed codimension-at-least-two cell union `Σ_k` containing `Δ`, wall
-boundaries and all joints. The *regular locus* `B∖Σ_k` has open top-dimensional
-*chambers* and codimension-one crossing *faces*.
+At each order choose a locally finite stratification adapted to the base facets
+and active walls. Let `Σ_k` be a closed polyhedral set of codimension at least
+two containing `Δ`, wall boundaries and joints, including strata where several
+exterior facets meet. Use compatible stratifications under truncation. Write
+`U_k=U∖Σ_k` for the interior regular locus and `B_k^reg=B₀∖Σ_k` for the domain
+including regular exterior facets. The strata of `U_k` are open top-dimensional
+*chambers* and codimension-one crossing *faces*. Purely auxiliary cuts do not
+enlarge `Σ_k`. They subdivide presentations of these strata.
 
-Let `J_k` be generated by chamber and face objects, incidences `b→u,b→v`, and
+On `U_k` let `J_k` be generated by chambers, faces, incidences `b→u,b→v` and
 the overlap diagrams with their objects identified and relations imposed.
 The functor `r_k:J_k→C_k` uses the supplied incidences and overlap maps. At an
 ordinary wall labelled `g`, its face object maps to the cell object, the positive
@@ -859,9 +1051,16 @@ incidence to `id`, and the negative incidence to `j(g)`; artificial faces use
 identities. Subdivision keeps restriction objects or copies them for each piece,
 joining copies by isomorphisms sent to identities and commuting with copied arrows.
 Atlas refinement restricts the overlap diagrams. The *regular coefficient tower*
-is `r_k⋙F_k`; its sections are matching families.
+is `r_k⋙F_k` and its sections are matching families.
 
-The *velocity* of a degree `γ` is `−ρ(γ)`. Each oriented face, with normal `ν` and
+For sections on `B_k^reg` enlarge this diagram by §0.8's single arrows
+`r_e:N_e^∂→M_{u(e)}` at the exterior incidences and supply compatible overlap
+and truncation maps. Use the incident cell's lattice and induced face lattice.
+An exterior incidence has no transfer, opposite chamber or wall label.
+The two diagrams agree when there is no exterior boundary. See GHS (2.15)–(2.20)
+for boundary coefficient rings.
+
+The *velocity* of a degree `γ` is `−ρ(γ)`. Each oriented crossing face, with normal `ν` and
 source chamber `u`, admits every degree whose velocity is transverse to the face and
 points into it from `u`: these degrees lie in `I_{u,b}`. Each nonzero outgoing
 component `η` of a crossing from degree `γ` obeys the normal-velocity condition
@@ -870,44 +1069,48 @@ actions satisfy it. A degree `γ` of `u` is *tangential* to a face with normal `
 when `ν(ρ_u(γ))=0`.
 
 An *incoming source specification* `s` gives an `R`-module `E_s` and records
-`(C_e,γ_e,α_e)`: `C_e` is embedded by `dev` as an unbounded rational-normal
-polyhedron in a lifted chart `u(e)`, `ρ(γ_e)∈rec(dev(C_e))`, and
-`α_e:E_s→M_{u(e),γ_e}` is linear and truncation-compatible. Chart, deck and common
-unbounded-facet identifications transport geometry and coefficients together;
-facet identifications require equal transported velocities and a common lift of
+`(C_e,γ_e,α_e)`. In the coordinates of a source cell `u(e)`, take an unbounded
+closed rational-normal polyhedron `C_e` in that cell, a degree `γ_e` with
+`i(ρ(γ_e))∈rec(C_e)`, and a truncation-compatible linear map
+`α_e:E_s→M_{u(e),γ_e}`. Keep the closed support in `B`. Specify lifts of the
+simply connected regular chart pieces used by tails to `Ũ` with developing
+coordinates agreeing with cell coordinates up to an integral-affine map.
+Points of `Δ` in the closure need no lift. Chart, deck and common unbounded-facet
+identifications transport geometry and coefficients together. Facet
+identifications require equal transported velocities and a common lift of
 the maps `α_e`. Subdivision retains the sets `C_e` and their data.
 
 An *IncomingDatum* is `(s,a)`, `a∈E_s`. An *IncomingTail* is a germ at `t→−∞` of
-an affine half-line eventually in some `C_e`, with nonzero coefficient `α_e(a)`
+an affine half-line eventually in the regular interior `U` and in some `C_e`, with nonzero coefficient `α_e(a)`
 and velocity `−ρ(γ_e)≠0`, modulo eventual agreement under those identifications.
-For one chart and `a∈A_p`, all affine tails of velocity `−ρ(p)` and coefficient `a`
+For the full affine space and `a∈A_p`, all affine tails of velocity `−ρ(p)` and coefficient `a`
 are allowed. Truncation deletes zero coefficients. The *IncomingTypeDatum* records
 `e`, degree, coefficient and chart/face/deck labels modulo the identifications;
 positions belong to the tail. A *ConstantIncomingSection* is a homogeneous matching
 family of the regular coefficient tower with zero spatial velocity.
 
 Construct and prove the following.
-- *integralAffineGroupoid*: the `Pregroupoid` axioms and its `StructureGroupoid`.
-  Each member extends uniquely to a global *IntegralAffineEquiv* on each nonempty
-  connected domain component, with linear part `IsIntegralLattice.extend` of the
-  lattice map. Global self-equivalences form a group surjecting onto lattice
-  automorphisms with translation kernel; they preserve rational-normal polyhedra,
-  complexes and admissible paths.
 - Restriction, pullback along integral-affine open embeddings, and common atlas and
   polyhedral refinements act functorially on exponent systems and
   *BasedCoefficientDiagram*s. For a finer choice of refinements at order `k`, with
   index category `J'_k`, let `p:J'_k→J_k` send each chamber and face to the chamber
   or face of `J_k` containing it and each copied object to its original. Prove that
-  when the facet spans are jointly injective, the map of matching families induced
-  by the §0.7 span `J_k←p−J'_k−id→J'_k` is an isomorphism: faces with identity
-  correspondences determine the values on chambers,
-  joint injectivity determines the values on faces, and restrictions determine the
-  remaining values. A wall that is active at order `k+1` but not at order `k` has, at
-  order `k`, the graph correspondence of the identity. These
-  isomorphisms give the hypothesis of §0.7's fiberwise limit theorem for the regular
-  coefficient tower. Compact-path
-  data admit a finite common refinement with cutoff bounded by the maximum local
-  modulus; cofinal reindexing compares the local towers.
+  when the interior spans are jointly injective and exterior maps injective,
+  the map of matching families induced by the §0.7 span `J_k←p−J'_k−id→J'_k`
+  is an isomorphism on both diagrams, using the corresponding enlarged index
+  categories for the boundary version. Identity correspondences identify
+  chamber values across artificial faces,
+  joint injectivity determines the values on interior faces, exterior injections
+  determine the boundary values, and restrictions determine the remaining values.
+  Require the subdivision to cover each old stratum by its pieces with all
+  incidences and overlap equations represented. Prove connectivity through
+  artificial facets inside each subdivided chamber by following a compact
+  generic polygonal path between two pieces. A wall active only at the
+  higher of two consecutive orders has the identity graph at the lower order.
+  Use these isomorphisms in §0.7's fiberwise limit theorem for the regular
+  coefficient tower. Compact-path data admit a finite common refinement with
+  cutoff bounded by the maximum local modulus. Compare the local towers by
+  cofinal reindexing.
 - *incomingTailTransport*: the map from *IncomingTail*s to *IncomingTypeDatum*s respects
   restriction of representatives and chart, face and deck identifications.
   Transport commutes with restriction, refinement, coefficient maps, truncation
@@ -915,9 +1118,11 @@ Construct and prove the following.
   lift and the incoming datum; a fixed endpoint lift determines the path lift.
 - The one-chart case `Γ=Λ`, `ρ=id` recovers §§1.1–1.4.
 
-*Needs:* §§0.7–0.8, 1.1–1.3; `ChartedSpace`, `Pregroupoid`, `StructureGroupoid`,
-`AffineEquiv`, `IsIntegralLattice.extend`, `realCharacter_comp`, covering spaces and
-local systems.
+*Needs:* §§0.7–0.8, §§1.1–1.3, §1.5.
+
+**Checks.** Take `B={y≥0}` with one chamber and no walls. Then `U_k={y>0}`
+and `B_k^reg=B` for `Δ=Σ_k=∅`. With the exterior map of §0.8 the interior section
+`y⁻¹` has no extension to `B_k^reg`.
 
 ### Examples
 
@@ -931,7 +1136,7 @@ local systems.
   `y`), `w₃` and `w₄`, cooriented by `dy`, `dx`, `dy` and `dx`. A small counterclockwise loop
   around the joint `0`, starting in the first quadrant, has crossing word `w₁⁻¹w₄⁻¹w₃w₂`.
 - `ℝ^d` with `Δ=∅` and the single identity chart is an *IntegralAffinePolyhedralBase*, and its
-  regular coefficient tower is the one-chart case of §1.5.
+  regular coefficient tower is the one-chart case of §1.8.
 
 ### Dependencies
 
@@ -939,7 +1144,7 @@ Mathlib: pointed cones, their duals and faces, exposed sets, intrinsic interiors
 affine equivalences, free groups and normal closures, paths and homotopies, Baire spaces, charted
 spaces and structure groupoids, sheaves on spaces. Tau Ceti: integral lattices with their
 extension maps, lattice-rational cones, fans and their subdivisions, convex polyhedra, and the
-faces of finitely generated cones. Layer 0 enters only §1.5, through §§0.7–0.8.
+faces of finitely generated cones. Layer 0 enters only §1.8, through §§0.7–0.8.
 
 ## Layer 2: general scattering diagrams
 
@@ -991,7 +1196,7 @@ For groupoid coefficients, construct and prove the following.
   `(1,1)→(−1,1)→(−1,−1)→(1,−1)→(1,1)` crosses `b,a,b⁻¹,a⁻¹`, with product
   `a⁻¹b⁻¹ab≠1`, so the diagram is not consistent; with commuting labels it would be.
 
-*Needs:* §§0.7, 1.1–1.2, 1.5; `Group`, `FreeGroup`, groupoids and functors.
+*Needs:* §§0.7, 1.1–1.2, 1.5, 1.8; `Group`, `FreeGroup`, groupoids and functors.
 
 ### 2.2 Graded KS complexes and completed diagrams
 
@@ -1110,7 +1315,7 @@ Construct and prove the following.
 
 Layers 0 and 1: positive degree data, BCH and completed groups, completed maps and changes of
 degree (§§0.1–0.5, 0.7), conical complexes, crossing words and the countable perturbation lemma
-(§§1.1–1.2), and integral-affine bases for groupoid coefficients (§1.5). Mathlib: free groups,
+(§§1.1–1.2), and integral-affine bases for groupoid coefficients (§§1.5 and 1.8). Mathlib: free groups,
 `Finset.noncommProd`, Lie centers; Tau Ceti: integral lattices.
 
 ## Layer 3: directed scattering and completion
@@ -1601,7 +1806,7 @@ Construct and prove the following.
   image `t^a y⁻ᵃ Σ_{j=0}^a binom(a,j)w^{b+j}`; its components are the `a+1` terms of
   `(1+w)^a`, not the single term `t^a y^{-a} w^b` a lift ignoring `q` would give.
 
-*Needs:* §§0.3, 0.6–0.8, 1.5, 4.1–4.3; `GradedAlgebra`, `Units`, localization,
+*Needs:* §§0.3, 0.6–0.8, 1.5, 1.8, 4.1–4.3; `GradedAlgebra`, `Units`, localization,
 polynomial and Laurent polynomial algebras.
 
 ### Examples
@@ -1618,7 +1823,7 @@ polynomial and Laurent polynomial algebras.
 
 ### Dependencies
 
-Layers 0–3, and §1.5 for the face algebras of §4.4. Mathlib: monoid algebras and their
+Layers 0–3, and §1.8 for the face algebras of §4.4. Mathlib: monoid algebras and their
 multiplicative form, power series and their rescaling, Laurent polynomials, rational functions,
 graded algebras, derivations and localization. Tau Ceti: twisted monoid algebras of factor sets.
 
@@ -1660,23 +1865,30 @@ Construct and prove the following.
 
 ### 5.2 Decorated broken lines
 
-Use §1.5's base and incoming datum `(s,a)`, with the chamber modules `M_u` and the
+Use §1.5's base and §1.8's incoming datum `(s,a)`, with the chamber modules `M_u` and the
 face correspondences of its regular coefficient tower over a semiring. Fix an order
 `k` and an endpoint `Q` in a chamber.
 
 A *BrokenLine* (MAN Definition 2.10 and Proposition 2.13; GHKK Definitions 3.1–3.3 and
-Proposition 3.4; GHS Definitions 3.1–3.3) is a proper continuous path `β:(−∞,0]→B₀` ending at `Q`, with
+Proposition 3.4; GHS Definitions 3.1–3.3) is a proper continuous path `β:(−∞,0]→U_k` ending at `Q`, with
 finitely many strictly increasing crossing times below `0` and nonzero homogeneous decorations
 `a_i∈M_{u_i,k,p_i}` giving velocity `−ρ(p_i)` in affine coordinates. Its first segment
 is an *IncomingTail* admitted by `(s,a)`. Record every encounter with an active
-ordinary wall or a slab face (§1.5); open segments miss these supports, crossings are
+ordinary wall or a slab face (§1.8); open segments miss these supports, crossings are
 transverse to every active normal encountered, and paths avoid `Σ_k`.
 The next decoration is an entire nonzero component
 `pr_{v,η}(λ_{v,b}L_{u,b,p_i}(a_i))` of the §0.8 transfer. Ordinary walls use the
-graph correspondence of the signed action. Use §1.5's admissibility and normal-velocity
+graph correspondence of the signed action. Use §1.8's admissibility and normal-velocity
 conditions. Affine and slab instances specialize this definition and its evaluation maps.
 *Artificial subdivisions* insert or delete breakpoints away from encounters, preserving
-degree and decoration under chart identifications; they define the same line.
+degree and decoration under chart identifications. They define the same line.
+An auxiliary cut along a path requires no crossing. Keep the original tail
+record even when the path meets infinitely many auxiliary cuts.
+
+For an exterior endpoint `Q∈B_k^reg∩∂B` define a separate terminal path into
+`B_k^reg` with the same rules for `t<0`, ending transversely from the incident
+chamber. Record its last chamber decoration. Test boundary regularity on
+the sum of chamber values as in §5.4. No exterior crossing is performed.
 
 A *DecoratedType* records *IncomingTypeDatum*, chamber/face itinerary, degrees and
 chart/deck labels modulo coordinate identifications and artificial subdivisions.
@@ -1718,7 +1930,7 @@ Construct and prove the following.
   both with velocity `−1`; the label `θ⁻¹`, which the opposite crossing rule would apply, gives
   `x` and `−tx`.
 
-*Needs:* §§0.8, 1.1–1.3, 1.5, 3.2 and 5.1.
+*Needs:* §§0.8, 1.1–1.3, 1.5, 1.8, 3.2 and 5.1.
 
 ### 5.3 Endpoint evaluation, closed families and general position
 
@@ -1728,7 +1940,12 @@ Fix `(s,a,k)` on §1.5's base. The bounded-itinerary construction uses, near eac
 regular endpoint, finitely many lifted polyhedral cells, face presentations and
 incoming records, with affine transitions extending to their closures in `B`.
 Every contributing path, including its incoming tail, must have a representative
-there with at most `L` encounters, counting changes of cell or chart.
+there with at most `L` encounters, counting necessary cell and chart changes
+in this fixed presentation. Include finite polyhedral tests for avoidance of
+`Σ_k` and for membership in `U` along every segment and the whole tail.
+Use the original records under auxiliary cuts. To replace the records, require
+a finite presentation of the new tails with the same germs and transported
+weights, and a uniform itinerary bound for that presentation.
 
 For a fixed itinerary, reconstruct backwards from `X(Q)=Q`: intersection with
 `m=c` has parameter `τ=(c−m(X(Q)))/m(i(ρ(q)))` when the denominator is nonzero.
@@ -1738,8 +1955,9 @@ domain*. A *FiniteClosedTypeFamily* consists locally of finitely many complete
 interiors of closed polyhedra. The endpoint maps extend to closed affine embeddings,
 proper over compact endpoint sets. Weights and discrete labels are constant on each
 branch; at its boundary encounters converge in `B`, with finite crossing times and
-the prescribed tail identifications. Zero-length segments and encounters with `Σ_k`
-are retained as degenerations.
+the prescribed tail identifications. Retain zero-length segments and contacts
+with `Σ_k` or `∂B` in the closed family in `B`. A limit gives an ordinary
+or exterior-terminal path only if it meets the corresponding conditions of §5.2.
 
 Construct and prove the following.
 
@@ -1747,9 +1965,12 @@ Construct and prove the following.
   choices and nonzero transfer components to depth `L`. Backward reconstruction and
   §1.3 construct *BrokenLineFamily*, satisfying *IsFiniteBranch*, and its closed
   family. Prove exhaustivity, uniqueness for fixed endpoint and type, and independence under
-  subdivision. Codimension-one boundary events are terminal crossings, collapsed
-  segments, joint/singular encounters and incoming-record identifications, including
-  tangential source faces; all remaining degenerations have codimension at least two.
+  subdivision with the preceding hypotheses. Include terminal crossings,
+  collapsed segments, joint or singular encounters, contacts with the exterior
+  and incoming-record identifications (including tangential source faces) in
+  the codimension-one analysis. Account for all facets of the validity domains,
+  including coincident events, and prove that the residual strata have
+  codimension at least two.
 - *filtrationEncounterBound*: let component transfers preserve
   `F^0M=M ⊇ ⋯ ⊇ F^rM=0` in each chamber.
   Mark steps that raise filtration, and suppose each intervening block has at most
@@ -1796,10 +2017,13 @@ Construct and prove the following.
 
 - For active walls `{x=0}`, `{y=0}`, `ρ=id` and incoming degree `p=(−1,−1)`, the diagonal
   `{x=y>0}` lies in an open chamber and in `Δ(a,k)` by joint incidence.
+- Cut the empty plane along `x=n` for all `n∈ℤ`. The tail `t↦(−t,0)` meets
+  infinitely many cuts and lies eventually in no single strip. Its original
+  one-chart record and weight are unchanged.
 - The arrangements `{x=1/(j+1)}` in `ℝ` have common generic point `0`, but no
   neighborhood of `0` is generic for all of them.
 
-*Needs:* §§0.3, 0.8, 1.2–1.3, 1.5, 4.4 and 5.2.
+*Needs:* §§0.3, 0.8, 1.2–1.3, 1.5, 1.8, 4.4 and 5.2.
 
 ### 5.4 Local resolutions and gluing of sections
 
@@ -1857,22 +2081,32 @@ Construct and prove the following.
   of outgoing components is `λ_v L_{u,γ}(a)`, with source image `a`.
   Component expansion supplies the terminal common lift and the identities across
   singular-degeneration strata: the component maps in chamber coordinates agree
-  across face presentations. Tangential inputs use §1.5's common source lifts.
+  across face presentations. Tangential inputs use §1.8's common source lifts.
   This constructs the certificate for graph and slab correspondences alike.
 - *finiteSum_matchingFamily* (GHS Proposition 3.16 and Theorem 3.19; CPS Lemmas 4.7 and 4.9):
   on a locally finite polyhedral stratification of
-  §1.5's chambers, finite sums of linear maps `H→M_u` agreeing across interior
-  facets and admitting common face lifts extend uniquely to a matching family when
-  the spans are jointly injective. Prove compatibility with overlaps, coefficient
+  §1.8's chambers, finite sums of linear maps `H→M_u` agreeing across interior
+  facets and admitting common interior face lifts extend uniquely on `U_k`
+  when the spans are jointly injective and the recovered values satisfy the
+  overlap equations. Prove compatibility with overlaps, coefficient
   maps, refinement and regrouping.
 - *globalThetaSection*: apply *finiteSum_matchingFamily* to *weightedEvaluation*
   using a closed family and its certificate, with `H=R` and `1` sent to each
   branch weight. This gives the unique matching family `ϑ_{s,a,≤k}` extending
   generic values. *globalTheta_transport* gives *coefficientPathTransport* along
-  ordinary paths and `ϑ_u=λ_u(ϑ_b)`, `ϑ_v=λ_v(ϑ_b)` at faces.
+  ordinary paths and `ϑ_u=λ_u(ϑ_b)`, `ϑ_v=λ_v(ϑ_b)` at interior faces.
+- *boundaryThetaExtension*. For §1.8's enlarged diagram, prove that the
+  interior section extends to `B_k^reg` exactly when each adjacent chamber sum
+  belongs to `range(r_e)` and the recovered exterior values satisfy the extra
+  overlap equations. The extension is unique. Prove naturality for commuting
+  boundary squares and compatibility with truncation. For a Laurent polynomial
+  chamber and polynomial normal variable as in §0.8, prove the criterion
+  amounts locally to vanishing of every negative normal coefficient after
+  summation. A claim of extension for a propagation rule must establish this
+  image condition for its sums.
 - Prove linearity by common refinements for finite sets of inputs, and naturality
   under coefficient maps, coordinate changes, weighted refinements and restrictions
-  retaining global histories. Truncation through §1.5's refinement isomorphisms
+  retaining global histories. Truncation through §1.8's refinement isomorphisms
   gives the completed section `ϑ_{s,a}=lim_k ϑ_{s,a,≤k}`.
 - *slabTheta_normalForm*: in the single-face setting with §4.4's span and full
   half-space incoming data, transverse monomials and tangential records with common lifts `z^λ∈N_b`
@@ -1895,7 +2129,7 @@ injectivity at coefficient faces.
   a family constant equal to `a` on both sides is not a section: the facet equation
   is `s(Q⁺)=θ^{-1}·s(Q⁻)` for `Q⁺` on the side `x>0`.
 
-*Needs:* §§0.7–0.8, 1.1–1.2, 1.5, 2.1, 3.2, 4.4 and 5.1–5.3;
+*Needs:* §§0.7–0.8, 1.1–1.2, 1.5, 1.8, 2.1, 3.2, 4.4 and 5.1–5.3;
 `TopCat.Sheaf`, `TopCat.PrelocalPredicate.sheafify`,
 `TopCat.subsheafToTypes`.
 
@@ -2066,6 +2300,8 @@ A *CoefficientIso* over an integral-affine isomorphism of §1.5 bases consists o
 exponent-system isomorphisms commuting with `ρ` and mutually inverse §0.7 diagram
 comparisons after cofinal reindexing. They carry chambers and faces onto corresponding
 supports and preserve §0.8 spans, gradings, admissible lifts and incoming records.
+On bases with boundary require preservation of the one-sided charts, exterior
+incidences and their injections.
 For algebra actions, `ψ(A_q)=A'_{Sq}` and `ψ(x·a)=φ(x)·ψ(a)` give the coefficient
 instance associated to a *DirectedAffineIso*.
 
@@ -2085,25 +2321,27 @@ Construct and prove the following.
   `e_1*` to `{y=0}` with normal `e_2*`. The identity
   `⟨m∘T⁻¹,Tv⟩=⟨m,v⟩` preserves the crossing factor without a determinant sign.
 
-*Needs:* §§0.5, 0.7–0.8, 1.1–1.2, 1.5, 2.1, 3.1–3.2 and 5.1–5.6;
+*Needs:* §§0.5, 0.7–0.8, 1.1–1.2, 1.5, 1.8, 2.1, 3.1–3.2 and 5.1–5.6;
 `AffineEquiv`, `IsIntegralLattice.extend`, `realCharacter_comp`.
 
 ### 6.2 Descent of coefficient diagrams and transport
 
-At each cutoff, a *DescentDatum* on §1.5's `(B,Δ)` consists of, on each chart, §0.7
+At each cutoff, a *DescentDatum* on §1.5's `(B,Δ,∂B)` consists of, on each chart, §0.7
 labels, a coefficient diagram with chosen §0.8 correspondences, and a wall
 presentation. The restriction maps to overlaps may be quotients or localizations. On
 each nonempty overlap component, the restricted data carry §6.1 coordinate
 identifications, label equivalences, and coefficient isomorphisms intertwining the
 actions. These preserve the correspondences and regular loci and satisfy identity,
 cocycle and truncation equations. For comparisons across geometric refinements,
-require jointly injective facet spans. These refinements are compared by §1.5's
-restriction isomorphisms, and changes of cutoff by §0.7's reindexing.
+require jointly injective interior spans and injective exterior maps.
+Compare these refinements by §1.8's restriction isomorphisms and changes of
+cutoff by §0.7's reindexing.
 Local consistency means identity label transport on every contractible admissible
 chart loop.
 
-Use §1.5's regular locus `B∖Σ_k`. The *invertible locus* consists of chambers and
-regular faces whose two maps `λ` are isomorphisms. In the fixed-model case a group `H` acts
+Use §1.8's `B_k^reg` for sections with boundary values. The *invertible locus*
+in `U_k` consists of chambers and regular interior faces whose two maps `λ`
+are isomorphisms. In the fixed-model case a group `H` acts
 compatibly on the tower `G≤k`, with chart-change lifts in `H` and transport group
 `G≤k⋊H`, where `(g,α)(g',α')=(g·α(g'),αα')`.
 
@@ -2113,7 +2351,7 @@ Construct and prove the following.
   composition for maps of descent data. Prove independence, up to canonical
   isomorphism, of path subdivision, overlap refinement and atlas refinement.
 - *descendTransport*: locally consistent transport descends to a functor on the
-  fundamental path groupoid of the invertible locus in `B∖Σ_k`, recovering chart
+  fundamental path groupoid of the invertible locus in `U_k`, recovering chart
   products. Prove concatenation, reversal, basepoint change and holonomy conjugation;
   trivial holonomy gives endpoint independence on each connected component. In the
   fixed-model case the target is `G≤k⋊H`, and a faithful action detects the lift and
@@ -2129,10 +2367,13 @@ Construct and prove the following.
   families and certificates retaining whole global histories by §§5.3–5.4.
   Their bounded-itinerary and component-expansion constructions commute with this
   gluing. With jointly injective face spans, apply *globalThetaSection* to the
-  descended diagram. Prove atlas-refinement, coefficient-map and truncation laws,
+  interior diagram. Prove that the boundary extensions of §5.4 glue on `B_k^reg`
+  when the image and overlap tests hold in each chart and on overlaps. Use
+  uniqueness also to compare the extensions on common domains under truncation.
+  Prove atlas-refinement, coefficient-map and truncation laws,
   and *globalTheta_transport* on the invertible locus.
 
-*Needs:* §§0.7–0.8, 1.5, 2.1, 5.3–5.4 and 6.1;
+*Needs:* §§0.7–0.8, 1.5, 1.8, 2.1, 5.3–5.4 and 6.1;
 `ChartedSpace`, `StructureGroupoid`, `SemidirectProduct`, `TopCat.Sheaf` and §5.4's
 *facetDescent*.
 
@@ -2143,9 +2384,12 @@ affine singularity (GS §2.2). Sources: GS §2.3 and GHS Definition 3.3, Proposi
 Lemma 3.7.
 
 Take `B=ℝ²`, `Δ={(0,0)}`, with left and right chambers `u<0` and `u>0` and the
-slab `u=0`. Chart extensions across the slab have transition the identity on the lower
-overlap and `T(u,v)=(u,v−u)` on the upper overlap, defining the affine structure on
-`B₀`.
+slab `u=0`. Give the left-to-right lattice map on this facet separately
+on its two regular components. It is the identity below the origin and
+`T(u,v)=(u,v−u)` above. By §§1.6–1.7 reconstruct the atlas on `B₀=U`.
+Prove that tangent transport around the loop crossing above from left to
+right and returning below is `T`, so no compatible chart extends across
+the origin. The two closed half-spaces remain the incoming supports.
 The exponent lattice is `Γ=ℤ³`, with
 `ρ(a,b,h)=(a,b)`, and monoid
 `Q={(a,b,h):h≥0, h−a≥0}`. Write
@@ -2235,7 +2479,7 @@ Construct and prove the following.
   three broken lines, with weights `1,1` and `1,2,1`: for `X^d` the heights
   `s_j=1+j/d` are all positive, so every branch crosses the upper part of the slab.
 
-*Needs:* §§0.7–0.8, 1.5, 4.4, 5.2–5.4 and 6.1–6.2;
+*Needs:* §§0.7–0.8, 1.5–1.8, 4.4, 5.2–5.4 and 6.1–6.2;
 `AddMonoidAlgebra`, `Ideal.Quotient.mk`, `Localization.Away`, `MvPolynomial`,
 and `CategoryTheory.Limits.pullback`.
 
@@ -2861,8 +3105,11 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
   [1902.05765v2](https://arxiv.org/abs/1902.05765v2).
 - **GS:** Gross–Siebert, *An Invitation to Toric Degenerations*, §§2.2–2.4,
   [0808.2749v2](https://arxiv.org/abs/0808.2749v2).
+- **GS-F:** Gross–Siebert, *From real affine geometry to complex geometry*,
+  Definitions 1.1–1.2, [math/0703822](https://arxiv.org/abs/math/0703822).
 - **GHS:** Gross–Hacking–Siebert, *Theta functions on varieties with effective
-  anti-canonical class*, §3 and Appendix A,
+  anti-canonical class*, Construction 1.1, Remark 1.2, Examples 1.3,
+  (2.15)–(2.20), §3 and Appendix A,
   [1601.07081v4](https://arxiv.org/abs/1601.07081v4).
 - **GHKK:** Gross–Hacking–Keel–Kontsevich, *Canonical bases for cluster algebras*,
   §§1–3 and Appendices B–C,
