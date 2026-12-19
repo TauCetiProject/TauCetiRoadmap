@@ -1,5 +1,10 @@
 import Mathlib
 import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
+import TauCeti.Algebra.Category.LieModuleCat.Basic
+import TauCeti.Algebra.Lie.UniversalEnveloping.Module
+import TauCeti.Algebra.Lie.UniversalEnveloping.HopfAlgebra
+import TauCeti.Algebra.Lie.UniversalEnveloping.TensorProduct
+import TauCeti.Algebra.Lie.UniversalEnveloping.Dual
 
 /-!
 # Hopf braiding and doubles: native algebraic target signatures
@@ -68,5 +73,14 @@ theorem exists_equiv_rMat_braidedCategory (k H : Type u) [Field k] [Ring H]
           ((LinearMap.toSpanSingleton H M m).restrictScalars k)
           (TensorProduct.comm k H H (r.R : H ⊗[k] H)) := by
   sorry
+
+/-- README 4.1: the all-dimensional native Lie-representation carrier.
+The category equivalence and monoidal packaging are construction targets. -/
+abbrev LieRep (k L : Type u) [Field k] [LieRing L] [LieAlgebra k L] :=
+  TauCeti.LieModuleCat.{u} k L
+
+/-- README 4.1: finite over k, with the same native Lie-module morphisms. -/
+abbrev FiniteLieRep (k L : Type u) [Field k] [LieRing L] [LieAlgebra k L] :=
+  TauCeti.FGLieModuleCat.{u} k L
 
 end TauCetiRoadmap.HopfBraidingAndDoubles
