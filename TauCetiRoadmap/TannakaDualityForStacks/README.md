@@ -81,7 +81,7 @@ Layer 4 is derived Tannaka duality and its algebraization corollaries.
    connective objects, all taken from QuasicoherentSheavesOnPrestacks for the classical prestack
    of `X` (its §2.5) in the classical context of test rings. Cohomological grading is used.
    `Fun^L_⊗(C, D)` is the ∞-category of colimit-preserving symmetric monoidal functors and
-   `Fun^{ex}_⊗` that of exact symmetric monoidal functors between small stable symmetric monoidal
+   `Fun^{ex}_⊗` that of exact symmetric monoidal functors between stable symmetric monoidal
    ∞-categories. The sources work with spectral stacks; every statement here is the case of a
    classical algebraic stack evaluated on ordinary rings (§4.1).
 6. Every theorem names its hypotheses on `X` and on `T`; none is folded into a definition. The
@@ -98,8 +98,10 @@ and is computed on compatible families as `(F ⊗ G)_x = F_x ⊗ G_x` for `x ∈
 `f^*` is a cocontinuous tensor functor for every morphism `f` of algebraic stacks. Prove:
 
 - `QCoh(X)` is closed, with internal Hom the quasi-coherator of the sheaf Hom [HR, Example 3.3].
-- For a morphism `f : X → Y` of algebraic stacks, `f^*` is exact when `f` is flat; its right
-  adjoint `f_*` (SchemeAndStackFoundations §1.22) is lax symmetric monoidal and, for `f`
+- For a morphism `f : X → Y` of algebraic stacks, `f^*` is exact when `f` is flat; it has a right
+  adjoint `f_*`, by the special adjoint functor theorem, `f^*` being cocontinuous on the
+  Grothendieck abelian `QCoh(Y)`, and `f_*` is SchemeAndStackFoundations §1.22's pushforward when
+  `f` is quasi-compact and quasi-separated; `f_*` is lax symmetric monoidal and, for `f`
   quasi-compact and quasi-separated, preserves filtered colimits [HR, Example 3.3].
 - The projection formula `f_*(F ⊗ f^*G) ≅ f_*F ⊗ G` holds for `f` affine and every `G`, and for
   `f` a quasi-compact open immersion when `G` is flat, that is, its pullback along a smooth
@@ -111,16 +113,17 @@ and is computed on compatible families as `(F ⊗ G)_x = F_x ⊗ G_x` for `x ∈
   relative spectrum identifies affine morphisms `X' → X` with `CommMon (QCoh X)ᵒᵖ`.
 
 *Needs:* SchemeAndStackFoundations §§1.18–1.22, 1.33; Mathlib `MonoidalCategory`, `SymmetricCategory`,
-`MonoidalClosed`, `IsGrothendieckAbelian`, `CommMon`; Tau Ceti
+`MonoidalClosed`, `IsGrothendieckAbelian`, `isLeftAdjoint_of_preservesColimits_of_isSeparating`,
+`CommMon`; Tau Ceti
 `TauCeti.AlgebraicGeometry.QuasicoherentSheaf`,
 `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`.
 
 **Checks.**
 
 - For a scheme, the tensor structure is Tau Ceti's on `QuasicoherentSheaf X`.
-- For an affine group scheme `G` flat over a ring `R`, `QCoh(BG)` is the category of `O(G)`-comodules
-  with the tensor product over `R` and diagonal coaction; the regular comodule `O(G)` is `p_*O` for
-  `p : Spec R → BG`, and it is a commutative monoid.
+- For an affine group scheme `G` flat and of finite presentation over a ring `R`, `QCoh(BG)` is the
+  category of `O(G)`-comodules with the tensor product over `R` and diagonal coaction; the regular
+  comodule `O(G)` is `p_*O` for `p : Spec R → BG`, and it is a commutative monoid.
 - For `j : 𝔸²_k ∖ {0} → 𝔸²_k`, `j_*O = O`, and the projection formula for `j` gives
   `j_*(j^*G) ≅ G` for every vector bundle `G` (Hartogs).
 - Flatness of `G` is needed for open immersions: for the same `j`, `F = O` on `𝔸²_k ∖ {0}` and
@@ -209,9 +212,17 @@ categories of representations*, Proposition 2.6(i); this statement also rests on
 - Affine schemes, and `[U/GL_n]` with `U` quasi-affine, have the resolution property.
 - The affine plane with doubled origin does not have the resolution property: its diagonal is not
   affine.
-- For a flat affine group scheme `G` over a Dedekind domain, `BG` has the resolution property:
-  TannakianCategories §1.1 shows that every finitely generated comodule is a quotient of a finite
-  projective one, and every comodule is the union of its finitely generated subcomodules.
+- For a flat affine group scheme `G` of finite presentation over a Dedekind domain, `BG` has the
+  resolution property: TannakianCategories §1.1 shows that every finitely generated comodule is a
+  quotient of a finite projective one, and every comodule is the union of its finitely generated
+  subcomodules.
+- On a quasi-compact quasi-separated scheme the resolution property is that of
+  SchemeAndStackFoundations §5.7, every finitely presented module being a quotient of a finite
+  locally free one: every quasi-coherent sheaf is the filtered colimit of finitely presented ones,
+  hence a quotient of their direct sum, and a finitely presented sheaf that is a quotient of a
+  direct sum is already a quotient of a finite subsum, being of finite type on a quasi-compact
+  scheme. Asking every quasi-coherent sheaf to be a quotient of a single finite locally free sheaf
+  would fail already on `Spec ℤ` for `⊕_ℕ ℤ`.
 
 ### Dependencies
 
@@ -272,7 +283,7 @@ property.
 
 - For `X = Spec ℤ`, `Hom_{c⊗}(Mod_ℤ, QCoh(T))` has exactly one object up to unique isomorphism,
   the functor `M ↦ M ⊗ O_T`, matching the single map `T → Spec ℤ`.
-- The tensor structure is essential: for an abelian variety `A` of dimension `g` over a field, the
+- The tensor structure is essential: for an abelian variety `A` of dimension `g ≥ 1` over a field, the
   Fourier–Mukai transform `D(A) → D(Â)` is a cocontinuous exact equivalence that carries `O_A` to a
   shifted skyscraper `k(0)[−g]`, so it is not symmetric monoidal and is induced by no morphism.
 
@@ -376,8 +387,8 @@ tame complete abelian tensor category [Lurie, Example 5.8].
 
 **Checks.**
 
-- On `BG` for `G` flat affine over a ring `R`, a comodule is flat in `QCoh(BG)` iff its underlying
-  `R`-module is flat.
+- On `BG` for `G` flat affine and of finite presentation over a ring `R`, a comodule is flat in
+  `QCoh(BG)` iff its underlying `R`-module is flat.
 
 ### 2.3 Lurie's Tannaka duality for geometric stacks
 
@@ -547,10 +558,17 @@ change of test rings (QuasicoherentSheavesOnPrestacks §2.4). Prove that the hom
 `D(X)` for a quasi-compact quasi-separated algebraic space is AlgebraicModuliForArithmeticGeometry
 §7.7's `spaceDQCoh X`, with perfect objects matching `spacePerfect X`, and deduce from [Stacks,
 Theorem 75.15.4 (09IY), Proposition 75.16.1 (09M8)] that `D(X)` is compactly generated with compact
-objects the perfect complexes.
+objects the perfect complexes. Prove that `D(X)` is presentable for every quasi-compact
+quasi-separated algebraic stack `X`: the fpqc hypersheafification of `X^♮` is the colimit, in
+hypercomplete fpqc sheaves, of the Čech nerve of a smooth surjection `Spec A → X`, as every point of
+`X` lifts along it after an étale cover, and the terms of that nerve are the classical prestacks of
+quasi-compact quasi-separated algebraic spaces; these have quasi-affine diagonal (§0.3) and an étale surjection from an affine
+scheme [Stacks, Lemma 66.6.3 (03H6)], so QuasicoherentSheavesOnPrestacks §6.2(b) applies to them,
+and `X^♮` satisfies the hypothesis of QuasicoherentSheavesOnPrestacks §3.4(b).
 
-*Needs:* QuasicoherentSheavesOnPrestacks §§2.4–2.5, 5.3, 6.2–6.4; AlgebraicModuliForArithmeticGeometry
-§7.7; EnhancedDerivedSheaves §§E5:abstract.1–2, E5:presentability.1–2.
+*Needs:* §0.3; QuasicoherentSheavesOnPrestacks §§2.4–2.5, 3.4, 5.3, 6.2–6.4;
+AlgebraicModuliForArithmeticGeometry §7.7; EnhancedDerivedSheaves §§E5:abstract.1–E5:abstract.2,
+E5:presentability.1–E5:presentability.2.
 
 **Checks.**
 
@@ -560,18 +578,34 @@ objects the perfect complexes.
 
 ### 4.2 Quasi-affine morphisms and compact localizations
 
-Prove [BHL, Theorem 2.3, Theorem 1.10]: for a quasi-compact and quasi-separated algebraic stack
-`X`, `U ↦ O_U` is a fully faithful symmetric monoidal functor from the opposite of the category of
-quasi-affine `X`-stacks, under fibre product over `X`, to commutative algebras in `D(X)`, and it
-identifies quasi-compact open substacks with the commutative algebras `A` such that `O_X → A` is a
-localization (`A ⊗ A ≃ A`) and `A` is compact as a commutative algebra and bounded above.
+For a quasi-affine morphism `f : U → X` of algebraic stacks with `X` quasi-compact and
+quasi-separated, write `O_U = f_*O_U`, where `f_*` is the right adjoint of `f^*`: `f^*` preserves
+small colimits (QuasicoherentSheavesOnPrestacks §2.3) and `D(U)` and `D(X)` are presentable (§4.1),
+so `f_*` exists by the adjoint functor theorem (EnhancedDerivedSheaves §E3.2), and it is lax
+symmetric monoidal (EnhancedDerivedSheaves §E5:abstract.3), so `O_U` is a commutative algebra in
+`D(X)`. For `f` flat, `f_*` is the pushforward of QuasicoherentSheavesOnPrestacks §5.4(b).
 
-*Needs:* §4.1; QuasicoherentSheavesOnPrestacks §4.2; EnhancedDerivedSheaves §E5:abstract.2.
+Prove [BHL, Theorem 2.3, Theorem 1.10]: for a quasi-compact and quasi-separated algebraic stack
+`X`, `U ↦ O_U` is a fully faithful functor from the opposite of the category of quasi-affine
+`X`-stacks to commutative algebras in `D(X)`, and it identifies quasi-compact open substacks with
+the commutative algebras `A` such that `O_X → A` is a localization (`A ⊗ A ≃ A`) and `A` is
+compact as a commutative algebra and bounded above. Prove that the comparison map
+`O_U ⊗ O_V → O_{U ×_X V}` is an equivalence when `U` and `V` are Tor-independent over `X`, that
+is, `Tor_i^A(B, C) = 0` for all `i > 0` whenever `Spec A → X` is smooth and `Spec B` and `Spec C`
+are affine opens of `U ×_X Spec A` and `V ×_X Spec A`; in particular when `U` or `V` is flat over
+`X`. The sources work with derived fibre products, for which the map is always an equivalence
+[BHL, Lemma 2.4]; Tor-independence makes the classical fibre product the derived one.
+
+*Needs:* §4.1; QuasicoherentSheavesOnPrestacks §§2.3, 5.4; EnhancedDerivedSheaves §§E3.2,
+E5:abstract.2 and E5:abstract.3.
 
 **Checks.**
 
 - For `j : 𝔸² ∖ {0} → 𝔸²`, `j_*O` has infinite-dimensional `H¹` and is nevertheless a compact
   commutative algebra [BHL, §1, paragraph after Theorem 1.10].
+- The classical fibre product is not carried to the tensor product without Tor-independence: for
+  `X = Spec ℤ` and `U = V = Spec 𝔽_p`, `U ×_X V = Spec 𝔽_p` and `O_{U ×_X V} = 𝔽_p` lies in degree
+  0, while `O_U ⊗ O_V = 𝔽_p ⊗ᴸ_ℤ 𝔽_p` has `H^{−1} = Tor_1^ℤ(𝔽_p, 𝔽_p) = 𝔽_p`.
 
 ### 4.3 Geometric stacks: Lurie's derived theorem
 
@@ -592,8 +626,8 @@ faithful with essential image the functors preserving connective objects. Full f
 for every quasi-compact `X` with quasi-affine diagonal, without compact generation [BHL, Remark 3.3
 and proof of Theorem 4.1, citing Lurie, DAG VIII, Proposition 3.3.11].
 Prove [BHL, Corollary 3.14]: for a quasi-compact tame separated Deligne–Mumford stack and any
-prestack `S`, `Hom(S, X) ≃ Fun^L_⊗(D(X), D(S)) ≃ Fun^L_⊗(D(X)^c, Perf(S))` with no condition on the
-functors.
+prestack `S`, `Hom(S, X) ≃ Fun^L_⊗(D(X), D(S)) ≃ Fun^{ex}_⊗(D(X)^c, Perf(S))` with no condition on
+the functors.
 
 *Needs:* §§4.1–4.2; QuasicoherentSheavesOnPrestacks §§8.1–8.2; SchemeAndStackFoundations §1.23;
 EnhancedDerivedSheaves §§E3.3, E5:abstract.5, E5:presentability.1.
@@ -653,7 +687,7 @@ stratifications.
 
 ### Dependencies
 
-Layers 0 and 2; QuasicoherentSheavesOnPrestacks §§2.4–2.5, 4.2, 5.3, 6.2–6.4, 8.1–8.2, 8.4–8.5;
+Layers 0 and 2; QuasicoherentSheavesOnPrestacks §§2.3–2.5, 3.4, 5.3–5.4, 6.2–6.4, 8.1–8.2, 8.4–8.5;
 AlgebraicModuliForArithmeticGeometry §7.7; EnhancedDerivedSheaves Layers E3, E5:abstract and
 E5:presentability.
 
@@ -692,7 +726,8 @@ It does not own:
 - **Quasi-coherent complexes.** QuasicoherentSheavesOnPrestacks owns `QCoh` of prestacks, its
   t-structure, perfect and almost perfect objects and compact generation; AlgebraicModuliForArithmeticGeometry
   §7.7 owns the triangulated `spaceDQCoh` of an algebraic space. This roadmap owns only the
-  comparisons of §4.1.
+  comparisons of §4.1 and its presentability statement for quasi-compact quasi-separated algebraic
+  stacks, which applies QuasicoherentSheavesOnPrestacks' criterion to them.
 - **Not part of this roadmap:** algebraicity of Hom-stacks and Weil restrictions [HR, Theorems
   1.2–1.3], whose proofs add Artin's criterion (AlgebraicModuliForArithmeticGeometry Layer 7) and
   boundedness results to §3.5; Lurie's analytic comparison [Lurie, Theorem 1.1]; the recognition of
@@ -707,6 +742,7 @@ It does not own:
 `CategoryTheory.MonoidalPreadditive`, `CategoryTheory.Functor.Braided`,
 `CategoryTheory.NatTrans.IsMonoidal`, `CategoryTheory.CommMon`, `CategoryTheory.ExactPairing`,
 `CategoryTheory.Abelian`, `CategoryTheory.IsGrothendieckAbelian`,
+`CategoryTheory.isLeftAdjoint_of_preservesColimits_of_isSeparating` (for §0.1),
 `CategoryTheory.Limits.PreservesColimitsOfSize`, `CategoryTheory.Pseudofunctor`,
 `CategoryTheory.GrothendieckTopology`, `CategoryTheory.Sheaf`, `AlgebraicGeometry.Scheme`,
 `CompactSpace`, `QuasiSeparatedSpace`, `RingHom.Etale`, `Module.FaithfullyFlat`;
@@ -746,16 +782,18 @@ space of a point).
 
 ### From QuasicoherentSheavesOnPrestacks
 
-§2.4 (change of test rings), §2.5 (classical prestacks of schemes and stacks in groupoids), §4.2
-(affine pushforward), §5.3 (schemes), §§6.2–6.4 (t-structure, perfect and almost perfect objects),
-§§8.1–8.2, 8.4–8.5 (compact generation, perfect stacks, quotient stacks in characteristic zero,
-non-compactness of `O_{BΓ}`).
+§2.3 (colimit-preserving pullback), §2.4 (change of test rings), §2.5 (classical prestacks of
+schemes and stacks in groupoids), §3.4 (presentability), §5.3 (schemes), §5.4 (pushforward along
+flat morphisms representable by qcqs schemes), §§6.2–6.4 (t-structure and the colimit presentation
+of prestacks with a flat atlas, perfect and almost perfect objects), §§8.1–8.2, 8.4–8.5 (compact
+generation, perfect stacks, quotient stacks in characteristic zero, non-compactness of `O_{BΓ}`).
 
 ### From EnhancedDerivedSheaves
 
-§0.3 (tensor products on ringed sites), §E3.3 (stable colimits and compact generation),
-§§E5:abstract.1–2 and E5:abstract.5 (symmetric monoidal ∞-categories, algebras and modules,
-monadicity), §§E5:presentability.1–2 (Ind-completion, presentable categories).
+§0.3 (tensor products on ringed sites), §E3.2 (the adjoint functor theorem), §E3.3 (stable
+colimits and compact generation), §§E5:abstract.1–E5:abstract.3 and E5:abstract.5 (symmetric
+monoidal ∞-categories, algebras and modules, lax symmetric monoidal right adjoints, monadicity),
+§§E5:presentability.1–E5:presentability.2 (Ind-completion, presentable categories).
 
 ## References
 
