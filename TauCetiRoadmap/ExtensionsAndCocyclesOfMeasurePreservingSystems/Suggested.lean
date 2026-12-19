@@ -89,14 +89,18 @@ structure IsFactorAlgebra {X : Type*} (Γ : Type*) [SMul Γ X] (𝓐 : Measurabl
   preimage_smul : ∀ (g : Γ) (s : Set X), MeasurableSet[𝓐] s →
     ∃ t, MeasurableSet[𝓐] t ∧ (g • ·) ⁻¹' s =ᵐ[μ] t
 
-/-- **Realization of a factor σ-algebra** (README 0.1). -/
+/-- **Realization of a factor σ-algebra** (README 0.1): a factor σ-algebra is, modulo `μ`, the
+σ-algebra of a factor map onto a compact metrizable space with its Borel σ-algebra, on which `Γ`
+acts by homeomorphisms, and the factor map is equivariant at every point. -/
 theorem exists_factorMap_comap_eq {X : Type*} {𝓐 : MeasurableSpace X} [MeasurableSpace X]
     {Γ : Type*} [Group Γ] [Countable Γ] [MulAction Γ X]
     [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
     [SMulInvariantMeasure Γ X μ] (h : IsFactorAlgebra Γ 𝓐 μ) :
     ∃ (Y : Type) (_ : MeasurableSpace Y) (_ : StandardBorelSpace Y) (_ : MulAction Γ Y)
-      (_ : MeasurableConstSMul Γ Y) (ν : Measure Y) (π : X → Y),
-      IsProbabilityMeasure ν ∧ IsFactorMapSMul Γ π μ ν ∧
+      (_ : MeasurableConstSMul Γ Y) (_ : TopologicalSpace Y) (_ : CompactSpace Y)
+      (_ : TopologicalSpace.MetrizableSpace Y) (_ : BorelSpace Y) (_ : ContinuousConstSMul Γ Y)
+      (ν : Measure Y) (π : X → Y),
+      IsProbabilityMeasure ν ∧ IsFactorMapSMul Γ π μ ν ∧ (∀ (g : Γ) (x : X), π (g • x) = g • π x) ∧
         EqModNull (MeasurableSpace.comap π inferInstance) 𝓐 μ :=
   sorry
 
