@@ -319,15 +319,17 @@ Ceti's: `s_i² = 1`, the Coxeter relations and the distant commutation of the `s
 `TauCeti.BrauerAlgebra.of_capCup_mul_of_permToBrauer_swap`); and `s_ie_j = e_js_i` at distance,
 by `TauCeti.BrauerAlgebra.of_permToBrauer_mul_of_capCup_mul_of_permToBrauer_inv`, since `s_i`
 fixes both points of `e_j`. The relations between two cup-caps, `e_ie_j = e_je_i` at distance,
-`e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i` and `e_ie_{i+1}s_i = e_is_{i+1}`, are
-SchurWeyl §9.1. The forms that 1.1 needs follow by algebra in the Brauer algebra. Multiplying
-`s_ie_{i+1}e_i = s_{i+1}e_i` on the right by `e_{i+1}` gives `s_{i+1}e_ie_{i+1} = s_ie_{i+1}`,
-and multiplying `e_ie_{i+1}s_i = e_is_{i+1}` on the left by `e_{i+1}` gives
-`e_{i+1}e_is_{i+1} = e_{i+1}s_i`, so both relations hold for `i ± 1`. Then
-`s_is_{i±1}e_i = s_i² e_{i±1}e_i = e_{i±1}e_i`,
-`e_is_{i±1}e_i = e_is_ie_{i±1}e_i = e_ie_{i±1}e_i = e_i` and
-`e_is_{i±1}s_i = e_ie_{i±1}s_i² = e_ie_{i±1}`. So `g_i ↦ s_i`, `e_i ↦ e_i` respects `Rel` and
-the universal property of 1.1 gives the algebra map. It is surjective by
+`e_ie_{i±1}e_i = e_i` and `s_ie_{i+1}e_i = s_{i+1}e_i`, are SchurWeyl §9.1. The forms that 1.1
+needs follow by algebra in the Brauer algebra. Multiplying `s_ie_{i+1}e_i = s_{i+1}e_i` on the
+right by `e_{i+1}` gives `s_{i+1}e_ie_{i+1} = s_ie_{i+1}`, so `s_ie_{i±1}e_i = s_{i±1}e_i` for
+both signs. Then `s_is_{i±1}e_i = s_i² e_{i±1}e_i = e_{i±1}e_i` and
+`e_is_{i±1}e_i = e_is_ie_{i±1}e_i = e_ie_{i±1}e_i = e_i`. By the same Tau Ceti lemma
+`σe_{a,b}σ⁻¹ = e_{σa,σb}`, `s_ie_{i+1}s_i` and `s_{i+1}e_is_{i+1}` are both the cup-cap on `i`
+and `i + 2`, so `e_ie_{i+1}s_i = e_is_i · s_ie_{i+1}s_i = e_is_{i+1}e_is_{i+1} = e_is_{i+1}`.
+Multiplying this on the left by `e_{i+1}` gives `e_{i+1}e_is_{i+1} = e_{i+1}s_i`, so
+`e_ie_{i±1}s_i = e_is_{i±1}` for both signs, and `e_is_{i±1}s_i = e_ie_{i±1}s_i² = e_ie_{i±1}`.
+So `g_i ↦ s_i`, `e_i ↦ e_i` respects `Rel` and the universal property of 1.1 gives the algebra
+map. It is surjective by
 `TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer` (the permutation diagrams
 and one cup-cap generate, and the permutation diagrams are products of the `s_i`), and both sides
 are free of rank `(2n − 1)!!` (3.3 and `TauCeti.BrauerAlgebra.finrank_eq_doubleFactorial`), so it
@@ -615,38 +617,38 @@ Not in this roadmap:
   `TauCeti.CellularBasis`, `TauCeti.CellularBasis.CellModule`, `TauCeti.CellularBasis.baseChange`;
   `Nat.Partition.Dominates` with the scoped order `TauCeti.DominanceOrder.partitionPartialOrder`.
 
-### From GeometricTopology
+### From TauCetiRoadmap.GeometricTopology
 
 4.2: realized planar diagrams and their regular isotopy. 4.6.1: the regular-isotopy invariant `L`
 of nonempty unoriented diagrams over `LaurentPolynomial (LaurentPolynomial ℤ)` with its skein,
 curl and split-union laws.
 
-### From DiagrammaticCoherence
+### From TauCetiRoadmap.DiagrammaticCoherence
 
 1.1: finite diagrams, realization, gluing. 1.5: Morse words and the closed coupon-free comparison
 with GeometricTopology Layer 4. 6.1: projection-regular isotopy.
 
-### From QuantumEnvelopingAlgebras
+### From TauCetiRoadmap.QuantumEnvelopingAlgebras
 
 1.1–1.2: `U_q(sp₂ₘ)` with its Hopf structure. 3.1, 3.3: the integral form `U_A` and the
 comparison at `v = 1` with the Kostant form. 4.1: the lattices `V_A(λ)`. 5.3: the modified form
 `U̇_A`.
 
-### From QuantumGroupsAtRootsOfUnity
+### From TauCetiRoadmap.QuantumGroupsAtRootsOfUnity
 
 1.1, 1.3–1.5: type-1 modules, Weyl and dual Weyl modules over fields. 2.2: the braiding.
 6.1–6.4: based modules, the canonical basis of `U̇` and base change. 8.1–8.2: tilting modules
 and their closure under tensor products.
 
-### From SchurWeyl
+### From TauCetiRoadmap.RepresentationTheory.SchurWeyl
 
-§9.1: for the adjacent `s_i` and `e_i` of `TauCeti.BrauerAlgebra S δ n`, the relations between two
-cup-caps: `e_ie_j = e_je_i` for `|i − j| ≥ 2`, `e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i`
-and `e_ie_{i+1}s_i = e_is_{i+1}`. §9.3 is cited in the overview, 8.1 and Scope and ownership only to
-mark that the commutant of the group `Sp₂ₘ(K)` over infinite fields is SchurWeyl's; no statement
-of §9.3 is used.
+§9.1: for the adjacent `s_i` and `e_i` of its Brauer algebra `B_n(δ)`, which is
+`TauCeti.BrauerAlgebra S δ n`, the relations between two cup-caps: `e_ie_j = e_je_i` for
+`|i − j| ≥ 2`, `e_ie_{i±1}e_i = e_i` and `s_ie_{i+1}e_i = s_{i+1}e_i`. §9.3 is cited in the
+overview, 8.1 and Scope and ownership only to mark that the commutant of the group `Sp₂ₘ(K)` over
+infinite fields is SchurWeyl's; no statement of §9.3 is used.
 
-### From TypeAHeckeAlgebras
+### From TauCetiRoadmap.TypeAHeckeAlgebras
 
 §1.2: over every commutative ring and unit `q`, Murphy's basis of `TauCeti.TypeAHeckeAlgebra S q n`
 (the basis of Enyang–Goodman's Theorem 4.1) is a cellular basis in the sense of
