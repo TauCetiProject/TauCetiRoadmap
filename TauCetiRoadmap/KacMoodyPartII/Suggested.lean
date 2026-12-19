@@ -20,7 +20,9 @@ Stated here: the Kashiwara embedding `f → U` and the identification of the two
 `(K, q)` (1.2–1.3); the existence and uniqueness of Kashiwara's
 operators on modules in `O_int` (2.1); Kashiwara's derivation `e'ᵢ` on `f` (3.1); the existence and
 uniqueness of the crystal basis of `V(λ)` (3.3); the balanced triple of `V(λ)`, which gives its
-global basis (5.3).
+global basis (5.3); Lusztig's operators, their comparison with Kashiwara's, bases at `v = ∞`,
+based modules, and `V(λ)` as a based module over `ℚ[v, v⁻¹]`, and over `ℤ[v, v⁻¹]` in finite type
+(7.1, 7.4, 7.8).
 
 Not statable at the pins:
 
@@ -43,7 +45,12 @@ Not statable at the pins:
   pins;
 * the comparison with Lusztig's divided-power form (6.4): the integral form `U_A`, its
   specialization at `v = 1` and the map `Φ_λ` of QuantumEnvelopingAlgebras 4.2 are constructions
-  not at the pins.
+  not at the pins;
+* the tensor rule at `v = ∞` (7.2), the quasi-R-matrix `Θ` (7.5), its integrality on based modules
+  (7.6) and the canonical bases of tensor products (7.7): they need the module structure on a
+  tensor product given by the coproduct, as for 2.3, and `Θ` lives in a completion of `U⁻ ⊗ U⁺`;
+* the lowest-weight modules `^ωV(λ)` (7.3–7.4): the automorphism `ω` is defined on generators
+  through a relation check that is itself a theorem.
 -/
 
 noncomputable section
@@ -402,6 +409,39 @@ theorem existsUnique_kashiwaraOperators (hq : q ≠ 0)
     ∃! ef : Module.End K M × Module.End K M, IsKashiwaraOperators D q M i ef.1 ef.2 := by
   sorry
 
+/-! ## Layer 7: Lusztig's operators -/
+
+/-- The characterizing property of **Lusztig's operators** `Ẽᵢ = eT`, `F̃ᵢ = fT` (7.1): for a
+vector `u ∈ M_λ` written `u = Σₙ Fᵢ^(n) uₙ` with `uₙ ∈ M_(λ+nαᵢ)`, `Eᵢuₙ = 0` and `uₙ = 0` unless
+`n ≤ ⟨hᵢ, λ + nαᵢ⟩`, `F̃ᵢ u = Σₙ Fᵢ^(n+1) uₙ` and `Ẽᵢ u = Σ_(n≥1) Fᵢ^(n−1) uₙ`. These are the
+operators of `IsKashiwaraOperators` with Lusztig's `Fᵢ` in place of Kashiwara's `fᵢ = FᵢKᵢ`. -/
+def IsLusztigOperators (i : ι) (eT fT : Module.End K M) : Prop :=
+  ∀ (lam : X) (u : M) (_ : u ∈ weightSpace D q M lam) (us : ℕ →₀ M),
+    (∀ n : ℕ, us n ∈ weightSpace D q M (lam + n • D.root i)) →
+    (∀ n, E D q i • us n = 0) →
+    (∀ n : ℕ, us n ≠ 0 → (n : ℤ) ≤ coweight D i (lam + n • D.root i)) →
+    u = us.sum (fun n w => dividedPower (q ^ D.symmetrizer i) (F D q i) n • w) →
+    fT u = us.sum (fun n w => dividedPower (q ^ D.symmetrizer i) (F D q i) (n + 1) • w) ∧
+    eT u = us.sum (fun n w =>
+      if n = 0 then 0 else dividedPower (q ^ D.symmetrizer i) (F D q i) (n - 1) • w)
+
+/-- **Lusztig's operators exist and are unique** on every integrable module (7.1), over every
+`(K, q)` of the conventions. -/
+theorem existsUnique_lusztigOperators (hq : q ≠ 0)
+    (hfac : ∀ i n, qFactorial (q ^ D.symmetrizer i) n ≠ 0) (hM : IsIntegrable D q M) (i : ι) :
+    ∃! ef : Module.End K M × Module.End K M, IsLusztigOperators D q M i ef.1 ef.2 := by
+  sorry
+
+/-- **Kashiwara's and Lusztig's operators differ by a power of `qᵢ`** (7.1): on `M_λ`,
+`f̃ᵢ = qᵢ^⟨hᵢ,λ⟩ F̃ᵢ` and `ẽᵢ = qᵢ^(−⟨hᵢ,λ⟩−2) Ẽᵢ`, from `fᵢ^(n) = qᵢ^(−n(n−1)) Fᵢ^(n) Kᵢⁿ`. -/
+theorem kashiwaraOperators_eq_lusztigOperators (hq : q ≠ 0)
+    (hfac : ∀ i n, qFactorial (q ^ D.symmetrizer i) n ≠ 0) (hM : IsIntegrable D q M) (i : ι)
+    (eK fK eL fL : Module.End K M) (hK : IsKashiwaraOperators D q M i eK fK)
+    (hL : IsLusztigOperators D q M i eL fL) (lam : X) (u : M) (hu : u ∈ weightSpace D q M lam) :
+    fK u = ((q ^ D.symmetrizer i) ^ coweight D i lam) • fL u ∧
+      eK u = ((q ^ D.symmetrizer i) ^ (-(coweight D i lam + 2))) • eL u := by
+  sorry
+
 end Modules
 
 /-! ## Layer 3: Kashiwara's derivation and the crystal basis of `V(λ)` -/
@@ -517,6 +557,86 @@ theorem isBalancedTriple_irreducible (lam : X) (hlam : IsDominant D lam)
             highestVector D lam} ∧
         (Linf : Set _) = β '' (crystalLattice D lam fT : Set _) ∧
         IsBalancedTriple VQ (crystalLattice D lam fT) Linf := by
+  sorry
+
+/-! ## Layer 7: bases at `v = ∞` and based modules -/
+
+/-- A **basis at `v = ∞`** (7.1) for given Lusztig operators `Ẽᵢ = eT i`, `F̃ᵢ = fT i`: a free
+`A_∞`-lattice `L` spanning `M`, graded by weights and stable under the operators, with a family `B`
+of weight vectors of `L` whose classes form a `ℚ`-basis of `L/v⁻¹L`, on which the operators act by
+`B ∪ {0}` modulo `v⁻¹L`, with `F̃ᵢb ≡ b'` iff `Ẽᵢb' ≡ b`. Membership `x ∈ v⁻¹L` is written
+`v • x ∈ L`. -/
+structure BasisAtInfty (M : Type*) [AddCommGroup M] [Module (U D v) M] [Module (RatFunc ℚ) M]
+    [IsScalarTower (RatFunc ℚ) (U D v) M] (eT fT : ι → Module.End (RatFunc ℚ) M) where
+  L : Submodule Ainf M
+  free : Module.Free Ainf L
+  spans : Submodule.span (RatFunc ℚ) (L : Set M) = ⊤
+  graded : ∀ m ∈ L, ∃ s : Finset X, ∃ ms : X → M,
+    (∀ lam, ms lam ∈ L ∧ ms lam ∈ weightSpace D v M lam) ∧ m = ∑ lam ∈ s, ms lam
+  stable (i : ι) (m : M) : m ∈ L → eT i m ∈ L ∧ fT i m ∈ L
+  B : Set M
+  B_sub : B ⊆ L
+  B_weight : ∀ b ∈ B, ∃ lam, b ∈ weightSpace D v M lam
+  B_spans : ∀ m ∈ L, ∃ c : B →₀ ℚ,
+    v • (m - c.sum (fun b a => (a : RatFunc ℚ) • (b : M))) ∈ L
+  B_independent : ∀ c : B →₀ ℚ, v • c.sum (fun b a => (a : RatFunc ℚ) • (b : M)) ∈ L → c = 0
+  e_B (i : ι) (b : M) : b ∈ B → v • eT i b ∈ L ∨ ∃ b' ∈ B, v • (eT i b - b') ∈ L
+  f_B (i : ι) (b : M) : b ∈ B → v • fT i b ∈ L ∨ ∃ b' ∈ B, v • (fT i b - b') ∈ L
+  f_iff_e (i : ι) (b b' : M) : b ∈ B → b' ∈ B →
+    (v • (fT i b - b') ∈ L ↔ v • (eT i b' - b) ∈ L)
+
+/-- The Laurent polynomials `ℤ[v, v⁻¹]` inside `ℚ(v)`. -/
+def laurentZ : Subring (RatFunc ℚ) := Subring.closure {v, v⁻¹}
+
+/-- A **based module** over `R = 𝕜[v, v⁻¹]` (7.4; Lusztig 1993, 27.1.2, conditions (a)–(d), with
+integrability in place of finite dimension as in Bao–Wang 2016, §2.1), for given Lusztig operators
+`Ẽᵢ = eT i`, `F̃ᵢ = fT i`: on an integrable type-1 weight module `M`, a `ℚ(v)`-basis `B` of weight
+vectors whose `R`-span is stable under every `Eᵢ^(n)` and `Fᵢ^(n)` (equivalently under `U̇_R`,
+whose idempotents act by weight projections), a map `ψ_M` semilinear for `v ↦ v⁻¹`, fixing `B`
+and compatible with Lusztig's `ψ` on the generators, and a basis at `v = ∞` whose lattice is the
+`A_∞`-span of `B` and whose basis is `B`. -/
+structure BasedModule (R : Subring (RatFunc ℚ)) (M : Type*) [AddCommGroup M] [Module (U D v) M]
+    [Module (RatFunc ℚ) M] [IsScalarTower (RatFunc ℚ) (U D v) M]
+    (eT fT : ι → Module.End (RatFunc ℚ) M) where
+  integrable : IsIntegrable D v M
+  B : Set M
+  B_linearIndependent : LinearIndependent (RatFunc ℚ) ((↑) : B → M)
+  B_spans : Submodule.span (RatFunc ℚ) B = ⊤
+  B_weight : ∀ b ∈ B, ∃ lam, b ∈ weightSpace D v M lam
+  stable_E (i : ι) (n : ℕ) (m : M) : m ∈ Submodule.span R B →
+    dividedPower (v ^ D.symmetrizer i) (E D v i) n • m ∈ Submodule.span R B
+  stable_F (i : ι) (n : ℕ) (m : M) : m ∈ Submodule.span R B →
+    dividedPower (v ^ D.symmetrizer i) (F D v i) n • m ∈ Submodule.span R B
+  psi : M →+ M
+  psi_B : ∀ b ∈ B, psi b = b
+  psi_smul : ∀ (c : RatFunc ℚ) (m : M), psi (c • m) = barRat c • psi m
+  psi_E : ∀ (i : ι) (m : M), psi (E D v i • m) = E D v i • psi m
+  psi_F : ∀ (i : ι) (m : M), psi (F D v i • m) = F D v i • psi m
+  psi_K : ∀ (y : Y) (m : M), psi (Ktorus D v y • m) = Ktorus D v (-y) • psi m
+  atInfty : BasisAtInfty D M eT fT
+  atInfty_L : atInfty.L = Submodule.span Ainf B
+  atInfty_B : atInfty.B = B
+
+/-- **`V(λ)` is a based module over `ℚ[v, v⁻¹]`** (7.4) for every symmetrizable datum: its basis is
+`{G(b)⁻u_λ}` (5.6), whose `ℚ[v, v⁻¹]`-span is `U⁻_(A_ℚ)u_λ` (5.2), with `ψ_M = ψ_λ`, and whose
+`A_∞`-span is a basis at `v = ∞` with crystal `B(λ)` (7.1). -/
+theorem exists_basedModule_irreducible (lam : X) (hlam : IsDominant D lam)
+    (eT fT : ι → Module.End (RatFunc ℚ) (IrreducibleIntegrable D v lam))
+    (hop : ∀ i, IsLusztigOperators D v (IrreducibleIntegrable D v lam) i (eT i) (fT i)) :
+    ∃ bm : BasedModule D laurentQ.toSubring (IrreducibleIntegrable D v lam) eT fT,
+      highestVector D lam ∈ bm.B := by
+  sorry
+
+/-- **In finite type `V(λ)` is a based module over `ℤ[v, v⁻¹]`** (7.8): the basis `{G(b)⁻u_λ}` is
+an `A`-basis of `V_A(λ)` (6.3–6.4). Finite type is expressed by the positive definiteness of the
+symmetrized Cartan matrix `(dᵢaᵢⱼ)`. -/
+theorem exists_basedModule_irreducible_finiteType
+    (hfin : (Matrix.of fun i j : ι => ((D.symmetrizer i : ℚ) * D.cartan i j)).PosDef)
+    (lam : X) (hlam : IsDominant D lam)
+    (eT fT : ι → Module.End (RatFunc ℚ) (IrreducibleIntegrable D v lam))
+    (hop : ∀ i, IsLusztigOperators D v (IrreducibleIntegrable D v lam) i (eT i) (fT i)) :
+    ∃ bm : BasedModule D laurentZ (IrreducibleIntegrable D v lam) eT fT,
+      highestVector D lam ∈ bm.B := by
   sorry
 
 end CrystalBasis

@@ -145,7 +145,11 @@ conventions changes all of that roadmap's.
   a stated dependency, two lists record different state for a section, a
   worker key names two sections, an assignable goal is refused, or an items
   file, `goals/DIAGNOSTICS.md` or the state an umbrella's target list carries from the goals is stale;
-  `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
+  it exits 1 when a file is stale or cannot be generated and 3 when every file
+  is as generated and a goal has a problem;
+  `--fix` writes them, and exits 3 when it wrote every file and found a
+  problem (an assignable goal's list is then written without its marker) and 1
+  when it could not write them all; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
   `--changed BASE` lists, for the roadmaps whose files differ from the commit
@@ -231,6 +235,59 @@ nothing new, and no other README is read for a lost id. The `sections` job of
 each pull request that touches a roadmap, fails on a new error, and writes the
 findings to the job summary; it reads only the changed roadmaps and what they
 need, usually a few seconds.
+
+## `check_fingerprint_changes.py`
+
+Checks that a change classifies every section whose fingerprint it alters,
+in a file of `goals/fingerprint-changes/`, one per change, as `editorial`
+(completion carries forward) or `strengthened` (the section is open for
+its new text);
+[`goals/README.md`](../../goals/README.md) gives the format and the rule.
+
+    python3 .github/scripts/check_fingerprint_changes.py --base REV
+
+reads the roadmaps at the commit `REV` and compares each active roadmap whose
+`README.md`, `Suggested.lean` or `metadata.toml` differs, unit by unit, over
+every unit a goal can publish as an item (`gen_goals.assignable_titles`):
+the structural sections and layers `gen_goals.py --changed` compares, and
+each line inside them that an id of a section's shape resolves to, such as
+a numbered item (`Alpha.1.1.1`) or a labelled paragraph, whether or not
+anything cites it, or that a citation or id on a `*Needs:*` line or in a
+`Dependencies` subsection, or a goal root, names by any other id
+(`**aux. Auxiliary bound.**` cited as `Alpha §aux`) at either commit
+(`gen_goals.named_ids`).
+An edit to such an item changes its section's fingerprint too, and both are
+listed. A key that two lines of a README have (`**A.**` and `**Aα.**`,
+`### 1.1` and `- Bound (§1.1): ...`) names each, as `gen_goals.py
+--material` says when it calls the key ambiguous: each line is compared
+with each line one of its ids reaches at `REV`, or else with each line of the
+key that no id pairs (`paired_lines`), and each that
+changes is a transition of its own. A unit whose id is at both commits and whose
+fingerprint differs is classified by an entry of any of those files: a
+`[[section]]` entry with its
+`key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`
+(`bulk_digest`) is of exactly the roadmap's sections that no `[[section]]`
+entry classifies. A new unit needs no entry, and a removed one is
+`check_sections.py`'s to report. For each unclassified section it prints
+`UNCLASSIFIED: path:line: key: fp FROM → TO (parts changed)`, ten per
+roadmap and a count of the rest, then the entries that would classify them
+(a `[[section]]` entry per section for a roadmap with ten or fewer, a
+`[[roadmap]]` entry for each roadmap) and a file name for them. Their kind
+is `"editorial or strengthened"`, which the check refuses, so an entry
+pasted unedited classifies nothing. It fails as well on a malformed entry,
+a file `REV` has that the change edits or removes, an entry of a file the
+change adds that classifies nothing in it, a section classified both ways,
+a file in the directory other than `NAME.toml` and its `README.md`, and a
+goal file the change edits or renames so that it publishes an item from
+another line of the item's key than at `REV` (`moved_items`: a root moved
+from `Aα` to `A`), which would carry the item's mark to another section.
+
+The `sections` job of [`goals.yml`](../workflows/goals.yml) runs it with
+`--base HEAD^1` on GitHub's merge of each pull request that touches a
+roadmap and writes its output to the job summary;
+`test_check_fingerprint_changes.py` runs in the `check` job. It fingerprints
+only the roadmaps whose files differ: about seventeen seconds for a change
+that alters thirteen thousand units of 232 roadmaps (`--base 51d880d50`).
 
 ## `gen_umbrella.py`
 
@@ -628,7 +685,12 @@ reports land all the same. With nothing else to land, the umbrellas go alone
 while the merge queue is empty, or once they were last written a day ago. They
 do not land after every roadmap merge: a move of `main` outside the merge queue
 makes the queue rebuild every candidate, and roadmaps merge many times a day,
-so the umbrellas may lag the roadmaps by up to a day. The
+so the umbrellas on `main` may lag the roadmaps by a day or more. The
+[`publish-lists`](../workflows/publish-lists.yml) workflow keeps them current on the branch `lists`:
+after every push to `main` it commits there `main`'s tree with the umbrellas and the goals' items
+files regenerated (`publish_lists.sh`), and a file `.lists-source` naming the commit of `main`, once
+both generators have written every file and both checks pass on the result (`gen_goals.py` exiting 3
+is a warning); otherwise the run fails and `lists` keeps its tip. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the
