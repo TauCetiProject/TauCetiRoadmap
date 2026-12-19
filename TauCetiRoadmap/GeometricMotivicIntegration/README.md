@@ -4,8 +4,8 @@
 integration on arc spaces of varieties over k, with values in the completed Grothendieck ring of
 varieties, and its classical applications. Its objects are the relative Grothendieck rings
 K₀(Var_S) and M_S = K₀(Var_S)[𝕃⁻¹] of varieties over a base S, the completion M̂_k of M_k along the
-dimension filtration, the motivic measure μ on the arc space L(X) of a variety X of pure dimension
-d (normalized so that the cylinder over a constructible set B of n-jets has measure
+dimension filtration, the motivic measure μ on the arc space L(X) of a reduced variety X of pure
+dimension d (normalized so that the cylinder over a constructible set B of n-jets has measure
 [B]𝕃^(−(n+1)d)), and the motivic integral of 𝕃^(−α) for a function α on arcs. Its first theorems
 are Greenberg's theorem on approximate solutions over k⟦t⟧, the existence of the measure with the
 limit formula μ(L(X)) = lim [π_n L(X)]𝕃^(−(n+1)d), and the change of variables formula along a
@@ -80,8 +80,8 @@ libraries and are specified in this README; the docstring of `Suggested.lean` li
    is Tau Ceti's `AlgebraicGeometry.Scheme.canonicalBundle`. Its Hodge numbers are
    `hodgeNumber k X p q = dim_k H^q(X, Ω^p_X)`; for a scheme X over ℂ, `bettiNumber X i` is the
    dimension of the i-th rational singular homology of the space X(ℂ) of complex points with its
-   classical topology (`Suggested.lean`), MorseTheory §4.1's Betti number with coefficients in ℚ of
-   that space.
+   classical topology (`Suggested.lean`), Tau Ceti's `TauCeti.bettiNumber` with coefficients in ℚ
+   of that space, which is MorseTheory §4.1's Betti number.
 2. **Base field.** Layers 1–4 assume char k = 0 unless a section says otherwise (`CharZero k`); §1.1
    and §0.1 hold over every field. Statements about Hodge structures, Betti numbers or
    topological Euler characteristics are over ℂ, and are transported to a field k of
@@ -101,11 +101,15 @@ libraries and are specified in this README; the docstring of `Suggested.lean` li
    π_n : L(X) → L_n(X) and π^m_n : L_m(X) → L_n(X) are the truncations. For an ideal sheaf 𝔞 and an
    arc γ, ord_t 𝔞(γ) ∈ ℕ ∪ {∞} is the t-adic order of γ^*𝔞. The Jacobian ideal of a morphism
    h : Y → X of varieties of pure dimension d, Y smooth, is Jac_h = Fitt₀(Ω_(Y/X)); when X is also
-   smooth it is the ideal of the divisor K_(Y/X) (JetSchemesAndArcSpaces §7.3).
-5. **Normalization of the measure.** For X of pure dimension d, the cylinder π_n⁻¹(B) over a
-   constructible B ⊆ π_n(L(X)) with n large has measure [B]𝕃^(−(n+1)d). So μ(L(X)) = [X]𝕃^(−d) for
-   X smooth (Denef–Loeser 1999, Denef–Loeser 2001). Looijenga and Veys normalize by the extra factor
-   𝕃^d, so that μ(L(X)) = [X]; translating a formula multiplies by 𝕃^d.
+   smooth it is the ideal of the divisor K_(Y/X) (JetSchemesAndArcSpaces §7.3). For X of pure
+   dimension d, Jac_X = Fitt_d(Ω_X) is the Jacobian ideal of X and X_sing = V(Jac_X); for X reduced
+   and char k = 0, X_sing is the singular locus of X (JetSchemesAndArcSpaces §7.3).
+5. **Normalization of the measure.** The motivic measure is defined on the arc space of a reduced
+   variety, as in Denef–Loeser 1999, §1 (§1.3's Checks show why). For X reduced of pure dimension
+   d, the cylinder π_n⁻¹(B) over a constructible B ⊆ π_n(L(X)) with n large has measure
+   [B]𝕃^(−(n+1)d). So μ(L(X)) = [X]𝕃^(−d) for X smooth (Denef–Loeser 1999, Denef–Loeser 2001).
+   Looijenga and Veys normalize by the extra factor 𝕃^d, so that μ(L(X)) = [X]; translating a
+   formula multiplies by 𝕃^d.
 6. **Monodromic classes.** μ_n is the group scheme of n-th roots of unity, μ̂ = lim μ_n. A good μ̂-action
    on an S-variety is an action over S factoring through a μ_n-action whose orbits each lie in an
    affine open (Denef–Loeser 2001, §2.4). For a character, μ̂ acts on cohomology through the
@@ -152,9 +156,9 @@ in MotivesAndAlgebraicCycles §4.20.)
 **Checks.**
 
 - [𝔾_m] = 𝕃 − 1 and [ℙ¹] = 1 + 𝕃; [Spec k[ε]/ε²] = 1.
-- Non-example (piecewise triviality is needed): X = {x² = s} ⊂ 𝔾_m × 𝔾_m over B = 𝔾_m (coordinate
-  s), an étale double cover with fibre two points. X ≅ 𝔾_m by x, so [X] = 𝕃 − 1, while
-  [B] · 2 = 2(𝕃 − 1); the cover is not piecewise trivial over k.
+- Non-example (piecewise triviality is needed), for char k ≠ 2: X = {x² = s} ⊂ 𝔾_m × 𝔾_m over
+  B = 𝔾_m (coordinate s), an étale double cover with fibre two points. X ≅ 𝔾_m by x, so
+  [X] = 𝕃 − 1, while [B] · 2 = 2(𝕃 − 1); the cover is not piecewise trivial over k.
 - The pushforward is not multiplicative: for S two points and f : S → Spec k, f_!(1 · 1) = [S] = 2
   while f_!(1) · f_!(1) = 4.
 
@@ -315,9 +319,9 @@ Jacobian criterion and Hensel's lemma on the smooth locus, as in the source.
 
 ### 1.2 Stable cylinders and the naive measure
 
-Let X be a variety of pure dimension d over k of characteristic zero. A subset A ⊆ L(X) is a
-stable cylinder of level n if A = π_n⁻¹(π_n A) with π_n A constructible and, for every m ≥ n, the
-truncation π_(m+1)(A) → π_m(A) is a piecewise trivial fibration with fibre 𝔸^d. Prove:
+Let X be a reduced variety of pure dimension d over k of characteristic zero. A subset A ⊆ L(X)
+is a stable cylinder of level n if A = π_n⁻¹(π_n A) with π_n A constructible and, for every
+m ≥ n, the truncation π_(m+1)(A) → π_m(A) is a piecewise trivial fibration with fibre 𝔸^d. Prove:
 
 - For X smooth every cylinder π_n⁻¹(B) is stable of level n (JetSchemesAndArcSpaces §4.3: the
   truncations are Zariski locally trivial 𝔸^d-bundles).
@@ -330,7 +334,8 @@ truncation π_(m+1)(A) → π_m(A) is a piecewise trivial fibration with fibre �
   stable at every level n ≥ ce (and n at least its level).
 - The naive measure μ̃(A) = [π_n A/X]𝕃^(−(n+1)d) ∈ M_X (relative over X through π_0) of a stable
   cylinder is independent of n; its image in M_k is μ̃(A) = [π_n A]𝕃^(−(n+1)d). It is additive on
-  finite disjoint unions of stable cylinders, and stable cylinders form a Boolean algebra.
+  finite disjoint unions of stable cylinders, and stable cylinders are closed under finite unions,
+  intersections and differences (Looijenga, §2), but not under complement in L(X) (see the Checks).
 
 (Denef–Loeser 1999, §§2–3 and Lemma 4.1; Denef–Loeser 2001, §4.1; Looijenga, §2.)
 
@@ -340,11 +345,15 @@ truncation π_(m+1)(A) → π_m(A) is a piecewise trivial fibration with fibre �
 
 - μ̃(L(𝔸^d)) = 𝕃^d · 𝕃^(−d) = 1; μ̃(π_0⁻¹(0)) = 𝕃^(−d) for the origin of 𝔸^d.
 - For X smooth, μ̃(L(X)) = [X]𝕃^(−d) and μ̃(Cont^(≥m)(x₁)) = 𝕃^(−m) on 𝔸^d.
+- Negative control (no complements): on the cusp X = V(y² − x³) the arcs through the origin are
+  (s², s³) with ord_t s ≥ 1, so over the zero m-jet the fibre of π_(m+1)(L(X)) → π_m(L(X)) is the
+  line {(c²t^(m+1), 0)} for m odd and a single point for m even. Hence π_0⁻¹(0), the complement of
+  the cylinder π_0⁻¹(X ∖ 0), which is stable at level 0, is stable at no level, and neither is L(X).
 
 ### 1.3 The motivic measure
 
-For X of pure dimension d over k of characteristic zero, construct μ = μ_(L(X)) with values in
-M̂_k:
+For X reduced of pure dimension d over k of characteristic zero, construct μ = μ_(L(X)) with
+values in M̂_k:
 
 - on cylinders: A ∖ L(X_sing) is the disjoint union of the stable cylinders A ∩ Cont^e(Jac_X),
   e ≥ 0 (§1.2), and μ(A) = Σ_e μ̃(A ∩ Cont^e(Jac_X)) in M̂_k. The series converges because
@@ -381,10 +390,13 @@ the same way (Looijenga, §2).
   codimension 2 (JetSchemesAndArcSpaces §7.1), and μ(π_0⁻¹(0)) = 𝕃^(−1)(𝕃 − 1)/(𝕃² − 1) =
   𝕃^(−1)/(𝕃 + 1) (§1.5) lies in F^2 ∖ F^3; its constant arc alone lies in L(X_sing) and has
   measure 0.
+- Negative control (reducedness): for the non-reduced X = Spec k[x]/(x²), d = 0, the only arc is
+  x = 0, on which Jac_X = Fitt₀(Ω_X) = (x) has order ∞, and X_sing = X; the construction on
+  cylinders would give μ(L(X)) = 0, while lim [π_n L(X)]𝕃⁰ = 1 = μ(L(X_red)).
 
 ### 1.4 The change of variables formula
 
-Let h : Y → X be a proper birational morphism of varieties of pure dimension d over k of
+Let h : Y → X be a proper birational morphism of reduced varieties of pure dimension d over k of
 characteristic zero with Y smooth, and A ⊆ L(Y) measurable with L(h) injective on A off a set of
 measure 0 (the latter holds automatically for A disjoint from L(V(Jac_h)) ∪ L(h⁻¹X_sing)). Prove:
 L(h)(A) is measurable, and for α : L(h)(A) → ℤ ∪ {∞} as in §1.3,
@@ -404,7 +416,34 @@ Denef–Loeser; for X smooth it is the ideal of K_(Y/X).
 (Denef–Loeser 1999, Lemma 3.3 for semi-algebraic A and the ideal of h^*Ω^d_X; Denef–Loeser 2002,
 Appendix, Theorem A.10; Looijenga, Theorem 3.2 with Fitt₀; Denef–Loeser 2001, Theorem 4.1.1.)
 
-*Needs:* §§1.2, 1.3; JetSchemesAndArcSpaces §7.3.
+**k[t]-morphisms.** Let X and Y be reduced varieties of pure dimension d over k, Y not necessarily
+smooth. A k[t]-morphism h : L(Y) → L(X) is the map on arcs induced by a morphism of k[t]-schemes
+Y ⊗_k k[t] → X ⊗_k k[t]; it need not come from a morphism Y → X, nor be birational. For an arc φ
+of Y over K off L(Y_sing), ord_t Jac_h(φ) ∈ ℕ ∪ {∞} is the n with the image of
+φ^*h^*Ω^d_(X⊗k[t]/k[t]) in φ^*Ω^d_Y ⊗ K((t)) equal to t^n times the lattice spanned by the image of
+φ^*Ω^d_Y (∞ when that image is 0), and ord_t Jac_h = ∞ on L(Y_sing) (Denef–Loeser 2002, 1.14);
+for h induced by a morphism Y → X over k with Y smooth it is the order of the ideal Jac_h above.
+Call a measurable A ⊆ L(X) strongly measurable if the cylinders A_m of §1.3 can be taken inside A;
+cylinders are strongly measurable. Prove:
+
+- for a closed subscheme S ⊆ X ⊗_k k[t] of relative dimension less than d over k[t], L(S) is
+  measurable of measure 0 (Denef–Loeser 2002, Appendix, after Theorem A.6);
+- **fibre lemma.** For Y smooth, a cylinder B ⊆ L(Y) on which ord_t Jac_h has a constant value
+  e < ∞ and with h(B) disjoint from π_(e′)⁻¹(L_(e′)(X_sing)) for some e′, the image h(B) is a
+  cylinder; if h is injective on B then, for n large, π_n(h(φ)) = π_n(h(φ′)) with φ, φ′ ∈ B
+  implies π_(n−e)(φ) = π_(n−e)(φ′), and π_n(B) → π_n(h(B)) is a piecewise trivial fibration with
+  fibre 𝔸^e (Denef–Loeser 2002, Lemma 1.17, whose proof follows that of Lemma 3.4 of
+  Denef–Loeser 1999);
+- the image under h of a measurable, or strongly measurable, set is measurable, or strongly
+  measurable (Theorem A.8 there);
+- **change of variables.** If h maps a strongly measurable B ⊆ L(Y) bijectively onto a strongly
+  measurable A ⊆ L(X), then for every α : A → ℤ ∪ {∞} with 𝕃^(−α) integrable, α∘h + ord_t Jac_h
+  is integrable on B and ∫_A 𝕃^(−α) dμ_(L(X)) = ∫_B 𝕃^(−α∘h − ord_t Jac_h) dμ_(L(Y))
+  (Theorem A.10 there; Theorem 1.16 there for k[t]-semi-algebraic sets). The route: reduce to
+  Y smooth by a resolution of Y, and, by σ-additivity and the first item, to B a cylinder as in
+  the fibre lemma, which then gives the formula on each level set of α∘h.
+
+*Needs:* §§1.2, 1.3; JetSchemesAndArcSpaces §7.3; ResolutionOfSingularitiesCharacteristicZero §7.5.
 
 **Checks.**
 
@@ -429,7 +468,7 @@ D = Σ_i (ν_i − 1)E_i, ν_i ∈ (1/r)ℤ. Prove, with the contact loci of Jet
   in M̂_k[𝕃^(1/r)]; the integral diverges if some ν_i ≤ 0 with E_i ≠ ∅;
 - relative version over a closed W ⊆ Y: replace [E_I°] by [E_I° ∩ W] for the arcs in π_0⁻¹(W).
 
-For X of pure dimension d and a log resolution h : Y → X on which Jac_h is invertible, with
+For X reduced of pure dimension d and a log resolution h : Y → X on which Jac_h is invertible, with
 Jac_h = 𝒪_Y(−Σ(ν_i − 1)E_i) (ν_i − 1 the Mather discrepancy of E_i, JetSchemesAndArcSpaces §7.4),
 deduce μ_(L(X))(π_0⁻¹W) = 𝕃^(−d) Σ_I [E_I° ∩ h⁻¹W] Π_(i∈I) (𝕃 − 1)/(𝕃^(ν_i) − 1) (Denef–Loeser 1999,
 Proposition 6.3.2), so μ(L(X)) ∈ M̄_k[((𝕃 − 1)/(𝕃^i − 1))_(i≥1)] (Corollary 6.3.3), and over ℂ
@@ -479,7 +518,16 @@ Define semi-algebraic subsets of L(X) and simple functions as in Denef–Loeser 
 formulas in the Denef–Pas language over k((t)) with residue field k; prove that images of
 semi-algebraic sets under L(h) are semi-algebraic (Pas's theorem, through
 LogicAndDefinabilityInNumberTheory §1.3), that semi-algebraic sets are measurable, and that
-the measure of Denef–Loeser 1999, Definition–Proposition 3.2 agrees with §1.3. Prove:
+the measure of Denef–Loeser 1999, Definition–Proposition 3.2 agrees with §1.3. Define likewise
+k[t]-semi-algebraic subsets of L(X) and k[t]-simple functions, in which the polynomials inside the
+order and angular-component conditions have coefficients in k[t] (Denef–Loeser 2002, 1.4 and 1.6).
+Prove Pas's theorem for them, through the parameter form of LogicAndDefinabilityInNumberTheory
+§1.3 (Theorem 1.5 there); that their images under the k[t]-morphisms of §1.4 are
+k[t]-semi-algebraic and their truncations π_n(A) constructible (Proposition 1.7 there); that
+ord_t Jac_h of a k[t]-morphism, and the order along arcs of a rational d-form on an irreducible X,
+are k[t]-simple (1.14 and Lemma 1.15 there); and that k[t]-semi-algebraic sets are strongly
+measurable, with the measure of Definition–Proposition 1.13 there (Appendix, after Theorem A.6).
+Prove:
 
 - **Limit formula.** μ(A) = lim_n [π_n A]𝕃^(−(n+1)d) for every semi-algebraic A (Denef–Loeser
   1999, Theorem 7.1).
@@ -563,9 +611,9 @@ equality holds in M̄_k.
 ### 2.3 Consequences for realizations
 
 Deduce from §2.2: for K-equivalent X, Y over ℂ, E(X) = E(Y) and χ_c(X) = χ_c(Y), by §0.4's E on M̄_ℂ.
-Point counts over finite fields are Layer 5's. For a variety X of pure dimension d over ℂ,
-E(μ(L(X))) and the rational number χ_c(μ(L(X))) of §1.5 are invariants of X; for X smooth they are
-E(X)(uv)^(−d) and χ_c(X) (Denef–Loeser 1999, Introduction and Corollary 6.3.4).
+Point counts over finite fields are Layer 5's. For a reduced variety X of pure dimension d over
+ℂ, E(μ(L(X))) and the rational number χ_c(μ(L(X))) of §1.5 are invariants of X; for X smooth they
+are E(X)(uv)^(−d) and χ_c(X) (Denef–Loeser 1999, Introduction and Corollary 6.3.4).
 
 *Needs:* §§0.4, 1.5, 2.2.
 
@@ -592,7 +640,7 @@ K-equivalent smooth projective complex varieties have equal `bettiNumber X i` fo
 trivial canonical sheaf (Batyrev 1999, Theorem 1.1).
 
 *Needs:* §§0.5, 2.1, 2.3; MorseTheory §4.1; SchemeAndStackFoundations §0.9; Mathlib
-`AlgebraicTopology.singularHomologyFunctor`; Tau Ceti
+`AlgebraicTopology.singularHomologyFunctor`; Tau Ceti `TauCeti.bettiNumber`,
 `TauCeti.SchemePointTopology.complexPointsFunctor`.
 
 **Checks.**
@@ -704,7 +752,7 @@ ResolutionOfSingularitiesCharacteristicZero §5.2.
 Let k be a field of characteristic zero containing the d-th roots of unity, G ⊆ SL_n(k) finite of
 order d, and X = 𝔸ⁿ_k/G. X is Gorenstein with canonical singularities, and a rational n-form ω_X on
 X with pullback dx₁ ∧ ⋯ ∧ dx_n to 𝔸ⁿ generates Ω^n_X at the smooth points (Denef–Loeser 2002,
-§3.2). For a semi-algebraic A ⊆ L(X) (§1.7), the Gorenstein measure is
+§3.2). For a k[t]-semi-algebraic A ⊆ L(X) (§1.7), the Gorenstein measure is
 μ^Gor(A) = ∫_A 𝕃^(−ord_t ω_X) dμ, where ord_t ω_X(γ) ∈ ℤ ∪ {∞} is the order of γ^*ω_X against the
 lattice spanned by γ^*Ω^n_X (Denef–Loeser 2002, 1.14 and §3.1); the values of ord_t ω_X need not
 be bounded below (for G = μ₂ ⊂ SL₂ they are 0, −1, −2, …), and the series over them converges
@@ -723,11 +771,30 @@ w(γ) = Σ_i e_(γ,i)/d with 1 ≤ e_(γ,i) ≤ d and ξ^(e_(γ,i)) the eigenval
 d-th root ξ; so w(γ) = age(γ) + #{i : eigenvalue 1}. If h is crepant (every ν_i = 1),
 [h⁻¹(0)] = Σ_([γ]) 𝕃^(n−w(γ)) in M̂_(k,/), and over ℂ E(h⁻¹(0)) = Σ_([γ]) (uv)^(n−w(γ)) and
 χ(h⁻¹(0)) = #Conj(G). (Denef–Loeser 2002, Theorem 3.6 (2), Theorem 5.1 and Corollaries 5.2–5.3.)
-The proof works on the singular X with the Gorenstein measure and arcs lifting to twisted
-fractional arcs (Denef–Loeser 2002, §§2–3); it requires the change of variables of §1.4 for X
-singular.
 
-*Needs:* §§1.3–1.5, 1.7, 3.2; ResolutionOfSingularitiesCharacteristicZero §5.2.
+Prove first the **quotient fibre lemma**: for a finite H ⊆ GL_n(k), the projection
+q : L(𝔸ⁿ) → L(𝔸ⁿ/H), and an H-stable cylinder B ⊆ L(𝔸ⁿ) on which ord_t Jac_q has a constant value
+e < ∞, with q(B) disjoint from π_(e′)⁻¹(L_(e′)((𝔸ⁿ/H)_sing)) for some e′, the map
+π_m(B)/H → π_m(q(B)) is a piecewise vector bundle of rank e for m large, so
+[π_m(B)/H] = 𝕃^e[π_m(q(B))] (Denef–Loeser 2002, Lemma 3.5: for m large H acts freely on
+π_m(B), the bundle structure is built H-equivariantly on π_m(B) by the argument of §1.4's fibre
+lemma, and it descends to π_m(B)/H by étale descent, Hilbert 90 of §0.1). The route to Theorem 3.6
+works on the singular X: the arcs through 0 off L(Δ), Δ the image of the points of 𝔸ⁿ with
+nontrivial stabilizer, are the disjoint union over Conj(G) of the sets L(X)^g_(0,γ) of arcs with a
+lift φ̃ ∈ 𝔸ⁿ(K⟦t^(1/d)⟧) satisfying φ̃(ξt^(1/d)) = γ·φ̃(t^(1/d)). Let G_γ be the centralizer of γ and
+q : L(𝔸ⁿ) → L(𝔸ⁿ/G_γ) the projection. The k[t]-morphism λ : L(𝔸ⁿ/G_γ) → L(X) induced by
+(x₁, …, x_n) ↦ (t^(e_(γ,1)/d)x₁, …, t^(e_(γ,n)/d)x_n) in an eigenbasis of γ maps q(L(𝔸ⁿ)) ∖ λ⁻¹L(Δ)
+bijectively onto L(X)^g_(0,γ), which is therefore k[t]-semi-algebraic (§1.7), and
+λ^*ω_X = t^(w(γ))ω_(𝔸ⁿ/G_γ) (Denef–Loeser 2002, 2.3–2.7 and Proposition 2.4). The change of
+variables of §1.4 for λ gives μ^Gor(L(X)^g_(0,γ)) = 𝕃^(−w(γ)) μ^Gor_(L(𝔸ⁿ/G_γ))(q(L(𝔸ⁿ)))
+(Lemma 3.3 there). For every finite H ⊆ SL_n(k), the quotient fibre lemma and the cylinder
+statement of §1.4's fibre lemma show that μ^Gor_(L(𝔸ⁿ/H))(q(L(𝔸ⁿ))) differs from
+[𝔸^((m+1)n)/H]𝕃^(−(m+1)n), for m large with respect to a cutoff M on the Jacobian order, by a
+remainder tending to 0 with M; since [𝔸^((m+1)n)/H] = 𝕃^((m+1)n) in M_(k,/), its image in M̂_(k,/)
+is 1 (Lemma 3.4 there). Take H = G_γ.
+
+*Needs:* §§0.1, 1.3–1.5, 1.7, 3.2; ResolutionOfSingularitiesCharacteristicZero §5.2;
+SchemeAndStackFoundations §1.17 (quotients by finite groups).
 
 **Checks.**
 
@@ -744,7 +811,7 @@ singular.
 
 Layers 0–2; MultiplierIdealsOfPairsAndPointSeparation §9.10a;
 ResolutionOfSingularitiesCharacteristicZero §§5.1, 5.2, 7.5; TopologicalMirrorSymmetryForHitchinSystems
-§0.6.
+§0.6; SchemeAndStackFoundations §1.17.
 
 ## Layer 4: motivic zeta functions and the motivic Milnor fibre
 
@@ -884,8 +951,11 @@ State, without proof:
   cohomology of the Milnor fibre F_x of f at some point x ∈ X₀.
 - **Holomorphy conjecture** (Conjecture 3.4.2 there): Z_top^(e)(s) is a polynomial in s unless some
   monodromy eigenvalue at some x ∈ X₀ has order divisible by e.
-- The motivic form asked by Denef–Loeser 1998, end of §2.4: whether Z_f lies in the subring
-  generated by the (1 − 𝕃^(−ν)T^N)⁻¹ with e^(2πiν/N) an eigenvalue of monodromy on Rψ_f.
+- The motivic question: whether Z_f lies in the subring of M^μ̂_(X₀)[[T]] generated by M^μ̂_(X₀)
+  and the (1 − 𝕃^(−ν)T^N)⁻¹ for the pairs N, ν ≥ 1 with e^(2πiν/N) an eigenvalue of monodromy on the
+  nearby cycles Rψ_f on X₀. Denef–Loeser 1998, end of §2.4, ask it of their motivic Igusa zeta
+  function, valued in a Grothendieck ring of Chow motives, in which 𝕃^(−s) plays the role of T; the
+  form for Z_f is its analogue.
 
 Prove the candidate-pole statement: for every resolution of f, every pole s₀ of Z_top^(e) is −ν_i/N_i
 for some i ∈ J with e | N_i (from the formula of §4.3), so e^(2πis₀) is an N_i-th root of unity; over
@@ -1022,12 +1092,13 @@ forms over an arbitrary field of characteristic zero of the fibration statements
 JetSchemesAndArcSpaces §§7.1–7.3 (Denef–Loeser's Lemmas 3.4 and 4.1 and the contact loci of a
 simple normal crossings divisor), the naive and completed motivic measures on arc spaces of
 varieties of pure dimension, measurable sets, motivic integrals of 𝕃^(−α), the limit formula, the
-change of variables formula, the formula on a log resolution, Fubini, semi-algebraic sets and the rationality of the series P(T), J(T) and of
+change of variables formula, also for k[t]-morphisms, the formula on a log resolution, Fubini,
+semi-algebraic and k[t]-semi-algebraic sets and the rationality of the series P(T), J(T) and of
 motivic integrals (Layer 1); K-equivalence, Kontsevich's theorem and the Hodge-number and
 Betti-number corollaries (Layer 2); the motivic stringy class, stringy E-functions and Euler numbers
 of klt pairs, Poincaré duality, crepant invariance, orbifold E-functions, Batyrev's McKay
-correspondence, the Gorenstein measure of a quotient singularity and the motivic McKay
-correspondence (Layer 3); the naive motivic zeta function, the formulas and rationality of both
+correspondence, the Gorenstein measure of a quotient singularity, the quotient fibre lemma and the
+motivic McKay correspondence (Layer 3); the naive motivic zeta function, the formulas and rationality of both
 motivic zeta functions, topological zeta functions, the formula for the motivic Milnor fibre on a
 resolution, the comparison of Euler and Hodge characteristics with the Milnor fibre, and the statements of the monodromy and
 holomorphy conjectures (Layer 4); Denef's good-reduction formula with trivial character, the
@@ -1095,7 +1166,9 @@ invertible sheaf of n-forms of a scheme smooth of relative dimension n
 (`AlgebraicGeometry/Modules/Differentials/Forms/Basic.lean`); `Scheme.IsProjectiveOver`
 (`AlgebraicGeometry/ProjectiveSpectrum/ProjectiveOver/Basic.lean`);
 `TauCeti.SchemePointTopology.complexPointsFunctor`, the classical topology on the complex points
-(`Topology/Algebra/PointTopology/Scheme/Functor.lean`).
+(`Topology/Algebra/PointTopology/Scheme/Functor.lean`); `TauCeti.bettiNumber`, the Betti number
+`finrank_k H_j(X; k)` of a topological space with coefficients in a ring k, with its homotopy
+invariance (`AlgebraicTopology/Singular/BettiNumber.lean`).
 
 ### From EllipticSurfacesAndUniruledness
 
@@ -1186,7 +1259,7 @@ manifolds. ComplexComparisonPartII §C1.9: GAGA for coherent cohomology of proje
 ### From SchemeAndStackFoundations
 
 §0.7 dimension theory; §0.9 limits and spreading out; §0.9a good reduction at almost all primes;
-§§1.20–1.23 quotients by finite groups; §2.6 coherent cohomology and higher direct images; §4.17
+§1.17 geometric quotients by finite groups (for §3.4); §§1.20–1.23 quotients by finite groups; §2.6 coherent cohomology and higher direct images; §4.17
 simple normal crossings divisors.
 
 ## References

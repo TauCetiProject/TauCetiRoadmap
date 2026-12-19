@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
+import TauCeti.AlgebraicTopology.Singular.BettiNumber
 import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
@@ -92,13 +93,13 @@ def IsBirationalHom {Z X : Scheme.{u}} (p : Z ⟶ X) : Prop :=
 def hodgeNumber (X : Scheme.{u}) [X.Over (Spec (.of k))] (p q : ℕ) : ℕ :=
   Module.finrank k (Scheme.Modules.Cohomology (differentialForms k (X ↘ Spec (.of k)) p) q)
 
-/-- The `i`-th Betti number of a scheme `X` over `ℂ`: the dimension over `ℚ` of the `i`-th
-rational singular homology of the space `X(ℂ)` of complex points with its classical topology, the
-Betti number of MorseTheory §4.1 for that space and the field `ℚ` (README, Conventions). -/
+/-- The `i`-th Betti number of a scheme `X` over `ℂ`: Tau Ceti's Betti number
+`TauCeti.bettiNumber ℚ`, the dimension over `ℚ` of the `i`-th rational singular homology, of the
+space `X(ℂ)` of complex points with its classical topology; it is the Betti number of
+MorseTheory §4.1 for that space and the field `ℚ` (README, Conventions). -/
 def bettiNumber (X : Scheme.{0}) [X.Over (Spec (.of ℂ))] (i : ℕ) : ℕ :=
-  Module.finrank ℚ (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℚ) i).obj
-    (ModuleCat.of ℚ ℚ)).obj
-      (TauCeti.SchemePointTopology.complexPointsFunctor.obj (Over.mk (X ↘ Spec (.of ℂ)))))
+  TauCeti.bettiNumber ℚ
+    (TauCeti.SchemePointTopology.complexPointsFunctor.obj (Over.mk (X ↘ Spec (.of ℂ)))) i
 
 /-- Smooth projective varieties `X` and `Y` of dimension `n` over `k` are **K-equivalent** if
 there are a smooth projective variety `Z` of dimension `n` and birational morphisms
