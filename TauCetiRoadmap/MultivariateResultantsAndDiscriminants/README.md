@@ -167,9 +167,9 @@ implementation. "The generic forms indexed by `S ⊆ σ`" means `(genericForm k 
 indeterminates of the coefficient ring.
 
 - **Koszul syzygies.** If `f₁, …, f_s` is a regular sequence in a commutative ring `C`
-  (Mathlib's `RingTheory.Sequence.IsRegular`) and `∑ hᵢ fᵢ = 0`, there is an antisymmetric
-  matrix `M` over `C` with `h = M f` (Busé, Proposition 3.1 (ii) and the remark after
-  Corollary 3.4).
+  (Mathlib's `RingTheory.Sequence.IsRegular`) and `∑ hᵢ fᵢ = 0`, there is an alternating
+  (antisymmetric with zero diagonal) matrix `M` over `C` with `h = M f` (Busé, Proposition
+  3.1 (ii) and the remark after Corollary 3.4).
 - **Generic forms are regular.** Over a domain `k`, for `S ⊆ σ` enumerated in any order, the
   generic forms indexed by `S` are a regular sequence (Busé, Lemma 3.3).
 - **Hurwitz's theorem.** Over a domain `k`, for `S ⊊ σ`, the inertia ideal of the generic forms
@@ -181,7 +181,7 @@ indeterminates of the coefficient ring.
 *Proof route.* Koszul syzygies, by induction on `s` (an elementary form of Busé's proof): for
 `s = 1`, `h₁ f₁ = 0` forces `h₁ = 0`. For the step, `h_s f_s ∈ (f₁, …, f_{s−1})` and `f_s` is
 regular modulo `(f₁, …, f_{s−1})`, so `h_s = ∑_{i<s} cᵢ fᵢ`; then `∑_{i<s} (hᵢ + cᵢ f_s) fᵢ = 0`,
-induction gives an antisymmetric `M′` with `hᵢ + cᵢ f_s = ∑_{j<s} M′ᵢⱼ fⱼ`, and `M` is `M′`
+induction gives an alternating `M′` with `hᵢ + cᵢ f_s = ∑_{j<s} M′ᵢⱼ fⱼ`, and `M` is `M′`
 bordered by `M_{is} = −cᵢ`, `M_{si} = cᵢ`, `M_{ss} = 0`.
 
 Regularity and Hurwitz's theorem, together by induction on `#S`, for all `σ` and all domains `k`
@@ -198,9 +198,9 @@ variable fewer* (Busé, proof of Proposition 3.11): by §1.2 it suffices that `X
 `f ∈ I_S` for one `j`. Write `X_j f = ∑ hₗ Pₗ` and set `X_j = 0`: the reductions `P̄ₗ` are the
 generic forms indexed by `S` in the variables other than `X_j`, over the domain obtained by
 adjoining to `k` the coefficients of the monomials containing `X_j`, and `∑ h̄ₗ P̄ₗ = 0`. As
-`#S ≤ n − 1` they are regular, so `h̄ = M̄ P̄` with `M̄` antisymmetric. With `g = M̄ P` (same
-entries), `∑ gₗ Pₗ = 0` by antisymmetry and `hₗ − gₗ = X_j lₗ`, so `X_j f = X_j ∑ lₗ Pₗ` and
-`f = ∑ lₗ Pₗ`, `X_j` being a nonzerodivisor.
+`#S ≤ n − 1` they are regular, so `h̄ = M̄ P̄` with `M̄` alternating. With `g = M̄ P` (same
+entries), `∑ gₗ Pₗ = 0` since `M̄` is alternating, and `hₗ − gₗ = X_j lₗ`, so
+`X_j f = X_j ∑ lₗ Pₗ` and `f = ∑ lₗ Pₗ`, `X_j` being a nonzerodivisor.
 
 Inertia forms free of `U = U_{i,α}` (Busé, proof of Corollary 3.12): if `X_j^N f ∈ (genericForm)`
 and `U` does not occur in `f`, apply the map to the localization at `X₁ ⋯ Xₙ` sending `U` to
@@ -279,8 +279,10 @@ nonvanishing of the ideal from a Macaulay determinant. Write `𝔄 = resultantId
    `resultantIdeal (genericForm k d)` for every `k`, and is a nonzerodivisor there, is
    Jouanolou's §2 as stated in Busé–Jouanolou, Proposition 2.3; Busé (after the statement of
    Theorem 3.8) notes that the theorem holds without hypothesis on `k` and refers to Jouanolou.
-   The sources read state this step without proof. Steps 1–5 work verbatim over every factorial
-   domain `k`, which covers fields and `ℤ`.
+   The sources read state this step without proof. Steps 1–5, run over a factorial domain `k`,
+   give a normalized generator of `resultantIdeal (genericForm k d)` (value `1` at
+   `(X_i^{d i})`); it is the image of `universalResultant d` once its degree in the coefficients
+   of each generic form `i` is known to be `∏_{j ≠ i} d j`, as it is for `universalResultant d`.
 7. *Inertia.* Apply `coeffEval d F` to the memberships `X_i^N Res ∈ (genericForm ℤ d)` and use
    §1.1.
 
