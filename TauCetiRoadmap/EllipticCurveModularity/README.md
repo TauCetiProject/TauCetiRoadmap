@@ -2195,8 +2195,9 @@ attached to a newform of weight k. Layer R29.7 uses it for `k = 2` at `p = 3` an
 
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.5.2–R07.5.4 supply the action of inertia at p
 on the p-torsion of a curve with good ordinary, good supersingular or multiplicative
-reduction, and NeronModelsAndSemistableAbelianVarieties §§3.10, 5.1, 5.1a and 6.11 the
-criteria of good and potentially good reduction and the connected–étale filtration.
+reduction, and NeronModelsAndSemistableAbelianVarieties §§1.3 and 1.5 the extension of
+morphisms and homomorphisms to Néron models, and §§3.10, 5.1, 5.1a and 6.11 the criteria of good
+and potentially good reduction and the connected–étale filtration.
 AdelicImagesAndModularCurves §§2.1 and 5.2 and ModularCurvesPartII §§3.9, 5.6, 9.4 and 9.7
 supply Cartan subgroups, level structures, the points of `X_H` and the Atkin–Lehner
 involutions.
