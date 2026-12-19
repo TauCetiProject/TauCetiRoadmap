@@ -29,8 +29,8 @@ its headline theorems:
 - *Counting.* For closed `M` the number of conjugacy classes of surface subgroups of genus at most
   `g` lies between `(c₁g)^{2g}` and `(c₂g)^{2g}` for large `g`, and the lower bound holds for
   classes up to commensurability and conjugacy (Kahn–Markovic).
-- *The Ehrenpreis conjecture* (Kahn–Markovic). Any two closed Riemann surfaces have finite covers
-  that are `K`-quasiconformally equivalent, for every `K > 1`.
+- *The Ehrenpreis conjecture* (Kahn–Markovic). Any two closed Riemann surfaces of genus at least
+  `2` have finite covers that are `K`-quasiconformally equivalent, for every `K > 1`.
 
 In Tau Ceti it builds on GeometricallyFiniteKleinianGroups for limit sets, quasi-Fuchsian groups,
 holomorphic families and the extension theorems for quasisymmetric maps; on
@@ -292,8 +292,9 @@ theorem.
 
 ### Dependencies
 
-Layer 1 rests on the first layer of GeometricallyFiniteKleinianGroups,
-on HomogeneousDynamicsOnHyperbolicManifolds §1.4 and on the seventh layer of TeichmullerGeometry.
+Layer 1 uses GeometricallyFiniteKleinianGroups §§1.2 and 1.4,
+HomogeneousDynamicsOnHyperbolicManifolds §1.4, TeichmullerGeometry §§7.2 and 7.3, FuchsianOrbifolds
+§1.3 and Mathlib's `Matrix.SpecialLinearGroup`.
 
 ## Layer 2: components and assemblies
 
@@ -340,8 +341,15 @@ its slow and constant turning field is the one through them (Kahn–Wright §2.1
 
 - The space of slow and constant turning fields on an `(R, ε)`-good curve is a circle: each is
   determined by its value at one point.
-- In the perfect hamster wheel the rungs have length `R − 2 log sinh 1` exactly, and consecutive
-  feet on a rim are `2` apart, so `(2.9.1)–(2.9.3)` hold with `ε = 0`.
+- In the perfect hamster wheel consecutive feet on a rim are exactly `2` apart and lie on the slow
+  and constant turning field tangent to the wheel, so (2.9.2) and (2.9.3) hold with no error. The
+  rungs lift the seam of `Q_R` joining its two cuffs of length `2`, so by the hexagon law of §1.2
+  with alternate sides `1, 1, R` their length `ℓ` satisfies
+  `cosh ℓ = (cosh R + cosh² 1)/sinh² 1`, and
+  `ℓ = R − 2 log sinh 1 + 2 cosh²(1) e^{−R} + O(e^{−2R})` (at `R = 10`, `ℓ ≈ 9.677337` against
+  `R − 2 log sinh 1 ≈ 9.677121`). So (2.9.1) holds with an error of about `4.76 e^{−R}`, less than
+  `ε/R` for every `ε > 0` once `R` is large, but not with no error: the perfect wheel is
+  `(R, ε)`-good for every `ε > 0` and `R ≥ R₀(ε)`.
 
 ### 2.3 Assemblies, orientations and the doubling trick
 
@@ -399,7 +407,7 @@ Proved here.
 
 ### Dependencies
 
-Layer 2 uses Layer 1.
+Layer 2 uses Layer 1 and GeometricallyFiniteKleinianGroups §1.4.
 
 ## Layer 3: good assemblies are nearly Fuchsian
 
@@ -426,12 +434,14 @@ Y(−b_i) − Π_i Y(b′_i) X(a′_i) Y(−b′_i)‖ ≤ 12 e^{A + 2B} B ε`.
 
 ### 3.2 Linear sequences of geodesics
 
-Define *linear sequences* of geodesics in `ℍ²` and their invariants `(u_i), (v_i)`, and `(R, C, ε)`
+Define *linear sequences* of geodesics in `ℍ²`, *semi-linear* sequences in `ℍ³` (consecutive
+geodesics disjoint with a common perpendicular), their invariants `(u_i), (v_i)`, and `(R, B, ε)`
 *well-matched* pairs of sequences (Kahn–Wright §A.4). Prove Lemmas A.11–A.13 and Theorem A.14: for
-all `B, D` there are `K, ε₀, R₀` such that for `R > R₀` and a well-matched pair of linear sequences
-`(γ_i)` in `ℍ²` and `(γ′_i)` in `ℍ³`, the map sending the frames of the `γ_i` to those of the `γ′_i`
-by the matching of feet has `Kε`-bounded distortion to distance `D` (Kahn–Wright §A.4). Route: write
-the relative position of consecutive geodesics as `X(u_i)Y(v_i)` and apply §3.1.
+all `B, D` there are `K, ε₀, R₀` such that for `R > R₀`, `ε < ε₀` and an `(R, B, ε)`-well-matched
+pair of a linear sequence `(γ_i)` in `ℍ²` and a semi-linear sequence `(γ′_i)` in `ℍ³`, the map
+sending the frames of the first and last `γ_i` to those of the `γ′_i` by the matching of feet has
+`Kε`-bounded distortion to distance `D` (Kahn–Wright §A.4). Route: write the relative position of
+consecutive geodesics as `X(u_i)Y(v_i)` and apply §3.1.
 
 *Needs:* §§1.4, 3.1.
 
@@ -557,15 +567,13 @@ as in §3.5. Prove:
   extension of `w` into `H₋`; it conjugates `G₊` to `G₋` by conformal naturality
   (TeichmullerGeometry §5.2) and is `K(M)`-quasiconformal by the Douady–Earle item. The map equal to
   `φ₊` on `H₊` and to `φ₋ ∘ E` on `H₋` is a homeomorphism of `Ĉ`, `K(M)`-quasiconformal off `ℝ̂` and
-  hence on `Ĉ`, conjugating `G₊` to `ρ(G)`. The last step is the removability of a circle for
-  quasiconformal homeomorphisms in the sense of TeichmullerGeometry §7.4 (Lehto–Virtanen,
-  *Quasiconformal Mappings in the Plane*, Chapter V), proved here: a homeomorphism that is
-  `W^{1,2}_loc` with the dilatation bound off `ℝ̂` is absolutely continuous on almost every segment
-  crossing `ℝ̂`, and its derivatives off the null set `ℝ̂` are square integrable near it by the
-  bound `|Df|² ≤ K Jac(f)`, so it is `W^{1,2}_loc` on `Ĉ` with the same `μ`.
+  hence on `Ĉ`, conjugating `G₊` to `ρ(G)`. The last step is the removability of `ℝ̂`: of the
+  line `ℝ`, a closed set of σ-finite length (PlanarQuasiconformalMaps §6.1), and of the point `∞`
+  (PlanarQuasiconformalMaps §3.1, isolated points).
 
 *Needs:* §3.5; GeometricallyFiniteKleinianGroups §§5.1, 10.1,
-10.4; GromovHyperbolicGroups §4.3; TeichmullerGeometry §§5.2, 7.4.
+10.4; GromovHyperbolicGroups §4.3; TeichmullerGeometry §§5.2, 7.4; PlanarQuasiconformalMaps §§3.1,
+6.1.
 
 **Checks.**
 
@@ -641,8 +649,9 @@ state the consequence for ubiquity in one sentence at the end of their §5.4.
 
 ### Dependencies
 
-Layer 3 uses Layers 1 and 2, GromovHyperbolicGroups §§3.4 and 4.3,
-and GeometricallyFiniteKleinianGroups §§5.1, 9.2, 10.3 and 10.4.
+Layer 3 uses Layers 1 and 2, GromovHyperbolicGroups §§3.2, 3.4 and 4.3,
+GeometricallyFiniteKleinianGroups §§1.2, 5.1, 9.2, 10.1 and 10.4, TeichmullerGeometry §§5.2 and
+7.4, PlanarQuasiconformalMaps §§3.1 and 6.1, and Mathlib's `Matrix.exp`.
 
 ## Layer 4: good curves and good pants in finite-volume 3-manifolds
 
@@ -784,7 +793,10 @@ Howards–Hutchings–Morgan), and Corollaries 5.5 and 5.6: on `N¹(√γ)` for 
 `|N_η(A)| > (1 + η/R)|A|` when `|N_η(A)| ≤ |N¹(√γ)|/2`. Any universal constant `c/(R + ε)` in place
 of `4/(R + ε)` serves the use in §5.3.
 
-*Needs:* §1.1; Mathlib `MeasureTheory.Measure.addHaar_thickening`.
+*Needs:* §1.1; Mathlib `Metric.thickening`; Tau Ceti
+`LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv` (the coarea formula for a
+locally Lipschitz function on an open subset of a Euclidean space, applied in flat charts to the
+distance from `A`); GeometricMeasureTheory §2.4 (its weighted form, for Riemannian charts).
 
 **Checks.**
 
@@ -842,7 +854,9 @@ without parabolics; a surface subgroup of it is one of `Γ`. Lean:
 
 ### Dependencies
 
-Layer 5 uses Layers 2–4 and Mathlib's Hall theorem.
+Layer 5 uses Layers 2–4, HomogeneousDynamicsOnHyperbolicManifolds §§1.4 and 1.5,
+BallQuotientsAndComplexHyperbolicLattices §6.3, GeometricMeasureTheory §2.4, Mathlib's Hall theorem
+and Tau Ceti's coarea formula for locally Lipschitz functions.
 
 ## Layer 6: cusped manifolds
 
@@ -893,20 +907,26 @@ Kahn–Wright §§4.1–4.3, proving on the way:
   < 64|z₀ − z₁|^{1/K}` on `S¹` (their Theorem 4.7), from Teichmüller's modulus estimate `log(|z −
   x|/|y − x|) ≤ 2π m(x, y; z) ≤ log(16(|z − x|/|y − x| + 1))` for the largest annulus separating `x,
   y` from `z` (their Theorem 4.8, Ahlfors, *Lectures on Quasiconformal Mappings*, Chapter III),
-  proved here from TeichmullerGeometry §7.4's quasiconformal maps; a lower bound for images of
-  separated points under normalized `K`-quasiconformal maps, by normal-family compactness (their
-  Lemma 4.9); the highest geodesic of a good assembly has endpoints at least a universal multiple of
+  which is PlanarQuasiconformalMaps §1.3 with `P = |z − x|/|y − x|` (the round annulus about `x`
+  for the lower bound, Teichmüller's extremal problem and its bounds for the upper bound), and the
+  distortion of moduli of ring domains by at most `K` (PlanarQuasiconformalMaps §2.4); a lower
+  bound for images of separated points under normalized `K`-quasiconformal maps, by the
+  normal-family compactness of TeichmullerGeometry §7.4 (their Lemma 4.9); the highest geodesic of
+  a good assembly has endpoints at least a universal multiple of
   the diameter of the limit set apart (their Lemma 4.10); heights of corresponding geodesics of a
   good assembly and its perfect model, related by a `K`-quasiconformal map fixing `∞`, satisfy `h(A)
   − h(η′) ≥ K⁻¹(h(A_perf) − h(η)) − C₀` (their Lemma 4.11); hence a `K`-good assembly has at most
   `C(K) e^{KΔ}` geodesics within `Δ` of its highest (their Theorem 4.12), the comparison map being
   that of §3.7.
 
-*Needs:* §§3.7, 6.1.
+*Needs:* §§3.7, 6.1; PlanarQuasiconformalMaps §§1.3, 2.4; TeichmullerGeometry §7.4.
 
 **Checks.**
 
-- If `h(γ₀) < h_T` the umbrella can be taken to be `P` itself, with `#E = 2 < R²`.
+- If `P` has height less than `h_T` (all three of its cuffs do), the umbrella can be taken to be
+  `P` itself, with `E` its other two cuffs and `#E = 2 < R²`. The height of `γ₀` alone does not
+  suffice: the theorem is applied to pants `P ∋ γ₀` with `γ₀` below the cutoff `h_C > h_T` and `P`
+  reaching above it (§6.5), and then one of the other two cuffs of `P` lies above `h_T`.
 
 ### 6.3 Semirandom maps and randomized umbrellas
 
@@ -954,13 +974,15 @@ initial and terminal ones, §4.1, and §6.3.
 Prove, for every `K > 1`, that `Γ` contains a `K`-quasi-Fuchsian surface subgroup (the existence
 part of Kahn–Wright, Theorem 1.1). Route (Kahn–Wright §5.4): assume `K < 3/2` (a smaller `K` is a
 stronger statement) and choose `ε` so that §3.7 makes every `(R, 2ε)`-good representation
-`K`-quasi-Fuchsian; this `K` is the exponent of §§6.2–6.4; set `h_T = 6 log R` and `h_C = h_T +
-2(Numb + 6) log R = h_T + 46 log R`, so that `R^{Numb + 2} e^{−(2 − K)(h_C − h_T)} ≤ R^{19 − 23} =
-R⁻⁴`; let `A₀` be the sum of all good pants of height less than `h_C` and `A₁` the sum of the
-randomized umbrellas `Û(P, γ)` over good curves `γ` below `h_C` and good pants `P ∋ γ` reaching
-`h_C`; at every good curve below `h_C` match by §5.3's Theorem 5.2, whose small term is bounded by
-Theorem 5.11, apply the doubling trick (§2.3), and replace each pants reaching `h_C` by its umbrella
-(property 1 of §6.2). The result is a closed `2ε`-good assembly; §3.7 concludes. Torsion is removed
+`K`-quasi-Fuchsian; this `K` is the exponent of §§6.2–6.4; set `h_T = 7 log R`, so that
+`h_T > 6 log R` as Theorem 4.15 (§6.3) requires (Kahn–Wright §5.4 take `h_T = 6 log R`), and
+`h_C = h_T + 2(Numb + 6) log R = h_T + 46 log R`, so that
+`R^{Numb + 2} e^{−(2 − K)(h_C − h_T)} ≤ R^{19 − 23} = R⁻⁴`; let `A₀` be the sum of all good pants
+of height less than `h_C` and `A₁` the sum of the randomized umbrellas `Û(P, γ)` over good curves
+`γ` below `h_C` and good pants `P ∋ γ` reaching `h_C`; at every good curve below `h_C` match by
+§5.3's Theorem 5.2, whose small term is bounded by Theorem 5.11, apply the doubling trick (§2.3),
+and replace each pants reaching `h_C` by its umbrella (property 1 of §6.2). The result is a closed
+`2ε`-good assembly; §3.7 concludes. Torsion is removed
 as in §5.4. Lean: `exists_isQuasiFuchsianSurfaceSubgroup`.
 
 *Needs:* §§2.3, 3.7, 5.3, 6.2, 6.3, 6.4.
@@ -976,7 +998,8 @@ as in §5.4. Lean: `exists_isQuasiFuchsianSurfaceSubgroup`.
 
 ### Dependencies
 
-Layer 6 uses Layers 2–5.
+Layer 6 uses Layers 2–5, HomogeneousDynamicsOnHyperbolicManifolds §§7.5 and 7.6,
+PlanarQuasiconformalMaps §§1.3 and 2.4, and TeichmullerGeometry §7.4.
 
 ## Layer 7: ubiquity and walls
 
@@ -1104,14 +1127,18 @@ from `p ∈ P` are boundedly many. Walls of quasi-Fuchsian surfaces with cusps a
   half-spaces `±Im w > 0`, and the half-space over the disc `{Im z ≥ 1}` is mapped into it, as the
   first item says.
 - `ψ` cannot be extended to `Z`: on `Z` the ray is undefined.
-- The base point must avoid the horoballs: for `o` deep in a horoball at a parabolic point of `H`,
-  the orbit points `g o ∈ Z` near that point are not within bounded distance of `H o`.
+- The distance of `o` from the horoballs serves the argument of the fourth item, not its
+  conclusion. For `o` at height `s` in the horoball at a parabolic point of `H`, normalized to `∞`
+  with `H ∩ Stab_Γ(∞) = ⟨a⟩`, the set `Λ(H) ∖ {∞}` is `⟨a⟩`-invariant with compact quotient, so it
+  lies in a strip parallel to the translation vector of `a` and `Z` lies over that strip; the
+  points `p o ∈ Z` with `p ∈ Stab_Γ(∞)` therefore have `p = a^k p′` with `p′` in a finite set, and
+  `d(p o, a^k o) = d(p′ o, o)` is bounded.
 
 ### Dependencies
 
-Layer 7 uses Layers 3–6, GeometricallyFiniteKleinianGroups Layers 3, 4, 5 and
-10, GromovHyperbolicGroups §§4.3 and 8.1, and the wall statements of CATZeroCubeComplexes and
-RelativelyHyperbolicGroupsAndDehnFilling.
+Layer 7 uses Layers 3–6, GeometricallyFiniteKleinianGroups §§3.1, 3.3, 4.3, 5.1, 5.2, 5.3 and
+10.1, GromovHyperbolicGroups §§4.3 and 8.1, the wall statements of CATZeroCubeComplexes §§8.1, 9.2
+and 9.3, and RelativelyHyperbolicGroupsAndDehnFilling §12.3.
 
 ## Layer 8: counting surface subgroups of closed manifolds
 
@@ -1252,7 +1279,8 @@ non-commensurable; their claim `s₁ ≤ s₂` shows that conjugacy is intended.
 
 ### Dependencies
 
-Layer 8 uses Layers 1, 3 and 5.
+Layer 8 uses Layers 1, 3 and 5, TamenessAndTheCoveringTheorem §3.3, GromovHyperbolicGroups §§3.4
+and 8.3, and GeometricallyFiniteKleinianGroups §§3.1 and 5.2.
 
 ## Layer 9: good pants homology on closed surfaces
 
@@ -1419,7 +1447,8 @@ counting measure `μ₀` of §9.2 by `X = φ_new(−∂μ₀)`, which is small s
 
 ### Dependencies
 
-Layer 9 uses Layers 1, 4, 5 and 6, and HomogeneousDynamicsOnHyperbolicManifolds §§7.2–7.4.
+Layer 9 uses Layers 1, 4, 5 and 6, and HomogeneousDynamicsOnHyperbolicManifolds §§7.2, 7.4 and
+7.7.
 
 ## Layer 10: the Ehrenpreis conjecture
 
@@ -1462,9 +1491,14 @@ conjecture: for closed Riemann surfaces `S, T` of genus at least `2` and `K > 1`
 covers `S₂, T₂` and a `K`-quasiconformal map `S₂ → T₂`. Route: apply Theorem 1.1 to `S` and `T` with
 `√K` and one `R`; two finite orbifold covers `O₁, O′₁` of `Orb(R)` correspond to finite-index
 subgroups of `Γ_R` whose intersection gives a common finite cover `O₂`, and the covers of `S₁` and
-`T₁` induced by `O₂` are joined by a `K`-quasiconformal map through `O₂`.
+`T₁` induced by `O₂` are joined by a `K`-quasiconformal map through `O₂`. Lean: `ehrenpreis`, in
+uniformized form (TeichmullerGeometry §4.5): for torsion-free cofinite Fuchsian groups
+`G₁, G₂ ≤ PSL(2, ℝ)` without parabolic elements, subgroups `H_i ≤ G_i` of finite index, an
+isomorphism `φ : H₁ ≅ H₂` and a `K`-quasiconformal homeomorphism `f` of the upper half-plane with
+`f ∘ h = φ(h) ∘ f` for `h ∈ H₁`, `f` being a bijection of the upper half-plane that is
+`K`-quasiregular there (Tau Ceti's `TauCeti.IsQuasiregularOn`).
 
-*Needs:* §§10.1, 10.2; TeichmullerGeometry §7.4.
+*Needs:* §§10.1, 10.2; TeichmullerGeometry §§4.5, 7.4.
 
 **Checks.**
 
@@ -1475,7 +1509,8 @@ subgroups of `Γ_R` whose intersection gives a common finite cover `O₂`, and t
 
 ### Dependencies
 
-Layer 10 uses Layers 1, 3, 5 and 9.
+Layer 10 uses Layers 1, 3, 5 and 9, GromovHyperbolicGroups §§8.1 and 8.3, and TeichmullerGeometry
+§§4.5, 5.2 and 7.4.
 
 ## Layer 11: cusped quasi-Fuchsian surfaces and peripheral walls
 
@@ -1562,15 +1597,18 @@ any compact convex `Q` with `π₁Q = H` containing the convex core. Frames are 
 
 - *thinness from localization* (in place of Cooper–Futer, Lemma 3.2): for all `τ, D > 0` there is `δ
   > 0` such that if every point of `CH(Λ(H))` lies within `D` of the base point of a frame `u` with
-  `u⁻¹Λ(H)` in the chordal `δ`-neighbourhood of `ℝ̂`, then `t(Q(H)) < τ` (for Fuchsian `H` with
-  `Q(H)` the closed `τ/3`-neighbourhood of the plane). Route: for such a frame, normalized to `u =
-  1`, the complement of the chordal `δ`-neighbourhood of `ℝ̂` contains two closed round discs `N₊ ⊆
-  {Im > 0}` and `N₋ ⊆ {Im < 0}` that tend to the two half-planes as `δ → 0`; `CH(Λ(H))` lies between
+  `u⁻¹Λ(H)` contained in the chordal `δ`-neighbourhood `A_δ` of `ℝ̂` and separating the two
+  components of `Ĉ ∖ A_δ`, then `t(Q(H)) < τ` (for Fuchsian `H` with `Q(H)` the closed
+  `τ/3`-neighbourhood of the plane). Route: for such a frame, normalized to `u = 1`, `Ĉ ∖ A_δ`
+  contains two closed round discs `N₊ ⊆ {Im > 0}` and `N₋ ⊆ {Im < 0}`, one in each component, that
+  tend to the two half-planes as `δ → 0`; `CH(Λ(H))` lies between
   the two planes over `∂N_±` (GeometricallyFiniteKleinianGroups §3.1), and inside the ball `B(j, D +
   1)` these planes lie within `σ(δ, D)` of the vertical plane `ℍ²` over `ℝ̂`, with `σ(δ, D) → 0` as
   `δ → 0`. For `x₋ ∈ ∂₋Q` within `D` of `j`, the geodesic through `x₋` orthogonal to `ℍ²` meets
   `CH(Λ(H))` in a segment of length at most `2σ`; its two ends tend to points of `N₊` and `N₋`,
-  which lie in different components of `Ω(H)`, so the two complementary rays lie in the two
+  which lie in different components of `Ω(H)` by the separation hypothesis (without it, a Jordan
+  curve inessential in the annulus `A_δ` would leave them in one component), so the two
+  complementary rays lie in the two
   different components of `ℍ³ ∖ CH(Λ(H))`, and the endpoints of the segment lie on `∂₋` and on `∂₊`.
   Hence `t(Q) ≤ 2σ(δ, D) < τ` for `δ` small;
 - *the hypothesis for good surface groups*: there is a universal `D` such that for every `δ > 0`
@@ -1585,7 +1623,9 @@ any compact convex `Q` with `π₁Q = H` containing the convex core. Frames are 
   endpoints `ê ξ, ê ξ′` (Theorem A.21 there), which lies at Hausdorff distance at most `M(K′)` from
   `[ê ξ, ê ξ′]` (Morse lemma, GromovHyperbolicGroups §3.2). So every point of the hull lies within
   `D = c₀ + M(K′)` of the base point of some `e(u)`, `u ∈ ∂_F Â`, and §3.9 gives the localization at
-  `e(u)` for `ε` small and `R` large;
+  `e(u)` for `ε` small and `R` large, with `e(u)⁻¹Λ(H)` homotopic to `ℝ̂` within `A_δ`, so
+  separating the two components of `Ĉ ∖ A_δ` (a curve that does not separate them lies in a simply
+  connected part of `A_δ` and is null-homotopic there);
 - Cooper–Futer, Lemma 3.3 (*nice product structures*; the source leaves the details to the reader):
   there is `τ > 0` such that every compact convex quasi-Fuchsian `Q` without parabolics and with
   `t(Q) < τ` has a *nice product structure*, a homeomorphism `S × [−1, 1] → Q` whose *vertical arcs*
@@ -1900,8 +1940,11 @@ subgroups.
 
 **Checks.**
 
-- With one slope only the action of `P ≅ ℤ²` is not proper: all walls are parallel to `v_α`, and the
-  translations by `⟨a⟩` cross none of them, as in CATZeroCubeComplexes §8.2's Check for `ℤ × 0`.
+- With one surface of immersed slope `α` (§11.8) only, the action of `P ≅ ℤ²` is not proper: every
+  restricted wall has a finite side or is, up to finite Hausdorff distance, a half-plane wall along
+  a line parallel to `v_α` (§11.8), and only boundedly many of them separate `1` from a power of
+  `a`, as in CATZeroCubeComplexes §8.2's Check for `ℤ × 0`. A surface of §11.6 may have further
+  cusps at other slopes of `P` (§11.8), whose walls run in other directions.
 - For the coordinate slopes of `L_P = ℤ²` the restricted walls are, up to finite distance, the lines
   `x = k + ½` and `y = k + ½`, and the dual cube complex is the square tiling, as
   in RelativelyHyperbolicGroupsAndDehnFilling §12.2's Check.
@@ -2041,12 +2084,14 @@ finite. Proved here: restricting to a coset `P′b` is restricting to `P′` the
 the base point `b o`, again outside the horoballs, so it suffices to treat `P′` with fixed point `ξ`
 and `P′ ∩ H` trivial. Then `ξ ∉ Λ(H)`: a limit point of the geometrically finite `H` is a parabolic
 point of `H` or a conical limit point (GeometricallyFiniteKleinianGroups §4.3), a conical limit
-point of `H` is one of `Γ`, and parabolic fixed points of `Γ` are not conical (§4.1 there). So
-`CH(Λ(H))` misses a horoball `B` at `ξ` and `ξ` lies in one component `Δ_±` of `Ω(H)`. Only finitely
-many `p ∈ P′` have `p o` outside `B`, and those with `p o ∈ B` lie in `O_±` for `B` small, by the
-half-space item of §7.3 applied to a disc about `ξ` in `Δ_±`; so one side of the restriction is
-finite. Otherwise the restriction is, up to finite Hausdorff distance, a half-plane wall of the
-lattice along a line parallel to the conjugate of `α` (§11.7, restricted walls, applied to `H` with
+point of `H` is one of `Γ`, and parabolic fixed points of `Γ` are not conical (§4.1 there). So `ξ`
+lies in one component `Δ_±` of `Ω(H)`; take a closed round disc `N ⊆ Δ_±` with `ξ` in its interior.
+The orbit `P′ o` accumulates in `ℍ³ ∪ Ĉ` only at `ξ`, so all but finitely many `p o`, `p ∈ P′`,
+lie in the open half-space over `N`; by the half-space item of §7.3, `ψ(p o) ∈ N` and `Z` lies in
+the complementary closed half-space, so these `p o` lie in `O_±` and outside `Z`, and one side of
+the restriction is finite. Otherwise the restriction is, up to finite Hausdorff distance, a
+half-plane wall of the lattice along a line parallel to the conjugate of `α` (§11.7, restricted
+walls, applied to `H` with
 `H ∩ P = ⟨a⟩`, `a ∈ P_α`, and to conjugates by §11.7's symmetry). So walls of these `H` restrict to
 the `α`-direction lines, and to no other direction. This is what Cooper–Futer's Theorem 8.3 and
 Corollary 1.3 use. No ubiquity is claimed: Corollary 1.3 takes one such surface for each of two
@@ -2070,7 +2115,9 @@ slopes at each cusp, and its ubiquity comes from the closed surfaces of §§7.1�
 
 Layer 11 uses Layers 3, 5 and 7, GeometricallyFiniteKleinianGroups Layers 3, 4, 5 and 10, the
 orbifold Dehn fillings of GeometricConvergenceOfHyperbolicManifolds §§4.2–4.3, the covering theorem
-in TamenessAndTheCoveringTheorem §8.4, Alexander's theorem in GeometricTopology §8.1, the Bowditch
+in TamenessAndTheCoveringTheorem §8.4, the Morse lemma in GromovHyperbolicGroups §3.2, Selberg's
+lemma in BallQuotientsAndComplexHyperbolicLattices §6.3, hyperbolic manifolds as quotients of `ℍ³`
+and Alexander's theorem in GeometricTopology §§7.1 and 8.1, the Bowditch
 boundary, relative quasiconvexity and the relative criterion
 in RelativelyHyperbolicGroupsAndDehnFilling §§3.4, 6.1 and 12.3, and the walls
 of CATZeroCubeComplexes §§8.1–8.2; §11.8 also uses subgroup separability of free groups and Scott's
@@ -2090,9 +2137,6 @@ criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosi
   their walls to the cusp groups.
 - PositivityOfUniversalPairings reaches the Calegari–Freedman–Walker positivity theorem through
   Agol's theorem, and so through §7.2.
-- TamenessAndTheCoveringTheorem's dichotomy (a finitely generated surface subgroup is geometrically
-  finite or a virtual fibre) is the context of Layer 8: the count of §8.2 includes fibre subgroups,
-  and the subgroups of §§5.4, 8.4 are geometrically finite.
 
 ## Scope and ownership
 
@@ -2106,19 +2150,19 @@ criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosi
   conjecture (Layers 9–10); cusped quasi-Fuchsian surfaces with prescribed slopes, the drilling
   construction and the peripheral walls, Baker–Cooper's spiders, spider patterns and prefabricated
   manifolds, and the surfaces of one immersed slope (Layer 11). This is the Kahn–Markovic theorem in
-  the Bergeron–Wise Proposition 5.1 and Corollary 5.2 form, as agreed with
-  GeometricallyFiniteKleinianGroups, CATZeroCubeComplexes and
-  CubulatedHyperbolicGroupsAreVirtuallySpecial, together with the surface input to cusped virtual
-  specialness.
+  the Bergeron–Wise Proposition 5.1 and Corollary 5.2 form, together with the surface input to
+  cusped virtual specialness.
 - **Not owned here.** Exponential mixing and the counts of connections, closed geodesics and cusp
   excursions, including the Connection Lemma on surfaces
   (HomogeneousDynamicsOnHyperbolicManifolds §§6.2, 7.1–7.7); limit sets, quasi-Fuchsian groups,
   convex hulls, holomorphic families, geometric finiteness and the extension theorems for
   quasisymmetric maps (GeometricallyFiniteKleinianGroups); the local-to-global principle and
   boundary extension (GromovHyperbolicGroups); Fenchel–Nielsen coordinates, quasiconformal maps and
-  Douady–Earle (TeichmullerGeometry); pleated surfaces and the covering theorem
-  (TamenessAndTheCoveringTheorem); orbifold Dehn fillings and their geometric convergence
-  (GeometricConvergenceOfHyperbolicManifolds); Alexander's theorem and Dehn's lemma
+  Douady–Earle (TeichmullerGeometry); moduli of ring domains, Teichmüller's extremal problem and the
+  removability of circles and points (PlanarQuasiconformalMaps §§1.3, 2.4, 3.1 and 6.1); the
+  coarea formula for Lipschitz maps (GeometricMeasureTheory §2.4); pleated surfaces and the
+  covering theorem (TamenessAndTheCoveringTheorem); orbifold Dehn fillings and their geometric
+  convergence (GeometricConvergenceOfHyperbolicManifolds); Alexander's theorem and Dehn's lemma
   (GeometricTopology); subgroup separability of free groups and Scott's criterion
   (ResidualFinitenessAndSubgroupSeparability); the enclosing theorem
   (CharacteristicSubmanifoldsOfThreeManifolds); Hall's theorem (Mathlib); walls, Sageev's
@@ -2144,15 +2188,20 @@ criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosi
   Kahn–Markovic state it, and for torsion-free lattices. Liu–Markovic's good pants homology in
   closed hyperbolic 3-manifolds (rational second homology classes virtually represented by
   quasi-Fuchsian surfaces) and Hamenstädt's surface subgroups of other rank-one lattices are not
-  covered by any roadmap; no roadmap of the virtual Haken family uses them.
+  covered by any roadmap; no roadmap of the virtual Haken family uses them. The subgroup dichotomy
+  of TamenessAndTheCoveringTheorem §8.2 (a finitely generated subgroup of a finite-covolume group is
+  geometrically finite or a virtual fibre subgroup) is not used here. The count of Layer 8 includes
+  virtual fibre subgroups, and the subgroups built in Layers 5 and 8 are geometrically finite.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `Finset.all_card_le_biUnion_card_iff_exists_injective` (Hall's theorem, §5.1).
-- `Metric.thickening`, `MeasureTheory.Measure.addHaar_thickening` (§§5.1, 5.2).
+- `Metric.thickening` (§§5.1, 5.2).
 - `Subgroup.Commensurable`, `ConjAct`, `Subgroup.pointwiseMulAction`, `Nat.card`, `Quot` (Layer 8).
+- `UpperHalfPlane`, `UpperHalfPlane.upperHalfPlaneSet`, `UpperHalfPlane.isOpen_upperHalfPlaneSet`,
+  `Subgroup.relIndex`, `IsOfFinOrder` (§10.3).
 - `Matrix.exp`, `Matrix.SpecialLinearGroup` (§§1.4, 3.1); `OnePoint ℂ`, `Circle`,
   `connectedComponentIn`, `Group.FG` (Conventions).
 
@@ -2162,10 +2211,13 @@ criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosi
   `Matrix.ProjectiveSpecialLinearGroup.IsParabolic` (Conventions).
 - `TauCeti.SurfaceGroup.Orientable` (Conventions).
 - `TauCeti.UpperHalfSpace`, `OnePoint.instMulActionPSL` (Conventions).
+- `LocallyLipschitzOn.lintegral_perimeter_eq_setLIntegral_enorm_fderiv` (the coarea formula for
+  locally Lipschitz functions on open subsets of a Euclidean space, §5.2).
+- `Subgroup.IsCofinite`, `UpperHalfPlane.instMulActionPSL2`, `TauCeti.IsQuasiregularOn` (§10.3).
 
 ### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
 
-TauCetiRoadmap pull request 7236. Sections used: §1.2 (closed ball, boundary of `ℍ³`, planes over
+Sections used: §1.2 (closed ball, boundary of `ℍ³`, planes over
 round circles); §1.4 (complex length, closed geodesics); §2.1 (`limitSet`, `domainOfDiscontinuity`,
 copied in `Suggested.lean`); §3.1 (convex hulls, Carathéodory's theorem and the nearest-point
 retraction); §3.3 (precisely invariant horoballs); §4.3 (the equivalent definitions of geometric
@@ -2182,7 +2234,7 @@ with `K(η) → 1` as `η` tends to the identity, and the Douady–Earle estimat
 
 ### From TauCetiRoadmap.HomogeneousDynamicsOnHyperbolicManifolds
 
-TauCetiRoadmap pull request 7159. §1.4 (frames as `PSL(2, ℂ)`, `a_t`, the isomorphism `ι₃` onto
+Sections used: §1.4 (frames as `PSL(2, ℂ)`, `a_t`, the isomorphism `ι₃` onto
 `SO₀(3, 1)`); §1.5 (finite generation of lattices); §4.4 (heights); §6.2 (exponential mixing,
 including Kahn–Markovic, Theorem 4.2, and the cusped form); §7.1 (unfolding); §7.2 (the correlation
 asymptotic for frame connections in dimensions two and three, and the Connection Lemma on surfaces;
@@ -2193,7 +2245,7 @@ Kahn–Wright, Theorem 3.2, first part, with the unnormalized measure); §7.6 (c
 
 ### From TauCetiRoadmap.GromovHyperbolicGroups
 
-TauCetiRoadmap pull request 7168. §3.2 (the Morse lemma); §3.4 (local quasi-geodesics are global
+Sections used: §3.2 (the Morse lemma); §3.4 (local quasi-geodesics are global
 quasi-geodesics, with constants depending only on the local constants; no tracking towards `(1, 0)`
 is used here); §4.3 (boundary extension of quasi-isometric embeddings; its continuous dependence on
 the map is proved in §3.5); §8.1 (undistorted equals quasiconvex); §8.3 (finite index in the
@@ -2201,44 +2253,60 @@ limit-set stabilizer, which is the commensurator).
 
 ### From TauCetiRoadmap.TeichmullerGeometry
 
-Sections used: §5.2 (realization of isomorphisms of cocompact surface groups by diffeomorphisms
-through the Douady–Earle extension, and its conformal naturality); §§7.2–7.3 (twist coordinate,
-Fenchel–Nielsen homeomorphism); §7.4 (quasiconformal maps and the Beltrami equation).
+Sections used: §4.5 (uniformization: a closed Riemann surface of genus at least `2` is the quotient
+of the upper half-plane by a torsion-free cocompact Fuchsian group), for §10.3; §5.2 (realization of
+isomorphisms of cocompact surface groups by diffeomorphisms through the Douady–Earle extension, and
+its conformal naturality); §§7.2–7.3 (twist coordinate, Fenchel–Nielsen homeomorphism); §7.4
+(quasiconformal maps and the Beltrami equation, and the compactness of normalized
+`K`-quasiconformal maps of the sphere).
+
+### From TauCetiRoadmap.PlanarQuasiconformalMaps
+
+Sections used: §1.3 (the modulus of a round annulus, Teichmüller's extremal problem and the bounds
+`log(1 + P) < 2π mod T(P) < log(16(1 + P))`) and §2.4 (a `K`-quasiconformal map changes the modulus
+of a ring domain by at most the factor `K`), for §6.2; §3.1 (quasiconformal maps of the sphere, and
+the removability of isolated points) and §6.1 (the removability of closed sets of σ-finite length),
+for §3.6.
+
+### From TauCetiRoadmap.GeometricMeasureTheory
+
+Sections used: §2.4 (the coarea formula for Lipschitz maps, with a weight), for the coarea formula
+of §5.2 on a compact Riemannian manifold.
 
 ### From TauCetiRoadmap.TamenessAndTheCoveringTheorem
 
-TauCetiRoadmap pull request 7244. §3.3 (existence of pleated surfaces realizing a maximal
+Sections used: §3.3 (existence of pleated surfaces realizing a maximal
 finite-leaved lamination, for `π₁`-injective maps of closed surfaces whose image contains no
 parabolic element), for §8.1; §8.4 (finitely generated subgroups of torsion-free geometrically
 finite groups of infinite covolume are geometrically finite), for §11.4.
 
 ### From TauCetiRoadmap.GeometricConvergenceOfHyperbolicManifolds
 
-TauCetiRoadmap pull request 7235. §4.2 (orbifold Dehn fillings with large multiples are hyperbolic
+Sections used: §4.2 (orbifold Dehn fillings with large multiples are hyperbolic
 orbifolds `Q_{Γ_c}` with singular cores) and §4.3 (`C^m`-close embeddings of truncations into the
 fillings, and cores far from them), for §11.6.
 
 ### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
-TauCetiRoadmap pull request 7164. §7.2 (free groups are LERF) and §10.2 (Scott's criterion: a
+Sections used: §7.2 (free groups are LERF) and §10.2 (Scott's criterion: a
 compact subset of the cover of a separable subgroup embeds in an intermediate finite cover), for the
 gluing theorem of §11.8.
 
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
-TauCetiRoadmap pull request 7202. §1.4 (boundary patterns, usefulness) and §6.3 (the enclosing
+Sections used: §1.4 (boundary patterns, usefulness) and §6.3 (the enclosing
 theorem: essential admissible maps of Seifert and `I`-pairs are homotopic into the characteristic
 submanifold), for the removal of accidental parabolics in §11.8.
 
 ### From TauCetiRoadmap.CATZeroCubeComplexes
 
-TauCetiRoadmap pull request 7208. §8.1 (`H`-walls), §8.2 (properness from the number of separating
+Sections used: §8.1 (`H`-walls), §8.2 (properness from the number of separating
 walls), §9.2 (geometric walls) and §9.3 (the Bergeron–Wise criterion in wall form), as the targets
 of §§7.3 and 11.7.
 
 ### From TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling
 
-TauCetiRoadmap pull request 7204. §3.4 (independence of the Bowditch boundary of the cusped
+Sections used: §3.4 (independence of the Bowditch boundary of the cusped
 space), §6.1 (relative quasiconvexity) and §12.3 (the relative boundary criterion, whose two
 hypotheses §§7.3 and 11.7 verify).
 
@@ -2310,4 +2378,3 @@ of GeometricallyFiniteKleinianGroups §2.1.
   157 (1986).
 - L. Ahlfors, *Lectures on Quasiconformal Mappings*, 2nd ed., AMS University Lecture Series 38
   (2006).
-- O. Lehto, K. Virtanen, *Quasiconformal Mappings in the Plane*, Springer (1973).

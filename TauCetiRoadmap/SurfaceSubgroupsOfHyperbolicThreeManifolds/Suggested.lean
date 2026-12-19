@@ -7,43 +7,51 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Pro
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
+import TauCeti.Analysis.Complex.Fuchsian.Covolume
+import TauCeti.Analysis.Quasiregular.Euclidean
 
 /-!
 # Surface subgroups of hyperbolic 3-manifolds: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`,
-and these declarations are suggested forms, not a checklist. They state, with `sorry`, the
-surface subgroup theorem of Kahn–Markovic (closed manifolds) and Kahn–Wright (cusped
-finite-volume manifolds), ubiquity in its circle form and in its separation form, and the
-Kahn–Markovic count of surface subgroups by genus, and the quasi-Fuchsian surfaces with cusps of
-Layer 11.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`: the surface
+subgroup theorem of Kahn–Markovic (closed manifolds) and Kahn–Wright (cusped finite-volume
+manifolds), ubiquity in its circle form and in its separation form, the Kahn–Markovic count of
+surface subgroups by genus, the Ehrenpreis conjecture, and the quasi-Fuchsian surfaces with cusps
+of Layer 11.
 
 Every definition has a real body. Lattices are Tau Ceti's `Subgroup.IsCofiniteKleinian`, which
 includes discreteness; closed manifolds are the lattices without parabolic elements, Tau Ceti's
 `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`, and manifolds rather than orbifolds are the
 torsion-free ones, Tau Ceti's `Subgroup.IsTorsionFreeKleinian`. Surface groups are Tau Ceti's
-`TauCeti.SurfaceGroup.Orientable g 0`.
+`TauCeti.SurfaceGroup.Orientable g 0`. Closed hyperbolic surfaces are the quotients of the upper
+half-plane by the torsion-free cofinite Fuchsian groups without parabolic elements (Tau Ceti's
+`Subgroup.IsCofinite`), and a `K`-quasiconformal self-map of the upper half-plane is a bijection
+of it that is `K`-quasiregular there (Tau Ceti's `TauCeti.IsQuasiregularOn`).
 
-Not represented here, because their carriers are not in Tau Ceti or Mathlib: quasiconformal maps
-of the sphere (TeichmullerGeometry §7.4), hence `K`-quasi-Fuchsian groups and the Ehrenpreis
-conjecture; complex Fenchel–Nielsen coordinates; convex hulls in `ℍ³` (the geometric walls of
-§7.3); pleated surfaces. The nearness of the constructed groups to Fuchsian groups appears here
-only through the circle form of ubiquity, which needs no quasiconformal maps.
+Headline theorems of the README that are not stated here, and what each lacks at the pins:
+
+- the surface subgroup theorem with a `K`-quasi-Fuchsian subgroup for every `K > 1` (§§5.4,
+  6.5), and ubiquity with `K`-quasi-Fuchsian subgroups (§7.1): `K`-quasi-Fuchsian groups are
+  defined through quasiconformal homeomorphisms of the sphere `Ĉ`, and Tau Ceti's quasiregular
+  maps are maps of a Euclidean space, not of `Ĉ`; the statements here are the quasi-Fuchsian
+  forms;
+- the local-to-global theorem (§§3.7, 3.8): good representations, which are built from skew pants,
+  complex Fenchel–Nielsen coordinates and hamster wheels, and `K`-quasi-Fuchsian groups;
+- the walls of §§7.3, 11.7 and their restrictions to cusp groups (§11.8): convex hulls in `ℍ³`.
 -/
 
 namespace TauCetiRoadmap.SurfaceSubgroupsOfHyperbolicThreeManifolds
 
-open Set Topology Matrix TauCeti
-open scoped MatrixGroups Pointwise
+open Set Filter Topology Matrix TauCeti
+open scoped MatrixGroups Pointwise UpperHalfPlane
 
 noncomputable section
 
 /-! ## Copied from GeometricallyFiniteKleinianGroups
 
-The following notation and definitions are copied verbatim from the roadmap
-GeometricallyFiniteKleinianGroups (TauCetiRoadmap pull request 7236, §2.1 and §10.1), which owns
-them; they are not imported because that roadmap is not merged. -/
+The following notation and definitions are copied verbatim from GeometricallyFiniteKleinianGroups
+§§2.1 and 10.1, which owns them; a roadmap's target file imports no other roadmap's module. -/
 
 /-- The Riemann sphere `Ĉ = ℂ ∪ {∞}`. -/
 scoped notation "Ĉ" => OnePoint ℂ
@@ -53,9 +61,10 @@ scoped notation "ℍ³" => TauCeti.UpperHalfSpace ℂ
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: CoarseGeometryOfGroupsDictionary's `limitSet`, the
-accumulation points in `Ĉ` of orbits in `Ĉ`, for the restricted action of `Γ`. -/
-def limitSet : Set Ĉ := CoarseGeometryOfGroupsDictionary.limitSet Γ Ĉ
+/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
+action of `Γ` on `Ĉ`. -/
+def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
 /-- 2.1 The domain of discontinuity `Ω(Γ) = Ĉ ∖ Λ(Γ)`. -/
 def domainOfDiscontinuity : Set Ĉ := (limitSet Γ)ᶜ
@@ -158,6 +167,30 @@ theorem surfaceSubgroup_count (hΓ : Γ.IsCofiniteKleinian) (htf : Γ.IsTorsionF
       (c₁ * g) ^ (2 * g) ≤ (Nat.card (CommensurabilityClasses Γ g) : ℝ) ∧
       Nat.card (CommensurabilityClasses Γ g) ≤ Nat.card (SurfaceSubgroupClasses Γ g) ∧
       (Nat.card (SurfaceSubgroupClasses Γ g) : ℝ) ≤ (c₂ * g) ^ (2 * g) := by
+  sorry
+
+/-! ## Layer 10: the Ehrenpreis conjecture -/
+
+/-- 10.3 **The Ehrenpreis conjecture** (Kahn–Markovic, *The good pants homology and the
+Ehrenpreis conjecture*, Corollary 1.1). Let `G₁, G₂ ≤ PSL(2, ℝ)` be torsion-free cofinite
+Fuchsian groups without parabolic elements, so that `ℍ/G₁` and `ℍ/G₂` are closed Riemann surfaces
+of genus at least `2` (every such surface arises so, by uniformization). For every `K > 1` there
+are subgroups `H₁ ≤ G₁`, `H₂ ≤ G₂` of finite index, an isomorphism `φ : H₁ ≃* H₂` and a
+`K`-quasiconformal homeomorphism `f` of the upper half-plane with `f ∘ h = φ(h) ∘ f` for
+`h ∈ H₁`: the finite covers `ℍ/H₁` and `ℍ/H₂` are `K`-quasiconformally equivalent. Here `f` is a
+bijection of the upper half-plane that is `K`-quasiregular on it. -/
+theorem ehrenpreis (G₁ G₂ : Subgroup PSL(2, ℝ)) (h₁ : G₁.IsCofinite) (h₂ : G₂.IsCofinite)
+    (hp₁ : ∀ g ∈ G₁, ¬ ProjectiveSpecialLinearGroup.IsParabolic g)
+    (hp₂ : ∀ g ∈ G₂, ¬ ProjectiveSpecialLinearGroup.IsParabolic g)
+    (ht₁ : ∀ g : G₁, IsOfFinOrder g → g = 1) (ht₂ : ∀ g : G₂, IsOfFinOrder g → g = 1)
+    {K : ℝ} (hK : 1 < K) :
+    ∃ H₁ ≤ G₁, ∃ H₂ ≤ G₂, H₁.relIndex G₁ ≠ 0 ∧ H₂.relIndex G₂ ≠ 0 ∧
+      ∃ φ : H₁ ≃* H₂, ∃ f : ℂ → ℂ,
+        IsQuasiregularOn K ⟨UpperHalfPlane.upperHalfPlaneSet,
+          UpperHalfPlane.isOpen_upperHalfPlaneSet⟩ f ∧
+        BijOn f UpperHalfPlane.upperHalfPlaneSet UpperHalfPlane.upperHalfPlaneSet ∧
+        ∀ (h : H₁) (z w : ℍ), f z = w →
+          f (((h : PSL(2, ℝ)) • z : ℍ) : ℂ) = (((φ h : PSL(2, ℝ)) • w : ℍ) : ℂ) := by
   sorry
 
 /-! ## Layer 11: quasi-Fuchsian surfaces with cusps -/
