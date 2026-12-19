@@ -599,11 +599,15 @@ roadmap. They require their own mathematical specifications and supplier contrac
 failure-of-CH model theorem above is in scope.
 
 The general theory of transitive classes under their inherited membership structure belongs to
-TransitiveModelsAndAbsoluteness: the Lévy hierarchy and absoluteness, the axioms in `V_λ` and
-`H_κ`, inner models, reflection, the transitive collapse of a set-like well-founded relation, and
-elementary embeddings of transitive classes with their critical points. That roadmap builds on
-the language of set theory, the ZFC sentences and the inherited structure of Layer 4 item 1, which
-remain here.
+TransitiveModelsAndAbsoluteness: the Lévy hierarchy of `Σ_n` and `Π_n` formulas, the absoluteness
+of bounded formulas for transitive classes, the standard absolute notions and the absoluteness of
+recursion, the axioms in `V_λ` and `H_κ`, inner models, reflection, the transitive collapse of a
+set-like well-founded relation, and elementary embeddings of transitive classes with their
+critical points. That roadmap builds on the language of set theory, the ZFC sentences and the
+inherited structure of Layer 4 item 1, on the Δ₀ fragment of Layer 3 item 3, and on the
+absoluteness of Δ₀ formulas between a transitive set and the universe of sets; these remain here,
+as do the absoluteness lemmas that Layers 3, 4, 5 and 8 state for their own constructions and the
+internal recursion of Layer 4 item 5.
 
 The Boolean-valued universe of set theory (Layer 3) is an explicit construction here, because the
 comparison of Layer 6 needs it; it is not an assumed dependency. Boolean-valued structures for

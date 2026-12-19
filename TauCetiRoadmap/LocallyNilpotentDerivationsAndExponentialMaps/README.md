@@ -29,12 +29,13 @@ The headline theorems are these.
   for an algebraic closure `k̄` of `k`. Then for every nontrivial exponential map `φ` on `A`, `A` is
   a polynomial ring in one variable over `A^φ`. In particular (Rentschler, Miyanishi, Kojima) every
   nontrivial exponential map on `k[x, y]`, for any field `k`, has ring of invariants `k[f]` for a
-  coordinate `f`, and is `g ↦ g + ∑ cⱼ(f) t^(pʲ)` in suitable coordinates `f`, `g`.
+  coordinate `f`, and in suitable coordinates `f`, `g` it is `g ↦ g + c(f) t` in characteristic
+  zero and `g ↦ g + ∑ cⱼ(f) t^(pʲ)` in characteristic `p`.
 - **Cancellation for the plane** (Fujita, Miyanishi, Sugie and Russell; this proof by Crachiola
-  and Makar-Limanov, and by Bhatwadekar and Gupta, Kojima and Kuroda for arbitrary fields). Let
+  and Makar-Limanov, and by Bhatwadekar and Gupta and by Kuroda for arbitrary fields). Let
   `k` be a field and `A` a commutative `k`-algebra. If `A[x] ≅ k[x₁, x₂, x₃]` as `k`-algebras then
   `A ≅ k[x₁, x₂]`.
-- **Examples.** The Danielewski surfaces `xⁿ y = z² + h(x) z` with `n ≥ 2` have
+- **Examples.** The Danielewski surfaces `xⁿ y = z² + h(x) z` with `h(0) ≠ 0` and `n ≥ 2` have
   `ML = k[x]`, while for `n = 1` the invariant is `k`; the Koras–Russell cubic
   `x + x² y + z² + t³ = 0` has `ML = k[x]` over an algebraically closed field and is therefore not
   a polynomial ring.
@@ -80,19 +81,24 @@ cancellation.
   `φ.minDegree = 1` and a local slice is an `s` with `D s ≠ 0`, `D² s = 0`.
 - **Factorially closed.** A subring `B` of a domain `A` is *factorially closed* when `a b ∈ B`
   and `a b ≠ 0` imply `a ∈ B` and `b ∈ B`. Mathlib has no such predicate; the roadmap introduces
-  `Subring.IsFactoriallyClosed` and uses it for subalgebras through `Subalgebra.toSubring`.
+  `IsFactoriallyClosed`, a predicate on `Subring A`, and uses it for subalgebras through
+  `Subalgebra.toSubring`.
 - **Algebraically closed in.** A subalgebra `B` of `A` is *algebraically closed in `A`* when every
   element of `A` algebraic over `B` lies in `B`.
 - **Transcendence degree.** `Algebra.trdeg k A`, a cardinal. Statements that subtract assume it
   finite.
 - **Unique factorisation.** Mathlib's `UniqueFactorizationMonoid`. *Geometrically factorial* over
-  `k` means that `AlgebraicClosure k ⊗[k] A` is a domain and a `UniqueFactorizationMonoid`.
+  `k` means that `A` and `AlgebraicClosure k ⊗[k] A` are domains and
+  `UniqueFactorizationMonoid`s.
 - **Makar-Limanov invariant.** `makarLimanov R A : Subalgebra R A` is the infimum of
   `φ.invariants` over all `φ : ExponentialMap R A`, written `ML(A)`. `A` is *rigid* when
   `ML(A) = ⊤`, that is, when every exponential map on `A` is trivial. The older name of `ML` in
   the cited papers of Crachiola and Makar-Limanov is `AK`.
 - **Locally nilpotent derivations.** Following Tau Ceti, a derivation `D : Derivation R A A` is
   locally nilpotent when `∀ a, ∃ n, D^[n] a = 0`; no predicate is introduced.
+- **Names.** A name in code font that is neither in Mathlib or Tau Ceti, nor declared in
+  `Suggested.lean`, nor listed under another roadmap in the supplier contracts is a proposed name
+  for a target of this roadmap.
 - **Homes.** `TauCeti/RingTheory/ExponentialMap/` for Layers 1 to 4, with the examples in
   `TauCeti/RingTheory/ExponentialMap/Examples/`, and
   `TauCeti/RingTheory/ExponentialMap/Plane.lean` and `Cancellation.lean` for Layer 5.
@@ -212,7 +218,8 @@ Prove the following constructions and their effect on invariants.
 
 Let `B` be a domain and `p ≥ 0` its characteristic. A polynomial `f ∈ B[t]` is *additive* when
 `f(s + t) = f(s) + f(t)`; the additive polynomials are the `c t` if `p = 0` and the
-`∑ⱼ cⱼ t^(pʲ)` if `p` is prime. Prove:
+`∑ⱼ cⱼ t^(pʲ)` if `p` is prime (AdditivePolynomialsAndWoundUnipotentGroups §1.1, for `p = 0`
+applied over the fraction field of `B`). Prove:
 
 - For additive `f`, `x ↦ x + f(t)` is an exponential map on `B[x]` over `B` with invariants `B`
   when `f ≠ 0`.
@@ -223,7 +230,8 @@ Let `B` be a domain and `p ≥ 0` its characteristic. A polynomial `f ∈ B[t]` 
   derivation `∑ fᵢ ∂/∂xᵢ` is locally nilpotent; over any `R`, `xᵢ ↦ xᵢ + δ_{ij} t` is the
   exponential map `ExponentialMap.shift j`, with invariants `R[xᵢ : i ≠ j]`.
 
-*Needs:* §§1.1, 1.3, 1.4; Mathlib `Polynomial.natDegree_comp`, `frobenius`.
+*Needs:* §§1.1, 1.3, 1.4; AdditivePolynomialsAndWoundUnipotentGroups §1.1; Mathlib
+`Polynomial.natDegree_comp`, `frobenius`.
 
 **Checks.**
 
@@ -236,7 +244,7 @@ Let `B` be a domain and `p ≥ 0` its characteristic. A polynomial `f ∈ B[t]` 
 ### Dependencies
 
 Mathlib polynomials and derivations; Tau Ceti's Taylor expansion of a locally nilpotent
-derivation. No other roadmap.
+derivation. §1.5 uses AdditivePolynomialsAndWoundUnipotentGroups §1.1.
 
 ## Layer 2: degree, factorial closedness and local slices
 
@@ -252,7 +260,7 @@ Prove (Crachiola and Makar-Limanov 2005, §2 and Lemma 2.1; Kuroda, §2):
 - `φ.leadingCoeff a ∈ A^φ`, and more precisely `φ.degree (Dᵢ a) ≤ φ.degree a − i` (Lemma 2.1(c)).
 - `A^φ` is factorially closed in `A` (Lemma 2.1(a)).
 - General facts about a factorially closed subring `B` of a domain `A`, proved for the predicate
-  `Subring.IsFactoriallyClosed`: `Aˣ ⊆ B`; `B` is algebraically closed in `A` (Lemma 2.1(b)); an
+  `IsFactoriallyClosed`: `Aˣ ⊆ B`; `B` is algebraically closed in `A` (Lemma 2.1(b)); an
   element of `B` is irreducible in `B` if and only if it is irreducible in `A`; an element of
   `B` that is prime in `A` is prime in `B`, and `pA ∩ B = pB` for `p ∈ B`; if `A` is a
   `UniqueFactorizationMonoid` then so is `B`, and every prime element of `B` is prime in `A`
@@ -293,7 +301,7 @@ Corollary 4.4):
   `A` is a finitely generated `R`-algebra, there is `N` such that `s ↦ s + c^N t` on `A^φ[1/c][s]`
   restricts to an exponential map `ψ` on `A` with `A^ψ = A^φ` and `ψ.natDegree s = 1`.
 
-*Needs:* §§1.4, 1.5, 2.1; Mathlib `Nat.Prime.multiplicity_choose`, `Polynomial.aeval`,
+*Needs:* §§1.4, 1.5, 2.1; Mathlib `Nat.Prime.emultiplicity_choose`, `Polynomial.aeval`,
 `IsLocalization.Away`, `Algebra.trdeg`.
 
 **Checks.**
@@ -385,10 +393,10 @@ Lüroth's theorem in the polynomial form, `Frac B = k(y)` for a polynomial `y �
 
 - `k[x², x³] ⊆ k[x]` has transcendence degree one and is not isomorphic to `k[x]`: integral
   closedness is needed.
-- `B = k[x y] ⊆ k[x, y]` satisfies the hypotheses and is `k[xy]`. The subalgebra
-  `k[x, 1/x]` is not a subalgebra of any polynomial ring over `k`.
-- The ring of invariants of an exponential map on a domain `A ⊆ MvPolynomial σ k` with `A`
-  integrally closed and `Algebra.trdeg k A = 2` satisfies the hypotheses (§§2.1, 2.2).
+- `B = k[x y] ⊆ k[x, y]` satisfies the hypotheses and is `k[xy]`. The algebra `k[x, 1/x]` is
+  not isomorphic to a subalgebra of any polynomial ring over `k`: its unit `x` is not in `k`.
+- The ring of invariants of a nontrivial exponential map on a domain `A ⊆ MvPolynomial σ k` with
+  `A` integrally closed and `Algebra.trdeg k A = 2` satisfies the hypotheses (§§2.1, 2.2).
 
 ### Dependencies
 
@@ -439,10 +447,14 @@ there is the negative of the one here):
   `𝒜 e` into `𝒜 (e + iτ)`.
 - For every `a ∈ A^φ`, `top a ∈ A^φ̄`; the ring `A^φ̄` is a graded subalgebra.
 - The same statements for a grading by `ℤⁿ` ordered lexicographically, obtained by iterating.
-- The filtered form: for a domain `A` with an exhaustive `ℤ`-filtration whose associated graded
-  ring `gr A` is a domain and which admits a finite generating set whose top parts generate
-  `gr A`, the same construction gives a nontrivial exponential map on `gr A` with
-  `top(A^φ) ⊆ (gr A)^φ̄` (Crachiola 2006, Theorem 2.6).
+- The filtered form: let `A` be a domain with a `ℤ`-filtration by `k`-subspaces `Aₙ` that is
+  exhaustive (`⋃ Aₙ = A`) and separated (`⋂ Aₙ = 0`) and whose associated graded ring `gr A` is a
+  domain, and let `x₁, …, x_r` generate `A` in such a way that every `Aₙ` is spanned over `k` by
+  the monomials in the `xⱼ` that lie in `Aₙ`. Write `deg a` for the least `n` with `a ∈ Aₙ` and
+  `top a` for the class of `a` in `A_e/A_(e−1)`, `e = deg a`. Then the same construction, with
+  `D̄ᵢ(top a)` the class of `Dᵢ(a)` in `A_(e+iτ)/A_(e+iτ−1)` (zero if `e + iτ` is not an integer),
+  gives a nontrivial exponential map on `gr A` with `top(A^φ) ⊆ (gr A)^φ̄` (Crachiola 2006,
+  Theorem 2.6).
 
 *Needs:* §§1.1, 2.1; Mathlib `GradedAlgebra`, `DirectSum.decompose`.
 
@@ -477,7 +489,8 @@ First, `x` is `φ̄`-invariant. If `D̄ⱼ(x) ≠ 0` for some `j ≥ 1`, write `
 `1 + jτ ≥ 1`, a contradiction.
 
 Second, take `a ∈ A` not `φ̄`-invariant. Each `D̄ᵢ(a)` is homogeneous of degree `iτ`, so
-`D̄ᵢ(a) = aᵢ x^(iτ)` with `aᵢ ∈ A`, and `φ̄(a) = ∑ᵢ aᵢ (x^τ t)ⁱ`. Since `x` is invariant, the
+`D̄ᵢ(a) = aᵢ x^(iτ)` with `aᵢ ∈ A` (and `aᵢ = 0` unless `iτ` is an integer), and
+`φ̄(a) = ∑ᵢ aᵢ x^(iτ) tⁱ`. Since `x` is invariant, the
 ideal `(x − 1)` is stable and `φ̄` induces an exponential map on `A[x]/(x − 1) = A` (§1.4), which
 sends `a` to `∑ᵢ aᵢ tⁱ` and is nontrivial. This contradicts rigidity.
 
@@ -551,8 +564,11 @@ Let `k` be a field, `n ≥ 1`, `h ∈ k[X]` with `h(0) ≠ 0`, and
 
 - `n = 1`, `h = 0` is excluded by `h(0) ≠ 0`; for the surface `x y = z²` the ring is not a
   unique factorisation domain and `ML = k`.
-- For `n = 2`, `h = 1` the map `x ↦ y`, `y ↦ x` is not an automorphism, in agreement with
-  `ML(R) = k[x]`.
+- For `n = 1`, `h = 1` the exchange `x ↦ y`, `y ↦ x`, `z ↦ z` is an automorphism of `R`; it
+  carries the ring of invariants `k[x]` of the second bullet onto `k[y]`, so
+  `ML(R) ⊆ k[x] ∩ k[y] = k`. For `n = 2`, `h = 1` the same assignment does not preserve the
+  relation `x² y = z² + z`, and no automorphism of `R` maps `x` to `y`, because `ML(R) = k[x]` is
+  stable under automorphisms (§4.1).
 
 ### 4.6 The Koras–Russell cubic
 
@@ -785,7 +801,7 @@ The following belong elsewhere or are not part of this roadmap.
   this roadmap consumes them.
 - The group of automorphisms of `k[x, y]`, tame automorphisms, the amalgamated product structure
   and forms of the plane belong to AutomorphismsOfTheAffinePlane. This roadmap states nothing
-  about automorphisms beyond §5.3.
+  about automorphisms of `k[x, y]` beyond §5.3.
 - Lüroth's theorem and its polynomial form belong to Mathlib and to
   PolynomialDecompositionAndRittTheory §2.1.
 - **Several variables.** The theorem that `A[x₁, …, x_m] ≅ k[x₁, …, x_{m+2}]` implies
@@ -824,7 +840,8 @@ The following belong elsewhere or are not part of this roadmap.
   `Algebra.trdeg`.
 - `Mathlib/FieldTheory/RatFunc/Luroth.lean`: Lüroth's theorem, used through
   PolynomialDecompositionAndRittTheory §2.1.
-- `Mathlib/RingTheory/GradedAlgebra/Basic.lean`: `GradedAlgebra`, `DirectSum.decompose`.
+- `Mathlib/RingTheory/GradedAlgebra/Basic.lean`: `GradedAlgebra`.
+  `Mathlib/Algebra/DirectSum/Decomposition.lean`: `DirectSum.decompose`.
 - `Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.lean`: `AlgebraicClosure`.
 - `Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.lean`: `Module.FaithfullyFlat`.
 - Mathlib has no exponential maps in this sense, no factorially closed subrings and no
@@ -847,10 +864,15 @@ All paths are relative to the Tau Ceti repository.
   polynomial is generated by a polynomial; `mem_adjoin_polynomial_iff`, a polynomial in `F(f)`
   is a polynomial in `f`.
 
+### From TauCetiRoadmap.AdditivePolynomialsAndWoundUnipotentGroups
+
+- §1.1: `isAdditivePolynomial_iff_isPPolynomial`, when a prime `p` is zero in `R` a polynomial
+  over `R` is additive exactly when it is a p-polynomial; over a nonzero `ℚ`-algebra the additive
+  polynomials in one variable are the `c·x`.
+
 ## References
 
-Locators marked "as quoted by" were taken from the quoting paper; the quoted paper was not
-consulted directly.
+Locators marked "as quoted by" are those the quoting paper gives.
 
 - S. S. Abhyankar, P. Eakin and W. Heinzer, *On the uniqueness of the coefficient ring in a
   polynomial ring*, J. Algebra 23 (1972), 310–342: (2.6), as quoted by Bhatwadekar and Gupta,

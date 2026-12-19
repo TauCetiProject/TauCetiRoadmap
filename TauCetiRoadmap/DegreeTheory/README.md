@@ -166,7 +166,7 @@ Define, in `SetDegree`:
 
 ### Dependencies
 
-Layer 0 uses ComputabilityTheory Layers 1–4 and §8.3, Mathlib and Tau Ceti.
+Layer 0 uses ComputabilityTheory §§1.1, 2.2, 3.1 and 8.3, Mathlib and Tau Ceti.
 
 ## Layer 1: finite-extension constructions in `D`
 
@@ -251,7 +251,10 @@ positions. A coding step for `a_n` fills the least fresh column of both with a s
 each set, on which `Φ_e(x)` converges to *different* values, and takes the first pair found.
 If `Φ_e^B = Φ_e^C = X`, then at that step no such pair existed, so `X(x)` is the value of
 `Φ_e(x)` on any finite extension of the approximation to `B` that makes it converge, a search
-computable from the codes `a_m` already placed, hence from some `a_n`. Define an **ideal** of
+computable from the codes `a_m` already placed, hence from some `a_n`. A set computable from both
+`B` and `C` is of this form for a single `e`: if `B ≠ C`, the functional that reads a position at
+which they differ and then runs the reduction of the side it finds computes the set from both; if
+`B = C`, either reduction does. Define an **ideal** of
 `SetDegree` as a nonempty set of degrees closed downward and under joins, and derive the theorem
 for every countable ideal `I`: there are `b, c` such that `I` is exactly the set of degrees below
 both (Shore, Thm 5.2.14, via Prop. 5.2.16, applied to the joins of the first `n` members of an
@@ -305,7 +308,7 @@ Prove:
 
 ### Dependencies
 
-Layer 1 uses Layer 0 and ComputabilityTheory Layers 3–5.
+Layer 1 uses Layer 0 and ComputabilityTheory §§1.1, 2.2, 3.1, 3.2, 4.3 and 5.3.
 
 ## Layer 2: perfect trees and minimal degrees
 
@@ -389,7 +392,7 @@ Lemma, not a feature of the construction. Prove the corollaries:
 
 ### Dependencies
 
-Layer 2 uses Layer 0 and ComputabilityTheory Layers 0, 3, 4 and 9.
+Layer 2 uses Layer 0 and ComputabilityTheory §§0.2, 3.1, 4.3 and 9.4.
 
 ## Layer 3: infinite-injury infrastructure
 
@@ -574,7 +577,7 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 - **true paths** (p. 5): `Λ₀` is computable (each node on it acts and appends `∞` or `0`), and
   `Λ_i = λ^i(Λ₀)` is the true path on `T_i`, computable in `∅⁽ⁱ⁾`.
 
-*Needs:* Mathlib `List`, `Nat.find`.
+*Needs:* ComputabilityTheory §3.1; Mathlib `List`, `Nat.find`.
 
 **Checks.**
 
@@ -585,8 +588,9 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 
 Lempp–Lerman assume that the use of a given functional is bounded by the stage at which a
 computation first appears (p. 2), and that uses are increasing in the argument and nondecreasing in
-the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have neither property (the
-Check of ComputabilityTheory §9.1 has stage uses `0, 2, 0` at arguments `0, 1, 2`).
+the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have use at most the stage,
+but their uses are not increasing in the argument (the Check of ComputabilityTheory §9.1 has stage
+uses `0, 2, 0` at arguments `0, 1, 2`).
 
 Define a **normalized stage approximation**, separate from ComputabilityTheory's stage evaluation,
 for a program `e` and a sequence of stage answers `X_s`. At stage `s`, simulate `e` on each argument
@@ -636,8 +640,8 @@ The functional with these stage computations is an index transformation `e ↦ �
 
 ### Dependencies
 
-§§3.1–3.3 and §3.5 use Mathlib only; §3.4 uses ComputabilityTheory §1.2, and §3.6 uses
-ComputabilityTheory §0.2.
+§§3.1–3.3 use Mathlib only; §3.4 uses ComputabilityTheory §1.2; §3.5 uses
+ComputabilityTheory §3.1; §3.6 uses ComputabilityTheory §0.2.
 
 ## Layer 4: the c.e. degrees
 
@@ -772,8 +776,7 @@ functions, so the requirements are unchanged and the conventions on uses that Le
 
   The two searches run in parallel. The route proves that one of them ends: a certificate
   appears when `β ∉ Λ₂` (26.1), and when `β ∈ Λ₂` there are nodes `δ ⊂ Λ₀` with `up²(δ) = β` and
-  `par δ` arbitrarily large. This uniform decision at a true-path node is what the direct proof
-  of density lacked.
+  `par δ` arbitrarily large.
 
 Lempp–Lerman's variant (21′) (pp. 16–17) is a remark there and is not the route.
 
@@ -781,9 +784,9 @@ Lempp–Lerman's variant (21′) (pp. 16–17) is a remark there and is not the 
 
 **Checks.**
 
-- With `D` computable, the theorem gives a nonzero c.e. degree strictly below every noncomputable
-  c.e. degree; ComputabilityTheory §9.4 obtains this from Sacks splitting by finite injury, so the
-  infinite injury is needed only when `D` is not computable.
+- With `D` computable, the theorem gives, below every noncomputable c.e. degree, a nonzero c.e.
+  degree strictly below it; ComputabilityTheory §9.4 obtains this from Sacks splitting by finite
+  injury, so the infinite injury is needed only when `D` is not computable.
 
 ### 4.4 The Lachlan–Yates minimal pair
 
@@ -830,7 +833,7 @@ after which nodes left of `α` are not visited (§3.1) and positive nodes above 
 
 ### Dependencies
 
-Layer 4 uses Layers 0 and 3 and ComputabilityTheory Layers 0–4 and 9.
+Layer 4 uses Layers 0 and 3 and ComputabilityTheory §§0.2, 1.2, 3.2, 4.3, 9.1 and 9.4.
 
 ## Scope and ownership
 
@@ -865,7 +868,7 @@ Outside this roadmap:
 ### From Mathlib
 
 - `Nat.RecursiveIn`, `RecursiveIn`, `RecursiveIn.iff_nat`, `RecursiveIn.partrec_of_const`,
-  `RecursiveIn.rfind`, `ComputableIn`, `TuringReducible`, `TuringEquivalent`, `TuringDegree`;
+  `ComputableIn`, `TuringReducible`, `TuringEquivalent`, `TuringDegree`;
 - `Partrec`, `Computable`, `ComputablePred`, `REPred`, `ComputablePred.computable_iff_re_compl_re`,
   `ComputablePred.to_re`, `Nat.rfind`, `Nat.mem_rfind`;
 - `toAntisymmetrization`, `Subtype.semilatticeSup`, `Subtype.orderBot`, `CovBy`, `IsLUB`,
@@ -874,6 +877,7 @@ Outside this roadmap:
 
 ### From Tau Ceti
 
+- relative computability: `RecursiveIn.rfind`;
 - sets and degrees: `Set.oracle`, `Set.oracle_eq_indicator`, `Set.computableIn_indicator`,
   `Set.partrec_oracle_iff`, `Set.oracle_compl_turingReducible`, `Set.turingReducible_empty_iff`,
   `Set.turingJoin`, `TauCeti.turingDegree_le_iff`, `TauCeti.toAntisymmetrization_eq_bot_iff`,

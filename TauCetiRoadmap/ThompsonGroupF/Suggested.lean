@@ -15,8 +15,16 @@ the values of `x₀` and `x₁` on `[0, 1]`.
 
 Stated here: the group (§1.1); generation by `x₀` and `x₁` (§2.3); finite presentability
 (§3.2); the abelianization (§4.1); torsion and abelian subgroups (§4.3); normal subgroups and
-free subgroups (§4.4). Not stated here: tree pairs (Layer 2), the normal form (§3.1), the
-shift (§4.2) and the large-scale consequences (§4.5).
+free subgroups (§4.4).
+
+Among the headline statements, not stated here:
+* the relations of §1.2, the infinite presentation and the normal form of §3.1, and the
+  two-relator presentation of §3.2, of which `isFinitelyPresented` states only a consequence;
+* tree pairs (Layer 2) and the shift (§4.2), which need the constructions `ofTreePair` and
+  `shift`, themselves targets of the roadmap;
+* the wreath product of §4.3 and the large-scale consequences of §4.5: restricted wreath
+  products, exponential growth, asymptotic dimension and hyperbolic groups are targets of
+  LamplighterGroups, GrowthOfGroups, AsymptoticDimension and HyperbolicGroups.
 -/
 
 namespace TauCetiRoadmap.ThompsonGroupF

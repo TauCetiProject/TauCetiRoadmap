@@ -45,7 +45,8 @@ degree covers `⊥` among the degrees of partial functions; a partial degree abo
 nonzero set degree); the join, bottom and jump of `SetDegree`; the Friedberg–Muchnik Check of §0.3;
 the corollaries of §1.4 from Spector's theorem; the Check of §2.2 (`SetDegree` is not densely
 ordered); the corollaries of §2.3 (a minimal set degree contains no c.e. set; `R ⊊ D(≤0′)`);
-everything in §§3.1–3.4 and 3.6; the corollaries of §§4.2–4.4 from the headline statements.
+everything in §§3.1–3.4; in §3.6 the properties of the normalized stage approximation, not the
+index transformation `e ↦ ê`; the corollaries of §§4.2–4.4 from the headline statements.
 
 Admitted, with `sorry`: every other theorem below.
 -/

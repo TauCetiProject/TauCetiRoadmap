@@ -6,10 +6,12 @@ public import TauCeti.RingTheory.Derivation.TaylorExp
 /-!
 # Exponential maps and the Makar-Limanov invariant: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline theorems
-against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few definitions that
-those statements need: exponential maps, their rings of invariants, factorially closed subrings,
-the Makar-Limanov invariant and rigidity. Every other target, with its API and its Checks, is
+The roadmap is `README.md`; this file is not the roadmap. It states headline theorems of the
+roadmap against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
+definitions that those statements need: exponential maps, their rings of invariants, factorially
+closed subrings, the Makar-Limanov invariant and rigidity. The structure theorem in transcendence
+degree one (README 3.1), the invariants of the Danielewski surfaces (README 4.5) and of the
+Koras–Russell cubic (README 4.6), and every other target, with its API and its Checks, are
 specified in `README.md` only.
 -/
 

@@ -615,15 +615,15 @@ lines in a quadric replaced by other conditions; the bounds over `ℂ` and over 
 
 - 2.2, `exists_partitioning_polynomials_finset`, in dimension `3`: `J` nonzero polynomials with
   sum of degrees at most `18 · 2^(J/3)` and at most `#S / 2^J` points of `S` in each sign class.
-- 2.4, `line_card_signClass_le`: a line not in the zero set of the product meets at most one
+- 2.4: a line not in the zero set of the product meets at most one
   more sign class than the sum of the degrees.
 - 3.1, 3.2, 3.3: `incidences`, the incidence theorem for lines (`k = 2`, `s = 1`) and the bound
   `C (n²/r³ + n/r)` for points on `r` of `n` lines of the plane.
 
 ### From LinesOnSurfacesInThreeSpace
 
-- 1.1 (lines in zero sets), 1.2 (`plane_subset_zeroLocus_iff_dvd`), 1.3
-  (`dvd_of_lines_subset`), 2.1 (`isCritical_or_isFlat_of_three_lines`).
+- 1.1 (lines in zero sets), 1.2 (a plane `Z(L)` lies in `Z(P)` if and only if `L ∣ P`), 1.3
+  (`dvd_of_lines_subset`), 2.1 (a point on three lines of `Z(P)` is critical or flat).
 - 5.2, `exists_exceptional_lines_triple`, and 5.3, `exists_exceptional_lines_double`, over
   `k = ℝ`.
 

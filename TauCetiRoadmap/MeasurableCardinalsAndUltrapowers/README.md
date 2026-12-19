@@ -114,8 +114,8 @@ that some family of `μ` sets of `U` has intersection outside `U`. Prove:
   `ℵ₀ ≤ U.completeness ≤ #I`;
 - there is `f : I → U.completeness.ord.ToType` such that `Ultrafilter.map f U` is nonprincipal
   and `U.completeness`-complete;
-- hence, if `U` is nonprincipal and countably complete, `U.completeness` is a measurable cardinal
-  in the sense of §1.2.
+- hence, if `U` is nonprincipal and countably complete, `ℵ₀ < U.completeness` and
+  `U.completeness.ord.ToType` carries a nonprincipal `U.completeness`-complete ultrafilter.
 
 *Needs:* Mathlib `Ultrafilter`, `Ultrafilter.map`, `CardinalInterFilter`,
 `Filter.cardinal_sInter_mem`, `CountableInterFilter`,
@@ -215,7 +215,7 @@ holds for trivial reasons. Prove:
 - the partition statement holds for `κ = 0` and `κ = 1` and fails for `2 ≤ κ ≤ ℵ₀`; hence a
   Ramsey cardinal is uncountable;
 - a Ramsey cardinal satisfies the same statement for colourings into any type `D` with `#D < κ`
-  (Kanamori–Magidor, §6, p. 127, attributed there to Silver), and satisfies
+  (Kanamori–Magidor, §6, p. 127), and satisfies
   `Cardinal.PartitionRel κ κ n μ` for every `n` and every `μ < κ`;
 - a Ramsey cardinal is inaccessible;
 - a measurable cardinal is Ramsey, and a normal ultrafilter on it contains the set of the `a`
@@ -255,8 +255,9 @@ Chapter 4):
   `FirstOrder.Language.Ultraproduct.boundedFormula_realize_cast`);
 - the diagonal map `x ↦ [fun _ => x]` is an elementary embedding of `ZFSet` into `Ult`, so
   `Ult ⊨ Theory.zfc`;
-- membership in `Ult` is extensional and set-like for `u`: the members of `[g]` are the classes
-  of the functions `f` with `f i ∈ insert ∅ (g i)` for all `i`, which form a `Small.{u}` type;
+- membership in `Ult` is extensional and set-like for `u`: every member of `[g]` is the class of
+  a function `f` with `f i ∈ insert ∅ (g i)` for all `i`, and these functions form a `Small.{u}`
+  type;
 - **well-foundedness**: membership in `Ult` is well-founded exactly when `U` is countably
   complete.
 
@@ -313,8 +314,8 @@ Prove:
 
 - For `U = pure a`: `U.mk f = f a` and `j_U x = x`.
 - If `U` is nonprincipal and countably complete with completeness `κ`, then `j_U α = α` for
-  `α < κ.ord` and `j_U κ.ord > κ.ord` (§2.3 for `I = κ.ord.ToType`, and the change of index for
-  the general case).
+  `α < κ.ord` and `j_U κ.ord > κ.ord` (the first because `U` is `κ`-complete, as in §2.3; the
+  second from §2.3 for the image of `U` under the map of §1.1, by the change of index).
 
 ### 2.3 The ultrapower by a measure
 
@@ -518,9 +519,10 @@ Schindler, §10.1):
 - `j_{αβ} x = x` for `x ∈ M_α` of rank below `κ_α`, and the subsets of `κ_α` in `M_β` are those
   in `M_α`;
 - `j_{αβ} X ∩ κ_α = X` for `X ∈ P_{M_α}(κ_α)`, and `j_{αβ} X ∈ U_β ↔ X ∈ U_α`;
-- `IsInaccessibleIn M_α κ_α`, and `M_β` and `M_α` have the same members of rank at most `κ_α`;
-- if `U ∈ M` and `α < β`, then `M_β ⊆ M_α`, `M_β ≠ M_α` and `U_α ∉ M_β` (Kanamori–Magidor,
-  Theorem 8.8 (iv) and (v)).
+- `IsInaccessibleIn M_α κ_α` when `1 < θ`, and `M_β` and `M_α` have the same members of rank at
+  most `κ_α`;
+- if `U ∈ M` and `α < β`, then `M_β ≠ M_α` and `U_α ∉ M_β`; if moreover `γ.toZFSet ∈ M` for every
+  ordinal `γ`, then `M_β ⊆ M_α` (Kanamori–Magidor, Theorem 8.8 (iv) and (v)).
 
 Route for the third item at `β = α + 1`, from which the general case follows by induction with
 the limit clause. Let `x ∈ M_α` have rank below `κ_α`. As `κ_α` is inaccessible in `M_α` (§3.1),
@@ -551,6 +553,12 @@ tails, both for `U ∈ M`; Kunen (1970); Kanamori, §19; Jech, Chapter 19):
   `κ_{β₁}, …, κ_{β_n}`;
 - for `α < β < θ` and `X ∈ P_{M_α}(κ_α)`: `X ∈ U_α ↔ κ_α ∈ j_{αβ} X`.
 
+Prove the representation also when `U` is not normal: for `β < θ`, every element of `M_β` is
+`(j_{0β} f)(d_{α₁}, …, d_{α_n})` for some `n`, some `α₁ < … < α_n < β` and some function `f ∈ M` on
+the increasing `n`-tuples of ordinals below `κ`, where `d_α` is the class of the identity function
+in the ultrapower of `M_α` by `U_α`, an ordinal with `κ_α ≤ d_α < κ_{α+1}` that `j_{α+1,β}` fixes.
+For normal `U` this is the first item, since then `d_α = κ_α`.
+
 *Needs:* §§3.1–3.2, 4.1.
 
 **Checks.**
@@ -564,7 +572,7 @@ tails, both for `U ∈ M`; Kunen (1970); Kanamori, §19; Jech, Chapter 19):
 Prove (Kunen (1970); Kanamori, §19; Jech, Chapter 19; Schindler, §10.1):
 
 - **Kunen**: a measured model whose ultrafilter is countably complete is iterable;
-- **Gaifman**: for a measure `U₀` on a measurable cardinal, the measured model
+- **Gaifman**: for a measure `U₀` on a measurable cardinal `c`, the measured model
   `(Set.univ, c.ord, {X.toZFSet | X ∈ U₀})` is iterable (Kanamori–Magidor, Lemma 8.6, which
   proves it for an inner model `M` and an ultrafilter `U ∈ M` that is countably complete in `M`);
 - a measured model is iterable as soon as it is `θ`-iterable for every countable ordinal `θ`;
@@ -613,8 +621,8 @@ Layer 4 uses Layer 3 and TransitiveModelsAndAbsoluteness.
 ### 5.1 `ω`-Jónsson functions
 
 For a type `A`, let `[A]^ω` be the type `{s : Set A // s.Countable ∧ s.Infinite}`. Prove the
-**Erdős–Hajnal theorem** (Kanamori–Magidor, §17, p. 201, with the proof of Galvin and Prikry,
-stated there for functions on `ω`-sequences; Kanamori, §23): for every infinite type `A` there is a function
+**Erdős–Hajnal theorem** (Kanamori–Magidor, §17, p. 201, stated there for functions on
+`ω`-sequences; Kanamori, §23): for every infinite type `A` there is a function
 `F : [A]^ω → A` such that for every `B : Set A` with `#B = #A` and every `a : A` some countably
 infinite `s ⊆ B` has `F s = a`.
 
@@ -647,8 +655,21 @@ cardinality `λ` in `M`, some countably infinite `s ⊆ B` in `M` would have `(j
 `s` is `j t` for `t = {α | j α ∈ s}`, since `j t = {j α | α ∈ t}` for countable `t`, so
 `κ = (j F)(j t) = j (F t)`, and `κ` is not in the range of `j`.
 
-Route for the last item. A nontrivial elementary embedding `j` of `V_ (δ + 2)` into itself has a
-critical point `κ`, and its critical sequence has supremum `λ ≤ δ` with `j λ = λ`. A function
+Route for the last item. `V_ (δ + 2)` fails Pairing, so the statements of
+TransitiveModelsAndAbsoluteness §§5.2–5.4, which assume ZF in the domain or take the universe as
+domain, do not apply to it; the following is proved directly from §5.1 of that roadmap. Write
+`δ + 2 = ν + n` with `ν` zero or a limit ordinal and `n` finite. For `k ≤ n`, `V_ (ν + k)` is the
+set of the `x` for which `V_ (δ + 2)` has a chain `x ∈ y₁ ∈ … ∈ y_{n-k}`, so an elementary
+embedding `j` of `V_ (δ + 2)` into itself maps `V_ (ν + k)` into itself. The rank of `x ∈ V_ ν`
+is defined in `V_ (δ + 2)` by the existence of a rank function on a transitive set containing
+`x`, and such a function lies in `V_ ν`; so `rank (j x) = j (rank x)` for `x ∈ V_ ν`. If `j` fixes
+every ordinal, induction on rank gives `j x = x` for `x ∈ V_ ν`, and then for
+`x ∈ V_ (ν + k + 1)` by induction on `k`, because every member of `j x` lies in `V_ (ν + k)`. So a
+nontrivial `j` has a critical point `κ`, a limit ordinal because `j 0 = 0` and
+`j (β + 1) = j β + 1`. As `j` is increasing on the ordinals, maps limit ordinals to limit ordinals
+and fixes `δ + 1`, every term of the critical sequence is a limit ordinal below `δ`. Its supremum
+`λ ≤ δ` satisfies `j λ = λ`, because the sequence is a member of `V_ (λ + 1)` and `j` maps it to
+its tail. A function
 `F` as in §5.1 for the ordinals below `λ` is coded by a subset of `V_ (λ + 1)`, so it is a member
 of `V_ (λ + 2) ⊆ V_ (δ + 2)`, and `{j α | α < λ}` is a member of `V_ (λ + 1)`. The argument for
 the first item applies inside `V_ (δ + 2)`.
@@ -773,13 +794,14 @@ Let `κ` be a regular uncountable cardinal and `μ ≥ κ`. Prove that the follo
   `D ∈ M` for which `M` contains an injection of `D` into an ordinal below `j κ`;
 - there are such `M` and `j` for which some `D ∈ M` includes `{j α | α < μ.ord}` and `M` contains
   an injection of `D` into an ordinal below `j κ`;
-- every `κ`-complete filter on a type `I : Type u` that is generated by at most `μ` sets is
-  included in a `κ`-complete ultrafilter on `I`.
+- for every type `I : Type u` and every family `g` of at most `μ` subsets of `I`: if the
+  `κ`-complete filter generated by `g` (Mathlib's `Filter.cardinalGenerate`) is proper
+  (`Filter.NeBot`), then it is included in a `κ`-complete ultrafilter on `I`.
 
 Prove the consequences:
 
-- `κ` is strongly compact exactly when every `κ`-complete filter on every type `I : Type u`
-  is included in a `κ`-complete ultrafilter on `I`;
+- `κ` is strongly compact exactly when every proper `κ`-complete filter on every type
+  `I : Type u` is included in a `κ`-complete ultrafilter on `I`;
 - a strongly compact cardinal is measurable.
 
 *Needs:* Mathlib `Filter`, `CardinalInterFilter`, `Ultrafilter`; TransitiveModelsAndAbsoluteness
@@ -787,7 +809,7 @@ Prove the consequences:
 
 **Checks.**
 
-- For `κ = ℵ₀` every filter is included in an ultrafilter, and every ultrafilter is
+- For `κ = ℵ₀` every proper filter is included in an ultrafilter, and every ultrafilter is
   `ℵ₀`-complete: the filter-extension property holds at `ℵ₀`, which the definition excludes.
 - The third condition is the second at `X = {j α | α < μ.ord}`, which is a subset of `M` of
   cardinality `μ`.

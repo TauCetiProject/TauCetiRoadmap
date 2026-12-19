@@ -179,7 +179,7 @@ derivation, Lemma 9 on the top form of a kernel element, and the observation tha
 is `1`), and of Freudenburg, Theorem 4.5, both in characteristic zero, with two changes that
 remove the characteristic: the locally nilpotent derivation `Jac(f, ·)` is replaced by the
 exponential map `φ`, and the factorisation of the top form over an algebraically closed field
-together with the count of degrees of `∂(x)`, `∂(y)` is replaced by
+together with the count of degrees of the values of the derivation at `x` and `y` is replaced by
 LocallyNilpotentDerivationsAndExponentialMaps §5.3 and the nonvanishing of the linear part of a
 coordinate.
 
@@ -431,7 +431,8 @@ Prove (Kambayashi 1975, Lemma 2, for `Aff_2` and `J`; Serre, *Corps locaux*, Cha
   finite group `G` takes values in some `J^(d)`; either form may be used.
 
 *Needs:* §1.2; AnabelianGeometryAndNonabelianChabauty §0.1; Tau Ceti
-`TauCeti.GaloisDescent.span_invariants_eq_top`; Mathlib
+`TauCeti.GaloisDescent.span_invariants_eq_top`,
+`TauCeti.GaloisDescent.liftBaseChange_invariants_bijective`; Mathlib
 `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`, `Algebra.trace_surjective`.
 
 **Checks.**
@@ -453,7 +454,10 @@ Prove (Kambayashi 1975, Theorem 1 and Lemma 2):
 - `G` acts on `Aut_K K[x, y]` preserving `Aff_2(K)`, `J(K)` and `B(K)`.
 - `h1_aut_trivial` (Kambayashi, Lemma 2): `H¹(G, Aut_K K[x, y])` is trivial.
 
-Route for the first statement. The action of `Γ` preserves the length of elements of `U`. Two
+Route for the first statement. Here the *length* of an element of `U` is the number of letters of
+a reduced word for it, the letters lying alternately in `U₁ ∖ C` and `U₂ ∖ C`; elements of `C`
+have length zero. This is not the length `r` of §2.3, which counts the triangular letters only.
+The action of `Γ` preserves this length. Two
 equivalent arguments are available. The first is an induction on the pair formed by the maximal
 length `L` of the values `c(σ)` and the number of values of length `L`, ordered
 lexicographically. If `L ≤ 1` the values lie in one factor, since values in `U₁ ∖ C` at `σ` and
@@ -499,8 +503,8 @@ and Freudenburg, Theorem 5.2; the line is Dutta, Gupta and Lahiri, Theorem 2.9, 
 Route. `A` is finitely generated, and the isomorphism is defined over a finite subextension,
 hence over a finite Galois extension `K/k` (§4.1). The class of `A` in `H¹(G, Aut_K K[x, y])`
 is trivial by §4.3, so `A` is a trivial form by §4.1. Kambayashi's paper derives Theorem 3 from
-his Lemma 2 by the general theory of forms (Serre, *Cohomologie galoisienne*, Chapter III, §1)
-without spelling out the reduction to a finite Galois extension; that reduction is §4.1. For
+his Lemma 2 by the general theory of forms without spelling out the reduction to a finite Galois
+extension; that reduction is §4.1. For
 the line use
 `Aut_K K[x] = Aff_1(K)` (§1.1) and §4.2.
 

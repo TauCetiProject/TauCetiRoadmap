@@ -465,11 +465,13 @@ by the Blaschke product of its zeros gives a zero-free holomorphic function whos
 to 1 at the circle, and so does its reciprocal, so it is a unimodular constant by the maximum
 principle. A Blaschke product of degree `d` is a rational map of degree `d` commuting with the
 reflection `z ↦ 1/z̄`, with nonvanishing derivative on the unit circle, so its `2d − 2`
-critical points (FatouComponentsOfRationalMaps §0.1) are symmetric and `d − 1` of them lie in
-`𝔻`.
+critical points (Tau Ceti's
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`) are
+symmetric and `d − 1` of them lie in `𝔻`.
 
 *Needs:* ArithmeticDynamics §2.28b; FatouComponentsOfRationalMaps §§0.1, 0.2; Tau Ceti
-`TauCeti.riemannMapping`, `TauCeti.blaschkeProduct`, `TauCeti.norm_blaschkeProduct_eq_one`;
+`TauCeti.riemannMapping`, `TauCeti.blaschkeProduct`, `TauCeti.norm_blaschkeProduct_eq_one`,
+`TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`;
 Mathlib `IsProperMap`, `analyticOrderAt`, `Complex.eqOn_of_eqOn_frontier`.
 
 **Checks.**
@@ -975,6 +977,9 @@ The following belong elsewhere.
 All paths are relative to the Tau Ceti repository.
 
 - `TauCeti/Analysis/Complex/RiemannSurface/Degree.lean`: `TauCeti.RiemannSurface.degree`.
+- `TauCeti/Analysis/Complex/RiemannSurface/Differential/Canonical/Degree.lean`:
+  `TauCeti.RiemannSurface.FiniteHolomorphicMap.ramificationDegree_eq_two_mul_degree_sub_two`
+  (the ramification degree of a finite holomorphic self-map of the sphere is `2 deg − 2`).
 - `TauCeti/Analysis/Sobolev/WeakDeriv/Basic.lean`: `TauCeti.HasWeakFDerivOn`.
 - `TauCeti/Analysis/Complex/Wirtinger/Weak.lean`: `TauCeti.HasWeakConjWirtingerDerivOn`.
   `TauCeti/Analysis/Complex/Wirtinger/Weyl.lean`:
@@ -990,7 +995,7 @@ All paths are relative to the Tau Ceti repository.
 ### From TauCetiRoadmap.FatouComponentsOfRationalMaps
 
 - §0.1: rational maps as holomorphic self-maps of `OnePoint ℂ`, the formula for coprime
-  `P`, `Q`, uniqueness of the continuous extension, and the count `2d − 2` of critical points.
+  `P`, `Q`, and uniqueness of the continuous extension.
   §0.2: proper holomorphic maps of domains and their degree.
 - §§1.2, 1.3: the hyperbolic distance of a hyperbolic domain, the Schwarz–Pick lemma and the
   shrinking of hyperbolic balls at the boundary.
