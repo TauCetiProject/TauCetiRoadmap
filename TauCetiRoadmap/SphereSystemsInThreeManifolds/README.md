@@ -840,9 +840,9 @@ Contractibility from the vanishing of homotopy groups uses Whitehead's theorem (
 Mathlib `ContractibleSpace`.
 
 **Checks.**
-- For `M_{1,1}` the complex is the single vertex of the nonseparating sphere: every essential
-  sphere of `M_{1,1}` is either nonseparating (isotopic to the core) or separates off the boundary
-  sphere and is then boundary-parallel.
+- For `M_{1,1}` the complex is the single vertex of the nonseparating sphere: every sphere of
+  `M_{1,1}` that bounds no ball is either nonseparating (isotopic to the core) or separates off the
+  boundary sphere and is then boundary-parallel.
 
 ### Dependencies
 
@@ -935,10 +935,19 @@ the weight), marked by the composite of the standard rose of 1.3 with the projec
 a homeomorphism, equivariant along `ρ_n`; for `s ≥ 1` the same construction with thorns gives
 `SS(M_{n,s}) ≅ A_{n,s}`, equivariant along `Γ_{n,s} ≅ G_{n,s}` (5.5). Injectivity uses 4.3 (a simple
 system is determined up to isotopy by the homotopy classes of its members, which the marked graph
-determines); surjectivity realizes a marked graph by thickening it in `M_n` (the boundary of a
-regular neighbourhood of a graph embedded with `π₁`-isomorphism is a sphere system, by 1.3).
+determines). Surjectivity: the core spheres of 1.3 go to the rose with the standard marking, so by
+equivariance and the surjectivity of `ρ_n` (5.2) every marked rose is in the image. A marked graph
+`(Γ, m)` with a maximal tree `T` collapses to the marked rose `(Γ/T, π_T ∘ m)` (7.1), and
+`(Γ, m, λ)` is the image of that rose's system together with, for each edge of `T`, a sphere in the
+complementary `2n`-punctured 3-sphere that separates the punctures (the sides of the rose's
+spheres, that is the half-edges of the edges outside `T`) as removing the edge from `T` separates
+the vertices they are attached to, all weighted by `λ`. These spheres can be taken disjoint, the
+partitions coming from one tree, and the marking is `m`, since the projection to `Γ` followed by
+the collapse is homotopic to the projection to the rose and `π_T` is an isomorphism. For `s ≥ 1`
+the boundary sphere `∂₀` is placed among the punctures at the base vertex and `∂_i` at the vertex
+carrying the `i`-th thorn, and 5.5 replaces 5.2.
 
-*Needs:* §§1.3, 4.3, 5.5, 6.1, 7.2.
+*Needs:* §§1.3, 4.3, 5.2, 5.5, 6.1, 7.1, 7.2.
 
 **Checks.**
 - For `n = 2`, the system of the two core spheres maps to a rose, and adding the separating sphere
@@ -1015,8 +1024,8 @@ splitting and sliding in `ε`-cones, as in the cited proof.
 
 A sphere system in `M_{n,s}` is *coconnected* when its complement is connected. For a coconnected
 system `S` in `M_{n,s}` with `s ≥ 1`, an *enveloping sphere* is a sphere `S_e` disjoint from `S`
-separating `M_{n,s}` cut along `S` into two pieces, one of which is a punctured ball whose boundary
-consists of `S_e`, `∂₀` and the two sides of every member of `S` (Hatcher–Vogtmann 2004, §6,
+that cuts off, from `M_{n,s}` cut along `S`, a punctured ball whose boundary spheres other than
+`S_e` are exactly `∂₀` and both sides of each member of `S` (Hatcher–Vogtmann 2004, §6,
 Figure 5). Define (Hatcher–Vogtmann 2004, §6):
 
 - `Y_{n,s} ⊂ S(M_{n,s})`, the subcomplex of coconnected systems;
@@ -1060,7 +1069,7 @@ Prove:
   transitively on the `k`-simplices of `Y^±` and of `V^±` and realizes every permutation of the
   vertices of a simplex, Hatcher–Vogtmann 2004, proof of Theorem 4).
 
-*Needs:* §§6.1, 6.2, 7.4, 8.1; Layer 5; Tau Ceti `TauCeti.AbstractSimplicialComplex.orderComplex`,
+*Needs:* §§5.5, 6.1, 6.2, 7.4, 8.1; Tau Ceti `TauCeti.AbstractSimplicialComplex.orderComplex`,
 `AbstractSimplicialComplex.Realization`.
 
 **Checks.**
@@ -1091,12 +1100,20 @@ that the `q`-th row of `E¹` with `d¹` computes the homology of `X/Γ` with coe
 system `H_q(Γ_σ)`, the face maps being induced by inclusions and conjugations (Brown, *Cohomology
 of Groups*, Chapter VII, §§7–8).
 
-For `Γ_{n,s}` acting on `W_{n,s}` and on `X_{n,s}` (8.2), prove the inputs of Hatcher–Vogtmann
-2004, §§7–8: if a simplex has `k` distinct spheres, its stabilizer is the image of `Γ_{n−k,s}`
-(from the part of `M_{n,s}` on the far side of an enveloping sphere), and the map from
-`Γ_{n−k,s}` is an isomorphism (Hatcher 1995, Lemma 3.3); the coefficient system is constant on
-`W/Γ`, the permutations of the spheres of a simplex being realized by diffeomorphisms supported
-on the near side of its enveloping sphere, which commute with the stabilizer.
+For `Γ_{n,s}` acting on `W_{n,s}` (8.2), prove the inputs of Hatcher–Vogtmann 2004, §7: if a
+simplex has `k` distinct spheres, its stabilizer is the image of `Γ_{n−k,s}` (from the part of
+`M_{n,s}` on the far side of its enveloping sphere), and the map from `Γ_{n−k,s}` is an isomorphism
+(Hatcher 1995, Lemma 3.3); the coefficient system is constant on `W/Γ`, the permutations of the
+spheres of a simplex being realized by diffeomorphisms supported on the near side of its
+enveloping sphere, which commute with the stabilizer. For `Γ_{n,s}` acting on `X_{n,s}`, whose
+simplices carry no enveloping sphere, prove the input of Hatcher–Vogtmann 2004, §8: if a simplex
+has `k` distinct spheres, its stabilizer is the image of `Γ_{n−k,s+2k}`, from `M_{n,s}` cut along
+those spheres, a copy of `M_{n−k,s+2k}`, and that map is again an isomorphism (Hatcher 1995,
+Lemma 3.3). A sphere disjoint from them that cuts off, from `M_{n,s}` cut along them, a punctured
+ball whose other boundary spheres are exactly their sides and, when `s ≥ 1`, `∂₀` is an enveloping
+sphere of the simplex, for `s = 0` as well; its far side is a copy of `M_{n−k,t}` with
+`t = max(s, 1)`, and the image of `Γ_{n−k,t}` in the stabilizer is that of the iterated
+`μ : Γ_{n−k,t} → Γ_{n−k,s+2k}` that glues the punctured ball back.
 
 *Needs:* §§5.5, 8.2; CohomologyOfGroups §§2.3, 3.1, 3.2; Mathlib `groupHomology`,
 `groupHomology.map`.
@@ -1119,9 +1136,9 @@ fixed:
   added pieces `M_{n+i+1} ∖ M_{n+i}` and dual arcs chosen in the complement of the coconnected
   systems already used;
 - `Γ_{n,s}` acts on `Z_{n,s}` transitively on the simplices of each dimension, compatibly with `α`,
-  so `Γ_∞` acts on `Z_∞` and on `U_∞`, transitively on `k`-simplices; the quotient `U_∞/Γ_∞` is
-  contractible, being the direct limit of the quotients `U_n/Γ_n`, combinatorially the same as
-  `W_n/Γ_n` (8.2);
+  so `Γ_∞` acts on `Z_∞`, transitively on its `k`-simplices, and on `U_∞`; the quotient
+  `U_∞/Γ_∞` is contractible, being the direct limit of the quotients `U_n/Γ_n`, combinatorially the
+  same as `W_n/Γ_n` (8.2);
 - the stabilizer of a vertex of `U_n` is a copy `Γ'_{n−1}` of `Γ_{n−1,s}` whose inclusion is `μη`,
   `μη` commutes with `α`, and the inclusions of stabilizers of higher simplices are iterates of
   `μη`;
@@ -1131,7 +1148,7 @@ fixed:
   the quotient is acyclic, so `E²` vanishes there, and convergence to zero forces `d¹ = (μη)_*` to
   be onto in degree `i`; injectivity follows by passing back to finite `n` with 8.5 and `α = ημ`.
 
-*Needs:* §§4.2, 5.5, 8.2, 8.3.
+*Needs:* §§4.2, 5.5, 8.2, 8.3, 8.5.
 
 **Checks.**
 - A `k`-simplex of `Z_{n,s}` cuts `M_{n,s}` into a copy of `M_{n−k−1, s+2k+2}`, which is why the
