@@ -256,8 +256,8 @@ transposed pair.
 **Checks.**
 - The hypothesis `Fintype.card n ≤ N` is needed: `s = 0, 1, 0, 0, …` is realized on two states
   (`A = [[0, 1], [0, 0]]`, `B = (0, 1)ᵀ`, `C = (1, 0)`), and for `N = 1` the Hankel matrix `[0]`
-  has rank `0`; the factorization through `Fin 0` yields the empty triple, which realizes `0`,
-  not `s`.
+  has rank `0`; with the factorization through `Fin 0`, the only (empty) `A` gives
+  `O A R = 0 ≠ [1] = H⁺`, so no `A` exists (the empty triple realizes `0`, not `s`).
 - The rank hypothesis is needed for uniqueness: for `M = 0`, `N = 1`, `p = m = 1`, `r = 1` and
   `O = R = 0`, every `1 × 1` matrix `A` satisfies `O A R = 0`.
 - The triples of the Check of 2.1, with `N = max n 1`, `n + 1` and `n + 2`, and the factorization
