@@ -4966,7 +4966,8 @@ of its local comparisons. Its §2.2 uses the uniformizer-last boundary
 
 Section 7.3 supplies the norm-residue isomorphism `Kₙᴹ(F)/m ≃ Hⁿ(F,μ_m^⊗n)` for
 every field F, every m invertible in F and every n, and §7.4 the comparison
-`ℤ/m(i) ≃ τ≤i Rε_*μ_m^⊗i` on smooth schemes over a field containing 1/m.
+`ℤ/m(i) ≃ τ≤i Rε_*μ_m^⊗i` on smooth schemes over a perfect field containing 1/m,
+with the isomorphism on cohomology in degrees p ≤ i over every field containing 1/m.
 Section 5.2 uses them in the form of KTheoryFiniteLocalFields §3.0b; they are
 not planned again here.
 
