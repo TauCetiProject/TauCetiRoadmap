@@ -199,8 +199,8 @@ In particular prove the torus dimension equals the number of simple
 double modules using the actual conjugacy-class/centralizer dictionary.
 
 *Needs:* §§0.1–0.2 and 1.1; HopfBraidingAndDoubles §§0.1–0.2, 3.1–3.2;
-Mathlib native representations, finite group characters, tensor products,
-finite-dimensional *-algebras and matrix coefficients.
+Mathlib native representations, finite group characters, tensor products
+and finite-dimensional *-algebras.
 
 Check: the S₃ simple dimensions are 1,1,2,2,2,2,3,3; their squares sum to
 36 and the genus-two formula gives 116. The printed continuation after [K]
@@ -255,10 +255,12 @@ only their vertex/face penalties and define L(M)=range P_M. Prove which
 ribbon and local operators preserve it and its orthogonal complement.
 On a cellulated sphere prove the empty-site space is the ground line and
 the one-site space is also that line. Construct the endpoint vacuum
-idempotent C=|G|⁻¹Σ_gD_(1,g), the dual functional
-τ(F^(h,g))=|G|⁻¹δ_(g,1), their integral identities and the actual
-cleanup expansion (49)–(50). This is a spanning theorem by a family of
-operators, not a unitary map that compresses a larger Hilbert space.
+idempotent C=|G|⁻¹Σ_gD_(1,g), the dual element τ=|G|⁻¹Σ_hF^(h,1)
+of the ribbon algebra (as a functional on the local algebra,
+τ(D_(h,g))=|G|⁻¹δ_(g,1)), their integral identities, including
+F^(h,g)τ=τF^(h,g)=δ_(g,1)τ, and the actual cleanup expansion (49)–(50).
+This is a spanning theorem by a family of operators, not a unitary map
+that compresses a larger Hilbert space.
 
 The extended algebra has formal ordered words D F D′; construct its
 |G|⁶-dimensional normal form from the endpoint relations. Its actual
@@ -305,7 +307,7 @@ selects precisely the D-invariant tensor component. Prove independence
 of root, tree and representative choices.
 
 *Needs:* §§2.1–2.2 and 3.1; Mathlib finite-dimensional duals,
-matrix coefficients, invariant subspaces, linear isometries and commutants.
+invariant subspaces, linear isometries and commutants.
 
 Source: [K] (15)–(16), §5.4 and §6, (55)–(56). The dual convention
 distinguishes the local subtype space from the topological module.
@@ -316,9 +318,10 @@ distinguishes the local subtype space from the topological module.
 
 In 2.1's coordinates construct R_K=Σ_h B_h⊗A_h and its inverse
 Σ_h B_h⊗A_(h⁻¹). Prove unitarity, the two coproduct identities and
-Δᵒᵖ(x)=R_KΔ(x)R_K⁻¹ directly in the finite group basis. On homogeneous
-v_h∈V_h define c_K(v_h⊗w)=h·w⊗v_h, prove naturality, both hexagons,
-duality and unit compatibility, and identify it with flip∘R_K.
+Δᵒᵖ(x)=R_KΔ(x)R_K⁻¹ directly in the finite group basis; R_K⁻¹R_K=1 is
+proved by substituting (39), not by the geometric argument of [K]
+footnote 19. On homogeneous v_h∈V_h define c_K(v_h⊗w)=h·w⊗v_h, prove
+naturality, both hexagons, duality and unit compatibility, and identify it with flip∘R_K.
 
 Construct the native centre comparison by the actual half-braiding
 β_V(Y)(v_h⊗y)=h·y⊗v_h and its inverse, recovering the grading from
@@ -365,12 +368,17 @@ diagrams through the supplied monoidal structure. Compare the C₂ charge,
 flux and composite sectors with 1.2's logical/string operators.
 
 *Needs:* §§1.2, 2.1–2.2, 3.1–3.2 and 4.1; QuantumFoundations §2.1;
-Mathlib finite Hilbert sums, monoidal associators, duality, orthogonal
-projections and native braid-group presentations.
+Tau Ceti `TauCeti.BraidGroup` and its Artin presentation
+`TauCeti.BraidWordGroup` with `TauCeti.BraidWordGroup.toBraidMulEquiv`;
+Mathlib finite Hilbert sums, monoidal associators, duality and orthogonal
+projections.
 
 Check: magnetic Hurwitz exchange preserves ordered product and satisfies
-Yang–Baxter for all 216 S₃ triples. Fusion of opposite magnetic labels
-(v,v⁻¹) has neutral flux but can have nontrivial electric charge, as (59)
+Yang–Baxter for all 216 S₃ triples; in every group these are the
+convention checks `magneticBraid_preservesProduct` and
+`magneticBraid_yangBaxter` of [Suggested.lean](Suggested.lean), for
+`magneticBraid`, `braidLeft` and `braidRight`. Fusion of opposite magnetic
+labels (v,v⁻¹) has neutral flux but can have nontrivial electric charge, as (59)
 shows; it is not automatically the vacuum.
 
 Source: [K] §6, (55)–(59). These targets prove the finite model's operations,
@@ -391,10 +399,12 @@ General modular functors, perturbation/thermal stability, stochastic
 thresholds, infinite lattices, classification or realization of all physical
 phases and universal gate-set simulation are outside this finite-model scope.
 
-[Suggested.lean](Suggested.lean) gives magnetic-label braid signatures.
-These are aids, not the specification, and are not an exhaustive checklist:
-the README is definitive. Lattice carriers, Hamiltonian, ribbon maps and
-sector isometries are named construction targets, not bare Prop inputs.
+[Suggested.lean](Suggested.lean) gives the magnetic-label exchange of 4.2
+and its convention checks. These are aids, not the specification, and are
+not an exhaustive checklist: the README is definitive. The headline theorems
+of 1.1, 3.1, 3.2 and 4.2 are not stated there, because their lattice
+carriers, ribbon operators and finite-group double are construction targets
+here.
 
 ## Exact supplier contracts
 
@@ -442,5 +452,3 @@ adds lattice reindexing, orientation/support comparisons and geometry.
 - [Native local spin algebras](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/CStarAlgebra/QuantumSpin/LocalAlgebra.lean),
   configuration splitting, `inclusion`, `inclusion_inclusion` and
   `commute_inclusion_inclusion`, with alphabet G and sites the lattice edges.
-
-Author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
