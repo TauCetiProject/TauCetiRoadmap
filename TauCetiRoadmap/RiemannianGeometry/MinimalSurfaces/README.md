@@ -122,7 +122,8 @@ Boundaries with the parent and with other roadmaps:
   minimal-surface equation over `ℝⁿ` for `n ≥ 3` are owned by MinimalConesAndBernsteinProblem:
   the interior gradient estimate without an assumed gradient bound, Bernstein's theorem for
   `n ≤ 7` through minimizing cones, and the Bombieri–De Giorgi–Giusti entire graph over `ℝ⁸`.
-  That roadmap cites 2.1, 2.2, 3.5 and 7.3.
+  That roadmap builds on 2.1, 2.2, 3.5 and 7.3, and compares its Bernstein theorem for `n = 2`
+  with 7.6 and its statement `exists_affine_of_minimalSurfaceEquation`.
 
 ## Conventions
 
@@ -2731,7 +2732,12 @@ two-sidedness in the simply connected case.
 
 ## Downstream consumers
 
-No roadmap on main consumes this sub-roadmap. The parent's R1, R3, R4, R5a, R5b, R5c, R7 and
+- MinimalConesAndBernsteinProblem builds on 2.1, 2.2, 3.5 and 7.3, and compares its Bernstein
+  theorem with 7.6.
+- CanonicalModelsAndGonality §8.4 uses 10.3 and 10.4, and its §8.5 uses 10.3.
+- Poincare3D §9.5 uses 6.3b.
+
+The parent's R1, R3, R4, R5a, R5b, R5c, R7 and
 R8.2 and the surfaces sub-roadmap supply it and take nothing back. The one-sided curvature
 estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
 
