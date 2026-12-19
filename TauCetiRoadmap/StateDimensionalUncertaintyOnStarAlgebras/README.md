@@ -22,6 +22,7 @@ QuantumFoundations §4.2 is partly on Tau Ceti's `main` ([`TauCeti/Analysis/Inne
 - `LinearPMap.IsFormalAdjoint.robertson_schrodinger_le`, `LinearPMap.IsFormalAdjoint.robertson_schrodinger_expectation_le`: the Robertson–Schrödinger inequality.
 
 Layers 1–3 are the same inequality for a state on an algebra, where the Hilbert space is not given; on `M_d(ℂ)` with a vector state (6.4) they reduce to the vector form above.
+*Needs:* QuantumFoundations §4.2.
 
 ## Layer 1: A matrix lemma
 
