@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
 import Mathlib
+import TauCeti.GroupTheory.Coxeter.Hecke.Basis
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 
 /-!
@@ -16,11 +17,21 @@ and Tau Ceti; discharging them finishes neither a layer nor the roadmap.
 The statements cover realizations of a Coxeter matrix over a commutative ring and Demazure
 surjectivity (README §§0.1, 0.3), the regularity of the roots and the free rank-two decomposition
 of `Sym_k(X)` over the invariants of a simple reflection (§0.4), the polynomiality of the
-two-colored quantum binomials (Conventions 3), and two-colored Temperley–Lieb algebras with the
-uniqueness of two-colored Jones–Wenzl projectors and Hazi's existence theorem (§0.5).
+two-colored quantum binomials (Conventions 3), two-colored Temperley–Lieb algebras with the
+uniqueness of two-colored Jones–Wenzl projectors and Hazi's existence theorem (§0.5), and
+Elias–Williamson's positivity theorems for every Coxeter system: the coefficients of the
+Kazhdan–Lusztig basis in the standard basis and the structure constants of the Kazhdan–Lusztig
+basis have nonnegative coefficients (§4.3), and so, up to the sign `(−1)^{ℓ(x)−ℓ(z)}`, do the
+coefficients of the standard basis in the Kazhdan–Lusztig basis (§4.4). The bar involution and
+the Kazhdan–Lusztig basis elements enter these statements as hypotheses, through their
+characterizations (§1.1); the coefficients of `b_x` determine the Kazhdan–Lusztig polynomials by
+`h_{y,x} = v^{ℓ(x)−ℓ(y)} P_{y,x}(v⁻²)` (Conventions 5).
 
 Carriers: Mathlib's `CoxeterMatrix`, `CoxeterMatrix.IsLiftable`, `SymmetricAlgebra`, `FreeAlgebra`,
-`RingQuot`, `MvPolynomial` and `FractionRing`; Tau Ceti's `SymmetricAlgebra.map`.
+`RingQuot`, `MvPolynomial`, `FractionRing` and `LaurentPolynomial` with
+`LaurentPolynomial.invert`; Tau Ceti's `SymmetricAlgebra.map`, `CoxeterMatrix.HeckeAlgebra`,
+`CoxeterMatrix.HeckeAlgebra.T`, `CoxeterMatrix.HeckeAlgebra.Tw` and
+`CoxeterMatrix.HeckeAlgebra.basisTw`.
 
 Not statable at the pins:
 
@@ -31,12 +42,8 @@ Not statable at the pins:
   definition available at the pins; so the categories `BSBim` and `SBim`, characters, the Hom
   formula, Soergel's classification and categorification theorems (§§1.2–1.4) and Soergel's
   conjecture (§§4.2, 4.5) lack their carrier.
-* The Kazhdan–Lusztig basis and the bar involution of §1.1 need the Kazhdan–Lusztig polynomials of
-  the KazhdanLusztigCombinatorics roadmap, which are not in the library; hence also the
-  nonnegativity of the coefficients of Kazhdan–Lusztig polynomials (§4.3) and inverse
-  Kazhdan–Lusztig positivity (§4.4).
-* The diagrammatic Hecke category `𝒟` (Layer 2) needs presented graded linear monoidal categories
-  (TwoKacMoodyAlgebras §§0.2–0.3).
+* The diagrammatic Hecke category `𝒟` (Layer 2), and with it the `p`-canonical basis (§5.1), needs
+  presented graded linear monoidal categories (TwoKacMoodyAlgebras §§0.2–0.3).
 * The Rouquier complexes (§3.2), their braid relations and the Khovanov–Seidel relations they
   satisfy in type `A` (§3.3), Rouquier's formula (§3.4), Hodge theory (Layer 4) and faithfulness
   (§5.2) need the graded `B_s`; the monoidal homotopy category of §3.1 is not in Mathlib.
@@ -83,11 +90,6 @@ def reflection (s : B) : Module.End k X :=
 for every `s`, both `f ↦ f(α_s)` on `X*` and `α_s^∨` on `X` are surjective. -/
 def DemazureSurjective : Prop :=
   ∀ s, (∃ f : Module.Dual k X, f (P.root s) = 1) ∧ ∃ x : X, P.coroot s x = 1
-
-/-- Demazure surjectivity holds when `2` is a unit (README §0.3). -/
-theorem demazureSurjective_of_isUnit_two (h : IsUnit (2 : k)) [Module.Free k X]
-    [Module.Finite k X] : P.DemazureSurjective := by
-  sorry
 
 /-- The roots are nonzerodivisors in `Sym_k(X)` under Demazure surjectivity (README §0.4), by
 splitting `X = k α_s ⊕ ker f`. -/
@@ -224,5 +226,80 @@ theorem exists_isJonesWenzl_iff [Nontrivial R] :
 end TwoColoredTemperleyLieb
 
 end TwoColoredTL
+
+/-! ## Layer 1: the Hecke algebra and the Kazhdan–Lusztig basis -/
+
+section KazhdanLusztig
+
+variable {B W : Type*} [Group W] {M : CoxeterMatrix B}
+
+/-- The parameter `v⁻¹ − v` of the Hecke algebra `H = CoxeterMatrix.HeckeAlgebra M (v⁻¹ − v)`
+over `𝒜 = ℤ[v, v⁻¹]`, with `v = LaurentPolynomial.T 1` (README Conventions 5): in `H`,
+`H_s² = (v⁻¹ − v) H_s + 1`. -/
+abbrev heckeParam : LaurentPolynomial ℤ := LaurentPolynomial.T (-1) - LaurentPolynomial.T 1
+
+/-- `bar` is the **bar involution** of `H` (README Conventions 5, §1.1): it is `v ↦ v⁻¹` on `𝒜`
+and sends each `H_s` to `H_s⁻¹`. These two conditions determine `bar`, since `𝒜` and the `H_s`
+generate `H` and each `H_s` is a unit; the bar involution satisfies them. -/
+def IsBarInvolution (bar : M.HeckeAlgebra heckeParam →+* M.HeckeAlgebra heckeParam) : Prop :=
+  (∀ a : LaurentPolynomial ℤ,
+      bar (algebraMap _ _ a) = algebraMap _ _ (LaurentPolynomial.invert a)) ∧
+    ∀ s : B, bar (CoxeterMatrix.HeckeAlgebra.T M heckeParam s) *
+      CoxeterMatrix.HeckeAlgebra.T M heckeParam s = 1
+
+/-- `b` is the **Kazhdan–Lusztig basis element** `b_x` (README Conventions 5, §1.1;
+Elias–Williamson, Soergel calculus, Theorem 2.3): `b` is fixed by the bar involution `bar`, its
+coefficient on `H_x` in the standard basis is `1`, and its coefficient on every other `H_y` lies
+in `v ℤ[v]`. For each `x` exactly one such element exists. -/
+def IsKazhdanLusztigElement (cs : CoxeterSystem M W)
+    (bar : M.HeckeAlgebra heckeParam →+* M.HeckeAlgebra heckeParam) (x : W)
+    (b : M.HeckeAlgebra heckeParam) : Prop :=
+  bar b = b ∧ (CoxeterMatrix.HeckeAlgebra.basisTw heckeParam cs).repr b x = 1 ∧
+    ∀ y ≠ x, ∃ p : Polynomial ℤ, (CoxeterMatrix.HeckeAlgebra.basisTw heckeParam cs).repr b y =
+      LaurentPolynomial.T 1 * Polynomial.toLaurent p
+
+/-! ## Layer 4: Kazhdan–Lusztig positivity -/
+
+/-- **Positivity of Kazhdan–Lusztig polynomials** (README §4.3; Elias–Williamson, Hodge theory,
+Corollary 1.2 (1)): for every Coxeter system, every coefficient of `h_{y,x}`, the coefficient of
+`H_y` in `b_x`, is nonnegative. Since `h_{y,x} = v^{ℓ(x)−ℓ(y)} P_{y,x}(v⁻²)`, so is every
+coefficient of every Kazhdan–Lusztig polynomial. -/
+theorem IsKazhdanLusztigElement.coeff_nonneg (cs : CoxeterSystem M W)
+    {bar : M.HeckeAlgebra heckeParam →+* M.HeckeAlgebra heckeParam} (hbar : IsBarInvolution bar)
+    {x : W} {b : M.HeckeAlgebra heckeParam} (hb : IsKazhdanLusztigElement cs bar x b)
+    (y : W) (n : ℤ) :
+    0 ≤ ((CoxeterMatrix.HeckeAlgebra.basisTw heckeParam cs).repr b y).coeff n := by
+  sorry
+
+/-- **Positivity of the structure constants** (README §4.3; Elias–Williamson, Hodge theory,
+Corollary 1.2 (2)): if `b z` is the Kazhdan–Lusztig basis element of `z` for every `z`, then
+`b x * b y = Σ_z μ_z b z` with every coefficient of every `μ_z ∈ 𝒜` nonnegative. The `b z` form an
+`𝒜`-basis of `H` (README §1.1), so the `μ_z` are the structure constants. -/
+theorem exists_structureConstants_nonneg (cs : CoxeterSystem M W)
+    {bar : M.HeckeAlgebra heckeParam →+* M.HeckeAlgebra heckeParam} (hbar : IsBarInvolution bar)
+    {b : W → M.HeckeAlgebra heckeParam} (hb : ∀ z, IsKazhdanLusztigElement cs bar z (b z))
+    (x y : W) :
+    ∃ μ : W →₀ LaurentPolynomial ℤ,
+      b x * b y = Finsupp.linearCombination (LaurentPolynomial ℤ) b μ ∧
+        ∀ z n, 0 ≤ (μ z).coeff n := by
+  sorry
+
+/-- **Inverse Kazhdan–Lusztig positivity** (README §4.4; Elias–Williamson, Hodge theory,
+Remark 6.10): if `b z` is the Kazhdan–Lusztig basis element of `z` for every `z`, then
+`H_x = Σ_z g_z b z` with `(−1)^{ℓ(x)−ℓ(z)} g_z ∈ ℤ_{≥0}[v]`: no negative power of `v` occurs in
+`g_z`, and the coefficients of `(−1)^{ℓ(x)−ℓ(z)} g_z` are nonnegative (the sign is written with
+`ℓ(x) + ℓ(z)`, of the same parity). -/
+theorem exists_inverseKazhdanLusztig_nonneg (cs : CoxeterSystem M W)
+    {bar : M.HeckeAlgebra heckeParam →+* M.HeckeAlgebra heckeParam} (hbar : IsBarInvolution bar)
+    {b : W → M.HeckeAlgebra heckeParam} (hb : ∀ z, IsKazhdanLusztigElement cs bar z (b z))
+    (x : W) :
+    ∃ g : W →₀ LaurentPolynomial ℤ,
+      CoxeterMatrix.HeckeAlgebra.Tw heckeParam cs x =
+          Finsupp.linearCombination (LaurentPolynomial ℤ) b g ∧
+        ∀ z n, 0 ≤ (-1) ^ (cs.length x + cs.length z) * (g z).coeff n ∧
+          (n < 0 → (g z).coeff n = 0) := by
+  sorry
+
+end KazhdanLusztig
 
 end TauCetiRoadmap.SoergelBimodules

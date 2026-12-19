@@ -3,9 +3,9 @@
 **Summary.** Fix a Coxeter system `(W, S)` with Coxeter matrix `M` on an index set `B`, and a
 commutative ring `k`. A *realization* of `(W, S)` over `k` is a free `k`-module `X` of finite rank
 (the role of `𝔥*`) with *roots* `α_s ∈ X` and *coroots* `α_s^∨ ∈ X* = Hom_k(X, k)`, such that
-`α_s^∨(α_s) = 2` and the reflections `s(x) = x − α_s^∨(x) α_s` satisfy the relations of `W`,
-together
-with a condition on two-colored quantum binomials for each finite `m_st` (Conventions 3). The
+`α_s^∨(α_s) = 2` and the reflections `s(x) = x − α_s^∨(x) α_s` satisfy the relations of `W`.
+*Abe's condition* on a realization asks moreover that the two-colored quantum binomials
+`[m_st choose j]`, `0 < j < m_st`, vanish for each finite `m_st` (Conventions 3). The
 polynomial ring `R = Sym_k(X)`, graded with `X` in degree `2`, carries the action of `W`; for
 `s ∈ S` the invariants `R^s` and the *Bott–Samelson bimodule* `B_s = R ⊗_{R^s} R(1)` generate, under
 tensor product over `R`, direct sums, shifts and direct summands, the monoidal category `SBim` of
@@ -19,7 +19,8 @@ graded link homology. Its headline theorems are these.
   Bott–Samelson bimodule of a reduced expression of `w` and in none of a shorter expression. The
   character map `ch` is an isomorphism of `ℤ[v, v⁻¹]`-algebras from the split Grothendieck ring of
   `SBim` to the Hecke algebra `H` of `(W, S)`, with `ch(B_s) = b_s`, and the graded rank of
-  `Hom(B, B′)` is the standard form `(ch B, ch B′)`.
+  `Hom^•(B, B′)` over `R` is `\overline{(ch B, \overline{ch B′})}`, for the standard form
+  `( , )` and the bar involution of `H`.
 - *The diagrammatic Hecke category* (Elias–Khovanov, Elias–Williamson, Hazi). For a realization
   over an integral domain satisfying Demazure surjectivity and Abe's condition, for `W` with no
   parabolic subgroup of type `H₃`, the `k`-linear monoidal category `𝒟` presented by
@@ -30,10 +31,14 @@ graded link homology. Its headline theorems are these.
   infinite field of characteristic `≠ 2` it is monoidally equivalent to `SBim`.
 - *Rouquier complexes* (Rouquier, Libedinsky–Williamson, Jensen). The complexes
   `F_s = (B_s → R(1))` and `F_s⁻¹ = (R(−1) → B_s)` are mutually inverse in the bounded homotopy
-  category `K^b(SBim)`, satisfy the braid relations, and give a monoidal functor from the
-  Artin–Tits braid group of `(W, S)` to the invertible objects of `K^b(SBim)`; the Hom spaces
-  between the complexes of positive and negative lifts of elements obey Rouquier's formula, and
-  for finite `W` the action is faithful.
+  category `K^b(SBim)`. In Rouquier's setting (a faithful geometric realization of `W`, with `S`
+  finite, over a field in which `2m_st` is a unit for every finite `m_st`) and in type `A` (the
+  `gl_n` realization over every commutative ring, the `sl_n` realization over fields of
+  characteristic `≠ 2`) they satisfy the braid relations and give a monoidal functor from the
+  Artin–Tits braid group of `(W, S)` to the invertible objects of `K^b(SBim)`. For such a
+  realization that is reflection faithful over an infinite field of characteristic `≠ 2`, the Hom
+  spaces between the complexes of positive and negative lifts of elements obey Rouquier's formula;
+  for finite `W` and its geometric realization over `ℝ` the action is faithful.
 - *Hodge theory and positivity* (Elias–Williamson). For Elias–Williamson's real realization,
   `ch(B_x) = b_x` for every `x` (Soergel's conjecture), and by base change of intersection forms
   the same holds for the Cartan realization of a finite Weyl group over every field of
@@ -395,7 +400,9 @@ Work in Tau Ceti's `CoxeterMatrix.HeckeAlgebra M (v⁻¹ − v)` over `𝒜 = La
   (whose parameter `v⁻¹ − (v⁻¹)⁻¹` is `v⁻¹ − v`), and `H_s⁻¹ = H_s + v − v⁻¹`;
 - the **bar involution**: the unique ring involution of `H` that is `v ↦ v⁻¹` on `𝒜` and sends
   `H_s` to `H_s⁻¹`; then `H̄_x = (H_{x⁻¹})⁻¹`. Build it with `CoxeterMatrix.HeckeAlgebra.lift`
-  composed with the semilinear base change along `v ↦ v⁻¹`;
+  composed with the semilinear base change along `v ↦ v⁻¹`. The two properties determine it;
+  `IsBarInvolution` (Suggested.lean) is this characterization, with the parameter `v⁻¹ − v`
+  written `heckeParam`;
 - the **comparison with KazhdanLusztigCombinatorics**: the ring automorphism `ι : v ↦ v⁻¹` of `𝒜`
   induces a `ι`-semilinear ring isomorphism from `CoxeterMatrix.HeckeAlgebra M (v − v⁻¹)` (the
   normalization of KazhdanLusztigCombinatorics §1.2, through Tau Ceti's
@@ -414,7 +421,8 @@ Work in Tau Ceti's `CoxeterMatrix.HeckeAlgebra M (v⁻¹ − v)` over `𝒜 = La
   `b_x = Σ_{y ≤ x} v^{ℓ(x)−ℓ(y)} P_{y,x}(v^{−2}) H_y` with `P` the polynomials of
   KazhdanLusztigCombinatorics §1.3, and `{b_x}` is an `𝒜`-basis. Define the basis by this
   formula, for finite or infinite `W` (the sum is over the finite Bruhat interval below `x`,
-  KazhdanLusztigCombinatorics §1.1), and prove that it is self-dual and the unique such element;
+  KazhdanLusztigCombinatorics §1.1), and prove that it is self-dual and the unique such element.
+  `IsKazhdanLusztigElement` (Suggested.lean) is the characterization;
 - `b_s = H_s + v` and `b_s² = (v + v⁻¹) b_s`;
 - the *standard trace* `ε(H_x) = δ_{x,e}` and the *standard form* `(h, h′) = ε(a(h) h′)`, where `a`
   is the `𝒜`-linear anti-involution with `a(H_x) = H_{x⁻¹}` (Tau Ceti's
@@ -685,7 +693,8 @@ Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category
   lift. TwoKacMoodyAlgebras §0.4 has the field case; prove this generalization beside it.
 - **Indecomposables** (Elias–Williamson, Soergel calculus, Theorem 6.25). Over a complete local
   ring, for each `w ∈ W` there is a unique indecomposable summand `B_w` of `B_{w̲}` (any reduced
-  expression) that is not a summand of any `B_{y̲}(i)` with `ℓ(y) < ℓ(w)`; `{B_w(i)}` is a complete
+  expression) that is not a summand of any `B_{y̲}(i)` with `y̲` a reduced expression of some
+  `y < w` in the Bruhat order; `{B_w(i)}` is a complete
   irredundant set of indecomposables, and `B_w` is independent of the reduced expression up to
   isomorphism.
 - **Diagrammatic character** (Elias–Williamson, Soergel calculus, §6.5 and Definition 6.23). Let
@@ -961,10 +970,13 @@ dominant cone up to the continuity argument used there.
   `ch(B_x)` has coefficients the graded ranks of the subquotients of the `Δ`-filtration, which are
   in `ℤ_{≥0}[v^{±1}]`; Soergel's conjecture identifies it with `b_x`.
 - **Positivity of structure constants** (Hodge theory, Corollary 1.2 (2)).
-  `b_x b_y = Σ_z μ^z_{x,y} b_z` with `μ^z_{x,y} ∈ ℤ_{≥0}[v^{±1}]`, from the decomposition of `B_x ⊗ B_y` into indecomposables.
+  `b_x b_y = Σ_z μ^z_{x,y} b_z` with `μ^z_{x,y} ∈ ℤ_{≥0}[v^{±1}]`, from the decomposition of
+  `B_x ⊗ B_y` into indecomposables.
 - Both statements are independent of the realization, being statements about `H`; the infinite `S`
   case reduces to finite `S` since each statement involves finitely many generators (a parabolic
   subgroup generated by the support of `x` and `y`, whose Kazhdan–Lusztig basis is the restriction).
+  For every Coxeter system they are `IsKazhdanLusztigElement.coeff_nonneg` and
+  `exists_structureConstants_nonneg` (Suggested.lean).
 
 *Needs:* §4.2, §1.1; KazhdanLusztigCombinatorics §1.3.
 
@@ -987,7 +999,9 @@ For `𝔥_EW`, with `F_x` the minimal complex homotopy equivalent to the Rouquie
   unless
   `i ≡ ℓ(x) − ℓ(z) (mod 2)`, so `(−1)^{ℓ(x)−ℓ(z)} g_{z,x} ∈ ℤ_{≥0}[v]`. Prove the comparison of
   `g_{z,x}` with the inverse Kazhdan–Lusztig polynomials `Q` of KazhdanLusztigCombinatorics §1.4,
-  and deduce that their coefficients are nonnegative.
+  and deduce that their coefficients are nonnegative. Like §4.3, the statement on `g_{z,x}`
+  concerns `H` alone and extends to infinite `S` by the same reduction; it is
+  `exists_inverseKazhdanLusztig_nonneg` (Suggested.lean).
 
 *Needs:* §§3.4, 4.2; KazhdanLusztigCombinatorics §1.4; EquivariantGlNLinkHomology §1.5 (Gaussian
 elimination).
@@ -1157,8 +1171,11 @@ bigraded `k`-modules `HH(F^H(β))`; its cohomology `HHH(β)` is a triply graded 
 (Hogancamp, Definition 3.3, over `ℤ`; Khovanov, the definition before Theorem 1, over `ℚ`, in
 Hochschild homology and for the reduced realization). Since `F^H(β)` is defined up to homotopy
 equivalence (§3.3) and `HH` is additive, `HHH(β)` is well defined up to isomorphism (Khovanov,
-Proposition 1). The reduced version `HHH̄(β)` uses the `sl_n` realization `R̄_n` (§0.2); over `ℚ`,
-`R_n = R̄_n ⊗ ℚ[x₁ + ⋯ + x_n]` with the second factor central and `W`-invariant, so
+Proposition 1). The reduced version `HHH̄(β)`, over `ℚ`, uses the `sl_n` realization: `X̄ ⊂ ℚ^n`
+the span of the roots `x_i − x_{i+1}` of the `gl_n` realization (§0.2), with the restricted
+coroots (its Cartan matrix is that of type `A_{n−1}`), and `R̄_n = Sym(X̄)`. Since
+`ℚ^n = X̄ ⊕ ℚ(x₁ + ⋯ + x_n)`, `R_n = R̄_n ⊗ ℚ[x₁ + ⋯ + x_n]` with the second factor central and
+`W`-invariant, so
 `HHH(β) ≅ HHH̄(β) ⊗ HH(ℚ[x₁ + ⋯ + x_n])` and the Poincaré series differ by the factor `U`.
 
 *Needs:* §§3.3, 6.1.
@@ -1276,10 +1293,14 @@ Tau Ceti `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace`,
   `(𝔞⁻¹ + 𝔞/t)/(q⁻¹ − q)` at `t = −1`), and satisfies
   `−𝔞⁻¹ χ̂(L₊) + 𝔞 χ̂(L₋) = (q − q⁻¹) χ̂(L₀)` (`TauCeti.MarkovBraid.heckeTrace_skein`): it is the
   unnormalized HOMFLYPT polynomial in Hogancamp's variables `𝔞, q`.
-- **Reduced homology.** `HHH̄(L)`, normalized the same way, has Euler characteristic `P(L)`; over
-  `ℚ` it is Khovanov–Rozansky's reduced triply graded homology up to regrading (Khovanov,
-  Theorem 1). The comparison with the matrix factorization definition is outside the roadmap
-  (Scope).
+- **Reduced homology.** Normalize `HHH̄(β)` (§6.2) with the exponent `w − n + 1` in place of
+  `w − n`: shift it by `−2(w − n + 1)` in internal degree and by `(w − n + 1)/2` in Hochschild and
+  in cohomological degree, which multiplies its series by `(t^{1/2} a^{1/2} q⁻²)^{w − n + 1}`. The
+  result `HHH̄(L)` depends only on `L`, and its Euler characteristic is `P(L)`: by §6.2 the Euler
+  characteristic of `HHH̄(β)` is `χ(β)/U`, so the normalized one is `νq⁻² · C · P(L)/U = P(L)`.
+  Normalized with the exponent `w − n` it would be `q²ν⁻¹ P(L)`. It is Khovanov–Rozansky's reduced
+  triply graded homology up to regrading (Khovanov, Theorem 1). The comparison with the matrix
+  factorization definition is outside the roadmap (Scope).
 
 *Needs:* §§6.3–6.4; TypeAHeckeAlgebras §2.3; GeometricTopology §§4.2, 4.6; Tau Ceti
 `TauCeti.heckeBraidInvariant`, `TauCeti.MarkovBraid.heckeTrace`,
@@ -1296,6 +1317,9 @@ Tau Ceti `TauCeti.InfiniteTypeAHeckeAlgebra.ocneanuTrace`,
   `C · 𝔞(q⁻² − 1 + q² − 𝔞²)/(q⁻¹ − q)`, and the skein relation with `L₊` the Hopf link, `L₋` the
   two-component unlink and `L₀` the unknot reads
   `−𝔞⁻¹ χ̂(Hopf) + 𝔞 C² = (q − q⁻¹) C`, which holds.
+- Reduced unknot (`1 ∈ B_1`): `X̄ = 0`, so `R̄_1 = ℚ` and `HHH̄` is `ℚ` in degree `(0, 0, 0)`; the
+  exponent `w − n + 1` is `0`, and the Euler characteristic is `1 = P(unknot)`. With the exponent
+  `w − n` of `HHH(L)` it would be `(νq⁻²)⁻¹ = q²ν⁻¹`.
 
 ## Scope and ownership
 
@@ -1357,7 +1381,7 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
   Libedinsky–Williamson (Remark 3) deduce from §3.4's setting through that extension.
 - Braid relations for Rouquier complexes of a general realization beyond the settings listed in
   §3.3 (Rouquier's setting; type `A` over fields of characteristic `≠ 2`, over `ℤ`, and over any
-  `k` by the base change written out there): not yet sourced, and not a target here. The integral
+  `k` by the base change written out there): not sourced, and not a target here. The integral
   type `A` input rests on Krasner §4, whose `ℤ`-linear diagrammatic foundations Elias–Krasner §5.2
   sketch without complete proofs.
 - Matrix factorizations, the Khovanov–Rozansky definition of triply graded homology, its comparison
@@ -1500,7 +1524,8 @@ for the comparison only.
   Remark 3.1, Remark 3.2; Theorem 3.6; Lemma 3.7; Corollary 4.3; Lemmas 6.4, 6.5;
   Proposition 6.8; Theorem 6.9; Remark 6.10; Theorems 6.19–6.21).
 - [EW-SC] B. Elias and G. Williamson, *Soergel calculus*, Represent. Theory 20 (2016),
-  arXiv:1309.0865 (Theorem 2.3; Lemma 2.10; Remark 2.13; Definitions 3.1, 3.5, 3.6, 3.8;
+  arXiv:1309.0865, cited in the numbering of arXiv v1, which the published version does not
+  share (Theorem 2.3; Lemma 2.10; Remark 2.13; Definitions 3.1, 3.5, 3.6, 3.8;
   Example 3.2; Assumption 3.7; Claim 3.9; Remarks 3.10, 3.12; Theorems 3.14, 3.15;
   Conjecture 3.16; Remark 3.17; Definitions 5.2, 5.12; Remark 5.3; Claim 5.13; Theorem 6.11;
   Corollary 6.13; Proposition 6.22; Definition 6.23; Lemma 6.24; Theorem 6.25; Corollaries 6.8,
