@@ -7,8 +7,9 @@ noncommutative ring exists only under an Ore condition. This roadmap builds the 
 answer and its categorical relatives. Its objects are the derived localization `L_S A` of a DG
 algebra at a set `S` of homogeneous cohomology classes, in the sense of Braun, Chuang and Lazarev;
 the localization of a DG category at a set of morphisms, in the sense of Toën; and the
-localization `C_S` of a DG category at a multiplicative set of homogeneous central elements of
-its Hom cohomology, of any degree, including bigraded categories and elements of nonzero degree.
+localization `C_S` of a DG category at a multiplicative set of homogeneous elements of the graded
+centre of its triangulated hull, of any degree, including bigraded categories and elements of
+nonzero degree.
 Around these it builds the graded Ore localization, the homotopy theory of DG algebras and DG
 categories that the universal properties need, the localization of DG modules, and the
 two-sided bar constructions with which localization is compared to derived tensor products.
@@ -26,10 +27,13 @@ by the cones of the `s ∈ S`, and `D(L_S A)` is the Verdier quotient of `D(A)` 
 `H(L_S A) ≅ S⁻¹ H(A)`; for a non-Ore set the cohomology of `L_S A` is in general not a ring of
 fractions.
 
-The second is the fraction theorem for central denominators. Let `C` be a small DG category and
-`S` a multiplicative set of homogeneous elements of the graded centre of its cohomology category
-`H*(C)`, that is, families `s_X ∈ H^n End(X)` commuting with all morphisms up to the Koszul sign.
-Let `C_S` be the DG category with the objects of `C` obtained by killing the cones of all `s_X`.
+The second is the fraction theorem for central denominators (Benson, Iyengar and Krause, with
+Drinfeld's Verdier comparison). Let `C` be a small DG category and `S` a multiplicative set of
+homogeneous elements of the graded centre of the homotopy category `H⁰(pretr C)` of its
+pretriangulated envelope, that is, natural transformations `s : 𝟭 ⟶ ⟦n⟧` of that triangulated
+category; on the objects of `C` they restrict to families `s_X ∈ H^n End(X)` commuting with all
+morphisms of `H*(C)` up to the Koszul sign. Let `C_S` be the DG category with the objects of `C`
+obtained by killing the cones of all `s_X` for `X` in `C`.
 Then `H* Hom_{C_S}(X, Y) ≅ S⁻¹ H* Hom_C(X, Y)`, the action of `s` through the source and through
 the target giving the same fractions, and the derived extension of a module along `C → C_S`
 takes fractions on cohomology: `H*(M ⊗^L_C C_S)(X) ≅ S⁻¹ H*M(X)`. For `S` of bidegree zero,
@@ -43,7 +47,9 @@ subcategory, on the objects of `C`, of the Drinfeld quotient of the pretriangula
 the cones of `S`; the homotopy category of its pretriangulated envelope is the Verdier quotient by
 those cones, and its derived category is that of the `S`-local `C`-modules.
 
-The fourth is formality and rigidity for a chosen grading. Let `C` be a DG category on which an
+The fourth is formality and rigidity for a chosen grading (Schnürer and Canonaco–Stellari for
+formality; Genovese, Lowen and Van den Bergh for rigidity in the ungraded case, which the shear
+regrading by the δ-degree extends). Let `C` be a DG category on which an
 abelian group `Γ` acts, with a weight: a homomorphism `w : Γ → ℤ` and integers `ω(X)` on the
 objects with `ω(X⟨γ⟩) = ω(X) + w(γ)`, defining the degree `δ = n + ω(Y) − ω(X)` of a morphism
 `X → Y` of cohomological degree `n`. For a bigraded category with homological degree `h`, quantum
@@ -53,8 +59,8 @@ formal: truncation gives a zigzag of quasi-equivalences between `C` and its coho
 If in addition the cohomology is projective over `k`, the transformation complexes, computed as
 product-totalized derived ends, between functors out of `C` into Homs without negative
 δ-cohomology have no negative δ-cohomology and have the natural transformations of cohomology
-functors in δ-degree `0`; so such functors and transformations, in one or several variables, are
-determined by their cohomology up to contractible choice. Transformation complexes, formed over
+functors in δ-degree `0`; so such functors and transformations are determined by their
+cohomology. Transformation complexes, formed over
 the derived enveloping category `C ⊗^L Cᵒᵖ`, are invariant under Morita equivalence, so they are
 computed on generators.
 
@@ -242,7 +248,8 @@ construct its graded cohomology category `H*(C)`: the objects of `C`, the `k`-mo
 classes by the Leibniz rule, whose degree-zero part is `H⁰(C)` (`TauCeti.DGHomotopyCategory`). For
 `C` and the homotopy category `H⁰(pretr C)` of its pretriangulated envelope (DGAInfinity §5.4),
 construct the restriction from `Z*(H⁰(pretr C))` to `Z*(H*(C))`; it is not surjective in general,
-and Layer 5 needs only elements of `Z*(H*(C))`. Give the `Γ`-graded versions of Convention 7.
+and Layer 5 takes its denominators in `Z*(H⁰(pretr C))`. Give the `Γ`-graded versions of
+Convention 7.
 *Needs:* §0.2; Mathlib `CategoryTheory.CatCenter`; DGAInfinity §§1.2, 5.4; Tau Ceti
 `TauCeti.DGHomotopyCategory`.
 
@@ -626,25 +633,30 @@ ModelCategories §3.5.
 
 Balmer, *Spectra, spectra, spectra*, Theorem 3.6, Proposition 3.7 and Lemma 3.8, supplies the
 fraction theorem for tensor triangulated categories, whose proof uses only the central action;
+Benson–Iyengar–Krause, *A local-global principle for small triangulated categories*, Lemma 3.5,
+supplies it for an essentially small triangulated category with a central action of a graded
+commutative ring, denominators of any degree and cones taken on a set of objects whose thick
+closure is the whole category; Drinfeld, Theorem 3.4, carries it to DG quotients;
 Hovey–Palmieri–Strickland, Theorem 3.3.7 (as cited in Balmer, Construction 3.5), and
-Benson–Iyengar–Krause, Section 4, give the compactly generated forms; BCL, Theorem 5.3, the
-one-object DG case.
+Benson–Iyengar–Krause, *Local cohomology and support for triangulated categories*, Section 4,
+give the compactly generated forms; BCL, Theorem 5.3, the one-object DG case.
 
 ### 5.1 Central localization of triangulated categories
 
-Let `T` be a triangulated category and `S ⊆ Z*(T)` a denominator set (Conventions 5–6). Let `J_S`
-be the objects `Z` with `s_Z = 0` for some `s ∈ S`. Prove: every `s ∈ S` satisfies
-`s² = 0` on the cone of `s_X`, for every `X`; `J_S` is a thick triangulated subcategory and is the
-thick closure of the cones of the `s_X` (Balmer, Proposition 3.7, without the tensor product); a
-morphism `u : X' → X` has its cone in `J_S` exactly when there are `s ∈ S` of some degree `d` and
-`l, m` with `l ∘ u = s_{X'}` and `u ∘ m = s_X` (Balmer, Lemma 3.8); and the Verdier localization
-`L : T → T/J_S` satisfies `Hom^*_{T/J_S}(LX, LY) ≅ S⁻¹ Hom^*_T(X, Y)` naturally, with the
-localization functor of §0.4 as the comparison, so that `T/J_S` is equivalent to `S⁻¹ T` (Balmer,
-Theorem 3.6). In degree zero this says: every morphism `LX → LY` becomes, after precomposition
-with `L(s_X)` for some `s ∈ S`, the image of a morphism `X → Y`, and `L f = 0` exactly when
-`f ∘ s_X = 0` for some `s ∈ S`. [Suggested.lean](Suggested.lean) states this degree-zero case, for
-`S` a submonoid of Mathlib's `CategoryTheory.CatCenter T` whose elements commute with `⟦1⟧`: `J_S`
-is `TauCetiRoadmap.LocalizationOfDGCategories.torsion`, the cones of the `s_X` are
+Let `T` be a triangulated category and `S ⊆ Z*(T)` a denominator set (Conventions 5–6). Let `J_S` be
+the objects `Z` with `s_Z = 0` for some `s ∈ S`. Prove: every `s ∈ S` satisfies `s² = 0` on the cone
+of `s_X`, for every `X`; `J_S` is a thick triangulated subcategory and is the thick closure of the
+cones of the `s_X` (Balmer, Proposition 3.7, without the tensor product; Benson–Iyengar–Krause 2015,
+Lemma 3.5); a morphism `u : X' → X` has its cone in `J_S` exactly when there are `s ∈ S` of some
+degree `d` and `l, m` with `l ∘ u = s_{X'}` and `u ∘ m = s_X` (Balmer, Lemma 3.8); and the Verdier
+localization `L : T → T/J_S` satisfies `Hom^*_{T/J_S}(LX, LY) ≅ S⁻¹ Hom^*_T(X, Y)` naturally, with
+the localization functor of §0.4 as the comparison, so that `T/J_S` is equivalent to `S⁻¹ T`
+(Balmer, Theorem 3.6; Benson–Iyengar–Krause 2015, Lemma 3.5). In degree zero this says: every
+morphism `LX → LY` becomes, after precomposition with `L(s_X)` for some `s ∈ S`, the image of a
+morphism `X → Y`, and `L f = 0` exactly when `f ∘ s_X = 0` for some `s ∈ S`.
+[Suggested.lean](Suggested.lean) states this degree-zero case, for `S` a submonoid of Mathlib's
+`CategoryTheory.CatCenter T` whose elements commute with `⟦1⟧`: `J_S` is
+`TauCetiRoadmap.LocalizationOfDGCategories.torsion`, the cones of the `s_X` are
 `TauCetiRoadmap.LocalizationOfDGCategories.cones`, the square-zero statement is
 `TauCetiRoadmap.LocalizationOfDGCategories.mul_app_eq_zero_of_distTriang`, the thick closure is
 `TauCetiRoadmap.LocalizationOfDGCategories.triangEnvelope_cones_eq_torsion` with
@@ -653,17 +665,19 @@ is `TauCetiRoadmap.LocalizationOfDGCategories.torsion`, the cones of the `s_X` a
 `TauCetiRoadmap.LocalizationOfDGCategories.map_eq_zero_iff` and
 `TauCetiRoadmap.LocalizationOfDGCategories.isIso_map_app`.
 
-Prove the relative form needed for DG categories: if `S` is a denominator set in `Z*(G)` for the
-graded full subcategory `G` on a set of objects `𝒢` of `T` (with `G^n(X, Y) = Hom_T(X, Y⟦n⟧)`),
-and `J` is the thick closure of the cones of `s_X` for `X ∈ 𝒢`, then for `X ∈ 𝒢` and every `Y`,
-`Hom^*_{T/J}(LX, LY) ≅ S⁻¹ Hom^*_T(X, Y)` with `S` acting by precomposition with `s_X`. The route:
-precomposition with `s_X` acts nilpotently on `Hom^*_T(X, Z)` for `Z` a cone of some `s_W`,
-`W ∈ 𝒢`, by the long exact sequence and centrality, hence locally nilpotently for `Z ∈ J`; the
-fraction calculus of Tau Ceti's
+Prove the form with cones on generators, needed for DG categories (Benson–Iyengar–Krause 2015,
+Lemma 3.5): if `T` is essentially small, `S ⊆ Z*(T)` is a denominator set and `𝒢` is a set of
+objects of `T` whose thick closure is `T`, then `J_S` is the thick closure of the cones of the
+`s_X` for `X ∈ 𝒢` and `s ∈ S`, so that for all objects `X`, `Y` of `T`,
+`Hom^*_{T/J}(LX, LY) ≅ S⁻¹ Hom^*_T(X, Y)` for `J` that thick closure. The route: by the long exact
+sequence of the cone of `s_X` and centrality, `S⁻¹ Hom^*_T(X, Y)` vanishes when `X` or `Y` lies in
+`J`, so the fraction calculus of Tau Ceti's
 `CategoryTheory.ObjectProperty.TrWLocalization.exists_map_comp_eq_map` and
-`CategoryTheory.ObjectProperty.TrWLocalization.exists_comp_eq_zero_of_map_eq_zero` then applies
-with the family `δ = (s_X)_{s ∈ S}`. Prove that passing to idempotent completions changes no Hom
-group, so that the idempotent completion of `T/J` has the same fractions.
+`CategoryTheory.ObjectProperty.TrWLocalization.exists_comp_eq_zero_of_map_eq_zero` applies
+with the family `δ = (s_X)_{s ∈ S}`, and `S` acts invertibly on the Homs of `T/J` because every
+`s_Y` with `Y ∈ 𝒢` becomes invertible there, its cone lying in `J`, and `𝒢` generates. Prove that
+passing to idempotent completions changes no Hom group, so that the idempotent completion of `T/J`
+has the same fractions.
 *Needs:* §§0.2–0.4; Mathlib `ObjectProperty.trW`, `ObjectProperty.triangEnvelope`,
 `CategoryTheory.CatCenter`, `CategoryTheory.Idempotents.Karoubi`; Tau Ceti
 `CategoryTheory.ObjectProperty.TrWLocalization.exists_map_comp_eq_map`,
@@ -678,14 +692,20 @@ group, so that the idempotent completion of `T/J` has the same fractions.
 
 ### 5.2 The central localization of a DG category
 
-Let `C` be a small DG category and `S ⊆ Z*(H*(C))` a denominator set. Let `B_S ⊆ pretr C` be the
-full DG subcategory on the cones of the closed maps `s_X : X → X⟦n⟧` representing `s ∈ S` of
-degree `n` (objects of the shift closure, Tau Ceti `TauCeti.DGShiftClosure`), and define `C_S` as
-the full DG subcategory, on the objects of `C`, of the Drinfeld quotient `pretr C / B_S`
+Let `C` be a small DG category and `S ⊆ Z*(H⁰(pretr C))` a denominator set (Conventions 5–6),
+equivalently the image of a multiplicative set of homogeneous elements of a graded commutative
+ring acting centrally on the triangulated category `H⁰(pretr C)`; its elements restrict to
+elements of `Z*(H*(C))` (§0.3). Let `B_S ⊆ pretr C` be the
+full DG subcategory on the cones of the closed maps `s_X : X → X⟦n⟧`, for `X` in `C`, representing
+`s ∈ S` of degree `n` (objects of the shift closure, Tau Ceti `TauCeti.DGShiftClosure`), and define
+`C_S` as the full DG subcategory, on the objects of `C`, of the Drinfeld quotient `pretr C / B_S`
 (homotopically flat replacement unless Drinfeld's (3.3) or (3.4) holds). Prove that `C_S` is
 independent of the representing cocycles up to quasi-equivalence, and the fraction theorem
 `H^* Hom_{C_S}(X, Y) ≅ S⁻¹ H^* Hom_C(X, Y)` for `X`, `Y` in `C`, with the source and target actions
-giving the same fractions (from §5.1 relative form and DGAInfinity §7.2). Prove the universal
+giving the same fractions: this is Benson–Iyengar–Krause 2015, Lemma 3.5 (§5.1, cones on
+generators) for `T = H⁰(pretr C)`, whose thick closure of the objects of `C` is all of `T`, with
+Drinfeld, Theorem 3.4 (DGAInfinity §7.2) identifying `H⁰(pretr C / B_S)` with the Verdier
+quotient. Prove the universal
 property: `C → C_S` is, in `Hqe`, initial among morphisms to DG categories `D` such that the image
 of every `s_X` is invertible in `H*(D)`; equivalently `C_S` is the restriction to the objects of
 `C` of Toën's `L_{S'}` of the shift closure, `S' = {s_X}` (§4.1). For `S` of degree zero, `C_S` is
@@ -694,10 +714,12 @@ quasi-equivalent to `L_{S'} C` itself.
 `TauCeti.DGTwistedObject.oneSided`.
 
 **Checks.**
-- For `C` with one object and `End = k[t]` with `|t| = −2` and zero differential, `S = {tⁿ}`:
-  `H^* End_{C_S} = k[t, t⁻¹]`, nonzero in every even degree and zero in odd degrees; the Toën
-  localization at the degree-zero morphisms of `C` (there are none besides scalars) would leave `C`
-  unchanged.
+- For `C` with one object and `End = k[t]` with `|t| = −2` and zero differential, `S = {tⁿ}`
+  (multiplication by `t`, of even degree in a graded commutative algebra, is a natural
+  transformation `𝟭 ⟶ ⟦−2⟧` of `D(k[t])`, which contains `H⁰(pretr C)`, so `t` lies in
+  `Z*(H⁰(pretr C))`): `H^* End_{C_S} = k[t, t⁻¹]`, nonzero in every even degree and zero in odd
+  degrees; the Toën localization at the degree-zero morphisms of `C` (there are none besides
+  scalars) would leave `C` unchanged.
 
 ### 5.3 Modules, Kan extensions and fractions
 
@@ -718,10 +740,15 @@ the right Kan extension `RHom_C(C_S, M)` is `M` on local modules.
 
 ### 5.4 Bigraded categories and denominators of nonzero degree
 
-For a `Γ`-graded DG category (Convention 7) and a denominator set `S` of central elements of
-bidegrees `(n, γ)`, define `C_S` as in §5.2 with the cones of `s_X : X → X⟦n⟧⟨γ⟩`, prove that the
-`Γ`-action descends to `C_S`, and prove the bigraded fraction theorem
-`H^{*,*} Hom_{C_S}(X, Y) ≅ S⁻¹ H^{*,*} Hom_C(X, Y)`, the module statements of §5.3 in bidegrees, and
+For a `Γ`-graded DG category (Convention 7), the action of `Γ` extends to `pretr C`, and a central
+element of bidegree `(n, γ)` of `T = H⁰(pretr C)` is a natural transformation `s : 𝟭 ⟶ ⟦n⟧⟨γ⟩`
+with `s_{X⟦1⟧} = (−1)^n (s_X)⟦1⟧` and `s_{X⟨δ⟩} = s_X⟨δ⟩`; it restricts to a central element of the
+bigraded cohomology of `C` (Convention 7). For a denominator set `S` of such elements, define
+`C_S` as in §5.2 with the cones of `s_X : X → X⟦n⟧⟨γ⟩` for `X` in `C`, prove that the `Γ`-action
+descends to `C_S`, and prove the bigraded fraction theorem
+`H^{*,*} Hom_{C_S}(X, Y) ≅ S⁻¹ H^{*,*} Hom_C(X, Y)` by the argument of Benson–Iyengar–Krause 2015,
+Lemma 3.5, run with the bigraded Hom modules `⨁_{n, γ} Hom_T(X, Y⟦n⟧⟨γ⟩)` in place of the graded
+ones, and Drinfeld, Theorem 3.4, as in §5.2; prove the module statements of §5.3 in bidegrees, and
 the vanishing for elements of odd cohomological degree when `2` is invertible (§0.2). Prove that
 the bidegree-`(0, 0)` part of `H^{*,*} Hom_{C_S}(X, Y)` is the degree-zero part of the bigraded
 localization, and that localizing first at the bidegree-zero elements of `S` and then at the rest
@@ -731,7 +758,9 @@ gives `C_S`.
 **Checks.**
 - Let `C` have objects `X⟨γ⟩`, `γ ∈ ℤ`, with `Hom(X⟨γ⟩, X⟨δ⟩)` the part of internal degree
   `δ − γ` of `k[t]`, where `t` has bidegree `(−2, 2)`, zero differential, `Γ = ℤ` acting by
-  `X⟨γ⟩⟨δ⟩ = X⟨γ + δ⟩`, and `S = {tⁿ}`. Then `H^{0,0} Hom_{C_S}(X, X) = k`,
+  `X⟨γ⟩⟨δ⟩ = X⟨γ + δ⟩`, and `S = {tⁿ}`; multiplication by `t` is a natural transformation
+  `𝟭 ⟶ ⟦−2⟧⟨2⟩` of the derived category of graded `k[t]`-modules, which contains `H⁰(pretr C)`,
+  so `t` is central of bidegree `(−2, 2)` there. Then `H^{0,0} Hom_{C_S}(X, X) = k`,
   `H^{−2j,2j} Hom_{C_S}(X, X) = k·tʲ` for all `j ∈ ℤ`, and all other bidegrees vanish. On a
   category with one object Convention 7 makes `H^{n,γ}` independent of `γ`, so the internal
   degree needs the objects `X⟨γ⟩`. A localization at bidegree-zero denominators only (Toën's
@@ -740,17 +769,22 @@ gives `C_S`.
 
 ### 5.5 One-object categories
 
-For a DG algebra `A` and a denominator set `S` of graded-central classes of `H(A)`, prove that the
-endomorphism DG algebra of the object of `(BA)_S` is quasi-isomorphic to `L_S A`, so that its
-cohomology is `H(A) ⊗_{k[S]} k[S, S⁻¹]` (BCL, Theorem 5.3), consistently with §5.2.
+For a DG algebra `A` and a denominator set `S ⊆ Z*(H⁰(pretr BA))` as in §5.2, whose restrictions
+to `H(A)` are graded-central classes, prove that the endomorphism DG algebra of the object of
+`(BA)_S` is quasi-isomorphic to `L_S A`, so that its cohomology is `H(A) ⊗_{k[S]} k[S, S⁻¹]` (BCL,
+Theorem 5.3), consistently with §5.2.
 *Needs:* §§2.5, 4.5, 5.2.
 
 ### Examples
 
-Let `C` be a DG category with two objects `X`, `Y` and a central `s` acting on `H^*End(X)` and
-`H^*End(Y)` by a polynomial generator of degree zero and on `H^*Hom(X, Y) = k[s]/(s)` by zero. Then
-`H^*Hom_{C_S}(X, Y) = 0` while `H^*End_{C_S}(X) = k[s, s⁻¹]`: the fractions are computed module by
-module, and the source and target actions agree because `s` is central.
+Let `C` be the `k`-linear category, in degree zero, with two objects `X`, `Y`,
+`End(X) = End(Y) = k[s]`, `Hom(X, Y) = k[s]/(s)` and `Hom(Y, X) = 0`, and let `s` act on
+`End(X)` and `End(Y)` by the polynomial generator and on `Hom(X, Y)` by zero. The element `s` is
+central in the ring `⨁ Hom` of `C`, so it acts centrally on its derived category, which contains
+`H⁰(pretr C)` (Benson–Iyengar–Krause 2015, Example 3.1(2) and Remark 3.2), and `S = {sⁿ}` is a
+denominator set of §5.2. Then `H^*Hom_{C_S}(X, Y) = 0` while `H^*End_{C_S}(X) = k[s, s⁻¹]`: the
+fractions are computed module by module, and the source and target actions agree because `s` is
+central.
 
 ### Dependencies
 
@@ -763,7 +797,11 @@ the compatibility of quotients with tensor products; Pauksztello and Nicolás–
 homological epimorphisms of DG algebras and categories; Toën, Theorem 6.1, supplies the internal
 Hom of `Hqe` that the transformation complexes of §6.5 model, and Keller's *Derived invariance of
 higher structures on the Hochschild complex* the Morita invariance that §6.6 extends to arbitrary
-coefficients.
+coefficients. Schnürer, *Equivariant sheaves on flag varieties*, §2.2, Propositions 4 and 5,
+Riche–Soergel–Williamson, Lemma 5.5.1, and Canonaco–Stellari, Lemma 4.5, supply the truncation
+formality of §6.7; Genovese–Lowen–Van den Bergh, Proposition 2.5.1, Lemma 2.5.5 and Proposition
+3.4.4, the rigidity of §6.8 in the ungraded case, and Riche–Soergel–Williamson, §1.5, the shear
+regrading that carries it to the δ-grading.
 
 ### 6.1 Two-sided bar constructions
 
@@ -828,8 +866,8 @@ bimodules: for `S`-local bimodules the derived tensor over `C` equals that over 
 Prove the compatibility of quotients and localizations with tensor products of DG categories: for
 `K` homotopically flat, `(C/B) ⊗ K` is a quotient of `C ⊗ K` modulo `B ⊗ K` (Drinfeld,
 Proposition 1.6.3); `L_S C ⊗^L D ≃ L_{S ⊗ 1}(C ⊗^L D)` in `Hqe`, with `S ⊗ 1 = {f ⊗ 1_Y}`; and for
-central `S` such that `S ⊗ 1` is central in `H*(C ⊗^L D)`, as it is when `k` is a field by the
-Künneth formula, `C_S ⊗^L D ≃ (C ⊗^L D)_{S ⊗ 1}`.
+`S` as in §5.2 such that `S ⊗ 1` again acts through the graded centre of
+`H⁰(pretr(C ⊗^L D))`, `C_S ⊗^L D ≃ (C ⊗^L D)_{S ⊗ 1}`.
 *Needs:* §§6.1–6.3, 4.1–4.3, 5.2; DGAInfinity §5.1.
 
 **Checks.**
@@ -841,8 +879,8 @@ Künneth formula, `C_S ⊗^L D ≃ (C ⊗^L D)_{S ⊗ 1}`.
   algebra `A` of `ℤ --p--> ℤ` in degrees `−1, 0`, with `H*(A) = 𝔽_p[ε]/(ε²)` and `ε` of degree
   `1` graded central, and `D` that of `ℤ/p`. Then `H*(C ⊗^L D)` is `A/p`, the endomorphism
   algebra of `𝔽_p ⊕ 𝔽_p⟦1⟧` with zero differential, in which `(ε ⊗ 1)ψ + ψ(ε ⊗ 1)` is a nonzero
-  multiple of `1` for a generator `ψ` of degree `−1`: `ε ⊗ 1` is not graded central, so the
-  centrality of `S ⊗ 1` is a hypothesis over a general `k`.
+  multiple of `1` for a generator `ψ` of degree `−1`: `ε ⊗ 1` is not graded central even in
+  `H*(C ⊗^L D)`, so the centrality of `S ⊗ 1` is a hypothesis over a general `k`.
 
 ### 6.5 Derived ends and transformation complexes
 
@@ -965,7 +1003,17 @@ differential, its Hom from `X` to `Z` sitting in the single cohomological degree
 `Γ = 0` and `ω = 0` it is `H⁰(C)` with Homs in degree zero. More generally, if the Hom
 cohomology of `C` vanishes in δ-degrees `< 0`, the same truncation gives a quasi-equivalence
 `τ^{δ≤0} C → H^{δ=0} C` and a DG functor `τ^{δ≤0} C → C`, the identity on objects, inducing the
-inclusion of the δ-degree-`0` part on cohomology. For one-object categories this is the statement
+inclusion of the δ-degree-`0` part on cohomology. Schnürer, §2.2, Proposition 5, proves the first
+statement over every commutative ring, by the same truncation zigzag, for `Γ = ℤ` acting freely
+with finitely many orbits (a DG algebra with an extra `ℤ`-grading, finitely many orthogonal
+idempotents `e_α` of weights `n_α ∈ ℤ`, and `H(e_α R e_β)` pure of weight `n_α − n_β`), with
+Koszul signs from the cohomological degree as in Convention 7; his Proposition 4 and
+Riche–Soergel–Williamson, Lemma 5.5.1 (which they attribute to Deligne), are the case of one orbit.
+Canonaco–Stellari, Lemma 4.5, proves the one-sided statement for `Γ = 0` and `ω = 0`: stated
+there for the category of the proof of their Theorem 4.2, its proof uses only the vanishing of
+negative cohomology. The statements for arbitrary sets of objects and arbitrary `(Γ, w)`, and the
+one-sided statement with a weight, are the same argument. For one-object categories this is the
+statement
 that a DG algebra with cohomology concentrated in degree `0` is quasi-isomorphic, through
 `τ^{≤0} A`, to `H⁰(A)`; over a field it is also DGAInfinity's formality
 (`TauCeti.AInfinityAlgebra.IsFormal`, §3.1), because a minimal `A∞` algebra concentrated in
@@ -1050,23 +1098,28 @@ Deduce, for `C` as above and a `Γ`-graded DG category `C′`:
    `τ^{δ≤0} C′_{≥0} ≃ H^{δ=0} C′_{≥0}` (§6.7) and the inclusion `τ^{δ≤0} C′_{≥0} → C′_{≥0}`;
    uniqueness: by item 1 an isomorphism on `H^{δ=0}` lifts to a closed transformation that is an
    objectwise isomorphism in `H⁰(C′)`, hence an isomorphism of quasi-functors.
-3. *Several variables.* For two such categories, the derived tensor product `C₁ ⊗^L C₂` (§1.3,
-   `Γ₁ × Γ₂`-graded with the weight `w₁ + w₂` and `ω(X₁, X₂) = ω₁(X₁) + ω₂(X₂)`) is
-   quasi-equivalent by §6.7 to
-   `H^{δ=0} C₁ ⊗ H^{δ=0} C₂` (Tau Ceti's `TauCeti.tensorEnrichedCategory`), which has zero
-   differential, projective Homs and δ-degree `0` only, so it is again such a category, and items
-   1 and 2 apply to multifunctors and to transformations between them. In particular data on
-   `H^{δ=0}` made of functors in several variables, natural transformations between their
-   composites and identities among those transformations lift to quasi-functors and closed
-   transformations, the identities holding up to coboundaries, and the lift with all its higher
-   homotopies is unique up to contractible choice. For instance a monoidal or braided structure on
-   `H^{δ=0} C`, for `C` as above, with a product that adds weights and is equivariant along the
-   addition `Γ × Γ → Γ`, lifts to `C`. The structure must live on a category of this kind, not
-   merely on a target as in item 2, because its constraints compare composites of functors out of
-   `C ⊗^L C ⊗^L C`.
 
-*Needs:* §§6.5–6.7; Convention 7; DGAInfinity §§1.2, 1.3; Tau Ceti
-`TauCeti.tensorEnrichedCategory`.
+For `Γ = 0` and `ω = 0` these statements are in Genovese–Lowen–Van den Bergh, over a commutative
+ring and up to homotopically flat replacement: Proposition 2.5.1 identifies `H⁰` of the DG category
+of quasi-functors from a category with cohomology in nonpositive degrees into one with cohomology
+in degree `0` with the category of functors between their `H⁰`; Lemma 2.5.5 shows that replacing
+the target `B` by `τ^{≤0} B` does not change the nonpositive truncation of that DG category of
+quasi-functors; Proposition 3.4.4 combines the two. For a target without negative cohomology,
+where `τ^{≤0} B` is quasi-equivalent to `H⁰(B)`, they give item 2, and item 1 when the full
+subcategory of `C′` on the objects `U a`, `V b` has no negative cohomology; the rigidity lemma
+above needs the vanishing only on the Homs `C′(U a, V b)`. The δ-graded form is obtained from this
+case by the shear regrading of Riche–Soergel–Williamson, §1.5, which regrades `Hom(X, Z)` by the
+δ-degree, the cohomological degree shifted by `ω(Z) − ω(X)`. Since Convention 7 takes Koszul
+signs from the cohomological degree, the regraded Homs with the same differential and composition
+satisfy the Leibniz rule for a composite `g ∘ f`, `g : Y → Z`, only with the sign of its second
+term off by `(−1)^{ω(Z) − ω(Y)}`; the routine adjustment multiplies the differential of `Hom(X, Z)`
+by `(−1)^{ω(Z)}` and the action of `γ` on a morphism of δ-degree `m` by `(−1)^{w(γ) m}`. This gives
+a `Γ`-graded DG category `C^δ` with the same objects and composition, weight `0` and
+`H^m Hom_{C^δ}(X, Z) = H^{δ=m}(X, Z)`; the same adjustment of bimodules, derived ends and
+quasi-functors identifies those of `C^δ` with those of `C`, regraded, and carries the
+`Γ`-equivariance along.
+
+*Needs:* §§6.5–6.7; Convention 7; DGAInfinity §§1.2, 1.3.
 
 **Checks.**
 - *The hypothesis on the target is needed.* For `C` the one-object category of `k` and `M = k⟦1⟧`
@@ -1090,9 +1143,10 @@ Deduce, for `C` as above and a `Γ`-graded DG category `C′`:
 2. **A non-Ore localization.** For `A = k⟨x, y⟩` and `S = {x}`, `H(L_S A)` is the free product
    `A ∗_{k[x]} k[x, x⁻¹]`, not a ring of fractions (§2.5).
 3. **Odd central denominators.** For `A = Λ(t)`, `|t| = 1`, over `ℚ`: `L_t A ≃ 0`, and for any DG
-   category over a ring in which `2` is invertible, with `t` acting centrally in odd degree, `C_t`
-   has zero Hom cohomology (§§0.2, 5.4). Over `𝔽₂` the one-object category of `𝔽₂[t]`, `|t| = 1`,
-   has `t` central and `C_t` with Hom cohomology `𝔽₂[t, t⁻¹]`.
+   category over a ring in which `2` is invertible, with `t` of odd degree in the graded centre of
+   `H⁰(pretr C)`, `C_t` has zero Hom cohomology (§§0.2, 5.4). Over `𝔽₂` the one-object category
+   of the commutative algebra `𝔽₂[t]`, `|t| = 1`, has `t` central in `H⁰(pretr C)`, by
+   multiplication, and `C_t` with Hom cohomology `𝔽₂[t, t⁻¹]`.
 4. **Nonzero bidegree.** For the `ℤ`-graded DG category of the Check of §5.4, with objects `X⟨γ⟩`
    and `t` of bidegree `(−2, 2)`, the central localization has `H^{0,0} = k` and
    `H^{−2j,2j} = k·tʲ` on `X` (§5.4), and a module on whose cohomology `t` acts by zero has zero
@@ -1161,11 +1215,9 @@ Verdier quotient by a thick subcategory), localizing closures, and the graded lo
   Hochschild cochain complex is DGAInfinity §8.1. §6.7 adds the truncation formality over a
   general `k`, for categories and for a weight grading, and §6.6 the Morita invariance of derived
   ends with arbitrary bimodule coefficients.
-- *Realization of hearts in stable ∞-categories*, the ∞-categorical counterpart of §6.8 item 3:
-  the RealizationAndSimpleMindedCollections roadmap, Layers 5–6. This roadmap
-  stays at the DG level.
 - *Hochschild cohomology*: DGAInfinity Layer 8. Layer 5 takes elements of the graded centre of
-  `H*(C)` as given, whatever their source, and constructs no map from Hochschild cohomology.
+  `H⁰(pretr C)`, or a graded commutative ring acting centrally on it, as given, and constructs no
+  map from Hochschild cohomology.
 - *Topological applications of derived localization* (group completion, the plus construction):
   not claimed here.
 
@@ -1265,6 +1317,16 @@ Cited only in Scope and ownership, to draw the boundary: Part AdjunctionsAndLoca
   endomorphism rings*, Algebr. Geom. Topol. **10** (2010), 1521–1563.
 - D. Benson, S. Iyengar and H. Krause, *Local cohomology and support for triangulated
   categories*, Ann. Sci. École Norm. Sup. (4) **41** (2008), 573–619.
+- D. Benson, S. B. Iyengar and H. Krause, *A local-global principle for small triangulated
+  categories*, Math. Proc. Cambridge Philos. Soc. **158** (2015), 451–476, arXiv:1305.1668.
+- O. M. Schnürer, *Equivariant sheaves on flag varieties*, Math. Z. **267** (2011), 27–80,
+  arXiv:0809.4785.
+- S. Riche, W. Soergel and G. Williamson, *Modular Koszul duality*, Compos. Math. **150** (2014),
+  273–332, arXiv:1209.3760.
+- A. Canonaco and P. Stellari, *A tour about existence and uniqueness of dg enhancements and
+  lifts*, J. Geom. Phys. **122** (2017), 28–52, arXiv:1605.00490.
+- F. Genovese, W. Lowen and M. Van den Bergh, *t-structures on dg-categories and derived
+  deformations*, preprint (2022), arXiv:2212.12564.
 - M. Hovey, J. Palmieri and N. Strickland, *Axiomatic stable homotopy theory*, Mem. Amer. Math.
   Soc. **128** (1997), no. 610.
 - H. Krause, *Localization theory for triangulated categories*, in *Triangulated categories*,
