@@ -246,9 +246,6 @@ demonstrably moved a roadmap forward.
 
 ## Building
 
-The Lean files in this repository are checked by the `build` check.
-
-```bash
-lake exe cache get
-lake build
-```
+The Lean files in this repository are checked by the `build` check. To build them locally, follow
+[Building](README.md#building) in the README: it fetches Tau Ceti's compiled modules from its
+public cache, without which `lake build` compiles them from source.
