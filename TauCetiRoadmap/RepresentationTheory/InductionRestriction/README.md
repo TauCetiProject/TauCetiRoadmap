@@ -161,6 +161,62 @@ the identification of induction along an isomorphism with restriction along its 
 generator lemmas, `TauCeti.Rep.indFunctorMulEquivIso`; Mathlib `Rep.ind`, `Representation.ind_mk`,
 `Subgroup.subgroupOfEquivOfLe`.
 
+### 0.2 Restriction and forgetful functors as tensor functors
+
+For a commutative ring k, groups H and G, and any homomorphism
+`f:H→G`, use native `Rep.resFunctor f:Rep k G→Rep k H`.
+Keep coefficients and module carriers in the native compatible universes.
+It keeps the underlying module and the underlying linear map of every
+intertwiner, and replaces `ρ_X` by `ρ_X∘f`. Package it as a k-linear
+strong symmetric monoidal functor with tensorator
+`f*X⊗f*Y→f*(X⊗Y)`, sending `v⊗w` to `v⊗w`, and unit map
+`k→f*(k)` the identity linear map with its actual trivial-action
+intertwining proof. Prove these maps and their inverses are equivariant,
+natural, and satisfy the monoidal pentagon, unit and symmetry diagrams.
+The tensor identity is
+`(ρ_X⊗ρ_Y)(f(h))=ρ_X(f(h))⊗ρ_Y(f(h))`; it is not a new tensor
+category on a private representation carrier.
+
+Use the native forgetful functor `Rep k G→ModuleCat k`, with the same
+pure-tensor and unit maps. Compare it as a strong symmetric monoidal
+functor with `Rep.RepToAction` followed by `Action.forget`.
+`Action.forget` already has its monoidal/braided instances and identity
+constraint formulas; transport/compare these rather than admitting a
+replacement for that existing instance. Construct the natural monoidal
+comparison between forgetting after `f*` and forgetting before it.
+For `q:K→H`, identify `f*` followed by `q*` with `(f∘q)*`, and identify
+restriction along the identity with the identity functor. Retain the
+actual component maps and prove that these comparisons are monoidal,
+compatible with composition and the forgetful square. Specialize f to a
+subgroup inclusion to obtain the usual restriction tensor functor.
+
+Over a field k, restrict the construction to native `FDRep k G` and
+`FDRep k H`, forgetting to `FGModuleCat k`. Compare its inclusion into
+all representations and the finite-to-all vector inclusion by natural
+monoidal isomorphisms. Restriction preserves finite dimension because
+it keeps the vector space. Construct the dual comparison using
+`f(h⁻¹)=f(h)⁻¹`, including evaluation and coevaluation; no finite-group,
+Maschke or splitting hypothesis is needed. Consume the native
+faithfulness, linearity, limit/colimit preservation and exactness of
+`Rep.resFunctor`, and transport the finite-dimensional conclusions.
+Surjectivity of f gives fullness via `Rep.full_res`; a subgroup
+inclusion and the forgetful functor are not assumed full. This section
+does not make induction or coinduction a strong monoidal functor.
+
+*Needs:* Mathlib `Rep`, `FDRep`, `Rep.resFunctor`, `Rep.resMap`,
+`Rep.full_res`, `Rep.res_map_exact`, `Rep.RepToAction`,
+`Rep.forgetNatIsoActionForget`, `Action.forget`, `Functor.mapAction`,
+`ModuleCat`, `FGModuleCat`, their native tensor products and
+finite-dimensional duality. No other layer is needed.
+
+Source: [EGNO] Examples 2.3.4 and 2.5.1. Checks: identity and composite
+homomorphisms give the stated comparisons on every vector and
+intertwiner; a non-surjective inclusion need not be full. In
+characteristic two the two-dimensional C₂-action `ρ(s)=I+N`, with
+`N²=0≠N`, is a nonsplit extension whose restriction to the trivial
+subgroup is split. Thus exact faithful tensor restriction does not
+reflect splitting or imply Maschke's theorem.
+
 ### Examples
 
 - For `S = 1`, `Ind_1^T A` is `k[T] ⊗ A`, and inducing further to `G` gives the coinvariants of
