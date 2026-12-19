@@ -871,8 +871,11 @@ theory of hyperarithmetic sentences has a model if each of its `Δ¹₁` subtheo
 Corollary VI.23, p. 103, the Barwise–Kreisel form of Theorem VI.22, p. 102; Marker,
 Corollary 11.9, p. 137).
 
-The two codings must be connected. Targets, for a computable coding of a finite relational
-language:
+The two codings must be connected. Targets, for a relational language with a computable
+presentation as in HigherRecursionTheory §9.1, possibly with infinitely many symbols, its `n`-th
+symbol coded by `natCode n`. This coding is admissible on `L_{ω₁ᶜᵏ}` (§4.1): it is injective with
+codes in `L_ω`, and the arity map is computable, so "`x` codes a relation symbol of arity `l`" is
+`Δ₁` on `L_{ω₁ᶜᵏ}`.
 
 - **decoding**: the map sending a HigherRecursionTheory index of a hyperarithmetic sentence (§9.1
   there, a labelled tree) to the set code of its decoded formula is `Σ` on `L_{ω₁ᶜᵏ}`, with image
