@@ -234,13 +234,13 @@ bases*, Prop. 1.10), and define the *dual canonical basis* as the basis dual to 
   divided powers), with `c′ ≺ c` when `c′` is greater than `c` in the order of Webster, Def. 5.16
   (dominance of root functions, ties broken in the factors). Each `p(w)` is `ψ`-invariant by the
   two defining properties of `ψ`, so this is a pre-canonical structure once the `p(w_c)` are shown
-  to form a basis (Layer 10); it is the image under `η` of Webster's orthodox structure
-  (*Canonical bases*, Def. 7.2, Lemma 1.6(1)).
+  to form a basis. Layer 10 proves that they do, and that this structure is the image under `η`
+  (Layer 3) of Webster's orthodox structure (*Canonical bases*, Def. 7.2, Lemma 1.6(1)).
 
 *Needs:* 0.1, 0.2; KacMoodyPartII §3.2 (the crystals `B(λ_r)`, whose elements the string
-parametrizations of the stringy structure encode), §5.2 (the bar involution of `U` and of the
-integral forms), Layer 5 (global bases); QuantumGroupsAtRootsOfUnity §§2.1, 6.2; Layer 3 (the
-map `η`) and Layer 10 (the basis statement for the `p(w_c)`), forward references.
+parametrizations of the stringy structure encode), KacMoodyPartII §5.2 (the bar involution of `U`
+and of the integral forms), KacMoodyPartII Layer 5 (global bases); QuantumGroupsAtRootsOfUnity
+§§2.1, 6.2.
 
 ## Layer 1: the algebras
 
@@ -311,8 +311,10 @@ defect is `MvPolynomial.firstDividedDifference` (Tau Ceti) and whose polynomial 
   red strand into `λ_k`, `λ_{k+1}` induces isomorphisms `T̃^{λ′} ≅ e_{λ′}T̃^λe_{λ′}` and
   `T^{λ′} ≅ e_{λ′}T^λe_{λ′}`, with `e_{λ′}` the sum of the `e(w)` with the red letters `k`, `k + 1`
   adjacent (Webster, Prop. 4.21). These hold over every commutative ring once 1.3 is proved.
+- The graded rank of `T̃^λ(ν)` for homogeneous parameters, read off from the basis of 1.3, whose
+  elements are homogeneous.
 
-*Needs:* 1.1 (grading, `★`); 1.3 (the two red strand isomorphisms).
+*Needs:* 1.1 (grading, `★`); 1.3 (the two red strand isomorphisms, the graded rank).
 
 ### 1.3 The polynomial representation and the basis theorem
 
@@ -327,16 +329,23 @@ defect is `MvPolynomial.firstDividedDifference` (Tau Ceti) and whose polynomial 
   word of `σ` crosses two red strands. Then the elements `σ_{ŵ(σ)} y^a e(w)`, for `w` a Stendhal
   word, `σ` admissible for `w` and `a` a monomial exponent supported on the black positions of `w`,
   form a basis of `T̃^λ(ν)`, for every commutative ring `k` and all parameters. Route: spanning
-  holds over every `k` by straightening (Webster, Lemma 4.11); linear independence holds over a field
-  by the faithfulness of the polynomial representation (Webster, Prop. 4.16, Cor. 4.15); over the
+  holds over every `k` by straightening (Webster, Lemma 4.11). Linear independence holds over a
+  field (Webster, Prop. 4.16 and its proof): the elements whose top and bottom words have all red
+  letters first are the images of the basis of the KLR algebra under the map adding the red strands
+  on the left, which is injective by the faithfulness of the polynomial representation (Webster,
+  Cor. 4.15); for a linear relation among elements with arbitrary fixed top and bottom words,
+  composing on both sides with the diagrams that move the red strands to the far left sends a term
+  whose permutation of the black strands is Bruhat-maximal to a red-first element with extra dots,
+  up to diagrams with fewer crossings (Webster, Lemma 4.17), so its coefficient vanishes. Over the
   universal parameter ring `k_C` of KLRAlgebras §1.1, a domain, independence follows from its
   fraction field, so the elements form a basis over `k_C`, and the general case follows by base
   change, the presentation commuting with base change.
 - Consequences: `e(w′)T̃^λ(ν)e(w)` is free over `k[y_p : w_p black]` of rank `Πᵢ ν(i)!` when `w`
-  and `w′` have the same black content, and the graded rank of `T̃^λ(ν)` for homogeneous parameters.
+  and `w′` have the same black content.
 
-*Needs:* 1.1, 1.2; KLRAlgebras Layer 2 (factorized polynomial representation, Demazure operators),
-§1.1 (universal ring `k_C`); Tau Ceti `TauCeti.permCoxeterSystem` (reduced words).
+*Needs:* 1.1; KLRAlgebras Layer 2 (factorized polynomial representation and its faithfulness,
+Demazure operators, the KLR basis theorem) and KLRAlgebras §1.1 (universal ring `k_C`); Tau Ceti
+`TauCeti.permCoxeterSystem` (reduced words).
 
 **Checks.** `ν = αᵢ`, `λ = (λ₁)`: `T̃^λ(αᵢ)` has basis `y^a e(1, i)`, `y^a e(i, 1)`, `σ₁y^a e(1, i)`,
 `σ₁y^a e(i, 1)` (`a ≥ 0`), and `T^λ(αᵢ) = e(1, i)T^λe(1, i) = k[y]/(y^{λ₁(i)})`: the cost relation
@@ -883,16 +892,28 @@ Brundan–Kleshchev roadmaps of Exact supplier contracts
   KLRAlgebras §1.3 and field extension, Thm. 7.8). The proof rests on the geometric realization of
   weighted KLR algebras and the decomposition theorem (*Canonical bases*, Prop. 8.6, from Webster,
   *Weighted Khovanov–Lauda–Rouquier algebras*, Cor. 4.12 with Thm. 4.5 in arXiv v4, cited in
-  *Canonical bases* as 4.9 of an earlier version), supplied by the geometric KLR roadmap named
-  under Exact supplier contracts.
+  *Canonical bases* as 4.9 of an earlier version). GeometricKLRAlgebras §8.4 supplies it for the
+  reduced quotient `W̄^ϑ(ν̃)`, `ν̃ = ν + α₀`, of the weighted KLR algebra of a tensor product
+  weighting of the Crawley-Boevey quiver of `|λ|` (GeometricKLRAlgebras §7.4), over `ℚ̄_ℓ`: an
+  isomorphism with an equivariant Ext algebra intertwining duality with Verdier duality, and
+  mixedness; field extension (*Canonical bases*, Thm. 7.8) passes to every field of
+  characteristic `0`. Prove, as part of this item, the identification `T̃^λ(ν) ≅ W̄^ϑ(ν̃)` that
+  carries this to `T̃^λ` (*Weighted Khovanov–Lauda–Rouquier algebras*, Thm. 3.5, for Webster's
+  presentation, composed with the comparison isomorphism of 1.1). Route (*ibid.*, proof of
+  Thm. 3.5): turning the ghosts of the strand labelled `0` into red strands, and sending every
+  diagram with a dot on that strand to `0`, respects the relations, the bigon and triple point
+  corrections of the new edges becoming the red-black relations of Webster's presentation once that
+  dot is `0`; the map is onto, and it carries the diagram basis elements of `W^ϑ(ν̃)` with no dot
+  on that strand (GeometricKLRAlgebras §7.2), which span `W̄^ϑ(ν̃)`, bijectively onto the basis of
+  1.3 up to the signs of 1.1.
 - Consequently, under these hypotheses, indecomposable projectives map to Lusztig's canonical basis
   and simple modules to the dual canonical basis. For other parameters or in positive
   characteristic the orthodox basis need not be canonical: for `𝔤 = ŝl₂` and `Q₀₁(u, v) = u² + v²`
   the categorification of `U̇` is not mixed (*Canonical bases*, Example 7.9 and the discussion after
   Prop. 8.4). For non-symmetric Cartan matrices this roadmap claims nothing.
 
-*Needs:* Layers 0, 3, 4; KacMoodyPartII Layer 5; QuantumGroupsAtRootsOfUnity §§6.1–6.2; the geometric
-KLR roadmap of Exact supplier contracts.
+*Needs:* Layers 0, 3, 4; 1.1, 1.3; KacMoodyPartII Layer 5; QuantumGroupsAtRootsOfUnity §§6.1–6.2;
+GeometricKLRAlgebras §§7.2, 7.4 and 8.2–8.4.
 
 **Check.** `sl₂`, `λ = (ω, ω)`, weight `0`: the canonical basis is `{Fv ⊗ v, v ⊗ Fv + q Fv ⊗ v}`, the
 classes `p(a)`, `p(b)` of `P(1, i, 2)` and `P(1, 2, i)`: both are `ψ`-invariant, unitriangular in the
@@ -905,7 +926,8 @@ strictly dominates `(0, 0, α)`), and have Gram matrix `[[1, q], [q, 1 + q²]]`,
 
 This roadmap owns the tensor product algebras `T̃^λ`, `T^λ`, their double tensor product algebras and
 their bimodules for braids, cups and caps; their representation theory (Layers 1–5); the knot and
-tangle invariants built from them (Layers 6–8); and the comparisons of Layers 9–10. It owns
+tangle invariants built from them (Layers 6–8); and the comparisons of Layers 9–10, including the
+identification of `T̃^λ` with the reduced quotient of a weighted KLR algebra (Layer 10). It owns
 Losev–Webster's uniqueness of simple categorifications (5.1), the abelian-category consequence of
 TwoKacMoodyAlgebras' universality that the tensor product theory uses. It owns the
 decategorified objects of Layer 0 that no supplier builds: tensor products of the modules
@@ -923,16 +945,18 @@ algebras (StratifiedAlgebras); framed tangles, Morse words and Reshetikhin–Tur
 evaluation (DiagrammaticCoherence); Khovanov homology and Bar-Natan's formal complexes
 (KhovanovHomology, Foams); arc algebras (KhovanovArcAlgebras); colored `gl(N)` homology
 (EquivariantGlNLinkHomology, GlNLinkHomologyFunctoriality); category `O`, its parabolic
-subcategories and their simple objects (LocallyAnalyticRepresentationsOfLocalGroups).
+subcategories and their simple objects (LocallyAnalyticRepresentationsOfLocalGroups); weighted KLR
+algebras, their reduced quotients and their geometric realization (GeometricKLRAlgebras).
 
 This roadmap does not specify the following. They are natural subjects for their own roadmaps; work
 on them is welcome, and a roadmap specifying one of them cites this one for the material above.
 
 - The quiver Schur algebras of Stroppel–Webster and the equivalence of `T^λ`-mod with modules over
   them for `sl_n` (Webster, Thm. 5.34), and cyclotomic `q`-Schur algebras (Webster, Prop. 9.17).
-- Weighted KLR algebras and the realization of `T^λ` as a reduced steadied quotient of one (Webster,
-  *Weighted Khovanov–Lauda–Rouquier algebras*, Thms. 3.5–3.6), beyond their use as the geometric
-  input of Layer 10.
+- The realization of `T^λ` as the reduced steadied quotient of a weighted KLR algebra, and of the
+  braiding bimodules through changes of weighting (Webster, *Weighted Khovanov–Lauda–Rouquier
+  algebras*, Thm. 3.6); Layer 10 uses only the identification of `T̃^λ` with the reduced quotient
+  (Thm. 3.5).
 - Functoriality of the invariants for link cobordisms, which Webster states as a conjecture
   (Webster, Conj. 8.13), and Webster's conjecture that only minuscule labels give finite-dimensional
   invariants (Conj. 8.5).
@@ -1069,6 +1093,14 @@ noetherian and artinian, with finite Jordan–Hölder series), §4.3 (generalize
 simple objects of `O^𝔭_alg`). Layer 9.4 uses them for `GL_N` over `ℂ`, whose character lattice
 `ℤ^N` contains the highest weights of Webster §9.
 
+### From TauCetiRoadmap.GeometricKLRAlgebras
+
+§7.2 (the diagram basis of weighted KLR algebras), §7.4 (Crawley-Boevey quivers, the reduced
+quotients `W̄^ϑ(ν̃)` and tensor product weightings), §8.2 (the isomorphism of the equivariant Ext
+algebra of the loaded-flag complexes with `W^ϑ(ν)`), §8.3 (mixedness), §8.4 (the same for the
+reduced quotients, intertwining duality with Verdier duality). These are stated over `ℂ` with
+`ℚ̄_ℓ` coefficients for a quiver without loops; Layer 10 consumes them.
+
 ### From roadmaps not yet written
 
 - *A roadmap on BGG category `O`*: the block decomposition of category `O` for `gl_N` and of its
@@ -1078,11 +1110,6 @@ simple objects of `O^𝔭_alg`). Layer 9.4 uses them for `GL_N` over `ℂ`, whos
 - *A roadmap on the Brundan–Kleshchev isomorphism* between cyclotomic KLR algebras in type `A` and
   blocks of cyclotomic Hecke algebras, which KLRAlgebras names among its downstream consumers.
   Layer 9.4 consumes it (Webster, Thm. 9.5, Prop. 9.6).
-- *A roadmap on geometric KLR algebras*: Varagnolo–Vasserot's and Rouquier's realization of KLR and
-  weighted KLR algebras as convolution algebras in equivariant Borel–Moore homology of quiver flag
-  varieties, and the decomposition theorem argument identifying indecomposable projectives with
-  canonical bases in symmetric type (KLRAlgebras, Scope, lists it as a subject of its own roadmap).
-  Layer 10 consumes it through Webster, *Canonical bases*, Prop. 8.6.
 
 ## Provenance
 

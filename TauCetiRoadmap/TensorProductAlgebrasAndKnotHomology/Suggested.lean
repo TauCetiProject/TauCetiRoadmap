@@ -351,6 +351,8 @@ def cyclotomicBlockIdempotent (Λ : ι → ℕ) :
       ∀ j, (Finset.univ.filter (i · = j)).card = ν j),
     CyclotomicQuiverHeckeAlgebra.mkAlgHom (QuiverHeckeAlgebra.e i)
 
+/-- The block idempotent `e(ν)` is idempotent, so that its corner `R^Λ(ν) = e(ν) R^Λ_n e(ν)` is
+defined (README §1.4). -/
 theorem isIdempotentElem_cyclotomicBlockIdempotent (Λ : ι → ℕ) :
     IsIdempotentElem (cyclotomicBlockIdempotent P ν Λ) := by
   unfold IsIdempotentElem cyclotomicBlockIdempotent
