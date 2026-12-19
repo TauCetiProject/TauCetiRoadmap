@@ -2910,7 +2910,7 @@ ArithmeticGaloisRepresentations §§6.1–6.2 supplies Tate realizations for §1
 weight transport and §2.6 supplies the canonical scalar and Weil–Deligne purity
 interfaces. Section `0.19` here supplies their downstream comparison with the
 real-base scalar adapter and ordinary Frobenius purity.
-AutomorphicLFunctionsAndLocalFactors §AL.3 uses DWP.7 for its
+AutomorphicLFunctionsAndLocalFactors §AL.3.11 uses DWP.7 for its
 unramified pure realizations and tensor cohomological determinants.
 CongruenceSpectralGap §4.2b takes the weight clause of its additive-character sheaf from
 §2.13; the sheaf, its traces and its laws are FourierDeligneTransform §2.5's. The `ι`-weight

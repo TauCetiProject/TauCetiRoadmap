@@ -245,7 +245,7 @@ The interface includes the following facts.
 - Removing one good factor multiplies the finite L-function by `P_v(q_v^{−s});` it does not divide by it.
 - The rank-one unit system over F = ℚ(i) has f = (1) and N = 4, whereas the unit system over ℚ has N = 1. Omitting the discriminant gives the wrong first value; the zero-rank system has N = 1 over either field.
 
-*Needs:* SmallRamificationAndAbelianVarietyBaseCases §5.0d (raw carrier and operations); AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’ (Weak and all-place Strict); PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15 (away-coefficient strictness, the shared rank-zero extension and the common finite functions, coefficient comparison and convergence); ArithmeticGaloisRepresentations §§2.4–2.6, §3.3 (Weil–Deligne adapters, local factors, purity and conductors); SmoothRepresentationsOfLocalGroups SR.5.2 (Frobenius semisimplification); AutomorphicLFunctionsAndLocalFactors AL.1 (completed Hecke L-function) and AL.4 (local parameter comparison); Mathlib `Matrix.det`, `riemannZeta_eulerProduct`.
+*Needs:* SmallRamificationAndAbelianVarietyBaseCases §5.0d (raw carrier and operations); AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’ (Weak and all-place Strict); PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15 (away-coefficient strictness, the shared rank-zero extension and the common finite functions, coefficient comparison and convergence); ArithmeticGaloisRepresentations §§2.4–2.6, §3.3 (Weil–Deligne adapters, local factors, purity and conductors); SmoothRepresentationsOfLocalGroups SR.5.2 (Frobenius semisimplification); AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors Layer AL.4 (local parameter comparison); Mathlib `Matrix.det`, `riemannZeta_eulerProduct`.
 
 ### PS.1.2 Archimedean factors and the completed L-function
 
@@ -277,13 +277,13 @@ The interface includes the following facts.
 - At one complex place, types (0, 1) and (1, 0), each of multiplicity one, contribute Γ_ℂ(s)²; treating them as a single real conjugate pair loses a factor.
 - `Γ_{ℂ,D}(1)` = 1/π and `Γ_{ℂ,B}(1)` = 1/(2π). Also `Γ_{ℂ,B}(2)` = 1/(4π²) and `Γ_{ℂ,B}(3)` = 1/(4π³); these check the exponent of 2π and the Γ(s) factor separately.
 
-*Needs:* Layers PS.1.1 and PS.0.2; PotentialModularityAndCompatibleSystems §1.15 (regular completion and meromorphic Gamma quotients); AutomorphicLFunctionsAndLocalFactors AL.1 (canonical archimedean factor and archimedean local theory); Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`.
+*Needs:* Layers PS.1.1 and PS.0.2; PotentialModularityAndCompatibleSystems §1.15 (regular completion and meromorphic Gamma quotients); AutomorphicLFunctionsAndLocalFactors AL.1.2.4 and AL.1.4.2 (canonical archimedean factor and archimedean local theory); Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`.
 
 ### PS.1.3 Critical integers
 
 An integer m is critical for M when both meromorphic functions L_∞(M, s) and L_∞(M^∨, 1 − s) are regular at s = m (Deligne, Definition 1.3, p. 6). In Hodge terms: a real off-diagonal pair p < q allows exactly p < m ≤ q; a diagonal block (p, p, ε) requires both m + ε − p and 1 − m + ε + p to lie outside {0, −2, −4, …}; criticality is the conjunction over all nonzero Hodge blocks (Deligne, §1.3, p. 7, and §§5.2–5.3, pp. 17–18). The definition concerns only the infinity factors and says nothing about zeros or poles of L_fin.
 
-The inputs are a pure geometric Hodge realization, its dual, and the pole set of Γ from AutomorphicLFunctionsAndLocalFactors AL.1 (or Mathlib `Complex.Gamma_eq_zero_iff` with its total-value convention). The test on the dual is applied even when the first factor is regular.
+The inputs are a pure geometric Hodge realization, its dual, and the pole set of Γ from AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 (or Mathlib `Complex.Gamma_eq_zero_iff` with its total-value convention). The test on the dual is applied even when the first factor is regular.
 
 To prove the Hodge description, substitute the Gamma shifts of PS.1.2 and their dual shifts and use the pole set of Γ together with purity.
 
@@ -304,7 +304,7 @@ The interface includes the following facts.
 
 For a critical twist, prove that the filtration cuts and sign comparison maps required in PS.0.4 exist and are isomorphisms (Deligne §1.7). Criticality itself uses only the infinity factors.
 
-*Needs:* Layer PS.1.2 for criticality; PS.0.4 only for the sign-period corollary; AutomorphicLFunctionsAndLocalFactors AL.1 (canonical archimedean factor, archimedean local theory); Mathlib `Complex.Gammaℝ`, `Complex.Gamma_eq_zero_iff`.
+*Needs:* Layer PS.1.2 for criticality; PS.0.4 only for the sign-period corollary; AutomorphicLFunctionsAndLocalFactors AL.1.2.4 and AL.1.4.2 (canonical archimedean factor, archimedean local theory); Mathlib `Complex.Gammaℝ`, `Complex.Gamma_eq_zero_iff`.
 
 ### PS.1.4 Deligne's normalized-value predicate
 
@@ -355,7 +355,7 @@ The interface includes the following facts.
 - Passing from the primitive conductor to an induced modulus multiplies by the missing factors (1 − `χ(p)p^{−s});` if one of them vanishes at the point, no normalized quotient is formed.
 - For the character χ mod 5 with χ(2) = i (odd, E = ℚ(i)), geometric Frobenius at 2 acts on A_χ by i and P₂(T) = 1 − iT, the Euler factor of L(χ, s); Deligne's [χ] gives 1 + iT, the factor of L(χ̄, s). Its critical integers are the positive odd and the nonpositive even integers, and c⁺(A_χ(1)) ~ 2πi·τ(χ).
 
-*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and §§2.1–2.8 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
+*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and §§2.1–2.8 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1.3.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
 
 ### PS.1.6 The modular period adapter
 
@@ -409,7 +409,7 @@ For the BCGP-normalized completion of an admitted strictly compatible system R, 
 
 Both completions and conductors use the normalization of PS.1.2. Epsilon constants need geometric or local normalization data in addition to strict compatibility.
 
-To prove the consequences, write continuation as an extension of the existing Euler-product function (not as an arbitrary entire function), state both dual equations, and cancel a nonzero germ to get the product constraint. Check compatibility with the local epsilon conventions of AutomorphicLFunctionsAndLocalFactors AL.1 using the dual Haar measure and the opposite additive character.
+To prove the consequences, write continuation as an extension of the existing Euler-product function (not as an arbitrary entire function), state both dual equations, and cancel a nonzero germ to get the product constraint. Check compatibility with the local epsilon conventions of AutomorphicLFunctionsAndLocalFactors §AL.1.3.2 using the dual Haar measure and the opposite additive character.
 
 The interface includes the following facts.
 
@@ -426,7 +426,7 @@ The interface includes the following facts.
 - Inserting `N^{s/2}` into Λ without changing the displayed equation fails the half-conductor test.
 - For the unit motive over ℚ, N = 1 and ε = 1, and the equation is Mathlib completedRiemannZeta_one_sub (with Γ_ℝ, which agrees in both conventions since no complex block occurs).
 
-*Needs:* Layer PS.1.2; ArithmeticGaloisRepresentations §3.3 (local conductor exponents); AutomorphicLFunctionsAndLocalFactors AL.1 (Hecke functional equation, local epsilon and gamma factors); Mathlib completedRiemannZeta_one_sub.
+*Needs:* Layer PS.1.2; ArithmeticGaloisRepresentations §3.3 (local conductor exponents); AutomorphicLFunctionsAndLocalFactors AL.1.3.1 and AL.1.6.1 (Hecke functional equation, local epsilon and gamma factors); Mathlib completedRiemannZeta_one_sub.
 
 ### PS.1.8 Hasse–Weil completions of abelian varieties
 
@@ -462,7 +462,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, §§2.1–2.8 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
+Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1.2.4, AL.1.3.1, AL.1.4.2, AL.1.6.1, AL.3.2.3, AL.3.5.3, AL.3.6.1 and AL.3.6.2, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, §§2.1–2.8 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
 
 ## Layer PS.2: formal periods and the evaluation comparison
 
@@ -1138,7 +1138,7 @@ The interface includes the following facts.
 
 Let F/F⁺ be a CM extension, n ≥ 2, and n₀, n₁ the even and odd members of {n, n + 1}. Let Π_α be relevant representations of `GL_{n_α}(𝔸_F):` cuspidal, conjugate self-dual, with archimedean components the principal series with characters `arg^{1−n_α},` `arg^{3−n_α},` …, `arg^{n_α−1}.` For a common strong coefficient field E and the Galois systems supplied with them, put V_λ = `ρ_{Π₀,λ}` ⊗ `ρ_{Π₁,λ}(n),` of weight −1. Define BBKRankZeroOne Π₀ Π₁ to assert, for every coefficient place λ: L(1/2, Π₀ × Π₁) ≠ 0 implies H¹_f(F, V_λ) = 0; and global root number −1 with L′(1/2, Π₀ × Π₁) ≠ 0 implies `dim_{E_λ}` H¹_f(F, V_λ) = 1. This predicts ranks, not an integral leading term or finiteness of Sha. The diagonal Abel–Jacobi class Δ_λ lies in a finite direct sum of copies of this Selmer group; its nonvanishing and the nonvanishing of L′ are separate propositions (Liu–Tian–Xiao–Zhang–Zhu (LTXZZ), §1.1, Definition 1.1.3 and Theorems 1.1.5 and 1.1.9, published pp. 110–113).
 
-The local Bloch–Kato conditions are SelmerIwasawaCohomology L4, the Rankin–Selberg analytic normalization is AutomorphicLFunctionsAndLocalFactors AL.3, and the relevant Galois systems and a common strong coefficient field are AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6. Use its completed scalar map for each embedding inducing λ, and its finite coefficient-extension comparison to form the common field; the field of rationality alone is insufficient. The centre 1/2 and the twist n move together; no automorphic tensor product is assumed. Construction of the diagonal class is the separate arithmetic-continuation contract below (LTXZZ Proposition 3.2.4 and Definition 3.2.5, pp.144–145; §8.3, pp.315–316).
+The local Bloch–Kato conditions are SelmerIwasawaCohomology L4, the Rankin–Selberg analytic normalization is AutomorphicLFunctionsAndLocalFactors §§AL.3.5.3, AL.3.6.2, AL.4.2.4, and the relevant Galois systems and a common strong coefficient field are AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6. Use its completed scalar map for each embedding inducing λ, and its finite coefficient-extension comparison to form the common field; the field of rationality alone is insufficient. The centre 1/2 and the twist n move together; no automorphic tensor product is assumed. Construction of the diagonal class is the separate arithmetic-continuation contract below (LTXZZ Proposition 3.2.4 and Definition 3.2.5, pp.144–145; §8.3, pp.315–316).
 
 To prove the structural statements, import Π_α and the normalized tensor product, then the finite-condition Selmer group, and form the two implications with their quantifier over all λ.
 
@@ -1158,7 +1158,7 @@ The interface includes the following facts.
 - For n=2 the even and odd dimensions are (2,3), the tensor has dimension 6 and twist 2; for n=3 they are (4,3), tensor dimension 12 and twist 3. Swapping the labels while retaining the parity-dependent polarizations fails.
 - Extending E to a finite strong field preserves a fixed Selmer dimension after scalar extension; it does not make a prime admissible. The zero tensor representation is outside the relevant cuspidal data.
 
-*Needs:* Layer PS.1.7; SelmerIwasawaCohomology Layer 2 and Layer 4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
+*Needs:* Layer PS.1.7; SelmerIwasawaCohomology Layer 2 and Layer 4; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.5.3, AL.3.6.1, AL.3.6.2; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
 
 ### PS.6.7 Transport of a Beilinson–Bloch–Kato witness
 
@@ -1189,7 +1189,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layers PS.4–PS.5; MotivesAndAlgebraicCycles §§2.1–2.8; SelmerIwasawaCohomology L2–L4; AutomorphicLFunctionsAndLocalFactors AL.3, AL.5; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6; TauCetiRoadmap EllipticCurves Layers 2, 4, 6, 7; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
+Layers PS.4–PS.5; MotivesAndAlgebraicCycles §§2.1–2.8; SelmerIwasawaCohomology L2–L4; AutomorphicLFunctionsAndLocalFactors AL.3.2.3, AL.3.5.3, AL.3.6.1 and AL.3.6.2, AL.5; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6; TauCetiRoadmap EllipticCurves Layers 2, 4, 6, 7; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
 ## Layer PS.7: period integrals and normalization
 
 This layer proves period-integral transformations, convergence and explicit error inequalities, stability of a normalized quotient when its denominator stays away from zero, and exact normalization covariance. It keeps the period conjecture as a separate injectivity predicate. Small exact values distinguish signs and branches; numerical agreement supplies no arithmetic conjecture.
@@ -1308,7 +1308,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layers PS.0–PS.6; DirichletPadicLFunctions L0; AutomorphicLFunctionsAndLocalFactors AL.1, AL.5; Mathlib `intervalIntegral`, MeasureTheory.tendsto_integral_of_dominated_convergence; EllipticIntegrals Milestone 1.
+Layers PS.0–PS.6; DirichletPadicLFunctions L0; AutomorphicLFunctionsAndLocalFactors AL.1.4.2, AL.5; Mathlib `intervalIntegral`, MeasureTheory.tendsto_integral_of_dominated_convergence; EllipticIntegrals Milestone 1.
 ## Layer PS.8: arithmetic mirror symmetry and period differential equations
 
 Two one-parameter families put Layers PS.0–PS.2 to work. For the Dwork quartic pencil of K3 surfaces the layer constructs the resolved family, its normalized residue form, its Picard–Fuchs equation, the marked rank-three orthogonal complement with integral monodromy, the Frobenius solution basis, the hypergeometric symmetric-square identity, the local reflection at the conifold point, the normalized mirror coordinate, the modular relation with 1/j, and the integrality of the mirror map. For the Dwork quintic pencil of Calabi–Yau threefolds it constructs the invariant formal cohomology with its Gauss–Manin connection, Dwork's normalized Frobenius, the convergent Dwork sums, Shapiro's boundary Frobenius matrix, and its comparison with crystalline cohomology. A differential equation shared by two expressions is never a period comparison without matching initial and monodromy data; mirror-map integrality, enumerative identities and Frobenius congruences are distinct theorems, and only those stated here are claimed.
@@ -2435,7 +2435,7 @@ The following are imported from their named owners and sections:
 - **TauCetiRoadmap SchemeAndStackFoundations** §§1.17, 1.23 and 4.11: quotients by finite groups, coarse spaces, modifications and strict transforms; general blow-ups are supplied by **TauCetiRoadmap StableReduction** Layer 4.
 - **IntegralHeckeAndGaloisDeterminants** Layer 0, §0.6: the Azumaya reduced-norm determinant law, with duals and projective modules.
 
-Other roadmaps supply the following, as specified in Exact supplier contracts: MotivesAndAlgebraicCycles (Layer 1 projectors, §§2.1–2.8 realizations and Layers 3–6: Tannakian categories, geometric motives, Nori diagrams and the marked period torsor); ComplexComparisonPartII C5 (de Rham–Betti comparison, Gauss–Manin connection); AlgebraicTopology Stage 6; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; AutomorphicGaloisRepresentationsPartII AG2.P and AG2.5–AG2.6; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; ModularSymbolsPadicLFunctions §§1.1–1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5; NeronModelsAndSemistableAbelianVarieties Layer 6 (§6.10); WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; DirichletPadicLFunctions L0; ArithmeticGaloisDuality D7; SelmerIwasawaCohomology L2–L4; AlgebraicKTheory §§2.2, 3.2–3.3; GeneralAlgebraicKTheory §§4.16–4.17, 6.19, 12.11; NoncommutativeAndEquivariantIwasawa §§2.7, F.3, 7.9 and NE.7; IntegralIwasawaTheory Layer 11; K3Surfaces K1–K2; K3SurfacesAndSymplecticBoundedness §§3.1, 4.2; MotivicEtaleKTheory §§2.2–2.4; CrystallineCohomology CR.3, CR.5–CR.7; PadicDifferentialEquationsAndRigidCohomology RD.1, RD.3–RD.5 and RD.7; ModularCurvesPartII §3.6, §§14.1–14.4a and §§16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; PolylogarithmFunctions; AnabelianGeometryAndNonabelianChabauty NC.2; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3, 5.3–5.4, 6.0a–6.3.
+Other roadmaps supply the following, as specified in Exact supplier contracts: MotivesAndAlgebraicCycles (Layer 1 projectors, §§2.1–2.8 realizations and Layers 3–6: Tannakian categories, geometric motives, Nori diagrams and the marked period torsor); ComplexComparisonPartII C5 (de Rham–Betti comparison, Gauss–Manin connection); AlgebraicTopology Stage 6; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1.2.4, AL.1.3.1, AL.1.4.2, AL.1.6.1, AL.3.2.3, AL.3.5.3, AL.3.6.1 and AL.3.6.2, AL.4, AL.5; AutomorphicGaloisRepresentationsPartII AG2.P and AG2.5–AG2.6; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; ModularSymbolsPadicLFunctions §§1.1–1.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5; NeronModelsAndSemistableAbelianVarieties Layer 6 (§6.10); WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; DirichletPadicLFunctions L0; ArithmeticGaloisDuality D7; SelmerIwasawaCohomology L2–L4; AlgebraicKTheory §§2.2, 3.2–3.3; GeneralAlgebraicKTheory §§4.16–4.17, 6.19, 12.11; NoncommutativeAndEquivariantIwasawa §§2.7, F.3, 7.9 and NE.7; IntegralIwasawaTheory Layer 11; K3Surfaces K1–K2; K3SurfacesAndSymplecticBoundedness §§3.1, 4.2; MotivicEtaleKTheory §§2.2–2.4; CrystallineCohomology CR.3, CR.5–CR.7; PadicDifferentialEquationsAndRigidCohomology RD.1, RD.3–RD.5 and RD.7; ModularCurvesPartII §3.6, §§14.1–14.4a and §§16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; PolylogarithmFunctions; AnabelianGeometryAndNonabelianChabauty NC.2; ArithmeticKTheory §§3.3–3.4; BorelRegulators §§2.1–2.3, 5.3–5.4, 6.0a–6.3.
 
 PS.1.6 assembles the newform motive in homological motives from the supplied Kuga–Sato compactification, Scholl projector and primitive rank-two summand, with its marked comparison, PS.3.0 compares the motivic and Adams-weight carriers, and PS.9.15 constructs the configuration-pair framings needed for motivic stuffle. IntegralLattices 5G and 6A own the existence of primitive embeddings and the indefinite unimodular classification (PS.8.4 states the uniqueness case of Nikulin's Theorem 1.14.4 that it uses), K3Surfaces K2 owns the geometric K3 cup lattice, and MotivicEtaleKTheory §§2.2–2.4 owns the higher Chern comparison. These supplied theorems are not targets here. The arbitrary-pair comparison and marked period evaluation are MotivesAndAlgebraicCycles §§5.7, 6.7–6.9. The noncommutative determinant functor is NoncommutativeAndEquivariantIwasawa §2.7. PS.3 defines the Burns–Flach orientation of the imported rational fundamental object, and PS.4 constructs its integral pullback under an explicit rational comparison hypothesis. PS.6.4 and PS.6.7 transport explicitly given arithmetic witnesses; neither asserts a theorem supplied by an unnamed arithmetic continuation.
 
@@ -2533,9 +2533,9 @@ SmallRamificationAndAbelianVarietyBaseCases §5.0d supplies `AutomorphicSystemDa
 
 Section 1.6's away-coefficient strictness compares WD parameters only for v∤ℓ; all-place Strict above implies it. Section 1.7 supplies `rankZeroSystem`, its operations and coefficient/restriction transport, with zero members, empty Hodge multisets and L-factors 1. Section 1.15 supplies `partialLFunction`, `lFunction`, `partialLFunction_converges`, `partialLFunction_eq_of_lambda` and `completedLFunction` on its regular pure scope. PS.1.1 uses the first two as the underlying finite functions and proves their equality with motivic determinant factors; it identifies the zero-motive realization with §1.7's extension. PS.1.2 identifies the regular completion only when its real-place multiplicities agree with the geometric Hodge blocks: at real places the rank is even or congruent to 1 modulo 4; with no real places there is no rank restriction. The shared completion remains owned by §1.15. PS.1.2 constructs the motivic factors for every Hodge multiplicity and both Gamma normalizations, with their trace-based real-place comparison.
 
-### AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5
+### AutomorphicLFunctionsAndLocalFactors AL.1.2.4, AL.1.3.1, AL.1.4.2, AL.1.6.1, AL.3.2.3, AL.3.5.3, AL.3.6.1 and AL.3.6.2, AL.4, AL.5
 
-AL.1: local normal forms and archimedean theory, canonical archimedean factors, local epsilon factors and Gauss sums, global completed Hecke L-functions and their functional equation (PS.1). AL.3: the Rankin–Selberg L-function of GL_n × GL_m with its duality, epsilon factor and functional equation, specialized in PS.6.6 to the conjugate self-dual GL_even × GL_odd pairs with central point 1/2; the motivic twist is specified in PS.6.6. AL.4: Weil–Deligne normalization and local parameter comparison (PS.1.1). AL.5: imprimitive functions, finite Euler corrections and leading terms, and the critical-value and sign interfaces (PS.1.5, PS.1.6, PS.4.3, PS.7.2).
+§§AL.1.2.4, AL.1.3.1, AL.1.4.2 and AL.1.6.1: local normal forms and archimedean theory, canonical archimedean factors, local epsilon factors and Gauss sums, global completed Hecke L-functions and their functional equation (PS.1). §§AL.3.5.3, AL.3.6.1 and AL.3.6.2: the Rankin–Selberg L-function of GL_n × GL_m with its duality, epsilon factor and functional equation, specialized in PS.6.6 to the conjugate self-dual GL_even × GL_odd pairs with central point 1/2; the motivic twist is specified in PS.6.6. AL.4: Weil–Deligne normalization and local parameter comparison (PS.1.1). AL.5: imprimitive functions, finite Euler corrections and leading terms, and the critical-value and sign interfaces (PS.1.5, PS.1.6, PS.4.3, PS.7.2).
 
 ### EllipticIntegrals Milestones 1 and 3
 

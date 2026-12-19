@@ -2519,7 +2519,7 @@ For `p = q = 0` at every real place, `V` is positive definite, `V′` negative d
 
 ### Dependencies
 
-Layers 0–5; ThetaKernelsForUnitaryDualPairs §§3.45, 3.47–3.47c, 4.4a, 5.7a–5.7e; MetaplecticAutomorphicForms §§0.15, 3.2a, 5.5, 6.4, 6.10, 6.15; HermitianFormsAndLattices §§0.2, 1.1, 1.2, 2.5, 3.1, 3.5, 4.2, 4.7; AutomorphicFormsOnReductiveGroups §§4.1, 4.3; AutomorphicSpectralTheory §§3.2, 3.4; AdelicAlgebraicGroups §§3.1, 3.4, 3.5, 4.2; AutomorphicLFunctionsAndLocalFactors AL.1; AnalyticNumberTheoryPartI §2.3a; LFunctions Layer 7.
+Layers 0–5; ThetaKernelsForUnitaryDualPairs §§3.45, 3.47–3.47c, 4.4a, 5.7a–5.7e; MetaplecticAutomorphicForms §§0.15, 3.2a, 5.5, 6.4, 6.10, 6.15; HermitianFormsAndLattices §§0.2, 1.1, 1.2, 2.5, 3.1, 3.5, 4.2, 4.7; AutomorphicFormsOnReductiveGroups §§4.1, 4.3; AutomorphicSpectralTheory §§3.2, 3.4; AdelicAlgebraicGroups §§3.1, 3.4, 3.5, 4.2; AutomorphicLFunctionsAndLocalFactors AL.1.3.1, AL.1.3.5 and AL.1.4.3; AnalyticNumberTheoryPartI §2.3a; LFunctions Layer 7.
 
 ## Downstream consumers
 

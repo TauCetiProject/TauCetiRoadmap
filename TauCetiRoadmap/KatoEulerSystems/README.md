@@ -3341,7 +3341,7 @@ and the family comparison principle from `ModularSymbolsPadicLFunctions`; the
 completed Borel–Moore homology and descent from
 `CompletedCohomologyPartII`; and elliptic curves over local
 and global fields from `EllipticCurves`. Boundary nonvanishing is supplied by
-`AutomorphicLFunctionsAndLocalFactors` Layer AL.3, “Rankin–Selberg nonvanishing on
+`AutomorphicLFunctionsAndLocalFactors` §AL.3.6.3, “Rankin–Selberg nonvanishing on
 the boundary”, through the classical-to-unitary dictionary of
 `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3. The critical-slope family comparison
 is `ModularSymbolsPadicLFunctions` §3.3 applied to a jointly analytic arithmetic family
@@ -3458,7 +3458,7 @@ are targets 3.2 and 3.4 here.
 ### From AutomorphicLFunctionsAndLocalFactors and GL2AutomorphicRepresentationsAndTransfer
 
 From `AutomorphicLFunctionsAndLocalFactors` §AL.3.6.3, “Rankin–Selberg nonvanishing on the
-boundary”, in Layer AL.3, “Poles, functional equations and the closed boundary”: zero-freeness of finite
+boundary”, in §AL.3.6.3, “Poles, functional equations and the closed boundary”: zero-freeness of finite
 partial Rankin–Selberg L-functions on `Re(s) ≥ 1` for unitary cuspidal inputs over a
 number field, with the stated pole exception and regular nonzero removed factors.
 From `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3, “Classical and unitary L-function normalization”: the unitary adelization of a weight-k newform and

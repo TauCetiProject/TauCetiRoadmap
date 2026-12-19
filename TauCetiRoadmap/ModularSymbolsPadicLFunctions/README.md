@@ -1160,18 +1160,17 @@ the `U_p`-eigenvalue follows from the coefficient criterion at level `Np` and th
 `a_{pm} = a_pa_m − ε(p)p^{k+1}a_{m/p}` with `α + β = a_p, αβ = ε(p)p^{k+1}`; `T_ℓ` commutes with `V_p` for `ℓ ∤ Np`. At `p | N`
 there is no stabilisation: the refinement of §2.1 uses the `U_p`-eigenvalue `a_p` of the newform itself
 ([PS] §8, the example of `X₀(11)` at `p = 3`, p. 35). The coefficient formula, recurrence
-and complex L-series reindexing are supplied by AutomorphicLFunctionsAndLocalFactors AL.5,
-Complex period and stabilization dictionary (the complex stabilization coefficient, its coefficient
-identities, its `U_p`-eigenrelation and its L-series factor relation). Use its complex API after
-embedding `K_f(α)` in `ℂ`; descend the form's coefficient coordinates to `K_f(α)` by injectivity
-of that embedding and the displayed formula. This construction owns the stabilised cusp
+and complex L-series reindexing are supplied by AutomorphicLFunctionsAndLocalFactors §AL.5.2.2
+(the complex stabilization coefficient, its coefficient identities, its `U_p`-eigenrelation and
+its L-series factor relation). Use its complex API after embedding `K_f(α)` in `ℂ`; descend the
+form's coefficient coordinates to `K_f(α)` by injectivity of that embedding and the displayed formula. This construction owns the stabilised cusp
 form and its Hom-side period symbol, not a second coefficient-sequence API. API: the form `f_α = f° − β·V_pf°` in
 `S_{k+2}(Γ₁(Np))`, its coefficients `a_n(f_α) = a_n − βa_{n/p}`, `U_pf_α = αf_α`,
 and `T_ℓf_α = a_ℓf_α` for `ℓ ∤ Np`. *Needs:* §0.5 (Hecke operators on `Γ₁(N)`-symbols); Tau
 Ceti `TauCeti.CuspForm.levelRaise`, `TauCeti.CuspForm.qExpansion_levelRaise`,
 `HeckeRing.GL2.heckeUCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul`,
 `HeckeRing.GL2.heckeTCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul`;
-AutomorphicLFunctionsAndLocalFactors AL.5 (Complex period and stabilization dictionary).
+AutomorphicLFunctionsAndLocalFactors §AL.5.2.2 (the complex stabilization coefficient).
 
 **Checks.**
 
@@ -1185,7 +1184,7 @@ AutomorphicLFunctionsAndLocalFactors AL.5 (Complex period and stabilization dict
 
 **L-functions of `p`-stabilised forms** (comparison). With `f°` and `α, β` as above, `L(f_α, s) = (1 − βp^{−s})L(f°, s)`, and
 `L(f_α, χ, s) = L(f°, χ, s)` for every `χ` of conductor `p^n` with `n ≥ 1`; at `s = j + 1, βp^{−j−1} = ε(p)p^{k−j}/α`.
-Apply the L-series factor relation of AutomorphicLFunctionsAndLocalFactors AL.5's complex stabilization coefficient to
+Apply the L-series factor relation of AutomorphicLFunctionsAndLocalFactors §AL.5.2.2 to
 the coefficient formula `a_n(f_α) = a_n − βa_{n/p}`, then extend the identity of entire cusp-form L-functions from the
 absolute-convergence half-plane; `χ(n) = 0` when `p | n`. This target identifies that supplied
 identity with the periods and refined Hom-side line used here. Stabilising at `β` exchanges the roles:
@@ -1193,7 +1192,7 @@ identity with the periods and refined Hom-side line used here. Stabilising at `�
 divisible by `p` that RJW's statement uses) from that of the newform of level prime to `p`
 ([RJW] Appendix B.2, p. 79). For `k = 0`, trivial character and `j = 0` the factor is `1 − 1/α`. *Needs:* §1.3
 (`p`-stabilisations of a newform); §1.2 (The twisted Mellin formula);
-AutomorphicLFunctionsAndLocalFactors AL.5 (Complex period and stabilization dictionary).
+AutomorphicLFunctionsAndLocalFactors §AL.5.2.2 (the complex stabilization coefficient).
 
 **Checks.**
 
@@ -1636,9 +1635,8 @@ As printed, [PS] §6.2, `(1)`, p. 27, has `τ(χ⁻¹)` in the denominator and t
 and omits the factor `e` at `n = 0`; the statement here is the one `(2)` implies. *Needs:* §2.5 (The p-adic
 L-function of a small-slope refinement); §1.2 (The twisted Mellin formula); §1.3 (The interpolation
 dictionary; L-functions of `p`-stabilised forms); LocallyAnalyticDistributions Layer 2 (Amice–Vélu–Višik);
-Mathlib `PadicInt.toZModPow`; AutomorphicLFunctionsAndLocalFactors AL.5 (Refined `GL₂` Euler factors
-and conductor tests: the ordinary `GL₂` interpolation factor, with its ramified and unramified
-specialisations). The product of the
+Mathlib `PadicInt.toZModPow`; AutomorphicLFunctionsAndLocalFactors §AL.5.4.1 (the ordinary `GL₂`
+interpolation factor, with its ramified and unramified specialisations). The product of the
 distribution factor and the stabilised `L`-value factor is that supplied expression, with the
 same coefficient-field transport as for stabilisation in §1.3.
 
@@ -2168,11 +2166,10 @@ Proposed home: `TauCeti/NumberTheory/ModularForms/ModularSymbols/{Supersingular,
 
 ### 4.1 Euler factors and tame twists
 
-**The two Euler factors at `p`** (theorem). AutomorphicLFunctionsAndLocalFactors AL.5, Refined `GL₂` Euler
-factors and conductor tests (the ordinary `GL₂` interpolation factor, with its ramified and unramified
-specialisations), supplies the
-factor polynomial and its specialisations. Identify its two factors with the distribution relation
-of §2.5 and the stabilised complex L-function of §1.3, with those sections' conventions. Evaluate the
+**The two Euler factors at `p`** (theorem). AutomorphicLFunctionsAndLocalFactors §AL.5.4.1 supplies
+the ordinary `GL₂` interpolation factor and its ramified and unramified specialisations. Identify its
+two factors with the distribution relation of §2.5 and the stabilised complex L-function of §1.3,
+with those sections' conventions. Evaluate the
 supplied complex expression through an embedding of the algebraic coefficient and character field,
 then transport its algebraic value to the chosen p-adic completion, as in §1.3. For a refinement `(f, α)`
 with `p ∤ N` and a character `ϕ` of conductor prime to `p (n = 0)`, the interpolation factor is
@@ -2182,8 +2179,7 @@ factor comes from the distribution (§2.5) and the second from `L(f_α, s) = (1 
 `(5)`, p. 8, the factors of the refinement `f_β` are printed with `α` in the denominators; with `β`, its own
 `U_p`-eigenvalue, they read `β^{−ν}(1 − ϕ̄(p)ε(p)p^{k−j}/β)(1 − ϕ(p)p^j/β)`. For `X₀(11)` at `p = 3` and `j = 0`,
 `e_p = (1 − 1/α)²` with `α` the unit root of `X² + X + 3`. *Needs:* §2.5 (Interpolation and uniqueness); §1.3
-(L-functions of `p`-stabilised forms); AutomorphicLFunctionsAndLocalFactors AL.5 (Refined `GL₂` Euler
-factors and conductor tests).
+(L-functions of `p`-stabilised forms); AutomorphicLFunctionsAndLocalFactors §AL.5.4.1 (the ordinary `GL₂` interpolation factor).
 
 **Checks.**
 
@@ -2632,9 +2628,9 @@ It leaves to other roadmaps, and cites:
   **PadicPeriodRings**, §§3.1–3.3 (De Rham period rings: completion, topology and logarithmic period), for that condition's
   unramified and de Rham local kernels.
 
-AutomorphicLFunctionsAndLocalFactors AL.5 supplies the complex stabilisation coefficients,
-their `U_p` recurrence and L-series identity, and the refined `GL₂` interpolation factor and its
-ramified and unramified specialisations. ArithmeticLocallySymmetricSpaces §ALS.3.1 supplies
+AutomorphicLFunctionsAndLocalFactors §AL.5.2.2 supplies the complex stabilisation coefficients,
+their `U_p` recurrence and L-series identity. Its §AL.5.4.1 supplies the ordinary `GL₂` interpolation
+factor and its ramified and unramified specialisations. ArithmeticLocallySymmetricSpaces §ALS.3.1 supplies
 the derived Hecke action used by the cohomological adapter of §0.4.
 
 Global ordinary and Coleman–Mazur families belong to PadicFamilies. The local
@@ -2826,7 +2822,7 @@ The local Hom-side adapters and the finite-slope critical constructions remain t
 | Supplied by LocallyAnalyticDistributions | §§0.0–0.3, Layer 1, §§2.1, 2.3, 3.3 and 4.1–4.2, 4.7–4.8, 4.15–4.16: analytic coefficients, admissibility, Mellin transform and finite-slope families | roadmap in this series | Layers 2–4 |
 | Supplied by ModularCurvesPartII | §§14.1–14.4a, 14.8, 14.11–14.12: geometric coefficients, Betti–étale and symbol comparisons, Hecke and pairings; §§7.1, 9.1–9.3 and 11.1: ordinary modular geometry | roadmap in this series | §§0.6, 0.8 and 3.0 |
 | Supplied by LocalGaloisDeformationRings | §§F.1.1–F.1.10 and 1.15: deformation functors and characteristic-zero Artinian coefficients | roadmap in this series | §3.0, refined deformation functor |
-| Supplied by AutomorphicLFunctionsAndLocalFactors | AL.5, Complex period and stabilization dictionary; The ordinary `GL₂` interpolation factor | roadmap in this series | §§1.3 and 4.1 |
+| Supplied by AutomorphicLFunctionsAndLocalFactors | AL.5.2.2, The complex stabilization coefficient; AL.5.4.1, The ordinary `GL₂` interpolation factor | roadmap in this series | §§1.3 and 4.1 |
 | Supplied by AlgebraicModularFormsAndSerreWeights | R15.5A.2: classical higher-weight Galois attachment with coefficient field and stable lattice | roadmap in this series | §3.0, Galois adapter and decency |
 | Supplied by PadicPeriodRings | §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period rings, crystalline structures and invariant functors | roadmap in this series | §3.0, crystalline periods and de Rham kernel |
 
