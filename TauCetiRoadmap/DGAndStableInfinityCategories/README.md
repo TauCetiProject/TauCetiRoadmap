@@ -701,9 +701,11 @@ Prove `Hmo_∞ ≃ Cat^perf_k` (Cohn, Corollary 5.5). The route is Cohn's (§5):
      target by HA Corollary 4.2.3.7 and §3.2;
    - `G'` has a left adjoint (HA Corollary 4.2.4.8, p. 531), is conservative (HA Corollary 4.2.3.2,
      p. 527) and preserves geometric realizations (HA Corollary 4.2.3.5, p. 528);
-   - `G` preserves limits, hence has a left adjoint; it is conservative by the definition of `W'`,
-     and preserves geometric realizations because the `Perf(Hk)^cell`-action preserves colimits
-     in each variable;
+   - `G` preserves limits; it is conservative by the definition of `W'`; it preserves geometric
+     realizations and filtered colimits because the `Perf(Hk)^cell`-action preserves colimits in
+     each variable, so it is accessible; being a limit-preserving accessible functor between
+     presentable ∞-categories, it has a left adjoint (EnhancedDerivedSheaves §E3.2, the adjoint
+     functor theorem);
    - the comparison `G'F' → GF` is an equivalence, both sides being `Perf(Hk) ⊗ −` (HA Corollary
      4.2.4.8).
 
@@ -724,7 +726,7 @@ the set of equivalence classes of morphisms `Θ(C) → Θ(D)` in `Cat^perf_k`.
 
 No identification of the underlying functor of `Θ` with `Ψ̄` of §5.2 is stated here.
 
-*Needs:* §§3.2, 4.1–4.4, 5.1; EnhancedDerivedSheaves §§E5:abstract.2, E5:abstract.5.
+*Needs:* §§3.2, 4.1–4.4, 5.1; EnhancedDerivedSheaves §§E3.2, E5:abstract.2, E5:abstract.5.
 
 **Checks.**
 
@@ -989,6 +991,8 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
 
 - §E0.4: fibres, cofibres, suspension and exactness in stable quasicategories.
 - §E1.3: `D∞(k)`, the dg nerve of K-injective complexes of `k`-modules.
+- §E3.2: the adjoint functor theorem: a functor between presentable ∞-categories has a left
+  adjoint exactly when it is accessible and preserves small limits.
 - §E5:abstract.2: module objects `LMod_A(M)` and `Mod_A(C)`.
 - §E5:abstract.3: symmetric monoidal localization.
 - §E5:abstract.4: the symmetric monoidal structure on `D∞(k)`, and idempotent completion `Idem`
