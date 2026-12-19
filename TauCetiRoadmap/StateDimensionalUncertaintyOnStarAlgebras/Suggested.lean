@@ -336,4 +336,41 @@ theorem det_covarianceMatrix_sixElements_path_eq_iff (d : ℕ) (hd : 2 ≤ d)
       d = 2 ∨ d = 3 := by
   sorry
 
+/-! ## Layer 8: States without an order, and positive unital maps -/
+
+section Order
+
+variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A] [Algebra ℂ A]
+  [StarModule ℂ A]
+
+/-- `README.md`, Layer 8, `8.1`: a linear functional that is nonnegative on every `star x * x` is
+nonnegative on every nonnegative element. -/
+theorem monotone_of_nonneg_star_mul_self (ω : A →ₗ[ℂ] ℂ) (hω : ∀ x, 0 ≤ ω (star x * x))
+    {x : A} (hx : 0 ≤ x) : 0 ≤ ω x := by
+  sorry
+
+end Order
+
+section Kadison
+
+variable {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+
+/-- `README.md`, Layer 8, `8.2`: Kadison's inequality for a positive unital map of matrices. -/
+theorem conjTranspose_mul_le_of_posSemidef_unital (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ)
+    (hΦ : Φ 1 = 1) {x : Matrix n n ℂ} (hx : x.IsHermitian) :
+    (Φ x)ᴴ * Φ x ≤ Φ (xᴴ * x) := by
+  sorry
+
+/-- `README.md`, Layer 8, `8.3`: a positive unital map does not decrease `Σ + iΩ`. -/
+theorem covarianceMatrix_comp_le {ι : Type*} [Fintype ι] (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ)
+    (hΦ : Φ 1 = 1) (ω : Matrix m m ℂ →ₚ[ℂ] ℂ) (hω : ω 1 = 1) {a : ι → Matrix n n ℂ}
+    (ha : ∀ i, (a i).IsHermitian) :
+    (covarianceMatrix ω (Φ ∘ a)).map ((↑) : ℝ → ℂ) +
+        Complex.I • (bracketMatrix ω (Φ ∘ a)).map ((↑) : ℝ → ℂ) ≤
+      (covarianceMatrix (ω.comp Φ) a).map ((↑) : ℝ → ℂ) +
+        Complex.I • (bracketMatrix (ω.comp Φ) a).map ((↑) : ℝ → ℂ) := by
+  sorry
+
+end Kadison
+
 end TauCetiRoadmap.StateDimensionalUncertaintyOnStarAlgebras
