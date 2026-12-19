@@ -444,7 +444,8 @@ the first factor has `#s` columns, `#s ≥ αω + 1` (`Matrix.rank_mul_le_left`,
 ### Examples
 
 `cycleGraph 5`, `cycleGraph 7` and their complements, the replicated graphs of 4.1, and the
-covering of a perfect graph's complement by cliques in the route of 4.2.
+covering of a perfect graph by `α` of its cliques, that is, a colouring of its complement, in the
+route of 4.2.
 
 ### Dependencies
 
