@@ -744,11 +744,11 @@ homogeneous elements. Prove:
 - if `φ_C = φ_{C′}` the quasialgebras `OH^n_C` and `OH^n_{C′}` are isomorphic (Proposition 5.17),
   and all twisted algebras are isomorphic for all choices of `C`, `C′` and twists
   (Proposition 5.18, Corollary 5.19), defining `OH^n_τ`;
-- for `n ≥ 2`, `Hⁿ ⊗ ℤ[i]`, `OH^n_τ` and `OH^n_C ⊗ ℤ[i]` are pairwise non-isomorphic: the last is
-  not associative, and the first two have different centres in quantum degree `−2` (degree `2` in
-  Naisse–Vaz's grading): that of `Hⁿ ⊗ ℤ[i]` is nonzero there (§6.4), while in `OH^n_τ` the
-  homogeneous elements of that degree in each `a(OH^n_τ)a` anticommute, and its centre is zero
-  there (Proposition 5.21).
+- for `n ≥ 2`, `Hⁿ ⊗ ℤ[i]`, `OH^n_τ` and `OH^n_C ⊗ ℤ[i]` are pairwise non-isomorphic as graded
+  algebras: the last is not associative, and the first two have different centres in quantum
+  degree `−2` (degree `2` in Naisse–Vaz's grading): that of `Hⁿ ⊗ ℤ[i]` is nonzero there (§6.4),
+  while in `OH^n_τ` the homogeneous elements of that degree in each `a(OH^n_τ)a` anticommute, and
+  its centre is zero there (Proposition 5.21).
 
 The statement of Naisse–Vaz, Theorem 5.13, writes `N₂(G² × ℤ)`; the twist is on `N₂(Gⁿ × ℤ)`, as
 in its proof.
