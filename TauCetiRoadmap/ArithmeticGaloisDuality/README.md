@@ -1653,20 +1653,29 @@ finite, and of their one-point compactifications `T(L) ∪ {∗}` when `T` is in
 limit topology [NSW, §10.1, Def. 10.1.8]; it is a profinite space on which `Gal(𝓛/K)` acts
 continuously, with quotient `T`, respectively its one-point compactification. For Galois
 extensions `𝓜 ⊇ 𝓛` of `K`, restriction `T(𝓜) → T(𝓛)` is the quotient by `Gal(𝓜/𝓛)` and has a
-continuous section `s`. The decomposition groups `D_{s(𝔓)}(𝓜/𝓛)` and the inertia groups
-`I_{s(𝔓)}(𝓜/𝓛)`, `𝔓 ∈ T(𝓛)`, with the trivial group at `∗`, are continuous families of subgroups of
-`Gal(𝓜/𝓛)` indexed by `T(𝓛)` (ProfiniteCohomology §14.1). `Gal(𝓜/𝓛)` is **the free product of
-the decomposition (resp. inertia) groups over `T`** when for some such `s` the canonical map from
-the free pro-`c` product of this family, `c` a full class containing `Gal(𝓜/𝓛)`'s finite quotients,
-is an isomorphism [NSW, Def. 10.1.9]. Decomposition and inertia groups at primes of `𝓜` are the
-images in `Gal(𝓜/𝓛)` of ArithmeticGaloisRepresentations §2.1's `GaloisRep.decompositionGroup` and
-`GaloisRep.inertiaGroup`.
+continuous section `s`. For a prime `𝔔` of `𝓜` above `T`, the decomposition group
+`D_𝔔(𝓜/𝓛)` (resp. inertia group `I_𝔔(𝓜/𝓛)`) is the image under restriction
+`Gal(K^s/𝓛) → Gal(𝓜/𝓛)` of `D_Q ∩ Gal(K^s/𝓛)` (resp. `I_Q ∩ Gal(K^s/𝓛)`), where `Q` is a prime of
+`K^s` above `𝔔` and `D_Q`, `I_Q` are ArithmeticGaloisRepresentations §2.1's
+`GaloisRep.decompositionGroup` and `GaloisRep.inertiaGroup`; the image does not depend on `Q`.
+The inertia groups `I_{s(𝔓)}(𝓜/𝓛)`, `𝔓 ∈ T(𝓛)`, with the trivial group at `∗`, are a continuous
+family of subgroups of `Gal(𝓜/𝓛)` indexed by `T(𝓛)` (ProfiniteCohomology §14.1); so are the
+decomposition groups `D_{s(𝔓)}(𝓜/𝓛)` when `T` is finite. When `T` is infinite the decomposition
+groups, with the trivial group at `∗`, are continuous at `∗` exactly when every finite
+subextension of `𝓜/𝓛` is, at some finite level `L`, completely split at all but finitely many
+primes of `T(L)`; this condition is part of the definition below. `Gal(𝓜/𝓛)` is **the free product
+of the decomposition (resp. inertia) groups over `T`** when the family is continuous and for some
+such `s` the canonical map from the free pro-`c` product of this family, `c` a full class
+containing `Gal(𝓜/𝓛)`'s finite quotients, is an isomorphism [NSW, Def. 10.1.9].
 
 *Proof sketch.* The transition maps `T(L') → T(L)` are surjective with finite fibres, and the
 one-point compactifications make them proper when `T` is infinite. The action of `Gal(𝓜/𝓛)` on
 `T(𝓜)` is continuous and transitive on fibres, so the quotient map is open and ProfiniteCohomology
-§0.3 gives the section. A family `𝔓 ↦ D_{s(𝔓)}` is continuous because `D_{s(𝔓)} ⊆ U` for an open
-subgroup `U` is a condition at a finite level. *Needs:* §R02.3.1; ArithmeticGaloisRepresentations
+§0.3 gives the section. At a prime `𝔓` both families are continuous, because `D_{s(𝔓)} ⊆ U` for
+an open subgroup `U` is a condition at a finite level. At `∗`, `{𝔓 : I_{s(𝔓)} ⊆ U}` contains a
+neighbourhood of `∗` because the fixed field of `U` is defined over some finite `L` and ramifies at
+only finitely many primes of `L`; for the decomposition groups the same set is a neighbourhood of
+`∗` exactly under the splitting condition above. *Needs:* §R02.3.1; ArithmeticGaloisRepresentations
 §2.1; ProfiniteCohomology §0.3 and §14.1.
 
 **Checks.**
@@ -1675,6 +1684,10 @@ subgroup `U` is a condition at a finite level. *Needs:* §R02.3.1; ArithmeticGal
   in `ℤ_ℓ^×` is open. An infinite extension need not have infinitely many primes above a place.
 - For `T` all finite places and `𝓛 = K`, `T(K)` is `T ∪ {∗}`, and `∗` is not a prime: a family
   indexed by `T(K)` must carry the trivial group there.
+- The decomposition groups need not be continuous at `∗`: for `K = 𝓛 = ℚ`, `𝓜 = ℚ(i)`, `T` all
+  finite primes and `U = 1`, `{p : D_p ⊆ U} ∪ {∗}` is `{p ≡ 1 mod 4} ∪ {∗}`, which is not open,
+  since infinitely many `p ≡ 3 mod 4` lie in every cofinite neighbourhood of `∗`. The inertia
+  groups are continuous: only `p = 2` ramifies.
 
 ### R02.3.2 Global function fields: class-field inputs
 
@@ -3639,10 +3652,11 @@ exact sequence*; *The dual `M^D = Hom(M, E_S)`*; ProfiniteCohomology Layers 7 an
 for sets `S` and `T` of places of `F` (archimedean places always allowed to ramify), if it has no
 nontrivial Galois `p`-extension unramified outside `S` and completely split at `T`, and
 `p`-`S`-closed when `T = ∅` [NSW, Def. 10.4.1]. Let `𝓜/𝓛` be a Galois extension of algebraic
-extensions of `ℚ` and `S ⊇ S_p` a set of places of `𝓛`. If `𝓜` is `p`-`S`-closed and `𝓛` is
-`p`-`S_p`-closed, then `H²(Gal(𝓜/𝓛), ℤ/p) = 0`, so `cd_p Gal(𝓜/𝓛) ≤ 1` when `𝓜/𝓛` is a pro-`p`
-extension; if moreover `𝓜 ⊆ 𝓛_S`, then `Hⁱ(Gal(𝓜/𝓛), ℤ/p) = 0` for all `i ≥ 2`
-[NSW, Thm. 10.4.2, cases (i) and (ii)]. Consequences, for a number field `k`:
+extensions of `ℚ`, `S ⊇ S_p` a set of places of `𝓛`, and suppose that `𝓜 ⊆ 𝓛_S`, that is, `𝓜/𝓛`
+is unramified outside `S`. If `𝓜` is `p`-`S`-closed and `𝓛` is `p`-`S_p`-closed, then
+`Hⁱ(Gal(𝓜/𝓛), ℤ/p) = 0` for all `i ≥ 2`; in particular `cd_p Gal(𝓜/𝓛) ≤ 1` when `𝓜/𝓛` is a
+pro-`p` extension [NSW, Thm. 10.4.2]. Both consequences below satisfy `𝓜 ⊆ 𝓛_S`:
+`k_S(p) ⊆ (k_T(p))_S` and `k_S ⊆ (k_S(c))_S`. Consequences, for a number field `k`:
 
 - `cd_p Gal(k_S(p)/k_T(p)) ≤ 1` for `S ⊇ T ⊇ S_p` [NSW, Cor. 10.4.4];
 - for a full class `c` of finite groups containing `ℤ/p` and `S ⊇ S_p`, inflation
@@ -3669,6 +3683,12 @@ Layers 9 and 11.
   `Gal(𝓜/ℚ)`, so `cd₂ Gal(𝓜/ℚ) = ∞` and `Hⁱ(Gal(𝓜/ℚ), ℤ/2) ≠ 0` for infinitely many `i`.
 - For `k = ℚ`, `p = 2`, `S ⊇ T ⊇ {2}`: `Gal(ℚ_S(2)/ℚ_T(2))` has `cd₂ ≤ 1`, though `G_{ℚ,S}(2)`
   itself contains complex conjugation and has `cd₂ = ∞`.
+- The hypothesis `𝓜 ⊆ 𝓛_S` is needed: take `p = 3`, `S = {3, ∞}`, `𝓛 = ℚ_S(3)`, which is
+  `3`-`S_3`-closed, and `𝓜` the compositum of the finite Galois `3`-extensions of `ℚ` unramified
+  outside `{3, 7, ∞}` whose ramification index at `7` divides `3` (stable under composita, since
+  tame inertia at `7` in a pro-`3` group is procyclic). `𝓜` is `3`-`S`-closed and contains the
+  cubic subfield of `ℚ(μ_7)`, while `𝓛/ℚ` is unramified at `7`; so `Gal(𝓜/𝓛)` is a pro-`3` group
+  with an inertia subgroup of order `3`, its `cd₃` is infinite, and `H²(Gal(𝓜/𝓛), ℤ/3) ≠ 0`.
 
 ### R02.4.5 Global function fields and finite compact support
 
@@ -6322,7 +6342,7 @@ whose dual module is `T^D[pⁿ]`; at finite level `P²_S(F, M) = ⊕_{v∈S} H²
 `Ш²_S(F, T)` is the kernel of the first map by definition. Equivalently, (b) is the exactness of
 the lattice sequence of §D7.6 at `H¹(G_{F,S}, T^D)^*` and at `H²(G_{F,S}, T)`, read with local
 duality, and (d) its exactness at `⊕_{v∈S} Ĥ²(F_v, T)` and at the end. (Finite coefficients:
-Milne, *Arithmetic Duality Theorems*, Chapter I, §4, Theorem 4.10 (a), p. 56. Lattices, where the
+Milne, *Arithmetic Duality Theorems*, Chapter I, §4, Theorem 4.10 (a), pp. 56–57. Lattices, where the
 duality is stated for the complexes with compact support and (b) is its statement on the kernels
 of localisation: Lim, *Poitou–Tate duality over extensions of global fields*, Theorem 4.2.6;
 Nekovář, *Selmer complexes*, Proposition 5.4.3 (i), as quoted in the introduction of Lim's paper.
@@ -7620,6 +7640,9 @@ Brauer obstructions* (Layer R02.4); ClassFieldTheory Layers 7 and 12; Chebotarev
   `G_{F,S}` at every `p`, is the `G_{F,S}` part of what its §§1.2–1.3 need.
 - **FaltingsFinitenessAndIsogenyTheoremsPartII**: its §3.4 consumes §R02.4.8, the cyclic maximal
   subfield and cyclic presentation of a central division algebra over a number field.
+- **StableSetsOfPrimes**: its §3.2 consumes §R02.4.5c, the localization defect for infinite `S`;
+  its §4.1 consumes §R02.3.1a, spaces of primes and free products of local groups; its §§4.2–4.3
+  consume §R02.4.4a, Neumann's theorem on `p`-closed fields.
 
 ## Scope and ownership
 

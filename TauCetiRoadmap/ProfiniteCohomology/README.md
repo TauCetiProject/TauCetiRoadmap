@@ -3646,7 +3646,8 @@ Let `c` be a full class of finite groups, closed under subgroups, quotients, fin
 extensions (Tau Ceti's `FiniteGroupClass` with these closure properties); the finite `p`-groups and
 all finite groups are the instances in use. Free products indexed by a profinite space, rather than
 a set, are what Galois groups of restricted ramification decompose into, because the primes of an
-infinite extension form a profinite space. The layer follows [NSW, Ch. IV §3].
+infinite extension form a profinite space. Sources: [NSW, Ch. IV §3] for 14.1–14.2 and
+[NSW, Prop. 1.6.15] for 14.3.
 
 ### 14.1 Bundles of groups and their free products
 
@@ -3668,8 +3669,8 @@ exists and is unique up to unique isomorphism [NSW, Prop. 4.3.6], and each `ω_x
 injective [NSW, Thm. 4.3.12]. When `X` is finite it is the free pro-`c` product of finitely many
 groups.
 
-*Needs:* §§0.1–0.3; ProfiniteProPGroups Layers 3 and 10; Mathlib `ProfiniteGrp`,
-`TopologicalSpace.Clopens`.
+*Needs:* §§0.1–0.3; Tau Ceti `TauCeti.FiniteGroupClass`, `TauCeti.freeProCPointed`,
+`TauCeti.isProC_freeProCPointed`; Mathlib `ProfiniteGrp`, `TopologicalSpace.Clopens`.
 
 **Checks.**
 
@@ -3682,14 +3683,21 @@ groups.
 
 For a bundle `𝒢` over `X` with free product `G` and a discrete torsion `G`-module `A`, the
 restricted sum `⊕'_{x∈X} Hⁿ(G_x, A)` is the subgroup of `∏_x Hⁿ(G_x, A)` of families that come from
-a finite quotient bundle and a finite submodule [NSW, Def. 4.3.13]. Then [NSW, Thm. 4.3.14] there
-is an exact sequence
-`0 → A^G → A → ⊕'_x A/A^{G_x} → H¹(G, A) → ⊕'_x H¹(G_x, A) → 0`, and restriction gives
-`Hⁿ(G, A) ≅ ⊕'_x Hⁿ(G_x, A)` for `n ≥ 2`. For `c` the finite `p`-groups `A` is `p`-primary; in
-general the terms `A`, `A^G` and `A/A^{G_x}` are replaced by their `c`-parts as in the source. Consequently `cd_p(∗_X 𝒢) = sup_x cd_p G_x` and
-`scd_p(∗_X 𝒢) = sup_x scd_p G_x` [NSW, Cor. 4.3.15].
+a finite quotient bundle and a finite submodule [NSW, Def. 4.3.13]; the restricted sum
+`⊕'_x A/A^{G_x}` is the subgroup of `∏_x A/A^{G_x}` defined by the same condition. The **`c`-part**
+of a torsion abelian group is the sum of its `p`-primary components over the primes `p` with
+`ℤ/p ∈ c`, and `A` is `c`-primary when it equals its `c`-part. Then [NSW, Thm. 4.3.14] there is an
+exact sequence
+`0 → A^G → A → ⊕'_x A/A^{G_x} → H¹(G, A) → ⊕'_x H¹(G_x, A) → 0` for `c`-primary `A`, and restriction
+gives `Hⁿ(G, A) ≅ ⊕'_x Hⁿ(G_x, A)` for `n ≥ 2`; for a general torsion `A` the terms `A`, `A^G` and
+`A/A^{G_x}` of the sequence are replaced by their `c`-parts. For `c` the finite `p`-groups this
+gives `cd_p(∗_X 𝒢) = sup_x cd_p G_x` and `scd_p(∗_X 𝒢) = sup_x scd_p G_x` [NSW, Cor. 4.3.15],
+since `cd_p G_x = 0` forces `G_x = 1`. For a general class `c` it gives only
+`sup_x cd_p G_x ≤ cd_p(∗_X 𝒢) ≤ max(1, sup_x cd_p G_x)` and
+`sup_x scd_p G_x ≤ scd_p(∗_X 𝒢) ≤ max(2, sup_x scd_p G_x)`, so the equalities hold when the
+supremum is at least `1`, respectively `2`.
 
-*Needs:* §14.1; Layers 4–6, 10 and 11.
+*Needs:* §14.1; Layer 6; §§10.1, 10.3–10.4 and 11.1.
 
 **Checks.**
 
@@ -3697,6 +3705,11 @@ general the terms `A`, `A^G` and `A/A^{G_x}` are replaced by their `c`-parts as 
   `H¹(∗_i G_i, ℤ/p) = ⊕_i Hom(G_i, ℤ/p)`.
 - A free pro-`p` product of copies of `ℤ_p` has `cd_p = 1`, and one of a copy of `ℤ/p` has
   `cd_p = ∞`.
+- The proviso for a general class is needed: for `c` all finite groups, `X` two points,
+  `G_x = ℤ/2` at both and `p = 3`, the free product is `Ẑ ⋊ ℤ/2`, which contains `ℤ₃`, so its
+  `cd₃` is `1` and its `scd₃` is `2`, while `cd₃(ℤ/2) = scd₃(ℤ/2) = 0`. In the sequence, `A = ℤ/3`
+  with both generators acting by `−1` gives `0 → 0 → A → A ⊕ A → H¹(G, A) → 0`, so
+  `H¹(G, A) ≅ ℤ/3`.
 
 ### 14.3 The isomorphism criterion for pro-`p` groups
 
@@ -3705,7 +3718,7 @@ general the terms `A`, `A^G` and `A/A^{G_x}` are replaced by their `c`-parts as 
 surjective by the Frattini argument; for `N = ker φ` the five-term sequence gives
 `H¹(N, ℤ/p)^G = 0`, hence `N = 1` because `N` is a pro-`p` normal subgroup.
 
-*Needs:* Layer 5; ProfiniteProPGroups Layer 3.
+*Needs:* §5.5; Tau Ceti `TauCeti.IsProP.surjective_iff_surjective_frattiniQuotient`.
 
 **Checks.**
 

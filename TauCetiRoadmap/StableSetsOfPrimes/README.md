@@ -109,8 +109,12 @@ with constant coefficients outside `S_p`.
   `A' = Hom(A, μ)`, ArithmeticGaloisDuality's `A^D`.
 - **Special cases.** For a field `k` and `m = 2ʳm₀`, `m₀` odd, the special case `(k, m)` holds when
   `r ≥ 2` and `−1` is in the image of the cyclotomic character `Gal(k(μ_{2ʳ})/k) → (ℤ/2ʳ)^×`
-  [NSW, Def. 9.1.5]; the special case `(k, m, T)` holds when moreover every prime of `T`
-  decomposes in `k(μ_{2ʳ})/k` [NSW, Def. 9.1.7].
+  [NSW, Def. 9.1.5]; the special case `(k, m, T)` holds when moreover every place of `T`
+  decomposes in `k(μ_{2ʳ})/k` [NSW, Def. 9.1.7]. In [NSW] `T` is a set of places. For a set `T` of
+  primes, `(k, m, T)` means `T` read as a set of finite primes; for `Ш(K_S/L; −)`, which is also
+  trivial at the archimedean places, the special case is `(L, m, S ∪ S_∞)`. A real place does not
+  decompose in `L(μ_{2ʳ})` for `r ≥ 2`, so `(L, m, S ∪ S_∞)` holds exactly when `(L, m, S)` holds
+  and `L` is totally imaginary.
 - **Degrees and free products.** `p^∞ | [𝓛 : K]` is divisibility of the supernatural degree.
   "Free pro-`p`" for an infinitely generated group is replaced by `cd_p ≤ 1` wherever only that
   is used.
@@ -323,8 +327,9 @@ so `S` is stable with stabilizing field `K`.
 **Checks.** In each, `K` is totally imaginary.
 
 - [Ivanov 2016, Ex. 3.10] `M/K` Galois of degree `d > p`, totally ramified at a prime `𝔭 | p`, and
-  `S ≃~ P_{M/K}(σ)` with `Ram(M/K) ∖ S = {𝔭}`: `S` is persistent with `δ_L(S) = 1/d` for every
-  finite `L ⊆ K_S`, yet `p ∈ E_strong(S)`, so `E_strong(S)` is finite and nonempty.
+  `S ≃~ P_{M/K}(σ)` with `Ram(M/K) ∖ S = {𝔭}`: `S` is persistent with `δ_L(S) = #C(σ)/d` for
+  every finite `L ⊆ K_S`, `C(σ)` the conjugacy class of `σ` (Ivanov writes `1/d`, which is the
+  value for central `σ` only), yet `p ∈ E_strong(S)`, so `E_strong(S)` is finite and nonempty.
 - [Ivanov 2016, Ex. 3.11] `M/K` totally ramified at two primes of different residue
   characteristics, both outside `S ≃~ P_{M/K}(σ)`: `E_strong(S) = ∅`.
 
@@ -339,7 +344,7 @@ the maximal subextension of `𝓛/L` completely split at `T`. For a finite group
 1982]; `L(A)` is the trivializing extension of `A` over `L`, finite Galois.
 
 [Ivanov 2016, Lemma 4.2] For Galois extensions `𝓛 ⊇ L ⊇ K` of `K` and a `Gal(𝓛/K)`-module `A` with
-`A^{Gal(𝓛/L)} = A^{D_𝔓}` for every `𝔓` above `T`, the sequence
+`A^{Gal(𝓛/L)} = A^{D_𝔓 ∩ Gal(𝓛/L)}` for every `𝔓` above `T`, the sequence
 `0 → Ш¹(L/K, T; A^{Gal(𝓛/L)}) → Ш¹(𝓛/K, T; A) → Ш¹(𝓛/L, T_L; A)` is exact.
 
 *Needs:* ArithmeticGaloisRepresentations §2.1; ArithmeticGaloisDuality §R02.4.2;
@@ -352,9 +357,13 @@ ProfiniteCohomology Layers 5 and 6.
   a prime of `L` above `T` (`exists_stabilizer_eq_of_isCyclic`), and of infinitely many
   [Ivanov 2016, Rem. 4.5(i)].
 - [Ivanov 2016, Lemma 4.3] Under the same hypothesis, for a finite `Gal(L/K)`-module `A` whose
-  order has smallest prime divisor `p` and `i > 0`, `Шⁱ(L/K, T; A) ⊆ Hⁱ_*(Gal(L/K), A)`.
+  order has smallest prime divisor `p`, `Ш¹(L/K, T; A) ⊆ H¹_*(Gal(L/K), A)`. Ivanov states it for
+  every degree `i > 0`; it fails for `i = 2` (Checks), because inflation from a decomposition group
+  to the absolute local group is injective on `H¹` only. Only `i = 1` is used, in §2.3.
 
-For Lemma 4.4, if the cyclic `H` is no decomposition group above `T`, no generator of `H` is a
+For Lemma 4.4 with `H = 1`, `δ_L(T₀) = [L : K]·δ_K(T₀ ∩ cs(L/K))` and `δ_L(T₀) ≥ a > 0` give a
+prime of `T₀` completely split in `L`. For `H ≠ 1`, if the cyclic `H` is no decomposition group
+above `T`, no generator of `H` is a
 Frobenius at `T`; with `pH` the subgroup of index `p`, the identity `m_{pH} = p·m_H` on `pH` and §0.2
 make the prime sums of `T₀` over `L^H` and `L^{pH}` differ by the factor `p` up to `O(1)`, which
 contradicts `a ≤ δ < pa` for lower and upper bounds alike.
@@ -368,6 +377,10 @@ contradicts `a ≤ δ < pa` for lower and upper bounds alike.
 - `T = cs(L/K)` for `L ≠ K` is persistent for `L/K` but not `p`-stable with stabilizing field `K`
   for `p ≤ [L : K]`: its density jumps from `1/[L : K]` to `1`. Its decomposition groups are
   trivial.
+- Lemma 4.3 fails in degree `2`: for `K = ℚ`, `L = ℚ(√5)`, `T` all primes (density one, so
+  `2`-stable with stabilizing field `ℚ`) and `A = ℤ/2`, the generator of `H²(ℤ/2, ℤ/2)` inflates
+  to the class of the quaternion algebra `(5, 5) = (5, −1)`, which splits at every prime, so
+  `Ш²(L/K, T; A) = ℤ/2`, while `H²_*(ℤ/2, ℤ/2) = 0`.
 
 ### 2.3 The Hasse principle for `Ш¹`
 
@@ -406,7 +419,9 @@ divisor of `#A`, and `L` a `p`-stabilizing field for `S` for `K_S/K` with
 `H¹_*(L(A')/L, A') = 0`. Then `Ш²(K_S/L; A) = 0`. In particular `Ш²(K_S/L; A) = 0` for every finite
 `L ⊆ K_S` containing a `p`-stabilizing field that trivializes `A'`; and for `n ∈ N(S)` with
 smallest prime divisor `p` and `L` `p`-stabilizing, `Ш²(K_S/L; ℤ/n)` is `0` outside the special case
-`(L, n, S)` and `ℤ/2` in it. Poitou–Tate duality identifies `Ш²(K_S/L; A)` with the dual of
+`(L, n, S ∪ S_∞)` and `ℤ/2` in it. By the Conventions this is the special case `(L, n, S)` with `L`
+totally imaginary, because Poitou–Tate duality pairs `Ш²(K_S/L; ℤ/n)` with `Ш¹(K_S/L; μ_n)`, which
+is trivial at the archimedean places as well. Poitou–Tate duality identifies `Ш²(K_S/L; A)` with the dual of
 `Ш¹(K_S/L; A')`, and §2.4 applies with `T = S`.
 
 For constant coefficients the hypothesis `#A ∈ N(S)` is removed in §4.3.
@@ -438,7 +453,8 @@ Whether (ii) holds when `S` is stable for `𝓛/K` but not for `𝓛(μ_p)/K` is
 ### 3.1 Restricted ramification with splitting conditions
 
 For a finite set `R ⊆ S`, `K_S^R ⊆ K_S` is the maximal subextension in which every prime of `R`
-splits completely, `G_{K,S}^R = Gal(K_S^R/K)`, and `K_S^R(p)` is its maximal pro-`p` subextension.
+splits completely (`maxUnramifiedOutsideSplitAt`), `G_{K,S}^R = Gal(K_S^R/K)`
+(`galoisGroupSplitAt`), and `K_S^R(p)` is its maximal pro-`p` subextension.
 `K_S^R/K` is Galois; for finite `L ⊆ K_S^R`, `L_{S_L}^{R_L} = K_S^R`. For a prime `𝔭` of `K` and a
 prime of `K_S^R` above it, `K_{S,𝔭}^R` is the completion in the sense of the Conventions; it is
 `K_𝔭` when `𝔭 ∈ R` and unramified over `K_𝔭` when `𝔭 ∉ S`. `K_𝔭(p)` and `K_𝔭^{nr}(p)` are the
@@ -456,10 +472,21 @@ restricted product with respect to the unramified classes.
 For `T ⊆ S` finite and `#A ∈ N(S)`, ArithmeticGaloisDuality §R02.4.5c gives [NSW, Lemma 9.2.2]
 for possibly infinite `S`, over every finite `L ⊆ K_S`: the exact sequence
 `0 → Ш¹(K_S/L; A') → Ш¹(K_S/L, S ∖ T; A') → coker¹(K_S/L, T; A)^∨ → 0`, natural in `L` for
-restriction on `Ш¹` and corestriction on the cokernel. Over a finite `T` the restricted product is
-the product.
+restriction on `Ш¹` and corestriction on the cokernel. Here, as for `Ш¹(K_S/L; A')`, the middle
+group is the kernel at the primes of `(S ∖ T)_L` **and at the archimedean places of `L`**, which is
+ArithmeticGaloisDuality's `Ш¹_S(L, S ∖ T; A^D)` with `S ∖ T` containing the archimedean places;
+the kernel at the finite primes alone is larger in general (Checks). Over a finite `T` the
+restricted product is the product.
 
 *Needs:* §2.1; ArithmeticGaloisDuality §R02.4.5c.
+
+**Checks.**
+
+- The archimedean places cannot be left out of the middle group: for `K = ℚ(√21)`,
+  `S = cs(K(√−7)/K)` (which contains the prime `2`, inert in `K` and split in `K(√−7)`, so
+  `2 ∈ N(S)`), `A = ℤ/2` and `T = ∅`, the extension `K(√−7)/K` is unramified at every finite
+  prime, so the class of `−7` lies in `H¹(G_{K,S}, μ₂)`. It is trivial at every prime of `S` and
+  nontrivial at both real places, while the cokernel for `T = ∅` is `0`.
 
 ### 3.3 Grunwald–Wang for stable sets
 
@@ -477,7 +504,8 @@ the product.
   [NSW, Thm. 9.2.7]. It is more general: for `N ⊇ M ⊇ K` Galois and totally ramified at a prime
   `𝔩 | ℓ`, `σ̃ ∈ Gal(N/K)` over `σ ∈ Gal(M/K)`, `S ≃~ P_{M/K}(σ)` with `𝔩 ∉ S`, and
   `T ≃~ P_{M/K}(σ) ∖ P_{N/K}(σ̃)`, the hypothesis holds for every `p ≠ ℓ` with `L₀ = K`, and `T`
-  is persistent.
+  is persistent when the conjugacy class of `σ̃` is not the whole preimage of that of `σ` (Ivanov
+  omits this proviso; otherwise `T ≃~ ∅`, which is never stable).
 - [Ivanov 2016, Cor. 5.5] Let `T ⊆ S` with `T` finite, `A` a finite abelian group, and suppose that
   for each prime `p | #A`, `S` is `p`-stable for `K_{S∪S_p}/K` with stabilizing field `K`. For each
   `𝔭 ∈ T` let `L_𝔭/K_𝔭` be finite abelian with group embeddable in `A`. Outside the special case
@@ -506,7 +534,7 @@ the product.
   kernel `A` is properly solvable, by the argument of [NSW, Prop. 9.2.9]. Ivanov states the
   hypothesis over `L`; the proof uses it over `K`, as stated here.
 
-*Needs:* §3.3; InverseGaloisAndArithmeticFundamentalGroups §IG.4.1; ProfiniteCohomology Layer 7.
+*Needs:* §3.3; ProfiniteProPGroups Layer 5; ProfiniteCohomology Layer 7.
 
 ### 3.5 Grunwald–Wang along a tower
 
@@ -532,8 +560,8 @@ Let `𝓛 ⊆ K_S` be normal over `K`, `S` sharply `p`-stable for `𝓛/K`, and 
 `p^∞ | [K_S^R(p) : K]`.
 
 Ivanov quotes [NSW, Cor. 10.7.7]; the route here is ray class fields. For a finite
-`S' ⊆ S ∩ cs(K(μ_p)/K)` disjoint from `R` and `𝔪 = ∏_{𝔮 ∈ S'} 𝔮`, each `(𝓞/𝔮)^×` has order
-divisible by `p`, so the ray class group modulo `𝔪`, divided by the classes of the primes of `R`,
+`S' ⊆ S ∩ cs(K(μ_p)/K)` disjoint from `R` and from `S_p`, and `𝔪 = ∏_{𝔮 ∈ S'} 𝔮`, each `(𝓞/𝔮)^×`
+has order divisible by `p` because `N𝔮 ≡ 1 mod p`, so the ray class group modulo `𝔪`, divided by the classes of the primes of `R`,
 has `𝔽_p`-dimension at least `#S' − (r₁ + r₂) − #R` after `⊗ 𝔽_p`. Its ray class field is
 unramified outside `S'` and the archimedean places and split at `R`, so `K_S^R(p)` has elementary
 abelian quotients of unbounded rank.
@@ -572,9 +600,10 @@ prime `𝔭` of `K` and every maximal ideal `Q` of the integral closure of `𝓞
 `H = Gal(Ω/K_S^R)`:
 
 - `GaloisRep.decompositionGroup Q ⊓ H = ⊥` when `𝔭 ∈ S ∖ R`, so `K^R_{S,𝔭} = K̄_𝔭` and the
-  decomposition group of `G_{K,S}^R` at `𝔭` is `G_{K_𝔭}`;
+  decomposition group of `G_{K,S}^R` at `𝔭` is `G_{K_𝔭}`
+  (`decompositionGroup_inf_fixingSubgroup_eq_bot`);
 - `GaloisRep.decompositionGroup Q ⊓ H = GaloisRep.inertiaGroup Q` when `𝔭 ∉ S`, so
-  `K^R_{S,𝔭} = K_𝔭^{nr}`;
+  `K^R_{S,𝔭} = K_𝔭^{nr}` (`decompositionGroup_inf_fixingSubgroup_eq_inertiaGroup`);
 - `GaloisRep.decompositionGroup Q ≤ H` when `𝔭 ∈ R`.
 
 By §1.5, `S_L` is persistent, hence sharply `p`-stable, for `K_S^R/L` for every prime `p` and every
@@ -608,11 +637,15 @@ Let `T ⊇ S ⊇ R` with `R` finite.
   isomorphism, where `I'_𝔭(p)` is the Galois group of the maximal pro-`p` extension of
   `K^R_{S,𝔭}`.
 
-For (B_p), the free products are those of ProfiniteCohomology §14.1 over the spaces of primes of
+For (B_p), one first reduces to `T ⊇ S_p`: `Gal(K_T(p)/K_S^R(p))` is the quotient of
+`Gal(K_{T∪S_p}(p)/K_S^R(p))` by the closed normal subgroup generated by the inertia groups above
+`S_p ∖ T`, and the free product for `T` is the corresponding quotient of the one for `T ∪ S_p`
+[Ivanov 2016, proof of Thm. 5.1(B_p)]. The free products are those of ProfiniteCohomology §14.1 over the spaces of primes of
 ArithmeticGaloisDuality §R02.3.1a. By the isomorphism criterion of ProfiniteCohomology §14.3 it is
 enough to show that the map is bijective on `H¹(−, ℤ/p)` and injective on `H²(−, ℤ/p)`; the
 cohomology of the free product is computed by ProfiniteCohomology §14.2. On `H¹` it is injective because the map is surjective, and surjective by Thm. 5.9 in
-the limit over finite `L ⊆ K_S^R(p)` and finite `T₁ ⊆ T ∖ S` containing `S_p ∖ S`, together with
+the limit over finite `L ⊆ K_S^R(p)` and finite `T₁ ⊆ T ∖ S` containing `S_p ∖ S` (which lies in
+`T` after the reduction), together with
 (A_p), which identifies `H¹(I_{K_𝔭}, ℤ/p)^{Gal}` with `H¹(I_𝔭(p), ℤ/p)` for `𝔭 ∈ T ∖ S`. On `H²` it
 is injective by Prop. 5.11 in the limit. (B) follows from (B_p) over the fields `L₀` of Lemma 2.7,
 passing to the limit.
@@ -630,7 +663,7 @@ ClassFieldTheory Layer 5.
 [Ivanov 2016, Thm. 5.1(C_p), (C)] Let `R ⊆ S` with `R` finite, and suppose `p` odd or `K` totally
 imaginary. If `S` is sharply `p`-stable for `K_S^R(p)/K`, then
 `cd G_{K,S}^R(p) = scd G_{K,S}^R(p) = 2`; if `S` is sharply `p`-stable for `K_S^R/K`, then
-`cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`.
+`cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2` (`cohomologicalDimensionAt_galoisGroupSplitAt`).
 
 The bound `cd ≤ 2` for `R = ∅`: with `V = S_p ∖ S`, `cd G_{K,S∪V}(p) ≤ cd_p G_{K,S∪V} ≤ 2` by
 Neumann's theorem (ArithmeticGaloisDuality §R02.4.4a) and ArithmeticGaloisDuality §R02.4.4;
@@ -654,10 +687,11 @@ Layers 7 and 11; ProfiniteProPGroups Layer 6.
 
 - (i) [Ivanov 2013, Prop. 4.34] If `S` is strongly `p`-stable with `p`-stabilizing field `L₀` for
   `K_{S∪S_p}/K`, and `p` is odd or `L₀` totally imaginary, then `Ш²(K_S/L; ℤ/pʳ) = 0` for every
-  finite `L` between `L₀` and `K_S` outside the special case `(L, pʳ, S)`.
+  finite `L` between `L₀` and `K_S` outside the special case `(L, pʳ, S ∪ S_∞)` (Conventions).
 - (ii) If `p` is odd or `K_S` is totally imaginary, `𝓛 ⊆ K_S` is normal over `K`, `S` is sharply
-  `p`-stable for `𝓛/K` and `p^∞ | [𝓛 : K]`, then `lim_{L} Ш²(K_S/L; ℤ/pʳ) = 0` over finite
-  `L ⊆ 𝓛`.
+  `p`-stable for `𝓛/K` and for `K_S/K`, and `p^∞ | [𝓛 : K]`, then `lim_{L} Ш²(K_S/L; ℤ/pʳ) = 0`
+  over finite `L ⊆ 𝓛`. Ivanov assumes sharp `p`-stability for `𝓛/K` only, but the proof below
+  applies §§3.7, 4.1 and 4.2 to `K_S`, which needs it for `K_S/K`; for `𝓛 = K_S` the two agree.
 
 With `V = S_p ∖ S` and `K'_{S∪V}(p)` the maximal pro-`p` subextension of `K_{S∪V}/K_S`, Neumann's
 theorem (ArithmeticGaloisDuality §R02.4.4a) identifies `Ш²` of `K_{S∪V}/L` with that of
@@ -674,7 +708,7 @@ Hochschild–Serre sequence over `G_{L,S}`, whose `cd_p` is `2` by §4.2, reduce
 to Prop. 5.11. For `S` of density one, (ii) is not in [NSW].
 
 *Needs:* §§2.5, 3.5, 3.7, 4.1–4.2; ArithmeticGaloisDuality §§R02.2.1, R02.4.4a; ClassFieldTheory
-Layer 5; ProfiniteCohomology Layer 7 and §14.2.
+Layer 5; ProfiniteCohomology Layer 7 and ProfiniteCohomology §14.2.
 
 ## Downstream consumers
 
@@ -720,9 +754,10 @@ It does not own:
 - **Decomposition and inertia groups of `G_K`** at primes of `K̄`, and their identification with
   local Galois groups: [ArithmeticGaloisRepresentations](../ArithmeticGaloisRepresentations/README.md)
   §2.1.
-- **Embedding problems** and Shafarevich's theorem:
-  [InverseGaloisAndArithmeticFundamentalGroups](../InverseGaloisAndArithmeticFundamentalGroups/README.md)
-  §IG.4.1.
+- **Embedding problems** for profinite groups and their proper solutions: the
+  [profinite pro-`p` groups roadmap](../../Completed/ProfiniteProPGroups/README.md), Layer 5.
+- **The splitting of primes and Frobenius elements** in finite extensions: the
+  [NumberFieldArithmetic](../../Completed/NumberFieldArithmetic/README.md) roadmap, Layers 1–2.
 - **Local and global class field theory**, ray class fields and the principal ideal theorem:
   [ClassFieldTheory](../ClassFieldTheory/README.md).
 - **Profinite cohomology**, cohomological dimension and pro-`p` groups:
@@ -775,8 +810,7 @@ It does not own:
   `0 → Ш¹_S(K, A^D) → Ш¹_S(K, S ∖ T; A^D) → coker(H¹(G_S, A) → ∏_{v∈T} H¹(K_v, A))^∨ → 0` for
   possibly infinite `S`, finite `T ⊆ S` and `#A` a unit in `R_{K,S}` [NSW, Lemma 9.2.2].
 - §R02.4.6: Grunwald–Wang for finite `S` with its exact dyadic obstruction.
-- §§R02.2.1–R02.2.2: the Hochschild–Serre spectral sequence and the five-term sequence for profinite
-  groups and discrete modules.
+- §R02.2.1: the Hochschild–Serre spectral sequence for profinite groups and discrete modules.
 
 ### From ArithmeticGaloisRepresentations
 
@@ -785,15 +819,18 @@ It does not own:
   identification of `D_Q` with `G_{F_v}` through `F̄_v = F_v · ι(F̄)`, and agreement with the
   finite-level decomposition groups.
 
-### From InverseGaloisAndArithmeticFundamentalGroups
+### From NumberFieldArithmetic
 
-- §IG.4.1: embedding problems for a profinite group and proper solvability.
+- Layer 1: the splitting dictionary: for finite `L/K`, a prime of `K` has `[L : K]` primes above it
+  exactly when `e = f = 1` at each of them, and for Galois `L/K` exactly when its decomposition
+  groups are trivial (§0.2).
+- Layer 2: Frobenius elements `IsArithFrobAt` at unramified primes of finite Galois extensions,
+  their conjugacy across a fibre and their compatibility with restriction (§0.4).
 
 ### From ClassFieldTheory
 
 - Layer 5: the local invariant `inv : Br(K_𝔭) ≅ ℚ/ℤ` and its multiplication by the local degree
   under restriction.
-- Layer 11: the global class formation, Hasse–Brauer–Noether.
 - §13.1: ray class fields with `Gal ≅` ray class group, and the principal ideal theorem
   `isPrincipal_map_hilbertClassField`.
 
@@ -806,8 +843,9 @@ It does not own:
   pro-`c` products (§14.1); `Hⁿ(∗G_x, A) ≅ ⊕'_x Hⁿ(G_x, A)` for `n ≥ 2`, the exact sequence in
   degree one, and `cd_p`, `scd_p` of a free product (§14.2); a homomorphism of pro-`p` groups that
   is bijective on `H¹(−, ℤ/p)` and injective on `H²(−, ℤ/p)` is an isomorphism (§14.3).
-- ProfiniteProPGroups Layers 1, 3 and 6: supernatural orders, the maximal pro-`p` quotient,
-  and `cd_p` of pro-`p` groups tested on `𝔽_p` (`cd_p_le_iff_elementaryAbelian_of_isProP`).
+- ProfiniteProPGroups Layers 1, 3, 5 and 6: supernatural orders, the maximal pro-`p` quotient,
+  embedding problems for profinite groups with proper (surjective) solutions, and `cd_p` of
+  pro-`p` groups tested on `𝔽_p` (`cd_p_le_iff_elementaryAbelian_of_isProP`).
 
 ### From Mathlib and the rest of Tau Ceti
 
@@ -835,8 +873,7 @@ It does not own:
   §10.1 (Defs. 10.1.8–10.1.9); Def. 10.4.1, Thm. 10.4.2, Cors. 10.4.4, 10.4.8; Thms. 10.5.1,
   10.5.8, 10.5.10, Cor. 10.5.11; Cor. 10.7.7.
 - A. Ivanov, *Arithmetic and anabelian theorems for stable sets in number fields*, Ph.D. thesis,
-  Universität Heidelberg, 2013 — Lemma 4.23, Cor. 4.24, Prop. 4.34, cited by [Ivanov 2016]; not
-  consulted, and the statements used are proved in §4.3.
+  Universität Heidelberg, 2013 — Lemma 4.23, Cor. 4.24, Prop. 4.34, cited by [Ivanov 2016]; the statements used are proved in §4.3.
 - K. Wingberg, *On Čebotarev sets*, Math. Res. Lett. **13** (2006), 179–197 — Prop. 2.1, cited by
   [Ivanov 2016, Prop. 3.3] and replaced in §0.4 by an elementary argument.
 - J.-P. Serre, *Sur les groupes de congruence des variétés abéliennes*, Izv. Akad. Nauk SSSR Ser.

@@ -2,7 +2,10 @@ module
 
 public import Mathlib
 public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
+public import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Decomposition
 public import TauCeti.NumberTheory.NumberField.DirichletDensityBounds
+public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 public import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
@@ -16,7 +19,10 @@ Stated here, against the pinned Mathlib and Tau Ceti: almost-inclusion of sets o
 the density of a Chebotarev set pulled back to a finite extension (0.4), the predicates of
 Layer 1 for an algebraic extension `𝓛/K` inside a fixed field `Ω` (stabilizing and persisting
 fields, stable, persistent and sharply `p`-stable sets), Proposition 2.8 and Corollary 3.4 of
-Ivanov (1.4, 1.5), and Ivanov's Lemma 4.4 on cyclic `p`-subgroups of a finite Galois group (2.2).
+Ivanov (1.4, 1.5), Ivanov's Lemma 4.4 on cyclic `p`-subgroups of a finite Galois group (2.2), the
+field `K_S^R` (3.1), the full local Galois groups of `K_S^R` for `S` almost containing `cs(M/K)`
+(3.8), and `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`, Ivanov's Theorem 5.1(C) (4.2). `K_S^R` lives in
+`AlgebraicClosure K`, where ArithmeticGaloisRepresentations §2.1's decomposition groups live.
 
 A finite subextension `L` of `𝓛/K` is an intermediate field of `Ω/K` with `L ≤ 𝓛` and
 `[FiniteDimensional K L]`; it is a number field through `NumberField.of_module_finite`, which is
@@ -24,10 +30,10 @@ a theorem rather than an instance and is installed with `letI` where a statement
 pull-back of a set `S` of primes of `K` to `L` is Tau Ceti's
 `IsDedekindDomain.HeightOneSpectrum.primesAbove (𝓞 K) (𝓞 L) S`.
 
-Not stated here: the Galois cohomology of Layers 2–4, the fields `K_S^R` and the groups
-`G_{K,S}^R` of Layer 3, and the free products used in Layer 4. They rest on
-ArithmeticGaloisDuality's `RestrictedRamification.maxUnramifiedOutside` and on the decomposition
-groups of ArithmeticGaloisRepresentations §2.1, neither declared at the Tau Ceti pin.
+Not stated here: the Shafarevich–Tate groups and Grunwald–Wang cokernels of Layers 2–3, which
+need the local restriction maps `Hⁱ(G_{L,S}, A) → Hⁱ(G_{L_𝔓}, A)` of ArithmeticGaloisDuality
+§R02.4.2, not declared at the Tau Ceti pin, and Riemann's existence theorem (4.1), which needs the
+free products of ProfiniteCohomology Layer 14, also not declared there.
 
 Suggested home: `TauCeti/NumberTheory/NumberField/StableSets/`.
 -/
@@ -53,15 +59,6 @@ def AlmostSubset (S T : Set (HeightOneSpectrum (𝓞 K))) : Prop :=
 /-- `S ≃~ T`: each is almost contained in the other. -/
 def AlmostEq (S T : Set (HeightOneSpectrum (𝓞 K))) : Prop :=
   AlmostSubset S T ∧ AlmostSubset T S
-
-/-- Almost-inclusion is reflexive. -/
-theorem almostSubset_refl (S : Set (HeightOneSpectrum (𝓞 K))) : AlmostSubset S S :=
-  sorry
-
-/-- Almost-inclusion is transitive. -/
-theorem AlmostSubset.trans {S T U : Set (HeightOneSpectrum (𝓞 K))}
-    (hST : AlmostSubset S T) (hTU : AlmostSubset T U) : AlmostSubset S U :=
-  sorry
 
 variable {Ω : Type*} [Field Ω] [Algebra K Ω]
 
@@ -181,5 +178,73 @@ theorem exists_stabilizer_eq_of_isCyclic {p : ℕ} [Fact p.Prime]
   sorry
 
 end Layer2
+
+/-! ## Layers 3–4: restricted ramification with splitting conditions -/
+
+section Layer3
+
+open TauCeti TauCeti.RestrictedRamification
+
+variable (K : Type*) [Field K] [NumberField K] (Ω : Type*) [Field Ω] [Algebra K Ω]
+
+/-- **`K_S^R`.** The compositum in `Ω` of the finite subextensions `L/K` unramified at every
+finite place outside `S` in which every prime of `R` splits completely, that is, has `[L : K]`
+primes above it. Archimedean places impose nothing, as for `maxUnramifiedOutside`, which is the
+case `R = ∅`. -/
+noncomputable def maxUnramifiedOutsideSplitAt (S R : Set (HeightOneSpectrum (𝓞 K))) :
+    IntermediateField K Ω :=
+  ⨆ (L : IntermediateField K Ω) (_ : FiniteDimensional K L)
+    (_ : ∀ v ∉ S, Algebra.IsUnramifiedIn (𝓞 L) v.asIdeal)
+    (_ : ∀ v ∈ R, (v.asIdeal.primesOver (𝓞 L)).ncard = Module.finrank K L), L
+
+/-- **`G_{K,S}^R`**, the Galois group of `K_S^R/K` with its Krull topology. -/
+abbrev galoisGroupSplitAt (S R : Set (HeightOneSpectrum (𝓞 K))) :=
+  maxUnramifiedOutsideSplitAt K Ω S R ≃ₐ[K] maxUnramifiedOutsideSplitAt K Ω S R
+
+variable {K}
+
+/-- **Full local Galois groups (§3.8).** If `S` almost contains the primes completely split in a
+finite Galois `M/K` and `R ⊆ S` is finite, then at a prime `𝔭 ∈ S ∖ R` the decomposition group
+`D_Q ⊆ G_K` meets `Gal(K̄/K_S^R)` trivially: the completion of `K_S^R` at `𝔭` is `K̄_𝔭`, and the
+decomposition group of `G_{K,S}^R` at `𝔭` is `G_{K_𝔭}`. -/
+theorem decompositionGroup_inf_fixingSubgroup_eq_bot (M : IntermediateField K (AlgebraicClosure K))
+    [FiniteDimensional K M] [IsGalois K M] {S R : Set (HeightOneSpectrum (𝓞 K))}
+    (hR : R.Finite) (hRS : R ⊆ S)
+    (hS : letI := NumberField.of_module_finite K M
+      AlmostSubset (Chebotarev.frobeniusPrimeSet K M 1) S)
+    (Q : Ideal (integralClosure (𝓞 K) (AlgebraicClosure K))) [Q.IsMaximal]
+    {v : HeightOneSpectrum (𝓞 K)} (hv : v ∈ S \ R) (hQ : Q.under (𝓞 K) = v.asIdeal) :
+    GaloisRep.decompositionGroup K Q ⊓
+      (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R).fixingSubgroup = ⊥ :=
+  sorry
+
+/-- **Full local Galois groups (§3.8), primes outside `S`.** Under the same hypotheses, at a
+prime `𝔭 ∉ S` the decomposition group meets `Gal(K̄/K_S^R)` in the inertia group: the completion
+of `K_S^R` at `𝔭` is the maximal unramified extension of `K_𝔭`. -/
+theorem decompositionGroup_inf_fixingSubgroup_eq_inertiaGroup
+    (M : IntermediateField K (AlgebraicClosure K))
+    [FiniteDimensional K M] [IsGalois K M] {S R : Set (HeightOneSpectrum (𝓞 K))}
+    (hR : R.Finite) (hRS : R ⊆ S)
+    (hS : letI := NumberField.of_module_finite K M
+      AlmostSubset (Chebotarev.frobeniusPrimeSet K M 1) S)
+    (Q : Ideal (integralClosure (𝓞 K) (AlgebraicClosure K))) [Q.IsMaximal]
+    {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) (hQ : Q.under (𝓞 K) = v.asIdeal) :
+    GaloisRep.decompositionGroup K Q ⊓
+      (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R).fixingSubgroup =
+        GaloisRep.inertiaGroup K Q :=
+  sorry
+
+/-- **Ivanov 2016, Theorem 5.1(C) (§4.2).** Let `R ⊆ S` be finite, and `p` odd or `K` totally
+imaginary. If `S` is sharply `p`-stable for `K_S^R/K`, then
+`cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`. -/
+theorem cohomologicalDimensionAt_galoisGroupSplitAt (p : ℕ) [Fact p.Prime]
+    {S R : Set (HeightOneSpectrum (𝓞 K))} (hR : R.Finite) (hRS : R ⊆ S)
+    (hp : p ≠ 2 ∨ NumberField.IsTotallyComplex K)
+    (hS : IsSharplyStable (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R) S p) :
+    cohomologicalDimensionAt.{0} p (galoisGroupSplitAt K (AlgebraicClosure K) S R) = 2 ∧
+      strictCohomologicalDimensionAt.{0} p (galoisGroupSplitAt K (AlgebraicClosure K) S R) = 2 :=
+  sorry
+
+end Layer3
 
 end TauCetiRoadmap.StableSetsOfPrimes
