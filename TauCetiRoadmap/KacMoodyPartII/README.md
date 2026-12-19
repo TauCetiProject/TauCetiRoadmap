@@ -1328,7 +1328,7 @@ used.
 
 ### Dependencies
 
-Layers 0–3 and 5; QuantumEnvelopingAlgebras 1.0–1.3 and 5.3. §7.8 also uses 6.3–6.4.
+Layers 0–3 and 5; QuantumEnvelopingAlgebras §§1.0–1.3 and 5.3. §7.8 also uses 6.3–6.4.
 
 ## Worked examples
 
@@ -1616,7 +1616,7 @@ Read for this roadmap:
 
 Lusztig 1993 could not be read for this roadmap: its locators 3.1.3, Theorem 4.1.2, §4.1, Lemma
 24.1.2, 24.1.6, Theorem 24.3.3, 27.1.2, 27.3.1–27.3.2 and 27.3.6 are as cited by Bao–Wang 2016 and
-Bao–Wang 2018, and Corollary 4.1.3 and 27.1.3 as cited by QuantumGroupsAtRootsOfUnity 5.1 and 6.1.
+Bao–Wang 2018, and Corollary 4.1.3 and 27.1.3 as cited by QuantumGroupsAtRootsOfUnity §§5.1 and 6.1.
 
 Cited by locator:
 
