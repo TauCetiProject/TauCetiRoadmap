@@ -376,8 +376,10 @@ SchemeAndStackFoundations §0.29 on `Spec A`. Prove `apply_eq_zero_of_mem_froben
 derivation vanishes on it). For `A` smooth over `R` of characteristic `p`, prove that the
 relative Frobenius is injective with image `frobeniusImage R A p` (it is finite locally free of
 positive rank, `relativeFrobenius_smooth_rank`), and `kaehlerD_eq_zero_iff`: `d a = 0` if and only
-if `a ∈ frobeniusImage R A p` (degree `0` of `DerivedDeRham.smoothCartier`). The horizontal
-sections of a connection form a `frobeniusImage R A p`-submodule of `M`, not an `A`-submodule.
+if `a ∈ frobeniusImage R A p` (degree `0` of `DerivedDeRham.smoothCartier`). Define
+`horizontalSections p ∇`, the horizontal sections `M^∇ = {m | ∇ m = 0}` of a connection on `M`,
+as a `frobeniusImage R A p`-submodule of `M` (by the Leibniz rule, since `d` vanishes on
+`frobeniusImage R A p`); it is not an `A`-submodule.
 *Needs:* SchemeAndStackFoundations §0.29; DerivedDeRhamCohomology §3.6; 1.1; Mathlib
 `Algebra.adjoin`, `KaehlerDifferential.D`, `Algebra.Smooth`.
 
@@ -393,9 +395,10 @@ sections of a connection form a `frobeniusImage R A p`-submodule of `M`, not an 
 
 ### 2.1 The descent theorem
 
-Prove Cartier descent (Katz 1970, Theorem 5.1, affine form): for `A` smooth over `R` of
-characteristic `p` and `∇` flat with `ψ = 0`, the map `A ⊗_{A′} M^∇ → M`,
-`A′ = frobeniusImage R A p`, is bijective. Conversely, for every `A′`-module `N`, the canonical
+Prove Cartier descent, `cartier_descent` (Katz 1970, Theorem 5.1, affine form): for `A` smooth
+over `R` of characteristic `p` and `∇` flat with `ψ = 0`, the map `A ⊗_{A′} M^∇ → M`,
+`a ⊗ m ↦ a m`, with `A′ = frobeniusImage R A p` and `M^∇ = horizontalSections p ∇`, is
+bijective. Conversely, for every `A′`-module `N`, the canonical
 connection `∇_D(a ⊗ n) = D(a) ⊗ n` on `A ⊗_{A′} N` is flat with `ψ = 0`, and
 `N → (A ⊗_{A′} N)^∇` is bijective. Together, with morphisms the horizontal maps, these give the
 equivalence between `A′`-modules and flat connections on `A`-modules with `ψ = 0`, compatible
@@ -424,8 +427,8 @@ Theorem 3.11 (arXiv numbering); this roadmap follows Katz's elementary route.
 ### 2.2 Consequences
 
 Under the hypotheses of 2.1 (`A` smooth over `R` of characteristic `p`, `∇` flat): `ψ = 0` if and
-only if `M` is spanned by horizontal sections; for `M` finite projective of rank `n` over a local
-`A`, if and only if `M` has a basis of `n` horizontal sections. The direction `⇐` of both holds
+only if `M` is spanned over `A` by its horizontal sections (`pCurvature_eq_zero_iff_span`); for
+`M` finite projective of rank `n` over a local `A`, if and only if `M` has a basis of `n` horizontal sections. The direction `⇐` of both holds
 for every connection, by 1.3. Rank one: flat connections on invertible `A`-modules with `ψ = 0`
 correspond to invertible `A′`-modules, and on the trivial module `A` the connections `d + ω` with
 `ψ = 0` and a horizontal unit are exactly `d − du/u`, `u ∈ A^×`.
@@ -770,6 +773,10 @@ GaussManinAndKatzPCurvature's.
   localization of connections (1.3).
 - `TauCeti.kaehlerBasisOfFormallyEtale` (`TauCeti/RingTheory/Kaehler/FormallyEtale.lean`): bases
   of `Ω¹` from étale coordinates (1.2, 2.1).
+- `TauCeti.ModuleConnection`, `TauCeti.ModuleConnection.evalDerivation` and
+  `TauCeti.ModuleConnection.IsFlat` (`Basic.lean`, `Evaluation.lean` and `Flat.lean` in
+  `TauCeti/RingTheory/Connection/`): CR.1.3's connection for `Ω = Ω¹_{A/R}`, its evaluation on
+  derivations and flatness in the bracket form, on which `Suggested.lean` states 2.1 and 2.2.
 - `NumberField.Chebotarev.infinite_frobeniusPrimeSet`, `NumberField.Chebotarev.frobeniusPrimeSet`
   (`TauCeti/NumberTheory/Chebotarev/`): Layer 4.1.
 

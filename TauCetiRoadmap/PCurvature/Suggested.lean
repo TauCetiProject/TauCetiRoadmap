@@ -3,6 +3,8 @@ module
 public import Mathlib
 public import TauCeti.Algebra.Lie.AdjointAction.Frobenius
 public import TauCeti.RingTheory.Derivation.Localization
+public import TauCeti.RingTheory.Connection.Flat
+public import TauCeti.RingTheory.Derivation.PCurvature.Basic
 
 /-!
 # p-curvature, Cartier descent and rank-one algebraic solutions: target signatures
@@ -15,6 +17,10 @@ native carriers. The API around each target, the special cases and the Checks st
 Headline theorems stated here (README target, Lean name):
 
 * 2.0, `apply_eq_zero_of_mem_frobeniusImage` and `kaehlerD_eq_zero_iff` (on `frobeniusImage`).
+* 2.1, `cartier_descent` (Cartier descent), and 2.2, `pCurvature_eq_zero_iff_span`, on the
+  connection carrier `TauCeti.ModuleConnection` of the pinned Tau Ceti, with its flatness
+  `ModuleConnection.IsFlat` and its `p`-curvature `ModuleConnection.pCurvature`, and with the
+  horizontal sections `horizontalSections` of 2.0.
 * 4.1, `exists_intCast_eq_of_forall_pow_sub_mem` (Kronecker's theorem).
 * 4.3, `honda` (on `RatFunc`, with `ratFuncD`, `ratFuncPCurvature`, `ratFuncOfInt` and
   `ratFuncMod`).
@@ -25,11 +31,13 @@ formula of 1.4, and 2.3, of which 2.4 is the instance `A = κ(x)`, `D = d/dx` (t
 
 Not stated here:
 
-* 1.3 and 1.5 (functoriality, nilpotence) and 2.1–2.2 (Cartier descent and its consequences).
-  The pinned Tau Ceti declares a connection carrier, `TauCeti.ModuleConnection`, with its
-  evaluation on derivations `ModuleConnection.evalDerivation` and its `p`-curvature
-  `ModuleConnection.pCurvature`, but neither the tensor products and `Hom` of connections that
-  1.3 and 1.5 use nor the horizontal sections as a module over `frobeniusImage R A p` (2.1).
+* 1.3 and 1.5 (functoriality, nilpotence) and the equivalence of 2.1 between `A′`-modules and
+  flat connections with zero `p`-curvature. The pinned Tau Ceti declares the connection carrier
+  with its evaluation on derivations `ModuleConnection.evalDerivation`, but neither the tensor
+  products and `Hom` of connections that 1.3 and 1.5 use nor a category of modules with
+  connection and horizontal maps (2.1). The converse construction of 2.1, the canonical
+  connection on `A ⊗_{A′} N`, is a step of that equivalence and stays in the README, with the
+  basis form and the rank-one correspondence of 2.2.
 * 3.1–3.2 (the easy direction) and 4.4 (the Kummer trivialisation): they lack, in addition,
   schemes of finite presentation over a finitely generated `ℤ`-domain with their reductions at
   closed points, and the connection carrier on them.
@@ -69,6 +77,54 @@ theorem kaehlerD_eq_zero_iff [CharP R p] [Algebra.Smooth R A] (a : A) :
   sorry
 
 end Cartier
+
+section Descent
+
+open TauCeti
+
+variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (p : ℕ)
+  {M : Type*} [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower R A M]
+
+/-- **Layer 2.0.** The horizontal sections `M^∇ = {m | ∇ m = 0}` of a connection `∇` on `M`, as a
+submodule over `frobeniusImage R A p`: `∇ (a m) = a ∇ m + m ⊗ d a`, and `d a = 0` for `a` in
+`frobeniusImage R A p`. -/
+def horizontalSections [CharP A p] (c : ModuleConnection (KaehlerDifferential.D R A) M) :
+    Submodule (frobeniusImage R A p) M where
+  carrier := {m | c m = 0}
+  add_mem' hx hy := by simp_all
+  zero_mem' := by simp
+  smul_mem' a m hm := by
+    have hd : ∀ b ∈ frobeniusImage R A p, KaehlerDifferential.D R A b = 0 := by
+      intro b hb
+      induction hb using Algebra.adjoin_induction with
+      | mem x hx =>
+        obtain ⟨y, rfl⟩ := hx
+        rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul A, CharP.cast_eq_zero, zero_smul]
+      | algebraMap r => simp
+      | add x y _ _ hx hy => simp [hx, hy]
+      | mul x y _ _ hx hy => simp [Derivation.leibniz, hx, hy]
+    change c ((a : A) • m) = 0
+    rw [c.leibniz, hd a a.2]
+    simp_all
+
+/-- **Layer 2.1. Cartier descent** (Katz 1970, Theorem 5.1, affine form). For `A` smooth over a
+ring `R` of characteristic `p` and a flat connection `∇` on `M` with zero `p`-curvature, the map
+`A ⊗_{A′} M^∇ → M`, `a ⊗ m ↦ a m`, with `A′ = frobeniusImage R A p`, is bijective. -/
+theorem cartier_descent [Fact p.Prime] [CharP R p] [CharP A p] [Algebra.Smooth R A]
+    (c : ModuleConnection (KaehlerDifferential.D R A) M) (hc : c.IsFlat)
+    (hψ : ∀ D : Derivation R A A, c.pCurvature p D = 0) :
+    IsBaseChange A (horizontalSections p c).subtype := by
+  sorry
+
+/-- **Layer 2.2.** For `A` smooth over a ring `R` of characteristic `p` and `∇` flat, the
+`p`-curvature of `∇` vanishes if and only if `M` is spanned over `A` by its horizontal sections. -/
+theorem pCurvature_eq_zero_iff_span [Fact p.Prime] [CharP R p] [CharP A p] [Algebra.Smooth R A]
+    (c : ModuleConnection (KaehlerDifferential.D R A) M) (hc : c.IsFlat) :
+    (∀ D : Derivation R A A, c.pCurvature p D = 0) ↔
+      Submodule.span A (horizontalSections p c : Set M) = ⊤ := by
+  sorry
+
+end Descent
 
 /-! ## Layer 4: rank one over open subsets of the affine line -/
 
