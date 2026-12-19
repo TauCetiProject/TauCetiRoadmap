@@ -21,9 +21,10 @@ admissible languages and set-coded syntax, the external and internal infinitary 
 completeness and compactness, solid models of prescribed height with Sacks's theorem, and Nadel's
 bound.
 
-Substrate: Mathlib's `ZFSet.{0}`, with Tau Ceti's language of set theory `Language.set`, the
-structure on a set `A` given by the inherited membership (`ZFSet.instStructureCoe`), Tau Ceti's
-`Δ₀` formulas `BoundedFormula.IsDeltaZero` and their absoluteness for transitive sets
+Substrate: Mathlib's `ZFSet.{u}` (Layers 0–2 for every universe `u`, Layers 3–7 at `u = 0`),
+with Tau Ceti's language of set theory `Language.set`, the structure on a set `A` given by the
+inherited membership (`ZFSet.instStructureCoe`), Tau Ceti's `Δ₀` formulas
+`BoundedFormula.IsDeltaZero` and their absoluteness for transitive sets
 (`BoundedFormula.IsDeltaZero.realize_val_comp`).
 
 Definitions:
@@ -127,7 +128,7 @@ def theory : Language.set.Theory :=
 
 /-- §0.1: a structure satisfies a collection instance when every element `u` on which `φ` has
 witnesses has an element `v` containing a witness for each element of `u`. -/
-theorem realize_collection {M : Type} [Language.set.Structure M] [Finite α]
+theorem realize_collection {M : Type w} [Language.set.Structure M] [Finite α]
     (φ : Language.set.Formula (α ⊕ Fin 2)) :
     M ⊨ collection φ ↔ ∀ (w : α → M) (u : M),
       (∀ x, Structure.RelMap mem ![x, u] → ∃ y, φ.Realize (Sum.elim w ![x, y])) →
@@ -139,7 +140,7 @@ theorem realize_collection {M : Type} [Language.set.Structure M] [Finite α]
 
 /-- §0.1: a structure satisfies a foundation-schema instance when every nonempty class defined by
 `φ` has a member none of whose elements is in the class. -/
-theorem realize_foundationSchema {M : Type} [Language.set.Structure M] [Finite α]
+theorem realize_foundationSchema {M : Type w} [Language.set.Structure M] [Finite α]
     (φ : Language.set.Formula (α ⊕ Fin 1)) :
     M ⊨ foundationSchema φ ↔ ∀ w : α → M,
       (∃ x, φ.Realize (Sum.elim w ![x])) →
@@ -154,17 +155,17 @@ end KP
 /-- §0.2: an **admissible set** is a nonempty transitive set satisfying `KP` with its inherited
 membership (Barwise §II.1). Nonemptiness is explicit because the empty structure satisfies every
 axiom of `KP`; for a transitive set it is equivalent to `∅ ∈ A`. -/
-def IsAdmissible (A : ZFSet.{0}) : Prop :=
+def IsAdmissible (A : ZFSet.{u}) : Prop :=
   A.IsTransitive ∧ A ⊨ KP.theory ∧ ∅ ∈ A
 
 /-- §0.3: the ordinal of a set, the least ordinal whose von Neumann set is not an element. For a
 transitive set this is the order type of its ordinals (Barwise's `o(A)`). -/
-noncomputable def ordinalOf (A : ZFSet.{0}) : Ordinal.{0} :=
+noncomputable def ordinalOf (A : ZFSet.{u}) : Ordinal.{u} :=
   sInf {α | α.toZFSet ∉ A}
 
 /-- §0.3: for a transitive set the ordinals in `A` are exactly the von Neumann sets below
 `ordinalOf A`. -/
-theorem toZFSet_mem_iff_lt {A : ZFSet.{0}} (hA : A.IsTransitive) (α : Ordinal.{0}) :
+theorem toZFSet_mem_iff_lt {A : ZFSet.{u}} (hA : A.IsTransitive) (α : Ordinal.{u}) :
     α.toZFSet ∈ A ↔ α < ordinalOf A := by
   sorry
 
@@ -201,17 +202,17 @@ open BoundedFormula
 
 /-- §1.1: a relation on a set `A` is `Σ` on `A` when a `Σ` formula with parameters from `A`
 defines it in the structure `A`. -/
-def IsSigmaDefinable (A : ZFSet.{0}) {k : ℕ} (R : (Fin k → A) → Prop) : Prop :=
+def IsSigmaDefinable (A : ZFSet.{u}) {k : ℕ} (R : (Fin k → A) → Prop) : Prop :=
   ∃ (p : ℕ) (φ : Language.set.Formula (Fin k ⊕ Fin p)) (w : Fin p → A),
     IsSigma φ ∧ ∀ v, R v ↔ φ.Realize (Sum.elim v w)
 
 /-- §1.1: a relation is `Δ₁` on `A` when it and its complement are `Σ` on `A`. -/
-def IsDeltaOneDefinable (A : ZFSet.{0}) {k : ℕ} (R : (Fin k → A) → Prop) : Prop :=
+def IsDeltaOneDefinable (A : ZFSet.{u}) {k : ℕ} (R : (Fin k → A) → Prop) : Prop :=
   IsSigmaDefinable A R ∧ IsSigmaDefinable A fun v => ¬ R v
 
 /-- §1.2: **upward persistence**. A `Σ` formula true in a transitive set `A` at some elements is
 true at the same elements in every transitive set `B ⊇ A` (Barwise §I.8). -/
-theorem IsSigma.realize_of_subset {A B : ZFSet.{0}} (hA : A.IsTransitive)
+theorem IsSigma.realize_of_subset {A B : ZFSet.{u}} (hA : A.IsTransitive)
     (hB : B.IsTransitive) (hAB : A ⊆ B) {α : Type} {φ : Language.set.Formula α}
     (hφ : IsSigma φ) {v : α → A} (h : φ.Realize v) :
     φ.Realize (fun i => (⟨(v i).1, hAB (v i).2⟩ : B)) := by
@@ -220,20 +221,20 @@ theorem IsSigma.realize_of_subset {A B : ZFSet.{0}} (hA : A.IsTransitive)
 /-- §1.3: **`Σ` collection** in an admissible set: if a `Σ` relation has a witness for every element
 of `u ∈ A`, some `v ∈ A` contains a witness for each of them (Barwise §I.4). The roadmap states
 §§1.3–1.4 for every model of `KP`, which truncation (§1.6) needs; this is the transitive case. -/
-theorem exists_sigma_collection {A : ZFSet.{0}} (hA : IsAdmissible A) {R : (Fin 2 → A) → Prop}
+theorem exists_sigma_collection {A : ZFSet.{u}} (hA : IsAdmissible A) {R : (Fin 2 → A) → Prop}
     (hR : IsSigmaDefinable A R) (u : A) (h : ∀ x : A, x.1 ∈ u.1 → ∃ y, R ![x, y]) :
     ∃ v : A, ∀ x : A, x.1 ∈ u.1 → ∃ y : A, y.1 ∈ v.1 ∧ R ![x, y] := by
   sorry
 
 /-- §1.3: **`Δ₁` separation** in an admissible set (Barwise §I.4). -/
-theorem exists_deltaOne_separation {A : ZFSet.{0}} (hA : IsAdmissible A)
+theorem exists_deltaOne_separation {A : ZFSet.{u}} (hA : IsAdmissible A)
     {P : (Fin 1 → A) → Prop} (hP : IsDeltaOneDefinable A P) (u : A) :
     ∃ s ∈ A, ∀ x : A, x.1 ∈ s ↔ x.1 ∈ u.1 ∧ P ![x] := by
   sorry
 
 /-- §1.4: the graph `{(y, F y) | y ∈ x}` of a function on `A` over the elements of `x ∈ A`. -/
-noncomputable def restrictGraph {A : ZFSet.{0}} (hA : A.IsTransitive) (F : A → A) (x : A) :
-    ZFSet.{0} :=
+noncomputable def restrictGraph {A : ZFSet.{u}} (hA : A.IsTransitive) (F : A → A) (x : A) :
+    ZFSet.{u} :=
   ZFSet.range fun y : {y // y ∈ x.1} =>
     pair y.1 (F ⟨y.1, hA.subset_of_mem x.2 y.2⟩).1
 
@@ -241,14 +242,14 @@ noncomputable def restrictGraph {A : ZFSet.{0}} (hA : A.IsTransitive) (F : A →
 `Σ`-definable operation on an admissible set, there is exactly one `F` with
 `F x = G {(y, F y) | y ∈ x}` for every `x`, the graphs it uses are elements of `A`, and `F` is
 `Σ`-definable. -/
-theorem existsUnique_sigma_recursion {A : ZFSet.{0}} (hA : IsAdmissible A) (G : A → A)
+theorem existsUnique_sigma_recursion {A : ZFSet.{u}} (hA : IsAdmissible A) (G : A → A)
     (hG : IsSigmaDefinable A fun v : Fin 2 → A => G (v 0) = v 1) :
     ∃! F : A → A, ∀ x : A, ∃ h : restrictGraph hA.1 F x ∈ A,
         F x = G ⟨restrictGraph hA.1 F x, h⟩ := by
   sorry
 
 /-- §1.4: the function given by `Σ` recursion is `Σ`-definable on `A`. -/
-theorem isSigmaDefinable_sigma_recursion {A : ZFSet.{0}} (hA : IsAdmissible A) (G : A → A)
+theorem isSigmaDefinable_sigma_recursion {A : ZFSet.{u}} (hA : IsAdmissible A) (G : A → A)
     (hG : IsSigmaDefinable A fun v : Fin 2 → A => G (v 0) = v 1) (F : A → A)
     (hF : ∀ x : A, ∃ h : restrictGraph hA.1 F x ∈ A, F x = G ⟨restrictGraph hA.1 F x, h⟩) :
     IsSigmaDefinable A fun v : Fin 2 → A => F (v 0) = v 1 := by
@@ -258,7 +259,7 @@ theorem isSigmaDefinable_sigma_recursion {A : ZFSet.{0}} (hA : IsAdmissible A) (
 holds in some transitive element containing the parameters. This combines Barwise's reflection
 `φ → ∃ a, φ^(a)` (§1.3; Barwise §I.4) with transitive closures, which are given by `Σ` recursion
 (§1.4; Barwise §I.6). -/
-theorem IsSigma.exists_reflect {A : ZFSet.{0}} (hA : IsAdmissible A) {α : Type} [Finite α]
+theorem IsSigma.exists_reflect {A : ZFSet.{u}} (hA : IsAdmissible A) {α : Type} [Finite α]
     {φ : Language.set.Formula α} (hφ : IsSigma φ) {v : α → A} (h : φ.Realize v) :
     ∃ a ∈ A, a.IsTransitive ∧ ∃ hv : ∀ i, (v i).1 ∈ a,
       φ.Realize (fun i => (⟨(v i).1, hv i⟩ : a)) := by
@@ -269,31 +270,31 @@ theorem IsSigma.exists_reflect {A : ZFSet.{0}} (hA : IsAdmissible A) {α : Type}
 /-- §2.1: `Def(X)`, the subsets of `X` definable over `(X, ∈)` by a first-order formula of set
 theory with parameters from `X`. This is the external (meta-level) definability operator; its
 internal `Δ₁` presentation in `KP` is through Gödel operations (Barwise §II.6). -/
-noncomputable def definableSubsets (X : ZFSet.{0}) : ZFSet.{0} :=
+noncomputable def definableSubsets (X : ZFSet.{u}) : ZFSet.{u} :=
   X.powerset.sep fun y => ∃ (k : ℕ) (φ : Language.set.Formula (Fin 1 ⊕ Fin k)) (w : Fin k → X),
-    ∀ (z : ZFSet.{0}) (hz : z ∈ X), z ∈ y ↔ φ.Realize (Sum.elim ![⟨z, hz⟩] w)
+    ∀ (z : ZFSet.{u}) (hz : z ∈ X), z ∈ y ↔ φ.Realize (Sum.elim ![⟨z, hz⟩] w)
 
 /-- §2.1: the constructible hierarchy: `L 0 = ∅`, `L (α + 1) = Def (L α)`, and unions at limits. -/
-noncomputable def constructible (α : Ordinal.{0}) : ZFSet.{0} :=
+noncomputable def constructible (α : Ordinal.{u}) : ZFSet.{u} :=
   Ordinal.limitRecOn α ∅ (fun _ X => definableSubsets X)
     (fun o _ ih => ZFSet.iUnion fun β : Set.Iio o => ih β.1 β.2)
 
 /-- §2.1: each `L α` is transitive. -/
-theorem isTransitive_constructible (α : Ordinal.{0}) : (constructible α).IsTransitive := by
+theorem isTransitive_constructible (α : Ordinal.{u}) : (constructible α).IsTransitive := by
   sorry
 
 /-- §2.1: the ordinals of `L α` are exactly the ordinals below `α`. -/
-theorem ordinalOf_constructible (α : Ordinal.{0}) : ordinalOf (constructible α) = α := by
+theorem ordinalOf_constructible (α : Ordinal.{u}) : ordinalOf (constructible α) = α := by
   sorry
 
 /-- §2.2: an ordinal `α` is **admissible** when `L α` is an admissible set (Barwise §II.1, for
 pure sets). -/
-def IsAdmissibleOrdinal (α : Ordinal.{0}) : Prop :=
+def IsAdmissibleOrdinal (α : Ordinal.{u}) : Prop :=
   IsAdmissible (constructible α)
 
 /-- §2.3: the constructible hierarchy is absolute: the constructible sets of an admissible set `A`
 are `L (ordinalOf A)`, which is admissible (Barwise §II.6; Marks, Exercise 5.4). -/
-theorem constructible_inner_model {A : ZFSet.{0}} (hA : IsAdmissible A) :
+theorem constructible_inner_model {A : ZFSet.{u}} (hA : IsAdmissible A) :
     IsAdmissibleOrdinal (ordinalOf A) ∧ constructible (ordinalOf A) ⊆ A := by
   sorry
 

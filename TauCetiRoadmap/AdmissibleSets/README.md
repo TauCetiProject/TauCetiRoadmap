@@ -51,9 +51,14 @@ Layer 7 proves Nadel's bound.
 
 ## Conventions
 
-- **Sets.** Sets are Mathlib's `ZFSet.{0}`. A set `A` is a structure for Tau Ceti's language of
+- **Sets.** Sets are Mathlib's `ZFSet.{u}`. A set `A` is a structure for Tau Ceti's language of
   set theory `FirstOrder.Language.set` through `ZFSet.instStructureCoe`, with the inherited
-  membership. Elements of `A` form the type `↥A : Type 1`.
+  membership. Elements of `A` form the type `↥A : Type (u + 1)`. Layers 0–2 are stated for an
+  arbitrary universe `u`, with `Small.{u}` and models `M : Type w` in the realization lemmas, so
+  that `KP`, admissibility, `Σ` recursion, truncation, `Def`, `L_α`, absoluteness of `L` and
+  condensation apply to sets and ordinals of any universe. Layers 3–7 use them at `u = 0`: there
+  everything is countable or hereditarily countable, and HigherRecursionTheory works at
+  `Ordinal.{0}`.
 - **Formulas.** `Δ₀` formulas are Tau Ceti's `FirstOrder.Language.BoundedFormula.IsDeltaZero`.
   Parameters of schemas are indexed by `Fin n`.
 - **Models of `KP`.** A *model of `KP`* is any nonempty structure for the language of set theory
@@ -64,7 +69,8 @@ Layer 7 proves Nadel's bound.
   (§0.4). A set `A` with a set `a` is the `set⁺`-structure `(A, ∈, a ∩ A)`. Layers 0–2 are stated
   for `set⁺`: the pure case is `a = ∅`, and the case of a real `a ⊆ ω` gives relative
   admissibility and `L_α[a]`.
-- **Ordinals.** Ordinals are `Ordinal.{0}`, read as sets by `Ordinal.toZFSet`. Natural numbers are
+- **Ordinals.** Ordinals are `Ordinal.{u}` and cardinals `Cardinal.{u}` (`u = 0` from Layer 3
+  on), read as sets by `Ordinal.toZFSet`. Natural numbers are
   finite von Neumann ordinals. `o(A)` is `ordinalOf A` (§0.3).
 - **Infinitary logic.** `L_{ω₁ω}` is Tau Ceti's `FirstOrder.Language.BoundedFormulaω`, with
   conjunctions and disjunctions indexed by `ℕ`. `Theoryω`, `Theoryω.Model`, `Theoryω.Entails` and
@@ -74,8 +80,10 @@ Layer 7 proves Nadel's bound.
   conjunctions and disjunctions. Jensen codes them by functions on an index set instead; sets are
   needed here because the internal `⋁` rule and the membership diagram are indexed by sets `u ∈ A`
   that have no enumeration in `A`.
-- **Universes.** A language with a constant for each element of a set `A` has `Type 1` constant
-  symbols, so it is a `FirstOrder.Language.{1, 0}`. Layers 4–6 are stated for
+- **Universes.** The universe `u` of sets is separate from the universes of the languages:
+  Layers 0–2 are polymorphic in `u`, and Layers 3–7 fix `u = 0`. A language with a constant for
+  each element of a set `A : ZFSet.{0}` has `Type 1` constant symbols, so it is a
+  `FirstOrder.Language.{1, 0}`. Layers 4–6 are stated for
   `FirstOrder.Language.{u, v}`; Layer 7 uses `FirstOrder.Language.{0, 0}`.
 - **Higher recursion theory.** `ω₁ᶜᵏ`, `ω₁^Y`, `Σ¹₁`, `Π¹₁`, `Δ¹₁` (lightface, with witnesses in
   Baire space, and relativized by joining an oracle), `O^Y`, `H_a` and `HYP` are those of
@@ -130,7 +138,7 @@ Define `IsAdmissible A := A.IsTransitive ∧ A ⊨ KP.theory ∧ ∅ ∈ A` (Bar
 - an admissible set contains every hereditarily finite set, in particular every finite von
   Neumann ordinal;
 - `V_ω` (`ZFSet.vonNeumann ω`) is admissible (Barwise §II.2);
-- for a regular uncountable cardinal `κ` of `Cardinal.{0}`, the sets hereditarily of cardinality
+- for a regular uncountable cardinal `κ` of `Cardinal.{u}`, the sets hereditarily of cardinality
   below `κ` (by `∈`-recursion: `ZFSet.card x < κ` and every element of `x` is such a set) form a
   set `H(κ) ⊆ V_κ`, and `H(κ)` is admissible (Barwise §II.3).
 
@@ -290,7 +298,7 @@ by `Δ₀` absoluteness.
 Prove:
 
 - **Mostowski collapse** (Barwise §I.7): every well-founded extensional relation `r` on a type `X`
-  with `Small.{0} X` has a unique collapsing map `c : X → ZFSet.{0}`, `c x = {c y | r y x}`, which
+  with `Small.{u} X` has a unique collapsing map `c : X → ZFSet.{u}`, `c x = {c y | r y x}`, which
   is injective with transitive range;
 - **the well-founded core** of a `set⁺`-structure `N`: the elements accessible for `∈^N`. It is
   closed under `∈^N`-predecessors, its collapse `wfc(N)` (by `Acc.rec`) is transitive, and when
@@ -349,7 +357,7 @@ continuous, `ordinalOf (L_α[a]) = α`, and `L_ω[a] = V_ω`.
 
 Define `IsAdmissibleOrdinal α := IsAdmissible (constructible α)`, and `α` *admissible in `a`*
 when `L_α[a]` is admissible in `a` (§0.4). Prove: admissible ordinals are limit ordinals; `ω` is
-admissible in every `a`; every regular uncountable cardinal of `Cardinal.{0}` is admissible in
+admissible in every `a`; every regular uncountable cardinal of `Cardinal.{u}` is admissible in
 every `a`, since `L_γ[a]` has cardinality `|γ|` for infinite `γ`.
 
 *Needs:* Mathlib `Cardinal.IsRegular`, `Ordinal.card`; §§0.2–0.4, 2.1.
