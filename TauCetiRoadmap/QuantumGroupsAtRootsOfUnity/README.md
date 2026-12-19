@@ -1624,7 +1624,7 @@ where every `PGL₂`-module is tilting (8.4 through 1.8, equivalently
 
 ### 10.8 Bounded tilting complexes and the derived category
 
-For every field `k` and every `q ∈ kˣ`, construct the triangulated strong monoidal equivalence `Kᵇ(Tilt_q(SL₂)) ≌ Dᵇ(Rep_q(SL₂))` induced by inclusion. Use finite saturated weight ideals in the highest-weight structure: prove higher `Ext` vanishing between tiltings, construct finite tilting resolutions in each finite ideal, and extend the comparison to every bounded complex using a common finite ideal. Prove independence of the ideal. Equip the bounded derived side with the monoidal structure of BoundedTensorHomotopyCategories §1.4, using biexact tensor in `Rep_q(SL₂)`, and prove that inclusion and localization give the equivalence’s tensorator and coherence. No finite global dimension of the entire infinite-weight category or universal projectivity of tiltings is assumed. Identify the standard t-structure on the bounded derived side. At `q = 1`, compare through §1.8 with SheafTheoreticSmithTheory §3.5. The same finite-ideal route is a target for general finite root data; this section’s stated equivalence is the rank-one instance.
+For every field `k` and every `q ∈ kˣ`, construct the triangulated strong monoidal equivalence `Kᵇ(Tilt_q(SL₂)) ≌ Dᵇ(Rep_q(SL₂))` induced by inclusion. Use finite saturated weight ideals in the highest-weight structure: prove higher `Ext` vanishing between tiltings, construct finite tilting resolutions in each finite ideal, and extend the comparison to every bounded complex using a common finite ideal. Prove independence of the ideal. Equip the bounded derived side with the monoidal structure of BoundedTensorHomotopyCategories §1.4, using biexact tensor in `Rep_q(SL₂)`, and prove that inclusion and localization give the equivalence’s tensorator and coherence. No finite global dimension of the entire infinite-weight category or universal projectivity of tiltings is assumed. Identify the standard t-structure on the bounded derived side. At `q = 1` and `k = F̄_p`, compare through §1.8 with SheafTheoreticSmithTheory §3.5. This section states the rank-one equivalence; the corresponding equivalence for general root data is not a target of this roadmap.
 
 Source: Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.4, Proposition 2.7, citing Beilinson–Bezrukavnikov–Mirković §1.5. The arbitrary-field version is obtained here by the split highest-weight and finite-ideal construction of §§1.5 and 8.1–8.2, not by silently widening Ostrik’s algebraically closed-field convention.
 
@@ -1718,7 +1718,7 @@ SchurWeyl roadmap's §9.3 for a comparison Check; BoundedTensorHomotopyCategorie
   generation, the Jones–Wenzl projections as symmetrizers, the binary forms as the simple
   `SL₂`-modules and the Clebsch–Gordan rule.
 - **Owned elsewhere:**
-  - the finite-dimensional coordinate Hopf algebra `O(SL_q(2))`, its reconstruction from tiltings and the comparison of its comodules with `Rep_q(SL₂)`: NonsymmetricTannakaReconstruction §2.6, consuming §10.2; this roadmap’s §10.8 works directly in `Rep_q(SL₂)` and takes no reverse dependency on that reconstruction;
+  - the coordinate Hopf algebra `O(SL_q(2))` and its reconstruction from `Tilt_q(sl₂)`: NonsymmetricTannakaReconstruction §2.6, consuming §10.2. The equivalence of its finite-dimensional comodules with `Rep_q(SL₂)` is outside this roadmap and is stated by no roadmap; §10.8 works directly in `Rep_q(SL₂)` and does not use it;
   - the generic algebra, `U_A`, PBW bases, braid automorphisms, Weyl lattices `V_A(λ)` and the
     root-of-unity modules `Δ_ζ(λ)`, `L_ζ(λ)` over subfields of `ℂ`: QuantumEnvelopingAlgebras;
   - simplicity and complete reducibility of quantum `O_int` for the generic algebra, including
@@ -1956,9 +1956,13 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 
 - §§0.1–0.2 and 1.1–1.4 supply bounded homotopy categories, triangles, signed tensor, splitting, exact nonzero-object detection and the bounded derived tensor product for §§10.8–10.9.
 
+### From TauCetiRoadmap.SheafTheoreticSmithTheory
+
+- §3.5 supplies, for its coefficient field `k = F̄_p`, the equivalence `Kᵇ(Tilt_k(Ĥ)) ≌ Dᵇ(Rep_k(Ĥ))` with which §10.8 is compared at `q = 1`; §3.3 supplies the rational tilting modules cited in 8.2.
+
 ## References
 
-- V. Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.4, Proposition 2.7, and §2.5.
+- V. Ostrik, *Module categories over representations of SL_q(2) in the non-semisimple case*, arXiv:math/0509530, §2.4, Proposition 2.7.
 - J. Comes and V. Ostrik, *On Deligne’s category Repᵃᵇ(S_d)*, arXiv:1304.3491v1, §2.3 and §4.3.3.
 - A. Beilinson, R. Bezrukavnikov and I. Mirković, *Tilting exercises*, §1.5, as cited in Ostrik §2.4; the finite-ideal comparison is a target in §10.8.
 
