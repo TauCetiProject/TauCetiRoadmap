@@ -262,4 +262,187 @@ theorem sum_lapEigenvalues_le_sum_card_le_degree (G : SimpleGraph V) [DecidableR
 
 end GroneMerris
 
+/-! ## Layer 10: Robertson's inequality on the path graph -/
+
+section Layer10
+
+open Filter Topology
+
+/-- The mean `⟨ψ, Mψ⟩` of a matrix in a vector, as a real number. -/
+def vecMean {n : Type*} [Fintype n] (M : Matrix n n ℂ) (ψ : n → ℂ) : ℝ :=
+  (star ψ ⬝ᵥ M *ᵥ ψ).re
+
+/-- The variance `⟨ψ, M²ψ⟩ - ⟨M⟩²` of a matrix in a vector. -/
+def vecVariance {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℂ) (ψ : n → ℂ) : ℝ :=
+  (star ψ ⬝ᵥ (M ^ 2) *ᵥ ψ).re - vecMean M ψ ^ 2
+
+/-- The symmetrized covariance of two matrices in a vector. -/
+def vecCovariance {n : Type*} [Fintype n] [DecidableEq n] (M N : Matrix n n ℂ) (ψ : n → ℂ) :
+    ℝ :=
+  (star ψ ⬝ᵥ (((1 / 2 : ℂ)) • (M * N + N * M)) *ᵥ ψ).re - vecMean M ψ * vecMean N ψ
+
+/-- The Gram defect of two matrices in a vector: `Var M * Var N - Cov² - (½ |⟨ψ, [M, N] ψ⟩|)²`. -/
+def vecGramDefect {n : Type*} [Fintype n] [DecidableEq n] (M N : Matrix n n ℂ) (ψ : n → ℂ) : ℝ :=
+  vecVariance M ψ * vecVariance N ψ -
+    (vecCovariance M N ψ ^ 2 + (‖star ψ ⬝ᵥ (M * N - N * M) *ᵥ ψ‖ / 2) ^ 2)
+
+/-- The normalized adjacency matrix `A_d / (2 cos (π / (d + 1)))` of the path on `d` vertices. -/
+def pathTransport (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=
+  (2 * Real.cos (Real.pi / (d + 1)))⁻¹ • (pathGraph d).adjMatrix ℝ
+
+/-- The diagonal matrix `diag (p_j)`, `p_j = (2 j - (d + 1)) / (d - 1)`, `j = 1, …, d`. -/
+def pathPosition (d : ℕ) : Matrix (Fin d) (Fin d) ℝ :=
+  Matrix.diagonal fun j => (2 * ((j : ℝ) + 1) - (d + 1)) / (d - 1)
+
+/-- The unit vector `ψ_d(j) = (-i)^(j-1) √(2 / (d + 1)) sin (j π / (d + 1))`. -/
+def pathVector (d : ℕ) : Fin d → ℂ := fun j =>
+  (-Complex.I) ^ (j : ℕ) *
+    (Real.sqrt (2 / (d + 1)) * Real.sin (((j : ℝ) + 1) * Real.pi / (d + 1)) : ℝ)
+
+/-- 10.2 The odd extension to `ZMod (2 (d + 1))` of a vector on the `d` vertices of the path: the
+value `x_j` at `j`, `-x_j` at `-j`, and `0` at `0` and at `d + 1`. -/
+def pathOddExtension (d : ℕ) (x : Fin d → ℂ) : ZMod (2 * (d + 1)) → ℂ := fun m =>
+  if h : 1 ≤ m.val ∧ m.val ≤ d then x ⟨m.val - 1, by omega⟩
+  else if h' : d + 2 ≤ m.val ∧ m.val ≤ 2 * d + 1 then -x ⟨2 * d + 1 - m.val, by omega⟩
+  else 0
+
+open Classical in
+/-- 10.2 The adjacency matrix of the cycle `addCayley {1, -1}` on `ZMod (2 (d + 1))` acts on odd
+extensions as the adjacency matrix of the path acts on the vector. -/
+theorem pathGraph_adjMatrix_eq_oddRestriction (d : ℕ) (x : Fin d → ℂ) :
+    ((addCayley ({1, -1} : Set (ZMod (2 * (d + 1))))).adjMatrix ℂ) *ᵥ pathOddExtension d x =
+      pathOddExtension d (((pathGraph d).adjMatrix ℂ) *ᵥ x) := by
+  sorry
+
+/-- 10.4 The algebraic connectivity of the path on `n ≥ 2` vertices. -/
+theorem algebraicConnectivity_pathGraph (n : ℕ) (hn : 2 ≤ n) :
+    algebraicConnectivity (pathGraph n) = 2 - 2 * Real.cos (Real.pi / n) := by
+  sorry
+
+/-- 10.1 (Robertson): `σ(M) σ(N) ≥ ½ |⟨ψ, [M, N] ψ⟩|` for Hermitian `M, N` and a unit vector. -/
+theorem robertson_vec {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n ℂ}
+    (hM : M.IsHermitian) (hN : N.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
+    ‖star ψ ⬝ᵥ (M * N - N * M) *ᵥ ψ‖ / 2 ≤
+      Real.sqrt (vecVariance M ψ) * Real.sqrt (vecVariance N ψ) := by
+  sorry
+
+/-- 10.1 (Schrödinger): the Gram defect is nonnegative. -/
+theorem vecGramDefect_nonneg {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n ℂ}
+    (hM : M.IsHermitian) (hN : N.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
+    0 ≤ vecGramDefect M N ψ := by
+  sorry
+
+/-- 10.1: the Gram defect vanishes iff the centered vectors are linearly dependent. -/
+theorem vecGramDefect_eq_zero_iff {n : Type*} [Fintype n] [DecidableEq n] {M N : Matrix n n ℂ}
+    (hM : M.IsHermitian) (hN : N.IsHermitian) {ψ : n → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) :
+    vecGramDefect M N ψ = 0 ↔ ∃ c e : ℂ, (c ≠ 0 ∨ e ≠ 0) ∧
+      c • ((M - (vecMean M ψ : ℂ) • 1) *ᵥ ψ) + e • ((N - (vecMean N ψ : ℂ) • 1) *ᵥ ψ) = 0 := by
+  sorry
+
+/-- 10.3: the exchange matrix `J` fixes the normalized adjacency matrix of the path. -/
+theorem pathTransport_exchange (d : ℕ) :
+    (Matrix.reindex (Fin.revPerm : Equiv.Perm (Fin d)) Fin.revPerm) (pathTransport d) =
+      pathTransport d := by
+  sorry
+
+/-- 10.3: the exchange matrix `J` reverses the sign of the diagonal matrix `P_d`. -/
+theorem pathPosition_exchange (d : ℕ) :
+    (Matrix.reindex (Fin.revPerm : Equiv.Perm (Fin d)) Fin.revPerm) (pathPosition d) =
+      -pathPosition d := by
+  sorry
+
+/-- 10.3: the commutator `[T_d, P_d]` is tridiagonal, antisymmetric and Toeplitz, with
+off-diagonal entries `± 2 / ((d - 1) · 2 cos (π / (d + 1)))`. -/
+theorem pathTransport_commutator_apply (d : ℕ) (hd : 2 ≤ d) (i j : Fin d) :
+    (pathTransport d * pathPosition d - pathPosition d * pathTransport d) i j =
+      if (pathGraph d).Adj i j then
+        (if i < j then (1 : ℝ) else -1) * (2 / ((d - 1) * (2 * Real.cos (Real.pi / (d + 1)))))
+      else 0 := by
+  sorry
+
+/-- 10.4: the least eigenvalue of the Dirichlet matrix `2I - A_d` is `2 - 2cos(π/(d + 1))`. -/
+theorem pathDirichlet_leastEigenvalue (d : ℕ) (hd : 1 ≤ d) (x : Fin d → ℂ) :
+    (2 - 2 * Real.cos (Real.pi / (d + 1))) * (star x ⬝ᵥ x).re ≤
+      (star x ⬝ᵥ ((2 : Matrix (Fin d) (Fin d) ℂ) - ((pathGraph d).adjMatrix ℝ).map
+        (algebraMap ℝ ℂ)) *ᵥ x).re := by
+  sorry
+
+/-- 10.4: `ψ_d` is a unit eigenvector of `i [T_d, P_d]` for the eigenvalue `2 / (d - 1)`. -/
+theorem pathVector_eigenvector (d : ℕ) (hd : 2 ≤ d) :
+    star (pathVector d) ⬝ᵥ pathVector d = 1 ∧
+      (Complex.I • ((pathTransport d * pathPosition d - pathPosition d * pathTransport d).map
+        (algebraMap ℝ ℂ))) *ᵥ pathVector d = (2 / ((d : ℂ) - 1)) • pathVector d := by
+  sorry
+
+/-- 10.4: the variance of `T_d` in `ψ_d` is `(d - 1) tan² θ / (d + 1)`. -/
+theorem pathVariance_transport (d : ℕ) (hd : 2 ≤ d) :
+    vecVariance ((pathTransport d).map (algebraMap ℝ ℂ)) (pathVector d) =
+      ((d : ℝ) - 1) * Real.tan (Real.pi / (d + 1)) ^ 2 / (d + 1) := by
+  sorry
+
+/-- 10.4: the symmetrized covariance of `T_d` and `P_d` in `ψ_d` vanishes. -/
+theorem pathCovariance_eq_zero (d : ℕ) (hd : 2 ≤ d) :
+    vecCovariance ((pathTransport d).map (algebraMap ℝ ℂ))
+      ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d) = 0 := by
+  sorry
+
+/-- 10.4: the Gram defect of `T_d` and `P_d` in `ψ_d`. -/
+def pathGramDefect (d : ℕ) : ℝ :=
+  vecGramDefect ((pathTransport d).map (algebraMap ℝ ℂ))
+    ((pathPosition d).map (algebraMap ℝ ℂ)) (pathVector d)
+
+/-- 10.4: the Gram defect scaled by `(d - 1)²`, which equals `R(d)² - 1`. -/
+def pathGramDefectScaled (d : ℕ) : ℝ := ((d : ℝ) - 1) ^ 2 * pathGramDefect d
+
+/-- 10.4: the closed form of the scaled Gram defect. -/
+theorem pathGramDefect_closed_form (d : ℕ) (hd : 2 ≤ d) :
+    pathGramDefectScaled d =
+      2 * ((d : ℝ) - 1) / (((d : ℝ) + 1) * Real.cos (Real.pi / (d + 1)) ^ 2) *
+        ((((d : ℝ) + 1) ^ 2 + 2) / 6 * Real.sin (Real.pi / (d + 1)) ^ 2 - 1) - 1 := by
+  sorry
+
+/-- 10.5: the Gram defect vanishes iff `p_j tan (j θ)` does not depend on `j`. -/
+theorem pathGramDefect_eq_zero_iff_tan (d : ℕ) (hd : 2 ≤ d) :
+    pathGramDefect d = 0 ↔
+      ∃ Λ : ℝ, ∀ j : Fin d,
+        (2 * ((j : ℝ) + 1) - (d + 1)) / (d - 1) * Real.tan (((j : ℝ) + 1) * Real.pi / (d + 1)) =
+          Λ := by
+  sorry
+
+/-- 10.5 (Niven): the Gram defect vanishes exactly for `d = 2` and `d = 3`. -/
+theorem pathGramDefect_eq_zero_iff (d : ℕ) (hd : 2 ≤ d) :
+    pathGramDefect d = 0 ↔ d = 2 ∨ d = 3 := by
+  sorry
+
+/-- 10.5: the Gram defect is positive for `d ≥ 4`. -/
+theorem pathGramDefect_pos (d : ℕ) (hd : 4 ≤ d) : 0 < pathGramDefect d := by
+  sorry
+
+/-- 10.6: the scaled Gram defect is strictly increasing on `{d | 3 ≤ d}`. -/
+theorem pathGramDefectScaled_strictMonoOn : StrictMonoOn pathGramDefectScaled {d : ℕ | 3 ≤ d} := by
+  sorry
+
+/-- 10.6: the scaled Gram defect lies in `(0, π² / 3 - 3)` for `d ≥ 4`. -/
+theorem pathGramDefectScaled_bounds (d : ℕ) (hd : 4 ≤ d) :
+    0 < pathGramDefectScaled d ∧ pathGramDefectScaled d < Real.pi ^ 2 / 3 - 3 := by
+  sorry
+
+/-- 10.6 (Szegő): Riemann sums of a continuous function on the spectrum of the path. -/
+theorem tendsto_cos_sum {g : ℝ → ℝ} (hg : Continuous g) :
+    Tendsto (fun d : ℕ => (1 / (d : ℝ)) *
+        ∑ k : Fin d, g (2 * Real.cos (((k : ℝ) + 1) * Real.pi / (d + 1)))) atTop
+      (𝓝 ((1 / Real.pi) * ∫ x in (0 : ℝ)..Real.pi, g (2 * Real.cos x))) := by
+  sorry
+
+/-- 10.6: the scaled Gram defect tends to `π² / 3 - 3`. -/
+theorem tendsto_pathGramDefectScaled :
+    Tendsto pathGramDefectScaled atTop (𝓝 (Real.pi ^ 2 / 3 - 3)) := by
+  sorry
+
+/-- 10.6: the limit of the scaled Gram defect is positive. -/
+theorem pathGramDefect_limit_pos : 0 < Real.pi ^ 2 / 3 - 3 := by
+  sorry
+
+end Layer10
+
 end TauCetiRoadmap.LaplacianEigenvaluesOfGraphs
