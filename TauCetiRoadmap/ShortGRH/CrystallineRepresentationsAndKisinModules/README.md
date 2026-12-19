@@ -324,8 +324,8 @@ error in `τ^{n+1}p^k A_max`, and the approximations converge for the `(p, ξ)`-
 *Proof route:* (f) The presentation formulas `ξ^n/n! = (p^n/n!)(ξ/p)^n` and `φ(ξ) ∈ (p, ξ^p)` identify the maps of the
 statement with the supplied ones of PadicPeriodRings §5.2; their injectivity and the inclusions of the Frobenius images
 are results of that supplier. (g) An `x ∈ B_max` with `φ(x) = x` lies in `φ(B_max) ⊆ ι(B_cris)` (PadicPeriodRings §5.2).
-The ring `B_max^{G_K}` contains `ι(B_cris^{G_K}) = K_0` (PadicPeriodRings §§7.1–7.2), and `φ` maps it injectively and
-`σ`-semilinearly into `ι(B_cris^{G_K}) = K_0`, so it is `K_0`.
+The identity `B_max^{G_K} = ι(B_cris^{G_K}) = K_0` is the trivial-representation case of the
+invariant-period comparison in PadicPeriodRings §7.2.
 
 (a) `p` is a non-zero-divisor on `A_max`, which is `p`-adically complete; the maps `A_max → B⁺ → B_max` and
 `B⁺ → B_dR⁺` are injective, and `A_max`, `B⁺`, `B_max`, `B_dR⁺` are domains of characteristic `0`. A ring map
@@ -1053,11 +1053,11 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.2; ArithmeticG
 *Origin:* (a): a consequence of 2.5 (a), that is, of the identity `Frac(B_cris)^{G_L} = L_0` of PadicPeriodRings §§7.1–7.2
 carried to `B_max` (PadicPeriodRings §§5.2–5.3), for invariants along a filter. (b): adapted from Fontaine, *Représentations
 p-adiques semi-stables* (1994), and Brinon–Conrad (2009), on regular period rings: here for `B_max`, along a filter and
-for arbitrary modules, deduced from (a). (c)–(g): adapted from Caruso, *An introduction to p-adic period rings* (2019;
-arXiv:1908.08424v1), Theorem 4.3.6 for `μ = 1`, where `B_1 = B_max`, and the paragraph following it, which give (d) and
-the bijection of (c) for crystalline `V`: here admissibility for `B_max` in the sense of 3.1 compared with Fontaine's
-crystalline representations, defined with `B_cris` (PadicPeriodRings §7.3), with the invariants compared for every
-`V`, groups over `G_p` and automatic continuity. (h): this roadmap's own formulation: `D_pcris(T)` compared with
+for arbitrary modules, deduced from (a). Clauses (c) and (d) use PadicPeriodRings §§7.2–7.3 for
+the invariant-period comparison and the maximal-period criterion. The corresponding comparison for
+crystalline representations is in Caruso, *An introduction to p-adic period rings* (2019;
+arXiv:1908.08424v1), Theorem 4.3.6 for `μ = 1` and the paragraph following it. Clauses (e)–(g) treat
+near-`1` invariants, groups over `G_p` and automatic continuity. Clause (h) compares `D_pcris(T)` with
 `D_pst(V)` (NoncommutativeAndEquivariantIwasawa §F.6.4).
 
 *Method of the formal proof:* for (a), 2.5 (a) applied to each coordinate of `w` against `b` shows that `b` divides it,
@@ -1069,17 +1069,10 @@ into an expression of the element over `B_max`. Admissibility then gives all of 
 *Proof route:* (a) is 2.5 (a) applied to each coordinate of `w` against `b`, as in the method: `F`-almost all `g` form a
 set containing every `g` near `1`.
 
-For (c)–(g): since `B_max` is a `ℚ_p`-algebra, `B_max ⊗ T = B_max ⊗_{ℚ_p} V`. As `V` is free over `ℚ_p`, `ι ⊗ 1` and
-`φ ⊗ 1` are injective (1.3, 1.5 (e)), and both commute with `G_K`; so `ι ⊗ 1` embeds `D_cris(V)` in `D_max(V)`, and
-`φ ⊗ 1` maps `D_max(V)` into `(ι ⊗ 1)(D_cris(V))` (1.5 (e)), `σ`-semilinearly over `K_0`. As `σ` is bijective, `φ ⊗ 1`
-carries `K_0`-independent families to `K_0`-independent families, so
-`dim_{K_0} D_max(V) ≤ dim_{K_0} D_cris(V) ≤ dim V` (PadicPeriodRings §7.2), and the embedding is onto. For the
-injectivity in (c), apply `φ ⊗ 1` to a finite relation among `K_0`-independent invariant periods.
-The transformed periods belong to `D_cris(V)` and remain `K_0`-independent by injective
-`σ`-semilinearity. The transformed coefficients belong to `B_cris`, so PadicPeriodRings §7.2
-forces them to vanish. Injectivity of `φ` on `B_max` gives the original assertion. In (d) use
-the coefficient-independent comparison of 3.1 (a); the dimension formulation on finite-dimensional
-continuous `ℚ_p`-representations is the supplied corollary of PadicPeriodRings §7.3. In (e), an element fixed by `g` for `g` near `1` is fixed by
+For (c), identify `B_max ⊗ T` with `B_max ⊗_{ℚ_p} V` by rationalizing `T`. Use the comparison of
+crystalline and maximal invariant periods and injectivity of the maximal comparison map from
+PadicPeriodRings §7.2. For (d), use 3.1 (a) and the dimension corollary of PadicPeriodRings §7.3.
+In (e), an element fixed by `g` for `g` near `1` is fixed by
 an open subgroup of `G_K`, which contains some `G_L`; and when fixed elements span, finitely many of them do, all
 fixed by one `G_L`. Statement (f) is 3.2 (c) for `ψ = j : Γ → G_{K_Γ}`, the image of the filter "near `1`" of `Γ`
 being the filter "near `1`" of `G_{K_Γ}`; the statements on `HT_γ`, `D_pcris` and `β_{s,m}` follow from the
@@ -1116,8 +1109,8 @@ holds for arbitrary modules and filters, as 3.6 and 3.7 need (3.7 for 4.4 (c)), 
 method.
 
 In (c)–(h), `V` is a continuous representation of `G_K`, with a commuting action of `R`, and `T` either `V` or a
-lattice in `V` (Conventions); `D_cris(V) = (B_cris ⊗_{ℚ_p} V)^{G_K}` is Fontaine's functor (PadicPeriodRings §6.1)
-and `D_max(V) = (B_max ⊗_{ℚ_p} V)^{G_K}`.
+lattice in `V` (Conventions). Use the crystalline invariant module `D_cris(V)` of PadicPeriodRings §6.1
+and the maximal invariant module `D_max(V)` of PadicPeriodRings §7.2.
 
 (c) (*the invariants*) `Fix_{{Γ}}(B_max ⊗ T) = D_max(V)`, and `ι ⊗ 1` maps `D_cris(V)` bijectively onto `D_max(V)`,
 compatibly with `φ ⊗ 1`, with the structures of `K_0`-vector space and of `R`-module, and with the comparison maps to
@@ -2361,7 +2354,8 @@ of PadicPeriodRings §7.4; each implies the other. The first statement of 1.5 (c
 with `B_cris` (PadicPeriodRings §7.3), with the invariants compared for every `V`, filters, groups over `G_p`,
 automatic continuity and coefficients in `ℚ̄_p`.
 
-*Proof route:* (a)–(e) are 3.5 (c)–(g), (f) is 3.1 (b), and (g) uses PadicPeriodRings §7.3 for
+*Proof route:* (a) uses the invariant-period comparison of PadicPeriodRings §7.2 via 3.5 (c).
+Clauses (b)–(e) are 3.5 (d)–(g), (f) is 3.1 (b), and (g) uses PadicPeriodRings §7.3 for
 the maximal-period criterion and 3.1 (a) for the potential criterion.
 
 In (a)–(c), `V` is a continuous representation of `G_K`, with a commuting action of `R`, and `T` either `V` or a
@@ -2410,7 +2404,7 @@ PadicPeriodRings §7.3 is an isomorphism if and only if `MaxAdmissible` holds. I
 field `E ⊇ ℚ_p` acting through commuting scalars, `E/ℚ_p` not necessarily finite, then `V` is potentially
 crystalline if and only if `PotentiallyMaxAdmissible` holds.
 
-*Needs:* 3.1, 3.5; PadicPeriodRings §§7.2–7.3 (injectivity and the maximal-period criterion for crystallinity).
+*Needs:* 3.1, 3.5; PadicPeriodRings §§7.2–7.3 (invariant-period comparison and maximal-period criterion for crystallinity).
 
 ### 7.3 Hodge–Tate jumps
 
