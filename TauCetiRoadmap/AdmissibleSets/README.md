@@ -1334,8 +1334,8 @@ Outside this roadmap:
   §9.6 (comparison of rank conventions). Notations, `O^Y`, `H^Y_a` and `HYP(Y)` are stated there
   for an oracle; the supremum form of `ω₁^Y` and Kleene normal form relative to a real are targets
   of §3.1 here.
-- The prototype carries stand-ins `omega1CKRel`, `omega1CK`, `IsSigma11`, `IsDelta11` with these
-  meanings; HigherRecursionTheory's declarations replace them.
+- `Suggested.lean` defines `omega1CKRel`, `omega1CK`, `IsSigma11`, `IsDelta11` with these
+  meanings, since it cannot import HigherRecursionTheory.
 
 ### From InfinitaryModelExistence
 
