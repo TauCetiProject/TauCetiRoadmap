@@ -405,10 +405,10 @@ records it at that subset. The same three equalities then show that the left sid
 - For Austin's red-pair hypergraph, the triples on the even vertices are conditionally
   independent given the enrichment. They are even conditionally deterministic: the pair entry at
   `{a, b}` is constantly `1` exactly when `{a, b}` is red, almost surely.
-- Mutual independence is the content. Let a fair bit `B` be copied on all top sets, with
-  trivial lower colours. Conditional independence fails for the variant conditioning only on the
-  colours of the lower levels on the even vertices. If the lower levels also carried `B`, they
-  would determine it and the variant would hold.
+- The reservoir is needed. Let a fair bit `B` be copied on all top sets, with trivial lower
+  colours. Conditional independence fails for the variant conditioning only on the colours of
+  the lower levels on the even vertices: already two copies of `B` are dependent given them. If
+  the lower levels also carried `B`, they would determine it and the variant would hold.
 
 ### 2.4 Rank reduction
 
