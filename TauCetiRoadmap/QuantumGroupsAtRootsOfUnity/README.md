@@ -67,11 +67,13 @@ its integral form `U_A`, PBW bases, braid automorphisms and Weyl lattices. The c
 vocabulary, pivotal and spherical structures, traces and the fusion-category hypotheses, comes from
 PivotalSpherical, and the quotient machinery, tensor ideals and monoidal quotients, from
 TemperleyLieb Layer 7. The crystal and global bases behind the canonical bases of Layer 5, with
-Saito's PBW theorem, come from KacMoody, Part II. ReductiveGroups supplies the hyperalgebra, the
-identification of its modules with representations of `G`, and the classical highest-weight
-theory used at `q = ±1`. Tau Ceti's root-system library supplies the affine Weyl group and its
-alcoves, and its Lie-theory library the Weyl character and dimension formulas. Specific examples
-of the fusion categories are not computed here.
+Saito's PBW theorem, come from KacMoody, Part II, as do Lusztig's quasi-R-matrix over `ℚ(v)`, the
+bar involution of the modified form, based modules and the canonical bases of tensor products of
+the modules `V(λ)`, which Layers 2, 5 and 6 consume in finite type. ReductiveGroups supplies the
+hyperalgebra, the identification of its modules with representations of `G`, and the classical
+highest-weight theory used at `q = ±1`. Tau Ceti's root-system library supplies the affine Weyl
+group and its alcoves, and its Lie-theory library the Weyl character and dimension formulas.
+Specific examples of the fusion categories are not computed here.
 
 Layer 0 is alcove combinatorics. Layers 1 and 2 build the module category with its braiding and
 twist over any field, for every root datum, with the change of datum in 1.7. Layer 3 treats generic `q`. Layers 4 to 6 prove that tensor products of Weyl
@@ -95,20 +97,25 @@ The work is sequenced in three milestones.
 - **Milestone A (semisimple rank one, no canonical bases):** Layers 0–4 with 1.7, then Layers
   7–10, for the data `SL₂`, `PGL₂` and `GL₂`.
   This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only, with 5.3's sign
-  comparison and 1.8 (from ReductiveGroups §10A.2) for `q = ±1`. In rank one, 7.1 is a direct
+  comparison and 1.8 (from ReductiveGroups §10A.2) for `q = ±1`, and KacMoodyPartII §7.5 for the
+  quasi-R-matrix of 2.1, which uses no crystal bases. In rank one, 7.1 is a direct
   computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.4–10.7 then need only
   10.2, 10.3, 1.8 and TemperleyLieb's evaluation functors (its §§8.4–8.6).
 - **Milestone B (type `A`, no canonical bases):** the same route for `SL_n`, `GL_n` and, through
   1.7, `PGL_n` and the intermediate forms, with 4.1's reduction to generators of `X⁺`.
 - **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
-  the canonical basis and its compatibility with Weyl lattices from KacMoody, Part II, so its own
-  work is the integral and modified forms of `ψ`, the relation of `Θ` with `ψ`, the comparison of
-  Lusztig's form with `p`, and the transport of `𝐁` to `U⁺`. Within Layer 6 the long pole is the
-  filtration theorem (6.3), and within Layer 7 Kempf vanishing (7.1).
+  the canonical basis and its compatibility with Weyl lattices from KacMoody, Part II, and Layers
+  5 and 6 take `ψ` on `U̇_A` and `V_A(λ)`, the relation of `Θ` with `ψ`, based modules and the
+  based modules `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` from its Layer 7, so their own work is `ψ` on `U_A` and
+  `U_A^±`, the comparison of Lusztig's form with `p`, the transport of `𝐁` to `U⁺`, the based
+  tensor product of two finite-dimensional based modules, the filtration theorem and base change.
+  Within Layer 6 the long pole is the filtration theorem (6.3), and within Layer 7 Kempf vanishing
+  (7.1).
 
-Layers 5–6 depend only on QuantumEnvelopingAlgebras Layers 1–4 and 5.3, KacMoody, Part II 0.1,
-5.2, 5.4 and 6.3–6.4, and Layers 1–3 here, so they can proceed in parallel with Layers 7–9.
-Layer 7 depends on Layers 0–3 and KacMoody, Part II 2.2, 3.2, 5.5 and 6.3–6.4, not on Layers 4–6. The general theorem 9.1 depends only on PivotalSpherical and
+Layers 5–6 depend only on Layers 1–3 here, QuantumEnvelopingAlgebras Layers 1–4 and 5.3, and
+KacMoodyPartII §§0.1, 1.3, 5.2, 5.4, 6.3–6.4, 7.3–7.5 and 7.8, so they can proceed in parallel with
+Layers 7–9. Layer 7 depends on Layers 0–3 and KacMoodyPartII §§2.2, 3.2, 5.5 and 6.3–6.4, not on
+Layers 4–6. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
 
 `Suggested.lean` suggests Lean forms for some targets. It models one simple factor with an
@@ -208,7 +215,7 @@ object of `Rep(SL₂)` is isomorphic to the binary forms of exactly one degree.
   - `Θ = Σ_(ν ∈ Q⁺) Θ_ν`, with `Θ_ν ∈ U_A^-_(−ν) ⊗ U_A^+_ν`, is applied first.
   - `D` multiplies `M_μ ⊗ N_ν` by `q^((μ, ν))`, and `τ` is the flip.
   - Normalization: `Θ₀ = 1 ⊗ 1` and `Θ_(αᵢ) = (qᵢ − qᵢ⁻¹) Fᵢ ⊗ Eᵢ`. This `Θ` is the inverse of
-    Lusztig's quasi-R-matrix (5.1).
+    Lusztig's quasi-R-matrix of KacMoodyPartII §7.5 (2.1, 5.1).
   - Checks: `c(v_λ ⊗ v_μ) = q^((λ, μ)) v_μ ⊗ v_λ`. For `SL₂`, `c` on `V(ω) ⊗ V(ω)` has eigenvalue
     `s` on the three-dimensional summand and `−s⁻³` on the one-dimensional summand.
 - **Twist and signs.** The twist `θ` acts on `Δ(λ)` by `q^((λ, λ+2ρ))`. `ε(w) = det w` on the
@@ -533,8 +540,13 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 
 ### 2.1 The quasi-R-matrix `Θ`
 
-- Existence and uniqueness over `ℚ(v)` with `Θ₀ = 1 ⊗ 1`, characterized by `U`-linearity of
-  `τ ∘ D ∘ Θ` on weight modules (Lusztig 1993, Theorem 4.1.2, for the inverse, see 5.1).
+- Existence and uniqueness over `ℚ(v)`: `Θ = (ψ ⊗ ψ)(Θ^L)` for Lusztig's quasi-R-matrix `Θ^L`
+  (`Θ^L_(αᵢ) = −(vᵢ − vᵢ⁻¹) Fᵢ ⊗ Eᵢ`), so `Θ` is the unique family `Θ_ν ∈ U⁻_(−ν) ⊗ U⁺_ν` with
+  `Θ₀ = 1 ⊗ 1` and `Θ Δ(u) = Δ̄(u) Θ`, where `Δ̄ = (ψ ⊗ ψ) ∘ Δ ∘ ψ`, and `Θ⁻¹ = Θ^L`. Owned by
+  KacMoodyPartII §7.5.
+- `τ ∘ D ∘ Θ` is `U`-linear on weight modules. Route: `D Δ̄(u) D⁻¹ = τ Δ(u) τ` on the generators
+  (`D(Eᵢ ⊗ 1)D⁻¹ = Eᵢ ⊗ Kᵢ` and `D(Kᵢ⁻¹ ⊗ Eᵢ)D⁻¹ = 1 ⊗ Eᵢ`, and similarly for `Fᵢ`), together
+  with the intertwining identity of the previous item.
 - Integrality: `Θ_ν ∈ U_A^- ⊗_A U_A^+`. Route: the product formula of `Θ` over a convex order of
   the positive roots, with the root vectors of QuantumEnvelopingAlgebras 2.2, whose rank-one
   factors are `Σ_n c_n F_β^(n) ⊗ E_β^(n)` with each `c_n` a unit of `A` times
@@ -544,7 +556,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 - The linearity and hexagon identities hold in `U̇_A^(⊗2)` and `U̇_A^(⊗3)`, so they specialize to
   every `k`.
 
-*Needs:* QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3.
+*Needs:* QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
 
 ### 2.2 The braiding
 
@@ -581,8 +593,8 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 
 ### Dependencies
 
-Layer 1; QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; QuantumGroups 8.5; Tau Ceti's pivotal,
-spherical and balanced categories (supplier contracts).
+Layer 1; QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
+QuantumGroups 8.5; Tau Ceti's pivotal, spherical and balanced categories (supplier contracts).
 
 ## Layer 3: the semisimple case `ℓ = ∞` (`q` not a root of unity, or `q = ±1` in characteristic `0`)
 
@@ -604,7 +616,7 @@ translates them to `Rep_q(G)` and adds the statements that need the braiding.
   modules of `G`, equal to `L(λ)` by characteristic-zero complete reducibility (ReductiveGroups
   §10B, with its Layer 6). At `q = −1` apply 1.6.
 
-*Needs:* 1.3, 1.4, 1.6, 1.8; KacMoody, Part II 1.2; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
+*Needs:* 1.3, 1.4, 1.6, 1.8; KacMoodyPartII §1.2; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
 §10B.
 
 **Checks.**
@@ -620,7 +632,7 @@ Every object of `Rep_q(G)` is a finite direct sum of `Δ(λ)`'s, and `Rep_q(G)` 
 `IsFiniteSemisimpleCategory` with `SimpleClasses ≃ X⁺`: KacMoody, Part II 1.3 (and 1.5 for the
 signed modules), through 3.1; at `q = ±1` in characteristic `0`, the linear reductivity of `G`
 (ReductiveGroups Layer 6) through 1.8 and 1.6. In particular every object is tilting, so
-`Tilt_q(G) = Rep_q(G)`. *Needs:* 3.1, 1.6, 1.8; KacMoody, Part II 1.3, 1.5; ReductiveGroups Layer 6;
+`Tilt_q(G) = Rep_q(G)`. *Needs:* 3.1, 1.6, 1.8; KacMoodyPartII §§1.3, 1.5; ReductiveGroups Layer 6;
 Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`.
 
 ### 3.3 Tensor multiplicities
@@ -645,7 +657,7 @@ functor.
 
 ### Dependencies
 
-Layers 1 and 2; KacMoody, Part II 1.2, 1.3, 1.5; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
+Layers 1 and 2; KacMoodyPartII §§1.2, 1.3, 1.5; QuantumEnvelopingAlgebras 3.2; ReductiveGroups
 Layer 6 and §10B; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, the Racah–Speiser formula.
 
 ## Layer 4: Weyl filtrations of tensor products, elementary part (any field, any `q`)
@@ -724,13 +736,14 @@ Layer 1.
 
 The canonical basis, its PBW characterization and its compatibility with Weyl lattices come from
 KacMoody, Part II, together with Lusztig's bar involution `ψ` and the involutions `ψ_λ`; Lusztig's
-form comes from QuantumEnvelopingAlgebras 1.0. This layer adds what Layer 6 needs on top: `ψ` on
-the integral and modified forms, the relation of `Θ` with `ψ`, the comparison of Lusztig's form with QuantumEnvelopingAlgebras' pairing
-`p`, and the transport of `𝐁` to `U⁺`. The output is exactly the input of Lusztig's based-module
-theorem, which is the route of Paradowski (1994,
-Theorem 3.3) and Kaneda (1998, Corollary 1.9) to good filtrations, as cited by
-Andersen–Stroppel–Tubbenhauer (supplementary notes, Claim 3.10.1). The involution on tensor
-products is built from Layer 2's `Θ`.
+form comes from QuantumEnvelopingAlgebras 1.0; `ψ` on `U̇_A` and on `V_A(λ)` and the relation of
+`Θ` with `ψ` are the finite-type cases of KacMoody, Part II's Layer 7, recorded in 5.1. This layer
+adds what Layer 6 needs on top: `ψ` on `U_A` and `U_A^±`, the comparison of Lusztig's form with
+QuantumEnvelopingAlgebras' pairing `p`, and the transport of `𝐁` to `U⁺`. The output is exactly
+the input of Lusztig's based-module theorem, which is the route of Paradowski (1994, Theorem 3.3)
+and Kaneda (1998, Corollary 1.9) to good filtrations, as cited by Andersen–Stroppel–Tubbenhauer
+(supplementary notes, Claim 3.10.1). The involution on tensor products is built from Layer 2's
+`Θ`.
 
 In the sources, Saito's PBW theorem for non-simply-laced types (5.3) uses Kashiwara's crystal
 lattice `L(∞)`, and Lusztig 1993 proves the compatibility of the canonical basis with Weyl
@@ -743,15 +756,22 @@ supplier contracts.
 ### 5.1 The bar involution and `Θ`
 
 `ψ` is Lusztig's ring involution of `U` with `v ↦ v⁻¹`, `Eᵢ ↦ Eᵢ`, `Fᵢ ↦ Fᵢ`, `K_y ↦ K_(−y)`
-(KacMoody, Part II 0.1), and `ψ_λ(u v_λ) = ψ(u) v_λ` its involution of `V(λ)` (KacMoody, Part II
-5.2). This roadmap's own targets:
+(KacMoodyPartII §0.1), and `ψ_λ(u v_λ) = ψ(u) v_λ` its involution of `V(λ)` (KacMoodyPartII
+§5.2). This roadmap's own target:
 
-- `ψ` preserves `U_A`, `U_A^±` and `U̇_A` (with `1_λ ↦ 1_λ`), and `ψ_λ` preserves `V_A(λ)`.
+- `ψ` preserves `U_A` and `U_A^±`.
+
+The rest of this section is the finite-type case of KacMoodyPartII Layer 7:
+
+- `ψ` preserves `U̇_A`, with `ψ(u1_λ) = ψ(u)1_λ`. Owned by KacMoodyPartII §7.3.
+- `ψ_λ` preserves `V_A(λ)`: `V(λ)` with the basis `{G⁻_λ(b)}` is a based module over `ℤ` with
+  `M_A = V_A(λ)` and `ψ_M = ψ_λ`, and `ψ_M` preserves `M_A`. Owned by KacMoodyPartII §§7.4, 7.8.
 - `Θ` satisfies `Θ · (ψ ⊗ ψ)(Θ) = 1` and `Θ Δ(u) = Δ̄(u) Θ`, where `Δ̄ = (ψ ⊗ ψ) ∘ Δ ∘ ψ`. So
   `Θ⁻¹ = (ψ ⊗ ψ)(Θ)` is Lusztig's quasi-R-matrix, which satisfies `Δ(u) Θ⁻¹ = Θ⁻¹ Δ̄(u)` (Lusztig
-  1993, Theorem 4.1.2 and Corollary 4.1.3; his `Θ_(αᵢ) = −(vᵢ − vᵢ⁻¹) Fᵢ ⊗ Eᵢ`).
+  1993, Theorem 4.1.2 and Corollary 4.1.3; his `Θ_(αᵢ) = −(vᵢ − vᵢ⁻¹) Fᵢ ⊗ Eᵢ`). Owned by
+  KacMoodyPartII §7.5, through `Θ = (ψ ⊗ ψ)(Θ^L)` (2.1).
 
-*Needs:* 2.1; KacMoody, Part II 0.1, 5.2; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3.
+*Needs:* 2.1; KacMoodyPartII §§0.1, 5.2, 7.3, 7.4, 7.5, 7.8; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3.
 
 **Checks.**
 
@@ -770,7 +790,7 @@ target is the comparison:
   for the Chevalley anti-involution `τ` (`Fᵢ ↦ Eᵢ`, reversing products) and `y, y' ∈ U^-_(−ν)`,
   `p(τ(y), y') = v^(−(ν,ν)/2) · (y, y')`, where `(ν, ν)/2 ∈ ℤ`.
 
-*Needs:* KacMoody, Part II 5.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4.
+*Needs:* KacMoodyPartII §5.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4.
 
 **Checks.**
 
@@ -790,7 +810,7 @@ applying `ψ`.
 Both are KacMoody, Part II's contract (P) (its 6.3), Saito's theorem in all finite types. With
 the unbarred `Tᵢ` of QuantumEnvelopingAlgebras the same holds for `ℤ[v]` and `v → 0`, but not for
 `ℤ[v⁻¹]`. In simply-laced types there is also the algebraic route of Lusztig 1990 (JAMS 3),
-§§2–3, and Lusztig 1993, Chapter 42 (the ADE case). *Needs:* 5.1, 5.2; KacMoody, Part II 6.3;
+§§2–3, and Lusztig 1993, Chapter 42 (the ADE case). *Needs:* 5.1, 5.2; KacMoodyPartII §6.3;
 QuantumEnvelopingAlgebras 2.2, 3.2.
 
 **Checks.**
@@ -808,7 +828,7 @@ QuantumEnvelopingAlgebras 2.2, 3.2.
 - Characterization: `𝐁 ∪ −𝐁 = {x ∈ U_A^- : ψ x = x, (x, x) ∈ 1 + v⁻¹ℤ[[v⁻¹]]}` (contract (G1)).
 - The same holds for `U^+` through the Chevalley involution.
 
-*Needs:* 5.3; KacMoody, Part II 6.3.
+*Needs:* 5.3; KacMoodyPartII §6.3.
 
 ### 5.5 Compatibility with Weyl lattices
 
@@ -820,12 +840,12 @@ For `λ ∈ X⁺` put `𝐁(λ) := {b ∈ 𝐁 : b v_λ ≠ 0}`. Then:
 
 This is KacMoody, Part II's contract (W) (its 6.3 and 6.4), through the global basis. The
 geometric proof is Lusztig 1993, Chapter 14 (the signed basis of `f`), with Chapters 16–19.
-*Needs:* 5.4; KacMoody, Part II 6.3, 6.4; QuantumEnvelopingAlgebras 4.1.
+*Needs:* 5.4; KacMoodyPartII §§6.3, 6.4; QuantumEnvelopingAlgebras 4.1.
 
 ### Dependencies
 
-Layer 2; KacMoody, Part II 0.1, 5.2, 5.4, 6.3, 6.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4,
-2.1–2.2, 3.1–3.2, 4.1, 5.3.
+Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4, 6.3, 6.4, 7.3–7.5, 7.8; QuantumEnvelopingAlgebras 1.0,
+1.3, 1.4, 2.1–2.2, 3.1–3.2, 4.1, 5.3.
 
 ## Layer 6: based modules and Weyl filtrations, integrally (all types)
 
@@ -837,25 +857,28 @@ cited statements, not against Lusztig 1993 itself: Bao–Wang 2016 (§2, with Th
 and Remark 2.10 listing 27.1.1–27.1.8 and 27.2.1–27.2.2 as finite-type results), Bao–Song (§2) and
 Lan (§2), all in arXiv numbering.
 
+Based modules, `V(λ)` as a based module and the canonical bases of `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` are
+KacMoody, Part II's (its Layer 7, for every symmetrizable datum, over `ℤ` in finite type); 6.1 and
+the last item of 6.2 record the finite-type cases used here. This layer's own targets are the
+integrality of the involution of a tensor product of two finite-dimensional based modules and
+their based tensor product (6.2), the filtration theorem (6.3) and base change (6.4).
+
 ### 6.1 Based modules
 
-(Lusztig 1993, 27.1.2, conditions (a)–(d), restated as Lan, §2, conditions (1)–(4).) A based module is a
-finite-dimensional type-1 `U`-module `M` with a `ℚ(v)`-basis `B` such that:
-
-- `B ∩ M_μ` is a basis of `M_μ` for every weight `μ`;
-- the `A`-span `M_A` of `B` is stable under `U̇_A`;
-- the antilinear involution `ψ_M` of `M` fixing every `b ∈ B` satisfies `ψ_M(u m) = ψ(u) ψ_M(m)`;
-- the `(ℚ[[v⁻¹]] ∩ ℚ(v))`-span of `B` and the image of `B` in it modulo `v⁻¹` form a basis at `∞`
-  of `M` (KacMoody, Part II's crystal lattices).
-
-A morphism of based modules `(M, B) → (M', B')` (27.1.3) is a `U`-linear map `f` with
-`f(B) ⊆ B' ∪ {0}` such that `B ∩ ker f` is a basis of `ker f`. Target:
+(Lusztig 1993, 27.1.2, conditions (a)–(d), restated as Lan, §2, conditions (1)–(4).) In this
+layer a based module is a finite-dimensional based module over `ℤ` in the sense of KacMoodyPartII
+§7.4: a finite-dimensional type-1 `U`-module `M` with a `ℚ(v)`-basis `B` of weight vectors whose
+`A`-span `M_A` is stable under `U̇_A`, whose antilinear map `ψ_M` fixing every `b ∈ B` satisfies
+`ψ_M(u m) = ψ(u) ψ_M(m)`, and whose `(ℚ[[v⁻¹]] ∩ ℚ(v))`-span, with the classes of `B` modulo
+`v⁻¹`, is a basis at `v = ∞` for Lusztig's operators. Morphisms are those of KacMoodyPartII §7.4
+(27.1.3): `U`-linear maps `f` with `f(B) ⊆ B' ∪ {0}` such that `B ∩ ker f` is a basis of
+`ker f`. Owned by KacMoodyPartII §7.4.
 
 - `(V(λ), 𝐁(λ)v_λ)` is a based module, with `M_A = V_A(λ)` and `ψ_M = ψ_λ` (Bao–Wang 2016, §2,
-  "a basic example"): this is 5.5 together with KacMoody, Part II's contract (W) and its crystal
-  lattice `L(λ)`.
+  "a basic example"). Owned by KacMoodyPartII §7.8; its basis `{G⁻_λ(b)}` is `𝐁(λ)v_λ`, the
+  nonzero `G(b')⁻v_λ` (KacMoodyPartII §7.1, and 5.4 for `𝐁 = {G(b')⁻}`).
 
-*Needs:* 5.5; KacMoody, Part II 5.2, 6.3, 6.4; QuantumEnvelopingAlgebras 5.3.
+*Needs:* KacMoodyPartII §§7.4, 7.8.
 
 ### 6.2 Tensor products of based modules
 
@@ -864,17 +887,18 @@ A morphism of based modules `(M, B) → (M', B')` (27.1.3) is a `U`-linear map `
 Bao–Wang 2016, Theorem 2.7 and the paragraph before Theorem 2.9.)
 For based modules `(M, B)` and `(M', B')`:
 
-- `ψ := Θ⁻¹ ∘ (ψ_M ⊗ ψ_(M'))`, with `Θ⁻¹ = (ψ ⊗ ψ)(Θ)` Lusztig's quasi-R-matrix (5.1), is an
-  antilinear involution of `M ⊗ M'` with `ψ(u m) = ψ(u) ψ(m)`. It preserves `M_A ⊗_A M'_A`,
-  because `Θ` is integral (2.1).
+- `ψ := Θ⁻¹ ∘ (ψ_M ⊗ ψ_(M'))`, with `Θ⁻¹ = (ψ ⊗ ψ)(Θ)` Lusztig's quasi-R-matrix (5.1), is the
+  antilinear involution `Ψ` of `M ⊗ M'` with `ψ(u m) = ψ(u) ψ(m)` of KacMoodyPartII §7.5, which
+  owns it. It preserves `M_A ⊗_A M'_A`, because `Θ` is integral (2.1).
 - For each `(b, b') ∈ B × B'` there is a unique `ψ`-invariant
   `b ◇ b' ∈ b ⊗ b' + Σ v⁻¹ℤ[v⁻¹] · (b₁ ⊗ b₁')`, the sum over pairs below `(b, b')` in Lusztig's
   partial order (27.3.1).
 - `B ◇ B'` is an `A`-basis of `M_A ⊗_A M'_A`, and `(M ⊗ M', B ◇ B')` is a based module (27.3.2).
-- Hence, by induction (27.3.6), for `λ₁, …, λ_r ∈ X⁺` the module `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` is a based
-  module whose `A`-form is `V_A(λ₁) ⊗_A ⋯ ⊗_A V_A(λ_r)`.
+- For `λ₁, …, λ_r ∈ X⁺` the module `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` is a based module whose `A`-form is
+  `V_A(λ₁) ⊗_A ⋯ ⊗_A V_A(λ_r)` (27.3.6), its basis being the canonical basis
+  `{b₁ ◇ ⋯ ◇ b_r}`. Owned by KacMoodyPartII §7.8 (its `T^λ` with no factor `^ωV(λ_j)`).
 
-*Needs:* 6.1, 5.1, 2.1.
+*Needs:* 6.1, 5.1, 2.1; KacMoodyPartII §§7.5, 7.8.
 
 ### 6.3 The filtration theorem
 
@@ -900,7 +924,7 @@ Part II's contract (C).
 - Lusztig's proof of 27.1.8 passes through the canonical basis of `U̇` (Lusztig 1993, Chapters
   25–26) and its compatibility with `^ωΛ_λ ⊗ Λ_μ`. These are part of this target.
 
-*Needs:* 6.1, 6.2, 5.5; KacMoody, Part II 1.3; QuantumEnvelopingAlgebras 5.3.
+*Needs:* 6.1, 6.2, 5.5; KacMoodyPartII §1.3; QuantumEnvelopingAlgebras 5.3.
 
 ### 6.4 Base change: every ring, every field and every `q`
 
@@ -909,8 +933,8 @@ Let `R` be a commutative `A`-algebra, for instance a field `k` with `v ↦ q` fo
 - For every based module `(M, B)`, `R ⊗_A M_A` is a unital `R U̇`-module with a filtration by
   `R`-direct summands whose subquotients are `R ⊗_A V_A(λ_j)^⊕n_(λ_j)`, by 6.3 (a filtration by
   `A`-direct summands stays one after `R ⊗_A −`).
-- For `R = k` and `M = V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` (6.2), `R ⊗_A V_A(λ_j) = Δ(λ_j)` (1.3), so
-  `Δ(λ₁) ⊗ ⋯ ⊗ Δ(λ_r)` has a Weyl filtration whose multiplicities are the generic ones. For
+- For `R = k` and `M = V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` (the last item of 6.2), `R ⊗_A V_A(λ_j) = Δ(λ_j)`
+  (1.3), so `Δ(λ₁) ⊗ ⋯ ⊗ Δ(λ_r)` has a Weyl filtration whose multiplicities are the generic ones. For
   `r = 2` they are the `N_(λμ)^ν` of 3.3: this is Layer 4's target in all types (Paradowski 1994,
   Theorem 3.3; Kaneda 1998, Corollary 1.9; as cited by Andersen–Stroppel–Tubbenhauer,
   supplementary notes, Claim 3.10.1). Dually, by 1.4, `∇(λ) ⊗ ∇(μ)` has a dual Weyl
@@ -928,7 +952,7 @@ Let `R` be a commutative `A`-algebra, for instance a field `k` with `v ↦ q` fo
 
 ### Dependencies
 
-Layers 1, 2, 3 and 5; KacMoody, Part II 1.3, 5.2, 6.3, 6.4; QuantumEnvelopingAlgebras 4.2, 5.3.
+Layers 1, 2, 3 and 5; KacMoodyPartII §§1.3, 7.4, 7.5, 7.8; QuantumEnvelopingAlgebras 4.2, 5.3.
 
 ## Layer 7: linkage (any field, `ℓ` finite)
 
@@ -1008,7 +1032,7 @@ Hodge–Karuppuchamy–Scott, §2.5, arXiv numbering). Write `H^i_q(λ)` for
   flag variety of `G`, and Kempf vanishing is SchubertGeometry S5.5–S5.6, with S3.2 identifying the sections with the `∇(λ)` of ReductiveGroups §10B. At
   `q = −1` the sign comparison of 1.6 extends to `B_k` (`Ψ` fixes every `1_λ`).
 
-*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoody, Part II 2.2, 3.2, 5.5, 6.3, 6.4;
+*Needs:* 1.1, 1.3, 1.4, 1.6, 1.7, 1.8; KacMoodyPartII §§2.2, 3.2, 5.5, 6.3, 6.4;
 QuantumEnvelopingAlgebras 3.2, 5.3; ReductiveGroups §10B; SchubertGeometry S3.2, S5.5–S5.6;
 Mathlib `CategoryTheory.Abelian.Ext`.
 
@@ -1081,7 +1105,7 @@ the dominant `λ` with `⟨λ+ρ, β^∨⟩ ≤ ℓ_β` for every positive root 
 
 ### Dependencies
 
-Layers 0–3; KacMoody, Part II 2.2, 3.2, 5.5 and 6.3–6.4; ReductiveGroups §10B and SchubertGeometry
+Layers 0–3; KacMoodyPartII §§2.2, 3.2, 5.5, 6.3–6.4; ReductiveGroups §10B and SchubertGeometry
 S3.2, S5.5–S5.6 for 7.1 at `q = 1`.
 
 ## Layer 8: tilting modules (any field)
@@ -1675,10 +1699,10 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
 - **Owned here:** for every root datum `G` of finite type, the category `Rep_q(G)` of type-1
   modules at every `q ∈ kˣ` with its braiding and twist, the change of root datum (1.7), Weyl, dual
   Weyl and tilting modules of `Rep_q(G)` at every `q`, the translation of generic-`q` simplicity and
-  complete reducibility to `Rep_q(G)` (Layer 3), the bar involution on the integral and
-  modified forms, the relation of `Θ` with `ψ`, the comparison of Lusztig's form with `p`, the
-  transport of `𝐁` to `U⁺`, based modules, their tensor products and the integral filtration
-  theorem over `ℤ[v, v⁻¹]` with its base change to every ring (Layers 5–6), induction from the
+  complete reducibility to `Rep_q(G)` (Layer 3), the integrality of the `Θ_ν` (2.1), `ψ` on `U_A`
+  and `U_A^±`, the comparison of Lusztig's form with `p`, the transport of `𝐁` to `U⁺`, the based
+  tensor product of two finite-dimensional based modules over `ℤ[v, v⁻¹]` and the integral
+  filtration theorem with its base change to every ring (Layers 5–6), induction from the
   quantum Borel subalgebra with Kempf and Grothendieck vanishing at every `q`, together with
   Kashiwara's Demazure-module theorem over `ℤ[v, v⁻¹]` and the ampleness of `H^•_q` that the route
   to Kempf vanishing needs (7.1; KacMoody, Part II does not treat Demazure crystals), the strong
@@ -1705,6 +1729,11 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
     and global bases, and Saito's PBW theorem: KacMoody, Part II, whose contracts (C) and (S)
     Layer 3 consumes, (P), (G1), (G2) and (W) Layer 5 consumes, and whose crystals `B(λ)`, global
     bases of `V(λ)` and extremal vectors (its 2.2, 3.2, 5.5, 6.3–6.4) 7.1 consumes;
+  - Lusztig's quasi-R-matrix over `ℚ(v)` with `ΘΘ̄ = 1` and its intertwining identity, the
+    involution `Ψ` of a tensor product, `ψ` on `U̇_A` and on `V_A(λ)`, based modules and their
+    morphisms, `V(λ)` as a based module, and the canonical bases of `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` with
+    their `A`-forms: KacMoodyPartII §§7.3–7.5 and 7.7–7.8, for every symmetrizable datum (over `ℤ`
+    in finite type), which 2.1, 5.1, 6.1 and 6.2 consume in finite type;
   - pivotal, spherical and balanced categories, traces, dimensions and the fusion-category
     hypotheses: PivotalSpherical;
   - morphism ideals, monoidal ideals and monoidal quotients, and the Temperley–Lieb category:
@@ -1856,7 +1885,21 @@ In Lusztig's normalization, with Part II's `ψ`, `U⁻_A` and `v_λ`:
 - (G2), 6.3: `G(b_𝐢(c))⁻` is the unique `ψ`-invariant element of `F̄_𝐢^(c) + v⁻¹𝓛⁻`.
 - (W), 6.3 and 6.4: `{bv_λ : b ∈ 𝐁, bv_λ ≠ 0}` is an `A`-basis of `V_A(λ)`, the kernel of
   `U⁻_A → V_A(λ)` is spanned by the other elements of `𝐁`, and each `bv_λ` is `ψ_λ`-invariant.
-  With the crystal lattice `L(λ)`, this makes `(V(λ), 𝐁(λ)v_λ)` a based module (6.1).
+
+From its Layer 7, in finite type, with `𝕜 = ℤ` and with `Θ^L` for its `Θ`:
+
+- 7.1: the vectors `G⁻_λ(b)`, `b ∈ B(λ)`, which are the nonzero `G(b')⁻v_λ`, so that
+  `{G⁻_λ(b)} = 𝐁(λ)v_λ`; bases at `v = ∞` for Lusztig's operators. Used in 6.1.
+- 7.3: `ψ` on `U̇` with `ψ(u1_λ) = ψ(u)1_λ`, preserving `U̇_A`. Used in 5.1.
+- 7.4: based modules over `ℤ` and their morphisms; `ψ_M` is an involution preserving `M_A`. Used
+  in 5.1 and 6.1.
+- 7.5: Lusztig's quasi-R-matrix `Θ^L = Σ_ν Θ^L_ν`, `Θ^L_ν ∈ U⁻_(−ν) ⊗ U⁺_ν`, the unique family
+  with `Θ^L_0 = 1 ⊗ 1` and `Δ(u)Θ^L = Θ^L Δ̄(u)`, with `Θ^L_(αᵢ) = −(vᵢ − vᵢ⁻¹)Fᵢ ⊗ Eᵢ` and
+  `Θ^L Θ̄^L = Θ̄^L Θ^L = 1`; its action on tensor products of finite-dimensional modules, and the
+  involution `Ψ = Θ^L ∘ (ψ_M ⊗ ψ_(M'))` with `Ψ(um) = ψ(u)Ψ(m)`. Used in 2.1, 5.1 and 6.2.
+- 7.8: `(V(λ), {G⁻_λ(b)})` is a based module over `ℤ` with `M_A = V_A(λ)` and `ψ_M = ψ_λ`; for
+  `λ₁, …, λ_r ∈ X⁺`, `V(λ₁) ⊗ ⋯ ⊗ V(λ_r)` with its canonical basis (7.7) is a based module over
+  `ℤ` whose `A`-form is `V_A(λ₁) ⊗_A ⋯ ⊗_A V_A(λ_r)`. Used in 5.1, 6.1 and 6.2.
 
 ### From TauCetiRoadmap.ReductiveGroups
 
