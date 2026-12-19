@@ -395,24 +395,43 @@ of §1.3 and the observation in §1.4 that a lift isotopic to the identity prese
 ### 2.2 Innermost bigons and parallel lifts
 
 For a cover with `χ(S°) < 0`, transverse simple closed curves `α`, `β` in `X° ∖ B` and their
-preimages `α̃`, `β̃`, prove (Winarski, Lemmas 4.4 and 4.5):
+preimages `α̃`, `β̃`, prove (Winarski, Lemmas 4.4 and 4.5; item 2 carries hypotheses that Lemma 4.5
+omits and that the Checks show are needed):
 
 1. an innermost bigon `B̃` bounded by `α̃` and `β̃` maps injectively onto an innermost bigon
    bounded by `α` and `β` in `X°` (branch points forgotten), and contains no ramified point;
-2. if `α̃` and `β̃` are disjoint and isotopic, then `α` and `β` are isotopic in `X° ∖ B`.
+2. if the cover is fully ramified, `α` and `β` are essential in `X° ∖ B` and disjoint, and `α̃` and
+   `β̃` are isotopic, then `α` and `β` are isotopic in `X° ∖ B`.
 
 Route for 1 (Winarski's proof): the two vertices of `B̃` have opposite intersection signs, so their
 images are distinct; each edge maps injectively; `p(∂B̃)` bounds the innermost bigon `p(B̃)`;
 `B̃` is a component of `p⁻¹(p(B̃))`, so `p` restricted to it is a branched cover of degree one,
-hence unbranched. Route for 2: the projected isotopy is a homotopy in `X°` between disjoint curves,
-so they cobound an annulus `A`; one of the two sides of `α ∪ β`, say `A`, has preimage a disjoint
-union of annuli (Winarski's alternation argument on the regions of `S°` cut along `α̃ ∪ β̃`), and
-the Riemann–Hurwitz formula (TeichmullerGeometry §0.0g, applied to the restriction of `p` over
-`A`) with `χ = 0` upstairs forces `A` to contain no branch point. Use the bigon criterion of
+hence unbranched. Route for 2, which is the roadmap's own. First, under full ramification every
+component of the preimage of an essential curve is essential in `S°`. Otherwise an innermost
+inessential component of `α̃` bounds a disc `Δ ⊆ S` that meets `p⁻¹(Q)` in at most one point and
+contains no other component of `α̃`; its interior is a component of `S ∖ α̃`, so `p` maps `Δ`, with
+some degree `m`, onto the closure `Y` of a component of `X ∖ α`, a compact surface of genus `h`
+whose boundary is the one circle `α`, and each of the `r` branch points `b` in `Y` has
+`n_b ≤ m/2` preimages in `Δ`, all of them ramified. If `Δ` misses `p⁻¹(Q)`, `Y` contains no
+puncture, and the Riemann–Hurwitz formula (TeichmullerGeometry §0.0g) gives
+`1 = m(1 − 2h) − Σ_b (m − n_b) ≤ m(1 − 2h) − rm/2`, so `h = 0` and `r ≤ 1`; if `Δ` contains a point
+of `p⁻¹(Q)`, `Y` contains exactly one puncture, whose only preimage in `Δ` is that point, of
+exponent `m`, and the formula gives `0 = −2hm − Σ_b (m − n_b)`, so `h = r = 0`. Either way `α`
+bounds a disc in `X` containing at most one point of `B ∪ Q`, against its essentiality. Next, a
+component of `α̃` and an isotopic component of `β̃` are disjoint and essential, so they cobound an
+annulus in `S°` (Epstein's annulus lemma, TeichmullerGeometry §0.0d, on the compact surface
+obtained by removing open discs about the punctures). The components of `α̃ ∪ β̃` inside it are
+essential, hence core curves, so two consecutive ones, one in `α̃` and one in `β̃`, cobound an
+annulus `Ã` whose interior is a component of `S ∖ (α̃ ∪ β̃)` containing no point of `p⁻¹(Q)`. Then
+`p` maps `Ã`, with some degree `m`, onto a component `Y` of `X` cut along `α ∪ β` that contains no
+puncture and has two boundary circles, the images of those of `Ã`, one a copy of `α` and the other
+of `β`; for `Y` of genus `h` the formula gives `0 = −2hm − Σ_b (m − n_b)` over the branch points
+`b` in `Y`, each term at least `m/2`, so `h = 0` and `Y` contains no branch point: it is an annulus
+in `X° ∖ B` bounded by `α` and `β`. Use the bigon criterion of
 GeometricTopology §9.3 item 7 for the minimal-position statements on the compact surfaces obtained
 by removing open discs about the punctures and marked points.
 
-*Needs:* §0.1; GeometricTopology §9.3; TeichmullerGeometry §0.0g.
+*Needs:* §0.1; GeometricTopology §9.3; TeichmullerGeometry §0.0d; TeichmullerGeometry §0.0g.
 
 **Checks.**
 - Without full ramification, item 1 does not make `p(B̃)` free of branch points: an innermost bigon
@@ -421,6 +440,16 @@ by removing open discs about the punctures and marked points.
 - In item 2, an annulus `A` containing `r ≥ 1` branch points, every one with a ramified preimage,
   has preimage of Euler characteristic `−d r + |p⁻¹(B ∩ A)| < 0` for a restriction of degree `d`,
   since `|p⁻¹(b)| < d` for each branch point `b`; a disjoint union of annuli has `χ = 0`.
+- Item 2 needs essential curves: for the hyperelliptic cover `S_2 → S²` and the boundaries `α`, `β`
+  of disjoint small discs about two different branch points, each preimage is one circle bounding a
+  disc about a Weierstrass point, so `α̃` and `β̃` are disjoint and isotopic in `S_2`, while `α` and
+  `β` enclose different branch points and are not isotopic in `S² ∖ B`.
+- Item 2 needs full ramification: for the simple threefold cover `S_g → S²`, `g ≥ 2`, with
+  monodromy `(12), (23), (23), (12)` at four branch points and `(12)` at `2g` more, let `α` enclose
+  the first two branch points and `β` the next two. Each has a 3-cycle as monodromy, so its
+  preimage is one circle bounding the preimage of the enclosed disc, of Euler characteristic
+  `3·1 − 2 = 1`, a disc; `α̃` and `β̃` are disjoint and isotopic in `S_g`, while `α` and `β` are
+  essential and not isotopic in `S² ∖ B`.
 
 ### 2.3 Winarski's theorem and its corollaries
 
@@ -847,7 +876,7 @@ bigon criterion, item 7), §11.2.1 (smoothing of surfaces).
 
 ### From TeichmullerGeometry
 
-§0.0d (Epstein's isotopy theorems for curves and `isotopicRel_of_homotopicRel`), §0.0g (branched
+§0.0d (Epstein's isotopy theorems for curves, his annulus lemma and `isotopicRel_of_homotopicRel`), §0.0g (branched
 covers and the Riemann–Hurwitz formula), §0.5 (the trivial automorphism kernel and the centralizer
 argument), §1.1 (complex structures from almost complex structures), §5.4 (`dehn_nielsen_baer` for
 closed surfaces), §5.5 (the Alexander method on closed surfaces), §8.2 (Nielsen realization for
@@ -873,11 +902,12 @@ surface groups with `χ ≤ 0` are torsion-free).
   Margalit–Winarski, §§2, 7, 10, 11, and Ghaswala–Winarski, §1.
 - C. Maclachlan and W. J. Harvey, *On mapping-class groups and Teichmüller spaces*, Proc. London
   Math. Soc. (3) 30 (1975), 496–512. Cited through Margalit–Winarski, Theorem 2.2.
-- D. Margalit and R. R. Winarski, *The Birman–Hilden theory*, Bull. London Math. Soc. 53 (2021),
-  643–659; cited version [arXiv:1703.03448v1](https://arxiv.org/abs/1703.03448v1): Theorems 2.1–2.3
-  (§2), Proposition 3.1 (§3), §4 (hyperelliptic covers and the genus-two presentation), §6 (braid
-  groups), §7 (Magnus' question), §§9–10 (proofs), §11 (open questions, Question 11.1, the simple
-  threefold cover).
+- D. Margalit and R. R. Winarski, *Braid groups and mapping class groups: The Birman–Hilden
+  theory*, Bull. London Math. Soc. 53 (2021), 643–659; cited version
+  [arXiv:1703.03448v1](https://arxiv.org/abs/1703.03448v1), titled *The Birman–Hilden theory*:
+  Theorems 2.1–2.3 (§2), Proposition 3.1 (§3), §4 (hyperelliptic covers and the genus-two
+  presentation), §6 (braid groups), §7 (Magnus' question), §§9–10 (proofs), §11 (open questions,
+  Question 11.1, the simple threefold cover).
 - R. R. Winarski, *Symmetry, isotopy, and irregular covers*, Geom. Dedicata 177 (2015), 213–227;
   cited version [arXiv:1309.3650v1](https://arxiv.org/abs/1309.3650v1): Theorem 1.1, Proposition
   1.2, Theorem 1.3, §2.1 (definitions), §3, Propositions 4.1 and 4.2, Theorem 4.3, Lemmas 4.4 and
