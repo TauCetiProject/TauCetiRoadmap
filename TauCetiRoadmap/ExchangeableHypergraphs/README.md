@@ -87,6 +87,11 @@ mixtures.
     `S₁` and the reservoir `S₂`.
   - `KSet.join a c` is the union of an even set `a.map evenEmb` and a reservoir set
     `c.map oddEmb`.
+- **Names.**
+  - Names in code font that are declared neither in `Suggested.lean` nor by a supplier are
+    proposals: `Layered.readAlong`, `enrichAlong`, `embedUniform`, `hypergraphLanguage` and
+    `toConfiguration`.
+  - At arity three, `embedUniform` is `embedThree` of `Suggested.lean`.
 - **Locators.**
   - Austin's survey is cited by journal page.
   - Kallenberg's monograph is cited by theorem number, and by page where one is given.
@@ -297,7 +302,7 @@ Prove:
 - At level `0` the enrichment of `x` is the whole array on the reservoir, at every grade. A
   variant recording only the top colours through the reservoir loses the colours of reservoir
   vertices. With independent fair vertex colours and constant top colours, it records nothing.
-- For `x = embedUniform y` at `n + 1 = 3`, the lower-grade parts of the enrichment are `Unit`.
+- For `x = embedThree y` at `n + 1 = 3`, the lower-grade parts of the enrichment are `Unit`.
   What remains is the explicit enrichment of §2.5, by `rfl`.
 
 ### Dependencies
@@ -457,7 +462,8 @@ It follows from the joint law, `assemble_enrich` and `map_evenRestrict`.
 
 ### 2.5 Rank reduction in arity three
 
-Specialize §2.4 to `ρ` on `KSet 3 → β` through `embedUniform`. Define:
+Specialize §2.4 to `ρ` on `KSet 3 → β` through `embedThree`, the case `n + 1 = 3` of
+`embedUniform`. Define:
 
 - `TripleEnrichment β := (KSet 3 → β) × (KSet 1 → KSet 2 → β) × (KSet 2 → KSet 1 → β)`, which
   holds the reservoir triples, the triples through an even vertex and a reservoir pair, and the
@@ -600,8 +606,8 @@ Prove that an exchangeable law is dissociated if and only if it has a symmetric 
 depending on `U_∅`. Then prove the decomposition: every exchangeable law is the mixture, over
 `U_∅`, of the dissociated laws of the codings with `U_∅` frozen. This follows Tau Ceti's
 two-dimensional proofs (`AldousHoover.ae_map_jointArray_eq_of_jointlyDissociated`,
-`JointlyExchangeable.exists_dissociated_coding`). A dissociated law equals almost every
-component of its own decomposition.
+`TauCeti.Probability.JointlyExchangeable.exists_dissociated_coding`). A dissociated law equals
+almost every component of its own decomposition.
 
 *Needs:* §§3.2, 4.1.
 
@@ -665,13 +671,15 @@ Prove:
 Fix `1 ≤ k`. Let `ProperFace k` be the nonempty proper subsets of `Fin k`. Define:
 
 - a *hypergraphon* of arity `k`: a measurable map `W : (ProperFace k → I) → I`, symmetric under
-  permutations of `Fin k`;
-- its sample `W.sample : Measure (KSet k → Bool)`: `e` is an edge when
-  `U_e < W ((U_{a.map e.enum})_a)`.
+  permutations of `Fin k` (`IsSymmetricHypergraphon`);
+- the sample of a family `W : I × (ProperFace k → I) → I`: the law of `sampleArray W e u` under
+  the subset noise, in which `e` is an edge when `U_e < W (U_∅, (U_{a.map e.enum})_a)`. The
+  sample of a single hypergraphon is that of the family ignoring `U_∅`.
 
 Prove:
 
-- the sample is exchangeable and dissociated;
+- the sample is exchangeable (`jointlyExchangeable_sampleArray`), and dissociated for a single
+  hypergraphon;
 - **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture.** There is a measurable
   symmetric `W : I × (ProperFace k → I) → I` such that the law is the mixture over `t` uniform of
   the samples of `W (t, ·)`. This is Austin's form of the Elek–Szegedy theorem (Theorem 4.1,
@@ -700,8 +708,9 @@ uniform remains to be integrated out.
 
 ### 5.3 Graphs and graphon mixtures
 
-At `k = 2` a hypergraphon is a symmetric measurable `W : I × I → I`. Let `W.toGraphon` be the
-corresponding Tau Ceti `Graphon I volume`.
+At `k = 2` the proper faces are `{0}` and `{1}`, and `pairFace x y` gives them the values `x` and
+`y`. A hypergraphon `W` of arity two is then a Tau Ceti `Graphon I volume` `G`, with
+`G x y = W (pairFace x y)`.
 
 Prove, through the graph encoding `toSimpleGraph x` (adjacency `i ≠ j ∧ x {i, j}`):
 
@@ -709,8 +718,8 @@ Prove, through the graph encoding `toSimpleGraph x` (adjacency `i ≠ j ∧ x {i
   `ρ.map toSimpleGraph` is invariant under `SimpleGraph.comap τ` for every `τ : Equiv.Perm ℕ`,
   because `toSimpleGraph` commutes with relabelling. It is therefore an
   `InfiniteExchangeableGraphLaw`.
-- **integrating out the pair uniform:** the graph law of `W.sample` is
-  `infiniteSampleLaw W.toGraphon`. Through §3.3 the threshold coding of `W` is Tau Ceti's
+- **integrating out the pair uniform:** the graph law of the sample of `W` is
+  `infiniteSampleLaw G`. Through §3.3 the threshold coding of `W` is Tau Ceti's
   `graphonCoding`, and `graphLawOfArray_map_jointArray_graphonCoding` applies.
 - **the mixing measure:** let `ρ` be an exchangeable law on `KSet 2 → Bool` and `F` a
   measurable *symmetric* coding of `ρ`, as §3.2 provides, and let
@@ -821,7 +830,8 @@ The following are outside this roadmap:
   `jointlyExchangeable_iff_exists_map_jointArray_eq`
   (`Probability/Exchangeability/Arrays/AldousHoover/Joint/Representation.lean`);
   `JointlyDissociated`, `AldousHoover.ae_map_jointArray_eq_of_jointlyDissociated`,
-  `JointlyExchangeable.exists_dissociated_coding`, `jointlyDissociated_iff_ergodicSMul`,
+  `TauCeti.Probability.JointlyExchangeable.exists_dissociated_coding`,
+  `jointlyDissociated_iff_ergodicSMul`,
   `jointlyDissociated_iff_mem_extremePoints` (`Probability/Exchangeability/Arrays/`).
 - `RelationalConfiguration` (`ModelTheory/RelationalConfiguration/Basic.lean`);
   `ExchangeableRelationalLaw`, `ExchangeableRelationalLaw.IsDissociated`,
