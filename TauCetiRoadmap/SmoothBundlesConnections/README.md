@@ -1329,6 +1329,14 @@ rescaling supplies that hypothesis, not directly on an augmented field whose tim
   composition of transports; principal equivariance and pullback commute with transport.
 - Smooth finite-dimensional path families give smooth transport in initial points and parameters,
   and associated transport agrees with covariant differentiation along curves.
+- Smooth finite-dimensional families of principal connections on a fixed bundle give smooth
+  transport along a fixed piecewise smooth path on its compact interval, in initial points and
+  connection parameters. In a local frame the coefficient is A(a,γ(t))(γ̇(t)); prove the
+  parameter-augmented-field adapter, gauge/frame covariance and uniqueness-based patching. On
+  each smooth path piece the theorem is smooth; compose the finitely many piece transports.
+  Compact parameter sets admit a common finite chart/interval cover. Associated vector-bundle
+  transport has the same property, hence is continuous for polynomial parameter families of
+  connection forms. No polynomiality of the transport itself is asserted.
 
 **Checks.**
 
