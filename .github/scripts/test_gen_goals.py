@@ -764,7 +764,7 @@ substitution; Alpha §1.2 for the topology.
         b = root / "goals" / "B-items.md"
         b.write_text(b.read_text(encoding="utf-8").replace("partial: #17", "partial: #18"), encoding="utf-8")
         code, output = run()
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("TauCetiRoadmap/Alpha/README.md:5: the lists record different state for it: "
                       "umbrellas/U-targets.md [ ] partial: #17, goals/A-items.md [ ] partial: #17, "
                       "goals/B-items.md [ ] partial: #18", output)
@@ -772,7 +772,7 @@ substitution; Alpha §1.2 for the topology.
         # state reaches the umbrella's list again, `Partial: #18` does not
         b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "Partial: #18"), encoding="utf-8")
         code, output = run()
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/B-items.md [ ] Partial: #18", output)
         b.write_text(b.read_text(encoding="utf-8").replace("Partial: #18", "Partial:  #17"), encoding="utf-8")
         u = root / "umbrellas" / "U-targets.md"
@@ -890,14 +890,14 @@ substitution; Alpha §1.2 for the topology.
         alpha.write_text(alpha.read_text(encoding="utf-8").replace("### 1.1 First\n", "### 1.1 First\n\n*Needs:* 1.2.\n"),
                          encoding="utf-8")
         code, output = run("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/Small.toml: a cycle among its items that goals/cycle-exceptions.toml does not break: "
                       "Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1", output)
         exceptions = root / "goals" / gg.EXCEPTIONS
         exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2"), ("Alpha.1.1", "Gamma.2.1")]),
                               encoding="utf-8")
         code, output = run("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("`Alpha.1.1` needs `Gamma.2.1` is not a stated dependency of the goal Small", output)
         exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
         code, output = run("--fix")
@@ -1405,7 +1405,7 @@ public theorem same (n : Nat) : n = n := rfl
                           "carries no target-list marker until then", output)
             self.assertIn("goals/Work-items.md: differs from the generated file", output)
             code, output = run("--fix")
-            self.assertEqual(code, 1, output)
+            self.assertEqual(code, gg.PROBLEMS_ONLY, output)
             self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
             self.assertIn("not yet a work list", items_path.read_text(encoding="utf-8"))
 
@@ -1437,7 +1437,7 @@ public theorem same (n : Nat) : n = n := rfl
         # a root that no longer resolves: the list loses its marker
         (root / "goals" / "Work.toml").write_text(work.replace('"Route"', '"Omega"'), encoding="utf-8")
         code, output = run("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/Work.toml: `assignable = true` is refused while the goal does not resolve; "
                       "goals/Work-items.md loses its target-list marker", output)
         self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
@@ -1479,7 +1479,7 @@ public theorem same (n : Nat) : n = n := rfl
         root = self.tree("keys-work", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={
             "One": goal(("Fam", ["A1"]), assignable=True), "Two": goal(("Fam", ["Aα1"]))})
         code, output = self.command(root)("--fix")
-        self.assertEqual(code, 1, output)
+        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
         self.assertIn("goals/One.toml: `assignable = true` is refused while the goal has a worker key that names "
                       "two sections;", output)
         self.assertNotIn("Two.toml: `assignable", output)
