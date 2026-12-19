@@ -495,8 +495,9 @@ Layer 2 uses Layer 1. Its sources are Austin's §3.3 and Tau Ceti's randomizatio
 ### 3.1 The graded representation
 
 Prove that every exchangeable graded law of rank `n` with standard Borel value spaces is the law
-of a measurable symmetric graded coding (§1.2) on `subsetNoise n` (Austin, Theorems 3.10 and 3.14,
-pp. 106 and 109).
+of a measurable symmetric graded coding (§1.2) on `subsetNoise n`. Austin proves this in kernel
+form (Theorem 3.10, p. 106), and the uniform coding without symmetry is his Theorem 3.14
+(p. 109). The graded, pointwise symmetric coding is the conclusion of steps 1–6 below.
 
 The proof is by induction on `n`, with the value spaces universally quantified, since they grow
 at each step:
