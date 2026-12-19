@@ -680,19 +680,27 @@ corresponding Tau Ceti `Graphon I volume`.
 
 Prove, through the graph encoding `toSimpleGraph x` (adjacency `i ≠ j ∧ x {i, j}`):
 
+- **the graph law is exchangeable:** for an exchangeable law `ρ` on `KSet 2 → Bool`, the law
+  `ρ.map toSimpleGraph` is invariant under `SimpleGraph.comap τ` for every `τ : Equiv.Perm ℕ`,
+  because `toSimpleGraph` commutes with relabelling. It is therefore an
+  `InfiniteExchangeableGraphLaw`.
 - **integrating out the pair uniform:** the graph law of `W.sample` is
   `infiniteSampleLaw W.toGraphon`. Through §3.3 the threshold coding of `W` is Tau Ceti's
   `graphonCoding`, and `graphLawOfArray_map_jointArray_graphonCoding` applies.
-- **the mixing measure:** for an exchangeable law on `KSet 2 → Bool` with coding `F`,
-  `graphonMixtureLawEquiv.symm` of its graph law is the law of the class of the frozen coding
-  graphon `codingGraphon (F (t, ·))`, for `t` uniform. Through §3.3 this is Tau Ceti's
-  `graphonMixtureLawEquiv_symm_eq_map_codingGraphon`.
+- **the mixing measure:** let `ρ` be an exchangeable law on `KSet 2 → Bool` and `F` a
+  measurable *symmetric* coding of `ρ`, as §3.2 provides, and let
+  `F' (g, x, y, c) := F (ofPair (g, x, y, c))`. Then `graphonMixtureLawEquiv.symm` of the graph
+  law of `ρ` is the law of the class of the frozen coding graphon `codingGraphon (F' (t, ·))`,
+  for `t` uniform. By §3.3 the graph law of `ρ` is
+  `graphLawOfArray ((noiseMeasure Unit (Sym2 ℕ)).map fun u p => jointArray F' p u)`, which is the
+  hypothesis of Tau Ceti's `graphonMixtureLawEquiv_symm_eq_map_codingGraphon`.
 
 These two results are the specialization the DenseGraphLimits roadmap asks of a generic
 representation theorem. The graph case induces the same infinite graph laws and the same
 quotient-valued mixing measure.
 
-*Needs:* §§3.3, 5.2; Tau Ceti `infiniteSampleLaw`, `graphonCoding`,
+*Needs:* §§3.2, 3.3, 5.2; Tau Ceti `InfiniteExchangeableGraphLaw`, `graphLawOfArray`,
+`graphonMixtureLawEquiv`, `infiniteSampleLaw`, `graphonCoding`,
 `graphLawOfArray_map_jointArray_graphonCoding`, `codingGraphon`,
 `graphonMixtureLawEquiv_symm_eq_map_codingGraphon`, `measurable_graphonSpace_mk`.
 
@@ -701,6 +709,12 @@ quotient-valued mixing measure.
 - The constant hypergraphon `p` at `k = 2` samples the Erdős–Rényi graph `G(ℕ, p)`.
 - The strict inequality `U_e < W` matches Tau Ceti's sampler, which joins a pair when its coin
   falls strictly below the graphon value.
+- The mixing measure needs the symmetric coding. `codingGraphon` joins `x` and `y` when the
+  coding fires in either orientation, with the same pair uniform. The coding
+  `F' (t, x, y, c) := if x < y then 1{c < 1/2} else 1{c ≥ 1/2}` gives the set array the law of
+  `G(ℕ, 1/2)`: on each pair it flips an independent fair bit according to the vertex uniforms.
+  For `x ≠ y` its two orientations are complementary, so every frozen coding graphon is `1`
+  almost everywhere, and the measure it would give is the point mass at the complete graph.
 
 ### Dependencies
 
@@ -785,7 +799,8 @@ The following are outside this roadmap:
   `ExchangeableRelationalLaw`, `ExchangeableRelationalLaw.IsDissociated`,
   `InfiniteExchangeableRelationalLaw`, `exchangeableRelationalLawEquivInfinite`
   (`Probability/Exchangeability/RelationalLaw/Basic.lean`).
-- `DenseGraphLimits.Graphon`, `infiniteSampleLaw`, `graphonCoding`, `codingGraphon`,
+- `DenseGraphLimits.Graphon`, `InfiniteExchangeableGraphLaw`, `graphLawOfArray`,
+  `graphonMixtureLawEquiv`, `infiniteSampleLaw`, `graphonCoding`, `codingGraphon`,
   `graphLawOfArray_map_jointArray_graphonCoding`,
   `graphonMixtureLawEquiv_symm_eq_map_codingGraphon`, `measurable_graphonSpace_mk`
   (`Combinatorics/DenseGraphLimits/`).
