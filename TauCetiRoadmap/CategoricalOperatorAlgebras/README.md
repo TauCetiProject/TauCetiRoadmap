@@ -80,7 +80,11 @@ fusion commutants.
 ## How to read the build
 
 CA1 builds C*- and W*-categories and bicategories on native carriers.
-CA2 adds unitary tensor duality and the shaded planar correspondence. CA3
+CA2 adds unitary tensor duality and the shaded planar correspondence,
+the symmetric reconstruction of a compact group with a central
+involution and its crossed-product enlargement (CA2c), and unitary
+module categories, Morita transport and unitary equivariantization
+(CA2d). CA3
 builds Q-systems and their completion, CA4 internal C*/W* algebra objects,
 and CA5 their realization as discrete inclusions. CA6 builds anchored
 planar algebras. CA7 builds Pimsner and free-graph C*-algebras, which CA8
@@ -615,6 +619,113 @@ Tau Ceti `CategoryTheory.Functor.LeftLinear.comp`,
 `CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`;
 Subfactors 5.1, 6.1–6.4, 7.1–7.2.
 
+### CA2c. Symmetric C*-categories and compact-group reconstruction
+
+Write `sHilb` for the category of finite-dimensional `ℤ/2`-graded
+Hilbert spaces with the Koszul sign symmetry, and `Hilb_fd` for the
+ungraded one with the flip; the README's `Hilb(ℤ/2)` with its sign
+braiding is `sHilb`. A *symmetric kernel* of a braided C*-tensor
+category `C` is a replete full symmetric subcategory closed under
+conjugates, finite orthogonal sums and subobjects, and it is *even*
+when every simple object in it has parity `+1`.
+
+For an essentially small rigid symmetric C*-tensor category with simple
+unit, finite-dimensional Hom spaces, finite orthogonal sums and split
+orthogonal projections, construct a faithful unitary strong tensor
+fiber functor to `sHilb`. Prove, from the action of the symmetric
+groups on tensor powers, that every simple object has an integer
+dimension and a parity `±1`, its Bose or Fermi statistics, and use the
+standard solutions of the conjugate equations of CA2a as its positive
+duality. Take the compact graded gauge pair `(G,z)`, `z` central with
+`z² = 1`, and the existence of that fiber functor from
+RelativisticQuantumFieldTheory §4.6, which owns the Doplicher–Roberts
+embedding.
+
+The targets here are what §4.6 does not state: the unitary symmetric
+equivalence with `Rep(G,z)`, in which `z` determines the grading and
+the Koszul symmetry; fullness, essential surjectivity and duality;
+independence of the fiber-functor choices; and the reconstruction of
+morphisms, not only of dimensions. The category can have infinitely
+many simple classes; `G` is not assumed finite. Forgetting parity gives
+a unitary tensor functor, not a symmetric functor to `Hilb_fd` in the
+fermionic case. This is not QuantumGroups §6.1: there a unitary fiber
+functor is given and a compact quantum group is reconstructed, while
+here the symmetric fiber functor is constructed and the output is a
+compact group with a central involution.
+
+Let `C` be a braided C*-tensor category with conjugates and simple
+unit, and `S ⊆ C` an even symmetric kernel, so that the reconstruction
+above gives `z = 1`, an ordinary Hilbert fiber functor `F` and
+`S ≃ Rep(G)` (Müger, *Galois theory for braided tensor categories and
+the modular closure*, §3.1 before Definition 3.1). Construct the
+crossed-product enlargement of `C` by `S`: its Hom spaces are
+`⊕_k Hom_C(γ_k ρ, σ) ⊗ F(γ_k)`, over the simple classes `γ_k` of `S`,
+with their composition, tensor product and adjoints, the positive norms
+and the faithful completed realization. Prove it is a C*-tensor
+category with conjugates, finite sums and subobjects (Müger, Theorem
+3.13), and that the braiding of `C` extends to it exactly when `S` lies
+in the Müger centre of `C` (Müger, Lemma 3.10); both hypotheses are
+used by the consumer, which asks for the enlargement with the original
+braiding. State and prove the universal property: which unitary tensor
+functors out of `C` factor through the enlargement, and uniquely up to
+what. Identify morphisms by actual coevaluation/evaluation
+contractions, not just their dimensions.
+
+*Needs:* CA1a, CA2a; RelativisticQuantumFieldTheory §4.6;
+TannakianCategories §§2.2, 4.4;
+CompactGroups Layer 0, §§1.2, 2.2, 4.2;
+Mathlib compact Hausdorff groups and the Stone–Weierstrass theorem.
+
+**Checks.** `Hilb_fd` with the flip gives `z = 1`; `sHilb` gives the
+nontrivial parity involution; `Rep(U(1))` has infinitely many simples
+and reconstructs a compact group, not a finite group. A vector-space
+isomorphism of Hom spaces without the contraction/adjoint formulas does
+not define the crossed-product category. Evenness cannot be dropped:
+for `C = S = sHilb` with odd simple `f`, `S` is full, symmetric and
+transparent but not even, and making `f` a sum of units while keeping
+the braiding would turn its self-braiding `−1` into the `+1` of the
+unit. Transparency cannot be dropped either: for `S` outside the Müger
+centre of `C`, Lemma 3.10 gives the enlargement no braiding at all.
+
+### CA2d. Unitary semisimple modules and Morita transport
+
+For a unitary fusion category C and an indecomposable finite semisimple
+C-module category M, construct a unitary model of the same module
+category. Realize it by modules over a connected Q-system, compare its
+ordinary separable algebra presentation and the actual action functor,
+and prove that the comparison is a module equivalence. Construct the
+C*-structure on the dual category of module endofunctors, with adjoints
+on natural transformations, unitary composition constraints and positive
+duality. Deduce preservation of unitarizability under categorical Morita
+equivalence, reversed tensor product and full fusion subcategories.
+Prove that every braiding on a unitary fusion category is unitary;
+transport the actual given braiding rather than select a new one.
+Sources: Carpi, Gaudio, Giorgetti, Hillier, *Haploid algebras in
+C*-tensor categories and the Schellekens list*, Corollary 3.8;
+Galindo, Hong, Rowell, *Generalized and quasi-localizations of braid
+group representations*, Theorem 5.3; Galindo, *On braided and ribbon
+unitary fusion categories*, Theorem 3.2.
+
+For a finite group action on a unitary fusion category, replace its
+tensor autoequivalences by unitary tensor autoequivalences (Reutter,
+*Uniqueness of unitary structure for unitarizable fusion categories*,
+Theorem 1) and transport the given compositors, proving they are
+unitary (his Theorem 2) and retain the action equations. Preserve a
+given braiding (his Theorem 5). The unitarization of equivariant
+objects is proved here, not in that paper: for an equivariant object
+(V,u), put b=|G|⁻¹Σ_g u_g u_g† and
+v_h=b⁻¹ᐟ²u_h T_h(b¹ᐟ²). Prove positivity and invertibility of b,
+unitarity and coherence of v, and closure of equivariant morphisms
+under adjoints. Thus equivariantization preserves unitarizability via
+the actual coherent action.
+
+*Needs:* CA1a, CA2a, CA2b; CA3 for the definition of a Q-system and of
+its modules, a forward reference that CA3 does not return;
+TensorMoritaAndCentres §§0.1–0.2, 1.1, 2.2;
+FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1;
+TensorGroupActionsAndEquivariantization §§0.1, 1.1;
+Mathlib finite-dimensional linear maps, adjoints and positive operators.
+
 ### Examples
 
 The Checks of CA2a and CA2b compute the signs of the antiunitary
@@ -638,77 +749,6 @@ the left-linear API `CategoryTheory.Functor.LeftLinear.comp`,
 `CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`;
 PivotalSpherical Layers 0–6 and 9, the Frobenius–Schur indicators of
 Layer 8 and the twist of Layer 10; Subfactors 5.1, 6.1–6.4 and 7.1–7.2.
-
-### CA2c. Symmetric C*-categories and compact-group reconstruction
-
-For an essentially small rigid symmetric C*-tensor category with simple
-unit, finite-dimensional Hom spaces, finite orthogonal sums and split
-orthogonal projections, construct a faithful unitary strong tensor
-fiber functor to finite-dimensional super Hilbert spaces. Prove the
-integer dimension and Bose/Fermi parity statements from permutation
-statistics, the standard positive duality, and the symmetric coherence.
-Construct the compact Hausdorff group of unitary tensor automorphisms
-with its central involution z, and the unitary symmetric equivalence
-with Rep(G,z): z determines the grading and the Koszul symmetry.
-Prove fullness, essential surjectivity, duality and independence of the
-fiber-functor choices, including the actual reconstruction of morphisms.
-The category can have infinitely many simple classes; G is not assumed
-finite. Forgetting parity gives a unitary tensor functor, not a symmetric
-functor to ordinary Hilbert spaces in the fermionic case.
-
-For a full symmetric kernel whose objects realize as sums of the unit,
-construct the corresponding compact-group crossed-product enlargement:
-give the Hom spaces using multiplicity spaces of its representations,
-their composition, tensor product and adjoints, the positive norms and
-the faithful completed realization. Establish the universal property
-for extending the fiber functor on the kernel. Identify morphisms by
-actual coevaluation/evaluation contractions, not just their dimensions.
-Sources: Doplicher–Roberts, *A new duality theory for compact groups*,
-§7; Müger's Galois/crossed-product construction for braided tensor
-C*-categories. These reconstruction theorems are targets of this section.
-
-*Needs:* CA1a, CA2a; TannakianCategories §§2.2, 4.4;
-Mathlib compact Hausdorff groups, finite-dimensional unitary representations
-and Haar probability measure.
-
-**Checks.** The ordinary symmetric category gives z=1; sHilb gives
-the nontrivial parity involution; Rep(U(1)) has infinitely many simples
-and reconstructs a compact group, not a finite group. A vector-space
-isomorphism of Hom spaces without the contraction/adjoint formulas
-does not define the crossed-product category.
-
-### CA2d. Unitary semisimple modules and Morita transport
-
-For a unitary fusion category C and an indecomposable finite semisimple
-C-module category M, construct a unitary model of the same module
-category. Realize it by modules over a connected Q-system, compare its
-ordinary separable algebra presentation and the actual action functor,
-and prove that the comparison is a module equivalence. Construct the
-C*-structure on the dual category of module endofunctors, with adjoints
-on natural transformations, unitary composition constraints and positive
-duality. Deduce preservation of unitarizability under categorical Morita
-equivalence, reversed tensor product and full fusion subcategories.
-Prove that every braiding on a unitary fusion category is unitary;
-transport the actual given braiding rather than select a new one.
-Sources: Carpi–Gaudio–Giorgetti–Hillier, unitary module categories,
-Corollary 3.8; Galindo–Hong–Rowell, Theorem 5.3; Galindo,
-*On braided and ribbon unitary fusion categories*, Theorem 3.2.
-
-For a finite group action on a unitary fusion category, replace its
-tensor autoequivalences by unitary tensor autoequivalences and transport
-the given compositors, proving they are unitary and retain the action
-equations. Preserve a given braiding. For an equivariant object (V,u),
-put b=|G|⁻¹Σ_g u_g u_g† and
-v_h=b⁻¹ᐟ²u_h T_h(b¹ᐟ²). Prove positivity and invertibility of b,
-unitarity and coherence of v, and closure of equivariant morphisms
-under adjoints. Thus equivariantization preserves unitarizability via
-the actual coherent action. Source: Reutter, *Uniqueness of unitary
-structure for unitarizable fusion categories*, Theorems 2 and 5.
-
-*Needs:* CA1a, CA2a, CA2b; TensorMoritaAndCentres §§0.1–0.2, 1.1, 2.2;
-FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1;
-TensorGroupActionsAndEquivariantization §§0.1, 1.1;
-Mathlib finite-dimensional linear maps, adjoints and positive operators.
 
 ## CA3. Q-systems and their bicategorical completion
 
@@ -2478,6 +2518,11 @@ CA2a, CA6 and CA9; PivotalSpherical Layer 11; Tau Ceti
 - TemperleyLiebOperatorAlgebras Layer 3 consumes CA1a's C*-category
   interfaces (3.2–3.3) and CA2a's dagger tensor and unitary-duality
   interfaces (3.3) for the unitary Temperley–Lieb category.
+- AccessibleTensorTowersAndCompactReconstruction consumes CA1a and CA2a
+  for its inverse-braid adjoints and unitary duality (§§6.1–6.2), CA2c
+  for the symmetric-kernel crossed product that recovers all morphisms
+  (§6.3), and CA2d for unitary module categories, Morita transport and
+  unitary equivariantization (§§6.3–6.4, 7.2–7.3).
 
 ## Scope and ownership
 
@@ -2495,7 +2540,14 @@ centrally free amenable separable-predual factor setting of CA9, the
 characterization of centrally trivial endomorphisms of hyperfinite
 factors other than the II∞ and III₁ factors, and spectral triples of
 the planar C*-models are outside scope. Compact quantum groups and their
-Tannaka realization are in QuantumGroups. C*-categories, their finite
+Tannaka realization from a given unitary fiber functor are in
+QuantumGroups §6.1, and the Doplicher–Roberts embedding of a symmetric
+C*-tensor category, with its gauge pair `(G,z)` and fiber functor, is
+RelativisticQuantumFieldTheory §4.6; CA2c constructs the symmetric
+fiber functor's equivalence with `Rep(G,z)`, its independence of
+choices and the crossed-product enlargement by an even symmetric
+kernel, and CA2d the unitary module, Morita and equivariantization
+transport. C*-categories, their finite
 additive and Karoubi completion and the finite-Hilbert and Hilbert-module
 examples (CA1a),
 and C*-tensor categories with solutions of the conjugate equations,
@@ -2763,9 +2815,49 @@ structure to the actions, modules and bimodules, and CA6 uses that twist.
   the Kasparov product (K5–K6).
   CA7–CA8 own these particular K computations and ordered/trace comparisons.
   General AF/C* classification remains in CStarClassification.
+- [RelativisticQuantumFieldTheory §4.6](../RelativisticQuantumFieldTheory/README.md)
+  supplies the Doplicher–Roberts embedding of a symmetric C*-tensor
+  category with simple unit, subobjects, finite direct sums and standard
+  conjugates: the compact graded gauge pair `(G,z)` and the faithful
+  unitary tensor fiber functor compared with the Bose/Fermi graded flip.
+  CA2c adds the equivalence with `Rep(G,z)`, independence of the
+  fiber-functor choices and the crossed product.
+- [CompactGroups Layer 0, §§1.2, 2.2, 4.2](../RepresentationTheory/CompactGroups/README.md)
+  supplies the Haar probability measure, unitarizability, complete
+  reducibility and Schur orthogonality for inequivalent irreducibles,
+  which CA2c's essential-surjectivity step uses with Stone–Weierstrass.
+- [TannakianCategories §§1.2, 2.2, 4.4](../TannakianCategories/README.md)
+  supplies super fibre functors, Schur functors and the reconstruction of
+  points, used by CA2c.
+- [TensorMoritaAndCentres §§0.1–0.2, 1.1, 2.2](../TensorMoritaAndCentres/README.md)
+  supplies the relative algebra tensor product, the dual category and the
+  Morita witnesses that CA2d transports unitary structure along.
+- [FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1](../FiniteTensorAndExactModuleCategories/README.md)
+  supplies exact module categories and internal Hom for CA2d.
+- [TensorGroupActionsAndEquivariantization §§0.1, 1.1](../TensorGroupActionsAndEquivariantization/README.md)
+  supplies the group action and equivariantization that CA2d unitarizes.
 
 ## References
 
+- Müger, *Galois theory for braided tensor categories and the modular
+  closure*, Adv. Math. 150 (2000) 151–201, §3.1 before Definition 3.1 (evenness), Lemma 3.10 and Theorem 3.13, for
+  the crossed-product enlargement of CA2c and the condition under which
+  the braiding extends.
+- Doplicher–Roberts, *A new duality theory for compact groups*, Invent.
+  Math. 98 (1989), §7, for the reconstruction with a central involution;
+  CA2c takes the embedding itself from RelativisticQuantumFieldTheory §4.6.
+- Carpi, Gaudio, Giorgetti, Hillier, *Haploid algebras in C*-tensor
+  categories and the Schellekens list*, Corollary 3.8, for the unitary model of a semisimple module category
+  (CA2d).
+- Galindo, Hong, Rowell, *Generalized and quasi-localizations of braid
+  group representations*, Theorem 5.3, for the Morita and subcategory transport of CA2d.
+- Galindo, *On braided and ribbon unitary fusion categories*,
+  Theorem 3.2, for unitarity of every braiding on a unitary fusion
+  category (CA2d).
+- Reutter, *Uniqueness of unitary structure for unitarizable fusion
+  categories*, Theorems 1, 2 and 5, for unitary tensor autoequivalences, unitarity of
+  the compositors and the braided case (CA2d); the unitarization of
+  equivariant objects is CA2d's own argument.
 - Jones–Penneys, [*Operator algebras in rigid C*-tensor categories*](https://arxiv.org/abs/1611.04620),
   §§2–5, Theorems 3.8 (p. 22), 3.20 (p. 27), 3.24 (p. 29), 4.18 (p. 35),
   4.28 (p. 39) and 5.15 (p. 51), for internal algebra/module comparisons,

@@ -1072,13 +1072,73 @@ PivotalSpherical 6.9.
 - `ℤ/2` over `ℂ`: `H^n = 0` for `n > 0`, two fusion classes and two braidings on each;
   separability from `normGlobalDim = 2`.
 
+### 9.2 Finite tensor functors and tensor-autoequivalence classes
+
+For `C` separable fusion and `D` fusion over an algebraically closed
+`k`, prove that there are finitely many `k`-linear strong tensor
+functors `C ⥤ D` up to monoidal isomorphism, and that `π₀ Aut_⊗(C)` is
+a finite group under composition, with inverse and choice independence
+([ENO] Theorem 2.31, p. 9; [ENO] §9.1, p. 43, records that the theorem
+holds in positive characteristic and needs only nondegeneracy of the
+source). The characteristic-zero form follows by 9.1.
+
+Bound the multiplicities of a functor's images on the finite simple
+family by Frobenius–Perron dimensions, through
+`TauCeti.frobeniusPerronDim` and `TauCeti.one_le_frobeniusPerronDim`;
+the pinned library has no lemma that a tensor functor preserves
+Frobenius–Perron dimensions, so proving that invariance is a step of
+this target. For each of the finitely many possible image matrices
+construct the finite-dimensional tensorator and unit-constraint
+variety, its coherence equations and change-of-basis action. Conclude
+with 4.2, which gives `H_DYⁿ(F) = 0` for separable `C`, and with the
+orbit theorem 7.3 and the coordinate ring and gauge group scheme of
+7.1–7.2: every isomorphism orbit is open and the orbits are finite in
+number by finite type. Construct transport to the actual functor
+category, not only numerical assignments to simples. An action trivial
+on objects need not be trivial on morphisms before a monoidal natural
+comparison is supplied.
+
+For `C` braided over `k` of characteristic other than 2 with a
+balanced structure `θ`, and `f` an invertible object of the transparent
+centre of `C` with `θ_f = −id_f`, prove `f ⊗ X ≇ X` for every simple
+`X`: transparency makes the double braiding of `f` with `X` the
+identity, so `θ_(f ⊗ X) = θ_f ⊗ θ_X`, and an isomorphism `f ⊗ X ≅ X`
+would give `θ_X = −θ_X`, hence `θ_X = 0`, against invertibility of the
+twist. Deduce `Nat(f ⊗ id, id) = 0`. Then, for the identity functor
+with coefficients `X = (f, c_(f,−))` and `Y = 𝟙` in `Z(id)`, the
+Davydov–Yetter cochain spaces of 3.1 vanish in degree 0, because
+`Hom(f, 𝟙) = 0` by 0.2, and in degree 1 by the previous sentence; with
+`H_DY²(id; X, Y) = 0` from 4.1 every 2-cocycle with these coefficients
+is therefore zero. The coefficient complex, its tensor-constraint
+coboundary maps and the positive-degree vanishing are 3.1, 4.1 and 9.1
+and are not restated here ([GHS] Definition 3.3, p. 14; Corollary 3.18,
+p. 25).
+
+**Checks.**
+
+- Super vector spaces over `ℂ`: `f ⊗ 𝟙 = f ≇ 𝟙` and `f ⊗ f = 𝟙 ≇ f`,
+  so `Hom(f, 𝟙) ⊕ Hom(𝟙, f) = 0` by 0.2 and `Nat(f ⊗ id, id) = 0`.
+- Ising: the invertible `ψ` has `θ_ψ = −1` but is not transparent, and
+  `ψ ⊗ σ ≅ σ`, so `Nat(ψ ⊗ id, id)` is one-dimensional. Transparency
+  cannot be dropped.
+- `Rep(S₃)` over `ℂ`: the sign character is transparent with `θ = 1`
+  and fixes the two-dimensional simple, so `Nat(f ⊗ id, id)` is again
+  one-dimensional. `θ_f = −id_f` cannot be dropped.
+- `Vec(C₂) ⥤ Vec` over `ℂ`: `H²(C₂, ℂˣ) = 0`, so there is one fibre
+  functor up to monoidal isomorphism.
+
+*Needs:* 0.1–0.4, 1.1, 3.1, 4.1, 4.2, 7.1–7.3, 9.1;
+BraidedFusionAndModularData 0.1; PivotalSpherical Layer 10;
+Tau Ceti `frobeniusPerronDim`.
+
 ### Examples
 
 The C₂ example in 9.1 specializes both the vanishing theorem and the finiteness counts.
 
 ### Dependencies
 
-Layers 4–8; PivotalSpherical §6.9.
+Layers 4–8; PivotalSpherical §6.9. §9.2 also uses Layers 0–3 and 7,
+PivotalSpherical Layer 10 and BraidedFusionAndModularData §0.1, as its own `*Needs:*` line says.
 
 ## Downstream consumers
 
@@ -1094,7 +1154,10 @@ and their semisimple module categories.
   deformations use the Artinian coefficient category `C_k` and `k⟦t⟧`.
 - **Owned here.** Everything in the Summary. In particular: the centre Z(F) of a
   non-unitary tensor functor and its induction functors; comonad cohomology; Davydov–Yetter
-  cohomology; presentations of module categories by symbols; the orbit-counting lemma.
+  cohomology; presentations of module categories by symbols; the orbit-counting lemma. Target
+  9.2 owns the finiteness of tensor functors between two fixed fusion categories and of
+  `π₀ Aut_⊗(C)`, and the vanishing of the central-coefficient 2-cocycles of the identity
+  functor for a transparent invertible object of twist `−1`.
 - **Not owned here.**
   - [PivotalSpherical](../PivotalSpherical/README.md) owns the fusion infrastructure: finite
     semisimple categories, simple classes, fusion coefficients, Perron–Frobenius, the squared norm
@@ -1109,9 +1172,8 @@ and their semisimple module categories.
   - [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §4.2 owns the Artinian
     coefficient category and small extensions.
 - **Excluded.** Multifusion categories; non-semisimple finite tensor categories, where
-  Davydov–Yetter cohomology can be nonzero ([GHS] Remark 5.2, p. 35); counting tensor functors
-  between two fixed fusion categories ([ENO] Theorem 2.31, p. 9); bimodule categories and Morita
-  theory; weak Hopf algebras; unitary structures.
+  Davydov–Yetter cohomology can be nonzero ([GHS] Remark 5.2, p. 35); bimodule categories and
+  Morita theory; weak Hopf algebras; unitary structures.
 
 ## Exact supplier contracts
 
@@ -1161,38 +1223,6 @@ Each item is implemented at the pin.
 - SchemeAndStackFoundations §4.2: the Artinian coefficient category `C_Λ`, dual numbers, small
   extensions.
 - CategoricalOperatorAlgebras CA6: the unitary relative centre.
-
-### 9.2 Finite tensor functors and tensor-autoequivalence classes
-
-For fixed complex fusion categories C,D, prove finiteness of exact
-complex-linear strong tensor functors C→D up to monoidal natural
-isomorphism. Bound the multiplicities of their images on the finite
-simple family using FP dimensions. For each of the finitely many
-possible image matrices construct the finite-dimensional tensorator
-and unit-constraint variety, its coherence equations and change-of-basis
-action. Prove vanishing of the relative tensor-functor deformation
-cohomology, openness of every isomorphism orbit and finiteness of
-orbits by finite type. Construct transport to the actual functor
-category, not only numerical assignments to simples. Deduce that
-π₀ Aut_⊗(C) is a finite group under composition, with inverse and
-choice independence. An action trivial on objects need not be trivial
-on morphisms before a monoidal natural comparison is supplied.
-Source: ENO, *On fusion categories*, Theorem 2.31.
-
-For the identity tensor functor include Davydov–Yetter cohomology with
-specified central coefficients, not only the trivial coefficient complex.
-Prove positive-degree vanishing for a fusion category in characteristic
-zero. In the slightly degenerate case compare the central-coefficient
-2-cocycle for the fermion f with this complex and prove
-Nat(f⊗id,id)=0 by the free action of f on simple objects. Give the
-actual tensor-constraint coboundary maps. This is the coefficient
-vanishing used to eliminate odd derivations in accessible reconstruction;
-ordinary finiteness of tensor functors alone does not eliminate them.
-Source: Gainutdinov–Haferkamp–Schweigert, Davydov–Yetter cohomology,
-Definition 3.3 and Corollary 3.18.
-
-*Needs:* §§0.1–0.4, 1.1, 3.1–3.4, 4.1, 8.1, 9.1;
-PivotalSpherical §6.2; Mathlib finite-type affine schemes and group actions.
 
 ## References
 

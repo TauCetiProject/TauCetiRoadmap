@@ -362,16 +362,17 @@ Construct the algebra A=K_(L,L), its commuting left/right actions and
 Z=L*⊗_A L in D₀, with the actual coequalizer, evaluation and tensor
 constraints. Compute F(Z) by balanced matrix units: repeated copies
 of a simple constituent of Y contribute one copy of T_i*⊗T_i,
-not the square of its multiplicity. In sVec prove the transparent
-fermion acts freely on simples and retain one representative for the
-relevant fermion orbits; give the full balancing formula and its parity.
+not the square of its multiplicity. In sVec take the free action of
+the transparent fermion on simple objects from OcneanuRigidity §9.2
+and retain one representative for the relevant fermion orbits; give the
+full balancing formula and its parity.
 Prove evaluation descends nontrivially to Z→1 and that F(Z) generates
 M_ad. For simple Y identify A with the unit by faithfulness and
 Z=L*⊗L. Existence of the nonzero map does not yet prove it splits.
 
 Source: [GRR] Lemma 6.1.
 
-*Needs:* §§4.3, 5.1; TensorMoritaAndCentres §0.1;
+*Needs:* §§4.3, 5.1; OcneanuRigidity §9.2; TensorMoritaAndCentres §0.1;
 Mathlib relative algebra tensor products and finite matrix units.
 
 ### 5.3 Finite invariant Hom model and equivariantization embedding
@@ -384,8 +385,9 @@ balancing map π₀ and the formula
 Use finite π₀ Aut_⊗(M), and prove odd primitive derivations act
 trivially on the balanced words in the super case, with their actual
 Leibniz signs. Identify their tensor defect as the identity functor's
-Davydov–Yetter 2-cocycle with central coefficient f; use coefficient
-vanishing and Nat(f⊗id,id)=0 before the balancing calculation.
+Davydov–Yetter 2-cocycle with central coefficient f, and take the
+vanishing of those 2-cocycles and Nat(f⊗id,id)=0 from OcneanuRigidity
+§9.2, before the balancing calculation.
 Prove that characters/odd distributions detect the
 full coinvariant condition. Obtain
 F Hom_D(U,V)=Hom_M(F(U),F(V))^Γ and coherent equivariant structures.
@@ -425,8 +427,9 @@ Mathlib algebraic integers and conjugate spectral bounds.
 
 Assume each braid algebra has a finite-dimensional C*-structure
 with (Σ a_βρ(β))†=Σ conjugate(a_β)ρ(β⁻¹).
-Prove juxtaposition preserves this adjoint. Extend it uniquely to
-accessible H_n by factorization
+Prove juxtaposition preserves this adjoint. Extend it uniquely to an
+admissible tower H_n of §3.1, and in particular to H_n=E_n, by
+factorization
 (x⊗e)†=x†⊗e†, contracting a nonzero rigidity map against a
 separating functional in the ambient category. No ambient positive
 categorical trace is assumed. Prove conjugate linearity, involutivity,
@@ -547,8 +550,13 @@ compact, and by §7.4 property F for C gives relatively compact braid
 images in every scalar conjugate C^σ, which is that section's
 hypothesis. Do not route this through a positivity criterion that no
 target of this roadmap states.
-For a weakly group-theoretical fusion category without a braiding,
-apply the existing finite-image theorem to its Drinfeld centre,
+For a weakly group-theoretical fusion category C without a braiding,
+prove first that Z(C) is weakly group-theoretical: it is the dual of
+C⊠C^rev with respect to the regular module category C, so carry a
+weakly group-theoretical witness along the Deligne product and along
+that Morita equivalence, from the definition by a nilpotent faithful
+grading on a Morita-equivalent category. Then apply the finite-image
+theorem for weakly group-theoretical braided categories to Z(C),
 unitarize that centre, and transport unitarity through the actual
 regular-bimodule Morita witness and unitary module-category theorem.
 Restrict from C⊠C^rev to C. Preserve the distinction between existence
@@ -624,7 +632,9 @@ Mathlib scalar extension, algebraic integers and field automorphisms.
 - Doplicher–Roberts, *A new duality theory for compact groups*, §7;
   Müger, *Galois theory for braided tensor categories and the modular closure*.
 - Galindo, *On braided and ribbon unitary fusion categories*, Theorem 3.2;
-  Carpi–Gaudio–Giorgetti–Hillier, Corollary 3.8;
-  Galindo–Hong–Rowell, Theorems 5.3 and 5.20.
+  Carpi–Gaudio–Giorgetti–Hillier, *Haploid algebras in C*-tensor
+  categories and the Schellekens list*, Corollary 3.8;
+  Galindo–Hong–Rowell, *Generalized and quasi-localizations of braid
+  group representations*, Theorems 5.3 and 5.20.
 - Green–Nikshych, finite-image theorem for weakly group-theoretical
   braided fusion categories, Theorem 7.2.
