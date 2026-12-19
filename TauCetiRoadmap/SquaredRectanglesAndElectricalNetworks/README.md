@@ -69,8 +69,8 @@ proves commensurability, Dehn's theorem, integrality and Kirchhoff's count.
   its graph, edge conductances, harmonic functions, Laplacian, grounded Laplacian, voltage and
   effective resistance, listed under "From Tau Ceti"; so are spanning trees and rooted forests
   (`SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests`). The forest weight `forestWeight`
-  is that of LaplacianSpectraAndSpanningTrees 2.1, and the weighted uniform spanning tree `ust`
-  and the signed crossing `pathCrossing` are those of UniformSpanningTreesAndTransferCurrents 1.1
+  is that of LaplacianSpectraAndSpanningTrees §2.1, and the weighted uniform spanning tree `ust`
+  and the signed crossing `pathCrossing` are those of UniformSpanningTreesAndTransferCurrents §§1.1
   and 2.2; these three are copied verbatim into `Suggested.lean`. A function `f` is harmonic at `p`
   when `∑ q, c(p, q) (f q − f p) = 0`; the voltage and the effective resistance are `0` when
   `a = z` and on a disconnected network.
@@ -102,7 +102,7 @@ tile gives an edge of the graph of the network.
 
 *Needs:* Lean core `Quot`, `Quot.lift`, `Quot.sound`; Mathlib `Quot.finite`, `Fintype.ofFinite`,
 `Classical.decEq`; Tau Ceti `TauCeti.ElectricalNetwork`, `SimpleGraph.spanningTrees`;
-LaplacianSpectraAndSpanningTrees 2.1; UniformSpanningTreesAndTransferCurrents 1.1, 2.2.
+LaplacianSpectraAndSpanningTrees §2.1; UniformSpanningTreesAndTransferCurrents §§1.1 and 2.2.
 (Proved here.)
 
 ### 1.2 Connectivity
@@ -214,7 +214,7 @@ The 2 × 2 grid and the single tile above; Moroń's 33 × 32 rectangle of the Wo
 
 Mathlib quotients, finite types, connectivity of intervals and Lebesgue measure of intervals;
 Tau Ceti's networks and spanning trees (1.1); the definitions copied from
-LaplacianSpectraAndSpanningTrees 2.1 and UniformSpanningTreesAndTransferCurrents 1.1, 2.2 (1.1).
+LaplacianSpectraAndSpanningTrees §2.1 and UniformSpanningTreesAndTransferCurrents §§1.1 and 2.2 (1.1).
 
 ## Layer 2: the rectangle as a resistor
 
@@ -312,8 +312,8 @@ weights by UniformSpanningTreesAndTransferCurrents 2.1, `voltage_eq_sum_rootedFo
   three segments, `Z = 3`, and `R = 1 = H/W`.
 
 *Needs:* 1.2, 1.3, 2.2; Tau Ceti `SimpleGraph.numSpanningTrees_pos_iff`;
-LaplacianSpectraAndSpanningTrees 2.1;
-UniformSpanningTreesAndTransferCurrents 2.1.
+LaplacianSpectraAndSpanningTrees §2.1;
+UniformSpanningTreesAndTransferCurrents §2.1.
 
 ### 3.2 Dehn's theorem
 
@@ -358,8 +358,8 @@ tiles, `a`, `z` as in 3.1, and for a segment `p` let `F_p` be the weight of the 
 - Rotated by a quarter turn (`W = 32`, `H = 33`), the same squares give `C = 64` and `n = 66`.
 - The hypothesis is needed for `C` to be natural: the single tile `[0, 1) × [0, 2)` has `C = 1/2`.
 
-*Needs:* 1.3, 2.2, 3.1 (positivity of `C`); UniformSpanningTreesAndTransferCurrents 2.1;
-LaplacianSpectraAndSpanningTrees 2.1.
+*Needs:* 1.3, 2.2, 3.1 (positivity of `C`); UniformSpanningTreesAndTransferCurrents §2.1;
+LaplacianSpectraAndSpanningTrees §2.1.
 
 ### 3.4 Kirchhoff's count for tiles
 
@@ -390,7 +390,7 @@ left side is `Y((a, z), (p, q))`, and UniformSpanningTreesAndTransferCurrents 2.
   `2/2 = 1`. The network is a path with conductances `2`; its only spanning tree, of weight `4`
   (the four spanning trees of the multigraph), has mass `1` and crosses from `p` to `q`.
 
-*Needs:* 2.2; UniformSpanningTreesAndTransferCurrents 1.1, 2.2.
+*Needs:* 2.2; UniformSpanningTreesAndTransferCurrents §§1.1 and 2.2.
 
 ### Examples
 
@@ -403,7 +403,7 @@ rectangle of order 10 [An] with squares `25, 24, 23, 22, 19, 17, 11, 6, 5, 3`, w
 ### Dependencies
 
 Layers 1 and 2; Tau Ceti `SimpleGraph.numSpanningTrees_pos_iff` (§§3.1, 3.3);
-LaplacianSpectraAndSpanningTrees 2.1; UniformSpanningTreesAndTransferCurrents 1.1, 2.1, 2.2;
+LaplacianSpectraAndSpanningTrees §2.1; UniformSpanningTreesAndTransferCurrents §§1.1, 2.1 and 2.2;
 Mathlib `finProdFinEquiv`, `Nat.floor_lt` (§3.2).
 
 ## Worked example: Moroń's rectangle
@@ -437,9 +437,9 @@ function harmonic off two vertices as an affine function of the voltage
 rooted forests and the existence of a spanning tree (`SimpleGraph.spanningTrees`,
 `SimpleGraph.rootedForests`, `SimpleGraph.numSpanningTrees_pos_iff`); the files are listed under
 "From Tau Ceti". Stated by other roadmaps and used, not restated: forest weights
-(LaplacianSpectraAndSpanningTrees 2.1); the uniform
+(LaplacianSpectraAndSpanningTrees §2.1); the uniform
 spanning tree, the forest formula for voltages, the transfer current and Kirchhoff's current
-theorem (UniformSpanningTreesAndTransferCurrents 1.1, 2.1, 2.2). The definitions `forestWeight`,
+theorem (UniformSpanningTreesAndTransferCurrents §§1.1, 2.1 and 2.2). The definitions `forestWeight`,
 `ust` and `pathCrossing` are copied verbatim.
 
 Not treated: the converse construction of a tiling from a planar two-pole network and the
