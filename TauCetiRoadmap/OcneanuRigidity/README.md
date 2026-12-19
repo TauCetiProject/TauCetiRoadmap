@@ -1106,8 +1106,10 @@ identity, so `θ_(f ⊗ X) = θ_f ⊗ θ_X`, and an isomorphism `f ⊗ X ≅ X`
 would give `θ_X = −θ_X`, hence `θ_X = 0`, against invertibility of the
 twist. Deduce `Nat(f ⊗ id, id) = 0`. Then, for the identity functor
 with coefficients `X = (f, c_(f,−))` and `Y = 𝟙` in `Z(id)`, the
-Davydov–Yetter cochain spaces of 3.1 vanish in degree 0, because
-`Hom(f, 𝟙) = 0` by 0.2, and in degree 1 by the previous sentence; with
+Davydov–Yetter cochain spaces of 3.1 are products over tuples of simple
+representatives by 0.2, so degree 0 is `Hom(f, 𝟙)`, which vanishes
+because `f` is invertible with `θ_f = −id_f` and hence `f ≇ 𝟙`, and
+degree 1 vanishes by the previous sentence; with
 `H_DY²(id; X, Y) = 0` from 4.1 every 2-cocycle with these coefficients
 is therefore zero. The coefficient complex, its tensor-constraint
 coboundary maps and the positive-degree vanishing are 3.1, 4.1 and 9.1
@@ -1117,7 +1119,7 @@ p. 25).
 **Checks.**
 
 - Super vector spaces over `ℂ`: `f ⊗ 𝟙 = f ≇ 𝟙` and `f ⊗ f = 𝟙 ≇ f`,
-  so `Hom(f, 𝟙) ⊕ Hom(𝟙, f) = 0` by 0.2 and `Nat(f ⊗ id, id) = 0`.
+  so by 0.2 both `Nat(f ⊗ id, id)` and `Hom(f, 𝟙) ⊕ Hom(𝟙, f)` are zero.
 - Ising: the invertible `ψ` has `θ_ψ = −1` but is not transparent, and
   `ψ ⊗ σ ≅ σ`, so `Nat(ψ ⊗ id, id)` is one-dimensional. Transparency
   cannot be dropped.
