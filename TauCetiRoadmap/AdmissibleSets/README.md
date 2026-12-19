@@ -25,9 +25,9 @@ The headline theorems are:
   admissible set `A` that contains the membership diagram of `A` and `ZF⁻` has a model whose
   well-founded core has exactly the ordinals of `A`. As consequences, **Sacks's theorem** (every
   countable admissible ordinal above `ω` is `ω₁^a` for a real `a`) and **admissible boundedness**.
-- **Nadel's bound**: a countable relational structure coded in an admissible set `A` has
-  internal Scott rank at most `o(A) + 1`; when `ω ∈ A`, the language is countable and the rank
-  is below `o(A)`, its Scott sentence is in `L_A`.
+- **Nadel's bound**: a countable relational structure `M` coded in an admissible set `A` has
+  internal Scott rank at most `o(A) + 1`; when `ω ∈ A`, the language is countable with an
+  admissible coding on `A`, and the rank is below `o(A)`, `M` has a Scott sentence in `L_A`.
 
 Mathlib supplies pure sets `ZFSet`, von Neumann ordinals and ranks, ordinal arithmetic, and
 first-order syntax and semantics with downward Löwenheim–Skolem. Tau Ceti supplies the language of
