@@ -4,6 +4,8 @@ import TauCeti.CategoryTheory.Monoidal.SumOfUnits
 import Mathlib.CategoryTheory.Functor.EpiMono
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 import Mathlib.CategoryTheory.Subobject.Basic
+import Mathlib.RepresentationTheory.FDRep
+import Mathlib.CategoryTheory.Noetherian
 
 /-!
 # Exact sequences of tensor categories
@@ -21,22 +23,32 @@ linear monoidal functors. Its theorem proof is an unfinished headline target.
 The generic relative-image definitions make the distinction from absolute
 triviality explicit; the End(M) inclusion must still be instantiated.
 
-Remaining headline carrier work:
-* [BN1] Corollary 4.16: an actual exact-sequence package and finite-category
-  representation of the middle category; it is not assumed semisimple.
-* [BN1] Theorem 4.8: Hopf monads, their module category and induced Hopf
-  algebra/comodule-kernel comparison.
-* [BN2] Theorem 2.4 and Theorems 3.5–3.6: the induced central algebra,
-  central lifting, finite group-scheme action and its equivariantization.
-* [BN2] Theorems 6.1–6.2: finite-group equivariantization and a tensor
-  equivalence over the specified quotient functor.
-* [BN1] Theorem 0.1: braided/ribbon modularization, the reconstructed fibre
-  functor and group-algebra equivalence carriers.
-* [EG] Theorems 3.4, 3.6, 3.8 and 4.1: the End(M) inclusion, action/evaluation
-  exactness, finite-category FP dimensions, balanced product and dual sequence.
-  Absolute sums of units must not stand in for the relative End(M) image.
-These are absent from this acceptance file; no claim is made that the pinned
-libraries cannot state them.
+`braided_oddSquarefree_equiv_fdRep` states [BN1] Theorem 0.1, the end theorem
+of the roadmap, and `isFiniteSemisimple_of_exactSequence_of_fusion_ends`
+states [BN1] Corollary 4.16. Both are statable at the pins and both carry a
+`sorry`; the carriers their *proofs* need (modularization, the reconstructed
+fibre functor, a finite-category representation of the middle category) are
+roadmap targets and are not needed to state them.
+
+Headlines whose *statements* no pinned carrier supports, with the missing
+carrier in each case:
+
+* [BN1] Theorem 4.8 — no Hopf monad on a monoidal category, hence no monad
+  module category and no induced Hopf algebra to compare a comodule kernel
+  with. README 2.0 owns these interfaces.
+* [BN2] Theorem 2.4 and Theorems 3.5–3.6 — no induced central algebra in the
+  Drinfeld centre and no finite group-scheme action on a tensor category, so
+  the equivariantization in the conclusion cannot be named. README 2.1–2.2
+  own them.
+* [BN2] Theorems 6.1–6.2 — no finite-group equivariantization of a fusion
+  category and no Frobenius–Perron index of a dominant functor. README 1.1
+  and the TensorGroupActionsAndEquivariantization supplier own them.
+* [EG] Theorems 3.4, 3.6, 3.8 and 4.1 — no `End(M)` of a module category as
+  the category of right-exact endofunctors, no `C ⊠ End(M)` action functor
+  and no balanced product `B ⊠_A M`, so relative exactness has no statement
+  carrier. The absolute `IsSumOfUnits` locus must not stand in for the
+  relative `End(M)` image. README 4.1 owns them; the generic relative-image
+  definitions below record the shape the instantiation must take.
 -/
 
 namespace TauCetiRoadmap.ExactSequencesOfTensorCategories
@@ -226,7 +238,56 @@ theorem frobeniusPerronGlobalDim_exactness_criterion
       ∃ Y : A, Nonempty (i.obj Y ≅ X)) := by
   sorry
 
+/-- [BN1] Theorem 0.1: a braided fusion category over an algebraically closed field of
+characteristic zero whose Frobenius–Perron dimension is odd and square-free is tensor
+equivalent to the representation category of a finite group. The body is an unfinished
+headline target. -/
+theorem braided_oddSquarefree_equiv_fdRep [CharZero k] [BraidedCategory B]
+    (N : ℕ) (hodd : Odd N) (hsq : Squarefree N)
+    (hN : TauCeti.frobeniusPerronGlobalDim k B = N) :
+    ∃ (Γ : Type) (_ : Group Γ) (_ : Finite Γ) (e : B ≌ FDRep k Γ),
+      Nonempty e.functor.Monoidal := by
+  sorry
+
 end FPDimCriterion
+
+section MiddleCategoryFusion
+
+universe wK uA vA wA uM vM wM uE vE wE
+
+variable (k : Type wK) [Field k] [IsAlgClosed k]
+variable {A : Type uA} [Category.{vA} A] [Abelian A]
+  [MonoidalCategory A] [MonoidalPreadditive A] [RigidCategory A] [Linear k A]
+  [TauCeti.IsFiniteSemisimpleCategory A]
+  [∀ X Y : A, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ A)]
+  [EssentiallySmall.{wA} A] [Fintype (TauCeti.SimpleClasses A)] [HasFiniteBiproducts A]
+-- The middle category is a finite tensor category. Semisimplicity is the conclusion of
+-- [BN1] Corollary 4.16, not a hypothesis, so `M` carries no semisimplicity instance.
+variable {M : Type uM} [Category.{vM} M] [Abelian M]
+  [MonoidalCategory M] [MonoidalPreadditive M] [RigidCategory M] [Linear k M]
+  [∀ X Y : M, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ M)]
+  [EssentiallySmall.{wM} M] [HasFiniteBiproducts M]
+variable {E : Type uE} [Category.{vE} E] [Abelian E]
+  [MonoidalCategory E] [MonoidalPreadditive E] [RigidCategory E] [Linear k E]
+  [TauCeti.IsFiniteSemisimpleCategory E]
+  [∀ X Y : E, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ E)]
+  [EssentiallySmall.{wE} E] [Fintype (TauCeti.SimpleClasses E)] [HasFiniteBiproducts E]
+
+/-- [BN1] Corollary 4.16: an exact sequence whose two end categories are fusion over an
+algebraically closed field has fusion middle category. The body is an unfinished headline
+target. -/
+theorem isFiniteSemisimple_of_exactSequence_of_fusion_ends
+    [Artinian M] [Noetherian M]
+    (i : A ⥤ M) [i.Monoidal] [i.Linear k] [i.Full] [i.Faithful]
+    [PreservesFiniteLimits i] [PreservesFiniteColimits i]
+    (F : M ⥤ E) [F.Monoidal] [F.Linear k] [F.PreservesMonomorphisms]
+    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
+    (hF : IsDominant F) (hN : IsNormal F)
+    (hK : ∀ X : M, tensorKernelObjects F X ↔ ∃ Y : A, Nonempty (i.obj Y ≅ X)) :
+    TauCeti.IsFiniteSemisimpleCategory M := by
+  sorry
+
+end MiddleCategoryFusion
 
 end
 
