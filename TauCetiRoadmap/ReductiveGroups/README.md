@@ -3418,7 +3418,7 @@ zero. An element of the centre of `𝔤` has no root components and is killed by
 *Needs:* §7.2's root datum and the positive system of a Borel subgroup; §7.3's cocharacter
 description of parabolic subgroups, their `k`-unipotent radicals and the simply transitive action
 of `U(k)` on their Levi `k`-subgroups; Layer 2's adjoint representation and differentials;
-Layer 4's weight decomposition for split tori; the pinned Lie algebras of dynamic subgroups,
+Layer 4's weight decomposition for split tori; Layer 7C's rank-one root maps and root groups; the pinned Lie algebras of dynamic subgroups,
 `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`,
 `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule` and
 `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` (supplier contracts); Mathlib's
@@ -3495,7 +3495,7 @@ Layer 4's weight decomposition for split tori; the pinned Lie algebras of dynami
 
 Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
 and Coxeter groups. Each section states its needs. §§7.1–7.2 need no other section of this layer;
-§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells. §7.6 uses §§7.2–7.3, Layers 2 and 4, and Tau Ceti's Lie algebras of dynamic subgroups.
+§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells. §7.6 uses §§7.2–7.3, Layers 2 and 4, Layer 7C's rank-one root maps and root groups, and Tau Ceti's Lie algebras of dynamic subgroups.
 
 ## Layer 7C: ordered unipotent factors and the contraction proof of Bruhat coordinates
 
