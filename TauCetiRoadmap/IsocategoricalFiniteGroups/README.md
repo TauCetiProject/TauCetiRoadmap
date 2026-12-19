@@ -20,10 +20,6 @@ twist supported on a normal abelian subgroup. This roadmap consumes those
 constructions and owns their finite-group classification and rigidity
 application.
 
-**Authorship and sources.** Jin-Cheng Guu (`jcguu95@gmail.com`) selected this
-scope from EGNO §9.18.1. The roadmap was developed from the sources listed
-below, aided by Muse Spark and Codex.
-
 ## Conventions and scope
 
 - Unless a section explicitly says otherwise, `k` is algebraically closed of
@@ -94,14 +90,39 @@ it to do so would incorrectly force a symmetric equivalence at this stage.
 
 For a twist `J` in 0.2 whose twisted group algebra is cocommutative, form
 `R^J=J₂₁⁻¹J` and the span `H_J` of its left, equivalently right, tensorands.
-Prove that `H_J` is a minimal triangular Hopf subalgebra and is a group algebra
-`k[A]` for an abelian subgroup `A≤G`. After a gauge change, arrange
-`J∈k[A]⊗k[A]`. Prove that `A` is normal and that conjugation by `G` preserves
-the nondegenerate skew form determined by `R^J`.
+Prove that `H_J` is a minimal triangular Hopf subalgebra of `k[G]^J`,
+isomorphic to the group algebra of an abstract abelian group. Replace `J`
+by a twist `Ĵ∈H_Ĵ⊗H_Ĵ` with a triangular Hopf isomorphism
+`k[G]^J≅k[G]^Ĵ`. Only after this replacement identify `H_Ĵ=k[A]`
+for an abelian subgroup `A≤G` of the original group. Prove that `A` is
+normal and that conjugation preserves the nondegenerate skew form.
+
+This section owns three additional support-reduction lemmas, in the finite,
+semisimple, algebraically closed characteristic-zero setting:
+
+1. For the minimal triangular subalgebra `(H_J,R^J)`, the R-matrix induces
+   a Hopf isomorphism to its dual with opposite coproduct. Together with
+   cocommutativity this proves commutativity. Source: [EG] Proposition 3.3
+   and its proof; its attribution to [R] is indirect, not a separately
+   verified theorem number in [R].
+2. For this minimal triangular algebra with Drinfeld element `u=1`, construct
+   a twist `J′∈H_J⊗H_J` with `R^{J′}=R^J`, with the coproduct and twist
+   convention explicitly recorded. Source: [EG] proof of Proposition 3.4;
+   the cited special case of [EG1] Theorem 2.1 is an indirect attribution.
+3. Every normalized symmetric twist of `k[G]` is gauge equivalent to `1`:
+   there is a unit `x` with `ε(x)=1` trivializing it. Apply this to the
+   residual twist `J(J′)⁻¹` in the successive-twist construction, and
+   transport `J′` along the resulting triangular Hopf isomorphism to obtain
+   `Ĵ`. Source: [EG] proof of Proposition 3.4 and the gauge convention in §2;
+   [EG2] Corollary 3.3 is cited there but not independently verified here.
+
+These are targets owned here, not consequences supplied by an ordinary
+R-matrix API. A proof via neutral fibre functors must additionally exhibit
+the isomorphism of the two fibres over the algebraically closed field.
 
 This section consumes the general R-matrix and gauge formulas; it owns the
 support reduction forced by cocommutativity. *Needs:* 0.2;
-`HopfBraidingAndDoubles` ordinary R-matrix API;
+`HopfBraidingAndDoubles` §1.1; the three support-reduction lemmas above;
 `QuasiHopfAlgebrasAndTwists` §§2.1–2.2. Source: [EG] Corollary 3.2 and
 Propositions 3.3–3.5.
 
@@ -132,7 +153,7 @@ is a `2`-cocycle in `Z²(K,A)`, and that its class is independent of `J`, `z`
 and all representatives. This constructs the homomorphism
 `τ:H²(A^∨,kˣ)^K→H²(K,A)` and the class `b=τ(R̄)`.
 
-The current Mathlib low-degree group cohomology API does not yet identify
+At the pin, Mathlib does not identify
 `H²(K,A)` with extension classes; the cochain construction and independence
 proofs are targets here, while generic cohomology complexes are consumed.
 *Needs:* 1.1–1.2; Mathlib `groupCohomology`; explicit normalized cochains.
@@ -163,10 +184,21 @@ Prove both directions of the classification:
 - every finite group isocategorical to `G` is isomorphic to a group obtained
   this way.
 
-Package the result as a classification of isomorphism classes, quotienting the
-input data by the precise automorphism, gauge and coboundary relations used by
-the construction. Do not state only surjectivity of a construction when the
-target says classification. *Needs:* 0.2 and 1.1–1.4. Source: [EG] Theorem 1.3.
+Retain the full classification of group isomorphism classes, with an honest
+quotient contract. Let `D_G` be the admissible data `(A,R)` with the choices
+needed for §§1.3–1.4. Define `d∼d′` exactly when the constructed groups
+`G_{b(d)}` and `G_{b(d′)}` are group-isomorphic. Prove this is an equivalence
+relation, descend the construction, and prove a bijection
+`D_G/∼ ≃ {group isomorphism classes isocategorical to G}`. Well-definedness
+and injectivity use the definition of `∼`; surjectivity and membership are
+the two parts of [EG] Theorem 1.3. This quotient packaging is a consequence
+of the theorem, not a finer parametrisation asserted by the source.
+
+Automorphisms of `G`, gauge changes and extension coboundaries yield
+identifications but are not claimed to generate all fibres. Preserve those
+invariance lemmas separately. *Needs:* 0.2 and 1.1–1.4; quotient by an
+equivalence relation. Source: [EG] Theorem 1.3 (two construction/exhaustion
+statements); the quotient contract above is the explicit derived target.
 
 ## Layer 2: categorical rigidity and change of characteristic
 
@@ -185,10 +217,13 @@ Deduce categorical rigidity for:
 - every finite simple group.
 
 Also recover that the dihedral and quaternion groups of order eight are not
-isocategorical. The simple-group conclusion uses absence of a nontrivial
-proper normal abelian subgroup; it does not invoke the classification of
-finite simple groups. *Needs:* 1.5 and elementary finite-group order
-arguments. Source: [EG] Corollary 1.4 and Remark 1.5.
+isocategorical. For a nonabelian simple group, the support can be neither a nontrivial
+proper normal subgroup nor the whole group. For an abelian simple group,
+which is cyclic of prime order, every alternating bicharacter on its cyclic
+dual is trivial and cannot be nondegenerate on a nontrivial group. This
+includes the order-two case and uses no classification of finite simple groups. *Needs:* 1.5 and elementary finite-group order
+arguments. Source: [EG] Corollary 1.4 and Remark 1.5; strong categorical
+rigidity is defined in section 5 of [EG], immediately before Corollary 5.3.
 
 ### 2.2 Prime-to-characteristic comparison
 
@@ -198,10 +233,22 @@ For an algebraically closed field `k` of characteristic `p`, define
 representation categories are isocategorical, with the same data `(A,R,b)`
 from Theorem 1.3.
 
+The primary Theorem 3.10 is stated for two groups of the same order `n`.
+Retain the displayed formulation for arbitrary `G₁,G₂` by first proving the
+same-order adapter: a monoidal equivalence preserves the based fusion ring
+and its Frobenius–Perron dimension, while Maschke and the regular
+representation give `FPdim(Rep_k(G))=|G|` when `char k` is prime to `|G|`.
+The same calculation applies over `ℂ`. If the two group orders differ,
+both isocategoricality assertions are false; if they agree, apply exactly
+[EG] Theorem 3.10. This adapter is owned here and consumes
+FiniteTensorAndExactModuleCategories §0.5, rather than attributing the
+stronger quantifier to the primary theorem.
+
 The prime-to-order hypothesis is essential to the semisimple lifting argument
 and must be present in the formal signature. No modular-representation
 classification when `p` divides a group order is asserted. *Needs:* 1.5,
-Maschke semisimplicity and roots-of-unity/scalar-extension comparisons.
+Maschke semisimplicity, FiniteTensorAndExactModuleCategories §0.5 and
+roots-of-unity/scalar-extension comparisons.
 Source: [EG] Definition 3.9 and Theorem 3.10.
 
 ## Layer 3: affine pseudosymplectic groups
@@ -217,12 +264,13 @@ identify `A=V` with `A^∨`, construct the twist
 Keep the base-field roles distinct: `V` is over `𝔽₂`, while the twist and
 representation categories are over the characteristic-zero coefficient field
 `k`. *Needs:* 1.3–1.4, finite symplectic spaces and semidirect products.
-Source: [EG] §4 before Theorem 4.1.
+Source: [EG] §4; the displayed twist is in the proof of Lemma 4.2.
 
 ### 3.2 Nontriviality of the extension
 
 For `n≥3`, prove `b≠0`. Restrict to the parabolic
-`P=GL(Y)⋉S²Y*`, construct the explicit cocycle
+`P=GL(Y)⋉U`, where `U` is the additive group of self-adjoint linear maps
+`Y→Y*` (symmetric bilinear forms, denoted `S²Y*` in [EG]), construct the explicit cocycle
 `β∈H²(P,Y*)`, and prove that it is not in the image of the connecting map
 `H¹(P,Y)→H²(P,Y*)`. The proof must include:
 
@@ -232,6 +280,11 @@ For `n≥3`, prove `b≠0`. Restrict to the parabolic
 - `H¹(S²Y*,Y)^{GL(Y)}=0` for `n≥3` (Lemma 4.5);
 - naturality of the long exact sequence used to pass to `H²(P,V)`.
 
+Retain the natural conjugation action of `GL(Y)` on these self-adjoint maps.
+In characteristic two, do not replace `U` by a polynomial symmetric-square
+carrier or by the diagonal `v↦B(v,v)` without constructing the exact
+comparison: a nonzero alternating form has zero diagonal.
+
 This is a genuine cohomological nontriviality proof, not a small-order matrix
 sanity check. *Needs:* 3.1 and the low-degree cohomology exact sequence.
 Source: [EG] Theorem 4.1 and Lemmas 4.2–4.5.
@@ -239,37 +292,60 @@ Source: [EG] Theorem 4.1 and Lemmas 4.2–4.5.
 ### 3.3 Nonisomorphic isocategorical groups
 
 For `n≥3`, prove that `ASp(V)` and `APs(V)` are isocategorical but not
-isomorphic. The tensor equivalence follows from 1.5. For nonisomorphism, show
-that an isomorphism would preserve the unique normal subgroup `V` of its order
-and therefore identify the extension classes, contradicting 3.2.
+isomorphic. The tensor equivalence follows from 1.5. For nonisomorphism, this section owns the finite classical-group lemma
+that `Sp_{2n}(𝔽₂)` is nonabelian simple for `n≥3`, and the consequent
+unique-normal-subgroup argument. Source: [EG] §4, the paragraph immediately
+after Theorem 4.1, which cites [Go]; the classical-group lemma is a target,
+not an existing pinned declaration certified here. In both extensions a
+normal subgroup of order `|V|=2^{2n}` has image in the simple quotient.
+The image cannot be the whole quotient because `|Sp_{2n}(𝔽₂)|>|V|`, so
+the subgroup is `V`. Prove the order inequality as part of this argument.
+An abstract isomorphism therefore preserves `V` and induces compatible
+automorphisms on the kernel and quotient. Track their induced transport of
+extension classes: transport preserves the zero class, contradicting the
+nonzero class from §3.2. Do not infer equality of fixed-coordinate classes
+without recording these automorphisms.
 
-Construct the projective Weil representation of `APs(V)` and record that, for
-`n≥4`, its small degree gives an independent nonisomorphism witness. State
+Construct the irreducible projective Weil representation of `APs(V)` of
+degree `2^n`. Outside the formal targets, record the independent
+Landazuri–Seitz comparison for `n≥4`, as reported by [EG] §6 item 2:
+`ASp(V)` has no irreducible nontrivial projective representation of degree
+`2^n` or smaller. [LS] is an indirect reference here; its original lower
+bound and the passage from `Sp(V)` to `ASp(V)` require direct verification
+before being made additional proof targets. State
 explicitly that the tensor equivalence does not extend to an equivalence of
 projective representations. The latter is a distinction check, not an extra
-input to Theorem 1.2. *Needs:* 3.1–3.2 and projective representations from
-`InductionRestriction`. Source: [EG] Theorem 1.2, Proposition 6.1 and the
+input to Theorem 1.2. *Needs:* 3.1–3.2; the simplicity, order inequality, unique-normal-subgroup
+and extension-transport targets above; `InductionRestriction` §7.2. Source: [EG] Theorem 1.2, Proposition 6.1 and the
 discussion following Remark 6.2.
 
 ### 3.4 Intrinsic model and pseudosymplectic subgroup
 
-Build the extraspecial central extension `T` of `V`, identify
-`Aut₀(T)≅APs(V)`, and match its distinguished projective representation with
+Build the extraspecial Heisenberg group `E` of order `2^{2n+1}`, then
+its central product `T=(E×ℤ/4)/⟨(−1,2)⟩`. Prove `|T|=2^{2n+2}` and
+`Z(T)≅ℤ/4`; `T` itself is not extraspecial. Define `Aut₀(T)` to consist
+of automorphisms fixing the centre pointwise, identify `Aut₀(T)≅APs(V)`, and match its distinguished projective representation with
 the Weil representation. Construct `Ps(V)` as the subgroup of pairs `(g,Q)`
 and identify it with the preimage of the appropriate orthogonal group under
 `APs(V)→Sp(V)`. This section is downstream structure and is not needed for the
 classification proof. *Needs:* 3.3, extraspecial groups and quadratic forms in
-characteristic two. Source: [EG] Proposition 6.3 and §6.4.
+characteristic two. Source: [EG] Proposition 6.3 and §6 item 4 (not Remark 6.4).
 
 ## Layer 4: ordinary Hopf isomorphisms of triangular twists
 
 ### 4.1 Categorical isomorphisms
 
-Define a categorical isomorphism `G₁→G₂` as data `(A,J,f)` where `A◁G₁` is
+Define a categorical isomorphism `G₁→G₂` as data `(J,A,f)` where `A◁G₁` is
 abelian, `J∈k[A]⊗k[A]` has invariant maximal-rank `R^J`, and
-`f:k[G₁]^J≅k[G₂]` is a Hopf isomorphism. Define gauge equivalence and trivial
-categorical isomorphisms, and prove that categorical isomorphisms exist exactly
-for isocategorical groups. Establish finiteness up to gauge equivalence.
+`f:k[G₁]^J≅k[G₂]` is a Hopf isomorphism. Use the §2 convention `Δ^J(a)=J⁻¹Δ(a)J` and
+`J^x=Δ(x)J(x⁻¹⊗x⁻¹)` for a unit `x` with `ε(x)=1`.
+The resulting triangular Hopf isomorphism is `Ad(x):k[G₁]^J→k[G₁]^{J^x}`.
+Define the gauge relation on categorical isomorphisms to be generated by
+`(J,A,f)∼(J^x,A′,f∘Ad(x)⁻¹)` whenever the transformed triple is admissible;
+`A′` is its minimal support. Do not assert that an arbitrary conjugate of
+`k[A]` is a subgroup algebra. Define trivial to mean equivalent to
+`(1,1,f)` with `f` induced by a group isomorphism. Prove that categorical
+isomorphisms exist exactly for isocategorical groups. Establish finiteness up to gauge equivalence.
 
 Maximal rank is nondegeneracy of the supported R-matrix; it is not matrix rank
 over `k` of the underlying group algebra. *Needs:* 1.1–1.5. Source: [EG]
@@ -280,7 +356,10 @@ Definition 5.1.
 Given twists `J₁,J₂`, classify Hopf isomorphisms
 `k[G₁]^{J₁}→k[G₂]^{J₂}`. Prove that every such map factors as a triangular Hopf
 isomorphism followed by a categorical isomorphism `(J,A,f)`, and that an
-isomorphism exists exactly when `J·f⁻¹(J₂)` is gauge equivalent to `J₁`.
+isomorphism exists exactly when there exists a categorical isomorphism
+`(J,A,f):G₁→G₂` such that `J·(f⁻¹⊗f⁻¹)(J₂)` is gauge equivalent to `J₁`.
+Here the inverse Hopf map is applied to both tensor factors, and the product
+is taken in this order.
 
 Preserve the order of twist multiplication and pullback in the formal theorem;
 commuting these factors is not justified. *Needs:* 4.1 and the exact gauge
@@ -302,26 +381,84 @@ Corollary 5.3.
 - `NonsymmetricTannakaReconstruction` §§2.2 and 4.1–4.3 supplies
   reconstruction, twisted fibre functors and the normal-abelian commutativity
   criterion.
-- `HopfBraidingAndDoubles` supplies ordinary triangular Hopf and R-matrix
+- `HopfBraidingAndDoubles` §1.1 supplies ordinary triangular Hopf and R-matrix
   conventions. Equality or braided equivalence of doubles is not used as an
   isocategorical criterion.
-- `InductionRestriction` supplies projective representations and twisted group
+- `InductionRestriction` §7.2 supplies projective representations and twisted group
   algebras. A Drinfeld twist of the coproduct is not a twisted group-algebra
   multiplication.
+- FiniteTensorAndExactModuleCategories §0.5 supplies abstract Frobenius–Perron
+  dimension invariance for §2.2; this roadmap owns the regular-representation
+  order calculation and same-order adapter.
 - Generic finite-group extension and cohomology complexes are consumed from
-  Mathlib and the relevant algebraic-topology roadmaps. The missing explicit
+  Mathlib. The missing explicit
   transgression-to-extension comparison is built in §§1.3–1.4.
 - This roadmap does not classify all monoidal autoequivalences of `Rep(G)`, all
   triangular semisimple Hopf algebras, or all groups with equivalent character
   tables. It does not claim a modular-characteristic theorem when `p∣|G|`.
 
+## Checks and completion contract
+
+**Check: different supports, the same output class.** For
+`D₈=⟨r,s | r⁴=s²=1, srs=r⁻¹⟩`, put `a=r²`, `b=s` and
+`A={1,a,b,ab}`. Write characters of `A` as `χ=(χ₁,χ₂)∈𝔽₂²`.
+Conjugation by the nontrivial quotient element acts on characters as
+`T(χ₁,χ₂)=(χ₁,χ₁+χ₂)`. Choose
+`J(χ,ψ)=(-1)^(χ₁ψ₂)` and `z(q)(χ)=i^χ₁`. The ratio
+`J(Tχ,Tψ)/J(χ,ψ)=(-1)^(χ₁ψ₁)` equals `d z(q)`.
+Consequently `b̃(q,q)(χ)=(-1)^χ₁`, which is the element `a` of `A`.
+The modified multiplication on coordinates `r^i s^j` is
+`(i,j)⋆(k,l)=(i+(-1)^j k+2(i mod 2)(k mod 2) mod 4, j+l mod 2)`.
+The assignments from the original group `r↦r⋆s`, `s↦s` satisfy the
+D₈ relations and give a bijective homomorphism to the modified group.
+Thus this order-four support and the trivial support have the same output
+isomorphism class. Their different support orders prevent identification
+by group automorphisms, gauge transformations or extension coboundaries.
+This explicit finite calculation is a derived check, not an example quoted
+from [EG]. An admissible datum alone does not imply nonrigidity.
+
+**Check: scalar convention.** The definition of `Isocategorical` does not
+ask for a `k`-linear functor. Prove that a strong-monoidal equivalence of
+these additive categories is semilinear for the field automorphism `σ`
+induced on `End(𝟙)=k`. Composing with scalar transport along `σ⁻¹` yields
+a `k`-linear tensor equivalence. This normalization is a target needed when
+applying the `k`-linear reconstruction theorem in §0.2; it is not assumed
+from a bare monoidal structure without proof.
+
+`Suggested.lean` contains proved closure sanity checks and six explicitly
+unproved headline contracts: odd-order rigidity, twice-odd-order rigidity,
+simple-group rigidity, the `D₈/Q₈` distinction, existence of a nonrigid
+group over `ℂ`, and the prime-to-characteristic comparison. Their `sorry`
+bodies are roadmap obligations, not validated proofs. Full completion also
+requires the actual support, transgression, modified group and quotient
+classification in §§1.1–1.5, the §3.2 nonvanishing proof and §3.3 extension
+comparison, and the §4.2 quantified factorization theorem. None of these
+goals is discharged by the simpler consequence signatures.
+
 ## References
 
 - [EG] P. Etingof and S. Gelaki, *Isocategorical Groups*, International
   Mathematics Research Notices 2001, no. 2, 59–76,
-  arXiv:[math/0007196](https://arxiv.org/abs/math/0007196). Definition 1.1,
+  arXiv:[math/0007196v1](https://arxiv.org/abs/math/0007196v1). All numbered
+  locators here use arXiv v1; the journal citation is bibliographic and its
+  numbering has not been checked. Definition 1.1,
   Theorems 1.2–1.3, Corollary 1.4, Lemma 3.1, Theorems 3.10, 4.1 and 5.2,
   Corollary 5.3, and §6.
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor
   Categories*, Mathematical Surveys and Monographs 205, AMS, 2015,
   §9.18.1.
+
+- [R] D. E. Radford, *Minimal quasitriangular Hopf algebras*, Journal of
+  Algebra 157 (1993), 285–315. Indirect attribution through [EG] Proposition 3.3.
+- [EG1] P. Etingof and S. Gelaki, *Some Properties of Finite Dimensional
+  Semisimple Hopf Algebras*, Mathematical Research Letters 5 (1998), 191–197.
+  Theorem 2.1 is cited indirectly through [EG] Proposition 3.4.
+- [EG2] P. Etingof and S. Gelaki, *The Classification of Triangular Semisimple
+  and Cosemisimple Hopf Algebras Over an Algebraically Closed Field*, IMRN
+  2000, no. 5, 223–234. Corollary 3.3 is cited indirectly through [EG].
+- [Go] D. Gorenstein, *Finite simple groups. An introduction to their
+  classification*, Plenum, 1982. Indirect source for the symplectic-group
+  simplicity used in [EG] §4; no book theorem number is certified here.
+- [LS] V. Landazuri and G. Seitz, *On the minimal degrees of projective
+  representations of the finite Chevalley groups*, Journal of Algebra 32
+  (1974), 418–443. Indirect comparison through [EG] §6 item 2.
