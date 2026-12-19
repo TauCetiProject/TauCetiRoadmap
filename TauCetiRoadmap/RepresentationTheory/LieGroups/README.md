@@ -1888,6 +1888,47 @@ unit-exponential comparisons, the universal cover, the complexified Lie algebras
 groups, the matrix polar decomposition and maximal compact subgroups, completeness of left-invariant
 metrics, the Chevalley involution of a Serre presentation.
 
+### 7.13 Compact two-eigenvalue reduction and low-dimensional images
+
+For a compact Lie group G and a faithful irreducible finite-dimensional
+unitary representation V, suppose a conjugacy class topologically
+generates G and acts with exactly two distinct eigenvalues whose ratio
+is neither 1 nor −1. Assume G/Z(G) has positive dimension. Prove
+irreducibility on the universal cover of the connected derived group,
+that this derived group is simple, and G=G⁰Z(G). Construct the cyclic
+weight/isotypic-block eigenvalue lemma, stable maximal-torus reduction,
+commutant/tensor-factor argument and the reduction to highest weights.
+Classify the continuous two-eigenvalue possibilities as fundamental
+exterior powers of SU(l+1), spin of Spin(2l+1), standard Sp(2l), and
+vector/half-spin of Spin(2l), with the ranks and isomorphism coincidences
+of FLW's Theorem 1.1. For dimensions 5 and 8 supply the explicit candidate
+and eigenvalue-multiplicity exclusions used by the fifth-root Jones
+representations. Positive dimension of G, without quotienting its centre,
+is not sufficient. A finite image is not covered by this theorem. Supply the finite closed
+subgroup classification of PU(2)≃SO(3) into cyclic, dihedral, tetrahedral,
+octahedral and icosahedral groups, with their possible rotation orders
+and axes. This is the small-dimensional infinite-image supplier, not a
+classification of finite groups in arbitrary unitary dimensions.
+
+*Needs:* §2.2, §5A.1, §6.5, §7.4; RepresentationTheory.CompactGroups §2.1–2.3; RepresentationTheory.LieHighestWeight §6.2.
+
+### 7.14 Closed subdirect products and independent special-unitary factors
+
+For a closed subgroup K≤G₁×G₂ of compact groups with both projections
+surjective, construct the closed normal projection kernels N₁,N₂ and
+the continuous quotient isomorphism G₁/N₁≃G₂/N₂ whose graph is K.
+Prove the full-product conclusion for connected compact semisimple
+groups with nonisomorphic simple adjoint quotients, retaining centres
+and finite kernels. Unrelated central torus factors can share a quotient
+and are not covered by this conclusion.
+In particular, a closed subdirect subgroup of SU(5)×SU(8) is the whole
+product. Build the finite-product and finite-index connected-closure
+lemmas used for determinant-normalized instruction sets. The diagonal
+in G×G is the counterexample when the common quotient exists; do not
+assert separate projection density implies joint density.
+
+*Needs:* §2.2, §5.2; Mathlib Subgroup, QuotientGroup, compact topological groups, continuity and quotient maps.
+
 ## Layer 8: Borel–Weil, flag manifolds, and Bruhat
 
 ### 8.1 Borel subgroups and the flag manifold
