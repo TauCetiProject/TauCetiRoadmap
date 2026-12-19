@@ -60,9 +60,10 @@ Not prototyped: the predicate language `set⁺` and relative admissibility (§0.
 statements here are the case of the empty predicate), the Mostowski collapse of §1.6 for arbitrary
 well-founded extensional relations, condensation (§2.4), relativization (§§3.1, 3.5), the `Δ₁`
 presentation of syntax and proof objects (§4.5), constant substitution in internal derivations
-(§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), admissible
-boundedness (§6.5), the neutrality of padding and Nadel's theorem as stated by Marker (§7.4).
-Layer 1 is stated for admissible sets; the roadmap states it for every model of `KP`.
+(§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), the neutrality of
+padding and Nadel's theorem as stated by Marker (§7.4). `Σ` collection and `Δ₁` separation are
+stated for every model of `KP` and for admissible sets; `Σ` reflection and recursion are stated for
+admissible sets, the transitive case of the roadmap's statement for every model of `KP`.
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
 should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of
@@ -220,8 +221,8 @@ theorem IsSigma.realize_of_subset {A B : ZFSet.{u}} (hA : A.IsTransitive)
   sorry
 
 /-- §1.3: **`Σ` collection** in an admissible set: if a `Σ` relation has a witness for every element
-of `u ∈ A`, some `v ∈ A` contains a witness for each of them (Barwise §I.4). The roadmap states
-§§1.3–1.4 for every model of `KP`, which truncation (§1.6) needs; this is the transitive case. -/
+of `u ∈ A`, some `v ∈ A` contains a witness for each of them (Barwise §I.4). This is the transitive
+case of `exists_sigma_collection_of_model`. -/
 theorem exists_sigma_collection {A : ZFSet.{u}} (hA : IsAdmissible A) {R : (Fin 2 → A) → Prop}
     (hR : IsSigmaDefinable A R) (u : A) (h : ∀ x : A, x.1 ∈ u.1 → ∃ y, R ![x, y]) :
     ∃ v : A, ∀ x : A, x.1 ∈ u.1 → ∃ y : A, y.1 ∈ v.1 ∧ R ![x, y] := by
@@ -231,6 +232,26 @@ theorem exists_sigma_collection {A : ZFSet.{u}} (hA : IsAdmissible A) {R : (Fin 
 theorem exists_deltaOne_separation {A : ZFSet.{u}} (hA : IsAdmissible A)
     {P : (Fin 1 → A) → Prop} (hP : IsDeltaOneDefinable A P) (u : A) :
     ∃ s ∈ A, ∀ x : A, x.1 ∈ s ↔ x.1 ∈ u.1 ∧ P ![x] := by
+  sorry
+
+/-- §1.3: **`Σ` collection in every model of `KP`**, which truncation (§1.6) needs: the models
+need not be well-founded, and membership is the interpretation of `∈`. -/
+theorem exists_sigma_collection_of_model {N : Type w} [Language.set.Structure N] [Nonempty N]
+    (hN : N ⊨ KP.theory) {p : ℕ} {φ : Language.set.Formula (Fin 2 ⊕ Fin p)} (hφ : IsSigma φ)
+    (w : Fin p → N) (u : N)
+    (h : ∀ x : N, Structure.RelMap mem ![x, u] → ∃ y, φ.Realize (Sum.elim ![x, y] w)) :
+    ∃ v : N, ∀ x : N, Structure.RelMap mem ![x, u] →
+      ∃ y : N, Structure.RelMap mem ![y, v] ∧ φ.Realize (Sum.elim ![x, y] w) := by
+  sorry
+
+/-- §1.3: **`Δ₁` separation in every model of `KP`**: a subclass defined in `N` both by a `Σ`
+formula and by the negation of one meets every element of `N` in an element of `N`. -/
+theorem exists_deltaOne_separation_of_model {N : Type w} [Language.set.Structure N] [Nonempty N]
+    (hN : N ⊨ KP.theory) {p : ℕ} {φ ψ : Language.set.Formula (Fin 1 ⊕ Fin p)} (hφ : IsSigma φ)
+    (hψ : IsSigma ψ) (w : Fin p → N)
+    (hc : ∀ x : N, φ.Realize (Sum.elim ![x] w) ↔ ¬ ψ.Realize (Sum.elim ![x] w)) (u : N) :
+    ∃ s : N, ∀ x : N, Structure.RelMap mem ![x, s] ↔
+      Structure.RelMap mem ![x, u] ∧ φ.Realize (Sum.elim ![x] w) := by
   sorry
 
 /-- §1.4: the graph `{(y, F y) | y ∈ x}` of a function on `A` over the elements of `x ∈ A`. -/
@@ -1185,6 +1206,20 @@ ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.5. -/
 theorem exists_omega1CKRel_eq {α : Ordinal.{0}} (hω : Ordinal.omega0 < α)
     (hc : α.card ≤ Cardinal.aleph0) (hα : IsAdmissibleOrdinal α) :
     ∃ a : Set ℕ, omega1CKRel a = α := by
+  sorry
+
+/-- §6.5: **admissible boundedness** (Barwise §VII.3). A theory that is `Σ` on a countable
+admissible set `A`, in an admissible language, and has models in which the relation `R` is
+well-founded of every rank below `o(A)`, has a model in which `R` is ill-founded. -/
+theorem exists_model_not_wellFounded {L : FirstOrder.Language.{u, v}} {A : ZFSet.{0}}
+    (hA : IsAdmissible A) [Countable A] {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ)
+    (R : L.Relations 2) {T : L.Theoryω} (hTA : ∀ σ ∈ T, code κ σ ∈ A)
+    (hT : IsSigmaOnSet A (code κ '' T))
+    (h : ∀ β < ordinalOf A, ∃ (N : Type) (_ : L.Structure N)
+        (hwf : WellFounded fun x y : N => Structure.RelMap R ![x, y]),
+        T.Model N ∧ ∃ x, β ≤ (hwf.apply x).rank) :
+    ∃ (N : Type) (_ : L.Structure N), Nonempty N ∧ T.Model N ∧
+      ¬ WellFounded fun x y : N => Structure.RelMap R ![x, y] := by
   sorry
 
 /-! ### Layer 7: Nadel's bound -/
