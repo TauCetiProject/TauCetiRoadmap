@@ -38,12 +38,14 @@ interpolation formula and the Aldous–Hoover representation of exchangeable arr
 the model and proves the facts that hold at every temperature. Layer 2 treats the
 Sherrington–Kirkpatrick model at high temperature, with the cavity method, and proves that the
 high-temperature picture fails beyond the Almeida–Thouless line. Layers 3, 4 and 5 are about random
-measures on a Hilbert space and do not mention spins: Layer 3 represents exchangeable Gram arrays,
-Layer 4 constructs the Ruelle probability cascades, and Layer 5 proves ultrametricity. Layer 6
-defines the Parisi functional and proves Guerra's bound from Layers 1, 4 and 5. Layer 7 proves the
-matching lower bound, which needs all of Layers 1 and 3–6. Layer 8 derives from the Parisi formula
-the convergence of the overlaps in generic models, and shows that the free energy does not depend on
-the law of the couplings.
+measures on a Hilbert space: Layer 3 represents exchangeable Gram arrays, Layer 4 constructs the
+Ruelle probability cascades, and Layer 5 proves ultrametricity. Their theorems hold for all random
+measures; the model enters only in 3.1 and 3.4, which identify its overlap array as a Gram array and
+define its asymptotic Gibbs measures, and Layer 4 uses the Gaussian integration by parts of 1.2.
+Layer 6 defines the Parisi functional and proves Guerra's bound from Layers 1, 4 and 5. Layer 7
+proves the matching lower bound, which needs all of Layers 1 and 3–6. Layer 8 derives from the
+Parisi formula the convergence of the overlaps in generic models, and shows that the free energy
+does not depend on the law of the couplings.
 
 ## Conventions
 
@@ -118,8 +120,9 @@ product of the Gaussian law of that covariance with `κ^N`; `partitionFunction`,
   `β²`, each on two configurations, and `F_2 = log 2 + ½ E log cosh(β z/√2)`. At `β = 1` this is
   `0.79790`, below the bound `log 2 + β²/4 = 0.94315` of 1.5.
 - `ξ = 0`: the Gibbs law is the product of spins of mean `tanh h_i` and
-  `F_N = log 2 + E log cosh h`.
-- `β_p = 0` for `p ≠ 1`: `H(σ) = β_1 Σ_i g_i σ_i`, so `F_N = log 2 + E log cosh(h + β_1 z)`.
+  `F_N = log 2 + E log cosh h` for `N ≥ 1`.
+- `β_p = 0` for `p ≠ 1`: `H(σ) = β_1 Σ_i g_i σ_i`, so `F_N = log 2 + E log cosh(h + β_1 z)` for
+  `N ≥ 1`.
 - Without the factor `1/N` in the overlap the field would have covariance of order `N³` for the
   Sherrington–Kirkpatrick model, and `F_N` would be unbounded.
 
@@ -341,8 +344,8 @@ Take `λ = s + 2tβ²` at time `t`. For the free energy, insert the second momen
 
 - `N = 1`, `h = 0`: `R = ±1` and `q = 0`, so the first bound reads `e^t ≤ (1 − 2t − 4β²)^(−1/2)`,
   which follows from `e^{2t} ≤ 1/(1 − 2t)`.
-- `β = 0`: `ν((R_{1,2} − q)²) = (1 − q²)/N` exactly, with `q = E tanh² h`, and
-  `F_N = rsFunctional 0 κ q` for every `N`.
+- `β = 0` and `N ≥ 1`: `ν((R_{1,2} − q)²) = (1 − q²)/N` exactly, with `q = E tanh² h`, and
+  `F_N = rsFunctional 0 κ q`.
 
 ### 2.4 The cavity method
 
@@ -415,7 +418,8 @@ Jensen's inequality. The second item expands the two densities on `{−1, 1}^n` 
 ### 2.6 Local fields and the Thouless–Anderson–Palmer equations
 
 Let `0 ≤ β < 1/2`, let `h` be a constant field, `q = rsOverlap β δ_h`, and let `g_{ij} = g_{ji}` be
-the couplings of 1.1. Constants `K` depend on `β`, `h` and the integers named, not on `N`.
+the couplings of 1.1. Constants `K` depend on `β`, `h`, the integers named and, in the third item,
+on `U`, but not on `N`.
 
 - For each `n` there is, for `N ≥ n`, a coupling of the disorder with independent standard Gaussian
   variables `z_1, …, z_n` such that `E Σ_{i ≤ n} (⟨σ_i⟩ − tanh(β z_i √q + h))² ≤ K/N` (T, Theorem
@@ -441,6 +445,8 @@ argument is conditionally Gaussian with variance `(β²/N) Σ_i ⟨σ_i⟩₋²`
 **Checks.**
 
 - `h = 0`: `q = 0`, `⟨σ_i⟩ = 0` and the first two items hold with `K = 0`.
+- `K` must depend on `U` in the third item: for `β = h = 0`, `N = k = 1` and `U(t) = M t²`, the two
+  averages are `M y_1²` and `M`, and the left side is `2M²`.
 - `β = 0`: `⟨σ_i⟩ = tanh h`, again with `K = 0`.
 - The term `β²(1 − q)⟨σ_N⟩` is of order one, so the equation without it fails for `h ≠ 0` and
   `β > 0`.
@@ -991,8 +997,10 @@ and equal to `a`, `b` and `c` between points of different groups. Realise it by 
 
 **Checks.**
 
-- The array of 4.4 is ultrametric by construction: two of the three numbers `α ∧ β`, `α ∧ γ`,
-  `β ∧ γ` are equal and the third is not smaller.
+- For `q_0 ≤ ⋯ ≤ q_r` the array of 4.4 is ultrametric by construction: two of the three numbers
+  `α ∧ β`, `α ∧ γ`, `β ∧ γ` are equal and the third is not smaller. For other levels it need not be:
+  with `r = 1`, `q = (1, 0)` and the leaves `0`, `0`, `1`, the three entries are `0`, `1` and `1`.
+  That array is not a Gram array, so 5.4 does not apply to it.
 - The identities are used: for `G` uniform on three points of the circle at angles `0`, `π/6` and
   `π/3`, `R_{1,3} = ½ < cos(π/6) = min(R_{1,2}, R_{2,3})` with positive probability.
 
@@ -1086,11 +1094,10 @@ integral `(1/ζ) log E e^{ζ √v z} = ζ v/2`.
   `f_1(x) = log(2 cosh x) + ½(ξ'(1) − ξ'(q))`, and `𝒫(ζ)` is the bound of 2.2,
   `log 2 + E log cosh(h + z √ξ'(q)) + ½(ξ(1) − ξ(q) − (1 − q)ξ'(q))`.
 - `β_p = 0` for `p ≠ 1`: `θ = 0` and `ξ'` is constant, so `𝒫(ζ) = log 2 + E log cosh(h + β_1 z)` for
-  every `ζ`, which is `F_N` by 1.1.
+  every `ζ`, which is `F_N` for `N ≥ 1` by 1.1.
 - `β = 2`, `h = 0`, `ξ(x) = β² x²/2`: the smallest value at a point mass is `1.58479`, at
-  `q = 0.5304`; with `ζ = (0.2, 1, 1)` and `q = (0, 0.6, 1)`, that is
-  `μ = 0.2 δ_0 + 0.8 δ_{0.6}`, the value is `1.58261`, so the infimum is not attained at a point
-  mass.
+  `q = 0.5304`; with `ζ = (0.2, 1, 1)` and `q = (0, 0.6, 1)`, that is `μ = 0.2 δ_0 + 0.8 δ_{0.6}`,
+  the value is `1.5826108…`, at most `1.582611`, so the infimum is not attained at a point mass.
 
 ### 6.2 Continuity of the Parisi functional
 
@@ -1124,8 +1131,9 @@ by `½(θ(q_{p+1}) − θ(q_p)) = ½ ∫ t ξ''(t) dt`, in the same interval. Th
 
 For `x = (x_p)_{p ≥ 1} ∈ [0, 3]^ℕ`, let `g_p` be independent centred Gaussian fields on the
 configurations of covariance `R^p`, independent of the disorder, and `g = Σ_{p ≥ 1} 2^(−p) x_p g_p`
-(P, (3.17)–(3.19)). For a real function `H` on the configurations, random or not, consider the Gibbs
-law of weight `exp(H + s g)`, with `s ≥ 0`.
+(P, (3.17)–(3.19)). Let `H` be a real function on the configurations, either fixed or random; a
+random `H` is measurable, independent of the fields `g_p`, and has `E|log Σ_σ e^{H(σ)}| < ∞`.
+Consider the Gibbs law of weight `exp(H + s g)`, with `s ≥ 0`.
 
 - The variance of `g` is at most `3`, and
   `0 ≤ E log Σ_σ e^{H + s g} − E log Σ_σ e^H ≤ 3s²/2` (P, (3.21)).
@@ -1150,8 +1158,8 @@ of the overlaps of `n ≥ 2` replicas with `|f| ≤ 1` and `p ≥ 1` put
 
 `Δ(f, n, p) = |E⟨f R_{1,n+1}^p⟩ − (1/n) E⟨f⟩ E⟨R_{1,2}^p⟩ − (1/n) Σ_{l=2}^n E⟨f R_{1,l}^p⟩|`,
 
-and let `E_x` be the average over independent `x_p` uniform on `[1, 2]`. Prove: if
-`v(s) ≤ 4^(−p) s²`, then
+and let `E_x` be the average over independent `x_p` uniform on `[1, 2]`. Prove: if `s > 0`
+and `v(s) ≤ 4^(−p) s²`, then
 
 - `E_x E⟨|g_p − E⟨g_p⟩|⟩ ≤ 2 + 48 √v(s)` (P, Theorem 3.3),
 - `E_x Δ(f, n, p) ≤ (2^p/n)(2/s + 48 √v(s)/s)` (P, (3.38)).
@@ -1181,12 +1189,19 @@ For every `ε > 0`, as `s → ∞` the supremum over `N ≥ 1` and over all func
 configurations of `N` spins of `E_x E⟨1{R_{1,2} ≤ −ε}⟩`, for the weight `exp(H + s g)` of 6.3, tends
 to `0` (P, Theorem 3.4).
 
-Route: repeat the second item of 5.1 with the approximate identities of 6.4: with a polynomial `ψ`
-close to `1{x ≤ −ε}` the probability that all overlaps of `n` replicas are at most `−ε` is bounded
-below by a power of `P(R_{1,2} ≤ −ε)` minus errors that tend to `0` uniformly in `N` and `H`, and it
-is `0` for `n > 1 + 1/ε`.
+Route: by contradiction and compactness. Otherwise there are `δ > 0`, `s_k → ∞`, `N_k` and `H_k`
+with `E_x E⟨1{R_{1,2} ≤ −ε}⟩ ≥ δ`. Let `Δ(x) = Σ_j 2^(−j) Δ(f_j, n_j, p_j)`, with `Δ` of 6.4 and
+`(f_j, n_j, p_j)` an enumeration of all monomials in the overlaps of `n_j ≥ 2` replicas and all
+powers. For fixed `H`, `v(s) ≤ √3 s`, so by 6.4 each `E_x Δ(f_j, n_j, p_j)` tends to `0` uniformly
+in `N` and `H`, and so does `E_x Δ(x)`, the terms being bounded by `3`. The set of `x` with
+`E⟨1{R_{1,2} ≤ −ε}⟩ ≥ δ/2` has probability at least `δ/2`; by Markov's inequality it contains `x^k`
+with `Δ(x^k) → 0`. By 3.4, along a subsequence the laws of the overlap arrays converge to a law `ρ`
+that is, off the diagonal, the law of the Gram array of a random measure on the unit ball. Every
+`Δ(f_j, n_j, p_j)` vanishes in the limit, so by 3.5 `ρ` satisfies the Ghirlanda–Guerra identities.
+The event `{R_{1,2} ≤ −ε}` is closed, so its probability under `ρ` is at least `δ/2`, against 5.1.
 
-*Needs:* §3.5, §5.1, §6.4; Mathlib `polynomialFunctions_closure_eq_top`.
+*Needs:* §§3.4–3.5, §5.1, §6.4; Mathlib
+`MeasureTheory.ProbabilityMeasure.limsup_measure_closed_le_of_tendsto`.
 
 **Checks.**
 
@@ -1203,13 +1218,19 @@ every order parameter `ζ`, `limsup_N F_N ≤ 𝒫(ζ)` (P, Theorem 3.5, without
 Route: by 6.2 assume `0 < ζ_0 < ⋯ < ζ_{r−1} < 1`. On pairs `(σ, α)` of a configuration and a leaf,
 with weights `v_α exp(Σ_i h_i σ_i)`, interpolate by 1.3 between `H(σ) + Σ_{i ≤ N} y_i(α)` at `t = 1`
 and `Σ_{i ≤ N} z_i(α) σ_i` at `t = 0`, where `z_i` and `y_i` are independent copies of the fields of
-6.1; add the perturbation `s_N g(σ)` of 6.3, with `s_N = N^γ`. With `a = R_{1,2}` and
+6.1. By the last item of 4.3 the values at `t = 0` and `t = 1` are
+`N E log Σ_α v_α 2cosh(z(α) + h)` and `N F_N + N E log Σ_α v_α e^{y(α)}`. With `a = R_{1,2}` and
 `b = q_{α¹ ∧ α²}`, the derivative of `1/N` times the logarithm is
-`−½ E⟨ξ(a) − ξ(b) − ξ'(b)(a − b)⟩_t`, the diagonal terms cancelling because `R_{1,1} = q_r = 1`. If
-`ξ` is convex on `[−1, 1]`, this is nonpositive. In general `ξ` is convex on `[0, 1]`, so the
-integrand is at least `−Lε` when `a ≥ −ε`, and 6.5, applied to the marginal on the configurations
-with everything else fixed, makes the event `a < −ε` negligible. By the last item of 4.3 the values
-at `t = 0` and `t = 1` are `N E log Σ_α v_α 2cosh(z(α) + h)` and `N F_N + N E log Σ_α v_α e^{y(α)}`.
+`−½ E⟨ξ(a) − ξ(b) − ξ'(b)(a − b)⟩_t`, the diagonal terms cancelling because `R_{1,1} = q_r = 1`.
+
+If `ξ` is convex on `[−1, 1]`, the derivative is nonpositive, and `F_N ≤ 𝒫(ζ)` for every `N ≥ 1`.
+In general `ξ` is convex on `[0, 1]`, so the integrand is at least `−Lε` when `a ≥ −ε`. Add the
+perturbation `s_N g(σ)` of 6.3, with `s_N = N^γ` and `0 < γ < 1/2`, to the energy all along the
+path, and average over `x` as in 6.5. Then 6.5, applied to the marginal on the configurations with
+everything else fixed, makes the event `a < −ε` negligible. By the first item of 6.3, whose proof
+by Jensen's inequality applies to these weighted sums, the perturbation changes the logarithm at
+each end point by at most `3s_N²/2`, which is `o(N)`. So `limsup_N F_N ≤ 𝒫(ζ) + Lε` for every
+`ε > 0`.
 
 *Needs:* §§1.2–1.3, §§4.3–4.4, §§6.1–6.5.
 
@@ -1223,13 +1244,13 @@ at `t = 0` and `t = 1` are `N E log Σ_α v_α 2cosh(z(α) + h)` and `N F_N + N 
 ### Examples
 
 - For the Sherrington–Kirkpatrick model at `β = 2`, `h = 0`: every `N` satisfies
-  `F_N ≤ 1.58261`, below the replica-symmetric value `1.58479`. So the conclusion of 2.3 for the
+  `F_N ≤ 1.582611`, below the replica-symmetric value `1.58479`. So the conclusion of 2.3 for the
   free energy fails at `β = 2`.
 
 ### Dependencies
 
 6.1 uses 1.1, 4.3, 4.4; 6.2 uses 6.1 and RandomMatrices §2.2; 6.3 uses 1.1, 1.2, 1.4; 6.4 uses 6.3;
-6.5 uses 3.5, 5.1, 6.4; 6.6 uses 1.2, 1.3, 4.3, 4.4, 6.1–6.5.
+6.5 uses 3.4, 3.5, 5.1, 6.4; 6.6 uses 1.2, 1.3, 4.3, 4.4, 6.1–6.5.
 
 ## Layer 7: the Parisi formula
 
@@ -1319,7 +1340,7 @@ of finitely many overlaps, whose diagonal is `1`. Let `μ_k → μ` have finitel
 
 - `β_p = 0` for `p ≠ 1`: both sides are `log 2 + E log cosh(h + β_1 z)`.
 - `ξ(x) = β² x²/2`, `h = 0`: for `β < 1/2` the limit is `log 2 + β²/4 = 𝒫(δ_0)`; at `β = 2` the
-  limit is at most `1.58261` and `𝒫(δ_0) = 1.69315`.
+  limit is at most `1.582611` and `𝒫(δ_0) = 1.69315`.
 - The lower bound `inf_ζ 𝒫(ζ) ≥ log 2 + E log cosh h` follows from 1.5.
 
 ### Examples
@@ -1367,11 +1388,11 @@ Let `H_{N,p}` be the term of `H` with covariance `N R^p`. Prove, for every `p �
 Corollary 3.2).
 
 Route: fluctuation of `H_{N,p}` under the Gibbs law: for `β' > β_p`, the integral over `[β_p, β']`
-of `(1/N) ⟨(H − ⟨H⟩)²⟩` is the increment of `∂F_N/∂β_p`, whose limit is small by 8.1. Transfer the
-bound from the average over the interval to `β_p` with the derivative in `β` of `⟨|H(σ¹) − H(σ²)|⟩`.
-Fluctuation of `⟨H_{N,p}⟩` over the disorder: compare the convex functions `(1/N) log Z_N` and `F_N`
-of `β_p` by the inequality for convex functions in 6.4; they are close in `L¹` by 1.4. The
-identities follow by 1.2 as in 6.4, divided by `N β_p`.
+of `(1/N) E⟨(H_{N,p} − ⟨H_{N,p}⟩)²⟩` is the increment of `∂F_N/∂β_p`, whose limit is small by 8.1.
+Transfer the bound from the average over the interval to `β_p` with the derivative in `β` of
+`⟨|H(σ¹) − H(σ²)|⟩`. Fluctuation of `⟨H_{N,p}⟩` over the disorder: compare the convex functions
+`(1/N) log Z_N` and `F_N` of `β_p` by the inequality for convex functions in 6.4; they are close in
+`L¹` by 1.4. The identities follow by 1.2 as in 6.4, divided by `N β_p`.
 
 *Needs:* §1.2, §§1.4–1.5, §6.4, §8.1.
 
@@ -1489,7 +1510,8 @@ The public repository
 (Apache-2.0; revision `95beb8e2dc`, Lean 4 with Mathlib) contains proofs of a large part of every
 layer, under `LeanMachineLearning/SpinGlasses` and `LeanMachineLearning/ForMathlib/Probability`. It
 can serve as a guide to proofs and as a source of code. Its definitions differ from those above, and
-its constants are those of the sources.
+some of its hypotheses and constants differ from those of the sources: its form of 6.4, for example,
+has the bound `15(1 + √v)/b_p` under the hypothesis `1 + √v ≤ b_p`.
 
 - `SpinGlasses/Panchenko/Foundations` and `ForMathlib/Probability/Distributions/Gaussian` cover
   Layer 1, for mixtures without a general law of the field.
@@ -1515,6 +1537,13 @@ its constants are those of the sources.
 In Layers 6 to 8 that revision has no external field other than the term `p = 1` of the mixture.
 Its universality theorem for 8.4 has the bound `|β|³ M/√N`, where `M` bounds the third absolute
 moments of the couplings.
+
+The public repository
+[or4nge19/SpinGlass](https://github.com/or4nge19/SpinGlass/blob/dc1d3820af6e443c09bd1177ec3e409cf0640d5c/SpinGlass/Parisi/GuerraParisi.lean#L780-L787)
+(Apache-2.0), a Lean formalization of Talagrand's books, proves in
+`SpinGlass/Parisi/GuerraParisi.lean` the finite-`N` bound of 6.6 for a convex `ξ` with `ξ'(0) = 0`
+and a constant field (`mixedPSpinFreeEnergy_le_parisiFunctional_of_convexOn`, and
+`skFreeEnergy_le_parisiFunctional` for the Sherrington–Kirkpatrick model).
 
 ## Exact supplier contracts
 
@@ -1591,6 +1620,8 @@ moments of the couplings.
   2013, doi:10.1007/978-1-4614-6289-7. Used: Chapter 1, Lemmas 1.1, 1.2 and 1.7, Theorems 1.1, 1.2,
   1.3 and 1.7; Chapter 2, Lemmas 2.1, 2.2, 2.4, 2.5 and 2.7, Theorems 2.6–2.11 and 2.13–2.20;
   Chapter 3, Lemmas 3.1–3.5 and 3.7, Theorems 3.1–3.9, Corollaries 3.1–3.4.
+- D. Panchenko, On the Dovbysh–Sudakov representation result, *Electronic Communications in
+  Probability* 15 (2010), 330–338, arXiv:0905.1524. Used: Lemma 4, in 3.3.
 - M. Talagrand, *Mean Field Models for Spin Glasses. Volume I: Basic Examples*, Ergebnisse der
   Mathematik und ihrer Grenzgebiete 54, Springer, 2011, doi:10.1007/978-3-642-15202-3. Used: Chapter
   1, Theorems 1.3.7 and 1.3.9, Lemma 1.3.11, Section 1.4 up to Theorem 1.4.10 and Theorem 1.4.15,
