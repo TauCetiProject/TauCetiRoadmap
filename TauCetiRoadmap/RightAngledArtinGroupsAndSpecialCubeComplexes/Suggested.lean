@@ -14,27 +14,48 @@ The vocabulary of other roadmaps is copied verbatim into the marked sections bel
 docstring naming its owner, and is owned there:
 
 * `relators`, `RightAngledArtinGroup`, `of`, `coxeterMatrix` and `davisJanuszkiewicz` from
-  RightAngledArtinGroups (TauCetiRoadmap PR #6806);
+  RightAngledArtinGroups;
 * cube complexes, nonpositive curvature and CAT(0) cube complexes from
-  PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), cubical actions, intervals
-  and convex sets of graphs from CATZeroCubeComplexes (TauCetiRoadmap PR #7208), as copied there;
-* the profinite topology, separability and virtual retracts from
-  ResidualFinitenessAndSubgroupSeparability (TauCetiRoadmap PR #7164); in the body of
-  `Subgroup.IsSeparable` only the namespace of the referenced `IsSeparable` is changed;
-* hyperbolicity and quasiconvexity from GromovHyperbolicGroups (TauCetiRoadmap PR #7168), owned by
+  PolyhedralAndCubicalComplexesDictionary, cubical actions, intervals and convex sets of graphs
+  from CATZeroCubeComplexes, as copied there;
+* the profinite topology, separability of subsets and virtual retracts from
+  ResidualFinitenessAndSubgroupSeparability; its `Subgroup.IsSeparable H` is by definition
+  `IsSeparable (H : Set G)`, and the statements here use that form;
+* hyperbolicity and quasiconvexity from GromovHyperbolicGroups, owned by
   CoarseGeometryOfGroupsDictionary.
 
 PolyhedralAndCubicalComplexesDictionary §9.1 defines `A_Γ` in prose by the same relators as
 RightAngledArtinGroups §1.1, so the two suppliers have one group, the `RightAngledArtinGroup Γ`
 used here. Hyperplanes, and hence special cube complexes, have no Lean form in the copied
 vocabulary of PolyhedralAndCubicalComplexesDictionary, which owns special and virtually
-(compact) special groups (its §9.4) without a Lean form. The theorems of README Layers 4 to 8
-about them are therefore stated through two group-theoretic stand-ins with names of their own:
-`IsVirtuallyConvexInRAAG` (equivalent to virtually compact special by README 4.4) and
-`IsVirtuallyRAAGSubgroup` (equivalent to virtually special by README 4.3). The new definitions
-are `cayleyGraph`, `IsConvexSubgroup`, `RightAngledCoxeterGroup`, `IsVirtuallyConvexInRAAG`,
-`IsVirtuallyRAAGSubgroup`, `IsLarge`, `rationalDerivedSubgroup`, `IsRFRS` and
-`IsVirtuallyRFRS`.
+(compact) special groups (its §9.4) without a Lean form. The group-theoretic headline theorems
+about these groups (README 2.2, 4.6, 6.2, 6.4, 6.5, 7.4 and 8.3) are therefore stated through
+two group-theoretic stand-ins with names of their own: `IsVirtuallyConvexInRAAG`
+(equivalent to virtually compact special by README 4.4) and `IsVirtuallyRAAGSubgroup`
+(equivalent to virtually special by README 4.3). The new definitions are `cayleyGraph`,
+`IsConvexSubgroup`, `RightAngledCoxeterGroup`, `graphProduct`, `IsVirtuallyConvexInRAAG`,
+`IsVirtuallyRAAGSubgroup`, `IsLarge`, `rationalDerivedSubgroup`, `IsRFRS` and `IsVirtuallyRFRS`.
+
+The headline theorems about cube complexes themselves are not statable at the pins and are not
+stated here. Each needs the hyperplanes of a cube complex, and with them the pathologies and
+special cube complexes (PolyhedralAndCubicalComplexesDictionary §§8.1–8.2 and 9.3), which have no
+Lean form at the pins or in the copied vocabulary:
+
+* the Salvetti characterization and the typing maps (README 4.3), and its consequence that the
+  compact special groups are the convex subgroups of right-angled Artin groups on finite graphs
+  (README 4.4), which also need the Salvetti complex as a cube complex and local isometries of
+  cube complexes;
+* the finite A-special and C-special covers (README 4.2) and the embedding of the universal cover
+  of a compact C-special complex into the Davis complex (README 4.5), which also need finite
+  coverings of cube complexes and the Davis complex as a cube complex;
+* canonical completion and retraction (README 5.2, 5.3), which also need coverings of cube
+  complexes and the special maps of README 5.1;
+* the separability of hyperplane subgroups and hyperplane double cosets (README 6.3), which also
+  needs regular neighbourhoods of hyperplanes, and of combinatorially quasiconvex subgroups of the
+  fundamental group of a compact virtually special cube complex (README 6.2, third item);
+* the converse criteria for a compact nonpositively curved cube complex (README 7.2) and the
+  double coset criterion (README 7.3), whose conclusion is that a cube complex is virtually
+  special.
 -/
 
 noncomputable section
@@ -49,7 +70,7 @@ namespace TauCetiRoadmap.RightAngledArtinGroupsAndSpecialCubeComplexes
 /-! ## Copied from RightAngledArtinGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroups (TauCetiRoadmap PR #6806), §§1.1 and 3.1, and are owned there. -/
+RightAngledArtinGroups, §§1.1 and 3.1, and are owned there. -/
 
 section RightAngledArtinGroups
 
@@ -90,10 +111,10 @@ end RightAngledArtinGroups
 /-! ## Copied from PolyhedralAndCubicalComplexesDictionary and CATZeroCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-CATZeroCubeComplexes (TauCetiRoadmap PR #7208). Those up to `IsCAT0` are owned by
-PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), §§4.1, 5.2, 6.3, 7.1 and 7.2,
-and the cubical actions, `interval` and `IsConvexSet` by CATZeroCubeComplexes (its Conventions
-and §1.1). The section references in their docstrings are to the owners' READMEs. -/
+CATZeroCubeComplexes. Those up to `IsCAT0` are owned by PolyhedralAndCubicalComplexesDictionary,
+§§4.1, 5.2, 6.3, 7.1 and 7.2, and the cubical actions, `interval` and `IsConvexSet` by
+CATZeroCubeComplexes (its Conventions and §1.1). The section references in their docstrings are
+to the owners' READMEs. -/
 
 section CubeComplexes
 
@@ -265,9 +286,8 @@ end CubeComplexes
 
 /-! ## Copied from ResidualFinitenessAndSubgroupSeparability
 
-The definitions in this section are copied from the `Suggested.lean` of
-ResidualFinitenessAndSubgroupSeparability (TauCetiRoadmap PR #7164), §§1.1, 1.2 and 6.1, and are
-owned there. -/
+The definitions in this section are copied verbatim from the `Suggested.lean` of
+ResidualFinitenessAndSubgroupSeparability, §§1.1, 1.2 and 6.1, and are owned there. -/
 
 section ResidualFinitenessAndSubgroupSeparability
 
@@ -284,11 +304,6 @@ def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
 closed in the profinite topology. -/
 def IsSeparable (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability 1.2 (copied, with the namespace of `IsSeparable` in
-the body changed to this file's): a subgroup is separable when its carrier is. -/
-def _root_.Subgroup.IsSeparable (H : Subgroup G) : Prop :=
-  TauCetiRoadmap.RightAngledArtinGroupsAndSpecialCubeComplexes.IsSeparable (H : Set G)
-
 /-- ResidualFinitenessAndSubgroupSeparability 6.1 (copied): a virtual retract, a retract of a
 finite-index subgroup containing it. -/
 def IsVirtualRetract (H : Subgroup G) : Prop :=
@@ -300,13 +315,13 @@ end ResidualFinitenessAndSubgroupSeparability
 /-! ## Copied from GromovHyperbolicGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-GromovHyperbolicGroups (TauCetiRoadmap PR #7168), which copies those owned by
-CoarseGeometryOfGroupsDictionary, and are owned where their docstrings say. -/
+GromovHyperbolicGroups, which copies those owned by CoarseGeometryOfGroupsDictionary, and are
+owned where their docstrings say. -/
 
 section GromovHyperbolicGroups
 
 /-- CoarseGeometryOfGroupsDictionary §3.1 (copied): Gromov's inequality with constant `δ`, with
-Mathlib's Gromov product, base point first. The name follows mathlib4#43723. -/
+Mathlib's Gromov product, base point first. -/
 def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
 
@@ -316,15 +331,14 @@ def IsQuasiconvex {G ι : Type*} [Group G] (P : Group.Generators G ι) (H : Subg
   ∀ l : List (ι × Bool), P.IsGeodesic l → P.wordProd l ∈ H →
     ∀ k : ℕ, ∃ h ∈ H, (P.wordLength ((P.wordProd (l.take k))⁻¹ * h) : ℝ) ≤ K
 
-/-- GromovHyperbolicGroups Conventions: the word metric hyperbolicity of a generating family, the
-body of `Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
+/-- GromovHyperbolicGroups Conventions: the word metric hyperbolicity of a generating family. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
   letI := P.normedGroup
   IsHyperbolicWith G δ
 
-/-- GromovHyperbolicGroups Conventions: a hyperbolic group, the class `Group.IsHyperbolic` of
-mathlib4#44339 and the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
+/-- GromovHyperbolicGroups Conventions: a hyperbolic group, one with a finite generating family
+whose word metric is hyperbolic, the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
 class IsHyperbolicGroup (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWithGenerators :
     ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), IsHyperbolicWithGenerators P δ
@@ -357,6 +371,13 @@ def IsConvexSubgroup (Γ : SimpleGraph V) (H : Subgroup (RightAngledArtinGroup �
 abbrev RightAngledCoxeterGroup (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] :
     Type _ :=
   (coxeterMatrix Γ).Group
+
+/-- README 2.3: the graph product of a family of groups `G v` over a graph, the free product of
+the `G v` modulo the commutators of elements of adjacent vertex groups. -/
+abbrev graphProduct (Γ : SimpleGraph V) (G : V → Type*) [∀ v, Group (G v)] : Type _ :=
+  Monoid.CoprodI G ⧸ Subgroup.normalClosure
+    {x | ∃ (v w : V) (a : G v) (b : G w), Γ.Adj v w ∧
+      x = ⁅Monoid.CoprodI.of a, Monoid.CoprodI.of b⁆}
 
 /-- README Conventions and 4.4: a group with a finite-index subgroup isomorphic to a convex
 subgroup of a right-angled Artin group on a finite graph. This is a stand-in for virtually
@@ -534,7 +555,7 @@ variable {V : Type*}
 and its intersection with some finite-index subgroup is a virtual retract. -/
 theorem IsConvexSubgroup.isSeparable_and_exists_isVirtualRetract [Finite V]
     {Γ : SimpleGraph V} {H : Subgroup (RightAngledArtinGroup Γ)} (hH : IsConvexSubgroup Γ H) :
-    H.IsSeparable ∧
+    IsSeparable (H : Set (RightAngledArtinGroup Γ)) ∧
       ∃ G' : Subgroup (RightAngledArtinGroup Γ), G'.FiniteIndex ∧ IsVirtualRetract (H ⊓ G') := by
   sorry
 
@@ -550,13 +571,30 @@ virtually compact special group every quasiconvex subgroup is separable. -/
 theorem IsVirtuallyConvexInRAAG.isSeparable_of_isQuasiconvex {G : Type*} [Group G]
     [IsHyperbolicGroup G] (hG : IsVirtuallyConvexInRAAG G) {n : ℕ}
     (P : Group.Generators G (Fin n)) {H : Subgroup G} {K : ℝ} (hH : IsQuasiconvex P H K) :
-    H.IsSeparable := by
+    IsSeparable (H : Set G) := by
   sorry
 
 /-- README 6.4: a hyperbolic virtually compact special group that is not virtually cyclic is
 large. -/
 theorem IsVirtuallyConvexInRAAG.isLarge {G : Type*} [Group G] [IsHyperbolicGroup G]
     (hG : IsVirtuallyConvexInRAAG G) (hne : ¬ Group.IsVirtuallyCyclic G) : IsLarge G := by
+  sorry
+
+/-- README 6.5 (Hag08 Lemma 4.23 and Corollary 4.24): a graph product of finite groups over a
+finite graph is virtually compact special. -/
+theorem isVirtuallyConvexInRAAG_graphProduct [Finite V] (Γ : SimpleGraph V) (G : V → Type*)
+    [∀ v, Group (G v)] [∀ v, Finite (G v)] :
+    IsVirtuallyConvexInRAAG (graphProduct Γ G) := by
+  sorry
+
+/-- README 6.5 (Hag08 Theorem B): in a graph product of finite groups over a finite graph, a
+word-quasiconvex subgroup, one quasiconvex for the generating family of all elements of the vertex
+groups, is separable. -/
+theorem isSeparable_of_isQuasiconvex_graphProduct [Finite V] (Γ : SimpleGraph V) (G : V → Type*)
+    [∀ v, Group (G v)] [∀ v, Finite (G v)] (P : Group.Generators (graphProduct Γ G) (Σ v, G v))
+    (hP : ∀ i, P.val i = QuotientGroup.mk (Monoid.CoprodI.of i.2))
+    {H : Subgroup (graphProduct Γ G)} {K : ℝ} (hH : IsQuasiconvex P H K) :
+    IsSeparable (H : Set (graphProduct Γ G)) := by
   sorry
 
 end Layer4
@@ -572,14 +610,14 @@ theorem isVirtuallyConvexInRAAG_iff_forall_isSeparable {G : Type*} [Group G]
     (hcoc : X.IsCocompactCubicalAction ρ) :
     IsVirtuallyConvexInRAAG G ↔
       ∀ (n : ℕ) (P : Group.Generators G (Fin n)) (H : Subgroup G) (K : ℝ),
-        IsQuasiconvex P H K → H.IsSeparable := by
+        IsQuasiconvex P H K → IsSeparable (H : Set G) := by
   sorry
 
 /-- README 7.5 (Minasyan 2006, Corollary 2.7): in a hyperbolic group all of whose quasiconvex
 subgroups are separable, the product of two quasiconvex subgroups is separable. -/
 theorem isSeparable_mul_of_isQuasiconvex {G : Type*} [Group G] [IsHyperbolicGroup G]
     (hsep : ∀ (n : ℕ) (P : Group.Generators G (Fin n)) (H : Subgroup G) (K : ℝ),
-      IsQuasiconvex P H K → H.IsSeparable)
+      IsQuasiconvex P H K → IsSeparable (H : Set G))
     {n : ℕ} (P : Group.Generators G (Fin n)) {A B : Subgroup G} {KA KB : ℝ}
     (hA : IsQuasiconvex P A KA) (hB : IsQuasiconvex P B KB) :
     IsSeparable ((A : Set G) * (B : Set G)) := by
