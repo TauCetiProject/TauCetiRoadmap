@@ -378,7 +378,7 @@ corresponding point of `E`; realize it by finite polygonal models in charts, as 
   with all over/under choices (and all orientations, in the oriented setting), in the normal
   forms of LinkDiagrams §2.6.
 
-*Needs:* §1.1; LinkDiagrams §§1.6, 2.1–2.2; GeometricTopology §§1.1, 1.7; Tau Ceti
+*Needs:* §1.1; LinkDiagrams §§1.6, 2.1–2.2, 2.6; GeometricTopology §§1.1, 1.7; Tau Ceti
 `TauCeti.OrientedPDCode`, `TauCeti.PDCode.toPermutationTriple`.
 
 **Checks.**
@@ -489,8 +489,8 @@ surface, with no orientability hypothesis and with unoriented diagrams (Carter�
 as restated in Graham, *Grid movies*, §1 and Theorem 1.7), as is Roseman's theorem (Roseman, §1 and §2, Theorem 1). The
 oriented form follows by Convention 7.
 
-*Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §7.5; LinkDiagrams §§2.4–2.5; GeometricTopology
-§§1.7, 3.1, 3.3.
+*Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §§7.5–7.6; LinkDiagrams §§2.4–2.5;
+GeometricTopology §§1.7, 3.1, 3.3.
 
 **Checks.**
 - *Loops of planar isotopies are not trivial.* On `F = T²`, let `K` be a knot diagram in a disc
@@ -680,7 +680,8 @@ and §7.6 (the movie Euler count). Used in Layer 4.
 realizations and the crossing convention), §2.2 (complement regions and orientation), §2.4
 (relative general position), §2.5 (relative ambient extension), §2.6 (the relative labelled
 Reidemeister theorem and its normal forms), §3.1 (collared link cobordisms), §3.3 (the affine
-chart) and §3.4 (local events and movies), with its Conventions. Used in Layers 3 and 4.
+chart) and §3.4 (local events and movies), with its Conventions. Used in Conventions 4–5 and
+Layers 3 and 4.
 
 ### From TauCetiRoadmap.CerfTheory
 
