@@ -8,10 +8,6 @@ import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Class
 import TauCeti.AlgebraicGeometry.RelativeSpec.UniversalProperty
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
-import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Affine
-import TauCeti.AlgebraicGeometry.Modules.Tilde.Monoidal
-import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Dualizable
-import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Monoidal
 
 /-!
 # Algebraic vector bundles: target signatures
@@ -56,7 +52,12 @@ Headline theorems of the roadmap that are not statable at the pins:
 * the recognition of linear schemes as the module schemes over `𝔸¹_X` whose coordinate algebra
   is free in degree one (Layer 4): the grading of the coordinate algebra of an affine scheme over
   `X` induced by an action of the multiplicative monoid `𝔸¹_X`, and the category of such module
-  schemes, are missing.
+  schemes, are missing;
+* the monoidal structures on the affine equivalences of quasi-coherent, finitely presented and
+  finite locally free sheaves with modules, the localization formula for the tensor comparison,
+  and the monoidal and dual compatibilities of these equivalences (Layer 5): monoidal structures
+  and natural isomorphisms are data, so exactness of tensoring with a finite locally free sheaf
+  is the one statement of the layer given here.
 -/
 
 namespace TauCetiRoadmap.AlgebraicVectorBundles
@@ -220,11 +221,13 @@ theorem isIso_unit_app_iff_isAffineHom {X : Scheme.{u}}
     (adj : (qcqsFunctions X).rightOp ⊣ relativeSpecQcqs X) (T : QcqsOver X) :
     IsIso (adj.unit.app T) ↔ IsAffineHom T.hom := sorry
 
-/-- README 5.1: the native quasi-coherent category and its actual tensor. -/
-abbrev TensorQCoh (X : Scheme.{u}) := TauCeti.AlgebraicGeometry.QuasicoherentSheaf X
+/-! ## Layer 5: tensor categories of quasi-coherent sheaves and vector bundles -/
 
-/-- README 5.2: locally varying finite-rank algebraic vector bundles. -/
-abbrev TensorVectorBundles (X : Scheme.{u}) :=
-  TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf X
+open MonoidalCategory in
+/-- On every scheme, tensoring with a finite locally free sheaf preserves finite limits of
+`𝒪_X`-modules; it preserves finite colimits as a left adjoint, so it is exact. This extends Tau
+Ceti's `Scheme.Modules.preservesFiniteLimits_tensorLeft_free` from free sheaves (README §5.2). -/
+theorem preservesFiniteLimits_tensorLeft_of_isFiniteLocallyFree {X : Scheme.{u}} (E : X.Modules)
+    (hE : isFiniteLocallyFree X E) : PreservesFiniteLimits (tensorLeft E) := sorry
 
 end TauCetiRoadmap.AlgebraicVectorBundles
