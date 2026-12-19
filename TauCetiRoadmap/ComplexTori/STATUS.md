@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ComplexTori","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70","ts":"2026-12-16T08:48:43Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Milestone 1","state":"done"},{"id":"Milestone 2","state":"done"},{"id":"Milestone 3","state":"done"},{"id":"Milestone 4","remaining":"naturality of the connecting map under base change in a varying family","state":"partial"},{"id":"Milestone 5","remaining":"normal bundle as the line bundle of the character zeta, triviality of its m-th power, canonical characters and adjunction","state":"partial"},{"id":"Milestone 6","remaining":"lambda mod m-Lambda versus b(0) and H^1 comparison, regluing map on smooth collars, independence of choices, pi_1 and H_1 of the transform","state":"partial"}],"readme_sha":"d7e799f621ed02aa92b391170c4f5be8e00933428cabd37845963e944c215d39","roadmap":"ComplexTori","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70"}-->
+# Status: ComplexTori
+
+This file documents the status of the ComplexTori roadmap up until `b1f6289` (2026-12-16T08:48:43Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Fixed complex tori, holomorphic families from varying periods, and equivariant descent with its monodromy are done. The cyclic affine algebra is done apart from base change in families. Multiple fibres stop at a pointwise normal character, short of line bundles. The logarithmic transform is now built as a Hausdorff manifold, but its collars, independence of choices and topology are open.
+
+### Named results
+
+- **Homology of a complex torus** — for a full lattice `L`, the integral homology of `E/L` is the exterior algebra on `L`, naturally in induced maps ([`orbitRelQuotientHomologyEquiv`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/Torus/ZLattice.html#Submodule.orbitRelQuotientHomologyEquiv)).
+- **Non-isotriviality of a varying elliptic family** — for a nonconstant holomorphic `τ`, the family `ℂ/(ℤτ(y) + ℤ)` has no biholomorphism over the base onto a product with one fixed elliptic curve ([`exists_fst_ne_torusFamilyProjection_periodPair`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/NonIsotrivial.html#TauCeti.exists_fst_ne_torusFamilyProjection_periodPair)).
+- **Monodromy of a descended family of tori** — for a free, properly discontinuous action on the base and an affine cocycle on the family, a loop whose lift runs from `y₀` to `g·y₀` acts on the canonical marking as `ρ(g⁻¹)` ([`torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/Torus/Family/Descent.html#TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy)). On `Hₙ` it acts as the `n`-th exterior power of that map.
+- **Multiplicity of the central fibre** — for a free cyclic affine action over the rotated disc, the quotient map `t = z^m` reads as `u^m` in every chart, so the central fibre has multiplicity exactly `m` ([`analyticOrderAt_torusFamilyAffineQuotientLift_rootsOfUnityBall`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/RotatedDisc.html#TauCeti.analyticOrderAt_torusFamilyAffineQuotientLift_rootsOfUnityBall)).
+- **The logarithmic transform is a manifold** — gluing the cyclic quotient into an ambient manifold minus the central fibre, through the inverse of the logarithmic gauge, gives a `C^n` manifold ([`isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/LogGauge/Regluing.html#TauCeti.isManifold_glueData_torusFamilyLogTransformPartialDiffeomorph)). It is [Hausdorff](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/LogGauge/Regluing.html#TauCeti.t2Space_glueData_torusFamilyLogTransformPartialDiffeomorph) when the ambient manifold is, and its new central fibre is [exactly the multiple fibre](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/LogGauge/Regluing.html#TauCeti.bijOn_glueInr_torusFamilyLogTransformPartialDiffeomorph).
+
+### Notable definitions and infrastructure
+
+- **The manifold structure on a torus family** ([`isManifold_torusFamily`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/Manifold.html#TauCeti.isManifold_torusFamily)) puts the quotient atlas on `(Y × E)/Λ`. With it the projection is a holomorphic submersion and a Hurewicz fibration, and the fibres carry markings `Hₙ(T_y) ≅ ⋀ⁿΛ`.
+- **The logarithmic gauge** ([`torusFamilyLogGaugeDiffeomorph`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Family/LogGauge/Diffeomorph.html#TauCeti.torusFamilyLogGaugeDiffeomorph)) identifies the punctured cyclic quotient with the punctured family by `[[z, e]] ↦ [z^m, e − (log z/2πi)Π(z^m)λ]`. It is biholomorphic for holomorphic periods and is the gluing map of the transform.
+- **Regluing along a partial diffeomorphism** ([`regluingPartialDiffeomorph`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Gluing/Regluing.html#TauCeti.regluingPartialDiffeomorph)) glues a manifold into the complement of a closed set. A [closed-graph criterion](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Gluing/Regluing.html#TauCeti.isClosed_graphOn_regluingPartialDiffeomorph) for maps over a metric base makes the result Hausdorff, which is the separation hypothesis the transform needs.
+
+### Roadmap coverage
+
+Milestones 1, 2 and 3 are done. Milestone 4 is done except naturality of the connecting map `δ` under base change in a varying family. Milestone 5 has items 5.1–5.3: freeness, the quotient and its submersion off zero, the central fibre and its multiplicity `m`. Of 5.4 there is only the normal character on normal spaces, as multiplication by `g`. The normal line bundle, triviality of `N^⊗m`, and all of 5.5 (canonical characters and adjunction) remain. Milestone 6 has the covering identification (6.1), the cyclic normalization of 6.2 including the change of `λ` by `mΛ` under a change of lift, and the downstairs gauge (6.3). The comparison of `λ mod mΛ` with `b(0)` under the snake isomorphism and with its class in `H¹(C_m, T_0)` is not found in the tree. Regluing (6.4) is done as a gluing: the transform is a Hausdorff manifold with the multiple fibre as its new central fibre. The identification of the regluing map on smooth collars remains. Independence of choices (6.5) and the `π₁`/`H₁` computations (6.6) have not started.
+
+## The frontier
+
+- **Collars of the transform.** Restrict the gauge to annular overlaps and identify the regluing map on the smooth collars of GeometricTopology §1.1. This finishes 6.4 and waits on GeometricTopology §§1.1 and 1.3.
+- **Fundamental group of the transform.** Show that `π₁(Q) = Λ + ℤ·λ/m` and that the meridian maps to `λ/m`. The reglued space now exists; this needs the `λ` comparison and AlgebraicTopology's fundamental groups.
+- **The invariant `λ mod mΛ`.** Match it with `b(0) ∈ T_0[m]` under the snake isomorphism and with its class in `H¹(C_m, T_0)`. This finishes §6.2, and §§6.5–6.6 read the twist from it.
+- **Normal and canonical characters as line bundles.** Promote the pointwise normal character to an identification of `N_{F/Q}` with the line bundle of `ζ`. Then prove `N^⊗m` trivial, identify `K_F` and `K_Q|_F`, and prove adjunction. This needs ComplexManifolds Milestones 7.4–7.6.
+- **Family base change for the connecting class.** This is the last piece of Milestone 4: fibrewise comparisons of `H¹(C_m, T_y)` and `H²(C_m, Λ)` along a pullback, with `δ` commuting with them.

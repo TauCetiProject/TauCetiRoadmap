@@ -1,0 +1,55 @@
+<!--tauceti-status:v1 {"roadmap":"SymplecticGeometry","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a","ts":"2026-12-17T03:03:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"combine the hyperplane-identity Gray step and the correcting contact flow so the isotropic germ realizes a prescribed conformal symplectic normal map","state":"partial"},{"id":"Layer 6","remaining":"the DGFloer boundary sign adapter","state":"partial"}],"readme_sha":"c015579023636ce56caff392be469f90cc385cb26dbb373158f6825ca9ddc37a","roadmap":"SymplecticGeometry/ContactGeometry","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"rank-one coroot normalization and relative fixed-component and torus slice models","state":"partial"},{"id":"Layer 2","remaining":"localization by nonzero weights over Q and rational perfection for positive-dimensional fixed components","state":"partial"},{"id":"Layer 3","remaining":"Kirwan convexity at the chamber walls (the wall cross-section model exists) and the norm-square stratification beyond torus actions","state":"partial"},{"id":"Layer 4","remaining":"chamberwise polynomial DH density from the local angle-slice formula, and the locally free (orbifold) chamber case","state":"partial"},{"id":"Layer 5","remaining":"global Delzant uniqueness beyond surfaces, bijectivity of the facet-ring map to integral cohomology, Lerman–Tolman classification of labeled polytopes","state":"partial"}],"readme_sha":"6a8dfa48f2098652b796122d4d00272e18080ac35363b7644577dd54a0e07b23","roadmap":"SymplecticGeometry/ConvexityToric","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"ae440b5bd2d9145a5e0993be5107ae521559636e02255aa36ee89324a6fb7286","roadmap":"SymplecticGeometry/CotangentLagrangian","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"R1","state":"done"},{"id":"R1a","remaining":"the compact-support topology and the quotient homeomorphism Symp_(c,0)/Ham_c ≃ H¹_c/Γ","state":"partial"},{"id":"R2","state":"done"},{"id":"R2a","remaining":"complex orientations of the Morse–Bott normal bundles for degenerate heights","state":"partial"},{"id":"R3","remaining":"coarse space of general locally free slice presentations, the frontier condition beyond the linear model, stratified charts and gluing","state":"partial"},{"id":"R4","state":"done"},{"id":"R5","remaining":"Sobolev and Coulomb slices, weak flat connections, the moduli homeomorphism with Hom(π₁Σ,K)/K, nonabelian de Rham–group cohomology comparison and duality","state":"partial"}],"readme_sha":"84de5bd133c1902b13688ef53be4f417a2303ec23d3e7b59ab5797c5d0b83404","roadmap":"SymplecticGeometry/HamiltonianReduction","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the arc isotopy straightening the segment's image, Smale's theorem for the square, and Poincaré–Birkhoff for a single map","state":"partial"}],"readme_sha":"784a610dcaea5f6d3feb56269f45b7e45830c0b95c83d3efb47d4bb65a8e6b71","roadmap":"SymplecticGeometry/IntegrableSystems","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+# Status: SymplecticGeometry
+
+This file documents the status of the SymplecticGeometry roadmap up until `c30a3a6` (2026-12-17T03:03:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** These layers are done: CotangentLagrangian layers 1–4, IntegrableSystems layers 1–4, ContactGeometry layers 1–4 and HamiltonianReduction R1, R2 and R4. Every other layer is partial. The largest open pieces are Delzant uniqueness, Kirwan convexity at the walls, gluing singular strata, equivariant localization and Sobolev gauge theory over surfaces.
+
+### Named results
+
+- **The Marsden–Weinstein–Meyer theorem**: at a regular moment value where the stabilizer acts freely and properly, the reduced space is smooth and [carries a unique descended symplectic form](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Hamiltonian/Reduction/ReducedSpace.html#TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback).
+- **Weinstein's Lagrangian neighbourhood theorem**: a neighbourhood of a compact Lagrangian submanifold [is symplectomorphic to a neighbourhood of the zero section of its cotangent bundle](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Lagrangian/Embedding/Neighborhood.html#TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_opens_cotangent_of_isLagrangianEmbedding).
+- **Kostant's convexity theorem**: for a compact connected Lie group, the projection of a coadjoint orbit to the dual of the Lie algebra of a maximal torus [is the convex hull of a Weyl orbit](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Coadjoint/Height/Kostant.html#TauCeti.Lie.range_domRestrict_coadjointRepresentation_eq_convexHull).
+- **Bott's theorem on coadjoint orbits**: a coadjoint orbit of a compact Lie group has [free integral cohomology indexed by Weyl cosets](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Coadjoint/Height/CWModel.html#TauCeti.IsRootPlaneDecomposition.nonempty_singularCohomology_int_linearEquiv_pi_quotient_stabilizer_coadjointRepresentation), and G/T has Euler characteristic |W|.
+- **Duistermaat's criterion for global action–angle coordinates**: it [decides when a regular Lagrangian torus fibration has global action–angle coordinates](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Hamiltonian/Liouville/Period/GlobalActionAngle.html#TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianTorusFibration.exists_injective_actionAngle_iff), whose actions are then unique up to GL(n, ℤ) and translation.
+
+### Notable definitions and infrastructure
+
+- **The Marle–Guillemin–Sternberg normal form.** Near an orbit, a proper Hamiltonian action of any Lie group [is equivariantly symplectomorphic to the model G ×_K (𝔪* × V)](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Cotangent/Bundle/Induced/NormalForm.html#TauCeti.CotangentBundle.exists_partialDiffeomorph_balancedProductInducedMomentMap_eq).
+- **Slice presentations of locally free levels.** On the countably many slices that sweep out a locally free level, [the reduced form exists and is unique](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Hamiltonian/Reduction/SlicePresentation.html#TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mem_invariantForms_mpullback_fst_eq). For a compact group the slices also [carry principal connections](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Etale/Proper/Slice/Connection.html#TauCeti.exists_isConnectionForm_mpullback_diffeomorphProd_sliceConnectionForm). For Delzant quotients the presentation is [a proper étale groupoid whose coarse space is the quotient](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Delzant/Quotient/SlicePresentation.html#TauCeti.Toric.exists_isProperEtaleGroupoid_slice).
+- **Angle–slice coordinates and the local Duistermaat–Heckman formula.** In these coordinates [the Liouville measure pushes forward to a Haar measure weighted by a slice density](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Manifold/DuistermaatHeckman/Local.html#TauCeti.SmoothTwoForm.HamiltonianTorusData.map_restrict_liouvilleMeasure_image_torusAngleMap).
+
+### Roadmap coverage
+
+- **Done:** the layers named above.
+- **HamiltonianReduction, partial.**
+  - R1a lacks the compact-support topology and the quotient homeomorphism.
+  - R2a lacks complex orientations at degenerate heights.
+  - R3 has the reduced form on locally free slice presentations and orbit reduction μ⁻¹(c)/G_c ≅ μ⁻¹(O)/G for locally closed orbits. It lacks the coarse-space identification for general locally free levels (it is known for Delzant quotients), the frontier condition beyond the linear model, and the gluing of strata.
+  - R5 lacks Sobolev slices, weak flat connections, the moduli homeomorphism with Hom(π₁Σ, K)/K, and the nonabelian de Rham comparison and duality.
+- **ConvexityToric, partial in every layer.**
+  - Layer 1 lacks rank-one coroot normalization and relative slice models.
+  - Layer 2 has integral equivariant formality for isolated fixed points, but not localization by weights.
+  - Layer 3 has Kirwan convexity over the open chamber, but not at the walls.
+  - Layer 4 has the local formula and the variation of reduced classes. It lacks the chamberwise density and the orbifold chamber case.
+  - Layer 5 lacks Delzant uniqueness beyond surfaces, bijectivity of the facet-ring map, and the Lerman–Tolman classification.
+- **ContactGeometry layers 5 and 6, partial.** Layer 5 lacks exact prescribed normal maps. Layer 6 lacks the DGFloer sign adapter.
+- **IntegrableSystems Layer 5, partial.** A lift isotopic to the identity on the strip has two fixed points. The isotopy from a single map is still missing.
+
+## The frontier
+
+- **The annulus isotopy.** A map of the strip that fixes the boundary lines and the segment {0} × [0, 1] [is isotopic to one that is the identity near the boundary of the square](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Annulus/Segment/Normalization.html#TauCeti.exists_isotopy_eq_self_near_strip_collars_and_segments). Remaining: an arc isotopy bringing the segment's image back onto it, Smale's theorem for the square (known only [for the interval](https://taucetiproject.org/docs/TauCeti/Geometry/Diffeomorphism/Interval.html#TauCeti.contractibleSpace_nhdsFixingSubgroup_Icc)), then Poincaré–Birkhoff for a single map.
+- **The toric cohomology ring.** The facet ring [maps to the even integral cohomology](https://taucetiproject.org/docs/TauCeti/Geometry/Toric/Delzant/Quotient/CohomologyRing.html#TauCeti.Toric.IsDelzant.facetRingAlgHom), and the ranks agree degree by degree. What remains is to prove that the map is an isomorphism.
+- **The Duistermaat–Heckman density.** The local formula and polynomial reduced volumes exist. What remains is a chamberwise polynomial density, for free chambers and then, via the slice connections, locally free ones.
+- **Kirwan convexity at the walls.** The cross-section model at a wall point exists; local convexity in it, and then over the closed chamber, remains.
+- **Exact normal maps in the isotropic neighbourhood theorem.** The Gray step that is the identity on the contact hyperplanes and the correcting contact flow both exist. What remains is to combine them so that the germ induces a prescribed conformal symplectic normal map.

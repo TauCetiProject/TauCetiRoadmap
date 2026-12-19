@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"NoncommutativeFlatness","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e","ts":"2026-12-16T01:44:11Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"ring isMoritaEquivalent_tfae with invertible bimodules, R-linear Morita theorem, ring outer-bimodule functors","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"2.6 checks: ℚ flat non-projective and ℤ ⧸ n not flat over ℤ, the summands of T₂(k) ⧸ J","state":"partial"},{"id":"Layer 3","remaining":"globalDimension refactor (3.2); wgldim of k[ε] and T₂(k); Small's, Pierce's and Jategaonkar's rings","state":"partial"},{"id":"Layer 4","state":"done"},{"id":"Layer 4 checks","remaining":"ℤ not semiperfect, T₂(k) and k[ε] two-sided perfect, non-Noetherian semiprimary k[x₀, x₁, …] ⧸ (xᵢxⱼ)","state":"partial"}],"readme_sha":"adbcd0bc5a68cdee679c142835151f1c836a30ec58af9c9fc786dd6bea4f3579","roadmap":"NoncommutativeFlatness","to_sha":"ec0b2391049c65f769596bc04b3403a83c2e617e"}-->
+# Status: NoncommutativeFlatness
+
+This file documents the status of the NoncommutativeFlatness roadmap up until `ec0b239` (2026-12-16T01:44:11Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Bass's Theorem P, the summit, is proved for preadditive categories and for rings, and Layers 1 and 4 are now done. The homological dimension theory is in place at the ring end as well, including Auslander's equality and the global dimension of left perfect rings. What remains is the ring Morita theorem, one refactor of the ring global dimension, and a set of worked examples in Layers 2 and 3 and in the Layer 4 checks.
+
+### Named results
+
+- **Bass's Theorem P** — a ring is left perfect exactly when every left module has a projective cover, exactly when it is semilocal and every nonzero left module has a maximal submodule, and exactly when every flat left module is projective. This ring form ([`isLeftPerfectRing_tfae`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/LeftPerfect/SingleObj.html#TauCeti.isLeftPerfectRing_tfae)) specializes Simson's theorem for preadditive categories ([`isLeftPerfectCategory_tfae`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/LeftPerfect/TheoremP.html#TauCeti.isLeftPerfectCategory_tfae)).
+- **Auslander's theorem** — over a left Noetherian ring, the global dimension equals the weak global dimension ([`globalDimension_eq_weakGlobalDimension`](https://taucetiproject.org/docs/TauCeti/RingTheory/GlobalDimension/Noetherian.html#TauCeti.globalDimension_eq_weakGlobalDimension)). The categorical form [is also proved](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/GlobalDimension/Noetherian.html#TauCeti.ModCat.globalDimension_eq_weakGlobalDimension).
+- **The global dimension of left perfect rings** — over a left perfect ring, flat and projective dimensions coincide, so the global dimension equals the weak global dimension ([`globalDimension_eq_weakGlobalDimension_of_isLeftPerfectRing`](https://taucetiproject.org/docs/TauCeti/RingTheory/GlobalDimension/LeftPerfect.html#TauCeti.globalDimension_eq_weakGlobalDimension_of_isLeftPerfectRing)). For a ring perfect on both sides, it [is left–right symmetric](https://taucetiproject.org/docs/TauCeti/RingTheory/GlobalDimension/LeftPerfect.html#TauCeti.globalDimension_mulOpposite_of_isLeftPerfectRing).
+- **The Eilenberg–Watts theorem** — every colimit-preserving functor between module categories of preadditive categories is tensoring with a bimodule ([`tensorLeftEilenbergWattsIso`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/Bimod/EilenbergWatts.html#TauCeti.ModCat.Bimod.tensorLeftEilenbergWattsIso)). Hence two module categories are equivalent [exactly when invertible bimodules connect them](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/Morita.html#TauCeti.ModCat.nonempty_equivalence_iff_exists_invertible_bimod).
+- **The Lazard–Govorov theorem with purity** — a module is flat exactly when it is a filtered colimit of finite free modules, and exactly when every epimorphism onto it is pure ([`flat_lazard_tfae`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/Flat/Pure.html#TauCeti.ModCat.flat_lazard_tfae), with the ring form [`balancedFlat_lazard_tfae`](https://taucetiproject.org/docs/TauCeti/RingTheory/Flat/Balanced/Lazard.html#TauCeti.Module.balancedFlat_lazard_tfae)).
+
+### Notable definitions and infrastructure
+
+- **Equational flatness** ([`ModCat.Flat`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/Flat/Basic.html#TauCeti.ModCat.Flat)) — a module is flat when every relation in it is trivial. The `Tor` test, Lambek's criterion and Lazard's theorem match it with every other notion of flatness used here.
+- **Ring weak global dimension** ([`weakGlobalDimension`](https://taucetiproject.org/docs/TauCeti/RingTheory/GlobalDimension/Weak.html#TauCeti.weakGlobalDimension)) — the supremum of flat dimensions. It is symmetric under `Aᵐᵒᵖ` and vanishes exactly on [von Neumann regular rings](https://taucetiproject.org/docs/TauCeti/RingTheory/GlobalDimension/Weak.html#TauCeti.isVonNeumannRegularRing_tfae).
+- **Ring `Tor`** ([`BalancedTor`](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/BalancedTor/Basic.html#TauCeti.BalancedTor)) — `Tor` over a noncommutative algebra. It is balanced and agrees with Mathlib's `Tor` over commutative rings, where it also yields [`Tor ≅ Tor'`](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/BalancedTor/Commutative.html#TauCeti.torIsoTor'). It carries the `R`-linear [Auslander–Bridger formula](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/BalancedTor/Transpose.html#TauCeti.stableHomLinearEquivBalancedTorTranspose).
+
+### Roadmap coverage
+
+**Layers 1 and 4 are done.** Layer 1 gained `Tor ≅ Tor'`, the `R`-linear ring Auslander–Bridger formula, and its last checks: dual numbers and representables. Layer 4 gained the ring statements of 4.6. **Layers 0, 2 and 3 and the Layer 4 checks are partial.**
+
+- **Layer 0** has the categorical Morita theorem. It lacks the ring Morita theorem, the `R`-linear enrichment and the ring outer-bimodule functors.
+- **Layer 2** has every stated theorem. Three of its six closure checks are in: `ℤ[1/p]` as a Bass module, `k` not flat over `k[ε]`, and the non-projective Bass module of linear `A_∞`.
+- **Layer 3** has Auslander's equality for rings and the `A_∞`, Dedekind and semisimple dimension checks. It lacks the 3.2 refactor of the ring global dimension and the remaining examples.
+- **The Layer 4 checks** now include Lam's ring. They lack `ℤ` not semiperfect, `T₂(k)` and `k[ε]` two-sided perfect, and the non-Noetherian semiprimary ring.
+
+## The frontier
+
+- **Weak global dimension examples (3.5)** — `wgldim k[ε] = ⊤` and `wgldim T₂(k) = 1` are not in the tree. The dual-number case looks close, since `Tor_n(k, k) ≅ k` is proved in every degree.
+- **Morita theory for rings (0.10)** — what remains is `isMoritaEquivalent_tfae`, the equivalence of ring Morita equivalence with invertible `R`-central bimodules, and the `R`-linear form of the categorical theorem. A [progenerator characterization](https://taucetiproject.org/docs/TauCeti/RingTheory/Morita/Progenerator.html#TauCeti.isMoritaEquivalent_iff_exists_progenerator) and the identification of [`R`-central bimodules with modules over `A ⊗[R] Bᵐᵒᵖ`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/ModCat/Bimod/SingleObj.html#TauCeti.ModCat.LinearBimod.singleObjEquiv) are both in place.
+- **Small perfect-ring checks** — the Layer 4 checks need `T₂(k)` and `k[ε]` shown two-sided perfect, `ℤ` shown not semiperfect, and the semiprimary ring `k[x₀, x₁, …] ⧸ (xᵢxⱼ)`. [Semiprimary rings are already left perfect](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Preadditive/LeftPerfect.html#TauCeti.IsLeftPerfectRing.of_isSemiprimaryRing), which should shorten the first.
+- **The `globalDimension` refactor (3.2)** — the ring global dimension is still defined directly on `ModuleCat A`, not as `Abelian.globalDimension (ModuleCat A)`. It is already matched with the categorical invariant, so this is a cleanup.
+- **Remaining flatness checks and named counterexamples** — Layer 2 still needs `ℚ` flat but not projective over `ℤ`, `ℤ ⧸ n` not flat, and the summands of `T₂(k) ⧸ J`. Layer 3 still needs Small's, Pierce's and Jategaonkar's rings. None of the three rings is in the tree.

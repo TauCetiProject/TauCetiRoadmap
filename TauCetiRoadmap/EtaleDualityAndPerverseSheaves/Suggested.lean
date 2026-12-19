@@ -1,0 +1,123 @@
+import Mathlib
+import TauCeti.LinearAlgebra.Graded.FrobeniusDuality
+
+/-!
+# Étale duality, perverse decomposition and local traces: target signatures
+
+**This file is not the roadmap and is not exhaustive.** The definitive document is
+`README.md`. The statements here suggest Lean forms for particular milestones; discharging
+all of them finishes neither a layer nor the roadmap.
+
+The stated results are the finite-length splitting lemma
+underlying the perverse weight filtration (§5.4) and the graded
+Frobenius reciprocity of §8.2. The latter includes generalized-eigenspace
+multiplicities, reciprocal polynomials, the middle-degree signs and the global determinant
+relation, without semisimplicity. The Euler characteristic and the alternating Frobenius
+determinant of §8.2 are Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`.
+The self-injectivity and finite-module biduality of §0.1,
+the abelian heart theorem of §2.1 and the similitude signs of §8.1 are proved in the pinned Tau Ceti
+(`Module.Injective.quotient_self`, `Module.IsReflexive.of_injective_of_finite`,
+`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory` and the similitude
+theorems that §8.1 names) and are not restated here.
+
+The geometric headlines require objects absent at the pins: bounded constructible étale
+coefficient categories and their six operations for Verdier/Poincaré duality and flat
+traces (Layer 0); supported étale cycle classes and Chow groups for Chern classes and
+Chow descent (Layer 1); perverse categories, recollement and intersection complexes for
+the perverse calculus (Layer 2); normalized ramified adic systems and supported Betti,
+analytic and diamond realization functors for comparison (Layer 3); geometric cohomology,
+Gysin and cup-product maps for the refined Lefschetz, blow-up and complete-intersection
+results (Layer 4); mixed perverse objects, weights, coherent Tate-twisted Lefschetz objects
+and geometric-origin specialization for weight filtrations, primitive decomposition,
+decomposition and relative hard Lefschetz (Layer 5); and cohomological correspondences,
+trace classes, nearby cycles, normal cones and ULA specialization for the contracting,
+Fujiwara–Varshavsky and tubular local-term theorems (Layers 6–7). Mathlib's
+`Scheme.ellAdicSheaf` and `Scheme.EllAdicCohomology` do not supply these constructible
+categories, compact supports, twists or operations. The geometric Poincaré realization
+of the graded linear data in §8.2 also needs those objects. These headlines therefore
+have no signatures here.
+-/
+
+noncomputable section
+
+open CategoryTheory Limits Pretriangulated Triangulated
+
+universe u v
+
+namespace TauCetiRoadmap.EtaleDualityAndPerverseSheaves
+
+section SplittingLemma
+variable {C : Type u} [Category.{v} C] [Abelian C]
+
+/-- The simple subquotients of `X` all satisfy `P`: for subobjects `A ≤ B` with `B / A` simple,
+`P (B / A)`. -/
+def SimpleSubquotientsIn (P : C → Prop) (X : C) : Prop :=
+  ∀ (A B : Subobject X) (h : A ≤ B), Simple (cokernel (Subobject.ofLE A B h)) →
+    P (cokernel (Subobject.ofLE A B h))
+
+/-- BBD Lemme 5.3.6: for a partition of the simple
+objects into `P` and `¬ P` with every extension of a `¬ P`-simple by a `P`-simple split, every
+finite-length object has a unique subobject with all simple subquotients in `¬ P` and quotient
+with all simple subquotients in `P`. -/
+theorem exists_unique_torsion_subobject (P : C → Prop)
+    (hP : ∀ {X Y : C}, Nonempty (X ≅ Y) → (P X ↔ P Y))
+    (hsplit : ∀ S : ShortComplex C, S.ShortExact → Simple S.X₁ → Simple S.X₃ → P S.X₁ →
+      ¬ P S.X₃ → Nonempty S.Splitting)
+    (F : C) [IsArtinianObject F] [IsNoetherianObject F] :
+    ∃! W : Subobject F, SimpleSubquotientsIn (fun Z => ¬ P Z) (W : C) ∧
+      SimpleSubquotientsIn P (cokernel W.arrow) := sorry
+
+end SplittingLemma
+
+section GradedReciprocity
+
+open TauCeti (gradedEulerChar gradedDelta)
+
+variable {E : Type u} [Field E]
+
+variable (H : ℤ → Type v) [∀ i, AddCommGroup (H i)] [∀ i, Module E (H i)]
+  [∀ i, FiniteDimensional E (H i)]
+
+/-- The Frobenius polynomial `det(1 - t F)`, using the reverse of the characteristic
+polynomial of an automorphism. -/
+def frobPoly {V : Type*} [AddCommGroup V] [Module E V] [FiniteDimensional E V]
+    (F : V ≃ₗ[E] V) : Polynomial E :=
+  F.toLinearMap.charpoly.reverse
+
+/-- §8.2: perfect complementary pairings with the Poincaré multiplier and Koszul sign
+imply reciprocal Frobenius polynomials, the middle determinant signs, and `Δ² = q^(dχ)`.
+Complementary integer degrees are indexed by the relation `i + j = 2d`; `Δ` and `χ` are Tau Ceti's
+`TauCeti.gradedDelta` and `TauCeti.gradedEulerChar` over the degrees `0 ≤ i ≤ 2d`. -/
+theorem poincareReciprocityExport [CharZero E] (d : ℕ) (q : Eˣ)
+    (F : ∀ i, H i ≃ₗ[E] H i)
+    (B : ∀ i j : ℤ, i + j = 2 * (d : ℤ) → H i →ₗ[E] H j →ₗ[E] E)
+    (hB : ∀ i j (hij : i + j = 2 * (d : ℤ)), (B i j hij).IsPerfPair)
+    (hsim : ∀ i j (hij : i + j = 2 * (d : ℤ)) (x : H i) (y : H j),
+      B i j hij (F i x) (F j y) = (q : E) ^ d * B i j hij x y)
+    (hKoszul : ∀ i j (hij : i + j = 2 * (d : ℤ)) (x : H i) (y : H j),
+      B i j hij x y = (-1 : E) ^ i * B j i (by omega) y x) :
+    (∀ i j : ℤ, i + j = 2 * (d : ℤ) → 0 ≤ i → 0 ≤ j →
+      Module.finrank E (H i) = Module.finrank E (H j) ∧
+      (frobPoly (F j)).eval₂ RatFunc.C RatFunc.X * RatFunc.C (LinearMap.det (F i).toLinearMap) =
+        (-RatFunc.C ((q : E) ^ d) * RatFunc.X) ^ Module.finrank E (H i) *
+          (frobPoly (F i)).eval₂ RatFunc.C ((RatFunc.C ((q : E) ^ d) * RatFunc.X)⁻¹) ∧
+      LinearEquiv.det (F i) * LinearEquiv.det (F j) = q ^ (d * Module.finrank E (H i))) ∧
+    (Odd d → Even (Module.finrank E (H d)) ∧
+      LinearMap.det (F d).toLinearMap = (q : E) ^ (d * Module.finrank E (H d) / 2)) ∧
+    (Even d →
+      LinearMap.det (F d).toLinearMap =
+        (-1) ^ Module.finrank E
+          (Module.End.maxGenEigenspace (F d).toLinearMap (-((q : E) ^ (d / 2)))) *
+          (q : E) ^ ((d / 2) * Module.finrank E (H d)) ∧
+      LinearMap.det (F d).toLinearMap =
+        (-1) ^ (Module.finrank E (H d) - Module.finrank E
+          (Module.End.maxGenEigenspace (F d).toLinearMap ((q : E) ^ (d / 2)))) *
+          (q : E) ^ ((d / 2) * Module.finrank E (H d))) ∧
+    TauCeti.gradedDelta H d F ^ 2 =
+      q ^ ((d : ℤ) * TauCeti.gradedEulerChar d (fun i => Module.finrank E (H i))) ∧
+    Even ((d : ℤ) * TauCeti.gradedEulerChar d (fun i => Module.finrank E (H i))) := by
+  sorry
+
+end GradedReciprocity
+
+end TauCetiRoadmap.EtaleDualityAndPerverseSheaves

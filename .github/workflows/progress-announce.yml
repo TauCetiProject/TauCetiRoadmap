@@ -1,0 +1,42 @@
+name: progress-announce
+
+# Post the summary a newly-merged progress section ends with to the "Tau Ceti progress reports"
+# Zulip channel, under the topic its roadmap's arXiv class names (`topic` in metadata.toml). Most
+# reports carry none: a summary covers every report since the roadmap's previous one, and is written
+# once those come to 20 pull requests and a week has passed (TauCetiProgress README, "Zulip summaries").
+#
+# Triggered by the push to `main` rather than chained onto the merge job, so that the App token that
+# can write here and the Zulip credentials never share a job, and so a failed announcement can be
+# re-run without re-merging anything. The post is idempotent: each section carries a stable id and
+# posting searches the topic for it first.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      # Exactly where a generated report can land: one area directory under either parent. `**` would
+      # match across slashes, so a nested or root-level PROGRESS.md written by hand would trigger an
+      # announcement attempt for something the gate would never have accepted.
+      - 'TauCetiRoadmap/*/PROGRESS.md'
+      - 'Completed/*/PROGRESS.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    # Same full SHA as the gate in progress-merge-report.yml and sync-main.yml; bump them together.
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/announce.yml@07b1a6ba97fc8d6b21094c6f9e21d654b6b5cd9c
+    with:
+      runs_on: '"ubuntu-latest"'
+      progress_ref: 07b1a6ba97fc8d6b21094c6f9e21d654b6b5cd9c
+      channel: Tau Ceti progress reports
+      summaries: true
+      # Only for a roadmap whose metadata.toml names no arXiv class, which check_roadmap_topics.py
+      # refuses; the post still goes out, under a warning.
+      topic: Unclassified
+    secrets:
+      ZULIP_EMAIL: ${{ secrets.ZULIP_EMAIL }}
+      ZULIP_API_KEY: ${{ secrets.ZULIP_API_KEY }}
+      ZULIP_SITE: ${{ secrets.ZULIP_SITE }}

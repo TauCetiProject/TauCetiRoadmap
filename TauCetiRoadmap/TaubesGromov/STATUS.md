@@ -1,0 +1,45 @@
+<!--tauceti-status:v1 {"roadmap":"TaubesGromov","to_sha":"8e0c5c98c373868ba8b1426b4bba29228d2af29d","ts":"2026-12-17T08:57:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"reading the canonical orientation of δ₀ as h_can; charge conjugation on moduli spaces and Fredholm determinant lines; convention comparison","state":"partial"},{"id":"Layer 1","remaining":"count-admissible J, regularity of normal operators of general embedded curves, and the multiplicity restrictions","state":"partial"},{"id":"Layer 2","remaining":"determinant labels of actual embedded tori, by identifying framed orbit-torus operators with the model loops","state":"partial"},{"id":"Layer 3","remaining":"stable-map compactness adapter, generic inputs to the good-curve theorem, the fixed-J count and curve-path bifurcation models","state":"partial"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the Hermitian theorem on compact families (refined bound only in the flat model) and A₀ as a global connection","state":"partial"},{"id":"Layer 6","remaining":"the §6.1 reconstruction of the raw cycle and integral label, line recovery (§6.1c), bad-class vanishing and point cutdowns","state":"partial"},{"id":"Layer 7","remaining":"moment quantization for actual slices, global disc foliation over N_C, confined-limit classification, compressed inverse, finite reduction","state":"partial"},{"id":"Layer 8","remaining":"exhaustiveness, constrained count, full determinant comparison and universal divisor line","state":"partial"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","remaining":"integral pullback to a line isomorphism, empty neighbourhoods and the wall values of §10.3–§10.4","state":"partial"},{"id":"Layer 11","remaining":"labels derived from actual orbit-torus operators, canonical-to-Wang orientation, generic-to-block localization, degenerate return maps","state":"partial"}],"readme_sha":"9d5fa7e4ef6d0fe312bfb75896e7cbaabe90a224d103c45144325c1b1c8476d4","roadmap":"TaubesGromov","to_sha":"8e0c5c98c373868ba8b1426b4bba29228d2af29d"}-->
+# Status: TaubesGromov
+
+This file documents the status of the TaubesGromov roadmap up until `8e0c5c9` (2026-12-17T08:57:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 4, Taubes's plane-vortex theory, is done. Also proved: the coarse bounds, the good-curve theorem (under regularity hypotheses), positivity of intersections, adjunction, and the block-`J` zeta identity on S¹ × Y_φ. SW = Gr (Layer 9) has not begun; every other layer is partial.
+
+### Named results
+
+- **Taubes's classification of plane vortices**: framed degree-m vortices are classified by their zero divisors, and their moduli space is diffeomorphic to Sym^mℂ, collisions included ([`vortexModuliDiffeomorphSym`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Vortex/FramedGauge/SmoothDivisor.html#TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorphSym)).
+- **Taubes's coarse bounds for solutions**: on a closed manifold, solutions satisfy |χ|² ≤ 1 + O(1/r), with the curvature, L¹ and L² bounds ([`mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/LargeParameter/DefectBound.html#TauCeti.SeibergWitten.mul_integral_abs_one_sub_norm_sq_le_of_diracOperator_eq_zero)).
+- **The good-curve structure theorem**: in a good class, a positive cycle through d(e)/2 points consists of embedded curves, and only tori repeat. It assumes regularity, nonnegative intersections and the point count per curve ([`isGoodCycle_of_linearCombination_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/RawCycle.html#TauCeti.isGoodCycle_of_linearCombination_eq)).
+- **Taubes's count on the suspension is the orbit zeta function**: for a block `J` on (ℝ/ℤ) × Y_φ, with φ nondegenerate at every period, the weighted count of embedded J-curves in each cross class χc, torsion included, is the zeta coefficient at c. The orbit tori carry return-map labels ([`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Manifold/Suspension/Cross/EmbeddedCount.html#TauCeti.SmoothMappingTorus.intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta)).
+- **The adjunction formula for embedded pseudoholomorphic curves**: ⟨c₁(TX), A⟩ = 2 − 2g + ⟨c₁(N_C), [Σ]⟩. It bounds genera below an area cutoff ([`singularKronecker_firstChernClass_homologyClass_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/Manifold/EmbeddedCurve/Genus.html#TauCeti.EmbeddedPseudoholomorphicCurve.singularKronecker_firstChernClass_homologyClass_eq)).
+
+### Notable definitions and infrastructure
+
+- **The canonical orientation of δ₀**: the complex orientation of δ_ω is transported to δ₀ = (−d*, √2 d⁺) along a path of Fredholm operators. This is the source of Taubes's homology orientation ([`asdDeformationCanonicalOrientation`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/ComplexDeformation/CanonicalOrientation.html#TauCeti.SeibergWitten.asdDeformationCanonicalOrientation)).
+- **Framed charges of continuous discs**: the boundary winding numbers of the framing eventually stabilize along a convergent family of abelian Higgs pairs. Along large-parameter sequences they have a limit supported on the limit of the zero sets. ([`exists_int_eventually_degree_toBasedLoop_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/SeibergWitten/DiscCharge/Continuous.html#TauCeti.SeibergWitten.exists_int_eventually_degree_toBasedLoop_eq)).
+- **Positivity of intersections**: the local intersection number of a pseudoholomorphic disc with an immersed one is positive. Relative charges of discs carry it into cohomology ([`localIndex_pos_of_cauchyRiemann`](https://taucetiproject.org/docs/TauCeti/Geometry/Symplectic/JHolomorphic/IntersectionPositivity.html#TauCeti.localIndex_pos_of_cauchyRiemann)).
+
+### Roadmap coverage
+
+**Layer 4 is done.** **Layer 9 is untouched**: the index has no Seiberg–Witten invariant or comparison theorem. **All the others are partial.**
+
+- **Layer 0** has the Kähler case, the canonical orientation of δ₀, charge conjugation on spinors and connections, and point-pairing nonvanishing. It lacks h_can, conjugation on moduli spaces and Fredholm determinant lines, and the convention comparison.
+- **Layers 1–3** have the count algebra, adjunction and genus bounds, Gromov's finiteness, positivity of intersections, torus and incidence signs, and twist indices indexed by H¹(C; ℤ/2). Also: the good-curve theorem and abstract pitchfork, flip, resonant and transcritical bifurcations. They lack a count-admissible `J`, the compactness adapter, the fixed-`J` count and the curve-path bifurcation models.
+- **Layer 5** has the coarse bounds, the bundle-level projected equations, the flat-model refined anti-self-dual bound and a maximum-principle step. It lacks the Hermitian theorem on compact families and A₀ as a global connection.
+- **Layers 6–8** have stabilized framed charges and their limits, vortex moments, the moving-vortex defect, uniform vacuum inverses and gauge-fixed determinant-line comparisons. They lack the §6.1 reconstruction, moment quantization for actual solutions, the uniform inverse and exhaustiveness.
+- **Layer 10** has the product `Spinᶜ` identification, the energy identity, b₂⁺ = b₂⁻ = 1 for the suspension, integral pullback of labels, and the wall class. It lacks the line isomorphism, empty neighbourhoods and the wall values.
+- **Layer 11** has the block-`J` zeta identity for embedded curves with return-map labels, nondegenerate orbit-torus normal operators. It lacks labels derived from the actual operators, the Wang comparison, localization and the degenerate case.
+
+## The frontier
+
+- **Labels of actual orbit tori (Layers 2 and 11).** The embedded count equals the zeta function once each orbit torus carries its return-map label. Remaining: identify the framed normal operator of an actual orbit torus with a model loop, so that the label is derived rather than prescribed.
+- **The §6.1 reconstruction (Layer 6).** Framed charges stabilize and have limits on the zero-set limit. Remaining: the raw cycle and its integral label, then §6.1c's line.
+- **The Hermitian curvature theorem (Layer 5).** A maximum principle for the Hermitian part exists on compact manifolds. Remaining: derive its inequality from the equations on compact families, with A₀ as a global connection.
+- **The homology orientation h_can (Layer 0).** Remaining: read δ₀'s canonical orientation through harmonic forms.
+- **Wall values on the suspension (§10.3–§10.4).** Remaining: upgrade the integral pullback to a line isomorphism, prove the empty neighbourhoods, and prove the wall theorem in the product orientation.

@@ -1,0 +1,11 @@
+# Roadmap content is reviewed by the roadmap-reviewers team: an approving review from a member
+# (plus the `build` check) makes a PR mergeable, and merges it automatically once auto-merge is
+# enabled. Infrastructure stays with the humans team. Last-match-wins.
+
+*                     @TauCetiProject/roadmap-reviewers
+
+# Infrastructure stays human-governed (the more trusted core team):
+/.github/             @TauCetiProject/humans
+/lakefile.toml        @TauCetiProject/humans
+/lake-manifest.json   @TauCetiProject/humans
+/lean-toolchain       @TauCetiProject/humans

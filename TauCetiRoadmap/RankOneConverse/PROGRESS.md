@@ -1,0 +1,21 @@
+# Progress log: RankOneConverse
+
+An append-only record of what landed on the RankOneConverse roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"75c053243e693f7b4c2961fa9123d91f2f5ea31a","prs":[53036],"roadmap":"RankOneConverse","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## RankOneConverse: 2026-12-04 to 2026-12-05 (`75c0532` to `2b41f50`)
+
+The first piece of the rank-one converse is in place, and it is the linear-algebra definition at the bottom of Layer 1 rather than a theorem. [The rank-one localization condition](https://taucetiproject.org/docs/TauCeti/RankOneConverse/Localization.html#TauCeti.IsRankOneLocalization) says a linear map has a finite source of dimension one and is injective. It abstracts hypothesis B(e) of Skinner's Theorem B, where the source is the Bloch–Kato Selmer group over the quadratic field and the map is restriction to the local conditions at the two primes above p (TauCeti#53036). Two companion results cover the rest of the API that §1.1 of the roadmap asks for: [an equivalent form](https://taucetiproject.org/docs/TauCeti/RankOneConverse/Localization.html#TauCeti.isRankOneLocalization_iff_ker_eq_bot) with zero kernel in place of injectivity, and [invariance](https://taucetiproject.org/docs/TauCeti/RankOneConverse/Localization.html#TauCeti.isRankOneLocalization_congr) under transport along linear equivalences of source and target.
+
+Only the abstract condition has landed. Its arithmetic instance, the actual Selmer group and restriction map, does not exist yet. Neither does anything arithmetic that would use it: deriving the condition from rank d and finite p-primary Sha, the semilocal image computation, and the collapse of the strict and one-sided kernels.
+
+<!--tauceti-progress:v1 {"from_sha":"2b41f506460301a641a6ce8dd3942d3624351092","prs":[54169,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#12410"],"roadmap":"RankOneConverse","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93"}-->
+## RankOneConverse: 2026-12-05 to 2026-12-14 (`2b41f50` to `b38e00e`)
+
+The linear-algebra core of Skinner's Lemma 2.3.2 is now proved (TauCeti#54169). For two localization maps exchanged by a conjugation that also swaps their finite subspaces, [the kernel comparison](https://taucetiproject.org/docs/TauCeti/RankOneConverse/StrictKernel.html#LinearMap.ker_eq_ker_of_finrank_map_comap_prod_eq_one) shows that if the finite image has dimension one, the two one-sided kernels agree, and [they also equal the strict kernel](https://taucetiproject.org/docs/TauCeti/RankOneConverse/StrictKernel.html#LinearMap.ker_prod_eq_ker_left_of_finrank_map_comap_prod_eq_one). If the finite Selmer subspace is a line as well, [both localizations are injective](https://taucetiproject.org/docs/TauCeti/RankOneConverse/StrictKernel.html#LinearMap.injective_and_injective_of_finrank_comap_prod_eq_one). The key step is a small dimension lemma: [a plane containing nonzero vectors on both coordinate axes](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Dimension/Prod.html#Submodule.finrank_inf_prod_eq_zero_or_eq_two) meets a product of matching finite subspaces in dimension 0 or 2, never 1.
+
+The group theory behind §0.1 also landed. Take a two-dimensional irreducible representation and a normal subgroup containing an invertible power of an element that acts by a nontrivial unipotent. Then [the restriction to the subgroup stays irreducible](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/UnipotentRestriction.html#Representation.IsIrreducible.comp_subtype_of_isNilpotent_sub_one), because any stable line would have to be that unipotent's fixed line. Supporting lemmas about powers and geometric sums of unipotent elements came with it (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/12410).
+
+Both results are abstract. Neither the residual Galois representation of f nor the cohomology H¹(G_(K,S),V) with its localizations at the primes above p exists yet. So irreducibility over G_K, and the vanishing of the actual strict and one-sided kernels, are still to come. The latter also needs the two-dimensional semilocal image of §1.3, which has not been proved.
