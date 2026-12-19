@@ -19,12 +19,16 @@ definitions they need.
 Not statable at the pins:
 
 - The bordism categories `Bord_n^O` and `Bord_n^SO` of Layer 1 and their dagger: composition is
-  gluing of compact manifolds along collars of boundary components (GeometricTopology §§1.1
-  and 1.3), and neither smooth collars nor smooth gluing is in Mathlib or Tau Ceti. With them go
-  the TQFT-level forms of Layers 2 and 3. Their content is stated here for an arbitrary rigid
-  monoidal (for traces, symmetric) category `C`: a monoidal functor `F : C ⥤ ModuleCat k` plays the
-  part of a TQFT and a map `dag` reversing morphisms the part of the dagger; a TQFT is the case
-  `C = Bord_n`.
+  gluing of compact manifolds along collars of a union of boundary components (GeometricTopology
+  §§1.1 and 1.3), well defined on classes of bordisms only by the independence of the glued
+  manifold from the collars and the associativity of gluing. Tau Ceti has smooth collars
+  (`TauCeti.nonempty_smoothCollar`) and the gluing of two manifolds along their whole boundaries
+  (`TauCeti.BoundaryPushout`, `TauCeti.BoundaryPushout.isManifold`); neither library has gluing
+  along a union of boundary components, its independence of the collars or its associativity.
+  With the categories go the TQFT-level forms of Layers 2 and 3. Their content is stated here
+  for an arbitrary rigid monoidal (for traces, symmetric) category `C`: a monoidal functor
+  `F : C ⥤ ModuleCat k` plays the part of a TQFT and a map `dag` reversing morphisms the part of
+  the dagger; a TQFT is the case `C = Bord_n`.
 - The classifications of one- and two-dimensional TQFTs, oriented, unoriented and unitary
   (Layers 4–6): they are equivalences between groupoids of functors out of `Bord_1^SO`,
   `Bord_2^SO` and `Bord_2^O` and groupoids of algebraic data, and lack those categories.
@@ -69,7 +73,8 @@ def partition {C : Type*} [Category C] [MonoidalCategory C] {k : Type} [Field k]
 /-- 2.2 Every value of a monoidal functor from a rigid monoidal category to `k`-modules is finite
 dimensional (Lurie, Proposition 1.1.8): the functor carries the exact pairing of `Y` and its dual
 to an exact pairing in `ModuleCat k`, and an object of `ModuleCat k` with a dual is finite
-dimensional. For `C = Bord_n` these are the spaces of a TQFT. -/
+dimensional (Tau Ceti's `ModuleCat.finite_projective_of_hasRightDual`). For `C = Bord_n` these
+are the spaces of a TQFT. -/
 theorem finiteDimensional_obj {C : Type*} [Category C] [MonoidalCategory C] [RigidCategory C]
     {k : Type} [Field k] (F : C ⥤ ModuleCat.{0} k) [F.Monoidal] (Y : C) :
     FiniteDimensional k (F.obj Y) := sorry
@@ -165,7 +170,7 @@ def dwForm (G : Type) [Group G] (Y : Type) [TopologicalSpace Y] (f g : StateSpac
   ∑ᶠ α : Quotient (isIsomorphicSetoid (Loc G Y)), f α * g α / Nat.card (Aut α.out)
 
 /-- 8.4 The form is positive definite: the inner product of the real Dijkgraaf–Witten theory. -/
-theorem dwForm_self_pos (G : Type) [Group G] [Finite G] (Y : Type) [TopologicalSpace Y]
+theorem dwForm_self_pos (G : Type) [Group G] (Y : Type) [TopologicalSpace Y]
     (hY : IsEssentiallyFinite (Loc G Y)) (f : StateSpace G Y) (hf : f ≠ 0) :
     0 < dwForm G Y f f := sorry
 
@@ -239,12 +244,11 @@ theorem groupoidMass_loc_lensSpace (G : Type) [Group G] [Finite G] (p : ℕ) [Ne
 /-! ## Layer 11: applications to 3-manifolds -/
 
 /-- 11.1 Separation by finite gauge theories: if `γ ∈ π₁(S)` dies in `A` but survives in a
-residually finite `π₁(B)`, some finite group separates the relative partition functions. The ends
-`i`, `j` are injective, and the local system groupoids are essentially finite, as for compact
-manifolds (§7.2). -/
+residually finite `π₁(B)`, some finite group separates the relative partition functions. The local
+system groupoids are essentially finite, as for compact manifolds (§7.2); the maps `i`, `j` need
+not be injective. -/
 theorem exists_relPartition_ne {S A B : Type} [TopologicalSpace S] [TopologicalSpace A]
-    [TopologicalSpace B] (i : C(S, A)) (j : C(S, B)) (hi : Function.Injective i)
-    (hj : Function.Injective j)
+    [TopologicalSpace B] (i : C(S, A)) (j : C(S, B))
     (hfin : ∀ (G : Type) [Group G] [Finite G], IsEssentiallyFinite (Loc G S) ∧
       IsEssentiallyFinite (Loc G A) ∧ IsEssentiallyFinite (Loc G B))
     (s : S) (γ : FundamentalGroup S s)

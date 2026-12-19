@@ -208,7 +208,9 @@ orientations of the interiors and the product orientation of the bicollar agree 
 
 *Needs:* §1.2; GeometricTopology §1.1 (existence and uniqueness of collars), GeometricTopology
 §1.3 (gluing, its three-piece open atlas, its independence of collars, associativity and exterior
-collars); Tau Ceti `TauCeti.Manifold.Orientation.glue`.
+collars); Tau Ceti `TauCeti.Manifold.Orientation.glue`, `TauCeti.nonempty_smoothCollar` (smooth
+collars), `TauCeti.BoundaryPushout.chartedSpace` and `TauCeti.BoundaryPushout.isManifold` (the
+three-piece atlas when whole boundaries are glued, the case where `M` and `P` are empty).
 
 ### 1.4 The categories `Bord_n^O` and `Bord_n^SO`
 
@@ -341,10 +343,14 @@ oriented.
 
 ### 2.2 Finite dimensionality and duality
 
-Prove that an object of `ModuleCat k` that is part of an exact pairing is finite dimensional, that
-a monoidal functor carries exact pairings to exact pairings, and conclude that every `Z(Y)` is
-finite dimensional and that `Z(ev_Y)` identifies `Z(Ȳ)` with `Module.Dual k (Z Y)` (Lurie,
-*On the classification of topological field theories*, Proposition 1.1.8).
+Prove that a monoidal functor carries exact pairings to exact pairings. An object of `ModuleCat k`
+that is part of an exact pairing is finite dimensional (Tau Ceti's
+`ModuleCat.finite_projective_of_hasRightDual` and `ModuleCat.finite_projective_of_hasLeftDual`,
+over any commutative ring), and a finite-dimensional `V` forms an exact pairing with
+`Module.Dual k V` (`ModuleCat.exactPairingDual`). Conclude that every `Z(Y)` is finite dimensional
+and, by the uniqueness of right duals (Mathlib `CategoryTheory.rightDualIso`), that `Z(ev_Y)`
+identifies `Z(Ȳ)` with `Module.Dual k (Z Y)` (Lurie, *On the classification of topological field
+theories*, Proposition 1.1.8).
 A TQFT therefore factors through Mathlib's `FGModuleCat k`.
 
 - Under this identification `Z` of the transpose of `W` (§1.7) is the transpose of `Z(W)`.
@@ -354,7 +360,9 @@ A TQFT therefore factors through Mathlib's `FGModuleCat k`.
   `k → k[X] ⊗ k[X]^*` has image in a finite-rank tensor, so the zigzag identity would make the
   identity of `k[X]` of finite rank.
 
-*Needs:* §2.1; §1.7; Mathlib `ExactPairing`, `FGModuleCat`, `Module.Dual`, `Module.Finite`.
+*Needs:* §2.1; §1.7; Mathlib `ExactPairing`, `FGModuleCat`, `Module.Dual`, `Module.Finite`; Tau
+Ceti `ModuleCat.finite_projective_of_hasRightDual`, `ModuleCat.finite_projective_of_hasLeftDual`,
+`ModuleCat.exactPairingDual`.
 
 ### 2.3 Traces: dimensions and mapping tori
 
@@ -837,7 +845,8 @@ Fix a finite group `G`, `n ≥ 1` and a field `k` of characteristic zero.
 
 For an object `Y` of `Bord_n^O` define `V_G(Y)` as the `k`-space of functions on `π₀ Loc_G(Y)`,
 with basis the indicator functions `χ_α`, and the symmetric bilinear form
-`⟨χ_α, χ_β⟩ = δ_{αβ}/|Aut α|` (Calegari–Freedman–Walker, Appendix A; Freed–Quinn, (2.12)). Prove
+`⟨χ_α, χ_β⟩ = δ_{αβ}/|Aut α|` (Calegari–Freedman–Walker, Appendix A; Freed–Quinn, (2.11) with
+the measure (2.1)). Prove
 that it is nondegenerate, positive definite for `k = ℝ` (Hermitian positive definite over `ℂ`
 with conjugation in the first argument), that `V_G(∅) = k`, that `V_G(Y ⊔ Y') ≅ V_G(Y) ⊗ V_G(Y')`
 isometrically, and that a diffeomorphism `Y ≃ Y'` induces an isometry `V_G(Y) ≅ V_G(Y')`.
@@ -971,7 +980,7 @@ For a closed oriented `n`-manifold `M`, with the homological orientation
 `Z_ω(M) = Σ_{[P] ∈ π₀ Loc_G(M)} exp(2πi ⟨f_P^*[ω], [M]⟩) / |Aut P|`, with `f_P` a classifying map
 (§7.4) and the pairing Tau Ceti's `TauCeti.HomologicalOrientation.evalFundamentalClass`, well
 defined by `TauCeti.HomologicalOrientation.evalFundamentalClass_eq_of_homotopic` (Dijkgraaf–Witten;
-Freed–Quinn, (1.2) and (2.12)). Prove:
+Freed–Quinn, (1.2) and (2.9)). Prove:
 
 - for connected `M`, `Z_ω(M) = (1/|G|) Σ_{ρ ∈ Hom(π₁(M, x), G)} exp(2πi ⟨f_ρ^*[ω], [M]⟩)`;
 - `Z_ω(M)` depends only on `[ω]`, `Z_0 = Z_G` of Layer 8, and `Z_ω(M̄) = conj Z_ω(M)`
@@ -1182,9 +1191,9 @@ orientable 3-manifold `M = H_g ∪_φ H_g` presented as a smooth Heegaard splitt
 copies of the handlebody bordism `H_g : ∅ → Σ_g` of §8.5 glued along a diffeomorphism `φ` of
 `Σ_g`), and every finite `G`, that `Z_G(M) ≤ |G|^{g−1}`: by §3.2,
 `Z_G(M) = ⟨Z_G(H_g), Z_G(H_g ≫ C_φ)⟩ ≤ ‖Z_G(H_g)‖² = |G|^{g−1}` (§8.5;
-Calegari–Freedman–Walker, Corollary B.3), `C_φ` being unitary (§3.1). Prove the corresponding
-bound for the Heegaard genus, `Z_G(M) ≤ |G|^{heegaardGenus M}/|G|` for closed connected
-orientable `M`, by
+Calegari–Freedman–Walker, proof of Corollary B.3), `C_φ` being unitary (§3.1). Prove the
+corresponding bound for the Heegaard genus, `Z_G(M) ≤ |G|^{heegaardGenus M}/|G|` for closed
+connected orientable `M`, by
 `|Hom(π₁M, G)| ≤ |G|^{rank π₁M}` and Tau Ceti's `TauCeti.rank_fundamentalGroup_le_heegaardGenus`.
 
 **Checks.**
@@ -1226,9 +1235,12 @@ simplicial complex whose realization is homeomorphic to `M` (GeometricTopology �
 (Calegari–Freedman–Walker, Theorem B.1).
 
 Call a knot `J` in the interior of a compact orientable 3-manifold `N` **good** when its exterior
-`N ∖ int N(J)`, for `N(J)` a closed tubular neighbourhood of `J` in the interior of `N`
-(GeometricTopology §1.5, sphere and disc bundles), is irreducible and has incompressible boundary.
-This is the property used below; it is a consequence of Myers' stronger notion of an *excellent*
+`N ∖ int N(J)`, for `N(J)` a closed tubular neighbourhood of `J` taken in the boundaryless manifold
+`int N` (GeometricTopology §1.5, sphere and disc bundles), is irreducible and has incompressible
+boundary. The exterior is a compact manifold with boundary `∂N ⊔ ∂N(J)`, since it is closed in `N`
+and `∂N(J)` is a closed two-sided hypersurface of `int N`; GeometricTopology §1.5 states this
+directly only for closed `N`, such as `S¹ × S²`.
+Goodness is the property used below; it is a consequence of Myers' stronger notion of an *excellent*
 knot, whose exterior is irreducible, ∂-irreducible, anannular and atoroidal, contains a two-sided
 properly embedded incompressible surface and is not a 3-ball
 (CharacteristicSubmanifoldsOfThreeManifolds §8.1).
@@ -1276,8 +1288,8 @@ Route (the construction of the proof of Theorem B.1, with `M_i = DC_i`):
 - *Rank route.* The bound of step 6 also follows from `rank π₁(M_i) ≥ log_{|G|} |Hom(π₁ M_i, G)|`,
   which is what the Dijkgraaf–Witten count measures (§11.2).
 
-*Needs:* §§11.1–11.3; GeometricTopology §1.5 (closed tubular neighbourhoods and their
-exteriors), GeometricTopology §8.3 (Haken manifolds), GeometricTopology §9.2,
+*Needs:* §§11.1–11.3; GeometricTopology §1.5 (closed tubular neighbourhoods, and their exteriors
+in a closed manifold), GeometricTopology §8.3 (Haken manifolds), GeometricTopology §9.2,
 GeometricTopology §11.2 (triangulations of 3-manifolds); GeometrizationAndItsConsequences §7.4
 (Hempel's residual finiteness for Haken manifolds); CharacteristicSubmanifoldsOfThreeManifolds §3.1
 (the gluing lemma), CharacteristicSubmanifoldsOfThreeManifolds §8.1 (excellent knots),
@@ -1320,7 +1332,8 @@ categories, `ModuleCat`, `FGModuleCat`, `Coalgebra.IsFrobenius` and singular man
 Frobenius functionals, Frobenius coalgebras and handle elements, orientations and boundary
 orientations, smooth embeddings, diffeotopies, groupoid masses, van Kampen theorems for fundamental
 groups and groupoids, covering space classification, classifying spaces and their group cohomology,
-fundamental classes, Heegaard genus and the rank bound, and character tables.
+fundamental classes, Heegaard genus and the rank bound, character tables, and the finite
+projectivity of modules with a dual (the first step of §2.2).
 
 Left to other roadmaps:
 
@@ -1378,7 +1391,8 @@ by bordism spectra.
 
 - `Mathlib/CategoryTheory/Monoidal/Category.lean`, `Braided/Basic.lean`, `Functor.lean`:
   `MonoidalCategory`, `SymmetricCategory`, `Functor.Monoidal`, `Functor.Braided`; Layers 1–2.
-- `Mathlib/CategoryTheory/Monoidal/Rigid/Basic.lean`: `ExactPairing`, `RigidCategory`; §§1.7, 2.2.
+- `Mathlib/CategoryTheory/Monoidal/Rigid/Basic.lean`: `ExactPairing`, `RigidCategory`,
+  `rightDualIso`; §§1.7, 2.2.
 - `Mathlib/CategoryTheory/Monoidal/Mon.lean`, `Comon_.lean`, `CommMon_.lean`: `MonObj`, `ComonObj`,
   `IsCommMonObj`; §5.1.
 - `Mathlib/Algebra/Category/ModuleCat/Monoidal/*`, `Mathlib/Algebra/Category/FGModuleCat/Basic.lean`
@@ -1407,7 +1421,15 @@ by bordism spectra.
 - `TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean`: `TauCeti.SmoothEmbedding`; §1.2.
   `TauCeti/Geometry/Manifold/HomologyCobordism.lean`: `TauCeti.IsHomologyCobordism`, whose shape
   §1.2 follows.
+- `TauCeti/Geometry/Manifold/Boundary/Collar/Existence.lean`: `TauCeti.nonempty_smoothCollar`;
+  `TauCeti/Geometry/Manifold/Boundary/Pushout.lean`: `TauCeti.BoundaryPushout`;
+  `TauCeti/Geometry/Manifold/Gluing/Boundary/Basic.lean`: `TauCeti.BoundaryPushout.chartedSpace`,
+  `TauCeti.BoundaryPushout.isManifold`, the gluing of two manifolds along their whole boundaries;
+  §1.3.
 - `TauCeti.Diffeotopy`, `TauCeti.Diff` (`TauCeti/Geometry/Diffeomorphism/Group.lean`); §1.5.
+- `TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Dualizable.lean`:
+  `ModuleCat.finite_projective_of_hasRightDual`, `ModuleCat.finite_projective_of_hasLeftDual`,
+  `ModuleCat.exactPairingDual`; §2.2.
 - `TauCeti/Algebra/Algebra/Frobenius/Basic.lean`: `LinearMap.IsFrobeniusFunctional`;
   `TauCeti/Algebra/Algebra/Frobenius/Coalgebra/Basic.lean`: `LinearMap.frobeniusCoalgebra`,
   `TauCeti.existsUnique_frobeniusCoalgebra`; `.../Coalgebra/Handle.lean`: `Coalgebra.handleElem`,
@@ -1452,7 +1474,8 @@ by bordism spectra.
 
 - §1.1 (smooth collars, existence and uniqueness), §1.3 (gluing along the boundary, independence of
   collars, associativity, exterior collars, bicollars of the seam), §1.3.1 (Morse functions on
-  triads), §1.4 (connected sum), §1.5 (closed tubular neighbourhoods and their exteriors), §1.7
+  triads), §1.4 (connected sum), §1.5 (closed tubular neighbourhoods in a boundaryless manifold,
+  and their exteriors in a closed one), §1.7
   (classification of compact surfaces, orientable and not, with boundary), §1.7.2 (mapping class
   groups, cutting), §3.1 (`Diff(M)`), §5.2 (Dehn filling, lens spaces), §8.1 (Dehn's lemma), §8.3
   (Haken manifolds), §9.1 (handlebodies, Heegaard splittings and their existence), §9.2 (Heegaard
@@ -1516,11 +1539,12 @@ by bordism spectra.
 - R. Dijkgraaf and E. Witten, *Topological gauge theories and group cohomology*, Comm. Math. Phys.
   129 (1990), 393–429 (finite gauge groups and their cohomological twists).
 - D. S. Freed and F. Quinn, *Chern–Simons theory with finite gauge group*, Comm. Math. Phys. 156
-  (1993), 435–472, arXiv:hep-th/9111004; §1, Theorem 1.7, (2.12), Theorem 2.13, Proposition 5.17
+  (1993), 435–472, arXiv:hep-th/9111004; §1, (1.2), Theorem 1.7, (2.1), (2.9), (2.11), (2.12),
+  Theorem 2.13, Proposition 5.17
   and (5.19), §5 (the twisted 1 + 1-dimensional theory), Appendix B and Proposition B.1.
 - D. Calegari, M. H. Freedman and K. Walker, *Positivity of the universal pairing in 3 dimensions*,
   J. Amer. Math. Soc. 23 (2010), 107–188, arXiv:0802.3208; §3.2 ((3.2.1)–(3.2.4), Lemma 3.8),
-  Appendix A, Appendix B (Theorem B.1, Lemma B.2, Corollary B.3).
+  Appendix A, Appendix B (Theorem B.1, Lemma B.2, Corollary B.3 and its proof).
 - A. D. Mednykh, *Determination of the number of nonequivalent coverings over a compact Riemann
   surface*, Soviet Math. Dokl. 19 (1978), 318–320.
 - J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965;
