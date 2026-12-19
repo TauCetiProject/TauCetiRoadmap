@@ -32,9 +32,10 @@ The headline theorems are these.
 
 The AdmissibleSets roadmap supplies the definability operator `Def`, the levels `L_α`, their
 transitivity and ordinals, the admissibility of regular uncountable cardinals, the `Δ₁`
-definition of `L_α` in Kripke–Platek set theory and Gödel's condensation lemma for admissible
-levels. TransitiveModelsAndAbsoluteness supplies transitive classes as structures, inner models,
-reflection for a continuous hierarchy and recursion inside transitive models of ZF.
+definition of `L_α` in Kripke–Platek set theory and Gödel's condensation lemma for
+`Σ₁`-elementary substructures of limit levels. TransitiveModelsAndAbsoluteness supplies transitive
+classes as structures, inner models, reflection for a continuous hierarchy and recursion inside
+transitive models of ZF.
 MeasurableCardinalsAndUltrapowers supplies the ultrapower of the universe by a measure. This
 roadmap feeds FineStructureOfL, which refines `L_α` into Jensen's hierarchy `J_α`, and
 ZeroSharpAndTheCoveringLemma, which studies how far `V` can be from `L`.
@@ -49,14 +50,14 @@ diamond under `V = L`. Layer 4 proves Scott's theorem.
 
 - **Universe.** Everything is stated in universe `0`: sets are `ZFSet.{0}`, ordinals
   `Ordinal.{0}` and cardinals `Cardinal.{0}`. The TransitiveModelsAndAbsoluteness and
-  MeasurableCardinalsAndUltrapowers material is used at `u = 0`. The AdmissibleSets roadmap, which
-  supplies the hierarchy, works at `ZFSet.{0}`.
+  MeasurableCardinalsAndUltrapowers material is used at `u = 0`. The AdmissibleSets roadmap states
+  its Layers 0–2, which supply the hierarchy, for `ZFSet.{u}`; they are used at `u = 0`.
 - **The hierarchy.** `Def X` is the pure form `definableSubsets X` of AdmissibleSets' `Def(X, a)`
   (its §2.1, in the form of its prototype): the subsets of `X` definable over `(X, ∈)` by a
   first-order formula of `FirstOrder.Language.set` with parameters from `X`. `L_α` is
   AdmissibleSets' `constructible α = L_α[∅]`, defined by `Ordinal.limitRecOn` with `L_0 = ∅`,
-  `L_{α+1} = Def (L_α)` and unions at limits. The prototype restates both definitions word for
-  word, under the AdmissibleSets names.
+  `L_{α+1} = Def (L_α)` and unions at limits. The prototype restates both definitions at
+  universe `0`, under the AdmissibleSets names.
 - **The class.** `L` is the class `constructibleUniverse = {x | ∃ α, x ∈ L_α}`, a
   `Set ZFSet.{0}`, with the structure of TransitiveModelsAndAbsoluteness §0.1. A set is
   *constructible* when it is a member of `L`. "In `L`", for cardinals and successor cardinals,
@@ -320,21 +321,19 @@ tuple `p` from `Y`. Prove:
 - **in `L`**: if `Y ∈ L` and some function in `L` maps the ordinal `κ ≥ ω` onto `Y`, then
   `hull δ Y ∈ L` and some function in `L` maps `κ` onto `hull δ Y`.
 
-Prove the **condensation lemma in the form used below**: if `δ > ω`, `L_δ` is admissible, and `X` is
-an elementary substructure of `L_δ`, then the transitive collapse `π_X` of `X`
+Prove the **condensation lemma in the form used below**: if `δ > ω` is a limit and `X` is an
+elementary substructure of `L_δ`, then the transitive collapse `π_X` of `X`
 (TransitiveModelsAndAbsoluteness §4.2) maps `X` onto `L_γ` for some `γ ≤ δ`, and is the identity on
-every transitive subset of `X`. The collapse of AdmissibleSets §1.6 agrees with `π_X`, both being
-isomorphisms of `(X, ∈)` onto a transitive set (TransitiveModelsAndAbsoluteness §4.1). By §1.2 this
-applies when `L_δ` is an elementary substructure of `L`, and by AdmissibleSets §2.2 when `δ` is a
-regular uncountable cardinal.
+every transitive subset of `X`. The collapse in AdmissibleSets §2.4 is that of
+TransitiveModelsAndAbsoluteness §4.1, which agrees with `π_X` (§4.2 there).
 
 Route. The hull is elementary by the Tarski–Vaught test, using the uniform definability of `<_L`
 (§2.1). It is computed in `L` from `L_δ` and `<_L ∩ L_δ²`, which are in `L`, by a recursion that
 is absolute for `L` (TransitiveModelsAndAbsoluteness §1.4). Condensation is AdmissibleSets §2.4,
 with the identity on transitive subsets from TransitiveModelsAndAbsoluteness §4.2.
 
-*Needs:* Mathlib `FirstOrder.Language.Embedding.isElementary_of_exists`; AdmissibleSets §§1.6,
-2.2, 2.4; TransitiveModelsAndAbsoluteness §§1.4, 4.1–4.2; §§1.2, 2.1–2.2.
+*Needs:* Mathlib `FirstOrder.Language.Embedding.isElementary_of_exists`; AdmissibleSets §2.4;
+TransitiveModelsAndAbsoluteness §§1.4, 4.1–4.2; §§1.2, 2.1–2.2.
 
 **Checks.**
 
@@ -418,7 +417,7 @@ same definitions pick `(X ∩ α, C ∩ α)` as the counterexample at `α`, so `
 
 ### Dependencies
 
-Layer 3 uses Layers 0–2, AdmissibleSets §§1.6, 2.2, 2.4 and TransitiveModelsAndAbsoluteness
+Layer 3 uses Layers 0–2, AdmissibleSets §§2.2, 2.4 and TransitiveModelsAndAbsoluteness
 §§0.2, 1.4, 2.1, 4.1–4.2.
 
 ## Layer 4: measurable cardinals and `L`
@@ -452,7 +451,8 @@ theorem.
 
 The AdmissibleSets roadmap owns `Def`, the levels `L_α` with their transitivity, continuity and
 ordinals, admissible ordinals, the `Δ₁` definition of `L_α` in `KP` and condensation for
-admissible levels (its §§2.1–2.4). This roadmap consumes condensation and does not restate it.
+limit levels and `Σ₁`-elementary substructures (its §§2.1–2.4). This roadmap consumes condensation
+and does not restate it.
 The cardinality `|L_α| = |α|` of the pure levels is §0.2 here.
 
 Outside this roadmap:
@@ -489,11 +489,11 @@ Outside this roadmap:
 
 - §0.1 (`KP.theory`), §0.2 (`IsAdmissible`, and the admissibility of `H(κ)`), §0.3 (`ordinalOf`),
   §0.4 (the language `set⁺`), §1.2 (upward persistence of `Σ` formulas), §1.4 (`Σ` recursion in
-  models of `KP`), §1.6 (the Mostowski collapse), §2.1 (`definableSubsets`, `constructible`,
-  transitivity, continuity, `ordinalOf (L_α) = α`), §2.2 (every regular uncountable cardinal is
-  admissible), §2.3 (the `Δ₁` formula for `y = L_α` in `KP`, satisfaction for sets `Δ₁` in `KP`, and
-  the constructible sets of an admissible set), §2.4 (condensation for admissible `α > ω` and full
-  elementary substructures of `L_α`).
+  models of `KP`), §2.1 (`definableSubsets`, `constructible`, transitivity, continuity,
+  `ordinalOf (L_α) = α`), §2.2 (every regular uncountable cardinal is admissible), §2.3 (the `Δ₁`
+  formula for `y = L_α` in `KP`, satisfaction for sets `Δ₁` in `KP`, and the constructible sets of
+  an admissible set), §2.4 (condensation for limit `α > ω` and `Σ₁`-elementary substructures of
+  `L_α`).
 
 ### From TransitiveModelsAndAbsoluteness
 

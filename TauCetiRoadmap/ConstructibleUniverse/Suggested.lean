@@ -16,11 +16,11 @@ definitions they need; every definition has a real body. The README's remaining 
 lists, routes and Checks are not restated, and the forms below are suggestions, not an exhaustive
 checklist.
 
-Everything is in universe `0`. `definableSubsets`, `constructible` and `ordinalOf` restate, word
-for word, the definitions of the AdmissibleSets roadmap (its §§0.3 and 2.1), under its names; its
-declarations replace them. Transitive classes, the structure on a class, the relative cardinal
-predicates and inner models are those of TransitiveModelsAndAbsoluteness, and measurable cardinals
-those of MeasurableCardinalsAndUltrapowers, whose signatures are imported.
+Everything is in universe `0`. `definableSubsets`, `constructible` and `ordinalOf` restate the
+universe-polymorphic definitions of the AdmissibleSets roadmap (its §§0.3 and 2.1) at universe `0`,
+under its names; its declarations replace them. Transitive classes, the structure on a class, the
+relative cardinal predicates and inner models are those of TransitiveModelsAndAbsoluteness, and
+measurable cardinals those of MeasurableCardinalsAndUltrapowers, whose signatures are imported.
 
 The well-order of README 2.1 and the Skolem hulls of README 3.1 are stated through their
 properties; the sentence `V = L` of README 1.4 through its existence.
@@ -76,7 +76,8 @@ noncomputable def constructibleSucc (κ : Ordinal.{0}) : Ordinal.{0} :=
   sInf {μ | κ < μ ∧ IsCardinalIn constructibleUniverse μ}
 
 /-- README 0.3. -/
-theorem isTransitiveClass_constructibleUniverse : ZFClass.IsTransitive constructibleUniverse := sorry
+theorem isTransitiveClass_constructibleUniverse :
+    ZFClass.IsTransitive constructibleUniverse := sorry
 
 /-- README 0.3. -/
 theorem mem_constructible_iff {x : ZFSet.{0}} {α : Ordinal.{0}} :

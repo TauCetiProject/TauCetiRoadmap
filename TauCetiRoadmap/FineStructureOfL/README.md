@@ -591,8 +591,9 @@ structures, the fine ultrapowers `Ult_0` and `Ult_n` with their preservation and
 theorems, the acceptability and soundness of every `J_α`, `Σ_n` uniformization over `J_α`, and `□`
 under `V = L`.
 
-Condensation for the levels `L_α` with full elementarity is AdmissibleSets §2.4, and the class
-`L`, its well-order and GCH are ConstructibleUniverse; §1.6 relates the two hierarchies.
+Condensation for the levels `L_α`, for `Σ₁`-elementary substructures of limit levels, is
+AdmissibleSets §2.4, and the class `L`, its well-order and GCH are ConstructibleUniverse; §1.6
+relates the two hierarchies.
 
 Outside this roadmap:
 
