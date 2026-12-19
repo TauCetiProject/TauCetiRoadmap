@@ -459,16 +459,17 @@ Let `G` be a connected semisimple Lie group without compact factors.
 - Prove the Borel density theorem: for a subgroup `D` of finite covolume and a
   finite-dimensional real representation `ρ`, every `ρ(D)`-invariant subspace is
   `ρ(G)`-invariant (`borel_density`), every `ρ(D)`-fixed vector is `ρ(G)`-fixed, and `ρ(D)` is
-  Zariski dense in `ρ(G)` (Borel 1960; Morris, Theorem 4.5.1 and Corollary 4.5.6, for linear `G`
-  and lattices). It follows from §4.1 and the first item, the stabilizer of a subspace and the
-  Zariski closure of `ρ(D)` being groups.
+  Zariski dense in `ρ(G)` (`borel_density_zariski`) (Borel 1960; Morris, Theorem 4.5.1 and
+  Corollary 4.5.6, for linear `G` and lattices). It follows from §4.1 and the first item, the
+  stabilizer of a subspace and the Zariski closure of `ρ(D)` being groups.
 - Prove the consequences, for a subgroup `D` of finite covolume and a lattice `Γ` (Morris,
   Corollaries 4.5.2–4.5.5, by the same proofs applied to `Ad`):
   a connected closed subgroup normalized by `D` is normal in `G`; the identity component of `D`
   is normal in `G`, so `D` is discrete or equal to `G` when `𝔤` is simple;
-  the centralizer of `Γ` in `G` is the centre `Z(G)`; the normalizer of `Γ` is discrete and
-  contains `Γ` with finite index; `ΓZ(G)` is discrete, `Γ ∩ Z(G)` has finite index in `Z(G)`, and
-  the image of `Γ` in `G ⧸ Z(G)` is a lattice; a finite normal subgroup of `Γ` is central in `G`.
+  the centralizer of `Γ` in `G` is the centre `Z(G)` (`centralizer_eq_center`); the normalizer of
+  `Γ` is discrete and contains `Γ` with finite index (`finiteIndex_normalizer`); `ΓZ(G)` is
+  discrete, `Γ ∩ Z(G)` has finite index in `Z(G)`, and the image of `Γ` in `G ⧸ Z(G)` is a
+  lattice; a finite normal subgroup of `Γ` is central in `G`.
   For the centralizer: commuting with `Ad c` is a polynomial condition satisfied on `Ad Γ`, hence
   on `Ad G`, so `Ad c` is central in `Ad G`, which has trivial centre, and `c ∈ ker Ad = Z(G)`
   (RepresentationTheory/LieGroups §5.2). The identity component of the normalizer centralizes the
@@ -491,7 +492,12 @@ Let `G` be a connected semisimple Lie group with trivial centre and without comp
 that `G` is the direct product of its simple factors, the connected normal subgroups with simple
 Lie algebra. Define a lattice `Γ` in a topological group to be *irreducible*
 (`IsIrreducibleLattice`) when the group is nontrivial and `ΓN` is dense in it for every connected
-closed normal subgroup `N ≠ 1` (Morris, Definition 4.3.1). Prove:
+closed normal subgroup `N ≠ 1`. For `G` as above this is Morris's definition (Morris, Definition
+4.3.1), which asks that `G` be noncompact and `ΓN` dense for every noncompact closed normal `N`: a
+noncompact closed normal subgroup has nontrivial identity component, a discrete normal subgroup of
+`G` being central and so trivial, and a nontrivial connected closed normal subgroup is a product of
+simple factors, hence noncompact. For other groups the two differ: in `SO(3)` the trivial lattice
+is irreducible in the first sense only. Prove:
 
 - For `G ≠ 1`, `Γ` is irreducible exactly when no subgroup of finite index in `Γ` is a product
   `Γ₁ × Γ₂` of lattices in the factors of a direct product decomposition `G = G₁ × G₂` with both
@@ -669,9 +675,9 @@ solvable group or in an extension of a compact connected group by one, is unifor
 ## Downstream consumers
 
 GeometryOfNumbersAndQuadraticArithmetic §4.2 uses §1.1 (finite index, products and quotients
-with compact kernel), §1.2 (closed orbits, the smallest closed subgroup with a closed orbit), §5.1
-(the semisimple quotient) and §5.4 (lattices and the semisimple quotient) for the compact-return
-property of unipotent trajectories.
+with compact kernel), §1.2 (closed orbits, the smallest closed subgroup with a closed orbit), §4.3
+(irreducible lattices and the irreducible decomposition), §5.1 (the semisimple quotient) and §5.4
+(lattices and the semisimple quotient) for the compact-return property of unipotent trajectories.
 
 ## Scope and ownership
 
@@ -709,10 +715,12 @@ The following belong elsewhere.
 - Arithmetic subgroups, the Borel–Harish-Chandra theorem, Godement's criterion and reduction
   theory are AdelicAlgebraicGroups Layer 3. Cusps of lattices in `PU(1,n)` are
   BallQuotientsAndComplexHyperbolicLattices Layer 6.
+- Margulis's arithmeticity theorem for irreducible lattices in real rank at least two, with the
+  superrigidity theorem its proof rests on, and the structure of the cusps of lattices in real
+  rank one are GeometryOfNumbersAndQuadraticArithmetic §4.2.
 - Not part of this roadmap: Mal'cev's rational structures on nilpotent groups and the
-  classification of their lattices; Wang's and Mostow's rigidity theorems; superrigidity and
-  arithmeticity; finite generation and finite presentation of non-uniform lattices; the structure
-  of cusps in real rank one; cohomology of lattices.
+  classification of their lattices; Wang's and Mostow's rigidity theorems; finite generation and
+  finite presentation of non-uniform lattices; cohomology of lattices.
 
 ## Exact supplier contracts
 

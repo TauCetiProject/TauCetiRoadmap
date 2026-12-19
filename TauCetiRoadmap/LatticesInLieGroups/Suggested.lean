@@ -220,6 +220,16 @@ theorem invariant_of_hasFiniteCovolume (ρ : G →* (V →L[ℝ] V)) (hρ : Cont
     (W : Submodule ℝ V) (hW : ∀ d ∈ D, ∀ w ∈ W, ρ d w ∈ W) :
     ∀ w ∈ W, ρ g w ∈ W := by sorry
 
+/-- **Zariski closure** (README 4.1): under the same hypotheses, `ρ g` lies in the Zariski closure
+of `ρ D` in `End V`: a polynomial function on `End V`, that is a polynomial in its linear
+functionals, vanishing on `ρ D` vanishes at `ρ g`. -/
+theorem mem_zariskiClosure_of_hasFiniteCovolume (ρ : G →* (V →L[ℝ] V)) (hρ : Continuous ρ)
+    {D : Subgroup G} (hD : HasFiniteCovolume D) {g : G}
+    (hg : IsNilpotent (ρ g - 1) ∨ IsPositivelyDiagonalizable (ρ g))
+    (P : MvPolynomial (Module.Dual ℝ (V →L[ℝ] V)) ℝ)
+    (hP : ∀ d ∈ D, MvPolynomial.eval (fun f : Module.Dual ℝ (V →L[ℝ] V) => f (ρ d)) P = 0) :
+    MvPolynomial.eval (fun f : Module.Dual ℝ (V →L[ℝ] V) => f (ρ g)) P = 0 := by sorry
+
 /-- A lattice `Γ` in a topological group `H` is **irreducible** (README 4.3) when `H` is
 nontrivial and `ΓN` is dense in `H` for every nontrivial connected closed normal subgroup `N`. -/
 def IsIrreducibleLattice {H : Type*} [Group H] [TopologicalSpace H] [MeasurableSpace H]
@@ -249,6 +259,33 @@ theorem borel_density [ConnectedSpace G]
     (ρ : G →* (V →L[ℝ] V)) (hρ : Continuous ρ) {D : Subgroup G} (hD : HasFiniteCovolume D)
     (W : Submodule ℝ V) (hW : ∀ d ∈ D, ∀ w ∈ W, ρ d w ∈ W) (g : G) :
     ∀ w ∈ W, ρ g w ∈ W := by sorry
+
+/-- **The Borel density theorem**, Zariski form (README 4.2): in a connected semisimple Lie group
+without compact factors, the image of a subgroup of finite covolume under a finite-dimensional
+continuous representation is Zariski dense in the image of the group: a polynomial function on
+`End V` vanishing on `ρ D` vanishes on `ρ G`. -/
+theorem borel_density_zariski [ConnectedSpace G]
+    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    (hG : HasNoCompactFactors (E := E) G)
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (ρ : G →* (V →L[ℝ] V)) (hρ : Continuous ρ) {D : Subgroup G} (hD : HasFiniteCovolume D)
+    (P : MvPolynomial (Module.Dual ℝ (V →L[ℝ] V)) ℝ)
+    (hP : ∀ d ∈ D, MvPolynomial.eval (fun f : Module.Dual ℝ (V →L[ℝ] V) => f (ρ d)) P = 0)
+    (g : G) : MvPolynomial.eval (fun f : Module.Dual ℝ (V →L[ℝ] V) => f (ρ g)) P = 0 := by sorry
+
+/-- **The centralizer of a lattice** (README 4.2): in a connected semisimple Lie group without
+compact factors, the centralizer of a lattice is the centre. -/
+theorem centralizer_eq_center [ConnectedSpace G]
+    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    (hG : HasNoCompactFactors (E := E) G) {μ : Measure G} {Γ : Subgroup G} (hΓ : Γ.IsLattice μ) :
+    Subgroup.centralizer (Γ : Set G) = Subgroup.center G := by sorry
+
+/-- **The normalizer of a lattice** (README 4.2): in a connected semisimple Lie group without
+compact factors, a lattice has finite index in its normalizer. -/
+theorem finiteIndex_normalizer [ConnectedSpace G]
+    [LieAlgebra.IsSemisimple ℝ (GroupLieAlgebra 𝓘(ℝ, E) G)]
+    (hG : HasNoCompactFactors (E := E) G) {μ : Measure G} {Γ : Subgroup G} (hΓ : Γ.IsLattice μ) :
+    (Γ.subgroupOf (Subgroup.normalizer (Γ : Set G))).FiniteIndex := by sorry
 
 /-- **The irreducible decomposition** (README 4.3): a lattice in a connected semisimple Lie group
 with trivial centre and without compact factors contains with finite index the product of its
