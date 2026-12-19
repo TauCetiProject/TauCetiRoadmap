@@ -216,9 +216,8 @@ and whose cells are the pairs `(l, μ)` with `0 ≤ l ≤ ⌊n/2⌋` and `μ ⊢
 ordered by the order dual of the lexicographic order, first by `l` and then by dominance, so the
 cells strictly below `(l, μ)` are those with larger `l`, or with the same `l` and a partition
 strictly dominating `μ`: Enyang–Goodman's order `⊵` reversed, because their cell ideals are
-spanned by the cells above a cell and those of `TauCeti.CellularBasis` by the cells below it, as
-for `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`. The intended basis is the base change of
-their Murphy basis over the generic ring. -/
+spanned by the cells above a cell and those of `TauCeti.CellularBasis` by the cells below it.
+The intended basis is the base change of their Murphy basis over the generic ring. -/
 theorem exists_cellularBasis (q : Sˣ) (hz : algebraMap GenericRing S z = q - ↑q⁻¹) :
     ∃ (M : (Σₗ l : Fin (n / 2 + 1), (n - 2 * (l : ℕ)).Partition)ᵒᵈ → Type)
       (_ : ∀ μ, Fintype (M μ))

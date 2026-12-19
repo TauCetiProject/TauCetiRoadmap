@@ -189,7 +189,7 @@ reversing the orientation of a set `S` of components changes the writhe by `−4
 the sum of the linking numbers of the components in `S` with those outside it, so by a multiple
 of `4`.
 
-*Needs:* DiagrammaticCoherence 1.1, 1.5, 6.1; GeometricTopology 4.2, 4.6.1; Tau Ceti
+*Needs:* DiagrammaticCoherence §§1.1, 1.5, 6.1; GeometricTopology §§4.2, 4.6.1; Tau Ceti
 `TauCeti.BrauerDiagram`.
 
 ### 2.2 The tangle algebra `MT_n`
@@ -358,17 +358,19 @@ and `μ ⊵ ν` in the dominance order (Enyang–Goodman, Theorem 6.15, §6.2.1,
 Morton–Wassermann basis entering as their Theorem 6.4), and over `S` its base change
 `TauCeti.CellularBasis.baseChange`. Enyang–Goodman's cell ideals are spanned by the cells above a
 cell in `⊵` (their Definition 2.1), those of `TauCeti.CellularBasis` by the cells below it, so the
-cell order in Tau Ceti's sense is `⊵` reversed, as for
-`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`: the order dual of the lexicographic order on the
-pairs `(l, μ)`, first by `l` and then by dominance. Prove that restrictions of cell modules from
-`BW_{n+1}` to `BW_n` have order-preserving cell filtrations (Corollary 6.17). At `q = 1`, `ζ = 1` this is the
-cellular basis of the Brauer algebra (Enyang–Goodman §6.3), transported along 4.1. Xi (2000) and
-Enyang (2004) gave earlier cellular structures on `BW_n`; this roadmap uses Enyang–Goodman's
-because it is proved over the generic ring `R₀` and specializes to the Brauer algebra.
+cell order in Tau Ceti's sense is `⊵` reversed: the order dual of the lexicographic order on the
+pairs `(l, μ)`, first by `l` and then by dominance. The route's Hecke input is Murphy's basis of
+`H_n(q)` with its cells ordered by dominance (Enyang–Goodman, Theorem 4.1), stated in
+TypeAHeckeAlgebras §1.2; the pinned `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` orders them
+lexicographically, a refinement of dominance, and does not give it. Prove that restrictions of
+cell modules from `BW_{n+1}` to `BW_n` have order-preserving cell filtrations (Corollary 6.17). At
+`q = 1`, `ζ = 1` this is the cellular basis of the Brauer algebra (Enyang–Goodman §6.3),
+transported along 4.1. Xi (2000) and Enyang (2004) gave earlier cellular structures on `BW_n`;
+this roadmap uses Enyang–Goodman's because it is proved over the generic ring `R₀` and
+specializes to the Brauer algebra.
 
-*Needs:* 1.1, 1.2, 3.3, 4.1; Tau Ceti `TauCeti.CellularBasis`, `TauCeti.CellularBasis.CellModule`,
-`TauCeti.CellularBasis.baseChange`, the Murphy basis of the Hecke algebra
-`TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` (Enyang–Goodman §4.2) and `Nat.Partition.Dominates`
+*Needs:* 1.1, 1.2, 3.3, 4.1; TypeAHeckeAlgebras §1.2; Tau Ceti `TauCeti.CellularBasis`,
+`TauCeti.CellularBasis.CellModule`, `TauCeti.CellularBasis.baseChange` and `Nat.Partition.Dominates`
 with its scoped order `TauCeti.DominanceOrder.partitionPartialOrder`; Mathlib `Sigma.Lex`,
 `OrderDual`.
 
@@ -399,7 +401,7 @@ QuantumGroupsAtRootsOfUnity 2.2 on `V ⊗ V` or of its inverse, and `γ′` fact
 from its formula, as a `U`-invariant pairing `V ⊗ V → ℚ(q)` followed by a `U`-invariant
 copairing.
 
-*Needs:* 1.1, 0.1; QuantumEnvelopingAlgebras 1.1–1.2, 4.1; QuantumGroupsAtRootsOfUnity 1.1, 2.2.
+*Needs:* 1.1, 0.1; QuantumEnvelopingAlgebras §§1.1–1.2, 4.1; QuantumGroupsAtRootsOfUnity §§1.1, 2.2.
 
 **Checks.**
 
@@ -442,7 +444,7 @@ compatibly with the filtrations by degree and with the pairings with `U̇`. Dedu
 the statement to the modified form): for every commutative `A`-algebra `K`, the image of
 `U_K(sp₂ₘ)` in `End_K(V_K^{⊗n})` is `End_{BW_n(K)_m}(V_K^{⊗n})`.
 
-*Needs:* 7.1; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3; QuantumGroupsAtRootsOfUnity 6.1–6.3 (the
+*Needs:* 7.1; QuantumEnvelopingAlgebras §§3.1, 4.1, 5.3; QuantumGroupsAtRootsOfUnity §§6.1–6.3 (the
 canonical basis of `U̇` and based modules).
 
 ### 7.3 Generalized `q`-Schur algebras
@@ -480,7 +482,7 @@ is faithful (Hu, Theorem 5.5, with Lemma 5.3 and Corollary 5.4 for the basis
 the last using Dipper–Doty–Hu, Corollary 4.5). Deduce the generic duality over `ℚ(q)` (Hu, Theorem
 1.3(1)) as the case `K = ℚ(q)` of Theorems 1.4 and 1.5.
 
-*Needs:* 7.1, 7.2, 3.3, 5.1; QuantumGroupsAtRootsOfUnity 1.3–1.5, 6.1–6.4, 8.1–8.2.
+*Needs:* 7.1, 7.2, 3.3, 5.1; QuantumGroupsAtRootsOfUnity §§1.3–1.5, 6.1–6.4, 8.1–8.2.
 
 ## Layer 8: the specialization at `q = 1`
 
@@ -536,15 +538,14 @@ Not in this roadmap:
   the Brauer algebra as soon as `V^{⊗2n}` has a determinant-twisted invariant (`N = 2`, `n = 1`,
   SchurWeyl's `O₂`/`SO₂` check, is the smallest case), so for even `N` the orthogonal half of
   SchurWeyl §9.3 is not the `q = 1` case of a quantum duality for `BW_n` with the Brauer algebra
-  as the commutant; describing the `SO_N` commutant needs the extra generators of Lehrer–Zhang's
-  enhanced Brauer category, a different development. For odd `N` and `2` invertible,
+  as the commutant; describing the `SO_N` commutant needs the extra generator of Lehrer–Zhang's
+  enhanced Brauer category (their §5), a different development. For odd `N` and `2` invertible,
   `O_N = SO_N × {±1}` with `−1` acting on `V^{⊗n}` by a scalar, so the two commutants agree and
   this obstruction does not arise; the integral duality between `BW_n` and `U_q(so_N)` for odd
   `N` is not part of this roadmap either.
 - **The walled Brauer algebras.** They are the commutants of mixed tensor powers `V^{⊗r} ⊗ V^{∗⊗s}`
   of `GL(V)`, and their quantizations commute with `U_q(gl_N)`, not with `U_q(sp₂ₘ)` or
-  `U_q(so_N)`; they are neither specializations nor subalgebras of `BW_n`, and nothing here
-  shortens their theory.
+  `U_q(so_N)`.
 - **The `q`-Brauer algebras and category.** Molev's `q`-Brauer algebras and the `q`-Brauer
   category of SpidersAndWebs §9.4 are a different quantization of the Brauer algebra, commuting
   with the coideal subalgebras `U′_q(so_n)`, `U′_q(sp_n)` rather than with `U_q(so_n)`,
@@ -558,7 +559,8 @@ Not in this roadmap:
 | Supplier or neighbour | Boundary |
 | --- | --- |
 | Tau Ceti `TauCeti.BrauerAlgebra`, `TauCeti.brauerActionSymp` | Consumed. Layer 4 adds the universal property of Brauer's presentation; the diagram identities it uses are Tau Ceti's. |
-| Tau Ceti `TauCeti.TypeAHeckeAlgebra`, `TauCeti.CellularBasis` | Consumed in Layers 1.2 and 5, with the Murphy basis of the Hecke algebra, cell modules and base change of cellular bases. |
+| Tau Ceti `TauCeti.TypeAHeckeAlgebra`, `TauCeti.CellularBasis` | Consumed in Layers 1.2 and 5, with cell modules and base change of cellular bases. |
+| [TypeAHeckeAlgebras 1.2](../TypeAHeckeAlgebras/README.md) | Owns Murphy's cellular basis of `H_n(q)` with its cells ordered by dominance, the Hecke input of 5.1. |
 | [GeometricTopology 4.2, 4.6.1](../GeometricTopology/README.md) | Owns realized diagrams and Kauffman's regular-isotopy polynomial `L`. Layer 2.3 owns the Dubrovnik normalization derived from it. |
 | [DiagrammaticCoherence 1.1, 1.5, 6.1](../DiagrammaticCoherence/README.md) | Owns diagrams, Morse words and regular isotopy. Layer 2.1 owns the unoriented single-strand specialization and the tangle algebras. |
 | [QuantumEnvelopingAlgebras 1.1–1.2, 3.1, 3.3, 4.1, 5.3](../QuantumEnvelopingAlgebras/README.md) | Owns `U_q`, `U_A`, the Kostant form at `v = 1`, `V_A(λ)` and `U̇_A`. |
@@ -588,9 +590,8 @@ Not in this roadmap:
   `TauCeti.symplecticPermTensorAction`, `TauCeti.symplecticCupCapAt`.
 - `TauCeti.BraidGroup`; `TauCeti.TypeAHeckeAlgebra`, `TauCeti.TypeAHeckeAlgebra.T`,
   `TauCeti.TypeAHeckeAlgebra.T_mul_self`, `TauCeti.TypeAHeckeAlgebra.lift`,
-  `TauCeti.TypeAHeckeAlgebra.hom_ext`, `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`,
-  `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis`; `TauCeti.CellularBasis`,
-  `TauCeti.CellularBasis.CellModule`, `TauCeti.CellularBasis.baseChange`;
+  `TauCeti.TypeAHeckeAlgebra.hom_ext`, `TauCeti.TypeAHeckeAlgebra.span_range_braidHom`;
+  `TauCeti.CellularBasis`, `TauCeti.CellularBasis.CellModule`, `TauCeti.CellularBasis.baseChange`;
   `Nat.Partition.Dominates` with the scoped order `TauCeti.DominanceOrder.partitionPartialOrder`.
 
 ### From GeometricTopology
@@ -622,6 +623,13 @@ and their closure under tensor products.
 presentation (`s_i² = 1`, `e_i² = δe_i`, `s_ie_i = e_is_i = e_i`, the braid relations,
 `e_ie_{i±1}e_i = e_i`, `s_ie_{i+1}e_i = s_{i+1}e_i` and commutation at distance), and that they
 generate the algebra.
+
+### From TypeAHeckeAlgebras
+
+§1.2: over every commutative ring and unit `q`, Murphy's basis of `TauCeti.TypeAHeckeAlgebra S q n`
+(the basis of Enyang–Goodman's Theorem 4.1) is a cellular basis in the sense of
+`TauCeti.CellularBasis` whose anti-involution fixes every `T_i`, whose cells are the partitions of
+`n`, and in which the cells strictly below `λ` are the partitions strictly dominating `λ`.
 
 ## References
 
@@ -658,5 +666,8 @@ generate the algebra.
 - J. Enyang, *Cellular bases for the Brauer and Birman–Murakami–Wenzl algebras*, J. Algebra 281
   (2004), 413–449, the source of Hu's Lemma 5.3.
 - C. C. Xi, *On the quasi-heredity of Birman–Wenzl algebras*, Adv. Math. 154 (2000), 280–298.
+- G. I. Lehrer and R. B. Zhang, *Invariants of the special orthogonal group and an enhanced Brauer
+  category*, Enseign. Math. 63 (2017), 181–200, [arXiv:1612.03998](https://arxiv.org/abs/1612.03998)
+  (v1), §5.
 
 
