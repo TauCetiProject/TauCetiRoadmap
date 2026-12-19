@@ -82,11 +82,13 @@ Layer 7 two-valued sections, ℤ/2 harmonic 1-forms and regular and singular poi
   Witness: for S^k, II(X, Y) = −⟨X, Y⟩y and π(z) = z/|z|.
 - **Sobolev maps.** For compact N ⊂ ℝ^L, W^(1,2)_loc(M, N) is the set of u in the vector-valued
   W^(1,2)_loc(M; ℝ^L) of SobolevMapsBetweenManifolds §4.1 with u(x) ∈ N for almost every x. No
-  continuity is assumed. By SobolevMapsBetweenManifolds §10.4 this is the intrinsic local class of
-  SobolevMapsBetweenManifolds §5.4 for the norm induced by the embedding, and du(x) is tangent to N
-  almost everywhere (SobolevMapsBetweenManifolds §10.1). For a general target N, W^(1,2)_loc(M, N)
-  is the intrinsic class of SobolevMapsBetweenManifolds §5.4, with the colocal weak differential of
-  SobolevMapsBetweenManifolds §4.8 and its Hilbert–Schmidt norm.
+  continuity is assumed. By the local comparison of SobolevMapsBetweenManifolds §10.4, which holds
+  on every source, this is the intrinsic local class of SobolevMapsBetweenManifolds §5.4 for the
+  norm induced by the embedding, and du is the colocal weak differential of
+  SobolevMapsBetweenManifolds §4.8 followed by the inclusion of T_(u(x))N, so du(x) is tangent to N
+  almost everywhere (for compact M also SobolevMapsBetweenManifolds §10.1). For a general target
+  N, W^(1,2)_loc(M, N) is the intrinsic class of SobolevMapsBetweenManifolds §5.4, with the colocal
+  weak differential of SobolevMapsBetweenManifolds §4.8 and its Hilbert–Schmidt norm.
 - **Complex coordinates.** z = x + iy, ∂_z = ½(∂_x − i∂_y) and ∂_z̄ = ½(∂_x + i∂_y). Real
   bilinear forms are extended complex-bilinearly, and |dz|² = dx² + dy². Witness:
   h(∂_z, ∂_z) = ¼(h(∂_x, ∂_x) − h(∂_y, ∂_y) − 2i h(∂_x, ∂_y)).
@@ -407,7 +409,7 @@ the divergence theorem, for the first variation); RiemannianGeometry §R5a; Tau 
 - A ρ-equivariant C² map ũ (1.3) is harmonic if τ(ũ) = 0. A locally W^(1,2) one is weakly
   harmonic if the identity above holds on M̃.
 
-*Needs:* 1.1, 1.3, 2.1; RiemannianGeometry §R6; SobolevMapsBetweenManifolds §§9.2, 10.1 and 10.4.
+*Needs:* 1.1, 1.3, 2.1; RiemannianGeometry §R6; SobolevMapsBetweenManifolds §§9.2 and 10.4.
 
 - Equivalently, u is weakly harmonic if d/dt E(π_N(u + tφ); K) = 0 at t = 0 for every
   φ ∈ C_c^∞(M; ℝ^L) supported in a compact K. This needs u ∈ N almost everywhere and φ bounded, so
@@ -448,12 +450,14 @@ Let (Ω, g) be as in 1.2 and (X, d) a complete metric space.
 - For the setting of 1.3 with Y = X, a ρ-equivariant locally W^(1,2) map ũ is an equivariant energy
   minimizer if E_ρ(ũ) ≤ E_ρ(ṽ) for every ρ-equivariant locally W^(1,2) map ṽ.
 
-HWZ26 pp. 22–23 records that for trees an equivariant map is harmonic iff it is an equivariant
-energy minimizer. That is a cited theorem, as is the agreement of local and global minimizing for
-Hadamard targets (KS93 §2.2, cited by locator). HWZ26 writes C_0^∞(M) on p. 16 where test
-functions on Ω are meant, and W^(1,2)_loc(Ω, ℝ) on p. 17 where W^(1,2)_loc(Ω, X) is meant. Its
-harmonic maps are critical points in the sense of KS93 §2.2, which for ℝ-trees it identifies with
-minimizers for compactly supported perturbations; this section takes the latter as the definition.
+HWZ26 §5.4, p. 22, records that, over a closed quotient M (a closed 3-manifold there, §5.3), an
+equivariant map into a complete ℝ-tree is harmonic iff it is an equivariant energy minimizer. That
+is a cited theorem, as is the agreement of local and global minimizing for Hadamard targets (KS93
+§2.2, cited by locator). Neither direction of the statement on trees holds in general when M is
+not compact (Checks). HWZ26 writes C_0^∞(M) on p. 16 where test functions on Ω are meant, and
+W^(1,2)_loc(Ω, ℝ) on p. 17 where W^(1,2)_loc(Ω, X) is meant. Its harmonic maps are critical points
+in the sense of KS93 §2.2, which for ℝ-trees it identifies with minimizers for compactly supported
+perturbations; this section takes the latter as the definition.
 
 *Needs:* 1.2, 1.3, 2.2, 2.4; CATZeroSpaces §§1.1 and 3.3; ContinuumRandomTrees §§1.1, 1.3 and
 1.4; PDE §5.1 (for the Checks on real-valued maps); Tau Ceti `TauCeti.IsCATZeroSpace`,
@@ -486,6 +490,15 @@ minimizers for compactly supported perturbations; this section takes the latter 
   of class C², u is harmonic in this sense iff τ(u) = 0. Necessity is 2.2's first variation.
   Sufficiency is the convexity of t ↦ E(γ_t) along the geodesic homotopy γ_t from u to a
   competitor.
+- The equivalence of harmonic and equivariant-minimizing maps needs a closed quotient. Take
+  X = ℝ. Over M = M̃ = ℝ with Γ trivial, the identity is harmonic, but its equivariant energy is
+  ½∫_ℝ 1 dx = ∞, while a constant map has 0. Over the flat cylinder M = ℝ²/ℤ, with n ∈ ℤ acting
+  on ℝ² by (x, y) ↦ (x + n, y) and on ℝ by translation by n, a locally W^(1,2) equivariant ũ has
+  a representative absolutely continuous on almost every horizontal line, with
+  ũ(x + 1, y) = ũ(x, y) + 1 there. So ∫₀¹ ∂_x ũ(x, y) dx = 1 and, by Cauchy–Schwarz,
+  ∫₀¹ |∂_x ũ|² dx ≥ 1 for almost every y, and E_ρ(ũ) ≥ ½∫_ℝ 1 dy = ∞. Every such ũ is therefore
+  an equivariant energy minimizer, among them x + sin y, which is not harmonic:
+  Δ(x + sin y) = −sin y.
 
 ### 2.4 Four-point spaces
 
@@ -534,7 +547,8 @@ clause of `TauCeti.IsCATZeroSpace` is the hypothesis.
 - DifferentialGeometry §12.5: the divergence theorem, for the first variation formula of 2.1.
 - RiemannianGeometry §R6 and SobolevMapsBetweenManifolds §9.2: the nearest-point retraction and
   its properties.
-- SobolevMapsBetweenManifolds §§10.1 and 10.4: tangency and the extrinsic classes.
+- SobolevMapsBetweenManifolds §10.4: the comparison of the extrinsic and intrinsic classes and,
+  on every source, tangency of the weak differential.
 - CATZeroSpaces §§1.1 and 3.3; ContinuumRandomTrees §§1.1, 1.3 and 1.4.
 - PDE §5.1: interior regularity of weak solutions, for the Checks of 2.3 on real-valued maps.
 - Tau Ceti `CovariantDerivative.pullback`, `CovariantDerivative.acceleration`,
@@ -591,7 +605,7 @@ Area(f; K) = ∫_K J f dA_g. It does not depend on g, and the image is counted w
 For a ρ-equivariant map from the universal cover of a closed surface S, the descended density is
 integrated over S (SS26 (6)–(7), p. 11; KS24b §2.6, p. 18).
 
-*Needs:* 1.1, 1.3, 3.1; SobolevMapsBetweenManifolds §§10.1 and 10.4; DifferentialGeometry §12.4;
+*Needs:* 1.1, 1.3, 3.1; SobolevMapsBetweenManifolds §10.4; DifferentialGeometry §12.4;
 Tau Ceti `TauCeti.riemannianJacobian`, `TauCeti.mapDirichletEnergyDensity`,
 `TauCeti.parametricAreaOn`, `TauCeti.mapDirichletEnergyOn`.
 
@@ -757,7 +771,7 @@ Let (M, g) be a Riemannian manifold, N ⊂ ℝ^L compact, and u ∈ W^(1,2)_loc(
 - For smooth u the intrinsic form, on compactly supported sections v of u*TN, is
   Q_u(v) = ∫(|∇v|² − Σ_i ⟨R^N(v, du(e_i))du(e_i), v⟩) dv_g.
 
-*Needs:* 2.2; RiemannianGeometry §§R3, R5a and R6; SobolevMapsBetweenManifolds §§9.2 and 10.1; Tau
+*Needs:* 2.2; RiemannianGeometry §§R3, R5a and R6; SobolevMapsBetweenManifolds §§9.2 and 10.4; Tau
 Ceti `CovariantDerivative.sectionalCurvature`.
 
 - Q_u(v) = d²/dt² E(π_N(u + tv); K) at t = 0 for v ∈ V(u) supported in compact K. The proof uses
@@ -855,7 +869,7 @@ smooth vector field X (KS24 (2.2), p. 11).
   operators.
 - RiemannianGeometry §R6 and SobolevMapsBetweenManifolds §9.2: the nearest-point retraction, smooth
   on a tube, with dπ_y = P_y on N.
-- SobolevMapsBetweenManifolds §10.1.
+- SobolevMapsBetweenManifolds §10.4: tangency of the weak differential, on every source.
 - DifferentialGeometry Layer 3 and DifferentialGeometry §12.3: flows and divergence.
 - Tau Ceti `CovariantDerivative.sectionalCurvature`.
 
@@ -1365,9 +1379,10 @@ definitions are 2.2, 3.1 and 3.4; that roadmap's are their bordered, finite-ener
 
 - §4.1 (vector-valued W^(1,p)_loc), §4.8 (the colocal weak differential), §5.1 (the operator-norm
   convention), §5.4 (intrinsic energy classes), §9.2 (the nearest-point retraction: dπ_y = P_y on
-  N and the Lipschitz bound), §10.1
-  (W^(1,p)_ι(M, N) and tangency) and §10.4 (comparison of extrinsic and intrinsic classes): Sobolev
-  maps in 1.1, 2.2, 4.1 and 6.2.
+  N and the Lipschitz bound), §10.1 (W^(1,p)_ι(M, N) and tangency on a compact source) and §10.4
+  (comparison of extrinsic and intrinsic classes, with the local comparison on every source, which
+  gives tangency there): Sobolev maps in the Conventions, 1.1, 2.2, 3.2, 4.1 and 6.2, §10.1 for the
+  closed surfaces of 6.2.
 - §2.3 (local mollification) and §4.1 with F = ℝ: real functions of finite energy are Sobolev,
   with density |∇f|² (1.2), and the factor of 7.3.
 
@@ -1438,6 +1453,10 @@ definitions are 2.2, 3.1 and 3.4; that roadmap's are their bordered, finite-ener
 - §3.3 (nearest-point projections, with the 1-Lipschitz remark): 2.3.
 
 ## References
+
+For a work listed with an arXiv identifier, the section, theorem, equation and page numbers cited
+above are those of that arXiv version, which may differ from the journal's. The pages of GS92 are
+those of the journal.
 
 - M. Karpukhin, D. Stern, *Existence of harmonic maps and eigenvalue optimization in higher
   dimensions*, Invent. Math. 236 (2024); arXiv:2207.13635v1 (KS24).
