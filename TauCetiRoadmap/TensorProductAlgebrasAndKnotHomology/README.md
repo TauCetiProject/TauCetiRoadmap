@@ -824,10 +824,11 @@ functor (Thm. 5.3, Cor. 5.5), against the categorified skew Howe duality of the 
 roadmap, whose foam 2-representation is the one through which EquivariantGlNLinkHomology §2.2 and
 GlNLinkHomologyFunctoriality Layer 2 build crossing complexes from ladder webs. Also prove the
 Koszulity of `T^λ` for `sl_n` and fundamental weights by the route of Mackaay–Webster, Thm. 3.29,
-when the category `O` input below is available.
+from the Koszulity of the integral blocks of parabolic category `O` (BGGCategoryO §7.5).
 
 *Needs:* Layers 6–8; TwoKacMoodyAlgebras §§3.4, 5.1–5.3 (Rickard complexes, categorified skew Howe duality with foams);
-EquivariantGlNLinkHomology §§2.2–2.3; GlNLinkHomologyFunctoriality §§0.3, 2.2; Foams §4.1.
+EquivariantGlNLinkHomology §§2.2–2.3; GlNLinkHomologyFunctoriality §§0.3, 2.2; Foams §4.1;
+BGGCategoryO §7.5.
 
 ### 9.4 Parabolic category O
 
@@ -852,14 +853,19 @@ proves.
 
 Category `O` and its parabolic subcategories `O^𝔭` for `gl_N` over `ℂ`, with their generalized
 Verma modules and their simple objects of highest weight in `ℤ^N` (the weights of Webster §9), are
-those of LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3 for `GL_N`. The rest of the
-category `O` side of this subsection (block decompositions, category `O` for `gl_{n|m}`,
-projective, twisting, Zuckerman and Enright–Shelton functors, Koszul gradings) is supplied by a
-roadmap on category `O`, named under Exact supplier contracts.
+those of LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3 for `GL_N`. BGGCategoryO supplies
+the block decompositions of `O` and `O^𝔭` (§§2.1, 7.4, for `gl_N` through the reductive form of
+§0.1), parabolic Verma modules, projectives in `O^𝔭` and Zuckerman functors (§§7.1–7.3),
+translation, projective and twisting functors (§§3.1, 3.3–3.4), and the Koszul gradings of the
+blocks of `O` and of the integral blocks of `O^𝔭` (§§6.2, 7.5). The Brundan–Kleshchev isomorphism
+between blocks of cyclotomic Hecke algebras and cyclotomic KLR algebras, used in
+Webster, Thm. 9.5 and Prop. 9.6, and its grading are CyclotomicHeckeAlgebras §§1.3, 1.5. Category
+`O` for `gl_{n|m}` and the Enright–Shelton functors, which BGGCategoryO places outside its scope,
+are supplied by a roadmap not yet written, named under Exact supplier contracts.
 
-*Needs:* Layers 4–8; LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3; the category `O` and
-Brundan–Kleshchev roadmaps of Exact supplier contracts
-(Webster, Thm. 9.5 and Prop. 9.6 use the latter); KLRAlgebras §6.2.
+*Needs:* Layers 4–8; LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3; BGGCategoryO §§0.1,
+2.1, 3.1, 3.3–3.4, 6.2, 7.1–7.5; CyclotomicHeckeAlgebras §§1.3, 1.5; the roadmap on category `O`
+for `gl_{n|m}` and Enright–Shelton functors of Exact supplier contracts; KLRAlgebras §6.2.
 
 ## Layer 10: canonical bases
 
@@ -945,7 +951,9 @@ algebras (StratifiedAlgebras); framed tangles, Morse words and Reshetikhin–Tur
 evaluation (DiagrammaticCoherence); Khovanov homology and Bar-Natan's formal complexes
 (KhovanovHomology, Foams); arc algebras (KhovanovArcAlgebras); colored `gl(N)` homology
 (EquivariantGlNLinkHomology, GlNLinkHomologyFunctoriality); category `O`, its parabolic
-subcategories and their simple objects (LocallyAnalyticRepresentationsOfLocalGroups); weighted KLR
+subcategories and their simple objects (LocallyAnalyticRepresentationsOfLocalGroups); blocks,
+translation, projective, twisting and Zuckerman functors and Koszul gradings of `O` and `O^𝔭`
+(BGGCategoryO); the Brundan–Kleshchev isomorphism (CyclotomicHeckeAlgebras); weighted KLR
 algebras, their reduced quotients and their geometric realization (GeometricKLRAlgebras).
 
 This roadmap does not specify the following. They are natural subjects for their own roadmaps; work
@@ -1101,15 +1109,25 @@ algebra of the loaded-flag complexes with `W^ϑ(ν)`), §8.3 (mixedness), §8.4 
 reduced quotients, intertwining duality with Verdier duality). These are stated over `ℂ` with
 `ℚ̄_ℓ` coefficients for a quiver without loops; Layer 10 consumes them.
 
+### From TauCetiRoadmap.BGGCategoryO
+
+§0.1 (the reductive form, through which the theorems cover `gl_N`), §2.1 (central characters and
+blocks), §3.1 (translation functors), §3.3 (projective functors), §3.4 (twisting functors), §6.2
+(Koszul gradings of the blocks), §§7.1–7.3 (`O^𝔭`, parabolic Verma modules, projectives and
+Zuckerman functors), §7.4 (blocks of `O^𝔭`), §7.5 (Koszulity of the integral blocks of `O^𝔭`,
+Backelin). Layer 9.4 consumes them, and the Koszulity item of 9.3 consumes §7.5.
+
+### From TauCetiRoadmap.CyclotomicHeckeAlgebras
+
+§1.3 (the Brundan–Kleshchev isomorphism `R^Λ_α ≅ H^Λ_α`, degenerate and non-degenerate), §1.5 (the
+grading on `H^Λ` transported from `R^Λ_α`). Layer 9.4 consumes them (Webster, Thm. 9.5,
+Prop. 9.6).
+
 ### From roadmaps not yet written
 
-- *A roadmap on BGG category `O`*: the block decomposition of category `O` for `gl_N` and of its
-  parabolic subcategories, category `O` for `gl_{n|m}`, projective functors, twisting, Zuckerman
-  and Enright–Shelton functors, and the Koszul grading (Beilinson–Ginzburg–Soergel, Backelin).
-  Layer 9.4 and the Koszulity item of 9.3 consume it.
-- *A roadmap on the Brundan–Kleshchev isomorphism* between cyclotomic KLR algebras in type `A` and
-  blocks of cyclotomic Hecke algebras, which KLRAlgebras names among its downstream consumers.
-  Layer 9.4 consumes it (Webster, Thm. 9.5, Prop. 9.6).
+- *A roadmap on category `O` for `gl_{n|m}` and Enright–Shelton functors*, both of which
+  BGGCategoryO places outside its scope. Layer 9.4 consumes it (Enright–Shelton functors for
+  Webster, Prop. 9.20; category `O` for `gl_{n|m}` for the Brundan–Losev–Webster comparison).
 
 ## Provenance
 
