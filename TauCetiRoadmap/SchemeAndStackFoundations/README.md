@@ -4584,6 +4584,31 @@ pp.7–8). The statement rests on that source and is not derived here.
   henselian, `11` is a unit that is a square modulo `5` but not in `ℚ`, so its class in
   `H¹(ℤ_(5), μ_2) = ℤ_(5)^×/(ℤ_(5)^×)²` is nonzero and maps to zero in `H¹(𝔽_5, μ_2)`.
 
+### 1.33 Tensor products of quasi-coherent modules on stacks
+
+For an algebraic stack `X`, prove that `Stacks.QCoh X` is a Grothendieck abelian category (Stacks,
+Proposition 96.15.2 (0781)) whose colimits are computed among all `O_X`-modules, and that the
+tensor product over `O_X` of two quasi-coherent modules is quasi-coherent (Stacks, Lemma 96.15.1
+(4)–(5) (06WV)). On the compatible families of §1.22 the tensor product is
+`(F ⊗ G)_x = F_x ⊗ G_x` for `x ∈ X(T)`, its pullback isomorphisms being the tensor products of those
+of `F` and `G` through the strong symmetric monoidal pullback of quasi-coherent sheaves on schemes,
+and colimits are computed one test object at a time. Prove that `⊗_{O_X}` with unit `O_X` makes
+`Stacks.QCoh X` a symmetric monoidal category whose tensor product preserves colimits in each
+variable, and that for a morphism `f : X → Y` of algebraic stacks *QCoh.pullback* `f`, which
+reindexes compatible families, is strong symmetric monoidal and preserves colimits. On a scheme
+the structure is Tau Ceti's on `TauCeti.AlgebraicGeometry.QuasicoherentSheaf`.
+
+*Needs:* §1.22; Tau Ceti `TauCeti.AlgebraicGeometry.QuasicoherentSheaf` with its
+`MonoidalCategory` and `SymmetricCategory` instances, and
+`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback` with its `Functor.Braided` instance;
+Mathlib `IsGrothendieckAbelian`, `MonoidalCategory`, `SymmetricCategory`, `Functor.Braided`,
+`PreservesColimitsOfSize`.
+
+**Checks.**
+- For an affine group scheme `G` over a field `k`, under the identification of `QCoh(BG)` with
+  `O(G)`-comodules of §1.22, the tensor product is the tensor product over `k` whose coaction is
+  the product in `O(G)` of the two coactions, and the unit is `k` with the trivial coaction.
+
 ### Examples
 
 The folded line and `𝔸¹/ℤ` (§1.12) separate "algebraic space" from "scheme"; `B𝔾_m`, `Bμ_p` and
@@ -10096,6 +10121,10 @@ FlatCohomologyOfHenselianAndCompleteRings §§1.2 and 1.5 import that resolution
 CrystallineCohomologyPartII §1.5 uses part (i) of the flattening of §4.12a over reduced affine
 Noetherian bases with several irreducible components, and AdicCoefficientsAndComparisonsPartII §0.6
 takes both parts of §4.12a at their stated generality.
+
+TannakaDualityForStacks uses §1.33 (the tensor product of `Stacks.QCoh` and the strong symmetric
+monoidal pullback) in its §0.1, and also §§0.2, 0.2a, 0.12, 0.15, 0.21, 1.1, 1.1a, 1.3–1.10,
+1.18–1.23, 4.8 and 4.10.
 
 ## Scope and ownership
 
