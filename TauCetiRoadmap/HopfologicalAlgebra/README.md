@@ -654,58 +654,71 @@ GrothendieckEulerForms, Layer 6.
 
 ### 7.3a The opposite Taft generator convention
 
-For the Taft model of §7.3 write its primitive root as Q and set
-g = K⁻¹, x = dK⁻¹, q = Q⁻¹. Prove q is still a primitive Nth root,
-g^N = 1, x^N = 0, gxg⁻¹ = qx, and the generated universal presentation.
-Prove Δg = g⊗g, Δx = x⊗g + 1⊗x, εg = 1, εx = 0,
-Sg = g⁻¹, Sx = −xg⁻¹, and S²x = qx. Construct the inverse change
-K = g⁻¹, d = xg⁻¹ and mutually inverse Hopf maps between the actual
+For the Taft model of §7.3 write its primitive root as `Q` and set
+`g = K⁻¹`, `x = dK⁻¹`, `q = Q⁻¹`. Prove `q` is still a primitive `N`th root,
+`g^N = 1`, `x^N = 0`, `gxg⁻¹ = qx`, and the generated universal presentation.
+Prove `Δg = g ⊗ g`, `Δx = x ⊗ g + 1 ⊗ x`, `εg = 1`, `εx = 0`,
+`Sg = g⁻¹`, `Sx = −xg⁻¹`, and `S²x = qx`. Construct the inverse change
+`K = g⁻¹`, `d = xg⁻¹` and mutually inverse Hopf maps between the actual
 presentations, with their underlying algebra, coalgebra and antipode maps.
 Transport the finite basis: prove
-x^b = Q^(−b(b−1)/2) d^b K^(−b), its nonzero coefficient, and the
-monomial reindexing identifying the N²-dimensional bases. This is the
-convention of EGNO Example 5.5.6; the parameter must invert as well as K.
-Noncommutativity, noncocommutativity and S² ≠ id for N ≥ 2 follow
+`x^b = Q^(−b(b−1)/2) d^b K^(−b)`, its nonzero coefficient, and the
+monomial reindexing identifying the `N²`-dimensional bases. This is the
+convention of EGNO Example 5.5.6; the parameter must invert as well as `K`.
+Noncommutativity, noncocommutativity and `S² ≠ id` for `N ≥ 2` follow
 from the independent generator basis, not just from a displayed relation.
 Transport both integral lines and the modular character through the Hopf
 isomorphism, preserving the left/right orientations of Layer 1.
 
+The coproduct, conjugation and `S²` identities just listed use no Taft
+relation and no root of unity: state and prove them for a grouplike unit
+`K` (Mathlib `IsGroupLikeElem`) and a `(K, 1)`-skew-primitive `d`
+(Mathlib `Coalgebra.IsSkewPrimitiveElem`) with `Kd = QdK` in any Hopf
+algebra over a field, and specialize. `Suggested.lean` states them in
+that generality, as `taftBook_comul`, `taftBook_conjugation` and
+`taftBook_antipode_square`, for the generators `taftBookG`, `taftBookX`
+and the parameter `taftBookParameter`; `taftBook_tensor_operator` is the
+linear-algebra identity behind the tensor formula of §7.3b.
+
 *Needs:* §§1.1–1.3, 7.3; Mathlib units, powers, primitive roots, finite
 bases, Hopf maps and scalar multiplication.
 
-**Checks.** Q of order three distinguishes q = Q⁻¹ from Q and gives
-S²x = Q⁻¹x. N = 2, Q = −1 gives x = dK and the E(1) convention.
-Replacing just K by K⁻¹ while retaining x = d leaves Δd unchanged;
-it does not give Δx = x⊗g + 1⊗x.
+**Checks.** `Q` of order three distinguishes `q = Q⁻¹` from `Q` and gives
+`S²x = Q⁻¹x`. `N = 2`, `Q = −1` gives `x = dK` in Sweedler's `H₄`.
+Replacing just `K` by `K⁻¹` while retaining `x = d` leaves `Δd` unchanged;
+it does not give `Δx = x ⊗ g + 1 ⊗ x`.
 
 ### 7.3b Left modules, tensor differentials and dual transport
 
-Construct the k-linear monoidal equivalence of all left modules along
-§7.3a and its finite-dimensional restriction. If K,d act by P,D,
-then g,x act by U = P⁻¹ and X = DU. Prove UX = qXU and X^N = 0,
-the inverse formulas P = U⁻¹ and D = XU⁻¹, and the morphism comparison.
-On tensor products prove U_(M⊗L) = U_M⊗U_L and
-X_(M⊗L) = X_M⊗U_L + id_M⊗X_L. Obtain this by composing the
-existing D_M⊗id_L + P_M⊗D_L with U_M⊗U_L; no flip of the module
+Construct the `k`-linear monoidal equivalence of all left modules along
+§7.3a and its finite-dimensional restriction. If `K`, `d` act by `P`, `D`,
+then `g`, `x` act by `U = P⁻¹` and `X = DU`. Prove `UX = qXU` and `X^N = 0`,
+the inverse formulas `P = U⁻¹` and `D = XU⁻¹`, and the morphism comparison.
+On tensor products prove `U_(M⊗L) = U_M ⊗ U_L` and
+`X_(M⊗L) = X_M ⊗ U_L + id_M ⊗ X_L`. Obtain this by composing the
+existing `D_M ⊗ id_L + P_M ⊗ D_L` with `U_M ⊗ U_L`; no flip of the module
 factors is involved. Construct unit, tensorator, coherence and both dual
 comparisons using the transported antipode and its inverse. On a left
-module algebra prove X(ab) = X(a)U(b) + aX(b), X(1) = 0, and transport
-the corresponding smash product by its universal property.
+module algebra prove `X(ab) = X(a)U(b) + aX(b)`, `X(1) = 0`, and transport
+the corresponding smash product by its universal property. The rule being
+transported is the Taft module-algebra rule `d(ab) = d(a)b + (K·a)d(b)`
+of §7.3 (Qi, §3.4, the Taft example).
 
-For the graded model, retain the same degree r: P acts by Q^r and U
-acts by q^r, while X still raises degree by one. Transport simple modules,
+For the graded model, retain the same degree `r`: `P` acts by `Q^r` and `U`
+acts by `q^r`, while `X` still raises degree by one. Transport simple modules,
 indecomposable projectives, the projective-factorization ideal and graded
 stable tensor category. Identify the Laurent grading-shift variable and
-its relation 1+t+⋯+t^(N−1), keeping t distinct from the coefficient
-field's root q. This changes a presentation, not the graded Grothendieck ring.
+its relation `1 + t + ⋯ + t^(N−1)`, keeping `t` distinct from the coefficient
+field's root `q`. This changes a presentation, not the graded Grothendieck ring.
 
-*Needs:* §§2.1–2.2, 3.1, 6.1, 7.3, 7.3a; HopfBraidingAndDoubles §0.1;
-Mathlib linear maps, tensor products, duals and primitive-root eigenspaces.
+*Needs:* §§2.1–2.2, 3.1, 6.1, 7.3, 7.3a; QuantumGroups §8.5, whose Q8 item 5
+supplies the finite rigid duals through `S` and `S⁻¹`; Mathlib linear maps,
+tensor products, duals and primitive-root eigenspaces.
 
-**Checks.** At order three the module tensor formula has U on the
-second factor, whereas the original D formula has P on the first.
-For a chain with D e_i = e_(i+1), P e_i = Q^i e_i, one gets
-X e_i = Q^(−i)e_(i+1); no reversal of the grading is necessary.
+**Checks.** At order three the module tensor formula has `U` on the
+second factor, whereas the original `D` formula has `P` on the first.
+For a chain with `D e_i = e_(i+1)`, `P e_i = Q^i e_i`, one gets
+`X e_i = Q^(−i)e_(i+1)`; no reversal of the grading is necessary.
 
 ### Examples
 
@@ -713,7 +726,7 @@ X e_i = Q^(−i)e_(i+1); no reversal of the grading is necessary.
 
 ### Dependencies
 
-Layers 2, 3 and 6; Tau Ceti `TauCeti.Bialgebra.comul_pow_of_primitive`, `TauCeti.GradedModuleCat`,
+Layers 1, 2, 3 and 6; Tau Ceti `TauCeti.Bialgebra.comul_pow_of_primitive`, `TauCeti.GradedModuleCat`,
 `TauCeti.TriangulatedK0`; DGAInfinity, Layers 0–1; GrothendieckEulerForms, Layer 6.
 
 ## Layer 8: the Laugwitz–Qi cyclotomic construction
@@ -959,6 +972,8 @@ supplies no localization sequence.
 - R. G. Larson and M. E. Sweedler, *An associative orthogonal bilinear form for Hopf algebras*,
   Amer. J. Math. 91 (1969), 75–94, cited through the two preceding references.
 - S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS 82, AMS, 1993.
+- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*, Math. Surveys Monogr. 205,
+  AMS, 2015, cited as EGNO.
 - D. E. Radford, *The structure of Hopf algebras with a projection*, J. Algebra 92 (1985), 322–347;
   S. Majid, [*Comments on bosonisation and biproducts*](https://arxiv.org/abs/q-alg/9512028), 1995.
 - M. Kapranov, [*On the q-analog of homological algebra*](https://arxiv.org/abs/q-alg/9611005), 1996.

@@ -39,6 +39,12 @@ The following headline theorems are not statable at the pins, and nothing is sta
   in the braided category of `G`-graded vector spaces, and the Radford–Majid bosonization (Layer
   7). Mathlib's braiding on graded objects is the symmetric one inherited from the coefficients,
   with no bicharacter twist.
+* The Hopf isomorphism between the two Taft presentations and the module-category comparison
+  along it (§§7.3a–7.3b). The pins carry no Taft algebra, and the comparison also needs the
+  monoidal structure on all modules that the first item lacks. What is stated below instead is
+  the part of §7.3a that needs neither: the coproduct, conjugation and `S²` identities, for a
+  grouplike unit `K` and a `(K, 1)`-skew-primitive `d` of an arbitrary Hopf algebra over a
+  field, which is the generality in which they hold.
 -/
 
 open TauCeti
@@ -318,12 +324,7 @@ theorem slashHomology_subsingleton_iff_projective
 
 end SlashHomology
 
-/-! ## Layer 7.3a–7.3b: native Taft convention controls
-
-These are suggested forms, never an exhaustive checklist; README.md is
-definitive for the actual Hopf presentation and module-category comparison.
-The four theorem signatures below are admitted targets, not completed proofs.
--/
+/-! ## Layer 7: the opposite Taft generator convention, §§7.3a–7.3b -/
 
 /-- The grouplike generator in the EGNO presentation, §7.3a. -/
 def taftBookG {H : Type v} [Monoid H] (K : Hˣ) : H := ↑(K⁻¹)
@@ -334,6 +335,11 @@ def taftBookX {H : Type v} [Monoid H] (K : Hˣ) (d : H) : H := d * ↑(K⁻¹)
 /-- The root also inverts: changing just the grouplike is insufficient. -/
 def taftBookParameter {k : Type u} [Monoid k] (Q : kˣ) : k := ↑(Q⁻¹)
 
+/-- The coproduct identities of §7.3a: `g = K⁻¹` stays grouplike and
+`x = dK⁻¹` is `(1, g)`-skew-primitive. No Taft relation and no root of unity
+is used: `K` is any grouplike unit (`IsGroupLikeElem`) and `d` any
+`(K, 1)`-skew-primitive element (`Coalgebra.IsSkewPrimitiveElem`), here
+spelled out through the two hypotheses. -/
 theorem taftBook_comul {k : Type u} [Field k] {H : Type v}
     [Ring H] [HopfAlgebra k H] (K : Hˣ) (d : H)
     (hK : Coalgebra.comul (R := k) (K : H) = (K : H) ⊗ₜ[k] (K : H))
@@ -344,6 +350,9 @@ theorem taftBook_comul {k : Type u} [Field k] {H : Type v}
         taftBookX K d ⊗ₜ[k] taftBookG K + 1 ⊗ₜ[k] taftBookX K d := by
   sorry
 
+/-- The conjugation relation of §7.3a, `gxg⁻¹ = qx` in the form
+`g x K = q x` with `q = Q⁻¹`, for any unit `K` and any `d` with
+`Kd = QdK`; the Taft truncations `K^N = 1` and `d^N = 0` are not used. -/
 theorem taftBook_conjugation {k : Type u} [Field k] {H : Type v}
     [Ring H] [Algebra k H] (K : Hˣ) (d : H) (Q : kˣ)
     (hKd : (K : H) * d = (Q : k) • (d * (K : H))) :
@@ -351,6 +360,10 @@ theorem taftBook_conjugation {k : Type u} [Field k] {H : Type v}
       taftBookParameter Q • taftBookX K d := by
   sorry
 
+/-- `S²x = qx` of §7.3a, again for a grouplike unit `K`, a `(K, 1)`-skew-primitive
+`d` and `Kd = QdK` in an arbitrary Hopf algebra over a field. With
+`S(d) = −K⁻¹d` this gives `S(x) = −d` and `S²(x) = K⁻¹d = Q⁻¹x`, so `S² ≠ id`
+exactly when `Q ≠ 1`. -/
 theorem taftBook_antipode_square {k : Type u} [Field k] {H : Type v}
     [Ring H] [HopfAlgebra k H] (K : Hˣ) (d : H) (Q : kˣ)
     (hK : Coalgebra.comul (R := k) (K : H) = (K : H) ⊗ₜ[k] (K : H))
@@ -360,6 +373,11 @@ theorem taftBook_antipode_square {k : Type u} [Field k] {H : Type v}
       taftBookParameter Q • taftBookX K d := by
   sorry
 
+/-- A sanity check of the tensor formula of §7.3b, not a target of the roadmap: with
+`P ∘ U = id`, composing the old operator `D ⊗ id + P ⊗ E` with `U ⊗ V` gives
+`(D ∘ U) ⊗ V + id ⊗ (E ∘ V)`, which is `X_(M⊗L) = X_M ⊗ U_L + id_M ⊗ X_L` for
+`X = DU`. It is pure linear algebra: no Hopf structure, no Taft relation and no
+module-algebra hypothesis enters, which is why the arrows are arbitrary linear maps. -/
 theorem taftBook_tensor_operator {k : Type u} [Field k]
     {M : Type v} {L : Type w} [AddCommGroup M] [Module k M]
     [AddCommGroup L] [Module k L]
