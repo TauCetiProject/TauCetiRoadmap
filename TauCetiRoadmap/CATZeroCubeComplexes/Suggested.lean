@@ -1,43 +1,60 @@
 import Mathlib
 import TauCeti.GroupTheory.HaagerupProperty.Basic
-import TauCeti.GroupTheory.PropertyT.SpecialLinear
 
 /-!
 # CAT(0) cube complexes: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file gives suggested forms of
-some of the roadmap's headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`,
-together with the definitions they need; it is not an exhaustive checklist of the README's targets.
-Every definition has a real body.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+definitions they need; it is not an exhaustive checklist of the README's targets. Every definition
+has a real body.
 
-The vocabulary of cube complexes belongs to PolyhedralAndCubicalComplexesDictionary
-(TauCetiRoadmap PR #6414) and that of hyperbolic groups to CoarseGeometryOfGroupsDictionary and
-GromovHyperbolicGroups (TauCetiRoadmap PR #7168). The definitions this file needs from them are
-copied verbatim into the marked sections below and are owned there; this roadmap redefines none of
-them.
+The vocabulary of cube complexes belongs to PolyhedralAndCubicalComplexesDictionary and that of
+hyperbolic groups to CoarseGeometryOfGroupsDictionary and GromovHyperbolicGroups. The definitions
+this file needs from them are copied verbatim into the marked sections below and are owned there;
+this roadmap redefines none of them.
 
 Hyperplanes of a CAT(0) cube complex are read through the halfspaces of its vertex graph, which
-README 3.3 identifies with the halfspaces of its hyperplanes, so the statements below need no
-separate notion of hyperplane. The headline theorems stated here are, by README section:
+README 3.3 identifies with the halfspaces of its hyperplanes, and a convex subcomplex through its
+vertex set, which spans it. The headline theorems stated here are, by README section:
 
-* 1.1 three graphs that are not median; 1.2 convexity of halfspaces and the distance as a number of
-  separating halfspaces; 1.3 the Helly property;
+* 1.2 convexity of halfspaces and the distance as a number of separating halfspaces; 1.3 the Helly
+  property and the separation of disjoint nonempty convex sets;
 * 3.3 the vertex graph of a CAT(0) cube complex is median; 4.1 every median graph is the vertex
   graph of a CAT(0) cube complex; 4.3 contractibility;
 * 5.4 bounded hulls of quasiconvex vertex sets;
 * 6.2 the graph of 0-cubes of a wallspace is median;
-* 7.2 Roller's fixed point theorem; 7.3 the Haagerup property of groups acting properly, and its
-  consequence for `ℤ² ⋊ SL(2, ℤ)`; 7.4 a codimension-one subgroup gives an action without fixed
-  point;
-* 8.3 bounded packing in virtually nilpotent groups; 9.1 bounded packing of quasiconvex subgroups;
-* 9.3 the Bergeron–Wise boundary criterion (in a weaker form); 10.3 the Haagerup property of
-  Coxeter groups.
+* 7.2 Roller's fixed point theorem; 7.3 the Haagerup property of groups acting properly; 7.4 a
+  codimension-one subgroup gives an action without fixed point, and, for a finitely generated
+  group, an action with an unbounded vertex orbit gives a codimension-one subgroup;
+* 8.3 bounded packing in countable virtually nilpotent groups; 9.1 bounded packing of quasiconvex
+  subgroups;
+* 9.3 the Bergeron–Wise boundary criterion (in a weaker form); 9.4 the quasiconvex subgroups are
+  those acting cocompactly on nonempty convex subcomplexes, and each has a superconvex core;
+* 10.3 the Haagerup property of Coxeter groups.
+
+## Not statable at the pins
+
+* Sageev's hyperplane theorems and specialness (README 3.1–3.3: every hyperplane is embedded and
+  two-sided with exactly two complementary components, and hyperplanes dual to two edges at a
+  vertex cross iff the edges span a square) lack hyperplanes: the midcube complex and its
+  components are defined in PolyhedralAndCubicalComplexesDictionary §8.1, and its `Suggested.lean`
+  declares no hyperplane.
+* The injectivity on fundamental groups of combinatorial local isometries and their lifts onto
+  convex subcomplexes (README 5.3) lack local isometries and universal covers of cube complexes,
+  which that file does not declare either.
+* Sageev's dual cube complex as a CAT(0) cube complex with its induced actions (README 6.2), and the
+  theorems about actions on it: the Hruska–Wise criteria for properness (README 8.2) and for local
+  finiteness and finite dimension (README 8.3), Sageev's cocompactness (README 9.1), and the
+  identification of the complex of the Bergeron–Wise criterion with a dual cube complex (README
+  9.3). They lack the dual cube complex as a `CubeComplex`: a term of that structure carries the
+  proofs of the gluing conditions, and building the cube completion of a median graph is itself the
+  theorem of README 4.1.
 -/
 
 noncomputable section
 
 open Set Filter Metric
-open scoped MatrixGroups
 open scoped ENNReal Pointwise
 
 universe u v
@@ -47,8 +64,8 @@ namespace TauCetiRoadmap.CATZeroCubeComplexes
 /-! ## Copied from PolyhedralAndCubicalComplexesDictionary
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), §§4.1, 5.2, 6.3, 7.1 and 7.2,
-and are owned there. The section references in their docstrings are to that roadmap's README. -/
+PolyhedralAndCubicalComplexesDictionary, §§4.1, 5.2, 6.3, 7.1 and 7.2, and are owned there. The
+section references in their docstrings are to that roadmap's README. -/
 
 section PolyhedralAndCubicalComplexesDictionary
 
@@ -196,8 +213,8 @@ end PolyhedralAndCubicalComplexesDictionary
 /-! ## Copied from CoarseGeometryOfGroupsDictionary and GromovHyperbolicGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-GromovHyperbolicGroups (TauCetiRoadmap PR #7168), which copies those owned by
-CoarseGeometryOfGroupsDictionary from it, and are owned where their docstrings say. -/
+GromovHyperbolicGroups, which copies those owned by CoarseGeometryOfGroupsDictionary from it, and
+are owned where their docstrings say. -/
 
 section GromovHyperbolicGroups
 
@@ -233,18 +250,29 @@ def IsQuasiconvex {G ι : Type*} [Group G] (P : Group.Generators G ι) (H : Subg
   ∀ l : List (ι × Bool), P.IsGeodesic l → P.wordProd l ∈ H →
     ∀ k : ℕ, ∃ h ∈ H, (P.wordLength ((P.wordProd (l.take k))⁻¹ * h) : ℝ) ≤ K
 
+/-- README Conventions and CoarseGeometryOfGroupsDictionary §1.4: the group `G` with the word
+metric `d_P(g, h) = |g⁻¹h|_P` of the generating family `P`, a type synonym of `G` carrying Mathlib's
+`Group.Generators.normedGroup`, so that no word metric is an instance on `G` itself. -/
+def WordMetric {G ι : Type*} [Group G] (_P : Group.Generators G ι) : Type _ := G
+
+/-- The word metric of `P` on its type synonym. -/
+instance {G ι : Type*} [Group G] (P : Group.Generators G ι) : NormedGroup (WordMetric P) :=
+  P.normedGroup
+
+/-- The identification of `G` with its word-metric synonym `WordMetric P`, as groups. -/
+def WordMetric.ofGroup {G ι : Type*} [Group G] (P : Group.Generators G ι) : G ≃* WordMetric P :=
+  MulEquiv.refl G
+
 /-- README Conventions: the word metric hyperbolicity of a generating family, the body of
 `Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
-  letI := P.normedGroup
-  IsHyperbolicWith G δ
+  IsHyperbolicWith (WordMetric P) δ
 
 /-- README 4.3 and Dictionary §4.3: the boundary of `G` for the word metric of `P`, at the base
 point `1`. -/
 abbrev WordBoundary {G ι : Type*} [Group G] (P : Group.Generators G ι) : Type _ :=
-  letI := P.normedGroup
-  GromovBoundary G (1 : G)
+  GromovBoundary (WordMetric P) (1 : WordMetric P)
 
 end GromovHyperbolicGroups
 
@@ -276,20 +304,6 @@ def graphHull (Γ : SimpleGraph V) (S : Set V) : Set V :=
 def halfspace (Γ : SimpleGraph V) (u v : V) : Set V :=
   {x | Γ.dist x u < Γ.dist x v}
 
-/-- README 1.1, Checks: the triangle is not a median graph. -/
-theorem not_isMedianGraph_top_fin_three : ¬ IsMedianGraph (⊤ : SimpleGraph (Fin 3)) :=
-  sorry
-
-/-- README 1.1, Checks: `K_{2,3}` is not a median graph; the three vertices of the larger part
-have two medians. -/
-theorem not_isMedianGraph_completeBipartiteGraph :
-    ¬ IsMedianGraph (completeBipartiteGraph (Fin 2) (Fin 3)) :=
-  sorry
-
-/-- README 1.1, Checks: the 6-cycle is not a median graph. -/
-theorem not_isMedianGraph_cycleGraph_six : ¬ IsMedianGraph (SimpleGraph.cycleGraph 6) :=
-  sorry
-
 /-- README 1.2: halfspaces of a median graph are convex. -/
 theorem IsMedianGraph.isConvexSet_halfspace {Γ : SimpleGraph V} (hΓ : IsMedianGraph Γ) {u v : V}
     (huv : Γ.Adj u v) : IsConvexSet Γ (halfspace Γ u v) :=
@@ -308,6 +322,15 @@ graph have a common vertex. -/
 theorem IsMedianGraph.helly {Γ : SimpleGraph V} (hΓ : IsMedianGraph Γ) {ι : Type*} [Finite ι]
     (C : ι → Set V) (hC : ∀ i, IsConvexSet Γ (C i)) (hCC : ∀ i j, (C i ∩ C j).Nonempty) :
     (⋂ i, C i).Nonempty :=
+  sorry
+
+/-- README 1.3 (Roller, Theorem 2.8): two disjoint nonempty convex sets of vertices of a median
+graph are separated by a halfspace pair, the first lying in `W(u, v)` and the second in `W(v, u)`
+for some edge `uv`. -/
+theorem IsMedianGraph.exists_separating_halfspace {Γ : SimpleGraph V} (hΓ : IsMedianGraph Γ)
+    {C D : Set V} (hC : IsConvexSet Γ C) (hD : IsConvexSet Γ D) (hCne : C.Nonempty)
+    (hDne : D.Nonempty) (hCD : Disjoint C D) :
+    ∃ u v, Γ.Adj u v ∧ C ⊆ halfspace Γ u v ∧ D ⊆ halfspace Γ v u :=
   sorry
 
 end MedianGraphs
@@ -424,18 +447,12 @@ theorem IsCAT0.exists_fixedPoint_of_bounded {X : CubeComplex.{u}} (hX : X.IsCAT0
     ∃ y, ∀ g, ρ g y = y :=
   sorry
 
-/-- README 7.3 (Niblo–Reeves): a group acting properly on a CAT(0) cube complex has the Haagerup
-property. -/
+/-- README 7.3 (proved there from the conditionally negative semidefinite kernel of Niblo–Reeves,
+§3): a group acting properly on a CAT(0) cube complex has the Haagerup property. -/
 theorem IsCAT0.hasHaagerupProperty {X : CubeComplex.{u}} (hX : X.IsCAT0) {G : Type*} [Group G]
     (ρ : G →* Equiv.Perm X.Space) (hρ : X.IsCubicalAction ρ) (hp : X.IsProperCubicalAction ρ) :
     TauCeti.HasHaagerupProperty G :=
   sorry
-
-/-- README 7.3, Checks: `ℤ² ⋊ SL(2, ℤ)` acts properly on no CAT(0) cube complex. -/
-theorem IsCAT0.not_isProperCubicalAction_slTwo {X : CubeComplex.{u}} (hX : X.IsCAT0)
-    (ρ : (Multiplicative (Fin 2 → ℤ) ⋊[TauCeti.slTwoAction] SL(2, ℤ)) →* Equiv.Perm X.Space)
-    (hρ : X.IsCubicalAction ρ) : ¬ X.IsProperCubicalAction ρ := fun hp =>
-  TauCeti.not_hasHaagerupProperty_semidirectProduct_slTwo (hX.hasHaagerupProperty ρ hρ hp)
 
 end CubeComplex
 
@@ -462,6 +479,16 @@ theorem IsCodimensionOne.exists_cubicalAction {H : Subgroup G} (hH : IsCodimensi
       X.IsCAT0 ∧ X.IsCubicalAction ρ ∧ ¬ ∃ x, ∀ g, ρ g x = x :=
   sorry
 
+/-- README 7.4 (Roller, Theorem 11.6, from (b) to (a)): a finitely generated group acting
+cubically on a CAT(0) cube complex with an unbounded vertex orbit has a subgroup of codimension
+one. -/
+theorem CubeComplex.IsCAT0.exists_isCodimensionOne_of_unbounded [Group.FG G]
+    {X : CubeComplex.{v}} (hX : X.IsCAT0) (ρ : G →* Equiv.Perm X.Space)
+    (hρ : X.IsCubicalAction ρ) {x : X.Space} (hx : X.IsVertex x)
+    (hu : ∀ r : ℕ, ∃ g, r < X.oneSkeleton.dist x (ρ g x)) :
+    ∃ H : Subgroup G, IsCodimensionOne H :=
+  sorry
+
 /-! ## Layer 8: Walls in finitely generated groups -/
 
 /-- README 8.1: the frontier of a subset of `G` in the Cayley graph of `P`, its elements with a
@@ -479,17 +506,18 @@ def IsHWall {ι : Type*} (P : Group.Generators G ι) (H : Subgroup G) (U V : Set
     IsHFinite (H ⊓ MulAction.stabilizer G U ⊓ MulAction.stabilizer G V) (cayleyFrontier P U) ∧
     IsHFinite (H ⊓ MulAction.stabilizer G U ⊓ MulAction.stabilizer G V) (cayleyFrontier P V)
 
-/-- README 8.3 (HW, Definition 3.26): `H` has bounded packing if, for a finite generating family
-and every `D`, families of left cosets of `H` that are pairwise at word distance less than `D`
-have boundedly many members. -/
+/-- README 8.3 (HW, Definition 3.26; HW09, Definition 2.1, read without a metric): `H` has
+bounded packing if for every finite `F ⊆ G` there is `M` such that every family of distinct left
+cosets `gᵢH` with `gᵢ⁻¹gⱼ ∈ HFH` for `i ≠ j` has at most `M` members. For a proper left-invariant
+metric on `G` this is bounded packing for that metric, the sets `F` ranging over its balls. -/
 def HasBoundedPacking (H : Subgroup G) : Prop :=
-  ∃ (n : ℕ) (P : Group.Generators G (Fin n)), ∀ D : ℕ, ∃ M : ℕ, ∀ s : Finset (G ⧸ H),
-    (∀ a ∈ s, ∀ b ∈ s, ∃ x y : G, (x : G ⧸ H) = a ∧ (y : G ⧸ H) = b ∧
-      P.wordLength (x⁻¹ * y) < D) → s.card ≤ M
+  ∀ F : Set G, F.Finite → ∃ M : ℕ, ∀ s : Finset (G ⧸ H),
+    (∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ x y : G, (x : G ⧸ H) = a ∧ (y : G ⧸ H) = b ∧ x⁻¹ * y ∈ F) →
+      s.card ≤ M
 
-/-- README 8.3 (HW09, Theorem 2.12): every subgroup of a finitely generated virtually nilpotent
-group has bounded packing. -/
-theorem hasBoundedPacking_of_nilpotent_finiteIndex [Group.FG G] (N : Subgroup G) [N.FiniteIndex]
+/-- README 8.3 (HW09, Theorem 2.12): every subgroup of a countable virtually nilpotent group has
+bounded packing. -/
+theorem hasBoundedPacking_of_nilpotent_finiteIndex [Countable G] (N : Subgroup G) [N.FiniteIndex]
     [Group.IsNilpotent N] (H : Subgroup G) : HasBoundedPacking H :=
   sorry
 
@@ -505,9 +533,8 @@ theorem IsQuasiconvex.hasBoundedPacking {n : ℕ} {P : Group.Generators G (Fin n
 /-- README Conventions: the limit set of a subset `S` of `G` in the boundary of `(G, d_P)`, the
 classes of sequences of elements of `S` converging at infinity. -/
 def setLimitSet {ι : Type*} (P : Group.Generators G ι) (S : Set G) : Set (WordBoundary P) :=
-  letI := P.normedGroup
-  {ξ | ∃ (x : ℕ → G) (hx : ConvergesAtInfinity (1 : G) x), (∀ n, x n ∈ S) ∧
-    GromovBoundary.mk x hx = ξ}
+  {ξ | ∃ (x : ℕ → WordMetric P) (hx : ConvergesAtInfinity (1 : WordMetric P) x),
+    (∀ n, (WordMetric.ofGroup P).symm (x n) ∈ S) ∧ GromovBoundary.mk x hx = ξ}
 
 /-- README 9.3 (BW, Theorem 1.4, in the wall form its proof uses): if any two distinct boundary
 points of a hyperbolic group are separated by the limit sets of the halfspaces of an `H`-wall for
@@ -521,6 +548,39 @@ theorem bergeronWise {n : ℕ} (P : Group.Generators G (Fin n)) {δ : ℝ}
         u ∈ setLimitSet P U \ setLimitSet P V ∧ v ∈ setLimitSet P V \ setLimitSet P U) :
     ∃ (X : CubeComplex.{u}) (ρ : G →* Equiv.Perm X.Space), X.IsCAT0 ∧ X.IsCubicalAction ρ ∧
       X.IsProperCubicalAction ρ ∧ X.IsCocompactCubicalAction ρ :=
+  sorry
+
+/-- README 9.4 (convex cores): let a hyperbolic group `G` act properly and cocompactly on a CAT(0)
+cube complex `X`. A subgroup `H` is quasiconvex iff it acts cocompactly on a nonempty convex
+subcomplex, given here by its vertex set `S`: convex in the vertex graph, `H`-invariant, and
+contained in finitely many `H`-orbits. -/
+theorem exists_isQuasiconvex_iff_exists_cocompact_convex {n : ℕ} (P : Group.Generators G (Fin n))
+    {δ : ℝ} (hG : IsHyperbolicWithGenerators P δ) {X : CubeComplex.{v}} (hX : X.IsCAT0)
+    (ρ : G →* Equiv.Perm X.Space) (hρ : X.IsCubicalAction ρ) (hp : X.IsProperCubicalAction ρ)
+    (hc : X.IsCocompactCubicalAction ρ) (H : Subgroup G) :
+    (∃ K, IsQuasiconvex P H K) ↔ ∃ S : Set X.Space, S.Nonempty ∧ S ⊆ {x | X.IsVertex x} ∧
+      IsConvexSet X.vertexGraph {v | (v : X.Space) ∈ S} ∧ (∀ h ∈ H, ρ h '' S = S) ∧
+      ∃ F : Set X.Space, F.Finite ∧ S ⊆ ⋃ h ∈ H, ρ h '' F :=
+  sorry
+
+/-- README 9.4 (AGM, Definition 5.12 and Lemma 5.13, under the proper cocompact action their proof
+uses): a quasiconvex subgroup `H` of a hyperbolic group acting properly and cocompactly on a CAT(0)
+cube complex has a superconvex core, a nonempty `H`-invariant convex vertex set `S`, contained in
+finitely many `H`-orbits, that contains every bi-infinite combinatorial geodesic staying within
+bounded distance of it. -/
+theorem IsQuasiconvex.exists_superconvex_core {n : ℕ} {P : Group.Generators G (Fin n)} {δ K : ℝ}
+    (hG : IsHyperbolicWithGenerators P δ) {H : Subgroup G} (hH : IsQuasiconvex P H K)
+    {X : CubeComplex.{v}} (hX : X.IsCAT0) (ρ : G →* Equiv.Perm X.Space)
+    (hρ : X.IsCubicalAction ρ) (hp : X.IsProperCubicalAction ρ)
+    (hc : X.IsCocompactCubicalAction ρ) :
+    ∃ S : Set X.Space, S.Nonempty ∧ S ⊆ {x | X.IsVertex x} ∧
+      IsConvexSet X.vertexGraph {v | (v : X.Space) ∈ S} ∧ (∀ h ∈ H, ρ h '' S = S) ∧
+      (∃ F : Set X.Space, F.Finite ∧ S ⊆ ⋃ h ∈ H, ρ h '' F) ∧
+      ∀ γ : ℤ → ({x | X.IsVertex x} : Set X.Space),
+        (∀ i j, X.vertexGraph.dist (γ i) (γ j) = (i - j).natAbs) →
+        (∃ R : ℕ, ∀ i, ∃ y : ({x | X.IsVertex x} : Set X.Space), (y : X.Space) ∈ S ∧
+          X.vertexGraph.dist (γ i) y ≤ R) →
+        ∀ i, (γ i : X.Space) ∈ S :=
   sorry
 
 end Groups
