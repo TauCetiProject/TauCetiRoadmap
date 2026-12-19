@@ -18,8 +18,14 @@ algebra `R_n = ⊕_(|ν| = n) R(ν)` for a finite vertex set) and parameters `Ta
 A quiver without loops is recorded by its arrow counts `hᵢⱼ` (`LooplessQuiver`); its symmetric
 Cartan datum is `quiverCartan`, and the geometric parameters of the README Conventions are
 `geometricParameters`, with `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ+hⱼᵢ)` (`geometricParameters_Q`).
-The pinned Tau Ceti has no grading on `QuiverHeckeAlgebra`; `quiverHeckeGrading` is the span of
-the products of coloured generators of each degree (`generatorDegree`), as in KLRAlgebras §1.2.
+The pinned Tau Ceti has no grading on `QuiverHeckeAlgebra`, so `quiverHeckeGrading` here is the
+span of the products of coloured generators of each degree (`generatorDegree`), as in KLRAlgebras
+§1.2. Tau Ceti main has this grading from 2026-12-08, after the pin:
+`TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree`, `TauCeti.KLR.QuiverHeckeAlgebra.coloredGenerator`
+and `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`, a `GradedAlgebra` under `Fact P.IsHomogeneous`.
+At the next bump of the Tau Ceti pin, `generatorDegree` and `quiverHeckeGrading` here are to be
+replaced by them, with `isMixedGrading_quiverHeckeGrading` stated on
+`TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`.
 
 The headline theorems of the README summary:
 
@@ -123,11 +129,72 @@ Varagnolo–Vasserot §3.3(c)). -/
 theorem geometricParameters_Q (Γ : LooplessQuiver ι) (k : Type*) [CommRing k] {i j : ι}
     (hij : i ≠ j) :
     (geometricParameters Γ k).Q i j =
-      C ((-1 : k) ^ Γ.h i j) * (X 0 - X 1) ^ (Γ.h i j + Γ.h j i) :=
-  sorry
+      C ((-1 : k) ^ Γ.h i j) * (X 0 - X 1) ^ (Γ.h i j + Γ.h j i) := by
+  have hc : (quiverCartan Γ).cartan i j = -((Γ.h i j + Γ.h j i : ℕ) : ℤ) := by
+    simp [quiverCartan, hij]
+  have hc' : (quiverCartan Γ).cartan j i = -((Γ.h i j + Γ.h j i : ℕ) : ℤ) := by
+    simp [quiverCartan, Ne.symm hij, add_comm]
+  have he : edgeDegree (quiverCartan Γ) i j = Γ.h i j + Γ.h j i := by
+    simp only [edgeDegree, hc, neg_neg, Int.toNat_natCast]
+  have he' : edgeDegree (quiverCartan Γ) j i = Γ.h i j + Γ.h j i := by
+    simp only [edgeDegree, hc', neg_neg, Int.toNat_natCast]
+  have ht (a b : ι) (h : a ≠ b) :
+      ((geometricParameters Γ k).t a b h : k) = (-1 : k) ^ Γ.h a b := by
+    simp [geometricParameters]
+  by_cases h0 : Γ.h i j + Γ.h j i = 0
+  · have hz : (quiverCartan Γ).cartan i j = 0 := by simp [hc, h0]
+    rw [Parameters.Q_of_cartan_eq_zero _ hij hz, ht, h0, pow_zero, mul_one]
+  have hz : (quiverCartan Γ).cartan i j ≠ 0 := by rw [hc]; omega
+  rw [Parameters.Q_of_cartan_ne_zero _ hij hz, ht, ht]
+  simp only [geometricParameters, Finset.sum_fin_eq_sum_range, dite_eq_ite]
+  obtain ⟨M, hM⟩ : ∃ M, Γ.h i j + Γ.h j i = M + 1 := ⟨_, (Nat.succ_pred_eq_of_ne_zero h0).symm⟩
+  have hji : (-1 : k) ^ Γ.h j i = (-1) ^ Γ.h i j * (-1) ^ (M + 1) := by
+    rw [← hM, ← pow_add, neg_one_pow_eq_pow_mod_two, neg_one_pow_eq_pow_mod_two (n := _ + _)]
+    congr 1
+    omega
+  rw [he, he', hM, hji]
+  have hS : ∀ x ∈ Finset.range (M + 1),
+      (if x < M + 1 then ∑ y ∈ Finset.range (M + 1), (if y < M + 1 then
+        C (if x + y = M + 1 then (-1 : k) ^ (Γ.h i j + y) * ((M + 1).choose x : k) else 0) *
+          (X 0 : MvPolynomial (Fin 2) k) ^ x * X 1 ^ y else 0) else 0) =
+      if x = 0 then 0 else
+        C ((-1 : k) ^ (Γ.h i j + (M + 1 - x)) * ((M + 1).choose x : k)) *
+          X 0 ^ x * X 1 ^ (M + 1 - x) := by
+    intro x hx
+    have hx' := Finset.mem_range.1 hx
+    rw [ite_eq_left hx']
+    split_ifs with h0x
+    · refine Finset.sum_eq_zero fun y hy => ?_
+      have := Finset.mem_range.1 hy
+      simp [h0x]
+      omega
+    · rw [Finset.sum_eq_single (M + 1 - x)]
+      · rw [ite_eq_left (by omega), ite_eq_left (by omega)]
+      · intro y _ hy
+        split_ifs <;> first | rfl | (exfalso; omega) | simp
+      · intro hy
+        exact absurd (Finset.mem_range.2 (by omega)) hy
+  rw [Finset.sum_congr rfl hS, Finset.sum_range_succ', sub_eq_add_neg, add_pow,
+    Finset.sum_range_succ, Finset.sum_range_succ']
+  simp only [Nat.succ_ne_zero, ite_false, ite_true, add_zero, mul_add, Finset.mul_sum]
+  rw [Finset.sum_congr rfl fun x _ => show
+      C ((-1 : k) ^ (Γ.h i j + (M + 1 - (x + 1))) * ((M + 1).choose (x + 1) : k)) *
+          (X 0 : MvPolynomial (Fin 2) k) ^ (x + 1) * X 1 ^ (M + 1 - (x + 1)) =
+        C ((-1) ^ Γ.h i j) *
+          (X 0 ^ (x + 1) * (-X 1) ^ (M + 1 - (x + 1)) *
+            ((M + 1).choose (x + 1) : MvPolynomial (Fin 2) k)) by
+    simp only [neg_pow (X 1 : MvPolynomial (Fin 2) k), pow_add (-1 : k), map_mul, map_pow,
+      map_neg, map_one, map_natCast]
+    ring]
+  simp only [Nat.choose_zero_right, Nat.choose_self, Nat.cast_one, Nat.sub_self, Nat.sub_zero,
+    pow_zero, one_mul, mul_one, neg_pow (X 1 : MvPolynomial (Fin 2) k), map_mul,
+    map_pow, map_neg, map_one]
+  ring
 
 /-- The degree of the coloured generator `g e(𝐢)` of `R_n` (README Conventions; KLRAlgebras §1.2):
-`e(𝐢)` has degree `0`, `y_r e(𝐢)` degree `2 d_(i_r)` and `ψ_r e(𝐢)` degree `−d_(i_r) a_(i_r i_(r+1))`. -/
+`e(𝐢)` has degree `0`, `y_r e(𝐢)` degree `2 d_(i_r)` and `ψ_r e(𝐢)` degree `−d_(i_r) a_(i_r i_(r+1))`.
+Stands in for `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree` of Tau Ceti main until the next pin
+bump. -/
 def generatorDegree (A : SymmetrizableDatum ι) {n : ℕ} :
     QuiverHeckeAlgebra.Generator ι n → (Fin n → ι) → ℤ
   | .idempotent _, _ => 0
@@ -136,7 +203,8 @@ def generatorDegree (A : SymmetrizableDatum ι) {n : ℕ} :
       A.crossingDegree (i ⟨r, by have := r.isLt; omega⟩) (i ⟨r + 1, by have := r.isLt; omega⟩)
 
 /-- The degree-`d` part of `R_n`: the span of the products of coloured generators `g e(𝐢)` whose
-degrees sum to `d`. For homogeneous parameters this is a grading (KLRAlgebras §1.2). -/
+degrees sum to `d`. For homogeneous parameters this is a grading (KLRAlgebras §1.2). Stands in
+for `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece` of Tau Ceti main until the next pin bump. -/
 def quiverHeckeGrading [Fintype ι] {A : SymmetrizableDatum ι} {k : Type*} [CommRing k]
     (P : Parameters A k) (n : ℕ) (d : ℤ) : Submodule k (QuiverHeckeAlgebra P n) :=
   Submodule.span k {x | ∃ l : List (QuiverHeckeAlgebra.Generator ι n × (Fin n → ι)),

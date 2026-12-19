@@ -1241,6 +1241,14 @@ of length `n` over a finite vertex set, with the relations of KLRAlgebras §1.1)
 `TauCeti.KLR.QuiverHeckeAlgebra.Generator`, `TauCeti.KLR.QuiverHeckeAlgebra.mkAlgHom` and
 `TauCeti.KLR.QuiverHeckeAlgebra.e`. These carry the statements of `Suggested.lean`.
 
+The pinned Tau Ceti has no grading on `TauCeti.KLR.QuiverHeckeAlgebra`, so `Suggested.lean` defines
+`generatorDegree` and `quiverHeckeGrading` itself. Tau Ceti main has the grading from 2026-12-08,
+after the pin: `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree`,
+`TauCeti.KLR.QuiverHeckeAlgebra.coloredGenerator` and `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`
+(the span of words in coloured generators of total degree `d`, a `GradedAlgebra` under
+`Fact P.IsHomogeneous`). At the next bump of the Tau Ceti pin these replace the local definitions,
+and `isMixedGrading_quiverHeckeGrading` is stated on `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`.
+
 ### From TauCetiRoadmap.KLRAlgebras
 
 §1.1 (presentation), §1.2 (`ω`, grading), §1.3 (rescalings and orientation signs),
