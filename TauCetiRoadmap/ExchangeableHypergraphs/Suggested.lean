@@ -4,6 +4,8 @@ public import Mathlib
 public import TauCeti.Probability.Kernel.Randomization
 public import TauCeti.Probability.Kernel.ConditionalRandomization
 public import TauCeti.MeasureTheory.Constructions.ProdProjective
+public import TauCeti.Algebra.GroupAction.FiniteSupportPerm
+public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Compatibility
 
 /-!
 # Exchangeable arrays of finite arity: target signatures
@@ -27,12 +29,16 @@ one per triple; the pair variables, shared by the triples through a pair, are wh
 to the two-dimensional theorem.
 
 Stated here: `k`-sets and their relabelling, joint exchangeability, the subset noise, symmetric
-codings and the coding array; the explicit arity-three coding; the representation theorem in
-general arity and for arity three; graded and layered arrays, Austin's enrichment (extended to
-record every grade through the reservoir) and local views; invariance under restriction to the
-even vertices; exchangeability of the enrichment; relative independence (Proposition 3.12);
-locality of the conditional laws; and rank reduction (Proposition 3.13) as a joint law of the
-enrichment and the top colours, in a sampled form, and in arity three.
+codings and the coding array; the explicit arity-three coding; the representation theorem in general
+arity and for arity three; graded and layered arrays, Austin's enrichment (extended to record every
+grade through the reservoir) and local views; invariance under restriction to the even vertices;
+exchangeability of the enrichment; relative independence (Proposition 3.12); locality of the
+conditional laws; rank reduction (Proposition 3.13) as a joint law of the enrichment and the top
+colours, in a sampled form, and in arity three; dissociation, and its agreement with ergodicity and
+extremality; hypergraphons, their samples, the hypergraphon mixture (Austin, Theorem 4.1) and the
+single hypergraphon of an exchangeable dissociated law; and, at arity two, the graph law, its
+exchangeability, the graphon sample of a hypergraphon, and the Diaconis–Janson mixing measure
+through a symmetric coding.
 
 Proved here: codings by symmetric functions are jointly exchangeable; the explicit arity-three
 coding is the general coding at `k = 3`, through `tripleViewEquiv`; the arity-three representation
@@ -41,10 +47,14 @@ independence and locality, through Tau Ceti's finite-family gluing
 `iCondIndepFun.map_prod_pi_eq_of_map_prod_eq` and uniqueness from finite-dimensional marginals; the
 sampled form of rank reduction from the joint-law form and invariance under restriction; the
 measurable equivalence `localViewThreeEquiv`, which commutes with the local views
-(`localToThree_view`); and rank reduction in arity three from the general theorem. Three sanity
-checks hold by unfolding the definitions: `unitIntervalCoding_perm`, `viewThree_pair_eq` and
-`toThree_enrich_embedThree`. Admitted: the representation theorem in general arity, invariance under
-restriction, exchangeability of the enrichment, relative independence and locality.
+(`localToThree_view`); rank reduction in arity three from the general theorem; and exchangeability
+of hypergraphon samples, from the easy direction. Three sanity checks hold by unfolding the
+definitions: `unitIntervalCoding_perm`, `viewThree_pair_eq` and `toThree_enrich_embedThree`.
+
+Admitted: the representation theorem in general arity, invariance under restriction, exchangeability
+of the enrichment, relative independence and locality; the agreement of dissociation, ergodicity and
+extremality; the hypergraphon mixture and the single hypergraphon of a dissociated law; and, at
+arity two, exchangeability of the graph law, the graphon sample and the mixing measure.
 -/
 
 @[expose] public section
@@ -830,5 +840,178 @@ theorem exists_rankReduction_three [StandardBorelSpace β] [Nonempty β]
             Measure.map_map ((hT.prodMap measurable_id).comp (hEm.prodMk measurable_topEven))
               measurable_embedThree]
           rfl
+
+/-! ## Dissociation, ergodicity and extremality -/
+
+/-- Read a `k`-set along an embedding of `ℕ`. -/
+def KSet.map {k : ℕ} (f : ℕ ↪ ℕ) (e : KSet k) : KSet k :=
+  ⟨e.1.map f, by rw [Finset.card_map, e.2]⟩
+
+/-- **Dissociation** of a law on arrays of arity `k`: the arrays read along two embeddings with
+disjoint ranges are independent. This is Tau Ceti's `JointlyDissociated` with sets in place of
+pairs. -/
+def IsDissociated {k : ℕ} {α : Type*} [MeasurableSpace α] (ρ : Measure (KSet k → α)) : Prop :=
+  ∀ f f' : ℕ ↪ ℕ, Disjoint (Set.range f) (Set.range f') →
+    ProbabilityTheory.IndepFun (fun x (e : KSet k) => x (e.map f))
+      (fun x (e : KSet k) => x (e.map f')) ρ
+
+/-- Finitely supported permutations act on arrays of arity `k` by relabelling, through the
+inverse permutation, as Tau Ceti's action on arrays on `ℕ × ℕ` does. -/
+instance instSMulFinitaryPermKSet {k : ℕ} {α : Type*} :
+    SMul TauCeti.FinitaryPerm (KSet k → α) :=
+  ⟨fun g x e => x (e.relabel (TauCeti.FinitaryPerm.toPerm g)⁻¹)⟩
+
+/-- The exchangeable probability laws on arrays of arity `k`. -/
+def exchangeableLaws (k : ℕ) (α : Type*) [MeasurableSpace α] : Set (Measure (KSet k → α)) :=
+  {ν | JointlyExchangeable ν (fun e x => x e) ∧ IsProbabilityMeasure ν}
+
+/-- **Dissociated, ergodic and extreme agree** for an exchangeable law of arity `k`: it is
+dissociated, if and only if it is ergodic for relabelling by finitely supported permutations, if
+and only if it is an extreme point of the exchangeable probability laws. -/
+theorem tfae_isDissociated {k : ℕ} {α : Type*} [MeasurableSpace α] [StandardBorelSpace α]
+    {ρ : Measure (KSet k → α)} [IsProbabilityMeasure ρ]
+    (hρ : JointlyExchangeable ρ fun e x => x e) :
+    [IsDissociated ρ, ErgodicSMul TauCeti.FinitaryPerm (KSet k → α) ρ,
+      ρ ∈ Set.extremePoints ENNReal (exchangeableLaws k α)].TFAE := by
+  sorry
+
+/-! ## Hypergraphons -/
+
+/-- The nonempty proper subsets of the `k` positions, the faces a hypergraphon reads. -/
+abbrev ProperFace (k : ℕ) := {a : Finset (Fin k) // 0 < a.card ∧ a.card < k}
+
+/-- Permute the positions of a proper face. -/
+def ProperFace.perm {k : ℕ} (π : Equiv.Perm (Fin k)) (a : ProperFace k) : ProperFace k :=
+  ⟨a.1.map π.toEmbedding, by simpa [Finset.card_map] using a.2⟩
+
+/-- A hypergraphon `W` of arity `k` is symmetric when permuting the positions of the faces does
+not change its value. -/
+def IsSymmetricHypergraphon {k : ℕ} (W : (ProperFace k → I) → I) : Prop :=
+  ∀ (π : Equiv.Perm (Fin k)) v, W (v ∘ ProperFace.perm π) = W v
+
+/-- The hypergraph sampled from a family of hypergraphons `W (t, ·)`: the `k`-set `e` is an edge
+when its own uniform falls strictly below `W` at the global uniform and the uniforms of the proper
+faces of `e`. -/
+def sampleArray {k : ℕ} (W : I × (ProperFace k → I) → I) (e : KSet k) (u : SubsetIndex k → I) :
+    Bool :=
+  decide (localNoise e u Finset.univ < W (localNoise e u ∅, fun a => localNoise e u a.1))
+
+/-- **Hypergraphon samples are exchangeable.** The sample of a measurable family of symmetric
+hypergraphons is the array of a symmetric coding, so the easy direction applies. -/
+theorem jointlyExchangeable_sampleArray {k : ℕ} {W : I × (ProperFace k → I) → I}
+    (hW : Measurable W) (hWs : ∀ t, IsSymmetricHypergraphon fun v => W (t, v)) :
+    JointlyExchangeable (subsetNoise k) fun e u => sampleArray W e u := by
+  have hWm : Measurable fun v : Finset (Fin k) → I => W (v ∅, fun a : ProperFace k => v a.1) :=
+    hW.comp ((measurable_pi_apply _).prodMk (Measurable.of_eval fun _ => measurable_pi_apply _))
+  have hGm : Measurable fun v : Finset (Fin k) → I =>
+      decide (v Finset.univ < W (v ∅, fun a : ProperFace k => v a.1)) := by
+    refine measurable_to_countable' fun b => ?_
+    cases b
+    · simpa [Set.preimage, not_lt] using
+        measurableSet_setOfPred.mp (measurableSet_le hWm (measurable_pi_apply Finset.univ))
+    · simpa [Set.preimage] using
+        measurableSet_setOfPred.mp (measurableSet_lt (measurable_pi_apply Finset.univ) hWm)
+  have hGs : IsSymmetric fun v : Finset (Fin k) → I =>
+      decide (v Finset.univ < W (v ∅, fun a : ProperFace k => v a.1)) := by
+    intro π v
+    have h : W (v ∅, (fun a : ProperFace k => v a.1) ∘ ProperFace.perm π) =
+        W (v ∅, fun a => v a.1) := hWs (v ∅) π _
+    simp only [Finset.map_empty, Finset.univ_map_equiv_to_embedding]
+    rw [show (fun a : ProperFace k => v (a.1.map π.toEmbedding)) =
+      (fun a : ProperFace k => v a.1) ∘ ProperFace.perm π from rfl, h]
+  exact jointlyExchangeable_setArray hGm hGs
+
+/-- **Hypergraphon mixtures** (Austin, Theorem 4.1, p. 126, in threshold form). For `1 ≤ k`, every
+exchangeable law on `k`-uniform hypergraphs is the mixture, over a uniform global parameter `t`,
+of the samples of symmetric hypergraphons `W (t, ·)`. -/
+theorem exists_hypergraphon_mixture {k : ℕ} (hk : 1 ≤ k) {ρ : Measure (KSet k → Bool)}
+    [IsProbabilityMeasure ρ] (hρ : JointlyExchangeable ρ fun e x => x e) :
+    ∃ W : I × (ProperFace k → I) → I, Measurable W ∧
+      (∀ t, IsSymmetricHypergraphon fun v => W (t, v)) ∧
+      (subsetNoise k).map (fun u e => sampleArray W e u) = ρ := by
+  sorry
+
+/-- **Exchangeable dissociated laws are samples of one hypergraphon.** For `1 ≤ k`, an
+exchangeable dissociated law on `k`-uniform hypergraphs is the sample of a single symmetric
+hypergraphon, which ignores the global uniform. -/
+theorem IsDissociated.exists_hypergraphon {k : ℕ} (hk : 1 ≤ k) {ρ : Measure (KSet k → Bool)}
+    [IsProbabilityMeasure ρ] (hρ : JointlyExchangeable ρ fun e x => x e)
+    (hd : IsDissociated ρ) :
+    ∃ W : (ProperFace k → I) → I, Measurable W ∧ IsSymmetricHypergraphon W ∧
+      (subsetNoise k).map (fun u e => sampleArray (fun p => W p.2) e u) = ρ := by
+  sorry
+
+/-! ## Graphs and graphon mixtures -/
+
+/-- An array on pairs as an array on `ℕ × ℕ`: symmetric, and `false` on the diagonal. -/
+def pairArray (x : KSet 2 → Bool) : ℕ × ℕ → Bool :=
+  fun p => if h : p.1 ≠ p.2 then x ⟨{p.1, p.2}, Finset.card_pair h⟩ else false
+
+theorem measurable_pairArray : Measurable pairArray :=
+  Measurable.of_eval fun p => by
+    by_cases h : p.1 ≠ p.2
+    · simpa [pairArray, h] using measurable_pi_apply _
+    · simp [pairArray, h]
+
+/-- The simple graph of an array on pairs: `i` and `j` are adjacent when they are distinct and
+`{i, j}` is an edge. -/
+def toSimpleGraph (x : KSet 2 → Bool) : SimpleGraph ℕ :=
+  TauCeti.DenseGraphLimits.graphOfArray (pairArray x)
+
+theorem measurable_toSimpleGraph : Measurable toSimpleGraph :=
+  TauCeti.DenseGraphLimits.measurable_graphOfArray.comp measurable_pairArray
+
+/-- **The graph law of an exchangeable law on pairs is exchangeable.** -/
+theorem map_comap_map_toSimpleGraph {ρ : Measure (KSet 2 → Bool)}
+    (hρ : JointlyExchangeable ρ fun e x => x e) (τ : Equiv.Perm ℕ) :
+    (ρ.map toSimpleGraph).map (SimpleGraph.comap τ) = ρ.map toSimpleGraph := by
+  sorry
+
+/-- The graph law of an exchangeable law on pairs, as an `InfiniteExchangeableGraphLaw`. -/
+def graphLaw (ρ : Measure (KSet 2 → Bool)) [IsProbabilityMeasure ρ]
+    (hρ : JointlyExchangeable ρ fun e x => x e) :
+    TauCeti.DenseGraphLimits.InfiniteExchangeableGraphLaw where
+  law := ρ.map toSimpleGraph
+  prob := inferInstance
+  exchangeable := map_comap_map_toSimpleGraph hρ
+
+/-- The arity-two noise from a global, two vertex and one pair variable: the inverse of
+`v ↦ (v ∅, v {0}, v {1}, v univ)`. -/
+def ofPair (q : I × I × I × I) : Finset (Fin 2) → I :=
+  fun a => if a = ∅ then q.1 else if a = {0} then q.2.1 else if a = {1} then q.2.2.1 else q.2.2.2
+
+theorem measurable_ofPair : Measurable ofPair :=
+  Measurable.of_eval fun a => by
+    unfold ofPair
+    split_ifs <;> fun_prop
+
+/-- The faces of a pair `{x < y}` with vertex values `x` and `y`. -/
+def pairFace (x y : I) : ProperFace 2 → I :=
+  fun a => if a.1 = {0} then x else y
+
+/-- **Integrating out the pair uniform.** The graph of the sample of a hypergraphon of arity two
+is the infinite sample of the corresponding graphon. Measurability and symmetry of `W` follow
+from those of `G`, since every face assignment is a `pairFace`. -/
+theorem map_toSimpleGraph_sampleArray {W : (ProperFace 2 → I) → I}
+    (G : TauCeti.DenseGraphLimits.Graphon I volume)
+    (hG : ∀ x y, G x y = W (pairFace x y)) :
+    ((subsetNoise 2).map fun u e => sampleArray (fun p => W p.2) e u).map toSimpleGraph =
+      TauCeti.DenseGraphLimits.infiniteSampleLaw G := by
+  sorry
+
+/-- **The mixing measure of the graph law.** For an exchangeable law on pairs with a measurable
+*symmetric* coding `F`, the Diaconis–Janson mixing measure of its graph law is the law of the
+class of the coding graphon of `F` frozen at a uniform global variable. Symmetry is needed: the
+coding graphon reads both orientations of a pair with the same pair uniform. -/
+theorem graphonMixtureLawEquiv_symm_graphLaw {ρ : Measure (KSet 2 → Bool)}
+    [IsProbabilityMeasure ρ] (hρ : JointlyExchangeable ρ fun e x => x e)
+    {F : (Finset (Fin 2) → I) → Bool} (hFm : Measurable F) (hF : IsSymmetric F)
+    (hρF : (subsetNoise 2).map (fun u e => setArray F e u) = ρ) :
+    TauCeti.DenseGraphLimits.graphonMixtureLawEquiv.symm (graphLaw ρ hρ) =
+      ProbabilityMeasure.map (⟨volume, inferInstance⟩ : ProbabilityMeasure I) fun t =>
+        (SeparationQuotient.mk (TauCeti.DenseGraphLimits.codingGraphon
+          (fun q => F (ofPair (t, q))) ((hFm.comp measurable_ofPair).comp measurable_prodMk_left)) :
+          TauCeti.DenseGraphLimits.GraphonSpaceI) := by
+  sorry
 
 end TauCetiRoadmap.ExchangeableHypergraphs
