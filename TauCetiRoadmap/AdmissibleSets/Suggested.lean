@@ -57,7 +57,7 @@ Definitions:
 
 Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
 statements here are the case of the empty predicate), the Mostowski collapse of §1.6 for arbitrary
-well-founded extensional relations, condensation (§2.4), relativization (§3.4), the `Δ₁`
+well-founded extensional relations, condensation (§2.4), relativization (§§3.1, 3.5), the `Δ₁`
 presentation of syntax and proof objects (§4.5), constant substitution in internal derivations
 (§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), admissible
 boundedness (§6.5), the neutrality of padding and Nadel's theorem as stated by Marker (§7.4).
@@ -302,14 +302,14 @@ theorem constructible_inner_model {A : ZFSet.{u}} (hA : IsAdmissible A) :
 
 The bridge theorems consume the HigherRecursionTheory vocabulary. The stand-ins below have the
 same meaning, and HigherRecursionTheory's declarations replace them: `ω₁^Y` in the form of the
-supremum of the order types of the well-orders of `ℕ` computable from the oracle `Y` (§3.4 proves
+supremum of the order types of the well-orders of `ℕ` computable from the oracle `Y` (§3.1 proves
 it equal to the notation definition), and lightface `Σ¹₁` in Kleene normal form with witnesses in
 Baire space. -/
 
 open TauCeti.Oracle.Single
 
 /-- Stand-in for HigherRecursionTheory's `ω₁^Y` (§2.4 there, defined by notations relative to
-`Y`), in the supremum form that §3.4 proves equal to it: the supremum of the order types of the
+`Y`), in the supremum form that §3.1 proves equal to it: the supremum of the order types of the
 well-orders of `ℕ` decided by an oracle program against `Y`. -/
 noncomputable def omega1CKRel (Y : Set ℕ) : Ordinal.{0} :=
   ⨆ r : {r : ℕ → ℕ → Prop // IsWellOrder ℕ r ∧ ∃ c : Code, ∀ m n,
@@ -329,11 +329,11 @@ def IsSigma11 (p : ℕ → Prop) : Prop :=
 def IsDelta11 (p : ℕ → Prop) : Prop :=
   IsSigma11 p ∧ IsSigma11 fun n => ¬ p n
 
-/-- §3.2: a set of natural numbers as a pure set of finite von Neumann ordinals. -/
+/-- §3.3: a set of natural numbers as a pure set of finite von Neumann ordinals. -/
 noncomputable def natSet (X : Set ℕ) : ZFSet.{0} :=
   ZFSet.range fun n : X => ((n : ℕ) : Ordinal.{0}).toZFSet
 
-/-- §3.1: **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`**. The roadmap's height argument is a
+/-- §3.2: **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`**. The roadmap's height argument is a
 derived variant of Marks, Theorem 5.9: Marks proves minimality by omitting `O` from an `ω`-model of
 `KP + Infinity` (his Exercise 5.8); the roadmap reads `ω₁ᶜᵏ ≤ o(A)` off the ranks of computable
 well-orders (Marks, Lemma 5.2) and `L ω₁ᶜᵏ ⊨ KP` off the Gandy basis theorem and truncation. -/
@@ -341,13 +341,13 @@ theorem isLeast_admissibleOrdinal :
     IsLeast {α | Ordinal.omega0 < α ∧ IsAdmissibleOrdinal α} omega1CK := by
   sorry
 
-/-- §3.2: **the hyperarithmetic sets are the subsets of `ω` in `L ω₁ᶜᵏ`**, through Kleene's
+/-- §3.3: **the hyperarithmetic sets are the subsets of `ω` in `L ω₁ᶜᵏ`**, through Kleene's
 theorem `HYP = Δ¹₁` (HigherRecursionTheory §5.2). -/
 theorem natSet_mem_constructible_omega1CK_iff (X : Set ℕ) :
     natSet X ∈ constructible omega1CK ↔ IsDelta11 (· ∈ X) := by
   sorry
 
-/-- §3.3: **Spector–Gandy in `L` form**: a set of natural numbers is `Π¹₁` exactly when it is
+/-- §3.4: **Spector–Gandy in `L` form**: a set of natural numbers is `Π¹₁` exactly when it is
 defined over `L ω₁ᶜᵏ` by a `Σ` formula without parameters (Marks, Theorem 5.11). -/
 theorem isSigma11_compl_iff_isSigmaDefinable (X : Set ℕ) :
     IsSigma11 (· ∉ X) ↔
@@ -1155,7 +1155,7 @@ theorem exists_model_ordinalOf_wfcCollapse {A : ZFSet.{0}} (hA : IsAdmissible A)
 admissible ordinal `α > ω` is `ω₁^a` for some `a ⊆ ω`. Jensen applies §6.3 at `A = L α` to the
 theory with a further constant `a̲ ⊆ ω` and the axioms "`β` is not admissible in `a̲`" for
 `ω < β < α`; the collapsed core of a model of height `α` is admissible (§6.1), so `α` is the least
-ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.4. -/
+ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.5. -/
 theorem exists_omega1CKRel_eq {α : Ordinal.{0}} (hω : Ordinal.omega0 < α)
     (hc : α.card ≤ Cardinal.aleph0) (hα : IsAdmissibleOrdinal α) :
     ∃ a : Set ℕ, omega1CKRel a = α := by

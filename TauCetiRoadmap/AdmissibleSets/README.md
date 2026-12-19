@@ -88,7 +88,7 @@ Layer 7 proves Nadel's bound.
 - **Higher recursion theory.** `ω₁ᶜᵏ`, `ω₁^Y`, `Σ¹₁`, `Π¹₁`, `Δ¹₁` (lightface, with witnesses in
   Baire space, and relativized by joining an oracle), `O^Y`, `H_a` and `HYP` are those of
   HigherRecursionTheory (§§1.2, 2.1, 2.4, 3.2, 5.3 there). There `ω₁^Y` is defined by notations
-  relative to `Y`; §3.4 proves that it is the supremum of the order types of the well-orders of
+  relative to `Y`; §3.1 proves that it is the supremum of the order types of the well-orders of
   `ℕ` computable from `Y`.
 - **Locators.** Barwise is cited by chapter and section of *Admissible Sets and Structures*.
   Jensen is cited by chapter, lemma and printed page of his Singapore lectures, *Subcomplete
@@ -409,7 +409,28 @@ Layer 2 uses Layers 0–1.
 
 ## Layer 3: bridges to higher recursion theory
 
-### 3.1 `ω₁ᶜᵏ` is the least admissible ordinal above `ω`
+### 3.1 `ω₁^a` and Kleene normal form relative to a real
+
+HigherRecursionTheory relativizes notations, `O^Y`, the hierarchy `H^Y_a` and Kleene's theorem to
+an oracle (§§2.1–3.2, 5.3 there), states Spector–Gandy's first two steps for an oracle `Y` (§6.1
+there), and states the Gandy basis theorem relative to a real `p` (§8.4 there, *Relativization*).
+Its §2.4 identifies `ω₁ᶜᵏ` with the supremum of the computable well-orders only for the empty
+oracle. Prove, for every real `a ⊆ ω`:
+
+- `ω₁^a` is the supremum of the order types of the `a`-computable well-orders of `ℕ`, and of the
+  ranks of the `a`-computable well-founded trees: the proof of HigherRecursionTheory §2.4 with
+  `φ^a_e` in place of `φ_e` throughout;
+- Kleene normal form relative to `a`: a `Π¹₁(a)` set is `{n | T_n` is well-founded`}` for an
+  `a`-computable sequence of trees, by HigherRecursionTheory §1.3 with `a` joined to the witness
+  as in its §1.2.
+
+*Needs:* HigherRecursionTheory §§1.2–1.3, 2.1–2.4.
+
+**Checks.**
+
+- At `a = ∅` both bullets are HigherRecursionTheory §§2.4 and 1.3 themselves.
+
+### 3.2 `ω₁ᶜᵏ` is the least admissible ordinal above `ω`
 
 Prove `IsLeast {α | ω < α ∧ IsAdmissibleOrdinal α} ω₁ᶜᵏ`.
 
@@ -428,12 +449,12 @@ part of an `ω`-model of `KP + Infinity` omitting `O` (his Exercises 5.7–5.8, 
    `ω` is arithmetical in `x`. So the set of such codes is `Δ¹₁` and nonempty.
 3. The Gandy basis theorem (HigherRecursionTheory §6.3) gives such an `x` with `ω₁^x = ω₁ᶜᵏ`.
 4. By truncation (§1.6) the core `W` of the coded model is admissible, and `ω ∈ W`. Every ordinal
-   of the core is the order type of an `x`-computable well-order, so `o(W) ≤ ω₁^x = ω₁ᶜᵏ`, and
-   the lower bound gives `o(W) = ω₁ᶜᵏ`.
+   of the core is the order type of an `x`-computable well-order, so `o(W) ≤ ω₁^x = ω₁ᶜᵏ` by the
+   supremum form of `ω₁^x` (§3.1), and the lower bound gives `o(W) = ω₁ᶜᵏ`.
 5. §2.3 makes `L_{ω₁ᶜᵏ}` admissible.
 
 *Needs:* Mathlib `FirstOrder.Language.exists_elementarySubstructure_card_eq`;
-HigherRecursionTheory §§1.2, 2.4, 3.2, 5.3, 6.3; §§1.4, 1.6, 2.2–2.3.
+HigherRecursionTheory §§1.2, 2.4, 3.2, 5.3, 6.3; §§1.4, 1.6, 2.2–2.3, 3.1.
 
 **Checks.**
 
@@ -441,7 +462,7 @@ HigherRecursionTheory §§1.2, 2.4, 3.2, 5.3, 6.3; §§1.4, 1.6, 2.2–2.3.
   by §1.4 it is closed under ordinal exponentiation, consistent with `ε₀ < ω₁ᶜᵏ`
   (HigherRecursionTheory §2.4, Checks).
 
-### 3.2 `HYP = 𝒫(ω) ∩ L_{ω₁ᶜᵏ}`
+### 3.3 `HYP = 𝒫(ω) ∩ L_{ω₁ᶜᵏ}`
 
 Prove that `X ⊆ ℕ` is hyperarithmetic iff its set of von Neumann numerals is in `L_{ω₁ᶜᵏ}`.
 
@@ -457,13 +478,13 @@ Prove that `X ⊆ ℕ` is hyperarithmetic iff its set of von Neumann numerals is
   of `ω·β`, which is below `ω₁ᶜᵏ`. Each subset of `ω` in `L_β` is arithmetical in the code, since
   finding the elements coding the numerals takes a jump.
 
-*Needs:* HigherRecursionTheory §§2.2–2.3, 3.1–3.2, 5.1–5.2; §§1.3–1.4, 2.1, 2.3, 3.1.
+*Needs:* HigherRecursionTheory §§2.2–2.3, 3.1–3.2, 5.1–5.2; §§1.3–1.4, 2.1, 2.3, 3.2.
 
 **Checks.**
 
 - `∅^(ω)` is in `L_{ω₁ᶜᵏ}`, and `O` is not, since `O` is not `Σ¹₁` (HigherRecursionTheory §2.6).
 
-### 3.3 Spector–Gandy in `L` form
+### 3.4 Spector–Gandy in `L` form
 
 Prove (Marks, Theorem 5.11): `X ⊆ ℕ` is `Π¹₁` iff it is defined over `L_{ω₁ᶜᵏ}` by a `Σ` formula
 without parameters.
@@ -478,32 +499,21 @@ without parameters.
   rank function" is `Σ` without parameters, since `ω` and the computable map `n ↦ T_n` are
   `Δ₁`-definable over `L_{ω₁ᶜᵏ}` without parameters.
 
-*Needs:* HigherRecursionTheory §§1.3, 2.4, 6.1; §§1.4, 2.3, 3.1–3.2.
+*Needs:* HigherRecursionTheory §§1.3, 2.4, 6.1; §§1.4, 2.3, 3.2–3.3.
 
 **Checks.**
 
 - `O` is `Σ` over `L_{ω₁ᶜᵏ}` and not an element of it: `Σ` sets of numbers need not be elements.
 
-### 3.4 Relativization
+### 3.5 Relativization
 
-HigherRecursionTheory relativizes notations, `O^Y`, the hierarchy `H^Y_a` and Kleene's theorem to
-an oracle (§§2.1–3.2, 5.3 there), states Spector–Gandy's first two steps for an oracle `Y` (§6.1
-there), and states the Gandy basis theorem relative to a real `p` (§8.4 there, *Relativization*).
-Its §2.4 identifies `ω₁ᶜᵏ` with the supremum of the computable well-orders only for the empty
-oracle. Prove, for every real `a ⊆ ω`:
+Prove §§3.2–3.4 relative to every real `a ⊆ ω`: `ω₁^a` is the least ordinal above `ω` admissible
+in `a`, `L_{ω₁^a}[a] ∩ 𝒫(ω) = HYP(a)`, and `Π¹₁(a)` is `Σ` over `L_{ω₁^a}[a]`. The proofs are
+those of §§3.2–3.4, with `a` as oracle and as the predicate of `set⁺`, §3.1 in place of
+HigherRecursionTheory §§2.4 and 1.3, and the relativized results of HigherRecursionTheory listed
+in §3.1.
 
-- `ω₁^a` is the supremum of the order types of the `a`-computable well-orders of `ℕ`, and of the
-  ranks of the `a`-computable well-founded trees: the proof of HigherRecursionTheory §2.4 with
-  `φ^a_e` in place of `φ_e` throughout;
-- Kleene normal form relative to `a`: a `Π¹₁(a)` set is `{n | T_n` is well-founded`}` for an
-  `a`-computable sequence of trees, by HigherRecursionTheory §1.3 with `a` joined to the witness
-  as in its §1.2;
-- §§3.1–3.3 relative to `a`: `ω₁^a` is the least ordinal above `ω` admissible in `a`,
-  `L_{ω₁^a}[a] ∩ 𝒫(ω) = HYP(a)`, and `Π¹₁(a)` is `Σ` over `L_{ω₁^a}[a]`. The proofs are those of
-  §§3.1–3.3, with `a` as oracle and as the predicate of `set⁺`, the two bullets above, and the
-  relativized results of HigherRecursionTheory just listed.
-
-*Needs:* HigherRecursionTheory §§1.2–1.3, 2.1–2.4, 3.1–3.2, 5.3, 6.1, 8.4; §§2.1–2.3, 3.1–3.3.
+*Needs:* HigherRecursionTheory §§2.1–3.2, 5.3, 6.1, 8.4; §§2.1–2.3, 3.1–3.4.
 
 **Checks.**
 
@@ -727,7 +737,7 @@ Jensen's rule (p. 20) and of the external rule (§4.3). Prove:
 ### Examples
 
 - `L_{ω₁ᶜᵏ}` with a computable coding of a finite relational language: its fragment contains the
-  computable infinitary formulas of HigherRecursionTheory §9.1, through §3.2.
+  computable infinitary formulas of HigherRecursionTheory §9.1, through §3.3.
 
 ### Dependencies
 
@@ -815,13 +825,13 @@ The first hypothesis is separate because `IsSigmaOnSet` constrains only `code ''
   codes is an element of `V_ω` is empty and has a model, but `T` has none.
 - The `Δ₁` clauses of an admissible language cannot be dropped from completeness. Take
   `A = L_{ω₁ᶜᵏ}` and `S = ℕ ∖ O`, which is not `Σ` on `A` (else `O` would be `Δ₁` on `A`, hence in
-  `A` by `Δ₁` separation, against §3.2). Code nullary relation symbols `P_n`, `n ∈ S`, by `n`, and
+  `A` by `Δ₁` separation, against §3.3). Code nullary relation symbols `P_n`, `n ∈ S`, by `n`, and
   take the empty theory. The code of `P_n → P_n` is built from `n` alone and is the code of a valid
   sentence iff `n ∈ S`, so a `Σ` set of valid codes would make `S` `Σ` on `A`.
 
 ### 5.4 Barwise–Kreisel compactness at `L_{ω₁ᶜᵏ}`
 
-Prove that §5.3 at `A = L_{ω₁ᶜᵏ}`, through §§3.2–3.3, gives HigherRecursionTheory §9.3: a `Π¹₁`
+Prove that §5.3 at `A = L_{ω₁ᶜᵏ}`, through §§3.3–3.4, gives HigherRecursionTheory §9.3: a `Π¹₁`
 theory of hyperarithmetic sentences has a model if each of its `Δ¹₁` subtheories does (Montalbán,
 Corollary VI.23, p. 103, the Barwise–Kreisel form of Theorem VI.22, p. 102; Marker,
 Corollary 11.9, p. 137).
@@ -832,17 +842,17 @@ language:
 - **decoding**: the map sending a HigherRecursionTheory index of a hyperarithmetic sentence (§9.1
   there, a labelled tree) to the set code of its decoded formula is `Σ` on `L_{ω₁ᶜᵏ}`, with image
   the codes in the fragment. Route: the code is defined by `Σ` recursion on the well-founded tree,
-  which is in `L_{ω₁ᶜᵏ}` by §3.2;
-- **forward transfer**: the image of a `Π¹₁` set of indices is `Σ` on `L_{ω₁ᶜᵏ}`, by §3.3; the
+  which is in `L_{ω₁ᶜᵏ}` by §3.3;
+- **forward transfer**: the image of a `Π¹₁` set of indices is `Σ` on `L_{ω₁ᶜᵏ}`, by §3.4; the
   image of a `Δ¹₁` set is an element of `L_{ω₁ᶜᵏ}`: `Σ¹₁` bounding (HigherRecursionTheory §4.2)
   bounds the ranks of its trees below `ω₁ᶜᵏ`, so its image lies in some `L_β` and is an element by
   `Δ₁` separation;
 - **witness collection**: if `T` is a `Π¹₁` set of indices and `s ∈ L_{ω₁ᶜᵏ}` is a set of codes
   contained in the image of `T`, then some `Δ¹₁` subset of `T` has an image containing `s`. Route:
-  "`i ∈ T` and `i` decodes to `x`" is `Σ` on `L_{ω₁ᶜᵏ}` (§3.3 and decoding); `Σ` collection over
+  "`i ∈ T` and `i` decodes to `x`" is `Σ` on `L_{ω₁ᶜᵏ}` (§3.4 and decoding); `Σ` collection over
   `x ∈ s` gives a set in `L_{ω₁ᶜᵏ}` of indices with their verified `Δ₀` witnesses; `Δ₀`
   separation keeps the verified ones, and their projection to indices is a subset of `T` in
-  `L_{ω₁ᶜᵏ}`, which is `Δ¹₁` by §3.2.
+  `L_{ω₁ᶜᵏ}`, which is `Δ¹₁` by §3.3.
 
 The converses of forward transfer are false: decoding is many-to-one, so the image of a set of
 indices does not determine its complexity (Checks).
@@ -854,7 +864,7 @@ subset of `T` whose image contains `s`; its model is a model of the sentences of
 `s`, by equal codes give equivalent formulas (§4.1). Barwise compactness (§5.3) then gives a model
 of `T*`.
 
-*Needs:* HigherRecursionTheory §§4.2, 9.1, 9.3; §§1.3, 3.2–3.3, 4.1, 5.3.
+*Needs:* HigherRecursionTheory §§4.2, 9.1, 9.3; §§1.3, 3.3–3.4, 4.1, 5.3.
 
 **Checks.**
 
@@ -874,7 +884,7 @@ of `T*`.
 
 ### Dependencies
 
-Layer 5 uses Layers 0–1 and 4, and §§3.2–3.3 in §5.4.
+Layer 5 uses Layers 0–1 and 4, and §§3.3–3.4 in §5.4.
 
 ## Layer 6: solid models, prescribed height and Sacks's theorem
 
@@ -1000,16 +1010,16 @@ written `å`, the membership diagram,
 `ZF⁻`, `å ⊆ ω̲`, and for each `β` with `ω < β < α` the axiom "`β̲` is not admissible in `å`",
 written through the `Δ₁` definitions of §2.3. Jensen writes `β < α`; `β = ω` must be excluded,
 since `ω` is admissible in every `a` (§2.2). The theory is `Σ` on `L_α`. It has a model
-`(H(ω₁), ∈, a)` with `a` computing a well-order of type at least `α`, by §3.4, Checks. In a model
+`(H(ω₁), ∈, a)` with `a` computing a well-order of type at least `α`, by §3.5, Checks. In a model
 `N` whose core has height `α`, `a := å^N` is a real in the core, the core is admissible (§6.1)
 and contains `a`, so `L_α[a]` is admissible in `a` (§§0.4, 2.3). No `β ∈ (ω, α)` is admissible in
 `a`: "`β` is admissible in `a`" is `Σ`, so it would persist from `L_α[a]` to the core and to `N`
-(§1.2). So `α` is the least ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.4.
+(§1.2). So `α` is the least ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.5.
 
 Also prove: the countable admissible ordinals are `ω` and the ordinals `ω₁^a`, `a ⊆ ω`, and they
 are unbounded in `ω₁`.
 
-*Needs:* Mathlib `Cardinal.aleph0`, `Ordinal.card`; §§0.2, 0.4, 1.2, 2.2–2.3, 3.4, 6.1–6.3.
+*Needs:* Mathlib `Cardinal.aleph0`, `Ordinal.card`; §§0.2, 0.4, 1.2, 2.2–2.3, 3.5, 6.1–6.3.
 
 **Checks.**
 
@@ -1046,7 +1056,7 @@ rank of `≺^{M̲}` would then be a core ordinal at least every `β ∈ A`, agai
 ### Examples
 
 - For `α = ω₁ᶜᵏ`, §6.4 returns some `a` with `ω₁^a = ω₁ᶜᵏ`, such as a Gandy basis witness of
-  §3.1.
+  §3.2.
 
 ### Dependencies
 
@@ -1101,11 +1111,11 @@ the automorphism from the finite levels.
 
 Prove: `internalScottRank M ≤ ordinalOf A + 1` for `M` countable with `structCode κ e ∈ A`. By
 §7.2, `o(A) ∈ orbitStable a` for every tuple `a`, so `orbitRank a ≤ o(A)`. At `A = L_{ω₁ᶜᵏ}`, with
-§3.2 putting the code of a computable structure into `A`, this is HigherRecursionTheory §9.4.
+§3.3 putting the code of a computable structure into `A`, this is HigherRecursionTheory §9.4.
 
 *Needs:* Tau Ceti `TauCeti.internalScottRank`, `TauCeti.orbitStable`, `TauCeti.orbitRank`,
 `TauCeti.orbitRank_le`, `TauCeti.mem_orbitStable_iff_of_countable`,
-`TauCeti.internalScottRank_le_iff`, `TauCeti.internalScottRank_lt_omega0`; §§3.2, 7.2.
+`TauCeti.internalScottRank_le_iff`, `TauCeti.internalScottRank_lt_omega0`; §§3.3, 7.2.
 
 **Checks.**
 
@@ -1141,13 +1151,13 @@ Scott sentence by `TauCeti.realize_scottSentence_iff`.
 
 Also prove `internalScottRank M ≤ ω₁^a + 1` for every countable `M` coded by a real `a` (Nadel,
 as stated in Marker, Theorem 11.17, where `ω₁^M` is `ω₁^a`), from §7.3 at `A = L_{ω₁^a}[a]`,
-which is admissible in `a` by §3.4 and contains the code of `M`.
+which is admissible in `a` by §3.5 and contains the code of `M`.
 
 *Needs:* Tau Ceti `TauCeti.scottSentence`, `TauCeti.scottSentenceAt`,
 `TauCeti.realize_scottSentence_iff`, `TauCeti.selfStabilizationOrdinal`,
 `TauCeti.selfStabilizationOrdinal_le_internalScottRank`,
 `FirstOrder.Language.BoundedFormulaInf.iInfAlong`, `TauCeti.IndexCoding.ofEncodableWith`;
-§§1.4, 3.2, 3.4, 4.1, 7.1–7.3.
+§§1.4, 3.3, 3.5, 4.1, 7.1–7.3.
 
 **Checks.**
 
@@ -1160,7 +1170,7 @@ which is admissible in `a` by §3.4 and contains the code of `M`.
   Scott sentence of `M` mentions every `R_n`, since making `R_n` nonempty gives a structure not
   isomorphic to `M`, and each occurrence of `R_n` in a code records its arity as the number of
   argument pairs. The set of `n` with an occurrence of arity `1` is then `Δ₁` in the code, so a
-  code in `L_{ω₁ᶜᵏ}` would put `r` in `L_{ω₁ᶜᵏ}`, making it hyperarithmetic (§3.2).
+  code in `L_{ω₁ᶜᵏ}` would put `r` in `L_{ω₁ᶜᵏ}`, making it hyperarithmetic (§3.3).
 - Padding changes codes: a conjunction of `⊥` along a coding of `Unit` into `ℕ` has a code
   different from that of the constant `ℕ`-indexed conjunction of `⊥`. Proved in
   `Suggested.lean` (`code_iInfAlong_unit_ne`).
@@ -1173,7 +1183,7 @@ which is admissible in `a` by §3.4 and contains the code of `M`.
 
 ### Dependencies
 
-Layer 7 uses Layers 0–1, 4 and §§3.2, 3.4.
+Layer 7 uses Layers 0–1, 4 and §§3.3, 3.5.
 
 ## Scope and ownership
 
@@ -1265,7 +1275,7 @@ Outside this roadmap:
   (Barwise–Kreisel), §§9.4–9.5 (the effective Nadel bound and the Harrison order attaining it),
   §9.6 (comparison of rank conventions). Notations, `O^Y`, `H^Y_a` and `HYP(Y)` are stated there
   for an oracle; the supremum form of `ω₁^Y` and Kleene normal form relative to a real are targets
-  of §3.4 here.
+  of §3.1 here.
 - The prototype carries stand-ins `omega1CKRel`, `omega1CK`, `IsSigma11`, `IsDelta11` with these
   meanings; HigherRecursionTheory's declarations replace them.
 
@@ -1283,9 +1293,9 @@ Outside this roadmap:
 | §1.4 `Σ` recursion | Barwise §§I.6, V.3 |
 | §1.6 collapse and truncation | Barwise §§I.7, II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
 | §2.3 absoluteness of `L` | Barwise §II.6; Marks Ex. 5.4 |
-| §3.1 least admissible | Marks Lemma 5.2 (p. 44), Cor. 5.3, Thm 5.9, Exs. 5.7–5.8 (p. 45) |
-| §3.3 Spector–Gandy | Marks Thm 5.11 (p. 46) |
-| §3.4 relativization | Marker Def. 9.37 and footnote (p. 120) |
+| §3.2 least admissible | Marks Lemma 5.2 (p. 44), Cor. 5.3, Thm 5.9, Exs. 5.7–5.8 (p. 45) |
+| §3.4 Spector–Gandy | Marks Thm 5.11 (p. 46) |
+| §3.5 relativization | Marker Def. 9.37 and footnote (p. 120) |
 | §4.1 admissible languages | Barwise §III.1; Jensen Ch. 2 (p. 22), Cor. 8 (p. 24) |
 | §§4.3–4.4 calculus, Karp | Barwise §III.4 |
 | §4.5 internal calculus | Jensen Ch. 2 (pp. 19–22) |
