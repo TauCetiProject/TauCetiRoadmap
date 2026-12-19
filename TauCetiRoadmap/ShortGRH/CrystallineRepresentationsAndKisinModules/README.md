@@ -1402,16 +1402,11 @@ By the criterion at the start of this route, `H¹_f(K, T)` consists of the class
 of continuous cocycles, which is all of `H¹_f(G_K, T)`. The argument uses the topology of `B_dR`, none on `B_max` or
 `B_cris`, and the compactness of `T`.
 
-(f) `H¹(K, T) ⊗ ℚ_p = H¹(K, V)`, the kernel of `H¹(K, T) → H¹(K, V)` is the torsion of `H¹(K, T)`, and the torsion is
-the image of `H⁰(K, V/T)` (ArithmeticGaloisDuality §R02.1.3); so `H¹_f(K, T)` contains the torsion, is saturated
-(SelmerIwasawaCohomology §2.6), and has rank `dim H¹_f(K, V)`, every element of `H¹(K, V)` having a `p^k`-multiple in
-the image of `H¹(K, T)`. When `R` preserves `T`, every `r ∈ R` acts on `T`, on `V` and on `B_cris ⊗_{ℚ_p} V`
-commuting with `G_K`, so `H¹_f(K, V)`, the kernel of an `R`-linear map, and its inverse image `H¹_f(K, T)` are stable
-under `R`. `H¹(K, T)` is finitely generated: the groups `H⁰(K, T/p^nT)` and `H¹(K, T/p^nT)` are finite
-(ClassFieldTheory §5.1), so `H¹(K, T)` is the inverse limit of the finite groups `H¹(K, T/p^nT)`
-(ArithmeticGaloisDuality §R02.1.2), a profinite `ℤ_p`-module, and `H¹(K, T)/p` embeds in `H¹(K, T/pT)`
-(ArithmeticGaloisDuality §R02.1.3), so it is finite; a profinite `ℤ_p`-module with finite reduction modulo `p` is
-finitely generated. The cocycles: a map `c : G_K → T` with a primitive in `B_max ⊗ T` is a cocycle, `T → B_max ⊗ T`
+(f) Use ArithmeticGaloisDuality §R02.1.3 for the rationalisation of `H¹(K,T)` and the description of its
+torsion as the image of `H⁰(K,V/T)`. The lattice finiteness and rank are those of SelmerIwasawaCohomology §4.9,
+and the finite condition is saturated by §2.6 there. When `R` preserves `T`, each `r ∈ R` acts on `T`, on
+`V` and on `B_cris⊗_{ℚ_p}V` commuting with `G_K`, so the kernel defining `H¹_f(K,V)` and its inverse
+image `H¹_f(K,T)` are stable under `R`. The cocycles: a map `c : G_K → T` with a primitive in `B_max ⊗ T` is a cocycle, `T → B_max ⊗ T`
 being injective, and it is continuous, with class in `H¹_f(K, T)` ((e)); conversely a continuous cocycle of a class
 of `H¹_f(K, T)` has a primitive in `B_cris ⊗ T`, hence in `B_max ⊗ T`. The module `Z` of these cocycles contains the
 coboundaries, and `0 → B¹(G_K, T) → Z → H¹_f(K, T) → 0` is exact, `B¹(G_K, T)` being the coboundaries `g ↦ gx − x`,
@@ -1506,26 +1501,17 @@ PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_
 
 ### 4.2 The rank of the finite condition
 
-*Origin:* (a), (b) and (c): a consequence of the dimension formula of Bloch and Kato, *L-functions and Tamagawa numbers
-of motives* (1990), Corollary 3.8.4, as PadicHodgeRegulators §1.5 states it, and of the value of the Bloch–Kato
-condition on `ℚ_p` (SelmerIwasawaCohomology §4.9), read on a lattice through 4.1 (e), (f) and on a group over `G_p`
-through 3.5 (f), (g): here for a potentially crystalline `ℤ_p`-lattice over a group whose image in `G_p` is open of
-index `n`, with `D_dR/Fil⁰` counted by the negative Hodge–Tate jumps. (d): this roadmap's own formulation: the number
-of negative jumps against the Hodge filtration.
+*Origin:* (a) specializes the lattice rank and finite-quotient count of SelmerIwasawaCohomology §4.9 to the
+jumps of a potentially crystalline lattice. Clauses (b) and (c) use the same finite condition and its value
+on `ℚ_p` from §4.9. Clause (d) compares negative jumps with the Hodge filtration.
 
 *Proof route:* by 3.5 (g), `ρ = ρ'∘j` for a continuous representation `ρ'` of `G_K`, `K = K_Γ`, on `V = T ⊗ ℚ_p`,
 crystalline over a finite extension of `K`; inflation along `j` is an isomorphism from `H¹_f(K, T)` onto `H¹_f(Γ, T)`
-(4.1 (d)), `T^Γ = T^{G_K}`, and the jumps of `T` for `ρ` are those for `ρ'` (3.5 (f)); `n = [K : ℚ_p]`. In (a),
-`H¹_f(K, T)` is a finitely generated `ℤ_p`-module of rank `dim H¹_f(K, V)` (4.1 (f)), and `H¹_f(Γ, T)` is an
-`R`-submodule of `H¹(Γ, T)` (3.1), finitely generated over `R` as it is over `ℤ_p`; PadicHodgeRegulators §1.5 gives
-`dim H¹_f(K, V) = dim_{ℚ_p} D_dR(V)/Fil⁰ + dim H⁰(K, V)`, `V` being de Rham (3.4 (j)), with
-`dim_{ℚ_p} D_dR(V)/Fil⁰ = n·dim_K D_dR(V)/Fil⁰`, `dim_K D_dR(V)/Fil⁰` the number of negative jumps by (d), and
-`dim H⁰(K, V) = rk T^{G_K}`. For the order, put `M = H¹_f(K, T)`, `r = rk M` and `h = rk T^{G_K}`. By 4.1 (d),
-`H¹_f(K, T/p^mT) ≅ M/p^mM`. As `M` contains the torsion of `H¹(K, T)` (4.1 (f)), `#(M/p^mM) = p^{mr}·#H¹(K, T)[p^m]`;
-the long exact sequence of `0 → T → T → T/p^mT → 0`, the first map multiplication by `p^m` (ArithmeticGaloisDuality
-§R02.1.2), gives `0 → T^{G_K}/p^m → H⁰(K, T/p^mT) → H¹(K, T)[p^m] → 0`, and `T^{G_K}` is free of rank `h`, so
-`#H¹(K, T)[p^m] = p^{−mh}·#H⁰(K, T/p^mT)`. Hence `#H¹_f(K, T/p^mT) = p^{m(r − h)}·#H⁰(K, T/p^mT)`, and
-`r − h = n·#{u ∈ J : u < 0}`. In (b), if every jump is positive, `D_dR(V)/Fil⁰ = 0` by (d) and `H⁰(K, V) = 0`, a
+(4.1 (d)), `T^Γ = T^{G_K}`, and the jumps of `T` for `ρ` are those for `ρ'` (3.5 (f)); `n = [K : ℚ_p]`. For (a), use the lattice rank and finite-quotient count of
+SelmerIwasawaCohomology §4.9 for `V`, which is de Rham by 3.4 (j). By (d),
+`dim_{ℚ_p} D_dR(V)/Fil⁰ = n·#{u ∈ J : u < 0}` and `rk_{ℤ_p} T^{G_K} = rk_{ℤ_p} T^Γ`.
+The commuting `R`-action preserves the finite condition by 4.1 (f).
+In (b), if every jump is positive, `D_dR(V)/Fil⁰ = 0` by (d) and `H⁰(K, V) = 0`, a
 nonzero invariant vector giving the jump `0` (3.4 (h)); so `T^Γ = 0` and `H¹_f(K, V) = 0` (PadicHodgeRegulators §1.5),
 and `H¹_f(K, T)` is the kernel of `H¹(K, T) → H¹(K, V)`, the torsion of `H¹(K, T)` (ArithmeticGaloisDuality §R02.1.3),
 finite as `H¹(K, T)` is finitely generated (4.1 (f)); through inflation `H¹_f(Γ, T)` is finite, and it contains the
@@ -1565,15 +1551,11 @@ The subgroup in the last sentence of (c) is the kernel of the action on `T`, not
 reduction modulo `4` takes the value `2` at an element with `χ(g) = 5`, which acts trivially on `T/4T`.
 
 (d) Let `T` be a lattice in a continuous representation `V` of `G_K`. If `V` is potentially crystalline, the number of
-negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with multiplicity, is `dim_K D_dR(V)/Fil⁰`; so (a) is the
-formula `dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` of PadicHodgeRegulators §1.5 for this `V`, read
-on the lattice through 4.1 (f).
-
-SelmerIwasawaCohomology §4.9 defines `H¹_f(K, V)` through `B_cris` and the condition on a lattice `T` by inverse image,
-and states the same dimension formula for crystalline `V`.
+negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with multiplicity, is `dim_K D_dR(V)/Fil⁰`. Use this identification to express the dimension term in
+SelmerIwasawaCohomology §4.9 in the jump convention of (a).
 
 *Needs:* 1.2, 1.5, 1.6, 2.5, 3.1, 3.4, 3.5, 4.1; PadicHodgeRegulators §1.5 (Dimensions of the Bloch–Kato subspaces);
-SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`); ArithmeticGaloisDuality §R02.1.2,
+SelmerIwasawaCohomology §4.9 (lattice rank and propagated finite-quotient count); ArithmeticGaloisDuality §R02.1.2,
 §R02.1.3
 
 [ShortProof], `Lib/PadicHodge/BlochKato.lean` (`New.Period.crysCocycles.finrank_eq`, `New.Period.crysCocycles.fg`,
@@ -2527,9 +2509,8 @@ when `R` preserves `T`; `H¹_f(K, T)` contains the torsion of `H¹(K, T)`, `H¹(
 `rk_{ℤ_p} H¹_f(K, T) = dim_{ℚ_p} H¹_f(K, V)`.
 
 (c) If `V` is potentially crystalline, the number of negative jumps of `T` at the inclusion `ℤ_p ⊂ ℂ_p`, counted with
-multiplicity, is `dim_K D_dR(V)/Fil⁰`; so the rank formula 4.2 (a) for `T` is the formula
-`dim H¹_f(K, V) = [K : ℚ_p]·dim_K D_dR(V)/Fil⁰ + dim H⁰(K, V)` of PadicHodgeRegulators §1.5 for this `V`, read on
-the lattice through (b).
+multiplicity, is `dim_K D_dR(V)/Fil⁰`. The rank formula 4.2 (a) is the specialization of the lattice rank in
+SelmerIwasawaCohomology §4.9 via this identification.
 
 *Needs:* 4.1, 4.2; SelmerIwasawaCohomology §4.9 (The Bloch–Kato local condition on `T` and `W`);
 PadicHodgeRegulators §1.1 (The Bloch–Kato local conditions H¹_e, H¹_f, H¹_g), §1.5 (Dimensions of the Bloch–Kato
