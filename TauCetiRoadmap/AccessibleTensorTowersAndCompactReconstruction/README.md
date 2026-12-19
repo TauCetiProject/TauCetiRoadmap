@@ -42,54 +42,54 @@ coefficient directions. Reverse tensor products, duals and actions have
 explicit coherence maps. All matrix-corner indices and word degrees
 remain part of the definitions.
 
-TensorEndomorphismLocalizations owns the sufficient construction and
-positive-power FP trace theory. UniversalAbelianTensorFactorizations
-owns the free hull and Serre realization. GeometricBraidedFunctorsAndSemisimplicity
-owns general braid-image semisimplicity. SchurWeyl §8.4, OcneanuRigidity
-§9.2 and CategoricalOperatorAlgebras CA2c–CA2d supply the missing
-commutant bound, finite tensor-functor and analytic reconstruction
-interfaces in the same PR. This roadmap owns the complete consumer.
+Letters are fixed once: B_n is the braid group and PB_n the pure braid
+group; B_fin is the finite core of §5.3; T is the transparent retract
+of §3.2 and D_tr the transparent full subcategory of §5.1; Λ is the
+dual candidate of §4.3.
+
+TensorEndomorphismLocalizations owns the braid-image algebras A_n, the
+kernel/image form of a localization, positive-power generation, the
+sufficient construction and positive-power FP trace theory.
+BraidImageFiniteness owns the braid representations on tensor powers.
+UniversalAbelianTensorFactorizations owns the free hull and Serre
+realization. GeometricBraidedFunctorsAndSemisimplicity owns general
+braid-image semisimplicity, including semisimplicity of A_n.
+ModularSchurWeyl owns the place-permutation commutant and its rank.
+OcneanuRigidity §9.2 owns finiteness of tensor-functor classes and the
+central-coefficient vanishing; CategoricalOperatorAlgebras CA2c–CA2d
+own the analytic reconstruction interfaces. This roadmap owns the
+accessible algebras, the corners and words, the graded Serre
+realization and its finite core, the compact adjoints and the endpoints
+of Layer 7.
 
 The reconstructed integer-graded category D may have infinitely many
 simple classes or nonzero degrees. Its separately constructed degree-zero
-finite core B is where FP trace uniqueness is applied. Neither a
-faithful functor to M nor finite-dimensional Hom spaces proves B finite.
-
-### Supplier publication status
-
-This specification was checked against roadmap main
-15084650b35ddc2e12d94804032ddfcc1f7ac7a4. Its proposed suppliers are
-roadmap targets, not completed Lean implementations:
-
-| Supplier | Ownership and publication |
-| --- | --- |
-| TensorEndomorphismLocalizations | Sufficient construction and positive traces, [PR #6764](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6764) |
-| UniversalAbelianTensorFactorizations | Free hull and Serre tensor lifting, [PR #6766](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6766) |
-| GeometricBraidedFunctorsAndSemisimplicity | Pure/full braid semisimplicity, [PR #6773](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6773) |
-| InductionRestriction §5.4 | Finite-index and normal-subgroup transport, [PR #6769](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6769) |
-| WeaklyGroupTheoreticalBraidImages | Actual all-object finite images, [PR #6700](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6700) |
-| BasedRingsAndFusionGradings | Square dimensions and weak integrality, [PR #6418](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6418) |
-| SchurWeyl §8.4, OcneanuRigidity §9.2, CategoricalOperatorAlgebras CA2c–CA2d | New supplier sections in this PR |
-
-The source proof and the newly added analytic suppliers still require
-mathematical review. The matrix prototypes in `Suggested.lean` are
-admitted interface targets; they do not assert a formalized proof of
-the localization conjecture or compact reconstruction.
+finite core B_fin is where FP trace uniqueness is applied. Neither a
+faithful functor to M nor finite-dimensional Hom spaces proves B_fin
+finite.
 
 ## Layer 0: braid towers and actual trace data
 
 ### 0.1 Linear image algebras and tensor juxtaposition
 
-Construct the braid representations on tensor powers and the unital
-complex image algebras A_n inside M_n, with actual inclusion maps,
-unit degrees and coherent block juxtaposition. Prove injectivity of
-M_n⊗M_m→M_(n+m) by simple multiplicity-space decompositions and
-nonvanishing of tensor products. Give the localization/image-kernel
-equivalence and its Φ_n, including n=0. Prove compatibility with
-block braids and the two parenthesizations using the canonical tensor
+Take the braid representations on tensor powers, with their Artin
+relations and reparenthesisation transports, from BraidImageFiniteness
+§0.1, and the unital image algebras A_n inside M_n, the
+localization/image-kernel equivalence, its Φ_n for n≥1 and the
+juxtaposition compatibility of those maps, from
+TensorEndomorphismLocalizations §0.1.
+
+The targets here are the degree-zero conventions and the block
+comparisons the tower needs. Fix A₀=A₁=ℂ as the unit degrees of the
+tower, construct Φ₀ on the zero-degree algebra and prove it agrees with
+the juxtaposition unit. Prove injectivity of M_n⊗M_m→M_(n+m) by simple
+multiplicity-space decompositions and nonvanishing of tensor products.
+Construct the actual inclusion maps A_n⊆M_n and the coherent block
+juxtaposition of the tower, and prove compatibility with block braids
+and with the two parenthesizations using the canonical tensor
 constraints. Reducible Y is allowed; A₁ need not equal End(Y).
 
-*Needs:* TensorEndomorphismLocalizations §0.1;
+*Needs:* BraidImageFiniteness §0.1; TensorEndomorphismLocalizations §0.1;
 FiniteTensorAndExactModuleCategories §§0.1–0.2;
 Mathlib algebra images, tensor products and monoidal coherence.
 
@@ -100,10 +100,15 @@ z_(V,S) by the sum of all inclusion/retraction pairs. Prove independence,
 naturality, orthogonality and the identity sum. Define q_V by summing
 over all transparent S; identify it with z_(V,1) only for centre Vec,
 and with z_(V,1)+z_(V,f) for centre sVec. Give faithful multiplicity
-modules for M_n and prove positive-power generation, with bounded
-return shifts for every simple. Reuse the normalized FP trace on the
-actual End(Yⁿ) tower and its uniqueness among compatible normalized
-positive traces. Matrix traces on individual blocks are ordinary traces.
+modules for M_n. Take positive-power generation of ⟨Y⟩, the normalized
+FP trace on the End(Yⁿ) tower and its uniqueness among compatible
+normalized positive traces from TensorEndomorphismLocalizations §0.2,
+and prove here the bounded return shifts: for each simple S of M the
+set {n : Hom(S,Yⁿ)≠0} is nonempty and has bounded gaps, with a bound
+c(S) depending only on S. Matrix traces on individual blocks are
+ordinary traces.
+
+Source: [GRR] Lemma 2.5.
 
 *Needs:* §0.1; TensorEndomorphismLocalizations §0.2;
 FiniteTensorAndExactModuleCategories §0.5;
@@ -124,6 +129,8 @@ prove x∈E_n by composing its auxiliary idempotents. Derive faithful
 tensor cancellation. This construction and its closure laws require no
 localization or initial ribbon structure.
 
+Source: [GRR] Definition 4.1 and Proposition 4.2.
+
 *Needs:* §0.1; Mathlib subalgebras, idempotents and block permutations.
 
 ### 1.2 Unique ordinary-partial-trace extension
@@ -140,6 +147,8 @@ linearity, multiplication, unit, faithfulness and tensor compatibility.
 Give the same entrywise maps on finite matrix algebras over E_n.
 Do not divide by a categorical trace, which need not be positive.
 
+Source: [GRR] Proposition 4.3.
+
 *Needs:* §§0.1, 1.1; Mathlib ordinary matrix trace, Kronecker products
 and finite-dimensional rank of idempotents.
 
@@ -147,22 +156,33 @@ and finite-dimensional rank of idempotents.
 
 ### 2.1 Full braid blocks and exponential growth
 
-Apply the general geometric theorem to every pure-braid multiplicity
-module, then finite-index ascent to B_n and normal-subgroup restriction
-to the meridian groups. Prove A_n semisimple via a faithful direct sum
-of these modules, not by being a subalgebra of M_n. For b_n the largest
+Take semisimplicity of A_n, its faithful semisimple module and its
+matrix blocks with their central idempotents from
+GeometricBraidedFunctorsAndSemisimplicity §4.1, which obtains them from
+the pure-braid multiplicity modules by finite-index ascent, not from
+A_n being a subalgebra of M_n; restrict them to the meridian groups by
+InductionRestriction §5.4. For b_n the largest
 dimension of a simple A_n-module and d=FPdim(Y), prove
 lim b_n^(1/n)=d and lim(dim A_n)^(1/n)=d². The upper bounds are
 b_n²≤dim A_n≤Σ_S(dim V_(n,S))²≤d^(2n).
-For r_k=dim Hom(1,Y^k)>0, cable S_t on Hom(1,Y^k)^⊗t and
-use the actual SchurWeyl commutant polynomial to prove
+For r_k=dim Hom(1,Y^k)>0, cable S_t on Hom(1,Y^k)^⊗t. Take the
+place-permutation action on H^⊗t for an r-dimensional H, its
+orbit-indicator commutant basis and the resulting rank
+dim End_(S_t)(H^⊗t)=binomial(t+r²−1,r²−1) from ModularSchurWeyl
+Layer 0 and `TauCeti.SchurAlgebra.finrank`, rewritten by
+`Nat.multichoose_eq`. Prove here, for H^⊗t=⊕_j m_j U_j with pairwise
+inequivalent simple S_t-modules, that Σ_j m_j² equals that rank, and
+deduce max_j dim U_j ≥ r^t/binomial(t+r²−1,r²−1). At r=r_k this gives
 b_(kt)≥r_k^t/binomial(t+r_k²−1,r_k²−1).
-Prove bounded return shifts and the limsup r_n^(1/n)=d; pass from
-subsequences to the full limits using monotonicity of b_n.
+Use §0.2's bounded return shifts to prove the limsup r_n^(1/n)=d; pass
+from subsequences to the full limits using monotonicity of b_n.
+
+Source: [GRR] Lemma 4.4 and Proposition 4.5.
 
 *Needs:* §§0.1–0.2; GeometricBraidedFunctorsAndSemisimplicity §§0.1, 3.3, 4.1;
 InductionRestriction §5.4;
-SchurWeyl §8.4; Mathlib polynomial growth estimates.
+ModularSchurWeyl Layer 0; Tau Ceti `SchurAlgebra.finrank`;
+Mathlib polynomial growth estimates and `Nat.multichoose_eq`.
 
 ### 2.2 Meridian decay and one common central idempotent
 
@@ -179,6 +199,8 @@ inclusions. Cable the V strand to Y^k to obtain q_k⊗e∈A_(k+m)
 for every k, so q_k∈E_k with the same e. All contractions are open
 strand composites; no Kirby colour or pivotal trace is assumed.
 
+Source: [GRR] Lemmas 4.6–4.8, Theorem 4.10 and Theorem 1.4.
+
 *Needs:* §§0.2, 1.1, 2.1; Mathlib normal subgroup representation images
 and finite semisimple block idempotents.
 
@@ -193,6 +215,8 @@ localization are preserved. A faithful tensor functor does not identify
 the full End(Xⁿ) with End(Q(X)ⁿ). Prove the corresponding compact
 braid-algebra input transport, with actual multiplicity spaces and
 unitary-representation forms, before the analytic reconstruction.
+
+Source: [GRR] Proposition 2.2.
 
 *Needs:* §0.1; TensorGroupActionsAndEquivariantization §§1.1, 2.1–2.2, 3.2;
 TannakianCategories §4.4; BraidedFusionAndModularData §1.2;
@@ -212,6 +236,8 @@ juxtaposition. Build the faithful braided realization p↦im(p) in M,
 and compress q_n to every corner. Verify these hypotheses for H_n=E_n
 using §§1.1 and 2.2, independently of localization.
 
+Source: [GRR] Theorem 1.3 and §5.1.
+
 *Needs:* §§0.1, 1.1, 2.2; Mathlib additive Karoubi completion and matrices.
 
 ### 3.2 Transparent dual denominators and actual cups/caps
@@ -228,6 +254,8 @@ Construct independent permutations of the S* factors and T factors
 on every required tensor power. Treat signed super permutations and
 the possible zero parity dimension without replacing ordinary dimension
 by a superdimension denominator.
+
+Source: [GRR] Lemma 5.1.
 
 *Needs:* §§0.2, 3.1; TannakianCategories §4.4;
 Mathlib finite permutation algebras and factorial growth.
@@ -247,6 +275,8 @@ units and both braiding hexagons. Take the additive Karoubi envelope P
 and build its faithful braided realization extending P₊. Lift all q_V
 and the cups/caps of S, preserving every copy of a transparent simple.
 
+Source: [GRR] Lemma 5.3.
+
 *Needs:* §§3.1–3.2; Mathlib integer degrees and monoidal coherence.
 
 ## Layer 4: abelian reconstruction, local rank and rigidity
@@ -261,6 +291,8 @@ free hull and Serre kernel. Lift the natural transparent projector and
 prove generation by images of P under finite sums, kernels and
 cokernels. Construct the generating object L with F(L)=Y. This step
 does not yet give rigidity, finiteness or fullness of F.
+
+Source: [GRR] Proposition 5.5.
 
 *Needs:* §3.3; UniversalAbelianTensorFactorizations §§0.1–0.2, 1.1–1.2,
 2.1–2.2, 3.1–3.3; Mathlib finite direct sums.
@@ -280,15 +312,18 @@ short-exact-sequence and multiplicative tensor laws, and independence
 of presentation. Obtain ν:K₀(D)→ℚ with ν(1)=1 and
 ν(ι(p))=w^(−n)rank Θ_n(p). Do not call D a fusion category.
 
+Source: [GRR] Proposition 5.6.
+
 *Needs:* §§1.2, 3.3, 4.1; UniversalAbelianTensorFactorizations §§1.1, 2.1;
 Mathlib finite-dimensional rank and filtered presentation comparisons.
 
 ### 4.3 Rigidity by a constructed image, not an assumed dual
 
-Construct B=S*⊗Y^(k−1) in degree −1 and actual maps
-α:1→L⊗B, β:B⊗L→1 from the positive corner inclusions/retractions
+Construct Λ=S*⊗L^(k−1) in degree −1, with L the degree-one generator
+of §4.1, realized as S*⊗Y^(k−1), and actual maps
+α:1→L⊗Λ, β:Λ⊗L→1 from the positive corner inclusions/retractions
 and S cups/caps. Compute the two zigzag composites after realization.
-For the possibly nonidentity composite p on B, construct its image in
+For the possibly nonidentity composite p on Λ, construct its image in
 D, split its induced idempotent and prove it is the right dual of L,
 with the evaluation and coevaluation through that image. Produce the
 left dual using the given braiding. Prove closure of duals under finite
@@ -296,23 +331,27 @@ sums, retracts, kernels and cokernels using exactness and finite length
 under the faithful realization. Obtain rigidity of D and F with its
 actual dual comparisons. A free abelian tensor hull alone is insufficient.
 
+Source: [GRR] Proposition 5.8.
+
 *Needs:* §§3.2–3.3, 4.1; Mathlib images, exact rigid functors and idempotents.
 
 ## Layer 5: balanced objects and the finite core
 
 ### 5.1 Transparent internal Homs and coefficient enrichment
 
-In the Vec/sVec centre case let T⊆D be the full subcategory of
+In the Vec/sVec centre case let D_tr⊆D be the full subcategory of
 objects whose realization is transparent. Construct the right adjoint
 K(U)=im q_(F(U)) to its inclusion and internal Homs
 K_(V,U)=K(V⊗U*). Give the actual rigidity/enrichment adjunction,
 its evaluation, composition and tensor mates. Use the exact symmetric
-fiber functor F|T to construct the coefficient Hopf algebra, or Hopf
+fiber functor F|D_tr to construct the coefficient Hopf algebra, or Hopf
 superalgebra with parity, on realized word morphisms. Prove the
 finite-generation reduction by bounded word length in M, including
 dual coefficient spaces. Identify even coinvariants with F Hom_D(U,V)
 on the actual maps. Odd composition/interchange has the Koszul sign;
 it is not ordinary ungraded coaction.
+
+Source: [GRR] Lemma 6.3.
 
 *Needs:* §§0.2, 2.3, 4.1, 4.3; TannakianCategories §§1.2, 2.2, 4.4;
 FiniteTensorAndExactModuleCategories §3.1.
@@ -329,6 +368,8 @@ relevant fermion orbits; give the full balancing formula and its parity.
 Prove evaluation descends nontrivially to Z→1 and that F(Z) generates
 M_ad. For simple Y identify A with the unit by faithfulness and
 Z=L*⊗L. Existence of the nonzero map does not yet prove it splits.
+
+Source: [GRR] Lemma 6.1.
 
 *Needs:* §§4.3, 5.1; TensorMoritaAndCentres §0.1;
 Mathlib relative algebra tensor products and finite matrix units.
@@ -348,10 +389,12 @@ vanishing and Nat(f⊗id,id)=0 before the balancing calculation.
 Prove that characters/odd distributions detect the
 full coinvariant condition. Obtain
 F Hom_D(U,V)=Hom_M(F(U),F(V))^Γ and coherent equivariant structures.
-Embed the additive retract/tensor category B=⟨1,Z,Z*⟩ fully
-faithfully into (M_ad)^Γ. Prove B fusion, semisimplicity and finite
+Embed the additive retract/tensor category B_fin=⟨1,Z,Z*⟩ fully
+faithfully into (M_ad)^Γ. Prove B_fin fusion, semisimplicity and finite
 simple classes; the nonzero Z→1 now splits. Do not infer finiteness
 solely from F:D→M being faithful or dominant.
+
+Source: [GRR] Lemma 6.4 and Proposition 6.5.
 
 *Needs:* §§5.1–5.2; OcneanuRigidity §9.2;
 TensorGroupActionsAndEquivariantization §§0.1, 1.1;
@@ -359,7 +402,7 @@ TannakianCategories §§1.2, 4.4; Mathlib Hopf coefficient coalgebras.
 
 ### 5.4 Finite-core trace equality and numerical necessity
 
-On End_B(Zⁿ) build the normalized positive traces from ν and from
+On End_(B_fin)(Zⁿ) build the normalized positive traces from ν and from
 FPdim_M∘F, on the same finite simple decompositions. Prove their
 compatibility, then use positive-power trace uniqueness and a projector
 onto a unit summand of Z to deduce FPdim_M(F(Z))=ν(Z)∈ℚ.
@@ -369,6 +412,8 @@ integer and Galois absolute-value argument, not a numerical approximation.
 Prove weak integrality of M and then of C using
 FPdim(C)=|J|FPdim(M). This proof allows reducible generators and
 has no assumption A_n=M_n.
+
+Source: [GRR] Proposition 7.1 and Lemma 2.4.
 
 *Needs:* §§0.2, 2.3, 4.2, 5.2–5.3;
 BasedRingsAndFusionGradings §§3.1–3.3;
@@ -391,6 +436,8 @@ H_n by x↦x⊗p into the positive finite-dimensional corner.
 Transport its C*-norm and prove independence. Extend to the finite
 matrix corners and realize all original braids as unitary morphisms.
 
+Source: [GRR] Proposition 8.3.
+
 *Needs:* §§0.1, 1.1, 3.1; CategoricalOperatorAlgebras CA1a;
 Mathlib finite-dimensional C*-algebras and support projections.
 
@@ -406,6 +453,8 @@ dual of the generator as a positive image/retract using the open cup/cap
 composites. Give a rigid C*-tensor category U with faithful dominant
 braided realization F:U→M. Positive forms chosen independently on
 End(Yⁿ) do not establish these tensor and rectangular comparisons.
+
+Source: [GRR] Lemma 8.4 and Proposition 8.5.
 
 *Needs:* §§3.2–3.3, 4.3, 6.1; CategoricalOperatorAlgebras CA1a, CA2a.
 
@@ -424,6 +473,8 @@ rigidity. Take sums/retracts to obtain the full unitary realization of M
 with the original braiding. Return to C by coherent equivariantization;
 unitarize the action and every tensorator by the compact/finite-group
 comparison, rather than assume the original F is already full.
+
+Source: [GRR] Lemma 8.6 and Theorem 8.1.
 
 *Needs:* §§2.3, 6.2; CategoricalOperatorAlgebras CA2c, CA2d;
 TensorGroupActionsAndEquivariantization §§0.1, 1.1, 2.2;
@@ -444,6 +495,8 @@ the inverse-braid C*-algebra condition and apply §§6.1–6.3.
 Compactness is inside the invertible group, not merely bounded closure
 in all endomorphisms. Every degree is quantified.
 
+Source: [GRR] Lemma 8.2 and Corollary 8.10.
+
 *Needs:* §§0.2, 6.1–6.3;
 InductionRestriction §5.4;
 CategoricalOperatorAlgebras CA2a, CA2d;
@@ -462,6 +515,8 @@ same iff for unitary localization. State the actual W,R and all
 linear-kernel equations in the existence conclusion. No sufficient
 criterion for every reducible X is inferred from weak integrality.
 
+Source: [GRR] Theorems 1.1 and 1.2.
+
 *Needs:* §§1.2, 2.1–2.3, 3.1–3.3, 4.1–4.3, 5.1–5.4;
 TensorEndomorphismLocalizations §§3.1, 4.1;
 BasedRingsAndFusionGradings §§3.1–3.3.
@@ -477,15 +532,21 @@ prescribed nonunitary localization. For any nonzero X with a unitary
 localization prove unitarizability of its generated category, with
 actual coherent tensor equivalence and original braiding.
 
+Source: [GRR] Corollary 8.7.
+
 *Needs:* §§6.1–6.4, 7.1; TensorEndomorphismLocalizations §§3.1, 4.1;
 CategoricalOperatorAlgebras CA2d.
 
 ### 7.3 Property F and weakly group-theoretical unitarity
 
 If all braid representations of all objects have finite image,
-construct invariant forms and prove unitarizability by §6.4. Obtain the
-canonical positive pivotal structure and verify Li–Ruan's positivity
-on every nonzero object of C′∩C_ad before deriving weak integrality.
+construct invariant forms and prove unitarizability by §6.4, and obtain
+the canonical positive pivotal structure of PivotalSpherical §6.3.
+Derive weak integrality through §7.4: a finite subgroup is relatively
+compact, and by §7.4 property F for C gives relatively compact braid
+images in every scalar conjugate C^σ, which is that section's
+hypothesis. Do not route this through a positivity criterion that no
+target of this roadmap states.
 For a weakly group-theoretical fusion category without a braiding,
 apply the existing finite-image theorem to its Drinfeld centre,
 unitarize that centre, and transport unitarity through the actual
@@ -494,15 +555,21 @@ Restrict from C⊠C^rev to C. Preserve the distinction between existence
 of a unitary model and complete unitarity/uniqueness. Weak integrality
 implying property F remains a conjecture, not an admitted theorem.
 
-*Needs:* §6.4; WeaklyGroupTheoreticalBraidImages §§2.1–2.2;
+Source: [GRR] Corollaries 8.8 and 8.9.
+
+*Needs:* §§6.4, 7.4; WeaklyGroupTheoreticalBraidImages §§2.1–2.2;
 CategoricalOperatorAlgebras CA2a, CA2d;
 TensorMoritaAndCentres §§1.1, 2.2, 3.1;
-PivotalSpherical §§6.2, 10.1; Mathlib finite-group averaging.
+PivotalSpherical §6.3; Mathlib finite-group averaging.
 
 ### 7.4 Galois-compact weak integrality with all conjugates
 
 Construct finite coefficient models and scalar-conjugate braided
-categories. If every conjugate C^σ has relatively compact braid
+categories. Prove that scalar conjugation carries the braid image of
+every object of C in every degree onto the braid image of the
+corresponding object of C^σ, so that a finite image stays finite and
+property F for C gives relatively compact braid images in every C^σ.
+If every conjugate C^σ has relatively compact braid
 images in every degree, prove all C^σ unitarizable and hence
 pseudo-unitary. Compare σ(dim C)=dim C^σ=FPdim C using the
 same fusion rules and conjugated squared norms. Deduce that dim C
@@ -511,7 +578,9 @@ integer and an integer; conclude weak integrality. Compact images
 for one chosen complex embedding alone do not imply this all-conjugate
 hypothesis or braid-image finiteness.
 
-*Needs:* §6.4; PivotalSpherical §§6.1–6.2;
+Source: [GRR] Remark 8.11.
+
+*Needs:* §6.4; PivotalSpherical §§6.1–6.3;
 Mathlib scalar extension, algebraic integers and field automorphisms.
 
 ## Checks
@@ -524,8 +593,13 @@ Mathlib scalar extension, algebraic integers and field automorphisms.
   The general-object theorem retains that difference.
 - Ordinary rank of a nonzero matrix idempotent is positive even when
   it is not self-adjoint; a categorical or super trace can vanish.
-- For r=1 the Schur commutant polynomial is 1; for r=2,t=2 it is
-  binomial(5,3)=10, with tensor decomposition multiplicities 3 and 1.
+- The commutant rank of §2.1 at r=1 is binomial(t,0)=1 for every t.
+  At r=2, t=2 it is binomial(5,3)=10, matching 3²+1² for the
+  S₂-multiplicities 3 and 1 of H^⊗2=Sym²⊕Λ². At r=2, t=3 it is
+  binomial(6,3)=20, matching 4²+2² for the multiplicities 4 and 2 of
+  the trivial and standard S₃-modules; there the image of ℂ[S₃] has
+  dimension 1+4=5, which is not its commutant, and
+  max_j dim U_j=2≥2³/20.
 - Repeated constituents of Y are counted once after balancing, and
   the super case uses free fermion orbits rather than duplicated labels.
 - D can have infinitely many degrees; the finite Γ-equivariant core
@@ -538,14 +612,9 @@ Mathlib scalar extension, algebraic integers and field automorphisms.
 
 ## References
 
-- Galindo–Rowell–Ruan,
+- [GRR] Galindo, Rowell, Ruan,
   [*A proof of the localization conjecture for braided fusion categories*](https://arxiv.org/abs/2611.27972v2),
-  `prop:tower`, `prop:trace`,
-  `prop:growth`, `thm:accessible-center`, `thm:reconstruction`,
-  `prop:general-relative-abelian`, `prop:general-rational-dimension`,
-  `prop:general-rigidity`, `lem:balanced`, `prop:finite-core`,
-  `prop:trace-equality`, `thm:compact`, `cor:compact-images`,
-  `cor:local-unitary`, `cor:compact-F` and `cor:compact-wgt`.
+  version 2. Each section above carries its locator in that version.
 - Godfard, arXiv:2507.06318v2, Theorem 1.1; Rowell–Wang,
   *Localization of unitary braid group representations*, Theorem 4.5.
 - Terenzi, arXiv:2401.13583, exact abelian factorization and multilinear
@@ -557,6 +626,5 @@ Mathlib scalar extension, algebraic integers and field automorphisms.
 - Galindo, *On braided and ribbon unitary fusion categories*, Theorem 3.2;
   Carpi–Gaudio–Giorgetti–Hillier, Corollary 3.8;
   Galindo–Hong–Rowell, Theorems 5.3 and 5.20.
-- Li–Ruan, arXiv:2611.06505, Theorem 1.1 with its positive pivotal
-  hypothesis; Green–Nikshych, finite-image theorem for weakly
-  group-theoretical braided fusion categories, Theorem 7.2.
+- Green–Nikshych, finite-image theorem for weakly group-theoretical
+  braided fusion categories, Theorem 7.2.
