@@ -1302,20 +1302,31 @@ Mathlib `dualTensorHomEquiv`, `PiTensorProduct.dualDistribEquiv`, `PiTensorProdu
 
 For this subsection and §§9.5–9.9, coefficients are `ℂ`.
 
-Define `harmonicTensors n q ⊆ V^(⊗q)` as the common kernel of the cup-caps `TauCeti.orthogonalCupCapAt ℂ n q a b`
-over `a ≠ b` (the cup is injective for `n ≥ 1`, so this is the common kernel of the contractions;
-for `q ≤ 1` it is all of `V^(⊗q)`), and in the symplectic case the common kernel of the
-alternating contractions of §9.2. Prove `harmonicTensors_orthAction_mem` and
-`harmonicTensors_permTensorAction_mem`. For `λ ⊢ q` and a λ-tableau `t` define
-`orthShapeSpace n λ t = range(c_t) ⊓ harmonicTensors n q`, with `c_t` acting through
-`TauCeti.permTensorAction ℂ n q` and `TauCeti.YoungTableau.youngSymmetrizerOver ℂ t`, and the
-admissibility `OrthAdmissible n λ`, `λᵗ₁ + λᵗ₂ ≤ n` (first two column lengths). Prove
-`orthShapeSpace_orthAction_mem`, independence of `t` up to `O_n`-isomorphism, `orthShapeSpace_ne_bot_iff`
-(`E_λ ≠ 0 ↔ λᵗ₁ + λᵗ₂ ≤ n`), `orthShapeSpace_irreducible` (every `O_n`-stable subspace of an
-admissible `E_λ` is `0` or `E_λ`), pairwise inequivalence of the admissible `E_λ`, and
-`harmonicTensors_decomposition`: `H^q ≅ ⊕_(λ ⊢ q admissible) E_λ ⊗ S^λ_ℂ` as `O_n × S_q`-modules,
-the `O_n`-action on `H^q` and `E_λ` the restriction of `orthAction ℂ n q` and the `S_q`-action on `H^q` the
-restriction of the permutation action, for any choice of tableaux. The orthogonal theorem is for
+The harmonic tensors `H^q ⊆ V^(⊗q)`, the common kernel of the cup-caps
+`TauCeti.orthogonalCupCapAt ℂ n q a b` over `a ≠ b` (the cup is injective for `n ≥ 1`, so this is
+the common kernel of the contractions; for `q ≤ 1` it is all of `V^(⊗q)`), are Tau Ceti's
+`TauCeti.harmonicTensors ℂ n q`, stable under `O_n` and under the permutation action of `S_q`; the
+`O_n`-subrepresentation `TauCeti.harmonicTensorsSubrep ℂ n q` is the carrier of `H^q` here and in
+§9.5. In the symplectic case `H^q` is the common kernel of the alternating contractions of §9.2,
+Tau Ceti's `TauCeti.symplecticHarmonicTensors`.
+*In Tau Ceti:* `TauCeti.harmonicTensors`, `TauCeti.harmonicTensorsSubrep`, `TauCeti.tensorPower_mem_harmonicTensors`, `TauCeti.permTensorAction_mem_harmonicTensors`.
+
+For `λ ⊢ q`, read as the diagram `μ = YoungDiagram.ofPartition λ`, and a μ-tableau `t`, the shape
+space `E_λ = range(c_t) ⊓ H^q`, with `c_t = TauCeti.YoungTableau.youngSymmetrizerOver ℂ t` acting
+through `TauCeti.permTensorAction ℂ n q`, is an `O_n`-subrepresentation of `V^(⊗q)`, independent
+of `t` up to `O_n`-isomorphism, and the admissibility `λᵗ₁ + λᵗ₂ ≤ n` (first two column lengths)
+is a predicate on `μ`.
+*In Tau Ceti:* `TauCeti.YoungTableau.orthShapeSpace`, `TauCeti.YoungTableau.orthShapeRep`, `TauCeti.YoungTableau.orthShapeRepEquiv`, `TauCeti.OrthAdmissible`.
+
+Prove `orthShapeSpace_ne_bot_iff` (`E_λ ≠ 0 ↔ λᵗ₁ + λᵗ₂ ≤ n`; Tau Ceti has the one-column and
+one-row cases `TauCeti.YoungTableau.orthShapeSpace_eq_bot_iff_of_rowLen_le_one` and
+`TauCeti.YoungTableau.orthShapeSpace_eq_bot_iff_of_colLen_le_one`), `orthShapeSpace_irreducible`
+(every `O_n`-subrepresentation of an admissible `E_λ` is `0` or `E_λ`), pairwise inequivalence of
+the admissible `E_λ`, and `harmonicTensors_decomposition`: `H^q ≅ ⊕_(λ ⊢ q admissible) E_λ ⊗ S^λ_ℂ`
+as `O_n × S_q`-modules, the `O_n`-action on `H^q` that of `TauCeti.harmonicTensorsSubrep ℂ n q`
+and on `E_λ` that of `TauCeti.YoungTableau.orthShapeRep`, and the `S_q`-action on `H^q` the
+restriction of the permutation action, for any choice of tableaux. These three are stated on Tau
+Ceti's carriers. The orthogonal theorem is for
 the full disconnected `O_n` with its determinant twists. In the symplectic case the admissible
 shapes are those with `ℓ(λ) = λᵗ₁ ≤ l`, a different condition, and all permutations in the shape
 construction act by the ordinary unsigned permutation action. Each `E_λ` is built in degree
@@ -1324,14 +1335,12 @@ construction act by the ordinary unsigned permutation action. Each `E_λ` is bui
 degree (Goodman–Wallach, §10.2.1; symplectic §10.2.3, p. 440; odd orthogonal
 §10.2.4, p. 442; even orthogonal §10.2.5, p. 446; the zero-dimensional boundary above is direct;
 Weyl, *The Classical Groups*, V.7). *Needs:*
-§§9.2–9.3; Tau Ceti `TauCeti.orthogonalCupCapAt`, `TauCeti.permTensorAction`,
-`TauCeti.YoungTableau.youngSymmetrizerOver`, `TauCeti.spechtModuleℂ`, `YoungDiagram.ofPartition`;
-Mathlib `Submodule`, `LinearMap.restrict`, `DirectSum.lmap`; ReductiveGroups Layer 6 (complete
-reducibility behind the decomposition).
+§§9.2–9.3; Tau Ceti `TauCeti.harmonicTensorsSubrep`, `TauCeti.permTensorAction_mem_harmonicTensors`,
+`TauCeti.YoungTableau.orthShapeSpace`, `TauCeti.YoungTableau.orthShapeRep`,
+`TauCeti.OrthAdmissible`, `TauCeti.permTensorAction`, `TauCeti.spechtModuleℂ`,
+`YoungDiagram.ofPartition`; Mathlib `Subrepresentation`, `LinearMap.restrict`, `DirectSum.lmap`;
+ReductiveGroups Layer 6 (complete reducibility behind the decomposition).
 
-- `harmonicTensors`, `orthShapeSpace`, `OrthAdmissible`: the definitions above.
-- `harmonicTensors_orthAction_mem`, `harmonicTensors_permTensorAction_mem`,
-  `orthShapeSpace_orthAction_mem`: stability under the two actions.
 - `orthShapeSpace_ne_bot_iff`, `orthShapeSpace_irreducible`, `harmonicTensors_decomposition`.
 
 **Checks.**
@@ -1362,7 +1371,8 @@ the diagrams with at least `j` bottom caps, `propagatingNumber(D) + 2j ≤ k`, a
 For the geometric action `ρ` put `F_j = span{ρ(b) v : b ∈ I_j}` and `gr_j = F_j / F_(j+1)`; these
 are group- and Brauer-stable, `F_0 = T^k`, and `I_(j+1)` annihilates `gr_j`. In the orthogonal case
 `F_j` is Tau Ceti's `TauCeti.orthogonalTraceFiltration`, with `F_1` the span of the cup images
-(`TauCeti.orthogonalTraceFiltration_one`) and `T^q / F_1 ≅ H^q` over a star-ordered field
+(`TauCeti.orthogonalTraceFiltration_one`) and `T^q / F_1 ≅ H^q` over a star-ordered field, onto
+the carrier `TauCeti.harmonicTensorsSubrep` of §9.4
 (`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors`). In the symplectic case Tau
 Ceti has the harmonic tensors `TauCeti.symplecticHarmonicTensors`, the sum
 `TauCeti.symplecticTraceTensors` of the images of the cup-caps `TauCeti.symplecticCupCapAt` on
@@ -2553,7 +2563,7 @@ with its parity and composition bounds, `TauCeti.BrauerDiagram.relabel`, `TauCet
 
 Layer 9, the Brauer algebra and its actions (`Algebra/BrauerAlgebra/{Basic,Generation,TwoStrands,DiagramIdeal,Discriminant}.lean`,
 `Combinatorics/Brauer/{Relations,WeightedAssociativity}.lean`,
-`RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/{Action,Equivariance,Faithful,InvariantTensor,Filtration,Commutant}.lean`,
+`RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/{Action,Equivariance,Faithful,InvariantTensor,Filtration,Commutant,Harmonic,ShapeSpace}.lean`,
 `RepresentationTheory/ClassicalGroups/BrauerGenerators/Symplectic/{Action,Crossing,Equivariance,Harmonic,TensorPower,TraceSplitting}.lean`):
 `TauCeti.BrauerAlgebra R δ k` over a commutative semiring with `TauCeti.BrauerAlgebra.of_mul_of`,
 `one_def`, `basis`, `finrank_eq_doubleFactorial`, `lift`, `ofPerm` with `ofPerm_injective`, the
@@ -2579,7 +2589,13 @@ diagram identities `TauCeti.composeDiagram_capCup_capCup_comm`,
 `TauCeti.range_brauerActionOrth_eq_centralizer_iff`, the two-strand commutant
 `TauCeti.range_brauerActionOrth_two_eq_centralizer`, and the trace filtration
 `TauCeti.orthogonalTraceFiltration` with `TauCeti.orthogonalTraceFiltration_one` and
-`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors`; the symplectic action
+`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors`; the harmonic tensors
+`TauCeti.harmonicTensors` and `TauCeti.harmonicTensorsSubrep` with
+`TauCeti.tensorPower_mem_harmonicTensors` and `TauCeti.permTensorAction_mem_harmonicTensors`; the
+orthogonal shape spaces `TauCeti.YoungTableau.orthShapeSpace` with `orthShapeRep`,
+`orthShapeRepEquiv`, `orthShapeSpace_eq_bot_iff_of_rowLen_le_one` and
+`orthShapeSpace_eq_bot_iff_of_colLen_le_one` (in the namespace `TauCeti.YoungTableau`) and the
+admissibility `TauCeti.OrthAdmissible`; the symplectic action
 `TauCeti.brauerActionSymp` with `TauCeti.brauerActionSymp_of_permToBrauer`,
 `TauCeti.brauerActionSymp_of_capCup`, `TauCeti.brauerActionSymp_two_of_permToBrauer_swap`,
 `TauCeti.brauerActionSymp_two_of_capCup`, `TauCeti.range_brauerActionSymp_eq_adjoin`,

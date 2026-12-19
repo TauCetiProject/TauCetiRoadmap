@@ -17,6 +17,7 @@ import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.
 import TauCeti.Algebra.BrauerAlgebra.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Action
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Action
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.ShapeSpace
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra
 import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
 
@@ -40,9 +41,9 @@ generation of the image of the orthogonal Brauer action by the permutations and 
 the orthogonal first fundamental theorem over infinite fields of characteristic different from
 two and the complex reverse centralizer, the symplectic first fundamental theorem over infinite
 fields, the semisimplicity of `B_k(δ)` for integers `|δ| ≥ 2k − 2` and the nonsemisimplicity of
-`B₃(−2)`, the harmonic
-tensors and the orthogonal shape spaces `E_λ` with their nonvanishing criterion, irreducibility and
-the harmonic decomposition (Layer 9); the multilinear trace functions as traces of permutations,
+`B₃(−2)`, the nonvanishing
+criterion and irreducibility of Tau Ceti's orthogonal shape spaces `E_λ` and the decomposition of
+Tau Ceti's harmonic tensors (Layer 9); the multilinear trace functions as traces of permutations,
 the kernel of `K[S_N] → End((Kⁿ)^{⊗N})`, the vanishing of equivariant maps between different
 tensor powers, the first and second fundamental theorems for tuples of matrices in characteristic
 zero, the equality of the `SL_n` and `GL_n` invariants, the trace generation of the invariants of
@@ -76,8 +77,11 @@ Not statable at the pins, and therefore not stated: the compatibility of RSK wit
 §§7.2 and 7.11 (the pins have the transpose `TauCeti.StandardYoungTableau.transpose` but no
 evacuation of tableaux). The Brauer algebra `TauCeti.BrauerAlgebra`, its loop rule, generation,
 diagram ideals, discriminant and generic semisimplicity, its orthogonal and symplectic actions
-`TauCeti.brauerActionOrth` and `TauCeti.brauerActionSymp`, the orthogonal invariant-tensor bridge
-and the orthogonal trace filtration are not restated: the pinned Tau Ceti defines and proves them.
+`TauCeti.brauerActionOrth` and `TauCeti.brauerActionSymp`, the orthogonal invariant-tensor bridge,
+the orthogonal trace filtration, the harmonic tensors (`TauCeti.harmonicTensors`,
+`TauCeti.harmonicTensorsSubrep`) with their stability under both actions, the orthogonal shape
+spaces `TauCeti.YoungTableau.orthShapeSpace` and the admissibility `TauCeti.OrthAdmissible` are not
+restated: the pinned Tau Ceti defines and proves them.
 The cell modules, cup expansions and multiplicity spaces of §§9.6–9.7, Rui's criterion and the
 symplectic harmonic classification `ℓ(λ) ≤ l` are specified in the README and not prototyped here.
 Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
@@ -394,86 +398,51 @@ theorem brauerAlgebra_isSemisimpleRing_of_two_mul_sub_two_le_natAbs (k : ℕ) (�
 theorem not_isSemisimpleRing_brauerAlgebra_three_neg_two :
     ¬ IsSemisimpleRing (TauCeti.BrauerAlgebra ℂ (-2 : ℂ) 3) := sorry
 
-/-- **The harmonic (traceless) tensors** `H^k ⊆ V^{⊗k}`: the common kernel of the contractions of two
-distinct slots against the dot product. The cup is injective for `n ≥ 1`, so the kernel of the
-cup-cap `e_{ab}` is the kernel of the contraction at `(a, b)`; for `n = 0` every positive tensor power is zero, while the empty tensor power is `ℂ`.
-For `k ≤ 1` the intersection is empty and `H^k = V^{⊗k}`. -/
-noncomputable def harmonicTensors (n k : ℕ) : Submodule ℂ (⨂[ℂ] (_ : Fin k), (Fin n → ℂ)) :=
-  ⨅ (a : Fin k) (b : Fin k) (_ : a ≠ b), LinearMap.ker (TauCeti.orthogonalCupCapAt ℂ n k a b)
+/-- **Nonvanishing of `E_λ`**: Tau Ceti's orthogonal shape space of a `μ`-tableau is nonzero
+exactly when `μ` is admissible, `λᵗ₁ + λᵗ₂ ≤ n` (Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446;
+dimension zero is direct). Tau Ceti proves the one-row and one-column cases. -/
+theorem orthShapeSpace_ne_bot_iff (n : ℕ) {μ : YoungDiagram} (t : TauCeti.YoungTableau μ) :
+    TauCeti.YoungTableau.orthShapeSpace ℂ n t ≠ ⊥ ↔ TauCeti.OrthAdmissible n μ := sorry
 
-/-- The harmonic tensors are stable under `O_n`. -/
-theorem harmonicTensors_orthAction_mem (n k : ℕ) (g : Matrix.orthogonalGroup (Fin n) ℂ)
-    {v : ⨂[ℂ] (_ : Fin k), (Fin n → ℂ)} (hv : v ∈ harmonicTensors n k) :
-    orthAction ℂ n k g v ∈ harmonicTensors n k := sorry
-
-/-- The harmonic tensors are stable under the permutation action of `S_k`. -/
-theorem harmonicTensors_permTensorAction_mem (n k : ℕ) (σ : Equiv.Perm (Fin k))
-    {v : ⨂[ℂ] (_ : Fin k), (Fin n → ℂ)} (hv : v ∈ harmonicTensors n k) :
-    TauCeti.permTensorAction ℂ n k σ v ∈ harmonicTensors n k := sorry
-
-/-- **The orthogonal shape space** `E_λ ⊆ V^{⊗|λ|}` of a partition `λ` and a `λ`-tableau `t`: the
-image of the Young symmetrizer `c_t` acting through the permutation action, intersected with the
-harmonic tensors (Goodman–Wallach, §10.2.1). Another tableau gives an `O_n`-isomorphic space. -/
-noncomputable def orthShapeSpace (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
-    Submodule ℂ (⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)) :=
-  LinearMap.range ((TauCeti.permTensorAction ℂ n (YoungDiagram.ofPartition lam).card).asAlgebraHom
-      (TauCeti.YoungTableau.youngSymmetrizerOver ℂ t)) ⊓
-    harmonicTensors n (YoungDiagram.ofPartition lam).card
-
-/-- **The orthogonal admissibility condition**: the first two columns of `λ` together have at most
-`n` cells, `λᵗ₁ + λᵗ₂ ≤ n`. -/
-def OrthAdmissible {q : ℕ} (n : ℕ) (lam : q.Partition) : Prop :=
-  (YoungDiagram.ofPartition lam).colLen 0 + (YoungDiagram.ofPartition lam).colLen 1 ≤ n
-
-/-- The shape space is stable under `O_n`. -/
-theorem orthShapeSpace_orthAction_mem (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) (g : Matrix.orthogonalGroup (Fin n) ℂ)
-    {v : ⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)}
-    (hv : v ∈ orthShapeSpace n lam t) :
-    orthAction ℂ n (YoungDiagram.ofPartition lam).card g v ∈ orthShapeSpace n lam t := sorry
-
-/-- **Nonvanishing of `E_λ`**: the shape space is nonzero exactly when `λᵗ₁ + λᵗ₂ ≤ n`
-(Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
-theorem orthShapeSpace_ne_bot_iff (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
-    orthShapeSpace n lam t ≠ ⊥ ↔ OrthAdmissible n lam := sorry
-
-/-- **Irreducibility of `E_λ`** for admissible `λ`: every `O_n`-stable subspace of `E_λ` is `0` or
-`E_λ` (Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
-theorem orthShapeSpace_irreducible (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) (hlam : OrthAdmissible n lam)
-    (W : Submodule ℂ (⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)))
-    (hW : ∀ g : Matrix.orthogonalGroup (Fin n) ℂ, W.map (orthAction ℂ n (YoungDiagram.ofPartition lam).card g) ≤ W)
-    (hWE : W ≤ orthShapeSpace n lam t) :
-    W = ⊥ ∨ W = orthShapeSpace n lam t := sorry
+/-- **Irreducibility of `E_λ`** for admissible `μ`: every subrepresentation of `O_n` on
+`V^{⊗|μ|}` contained in Tau Ceti's shape space `E_t` is `0` or `E_t` (Goodman–Wallach,
+§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
+theorem orthShapeSpace_irreducible (n : ℕ) {μ : YoungDiagram} (t : TauCeti.YoungTableau μ)
+    (hμ : TauCeti.OrthAdmissible n μ)
+    (W : Subrepresentation ((TauCeti.stdOrthogonalRep ℂ n).tensorPower μ.card))
+    (hWE : W ≤ TauCeti.YoungTableau.orthShapeSpace ℂ n t) :
+    W = ⊥ ∨ W = TauCeti.YoungTableau.orthShapeSpace ℂ n t := sorry
 
 /-- **The harmonic decomposition** `H^q ≅ ⊕_{λ ⊢ q admissible} E_λ ⊗ S^λ` as an
 `O_n × S_q`-representation, for any choice of a `λ`-tableau for each `λ` (Goodman–Wallach,
-§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). The `O_n`-action on `E_λ` and on `H^q` is the restriction of `orthAction`
-(stable by `orthShapeSpace_orthAction_mem` and `harmonicTensors_orthAction_mem`), the `S_q`-action on
-`H^q` the restriction of the permutation action, and on `S^λ` the complex Specht action. -/
+§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). `H^q` is Tau Ceti's
+`TauCeti.harmonicTensorsSubrep`, the carrier of the trace-filtration quotient
+`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors` of §9.5, with its `O_n`-action;
+`E_λ` is Tau Ceti's shape space with `TauCeti.YoungTableau.orthShapeRep`. The `S_q`-action on
+`H^q` is the restriction of the permutation action (stable by
+`TauCeti.permTensorAction_mem_harmonicTensors`), and on `S^λ` the complex Specht action. -/
 theorem harmonicTensors_decomposition (n q : ℕ)
     (t : ∀ lam : q.Partition, TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
-    ∃ e : harmonicTensors n q ≃ₗ[ℂ]
-        DirectSum {lam : q.Partition // OrthAdmissible n lam}
-          (fun lam => TensorProduct ℂ (orthShapeSpace n lam.1 (t lam.1)) (TauCeti.spechtModuleℂ lam.1)),
+    ∃ e : (TauCeti.harmonicTensorsSubrep ℂ n q).toSubmodule ≃ₗ[ℂ]
+        DirectSum {lam : q.Partition // TauCeti.OrthAdmissible n (YoungDiagram.ofPartition lam)}
+          (fun lam => TensorProduct ℂ
+            (TauCeti.YoungTableau.orthShapeSpace ℂ n (t lam.1)).toSubmodule
+            (TauCeti.spechtModuleℂ lam.1)),
       (∀ g : Matrix.orthogonalGroup (Fin n) ℂ,
-        e.toLinearMap ∘ₗ
-            (orthAction ℂ n q g).restrict (fun _ hv => harmonicTensors_orthAction_mem n q g hv)
+        e.toLinearMap ∘ₗ (TauCeti.harmonicTensorsSubrep ℂ n q).toRepresentation g
           = DirectSum.lmap
-              (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
-                TensorProduct.map
-                  ((orthAction ℂ n (YoungDiagram.ofPartition lam.1).card g).restrict
-                    (fun _ hv => orthShapeSpace_orthAction_mem n lam.1 (t lam.1) g hv))
+              (fun lam : {lam : q.Partition //
+                  TauCeti.OrthAdmissible n (YoungDiagram.ofPartition lam)} =>
+                TensorProduct.map (TauCeti.YoungTableau.orthShapeRep ℂ n (t lam.1) g)
                   LinearMap.id)
             ∘ₗ e.toLinearMap) ∧
       ∀ σ : Equiv.Perm (Fin q),
         e.toLinearMap ∘ₗ
             (TauCeti.permTensorAction ℂ n q σ).restrict
-              (fun _ hv => harmonicTensors_permTensorAction_mem n q σ hv)
+              (fun _ hv => TauCeti.permTensorAction_mem_harmonicTensors σ hv)
           = DirectSum.lmap
-              (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
+              (fun lam : {lam : q.Partition //
+                  TauCeti.OrthAdmissible n (YoungDiagram.ofPartition lam)} =>
                 TensorProduct.map LinearMap.id ((TauCeti.spechtModuleℂ lam.1).ρ σ))
             ∘ₗ e.toLinearMap := sorry
 
