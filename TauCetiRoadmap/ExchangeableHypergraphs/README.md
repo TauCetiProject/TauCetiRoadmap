@@ -770,8 +770,8 @@ Tau Ceti owns:
 The following are outside this roadmap:
 
 - the equivalence of codings, that is, when two codings have the same law (Kallenberg §7.6);
-- arrays indexed by injective tuples, and representation theorems for relational signatures
-  with several symbols or repeated entries;
+- arrays indexed by injective tuples (Kallenberg, Theorem 7.22), and representation theorems for
+  relational signatures with several symbols or repeated entries;
 - separately exchangeable arrays in dimension above two (Kallenberg, Corollary 7.23);
 - the representation of contractable arrays by codings that need not be symmetric (Kallenberg,
   Theorem 7.15, beyond its exchangeable case). The ordered coding of §0.2 marks the boundary;
@@ -838,7 +838,8 @@ The following are outside this roadmap:
 | §2.3 relative independence | Austin 2008, Proposition 3.12, p. 107 |
 | §2.4 rank reduction | Austin 2008, Proposition 3.13, p. 108; Lemma 4.2, p. 127 |
 | §3.1 graded representation | Austin 2008, Theorem 3.10, p. 106, and its proof, pp. 108–109 |
-| §3.2 `k`-set representation | Kallenberg 2005, Thms 7.15, 7.22; Austin 2008, Thm 2.9, p. 93 |
+| §3.2 `k`-set representation | Kallenberg 2005, Theorem 7.15, p. 318, last sentence |
+| §3.2 in kernel form | Austin 2008, Theorem 2.9, p. 93 |
 | §§4.1–4.3 dissociation | Derived; Tau Ceti's two-dimensional proofs |
 | §§5.2–5.3 hypergraphons, graphs | Derived; Diaconis–Janson 2008, Theorem 5.3 |
 
