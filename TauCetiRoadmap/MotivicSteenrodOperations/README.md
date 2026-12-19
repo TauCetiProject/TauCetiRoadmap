@@ -1701,15 +1701,30 @@ although HW's proof for `ℓ = 2` asserts that both are.
 `βP^n(ᾱ) ≠ 0` for the reduction `ᾱ ∈ H̃^{2n+1,n}(B_• K_n, ℤ/ℓ)` of the tautological class (HW's
 proof of Theorem 15.38 cites Voevodsky for this). Route.
 
+- Faithfulness of the classical action. Let `θ` be an element of degree `d` of the classical
+  Steenrod algebra `A_ℓ`, let `x_j ∈ H¹((Bℤ/ℓ)^{2d}, ℤ/ℓ)` be the class of the `j`-th factor and
+  `y_j = β x_j`. If `ℓ = 2` and `θ(x_1 ⋯ x_d) = 0`, or `ℓ` is odd and
+  `θ(x_1 ⋯ x_d y_{d+1} ⋯ y_{2d}) = 0`, then `θ = 0`. For `ℓ = 2` this is the freeness of the
+  action on `x_1 ⋯ x_d` through degree `d` (BordismFormalGroups §2.2). For odd `ℓ`, define `ξ_i`
+  and `τ_i` in the dual of `A_ℓ` through the action on `H^*(Bℤ/ℓ, ℤ/ℓ) = Λ(x) ⊗ ℤ/ℓ[y]`:
+  `θ(y) = Σ_{i ≥ 0} ⟨ξ_i, θ⟩ y^{ℓ^i}` and `θ(x) = ⟨ξ_0, θ⟩ x + Σ_{i ≥ 0} ⟨τ_i, θ⟩ y^{ℓ^i}`.
+  These are the generators of Milnor's theorem on the dual (BordismFormalGroups §2.2), so the
+  monomials in the `τ_i` and in the `ξ_i` with `i ≥ 1` form a basis of the dual. By the Cartan
+  formula, `θ(x_1 ⋯ x_d y_{d+1} ⋯ y_{2d})` is a sum over the choices of a term `x_j` or
+  `y_j^{ℓ^i}` in each factor `j ≤ d` and a term `y_j^{ℓ^i}` in each factor `j > d`: the product
+  of the chosen terms, times `±⟨ω, θ⟩`, where `ω` is the product of `τ_i` over the choices
+  `y_j^{ℓ^i}` with `j ≤ d` and of `ξ_i` over those with `j > d`. Distinct choices give distinct
+  monomials, and since `|τ_i| ≥ 1` and `|ξ_i| ≥ 4` for `i ≥ 1`, every basis monomial of degree
+  `d` is such an `ω`; so `θ` pairs to zero with a basis of the dual in degree `d`. The
+  degree-one classes are needed for odd `ℓ`: `β(y_1 ⋯ y_N) = 0`.
 - Over `k = ℂ`: the realization `t` of §5.6 carries `R̃_tr(B_• K_n)` to the reduced chains of
   `K(ℤ, 2n+1)`, the free simplicial abelian group on `S^{2n+1}` (§5.6, item 3, applied to
   `S^∞ V ≃ B_• K_n` for a model `V` of `𝕃ⁿ[1]`, as in §6.1), and the map it induces on
   cohomology commutes with `P^i` and `β`: by naturality and stability this compares two stable
   operations, which agree on the cohomology of `(Bℤ/ℓ)^N`, the realization of `(Bμ_ℓ)^N`, by
-  §§1.1, 2.2 and 2.3, and the classical Steenrod algebra acts faithfully there
-  (BordismFormalGroups §2.2). Classically `βP^n ∘ (mod ℓ) ≠ 0`: on `(Bℤ/ℓ)²`, with `x_j` of
-  degree `1` and `y_j = β x_j`, the integral class `β̃(x_1 x_2 y_1^{n-1})` reduces to
-  `β(x_1 x_2 y_1^{n-1})`, and the Cartan formula gives
+  §§1.1, 2.2 and 2.3, and are therefore equal by the faithfulness above. Classically
+  `βP^n ∘ (mod ℓ) ≠ 0`: on `(Bℤ/ℓ)²`, with `x_j` of degree `1` and `y_j = β x_j`, the integral
+  class `β̃(x_1 x_2 y_1^{n-1})` reduces to `β(x_1 x_2 y_1^{n-1})`, and the Cartan formula gives
   `βP^n β(x_1 x_2 y_1^{n-1}) = y_1^{nℓ} y_2 - y_1^{(n-1)ℓ+1} y_2^ℓ ≠ 0`.
 - Over an arbitrary `k`: by the proof above, the classes of scalar weight `1` in the kernel of the
   edge map inject into the scalar weight `1` part of `E_2^{2,2nℓ}`, spanned by the class of `γ`.
@@ -1874,8 +1889,10 @@ The following belong elsewhere.
 ### From TauCetiRoadmap.BordismFormalGroups
 
 - §2.2: the classical Steenrod operations with their Cartan formula and Adem relations, the
-  Steenrod algebra `A_ℓ` with its admissible basis, and its faithful action on the cohomology of
-  `(Bℤ/ℓ)^N`, used in §6.6.
+  Steenrod algebra `A_ℓ` with its admissible basis, Milnor's theorem on its dual, and, for
+  `ℓ = 2`, the freeness through degree `n` of the action on the product of the degree-one classes
+  of `(Bℤ/2)^n`; §6.6 derives from these the faithful action of `A_ℓ` on the cohomology of
+  `(Bℤ/ℓ)^N`.
 
 ### From TauCetiRoadmap.EtaleHomotopyTypes
 
