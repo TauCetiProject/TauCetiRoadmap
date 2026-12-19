@@ -11,10 +11,10 @@ The headline theorems are these. An exact `ℓ¹` inequality:
 `∑_{a < b^k} |S_k(θ + a/b^k)| ≤ L(D)^k` with `L(D) = sup_θ ∑_{t<b} |φ_D(θ + t/b)|`, and a sharper
 bound by a certificate for a transfer matrix on windows of `J + 1` digits. A Type I estimate:
 `𝒜_k` is equidistributed in residue classes to moduli coprime to `b`, on average over moduli up to
-`b^{k(1−α)}`, when the `ℓ¹` exponent `α` is less than `1/2`. Gelfond's theorem: for
-`gcd(m, b − 1) = 1` the sum of digits is equidistributed modulo `m` along every arithmetic
-progression, with a power saving uniform in the modulus of the progression. Maynard's theorem for
-large bases: for `b > 2 000 000` and `D` the complement of one digit,
+`b^{k(1−α)}`, when `D` contains two consecutive integers and the `ℓ¹` exponent `α` is less than
+`1/2`. Gelfond's theorem: for `gcd(m, b − 1) = 1` the sum of digits is equidistributed modulo `m`
+along every arithmetic progression, with a power saving uniform in the modulus of the progression.
+Maynard's theorem for large bases: for `b > 2 000 000` and `D` the complement of one digit,
 `∑_{n ∈ 𝒜_k} Λ(n) = κ (b − 1)^k (1 + O_A(k^{−A}))`. Maynard's theorem for base 10: for every
 `a₀ ∈ {0, …, 9}` there are constants `0 < c₁ < c₂` such that for every real `X ≥ 4` the number of
 primes `p < X` with no decimal digit equal to `a₀` lies between `c₁ X^{log 9/log 10}/log X` and
@@ -876,7 +876,7 @@ most `2`, and the lattice `ℤ³ ∩ W` contains all of them. The source proves 
 reduced basis and the points with `n₃ = 0`.
 
 Application: run the dyadic decomposition in `δ` from `δ ≥ 10N/X`. Then `δ < 1`, since the count
-is at most `(2N + 1)²(2δ + 1)`. Apply the lemma with radius `10N`, `u = a/|a|` for
+is at most `(20N + 1)²(2δ + 1)`. Apply the lemma with radius `10N`, `u = a/|a|` for
 `a = (a₁, a₂, X)` and thickness `δX/|a| ∈ [δ/√3, δ]`. The rank-`≤ 2` lattice puts `(a₁, a₂)` in
 `𝓑₁(10N, K′, δ)` if its points are not all on a line, and in `𝓑₂(10N, K′, δ)` otherwise, with
 `K′ = K/(1000 log X)`; §5.3 and §5.4 apply.
