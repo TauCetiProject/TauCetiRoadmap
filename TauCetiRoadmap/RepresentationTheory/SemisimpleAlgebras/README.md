@@ -1,8 +1,8 @@
 # Roadmap: semisimple algebras, Artin–Wedderburn, and the structure of their modules
 
 **Summary.** Develop the structure theory of semisimple rings and finite-dimensional central
-simple algebras from simple modules and the Artin–Wedderburn decomposition. Layers 0–4 and
-§§6.1–6.4 record, notion by notion, the pinned declarations of Mathlib and Tau Ceti that supply the
+simple algebras from simple modules and the Artin–Wedderburn decomposition. Layers 0–4 and 6
+record, notion by notion, the pinned declarations of Mathlib and Tau Ceti that supply the
 Jacobson radical, Schur's lemma and isotypic components, the Wedderburn decomposition with its
 uniqueness, density, central simple algebras and their tensor products, the Brauer group,
 splitting fields, the index, and the real classification. The end theorem, in Layer 5, is
@@ -15,8 +15,8 @@ and arithmetic.
 ## How to read the build
 
 Layers 0–3 are the semisimple theory over a ring; Layers 4 and 6 are the central simple and
-Brauer theory over a field. Layers 0–4 and §§6.1–6.4 name, notion by notion, the pinned declaration
-that supplies them, with its hypotheses. The Layer 5
+Brauer theory over a field. Each of these layers names, notion by notion, the pinned declaration
+that supplies it, with its hypotheses, and has no construction target. Layer 5 holds the
 construction: §5.1 proves conjugacy for a simple source by module classification and tensor
 simplicity. Its §5.2 and §5.3 record, in the same way as the consumed layers, the pinned
 simplicity and double-centralizer theorems for a simple subalgebra, which share the ambient
@@ -698,8 +698,8 @@ non-central controls.
 
 ### Dependencies
 
-Mathlib and Tau Ceti only for §§6.1–6.4, with §4.1–4.3 for the tensor, degree, and opposite inputs;
-§6.2 uses §6.1 and §6.3 uses §6.1–6.2.
+Mathlib and Tau Ceti only, with §4.1–4.3 for the tensor, degree, and opposite inputs; §6.2
+uses §6.1, and §6.3 uses §6.1–6.2.
 
 ## Downstream consumers
 
@@ -786,8 +786,8 @@ Cₐ(B) for every subalgebra B of A such that B ⊗ₖ Aᵒᵖ is simple, which 
 central simple A (§4.4, §5.2), and it proves Cₐ(Cₐ(B)) = B for such B (§5.3).
 
 The following parts of this roadmap's subject are already in the pinned libraries. They are
-consumed through the contracts below and laid out in Layers 0–4 and §§6.1–6.4, which name the
-supplying declaration of each notion and contain no construction target:
+consumed through the contracts below and laid out in Layers 0–4 and 6, which name the supplying
+declaration of each notion and contain no construction target:
 
 - Mathlib: simple and semisimple modules, Schur's division ring, occurrence of simple modules
   as minimal left ideals, Artin–Wedderburn existence, the Jacobson radical, density, and Maschke.
@@ -918,5 +918,3 @@ needed; the layer that consumes a declaration states them.
   Lemma 8.3, and Proposition 8.5 (tags 074Y, 0750, 0752), p. 7.
   The source uses right modules; the left-module tensor actions and conjugation orientation
   are specified above.
-- P. Etingof and S. Gelaki, *Descent and forms of tensor categories*, International Mathematics
-  Research Notices 2012, no. 13, 3040–3063; arXiv:1102.0657, Theorem 4.3(iii).
