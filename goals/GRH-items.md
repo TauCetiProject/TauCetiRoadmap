@@ -899,7 +899,7 @@ the reader could not settle.
 - [ ] `DGAInfinity.5.3` — §5.3 Shift signs (fp: 87e4ba007179; needs: DGAInfinity.1.1, DGAInfinity.1.2, DGAInfinity.1.3, DGAInfinity.1.4, DGAInfinity.2.1, DGAInfinity.2.2, DGAInfinity.2.3, DGAInfinity.2.4, DGAInfinity.2.5, DGAInfinity.4.1, DGAInfinity.4.2, DGAInfinity.4.3, DGAInfinity.4.4)
 - [ ] `DGAInfinity.5.4` — §5.4 The pretriangulated envelope (fp: 3ef18f6c04d7; needs: DGAInfinity.1.3, DGAInfinity.5.1, DGAInfinity.5.2)
 - [ ] `DGAInfinity.5.5` — §5.5 Triangulated closure, perfect modules and compact objects (fp: fbd6eeed2e2c; needs: DGAInfinity.5.1, DGAInfinity.5.4)
-- [ ] `DGAInfinity.5.6` — §5.6 Compact objects form a thick subcategory (fp: 009fb4d42312; needs: DGAInfinity.5.5)
+- [ ] `DGAInfinity.5.6` — §5.6 Compact objects form a thick subcategory (fp: 6a88be50c46f; needs: DGAInfinity.5.5)
 
 ## DGFloer
 - [ ] `DGFloer.1.1` — §1.1 Hurewicz in degree one (fp: 7c5462a48dbc; needs: none)
