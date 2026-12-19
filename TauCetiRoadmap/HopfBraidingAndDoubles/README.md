@@ -225,8 +225,17 @@ For a field `k` and any Lie algebra `L`, use native
 representations and finite-dimensional representations respectively.
 Objects carry their actual Lie action and morphisms are native Lie-module
 homomorphisms. Construct the k-linear equivalence of the all category with
-`ModuleCat (UniversalEnvelopingAlgebra k L)`, and its restriction to
-`TauCeti.FiniteHopfModuleCat k (UniversalEnvelopingAlgebra k L)`.
+`TauCeti.HopfModuleCat k (UniversalEnvelopingAlgebra k L)`, whose underlying
+category is `ModuleCat (UniversalEnvelopingAlgebra k L)`, and its restriction to
+`TauCeti.FiniteHopfModuleCat k (UniversalEnvelopingAlgebra k L)`. State every
+monoidal comparison on these Hopf-module carriers, whose tensor is over `k`
+through the coproduct (`TauCeti/Algebra/Category/HopfModuleCat/Monoidal.lean`).
+Do not use the bare `ModuleCat (UniversalEnvelopingAlgebra k L)` for it: for
+abelian `L`, `U(L)` is a `CommRing`
+(`TauCeti.UniversalEnvelopingAlgebra.instCommRing`) and instance search then
+finds Mathlib's tensor over `U(L)`. For `L=kx` acting on `k` by 1 and by 2
+that tensor is `k[t]/(t−1,t−2)=0`, while the Lie tensor is `k` with `x`
+acting by 3.
 Finiteness here is over `k`, not finite generation over `U(L)` or finite
 dimension of `U(L)` or `L`. Use universe-compatible carriers and the
 existing finite-basis shrink comparisons if a change of universe is needed.
@@ -242,34 +251,43 @@ and the existing irreducibility/simple-module dictionary. Obtain abelian
 categories and exact faithful forgetful functors from the module comparison,
 including kernels/cokernels in the finite-dimensional restriction.
 
-Supply k-linearity and monoidal coherence on the native Lie-category
-carriers, using the existing diagonal Lie action
-`x·(v⊗w)=(x·v)⊗w+v⊗(x·w)`. The tensor unit has zero Lie action.
-The native enveloping Hopf algebra has
-`Δ(ιx)=ιx⊗1+1⊗ιx`, `ε(ιx)=0`, `S(ιx)=−ιx`;
-reuse `tensorAction_eq_representation` and the module-category tensor
-suppliers to construct the strong monoidal equivalences and their actual
-tensorator/unit formulas. Cocommutativity of `U(L)` supplies the usual
-flip symmetry. This is different from commutativity of a coordinate Hopf
-algebra in a rational-comodule comparison.
+The `k`-linear, symmetric monoidal and finite rigid structure on the
+native Lie-category carriers is owned by LieHighestWeight §6.3: the
+diagonal Lie action `x·(v⊗w)=(x·v)⊗w+v⊗(x·w)`, the unit with zero Lie
+action and the flip symmetry. This section consumes that structure and
+does not construct a second one on `TauCeti.LieModuleCat` or
+`TauCeti.FGLieModuleCat`; the tensor, unit and symmetry used by the
+LieHighestWeight representation ring are the same. The native enveloping
+Hopf algebra has `Δ(ιx)=ιx⊗1+1⊗ιx`, `ε(ιx)=0`, `S(ιx)=−ιx`; reuse
+`tensorAction_eq_representation` and the Hopf-module tensor suppliers to
+make the equivalences strong monoidal, with their actual tensorator and
+unit formulas. Cocommutativity of `U(L)`
+(`TauCeti.UniversalEnvelopingAlgebra.instIsCocomm`) makes the flip a
+`U(L)`-module map; construct that braiding on the Hopf-module carriers and
+prove the equivalences send the §6.3 symmetry to it. This is different from
+commutativity of a coordinate Hopf algebra in a rational-comodule comparison.
 
-On finite-dimensional objects construct both duals with the existing
-native dual Lie action `(x·φ)(v)=−φ(x·v)` and
-`representation_dual`; compare evaluation, coevaluation and double dual.
-The enveloping antipode is involutive, hence bijective, without assuming
-`U(L)` finite-dimensional. The finite-dimensional category is rigid with
+On finite-dimensional objects compare the duals of LieHighestWeight §6.3,
+with the native dual Lie action `(x·φ)(v)=−φ(x·v)`, with the Hopf-module
+duals through `representation_dual`; compare evaluation, coevaluation and
+double dual. The enveloping antipode is involutive, hence bijective
+(`UniversalEnvelopingAlgebra.antipode_antipode` and `antipode_bijective`),
+without assuming `U(L)` finite-dimensional. The finite-dimensional category is rigid with
 simple unit and finite-dimensional Hom; this alone does not make it a
 finite tensor category or fusion category. The all-object category is not
 declared rigid.
 
 *Needs:* §0.1; HopfologicalAlgebra §2.1; QuantumGroups §8.5;
+LieHighestWeight §6.3;
 Tau Ceti `LieModuleCat`, `FGLieModuleCat`, the enveloping `Module`,
 `HopfAlgebra`, `TensorProduct` and `Dual` APIs; Mathlib Lie modules,
 module categories, linear maps and finite-dimensional duality.
 
-Checks: for a one-dimensional abelian `L=kx`, an object is a vector space
+**Checks.** For a one-dimensional abelian `L=kx`, an object is a vector space
 with an arbitrary endomorphism `N`, with `x` acting as `N` and intertwiners
-commuting with `N`. Prove `U(L)≅k[t]` and identify the tensor generator
+commuting with `N`. Transport along the existing
+`TauCeti.UniversalEnvelopingAlgebra.polynomialEquiv : k[t] ≃ₐ[k] U(L)`,
+which sends `t` to `ιx`, and identify the tensor generator
 `N⊗id+id⊗N`, unit generator `0` and dual generator `−Nᵀ`.
 For `k=ℚ`, the one-dimensional actions `N=λ` give infinitely many
 pairwise nonisomorphic simples. The two-dimensional nonzero nilpotent
@@ -292,22 +310,29 @@ Forgetting the algebra action is not by itself this monoidal comparison:
 the tensor on `U(L)`-modules here is over `k` via the Hopf coproduct.
 
 For the abelian one-dimensional example, restriction along `x↦cx`
-sends `N` to `cN`, including `c=0`. As a consistency check in
-characteristic zero, compare with rational `G_a` representations only after
-restricting to nilpotent `N`; `N=id` is a Lie representation that does
-not integrate to a rational `G_a` representation. This is a comparison
-boundary, not an equivalence between all Lie representations and all
-rational representations. Do not require integration to construct the
-Lie-module/enveloping equivalence.
+sends `N` to `cN`, including `c=0`.
 
-*Needs:* §4.1; Tau Ceti enveloping `Functoriality`, `Abelian`, native
-action pullback and module restriction; Mathlib polynomial algebra and
-Lie module maps. Rational integration is an independent consistency
-check; the native restriction construction does not assume it.
+*Remark, not a target of this or any other roadmap here.* In characteristic
+zero, finite-dimensional rational `G_a` representations, as comodules over
+`k[t]`, correspond to nilpotent `N` with action `exp(tN)`; `N=id` is a Lie
+representation that does not integrate, since `exp(t)` is not a polynomial.
+This marks the boundary of any such comparison; it is not an equivalence
+between all Lie representations and all rational representations, and the
+Lie-module/enveloping equivalence does not use integration.
 
-Checks: `f=id` and `c=0` give identity and trivial actions; restriction
+*Needs:* §4.1; Tau Ceti enveloping `Functoriality`, `Abelian`,
+`Polynomial`, native action pullback and module restriction; Mathlib
+polynomial algebra and Lie module maps. The rational-integration remark
+above is not a need.
+
+**Checks.** `f=id` and `c=0` give identity and trivial actions; restriction
 commutes with `N⊗id+id⊗N` and `−Nᵀ`. An intertwiner is unchanged as a
-linear map. For noninjective `f`, restriction is not assumed full.
+linear map, so restriction is always faithful. Along a surjective `f` it is
+full: along `kx→0` it sends a vector space to itself with `N=0`, and every
+linear map is an intertwiner. Along the injective `0→kx`, the forgetful
+functor, it is not full: on `k²` with the nilpotent Jordan block the
+intertwiners are the 2-dimensional commutant `{a·id+b·N}`, while the linear
+maps form all of `M₂(k)`.
 
 ## Worked examples
 
@@ -341,10 +366,16 @@ existing categorical structures, and the finite double/centre dictionary.
 Layer 4 also owns the elementary native Lie-category/enveloping-module
 comparison and its restriction/forgetful compatibility; it reuses rather
 than reproves the existing enveloping action, Hopf, tensor and dual APIs.
-Faithful finite-dimensional representation constructions belong to
-RepresentationTheory/AdoIwasawa, highest-weight/complete-reducibility
-theorems to RepresentationTheory/LieHighestWeight, and rational affine
-group representations to TannakianCategories. Earlier layers do not
+The `k`-linear, symmetric monoidal and finite rigid structure on
+`TauCeti.LieModuleCat` and `TauCeti.FGLieModuleCat` itself is owned by
+RepresentationTheory/LieHighestWeight §6.3, for every Lie algebra over every
+field; Layer 4 consumes it and only compares it with the enveloping
+Hopf-module structure. LieHighestWeight does not consume this roadmap, so
+the edge runs one way. Faithful finite-dimensional representation
+constructions belong to RepresentationTheory/AdoIwasawa, highest-weight and
+complete-reducibility theorems to RepresentationTheory/LieHighestWeight, and
+rational affine group representations to TannakianCategories; the rational
+`G_a` comparison of §4.2 is a remark, not a target. Earlier layers do not
 consume Layer 4.
 It does not own Hopf integrals, Frobenius theory, basic Hopf-module tensor
 products, Nichols algebras or bosonization. HopfologicalAlgebra Layers 1–3
@@ -389,18 +420,28 @@ NonsymmetricTannakaReconstruction §5.4.
 
 Layer 4 uses `TauCeti.LieModuleCat` and `TauCeti.FGLieModuleCat`
 (`TauCeti/Algebra/Category/LieModuleCat/Basic.lean`), which already
-have native morphisms, isomorphism comparisons and biproducts. It adds
-missing k-linear/abelian/monoidal packaging rather than assuming these
-structures follow merely from that carrier. Reuse
+have native morphisms, isomorphism comparisons and biproducts; their
+`k`-linear and symmetric monoidal structure is LieHighestWeight §6.3, and
+Layer 4 adds the abelian structure and the enveloping comparison rather
+than assuming these follow merely from that carrier. Reuse
 `TauCeti.UniversalEnvelopingAlgebra.asModule`, `isScalarTower_asModule`,
 `asLieRingModule`, `asLieModule`, `lieModuleHomEquiv`,
 `lieModuleEquivEquivLinearEquiv` and the submodule dictionary
 (`TauCeti/Algebra/Lie/UniversalEnveloping/Module.lean`), the existing
 Hopf instance (`HopfAlgebra.lean`), `tensorAction_eq_representation`
 (`TensorProduct.lean`) and `representation_dual` (`Dual.lean`).
-`Functoriality.lean` and `Abelian.lean` supply the enveloping-map and
-commuting-generator polynomial comparisons. These unbundled theorems
-are suppliers, not substitutes for functor laws or monoidal coherence.
+`Functoriality.lean` supplies the enveloping-map comparison. `Abelian.lean`
+supplies commutativity of `U(L)` for abelian `L`
+(`TauCeti.UniversalEnvelopingAlgebra.instCommRing`) and
+`symmetricAlgebraEquiv`; the one-variable identification `k[t] ≃ₐ[k] U(L)`
+is `TauCeti.UniversalEnvelopingAlgebra.polynomialEquiv` (`Polynomial.lean`).
+The dual and symmetry use `UniversalEnvelopingAlgebra.antipode_antipode`
+and `antipode_bijective` (`Antipode.lean`) and the cocommutativity instance
+`TauCeti.UniversalEnvelopingAlgebra.instIsCocomm` (`Bialgebra.lean`); the
+Hopf-module carriers and their coproduct tensor are `TauCeti.HopfModuleCat`
+(`TauCeti/Algebra/Category/HopfModuleCat/Monoidal.lean`) and
+`TauCeti.FiniteHopfModuleCat`. These unbundled theorems are suppliers, not
+substitutes for functor laws or monoidal coherence.
 
 Reuse `TauCeti.ConvolutionDual.instHopfAlgebra`, existing comodule and
 finite-module carriers, centre/half-braiding structures, and the pivotal,
@@ -430,8 +471,12 @@ This supplier does not depend on Layer 3 here.
   7.14–7.15, 8.3 and 8.9–8.11; with the authors' corrections dated
   November 8, 2026.
 - [EGNO] Example 2.3.5, for the all/finite Lie-representation examples
-  in Layer 4. J. E. Humphreys, *Introduction to Lie Algebras and
-  Representation Theory*, §17, for the enveloping-module dictionary.
+  in Layer 4; Example 5.5.1, for the tensor equivalence between
+  `U(𝔤)`-modules and Lie representations; Example 2.10.13, for rigidity of
+  the finite-dimensional category with the dual action `−ρ(a)*`.
+  J. E. Humphreys, *Introduction to Lie Algebras and Representation
+  Theory*, Graduate Texts in Mathematics 9, Springer, 1972, §17, for the
+  enveloping-module dictionary.
 - [Kassel] C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155,
   Springer, 1995, Theorem VIII.2.4, Propositions VIII.3.1 and VIII.4.1,
   Definition IX.4.1, Lemma IX.4.2, Theorem IX.4.4 and Propositions

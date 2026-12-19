@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
+import TauCeti.Algebra.Category.HopfModuleCat.Monoidal
 import TauCeti.Algebra.Category.LieModuleCat.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module
 import TauCeti.Algebra.Lie.UniversalEnveloping.HopfAlgebra
@@ -24,6 +25,16 @@ dictionary of README 2.2 needs explicit rigid and braiding instances: the
 native `FiniteHopfModuleCat.rigidCategory` is a definition depending on
 antipode bijectivity, and no braiding is yet attached to each R-matrix.
 A `RibbonCategory` statement therefore needs those supplied instance data.
+
+README Layer 4 compares native Lie modules with modules over the enveloping
+algebra. `exists_equiv_lieRep_hopfModuleCat` and
+`exists_equiv_finiteLieRep_finiteHopfModuleCat` state the two equivalences on
+the Hopf-module carriers, with the enveloping action pinned to the Lie action
+through `UniversalEnvelopingAlgebra.ι`; they are roadmap goals with `sorry`.
+Their `k`-linear, strong monoidal and symmetric refinements need the
+symmetric monoidal structure of LieHighestWeight 6.3 on the native Lie-module
+categories, which has no instance at the pin; those refinements and the
+restriction functors of README 4.2 are constructions not stated here.
 -/
 
 open scoped TensorProduct
@@ -74,13 +85,35 @@ theorem exists_equiv_rMat_braidedCategory (k H : Type u) [Field k] [Ring H]
           (TensorProduct.comm k H H (r.R : H ⊗[k] H)) := by
   sorry
 
-/-- README 4.1: the all-dimensional native Lie-representation carrier.
-The category equivalence and monoidal packaging are construction targets. -/
+/-- README 4.1: the all-dimensional native Lie-representation carrier. -/
 abbrev LieRep (k L : Type u) [Field k] [LieRing L] [LieAlgebra k L] :=
   TauCeti.LieModuleCat.{u} k L
 
 /-- README 4.1: finite over k, with the same native Lie-module morphisms. -/
 abbrev FiniteLieRep (k L : Type u) [Field k] [LieRing L] [LieAlgebra k L] :=
   TauCeti.FGLieModuleCat.{u} k L
+
+/-- README 4.1: native Lie modules are modules over the enveloping algebra, on
+the Hopf-module carrier whose tensor is over `k` through the coproduct. The
+enveloping action of `ι x` on the image of `M` is the Lie action of `x`. -/
+theorem exists_equiv_lieRep_hopfModuleCat (k L : Type u) [Field k] [LieRing L]
+    [LieAlgebra k L] :
+    ∃ e : LieRep k L ≌ TauCeti.HopfModuleCat k (UniversalEnvelopingAlgebra k L),
+      ∀ M : LieRep k L, ∃ φ : (e.functor.obj M : Type u) ≃ₗ[k] M,
+        ∀ (x : L) (m : e.functor.obj M),
+          φ (UniversalEnvelopingAlgebra.ι k x • m) = ⁅x, φ m⁆ := by
+  sorry
+
+/-- README 4.1: the restriction of the equivalence to modules finite over `k`.
+Finiteness is over `k`, not over `U(L)`; neither `L` nor `U(L)` is assumed
+finite-dimensional. -/
+theorem exists_equiv_finiteLieRep_finiteHopfModuleCat (k L : Type u) [Field k]
+    [LieRing L] [LieAlgebra k L] :
+    ∃ e : FiniteLieRep k L ≌
+        TauCeti.FiniteHopfModuleCat k (UniversalEnvelopingAlgebra k L),
+      ∀ M : FiniteLieRep k L, ∃ φ : (e.functor.obj M : Type u) ≃ₗ[k] M,
+        ∀ (x : L) (m : e.functor.obj M),
+          φ (UniversalEnvelopingAlgebra.ι k x • m) = ⁅x, φ m⁆ := by
+  sorry
 
 end TauCetiRoadmap.HopfBraidingAndDoubles
