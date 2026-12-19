@@ -2056,7 +2056,7 @@ constant with this finite-sum constant.
 local self-duality, the duality of restricted products, the self-duality of `𝔸_F` with
 `F^⊥ = F` (`adeleRing_selfDual`), the self-dual additive measures, the adelic Schwartz–Bruhat space
 with its self-dual Fourier transform for the positive kernel `ψ(xy)` and Poisson summation, and the
-multiplicative measures, which give `O_v^×` mass `q_v^(−ν_v/2)` with `ν_v` the different exponent,
+multiplicative measures, which give `O_v^×` mass `1` at every finite place,
 are AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j. The evaluations and the product formula below
 use exactly these normalisations.
 
@@ -2066,25 +2066,25 @@ use exactly these normalisations.
 positive-kernel Fourier transforms (AnalyticNumberTheoryPartII §5.3g), evaluate
 `z_v(g,ω,s) = ∫_{F_v^×} g(x) ω(x) |x|_v^s d^×x` in its convergence half-plane and
 continue the resulting expressions meromorphically. For a quasi-character `ω = ω₀ |·|_v^t` with
-`ω₀` unitary and the standard character `ψ_v`, `z_v(g,ω,s)` is AnalyticNumberTheoryPartII §5.3j's
-local zeta integral `z(g,ω₀,s+t)`, convergent on `Re(s+t) > 0`; for `ψ_v(b·)` the self-dual
-measure, and with it `z_v`, is multiplied by `|b|_v^(1/2)`. Use
+`ω₀` unitary, `z_v(g,ω,s)` is AnalyticNumberTheoryPartII §5.3j's
+local zeta integral `z(g,ω₀,s+t)`, convergent on `Re(s+t) > 0`; `d^×x` and `z_v` do not depend
+on the additive character, while for `ψ_v(b·)` the self-dual measure is multiplied by `|b|_v^(1/2)`. Use
 `Γ_ℝ(u) = π^(−u/2) Γ(u/2)` and `Γ_ℂ(u) = 2(2π)^(−u) Γ(u)`, Mathlib's
 `Complex.Gammaℝ` and `Complex.Gammaℂ`.
 
 For *finiteStandardEvaluation*, let `F_v/ℚ_p` be finite, `ω : F_v^× → ℂ^×` a continuous
 quasi-character, `ψ_v` a nontrivial continuous additive character, `ν = n(ψ_v)`, `c = a(ω)` and
-`d^×x = (1−q⁻¹)⁻¹ dx_ψ/|x|_v`, which for the standard `ψ_v` is AnalyticNumberTheoryPartII §5.3j's
-multiplicative measure.
-If `c = 0`, put `f_ω = q^(ν/2) 1_{O_v}`; if `c ≥ 1`, put
-`f_ω(x) = q^(ν/2) ω(x)⁻¹` on `O_v^×` and zero elsewhere.
+`d^×x = (1−q⁻¹)⁻¹ dx/|x|_v` with `vol_dx(O_v) = 1`, AnalyticNumberTheoryPartII §5.3j's
+multiplicative measure, for which `O_v^×` has mass `1`.
+If `c = 0`, put `f_ω = 1_{O_v}`; if `c ≥ 1`, put
+`f_ω(x) = ω(x)⁻¹` on `O_v^×` and zero elsewhere.
 Then `z_v(f_ω,ω,s) = L_v(s,ω)`, where the factor is
 `(1−ω(ϖ)q^(−s))⁻¹` for `c = 0` and `1` for `c ≥ 1`, and
 `z_v(f̂_ω,ω⁻¹,1−s) = ε_v(s,ω) L_v(1−s,ω⁻¹)`, with
 `ε_v(s,ω) =` *tateLocalConstant*`(ω |·|_v^s, ψ_v, dx_ψ)` given by [Arithmetic character constants](#local-constant-gauss-sum).
-For `c = 0`, `f̂_ω = 1_{ϖ^(−ν)O_v}`; for `c ≥ 1`, its support is exactly
-`ϖ^(−ν−c)O_v^×`. The factor `q^(ν/2)` normalizes the multiplicative unit volume `q^(−ν/2)`;
-with unit-volume-one multiplicative measure the unscaled functions have integral `L_v`.
+Here `f̂_ω` is the transform for `ψ_v` and its self-dual measure `dx_ψ`, for which
+`vol(O_v) = q^(−ν/2)`. For `c = 0`, `f̂_ω = q^(−ν/2) 1_{ϖ^(−ν)O_v}`; for `c ≥ 1`, its support is exactly
+`ϖ^(−ν−c)O_v^×`.
 
 For *archimedeanStandardEvaluation_real*, let
 `ω(x) = sgn(x)^a |x|^t`, `a ∈ {0,1}`, `t ∈ ℂ`,
@@ -2112,8 +2112,8 @@ ClassFieldTheory layer 7; Mathlib Haar integration, Fourier transform and gamma 
 
 **Checks.**
 - For an unramified `ω` and `ν = 0`, `f_ω = f̂_ω = 1_{O_v}` and `ε_v = 1`.
-- For an unramified `ω` and `ν = 1`, the unscaled `1_{O_v}` has zeta integral
-  `q^(−1/2)L_v(s,ω)`; the normalized function gives `L_v`, and
+- For an unramified `ω` and `ν = 1`, `f_ω = 1_{O_v}` has zeta integral `L_v(s,ω)`,
+  `f̂_ω = q^(−1/2) 1_{ϖ⁻¹O_v}` has `z_v(f̂_ω,ω⁻¹,1−s) = q^(−1/2)·ω(ϖ)q^(1−s)L_v(1−s,ω⁻¹)`, and
   `ε_v(s,ω) = ω(ϖ)q^(1/2−s)` retains the different.
 - Over `ℚ₃`, take `ω(3) = 1`, `ω|_{ℤ₃^×}` the nontrivial quadratic residue character,
   and `ψ(x) = exp(−2πi{x}_3)`. Then `c = 1`, `ν = 0`, `z_v(f_ω,ω,s) = 1` and
