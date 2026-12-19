@@ -72,8 +72,8 @@ Jacquet–Shalika integral and the residue calculation that detects the Shalika
 functional. Keep this exterior-square integral separate from the standard
 L-integral of §0.2. The statement is Jacquet–Shalika, *Exterior square
 L-functions*, Theorem 1, as recorded in GR Theorem 3.1.1. For local uniqueness
-use Jacquet–Rallis and Nien as cited in GR Remark 3.8.2, and the
-archimedean twisted uniqueness theorem of Chen–Sun used in DJR §4.1.
+use Jacquet–Rallis and Nien for trivial η_v, as cited in GR Remark 3.8.2,
+and Chen–Sun Theorem A for general η_v at every place.
 
 *Needs:* AutomorphicFormsOnReductiveGroups §§3.4, 4.2; AutomorphicLFunctionsAndLocalFactors
 §AL.4.1.1; Mathlib matrix blocks and trace.
@@ -134,8 +134,12 @@ sum in GR's conventions. BDW Lemma 5.2 fixes the coefficient convention above.
 **One archimedean normalization for all critical points.** For each
 archimedean sign ε, use the same cohomology generator for all critical
 indices j and finite-order twists χ of matching sign
-ε = (χχ_cyc^jη)_∞. Compare the critical branching functionals with the
-normalized archimedean modular symbols. After division by
+ε = (χχ_cyc^jη)_∞. Use the critical branching functionals jointly
+normalized as in BDW Definition 5.10. At the unipotent matrix
+`(Iₙ Iₙ; 0 Iₙ)` the dual branching vectors evaluate to (−1)^(dnj) times
+one common generator of the determinant-character line. The sign accounts
+for the choice of ξ in BDW Definition 4.2 and Remark 5.13. Compare these
+functionals with the normalized archimedean modular symbols. After division by
 i^(−jnd) L(π_∞ ⊗ χ_∞, j+1/2), their evaluations on this generator are
 one nonzero constant per sign, independent of j and χ. Rescale each
 generator once to make this constant 1 and use it in the period
@@ -188,7 +192,7 @@ field of ClassFieldTheory §13.1 for the modulus with finite part p^β and
 with every real place in its infinite part. Its Artin isomorphism
 identifies the Galois group with Cl_F⁺(p^β), compatibly with reduction
 in β. The kernel of Cl_F⁺(p^β) → Cl_F⁺ is the quotient of
-(O_F/p^β)^× by the image of the totally positive units O_F^{×,+}.
+(O_F/p^β)^× by the image of the totally positive units `O_F^{×,+}`.
 Prove this by lifting residue classes to totally positive elements
 prime to p and checking the ray equivalence. In the limit obtain
 Γ_p = lim_β Cl_F⁺(p^β), the Galois group of the maximal abelian
@@ -375,11 +379,15 @@ For c_v = 0 the local factor in the product is χ_v(ϖ_v)^(−δ_v),
 including at places away from p. Away from p the sign of this exponent
 is fixed by the substitution g = ϖ_v^(−δ_v)g′ in the normalized
 Friedberg–Jacquet integral and agrees with the global Gauss sum in
-DJR Theorem 4.7. The ramified sum is the local Gauss integral of
-AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 after inversion of its
-character argument and conversion from self-dual additive measure to
-unit-volume multiplicative measure, with the displayed uniformizer
-factor retained. In the stated signed normalization,
+DJR Theorem 4.7. For c_v > 0 the conversion to the unitary Gauss sum
+of AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 is
+
+    τ(χ_v,ψ_v) = q_v^(c_v/2) χ_v(ϖ_v)^(−c_v−δ_v) 𝔤(χ_v⁻¹,ψ_v).
+
+Indeed, on O_v^× the self-dual additive measure satisfies
+`du = q_v^(−δ_v/2)(1−q_v⁻¹) d×u`. Pull the uniformizer value of χ_v
+out of the integral and compare the resulting factor q_v^(c_v+δ_v/2)
+with q_v^((c_v+δ_v)/2) in §AL.1.3.4. In the stated signed normalization,
 e_∞(π,χ,j) = i^(−jnd) L(π_∞⊗χ_∞,j+1/2) and Ω_π^ε is the period of §0.3
 for ε = (χχ_cyc^jη)_∞. The local interpolation
 factors E_v, written e_v(π̃,χ,j) in BDW, are those of §§1.1 and 2.3.
@@ -398,7 +406,11 @@ cyclotomic observation, with Leopoldt for the full group assertion.
 *Needs:* §§0.3, 1.3, 2.1–2.3; LocallyAnalyticDistributions §§2.1–2.3, 3.3;
 AutomorphicLFunctionsAndLocalFactors §AL.1.3.4.
 
-**Check.** For n = 1, F = ℚ, t = 1 and α = p^(1/2)θ₂(p). The ramified
+**Checks.** For F_v = ℚ_p, δ_v = 0, c_v = 1 and χ_v(p) = 1, the
+conversion gives τ(χ_v,ψ_v) = √p 𝔤(χ_v⁻¹,ψ_v), the ordinary residue-field
+Gauss sum of χ_v with additive character a ↦ ψ_v(a/p).
+
+For n = 1, F = ℚ, t = 1 and α = p^(1/2)θ₂(p). The ramified
 factor is p^(jβ)α^(−β), and the unramified factor is
 (1−χ(p)⁻¹p^j/α)/(1−αχ(p)p^(−j−1)). The slope condition of §2.1 becomes
 v_p(α°) < 1+λ₁−λ₂ for classical weight λ₁−λ₂+2, the bounds and
@@ -432,10 +444,23 @@ of the classical locus with full local–global compatibility, as in
 BDW Lemma 7.24 and Chenevier (2004) Lemma 7.1.1. For BDW Theorem 7.6(d)
 assume absolute irreducibility at the base point and use
 Bellaïche–Chenevier Lemma 4.3.7 to realize this pseudocharacter by a
-representation locally there. At the essentially self-dual classical
-Shalika points obtain full away-from-p local–global compatibility,
-including monodromy, by split CM base change and twisting to the
-conjugate-self-dual case. This places the Shalika locus in the
+representation locally there. At a classical Shalika point the
+(η,ψ)-Shalika model gives `π^∨ ≅ π ⊗ η⁻¹` via the odd general spin
+transfer (GR Proposition 3.1.4 and Gan's appendix). At the real places
+the parameter has a symplectic pairing of similitude η_v. In the
+decomposition of GR (3.4.1) the two-dimensional Weil summands have distinct
+weights on ℂ^×, so the pairing restricts nondegenerately to each summand.
+Its determinant character is η_v, and the parity given by the common
+purity weight makes η_v(−1) independent of v.
+
+For each bad place v away from p, use AutomorphicGaloisRepresentationsPartII
+§AG2.3.2 to choose a quadratic CM extension K/F split at v with cuspidal
+base change, and identify the restricted Galois representation with the
+member attached to the polarized CM base change, keeping track of its
+algebraic twist. Apply §AG2.5.3 to the conjugate-self-dual twist and undo
+the twist. At a place w of K above v, the identification K_w = F_v gives
+full local–global compatibility at v, including monodromy. This places
+the Shalika locus in the
 full-compatibility locus of BDW §7.5. Use the equality of epsilon factors
 to identify the Whittaker and Artin conductors there. Use the locally
 constant inertial Weil type and specialization of monodromy from
@@ -462,8 +487,8 @@ nonzero Deligne-critical value at p. Under those hypotheses obtain the
 There is no bad tame place to check at tame level one.
 
 *Needs:* §§2.1–2.2, 2.4; PadicFamilies §§2a.8–2a.14, 2a.17;
-AutomorphicGaloisRepresentationsPartII §§AG2.2.3, AG2.4.1,
-AG2.5.2–AG2.5.3; AutomorphicLFunctionsAndLocalFactors §AL.3.6.3.
+AutomorphicGaloisRepresentationsPartII §§AG2.2.3, AG2.3.2,
+AG2.4.1, AG2.5.2–AG2.5.3; AutomorphicLFunctionsAndLocalFactors §AL.3.6.3.
 
 ### 2.6 The family p-adic L-function
 
@@ -514,10 +539,12 @@ Use AdelicAlgebraicGroups §§2.2–2.3 for adelic Haar and quotient measures
 and §4.2 for strong approximation for SLₙ. Use
 AutomorphicGaloisRepresentationsPartII §AG2.4.1 for regular algebraic
 cuspidal Galois representations over totally real fields, §AG2.5.2
-for the general semisimplified comparison, and §§AG2.2.3 and
-AG2.5.3 for the algebraic twist to unitary type and full away-from-p
-compatibility over a CM field. The split base-change deduction and
-pseudocharacter on the reduced full-compatibility locus are targets here.
+for the general semisimplified comparison, §AG2.3.2 for the split cuspidal
+CM base change and its comparison with Galois restriction, and §§AG2.2.3
+and AG2.5.3 for the algebraic twist to unitary type and full away-from-p
+compatibility over a CM field. Deduce full compatibility at the bad split
+place and construct the pseudocharacter on the reduced full-compatibility
+locus in §2.5.
 
 ### From ArithmeticLocallySymmetricSpaces
 
@@ -569,7 +596,8 @@ targets here.
   families and p-adic L-functions*, J. Assoc. Math. Res. 3 (2025), 161–236.
   https://doi.org/10.56994/jamr.003.002.002
 - F. Chen and B. Sun, *Uniqueness of twisted linear periods and twisted
-  Shalika periods*, Sci. China Math. 63 (2020), for archimedean uniqueness.
+  Shalika periods*, Sci. China Math. 63 (2020), Theorem A.
+  https://arxiv.org/abs/1703.06238
 - H. Jacquet and S. Rallis, *Uniqueness of linear periods*, Compos. Math.
   102 (1996), 65–123, §6.1. https://numdam.org/item/CM_1996__102_1_65_0/
 - C. Nien, *Uniqueness of Shalika models*, Canad. J. Math. 61 (2009),
@@ -578,10 +606,10 @@ targets here.
   cohomological test vectors*, Duke Math. J. 168 (2019), 85–126,
   Theorems 5.1 and 5.5.
 - D. Jiang, B. Sun and F. Tian, *Period relations for standard
-  L-functions of symplectic type*, Theorem 3.12.
+  L-functions of symplectic type*, arXiv preprint, Theorem 3.12.
   https://arxiv.org/abs/1909.03476
 - Z. Geng, *On the existence of twisted Shalika periods: the
-  archimedean case*, Theorem 8.6. https://arxiv.org/abs/2501.11917
+  archimedean case*, arXiv preprint, Theorem 8.6. https://arxiv.org/abs/2501.11917
 - D. Barrera Salazar and C. Williams, *Parabolic eigenvarieties via
   overconvergent cohomology*, Math. Z. 299 (2021), Theorem 4.4 and Remark 4.6.
 - G. Chenevier, *Familles p-adiques de formes automorphes pour GLₙ*,
