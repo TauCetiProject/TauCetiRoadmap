@@ -47,8 +47,9 @@ The headline theorems are these.
 
 The roadmap builds on [Foams](../Foams/README.md), which supplies the Robert–Wagner evaluation over
 `Λ_N`, the circle algebras with their Frobenius structure and coefficient changes, the gl(N) foam
-monoidal 2-category and its disk categories; on [KhovanovHomology](../KhovanovHomology/README.md)
-for diagram carriers, the planar move relation and smooth-link invariance; on
+monoidal 2-category and its disk categories; on [LinkDiagrams](../LinkDiagrams/README.md) for
+diagram carriers, the planar move relation and the affine chart, and on
+[KhovanovHomology](../KhovanovHomology/README.md) for formal complexes and smooth-link invariance; on
 [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) for spectral
 sequences of filtered complexes; and on Mathlib and Tau Ceti for additive envelopes, idempotent
 completions, total complexes and contractions. Downstream, the GlNLinkHomologyFunctoriality
@@ -109,8 +110,9 @@ the filtration invariants of knots.
    strands the oriented smoothing sits in cochain degree `0`.
 7. **Knots in `S³`.** Knots are Tau Ceti's
    `SmoothCircleEmbedding (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`, compared with
-   diagrams through the affine chart and generic presentations of KhovanovHomology §§7.3, 4.6. Linking numbers of disjoint sets of
-   components are half the signed count of the crossings between them.
+   diagrams through the affine chart of LinkDiagrams §3.3 and the generic presentations of
+   KhovanovHomology §4.6. Linking numbers of disjoint sets of components are half the signed count
+   of the crossings between them.
 8. **Normalization of filtration invariants.** The matrix factorization literature computes the
    homology of the mirror (Rose–Wedrich, Theorem 2), and Lewark–Lobb define their reduced
    invariant as `1/(2(N − 1))` times a filtration degree (*New quantum obstructions to sliceness*,
@@ -311,7 +313,7 @@ structures on additive and idempotent completions, contractions.
 
 ### 2.1 Colored tangle diagrams
 
-A *colored tangle diagram* of rank `N` is an open model of KhovanovHomology §1.6 together with an
+A *colored tangle diagram* of rank `N` is an open model of LinkDiagrams §1.6 together with an
 orientation and a label in `{1, …, N}` on each component, compatible at crossings, and a numbering
 of its crossings. Its boundary profile is the word of signed labels read from the marked boundary
 point. Prove that every colored tangle diagram is `𝒟(X₁, …, X_k)` for a planar operation `𝒟` of
@@ -319,11 +321,11 @@ Foams §7.2 and the one-crossing diagrams `Xᵢ`, the inputs ordered by the cros
 uniquely up to planar equivalence, and that gluing of diagrams corresponds to substitution of
 operations. Define the crossing sign by Conventions 6, and prove that on closed diagrams with all
 labels `1` it agrees with `TauCeti.OrientedPDCode.crossingSign` under the disc/band model of
-KhovanovHomology §1.6, and that every planar oriented PD-code (`TauCeti.PDCode.IsPlanar`) with a
+LinkDiagrams §1.6, and that every planar oriented PD-code (`TauCeti.PDCode.IsPlanar`) with a
 label function on `TauCeti.OrientedPDCode.Component` (a *colored PD-code*) gives a closed colored
 tangle diagram, unique up to planar equivalence.
 
-*Needs:* KhovanovHomology §§1.6, 1.8; Foams §7.2; DiagrammaticCoherence §1.4 (the positive
+*Needs:* LinkDiagrams §§1.6, 1.8; Foams §7.2; DiagrammaticCoherence §1.4 (the positive
 crossing); Tau Ceti `TauCeti.OrientedPDCode`, `TauCeti.OrientedPDCode.Component`,
 `TauCeti.PDCode.IsPlanar`, `TauCeti.OrientedPDCode.crossingSign`.
 
@@ -416,7 +418,7 @@ does not use.
 
 ### Dependencies
 
-Layer 1. Foams §§2.3, 2.10, 4.1, 6.1–6.2, 7.1–7.3. KhovanovHomology §§1.6, 1.8.
+Layer 1. Foams §§2.3, 2.10, 4.1, 6.1–6.2, 7.1–7.3. LinkDiagrams §§1.6, 1.8.
 DiagrammaticCoherence §1.4. Tau Ceti: oriented PD-codes and their components, braid closures, the
 HOMFLY polynomial of braid closures and its `sl(N)` specializations.
 
@@ -455,12 +457,12 @@ homotopy equivalent complexes over `Λ_N` and after every scalar change, by the 
 local equivalences along the move word. For colored PD-codes `D`, `D'` with
 `TauCeti.OrientedPDCode.ReidemeisterEquiv D D'` and the same labels, deduce
 `KhR_N(D; φ) ≅ KhR_N(D'; φ)` for every coefficient system, bigraded when `φ` is graded, and filtered
-when `φ` is constant (Layer 6), through the planar move relation and dictionary of KhovanovHomology
-§§4.2–4.3. Define the colored complex of a smooth colored link in `ℝ³` and of a knot in `S³`
-through the generic presentations of KhovanovHomology §§4.6, 7.3, with comparison equivalences
-between choices.
+when `φ` is constant (Layer 6), through the planar move relation and dictionary of LinkDiagrams
+§§1.9, 2.9. Define the colored complex of a smooth colored link in `ℝ³` and of a knot in `S³`
+through the generic presentations of KhovanovHomology §4.6 and the affine chart of LinkDiagrams
+§3.3, with comparison equivalences between choices.
 
-*Needs:* §3.1; KhovanovHomology §§4.2, 4.3, 4.6, 7.3; Tau Ceti
+*Needs:* §3.1; KhovanovHomology §4.6; LinkDiagrams §§1.9, 2.9, 3.3; Tau Ceti
 `TauCeti.OrientedPDCode.ReidemeisterEquiv`; Mathlib `HomotopyEquiv`.
 
 ### 3.3 Fork slides and the fork-compatible normalization
@@ -557,8 +559,9 @@ moves a `c`-labelled strand, over or under, across a merge `(a, b) → a + b` (o
 
 ### Dependencies
 
-Layers 1–2. KhovanovHomology §§4.2–4.3, 4.6, 7.3. Foams §§2.6–2.8. Tau Ceti: Reidemeister
-equivalence of codes. Mathlib: homotopy equivalences, shift functors and total complexes.
+Layers 1–2. KhovanovHomology §4.6. LinkDiagrams §§1.9, 2.9, 3.3. Foams §§2.6–2.8. Tau Ceti:
+Reidemeister equivalence of codes. Mathlib: homotopy equivalences, shift functors and total
+complexes.
 
 ## Layer 4: symmetries, connected sums and reduced homology
 
@@ -948,8 +951,10 @@ three- and four-term cancellations.
 - [Foams](../Foams/README.md) owns the gl(N) foam evaluation over `Λ_N`, state spaces,
   reconstruction and coefficient transport, the circle algebras `A_(a,N)`, the foam 2-category, its
   duality, the compiler and the disk categories. This roadmap evaluates nothing at the foam level.
-- [KhovanovHomology](../KhovanovHomology/README.md) owns diagram carriers, the planar move relation,
-  formal complexes with totalized insertion and smooth-link invariance.
+- [LinkDiagrams](../LinkDiagrams/README.md) owns diagram carriers, the local planar calculus, the
+  planar move relation and its dictionary, and the affine chart.
+- [KhovanovHomology](../KhovanovHomology/README.md) owns formal complexes with totalized insertion
+  and smooth-link invariance.
 - [SpectralSequencesAndConvergence](../SpectralSequencesAndConvergence/README.md) owns spectral
   sequences of filtered complexes and their convergence.
 - Cobordism maps, sign-fixed functoriality and every concordance statement about the invariants of
@@ -1070,9 +1075,13 @@ adjunctions); §6.5 (relations as the kernel of compilation, for §5.2); §§7.1
 
 ### From KhovanovHomology
 
-§§1.6, 1.8 (open models of tangle diagrams, the local planar calculus); §3.6 (formal complexes
-of diagrams with boundary and their totalized insertion, the pattern of §1.5); §§4.2–4.3, 4.6
-(planar move relation and dictionary, smooth-link invariance); §7.3 (the affine chart).
+§3.6 (formal complexes of diagrams with boundary and their totalized insertion, the pattern of
+§1.5); §4.6 (smooth-link invariance).
+
+### From LinkDiagrams
+
+§§1.6, 1.8 (open models of tangle diagrams, the local planar calculus); §§1.9, 2.9 (the planar move
+relation and its dictionary); §3.3 (the affine chart).
 
 ### From SpectralSequencesAndConvergence
 

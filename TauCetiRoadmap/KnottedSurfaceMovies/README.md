@@ -45,9 +45,11 @@ restriction of the unoriented statement to coherent data. The headline theorems 
   cobordisms in thickened surfaces; `F` an annulus gives annular link cobordisms.
 
 The [KhovanovHomology](../KhovanovHomology/README.md) roadmap supplies the movie theorem for link
-cobordisms in `ℝ³ × [0, 1]` together with its relative general-position floor, relative ambient
-extension and numbered list of movie moves; this roadmap localizes that analysis to discs of an
-arbitrary compact surface and does not rebuild it. The CerfTheory roadmap supplies Cerf's
+cobordisms in `ℝ³ × [0, 1]` with its numbered list of movie moves, and the
+[LinkDiagrams](../LinkDiagrams/README.md) roadmap the plane diagrams and their movies, the
+relative general-position floor, the relative ambient extension and the relative Reidemeister
+theorem in `ℝ³`; this roadmap localizes that analysis to discs of an arbitrary compact surface and
+does not rebuild it. The CerfTheory roadmap supplies Cerf's
 one-parameter theorem on cornered triads, which drives the Morse movie theorem, and the
 SurfacesInFourManifolds roadmap the neat surfaces, isotopies rel boundary and Morse position in
 products. [GeometricTopology](../GeometricTopology/README.md) supplies collars, gluing, compact
@@ -84,7 +86,7 @@ in its movie and Roseman forms, with gluing and the specializations.
    vertical face and to the products `T₀ × [0, ε)` and `T₁ × (1 − ε, 1]` near the horizontal
    faces. For oriented tangles `T₀`, `T₁`, an *oriented tangle cobordism* is one with an
    orientation inducing the given ones on the boundary, outward-normal-first, as in
-   KhovanovHomology's Conventions: at a regular slice, `(u, v)` is a positive basis of `T Σ` when
+   the Conventions of LinkDiagrams: at a regular slice, `(u, v)` is a positive basis of `T Σ` when
    `v` is a positive tangent vector of the slice and `dt(u) > 0`. Two tangle cobordisms are
    *equivalent* when a diffeotopy of `W` fixing a neighbourhood of `∂W` carries one onto the
    other, preserving orientations in the oriented setting. For `∂M = ∅` and oriented `Σ` this is
@@ -101,7 +103,7 @@ in its movie and Roseman forms, with gluing and the specializations.
    and 2 apply to a 3-manifold with boundary; no tangle or
    cobordism meets the boundary there, so neither the smoothing nor the collar there enters. The
    *projection* `p : F × I → F` forgets the depth, and at a crossing the strand with larger depth
-   is over, as in KhovanovHomology §8.1 for `ℝ² × ℝ`.
+   is over, as in LinkDiagrams §2.1 for `ℝ² × ℝ`.
 6. **Movies and time.** Movies are read in increasing `t`. A *local event* happens in a closed
    disc of the interior of `F` (diagrammatic events) or in a closed ball of the interior of `M`
    (Morse events), and is the identity outside it.
@@ -361,26 +363,26 @@ Let `M = F × I` (Convention 5). A *diagram on `F` rel `E`* is a generic smooth 
 a compact 1-manifold (oriented, in the oriented setting), given as finitely many circles and arcs,
 with transverse double points carrying over/under data, whose arcs end at the points `p(E)`, are
 radial and free of crossings on the collar of `∂F`, and carry at each endpoint the depth of the
-corresponding point of `E`; realize it by finite polygonal models in charts, as KhovanovHomology
-§§1.6 and 8.1 do for plane diagrams. Construct:
+corresponding point of `E`; realize it by finite polygonal models in charts, as LinkDiagrams
+§§1.6 and 2.1 do for plane diagrams. Construct:
 
 - its *lift*, a tangle in `F × I` rel `E` determined up to isotopy rel boundary through tangles
   projecting to the same diagram;
 - its PD-code with boundary ports: crossings, arcs, the cyclic order at each crossing given by the
   orientation of `F`, and boundary ports in the cyclic order of each component of `∂F`; for `F` a
-  disc this is a tangle diagram in the sense of KhovanovHomology §1.6, and for `E = ∅` a code that
+  disc this is a tangle diagram in the sense of LinkDiagrams §1.6, and for `E = ∅` a code that
   need not be planar, whose ribbon surface (Tau Ceti's `TauCeti.PDCode.toPermutationTriple`) maps
   to a regular neighbourhood of the diagram in `F`;
 - *planar isotopies*: the action of paths of diffeomorphisms of `F` fixing the collar of `∂F`;
 - *Reidemeister events*: first, second and third moves in a closed disc of the interior of `F`,
   with all over/under choices (and all orientations, in the oriented setting), in the normal
-  forms of KhovanovHomology §8.6.
+  forms of LinkDiagrams §2.6.
 
-*Needs:* §1.1; KhovanovHomology §§1.6, 8.1–8.2; GeometricTopology §§1.1, 1.7; Tau Ceti
+*Needs:* §1.1; LinkDiagrams §§1.6, 2.1–2.2; GeometricTopology §§1.1, 1.7; Tau Ceti
 `TauCeti.OrientedPDCode`, `TauCeti.PDCode.toPermutationTriple`.
 
 **Checks.**
-- On the torus the one-crossing code whose opposite slots are joined (KhovanovHomology §1.5,
+- On the torus the one-crossing code whose opposite slots are joined (LinkDiagrams §1.5,
   first Check) is the PD-code of a diagram on `T²`, and of no diagram on the plane.
 
 ### 3.2 The relative Reidemeister theorem
@@ -395,13 +397,13 @@ Route: the bad strata of the projection (cusps, tangencies, triple points, and t
 coincidences) are defined by finitely many jets of `p` at finitely many points of the tangle, so
 each lies over a disc of `F`. Cover the compact part of `F` outside the collar by finitely many
 coordinate discs, and in each apply the relative finite-jet, transversality and codimension
-analysis of KhovanovHomology §8.4 and the one-parameter normal forms of KhovanovHomology §8.6,
+analysis of LinkDiagrams §2.4 and the one-parameter normal forms of LinkDiagrams §2.6,
 whose local models are those of `ℝ² × ℝ`; make the perturbations by the relative ambient extension
-of KhovanovHomology §8.5, fixed on the collar of `∂F × I` and on the endpoint germs. Compactness
+of LinkDiagrams §2.5, fixed on the collar of `∂F × I` and on the endpoint germs. Compactness
 gives the finite event subdivision. For `F` a disc this is the relative Reidemeister theorem for
-tangles in a ball; for `F ⊂ ℝ²` a large disc and `E = ∅` it agrees with KhovanovHomology §8.6.
+tangles in a ball; for `F ⊂ ℝ²` a large disc and `E = ∅` it agrees with LinkDiagrams §2.6.
 
-*Needs:* §3.1; KhovanovHomology §§8.4–8.6; DiagrammaticCoherence §1.3 (generic one-parameter
+*Needs:* §3.1; LinkDiagrams §§2.4–2.6; DiagrammaticCoherence §1.3 (generic one-parameter
 families relative to endpoint germs); GeometricTopology §§1.7, 3.3.
 
 **Checks.**
@@ -445,7 +447,7 @@ Define the *movie relations* by transporting the relations of KhovanovHomology �
 The dictionary with Bar-Natan's numbering MM1–MM15 and with Carter–Rieger–Saito's word
 presentation is KhovanovHomology §7.5's and is used unchanged.
 
-*Needs:* §§2.1–2.2, 3.1; KhovanovHomology §§7.4–7.5.
+*Needs:* §§2.1–2.2, 3.1; KhovanovHomology §7.5; LinkDiagrams §3.4.
 
 ### 4.2 The movie theorem
 
@@ -472,8 +474,8 @@ neighbourhood of an arc, project to Jacobsson's move 9 (a birth beside a strand 
 saddle joining the new circle to it) and its time reversal, up to planar-isotopy relations; (d) distant
 interchange of Morse events projects to distant interchange. For (a) and (b) apply the
 two-parameter codimension analysis, finite determinacy and normal forms of KhovanovHomology §7.5 in
-the coordinate discs, through the relative general-position floor of KhovanovHomology §8.4 and the
-relative extension of KhovanovHomology §8.5, fixed on the collar of `∂F × I × [0, 1]` and on the
+the coordinate discs, through the relative general-position floor of LinkDiagrams §2.4 and the
+relative extension of LinkDiagrams §2.5, fixed on the collar of `∂F × I × [0, 1]` and on the
 end collars; the local models are those of the `ℝ²` case and are not rebuilt. The global input is
 the homotopy relation on paths of diffeomorphisms of `F`, which (a) produces from the two-parameter
 family of planar isotopies over the complement of the singular points.
@@ -487,7 +489,8 @@ surface, with no orientability hypothesis and with unoriented diagrams (Carter�
 as restated in Graham, *Grid movies*, §1 and Theorem 1.7), as is Roseman's theorem (Roseman, §1 and §2, Theorem 1). The
 oriented form follows by Convention 7.
 
-*Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §§7.5, 8.4–8.5; GeometricTopology §§1.7, 3.1, 3.3.
+*Needs:* §§2.3–2.4, 3.2, 4.1; KhovanovHomology §7.5; LinkDiagrams §§2.4–2.5; GeometricTopology
+§§1.7, 3.1, 3.3.
 
 **Checks.**
 - *Loops of planar isotopies are not trivial.* On `F = T²`, let `K` be a knot diagram in a disc
@@ -531,7 +534,7 @@ finitely many jets over a ball, and Carter–Saito obtain the movie moves by sli
 (*Reidemeister moves for surface isotopies and their interpretation as moves to movies*, main
 theorem, restated as Graham, *Grid movies*, Theorem 1.7).
 
-*Needs:* §§4.1–4.2; KhovanovHomology §§7.5, 8.4–8.5.
+*Needs:* §§4.1–4.2; KhovanovHomology §7.5; LinkDiagrams §§2.4–2.5.
 
 ### 4.4 Gluing and planar insertion
 
@@ -568,7 +571,7 @@ relations.
 - *Links in `ℝ³`.* In the oriented setting, for `F` a closed disc of radius `R` in `ℝ²`, `J` a
   compact interval and `E = ∅`, inclusion, after the affine rescaling `J ≅ I` of the depth,
   identifies the category of oriented cobordisms in `Cob(F × I, ∅)` with the oriented link
-  cobordisms in `ℝ³ × [0, 1]` (KhovanovHomology §7.3) contained in `int(F × J) × [0, 1]`, and
+  cobordisms in `ℝ³ × [0, 1]` (LinkDiagrams §3.3) contained in `int(F × J) × [0, 1]`, and
   every link cobordism in `ℝ³ × [0, 1]` and every isotopy between two of them is contained in
   `int(F × J) × [0, 1]` for some such disc and interval (compactness, of the surfaces of the
   isotopy together). Under this identification §4.2 is KhovanovHomology §7.5, with the same movies
@@ -584,7 +587,7 @@ relations.
   `F × [0, 1]²` (Queffelec–Wedrich, *Khovanov homology and categorification of skein modules*,
   Definition 4.1 and Lemma 4.2), with the planar-isotopy relations made explicit.
 
-*Needs:* §§4.2, 4.4; KhovanovHomology §§7.1, 7.3, 7.5.
+*Needs:* §§4.2, 4.4; KhovanovHomology §7.5; LinkDiagrams §§3.1, 3.3.
 
 **Checks.**
 - For `F` a disc, the group of diffeomorphisms of `F` fixing its collar is contractible (Smale,
@@ -633,8 +636,10 @@ Reidemeister theorem in `F × I` (Layer 3); and the relative movie theorem in `(
 in its movie and Roseman forms, its gluing and its specializations (Layer 4).
 
 Owned elsewhere and consumed: the local two-parameter analysis of movies in `ℝ³ × [0, 1]`, the
-numbered list of movie moves with its dictionaries, the relative general-position floor and the
-relative ambient extension (KhovanovHomology §§7.4–7.6, 8.4–8.6); Cerf's one-parameter theory on
+numbered list of movie moves with its dictionaries and the movie Euler count (KhovanovHomology
+§§7.5–7.6); plane diagrams and their movies, the link-cobordism category of `ℝ³ × [0, 1]`, the
+relative general-position floor, the relative ambient extension and the one-parameter normal forms
+(LinkDiagrams §§1.5–1.6, 2.1–2.2, 2.4–2.6, 3.1, 3.3–3.4); Cerf's one-parameter theory on
 cornered triads (CerfTheory Layers 1–2); neat surfaces, isotopy rel boundary and Morse position in
 products `Y × [0, 1]` (SurfacesInFourManifolds Layers 1 and 5 and the Morse-position statement
 and Euler count of §7.1); generic one-parameter families of
@@ -665,12 +670,17 @@ immersed surfaces; and diagrammatic presentations of tangles in
 
 ### From TauCetiRoadmap.KhovanovHomology
 
-[KhovanovHomology](../KhovanovHomology/README.md) §§1.5–1.6 (open models of tangle diagrams), §7.3
-(the affine chart), §7.4 (local events and movies), §7.5 (the movie presentation theorem in
-`ℝ³ × [0, 1]`, its local schemata, codimension analysis, normal forms and numbering dictionaries),
-§7.6 (the movie Euler count), §8.1 (plane realizations and the crossing convention), §8.4 (relative
-general position), §8.5 (relative ambient extension) and §8.6 (the relative labelled Reidemeister
-theorem and its normal forms). Used in Layers 3 and 4.
+[KhovanovHomology](../KhovanovHomology/README.md) §7.5 (the movie presentation theorem in
+`ℝ³ × [0, 1]`, its local schemata, codimension analysis, normal forms and numbering dictionaries)
+and §7.6 (the movie Euler count). Used in Layer 4.
+
+### From TauCetiRoadmap.LinkDiagrams
+
+[LinkDiagrams](../LinkDiagrams/README.md) §§1.5–1.6 (open models of tangle diagrams), §2.1 (plane
+realizations and the crossing convention), §2.2 (complement regions and orientation), §2.4
+(relative general position), §2.5 (relative ambient extension), §2.6 (the relative labelled
+Reidemeister theorem and its normal forms), §3.1 (collared link cobordisms), §3.3 (the affine
+chart) and §3.4 (local events and movies), with its Conventions. Used in Layers 3 and 4.
 
 ### From TauCetiRoadmap.CerfTheory
 

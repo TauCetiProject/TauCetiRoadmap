@@ -79,7 +79,7 @@ words decodes the blossoming tree of a simple triangulation. The topological sid
 combinatorial map on a surface, the Heffter–Edmonds–Ringel correspondence between cellular
 drawings and rotation systems, Euler's formula for graphs embedded in surfaces, planarity of
 graphs) is outside this roadmap. The relations with
-PlanarTopology and SurfaceTopology, with GeometricTopology and with Foams and KhovanovHomology
+PlanarTopology and SurfaceTopology, with GeometricTopology and with Foams and LinkDiagrams
 are each stated once, in Scope and ownership.
 
 Layer 1 defines combinatorial maps and their invariants. Layer 2 builds labelled trees, the
@@ -1886,7 +1886,7 @@ Related roadmaps, compared here and not used:
   a generalized map to `CombinatorialMap` needs a closed surface with a chosen orientation. Here
   `equivMapTriple` identifies oriented dart maps with triples whose second permutation is a
   fixed-point-free involution.
-- **Foams 2.4 and KhovanovHomology 1.6.** The componentwise Euler test for the rotation systems of
+- **Foams 2.4 and LinkDiagrams 1.6.** The componentwise Euler test for the rotation systems of
   compatibly planar webs, and the disc/band models of planar diagram codes whose boundary cycles are
   the faces, are narrower targets on rotations and edge involutions, built there on Tau Ceti's
   triple and ribbon-graph comparisons; nothing here uses or restates them.
