@@ -164,9 +164,10 @@ end Triangulated
 
 section FiniteDimensionalAlgebra
 
-/-- Layer 2, §2.1: a simple-minded collection in the bounded derived category of finitely
-generated modules over a finite-dimensional algebra has exactly as many members as the algebra has
-isomorphism classes of simple modules. -/
+/-- Layer 2, §2.1 (Koenig–Yang, Corollary 5.5 with Proposition 5.4, there for finite
+collections): a simple-minded collection in the bounded derived category of finitely generated
+modules over a finite-dimensional algebra has exactly as many members as the algebra has
+isomorphism classes of simple modules; in particular it is finite. -/
 theorem card_eq_of_isSimpleMinded (k : Type u) [Field k] (A : Type u) [Ring A] [Algebra k A]
     [FiniteDimensional k A] [IsNoetherianRing A] [HasDerivedCategory.{w} (FGModuleCat.{u} A)]
     {n : ℕ} (L : Fin n → FGModuleCat.{u} A) (hL : ∀ i, Simple (L i))

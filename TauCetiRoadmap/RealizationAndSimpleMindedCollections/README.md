@@ -501,10 +501,12 @@ Let `Λ` be a finite-dimensional algebra over `k` (Convention 11) with simple mo
   essentially small with finite-dimensional Hom spaces over `k`.
 - `(Lᵢ)` is a simple-minded collection in `Dᵇ(mod Λ)` whose t-structure is the standard one
   (§1.5).
-- *Count* (`card_eq_of_isSimpleMinded` in `Suggested.lean`): every simple-minded collection in
-  `Dᵇ(mod Λ)` has exactly `n` members. The route: its heart `A` has `AbelianK0 A ≅ ℤ^{#S}` when `S`
-  is finite (BridgelandStability §8.2), `AbelianK0 A ≅ TriangulatedK0 (Dᵇ(mod Λ)) ≅ AbelianK0 (mod Λ)
-  ≅ ℤⁿ` (BridgelandStability §1.1); if `S` had `n + 1` distinct members, their classes would be
+- *Count* (`card_eq_of_isSimpleMinded` in `Suggested.lean`; Koenig–Yang, Corollary 5.5 with
+  Proposition 5.4, there for finite collections; the route below also rules out infinite ones):
+  every simple-minded collection in `Dᵇ(mod Λ)` has exactly `n` members. The route: its heart `A`
+  has `AbelianK0 A ≅ ℤ^{#S}` when `S` is finite (BridgelandStability §8.2),
+  `AbelianK0 A ≅ TriangulatedK0 (Dᵇ(mod Λ)) ≅ AbelianK0 (mod Λ) ≅ ℤⁿ` (BridgelandStability
+  §1.1); if `S` had `n + 1` distinct members, their classes would be
   linearly independent in `K₀ ≅ ℤⁿ`, as the Jordan–Hölder multiplicities `[− : Sᵢ]` of the heart
   (BridgelandStability §3.3) are additive on short exact sequences and separate them.
 - Every member of a simple-minded collection has `End(Sᵢ)` a division algebra finite over `k`.
@@ -695,9 +697,9 @@ translation. For a morphism `f : X → Y` in the heart of `t_F`, complete `f ∘
 distinguished triangle `s⁻¹X → Y → Z → (s⁻¹X)[1]`; by induction on the filtration length, using
 (fcat7) for the inductive step, the equivalence of §4.3 sends `Y → Z → (s⁻¹X)[1]` to the mapping
 cone sequence of the complex map of `f`. So `real` sends the standard triangles of
-`TauCeti.HomotopyCategory.Bounded A` to distinguished triangles. Beilinson's Appendix asserts
-triangulatedness from the axioms without (fcat7); no proof of that is known (Psaroudakis–Vitória,
-Remark 3.12(ii)).
+`TauCeti.HomotopyCategory.Bounded A` to distinguished triangles. Psaroudakis–Vitória (Remark
+3.12(ii)) take triangulatedness to be implicit in Beilinson's Appendix, whose axioms do not
+include (fcat7), and know of no proof of it that does without (fcat7).
 
 *Needs:* §§4.1–4.3; §0.6 (to name the `Ext¹` comparison); Tau Ceti
 `TauCeti.HomotopyCategory.Bounded`, `TauCeti.DerivedCategory.Bounded.Qh`,
@@ -894,8 +896,22 @@ under `stableHull⁻¹`. Prove:
   the heart iff the effaceability condition holds; when `A` has enough projectives this agrees with
   DerivedInfinityCategories §5.6.1 restricted to bounded objects (HA, Proposition 1.3.3.7).
 
-*Needs:* §§4.5, 5.1, 5.3; §5.5 (for the second item only); Part StableInfinityCategories
-§§3.3.1, 3.3.3, 3.5.1, 8.1.1; DerivedInfinityCategories §5.6.1.
+The second item uses no filtered enhancement. Through §5.1, `h(real_C)` is a triangulated functor
+`F : DerivedCategory.Bounded A → hC` (Part StableInfinityCategories §2.3) with
+`F ∘ singleFunctor A 0` isomorphic to the inclusion of the heart, and the comparison holds for
+every such `F`. In negative degrees both sides vanish; in degree 0 the comparison is bijective
+because `singleFunctor A 0` and `F ∘ singleFunctor A 0` are fully faithful. In degree 1, `F` sends
+the triangle of a short exact sequence of `A` to a distinguished triangle on the same sequence,
+whose third map is unique (Dyer, Lemma 1.4(f)); so, with both sides identified with Yoneda
+`Ext¹_A` by §0.6, the comparison is the identity. In degree 2, every `α ∈ Ext²_A(X, Y)` is the
+connecting map `X → L[1]` of a short exact sequence `0 → L → M → X → 0` of `A` followed by a class
+`δ ∈ Ext¹_A(L, Y)`; if `F(α) = 0`, the degree-1 bijections for `(M, Y)` and `(L, Y)` make `δ` the
+restriction of a class in `Ext¹_A(M, Y)`, so `α = 0` (the injectivity step of the proof of
+Psaroudakis–Vitória, Theorem 3.11(iii), at `n = 2`, which uses only these properties of `F`). The
+equivalence criterion is §4.5 for `F`.
+
+*Needs:* §§0.6, 4.5, 5.1, 5.3; Part StableInfinityCategories §§1.7, 2.3, 3.3.1, 3.3.3, 3.5.1,
+8.1.1; DerivedInfinityCategories §5.6.1.
 
 **Checks.**
 - For `C = Dᵇ(A)`, `real_C ≃ 𝟭`.
