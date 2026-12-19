@@ -9,8 +9,8 @@ independent uniform variables, one for every subset `a` of `ℕ` with at most `k
 exchangeable random `k`-uniform hypergraph with `k ≥ 1` this becomes a hypergraphon
 representation: `e` is an edge exactly when `U_e < W(U_∅, (U_a)_{∅ ≠ a ⊊ e})` for a symmetric
 measurable `W`. The hypergraph is a mixture, over the global variable `U_∅`, of samples from
-single hypergraphons. Dissociated laws, ergodic laws and extreme exchangeable laws are the same,
-and they are exactly the samples from a single hypergraphon.
+single hypergraphons. Among exchangeable laws, the dissociated, the ergodic and the extreme ones
+are the same, and they are exactly the samples from a single hypergraphon.
 
 Already in arity three the representation needs a uniform for every pair. A triple reads the
 uniforms of its three pairs, and two triples sharing a pair read the same pair uniform. This
@@ -668,7 +668,7 @@ Prove:
 - **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture.** There is a measurable
   symmetric `W : I × (ProperFace k → I) → I` such that the law is the mixture over `t` uniform of
   the samples of `W (t, ·)`;
-- **dissociated laws are samples of a single hypergraphon.**
+- **exchangeable dissociated laws are samples of a single hypergraphon.**
 
 The threshold `W` is the conditional probability of an edge given the lower uniforms. It comes
 from §3.2 by integrating out the top uniform, with Tau Ceti's
@@ -681,6 +681,9 @@ from §3.2 by integrating out the top uniform, with Tau Ceti's
 - Austin's red-pair hypergraph is the sample of
   `W = 1 - ∏ over the three pairs of 1{U_pair ≥ 1/2}`. This is a hypergraphon that ignores its
   vertex arguments.
+- Exchangeability is needed in the single-hypergraphon statement. At `k = 1` the point mass at
+  the array whose only edge is `{0}` is dissociated, but it is not exchangeable, so it is no
+  sample.
 - The hypothesis `1 ≤ k` is needed. At `k = 0` the only potential edge is `∅`, and the constant
   hypergraphon `1/2` samples a fair bit. Both restrictions along disjoint embeddings read that
   same bit, so the sample is not dissociated. The representation of §3.2 still covers `k = 0`.
