@@ -363,14 +363,19 @@ The proof has four steps:
    `condDistrib`), and conclude that it is the conditional law given `𝒯`.
 3. **Transport.** Move the kernel to every other `e` by permutations of the even vertices. This
    gives a kernel on local views that is symmetric almost everywhere.
-4. **Symmetrize.** Average the kernels transported by the finitely many permutations of the
-   positions. The average is an explicit version that is symmetric pointwise, as
-   `IsSymmetricKernel` requires. Tau Ceti's `exists_kernel_of_ae_condExpKernel` and
-   `exists_measurable_map_prod_volume_eq_compProd` turn the result into a measurable kernel and
-   its coding.
+4. **Symmetrize and sample.** Average the kernels transported by the finitely many permutations
+   of the positions. The average `P` is a version that is symmetric pointwise, as
+   `IsSymmetricKernel` requires, and measurable as a finite average of measurable kernels. Sample
+   it with the coding of §1.4, which is the sampler the statement prescribes. Tau Ceti's
+   `map_volume_unitIntervalCoding` says that `unitIntervalCoding β (P v)` pushes the uniform law
+   to `P v`. Then `Kernel.map_prod_eq_compProd_of_map`, with base measure `ρ.map enrich`, kernel
+   `y ↦ P (view e y)` and sampler `(y, t) ↦ unitIntervalCoding β (P (view e y)) t`, identifies
+   the sampled pair with `ρ.map enrich ⊗ₘ (y ↦ P (view e y))`. By steps 1–3 this is the joint law
+   of the enrichment and `topEven x e`, so the enrichment is kept as the first coordinate.
 
 *Needs:* §§1.4, 2.1; Mathlib `ProbabilityTheory.condDistrib`; Tau Ceti
-`exists_kernel_of_ae_condExpKernel`, `exists_measurable_map_prod_volume_eq_compProd`.
+`map_volume_unitIntervalCoding`, `measurable_uncurry_unitIntervalCoding`,
+`Kernel.map_prod_eq_compProd_of_map`.
 
 **Checks.**
 
@@ -781,7 +786,7 @@ The following are outside this roadmap:
 
 - `TauCeti.Probability.unitIntervalCoding`, `measurable_uncurry_unitIntervalCoding`,
   `map_volume_unitIntervalCoding`, `map_prod_infinitePi_eq_of_ae_map_eq`,
-  `exists_kernel_of_ae_condExpKernel`, `exists_measurable_map_prod_volume_eq_compProd`
+  `ProbabilityTheory.Kernel.map_prod_eq_compProd_of_map`
   (`Probability/Kernel/Randomization.lean`).
 - `ProbabilityTheory.iCondIndepFun.map_prod_pi_eq_of_map_prod_eq`
   (`Probability/Kernel/ConditionalRandomization.lean`);
