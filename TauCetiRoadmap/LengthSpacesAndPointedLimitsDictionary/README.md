@@ -1411,7 +1411,7 @@ Stated elsewhere and used here, not restated:
   and the metric of Székelyhidi, (3), is the Riemannian distance of an open submanifold followed
   by Mathlib's completion;
 - correspondences, distortion and `ghDist = ½·inf distortion`: Tau Ceti (TopologicalDataAnalysis
-  5.4); metric couplings and their gluing: Tau Ceti; the coupling of a correspondence:
+  §5.4); metric couplings and their gluing: Tau Ceti; the coupling of a correspondence:
   GromovHausdorffProkhorov §1.4, whose formula 1.2 verifies for relations between carriers in any
   universe;
 - compact spaces up to isometry and the Gromov–Hausdorff distance: Mathlib's `GromovHausdorff`;
