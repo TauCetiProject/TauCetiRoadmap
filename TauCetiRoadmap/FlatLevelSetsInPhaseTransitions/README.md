@@ -329,9 +329,10 @@ below, with the viscosity property of §1.2 at the contact points and the measur
 Krylov–Safonov type for contact sets (Savin survey, Proposition 6.1, proved from the estimate of
 Aleksandrov–Bakelman–Pucci type of Lemmas 6.2 and 6.3 and the covering lemma 6.4), gives contact
 points below `{x_n = −ε/2}` whose projections to `ξᗮ` cover all but a fraction `μ` of the disc of
-radius `3/10` about `z'`; sliding paraboloids of opening `10ε/3` from above, which touch `∂F` in
-`{x_n ≥ −ε/2}` because `0 ∈ ∂F`, gives a second set of contact points whose projection has
-measure at least `c₀(n)`. For `μ` small the two projections overlap in measure `c₀/2`, so
+radius `3/10` about `z'`; sliding paraboloids of opening `10³ε` and centres `‖y'‖ ≤ 10⁻²` from
+above, which touch `∂F` in `{‖x'‖ < 1/10, x_n ≥ −ε/2}` because `0 ∈ ∂F`, gives a second set of
+contact points whose projection has measure at least `c₀(n)`. For `μ` small the two projections
+overlap in measure `c₀/2`, so
 `P(F; B_{1/2}(0)) ≥ Hⁿ⁻¹(disc of radius 1/2) + c₀/3`, while comparison with `{x_n ≤ −ε}` gives
 `P(F; B_{1/2}(0)) ≤ Hⁿ⁻¹(disc of radius 1/2) + Cε`, which is impossible for small `ε`.
 
