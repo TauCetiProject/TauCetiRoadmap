@@ -10,17 +10,21 @@ specification.
 
 The file pins forms and their common nontrivial zeros, the properties `C_i(d)`, `C_i` and `C_i` for
 systems, the headline theorems of Layer 0 (Chevalley–Warning as a `C_1` statement, algebraic
-extensions, norms, Tsen–Lang), Greenberg's approximation theorem and the power series theorem of
-Layer 1, and the theorems of Ax–Kochen in Layer 2 with Terjanian's form.
+extensions, norms, Tsen–Lang), the theorems of Layer 1 (approximate zeros of forms, power series
+fields, Lang's theorem for `W(k)`), and the theorems of Ax–Kochen in Layer 2 with Terjanian's form.
+
+Greenberg's approximation theorem itself is GeometricMotivicIntegration's `greenberg` (README 1.1).
+
+Declarations marked *corollary* follow in a few lines from the declarations they name; they are
+kept for readability and are not separate targets.
 
 Some sections are stated in `README.md` only:
 - 0.2, systems of one degree, and the normic forms of 0.1, are lemmas on the way to 0.4–0.5;
-- 1.3, Lang's theorem for `W(k)`, is one line on Mathlib's `WittVector` once 1.1 is in place;
 - 2.1, the sentences `σ(d, n)`, need a coding of the general form as a ring formula;
 - 2.4 needs PadicallyClosedFields' carriers.
 
 Suggested homes: `TauCeti/FieldTheory/QuasiAlgebraicallyClosed.lean`,
-`TauCeti/RingTheory/DiscreteValuationRing/Greenberg.lean`,
+`TauCeti/RingTheory/DiscreteValuationRing/ApproximateZeros.lean`,
 `TauCeti/NumberTheory/Padics/ArtinConjecture.lean`.
 -/
 
@@ -58,11 +62,11 @@ def IsCiForSystems (i : ℕ) : Prop :=
 
 variable {K}
 
-/-- **0.1** The case of one form. -/
+/-- **0.1** The case of one form. Corollary: the case `r = 1` of the definition. -/
 theorem IsCiForSystems.isCi {i : ℕ} (h : IsCiForSystems K i) : IsCi K i :=
   sorry
 
-/-- **0.1** Monotonicity in `i`. -/
+/-- **0.1** Monotonicity in `i`. Corollary: `Nat.pow_le_pow_right`. -/
 theorem IsCi.mono {i j : ℕ} (h : IsCi K i) (hij : i ≤ j) : IsCi K j :=
   sorry
 
@@ -110,7 +114,8 @@ theorem IsCiForSystems.of_isTranscendenceBasis {L : Type*} [Field L] [Algebra K 
   sorry
 
 /-- **0.5** Tsen's theorem: a field of transcendence degree `1` over an algebraically closed field
-is `C_1`. -/
+is `C_1`. This is the `C_1` statement of SchemeAndStackFoundations' `tsen_theorem` (its §2.16).
+Corollary: `isCi_zero_iff` and `IsCi.of_isTranscendenceBasis`. -/
 theorem isCi_one_of_isTranscendenceBasis [IsAlgClosed K] {L : Type*} [Field L] [Algebra K L]
     {x : Fin 1 → L} (hx : IsTranscendenceBasis K x) : IsCi L 1 :=
   sorry
@@ -121,15 +126,14 @@ end Layer0
 
 section Layer1
 
-/-- **1.1** Greenberg's approximation theorem over a complete discrete valuation ring (Greenberg
-Thm. 1): approximate zeros of a system lie close to exact zeros, with a linear loss of precision. -/
-theorem exists_approx_eval_eq_zero (R : Type*) [CommRing R] [IsDomain R]
+/-- **1.1** Over a complete discrete valuation ring with uniformizer `t`, polynomials with a common
+zero modulo every `t ^ ν` that has a unit coordinate have a common zero with a unit coordinate
+(from GeometricMotivicIntegration's Greenberg theorem, Greenberg Thm. 1). -/
+theorem exists_isUnit_eval_eq_zero_of_forall_pow (R : Type*) [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
-    {t : R} (ht : Irreducible t) {r n : ℕ} (F : Fin r → MvPolynomial (Fin n) R) :
-    ∃ N c s : ℕ, 1 ≤ N ∧ 1 ≤ c ∧ ∀ ν, N ≤ ν → ∀ x : Fin n → R,
-      (∀ j, eval x (F j) ∈ Ideal.span {t ^ ν}) →
-      ∃ y : Fin n → R, (∀ j, eval y (F j) = 0) ∧
-        ∀ m, y m - x m ∈ Ideal.span {t ^ (ν / c - s)} :=
+    {t : R} (ht : Irreducible t) {r n : ℕ} (F : Fin r → MvPolynomial (Fin n) R)
+    (h : ∀ ν, ∃ x : Fin n → R, (∀ j, eval x (F j) ∈ Ideal.span {t ^ ν}) ∧ ∃ m, IsUnit (x m)) :
+    ∃ y : Fin n → R, (∀ j, eval y (F j) = 0) ∧ ∃ m, IsUnit (y m) :=
   sorry
 
 /-- **1.2** Greenberg Thm. 2: if `k` is `C_i`, then `k((t))` is `C_{i+1}`. -/
@@ -142,9 +146,16 @@ theorem IsCiForSystems.laurentSeries {k : Type*} [Field k] {i : ℕ} (h : IsCiFo
     IsCiForSystems (LaurentSeries k) (i + 1) :=
   sorry
 
-/-- **1.2** `𝔽_p((t))` is `C_2` for systems. -/
+/-- **1.2** `𝔽_p((t))` is `C_2` for systems. Corollary: `isCiForSystems_one_of_finite` and
+`IsCiForSystems.laurentSeries`. -/
 theorem isCiForSystems_two_laurentSeries_zmod (p : ℕ) [Fact p.Prime] :
     IsCiForSystems (LaurentSeries (ZMod p)) 2 :=
+  sorry
+
+/-- **1.3** Lang's theorem: for `k` algebraically closed of characteristic `p`, the fraction field
+of the Witt vectors `W(k)` is `C_1` (Serre II.3.3(c); Greenberg Note 1). -/
+theorem isCi_one_fractionRing_wittVector (p : ℕ) [Fact p.Prime] (k : Type*) [Field k]
+    [CharP k p] [IsAlgClosed k] : IsCi (FractionRing (WittVector p k)) 1 :=
   sorry
 
 end Layer1
@@ -161,9 +172,18 @@ theorem exists_finset_hasCommonZeros_padic {r : ℕ} (d : Fin r → ℕ) (hd : �
       ∀ n, ∑ j, d j ^ 2 < n → HasCommonZeros ℚ_[p] d n :=
   sorry
 
-/-- **2.2** The case of one form: `ℚ_p` is `C_2(d)` for almost all `p`. -/
+/-- **2.2** The case of one form: `ℚ_p` is `C_2(d)` for almost all `p`. Corollary:
+`exists_finset_hasCommonZeros_padic` for `![d]`. -/
 theorem exists_finset_isCiOfDegree_padic (d : ℕ) (hd : 0 < d) :
     ∃ A : Finset ℕ, ∀ (p : ℕ) [Fact p.Prime], p ∉ A → IsCiOfDegree ℚ_[p] 2 d :=
+  sorry
+
+/-- **2.2** Over a number field `k`, the completions of `k` at all but finitely many finite places
+are `C_2` for systems of degrees `d` (LogicAndDefinabilityInNumberTheory §1.5(a)). -/
+theorem exists_finset_hasCommonZeros_adicCompletion (k : Type*) [Field k] [NumberField k]
+    {r : ℕ} (d : Fin r → ℕ) (hd : ∀ j, 0 < d j) :
+    ∃ S : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k)),
+      ∀ v ∉ S, ∀ n, ∑ j, d j ^ 2 < n → HasCommonZeros (v.adicCompletion k) d n :=
   sorry
 
 /-- **2.3** Ax–Kochen I, Thm. 1: for polynomials over `ℤ`, at almost all primes every common zero
@@ -211,7 +231,8 @@ theorem terjanianForm_eval_eq_zero (x : Fin 18 → ℚ_[2])
     (hx : eval x (map (Int.castRingHom ℚ_[2]) terjanianForm) = 0) : x = 0 :=
   sorry
 
-/-- **2.5, Check** Hence the exceptional set in degree `4` contains `2`. -/
+/-- **2.5, Check** Hence the exceptional set in degree `4` contains `2`. Corollary:
+`terjanianForm_isHomogeneous` and `terjanianForm_eval_eq_zero`. -/
 theorem not_isCiOfDegree_padic_two_four : ¬ IsCiOfDegree ℚ_[2] 2 4 :=
   sorry
 

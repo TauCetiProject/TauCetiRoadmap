@@ -504,7 +504,8 @@ GaloisCharacterizationOfPadicallyClosedFields is a planned roadmap of the same s
   whose absolute Galois group is an open subgroup of `G_{ℚ_p}` is p-adically closed. Layer 5's
   uniqueness and definability of the p-valuation (Thm. 6.15).
 - **CiFieldsAndArtinsConjecture.** 3.3: a p-adically closed field of p-rank `1` is elementarily
-  equivalent to `ℚ_p`, so Artin's conjecture holds in it outside the exceptional set.
+  equivalent to `ℚ_p`, so for each degree vector `d` and each `p` outside the finite exceptional
+  set `A(d)` it has Artin's property (CiFieldsAndArtinsConjecture §2.4).
 - **LogicAndDefinabilityInNumberTheory.** Its §2.2 states Macintyre's elimination over a fixed
   finite extension `F` of `ℚ_p` in the ring language with coefficients from `F` and the power
   predicates. Thm. 5.6 here is the uniform statement for all p-adically closed fields of p-rank

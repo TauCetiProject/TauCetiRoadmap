@@ -38,7 +38,7 @@ valuation subrings, henselian local rings and Witt vectors, and on RigidAnalytic
 supplies quantifier elimination for algebraically closed valued fields. It feeds
 PadicallyClosedFields, whose classification of `p`-adically closed fields of `p`-rank `d` uses the
 finitely ramified case, and CiFieldsAndArtinsConjecture, which uses the residue characteristic `0`
-theorem and the decidable theory of `ℚ_p` beside the asymptotic transfer of
+theorem and the axioms of `Th(ℚ_p)` beside the asymptotic transfer of
 LogicAndDefinabilityInNumberTheory.
 
 Layer 0 fixes the language and interprets the residue field and the value group. Layer 1 treats

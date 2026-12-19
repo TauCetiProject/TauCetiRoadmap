@@ -29,14 +29,15 @@ have a common nontrivial zero in `ℚ_p` for almost all `p`. The exceptional set
 
 The roadmap builds on LogicAndDefinabilityInNumberTheory, which supplies the transfer between
 `ℚ_p` and `𝔽_p((t))` for large `p`; on AxKochenErshov, which supplies the theory of henselian
-fields of residue characteristic `0` and the decidable theory of `ℚ_p`, used for the
-computability of the exceptional set; on PadicallyClosedFields, whose fields of `p`-rank `1` inherit
+fields of residue characteristic `0` and the axioms of `Th(ℚ_p)`, used for the computability of
+the exceptional set; on GeometricMotivicIntegration, which supplies Greenberg's approximation
+theorem; on PadicallyClosedFields, whose fields of `p`-rank `1` inherit
 Artin's conjecture from `ℚ_p`; and on Mathlib's Chevalley–Warning theorem. SchemeAndStackFoundations
 states Tsen's theorem with its consequences for the Brauer group.
 
 Layer 0 is the theory of `C_i` fields: definitions, systems, finite fields, algebraic extensions
-and the Tsen–Lang theorem. Layer 1 is Greenberg's approximation theorem and Lang's theorems on
-complete discretely valued fields. Layer 2 is Artin's conjecture for almost all `p`, Ax–Kochen's
+and the Tsen–Lang theorem. Layer 1 applies Greenberg's approximation theorem to forms and proves
+Lang's theorems on complete discretely valued fields. Layer 2 is Artin's conjecture for almost all `p`, Ax–Kochen's
 lifting theorem, and the computability of the exceptional set.
 
 ## Conventions
@@ -47,12 +48,12 @@ lifting theorem, and the computability of the exceptional set.
   `x ≠ 0` and `MvPolynomial.eval x f = 0`. For `d : Fin r → ℕ`, `HasCommonZeros K d n` says that
   every family `f : Fin r → MvPolynomial (Fin n) K` with `f j` a form of degree `d j` has a common
   nontrivial zero.
-- **`C_i`.** `IsCiOfDegree i d K` (Lang's `C_i(d)`) is `HasCommonZeros K ![d] n` for every
-  `n > dⁱ`. `IsCi i K` is `IsCiOfDegree i d K` for every `d ≥ 1`. Degree `0` is excluded, since a
+- **`C_i`.** `IsCiOfDegree K i d` (Lang's `C_i(d)`) is `HasCommonZeros K ![d] n` for every
+  `n > dⁱ`. `IsCi K i` is `IsCiOfDegree K i d` for every `d ≥ 1`. Degree `0` is excluded, since a
   nonzero constant has no zero. This is Serre's property `(C_i)` (Serre II.4.5) and Fried–Jarden's
   `C_i` (Def. 21.2.1, which counts the variables `X₀, …, X_n`).
-- **`C_i` for systems.** `IsCiForSystems i K` is `HasCommonZeros K d n` for every `r`, every
-  `d : Fin r → ℕ` with all `d j ≥ 1`, and every `n > ∑ j, d j ^ i`. It implies `IsCi i K` (the case
+- **`C_i` for systems.** `IsCiForSystems K i` is `HasCommonZeros K d n` for every `r`, every
+  `d : Fin r → ℕ` with all `d j ≥ 1`, and every `n > ∑ j, d j ^ i`. It implies `IsCi K i` (the case
   `r = 1`). The sharp bound in Ax–Kochen's Theorem 5 is this property for `i = 2`.
 - **Local fields.** `ℚ_p` is Mathlib's `ℚ_[p]` with `ℤ_[p]` and `PadicInt.toZMod`, and `𝔽_p((t))`
   is `LaurentSeries (ZMod p)`. A *complete discrete valuation ring* is an `R` with
@@ -66,11 +67,11 @@ lifting theorem, and the computability of the exceptional set.
 
 `HasCommonZeros`, `IsCiOfDegree`, `IsCi`, `IsCiForSystems` as in the conventions. API:
 
-- `IsCi i K → IsCi j K` for `i ≤ j`, and the same for systems (Fried–Jarden Def. 21.2.1);
+- `IsCi K i → IsCi K j` for `i ≤ j`, and the same for systems (Fried–Jarden Def. 21.2.1);
 - the properties are invariant under ring isomorphism, and adding variables preserves a common
-  nontrivial zero: `HasCommonZeros K d n → HasCommonZeros K d m` for `n ≤ m`. So `IsCiOfDegree i d K`
+  nontrivial zero: `HasCommonZeros K d n → HasCommonZeros K d m` for `n ≤ m`. So `IsCiOfDegree K i d`
   holds as soon as forms in `dⁱ + 1` variables have nontrivial zeros;
-- `IsCi 0 K ↔ IsAlgClosed K` (Fried–Jarden Ex. 21.2.2; Serre II.4.5): for `→`, a monic `g` of degree
+- `IsCi K 0 ↔ IsAlgClosed K` (Fried–Jarden Ex. 21.2.2; Serre II.4.5): for `→`, a monic `g` of degree
   `d ≥ 1` gives the form `Y^d g(X/Y)` in two variables, whose nontrivial zero has `Y ≠ 0`;
 - *Algebraically closed fields are `C_0` for systems*: `r` forms of positive degree in `n > r`
   variables over an algebraically closed field have a common nontrivial zero. Their ideal is
@@ -152,11 +153,12 @@ Substitute `x_m = ∑_{k ≤ s} Y_{m k} tᵏ` and compare coefficients of powers
 hypothesis on systems applies directly.
 
 - *Tsen's theorem*: a field of transcendence degree `1` over an algebraically closed field is
-  `C_1`, and it is `C_1` for systems (the case `i = 0` with §0.1).
+  `C_1`, and it is `C_1` for systems (the case `i = 0` with §0.1). Its `C_1` statement is
+  SchemeAndStackFoundations §2.16 (`tsen_theorem`), obtained here as a corollary of Tsen–Lang.
 - *Lang–Nagata*: a field of transcendence degree `j` over an algebraically closed field is `C_j`;
   `𝔽_q(t₁, …, t_j)` and its algebraic extensions are `C_{j+1}` for systems.
 
-*Needs:* Mathlib `IsTranscendenceBasis`, `RatFunc`, `Polynomial`; §§0.2–0.4.
+*Needs:* Mathlib `IsTranscendenceBasis`, `RatFunc`, `Polynomial`; §§0.1–0.4.
 
 **Checks.**
 
@@ -166,50 +168,29 @@ hypothesis on systems applies directly.
 
 ## Layer 1: complete discretely valued fields
 
-### 1.1 Greenberg's approximation theorem
+### 1.1 Approximate zeros of forms
 
-Let `R` be a complete discrete valuation ring with uniformizer `t` and `F = (F₁, …, F_r)`
-polynomials over `R` in `n` variables. *Greenberg's theorem* (Greenberg Thm. 1, p.59, in the case
-`R = R*` of a complete `R`): there are integers `N ≥ 1`, `c ≥ 1`, `s ≥ 0`, depending on the ideal generated by `F`, such
-that for every `ν ≥ N` and every `x ∈ Rⁿ` with `F(x) ≡ 0 mod tᵛ` there is `y ∈ Rⁿ` with `F(y) = 0`
-and `y ≡ x mod t^{⌊ν/c⌋ − s}`. Hence (Cors. 1–2) a closed subscheme of a projective space over `R`
-has an `R`-point if and only if it has an `R/tᵛ`-point for every `ν`. For forms, that is a common
-zero with some coordinate a unit if there is one modulo every `tᵛ`.
+Greenberg's approximation theorem is GeometricMotivicIntegration §1.1, stated and proved there in
+Greenberg's generality (Greenberg Thm. 1 and Cors. 1–2, p.59). For a complete discrete valuation
+ring `R` with uniformizer `t`, the completion is `R` itself, and it reads: for polynomials
+`F = (F₁, …, F_r)` over `R` in `n` variables there are `N ≥ 1`, `c ≥ 1`, `s ≥ 0` such that for every
+`ν ≥ N` and every `x ∈ Rⁿ` with `F(x) ≡ 0 mod tᵛ` there is `y ∈ Rⁿ` with `F(y) = 0` and
+`y ≡ x mod t^{⌊ν/c⌋ − s}`. This roadmap uses it for `R = k[[t]]` (§1.2) and `R = W(k)` (§1.3).
 
-The proof is by induction on the dimension of the zero set `V` over `K = Frac R`. One may assume the
-ideal radical and `V` irreducible.
+The target here is the consequence for forms, the form in which §§1.2–1.3 use it: if for every `ν`
+the `F_j` have a common zero modulo `tᵛ` with some coordinate a unit, then they have a common zero
+in `Rⁿ` with some coordinate a unit, so a common nontrivial zero over `Frac R`. Some index `m` is
+the unit coordinate for infinitely many `ν`. Take such a `ν` with `ν ≥ N` and `⌊ν/c⌋ − s ≥ 1`; the
+`y` of the theorem has `y_m ≡ x_m mod t`, a unit. This is Greenberg's Cor. 2 for the closed
+subscheme of projective space over `R` cut out by forms, as the proof of his Thm. 2 uses it (p.62).
 
-- *`V` separable over `K`*: the `(n − m)`-minors of the Jacobian, `m = dim V`, cut out a proper
-  closed subset of `V`. Away from it Newton's lemma lifts approximate zeros (Greenberg Lem. 2;
-  Tau Ceti `TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete`). The other
-  `m`-dimensional components through the point are handled by induction.
-- *`V` inseparable over `K`*: choose a finite purely inseparable `K'/K` over which the scheme `Y`
-  defined by `F` becomes non-reduced. The integral closure `R'` of `R` in `K'` is finite over `R`
-  (SchemeAndStackFoundations §0.20: a complete Noetherian local domain is Japanese; Greenberg,
-  Fact 1). The Weil restriction from `R'` to `R` of affine schemes of finite type, built from an
-  `R`-basis of `R'` by polynomial coordinates, is right adjoint to base change and preserves closed
-  immersions (Greenberg, Fact 2). The preimage `W` in `Y` of the Weil restriction of `(Y_{R'})_red` is a
-  proper closed subscheme, and approximate points of `Y` land in `W` after a fixed loss of
-  precision, so the induction hypothesis for `W` applies (pp.61–62).
-
-The *Jacobian criterion at the generic point* is a target here. For a prime `P` of
-`K[X₁, …, X_n]` whose fraction field `L` of `K[X]/P` is separably generated over `K` (Mathlib
-`Algebra.IsSeparablyGenerated`) of transcendence degree `m`, the Jacobian matrix of generators of
-`P` has rank `n − m` modulo `P`. Indeed the `K`-dimension of `Ω_{L/K}` (Mathlib `KaehlerDifferential`)
-is `m`, and `Ω_{L/K}` is the cokernel of the Jacobian.
-
-*Needs:* Mathlib `IsDiscreteValuationRing`, `IsAdicComplete`, `Ideal.minimalPrimes`,
-`KaehlerDifferential`, `Algebra.IsSeparablyGenerated`; Tau Ceti
-`TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete`;
-SchemeAndStackFoundations §0.20.
+*Needs:* GeometricMotivicIntegration §1.1; Mathlib `IsDiscreteValuationRing`, `IsAdicComplete`.
 
 **Checks.**
 
-- `c = 1` does not always serve (Greenberg p.59). For `F = Y² − X³` over `k[[t]]` and odd `ν`, the
-  point `x = (t^ν, 0)` satisfies `F(x) ≡ 0 mod t^{3ν}`. A zero `(a, b)` has `v(a)` even or `a = 0`, so
-  no zero agrees with `x` modulo `t^{ν+1}`. Hence `⌊3ν/c⌋ − s ≤ ν` for all large odd `ν`, and
-  `c ≥ 3`.
-- Over a finite residue field the corollary is König's lemma: `R/tᵛ` is finite.
+- The unit coordinate cannot be dropped. `0` is a zero of every form modulo every `tᵛ`, while
+  `X² − tY²` has no nontrivial zero over `Frac R`: `v(x²)` is even and `v(t y²)` is odd.
+- Infinitely many `ν` suffice, since a zero modulo `t^{ν'}` is one modulo `tᵛ` for `ν ≤ ν'`.
 
 ### 1.2 Power series fields
 
@@ -312,22 +293,26 @@ algebraic `p`-adic numbers.
 every `d ≥ 1` and every prime `p`, `ℚ_p` fails to be `C_2(d)` exactly when `p ∣ q(d)`. The proof
 (pp.444–446) has three steps.
 
-- Let `T` be the `valLang`-theory of henselian valued fields whose value group is a `ℤ`-group and
-  whose residue field has characteristic `0` and is `C_1`. The last condition is the residue-field
-  relativization (AxKochenErshov §0.2) of the sentences `σ(![e], e + 1)`, one for each `e ≥ 1`. `T` is
-  recursively enumerable. Every model `V` of `T`, with residue field `k`, is elementarily
-  equivalent to `k((t))` (AxKochenErshov §5.3, SaturationAndQuantifierElimination §3.3), and
-  `k((t))` is `C_2` by §1.2. So `T ⊨ σ(![d], d² + 1)`.
-- `T` is the union of the increasing recursive family `T_m`, in which only `σ(![e], e + 1)` for
-  `e ≤ m` and "the residue characteristic exceeds `q`" for `q ≤ m` are kept. By compactness (Mathlib `models_iff_finset_models`) some
-  `T_m` proves `σ(![d], d² + 1)`, and such an `m` is found by enumerating the consequences of all
-  the `T_m` together (SaturationAndQuantifierElimination §4.2). `ℚ_p` is a model of `T_m` for `p > m`,
-  by §0.3, so `ℚ_p` is `C_2(d)` for `p > m`.
-- For `p ≤ m`, decide `ℚ_p ⊨ σ(![d], d² + 1)`. `Th(ℚ_p)` is decidable uniformly in `p`. Its
-  axioms (AxKochenErshov §6.1) are recursively enumerable uniformly in `p`, and
-  SaturationAndQuantifierElimination §4.3 applies to the family.
+- Let `T₀` be the `valLang`-theory of henselian valued fields whose value group is a `ℤ`-group;
+  it is recursively enumerable. Let `T` be `T₀` together with: the residue field has
+  characteristic `0` and is `C_1`. The last condition is the residue-field translation
+  (AxKochenErshov §0.2) of the sentences `σ(![e], e + 1)`, one for each `e ≥ 1`. Every model `V` of
+  `T`, with residue field `k`, is elementarily equivalent to `k((t))` (AxKochenErshov §5.3,
+  SaturationAndQuantifierElimination §3.3), and `k((t))` is `C_2` by §1.2. So
+  `T ⊨ σ(![d], d² + 1)`.
+- Let `α_m` be the conjunction of the residue translations of `σ(![e], e + 1)` for `e ≤ m` and of
+  `q ≠ 0` for the primes `q ≤ m`; it is computable from `m`. `T` is `T₀` with all the `α_m`, so by
+  compactness (Mathlib `models_iff_finset_models`) `T₀ ⊨ α_m → σ(![d], d² + 1)` for some `m`. One
+  enumeration of the consequences of `T₀` (SaturationAndQuantifierElimination §4.2) finds such an
+  `m`. `ℚ_p` is a model of `T₀` and `α_m` for `p > m`, by §0.3, so `ℚ_p` is `C_2(d)` for `p > m`.
+- For `p ≤ m`, decide `ℚ_p ⊨ σ(![d], d² + 1)`. Let `β_p` say that `p ≠ 0`, that the residue field
+  has `p` elements, and that `p` generates the maximal ideal; it is computable from `p`. By
+  AxKochenErshov §6.1 the models of `T₀` and `β_p` are the valued fields elementarily equivalent to
+  `ℚ_p`, so exactly one of `T₀ ⊨ β_p → σ(![d], d² + 1)` and `T₀ ⊨ β_p → ¬σ(![d], d² + 1)` holds, and
+  the same enumeration finds which. Then `q(d)` is the product of the primes `p ≤ m` at which `σ`
+  fails.
 
-*Needs:* AxKochenErshov §§0.2, 5.3, 6.1; SaturationAndQuantifierElimination §§3.3, 4.2, 4.3;
+*Needs:* AxKochenErshov §§0.2, 5.3, 6.1; SaturationAndQuantifierElimination §§3.3, 4.2;
 Mathlib `Computable`, `FirstOrder.Language.Theory.models_iff_finset_models`; §§0.3, 1.2 and 2.1.
 
 **Checks.**
@@ -351,8 +336,8 @@ Mathlib `Computable`, `FirstOrder.Language.Theory.models_iff_finset_models`; §�
 This roadmap owns: the definitions of `C_i` fields, `C_i(d)` and `C_i` for systems; normic forms;
 Lang–Nagata for systems of one degree; Chevalley's theorem as a `C_1` statement; algebraic
 extensions and norms of `C_1` fields; the Tsen–Lang theorem, for single forms and for systems;
-Greenberg's approximation theorem over complete discrete valuation rings, with the Jacobian
-criterion at the generic point and Weil restriction along finite extensions of such rings; `C_i` of
+the consequence of Greenberg's approximation theorem for forms over complete discrete valuation
+rings; `C_i` of
 power series fields and Lang's theorem for `W(k)`; Artin's conjecture for almost all `p`, over
 `ℚ_p` and over completions of a number field; Ax–Kochen's lifting theorem and Lang's conjecture; and
 the computability of the exceptional set.
@@ -361,16 +346,18 @@ Boundaries:
 
 - **SchemeAndStackFoundations** §2.16 owns Tsen's theorem as a statement about function fields of
   curves, with `Br(K) = 0` and the vanishing of `H^q(G_K, K^{s×})` for `q ≥ 2`. §0.5 here contains
-  its `C_1` statement as the case `i = 0`, `j = 1` of Tsen–Lang. The two are stated independently.
+  its `C_1` statement (`tsen_theorem`) as a corollary of Tsen–Lang, the case `i = 0`, `j = 1`.
   The consequences of `C_1` for Brauer groups and Galois cohomology are not restated here.
 - **LogicAndDefinabilityInNumberTheory** owns the Denef–Pas language and the transfer between
   `ℚ_p`, or a finite extension of a completion of a number field, and the power series field over
   its residue field, for large residue characteristic (§1.5).
 - **AxKochenErshov** owns the language `valLang`, the interpretation of the residue field, AKE in
   residue characteristic `0`, and the axiomatization and decidability of `Th(ℚ_p)`.
+- **GeometricMotivicIntegration** §1.1 owns Greenberg's approximation theorem over henselian
+  discrete valuation rings, with its corollaries. §1.1 here owns only its consequence for forms.
 - **PadicallyClosedFields** owns `p`-adically closed fields and their elementary classification.
-- **SaturationAndQuantifierElimination** owns `ℤ`-groups and the decidability of recursively
-  enumerable complete theories.
+- **SaturationAndQuantifierElimination** owns `ℤ`-groups and the enumeration of the consequences
+  of a recursively enumerable theory.
 - Mathlib owns Chevalley–Warning (`char_dvd_card_solutions_of_sum_lt`).
 
 ## Exact supplier contracts
@@ -386,8 +373,9 @@ as `O`-algebras.
 
 §0.2: the residue-field translation `φ ↦ φᵏ`, computable on codes. §5.3: henselian valued fields
 of equicharacteristic `0` are elementarily equivalent when their residue fields and value groups
-are. §6.1: the recursive axiomatization of `Th(ℚ_p)`, and its decidability. §5.5: the universal
-property of Witt vectors.
+are. §6.1: a valued field is elementarily equivalent to `ℚ_p` if and only if it is henselian of
+characteristic `0`, unramified, with residue field `𝔽_p` and value group a `ℤ`-group. §5.5: the
+universal property of Witt vectors.
 
 ### From PadicallyClosedFields
 
@@ -397,18 +385,17 @@ extension of `ℚ_p` of degree `d`; for `d = 1`, to `ℚ_p`.
 ### From SaturationAndQuantifierElimination
 
 §3.3: every `ℤ`-group is elementarily equivalent to `ℤ`. §4.2: the consequences of a recursively
-enumerable theory are recursively enumerable. §4.3: complete recursively enumerable theories are
-decidable.
+enumerable theory are recursively enumerable.
 
-### From SchemeAndStackFoundations
+### From GeometricMotivicIntegration
 
-§0.20: a complete Noetherian local domain is Japanese (`Ring.IsJapanese.of_complete_local`).
+§1.1: Greenberg's Thm. 1 for a henselian discrete valuation ring whose completion has separable
+fraction field, so for every complete discrete valuation ring: integers `N ≥ 1`, `c ≥ 1`, `s ≥ 0`
+such that every zero modulo `tᵛ`, `ν ≥ N`, lies within `t^{⌊ν/c⌋ − s}` of a zero.
 
 ### From Tau Ceti
 
-`TauCeti.HenselianApproximation.exists_eval_eq_zero_of_isAdicComplete`
-(`TauCeti/RingTheory/Henselian/Approximation/Newton.lean`), Newton's lemma over adically complete
-rings. `QuadraticForm.not_anisotropic_of_finite` (`TauCeti/LinearAlgebra/QuadraticForm/FiniteField.lean`).
+`QuadraticForm.not_anisotropic_of_finite` (`TauCeti/LinearAlgebra/QuadraticForm/FiniteField.lean`).
 
 ### From Mathlib
 
@@ -416,7 +403,7 @@ rings. `QuadraticForm.not_anisotropic_of_finite` (`TauCeti/LinearAlgebra/Quadrat
 `IsAlgClosed`, `Algebra.norm`, `Algebra.IsAlgebraic`, `IsTranscendenceBasis`, `RatFunc`,
 `Ideal.height_le_spanRank`, `MvPolynomial.ringKrullDim_of_isNoetherianRing`,
 `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`, `IsDiscreteValuationRing`, `IsAdicComplete`,
-`KaehlerDifferential`, `Algebra.IsSeparablyGenerated`, `PowerSeries`, `LaurentSeries`,
+`PowerSeries`, `LaurentSeries`,
 `WittVector`, `Padic`, `PadicInt`, `PadicInt.toZMod`, `FirstOrder.Language.ring`,
 `FirstOrder.Ring.CompatibleRing`, `FirstOrder.Language.Theory.models_iff_finset_models`,
 `Computable`.
@@ -428,8 +415,7 @@ rings. `QuadraticForm.not_anisotropic_of_finite` (`TauCeti/LinearAlgebra/Quadrat
 - J. Ax and S. Kochen, Diophantine problems over local fields III. Decidable fields, *Ann. of Math.*
   83 (1966), 437–456. Cited: Thm. 8 and the Lemma (p.444), Thm. 9 and its proof (pp.445–446).
 - M. J. Greenberg, Rational points in henselian discrete valuation rings, *Publ. Math. IHÉS* 31
-  (1966), 59–64. Cited: Thm. 1, Cors. 1–2 (p.59), Case 2 with Facts 1–2 (pp.61–62), Thm. 2 and Note 1
-  (p.62), Lem. 2 (p.63).
+  (1966), 59–64. Cited: Thm. 1, Cors. 1–2 (p.59), Thm. 2 and its proof, Note 1 (p.62).
 - M. D. Fried and M. Jarden, *Field Arithmetic*, 3rd ed., Ergebnisse 11, Springer, 2008. Cited:
   §21.2, Def. 21.2.1, Ex. 21.2.2, Lem. 21.2.3, Prop. 21.2.4, Lems. 21.2.10–21.2.11,
   Prop. 21.2.12 (pp.455–459).
