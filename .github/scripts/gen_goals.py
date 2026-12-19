@@ -58,9 +58,10 @@ an item's area heading and slug, must name one section in all the lists: `Fam.A1
 one goal and `Aα1` in another; and a section must have one key in all of them, so every list starts
 a slug with the roadmap's id, an umbrella's included.
 
-    python3 .github/scripts/gen_goals.py           # check: exit 1 on a problem (`main`) or a stale
-                                                   # generated file
-    python3 .github/scripts/gen_goals.py --fix     # write the items files
+    python3 .github/scripts/gen_goals.py           # check: exit 1 on a stale generated file, 3 on a
+                                                   # problem (`main`) alone
+    python3 .github/scripts/gen_goals.py --fix     # write the items files: exit 3 when it wrote them
+                                                   # all and found a problem, 1 when it could not
     python3 .github/scripts/gen_goals.py --stats   # counts and problems; writes nothing
     python3 .github/scripts/gen_goals.py --graph FILE   # the stated graph of every roadmap, as JSON
     python3 .github/scripts/gen_goals.py --changed BASE # sections changed since the commit BASE
@@ -1045,10 +1046,10 @@ def withdraw_marker(path: pathlib.Path, why: str, problems: list[str],
 
 def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pathlib.Path | None = None):
     """The goals of the checkout at `root` (and the goal file `extra`, kept anywhere), read and checked
-    against each other and the umbrellas, as (goals, problems, withdrawn, own_targets): the goals that
-    resolve and whose items file can be written, what the check reports besides a stale generated file, the
-    items files of the other goals less their target-list marker, and each umbrella with its target list as
-    its own generator writes it."""
+    against each other and the umbrellas, as (goals, problems, withdrawn, own_targets, unwritten): the goals
+    that resolve and whose items file can be written, what the check reports besides a stale generated file,
+    the items files of the other goals less their target-list marker, each umbrella with its target list as
+    its own generator writes it, and whether a goal that resolves has an items file that cannot be written."""
     problems: list[str] = []
     goals: list[GoalFile] = []
     withdrawn: list[tuple[pathlib.Path, str]] = []
@@ -1091,6 +1092,7 @@ def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pat
         if g.config.get("assignable") and g.refused:
             problems.append(f"{GOAL_DIR}/{g.path.name}: `assignable = true` is refused while the goal has "
                             + ", ".join(g.refused) + "; its items file carries no target-list marker until then")
+    unwritten = False
     for g in list(goals):
         try:
             g.text()
@@ -1098,8 +1100,13 @@ def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pat
             problems.append(f"{GOAL_DIR}/{g.path.name}: {e}")
             withdraw_marker(g.path, "its items file cannot be written", problems, withdrawn)
             goals.remove(g)
-    return goals, problems, withdrawn, own_targets
+            unwritten = True
+    return goals, problems, withdrawn, own_targets, unwritten
 
+
+# the exit status of the check and `--fix` when every generated file is as the READMEs give it and the
+# goals have problems: a goal with one carries no target-list marker, so nothing is assigned from it
+PROBLEMS_ONLY = 3
 
 LINE_NO = re.compile(r"(README\.md):\d+")
 
@@ -1139,7 +1146,7 @@ def validate(base: str | None) -> int:
     def assessment(root: pathlib.Path, strict: bool, gone=()) -> tuple[list[str], set, GoalTree | None]:
         try:
             tree = GoalTree(root, strict, gone)
-            goals, problems, _w, _o = assess(root, tree, load_exceptions(root))
+            goals, problems, _w, _o, _u = assess(root, tree, load_exceptions(root))
         except GoalError as e:
             return [str(e)], set(), None
         return problems, unresolved_holds(goals), tree
@@ -1224,7 +1231,7 @@ def main(argv: list[str]) -> int:
               f"{len(data['set_aside'])} set aside, {len(data['cycles'])} cycles not set aside, "
               f"{len(data['unresolved'])} references that do not resolve")
         return 0
-    goals, problems, withdrawn, own_targets = assess(ROOT, tree, exceptions, extra)
+    goals, problems, withdrawn, own_targets, unwritten = assess(ROOT, tree, exceptions, extra)
     if mode == "--items":
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
@@ -1239,6 +1246,7 @@ def main(argv: list[str]) -> int:
             outputs.append((g.items_path, g.text()))
         except GoalError as e:
             problems.append(f"{GOAL_DIR}/{g.path.name}: {e}")
+            unwritten = True
     outputs.append((ROOT / GOAL_DIR / DIAGNOSTICS, diagnostics_text(tree, goals)))
     # an umbrella's target list is written here only for the state the goals project into it
     outputs += [(g.path.with_name(g.targets_name), text) for g, own in own_targets
@@ -1266,7 +1274,7 @@ def main(argv: list[str]) -> int:
             print(line, file=sys.stderr)
         for p in problems:
             print(f"error: {p}", file=sys.stderr)
-        return 1 if problems else 0
+        return 1 if unwritten else PROBLEMS_ONLY if problems else 0
     drift = []
     for path, text in outputs:
         rel = path.relative_to(ROOT).as_posix()
@@ -1287,8 +1295,10 @@ def main(argv: list[str]) -> int:
         for d in drift:
             print(f"  - {d}")
         print(f"\nThey are generated, not edited by hand. Run\n  python3 {SCRIPT} --fix\nto regenerate them.")
-    if problems or drift:
+    if drift or unwritten:
         return 1
+    if problems:
+        return PROBLEMS_ONLY
     print("Goals in sync: " + (", ".join(f"{g.stem} ({len(g.closure.units)} items)" for g in goals) or "none") + ".")
     return 0
 

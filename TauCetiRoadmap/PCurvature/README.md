@@ -635,9 +635,9 @@ needs 4.3.
 
 ## Downstream consumers
 
-No roadmap on main cites this one. Among open roadmap pull requests, K3Surfaces §0.2 uses the
-restricted `p`-power of global derivations, which is 0.3 here. The research that uses Layers 0–2 is
-listed under *Research context*.
+GaussManinAndKatzPCurvature globalizes 1.1–1.3, 1.5 and 2.0–2.2 to schemes and uses them for the
+`p`-curvature of Gauss–Manin connections and Katz's `p`-curvature formula. The research that uses
+Layers 0–2 is listed under *Research context*.
 
 ## Research context
 
@@ -673,8 +673,8 @@ not decide: `c/(x² + 1)` with `c` the product of the primes `p ≡ 3 (mod 4)` b
 exists by a noetherianity argument, non-constructively, as they observe. No target uses these
 bounds.
 
-Research that uses the material of Layers 0–2: Katz's nilpotence of Gauss–Manin `p`-curvature and
-the monodromy theorem (Katz 1970, Theorem 5.10 and §§6–7); the Cartier transform and nonabelian
+Research that uses the material of Layers 0–2: Katz's local monodromy theorem (Katz 1970, §14);
+the Cartier transform and nonabelian
 Hodge theory in characteristic `p` (Ogus–Vologodsky 2007), listed by CrystallineCohomology as the
 subject of a later crystalline roadmap; the Frobenius-descent connection used by
 DerivedDeRhamCohomology §3.6.1; algorithms deciding algebraicity by `p`-curvatures
@@ -726,11 +726,12 @@ comparison to ComplexComparisonPartII; the complex formulation by finite monodro
 stated here only through finite étale covers.
 
 **Out of scope.** Restricted enveloping algebras and their Poincaré–Birkhoff–Witt bases; the
-centre of the ring of differential operators in characteristic `p`; the nilpotence of the
-`p`-curvature of Gauss–Manin connections (Katz 1970, Theorem 5.10) and Katz's proof of the
-conjecture for Picard–Fuchs equations (Katz 1972), which need algebraic Gauss–Manin connections
-in characteristic `p`; the Cartier transform of Ogus–Vologodsky. These are research consumers of
-this roadmap, listed under *Research context*.
+centre of the ring of differential operators in characteristic `p`; Katz's proof of the
+conjecture for Picard–Fuchs equations (Katz 1972, Theorem 5.1); the Cartier transform of
+Ogus–Vologodsky. These are research consumers of this roadmap, listed under *Research context*.
+Gauss–Manin connections in characteristic `p`, the nilpotence of their `p`-curvature (Katz 1970,
+Corollary 7.5) and Katz's `p`-curvature formula (Katz 1972, Theorem 3.2) are
+GaussManinAndKatzPCurvature's.
 
 ## Exact supplier contracts
 

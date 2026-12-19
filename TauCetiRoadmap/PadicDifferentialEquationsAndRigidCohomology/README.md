@@ -7722,7 +7722,7 @@ The API:
 
 *Proof sketch.* Exactify by blowing up the diagonal along the log structure and taking the exact locus (Kato's exactification), in the weak-formal category, as in Grosse-Klönne 2005 §5.2; the local form follows from the semistable chart. Compute the residues on the standard chart, where the log forms are `d log x_i`, and glue; the sign of the residue along `D_J` depends on the order of the indices in `J`. (Grosse-Klönne, *Frobenius and monodromy operators in rigid analysis, and Drinfel'd's symmetric space*, J. Algebraic Geom. 14 (2005), arXiv:1408.3346v1, §§5.1–5.2; Disegni–Liu, *A p-adic arithmetic inner product formula*, Appendix B.1; Kato, *Logarithmic structures of Fontaine–Illusie* (1989), §4 (exactification).)
 
-*Needs:* CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Absolute semistable residue maps*; CrystallineCohomology §CR.5.1 *Logarithmic differentials*; AdicSpacesPartIV §F1.5 *The Monsky–Washnitzer weak completion `S†` of a finitely generated `O_K`-algebra*.
+*Needs:* CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Absolute semistable residue maps*; CrystallineCohomology §CR.5.1 *Logarithmic differentials*; AdicSpacesPartIV §F1.5 *The Monsky–Washnitzer weak completion `S†` of a finitely generated `O_K`-algebra*; AdicSpacesPartIV §F1.17 *Weak formal schemes, their reductions and their completions*.
 
 **Checks.**
 
@@ -7757,7 +7757,7 @@ The API:
 
 *Sources.* Grosse-Klönne, *Frobenius and monodromy operators in rigid analysis, and Drinfel’d’s symmetric space*, Lemma 1.4 and §1.5, pp. 8–9; §5.1, p. 26.
 
-*Needs:* CrystallineCohomology §CR.6.5 *Log rigid Hyodo–Kato complex with locally constant coefficients and proper completion comparison*; CrystallineCohomology §CR.6.4 *Ringed-site comparison of convergent log complexes*; §RD.4.6 *Relative overconvergent Poincaré lemma*; CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Log de Rham complexes*; CrystallineCohomology §§CR.5.1–CR.5.4 and CR.6.4; SchemeAndStackFoundations §4.12 (Chow's lemma) and AdicSpacesPartIV §F1.5; AdicSpacesPartIV §F1.7 *Dagger spaces (rigid spaces with overconvergent structure sheaf)*; AdicSpacesPartIV §F1.9 *The module of (universally finite) differentials `Ω^1_A` of a dagger algebra and the exterior derivative*; EnhancedDerivedSheaves §§E2.6 and E2:towers.1; §RD.4.43 *Weak-formal log exactification, projection charts and the exterior residue isomorphism*.
+*Needs:* CrystallineCohomology §CR.6.5 *Log rigid Hyodo–Kato complex with locally constant coefficients and proper completion comparison*; CrystallineCohomology §CR.6.4 *Ringed-site comparison of convergent log complexes*; §RD.4.6 *Relative overconvergent Poincaré lemma*; CrystallineCohomology §CR.5.2 *Exactification of log immersions*; CrystallineCohomology §CR.5.1 *Log de Rham complexes*; CrystallineCohomology §§CR.5.1–CR.5.4 and CR.6.4; SchemeAndStackFoundations §4.12 (Chow's lemma) and AdicSpacesPartIV §F1.5; AdicSpacesPartIV §F1.7 *Dagger spaces (rigid spaces with overconvergent structure sheaf)*; AdicSpacesPartIV §F1.9 *The module of (universally finite) differentials `Ω^1_A` of a dagger algebra and the exterior derivative*; AdicSpacesPartIV §F1.17 *Weak formal schemes, their reductions and their completions*; AdicSpacesPartIV §F1.18 *The dagger generic fibre of a weak formal scheme*; EnhancedDerivedSheaves §§E2.6 and E2:towers.1; §RD.4.43 *Weak-formal log exactification, projection charts and the exterior residue isomorphism*.
 
 **Checks.**
 
@@ -14600,6 +14600,8 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §F1.12 (*Strict normal crossings divisors on smooth dagger spaces (smooth dagger pairs)*): used in RD.5.100, RD.5.101.
 - §F1.12 (*The logarithmic de Rham complex `Ω^•_X(log D)` along a strict normal crossings divisor*): used in RD.5.101, RD.5.104.
 - §F1.12 (*The boundary-vanishing (compact-support) logarithmic de Rham complex `Ω^•_X(log D)(−D)`*): used in RD.5.106.
+- §F1.17 (*Weak formal schemes, their reductions and their completions*): used in RD.4.43, RD.4.44.
+- §F1.18 (*The dagger generic fibre of a weak formal scheme*): used in RD.4.44.
 - §F1.5 (*The integral subring of a dagger algebra of MW-type is a Monsky–Washnitzer lift*): used in RD.5.29.
 - §F1.2 (*A dagger algebra and its completion: faithful flatness, points, completed local rings, reducedness and regularity, supremum norm*): used in RD.3.38, RD.3.39, RD.5.8b, RD.5.8c.
 
