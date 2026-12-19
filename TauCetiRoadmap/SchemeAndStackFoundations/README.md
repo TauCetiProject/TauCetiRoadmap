@@ -4596,18 +4596,22 @@ and colimits are computed one test object at a time. Prove that `⊗_{O_X}` with
 `Stacks.QCoh X` a symmetric monoidal category whose tensor product preserves colimits in each
 variable, and that for a morphism `f : X → Y` of algebraic stacks *QCoh.pullback* `f`, which
 reindexes compatible families, is strong symmetric monoidal and preserves colimits. On a scheme
-the structure is Tau Ceti's on `TauCeti.AlgebraicGeometry.QuasicoherentSheaf`.
+`T` the structure is Tau Ceti's on `TauCeti.AlgebraicGeometry.QuasicoherentSheaf`: the equivalence
+`Stacks.QCoh h_T ≌ QCoh(T)` composed of §1.22's *QCoh.ofSpaceEquiv* and §1.11's
+*QCoh.ofSchemeEquiv*, naturally isomorphic to evaluation of compatible families at `𝟙_T`, is a
+symmetric monoidal equivalence.
 
-*Needs:* §1.22; Tau Ceti `TauCeti.AlgebraicGeometry.QuasicoherentSheaf` with its
+*Needs:* §1.11, §1.22; Tau Ceti `TauCeti.AlgebraicGeometry.QuasicoherentSheaf` with its
 `MonoidalCategory` and `SymmetricCategory` instances, and
 `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback` with its `Functor.Braided` instance;
 Mathlib `IsGrothendieckAbelian`, `MonoidalCategory`, `SymmetricCategory`, `Functor.Braided`,
 `PreservesColimitsOfSize`.
 
 **Checks.**
-- For an affine group scheme `G` over a field `k`, under the identification of `QCoh(BG)` with
-  `O(G)`-comodules of §1.22, the tensor product is the tensor product over `k` whose coaction is
-  the product in `O(G)` of the two coactions, and the unit is `k` with the trivial coaction.
+- For an affine group scheme `G` of finite type over a field `k`, under the identification of
+  `QCoh(BG)` with `O(G)`-comodules of §1.22, the tensor product is the tensor product over `k`
+  whose coaction is the product in `O(G)` of the two coactions, and the unit is `k` with the
+  trivial coaction.
 
 ### Examples
 
