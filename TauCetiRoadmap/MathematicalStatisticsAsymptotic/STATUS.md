@@ -1,46 +1,55 @@
-<!--tauceti-status:v1 {"roadmap":"MathematicalStatisticsAsymptotic","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Slutsky and boundedness in probability on varying spaces (1.1); the second-order delta method (1.4)","state":"partial"},{"id":"Layer 2","remaining":"Hoffmann-Jorgensen convergence and portmanteau (2.2), the space l-infinity(T) (2.3), Brownian bridge laws (2.4)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"nondegenerate U-statistics (6.2), the Hoeffding decomposition (6.3), L-statistics and the trimmed mean (6.4)","state":"partial"},{"id":"Layer 7","remaining":"Le Cam's lemmas, DQM and LAN (7.1-7.3), the convolution theorem and Gaussian-shift minimax (7.5), local asymptotic minimax (7.6)","state":"partial"},{"id":"Layer 8","remaining":"likelihood ratio, Wald and score tests (8.1), power envelope (8.2), Pitman efficiency (8.3), Pearson with estimated parameters and GMM (8.4)","state":"partial"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"64f6942b5ce81b0b0eb0177565f518cd3e2ec6b996c3938d76e648a08a7cb92b","roadmap":"MathematicalStatisticsAsymptotic","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"MathematicalStatisticsAsymptotic","to_sha":"414a5ac22febf8b4613e50bf57ea1d1e7caa7175","ts":"2026-12-15T13:40:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"Prohorov, full portmanteau and outer Slutsky (2.2); equicontinuity and the convergence theorem in l-infinity(T) (2.3); IsBrownianBridgeLaw (2.4)","state":"partial"},{"id":"Layer 3","remaining":"symmetrization, chaining and bracketing inequalities (3.3); GC and Donsker classes (3.1); entropy numbers (3.2); 3.4-3.6","state":"partial"},{"id":"Layer 4","remaining":"the functional delta method (4.2) and the argmax theorem (4.3)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"nondegenerate U-statistics (6.2), the Hoeffding decomposition (6.3), L-statistics and the trimmed mean (6.4)","state":"partial"},{"id":"Layer 7","remaining":"Le Cam's first and third lemmas, DQM and LAN (7.1-7.3), representation (7.4), the convolution theorem (7.5), local asymptotic minimax (7.6)","state":"partial"},{"id":"Layer 8","remaining":"likelihood ratio, Wald and score tests (8.1), power envelope (8.2), Pitman efficiency (8.3), Pearson with estimated parameters and GMM (8.4)","state":"partial"},{"id":"Layer 9","remaining":"Huber's minimax and saddle point (9.5), Hadamard functionals (9.2), the median (9.3), regression breakdown points (9.4), regression (9.6)","state":"partial"}],"readme_sha":"b75a5631ce09caba8f5869eb5249b3acfe74fa77571f777a4d58510cf9dfb06b","roadmap":"MathematicalStatisticsAsymptotic","to_sha":"414a5ac22febf8b4613e50bf57ea1d1e7caa7175"}-->
 # Status: MathematicalStatisticsAsymptotic
 
-This file documents the status of the MathematicalStatisticsAsymptotic roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the MathematicalStatisticsAsymptotic roadmap up until `414a5ac` (2026-12-15T13:40:35Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** No layer is finished. The Euclidean Layer 1 is mostly in place, and Layer 2 has its outer integrals but nothing on weak convergence of arbitrary maps. Three statistical layers each have one milestone: the Hájek projection (6.1), Anderson's lemma (7.5) and Pearson's theorem (8.4). Empirical processes, the functional delta method, M- and Z-estimators and robust statistics (Layers 3, 4, 5 and 9) have not begun.
+**At a glance.** Layer 1, the limit theorems in Euclidean space, is done now that Slutsky's lemma holds on varying spaces. Layers 2, 3, 4 and 6–9 are partial: Layer 4 has its Hadamard derivatives but not the functional delta method, and empirical processes have only their first maximal inequality. Layer 5, on M- and Z-estimators, has not begun.
 
 ### Named results
 
+- **Slutsky's lemma on varying spaces**: if Xᵢ → Z in law and dist(Yᵢ, Xᵢ) → 0 in probability, then Yᵢ → Z in law ([`TendstoInDistribution.of_tendstoInProbability_dist`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/ConvergenceInMeasure/Slutsky.html#MeasureTheory.TendstoInDistribution.of_tendstoInProbability_dist)). There is also a [joint form](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/ConvergenceInMeasure/Slutsky.html#MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInProbability).
+- **Hadamard differentiability of the quantile functional**: at a distribution function with F(ξ) = p and F′(ξ) = f > 0, the quantile functional is Hadamard differentiable with derivative h ↦ −h(ξ)/f, within the monotone functions and tangentially to those continuous at ξ ([`hasHadamardDerivWithinAt_quantileFunctional`](https://taucetiproject.org/docs/TauCeti/Statistics/Asymptotic/QuantileFunctional.html#TauCeti.hasHadamardDerivWithinAt_quantileFunctional)).
 - **Pearson's theorem**: for multinomial counts with all cell probabilities positive, Pearson's statistic converges in law to χ² with k − 1 degrees of freedom ([`tendstoInDistribution_pearson`](https://taucetiproject.org/docs/TauCeti/Statistics/Asymptotic/Tests/Pearson.html#TauCeti.tendstoInDistribution_pearson)).
-- **Anderson's lemma**: a bowl-shaped loss has risk under N(0, S) no larger than under N(0, S) convolved with any probability measure, which is the step that solves the Gaussian shift experiment ([`lintegral_multivariateGaussian_le_conv`](https://taucetiproject.org/docs/TauCeti/Statistics/Asymptotic/LimitsOfExperiments/Anderson.html#TauCeti.lintegral_multivariateGaussian_le_conv)).
-- **The projection theorem**: if the variance of a statistic over the variance of its projection tends to one, the two standardized variables become close in L² (van der Vaart, Theorem 11.2) ([`tendsto_integral_sq_standardized_sub_of_isProjection`](https://taucetiproject.org/docs/TauCeti/Statistics/Asymptotic/Projections/Basic.html#TauCeti.tendsto_integral_sq_standardized_sub_of_isProjection)).
-- **The multivariate Lindeberg–Feller theorem**: row sums of independent centred random vectors converge to N(0, S) when the covariances converge and the Lindeberg condition holds ([`tendstoInDistribution_sum_of_lindeberg`](https://taucetiproject.org/docs/TauCeti/Probability/CentralLimitTheorem/Multivariate.html#TauCeti.tendstoInDistribution_sum_of_lindeberg)).
-- **The chi-squared law of a singular Gaussian quadratic form**: under N(0, S), the quadratic form in the Moore–Penrose inverse is χ² with rank S degrees of freedom ([`map_quadForm_pseudoInverse_multivariateGaussian`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/QuadraticForm/Law.html#TauCeti.Probability.map_quadForm_pseudoInverse_multivariateGaussian)). The positive-definite noncentral case is proved alongside it.
+- **Hampel's optimality of the Huber score**: at the standard normal law, among scores with ∫ x φ(x) dΦ(x) = 1 and |φ| ≤ k/(2Φ(k) − 1), the normalized Huber score minimizes ∫ φ² dΦ, uniquely up to null sets ([`integral_sq_huberScore_le_of_abs_le`](https://taucetiproject.org/docs/TauCeti/Statistics/Asymptotic/Robust/HampelOptimality.html#TauCeti.integral_sq_huberScore_le_of_abs_le)).
 
 ### Notable definitions and infrastructure
 
-- **Outer integrals.** The real [`outerIntegral`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/OuterIntegral/Basic.html#TauCeti.outerIntegral) and the extended-valued [`outerLIntegral`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/OuterIntegral/LIntegral.html#TauCeti.outerLIntegral) are defined, and come with the measurable cover, Markov's inequality, monotone convergence and Fatou's lemma. This is the foundation that Hoffmann-Jørgensen convergence and every maximal inequality of Layer 3 rest on.
-- **The Hájek projection** ([`hajekProjection`](https://taucetiproject.org/docs/TauCeti/Statistics/Asymptotic/Projections/Hajek.html#TauCeti.hajekProjection)) comes with its L² orthogonality to sums of one-coordinate functions. This is the tool for the U-statistic and L-statistic limits of Layer 6.
-- **Limits on varying probability spaces.** [`TendstoInProbability`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/ConvergenceInMeasure.html#TauCeti.TendstoInProbability) is defined, and a [Cramér–Wold theorem](https://taucetiproject.org/docs/TauCeti/Probability/CramerWold.html#TauCeti.tendstoInDistribution_iff_tendstoInDistribution_inner_dep) holds for random vectors whose sample spaces change with n. Triangular arrays and sequences of experiments need both.
+- **Hoffmann-Jørgensen weak convergence.** [`TendstoInOuterDistribution`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/OuterIntegral/WeakConvergence.html#TauCeti.TendstoInOuterDistribution) is built on the [outer integral](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/OuterIntegral/Basic.html#TauCeti.outerIntegral). It comes with the continuous mapping theorem, asymptotic tightness and measurability, the [closed-set half of the portmanteau theorem](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/OuterIntegral/WeakConvergence.html#TauCeti.TendstoInOuterDistribution.limsup_measure_preimage_le), and agreement with Mathlib for measurable maps. Earlier reports missed it.
+- **Laws on ℓ^∞(T).** The space has its Borel σ-algebra and continuous linear [marginal maps](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/BoundedFn.html#TauCeti.BoundedFn.marginal). [Tight laws are determined by their finite marginals](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/BoundedFn.html#TauCeti.BoundedFn.ext_of_marginal).
+- **The finite sub-Gaussian maximum.** If each of N variables is sub-Gaussian with parameter c, [the expected maximum is at most √(2c log N)](https://taucetiproject.org/docs/TauCeti/Probability/Moments/SubGaussian/Maximum.html#TauCeti.integral_sup'_le_of_hasSubgaussianMGF), with no independence assumed.
 
 ### Roadmap coverage
 
-Layers 1, 2, 6, 7 and 8 are partial:
+- **Layer 1** is done: the central limit theorems (1.2), Gaussian quadratic forms (1.3), the second-order delta method (1.4) and now all of 1.1, including the o_P/O_P algebra and the transfer of convergence in probability to [contiguous laws](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Contiguity.html#TauCeti.IsContiguous.tendstoInProbability).
+- **Layer 2** is partial.
+  - 2.1 is done.
+  - 2.2 is missing the full portmanteau equivalence with the bounded Lipschitz metric, Prohorov's theorem for arbitrary maps, the extended continuous mapping theorem and Slutsky's lemma for outer convergence.
+  - 2.3 has only the Borel structure, the marginals and uniqueness.
+  - 2.4 lacks `IsBrownianBridgeLaw`, although the [standard Brownian bridge law](https://taucetiproject.org/docs/TauCeti/Probability/BrownianMotion/Bridge/Standard.html#TauCeti.standardBrownianBridgeMeasure) on continuous paths exists.
+- **Layer 3** has only the finite sub-Gaussian maximum of 3.3. The [VC dimension of a set family](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/VCDimSet.html#Set.vcDimSet) and a Sauer–Shelah lemma for finite families are in the tree, ready for 3.5.
+- **Layer 4** has 4.1 done. Neither the functional delta method (4.2) nor the argmax theorem (4.3) has landed.
+- **Layer 5** is untouched. Sample quantiles are defined, but no milestone is proved.
+- **Layers 6–8** each have one milestone:
+  - 6.1, the Hájek projection and the projection theorem. U-statistics are defined and shown unbiased, but 6.2–6.4 are open.
+  - In 7.5, Anderson's lemma. Contiguity on varying spaces has a sufficient condition from uniformly integrable likelihood ratios.
+  - 8.4, Pearson's theorem with known cell probabilities.
+- **Layer 9** has:
+  - 9.1, except the asymptotic normality of M-functionals.
+  - Hampel's half of 9.5.
+  - The mean and median of 9.4.
 
-- **Layer 1.** 1.2 (Lindeberg–Feller and the sample-space multivariate central limit theorem) and 1.3 (Gaussian quadratic forms) are in place. 1.1 has convergence in probability and its adapter to convergence in measure. Boundedness in probability on varying spaces and Slutsky's lemma are not established here. 1.4, the second-order delta method, has not been seen.
-- **Layer 2.** 2.1 (outer integrals) is done. 2.2–2.4 (Hoffmann-Jørgensen convergence, ℓ^∞(T) and Brownian bridge laws) have not started.
-- **Layer 6.** 6.1 is done. U-statistics, the Hoeffding decomposition and L-statistics are not.
-- **Layer 7.** Only Anderson's lemma from 7.5 is present. Le Cam's lemmas, local asymptotic normality, the convolution theorem and the local asymptotic minimax theorem are not.
-- **Layer 8.** Only Pearson's theorem with known cell probabilities is present.
-
-Layers 3, 4, 5 and 9 are untouched.
+  Huber's minimax property, 9.2, 9.3, the regression breakdown points and 9.6 are missing.
 
 ## The frontier
 
-- **Slutsky on varying spaces (1.1)**: Slutsky's lemma in both forms, `IsBoundedInProbabilityAlong` and the o_P/O_P algebra are still missing. The 1.4 second-order delta method, which depends on them, is also missing. Nearly every limit theorem in Layers 5–8 uses this material.
-- **Hoffmann-Jørgensen convergence (2.2)**: what remains is `TendstoInOuterDistribution` with its portmanteau theorem, asymptotic tightness and Prohorov's theorem for arbitrary maps. The outer integrals it needs are now in place. It gates ℓ^∞(T) (2.3) and all of Layer 3.
-- **Le Cam's first and third lemmas and local asymptotic normality (7.1–7.3)**: apart from the maximum likelihood theorem, Layer 7 needs only Layers 1–2 and the contiguity supplied by MathematicalStatisticsFoundations. Building on Anderson's lemma, the convolution theorem and minimax for the Gaussian shift are the natural next steps.
-- **Nondegenerate U-statistics (6.2)**: the Hájek projection and Lindeberg–Feller are both available. The corollary of 6.1 that the standardized statistic is asymptotically N(0, 1) has also not been seen.
-- **Pearson with estimated parameters, and the generalized method of moments (8.4)**: both need a consistent maximum likelihood estimator and the delta method, so they wait on Layer 5.
+- **The functional delta method (4.2)**: if rₙ(Xₙ − θ) converges in the Hoffmann-Jørgensen sense and φ is Hadamard differentiable tangentially to the limit's support, then rₙ(φ(Xₙ) − φ(θ)) converges. Both the derivative and the convergence notion are in place. Applied to the quantile functional, it feeds 5.8, 9.2 and 9.3.
+- **The rest of Hoffmann-Jørgensen convergence (2.2)**: the full portmanteau equivalence, Prohorov's theorem for arbitrary maps and Slutsky's lemma for outer convergence. They gate the 2.3 convergence theorem.
+- **Symmetrization and chaining (3.3)**: the Rademacher symmetrization bound for outer expectations and the packing-entropy chaining bound. The bracketing inequality also needs bracketing numbers (3.2).
+- **Le Cam's lemmas and local asymptotic normality (7.1–7.3)**: contiguity on varying spaces and Slutsky are now available. What remains is Le Cam's first lemma as an equivalence, the third lemma, and LAN of smooth models. Together with Anderson's lemma, these open the convolution theorem (7.5).
+- **Huber's minimax property (9.5)**: the least favourable contaminated law and the saddle-point bound. The Huber score and 9.1 are in place.

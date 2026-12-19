@@ -60,8 +60,9 @@ Layer 0 turns the divisor presentation into equivariant `Hom` spaces, defines th
 restriction of boundary symbols and the parabolic quotient by the connecting cocycle, builds every
 operator with one coefficient convention, proves Eichler–Shimura and the multiplicity one of signed
 newform eigenspaces, and ends with the rational Drinfeld–Manin splitting. Layer 1 chooses bases of
-the signed eigenlines, saturates them integrally, and computes the twisted critical values; it also
-`p`-stabilises a newform and fixes the dictionary between the interpolation formulas in the literature.
+the signed eigenlines, saturates them integrally, and computes the twisted critical values. It
+constructs finite-level Mazur–Tate elements at every modulus, with norm relations at every prime
+and character evaluations, and fixes the interpolation dictionary for `p`-stabilised newforms.
 Layer 2 builds the distribution modules and their weight-`k` action, lifts classical symbols, proves
 the control theorem below slope `k + 1` and constructs the p-adic L-function with its interpolation
 and uniqueness. Layer 3 treats slope exactly `k + 1`, where interpolation no longer determines the
@@ -1221,6 +1222,104 @@ the cusps `+a/p^n`, which for `k = j = 0` differs from RJW's by `−1/(2πi)` an
 twisted Mellin formula; Algebraicity of critical values); §1.3 (L-functions of `p`-stabilised forms);
 §1.1 (Period lines and periods).
 
+### 1.4 Finite-level Mazur–Tate elements
+
+**Definition and periods.** For the newform `f` of weight `k + 2` and character `ε` of this
+layer, let `m ≥ 1` be any integer and `0 ≤ j ≤ k`. Write
+`G_m = (ℤ/mℤ)ˣ ≃ Gal(ℚ(ζ_m)/ℚ)`, with `σ_a(ζ_m) = ζ_m^a`. Use the group algebra
+`K_f[G_m]`, with basis `[a]` corresponding to `σ_a`. Choose bases `φ^±` of the
+signed lines of §1.1 and put `Ω_MT^± = Ω_f^±(φ^±)/2`, so that the signed projection
+`(1 ± ι)ψ_f/2` is `Ω_MT^± φ^±`. For `D_x = {x} − {∞}` use the evaluator
+`λ_{j,x}` of §1.2. Define the signed elements and their sum by
+
+```text
+θ^±_{m,j}(f) = Σ_{a ∈ G_m} m^j λ_{j,a/m}(φ^±(D_{a/m})) [a],
+θ_{m,j}(f) = θ^+_{m,j}(f) + θ^-_{m,j}(f).
+```
+
+Prove independence of the integer representatives by the translation matrices in
+`Γ₁(N)`. Each signed element scales with its chosen basis. Its eigenvalue under
+multiplication by `[−1]` is `±(−1)^(k−j)`. Over a coefficient DVR `𝒪`, generators
+of the integral lines of §1.1 give `C(k,j) θ^±_{m,j} ∈ 𝒪[G_m]` after scalar
+extension. On the coefficient monomial `X^iY^(k−i)` the scaled evaluator
+`m^j C(k,j) λ_{j,a/m}` is zero for `i > j` and is
+`C(k−i,j−i) m^i (−a)^(j−i)` otherwise. In particular the integral lines give integral
+elements without this denominator at `j = 0` and whenever `C(k,j)` is a unit of
+`𝒪`. In weight two the plus part pushes to the group algebra of
+`(ℤ/mℤ)ˣ/{±1}` used by Mazur and Tate. The pushforward sums over the fibres and
+the periods must be compared in the stated normalizations. [MT87] gives that
+weight-two construction, [Ota MT] §2.2 gives the two signed terms for trivial
+nebentypus, and [Kim MT] §3.2 treats the Hecke and nebentypus conventions in general weight.
+
+**Norm relations.** For `d | m`, use the group-algebra projection `π_{m,d}` induced
+by restriction and the linear transfer `ν_{d,m}` that sends each basis element to
+the sum of its lifts. Extend `ε` by zero on nonunits modulo `N`. For every prime
+`ℓ` and every `m ≥ 1`, prove the following for either signed element and for their
+sum, writing `θ_{m,j}` for the element under consideration.
+
+```text
+ℓ ∤ m:
+π_{mℓ,m}(θ_{mℓ,j}) =
+  (a_ℓ(f) − ℓ^j [ℓ] − ε(ℓ) ℓ^(k−j) [ℓ]⁻¹) θ_{m,j}.
+
+ℓ | m:
+π_{mℓ,m}(θ_{mℓ,j}) =
+  a_ℓ(f) θ_{m,j} − ε(ℓ) ℓ^k ν_{m/ℓ,m}(θ_{m/ℓ,j}).
+```
+
+Here `[ℓ]` in the first case is arithmetic Frobenius in `G_m`. At `ℓ | N`,
+`a_ℓ(f)` is the `U_ℓ)-eigenvalue, and the terms multiplied by `ε(ℓ)` vanish.
+For the proof, evaluate the upper-triangular Hecke representatives of §0.5 on
+`D_{a/m}` and the polynomial moment scaled by `m^j`. Equivalently, sum the
+period integrals with endpoints `(a+tm)/(mℓ)` for `0 ≤ t < ℓ`. Substitution
+`z ↦ (z+t)/ℓ` and the normalized `T_ℓ) or `U_ℓ` identity give the
+`a_ℓ(f)` term and the lower-denominator term with coefficient
+`ε(ℓ)ℓ^k`. If `ℓ | m`, every lift of a unit is a unit and the
+lower-denominator term gives the transfer. If `ℓ ∤ m`, remove the unique lift
+`ℓ c` divisible by `ℓ`. Its contribution is `ℓ^j` times the coefficient
+at `c ≡ aℓ⁻¹ mod m`, giving `ℓ^j[ℓ]`. In the lower-denominator term,
+write the endpoint as `ℓ a/m` and rescale the polynomial moment by
+`ℓ^(−j)`, giving `ε(ℓ)ℓ^(k−j)[ℓ]⁻¹`. Pass to signed symbols using
+the Hecke equivariance and sign decomposition of §0.5. [Kim MT] Proposition 3.2(1)
+gives the formula with `r = j + 1` and weight `k + 2` in this roadmap.
+[Ota MT] Proposition 2.2(1) gives the case with trivial nebentypus.
+
+**Character evaluation.** If `χ` is primitive of conductor `m`, use the
+character evaluation `[a] ↦ χ(a)` and set `η = (−1)^(k−j)χ(−1)`. Prove
+
+```text
+χ(θ_{m,j}(f)) =
+  m^j τ(χ) j!/(−2πi)^j · L(f, χ̄, j+1)/Ω_MT^η.
+```
+
+Only the `η)-component contributes. This is §1.2 applied to the signed
+projection of the period symbol with the stated normalization. It includes
+the trivial character of conductor `1`, with `τ(1) = 1`. For a character
+at modulus `m` induced from a primitive character of conductor `d | m`,
+obtain its value by evaluating the norm relations along `d | m`. In the
+transfer term, evaluation is zero unless the character factors through the
+lower modulus, in which case it is the lower evaluation multiplied by the
+size of the kernel. Prove this by summing over the fibres. This gives the
+imprimitive evaluation without substituting an imprimitive Gauss sum for the
+primitive one. [Kim MT] Proposition 3.2(2) and [Ota MT] Proposition 2.2(2)
+give the primitive formula in their period conventions.
+
+*Needs:* §§0.3, 0.5, 0.7, 1.1–1.2; Mathlib `MonoidAlgebra`, `ZMod`, finite
+group characters and finite sums.
+
+**Checks.**
+
+- At `m = 1` and `k = j = 0`, the element is `L(f,1)/Ω_MT^+` in the trivial
+  group algebra. At `m > 2`, a primitive character of the opposite parity kills
+  the plus element.
+- For a weight-two newform with trivial nebentypus, adjoining
+  `ℓ ∤ mN` and applying augmentation gives the multiplier
+  `a_ℓ(f) − 2`. At `ℓ | m` and `ℓ | N`, projection gives just
+  `a_ℓ(f) θ_{m,0}`.
+- For `k = 2` and `j = 1`, the evaluator on `XY` at `a/m` is `1/2`.
+  Integral coefficients in the monomial lattice alone therefore give only the
+  stated denominator bound at a place over `2`.
+
 ### Examples
 
 For the newform `f` of level 11 `(k = 0), q∏_{n≥1}(1 − q^n)²(1 − q^{11n})², L(f, 1) = 0.2538418608…` and
@@ -1724,14 +1823,14 @@ local deformation problem. The good-`p` comparison is [Bellaïche] Lemma 2.11(ii
   gives crystalline determinant `p⁻¹` in these conventions.
 
 *Needs:* §3.0 (Local analytic Hecke charts); §0.6 (Hom-side symbols and geometric cohomology);
-AlgebraicModularFormsAndSerreWeights R15.5A.2;
+AlgebraicModularFormsAndSerreWeights §6.2;
 IntegralHeckeAndGaloisDeterminants §§0.5, 1.3 and 1.5 (pseudocharacters, henselian
 irreducible reconstruction and coefficient descent); ArithmeticGaloisRepresentations §7.2 (Adjoint);
 LocalGaloisDeformationRings §§F.1.1–F.1.10 and 1.15 (deformations and characteristic-zero
 Artinian coefficient categories);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 (period structures and
 finite-extension-field realization comparisons) and §§R07.P7.1–R07.P7.5 (labelled Sen theory);
-PadicPeriodRings §§1.5, 3–4; SelmerIwasawaCohomology §§2.1–2.2;
+PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; SelmerIwasawaCohomology §§2.1–2.2;
 ArithmeticGaloisDuality D7 (Local duality over finite and local coefficient fields:
 local Tate duality and the local Euler characteristic, with stable-lattice topology).
 
@@ -1801,10 +1900,10 @@ Sources: [Bellaïche] §§2.1–2.2, Proposition 2.12, Definition 1 and Proposit
 Galois and crystalline-period adapter for the local chart; CM adjoint-Selmer vanishing);
 ModularCurvesPartII §§7.1, 9.1–9.3 and 11.1 (ordinary modular geometry and isogeny correspondences),
 and §§14.1–14.4a and 14.8 (coefficient systems and modular isogeny transport);
-AlgebraicModularFormsAndSerreWeights R15.5A.2 (the classical higher-weight attachment);
+AlgebraicModularFormsAndSerreWeights §6.2 (the classical higher-weight attachment);
 ArithmeticGaloisRepresentations §7.2 (Adjoint, trace pairing and Schur's lemma);
 SelmerIwasawaCohomology §§2.1–2.2 (Selmer data and kernel);
-PadicPeriodRings §1.5 (The topological de Rham period rings).
+PadicPeriodRings §§3.1–3.3 (De Rham period rings: completion, topology and logarithmic period).
 
 **Critical eigensymbol multiplicity** (theorem). For a decent cuspidal refinement as above,
 each full signed eigenspace has dimension one. Let `E^±` be the corresponding generalised
@@ -2046,7 +2145,7 @@ character and its top secondary L-function interpolates.
 
 Layer 2; §3.0; LocallyAnalyticDistributions §§2.3, 3.3, 4.15–4.16;
 AlgebraicModularFormsAndSerreWeights R15.5A.2; ArithmeticGaloisRepresentations §7.2;
-SelmerIwasawaCohomology §§2.1–2.2 and 4.9; PadicPeriodRings §§1.5, 3–4;
+SelmerIwasawaCohomology §§2.1–2.2 and 4.9; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 IntegralHeckeAndGaloisDeterminants §§0.5, 1.3 and 1.5;
 LocalGaloisDeformationRings §§F.1.1–F.1.10 and 1.15;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 and R07.P7.1–R07.P7.5;
@@ -2279,7 +2378,7 @@ pp. 5–7, for weight two over totally real coefficient fields; [PS] Theorem 5.1
 Proposition 6.3, pp. 28–29). The identity isomorphism acts trivially on each signed algebraic eigenline.
 *Needs:* §0.5 (Modular symbols commute with flat base change); §1.1 (Period lines); §1.2 (Algebraicity of
 critical values); §2.4 (Stevens' control theorem); §3.3 (Comparing critical and arithmetic L-functions
-through families); ModularForms Layer 8G.
+through families); ModularForms §8.2.
 
 **Checks.**
 
@@ -2458,6 +2557,8 @@ This roadmap owns:
   the one-dimensionality of signed newform eigenspaces;
 - the rational spectral separation of parabolic and boundary Hecke supports at full level `Γ(N)` and
   the rational Drinfeld–Manin retraction `H¹(Γ(N), V_k(ℚ)) → H¹_par(Γ(N), V_k(ℚ))`;
+- the finite-level Mazur–Tate elements at all critical integers and all moduli, their norm
+  relations and character evaluations;
 - signed period lines, saturated integral period lattices, the twisted Mellin formula, algebraicity
   of critical values, the `p`-stabilised L-function comparison and the dictionary between the
   interpolation normalisations in the literature;
@@ -2528,7 +2629,7 @@ It leaves to other roadmaps, and cites:
   two), for the representation attached to `f` in the decency condition of §3.0;
   **ArithmeticGaloisRepresentations**, §7.2 (Adjoint, trace pairing and Schur's lemma), for its full endomorphism
   representation; **SelmerIwasawaCohomology**, §§2.1–2.2 (Selmer data and kernel), and
-  **PadicPeriodRings**, §1.5 (The topological de Rham period rings), for that condition's
+  **PadicPeriodRings**, §§3.1–3.3 (De Rham period rings: completion, topology and logarithmic period), for that condition's
   unramified and de Rham local kernels.
 
 AutomorphicLFunctionsAndLocalFactors AL.5 supplies the complex stabilisation coefficients,
@@ -2698,7 +2799,7 @@ polynomials, coefficient embedding and stable lattice. ArithmeticGaloisRepresent
 §7.2 (Adjoint, trace pairing and Schur's lemma) supplies `ad ρ_f = End(ρ_f)` with the conjugation action; its trace-zero
 subrepresentation is not substituted for this carrier. SelmerIwasawaCohomology §§2.1–2.2
 supply a global Selmer kernel for specified local subspaces of continuous `H¹`.
-PadicPeriodRings §1.5 supplies `B_dR` with its continuous local Galois action.
+PadicPeriodRings §§3.1–3.3 supplies `B_dR` with its continuous local Galois action.
 Section 3.0 specifies the unramified local conditions away from `p` and the de Rham kernel
 at `p` and applies that Selmer kernel to `ad ρ_f`. It does not reconstruct a modular Galois
 representation, adjoint or period ring. The good-`p` crystalline comparison, Artinian-family
@@ -2727,10 +2828,19 @@ The local Hom-side adapters and the finite-slope critical constructions remain t
 | Supplied by LocalGaloisDeformationRings | §§F.1.1–F.1.10 and 1.15: deformation functors and characteristic-zero Artinian coefficients | roadmap in this series | §3.0, refined deformation functor |
 | Supplied by AutomorphicLFunctionsAndLocalFactors | AL.5, Complex period and stabilization dictionary; The ordinary `GL₂` interpolation factor | roadmap in this series | §§1.3 and 4.1 |
 | Supplied by AlgebraicModularFormsAndSerreWeights | R15.5A.2: classical higher-weight Galois attachment with coefficient field and stable lattice | roadmap in this series | §3.0, Galois adapter and decency |
-| Supplied by PadicPeriodRings | §§1.5, 3 and 4.1–4.3: topological period rings, crystalline structures and invariant functors | roadmap in this series | §3.0, crystalline periods and de Rham kernel |
+| Supplied by PadicPeriodRings | §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period rings, crystalline structures and invariant functors | roadmap in this series | §3.0, crystalline periods and de Rham kernel |
 
 ## References
 
+- [MT87] B. Mazur and J. Tate, *Refined conjectures of the “Birch and Swinnerton-Dyer type”*,
+  Duke Math. J. 54 (1987), 711–750, for the weight-two elements.
+  https://doi.org/10.1215/S0012-7094-87-05431-7
+- [Kim MT] C.-H. Kim, *Refined applications of Kato's Euler systems for modular forms*,
+  arXiv:2203.12157, §3.2 and Proposition 3.2.
+  https://arxiv.org/html/2203.12157#S3.SS2
+- [Ota MT] K. Ota, *On the rank-part of the Mazur–Tate refined conjecture for higher weight modular
+  forms*, Ann. Inst. Fourier 73 (2023), 1319–1364, §2.2, Proposition 2.2, pp. 1324–1326.
+  https://www.numdam.org/item/10.5802/aif.3557.pdf#page=7
 - [PS] R. Pollack and G. Stevens, *Overconvergent modular symbols and p-adic L-functions*, Ann. Sci. Éc.
   Norm. Supér. (4) 44 (2011), 1–42, doi:10.24033/asens.2139. Open-access PDF:
   https://www.numdam.org/item/10.24033/asens.2139.pdf (printed page = PDF page − 1; locators are printed

@@ -790,15 +790,15 @@ theorem coe_monomialAutEquivEuclideanDual_apply [Fintype ι] [DecidableEq ι] (C
 /-- **Hermitian duality** through the sesquilinear-form API, with the pinned orientation
 `hσ(x, y) = ∑ xᵢ σ(yᵢ)`. -/
 theorem sesquilinearForm_apply [Fintype ι] (σ : F ≃+* F) (x y : ι → F) :
-    σ.sesquilinearForm x y = ∑ i, x i * σ (y i) :=
-  RingEquiv.sesquilinearForm_apply σ x y
+    (σ : F →+* F).sesquilinearForm x y = ∑ i, x i * σ (y i) :=
+  RingHom.sesquilinearForm_apply (σ : F →+* F) x y
 
 theorem nondegenerate_sesquilinearForm [Fintype ι] (σ : F ≃+* F) :
-    (σ.sesquilinearForm (ι := ι)).Nondegenerate :=
-  RingEquiv.nondegenerate_sesquilinearForm σ
+    ((σ : F →+* F).sesquilinearForm (ι := ι)).Nondegenerate :=
+  RingHom.nondegenerate_sesquilinearForm (σ : F →+* F) σ.injective
 
 example [Fintype ι] (σ : F ≃+* F) (C : LinearCode F ι) :
-    σ.galoisDual C = C.orthogonalBilin σ.sesquilinearForm :=
+    σ.galoisDual C = C.orthogonalBilin (σ : F →+* F).sesquilinearForm :=
   RingEquiv.galoisDual_def σ C
 
 theorem mem_galoisDual [Fintype ι] (σ : F ≃+* F) (C : LinearCode F ι) (y : ι → F) :
@@ -850,14 +850,14 @@ theorem mem_orthogonalComplement_coordinatePower_iff (A : FiniteBilinearModule) 
 theorem natCard_mul_natCard_orthogonalComplement (A : FiniteBilinearModule) [Fintype ι]
     (hA : A.IsNondegenerate) (C : AdditiveCode A ι) :
     Nat.card C * Nat.card ((A.coordinatePower ι).orthogonalComplement C) = Nat.card (ι → A) :=
-  FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement _
+  FiniteBilinearModule.IsNondegenerate.card_mul_card_orthogonalComplement
     (hA.coordinatePower ι) C
 
 theorem orthogonalComplement_orthogonalComplement (A : FiniteBilinearModule) [Fintype ι]
     (hA : A.IsNondegenerate) (C : AdditiveCode A ι) :
     (A.coordinatePower ι).orthogonalComplement
         ((A.coordinatePower ι).orthogonalComplement C) = C :=
-  FiniteBilinearModule.IsNondegenerate.orthogonalComplement_orthogonalComplement _
+  FiniteBilinearModule.IsNondegenerate.orthogonalComplement_orthogonalComplement
     (hA.coordinatePower ι) C
 
 theorem coordinatePower_quadratic (A : FiniteQuadraticModule) [Fintype ι] (x : ι → A) :
@@ -1310,7 +1310,7 @@ theorem mem_lattice {C : AdditiveCode (ZMod m) ι} {x : ι → ℚ} :
     x ∈ lattice m C ↔ ∃ z : ι → ℤ, (fun i ↦ (z i : ZMod m)) ∈ C ∧ (fun i ↦ (z i : ℚ)) = x :=
   ConstructionA.mem_lattice m
 
-example [Finite ι] (C : AdditiveCode (ZMod m) ι) : (lattice m C).IsLattice ℚ := inferInstance
+example [Finite ι] (C : AdditiveCode (ZMod m) ι) : (lattice m C).IsFullLattice ℚ := inferInstance
 
 theorem form_apply [Fintype ι] (x y : ι → ℚ) : form m x y = (x ⬝ᵥ y) / m :=
   ConstructionA.form_apply m x y

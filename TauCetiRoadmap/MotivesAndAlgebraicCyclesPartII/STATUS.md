@@ -1,0 +1,34 @@
+<!--tauceti-status:v1 {"roadmap":"MotivesAndAlgebraicCyclesPartII","to_sha":"e615ac61a44bf1f2784c9f056ba69b98363710c5","ts":"2026-12-15T10:12:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.3 base change and arc-cover/analyticity; the Banach arc-topology, compact assembly, strict rings, quasi-pro-étale maps, repleteness, arc-stacks of schemes","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"62982720e5708481291956c6df7fae4fc07b07a3829becc98d181551677304e2","roadmap":"MotivesAndAlgebraicCyclesPartII","to_sha":"e615ac61a44bf1f2784c9f056ba69b98363710c5"}-->
+# Status: MotivesAndAlgebraicCyclesPartII
+
+This file documents the status of the MotivesAndAlgebraicCyclesPartII roadmap up until `e615ac6` (2026-12-15T10:12:07Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The roadmap has barely begun. Only one ingredient of Layer 0 exists: the Laurent completion `A((T))_r` with its universal property and functoriality, from the uniformization step (§0.3). The arc-site itself, strictly totally disconnected rings and everything from Layer 1 onwards (finitary sheaves, effective motives, the Tate object, cancellation, motivic K-theory, the six operations and the comparison theorems) have not been started.
+
+### Named results
+
+- **The universal property of `A((T))_r`**: given a contractive map `g : A → B` into a complete normed ring and a unit `u` with `‖u‖ ≤ r` and `‖u⁻¹‖ ≤ r⁻¹`, there is a contractive ring map out of `A((T))_r` that restricts to `g` and sends `T` to `u`, and it is unique among continuous maps. This holds for every radius `r > 0`, not only the `r = 1/2` of the roadmap ([`WeightedLaurentCompletion.lift`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion.lift), [`eq_lift`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion.eq_lift)).
+- **Necessity of the norm bounds**: if `‖1‖ ≤ 1` in `A`, every contractive map out of `A((T))_r` sends `T` to an element of norm at most `r` and `T⁻¹` to one of norm at most `r⁻¹`. This is the converse half of the universal property in §0.3 ([`norm_apply_T_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion.norm_apply_T_le), [`norm_apply_T_inv_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion.norm_apply_T_inv_le)).
+
+### Notable definitions and infrastructure
+
+- **The weighted Laurent completion** `A((T))_r` ([`WeightedLaurentCompletion`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion)) is built from the [weighted sum seminorm](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.laurentSumSeminorm) `∑ ‖aₙ‖ rⁿ`. This is the sum norm the roadmap insists on, since the supremum norm is not submultiplicative over archimedean rings. The structure map is isometric, monomials have norm `‖a‖ rⁿ`, and [`map`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion.map) makes the construction a functor in contractive maps. For `r < 1`, `T` is [topologically nilpotent](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/WeightedLaurent.html#TauCeti.WeightedLaurentCompletion.isTopologicallyNilpotent_T), which is what makes the ring analytic and hence lets it serve as the first step towards a strictly totally disconnected cover (§0.5).
+- The roadmap's supplier for the Berkovich spectrum `M(A)` of a seminormed ring, [`TauCeti.Spectrum`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Ring/BerkovichSpectrum.html#TauCeti.Spectrum), is in the tree. The arc-topology will be defined in terms of it.
+
+### Roadmap coverage
+
+Layer 0 is partial. Of §0.3, the ring and the first three API items are done: the isometric structure map with the monomial norm, the universal property with its converse, and functoriality. The rest of §0.3 remains: base change, the arc-cover and analyticity statements, uniformization, the residue-field cover and the Gelfand comparison. A search of the tree index for the other sections of Layer 0 found nothing for any of them: compact assembly (§0.1), the arc-topology and small arc-stacks (§0.2), strictly totally disconnected rings (§0.4), the strict basis (§0.5), quasi-pro-étale maps (§0.6), repleteness of the arc-topos (§0.7) and arc-stacks of schemes and analytic spaces (§0.8). The `RingHom.IsArcCover` in the tree is the arc-topology on ordinary rings, tested against rank-one valuation rings. It is not the Banach arc-site. Layers 1–12 are untouched.
+
+## The frontier
+
+- **Base change for `A((T))_{1/2}`**: the isometric isomorphism `A((T))_{1/2} ⊗̂_A B ≅ B((T))_{1/2}`. Both sides corepresent the same data, and the universal property is already in place. What it needs is completed pushouts of Banach rings (TropicalAndBerkovichArithmetic §0.16).
+- **The arc-topology on Banach rings (§0.2)**: covering families given by finite subfamilies that are jointly surjective on Berkovich spectra, with stability under base change and composition, and the geometric-point lifting criterion. Every later statement about arc-covers depends on it.
+- **`A → A((T))_{1/2}` is an arc-cover and `A((T))_{1/2}` is analytic (§0.3)**: extend each point of `M(A)` by a Gauss norm (nonarchimedean case) or by evaluation at a complex `z` with `|z|^α = 1/2` (archimedean case). Topological nilpotence of `T` is already proved. Needs §0.2.
+- **Compact assembly of seminormed rings (§0.1)**: the radius-shrinking maps `ℤ[T]_{r′} → ℤ[T]_r` are weakly compact. This is independent of the arc-site and is an input to the finitary hypersheaf criterion of Layer 1.
+- **Strictly totally disconnected rings and the strict basis (§§0.4–0.5)**: the definition, and covers by bounded products of algebraically closed residue fields. Beyond Layer 0, the roadmap's own acceptance file records that none of the headline theorems can be stated yet: the pinned libraries lack presentable stable ∞-categories of sheaves on a site, formal inversion of an object, and K-theory spectra.
