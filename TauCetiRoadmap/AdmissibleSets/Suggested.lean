@@ -57,13 +57,14 @@ Definitions:
 * `tupleCode`, `structCode`: set codes of a countable relational structure (§7.1).
 
 Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
-statements here are the case of the empty predicate), the Mostowski collapse of §1.6 for arbitrary
-well-founded extensional relations, condensation (§2.4), relativization (§§3.1, 3.5), the `Δ₁`
-presentation of syntax and proof objects (§4.5), constant substitution in internal derivations
-(§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), the neutrality of
-padding and Nadel's theorem as stated by Marker (§7.4). `Σ` collection and `Δ₁` separation are
-stated for every model of `KP` and for admissible sets; `Σ` reflection and recursion are stated for
-admissible sets, the transitive case of the roadmap's statement for every model of `KP`.
+statements here are the case of the empty predicate), condensation (§2.4), relativization (§§3.1,
+3.5), the `Δ₁` presentation of syntax and proof objects (§4.5), constant substitution in internal
+derivations (§4.5), the bridge between HigherRecursionTheory indices and set codes (§5.4), the
+neutrality of padding and Nadel's theorem as stated by Marker (§7.4). `Σ` collection and `Δ₁`
+separation are stated for every model of `KP` and for admissible sets; `Σ` reflection and recursion
+are stated for admissible sets, the transitive case of the roadmap's statement for every model of
+`KP`. The Mostowski collapse and the sets `H(κ)` are TransitiveModelsAndAbsoluteness's (§§4.1 and
+0.4 there), which this file cannot import.
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
 should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of

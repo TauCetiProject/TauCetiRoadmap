@@ -11,8 +11,8 @@ models of set theory.
 
 The headline theorems are:
 
-- **`Σ` reflection and `Σ` recursion** in `KP`, the Mostowski collapse, and the **truncation
-  lemma**: the well-founded core of a model of `KP` collapses to an admissible set.
+- **`Σ` reflection and `Σ` recursion** in `KP`, and the **truncation lemma**: the well-founded
+  core of a model of `KP` collapses to an admissible set.
 - **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`**, the hyperarithmetic sets are exactly the
   subsets of `ω` in `L_{ω₁ᶜᵏ}`, and a set of numbers is `Π¹₁` exactly when it is `Σ` over
   `L_{ω₁ᶜᵏ}`; relative to a real `a`, `ω₁^a` is the least ordinal above `ω` admissible in `a`.
@@ -33,7 +33,7 @@ Mathlib supplies pure sets `ZFSet`, von Neumann ordinals and ranks, ordinal arit
 first-order syntax and semantics with downward Löwenheim–Skolem. Tau Ceti supplies the language of
 set theory with its ZF axioms, bounded formulas and their absoluteness, the infinitary syntax with
 fragments, consistency properties and model existence (also omitting types), back-and-forth
-equivalence, Scott sentences and internal Scott rank. Three roadmaps sit next to this one:
+equivalence, Scott sentences and internal Scott rank. Four roadmaps sit next to this one:
 
 - HigherRecursionTheory supplies Kleene's notations, the hyperarithmetic sets with Kleene's
   theorem, Spector–Gandy and the Gandy basis theorem. This roadmap identifies its objects with
@@ -41,9 +41,10 @@ equivalence, Scott sentences and internal Scott rank. Three roadmaps sit next to
 - InfinitaryModelExistence owns fragments, model existence, omitting types and interpolation for
   `L_{ω₁ω}`; this roadmap adds the deductive calculi and the admissible fragments.
 - Forcing works over the same carrier, transitive sets in `ZFSet` with Tau Ceti's ZF sentences.
+- TransitiveModelsAndAbsoluteness supplies the sets `H_κ` and the Mostowski collapse.
 
 Layer 0 states `KP`, admissible sets and their ordinals. Layer 1 proves `Σ` persistence,
-reflection and recursion, the Mostowski collapse and truncation. Layer 2 builds the constructible
+reflection and recursion, the well-founded core and truncation. Layer 2 builds the constructible
 hierarchy. Layer 3 connects it with higher recursion theory. Layer 4 codes admissible languages and
 formulas by sets and builds the external and internal calculi. Layer 5 proves Barwise completeness
 and compactness. Layer 6 is Jensen's theory of solid models, with Sacks's theorem and boundedness.
@@ -138,20 +139,22 @@ Define `IsAdmissible A := A.IsTransitive ∧ A ⊨ KP.theory ∧ ∅ ∈ A` (Bar
 - an admissible set contains every hereditarily finite set, in particular every finite von
   Neumann ordinal;
 - `V_ω` (`ZFSet.vonNeumann ω`) is admissible (Barwise §II.2);
-- for a regular uncountable cardinal `κ` of `Cardinal.{u}`, the sets hereditarily of cardinality
-  below `κ` (by `∈`-recursion: `ZFSet.card x < κ` and every element of `x` is such a set) form a
-  set `H(κ) ⊆ V_κ`, and `H(κ)` is admissible (Barwise §II.3).
+- for a regular uncountable cardinal `κ` of `Cardinal.{u}`, the set `H(κ)` of the sets
+  hereditarily of cardinality below `κ`, TransitiveModelsAndAbsoluteness's `ZFSet.hereditarilyLT κ`
+  (§0.4 there), is admissible (Barwise §II.3): it is transitive, and it satisfies pairing, union
+  and collection by §2.3 there.
 
 *Needs:* Mathlib `ZFSet.IsTransitive`, `ZFSet.vonNeumann`, `ZFSet.card`, `ZFSet.mem_wf`,
 `Cardinal.IsRegular`; Tau Ceti `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_val_comp`;
-§0.1.
+TransitiveModelsAndAbsoluteness §§0.4, 2.3; §0.1.
 
 **Checks.**
 
 - `∅` is transitive and satisfies `KP.theory` but is not admissible: the clause `∅ ∈ A` excludes
   it.
 - `V_{ω+1}` is not admissible: it fails pairing, since a set containing `ω` has rank above `ω`.
-- `H(ω₁)` is admissible and also satisfies the collection schema for all formulas.
+- `H(ω₁)` is admissible and also satisfies the collection schema for all formulas
+  (TransitiveModelsAndAbsoluteness §2.3, collection for every relation on `H_κ`).
 
 ### 0.3 The ordinal of a set
 
@@ -200,9 +203,9 @@ of `set⁺`. For sets `A` and `a`, `(A, a)` is the `set⁺`-structure with `P` r
 
 ### Dependencies
 
-Layer 0 uses Mathlib and Tau Ceti only.
+Layer 0 uses Mathlib, Tau Ceti and TransitiveModelsAndAbsoluteness §§0.4, 2.3.
 
-## Layer 1: `Σ` formulas, reflection, recursion and collapse
+## Layer 1: `Σ` formulas, reflection, recursion and truncation
 
 ### 1.1 `Σ` formulas and definability
 
@@ -298,13 +301,13 @@ by `Δ₀` absoluteness.
 - The parameters must be adjoined: for `φ(v) := ∃ y, y ∈ v` and `v = {{∅}}`, the set `{{∅}}`
   reflects `φ`, and its transitive closure `{∅, {∅}}` does not contain `v`.
 
-### 1.6 Mostowski collapse and truncation
+### 1.6 The well-founded core and truncation
 
-Prove:
+The Mostowski collapse is TransitiveModelsAndAbsoluteness §4.1: for a well-founded extensional
+relation `r` on a type `X` with `Small.{u} X`, its `collapse r : X → ZFSet.{u}` satisfies
+`collapse r x = {collapse r y | r y x}`, is unique with this property, and is injective with range
+a transitive set. Barwise §I.7 is this case. Prove:
 
-- **Mostowski collapse** (Barwise §I.7): every well-founded extensional relation `r` on a type `X`
-  with `Small.{u} X` has a unique collapsing map `c : X → ZFSet.{u}`, `c x = {c y | r y x}`, which
-  is injective with transitive range;
 - **the well-founded core** of a `set⁺`-structure `N`: the elements accessible for `∈^N`. It is
   closed under `∈^N`-predecessors, its collapse `wfc(N)` (by `Acc.rec`) is transitive, and when
   `N` is extensional, `N` is an end extension of `wfc(N)` along the collapse;
@@ -324,15 +327,14 @@ separation); the result `v` has rank at most `β*`, so it is in the core, and `�
 the end extension gives `wfc(N) ⊨ ∀ x ∈ u, ∃ y ∈ v, φ(x, y)`. Separation, pairing and union pass
 to `wfc(N)` the same way; extensionality and foundation hold in every transitive set.
 
-*Needs:* Mathlib `WellFounded.fix`, `Acc`, `Acc.rec`, `ZFSet.range`, `Small`; Tau Ceti
-`FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`; §§1.3–1.4.
+*Needs:* Mathlib `Acc`, `Acc.rec`, `ZFSet.range`, `Small`; Tau Ceti
+`FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`;
+TransitiveModelsAndAbsoluteness §4.1; §§1.3–1.4.
 
 **Checks.**
 
 - If `N` is well-founded, `wfc(N)` is the collapse of all of `N`: the transitive collapse of a
   well-founded extensional model of `KP` is admissible.
-- The collapse of `(ℕ, <)` is `ω`. The empty relation on `ℕ` is well-founded but not extensional,
-  and its collapsing map sends every element to `∅`.
 
 ### Examples
 
@@ -340,7 +342,7 @@ to `wfc(N)` the same way; extensionality and foundation hold in every transitive
 
 ### Dependencies
 
-Layer 1 uses Layer 0.
+Layer 1 uses Layer 0 and TransitiveModelsAndAbsoluteness §4.1.
 
 ## Layer 2: the constructible hierarchy
 
@@ -1242,7 +1244,7 @@ Layer 7 uses Layers 0–1, 4 and §§3.3, 3.5.
 ## Scope and ownership
 
 This roadmap owns Kripke–Platek set theory over pure sets and over sets with one predicate,
-admissible sets and ordinals, `Σ` reflection and recursion, the Mostowski collapse and truncation,
+admissible sets and ordinals, `Σ` reflection and recursion, the well-founded core and truncation,
 the constructible hierarchy with absoluteness and condensation, the identification of `ω₁ᶜᵏ`,
 `HYP` and Spector–Gandy with their admissible forms, relative to a real, the set coding of
 `L_{ω₁ω}`, the infinitary deductive calculi with Karp completeness, Barwise completeness and
@@ -1268,8 +1270,10 @@ Outside this roadmap:
   beyond condensation;
 - the syntax of uncountable admissible fragments: §§4.5 and 5.2 recognize formula codes for
   countable `A`, and an uncountable `A` would need a set-indexed syntax or a further argument;
-- the lightface pointclasses, notations and the effective Nadel bound (HigherRecursionTheory), and
-  the forcing relation and generic extensions (Forcing).
+- the lightface pointclasses, notations and the effective Nadel bound (HigherRecursionTheory),
+  the forcing relation and generic extensions (Forcing), and the sets `H_κ` and the Mostowski
+  collapse (TransitiveModelsAndAbsoluteness). This roadmap keeps the statements that `H(κ)` is
+  admissible with `o(H(κ)) = κ`, the well-founded core and truncation.
 
 ## Exact supplier contracts
 
@@ -1337,6 +1341,17 @@ Outside this roadmap:
 
 - §2.3, downward Löwenheim–Skolem for fragments of `L_{ω₁ω}`.
 
+### From TransitiveModelsAndAbsoluteness
+
+- §0.4: `ZFSet.hereditarilyLT κ`, written `H_κ` there and `H(κ)` here, with
+  `x ∈ H_κ ↔ card (transitiveClosure x) < κ`, transitivity, `β.toZFSet ∈ H_κ ↔ β < κ.ord`, and,
+  for regular `κ`, `x ∈ H_κ` exactly when `x ⊆ H_κ` and `card x < κ` (§0.2).
+- §2.3: pairing, union and collection for every relation in `H_κ`, for regular uncountable `κ`
+  (§0.2).
+- §4.1: the collapsing map `collapse r` of a set-like well-founded relation, its membership law
+  and uniqueness, and, for an extensional relation, its injectivity, with range a transitive set
+  when the type is `Small.{u}` (§§1.6, 2.4).
+
 ## References
 
 | Section | Source |
@@ -1345,7 +1360,7 @@ Outside this roadmap:
 | §§0.2–0.3 admissible sets, `V_ω`, `H(κ)` | Barwise §§II.1–II.3 |
 | §§1.1–1.3 `Σ` formulas, persistence, reflection | Barwise §§I.4, I.8 |
 | §1.4 `Σ` recursion | Barwise §§I.6, V.3 |
-| §1.6 collapse and truncation | Barwise §§I.7, II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
+| §1.6 core and truncation | Barwise §II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
 | §2.3 absoluteness of `L` | Barwise §II.6; Marks Ex. 5.4 |
 | §2.4 condensation | Devlin Ch. II, §5 |
 | §3.2 least admissible | Marks Lemma 5.2 (p. 44), Cor. 5.3, Thm 5.9, Exs. 5.7–5.8 (p. 45) |
