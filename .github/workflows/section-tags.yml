@@ -1,0 +1,45 @@
+name: Section tags
+
+# A unit of a roadmap README may carry a permanent section tag, an anchor that
+# .github/scripts/section_tags.py assigns and checks. This runs the script's
+# tests and then `check --base`: the tags of what would land are consistent,
+# none that a unit carried at the base is lost, the list of retired tags only
+# grows, and no tag has left its section for another. Only a problem that the
+# base does not already have fails; a section retitled under its tag is
+# printed to confirm. An untagged unit is never a problem.
+#
+# It runs on every pull request and every merge-queue candidate, with no path
+# filter, and takes seconds, so that it can be made a required check: a
+# required check that a path filter skips stays pending. Whether it is required
+# is the business of the repository's ruleset; until it is, a run that fails
+# stops no merge, and a problem can land.
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  section-tags:
+    runs-on: ubuntu-24.04
+    steps:
+      # The default checkout. On pull_request it is GitHub's merge of the pull
+      # request into its base, so that what is checked, the scripts included,
+      # is what would land, and a branch cut before the scripts existed runs the
+      # base's; its first parent is the base. In the merge queue it is the
+      # candidate squashed on top of what is ahead of it in the queue, so its one
+      # parent is the state the candidate is added to, and a candidate is not
+      # blamed for a bad one ahead of it. Depth 2 holds that parent.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Test the section tag script
+        run: python3 .github/scripts/test_section_tags.py
+
+      # The script reads the parent's READMEs from git, without a checkout, and
+      # only those that differ.
+      - name: Check the section tags against the parent
+        run: python3 .github/scripts/section_tags.py check --base "$(git rev-parse HEAD^1)"
