@@ -1392,9 +1392,7 @@ The ultralimit of 1.7 is the general carrier of ultralimits of pointed pseudomet
 rescaled ultralimit with scales `s_i` is the ultralimit of 1.7 of the spaces `(X_i, |s_i|·d)` (1.7,
 rescaled ultralimits), which are the rescaled spaces of 2.1 where `s_i > 0` and `X_i` is a metric
 space, and an ultralimit of spaces with more structure is this carrier with that structure passed
-to the limit. The rescaled ultralimits of pointed pseudometric spaces on which
-ContinuousRankLatticesAndFiltrationsPartII forms ultralimits of CAT(0) spaces and of cone
-structures are of this kind.
+to the limit.
 
 DifferentialGeometry Layer 4 owns smooth distributions of constant rank, involutivity, the
 Frobenius theorem and leaves. The sub-Riemannian notions are owned here: the bracket-generating
