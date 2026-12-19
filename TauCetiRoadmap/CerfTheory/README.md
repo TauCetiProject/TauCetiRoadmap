@@ -1103,7 +1103,9 @@ homotopic to `S′_i` for every `i`, for some parametrizations, then one diffeot
 `S_i` onto `S′_i` for every `i` (Laudenbach, *Topologie de la dimension trois: homotopie et
 isotopie*, Astérisque 12 (1974), Théorème III.1.3, and for systems Lemme V.4.2). This is the step
 of §6.2's route that homotopic sphere systems of `M_k` are isotopic. Route, Laudenbach's proof of
-Théorème III.1.3. Its standing hypothesis, that every compact contractible 3-dimensional
+Théorème III.1.3 (Astérisque 12 only sketches, in §III.3.3, the case (H1) of its Proposition
+III.3.1, and refers for the details to Laudenbach, *Sur les 2-sphères d'une variété de dimension
+3*, Ann. of Math. 97 (1973)). Its standing hypothesis, that every compact contractible 3-dimensional
 submanifold is a ball, holds in `M_k`: such a submanifold lifts homeomorphically to the universal
 cover, which embeds in `S³` as a union of punctured 3-spheres glued along boundary spheres in the
 pattern of a tree, and there its boundary, a sphere, bounds a ball on each side by Alexander's
@@ -1114,7 +1116,8 @@ homotopic spheres neither of which bounds a ball are parallel; so homotopic sphe
 For systems, place the members one at a time and continue in the complement of those already
 placed, Lemme V.4.2 keeping the remaining homotopies in that complement.
 
-*Needs:* §6.2; GeometricTopology §§1.4, 3.3, 8.1, 8.2.
+*Needs:* GeometricTopology §§1.4, 3.3, 8.1, 8.2; Tau Ceti `TauCeti.UniversalCover`,
+`TauCeti.UniversalCover.isCoveringMap`; Mathlib `IsCoveringMap.existsUnique_continuousMap_lifts`.
 
 ## Downstream consumers
 
@@ -1135,8 +1138,9 @@ changes at Cerf events. MorseNovikov §6.1 consumes the family normal form (§2.
 birth–death genericity on closed manifolds, for exact families `α_t = df_t`, and the chart step
 of the route of §2.5's birth–death genericity (Tau Ceti's relative cubic-perturbation genericity
 with its persistence), applied to the local exact potentials of a closed one-form.
-SphereSystemsInThreeManifolds uses §4.2, §5.3 and §§6.2–6.3 (sphere twists, Cerf's theorem,
-Laudenbach's theorem and the isotopy of homotopic sphere systems of `M_k`) in its Layers 4 and 5.
+SphereSystemsInThreeManifolds uses §4.2, §5.3 and §§6.2–6.3 (twists of product neighbourhoods,
+Cerf's theorem, sphere twists, the realization of Nielsen moves and Laudenbach's theorem, and the
+isotopy of homotopic sphere systems of `M_k`) in its Layers 4 and 5.
 
 ## Scope and ownership
 
@@ -1189,6 +1193,8 @@ and Layer 6, the oriented bordism group in dimension four, which no layer here s
 `SmoothPartitionOfUnity`, `Matrix.orthogonalGroup`, `Metric.sphere`, `Metric.closedBall`,
 `Joined`, `PathConnectedSpace`, `ZerothHomotopy`, the product model `ModelWithCorners.prod` and the
 manifold structure on `Set.Icc (0 : ℝ) 1`.
+`IsCoveringMap.existsUnique_continuousMap_lifts` (a map from a simply connected, locally
+path-connected space lifts uniquely through a covering map, §6.3).
 
 ### From Tau Ceti
 
@@ -1225,6 +1231,9 @@ axis has an exponential dichotomy, given by an idempotent commuting with it, §3
 `TauCeti.HasBirthDeathCriticalPointsOn.exists_pos_forall_hasBirthDeathCriticalPointsOn`,
 `TauCeti.HasBirthDeathCriticalPointsOn.finite_setOf_fderiv_eq_zero_and_not_isNondegenerateCriticalPoint`,
 `TauCeti.surjective_fderiv_fderiv_iff` (relative birth–death genericity in a chart, §2.5).
+`TauCeti.UniversalCover` and `TauCeti.UniversalCover.isCoveringMap` (the universal cover, whose
+projection is a covering map when the space is locally path-connected and semilocally simply
+connected, §6.3).
 
 ### From TauCetiRoadmap.MorseTheory
 
@@ -1283,7 +1292,8 @@ function of `x²` in the smooth form of Whitney's theorem on even functions.
   refers to the arXiv version.
 - F. Laudenbach, *Sur les 2-sphères d'une variété de dimension 3*, Ann. of Math. 97 (1973) 57–81;
   *Topologie de la dimension trois: homotopie et isotopie*, Astérisque 12 (1974), Chapter III, §4,
-  for §6.2. Théorème III.1.3 and Lemme V.4.2 of the latter, for §6.3.
+  for §6.2. Théorème III.1.3, Proposition III.3.1 with §III.3.3, and Lemme V.4.2 of the latter,
+  and the former for the details of the case (H1) of that proposition, for §6.3.
 - F. Laudenbach and V. Poénaru, [*A note on 4-dimensional
   handlebodies*](http://www.numdam.org/item/BSMF_1972__100__337_0/), Bull. Soc. Math. France 100
   (1972) 337–344: Theorems A and A′, and §2 (Lemmas 1–3 and the proof of Theorem A, pp. 338–342),
