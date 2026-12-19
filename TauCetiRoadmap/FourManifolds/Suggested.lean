@@ -3,6 +3,7 @@ import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 import TauCeti.KnotTheory.Slice.Freedman
 import TauCeti.Geometry.Manifold.Orientation.Basic
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
+import TauCeti.AlgebraicTopology.Cohomology.Cup.Pairing
 
 /-!
 # Four-dimensional manifolds, intersection forms and elliptic examples: target signatures
@@ -24,7 +25,11 @@ by a closed connected oriented smooth manifold in every dimension at least
 four; the existence of a smooth manifold homeomorphic
 but not diffeomorphic to Euclidean four-space; and the §8.4 definition of an exotic
 four-sphere with the two equivalences relating its existence to the failure of Mathlib's
-smooth four-dimensional Poincaré statement `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`.
+smooth four-dimensional Poincaré statement `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`;
+and Donaldson's theorem that a definite intersection form of a closed oriented smooth
+four-manifold is diagonal, for arbitrary fundamental group (§5.4), on Tau Ceti's cup pairing
+`TauCeti.HomologicalOrientation.cupPairing`. The simply connected theorem of §5.3 is the case of
+a simply connected manifold of that statement and has no separate declaration.
 
 Not statable at the pins, and therefore not stated here:
 * Freedman's classification of closed simply connected topological four-manifolds
@@ -33,10 +38,6 @@ Not statable at the pins, and therefore not stated here:
   Kirby–Siebenmann invariant. The singular cup product alone does not supply
   the intersection lattice or the Kirby–Siebenmann construction; the
   homological fundamental class itself is supplied at the pin.
-* Donaldson's theorem that a definite intersection form of a closed simply
-  connected smooth oriented four-manifold is diagonal: it needs the same intersection
-  form, as a manifold invariant; the ASD moduli space is proof machinery, not
-  an additional carrier needed in that theorem statement.
 * Rokhlin's theorem `16 ∣ σ(M)` for closed smooth Spin four-manifolds: there is no
   Spin structure on a manifold and no signature of a manifold.
 * The degree-two Pontryagin square `H²(−;ℤ/2) → H⁴(−;ℤ/4)`: it is a construction
@@ -277,5 +278,40 @@ theorem exists_isExoticFourSphere_iff_exists_eulerChar_eq_two :
 end ExoticFourSphere
 
 end
+
+/-! ## Layer 5: the definite-form theorem for arbitrary fundamental group -/
+
+section DefiniteForm
+
+open Module
+
+variable (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [IsManifold (𝓡 4) ∞ M]
+
+/-- The intersection form of a closed oriented four-manifold on `H²(M; ℤ)`,
+`(x, y) ↦ ⟨x ⌣ y, [M]⟩`, for the fundamental class of the homological orientation `o`. Torsion
+classes lie in its radical. -/
+noncomputable abbrev intersectionForm
+    (o : TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin 4)) 4) :
+    LinearMap.BilinForm ℤ ((TopCat.of M).integralCohomology 2) :=
+  o.cupPairing (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 4)) (ContinuousMap.id M) 2 rfl
+
+/-- **The definite-form theorem for arbitrary fundamental group** (README §5.4). Let `M` be a
+closed connected oriented smooth four-manifold, with no hypothesis on `π₁(M)`, and let `ε = ±1`.
+If `ε` times the intersection form is positive semidefinite on `H²(M; ℤ)`, which by Poincaré
+duality says that the form is definite of sign `ε` on `H²(M; ℤ)` modulo torsion, then the form
+is diagonal: there is a surjective homomorphism `e : H²(M; ℤ) → ℤⁿ`, with `n = b₂(M)` the rank
+of `H²(M; ℤ)`, such that `x·y = ε Σᵢ e(x)ᵢ e(y)ᵢ`. The kernel of `e` is then the torsion subgroup,
+and `e` induces an isometry of `H²(M; ℤ)` modulo torsion with `ε` times the standard lattice. -/
+theorem exists_surjective_intersectionForm_eq_sum
+    (o : TauCeti.HomologicalOrientation M (EuclideanSpace ℝ (Fin 4)) 4)
+    (ε : ℤ) (hε : ε = 1 ∨ ε = -1) (hdef : ∀ x, 0 ≤ ε * intersectionForm M o x x) :
+    ∃ e : (TopCat.of M).integralCohomology 2 →ₗ[ℤ]
+        (Fin (finrank ℤ ((TopCat.of M).integralCohomology 2)) → ℤ),
+      Function.Surjective e ∧
+        ∀ x y, intersectionForm M o x y = ε * ∑ i, e x i * e y i := by
+  sorry
+
+end DefiniteForm
 
 end TauCetiRoadmap.FourManifolds
