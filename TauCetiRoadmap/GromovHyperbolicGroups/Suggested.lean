@@ -25,8 +25,8 @@ or, where its `Suggested.lean` states none, from its README in the form describe
 docstring names the owning section. As in the Dictionary's conventions, the word metric of a
 generating family `P` lives on a type synonym of `G`, here `WordMetric P`, and is never an instance
 on `G` itself. The names `IsHyperbolicWithGenerators` and `IsHyperbolicGroup` stand for
-`Group.Generators.IsHyperbolicWith` and `Group.IsHyperbolic` of the open Mathlib pull request
-mathlib4#44339, with the same bodies.
+`Group.Generators.IsHyperbolicWith` and `Group.IsHyperbolic`, the names proposed for Mathlib (absent
+at the pin), with the same bodies.
 
 The boundary is the sequential Gromov boundary at a base point. Its topology is stated through
 visual metrics (README 4.2): `IsVisualMetric` pins the two-sided bound, and the theorems quantify
@@ -45,16 +45,18 @@ The headline theorems stated here are, by README section:
 * 4.1 rays reach every boundary point; 4.2 existence of visual metrics and compactness of the
   boundary; 4.3 boundary extension of quasi-isometries; 4.4 elements of infinite order; 4.5 the
   boundaries of free groups, of the upper half-plane and upper half-space, and of surface groups;
-* 5.1 independence of the generating family; 5.2 Dehn presentations and finite presentability;
-  5.3 the word and conjugacy problems; 5.4 contractibility of the Rips complex, type `FP_∞`, and
-  type `FL` in the torsion-free case; 5.5 finitely many conjugacy classes of finite subgroups;
+* 5.1 independence of the generating family; 5.2 Dehn presentations and finite presentability,
+  and the converse that a linear isoperimetric inequality gives hyperbolicity with a uniform
+  constant; 5.3 the word and conjugacy problems; 5.4 contractibility of the Rips complex, type
+  `FP_∞`, and type `FL` in the torsion-free case; 5.5 finitely many conjugacy classes of finite
+  subgroups;
 * 6.1 undistorted cyclic subgroups; 6.2 centralizers and `ℤ²`; 6.3 `E(g)`; 6.4 nonamenability;
 * 7.1 the uniform convergence action on the boundary; 7.2 infinite subgroups and the Tits
   alternative; 7.6 Bowditch's characterization, with the space identified with the boundary;
 * 8.1 quasiconvex iff undistorted; 8.2 intersections and limit sets; 8.3 commensurators; 8.4
   nowhere density;
 * 9.2 finite height and width;
-* 10.1 Gitik's ping-pong; 10.2 free products of conjugates;
+* 10.1 Gitik's ping-pong; 10.2 free products of conjugates in torsion-free groups;
 * 11.1 quasi-isometrically embedded vertex groups of finite graphs of groups; 11.5 Bestvina–Feighn
   for almost malnormal amalgams; 11.6 Mitra's height criterion for amalgams and HNN extensions.
 
@@ -119,7 +121,8 @@ def IsGeometricAction (G X : Type*) [SMul G X] [PseudoMetricSpace X] : Prop :=
   Nonempty X ∧ IsIsometricSMul G X ∧ IsMetricallyProperAction G X ∧ IsCoboundedAction G X
 
 /-- CoarseGeometryOfGroupsDictionary §3.1 (copied): Gromov's inequality with constant `δ`, with
-Mathlib's Gromov product, base point first. The name follows mathlib4#43723. -/
+Mathlib's Gromov product, base point first. The name follows `Metric.IsHyperbolicWith`, the name
+proposed for Mathlib (absent at the pin). -/
 def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
 
@@ -195,14 +198,14 @@ instance {G ι : Type*} [Group G] (P : Group.Generators G ι) : NormedGroup (Wor
 def WordMetric.ofGroup {G ι : Type*} [Group G] (P : Group.Generators G ι) : G ≃* WordMetric P :=
   MulEquiv.refl G
 
-/-- README Conventions: the word metric hyperbolicity of a generating family, the body of
-`Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
+/-- README Conventions: the word metric hyperbolicity of a generating family, the body proposed for
+Mathlib's `Group.Generators.IsHyperbolicWith`. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
   IsHyperbolicWith (WordMetric P) δ
 
-/-- README Conventions: a hyperbolic group, the class `Group.IsHyperbolic` of mathlib4#44339 and
-the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
+/-- README Conventions: a hyperbolic group, the class proposed for Mathlib as `Group.IsHyperbolic`
+and the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
 class IsHyperbolicGroup (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWithGenerators :
     ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), IsHyperbolicWithGenerators P δ
@@ -346,8 +349,9 @@ theorem morse_lemma (δ L C : ℝ) : ∃ D : ℝ, ∀ (X : Type u) [PseudoMetric
           hausdorffEDist (range c) (γ '' Icc 0 1) ≤ ENNReal.ofReal D := sorry
 
 /-- README 3.3: a geodesic space quasi-isometrically embedded in a hyperbolic geodesic space is
-hyperbolic, with a constant depending only on the constants (DK18, Corollary 11.43). -/
-theorem isHyperbolicWith_of_isQuasiIsometricEmbedding (δ L C : ℝ) : ∃ δ' : ℝ,
+hyperbolic, with a constant depending only on the constants (DK18, Corollary 11.43). The
+multiplicative constant is at least `1`, as in CoarseGeometryOfGroupsDictionary §1.2. -/
+theorem isHyperbolicWith_of_isQuasiIsometricEmbedding (δ L C : ℝ) (hL : 1 ≤ L) : ∃ δ' : ℝ,
     ∀ (X : Type u) (Y : Type v) [PseudoMetricSpace X] [PseudoMetricSpace Y] [IsGeodesicSpace X]
       [IsGeodesicSpace Y] (f : X → Y), IsHyperbolicWith Y δ → IsQuasiIsometricEmbedding f L C →
         IsHyperbolicWith X δ' := sorry
@@ -476,6 +480,19 @@ theorem IsHyperbolicGroup.isFinitelyPresented [IsHyperbolicGroup G] :
     Group.IsFinitelyPresented G := by
   obtain ⟨n, P, hP, -⟩ := exists_isDehnPresentation (G := G)
   exact P.isFinitelyPresented hP
+
+/-- README 5.2, the converse (BH III.H.2.9): for natural numbers `K` and `M` there is `δ` such that,
+for every presentation on finitely many generators whose relators have length at most `M` and in
+which every element `w` of the kernel is a product of at most `K·|w|` conjugates of relators and
+their inverses, the word metric of the generators satisfies Gromov's inequality with constant
+`δ`. -/
+theorem exists_isHyperbolicWithGenerators_of_area_le (K M : ℕ) :
+    ∃ δ : ℝ, ∀ (H : Type u) [Group H] (n : ℕ) (P : Group.Presentation H (Fin n)),
+      (∀ r ∈ P.rel, r.norm ≤ M) →
+      (∀ w ∈ P.toGenerators.lift.ker, ∃ l : List (FreeGroup (Fin n) × FreeGroup (Fin n)),
+        l.length ≤ K * w.norm ∧ (∀ p ∈ l, p.2 ∈ P.rel ∨ p.2⁻¹ ∈ P.rel) ∧
+          (l.map fun p => p.1 * p.2 * p.1⁻¹).prod = w) →
+      IsHyperbolicWithGenerators P.toGenerators δ := sorry
 
 /-- README 5.3: the word problem is solvable (DK18, Theorem 11.213). -/
 theorem computablePred_wordProd_eq_one [IsHyperbolicGroup G] {n : ℕ}
@@ -637,19 +654,18 @@ theorem gitik_ping_pong {δ : ℝ} (hδ : IsHyperbolicWithGenerators P δ) (K : 
         l.IsChain (fun x y => (x ∈ A ∧ y ∈ B) ∨ (x ∈ B ∧ y ∈ A)) → l.prod ∉ A ⊓ B) ∧
       ∃ K', IsQuasiconvex P (A ⊔ B) K' := sorry
 
-/-- README 10.2, the ping-pong input to Agol's Lemma 4.1: in a non-elementary hyperbolic group,
-given quasiconvex subgroups `H₀, …, Hₘ` of infinite index and a finite `F` disjoint from `H₀`, some
-conjugates `gᵢHᵢgᵢ⁻¹` (with `g₀ = 1`) generate a quasiconvex subgroup disjoint from `F`, which is
-their free product when the `Hᵢ` are torsion-free. -/
-theorem exists_conj_free_product (hG : ¬ Group.IsVirtuallyCyclic G) {m : ℕ}
+/-- README 10.2, the ping-pong step in the proof of Agol's Lemma 4.1, for torsion-free groups: in a
+non-elementary torsion-free hyperbolic group, given quasiconvex subgroups `H₀, …, Hₘ` of infinite
+index and a finite `F` disjoint from `H₀`, some conjugates `gᵢHᵢgᵢ⁻¹` (with `g₀ = 1`) generate a
+quasiconvex subgroup disjoint from `F` which is their free product. -/
+theorem exists_conj_free_product [IsMulTorsionFree G] (hG : ¬ Group.IsVirtuallyCyclic G) {m : ℕ}
     (H : Fin (m + 1) → Subgroup G) (hqc : ∀ i, ∃ K, IsQuasiconvex P (H i) K)
     (hi : ∀ i, (H i).index = 0) (F : Finset G) (hF : ∀ f ∈ F, f ∉ H 0) :
     ∃ g : Fin (m + 1) → G, g 0 = 1 ∧
       (∃ K, IsQuasiconvex P (⨆ i, (H i).map (MulAut.conj (g i)).toMonoidHom) K) ∧
       (∀ f ∈ F, f ∉ ⨆ i, (H i).map (MulAut.conj (g i)).toMonoidHom) ∧
-      ((∀ i, ∀ x ∈ H i, x ≠ 1 → orderOf x = 0) →
-        Function.Injective (Monoid.CoprodI.lift
-          (fun i => ((H i).map (MulAut.conj (g i)).toMonoidHom).subtype))) := sorry
+      Function.Injective (Monoid.CoprodI.lift
+        (fun i => ((H i).map (MulAut.conj (g i)).toMonoidHom).subtype)) := sorry
 
 end Quasiconvex
 

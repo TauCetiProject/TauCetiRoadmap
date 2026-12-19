@@ -45,14 +45,14 @@ The headline theorems are these.
   ΛH ∩ ΛK`; an infinite quasiconvex subgroup has finite index in its commensurator; one of infinite
   index has nowhere dense limit set. Quasiconvex subgroups have finite height and width
   (Gitik–Mitra–Rips–Sageev), which yields the malnormal core and the induced peripheral structure.
-- *Combination.* Quasiconvex subgroups combine by ping-pong into quasiconvex amalgams over finite
-  subgroups, after conjugating them far apart. The fundamental group of a finite graph of hyperbolic
-  groups with quasi-isometrically embedded edge groups whose hallways flare is hyperbolic
-  (Bestvina–Feighn), as is in particular an amalgam along a subgroup quasiconvex in both factors and
-  almost malnormal in one; in a hyperbolic one-edge splitting with hyperbolic vertex and edge groups
-  and quasi-isometrically embedded edge group, the edge group is quasiconvex exactly when it has
-  finite height (Mitra), and quasi-isometrically embedded edge groups make the vertex groups
-  quasi-isometrically embedded.
+- *Combination.* In a torsion-free hyperbolic group, quasiconvex subgroups of infinite index combine
+  by ping-pong into quasiconvex free products, after conjugating them far apart. The fundamental
+  group of a finite graph of hyperbolic groups with quasi-isometrically embedded edge groups whose
+  hallways flare is hyperbolic (Bestvina–Feighn), as is in particular an amalgam along a subgroup
+  quasiconvex in both factors and almost malnormal in one; in a hyperbolic one-edge splitting with
+  hyperbolic vertex and edge groups and quasi-isometrically embedded edge group, the edge group is
+  quasiconvex exactly when it has finite height (Mitra), and quasi-isometrically embedded edge
+  groups make the vertex groups quasi-isometrically embedded.
 
 The roadmap rests on CoarseGeometryOfGroupsDictionary for every definition named above, on Mathlib's
 Gromov product, generating families, word length and presentations, and on Tau Ceti's geodesic
@@ -99,11 +99,11 @@ theorems.
   finite generating family `P` applies them to `X_P`, on which `G` acts geometrically and which
   contains `(G, d_P)` isometrically as a `½`-dense subset (1.3); the Gromov boundary of `G` is that
   of `X_P`, the sequential boundaries of `(G, d_P)` and of `X_P` being identified by the vertex map.
-- **Hyperbolic spaces and groups in Lean.** The names follow the open Mathlib pull requests
-  mathlib4#43723 (`Metric.IsHyperbolicWith`, `Metric.IsHyperbolic`) and mathlib4#44339
-  (`Group.Generators.IsHyperbolicWith P δ`, which is `Metric.IsHyperbolicWith` for the word metric
-  of `P`, and the class `Group.IsHyperbolic G`: some `P : Group.Generators G (Fin n)` and `δ` with
-  `P.IsHyperbolicWith δ`). Their bodies are those of the Dictionary's §§3.1 and 4.1.
+- **Hyperbolic spaces and groups in Lean.** The names follow those proposed for Mathlib, which the
+  pinned Mathlib does not have: `Metric.IsHyperbolicWith` and `Metric.IsHyperbolic` for spaces, and
+  `Group.Generators.IsHyperbolicWith P δ` (`Metric.IsHyperbolicWith` for the word metric of `P`)
+  and the class `Group.IsHyperbolic G` (some `P : Group.Generators G (Fin n)` and `δ` with
+  `P.IsHyperbolicWith δ`) for groups. Their bodies are those of the Dictionary's §§3.1 and 4.1.
   `Group.Generators.normedGroup` is a definition, not an instance, so, as in the Dictionary's
   conventions, the word metric of `P` lives on a type synonym of `G` (`WordMetric P` in
   `Suggested.lean`) and is never an instance on `G` itself; statements about one family write
@@ -755,9 +755,9 @@ Prove:
 - `∂ℤ²` is not defined: `ℤ²` is not hyperbolic (Dictionary §4.1 Check).
 - `∂(ℤ/2 ∗ ℤ/3)` is a Cantor set: `PSL(2, ℤ)` is virtually free of rank two.
 
-*Needs:* §§1.2, 2.4, 4.1–4.4; CoarseGeometryOfGroupsDictionary §§1.5, 3.2, 4.3; GeometricTopology
-§7.1; FuchsianOrbifolds §2.3; Mathlib `UpperHalfPlane`, `SimpleGraph.end`, `OnePoint`,
-`onePointEquivSphereOfFinrankEq`; Tau Ceti `TauCeti.UpperHalfSpace`,
+*Needs:* §§1.2, 2.4, 4.1–4.4, 5.1; CoarseGeometryOfGroupsDictionary §§1.5, 3.2, 4.3;
+GeometricTopology §7.1; FuchsianOrbifolds §2.3; Mathlib `UpperHalfPlane`, `SimpleGraph.end`,
+`OnePoint`, `onePointEquivSphereOfFinrankEq`; Tau Ceti `TauCeti.UpperHalfSpace`,
 `TauCeti.SurfaceGroup.Orientable`.
 
 ### Examples
@@ -812,18 +812,22 @@ inverses. Prove:
   `Group.IsFinitelyPresented`; DK18, Corollary 11.148) and satisfies a linear isoperimetric
   inequality for every finite presentation (DK18, Theorem 11.146, Corollary 11.149: changing the
   finite presentation changes area by a linear amount);
-- a nonempty word all of whose subwords of length at most `k` are geodesic, `k > 8δ`, represents a
-  nontrivial element: its edge path in `X_P` (1.3) is a `k`-local geodesic, to which 3.4 applies
-  (this is the step behind the first item; `δ` is a Rips constant of `X_P`);
+- for an integer `k > 8δ`, a nonempty word all of whose subwords of length at most `k + 1` are
+  geodesic represents a nontrivial element: its edge path in `X_P` (1.3) is a `k`-local geodesic,
+  each subpath of length at most `k` lying in the path of such a subword, and 3.4 applies (`δ` is a
+  Rips constant of `X_P`). For the least such `k` this gives a Dehn presentation whose relators are
+  the words of length at most `2k + 1 ≤ 16δ + 3` representing `1`; the constant `12δ` of the first
+  item is DK18's, from the `k = 6δ` form of 3.4;
 - *the converse: linear isoperimetry gives hyperbolicity* (BH III.H.2.9; DK18, Theorem 11.181, for
   coarsely simply connected geodesic spaces with subquadratic isoperimetric function): for all
   `K ≥ 0` and `M ≥ 1` there is `δ` such that, for every connected graph `Γ` in which each closed
   edge path of length `ℓ` is, up to inserting and deleting backtracking pairs of edges, a product of
   at most `K ℓ` paths `p r p⁻¹` with `r` a closed edge path of length at most `M`, the vertex set of
-  `Γ` with its graph metric satisfies Gromov's inequality with constant `δ`. In particular a group
-  with a finite presentation whose relators have length at most `M` and whose area satisfies
-  `area w ≤ K |w|` is hyperbolic, the word metric of its generators satisfying Gromov's inequality
-  with a constant depending only on `K` and `M`.
+  `Γ` with its graph metric satisfies Gromov's inequality with constant `δ`. In particular
+  (`exists_isHyperbolicWithGenerators_of_area_le`), for natural numbers `K` and `M`, a group with a
+  presentation on finitely many generators whose relators have length at most `M` and whose area
+  satisfies `area w ≤ K |w|` is hyperbolic, the word metric of its generators satisfying Gromov's
+  inequality with a constant depending only on `K` and `M`.
 
 **Checks.**
 
@@ -925,7 +929,7 @@ Prove for a hyperbolic group `G` (DK18, Theorem 11.212; BH III.Γ.3.2):
   which has diameter at most `4δ + 2` (BH III.Γ.3.3) and is `F`-invariant;
 - hence `G` has finitely many conjugacy classes of finite subgroups, and the orders of finite
   subgroups are bounded (`∃ N, ∀ F finite, Nat.card F ≤ N`); in particular every torsion subgroup is
-  of bounded exponent, and is finite (7.2).
+  of bounded exponent.
 
 **Checks.**
 
@@ -983,11 +987,12 @@ FreeGroupsAndLimitGroups §4.6; Mathlib `Subadditive`, `orderOf`, `Group.IsVirtu
 
 ### 6.2 Centralizers and abelian subgroups
 
-Prove (BH III.Γ §3; DK18, items 2 and 3 of the list after Problem 11.127, citing BH):
+Prove (BH III.Γ §3):
 
 - for `g` of infinite order, `⟨g⟩` has finite index in `Subgroup.centralizer {g}`, which is
   virtually infinite cyclic;
-- `G` has no subgroup isomorphic to `Multiplicative (ℤ × ℤ)`.
+- `G` has no subgroup isomorphic to `Multiplicative (ℤ × ℤ)` (DK18, item 2 of the list after Problem
+  11.127, citing BH).
 
 Route for the first item: a commuting `h` moves the quasi-geodesic line `n ↦ gⁿ` to one at bounded
 distance, so by the Morse lemma `h` lies within `R(δ, g)` of `⟨g⟩`; there are finitely many cosets
@@ -1120,7 +1125,8 @@ For a hyperbolic group `G` and `H ≤ G`, prove:
   infinite cyclic (6.3), and otherwise some `h ∈ H ∖ E(g)` makes `g, h g h⁻¹` independent
   loxodromics in `H` (6.3, 6.4);
 - abelian, solvable and amenable subgroups of `G` are finite or virtually infinite cyclic (Tau Ceti
-  `TauCeti.not_amenable_of_injective_freeGroup`);
+  `TauCeti.not_amenable_of_injective_freeGroup`; DK18, items 3 and 4 of the list after Problem
+  11.127);
 - a product `A × B` of two infinite finitely generated groups is not hyperbolic: `A` contains an
   element `a` of infinite order and `B` an element `b` of infinite order, and `⟨a, b⟩ ≅ ℤ²`
   contradicts 6.2.
@@ -1168,7 +1174,7 @@ In 7.4–7.6, `Y` is a perfect compact metrizable space with more than one point
 faithfully on `Y` as a uniform convergence group (Bowditch 1998). Prove:
 
 - an *annulus* is an ordered pair `A = (A⁻, A⁺)` of disjoint closed subsets of `Y` whose union is
-  not `Y`, with `−A = (A⁺, A⁻)`; `G` acts on annuli. Write `A < B` when `Y = int A⁻ ∪ int B⁺`, and,
+  not `Y`, with `−A = (A⁺, A⁻)`; `G` acts on annuli. Write `A < B` when `Y = int A⁺ ∪ int B⁻`, and,
   for a set `𝒜` of annuli and closed `K, L ⊆ Y`, let `(K | L) ∈ ℕ ∪ {∞}` be the largest `n` with
   `A₁ < ⋯ < Aₙ` in `𝒜`, `K ⊆ int A₁⁻` and `L ⊆ int Aₙ⁺`, and `(x y | z w) = ({x, y} | {z, w})`.
   Using cocompactness on `distinctTriples`, construct a symmetric `G`-invariant *annulus system* `𝒜`
@@ -1195,13 +1201,17 @@ faithfully on `Y` as a uniform convergence group (Bowditch 1998). Prove:
 
 ### 7.5 Bowditch's characterization II: a hyperbolic quasimetric
 
-With 7.4's setting, prove (Bowditch 1998, §§4–6):
+With 7.4's setting, prove (Bowditch 1998, §§3–6):
 
 - the crossratio `(x y | z w)` of 7.4 is a *hyperbolic crossratio*: it satisfies Bowditch's axioms
   (symmetry, a coarse triangle inequality, and the four-point condition up to a constant);
-- the graph `Γ` with vertex set `distinctTriples G Y`, two triples adjacent when they share two
-  points or their crossratios are bounded by a fixed constant, is connected, and its path metric is
-  Gromov hyperbolic.
+- for distinct triples `s = (s₁, s₂, s₃)` and `t = (t₁, t₂, t₃)` let `ρ(s, t)` be the largest
+  crossratio `(sᵢsⱼ | t_k t_l)` with `i ≠ j` and `k ≠ l`; `ρ` is a hyperbolic path quasimetric on
+  `distinctTriples G Y` (Bowditch 1998, Proposition 4.2, Lemma 4.3 and Proposition 6.5). For `r`
+  large in terms of its quasimetric constant, the graph `Γ` with vertex set `distinctTriples G Y`,
+  two triples adjacent when `ρ(s, t) ≤ r` (Bowditch's graph `G_r(Q)` of §3), is connected, the
+  identity is a quasi-isometry from `ρ` to the path metric of `Γ`, and that path metric is Gromov
+  hyperbolic.
 
 **Checks.**
 
@@ -1459,26 +1469,34 @@ form). Route: a reduced word in `A ∗_L B`, written with shortest coset represe
 
 ### 10.2 Free products of conjugates
 
-Prove `exists_conj_free_product` (the ping-pong input to Agol's Lemma 4.1): let `G` be
-non-elementary hyperbolic, `H₀, H₁, …, Hₘ` quasiconvex subgroups of infinite index, and `F ⊆ G ∖ H₀`
-finite. Then there are `g₁, …, gₘ ∈ G` such that `H = ⟨H₀, g₁H₁g₁⁻¹, …, gₘHₘgₘ⁻¹⟩` is quasiconvex,
-`F ∩ H = ∅`, and `H` is the fundamental group of a tree of groups (FreeGroupsAndLimitGroups §4.1)
-with vertex groups `H₀, g₁H₁g₁⁻¹, …, gₘHₘgₘ⁻¹` and finite edge groups; if the `Hᵢ` are torsion-free,
-`H` is their free product. Proved here.
+Prove `exists_conj_free_product` (the ping-pong step in the proof of Agol's Lemma 4.1, for
+torsion-free groups): let `G` be non-elementary hyperbolic and torsion-free, `H₀, H₁, …, Hₘ`
+quasiconvex subgroups of infinite index, and `F ⊆ G ∖ H₀` finite. Then there are `g₁, …, gₘ ∈ G`
+such that `H = ⟨H₀, g₁H₁g₁⁻¹, …, gₘHₘgₘ⁻¹⟩` is quasiconvex, `F ∩ H = ∅`, and `H` is the free product
+`H₀ ∗ g₁H₁g₁⁻¹ ∗ ⋯ ∗ gₘHₘgₘ⁻¹` (Mathlib `Monoid.CoprodI`). Proved here.
 
 Route. By 8.4 choose loxodromics `k₁, …, kₘ` (6.4, density of fixed pairs) with pairwise distinct
-fixed points outside `⋃ ΛHᵢ`; for large `n`, `gᵢ = kᵢⁿ` makes the double cosets between the
-successive subgroups long, so 10.1 applies inductively (with GMRS, Lemma 1.2, bounding the
-intersections), and the elements of `F`, of bounded length, are not in `H` because every element of
-`H ∖ H₀` has a long normal form.
+fixed points outside `⋃ ΛHⱼ`; then each `E(kᵢ) ∩ Hⱼ` has empty limit set (8.2, 6.3), so is finite
+(7.3), hence trivial as `G` is torsion-free. Put `gᵢ = kᵢⁿ`. A reduced word `h₀ (gᵢ x gᵢ⁻¹) h₁ ⋯`
+of the free product traces in `X_P` (1.3) a broken geodesic in which translates of geodesics for
+`gᵢ` and `gᵢ⁻¹`, of length growing with `n` (6.1), alternate with geodesics between elements of the
+`Hⱼ`. The Gromov products at its breaks are bounded independently of `n`: nearest-point projections
+(2.3) to the quasiconvex `Hⱼ` of geodesics towards `kᵢ^{±∞}` are bounded, the finitely many short
+nontrivial elements of the `Hⱼ` move `kᵢ^{±∞}`, and the fixed points of different `kᵢ` are distinct.
+For large `n`, 3.4 makes the path a uniform quasi-geodesic: the word is not `1`, `H` is
+quasiconvex, and every element of `H ∖ H₀` is longer than every element of `F`.
 
 **Checks.**
 
 - With `G = FreeGroup (Fin 2)`, `H₀ = ⟨a⟩`, `H₁ = ⟨a⟩`, `F = {b}`: `g₁ = b⁻³` gives `⟨a, b⁻³ a b³⟩ ≅
   ℤ ∗ ℤ`, quasiconvex, not containing `b`.
 - Infinite index is needed: with `H₁ = G`, `H ⊇ g₁H₁g₁⁻¹ = G` meets every nonempty `F`.
+- Torsion-freeness is needed: in `FreeGroup (Fin 2) × ℤ/2` with central involution `z`, `H₀ = 1`,
+  `H₁ = ⟨a⟩ × ⟨z⟩` and `F = {z}` satisfy the other hypotheses, and `z = gzg⁻¹` lies in every
+  conjugate `gH₁g⁻¹`.
 
-*Needs:* §§6.4, 8.4, 9.2, 10.1; FreeGroupsAndLimitGroups §§4.1, 4.2.
+*Needs:* §§1.3, 2.3, 3.4, 6.1, 6.3, 6.4, 7.3, 8.2, 8.4; Mathlib `Monoid.CoprodI`,
+`IsMulTorsionFree`.
 
 ### Examples
 
@@ -1486,7 +1504,7 @@ Powers of generators in free groups; `ℤ/2 ∗ ℤ/3`.
 
 ### Dependencies
 
-Layers 3, 6 and 8. 10.2 needs 10.1.
+Layers 1–3 and 6–8. 10.1 and 10.2 do not use each other.
 
 ## Layer 11: combination theorems
 
@@ -1525,12 +1543,16 @@ outside the maximal tree. Prove, inside `X_P` (1.3):
   space* is the corresponding translate of the image of `C_e` in the two adjacent vertex spaces,
   joined across by the edges labelled by stable letters (or by nothing, for edges of the maximal
   tree, the two images being equal);
-- the projection `X_P → T` sending `gA_v` to `ṽ` is `G`-equivariant and `1`-Lipschitz on vertices
-  for the path metric of `T`, and the preimages of vertices are the vertex spaces;
-- *normal forms.* An edge path in `X_P` projects to a path in `T`, and a geodesic of `X_P` projects
-  to a path without backtracking; a word in `P` is reduced in the sense of Britton (Mathlib
-  `HNNExtension.NormalWord.ReducedWord`, Monoid.PushoutI normal forms; FreeGroupsAndLimitGroups
-  §4.5) iff its projection has no backtracking.
+- the projection to `T` is defined on edges, a vertex `g` of `X_P` lying in the vertex spaces of
+  several `gA_v`: an edge labelled by `P_v` with ends in `gA_v` goes to the vertex `ṽ`, and an edge
+  labelled by a stable letter to the edge of `T` it crosses. It is `G`-equivariant, and the edges
+  over `ṽ` are those of `X_ṽ`;
+- *normal forms.* An edge path in `X_P` projects to a path in `T` (at a vertex `g` of `X_P` the
+  images of consecutive edges are joined in the translate by `g` of the lift of the maximal tree),
+  whose image contains the geodesic of `T` between the images of its first and last edges; a word in
+  `P` is reduced in the sense of Britton (Mathlib `HNNExtension.NormalWord.ReducedWord`,
+  Monoid.PushoutI normal forms; FreeGroupsAndLimitGroups §4.5) iff its projection has no
+  backtracking.
 
 This is the space on which Bestvina–Feighn's argument runs, built here from `X_P` and the Bass–Serre
 tree; the general theory of graphs of spaces is CubicalHierarchiesAndCombination's and is not used.
@@ -1559,10 +1581,15 @@ every `ρ` there is `H(ρ)` with every `ρ`-thin hallway of length `2m` with `|�
 
 - the condition does not depend on the finite generating families, up to changing `λ, m, H`
   (Dictionary §1.4);
-- if an edge group is quasiconvex and almost malnormal in an adjacent hyperbolic vertex group,
-  consecutive rungs `σᵢ, σᵢ₊₁` of a `ρ`-thin hallway meeting in that vertex space have length
-  bounded in terms of `ρ`: they lie in distinct cosets of the edge group (no backtracking) and
-  fellow travel, so GMRS's double coset bound (9.2) forces them to be short.
+- *bounded rungs.* Let `e, e'` be oriented edges of `𝔾` with origin `v` (for an HNN extension, the
+  edge and its reverse), whose edge groups have quasiconvex images `C, C'` in a hyperbolic `A_v`.
+  Suppose that `C` is almost malnormal in `A_v` (9.1) if `e = e'`, and that `C ∩ aC'a⁻¹` is finite
+  for every `a ∈ A_v` if `e ≠ e'`. Then consecutive rungs of a `ρ`-thin hallway lying over `e` and
+  `e'` at a vertex space have length bounded in terms of `ρ`. Route: translate so that the first
+  rung lies in `C`; the second lies in a coset `xC'`, with `x ∉ C` when `e = e'` (no backtracking),
+  and the two fellow travel (3.2, 8.1). Points `c₁ ≠ c₂` of the first rung with `c₁y, c₂y ∈ xC'` for
+  one short `y` give `c₁⁻¹c₂ ∈ c₁⁻¹(C ∩ xC'x⁻¹)c₁`, a finite subgroup of order bounded by 5.5, so a
+  long rung has more points than the short `y` and these subgroups allow.
 
 **Checks.**
 
@@ -1571,7 +1598,7 @@ every `ρ` there is `H(ρ)` with every `ρ`-thin hallway of length `2m` with `|�
 - For an amalgam `A ∗ B` over the trivial group, every edge space is a point, so `|σ| = 0` and
   hallways flare vacuously.
 
-*Needs:* §§9.2, 11.2; CoarseGeometryOfGroupsDictionary §1.4.
+*Needs:* §§3.2, 5.5, 8.1, 9.1, 11.2; CoarseGeometryOfGroupsDictionary §1.4.
 
 ### 11.4 The Bestvina–Feighn combination theorem
 
@@ -1586,10 +1613,11 @@ hyperbolic. The proof is split into the following targets.
   coarse Lipschitz, and two edge spaces at distance `≥ C` in a vertex space have bounded projections
   onto each other (2.3).
 - *Quasi-geodesic piecewise paths.* For points `x, y ∈ X_P`, a path that is geodesic in each vertex
-  space it crosses, crosses edge spaces along the projection of `[x, y]` to `T`, and minimizes the
-  time spent in edge spaces of length at least `H(ρ)`, is a uniform quasi-geodesic. Route: a long
-  stretch near an edge space would give a thin hallway of length `2m` with long middle rung, which
-  by flaring has a longer end, contradicting minimality.
+  space it crosses, crosses the edge spaces over the geodesic of `T` from a vertex space containing
+  `x` to one containing `y` (11.2), and minimizes the time spent in edge spaces of length at least
+  `H(ρ)`, is a uniform quasi-geodesic. Route: a long stretch near an edge space would give a thin
+  hallway of length `2m` with long middle rung, which by flaring has a longer end, contradicting
+  minimality.
 - *Slim triangles.* Triangles of such quasi-geodesics are uniformly slim, by the tree-like
   decomposition along `T`, slimness in vertex spaces, and the previous item; so `X_P` is hyperbolic
   (3.3) and `G` is hyperbolic (5.1).
@@ -1797,9 +1825,9 @@ specific groups beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 - `Analysis/Complex/UpperHalfPlane/Metric.lean`: `UpperHalfPlane`, `UpperHalfPlane.cosh_dist`;
   `Combinatorics/SimpleGraph/*`: `SimpleGraph.mulCayley`, `SimpleGraph.dist`, `SimpleGraph.IsTree`,
   `SimpleGraph.end`; `Analysis/Subadditive.lean`: `Subadditive`.
-- Open pull requests followed in shape: mathlib4#43723 (`Metric.IsHyperbolicWith`,
-  `Metric.IsHyperbolic`, file `Topology/MetricSpace/Hyperbolic.lean`) and mathlib4#44339
-  (`Group.Generators.IsHyperbolicWith`, `Group.IsHyperbolic`, file
+- Names proposed for Mathlib and absent at the pin, followed in shape: `Metric.IsHyperbolicWith`,
+  `Metric.IsHyperbolic` (proposed file `Topology/MetricSpace/Hyperbolic.lean`) and
+  `Group.Generators.IsHyperbolicWith`, `Group.IsHyperbolic` (proposed file
   `Geometry/Group/Hyperbolic.lean`).
 
 ### From Tau Ceti
@@ -1901,8 +1929,8 @@ specific groups beyond 4.5 (Kapovich–Kleiner, Bowditch's cut-point theory).
 - [Coo93] M. Coornaert, *Mesures de Patterson–Sullivan sur le bord d'un espace hyperbolique au sens
   de Gromov*, Pacific J. Math. 159 (1993), 241–270; Theorem 5.1 (minimality of limit sets).
 - [Bow98] B. H. Bowditch, *A topological characterisation of hyperbolic groups*, J. Amer. Math. Soc.
-  11 (1998), 643–667; the preprint on the author's page, whose numbering is used: §§6–7, Lemmas
-  7.3, 7.4, 7.6, Theorem 0.1.
+  11 (1998), 643–667; the preprint on the author's page, whose numbering is used: §§3–7,
+  Proposition 4.2, Lemma 4.3, Proposition 6.5, Lemmas 7.3, 7.4, 7.6, Theorem 0.1.
 - [Bow99] B. H. Bowditch, *Convergence groups and configuration spaces*, in *Geometric Group Theory
   Down Under*, de Gruyter (1999), 23–54.
 - [Bow12] B. H. Bowditch, *Relatively hyperbolic groups*, Internat. J. Algebra Comput. 22 (2012),
