@@ -459,12 +459,17 @@ forms of low weight* (1991), Theorem 1; Rouquier, *Caractérisation des caractè
 hypothesis here is the whole set of polynomial relations satisfied by the traces of `n`-dimensional representations,
 which is stronger than the pseudocharacter relations and lets the reconstruction proceed without invariant theory.
 
+*Method of the formal proof:* extend `T` linearly to the group algebra `k[G]` and divide by the kernel of the pairing
+`(x, y) ↦ T(xy)`; trace identities show that the quotient is finite-dimensional and semiprime and that `T` takes
+natural values at most `n` on its idempotents (a Newton polynomial of degree `n + 1` vanishes on traces); the
+Wedderburn decomposition then gives the representation (2.1).
+
 Let `k` be an algebraically closed field of characteristic `0`, `G` a group and `n ≥ 0`. Let `T : G → k` be such that
 every polynomial `B` in variables indexed by `G` that vanishes at `(tr x(g))_{g∈G}` for every homomorphism
 `x : G → GL_n(k)` also vanishes at `(T(g))_{g∈G}`. Then `T = tr r` for a semisimple `r : G → GL_n(k)`.
 
-*Proof route:* use the semisimple reconstruction of field determinants in
-IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2 and 0.5. For `n = 0` the polynomial `X_g` vanishes at the traces of
+**In standard terms.** The statement is also a consequence of the semisimple reconstruction of field determinants,
+IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2, 0.5: for `n = 0` the polynomial `X_g` vanishes at the traces of
 the representations of rank `0`, so `T = 0`, the trace of the representation of rank `0`. Let `n ≥ 1` and extend `T`
 linearly to `k[G]`. The polynomials `X_1 − n`, `X_{gh} − X_{hg}` and, for `g_1, …, g_{n+1} ∈ G`,
 `Σ_{σ∈S_{n+1}} sgn(σ) Π X_{g_{j_1}⋯g_{j_s}}`, the product over the cycles `(j_1 … j_s)` of `σ`, vanish at the traces of
@@ -476,8 +481,7 @@ determinants are pseudocharacters*); as `k` is algebraically closed, `D = det �
 `ρ : k[G] → M_n(k)` that makes `kⁿ` a semisimple `k[G]`-module (§1.2 there, *Semisimple reconstruction of field
 determinants*). Then `r = ρ|_G` takes values in `GL_n(k)`, is semisimple, and has trace `T`, the trace of `D = det ∘ ρ`.
 
-*Needs:* IntegralHeckeAndGaloisDeterminants §§0.2, 0.5 and 1.2 (pseudocharacters, the
-determinant comparison and semisimple reconstruction).
+*Needs:* 2.1.
 
 [ShortProof], `Lib/GaloisRep/Pseudocharacter/Pseudorepresentations` (`New.exists_rep_of_trace_identities`, `New.newtonPoly`, `New.eval_newtonPoly`), with `Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations` (`New.exists_rep_of_trace`)
 
