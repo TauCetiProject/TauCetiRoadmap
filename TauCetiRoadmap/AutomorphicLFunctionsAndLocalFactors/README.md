@@ -479,7 +479,7 @@ Here a is the normalized local absolute value in the arithmetic specialization.
 
 #### AL.1.1.2 The local Tate zeta integral `z(s, ω; f)`
 
-For a character `ω` of `F^×` and `f ∈ S(F)`, `z(s, ω; f) = ∫_{F^×} f(x)ω(x)|x|^s d^×x`, taken with the multiplicative measures below, converges absolutely and is holomorphic on `Re s > 0`; at completions of number fields it is AnalyticNumberTheoryPartII §5.3j's local zeta integral. In positive characteristic prove the convergence here: f is bounded and supported in some `P^(−M)`, and the shell `ϖ^n O^×` contributes at most `sup|f|·q^(−n Re s)`. Prove that `f ↦ z(s, ω; f)` is a nonzero element `z(s, ω) ∈ S′(ωω_s)`. In Tate's notation, `ζ(f, c) = ∫ f(α)c(α)d^×α` for quasi-characters c of exponent `> 0`, and `z(s, ω; f) = ζ(f, ωω_s)`. The integral satisfies `z(s, ωω_t; f) = z(s + t, ω; f)` and `z(s, ω; r(a)f) = (ωω_s)(a)^{−1}z(s, ω; f)`.
+For a character `ω` of `F^×` and `f ∈ S(F)`, `z(s, ω; f) = ∫_{F^×} f(x)ω(x)|x|^s d^×x`, taken with the multiplicative measures below, converges absolutely and is holomorphic on `Re s > 0`; at completions of number fields it is AnalyticNumberTheoryPartII §5.3j's local zeta integral. In positive characteristic prove the convergence here: f is bounded and supported in some `P^(−M)`, and the shell `ϖ^n O^×` contributes at most `sup|f|·q^(−n Re s)`. Prove that `f ↦ z(s, ω; f)` is a nonzero element `z(s, ω) ∈ S′(ωω_s)`. In Tate's notation, `ζ(f, c) = ∫ f(α)c(α)d^×α` for quasi-characters c of exponent `> 0`, and `z(s, ω; f) = ζ(f, ωω_s)` with the measure below in place of Tate's, which gives `O^×` the volume `N𝔡^(−1/2)` for the different 𝔡 of F over `ℚ_p`. The integral satisfies `z(s, ωω_t; f) = z(s + t, ω; f)` and `z(s, ω; r(a)f) = (ωω_s)(a)^{−1}z(s, ω; f)`.
 
 Work under the following hypotheses. F is a local field: `ℝ`, `ℂ`, or a nonarchimedean local field of either characteristic. Nonarchimedean: ring of integers O, maximal ideal `P = ϖO, q = #O/P, |ϖ| = q^{−1}, ord` : `F^× → ℤ`. Archimedean: `F = ℝ` with the usual `|x|`, or `F = ℂ` with `|x| = x·x̄`. `ω_s(x) = |x|^s`. Measures as in Kudla: at a finite place `d^×x` gives `O^×` volume 1; at `ℝ` and `ℂ, d^×x = |x|^{−1}dx` with dx Lebesgue (resp. twice Lebesgue) measure. At completions of number fields these are AnalyticNumberTheoryPartII §5.3j's measures. `ω` unitary; the quasi-character case is the twist `ω_t`.
 
@@ -590,7 +590,7 @@ Work under the following hypotheses. F is a local field: `ℝ`, `ℂ`, or a nona
 **Checks.**
 
 - For `ν=0`, the supplied vector is `1_O` and its normalized distribution value is 1.
-- For `ν=1`, the supplied vector is still `1_O`, with normalized value 1; its Fourier transform for the self-dual measure is `q^(−1/2)1_(P^(−1))`, and dropping the factor `q^(−1/2)` loses the different.
+- For `ν=1`, the supplied vector is still `1_O`, with normalized value 1; its Fourier transform for the self-dual measure is `q^(−1/2)1_(P^(−1))`, and dropping the factor `q^(−1/2)` would give `ε=ω(ϖ)q^(1−s)` instead of `ω(ϖ)q^(1/2−s)`.
 - For `ω=1` at `s=0`, the unnormalized distribution has a pole, while `z₀(0,1)=δ₀` with Kudla's measure and still evaluates to 1 on `1_O`.
 
 (Source: ArithmeticGaloisRepresentations §2.7, **Standard-test-function evaluations**; summing valuation shells gives the geometric denominator, and the difference operator removes the tail near zero.)
