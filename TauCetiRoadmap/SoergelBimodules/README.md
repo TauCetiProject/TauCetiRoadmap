@@ -629,20 +629,54 @@ which is why `H₃` parabolics are excluded.
 
 ### 2.2 The functor to Bott–Samelson bimodules
 
-Define the `k`-linear graded monoidal functor `ℱ : 𝒟 → BSBim` sending `x̲` to `B_{x̲}`, the box
-`f` to multiplication by `f`, the dots to the multiplication `B_s → R(1)` and to `1 ↦ z_s`, the
-trivalent vertices to `1 ⊗ g ⊗ 1 ↦ ∂_s(g)` type maps and `f ⊗ g ↦ f ⊗ 1 ⊗ g`, and the
-`2m_st`-valent vertex to the morphism `B_{sts⋯} → B_{tst⋯}` of Elias, *The two-color Soergel
-calculus* (Elias–Williamson, Soergel calculus, Definition 5.12 and Claim 5.13). Prove that it is
-well defined, i.e. that the images satisfy every relation of §2.1, for any realization satisfying
-the hypotheses of the layer. Claim 5.13 of Elias–Williamson is proved there by reference to earlier
-papers (Elias–Khovanov in type `A`, Elias for dihedral groups, Elias–Williamson for the
-Zamolodchikov relations); write each verification out.
+Let `Q` be the fraction field of `R` (a domain, since `k` is one), on which `W` acts.
 
-*Needs:* §§1.2, 2.1; TwoKacMoodyAlgebras §0.3 (universal property).
+- **The localization functor** (Elias–Williamson, *Localized calculus for the Hecke category*,
+  Theorem 1.6). Let `Ω_Q W` be the monoidal category with an object `[x]` for each `x ∈ W`,
+  `[x] ⊗ [y] = [xy]`, `End([x]) = Q`, no morphisms between distinct objects, and
+  `f ⊗ g = f · x(g)` for `f ∈ End([x])`, `g ∈ End([y])`. Construct the monoidal functor `Λ` from `𝒟`
+  to the additive envelope of `Ω_Q W` with `Λ(s) = [e] ⊕ [s]`, so that `Λ(x̲)` is the sum of the
+  `[x̲^e]` over the 01-sequences `e`, and with the images of the generators given in Localized
+  calculus §2 (the `2m_st`-valent vertex in §2.5 and Lemma 2.11 there), and prove that the images
+  satisfy every relation of §2.1.
+- **The functor `ℱ`.** Define the `k`-linear graded monoidal functor `ℱ : 𝒟 → BSBim` sending `x̲`
+  to `B_{x̲}`, the box `f` to multiplication by `f`, the dots to the multiplication `B_s → R(1)` and
+  to `1 ↦ z_s`, the trivalent vertices to `1 ⊗ g ⊗ 1 ↦ ∂_s(g)` type maps and
+  `f ⊗ g ↦ f ⊗ 1 ⊗ g`, and the `2m_st`-valent vertex to the degree-zero bimodule map
+  `B_{sts⋯} → B_{tst⋯}` sending `1 ⊗ 1 ⊗ ⋯ ⊗ 1` to `1 ⊗ 1 ⊗ ⋯ ⊗ 1` whose base change to `Q` is
+  `Λ` of the vertex. That this map of localizations preserves the Bott–Samelson bimodules, over an
+  integral domain with Demazure surjectivity and the Abe condition, is Abe, *A homomorphism between
+  Bott–Samelson bimodules*, Theorem 3.9 (Theorem 1.2 in its introduction), stated for
+  `S = {s, t}`: apply it to the restriction of the realization to `s` and `t`. Prove that `ℱ` is
+  well defined, i.e. that the images satisfy every relation of §2.1, for any realization satisfying
+  the hypotheses of the layer, as in Abe's Lemma 3.14: under the decomposition of `B_{x̲} ⊗_R Q`
+  into the standard bimodules `Q_{x̲^e}` (Abe §3.4), `ℱ` followed by base change to `Q` is `Λ`
+  followed by `[x] ↦ Q_x`, and base change to `Q` is faithful on Bott–Samelson bimodules, which
+  are free right `R`-modules (§1.2). Abe states the lemma for finite `S`; each relation involves at
+  most three colors, so the parabolic subgroups they generate suffice.
 
-**Check.** The barbell maps to multiplication by `α_s` on `R`: the composite `R(−1) → B_s → R(1)`,
-`1 ↦ z_s ↦ δ_s + α_s − δ_s = α_s`.
+Elias, *The two-color Soergel calculus*, builds an image of the vertex from the Frobenius extension
+`R^{s,t} ⊂ R` with trace `∂_s∂_t⋯` (`m_st` factors), which his Proposition 3.27 provides under
+Demazure surjectivity, local non-degeneracy and lesser invertibility; Demazure surjectivity alone
+does not provide it (Checks). Elias–Williamson, Soergel calculus, Definition 5.12 and Claim 5.13,
+take that image under Demazure surjectivity alone; Localized calculus §5 and §5.3 correct this.
+
+*Needs:* §§1.2, 2.1; TwoKacMoodyAlgebras §0.3 (universal property); Mathlib `FractionRing`,
+`CategoryTheory.Mat_`.
+
+**Checks.**
+
+- The barbell maps to multiplication by `α_s` on `R`: the composite `R(−1) → B_s → R(1)`,
+  `1 ↦ z_s ↦ δ_s + α_s − δ_s = α_s`.
+- The Cartan realization of `A₂` on the root lattice (§0.2 with `P = ℤα_s ⊕ ℤα_t` and `Y` the
+  coweight lattice), base-changed to `𝔽₃`, satisfies the hypotheses of the layer: `𝔽₃` is a
+  domain, Demazure surjectivity holds by the criterion of §0.3 (`α_s` is `1` on the fundamental
+  coweight of `s`, and `(−α_t)(h_s) = 1`), and the Abe condition is `[3]_s = a_st a_ts − 1 = 0`.
+  Over `ℤ`, `∂_s∂_t∂_s` takes the values `−6, 3, 3, −6` on `α_t³, α_sα_t², α_s²α_t, α_s³` (compute
+  in `ℤ[x₁, x₂, x₃]` with `α_s = x₁ − x₂`, `α_t = x₂ − x₃`). Over `𝔽₃` it therefore vanishes on `R`
+  in degree `6`, its image misses `1 ∈ R^{s,t}`, and it is not a Frobenius trace (local
+  non-degeneracy fails: `4 − a_st a_ts = 3 = 0`). Elias's construction does not apply here, while
+  Abe's map exists.
 
 ### 2.3 Double leaves
 
@@ -652,10 +686,15 @@ trivalent vertices and rex moves (braid moves realized by `2m_st`-valent vertice
 *double leaves* be the composites `\overline{LL_{y̲,f}} ∘ LL_{x̲,e}` over pairs `e, f` expressing
 the same `w` (Elias–Williamson, Soergel calculus §6, after Libedinsky's light leaves).
 
-- **Basis theorem** (Elias–Williamson, Soergel calculus, Theorem 6.11 and Corollary 6.13). The
-  double leaves form a basis of `Hom_𝒟(x̲, y̲)` as a free graded right (equivalently left)
-  `R`-module, for any choices made. By the base-change clause of §2.1, the same holds over every
-  `k′` receiving a map from such a `k`.
+- **Basis theorem** (Elias–Williamson, Soergel calculus, Theorem 6.11 and Corollary 6.13;
+  Elias–Williamson, Localized calculus, §5.2). The double leaves form a basis of `Hom_𝒟(x̲, y̲)` as
+  a free graded right (equivalently left) `R`-module, for any choices made. Route: they span by the
+  diagrammatic argument of Soergel calculus §7, which uses Demazure surjectivity; they are linearly
+  independent because their images under the localization functor `Λ` of §2.2 are upper
+  triangular with invertible diagonal entries, products of roots (Soergel calculus, Propositions
+  6.6 and 6.9). Soergel calculus argues this in the localized category of its §5.4, whose
+  justification at this generality is incomplete (Localized calculus, §1 and §5); `Λ` replaces it.
+  By the base-change clause of §2.1, the same holds over every `k′` receiving a map from such a `k`.
 - **Graded rank.** Consequently, in the grading of Conventions 4 and with the form of §1.1,
   `grk Hom_𝒟(x̲, y̲) = \overline{(b_{x̲}, \overline{b_{y̲}})}`, the expression of the Hom formula
   of §1.4. Elias–Williamson state it with their standard pairing `ε(b ω(a))` of Soergel calculus
@@ -742,9 +781,10 @@ Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category
   localization argument of Elias–Williamson's Corollary 6.8, carried out for bimodules localized
   at the graphs of §1.3, and their degrees are those of a basis of the graded free module
   `Hom^•(B_{x̲}, R)` given by the Hom formula of §1.4, so they span it.
-- **Type `A`** (Elias–Khovanov, Theorem 1, the main theorem). For the `gl_n` realization over a
-  field of characteristic `≠ 2`, Elias–Khovanov's diagrammatic category, with generators the boxes,
-  dots, trivalent and `4`- and `6`-valent vertices, is equivalent to the Bott–Samelson category, and
+- **Type `A`** (Elias–Khovanov, Theorem 1, the main theorem). For the `gl_n` realization over an
+  infinite field of characteristic `≠ 2`, Elias–Khovanov's diagrammatic category, with generators
+  the boxes, dots, trivalent and `4`- and `6`-valent vertices, is equivalent to the Bott–Samelson
+  category, and
   its morphism spaces are free over `R` (Elias–Khovanov, Proposition 2.11). Prove that it is the
   specialization of `𝒟` to the `gl_n` realization, and derive Theorem 1 there from the
   equivalence above.
@@ -1235,8 +1275,8 @@ field. In this ring
 - **Markov trace.** For `h ∈ H_n` in the image of `ch` (the Hecke algebra of `S_n`, Conventions 5
   with `v ↦ q⁻¹`), let `τ_HH(h)` be the Euler characteristic of `HH(B)` for `B ∈ SBim_n` with
   `ch(B) = h`, extended linearly; it is well defined because `HH` is additive and `ch` is injective
-  on the split Grothendieck group (§1.4 over a field of characteristic `≠ 2`; in general apply the
-  functor `ℱ` of §2.2 to `Kar(𝒟)`, whose split Grothendieck group is `H` by §2.4).
+  on the split Grothendieck group (§1.4 over an infinite field of characteristic `≠ 2`; in general
+  apply the functor `ℱ` of §2.2 to `Kar(𝒟)`, whose split Grothendieck group is `H` by §2.4).
   Then `χ(β) = τ_HH(ch F^H(β)) = (−q)^w τ_HH(γ_n(β))`, where `w` is the writhe and `γ_n` is Tau
   Ceti's `TauCeti.InfiniteTypeAHeckeAlgebra.braidHom`. The trace property gives
   `τ_HH(hh′) = τ_HH(h′h)`, `τ_HH(1) = U^n`, and positive stabilization (§6.3) gives
@@ -1407,8 +1447,9 @@ Kazhdan–Lusztig conjecture are owned there and are not consumed here. Equivari
 `SymmetricAlgebra`, `MvPolynomial`, `Polynomial`, `ExteriorAlgebra`, `LaurentPolynomial`,
 `LaurentSeries`, `AdjoinRoot`, `FreeAlgebra`, `RingQuot`, `IsLeftRegular`, `IsLocalRing`,
 `IsAdicComplete`, `RootDatum`, `RootPairing.Base`, `LinearMap.BilinForm`, `QuadraticMap.PosDef`,
-`Matrix.PosDef`, `Matrix.rank`, `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`,
-`CategoryTheory.MonoidalPreadditive`, `CategoryTheory.HasRightDual`,
+`Matrix.PosDef`, `Matrix.rank`, `FractionRing`, `CategoryTheory.Mat_`,
+`CategoryTheory.Idempotents.Karoubi`, `CategoryTheory.MonoidalPreadditive`,
+`CategoryTheory.HasRightDual`,
 `ObjectProperty.FullSubcategory`, `CochainComplex`,
 `HomologicalComplex.monoidalCategory`, `HomologicalComplex.mapBifunctor`, `HomotopyCategory`,
 `HomotopyEquiv`, `Real.cos`.
@@ -1511,10 +1552,11 @@ for the comparison only.
 
 - [Abe] N. Abe, *A bimodule description of the Hecke category*, Compos. Math. 157 (2021) (Abe's
   category, through Hazi, Corollary D).
-- [Abe-BS] N. Abe, *A homomorphism between Bott–Samelson bimodules*, arXiv:2012.09414
-  (Assumption 1.1).
+- [Abe-BS] N. Abe, *A homomorphism between Bott–Samelson bimodules*, arXiv:2012.09414, cited in
+  the numbering of arXiv v2 (Assumption 1.1; Theorems 1.2, 3.9; §3.4; Lemma 3.14).
 - [Elias] B. Elias, *The two-color Soergel calculus*, Compos. Math. 152 (2016),
-  arXiv:1308.6611 (Claims 3.25, A.7; Remark 3.26; Definition A.4; §§3–4; Appendix A).
+  arXiv:1308.6611 (Claims 3.25, A.7; Remark 3.26; Proposition 3.27; Definition A.4; §§3–4;
+  Appendix A).
 - [EK] B. Elias and M. Khovanov, *Diagrammatics for Soergel categories*, Int. J. Math. Math. Sci.
   (2010), Art. ID 978635, arXiv:0902.4700 (Theorem 1; Proposition 2.11; §2.3, Rouquier complexes).
 - [EKr] B. Elias and D. Krasner, *Rouquier complexes are functorial over braid cobordisms*, Homology
@@ -1523,13 +1565,16 @@ for the comparison only.
   (2014), arXiv:1212.0791 (Theorems 1.1, 1.3, 1.4; Corollary 1.2; §§1.2.2, 1.2.5; §§3.1–3.3;
   Remark 3.1, Remark 3.2; Theorem 3.6; Lemma 3.7; Corollary 4.3; Lemmas 6.4, 6.5;
   Proposition 6.8; Theorem 6.9; Remark 6.10; Theorems 6.19–6.21).
+- [EW-Loc] B. Elias and G. Williamson, *Localized calculus for the Hecke category*, Ann. Math.
+  Blaise Pascal 30 (2023), arXiv:2011.05432, cited in the numbering of arXiv v2 (Theorem 1.6;
+  §§1, 2, 2.5; Lemma 2.11; §§5, 5.2, 5.3).
 - [EW-SC] B. Elias and G. Williamson, *Soergel calculus*, Represent. Theory 20 (2016),
   arXiv:1309.0865, cited in the numbering of arXiv v1, which the published version does not
   share (Theorem 2.3; Lemma 2.10; Remark 2.13; Definitions 3.1, 3.5, 3.6, 3.8;
   Example 3.2; Assumption 3.7; Claim 3.9; Remarks 3.10, 3.12; Theorems 3.14, 3.15;
-  Conjecture 3.16; Remark 3.17; Definitions 5.2, 5.12; Remark 5.3; Claim 5.13; Theorem 6.11;
-  Corollary 6.13; Proposition 6.22; Definition 6.23; Lemma 6.24; Theorem 6.25; Corollaries 6.8,
-  6.26, 6.27; Theorem 6.28; Remark 6.29; §6.5).
+  Conjecture 3.16; Remark 3.17; Definitions 5.2, 5.12; Remark 5.3; Claim 5.13; §5.4;
+  Propositions 6.6, 6.9; Theorem 6.11; Corollary 6.13; Proposition 6.22; Definition 6.23;
+  Lemma 6.24; Theorem 6.25; Corollaries 6.8, 6.26, 6.27; Theorem 6.28; Remark 6.29; §6.5; §7).
 - [Hazi] A. Hazi, *Existence and rotatability of the two-colored Jones–Wenzl projector*,
   Bull. Lond. Math. Soc. 56 (2024), arXiv:2302.14476v3, cited in the numbering of arXiv v3
   (Theorems A, B; Corollaries C, D; relations (1)–(4); the recursion (5); Theorem 3.8; (15);
