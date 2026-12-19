@@ -169,7 +169,7 @@ Additional normalization checks:
 
 A proof can proceed as follows: Use the imported root-data and dual-group construction once the comparison of §0.0 has supplied GSpin_c with its root datum. Identify the distinguished central torus in the general spin cases. Compute the determinant of the standard dual representation, retaining its central character.
 
-*Needs:* ReductiveGroups Layer 7 (parabolics and Levi theory); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); ReductiveGroupsPartII §§RG2.5.1–RG2.5.2 (dual groups and L-groups); the comparison of §0.0.
+*Needs:* ReductiveGroups Layer 7 (parabolics and Levi theory); AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 (unramified Euler factors); ReductiveGroupsPartII §§RG2.5.1–RG2.5.2 (dual groups and L-groups); the comparison of §0.0.
 
 ### 0.4 archimedean standard transfer
 
@@ -193,7 +193,7 @@ In rank one, h(x,y)=x̄y gives h_W((1,−1),(1,1))=2. For (u,v)=(3,1), the anti-
 
 ### Dependencies
 
-The group comparisons precede the analytic layers; §0.4 uses the supplied archimedean representation theory. The direct supplier inputs are `Matrix.fromBlocks`; `Matrix.IsHermitian`; ReductiveGroups Layer 7 (parabolics and Levi theory); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); ReductiveGroupsPartII §§RG2.5.1–RG2.5.2 (dual groups and L-groups); OrthogonalSpinGroups Layers 0–1; GeometryOfNumbersAndQuadraticArithmetic §2.9; MetaplecticAutomorphicForms §3.2a; AutomorphicFormsOnReductiveGroups §§2.4–2.5 and 2.7.
+The group comparisons precede the analytic layers; §0.4 uses the supplied archimedean representation theory. The direct supplier inputs are `Matrix.fromBlocks`; `Matrix.IsHermitian`; ReductiveGroups Layer 7 (parabolics and Levi theory); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 (unramified Euler factors); ReductiveGroupsPartII §§RG2.5.1–RG2.5.2 (dual groups and L-groups); OrthogonalSpinGroups Layers 0–1; GeometryOfNumbersAndQuadraticArithmetic §2.9; MetaplecticAutomorphicForms §3.2a; AutomorphicFormsOnReductiveGroups §§2.4–2.5 and 2.7.
 
 ## Layer 1: unitary induced sections and Eisenstein series
 
@@ -303,7 +303,7 @@ For a characteristic-zero local field F, a quadratic étale algebra E/F, a nonde
 - At split rank one with X=1/2,Y=1/3, Z=5/2 and d₁=6/5 give d₁Z=3; dropping the denominator instead gives 5/2.
 - At χ(z)=z/|z| over ℂ/ℝ the Weyl character is χ itself, with value i at i; replacing it by χ⁻¹ gives −i.
 
-*Needs:* §1.1; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2, AL.1.6.1 and AL.2.1.5; AutomorphicLFunctionsAndLocalFactors Layer AL.4; MetaplecticAutomorphicForms §§6.10a–6.11; SmoothRepresentationsOfLocalGroups SR.2; AutomorphicFormsOnReductiveGroups §§2.1–2.7.
+*Needs:* §1.1; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2, AL.1.6.1 and AL.2.1.5; AutomorphicLFunctionsAndLocalFactors §AL.4.1.1; MetaplecticAutomorphicForms §§6.10a–6.11; SmoothRepresentationsOfLocalGroups SR.2; AutomorphicFormsOnReductiveGroups §§2.1–2.7.
 
 ### 2.1 local unitary doubling integral
 
@@ -373,7 +373,7 @@ Additional normalization checks:
 
 A proof can proceed as follows: Build the finite product out of Tate factors. Compare χ and χ⁻¹ using the inducing transformation law. Record base-change degree over E and the different residue norm over F.
 
-*Needs:* §1.1; AutomorphicLFunctionsAndLocalFactors §AL.1.2.1 (Tate factors); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); MetaplecticAutomorphicForms §6.10a (canonical classical factors); the comparison of §2.0.
+*Needs:* §1.1; AutomorphicLFunctionsAndLocalFactors §AL.1.2.1 (Tate factors); AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 (unramified Euler factors); MetaplecticAutomorphicForms §6.10a (canonical classical factors); the comparison of §2.0.
 
 ### 2.3 unramified unitary doubling formula
 
@@ -383,7 +383,7 @@ Assume unramified π and χ; spherical normalized data; initial convergence doma
 
 A proof can proceed as follows: Use Iwasawa/Cartan and spherical matrix coefficients to express the integral as a Satake series. Identify the symmetric-function series with the standard base-change Euler product and the Tate denominator. Independently sum the two rank-one geometric series to detect inverse-character mistakes.
 
-*Needs:* §2.1; §2.2; SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); MetaplecticAutomorphicForms §6.10a (canonical classical factors); the comparison of §2.0.
+*Needs:* §2.1; §2.2; SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2 (unramified Euler factors); MetaplecticAutomorphicForms §6.10a (canonical classical factors); the comparison of §2.0.
 
 ### 2.4 unitary local functional equation
 
@@ -405,7 +405,7 @@ At split rank one take X=1/2 and Y=1/3 in the convergence domain. The two geomet
 
 ### Dependencies
 
-This layer follows Layer 0, Layer 1. The direct supplier inputs are SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients).
+This layer follows Layer 0, Layer 1. The direct supplier inputs are SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2 (unramified Euler factors); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients).
 
 ## Layer 3: unitary pullback and standard L-functions
 
@@ -500,7 +500,7 @@ Assume cuspidal π; finite S containing ramification and infinity; selected nonz
 
 A proof can proceed as follows: Use the unramified identity to isolate the partial Euler product. Choose local sections avoiding zeros at a specified point and divide meromorphic functions locally. Apply the Eisenstein functional equation and the local intertwining relations, then glue the continuations.
 
-*Needs:* §1.3; §2.4; §3.1; AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); MetaplecticAutomorphicForms §6.10a (canonical classical factors); the comparison of §2.0.
+*Needs:* §1.3; §2.4; §3.1; AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1, AL.4.1.2 and AL.4.2.2 (Satake Euler factors and convergence); MetaplecticAutomorphicForms §6.10a (canonical classical factors); the comparison of §2.0.
 
 ### Examples
 
@@ -508,7 +508,7 @@ A zero pairing is a negative control for the divided period. In the standard two
 
 ### Dependencies
 
-This layer follows Layer 0, Layer 1, Layer 2. The direct supplier inputs are AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence).
+This layer follows Layer 0, Layer 1, Layer 2. The direct supplier inputs are AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1, AL.4.1.2 and AL.4.2.2 (Satake Euler factors and convergence).
 
 ## Layer 4: holomorphic archimedean sections
 
@@ -1127,7 +1127,7 @@ Assume the admissibility, genericity and quotient hypotheses of CFK Theorem 3.5;
 
 A proof can proceed as follows: Compute the normalized intertwiners in stages and compare (k,c) functionals. Track determinant characters under duality and ψ change. Use the spherical calculation or archimedean standard transfer in the stated comparison range, proving the normalized intertwiner identities on these actual model spaces.
 
-*Needs:* §0.4 (archimedean standard transfer); §6.5; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues).
+*Needs:* §0.4 (archimedean standard transfer); §6.5; AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors §AL.4.2.1 (local factor normalization); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues).
 
 ### 6.7 L- and epsilon-factors from tempered data
 
@@ -1172,7 +1172,7 @@ Assume Spherical Z formula: π,τ,ψ,sections all unramified. Factor comparison:
 
 A proof can proceed as follows: Use Satake parameters and the spherical vector of the (k,c) model to sum the integral. Identify symmetric/exterior-square Euler polynomials and the extra Sp factor. Apply local multiplicativity and the standard-transfer comparison for the stated range.
 
-*Needs:* §0.4 (archimedean standard transfer); §6.1; §6.7; §5.3; AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations).
+*Needs:* §0.4 (archimedean standard transfer); §6.1; §6.7; §5.3; AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2 (unramified Euler factors); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations).
 
 ### 6.9 tempered holomorphy and Langlands pole comparison
 
@@ -1230,7 +1230,7 @@ For c=2,k=1, θ(s)=χ_π(2)⁻¹χ_τ(−1)χ_τ(2)⁻²|2|^(1−2s). With trivi
 
 ### Dependencies
 
-This layer follows Layer 0, Layer 5. The direct supplier inputs are AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.3.11 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors).
+This layer follows Layer 0, Layer 5. The direct supplier inputs are AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.3.11 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1, AL.4.2.1 and AL.4.2.2 (unramified Euler factors); SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors).
 
 ## Layer 7: auxiliary GL integrals and pole attainment
 
@@ -1452,7 +1452,7 @@ For a number field M, unitary cuspidal τ of GL_k(𝔸_M), unitary Hecke charact
 
 A proof can proceed as follows: Write the b product with every parity-dependent shift. Apply that precise twisted-square holomorphy statement at each parity-dependent shifted argument. Use the standard GL_k factor for Sp and remove the finitely many good local normalizers.
 
-*Needs:* §6.8; AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3 (Rankin–Selberg factors).
+*Needs:* §6.8; AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1, AL.4.1.2 and AL.4.2.2 (Satake Euler factors and convergence); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3 (Rankin–Selberg factors).
 
 ### Examples
 
@@ -1460,7 +1460,7 @@ At c=2 and Re(s₀)=1/4, the first residual exponent is −3/4, and the largest 
 
 ### Dependencies
 
-This layer follows Layer 5, Layer 6. The direct supplier inputs are AutomorphicSpectralTheory §4.14a (number-field residual Speh blocks); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.2, AL.3.6.3 (Rankin–Selberg factors); AutomorphicSpectralTheory Layer 4 (residual spectrum and cuspidal support); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence).
+This layer follows Layer 5, Layer 6. The direct supplier inputs are AutomorphicSpectralTheory §4.14a (number-field residual Speh blocks); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.2, AL.3.6.3 (Rankin–Selberg factors); AutomorphicSpectralTheory Layer 4 (residual spectrum and cuspidal support); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1, AL.4.1.2 and AL.4.2.2 (Satake Euler factors and convergence).
 
 ## Layer 9: completed generalized doubling L-functions
 
@@ -1533,7 +1533,7 @@ Additional normalization checks:
 
 A proof can proceed as follows: Use imported partial-product right convergence and good Satake comparison. Attach the finite set of bad and infinite local factors. Continue through the period identity with pointwise nonzero local data and use overlaps to prove independence of all auxiliary choices.
 
-*Needs:* §6.7; §6.2; §9.1; AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures).
+*Needs:* §6.7; §6.2; §9.1; AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures).
 
 ### 9.3 global functional equation and strip bounds
 
@@ -1581,7 +1581,7 @@ Moving a good place v into S replaces L^S by L^S/L_v and restores L_v in the fin
 
 ### Dependencies
 
-This layer follows Layer 5, Layer 6, Layer 7, Layer 8. The direct supplier inputs are AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3, AL.3.9.2 (Rankin–Selberg factors, pole criterion, boundary nonvanishing and vertical-strip bounds).
+This layer follows Layer 5, Layer 6, Layer 7, Layer 8. The direct supplier inputs are AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3, AL.3.9.2 (Rankin–Selberg factors, pole criterion, boundary nonvanishing and vertical-strip bounds).
 
 ## Layer 10: weak and coarse standard transfer
 
@@ -1673,7 +1673,7 @@ A proof can proceed as follows: Define the gamma comparison on the actual generi
 
 ### 10.3 twisted converse theorem for GL_N
 
-Let N≥2, let S be a nonempty finite set of finite places, η a unitary Hecke character, and Π=⊗′Π_v an irreducible admissible representation of GL_N(A_F) whose central character is trivial on F× and whose standard Euler product converges absolutely sufficiently far right. Suppose for every τ=ητ′, where τ′ is unitary cuspidal on GL_k for 1≤k≤N−1 and unramified at S, both completed L(s,Π×τ) and L(s,Π∨×τ∨) are entire, bounded on finite vertical strips and satisfy the standard completed functional equation. Then an irreducible automorphic Π′ exists with Π′_v≅Π_v at every v∉S, including infinity. At a place where Π_v is not generic its local factors are the canonical factors of EndoscopicTransferAndUnitaryTraceComparison §10.29, which are those of the standard module whose Langlands quotient is Π_v (CKPSS01 §2, p.9; CKPSS01 line 174). Part of this target are the two facts that make the hypotheses meaningful (CPS94 Lemmas 2.1–2.3, pp.161–165; CPS94 lines 186, 272–283 and 298–311). First, if ∏_vL(s,Π_v) converges absolutely for Re(s)>σ₀, every Satake parameter α of an unramified Π_v satisfies |α|≤q_v^σ₀, so for τ as above the product ∏_vL(s,Π_v×τ_v) converges absolutely for Re(s)>σ₀+3/2 by the Jacquet–Shalika bound |β|<q_v^(1/2) for the Satake parameters of τ_v; after a norm twist making ω_Π unitary, |α⁻¹|≤q_v^((N−1)σ₀), so ∏_vL(s,Π_v∨×τ_v∨) also converges absolutely in a right half-plane. Second, ε(s,Π×τ)=∏_vε(s,Π_v×τ_v,ψ_v) is unchanged when ψ is replaced by ψ_b with b∈F×: the local factors change by ω_(Π_v)(b)^k ω_(τ_v)(b)^N |b|_v^(Nk(s−1/2)) (the character-change theorem below at finite places, the explicit canonical archimedean factors of AutomorphicLFunctionsAndLocalFactors AL.1 at infinity), and these scalars multiply to 1 by the product formula and the triviality of ω_Π and ω_τ on F×. This specialized converse theorem is a new proof input here; neither AutomorphicLFunctionsAndLocalFactors AL.4 right convergence nor strong multiplicity one supplies automorphy.
+Let N≥2, let S be a nonempty finite set of finite places, η a unitary Hecke character, and Π=⊗′Π_v an irreducible admissible representation of GL_N(A_F) whose central character is trivial on F× and whose standard Euler product converges absolutely sufficiently far right. Suppose for every τ=ητ′, where τ′ is unitary cuspidal on GL_k for 1≤k≤N−1 and unramified at S, both completed L(s,Π×τ) and L(s,Π∨×τ∨) are entire, bounded on finite vertical strips and satisfy the standard completed functional equation. Then an irreducible automorphic Π′ exists with Π′_v≅Π_v at every v∉S, including infinity. At a place where Π_v is not generic its local factors are the canonical factors of EndoscopicTransferAndUnitaryTraceComparison §10.29, which are those of the standard module whose Langlands quotient is Π_v (CKPSS01 §2, p.9; CKPSS01 line 174). Part of this target are the two facts that make the hypotheses meaningful (CPS94 Lemmas 2.1–2.3, pp.161–165; CPS94 lines 186, 272–283 and 298–311). First, if ∏_vL(s,Π_v) converges absolutely for Re(s)>σ₀, every Satake parameter α of an unramified Π_v satisfies |α|≤q_v^σ₀, so for τ as above the product ∏_vL(s,Π_v×τ_v) converges absolutely for Re(s)>σ₀+3/2 by the Jacquet–Shalika bound |β|<q_v^(1/2) for the Satake parameters of τ_v; after a norm twist making ω_Π unitary, |α⁻¹|≤q_v^((N−1)σ₀), so ∏_vL(s,Π_v∨×τ_v∨) also converges absolutely in a right half-plane. Second, ε(s,Π×τ)=∏_vε(s,Π_v×τ_v,ψ_v) is unchanged when ψ is replaced by ψ_b with b∈F×: the local factors change by ω_(Π_v)(b)^k ω_(τ_v)(b)^N |b|_v^(Nk(s−1/2)) (the character-change theorem below at finite places, the explicit canonical archimedean factors of AutomorphicLFunctionsAndLocalFactors AL.1 at infinity), and these scalars multiply to 1 by the product formula and the triviality of ω_Π and ω_τ on F×. This specialized converse theorem is a new proof input here; neither AutomorphicLFunctionsAndLocalFactors §AL.4.1.2 on right convergence nor strong multiplicity one supplies automorphy.
 
 
 Assume all displayed hypotheses; complete archimedean factors; irreducible admissible restricted tensor product and central-character descent. (CFK, §2, Theorem 2.1, pp.8–9; CFK line 320; CKPSS01, §2, Converse Theorem and proof, pp.8–10; CKPSS01 line 141.)
@@ -1693,7 +1693,7 @@ A proof can proceed as follows, after CKPSS01 §2: replace each nongeneric Π_v 
 
 The conclusion permits an automorphic, noncuspidal output and prescribes no equality at a place of S. The proof must treat every rank 1,…,N−1 in the fixed family and all archimedean factors; the generic and reduced-rank converse theorems supplied by §§AL.3.9.5 and AL.3.9.6 do not imply this statement by a change of labels.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.1.3.1 (Tate character-change normalization); AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 (canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.6.1, AL.3.6.2, AL.3.9.2, AL.3.9.5, AL.3.9.6 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors, with the character-change theorem proved here).
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.1.3.1 (Tate character-change normalization); AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 (canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.6.1, AL.3.6.2, AL.3.9.2, AL.3.9.5, AL.3.9.6 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors §AL.4.1.2 (right Euler convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors, with the character-change theorem proved here).
 
 ### 10.4 weak transfer of nongeneric cusp forms
 
@@ -1703,7 +1703,7 @@ Assume split characteristic-zero number-field groups; cuspidal π, unitary after
 
 A proof can proceed as follows: Construct the restricted-tensor candidate and verify its central character on F× and right Euler convergence. Choose the local components of η (finite order, conductor beyond the stability thresholds of §6.10 at every bad place, and η_v₀²χ_(π_v₀) ramified, which holds once the conductor m of η_v₀ is large because η_v₀² then has conductor m for odd residue characteristic and at least m−v(2)−1 in general), then extend them to a finite-image idele-class character by GL2AutomorphicRepresentationsAndTransfer R16.1.8. Identify completed candidate factors with doubling factors, prove all converse hypotheses uniformly in the prescribed τ′ family, and apply §10.3.
 
-*Needs:* §0.4 (archimedean transfer); §10.1; §10.3; §9.4; §9.5; §6.10; §6.8; AutomorphicLFunctionsAndLocalFactors Representation prerequisites (GLₙ isobaric sums); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); GL2AutomorphicRepresentationsAndTransfer R16.1.8 (finite Hecke characters with prescribed local components); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence).
+*Needs:* §0.4 (archimedean transfer); §10.1; §10.3; §9.4; §9.5; §6.10; §6.8; AutomorphicLFunctionsAndLocalFactors Representation prerequisites (GLₙ isobaric sums); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); GL2AutomorphicRepresentationsAndTransfer R16.1.8 (finite Hecke characters with prescribed local components); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence).
 
 ### 10.5 every weak transfer is coarse at every place
 
@@ -1771,7 +1771,7 @@ Sp₂ transfers to GL₃ and SO₃ to GL₂. In degree two, the GL₂ trivial re
 
 ### Dependencies
 
-This layer follows Layer 0, Layer 6, Layer 9. The direct supplier inputs are SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); GL2AutomorphicRepresentationsAndTransfer R16.1.8 (finite Hecke characters with prescribed local components); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.7.2, AL.3.9.2 (Rankin–Selberg factors); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicLFunctionsAndLocalFactors Layer AL.4 (Satake Euler factors and convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients); AutomorphicSpectralTheory Layer 4 (residual spectrum and cuspidal support); AutomorphicLFunctionsAndLocalFactors Representation prerequisites (GLₙ isobaric sums); EndoscopicTransferAndUnitaryTraceComparison §10.30 (identification with the classical correspondence); EndoscopicTransferAndUnitaryTraceComparison §§10.23 and 10.26 (segment-to-monodromy adapter and trace-defined Weil–Deligne parameter); EndoscopicTransferAndUnitaryTraceComparison §10.27 (highly ramified stability of pair factors); EndoscopicTransferAndUnitaryTraceComparison §10.28 (supercuspidal pair-factor compatibility); EndoscopicTransferAndUnitaryTraceComparison §6.1 (irreducibility of unitary parabolic induction for GL_n); SmoothRepresentationsOfLocalGroupsPartII §3.7 (Rodier's heredity of genericity); SmoothRepresentationsOfLocalGroups §SR.3.1 (*cuspidal-support*); SmoothRepresentationsOfLocalGroups §SR.5.1 (*mirabolic-derivatives*, *schwartz-submodule*); SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations*); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors).
+This layer follows Layer 0, Layer 6, Layer 9. The direct supplier inputs are SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); GL2AutomorphicRepresentationsAndTransfer R16.1.8 (finite Hecke characters with prescribed local components); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.7.2, AL.3.9.2 (Rankin–Selberg factors); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients); AutomorphicSpectralTheory Layer 4 (residual spectrum and cuspidal support); AutomorphicLFunctionsAndLocalFactors Representation prerequisites (GLₙ isobaric sums); EndoscopicTransferAndUnitaryTraceComparison §10.30 (identification with the classical correspondence); EndoscopicTransferAndUnitaryTraceComparison §§10.23 and 10.26 (segment-to-monodromy adapter and trace-defined Weil–Deligne parameter); EndoscopicTransferAndUnitaryTraceComparison §10.27 (highly ramified stability of pair factors); EndoscopicTransferAndUnitaryTraceComparison §10.28 (supercuspidal pair-factor compatibility); EndoscopicTransferAndUnitaryTraceComparison §6.1 (irreducibility of unitary parabolic induction for GL_n); SmoothRepresentationsOfLocalGroupsPartII §3.7 (Rodier's heredity of genericity); SmoothRepresentationsOfLocalGroups §SR.3.1 (*cuspidal-support*); SmoothRepresentationsOfLocalGroups §SR.5.1 (*mirabolic-derivatives*, *schwartz-submodule*); SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations*); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors).
 
 ## Downstream consumers
 
@@ -1835,7 +1835,7 @@ Consume R16.1.8, finite Hecke characters with prescribed full local components: 
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Use AnalyticNumberTheoryPartII §5.3g for Schwartz–Bruhat spaces, Fourier inversion and Schwartz convolution; §§AL.1.1.1, AL.1.2.1, AL.1.3.1 and AL.1.3.2 for Tate factors and character and conductor conventions; §§AL.2.1.2–AL.2.1.4 and §AL.3.3.8 for Godement–Jacquet integrals and the Jacquet–Shalika Satake bound; AL.3 generic GL pair factors, their finite/archimedean continuation, global poles, boundary nonvanishing, functional equations, isobaric strong multiplicity one and the vertical-strip bounds of its Hecke and Rankin–Selberg data, which §9.5 uses for the GL₁×GL_k functions of the split-torus branch; AL.4 Satake factors (the unramified Euler factor det(1−T r(t))⁻¹) and right Euler convergence. Consume Representation prerequisites, GLₙ isobaric sums, for the isobaric constructor. The generic GL converse theorems in AL.3 have their stated testing families; §10.3 proves the fixed-ramified-character variant, together with the right convergence of the formal twisted products it needs, from the AL.4 unramified factor and the AL.2 Jacquet–Shalika bound.
+Use AnalyticNumberTheoryPartII §5.3g for Schwartz–Bruhat spaces, Fourier inversion and Schwartz convolution; §§AL.1.1.1, AL.1.2.1, AL.1.3.1 and AL.1.3.2 for Tate factors and character and conductor conventions; §§AL.2.1.2–AL.2.1.4 and §AL.3.3.8 for Godement–Jacquet integrals and the Jacquet–Shalika Satake bound; AL.3 generic GL pair factors, their finite/archimedean continuation, global poles, boundary nonvanishing, functional equations, isobaric strong multiplicity one and the vertical-strip bounds of its Hecke and Rankin–Selberg data, which §9.5 uses for the GL₁×GL_k functions of the split-torus branch; §§AL.4.1.1 and AL.4.1.2 for the unramified Euler factor det(1−T r(t))⁻¹ and right Euler convergence. Consume Representation prerequisites, GLₙ isobaric sums, for the isobaric constructor. The generic GL converse theorems in AL.3 have their stated testing families; §10.3 proves the fixed-ramified-character variant, together with the right convergence of the formal twisted products it needs, from the unramified factor (§AL.4.1.1) and the Jacquet–Shalika bound (§AL.3.3.8).
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 

@@ -4677,7 +4677,7 @@ Properties (b) and (d) follow from (e). Conjugating `𝔴` by an element of the 
 - For `n = 1`, `U(V) = E¹` for both forms `V = ⟨1⟩` and `⟨δ⟩`; a character `χ` of `E¹` has the conjugate-orthogonal parameter `z ↦ χ(z/c(z))` of `E^×`, trivial on `F^×`, `S_φ = ℤ/2`, and the two values of `η` select the two forms, each with one representation.
 - For `U(2)` and `M_φ = μ₁ ⊕ μ₂` with distinct conjugate-symplectic `μ_i`, `S_φ = (ℤ/2)²`, `z_φ = a₁ + a₂`, and the four characters give two representations on each form; with `μ₁ = μ₂`, `S_φ = ℤ/2` and `z_φ = 2a₁ = 0`, so both characters lie on the quasi-split form, which carries two members, and the other form carries none. For `M_φ` irreducible of dimension `2`, `S_φ = ℤ/2` and `z_φ = a₁`, so the packet has one member on each form; weighting `a₁` by `dim M_φ = 2` instead of the multiplicity `1` would put both on the quasi-split form.
 
-*Needs:* §§11.0d, 11.2 and 11.3 for the local classification and the packets with inner-twist pairings; §4.12 for the Whittaker-normalized transfer; §2.5 for the Whittaker-normalized factors and the inner-twist term `Δ_III1`; §10 for general linear groups; AutomorphicLFunctionsAndLocalFactors AL.4 for Weil–Deligne operations.
+*Needs:* §§11.0d, 11.2 and 11.3 for the local classification and the packets with inner-twist pairings; §4.12 for the Whittaker-normalized transfer; §2.5 for the Whittaker-normalized factors and the inner-twist term `Δ_III1`; §10 for general linear groups; AutomorphicLFunctionsAndLocalFactors §AL.4.2.5 for conjugate-dual parameters.
 
 ### 11.6 Generic global classification of unitary groups over every quadratic extension
 
@@ -4715,7 +4715,7 @@ At a split quadratic algebra a relevant bounded packet is a singleton on the act
 
 ### Dependencies
 
-AutomorphicLFunctionsAndLocalFactors §§AL.3.1.2, AL.3.2.3, AL.3.6.1, AL.3.7.1, AL.3.8.1; §1.8; §2.7; §4.10; §10.30; §10.31; `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); §6.25; §6.18. §§11.5, 11.6 and 11.15 also use §2.5, §§4.12–4.16 and §10, `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.4 (Weil–Deligne operations and the signed Asai factors of AL.4.2.5) and `TauCetiRoadmap.AutomorphicSpectralTheory` §2.27 (Plancherel formula).
+AutomorphicLFunctionsAndLocalFactors §§AL.3.1.2, AL.3.2.3, AL.3.6.1, AL.3.7.1, AL.3.8.1; §1.8; §2.7; §4.10; §10.30; §10.31; `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); §6.25; §6.18. §§11.5, 11.6 and 11.15 also use §2.5, §§4.12–4.16 and §10, `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` §AL.4.2.5 (conjugate-dual parameters and signed Asai factors) and `TauCetiRoadmap.AutomorphicSpectralTheory` §2.27 (Plancherel formula).
 
 ## Layer 12: local towers and their cohomology
 

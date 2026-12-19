@@ -2589,7 +2589,7 @@ Work under the following hypotheses. Distinct constituents with the stated pole 
 
 For a good prime p, weight `k+2`, nebentypus `ε` and chosen nonzero refinement `α` with `β=ε(p)p^(k+1)/α`, define `E_p(χ,j)=(1−χ(p)p^j/α)(1−χ^(−1)(p)ε(p)p^(k−j)/α)`. Use the integer exponent `k−j` for every natural k,j; interpolation uses `0≤j≤k`. A ramified p-power character is extended by `χ(p)=χ^(−1)(p)=0`, so `E_p=1`. The conductor-normalized prefactor `α^(−ν)` for `condχ=p^ν` is separate.
 
-Work under the following hypotheses. Use the complex character/period/Gauss dictionary stated in AL.5; the two-factor expression uses the good-prime newform, whereas the p-level eigenform has the first factor only.
+Work under the following hypotheses. Use the complex character/period/Gauss dictionary of §AL.5.2.1; the two-factor expression uses the good-prime newform, whereas the p-level eigenform has the first factor only.
 
 Require the following API.
 

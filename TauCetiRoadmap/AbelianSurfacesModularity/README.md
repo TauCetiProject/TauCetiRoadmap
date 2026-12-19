@@ -55,7 +55,7 @@ The comparison and construction API consists of the following facts.
 
 If A has a witness with r = 1 on GL₄, every witness has the same normalized isobaric sum ⊞_i (π_i ⊗ |det|^((1−n_i)/2)); the multiset of its cuspidal constituents, including twists, is unique by isobaric strong multiplicity one, so no witness with r ≥ 2 exists. E_1 × E_2 for elliptic curves E_i/Q is modular, with π_i the weight-two forms of E_i. (BCGP25 Definition 1.8.25 and Remark 1.8.26, §1.8.24, p. 16.)
 
-*Needs:* Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety`; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; FaltingsFinitenessAndIsogenyTheorems R28.4; AbelianSchemesAndArithmeticModuli A5.7; EllipticCurveModularity R29.6; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2, Strong multiplicity one for isobaric sums; AutomorphicLFunctionsAndLocalFactors AL.4, Exterior-power factors after an established transfer; AutomorphicLFunctionsAndLocalFactors AL.4; EndoscopicTransferAndUnitaryTraceComparison §11.0h; ModularityAndLanglandsExtensions §1.11.
+*Needs:* Tau Ceti `TauCeti.AlgebraicGeometry.AbelianVariety`; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; FaltingsFinitenessAndIsogenyTheorems R28.4; AbelianSchemesAndArithmeticModuli A5.7; EllipticCurveModularity R29.6; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2, Strong multiplicity one for isobaric sums; AutomorphicLFunctionsAndLocalFactors §AL.4.2.3, Exterior-power factors after an established transfer; AutomorphicLFunctionsAndLocalFactors §AL.4.2.1; EndoscopicTransferAndUnitaryTraceComparison §11.0h; ModularityAndLanglandsExtensions §1.11.
 
 ### 0.2 p-distinguished ordinary abelian surfaces
 
@@ -1192,7 +1192,7 @@ Consume §8.3 for finite-field Tate full faithfulness and isogeny classification
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Consume AL.2 Global Godement–Jacquet theory, §AL.3.7.2 Strong multiplicity one for isobaric sums, and AL.4 Weil–Deligne normalization and factor operations and Exterior-power factors after an established transfer. Equality outside a finite set determines isobaric cuspidal support but does not supply factors at the omitted places. The completed function in §0.3 uses its stated Γ-factor convention.
+Consume AL.2 Global Godement–Jacquet theory, §AL.3.7.2 Strong multiplicity one for isobaric sums, and §§AL.4.2.1 and AL.4.2.3 for local normalization and exterior-power factors after an established transfer. Equality outside a finite set determines isobaric cuspidal support but does not supply factors at the omitted places. The completed function in §0.3 uses its stated Γ-factor convention.
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 

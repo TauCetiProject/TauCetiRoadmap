@@ -398,7 +398,7 @@ For `π` attached to a non-CM elliptic curve over `ℚ`, `Sym³π` is cuspidal o
 
 ([NT I], Introduction, 'Context', p. 1; [KS02], Introduction, Thm. A, p. 838 `(= Thm. 5.1)` (Ann. of Math. 155; arXiv:math/0409607v1); Introduction, Thm. B, PDF pp.2–3 (printed pp.838–839).)
 
-*Needs:* [GL2AutomorphicRepresentationsAndTransfer §R17.4.13](../GL2AutomorphicRepresentationsAndTransfer/README.md); [§1.6]; AutomorphicLFunctionsAndLocalFactors Layer AL.4.
+*Needs:* [GL2AutomorphicRepresentationsAndTransfer §R17.4.13](../GL2AutomorphicRepresentationsAndTransfer/README.md); [§1.6]; AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2.
 
 ### 1.14 Kim: the symmetric fourth power `GL₂ → GL₅`
 
@@ -416,7 +416,7 @@ For `π` attached to a non-CM elliptic curve over `ℚ`, `Sym⁴π` is cuspidal 
 
 ([Kim03], Introduction, Thm. B, PDF p.2 (printed p.140); §7.1 p.167 and Thm. 7.3.1 p.168.)
 
-*Needs:* [§1.13]; EndoscopicTransferAndUnitaryTraceComparison §§11.0f and 11.0h (exterior-square transfer); AutomorphicLFunctionsAndLocalFactors Layer AL.4.
+*Needs:* [§1.13]; EndoscopicTransferAndUnitaryTraceComparison §§11.0f and 11.0h (exterior-square transfer); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2.
 
 ### 1.15 Symmetric powers of `GL₂` of rank at most five (`SP_n` for `n ≤ 5`)
 
@@ -1387,7 +1387,7 @@ Route: Belt5.2/6.2’s exterior integral/local nonzero choices (2.2),entire in o
 
 ([Shahidi 1997](#reference-shahidi-1997), Thm. 1.1 p.312, even-rank proof §2 pp.313–317, odd-rank reduction §3 pp.317–320 and the completed functional equation Thm. 4.1 p.321; [Belt](#reference-belt-square), Thm. 2.2 p.5, proofs pp.30–32 and 36–37; Thm. 5.2 and proof pp.41–42, Thm. 6.2 p.45; [BCGP], proof of Lemma 8.3.2, p.247.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.4, unramified L-group factors, and AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.3.1, Rankin–Selberg continuation/poles; SR, normalized induction; AutomorphicSpectralTheory §2.1, meromorphic local intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AutomorphicLFunctionsAndLocalFactors Layer AL.4 supplies its unramified Euler factors.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 (unramified L-group factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.3.1, Rankin–Selberg continuation/poles; SR, normalized induction; AutomorphicSpectralTheory §2.1, meromorphic local intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 supplies its unramified Euler factors.
 
 ### 3.4 Symplectic and orthogonal type of a self-dual cuspidal representation
 
@@ -1622,7 +1622,7 @@ This is the descent input of BCGP Lemma 8.3.2, p.247.
 
 ([BCGP], Proof of Lemma 8.3.2, §8.3, p. 247.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.4; §§3.3 and 3.9.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2; §§3.3 and 3.9.
 
 ### 3.16 Inner forms of unitary groups beyond generic parameters (Kaletha–Mínguez–Shin–White)
 
@@ -2565,7 +2565,7 @@ BCG Remark 2.5’s `Sp₁₀₄` application needs a separate local unramifiedne
 
 ([CKPSS04], Thm. 1.1, §1, p. 169 (Publ. Math. IHÉS 99); Thm. 7.1, §7.1, p. 195 (Publ. Math. IHÉS 99); [BCG25](#reference-bcg-2025), Remark 2.5, §2, p. 8; journal p. 515; Thm. 7.2, PDF p.34 (printed p.196).)
 
-*Needs:* For forward transfer, [§1.6], [§3.4]’s pole/type theory and AL.4. The image/converse characterization additionally needs [§5.4](#54-automorphic-descent-of-ginzburgrallissoudry-with-jiangsoudrys-irreducibility).
+*Needs:* For forward transfer, [§1.6], [§3.4]’s pole/type theory and AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2 for the unramified standard factor and its parameter operations. The image/converse characterization additionally needs [§5.4](#54-automorphic-descent-of-ginzburgrallissoudry-with-jiangsoudrys-irreducibility).
 
 ### 5.2 Langlands' principle of functoriality (frontier statement)
 
@@ -2978,7 +2978,7 @@ Godement–Jacquet: cuspidal `GL_n`, `n≥2`, has entire `L^S`, standard functio
 
 For unitary cuspidal `π` on `GL_n` and `π′` on `GL_{n′}`, `L^S(π×π′∨,s)` is meromorphic, holomorphic/nonzero at 1 except for a simple pole when `n=n′`,`π≅π′`. Norm twists shift that pole (Jacquet–Shalika/Shahidi 1981). Also import cuspidal/isobaric strong multiplicity one and cuspidal `GL_n` boundary nonvanishing on `Re s=1`. These supply irreducibility, type, lift uniqueness and Sato–Tate.
 
-#### From AutomorphicLFunctionsAndLocalFactors, Layer AL.4
+#### From AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2
 
 Use its unramified L-group factors and convergence domain. Analytic continuation, functional equations, poles and boundary nonvanishing require the separate [§3.3] below. They are not consequences of the factor definition.
 

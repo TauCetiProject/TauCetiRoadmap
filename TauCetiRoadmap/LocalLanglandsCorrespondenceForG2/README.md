@@ -1266,7 +1266,7 @@ The Kret–Shin GSpin-valued Galois representations, Shin's automorphic Plancher
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-- Layer AL.3: the local Rankin–Selberg factors and functional equation, the induced-factor product, the global functional equation (AL.3.6.2), the pole criterion, boundary nonvanishing, strong multiplicity one and its isobaric form, and the Jacquet–Shalika bound (AL.3.3.8: the unitary-normalized Satake roots α of an irreducible unitary generic unramified representation of GL_n(F) satisfy `q^(−1/2) < |α| < q^(1/2)`, hence so do those of a unitary cuspidal representation at its unramified places). AL.1.4 and AL.R.2: the archimedean factors of GL_n(ℝ) and GL_n(ℂ) through their Weil-group parameters. Layer AL.4: the unramified L-group factor and functorial operations on unramified factors.
+- Layer AL.3: the local Rankin–Selberg factors and functional equation, the induced-factor product, the global functional equation (AL.3.6.2), the pole criterion, boundary nonvanishing, strong multiplicity one and its isobaric form, and the Jacquet–Shalika bound (AL.3.3.8: the unitary-normalized Satake roots α of an irreducible unitary generic unramified representation of GL_n(F) satisfy `q^(−1/2) < |α| < q^(1/2)`, hence so do those of a unitary cuspidal representation at its unramified places). AL.1.4 and AL.R.2: the archimedean factors of GL_n(ℝ) and GL_n(ℂ) through their Weil-group parameters. §§AL.4.1.1 and AL.4.2.2: the unramified L-group factor and functorial operations on unramified factors.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactorsPartII
 

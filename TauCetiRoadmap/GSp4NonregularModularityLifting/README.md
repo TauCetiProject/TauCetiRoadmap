@@ -370,7 +370,7 @@ General type means the transfer to GL₄ is cuspidal, hence locally generic, so 
 
 An unramified-trace identity alone cannot certify this target. The adjoint input is local (holomorphy at s=1 of a local adjoint L-factor), not a global analytic statement.
 
-*Needs:* §2.5; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicLFunctionsAndLocalFactors AL.4; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract); ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.5(vii).
+*Needs:* §2.5; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicLFunctionsAndLocalFactors §AL.4.2.1; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract); ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.5(vii).
 
 ### 2.7 Dual-spin overconvergent interpolation
 
@@ -432,7 +432,7 @@ In scalar weight two, a geometric-spin representation with Hodge–Tate multiset
 
 ### Dependencies
 
-ArithmeticGaloisRepresentations §7.6; AutomorphicBundles Layer 5; AutomorphicBundlesPartII Layers 1–3; AutomorphicBundles Layer 11; ShimuraData §§5.9–5.10, 5.18; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicGaloisRepresentationsPartII AG2.6; AutomorphicLFunctionsAndLocalFactors AL.4; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract); Layer 0; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; HodgeTateAndCanonicalSubgroups §§0.2–0.5; AutomorphicBundles Layer 10; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.5(vii); PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; SmoothRepresentationsOfLocalGroups SR.3.4; AutomorphicGaloisRepresentations §0.4. The subsection *Needs* lines give the statement and route inputs separately. Section 2.9 also uses ModularityAndLanglandsExtensions §3.5 for the semisimplified parameters of principal-series constituents.
+ArithmeticGaloisRepresentations §7.6; AutomorphicBundles Layer 5; AutomorphicBundlesPartII Layers 1–3; AutomorphicBundles Layer 11; ShimuraData §§5.9–5.10, 5.18; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicGaloisRepresentationsPartII AG2.6; AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.1; SmoothRepresentationsOfLocalGroups SR.4.5 (the pure-monodromy uniqueness contract); Layer 0; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; HodgeTateAndCanonicalSubgroups §§0.2–0.5; AutomorphicBundles Layer 10; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.5(vii); PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; SmoothRepresentationsOfLocalGroups SR.2.1–SR.2.3; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; SmoothRepresentationsOfLocalGroups SR.3.4; AutomorphicGaloisRepresentations §0.4. The subsection *Needs* lines give the statement and route inputs separately. Section 2.9 also uses ModularityAndLanglandsExtensions §3.5 for the semisimplified parameters of principal-series constituents.
 
 ## Layer 3: Finite-level Hasse transfer and regular Galois systems
 
@@ -1074,7 +1074,7 @@ Use the classifying O-valued point of Rmin and transport it through R=T. Pass fr
 
 Ordinary plus numerical Hodge–Tate weights is not a replacement for the required crystalline hypothesis.
 
-*Needs:* §8.3; §2.4; AutomorphicLFunctionsAndLocalFactors AL.4.
+*Needs:* §8.3; §2.4; AutomorphicLFunctionsAndLocalFactors §AL.4.2.1.
 
 ### Examples
 
@@ -1082,7 +1082,7 @@ For p=7,a=4 the Hodge–Tate list is 0,0,3,3 and the multiplier ε⁻³ has geom
 
 ### Dependencies
 
-ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; AutomorphicLFunctionsAndLocalFactors AL.4; DeformationAndDerivedPatchingAlgebra §§5.1, 5.5, 7.6–7.10; DeformationAndDerivedPatchingAlgebra §§5.5–5.8; Layer 0; Layer 1; Layer 2; Layer 5; Layer 6; Layer 7; GlobalGaloisDeformations G7 (the CG Selmer-presentation contract); GlobalGaloisDeformations R04.5–R04.6 (the CG Selmer-presentation contract); AbelianSchemesAndArithmeticModuli A3.12. The subsection *Needs* lines give the statement and route inputs separately.
+ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; AutomorphicLFunctionsAndLocalFactors §AL.4.2.1; DeformationAndDerivedPatchingAlgebra §§5.1, 5.5, 7.6–7.10; DeformationAndDerivedPatchingAlgebra §§5.5–5.8; Layer 0; Layer 1; Layer 2; Layer 5; Layer 6; Layer 7; GlobalGaloisDeformations G7 (the CG Selmer-presentation contract); GlobalGaloisDeformations R04.5–R04.6 (the CG Selmer-presentation contract); AbelianSchemesAndArithmeticModuli A3.12. The subsection *Needs* lines give the statement and route inputs separately.
 
 ## Layer 9: Ordinary p-adic lifting in families
 
@@ -1537,7 +1537,7 @@ AG2.P; AG2.5; AG2.6, “GSp₄ construction and normalization”, “GSp₄ crys
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Layer AL.4, local correspondence and local factors. Use the Weil–Deligne/Satake dictionary and the adjoint local L-factor normalization.
+Use §AL.4.2.1 for transport of supplied local parameter comparisons. The local adjoint-factor holomorphy input is specified separately in §2.6.
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 

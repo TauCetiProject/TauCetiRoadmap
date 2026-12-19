@@ -167,7 +167,7 @@ For `K = Q(√−7)`, `p = 5`, `l = 23`: `X_23` has characters of exact order `2
 
 ### Dependencies
 
-Mathlib; Tau Ceti `HeckeCharacter`, the ray-class carriers and `ringClassField`; GlobalNumberFields Layers 1, 9–11; ClassFieldTheory Layer 13; Chebotarev Layer 10; ArithmeticDirichletSeries Layer 3; AnalyticNumberTheoryPartI §2.3a; AL.5; ComplexMultiplicationAndExplicitReciprocity §§1.2, 4.3.
+Mathlib; Tau Ceti `HeckeCharacter`, the ray-class carriers and `ringClassField`; GlobalNumberFields Layers 1, 9–11; ClassFieldTheory Layer 13; Chebotarev Layer 10; ArithmeticDirichletSeries Layer 3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §AL.5.1.1; ComplexMultiplicationAndExplicitReciprocity §§1.2, 4.3.
 
 ## Layer 1: Root numbers and forced central zeros
 
@@ -238,7 +238,7 @@ For `K = Q(√−7)`, `p = 5`, `φ` canonical: `W(φ) = +1` (§1.1); for `ν ∈
 
 ### Dependencies
 
-Layer 0; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AL.1, AL.5; ArithmeticGaloisRepresentations §2.7; LocalFieldsRamification Layers 2–3.
+Layer 0; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.4, AL.1.3.5, AL.5.1.1 and AL.5.3.2; ArithmeticGaloisRepresentations §2.7; LocalFieldsRamification Layers 2–3.
 
 ## Layer 2: Elliptic units and Kato's reciprocity law for CM characters
 
@@ -416,7 +416,7 @@ For `K = Q(√−7)`, `p = 5`, `f` the canonical conductor, `b = (α)` with `α 
 
 ### Dependencies
 
-Layers 0–1; KatoEulerSystems §0.0; LocalExplicitReciprocity §LER.2.2; EllipticCurves Layers 1–2; ComplexMultiplicationAndExplicitReciprocity §§1.2, 2.2, 3.2, 4.1; ClassFieldTheory Layer 13; SelmerIwasawaCohomology §§0.8–0.11, 3.1–3.2, 3.6, 3.7; PadicHodgeRegulators §§1.4, 1.7, 1.11; NeronModelsAndSemistableAbelianVarieties §5.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.8, R07.1.9, R07.1.12–R07.1.14; LubinTateFormalModulesAndQuasiCanonicalLifts §§2.1–2.2; AL.5.
+Layers 0–1; KatoEulerSystems §0.0; LocalExplicitReciprocity §LER.2.2; EllipticCurves Layers 1–2; ComplexMultiplicationAndExplicitReciprocity §§1.2, 2.2, 3.2, 4.1; ClassFieldTheory Layer 13; SelmerIwasawaCohomology §§0.8–0.11, 3.1–3.2, 3.6, 3.7; PadicHodgeRegulators §§1.4, 1.7, 1.11; NeronModelsAndSemistableAbelianVarieties §5.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.8, R07.1.9, R07.1.12–R07.1.14; LubinTateFormalModulesAndQuasiCanonicalLifts §§2.1–2.2; AutomorphicLFunctionsAndLocalFactors §AL.5.1.1.
 
 ## Layer 3: Torsion towers and the CM Lubin–Tate comparison
 
@@ -737,7 +737,7 @@ For `K = Q(√−7)`, `p = 5`, `l = 23`: `D^{1/4} = 7^{1/4}` has `v_5 = 0`; for 
 
 ### Dependencies
 
-Layers 0, 1, 2, 3 and 4; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AL.1, AL.5; LocalFieldsRamification Layers 2–3; GlobalNumberFields Layer 10.
+Layers 0, 1, 2, 3 and 4; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.5 and AL.5.1.1; LocalFieldsRamification Layers 2–3; GlobalNumberFields Layer 10.
 
 ## Layer 6: Nonvanishing of central values
 
@@ -813,7 +813,7 @@ Worked parity table for `K = Q(√−7)`, `p = 5`, canonical `φ`, `ν ∈ X_{23
 
 ### Dependencies
 
-Layers 0 and 1; DiophantineApproximationAndTranscendence §§2.3, 2.9; ArithmeticDirichletSeries Layer 5 and Layer 6, 6.1 Abel summation; AnalyticNumberTheoryPartI §2.3a; AL.1, AL.5; ModularSymbolsPadicLFunctions §§1.2, 4.3; GL2AutomorphicRepresentationsAndTransfer R17.4.16; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 13.
+Layers 0 and 1; DiophantineApproximationAndTranscendence §§2.3, 2.9; ArithmeticDirichletSeries Layer 5 and Layer 6, 6.1 Abel summation; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.5, AL.5.1.1 and AL.5.3.2; ModularSymbolsPadicLFunctions §§1.2, 4.3; GL2AutomorphicRepresentationsAndTransfer R17.4.16; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 13.
 
 ## Downstream consumers
 
