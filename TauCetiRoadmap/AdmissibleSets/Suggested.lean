@@ -44,6 +44,7 @@ Definitions:
 * `SymbolCoding.withConstants`: the retagged coding of `L[[ℕ]]`; `AllConstants`,
   `exhaustiveCoding`: a coding that uses every element of `A` (§4.2);
 * `IsLogicalAxiom`, `Derives T n φ`: the external infinitary Hilbert calculus (§4.3);
+  `DerivesFin T n φ`: its finitary subcalculus (§4.4);
 * `InternalDerives κ A S n x`: the internal calculus on codes in `A`, with infinitary rules indexed
   by sets `u ∈ A` (§4.5);
 * `IsSigmaOnSet`: `Σ₁` subsets of a set (§5.1);
@@ -732,6 +733,31 @@ theorem Derives.entails {T : L.Theoryω} {φ : L.Sentenceω} (h : Derives T 0 φ
 /-- §4.4: **Karp's completeness theorem** for countable theories (Barwise §III.4). -/
 theorem derives_of_entails {T : L.Theoryω} (hT : T.Countable) {φ : L.Sentenceω}
     (h : T.Entails φ) : Derives T 0 φ := by
+  sorry
+
+/-- §4.4: the **finitary subcalculus**: `Derives` without the `⋀` and `⋁` rules. -/
+inductive DerivesFin (T : L.Theoryω) : (n : ℕ) → L.BoundedFormulaω Empty n → Prop
+  | ax {σ : L.Sentenceω} (h : σ ∈ T) (n : ℕ) : DerivesFin T n (σ.castLE (Nat.zero_le n))
+  | logical {n : ℕ} {φ : L.BoundedFormulaω Empty n} (h : IsLogicalAxiom n φ) : DerivesFin T n φ
+  | mp {n : ℕ} {φ ψ : L.BoundedFormulaω Empty n} :
+      DerivesFin T n (φ.imp ψ) → DerivesFin T n φ → DerivesFin T n ψ
+  | all_intro {n : ℕ} (χ : L.BoundedFormulaω Empty n) (φ : L.BoundedFormulaω Empty (n + 1)) :
+      DerivesFin T (n + 1) ((χ.castLE (Nat.le_succ n)).imp φ) → DerivesFin T n (χ.imp φ.all)
+
+/-- §4.4: every finitary derivation is a derivation of the infinitary calculus. -/
+theorem DerivesFin.derives {T : L.Theoryω} {n : ℕ} {φ : L.BoundedFormulaω Empty n}
+    (h : DerivesFin T n φ) : Derives T n φ := by
+  induction h with
+  | ax h n => exact .ax h n
+  | logical h => exact .logical h
+  | mp _ _ ih₁ ih₂ => exact .mp ih₁ ih₂
+  | all_intro χ φ _ ih => exact .all_intro χ φ ih
+
+/-- §4.4: **Gödel's completeness theorem** as the first-order case of Karp's: for a countable
+first-order theory, first-order consequences have finitary derivations. -/
+theorem derivesFin_of_entails_toOmega {T : L.Theory} (hT : T.Countable) {φ : L.Sentence}
+    (h : Theoryω.Entails (BoundedFormula.toOmega '' T) φ.toOmega) :
+    DerivesFin (BoundedFormula.toOmega '' T) 0 φ.toOmega := by
   sorry
 
 /-- §4.5: the **internal** calculus on codes, relative to an admissible set `A` and a set `S` of

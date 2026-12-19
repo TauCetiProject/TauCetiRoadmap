@@ -662,15 +662,26 @@ level `1`. Generalize the new variable and
 discharge the vacuous quantifier by the vacuous-quantifier axiom of §4.3. Then apply
 `FirstOrder.Language.ConsistencyProperty.model_existence` and restrict the model to `L`.
 
+Define the **finitary subcalculus** `DerivesFin T n φ`: the rules of §4.3 without `⋀`
+introduction, `⋀` elimination, `⋁` introduction and `⋁` elimination. Prove that it is a
+subcalculus (`DerivesFin.derives`) and **Gödel's completeness theorem** as the first-order case of
+Karp's: for a countable first-order theory `T` and a first-order sentence `φ`, both read in
+`L_{ω₁ω}` by `FirstOrder.Language.BoundedFormula.toOmega`, if the image of `T` entails the image
+of `φ`, then `DerivesFin` derives the image of `φ` from the image of `T`. Route: run the
+consistency property above with finitary derivability, on sets of images of first-order sentences
+of `L[[ℕ]]`; their `⋀` and `⋁` clauses never apply. Conservativity sends each rule to the same
+rule, so it sends finitary derivations to finitary ones.
+
 *Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
 `FirstOrder.Language.ConsistencyProperty.model_existence`,
-`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`, `FirstOrder.Language.LHom.onTheoryω`;
-§4.3.
+`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`, `FirstOrder.Language.LHom.onTheoryω`,
+`FirstOrder.Language.BoundedFormula.toOmega`; §4.3.
 
 **Checks.**
 
-- For first-order `T` and `φ` the derivation uses no infinitary rule, and the theorem is Gödel's
-  completeness theorem.
+- Images of first-order formulas contain no `⋀` and no `⋁`: Mathlib's `⊓`, `⊔` and `∃` are
+  abbreviations through `→`, `⊥` and `∀` (`φ ⊓ ψ = ¬(φ → ¬ψ)`, `∃ x, φ = ¬∀ x, ¬φ`), and `toOmega`
+  preserves these constructors. So `DerivesFin` is the calculus that the first-order case needs.
 - Conservativity cannot send distinct Henkin constants to distinct fresh slots: a `⋀`
   introduction may have premises mentioning infinitely many constants `c₀, c₁, …`, and a level has
   only finitely many slots. One variable for all of them suffices, since the conclusion and the
