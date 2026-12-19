@@ -1027,7 +1027,7 @@ Skinner §2.4.2 pp. 253–255, footnote 9.)
 
 *Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.2;
-AutomorphicGaloisRepresentationsPartII AG2.P, finite-coefficient period API;
+AutomorphicGaloisRepresentationsPartII §AG2.P.2 (finite-coefficient period API);
 RigidAnalyticGeometry Layers 1 and 6.
 
 ### 0.5 Wach modules of crystalline lattices
@@ -1400,7 +1400,7 @@ of R07.3.9 as well as the niveau-`f` case.)
 *Needs:* LocalGaloisDeformationRings §1.6;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.9,
 R07.3.12–R07.3.17; ArithmeticGaloisRepresentations §2.3;
-AutomorphicGaloisRepresentationsPartII AG2.P, finite-coefficient periods.
+AutomorphicGaloisRepresentationsPartII §AG2.P.2 (finite-coefficient crystalline periods).
 
 ### 1.6 Integral newform structures
 
