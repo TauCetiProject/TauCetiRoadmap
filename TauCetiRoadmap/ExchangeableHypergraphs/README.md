@@ -405,9 +405,10 @@ records it at that subset. The same three equalities then show that the left sid
 - For Austin's red-pair hypergraph, the triples on the even vertices are conditionally
   independent given the enrichment. They are even conditionally deterministic: the pair entry at
   `{a, b}` is constantly `1` exactly when `{a, b}` is red, almost surely.
-- Mutual independence is the content. For a fair bit `B` copied on all top sets, conditional
-  independence fails for the variant conditioning only on the colours of the lower levels on the
-  even vertices.
+- Mutual independence is the content. Let a fair bit `B` be copied on all top sets, with
+  trivial lower colours. Conditional independence fails for the variant conditioning only on the
+  colours of the lower levels on the even vertices. If the lower levels also carried `B`, they
+  would determine it and the variant would hold.
 
 ### 2.4 Rank reduction
 
@@ -441,9 +442,11 @@ It follows from the joint law, `assemble_enrich` and `map_evenRestrict`.
 
 **Checks.**
 
-- **The enrichment must stay in the conclusion.** Let every top set carry the same fair bit `B`.
+- **The enrichment must stay in the conclusion.** Let every top set carry the same fair bit `B`,
+  with trivial lower colours.
   - The kernel returning `1 - B`, read off the reservoir, reproduces the law of the array, so
-    it satisfies the sampled form.
+    it satisfies the sampled form. The lower colours must be trivial: if grade zero also carried
+    `B`, the assembled array would pair `B` with `1 - B` and the sampled form would fail too.
   - It fails the joint law, which pairs `B` with `B`.
 - For the i.i.d. uniform array, the joint law is the product of the law of the enrichment and the
   i.i.d. uniform law.
