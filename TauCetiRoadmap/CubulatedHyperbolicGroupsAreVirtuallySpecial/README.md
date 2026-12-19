@@ -85,14 +85,15 @@ stabilisers, and Layer 14 the applications to Coxeter groups and to hyperbolic 3
   `G' ⊴˙ G` of CubicalHierarchiesAndCombination (Conventions; AGM, Notation 2.9).
 - **Special.** Special and compact special cube complexes and virtually compact special groups are
   those of PolyhedralAndCubicalComplexesDictionary §§9.3–9.4. AGM's and Agol's "virtually special
-  group" is "virtually compact special" here. The Lean statements use the stand-in
-  `IsVirtuallyConvexInRAAG` of RightAngledArtinGroupsAndSpecialCubeComplexes, equivalent by
-  its §4.4. A finite-index subgroup or finite-index overgroup of a virtually compact special group
-  is virtually compact special. A quasiconvex subgroup `H` of a hyperbolic virtually compact special
-  group `G` is virtually compact special: with `G₀ = π₁X₀ ≤˙ G`, `X₀` compact special, `H ∩ G₀`
-  acts freely and cocompactly on a convex subcomplex `Ỹ` of `X̃₀` (CATZeroCubeComplexes §9.4), and
-  `Ỹ/(H ∩ G₀) → X₀` is a local isometry, so special by the pullback item of
-  RightAngledArtinGroupsAndSpecialCubeComplexes §4.1.
+  group" is "virtually compact special" here. The Lean statements use the equivalent form
+  `IsVirtuallyConvexInRAAG` of RightAngledArtinGroupsAndSpecialCubeComplexes (a finite-index
+  subgroup is isomorphic to a convex subgroup of a right-angled Artin group on a finite graph),
+  equivalent by its §4.4. A finite-index subgroup or finite-index overgroup of a virtually compact
+  special group is virtually compact special. A quasiconvex subgroup `H` of a hyperbolic
+  virtually compact special group `G` is virtually compact special: with `G₀ = π₁X₀ ≤˙ G`, `X₀`
+  compact special, `H ∩ G₀` acts freely and cocompactly on a convex subcomplex `Ỹ` of `X̃₀`
+  (CATZeroCubeComplexes §9.4), and `Ỹ/(H ∩ G₀) → X₀` is a local isometry, so special by the
+  pullback item of RightAngledArtinGroupsAndSpecialCubeComplexes §4.1.
 - **Cube complexes.** Cube complexes, links, combinatorial maps, local isometries (Agol's *locally
   convex* maps, Agol, Definition 2.3), coverings, nonpositive curvature (NPC) and CAT(0) cube
   complexes are those of PolyhedralAndCubicalComplexesDictionary §§4.1–7.2; hyperplanes, carriers,
@@ -321,8 +322,13 @@ accidental `Z̈`-loops.
 **Checks.**
 
 - A quasiconvex subgroup acting on a convex subcomplex that is not superconvex: the cyclic group of
-  a closed geodesic in a flat strip `[0, 1] × ℝ` inside a hyperbolic cube complex; the hull of the
-  whole strip is superconvex.
+  a closed geodesic in a flat strip `[0, 1] × ℝ` inside a hyperbolic cube complex. The hull of the
+  union of all the geodesics parallel to it (of bounded width, since `X̃` is hyperbolic) is
+  superconvex: a bi-infinite geodesic in a bounded neighbourhood of it stays within bounded distance
+  of the axis, so is parallel to the axis by the flat strip theorem. The hull of a strip lying in a
+  wider one is not: for `X` the product of the rose on `a, b` with a segment of two edges,
+  `X̃ = T × [0, 2]`, and the hull `L × [0, 1]` of the strip on the axis `L` of `a` misses the
+  geodesic `L × {2}`, at distance `1` from it.
 
 ### Examples
 
@@ -753,8 +759,8 @@ RightAngledArtinGroupsAndSpecialCubeComplexes §4.6.
 
 **Checks.**
 
-- `ℤ² = ℤ ∗_ℤ` is in Wise's class and not hyperbolic; the theorem says nothing about it, though
-  `ℤ²` is compact special (the torus).
+- `ℤ² = ℤ ∗_ℤ` is in weak QVH (CubicalHierarchiesAndCombination §6.4) and not hyperbolic; the
+  theorem says nothing about it, though `ℤ²` is compact special (the torus).
 - Free products of virtually compact special hyperbolic groups are virtually compact special
   (trivial edge group).
 
@@ -1079,9 +1085,11 @@ ResidualFinitenessAndSubgroupSeparability §1.2.
 **Checks.**
 
 - `Y = ∅`: the identity cover works.
-- Acylindricity is needed: for a closed hyperbolic surface `X` and two parallel disjoint curves
-  `Y`, the annulus between them is essential and not homotopic into `Y`, and gluing gives an HNN
-  extension containing `ℤ²`.
+- The route needs acylindricity: for a closed hyperbolic surface `X` and two parallel disjoint
+  curves `Y`, the annulus between them is essential and not homotopic into `Y`, and gluing gives an
+  HNN extension containing `ℤ²`, so `G′` is not hyperbolic. The conclusion still holds there: the
+  two curves are freely homotopic, so act on `Z_j` with the same translation length, and in every
+  finite regular cover the components over both have the same group in `H_j`.
 
 ### 11.2 Partly cut walls
 
@@ -1255,12 +1263,13 @@ fibre over each of its endpoints. For a hyperplane `W`, a convex subcomplex of t
 over vertices `w ∈ W`, are uniformly quasiconvex, and along a combinatorial geodesic `w_1, …, w_n`
 of `W` they satisfy the hypotheses of GM18, Theorem A.3 with `m = 1` and `c = 2`, as `Ψ` is
 `1`-Lipschitz and `Ψ(Y(w))` lies within `1` of `w`. GM18's proof of Theorem 3.26 takes `m = 2` and
-`c = 1`, which fail, as `Y(w_i)` and `Y(w_{i+2})` can share a point; Theorem A.3 holds for all `m`
-and `c`. The union of the `Y(w)` is then quasiconvex; so `Ψ⁻¹(W)` is quasiconvex, and so is
-`Stab(W)`, which acts on it cocompactly. Prove GM18, Theorem A.3 (for `ε`-quasiconvex subsets
-`X_1, …, X_n` of a `δ`-hyperbolic space with `X_i ∩ X_{i+1} ≠ ∅` and `d(x, y) ≥ m(|i − j| − c)` for
-`x ∈ X_i`, `y ∈ X_j`, the union is quasiconvex with a constant depending only on `δ`, `ε`, `m` and
-`c`) by GM18's Appendix A.
+`c = 1`, which hold for their graph, whose edges map to vertices or onto half-edges of the
+subdivision (GM18, §3, after Convention 3.10); for the graph here they fail, as `Y(w_i)` and
+`Y(w_{i+2})` can share a point. Theorem A.3 holds for all `m` and `c`. The union of the `Y(w)` is
+then quasiconvex; so `Ψ⁻¹(W)` is quasiconvex, and so is `Stab(W)`, which acts on it cocompactly.
+Prove GM18, Theorem A.3 (for `ε`-quasiconvex subsets `X_1, …, X_n` of a `δ`-hyperbolic space with
+`X_i ∩ X_{i+1} ≠ ∅` and `d(x, y) ≥ m(|i − j| − c)` for `x ∈ X_i`, `y ∈ X_j`, the union is
+quasiconvex with a constant depending only on `δ`, `ε`, `m` and `c`) by GM18's Appendix A.
 
 *Needs:* GromovHyperbolicGroups §§1.2, 1.3, 2.3, 8.1, 8.2; CATZeroCubeComplexes §§5.3, 5.5, 7.1.
 
@@ -1486,9 +1495,10 @@ Layer 3.
   consumes 14.1 (quasiconvex subgroup separability, virtual compact specialness, linearity,
   largeness and virtual RFRS of cocompact Kleinian groups, torsion allowed) for the virtual
   specialness of cusped hyperbolic 3-manifold groups by the route of Groves and Manning
-  (*Quasiconvexity and Dehn filling*, Theorem A).
-- VirtualFibering consumes the virtual RFRS conclusion of 12.2 and 14.1 for Agol's fibering
-  criterion.
+  (*Quasiconvexity and Dehn filling*, Theorem A), for which it also consumes 4.1 (Hruska's
+  Theorem 10.5 for fully relatively quasiconvex subgroups). It combines the virtual RFRS conclusion
+  of 14.1 with VirtualFibering §§5.4 and 6.1 for the virtual fibering of closed hyperbolic
+  3-manifolds.
 - Wise's theorems on one-relator groups with torsion and on small cancellation groups consume
   6.5 and 12.1 once their cubulations are built.
 
@@ -1500,6 +1510,16 @@ special quotient theorem, Wise's quasiconvex hierarchy theorem, Agol's Theorem A
 Theorem 1.1 with its Lemma 4.1, Theorem 5.2, boundary patterns, gluing equations and Theorem 3.1,
 Groves–Manning's Theorems A (direction (2) ⇒ (1)), D and F, Bergeron–Wise's Theorem 5.3, and the
 corollaries for cocompact Kleinian groups and hyperbolic Coxeter groups.
+
+Also owned here, because no supplier states them, though their subjects are a supplier's: Hruska's
+Theorem 10.5 for finitely generated fully relatively quasiconvex subgroups (4.1; the subject of
+RelativelyHyperbolicGroupsAndDehnFilling Layer 6); the height of a finite family of quasiconvex
+subgroups and the peripheral structure it induces (13.2, GM18, Proposition 3.29 and Lemma 6.4; the
+subjects of GromovHyperbolicGroups Layer 9 and RelativelyHyperbolicGroupsAndDehnFilling Layer 6);
+the family forms of Agol's Lemma A.30 and Theorems A.31 and A.40 (13.3; the subjects of
+RelativelyHyperbolicGroupsAndDehnFilling Layers 7 and 10); and the quasiconvexity of the centraliser
+of an element of finite order in a hyperbolic group (14.2; the subject of GromovHyperbolicGroups
+Layer 6).
 
 Not owned here:
 
@@ -1547,7 +1567,7 @@ Coxeter groups are virtually special by RightAngledArtinGroupsAndSpecialCubeComp
 
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
-- `IsHyperbolicWith` (§3.1), imported; hyperbolic groups (§4.1).
+- `IsHyperbolicWith` (§3.1, copied); hyperbolic groups (§4.1).
 
 ### From TauCetiRoadmap.GromovHyperbolicGroups
 
@@ -1616,7 +1636,7 @@ Coxeter groups are virtually special by RightAngledArtinGroupsAndSpecialCubeComp
 
 ### From TauCetiRoadmap.ResidualFinitenessAndSubgroupSeparability
 
-- `profiniteTopology`, `IsSeparable`, `Subgroup.IsSeparable` (copied).
+- `profiniteTopology`, `IsSeparable` (copied).
 - ResidualFinitenessAndSubgroupSeparability §§1.2, 10.2 (Scott's criterion).
 - ResidualFinitenessAndSubgroupSeparability §3.3 (`exists_torsionFree_of_fg_PSL₂ℂ`).
 
@@ -1666,8 +1686,8 @@ Coxeter groups are virtually special by RightAngledArtinGroupsAndSpecialCubeComp
 - [GM18] D. Groves, J. F. Manning, *Hyperbolic groups acting improperly*, Geom. Topol. 27 (2023);
   arXiv:1808.02325. Theorems A, D, F, Remark 1.1, Lemma 3.25, Theorem 3.26, Definition 3.28,
   Proposition 3.29, Definition 6.2, Lemma 6.4, Theorem 6.9, Theorem A.3, §3.5.
-- D. Groves, J. F. Manning, *Specializing cubulated relatively hyperbolic groups*, J. Topol. 15
-  (2022).
+- [GM21] D. Groves, J. F. Manning, *Quasiconvexity and Dehn filling*, Amer. J. Math. 143 (2021),
+  95–124; arXiv:1708.07968. Theorem A.
 - [BH] M. R. Bridson, A. Haefliger, *Metric spaces of non-positive curvature*, Springer, 1999.
   Propositions II.6.2, III.Γ.3.9.
 - [Hru10] G. C. Hruska, *Relative hyperbolicity and relative quasiconvexity for countable groups*,

@@ -4,7 +4,6 @@ import TauCeti.GroupTheory.TrivialIntersection
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Kleinian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Kleinian.Covolume
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
 
 /-!
 # Cubulated hyperbolic groups are virtually special: target signatures
@@ -14,22 +13,18 @@ states some of its headline theorems against the pinned Mathlib and Tau Ceti, ea
 together with the definitions they need; every definition has a real body. It is not an
 exhaustive checklist of the README's targets.
 
-Vocabulary owned elsewhere:
+Vocabulary owned elsewhere is not imported: the definitions used here are copied into marked
+sections whose docstrings name the owner. They come from CoarseGeometryOfGroupsDictionary for
+`IsHyperbolicWith`; RightAngledArtinGroups for right-angled Artin groups;
+PolyhedralAndCubicalComplexesDictionary and CATZeroCubeComplexes for cube complexes and cubical
+actions;
+ResidualFinitenessAndSubgroupSeparability for separability; GromovHyperbolicGroups for hyperbolic
+groups and undistorted subgroups; RightAngledArtinGroupsAndSpecialCubeComplexes for
+`IsVirtuallyConvexInRAAG`, largeness and RFRS; RelativelyHyperbolicGroupsAndDehnFilling for
+fillings; and CubicalHierarchiesAndCombination for splittings, hierarchies and the class QVH.
 
-* CoarseGeometryOfGroupsDictionary (on main) is imported, for `IsHyperbolicWith`.
-* The following roadmaps are open pull requests and are not imported; the definitions used here
-  are copied verbatim into marked sections whose docstrings name the owner and the pull request:
-  RightAngledArtinGroups (#6806), PolyhedralAndCubicalComplexesDictionary (#6414) and
-  CATZeroCubeComplexes (#7208) for cube complexes and cubical actions,
-  ResidualFinitenessAndSubgroupSeparability (#7164) for separability, GromovHyperbolicGroups
-  (#7168) for hyperbolic groups and undistorted subgroups,
-  RightAngledArtinGroupsAndSpecialCubeComplexes (#7239) for `IsVirtuallyConvexInRAAG`, largeness
-  and RFRS, RelativelyHyperbolicGroupsAndDehnFilling (#7204) for fillings, and
-  CubicalHierarchiesAndCombination (#7241) for splittings, hierarchies and the class QVH. One body
-  is changed, as its docstring says: the namespace of `IsSeparable` in `Subgroup.IsSeparable`.
-
-Virtually compact special groups are stated through the stand-in `IsVirtuallyConvexInRAAG` of
-RightAngledArtinGroupsAndSpecialCubeComplexes (equivalent by its §4.4). In a hyperbolic group the
+Virtually compact special groups are stated through the equivalent form `IsVirtuallyConvexInRAAG`
+of RightAngledArtinGroupsAndSpecialCubeComplexes (equivalent by its §4.4). In a hyperbolic group the
 quasiconvex subgroups are the undistorted ones (GromovHyperbolicGroups §8.1), so quasiconvexity is
 stated as `IsUndistorted`. For a hyperbolic group, a finite family of subgroups makes it
 relatively hyperbolic exactly when the family is an almost malnormal family of quasiconvex
@@ -55,12 +50,10 @@ universe u v
 
 namespace TauCetiRoadmap.CubulatedHyperbolicGroupsAreVirtuallySpecial
 
-open TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
-
 /-! ## Copied from RightAngledArtinGroups
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroups (TauCetiRoadmap PR #6806), §1.1, and are owned there. -/
+RightAngledArtinGroups, §1.1, and are owned there. -/
 
 section RightAngledArtinGroups
 
@@ -84,8 +77,8 @@ end RightAngledArtinGroups
 /-! ## Copied from PolyhedralAndCubicalComplexesDictionary and CATZeroCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-CATZeroCubeComplexes (TauCetiRoadmap PR #7208). Those up to `IsCAT0` are owned by
-PolyhedralAndCubicalComplexesDictionary (TauCetiRoadmap PR #6414), §§4.1, 5.2, 6.3, 7.1 and 7.2,
+CATZeroCubeComplexes. Those up to `IsCAT0` are owned by
+PolyhedralAndCubicalComplexesDictionary, §§4.1, 5.2, 6.3, 7.1 and 7.2,
 and the cubical actions, `interval` and `IsConvexSet` by CATZeroCubeComplexes (its Conventions
 and §1.1). The section references in their docstrings are to the owners' READMEs. -/
 
@@ -260,8 +253,7 @@ end CubeComplexes
 /-! ## Copied from ResidualFinitenessAndSubgroupSeparability
 
 The definitions in this section are copied from the `Suggested.lean` of
-ResidualFinitenessAndSubgroupSeparability (TauCetiRoadmap PR #7164), §§1.1 and 1.2, and are
-owned there. -/
+ResidualFinitenessAndSubgroupSeparability, §§1.1 and 1.2, and are owned there. -/
 
 section ResidualFinitenessAndSubgroupSeparability
 
@@ -278,21 +270,23 @@ def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
 closed in the profinite topology. -/
 def IsSeparable (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability 1.2 (copied, with the namespace of `IsSeparable` in
-the body changed to this file's): a subgroup is separable when its carrier is. -/
-def _root_.Subgroup.IsSeparable (H : Subgroup G) : Prop :=
-  TauCetiRoadmap.CubulatedHyperbolicGroupsAreVirtuallySpecial.IsSeparable (H : Set G)
-
 end ResidualFinitenessAndSubgroupSeparability
 
 /-! ## Copied from GromovHyperbolicGroups
 
-The definitions in this section are copied verbatim from the `Suggested.lean` of
-GromovHyperbolicGroups (TauCetiRoadmap PR #7168), and are owned there (§§1.5, 9.1 and its
-Conventions). The body of `IsHyperbolicWithGenerators` names the Dictionary's `IsHyperbolicWith`,
-which is imported. -/
+The definitions in this section are copied verbatim from the section of the same name in the
+`Suggested.lean` of CubicalHierarchiesAndCombination, which copies them from GromovHyperbolicGroups.
+`IsHyperbolicWith` is owned by CoarseGeometryOfGroupsDictionary (§3.1) and the others by
+GromovHyperbolicGroups (§§1.5, 9.1 and its Conventions). GromovHyperbolicGroups states the body of
+`IsHyperbolicWithGenerators` on its type synonym `WordMetric P` of `G`, which carries the same word
+metric `P.normedGroup` that the body here puts on `G`. -/
 
 section GromovHyperbolicGroups
+
+/-- CoarseGeometryOfGroupsDictionary §3.1 (copied): Gromov's inequality with constant `δ`, with
+Mathlib's Gromov product, base point first. The name follows mathlib4#43723. -/
+def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
+  ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
 
 /-- GromovHyperbolicGroups Conventions: the word metric hyperbolicity of a generating family, the
 body of `Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
@@ -322,8 +316,8 @@ end GromovHyperbolicGroups
 /-! ## Copied from RightAngledArtinGroupsAndSpecialCubeComplexes
 
 The definitions in this section are copied from the `Suggested.lean` of
-RightAngledArtinGroupsAndSpecialCubeComplexes (TauCetiRoadmap PR #7239), its Conventions and
-§§1.1, 1.4, 4.4 and 8.3, and are owned there. All are verbatim. -/
+RightAngledArtinGroupsAndSpecialCubeComplexes, its Conventions and §§1.1, 1.4, 4.4 and 8.3, and
+are owned there. All are verbatim. -/
 
 section RightAngledArtinGroupsAndSpecialCubeComplexes
 
@@ -381,8 +375,7 @@ end RightAngledArtinGroupsAndSpecialCubeComplexes
 /-! ## Copied from RelativelyHyperbolicGroupsAndDehnFilling
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-RelativelyHyperbolicGroupsAndDehnFilling (TauCetiRoadmap PR #7204), §1.3, and are owned
-there. -/
+RelativelyHyperbolicGroupsAndDehnFilling, §1.3, and are owned there. -/
 
 section RelativelyHyperbolicGroupsAndDehnFilling
 
@@ -404,8 +397,8 @@ end RelativelyHyperbolicGroupsAndDehnFilling
 /-! ## Copied from CubicalHierarchiesAndCombination
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
-CubicalHierarchiesAndCombination (TauCetiRoadmap PR #7241), §§2.1–2.3, 4.1 and 6.4, and are owned
-there. The section references in their docstrings are to that README. -/
+CubicalHierarchiesAndCombination, §§2.1–2.3, 4.1 and 6.4, and are owned there. The section
+references in their docstrings are to that README. -/
 
 section CubicalHierarchiesAndCombination
 
@@ -479,13 +472,14 @@ def IsQuasiconvex {H : Subgroup G} (𝓗 : Hierarchy G H) : Prop :=
 end Hierarchy
 
 variable (G) in
-/-- README 6.4: the class QVH (Agol 2013, Definition 2.6; AGM, Definition 10.1), relative to an
-ambient group: the smallest family of hyperbolic subgroups of `G` that contains the trivial group,
-contains `H` whenever `H` is hyperbolic and splits as a finite graph of groups with vertex groups
-in the family and edge groups undistorted in `H`, and contains every hyperbolic subgroup
-containing a member of the family with finite index. Every derivation of membership stays among
-subgroups, so `IsQVH G ⊤` is membership of `G` in Agol's class. Wise's class (`IsWiseQVH`) drops
-the hyperbolicity requirements; the two agree on hyperbolic groups (`isQVH_iff_isWiseQVH`). -/
+/-- README 6.4: the class QVH (Agol 2013, Definition 2.6; AGM, Definition 10.1, both citing Wise,
+Definition 11.5), relative to an ambient group: the smallest family of hyperbolic subgroups of `G`
+that contains the trivial group, contains `H` whenever `H` is hyperbolic and splits as a finite
+graph of groups with vertex groups in the family and edge groups undistorted in `H`, and contains
+every hyperbolic subgroup containing a member of the family with finite index. Every derivation of
+membership stays among subgroups, so `IsQVH G ⊤` is membership of `G` in QVH. The weak class
+(`IsWeakQVH`) drops the hyperbolicity requirements; the two agree on hyperbolic groups
+(`isQVH_iff_isWeakQVH`). -/
 inductive IsQVH : Subgroup G → Prop
   /-- The trivial group. -/
   | bot : IsQVH ⊥
@@ -517,9 +511,9 @@ theorem exists_msqt [IsHyperbolicGroup G] (hG : IsVirtuallyConvexInRAAG G) (P : 
     ∃ Pdot : ι → Subgroup G,
       (∀ i, Pdot i ≤ P i ∧ ((Pdot i).subgroupOf (P i)).Normal ∧
         ((Pdot i).subgroupOf (P i)).FiniteIndex) ∧
-      ∀ N : ι → Subgroup G, ∀ hN : IsFillingKernels P N, (∀ i, N i ≤ Pdot i) →
-        (∀ i, letI := (hN i).2
-          IsHyperbolicGroup (↥(P i) ⧸ (N i).subgroupOf (P i)) ∧
+      ∀ N : ι → Subgroup G, ∀ [∀ i, ((N i).subgroupOf (P i)).Normal], IsFillingKernels P N →
+        (∀ i, N i ≤ Pdot i) →
+        (∀ i, IsHyperbolicGroup (↥(P i) ⧸ (N i).subgroupOf (P i)) ∧
             IsVirtuallyConvexInRAAG (↥(P i) ⧸ (N i).subgroupOf (P i))) →
         IsHyperbolicGroup (G ⧸ fillingKernel N) ∧
           IsVirtuallyConvexInRAAG (G ⧸ fillingKernel N) := sorry
@@ -656,7 +650,7 @@ theorem linear_and_qcerf_and_large_of_isProperCubicalAction [IsHyperbolicGroup G
     (X : CubeComplex.{v}) (hX : X.IsCAT0) (ρ : G →* Equiv.Perm X.Space) (hρ : X.IsCubicalAction ρ)
     (hp : X.IsProperCubicalAction ρ) (hc : X.IsCocompactCubicalAction ρ) :
     (∃ (n : ℕ) (σ : G →* Matrix.GeneralLinearGroup (Fin n) ℤ), Function.Injective σ) ∧
-      (∀ H : Subgroup G, IsUndistorted H → H.IsSeparable) ∧
+      (∀ H : Subgroup G, IsUndistorted H → IsSeparable (H : Set G)) ∧
       (¬ Group.IsVirtuallyCyclic G → IsLarge G) ∧ IsVirtuallyRFRS G := sorry
 
 /-- README 12.2: for a hyperbolic group, being virtually compact special is equivalent to acting
@@ -711,7 +705,8 @@ theorem cocompact_kleinian_isVirtuallyConvexInRAAG (Γ : Subgroup PSL(2, ℂ))
     (hΓ : Γ.IsCofiniteKleinian) (hpar : ∀ g ∈ Γ, ¬ ProjectiveSpecialLinearGroup.IsParabolic g) :
     IsHyperbolicGroup Γ ∧ IsVirtuallyConvexInRAAG Γ ∧
       (∃ (n : ℕ) (σ : Γ →* Matrix.GeneralLinearGroup (Fin n) ℤ), Function.Injective σ) ∧
-      IsLarge Γ ∧ IsVirtuallyRFRS Γ ∧ ∀ H : Subgroup Γ, IsUndistorted H → H.IsSeparable := sorry
+      IsLarge Γ ∧ IsVirtuallyRFRS Γ ∧ ∀ H : Subgroup Γ, IsUndistorted H → IsSeparable (H : Set Γ) :=
+      sorry
 
 /-- README 14.2: a hyperbolic Coxeter group with finitely many generators is virtually compact
 special. -/
