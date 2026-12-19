@@ -615,7 +615,11 @@ For an exchangeable law `ρ` on `KSet k → α`, prove that the following are eq
 **Checks.**
 
 - At `k = 2` the equivalences agree with Tau Ceti's `jointlyDissociated_iff_ergodicSMul` and
-  `jointlyDissociated_iff_mem_extremePoints` through §3.3.
+  `jointlyDissociated_iff_mem_extremePoints` through §3.3. The comparison extends a law on
+  `KSet 2 → α` to arrays on `ℕ × ℕ` by its symmetric off-diagonal and a fixed diagonal value.
+  The diagonal cannot be left to the coding: `jointArray` of the symmetric coding
+  `1{x = y and t < 1/2}` vanishes off the diagonal almost surely, but puts the same fair bit on
+  every diagonal entry, so disjoint blocks share that bit.
 
 ### Dependencies
 
