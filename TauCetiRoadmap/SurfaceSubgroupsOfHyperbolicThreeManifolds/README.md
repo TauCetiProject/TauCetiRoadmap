@@ -1903,9 +1903,9 @@ Prove (proved here):
   hyperbolicity and relative quasiconvexity for countable groups*, Corollary 1.6, (1) ⇒ (3)); route:
   Hruska's, through his Corollary 1.3 (geometrically finite is relatively quasiconvex relative to
   the cusp groups, in the sense of RelativelyHyperbolicGroupsAndDehnFilling §6.1) and Theorem 10.5
-  (a relatively quasiconvex subgroup whose intersections with the conjugates of the peripheral
-  subgroups are undistorted in them is undistorted), the cusp groups `ℤ²` and their subgroups being
-  undistorted;
+  (RelativelyHyperbolicGroupsAndDehnFilling §6.4: a finitely generated relatively quasiconvex
+  subgroup whose intersections with the conjugates of the peripheral subgroups are undistorted in
+  them is undistorted), the cusp groups `ℤ²` and their subgroups being undistorted;
 - *strips*: let `P` be a cusp group with fixed point `∞` and `H ≤ Γ` quasi-Fuchsian with
   `H ∩ P = ⟨a⟩`, `a : z ↦ z + v_a`, `v_a ≠ 0`. Then `∞` is a bounded parabolic point of `H` of rank
   one, so `Λ(H) ∖ {∞}` lies in a strip `S_c = {z : |Im((z − z₀)/v_a)| ≤ c}`
@@ -1944,7 +1944,7 @@ hypothesis by §11.6 with two slopes at each of the finitely many cusps
 subgroups.
 
 *Needs:* §§7.3, 11.6; GeometricallyFiniteKleinianGroups §§4.4,
-5.3; RelativelyHyperbolicGroupsAndDehnFilling §§6.1, 12.3; CATZeroCubeComplexes §§8.1, 8.2.
+5.3; RelativelyHyperbolicGroupsAndDehnFilling §§6.1, 6.4, 12.3; CATZeroCubeComplexes §§8.1, 8.2.
 
 **Checks.**
 
@@ -2127,8 +2127,8 @@ orbifold Dehn fillings of GeometricConvergenceOfHyperbolicManifolds §§4.2–4.
 in TamenessAndTheCoveringTheorem §8.4, the Morse lemma in GromovHyperbolicGroups §3.2, Selberg's
 lemma in BallQuotientsAndComplexHyperbolicLattices §6.3, hyperbolic manifolds as quotients of `ℍ³`
 and Alexander's theorem in GeometricTopology §§7.1 and 8.1, the Bowditch
-boundary, relative quasiconvexity and the relative criterion
-in RelativelyHyperbolicGroupsAndDehnFilling §§3.4, 6.1 and 12.3, and the walls
+boundary, relative quasiconvexity, Hruska's distortion theorem and the relative criterion
+in RelativelyHyperbolicGroupsAndDehnFilling §§3.4, 6.1, 6.4 and 12.3, and the walls
 of CATZeroCubeComplexes §§8.1–8.2; §11.8 also uses subgroup separability of free groups and Scott's
 criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosing theorem
 (CharacteristicSubmanifoldsOfThreeManifolds §§1.4, 6.3) and Dehn's lemma (GeometricTopology §8.1).
@@ -2144,8 +2144,6 @@ criterion (ResidualFinitenessAndSubgroupSeparability §§7.2, 10.2), the enclosi
   criterion of RelativelyHyperbolicGroupsAndDehnFilling §12.3 and, for the cocompact cubulation of
   Cooper–Futer, Corollary 1.3, the surfaces of one immersed slope of §11.8 with the restrictions of
   their walls to the cusp groups.
-- PositivityOfUniversalPairings reaches the Calegari–Freedman–Walker positivity theorem through
-  Agol's theorem, and so through §7.2.
 
 ## Scope and ownership
 
@@ -2315,9 +2313,9 @@ of §§7.3 and 11.7.
 
 ### From TauCetiRoadmap.RelativelyHyperbolicGroupsAndDehnFilling
 
-Sections used: §3.4 (independence of the Bowditch boundary of the cusped
-space), §6.1 (relative quasiconvexity) and §12.3 (the relative boundary criterion, whose two
-hypotheses §§7.3 and 11.7 verify).
+Sections used: §3.4 (independence of the Bowditch boundary of the cusped space), §6.1 (relative
+quasiconvexity), §6.4 (Hruska, Theorem 10.5, for §11.7) and §12.3 (the relative boundary criterion,
+whose two hypotheses §§7.3 and 11.7 verify).
 
 ### From TauCetiRoadmap.BallQuotientsAndComplexHyperbolicLattices
 
