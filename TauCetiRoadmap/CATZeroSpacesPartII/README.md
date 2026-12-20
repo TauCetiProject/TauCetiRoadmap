@@ -1648,22 +1648,24 @@ Layer 14 uses Layers 6, 8 and 9, FreeGroupsAndLimitGroups Layer 4 and the cited 
 
 ## Downstream consumers
 
-The uses this roadmap is written for are these, each named by the subject of the roadmap that would make
-it.
-
-- A roadmap on CAT(0) cube complexes (hyperplanes, Sageev's construction) would use the link condition
-  and Gromov's flag condition for cube complexes (§9.4), the Cartan–Hadamard theorem (§6.3), local
-  isometries and locally convex subspaces (Layer 7) and the cone topology (§12.2).
+- **CATZeroCubeComplexes** uses local isometries (§7.1), the link condition and Gromov's flag
+  condition for cube complexes (§9.4), the classification of isometries and the product
+  decomposition (§§10.1, 10.2) and rays from a base point (§12.1).
+- **RelativelyHyperbolicGroupsAndDehnFilling** uses Gromov's flag condition and cube complexes
+  (§§9.3, 9.4), proper cocompact actions (§10.3) and the flat torus theorem (§11.1), for the
+  convex core property and quotients of cube complexes.
+- **CubulatedHyperbolicGroupsAreVirtuallySpecial** uses the Cartan–Hadamard theorem and its
+  consequences (§§6.3, 6.4), local isometries (§7.1), combinatorial against metric local
+  isometries of cube complexes (§9.4), hyperbolic isometries and proper cocompact actions
+  (§§10.2, 10.3), and the gluing along orbi-covers of Agol, Theorem 3.1 (§13.5).
+- **CubicalHierarchiesAndCombination** states as inputs, from Layers 2, 6, 9 and 13, the metric on
+  graphs of NPC spaces and mapping cylinders (§13.3) and trees of CAT(0) spaces (§13.4).
+- **GeometricallyFiniteKleinianGroups** uses Riemannian manifolds of sectional curvature at most
+  `κ` (§6.5).
+- **TamenessAndTheCoveringTheorem** uses CAT(κ) spaces (§3.1), the Cartan–Hadamard theorem
+  (§6.3) and Riemannian manifolds of sectional curvature at most `κ` (§6.5).
 - A roadmap on spaces of curvature bounded below would use the Alexandrov angle and the space of
   directions (§§2.1–2.2), which carry no curvature hypothesis.
-- A roadmap on cubical hierarchies and combination theorems would use the metric on graphs of NPC spaces
-  and mapping cylinders (§13.3) and trees of CAT(0) spaces (§13.4).
-- A roadmap on the virtual specialness of cubulated hyperbolic groups would use the Cartan–Hadamard
-  theorem for compact NPC spaces with hyperbolic universal cover (§6.3, and §3.5 when the curvature is
-  negative), combinatorial against metric local isometries of cube complexes (§9.4), the gluing along
-  orbi-covers of Agol, Theorem 3.1 (§13.5), and Haefliger's theorem (§14.8).
-- A roadmap on right-angled Artin groups and special cube complexes would use the locally CAT(0) metric
-  of Salvetti complexes and the CAT(0) metric of their universal covers (§9.4, Examples).
 
 ## Scope and ownership
 
