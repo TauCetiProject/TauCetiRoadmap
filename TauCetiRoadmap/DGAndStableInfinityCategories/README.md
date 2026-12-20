@@ -911,10 +911,11 @@ idempotent-complete stable ∞-categories (RefinedTraceMethods §4.9).
 
 Overlaps and consumers:
 
-- The open roadmap LocalizationOfDGCategories states the same projective model structure (its §1.1),
-  the same Tabuada model structure with `Hqe` and `Hmo` as its homotopy categories (its §1.3), and
-  Toën's description of morphisms in `Hqe` (its §1.4), which is `π₀` of the mapping spaces of §5.1
-  here. These statements are owned here (§§1.1, 1.3 and 5.1). This roadmap does not use it.
+- The open roadmap LocalizationOfDGCategories consumes the projective model structure (§1.1, with
+  the K-flatness of cofibrant complexes from §1.2), Tabuada's model structure with `Hqe` as its
+  homotopy category (§1.3), and Toën's description of morphisms in `Hqe`, which is `π₀` of the
+  mapping spaces of §5.1. It cites them in its §§1.1, 1.3 and 1.4; they are owned here. This
+  roadmap does not use it.
 - The open roadmap RealizationAndSimpleMindedCollections states dg and stable statements about
   hearts and realization functors. Its comparisons between pretriangulated dg categories and stable
   ∞-categories are instances of Layers 2, 5 and 7 here. This roadmap does not use it.
