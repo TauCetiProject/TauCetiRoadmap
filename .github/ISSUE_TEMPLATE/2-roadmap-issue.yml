@@ -462,6 +462,7 @@ body:
         - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
+        - GeometricKLRAlgebras
         - GeometricMeasureTheory
         - GeometricQuantization
         - GeometricRepresentationCategories
