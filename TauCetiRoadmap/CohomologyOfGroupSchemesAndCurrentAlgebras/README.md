@@ -1089,7 +1089,7 @@ gives `H¹(K, k)^Q ≅ H²(Q, k)` through the transgression; hence if `Q` acts t
 `H¹(K, k)` and `H²(Q, k) = 0`, then `H¹(K, k) = 0` and `K = 1` by 1.4.
 
 *Needs:* 5.1–5.3, 2.6, 3.3, 4.5, 2.5 and 1.4 (kernels of quotients); FormalConnectionsOpers
-F3.1 and F4.3; Tau Ceti `semisimpleCommHopfAlgProperty`, `SpecialLinear.coordinateHopfAlgebra`,
+§§F3.1 and F4.3; Tau Ceti `semisimpleCommHopfAlgProperty`, `SpecialLinear.coordinateHopfAlgebra`,
 `ProjectiveGeneralLinear.coordinateHopfAlgebra`.
 
 **Checks.**
