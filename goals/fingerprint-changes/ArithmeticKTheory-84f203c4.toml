@@ -1,0 +1,71 @@
+[[section]]
+key = "KTheoryFiniteLocalFields.3.0a"
+from_fp = "a899f1552f82"
+to_fp = "212993f2273b"
+fp_rule = 1
+kind = "strengthened"
+note = "the norm-residue comparison moves to the new §3.0b (proved in NormResidueIsomorphism), but §3.0a now also requires the coniveau spectral sequence and Gersten resolution of the cycle complexes, the étale cycle class map with its compatibilities, and homotopy invariance of étale cohomology"
+
+[[section]]
+key = "SchemeKTheoryOperations.6.9"
+from_fp = "f6e9da322ac1"
+to_fp = "837b5cd42bda"
+fp_rule = 1
+kind = "strengthened"
+note = "the product must now also be identified with Waldhausen's tensor pairing of vector bundles (Riou Proposition 3.2.1) on the way to Soulé's; the base is restricted to finite Krull dimension"
+
+[[roadmap]]
+roadmap = "ArithmeticKTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 63
+digest = "9fa665d2705de6bc475114a9bb91aa6a14e129622002479f7400fe5aed4078d8"
+note = "the norm-residue theorem is cited from NormResidueIsomorphism §§7.3–7.4 and KTheoryFiniteLocalFields §3.0b instead of KTheoryFiniteLocalFields §3.0a"
+
+[[roadmap]]
+roadmap = "EllipticKTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 12
+digest = "5a79fcab2f47e3b829c8705ed7fd00276d00d90af397261f4f38d6dc34a05ce9"
+note = "citations of KTheoryFiniteLocalFields §3.0a's norm-residue comparison also name §3.0b, where it now lives"
+
+[[roadmap]]
+roadmap = "K2SymbolsBrauerPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 33
+digest = "3e93e85a775fd3c0bf5603958eaecd1de96a286d3996cb36dcc6b0a278303059"
+note = "the Merkurjev–Suslin theorem is cited from SeveriBrauerVarietiesAndMerkurjevSuslin; §2.4 keeps its statement and transports Tau Ceti's brauerGroupEquivBr_brauerClass instead of a hand cocycle computation"
+
+[[roadmap]]
+roadmap = "K3BlochGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "2345e51c74084027706fe2c3d3b970275048680733bf2cf1c203fd48500c7847"
+note = "the norm-residue comparison is cited from KTheoryFiniteLocalFields §3.0b and NormResidueIsomorphism; GeneralAlgebraicKTheory §13.8c added to Needs where already used"
+
+[[roadmap]]
+roadmap = "KTheoryFiniteLocalFields"
+kind = "editorial"
+fp_rule = 1
+sections = 102
+digest = "0de7ee7abcc28e531f9093ddc3955450516d54dba66bb363f7bc805567c588fb"
+note = "consumers of the norm-residue comparison cite the new §3.0b, NormResidueIsomorphism and SeveriBrauerVarietiesAndMerkurjevSuslin instead of §3.0a; the opening names the new suppliers"
+
+[[roadmap]]
+roadmap = "LogicAndDefinabilityInNumberTheoryPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 10
+digest = "ff593ae74779a05e17dbf2678399fbc7e5bf5e571e0f457dc2d364b7eeb7f64b"
+note = "the norm-residue theorem and the reduced norm criterion are cited from NormResidueIsomorphism §7.3 and SeveriBrauerVarietiesAndMerkurjevSuslin §§1.5, 3.4"
+
+[[roadmap]]
+roadmap = "QuadraticFormInvariantsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 65
+digest = "1404446f51ff2083b32fdf3282873234f694f190328507b5c2ae92a4a7ca35a1"
+note = "the norm-residue theorem is cited from NormResidueIsomorphism §§0.5, 7.3–7.5; §3.4's route spells out the sheaf form of the field isomorphisms (Morel, Appendix A)"
