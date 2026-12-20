@@ -11,11 +11,14 @@ exhaustive.
 The carriers are Tau Ceti's: oriented PD-codes `TauCeti.OrientedPDCode` with planarity
 `TauCeti.PDCode.IsPlanar` and Reidemeister equivalence `TauCeti.OrientedPDCode.ReidemeisterEquiv`.
 The headline stated below is the agreement of the planar move relation with Reidemeister
-equivalence on planar codes (README §1.9). That every generating move preserves and reflects
-planarity is GeometricTopology §4.2's statement, realized generator by generator in Tau Ceti, and
-is not restated here.
+equivalence on planar codes (README §1.9). It is a consistency test of the definition
+`PlanarReidemeisterEquiv` and follows from Tau Ceti's planarity lemmas, which realize generator by
+generator GeometricTopology §4.2's statement that every generating move preserves and reflects
+planarity: one direction is monotonicity of `Relation.EqvGen`, the other one induction over it.
+Those lemmas are not restated here.
 
-Four headlines are not statable at the pins, and nothing is stated in their place.
+The roadmap's deep results are the four headlines below (§§2.1, 2.6, 2.7 and 3.1–3.4). They are
+not statable at the pins, and nothing is stated in their place.
 
 * Plane realizations of PD-codes and their comparison with generic smooth immersions (§2.1): the
   pins have no carrier of realized plane diagrams.
