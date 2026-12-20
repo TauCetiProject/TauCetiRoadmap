@@ -681,6 +681,12 @@ of unity, by the eigenvalue form of the lemma, and then its image in `PSL(2, ℂ
 lies in `Γ'` with translation length at most `m!·L`, and an element has finitely many roots up to
 conjugacy, its centralizer being virtually cyclic.
 
+- *One action on `ℍ³`.* KleinianGroups' action of `PSL(2, ℂ)` on `ℍ³` (KleinianGroups §§0.1–0.2)
+  equals Tau Ceti's Möbius action on `TauCeti.UpperHalfSpace ℂ`, over which
+  GeometricallyFiniteKleinianGroups and TamenessAndTheCoveringTheorem state translation length:
+  both act by isometries and extend the Möbius action on `Ĉ`, and an isometry of `ℍ³` is
+  determined by its boundary values. So `τ` of the Conventions is GeometricallyFiniteKleinianGroups
+  §1.4's `translationLength`, whichever of the two actions it is computed with.
 - For `γ` loxodromic, `τ(γ) = ℓ(γ) = 2 Re arcosh(± tr γ / 2)` (GeometricallyFiniteKleinianGroups
   §1.4), and `γ` is purely hyperbolic iff `tr² γ ∈ (4, ∞)`; then `ℓ(γ) = 2 arcosh(|tr γ|/2)`.
 - The closed geodesics of a finite-volume hyperbolic manifold `M = Q_Γ` correspond bijectively to
@@ -698,8 +704,8 @@ conjugacy, its centralizer being virtually cyclic.
   §1.1's Check), traces lie in `ℤ[ω]`, and the purely hyperbolic elements have `|tr| ≥ 3`, so every
   real length is at least `2 arcosh(3/2) = 1.9248…`.
 
-*Needs:* KleinianGroups §§1.1–1.3; GeometricTopology §§7.3, 7.3.1; GeometricallyFiniteKleinianGroups
-§§1.3–1.4; HomogeneousDynamicsOnHyperbolicManifolds §1.5;
+*Needs:* KleinianGroups §§0.1–0.2, 1.1–1.3; GeometricTopology §§7.3, 7.3.1;
+GeometricallyFiniteKleinianGroups §§1.1, 1.3–1.4; HomogeneousDynamicsOnHyperbolicManifolds §1.5;
 BallQuotientsAndComplexHyperbolicLattices §6.3.
 
 ### 5.2 The real length spectrum
@@ -968,15 +974,15 @@ GeometricTopologyPartII §§4.3–4.5; Mathlib
 ## Downstream consumers
 
 - **PositivityOfUniversalPairings** uses the real length spectrum `σ` (§5.2) and the double,
-  orthogeodesic and decomposition statements of §5.3 for Calegari–Freedman–Walker's Lemma 5.4, and the
-  geometric convergence of orbifold fillings (§§4.2–4.4) inside the hyperbolic complexity.
-- **GeometricallyFiniteKleinianGroups** cites §2.1 for the topology on `Hom(G, PSL(2, ℂ))`, §2.2 for
-  the closedness of `D(G)`, and §6.1 for the thin part of a complete manifold of any volume.
-- **TamenessAndTheCoveringTheorem** uses algebraic and geometric limits (§2.4) and geometric
-  convergence of quotients (§§3.2–3.3).
-- **HyperbolizationOfHakenManifolds** uses §§2.2–2.4 for its compactness arguments on `AH(G)`.
-- **VirtualPropertiesOfThreeManifoldGroups** uses the orbifold fillings of §4.2 for long orbifold
-  fillings of cusped manifolds.
+  orthogeodesic and decomposition statements of §5.3 for Calegari–Freedman–Walker's Lemma 5.4.
+- **TamenessAndTheCoveringTheorem** uses the thin part of a complete hyperbolic `3`-manifold and
+  its convention (§6.1).
+- **SurfaceSubgroupsOfHyperbolicThreeManifolds** uses orbifold Dehn fillings and their geometric
+  convergence (§§4.2, 4.3).
+- **HyperbolizationOfHakenManifolds** states as inputs, from Layers 1 and 2, what its compactness
+  arguments on `AH(G)` use.
+- **VirtualPropertiesOfThreeManifoldGroups** states as an input, from Layer 4, the orbifold Dehn
+  fillings of §4.2 for long orbifold fillings of cusped manifolds.
 - **GeometricTopology** states in 7.3 that fillings converge to the cusped manifold in the geometric
   topology, on which volume is continuous; §§4.3–4.4 and 6.3 prove it.
 - **KleinianGroups** defines `hyperbolicVolumes` (§5.1); §6.3 proves its structure.
@@ -1024,6 +1030,9 @@ general.
 ### From Tau Ceti
 
 - `TauCeti.UpperHalfSpace` (the carrier `ℍ³`).
+- Tau Ceti's Möbius action of `PSL(2, ℂ)` on `TauCeti.UpperHalfSpace ℂ`
+  (`TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/UpperHalfSpace/Mobius/Basic.lean`), identified
+  with KleinianGroups' action in §5.1.
 - `TauCeti.IsFiniteVolumeHyperbolic`, `TauCeti.HyperbolicMetric`, `TauCeti.riemannianVolume`.
 - `OnePoint.instMulActionPSL` (`TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`),
   the action of `PSL(2, ℂ)` on `Ĉ`, and `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`

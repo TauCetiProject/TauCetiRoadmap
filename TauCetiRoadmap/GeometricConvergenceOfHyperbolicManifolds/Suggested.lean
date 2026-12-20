@@ -72,7 +72,9 @@ end PointedGH
 GeometricallyFiniteKleinianGroups owns these declarations; they are copied verbatim from its
 `Suggested.lean` until that roadmap is in Tau Ceti. Parabolic elements are Tau Ceti's
 `Matrix.ProjectiveSpecialLinearGroup.IsParabolic` and the action on `Ĉ` is Tau Ceti's
-`OnePoint.instMulActionPSL`, as there. -/
+`OnePoint.instMulActionPSL`, as there. Here `translationLength` elaborates over KleinianGroups'
+action on `ℍ³`, there over Tau Ceti's Möbius action on `TauCeti.UpperHalfSpace ℂ`; README §5.1
+proves that the two actions agree, so the two copies are the same function. -/
 
 section GeometricallyFinite
 
