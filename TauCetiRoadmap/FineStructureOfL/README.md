@@ -36,18 +36,17 @@ The headline theorems are these.
   uniformization theorem). If every set is constructible, `□_κ` holds for every uncountable
   cardinal `κ`.
 
-ConstructibleUniverse supplies the class `L` and the levels `L_α`, and AdmissibleSets the operator
-`Def` and set theory with one predicate. TransitiveModelsAndAbsoluteness supplies the Lévy
-hierarchy, `Σ_n`-elementary maps and transitive classes. This roadmap feeds
-ZeroSharpAndTheCoveringLemma, whose proof of the covering lemma runs on the soundness of the `J_α`,
-condensation, the extension of embeddings and fine ultrapowers.
+ConstructibleUniverse supplies the operator `Def`, the levels `L_α` and the class `L`.
+TransitiveModelsAndAbsoluteness supplies the Lévy hierarchy, `Σ_n`-elementary maps and transitive
+classes. This roadmap feeds ZeroSharpAndTheCoveringLemma, whose proof of the covering lemma runs
+on the soundness of the `J_α`, condensation, the extension of embeddings and fine ultrapowers.
 
-Layer 0 builds the rudimentary functions and the hierarchies `S_α` and `J_α`. Layer 1 treats
-`J`-structures, `Σ₁` satisfaction and Skolem functions, condensation and acceptability, and
-compares `J` with `L`. Layer 2 builds projecta, standard codes and reducts, good and very good
-parameters, standard parameters, `rΣ_{n+1}` elementary maps and solidity. Layer 3 proves the
-downward and upward extension of embeddings. Layer 4 builds fine ultrapowers. Layer 5 proves that
-every `J_α` is acceptable and sound, the uniformization theorem, and `□` under `V = L`.
+Layer 0 builds the rudimentary functions, the hierarchies `S_α` and `J_α`, and set theory with one
+predicate. Layer 1 treats `J`-structures, `Σ₁` satisfaction and Skolem functions, condensation and
+acceptability, and compares `J` with `L`. Layer 2 builds projecta, standard codes and reducts, good
+and very good parameters, standard parameters, `rΣ_{n+1}` elementary maps and solidity. Layer 3
+proves the downward and upward extension of embeddings. Layer 4 builds fine ultrapowers. Layer 5
+proves that every `J_α` is acceptable and sound, the uniformization theorem, and `□` under `V = L`.
 
 ## Conventions
 
@@ -61,9 +60,9 @@ every `J_α` is acceptable and sound, the uniformization theorem, and `□` unde
 - **Pure `L`.** The theory is developed for the pure hierarchy, without a predicate in the
   construction (Schindler–Zeman's `A = ∅`), and for *`J`-structures* `⟨J_α, B⟩` with one further
   predicate `B`, which the reducts of Layer 2 need. A `J`-structure is a structure for the language
-  `set⁺` of AdmissibleSets §0.4, with membership and the predicate `B ∩ J_α`.
+  `set⁺` of §0.4, with membership and the predicate `B ∩ J_α`.
 - **Formula classes.** `Σ_n` and `Π_n` for `set⁺` formulas are those of §1.1, built over the `Δ₀`
-  formulas of `set⁺` of AdmissibleSets §0.4 as TransitiveModelsAndAbsoluteness §1.1 builds
+  formulas of `set⁺` of §0.4 as TransitiveModelsAndAbsoluteness §1.1 builds
   them over `Δ₀` formulas of set theory; the predicate counts as atomic. For a structure `M` and a
   set `X ⊆ M`, `Σ_n^M(X)` is the class of relations on `M` defined over `M` by a `Σ_n` formula
   with parameters from `X`, and `Σ_n^M = Σ_n^M(M)`.
@@ -118,7 +117,7 @@ Route for the basis theorem: induction on the generation of rudimentary function
 proof of his Lemma 1.8; Schindler–Zeman's list includes Jensen's.
 
 *Needs:* Mathlib `ZFSet.pair`, `ZFSet.prod`, `ZFSet.sUnion`; Tau Ceti
-`FirstOrder.Language.BoundedFormula.IsDeltaZero`; AdmissibleSets §0.4.
+`FirstOrder.Language.BoundedFormula.IsDeltaZero`; §0.4.
 
 **Checks.**
 
@@ -133,14 +132,14 @@ Prove:
 - `rud(U)` is a set, includes `U`, is closed under every rudimentary function, and is transitive
   when `U` is;
 - **Lemma 1.4**: for transitive `U`, `P(U) ∩ rud(U ∪ {U}) = Def(U)`, the operator of
-  AdmissibleSets §2.1 (`rud_inter_powerset_eq_definableSubsets`, with `definableSubsets` for
-  `Def`);
+  ConstructibleUniverse §0.1 (`rud_inter_powerset_eq_definableSubsets`, with `definableSubsets`
+  for `Def`);
 - **Lemma 1.5** (`Σ₀` comprehension): if `U` is transitive and closed under rudimentary functions,
   every element of `U` lies in a transitive element of `U`, and `B ∩ u ∈ U` for every `u ∈ U`, then
   for every `Δ₀` formula of `set⁺` with parameters in `U`, its predicate read as `B`, and every
   `x ∈ U` the subset of `x` it defines is in `U`.
 
-*Needs:* AdmissibleSets §§0.4, 2.1; §0.1.
+*Needs:* ConstructibleUniverse §0.1; §§0.1, 0.4.
 
 **Checks.**
 
@@ -156,7 +155,7 @@ Prove, for every ordinal `α` and every limit ordinal `λ` (Schindler–Zeman, �
 
 - every `S_α` is transitive, `S_α ⊆ S_β` for `α ≤ β`, and `S_α ∈ S_{α+1}`;
 - `J_λ` is closed under rudimentary functions, `J_λ ∩ On = λ` (`ordinalOf_jensen`, with
-  `ordinalOf` the ordinal of a set of AdmissibleSets §0.3), and `J_{λ+ω} = rud(J_λ ∪ {J_λ})`
+  `ordinalOf A` the least ordinal that is not a member of `A`), and `J_{λ+ω} = rud(J_λ ∪ {J_λ})`
   (`jensen_add_omega`); the same holds for `λ = 0` with `J_ω = V_ω`;
 - **Lemma 1.7**: `P(J_λ) ∩ J_{λ+ω} = Def(J_λ)` (`sep_subset_jensen_add_omega`);
 - **Lemma 1.8**: for every relation `B` that is `Σ₀`-definable over `J_λ` with parameters,
@@ -164,7 +163,8 @@ Prove, for every ordinal `α` and every limit ordinal `λ` (Schindler–Zeman, �
 - `|J_λ| = |λ|` for every infinite limit `λ`;
 - an amenable structure `⟨J_λ, B⟩` is closed under the functions rudimentary in `B`.
 
-*Needs:* Mathlib `Ordinal.limitRecOn`, `ZFSet.range`; AdmissibleSets §0.3; §§0.1–0.2.
+*Needs:* Mathlib `Ordinal.limitRecOn`, `Ordinal.toZFSet`, `ZFSet.range`; ConstructibleUniverse
+§0.1; §§0.1–0.2.
 
 **Checks.**
 
@@ -174,16 +174,41 @@ Prove, for every ordinal `α` and every limit ordinal `λ` (Schindler–Zeman, �
   `S_ω = V_ω` is an element of `S_{ω+1}` of rank `ω` (it is `F_1(V_ω, ∅)`) and `c + 1` iterated
   singletons of `V_ω` have rank `ω + c + 1`.
 
+### 0.4 Set theory with one predicate
+
+Define `set⁺`, the sum (`FirstOrder.Language.sum`) of Tau Ceti's `FirstOrder.Language.set` with a
+language whose only symbol is a unary relation symbol `P`, and its `Δ₀` formulas: the least class
+of formulas containing the atomic ones, `P t` among them, and closed under the propositional
+connectives and the bounded quantifiers `∀ x ∈ t` and `∃ x ∈ t`. For a set `U` and a class `B`,
+`⟨U, B⟩` is the `set⁺`-structure on `U` with membership and with `P` read as `B ∩ U`. This language
+belongs in Layer 0 of AdmissibleSets, which defines it in its §0.4 together with Kripke–Platek set
+theory in it. Prove:
+
+- if `U ⊆ W` are transitive sets, every `Δ₀` formula of `set⁺` with parameters in `U` has the same
+  truth value in `⟨U, B⟩` and in `⟨W, B⟩`;
+- a `Δ₀` formula of `FirstOrder.Language.set` maps along `FirstOrder.Language.LHom.sumInl` to a
+  `Δ₀` formula of `set⁺` that holds in `⟨U, B⟩` exactly where the original holds in `U`; and with
+  `B = ∅` a `Δ₀` formula of `set⁺` holds in `⟨U, ∅⟩` exactly where the formula of set theory
+  obtained by replacing each atomic formula `P t` by falsity holds in `U`.
+
+Route for the first: induction on `Δ₀` formulas, as in Tau Ceti's
+`FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`; for `t ∈ U`, `t ∈ B ∩ U` exactly
+when `t ∈ B ∩ W`.
+
+*Needs:* Mathlib `FirstOrder.Language.sum`, `FirstOrder.Language.LHom.sumInl`; Tau Ceti
+`FirstOrder.Language.set`, `FirstOrder.Language.BoundedFormula.IsDeltaZero`,
+`FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`.
+
 ### Dependencies
 
-Layer 0 uses AdmissibleSets §§0.3, 0.4, 2.1.
+§§0.1–0.2 use the language of §0.4, and §§0.2–0.3 use ConstructibleUniverse §0.1.
 
 ## Layer 1: `J`-structures and `Σ₁` definability
 
 ### 1.1 `J`-structures and the Lévy hierarchy for `set⁺`
 
 Define the `Σ_n` and `Π_n` formulas of `set⁺` as in TransitiveModelsAndAbsoluteness §1.1 over the
-`Δ₀` formulas of `set⁺` (AdmissibleSets §0.4), and `Σ_n`-elementary maps of
+`Δ₀` formulas of `set⁺` (§0.4), and `Σ_n`-elementary maps of
 `set⁺`-structures as in TransitiveModelsAndAbsoluteness §1.2. TransitiveModelsAndAbsoluteness
 states its results for the language `set` only; the `set⁺` versions of its §§1.1–1.2 (closure of
 the classes under bounded quantification and the propositional connectives, composition of
@@ -196,7 +221,7 @@ Define a *`J`-structure* as a pair `⟨J_α, B⟩` with `α` a limit ordinal tha
 (Definition 1.9), and `Σ_n^M(X)`. Prove that `⟨J_α, ∅⟩` is a `J`-structure, and that a
 `J`-structure `⟨J_α, B⟩` determines `α` and `B ∩ J_α`.
 
-*Needs:* TransitiveModelsAndAbsoluteness §§1.1–1.2; AdmissibleSets §0.4; §0.3.
+*Needs:* TransitiveModelsAndAbsoluteness §§1.1–1.2; §§0.3–0.4.
 
 ### 1.2 Uniform definability of the hierarchy
 
@@ -286,17 +311,17 @@ Route. By induction on `α`, `L_α ∈ J_{ω·α+ω}`: the sequence of the `L_γ
 satisfaction relation by `Σ₀` comprehension (§0.2). The upper bound uses that each element of
 `S(U)` is definable over `U ∪ {U}` from finitely many parameters.
 
-*Needs:* AdmissibleSets §2.1; ConstructibleUniverse §§0.2–0.3; §§0.2–0.3, 1.2.
+*Needs:* ConstructibleUniverse §§0.1–0.3; §§0.2–0.3, 1.2.
 
 **Checks.**
 
-- `J_ω = L_ω = V_ω` (§0.3 and AdmissibleSets §2.1), and `J_{ω^ω} = L_{ω^ω}` and
+- `J_ω = L_ω = V_ω` (§0.3 and ConstructibleUniverse §0.2), and `J_{ω^ω} = L_{ω^ω}` and
   `J_{ω₁} = L_{ω₁}`, since `ω·ω^ω = ω^ω` and `ω·ω₁ = ω₁`.
 
 ### Dependencies
 
-Layer 1 uses Layer 0, TransitiveModelsAndAbsoluteness §§0.2, 1.1–1.2, 2.1, AdmissibleSets §§0.4, 2.1
-and ConstructibleUniverse §§0.2–0.3.
+Layer 1 uses Layer 0, TransitiveModelsAndAbsoluteness §§0.2, 1.1–1.2, 2.1 and ConstructibleUniverse
+§§0.1–0.3.
 
 ## Layer 2: projecta, codes and parameters
 
@@ -643,7 +668,10 @@ under `V = L`.
 
 Condensation for the levels `L_α`, for `Σ₁`-elementary substructures of limit levels, is
 AdmissibleSets §2.4, and the class `L`, its well-order and GCH are ConstructibleUniverse; §1.6
-relates the two hierarchies.
+relates the two hierarchies. The language `set⁺` with one predicate and its `Δ₀` formulas belong
+to AdmissibleSets (its §0.4); §0.4 states them with the predicate read by a class rather than a
+set, and without Kripke–Platek set theory in that language. The ordinal of a set, which §0.3
+defines, is AdmissibleSets §0.3.
 
 Outside this roadmap:
 
@@ -660,18 +688,14 @@ Outside this roadmap:
 
 - `ZFSet`, `ZFSet.pair`, `ZFSet.prod`, `ZFSet.sUnion`, `ZFSet.range`, `ZFSet.sep`,
   `Ordinal.limitRecOn`, `Ordinal.toZFSet`, `Order.IsSuccLimit`, `IsClub`,
-  `FirstOrder.Language.BoundedFormula.encoding`.
+  `FirstOrder.Language.BoundedFormula.encoding`, `FirstOrder.Language.sum`,
+  `FirstOrder.Language.LHom.sumInl`.
 
 ### From Tau Ceti
 
 - `FirstOrder.Language.set`, `ZFSet.instStructureCoe`, `Theory.zfc`,
-  `FirstOrder.Language.BoundedFormula.IsDeltaZero`, `ZFSet.IsSurjFunc`.
-
-### From AdmissibleSets
-
-- §0.3 (the ordinal of a set, `ordinalOf`), §0.4 (the language `set⁺` with one predicate and its
-  `Δ₀` formulas), §2.1 (`Def` and the levels `L_α`, `definableSubsets` and `constructible`).
-  `Suggested.lean` restates the three definitions named, for the language `set` at universe `0`.
+  `FirstOrder.Language.BoundedFormula.IsDeltaZero`,
+  `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`, `ZFSet.IsSurjFunc`.
 
 ### From TransitiveModelsAndAbsoluteness
 
@@ -682,8 +706,9 @@ Outside this roadmap:
 
 ### From ConstructibleUniverse
 
-- §0.2 (the levels `L_α`), §0.3 (the class `L`, `constructibleUniverse`, which `Suggested.lean`
-  restates under its name).
+- §0.1 (the operator `Def`, `definableSubsets`), §0.2 (the levels `L_α`, `constructible`), §0.3
+  (the class `L`, `constructibleUniverse`). `Suggested.lean` restates the three definitions named
+  under their names.
 
 ## References
 

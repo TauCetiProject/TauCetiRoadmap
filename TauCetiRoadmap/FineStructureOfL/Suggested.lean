@@ -16,9 +16,9 @@ checklist.
 Everything is in universe `0`. The hierarchy is Schindler–Zeman's: `jensen α` is the level `S_α`
 built from their fifteen basis functions, and is `J_α` for limit `α` (README Conventions). The
 definitions used from other roadmaps (the Lévy hierarchy, `Σ_n`-elementary maps and cardinals in a
-class of TransitiveModelsAndAbsoluteness, `Def`, `L_α` and the ordinal of a set of AdmissibleSets,
-and the class `L` of ConstructibleUniverse) are restated here under their names, so that this file
-imports no other roadmap.
+class of TransitiveModelsAndAbsoluteness, and `Def`, `L_α` and the class `L` of
+ConstructibleUniverse) are restated here under their names, so that this file imports no other
+roadmap.
 
 Statements are made for the pure structures `J_α`, without a predicate. These headline theorems
 are not statable at the pins:
@@ -30,7 +30,7 @@ are not statable at the pins:
   `exists_uniform_sigma_one_uniformization`.
 - The soundness of every `J_α` (README 5.1), the extension of embeddings (README Layer 3) and the
   fine ultrapowers (README Layer 4): they need `J`-structures with a predicate and the reducts
-  `M^{n,p}`, structures for the language `set⁺` of AdmissibleSets with one predicate, which the
+  `M^{n,p}`, structures for the language `set⁺` with one predicate of README 0.4, which the
   pins lack; the fine ultrapowers also need extenders over such structures.
 -/
 
@@ -40,7 +40,7 @@ namespace TauCetiRoadmap.FineStructureOfL
 
 open FirstOrder FirstOrder.Language Cardinal Ordinal
 
-/-! ## Restated from TransitiveModelsAndAbsoluteness, AdmissibleSets and ConstructibleUniverse -/
+/-! ## Restated from TransitiveModelsAndAbsoluteness and ConstructibleUniverse -/
 
 mutual
   /-- The `Σ_n` formulas of the Lévy hierarchy (TransitiveModelsAndAbsoluteness §1.1). -/
@@ -71,25 +71,26 @@ def IsSigmaElementary (n : ℕ) {M N : Type*} [Language.set.Structure M] [Langua
 def IsCardinalIn (C : Set ZFSet.{0}) (α : Ordinal.{0}) : Prop :=
   ∀ β < α, ∀ f ∈ C, ¬ ZFSet.IsInjFunc α.toZFSet β.toZFSet f
 
-/-- `Def(X)`: the subsets of `X` definable over `(X, ∈)` with parameters (AdmissibleSets §2.1). -/
+/-- `Def(X)`: the subsets of `X` definable over `(X, ∈)` with parameters
+(ConstructibleUniverse §0.1). -/
 noncomputable def definableSubsets (X : ZFSet.{0}) : ZFSet.{0} :=
   X.powerset.sep fun y => ∃ (k : ℕ) (φ : Language.set.Formula (Fin 1 ⊕ Fin k)) (w : Fin k → X),
     ∀ (z : ZFSet.{0}) (hz : z ∈ X), z ∈ y ↔ φ.Realize (Sum.elim ![⟨z, hz⟩] w)
 
-/-- The constructible hierarchy `L_α` (AdmissibleSets §2.1). -/
+/-- The constructible hierarchy `L_α` (ConstructibleUniverse §0.2). -/
 noncomputable def constructible (α : Ordinal.{0}) : ZFSet.{0} :=
   Ordinal.limitRecOn α ∅ (fun _ X => definableSubsets X)
     (fun o _ ih => ZFSet.iUnion fun β : Set.Iio o => ih β.1 β.2)
-
-/-- The ordinal of a set: the least ordinal that is not a member (AdmissibleSets §0.3). -/
-noncomputable def ordinalOf (A : ZFSet.{0}) : Ordinal.{0} :=
-  sInf {α | α.toZFSet ∉ A}
 
 /-- The constructible universe `L` (ConstructibleUniverse §0.3). -/
 def constructibleUniverse : Set ZFSet.{0} :=
   {x | ∃ α, x ∈ constructible α}
 
 /-! ## Layer 0: rudimentary functions and the Jensen hierarchy -/
+
+/-- The ordinal of a set: the least ordinal that is not a member (README 0.3). -/
+noncomputable def ordinalOf (A : ZFSet.{0}) : Ordinal.{0} :=
+  sInf {α | α.toZFSet ∉ A}
 
 open scoped Classical in
 /-- The first coordinate of an ordered pair, and `∅` for a set that is not an ordered pair. -/
