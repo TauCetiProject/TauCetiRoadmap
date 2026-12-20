@@ -1,39 +1,40 @@
 import Mathlib
 import TauCeti.Order.Grade
-import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 
 /-!
-# Graded posets, geometric lattices and computing Möbius functions: target signatures
+# Graded posets, geometric lattices and distributive lattices: target signatures
 
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
-Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: the construction of a
-grading from covers, its uniqueness and the lengths of maximal chains (§1.1); the lattice of
-partitions of a finite set, its isomorphism with equivalence relations and its gradings (§1.2);
-rank-generating functions with their product formula and values (§1.3); the gradings of subspace
-and lower-set lattices (§1.4) and of products (§1.5); the rank criteria (§2.1), Prop. 3.3.3
-(§2.2), atomisticity of lattices of flats and Rota's strict sign theorem for geometric lattices
-(§2.3); linear matroids and their flats (§2.4); finite lower sets and Young's lattice (§3.1); the
-counts of order-preserving maps and linear extensions (§3.2); units of incidence algebras and
-`(2 - ζ)⁻¹` (§§4.1–4.2); the Möbius functions of linear orders and boolean algebras (§4.3); order
-complexes (§4.4); the falling-factorial identity on partitions (§4.5); the Möbius algebra, the
-crosscut theorem and characteristic polynomials (Layer 5).
+Stated here, against the pinned Mathlib and Tau Ceti, each target with `sorry`: the construction
+of a grading from covers, its uniqueness and the lengths of maximal chains (§1.1); the lattice of
+partitions of a finite set, its isomorphism with equivalence relations, its covers, gradings and
+intervals (§1.2); rank-generating functions with their product formula and values (§1.3); the
+gradings of subspace and lower-set lattices (§1.4) and of products, sums, ordinal sums and duals
+(§1.5); finite semilattices and the rank criteria for semimodularity and modularity (§2.1);
+relative complements (§2.2); geometric lattices, the atomisticity and ranks of lattices of flats,
+the representation of geometric lattices by simple matroids and the strict sign of the Möbius
+function (§2.3); linear and affine matroids and their flats (§2.4); the flats of the complete
+graphic matroid as set partitions (§2.5); finite lower sets, the representation of finitary
+distributive lattices and Young's lattice (§3.1); order-preserving maps and linear extensions
+counted by chains of lower sets (§3.2).
+
+Definitions carry honest bodies, with every proof field proved. Where a structure's proof fields
+would themselves be targets (the gradings of §§1.2 and 1.4, the order isomorphism of §1.2, the
+linear matroid of §2.4), the existence is stated as a theorem with the data pinned inside it, and
+later statements quantify over the structure: by the uniqueness of §1.1 any two gradings agree.
+The join of `Finpartition s` is built from the order (the meet of the common upper bounds in a
+finite meet-semilattice with a top element), with its proof fields proved.
 
 Local copies, to be replaced by the supplier's declaration: `numChains` and `numMultichains` are
 verbatim copies of the definitions of EulerianPosetsAndCdIndex §1.1. The lattice of flats of a
-matroid (MatroidKazhdanLusztigPolynomials §0.1) has no lattice structure at the pins; §2.3 is
-stated on the subtype of flats with its inclusion order only.
+matroid (MatroidKazhdanLusztigPolynomials §0.1) is not in the libraries at the pins; statements
+about flats use the subtype `{F // M.IsFlat F}` with its inclusion order, which is the order of
+that lattice.
 
-Definitions carry honest data: where a construction's data would itself be a target (the grading
-of a finite upper semimodular lattice, the isomorphism of upper intervals of `Π_n`), the existence
-is stated as a theorem instead.
-
-Not statable at the pins, and therefore not stated: the atom matroid of a geometric lattice and
-the isomorphism with its lattice of flats (they need the lattice of flats of
-MatroidKazhdanLusztigPolynomials §0.1); the Gaussian-binomial values of §§1.4, 4.3, 5.3 (no
-Gaussian binomial coefficient exists at the pins); the Whitney numbers of `Π_n` (the signed
-Stirling numbers of StirlingLahAndBellNumbers §1.1 do not exist at the pins).
+Not statable at the pins, and therefore not stated: the Gaussian-binomial value of §1.4 (no
+Gaussian binomial coefficient exists at the pins; ArithmeticStatisticsPartIV §3.2 supplies it).
 -/
 
 noncomputable section
@@ -66,17 +67,21 @@ section Gradings
 
 variable {P : Type*} [PartialOrder P]
 
-/-- 1.1 A function raising by one along covers and vanishing on minimal elements is a grading. -/
-abbrev gradeMinOrderOfCovBy [LocallyFiniteOrderBot P] (ρ : P → ℕ) (h0 : ∀ a, IsMin a → ρ a = 0)
-    (hcov : ∀ a b, a ⋖ b → ρ b = ρ a + 1) : GradeMinOrder ℕ P where
-  grade := ρ
-  grade_strictMono := sorry
-  covBy_grade := sorry
-  isMin_grade := sorry
+/-- 1.1 A function raising by one along covers and vanishing on minimal elements is a grading,
+in a poset whose principal ideals are finite. -/
+theorem exists_gradeMinOrder_of_covBy [LocallyFiniteOrderBot P] (ρ : P → ℕ)
+    (h0 : ∀ a, IsMin a → ρ a = 0) (hcov : ∀ a b, a ⋖ b → ρ b = ρ a + 1) :
+    ∃ g : GradeMinOrder ℕ P, ∀ a, @grade ℕ P _ _ g.toGradeOrder a = ρ a := by
+  sorry
 
 /-- 1.1 The grade is the height: gradings are unique. -/
 theorem grade_eq_height [LocallyFiniteOrderBot P] [GradeMinOrder ℕ P] (a : P) :
     (grade ℕ a : ℕ∞) = Order.height a := by
+  sorry
+
+/-- 1.1 Two gradings of a poset with finite principal ideals have the same grade function. -/
+theorem grade_eq_grade [LocallyFiniteOrderBot P] (g g' : GradeMinOrder ℕ P) (a : P) :
+    @grade ℕ P _ _ g.toGradeOrder a = @grade ℕ P _ _ g'.toGradeOrder a := by
   sorry
 
 /-- 1.1 The setting of §1.1 contains every locally finite poset with a least element. -/
@@ -94,11 +99,35 @@ theorem krullDim_Icc_eq [GradeOrder ℕ P] {a b : P} (hab : a ≤ b) :
     Order.krullDim (Set.Icc a b) = ((grade ℕ b - grade ℕ a : ℕ) : WithBot ℕ∞) := by
   sorry
 
+/-- 1.1 A finite poset has a grading exactly when, for every `t`, all maximal chains of the
+principal ideal of `t` have the same number of elements. -/
+theorem nonempty_gradeMinOrder_iff [Finite P] :
+    Nonempty (GradeMinOrder ℕ P) ↔
+      ∀ t : P, ∀ C D : Set (Set.Iic t), IsMaxChain (· ≤ ·) C → IsMaxChain (· ≤ ·) D →
+        C.ncard = D.ncard := by
+  sorry
+
 /-- 1.1 A finite nonempty poset is graded of rank `n` (all maximal chains have `n + 1` elements)
 exactly when it has a grading in which every maximal element has grade `n`. -/
 theorem isGradedOfRank_iff [Finite P] [Nonempty P] (n : ℕ) :
     (∀ C : Set P, IsMaxChain (· ≤ ·) C → C.ncard = n + 1) ↔
       ∃ g : GradeMinOrder ℕ P, ∀ a, IsMax a → @grade ℕ P _ _ g.toGradeOrder a = n := by
+  sorry
+
+/-- 1.1 A finite chain with least element `a` and greatest element `b` is a maximal chain of
+`[a, b]` exactly when consecutive elements are covers. -/
+theorem isMaxChain_Icc_iff_covBy {a b : P} (C : Finset P) (hC : IsChain (· ≤ ·) (C : Set P))
+    (ha : a ∈ C) (hb : b ∈ C) (hCab : ∀ x ∈ C, a ≤ x ∧ x ≤ b) :
+    IsMaxChain (· ≤ ·) {x : Set.Icc a b | (x : P) ∈ C} ↔
+      ∀ x ∈ C, ∀ y ∈ C, x < y → (∀ z ∈ C, ¬(x < z ∧ z < y)) → x ⋖ y := by
+  sorry
+
+/-- 1.1 In a finite bounded poset graded of rank `n`, the maximal chains are the chains of
+length `n` from `⊥` to `⊤`, so `c_n(⊥, ⊤)` counts them. -/
+theorem isMaxChain_iff_chain_length [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
+    [BoundedOrder P] [GradeMinOrder ℕ P] (C : Finset P) :
+    IsMaxChain (· ≤ ·) (C : Set P) ↔
+      IsChain (· ≤ ·) (C : Set P) ∧ ⊥ ∈ C ∧ ⊤ ∈ C ∧ C.card = grade ℕ (⊤ : P) + 1 := by
   sorry
 
 end Gradings
@@ -117,47 +146,39 @@ def Finpartition.ofSetoidOn {s : Finset α} (r : Setoid s) : Finpartition s := b
   exact Finpartition.ofSetSetoid
     (Setoid.ker fun a : α => if h : a ∈ s then some (Quotient.mk r ⟨a, h⟩) else none) s
 
-/-- 1.2 The partitions of a finite set form a lattice, extending Mathlib's meet-semilattice. The
-join is determined by the order; Mathlib PR #46395 builds it with `mergeAlong`, and here it is
-written through the join of equivalence relations. -/
+open Classical in
+/-- 1.2 The partitions of a finite set form a lattice, extending Mathlib's meet-semilattice:
+`P ⊔ Q` is the meet of the finitely many common upper bounds of `P` and `Q`, which include `⊤`. -/
 instance Finpartition.instLatticeFinset (s : Finset α) : Lattice (Finpartition s) :=
   { (inferInstance : SemilatticeInf (Finpartition s)) with
-    sup := fun P Q =>
-      Finpartition.ofSetoidOn (Finpartition.toSetoid P ⊔ Finpartition.toSetoid Q)
-    le_sup_left := sorry
-    le_sup_right := sorry
-    sup_le := sorry }
+    sup := fun P Q => (Finset.univ.filter fun R => P ≤ R ∧ Q ≤ R).inf id
+    le_sup_left := fun _ _ => Finset.le_inf fun _ hR => (Finset.mem_filter.1 hR).2.1
+    le_sup_right := fun _ _ => Finset.le_inf fun _ hR => (Finset.mem_filter.1 hR).2.2
+    sup_le := fun _ _ R hP hQ =>
+      Finset.inf_le (f := id) (Finset.mem_filter.2 ⟨Finset.mem_univ R, hP, hQ⟩) }
 
 /-- 1.2 The partitions of a finite set form a bounded lattice, with Mathlib's `⊥` and `⊤`. -/
 instance Finpartition.instBoundedOrderFinset (s : Finset α) : BoundedOrder (Finpartition s) :=
   { (inferInstance : OrderTop (Finpartition s)), (inferInstance : OrderBot (Finpartition s)) with }
 
-/-- 1.2 Partitions of `s` are equivalence relations on `s`. -/
-def Finpartition.orderIsoSetoid (s : Finset α) : Finpartition s ≃o Setoid s where
-  toFun := Finpartition.toSetoid
-  invFun := Finpartition.ofSetoidOn
-  left_inv := sorry
-  right_inv := sorry
-  map_rel_iff' := sorry
-
-/-- 1.2 The number of blocks is preserved. -/
-theorem Finpartition.card_parts_eq_natCard_quotient (s : Finset α) (P : Finpartition s) :
-    P.parts.card = Nat.card (Quotient (Finpartition.orderIsoSetoid s P)) := by
+/-- 1.2 Two elements of `s` lie in one part of `P ⊔ Q` exactly when a finite sequence joins
+them in which consecutive elements share a part of `P` or a part of `Q`. -/
+theorem Finpartition.part_sup_eq_part_sup_iff {s : Finset α} (P Q : Finpartition s) {a b : α}
+    (ha : a ∈ s) (hb : b ∈ s) :
+    (P ⊔ Q).part a = (P ⊔ Q).part b ↔
+      Relation.ReflTransGen (fun x y => P.part x = P.part y ∨ Q.part x = Q.part y) a b := by
   sorry
 
-/-- 1.2 The grading of `Π_n` by `n - #blocks`. -/
-instance Finpartition.instGradeMinOrder (s : Finset α) : GradeMinOrder ℕ (Finpartition s) where
-  grade P := s.card - P.parts.card
-  grade_strictMono := sorry
-  covBy_grade := sorry
-  isMin_grade := sorry
+/-- 1.2 Partitions of `s` are equivalence relations on `s`, by the relation "in the same part". -/
+theorem Finpartition.exists_orderIso_setoid (s : Finset α) :
+    ∃ e : Finpartition s ≃o Setoid s,
+      (∀ P, e P = Finpartition.toSetoid P) ∧ ∀ r, e.symm r = Finpartition.ofSetoidOn r := by
+  sorry
 
-/-- 1.2 The grading of the lattice of equivalence relations on a finite type. -/
-instance Setoid.instGradeMinOrder {β : Type*} [Finite β] : GradeMinOrder ℕ (Setoid β) where
-  grade r := Nat.card β - Nat.card (Quotient r)
-  grade_strictMono := sorry
-  covBy_grade := sorry
-  isMin_grade := sorry
+/-- 1.2 The number of blocks is the number of classes of the relation. -/
+theorem Finpartition.card_parts_eq_natCard_quotient (s : Finset α) (P : Finpartition s) :
+    P.parts.card = Nat.card (Quotient (Finpartition.toSetoid P)) := by
+  sorry
 
 /-- 1.2 Covers in `Π_n` merge two parts. -/
 theorem Finpartition.covBy_iff {s : Finset α} {P Q : Finpartition s} :
@@ -165,10 +186,26 @@ theorem Finpartition.covBy_iff {s : Finset α} {P Q : Finpartition s} :
       Q.parts = insert (B ∪ C) ((P.parts.erase B).erase C) := by
   sorry
 
-/-- 1.2 Upper intervals of `Π_n` are partition lattices of the set of parts (the README asks for
-the explicit isomorphism `Finpartition.orderIsoIci`, merging parts of `P`). -/
+/-- 1.2 The grading of `Π_n` by `n - #blocks`. -/
+theorem Finpartition.exists_gradeMinOrder (s : Finset α) :
+    ∃ g : GradeMinOrder ℕ (Finpartition s),
+      ∀ P, @grade ℕ _ _ _ g.toGradeOrder P = s.card - P.parts.card := by
+  sorry
+
+/-- 1.2 The grading of the lattice of equivalence relations on a finite type. -/
+theorem Setoid.exists_gradeMinOrder (β : Type*) [Finite β] :
+    ∃ g : GradeMinOrder ℕ (Setoid β),
+      ∀ r, @grade ℕ _ _ _ g.toGradeOrder r = Nat.card β - Nat.card (Quotient r) := by
+  sorry
+
+/-- 1.2 Upper intervals of `Π_n` are partition lattices of the set of parts. -/
 theorem Finpartition.nonempty_orderIso_Ici {s : Finset α} (P : Finpartition s) :
     Nonempty (Set.Ici P ≃o Finpartition (Finset.univ : Finset P.parts)) := by
+  sorry
+
+/-- 1.2 Lower intervals of `Π_n` are products of partition lattices of the parts. -/
+theorem Finpartition.nonempty_orderIso_Iic {s : Finset α} (P : Finpartition s) :
+    Nonempty (Set.Iic P ≃o ((B : P.parts) → Finpartition (B : Finset α))) := by
   sorry
 
 end Partitions
@@ -187,55 +224,85 @@ theorem rankGenFun_prod (P Q : Type*) [PartialOrder P] [PartialOrder Q] [Fintype
     rankGenFun R (P × Q) = rankGenFun R P * rankGenFun R Q := by
   sorry
 
+/-- 1.3 Invariance under order isomorphisms, for gradings with minimal grade zero. -/
+theorem rankGenFun_congr {P Q : Type*} [PartialOrder P] [PartialOrder Q] [Fintype P] [Fintype Q]
+    [GradeMinOrder ℕ P] [GradeMinOrder ℕ Q] (e : P ≃o Q) :
+    rankGenFun R P = rankGenFun R Q := by
+  sorry
+
+/-- 1.3 The chain `Fin n`. -/
+theorem rankGenFun_fin (n : ℕ) : rankGenFun R (Fin n) = ∑ i ∈ range n, X ^ i := by
+  sorry
+
 /-- 1.3 The boolean algebra: `(1 + X)^n`. -/
 theorem rankGenFun_finset (n : ℕ) : rankGenFun R (Finset (Fin n)) = (1 + X) ^ n := by
   sorry
 
-/-- 1.3 The partition lattice (3.35): `Σ_(k ≤ n) S(n, n - k) X^k`, valid for every `n` (the
-term `k = n` is `S(n, 0)`, which is `0` for `n ≥ 1` and `1` for `n = 0`). -/
-theorem rankGenFun_finpartition (n : ℕ) :
-    rankGenFun R (Finpartition (Finset.univ : Finset (Fin n))) =
+/-- 1.3 The partition lattice (3.35): `Σ_(k ≤ n) S(n, n - k) X^k`, for every grading (by §1.1
+there is one) and every `n`. -/
+theorem rankGenFun_finpartition (n : ℕ)
+    (g : GradeMinOrder ℕ (Finpartition (Finset.univ : Finset (Fin n)))) :
+    @rankGenFun R _ _ _ _ g.toGradeOrder =
       ∑ k ∈ range (n + 1), C (Nat.stirlingSecond n (n - k) : R) * X ^ k := by
   sorry
 
 end RankGenFun
 
-/-- 1.4 Subspaces are graded by dimension. -/
-instance Submodule.instGradeMinOrderFinrank {K V : Type*} [DivisionRing K] [AddCommGroup V]
-    [Module K V] [FiniteDimensional K V] : GradeMinOrder ℕ (Submodule K V) where
-  grade W := Module.finrank K W
-  grade_strictMono := sorry
-  covBy_grade := sorry
-  isMin_grade := sorry
-
-/-- 1.4 Lower sets of a finite poset, graded by cardinality (the proof is that of
-MobiusFunctionsOfLattices' `Suggested.lean`). -/
-instance LowerSet.instGradeMinOrderNcard {Q : Type*} [PartialOrder Q] [Finite Q] :
-    GradeMinOrder ℕ (LowerSet Q) where
-  grade I := (I : Set Q).ncard
-  grade_strictMono I J h := Set.ncard_lt_ncard (LowerSet.coe_ssubset_coe.2 h) (Set.toFinite _)
-  covBy_grade := sorry
-  isMin_grade {I} h := by
-    have : I = ⊥ := le_bot_iff.1 (h bot_le)
-    subst this
-    simp
+/-- 1.4 Subspaces of a finite-dimensional vector space are graded by dimension. -/
+theorem Submodule.exists_gradeMinOrder_finrank (K V : Type*) [DivisionRing K] [AddCommGroup V]
+    [Module K V] [FiniteDimensional K V] :
+    ∃ g : GradeMinOrder ℕ (Submodule K V),
+      ∀ W, @grade ℕ _ _ _ g.toGradeOrder W = Module.finrank K W := by
+  sorry
 
 /-- 1.4 Covers of lower sets add one minimal element of the complement. -/
 theorem LowerSet.covBy_iff' {Q : Type*} [PartialOrder Q] [Finite Q] {I J : LowerSet Q} :
     I ⋖ J ↔ ∃ p, Minimal (· ∉ (I : Set Q)) p ∧ (J : Set Q) = insert p (I : Set Q) := by
   sorry
 
-/-- 1.5 The product of two gradings with minimal grade zero. -/
-instance Prod.gradeMinOrder' {P Q : Type*} [PartialOrder P] [PartialOrder Q] [GradeMinOrder ℕ P]
+/-- 1.4 Every grading of the lower sets of a finite poset is the cardinality. -/
+theorem LowerSet.grade_eq_ncard {Q : Type*} [PartialOrder Q] [Finite Q]
+    (g : GradeMinOrder ℕ (LowerSet Q)) (I : LowerSet Q) :
+    @grade ℕ _ _ _ g.toGradeOrder I = (I : Set Q).ncard := by
+  sorry
+
+/-- 1.5 The product of two gradings with minimal grade zero has minimal grade zero. -/
+instance Prod.gradeMinOrder {P Q : Type*} [PartialOrder P] [PartialOrder Q] [GradeMinOrder ℕ P]
     [GradeMinOrder ℕ Q] : GradeMinOrder ℕ (P × Q) where
-  toGradeOrder := Prod.gradeOrder
-  isMin_grade := sorry
+  toGradeOrder := _root_.Prod.gradeOrder
+  isMin_grade := by
+    intro x hx
+    have h1 : IsMin x.1 := fun a ha => (hx (show (a, x.2) ≤ x from ⟨ha, le_rfl⟩)).1
+    have h2 : IsMin x.2 := fun b hb => (hx (show (x.1, b) ≤ x from ⟨le_rfl, hb⟩)).2
+    have e1 : grade ℕ x.1 = 0 := isMin_iff_eq_bot.1 (h1.grade ℕ)
+    have e2 : grade ℕ x.2 = 0 := isMin_iff_eq_bot.1 (h2.grade ℕ)
+    show IsMin (grade ℕ x.1 + grade ℕ x.2)
+    rw [e1, e2]
+    exact isMin_bot
+
+/-- 1.5 The ordinal sum `P ⊕ₗ Q` of a finite poset graded of rank `m` and a graded poset. -/
+theorem Sum.Lex.exists_gradeMinOrder {P Q : Type*} [PartialOrder P] [PartialOrder Q] [Finite P]
+    [GradeMinOrder ℕ P] [GradeMinOrder ℕ Q] (m : ℕ) (hm : ∀ p : P, IsMax p → grade ℕ p = m) :
+    ∃ g : GradeMinOrder ℕ (P ⊕ₗ Q), (∀ p, @grade ℕ _ _ _ g.toGradeOrder (toLex (.inl p)) =
+      grade ℕ p) ∧ ∀ q, @grade ℕ _ _ _ g.toGradeOrder (toLex (.inr q)) = m + 1 + grade ℕ q := by
+  sorry
 
 /-! ## Layer 2: finite lattices -/
 
 section Lattices
 
 variable {L : Type*} [Lattice L] [Finite L]
+
+/-- 2.1 A finite meet-semilattice with a top element is a lattice; the join is the meet of the
+common upper bounds. -/
+abbrev latticeOfSemilatticeInfOrderTop (M : Type*) [SemilatticeInf M] [OrderTop M] [Fintype M]
+    [DecidableRel (α := M) (· ≤ ·)] : Lattice M :=
+  { (inferInstance : SemilatticeInf M) with
+    sup := fun a b => (Finset.univ.filter fun c => a ≤ c ∧ b ≤ c).inf id
+    le_sup_left := fun _ _ => Finset.le_inf fun _ hc => (Finset.mem_filter.1 hc).2.1
+    le_sup_right := fun _ _ => Finset.le_inf fun _ hc => (Finset.mem_filter.1 hc).2.2
+    sup_le := fun _ _ c ha hb =>
+      Finset.inf_le (f := id) (Finset.mem_filter.2 ⟨Finset.mem_univ c, ha, hb⟩) }
 
 /-- 2.1 A finite upper semimodular lattice is graded. -/
 theorem nonempty_gradeMinOrder_of_isUpperModularLattice [IsUpperModularLattice L] :
@@ -246,6 +313,12 @@ theorem nonempty_gradeMinOrder_of_isUpperModularLattice [IsUpperModularLattice L
 theorem isUpperModularLattice_iff_grade [GradeMinOrder ℕ L] :
     IsUpperModularLattice L ↔
       ∀ a b : L, grade ℕ (a ⊓ b) + grade ℕ (a ⊔ b) ≤ grade ℕ a + grade ℕ b := by
+  sorry
+
+/-- 2.1 Dually: lower semimodular exactly when the rank is supermodular. -/
+theorem isLowerModularLattice_iff_grade [GradeMinOrder ℕ L] :
+    IsLowerModularLattice L ↔
+      ∀ a b : L, grade ℕ a + grade ℕ b ≤ grade ℕ (a ⊓ b) + grade ℕ (a ⊔ b) := by
   sorry
 
 /-- 2.1 (3.6): modular exactly when the rank is modular. -/
@@ -261,10 +334,28 @@ theorem relativelyComplemented_iff_isAtomistic [OrderBot L] [IsUpperModularLatti
       IsAtomistic L := by
   sorry
 
+/-- 2.3 Intervals of a geometric lattice are atomistic. -/
+theorem isAtomistic_Icc [OrderBot L] [IsAtomistic L] [IsUpperModularLattice L] {a b : L}
+    [Fact (a ≤ b)] : IsAtomistic (Set.Icc a b) := by
+  sorry
+
+/-- 2.3 Intervals of an upper semimodular lattice are upper semimodular. -/
+theorem isUpperModularLattice_Icc [IsUpperModularLattice L] {a b : L} :
+    IsUpperModularLattice (Set.Icc a b) := by
+  sorry
+
 /-- 2.3 Rota's theorem for geometric lattices: `(-1)^(ρ(t) - ρ(s)) μ(s, t) > 0`. -/
 theorem mu_sign_pos [OrderBot L] [IsAtomistic L] [IsUpperModularLattice L] [GradeMinOrder ℕ L]
     [LocallyFiniteOrder L] [DecidableEq L] {s t : L} (h : s ≤ t) :
     0 < (-1 : ℤ) ^ (grade ℕ t - grade ℕ s) * mu ℤ s t := by
+  sorry
+
+/-- 2.3 A finite geometric lattice is the lattice of flats of a simple matroid on its atoms,
+`x` going to the atoms below it, with matroid rank the height. -/
+theorem exists_simple_matroid_orderIso [OrderBot L] [IsAtomistic L] [IsUpperModularLattice L] :
+    ∃ M : Matroid {a : L // IsAtom a}, M.E = Set.univ ∧ M.IsFlat ∅ ∧ (∀ a, M.IsFlat {a}) ∧
+      ∃ e : L ≃o {F // M.IsFlat F}, ∀ x, (e x).1 = {a : {a : L // IsAtom a} | (a : L) ≤ x} ∧
+        M.eRk (e x).1 = Order.height x := by
   sorry
 
 end Lattices
@@ -275,7 +366,12 @@ theorem isLUB_rankOne_flats {α : Type*} (M : Matroid α) [M.Finite] (F : {F // 
     IsLUB {G : {F // M.IsFlat F} | G ≤ F ∧ M.eRk G.1 = 1} F := by
   sorry
 
-/-- 2.3 The partition lattice is geometric. -/
+/-- 2.3 The rank of a flat of a finite matroid is its height in the poset of flats. -/
+theorem eRk_eq_height {α : Type*} (M : Matroid α) [M.Finite] (F : {F // M.IsFlat F}) :
+    M.eRk F.1 = Order.height F := by
+  sorry
+
+/-- 2.3 The partition lattice is atomistic. -/
 theorem Finpartition.isAtomistic {α : Type*} [DecidableEq α] (s : Finset α) :
     IsAtomistic (Finpartition s) := by
   sorry
@@ -287,40 +383,88 @@ theorem Finpartition.isUpperModularLattice {α : Type*} [DecidableEq α] (s : Fi
 
 section LinearMatroid
 
-variable (K : Type*) {V ι : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [Finite ι]
+variable (K : Type*) {V ι : Type*} [DivisionRing K] [AddCommGroup V] [Module K V]
 
-/-- 2.4 The linear matroid of a finite family of vectors. -/
-def linearMatroid (v : ι → V) : Matroid ι :=
-  (IndepMatroid.ofFinite Set.finite_univ (fun I => LinearIndependent K (fun i : I => v i))
-    sorry sorry sorry (fun _ _ => Set.subset_univ _)).matroid
+/-- 2.4 `M` is the linear matroid of the family `v`: ground set everything, independent sets the
+linearly independent subfamilies. -/
+def IsLinearMatroid (M : Matroid ι) (v : ι → V) : Prop :=
+  M.E = Set.univ ∧ ∀ I : Set ι, M.Indep I ↔ LinearIndependent K (fun i : I => v i)
+
+/-- 2.4 Every finite family of vectors has a linear matroid (unique, a matroid being determined
+by its ground set and independent sets). -/
+theorem exists_isLinearMatroid [Finite ι] (v : ι → V) : ∃ M : Matroid ι, IsLinearMatroid K M v := by
+  sorry
+
+/-- 2.4 The rank of a set is the dimension of the span of its vectors. -/
+theorem IsLinearMatroid.eRk_eq [Finite ι] {M : Matroid ι} {v : ι → V} (hM : IsLinearMatroid K M v)
+    (A : Set ι) : M.eRk A = Module.finrank K (Submodule.span K (v '' A)) := by
+  sorry
 
 /-- 2.4 The flats of the linear matroid are the preimages of subspaces. -/
-theorem isFlat_linearMatroid_iff (v : ι → V) (F : Set ι) :
-    (linearMatroid K v).IsFlat F ↔ ∃ W : Submodule K V, F = v ⁻¹' (W : Set V) := by
+theorem IsLinearMatroid.isFlat_iff [Finite ι] {M : Matroid ι} {v : ι → V}
+    (hM : IsLinearMatroid K M v) (F : Set ι) :
+    M.IsFlat F ↔ ∃ W : Submodule K V, F = v ⁻¹' (W : Set V) := by
   sorry
 
 /-- 2.4 The affine matroid: the linear matroid of `i ↦ (v i, 1)`; its flats are the preimages of
-affine subspaces. -/
-theorem isFlat_affineMatroid_iff (v : ι → V) (F : Set ι) :
-    (linearMatroid K (fun i => (v i, (1 : K)))).IsFlat F ↔
-      ∃ W : AffineSubspace K V, F = v ⁻¹' (W : Set V) := by
+affine subspaces, `⊥` included. -/
+theorem IsLinearMatroid.isFlat_affine_iff [Finite ι] {M : Matroid ι} {v : ι → V}
+    (hM : IsLinearMatroid K M (fun i => (v i, (1 : K)))) (F : Set ι) :
+    M.IsFlat F ↔ ∃ W : AffineSubspace K V, F = v ⁻¹' (W : Set V) := by
   sorry
 
 end LinearMatroid
 
+section CompleteGraph
+
+variable (K : Type*) [Field K] (α : Type*) [Fintype α] [LinearOrder α]
+
+/-- 2.5 The vectors `e_i - e_j`, `i < j`, of the complete graph on `α`. -/
+def completeGraphVector : {p : α × α // p.1 < p.2} → (α → K) :=
+  fun p => Pi.single p.1.1 1 - Pi.single p.1.2 1
+
+/-- 2.5 The flats of the complete graphic matroid are the set partitions: a partition goes to
+the edges inside its blocks, finer partitions lie below coarser ones, and the rank of the flat is
+`n - #blocks`. -/
+theorem exists_orderIso_finpartition_flats {M : Matroid {p : α × α // p.1 < p.2}}
+    (hM : IsLinearMatroid K M (completeGraphVector K α)) :
+    ∃ e : Finpartition (Finset.univ : Finset α) ≃o {F // M.IsFlat F},
+      ∀ π, (∀ p : {p : α × α // p.1 < p.2}, p ∈ (e π).1 ↔ π.part p.1.1 = π.part p.1.2) ∧
+        M.eRk (e π).1 = (Fintype.card α - π.parts.card : ℕ) := by
+  sorry
+
+end CompleteGraph
+
 /-! ## Layer 3: distributive lattices -/
 
-/-- 3.1 The finite lower sets `J_f(P)`. -/
-def finiteLowerSets (P : Type*) [Preorder P] : Type _ :=
-  {I : LowerSet P // (I : Set P).Finite}
+/-- 3.1 The finite lower sets `J_f(P)`, a sublattice of the lower sets. -/
+def finiteLowerSets (P : Type*) [Preorder P] : Sublattice (LowerSet P) where
+  carrier := {I | (I : Set P).Finite}
+  supClosed' := fun I hI J hJ => by
+    simp only [Set.mem_ofPred_eq, LowerSet.coe_sup]
+    exact Set.Finite.union hI hJ
+  infClosed' := fun I hI J _ => by
+    simp only [Set.mem_ofPred_eq, LowerSet.coe_inf]
+    exact Set.Finite.inter_of_left hI _
 
-instance (P : Type*) [Preorder P] : PartialOrder (finiteLowerSets P) :=
-  inferInstanceAs (PartialOrder {I : LowerSet P // (I : Set P).Finite})
+/-- 3.1 `J_f(P)` has finite principal ideals, for every poset `P`. -/
+theorem finiteLowerSets.finite_Iic (P : Type*) [Preorder P] (I : finiteLowerSets P) :
+    (Set.Iic I).Finite := by
+  sorry
 
-/-- 3.1 Prop. 3.4.3: a locally finite distributive lattice with a bottom element is `J_f` of its
-join-irreducibles. -/
+/-- 3.1 Prop. 3.4.3, first half: if every principal ideal of `P` is finite, `P` is the poset of
+join-irreducibles of `J_f(P)`, by `p ↦ Iic p`. -/
+theorem nonempty_orderIso_supIrred_finiteLowerSets (P : Type*) [PartialOrder P]
+    (hP : ∀ p : P, (Set.Iic p).Finite) :
+    Nonempty (P ≃o {I : finiteLowerSets P // SupIrred I}) := by
+  sorry
+
+/-- 3.1 Prop. 3.4.3, second half: a distributive lattice with a bottom element and finite
+principal ideals has join-irreducibles with finite principal ideals, and is `J_f` of them. -/
 theorem nonempty_orderIso_finiteLowerSets (L : Type*) [DistribLattice L] [OrderBot L]
-    [LocallyFiniteOrder L] : Nonempty (L ≃o finiteLowerSets {a : L // SupIrred a}) := by
+    (hL : ∀ x : L, (Set.Iic x).Finite) :
+    (∀ p : {a : L // SupIrred a}, (Set.Iic p).Finite) ∧
+      Nonempty (L ≃o finiteLowerSets {a : L // SupIrred a}) := by
   sorry
 
 /-- 3.1 Young's lattice is `J_f(ℕ × ℕ)`. -/
@@ -337,6 +481,11 @@ theorem natCard_orderHom_fin (m : ℕ) (hm : 1 ≤ m) :
     Nat.card (P →o Fin m) = numMultichains (LowerSet P) m ⊥ ⊤ := by
   sorry
 
+/-- 3.2 Prop. 3.5.1: and lower sets of `P × Fin (m - 1)`. -/
+theorem natCard_orderHom_fin_eq_card_lowerSet (m : ℕ) (hm : 1 ≤ m) :
+    Nat.card (P →o Fin m) = Nat.card (LowerSet (P × Fin (m - 1))) := by
+  sorry
+
 /-- 3.2 Prop. 3.5.2: surjective ones are chains of length `m`. -/
 theorem natCard_surjective_orderHom_fin (m : ℕ) (hm : 1 ≤ m) :
     Nat.card {f : P →o Fin m // Function.Surjective f} = numChains (LowerSet P) m ⊥ ⊤ := by
@@ -350,131 +499,15 @@ theorem natCard_linearExtension :
 
 end ChainsOfJ
 
+/-- 3.2 Example 3.5.4: `e(Fin a ⊕ Fin b)` is a binomial coefficient. -/
+theorem natCard_linearExtension_fin_sum (a b : ℕ) :
+    Nat.card {w : Fin (a + b) ≃ Fin a ⊕ Fin b // ∀ i j, w i < w j → i < j} =
+      Nat.choose (a + b) a := by
+  sorry
+
 /-- 3.2 Example 3.5.5: `e(2 × n)` is the Catalan number. -/
 theorem natCard_linearExtension_fin_two_prod (k : ℕ) :
     Nat.card {w : Fin (2 * k) ≃ Fin 2 × Fin k // ∀ i j, w i < w j → i < j} = catalan k := by
-  sorry
-
-/-! ## Layer 4: incidence algebras -/
-
-section Incidence
-
-variable {R P : Type*} [PartialOrder P] [LocallyFiniteOrder P] [DecidableEq P]
-
-/-- 4.1 Prop. 3.6.2 over a ring: units are the elements with unit diagonal. -/
-theorem isUnit_iff_forall_isUnit_apply_self [Ring R] (f : IncidenceAlgebra R P) :
-    IsUnit f ↔ ∀ t, IsUnit (f t t) := by
-  sorry
-
-variable [Fintype P] [DecidableLE P]
-
-/-- 4.2 `(ζ - 1)^k(s, t) = c_k(s, t)`. -/
-theorem zeta_sub_one_pow_apply [Ring R] (k : ℕ) (s t : P) :
-    ((zeta R - 1) ^ k : IncidenceAlgebra R P) s t = numChains P k s t := by
-  sorry
-
-/-- 4.2 `(2 - ζ)⁻¹(s, t)` is the number of chains from `s` to `t`. -/
-theorem two_sub_zeta_mul_eq_one [Ring R] :
-    ∃ g : IncidenceAlgebra R P, (2 - zeta R) * g = 1 ∧ g * (2 - zeta R) = 1 ∧
-      ∀ s t, g s t = ∑ k ∈ range (Fintype.card P), (numChains P k s t : R) := by
-  sorry
-
-end Incidence
-
-open Classical in
-/-- 4.3 The Möbius function of a locally finite linear order. -/
-theorem mu_linearOrder {P : Type*} [LinearOrder P] [LocallyFiniteOrder P] (s t : P) :
-    mu ℤ s t = if s = t then 1 else if s ⋖ t then -1 else 0 := by
-  sorry
-
-/-- 4.3 Example 3.8.3: the boolean algebra. -/
-theorem mu_finset {α : Type*} [DecidableEq α] {A B : Finset α} (h : A ⊆ B) :
-    mu ℤ A B = (-1) ^ (B \ A).card := by
-  sorry
-
-/-- 4.4 The order complex: the nonempty finite chains. -/
-def orderComplex (P : Type*) [PartialOrder P] : AbstractSimplicialComplex P where
-  faces := {C | C.Nonempty ∧ IsChain (· ≤ ·) (C : Set P)}
-  isRelLowerSet_faces := sorry
-  singleton_mem := fun v => ⟨Finset.singleton_nonempty v, by simp⟩
-
-/-- 4.4 The reduced Euler characteristic of a finite complex, the empty face counted. -/
-def reducedEulerChar {ι : Type*} (K : AbstractSimplicialComplex ι) (hK : K.faces.Finite) : ℤ :=
-  -1 + ∑ F ∈ hK.toFinset, (-1) ^ (F.card - 1)
-
-/-- 4.4 Prop. 3.8.6: `μ_(P̂)(0̂, 1̂) = χ̃(Δ(P))`. -/
-theorem mu_withBot_withTop_eq_reducedEulerChar (P : Type*) [PartialOrder P] [Fintype P]
-    [DecidableEq P] [LocallyFiniteOrder (WithBot (WithTop P))] (hK : (orderComplex P).faces.Finite) :
-    mu ℤ (⊥ : WithBot (WithTop P)) ⊤ = reducedEulerChar (orderComplex P) hK := by
-  sorry
-
-/-- 4.5 (3.38): `Σ_π μ(⊥, π) X^(#π)` is the falling factorial. -/
-theorem sum_mu_mul_X_pow_card {β : Type*} [Fintype β] [Fintype (Setoid β)] [DecidableEq (Setoid β)]
-    [LocallyFiniteOrder (Setoid β)] :
-    ∑ π : Setoid β, C (mu ℤ ⊥ π) * X ^ Nat.card (Quotient π) =
-      descPochhammer ℤ (Fintype.card β) := by
-  sorry
-
-/-! ## Layer 5: the Möbius algebra, crosscuts and characteristic polynomials -/
-
-/-- 5.1 The meet monoid of a meet-semilattice with a top element. -/
-def MeetMonoid (L : Type*) : Type _ := L
-
-instance (L : Type*) [SemilatticeInf L] [OrderTop L] : CommMonoid (MeetMonoid L) where
-  mul a b := @Min.min L _ a b
-  one := @Top.top L _
-  mul_assoc a b c := @inf_assoc L _ a b c
-  one_mul a := @top_inf_eq L _ _ a
-  mul_one a := @inf_top_eq L _ _ a
-  mul_comm a b := @inf_comm L _ a b
-
-/-- 5.1 Def. 3.9.1: the Möbius algebra. -/
-abbrev MoebiusAlgebra (K L : Type*) [CommRing K] [SemilatticeInf L] [OrderTop L] :=
-  MonoidAlgebra K (MeetMonoid L)
-
-section Moebius
-
-variable (K : Type*) {L : Type*} [CommRing K] [Lattice L] [BoundedOrder L] [Fintype L]
-  [DecidableEq L] [LocallyFiniteOrder L]
-
-/-- 5.1 `δ_t = Σ_(s ≤ t) μ(s, t) s`. -/
-def moebiusDelta (t : L) : MoebiusAlgebra K L :=
-  ∑ s ∈ Finset.Iic t, MonoidAlgebra.single (s : MeetMonoid L) (mu K s t)
-
-/-- 5.1 Thm. 3.9.2: the Möbius algebra is a product of copies of `K`, `δ_t` going to the
-indicator of `t`. -/
-theorem exists_algEquiv_moebiusDelta :
-    ∃ θ : MoebiusAlgebra K L ≃ₐ[K] (L → K), ∀ t, θ (moebiusDelta K t) = Pi.single t 1 := by
-  sorry
-
-/-- 5.2 Cor. 3.9.4, the crosscut theorem. -/
-theorem mu_bot_top_eq_sum_crosscut (X : Finset L) (hX : ⊤ ∉ X)
-    (hcov : ∀ s : L, s ≠ ⊤ → ∃ t ∈ X, s ≤ t) :
-    mu ℤ (⊥ : L) ⊤ = ∑ Y ∈ X.powerset with Y.inf id = ⊥, (-1) ^ Y.card := by
-  sorry
-
-open Classical in
-/-- 5.2 Cor. 3.9.5: if the coatoms do not meet in `⊥`, then `μ(⊥, ⊤) = 0`. -/
-theorem mu_bot_top_eq_zero_of_inf_coatoms_ne_bot
-    (h : ({c | IsCoatom c} : Finset L).inf id ≠ ⊥) : mu ℤ (⊥ : L) ⊤ = 0 := by
-  sorry
-
-end Moebius
-
-/-- 5.3 (3.39): the characteristic polynomial of a finite bounded graded poset. -/
-def charPoly (P : Type*) [PartialOrder P] [BoundedOrder P] [Fintype P] [DecidableEq P]
-    [LocallyFiniteOrder P] [GradeMinOrder ℕ P] : ℤ[X] :=
-  ∑ t : P, C (mu ℤ ⊥ t) * X ^ (grade ℕ (⊤ : P) - grade ℕ t)
-
-/-- 5.3 `χ` of the boolean algebra. -/
-theorem charPoly_finset (n : ℕ) [LocallyFiniteOrder (Finset (Fin n))] :
-    charPoly (Finset (Fin n)) = (X - 1) ^ n := by
-  sorry
-
-/-- 5.3 `X · χ(Π_n)` is the falling factorial. -/
-theorem X_mul_charPoly_finpartition (n : ℕ) (hn : 1 ≤ n)
-    [LocallyFiniteOrder (Finpartition (Finset.univ : Finset (Fin n)))] :
-    X * charPoly (Finpartition (Finset.univ : Finset (Fin n))) = descPochhammer ℤ n := by
   sorry
 
 end TauCetiRoadmap.GradedPosetsAndGeometricLattices

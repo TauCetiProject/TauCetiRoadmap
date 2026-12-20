@@ -3,15 +3,15 @@ import Mathlib
 /-!
 # Möbius functions of lattices: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It gives suggested Lean forms of the
-roadmap's theorems against the pinned Mathlib and Tau Ceti, each with `sorry`. The headline
-theorems are Rota's sign theorem for upper semimodular lattices (`mu_sign`), the Möbius
-functions of the lattice of subspaces of a vector space over a finite field (`mu_Icc_submodule`), of
-the lattice of set partitions (`mu_setoid`) and of a distributive lattice (`mu_distribLattice`),
-the theorem on R-labelings (`flagH_eq_numChainsWithDescents`) with its count of chains with
-strictly decreasing labels (`neg_one_pow_mul_mu_eq_numChainsWithDescents`), and the flag h-vector
-of the lattice of lower sets of a finite poset (`flagH_lowerSet`). Möbius functions are Mathlib's
-`IncidenceAlgebra.mu` with integer values.
+The roadmap is `README.md`; this file is not the roadmap, and it is not an exhaustive checklist. It
+gives suggested Lean forms of the roadmap's theorems against the pinned Mathlib and Tau Ceti, each
+with `sorry`. The headline theorems are Rota's sign theorem for upper semimodular lattices
+(`mu_sign`), the Möbius functions of the lattice of subspaces of a vector space over a finite field
+(`mu_Icc_submodule`), of the lattice of set partitions (`mu_setoid`) and of a distributive lattice
+(`mu_distribLattice`), the theorem on R-labelings (`flagH_eq_numChainsWithDescents`) with its count
+of chains with strictly decreasing labels (`neg_one_pow_mul_mu_eq_numChainsWithDescents`), and the
+flag h-vector of the lattice of lower sets of a finite poset (`flagH_lowerSet`). Möbius functions
+are Mathlib's `IncidenceAlgebra.mu` with integer values.
 -/
 
 namespace TauCetiRoadmap.MobiusFunctionsOfLattices
@@ -163,8 +163,8 @@ theorem neg_one_pow_mul_mu_eq_numChainsWithDescents {lab : P → P → ℤ}
 
 end FlagVectors
 
-/-- 6.3 The lattice of lower sets of a finite poset, graded by cardinality: a local copy of the
-instance of GradedPosetsAndGeometricLattices §1.4. -/
+/-- 6.3 The lattice of lower sets of a finite poset, graded by cardinality: a cover adds one
+element, minimal in the complement. -/
 noncomputable instance instGradeMinOrderLowerSet {Q : Type*} [PartialOrder Q] [Finite Q] :
     GradeMinOrder ℕ (LowerSet Q) where
   grade I := (I : Set Q).ncard

@@ -2,9 +2,10 @@
 
 **Summary.** A sieve counts the objects of a finite set that avoid a list of properties by
 counting, with signs, the objects that have at least some of them. This roadmap builds the
-classical sieve methods of enumerative combinatorics, following Chapter 2 of Stanley's
-*Enumerative Combinatorics*, vol. 1, together with the combinatorics of chessboards that they
-were invented for.
+classical sieve methods of enumerative combinatorics (inclusion–exclusion with weights, its
+determinantal form, and its bijective form by involutions), together with the combinatorics of
+chessboards for which they were invented: rook numbers, hit numbers, the ménage problem and
+Ferrers boards.
 
 The first group of results is inclusion–exclusion for weighted property counts. For a finite set
 A of objects, a set S of properties and a weight `w` on A, let `f_=(T)` and `f_≥(T)` be the total
@@ -13,10 +14,10 @@ weight of the objects whose set of properties is exactly T, respectively contain
 `Σ_X f_=(X) (y + 1)^{#X} = Σ_Y f_≥(Y) y^{#Y}` over any commutative semiring. When `f_≤(T)`, the
 weight of the objects whose properties lie in T, factors along the gaps
 `0 = s₀ < s₁ < ⋯ < s_k < s_{k+1} = n` of `T = {s₁, …, s_k} ⊆ {1, …, n}` as
-`h · e(s₀, s₁) ⋯ e(s_k, s_{k+1})`, the exact count `f_=(T)` is `h · det [e(s_i, s_{j+1})]`
-(Stanley's Proposition 2.2.6). The number of permutations of `{1, …, n}` with descent set exactly S
-is the determinant `det [C(n − s_i, s_{j+1} − s_i)]`, and its refinement by inversions is the same
-determinant of q-binomial coefficients.
+`h · e(s₀, s₁) ⋯ e(s_k, s_{k+1})`, the exact count `f_=(T)` is `h · det [e(s_i, s_{j+1})]`.
+The number of permutations of `{1, …, n}` with descent set exactly S is the determinant
+`det [C(n − s_i, s_{j+1} − s_i)]`, and its refinement by inversions is the same determinant of
+q-binomial coefficients `[n − s_i, s_{j+1} − s_i]_q`.
 
 The second group makes the sieve bijective. A sign-reversing involution on a finite signed set
 cancels all its non-fixed points in pairs, and the Garsia–Milne involution principle turns two
@@ -27,94 +28,77 @@ between their fixed-point sets. Sieve equivalence turns bijections `X ≃ X̃` a
 The third group is rook theory. For a board B, a finite set of cells in a product of a set of rows
 and a set of columns, `r_k(B)` is the number of ways to place k rooks on B with no two in a row or
 a column, and for a board inside an `n × n` square `N_j(B)` is the number of permutations whose
-graph meets B in exactly j cells. Then `Σ_j N_j x^j = Σ_k r_k (n − k)! (x − 1)^k`. For the ménage
-board this gives Touchard's formula
+graph meets B in exactly j cells. Marking a k-subset of the hits of a permutation and counting the
+marked pairs in two ways gives `Σ_j C(j, k) N_j = r_k (n − k)!`, hence
+`Σ_j N_j t^j = Σ_k r_k (n − k)! (t − 1)^k`. For the ménage board this gives Touchard's formula
 `M(n) = Σ_k (−1)^k (2n/(2n − k)) C(2n − k, k) (n − k)!` for the number of permutations w of
-`{1, …, n}` with `w(i) ≢ i, i + 1 (mod n)` for all i, when `n ≥ 2`. For a Ferrers board with columns of heights
-`b₁ ≤ ⋯ ≤ b_m`, `Σ_k r_k (x)_{m−k} = ∏_i (x + b_i − i + 1)`; two Ferrers boards are rook-equivalent
-exactly when these factors agree, and the rook-equivalence classes are counted by a product of
-multiset coefficients.
-
-The fourth group is Stanley's sieve for unimodal sequences: if `u(n)` is the number of
-compositions of n whose parts first weakly increase and then weakly decrease, then
-`Σ_n u(n) qⁿ = (Σ_{n ≥ 1} (−1)^{n−1} q^{n(n+1)/2}) ∏_{i ≥ 1} (1 − qⁱ)^{−2}`. The fifth is Stanley's
-form of the Lindström–Gessel–Viennot determinant: for lattice paths in `ℕ²` with right and down
-steps, a right step at height j weighted `x_j`, the total weight of the nonintersecting families
-from `(β_i, γ_i)` to `(α_i, δ_i)` is `det [h_{α_j − β_i}(x_{δ_j}, …, x_{γ_i})]` whenever no other
-pairing of sources and sinks admits a nonintersecting family, in particular whenever α, β, γ, δ
-are weakly increasing.
+`{1, …, n}` with `w(i) ≢ i, i + 1 (mod n)` for all i, when `n ≥ 2`. A Ferrers board with column
+heights `b₁ ≤ ⋯ ≤ b_m` factors in the falling-factorial basis,
+`Σ_k r_k (x)_{m−k} = ∏_i (x + b_i − i + 1)`; two Ferrers boards are rook-equivalent exactly when
+these factors agree, and the rook-equivalence classes are counted by a product of multiset
+coefficients.
 
 The roadmap builds on SymbolicMethodAndCombinatorialClasses, whose subset and binomial inversion
-formulas it applies to property counts; on NonintersectingPathsAndLGV, whose abstract
-Lindström–Gessel–Viennot lemma it specializes to weighted lattice paths; on MatchingPolynomial,
-whose matching numbers are the rook numbers of bipartite boards; and on PermutationStatistics,
-which provides descent sets, inversions and q-multinomial coefficients. Ferrers boards are
-Mathlib's Young diagrams.
+formulas it applies to property counts; on MatchingPolynomial, whose matching numbers are the rook
+numbers of bipartite boards; on WordAndPermutationStatistics, which provides descent sets,
+inversions, the descent classes `α_n(S)`, `β_n(S)` and q-multinomial coefficients; and on Tau
+Ceti's Gaussian binomial coefficients. It feeds IncidenceAlgebrasAndBinomialPosets, which takes
+the inversion-weighted descent-class formulas, and the falling-factorial factorization of Ferrers
+boards is the form in which normal ordering in the Weyl algebra uses rook numbers. Ferrers boards
+are Mathlib's Young diagrams.
 
-Layer 1 builds inclusion–exclusion for property counts, the symmetric case, the Hessenberg
-determinant behind Proposition 2.2.6, and the descent-set determinants. Layer 2 builds
-sign-reversing involutions, the involution principle and sieve equivalence. Layer 3 builds rook
-and hit numbers, the ménage problem, and Ferrers boards. Layer 4 builds the unimodality predicate,
-double partitions and V-partitions, and the generating function of unimodal sequences. Layer 5
-builds the weighted right/down grid, the crossing lemma and Stanley's determinant.
+Layer 1 builds inclusion–exclusion for property counts, the symmetric case, the unit Hessenberg
+determinant and the determinantal sieve, and the descent-set determinants with their
+q-analogues. Layer 2 builds sign-reversing involutions, the involution principle and sieve
+equivalence. Layer 3 builds rook and hit numbers, the ménage problem, the Ferrers factorization
+and rook equivalence.
 
 ## Conventions
 
 - **Properties and weights.** Objects form a finite type `A`; property labels form a type `S`
   with decidable equality; the properties of an object are `P : A → Finset S`. Weights are
   `w : A → G` with `G` an additive commutative monoid, a group wherever a sign appears.
-  `f_=(T)`, `f_≥(T)`, `f_≤(T)` are `weightExact P w T`, `weightAtLeast P w T`,
-  `weightAtMost P w T` of §1.1. Statements with sums over all subsets of S assume `[Fintype S]`.
+  `f_=(T)`, `f_≥(T)`, `f_≤(T)` are `exactWeight P w T`, `atLeastWeight P w T`,
+  `atMostWeight P w T` of §1.1. Statements with sums over all subsets of S assume `[Fintype S]`.
 - **Coefficients.** Every identity is stated over the most general commutative (semi)ring for
-  which it holds, and counts are natural numbers (`Finset.card`, `Fintype.card`, `Set.ncard`).
-  No statement is over ℚ: a quotient that Stanley writes, such as `2n/(2n − k) · C(2n − k, k)` or
-  `1/(s_{j+1} − s_i)!`, is replaced by an integer form, stated explicitly.
-- **Polynomials and series.** Polynomials are Mathlib's `R[X]`, multivariate polynomials
-  `MvPolynomial ℕ R`, formal power series `PowerSeries R`; infinite sums and products of series are
-  taken in Mathlib's coefficientwise topology `PowerSeries.WithPiTopology`. The falling factorial
-  `(x)_i` is Mathlib's `descPochhammer ℤ i`.
+  which it holds, and counts are natural numbers (`Finset.card`, `Fintype.card`, `Nat.card`,
+  `Set.ncard`). No statement is over ℚ: a quotient that Stanley writes, such as
+  `2n/(2n − k) · C(2n − k, k)` or `1/(s_{j+1} − s_i)!`, is replaced by an integer form, stated
+  explicitly.
+- **Polynomials.** Polynomials are Mathlib's `R[X]`. The falling factorial `(x)_i` is Mathlib's
+  `descPochhammer ℤ i`. The Gaussian binomial coefficient `[n, k]_q` is Tau Ceti's
+  `TauCeti.gaussianBinomial q n k`, for q in any semiring; it is `0` for `k > n`.
 - **Binomial coefficients.** `C(a, b)` is `Nat.choose a b`, which is `0` for `b > a`. Where
-  Stanley writes `C(a, b)` with `b` a difference that may be negative, and means `0` then, the
-  statement says so: the natural-number difference would give `C(a, 0) = 1` instead.
+  Stanley writes `C(a, b)` or `[a, b]_q` with `b` a difference that may be negative, and means `0`
+  then, the statement says so: the natural-number difference would give `C(a, 0) = 1` instead.
 - **Cut sequences.** For `T = {t₁ < ⋯ < t_k}` a finite set of natural numbers and `n ≥ t_k`, the
   cut sequence of `T` in `[0, n]` is `(s₀, …, s_{k+1}) = (0, t₁, …, t_k, n)`, the function
   `cutSeq T n : Fin (k + 2) → ℕ` of §1.3. Determinants indexed by it have rows and columns
   `0, …, k`.
-- **Descents.** Descent sets, inversions and the counts `α_n(S)`, `β_n(S)` are those of
-  PermutationStatistics: a permutation w of `Fin n` is read as the word `w(0) ⋯ w(n − 1)`, its
-  descents are the positions `j` with `j + 1 < n` and `w(j + 1) < w(j)`, and Stanley's descent set
-  `D(w) ⊆ {1, …, n − 1}` is their image under `j ↦ j + 1`. Here `S ⊆ {1, …, n − 1}` is read in
-  Stanley's indexing.
+- **Descents and inversions.** Descent sets, inversions and the counts `α_n(S)`, `β_n(S)` are
+  those of WordAndPermutationStatistics: a permutation w of `Fin n` is read as the word
+  `w(0) ⋯ w(n − 1)`, its descents are the positions `j` with `j + 1 < n` and `w(j + 1) < w(j)`,
+  and Stanley's descent set `D(w) ⊆ {1, …, n − 1}` is their image under `j ↦ j + 1`. Here
+  `S ⊆ {1, …, n − 1}` is read in Stanley's indexing. `inv(w)` is the number of elements of Tau
+  Ceti's `Finset.inversions w univ`, the pairs `i < j` with `w j < w i`.
+- **Signs.** A signed finite set is a `Finset` `X` of a type ι with a sign `ε : ι → ℤˣ`; its
+  positive part is `{x ∈ X | ε x = 1}`.
 - **Boards.** A board is `B : Finset (α × β)`, rows in `α` and columns in `β`. A set of cells is
   nonattacking when the two projections are injective on it. The graph of a permutation
   `w : Equiv.Perm α` of a finite type is `{(i, w i)}`, and hit numbers are defined for boards
   `B : Finset (α × α)` with `n = Fintype.card α`. Points on a circle of size m are `Fin m` with
   successor `finRotate m`.
-- **Ferrers boards are Young diagrams.** A Ferrers board is the set of cells `μ.cells` of a Mathlib
-  `YoungDiagram μ`, rows and columns numbered from `0`, row j of length `μ.rowLen j` (`0` past the
-  last row). Stanley draws the Ferrers board of shape `0 ≤ b₁ ≤ ⋯ ≤ b_m` with m columns of heights
-  `b_i`; it is the board of the Young diagram with `μ.rowLen j = b_{m−j}` for `j < m`, which has at
-  most m nonempty rows, after exchanging rows and columns, and rook numbers are invariant under that
-  exchange. So m is any bound for the number of rows `μ.colLen 0`, Stanley's empty columns are the
-  rows `j` with `μ.rowLen j = 0`, and Stanley's `s_i = b_i − i + 1` is, for `i = m − j`,
-  `s = μ.rowLen j + j + 1 − m`. The staircase `(0, 1, …, m − 1)` is the diagram with
+- **Ferrers boards.** A Ferrers board is given in either of two equivalent ways. By column
+  heights: for `b : Fin m → ℕ` weakly increasing, `columnBoard b` is the set of cells `(r, i)`
+  with `r < b i`, Stanley's board of shape `(b₁, …, b_m)` with columns indexed from `0`, so that
+  Stanley's `s_i = b_i − i + 1` is `b i − i` for the column `i` counted from `0`. As a Young
+  diagram: the set of cells `μ.cells` of a Mathlib `YoungDiagram μ`, rows and columns numbered
+  from `0`, row j of length `μ.rowLen j` (`0` past the last row). The column board of `b` is the
+  Young diagram with `μ.rowLen j = b_{m−1−j}` for `j < m` after exchanging rows and columns, and
+  rook numbers are invariant under that exchange. So m is any bound for the number of rows
+  `μ.colLen 0`, Stanley's empty columns are the rows `j` with `μ.rowLen j = 0`, and Stanley's `s`
+  for the row j is `μ.rowLen j + j + 1 − m`. The staircase `(0, 1, …, m − 1)` is the diagram with
   `μ.rowLen j = m − 1 − j`.
-- **Unimodality.** The predicates of §4.1 call the empty list unimodal. Stanley's unimodal
-  sequences of weight n are nonempty compositions, so `u(0) = 0`.
-- **Partitions.** Partitions are Young diagrams (Mathlib `YoungDiagram`, with
-  `YoungDiagram.equivPartition` to `Nat.Partition`); the k-th largest part of μ, zero-indexed and
-  `0` past the last part, is `μ.rowLen k`, and the size is `μ.card`. Compositions are Mathlib's
-  `Composition n` with parts `Composition.blocks`.
-- **Lattice paths.** Paths in `ℕ²` take Stanley's steps `(1, 0)` (right) and `(0, −1)` (down).
-  They are the quiver paths of the grid quiver `RightDownGrid` of §5.1, a structure with two
-  natural-number coordinates `x`, `y`. A right step from `(i, j)` has weight `X j` in
-  `MvPolynomial ℕ R` and a down step weight `1`. Path weights, vertex lists, the path matrix,
-  vertex-disjoint families and their total weight `disjointWeight` are those of
-  NonintersectingPathsAndLGV (Tau Ceti `TauCeti.Quiver.pathMatrix`,
-  `TauCeti.Quiver.IsVertexDisjoint`, `TauCeti.Quiver.disjointWeight`). Source i is `(β_i, γ_i)` and
-  sink j is `(α_j, δ_j)`. A family of type σ has its i-th path from source `σ i` to sink i, as in
-  that roadmap; Stanley permutes the sinks instead (`B(w(α), β, γ, w(δ))`), which describes the same
-  families.
 
 ## Layer 1: inclusion–exclusion
 
@@ -122,9 +106,9 @@ builds the weighted right/down grid, the crossing lemma and Stanley's determinan
 
 Define, for `P : A → Finset S` and `w : A → G`,
 
-- `weightExact P w T = Σ_{x : P x = T} w x` (`f_=`),
-- `weightAtLeast P w T = Σ_{x : T ⊆ P x} w x` (`f_≥`),
-- `weightAtMost P w T = Σ_{x : P x ⊆ T} w x` (`f_≤`).
+- `exactWeight P w T = Σ_{x : P x = T} w x` (`f_=`),
+- `atLeastWeight P w T = Σ_{x : T ⊆ P x} w x` (`f_≥`),
+- `atMostWeight P w T = Σ_{x : P x ⊆ T} w x` (`f_≤`).
 
 Prove:
 
@@ -146,16 +130,17 @@ formulas are SymbolicMethodAndCombinatorialClasses §1.1 (`Finset.sum_superset_e
 `Σ_{Y ⊆ X} y^{#Y}` and regroup; (2.24) is its image under `y ↦ x − 1`. (2.7) is Mathlib's
 `Finset.inclusion_exclusion_sum_inf_compl` grouped by `#T`.
 
-*Source:* EC1 §2.1, (2.1)–(2.8), and (2.24)–(2.25) in §2.3; Axiom
+*Source:* EC1 §2.1, (2.1)–(2.8), pp. 223–226, and (2.24)–(2.25), p. 232; Riordan, Ch. 3
+<!-- UNVERIFIED: Riordan chapter number for inclusion–exclusion -->; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/Basic.lean`.
 
 *Needs:* SymbolicMethodAndCombinatorialClasses §1.1; Mathlib
 `Finset.inclusion_exclusion_sum_inf_compl`, `Finset.sum_powerset_neg_one_pow_card`,
 `Finset.sum_fiberwise`, `Polynomial.aeval`.
 
-*Suggested form:* `weightExact_eq_sum_superset`, `weightExact_eq_sum_subset`,
-`sum_weightExact_mul_X_add_one_pow`, `sum_weightExact_mul_X_pow` and `weightAtLeast_setFamily` in
-`Suggested.lean`.
+*Suggested form:* `exactWeight`, `atLeastWeight`, `atMostWeight`,
+`exactWeight_eq_sum_superset`, `exactWeight_eq_sum_subset`, `sum_exactWeight_mul_X_add_one_pow`,
+`sum_exactWeight_mul_X_pow` and `atLeastWeight_setFamily` in `Suggested.lean`.
 
 **Checks.**
 
@@ -173,29 +158,30 @@ Prove, for finite S with `#S = n`:
 
 - if `f_=(T) = a(n − #T)` for all T, then `f_≥(T) = Σ_{i ≤ m} C(m, i) a(i)` with `m = n − #T`;
 - if `f_≥(T) = b(n − #T)` for all T (G a group), then `f_=(T) = Σ_{i ≤ m} (−1)^{m − i} C(m, i) b(i)`
-  with `m = n − #T`, and in particular `f_=(∅) = Δⁿ b (0)`, with Mathlib's forward difference
-  `fwdDiff 1`;
+  with `m = n − #T`;
 - the inverse of the `(n + 1) × (n + 1)` matrix `[C(j, i)]_{0 ≤ i, j ≤ n}` over any commutative ring
-  is `[(−1)^{j − i} C(j, i)]`.
+  is `[(−1)^{j − i} C(j, i)]`;
+- Proposition 2.2.2, the symmetric case read as a finite difference: if `g : ℕ → ℤ` is such that
+  for every `T ⊆ S` the number of `x ∈ A` lacking at most the properties in T (that is, with
+  `S − T ⊆ P x`) is `g(#T)`, then the number of `x ∈ A` with `P x = ∅` is `Δⁿ g (0)`, with
+  Mathlib's forward difference `fwdDiff 1`.
 
-Prove Proposition 2.2.2: let `B_n` and `S_n` be finite types with `#S_n = n` and properties
-`P_n : B_n → Finset S_n`, and suppose there is one function `g : ℕ → ℤ` such that for every n and
-every `T ⊆ S_n` the number of `x ∈ B_n` lacking at most the properties in T (that is, with
-`S_n − T ⊆ P_n x`) is `g(#T)`. Then the number of `x ∈ B_n` with `P_n x = ∅` is `Δⁿ g (0)` for every
-n.
+Stanley states Proposition 2.2.2 for a family `(B_n, S_n)` with one g for all n; the conclusion
+at each n uses the hypothesis at that n only, which is the form stated here.
 
 Route: (2.3) and (2.4) of §1.1 grouped by `#Y`, with SymbolicMethodAndCombinatorialClasses §1.2
-for the passage between the two forms and Mathlib's `fwdDiff_iter_eq_sum_shift` for `Δⁿ`. For
-Proposition 2.2.2 apply the second statement to `B_n`, where the number of objects with at least
-the properties in a set of size `n − i` is `g(i)`.
+for the passage between the two forms. For Proposition 2.2.2 the number of objects with at least
+the properties in a set of size `n − i` is `g(i)`, so the second statement at `T = ∅` gives
+`Σ_i (−1)^{n−i} C(n, i) g(i)`, which is `Δⁿ g (0)` by Mathlib's `fwdDiff_iter_eq_sum_shift`.
 
-*Source:* EC1 §2.1 (symmetric case, (2.9)–(2.10)), Proposition 2.2.2, Examples 2.2.1 and 2.2.3;
-Axiom `EnumerativeCombinatorics/InclusionExclusion/Basic.lean`.
+*Source:* EC1 §2.1 (symmetric case, (2.9)–(2.10)), Proposition 2.2.2, Examples 2.2.1 and 2.2.3,
+pp. 226–228; Riordan, Ch. 3 <!-- UNVERIFIED: Riordan locator for the symmetric case -->; Axiom
+`EnumerativeCombinatorics/InclusionExclusion/Basic.lean`.
 
 *Needs:* §1.1; SymbolicMethodAndCombinatorialClasses §1.2; Mathlib `fwdDiff`,
 `fwdDiff_iter_eq_sum_shift`, `Matrix.inv_eq_left_inv`.
 
-*Suggested form:* `weightExact_of_symmetric` and `card_none_eq_fwdDiff_iter` in `Suggested.lean`.
+*Suggested form:* `exactWeight_of_symmetric` and `card_none_eq_fwdDiff_iter` in `Suggested.lean`.
 
 **Checks.**
 
@@ -204,12 +190,13 @@ Axiom `EnumerativeCombinatorics/InclusionExclusion/Basic.lean`.
 - Permutations of the multiset `{1², 2², …, n²}` with no two equal neighbours, with property i
   "the two i's are adjacent": the symmetric case applies with `b(i) = (n + i)!/2^i`, an integer,
   and gives `h(n) = Σ_i (−1)^{n−i} C(n, i) (n + i)!/2^i = 1, 0, 2, 30, 864` for `n = 0, …, 4`,
-  which agrees with direct enumeration. Proposition 2.2.2 does not apply: the number of objects
-  lacking at most the properties in T is `(n + #T)!/2^{#T}`, which depends on n.
+  which agrees with direct enumeration. Here the number of objects lacking at most the properties
+  in T is `(n + #T)!/2^{#T}`, a function of `#T` for each fixed n, so Proposition 2.2.2 applies at
+  each n with its own g.
 - `[C(j, i)]_{0 ≤ i, j ≤ 3}` has rows `1 1 1 1`, `0 1 2 3`, `0 0 1 3`, `0 0 0 1`, and its inverse
   has rows `1 −1 1 −1`, `0 1 −2 3`, `0 0 1 −3`, `0 0 0 1`.
 
-### 1.3 Unit Hessenberg determinants and Proposition 2.2.6
+### 1.3 Unit Hessenberg determinants and the determinantal sieve
 
 Define `cutSeq T n : Fin (#T + 2) → ℕ`, the cut sequence `(0, t₁, …, t_k, n)` of
 `T = {t₁ < ⋯ < t_k}` (with Mathlib's `Finset.orderEmbOfFin`).
@@ -239,13 +226,13 @@ writes `f_=(T)` as the signed sum of `f_≤(Y)` over `Y ⊆ T`, and the cut sequ
 subsequence of that of T; apply the expansion to `f(i, j) = e(s_i, s_j)`. When `n ∈ T` the value
 `f(k + 1, k) = e(n, n) = 1` is not `0`, but neither the matrix nor the expansion uses it.
 
-*Source:* EC1 Proposition 2.2.6 and the discussion before (2.16); Axiom
+*Source:* EC1 Proposition 2.2.6 and the discussion before (2.16), pp. 228–230; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/Determinant.lean`.
 
 *Needs:* §1.1; Mathlib `Finset.orderEmbOfFin`, `Matrix.det_apply`, `Matrix.det_succ_row_zero`,
 `Matrix.IsUpperHessenberg`.
 
-*Suggested form:* `cutSeq`, `det_unitHessenberg` and `weightExact_eq_mul_det` in
+*Suggested form:* `cutSeq`, `det_unitHessenberg` and `exactWeight_eq_mul_det` in
 `Suggested.lean`.
 
 **Checks.**
@@ -258,138 +245,158 @@ subsequence of that of T; apply the expansion to `f(i, j) = e(s_i, s_j)`. When `
 
 ### 1.4 Permutations with a given descent set
 
-Prove, for `S = {s₁ < ⋯ < s_k} ⊆ {1, …, n − 1}` with cut sequence `(s₀, …, s_{k+1})` in `[0, n]`:
+Prove, for `S = {s₁ < ⋯ < s_k} ⊆ {1, …, n − 1}` with cut sequence `(s₀, …, s_{k+1})` in `[0, n]`,
+the sums running over the permutations w of `Fin n`:
 
 - (2.16), with the factorials cleared: `β_n(S) = det [C(s_{j+1}, s_i)]_{0 ≤ i, j ≤ k}`;
 - (2.17): `β_n(S) = det [C(n − s_i, s_{j+1} − s_i)]_{0 ≤ i, j ≤ k}`, the entry being `0` when
   `s_{j+1} < s_i`;
-- (2.20): `Σ_{D(w) ⊆ S} q^{inv(w)}` is the q-multinomial coefficient
-  `[n; s₁ − s₀, s₂ − s₁, …, s_{k+1} − s_k]_q` in `ℤ[q]`, the sum over the permutations w of
-  `Fin n`;
-- (2.21), in `ℤ[q]`: `β_n(S, q) = Σ_{D(w) = S} q^{inv(w)}` equals `det [[s_{j+1}, s_i]_q]` and
-  `det [[n − s_i, s_{j+1} − s_i]_q]`, the q-binomial coefficients of PermutationStatistics §5.1,
-  the entry being `0` when `s_{j+1} < s_i`.
+- (2.20), for q in any commutative semiring: `Σ_{D(w) ⊆ S} q^{inv(w)}` equals the q-multinomial
+  coefficient `[n; s₁ − s₀, s₂ − s₁, …, s_{k+1} − s_k]_q` of WordAndPermutationStatistics §1.3, and
+  equals both products of Gaussian binomial coefficients `∏_{0 ≤ i ≤ k} [s_{i+1}, s_i]_q` and
+  `∏_{0 ≤ i ≤ k} [n − s_i, s_{i+1} − s_i]_q`;
+- (2.21), for q in any commutative ring: `β_n(S, q) = Σ_{D(w) = S} q^{inv(w)}` equals
+  `det [[s_{j+1}, s_i]_q]_{0 ≤ i, j ≤ k}` and `det [[n − s_i, s_{j+1} − s_i]_q]_{0 ≤ i, j ≤ k}`,
+  the entry of the second being `0` when `s_{j+1} < s_i`.
 
 Stanley's (2.16) and (2.21) with denominators, `β_n(S) = n! det [1/(s_{j+1} − s_i)!]` over ℚ and
 its q-analogue, follow from the first and fourth statements by scaling row i by `s_i!` and column j
 by `1/s_{j+1}!`; they are not stated.
 
-Route: Proposition 2.2.6 with `A = Equiv.Perm (Fin n)`, `P w = D(w)` and weight `1` (resp.
-`q^{inv(w)}`), so that `f_≤ = α_n` (resp. its q-analogue) and `f_= = β_n`. The multinomial
-coefficient `α_n(T) = n!/∏_i (s_{i+1} − s_i)!` of PermutationStatistics §2.1 factors as
-`∏_i C(s_{i+1}, s_i)`, which is the hypothesis of Proposition 2.2.6 with `e(i, j) = C(j, i)`, and as
-`∏_i C(n − s_i, s_{i+1} − s_i)`, the case `e(i, j) = C(n − i, j − i)` for `i ≤ j` and `0` otherwise;
-both satisfy `e(i, i) = 1` and `e(i, j) = 0` for `j < i`.
-For (2.20): a permutation w has `D(w) ⊆ S` exactly when `w⁻¹` is a shuffle of the blocks
-`[s_i + 1, s_{i+1}]`; standardization identifies the shuffles with the permutations of the multiset
-`{1^{s₁ − s₀}, 2^{s₂ − s₁}, …}` preserving inversions, `inv(w) = inv(w⁻¹)` (PermutationStatistics
-§1.2), and the inversion generating function of multiset permutations is the q-multinomial
-coefficient (PermutationStatistics §5.1). The q-multinomial coefficient factors as products of
-q-binomials in the same two ways.
+Route: Proposition 2.2.6 (§1.3) with `A = Equiv.Perm (Fin n)`, `P w = D(w)` and weight `1`
+(resp. `q^{inv(w)}`), so that `f_≤ = α_n` (resp. its q-analogue) and `f_= = β_n`. The multinomial
+coefficient `α_n(T) = n!/∏_i (s_{i+1} − s_i)!` of WordAndPermutationStatistics §2.1 factors as
+`∏_i C(s_{i+1}, s_i)`, which is the hypothesis of Proposition 2.2.6 with `e(i, j) = C(j, i)`, and
+as `∏_i C(n − s_i, s_{i+1} − s_i)`, the case `e(i, j) = C(n − i, j − i)` for `i ≤ j` and `0`
+otherwise; both satisfy `e(i, i) = 1` and `e(i, j) = 0` for `j < i`, and so do their q-analogues
+`e(i, j) = [j, i]_q` and `[n − i, j − i]_q` (`TauCeti.gaussianBinomial_self`,
+`TauCeti.gaussianBinomial_eq_zero_of_lt`). For (2.20): a permutation w has `D(w) ⊆ S` exactly
+when `w⁻¹` is a shuffle of the blocks `[s_i + 1, s_{i+1}]`; standardization identifies the
+shuffles with the words of content `{0^{s₁ − s₀}, 1^{s₂ − s₁}, …}` preserving inversions,
+`inv(w) = inv(w⁻¹)` (WordAndPermutationStatistics §1.2), and the inversion generating function of
+the words of a given content is the q-multinomial coefficient (WordAndPermutationStatistics §1.3),
+which factors as either product of Gaussian binomial coefficients by peeling off the first,
+respectively the last, block.
 
-*Source:* EC1 Examples 2.2.4 and 2.2.5, (2.15)–(2.21). Not formalized by Axiom.
+*Source:* EC1 Examples 2.2.4 and 2.2.5, (2.15)–(2.21), pp. 228–230; P. A. MacMahon,
+*Combinatory Analysis*, vol. 1, p. 190 (the count of permutations by descent set); R. P. Stanley
+(1976) for the q-analogue. Not formalized by Axiom.
 
-*Needs:* §1.3; PermutationStatistics §1.1, §1.2, §2.1, §5.1.
+*Needs:* §1.3; WordAndPermutationStatistics §§1.1, 1.2, 2.1; WordAndPermutationStatistics §1.3;
+Tau Ceti `TauCeti.gaussianBinomial`, `TauCeti.gaussianBinomial_self`,
+`TauCeti.gaussianBinomial_eq_zero_of_lt`, `TauCeti.gaussianBinomial_one`, `Finset.inversions`.
 
-*Suggested form:* `card_descentSet_eq_det_choose` and `card_descentSet_eq_det_choose'` in
-`Suggested.lean`.
+*Suggested form:* `card_descentSet_eq_det_choose`, `card_descentSet_eq_det_choose'`,
+`sum_pow_inv_descentSet_subset_eq_prod`, `sum_pow_inv_descentSet_eq_det` and
+`sum_pow_inv_descentSet_eq_det'` in `Suggested.lean`, where `stanleyDescentSet w` stands for the
+image under `j ↦ j + 1` of the descent set of WordAndPermutationStatistics §1.1 and the
+q-multinomial coefficient is written out as the first product.
 
 **Checks.**
 
 - `n = 8`, `S = {1, 5}`: `β_8(S) = 217` (Stanley), with `det [[1, 1, 1], [1, 5, 8], [0, 1, 56]]`
   from `C(s_{j+1}, s_i)` and `det [[8, 56, 1], [1, 35, 1], [0, 1, 1]]` from (2.17), both `217`; and
-  `β_8(S, q) = q² + 3q³ + 6q⁴ + 9q⁵ + 13q⁶ + 17q⁷ + 21q⁸ + 23q⁹ + 24q¹⁰ + 23q¹¹ + 21q¹² + 18q¹³
-  + 14q¹⁴ + 10q¹⁵ + 7q¹⁶ + 4q¹⁷ + 2q¹⁸ + q¹⁹`.
-- For every `n ≤ 6` and every `S ⊆ {1, …, n − 1}`, both determinant forms equal the number of
-  permutations of `Fin n` with descent set S, their q-analogues equal `β_n(S, q)`, and (2.20) holds.
+  both q-determinants give `β_8(S, q) = q² + 3q³ + 6q⁴ + 9q⁵ + 13q⁶ + 17q⁷ + 21q⁸ + 23q⁹ + 24q¹⁰
+  + 23q¹¹ + 21q¹² + 18q¹³ + 14q¹⁴ + 10q¹⁵ + 7q¹⁶ + 4q¹⁷ + 2q¹⁸ + q¹⁹`, whose value at `q = 1` is
+  `217`.
+- For every `n ≤ 6` and every `S ⊆ {1, …, n − 1}`, as polynomials in q: both q-determinants equal
+  `β_n(S, q)` and both products of (2.20) equal `Σ_{D(w) ⊆ S} q^{inv(w)}`; at `q = 1`
+  (`TauCeti.gaussianBinomial_one`) these are the binomial statements.
 - The zero convention matters: for `n = 3`, `S = {1, 2}` (only `w = 321`, so `β = 1`), (2.17) is
   `det [[3, 3, 1], [1, 2, 1], [0, 1, 1]] = 1`; reading `C(n − s_i, s_{j+1} − s_i)` with
   natural-number subtraction puts `C(1, 0) = 1` in place of the `0` and gives `2`.
 - `S = ∅`: the identity is the only permutation without descents, and both determinants are
-  `1 × 1` with entry `C(n, 0) = C(n − 0, n − 0) = 1`.
+  `1 × 1` with entry `C(n, 0) = C(n − 0, n − 0) = 1`. At the other extreme,
+  `S = {1, …, n − 1}`, the left side of (2.20) is the sum over all permutations and the first
+  product is `∏_{i < n} [i + 1, i]_q = [n]_q!` (checked for `n = 4`).
 
 ### Dependencies
 
 §1.1 uses SymbolicMethodAndCombinatorialClasses §1.1; §1.2 uses §1.1 and
-SymbolicMethodAndCombinatorialClasses §1.2; §1.3 uses §1.1; §1.4 uses §1.3 and
-PermutationStatistics §§1.1, 1.2, 2.1 and 5.1.
+SymbolicMethodAndCombinatorialClasses §1.2; §1.3 uses §1.1; §1.4 uses §1.3,
+WordAndPermutationStatistics §§1.1, 1.2, 2.1 and WordAndPermutationStatistics §1.3.
 
 ## Layer 2: involutions
 
 ### 2.1 Sign-reversing involutions and the combinatorial sieve
 
-Define `IsSignReversingInvolution X Xp τ` for `X Xp : Finset ι` and `τ : ι → ι`: τ maps X into X,
-`τ (τ x) = x` on X, for `x ∈ X` with `τ x ≠ x` exactly one of `x`, `τ x` lies in `Xp`, and every
-fixed point of τ in X lies in `Xp`. The positive part is `X ∩ Xp`, the negative part `X − Xp`.
+Define `SignReversingInvolution X ε`, for a finite set `X : Finset ι` with signs `ε : ι → ℤˣ`: a
+map `τ : ι → ι` (the field `toFun`) with `τ` mapping X into X, `τ (τ x) = x` on X,
+`ε (τ x) = −ε x` for `x ∈ X` with `τ x ≠ x`, and `ε x = 1` for every fixed point x of τ in X.
 
 Prove:
 
 - weighted cancellation: for `τ` an involution of a finite set X and `f : ι → G` into an additive
   commutative group with `f(τ x) = −f(x)` whenever `τ x ≠ x`,
   `Σ_{x ∈ X} f(x) = Σ_{x ∈ X, τ x = x} f(x)`;
-- (2.31): for a sign-reversing involution, `#Fix(τ) = #(X ∩ Xp) − #(X − Xp)`;
-- the involution of the combinatorial sieve: for a linear order on a finite S, on the set
-  `X = {(x, Y) | Y ⊆ P x}` with positive part `#Y` even, the map
-  `(x, Y) ↦ (x, Y Δ {min P x})`, the identity when `P x = ∅` (`toggleMin`), is a sign-reversing
-  involution whose fixed points are the `(x, ∅)` with `P x = ∅`;
+- (2.31): for a sign-reversing involution, `#Fix(τ) = Σ_{x ∈ X} ε x`, that is, the size of the
+  positive part minus that of the negative part;
+- the involution of the combinatorial sieve (`sieveInvolution`): for a linear order on a finite S,
+  on the set `X = {(x, Y) | Y ⊆ P x}` signed by `(−1)^{#Y}`, the map
+  `(x, Y) ↦ (x, Y Δ {min P x})`, the identity when `P x = ∅`, is a sign-reversing involution whose
+  fixed points are the `(x, ∅)` with `P x = ∅`;
 - Stanley's bijection σ: `M ⊔ N ≃ N'`, where `M = {x | P x = ∅}`,
   `N = {(x, Y) | Y ⊆ P x, #Y odd}`, `N' = {(x, Y) | Y ⊆ P x, #Y even}`, sending `x ∈ M` to `(x, ∅)`
   and `(x, Y) ∈ N` to its image under the involution;
 - (2.30): for weights in an additive commutative monoid,
   `f_=(∅) + Σ_{#Y odd} f_≥(Y) = Σ_{#Y even} f_≥(Y)`.
 
-Route: the cancellation is Mathlib's `Finset.sum_involution` applied to the non-fixed points. For
-(2.30) sum w over both sides of σ: `Σ_{(x,Y) ∈ N} w x = Σ_{#Y odd} f_≥(Y)` by exchanging the order
-of summation, and likewise for `N'`.
+Route: the cancellation is Mathlib's `Finset.sum_involution` applied to the non-fixed points, and
+(2.31) is the case `f = ε`. For (2.30) sum w over both sides of σ:
+`Σ_{(x,Y) ∈ N} w x = Σ_{#Y odd} f_≥(Y)` by exchanging the order of summation, and likewise for
+`N'`.
 
-*Source:* EC1 §2.6, (2.30)–(2.31); Axiom
-`EnumerativeCombinatorics/InclusionExclusion/SignReversingInvolution.lean`.
+*Source:* EC1 §2.6, (2.30)–(2.31), pp. 242–243; D. Zeilberger (1984), the involution of the
+combinatorial sieve; Axiom `EnumerativeCombinatorics/InclusionExclusion/SignReversingInvolution.lean`.
 
 *Needs:* §1.1; Mathlib `Finset.sum_involution`, `Function.fixedPoints`, `Finset.min'`,
 `symmDiff`.
 
-*Suggested form:* `IsSignReversingInvolution`, `IsSignReversingInvolution.card_fixed`,
-`sum_eq_sum_fixed_of_involution`, `toggleMin`, `isSignReversingInvolution_toggleMin` and
-`weightExact_empty_add_sum_odd` in `Suggested.lean`.
+*Suggested form:* `SignReversingInvolution`, `SignReversingInvolution.card_fixed`,
+`sum_eq_sum_fixed_of_involution`, `sieveInvolution`, `sieveInvolution_eq_self_iff` and
+`exactWeight_empty_add_sum_odd` in `Suggested.lean`.
 
 **Checks.**
 
-- `X = {1, 2, 3}`, `τ` swapping 1 and 2 and fixing 3, `Xp = {1, 3}`: `#Fix = 1 = 2 − 1`.
+- `X = {1, 2, 3}`, `τ` swapping 1 and 2 and fixing 3, `ε = (1, −1, 1)`: `#Fix = 1 = 1 − 1 + 1`.
 - `S = ∅`: every `P x = ∅`, `N = ∅`, and σ identifies A with `N' = {(x, ∅)}`.
 - Toggling `min Y` instead of `min P x` is not an involution: it sends `(x, {i})` to `(x, ∅)`, which
   it fixes.
 
 ### 2.2 The involution principle and sieve equivalence
 
-Let `X`, `X'` be finite types with sign-reversing involutions `τ`, `τ'` (positive parts `Xp`,
-`Xp'`) and a sign-preserving bijection `f : X ≃ X'` (`f x ∈ Xp' ↔ x ∈ Xp`). Write
-`ψ = τ ∘ f⁻¹ ∘ τ' ∘ f`. Define `involutionPrincipleMap τ τ' f`, sending x to `f(ψⁿ x)` for the least
-n with `f(ψⁿ x)` fixed by `τ'` (and to `f x` if there is none). Prove that such an n exists for every
-`x ∈ Fix τ`, and the involution principle: the map is a bijection from `Fix τ` onto `Fix τ'`
-(`Set.BijOn`); provide the resulting `Equiv` (`Set.BijOn.equiv`).
+Define `firstExit φ p a`, for `φ : X' → X'`, a predicate p on X' and `a : X'`: the point `φⁿ a`
+for the least n with `p (φⁿ a)`, and `a` if there is none.
+
+Let `X`, `X'` be finite types with sign-reversing involutions `τ`, `τ'` of `univ` (signs `ε`,
+`ε'`) and a sign-preserving bijection `f : X ≃ X'` (`ε' (f x) = ε x`). Write
+`φ = f ∘ τ ∘ f⁻¹ ∘ τ'`. Prove that for every `x ∈ Fix τ` some `φⁿ (f x)` is fixed by `τ'`, and the
+involution principle: `x ↦ firstExit φ (· ∈ Fix τ') (f x)` is a bijection from `Fix τ` onto
+`Fix τ'` (`Set.BijOn`); provide the resulting `Equiv` (`Set.BijOn.equiv`). It is Stanley's
+`f((τ f⁻¹ τ̃ f)ⁿ x)`, since `f ∘ (τ ∘ f⁻¹ ∘ τ' ∘ f) = φ ∘ f`.
 
 Let `X`, `X'` be types with X finite, `Y ⊆ X`, `Y' ⊆ X'`, `f : X ≃ X'` and `g : Y ≃ Y'`; X and X'
-may be the same type. Define the step `s = g⁻¹ ∘ f` where `f x ∈ Y'` and the identity elsewhere
-(`sieveStep`), and `sieveEquivalenceMap`, sending x to `f(sⁿ x)` for the least n with
-`f(sⁿ x) ∉ Y'`. Prove that for `x ∉ Y` there is exactly one n with `f(s^m x) ∈ Y'` for `m < n` and
-`f(sⁿ x) ∉ Y'`, and sieve equivalence: the map is a bijection from `X − Y` onto `X' − Y'`. Prove
-(2.34): if `X = X'`, `f = id` and `Y ∩ Y' = ∅`, then the map is `g⁻¹` on `Y'` and the identity on
+may be the same type. Define the return map `sieveReturn f g : X' → X'`, `y ↦ f (g⁻¹ y)` for
+`y ∈ Y'` and the identity elsewhere. Prove that for `x ∉ Y` some iterate of the return map at
+`f x` leaves `Y'`, and sieve equivalence: `x ↦ firstExit (sieveReturn f g) (· ∉ Y') (f x)` is a
+bijection from `X − Y` onto `X' − Y'`; this is Stanley's `f((g⁻¹ f)ⁿ x)` of (2.33). Prove (2.34):
+if `X = X'`, `f = id` and `Y ∩ Y' = ∅`, then the bijection is `g⁻¹` on `Y'` and the identity on
 the rest of `X − Y`.
 
 Route: the graph on `X ⊔ X'` with edges `x — τ x`, `x' — τ' x'` and `x — f x` has maximum degree
 two, so its components are paths and cycles; the paths join `Fix τ` to `Fix τ'`, and the iteration
-walks along them. Finiteness gives termination: the orbit of x under ψ cannot return to an earlier
+walks along them. Finiteness gives termination: the orbit under φ cannot return to an earlier
 point before leaving through a fixed point, by injectivity. Sieve equivalence is the same argument
 with `g` in place of the involutions.
 
-*Source:* EC1 §2.6, (2.32)–(2.34) and Example 2.6.1; A. M. Garsia and S. C. Milne (1981); Axiom
+*Source:* EC1 §2.6, (2.32)–(2.34) and Example 2.6.1, pp. 243–245; A. M. Garsia and S. C. Milne
+(1981); B. Gordon (1983) for sieve equivalence; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/InvolutionPrinciple.lean`.
 
 *Needs:* §2.1; Mathlib `Nat.find`, `Function.iterate`, `Set.BijOn`, `Set.BijOn.equiv`.
 
-*Suggested form:* `involutionPrincipleMap`, `bijOn_involutionPrincipleMap`, `sieveStep`,
-`sieveEquivalenceMap`, `bijOn_sieveEquivalenceMap` and `sieveEquivalenceMap_of_disjoint` in
-`Suggested.lean`.
+*Suggested form:* `firstExit`, `bijOn_firstExit_involution`, `sieveReturn`,
+`bijOn_firstExit_sieveReturn` and `firstExit_sieveReturn_of_disjoint` in `Suggested.lean`.
 
 **Checks.**
 
@@ -402,7 +409,7 @@ with `g` in place of the involutions.
 - Finiteness is needed for the involution principle: on `ℕ` let τ fix `0` and swap `2k + 1` and
   `2k + 2`, positive part `{0}` and the odd numbers; let `τ'` swap `2k` and `2k + 1`, positive part
   the even numbers. A sign-preserving bijection exists, but `Fix τ = {0}` and `Fix τ' = ∅`.
-- `X = X'`, `τ = τ'`, `f = id`: the map is the identity on `Fix τ`.
+- `X = X'`, `τ = τ'`, `f = id`: the bijection is the identity on `Fix τ`.
 
 ### Dependencies
 
@@ -432,7 +439,9 @@ columns, then the rook polynomial of `B₁ ∪ B₂` is the product of theirs; t
 Route: a nonattacking set is a matching of `boardGraph B`, its rows and columns being the matched
 vertices; the cell recurrence splits on whether c is used.
 
-*Source:* EC1 §2.3; Axiom `EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
+*Source:* EC1 §2.3, p. 231; I. Kaplansky and J. Riordan (1946); Riordan, Ch. 7, pp. 163–168
+<!-- UNVERIFIED: locator not checked against the text -->; Axiom
+`EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
 
 *Needs:* MatchingPolynomial §1.1; Tau Ceti `SimpleGraph.matchingCount`; Mathlib
 `Finset.powersetCard`, `Set.InjOn`, `SimpleGraph.fromRel`, `SimpleGraph.Subgraph.IsMatching`.
@@ -453,34 +462,43 @@ vertices; the cell recurrence splits on whether c is used.
 Define, for a finite type α and `B : Finset (α × α)`, `hitNumber B j`, the number of
 `w : Equiv.Perm α` with `#{c ∈ B | w c.1 = c.2} = j`, and `hitPolynomial R B = Σ_{j ≤ n} N_j X^j`.
 
-Prove that a nonattacking `C ⊆ α × α` lies in the graph of exactly `(n − #C)!` permutations, and
-Theorem 2.3.1: (2.22) `Σ_j N_j x^j = Σ_k r_k(B) (n − k)! (x − 1)^k` in `R[x]` for every commutative
-ring R, and (2.23) `N_0 = Σ_k (−1)^k r_k(B) (n − k)!` in ℤ.
+Prove:
 
-Route: (2.24) of §1.1 with `A = Equiv.Perm α`, properties the cells of B, `P w = B ∩ graph(w)` and
-weight `1`: `f_≥(C)` is `(n − #C)!` for nonattacking C and `0` otherwise.
+- a nonattacking `C ⊆ α × α` lies in the graph of exactly `(n − #C)!` permutations;
+- the marked-hit count: `Σ_j C(j, k) N_j = r_k(B) (n − k)!` in ℕ for every k;
+- Theorem 2.3.1: (2.22) `Σ_j N_j x^j = Σ_k r_k(B) (n − k)! (x − 1)^k` in `R[x]` for every
+  commutative ring R, and (2.23) `N_0 = Σ_k (−1)^k r_k(B) (n − k)!` in ℤ.
 
-*Source:* EC1 Theorem 2.3.1 and Example 2.3.2; Axiom
-`EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
+Route: count the pairs `(w, C)` with `C` a k-subset of the hits `B ∩ graph(w)`. Choosing w with j
+hits and then C gives `Σ_j C(j, k) N_j`; choosing the nonattacking set C ⊆ B first, in `r_k`
+ways, and then a permutation through it, in `(n − k)!` ways, gives `r_k (n − k)!`. Multiply by
+`y^k` and sum over k: `Σ_j N_j (y + 1)^j = Σ_k r_k (n − k)! y^k`; substitute `y = x − 1`. The same
+identity is (2.24) of §1.1 with `A = Equiv.Perm α`, properties the cells of B,
+`P w = B ∩ graph(w)` and weight `1`.
 
-*Needs:* §§1.1, 3.1; Mathlib `Equiv.Perm`, `Fintype.card_perm`.
+*Source:* EC1 Theorem 2.3.1, first proof, and Example 2.3.2, pp. 231–232; Riordan, Ch. 7–8,
+p. 180 <!-- UNVERIFIED: locator not checked against the text -->; I. Kaplansky and
+J. Riordan (1946); Axiom `EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
 
-*Suggested form:* `hitNumber`, `hitPolynomial` and `hitPolynomial_eq_sum_rookNumber` in
-`Suggested.lean`.
+*Needs:* §3.1; Mathlib `Equiv.Perm`, `Fintype.card_perm`, `Finset.sum_comm`, `add_pow`.
+
+*Suggested form:* `hitNumber`, `hitPolynomial`, `sum_choose_mul_hitNumber` and
+`hitPolynomial_eq_sum_rook_mul_factorial` in `Suggested.lean`.
 
 **Checks.**
 
 - Stanley's board of §3.1, `n = 4`: `N = 6, 9, 7, 1, 1` and
-  `N₄(x) = 4! + 5·3!(x − 1) + 8·2!(x − 1)² + 5·1!(x − 1)³ + (x − 1)⁴ = x⁴ + x³ + 7x² + 9x + 6`.
+  `N₄(x) = 4! + 5·3!(x − 1) + 8·2!(x − 1)² + 5·1!(x − 1)³ + (x − 1)⁴ = x⁴ + x³ + 7x² + 9x + 6`;
+  the marked-hit count at `k = 2` is `C(2,2)·7 + C(3,2)·1 + C(4,2)·1 = 16 = 8 · 2!`.
 - The diagonal board: `N_0 = Σ_k (−1)^k C(n, k)(n − k)!` is Mathlib's `numDerangements n`.
-- `B = ∅`: `N_0 = n!`, the term `k = 0`.
+- The empty board: every permutation has no hits, `N_0 = n!`, the term `k = 0`.
 
 ### 3.3 Consecutive-free subsets and the ménage problem
 
 Define `linearNonconsecutive m k`, the k-subsets of `{0, …, m − 1}` containing no `i` and `i + 1`,
-`circularNonconsecutive m k` (`K(m, k)`), the k-subsets T of `Fin m` with
-`finRotate m i ∉ T` for `i ∈ T`, and `menageBoard n`, the board
-`{(i, i)} ∪ {(i, finRotate n i)}` on `Fin n × Fin n`.
+`circularNonconsecutive m k` (`K(m, k)`), the k-subsets T of `Fin m` disjoint from their image
+under `finRotate m`, and `menageBoard n`, the cells `(i, j)` of `Fin n × Fin n` with `j = i` or
+`j = finRotate n i`.
 
 Prove:
 
@@ -499,7 +517,8 @@ is chosen. For Example 2.3.3, list the cells of the ménage board around a cycle
 `(0,0), (0,1), (1,1), (1,2), …, (n − 1, 0)`, in which two cells attack exactly when they are
 consecutive. Corollary 2.3.5 is §3.2.
 
-*Source:* EC1 Example 2.3.3, Lemma 2.3.4, Corollary 2.3.5; Axiom
+*Source:* EC1 Example 2.3.3, Lemma 2.3.4, Corollary 2.3.5, p. 233; J. Touchard (1934); Riordan,
+Ch. 7 <!-- UNVERIFIED: Riordan locator for the ménage problem -->; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/Menage.lean`.
 
 *Needs:* §§3.1–3.2; Mathlib `finRotate`, `Nat.choose`.
@@ -516,12 +535,16 @@ consecutive. Corollary 2.3.5 is §3.2.
 - `K(1, 1) = ∅`, since `finRotate 1` fixes the point; this is why the second form of Lemma 2.3.4
   needs `m ≥ 2` (it would give `1`).
 
-### 3.4 Ferrers boards
+### 3.4 The Ferrers factorization
 
-Prove, for a Young diagram μ and any `m ≥ μ.colLen 0`:
+Define `columnBoard b` for `b : Fin m → ℕ`, the cells `(r, i)` of `ℕ × Fin m` with `r < b i`.
 
-- Theorem 2.4.1: `Σ_{k ≤ m} r_k(μ.cells) (x)_{m−k} = ∏_{j < m} (x + μ.rowLen j + j + 1 − m)` in
-  `ℤ[x]`;
+Prove:
+
+- Theorem 2.4.1 in the falling-factorial basis, for weakly increasing `b : Fin m → ℕ`:
+  `Σ_{k ≤ m} r_k(columnBoard b) (x)_{m−k} = ∏_{i < m} (x + b i − i)` in `ℤ[x]`;
+- the same for Young diagrams: for μ and any `m ≥ μ.colLen 0`,
+  `Σ_{k ≤ m} r_k(μ.cells) (x)_{m−k} = ∏_{j < m} (x + μ.rowLen j + j + 1 − m)` in `ℤ[x]`;
 - Corollary 2.4.2: for the staircase with rows of lengths `m − 1, …, 1, 0`, `r_k = S(m, m − k)` for
   `k ≤ m`, with Mathlib's `Nat.stirlingSecond`; and the bijection behind it: identifying the cell
   `(i, j)` of the staircase with the pair `j < m − 1 − i` of elements of `Fin m`, the map sending a
@@ -532,35 +555,49 @@ Prove, for a Young diagram μ and any `m ≥ μ.colLen 0`:
   for all k if and only if the multisets `{μ.rowLen j + j | j < m}` and `{ν.rowLen j + j | j < m}`
   are equal.
 
-Route: for `x ∈ ℕ` extend each of the first m rows by x cells on the left; counting the
-placements of m rooks, one in each of these rows, from the shortest row up gives the product, and
-choosing first the k rooks on the original board gives the sum. Two polynomials over ℤ that agree
-at all large natural numbers are equal. Corollary 2.4.2 compares Theorem 2.4.1 (all factors `x`)
-with Tau Ceti's `TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval` and uses that the
-falling factorials `(x)_i` form a basis of `ℤ[x]` (they are monic of degree i). Corollary 2.4.3
-is Theorem 2.4.1 and the same basis property.
+The column-height form is the one used by normal ordering: a word in the generators `a`, `a†` of
+the Weyl algebra determines a Ferrers board by its column heights, and the rook numbers of that
+board are the coefficients of the word's normal-ordered expansion (Mansour–Schork). Normal
+ordering itself is not part of this roadmap.
 
-*Source:* EC1 §2.4, Theorem 2.4.1, Corollaries 2.4.2 and 2.4.3; Axiom
+Route: for `x ∈ ℕ` add an `x × m` rectangle below the board (heights `b i + x`); counting the
+placements of m rooks, one in each column, from the shortest column up gives the product (the
+column i has `x + b i` cells, of which `i` are in rows already used), and choosing first the k
+rooks on the original board gives the sum. Two polynomials over ℤ that agree at all large natural
+numbers are equal. The Young-diagram form is the column-height form after the exchange of rows and
+columns of Conventions. Corollary 2.4.2 compares the theorem (all factors `x`) with Tau Ceti's
+`TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval` and uses that the falling factorials
+`(x)_i` form a basis of `ℤ[x]` (they are monic of degree i). Corollary 2.4.3 is the theorem and
+the same basis property.
+
+*Source:* EC1 §2.4, Theorem 2.4.1, Corollaries 2.4.2 and 2.4.3, pp. 235–236; J. R. Goldman,
+J. T. Joichi and D. E. White (1975); T. Mansour and M. Schork, p. 39, the rook interpretation of
+normal ordering <!-- UNVERIFIED: locator not checked against the text -->; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/FerrersBoard.lean`.
 
 *Needs:* §3.1; Tau Ceti `TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval`; Mathlib
 `YoungDiagram`, `descPochhammer`, `monic_descPochhammer`, `descPochhammer_natDegree`,
 `Nat.stirlingSecond`, `Finpartition`, `Polynomial.eq_of_infinite_eval_eq`.
 
-*Suggested form:* `sum_rookNumber_mul_descPochhammer`, `rookNumber_staircase` and
-`rookNumber_eq_iff` in `Suggested.lean`.
+*Suggested form:* `columnBoard`, `sum_rookNumber_mul_descPochhammer_columnBoard`,
+`sum_rookNumber_mul_descPochhammer_cells`, `rookNumber_staircase` and `rookNumber_cells_eq_iff` in
+`Suggested.lean`.
 
 **Checks.**
 
 - The single cell, `m = 1`: `(x)_1 + 1 = x + 1`, and the product is `x + 1 + 0 + 1 − 1`.
+- Column heights `(1, 2, 4)` (Stanley's figure): the rook numbers are `1, 7, 10, 2`, and
+  `(x)_3 + 7(x)_2 + 10x + 2 = (x + 1)(x + 1)(x + 2)`, the factors `x + b i − i`.
+- The column-height form holds for every weakly increasing `b` with `m ≤ 4` and entries at most
+  `4`, as an identity of integers at `x = −3, …, 7`.
 - The staircase, `m = 3` (rows 2, 1, 0): `r = 1, 3, 1 = S(3,3), S(3,2), S(3,1)`; its only
   nonattacking pair `{(0,1), (1,0)}` corresponds to the pairs `1 < 2` and `0 < 1`, hence to the
   partition `{{0, 1, 2}}` with one block.
-- Theorem 2.4.1 holds for every Young diagram with at most 7 cells and every m from its number of
-  rows to that number plus 2.
 - The square `2 × 2` (rows 2, 2), the rows `3, 1` and the rows `2, 1, 1` have the same rook numbers
   `1, 4, 2`; with `m = 3` their multisets `{rowLen j + j}` are `{2, 3, 2}`, `{3, 2, 2}` and
   `{2, 2, 3}`.
+- Monotonicity is needed: the heights `(2, 0)` give the same board as `(0, 2)` up to relabelling,
+  rook numbers `1, 2`, but the product `(x + 2)(x − 1)` differs from `(x)_2 + 2x = x(x + 1)`.
 - Off Ferrers boards, row lengths do not determine rook numbers: `{(0,0), (1,0)}` and
   `{(0,0), (1,1)}` both have two rows of length one, but `r_2 = 0` and `1`.
 
@@ -580,13 +617,13 @@ index `j = m − 1` and `s < 0` at all other indices, and `a_i` counts the indic
 
 Route: by Corollary 2.4.3, ν is determined by the sequence `d_j = ν.rowLen j + j` (`j < m`), which
 must be an arrangement of the fixed multiset with `d_{j+1} ≤ d_j + 1` and with the value at
-`j = m − 1` forced; Stanley's count places the values level by level, each value i in one of the
+`j = m − 1` forced; the count places the values level by level, each value i in one of the
 gaps after the values `i − 1`. Distinct row lengths force the arrangement to rise in unit steps to
 its maximum and then weakly decrease, which happens in exactly one way.
 
-*Source:* EC1 Theorem 2.4.4 and Corollary 2.4.5 (the proof of Theorem 2.4.4 is due to P. Leroux);
-Axiom `EnumerativeCombinatorics/InclusionExclusion/FerrersBoard.lean`, `ShiftedSequence.lean`,
-`ShiftedSequenceCount.lean`.
+*Source:* EC1 Theorem 2.4.4 and Corollary 2.4.5, pp. 236–237; J. R. Goldman, J. T. Joichi and
+D. E. White (1975); Axiom `EnumerativeCombinatorics/InclusionExclusion/FerrersBoard.lean`,
+`ShiftedSequence.lean`, `ShiftedSequenceCount.lean`.
 
 *Needs:* §3.4; Mathlib `Nat.multichoose`, `Set.ncard`.
 
@@ -606,279 +643,8 @@ Axiom `EnumerativeCombinatorics/InclusionExclusion/FerrersBoard.lean`, `ShiftedS
 
 ### Dependencies
 
-§3.1 uses MatchingPolynomial §1.1; §3.2 uses §§1.1 and 3.1; §3.3 uses §§3.1–3.2; §3.4 uses §3.1;
-§3.5 uses §3.4.
-
-## Layer 4: unimodal sequences and V-partitions
-
-### 4.1 Unimodal sequences
-
-Define, for a preorder α:
-
-- `List.IsUnimodal l`: there is a j with `l.take j` weakly increasing and `l.drop j` weakly
-  decreasing (Mathlib's `List.SortedLE`, `List.SortedGE`);
-- `IsUnimodal f` for `f : ℕ → α`: there is a j with f monotone on `Set.Iic j` and antitone on
-  `Set.Ici j`.
-
-Both call constant sequences, and the empty list, unimodal. Prove: for a linear order,
-`List.IsUnimodal l` holds exactly when there are no indices `i < j < k` with `l[j] < l[i]` and
-`l[j] < l[k]` (no valley); the predicate is preserved by `List.reverse` and by monotone maps of α;
-for lists of natural numbers, `List.IsUnimodal l ↔ IsUnimodal (fun i => l.getD i 0)`; a list of
-positive elements of a linearly ordered commutative semiring with strict order
-(`IsStrictOrderedRing`) that is log-concave, `l[i] · l[i+2] ≤ l[i+1]²`, is unimodal; and the rows of
-Pascal's triangle are unimodal.
-
-Route: a valley-free list rises to its first maximum and cannot rise again after it. For
-log-concavity, `l[i+1] ≤ l[i]` gives `l[i] · l[i+2] ≤ l[i+1]² ≤ l[i] · l[i+1]`, hence
-`l[i+2] ≤ l[i+1]` after cancelling the positive `l[i]`; so the list increases strictly up to its
-first non-ascent and weakly decreases after it. For Pascal's rows, Mathlib's
-`Nat.choose_le_succ_of_lt_half_left` and Tau Ceti's `Nat.choose_succ_le_of_half_le` give the two
-halves directly.
-
-*Source:* EC1 §2.5 (definition of unimodal sequences); Axiom
-`EnumerativeCombinatorics/Partition/UnimodalSequence.lean`.
-
-*Needs:* Tau Ceti `Nat.choose_succ_le_of_half_le`; Mathlib `List.SortedLE`, `List.SortedGE`,
-`MonotoneOn`, `AntitoneOn`, `IsStrictOrderedRing`, `Nat.choose`,
-`Nat.choose_le_succ_of_lt_half_left`.
-
-*Suggested form:* `List.IsUnimodal`, `IsUnimodal`, `List.isUnimodal_iff`,
-`List.isUnimodal_iff_getD` and `List.isUnimodal_of_logConcave` in `Suggested.lean`.
-
-**Checks.**
-
-- `[1, 3, 2]` and `[2, 2]` are unimodal; `[2, 1, 2]` is not, the valley at the middle.
-- The split form is equivalent to Stanley's `d₁ ≤ ⋯ ≤ d_j ≥ d_{j+1} ≥ ⋯`: for `[1, 2, 3, 1]` the
-  split `j = 2` gives `[1, 2]` and `[3, 1]`, and Stanley's peak is at `j = 3`.
-- Positivity is needed for log-concavity to imply unimodality: `[1, 0, 0, 1]` is log-concave
-  (`1 · 0 ≤ 0²` and `0 · 1 ≤ 0²`) and not unimodal.
-- The rows of Pascal's triangle are log-concave, so the last statement covers them.
-
-### 4.2 Double partitions, V-partitions and the sieve
-
-Define:
-
-- `unimodalCompositions n`, the compositions of n whose parts form a nonempty unimodal list;
-  `u(n)` is their number, so `u(0) = 0`;
-- `doublePartitions n`, the pairs `(μ, ν)` of Young diagrams with `μ.card + ν.card = n`, and
-  `d(n)` their number;
-- `vPartitions n`, the triples `(c, μ, ν)` with `μ.rowLen 0 ≤ c`, `ν.rowLen 0 ≤ c` and
-  `c + μ.card + ν.card = n`, and `v(n)` their number; and for `i ≥ 0` the subset `V^i_n` where
-  `c > μ.rowLen 0 > μ.rowLen 1 > ⋯ > μ.rowLen (i − 1)`, so `V^0_n = V_n`;
-- the series `θ(q) = Σ_{i ≥ 0} (−1)^i q^{i(i+1)/2}` over a commutative ring
-  (`triangularSignSeries`).
-
-The partition series `P(q) = Σ_n p(n) qⁿ` is Mathlib's `Nat.Partition.genFun (fun _ _ => 1)` (the
-series `Π_K` of QSeriesPartitionsAndMockModularForms §3.5 is this same term), whose n-th coefficient
-is `#(Nat.Partition n)` by `Nat.Partition.coeff_genFun`; the series of partitions with all parts at
-most k is `P_k(q) = PowerSeries.mk (fun n => #(Nat.Partition.restricted n (· ≤ k)))`. Neither is
-redefined here.
-
-Prove:
-
-- these sets are finite, and `d(n) = Σ_{i + j = n} p(i) p(j)`, that is, (2.29)
-  `Σ_n d(n) qⁿ = P(q)²`;
-- `P_k(q) · ∏_{i=1}^{k} (1 − qⁱ) = 1`, and (2.26) and its V-analogue:
-  `Σ_n u(n) qⁿ = Σ_{k ≥ 1} q^k P_{k−1}(q) P_k(q)` and `Σ_n v(n) qⁿ = Σ_{k ≥ 0} q^k P_k(q)²`;
-- the maps `Γ_i : D_{n − C(i,2)} → V^{i−1}_n` for `i ≥ 1` and `n ≥ C(i, 2)`: add `i − 1 − k` to
-  row k of μ for `k < i`, obtaining μ'; then `Γ_i(μ, ν)` is `(μ'.rowLen 0, μ' without its first
-  row, ν)` if `μ'.rowLen 0 ≥ ν.rowLen 0`, and `(ν.rowLen 0, μ', ν without its first row)`
-  otherwise. Prove that `Γ_i` lands in `V^{i−1}_n`, that each element of `V^i_n` has exactly two
-  preimages and each element of `V^{i−1}_n − V^i_n` exactly one, and that `V^i_n = ∅` when
-  `n < C(i + 1, 2)`;
-- the sieve formula `v(n) = Σ_{i ≥ 0, C(i+1,2) ≤ n} (−1)^i d(n − C(i + 1, 2))` and
-  Proposition 2.5.1, `Σ_n v(n) qⁿ = θ(q) P(q)²`, over every commutative ring.
-
-Route: the fibre statement gives `#V^{i−1}_n = d(n − C(i, 2)) − #V^i_n`; telescope until
-`V^i_n = ∅`. The product `θ P²` has the sieve formula as its coefficients. For (2.26), the
-unimodal compositions with largest part k are a partition into parts below k (read backwards)
-followed by k and a partition into parts at most k.
-
-*Source:* EC1 §2.5, (2.26)–(2.29) and Proposition 2.5.1; Axiom
-`EnumerativeCombinatorics/Partition/DoublePartition.lean`, `UnimodalSequence.lean`.
-
-*Needs:* §4.1; Mathlib `YoungDiagram`, `YoungDiagram.equivPartition`, `Nat.Partition`,
-`Nat.Partition.genFun`, `Nat.Partition.coeff_genFun`, `Nat.Partition.restricted`, `Composition`,
-`PowerSeries.WithPiTopology`, `Nat.Partition.hasProd_powerSeriesMk_card_restricted`.
-
-*Suggested form:* `unimodalCompositions`, `doublePartitions`, `vPartitions`,
-`triangularSignSeries`, `powerSeries_doublePartitions`, `ncard_vPartitions_eq_sum` and
-`powerSeries_vPartitions` in `Suggested.lean`.
-
-**Checks.**
-
-- `v(0), …, v(8) = 1, 1, 3, 6, 12, 21, 38, 63, 106`; `v(4) = 12`: one V-partition with root 4, one
-  each for `1 3`, `3 1`, `2 1 1`, `1 1 2` and `1 2 1`, two for `2 2` and four for `1 1 1 1`.
-- `d(0), …, d(8) = 1, 2, 5, 10, 20, 36, 65, 110, 185`, and the sieve formula gives
-  `v(6) = d(6) − d(5) + d(3) − d(0) = 65 − 36 + 10 − 1 = 38`.
-- `Γ_1(∅, (1)) = (1, ∅, ∅)` and `Γ_1((1), ∅) = (1, ∅, ∅)`: the V-partition `(1; ∅; ∅) ∈ V^1_1` has
-  two preimages.
-
-### 4.3 Unimodal sequences of weight n
-
-Prove Proposition 2.5.2 bijectively: the map from `D_n` to `U_n ⊔ V_n` sending `(μ, ν)` to the
-V-partition `(μ.rowLen 0, μ without its first row, ν)` when `μ.rowLen 0 ≥ ν.rowLen 0`, and
-otherwise to the composition whose parts are the row lengths of μ in increasing order followed by
-those of ν in decreasing order, is a bijection. Hence `u(n) + v(n) = d(n)`,
-`Σ_n u(n) qⁿ + Σ_n v(n) qⁿ = P(q)²`, and Corollary 2.5.3:
-`Σ_n u(n) qⁿ = (1 − θ(q)) P(q)² = (Σ_{i ≥ 1} (−1)^{i−1} q^{i(i+1)/2}) P(q)²` over every commutative
-ring.
-
-Route: the inverse cuts a nonempty unimodal composition just before its first maximal part; the
-part before it is weakly increasing with entries below the maximum, so in the second case
-`ν.rowLen 0 > μ.rowLen 0`.
-
-*Source:* EC1 Proposition 2.5.2 and Corollary 2.5.3; Axiom
-`EnumerativeCombinatorics/Partition/DoublePartitionBijection.lean`.
-
-*Needs:* §§4.1–4.2.
-
-*Suggested form:* `card_unimodal_add_ncard_vPartitions` and `powerSeries_unimodal` in
-`Suggested.lean`.
-
-**Checks.**
-
-- `u(1), …, u(8) = 1, 2, 4, 8, 15, 27, 47, 79`, and `u(n) + v(n) = d(n)` for `n ≤ 8`.
-- `u(5) = 15`: of the 16 compositions of 5 only `2 1 2` is not unimodal.
-- Counting the empty composition as unimodal would give `u(0) = 1` and `u(0) + v(0) = 2 ≠ d(0) = 1`.
-
-### Dependencies
-
-§4.1 uses Mathlib; §§4.2–4.3 use §4.1.
-
-## Layer 5: weighted lattice paths and determinants
-
-### 5.1 The right/down grid
-
-Define the structure `RightDownGrid` of points `⟨x, y⟩` with `x y : ℕ`, the quiver on it with one
-arrow `⟨i, j⟩ ⟶ ⟨i + 1, j⟩` (right) and one arrow `⟨i, j + 1⟩ ⟶ ⟨i, j⟩` (down) for all i, j, and
-the arrow weights `gridWeight R` in `MvPolynomial ℕ R`, `X j` on the right arrow at height j and `1`
-on down arrows, for a commutative semiring R. Define Stanley's
-`h(m; γ, δ) = h_m(x_δ, …, x_γ)` (`stanleyH R m γ δ`) for `m ∈ ℤ` and `γ, δ ∈ ℕ`: the complete
-homogeneous polynomial `MvPolynomial.hsymm` of degree m on the variables `Icc δ γ`, renamed into
-`MvPolynomial ℕ R`, when `m ≥ 0` and `δ ≤ γ`, and `0` otherwise.
-
-Prove: between any two points there are finitely many paths, none when `v.x < u.x` or `u.y < v.y`;
-every path from u to v visits each level `x − y` between those of u and v exactly once; the path
-generating function: the paths from `⟨b, c⟩` to `⟨a, d⟩` have total weight `h(a − b; c, d)`; with
-all `x_j = 1` the number of paths is `C(a − b + c − d, a − b)` when `b ≤ a` and `d ≤ c`, and `0`
-otherwise; Stanley's (2.36), the total weight of all families with the i-th path from `⟨β_i, γ_i⟩` to
-`⟨α_i, δ_i⟩` is `∏_i h(α_i − β_i; γ_i, δ_i)`.
-
-Route: a path from `⟨b, c⟩` to `⟨a, d⟩` is determined by the heights `c ≥ k₁ ≥ ⋯ ≥ k_{a−b} ≥ d` of
-its right steps, (2.35), and its weight is `x_{k₁} ⋯ x_{k_{a−b}}`; these monomials are those of
-`h_{a−b}` in `x_d, …, x_c`, each once.
-
-*Source:* EC1 §2.7, (2.35)–(2.36); Axiom `EnumerativeCombinatorics/LatticePath/*.lean`.
-
-*Needs:* NonintersectingPathsAndLGV §1.1; Mathlib `Quiver.Path`, `Quiver.Path.weight`,
-`Quiver.Path.vertices`, `MvPolynomial.hsymm`, `MvPolynomial.rename`, `finsum`.
-
-*Suggested form:* `RightDownGrid`, `gridWeight`, `finite_path`, `stanleyH` and
-`finsum_path_weight` in `Suggested.lean`.
-
-**Checks.**
-
-- `m = 0` with `γ < δ`: there is no path and the entry is `0`, while
-  `hsymm (Icc δ γ) R 0 = 1`; this is why `stanleyH` tests `δ ≤ γ`.
-- From `⟨1, 2⟩` to `⟨3, 1⟩`: three paths, of weights `x₂²`, `x₂x₁`, `x₁²`, total `h₂(x₁, x₂)`.
-- A path of length zero has weight `1 = h(0; c, c)`.
-
-### 5.2 Crossing paths
-
-Prove the crossing lemma: let P be a path from u to v and Q a path from `u'` to `v'` in the grid,
-with `u.x ≤ u'.x`, `u.y ≤ u'.y` (P starts weakly left of and below Q), `v'.x ≤ v.x`, `v'.y ≤ v.y`
-(P ends weakly right of and above Q), and with overlapping level ranges,
-`u'.x − u'.y ≤ v.x − v.y` and `u.x − u.y ≤ v'.x − v'.y` in ℤ. Then P and Q have a common vertex.
-
-Prove the monotone criterion: if `α, β, γ, δ : Fin n → ℕ` are weakly increasing, then for every
-permutation `σ ≠ 1` no family of type σ is vertex-disjoint: no family whose i-th path runs from
-`⟨β_{σ i}, γ_{σ i}⟩` to `⟨α_i, δ_i⟩` has pairwise disjoint vertex lists.
-
-Route: every step raises the level `x − y` by one, so each path meets each level of its range in
-exactly one point. On the common levels let `e(t)` be the x-coordinate of P minus that of Q; on one
-level a larger x means a smaller y. At the first common level `e ≤ 0` and at the last `e ≥ 0`, by
-the hypotheses at the start and end points (the crossing step of NonintersectingPathsAndLGV
-Layer 2, reflected in `y ↦ −y`), and e changes by at most one from one level to the next, so it
-vanishes somewhere. For the criterion, σ has an inversion `i < i'` with `σ i' < σ i`. Take for P
-the path from `u = ⟨β_{σ i'}, γ_{σ i'}⟩` to `v = ⟨α_{i'}, δ_{i'}⟩` and for Q the path from
-`u' = ⟨β_{σ i}, γ_{σ i}⟩` to `v' = ⟨α_i, δ_i⟩`; monotonicity gives `u ≤ u'` and `v' ≤ v`
-coordinatewise. Since both paths exist, `β_{σ i} ≤ α_i`, `δ_i ≤ γ_{σ i}`, `β_{σ i'} ≤ α_{i'}` and
-`δ_{i'} ≤ γ_{σ i'}`. Then `β_{σ i} ≤ α_i ≤ α_{i'}` and `δ_{i'} ≤ γ_{σ i'} ≤ γ_{σ i}` give
-`u'.x − u'.y ≤ v.x − v.y`, and `β_{σ i'} ≤ β_{σ i} ≤ α_i` and `δ_i ≤ δ_{i'} ≤ γ_{σ i'}` give
-`u.x − u.y ≤ v'.x − v'.y`.
-
-*Source:* EC1 Theorem 2.7.1, the parenthetical sufficient condition (stated there with α and β
-strictly increasing); Axiom `EnumerativeCombinatorics/LatticePath/CrossingPaths.lean` for a
-special case.
-
-*Needs:* §5.1; NonintersectingPathsAndLGV §1.1.
-
-*Suggested form:* `exists_mem_vertices_of_cross` and `not_isVertexDisjoint_of_monotone` in
-`Suggested.lean`.
-
-**Checks.**
-
-- The criterion holds for every weakly increasing `α, β, γ, δ` with `n = 2` and values at most 3,
-  and with `n = 3` and values at most 2, and every `σ ≠ 1`.
-- Ties are allowed: `α = (2, 3)`, `β = (1, 1)`, `γ = (2, 3)`, `δ = (0, 1)` is weakly but not
-  strictly increasing in β, and no vertex-disjoint family of the transposed type exists.
-- Monotonicity of γ matters: for sources `⟨0, 1⟩`, `⟨1, 0⟩` (`β = (0, 1)`, `γ = (1, 0)`) and sinks
-  `⟨1, 0⟩`, `⟨2, 0⟩` (`α = (1, 2)`, `δ = (0, 0)`), the family of type the transposition made of the
-  path of length zero at `⟨1, 0⟩` and the path `⟨0, 1⟩ → ⟨1, 1⟩ → ⟨2, 1⟩ → ⟨2, 0⟩` is
-  vertex-disjoint.
-
-### 5.3 Stanley's determinant
-
-Prove Theorem 2.7.1: for `α, β, γ, δ : Fin n → ℕ` such that for every permutation `σ ≠ 1` no family
-of type σ is vertex-disjoint, the total weight `disjointWeight (gridWeight R) a b` of the
-vertex-disjoint families from the sources `a i = ⟨β_i, γ_i⟩` to the sinks `b i = ⟨α_i, δ_i⟩` is
-`det [h(α_j − β_i; γ_i, δ_j)]_{i,j}` over every commutative ring R; in particular this holds when
-α, β, γ, δ are weakly increasing (§5.2).
-
-Prove Example 2.7.2: for `r, s ∈ ℕ` and a finite set `S ⊆ ℕ × ℕ`, the number of paths from
-`⟨0, r⟩` to `⟨s, 0⟩` avoiding S is the determinant, with rows and columns indexed by
-`Option S`, whose entry for a source u and a sink v is the number of paths from u to v
-(`gridPathCount`), the source and sink of `none` being `⟨0, r⟩` and `⟨s, 0⟩` and those of
-`some p` both being p.
-
-Route: by §5.1 the path matrix is `[h(α_j − β_i; γ_i, δ_j)]` and every path set is finite, so
-NonintersectingPathsAndLGV §1.2 gives `det = Σ_σ sign σ · disjointWeight (a ∘ σ) b`, and only
-`σ = 1` contributes. For Example 2.7.2 at `x_j = 1`, a vertex-disjoint family of type 1 is a path
-from `⟨0, r⟩` to `⟨s, 0⟩` avoiding S together with the paths of length zero at the points of S. A
-family of another type σ is never vertex-disjoint: the cycle of σ through `none` chains paths
-whose consecutive members share an endpoint, and a cycle avoiding `none` would need a closed chain
-of right/down paths between distinct points.
-
-*Source:* EC1 Theorem 2.7.1 and Example 2.7.2; I. M. Gessel and X. Viennot (1985); Axiom
-`EnumerativeCombinatorics/LatticePath/LindstromGesselViennot.lean`.
-
-*Needs:* §§5.1–5.2; NonintersectingPathsAndLGV §1.2; Tau Ceti `TauCeti.Quiver.pathMatrix`,
-`TauCeti.Quiver.disjointWeight`, `TauCeti.Quiver.IsVertexDisjoint`.
-
-*Suggested form:* `disjointWeight_eq_det`, `not_isVertexDisjoint_of_monotone`, `gridPathCount` and
-`card_path_avoiding_eq_det` in `Suggested.lean`.
-
-**Checks.**
-
-- Stanley's example `α = (2, 3)`, `β = (1, 1)`, `γ = (2, 3)`, `δ = (1, 0)` illustrates the total
-  weight, not the theorem: the vertex-disjoint families of type 1 have total weight
-  `x₂x₃² + x₁x₃² + x₁x₂x₃`, but δ decreases and the hypothesis fails. The family of type the
-  transposition made of `⟨1, 3⟩ → ⟨2, 3⟩ → ⟨2, 2⟩ → ⟨2, 1⟩` and
-  `⟨1, 2⟩ → ⟨1, 1⟩ → ⟨1, 0⟩ → ⟨2, 0⟩ → ⟨3, 0⟩` is vertex-disjoint, of weight `x₀²x₃`, and the
-  determinant `h(1; 2, 1) h(2; 3, 0) − h(2; 2, 0) h(1; 3, 1)` is
-  `x₂x₃² + x₁x₃² + x₁x₂x₃ − x₀²x₃`, as the lemma of NonintersectingPathsAndLGV §1.2 predicts.
-- The same data with `δ = (0, 1)` satisfy the hypothesis (§5.2, weakly increasing with a tie in β):
-  the six vertex-disjoint families of type 1 have total weight `x₃ e₂(x₀, x₁, x₂, x₃)`, and so does
-  `det [[h(1; 2, 0), h(2; 2, 1)], [h(1; 3, 0), h(2; 3, 1)]]`.
-- `n = 1`: the theorem is the path generating function of §5.1.
-- Example 2.7.2 with `r = s = 2`, `S = {(1, 1)}`: `det [[6, 2], [2, 1]] = 2`, the two paths along
-  the boundary of the square.
-
-### Dependencies
-
-§5.1 uses NonintersectingPathsAndLGV §1.1; §5.2 uses §5.1; §5.3 uses §§5.1–5.2 and
-NonintersectingPathsAndLGV §1.2.
+§3.1 uses MatchingPolynomial §1.1; §3.2 uses §3.1; §3.3 uses §§3.1–3.2; §3.4 uses §3.1; §3.5 uses
+§3.4.
 
 ## Worked examples
 
@@ -886,46 +652,41 @@ NonintersectingPathsAndLGV §1.2.
   (§3.1), hit numbers `6, 9, 7, 1, 1` (§3.2); it is the disjoint union of the diagonal cells
   `(1,1)`, `(2,2)` and the Ferrers-shaped block on rows 3–4 and columns 3–4, so its rook polynomial
   is `(1 + x)² (1 + 3x + x²)` by §3.1, the last factor the rows `2, 1` of §3.4.
-- **The square `2 × 2`**: rook numbers `1, 4, 2` by the rectangle formula (§3.1), by Theorem 2.4.1
-  with `m = 2` (`x(x − 1) + 4x + 2 = (x + 1)(x + 2)`), and by the ménage board of `Fin 2`
-  (§3.3), which is all of `Fin 2 × Fin 2`: `#K(4, k) = 1, 4, 2`.
+- **The square `2 × 2`**: rook numbers `1, 4, 2` by the rectangle formula (§3.1), by the Ferrers
+  factorization with `m = 2` (`x(x − 1) + 4x + 2 = (x + 1)(x + 2)`, §3.4), and by the ménage board
+  of `Fin 2` (§3.3), which is all of `Fin 2 × Fin 2`: `#K(4, k) = 1, 4, 2`.
 
 ## Scope and ownership
 
 This roadmap owns: weighted property counts `f_=`, `f_≥`, `f_≤` with the sieve formulas, their
 polynomial forms and the bridge to Mathlib's set-family inclusion–exclusion, the symmetric case and
 Proposition 2.2.2, the unit Hessenberg determinant expansion and Proposition 2.2.6, and the
-descent-set determinants (2.16)–(2.17) and (2.20)–(2.21) (Layer 1); sign-reversing involutions,
-the combinatorial proof of inclusion–exclusion, the involution principle and sieve equivalence
-(Layer 2); rook numbers and rook polynomials of boards, hit numbers with Theorem 2.3.1,
-consecutive-free subsets of a line and a circle, the ménage problem, Ferrers boards with
-Theorems 2.4.1 and 2.4.4 and their corollaries (Layer 3); the unimodality predicates for lists and
-sequences, double partitions, V-partitions and the generating functions of §2.5 of EC1 (Layer 4);
-the weighted right/down grid with its path generating function, the crossing lemma, Stanley's
-determinant Theorem 2.7.1 with the monotone criterion, and Example 2.7.2 (Layer 5). That is, EC1
-Chapter 2 except the material below.
+descent-set determinants (2.16)–(2.17) with their q-analogues (2.20)–(2.21) (Layer 1);
+sign-reversing involutions, the combinatorial proof of inclusion–exclusion, the involution
+principle and sieve equivalence (Layer 2); rook numbers and rook polynomials of boards, hit
+numbers with the marked-hit count and Theorem 2.3.1, consecutive-free subsets of a line and a
+circle, the ménage problem, the Ferrers factorization in the falling-factorial basis with
+Corollaries 2.4.2–2.4.3, and rook equivalence with Theorem 2.4.4 and Corollary 2.4.5 (Layer 3).
 
 Left to named roadmaps: subset and binomial inversion, including Stanley's Theorem 2.1.1 and
 (2.9)–(2.10) as inversion formulas, belong to SymbolicMethodAndCombinatorialClasses §§1.1–1.2, and
 `n! = Σ C(n, k) D_k` to its §1.3. The derangement numbers, their recurrences (2.13)–(2.14) and the
 limit `D(n)/n! → 1/e` are Mathlib's (`numDerangements`, `numDerangements_succ`,
 `numDerangements_add_two`, `numDerangements_tendsto_inv_e`); their exponential generating function
-belongs to ExponentialFormulaAndLabelledStructures. The abstract Lindström–Gessel–Viennot lemma
-belongs to NonintersectingPathsAndLGV §1.2, and its unweighted east/north lattice paths and binomial
-determinants to that roadmap's Layer 2. Matching numbers and the matching polynomial belong to
-MatchingPolynomial §1.1. Descent sets, inversions, `α_n(S)`, `β_n(S)` and q-multinomial
-coefficients belong to PermutationStatistics §§1.1, 1.2, 2.1 and 5.1. Truncated inclusion–exclusion
-(the Bonferroni inequalities) is in the Tau Ceti library
-(`TauCeti/Combinatorics/Enumerative/Bonferroni.lean`). The partition generating function as an
-infinite product is Mathlib's (`Nat.Partition.hasProd_genFun`). Unimodality of the rank sizes of a
-poset (Peck orders) is stated in PeckOrdersAndGaussianUnimodality with its own field; this
-roadmap's predicates are for lists and sequences. Jacobi–Trudi identities are in the Tau Ceti
-library (`TauCeti.diagramSchurPoly_eq_det_hsymmInt`), proved without lattice paths.
+belongs to ExponentialFormulaAndLabelledStructures. Matching numbers and the matching polynomial
+belong to MatchingPolynomial §1.1. Descent sets, inversions, `α_n(S)`, `β_n(S)` and q-multinomial
+coefficients belong to WordAndPermutationStatistics §§1.1, 1.2, 2.1 and 1.3. Truncated
+inclusion–exclusion (the Bonferroni inequalities) is in the Tau Ceti library
+(`TauCeti/Combinatorics/Enumerative/Bonferroni.lean`). Unimodal sequences, double partitions,
+V-partitions and the generating function of unimodal sequences (EC1 §2.5) belong to
+PartitionProductsAndShapes. Lattice paths with right and down steps, the crossing lemma, Stanley's
+determinant (EC1 Theorem 2.7.1) with the weakly increasing criterion and Example 2.7.2 belong to
+NonintersectingPathsAndLGV, with the abstract Lindström–Gessel–Viennot lemma. Jacobi–Trudi
+identities are in the Tau Ceti library (`TauCeti.diagramSchurPoly_eq_det_hsymmInt`).
 
-Outside this roadmap: the statement that `D(n)` is the nearest integer to `n!/e`; the
-k-discordant boards and their rook polynomials (EC1 §2.3, through the
-transfer-matrix method of Example 4.7.19, which belongs to TransferMatrixMethod); the exercises of
-EC1 Chapter 2.
+Outside this roadmap: the statement that `D(n)` is the nearest integer to `n!/e`; the rook
+polynomials of the k-discordant boards (EC1 §2.3), which Stanley computes by the transfer-matrix
+method (Example 4.7.19), the subject of TransferMatrixMethod; normal ordering in the Weyl algebra.
 
 ## Exact supplier contracts
 
@@ -933,34 +694,28 @@ EC1 Chapter 2.
 
 - **Finite sums and inclusion–exclusion.** `Finset.sum_powerset_neg_one_pow_card`,
   `Finset.inclusion_exclusion_sum_inf_compl`, `Finset.sum_fiberwise`, `Finset.sum_involution`,
-  `Finset.powersetCard`, `Finset.orderEmbOfFin`, `Finset.min'`, `symmDiff`.
+  `Finset.sum_comm`, `Finset.powersetCard`, `Finset.orderEmbOfFin`, `Finset.min'`, `symmDiff`,
+  `add_pow`.
 - **Differences.** `fwdDiff`, `fwdDiff_iter_eq_sum_shift` (`Algebra/Group/ForwardDiff.lean`).
 - **Matrices.** `Matrix.det_apply`, `Matrix.det_succ_row_zero`, `Matrix.IsUpperHessenberg`
   (`LinearAlgebra/Matrix/Hessenberg/Defs.lean`), `Matrix.inv_eq_left_inv`.
-- **Polynomials and series.** `Polynomial`, `Polynomial.aeval`,
-  `Polynomial.eq_of_infinite_eval_eq`, `descPochhammer`, `monic_descPochhammer`,
-  `descPochhammer_natDegree`, `MvPolynomial.hsymm`, `MvPolynomial.rename`, `PowerSeries`,
-  `PowerSeries.WithPiTopology`, `Nat.Partition.genFun`, `Nat.Partition.coeff_genFun`,
-  `Nat.Partition.hasProd_genFun`, `Nat.Partition.restricted`,
-  `Nat.Partition.hasProd_powerSeriesMk_card_restricted`.
-- **Combinatorics.** `Equiv.Perm`, `finRotate`, `numDerangements`, `Nat.choose`,
-  `Nat.choose_le_succ_of_lt_half_left`,
-  `Nat.multichoose`, `Nat.stirlingSecond`, `Finpartition`, `Composition`, `Nat.Partition`,
-  `YoungDiagram` with `rowLen`, `colLen`, `cells`, `card`, `transpose`, `equivPartition`;
-  `List.SortedLE`, `List.SortedGE`; `SimpleGraph.fromRel`, `SimpleGraph.Subgraph.IsMatching`.
+- **Polynomials.** `Polynomial`, `Polynomial.aeval`, `Polynomial.eq_of_infinite_eval_eq`,
+  `descPochhammer`, `monic_descPochhammer`, `descPochhammer_natDegree`.
+- **Combinatorics.** `Equiv.Perm`, `Fintype.card_perm`, `finRotate`, `numDerangements`,
+  `Nat.choose`, `Nat.multichoose`, `Nat.stirlingSecond`, `Finpartition`, `YoungDiagram` with
+  `rowLen`, `colLen`, `cells`, `card`, `transpose`; `SimpleGraph.fromRel`,
+  `SimpleGraph.Subgraph.IsMatching`.
 - **Iteration and bijections.** `Nat.find`, `Function.iterate`, `Function.fixedPoints`,
   `Set.BijOn`, `Set.BijOn.equiv`.
-- **Quiver paths.** `Quiver.Path`, `Quiver.Path.weight`, `Quiver.Path.vertices`, `finsum`.
 
-Mathlib has no rook numbers, no hit numbers, no unimodality predicate for sequences and no
-involution principle at the pin; open Mathlib pull requests were searched for rook polynomials and
-unimodal sequences without result.
+Mathlib has no rook numbers, no hit numbers and no involution principle at the pin.
 
 ### From Tau Ceti
 
-- **Paths** (`Combinatorics/NonintersectingPaths/Basic.lean`): `TauCeti.Quiver.pathMatrix`,
-  `TauCeti.Quiver.IsVertexDisjoint`, `TauCeti.Quiver.disjointWeight`.
-- **Binomial rows** (`Data/Nat/Choose/Unimodal.lean`): `Nat.choose_succ_le_of_half_le`.
+- **Gaussian binomial coefficients** (`RingTheory/Polynomial/GaussianBinomial/Basic.lean`):
+  `TauCeti.gaussianBinomial`, `TauCeti.gaussianBinomial_self`,
+  `TauCeti.gaussianBinomial_eq_zero_of_lt`, `TauCeti.gaussianBinomial_one`.
+- **Inversions** (`Data/Finset/Inversions.lean`): `Finset.inversions`.
 - **Matchings** (`Combinatorics/SimpleGraph/Matching/Polynomial.lean`):
   `SimpleGraph.matchingCount`.
 - **Stirling numbers** (`RingTheory/Polynomial/Pochhammer.lean`):
@@ -977,30 +732,23 @@ commutative group. Section 1.2 supplies binomial inversion `sum_choose_eq_iff`.
 Section 1.1 supplies `matchingCount G k`, the number of matchings with k edges of a simple graph,
 as `Set.ncard` of the subgraphs `M` with `M.IsMatching` and k edges.
 
-### From TauCetiRoadmap.NonintersectingPathsAndLGV
+### From TauCetiRoadmap.WordAndPermutationStatistics
 
-Section 1.1 supplies the path matrix, vertex-disjoint families and `disjointWeight` for weighted
-quivers. Section 1.2 supplies the Lindström–Gessel–Viennot lemma
-`det (pathMatrix w a b) = Σ_σ sign σ • disjointWeight w (a ∘ σ) b` when every path set between a
-source and a sink is finite.
-
-### From TauCetiRoadmap.PermutationStatistics
-
-Section 1.1 supplies the descent set `descentSet` of a word over a linear order, zero-indexed,
-with Stanley's `D(w)` as its image `descentSubset` under `j ↦ j + 1`, and the standardization of
-words. Section 1.2 supplies inversions of permutations with `inv(w⁻¹) = inv(w)` and their
-invariance under standardization. Section 2.1 supplies `α_n(S)` and `β_n(S)` (`alphaDescent`,
-`betaDescent`) for `S ⊆ {1, …, n − 1}`, with `α_n(S) = Σ_{T ⊆ S} β_n(T)` and the multinomial
-formula in the cleared forms `α_n(S) · ∏_i (s_{i+1} − s_i)! = n!` and
-`α_n(S) = ∏_i C(s_{i+1}, s_i)`. Section 5.1 supplies q-binomial and q-multinomial coefficients and
-the inversion generating function of the words of a given content.
+Section 1.1 supplies the descent set of a word over a linear order, zero-indexed, with Stanley's
+`D(w)` as its image under `j ↦ j + 1`, and the standardization of words. Section 1.2 supplies
+inversions of permutations with `inv(w⁻¹) = inv(w)` and their invariance under standardization.
+Section 1.3 supplies the q-multinomial coefficients and the inversion generating function of the
+words of a given content. Section 2.1 supplies `α_n(S)` and `β_n(S)` for `S ⊆ {1, …, n − 1}`,
+with `α_n(S) = Σ_{T ⊆ S} β_n(T)` and the multinomial formula in the cleared forms
+`α_n(S) · ∏_i (s_{i+1} − s_i)! = n!` and `α_n(S) = ∏_i C(s_{i+1}, s_i)`.
 
 ## Provenance
 
 The table maps sections to the files of the Axiom formalization where a proof of the corresponding
 statements can be read. It is a reading aid: Axiom's definitions are not prescriptive, and several
-differ from this roadmap's conventions (Ferrers boards as lists rather than Young diagrams,
-statements over ℚ, the descent-set determinants and Example 2.7.2 absent).
+differ from this roadmap's conventions (Ferrers boards as lists rather than column-height functions
+or Young diagrams, signs as a predicate rather than a sign function, statements over ℚ, the
+descent-set determinants absent).
 
 | Section | Axiom files (under `EnumerativeCombinatorics/`) |
 |---|---|
@@ -1011,29 +759,39 @@ statements over ℚ, the descent-set determinants and Example 2.7.2 absent).
 | 3.1–3.2 | `InclusionExclusion/RookPolynomial.lean` |
 | 3.3 | `InclusionExclusion/Menage.lean` |
 | 3.4–3.5 | `InclusionExclusion/FerrersBoard.lean`, `InclusionExclusion/ShiftedSequence.lean`, `InclusionExclusion/ShiftedSequenceCount.lean` |
-| 4.1–4.3 | `Partition/UnimodalSequence.lean`, `Partition/DoublePartition.lean`, `Partition/DoublePartitionBijection.lean` |
-| 5.1–5.3 | `LatticePath/Splice.lean`, `LatticePath/CrossingPaths.lean`, `LatticePath/LindstromGesselViennot.lean` |
 
 ## References
 
+Locators in EC1 refer to the second edition; its page numbers are those of the author's version of
+15 July 2011 (https://math.mit.edu/~rstan/ec/), whose theorem and equation numbers agree with the
+printed second edition.
+
 - R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012.
-  Chapter 2: §2.1 (Theorem 2.1.1, (2.1)–(2.10)), §2.2 (Examples 2.2.1, 2.2.3–2.2.5,
-  Propositions 2.2.2 and 2.2.6, (2.11)–(2.21)), §2.3 (Theorem 2.3.1, Examples 2.3.2–2.3.3,
-  Lemma 2.3.4, Corollary 2.3.5, (2.22)–(2.25)), §2.4 (Theorems 2.4.1 and 2.4.4, Corollaries 2.4.2,
-  2.4.3 and 2.4.5), §2.5 (Propositions 2.5.1–2.5.2, Corollary 2.5.3, (2.26)–(2.29)), §2.6
-  ((2.30)–(2.34), Example 2.6.1), §2.7 (Theorem 2.7.1, Example 2.7.2, (2.35)–(2.38)).
+  §2.1 (Theorem 2.1.1, (2.1)–(2.10)), §2.2 (Examples 2.2.1, 2.2.3–2.2.5, Propositions 2.2.2 and
+  2.2.6, (2.11)–(2.21)), §2.3 (Theorem 2.3.1, Examples 2.3.2–2.3.3, Lemma 2.3.4, Corollary 2.3.5,
+  (2.22)–(2.25)), §2.4 (Theorems 2.4.1 and 2.4.4, Corollaries 2.4.2, 2.4.3 and 2.4.5), §2.6
+  ((2.30)–(2.34), Example 2.6.1).
+- J. Riordan, *An Introduction to Combinatorial Analysis*, Wiley, New York, 1958 (reprinted by
+  Princeton University Press, 1980, and Dover, 2002). Chapter 3 (inclusion and exclusion),
+  Chapters 7–8 (permutations with restricted position: boards, rook and hit polynomials, the
+  ménage problem), pp. 163–168 and 180. <!-- UNVERIFIED: chapter 3 and page numbers; chapters 7–8
+  as cited in EC1's Notes -->
+- J. R. Goldman, J. T. Joichi and D. E. White, *Rook theory I: Rook equivalence of Ferrers boards*,
+  Proc. Amer. Math. Soc. 52 (1975), 485–492.
+- T. Mansour and M. Schork, *Commutation Relations, Normal Ordering, and Stirling Numbers*, CRC
+  Press, Boca Raton, 2016, p. 39. <!-- UNVERIFIED: page -->
+- I. Kaplansky and J. Riordan, *The problem of the rooks and its applications*, Duke Math. J. 13
+  (1946), 259–268.
+- J. Touchard, *Sur un problème de permutations*, C. R. Acad. Sci. Paris 198 (1934), 631–633.
+- P. A. MacMahon, *Combinatory Analysis*, vol. 1, Cambridge University Press, 1915, p. 190.
+- R. P. Stanley, *Binomial posets, Möbius inversion, and permutation enumeration*, J. Combin.
+  Theory Ser. A 20 (1976), 336–356.
+- A. M. Garsia and S. C. Milne, *Method for constructing bijections for classical partition
+  identities*, Proc. Nat. Acad. Sci. USA 78 (1981), 2026–2028.
+- B. Gordon, *Sieve-equivalence and explicit bijections*, J. Combin. Theory Ser. A 34 (1983),
+  90–93. <!-- UNVERIFIED: volume and pages -->
+- D. Zeilberger, *Garsia and Milne's bijective proof of the inclusion-exclusion principle*,
+  Discrete Math. 51 (1984), 109–110. <!-- UNVERIFIED: volume and pages -->
 - Axiom Math, *R. Stanley's Enumerative Combinatorics formalized in Lean 4*,
   https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1, Apache-2.0; blueprint at
   https://enumerativecombinatorics.axiommath.ai/blueprint.html.
-- Page numbers for EC1 refer to the author's version of 15 July 2011 (https://math.mit.edu/~rstan/ec/),
-  whose theorem and equation numbers agree with the printed second edition; page numbers for EC2
-  refer to the 1999 printing.
-- A. M. Garsia and S. C. Milne, *Method for constructing bijections for classical partition
-  identities*, Proc. Nat. Acad. Sci. USA 78 (1981), 2026–2028.
-- I. M. Gessel and X. Viennot, *Binomial determinants, paths, and hook length formulae*, Adv. Math.
-  58 (1985), 300–321.
-- I. Kaplansky and J. Riordan, *The problem of the rooks and its applications*, Duke Math. J. 13
-  (1946), 259–268.
-- J. R. Goldman, J. T. Joichi and D. E. White, *Rook theory I: Rook equivalence of Ferrers boards*,
-  Proc. Amer. Math. Soc. 52 (1975), 485–492.
-- J. Touchard, *Sur un problème de permutations*, C. R. Acad. Sci. Paris 198 (1934), 631–633.

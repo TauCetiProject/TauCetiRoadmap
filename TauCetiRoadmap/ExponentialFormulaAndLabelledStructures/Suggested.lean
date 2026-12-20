@@ -1,14 +1,18 @@
 import Mathlib
+import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 
 /-!
 # The exponential formula and labelled structures: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib, each with `sorry`, together with the three definitions they
-need: the exponential generating function of a sequence, the sum over the set partitions of
-`Fin n` of the product of weights of the block sizes, and classes of labelled graphs that are
-closed under isomorphism and determined by their connected components. Every headline theorem of
-the README is stated here.
+The roadmap is `README.md`; this file is not the roadmap. It gives suggested forms of the
+roadmap's theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, and is not an
+exhaustive checklist. It has the five definitions they need: the exponential generating function
+of a sequence (`egf`), the sum over the set partitions of `Fin n` of the product of weights of the
+block sizes (`blockProductSum`), the sum over the permutations of a finite type of the product of
+weights of their cycle lengths and number of cycles (`permSum`), the series `∑_{m ≥ 1} f(m) Xᵐ/m`
+(`cycleSeries`), and classes of labelled graphs that are closed under isomorphism and determined by
+their connected components (`ComponentClosedGraphClass`). Every headline theorem of the README is
+stated here.
 
 Formal power series are Mathlib's `PowerSeries`; the exponential of a series `C` with constant
 coefficient zero is the substitution `(PowerSeries.exp R).subst C`, and its logarithm the series
@@ -54,6 +58,52 @@ theorem mul_blockProductSum {R : Type*} [CommSemiring R] (c : ℕ → R) (n : �
       ∑ k ∈ range (n + 1), (n.choose k : R) * k * c k * blockProductSum c (n - k) := by
   sorry
 
+/-- 1.2 Relabelling: a sum over the partitions of a finite set that depends only on the number and
+the sizes of the blocks depends only on the number of elements. For `g = 1` the right side is
+`blockProductSum c #s`. -/
+theorem sum_finpartition_eq_blockProductSum {R α : Type*} [CommSemiring R] [DecidableEq α]
+    (c g : ℕ → R) (s : Finset α) :
+    ∑ P : Finpartition s, g #P.parts * ∏ B ∈ P.parts, c #B =
+      ∑ P : Finpartition (univ : Finset (Fin #s)), g #P.parts * ∏ B ∈ P.parts, c #B := by
+  sorry
+
+section Operations
+
+variable {R : Type*} [CommRing R] [Algebra ℚ R]
+
+/-- 1.3 `egf (a + b) = egf a + egf b`. -/
+theorem egf_add (a b : ℕ → R) : egf (a + b) = egf a + egf b := by
+  sorry
+
+/-- 1.3 Multiplication by `X`: the sequence becomes `n ↦ n · a (n - 1)`. At `n = 0` the factor `n`
+makes the value `0`. -/
+theorem X_mul_egf (a : ℕ → R) : X * egf a = egf fun n => (n : R) * a (n - 1) := by
+  sorry
+
+/-- 1.3 Differentiation shifts the sequence. -/
+theorem derivative_egf (a : ℕ → R) : derivative (egf a) = egf fun n => a (n + 1) := by
+  sorry
+
+/-- 1.3 The operator `X · d⁄dX` multiplies the `n`-th term by `n`. -/
+theorem X_mul_derivative_egf (a : ℕ → R) :
+    X * derivative (egf a) = egf fun n => (n : R) * a n := by
+  sorry
+
+/-- 1.3 The product of `k` exponential generating functions: the sum over the weak ordered
+partitions of `Fin n` into `k` blocks, that is, over the maps `Fin n → Fin k`. -/
+theorem prod_egf {k : ℕ} (f : Fin k → ℕ → R) :
+    ∏ i, egf (f i) = egf fun n => ∑ c : Fin n → Fin k, ∏ i, f i #{x | c x = i} := by
+  sorry
+
+/-- 1.4 The two recurrences that follow from `egf h = exp (egf f)`. -/
+theorem succ_eq_sum_of_egf_eq_exp {f h : ℕ → R} (hf : f 0 = 0)
+    (hh : egf h = (exp R).subst (egf f)) (n : ℕ) :
+    h (n + 1) = ∑ k ∈ range (n + 1), (n.choose k : R) * h k * f (n + 1 - k) ∧
+    f (n + 1) = h (n + 1) - ∑ k ∈ Ioc 0 n, (n.choose k : R) * h k * f (n + 1 - k) := by
+  sorry
+
+end Operations
+
 /-! ## Layer 2: set partitions and permutations -/
 
 /-- 2.1 The Stirling number of the second kind counts set partitions: for every finite set `s`
@@ -92,7 +142,9 @@ theorem card_perm_orbit_eq {α : Type*} [Fintype α] [DecidableEq α]
       ∏ B ∈ P.parts, (B.card - 1).factorial := by
   sorry
 
-/-- 2.4 The permutation sum `P_{f,g}(α)`. -/
+/-- 2.4 The permutation sum `P_{f,g}(α) = ∑_σ g(ℓ(σ)) ∏_m f(m)`, the product over the lengths `m` of
+the cycles of `σ`, fixed points included, and `ℓ(σ)` the number of cycles, which is Tau Ceti's
+`TauCeti.orbitCount σ` by `Equiv.Perm.orbitCount_eq_card_parts_partition`. -/
 def permSum {R : Type*} [CommRing R] (f g : ℕ → R) (α : Type*) [Fintype α] [DecidableEq α] : R :=
   ∑ σ : Equiv.Perm α, g (Multiset.card σ.partition.parts) * (σ.partition.parts.map f).prod
 
@@ -107,12 +159,15 @@ theorem permSum_congr {R : Type*} [CommRing R] (f g : ℕ → R) {α β : Type*}
     permSum f g α = permSum f g β := by
   sorry
 
-/-- 2.4 Stanley EC2, Corollary 5.1.8. -/
+/-- 2.4 The compositional form (Stanley EC2, Corollary 5.1.8): the exponential generating function
+of the permutation sums is that of `g`, evaluated at the series `L_f = ∑_{m ≥ 1} f(m) Xᵐ/m`. -/
 theorem egf_permSum {R : Type*} [CommRing R] [Algebra ℚ R] (f g : ℕ → R) :
     egf (fun n => permSum f g (Fin n)) = (egf g).subst (cycleSeries f) := by
   sorry
 
-/-- 2.4 Stanley EC2, Corollary 5.1.9, and EC1 Theorem 1.3.3. -/
+/-- 2.4 The exponential form (Stanley EC2, Corollary 5.1.9, and EC1, Theorem 1.3.3): weighting each
+permutation by the product of `t(m)` over its cycle lengths `m` gives the exponential generating
+function `exp (∑_{m ≥ 1} t(m) Xᵐ/m)`. -/
 theorem egf_sum_prod_cycleWeight {R : Type*} [CommRing R] [Algebra ℚ R] (t : ℕ → R) :
     egf (fun n => ∑ σ : Equiv.Perm (Fin n), (σ.partition.parts.map t).prod) =
       (PowerSeries.exp R).subst (cycleSeries t) := by

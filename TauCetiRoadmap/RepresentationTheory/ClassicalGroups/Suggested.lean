@@ -18,10 +18,11 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned APIs, with admissions for their proofs.
 
-The headlines are rational complete reducibility and unique GL classification;
+The headlines are unique GL classification;
 the Schur-module isomorphism; representation-level GL branching; SO/Sp rational classification and character formulas; normalized
 GL/SO/Sp GT bases and their operator formulas; and diagonal-overgroup classification
-with restriction of external tensor products. The tensor-square isomorphism
+with restriction of external tensor products. Rational complete reducibility (README §0.4)
+is the pinned `TauCeti.IsRationalRep.isSemisimpleRepresentation` and is not restated. The tensor-square isomorphism
 and signed-pattern count are consumed from the native declarations listed in
 README.md. The full Schur-character and rational Weyl-dimension comparisons
 are acceptance theorems here.
@@ -56,15 +57,7 @@ namespace TauCetiRoadmap.RepresentationTheory.ClassicalGroups
 open Matrix CategoryTheory
 open scoped TensorProduct
 
-universe u
-
-/-! ## Layer 0: rational representations -/
-
-/-- Every finite-dimensional rational complex GL representation is semisimple. -/
-theorem rationalRep_isSemisimple {n : ℕ} {W : Type u} [AddCommGroup W] [Module ℂ W]
-    [FiniteDimensional ℂ W] (ρ : Representation ℂ (GL (Fin n) ℂ) W)
-    (h : TauCeti.IsRationalRep ρ) :
-    IsSemisimpleModule (MonoidAlgebra ℂ (GL (Fin n) ℂ)) ρ.asModule := sorry
+universe u v
 
 /-! ## Layer 3: highest-weight classification -/
 
@@ -148,16 +141,16 @@ noncomputable def matrixHom {n N : ℕ} {W : Type u} [AddCommGroup W] [Module �
     ((LinearMap.GeneralLinearGroup.congrLinearEquiv b.equivFun).toMonoidHom.comp ρ.asGroupHom)
 
 /-- **A composite of rational representations is rational** (§4.4). -/
-theorem IsRationalRep.comp_matrixHom {n N : ℕ} {W U : Type u} [AddCommGroup W] [Module ℂ W]
-    [AddCommGroup U] [Module ℂ U] {ρ : Representation ℂ (GL (Fin n) ℂ) W}
+theorem IsRationalRep.comp_matrixHom {n N : ℕ} {W : Type u} {U : Type v} [AddCommGroup W]
+    [Module ℂ W] [AddCommGroup U] [Module ℂ U] {ρ : Representation ℂ (GL (Fin n) ℂ) W}
     {ψ : Representation ℂ (GL (Fin N) ℂ) U} (hρ : TauCeti.IsRationalRep ρ)
     (hψ : TauCeti.IsRationalRep ψ) (b : Module.Basis (Fin N) ℂ W) :
     TauCeti.IsRationalRep (ψ.comp (matrixHom ρ b)) := by
   sorry
 
 /-- **A composite of polynomial representations is polynomial** (§4.4). -/
-theorem IsPolynomialRep.comp_matrixHom {n N : ℕ} {W U : Type u} [AddCommGroup W] [Module ℂ W]
-    [AddCommGroup U] [Module ℂ U] {ρ : Representation ℂ (GL (Fin n) ℂ) W}
+theorem IsPolynomialRep.comp_matrixHom {n N : ℕ} {W : Type u} {U : Type v} [AddCommGroup W]
+    [Module ℂ W] [AddCommGroup U] [Module ℂ U] {ρ : Representation ℂ (GL (Fin n) ℂ) W}
     {ψ : Representation ℂ (GL (Fin N) ℂ) U} (hρ : TauCeti.IsPolynomialRep ρ)
     (hψ : TauCeti.IsPolynomialRep ψ) (b : Module.Basis (Fin N) ℂ W) :
     TauCeti.IsPolynomialRep (ψ.comp (matrixHom ρ b)) := by
@@ -173,8 +166,8 @@ theorem nonempty_equiv_symmetricPower_comp_matrixHom {n N : ℕ} {W : Type u} [A
 
 /-- **The character of a composite** (§4.4, Stanley (A2.159)): in a basis of weight vectors of
 weights `a j`, the torus character of `ψ ∘ ρ` at `t` is that of `ψ` at the monomials `t^(a j)`. -/
-theorem character_comp_matrixHom_diagGL {n N : ℕ} {W U : Type u} [AddCommGroup W] [Module ℂ W]
-    [AddCommGroup U] [Module ℂ U] (ρ : Representation ℂ (GL (Fin n) ℂ) W)
+theorem character_comp_matrixHom_diagGL {n N : ℕ} {W : Type u} {U : Type v} [AddCommGroup W]
+    [Module ℂ W] [AddCommGroup U] [Module ℂ U] (ρ : Representation ℂ (GL (Fin n) ℂ) W)
     (ψ : Representation ℂ (GL (Fin N) ℂ) U) (b : Module.Basis (Fin N) ℂ W)
     (a : Fin N → Fin n → ℤ) (hb : ∀ j, b j ∈ TauCeti.weightSpace ρ (a j)) (t : Fin n → ℂˣ) :
     Representation.character (ψ.comp (matrixHom ρ b)) (TauCeti.diagGL t) =
@@ -182,7 +175,8 @@ theorem character_comp_matrixHom_diagGL {n N : ℕ} {W U : Type u} [AddCommGroup
   sorry
 
 /-- **The Schur functor of a representation** (§4.4): its torus character is the Schur
-polynomial evaluated at the monomials of the weights. -/
+polynomial evaluated at the monomials of the weights. A corollary of
+`character_comp_matrixHom_diagGL` and `schur_character`. -/
 theorem character_schurFunctor_comp_matrixHom_diagGL {n N : ℕ} {W : Type u} [AddCommGroup W]
     [Module ℂ W] (ρ : Representation ℂ (GL (Fin n) ℂ) W) (b : Module.Basis (Fin N) ℂ W)
     (a : Fin N → Fin n → ℤ) (hb : ∀ j, b j ∈ TauCeti.weightSpace ρ (a j)) (μ : YoungDiagram)
@@ -246,10 +240,10 @@ def diagSL {n : ℕ} (t : Fin n → ℂˣ) (ht : ∏ i, t i = 1) : SpecialLinear
   ⟨Matrix.diagonal fun i => (t i : ℂ), by
     rw [Matrix.det_diagonal, ← Units.coe_prod, ht, Units.val_one]⟩
 
-/-- **The `Ξₙ`-character of an `SLₙ`-representation exists, is unique and determines the
-representation** (§4.7): characters of rational `SLₙ`-representations agreeing on the diagonal
-elements of determinant one come from equivalent representations. -/
-theorem IsRationalSLRep.nonempty_equiv_of_character_diagSL_eq {n : ℕ} {W W' : Type u}
+/-- **The character on the torus determines a rational `SLₙ`-representation** (§4.7): characters of
+rational `SLₙ`-representations agreeing on the diagonal elements of determinant one come from
+equivalent representations. -/
+theorem IsRationalSLRep.nonempty_equiv_of_character_diagSL_eq {n : ℕ} {W : Type u} {W' : Type v}
     [AddCommGroup W] [Module ℂ W] [AddCommGroup W'] [Module ℂ W']
     {ρ : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W}
     {ρ' : Representation ℂ (SpecialLinearGroup (Fin n) ℂ) W'}

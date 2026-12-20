@@ -788,24 +788,27 @@ it is an algebraic closure of `F`.
 Let `K` be algebraically closed of characteristic zero and `P = ∑ Fᵢ Yⁱ` a polynomial over the
 Puiseux field whose coefficients all have order at least `0`, at least one of order `0`. Then the
 number of roots of `P` in the Puiseux field of order at least `0`, counted with multiplicity and
-including the root `0`, is the largest `j` with `ord Fⱼ = 0` (Stanley, EC2, Proposition 6.1.8,
-there for coefficients that are fractional power series). Route: the coefficients lie in one level
-(§4.3), read as Laurent series in its parameter; there the Newton polygon of §5.1 has all its
-points at height at least `0`, at height `0` exactly at the indices `j` with `ord Fⱼ = 0`, so its
-faces of slope at most `0` end at the largest such index; the roots of order at least `0` are
-counted by that endpoint (Tau Ceti `Polynomial.card_filter_roots_map_le_realAddVal`, the
-polynomial splitting by §5.4).
+including the root `0`, is the largest `j` with `ord Fⱼ = 0` (Stanley, EC2, Proposition 6.1.8).
+Route: the coefficients lie in one level (§4.3), read as Laurent series in its parameter; there the
+Newton polygon of §5.1 has all its points at height at least `0`, at height `0` exactly at the
+indices `j` with `ord Fⱼ = 0`, so its faces of slope at most `0` end at the largest such index; the
+roots of order at least `0` are counted by that endpoint (Tau Ceti
+`Polynomial.card_filter_roots_map_le_realAddVal`, the polynomial splitting by §5.4).
 
 Let `K` be algebraically closed, of any characteristic, and `P ∈ K[[t]][Y]` of degree `d` whose
 leading coefficient and whose discriminant (Mathlib's `Polynomial.discr`) both have nonzero
 constant term. Then `P = F_d ∏ᵢ (Y − gᵢ)` with `gᵢ ∈ K[[t]]` of pairwise distinct constant terms;
 in particular every root of `P` in an extension of `F` is a power series (Stanley, EC2,
-Proposition 6.1.9). Route: since the leading coefficient survives reduction modulo `t`, the
-discriminant of the reduction is the reduction of the discriminant; so the reduction is a
+Proposition 6.1.9, there for `K` algebraically closed of characteristic zero). Route: since the
+leading coefficient survives reduction modulo `t`, the discriminant of the reduction is the
+reduction of the discriminant, its matrix `Polynomial.sylvesterDeriv` being reduced entrywise; a
+nonzero discriminant makes the reduction separable, by `Polynomial.resultant_deriv`. Both facts are
+proved here, the pinned Mathlib stating neither. So the reduction is a
 separable polynomial of degree `d`, splitting into distinct linear factors over `K`, and the
 coprime factor lifting of §5.2, applied to `F_d⁻¹ P`, lifts them one at a time.
 *Needs:* §§4.3, 5.1, 5.2, 5.4; Tau Ceti `Polynomial.card_filter_roots_map_le_realAddVal`;
-Mathlib `Polynomial.discr`, `IsAlgClosed`.
+Mathlib `Polynomial.discr`, `Polynomial.sylvesterDeriv`, `Polynomial.resultant_deriv`,
+`IsAlgClosed`.
 
 **Checks.**
 - `P = t Y² − Y + 1` (the equation of the Catalan series `C`): `ord F₂ = 1`, `ord F₁ = ord F₀ = 0`,
@@ -961,7 +964,8 @@ degree `d` and has a root `η` in the Puiseux field, then `η` lies in level `n`
 `d ∣ n`, and the roots of `P` in the Puiseux field (Mathlib's `Polynomial.aroots`) are the `d`
 distinct series `σ_(ζʲ)(η)`, `0 ≤ j < d`, each of multiplicity one, where `ζ` is a primitive
 `d`-th root of unity and `σ_(ζʲ)` is the Kummer automorphism of level `d` of §6.1, multiplying the
-coefficient of `t^(k/d)` by `ζ^(jk)` (Stanley, EC2, Proposition 6.1.6). Let now `K` be
+coefficient of `t^(k/d)` by `ζ^(jk)` (Stanley, EC2, Proposition 6.1.6, there for `K` algebraically
+closed of characteristic zero). Let now `K` be
 algebraically closed of characteristic zero and `P ∈ K(t)[Y]` irreducible of degree `d`, for
 instance the minimal polynomial over `K(t)` of an algebraic power series. Then the roots of `P` in
 the Puiseux field form `r` pairwise disjoint such orbits, one for each irreducible factor of `P`
@@ -1200,7 +1204,8 @@ Each declaration is used as stated in the pinned Mathlib.
   (`Mathlib/RingTheory/AdicCompletion/Completeness.lean`); `IsAdicComplete.henselianRing`
   (`Mathlib/RingTheory/Henselian.lean`).
 - Polynomials: `Polynomial.taylor`, `Polynomial.scaleRoots`, `Polynomial.Monic.natDegree_map`,
-  `Polynomial.discr`, `Polynomial.aroots`.
+  `Polynomial.discr`, `Polynomial.sylvesterDeriv`, `Polynomial.resultant_deriv` (the resultant of
+  `f` and `f′` in terms of the discriminant), `Polynomial.aroots`.
 - Derivations and differentials: `Derivation`, `KaehlerDifferential`,
   `Derivation.liftKaehlerDifferential` (the `S`-linear map `Ω[S⁄R] → M` induced by a derivation),
   `IsModuleTopology`, `DualNumber`.
@@ -1222,16 +1227,19 @@ Each declaration is used as stated in the pinned Mathlib.
 
 Paths are under `TauCeti/`; each declaration is used as stated in the pinned Tau Ceti. The
 declarations that realise this roadmap's own items are named on the *In Tau Ceti:* lines of the
-layers above. Besides those, the roadmap consumes the profinite integers, whose ring structure is
-the subject of the roadmap ProfiniteArithmetic
+layers above. Besides those, §5.5 uses `Polynomial.card_filter_roots_map_le_realAddVal`
+(`NumberTheory/NewtonPolygon/Puiseux.lean`): if `P` splits over the Puiseux field, the right
+endpoint of the finite face of slope `σ` of its Newton polygon is the number of its roots of order
+at least `−σ`, with multiplicity and the root `0` included; and the roadmap consumes the profinite
+integers, whose ring structure is the subject of the roadmap ProfiniteArithmetic
 (`Topology/Algebra/Group/Profinite/ZHat/`): `TauCeti.zHat` with generator `TauCeti.zHat.gen`; the
 universal property `TauCeti.zHat.lift` into profinite groups, with `TauCeti.zHat.lift_surjective`
 (for an element generating a dense subgroup) and `TauCeti.zHat.lift_injective_of_finite_quotients`;
 the finite-level coordinates `TauCeti.zHat.existsUnique_forall_toZMod_eq`; the exponent formula
 `TauCeti.zpowHat_eq_pow_val_toZMod`; the units `TauCeti.zHat.unitsLift`; and the ring structure
 `TauCeti.zHat.instCommRing` on `Additive TauCeti.zHat`. Assumed: §§6.5 and 7.2 use them for the
-identification of the limit of the `μₙ(K)` with `ℤ̂` and for the change of `ζ`, with no second
-model of `ℤ̂`.
+identification of the limit of the `μₙ(K)` with `ℤ̂` and for the change of `ζ`, with no second model
+of `ℤ̂`.
 
 ## References
 
@@ -1243,6 +1251,11 @@ model of `ℤ̂`.
 - [Mannaa–Coquand, *Dynamic Newton–Puiseux Theorem*](https://arxiv.org/abs/1304.6770),
   arXiv version 2: Lemma 1.7 (pp. 4–5) for factor Hensel lifting, Lemma 1.8 and Theorem 1.9 (pp. 5–7)
   for the Newton–Puiseux route, Corollary 1.10 (p. 7) for algebraic closedness.
+- R. P. Stanley, *Enumerative Combinatorics, Volume 2* (EC2), Cambridge University Press, 1999,
+  §6.1: Propositions 6.1.8 and 6.1.9 for the counts of roots of §5.5, Proposition 6.1.6 and
+  Corollary 6.1.7 for the conjugate roots of §6.7. The numbers are those of this first edition, as
+  recorded by the labels of the formalization `AxiomMath/EnumerativeCombinatorics`
+  (`EnumerativeCombinatorics/AlgebraicSeries/`); the book was not compared.
 - [Mathlib Kummer theory](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/FieldTheory/KummerExtension.lean)
   and [profinite Galois comparison](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/FieldTheory/Galois/Profinite.lean).
 - [Formal versus convergent Puiseux discussion](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Remaining.20100.20theorems/near/484400866)

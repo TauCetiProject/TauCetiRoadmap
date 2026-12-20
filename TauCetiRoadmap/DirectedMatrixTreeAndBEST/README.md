@@ -40,11 +40,12 @@ formula for it.
 
 Layer 1 below defines the out-degree Laplacian, arborescences by parent functions and the weighted
 arborescence sum. Layer 2 proves the directed matrix-tree theorem in its principal-minor and
-adjugate forms and the specializations to transposed, balanced and symmetric weights; it depends
-on Layer 1. Layer 3 proves the Markov chain tree theorem from Layer 2. Layer 4 defines degrees and
-Eulerian circuits of a multidigraph and proves Euler's criterion; it depends on no other layer.
-Layer 5 proves the BEST theorem from Layers 1 and 4 and counts de Bruijn sequences with Layer 2.
-Within a layer the sections are in build order.
+adjugate forms, the specializations to transposed, balanced and symmetric weights, and the form by
+the characteristic polynomial of the Laplacian; it depends on Layer 1. Layer 3 proves the Markov
+chain tree theorem from Layer 2. Layer 4 defines degrees and Eulerian circuits of a multidigraph and
+proves Euler's criterion; it depends on no other layer. Layer 5 proves the BEST theorem from Layers
+1 and 4 and, with Layer 2, counts de Bruijn sequences and gives the eigenvalue form of the BEST
+theorem. Within a layer the sections are in build order.
 
 ## Conventions
 
@@ -263,17 +264,20 @@ cited.)
 ### 2.4 The characteristic polynomial of the Laplacian
 
 - Prove `sum_arborescenceSum_eq_coeff_charpoly`: over any commutative ring, for `V` with
-  `n ≥ 1` elements, `∑_r τ_w(r) = (−1)^(n − 1) · (outLaplacian w).charpoly.coeff 1` (Stanley
-  EC2, Lemma 5.6.5, there for zero row and column sums). For balanced weights (2.3) this is
-  `n · τ_w(r) = (−1)^(n − 1) · (outLaplacian w).charpoly.coeff 1` for every `r`.
+  `n ≥ 1` elements, `∑_r τ_w(r) = (−1)^(n − 1) · (outLaplacian w).charpoly.coeff 1` (Stanley,
+  Lemma 9.9, p. 177, there over a field and for zero row and column sums; Stanley EC2, Lemma 5.6.5).
+  For balanced weights (2.3) this is `n · τ_w(r) = (−1)^(n − 1) · (outLaplacian w).charpoly.coeff 1`
+  for every `r`.
 - Prove `card_mul_arborescenceSum_eq_prod_roots`: over a field `F` in which the characteristic
   polynomial of `outLaplacian w` splits (for instance an algebraically closed field), for balanced
   weights and `V` nonempty, `n · τ_w(r) = ((outLaplacian w).charpoly.roots.erase 0).prod`
-  (Stanley EC2, Corollary 5.6.6). The characteristic polynomial has the root `0` because the
+  (Stanley, Corollary 10.5, p. 194, where Lemma 9.9 is applied to a balanced digraph; Stanley EC2,
+  Corollary 5.6.6). The characteristic polynomial has the root `0` because the
   determinant is `0` (1.1); when `0` is a multiple root both sides are `0`.
 
 Corollary in prose: for symmetric weights, an undirected multigraph without loops in the weights
-`m(u, v)`, this is Stanley EC2, Theorem 5.6.8(b), the eigenvalue form of the count of spanning
+`m(u, v)`, this is Stanley, Corollary 9.10(a), p. 178, for connected
+graphs, and Stanley EC2, Theorem 5.6.8(b), the eigenvalue form of the count of spanning
 trees; LaplacianSpectraAndSpanningTrees 2.3 owns its form for simple graphs over `ℝ`.
 
 Route: Mathlib's `Matrix.charpoly_coeff_eq_sum_minors` with `k = n − 1` writes the coefficient as
@@ -484,10 +488,11 @@ occurs at exactly one position `i`, in the sense that `s ((i + j) mod kⁿ) = u 
 and de Bruijn, as Stanley's notes to Chapter 10, p. 199, record, and is proved here).
 
 Prove `card_isDeBruijn_initial`: for `k ≥ 1` and `n ≥ 1`, the de Bruijn sequences whose first `n`
-letters are `0` number `B₀`, with `kⁿ · B₀ = (k!)^(k^(n − 1))` (Stanley EC2, Corollary 5.6.15, for
-`k = 2`: `B₀(n) = 2^(2^(n − 1) − n)`). Route: the word `0ⁿ` occurs at exactly one position of a de
-Bruijn sequence, and rotating it to the front is a bijection from the de Bruijn sequences onto the
-pairs of a sequence beginning with `0ⁿ` and one of the `kⁿ` rotations.
+letters, read cyclically, are `0` number `B₀`, with `kⁿ · B₀ = (k!)^(k^(n − 1))` (Stanley, Corollary
+10.11, p. 198, and Stanley EC2, Corollary 5.6.15, for `k = 2`: `B₀(n) = 2^(2^(n − 1) − n)`). Route:
+the word `0ⁿ` occurs at exactly one position of a de Bruijn sequence, and rotating it to the front
+is a bijection from the de Bruijn sequences onto the pairs of a sequence beginning with `0ⁿ` and one
+of the `kⁿ` rotations.
 
 Route: the de Bruijn graph has the words of length `n − 1` as vertices and one arrow from
 `a₁ ⋯ aₙ₋₁` to `a₂ ⋯ aₙ₋₁ c` for each letter `c`; it is balanced, with all degrees `k`, and loops
@@ -523,7 +528,8 @@ Prove `card_mul_card_isEulerianCircuit_head_eq_prod_roots`: under the hypotheses
 field `F` of characteristic `0` in which the characteristic polynomial of the out-degree Laplacian
 `L` of the arrow counts `m` splits, `#V` times the number of Eulerian circuits at `s` beginning
 with a given arrow equals `(L.charpoly.roots.erase 0).prod · ∏ v, (outDegree Q v − 1)!` in `F`
-(Stanley EC2, Corollary 5.6.7(b)). Route: 5.1 and 2.4, since the hypotheses of 5.1 make `m`
+(Stanley, Corollary 10.5, p. 194, second formula, for connected balanced digraphs; Stanley EC2,
+Corollary 5.6.7(b)). Route: 5.1 and 2.4, since the hypotheses of 5.1 make `m`
 balanced.
 
 **Checks.**
@@ -618,10 +624,12 @@ procedures for finding Eulerian circuits or arborescences; infinite graphs.
   `Matrix.adjugate_transpose` (`(adjugate A)ᵀ = adjugate Aᵀ`).
 - `Mathlib/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank`. `MvPolynomial` and `FractionRing` for
   the reduction to indeterminate weights in 2.2.
-- `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`: `Matrix.charpoly`,
-  `Matrix.charpoly_coeff_eq_sum_minors` (`M.charpoly.coeff (card n − k) = (−1)^k` times the sum of
-  the principal minors of size `k`). `Polynomial.roots`, `Polynomial.Splits`,
-  `Polynomial.Splits.eq_prod_roots_of_monic`; 2.4, 5.3.
+- `Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean`: `Matrix.charpoly`.
+  `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`: `Matrix.charpoly_coeff_eq_sum_minors`
+  (for `k ≤ card n`, `M.charpoly.coeff (card n − k) = (−1)^k` times the sum of the principal minors
+  of size `k`). `Polynomial.roots`. `Mathlib/Algebra/Polynomial/Splits.lean`: `Polynomial.Splits`,
+  `Polynomial.Splits.eq_prod_roots_of_monic` (a monic split polynomial over a domain is the product
+  of `X − a` over its roots); 2.4, 5.3.
 - `Mathlib/LinearAlgebra/Matrix/Stochastic.lean`: `Matrix.rowStochastic R n` (nonnegative entries
   and `M *ᵥ 1 = 1`); `Matrix.mem_rowStochastic_iff_sum` (nonnegative entries and every row sum
   `1`).
@@ -660,11 +668,11 @@ procedures for finding Eulerian circuits or arborescences; infinite graphs.
 ## References
 
 - Richard P. Stanley, *Topics in Algebraic Combinatorics*, author's draft, version of 1 February
-  2013 (`math.mit.edu/~rstan/algcomb/algcomb.pdf`), Chapter 9, Theorem 9.8, p. 176, and Lemma 9.9,
-  p. 177; Chapter 10, pp. 189–199: Theorem 10.1, p. 190; Theorem 10.2, p. 191; Corollary 10.3 and
-  Theorem 10.4, p. 193; Corollary 10.5 and Example 10.6, p. 194; Examples 10.7 and 10.8, p. 195;
-  Lemma 10.9 and Theorem 10.10, p. 197; Corollary 10.11, p. 198; the notes, pp. 198–199. The page numbers are
-  those printed in this draft, and the locators are to it.
+  2013 (`math.mit.edu/~rstan/algcomb/algcomb.pdf`), Chapter 9, Theorem 9.8, p. 176, Lemma 9.9,
+  p. 177, and Corollary 9.10(a), p. 178; Chapter 10, pp. 189–199: Theorem 10.1, p. 190; Theorem
+  10.2, p. 191; Corollary 10.3 and Theorem 10.4, p. 193; Corollary 10.5 and Example 10.6, p. 194;
+  Examples 10.7 and 10.8, p. 195; Lemma 10.9 and Theorem 10.10, p. 197; Corollary 10.11, p. 198; the
+  notes, pp. 198–199. The page numbers are those printed in this draft, and the locators are to it.
 - Russell Lyons and Yuval Peres, *Probability on Trees and Networks*, Cambridge University Press,
   2016; the corrected version of 19 August 2026 on R. Lyons's site
   (`rdlyons.pages.iu.edu/prbtree/book.pdf`), §4.1, p. 97, §4.4, p. 117, and Exercises 4.11 and

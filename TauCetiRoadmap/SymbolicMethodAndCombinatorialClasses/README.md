@@ -24,10 +24,22 @@ constructions on them, and proves:
   `deg Q` if and only if `f` satisfies the linear recurrence read off from `Q`, for `Q(0) = 1`;
   and the polynomial case: over a field of characteristic `0`, `f` is a polynomial of degree at
   most `d` if and only if `(1 − x)^{d+1} ∑ f(n)xⁿ` is a polynomial `P` of degree at most `d`,
-  with `P(1) = d! · lead f` when `f` has degree exactly `d`;
+  with `P(1) = d! · lead f` when `f` has degree exactly `d`; on all of `ℤ`, `f` is such a polynomial if
+  and only if its `(d + 1)`-st difference vanishes;
+- for a rational series `F = P/Q` over a field in lowest terms, with `Q(0) = 1`: a finite
+  exceptional prefix of coefficients separates `F` from a proper fraction, and the least
+  recurrence that the coefficients satisfy from some index on is the one read off from `Q`;
+- Popoviciu's reciprocity: if `f` satisfies on all of `ℤ` the recurrence read off from `Q`, with
+  `Q(0) ≠ 0`, and `F = ∑_{n ≥ 0} f(n)xⁿ`, then `∑_{n ≥ 1} f(−n)xⁿ = −F(1/x)` as rational functions;
+- over a field of characteristic `0`, the quasipolynomials of quasiperiod `N` and degree at most `d`
+  are exactly the sequences whose series is a proper fraction with denominator `(1 − x^N)^{d+1}`,
+  with equality at every `n ≥ 0`, and the least quasiperiod is read off from the poles that remain
+  after cancellation;
 - Catalan counts for triangulations of a convex polygon, `231`-avoiding permutations and standard
   Young tableaux of shape `(n, n)`, and the refinement of the Catalan number by the Narayana
-  numbers, which count Dyck paths by peaks, with their generating function.
+  numbers, which count Dyck paths by peaks, with their generating function; and the bijection from
+  standard tableaux of shape `(n, n)` to Dyck words, under which a change of row from top to bottom
+  is a peak.
 
 The roadmap builds on Mathlib's formal power series, substitution, exponential and logarithm,
 incidence algebras and Dyck words, and on Tau Ceti's power-series logarithm, linear-recurrence
@@ -37,17 +49,25 @@ consumes the exponential formula of
 for the labelled set construction,
 [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) for the linear
 recurrence of a polynomial, and relates its rooted trees to the Butcher trees of
-[RungeKuttaOrderTheoryAndBSeries](../RungeKuttaOrderTheoryAndBSeries/README.md).
+[RungeKuttaOrderTheoryAndBSeries](../RungeKuttaOrderTheoryAndBSeries/README.md). Its quasipolynomials
+and reciprocity feed
+[LatticePointEnumeration](../LatticePointEnumeration/README.md), which counts integer points in
+cones and polytopes, and
+[LabelledPosetsAndRankSelection](../LabelledPosetsAndRankSelection/README.md), whose order
+polynomials satisfy a reciprocity of the same form.
 
 ## How to read the build
 
-Layer 1 collects the inversion formulas: subset and binomial inversion, the product of exponential
+Layer 0 characterizes the convergence of sums and products of power series. Layer 1 collects the
+inversion formulas: subset and binomial inversion, the product of exponential
 generating functions, derangements, Möbius inversion with finite principal ideals and the
-divisor poset. Layer 2 is rational generating functions and the polynomial case. Layer 3 defines
+divisor poset. Layer 2 is rational generating functions: recurrences and the polynomial case
+(2.1–2.3), the substitution `x ↦ 1/x` (2.4), recurrences on `ℤ`, the exceptional prefix and
+reciprocity (2.5–2.7), quasipolynomials (2.8–2.9) and finite differences on `ℤ` (2.10). Layer 3 defines
 unlabelled classes and their constructions with the transfer to ordinary generating functions;
 Layer 4 does the same for labelled classes and exponential generating functions. Layer 5 applies
-Layer 3 to unlabelled trees, and Layer 6 treats the Catalan families and the Narayana numbers.
-Layers 1, 2 and 6 use no other layer; Layer 4 uses 1.2.
+Layer 3 to unlabelled trees, and Layer 6 treats the Catalan families, the Narayana numbers and the Dyck
+words of two-row tableaux. Layers 0, 1, 2 and 6 use no other layer; Layer 4 uses 1.2.
 
 ## Conventions
 
@@ -73,6 +93,19 @@ Layers 1, 2 and 6 use no other layer; Layer 4 uses 1.2.
   `[x^{n/k}] f` at `n` when `k ∣ n` and `0` otherwise (`PowerSeries.coeff_expand`); the
   substitutions of `x²` in 3.4 and 5.4 and the coefficient forms of `dilationSum` and of the
   factors in 3.3 agree with it.
+- **Sequences on `ℕ` and `ℤ`.** The shift is `(S f)(n) = f(n + 1)`, as a linear map
+  `LinearMap.funLeft R R (· + 1)` (`shiftInt` on `ℤ`), and a polynomial `p` annihilates `f` when
+  `Polynomial.aeval S p f = 0`. For `d = natDegree Q` the recurrence `∑_i Q_i f(n + d − i) = 0` for
+  all `n` is annihilation by `Polynomial.reflect d Q`, which is `Q.reverse` when `Q(0) ≠ 0`. For
+  `f : ℤ → R`, `negSeries f = ∑_{n ≥ 1} f(−n)xⁿ`, with constant coefficient `0`.
+- **Rational functions.** `K(x)` is Mathlib's `RatFunc K`, and the rational functions in the
+  variables `σ` are `FractionRing (MvPolynomial σ K)`. Rationality of a series is
+  `Sequences.IsRational` of ClassicalArithmeticCompletion 2.26 in one variable and
+  `MvPowerSeries.IsRational` of HadamardProductsAndDFiniteSeries 2.3 in several. Identities between
+  generating functions are stated with denominators cleared over every commutative ring where they
+  hold; `F(1/x)` is the image under the involution of 2.4 of the value of `F` in `K(x)`.
+- **Quasipolynomials** are functions on `ℤ` with constituents indexed by `ZMod N`, `N ≥ 1`. A
+  quasiperiod need not be least.
 - **Labels.** The objects of a labelled class of size `n` are indexed by `Fin n`; a subset `S`
   of the labels is relabelled by the increasing bijection with `Fin #S`, so constructions only
   need the sizes of label sets.
@@ -83,6 +116,43 @@ Layers 1, 2 and 6 use no other layer; Layer 4 uses 1.2.
   pattern `231` is `finRotate 3`, which maps `0 ↦ 1 ↦ 2 ↦ 0`.
 - **Narayana numbers.** `narayana n k = C(n, k) C(n, k − 1)/n` for `n, k ≥ 1`,
   `narayana 0 k = 0` for `k ≥ 1`, `narayana 0 0 = 1` and `narayana n 0 = 0` for `n ≥ 1`.
+
+## Layer 0: Convergence of formal power series
+
+### 0.1 Convergence of sums and products of power series
+
+Let `R` be a ring with the discrete topology, and give `R⟦x⟧` the topology of the Conventions.
+
+- **Sums** (`PowerSeries.summable_iff_tendsto_order`). A sequence `F : ℕ → R⟦x⟧` is summable if and
+  only if the orders `(F j).order` tend to `⊤`.
+- **Products** (`PowerSeries.multipliable_one_add_iff_tendsto_order`). Let `R` be commutative and
+  let `G : ℕ → R⟦x⟧` have all constant coefficients `0`. Then `j ↦ 1 + G j` is multipliable if and
+  only if the orders `(G j).order` tend to `⊤`.
+
+The sufficiency halves are Mathlib's; the targets are the converses.
+
+Route: a summable family tends to `0`, and in the discrete topology a coefficient that tends to `0`
+is eventually `0`. For products, the limit `Π` has constant coefficient `1`, so it is a unit; modulo
+`x^{n+1}` the finite products over all large enough finite sets `s` agree with `Π`, and comparing `s`
+with `s ∪ {j}` gives `G j ≡ 0` modulo `x^{n+1}` for every `j` outside a finite set.
+
+*Source:* Stanley EC1, Propositions 1.1.8 and 1.1.9, a.v. p. 15; Sambale, Lemma 2.10 and the paragraph
+before it; AxiomMath `EnumerativeCombinatorics/PowerSeries/Basic.lean`.
+
+*Needs:* Mathlib `PowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top`,
+`PowerSeries.WithPiTopology.multipliable_one_add_of_tendsto_order_atTop_nhds_top`,
+`PowerSeries.WithPiTopology.tendsto_iff_coeff_tendsto`, `Summable.tendsto_atTop_zero`.
+
+**Checks.**
+- Over `ℤ`, `F j = xʲ` is summable and `F j = 1` is not.
+- Negative control for discreteness: over `ℝ` with its usual topology, `F j = 2^{−j}` is summable
+  although every order is `0`.
+- Negative control for the constant coefficients: with `G 0 = −1` every finite product containing the
+  factor `1 + G 0 = 0` vanishes, so the family is multipliable whatever the other `G j` are.
+
+### Dependencies
+
+Layer 0 needs only Mathlib.
 
 ## Layer 1: Inversion formulas
 
@@ -250,9 +320,9 @@ and, for the prose corollary 1.3, PoissonApproximation 4.2.
 - **Arbitrary `Q`** (`PowerSeries.coeff_mul_mk_eq_zero_iff`). Over every commutative ring, for
   every `Q = Q₀ + Q₁x + ⋯ + Q_d x^d` with `d = natDegree Q` and every `f : ℕ → R`, the
   coefficients of `xᵐ`, `m ≥ d`, of `Q · ∑ f(n)xⁿ` all vanish if and only if
-  `Q₀ f(n + d) + Q₁ f(n + d − 1) + ⋯ + Q_d f(n) = 0` for all `n` (Stanley EC1, recurrence (4.2)),
-  with no condition on `Q(0)` and no nontriviality hypothesis. The item above is the case
-  `Q(0) = 1`, where the recurrence is `LinearRecurrence.ofMonic Q.reverse`.
+  `Q₀ f(n + d) + Q₁ f(n + d − 1) + ⋯ + Q_d f(n) = 0` for all `n` (Stanley EC1, recurrence (4.2), is
+  the case `Q₀ = 1` over `ℂ`), with no condition on `Q(0)` and no nontriviality hypothesis. The item
+  above is the case `Q(0) = 1`, where the recurrence is `LinearRecurrence.ofMonic Q.reverse`.
 
 Route: the coefficient of `x^{n+d}` in `Q · ∑ f(n)xⁿ` is the left side of the recurrence; the
 coefficients of `xᵐ` for `m < d` form `P`. `Q.reverse` has degree `d` and leading coefficient
@@ -327,10 +397,376 @@ sum of the coefficients of `P` up to `x^d`, which is the coefficient of `x^d` in
 - Negative control: `f(n) = 2ⁿ` gives `(1 − x)³ ∑ 2ⁿxⁿ` with coefficients
   `1, −1, 1, 1, 2, 4, 8, …`, not a polynomial.
 
+### 2.4 The involution `x ↦ 1/x` and the values of rational series
+
+**One variable.** The substitution `r ↦ r(1/x)` of `K(x)`, written `invX`, is Tau Ceti's automorphism
+`TauCeti.RatFunc.branchPointAut K (Equiv.swap 0 2)`, which is its own inverse and sends `x` to
+`x⁻¹`; no second automorphism is introduced. Prove:
+- **On polynomials** (`invX_algebraMap_eq`): `P(1/x) = x^{−d} · reflect d P` for `P ∈ K[x]` with
+  `natDegree P ≤ d`;
+- **On degrees** (`intDegree_invX`): if `P(0) ≠ 0` and `Q(0) ≠ 0`, then `(xᵏ P/Q)(1/x)` has
+  `intDegree` equal to `−k` for every `k ∈ ℤ`: the degree of `r(1/x)` is minus the order of `r`
+  at `0`, not minus the degree of `r`.
+
+**The value of a rational series** (`Sequences.IsRational.ratFunc`). For `f ∈ K⟦x⟧` with
+`Sequences.IsRational f` there is exactly one `r ∈ K(x)` with the same image as `f` in
+`LaurentSeries K` (`coe_ratFunc`); it is the value of `f`. Prove that it is `P/Q` whenever
+`f · Q = P` with `Q ≠ 0` (`ratFunc_eq`); that it is additive, multiplicative and injective on rational
+series; and that if `f` and `g` are rational, `g ≠ 0` and `f = g · h`, then `h` is rational
+(`of_mul`) with value the quotient of the values. The value of `f` at `1/x` is `invX` of its value.
+
+**Polynomial reciprocity** (`negSeries_eval_mul_one_sub_X_pow`). Over every commutative ring `R`, let
+`f ∈ R[m]` with `natDegree f ≤ p`. Then `(1 − x)^{p+1} ∑_{m ≥ 0} f(m)xᵐ` is a polynomial `P` of degree
+at most `p`, and `(1 − x)^{p+1} ∑_{m ≥ 1} f(−m)xᵐ = (−1)^p · x · reflect p P`. Over a field this
+says `∑_{m ≥ 1} f(−m)xᵐ = −F(1/x)` as rational functions, with `F = ∑_{m ≥ 0} f(m)xᵐ`.
+
+**Several variables** (`invVars`). For every type `σ` of variables the substitution `xᵢ ↦ xᵢ⁻¹` of
+polynomials is injective (`injective_aeval_inv_X`) and extends to a `K`-algebra endomorphism
+`invVars` of `FractionRing (MvPolynomial σ K)`. Prove:
+- `invVars` is an involution (`invVars_invVars`), and `invVars (x^γ) = x^{−γ}` for the Laurent
+  monomial `x^γ` (`laurentMonomial`), `γ : σ →₀ ℤ`;
+- `invVars (1 − x^β) = −x^{−β}(1 − x^β)` for `β : σ →₀ ℕ` (`invVars_one_sub_monomial`), hence
+  `invVars (∏_{k ∈ T} (1 − x^{β_k})) = (−1)^{#T} x^{−∑ β_k} ∏_{k ∈ T} (1 − x^{β_k})` for a finite
+  family;
+- for `σ = Unit` it corresponds to `invX` under the isomorphism of `FractionRing (MvPolynomial Unit K)`
+  with `RatFunc K` induced by `MvPolynomial.uniqueAlgEquiv`.
+
+**The value of a rational series in several variables** (`MvPowerSeries.IsRational.frac`). For
+`F` with `MvPowerSeries.IsRational F`, the quotient `P/Q` is the same for every presentation
+`Q · F = P` with `Q ≠ 0` (`frac_eq`), since `MvPolynomial σ K → MvPowerSeries σ K` is injective; it
+is the value of `F`. Prove that the value is additive and multiplicative, and that the value of a
+polynomial is that polynomial. The value of `F` at `1/x` is `invVars` of its value.
+
+Route: for polynomial reciprocity, `Δ^{p+1} f(n) = 0` for every integer `n`. For `n ≥ 0` this is the
+coefficient of `x^{n+p+1}` in `(1 − x)^{p+1} ∑_{m ≥ 0} f(m)xᵐ`, which gives `deg P ≤ p`; for `n = −m < 0`
+it splits into a sum over nonnegative and a sum over negative arguments of `f`, the coefficients
+of `x^{p+1−m}` in the first product and, up to the sign `(−1)^{p+1}`, of `xᵐ` in the second.
+Injectivity in several variables: for `P ≠ 0` and `n` dominating the exponents of `P`, `xⁿ P(1/x)`
+is a nonzero polynomial.
+
+*Source:* Stanley EC1, §4.2, a.v. pp. 541–542 (the substitution, and the remark on exact quotients
+before Proposition 4.2.5), and Lemma 3.15.11, a.v. p. 347; Beck–Sanyal, (4.1.12) and the computation after
+it, p. 111; AxiomMath `RationalSeries/Reciprocity.lean`, `PPartition/Reciprocity.lean`.
+
+*Needs:* ClassicalArithmeticCompletion §2.26; HadamardProductsAndDFiniteSeries §2.3; Tau Ceti
+`TauCeti.RatFunc.branchPointAut`, `TauCeti.RatFunc.branchPointAut_swap_zero_two_X`,
+`TauCeti.RatFunc.branchPointAut_swap_zero_two_symm`; Mathlib `RatFunc.intDegree`, `RatFunc.coe_coe`,
+`LaurentSeries`, `Polynomial.reflect`, `IsFractionRing.liftAlgHom`, `MvPolynomial.uniqueAlgEquiv`,
+`fwdDiff_iter_eq_sum_shift`, `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`.
+
+**Checks.**
+- `1/(1 − x)` at `1/x` is `−x/(1 − x)`: `intDegree` goes from `−1` to `0`, not to `1`.
+- `f(m) = m`, `p = 1`: `P = x`, and `(1 − x)² ∑_{m ≥ 1} (−m)xᵐ = −x`. `f(m) = m²`, `p = 2`:
+  `P = x + x²` and `x · reflect 2 P = x + x²`, as `(−m)² = m²`.
+- `f = 1`, `p = 1`: `P = 1 − x`, and `−x · reflect 1 P = x − x² = (1 − x)² ∑_{m ≥ 1} xᵐ`: the identity
+  holds also when `p` exceeds the degree.
+- `invVars (1/(1 − x₁x₂)) = −x₁x₂/(1 − x₁x₂)`.
+- Negative control: `x ↦ 1/x` does not act on `K⟦x⟧`. The rational function `1/(1 − x)` is `∑ xⁿ` in
+  `K((x))` and `−∑_{n ≥ 1} x^{−n}` in `K((x⁻¹))`; the involution acts on `K(x)` and reaches series only
+  through their values.
+
+### 2.5 Shift-annihilated sequences on `ℕ` and `ℤ`
+
+Over a commutative ring `R`, with the shift and annihilation of the Conventions, prove:
+- for monic `p`, `p` annihilates `f : ℕ → R` if and only if `f` solves `LinearRecurrence.ofMonic p`;
+- restriction from `ℤ` to `ℕ` sends sequences annihilated by `p` to sequences annihilated by `p`;
+- **Unique extension** (`existsUnique_int_extension`): if `p(0)` is a unit, restriction is a
+  bijection from the sequences on `ℤ` annihilated by `p` onto those on `ℕ`. For the recurrence of 2.1
+  read off from `Q`, whose polynomial is `reflect d Q`, the hypothesis is that the leading
+  coefficient of `Q` is a unit;
+- **Exponential polynomials on `ℤ`** (`aeval_shiftInt_sum_eval_mul_zpow`): for a finite set `s` of
+  units `θ` and polynomials `P_θ` with `deg P_θ` below the multiplicity of `θ` as a root of `p`, the
+  function `n ↦ ∑_{θ ∈ s} P_θ(n) θⁿ` on `ℤ` is annihilated by `p`. Hence, over a field of
+  characteristic `0`, the extension to `ℤ` of a solution on `ℕ` is given on all of `ℤ` by the closed
+  form of 2.2.
+
+Route: the values at `−1, −2, …` are determined one after another by solving the recurrence for its
+lowest term, whose coefficient is `p(0)`.
+
+*Source:* Stanley EC1, §4.2, a.v. p. 540; Beck–Sanyal, §4.1, pp. 110–111 (running the recurrence
+backwards); AxiomMath `RationalSeries/RecurrenceIntExtension.lean`.
+
+*Needs:* §§2.1–2.2; ClassicalArithmeticCompletion §2.27; Tau Ceti
+`LinearRecurrence.isSolution_iff_aeval_charPoly_apply`, `LinearRecurrence.isSolution_eval_mul_pow`;
+Mathlib `LinearMap.funLeft`, `Polynomial.aeval`, `Polynomial.reflect`, `Polynomial.rootMultiplicity`.
+
+**Checks.**
+- The Fibonacci numbers, annihilated by `X² − X − 1`, extend to `ℤ` with
+  `F(−1), F(−2), … = 1, −1, 2, −3, 5, −8, 13`, that is `F(−n) = (−1)^{n+1} F(n)`.
+- Negative control for the unit: `p = X` annihilates the sequence `1, 0, 0, …` on `ℕ`, but the only
+  sequence on `ℤ` annihilated by `X` is `0`.
+
+### 2.6 The exceptional prefix and minimal recurrences
+
+Let `K` be a field, `f : ℕ → K`, and `(∑ f(n)xⁿ) · Q = P` with `Q(0) ≠ 0`, `d = natDegree Q`.
+
+- **Coefficient recurrence.** For `Q = 1 + α₁x + ⋯ + α_d x^d` and `P = ∑ βₙxⁿ`,
+  `f(n) = βₙ − ∑_{1 ≤ i ≤ min(n, d)} αᵢ f(n − i)` for every `n` (Stanley EC1, (4.8)).
+- **The finite prefix** (`exceptionalCorrection`,
+  `exists_degree_lt_iff_eq_exceptionalCorrection`). Let `L` be the quotient of `P` by `Q` in
+  `K[x]`, so that `∑ f(n)xⁿ = L + P₀/Q` with `deg P₀ < deg Q`. For a polynomial `f₁`, the series
+  `∑ f(n)xⁿ + f₁` is a proper fraction `R/Q`, `deg R < deg Q`, if and only if `f₁ = −L`. The support
+  `E_f` of the coefficients of `L` is the exceptional set of `f`. It is nonempty if and only if
+  `P ≠ 0` and `deg P ≥ deg Q`, and then `max E_f = deg P − deg Q`, and this is
+  the largest `n` at which the recurrence `∑_i Q_i f(n + d − i) = 0` fails; if moreover `K` has
+  characteristic `0` and `Q = ∏ (1 − γᵢx)^{dᵢ}` with distinct nonzero `γᵢ`, there are unique
+  polynomials `Pᵢ` with `f(n) = ∑ Pᵢ(n)γᵢⁿ` for all large `n`, and `max E_f` is the largest `n` at
+  which this fails.
+- **Lowest terms** (`Sequences.IsRational.existsUnique_reduced`). Every rational series is `P/Q` for
+  exactly one pair of coprime polynomials with `Q(0) = 1`; this `Q` is its reduced denominator,
+  normalized at zero. For the zero series it is `1`.
+- **Minimal recurrences** (`aeval_shift_tail_eq_zero_iff`). Let `P ≠ 0` and `Q` be coprime with
+  `Q(0) = 1`, and `e = max(0, deg P − deg Q + 1)`. For every `k ≥ 0`, a polynomial annihilates the tail
+  `n ↦ f(n + k)` if and only if it is a multiple of `X^{max(e − k, 0)} · Q.reverse`. Hence
+  - *eventually:* a polynomial annihilates some tail of `f` if and only if `Q.reverse` divides it,
+    the least order of an eventual recurrence is `deg Q`, and it holds from index `e` on and no
+    earlier;
+  - *from the start:* the minimal polynomial of `f` (ClassicalArithmeticCompletion §2.1) is
+    `X^e · Q.reverse`, of degree `max(deg Q, deg P + 1)`.
+
+  For `f = 0` every polynomial annihilates `f`, and the minimal polynomial is `1`.
+- **Minimality criterion** (Stanley EC1, Corollary 4.2.1). Let `Q(0) = 1` and `deg P < deg Q`, with
+  `P` and `Q` not assumed coprime. Then `P` and `Q` are coprime if and only if the minimal polynomial
+  of `f` is `Q.reverse`, that is, `f` satisfies no recurrence of order below `deg Q`. If `K` has
+  characteristic `0` and `Q = ∏ (1 − γᵢx)^{mᵢ}` with distinct nonzero `γᵢ`, these hold if and only if
+  `deg Pᵢ = mᵢ − 1` for every `i` in the closed form `f(n) = ∑ Pᵢ(n)γᵢⁿ` of 2.2.
+
+Route for minimal recurrences: write `g = X^a h` with `h(0) ≠ 0`. By 2.1 for arbitrary denominators,
+`g` annihilates `f` if and only if `h.reverse · P/Q` is a polynomial of degree below `a + deg h`; since
+`P` and `Q` are coprime this means `Q ∣ h.reverse` and `a > deg P − deg Q`. For the tail from `k`
+on, replace `g` by `X^k g`.
+
+*Source:* Stanley EC1, Corollary 4.2.1, Proposition 4.2.2 and (4.8), a.v. pp. 539–540; Kauers–Paule,
+Theorem 4.3, p. 74; Beck–Sanyal, Proposition 4.1.5, p. 110; AxiomMath
+`RationalSeries/ExceptionalSet.lean`, `RationalSeries/MinimalRecurrence.lean`.
+
+*Needs:* §§2.1–2.2, 2.5; ClassicalArithmeticCompletion §§2.1, 2.26; Tau Ceti
+`TauCeti.sum_eval_mul_pow_eq_iff`; Mathlib `PowerSeries.coeff_mul`, `EuclideanDomain.div_add_mod`,
+`IsCoprime`, `Polynomial.reverse`.
+
+**Checks.**
+- `(1 + x²)/(1 − x − x²) = 1 + x + 3x² + 4x³ + 7x⁴ + ⋯`: `L = −1`, `E_f = {0}`; the recurrence fails
+  exactly at `n = 0`, where `f(2) − f(1) − f(0) = 1`; the corrected sequence `2, 1, 3, 4, 7, …` is
+  `(2 − x)/(1 − x − x²)`. Here `e = 1`: the minimal polynomial of `f` is `X(X² − X − 1)`, and that of
+  its tail from `1` on is `X² − X − 1`.
+- `1, 0, 0, …` has `P = Q = 1` and `e = 1`: its least eventual order is `0`, and its minimal polynomial
+  is `X`.
+- `x/(1 − x)²`, `f(n) = n`, is in lowest terms, with minimal polynomial `(X − 1)²` and
+  `deg P₁ = 1 = m₁ − 1`. `(1 − x)/(1 − x)²` is not: `f ≡ 1` has minimal polynomial `X − 1`, and
+  `deg P₁ = 0 < 1`.
+- Negative control: without `P ≠ 0` and with `natDegree 0 = 0`, the formula would give the zero
+  sequence (`Q = 1`) the minimal polynomial `X` instead of `1`.
+
+### 2.7 Expansions at zero and at infinity: Popoviciu's reciprocity
+
+Let `f : ℤ → R` satisfy the recurrence `∑_i Q_i f(n + d − i) = 0` for all `n ∈ ℤ`, `d = natDegree Q`,
+let `F = ∑_{n ≥ 0} f(n)xⁿ` with `F · Q = P`, and let `F̄ = ∑_{n ≥ 1} f(−n)xⁿ` (`negSeries f`).
+
+- **Cleared form** (`negSeries_mul_reflect`). Over every commutative ring,
+  `F̄ · reflect d Q = −reflect d P`.
+- **Reciprocity** (`ratFunc_negSeries`). Over a field with `Q(0) ≠ 0`, `F` and `F̄` are rational and
+  `F̄ = −F(1/x)` as rational functions. Equivalently, the rational function `F` expands as
+  `∑_{n ≥ 0} f(n)xⁿ` at zero and as `−∑_{n ≥ 1} f(−n)x^{−n}` at infinity.
+- **Improper fractions.** Over a field, let `F = L + P₀/Q` be as in 2.6, and let `g` be the unique
+  sequence on `ℤ` annihilated by `reflect d Q` with `∑_{n ≥ 0} g(n)xⁿ = P₀/Q` (2.5). Then
+  `g(n) = f(n)` for every `n ≥ 0` outside the exceptional set, and
+  `∑_{n ≥ 1} g(−n)xⁿ = L(1/x) − F(1/x)`.
+- **First nonzero values** (`value_at_neg_sub_natDegree`). Over a field, let `Q(0) = 1`, `f ≠ 0` and
+  `P = ∑ βⱼxʲ`, and let `α_d` be the leading coefficient of `Q`.
+  (i) `r = natTrailingDegree P` is the least `n ≥ 0` with `f(n) ≠ 0`, and `f(r) = β_r`.
+  (ii) `s = deg Q − deg P` is at least `1` and is the least `n ≥ 1` with `f(−n) ≠ 0`, and
+  `f(−s) = −α_d⁻¹ β_{d−s}`. (Stanley EC1, Corollary 4.2.4 (ii), prints `β_s`; the coefficient is
+  `β_{d−s}`, as the proof there computes.)
+  (iii) For `ε = ±1`, `F = ε x^{r−s} F(1/x)` if and only if `f(n) = −ε f(−n + r − s)` for all
+  `n ∈ ℤ`.
+
+By 2.1 and 2.5 the hypothesis holds over a field for the unique extension to `ℤ` of the
+coefficients of every fraction `P/Q` with `Q(0) = 1` and `deg P < deg Q`.
+
+Route for the cleared form: for `1 ≤ m ≤ d` the coefficient of `xᵐ` on the left is
+`∑_{i > d − m} Q_i f(d − m − i)`; by the recurrence at `n = −m` it is minus
+`∑_{i ≤ d − m} Q_i f(d − m − i) = P_{d−m}`. For `m > d` it is the recurrence at `n = −m`.
+
+*Source:* Stanley EC1, Proposition 4.2.3 and Corollary 4.2.4, a.v. pp. 541–542, with the attribution to
+Popoviciu and Pólya on a.v. p. 597; Beck–Sanyal, Theorem 4.1.6, p. 111, and for improper fractions
+Corollary 4.1.8, p. 112; AxiomMath `RationalSeries/Reciprocity.lean`,
+`RationalSeries/RecurrenceSymmetry.lean`.
+
+*Needs:* §§2.1, 2.4–2.6; ClassicalArithmeticCompletion §2.26; Mathlib `Polynomial.reflect`,
+`Polynomial.natTrailingDegree`, `PowerSeries.coeff_mul`.
+
+**Checks.**
+- `f(n) = n`: `F = x/(1 − x)²`, and `F̄ = −x/(1 − x)² = −F(1/x)`.
+- `f(n) = C(n + 2, 2)`, `Q = (1 − x)³`, `P = 1`: `r = 0`, `f(−1), …, f(−5) = 0, 0, 1, 3, 6`, so `s = 3`
+  and `f(−3) = −(−1)⁻¹ · 1 = 1`; `F = −x^{−3} F(1/x)` and `f(n) = f(−n − 3)`. Negative control: the
+  printed `β_s = β₃` is `0`.
+- `Q = (1 − x)^{p+1}`: `reflect (p + 1) Q = (−1)^{p+1} Q` and `reflect (p + 1) P = x · reflect p P`
+  for `deg P ≤ p`, which is the polynomial reciprocity of 2.4.
+- Improper: `(1 + x²)/(1 − x − x²)` has `L = −1`, and `g` is the Lucas sequence `2, 1, 3, 4, 7, …`, with
+  `g(−1) = −1`; the coefficient of `x` in `L(1/x) − F(1/x) = −1 − (x² + 1)/(x² − x − 1)
+  = (x − 2x²)/(x² − x − 1)` is `−1`.
+
+### 2.8 Quasipolynomials
+
+For a commutative ring `R` and `N ≥ 1`, the functions `g : ℤ → R` for which there are constituents
+`c : ZMod N → R[X]` with `g(n) = c(n mod N)(n)` for all `n ∈ ℤ` form a subalgebra
+`quasipolynomials R N` of `ℤ → R`. A function is a quasipolynomial (`IsQuasipolynomial`) if it lies
+in `quasipolynomials R N` for some `N ≥ 1`, and `N` is then a quasiperiod. A function on `ℕ` agrees with
+a quasipolynomial `q` when `f(n) = q(n)` for every `n ≥ 0`, including `n = 0`. Prove:
+- if `N ∣ M` then `quasipolynomials R N ≤ quasipolynomials R M` (`quasipolynomials_mono`), so the
+  quasipolynomials of all quasiperiods form a subalgebra, sums and products having quasiperiod
+  `lcm N M`; quasiperiod `1` means a polynomial function;
+- `g ∈ quasipolynomials R N` if and only if `g(n) = ∑_{j ≤ e} aⱼ(n) nʲ` with each
+  `aⱼ : ℤ → R` periodic of period `N`;
+- if `g` has quasiperiod `N`, so do `n ↦ g(n + k)`, `n ↦ g(−n)` and `n ↦ g(kn)` for `k ∈ ℤ`, and its
+  image under a ring homomorphism `R → S`;
+- over a domain of characteristic `0`: the constituents are unique
+  (`quasipolynomials.constituent_unique`), already when the values agree at all large `n`; so a
+  quasipolynomial is determined by its restriction to `ℕ`. The degree, the supremum in `WithBot ℕ`
+  of the degrees of the constituents, does not depend on the quasiperiod, is `⊥` exactly for `0`, and
+  is the largest `j` with `aⱼ ≠ 0` in the form above;
+- **Least quasiperiod** (`leastQuasiperiod`, `mem_quasipolynomials_iff_leastQuasiperiod_dvd`): over
+  a domain of characteristic `0` the quasiperiods of a quasipolynomial are exactly the multiples of
+  the least one. It is `1` for the zero function.
+
+Route for uniqueness: two constituents at one residue class agree at infinitely many integers. For the
+least quasiperiod, quasiperiods `N` and `M` make the constituents at level `lcm N M` invariant under
+translation of the index by `N` and by `M`, hence by `gcd N M`.
+
+*Source:* Stanley EC1, §4.4, a.v. p. 546; Beck–Sanyal, §§4.3 and 4.5, pp. 116 and 120; Beck–Robins, §3.8,
+p. 80; AxiomMath `RationalSeries/Quasipolynomial.lean`.
+
+*Needs:* Mathlib `ZMod`, `ZMod.castHom`, `Subalgebra`, `Polynomial.eq_of_infinite_eval_eq`.
+
+**Checks.**
+- `n ↦ n mod 2` with values in `ℚ` has constituents `0` and `1` and least quasiperiod `2`.
+- `n ↦ ⌊n/2⌋ + 1` with values in `ℚ` has constituents `n/2 + 1` at `0` and `(n + 1)/2` at `1`, degree
+  `1` and least quasiperiod `2`.
+- Negative control: the indicator function of the squares is not a quasipolynomial over `ℚ`: it is
+  bounded, so every constituent would be constant and the function periodic.
+- Negative control for `N ≥ 1`: with constituents indexed by `ZMod 0 = ℤ` every function would
+  qualify.
+- Negative control for characteristic `0`: over `ZMod 2` the function `n ↦ n` has constituents `X, X`
+  and also `0, 1` at level `2`.
+
+### 2.9 Generating functions of quasipolynomials
+
+Over a field `K` of characteristic `0`, for `f : ℕ → K` with `F = ∑ f(n)xⁿ`:
+
+- **The denominator `(1 − x^N)^{d+1}`** (`exists_quasipolynomial_iff`). `f` agrees at every `n ≥ 0`
+  with a quasipolynomial of quasiperiod `N` and degree at most `d` if and only if
+  `F · (1 − x^N)^{d+1}` is a polynomial of degree below `N(d + 1)`.
+- **Products, exact form** (`exists_quasipolynomial_of_mul_prod`). Let `J ≠ ∅` be finite,
+  all `N_j ≥ 1`, and `F · ∏_{j ∈ J} (1 − x^{N_j}) = P` with `deg P < ∑ N_j`. Then `f` agrees at every
+  `n ≥ 0`, the value at `0` included, with a quasipolynomial of quasiperiod `lcm_j N_j` and degree at
+  most `#J − 1`.
+- **Products, eventual form** (`exists_quasipolynomial_eventually_of_mul_prod`). Without a
+  bound on `deg P`, for `P ≠ 0`, there is exactly one quasipolynomial `q` that agrees with `f` at all
+  large `n`. It has quasiperiod `lcm_j N_j` and degree at most `#J − 1`, `f(n) = q(n)` for every
+  `n ≥ 0` with `n > deg P − ∑ N_j`, and if `deg P ≥ ∑ N_j` then `f(n) ≠ q(n)` at `n = deg P − ∑ N_j`.
+- **Roots of unity as poles** (`exists_quasipolynomial_iff_dvd`). Let `F = P/Q` with `P`, `Q` coprime and
+  `Q(0) ≠ 0`. Then `f` agrees at every `n ≥ 0` with a quasipolynomial of quasiperiod `N` and degree at
+  most `d` if and only if `deg P < deg Q` and `Q ∣ (1 − x^N)^{d+1}`. In particular `f` has
+  quasiperiod `N` if and only if `F = P/Q` for some `P`, `Q` with `deg P < deg Q` and
+  `Q ∣ (1 − x^N)^m` for some `m`.
+- **The closed form** (`rootMultiplicity_inv_eq`). If `X^N − 1` splits in `K`, these `f` are exactly
+  the functions `f(n) = ∑_{γ^N = 1} p_γ(n) γⁿ` with `p_γ ∈ K[X]`; and for `F = P/Q` in lowest terms
+  the multiplicity of `γ⁻¹` as a root of `Q` is `deg p_γ + 1` if `p_γ ≠ 0` and `0` if `p_γ = 0`. So
+  the degree of `f ≠ 0` is one less than the largest multiplicity of a root of `Q`.
+- **The least quasiperiod from the poles** (`leastQuasiperiod_dvd_iff`). For a quasipolynomial with
+  `F = P/Q` in lowest terms, `N ≥ 1` is a quasiperiod if and only if `Q ∣ (1 − x^N)^{deg Q}`. Hence
+  the least quasiperiod is the least common multiple of the orders of the roots of `Q`
+  in an algebraic closure of `K`, and is `1` when there are none, as for `f = 0`, where `Q` is
+  constant.
+- **Reciprocity** (`negSeries_quasipolynomial`). Over every commutative ring, let `q` have
+  constituents of degree at most `d` at level `N`. Then `q` is annihilated by `(X^N − 1)^{d+1}` on all
+  of `ℤ`, `(1 − x^N)^{d+1} ∑_{n ≥ 0} q(n)xⁿ = P` with `deg P < N(d + 1)`, and
+  `(1 − x^N)^{d+1} ∑_{n ≥ 1} q(−n)xⁿ = (−1)^d reflect (N(d + 1)) P`. Over a field,
+  `∑_{n ≥ 1} q(−n)xⁿ = −F(1/x)` with `F = ∑_{n ≥ 0} q(n)xⁿ`.
+
+The exact and the eventual form are separate conclusions: a consumer that needs the value at `n = 0`
+checks `deg P < ∑ N_j` and uses the exact form.
+
+Route: write `P = ∑_{r < N} x^r P_r(x^N)`; then `f(Nk + r)` is the coefficient of `y^k` in
+`P_r(y)/(1 − y)^{d+1}`, and 2.3 applies to each residue class, with `N` invertible in `K`. For
+products, `∏ (1 − x^{N_j})` divides `(1 − x^L)^{#J}`, `L = lcm_j N_j`, and the cofactor keeps the fraction
+proper; the eventual form subtracts the polynomial part of 2.6. The divisibility criterion is
+the first item in lowest terms. The closed form is 2.2, with uniqueness of the `p_γ` by
+`TauCeti.sum_eval_mul_pow_eq_iff`. Reciprocity is 2.7 for `Q = (1 − x^N)^{d+1}`, since `S^N − 1` lowers
+the degrees of the constituents.
+
+*Source:* Stanley EC1, Proposition 4.4.1, a.v. p. 546, over `ℂ`; Beck–Sanyal, Proposition 4.5.1, p. 120,
+and the remark on reduced fractions, p. 121; Beck–Robins, Lemma 3.24, p. 80; for reciprocity
+Beck–Sanyal, Theorem 4.1.6, p. 111. The forms over a field in which `Q` need not split, and over a
+commutative ring, are derived by the route above. AxiomMath
+`RationalSeries/QuasipolynomialDenominator.lean`.
+
+*Needs:* §§2.2–2.3, 2.6–2.8; Tau Ceti
+`LinearRecurrence.isSolution_iff_exists_eq_sum_eval_mul_pow`, `TauCeti.sum_eval_mul_pow_eq_iff`;
+Mathlib `Polynomial.nthRootsFinset`, `Polynomial.rootMultiplicity`, `IsCoprime`,
+`Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`.
+
+**Checks.**
+- `∑ (⌊n/2⌋ + 1)xⁿ = 1/((1 − x)(1 − x²))`, and `⌊n/2⌋ + 1 = n/2 + 3/4 + (−1)ⁿ/4`: the root `−1` is simple
+  and `p_{−1} = 1/4` has degree `0`; the root `1` is double and `p_1` has degree `1`; the least
+  quasiperiod is `lcm(1, 2) = 2`. With `N = 2`, `d = 1`: `P = 1 + x`, and the values at
+  `−1, −2, …` are `0, 0, −1, −1, −2, −2, −3`.
+- `1/((1 − x²)(1 − x³))`, with coefficients `1, 0, 1, 1, 1, 1, 2, 1, …`, has least quasiperiod `6`.
+- Cancellation: `(1 + x)/(1 − x²) = 1/(1 − x)` has least quasiperiod `1`, not `2`.
+- Negative control for `deg P < ∑ N_j`: `(1 + x²)/(1 − x²)` has coefficients `1, 0, 2, 0, 2, …`, which
+  differ from `1 + (−1)ⁿ` at `n = 0 = deg P − 2` and nowhere else.
+- Negative control: the condition “every root of `Q` in `K` is an `N`-th root of unity” does not
+  suffice over a field where `Q` does not split. Over `ℚ`, `1/(1 + x²)` has no pole in `ℚ`, but its
+  coefficients `1, 0, −1, 0, 1, …` do not have quasiperiod `2`: on the even `n` they alternate. Indeed
+  `1 + x²` does not divide `(1 − x²)^m`; it divides `1 − x⁴`, and the least quasiperiod is `4`.
+
+### 2.10 Finite differences on the integers
+
+With `Δ_N` the forward difference `fwdDiff N` on functions on `ℤ`, and `Δ = Δ_1`:
+
+- **Differences of binomials** (`fwdDiff_ringChoose`). `Δ` carries `n ↦ C(n, k + 1)` to `n ↦ C(n, k)` on
+  all of `ℤ`, with `C(n, k)` Mathlib's `Ring.choose n k ∈ ℤ`.
+- **Newton's expansion on `ℤ`** (`fwdDiff_iter_eq_zero_iff_newton`). For every abelian group `G`,
+  `f : ℤ → G` and `d ≥ 0`, the following are equivalent: `Δ^{d+1} f = 0`; `Δ^d f` is constant; and
+  `f(n) = ∑_{j ≤ d} C(n, j) · Δʲ f(0)` for all `n ∈ ℤ`.
+- **Polynomials on `ℤ`** (`exists_polynomial_iff_fwdDiff_int`). Over a field of characteristic `0`,
+  `f : ℤ → K` agrees on all of `ℤ` with a polynomial of degree at most `d` if and only if
+  `Δ^{d+1} f = 0`. This is the two-sided form of the criterion of 2.3, and it allows evaluation at
+  negative integers.
+- **Quasipolynomials on `ℤ`** (`exists_quasipolynomial_iff_fwdDiff`). Over a field of characteristic
+  `0`, `f : ℤ → K` is a quasipolynomial of quasiperiod `N` and degree at most `d` if and only if
+  `Δ_N^{d+1} f = 0`.
+
+Route: `Δ^{d+1}` is the polynomial `(X − 1)^{d+1}` in the shift, whose constant coefficient is a unit,
+so a function that it annihilates is determined by its values at `0, …, d` (the argument of 2.5, for
+values in an abelian group); both sides of Newton's expansion are annihilated and agree there by
+Mathlib's Gregory–Newton formula. In characteristic `0` the expansion is a polynomial of degree at
+most `d`. The last item is the case `N = 1` on each residue class modulo `N`.
+
+*Source:* Stanley EC1, Proposition 1.9.2 (a)–(b), a.v. p. 87; Kauers–Paule, Theorem 3.1, p. 47, and
+Beck–Sanyal, Proposition 4.1.3, p. 107, for sequences on `ℕ`; AxiomMath
+`Counting/FiniteDifference.lean`.
+
+*Needs:* §§2.3, 2.5, 2.8; Mathlib `fwdDiff`, `fwdDiff_iter_eq_sum_shift`,
+`shift_eq_sum_fwdDiff_iter`, `Ring.choose`, `Ring.choose_succ_succ`,
+`Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`.
+
+**Checks.**
+- `f(n) = n²` on `ℤ`: `Δf(n) = 2n + 1`, `Δ²f = 2`, `Δ³f = 0`.
+- `f(n) = C(n, 2) = n(n − 1)/2` is integer-valued on `ℤ`, with `f(−1) = 1`.
+- `f(n) = (n³ − n)/3`: `Δʲf(0) = 0, 0, 2, 2` for `j = 0, …, 3`, and `f(n) = 2C(n, 2) + 2C(n, 3)` for
+  `−9 ≤ n < 9`.
+- Negative control: `f(n) = n` for `n ≥ 0` and `f(n) = 0` for `n < 0` satisfies `Δ²f(n) = 0` for all
+  `n ≥ 0`, but `Δ²f(−1) = 1`; it is a polynomial on `ℕ` and not on `ℤ`.
+- Negative control: over `ℤ`, `C(n, 2)` has `Δ³f = 0` and is not the value of a polynomial with
+  coefficients in `ℤ`, so Newton's expansion is the form valid over every ring.
+
 ### Dependencies
 
-Layer 2 needs Mathlib, Tau Ceti's closed form for linear recurrences (2.2 only) and
-ClassicalArithmeticCompletion 2.27.
+§§2.1–2.3 need Mathlib, Tau Ceti's closed form for linear recurrences (2.2 only) and
+ClassicalArithmeticCompletion 2.27. §§2.4–2.10 also need ClassicalArithmeticCompletion §§2.1, 2.26,
+HadamardProductsAndDFiniteSeries §2.3 (2.4 only), and Tau Ceti's automorphisms of `K(x)`, its
+shift form of linear recurrences and its uniqueness of exponential polynomials.
 
 ## Layer 3: Unlabelled classes
 
@@ -882,9 +1318,60 @@ recursively; the closed form follows by Lagrange inversion or by checking that
   (`TauCeti.NoncrossingPartition.card_fin_mul_card_parts_eq`) equals `n · narayana n (j + 1)`:
   `4, 24, 24, 4` at `n = 4`.
 
+### 6.5 Two-row tableaux and Dyck words
+
+Let `T` be a standard Young tableau of shape `YoungDiagram.rect 2 n`, in Tau Ceti's form: a bijection
+of the cells with `0, …, 2n − 1`, increasing along rows and down columns. Row `0` is the top row.
+
+- **The word of rows** (`twoRowSteps`). For the entries `0, 1, …, 2n − 1` in order, record `U` when
+  the entry is in the top row and `D` when it is in the bottom row.
+- **The bijection** (`exists_equiv_twoRowSteps`). The word of rows of `T` is a Dyck word of
+  semilength `n`, and `T ↦` its word is a bijection from the standard Young tableaux of shape
+  `YoungDiagram.rect 2 n` onto the Dyck words of semilength `n`. In the inverse, the `j`-th `U`, for
+  `j = 0, …, n − 1`, gives the entry of the cell `(0, j)` and the `j`-th `D` that of `(1, j)`.
+- **Peaks are the changes of row from top to bottom** (`numPeaks_eq_card_top_to_bottom`). The steps
+  at `j` and `j + 1` form a peak `U D` if and only if the entry `j` is in the top row and `j + 1` in the
+  bottom row; so the number of peaks of the word is the number of such `j`.
+
+Route: a filling of two rows that increases along the rows increases down the columns if and only if,
+for every `j`, the `j`-th `U` comes before the `j`-th `D`, which says that every prefix of the word
+has at least as many `U` as `D`.
+
+*Source:* Stanley, Catalan Numbers, item 168, p. 44; Stanley EC2, Proposition 7.10.3 (c)–(d) (standard
+tableaux of any shape as ballot sequences).
+
+*Needs:* §§6.3–6.4; Tau Ceti `TauCeti.StandardYoungTableau`; Mathlib `DyckWord`,
+`DyckWord.semilength`.
+
+**Checks.**
+- `n = 0`: the empty tableau gives the empty word.
+- `n = 2`: the rows `0 1 / 2 3` give `U U D D`, with one peak, at `j = 1`; the rows `0 2 / 1 3` give
+  `U D U D`, with two peaks, at `j = 0` and `j = 2`.
+- The bijection gives a second proof of 6.3, with Mathlib's
+  `DyckWord.card_dyckWord_semilength_eq_catalan`.
+- By enumeration, the numbers of tableaux with `k = 1, …, n` changes from top to bottom are `1`;
+  `1, 1`; `1, 3, 1`; `1, 6, 6, 1` for `n = 1, …, 4`.
+- Negative control: counting every change of row gives `3` for `U D U D`, and counting the changes
+  from bottom to top gives `1`.
+- Negative control: the shape `(2, 1)` has a tableau with word `U D U`, which is not a Dyck word; the two
+  rows must have equal length.
+
 ### Dependencies
 
-Layer 6 needs Mathlib's Catalan numbers and Dyck words and Tau Ceti's hook-length formula.
+Layer 6 needs Mathlib's Catalan numbers and Dyck words and Tau Ceti's standard Young tableaux and
+hook-length formula.
+
+## Downstream consumers
+
+- [LatticePointEnumeration](../LatticePointEnumeration/README.md): the involution and the values of
+  rational series in several variables (2.4) for the reciprocity of cones; the polynomial case (2.3),
+  quasipolynomials (2.8), and the exact form for products of denominators, the multiplicities and
+  reciprocity (2.9) for Ehrhart quasipolynomials and magic squares.
+- [LabelledPosetsAndRankSelection](../LabelledPosetsAndRankSelection/README.md): the involution in
+  several variables and polynomial reciprocity (2.4) for the reciprocity of `(P, γ)`-partitions and
+  order polynomials.
+- [TableauEnumeration](../TableauEnumeration/README.md): the bijection of 6.5 and the Narayana count
+  by peaks (6.4), from which it deduces the count of the tableaux of shape `(n, n)` by descents.
 
 ## Scope and ownership
 
@@ -894,17 +1381,28 @@ an exhaustive acceptance test, and the other headlines are targets of the same s
 in prose: the exponential form of binomial inversion (1.2), the classification of permutations
 by fixed points (1.3), the dual form of Möbius inversion (1.4), arithmetic Möbius inversion on
 the divisor poset (1.5), the quotient form over a field (2.1), the closed form over a field of
-characteristic `0` (2.2), the exact-degree criterion `P(1) ≠ 0` (2.3), sequences of fixed length
+characteristic `0` (2.2), the exact-degree criterion `P(1) ≠ 0` (2.3), the algebra of the values of
+rational series and the comparison of the two involutions (2.4), the statements on the last
+exceptional index and the criterion by degrees (2.6), the improper case, the first nonzero value and
+the symmetry criterion (2.7), the closure properties, the periodic-coefficient form and the degree
+of quasipolynomials (2.8), the closed form over the roots of unity (2.9), sequences of fixed length
 (3.2), the constructions SETₖ and CYCₖ (4.3, 4.4), the compositional formula (4.5), the product
 form and the agreement with Butcher trees (5.2), the other patterns of length `3` (6.2), and the
 sum and symmetry of the Narayana numbers (6.4).
 
 Owned here:
+- the converse halves of the convergence criteria for sums and products of power series;
 - subset and binomial inversion, the product of exponential generating functions, Möbius inversion
   with finite principal ideals without assuming a bottom element, and the decidability, the
   intervals and the Möbius function of the divisor poset, on Tau Ceti's type;
 - rational generating functions over a commutative ring and the polynomial case with the value
   `P(1)`;
+- the substitution `x ↦ 1/x` on rational functions in several variables, the value of a rational
+  series as a rational function, and polynomial reciprocity;
+- sequences on `ℤ` annihilated by a polynomial in the shift, the exceptional prefix, the minimal
+  eventual recurrence of a rational series, and Popoviciu's reciprocity;
+- quasipolynomials, their least quasiperiod and their generating functions, and the criteria for
+  polynomials and quasipolynomials on `ℤ` by iterated differences;
 - unlabelled classes with `SEQ`, `MSET`, `PSET`, `MSET₂` and `CYC`, the dilation sums, and the
   necklace count;
 - labelled classes with the labelled product, `SEQ`, `SET` (as block products and in exponential
@@ -912,7 +1410,8 @@ Owned here:
 - the four classes of unlabelled trees, Pólya's equation in exponential form, the dissymmetry
   theorem and Otter's formula;
 - triangulations, pattern containment and `231`-avoidance, the rectangular Young diagram and the
-  tableaux of shape `(n, n)`, and the Narayana numbers with peaks and their generating function.
+  tableaux of shape `(n, n)` with their bijection to Dyck words, and the Narayana numbers with peaks
+  and their generating function.
 
 Consumed, not restated:
 - Tau Ceti's `TauCeti.RamificationIndex`, the positive integers ordered by divisibility with
@@ -935,11 +1434,23 @@ Consumed, not restated:
   ClassicalArithmeticCompletion 2.26 owns the rationality predicate over a field (`f · Q = P`
   with `Q(0) ≠ 0`, no degree bound); the quotient form of 2.1 is that predicate with `Q(0) = 1`
   and the bound `deg P < deg Q`, and its route does not use 2.26.
+- [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) 2.1 (the minimal
+  polynomial of a sequence): Section 2.6 computes it for a rational series and defines no second one.
+- [HadamardProductsAndDFiniteSeries](../HadamardProductsAndDFiniteSeries/README.md) 2.3 (rational
+  series in several variables) for 2.4. Its 2.1 owns the space spanned by the shifts of a rational
+  series and its 2.2 the Hadamard product.
+- Tau Ceti's automorphism of `K(x)` exchanging `0` and `∞`, for 2.4.
 - [RungeKuttaOrderTheoryAndBSeries](../RungeKuttaOrderTheoryAndBSeries/README.md) 2.3 (Butcher
   trees, `θ_n` and their product form); the trees here are isomorphism classes of graphs on
   `Fin n`, and their agreement with `θ_n` is a prose corollary.
 
 Nearby owners, not used by any route:
+- [LatticePointEnumeration](../LatticePointEnumeration/README.md) owns the generating functions of
+  integer points of cones and polytopes, Ehrhart's theorems and magic squares;
+  [LabelledPosetsAndRankSelection](../LabelledPosetsAndRankSelection/README.md) owns
+  `(P, γ)`-partitions and order polynomials; and
+  [TableauEnumeration](../TableauEnumeration/README.md) owns the enumeration of tableaux by
+  descents, its case of shape `(n, n)` included.
 - BellPolynomialsAndRiordanArrays 5.1 owns the Faà di Bruno formula
   `n! [tⁿ] f(g) = ∑_k k! [tᵏ] f · B_{n,k}(g)` over every commutative ring, for `g(0) = 0`, with the
   partial Bell polynomial `B_{n,k}` of its 4.1, the sum over the partitions of `Fin n` into `k`
@@ -1007,7 +1518,15 @@ Nearby owners, not used by any route:
 - Differences: `fwdDiff_iter_eq_sum_shift`, the Gregory–Newton formula
   `shift_eq_sum_fwdDiff_iter`, `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt` (`Δ^n p = 0` when
   `deg p < n`), `Polynomial.fwdDiff_iter_degree_eq_factorial` (`Δ^{deg p} p = lead p · (deg p)!`);
-  used in 1.2 and 2.3.
+  used in 1.2, 2.3, 2.4, 2.9 and 2.10; `Ring.choose` with `Ring.choose_succ_succ` (binomial
+  coefficients of integers); used in 2.10.
+- Convergence: `PowerSeries.WithPiTopology.summable_of_tendsto_order_atTop_nhds_top` and
+  `PowerSeries.WithPiTopology.multipliable_one_add_of_tendsto_order_atTop_nhds_top`, the sufficiency
+  halves of 0.1.
+- Rational functions: `RatFunc.intDegree`, `RatFunc.coe_coe`, `IsFractionRing.liftAlgHom`,
+  `MvPolynomial.uniqueAlgEquiv`, `Polynomial.reflect`; used in 2.4–2.7.
+- Quasipolynomials: `ZMod.castHom`, `Polynomial.eq_of_infinite_eval_eq`,
+  `Polynomial.nthRootsFinset`, `Polynomial.rootMultiplicity`; used in 2.8–2.9.
 - Permutations: `Equiv.Perm.card_of_cycleType_singleton` (the number of permutations of a finite
   type of cardinality at least `n ≥ 2` with cycle type `{n}`),
   `Equiv.Perm.isCycle_iff_exists_isCycleOn`, `Equiv.Perm.IsCycle.cycleType`,
@@ -1028,7 +1547,18 @@ Nearby owners, not used by any route:
   in 1.4.
 - `LinearRecurrence.isSolution_iff_exists_eq_sum_eval_mul_pow`: over a field of characteristic
   `0`, for a recurrence whose characteristic polynomial splits and has nonzero constant term, the
-  solutions are the exponential polynomials; used in 2.2.
+  solutions are the exponential polynomials; used in 2.2 and 2.9.
+- `LinearRecurrence.isSolution_iff_aeval_charPoly_apply` (solutions are the sequences on `ℕ`
+  annihilated by the characteristic polynomial at the shift) and
+  `LinearRecurrence.isSolution_eval_mul_pow` (`n ↦ p(n)θⁿ` is a solution when `deg p` is below the
+  multiplicity of `θ`), over a commutative ring; used in 2.5.
+- `TauCeti.sum_eval_mul_pow_eq_iff`: the polynomial coefficients of an exponential polynomial with
+  distinct nonzero bases are unique; used in 2.6 and 2.9.
+- `TauCeti.RatFunc.branchPointAut` with `branchPointAut_swap_zero_two_X` and
+  `branchPointAut_swap_zero_two_symm`: the automorphism of `K(x)` over `K` that exchanges `0` and
+  `∞`, `x ↦ x⁻¹`, its own inverse; used in 2.4.
+- `TauCeti.StandardYoungTableau`: bijective labellings of the cells of a Young diagram by
+  `Fin μ.card`, increasing along rows and columns; used in 6.5.
 - `PowerSeries.logOf_mul`, `PowerSeries.subst_exp_logOf`: the logarithm of a product of two
   series and `exp ∘ log = id` for series with constant coefficient `1`, over a
   commutative `ℚ`-algebra, and `PowerSeries.logOf_one_sub_C_mul_X`
@@ -1062,7 +1592,16 @@ exactly `j` fixed points number `C(n, j) · D(n − j)`, with `D` Mathlib's `num
 [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) 2.27: the recurrence
 `LinearRecurrence.ofMonic p` of order `natDegree p` with coefficients `−p.coeff i`, over a
 commutative ring, copied from the definition stated there; for monic `p` its characteristic
-polynomial is `p`. Used in 2.1, 2.2.
+polynomial is `p`. Used in 2.1, 2.2, 2.5. Its 2.1 supplies the minimal polynomial of a sequence over a
+field, with the criterion that a polynomial generates relations if and only if it is a multiple of
+it; used in 2.6. Its 2.26 supplies `Sequences.IsRational`, its closure properties, and the
+agreement with the image of `K(x)` in the Laurent series; used in 2.4, 2.6, 2.7.
+
+### From HadamardProductsAndDFiniteSeries
+
+[HadamardProductsAndDFiniteSeries](../HadamardProductsAndDFiniteSeries/README.md) 2.3: the predicate
+`MvPowerSeries.IsRational F`, that `Q · F = P` for polynomials with `Q ≠ 0`, copied verbatim, and its
+closure under sums and products. Used in 2.4.
 
 ### From RungeKuttaOrderTheoryAndBSeries
 
@@ -1133,10 +1672,22 @@ own gap list rather than to this roadmap; it is a source, not the specification:
   COMB/Catalan/Graft.lean and COMB/Catalan/UnlabelledFreeTree.lean) instead of the dissymmetry
   theorem; edge-rooted and arc-rooted trees are not defined.
 
+The sections 0.1, 2.4–2.10 have a second formalization, *Enumerative Combinatorics in Lean 4* by Axiom Math
+(https://github.com/AxiomMath/EnumerativeCombinatorics, Apache-2.0, commit 21382f1), whose files the
+*Source:* lines name relative to `EnumerativeCombinatorics/`. Its statements are over fields in
+places where those above are over commutative rings, and its definitions are not prescriptive.
+
 ## References
 
 - M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007. Used:
   (12), pp. 64–65; Theorem 5.1, p. 184; Theorem 5.3, p. 185.
+- M. Beck and S. Robins, *Computing the Continuous Discretely: Integer-Point Enumeration in
+  Polyhedra*, 2nd ed., Undergraduate Texts in Mathematics, Springer, 2015. Used: §3.8 and Lemma 3.24,
+  p. 80, in the authors' electronic version (https://matthbeck.github.io/ccd.html).
+- M. Beck and R. Sanyal, *Combinatorial Reciprocity Theorems: An Invitation to Enumerative Geometric
+  Combinatorics*, Graduate Studies in Mathematics 195, American Mathematical Society, 2018. Used:
+  Proposition 4.1.3, p. 107; Propositions 4.1.4–4.1.5, pp. 109–110; (4.1.12) and Theorem 4.1.6, p. 111;
+  Corollary 4.1.8, p. 112; §4.3, p. 116; Proposition 4.5.1, pp. 120–121.
 - F. Bergeron, G. Labelle and P. Leroux, *Combinatorial Species and Tree-like Structures*,
   Encyclopedia of Mathematics and its Applications 67, Cambridge University Press, 1998. Used:
   §4.1, (3), p. 278; (5) and the series of rooted and free trees, p. 279; Theorem 1, (7), p. 280.
@@ -1147,15 +1698,21 @@ own gap list rather than to this roadmap; it is a source, not the specification:
 - R. L. Graham, D. E. Knuth and O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley,
   1994. Used: (7.75), p. 366.
 - M. Kauers and P. Paule, *The Concrete Tetrahedron*, Texts and Monographs in Symbolic
-  Computation, Springer, 2011. Used: Theorem 4.3, p. 74.
+  Computation, Springer, 2011. Used: Theorem 3.1, p. 47; Theorem 4.3, p. 74.
+- B. Sambale, *An invitation to formal power series*, arXiv:2205.00879. Used: Lemma 2.10 and the
+  paragraph before it.
 - R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge Studies in Advanced
   Mathematics 49, Cambridge University Press, 2012. Used: Theorem 2.1.1, p. 195; (2.8), p. 197;
   (2.9)–(2.10) and Example 2.2.1, pp. 198–199; Proposition 3.7.1, p. 264; Proposition 3.7.2, p. 265;
   Example 3.8.4, pp. 267–268; Theorem 4.1.1, pp. 464–465; Example 4.1.3, pp. 466–467; Corollary
-  4.3.1 and the remark after it, p. 472.
+  4.3.1 and the remark after it, p. 472. Pages marked “a.v.” are those of the author's version of
+  15 July 2011 (https://math.mit.edu/~rstan/ec/), whose numbering of results agrees with the printed
+  edition: Propositions 1.1.8–1.1.9, p. 15; Proposition 1.9.2, p. 87; Lemma 3.15.11, p. 347; Corollary
+  4.2.1, Proposition 4.2.2 and (4.8), pp. 539–540; Proposition 4.2.3, Corollary 4.2.4 and the remark
+  before Proposition 4.2.5, pp. 541–542; Proposition 4.4.1, p. 546; Notes, p. 597.
 - R. P. Stanley, *Enumerative Combinatorics, Volume 2*, 2nd ed., Cambridge Studies in Advanced
-  Mathematics 208, Cambridge University Press, 2024. Used: Proposition 5.1.1, pp. 1–2;
-  Theorem 5.1.4, p. 3.
+  Mathematics 208, Cambridge University Press, 2023. Used: Proposition 5.1.1, pp. 1–2;
+  Theorem 5.1.4, p. 3; Proposition 7.10.3.
 - R. P. Stanley, *Catalan Numbers*, Cambridge University Press, 2015. Used: Theorem 1.5.1, p. 8;
   item 1, p. 15; item 116, p. 37, solution p. 79; item 168, p. 44; A46(a), pp. 124–125;
   A46(b), (4.16), p. 125.

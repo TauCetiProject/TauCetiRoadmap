@@ -1,71 +1,73 @@
-# Roadmap: Graded posets, geometric lattices and computing Möbius functions
+# Roadmap: Graded posets, geometric lattices and distributive lattices
 
-**Summary.** This roadmap builds the general theory of finite partially ordered sets that sits
-between Mathlib's order theory and the computations of Möbius functions in
-MobiusFunctionsOfLattices: gradings and rank-generating functions, the lattice of set partitions,
-the rank criteria for semimodular and modular lattices, geometric lattices, finitary distributive
-lattices, the incidence algebra beyond the Möbius function, order complexes, the Möbius algebra of
-a lattice and characteristic polynomials of graded posets. The material is that of Stanley's
-*Enumerative Combinatorics*, volume 1, Sections 3.1–3.10.
+**Summary.** This roadmap builds the structure theory of finite and locally finite partially
+ordered sets that the enumerative uses of posets rest on: gradings and their rank functions,
+rank-generating functions, the lattice of set partitions, the rank criteria for semimodular and
+modular lattices, geometric lattices and their representation by matroids, the lattices of flats
+of vector configurations, and finitary distributive lattices with their lattices of lower sets.
 
 The headline theorems are these.
 
-- *Gradings are unique.* In a poset whose principal ideals are finite, a grading by the natural
-  numbers that sends minimal elements to `0` and raises by one along every cover is the height
-  function; every maximal chain of an interval `[s, t]` then has `ρ(t) − ρ(s) + 1` elements.
-- *The partition lattice.* The set partitions of a finite set form a lattice, order-isomorphic to
-  the lattice of equivalence relations, graded by `n − (number of blocks)`, and geometric; its
-  rank-generating function is `Σ_k S(n, n − k) x^k`, and `Σ_π μ(0̂, π) x^(#blocks π)` is the
-  falling factorial `x (x − 1) ⋯ (x − n + 1)`.
-- *Rank criteria and geometric lattices.* A finite lattice is upper semimodular exactly when it is
-  graded with `ρ(s ∧ t) + ρ(s ∨ t) ≤ ρ(s) + ρ(t)`, and modular exactly when equality holds. A finite
-  upper semimodular lattice is relatively complemented exactly when every element is a join of
-  atoms; such a lattice is geometric, and the finite geometric lattices are, up to isomorphism,
-  the lattices of flats of finite simple matroids. In a geometric lattice
-  `(−1)^(ρ(t) − ρ(s)) μ(s, t) > 0` for all `s ≤ t`.
-- *Chains and order-preserving maps.* For a finite poset `P`, the order-preserving maps from `P` to
-  an `m`-element chain are counted by the `m`-step multichains of the lattice `J(P)` of lower sets,
-  the surjective ones by its chains of length `m`, and the linear extensions by its maximal chains.
-- *Incidence algebras, order complexes, crosscuts.* An element of the incidence algebra over a ring
-  is a unit exactly when its diagonal values are units; `(2 − ζ)⁻¹(s, t)` counts all chains from `s`
-  to `t`; `μ(s, t)` is the reduced Euler characteristic of the order complex of the open interval
-  `(s, t)`; the Möbius algebra of a finite lattice over a commutative ring is isomorphic to a product
-  of copies of the ring, and this gives the crosscut theorem
-  `μ(0̂, 1̂) = Σ_k (−1)^k N_k`, `N_k` the number of `k`-sets of coatoms with meet `0̂`.
+- *Ranks come from covers.* In a poset whose principal ideals are finite, a function to the
+  natural numbers that vanishes on minimal elements and rises by one along every cover is a
+  grading, and it is the height function, so gradings are unique; every maximal chain of an
+  interval `[s, t]` then has `ρ(t) − ρ(s) + 1` elements. Products, ordinal sums, lower sets of a
+  finite poset (rank = cardinality), subspaces of a finite-dimensional vector space (rank =
+  dimension), set partitions (rank = `n − #blocks`) and flats of a matroid (rank = matroid rank)
+  are graded in this sense.
+- *The partition lattice.* The set partitions of a finite set form a geometric lattice,
+  order-isomorphic to the lattice of equivalence relations, with rank-generating function
+  `Σ_k S(n, n − k) x^k`. It is the lattice of flats of the complete graphic matroid, the
+  vectors `e_i − e_j` over any field: a partition goes to the edges inside its blocks, finer
+  partitions lie below coarser ones, and the rank of the flat is `n − #blocks`.
+- *Modularity criteria and geometric lattices.* A finite lattice is upper semimodular exactly when
+  it is graded with `ρ(s ∧ t) + ρ(s ∨ t) ≤ ρ(s) + ρ(t)`, and modular exactly when equality holds.
+  A finite upper semimodular lattice is relatively complemented exactly when every element is a
+  join of atoms. The finite geometric lattices are, up to isomorphism, the lattices of flats of
+  finite simple matroids, among them the lattices of flats of finite vector configurations, and in
+  a geometric lattice `(−1)^(ρ(t) − ρ(s)) μ(s, t) > 0` for all `s ≤ t`.
+- *Distributive lattices.* If every principal ideal of a poset `P` is finite, the finite lower sets
+  of `P` form a distributive lattice with finite principal ideals whose join-irreducibles are the
+  principal ideals of `P`; conversely a distributive lattice with a least element and finite
+  principal ideals is the lattice of finite lower sets of its join-irreducibles, which again have
+  finite principal ideals. Young's lattice is the case `P = ℕ × ℕ`. For a finite poset `P`, the
+  order-preserving maps to an `m`-element chain are the `m`-step multichains of its lattice of
+  lower sets, the surjective ones its chains of length `m`, and the linear extensions its maximal
+  chains.
 
-The roadmap rests on Mathlib's gradings (`GradeMinOrder`), incidence algebra, `Finpartition`,
-`Setoid`, matroids and lower sets, and on Tau Ceti's product gradings and Weisner theorem. It takes
-the chain counts and Philip Hall's theorem from EulerianPosetsAndCdIndex, Möbius values of
-intervals, products, subspace and partition lattices and Rota's sign theorem from
-MobiusFunctionsOfLattices, Möbius inversion from SymbolicMethodAndCombinatorialClasses, and the
-lattice of flats of a matroid from MatroidKazhdanLusztigPolynomials. It feeds
-MobiusFunctionsOfLattices (the grading of lower sets), FiniteGroupInvariants (the crosscut
-theorem), TuttePolynomialAndArrangements (geometric lattices and linear matroids for intersection
-posets of arrangements, and the partition lattice for the braid arrangement) and the partition
-lattice of ExponentialStructuresAndPartitionLattice.
+The roadmap rests on Mathlib's gradings (`GradeMinOrder`), `Finpartition`, `Setoid`, lower sets,
+sublattices and matroids, and on Tau Ceti's product gradings. It takes the chain counts from
+EulerianPosetsAndCdIndex, the lattice of flats of a matroid from MatroidKazhdanLusztigPolynomials,
+the coatom recurrence and Rota's sign theorem from MobiusFunctionsOfLattices, and the count of set
+partitions by blocks from ExponentialFormulaAndLabelledStructures. It feeds
+IncidenceAlgebrasAndBinomialPosets (gradings, partition, subspace and lower-set lattices for its
+incidence-algebra computations) and ExponentialStructuresAndPartitionLattice (the partition lattice
+and its intervals). TuttePolynomialAndArrangements does not depend on it: that roadmap proves what
+it needs about intersection posets of arrangements directly from linear algebra.
 
 Layer 1 builds gradings, the partition lattice, rank-generating functions, the gradings of subspace
-lattices and lattices of lower sets, and sums, ordinal sums, products and duals. Layer 2 treats
-finite lattices: the rank criteria, relative complements, geometric lattices and linear and affine
-matroids. Layer 3 treats finitary distributive lattices and chains in `J(P)`. Layer 4 treats the
-incidence algebra: units, powers of `ζ − 1`, Möbius functions of chains, boolean algebras and
-partition lattices, and order complexes. Layer 5 builds the Möbius algebra, the crosscut theorem
-and characteristic polynomials of graded posets.
+lattices and lattices of lower sets, and products, sums, ordinal sums and duals. Layer 2 treats
+finite lattices: finite semilattices, the rank criteria, relative complements, geometric lattices
+and their matroids, linear and affine matroids, and the complete graphic matroid. Layer 3 treats
+finitary distributive lattices and the chains of the lattice of lower sets of a finite poset.
 
 ## Conventions
 
 - **Posets.** A poset is a type with Mathlib's `PartialOrder`. Intervals are `Set.Icc s t`
   (written `[s, t]`), covers are Mathlib's `CovBy` (`s ⋖ t`), chains are sets `C` with
-  `IsChain (· ≤ ·) C`, and maximal chains satisfy `IsMaxChain (· ≤ ·) C`. Stanley's `P̂` is
-  `WithBot (WithTop P)`. Lower sets (order ideals) are Mathlib's `LowerSet P`, ordered by
-  inclusion; for finite `P` this is Stanley's `J(P)`.
+  `IsChain (· ≤ ·) C`, and maximal chains satisfy `IsMaxChain (· ≤ ·) C`. Lower sets (order
+  ideals) are Mathlib's `LowerSet P`, ordered by inclusion; for finite `P` this is `J(P)`. A
+  *principal ideal* is `Set.Iic t`.
 - **Gradings.** A grading is a `GradeMinOrder ℕ P` instance, `ρ = grade ℕ`: strictly monotone,
   `ρ(t) = ρ(s) + 1` when `s ⋖ t`, and `ρ(s) = 0` for minimal `s`. A finite nonempty poset is
   *graded of rank `n`* when it has a grading in which every maximal element has grade `n`; for a
   bounded poset this says `ρ(⊤) = n`. Mathlib's `GradeBoundedOrder ℕ` is not used: it asks maximal
   elements to have a maximal grade, and `ℕ` has none. For finite bounded posets this is the
   convention of EulerianPosetsAndCdIndex and of Layer 6 of MobiusFunctionsOfLattices. The length
-  `ℓ(s, t)` of an interval is `Order.krullDim (Set.Icc s t)`.
+  `ℓ(s, t)` of an interval is `Order.krullDim (Set.Icc s t)`. Where a grading is itself a target
+  (partitions, subspaces), it is stated as the existence of a `GradeMinOrder ℕ` structure with a
+  given grade function, and statements about such a poset hold for every grading; by §1.1 there is
+  at most one grade function, so nothing depends on the choice.
 - **Chain counts.** `c_k(s, t)` is the number of chains of length `k` from `s` to `t`, counted as
   finite sets, and `Z(s, t; m)` the number of `m`-step multichains, both exactly as in
   EulerianPosetsAndCdIndex §1.1 (`numChains`, `numMultichains`) for a finite poset. No second
@@ -76,24 +78,26 @@ and characteristic polynomials of graded posets.
   MobiusFunctionsOfLattices; §1.2 identifies the two. `#π` is the number of parts (blocks) of `π`.
   `Π_n` denotes the partitions of an `n`-element set.
 - **Lattices.** *Semimodular* means Mathlib's `IsUpperModularLattice` (`a ⊓ b ⋖ a` implies
-  `b ⋖ a ⊔ b`), as in MobiusFunctionsOfLattices; Stanley's form is `IsWeakUpperModularLattice`.
-  *Atomic* in Stanley's sense (every element is a join of atoms) is Mathlib's `IsAtomistic`. A
-  lattice is *relatively complemented* when for all `a ≤ x ≤ b` there is `y` with `a ≤ y ≤ b`,
-  `x ⊓ y = a` and `x ⊔ y = b`; this is stated directly, not as a new predicate. A *geometric
-  lattice* is a finite lattice `L` with a bottom element such that `IsAtomistic L` and
-  `IsUpperModularLattice L` hold; statements take these as instance hypotheses, and no class
-  `IsGeometricLattice` is introduced.
-- **Möbius functions.** `μ` is Mathlib's `IncidenceAlgebra.mu`, with values in `ℤ` unless a ring is
-  named; `ζ` is `IncidenceAlgebra.zeta`. The incidence algebra over a ring `R` is
-  `IncidenceAlgebra R P` for a locally finite `P` with decidable equality.
+  `b ⋖ a ⊔ b`), as in MobiusFunctionsOfLattices; the weaker condition "if `a` and `b` both cover
+  `a ⊓ b`, then `a ⊔ b` covers both" is Mathlib's `IsWeakUpperModularLattice`. *Atomic* in the sense
+  "every element is a join of atoms" is Mathlib's `IsAtomistic`. A lattice is *relatively
+  complemented* when for all `a ≤ x ≤ b` there is `y` with `a ≤ y ≤ b`, `x ⊓ y = a` and
+  `x ⊔ y = b`; this is stated directly, not as a new predicate. A *geometric lattice* is a finite
+  lattice `L` with a bottom element such that `IsAtomistic L` and `IsUpperModularLattice L` hold;
+  statements take these as instance hypotheses, and no class `IsGeometricLattice` is introduced.
+- **Matroids.** Matroids are Mathlib's `Matroid α`, with `Matroid.IsFlat`, `Matroid.closure` and
+  `Matroid.eRk` (rank in `ℕ∞`). The *lattice of flats* of a finite matroid is the subtype
+  `{F // M.IsFlat F}` ordered by inclusion, with the lattice structure and grading of
+  MatroidKazhdanLusztigPolynomials §0.1. A matroid is *simple* when `∅` and every singleton of its
+  ground set are flats (no loops, no parallel pairs).
+- **Möbius functions.** `μ` is Mathlib's `IncidenceAlgebra.mu`, with values in `ℤ`. It enters this
+  roadmap only through the sign theorem of §2.3.
 - **Linear extensions.** A linear extension of a finite poset `P` with `n` elements is a bijection
-  `w : Fin n → P` with `w(i) < w(j)` only if `i < j`, as in SymmetricFunctions §5.2; `e(P)` is their
-  number.
-- **Polynomials.** Rank-generating functions lie in `R[X]` for a commutative semiring `R`;
-  characteristic polynomials lie in `ℤ[X]`. The falling factorial `x (x − 1) ⋯ (x − n + 1)` is
-  Mathlib's `descPochhammer ℤ n`. Stirling numbers of the second kind are `Nat.stirlingSecond`,
-  signed Stirling numbers of the first kind `s(n, k)` are those of StirlingLahAndBellNumbers §1.1,
-  and Gaussian binomial coefficients `[n k]_q` are those of ArithmeticStatisticsPartIV §3.2.
+  `w : Fin n → P` with `w(i) < w(j)` only if `i < j`, as in LabelledPosetsAndRankSelection §1.1;
+  `e(P)` is their number.
+- **Polynomials.** Rank-generating functions lie in `R[X]` for a commutative semiring `R`. Stirling
+  numbers of the second kind are `Nat.stirlingSecond`, and Gaussian binomial coefficients
+  `[n k]_q` are those of ArithmeticStatisticsPartIV §3.2.
 
 ## Layer 1: graded posets and rank-generating functions
 
@@ -104,18 +108,19 @@ Let `P` be a poset in which every principal ideal `Set.Iic t` is finite (Mathlib
 least element, for which Mathlib derives `LocallyFiniteOrderBot` from `LocallyFiniteOrder` and
 `OrderBot`.
 
-- **Construction from covers** (`gradeMinOrderOfCovBy`). A function `ρ : P → ℕ` with `ρ(s) = 0`
-  for minimal `s` and `ρ(t) = ρ(s) + 1` whenever `s ⋖ t` is a grading: construct the
-  `GradeMinOrder ℕ P` instance with `grade = ρ`. Strict monotonicity is proved, not assumed: for
-  `s < t` the finite interval `[s, t]` contains a cover sequence from `s` to `t`.
+- **Construction from covers** (`exists_gradeMinOrder_of_covBy`). A function `ρ : P → ℕ` with
+  `ρ(s) = 0` for minimal `s` and `ρ(t) = ρ(s) + 1` whenever `s ⋖ t` is the grade function of a
+  `GradeMinOrder ℕ P` structure. Strict monotonicity is proved, not assumed: for `s < t` the
+  finite interval `[s, t]` contains a cover sequence from `s` to `t`.
 - **Uniqueness** (`grade_eq_height`, `grade_eq_grade`). For a grading,
-  `(grade ℕ t : ℕ∞) = Order.height t` for every `t`. Hence two `GradeMinOrder ℕ P` instances have
-  the same grade function (Stanley's uniqueness of the rank function).
+  `(grade ℕ t : ℕ∞) = Order.height t` for every `t`. Hence two `GradeMinOrder ℕ P` structures have
+  the same grade function.
 - **Lengths of intervals** (`ncard_eq_of_isMaxChain_Icc`, `krullDim_Icc_eq`). For any
-  `GradeOrder ℕ P`, with no finiteness hypothesis, and `s ≤ t`, every maximal chain of `[s, t]` (a maximal chain of the subtype `Set.Icc s t`) has
-  exactly `ρ(t) − ρ(s) + 1` elements, and `Order.krullDim (Set.Icc s t) = ρ(t) − ρ(s)`; this is
-  Stanley's `ρ(s, t) = ℓ(s, t)`. (A chain of `[s, t]` is finite, since the grade embeds it in
-  `[ρ(s), ρ(t)]`, and consecutive elements of a maximal one are covers.)
+  `GradeOrder ℕ P`, with no finiteness hypothesis, and `s ≤ t`, every maximal chain of `[s, t]`
+  (a maximal chain of the subtype `Set.Icc s t`) has exactly `ρ(t) − ρ(s) + 1` elements, and
+  `Order.krullDim (Set.Icc s t) = ρ(t) − ρ(s)`: the rank difference is the length `ℓ(s, t)`. (A
+  chain of `[s, t]` is finite, since the grade embeds it in `[ρ(s), ρ(t)]`, and consecutive elements
+  of a maximal one are covers.)
 - **Characterization** (`nonempty_gradeMinOrder_iff`, `isGradedOfRank_iff`). For finite `P`:
   `P` has a grading exactly when, for every `t`, all maximal chains of `Set.Iic t` have the same
   number of elements. For finite nonempty `P` and `n : ℕ`: every maximal chain of `P` has `n + 1`
@@ -123,13 +128,17 @@ least element, for which Mathlib derives `LocallyFiniteOrderBot` from `LocallyFi
 - **Saturated chains** (`isMaxChain_Icc_iff_covBy`). For a finite chain `C` with least element `s`
   and greatest element `t`, `C` is a maximal chain of `[s, t]` exactly when any two elements
   `x < y` of `C` with no element of `C` strictly between them satisfy `x ⋖ y`.
-- **Maximal chains and `c_n`** (`isMaxChain_iff_chain_length`). For finite bounded `P` graded of
-  rank `n`, a finite set is a maximal chain of `P` exactly when it is a chain of length `n` from `⊥`
-  to `⊤` in the sense of EulerianPosetsAndCdIndex §1.1; so `c_n(⊥, ⊤)` is the number of maximal
-  chains, and no separate count of maximal chains is defined.
+- **Maximal chains and `c_n`** (`isMaxChain_iff_chain_length`). For finite bounded `P` with a
+  grading, a finite set is a maximal chain of `P` exactly when it is a chain with `ρ(⊤) + 1`
+  elements containing `⊥` and `⊤`, that is a chain of length `ρ(⊤)` from `⊥` to `⊤` in the sense of
+  EulerianPosetsAndCdIndex §1.1; so `c_n(⊥, ⊤)`, `n = ρ(⊤)`, is the number of maximal chains, and no
+  separate count of maximal chains is defined.
 
-*Source:* EC1 §3.1, pp. 279–281 (3.1.15, 3.1.24, the rank function and `ρ(s, t) = ℓ(s, t)`);
-Axiom `EnumerativeCombinatorics/Poset/Graded.lean`, `Poset/MaximalChain.lean`.
+*Source:* EC1 §3.1, p. 281 (graded posets, the rank function and `ρ(s, t) = ℓ(s, t)`); Ardila,
+§4.1, p. 63 (graded posets and the rank function from covers); Birkhoff, Ch. II (the
+Jordan–Dedekind chain condition) <!-- UNVERIFIED: chapter and section of Birkhoff's treatment of
+the Jordan–Dedekind chain condition -->; Axiom `EnumerativeCombinatorics/Poset/Graded.lean`,
+`Poset/MaximalChain.lean`.
 
 *Needs:* Mathlib `GradeMinOrder`, `Order.height`, `Order.krullDim`, `IsMaxChain`, `CovBy`,
 `LTSeries.exists_relSeries_covBy`, `LocallyFiniteOrderBot`; Tau Ceti
@@ -150,46 +159,48 @@ Axiom `EnumerativeCombinatorics/Poset/Graded.lean`, `Poset/MaximalChain.lean`.
 
 ### 1.2 The lattice of set partitions
 
-- **The lattice** (`Finpartition.instSemilatticeSup`, `Finpartition.instLattice`, `Finpartition.instBoundedOrderFinset`). For a modular
-  lattice `α` with a bottom element and decidable equality and `a : α`, `Finpartition a` is a
-  join-semilattice, and for a distributive lattice it is a lattice extending Mathlib's
-  `SemilatticeInf (Finpartition a)`. The construction follows the open Mathlib pull request #46395:
-  `Finpartition.mergeAlong P x` replaces a minimal set of parts of `P` by their join so that the
-  merged part lies above `x` (and is `⊤` when `x ≰ a`), with `le_mergeAlong`, `mergeAlong_mono`,
-  `mergeAlong_eq_self`, and `P ⊔ Q` folds `mergeAlong` over the parts of `P` starting from `Q`. For
-  `s : Finset α` it is a bounded lattice with Mathlib's `⊥` and `⊤`, and two elements of `s` lie in
-  one part of `P ⊔ Q` exactly when they are joined by a finite sequence in which consecutive
+Let `α` have decidable equality and `s : Finset α`.
+
+- **The lattice** (`Finpartition.instLatticeFinset`, `Finpartition.instBoundedOrderFinset`).
+  `Finpartition s` is a bounded lattice extending Mathlib's `SemilatticeInf (Finpartition s)`, with
+  Mathlib's `⊥` (singletons) and `⊤` (one part, or none for `s = ∅`). The join is determined by the
+  order: `P ⊔ Q` is the meet of the finitely many common upper bounds of `P` and `Q`, a set that
+  contains `⊤`. Its description (`Finpartition.part_sup_eq_part_sup_iff`): two elements of `s` lie
+  in one part of `P ⊔ Q` exactly when they are joined by a finite sequence in which consecutive
   elements share a part of `P` or a part of `Q`.
 - **Equivalence relations** (`Finpartition.toSetoid`, `Finpartition.ofSetoidOn`,
-  `Finpartition.orderIsoSetoid`). For `s : Finset α`, an order isomorphism
-  `Finpartition s ≃o Setoid s` sending `P` to the relation "in the same part of `P`" (the kernel
-  of `x ↦ P.part x`), with inverse the partition into classes (Mathlib's
-  `Finpartition.ofSetSetoid`);
-  for a finite type `α` the composite `Finpartition (Finset.univ : Finset α) ≃o Setoid α`, which
-  agrees with Mathlib's `Finpartition.ofSetoid` in the inverse direction. The number of parts of
-  `P` is `Nat.card` of the quotient by its relation. Being order isomorphisms, both preserve `⊓`,
-  `⊔`, `⊥`, `⊤` and covers. Möbius values transfer along them by Tau Ceti's
-  `IncidenceAlgebra.mu_map`, which is how §4.5 carries the statements of
-  MobiusFunctionsOfLattices about `Setoid α` to `Finpartition`; this section uses no Möbius
-  function.
-- **Covers.** For `P Q : Finpartition s`, `P ⋖ Q` exactly when `Q` is obtained from `P` by merging
-  two distinct parts `B ≠ C` into `B ∪ C`. The same holds in `Setoid α` for classes.
-- **Grading** (`Finpartition.instGradeMinOrder`, `Setoid.instGradeMinOrder`). The grading
-  `ρ(P) = #s − #P.parts` on `Finpartition s`, and for a finite type `α` the grading
-  `ρ(r) = Nat.card α − Nat.card (Quotient r)` on `Setoid α`; the isomorphisms above preserve them.
+  `Finpartition.exists_orderIso_setoid`, `Finpartition.card_parts_eq_natCard_quotient`). An order
+  isomorphism `Finpartition s ≃o Setoid s` sending `P` to the relation "in the same part of `P`"
+  (the kernel of `x ↦ P.part x`), with inverse the partition into classes (built from Mathlib's
+  `Finpartition.ofSetSetoid`); for a finite type `α` and `s = univ` the inverse agrees with
+  Mathlib's `Finpartition.ofSetoid`. The number of parts of `P` is `Nat.card` of the quotient by its
+  relation. Being an order isomorphism, it preserves `⊓`, `⊔`, `⊥`, `⊤` and covers, and Möbius
+  values transfer along it by Tau Ceti's `OrderIso.mu_map`.
+- **Covers** (`Finpartition.covBy_iff`). For `P Q : Finpartition s`, `P ⋖ Q` exactly when `Q` is
+  obtained from `P` by merging two distinct parts `B ≠ C` into `B ∪ C`. The same holds in
+  `Setoid α` for classes.
+- **Grading** (`Finpartition.exists_gradeMinOrder`, `Setoid.exists_gradeMinOrder`). There is a
+  grading of `Finpartition s` with `ρ(P) = #s − #P.parts`, and for a finite type `α` a grading of
+  `Setoid α` with `ρ(r) = Nat.card α − Nat.card (Quotient r)`; the isomorphism above matches them.
   For nonempty `s` with `n` elements, `Π_n` is graded of rank `n − 1`.
-- **Intervals** (`Finpartition.orderIsoIci`, `Finpartition.orderIsoIic`). For
+- **Intervals** (`Finpartition.nonempty_orderIso_Ici`, `Finpartition.nonempty_orderIso_Iic`). For
   `P : Finpartition s`, `Set.Ici P ≃o Finpartition (Finset.univ : Finset P.parts)` (merge parts of
   `P`), sending `P` to `⊥` and `⊤` to `⊤`, and
   `Set.Iic P ≃o ((B : P.parts) → Finpartition (B : Finset α))` (restrict to each part), sending `P`
   to the family of `⊤`s. The decomposition of a general interval `[σ, π]` as a product of
-  partition lattices is ExponentialStructuresAndPartitionLattice §1.1.
+  partition lattices is ExponentialStructuresAndPartitionLattice's.
 
-*Source:* EC1 Examples 3.1.1(d) and 3.10.4; Axiom `EnumerativeCombinatorics/Poset/Basic.lean`,
-`Poset/RankExamples.lean`, `Poset/Lattice/Basic.lean`.
+For an element `a` of a distributive lattice the same refinement order on `Finpartition a` is also
+a lattice, its join merging parts; this roadmap specifies the finite-set case, which is what its
+consumers use.
+
+*Source:* EC1 Example 3.1.1(d), p. 278, and Example 3.10.4, p. 318; Ardila, §4.1, Example 4.1.1(5),
+p. 62; Kung–Rota–Yan, pp. 168–169 <!-- UNVERIFIED: locator not checked against the text -->;
+Axiom `EnumerativeCombinatorics/Poset/Basic.lean`, `Poset/RankExamples.lean`,
+`Poset/Lattice/Basic.lean`.
 
 *Needs:* Mathlib `Finpartition`, `Finpartition.ofSetoid`, `Finpartition.ofSetSetoid`,
-`Finpartition.part`, `Finpartition.bind`, `Finpartition.restrict`, `Setoid.ker`,
+`Finpartition.part`, `Finpartition.bind`, `Finpartition.restrict`, `Finset.inf`, `Setoid.ker`,
 `Setoid.completeLattice`, `Setoid.classes`, `Setoid.correspondence`; §1.1.
 
 **Checks.**
@@ -209,20 +220,19 @@ For a finite poset `P` with `[GradeOrder ℕ P]` and a commutative semiring `R`,
 elements of grade `k` (the Whitney number of the second kind `W_k` when the grading is a
 `GradeMinOrder`).
 
-- **Products** (`rankGenFun_prod`, `rankGenFun_pi`). `rankGenFun R (P × Q) = rankGenFun R P ·
-  rankGenFun R Q` for Tau Ceti's `Prod.gradeOrder`, and the product over a finite index for
-  `Pi.gradeOrder` (EC1 (3.3)).
-- **Invariance** (`rankGenFun_congr`). For `GradeMinOrder ℕ` instances, an order isomorphism
+- **Products** (`rankGenFun_prod`). `rankGenFun R (P × Q) = rankGenFun R P · rankGenFun R Q` for Tau
+  Ceti's `Prod.gradeOrder`, and the product over a finite index for `Pi.gradeOrder`.
+- **Invariance** (`rankGenFun_congr`). For `GradeMinOrder ℕ` structures, an order isomorphism
   `P ≃o Q` gives `rankGenFun R P = rankGenFun R Q` (by the uniqueness of §1.1).
-- **Values** (`rankGenFun_fin`, `rankGenFun_finset`, `rankGenFun_finpartition`,
-  `rankGenFun_setoid`). For `Fin n`: `1 + X + ⋯ + X^(n−1)`. For `Finset α` with `#α = n` and
-  Mathlib's `Finset.instGradeMinOrder_nat`: `(1 + X)^n`. For `Finpartition s` with `#s = n`, and for
-  `Setoid α` with `#α = n`: `Σ_(k ≤ n) S(n, n − k) X^k` for every `n` (EC1 (3.35), where the sum
-  stops at `k = n − 1`; the term `k = n` is `S(n, 0)`, which is `0` for `n ≥ 1` and makes the value
-  `1` for `n = 0`), from the count of partitions by number of blocks of
-  ExponentialFormulaAndLabelledStructures §2.1.
+- **Values** (`rankGenFun_fin`, `rankGenFun_finset`, `rankGenFun_finpartition`). For `Fin n`:
+  `1 + X + ⋯ + X^(n−1)`. For `Finset α` with `#α = n` and Mathlib's `Finset.instGradeMinOrder_nat`:
+  `(1 + X)^n`. For `Finpartition s` with `#s = n`, and for `Setoid α` with `#α = n`, with any
+  grading: `Σ_(k ≤ n) S(n, n − k) X^k` for every `n` (the term `k = n` is `S(n, 0)`, which is `0`
+  for `n ≥ 1` and makes the value `1` for `n = 0`), from the count of partitions by number of
+  blocks of ExponentialFormulaAndLabelledStructures §2.1.
 
-*Source:* EC1 §3.1, p. 282, (3.3) and (3.35); Axiom `EnumerativeCombinatorics/Poset/RankExamples.lean`.
+*Source:* EC1 §3.1, p. 281 (definition), §3.2, p. 284, (3.3), and Example 3.10.4, p. 318, (3.35);
+Ardila, §4.1, p. 63 (definition and products); Axiom `EnumerativeCombinatorics/Poset/RankExamples.lean`.
 
 *Needs:* §§1.1–1.2; Tau Ceti `Prod.gradeOrder`, `Pi.gradeOrder`, `Fin.gradeMinOrder`; Mathlib
 `Finset.instGradeMinOrder_nat`, `Nat.stirlingSecond`, `Polynomial.X`;
@@ -231,24 +241,28 @@ ExponentialFormulaAndLabelledStructures §2.1.
 **Checks.**
 
 - `Π_4`: `1 + 6X + 7X² + X³`, with `S(4, 3) = 6`, `S(4, 2) = 7`. `Π_0`: `1`, the `k = 0` term
-  `S(0, 0)`; stopping the sum at `k = n − 1`, as EC1 prints it, would give `0`.
+  `S(0, 0)`; stopping the sum at `k = n − 1` would give `0`.
 - `Fin 2 × Fin 3`: `(1 + X)(1 + X + X²) = 1 + 2X + 2X² + X³`.
 - A `GradeOrder ℕ` that is not a `GradeMinOrder` can shift: grading `Fin 2` by `i ↦ i + 1` gives
-  `X + X²`, so invariance is stated for `GradeMinOrder` instances only.
+  `X + X²`, so invariance is stated for `GradeMinOrder` structures only.
 
 ### 1.4 Subspace lattices and lattices of lower sets
 
-- **Subspaces** (`Submodule.instGradeMinOrderFinrank`). For a division ring `K` and a finite-dimensional
-  `K`-vector space `V`, `Submodule K V` is graded by `Module.finrank K`, of rank `finrank K V`. For a
-  finite field `F` with `q` elements, `rankGenFun R (Submodule F (Fin n → F)) =
-  Σ_(k ≤ n) [n k]_q X^k`, from the count of `k`-dimensional subspaces of
-  ArithmeticStatisticsPartIV §3.2.
-- **Lower sets** (`LowerSet.instGradeMinOrderNcard`). For a finite poset `P`, `LowerSet P` is graded by
-  `ρ(I) = #I` (as `Set.ncard`), of rank `#P` (EC1 Prop. 3.4.5). Covers: `I ⋖ J` exactly when
-  `J = I ∪ {p}` for a minimal element `p` of the complement `P \ I`
-  (`LowerSet.covBy_iff'`, EC1 p. 291). Consequently `rankGenFun R (LowerSet P) = Σ_I X^(#I)`.
+- **Subspaces** (`Submodule.exists_gradeMinOrder_finrank`). For a division ring `K` and a
+  finite-dimensional `K`-vector space `V`, `Submodule K V` has a grading with grade
+  `Module.finrank K`, of rank `finrank K V`. For a finite field `F` with `q` elements and any
+  grading, `rankGenFun R (Submodule F (Fin n → F)) = Σ_(k ≤ n) [n k]_q X^k`, from the count of
+  `k`-dimensional subspaces of ArithmeticStatisticsPartIV §3.2.
+- **Lower sets** (`LowerSet.covBy_iff'`, `LowerSet.grade_eq_ncard`). For a finite poset `P`,
+  `I ⋖ J` in `LowerSet P` exactly when `J = I ∪ {p}` for a minimal element `p` of the complement
+  `P \ I`. Consequently, by §1.1, `ρ(I) = #I` (as `Set.ncard`) is the grade function of every
+  grading of `LowerSet P`, which is graded of rank `#P`, and `rankGenFun R (LowerSet P) = Σ_I X^(#I)`.
+  The cardinality grading itself is the instance `instGradeMinOrderLowerSet` of
+  MobiusFunctionsOfLattices §6.3; this section does not define a second one.
 
-*Source:* EC1 §3.1 p. 281 and §3.4 pp. 291–292; Axiom `EnumerativeCombinatorics/Poset/Lattice/Distributive.lean`.
+*Source:* EC1 §3.3, p. 287 (subspaces, rank the dimension) and §3.4, p. 291 (covers of `J(P)` and
+Prop. 3.4.5); Ardila, §4.1, Example 4.1.1(8)–(9), pp. 62–63, and §4.2, Theorem 4.2.3, p. 64;
+Axiom `EnumerativeCombinatorics/Poset/Lattice/Distributive.lean`.
 
 *Needs:* §§1.1, 1.3; Mathlib `Submodule.finrank_lt_finrank_of_lt`,
 `Submodule.finrank_sup_add_finrank_inf_eq`, `LowerSet`, `Set.ncard`; ArithmeticStatisticsPartIV §3.2.
@@ -263,22 +277,25 @@ ExponentialFormulaAndLabelledStructures §2.1.
 
 ### 1.5 Sums, ordinal sums, products and duals
 
-- **Products** (`Prod.gradeMinOrder`). For `GradeMinOrder ℕ` instances on `P` and `Q`, the
+- **Products** (`Prod.gradeMinOrder`). For `GradeMinOrder ℕ` structures on `P` and `Q`, the
   coordinate-sum grading of Tau Ceti's `Prod.gradeOrder` is a `GradeMinOrder`; if `P` and `Q` are
-  finite and graded of ranks `m` and `n`, then `P × Q` is graded of rank `m + n` (EC1 p. 284).
+  finite and graded of ranks `m` and `n`, then `P × Q` is graded of rank `m + n`.
 - **Disjoint sums.** `P ⊕ Q` (Mathlib's `Sum` order, no relations between the summands) is graded
-  by the gradings of the summands, and `rankGenFun R (P ⊕ Q) = rankGenFun R P + rankGenFun R Q`.
-- **Ordinal sums** (`Sum.Lex.gradeMinOrder`). If `P` is finite and graded of rank `m`, then
-  `P ⊕ₗ Q` (`Sum.Lex`) is graded with `ρ(inr q) = m + 1 + ρ(q)`, and
-  `rankGenFun R (P ⊕ₗ Q) = rankGenFun R P + X^(m+1) rankGenFun R Q`.
+  by the gradings of the summands, and its rank-generating function is
+  `rankGenFun R P + rankGenFun R Q`.
+- **Ordinal sums** (`Sum.Lex.exists_gradeMinOrder`). If `P` is finite and every maximal element of
+  `P` has grade `m`, then `P ⊕ₗ Q` (`Sum.Lex`) has a grading with `ρ(inl p) = ρ(p)` and
+  `ρ(inr q) = m + 1 + ρ(q)`, and its rank-generating function is
+  `rankGenFun R P + X^(m+1) rankGenFun R Q`.
 - **Duals.** If `P` is finite and bounded and graded of rank `n`, then `Pᵒᵈ` is graded by
   `n − ρ`.
-- **Isomorphisms** (EC1 §3.2). `P × (Q ⊕ R) ≃o P × Q ⊕ P × R` (from `Equiv.sumProdDistrib`), and
+- **Isomorphisms.** `P × (Q ⊕ R) ≃o P × Q ⊕ P × R` (from `Equiv.sumProdDistrib`), and
   `(Q ⊕ R →o S) ≃o (Q →o S) × (R →o S)` for the pointwise orders on order-preserving maps.
   Mathlib's `OrderIso.sumComm`, `OrderIso.sumAssoc`, `OrderIso.prodComm`, `OrderIso.prodAssoc` and
-  `OrderHom.curry` give the other identities of EC1 §3.2.
+  `OrderHom.curry` give the other identities of this calculus.
 
-*Source:* EC1 §3.2; Axiom `EnumerativeCombinatorics/Poset/Basic.lean`.
+*Source:* EC1 §3.2, pp. 283–284; Ardila, §4.1, p. 63 (direct sums and products); Axiom
+`EnumerativeCombinatorics/Poset/Basic.lean`.
 
 *Needs:* §§1.1, 1.3; Tau Ceti `Prod.gradeOrder`; Mathlib `Sum.Lex`, `Equiv.sumProdDistrib`,
 `OrderHom`, `OrderDual`.
@@ -286,18 +303,18 @@ ExponentialFormulaAndLabelledStructures §2.1.
 **Checks.**
 
 - `Fin 2 ⊕ₗ Fin 2 ≃o Fin 4`: `1 + X + X² + X³` both ways; `Fin 2 ⊕ Fin 2`: `2 + 2X`.
-- The ordinal-sum grading needs `P` graded: for `P` the disjoint sum of a point `a` and a chain
-  `b < c`, the top of `P ⊕ₗ Fin 1` covers both `a` and `c`, which have grades `0` and `1`, so it has
-  no grading.
+- The ordinal-sum grading needs the maximal elements of `P` at one grade: for `P` the disjoint sum
+  of a point `a` and a chain `b < c`, the top of `P ⊕ₗ Fin 1` covers both `a` and `c`, which have
+  grades `0` and `1`, so it has no grading.
 
 ## Layer 2: finite lattices
 
 ### 2.1 Semilattices and the rank criteria
 
-- **Finite semilattices** (`Lattice.ofSemilatticeInfOrderTop`). A finite meet-semilattice with a top
-  element is a lattice, with `a ⊔ b` the meet of the upper bounds of `a` and `b`; dually a finite
-  join-semilattice with a bottom element is a lattice (EC1 Prop. 3.3.1). These are constructions
-  (`def`s), the join being determined by the order. Finite nonempty lattices are bounded (Mathlib
+- **Finite semilattices** (`latticeOfSemilatticeInfOrderTop`). A finite meet-semilattice with a top
+  element is a lattice, with `a ⊔ b` the meet of the common upper bounds of `a` and `b`; dually a
+  finite join-semilattice with a bottom element is a lattice. These are constructions (`def`s), the
+  join being determined by the order. Finite nonempty lattices are bounded (Mathlib
   `Fintype.toBoundedOrder`).
 - **Grading of semimodular lattices** (`nonempty_gradeMinOrder_of_isUpperModularLattice`). A
   finite upper semimodular lattice has a grading; by §1.1 it is unique, with grade the height.
@@ -305,13 +322,21 @@ ExponentialFormulaAndLabelledStructures §2.1.
   `isModularLattice_iff_grade`). For a finite lattice `L` with a grading `ρ`:
   `IsUpperModularLattice L` holds exactly when `ρ(a ⊓ b) + ρ(a ⊔ b) ≤ ρ(a) + ρ(b)` for all `a, b`;
   `IsLowerModularLattice L` exactly when `≥` holds; `IsModularLattice L` exactly when equality
-  holds (EC1 Prop. 3.3.2 and (3.6)). With MobiusFunctionsOfLattices §2.1, a finite lattice
-  satisfying Stanley's semimodularity is graded with submodular rank.
+  holds. In particular `Submodule K V` for finite-dimensional `V` satisfies the modular equality for
+  `finrank`, matching Mathlib's modular-lattice instance.
 
-*Source:* EC1 Props. 3.3.1–3.3.2 and (3.6); Axiom `EnumerativeCombinatorics/Poset/Lattice/Basic.lean`.
+That a finite lattice satisfying the weak condition `IsWeakUpperModularLattice` is upper semimodular
+is MobiusFunctionsOfLattices §2.1.
 
-*Needs:* §1.1; MobiusFunctionsOfLattices §2.1; Mathlib `completeLatticeOfInf`,
-`IsUpperModularLattice`, `IsLowerModularLattice`, `IsModularLattice`, `Fintype.toBoundedOrder`.
+*Source:* EC1 Props. 3.3.1–3.3.2, p. 286, and (3.6), p. 287; Ardila, §4.2, p. 66 (the two forms of
+semimodularity); Aigner, Ch. II (semimodular and modular lattices) <!-- UNVERIFIED: chapter and
+page of Aigner's rank criteria -->; Birkhoff, Ch. II–IV <!-- UNVERIFIED: section of Birkhoff's
+rank characterization of semimodular and modular lattices -->; Axiom
+`EnumerativeCombinatorics/Poset/Lattice/Basic.lean`.
+
+*Needs:* §1.1; Mathlib `Finset.inf`, `IsUpperModularLattice`, `IsLowerModularLattice`,
+`IsModularLattice`, `IsWeakUpperModularLattice`, `Fintype.toBoundedOrder`,
+`Submodule.finrank_sup_add_finrank_inf_eq`.
 
 **Checks.**
 
@@ -323,11 +348,14 @@ ExponentialFormulaAndLabelledStructures §2.1.
 
 ### 2.2 Relative complements and atoms
 
-Let `L` be a finite upper semimodular lattice. Then `L` is relatively complemented exactly when
-`IsAtomistic L` holds (`relativelyComplemented_iff_isAtomistic`, EC1 Prop. 3.3.3). In particular every geometric lattice is relatively
-complemented.
+Let `L` be a finite upper semimodular lattice with a bottom element. Then `L` is relatively
+complemented exactly when `IsAtomistic L` holds (`relativelyComplemented_iff_isAtomistic`). In
+particular every geometric lattice is relatively complemented.
 
-*Source:* EC1 Prop. 3.3.3; Axiom `EnumerativeCombinatorics/Poset/Lattice/Basic.lean`.
+*Source:* EC1 Prop. 3.3.3, p. 288; Birkhoff, Ch. IV (geometric lattices are relatively
+complemented) <!-- UNVERIFIED: section of Birkhoff -->; Aigner, Ch. II <!-- UNVERIFIED: section
+of Aigner on complementation in semimodular lattices -->; Axiom
+`EnumerativeCombinatorics/Poset/Lattice/Basic.lean`.
 
 *Needs:* §2.1; Mathlib `IsAtomistic`, `IsAtom`.
 
@@ -335,21 +363,23 @@ complemented.
 
 - The three-element chain is upper semimodular, not atomistic, and `x` has no complement in
   `[0̂, 1̂]`.
-- `Finset α` for finite `α`: atomistic and relatively complemented (complement within `[A, B]` is
-  `A ∪ (B \ X)`).
+- `Finset α` for finite `α`: atomistic and relatively complemented (complement of `X` within
+  `[A, B]` is `A ∪ (B \ X)`).
 
 ### 2.3 Geometric lattices
 
 - **Intervals** (`isAtomistic_Icc`, `isUpperModularLattice_Icc`). For `a ≤ b` in a geometric
   lattice, `Set.Icc a b` with Mathlib's `Set.Icc.lattice` is geometric.
-- **Flats of a matroid** (`isLUB_rankOne_flats`). The lattice of flats of a finite matroid of
-  MatroidKazhdanLusztigPolynomials §0.1 is atomistic, its atoms being the flats of rank one (the
-  closures of nonloops); with its upper semimodularity there, it is geometric.
-- **The atom matroid** (`atomMatroid`, `orderIsoFlatsAtomMatroid`). For a geometric lattice `L` with
-  set of atoms `A`, the sets `I ⊆ A` with `ρ(⨆ I) = #I` are the independent sets of a simple matroid
-  on `A`, and `F ↦ ⨆ F` is an order isomorphism from its lattice of flats onto `L`, with inverse
-  `x ↦ {a ∈ A | a ≤ x}`, under which matroid rank is `ρ`. So the finite geometric lattices are,
-  up to isomorphism, the lattices of flats of finite simple matroids.
+- **Flats of a matroid** (`isLUB_rankOne_flats`, `eRk_eq_height`). The lattice of flats of a
+  finite matroid of MatroidKazhdanLusztigPolynomials §0.1 is atomistic, its atoms being the flats of
+  rank one (the closures of nonloops); with its upper semimodularity there, it is geometric. The
+  rank of a flat is its height in the lattice of flats (§1.1, the closure of `∅` having rank `0` and
+  covers of flats raising rank by one).
+- **Geometric lattices are lattices of flats** (`exists_simple_matroid_orderIso`). For a geometric
+  lattice `L` with set of atoms `A`, there is a simple matroid on `A` whose independent sets are the
+  `I ⊆ A` with `ρ(⨆ I) = #I`, and `x ↦ {a ∈ A | a ≤ x}` is an order isomorphism from `L` onto its
+  lattice of flats, with inverse `F ↦ ⨆ F`, under which matroid rank is the height. So the finite
+  geometric lattices are, up to isomorphism, the lattices of flats of finite simple matroids.
 - **Standard examples** (`Finpartition.isAtomistic`, `Finpartition.isUpperModularLattice`). The
   lattices `Finset α` for finite `α`, `Submodule K V` for a finite division ring `K` and
   finite-dimensional `V` (Mathlib's atomistic instance with modularity), `Finpartition s`, and
@@ -363,12 +393,14 @@ complemented.
   `−μ(s, x)` then has the sign given by MobiusFunctionsOfLattices §2.3 and is nonzero by
   induction, `[s, x]` being geometric.
 
-*Source:* EC1 Prop. 3.3.3 and the Note after it, §3.10 (Prop. 3.10.1 and the remark on geometric
-lattices); Axiom `EnumerativeCombinatorics/Poset/Lattice/Flats.lean`.
+*Source:* EC1 Prop. 3.3.3 and the Note after it, p. 288, and Exercise 3.100(b), p. 428 (the strict
+sign; the route is that of its parts (a)–(b)); Ardila, §4.2, p. 66, and §7.2, p. 113 (geometric
+lattices and simple matroids); Kung–Rota–Yan, pp. 168–169 <!-- UNVERIFIED: locator not checked against the text -->; Rota (1964), §7 <!-- UNVERIFIED: section of Rota's sign theorem -->; Axiom
+`EnumerativeCombinatorics/Poset/Lattice/Flats.lean`.
 
-*Needs:* §§1.2, 2.1, 2.2; MatroidKazhdanLusztigPolynomials §0.1; MobiusFunctionsOfLattices §§2.2,
-2.3; Mathlib `IsAtomistic`, `IndepMatroid.ofFinite`, `Matroid.IsFlat`, `Matroid.closure`,
-`Set.Icc.lattice`.
+*Needs:* §§1.1, 1.2, 2.1, 2.2; MatroidKazhdanLusztigPolynomials §0.1; MobiusFunctionsOfLattices
+§§2.2, 2.3; Mathlib `IsAtomistic`, `IndepMatroid.ofFinite`, `Matroid.IsFlat`, `Matroid.closure`,
+`Matroid.eRk`, `Set.Icc.lattice`.
 
 **Checks.**
 
@@ -377,24 +409,30 @@ lattices); Axiom `EnumerativeCombinatorics/Poset/Lattice/Flats.lean`.
   (`d = a ⊔ b`, `1̂ = a ⊔ c`) but `a ⊓ c = 0̂ ⋖ c` while `a ⋖ 1̂` fails, and it has no grading.
 - Semimodular alone is not enough: the three-element chain has `μ(0̂, 1̂) = 0`.
 - `Π_3`: `(−1)^2 μ(⊥, ⊤) = 2`; `Submodule (ZMod 2) (Fin 2 → ZMod 2)`: `(−1)^2 μ(0, V) = 2`.
+- The atom matroid of `Π_3` is `U_(2,3)` on its three atoms.
 
-### 2.4 Linear and affine matroids; the lattice L(S)
+### 2.4 Linear and affine matroids; the lattice of a vector configuration
 
 Let `K` be a division ring, `V` a `K`-vector space and `v : ι → V` a family on a finite type `ι`.
 
-- **The linear matroid** (`linearMatroid v`). The matroid on `ι` with ground set `univ` whose
-  independent sets are the `I` with `LinearIndependent K (fun i : I ↦ v i)`. Its rank of `A` is
+- **The linear matroid** (`IsLinearMatroid`, `exists_isLinearMatroid`, `IsLinearMatroid.eRk_eq`).
+  `M` is the linear matroid of `v` when its ground set is `univ` and its independent sets are the
+  `I` with `LinearIndependent K (fun i : I ↦ v i)`; every finite family has one, unique since a
+  matroid is determined by its ground set and independent sets. Its rank of `A` is
   `Module.finrank K (Submodule.span K (v '' A))`; its loops are the `i` with `v i = 0`.
-- **Flats** (`isFlat_linearMatroid_iff`, `isFlat_affineMatroid_iff`). `F` is a flat exactly when `F = v ⁻¹' W` for some subspace
-  `W`, equivalently `F = v ⁻¹' span (v '' F)`; the lattice of flats is order-isomorphic to the
-  subspaces spanned by subfamilies of `v`, rank going to dimension.
-- **The affine matroid** (`affineMatroid v`). The linear matroid of `i ↦ (v i, 1)` in `V × K`; its
-  flats are the `v ⁻¹' W` for affine subspaces `W : AffineSubspace K V`, including `⊥`.
-- **L(S)** (EC1 p. 288). For a finite set `S` of vectors (or of points of an affine space), the sets
-  `S ∩ W` for linear (or affine) subspaces `W`, ordered by inclusion, form a geometric lattice: the
-  lattice of flats of the linear (or affine) matroid of the inclusion of `S`, by §2.3.
+- **Flats** (`IsLinearMatroid.isFlat_iff`). `F` is a flat exactly when `F = v ⁻¹' W` for some
+  subspace `W`, equivalently `F = v ⁻¹' span (v '' F)`; the lattice of flats is order-isomorphic to
+  the subspaces spanned by subfamilies of `v`, rank going to dimension.
+- **The affine matroid** (`IsLinearMatroid.isFlat_affine_iff`). The linear matroid of
+  `i ↦ (v i, 1)` in `V × K`; its flats are the `v ⁻¹' W` for affine subspaces
+  `W : AffineSubspace K V`, including `⊥`.
+- **The lattice `L(S)`.** For a finite set `S` of vectors (or of points of an affine space), the
+  sets `S ∩ W` for linear (or affine) subspaces `W`, ordered by inclusion, form a geometric lattice:
+  the lattice of flats of the linear (or affine) matroid of the inclusion of `S`, by §2.3.
 
-*Source:* EC1 p. 288 (the lattice L(S) and Figure 3.7); Axiom `EnumerativeCombinatorics/Poset/Lattice/Flats.lean`.
+*Source:* EC1 p. 288 (the lattice `L(S)` and Figure 3.7); Ardila, §4.2, p. 66 (the lattice of flats
+of a vector configuration, Figure 4.3) and §7.3, item 1a, p. 113 (linear matroids); Axiom
+`EnumerativeCombinatorics/Poset/Lattice/Flats.lean`.
 
 *Needs:* §2.3; MatroidKazhdanLusztigPolynomials §0.1; Mathlib `IndepMatroid.ofFinite`,
 `LinearIndependent`, `Submodule.span`, `AffineSubspace`, `Module.finrank`.
@@ -402,318 +440,170 @@ Let `K` be a division ring, `V` a `K`-vector space and `v : ι → V` a family o
 **Checks.**
 
 - `(1, 0), (0, 1), (1, 1)` in `K²` (also over `ZMod 2`): the matroid is `U_(2,3)`, five flats.
-- Stanley's Figure 3.7: `a, b, c` collinear and `d` off the line in an affine plane: the affine flats
-  are `∅`, `a`, `b`, `c`, `d`, `ad`, `bd`, `cd`, `abc`, `abcd`, ten in all, a modular lattice.
+- `a, b, c` collinear and `d` off the line in an affine plane: the affine flats are `∅`, `a`, `b`,
+  `c`, `d`, `ad`, `bd`, `cd`, `abc`, `abcd`, ten in all, a modular lattice.
 - `(1, 0), (2, 0)` are parallel: `{1}` is not a flat, since the line through `(1, 0)` contains
   `(2, 0)`.
+
+### 2.5 The complete graphic matroid and set partitions
+
+Let `K` be a field and `α` a finite linearly ordered type with `n` elements. The *complete graphic
+matroid* on `α` is the linear matroid (§2.4) of the family `completeGraphVector K α`, indexed by
+the pairs `i < j`, sending `(i, j)` to `e_i − e_j` in `α → K`; its independent sets are the edge
+sets of forests of the complete graph on `α`.
+
+- **Flats are set partitions** (`exists_orderIso_finpartition_flats`). There is an order
+  isomorphism `Finpartition (univ : Finset α) ≃o {F // M.IsFlat F}` sending `π` to the set of
+  pairs `(i, j)` lying in one block of `π`, with inverse sending a flat `F` to the partition into
+  connected components of the graph with edge set `F`; finer partitions lie below coarser ones, and
+  the rank of the flat of `π` is `n − #π`. With §1.2 this makes the partition lattice graded by the
+  matroid rank, and with §2.3 it gives a second proof that `Π_n` is geometric.
+- The isomorphism and the rank do not depend on `K`.
+
+The cycle matroid of the complete graph in TuttePolynomialAndArrangements §4.1 has the same
+independent sets, so it is this matroid on the edge set; MatroidKazhdanLusztigPolynomials §3.3
+uses the partition comparison on that carrier.
+
+*Source:* Ardila, §7.3, item 2, p. 113 (graphic matroids), and §7.8, p. 130 (the matroid of `K_n`
+is that of the vector configuration `A_(n−1)`); Kung–Rota–Yan, pp. 168–169
+<!-- UNVERIFIED: locator not checked against the text -->; EC1 Example 3.10.4, p. 318 (the
+partition lattice as a geometric lattice); Axiom `EnumerativeCombinatorics/Poset/Lattice/Flats.lean`.
+
+*Needs:* §§1.2, 2.4; Mathlib `Pi.single`, `Matroid.IsFlat`, `Matroid.eRk`, `Finpartition.part`.
+
+**Checks.**
+
+- `n = 3`: five flats, `∅`, the three single edges and the whole edge set, matching the five
+  partitions of `{1, 2, 3}`; over `ℚ` and over `ZMod 2` alike.
+- `n = 4`: fifteen flats with ranks `0, 1, 2, 3` taken `1, 6, 7, 1` times, the rank of the flat of
+  `π` being `4 − #π`; the flat of `12|34` is `{12, 34}`, of rank `2`.
+- The edges `{12, 23}` do not form a flat: their closure contains `13`, because
+  `e_1 − e_3 = (e_1 − e_2) + (e_2 − e_3)`.
 
 ## Layer 3: distributive lattices
 
 ### 3.1 Finitary distributive lattices and Young's lattice
 
-- **J_f(P)** (`finiteLowerSets P`). The sublattice of `LowerSet P` of finite lower sets. For every
-  poset `P` it is a locally finite distributive lattice with a bottom element (finitary), graded by
-  cardinality; the finiteness of principal ideals of `P` is used only to recover `P` from it.
-- **Representation** (`orderIsoFiniteLowerSets`). A locally finite distributive lattice `L` with a
-  bottom element is order-isomorphic to `finiteLowerSets {a : L // SupIrred a}`, extending Mathlib's
-  finite `OrderIso.lowerSetSupIrred` (EC1 Prop. 3.4.3).
-- **Young's lattice** (`YoungDiagram.orderIsoFiniteLowerSets`). `YoungDiagram ≃o finiteLowerSets
+The finiteness hypotheses are stated on principal ideals, as `(Set.Iic x).Finite`.
+
+- **`J_f(P)`** (`finiteLowerSets P`, `finiteLowerSets.finite_Iic`). The sublattice of
+  `LowerSet P` of finite lower sets, a distributive lattice with least element `∅`. For every poset
+  `P` its principal ideals are finite (a finite lower set has finitely many lower subsets), and it
+  is graded by cardinality.
+- **From posets** (`nonempty_orderIso_supIrred_finiteLowerSets`). If every principal ideal of `P`
+  is finite, then `p ↦ Iic p` is an order isomorphism from `P` onto the join-irreducible elements
+  of `finiteLowerSets P`.
+- **From lattices** (`nonempty_orderIso_finiteLowerSets`). If `L` is a distributive lattice with a
+  bottom element in which every principal ideal is finite, then every principal ideal of the poset
+  `{a : L // SupIrred a}` is finite, and `x ↦ {a | a ≤ x}` is an order isomorphism
+  `L ≃o finiteLowerSets {a : L // SupIrred a}`. For finite `L` this is Mathlib's
+  `OrderIso.lowerSetSupIrred`, every lower set being finite.
+- **Young's lattice** (`nonempty_orderIso_youngDiagram`). `YoungDiagram ≃o finiteLowerSets
   (ℕ × ℕ)`, a diagram going to its set of cells; graded by the number of cells, with
   `#{μ | μ.card = n} = #(Nat.Partition n)` (Mathlib `YoungDiagram.equivPartition`), and its
   rank-generating series `Σ_n #{μ | μ.card = n} X^n` is `Nat.Partition.genFun (fun _ _ ↦ 1)`, whose
-  product form `∏_(i ≥ 1) (1 + X^i + X^(2i) + ⋯)` is Mathlib's `Nat.Partition.hasProd_genFun`
-  (EC1 Example 3.4.4(b)).
+  product form `∏_(i ≥ 1) (1 + X^i + X^(2i) + ⋯)` is Mathlib's `Nat.Partition.hasProd_genFun`.
 
-*Source:* EC1 §3.4, Prop. 3.4.3 and Example 3.4.4; Axiom `EnumerativeCombinatorics/Poset/Lattice/Distributive.lean`.
+*Source:* EC1 §3.4, Theorem 3.4.1 (finite case), Prop. 3.4.3 and Example 3.4.4, p. 291; Ardila,
+§4.2, Theorem 4.2.3, p. 64 (finite case) and §4.1, Example 4.1.1(4), p. 62 (Young's lattice);
+Birkhoff, Ch. III <!-- UNVERIFIED: section of Birkhoff's representation of distributive lattices
+-->; Axiom `EnumerativeCombinatorics/Poset/Lattice/Distributive.lean`.
 
-*Needs:* §§1.1, 1.4; Mathlib `LowerSet`, `SupIrred`, `OrderIso.lowerSetSupIrred`, `YoungDiagram`,
-`YoungDiagram.equivPartition`, `Nat.Partition.genFun`.
+*Needs:* §§1.1, 1.4; Mathlib `LowerSet`, `Sublattice`, `SupIrred`, `OrderIso.lowerSetSupIrred`,
+`YoungDiagram`, `YoungDiagram.equivPartition`, `Nat.Partition.genFun`,
+`Nat.Partition.hasProd_genFun`.
 
 **Checks.**
 
 - `finiteLowerSets ℕ ≃o ℕ` (initial segments); `LowerSet ℕ` also contains `ℕ`, which is infinite.
-- For an infinite antichain `P`, `finiteLowerSets P` is finitary but has infinitely many elements of
-  rank one (EC1 Example 3.4.4(a)).
+- For an infinite antichain `P`, `finiteLowerSets P` has finite principal ideals but infinitely many
+  elements of rank one (and of every positive rank).
+- The finiteness hypothesis on `P` is needed: in `WithTop ℕ` the principal ideal of `⊤` is infinite,
+  `finiteLowerSets (WithTop ℕ) ≃o ℕ`, and its join-irreducibles form a poset isomorphic to `ℕ`,
+  which has no top element, so it is not `WithTop ℕ`.
+- The finiteness hypothesis on `L` is needed: `L = WithTop ℕ` is distributive with a bottom element,
+  its join-irreducibles are the positive integers and `⊤`, and the finite lower sets of that poset
+  form a lattice isomorphic to `ℕ`, not to `L`.
 - Young's lattice has `1, 1, 2, 3, 5, 7` elements of ranks `0, …, 5`.
 
 ### 3.2 Order-preserving maps and chains of J(P)
 
 Let `P` be finite with `n` elements and `m ≥ 1`.
 
-- **Order-preserving maps** (`natCard_orderHom_fin`). The number of `f : P →o Fin m` equals
-  `Z(⊥, ⊤; m)` in `LowerSet P` (the `m`-step multichains `∅ = I₀ ≤ ⋯ ≤ I_m = P`, `I_j = f⁻¹{< j}`)
-  and equals `#LowerSet (P × Fin (m − 1))` (EC1 Prop. 3.5.1).
+- **Order-preserving maps** (`natCard_orderHom_fin`, `natCard_orderHom_fin_eq_card_lowerSet`). The
+  number of `f : P →o Fin m` equals `Z(⊥, ⊤; m)` in `LowerSet P` (the `m`-step multichains
+  `∅ = I₀ ≤ ⋯ ≤ I_m = P`, `I_j = f⁻¹{< j}`) and equals the number of lower sets of
+  `P × Fin (m − 1)`.
 - **Surjective maps** (`natCard_surjective_orderHom_fin`). The surjective ones are counted by
-  `c_m(⊥, ⊤)` in `LowerSet P` (EC1 Prop. 3.5.2).
+  `c_m(⊥, ⊤)` in `LowerSet P`.
 - **Linear extensions** (`natCard_linearExtension`). `e(P) = c_n(⊥, ⊤)` in `LowerSet P`, the number
   of its maximal chains by §1.1.
-- **Examples.** `e(P ⊕ Q) = (#P + #Q choose #P) e(P) e(Q)` for the disjoint sum, so
-  `e(Fin a ⊕ Fin b) = (a + b choose a)`; `e(Fin 2 × Fin k) = catalan k` (EC1 Examples 3.5.4–3.5.5).
+- **Examples** (`natCard_linearExtension_fin_sum`, `natCard_linearExtension_fin_two_prod`).
+  `e(P ⊕ Q) = (#P + #Q choose #P) e(P) e(Q)` for the disjoint sum, so
+  `e(Fin a ⊕ Fin b) = (a + b choose a)`; `e(Fin 2 × Fin k) = catalan k`.
 
-*Source:* EC1 §3.5; Axiom `EnumerativeCombinatorics/Poset/LinearExtension.lean`.
+*Source:* EC1 §3.5, Props. 3.5.1–3.5.2, p. 295, and Examples 3.5.4–3.5.5, pp. 296–297; Ardila,
+§4.3, Props. 4.3.2–4.3.3, pp. 67–68; Axiom `EnumerativeCombinatorics/Poset/LinearExtension.lean`.
 
-*Needs:* §§1.1, 1.4; EulerianPosetsAndCdIndex §1.1; SymmetricFunctions §5.2; Mathlib `OrderHom`,
-`catalan`, `Nat.choose`.
+*Needs:* §§1.1, 1.4; EulerianPosetsAndCdIndex §1.1; LabelledPosetsAndRankSelection §1.1; Mathlib
+`OrderHom`, `catalan`, `Nat.choose`.
 
 **Checks.**
 
 - The two-element antichain, `m = 2`: four maps, four two-step multichains in `B_2`; two surjective,
   `c_2(∅, {a, b}) = 2`.
-- `e` of an antichain of three is `6`; `e(Fin 2 × Fin 3) = 5`.
+- `e` of an antichain of three is `6`; `e(Fin 2 × Fin 3) = 5`; `e(Fin 2 ⊕ Fin 3) = 10`.
 - "Order-preserving" is weak: for the chain `a < b` and `m = 2` there are three maps, only one of
   them strictly increasing.
 
-## Layer 4: incidence algebras and Möbius functions
-
-### 4.1 Units of the incidence algebra
-
-Let `R` be a ring and `P` locally finite with decidable equality.
-
-- **Units** (`isUnit_iff_forall_isUnit_apply_self`). `f ∈ IncidenceAlgebra R P` is a unit exactly
-  when `f(t, t)` is a unit of `R` for every `t`.
-- **Division rings** (`tfae_isUnit`). Over a division ring, the existence of a left inverse, of a
-  right inverse, of a two-sided inverse, and `f(t, t) ≠ 0` for all `t`, are equivalent (EC1
-  Prop. 3.6.2).
-- **Locality** (`inv_apply_eq_of_eqOn_Icc`). If `f` and `g` are units with `f(x, y) = g(x, y)` for
-  all `s ≤ x ≤ y ≤ u`, then `f⁻¹(s, u) = g⁻¹(s, u)`; and for an order isomorphism
-  `e : [s, u] ≃o [s', u']` of intervals of `P` and `P'` with `f(x, y) = g(e x, e y)`,
-  `f⁻¹(s, u) = g⁻¹(s', u')`.
-
-*Source:* EC1 Prop. 3.6.2; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
-
-*Needs:* Mathlib `IncidenceAlgebra`, `IncidenceAlgebra.mul_apply`.
-
-**Checks.**
-
-- On the two-element chain, `f` with `f(0, 0) = 2`, `f(0, 1) = 1`, `f(1, 1) = 3` is not a unit over
-  `ℤ`; over `ℚ` its inverse has values `1/2`, `−1/6`, `1/3`.
-- Over `ℤ`, `f` with `f(t, t) = −1` for all `t` is a unit: over a ring the criterion is units on the
-  diagonal, not nonzero values.
-
-### 4.2 Powers of ζ − 1 and the total number of chains
-
-Let `P` be finite and `R` a ring, `η = ζ − 1`.
-
-- **Chains** (`zeta_sub_one_pow_apply`). `η^k(s, t) = c_k(s, t)` for all `k, s, t`.
-- **Vanishing** (`zeta_sub_one_pow_apply_eq_zero`). `η^k(s, t) = 0` when `k > ℓ(s, t)`; in
-  particular `η^k = 0` for `k ≥ #P`.
-- **Total chains** (`two_sub_zeta_mul_eq_one`). `2 − ζ` is a unit and
-  `(2 − ζ)⁻¹(s, t) = Σ_k c_k(s, t)`, the number of chains from `s` to `t` (EC1 p. 301).
-- **Relations** (`indicator_pow_apply`). For a relation `r` with `r x y → x < y` and its indicator
-  `κ_r` (`κ_r(x, y) = 1` when `r x y`), `κ_r^k(s, t)` is the number of `x : Fin (k + 1) → P` with
-  `x 0 = s`, `x k = t` and `r (x i) (x (i + 1))`. For `r = (· ⋖ ·)` in a finite bounded poset graded
-  of rank `n`, `κ^n(⊥, ⊤)` is the number of maximal chains.
-
-*Source:* EC1 §3.6, pp. 300–301; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
-
-*Needs:* §§1.1, 4.1; EulerianPosetsAndCdIndex §1.1.
-
-**Checks.**
-
-- `B_2`: `(2 − ζ)⁻¹(∅, {1, 2}) = c_1 + c_2 = 1 + 2 = 3`, and `η^3 = 0`.
-- The chain `0 < 1 < 2`: `(2 − ζ)⁻¹(0, 2) = 2`.
-
-### 4.3 Chains, boolean algebras and spanning sets
-
-- **Linear orders** (`mu_linearOrder`). In a locally finite linear order, `μ(s, t)` is `1` if
-  `s = t`, `−1` if `s ⋖ t`, and `0` otherwise; in particular on `ℕ` and `ℤ` (EC1 Example 3.8.1).
-- **Boolean algebras** (`mu_finset`). On `Finset α`, `μ(A, B) = (−1)^(#(B \ A))` for `A ⊆ B`, and the
-  same holds in any poset order-isomorphic to the subsets of a finite set (EC1 Example 3.8.3, (3.18));
-  so the boolean algebras are Eulerian in the sense of EulerianPosetsAndCdIndex.
-- **Spanning sets** (`card_span_eq_top`). For a finite field `F` with `q` elements, the number of
-  subsets of `F^n` whose span is `F^n`, with the convention that `∅` spans nothing, is
-  `Σ_(k ≤ n) [n k]_q (−1)^(n−k) q^((n−k) choose 2) (2^(q^k) − 1)` (EC1 Example 3.10.3), by Möbius
-  inversion in `Submodule F (Fin n → F)`.
-
-*Source:* EC1 Examples 3.8.1, 3.8.3, 3.10.3; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/MoebiusComputation.lean`.
-
-*Needs:* MobiusFunctionsOfLattices §§1.1, 1.2, 3.1; SymbolicMethodAndCombinatorialClasses §1.4;
-ArithmeticStatisticsPartIV §3.2.
-
-**Checks.**
-
-- On `ℕ`: `μ(2, 3) = −1`, `μ(2, 4) = 0`. On `Finset (Fin 3)`: `μ(∅, univ) = −1`.
-- Spanning subsets of `F_2^1`: `{1}`, `{0, 1}`, and the formula gives `−1 + 3 = 2`. Of `F_2^2`: the
-  formula gives `2 − 9 + 15 = 8`, the subsets of the three nonzero vectors with at least two
-  elements, with or without `0`.
-
-### 4.4 Order complexes
-
-- **The order complex** (`orderComplex P`). For a poset `P`, the Mathlib
-  `AbstractSimplicialComplex P` whose faces are the nonempty finite chains.
-- **Reduced Euler characteristic** (`reducedEulerChar`). For a complex with finitely many faces,
-  `χ̃(K) = −1 + Σ_(F ∈ K) (−1)^(#F − 1)`; the `−1` accounts for the empty face, which Mathlib's
-  complexes omit.
-- **Philip Hall in simplicial form** (`mu_withBot_withTop_eq_reducedEulerChar`,
-  `mu_eq_reducedEulerChar_Ioo`). For finite `P`, `μ(⊥, ⊤)` in `WithBot (WithTop P)` is
-  `χ̃(Δ(P))`, which is Mathlib's `IncidenceAlgebra.eulerChar ℤ (WithBot (WithTop P))`; for `s < t`
-  in a locally finite `P`, `μ(s, t) = χ̃(Δ(Set.Ioo s t))` (EC1 Prop. 3.8.6). `Δ(Pᵒᵈ)` has the faces
-  of `Δ(P)`.
-
-*Source:* EC1 Prop. 3.8.6; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/OrderComplex.lean`.
-
-*Needs:* EulerianPosetsAndCdIndex §1.1; Mathlib `AbstractSimplicialComplex`,
-`IncidenceAlgebra.eulerChar`, `IncidenceAlgebra.mu_toDual`, `WithBot`, `WithTop`.
-
-**Checks.**
-
-- `P = ∅`: `Δ(P)` has no faces, `χ̃ = −1 = μ(0̂, 1̂)` of the two-element chain. Without the `−1` one
-  would get `0`.
-- `P` a two-element antichain: `χ̃ = −1 + 2 = 1 = μ(0̂, 1̂)` of `B_2`; `P` a two-element chain:
-  `−1 + 2 − 1 = 0`.
-
-### 4.5 Möbius functions on partitions
-
-- **Transfer** (`Finpartition.mu_eq`). For `σ ≤ π` in `Finpartition s`,
-  `μ(σ, π) = ∏_(B ∈ π.parts) (−1)^(k_B − 1) (k_B − 1)!` with `k_B` the number of parts of `σ`
-  contained in `B`: MobiusFunctionsOfLattices §4.1 along the isomorphism of §1.2.
-- **The falling factorial** (`sum_mu_mul_X_pow_card`). For a finite type `α` with `n` elements,
-  `Σ_(π : Setoid α) μ(⊥, π) X^(#π) = descPochhammer ℤ n` (EC1 (3.38)), and the same on
-  `Finpartition s` with `#s = n`. Route (EC1 Example 3.10.4): for each `σ` and natural `x`,
-  counting maps from the blocks of `σ` to `Fin x` by their kernel gives
-  `x^(#σ) = Σ_(π ≥ σ) x (x − 1) ⋯ (x − #π + 1)`; as polynomials, then Möbius inversion upward
-  (SymbolicMethodAndCombinatorialClasses §1.4, dual form) at `σ = ⊥`.
-- **Whitney numbers of the first kind** (`sum_mu_grade_eq`). For `n ≥ 1`,
-  `Σ_(ρ(π) = k) μ(⊥, π) = s(n, n − k)`, from StirlingLahAndBellNumbers §1.2.
-
-*Source:* EC1 Example 3.10.4, (3.37)–(3.38); Axiom `EnumerativeCombinatorics/IncidenceAlgebra/MoebiusComputation.lean`.
-
-*Needs:* §1.2; MobiusFunctionsOfLattices §§1.1, 4.1; SymbolicMethodAndCombinatorialClasses §1.4;
-StirlingLahAndBellNumbers §1.2; Mathlib `descPochhammer`; Tau Ceti `IncidenceAlgebra.mu_map`.
-
-**Checks.**
-
-- `n = 3`: `X³ − 3X² + 2X = X (X − 1) (X − 2)`; Whitney numbers `1, −3, 2`.
-- The sign matters: `Σ_π |μ(⊥, π)| X^(#π)` is the rising factorial `X (X + 1) (X + 2)` for `n = 3`.
-
-## Layer 5: the Möbius algebra, crosscuts and characteristic polynomials
-
-### 5.1 The Möbius algebra
-
-Let `L` be a finite meet-semilattice with a top element and `K` a commutative ring.
-
-- **Definition** (`MeetMonoid L`, `MoebiusAlgebra K L`). The type synonym `MeetMonoid L`, a
-  commutative monoid under `⊓` with unit `⊤`, and `MoebiusAlgebra K L = MonoidAlgebra K
-  (MeetMonoid L)`, the semigroup algebra of `(L, ∧)` (EC1 Def. 3.9.1).
-- **Idempotents** (`moebiusDelta`). `δ_t = Σ_(s ≤ t) μ(s, t) s`; `s = Σ_(t ≤ s) δ_t` (EC1 (3.29)).
-- **Structure** (`moebiusAlgebraEquiv`). The `K`-algebra isomorphism `MoebiusAlgebra K L ≃ₐ[K]
-  (L → K)` sending `s` to the indicator of `{t | t ≤ s}`; it sends `δ_t` to `Pi.single t 1`. Hence
-  the `δ_t` are orthogonal idempotents forming a basis, with sum `⊤` (EC1 Thm. 3.9.2).
-
-*Source:* EC1 Def. 3.9.1 and Thm. 3.9.2; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/MoebiusAlgebra.lean`.
-
-*Needs:* Mathlib `MonoidAlgebra`, `IncidenceAlgebra.mu`, `IncidenceAlgebra.moebius_inversion_bot`,
-`Fintype.toLocallyFiniteOrder`.
-
-**Checks.**
-
-- The two-element chain: `δ_0̂ = 0̂`, `δ_1̂ = 1̂ − 0̂`, and `(1̂ − 0̂)² = 1̂ − 0̂` since `0̂ · 1̂ = 0̂`.
-- With `⊔` as product instead, `(1̂ − 0̂)² = 1̂ − 2·1̂ + 0̂ = 0̂ − 1̂`: the definition uses the meet.
-
-### 5.2 The crosscut theorem
-
-- **Crosscut theorem** (`mu_bot_top_eq_sum_crosscut`). Let `L` be a finite bounded lattice and
-  `X : Finset L` with `⊤ ∉ X` and every `s ≠ ⊤` below some element of `X`. Then
-  `μ(⊥, ⊤) = Σ_(Y ⊆ X, Y.inf id = ⊥) (−1)^(#Y)`, the meet of `∅` being `⊤` (EC1 Cor. 3.9.4). Route:
-  in the Möbius algebra of §5.1, `∏_(t ∈ X) (⊤ − t) = δ_⊤`; compare coefficients of `⊥`.
-- **Crosscuts and coatoms** (`crosscut_iff_coatoms_subset`). For `⊤ ∉ X`, the covering condition
-  holds exactly when `X` contains every coatom.
-- **Dual form** (`mu_bot_top_eq_sum_crosscut_dual`). With `⊥ ∉ X`, every `s ≠ ⊥` above some element
-  of `X`, and joins: `μ(⊥, ⊤) = Σ_(Y ⊆ X, Y.sup id = ⊤) (−1)^(#Y)`.
-- **Intervals.** For `s ≤ t` in a locally finite lattice, `μ(s, t)` is the signed count of the sets
-  of coatoms of `[s, t]` whose meet with `t` is `s`, computed in `Set.Icc s t` and transported by
-  MobiusFunctionsOfLattices §1.1. This is the form P. Hall's vanishing theorem for subgroup lattices
-  uses.
-- **Vanishing** (`mu_bot_top_eq_zero_of_inf_coatoms_ne_bot`). If the meet of the coatoms of a finite
-  bounded lattice is not `⊥`, then `μ(⊥, ⊤) = 0` (EC1 Cor. 3.9.5, first sentence; the dual sentence
-  is MobiusFunctionsOfLattices §5.1).
-
-*Source:* EC1 Cors. 3.9.4–3.9.5; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/MoebiusAlgebra.lean`.
-
-*Needs:* §5.1; MobiusFunctionsOfLattices §1.1; Mathlib `Finset.inf`, `Finset.sup`, `IsCoatom`.
-
-**Checks.**
-
-- `M₃` with `X` its three coatoms: `N_2 = 3`, `N_3 = 1`, `μ(0̂, 1̂) = 3 − 1 = 2`.
-- `X = coatoms ∪ {⊤}` violates `⊤ ∉ X`, and the signed sum is `0 ≠ 2`.
-- The three-element chain: the only coatom is `x ≠ ⊥`, so `μ(⊥, ⊤) = 0`.
-
-### 5.3 Characteristic polynomials of graded posets
-
-For a finite bounded poset `P` with a grading and `n = ρ(⊤)`, define
-`χ_P = Σ_t C (μ(⊥, t)) X^(n − ρ(t))` in `ℤ[X]` (EC1 (3.39)); the exponents never truncate since
-`ρ(t) ≤ n`. The coefficient of `X^(n−k)` is the Whitney number of the first kind
-`w_k = Σ_(ρ(t) = k) μ(⊥, t)`.
-
-- **API** (`charPoly_congr`, `charPoly_prod`, `eval_one_charPoly`). `χ` is invariant under order
-  isomorphisms, multiplicative on products with the product grading of §1.5, and `χ_P(1) = 0` when
-  `⊥ ≠ ⊤`.
-- **Values** (`charPoly_finset`, `charPoly_submodule`, `charPoly_finpartition`).
-  `χ_(Finset (Fin n)) = (X − 1)^n`; for a finite field with `q` elements,
-  `χ_(Submodule F (Fin n → F)) = ∏_(i < n) (X − q^i)`, from MobiusFunctionsOfLattices §3.1, the
-  subspace count of ArithmeticStatisticsPartIV §3.2 and the Gaussian binomial theorem
-  `Σ_k (−1)^k q^(k choose 2) [n k]_q X^(n−k) = ∏_(i < n) (X − q^i)`, proved here from the Pascal
-  recurrence there; for `n ≥ 1`, `X · χ_(Π_n) = descPochhammer ℤ n`, so
-  `χ_(Π_n) = (X − 1)(X − 2) ⋯ (X − n + 1)`, from §4.5.
-
-*Source:* EC1 §3.10, (3.39) and the remarks after Example 3.10.4; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/MoebiusAlgebra.lean` (`posetCharPoly`).
-
-*Needs:* §§1.1–1.5, 4.3, 4.5; MobiusFunctionsOfLattices §§1.1, 1.2, 3.1;
-ArithmeticStatisticsPartIV §3.2; Tau Ceti `Prod.gradeOrder`.
-
-**Checks.**
-
-- `Π_3`: `X² − 3X + 2`; `Submodule (ZMod 2) (Fin 2 → ZMod 2)`: `X² − 3X + 2 = (X − 1)(X − 2)`; the
-  three-element chain: `X² − X`.
-- The exponent `n − ρ(t)`, not `ρ(t)`: the latter gives `1 − 3X + 2X²` for `Π_3`.
-- The lattice of flats of `U_(2,4)`: `(X − 1)(X − 3)`, the characteristic polynomial of
-  TuttePolynomialAndArrangements §2.1.
-
 ## Downstream consumers
 
-MobiusFunctionsOfLattices §6.3 uses the grading of lower sets of §1.4. FiniteGroupInvariants §5.1
-uses the crosscut theorem of §5.2 for subgroup lattices. TuttePolynomialAndArrangements uses
-§§2.3–2.4 for the intersection poset of a central arrangement, §5.3 for its characteristic
-polynomial, and §§1.2, 4.5 for the braid arrangement. ExponentialStructuresAndPartitionLattice and
-PPartitionsAndBinomialPosets use the partition lattice of §1.2 and the gradings of §1.1.
+IncidenceAlgebrasAndBinomialPosets uses the gradings of §§1.1–1.5, the partition lattice of §1.2
+and the subspace and lower-set lattices of §1.4 for its computations of Möbius functions, chain
+counts and characteristic polynomials. ExponentialStructuresAndPartitionLattice uses the gradings of
+§1.1 and the partition lattice of §1.2. LabelledPosetsAndRankSelection uses §§1.1 and 1.4 for rank
+selection.
 
 ## Scope and ownership
 
-Owned here: gradings and their uniqueness, maximal chains, the lattice of set partitions with its
-isomorphism to equivalence relations, its grading and intervals, rank-generating functions, the
-gradings of subspace and lower-set lattices, sums, ordinal sums, products and duals (Layer 1); the
-rank criteria, Prop. 3.3.3, geometric lattices, the atom matroid, linear and affine matroids and
-`L(S)` (Layer 2); finitary distributive lattices, Young's lattice as `J_f(ℕ × ℕ)` and the counts of
-EC1 §3.5 (Layer 3); units of incidence algebras, powers of `ζ − 1`, Möbius functions of linear
-orders and boolean algebras, spanning sets, order complexes and the Möbius function of `Π_n` on
-`Finpartition` with (3.38) (Layer 4); the Möbius algebra, the crosscut theorem and characteristic
-polynomials of graded posets (Layer 5).
+Owned here: gradings, their construction from covers and their uniqueness, maximal chains, the
+lattice of set partitions with its isomorphism to equivalence relations, its covers, grading and
+intervals, rank-generating functions, the gradings of subspace lattices and the covers of lower-set
+lattices, products, sums, ordinal sums and duals (Layer 1); finite semilattices, the rank criteria
+for upper and lower semimodularity and modularity, relative complements, geometric lattices and
+their intervals, the atomisticity and ranks of lattices of flats, the representation of geometric
+lattices by simple matroids, Rota's strict sign theorem for geometric lattices, linear and affine
+matroids with the lattice of a vector configuration, and the complete graphic matroid with its
+flats as set partitions (Layer 2); finitary distributive lattices with their representation by
+join-irreducibles, Young's lattice as `J_f(ℕ × ℕ)`, and the counts of order-preserving maps and
+linear extensions by chains of `J(P)` (Layer 3).
 
 Already in the libraries and not targets: Mathlib's posets, covers, chains, `GradeMinOrder`,
-`Order.height`, lattices and their duals, modular and semimodular lattice classes, atoms,
-distributive lattices with Birkhoff's representation (`OrderIso.lowerSetSupIrred`), the incidence
-algebra with `μ`, its recurrences, duality and the product of two posets (`mu_prod_mu`); Tau Ceti's
-product gradings, the bijection between upper sets and antichains (`TauCeti.upperSetEquivAntichains`,
-EC1 (3.2) by duality), Weisner's theorem (`IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`) and
-P. Hall's atom theorem (`TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero`).
+`Order.height`, lattices and their duals, modular and semimodular lattice classes, atoms, sublattices,
+finite distributive lattices with Birkhoff's representation (`OrderIso.lowerSetSupIrred`), matroids
+with flats, closure and rank; Tau Ceti's product gradings and the bijection between upper sets and
+antichains (`TauCeti.upperSetEquivAntichains`).
 
-Left to named roadmaps: the zeta polynomial, `ζ^m` counting multichains, Philip Hall's chain
-formula, Eulerian posets (EulerianPosetsAndCdIndex §1.1); invariance of `μ` under isomorphisms of
-intervals, finite products, the coatom recurrence, Rota's sign theorem, `μ` of subspace, partition
-and distributive lattices, the vanishing when `t` is not a join of atoms, R-labelings
-(MobiusFunctionsOfLattices); Möbius inversion and the divisor poset
-(SymbolicMethodAndCombinatorialClasses §§1.4–1.5); the lattice of flats of a matroid with its
-grading, semimodularity and minors (MatroidKazhdanLusztigPolynomials §0.1); Stirling numbers and
-their combinatorial meaning (StirlingLahAndBellNumbers, ExponentialFormulaAndLabelledStructures
-§2.1); Gaussian coefficients (ArithmeticStatisticsPartIV §3.2); P-partitions and linear extensions
-as a carrier (SymmetricFunctions §5.2); hyperplane arrangements over fields and over `ℤ`, their
-intersection posets, deletion and restriction, general position, the finite field method and the
-braid and Shi arrangements (TuttePolynomialAndArrangements Layer 3); rank selection, binomial posets
-and EC1 §§3.12–3.20 (PPartitionsAndBinomialPosets); differential posets, EC1 §3.21
+Left to named roadmaps: the incidence algebra beyond Mathlib (units, powers of `ζ − 1` and chain
+counts, Möbius functions of chains, boolean algebras and partition lattices on `Finpartition`,
+order complexes, the Möbius algebra, crosscuts, characteristic polynomials of graded posets) and
+binomial posets (IncidenceAlgebrasAndBinomialPosets); the zeta polynomial, chain and multichain
+counts and Eulerian posets (EulerianPosetsAndCdIndex); invariance of `μ` under isomorphisms of
+intervals, finite products, the weak semimodularity criterion, the coatom recurrence, Rota's sign
+theorem for semimodular lattices, `μ` of subspace, partition and distributive lattices, R-labelings
+and the cardinality grading of `LowerSet` (MobiusFunctionsOfLattices); the lattice of flats of a
+matroid with its grading, semimodularity, interval minors and simplification, and the partition
+comparison for the cycle matroid of the complete graph (MatroidKazhdanLusztigPolynomials §§0.1,
+3.3); cycle matroids of graphs, arrangements and their intersection posets
+(TuttePolynomialAndArrangements); Stirling numbers as counts of set partitions
+(ExponentialFormulaAndLabelledStructures §2.1); Gaussian coefficients (ArithmeticStatisticsPartIV
+§3.2); linear extensions as a carrier, P-partitions, rank selection and flag counts
+(LabelledPosetsAndRankSelection); intervals of the partition lattice as products and
+exponential structures (ExponentialStructuresAndPartitionLattice); differential posets
 (DifferentialPosets).
 
-Outside this roadmap: the topological material of EC1 §3.8 (regular cell complexes, face posets of
-manifolds, Cohen–Macaulay posets), shellability and EL-labelings, and the book's exercises.
+Outside this roadmap: the topology of posets (regular cell complexes, Cohen–Macaulay posets,
+shellability and EL-labelings).
 
 ## Exact supplier contracts
 
@@ -722,77 +612,63 @@ manifolds, Cohen–Macaulay posets), shellability and EL-labelings, and the book
 - `GradeOrder`, `GradeMinOrder`, `grade` (`Mathlib/Order/Grade.lean`); `Order.height`,
   `Order.krullDim` (`Mathlib/Order/KrullDimension.lean`); `CovBy`, `CovBy.Icc_eq`
   (`Mathlib/Order/Cover.lean`); `IsChain`, `IsMaxChain`; `LTSeries.exists_relSeries_covBy`
-  (`Mathlib/Order/RelSeries.lean`): §1.1.
+  (`Mathlib/Order/RelSeries.lean`); `LocallyFiniteOrderBot`: §1.1.
 - `Finpartition`, `Finpartition.ofSetoid`, `Finpartition.ofSetSetoid`, `Finpartition.part`,
   `Finpartition.bind`, `Finpartition.restrict` (`Mathlib/Order/Partition/Finpartition.lean`);
-  `Setoid.ker`, `Setoid.completeLattice`, `Setoid.correspondence`, `Setoid.classes`: §1.2.
+  `Finset.inf`; `Setoid.ker`, `Setoid.completeLattice`, `Setoid.correspondence`, `Setoid.classes`:
+  §1.2.
 - `Finset.instGradeMinOrder_nat` (`Mathlib/Data/Finset/Grade.lean`), `Nat.stirlingSecond`,
   `Polynomial.X`: §1.3. `Submodule.finrank_lt_finrank_of_lt`,
   `Submodule.finrank_sup_add_finrank_inf_eq`, `LowerSet`, `Set.ncard`: §1.4. `Sum.Lex`,
   `Equiv.sumProdDistrib`, `OrderHom.curry`, `OrderIso.sumComm`: §1.5.
-- `completeLatticeOfInf`, `Fintype.toBoundedOrder`, `IsUpperModularLattice`,
-  `IsLowerModularLattice`, `IsModularLattice`, `IsAtomistic`, `IsAtom`, `IsCoatom`,
-  `Set.Icc.lattice`: Layer 2. `IndepMatroid.ofFinite`, `Matroid.IsFlat`, `Matroid.closure`,
-  `LinearIndependent`, `Submodule.span`, `AffineSubspace`, `Module.finrank`: §§2.3–2.4.
-- `LowerSet`, `SupIrred`, `OrderIso.lowerSetSupIrred` (`Mathlib/Order/Birkhoff.lean`),
-  `YoungDiagram`, `YoungDiagram.equivPartition`, `Nat.Partition.genFun`,
-  `Nat.Partition.hasProd_genFun`, `catalan`, `OrderHom`: Layer 3.
-- `IncidenceAlgebra`, `IncidenceAlgebra.mu`, `IncidenceAlgebra.zeta`, `IncidenceAlgebra.mul_apply`,
-  `IncidenceAlgebra.mu_toDual`, `IncidenceAlgebra.eulerChar`, `IncidenceAlgebra.moebius_inversion_bot`
-  (`Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean`); `AbstractSimplicialComplex`
-  (`Mathlib/AlgebraicTopology/SimplicialComplex/Basic.lean`); `descPochhammer`: Layers 4–5.
-  `MonoidAlgebra`, `Finset.inf`, `Finset.sup`, `Fintype.toLocallyFiniteOrder`: Layer 5.
-- The open Mathlib pull request #46395 (`Finpartition`s form a lattice) fixes the shape of the
-  lattice structure of §1.2; when it lands, §1.2's instance is replaced by Mathlib's.
+- `Fintype.toBoundedOrder`, `IsUpperModularLattice`, `IsLowerModularLattice`,
+  `IsWeakUpperModularLattice`, `IsModularLattice`, `IsAtomistic`, `IsAtom`, `Set.Icc.lattice`:
+  §§2.1–2.3. `IndepMatroid.ofFinite`, `Matroid.IsFlat`, `Matroid.closure`, `Matroid.eRk`
+  (`Mathlib/Combinatorics/Matroid/`), `LinearIndependent`, `Submodule.span`, `AffineSubspace`,
+  `Module.finrank`, `Pi.single`: §§2.3–2.5. `IncidenceAlgebra.mu`
+  (`Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean`): §2.3.
+- `LowerSet`, `Sublattice` (`Mathlib/Order/Sublattice.lean`), `SupIrred`,
+  `OrderIso.lowerSetSupIrred` (`Mathlib/Order/Birkhoff.lean`), `YoungDiagram`,
+  `YoungDiagram.equivPartition`, `Nat.Partition.genFun`, `Nat.Partition.hasProd_genFun`, `catalan`,
+  `OrderHom`: Layer 3.
 
 ### From Tau Ceti
 
 - `TauCeti/Order/Grade.lean`: `Prod.gradeOrder`, `Pi.gradeOrder`, `Pi.gradeMinOrder`,
-  `Fin.gradeMinOrder`, `Finset.exists_mem_grade_eq_of_covBy`: §§1.1, 1.3, 1.5, 5.3.
-- `TauCeti/Order/Catenary.lean`: `TauCeti.Order.IsCatenary`, `TauCeti.Order.IsCatenary.krullDim_Icc_eq_length`: §1.1.
+  `Fin.gradeMinOrder`, `Finset.exists_mem_grade_eq_of_covBy`: §§1.1, 1.3, 1.5.
+- `TauCeti/Order/Catenary.lean`: `TauCeti.Order.IsCatenary`,
+  `TauCeti.Order.IsCatenary.krullDim_Icc_eq_length`: §1.1.
 - `TauCeti/Order/UpperLower.lean`: `TauCeti.upperSetEquivAntichains` (cited, not used).
-- `TauCeti/Combinatorics/Enumerative/IncidenceAlgebra.lean`: `IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`
-  (Weisner), `TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero`, `IncidenceAlgebra.map_mu` (cited);
-  `IncidenceAlgebra.mu_map` (`μ(e a, e b) = μ(a, b)` for an order isomorphism `e`): §4.5.
+- `TauCeti/Combinatorics/Enumerative/IncidenceAlgebra.lean`: `OrderIso.mu_map`
+  (`μ(e a, e b) = μ(a, b)` for an order isomorphism `e`), cited in §1.2 for consumers.
 
 ### From TauCetiRoadmap.EulerianPosetsAndCdIndex
 
-- §1.1: `numChains` (`c_k(a, b)`), `numMultichains`, `Z(a, b; m)` and Philip Hall's theorem, for a
-  finite poset; §§1.1, 3.2, 4.2, 4.4.
-
-### From TauCetiRoadmap.MobiusFunctionsOfLattices
-
-- §1.1 (isomorphic intervals), §1.2 (finite products): §§4.3, 4.5, 5.2, 5.3. §2.1 (Stanley's
-  semimodularity is upper semimodularity): §2.1. §§2.2–2.3 (coatom recurrence, Rota's sign
-  theorem): §2.3. §3.1 (subspace lattices): §§4.3, 5.3. §4.1 (partition lattices on `Setoid`): §4.5.
+- §1.1: `numChains` (`c_k(a, b)`) and `numMultichains` (`Z(a, b; m)`) for a finite poset; §§1.1,
+  3.2.
 
 ### From TauCetiRoadmap.MatroidKazhdanLusztigPolynomials
 
 - §0.1: the lattice of flats of a finite matroid, ordered by inclusion with meet `∩` and join the
-  closure of the union, graded by matroid rank, upper semimodular, with its locally finite order;
-  §§2.3–2.4.
+  closure of the union, graded by matroid rank with covers raising rank by one, upper semimodular;
+  §§2.3–2.4. §0.1 rests on Mathlib alone.
 
-### From TauCetiRoadmap.SymbolicMethodAndCombinatorialClasses
+### From TauCetiRoadmap.MobiusFunctionsOfLattices
 
-- §1.4: Möbius inversion with finite principal ideals and its dual form; §§4.3, 4.5.
+- §2.2 (the coatom recurrence in an upper semimodular locally finite lattice) and §2.3 (Rota's sign
+  theorem `(−1)^(ρ(t) − ρ(s)) μ(s, t) ≥ 0`): §2.3.
 
 ### From TauCetiRoadmap.ExponentialFormulaAndLabelledStructures
 
 - §2.1: `S(n, k)` counts the partitions of an `n`-element set into `k` blocks; §1.3.
 
-### From TauCetiRoadmap.StirlingLahAndBellNumbers
-
-- §1.1 signed Stirling numbers `s(n, k)`; §1.2 the coefficients of `descPochhammer` are `s(n, k)`;
-  §4.5.
-
 ### From TauCetiRoadmap.ArithmeticStatisticsPartIV
 
-- §3.2: Gaussian binomial coefficients with their Pascal recurrences and the count of
-  `k`-dimensional subspaces of `F_q^n`; §§1.4, 4.3, 5.3.
+- §3.2: Gaussian binomial coefficients and the count of `k`-dimensional subspaces of `F_q^n`; §1.4.
 
-### From TauCetiRoadmap.SymmetricFunctions
+### From TauCetiRoadmap.LabelledPosetsAndRankSelection
 
-- §5.2: linear extensions of a finite poset as bijections `w : Fin n → P`; §3.2.
+- §1.1: linear extensions of a finite poset as bijections `w : Fin n → P`; §3.2.
 
 ## Provenance
 
@@ -800,7 +676,7 @@ The table maps sections to the files of the Axiom formalization where a proof of
 statements of [EC1] can be read. It is a reading aid only; Axiom's definitions are not
 prescriptive, and several differ from the conventions above (Axiom grades posets by a predicate on
 maximal chains rather than by `GradeMinOrder`, phrases lattices as properties of a partial order,
-uses Stanley's weak semimodularity for geometric lattices, builds a bespoke lattice on
+uses the weak form of semimodularity for geometric lattices, builds a bespoke lattice on
 `Finpartition`, counts chains as strictly monotone maps and defines `L(S)` without matroids).
 
 | Section | Axiom files (under `EnumerativeCombinatorics/`) |
@@ -808,26 +684,35 @@ uses Stanley's weak semimodularity for geometric lattices, builds a bespoke latt
 | 1.1 | `Poset/Graded.lean`, `Poset/MaximalChain.lean` |
 | 1.2–1.5 | `Poset/Basic.lean`, `Poset/RankExamples.lean`, `Poset/Lattice/Basic.lean`, `Poset/Lattice/Distributive.lean` |
 | 2.1–2.2 | `Poset/Lattice/Basic.lean` |
-| 2.3–2.4 | `Poset/Lattice/Flats.lean` |
+| 2.3–2.5 | `Poset/Lattice/Flats.lean` |
 | 3.1 | `Poset/Lattice/Distributive.lean` |
 | 3.2 | `Poset/LinearExtension.lean` |
-| 4.1–4.2 | `IncidenceAlgebra/Basic.lean` |
-| 4.3, 4.5 | `IncidenceAlgebra/MoebiusComputation.lean` |
-| 4.4 | `IncidenceAlgebra/OrderComplex.lean` |
-| 5.1–5.3 | `IncidenceAlgebra/MoebiusAlgebra.lean`, `IncidenceAlgebra/SemimodularMoebius.lean` |
 
 ## References
 
-- [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge University
-  Press, 2012; the text read is the author's version of 15 July 2011, and page numbers refer to it.
-  §§3.1–3.10: Props. 3.3.1–3.3.3, 3.4.3, 3.4.5, 3.5.1, 3.5.2, 3.6.2, 3.8.6; Examples 3.1.1, 3.4.4,
-  3.5.4, 3.5.5, 3.8.1, 3.8.3, 3.10.3, 3.10.4; Def. 3.9.1, Thm. 3.9.2, Cors. 3.9.4–3.9.5; equations
-  (3.3), (3.6), (3.18), (3.29), (3.35), (3.38), (3.39).
+- [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge Studies in
+  Advanced Mathematics 49, Cambridge University Press, 2012; the text read is the author's version
+  of 15 July 2011, and page numbers refer to it. §§3.1–3.5 and 3.10: Example 3.1.1, p. 278;
+  pp. 281–284 and (3.3); Props. 3.3.1–3.3.3, pp. 286–288, and (3.6); Theorem 3.4.1, Prop. 3.4.3,
+  Example 3.4.4 and Prop. 3.4.5, pp. 290–291; Props. 3.5.1–3.5.2 and Examples 3.5.4–3.5.5,
+  pp. 295–297; Example 3.10.4 and (3.35), p. 318; Exercise 3.100, p. 428.
+- [Ardila] F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in
+  M. Bóna (ed.), *Handbook of Enumerative Combinatorics*, CRC Press, 2015, pp. 3–172;
+  arXiv:1409.2562v2, whose section, theorem and page numbers are the ones cited: §4.1 (Example 4.1.1,
+  pp. 62–63), §4.2 (Theorem 4.2.3, p. 64; semimodular and geometric lattices, p. 66), §4.3
+  (Props. 4.3.2–4.3.3, pp. 67–68), §7.2 (p. 113), §7.3 (pp. 113–114), §7.8 (p. 130).
+- [KRY] J. P. S. Kung, G.-C. Rota and C. H. Yan, *Combinatorics: The Rota Way*, Cambridge
+  Mathematical Library, Cambridge University Press, 2009; pp. 168–169 (the partition lattice as a
+  geometric lattice). <!-- UNVERIFIED: locator not checked against the book -->
+- [Aigner] M. Aigner, *Combinatorial Theory*, Grundlehren der mathematischen Wissenschaften 234,
+  Springer, 1979; Ch. II (modular, semimodular and geometric lattices). <!-- UNVERIFIED: chapter
+  not checked against the book -->
+- [Birkhoff] G. Birkhoff, *Lattice Theory*, third edition, American Mathematical Society Colloquium
+  Publications 25, 1967; Chs. II–IV (chain conditions, distributive and modular lattices, geometric
+  lattices). <!-- UNVERIFIED: chapters not checked against the book -->
+- G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
+  Z. Wahrscheinlichkeitstheorie und verw. Gebiete 2 (1964), 340–368 (the sign theorem for geometric
+  lattices).
 - R. P. Stanley's EC formalized in Lean 4 by Axiom Math,
   https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1, Apache-2.0; blueprint at
   https://enumerativecombinatorics.axiommath.ai/blueprint.html.
-- G.-C. Rota, *On the foundations of combinatorial theory I. Theory of Möbius functions*,
-  Z. Wahrscheinlichkeitstheorie 2 (1964), 340–368 (crosscut theorem; sign theorem for geometric
-  lattices).
-- L. Weisner, *Abstract theory of inversion of finite series*, Trans. AMS 38 (1935), 474–484.
-- Mathlib pull request #46395, *`Finpartition`s form a lattice* (open), for the shape of §1.2.

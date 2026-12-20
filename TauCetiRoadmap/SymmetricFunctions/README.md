@@ -55,18 +55,22 @@ RepresentationTheory/SchurWeyl provides the ring Λ with its Schur basis, Hall f
 structure, the Littlewood–Richardson rule and the Frobenius characteristic; none of these is
 rebuilt here. SchemeKTheoryOperations provides special λ-rings and Adams operations, in which the
 plethysm of Layer 4 is evaluated. ArithmeticStatisticsPartIV provides the Gaussian binomial
-coefficients that appear in the principal specializations of Layer 3. Tau Ceti's wreath products
-and tensor-induced representations supply the groups and representations of Layer 6.
+coefficients that appear in the principal specializations of Layer 3.
+LabelledPosetsAndRankSelection provides the decomposition of the order-preserving maps of a
+labelled poset by linear extensions, which Layer 5 turns into an expansion in fundamental
+quasisymmetric functions. Tau Ceti's wreath products and tensor-induced representations supply the
+groups and representations of Layer 6.
 
 Layer 1 builds the monomial, multiplicative and forgotten bases, the transition matrices, the
 completion of Λ, the Cauchy kernels in finite and infinite alphabets, and the involution ω in
-finitely many variables. Layer 2 builds the adjoints of multiplication, skew Schur functions and
-the determinantal formulas. Layer 3 builds the specializations. Layer 4 builds the Adams
-operations, plethysm with its standard substitutions and the plethystic exponential, the internal
-product and the cycle index. Layer 5 builds the quasisymmetric functions with Gessel's expansion,
-the noncommutative symmetric functions and the duality between the two. Layer 6 builds the wreath
-products `Sₖ ≀ Sₘ` inside `S_(km)`, the representations `σ ≀ τ`, the Frobenius characteristic of a
-wreath-induced character and the Schur positivity of plethysm.
+finitely many variables. Layer 2 builds the adjoints of multiplication, skew Schur functions, the
+determinantal formulas and the descents of standard skew tableaux. Layer 3 builds the
+specializations. Layer 4 builds the Adams operations, plethysm with its standard substitutions and
+the plethystic exponential, the internal product and the cycle index. Layer 5 builds the
+quasisymmetric functions with Gessel's expansion, the noncommutative symmetric functions and the
+duality between the two. Layer 6 builds the wreath products `Sₖ ≀ Sₘ` inside `S_(km)`, the
+representations `σ ≀ τ`, the Frobenius characteristic of a wreath-induced character and the Schur
+positivity of plethysm.
 
 ## Conventions
 
@@ -116,10 +120,10 @@ wreath-induced character and the Schur positivity of plethysm.
   both are nonempty.
 - **Descents.** A standard tableau of a shape with n cells has entries `0, …, n − 1`, as
   `TauCeti.StandardYoungTableau` and the standard skew tableaux of SchurWeyl §7.1 do. Its
-  zero-indexed
-  descents are the `i < n − 1` such that the entry `i + 1` lies in a row strictly below the entry
-  i. The descent d contributes the element `d + 1` to the subset of `{1, …, n − 1}` and `d + 1` to
-  the major index. A permutation w of `Fin n` has a descent at `i < n − 1` when `w i > w (i + 1)`.
+  zero-indexed descents are the `i < n − 1` such that the entry `i + 1` lies in a row strictly
+  below the entry i. The descent d contributes the element `d + 1` to the subset of `{1, …, n − 1}`
+  and `d + 1` to the major index (§2.6). A permutation w of `Fin n` has a descent at `i < n − 1`
+  when `w i > w (i + 1)`.
 - **q-integers.** `[m]_q = 1 + q + ⋯ + q^(m−1)` for a natural number m, so `[0]_q = 0`, and
   `[m]_q! = [1]_q ⋯ [m]_q`. The Gaussian binomial coefficient `[n k]_q` at an element q of a
   commutative semiring is that of ArithmeticStatisticsPartIV §3.2.
@@ -263,6 +267,10 @@ recursion between the `e_r` and the `p_r`; Mathlib `PowerSeries.derivative`.
 **Checks.**
 
 - The coefficient of `t²` in `H′(t) = P(t) H(t)` reads `3 h_3 = p_1 h_2 + p_2 h_1 + p_3`.
+- `h_2 = e_1² − e_2`, `h_3 = e_1³ − 2 e_1 e_2 + e_3` and, applying ω,
+  `e_3 = h_1³ − 2 h_1 h_2 + h_3`, from `H(t) E(−t) = 1`. At three variables equal to 1,
+  `(e_1, e_2, e_3) = (3, 3, 1)` and `h_3 = 27 − 18 + 1 = 10 = C(5, 3)`. (Comtet, p. 207
+  <!-- UNVERIFIED: page locator -->.)
 - `Σ_n p_n` for `n ≥ 1` is in `Λ̂` and not in Λ. There is no `p_0` in either.
 - `h_2 = p_1²/2 + p_2/2` and `e_2 = p_1²/2 − p_2/2`, with `z_((1,1)) = z_((2)) = 2`. In one
   variable Ω is `1/(1 − x)` and `ω Ω` is `1 + x`.
@@ -348,10 +356,15 @@ Define the Cauchy kernel `K = Σ_n κ(C_n)` and the dual Cauchy kernel `K′ = �
   `Σ_(k ≥ 1) (−1)^(k−1) p_k(x) p_k(y)/k`: the substitution of these series, whose constant
   coefficients vanish, into `PowerSeries.exp` (`PowerSeries.subst`).
 
-(Stanley, Propositions 7.4.3, 7.5.3 and 7.7.4, Theorems 7.12.1 and 7.14.3.)
+(Macdonald I.4; Grinberg–Reiner, Theorem 2.5.1 and Proposition 2.5.15 for K and Exercise 2.7.12 for
+K′; Stanley, Propositions 7.4.3, 7.5.3 and 7.7.4, Theorems 7.12.1 and 7.14.3.)
 
-*Source:* EC2 (7.4), (7.5), (7.9), (7.10), (7.20), (7.21), (7.44); Axiom
-`EnumerativeCombinatorics/SymmetricFunction/Cauchy/`, `CauchyIdentity.lean`, `DualCauchyIdentity.lean`.
+*Source:* Macdonald I.4 and the three results of Grinberg–Reiner; Sagan §4.8 and Fulton §4.3 prove
+the Schur form through the Knuth correspondence <!-- UNVERIFIED: Sagan and Fulton locators -->;
+EC2 (7.4), (7.5), (7.9), (7.10), (7.20), (7.21), (7.44); Axiom
+`EnumerativeCombinatorics/SymmetricFunction/CauchyIdentity.lean`,
+`EnumerativeCombinatorics/SymmetricFunction/DualCauchyIdentity.lean` and the directory
+`EnumerativeCombinatorics/SymmetricFunction/Cauchy/`.
 
 *Needs:* §§1.1–1.5; SchurWeyl §7.7 for the specialization of `Λ ⊗ Λ` to two alphabets; Tau Ceti
 `TauCeti.SymmetricFunction.toMvPowerSeries`, `TauCeti.stableCauchy`, `TauCeti.stableDualCauchy`,
@@ -387,16 +400,26 @@ with the specialization in degrees at most d: for f in `Λⁿ` with `n ≤ d`, t
 `ω f` to d variables is `ω_d` of the specialization of f. The bounds are needed: for `d ≥ 1` and
 R nontrivial, `ω_d(h_(d+1)) ≠ 0 = e_(d+1)`, `ω_d` being injective and `h_(d+1)` nonzero in d
 variables (Checks).
-(Stanley, Proposition 7.8.2.)
 
-*Source:* EC2 Prop 7.8.2; Axiom `EnumerativeCombinatorics/SymmetricFunction/FiniteVariables/`
-(`ElementaryBasis.lean`, `PowerSumBasis.lean`, `OmegaFin.lean`, `OmegaFinPowerSum.lean`).
+One route: the `e_μ` basis is the fundamental theorem of symmetric polynomials. The relation
+`Σ_(r=0)^k (−1)^(k−r) h_r e_(k−r) = 0` for `k ≥ 1` determines `h_1, …, h_d` from `e_1, …, e_d` and
+conversely by the same recursion up to sign, so `ω_d(h_k) = e_k` for `k ≤ d` and `ω_d` is an
+involution; it carries the basis `e_μ` to the `h_μ`. Newton's identity gives the values `ω_d(p_k)`.
+Over a ℚ-algebra the `p_μ` span, since `p_1, …, p_d` generate `Λ_d`; in degree n they are as many
+as the `e_μ`, and a spanning family of a finite free module with as many members as the rank is a
+basis. (Macdonald I.2; Grinberg–Reiner, Remark 2.3.9; Stanley, Proposition 7.8.2.)
 
-*Needs:* §1.2; SymmetricPolynomialsAndBinaryForms §1.1 for the presentation of `Λ_d` by
-`h_1, …, h_d` and §1.2 for the presentation by `p_1, …, p_d`; SchurWeyl §7.5 for ω and the
-specializations; Tau Ceti `TauCeti.SymmetricFunction.omega`,
+*Source:* Macdonald I.2, (2.4)–(2.8) <!-- UNVERIFIED: equation numbers -->; Grinberg–Reiner, Remark
+2.3.9(c) and (f), for the bases `e_μ` and `p_μ`; EC2 Prop 7.8.2; Axiom
+`EnumerativeCombinatorics/SymmetricFunction/FiniteVariables/` (`ElementaryBasis.lean`,
+`PowerSumBasis.lean`, `OmegaFin.lean`, `OmegaFinPowerSum.lean`).
+
+*Needs:* §1.2; SchurWeyl §7.5 for ω and the specializations; Tau Ceti
+`TauCeti.sum_range_hsymm_mul_neg_one_pow_mul_esymm`,
+`TauCeti.adjoin_psum_Icc_eq_symmetricSubalgebra`, `TauCeti.SymmetricFunction.omega`,
 `TauCeti.SymmetricFunction.specialization`, `TauCeti.stableSymmetricProj_injective`; Mathlib
-`MvPolynomial.esymmAlgEquiv`, `MvPolynomial.symmetricSubalgebra`.
+`MvPolynomial.esymmAlgEquiv`, `MvPolynomial.psum_eq_mul_esymm_sub_sum`,
+`MvPolynomial.symmetricSubalgebra`.
 
 *Suggested form:* `finiteOmega`, `finiteOmega_finiteOmega`, `finiteOmega_hsymmSym`,
 `finiteOmega_psum`, `finiteOmega_specialization`, `exists_basis_esymmPart` and
@@ -421,8 +444,7 @@ specializations; Tau Ceti `TauCeti.SymmetricFunction.omega`,
 ### Dependencies
 
 SchurWeyl §7.5 for the stable ring, its Hall form and the power-sum norms, and §7.7 for the
-specialization to two alphabets; Tau Ceti's finite Schur theory. §1.7 uses
-SymmetricPolynomialsAndBinaryForms §§1.1–1.2. No earlier layer.
+specialization to two alphabets; Tau Ceti's finite Schur theory. No earlier layer.
 
 ## Layer 2: adjoints, skew functions and determinants
 
@@ -541,7 +563,8 @@ directly above the last cell of the row below it. Define the ribbon Schur functi
 skew Schur function. Prove `r_α = Σ_β (−1)^(ℓ(α) − ℓ(β)) h_β`, the sum over the compositions β
 that α refines, with `h_β` the product of the `h` of the parts; `ω r_α = r_(αᵗ)`; and
 `r_α r_β = r_(α · β) + r_(α ⊙ β)` for nonempty α and β. (Macdonald I.3 and I.5, (5.4); Stanley
-§7.16, Theorem 7.16.1; Grinberg–Reiner, Theorem 2.4.6 and Exercise 2.9.14.)
+§7.16, Theorem 7.16.1; Grinberg–Reiner, Theorem 2.4.6 and Exercise 2.9.14; Kung–Rota–Yan, p. 232
+<!-- UNVERIFIED: page locator -->.)
 
 *Needs:* §§2.1–2.2; SchurWeyl §7.5 for both Jacobi–Trudi identities of a straight shape in Λ;
 Tau Ceti `YoungDiagram.armLength`, `YoungDiagram.legLength`; Mathlib `Matrix.det`, `Composition`.
@@ -585,9 +608,14 @@ For diagrams ν and λ and a partition μ, let `K_(λ/ν, μ)` be the number of 
 shape λ/ν and content μ, which is 0 unless `ν ≤ λ`; by §2.2 it is the coefficient of `m_μ` in
 `s_(λ/ν)`. Prove `s_ν h_μ = Σ_λ K_(λ/ν, μ) s_λ` and `s_ν e_μ = Σ_λ K_(λᵗ/νᵗ, μ) s_λ`, the sums over
 the diagrams λ with `|λ| = |ν| + |μ|`. For `ν = ∅` these are the expansions of `h_μ` and `e_μ` of
-§1.3. (Stanley, Corollary 7.15.3.)
+§1.3. One route pairs with `s_λ`: `⟨s_ν h_μ, s_λ⟩ = ⟨h_μ, s_(λ/ν)⟩ = K_(λ/ν, μ)` by §§1.5 and 2.2, and ω
+gives the second expansion from the first. Another iterates the Pieri rules over the parts of μ, a
+semistandard tableau of shape λ/ν and content μ being a chain of horizontal strips from ν to λ.
+(Macdonald I.5; Stanley §7.15; Grinberg–Reiner, Theorem 2.7.1 and, for `ν = ∅`, Exercise 2.7.10.)
 
-*Source:* EC2 Cor 7.15.3; Axiom `EnumerativeCombinatorics/SymmetricFunction/Schur/SkewAdjoint.lean`.
+*Source:* Macdonald I.5; Grinberg–Reiner, Theorem 2.7.1, iterated; EC2 Cor 7.15.3, (7.59), for the
+`e_μ` form and (7.61) for `⟨h_μ, s_(λ/ν)⟩ = K_(λ/ν, μ)`; Axiom
+`EnumerativeCombinatorics/SymmetricFunction/Schur/SkewAdjoint.lean`.
 
 *Needs:* §§1.3, 1.5, 2.2.
 
@@ -597,6 +625,50 @@ the diagrams λ with `|λ| = |ν| + |μ|`. For `ν = ∅` these are the expansio
   `K_((1,1,1)/(1),(2)) = 0`, the two cells of `(1,1,1)/(1)` lying in one column.
 - `s_((1)) e_2 = s_((2,1)) + s_((1,1,1))`, with `K_((2,1)/(1),(2)) = K_((3)/(1),(2)) = 1` for the
   transposes; for `λ = (3)` the transpose `(1,1,1)` gives 0.
+
+### 2.6 Descents of standard skew tableaux
+
+Let T be a standard skew tableau of shape λ/μ with `n = |λ| − |μ|` cells, its entries being
+`0, …, n − 1`. Define its set of descents `Des(T)`: the i with `i + 1 < n` such that the entry
+`i + 1` lies in a row strictly below the row of the entry i. Define the descent composition
+`comp(T)`, the composition of n with subset `{i + 1 : i ∈ Des(T)}` of `{1, …, n − 1}`, the major
+index `maj(T) = Σ_(i ∈ Des(T)) (i + 1)` and the comajor index
+`comaj(T) = Σ_(i ∈ Des(T)) (n − 1 − i)`. Prove:
+
+- *Dichotomy.* For `i + 1 < n`, exactly one of the following holds: the entry `i + 1` lies in a row
+  strictly below i, or it lies in a column strictly to the right of i. So i is a descent exactly
+  when `i + 1` lies in a column weakly to the left of i.
+- *Transposition.* `Des(Tᵗ) = {0, …, n − 2} \ Des(T)`, so `comp(Tᵗ) = comp(T)ᶜ` and
+  `maj(T) + maj(Tᵗ) = n(n − 1)/2`.
+- *Straight shapes.* For `μ = ∅` the descents are those of the standard Young tableau with the same
+  entries, under `TauCeti.SkewStandardYoungTableau.botEquiv`.
+
+The descents of a tableau are a notion of their own, independent of the quasisymmetric functions in
+which §5.3 uses them. (Gessel; Stanley §7.19; Grinberg–Reiner, Remark 6.6.52, for straight shapes.)
+
+*Source:* Gessel 1984; Grinberg–Reiner, Remark 6.6.52(a); EC2 p. 361; Adin and Roichman, §14.2
+<!-- UNVERIFIED: section in the Handbook chapter -->.
+
+*Needs:* SchurWeyl §7.1 for standard skew tableaux; Tau Ceti `TauCeti.SkewStandardYoungTableau`,
+`TauCeti.SkewStandardYoungTableau.transpose`, `TauCeti.SkewStandardYoungTableau.botEquiv`,
+`TauCeti.StandardYoungTableau`; Mathlib `Composition`.
+
+*Suggested form:* `skewDescents`, `mem_skewDescents_iff_col_le`, `skewDescents_transpose`,
+`descents` and `descents_botEquiv` in `Suggested.lean`.
+
+**Checks.**
+
+- The shape `(2,1)/(1)` has the cells `(0,1)` and `(1,0)` and two standard tableaux. With 0 at
+  `(0,1)` and 1 at `(1,0)` there is a descent, although the two cells are not in one column; with
+  the entries exchanged there is none. Requiring `i + 1` to lie directly below i would give no
+  descent in either.
+- A single row has no descent, and a single column of n cells has the descents `0, …, n − 2`. An
+  empty shape has one tableau, with no descent and the empty composition.
+- `λ = (2,2)`: the tableaux `0 1 / 2 3` and `0 2 / 1 3` have descent sets `{1}` and `{0, 2}`. They
+  are transposes of each other, the sets are complementary in `{0, 1, 2}`, and the major indices 2
+  and 4 have sum 6.
+- In a shape with two rows, i is a descent exactly when i lies in the top row and `i + 1` in the
+  bottom row.
 
 ### Examples
 
@@ -719,30 +791,49 @@ For R a ℚ-algebra define the exponential specialization `ex : Λ → R⟦t⟧`
 
 ### 3.5 Plane partitions in a box
 
-For natural numbers a, b, c, the plane partitions in the `a × b × c` box are the plane partitions
-π of PlanePartitions §1.1 lying in the box (`IsInBox a b c π`, PlanePartitions §1.3: at most a
-rows, at most b columns, parts at most c), a finite set; `|π|` is the size. PlanePartitions §1.3
-identifies them with the antitone maps `Fin a × Fin b → Fin (c + 1)`. Construct the bijection with
+For natural numbers a, b, c, a plane partition in the `a × b × c` box is here an antitone map
+`π : Fin a × Fin b → Fin (c + 1)`, for the product order: it is weakly decreasing in each argument.
+Its size `|π|` is the sum of its values. Construct the equivalence of these maps with
 `TauCeti.BoundedSSYT (a + c)` of the rectangular diagram with a rows and b columns, sending π to
-the tableau with entry `π(a − 1 − i, b − 1 − j) + i` at `(i, j)`. Prove MacMahon's formula in
-`ℤ[q]`:
+the tableau T with
+
+```text
+T(i, j) = π(a − 1 − i, b − 1 − j) + i    for i < a, j < b.
+```
+
+Prove that it shifts the size by a constant, `Σ_(i,j) T(i, j) = |π| + b · C(a, 2)`, the entries of T
+being numbered from zero. Prove MacMahon's formula in `ℤ[q]`, with both products multiplied out:
 
 ```text
 (Σ_π q^(|π|)) · ∏_(i < a) ∏_(j < b) [i + j + 1]_q = ∏_(i < a) ∏_(j < b) [i + j + c + 1]_q.
 ```
 
-(Macdonald I.5, Examples; Stanley §§7.20–7.21.)
+The sides a, b, c may be zero.
 
-*Needs:* §3.2; PlanePartitions §§1.1, 1.3.
+One route is §3.2 for the rectangle at `n = a + c`. The left side there is
+`q^(b · C(a, 2)) Σ_π q^(|π|)`, and `n(λ) = b · C(a, 2)` too, so the power of q cancels in `ℤ[q]`; the
+cell `(i, j)` has hook length `(a − 1 − i) + (b − 1 − j) + 1` and `n + j − i = (a − 1 − i) + j + c + 1`,
+and reversing the rows and columns gives the two products. (Macdonald I.5, Examples; Stanley
+§§7.20–7.21, Theorem 7.21.7; Bressoud, for MacMahon's formula and its history.)
 
-*Suggested form:* MacMahon's box formula is `sum_planePartition_mul_prod` in `Suggested.lean`.
+*Source:* Macdonald I.5, Example 13 <!-- UNVERIFIED: example number -->; Bressoud, Chapter 1
+<!-- UNVERIFIED: chapter locator -->; EC2 Thm 7.21.7.
+
+*Needs:* §3.2; Tau Ceti `TauCeti.BoundedSSYT`, `YoungDiagram.rect`.
+
+*Suggested form:* the equivalence is `exists_equiv_boundedSSYT_rect` and MacMahon's box formula is
+`sum_planePartition_mul_prod` in `Suggested.lean`.
 
 **Checks.**
 
 - `a = b = c = 1`: `(1 + q) · [1]_q = [2]_q`.
 - `a = 1`, `b = 2`, `c = 1`: the three plane partitions `00`, `10`, `11` give `1 + q + q²`, and
   `[2]_q [3]_q = (1 + q + q²) · [1]_q [2]_q`. The increasing pair `01` is excluded.
-- `c = 0`: one plane partition, and both products agree.
+- `c = 0`: one plane partition, and both products agree. `a = 0` or `b = 0`: one map, from the empty
+  set, of size 0, and both products are empty.
+- `a = 2`, `b = c = 1`: π with `(π(0,0), π(1,0))` equal to `(0,0)`, `(1,0)`, `(1,1)` goes to the
+  columns with entries `0 1`, `0 2`, `1 2`, of sums `1, 2, 3 = |π| + 1 · C(2, 2)`. Without the
+  reversal of the rows, `(1,0)` would go to the column `1 1`, which is not semistandard.
 
 ### 3.6 Further values of specializations
 
@@ -766,10 +857,13 @@ For R a ℚ-algebra, extend the exponential specialization of §3.4 to the compl
 For every commutative ring R define the q-exponential specialization `ex_q : Λ → R⟦q⟧⟦t⟧` as the
 specialization of §3.1 with `ex_q(h_n) · [n]_q! = tⁿ`; `[n]_q!` is a unit of `R⟦q⟧`, its constant
 coefficient being 1. Prove `ex_q(f) = (1 − q)ⁿ tⁿ ps_q(f)` for f in `Λⁿ`, with `ps_q` of §3.3, and
-`ex_q(e_n) · [n]_q! = q^(n(n−1)/2) tⁿ`. (Stanley, Propositions 7.8.3 and 7.8.4, (7.28)–(7.29),
+`ex_q(e_n) · [n]_q! = q^(n(n−1)/2) tⁿ`. (Macdonald I.3, Example 4, for the content polynomial; Aitken
+for the determinant; Stanley, Propositions 7.8.3 and 7.8.4, (7.28)–(7.29),
 Corollaries 7.16.3 and 7.21.4.)
 
-*Source:* EC2 Props 7.8.3–7.8.4, Cors 7.16.3, 7.21.4; Axiom
+*Source:* Macdonald I.3, Examples 4 and 5 <!-- UNVERIFIED: example numbers -->; Aitken 1943; Sagan
+§3.11, for the determinantal formula of a straight shape <!-- UNVERIFIED: section number -->; EC2 Props
+7.8.3–7.8.4, Cors 7.16.3, 7.21.4; Axiom
 `EnumerativeCombinatorics/SymmetricFunction/Specialization/{EvalOnesMonomial,Exponential,QExponential}.lean`,
 `SymmetricFunction/JacobiTrudi/SkewSYTCount.lean`, `PlanePartition/HookContent.lean`.
 
@@ -1091,10 +1185,12 @@ prove that it does not depend on β, and call it `Z_(G,S)` in `Λⁿ` over ℤ. 
 `|G| · Z_(G,S) = Σ_(g ∈ G) p_(cyc(g))` in Λ over ℚ, with `cyc(g)` the partition of n formed by the
 cycle lengths of the permutation of S induced by g, fixed points included, and Pólya's theorem for
 the colourings `S → Fin d` in the form of §4.7. Deduce that for every natural number c,
-`|G| · #(orbits of G on S → Fin c) = Σ_(g ∈ G) c^(ℓ(cyc(g)))`. (Stanley, Definition 7.24.1,
-Theorem 7.24.4 and Corollary 7.24.6.)
+`|G| · #(orbits of G on S → Fin c) = Σ_(g ∈ G) c^(ℓ(cyc(g)))`. (Pólya; Macdonald I.7, Examples;
+Stanley, Definition 7.24.1, Theorem 7.24.4 and Corollary 7.24.6.)
 
-*Source:* EC2 §7.24; Axiom `EnumerativeCombinatorics/SymmetricFunction/PolyaEnumeration.lean`.
+*Source:* Pólya 1937; Bergeron–Labelle–Leroux, for cycle index series <!-- UNVERIFIED: pp. 87 and
+314 for plethysm of cycle indices -->; EC2 §7.24; Axiom
+`EnumerativeCombinatorics/SymmetricFunction/PolyaEnumeration.lean`.
 
 *Needs:* §4.7; Mathlib `MulAction.toPermHom`, `Equiv.permCongrHom`, `MulAction.orbitRel`.
 
@@ -1102,6 +1198,9 @@ Theorem 7.24.4 and Corollary 7.24.6.)
 
 - The rotations of a square acting on its four vertices, `c = 2`: `4 · 6 = 2⁴ + 2 + 2² + 2`, six
   necklaces. Counting only the nontrivial cycles of the identity would give `2⁰` in place of `2⁴`.
+- `S_2 ≀ S_2` acting on `Fin 2 × Fin 2` has cycle index `(p_1⁴ + 2 p_1² p_2 + 3 p_2² + 2 p_4)/8`, which
+  is `h_2[h_2] = (h_2² + ψ_2(h_2))/2` for `h_2 = (p_1² + p_2)/2`: the cycle index of the imprimitive
+  action is the plethysm of the cycle indices.
 - A trivial action of a group of order 3 on S: `3 · cⁿ = 3 cⁿ`, and `Z_(G,S) = p_1ⁿ`; the action
   need not be faithful.
 
@@ -1162,9 +1261,14 @@ Malvenuto and Reutenauer; Luoto–Mykytiuk–van Willigenburg, Chapter 3.)
 *Needs:* Layer 1; SchurWeyl §7.5 for the construction of the stable ring and §7.7 for its Hopf
 structure; Mathlib `Composition`, `Bialgebra`, `HopfAlgebra`, `MvPowerSeries`.
 
-*Suggested form:* in finitely many variables, quasisymmetry is `IsQuasisymmetric` and `F` is
-`fundamentalQuasisymmetric` in `Suggested.lean`, with the checks
-`isQuasisymmetric_of_isSymmetric` and `isQuasisymmetric_fundamentalQuasisymmetric`.
+*In Tau Ceti:* for polynomials, `MvPolynomial.IsQuasisymmetric`, the subalgebra
+`TauCeti.quasisymmetricSubalgebra`, `MvPolynomial.IsSymmetric.isQuasisymmetric`,
+`MvPolynomial.IsQuasisymmetric.aeval_snoc_zero` for setting the last variable to zero, and the
+polynomials `M_α` as `TauCeti.monomialQuasisymmetric`; the stable ring, the `F_α`, the Hopf structure
+and the involutions are not part of them.
+
+*Suggested form:* in finitely many variables, `F` is `fundamentalQuasisymmetric` in `Suggested.lean`,
+with the check `isQuasisymmetric_fundamentalQuasisymmetric`.
 
 **Checks.**
 
@@ -1179,38 +1283,56 @@ structure; Mathlib `Composition`, `Bialgebra`, `HopfAlgebra`, `MvPowerSeries`.
 
 ### 5.2 P-partitions
 
-A labelled poset is a finite partially ordered set P with an injective labelling
-`γ : P → ℕ`. A `(P, γ)`-partition is a function `f : P → ℕ` with `f(s) ≤ f(t)` whenever
-`s < t` in P, and `f(s) < f(t)` whenever moreover `γ(s) > γ(t)`. For `|P| = n` define
-`K_(P,γ)` in `QSymⁿ` as the sum of `∏_(s ∈ P) x_(f(s))` over the `(P, γ)`-partitions, by its
-components for f with values below d. A linear extension of P is a bijection
-`w : Fin n → P` with `w(i) < w(j)` in P only if `i < j`; its descent composition is that of the
-word `γ ∘ w`.
+Let P be a finite poset with n elements and `γ : P → ℕ` an injective labelling. The
+`(P, γ)`-partitions, which are order-preserving maps `P → ℕ`, strict on the pairs `s < t` with
+`γ(s) > γ(t)`, the linear extensions `w ∈ LinExt P`, the `(w, γ)`-partitions, and the decomposition of
+the set of `(P, γ)`-partitions as the disjoint union over `LinExt P` of the sets of
+`(w, γ)`-partitions are those of LabelledPosetsAndRankSelection §§1.1–1.2.
 
-Prove the fundamental theorem of P-partitions: the set of `(P, γ)`-partitions is the disjoint
-union, over the linear extensions w, of the sets of `(w, γ)`-partitions for the chain
-`w(0) < ⋯ < w(n − 1)`, and consequently `K_(P,γ) = Σ_w F_(comp(γ ∘ w))`. Prove that for a disjoint
-union of two labelled posets, with no relations between them, `K` is the product, and that
-`K_(P,γ)` depends on γ only through the set of pairs `s < t` covering in P with `γ(s) > γ(t)`.
-(Stanley, *Enumerative Combinatorics* 1, §3.15, and 2, §7.19; Gessel, Theorem 1; Grinberg–Reiner,
-Proposition 5.2.10 and Theorem 5.2.11.)
+Define `K_(P,γ)` in `QSymⁿ` as the sum of `∏_(s ∈ P) x_(f(s))` over the `(P, γ)`-partitions f, its
+component in d variables being the sum over the f with values below d; prove that the components are
+quasisymmetric and compatible under setting the last variable to zero. Write `comp(γ ∘ w)` for the
+descent composition of the label word of w, whose subset of `{1, …, n − 1}` is the set of the `j + 1`
+with `γ(w(j + 1)) < γ(w(j))`. Prove:
 
-*Needs:* §5.1; Mathlib `PartialOrder`, `Fintype`.
+- *The sum over one word.* For `w ∈ LinExt P`, the sum of `∏_(s ∈ P) x_(f(s))` over the
+  `(w, γ)`-partitions f is `F_(comp(γ ∘ w))`. The substitution `i_(j+1) = f(w(j))` turns the
+  `(w, γ)`-partitions into the sequences `i_1 ≤ ⋯ ≤ i_n` of §5.1.
+- *The fundamental expansion.* `K_(P,γ) = Σ_(w ∈ LinExt P) F_(comp(γ ∘ w))`, by the decomposition.
+- *Products.* For the disjoint union of two labelled posets with no relations between them and an
+  injective labelling restricting to the given relative orders, K is the product of the two.
+- *Dependence on the labelling.* `K_(P,γ)` depends on γ only through the set of covering pairs
+  `s ⋖ t` with `γ(s) > γ(t)`, since the set of `(P, γ)`-partitions does.
+
+(Gessel, Theorem 1; Grinberg–Reiner, Propositions 5.2.9 and 5.2.10, Theorem 5.2.11 and Lemma 5.2.17;
+Stanley, *Enumerative Combinatorics* 2, §7.19.)
+
+*Source:* Gessel 1984, Theorem 1; Grinberg–Reiner, Proposition 5.2.10 for one word and Theorem
+5.2.11 for the expansion; EC2 Lemma 7.19.3 for one word and Cor 7.19.5 for the expansion, with
+Theorem 7.19.4 (2nd ed. p. 395) the decomposition; Axiom
+`EnumerativeCombinatorics/PPartition/SkewSchurFundamental.lean`.
+
+*Needs:* §5.1; LabelledPosetsAndRankSelection §§1.1–1.2; Mathlib `PartialOrder`, `Fintype`.
 
 **Checks.**
 
 - A chain `s < t` with `γ(s) < γ(t)`: `K = F_((2))`. With `γ(s) > γ(t)`: `K = F_((1,1))`.
-- A two-element antichain: two linear extensions, `K = F_((2)) + F_((1,1)) = F_((1))²`.
-- The empty poset: `K = 1`.
+- A two-element antichain: two linear extensions, `K = F_((2)) + F_((1,1)) = F_((1))²`. A constant
+  map belongs to the word without descent only, and contributes one `x_i²`, not two.
+- `P = {r < s, r < t}` with `γ(r) = 1`, `γ(s) = 0`, `γ(t) = 2`: the label words `1 0 2` and `1 2 0`
+  give `K = F_((1,2)) + F_((2,1))`.
+- The empty poset: one linear extension, the empty word, and `K = 1`.
 
 ### 5.3 Gessel's expansion and the major index
 
 Prove Gessel's expansion: for diagrams `μ ≤ λ` with `|λ| − |μ| = n`,
 `ι(s_(λ/μ)) = Σ_T F_(comp(T))`, the sum over the standard skew tableaux T of shape λ/μ (SchurWeyl
-§7.1), with
-`comp(T)` the descent composition of T. One route applies §5.2 to the poset of cells of λ/μ,
-ordered componentwise and labelled so that each row is labelled increasingly and each column
-decreasingly, whose partitions are the semistandard tableaux.
+§7.1), with `comp(T)` the descent composition of §2.6. One route applies §5.2 to the poset of cells
+of λ/μ, ordered componentwise and labelled row by row from the bottom row to the top row, each row
+from left to right. The labels then increase along rows and decrease down columns, so the partitions
+of this labelled poset are the semistandard tableaux of shape λ/μ. The linear extension w listing
+the cells of a standard tableau T in the order of their entries has the label word `γ ∘ w`, and this
+word descends at i exactly when i is a descent of T.
 
 Construct the algebra map `ps_q : QSym → R⟦q⟧` whose value on f is the coefficientwise limit of
 the values of the components of f at `x_i = q^i`, and prove that its restriction along ι is the
@@ -1223,15 +1345,20 @@ a diagram λ with n cells, the identities in `ℤ[q]`
 ```
 
 and the same with `comaj(T)` in place of `maj(T)`, the sums over
-`T : TauCeti.StandardYoungTableau λ`; the passage from comaj to maj uses that ρ fixes Λ. (Gessel;
-Stanley §§7.19 and 7.21; Grinberg–Reiner §5.2.)
+`T : TauCeti.StandardYoungTableau λ`, with `maj` and `comaj` as in §2.6; the passage from comaj to maj
+uses that ρ fixes Λ. (Gessel; Stanley §§7.19 and 7.21; Grinberg–Reiner §5.2.)
 
-*Needs:* §§2.2, 3.3, 5.1–5.2; SchurWeyl §7.1 for standard skew tableaux; Tau Ceti
+*Source:* Gessel 1984; Grinberg–Reiner, Theorem 5.2.11 with the labelled poset of a skew shape in the
+proof of Corollary 5.2.22; EC2 Thm 7.19.7 and Cor 7.21.5; Axiom
+`EnumerativeCombinatorics/PPartition/SkewSchurFundamental.lean`.
+
+*Needs:* §§2.2, 2.6, 3.3, 5.1–5.2; SchurWeyl §7.1 for standard skew tableaux; Tau Ceti
 `TauCeti.StandardYoungTableau`, `YoungDiagram.hookLength`.
 
-*Suggested form:* for a straight shape, Gessel's expansion is
-`diagramSchurPoly_eq_sum_fundamentalQuasisymmetric` and the major-index formula is
-`sum_pow_majorIndex_mul_prod_hookLength` in `Suggested.lean`, with `descents` and `majorIndex`.
+*Suggested form:* in finitely many variables, Gessel's expansion is
+`skewSchurPoly_eq_sum_fundamentalQuasisymmetric`, with the straight case
+`diagramSchurPoly_eq_sum_fundamentalQuasisymmetric`, and the major-index formula is
+`sum_pow_majorIndex_mul_prod_hookLength` in `Suggested.lean`, with `majorIndex`.
 
 **Checks.**
 
@@ -1241,6 +1368,7 @@ Stanley §§7.19 and 7.21; Grinberg–Reiner §5.2.)
   indices 1 and 2: `(q + q²) [3]_q = q · [3]_q!`.
 - `λ = (2,2)`: the tableaux `0 1 / 2 3` and `0 2 / 1 3` have major indices 2 and `1 + 3 = 4`,
   and `(q² + q⁴) [3]_q [2]_q [2]_q = q² [4]_q!`.
+- The skew shape `(2,1)/(1)`: the two tableaux of §2.6 give `F_((1,1)) + F_((2)) = ι(h_1²)`.
 - The column `(1,1)` has one standard tableau, with the entry 1 below the entry 0, so one
   descent, and `ι(e_2) = F_((1,1))`. Counting a descent when `i + 1` lies in a higher row would
   give `F_((2)) = ι(h_2)`.
@@ -1305,9 +1433,12 @@ Prove that `QSymⁿ` is free of rank `2^(n−1)` for `n ≥ 1` and of rank 1 for
 element of QSym lies in `ι(Λ)` exactly when its coordinates in the basis `M_α` agree on any two
 compositions with the same multiset of parts. Prove that for f in `Λⁿ`,
 `ι(f) = Σ_α ⟨f, r_α⟩ F_α`, the sum over the compositions α of n, with `r_α` the ribbon Schur
-function of §2.3. (Stanley, §7.19 and Proposition 7.19.2, Corollary 7.23.6.)
+function of §2.3. (Grinberg–Reiner, §5.1, Corollary 5.4.3 and Theorem 5.4.10; Luoto–Mykytiuk–van
+Willigenburg, Chapter 3; Stanley, §7.19 and Proposition 7.19.2, Corollary 7.23.6.)
 
-*Source:* EC2 Prop 7.19.2, Cor 7.23.6; Axiom
+*Source:* Grinberg–Reiner, Definition 5.1.1 and the basis `M_α` after it for the rank, and the
+adjunction of Corollary 5.4.3 with Theorem 5.4.10(b) for the ribbon coordinates; EC2 Prop 7.19.2,
+Cor 7.23.6; Axiom
 `EnumerativeCombinatorics/SymmetricFunction/QuasiSymmetric/{Symmetric,BorderStripSchur}.lean`.
 
 *Needs:* §§2.3, 5.1, 5.4.
@@ -1325,7 +1456,8 @@ function of §2.3. (Stanley, §7.19 and Proposition 7.19.2, Corollary 7.23.6.)
 
 ### Dependencies
 
-Layers 1–3; SchurWeyl §§7.1, 7.5 and 7.7; Mathlib's compositions and Hopf algebra classes.
+Layers 1–3; SchurWeyl §§7.1, 7.5 and 7.7; LabelledPosetsAndRankSelection §§1.1–1.2; Mathlib's
+compositions and Hopf algebra classes.
 
 ## Layer 6: wreath products and plethysm
 
@@ -1345,9 +1477,11 @@ through i and g the cycle product of w at i; that the cycle products at two poin
 of v are conjugate; and, for finite ι and κ, the cycle type of the block permutation: its
 cycle-type partition (`Equiv.Perm.partition`) is the sum, over the cycles c of v, of the parts
 `ℓ(c) · a`, a running over the parts of the cycle-type partition of the cycle product at any
-point of c, fixed points included. (Stanley, Chapter 7, Appendix 2.)
+point of c, fixed points included. (Macdonald, Chapter I, Appendix B; James–Kerber, Chapter 4;
+Stanley, Chapter 7, Appendix 2.)
 
-*Source:* EC2 p. 449; Axiom
+*Source:* James–Kerber, §§4.1–4.2; Macdonald I, Appendix B
+<!-- UNVERIFIED: sections of James–Kerber and Macdonald -->; EC2 p. 449; Axiom
 `EnumerativeCombinatorics/SymmetricGroupCharacter/{WreathNormalizer,WreathCycles}.lean`.
 
 *Needs:* Tau Ceti `TauCeti.WreathProduct`, `TauCeti.PermutationWreathProduct.mul_left`,
@@ -1386,13 +1520,15 @@ cycle product at any point of c.
 
 Prove the sum over the base group: for D finite, v in `Equiv.Perm ι` and functions `F_c` from D to
 a commutative semiring indexed by the cycles of v,
-`Σ_(f : ι → D) ∏_c F_c(g_c(f, v)) = |D|^(|ι| − #cycles(v)) · ∏_c Σ_(g ∈ D) F_c(g)`. (Stanley,
-Chapter 7, Appendix 2.)
+`Σ_(f : ι → D) ∏_c F_c(g_c(f, v)) = |D|^(|ι| − #cycles(v)) · ∏_c Σ_(g ∈ D) F_c(g)`. (Macdonald,
+Chapter I, Appendix B; James–Kerber, Chapter 4; Stanley, Chapter 7, Appendix 2.)
 
 The character formula is `Representation.trace_wreathTensor`, whose ordered product along a cycle
 is the cycle product at its representative, multiplied by `Representation.char_tensor`.
 
-*Source:* EC2 p. 449; Axiom `EnumerativeCombinatorics/SymmetricGroupCharacter/WreathCycles.lean`.
+*Source:* James–Kerber, §4.3, for the character of `σ ≀ τ`; Macdonald I, Appendix B
+<!-- UNVERIFIED: sections of James–Kerber and Macdonald -->; EC2 p. 449; Axiom
+`EnumerativeCombinatorics/SymmetricGroupCharacter/WreathCycles.lean`.
 
 *Needs:* §6.1; Tau Ceti `Representation.wreathTensor`, `Rep.wreathTensorFunctor`,
 `Representation.trace_wreathTensor`; Mathlib `Representation.tprod`,
@@ -1428,9 +1564,11 @@ of `Ind_(W_(k,m)) χ_(σ ≀ τ)` is the image over ℂ of the plethysm `F[G]` o
 One route: the formula above, the cycle types of §6.1 and `p_ν[g] = ∏_i ψ_(ν_i)(g)` (§4.3) give
 `(k!^m m!)⁻¹ Σ_(f,v) χ_τ(v) ∏_c χ_σ(g_c) ψ_(ℓ(c))(p_(cyc(g_c)))`; the base-group sum of §6.2 turns
 the sum over f into `k!^m ∏_c ψ_(ℓ(c))(ch χ_σ)`, and the cycle-type formula for `ch χ_τ` finishes.
-(Stanley, Theorem A2.8.)
+(Macdonald, Chapter I, §8 and Appendix A; James–Kerber, Chapter 5; Stanley, Theorem A2.8.)
 
-*Source:* EC2 Thm A2.8; Axiom
+*Source:* Macdonald I, Appendix A; James–Kerber, §5.4
+<!-- UNVERIFIED: sections of James–Kerber and Macdonald -->; EC2 Thm A2.8 (2nd ed. Thm A2.2.3, p. 724)
+<!-- UNVERIFIED: that the second edition's A2.2.3 is this theorem -->; Axiom
 `EnumerativeCombinatorics/SymmetricGroupCharacter/{InducedCharacteristic,WreathInduction}.lean`.
 
 *Needs:* §§4.1, 4.3, 6.1–6.2; SchurWeyl §7.6 for the stable Frobenius characteristic and its
@@ -1462,7 +1600,7 @@ existence and uniqueness of plethysm is `existsUnique_isPlethysm`).
 
 Prove that if f and g in Λ over ℤ have nonnegative coordinates in the Schur basis, then so has
 `f[g]`; in particular `s_λ[s_μ]` is a nonnegative integer combination of Schur functions for all
-diagrams λ and μ. (Stanley, Theorem A2.7.)
+diagrams λ and μ. (Macdonald I.8 and Chapter I, Appendix A; Stanley, Theorem A2.7.)
 
 The route is through §6.3. By §4.3 and the Littlewood–Richardson rule it suffices to treat
 `f = s_λ`. Writing g as a sum of Schur functions and expanding
@@ -1474,7 +1612,9 @@ reduces to `g = s_μ`. For `μ = ∅`, `s_λ[1]` is 1 when λ has at most one ro
 (`TauCeti.frobenius_reciprocity_classFunction`) pairings of two characters of `W_(k,m)`, and these
 are dimensions of spaces of intertwining maps (`FDRep.scalar_product_char_eq_finrank_equivariant`).
 
-*Source:* EC2 Thm A2.7; Axiom `EnumerativeCombinatorics/SymmetricFunction/Plethysm/SchurPositivity.lean`.
+*Source:* Macdonald I.8, with the positivity proved in Appendix A to Chapter I <!-- UNVERIFIED:
+placement in Macdonald -->; EC2 Thm A2.7; Axiom
+`EnumerativeCombinatorics/SymmetricFunction/Plethysm/SchurPositivity.lean`.
 
 *Needs:* §§2.2, 4.3–4.4, 6.3; SchurWeyl §7.2 for the Littlewood–Richardson rule with natural
 coefficients and §7.6 for `ch(χ^λ) = s_λ`; Tau Ceti
@@ -1530,24 +1670,25 @@ bases, the forgotten basis, the transition matrices with the Gale–Ryser theore
 the self-duality of the Hopf structure, the adjoint operators, Bernstein operators and the
 straightening rule, skew Schur functions in Λ with the coproduct formula and the adjoint Pieri and
 Murnaghan–Nakayama rules, the skew Jacobi–Trudi identities, Frobenius coordinates and Giambelli's
-formula, ribbon Schur functions and the skew Cauchy identity (Layer 2); specializations and their
-convolution, the principal specializations with the hook-content formula in q, the exponential
-specialization and MacMahon's box formula in q (Layer 3); the Adams operations and their adjoints,
-the line-monomial structure over a special λ-ring, the special λ-ring structure on Λ and its
-universal property, plethysm with its description by monomials and its standard substitutions, the
-plethystic exponential `Ω[·]` on the completion with Littlewood's identities, the internal
-coproduct and product, Kronecker coefficients, the cycle index and Pólya's theorem (Layer 4);
-quasisymmetric functions with their two bases and Hopf structure, P-partitions, Gessel's expansion
-and the major-index formula, noncommutative symmetric functions, their duality with QSym and the
-universal property of QSym (Layer 5); the block embedding of `Sₖ ≀ Sₘ` with the normalizer of a
-Young subgroup and the cycle types of block permutations, the representation `σ ≀ τ` with its
-character, the Frobenius characteristic of a wreath-induced character and the Schur positivity of
-plethysm (Layer 6). It also owns the Cauchy kernels in two infinite alphabets and the
-finite-variable involution `ω_d` with the multiplicative bases of `Λ_d` (§§1.6–1.7), the expansions
-of `s_ν h_μ` and `s_ν e_μ` (§2.5), the values `m_μ(1ⁿ)`, the content polynomial, Aitken's formula,
-the exponential specialization on `Λ̂` and the q-exponential specialization (§3.6), the cycle
-index of an action on a finite set (§4.8), and the rank of `QSymⁿ`, the image of ι and the ribbon
-coordinates (§5.6).
+formula, ribbon Schur functions, the skew Cauchy identity and the descents of standard skew
+tableaux (Layer 2); specializations and their convolution, the principal specializations with the
+hook-content formula in q, the exponential specialization and MacMahon's box formula in q on finite
+arrays (Layer 3); the Adams operations and their adjoints, the line-monomial structure over a
+special λ-ring, the special λ-ring structure on Λ and its universal property, plethysm with its
+description by monomials and its standard substitutions, the plethystic exponential `Ω[·]` on the
+completion with Littlewood's identities, the internal coproduct and product, Kronecker
+coefficients, the cycle index and Pólya's theorem (Layer 4); quasisymmetric functions with their
+two bases and Hopf structure, the quasisymmetric generating function of a labelled poset with its
+fundamental expansion, Gessel's expansion and the major-index formula, noncommutative symmetric
+functions, their duality with QSym and the universal property of QSym (Layer 5); the block
+embedding of `Sₖ ≀ Sₘ` with the normalizer of a Young subgroup and the cycle types of block
+permutations, the representation `σ ≀ τ` with its character, the Frobenius characteristic of a
+wreath-induced character and the Schur positivity of plethysm (Layer 6). It also owns the Cauchy
+kernels in two infinite alphabets and the finite-variable involution `ω_d` with the multiplicative
+bases of `Λ_d` (§§1.6–1.7), the expansions of `s_ν h_μ` and `s_ν e_μ` (§2.5), the values `m_μ(1ⁿ)`,
+the content polynomial, Aitken's formula, the exponential specialization on `Λ̂` and the
+q-exponential specialization (§3.6), the cycle index of an action on a finite set (§4.8), and the
+rank of `QSymⁿ`, the image of ι and the ribbon coordinates (§5.6).
 
 Left to named roadmaps: the ring Λ, its Schur basis, the generators `e_r`, `h_r`, `p_r` with their
 free generation, the Hall form with the power-sum norms, ω, the Hopf structure, both Jacobi–Trudi
@@ -1562,9 +1703,12 @@ SmoothRepresentationsOfLocalGroups §SR.4.3. FiniteReductiveGroups §5.5 states 
 `s_μ(1, t, t², …) = t^(n(μ)) ∏ (1 − t^h)⁻¹` in `ℤ⟦t⟧` as part of Green's degree formula; §3.3
 constructs the stable principal specialization over every commutative ring and its values on the
 `e_r`, `h_r`, `p_r` and `s_λ`. Lozenge tilings belong to
-DimerModelsAndLozengeTilings. Plane partitions, their solid diagrams and box model, their
+DimerModelsAndLozengeTilings. Plane partitions as finitely supported arrays, their solid diagrams and
 generating functions, reverse plane partitions and the Hillman–Grassl correspondence belong to
-PlanePartitions; §3.5 proves MacMahon's box formula on that carrier, through tableaux. The plethystic
+PlanePartitions, which also carries the box formula of §3.5 from antitone maps
+`Fin a × Fin b → Fin (c + 1)` to its arrays. Labelled posets, linear extensions, `(P, γ)`-partitions,
+their decomposition by linear extensions and their generating functions in variables indexed by the
+elements of P belong to LabelledPosetsAndRankSelection. The plethystic
 calculus on power series in a deformation variable belongs to HabiroNahmSeries §5.1 and
 HabiroCyclotomicCompletions §1.1; §4.5 is the plethystic exponential on the completion of Λ.
 MotivicStructuresInModuliOfCurves asks RepresentationTheory/SchurWeyl for a completed ring of
@@ -1574,7 +1718,8 @@ completion `Λ̂` over a special λ-ring of coefficients, with no Laurent variab
 Outside this roadmap: Hall–Littlewood, Jack and Macdonald symmetric functions; LLT polynomials;
 Schur P- and Q-functions and shifted tableaux; Schubert and Grothendieck polynomials; polynomial
 functors, of which ClassicalGroups §4.4 treats the composites of rational representations of
-general linear groups; the classification of the irreducible representations of wreath products;
+general linear groups; the classification of the irreducible characters of wreath products `G ≀ Sₙ`,
+which belongs to PSHAlgebras §3.3;
 the ring structure of the big Witt vectors on the group of §3.1; power sums of the first and
 second kind in NSym.
 
@@ -1584,6 +1729,7 @@ second kind in NSym.
 
 - **Symmetric polynomials.** `MvPolynomial.IsSymmetric`, `esymm`, `hsymm`, `psum`, `msymm`,
   `esymmPart`, `hsymmPart`, `psumPart` (`RingTheory/MvPolynomial/Symmetric/Defs.lean`);
+  `MvPolynomial.psum_eq_mul_esymm_sub_sum` (`Symmetric/NewtonIdentities.lean`);
   `MvPolynomial.expand` (`Algebra/MvPolynomial/Expand.lean`); `MvPolynomial.aeval`.
 - **Power series.** `MvPowerSeries`, `PowerSeries`, `PowerSeries.derivative`.
 - **Partitions, diagrams and compositions.** `Nat.Partition`, `YoungDiagram`,
@@ -1625,7 +1771,10 @@ recommendation, and the power series of §§1.1 and 1.4 are images of it, not a 
   `TauCeti.mk_sum_aeval_schurPoly_mul_aeval_schurPoly`,
   `TauCeti.aeval_hsymm_prod_eq_sum_finsuppAntidiag` (`Symmetric/Complete/Basic.lean`),
   `TauCeti.hsymm_mul_schurPoly`,
-  `TauCeti.esymm_mul_schurPoly`, `TauCeti.psum_mul_schurPoly`,
+  `TauCeti.esymm_mul_schurPoly`, `TauCeti.psum_mul_schurPoly`, `TauCeti.skewSchurPoly`
+  (`Schur/Skew.lean`), `TauCeti.sum_range_hsymm_mul_neg_one_pow_mul_esymm`
+  (`Symmetric/Complete/Elementary.lean`), `TauCeti.adjoin_psum_Icc_eq_symmetricSubalgebra`
+  (`Symmetric/PowerSum/Basis.lean`),
   `TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`.
 - **Tableaux** (`Combinatorics/Young/` and its subdirectories `StandardTableau/`, `HookLength/`,
   `LittlewoodRichardson/`; dominance in `Combinatorics/Enumerative/Partition/Dominance.lean`):
@@ -1636,6 +1785,13 @@ recommendation, and the power series of §§1.1 and 1.4 are images of it, not a 
   `TauCeti.StandardYoungTableau`, `TauCeti.standardCount`, `YoungDiagram.hookLength`,
   `YoungDiagram.armLength`, `YoungDiagram.legLength`, `YoungDiagram.IsRimHook`,
   `YoungDiagram.rimHookHeight`, `Nat.Partition.Dominates`.
+- **Standard skew tableaux and rectangles**: `TauCeti.SkewStandardYoungTableau` with its `transpose` and
+  `botEquiv` (`Combinatorics/Young/StandardTableau/Skew.lean`); `YoungDiagram.rect`
+  (`Combinatorics/Young/Rect/Basic.lean`).
+- **Quasisymmetric polynomials** (`RingTheory/MvPolynomial/Quasisymmetric/`):
+  `MvPolynomial.IsQuasisymmetric`, `MvPolynomial.IsSymmetric.isQuasisymmetric`,
+  `MvPolynomial.IsQuasisymmetric.aeval_snoc_zero`, `TauCeti.quasisymmetricSubalgebra`,
+  `TauCeti.monomialQuasisymmetric`.
 - **Characters** (`RepresentationTheory/Symmetric/`): `TauCeti.zPart`, the Young subgroups of
   `YoungSubgroup.lean`, `TauCeti.psumPart_eq_sum_card_fixedPoints_smul_msymm`
   (`PermutationModule/PowerSum.lean`).
@@ -1702,38 +1858,64 @@ their product and inverse-limit structures and the identity principle on line el
 Adams operations with their multiplicativity,
 `ψⁿ ψᵐ = ψ^(nm)` and `ψⁿ(l) = lⁿ` on a line element.
 
-### From TauCetiRoadmap.PlanePartitions
+### From TauCetiRoadmap.LabelledPosetsAndRankSelection
 
-Section 1.1 supplies the plane partition carrier `PlanePartition` (antitone finitely supported
-`ℕ × ℕ →₀ ℕ`) with its size, rows, columns and largest part. Section 1.3 supplies `IsInBox a b c`,
-the `Fintype` instance on the plane partitions in a box and the equivalence `boxEquiv` with the
-antitone maps `Fin a × Fin b → Fin (c + 1)`, preserving the sum of the entries.
-
-### From TauCetiRoadmap.SymmetricPolynomialsAndBinaryForms
-
-Section 1.1 supplies the presentation of the symmetric polynomials in d variables by
-`h_1, …, h_d` over every commutative ring, and §1.2 the presentation by `p_1, …, p_d` when `d!` is
-a unit; §1.7 reads off the bases `h_μ` and `p_μ` indexed by the partitions with parts at most d.
+Section 1.1 supplies labelled posets, the finite type `LinExt P` of linear extensions as bijections
+`w : Fin n ≃ P` with `w(i) < w(j)` only if `i < j`, the order-preserving `(P, γ)`-partitions for an
+injective labelling γ, and the dependence of their set on the descents of γ along covering pairs.
+Section 1.2 supplies the `(w, γ)`-partitions and the statement that every `(P, γ)`-partition is a
+`(w, γ)`-partition for exactly one w.
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartIV
 
 Section 3.2 supplies the Gaussian polynomial in `ℕ[t]` and the Gaussian binomial coefficient at
 an element of a commutative semiring, with the two Pascal recurrences and the product formula.
 
+## Provenance
+
+The main text of Stanley's *Enumerative Combinatorics* is formalized in Lean 4 over Mathlib by Axiom
+Math, https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1 (Apache-2.0); blueprint at
+https://enumerativecombinatorics.axiommath.ai/blueprint.html. The *Source:* lines point at its files
+as places where a proof can be read. Its definitions are not prescriptive, and several differ from
+this roadmap's conventions: its symmetric functions are power series in countably many variables, and
+its tableau entries and labellings are numbered differently.
+
 ## References
 
+EC2 is Stanley's second volume. Its theorem, equation and page numbers are those of the first edition
+of 1999, with a locator in the second edition of 2023 added where it is marked `2nd ed.`.
+
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press,
-  1995. Chapter I, §§2–8 and Appendix A.
-- R. P. Stanley, *Enumerative Combinatorics*, vol. 2, Cambridge University Press, 1999.
-  Chapter 7 with its Appendix 2. Vol. 1, 2nd ed., 2012, §3.15.
+  1995. Chapter I, §§2–8 and Appendices A and B.
+- R. P. Stanley, *Enumerative Combinatorics*, vol. 2, Cambridge University Press, 1999; 2nd ed.,
+  2023. Chapter 7 with its Appendix 2.
+- B. E. Sagan, *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric
+  Functions*, 2nd ed., Graduate Texts in Mathematics 203, Springer, 2001. Chapters 3 and 4.
+- W. Fulton, *Young Tableaux*, London Mathematical Society Student Texts 35, Cambridge University
+  Press, 1997. Chapters 2, 4 and 6.
+- J. P. S. Kung, G.-C. Rota, C. H. Yan, *Combinatorics: The Rota Way*, Cambridge University Press,
+  2009.
+- L. Comtet, *Advanced Combinatorics*, Reidel, 1974.
+- D. M. Bressoud, *Proofs and Confirmations: The Story of the Alternating Sign Matrix Conjecture*,
+  Cambridge University Press, 1999.
+- A. C. Aitken, *The monomial expansion of determinantal symmetric functions*, Proc. Roy. Soc.
+  Edinburgh Sect. A 61 (1943), 300–310.
+- R. M. Adin, Y. Roichman, *Standard Young tableaux*, in M. Bóna (ed.), *Handbook of Enumerative
+  Combinatorics*, CRC Press, 2015, Chapter 14.
+- G. Pólya, *Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen*,
+  Acta Math. 68 (1937), 145–254.
+- F. Bergeron, G. Labelle, P. Leroux, *Combinatorial Species and Tree-like Structures*, Encyclopedia
+  of Mathematics and its Applications 67, Cambridge University Press, 1998.
+- G. James, A. Kerber, *The Representation Theory of the Symmetric Group*, Encyclopedia of
+  Mathematics and its Applications 16, Addison–Wesley, 1981. Chapters 4 and 5.
 - I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
   Contemp. Math. 34 (1984), 289–301.
 - I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh, J.-Y. Thibon, *Noncommutative
   symmetric functions*, Adv. Math. 112 (1995), 218–348.
 - M. Aguiar, N. Bergeron, F. Sottile, *Combinatorial Hopf algebras and generalized
   Dehn–Sommerville relations*, Compos. Math. 142 (2006), 1–30.
-- D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7. Chapters 2, 5 and
-  7; result numbers are those of this version.
+- D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356v7. Chapters 2 and 5,
+  §6.6 and Chapter 7; result numbers are those of this version.
 - C. Malvenuto, C. Reutenauer, *Duality between quasi-symmetric functions and the Solomon
   descent algebra*, J. Algebra 177 (1995), 967–982.
 - K. Luoto, S. Mykytiuk, S. van Willigenburg, *An Introduction to Quasisymmetric Schur
@@ -1744,8 +1926,3 @@ an element of a commutative semiring, with the two Pascal recurrences and the pr
   J. Algebraic Combin. 33 (2011), 163–198.
 - D. Knutson, *λ-Rings and the Representation Theory of the Symmetric Group*, Lecture Notes in
   Mathematics 308, Springer, 1973.
-- R. Stanley's *Enumerative Combinatorics* formalized in Lean 4 by Axiom Math,
-  https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1 (Apache-2.0); blueprint at
-  https://enumerativecombinatorics.axiommath.ai/blueprint.html. The *Source:* lines of §§1.6–1.7,
-  2.5, 3.6, 4.8, 5.6 and Layer 6 point at its files as places where a proof can be read; its
-  definitions are not prescriptive, and several differ from this roadmap's conventions.

@@ -1,6 +1,4 @@
 import Mathlib
-import TauCeti.Combinatorics.Digraph.Arborescence
-import TauCeti.Combinatorics.SimpleGraph.RootedForest
 import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 
 /-!
@@ -10,33 +8,36 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: the explicit interval
-decomposition of the partition lattice on `Finpartition` and on `Setoid`, and relabelling (§1.1); intervals and
-minimal elements of finite products (§1.2); the uniqueness of the factors of a product of
-partition lattices (§1.3); multiplicative sequences of incidence functions with their
-composition law, units and inverses (§2.1); the composition monoid `FormalSubstitution` and its
-units (§2.2); Theorem 5.1.11 as a monoid anti-isomorphism, with the values at `ζ` and `μ` (§2.3);
-rooted forests by parent functions with their bridges to Tau Ceti's arborescences and rooted
-forests and the count of all rooted forests (§3.1); the degree polynomial, the count by degree
-sequence and by type (§3.2); the exponential generating functions of rooted forests (§3.3);
-exponential structures with their denominators and types (§4.1); Lemma 5.5.3, Theorem 5.5.4 and
-Corollary 5.5.5 (§4.2); r-partitions (§4.3); components of line-sum matrices and their 2-partition
-(§5.1); Proposition 5.5.8 and Corollary 5.5.9 (§5.2); line sum two with Proposition 5.5.10 and
-Corollary 5.5.11 (§5.3).
+decomposition of the partition lattice on `Finpartition` and on `Setoid`, and relabelling (§1.1);
+intervals, minimal elements and maximal chains of finite products (§1.2); the uniqueness of the
+factors of a product of partition lattices (§1.3); multiplicative sequences of incidence functions
+with their composition law, units and inverses (§2.1); the composition monoid
+`FormalSubstitution` and its units (§2.2); the convolution theorem as a monoid anti-isomorphism,
+with its coefficient form through partial Bell polynomials and the values at `δ`, `ζ` and `μ`
+(§2.3); lower-interval sums, their product rule and their identification with Bell matrices
+(§2.4); exponential structures with their denominators and types (§3.1); the count by type and
+the compositional formula (§3.2); r-partitions (§3.3); components of line-sum matrices and their
+2-partition (§4.1); the exponential formula for line-sum matrices (§4.2); line sum two (§4.3).
 
-Local copies, to be replaced by the supplier's declaration when it exists: `egf` is a verbatim
-copy of the definition of ExponentialFormulaAndLabelledStructures §1.1, and `magicCount` of
-QuasipolynomialsAndEhrhartTheory §8.1; `lineSumMatrices` is the finite set of magic squares that
-`magicCount` counts (`card_lineSumMatrices`). The lattice structure of
-`Finpartition` (GradedPosetsAndGeometricLattices §1.2) is not at the pins; no statement below needs
-more than the partial order, which Mathlib has. The locally finite order on the partition lattices
-is the one of a finite partial order, `Fintype.toLocallyFiniteOrder`.
+The monoid laws of `FormalSubstitution`, the closure of `multiplicativeSubmonoid` and
+`isMultiplicativeWith_zeta` (a sanity check of `IsMultiplicativeWith`) carry real proofs.
 
-Not statable at the pins, and therefore not stated: the count of set partitions by block type
-(BellPolynomialsAndRiordanArrays §4.2, cited by §4.2); the upper and lower intervals
-`Finpartition.orderIsoIci`, `Finpartition.orderIsoIic` of GradedPosetsAndGeometricLattices §1.2,
-which §1.1 builds on and this roadmap does not restate; the identification of the Setoid form of
-§1.1 with the `Finpartition` form along the isomorphism of GradedPosetsAndGeometricLattices §1.2,
-which is not at the pins.
+Local copies, to be replaced by the supplier's declaration: `egf` is a verbatim copy of the
+definition of ExponentialFormulaAndLabelledStructures §1.1; `partialBell` of
+`MvPolynomial.partialBell` of BellPolynomialsAndRiordanArrays §4.1 and `expRiordanArray` of its
+§6.1; `magicCount` of the count of magic squares of LatticePointEnumeration §6.1;
+`lineSumMatrices` is the finite set of magic squares that `magicCount` counts
+(`card_lineSumMatrices`). The lattice structure of `Finpartition`
+(GradedPosetsAndGeometricLattices §1.2) is not at the pins; no statement below needs more than the
+partial order, which Mathlib has. The locally finite order on the partition lattices is the one of
+a finite partial order, `Fintype.toLocallyFiniteOrder`.
+
+Owned by other roadmaps and not restated here: the count of set partitions by block type
+(BellPolynomialsAndRiordanArrays §4.2, used in §3.2); the upper and lower intervals
+`Finpartition.orderIsoIci`, `Finpartition.orderIsoIic` (GradedPosetsAndGeometricLattices §1.2,
+on which §1.1 builds). Not statable at the pins, and therefore not stated: the compatibility of the
+`Setoid` form of §1.1 with the `Finpartition` form, which needs the isomorphism
+`Finpartition.orderIsoSetoid` of GradedPosetsAndGeometricLattices §1.2.
 -/
 
 noncomputable section
@@ -45,7 +46,7 @@ open Finset PowerSeries
 
 namespace TauCetiRoadmap.ExponentialStructuresAndPartitionLattice
 
-/-! ## Conventions -/
+/-! ## Conventions and local copies -/
 
 /-- The partition lattice `Π_n`: the set partitions of `Fin n`, ordered by refinement. -/
 abbrev PartitionLattice (n : ℕ) : Type := Finpartition (univ : Finset (Fin n))
@@ -62,6 +63,17 @@ noncomputable instance (n : ℕ) : LocallyFiniteOrder (PartitionLattice n) :=
 /-- Verbatim local copy of `egf` of ExponentialFormulaAndLabelledStructures §1.1. -/
 noncomputable def egf {R : Type*} [CommRing R] [Algebra ℚ R] (a : ℕ → R) : PowerSeries R :=
   PowerSeries.mk fun n => algebraMap ℚ R (1 / (n.factorial : ℚ)) * a n
+
+/-- Verbatim local copy of `MvPolynomial.partialBell` of BellPolynomialsAndRiordanArrays §4.1:
+`B_{n,k}(x₁, x₂, …)`, the sum over the partitions of `Fin n` into `k` blocks of `∏ x_{#B}`. -/
+def partialBell (R : Type*) [CommSemiring R] (n k : ℕ) : MvPolynomial ℕ R :=
+  ∑ P ∈ (univ : Finset (Finpartition (univ : Finset (Fin n)))).filter (fun P ↦ P.parts.card = k),
+    ∏ B ∈ P.parts, MvPolynomial.X B.card
+
+/-- Verbatim local copy of `expRiordanArray` of BellPolynomialsAndRiordanArrays §6.1:
+`[g, f]_{n,k} = n!/k! [tⁿ] g fᵏ`. -/
+def expRiordanArray {A : Type*} [CommRing A] [Algebra ℚ A] (g f : A⟦X⟧) : Matrix ℕ ℕ A :=
+  fun n k ↦ algebraMap ℚ A ((n.factorial : ℚ) / k.factorial) * coeff n (g * f ^ k)
 
 /-! ## Layer 1: the partition lattice and finite products -/
 
@@ -85,19 +97,25 @@ theorem Finpartition.nonempty_orderIso_of_equiv {β : Type*} [DecidableEq β] [F
   sorry
 
 /-- **The interval decomposition on `Setoid`** (§1.1), the form in which
-MobiusFunctionsOfLattices §4.1 uses it. -/
+MobiusFunctionsOfLattices §4.1 proves the same decomposition on `Setoid` for its own use. -/
 theorem Setoid.nonempty_orderIso_Icc [Finite α] {σ π : Setoid α} (h : σ ≤ π) :
     Nonempty (Set.Icc σ π ≃o
       ((c : π.classes) → Setoid {x : Set α // x ∈ σ.classes ∧ x ⊆ (c : Set α)})) := by
   sorry
 
-/-- Intervals of a finite product (§1.2). -/
+/-- Intervals of a product (§1.2). -/
 theorem Pi.nonempty_orderIso_Icc {ι : Type*} {P : ι → Type*} [∀ i, PartialOrder (P i)]
     (x y : ∀ i, P i) :
     Nonempty (Set.Icc x y ≃o ∀ i, Set.Icc (x i) (y i)) := by
   sorry
 
-/-- Minimal elements of a finite product (§1.2). -/
+/-- Lower sets of a product (§1.2). -/
+theorem Pi.nonempty_orderIso_Iic {ι : Type*} {P : ι → Type*} [∀ i, PartialOrder (P i)]
+    (x : ∀ i, P i) :
+    Nonempty (Set.Iic x ≃o ∀ i, Set.Iic (x i)) := by
+  sorry
+
+/-- Minimal elements of a product (§1.2). -/
 theorem Pi.isMin_iff {ι : Type*} {P : ι → Type*} [∀ i, PartialOrder (P i)] (x : ∀ i, P i) :
     IsMin x ↔ ∀ i, IsMin (x i) := by
   sorry
@@ -107,6 +125,12 @@ numbers of minimal elements (§1.2). -/
 theorem Pi.card_isMin {ι : Type*} [Fintype ι] {P : ι → Type*} [∀ i, PartialOrder (P i)]
     [∀ i, Fintype (P i)] :
     Nat.card {x : ∀ i, P i // IsMin x} = ∏ i, Nat.card {y : P i // IsMin y} := by
+  sorry
+
+/-- Maximal chains of a product of partition lattices (§1.2): `1 + ∑ (b j − 1)` elements. -/
+theorem ncard_of_isMaxChain_pi {m : ℕ} (b : Fin m → ℕ) (hb : ∀ j, 0 < b j)
+    {c : Set ((j : Fin m) → PartitionLattice (b j))} (hc : IsMaxChain (· ≤ ·) c) :
+    c.ncard = 1 + ∑ j, (b j - 1) := by
   sorry
 
 /-- **Products of partition lattices determine their factors** (§1.3): if
@@ -143,10 +167,12 @@ def IsMultiplicativeWith (F : PartitionIncidence R) (f : ℕ → R) : Prop :=
 def IsMultiplicative (F : PartitionIncidence R) : Prop :=
   ∃ f : ℕ → R, IsMultiplicativeWith F f
 
-/-- The zeta function is multiplicative with `1` (§2.1). -/
+/-- Sanity check of `IsMultiplicativeWith` (§2.1): the zeta function is multiplicative with
+the constant `1`; both sides are `1`. -/
 theorem isMultiplicativeWith_zeta :
-    IsMultiplicativeWith (fun n => IncidenceAlgebra.zeta R : PartitionIncidence R) 1 := by
-  sorry
+    IsMultiplicativeWith (fun _ => IncidenceAlgebra.zeta R : PartitionIncidence R) 1 := by
+  intro n σ π h
+  simp [IncidenceAlgebra.zeta_apply, h]
 
 /-- The identity is multiplicative with `[n = 1]` (§2.1). -/
 theorem isMultiplicativeWith_one :
@@ -171,8 +197,8 @@ theorem existsUnique_isMultiplicativeWith (f : ℕ → R) :
 /-- The multiplicative sequences form a submonoid (§2.1). -/
 def multiplicativeSubmonoid (R : Type*) [CommRing R] : Submonoid (PartitionIncidence R) where
   carrier := {F | IsMultiplicative F}
-  mul_mem' := by sorry
-  one_mem' := by sorry
+  mul_mem' := fun ⟨_, hf⟩ ⟨_, hg⟩ => ⟨_, isMultiplicativeWith_mul hf hg⟩
+  one_mem' := ⟨_, isMultiplicativeWith_one⟩
 
 /-- A multiplicative sequence with `f` is a unit exactly when `f 1` is a unit (§2.1). -/
 theorem IsMultiplicativeWith.isUnit_iff {F : PartitionIncidence R} {f : ℕ → R}
@@ -203,20 +229,34 @@ instance : One (FormalSubstitution R) where
   one := ⟨X, constantCoeff_X⟩
 
 instance : Monoid (FormalSubstitution R) where
-  mul_assoc := by sorry
-  one_mul := by sorry
-  mul_one := by sorry
+  mul_assoc φ ψ χ := FormalSubstitution.ext
+    (subst_comp_subst_apply (HasSubst.of_constantCoeff_zero' ψ.constantCoeff_toPowerSeries)
+      (HasSubst.of_constantCoeff_zero' χ.constantCoeff_toPowerSeries) _)
+  one_mul φ := FormalSubstitution.ext
+    (subst_X (HasSubst.of_constantCoeff_zero' φ.constantCoeff_toPowerSeries))
+  mul_one φ := FormalSubstitution.ext (X_subst (f := φ.toPowerSeries))
 
 /-- The units of the composition monoid are the formal coordinates (§2.2). -/
 theorem nonempty_mulEquiv_units :
     Nonempty (TauCeti.FormalCoordinate R ≃* (FormalSubstitution R)ˣ) := by
   sorry
 
+/-- An element is a unit exactly when its linear coefficient is (§2.2). -/
+theorem isUnit_iff (φ : FormalSubstitution R) : IsUnit φ ↔ IsUnit (coeff 1 φ.toPowerSeries) := by
+  sorry
+
 end FormalSubstitution
+
+/-- **The composition law in Bell form** (§2.3): `(F G)_n(⊥, ⊤) = ∑_k g(k) B_{n,k}(f(1), f(2), …)`
+for `n ≥ 1`. -/
+theorem IsMultiplicativeWith.mul_apply_bot_top {F G : PartitionIncidence R} {f g : ℕ → R}
+    (hF : IsMultiplicativeWith F f) (hG : IsMultiplicativeWith G g) {n : ℕ} (hn : 1 ≤ n) :
+    (F * G) n ⊥ ⊤ = ∑ k ∈ range (n + 1), g k * MvPolynomial.eval f (partialBell R n k) := by
+  sorry
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- The map `φ` of Theorem 5.1.11 (§2.3). -/
+/-- The exponential series `E_F = ∑_{n ≥ 1} F_n(⊥, ⊤) xⁿ/n!`, starting at size one (§2.3). -/
 def multiplicativeEGF (F : PartitionIncidence K) : K⟦X⟧ :=
   egf fun n => if n = 0 then 0 else F n ⊥ ⊤
 
@@ -226,7 +266,8 @@ theorem bijOn_multiplicativeEGF :
       {P | constantCoeff P = 0} := by
   sorry
 
-/-- **Theorem 5.1.11, second part** (§2.3): `φ(F G) = φ(G)(φ(F))`. -/
+/-- **Theorem 5.1.11, second part** (§2.3): `E_{FG} = E_G(E_F)`; the order is reversed. No unit
+hypothesis: it holds when `f(1) = 0`. -/
 theorem multiplicativeEGF_mul {F G : PartitionIncidence K} (hF : IsMultiplicative F)
     (hG : IsMultiplicative G) :
     multiplicativeEGF (F * G) = (multiplicativeEGF G).subst (multiplicativeEGF F) := by
@@ -238,144 +279,51 @@ theorem exists_mulEquiv_multiplicativeEGF :
       ∀ F, (e F).unop.toPowerSeries = multiplicativeEGF (F : PartitionIncidence K) := by
   sorry
 
-/-- `φ(ζ) = eˣ − 1` (§2.3). -/
+/-- `E_δ = x` (§2.3). -/
+theorem multiplicativeEGF_one : multiplicativeEGF (1 : PartitionIncidence K) = X := by
+  sorry
+
+/-- `E_ζ = eˣ − 1` (§2.3). -/
 theorem multiplicativeEGF_zeta :
-    multiplicativeEGF (fun n => IncidenceAlgebra.zeta K : PartitionIncidence K) =
+    multiplicativeEGF (fun _ => IncidenceAlgebra.zeta K : PartitionIncidence K) =
       exp K - 1 := by
   sorry
 
-/-- `φ(μ) = log(1 + x)` (§2.3). -/
+/-- `E_μ = log(1 + x)` (§2.3). -/
 theorem multiplicativeEGF_mu :
-    multiplicativeEGF (fun n => IncidenceAlgebra.mu K : PartitionIncidence K) = log K := by
+    multiplicativeEGF (fun _ => IncidenceAlgebra.mu K : PartitionIncidence K) = log K := by
+  sorry
+
+/-- The lower-interval sum at `k` blocks: `L(F)_{n,k} = ∑_{π ∈ Π_n, #π = k} F_n(⊥, π)` (§2.4). -/
+def lowerIntervalSum (F : PartitionIncidence R) (n k : ℕ) : R :=
+  ∑ π ∈ (univ : Finset (PartitionLattice n)).filter (fun π => π.parts.card = k), F n ⊥ π
+
+/-- Lower-interval sums of a multiplicative sequence are partial Bell polynomials (§2.4). -/
+theorem IsMultiplicativeWith.lowerIntervalSum_eq {F : PartitionIncidence R} {f : ℕ → R}
+    (hF : IsMultiplicativeWith F f) (n k : ℕ) :
+    lowerIntervalSum F n k = MvPolynomial.eval f (partialBell R n k) := by
+  sorry
+
+/-- **The product rule** (§2.4): `L(F G) = L(F) L(G)` when `G` is multiplicative, in the same
+order as the incidence product. -/
+theorem lowerIntervalSum_mul {F G : PartitionIncidence R} (hG : IsMultiplicative G) (n k : ℕ) :
+    lowerIntervalSum (F * G) n k =
+      ∑ j ∈ range (n + 1), lowerIntervalSum F n j * lowerIntervalSum G j k := by
+  sorry
+
+/-- **Lower-interval sums are Bell matrix entries** (§2.4): `L(F)_{n,k} = [1, E_F]_{n,k}`. -/
+theorem IsMultiplicative.lowerIntervalSum_eq_expRiordanArray {F : PartitionIncidence K}
+    (hF : IsMultiplicative F) (n k : ℕ) :
+    lowerIntervalSum F n k = expRiordanArray 1 (multiplicativeEGF F) n k := by
   sorry
 
 end Layer2
 
-/-! ## Layer 3: labelled rooted forests -/
+/-! ## Layer 3: exponential structures -/
 
 section Layer3
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
-
-/-- A **rooted forest** on `V` (§3.1): a parent function `p : V → Option V` whose extension
-`Option.bind · p` is an arborescence of `Option V` converging to `none`. -/
-def IsRootedForest (p : V → Option V) : Prop :=
-  TauCeti.IsArborescence none fun o => o.bind p
-
-/-- The roots: the vertices without a parent (§3.1). -/
-def rootSet (p : V → Option V) : Finset V := univ.filter fun v => p v = none
-
-/-- The number of children of `v` (§3.1). -/
-def numChildren (p : V → Option V) (v : V) : ℕ := (univ.filter fun u => p u = some v).card
-
-/-- The edges `{v, u}` with `p v = some u` (§3.1). -/
-def forestEdges (p : V → Option V) : Finset (Sym2 V) :=
-  univ.biUnion fun v => match p v with
-    | none => ∅
-    | some u => {s(v, u)}
-
-/-- The tree on `Option V` attached to a rooted forest: the edges `{some v, p v}` (§3.1). -/
-def treeEdges (p : V → Option V) : Finset (Sym2 (Option V)) :=
-  univ.image fun v => s(some v, p v)
-
-/-- Children and roots account for every vertex (§3.1). -/
-theorem IsRootedForest.sum_numChildren_add_card_rootSet {p : V → Option V}
-    (hp : IsRootedForest p) : ∑ v, numChildren p v + (rootSet p).card = Fintype.card V := by
-  sorry
-
-open Classical in
-/-- **The bridge with rooted forests as edge sets** (§3.1): `p ↦ forestEdges p` is a bijection
-from the rooted forests with root set `R` onto `(⊤ : SimpleGraph V).rootedForests R`. -/
-theorem bijOn_forestEdges (R : Finset V) :
-    Set.BijOn forestEdges {p : V → Option V | IsRootedForest p ∧ rootSet p = R}
-      ((⊤ : SimpleGraph V).rootedForests R : Set (Finset (Sym2 V))) := by
-  sorry
-
-open Classical in
-/-- **The bridge with trees on one more vertex** (§3.1). -/
-theorem bijOn_treeEdges :
-    Set.BijOn treeEdges {p : V → Option V | IsRootedForest p}
-      ((⊤ : SimpleGraph (Option V)).spanningTrees : Set (Finset (Sym2 (Option V)))) := by
-  sorry
-
-open Classical in
-/-- All rooted forests on `n` vertices: `(n + 1)^(n − 1)` (§3.1). -/
-theorem card_isRootedForest :
-    (univ.filter fun p : V → Option V => IsRootedForest p).card =
-      (Fintype.card V + 1) ^ (Fintype.card V - 1) := by
-  sorry
-
-open Classical in
-/-- **The degree polynomial** (§3.2): for a proper subset `S`,
-`∑_{roots = S} ∏ X_v^{deg v} = (∑_{s ∈ S} X_s)(∑_v X_v)^{n − #S − 1}`. -/
-theorem sum_prod_pow_numChildren_of_rootSet_eq (R : Type*) [CommRing R] {S : Finset V}
-    (hS : S ≠ univ) :
-    ∑ p ∈ univ.filter (fun p : V → Option V => IsRootedForest p ∧ rootSet p = S),
-        ∏ v, (MvPolynomial.X v : MvPolynomial V R) ^ numChildren p v =
-      (∑ s ∈ S, MvPolynomial.X s) * (∑ v, MvPolynomial.X v) ^ (Fintype.card V - S.card - 1) := by
-  sorry
-
-open Classical in
-/-- **(5.47)** (§3.2). -/
-theorem sum_prod_pow_numChildren_of_card_rootSet_eq (R : Type*) [CommRing R] {k : ℕ}
-    (hk : 1 ≤ k) (hkn : k ≤ Fintype.card V) :
-    ∑ p ∈ univ.filter (fun p : V → Option V => IsRootedForest p ∧ (rootSet p).card = k),
-        ∏ v, (MvPolynomial.X v : MvPolynomial V R) ^ numChildren p v =
-      ((Fintype.card V - 1).choose (k - 1) : MvPolynomial V R) *
-        (∑ v, MvPolynomial.X v) ^ (Fintype.card V - k) := by
-  sorry
-
-open Classical in
-/-- **Theorem 5.3.4** (§3.2): rooted forests with prescribed numbers of children. -/
-theorem card_numChildren_eq {k : ℕ} (hk : 1 ≤ k) (δ : V → ℕ)
-    (hδ : ∑ v, δ v + k = Fintype.card V) :
-    (univ.filter fun p : V → Option V =>
-        IsRootedForest p ∧ (rootSet p).card = k ∧ ∀ v, numChildren p v = δ v).card =
-      (Fintype.card V - 1).choose (k - 1) * Nat.multinomial univ δ := by
-  sorry
-
-open Classical in
-/-- **Corollary 5.3.5** (§3.2): rooted forests by type, the multiset of the numbers of children,
-with denominators cleared. -/
-theorem card_numChildren_multiset_eq_mul {k : ℕ} (hk : 1 ≤ k) (m : Multiset ℕ)
-    (hcard : Multiset.card m = Fintype.card V) (hsum : m.sum + k = Fintype.card V) :
-    (univ.filter fun p : V → Option V =>
-        IsRootedForest p ∧ univ.val.map (numChildren p) = m).card *
-        ((m.map Nat.factorial).prod * ∏ i ∈ m.toFinset, (m.count i).factorial) =
-      (Fintype.card V - 1).choose (k - 1) * (Fintype.card V - k).factorial *
-        (Fintype.card V).factorial := by
-  sorry
-
-open Classical in
-/-- The number of rooted forests on `Fin n` with `k` roots. -/
-def forestCount (k n : ℕ) : ℕ :=
-  (univ.filter fun p : Fin n → Option (Fin n) => IsRootedForest p ∧ (rootSet p).card = k).card
-
-open Classical in
-/-- The number of rooted forests on `Fin n`. -/
-def allForestCount (n : ℕ) : ℕ :=
-  (univ.filter fun p : Fin n → Option (Fin n) => IsRootedForest p).card
-
-/-- **(5.40)** (§3.3): `R^k = k! ∑ p_k(n) xⁿ/n!`, with `R` the series of rooted trees. -/
-theorem egf_forestCount_pow {K : Type*} [CommRing K] [Algebra ℚ K] (k : ℕ) :
-    (egf fun n => (forestCount 1 n : K)) ^ k =
-      (k.factorial : K⟦X⟧) * egf fun n => (forestCount k n : K) := by
-  sorry
-
-/-- **Proposition 5.3.1** (§3.3): `∑ p(n) xⁿ/n! = exp R` and `R = x exp R`. -/
-theorem egf_allForestCount {K : Type*} [CommRing K] [Algebra ℚ K] :
-    (egf fun n => (allForestCount n : K)) = (exp K).subst (egf fun n => (forestCount 1 n : K)) ∧
-      (egf fun n => (forestCount 1 n : K)) =
-        X * (exp K).subst (egf fun n => (forestCount 1 n : K)) := by
-  sorry
-
-end Layer3
-
-/-! ## Layer 4: exponential structures -/
-
-section Layer4
-
-/-- **Exponential structure** (§4.1), with the simultaneous reading of (E3): one list `b` serves
+/-- **Exponential structure** (§3.1), with the simultaneous reading of (E3): one list `b` serves
 both isomorphisms. -/
 structure IsExponentialStructure (Q : ℕ → Type*) [∀ n, PartialOrder (Q n)]
     [∀ n, Fintype (Q n)] : Prop where
@@ -390,7 +338,7 @@ structure IsExponentialStructure (Q : ℕ → Type*) [∀ n, PartialOrder (Q n)]
 
 variable {Q : ℕ → Type*} [∀ n, PartialOrder (Q n)] [∀ n, Fintype (Q n)]
 
-/-- **The separate reading of (E3) is equivalent** (§4.1): given (E0)–(E2), the lower-set half of
+/-- **The separate reading of (E3) is equivalent** (§3.1): given (E0)–(E2), the lower-set half of
 (E3) with `∑ b = n` implies the interval half with the same list. -/
 theorem isExponentialStructure_iff :
     IsExponentialStructure Q ↔
@@ -401,20 +349,20 @@ theorem isExponentialStructure_iff :
         Nonempty (Set.Iic π ≃o ((j : Fin m) → Q (b j)))) := by
   sorry
 
-/-- The partition lattices form an exponential structure (§4.1). -/
+/-- The partition lattices form an exponential structure (§3.1). -/
 theorem isExponentialStructure_partitionLattice : IsExponentialStructure PartitionLattice := by
   sorry
 
-/-- The denominator `M(n)`: the number of minimal elements of `Q_n` (§4.1). -/
+/-- The denominator `M(n)`: the number of minimal elements of `Q_n` (§3.1). -/
 def denom (Q : ℕ → Type*) [∀ n, PartialOrder (Q n)] [∀ n, Fintype (Q n)] (n : ℕ) : ℕ :=
   Nat.card {ρ : Q n // IsMin ρ}
 
-/-- Every element of a finite poset lies above a minimal element (§4.1). -/
+/-- Every element of a finite poset lies above a minimal element (§3.1). -/
 theorem exists_isMin_le {n : ℕ} (π : Q n) : ∃ ρ, ρ ≤ π ∧ IsMin ρ := by
   obtain ⟨ρ, hle, hρ⟩ := exists_minimal_le_of_wellFoundedLT (fun _ : Q n => True) π trivial
   exact ⟨ρ, hle, fun x hx => hρ.2 trivial hx⟩
 
-/-- The type `λ(π)` of an element (§4.1): the parts of the list `b` that (E3) provides for a
+/-- The type `λ(π)` of an element (§3.1): the parts of the list `b` that (E3) provides for a
 chosen minimal `ρ ≤ π`. It is defined from the data of (E3); its independence of the choices is
 `IsExponentialStructure.map_eq_type_parts`. -/
 def IsExponentialStructure.type (hQ : IsExponentialStructure Q) {n : ℕ} (π : Q n) :
@@ -430,7 +378,7 @@ def IsExponentialStructure.type (hQ : IsExponentialStructure Q) {n : ℕ} (π : 
       exact hb.1 j
     parts_sum := hb.2.1 }
 
-/-- The type does not depend on the choices (§4.1): every list `b` with positive values, sum `n`
+/-- The type does not depend on the choices (§3.1): every list `b` with positive values, sum `n`
 and `[ρ, π] ≃o ∏ Π_{b j}` for some minimal `ρ ≤ π` has the parts of `λ(π)` as its values. -/
 theorem IsExponentialStructure.map_eq_type_parts (hQ : IsExponentialStructure Q) {n : ℕ}
     {π ρ : Q n} (hρ : IsMin ρ) (hle : ρ ≤ π) {m : ℕ} (b : Fin m → ℕ) (hb : ∀ j, 0 < b j)
@@ -439,19 +387,19 @@ theorem IsExponentialStructure.map_eq_type_parts (hQ : IsExponentialStructure Q)
     univ.val.map b = (hQ.type π).parts := by
   sorry
 
-/-- `[π, ⊤] ≃o Π_{|π|}`, with `|π|` the number of parts of the type (§4.1). -/
+/-- `[π, ⊤] ≃o Π_{|π|}`, with `|π|` the number of parts of the type (§3.1). -/
 theorem IsExponentialStructure.nonempty_orderIso_Ici (hQ : IsExponentialStructure Q) {n : ℕ}
     (π : Q n) :
     Nonempty (Set.Ici π ≃o PartitionLattice (Multiset.card (hQ.type π).parts)) := by
   sorry
 
-/-- The denominator weighted series `∑ a(n) xⁿ/(n! M(n))` (§4.2). -/
+/-- The denominator weighted series `∑ a(n) xⁿ/(n! M(n))` (§3.2). -/
 def denomEGF (Q : ℕ → Type*) [∀ n, PartialOrder (Q n)] [∀ n, Fintype (Q n)]
     {K : Type*} [CommRing K] [Algebra ℚ K] (a : ℕ → K) : K⟦X⟧ :=
   PowerSeries.mk fun n =>
     algebraMap ℚ K ((n.factorial : ℚ) * denom Q n)⁻¹ * a n
 
-/-- **Lemma 5.5.3** (§4.2), with `∏ (i!)^{a_i} a_i! M(i)^{a_i}` written over the parts of `λ`. -/
+/-- **Lemma 5.5.3** (§3.2), with `∏ (i!)^{a_i} a_i! M(i)^{a_i}` written over the parts of `λ`. -/
 theorem IsExponentialStructure.card_type_eq_mul (hQ : IsExponentialStructure Q) {n : ℕ}
     (lam : n.Partition) :
     Nat.card {π : Q n // hQ.type π = lam} *
@@ -460,7 +408,7 @@ theorem IsExponentialStructure.card_type_eq_mul (hQ : IsExponentialStructure Q) 
       n.factorial * denom Q n := by
   sorry
 
-/-- **Theorem 5.5.4** (§4.2). -/
+/-- **Theorem 5.5.4** (§3.2). -/
 theorem IsExponentialStructure.denomEGF_eq_subst (hQ : IsExponentialStructure Q)
     {K : Type*} [CommRing K] [Algebra ℚ K] (f g : ℕ → K) (hf : f 0 = 0) :
     denomEGF Q (fun n => ∑ π : Q n,
@@ -468,14 +416,14 @@ theorem IsExponentialStructure.denomEGF_eq_subst (hQ : IsExponentialStructure Q)
       (egf g).subst (denomEGF Q f) := by
   sorry
 
-/-- **Corollary 5.5.5** (§4.2). -/
+/-- **Corollary 5.5.5** (§3.2). -/
 theorem IsExponentialStructure.denomEGF_eq_exp (hQ : IsExponentialStructure Q)
     {K : Type*} [CommRing K] [Algebra ℚ K] (f : ℕ → K) (hf : f 0 = 0) :
     denomEGF Q (fun n => ∑ π : Q n, ((hQ.type π).parts.map f).prod) =
       (exp K).subst (denomEGF Q f) := by
   sorry
 
-/-- The `j`-th slice of a set of pairs (§4.3). -/
+/-- The `j`-th slice of a set of pairs (§3.3). -/
 def slice {r : ℕ} {α : Type*} [DecidableEq α] (B : Finset (Fin r × α)) (j : Fin r) : Finset α :=
   (B.filter fun x => x.1 = j).image Prod.snd
 
@@ -484,7 +432,7 @@ def IsBalanced {r : ℕ} {α : Type*} [Fintype α] [DecidableEq α]
     (P : Finpartition (univ : Finset (Fin r × α))) : Prop :=
   ∀ B ∈ P.parts, ∀ i j : Fin r, (slice B i).card = (slice B j).card
 
-/-- **r-partitions** (§4.3): the balanced partitions of `Fin r × α`, ordered by refinement. -/
+/-- **r-partitions** (§3.3): the balanced partitions of `Fin r × α`, ordered by refinement. -/
 def RPartition (r : ℕ) (α : Type*) [Fintype α] [DecidableEq α] : Type _ :=
   {P : Finpartition (univ : Finset (Fin r × α)) // IsBalanced P}
 
@@ -496,49 +444,49 @@ noncomputable instance (r : ℕ) (α : Type*) [Fintype α] [DecidableEq α] :
     Fintype (RPartition r α) :=
   inferInstanceAs (Fintype {P : Finpartition (univ : Finset (Fin r × α)) // IsBalanced P})
 
-/-- **Example 5.5.2(d)** (§4.3): the r-partitions form an exponential structure. -/
+/-- **Example 5.5.2(d)** (§3.3): the r-partitions form an exponential structure. -/
 theorem isExponentialStructure_rPartition {r : ℕ} (hr : 1 ≤ r) :
     IsExponentialStructure fun n => RPartition r (Fin n) := by
   sorry
 
-/-- The denominators of r-partitions: `M(n) = n!^(r − 1)` (§4.3). -/
+/-- The denominators of r-partitions: `M(n) = n!^(r − 1)` (§3.3). -/
 theorem denom_rPartition {r : ℕ} (hr : 1 ≤ r) (n : ℕ) :
     denom (fun n => RPartition r (Fin n)) n = n.factorial ^ (r - 1) := by
   sorry
 
 /-- The type of an r-partition is the multiset of block sizes of any of its slice partitions
-(§4.3). -/
+(§3.3). -/
 theorem type_rPartition {r : ℕ} (hr : 1 ≤ r) {n : ℕ} (π : RPartition r (Fin n)) (j : Fin r) :
     ((isExponentialStructure_rPartition hr).type π).parts =
       π.1.parts.val.map fun B => (slice B j).card := by
   sorry
 
-end Layer4
+end Layer3
 
-/-! ## Layer 5: matrices with line sums `r` -/
+/-! ## Layer 4: matrices with line sums `r` -/
 
-section Layer5
+section Layer4
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- Verbatim local copy of `magicCount` of QuasipolynomialsAndEhrhartTheory §8.1: `H_n(r)`. -/
+/-- Local copy of the count `H_n(r)` of magic squares of LatticePointEnumeration §6.1. -/
 def magicCount (n r : ℕ) : ℕ :=
   Nat.card {A : Matrix (Fin n) (Fin n) ℕ // (∀ i, ∑ j, A i j = r) ∧ ∀ j, ∑ i, A i j = r}
 
-/-- The magic squares of size `n` and line sum `r` as a finite set (§5.1). -/
+/-- The magic squares of size `n` and line sum `r` as a finite set (§4.1). -/
 def lineSumMatrices (n r : ℕ) : Finset (Matrix (Fin n) (Fin n) ℕ) :=
   (Fintype.piFinset fun _ => Fintype.piFinset fun _ => range (r + 1)).filter fun A =>
     (∀ i, ∑ j, A i j = r) ∧ ∀ j, ∑ i, A i j = r
 
-/-- `lineSumMatrices n r` is the set counted by `H_n(r)` (§5.1). -/
+/-- `lineSumMatrices n r` is the set counted by `H_n(r)` (§4.1). -/
 theorem card_lineSumMatrices (n r : ℕ) : (lineSumMatrices n r).card = magicCount n r := by
   sorry
 
-/-- A component of `A` for the line sum `r` (§5.1). -/
+/-- A component of `A` for the line sum `r` (§4.1). -/
 def IsLineSumComponent (r : ℕ) (A : Matrix m m ℕ) (S T : Finset m) : Prop :=
   S.Nonempty ∧ S.card = T.card ∧ (∀ i ∈ S, ∑ j ∈ T, A i j = r) ∧ ∀ j ∈ T, ∑ i ∈ S, A i j = r
 
-/-- An irreducible component (§5.1). -/
+/-- An irreducible component (§4.1). -/
 def IsIrreducibleComponent (r : ℕ) (A : Matrix m m ℕ) (S T : Finset m) : Prop :=
   IsLineSumComponent r A S T ∧
     ∀ S' T', IsLineSumComponent r A S' T' → S' ⊆ S → T' ⊆ T → S' = S ∧ T' = T
@@ -548,7 +496,7 @@ open Classical in
 def irreducibleComponents (r : ℕ) (A : Matrix m m ℕ) : Finset (Finset m × Finset m) :=
   univ.filter fun c => IsIrreducibleComponent r A c.1 c.2
 
-/-- **The irreducible components form a 2-partition** (§5.1): the blocks
+/-- **The irreducible components form a 2-partition** (§4.1): the blocks
 `{0} × S ∪ {1} × T` are the blocks of a 2-partition of `m`. -/
 theorem exists_rPartition_irreducibleComponents {r : ℕ} (hr : 1 ≤ r) (A : Matrix m m ℕ)
     (hrow : ∀ i, ∑ j, A i j = r) (hcol : ∀ j, ∑ i, A i j = r) :
@@ -557,7 +505,7 @@ theorem exists_rPartition_irreducibleComponents {r : ℕ} (hr : 1 ≤ r) (A : Ma
   sorry
 
 open Classical in
-/-- `f_r(n)`: the number of irreducible matrices in `𝓜(n, r)` (§5.2). -/
+/-- `f_r(n)`: the number of irreducible matrices in `𝓜(n, r)` (§4.2). -/
 def irreducibleCount (r n : ℕ) : ℕ :=
   ((lineSumMatrices n r).filter fun A => IsIrreducibleComponent r A univ univ).card
 
@@ -567,7 +515,7 @@ variable {K : Type*} [CommRing K] [Algebra ℚ K]
 def sqFactorialEGF (a : ℕ → K) : K⟦X⟧ :=
   PowerSeries.mk fun n => algebraMap ℚ K ((n.factorial : ℚ) ^ 2)⁻¹ * a n
 
-/-- **Proposition 5.5.8** (§5.2), for weights `t : ℕ → K`. -/
+/-- **Proposition 5.5.8** (§4.2), for weights `t : ℕ → K`. -/
 theorem sqFactorialEGF_lineSum_eq_exp {r : ℕ} (hr : 1 ≤ r) (t : ℕ → K) :
     sqFactorialEGF (fun n => ∑ A ∈ lineSumMatrices n r,
         ∏ c ∈ irreducibleComponents r A, t c.1.card) =
@@ -575,7 +523,7 @@ theorem sqFactorialEGF_lineSum_eq_exp {r : ℕ} (hr : 1 ≤ r) (t : ℕ → K) :
   sorry
 
 open Classical in
-/-- **Corollary 5.5.9** (§5.2). -/
+/-- **Corollary 5.5.9** (§4.2). -/
 theorem sqFactorialEGF_lineSumMatrices {r : ℕ} (hr : 1 ≤ r) :
     sqFactorialEGF (fun n => ((lineSumMatrices n r).card : K)) =
         (exp K).subst (sqFactorialEGF fun n => (irreducibleCount r n : K)) ∧
@@ -583,18 +531,25 @@ theorem sqFactorialEGF_lineSumMatrices {r : ℕ} (hr : 1 ≤ r) :
         (exp K).subst (-X) * sqFactorialEGF (fun n => ((lineSumMatrices n r).card : K)) := by
   sorry
 
-/-- Every matrix with line sums `2` is a sum of two permutation matrices (§5.3). -/
+/-- Every matrix with line sums `2` is a sum of two permutation matrices (§4.3). -/
 theorem exists_eq_permMatrix_add_permMatrix {n : ℕ} {A : Matrix (Fin n) (Fin n) ℕ}
     (hA : A ∈ lineSumMatrices n 2) :
     ∃ σ τ : Equiv.Perm (Fin n), A = σ.permMatrix ℕ + τ.permMatrix ℕ := by
   sorry
 
-/-- `2 f_2(n) = n! (n − 1)!` for `n ≥ 2` (§5.3). -/
+/-- The components of `P_σ + P_τ` (§4.3): the nonempty `S` with `σ(S) = T = τ(S)`. -/
+theorem isLineSumComponent_permMatrix_add_permMatrix_iff {n : ℕ} (σ τ : Equiv.Perm (Fin n))
+    (S T : Finset (Fin n)) :
+    IsLineSumComponent 2 (σ.permMatrix ℕ + τ.permMatrix ℕ) S T ↔
+      S.Nonempty ∧ S.map σ.toEmbedding = T ∧ S.map τ.toEmbedding = T := by
+  sorry
+
+/-- `2 f_2(n) = n! (n − 1)!` for `n ≥ 2` (§4.3). -/
 theorem two_mul_irreducibleCount_two {n : ℕ} (hn : 2 ≤ n) :
     2 * irreducibleCount 2 n = n.factorial * (n - 1).factorial := by
   sorry
 
-/-- **Proposition 5.5.10** (§5.3). -/
+/-- **Proposition 5.5.10** (§4.3). -/
 theorem sqFactorialEGF_lineSum_two (t : ℕ → K) :
     sqFactorialEGF (fun n => ∑ A ∈ lineSumMatrices n 2,
         ∏ c ∈ irreducibleComponents 2 A, t c.1.card) =
@@ -603,7 +558,7 @@ theorem sqFactorialEGF_lineSum_two (t : ℕ → K) :
   sorry
 
 open Classical in
-/-- **Corollary 5.5.11** (§5.3): `∑ H(n,2) xⁿ/n!² = (1 − x)^{−1/2} e^{x/2}` and
+/-- **Corollary 5.5.11** (§4.3): `∑ H(n,2) xⁿ/n!² = (1 − x)^{−1/2} e^{x/2}` and
 `∑ H*(n,2) xⁿ/n!² = (1 − x)^{−1/2} e^{−x/2}`. -/
 theorem sqFactorialEGF_lineSumMatrices_two :
     sqFactorialEGF (fun n => ((lineSumMatrices n 2).card : K)) =
@@ -613,6 +568,6 @@ theorem sqFactorialEGF_lineSumMatrices_two :
           rescale (algebraMap ℚ K (-1 / 2)) (exp K) := by
   sorry
 
-end Layer5
+end Layer4
 
 end TauCetiRoadmap.ExponentialStructuresAndPartitionLattice

@@ -17,7 +17,12 @@ powers (`coeff_ascPochhammer`, `coeff_descPochhammer`), the expansions of powers
 (`X_pow_eq_sum_stirlingSecond_mul_descPochhammer`, `X_pow_eq_sum_stirlingSecond_mul_ascPochhammer`),
 orthogonality and inversion (`sum_stirlingSecond_mul_signedStirlingFirst`,
 `forall_eq_sum_stirlingSecond_iff`), the counts `card_orbitCount_eq_stirlingFirst` and
-`card_surjective_eq_factorial_mul_stirlingSecond`, the generating functions
+`card_surjective_eq_factorial_mul_stirlingSecond`, the multinomial counts `card_wordsOfContent`,
+`card_fibres_eq_multinomial` and `card_unitStepPaths`, the compositions `card_composition_length`,
+the twelvefold way in all its nine orbit entries (`orbitsMeeting_source`, `orbitsMeeting_target`,
+`orbitsMeeting_both`) with the three bijections behind it, the profile refinement
+`exists_equiv_fibreSizes`, the count `card_ncard_range_eq_descFactorial_mul_stirlingSecond`, the
+generating functions
 `egf_sum_mul_pow_eq_exp`, `egf_stirlingFirst`, `mk_stirlingSecond_mul_prod` and `egf_lah`,
 Dobiński's formula `hasSum_pow_mul_pow_div_factorial`, Touchard's congruence for prime powers
 `bell_add_prime_pow_modEq`, and for the Lah numbers `Nat.lah_succ_succ_mul_factorial`,
@@ -29,7 +34,8 @@ The API of the two recursive definitions is proved here, without `sorry`, and is
 `signedStirlingFirst_eq_zero_of_lt`, `signedStirlingFirst_self` and `natAbs_signedStirlingFirst`;
 for `Nat.lah` the statements `Nat.lah_zero`, `Nat.lah_zero_succ`, `Nat.lah_succ_zero`,
 `Nat.lah_succ_succ`, `Nat.lah_succ_left`, `Nat.lah_eq_zero_of_lt`, `Nat.lah_self`,
-`Nat.lah_one_right` and `Nat.lah_succ_self_left`.
+`Nat.lah_one_right` and `Nat.lah_succ_self_left`. So is `mem_wordsOfContent`, the membership
+criterion of `wordsOfContent`.
 
 The README's other targets are stated there in prose with their locators or proof routes and are
 not stated here, one clause per item saying why: the expansions of the rising and falling
@@ -51,7 +57,10 @@ all set partitions and the identity `∑ⱼ s(n, j) ϖⱼ = 1` (one-step corolla
 `bell_add_prime_pow_modEq`); the Lah expansions as polynomial identities over every commutative
 ring (SpecialFunctionsGamma 4.3 with `Complex.lah_eq_natCast`); the Lah involution (a rewriting of
 `sum_neg_one_pow_mul_lah_mul_lah`); and the division form of the closed formula of the Lah numbers
-(a one-step corollary of `Nat.lah_succ_succ_mul_factorial`).
+(a one-step corollary of `Nat.lah_succ_succ_mul_factorial`). Of the twelvefold way, the numbers of
+all maps and of injections are Mathlib's and are not restated, and the description of the orbits of
+injections and surjections under the three bijections of 3.5 is in prose, because it is read off
+from the value of each bijection at a map.
 
 Conventions (README, Conventions). Stirling numbers are Mathlib's `Nat.stirlingFirst` (unsigned)
 and `Nat.stirlingSecond`; the signed numbers are `signedStirlingFirst n k = (-1)^(n-k) [n k]` in
@@ -273,7 +282,7 @@ theorem Nat.stirlingFirst_succ_two (n : ℕ) :
 
 end Layer2
 
-/-! ## Layer 3: permutations by cycles and surjections -/
+/-! ## Layer 3: permutations by cycles and maps between finite sets -/
 
 section Layer3
 
@@ -291,6 +300,196 @@ theorem card_surjective_eq_factorial_mul_stirlingSecond (α β : Type*) [Fintype
     Nat.card {f : α → β // Function.Surjective f} =
       (Fintype.card β).factorial * Nat.stirlingSecond (Fintype.card α) (Fintype.card β) := by
   sorry
+
+/-! ### 3.3: words of given content and unit-step paths -/
+
+/-- 3.3: the words of length `n` with content `M`, the `w : Fin n → α` whose multiset of letters is
+`M`. Empty unless `Multiset.card M = n`. -/
+def wordsOfContent {α : Type*} [DecidableEq α] (n : ℕ) (M : Multiset α) : Finset (Fin n → α) :=
+  (Fintype.piFinset fun _ : Fin n ↦ M.toFinset).filter fun w ↦ univ.val.map w = M
+
+/-- 3.3: membership in `wordsOfContent` (proved API). -/
+theorem mem_wordsOfContent {α : Type*} [DecidableEq α] {n : ℕ} {M : Multiset α} {w : Fin n → α} :
+    w ∈ wordsOfContent n M ↔ univ.val.map w = M := by
+  simp only [wordsOfContent, mem_filter, Fintype.mem_piFinset, Multiset.mem_toFinset,
+    and_iff_right_iff_imp]
+  rintro rfl i
+  exact Multiset.mem_map_of_mem _ (Finset.mem_univ i)
+
+/-- 3.3: the words of content `M` number `Multiset.countPerms M` (Stanley, (1.22)). -/
+theorem card_wordsOfContent {α : Type*} [DecidableEq α] (M : Multiset α) :
+    #(wordsOfContent (Multiset.card M) M) = M.countPerms := by
+  sorry
+
+/-- 3.3: the maps `N → X` with `v b` points over each `b` number the multinomial coefficient
+`n! / ∏ (v b)!` (Stanley, §1.2). -/
+theorem card_fibres_eq_multinomial {N X : Type*} [Fintype N] [Fintype X] [DecidableEq X]
+    (v : X → ℕ) (hv : ∑ b, v b = Fintype.card N) :
+    Nat.card {f : N → X // ∀ b, #{a | f a = b} = v b} = Nat.multinomial univ v := by
+  sorry
+
+/-- 3.3: the lattice paths in `ℤ^d` of length `L` from `0` to `v` whose steps are unit coordinate
+vectors. -/
+def unitStepPaths {d : ℕ} (L : ℕ) (v : Fin d → ℕ) : Set (Fin (L + 1) → Fin d → ℤ) :=
+  {p | p 0 = 0 ∧ p (Fin.last L) = (fun i ↦ (v i : ℤ)) ∧
+    ∀ i : Fin L, ∃ j, p i.succ - p i.castSucc = Pi.single j 1}
+
+/-- 3.3: reading off the direction of each step is a bijection from the unit-step paths of length
+`L` from `0` to `v` onto the words of length `L` with `v i` letters `i`. -/
+theorem exists_equiv_unitStepPaths {d : ℕ} (L : ℕ) (v : Fin d → ℕ) :
+    ∃ e : unitStepPaths L v ≃ wordsOfContent L (∑ i, Multiset.replicate (v i) i),
+      ∀ p (i : Fin L), p.1 i.succ - p.1 i.castSucc = Pi.single ((e p).1 i) 1 := by
+  sorry
+
+/-- 3.3: the unit-step paths from `0` to `v` number `(∑ v)! / ∏ (v i)!` (Stanley,
+Proposition 1.2.1). -/
+theorem card_unitStepPaths {d : ℕ} (v : Fin d → ℕ) :
+    Nat.card (unitStepPaths (∑ i, v i) v) = Nat.multinomial univ v := by
+  sorry
+
+/-! ### 3.4: compositions and their separators -/
+
+/-- 3.4: for `n, k ≥ 1`, the partial sums `a₁, a₁ + a₂, …, a₁ + ⋯ + aₖ₋₁` give a bijection from
+the compositions of `n` with `k` parts onto the `(k - 1)`-element subsets of `{1, …, n - 1}`. -/
+theorem exists_equiv_composition_powersetCard {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    ∃ e : {c : Composition n // c.length = k} ≃ powersetCard (k - 1) (Icc 1 (n - 1)),
+      ∀ c, (e c : Finset ℕ) = (Icc 1 (k - 1)).image c.1.sizeUpTo := by
+  sorry
+
+/-- 3.4: the compositions of `n ≥ 1` with `k ≥ 1` parts number `C(n - 1, k - 1)`. -/
+theorem card_composition_length {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) :
+    #{c : Composition n | c.length = k} = (n - 1).choose (k - 1) := by
+  sorry
+
+/-! ### 3.5: relabelling orbits -/
+
+section Relabelling
+
+/-- 3.5: the number of orbits of `G` on `T` that meet the predicate `P`. -/
+def orbitsMeeting (G : Type*) {T : Type*} [Group G] [MulAction G T] (P : T → Prop) : ℕ :=
+  (Quotient.mk (MulAction.orbitRel G T) '' {t | P t}).ncard
+
+variable (N X : Type*)
+
+/-- 3.5: relabelling source and target together, `((u, v) • f) a = v (f (u a))`: Mathlib's product
+of the two commuting actions. Mathlib makes the general construction no instance; it is one for the
+statements of this section only. -/
+abbrev relabelAction : MulAction ((Equiv.Perm N)ᵈᵐᵃ × Equiv.Perm X) (N → X) :=
+  MulAction.prodOfSMulCommClass _ _ _
+
+attribute [local instance] relabelAction
+
+variable {N X} [Fintype N] [Fintype X] [DecidableEq N] [DecidableEq X]
+
+/-- 3.5: the partition of the source into the nonempty fibres of `f`. -/
+def fibrePartition (f : N → X) : Finpartition (univ : Finset N) :=
+  haveI : DecidableRel (Setoid.ker f).r := fun a b ↦ decEq (f a) (f b)
+  Finpartition.ofSetoid (Setoid.ker f)
+
+/-- 3.5: the sizes of the nonempty fibres of `f`; the multiplicity of `j` is the number `a_j` of
+fibres of size `j`. -/
+def fibreSizes (f : N → X) : Multiset ℕ :=
+  (univ.val.map fun b ↦ #{a | f a = b}).filter (· ≠ 0)
+
+/-- 3.5, source relabelled: orbits are multisets of `n` elements of the target, by the multiset of
+values. -/
+theorem exists_equiv_orbits_source :
+    ∃ e : MulAction.orbitRel.Quotient (Equiv.Perm N)ᵈᵐᵃ (N → X) ≃ Sym X (Fintype.card N),
+      ∀ f : N → X, (e (Quotient.mk _ f) : Multiset X) = univ.val.map f := by
+  sorry
+
+/-- 3.5, target relabelled: orbits are partitions of the source into at most `#X` blocks, by the
+fibres. -/
+theorem exists_equiv_orbits_target :
+    ∃ e : MulAction.orbitRel.Quotient (Equiv.Perm X) (N → X) ≃
+        {P : Finpartition (univ : Finset N) // #P.parts ≤ Fintype.card X},
+      ∀ f : N → X, (e (Quotient.mk _ f)).1 = fibrePartition f := by
+  sorry
+
+/-- 3.5, both relabelled: orbits are integer partitions of `#N` into at most `#X` parts, by the
+fibre sizes. -/
+theorem exists_equiv_orbits_both :
+    ∃ e : MulAction.orbitRel.Quotient ((Equiv.Perm N)ᵈᵐᵃ × Equiv.Perm X) (N → X) ≃
+        {p : Nat.Partition (Fintype.card N) // Multiset.card p.parts ≤ Fintype.card X},
+      ∀ f : N → X, (e (Quotient.mk _ f)).1.parts = fibreSizes f := by
+  sorry
+
+variable (N X)
+
+/-- 3.5, source relabelled (entries 4, 5, 6): all maps, injections, surjections. -/
+theorem orbitsMeeting_source :
+    orbitsMeeting (Equiv.Perm N)ᵈᵐᵃ (fun _ : N → X ↦ True) =
+        (Fintype.card X).multichoose (Fintype.card N) ∧
+      orbitsMeeting (Equiv.Perm N)ᵈᵐᵃ (fun f : N → X ↦ f.Injective) =
+        (Fintype.card X).choose (Fintype.card N) ∧
+      orbitsMeeting (Equiv.Perm N)ᵈᵐᵃ (fun f : N → X ↦ f.Surjective) =
+        if Fintype.card X ≤ Fintype.card N then
+          (Fintype.card X).multichoose (Fintype.card N - Fintype.card X) else 0 := by
+  sorry
+
+/-- 3.5, target relabelled (entries 7, 8, 9): all maps, injections, surjections. -/
+theorem orbitsMeeting_target :
+    orbitsMeeting (Equiv.Perm X) (fun _ : N → X ↦ True) =
+        ∑ k ∈ range (Fintype.card X + 1), Nat.stirlingSecond (Fintype.card N) k ∧
+      orbitsMeeting (Equiv.Perm X) (fun f : N → X ↦ f.Injective) =
+        (if Fintype.card N ≤ Fintype.card X then 1 else 0) ∧
+      orbitsMeeting (Equiv.Perm X) (fun f : N → X ↦ f.Surjective) =
+        Nat.stirlingSecond (Fintype.card N) (Fintype.card X) := by
+  sorry
+
+/-- 3.5, both relabelled (entries 10, 11, 12): all maps, injections, surjections. -/
+theorem orbitsMeeting_both :
+    orbitsMeeting ((Equiv.Perm N)ᵈᵐᵃ × Equiv.Perm X) (fun _ : N → X ↦ True) =
+        #{p : Nat.Partition (Fintype.card N) | Multiset.card p.parts ≤ Fintype.card X} ∧
+      orbitsMeeting ((Equiv.Perm N)ᵈᵐᵃ × Equiv.Perm X) (fun f : N → X ↦ f.Injective) =
+        (if Fintype.card N ≤ Fintype.card X then 1 else 0) ∧
+      orbitsMeeting ((Equiv.Perm N)ᵈᵐᵃ × Equiv.Perm X) (fun f : N → X ↦ f.Surjective) =
+        #{p : Nat.Partition (Fintype.card N) | Multiset.card p.parts = Fintype.card X} := by
+  sorry
+
+/-- 3.5: `S(n + 2, n) = C(n + 2, 3) + 3 C(n + 2, 4)` (Stanley, §1.9). -/
+theorem Nat.stirlingSecond_add_two_left (n : ℕ) :
+    Nat.stirlingSecond (n + 2) n = (n + 2).choose 3 + 3 * (n + 2).choose 4 := by
+  sorry
+
+/-! ### 3.6: fibre profiles -/
+
+variable {N X}
+
+/-- 3.6: the fibre sizes of `f` are the block sizes of its fibre partition. -/
+theorem map_card_parts_fibrePartition (f : N → X) :
+    (fibrePartition f).parts.val.map card = fibreSizes f := by
+  sorry
+
+variable (N X)
+
+/-- 3.6, the **fibre decomposition**: a map is a partition of the source together with an injection
+of its blocks into the target. The partition is the fibre partition, and the injection sends a
+block to the common value on it. -/
+theorem exists_equiv_finpartition_embedding :
+    ∃ e : (N → X) ≃ Σ P : Finpartition (univ : Finset N), (P.parts ↪ X),
+      ∀ f : N → X, (e f).1 = fibrePartition f ∧
+        ∀ B : (e f).1.parts, ∀ a ∈ (B : Finset N), (e f).2 B = f a := by
+  sorry
+
+/-- 3.6, the **profile refinement**: for every multiset `μ`, the maps with fibre sizes `μ`
+correspond to the pairs of a partition of the source with block sizes `μ` and an injection of its
+blocks into the target. -/
+theorem exists_equiv_fibreSizes (μ : Multiset ℕ) :
+    ∃ e : {f : N → X // fibreSizes f = μ} ≃
+        Σ P : {P : Finpartition (univ : Finset N) // P.parts.val.map card = μ}, (P.1.parts ↪ X),
+      ∀ f, (e f).1.1 = fibrePartition f.1 ∧
+        ∀ B : (e f).1.1.parts, ∀ a ∈ (B : Finset N), (e f).2 B = f.1 a := by
+  sorry
+
+/-- 3.6: the maps with exactly `k` values number `m(m - 1)⋯(m - k + 1) S(n, k)`. At `k = m` this is
+`card_surjective_eq_factorial_mul_stirlingSecond`. -/
+theorem card_ncard_range_eq_descFactorial_mul_stirlingSecond (k : ℕ) :
+    Nat.card {f : N → X // (Set.range f).ncard = k} =
+      (Fintype.card X).descFactorial k * Nat.stirlingSecond (Fintype.card N) k := by
+  sorry
+
+end Relabelling
 
 -- Supplier declarations named in the README, first used in Layer 3.
 #check @Nat.stirlingSecond_succ_succ
@@ -314,6 +513,22 @@ theorem card_surjective_eq_factorial_mul_stirlingSecond (α β : Type*) [Fintype
 #check @Equiv.Perm.sign_eq_neg_one_pow_card_sub_orbitCount
 #check @Equiv.Perm.decomposeOption_symm_apply
 #check @Equiv.Perm.SameCycle
+#check @Multiset.countPerms_filter_ne
+#check @Nat.multinomial_spec
+#check @Nat.multinomial_insert
+#check @Multiset.card_Iic
+#check @Composition.card_boundaries_eq_succ_length
+#check @compositionEquiv
+#check @compositionAsSetEquiv
+#check @Finset.card_powersetCard
+#check @Finset.card_finsuppAntidiag_nat_eq_multichoose
+#check @Sym.card_sym_eq_multichoose
+#check @Fintype.card_fun
+#check @Fintype.card_embedding_eq
+#check @MulAction.prodOfSMulCommClass
+#check @Finpartition.mem_part_ofSetoid_iff_rel
+#check @Nat.stirlingSecond_succ_self_left
+#check @Finset.card_eq_of_equiv
 
 end Layer3
 

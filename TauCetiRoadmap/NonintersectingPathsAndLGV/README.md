@@ -5,7 +5,7 @@ a commutative ring, and pick sources `a₁, …, aₙ` and sinks `b₁, …, b�
 the product of the weights of its arrows; a path of length zero has weight `1`. Let `M` be the
 `n × n` matrix whose `(i, j)` entry is the total weight of the paths from `aᵢ` to `bⱼ`. A family
 of `n` paths is vertex-disjoint when no two of its paths share a vertex, endpoints included. This
-roadmap proves the Lindström–Gessel–Viennot lemma and three classical families of determinant
+roadmap proves the Lindström–Gessel–Viennot lemma and four classical families of determinant
 evaluations that follow from it.
 
 The main results are these.
@@ -17,6 +17,12 @@ The main results are these.
 - *Binomial determinants.* The matrix `(C(i, j))` of binomial coefficients, rows and columns
   indexed by the natural numbers, is totally nonnegative. For strictly increasing `a₁ < ⋯ < aₙ`
   and `b₁ < ⋯ < bₙ`, the minor `det (C(aᵢ, bⱼ))` is positive exactly when `bᵢ ≤ aᵢ` for every `i`.
+- *Weighted lattice paths.* In `ℕ × ℕ`, let paths take unit steps right and down, and give a right
+  step at height `j` the weight `x_j`. If the coordinates of the sources `(βᵢ, γᵢ)` and of the sinks
+  `(αᵢ, δᵢ)` increase weakly with `i`, the vertex-disjoint families joining each source to the sink
+  of the same index have total weight `det (h_{αⱼ − βᵢ}(x_{δⱼ}, …, x_{γᵢ}))`, in complete homogeneous
+  polynomials (Stanley). With unit weights, the number of paths between two points that avoid a
+  finite set is a determinant of numbers of paths.
 - *Catalan determinants.* For natural numbers `α₀, …, α_{n−1}`, the determinant of the Catalan
   numbers `C_{αᵢ+j}` is an explicit product (Gessel and Viennot); in particular the Hankel
   determinants `det (C_{i+j})`, `det (C_{i+j+1})` and `det (C_{i+j+2})` of size `n` are `1`, `1`
@@ -34,7 +40,7 @@ amounts to.
 
 Layer 1 defines the path matrix and the vertex-disjoint path systems and proves the lemma with a
 sign-reversing involution. Layer 2 proves a crossing property of lattice paths in the plane and
-uses it, with the lemma, for binomial determinants. Layer 3 evaluates the Catalan determinants.
+uses it, with the lemma, for binomial determinants and for weighted paths with right and down steps. Layer 3 evaluates the Catalan determinants.
 Layer 4 counts flagged skew tableaux.
 
 ## Conventions
@@ -59,7 +65,10 @@ Layer 4 counts flagged skew tableaux.
 - **Lattice paths.** In the plane `ℤ × ℤ` a lattice path takes unit steps east `(1, 0)` and north
   `(0, 1)`. The number of lattice paths from `(x, y)` to `(x + h, y + v)` is the binomial
   coefficient `C(h + v, h)` when `h ≥ 0` and `v ≥ 0`, and `0` otherwise; `latticePathCount h v`
-  records exactly this, for integers `h`, `v`.
+  records exactly this, for integers `h`, `v`. The paths of 2.3–2.5 live in `ℕ × ℕ` and take unit
+  steps right `(1, 0)` and down `(0, −1)`. The reflection `(x, y) ↦ (x, −y)` carries them to the
+  lattice paths above: right becomes east, down becomes north, and the level `x − y` of a point
+  becomes the level `x + y` of its image.
 - **Binomials and Catalan numbers.** `C(m, k)` is `Nat.choose m k`, which is `0` for `k > m`.
   `C_m` is Mathlib's `catalan m = C(2m, m)/(m + 1)`.
 - **Tableaux.** Young diagrams are Mathlib's `YoungDiagram`; rows and columns are numbered from
@@ -249,6 +258,136 @@ Route. By the route of 2.1, the determinant is the number of vertex-disjoint fam
 
 *Needs:* 1.2; the route of 2.1.
 
+### 2.3 The grid of right and down steps
+
+Define the quiver `RightDownGrid` on the points of `ℕ × ℕ`, with one arrow `(i, j) ⟶ (i + 1, j)` and
+one arrow `(i, j + 1) ⟶ (i, j)` for all `i`, `j`; its step weights `stepWeight R` in
+`MvPolynomial ℕ R`, for a commutative semiring `R`: `X j` on the right arrow at height `j`, and `1` on
+the down arrows; the reflection `reflect (x, y) = (x, −y)` into `ℤ × ℤ`; and the level `x − y`. For
+`m ∈ ℤ` and `c, d ∈ ℕ` let `h(m; c, d)` (`intervalHsymm`) be the complete homogeneous polynomial of
+degree `m` in the variables `x_d, …, x_c` when `m ≥ 0` and `d ≤ c`, and `0` otherwise.
+
+- **The reflection on paths** (`exists_equiv_latticePath`). The paths from `u` to `v` correspond
+  bijectively to the lattice paths with east and north steps (Tau Ceti's `TauCeti.LatticePath`, whose
+  vertices are indexed by their level) that start at `reflect u` and finish at `reflect v`; the
+  vertices of the image are the reflected vertices.
+- **Number of paths** (`finite_path_and_card`). There are finitely many paths from `(b, c)` to
+  `(a, d)`, and their number is `latticePathCount (a − b) (c − d)`.
+- **Path generating function** (`finsum_path_weight`). The paths from `(b, c)` to `(a, d)` have total
+  weight `h(a − b; c, d)`.
+
+Corollary in prose: the families whose `i`-th path runs from `(βᵢ, γᵢ)` to `(αᵢ, δᵢ)`, disjoint or
+not, have total weight `∏ᵢ h(αᵢ − βᵢ; γᵢ, δᵢ)`.
+
+Route. Each step raises the level by one, so a path is determined by its vertices on the levels
+between its ends; this gives the bijection. A path from `(b, c)` to `(a, d)` is determined by the
+heights `c ≥ k₁ ≥ ⋯ ≥ k_{a−b} ≥ d` of its right steps, taken in order, and its weight is
+`x_{k₁} ⋯ x_{k_{a−b}}`. These are the monomials of degree `a − b` in `x_d, …, x_c`, each once; at
+`x = 1` there are `C(a − b + c − d, a − b)` of them.
+
+*Source:* Stanley, EC1, §2.7, (2.35)–(2.36), p. 246 of the author's copy; the reading of row entries
+as heights of east steps is in Krattenthaler, *Lattice path enumeration*, p. 52. Axiom
+`EnumerativeCombinatorics/LatticePath/RightDownPath.lean`.
+
+**Checks.**
+- From `(1, 2)` to `(3, 1)`: three paths, of weights `x₂²`, `x₂x₁`, `x₁²`, with sum `h₂(x₁, x₂)`.
+- From a point to itself: one path, of weight `1 = h(0; c, c)`.
+- `a = b` and `c < d`: there is no path and `h(0; c, d) = 0`, although the complete homogeneous
+  polynomial of degree `0` in no variables is `1`. The condition `d ≤ c` is needed.
+- Weighting a right step by its column instead of its height gives every path from `(b, c)` to
+  `(a, d)` the same weight, against the first Check.
+- The generating function and the count were checked for all endpoints with coordinates below `5`.
+
+*Needs:* 1.1; Tau Ceti `TauCeti.LatticePath`; Mathlib `Quiver.Path.weight`,
+`Quiver.Path.vertices`, `MvPolynomial.hsymm`, `MvPolynomial.rename`, `Nat.choose`.
+
+### 2.4 Crossing paths and monotone endpoints
+
+- **Crossing lemma** (`exists_mem_vertices_of_crossing`). In the grid of 2.3 let `P` be a path from
+  `u` to `v` and `Q` a path from `u′` to `v′`. If `P` starts weakly left of and below `Q`
+  (`u.x ≤ u′.x`, `u.y ≤ u′.y`) and ends weakly right of and above `Q` (`v′.x ≤ v.x`,
+  `v′.y ≤ v.y`), then `P` and `Q` have a common vertex.
+- **Monotone endpoints** (`not_isVertexDisjoint_of_monotone`). Let `α, β, γ, δ : Fin n → ℕ` be weakly
+  increasing. For every permutation `σ ≠ 1`, no family whose `i`-th path runs from
+  `(β_{σ i}, γ_{σ i})` to `(αᵢ, δᵢ)` is vertex-disjoint.
+
+Route. Under the reflection of 2.3, left of and below becomes north-west, and right of and above
+becomes south-east. So the image of `Q` starts weakly south-east of the image of `P` and ends weakly
+north-west of it, which is the crossing step with the roles of `P` and `Q` exchanged, Tau Ceti's
+`TauCeti.LatticePath.exists_common_vertex_of_crossing`. The level ranges overlap automatically, since
+both paths exist: `u′.x ≤ v′.x ≤ v.x` and `v.y ≤ u.y ≤ u′.y` give `u′.x − u′.y ≤ v.x − v.y`, and
+`u.x ≤ u′.x ≤ v′.x` and `v′.y ≤ v.y ≤ u.y` give `u.x − u.y ≤ v′.x − v′.y`. A permutation `σ ≠ 1` has
+`i < k` with `σ k < σ i`. By monotonicity the path of index `k` starts weakly left of and below the
+path of index `i`, and ends weakly right of and above it, so the two meet.
+
+*Source:* Stanley, EC1, Theorem 2.7.1, p. 247 of the author's copy, which names the case of `α`, `β`
+strictly and `γ`, `δ` weakly increasing as an example of its hypothesis; the crossing step is the one
+implicit in Krattenthaler, *Lattice path enumeration*, Theorem 10.13.3, p. 53. Axiom
+`EnumerativeCombinatorics/LatticePath/CrossingPaths.lean`.
+
+**Checks.**
+- Monotonicity of `γ` is needed. For `β = (0, 1)`, `γ = (1, 0)`, `α = (1, 2)`, `δ = (0, 0)` the
+  transposition admits the vertex-disjoint family made of the path of length zero at `(1, 0)` and
+  `(0, 1) → (1, 1) → (2, 1) → (2, 0)`.
+- Ties are allowed: if two sources coincide, every family meets there.
+- A path that starts left of and below another and ends left of and below it need not meet it: the
+  paths of length zero at `(0, 0)` and `(1, 1)`.
+- The second statement was checked by enumeration for all weakly increasing data with `n = 2` and
+  values at most `3`, and with `n = 3` and values at most `2`.
+
+*Needs:* 1.1, 2.3; Tau Ceti `TauCeti.LatticePath.exists_common_vertex_of_crossing`.
+
+### 2.5 Stanley's determinant
+
+- **The determinant** (`disjointWeight_eq_det`). Let `α, β, γ, δ : Fin n → ℕ` be such that for every
+  `σ ≠ 1` no family of type `σ` from the sources `(βᵢ, γᵢ)` to the sinks `(αᵢ, δᵢ)` is
+  vertex-disjoint. Over every commutative ring, the vertex-disjoint families whose `i`-th path runs
+  from `(βᵢ, γᵢ)` to `(αᵢ, δᵢ)` have total weight `det (h(αⱼ − βᵢ; γᵢ, δⱼ))_{i, j < n}`. By 2.4 the
+  hypothesis holds when `α`, `β`, `γ`, `δ` are weakly increasing.
+- **Paths avoiding points** (`card_path_avoiding_eq_det`). Let `r, s ∈ ℕ` and let `S` be a finite set
+  of points of `ℕ × ℕ`. The number of paths from `(0, r)` to `(s, 0)` through no point of `S` is the
+  determinant of the matrix of the numbers of paths from `uᵢ` to `vⱼ`, with indices in `S` and one
+  further index `∗`, where `u_∗ = (0, r)`, `v_∗ = (s, 0)`, and `u_p = v_p = p` for `p ∈ S`.
+
+Route. First exclude the types `σ ≠ 1`: for monotone endpoints this is 2.4, in general it is the
+hypothesis. The path sets are finite and the path matrix is `(h(αⱼ − βᵢ; γᵢ, δⱼ))` by 2.3, so 1.2
+applies; only `σ = 1` contributes, with sign `1`, and no sign is left. For paths avoiding points,
+take the weights `1` and the sources `u` and sinks `v` in any order. Let a vertex-disjoint family of
+type `σ` be given. If `σ i = p ∈ S` with `p ≠ i`, the path of index `i` starts at `p`, and the path
+of index `p` ends at `p`, so the two meet; hence `σ i ≠ i` forces `σ i = ∗`. This is possible for at
+most one `i`, and a permutation that moves at most one index is `1`. A vertex-disjoint family of type
+`1` consists of the paths of length zero at the points of `S`, the only paths from a point to itself,
+and a path from `(0, r)` to `(s, 0)` that avoids `S`.
+
+Stanley permutes the sinks and not the sources: his families of type `w` join `(βᵢ, γᵢ)` to
+`(α_{w(i)}, δ_{w(i)})`. They are the families of type `w⁻¹` here, and `sign w⁻¹ = sign w`.
+
+*Source:* Stanley, EC1, Theorem 2.7.1, p. 247, and Example 2.7.2, p. 248 of the author's copy (in the
+example the paths run in `[0, s] × [0, r]`, printed `[0, r] × [0, s]`); Krattenthaler, *Lattice path
+enumeration*, Corollary 10.13.2, p. 52, the case of the lemma in which only the identity admits
+vertex-disjoint families; Gessel and Viennot 1985, attributed in prose. Axiom
+`EnumerativeCombinatorics/LatticePath/LindstromGesselViennot.lean`.
+
+**Checks.**
+- `n = 1`: the determinant is the path generating function of 2.3.
+- `α = (2, 3)`, `β = (1, 1)`, `γ = (2, 3)`, `δ = (0, 1)`, weakly increasing with a tie in `β`: the six
+  vertex-disjoint families have total weight `x₃ e₂(x₀, x₁, x₂, x₃)`, with `e₂` the elementary
+  symmetric polynomial, and so has
+  `det [[h(1; 2, 0), h(2; 2, 1)], [h(1; 3, 0), h(2; 3, 1)]]`.
+- The hypothesis is needed. Stanley's illustration of the total weight, before the theorem, has the
+  same `α`, `β`, `γ` and `δ = (1, 0)`, which decreases. The three vertex-disjoint families of type `1`
+  have total weight `x₂x₃² + x₁x₃² + x₁x₂x₃`. The transposition admits the family
+  `(1, 3) → (2, 3) → (2, 2) → (2, 1)`, `(1, 2) → (1, 1) → (1, 0) → (2, 0) → (3, 0)`, of weight
+  `x₀²x₃`, and the determinant is the first weight minus the second, as 1.2 predicts.
+- `r = s = 2`, `S = {(1, 1)}`: `det [[6, 2], [2, 1]] = 2`, the two paths along the boundary of the
+  square.
+- `S = ∅`: the determinant is `C(r + s, r)`. If `(0, r) ∈ S`, two rows are equal, the determinant is
+  `0`, and no path avoids `S`. Points of `S` outside `[0, s] × [0, r]` change nothing.
+- Both statements were checked by enumeration: the first for the monotone data of 2.4 at random
+  weights, the second for 1500 random sets `S` of at most four points with `r, s ≤ 4`.
+
+*Needs:* 1.1, 1.2, 2.3, 2.4; Mathlib `Matrix.det`, `MvPolynomial`.
+
 ### Examples
 
 - `det (C(i + 2, j))_{0 ≤ i, j ≤ 2} = det [[1, 2, 1], [1, 3, 3], [1, 4, 6]] = 1`, one family of
@@ -256,7 +395,8 @@ Route. By the route of 2.1, the determinant is the number of vertex-disjoint fam
 
 ### Dependencies
 
-2.1 and 2.2 use 1.2 and the crossing step.
+2.1 and 2.2 use 1.2 and the crossing step. 2.3 uses 1.1; 2.4 uses 1.1, 2.3 and the crossing step as
+Tau Ceti proves it; 2.5 uses 1.1, 1.2, 2.3 and 2.4.
 
 ## Layer 3: Catalan determinants
 
@@ -435,11 +575,18 @@ finite grid containing all the paths.
 
 4.1 uses 1.2 and the crossing step of Layer 2.
 
+## Downstream consumers
+
+- SieveMethodsAndRookTheory, which treats sign-reversing involutions in general, leaves the
+  determinants of weighted lattice paths to 1.2 and 2.3–2.5.
+
 ## Scope and ownership
 
 This roadmap owns the path matrix of a weighted quiver, vertex-disjoint path systems and the
 Lindström–Gessel–Viennot lemma (1.1–1.2); the total nonnegativity of the Pascal matrix and the
-positivity criterion for binomial determinants (2.1–2.2); the Gessel–Viennot Catalan determinant
+positivity criterion for binomial determinants (2.1–2.2); the weighted grid of right and down steps
+with its path generating function, its crossing lemma, Stanley's determinant and the count of paths
+avoiding a finite set (2.3–2.5); the Gessel–Viennot Catalan determinant
 and the three Catalan Hankel determinants (3.1–3.2); and the flagged skew tableau determinant
 (4.1), all stated above.
 
@@ -468,7 +615,8 @@ Consumed rather than restated:
 Not treated here: the reflection principle and ballot theorems; the enumeration of Dyck paths
 and the Narayana numbers (Mathlib and Tau Ceti); nonintersecting paths with free endpoints and
 Pfaffians (Okada, Stembridge); the loop-erased form of the lemma for graphs with cycles (Fomin);
-total positivity of general planar networks; symmetry classes of plane partitions; `q`-analogues.
+total positivity of general planar networks; the proof of the Jacobi–Trudi identities, for which
+weighted paths are only an Example of Layer 4; symmetry classes of plane partitions; `q`-analogues.
 
 ## Exact supplier contracts
 
@@ -490,6 +638,8 @@ total positivity of general planar networks; symmetry classes of plane partition
 - `Finset.prod_univ_sum`, `Finset.sum_involution`, `Finset.prod_bij`,
   `finsum_mem_eq_finite_toFinset_sum`; `Equiv.Perm.sign_swap`, `Equiv.Perm.sign_inv`;
   `List.Disjoint`.
+- `MvPolynomial.hsymm`, `MvPolynomial.rename`: complete homogeneous polynomials on a finite set of
+  variables, and their images in more variables (2.3).
 - `catalan` (`Mathlib/Combinatorics/Enumerative/Catalan/Basic.lean`), `Nat.choose`, `Nat.factorial`;
   `YoungDiagram`, `YoungDiagram.rowLen`, `YoungDiagram.colLen`.
 
@@ -500,6 +650,12 @@ total positivity of general planar networks; symmetry classes of plane partition
 - `TauCeti/RepresentationTheory/Quiver/Acyclic/FinitePaths.lean`:
   `TauCeti.finite_paths_of_isAcyclic` (`[Finite V] [∀ a b, Finite (a ⟶ b)]`, acyclic ⇒ finitely
   many paths), which gives the hypothesis of 1.2 for finite acyclic quivers.
+- `TauCeti/Combinatorics/LatticePath/Basic.lean`: `TauCeti.LatticePath a b`, lattice paths with east
+  and north steps from level `a` to level `b`, with `TauCeti.LatticePath.start` and
+  `TauCeti.LatticePath.finish` (2.3).
+- `TauCeti/Combinatorics/LatticePath/Crossing.lean`:
+  `TauCeti.LatticePath.exists_common_vertex_of_crossing`, the crossing step: a path that starts weakly
+  south-east of another and finishes weakly north-west of it shares a vertex with it (2.4).
 - `TauCeti/LinearAlgebra/ExteriorPower/Plucker.lean`: `TauCeti.det_mul_transpose_eq_sum_plucker_mul`
   (Cauchy–Binet), in an Example of Layer 1.
 - `TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/JacobiTrudi.lean`:
@@ -527,6 +683,15 @@ total positivity of general planar networks; symmetry classes of plane partition
   `hankelDet (m : ℕ → ℝ) (n : ℕ) : ℝ := (Matrix.of fun i j : Fin n => m (i.val + j.val)).det`,
   copied verbatim into `Suggested.lean` as the carrier of 3.2; no theorem of that roadmap is used.
 
+## Provenance
+
+Sections 2.3–2.5 have a prior formalization in
+[AxiomMath/EnumerativeCombinatorics](https://github.com/AxiomMath/EnumerativeCombinatorics)
+(Apache-2.0), commit 21382f1, in the files of `EnumerativeCombinatorics/LatticePath/` named in their
+*Source* lines. It is a reading aid and not the specification: paths there are sequences of points
+rather than quiver paths, the criterion for the identity type is proved for strictly decreasing `α`
+and `β` with constant `γ` and `δ = 0`, and the count of paths avoiding a set is absent.
+
 ## References
 
 - C. Krattenthaler, *Lattice path enumeration*, arXiv:1503.05930v3 (2017); in M. Bóna (ed.),
@@ -542,7 +707,8 @@ total positivity of general planar networks; symmetry classes of plane partition
   (p. 11), the remarks on MacMahon's box formula (p. 31).
 - R. P. Stanley, *Enumerative Combinatorics*, Vol. 1, 2nd ed., Cambridge University Press (2012),
   author's copy (version of 15 July 2011) at `math.mit.edu/~rstan/ec/ec1.pdf`: §2.7, Theorem 2.7.1
-  (p. 247 of that copy, whose pages differ from the printed edition).
+  (p. 247 of that copy, whose pages differ from the printed edition), (2.35)–(2.36) (p. 246) and
+  Example 2.7.2 (p. 248).
 - B. Lindström, *On the vector representations of induced matroids*, Bull. London Math. Soc. 5
   (1973), 85–90; attributed, not consulted.
 - I. M. Gessel and X. Viennot, *Binomial determinants, paths, and hook length formulae*, Adv.

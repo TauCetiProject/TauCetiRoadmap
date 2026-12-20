@@ -9,14 +9,24 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
-None.
+- `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:164): Dependencies line 186 names sections of the layer in more than one place. Goals: GRH.
+- `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1898): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
+- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:4579): Dependencies line 6081 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.1c` (TauCetiRoadmap/ReductiveGroups/README.md:5048): Dependencies line 6081 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.5` (TauCetiRoadmap/ReductiveGroups/README.md:5143): Dependencies line 6081 names sections of the layer in more than one place. Goals: GRH.
+- `ZerosOfLFunctions.8.7` (TauCetiRoadmap/ZerosOfLFunctions/README.md:2164): unresolved reference ZerosOfLFunctions §6.4b. Goals: GRH.
+- `IntegralLattices.Layer0` (TauCetiRoadmap/IntegralLattices/README.md:262): unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0G. Goals: LMFDB.
+- `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 
 ## References that do not resolve
 
 On a *Needs:* or *Prerequisites:* line or in a Dependencies subsection read for an item: the id
 names no unit of that roadmap, so the item is held until the README is corrected.
 
-None.
+- TauCetiRoadmap/IntegralLattices/README.md:281: IntegralLattices §0A: mentioned in the README, never defined. Goals: LMFDB.
+- TauCetiRoadmap/IntegralLattices/README.md:281: IntegralLattices §0G: in a heading or label, in a form the reader does not take as its definition. Goals: LMFDB.
+- TauCetiRoadmap/QuadraticFormInvariants/README.md:2106: QuadraticFormInvariants §2.8: mentioned in the README, never defined. Goals: GRH.
+- TauCetiRoadmap/ZerosOfLFunctions/README.md:2270: ZerosOfLFunctions §6.4b: mentioned in the README, never defined. Goals: GRH.
 
 ## Dependencies set aside
 

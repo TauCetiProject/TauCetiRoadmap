@@ -27,7 +27,7 @@ definitions they need. Its theorems are of three kinds.
   (2.1); the inverse, the one-variable case and the normal form of rational series in several
   variables (2.3); the binomial identity (4.1); and shifts, tails and partial sums of
   P-recursive sequences (5.1).
-* Further targets, with `sorry`: the degree of an algebraic series and the derivative in
+* Further targets, with `sorry`: the degree of an algebraic series and the iterated derivatives in
   `K(X)(f)` (3.2), the span and inhomogeneous characterizations of D-finiteness (5.3), and the
   inhomogeneous order bound (6.2).
 * Proved API, which asks an implementer for nothing and fixes the intended forms: every other
@@ -571,10 +571,10 @@ theorem exists_natDegree_eq_algDegree {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
 theorem algDegree_eq_one_iff {f : K⟦X⟧} : algDegree f = 1 ↔ Sequences.IsRational f := by
   sorry
 
-/-- 3.2, (6.12): in characteristic zero the derivative of an algebraic series lies in
+/-- 3.2, (6.12): in characteristic zero every iterated derivative of an algebraic series lies in
 `K(X)(f)`. -/
-theorem derivative_mem_adjoin [CharZero K] {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) :
-    ((d⁄dX f : K⟦X⟧) : K⸨X⸩) ∈ IntermediateField.adjoin (RatFunc K) {(f : K⸨X⸩)} := by
+theorem iterate_derivative_mem_adjoin [CharZero K] {f : K⟦X⟧} (hf : IsAlgebraic K[X] f) (i : ℕ) :
+    (((d⁄dX)^[i] f : K⟦X⟧) : K⸨X⸩) ∈ IntermediateField.adjoin (RatFunc K) {(f : K⸨X⸩)} := by
   sorry
 
 /-- 5.3: D-finite exactly when the derivatives span a finite-dimensional `K(X)`-space. -/
@@ -603,6 +603,7 @@ end PowerSeries
 
 #check @PowerSeries.IsDFinite
 #check @PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span
+#check @PowerSeries.isDFinite_iff_not_linearIndependent
 #check @PowerSeries.IsDFinite.add
 #check @PowerSeries.IsDFinite.neg
 #check @PowerSeries.IsDFinite.mul
@@ -664,10 +665,12 @@ end PowerSeries
 #check @ZMod.pow_card
 #check @PowerSeries.inv
 #check @MvPowerSeries.inv
+#check @minpoly
 #check @minpoly.dvd
 #check @IntermediateField.adjoin.finrank
 #check @IsFractionRing.isAlgebraic_iff
 #check @RatFunc.liftAlgebra
 #check @Ideal.iInf_pow_eq_bot_of_isLocalRing
+#check @Localization.AtPrime
 
 end TauCetiRoadmap.HadamardProductsAndDFiniteSeries

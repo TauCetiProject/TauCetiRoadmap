@@ -59,8 +59,9 @@ termwise products (5.1), the orders of equations for sums and products (5.2), an
 theorems 6.1–6.3. They are stated there with `sorry`, and so are the supporting targets that
 their routes use: the diagonals of `f(x) g(y)` and of `f(x y)` (1.2), arbitrary denominators and
 rescaling (2.1), the inverse, the one-variable item and the normal form of 2.3, the binomial
-identity (4.1), shifts, tails and partial sums (5.1), the degree and derivative items of 3.2, the
-two characterizations of 5.3, and the inhomogeneous order bound of 6.2. The other statements with
+identity (4.1), and shifts, tails and partial sums (5.1). Further targets, also with `sorry`, are
+the degree and derivative items of 3.2, the two characterizations of 5.3, and the inhomogeneous
+order bound of 6.2. The other statements with
 a Lean name are API of the
 definitions and are proved there: every item of 1.1; the coefficient lemma, linearity, unit and
 one-variable items of 1.2; coefficient fields in 2.1; polynomials and ring operations in 2.3; the
@@ -269,7 +270,8 @@ the two finite-dimensional shift spans under `PowerSeries.hadamardBilin` (Mathli
   rational iff `Sequences.IsRational f`.
 - **Denominators with nonzero constant term**
   (`MvPowerSeries.IsRational.exists_constantCoeff_ne_zero`): for finite `σ`, a rational `F` has
-  `Q * F = P` with polynomials `P, Q` and `constantCoeff Q ≠ 0` [EC2, proof of Theorem 6.3.3].
+  `Q * F = P` with polynomials `P, Q` and `constantCoeff Q ≠ 0` [EC1, Chapter 4, Exercise 2(b), over
+  `ℂ`; EC2, proof of Theorem 6.3.3, uses it].
 
 Hence the rational series form a subring of `MvPowerSeries σ K` containing the polynomials; this
 is stated in prose.
@@ -381,9 +383,9 @@ extension of the field `RatFunc K` through Mathlib's scoped instance `RatFunc.li
   Stanley's (6.2).
 - **Degree one** (`PowerSeries.algDegree_eq_one_iff`): `algDegree f = 1` iff
   `Sequences.IsRational f`.
-- **Derivatives** (`PowerSeries.derivative_mem_adjoin`): in characteristic `0`, for algebraic `f`,
-  `d⁄dX f`, read in `K⸨X⸩`, lies in `K(X)(f)`, and so does every iterated derivative
-  [EC2, (6.12), p. 183].
+- **Derivatives** (`PowerSeries.iterate_derivative_mem_adjoin`): in characteristic `0`, for
+  algebraic `f`, every iterated derivative `(d⁄dX)^[i] f`, read in `K⸨X⸩`, lies in `K(X)(f)` [EC2,
+  (6.12), p. 183].
 
 *Proof route.* Algebraicity over `K[X]` and over `RatFunc K` agree (Mathlib
 `IsFractionRing.isAlgebraic_iff`, with `isAlgebraic_algHom_iff` for the injective map
@@ -393,7 +395,8 @@ annihilator, mapped to `RatFunc K`, is a multiple of `minpoly` (Mathlib `minpoly
 one: a linear annihilator `Q Y − P` gives `f Q = P` with `Q ≠ 0`, and 2.1 (arbitrary
 denominators) applies; conversely 3.1 (rational series). Derivatives: as in the derivative item
 of 3.1, `P_Y(X, f) f′ = −P_X(X, f)` with `P_Y(X, f) ≠ 0`, so
-`f′ = −P_X(X, f)/P_Y(X, f) ∈ K(X)(f)`.
+`f′ = −P_X(X, f)/P_Y(X, f) ∈ K(X)(f)`; the derivation of `K⸨X⸩` maps `K(X)` to itself and `f` into
+`K(X)(f)`, so it maps `K(X)(f)` to itself, and the iterates follow by induction.
 
 *Needs:* 2.1, 3.1; Mathlib `minpoly`, `minpoly.dvd`, `IntermediateField.adjoin`,
 `IntermediateField.adjoin.finrank`, `IsFractionRing.isAlgebraic_iff`, `isAlgebraic_algHom_iff`,
@@ -853,7 +856,9 @@ Boundaries with neighbouring roadmaps:
   order, and its order statements (5.2, 6.2) bound the order of some equation. §5.1 also lists
   as an API target, for a subfield `k` of `ℂ` and coefficients in `k`, the equivalence of
   D-finiteness with a polynomial recurrence; 5.1 here proves it for every field `k` and every
-  commutative `k`-algebra `K`, which contains that case.
+  commutative `k`-algebra `K`, which contains that case. §5.1 there also states, for a subfield `k`
+  of `ℂ` and `f ∈ ℂ⟦z⟧`, that D-finiteness over `k` is the finite-dimensionality of the `k(z)`-span
+  of the derivatives; 5.3 here proves that equivalence for coefficient field and base field equal.
 - [DiophantineApproximationAndTranscendencePartII][dat2]
   §0.4 owns Eisenstein's theorem on the denominators of algebraic series over `ℚ̄`, and §4.1 the
   descent of annihilating operators from `ℚ̄` to `ℚ`; the coefficient-field statement of 3.1
@@ -867,10 +872,11 @@ Boundaries with neighbouring roadmaps:
   scope; this roadmap's Hadamard products are formal.
 - The roadmap TransferMatrixMethod owns the rational generating functions of transfer
   matrices; 2.2 is a closure theorem for rational series and does not use them.
-- NoncommutativeRationalAndAlgebraicSeries owns series in noncommuting variables, plane
-  `S`-trees and their encodings, walks with a set of steps, and the specialization of
-  multivariate algebraic series at `1` (EC2 Proposition 6.1.12); it reproves the diagonal theorem
-  of 4.2 through noncommutative diagonals and states it nowhere as a target.
+- PlaneTreesAndDissections owns plane `S`-trees and their encodings; walks with a set of steps are
+  a subject of TransferMatrixMethod.
+- NoncommutativeRationalAndAlgebraicSeries owns series in noncommuting variables and the
+  specialization of multivariate algebraic series at `1` (EC2 Proposition 6.1.12); it reproves the
+  diagonal theorem of 4.2 through noncommutative diagonals and states it nowhere as a target.
 - The roadmap HypergeometricTermsAndCreativeTelescoping owns hypergeometric terms (its Layer 1),
   Gosper's algorithm (Layer 3), Sister Celine's and Zeilberger's theorems (5.1, 5.3), the
   recurrences they give for definite sums (5.5) and Wilf–Zeilberger pairs (Layer 6). Those sums
@@ -898,7 +904,9 @@ commutative `k`-algebra `K`, unless another file is named:
 - `PowerSeries.IsDFinite`: `∑ i ≤ n, pᵢ • (d⁄dX)^[i] f = 0` with `pᵢ ∈ k[X]`, `pₙ ≠ 0`. Used
   throughout Layers 5–6.
 - `PowerSeries.isDFinite_iff_exists_smul_iterate_mem_span`: D-finite iff nonzero `k[X]`-multiples
-  of all derivatives lie in the `k[X]`-span of a finite set. Used in 6.2, 6.3.
+  of all derivatives lie in the `k[X]`-span of a finite set. Used in 5.3, 6.2, 6.3.
+- `PowerSeries.isDFinite_iff_not_linearIndependent`: D-finite iff the derivatives are linearly
+  dependent over `k[X]`. Used in 5.3.
 - `PowerSeries.IsDFinite.add`, `PowerSeries.IsDFinite.neg`, `PowerSeries.IsDFinite.mul`: closure
   under sums, negation and products. Used in 5.1, 5.2.
 - `PowerSeries.isDFinite_polynomial`, `PowerSeries.isDFinite_algebraMap`,
@@ -928,6 +936,11 @@ commutative `k`-algebra `K`, unless another file is named:
   `isAlgebraic_algHom_iff`, `IsAlgebraic.isIntegral` and `IsIntegral.isUnit` (an element of a
   domain algebraic over a field is integral, and a nonzero one is a unit), `Algebra.IsIntegral`,
   `AlgebraicClosure`, `IsAlgClosed`. Used in Layers 3–4 and 6.
+- Degrees over `K(X)`: `minpoly`, `minpoly.dvd`, `IntermediateField.adjoin`,
+  `IntermediateField.adjoin.finrank`, `IsFractionRing.isAlgebraic_iff`, and the scoped instance
+  `RatFunc.liftAlgebra`. Used in 3.2, 5.3, 6.2.
+- Localization: `Localization.AtPrime`, `Ideal.iInf_pow_eq_bot_of_isLocalRing` (Krull's intersection
+  theorem). Used in 2.3.
 - Polynomials: `Polynomial.Monic`, `Polynomial.coeff_map`, `Polynomial.reverse`,
   `Polynomial.taylor`, `Polynomial.compRingHom`, `Polynomial.derivative`,
   `Polynomial.pow_mul_divByMonic_rootMultiplicity_eq`, `MvPolynomial.rename`. Used in 2.1, 2.3,
@@ -1005,12 +1018,14 @@ commutative `k`-algebra `K`, unless another file is named:
 
 Page numbers are the printed pages of the editions listed. For [EC1] and [EC2] they are those of
 the Cambridge University Press books (Cambridge Studies in Advanced Mathematics 49 and 208), not
-of any other version of the text.
+of any other version of the text, except where an entry says otherwise.
 
 - [EC1] R. P. Stanley, *Enumerative Combinatorics, Volume 1*, 2nd ed., Cambridge University
-  Press, 2012; Chapter 4 begins on p. 464. Used: §4.2, Proposition 4.2.5, p. 471.
+  Press, 2012; Chapter 4 begins on p. 464. Used: §4.2, Proposition 4.2.5, p. 471;
+  Chapter 4, Exercise 2(b), p. 605 in the author's version of 15 July 2011
+  (https://math.mit.edu/~rstan/ec/ec1.pdf).
 - [EC2] R. P. Stanley, *Enumerative Combinatorics, Volume 2*, 2nd ed., Cambridge University
-  Press, 2024. Used: Definition 6.1.1, p. 174; pp. 175–176; Proposition 6.1.11, p. 182, and
+  Press, 2023. Used: Definition 6.1.1, p. 174; pp. 175–176; Proposition 6.1.11, p. 182, and
   (6.12), p. 183; Definition 6.3.1, p. 194; Example 6.3.2, pp. 194–195; Theorem 6.3.3, p. 195,
   proof pp. 195–196; Proposition 6.4.1, p. 203; Example 6.4.2, the definition (6.34) and
   Proposition 6.4.3, p. 204, proof pp. 204–205; Example 6.4.4,

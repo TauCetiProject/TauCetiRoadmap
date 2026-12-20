@@ -15,6 +15,15 @@ the Lah numbers in `ℕ` by their recurrence and partitions into linearly ordere
   `[n + 1, m + 1] = ∑ₖ [n k] C(k, m)`, and `S(n + 1, 2) = 2ⁿ - 1`, `[n + 1, 2] = n! Hₙ`;
 - for a finite type with `n` elements, the permutations with `k` cycles, fixed points counted as
   cycles, number `[n k]`, and the surjections onto a `k`-element type number `k! S(n, k)`;
+- for finite sets `N` and `X` with `n` and `m` elements, the orbits of the maps `N → X` when `N`,
+  `X` or both are relabelled correspond to the multisets of `n` elements of `X`, the partitions of
+  `N` into at most `m` blocks, and the partitions of the integer `n` into at most `m` parts, which
+  gives the twelvefold way for all maps, injections and surjections; the maps with given fibre sizes
+  correspond to the pairs of a partition of `N` with these block sizes and an injection of its
+  blocks into `X`; and `m(m - 1)⋯(m - k + 1) S(n, k)` maps have exactly `k` values;
+- the words with prescribed letters, and the lattice paths in `ℤᵈ` with unit steps to a given
+  endpoint, are counted by multinomial coefficients, and `C(n - 1, k - 1)` compositions of `n ≥ 1`
+  have `k ≥ 1` parts;
 - over a commutative `ℚ`-algebra: column exponential generating functions with zero constant term
   give the bivariate one, `k! ∑ₙ [n k] Xⁿ/n! = (log (1/(1 - X)))ᵏ`,
   `k! ∑ₙ s(n, k) Xⁿ/n! = (log (1 + X))ᵏ` and `k! ∑ₙ L(n, k) Xⁿ/n! = (X/(1 - X))ᵏ`; over every
@@ -39,7 +48,17 @@ functions of the second kind and of the Bell numbers from
 [ExponentialFormulaAndLabelledStructures](../ExponentialFormulaAndLabelledStructures/README.md) 1.1,
 2.1 and 2.2, the Eulerian numbers and Worpitzky's identity of
 [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md) 2.18 and 2.39, and the
-complex Lah numbers of [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md) 4.3.
+complex Lah numbers of [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md) 4.3. It supplies
+words of given content to
+[WordAndPermutationStatistics](../WordAndPermutationStatistics/README.md), and the fibre
+decomposition of a map to
+[BellPolynomialsAndRiordanArrays](../BellPolynomialsAndRiordanArrays/README.md).
+
+Layer 1 treats the signed Stirling numbers and the factorial powers, with orthogonality and
+inversion; Layer 2 the binomial recurrences and special values. Layer 3 counts permutations by
+cycles and maps between finite sets: surjections, words and paths, compositions, orbits under
+relabelling and fibre profiles. Layer 4 treats generating functions, symmetric-function forms and
+Eulerian numbers, Layer 5 the Bell numbers, and Layer 6 the Lah numbers.
 
 ## Conventions
 
@@ -62,6 +81,13 @@ complex Lah numbers of [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.m
   are `Nat.card` of subtypes. A partition of a finset `s` into linearly ordered blocks is an element
   of `Finpartition.WithBlockOrders s`: a `Finpartition s` with an enumeration `B ≃ Fin #B` of each
   block.
+- **Maps between finite sets.** In 3.3–3.6, `N` and `X` are finite types with `n` and `m`
+  elements. The fibres of `f : N → X` are the sets `f⁻¹(b)`, and the occupancy vector of `f` is
+  `b ↦ #f⁻¹(b)`, with its zeros. The fibre partition and the fibre sizes of `f` are formed from the
+  nonempty fibres only. `m(m - 1)⋯(m - k + 1)` is Mathlib's `Nat.descFactorial m k`, which is `0`
+  for `k > m`, and `multichoose(m, n) = C(m + n - 1, n)` is `Nat.multichoose m n`. A composition of
+  `n` is Mathlib's `Composition n`, with positive parts; a partition of the integer `n` is
+  `Nat.Partition n`.
 - **Eulerian numbers.** The descent count of `σ : Equiv.Perm (Fin n)` is the number of `i` with
   `i + 1 < n` and `σ(i + 1) < σ(i)`, and `A(n, q)` is the number of `σ` with `q` descents, as in
   ClassicalArithmeticCompletion 2.18; `Suggested.lean` carries a local copy.
@@ -262,10 +288,11 @@ each falling factorial over `[0, n)` by `TauCeti.sum_Ico_descPochhammer_eval`.
 
 Layer 2 uses Layer 1, Mathlib and Tau Ceti.
 
-## Layer 3: permutations by cycles and surjections
+## Layer 3: permutations by cycles and maps between finite sets
 
-This layer has no definition of its own: the number of cycles of a permutation is Tau Ceti's
-`TauCeti.orbitCount` (Conventions).
+The number of cycles of a permutation is Tau Ceti's `TauCeti.orbitCount` (Conventions); it is not
+defined here. The definitions of this layer are `wordsOfContent` and `unitStepPaths` (3.3), and
+`fibrePartition`, `fibreSizes`, `relabelAction` and `orbitsMeeting` (3.5).
 
 ### 3.1 Cycles of permutations
 
@@ -349,11 +376,206 @@ recurrence times `(k + 1)!`.
 - `n = k = 0`: one surjection (the empty map), `0! S(0, 0) = 1`; `n = 2`, `k = 0`: none.
 - Negative control: the explicit formula with `0⁰ = 0` gives `0` at `n = k = 0` instead of `1`.
 
+### 3.3 Words of given content and unit-step paths
+
+*Needs:* Mathlib `Multiset.countPerms`, `Multiset.countPerms_filter_ne`, `Nat.multinomial`,
+`Nat.multinomial_spec`, `Nat.multinomial_insert`, `Finset.card_powersetCard`.
+
+- **Definition** (`wordsOfContent`). For a multiset `M` on a type `α`, the finite set of words
+  `w : Fin n → α` whose multiset of letters is `M`. Membership is `mem_wordsOfContent`, proved in
+  `Suggested.lean`.
+- **Count of words** (`card_wordsOfContent`). If `M` has `n` elements, there are
+  `Multiset.countPerms M` words of length `n` with content `M`
+  [StA, (1.22), p. 27; Ai, p. 34 <!-- UNVERIFIED -->].
+- **Maps with prescribed fibre sizes** (`card_fibres_eq_multinomial`). Let `N` have `n` elements
+  and let `v : X → ℕ` have sum `n`. The maps `f : N → X` with `#f⁻¹(b) = v(b)` for every `b` number
+  the multinomial coefficient `n!/∏_b v(b)!` [StA, §1.2, (1.23), p. 27; Ch, pp. 340–343
+  <!-- UNVERIFIED -->].
+- **Unit-step paths** (`unitStepPaths`, `exists_equiv_unitStepPaths`, `card_unitStepPaths`). A
+  unit-step path of length `L` from `0` to `v ∈ ℕᵈ` is a sequence `p₀ = 0, p₁, …, p_L = v` in `ℤᵈ`
+  whose steps `p_{i+1} - pᵢ` are coordinate vectors. Sending a path to the directions of its steps
+  is a bijection onto the words of length `L` with `vᵢ` letters `i`. Hence every such path has
+  length `∑ᵢ vᵢ`, and `(∑ᵢ vᵢ)!/∏ᵢ vᵢ!` of them have that length
+  [StA, Proposition 1.2.1, p. 28].
+
+The first count is the second one at `N = Fin n` with `v` the multiplicities of `M`. The recursion
+`(n; v) = C(n, v(a)) (n - v(a); v without a)` of multinomial coefficients is Mathlib's
+`Nat.multinomial_insert`.
+
+**Suggested proof:** for the fibres, induct on the target: choose the `v(a)` points over one
+element `a` (`Finset.card_powersetCard`) and map the others to the remaining elements;
+`Nat.multinomial_insert` is the same recursion. The count of words is this with
+`Multiset.countPerms_filter_ne`. For the paths, the inverse map sends a word to its partial sums
+`pᵢ = ∑_{j < i} e_{w(j)}`; the last one is `v` exactly when `w` has `vᵢ` letters `i`, and the
+direction of a step is determined because the coordinate vectors are distinct.
+
+**Checks.**
+- Content `{0, 0, 1}`: the words `001`, `010`, `100`, and `3!/(2! 1!) = 3`.
+- `v = (2, 2)`: `6` paths; `v = 0`: one path, of length `0`, also in dimension `0`.
+- The fibre count holds for `n ≤ 6` and `#X ≤ 4` (brute force), and the path count for `d ≤ 3` and
+  `L ≤ 5`.
+- Negative control: for `n ≠ card M` there is no word of length `n` with content `M`, although
+  `Multiset.countPerms M ≥ 1`; the length must be the size of the content.
+- Negative control: with the steps `-eᵢ` also allowed, paths from `0` to `0` of length `2` exist,
+  and the length is no longer determined by `v`.
+
+### 3.4 Compositions and occupancy vectors
+
+*Needs:* Mathlib `Composition`, `Composition.card_boundaries_eq_succ_length`, `compositionEquiv`,
+`compositionAsSetEquiv`, `Finset.card_powersetCard`.
+
+- **Separators** (`exists_equiv_composition_powersetCard`). For `n, k ≥ 1`, sending a composition
+  `n = a₁ + ⋯ + aₖ` into positive parts to its partial sums `{a₁, a₁ + a₂, …, a₁ + ⋯ + aₖ₋₁}` is a
+  bijection onto the `(k - 1)`-element subsets of `{1, …, n - 1}` [StA, §1.2, p. 25; Ai,
+  Exercise 3.64, p. 132 <!-- UNVERIFIED -->].
+- **Count** (`card_composition_length`). For `n, k ≥ 1` there are `C(n - 1, k - 1)` compositions of
+  `n` with `k` parts [StA, §1.2, p. 25].
+
+With zero parts allowed, a composition of `n` into parts indexed by `X` is an occupancy vector
+`v : X → ℕ` with sum `n`, the list of fibre sizes of a map from an `n`-element set to `X`. The
+occupancy vectors of sum `n` number `multichoose(#X, n)`, which is Mathlib's
+`Finset.card_finsuppAntidiag_nat_eq_multichoose`. Those bounded by the multiplicities of a multiset
+`M` are the submultisets of `M` with `n` elements, and the submultisets of `M` of all sizes number
+`∏_a (count a M + 1)`, which is Mathlib's `Multiset.card_Iic`. Neither count is restated as a
+target.
+
+**Suggested proof:** Mathlib's `compositionEquiv` and `compositionAsSetEquiv` identify the
+compositions of `n` with the subsets of an `(n - 1)`-element set of separators, shifted to start at
+`0`. The composition has `k` parts exactly when its boundaries, with `0` and `n`, number `k + 1`
+(`Composition.card_boundaries_eq_succ_length`). Count with `Finset.card_powersetCard`.
+
+**Checks.**
+- `n = 4`, `k = 2`: the compositions `(1, 3), (2, 2), (3, 1)` have the separators `1, 2, 3`.
+- The bijection holds for `1 ≤ n ≤ 8`, `1 ≤ k ≤ 9` (brute force); for `k > n` both sides are empty.
+- Negative control: `n = 0`, `k = 1`: there is no composition, but `C(0 - 1, 1 - 1) = 1` with
+  natural subtraction; `n = 1`, `k = 0`: none, but `C(0, 0) = 1`.
+- `M = {0, 0, 1}` has `(2 + 1)(1 + 1) = 6` submultisets, of which `2` have two elements.
+
+### 3.5 Orbits of maps under relabelling
+
+*Needs:* §3.2, §3.4; ExponentialFormulaAndLabelledStructures §2.1; Mathlib `DomMulAct`,
+`MulAction.orbitRel`, `MulAction.prodOfSMulCommClass`, `Finpartition.ofSetoid`,
+`Finpartition.mem_part_ofSetoid_iff_rel`, `Setoid.ker`, `Sym.card_sym_eq_multichoose`,
+`Finset.card_powersetCard`, `Nat.Partition`, `Nat.stirlingSecond_succ_succ`,
+`Nat.stirlingSecond_succ_self_left`.
+
+Let `N` and `X` be finite types with `n` and `m` elements. The permutations of `N` act on the maps
+`N → X` by precomposition (Mathlib's action of `(Equiv.Perm N)ᵈᵐᵃ`), those of `X` by
+postcomposition, and the two actions commute, so their product acts (`relabelAction`). Being
+injective and being surjective are constant on the orbits of all three.
+
+- **Definitions** (`fibrePartition`, `fibreSizes`, `orbitsMeeting`). The fibre partition of `f` is
+  the partition of `N` into the nonempty fibres `f⁻¹(b)`. The fibre sizes of `f` are the multiset of
+  the numbers `#f⁻¹(b) ≠ 0`. `orbitsMeeting G P` is the number of orbits of `G` with an element
+  satisfying `P`.
+- **Source relabelled** (`exists_equiv_orbits_source`). `f ↦` its multiset of values is a bijection
+  from the orbits of `Perm N` onto the multisets of `n` elements of `X`; equivalently
+  `f ↦ (#f⁻¹(b))_b` is one onto the occupancy vectors of sum `n`. The injections correspond to the
+  `n`-element subsets of `X`, and the surjections to the vectors without a zero entry.
+- **Target relabelled** (`exists_equiv_orbits_target`). `f ↦` its fibre partition is a bijection
+  from the orbits of `Perm X` onto the partitions of `N` into at most `m` blocks. The injections
+  correspond to the partition into singletons, and the surjections to the partitions with `m`
+  blocks.
+- **Both relabelled** (`exists_equiv_orbits_both`). `f ↦` its fibre sizes is a bijection from the
+  orbits of the product onto the partitions of the integer `n` into at most `m` parts. The
+  injections correspond to `1 + ⋯ + 1`, and the surjections to the partitions with exactly `m`
+  parts.
+- **The twelvefold way** (`orbitsMeeting_source`, `orbitsMeeting_target`, `orbitsMeeting_both`). The
+  numbers of maps up to relabelling are the following [StA, §1.9, pp. 79–88, table p. 81; Ai, p. 34
+  <!-- UNVERIFIED -->], with `p_k(n)` the number of partitions of `n` with `k` parts and `[n ≤ m]`
+  equal to `1` if `n ≤ m` and to `0` otherwise.
+
+| Relabelled | All maps | Injections | Surjections |
+|---|---|---|---|
+| neither | `mⁿ` | `m(m - 1)⋯(m - n + 1)` | `m! S(n, m)` |
+| source | `multichoose(m, n)` | `C(m, n)` | `multichoose(m, n - m)` if `m ≤ n`, else `0` |
+| target | `S(n, 0) + ⋯ + S(n, m)` | `[n ≤ m]` | `S(n, m)` |
+| both | `p₀(n) + ⋯ + p_m(n)` | `[n ≤ m]` | `p_m(n)` |
+
+- **Two fewer blocks than points** (`Nat.stirlingSecond_add_two_left`).
+  `S(n + 2, n) = C(n + 2, 3) + 3 C(n + 2, 4)` [StA, §1.9, pp. 81–82].
+
+The targets are the last three rows. In the first row, the first two entries are Mathlib's
+`Fintype.card_fun` and `Fintype.card_embedding_eq`, and the third is §3.2. For `n, m ≥ 1` the number
+of surjections with the source relabelled is also `C(n - 1, m - 1)`, the count of §3.4: enumerate
+`X`, and the fibre sizes of a surjection are a composition of `n` with `m` parts.
+
+**Suggested proof:** two maps with equal occupancy vectors differ by a permutation of `N` assembled
+from bijections of the fibres; two maps with the same fibre partition differ by a bijection between
+their images, which extends to a permutation of `X`. If the fibre sizes agree as multisets, a
+permutation of `X` makes the occupancy vectors agree. For surjectivity of the three bijections, map
+the points according to the vector, or inject the at most `m` blocks into `X`. The counts follow
+from `Sym.card_sym_eq_multichoose` and `Finset.card_powersetCard`; for entry 6 by removing one point
+from each fibre; for entries 7 and 9 from the count of partitions into `k` blocks of
+ExponentialFormulaAndLabelledStructures §2.1. The value of `S(n + 2, n)` is an induction on `n` with
+`Nat.stirlingSecond_succ_succ` and `Nat.stirlingSecond_succ_self_left`.
+
+**Checks.**
+- `n = 3`, `m = 2`: the three rows are `4, 0, 2`, then `4, 0, 3`, then `2, 0, 1`.
+- `n = m = 0`: there is one map, injective and surjective, and every entry is `1`.
+- The bijections and all nine entries hold for `n ≤ 6`, `m ≤ 4` (brute force over orbits).
+- Negative control: `n = 1`, `m = 2`: no map is surjective, but `multichoose(2, 1 - 2)` is `1` with
+  natural subtraction; the condition `m ≤ n` is needed.
+- Negative control: `n = m = 2`: the orbits under both relabellings are `2`, while the occupancy
+  vectors are `3`; the fibre sizes must be taken without their order.
+- `S(4, 2) = 7 = C(4, 3) + 3 C(4, 4)`.
+
+### 3.6 Fibre profiles
+
+*Needs:* §3.2, §3.5; Mathlib `Finpartition`, `Finset.card_powersetCard`,
+`Nat.descFactorial_eq_factorial_mul_choose`.
+
+The **profile** of a map `f : N → X` records, for each `j ≥ 1`, the number `a_j` of elements of `X`
+with exactly `j` preimages. It is the multiplicity function of the multiset `fibreSizes f` of §3.5,
+so `∑_j j a_j = n`, and `k = ∑_j a_j` is the number of values of `f`.
+
+- **Fibre sizes are block sizes** (`map_card_parts_fibrePartition`). The block sizes of the fibre
+  partition of `f` are the fibre sizes of `f`.
+- **Fibre decomposition** (`exists_equiv_finpartition_embedding`). The maps `N → X` correspond to
+  the pairs `(P, ι)` of a partition `P` of `N` and an injection `ι` of the blocks of `P` into `X`:
+  the map `f` goes to its fibre partition with the injection `B ↦` the value of `f` on `B`.
+- **Profile refinement** (`exists_equiv_fibreSizes`). For every multiset `μ`, this restricts to a
+  bijection from the maps with fibre sizes `μ` onto the pairs `(P, ι)` in which `P` has block sizes
+  `μ` [StA, §1.9, pp. 83, 87–88; Ch, pp. 340–343 <!-- UNVERIFIED -->].
+- **Maps by number of values** (`card_ncard_range_eq_descFactorial_mul_stirlingSecond`). The maps
+  `N → X` with exactly `k` values number `m(m - 1)⋯(m - k + 1) S(n, k)` [StA, (1.96), p. 83].
+
+A map with a given profile is thus built by forming the blocks first and injecting them into the
+target second. The number of injections, `m(m - 1)⋯(m - k + 1)`, depends only on `k`, so the number
+of maps with profile `(a_j)` is this factor times the number of partitions of `N` with `a_j` blocks
+of size `j`. [BellPolynomialsAndRiordanArrays](../BellPolynomialsAndRiordanArrays/README.md) 4.2
+counts those partitions and evaluates the product as
+`m(m - 1)⋯(m - k + 1) n!/∏_j ((j!)^{a_j} a_j!)`. Nothing in this section uses that evaluation. At
+`k = m` the last target is the count of surjections of §3.2, the onto case; summed over `k` it is
+Mathlib's `Nat.pow_eq_sum_stirlingSecond_mul_descFactorial`.
+
+**Suggested proof:** the inverse of the decomposition sends `(P, ι)` to the map `a ↦ ι(B)` for the
+block `B` containing `a`; its nonempty fibres are the blocks of `P` because `ι` is injective. The
+refinement restricts the bijection along `map_card_parts_fibrePartition`. For the last target,
+factor a map through its image: there are `C(m, k)` images with `k` elements
+(`Finset.card_powersetCard`) and `k! S(n, k)` surjections onto each (§3.2), and
+`C(m, k) k! = m(m - 1)⋯(m - k + 1)` (`Nat.descFactorial_eq_factorial_mul_choose`).
+
+**Checks.**
+- `n = m = 0`: the one map has the empty profile and corresponds to the empty partition with the
+  empty injection; at `k = 0` the count is `1 · S(0, 0) = 1`.
+- `n = 4`, `m = 3`: the fibre sizes `{4}`, `{3, 1}`, `{2, 2}`, `{2, 1, 1}` occur for
+  `3, 24, 18, 36` maps, with sum `3⁴ = 81`.
+- The same case by number of values: `3 · S(4, 1) = 3`, `6 · S(4, 2) = 42 = 24 + 18` and
+  `6 · S(4, 3) = 36`.
+- `n = 5`, `m = 2`: the `30 = 2! S(5, 2)` surjections are `10` with fibre sizes `{4, 1}` and `20`
+  with `{3, 2}`.
+- The decomposition, the count for each profile and the count for each `k` hold for `n ≤ 6`,
+  `m ≤ 4` (brute force).
+- Negative control: pairing a partition with an arbitrary map of its blocks, not an injection, gives
+  `4 + 2 = 6` pairs at `n = m = 2`, not `2² = 4`.
+
 ### Dependencies
 
-Layer 3 uses Mathlib and Tau Ceti's number of cycles of a permutation (BelyiMaps 0.5); its prose
-corollaries use Layer 1 (1.1 and 1.2 in the counting forms) and
-ExponentialFormulaAndLabelledStructures 2.1.
+Sections 3.1 and 3.2 use Mathlib and Tau Ceti's number of cycles of a permutation (BelyiMaps 0.5);
+their prose corollaries use Layer 1 (1.1 and 1.2 in the counting forms) and
+ExponentialFormulaAndLabelledStructures 2.1. Sections 3.3 and 3.4 use Mathlib only. Section 3.5 uses
+§§3.2 and 3.4 and ExponentialFormulaAndLabelledStructures 2.1, and §3.6 uses §§3.2 and 3.5.
 
 ## Layer 4: generating functions
 
@@ -718,6 +940,9 @@ Layer 6 uses Layer 1 (1.2, 1.3, 1.4), Mathlib and SpecialFunctionsGamma 4.3.
 
 ## Downstream consumers
 
+- WordAndPermutationStatistics 1.3, 2.1 and 2.3: the words of given content and their count (3.3).
+- BellPolynomialsAndRiordanArrays 4.2: the profile refinement (3.6), from which it evaluates the
+  number of maps with prescribed fibre sizes.
 - BellPolynomialsAndRiordanArrays 5.4 and 6.4 (the special values of the partial Bell polynomials,
   and the Stirling and Lah arrays as exponential Riordan arrays): the signed Stirling numbers (1.1),
   orthogonality (1.4), the column generating functions of the first kind (4.2), the Lah numbers
@@ -743,7 +968,11 @@ Owned here:
   Stirling inversion (Layer 1);
 - the binomial recurrences, the values at `k = 2` and the power-sum formula (Layer 2);
 - the count of permutations by number of cycles with its two counting forms, the count of
-  surjections and the explicit formula (Layer 3);
+  surjections and the explicit formula, the words of given content, the maps with prescribed
+  occupancy vector and the unit-step paths with their multinomial counts, the compositions with a
+  given number of parts, the orbits of maps under relabelling with the twelvefold way, and the
+  decomposition of a map into its fibre partition and an injection of the blocks, by profile and by
+  number of values (Layer 3);
 - the column-to-bivariate step, the exponential generating functions of the first kind (signed and
   unsigned), the bivariate generating functions of the first kind and of the Lah numbers, the
   ordinary generating function of the second kind, the symmetric-function forms, the relation
@@ -766,19 +995,37 @@ Consumed, not restated:
   into `k` blocks as `S(n, k)` (2.1), the exponential generating functions `(eˣ - 1)ᵏ/k!` of the
   columns of `S` and `exp (eˣ - 1)` of the Bell numbers (2.2), and the bivariate generating function
   `exp (y (eˣ - 1))` of the second kind (1.1 with 2.1). This roadmap does not restate them; it uses
-  2.1 only in prose corollaries (3.2, 5.1). Its 2.3, the exponential generating function of
-  permutations whose cycle lengths satisfy a predicate, is the nearest result to 3.1 and 4.2; the
-  count of permutations by number of cycles and the first-kind generating functions are here.
+  2.1 in the twelvefold way (3.5) and in prose corollaries (3.2, 5.1). Its 2.3, the exponential
+  generating function of permutations whose cycle lengths satisfy a predicate, is the nearest result
+  to 3.1 and 4.2; the count of permutations by number of cycles and the first-kind generating
+  functions are here.
 - ClassicalArithmeticCompletion 2.18 and 2.39: the descent count and the Eulerian numbers, their
   symmetry and Worpitzky's identity at natural arguments. The polynomial form of Worpitzky's
-  identity is a prose corollary in 4.5.
+  identity is a prose corollary in 4.5. The relation between Eulerian and Stirling numbers stays in
+  4.5; that the descents of a permutation read as a word are counted by these Eulerian numbers is
+  WordAndPermutationStatistics 1.1.
+- Mathlib: the numbers of all maps and of injections (`Fintype.card_fun`,
+  `Fintype.card_embedding_eq`), the number of occupancy vectors of given sum
+  (`Finset.card_finsuppAntidiag_nat_eq_multichoose`) and the number of submultisets
+  (`Multiset.card_Iic`).
 - SpecialFunctionsGamma 4.3: the complex Lah numbers `Complex.lah` (copied verbatim) and the Lah
   expansions over `ℂ`. This roadmap owns the natural-number Lah numbers, the bridge, the inverse
   relations, the Stirling product, the counting interpretation and the generating function, and,
   as prose corollaries in 6.3, the Lah expansions over every commutative ring and the Lah
   involution.
 
-Nearby, not here:
+Owned by the consumers:
+- BellPolynomialsAndRiordanArrays 4.2: the number of set partitions with prescribed block sizes, and
+  with it the closed form of the number of maps with a given profile.
+- WordAndPermutationStatistics: descents, inversions and the major index of the words of 3.3, and
+  the `q`-analogue of their count.
+- PartitionProductsAndShapes: recurrences and generating functions of the numbers `p_k(n)` of 3.5;
+  here they are only the numbers of elements of sets of partitions.
+
+Nearby, not here: random allocations, the largest load and the number of empty boxes
+([BallsIntoBinsAndTwoChoices](../BallsIntoBinsAndTwoChoices/README.md), whose 2.1 uses the
+multinomial count of allocations in a route, and
+[PoissonApproximation](../PoissonApproximation/README.md)).
 [SpecialFunctionsGeneralizedHypergeometric](../SpecialFunctionsGeneralizedHypergeometric/README.md)
 3.4 expands the powers of the Euler operator `z d/dz` with the coefficients `S(k, j)` inside the
 statement of its differential equation, and SpecialFunctionsGamma 4.3 uses the recurrence of the Lah
@@ -794,7 +1041,8 @@ the polynomial identity over every ring. Tau Ceti's factorial moments of the Poi
 `∑ⱼ j^(k↓) rʲ/j! = rᵏ eʳ` that the route of 5.2 sums for every real `r`; 5.2 does not use them.
 
 Boundary in one sentence: a statement whose subject is the signed Stirling numbers, the Lah numbers
-in `ℕ`, the number of permutations with a given number of cycles, partitions into ordered blocks, an
+in `ℕ`, the number of permutations with a given number of cycles, maps between finite sets counted
+by their fibres or up to relabelling, words of given content, partitions into ordered blocks, an
 identity between the Stirling, Lah, Bell and Eulerian arrays, or Dobiński's formula is here; the
 number of cycles of a permutation with its sign formula, set partitions counted by `S(n, k)`, the
 exponential formula, the second-kind and Bell generating functions, Worpitzky's identity at natural
@@ -825,6 +1073,16 @@ arguments and the complex Lah numbers are with the suppliers above.
   `Equiv.Perm.decomposeOption_symm_apply`, `Fintype.equivFin`, `Finpartition`;
   `Equiv.Perm.SameCycle`, `Equiv.Perm.partition` and `Equiv.Perm.cycleType`, named in Conventions
   and in the Checks of 3.1; used in 3.1, 3.2, 6.2.
+- Words, compositions and orbits: `Multiset.countPerms` with `Multiset.countPerms_filter_ne`,
+  `Nat.multinomial` with `Nat.multinomial_spec` and `Nat.multinomial_insert`; `Composition` with
+  `Composition.card_boundaries_eq_succ_length`, `compositionEquiv` and `compositionAsSetEquiv`;
+  `Finset.card_powersetCard`, `Finset.card_finsuppAntidiag_nat_eq_multichoose`,
+  `Multiset.card_Iic`; `DomMulAct` (permutations of the source acting on maps),
+  `MulAction.orbitRel`, `MulAction.prodOfSMulCommClass` (the product of two commuting actions);
+  `Finpartition.ofSetoid` with `Finpartition.mem_part_ofSetoid_iff_rel`, `Setoid.ker`,
+  `Nat.Partition`, `Sym` with `Sym.card_sym_eq_multichoose`, `Fintype.card_fun`,
+  `Fintype.card_embedding_eq`, and `Nat.stirlingSecond_succ_self_left`
+  (`S(n + 1, n) = C(n + 1, 2)`); used in 3.3–3.6.
 - Symmetric polynomials: `MvPolynomial.esymm`, `MvPolynomial.hsymm`,
   `MvPolynomial.aeval_esymm_eq_multiset_esymm`, `Multiset.prod_X_add_C_coeff`; used in 4.4.
 - Formal power series: `PowerSeries.exp`, `PowerSeries.coeff_exp`, `PowerSeries.log`
@@ -870,7 +1128,7 @@ above; used in 3.1.
   and its part over the partitions with `k` blocks is `n!/k!` times the coefficient of `Xⁿ` in
   the `k`-th power of that of `c`; with 2.1, used for the second-kind bivariate form in 4.1.
 - 2.1: for a finset of size `n`, the finite partitions with `k` parts number `S(n, k)`; used in
-  the prose corollaries of 3.2 and 5.1.
+  3.5 and in the prose corollaries of 3.2 and 5.1.
 - 2.2: `k! ∑ₙ S(n, k) Xⁿ/n! = (eˣ - 1)ᵏ` and `∑ₙ ϖₙ Xⁿ/n! = exp (eˣ - 1)` over `ℚ`; over a
   commutative `ℚ`-algebra the column form follows from 1.1 with the weights `(0, 1, 1, …)` and
   2.1. Cited in 4.1 (Checks) and 5.1; not used in a route.
@@ -928,16 +1186,25 @@ falling factorials and conversely over `ℂ` with these coefficients; used in 6.
   of partitions with k parts and block enumerations). It has no number of cycles as a definition, no
   sign formula, no symmetric-function forms, no congruence for prime powers, no Dobiński formula at
   real r and no bridge to the complex Lah numbers.
+- AxiomMath, *EnumerativeCombinatorics*
+  (https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1, Apache-2.0), under
+  EnumerativeCombinatorics/: Counting/Multiset.lean and LatticePath/UnitStep.lean for 3.3
+  (ncard_latticePaths), Counting/Composition.lean for 3.4, Counting/TwelvefoldWay.lean for 3.5
+  (card_quot_ballsEquiv) and Counting/SetPartition.lean for 3.5 and 3.6. Its equivalences of maps
+  are relations, not orbits of group actions. This map is a reading aid; the definitions there are
+  not prescriptive.
 - atlas-lean, at commit f99a5a5dc, proves that the finite partitions of a finset are counted by the
   Bell numbers (Finpartition.card_eq_bell), as cited by ExponentialFormulaAndLabelledStructures.
 
 ## References
 
 - [Ai] M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007:
-  Exercises 2.41, 2.46, pp. 76–77.
+  Exercises 2.41, 2.46, pp. 76–77; p. 34 and Exercise 3.64, p. 132 <!-- UNVERIFIED: the last
+  two -->.
 - [Ch] Ch. A. Charalambides, *Enumerative Combinatorics*, Chapman & Hall/CRC, 2002: Theorems 8.1,
   8.3, Corollary 8.1, pp. 280–283; Theorem 8.7, (8.26), p. 293; Theorem 8.11, p. 298;
-  Definition 8.2, (8.39), p. 302; (8.44), Remark 8.6, Theorems 8.14, 8.18, 8.19, pp. 302–309.
+  Definition 8.2, (8.39), p. 302; (8.44), Remark 8.6, Theorems 8.14, 8.18, 8.19, pp. 302–309;
+  pp. 340–343 (occupancy) <!-- UNVERIFIED -->.
 - [Co] L. Comtet, *Advanced Combinatorics*, revised and enlarged ed., Reidel, 1974: Theorem 3.3B,
   [3j], p. 135; Chapter III, Exercise 2, p. 156; Theorems 5.2C–D, [2d]–[2e], pp. 207–208;
   §5.4, [4a], and Theorem 5.4A, [4d], p. 210; Chapter V, Exercise 11, p. 225.
@@ -952,3 +1219,6 @@ falling factorials and conversely over `ℂ` with these coefficients; used in 6.
   2012: Lemma 1.3.6, Proposition 1.3.7, (1.28), (1.29), pp. 26–27; Proposition 1.4.4, (1.37), p. 33;
   (1.94a), (1.94c), (1.94d), p. 74; §1.9, p. 75; Proposition 1.9.1, p. 76. Page numbers are those of
   the printed book.
+- [StA] The author's version of [St], dated 15 July 2011 (https://math.mit.edu/~rstan/ec/), with the
+  same theorem and equation numbers and its own page numbers, used in 3.3–3.6: §1.2, p. 25; (1.22),
+  (1.23), p. 27; Proposition 1.2.1, p. 28; §1.9, (1.96), pp. 79–88.

@@ -1,0 +1,12 @@
+# Progress log: RiffleShufflesAndFiniteFieldPolynomials
+
+An append-only record of what landed on the RiffleShufflesAndFiniteFieldPolynomials roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"1de29a6b46001f1d61790c7bc89fc7fd5a43220b","prs":[59454,59456],"roadmap":"RiffleShufflesAndFiniteFieldPolynomials","to_sha":"ad6103861cb942a2d428fa5809705027a3c65a73"}-->
+## RiffleShufflesAndFiniteFieldPolynomials: 2026-12-14 to 2026-12-15 (`1de29a6` to `ad61038`)
+
+The roadmap opened with its two foundation stones. On the polynomial side, the bridge to the Diaconis–McGrath–Pitman theorem is in place: [the number of monic irreducible polynomials of degree d over a finite field with q elements equals the number of Lyndon words of length d on q letters](https://taucetiproject.org/docs/TauCeti/FieldTheory/Finite/Irreducible/Lyndon.html#Polynomial.ncard_monicIrreduciblesOfDegree_eq_card_isLyndon), stated for any finite domain (TauCeti#59456). A companion lemma records that over an infinite domain the count [is zero](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Monic/Irreducible.html#Polynomial.ncard_monicIrreduciblesOfDegree_eq_zero_of_infinite), the set being empty or infinite.
+
+On the shuffle side, [standardization of words](https://taucetiproject.org/docs/TauCeti/Data/Fin/Tuple/Standardize.html#Tuple.standardize) and [the q-shuffle](https://taucetiproject.org/docs/TauCeti/Probability/RiffleShuffle/Basic.html#TauCeti.Probability.riffleShuffle), the law of the standardization of a uniform random word, are defined, and the composition law is proved: [an a-shuffle convolved with a b-shuffle is an ab-shuffle](https://taucetiproject.org/docs/TauCeti/Probability/RiffleShuffle/Basic.html#TauCeti.Probability.riffleShuffle_mconv) (TauCeti#59454). The proof runs through the identity that [the product of two standardizations is the standardization of a word on the lexicographically ordered product alphabet](https://taucetiproject.org/docs/TauCeti/Data/Fin/Tuple/Standardize.html#Tuple.standardize_mul_standardize). Supporting work covers the order-theoretic description of standardization, the degenerate 0- and 1-shuffles, and uniform laws on products. The Bayer–Diaconis formula for the mass of a single permutation has not landed, nor has the quasisymmetric generating polynomial it is meant to come from.

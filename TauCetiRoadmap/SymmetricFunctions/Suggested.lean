@@ -1,6 +1,10 @@
 import Mathlib
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Skew
+import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.Basic
+import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import TauCeti.Combinatorics.Young.Rect.Basic
 import TauCeti.Combinatorics.Young.HookLength.Basic
 import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
@@ -13,7 +17,6 @@ import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.RepresentationTheory.Tensor.Induction.Trace
 import TauCeti.RepresentationTheory.Induction.ClassFunction
-import TauCetiRoadmap.PlanePartitions.Suggested
 
 /-!
 # Symmetric functions: target signatures
@@ -24,11 +27,12 @@ specification; discharging these statements finishes neither a layer nor the roa
 Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: the Cauchy identity in
 its `h ⊗ m` form and the dual Cauchy identity in two finite alphabets (§1.5); the Cauchy kernels
 in two infinite alphabets (§1.6); the involution `ω_d` and the multiplicative bases of the
-symmetric polynomials in `d` variables (§1.7); the Gale–Ryser theorem (§1.3); the hook-content
-formula in `ℤ[q]` (§3.2); MacMahon's box formula in `ℤ[q]` (§3.5); the values of the monomial
-functions at `1ⁿ` (§3.6); quasisymmetric polynomials, the fundamental quasisymmetric polynomials,
-and Gessel's expansion of a Schur polynomial of a straight shape (§§5.1, 5.3); the major-index
-formula for standard tableaux (§5.3); the block embedding of `Sₖ ≀ Sₘ`, the representation
+symmetric polynomials in `d` variables (§1.7); the Gale–Ryser theorem (§1.3); the descents of
+standard skew tableaux (§2.6); the hook-content formula in `ℤ[q]` (§3.2); the bijection of boxed
+plane partitions with rectangular tableaux and MacMahon's box formula in `ℤ[q]` (§3.5); the values
+of the monomial functions at `1ⁿ` (§3.6); the fundamental quasisymmetric polynomials and Gessel's
+expansion of a skew Schur polynomial (§§5.1, 5.3); the major-index formula for standard tableaux
+(§5.3); the block embedding of `Sₖ ≀ Sₘ`, the representation
 `σ ≀ τ` with its character, the Frobenius characteristic of a wreath-induced character and the
 Schur positivity of plethysm (Layer 6).
 
@@ -36,7 +40,9 @@ The ring `Λ_R` of SchurWeyl §7.5 is Tau Ceti's `TauCeti.SymmetricFunction R`, 
 specializations, `ω`, Hall form, Cauchy elements, power series and stable Frobenius
 characteristic; the statements of §§1.6–1.7 and Layer 6 use it. Plethysm (§4.3) is not built at
 the pins, so Layer 6 is stated for every operation with the three properties that characterize
-plethysm in §4.3 (`IsPlethysm`). Not stated here: the other statements of Layers 1–5, which
+plethysm in §4.3 (`IsPlethysm`). The expansion of §5.2 is about the labelled posets and linear
+extensions of LabelledPosetsAndRankSelection §1.1, which are not defined a second time here. Not
+stated here either: the other statements of Layers 1–5, which
 `README.md` specifies against the Tau Ceti declarations it names; those about the stable ring
 `QSym`, the noncommutative symmetric functions and the λ-ring structure on `Λ_R` need carriers
 that are themselves targets of the roadmap.
@@ -231,6 +237,50 @@ theorem exists_basis_hsymmPart :
 
 end FiniteOmega
 
+/-! ## Layer 2: descents of standard skew tableaux (§2.6) -/
+
+section Descents
+
+variable {μ lam : YoungDiagram}
+
+/-- The zero-indexed **descents** of a standard skew tableau of shape `lam / μ`: the `i` such that
+the entry `i + 1` lies in a row strictly below the entry `i` (§2.6). -/
+def skewDescents (T : TauCeti.SkewStandardYoungTableau μ lam) : Finset ℕ :=
+  open Classical in
+  (range (lam.card - μ.card)).filter fun i =>
+    ∃ c c' : ↥(lam.cells \ μ.cells), (T c : ℕ) = i ∧ (T c' : ℕ) = i + 1 ∧ c.1.1 < c'.1.1
+
+/-- **The dichotomy** (§2.6): `i` is a descent exactly when the entry `i + 1` lies in a column
+weakly to the left of the entry `i`. -/
+theorem mem_skewDescents_iff_col_le (T : TauCeti.SkewStandardYoungTableau μ lam)
+    (c c' : ↥(lam.cells \ μ.cells)) (h : (T c' : ℕ) = T c + 1) :
+    (T c : ℕ) ∈ skewDescents T ↔ c'.1.2 ≤ c.1.2 := by
+  sorry
+
+/-- **Transposition complements the descents** (§2.6). -/
+theorem skewDescents_transpose (T : TauCeti.SkewStandardYoungTableau μ lam) :
+    skewDescents T.transpose = range (lam.card - μ.card - 1) \ skewDescents T := by
+  sorry
+
+/-- The zero-indexed **descents** of a standard tableau of a straight shape: the `i` such that the
+entry `i + 1` lies in a row strictly below the entry `i` (§2.6). -/
+def descents (T : TauCeti.StandardYoungTableau μ) : Finset ℕ :=
+  open Classical in
+  (range μ.card).filter fun i =>
+    ∃ c c' : μ.cells, (T c : ℕ) = i ∧ (T c' : ℕ) = i + 1 ∧ c.1.1 < c'.1.1
+
+/-- The two notions of descent agree on a straight shape (§2.6). -/
+theorem descents_botEquiv (T : TauCeti.SkewStandardYoungTableau ⊥ μ) :
+    descents (TauCeti.SkewStandardYoungTableau.botEquiv μ T) = skewDescents T := by
+  sorry
+
+/-- The **major index** of a standard tableau: the zero-indexed descent `i` contributes
+`i + 1` (§2.6). -/
+def majorIndex (T : TauCeti.StandardYoungTableau μ) : ℕ :=
+  ∑ i ∈ descents T, (i + 1)
+
+end Descents
+
 /-! ## Layer 3: specializations -/
 
 /-- The `q`-integer `[m]_q = 1 + q + ⋯ + q^{m-1}` in `ℤ[q]`; `[0]_q = 0`. -/
@@ -252,13 +302,24 @@ theorem principalSpecialization_diagramSchurPoly_mul_prod_hookLength (n : ℕ) (
       Polynomial.X ^ (∑ c ∈ μ.cells, c.1) * ∏ c ∈ μ.cells, qInt (n + c.2 - c.1) := by
   sorry
 
+/-- **Boxed plane partitions are rectangular tableaux** (§3.5): the antitone maps
+`Fin a × Fin b → Fin (c + 1)` correspond to the semistandard tableaux of the `a × b` rectangle with
+entries below `a + c`, by `T (i, j) = π (a - 1 - i, b - 1 - j) + i`. The sum of the entries of the
+tableau, numbered from zero, exceeds the size of `π` by `b * (a choose 2)`. -/
+theorem exists_equiv_boundedSSYT_rect (a b c : ℕ) :
+    ∃ e : {π : Fin a × Fin b → Fin (c + 1) // Antitone π} ≃
+        TauCeti.BoundedSSYT (a + c) (YoungDiagram.rect a b),
+      ∀ π, (∀ (i : Fin a) (j : Fin b), (e π).1 i j = (π.1 (i.rev, j.rev) : ℕ) + i) ∧
+        ∑ u ∈ (YoungDiagram.rect a b).cells, (e π).1 u.1 u.2 =
+          (∑ p, (π.1 p : ℕ)) + b * a.choose 2 := by
+  sorry
+
 /-- **MacMahon's box formula** (§3.5): the generating function by size of the plane partitions
-in the `a × b × c` box, with denominators cleared. A plane partition in the box is a
-`PlanePartition` of PlanePartitions §1.1 satisfying `IsInBox a b c` (PlanePartitions §1.3), whose
-`boxEquiv` identifies these with the antitone maps `Fin a × Fin b → Fin (c + 1)`. -/
+in the `a × b × c` box, with denominators cleared. A plane partition in the box is a function on
+`Fin a × Fin b` with values at most `c`, weakly decreasing in each argument. -/
 theorem sum_planePartition_mul_prod (a b c : ℕ) :
-    (∑ π : {π : TauCetiRoadmap.PlanePartitions.PlanePartition // π.IsInBox a b c},
-          (Polynomial.X : ℤ[X]) ^ π.1.size) *
+    (∑ π ∈ (univ : Finset (Fin a × Fin b → Fin (c + 1))).filter Antitone,
+          (Polynomial.X : ℤ[X]) ^ (∑ p, (π p : ℕ))) *
         ∏ i ∈ range a, ∏ j ∈ range b, qInt (i + j + 1) =
       ∏ i ∈ range a, ∏ j ∈ range b, qInt (i + j + c + 1) := by
   sorry
@@ -274,19 +335,6 @@ theorem eval_one_msymm_mul {n k : ℕ} (μ : k.Partition) (hμ : μ.parts.card �
   sorry
 
 /-! ## Layer 5: quasisymmetric polynomials and Gessel's expansion -/
-
-/-- A polynomial in the ordered alphabet `Fin d` is **quasisymmetric** when the coefficient of
-`∏ᵢ x_{φ i}^{aᵢ}`, for positive exponents `a`, is the same for every strictly increasing `φ`
-(§5.1). -/
-def IsQuasisymmetric {d : ℕ} {R : Type*} [CommSemiring R] (p : MvPolynomial (Fin d) R) : Prop :=
-  ∀ (k : ℕ) (a : Fin k → ℕ), (∀ i, 0 < a i) → ∀ φ ψ : Fin k ↪o Fin d,
-    p.coeff (∑ i, Finsupp.single (φ i) (a i)) = p.coeff (∑ i, Finsupp.single (ψ i) (a i))
-
-/-- Symmetric polynomials are quasisymmetric (§5.1). A sanity check that `IsQuasisymmetric` is the
-intended predicate, not a headline of the roadmap. -/
-theorem isQuasisymmetric_of_isSymmetric {d : ℕ} {R : Type*} [CommSemiring R]
-    {p : MvPolynomial (Fin d) R} (hp : p.IsSymmetric) : IsQuasisymmetric p := by
-  sorry
 
 /-- **The fundamental quasisymmetric polynomial** of degree `n` in `d` variables attached to a
 set `D` of zero-indexed descent positions: the sum of `x_{f 0} ⋯ x_{f (n-1)}` over the weakly
@@ -305,17 +353,14 @@ theorem isQuasisymmetric_fundamentalQuasisymmetric (d n : ℕ) (R : Type*) [Comm
     (D : Finset ℕ) : IsQuasisymmetric (fundamentalQuasisymmetric d n R D) := by
   sorry
 
-/-- The zero-indexed **descents** of a standard tableau: the `i` such that the entry `i + 1` lies
-in a row strictly below the entry `i` (§5.3). -/
-def descents {μ : YoungDiagram} (T : TauCeti.StandardYoungTableau μ) : Finset ℕ :=
-  open Classical in
-  (range μ.card).filter fun i =>
-    ∃ c c' : μ.cells, (T c : ℕ) = i ∧ (T c' : ℕ) = i + 1 ∧ c.1.1 < c'.1.1
-
-/-- The **major index** of a standard tableau: the zero-indexed descent `i` contributes
-`i + 1`. -/
-def majorIndex {μ : YoungDiagram} (T : TauCeti.StandardYoungTableau μ) : ℕ :=
-  ∑ i ∈ descents T, (i + 1)
+/-- **Gessel's expansion** (§5.3), in `d` variables: `s_(lam/μ) = ∑_T F_{Des(T)}` over the standard
+skew tableaux of shape `lam / μ`. -/
+theorem skewSchurPoly_eq_sum_fundamentalQuasisymmetric (d : ℕ) (R : Type*) [CommRing R]
+    {μ lam : YoungDiagram} (h : μ ≤ lam) :
+    TauCeti.skewSchurPoly d R μ lam =
+      ∑ T : TauCeti.SkewStandardYoungTableau μ lam,
+        fundamentalQuasisymmetric d (lam.card - μ.card) R (skewDescents T) := by
+  sorry
 
 /-- **Gessel's expansion** (§5.3) for a straight shape, in `d` variables:
 `s_μ = ∑_T F_{Des(T)}` over the standard tableaux of shape `μ`. -/
