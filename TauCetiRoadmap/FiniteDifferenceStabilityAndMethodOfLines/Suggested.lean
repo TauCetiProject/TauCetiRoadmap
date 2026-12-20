@@ -735,7 +735,7 @@ end Viscosity
 #check @Module.End.maxGenEigenspace
 #check @Module.End.eigenspace
 #check @NormedSpace.exp
-#check @fourierBasis
+#check @AddCircle.fourierBasis
 #check @taylor_mean_remainder_lagrange
 #check @Complex.norm_le_of_forall_mem_frontier_norm_le
 #check @connectedComponentIn

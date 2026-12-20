@@ -1,0 +1,12 @@
+# Progress log: GeometricWaveEquations
+
+An append-only record of what landed on the GeometricWaveEquations roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"c20d2219cf1d7eb6b3d2dd82bf308e32efb98897","prs":[57394],"roadmap":"GeometricWaveEquations","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+## GeometricWaveEquations: 2026-12-11 to 2026-12-13 (`c20d221` to `5979d7e`)
+
+The roadmap's first work is the algebra of the null form, from a single pull request (TauCeti#57394). It defines the wave operator [`waveOp`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Wave/Operator.html#TauCeti.waveOp), `P = ∂ₜ² − Δ`, and the null form [`nullFormQ₀`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Wave/NullForm.html#TauCeti.nullFormQ₀), `Q₀(φ, ψ) = ∂ₜφ∂ₜψ − ∇φ·∇ψ`. It also proves the Leibniz rule for the wave operator, [`two_mul_nullFormQ₀`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Wave/NullForm.html#TauCeti.two_mul_nullFormQ₀): `2Q₀(φ, ψ) = P(φψ) − φPψ − ψPφ`. This version assumes the time and space sections are `C²`, and [a variant](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Wave/NullForm.html#TauCeti.two_mul_nullFormQ₀_of_contDiffAt) assumes joint `C²` regularity. For free waves the rule gives `Q₀ = ½P(φψ)`, which is how the bilinear estimates will be reached.
+
+The symbol identities on the cone come with it, proved in any real inner product space. One example is [the factorisation](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/CauchySchwarzDefect.html#TauCeti.two_mul_norm_mul_norm_sub_inner) `2(|η||ζ| − η·ζ) = (|η| + |ζ| + |η + ζ|)(|η| + |ζ| − |η + ζ|)`, and another is a Heron-type factorisation of the Gram defect `|η|²|ζ|² − (η·ζ)²`. The roadmap's two bounds on `|η ∧ ζ|²` also land, with explicit constants [4](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/CauchySchwarzDefect.html#TauCeti.norm_sq_mul_norm_sq_sub_inner_sq_le_four_mul_norm_add_norm_sub_norm_add) and [2](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/CauchySchwarzDefect.html#TauCeti.norm_sq_mul_norm_sq_sub_inner_sq_le_two_mul_norm_add_sub_abs). Two parts of §1.1 have not landed: the forms `Q_{αβ}` and Lorentz invariance. The Foschi–Klainerman and Klainerman–Machedon estimates have not been started.

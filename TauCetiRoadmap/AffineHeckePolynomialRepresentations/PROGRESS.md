@@ -1,0 +1,12 @@
+# Progress log: AffineHeckePolynomialRepresentations
+
+An append-only record of what landed on the AffineHeckePolynomialRepresentations roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"40979e5ecdb7e5e04270a71466f5c533dfd13a52","prs":[59778],"roadmap":"AffineHeckePolynomialRepresentations","to_sha":"bc7cb2e1eadb2c76f818a520eb6957b25df51b1f"}-->
+## AffineHeckePolynomialRepresentations: 2026-12-15 to 2026-12-15 (`40979e5` to `bc7cb2e`)
+
+The roadmap's first contribution is the polynomial Demazure–Lusztig operator itself (TauCeti#59778). The [Demazure–Lusztig operator](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Demazure/Lusztig.html#TauCeti.demazureLusztig) for a pair of distinct variables is defined over any commutative ring and any parameter t as `t f - (t X_i - X_j) ∂f`. Here ∂ is the existing integral divided difference, so no denominator is ever inverted. Over a division ring where the two variables stay distinct, [it agrees with](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Demazure/Lusztig.html#TauCeti.map_demazureLusztig) the familiar quotient formula `t f + ((t X_i - X_j)/(X_i - X_j))(s f - f)`. The operators satisfy the [quadratic Hecke relation](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Demazure/Lusztig.html#TauCeti.demazureLusztig_sq) `T² = (t-1)T + t` and the [braid relation](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Demazure/Lusztig.html#TauCeti.adjDemazureLusztig_braid), operators on disjoint pairs commute, and the [cross relation](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Demazure/Lusztig.html#TauCeti.demazureLusztig_X_left_mul_demazureLusztig) `T_i X_i T_i = t X_{i+1}` holds. The roadmap's sample values are checked as well, `T(1) = t`, `T(X_i) = X_{i+1}` and `T(X_{i+1}) = t X_i + (t-1) X_{i+1}`, which pins down the inverse-lattice convention.
+
+Everything here acts on ordinary polynomials. The extension to Laurent polynomials, the Bernstein relation for general `X^λ` (only the degree-one case `T(X_i f) = X_{i+1} T f - (t-1) X_{i+1} f` is here), faithfulness, and any factoring through an affine Hecke algebra are still to come. The centre and the principal series have not been started.

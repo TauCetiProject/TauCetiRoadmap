@@ -1,43 +1,50 @@
-<!--tauceti-status:v1 {"roadmap":"SolidAnalyticRings","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"spectral §1.1-1.4; compact projective generator and free solid measures; product tensor, flatness and derived reflection of §1.5","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"b28830e186487178e407fe9a8e91f3a8a7d458686a362e7ab72035b6f63dde5d","roadmap":"SolidAnalyticRings","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"SolidAnalyticRings","to_sha":"065d36b321dbe968ff5cf845f6f55a8cce0ac8b9","ts":"2026-12-17T07:28:17Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"spectral §1.1–1.4; separator for ∏ℤ, free solid measures ℤ■[S], tensor uniqueness; product tensor, flatness and derived reflection of §1.5","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"§5.1 coefficient datum; stages V_f, transitions and block maps of §5.2; the completed countable-sum formula of §5.3–5.4","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"5d0add6ec8087e0ac35ca22bbfdf963f6086dda4f4a82ddcdacda1b8e07737cc","roadmap":"SolidAnalyticRings","to_sha":"065d36b321dbe968ff5cf845f6f55a8cce0ac8b9"}-->
 # Status: SolidAnalyticRings
 
-This file documents the status of the SolidAnalyticRings roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the SolidAnalyticRings roadmap up until `065d36b` (2026-12-17T07:28:17Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Much of the light solid abelian theory (§1.5) is done: the solid category is Grothendieck abelian, solidification exists, and the closed symmetric monoidal reflection is built on the internal projectivity of the null-sequence module. The compact projective generator, the free solid measures and the derived reflection are still open in Layer 1. No spectral work has started, so §1.1–1.4 and Layers 2–7 are untouched.
+**At a glance.** Most of the integer-coefficient light solid theory of §1.5 is done. The solid category is Grothendieck abelian, solidification and the closed monoidal reflection exist, ℝ solidifies to zero, and ∏ℤ is now the solidification of the null-sequence module and a projective, finitely presentable solid module. Still open in Layer 1 are the separator half of the generator theorem, the free solid measures, the derived reflection and all the spectral work of §1.1–1.4. Layer 5 has started with the combinatorics of proper profiles. Layers 2, 3, 4, 6 and 7 are untouched.
 
 ### Named results
 
-- **Internal projectivity of the convergent sequence** — internal Hom out of the free light condensed module on ℕ∪{∞} preserves epimorphisms in every universe, and so does internal Hom out of the null-sequence module. These are the §1.3 statements ([`internallyProjective_free_liftedSequence`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Sequence.html#TauCeti.internallyProjective_free_liftedSequence), [`internallyProjective_nullSeq`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/NullSequence/Projective.html#TauCeti.internallyProjective_nullSeq)).
-- **Light solid modules are Grothendieck abelian** — the full subcategory is closed under all small colimits and limits, and also under kernels, cokernels and extensions ([`isGrothendieckAbelian_lightSolid`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Reflection.html#TauCeti.isGrothendieckAbelian_lightSolid)).
-- **Light solidification** — the inclusion of solid modules has a left adjoint ([`isLightSolid_isRightAdjoint`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Reflection.html#TauCeti.isLightSolid_isRightAdjoint)).
-- **The closed symmetric monoidal reflection** — solid modules carry a closed symmetric monoidal structure for which solidification is strong braided monoidal. The tensor product is the solidified ambient tensor, and the unit is the discrete coefficient ring. Only existence is proved, not uniqueness ([`isLightSolid_closed_monoidal_reflection`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Monoidal.html#TauCeti.isLightSolid_closed_monoidal_reflection)).
-- **Discrete modules are solid** — the README's basic example: on a discrete module, 1−σ* is inverted by finite tail sums ([`isLightSolid_discrete`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Discrete.html#ModuleCat.isLightSolid_discrete)).
+- **Light solidification** — light solid modules form a Grothendieck abelian full subcategory, closed under limits, colimits and extensions, whose inclusion has a left adjoint ([`isGrothendieckAbelian_lightSolid`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Reflection.html#TauCeti.isGrothendieckAbelian_lightSolid), [`isLightSolid_isRightAdjoint`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Reflection.html#TauCeti.isLightSolid_isRightAdjoint)).
+- **The closed symmetric monoidal reflection** — solid modules carry a closed symmetric monoidal structure, with the solidified tensor and the discrete coefficient ring as unit, and solidification is strong braided monoidal for it. Existence is proved; uniqueness is not ([`isLightSolid_closed_monoidal_reflection`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Monoidal.html#TauCeti.isLightSolid_closed_monoidal_reflection)).
+- **∏ℤ is the solidified null sequence** — for a quotient R of ℤ, the solidification of the null-sequence module is ∏_ℕ R, with the unit sent to the null sequence of unit vectors. This is the README's check P■ ≅ ∏_ℕℤ ([`lightSolidificationNullSeqIso`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Projective.html#TauCeti.lightSolidificationNullSeqIso)).
+- **∏ℤ is compact projective** — ∏_ℕ R is [projective](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Projective.html#TauCeti.projective_lightSolidPi) and [finitely presentable](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Projective.html#TauCeti.isFinitelyPresentable_lightSolidPi) among light solid modules. This is two of the three properties the generator theorem asks of it.
+- **The solidification of ℝ vanishes** — the harmonic-series obstruction kills the light solidification of ℝ, and of every real topological vector space ([`isZero_leftAdjoint_obj_lightCondModOfTop_real`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Real.html#TauCeti.isZero_leftAdjoint_obj_lightCondModOfTop_real)).
 
 ### Notable definitions and infrastructure
 
-- **Solidity** ([`IsLightSolid`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Basic.html#TauCeti.IsLightSolid)) — invertibility of 1−σ* on internal Hom out of the null-sequence module. It is proved equivalent to unique solvability of the difference equation on test families, and to [locality for the null-sequence test maps](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Basic.html#TauCeti.isLightSolid_eq_isLocal). The locality form is what makes the reflection an ordinary Bousfield localization.
-- **The null-sequence module** ([`nullSeq`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/NullSequence/Basic.html#TauCeti.nullSeq)) — the free module on the convergent sequence, reduced at ∞, together with its shift. It is built from a general [reduced free module](https://taucetiproject.org/docs/TauCeti/Condensed/Light/ReducedFree.html#TauCeti.reducedLightFree) that splits off the marked point as a retract.
-- **Finite-support computation** ([`nullSeqHomEquivFinsupp`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/NullSequence/Discrete/Basic.html#ModuleCat.nullSeqHomEquivFinsupp)) — maps from the null sequence to a discrete module are finitely supported coefficient sequences, uniformly so in profinite families. This pins down the sign and direction of σ* that the README fixes.
+- **Solidity and the null-sequence module** — [`IsLightSolid`](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Basic.html#TauCeti.IsLightSolid) asks that 1−σ* be invertible on internal Hom out of the [null-sequence module](https://taucetiproject.org/docs/TauCeti/Condensed/Light/NullSequence/Basic.html#TauCeti.nullSeq). That module is internally projective, [projective](https://taucetiproject.org/docs/TauCeti/Condensed/Light/NullSequence/Projective.html#TauCeti.projective_nullSeq) and finitely presentable. Its projectivity is what makes ∏ℤ projective.
+- **Summation in solid modules** — [tail sums](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Summation.html#TauCeti.IsLightSolid.tailSum) and [sums](https://taucetiproject.org/docs/TauCeti/Condensed/Light/Solid/Summation.html#TauCeti.IsLightSolid.sum) of profinite families of null sequences, which are linear, natural and allow interchange of summation. They are how maps out of ∏ℤ are built.
+- **Proper profiles** — [`ProperProfile`](https://taucetiproject.org/docs/TauCeti/Order/Northcott/Profile.html#TauCeti.ProperProfile), the natural-valued functions with finite sublevel sets. Every proper profile on a product [dominates a sum f(i)+g(k)](https://taucetiproject.org/docs/TauCeti/Order/Northcott/Profile.html#TauCeti.ProperProfile.exists_prodAdd_le), and the sum functor is final. This indexes the completed-sum colimit of Layer 5.
 
 ### Roadmap coverage
 
-Layer 1 is partial. The integer-coefficient parts have landed: the internal projectivity of §1.3, the solidity test and its equivalent forms, and in §1.5 the abelian structure, the reflection, the closed monoidal reflection, solidity of discrete modules, and closure of solid modules under internal Hom and extensions. Several parts of Layer 1 are not established here:
-- the spectral ambient category, discreteness and spectral solidity of §1.1, §1.2 and §1.4;
-- the cross-universe comparisons of the marked diagram in §1.3;
-- in §1.5, the compact projective generator ∏ℤ and free solid measures, the product-tensor and flatness theorems, solidification of ℝ, and the derived solid subcategory.
+**Layer 1 is partial.** The §1.3 internal projectivity is done in every universe, but its cross-universe comparisons of the marked diagram are not. Done in §1.5: the solidity test in its equivalent forms, the abelian structure and reflection, the closed monoidal reflection, solidity of discrete modules and their products, closure under internal Hom and extensions, the vanishing of ℝ's solidification, and the identification of ∏ℤ as the projective, finitely presentable solidification of the null sequence. Open in §1.5 (the tree index has none of these):
 
-Layers 2–7, from solid spectra through the analytic structures, are untouched.
+- the separator property of ∏ℤ and the assembled `isLightSolid_reflective_and_generator`;
+- uniqueness of the tensor;
+- the free solid measures ℤ■[S] for general light profinite S;
+- the product-tensor and flatness theorems;
+- the derived reflection.
+
+The spectral sections §1.1, §1.2 and §1.4 are untouched.
+
+**Layer 5 is partial.** The profile-only part of §5.2 is proved: the two-index comparison, its finality, and the failure of ω₁-filteredness. Nothing that depends on the coefficient datum has landed. That leaves §5.1, the stages V_f and block maps of §5.2, and §5.3–5.4 open.
+
+**Layers 2, 3, 4, 6 and 7 are untouched.**
 
 ## The frontier
 
-- **The compact projective generator** — prove the §1.5 statement `isLightSolid_reflective_and_generator`. It identifies the free solid measure ℤ■[S] with lim ℤ[S_n] ≅ ∏ℤ, and makes ∏_ℕℤ a solid, projective, finitely presentable separator. The reflection and the finite-support computations are already in place, so the free-measure identification is the remaining work.
-- **The derived solid reflection** — prove `derivedLightSolid_isRightAdjoint`: complexes whose cohomology sheaves are all solid form a reflective subcategory. Nothing toward it has landed.
-- **Product tensor and flatness** — show that (∏_Iℤ)⊗ᴸ■(∏_Jℤ) ≅ ∏_(I×J)ℤ for countable I and J, and that ∏_ℕℤ is flat for the solid tensor. Both need the generator and the derived tensor.
-- **Remaining §1.3–1.5 details** — the marked-diagram comparisons across universes u≤v≤w, the vanishing of ℝ's solidification, and uniqueness of the solid tensor product.
-- **Condensed spectra (§1.1–1.4)** — the hypercomplete spectral site, δ, and spectral solidity. This work rests on the EnhancedDerivedSheaves and GeneralizedCohomology suppliers, and it gates all of Layers 2–7.
+- **The compact projective generator** — projectivity and finite presentability of ∏ℤ are done. What remains of `isLightSolid_reflective_and_generator` is the separator property.
+- **Free solid measures** — the identification ℤ■[S] ≃ lim ℤ[S_n] ≅ ∏_Jℤ for a light profinite S with a sequential finite-quotient presentation, with compact projectivity and generation for infinite S.
+- **The derived solid reflection** — prove `derivedLightSolid_isRightAdjoint`, that complexes whose cohomology sheaves are all solid form a reflective subcategory.
+- **Product tensor and flatness** — prove (∏_Iℤ)⊗ᴸ■(∏_Jℤ) ≅ ∏_(I×J)ℤ for countable I and J, and flatness of ∏_ℕℤ. Both need the derived solid tensor.
+- **Condensed spectra (§1.1–1.4)** — the hypercomplete spectral site, δ, and spectral solidity. They rest on the EnhancedDerivedSheaves and GeneralizedCohomology suppliers and gate Layers 2–7.

@@ -1,62 +1,43 @@
-<!--tauceti-status:v1 {"roadmap":"SobolevMapsBetweenManifolds","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9","ts":"2026-12-03T18:48:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"§2.3 mollification, §2.4 Morrey estimates, the bounded-derivative chain rule §2.1(b), §2.6 beyond real-line sources","state":"partial"},{"id":"Layer 3","remaining":"chart measurability incl. bundle and derivative families, null images under C¹ maps, Lp_loc pullback by manifold submersions","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"the norm ‖Df‖ and §5.2–§5.4; only the tangent-norm definition of §5.1 has landed","state":"partial"},{"id":"Layer 6","remaining":"§6.2 the Jacobian J_f of a Sobolev map with its chart formula, and §6.3 |J_f| ≤ ‖Df‖ⁿ with local integrability","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"5beda4553b4d9941349b995a5492c7f5829e549f95204e3581f5284ef2dc4cef","roadmap":"SobolevMapsBetweenManifolds","to_sha":"de05ab65547bebe90f72fa3be0e43622b82604e9"}-->
+<!--tauceti-status:v1 {"roadmap":"SobolevMapsBetweenManifolds","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772","ts":"2026-12-13T22:06:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"§2.3 local mollification, §2.4 Morrey estimates, and the scalar truncation facts of §2.6","state":"partial"},{"id":"Layer 3","remaining":"chart independence of derivative-family measurability, bundle-valued families, gluing density measures from chart densities","state":"partial"},{"id":"Layer 4","remaining":"the converse of §4.4, §4.5–§4.6 restriction and chain rules for maps, colocal theory §4.7–§4.8, and the |t| and zero-family checks of §4.3","state":"partial"},{"id":"Layer 5","remaining":"the norm ‖Df‖ and §5.2–§5.4; only the tangent-norm definition of §5.1 has landed","state":"partial"},{"id":"Layer 6","remaining":"§6.2 the Jacobian J_f of a Sobolev map with its chart formula, and §6.3 |J_f| ≤ ‖Df‖ⁿ with local integrability","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"006a65e718501d1fdbb3584abb8e3f987857f10f6957834a078b3828b3986f56","roadmap":"SobolevMapsBetweenManifolds","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772"}-->
 # Status: SobolevMapsBetweenManifolds
 
-This file documents the status of the SobolevMapsBetweenManifolds roadmap up until `de05ab6` (2026-12-03T18:48:12Z). There may have been subsequent updates.
+This file documents the status of the SobolevMapsBetweenManifolds roadmap up until `ef762a2` (2026-12-13T22:06:13Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 is done: the Banach-valued local classes `MemLpLoc` and `W^{1,p}_loc(Ω; F)` exist over every finite-dimensional source. Layers 2, 3, 5 and 6 are partial. In Layer 2 the chain rule, changes of variables and submersion pullback are proved, but mollification and Morrey are missing. Layer 3 has the null-set measure theory on manifolds, and Layer 5 has its tangent norms. Layer 4 (Sobolev maps between manifolds) and everything built on it in Layers 7–11 has not begun.
+**At a glance.** Layer 1 is done. Layers 2, 3 and 4 are well advanced but partial. Sobolev maps between manifolds are defined independently of charts and now carry a weak differential that exists and is unique almost everywhere. Their restriction and chain rules are still missing. Layers 5 and 6 have only their linear-algebra or definitional starts, and Layers 7–11 have not begun.
 
 ### Named results
 
-- **Rademacher's theorem in the local class**: a map that is locally Lipschitz on `Ω`, between finite-dimensional spaces, lies in `W^{1,p}_loc(Ω)` for every `p` ([`LocallyLipschitzOn.memW1pLoc`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder.html#LocallyLipschitzOn.memW1pLoc)).
-- **The chain rule for continuous members**: if `u` is continuous and in `W^{1,p}_loc(Ω; F)`, and `g` is `C¹` on an open set containing `u(Ω)`, then `g ∘ u` is in the class, with no bound on `dg` ([`TauCeti.MemW1pLoc.contDiffOn_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder/ChainRule.html#TauCeti.MemW1pLoc.contDiffOn_comp)).
-- **Pullback by local diffeomorphisms and submersions**: precomposing with a `C¹` map whose derivative is invertible preserves `W^{1,p}_loc`, and the map need not be injective ([`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder/ChangeOfVariables.html#TauCeti.MemW1pLoc.comp_contDiffOn_diffeo)). It is enough for the derivative to be surjective ([`TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder/Submersion.html#TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv)).
-- **"Almost everywhere" does not depend on the metric**: the almost-everywhere filter of the Riemannian volume of any continuous metric is the filter of chartwise null sets ([`TauCeti.ae_riemannianVolume`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/VolumeDensity/Null.html#TauCeti.ae_riemannianVolume)).
+- **Existence and uniqueness of the weak differential of a Sobolev map**: every member of `W^{1,p}_loc(M, N)` on a second-countable source has a weak differential `Df(x) : T_xM → T_{f(x)}N` ([`TauCeti.IsSobolevMap.exists_hasWeakMFDerivMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sobolev/Map/WeakDifferential.html#TauCeti.IsSobolevMap.exists_hasWeakMFDerivMap)). Two weak differentials of a continuous map agree almost everywhere, even with boundary ([`TauCeti.HasWeakMFDerivMap.ae_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sobolev/Map/WeakDifferential.html#TauCeti.HasWeakMFDerivMap.ae_eq)). The function-level analogue for `W^{1,p}_loc(M; F)` was proved earlier.
+- **Chart independence of Sobolev maps**: a continuous map is in `W^{1,p}_loc(M, N)` exactly when its representatives in all pairs of charts of the `C¹` maximal atlases are in the Euclidean class ([`TauCeti.isSobolevMap_iff_forall_mem_maximalAtlas`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sobolev/Map/Atlas.html#TauCeti.isSobolevMap_iff_forall_mem_maximalAtlas)). The weak differential is chart-independent in the same sense.
+- **The chain rules of the local class**: postcomposing a continuous member of `W^{1,p}_loc(Ω; F)` with a map that is `C¹` near its image keeps it in the class, with no bound on the derivative ([`TauCeti.MemW1pLoc.contDiffOn_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder/ChainRule.html#TauCeti.MemW1pLoc.contDiffOn_comp)).
+- **Rademacher's theorem in the local class**: a locally Lipschitz map between finite-dimensional spaces lies in `W^{1,p}_loc(Ω)` for every `p` ([`LocallyLipschitzOn.memW1pLoc`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder.html#LocallyLipschitzOn.memW1pLoc)).
 - **Hadamard's inequality**: the oriented Jacobian of a linear map between oriented `n`-dimensional inner product spaces satisfies `|J(A)| ≤ ‖A‖ⁿ`, with equality exactly for zero or conformal `A` ([`Orientation.abs_orientedJacobian_le`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/OrientedJacobian.html#Orientation.abs_orientedJacobian_le)).
 
 ### Notable definitions and infrastructure
 
-- **The local Euclidean classes** [`TauCeti.MemLpLoc`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/MemLpLoc.html#TauCeti.MemLpLoc) and [`TauCeti.MemW1pLoc`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder.html#TauCeti.MemW1pLoc). Membership is a [sheaf property](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder.html#TauCeti.memW1pLoc_iSup_iff), does not depend on the Haar measure, and agrees with Tau Ceti's `W1p` on relatively compact subdomains. This is the chart-level class that every manifold definition in Layer 4 will be read through.
-- **Positive continuous density measures and local `Lᵖ` on a manifold** ([`TauCeti.IsPositiveDensityMeasure`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Measure/PositiveDensity.html#TauCeti.IsPositiveDensityMeasure), [`TauCeti.MemLpLocM`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Measure/MemLpLoc.html#TauCeti.MemLpLocM)). Any two such measures differ by a positive continuous weight. For any of them, local `Lᵖ` means `Lᵖ` on every compact set, so source integration needs no metric.
-- **Compatible continuous tangent norms** ([`TauCeti.IsContinuousTangentNorm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/Tangent/Norm.html#TauCeti.IsContinuousTangentNorm)). These are the Finsler-type data of §5.1, with local comparison to the model norm, uniform on compact sets. Continuous Riemannian metrics are an example. These norms are what `‖Df‖` will be measured in.
+- **The local Euclidean classes** [`TauCeti.MemLpLoc`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/MemLpLoc.html#TauCeti.MemLpLoc) and [`TauCeti.MemW1pLoc`](https://taucetiproject.org/docs/TauCeti/Analysis/Sobolev/Local/FirstOrder.html#TauCeti.MemW1pLoc). They are sheaves and do not depend on the Haar measure, and every manifold definition is read through them in charts.
+- **Sobolev maps and their weak differential** ([`TauCeti.IsSobolevMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sobolev/Map.html#TauCeti.IsSobolevMap), [`TauCeti.HasWeakMFDerivMap`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sobolev/Map/WeakDifferential.html#TauCeti.HasWeakMFDerivMap)). A map is in the class exactly when it is continuous and has a weak differential with locally `Lᵖ` chart expressions. `C¹` maps have `mfderiv` as weak differential, and for normed targets everything reduces to the function class. This is the input for `‖Df‖`, the Jacobian and every later layer.
+- **Metric-free measure theory on a manifold**: the chartwise [almost-everywhere filter](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Measure/AE.html#TauCeti.Manifold.ae) agrees with Riemannian volume and with every positive density measure. Submersions pull back null sets and locally `Lᵖ` functions.
 
 ### Roadmap coverage
 
-**Layer 1** is done, including its checks: the unit radial map is in the class exactly for `p < n`, and scalar tests do not give Bochner membership.
-
-**Layer 2** is partial. Done:
-- §2.2 (change of variables) and §2.5 (submersion pullback);
-- §2.1(a) (the chain rule for continuous members);
-- convergence results for compositions on compact sets.
-
-Missing:
-- §2.3 mollification;
-- §2.4 Morrey estimates;
-- the bounded-derivative chain rule of §2.1(b);
-- §2.6 beyond real-line sources.
-
-**Layer 3** is partial. Done:
-- §3.1: the almost-everywhere filter, density measures and their comparison;
-- §3.2: local `Lᵖ`, which does not depend on the atlas;
-- §3.3: null preimages under submersions.
-
-Not established here:
-- chart measurability, including bundle-valued and derivative families;
-- null images under `C¹` maps between manifolds of equal dimension;
-- `Lᵖ_loc` pullback along manifold submersions;
-- gluing density measures from chart densities.
-
-**Layer 4** is untouched. **Layer 5** is partial: only the tangent-norm definition of §5.1 has landed. **Layer 6** is partial: only §6.1 is done. **Layers 7–11** are untouched.
+- **Done:** Layer 1, with its checks.
+- **Layer 2 (partial).** Done: the chain rules, change of variables, submersion pullback and locality on equality sets. Missing: local mollification (§2.3), the Banach-valued Morrey estimates (§2.4) and the scalar truncation facts of §2.6.
+- **Layer 3 (partial).** Done: the almost-everywhere filter, density measures, local `Lᵖ`, chart almost-everywhere measurability and null sets under `C¹` maps. The predicate for derivative-family measurability is defined, and weak differentials satisfy it. Not established here: chart independence of that predicate, bundle-valued families, and gluing a density measure from prescribed chart densities.
+- **Layer 4 (partial).** Done: §4.1 (existence assumes a second-countable boundaryless source), §4.2, and §4.3 apart from its `|t|` and zero-family checks. In §4.4, `C¹` maps are members with `mfderiv` as weak differential, but the converse is missing. Missing: restriction, locality and chain rules for maps (§4.5–§4.6), and the colocal theory (§4.7–§4.8).
+- **Layer 5 (partial)** has only §5.1's tangent-norm definition. **Layer 6 (partial)** has only §6.1.
+- **Untouched:** Layers 7–11.
 
 ## The frontier
 
-- **Local mollification (§2.3)**: smoothing `W^{1,p}_loc` members, with convergence in `W^{1,p}` on relatively compact subdomains. The Banach-valued Morrey estimate (§2.4) and the bounded-derivative chain rule of §2.1(b) both depend on it.
-- **Sobolev functions and maps on a manifold (§4.1–§4.3)**: define `W^{1,p}_loc(M; F)`, `IsSobolevMap` and the weak differential. The Euclidean class, changes of variables, the almost-everywhere filter and local `Lᵖ` are now in place. The weak differential also needs §3.2's chart measurability.
-- **The rest of Layer 3**: still needed are chart measurability for functions and bundle-valued families, null images under equal-dimension `C¹` maps, and `Lᵖ_loc` pullback along manifold submersions.
-- **Locality on equality sets (§2.6) in every dimension**: so far it is proved only for sources on the real line. The roadmap's route goes through Fubini and, for Banach targets, a countable norming family. The colocal theory of §4.7–§4.8 depends on it.
-- **The norm `‖Df‖` and the Jacobian `J_f` (§5.1–§5.2, §6.2–§6.3)**: the tangent norms and the linear oriented Jacobian are ready. Both are blocked on Layer 4's weak differential.
+- **Restriction, locality and chain rules for maps (§4.5–§4.6)**: now that §4.3 has landed, nothing blocks these. They should follow chartwise from §2.1(a), §2.5 and the new chart-change lemmas. A [weak chain rule for postcomposition](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Sobolev/LocalMap/WeakDeriv/Calculus.html#TauCeti.HasWeakMFDerivOnGroupoid.contMDiffOn_comp) exists for an older, groupoid-level weak differential, but it has not been transferred to the new predicate.
+- **The norm `‖Df‖` and the Jacobian `J_f` (§5.1–§5.2, §6.2–§6.3)**: the tangent norms, the linear oriented Jacobian and now the weak differential are all available, so the definitions and Hadamard's inequality for Sobolev maps can start.
+- **The converse of §4.4 and the §4.3 checks**: a member whose weak differential is almost everywhere a family with continuous chart expressions should be `C¹`. The `|t|` and zero-family checks are not in the tree.
+- **Local mollification and Morrey (§2.3–§2.4)**: smooth `W^{1,p}_loc` members with convergence on relatively compact subdomains, then Hölder representatives for `p > n`. Layer 10 depends on both.
+- **The colocal theory (§4.7–§4.8)**: needs the §2.6 truncation facts and chart independence of derivative-family measurability (§3.2), neither of which has landed.

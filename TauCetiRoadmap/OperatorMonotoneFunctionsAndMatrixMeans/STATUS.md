@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"OperatorMonotoneFunctionsAndMatrixMeans","to_sha":"8e0c5c98c373868ba8b1426b4bba29228d2af29d","ts":"2026-12-17T08:57:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the counterexamples for the absolute value and the exponential","state":"partial"},{"id":"Layer 2","remaining":"the projection form of Davis's criterion, Bendat–Sherman (2.5), the power and logarithm ranges and t log t (2.6)","state":"partial"},{"id":"Layer 3","remaining":"the Fréchet form of Daleckii–Krein, the second-order convexity criterion, and C¹ regularity (3.3)","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"representing functions, opMeanPSD, the Kubo–Ando axioms and theorem, transposes, symmetric bounds, Ando's inequality and joint concavity","state":"partial"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","remaining":"path length, exponential metric increasing property, triangle inequality, geodesics, semiparallelogram law, completeness, barycenters","state":"partial"},{"id":"Layer 8","remaining":"the product inequality 4‖AB‖ ≤ ‖(A + B)²‖ (8.4)","state":"partial"}],"readme_sha":"081f20653039d54c34a52a40cb3c8ba12352d3dfcf7140831e42f3b322ce8740","roadmap":"OperatorMonotoneFunctionsAndMatrixMeans","to_sha":"8e0c5c98c373868ba8b1426b4bba29228d2af29d"}-->
+# Status: OperatorMonotoneFunctionsAndMatrixMeans
+
+This file documents the status of the OperatorMonotoneFunctionsAndMatrixMeans roadmap up until `8e0c5c9` (2026-12-17T08:57:54Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The weighted geometric mean (Layer 6) is complete. Layer 8 lacks only the product inequality, and Layer 1 lacks only two counterexamples. Loewner's criterion and monotone-versus-concave now stand in Layers 2 and 3, which are otherwise partial, as are Layers 5 and 7. Loewner's theorem (Layer 4) has not begun.
+
+### Named results
+
+- **Loewner's criterion** — a function differentiable on an open interval is matrix monotone of order `n` there exactly when its Loewner matrices at `n` points are positive semidefinite. It is proved with differentiability in place of the README's `C¹`, through the directional Daleckii–Krein formula ([`TauCeti.isMatrixMonotoneOn_iff_posSemidef_loewnerMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/LoewnerCriterion.html#TauCeti.isMatrixMonotoneOn_iff_posSemidef_loewnerMatrix)).
+- **The Heinz inequality** — `‖A^t X B^(1-t) + A^(1-t) X B^t‖ ≤ ‖AX + XB‖` for positive semidefinite `A`, `B`, `t ∈ [0, 1]` and every unitarily invariant seminorm. Its case `t = 1/2` is the Bhatia–Davis inequality, and it builds on Kittaneh's lemma and the Bhatia–Kittaneh inequality ([`TauCeti.UnitarilyInvariantSeminorm.mat_heinz_le`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Heinz.html#TauCeti.UnitarilyInvariantSeminorm.mat_heinz_le)).
+- **The Choi–Davis–Jensen inequality** — `f(Φ A) ≤ Φ(f(A))` for a positive unital map `Φ` between matrix algebras and operator convex `f`. Beneath it are the Jensen operator inequality and the Hansen–Pedersen inequality with its converse ([`TauCeti.IsOperatorConvexOn.cfc_map_le_map_cfc`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/ChoiDavisJensen.html#TauCeti.IsOperatorConvexOn.cfc_map_le_map_cfc)).
+- **Monotone versus concave on the half-line** — a function bounded below on `[0, ∞)` is operator monotone there if and only if it is operator concave ([`TauCeti.isOperatorMonotoneOn_Ici_iff_isOperatorConcaveOn`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/HalfLine.html#TauCeti.isOperatorMonotoneOn_Ici_iff_isOperatorConcaveOn)).
+- **The harmonic–geometric–arithmetic order** — `((1 - t)A⁻¹ + tB⁻¹)⁻¹ ≤ A #ₜ B ≤ (1 - t)A + tB`, where for `0 < t < 1` either inequality is an equality only when `A = B` ([`TauCeti.wgm_le_one_sub_smul_add_smul`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/WeightedGeometricMean.html#TauCeti.wgm_le_one_sub_smul_add_smul)).
+
+### Notable definitions and infrastructure
+
+- **Operator monotone and operator convex functions** ([`TauCeti.IsOperatorMonotoneOn`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/Basic.html#TauCeti.IsOperatorMonotoneOn), [`TauCeti.IsOperatorConvexOn`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/Basic.html#TauCeti.IsOperatorConvexOn)) mean matrix monotonicity or convexity at every order. Closure under cones, composition and pointwise limits builds examples from `-1/t` and the powers.
+- **The operator mean** ([`TauCeti.opMean`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/OperatorMean.html#TauCeti.opMean)) is `√a f(a^{-1/2} b a^{-1/2}) √a`. The weighted geometric mean is its power case. For operator convex `f`, it is jointly convex and satisfies an inequality under positive maps on positive definite arguments.
+- **The Loewner matrix** ([`TauCeti.loewnerMatrix`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/DaleckiiKrein.html#TauCeti.loewnerMatrix)) is the matrix of first divided differences. Both the Daleckii–Krein formula and Loewner's criterion are stated through it.
+
+### Roadmap coverage
+
+**Layer 6** is done. **Layer 8** is done except the product inequality `4‖AB‖ ≤ ‖(A + B)²‖` (8.4). [Kittaneh's lemma](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Kittaneh.html#TauCeti.UnitarilyInvariantSeminorm.mat_mul_le_re), which an earlier report listed as missing, is in the tree. **Layer 1** is done except the absolute-value and exponential counterexamples. The [operator monotonicity of `t^r`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/OperatorMonotone/Rpow.html#TauCeti.isOperatorMonotoneOn_rpow) for `0 ≤ r ≤ 1` and the cube counterexample are both present. **Layer 2** has 2.1 in isometry form and all of 2.2–2.4. It lacks the projection form of 2.1, Bendat–Sherman (2.5), and the power and logarithm ranges with `t log t` (2.6). **Layer 3** has the directional Daleckii–Krein formula and Loewner's criterion. It lacks the Fréchet form, the second-order convexity criterion and `C¹` regularity (3.3), for which only continuity at interior points exists. **Layer 5** has the formula mean, its identities and the perspective results above. It has no representing functions, `opMeanPSD`, axioms, Kubo–Ando theorem, transposes, symmetric bounds, or Ando's inequality in the README's form. **Layer 7** has only 7.1. **Layer 4** is untouched.
+
+## The frontier
+
+- **The absolute value and the exponential (1.2)** — the README gives explicit `2 × 2` witnesses, and the cube's counterexample is a template.
+- **Bendat–Sherman and the power and logarithm ranges (2.5–2.6)** — Hansen–Pedersen and monotone-versus-concave are in place. The README's converse direction also needs the projection form of Davis's criterion.
+- **`C¹` regularity (3.3)** — Loewner's criterion and continuity of matrix monotone functions of order two are proved. What remains is the regularization and the uniform bound on divided differences.
+- **The product inequality (8.4)** — this is the last item of Layer 8.
+- **Geodesics and the exponential metric increasing property (7.2)** — the infinitesimal bound and the congruence identity for `A #ₜ B` are proved. Path length, `‖log A - log B‖_F ≤ δ(A, B)` and the triangle inequality come next.

@@ -1218,7 +1218,7 @@ Lie algebras, polynomial forms) and their comparison with simply connected space
   `TauCeti/Algebra/Homology/Monoidal/Cup.lean`: `TauCeti.ChainComplex.cupCochain`;
   `TauCeti/AlgebraicTopology/Cohomology/Basic.lean`: `SSet.cochainComplexMap`,
   `TopCat.singularCochainComplex`, `TopCat.singularCohomology`;
-  `TauCeti/AlgebraicTopology/Cohomology/Cup.lean`: `TopCat.singularCup`.
+  `TauCeti/AlgebraicTopology/Cohomology/Cup/Basic.lean`: `TopCat.singularCup`.
 - `TauCeti/Geometry/Manifold/DifferentialForm/Smooth.lean`: `TauCeti.SmoothForm`;
   `TauCeti/Geometry/Manifold/DifferentialForm/Wedge/Smooth/Basic.lean`: `TauCeti.SmoothForm.wedge`,
   `TauCeti.SmoothForm.wedge_comm`;

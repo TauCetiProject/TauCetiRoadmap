@@ -1199,7 +1199,7 @@ Native multiplicative arithmetic function; nonnegative; prime values bounded by 
 - The open and closed unit disks have the same area π and radius R=1 but lattice populations 1 and 5. The L-domain count must retain its stated boundary convention.
 - Treating R as an unrelated positive parameter fails: A=10⁸,R=10⁻⁸,θ=1,z=120 gives z⁵R=248.832≤A but z²=14400>√A=10000. The curvature relation excludes this data.
 
-*Needs:* Isoperimetry I2 convex-body isoperimetry; RiemannianGeometry R4.9.6a signed planar turning; the C² approximation argument in this comparison; the maximal-curvature-radius definition in the L-domain contract.
+*Needs:* Isoperimetry Layer 2 convex-body isoperimetry; RiemannianGeometry R4.9.6a signed planar turning; the C² approximation argument in this comparison; the maximal-curvature-radius definition in the L-domain contract.
 
 **Finite-character Gram bound from lattice discrepancies.** For Cₗ>0 and 0<θ≤2, let E be a bounded convex C² L(Cₗ,θ) domain with its specified boundary convention of area A≥1 and maximal curvature radius R>0. Let w≥1 satisfy w²≤√A, and write N=#(E∩ℤ²). Use the finite family of additive characters
 
@@ -1923,6 +1923,8 @@ This is the Bombieri–Davenport reduction with the non-sharp Bombieri constant.
 ### 2.4 Vaughan's decomposition
 
 Throughout this subsection, unless a statement says otherwise: U,V,N,L,M,n,m,ℓ are natural numbers. Divisors are the native positive divisor finsets; n=0 has no divisors. μ is the native integer Möbius function, Λ the native real von Mangoldt function, and log is the real logarithm with its native value at zero. Write λ_V for incompleteLog V. All cutoffs are inclusive below and strict above. Ioc(a,b) means a<k≤b and is empty when b≤a. No positivity of U or V is needed for the finite identities.
+
+Of the combinatorial identities for Λ, this subsection states Vaughan's. Heath-Brown's identity and Buchstab's identity for sifted sums are stated in PrimeDetectingSieves §0.3 and §0.2, and are not restated here.
 
 **Incomplete logarithm.** Construct λ_V:ArithmeticFunction ℝ by `λ_V(n)=Σ_{d|n,V<d}Λ(d).` This is a cutoff divisor sum, not log(n/V) and not a multiplicative function.
 

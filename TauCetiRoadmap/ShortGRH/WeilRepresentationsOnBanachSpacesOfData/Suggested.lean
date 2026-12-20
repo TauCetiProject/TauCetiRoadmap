@@ -25,7 +25,7 @@ theta kernel or a theta lift.
 * Convergence and adjointness of theta lifts (6.4): although stated for any jointly continuous
   representation on a Banach space with an invariant functional, it needs the adelic unitary
   groups of two hermitian spaces, their heights (AdelicUnitaryGroupsAndAlgebraicModularForms
-  §4.2), the quotient integrals and the automorphic, rapidly decreasing functions with their
+  §4.2), the quotient measures and the automorphic, rapidly decreasing functions with their
   Petersson products.
 * Rapid decay (6.6): it needs the theta kernels of a pair (6.1), data named by Schwartz–Bruhat
   functions above a set of places (5.4) and the moments of Fock vectors (2.3).

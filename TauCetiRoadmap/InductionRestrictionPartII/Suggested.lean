@@ -133,26 +133,26 @@ abbrev SwapWreath (G : Type) [Group G] : Type :=
   (G × G) ⋊[swapAction G] C₂
 
 /-- The product map `G × G → Gᵃᵇ`, `(a, b) ↦ [a][b]`. -/
-def abelianizedSum (G : Type) [Group G] : G × G →* Abelianization G :=
-  Abelianization.of.comp (MonoidHom.fst G G) * Abelianization.of.comp (MonoidHom.snd G G)
+def abelianizedSum (G : Type) [Group G] : G × G →* Group.Abelianization G :=
+  Group.Abelianization.of.comp (MonoidHom.fst G G) * Group.Abelianization.of.comp (MonoidHom.snd G G)
 
 /-- The **sum-kernel model** (RS.6.9): the kernel of `W(G) → Gᵃᵇ`, `((a, b), t) ↦ [a][b]`. For
 abelian `G` it is the anti-diagonal model `F(G)` of RS.6.8, and for perfect `G` it is all of
 `W(G)`. -/
 def sumKernelModel (G : Type) [Group G] : Subgroup (SwapWreath G) :=
   (SemidirectProduct.lift (φ := swapAction G) (abelianizedSum G)
-    (1 : C₂ →* Abelianization G) (by
+    (1 : C₂ →* Group.Abelianization G) (by
     intro g
     ext x
     change abelianizedSum G ((swapAction G g) x) =
-      (1 : Abelianization G) * abelianizedSum G x * 1⁻¹
+      (1 : Group.Abelianization G) * abelianizedSum G x * 1⁻¹
     rw [one_mul, inv_one, mul_one]
     by_cases hg : g.toAdd.val = 0
     · rw [show swapAction G g = 1 from ite_eq_left hg]
       rfl
     · rw [show swapAction G g = MulEquiv.prodComm from ite_eq_right hg]
-      change Abelianization.of x.2 * Abelianization.of x.1 =
-        Abelianization.of x.1 * Abelianization.of x.2
+      change Group.Abelianization.of x.2 * Group.Abelianization.of x.1 =
+        Group.Abelianization.of x.1 * Group.Abelianization.of x.2
       exact mul_comm _ _)).ker
 
 /-- The inclusion `G → F(G)`, `g ↦ ((g, g⁻¹), 1)`, of an abelian group as the base of its
