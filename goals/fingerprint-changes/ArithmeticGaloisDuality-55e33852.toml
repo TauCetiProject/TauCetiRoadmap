@@ -1,0 +1,15 @@
+[[section]]
+key = "ArithmeticGaloisDuality.D7.6a"
+from_fp = "8a6e9f5e4f64"
+to_fp = "080b53644a05"
+fp_rule = 1
+kind = "editorial"
+note = "Milne locator corrected from p. 56 to pp. 56–57"
+
+[[roadmap]]
+roadmap = "ProfiniteCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 156
+digest = "c6ef255de580d73aa7969cc8c979a359140641d6816abaea0514898130c538d7"
+note = "opening material: the overview and scope name the new Layer 14; no existing section changes"
