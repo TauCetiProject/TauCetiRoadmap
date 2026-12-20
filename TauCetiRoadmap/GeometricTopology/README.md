@@ -55,8 +55,10 @@ make it possible to state. Several are stated here and proved
 elsewhere. The Smale conjecture, Hatcher's theorem, says that the inclusion of the orthogonal
 group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence;
 DiffeomorphismGroupsOfThreeManifolds proves it. GeometricTopology, Part II starts where this
-roadmap stops, and proves the JSJ theorem from the statements made here. The Poincaré conjecture,
-that every closed simply connected
+roadmap stops, and proves the JSJ theorem from the statements made here.
+DehnSurgeryIntersectionGraphs proves the Gordon–Luecke theorem, that nontrivial surgery on a
+nontrivial knot is never `S³`, and, with the Poincaré conjecture, Property P. The Poincaré
+conjecture, that every closed simply connected
 three-manifold is homeomorphic to `S³`, is stated with geometrization; their proofs by Ricci flow
 belong to RicciFlow and Poincare3D. `Suggested.lean` states the headline theorems in Lean.
 
@@ -6711,7 +6713,7 @@ pairs of slopes, `TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic` and
 `TauCeti.CosmeticSurgeryConjecture` (open, not asserted; Kirby's Problem 1.81), and Mathieu's
 case `k = 0` below as the proposition `TauCeti.MathieuChirallyCosmeticTheorem`. State the
 Gordon–Luecke corollary that the only slope on a nontrivial knot whose filling is `S³` is `∞`
-(Layer 8.1; its proof is GeometricTopology, Part II's). Prove Mathieu's theorem: for the
+(Layer 8.1; its proof is DehnSurgeryIntersectionGraphs §6.2). Prove Mathieu's theorem: for the
 right-handed trefoil and every `k ≥ 0`, the fillings along `(18k + 9)/(3k + 1)` and
 `(18k + 9)/(3k + 2)` in the preferred framing are orientation-reversingly homeomorphic Seifert
 fibred spaces (Mathieu, *Closed 3-manifolds unchanged by Dehn surgery*, J. Knot Theory
@@ -6730,13 +6732,15 @@ nontrivial, the `+1`-surgery admits a nontrivial homomorphism `π₁ → SO(3)`,
 1, that `S³_{+1}(K)` is not a homotopy sphere, holds; `−1` follows by mirroring, and every other
 slope through the cyclic surgery theorem of Culler–Gordon–Luecke–Shalen, Ann. of Math. 125
 (1987), and Moser's torus-knot surgeries, 5.4), or the Poincaré conjecture (Layer 8.6) together
-with the Gordon–Luecke theorem. Property R, `property_R`, concludes `IsEmpty (Y ≃ₜ S¹ × S²)` for
-every slope; Gabai's form, the filling along the longitude of the preferred framing (5.1), is its
+with the Gordon–Luecke theorem, the route DehnSurgeryIntersectionGraphs §6.5 proves. Property R,
+`property_R`, concludes `IsEmpty (Y ≃ₜ S¹ × S²)` for every slope; Gabai's form, the filling along
+the longitude of the preferred framing (5.1), is its
 case `s = 0`. `Suggested.lean` states the Gordon–Luecke theorem in the same form as
 `gordon_luecke_theorem`: for `K` and `Φ` as above and `s` other than the meridian,
 `IsEmpty (Y ≃ₜ S³)` (Gordon–Luecke, *Knots are determined by their complements*, J. Amer. Math.
-Soc. 2 (1989)); its corollary, that knots with homeomorphic complements are carried onto each
-other by a homeomorphism of `S³`, is Layer 8.1's `gordon_luecke`.
+Soc. 2 (1989)), whose proof is DehnSurgeryIntersectionGraphs §6.2; its corollary, that knots
+with homeomorphic complements are carried onto each other by a homeomorphism of `S³`, is Layer
+8.1's `gordon_luecke`.
 
 **Cosmetic pairs.** On the exterior of a knot in a space oriented by
 `o : TauCeti.HomologicalOrientation`, two slopes are purely cosmetic
@@ -8470,9 +8474,9 @@ homeomorphism of `S³`, hence are equivalent up to mirror image and reversal (Go
 
 `Suggested.lean` states Alexander's theorem as `alexander_sphere_bounds_ball`, the knot-group
 theorem as `smoothAmbientIsotopic_unknot_of_knotGroup` and the Gordon–Luecke theorem as
-`gordon_luecke`; the proofs of the first two are targets of this layer, and the proof of the
-third, through the cyclic surgery theorem stated in Layer 5.4 and the analysis of reducible
-fillings, is GeometricTopology, Part II's. It states the sphere theorem as `sphere_theorem`: for a
+`gordon_luecke`; the proofs of the first two are targets of this layer, and the third is
+deduced below from the Gordon–Luecke filling theorem, whose proof is DehnSurgeryIntersectionGraphs
+§6.2. It states the sphere theorem as `sphere_theorem`: for a
 smooth orientable `3`-manifold without boundary whose `π₂` (Mathlib's `HomotopyGroup`) at some
 base point is nontrivial, there is a locally flat closed embedding of `S²` (`TauCeti.IsLocallyFlat`,
 the shape `TauCeti.IsSphereBoundsBall` tests) homotopic to no constant map. Orientability is the
@@ -8486,13 +8490,34 @@ generality by Layer 11.2, and two-sidedness is automatic. Its proof is a target 
 for every nontrivial tame knot K in `S³` and every slope r on its compact exterior,
 `X_K(r) ≅ S³` implies `r = μ_K`, with no primality hypothesis; the meridian filling gives the
 converse. Its proof (punctured planar surfaces, filling caps, intersection graphs) is
-GeometricTopology, Part II's, and it is consumed here as stated; the cyclic-surgery distance bound
-alone does not give it. Assuming it, prove the extension theorem: for nontrivial K, J and a
+DehnSurgeryIntersectionGraphs §6.2, and it is consumed here as stated; the cyclic-surgery distance
+bound alone does not give it. Assuming it, prove the extension theorem: for nontrivial K, J and a
 homeomorphism `h : X_K ≃ₜ X_J` of exteriors, `X_J(h_*μ_K) ≅ S³` by transport, so
 `h_*μ_K = μ_J`, and this `h` itself extends, by 5.2's marked solid-torus extension after adjusting collars, to a homeomorphism
 of `S³` carrying one core knot onto the other, with its orientation and core-parametrization
 laws. The filling and slope comparisons are 5.2's. The unknot has other `S³` fillings, so
-nontriviality cannot be dropped. The proof does not use 8.5.2. Reference: [Gordon–Luecke,
+nontriviality cannot be dropped. The proof does not use 8.5.2.
+
+Prove the passage from complements to exteriors, which with the extension theorem gives
+`gordon_luecke`: if `S³ ∖ K ≅ S³ ∖ J` for tame knots K and J, their knot groups are isomorphic,
+so by the knot-group theorem either both knots are trivial, and are then carried onto each other
+by a homeomorphism of `S³`, or both are nontrivial, and then `X_K ≅ X_J`. Route in the nontrivial
+case: take the homeomorphism `g : S³ ∖ K ≃ₜ S³ ∖ J` to be a diffeomorphism (11.2) and the tube of
+J thin enough to miss the compact set `g(X_K)` (5.1's independence of the neighbourhood). The
+torus `T = g⁻¹(∂X_J)` then lies in `int ν(K) ∖ K ≅ T² × (0, 1)`, where `X_K = S³ ∖ int ν(K)`,
+and separates its two ends. It is incompressible there, since `∂X_J` is incompressible in
+`S³ ∖ J`, which deformation retracts onto `X_J` (5.1): otherwise the loop theorem gives a
+compressing disc in the irreducible `X_J`, making
+it a solid torus, which the exterior of a nontrivial knot is not (5.1). By the product theorem
+below, T and `∂X_K` cobound a product `T² × [0, 1]`, so `g⁻¹(X_J)`, which is `X_K` with that
+product attached along `∂X_K`, is homeomorphic to `X_K` (1.1's collars). Prove the product
+theorem: a closed incompressible torus in the interior of `T² × [0, 1]` cobounds with `T² × {0}` a
+region homeomorphic to `T² × [0, 1]`. Route: `T² × [0, 1]` is irreducible, the universal cover of
+its interior being `ℝ³`, and, viewed as a circle bundle over an annulus, its closed
+incompressible tori are isotopic to vertical tori over essential circles of the annulus
+(Hatcher, *Notes on Basic 3-Manifold Topology*, the remark after Proposition 1.6, p. 9, and the
+proof of Lemma 2.7, p. 37). This is the product case of 8.4's essential-surface theorem, proved
+here because 8.4 rests on this layer. Reference: [Gordon–Luecke,
 *Knots are determined by their complements*, J. Amer. Math. Soc. 2 (1989),
 371–415](https://doi.org/10.1090/S0894-0347-1989-0965210-7).
 
@@ -8512,7 +8537,9 @@ nontriviality cannot be dropped. The proof does not use 8.5.2. Reference: [Gordo
   `y₁ ↦ −y₁` gives an oriented atlas. The hypothesis asks that some oriented atlas exist (by
   evaluation).
 
-*Needs:* Layer 11.2 (PL structures in dimension three), Layer 5.1, Layer 4.4; Tau Ceti
+*Needs:* Layer 11.2 (PL structures in dimension three), Layer 5.1, Layer 5.2 (slopes, fillings
+and the marked solid-torus extension), Layer 4.4, Layer 1.1 (collars), Layer 1.7 (circles in an
+annulus); Tau Ceti
 `TauCeti.IsSphereBoundsBall`, `TauCeti.IsIncompressible`, `TauCeti.IsLocallyFlat`,
 `TauCeti.Orientable`, `TauCeti.IsOrientedAtlas`, `TauCeti.IsOrientedAtlas.orientable`; Mathlib
 `FundamentalGroup`, `HomotopyGroup`.
@@ -8915,7 +8942,7 @@ Applying 8.3.1's group-to-pair realization to ψ gives the exterior homeomorphis
 basepoint comparison; it need not realize the original isomorphism.
 
 **Knot equivalence and sharp scope.** Assuming in addition 8.1's Gordon–Luecke filling theorem
-(proved in GeometricTopology, Part II), the chosen exterior homeomorphism sends the source
+(proved in DehnSurgeryIntersectionGraphs §6.2), the chosen exterior homeomorphism sends the source
 meridian to the target meridian (8.1's meridian uniqueness), and 8.1's extension theorem
 extends it over the meridional fillings, so K and J are carried onto each other by a homeomorphism
 of `S³`, allowing reflection and reversal of the knot orientation; conversely such a homeomorphism
@@ -10626,6 +10653,9 @@ Part II, and is no input of this layer.
   `3`-manifolds (its Layer 13) and on Mathlib's
   `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (its target 15.2), which 8.6 does
   not restate.
+- **DehnSurgeryIntersectionGraphs** consumes Layers 1.5, 1.7.2, 2.1, 3.3, 4.11, 5.1–5.4, 8.1–8.4,
+  11.2 and 11.2.1, and proves the Gordon–Luecke filling theorem that 5.3 and 8.1 state and
+  Property P (5.3), as *Scope and ownership* records.
 - **GeometricTopology, Part II** consumes the foundational layers needed by each of its
   developments and owns the developments listed under *Scope and ownership*.
 - **InverseGaloisAndArithmeticFundamentalGroupsPartII** consumes Layer 3.12's weak
@@ -10891,7 +10921,10 @@ This roadmap leaves the following to other roadmaps.
   roadmap, owns the Ricci-surgery proof of the Poincaré theorem and states its smooth forms,
   including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6).
   CerfTheory §5.3 proves Cerf's theorem and DiffeomorphismGroupsOfThreeManifolds Layer 3 the
-  Smale conjecture, both as Layer 3.4 states them. The proof of Freedman's theorem is
+  Smale conjecture, both as Layer 3.4 states them. DehnSurgeryIntersectionGraphs, which
+  consumes this roadmap, proves the Gordon–Luecke filling theorem stated in Layers 5.3 and 8.1
+  (its §6.2, by intersection graphs of planar surfaces in thin position) and Property P stated in
+  Layer 5.3 (its §6.5, from §6.2 and the Poincaré conjecture). The proof of Freedman's theorem is
   the disc embedding theorem in dimension four (FourManifolds), which also owns the
   dimension-four case of the annulus theorem and the existence of normal bundles for
   locally flat surfaces in topological four-manifolds stated in Layer 2.1. Manolescu's theorem is proved by
@@ -10909,8 +10942,7 @@ This roadmap leaves the following to other roadmaps.
   surfaces at ideal points of the character variety), Thurston's hyperbolic Dehn surgery theorem
   stated in Layer 7.3 (from Layers 5.2 and 7.1–7.3, through the deformation space of the holonomy
   of the compact core near the complete structure, Thurston, Theorem 5.6 and Lemma 5.8.1, and
-  Mostow–Prasad rigidity), the Gordon–Luecke theorem with its
-  corollary on `S³` fillings (from Layers 5 and 8.1), and the JSJ theorem, including its
+  Mostow–Prasad rigidity), and the JSJ theorem, including its
   compact torus-boundary relative extension stated in Layer 8.5.1 (from Layers 8.1–8.4 and
   11.2). It also owns the developments that consume roadmaps downstream of this one: the Lee
   deformation of Khovanov
@@ -10957,8 +10989,12 @@ This roadmap leaves the following to other roadmaps.
   no obstruction class (Layers 1.6, 11.2 and 11.3: dimension at most three, through Moise's
   theorem); Part II does not take up the torus trick, topological microbundles, the
   Kirby–Siebenmann obstruction, the TOP/PL comparison or the smoothing of PL discs in smooth
-  `4`-manifolds, so FourManifolds' contract
-  `gap:tangent-microbundle-stable-classifier`, addressed to this roadmap, is met by neither.
+  `4`-manifolds. So neither supplies what FourManifolds asks of this roadmap for a topological
+  `n`-manifold: its tangent microbundle as an `ℝⁿ`-bundle with structure group `TOP(n)` and its
+  stable classifying map to `BTOP`, the map `BPL → BTOP` with the Kirby–Siebenmann class as the
+  obstruction to a stable PL reduction, and a proper locally flat embedding in some Euclidean
+  space with a stable normal microbundle, unique up to stable isomorphism. TopologicalManifolds,
+  which consumes this roadmap, owns them (its §§1.2, 1.3, 1.5, 2.2 and 5.2).
 - **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
