@@ -193,7 +193,7 @@ Targets.
    inclusion of a summand whose complement is a coproduct of representables (Haesemeyer–Weibel,
    Corollary 12.13).
 
-*Needs:* §0.1; the KanQuillen roadmap §1.4.3; Mathlib `SimplicialObject.Splitting`,
+*Needs:* §0.1; KanQuillen §1.4.3; Mathlib `SimplicialObject.Splitting`,
 `CategoryTheory.nerve`, `CategoryTheory.Comonad`.
 
 **Checks.**
@@ -341,7 +341,7 @@ Targets.
    the class of `f` with `f ⨿ id_{h_c} ∈ 𝓔₀` is weakly `Δ̄`-closed, and it contains the generators
    of `𝓔₀` because `h_{c′} ⨿ h_c = h_{c′ ⨿ c}` in `rad(C)`.
 
-*Needs:* §§0.2, 0.3; the KanQuillen roadmap §1.4.3; Mathlib `CategoryTheory.SimplicialObject`,
+*Needs:* §§0.2, 0.3; KanQuillen §1.4.3; Mathlib `CategoryTheory.SimplicialObject`,
 `CategoryTheory.IsFiltered`.
 
 **Checks.**
@@ -431,7 +431,7 @@ Targets.
    this is a Bousfield localization in the sense of Mathlib's `ObjectProperty.isLocal` and
    `MorphismProperty.isLocal`.
 
-*Needs:* §§0.1, 0.3, 0.4; the BousfieldLocalization roadmap §§1.1.1, 1.1.2, 1.1.3, 2.1.1, 2.1.3,
+*Needs:* §§0.1, 0.3, 0.4; BousfieldLocalization §§1.1.1, 1.1.2, 1.1.3, 2.1.1, 2.1.3,
 2.2.1 and 2.2.3; WeakFactorizationSystems §2.1.1; ModelCategories §4.1, ModelCategories §3.3,
 ModelCategories §2.1, ModelCategories §2.2; Mathlib
 `CategoryTheory.SmallObject.relativeCellComplexιObj`, `CategoryTheory.ObjectProperty.isLocal`,
