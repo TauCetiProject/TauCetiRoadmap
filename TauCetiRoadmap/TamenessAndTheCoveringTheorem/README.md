@@ -1684,8 +1684,6 @@ GeometricTopologyPartII §8.2 and Tau Ceti `TauCeti.GrushkoDecomposition`.
   9.2 in the virtual Haken paper); the Kleinian embedding (§§10.3–10.4) with Selberg's lemma, the
   Burns–Romanovskii theorem (ResidualFinitenessAndSubgroupSeparability §8.2) and "LERF passes to
   subgroups" (ResidualFinitenessAndSubgroupSeparability §1.5) gives Agol's Corollary 9.4.
-- SurfaceSubgroupsOfHyperbolicThreeManifolds and VirtualFibering can cite the surface dichotomy
-  (§8.3) for the classification of surface subgroups of closed hyperbolic 3-manifolds.
 - GeometrizationAndItsConsequences §8.2 points here for McCullough's relative core (§1.4) and the
   tameness theory of ends.
 
