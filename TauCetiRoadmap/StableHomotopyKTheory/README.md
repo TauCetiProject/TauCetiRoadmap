@@ -2772,7 +2772,7 @@ Combine: π₄S and π₅S are finitely generated with every localization zero, 
 - h₂² is not hit: d₂(h₃) from stem 7 would land in (s,t)=(3,9), filtration 3 of stem 6, where E₂ is zero. A value π₆S=0 would need a differential that the E₂-term does not allow.
 - At p=2 the same cochain gives d[t₁²]=−2[t₁|t₁] in (s,t)=(2,4), stem 2, where 2 is not a unit: [t₁|t₁] survives as α₁², and the Adams–Novikov E₂-term of stem 2 is ℤ/2, in agreement with π₂S=ℤ/2 of §7.1. The vanishing at p=3 uses that 2 is invertible.
 
-*Needs:* §7.1, TangentialBordism B4.2, BordismFormalGroups F3.1, F4.3 and F4.4, GeneralizedCohomology G3.9.
+*Needs:* §7.1, TangentialBordism §B4.2, BordismFormalGroups §§F3.1, F4.3 and F4.4, GeneralizedCohomology §G3.9.
 
 ### Examples
 
@@ -2780,7 +2780,7 @@ For E = Hℤ, E/p has π₀ = ℤ/p and no extra degree-zero summand. For E = H(
 
 ### Dependencies
 
-Layer 1 (§1.32) and Layer 5, BordismFormalGroups F6.5 for the fracture square, abelian/spectral-object APIs, Tau Ceti's countable-tower algebra (`TauCeti.ModuleTower`) and the local Ext comparison, TangentialBordism's Steenrod squares and Adams tower, §§7.29–7.31's obstruction tower, deformation and HF₂-synthetic vanishing lines, and EllipticCohomology E4.A's MU-case machinery extended to the HF₂ site in §7.31; prime, finiteness and convergence conditions remain explicit. Section 7.35 uses BordismFormalGroups F6.5's homotopy orbits of finite-group actions, §§1.3, 1.24, 1.26, 1.28 and 1.32 for the group-homology E² page, and Mathlib's `groupHomology`. Section 7.36 uses TangentialBordism B4.2's mod-2 Adams spectral sequence, BordismFormalGroups F3.1, F4.3 and F4.4 for the Adams–Novikov spectral sequence at odd primes, GeneralizedCohomology G3.9 and §7.1.
+Layer 1 (§1.32) and Layer 5, BordismFormalGroups F6.5 for the fracture square, abelian/spectral-object APIs, Tau Ceti's countable-tower algebra (`TauCeti.ModuleTower`) and the local Ext comparison, TangentialBordism's Steenrod squares and Adams tower, §§7.29–7.31's obstruction tower, deformation and HF₂-synthetic vanishing lines, and EllipticCohomology E4.A's MU-case machinery extended to the HF₂ site in §7.31; prime, finiteness and convergence conditions remain explicit. Section 7.35 uses BordismFormalGroups F6.5's homotopy orbits of finite-group actions, §§1.3, 1.24, 1.26, 1.28 and 1.32 for the group-homology E² page, and Mathlib's `groupHomology`. Section 7.36 uses §7.1, TangentialBordism §B4.2's mod-2 Adams spectral sequence, BordismFormalGroups §§F3.1, F4.3 and F4.4 for the Adams–Novikov spectral sequence at odd primes, and GeneralizedCohomology §G3.9.
 
 ## Downstream consumers
 
