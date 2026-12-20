@@ -1,0 +1,14 @@
+# Progress log: ComprehensiveGroebnerSystemsAndCovers
+
+An append-only record of what landed on the ComprehensiveGroebnerSystemsAndCovers roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"9a770bde71ef721a9b38e36316444cbcaa0534c4","prs":[60485],"roadmap":"ComprehensiveGroebnerSystemsAndCovers","to_sha":"5eceea9073037a033fd61c84f586d182422eb7f2"}-->
+## ComprehensiveGroebnerSystemsAndCovers: 2026-12-16 to 2026-12-16 (`9a770bd` to `5eceea9`)
+
+The roadmap's first work is the parameter-condition layer of §1.2, built in a single pull request (TauCeti#60485). A [basic condition](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/BasicCondition.html#TauCeti.BasicCondition) is an ideal of equations `a` together with one inequation `s`. It cuts out the locally closed set V(a) ∩ D(s) of the prime spectrum ([`isLocallyClosed_carrier`](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/BasicCondition.html#TauCeti.BasicCondition.isLocallyClosed_carrier)). Its chart (A/a)[1/s̄] has the expected universal property ([`lift`](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/BasicCondition.html#TauCeti.BasicCondition.lift)) and a [homeomorphism](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/BasicCondition.html#TauCeti.BasicCondition.primeSpectrumHomeomorph) from its prime spectrum onto the condition, and it maps into the residue fields at the condition's primes. Replacing `a` by its radical leaves the set unchanged and makes the chart reduced.
+
+The main result is the finite disjoint refinement ([`exists_disjoint_refinement`](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/BasicCondition.html#TauCeti.BasicCondition.exists_disjoint_refinement)): finitely many basic conditions with finitely generated equations refine to finitely many pairwise disjoint basic conditions that cover the spectrum, and each of them lies inside or misses every given condition. It rests on the intersection formula for (a + b, st) and on writing the complement as V(s) ∪ ⋃ D(gᵢ). The roadmap's own check is proved too: a condition is empty exactly when `s` is nilpotent modulo `a` ([`carrier_eq_empty_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/BasicCondition.html#TauCeti.BasicCondition.carrier_eq_empty_iff)). Mathlib's basic constructible sets are shown to be exactly these sets.
+
+Two parts of Layer 1 are still missing: membership of a condition at a field-valued specialization, and all of §1.1, which specializes polynomial ideals and their Gröbner bases into residue fields. Nothing has started on comprehensive systems, Gröbner covers or certificates.

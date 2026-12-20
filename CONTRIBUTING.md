@@ -141,7 +141,17 @@ Apply the **`awaiting-review`** label when you open it. You can do this without 
 access by posting `awaiting-review` on its own line in a new PR comment; see
 [Changing labels by comment](#changing-labels-by-comment).
 
-**A roadmap pull request touches only its own directory under `TauCetiRoadmap/`.** Four files
+**A pull request may change more than one roadmap.** Roadmaps cite one another and are reviewed
+against one another, so a change to one often needs changes to others: a statement that another
+roadmap should state and does not, citations that follow a renumbering, a boundary that moves
+between two roadmaps. Make those changes in the same pull request, and say in its description
+which roadmaps it touches and why. Put unrelated changes in separate PRs. In particular, when
+your roadmap needs a statement that belongs in another roadmap, add it to that roadmap, where it
+belongs in its layers, and cite it from yours like any other section. Do not leave it as a
+request for someone else to fill (a `gap:` marker, or a line saying what the other roadmap "must
+provide"): nothing guarantees that anyone will.
+
+**Leave the generated lists of roadmaps alone.** Four files
 list the roadmaps, and all four are derived from the set of directories that contain a
 `README.md`: the "Roadmaps" list in `README.md`, the `area` dropdown in each of the two issue
 templates, and the root `TauCetiRoadmap.lean`. The first three are regenerated and committed by
@@ -151,10 +161,18 @@ roadmap to any of them by hand does nothing except conflict with every other ope
 so leave them alone; if you want to check what the generated list will look like, run
 `python3 .github/scripts/check_roadmap_areas.py --fix` locally and then discard the result.
 
-**A new roadmap's directory holds a `metadata.toml` naming its arXiv topic**, as described under
-[Filing a roadmap](README.md#filing-a-roadmap). The `build` check fails without one; run
-`python3 .github/scripts/check_roadmap_topics.py` to see the error, and the list of classes,
-before you push.
+**A new roadmap's directory holds a `metadata.toml` naming its arXiv topic**, and `core = true`
+if it is in a core area, as described under [Filing a roadmap](README.md#filing-a-roadmap). The
+`build` check fails without one; run `python3 .github/scripts/check_roadmap_topics.py` to see the
+error, and the list of classes, before you push.
+
+**A change to an existing section's fingerprint is classified in the same pull request** (a numbered
+item or labelled paragraph inside a section has a fingerprint of its own, and is classified beside it), as
+`editorial` or `strengthened`, as described under [Changing a section](README.md#changing-a-section).
+Run `python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add, save
+them in a new file `goals/fingerprint-changes/NAME.toml` (the check suggests a name), and choose each
+entry's kind; the goals workflow fails while one is missing or unchosen. Reviewers check that each `editorial` entry really leaves
+what must be proved unchanged.
 
 ## The review workflow: labels
 

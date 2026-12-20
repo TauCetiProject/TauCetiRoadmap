@@ -121,8 +121,8 @@ connections and their loop holonomy in every example.
   the line-holonomy multiplier is exp(−i/2), while curvature change is zero;
   a change with period 2πℏ has multiplier 1.
 
-*Needs:* SmoothBundlesConnections B2/B3/B4/B5/B6.3–B6.5;
-CotangentLagrangian C1; DifferentialGeometry Layers 5–8.
+*Needs:* SmoothBundlesConnections Layers 2–5 and §§B6.3–B6.5;
+CotangentLagrangian Layer 1; DifferentialGeometry Layers 5–8.
 
 ### Examples
 
@@ -185,7 +185,7 @@ convention and replace the curvature scale 2π by 1/ℏ before comparing signs.
 *Needs:* Layer 1; Tau Ceti `TauCeti.SmoothTwoForm.hamiltonianVectorField`,
 `TauCeti.SmoothTwoForm.poissonBracket` and
 `TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_poissonBracket`;
-DifferentialGeometry §1.4's Cartan calculus; SmoothBundlesConnections B3/B4.
+DifferentialGeometry §1.4's Cartan calculus; SmoothBundlesConnections Layers 3 and 4.
 
 ### 2.2 Operators and their complete-flow domains
 
@@ -242,7 +242,7 @@ completeness conclusion for the half-line.
   the −i equation gives exp(−q/ℏ), with squared norm ℏ/2. The indices are (0,1)
   on base half-densities and (0,∞) after tensoring with L²(ℝ_p).
 
-*Needs:* §2.1; SmoothBundlesConnections B2.2/B2.4; ConvexityToric T4;
+*Needs:* §2.1; SmoothBundlesConnections B2.2/B2.4; ConvexityToric Layer 4;
 SelfAdjointSpectralTheory Part A's von Neumann criterion (SA-A21) and Stone
 comparison (SA-A22) and Part C's graph cores (SA-C39–SA-C42);
 DifferentialGeometry Layer 3's flows and Layer 5's integration by parts.
@@ -321,7 +321,7 @@ moment-map defects, with no arbitrary-cocycle integrability assertion.
 `TauCeti.SmoothTwoForm.IsMomentMap`, `TauCeti.SmoothTwoForm.momentCocycle`,
 `TauCeti.SmoothTwoForm.IsMomentMap.momentCocycle_eq` and
 `TauCeti.SmoothTwoForm.IsMomentMap.momentCocycle_mem_twoCocycle`;
-LieGroups Layers 4–5; SmoothBundlesConnections B4's constant gauge subgroup;
+LieGroups Layers 4–5; SmoothBundlesConnections Layer 4's constant gauge subgroup;
 DifferentialGeometry Layers 3–4 and Tau Ceti `ODE.exists_contDiffAt_picard_solution`.
 
 ### Examples
@@ -433,18 +433,16 @@ and the period is zero. For a noncollapsed positive root curve C_α prove
 when λ exists. Establish the integral formula directly in the actual compact
 rank-one subgroup and transport its quotient sphere, tangent map and
 orientation; a root-system name or a dimension count is not that transport.
-Use §3.3's actual root-curve generators of H₂(K/H;ℤ) to characterize ordinary
-prequantizability by these coroot periods. Specified-K equivariance instead
-requires the character of H, or equivalently the appropriate full Y-lattice
-condition with the stabilizer-root vanishing. Central moment components do
-not change ω but do change this character condition. Twisting a
+Specified-K equivariance requires the character of H, or equivalently the
+appropriate full Y-lattice condition with the stabilizer-root vanishing.
+Central moment components do not change ω but do change this character
+condition. Twisting a
 linearization by a character η of K changes μ by ℏℓ_η in these conventions;
 keep the fixed-moment and variable-moment existence problems separate.
 
 - The invariant connection has the prescribed curvature and moment map, and evaluation
   of its fibre action recovers exactly the character used in its construction.
-- Coroot periods detect ordinary integrality; the full cocharacter lattice detects the
-  prescribed-group lift. A central moment shift changes only the latter test.
+- The full cocharacter lattice detects the prescribed-group lift.
 - The SU(2)/Circle orbit curve of a positive root is S9.7's root curve with period
   μ₀(α∨)/ℏ; a Levi root gives a constant curve and period zero.
 
@@ -465,10 +463,9 @@ keep the fixed-moment and variable-moment existence problems separate.
   give characters 1 and z, whereas moment 1/2 fails exp(2πiμ)=1.
 
 *Needs:* §3.1; HamiltonianReduction R2; LieGroups Layer 6's maximal torus,
-compact real roots and rank-one representatives; ConvexityToric T1's
+compact real roots and rank-one representatives; ConvexityToric Layer 1's
 period/weight dictionary and character/cocharacter pairing; SchubertGeometry
-S9.7's root-oriented curves; §3.3 only for the inference from all root periods
-to ordinary integrality.
+S9.7's root-oriented curves.
 
 ### 3.3 Integral root curves and the ordinary holomorphic Picard group
 
@@ -605,10 +602,23 @@ projectivization, not an asserted ℂP^(−1) line classification.
 - For U(3), O(1) has central phase exp(−2πi/3), while O(3) has phase 1.
   For a torus the ordinary lattice is 0 and every character is in the forgetful kernel.
 
-*Needs:* §§3.1–3.3; LieGroups Layer 6's compact root datum and rank-one
+*Needs:* §§3.1–3.3 and 3.5; LieGroups Layer 6's compact root datum and rank-one
 representatives and Layers 5–8's covering, maximal-torus and complexification
-contracts; ConvexityToric T1's restriction and quotient lattices;
+contracts; ConvexityToric Layer 1's restriction and quotient lattices;
 HamiltonianReduction R2's concrete SO(3), SU(2) and U(N) comparisons.
+
+### 3.5 Ordinary integrality from root periods
+
+For compact connected K and the coadjoint orbit K/H of §3.2, use §3.3's
+actual root-curve generators of H₂(K/H;ℤ) to characterize ordinary
+prequantizability by the coroot periods μ₀(ι(α∨))/ℏ of §3.2. A central
+moment shift changes the prescribed-group lift test of §3.2 but not this
+ordinary test.
+
+- Coroot periods detect ordinary integrality.
+
+*Needs:* §3.2's root-curve period formula; §3.3's root-curve generators of
+H₂(K/H;ℤ).
 
 ### Examples
 
@@ -754,7 +764,7 @@ The positive `T^(0,1)` choice and Chern normalization are retained.
 - For a point leaf every loop has holonomy 1 and its parallel line is the fibre;
   the identity polarized map pulls a section back to itself.
 
-*Needs:* §§4.1–4.2; SmoothBundlesConnections B5; DifferentialGeometry Layer 4;
+*Needs:* §§4.1–4.2; SmoothBundlesConnections Layer 5; DifferentialGeometry Layer 4;
 ComplexKahlerGeometry K4's Koszul–Malgrange theorem for the complex branch.
 
 ### Examples
@@ -806,7 +816,7 @@ not a polarization-preserving observable in this construction.
   its derivative is −φ′=(i/ℏ)(iℏφ′), fixing the flow direction.
 
 *Needs:* Layers 1, 2 and 4; DifferentialGeometry Layer 5's density integration;
-CotangentLagrangian C1 and SmoothBundlesConnections B2 for the bundle/L² comparisons.
+CotangentLagrangian Layer 1 and SmoothBundlesConnections Layer 2 for the bundle/L² comparisons.
 
 ### 5.2 Kähler projective examples
 
@@ -1050,7 +1060,7 @@ not establish them.
 Tau Ceti `TauCeti.fourierChar`, `TauCeti.fourierRep`, `TauCeti.formalCharacter`,
 `TauCeti.formalCharacter_coeff_eq_finrank_weightSpace` and
 `TauCeti.isIntegralWeight_of_formalCharacter_coeff_ne_zero`;
-ConvexityToric T1's period lattice; §6.1's geometric representation.
+ConvexityToric Layer 1's period lattice; §6.1's geometric representation.
 
 ### 6.3a Equivariant Riemann–Roch and Fourier coefficients
 
@@ -1161,7 +1171,7 @@ proper affine subspace; do not call such a pushforward an ambient density.
   the zero character has mass 0 and cannot replace this quantization.
 
 *Needs:* §§6.1–6.3, in particular §6.3a’s near-identity equivariant formula;
-ConvexityToric T4's raw Liouville measure; Vergne Theorem 3.2, p. 5 (v1).
+ConvexityToric Layer 4's raw Liouville measure; Vergne Theorem 3.2, p. 5 (v1).
 
 ### 6.5 Reduced lines and admissible weights
 
@@ -1169,16 +1179,7 @@ ConvexityToric T4's raw Liouville measure; Vergne Theorem 3.2, p. 5 (v1).
 values and suppose its levels are locally free for T. For ξ∈U let
 `R_ξ=μ⁻¹(ξ)/T` be the reduced orbifold. If `λ/n=ξ`, restrict
 `L^n⊗ℂ_{−λ}` to the level and take its quotient as an orbifold line bundle
-`L_{n,λ,ξ}` on R_ξ. The regular reduction theorem must identify the actual
-weight multiplicity `m_n(λ)=dim Hom_T(ℂ_λ,H⁰(M,L^n))` with the orbifold
-Riemann–Roch number of `(R_ξ,L_{n,λ,ξ})` for the stated sufficiently large
-n and regularity hypotheses. Define `m_{n,B}(λ)` only as the Riemann–Roch
-contribution of a connected component B of the reduced orbifold; then
-`m_n(λ)=Σ_B m_{n,B}(λ)`. This is a reduction/index statement, not a splitting
-of the global section space over open subsets of `μ⁻¹(U)`.
-
-(Meinrenken, arXiv v2, Theorem 2.1, p. 5; the uniform joint-parameter
-conclusion of §6.9 is a deduction from the sector formula on pp. 6–7.)
+`L_{n,λ,ξ}` on R_ξ.
 
 Refine U by stabilizer type. On a component branch B let H_B be the generic
 finite stabilizer, let κ_B be its character on L's fibers, and put
@@ -1206,8 +1207,7 @@ branch and put `ρ_B=(2π)⁻ᵈ DH_B`.
   an empty level contributes zero sections and zero index.
 
 *Needs:* Layers 1–2; §§6.1–6.3; HamiltonianReduction R3;
-Orbifolds O4/O5 and ConvexityToric T4. The section/index equality is proved
-using §§6.6–6.8 before the estimates of §6.9.
+Orbifolds Layers 4–5 and ConvexityToric Layer 4.
 
 ### 6.6 Global complexified action and shifted semistability
 
@@ -1348,9 +1348,9 @@ T versus T_C invariant-section comparison.
   must satisfy s=−s and is zero; the trivial line has all local scalar sections.
 
 *Needs:* §§6.1–6.3/6.5; §2.3's complete-field integration;
-LieGroups Layers 6–7 and ConvexityToric T1; DifferentialGeometry Layer 3;
+LieGroups Layers 6–7 and ConvexityToric Layer 1; DifferentialGeometry Layer 3;
 ComplexKahlerGeometry
-K3/K4/K7; HamiltonianReduction R3; Orbifolds O1/O2/O4.
+K3/K4/K7; HamiltonianReduction R3; Orbifolds Layers 1, 2, 4.
 
 ### 6.7 Shifted Kostant bound and global extension
 
@@ -1437,7 +1437,7 @@ missing fixed points illustrate the bounded extension across a divisor.
   the bounded constant 1 does. On an empty shifted level invariant sections are zero,
   whereas rank-zero T gives the identity restriction on H⁰(M,L^n).
 
-*Needs:* §6.6; ConvexityToric T3's translated moment-square flow;
+*Needs:* §6.6; ConvexityToric Layer 3's translated moment-square flow;
 ComplexKahlerGeometry K3's locally bounded extension theorem;
 Sjamaar Theorem 2.15 and proof, pp. 27–28 (v1).
 
@@ -1518,7 +1518,7 @@ Dolbeault quasi-isomorphism is required or asserted by slice gluing alone.
   on an empty orbifold all groups and the index are zero. For O(n) on ℂP¹,
   twisting by K⁻¹=O(2) gives positive degree n+2 for n≥1.
 
-*Needs:* §§6.2/6.5–6.7; Orbifolds O4/O5; ComplexKahlerGeometry K5a/K5b/K6.0;
+*Needs:* §§6.2/6.5–6.7; Orbifolds Layers 4–5; ComplexKahlerGeometry K5a/K5b/K6.0;
 IndexTheory I6/I7.3 and PseudodifferentialOperators P1–P2 for the smooth elliptic
 floor, extended here to invariant finite charts; Meinrenken Theorem 2.1, p. 5 (v2).
 
@@ -1568,7 +1568,7 @@ both smooth and finite-isotropy orbifold reductions.
   coefficient is q_Bρ_B=1, matching multiplicity 1, while odd weights have multiplicity 0.
   Here d−r=0, so the exact zero remainder also satisfies the O(n⁻¹) bound.
 
-*Needs:* §§6.5–6.8; ConvexityToric T4's chamber variation;
+*Needs:* §§6.5–6.8 and 6.12; ConvexityToric Layer 4's chamber variation;
 Meinrenken, v2, equations (17)–(21), pp. 6–7. Joint uniformity is the deduction
 specified here, rather than an assertion that weak convergence implies a coefficient bound.
 
@@ -1645,7 +1645,7 @@ stratification and coefficient formula.
   the sole weight nκ gives δ_κ. For a doubled circle K⁰=1 and K′=μ₂,
   so the even-weight coset is imposed once, with index 2.
 
-*Needs:* §§6.1/6.3/6.5/6.9; LieGroups Layer 6; ConvexityToric T1's
+*Needs:* §§6.1/6.3/6.5/6.9; LieGroups Layer 6; ConvexityToric Layer 1's
 restriction and quotient lattices; SmoothBundlesConnections B1.4's
 closed-subgroup quotient; Mathlib's character restriction and `QuotientGroup.lift`.
 
@@ -1698,6 +1698,22 @@ T4 density with exact scaling, congruences and normalization.
   for (0,1,−2) they have areas 1/3+1/6=1/2. Reflection to section weights preserves mass.
 
 *Needs:* §5.2; §§6.1/6.4/6.9; ComplexKahlerGeometry K7.2's polynomial dictionary.
+
+### 6.12 Component multiplicities and the regular reduction identity
+
+With R_ξ and `L_{n,λ,ξ}` as in §6.5, the regular reduction theorem must
+identify the actual weight multiplicity `m_n(λ)=dim Hom_T(ℂ_λ,H⁰(M,L^n))`
+with the orbifold Riemann–Roch number of `(R_ξ,L_{n,λ,ξ})` for the stated
+sufficiently large n and regularity hypotheses; the section/index equality
+is that of §6.8, proved there through §§6.6–6.7. Define `m_{n,B}(λ)` only as
+the Riemann–Roch contribution of a connected component B of the reduced
+orbifold; then `m_n(λ)=Σ_B m_{n,B}(λ)`. This is a reduction/index statement,
+not a splitting of the global section space over open subsets of `μ⁻¹(U)`.
+
+(Meinrenken, arXiv v2, Theorem 2.1, p. 5; the uniform joint-parameter
+conclusion of §6.9 is a deduction from the sector formula on pp. 6–7.)
+
+*Needs:* §§6.5–6.8; Meinrenken Theorem 2.1, p. 5 (v2).
 
 ### Examples
 

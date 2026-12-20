@@ -1199,7 +1199,7 @@ Native multiplicative arithmetic function; nonnegative; prime values bounded by 
 - The open and closed unit disks have the same area π and radius R=1 but lattice populations 1 and 5. The L-domain count must retain its stated boundary convention.
 - Treating R as an unrelated positive parameter fails: A=10⁸,R=10⁻⁸,θ=1,z=120 gives z⁵R=248.832≤A but z²=14400>√A=10000. The curvature relation excludes this data.
 
-*Needs:* Isoperimetry I2 convex-body isoperimetry; RiemannianGeometry R4.9.6a signed planar turning; the C² approximation argument in this comparison; the maximal-curvature-radius definition in the L-domain contract.
+*Needs:* Isoperimetry Layer 2 convex-body isoperimetry; RiemannianGeometry R4.9.6a signed planar turning; the C² approximation argument in this comparison; the maximal-curvature-radius definition in the L-domain contract.
 
 **Finite-character Gram bound from lattice discrepancies.** For Cₗ>0 and 0<θ≤2, let E be a bounded convex C² L(Cₗ,θ) domain with its specified boundary convention of area A≥1 and maximal curvature radius R>0. Let w≥1 satisfy w²≤√A, and write N=#(E∩ℤ²). Use the finite family of additive characters
 

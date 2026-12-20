@@ -4,7 +4,7 @@ import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Component
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Units
-import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow
+import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
 import TauCeti.Topology.Algebra.Group.Profinite.Completion
 import TauCeti.Topology.Algebra.Group.Profinite.Procyclic
@@ -41,7 +41,7 @@ import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.LieRing
 import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Heisenberg
-import TauCeti.Topology.Algebra.Group.Heisenberg
+import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 import TauCeti.Topology.Algebra.Group.Subgroup
 
 
@@ -101,7 +101,7 @@ The deliberate differences between the README's requested forms and Tau Ceti's a
   hypothesis; the outer action `TauCeti.outerAction N` is defined for every normal subgroup `N`,
   and its continuity (`continuous_conjNormal`, `continuous_outerAction`) assumes only that `N` is
   compact, which covers the README's topologically finitely generated profinite `N`.
-* `TauCeti.isClosed_isConj_pair` assumes compact and Hausdorff; Hausdorffness follows from total
+* `TauCeti.isClosed_isConj_prod` assumes compact and Hausdorff; Hausdorffness follows from total
   disconnectedness in a topological group, so the README's form is a specialization.
 * The pro-`p` half of the pro-`p` automorphism theorem needs no finite generation; openness does.
   The free case holds for every finite generating set, here `Fin n`.
@@ -883,7 +883,7 @@ theorem ContinuousOut.totallyDisconnectedSpace (hfg : TauCeti.IsTopologicallyFin
 
 /-- **Layer 2.2, closedness of the conjugacy relation** in a compact, totally disconnected group. -/
 theorem isClosed_isConj_pair : IsClosed {q : G × G | IsConj q.1 q.2} :=
-  TauCeti.isClosed_isConj_pair G
+  TauCeti.isClosed_isConj_prod (G := G)
 
 /-- **Layer 2.2, closedness of the automorphism conditions.** -/
 theorem ContinuousAut.isClosed_setOf_apply_eq (hfg : TauCeti.IsTopologicallyFinitelyGenerated G)

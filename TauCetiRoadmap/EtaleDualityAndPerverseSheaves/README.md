@@ -16,9 +16,9 @@ Layer 0 holds the duality theorem, Layers 5 to 8 the other results above. Layer 
 
 ## How to read the build
 
-Layer 0 extends finite-level duality and traces, and Layer 1 builds the higher cycle theory. Layer 2 supplies abstract hearts and the detailed perverse calculus. Layer 3 treats normalized ramified coefficients and comparison maps before Layer 4 applies them to stronger Lefschetz and blow-up statements. Layer 5 adds perverse weights and decomposition, using the imported Weil II theory. Layers 6 and 7 construct trace classes and identify local terms by contraction or normal cones. Layer 8 isolates the linear algebra exported to functional equations. In each subsection, the named API records the intended interface, and the Checks distinguish the definition from plausible incorrect alternatives. `Suggested.lean` records only signatures expressible using the pinned carriers; the geometric and enhanced constructions remain targets of this README.
+Layer 0 extends finite-level duality and traces, and Layer 1 builds the higher cycle theory. Layer 2 supplies abstract hearts and the detailed perverse calculus. Layer 3 treats normalized ramified coefficients and comparison maps before Layer 4 applies them to stronger Lefschetz and blow-up statements. Layer 5 adds perverse weights and decomposition, using the imported Weil II theory. Layers 6 and 7 construct trace classes and identify local terms by contraction or normal cones; §7.6 computes Lefschetz numbers of finite-order automorphisms on compactly supported cohomology. Layer 8 isolates the linear algebra exported to functional equations. In each subsection, the named API records the intended interface, and the Checks distinguish the definition from plausible incorrect alternatives. `Suggested.lean` records only signatures expressible using the pinned carriers; the geometric and enhanced constructions remain targets of this README.
 
-`Suggested.lean` states the theorems on coefficient duality, abelian hearts, finite-length splitting, signs of similitudes and graded Frobenius reciprocity expressible using the pinned carriers.
+`Suggested.lean` states the theorems on finite-length splitting and graded Frobenius reciprocity expressible using the pinned carriers.
 
 ## Conventions
 
@@ -48,7 +48,9 @@ coefficient rings.
 
 Work with the following additional hypotheses. `O` a discrete valuation ring; `n ≥ 1`.
 
-Name the resulting statement selfInjectiveCoefficients. In `Suggested.lean`, `uniformizerQuotient_selfInjective` states self-injectivity for arbitrary DVR quotients and `finiteModule_eval_bijective` states the general evaluation theorem.
+Name the resulting statement selfInjectiveCoefficients.
+
+*In Tau Ceti:* `Module.Injective.quotient_self`, `TauCeti.quotientMaximalIdealPow_injective`, `Module.IsReflexive.of_injective_of_finite`.
 
 A proof proceeds as follows.
 
@@ -82,7 +84,7 @@ Extend constructible finite-Tor duality to all bounded constructible complexes o
 
 **Product duality and the Künneth evaluation map.** For separated finite-type `X,Y` over a separably closed field and the constructible finite-Tor coefficient range, prove productDualityKunneth: `K_X⊠K_Y≅K_(X×Y), D_XF⊠G≅RHom(pr₁*F,pr₂!G)`, and consequently `D_(X×Y)(F⊠G)≅D_XF⊠D_YG`. All tensor products are derived. The middle formula, rather than an assertion that every constructible sheaf is dualizable for tensor, is the input to trace classes in §6.3. The corresponding ramified integral/rational formulas are obtained after the realization and coefficient-extension results of Layer 3.
 
-Give these isomorphisms their naturality, pullback/exceptional-pullback coherence, and evaluation compatibility: under the product formula, the diagonal restriction of `D_XF⊠F` maps to `K_X` by the usual evaluation. Use constructible finite-Tor dévissage, the imported compact-support Künneth formula and exceptional adjunction; on smooth strata the statement reduces to finite projective coefficient complexes and the trace-normalized smooth dualizing complex. Localization glues the strata, and adjunction identifies the glued morphism with the Künneth map. This proves the product factorization, which does not follow merely by writing down the right adjoint `f!`. (Varshavsky, *Lefschetz–Verdier trace formula*, §§0.3–0.4, pp.5–6, and §1.2.2(a), pp.8–9, arXiv v2; SGA 4 XVIII, §3.2.6, p.586.) *Needs:* EtaleCohomologyFoundations §§F.2, F.5–F.6 and the duality normalization of this subsection.
+Give these isomorphisms their naturality, pullback/exceptional-pullback coherence, and evaluation compatibility: under the product formula, the diagonal restriction of `D_XF⊠F` maps to `K_X` by the usual evaluation. Use constructible finite-Tor dévissage, the imported compact-support Künneth formula and exceptional adjunction; on smooth strata the statement reduces to finite projective coefficient complexes and the trace-normalized smooth dualizing complex. Localization glues the strata, and adjunction identifies the glued morphism with the Künneth map. This proves the product factorization, which does not follow merely by writing down the right adjoint `f!`. (Varshavsky, *Lefschetz–Verdier trace formula*, §§0.3–0.4, pp.5–6, and §1.2.2(a), pp.8–9, arXiv v2; SGA 4 XVIII, §3.2.6, p.586.) *Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.7, F.5–F.6 and the duality normalization of this subsection.
 
 **Checks.**
 
@@ -135,7 +137,7 @@ and closed-point dévissage prove [Th. finitude] 4.1, p. 250. This is the base i
 Use [SGA4half] [Dualité] 1.1–1.4, pp. 155–157; [SGA4half] [Th. finitude] 4.1, p. 250.
 
 *Needs:* §0.1; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations
-§§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site
 contract above; `IsRegularLocalRing`.
 
 **Checks.**
@@ -191,8 +193,8 @@ finite-module lemma handles `O/π^m` as well. The duality preserves `D_ctf` by p
 Use [SGA4half] [Th. finitude] Theorem 4.3, Lemma 4.4 and §§4.5–4.7, pp. 250–251; [SGA4half] [Dualité] 1.1–1.4,
 pp. 155–157; [SGA4-XVIII] 3.2.6, p. 586; [Angeniol-1976] §3, Théorème 3.2 and proof, pp. 161–162.
 
-*Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0–F.1,
-0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract
+*Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1,
+0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract
 above.
 
 **Checks.**
@@ -292,8 +294,8 @@ The vanishing statements are checked on stalks `(j^*i_*)` or by adjunction (`i^!
 Use [SGA4-XVIII] Proposition 3.1.8, p. 571; [SGA4half] [Th. finitude] §§1–2 for finite-coefficient finiteness,
 with the noetherian-coefficient dévissage above.
 
-*Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0–F.1,
-0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract
+*Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1,
+0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract
 above.
 
 **Checks.**
@@ -350,10 +352,10 @@ functions is a different map and is not an input.
 Use [SGA4-XVII] Théorème 6.2.3, p. 422-423; [SGA4-XVII] Théorème 6.2.3 (Var 4), p. 423; [SGA4-XVII]
 Proposition 6.2.11, p. 430.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
-EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves §0.4; `AlgebraicGeometry.Flat`;
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
+EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves §0.4; `AlgebraicGeometry.Flat`;
 `AlgebraicGeometry.LocallyQuasiFinite`; `AlgebraicGeometry.IsFinite`; `AlgebraicGeometry.Scheme.Hom.finrank`;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above;
 `AlgebraicGeometry.LocallyOfFinitePresentation`.
 
 **Checks.**
@@ -417,9 +419,9 @@ pass to the limit (SGA 4 XVIII 1.1.6).
 Use [SGA4-XVIII] 1.1.3, (1.1.3.3), p. 486; [SGA4-XVIII] Proposition 1.1.6, p. 489; [SGA4-XVIII] Lemme 1.1.9,
 p. 491.
 
-*Needs:* EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves §0.4;
-EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations
-§§F.0–F.6 and the scheme-site contract above; JacobianChallenge Layer A.
+*Needs:* EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves §0.4;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; JacobianChallenge Layer A.
 
 **Checks.**
 
@@ -460,8 +462,8 @@ first proof via 1.6.5.1).
 
 Use [Milne-LEC] Theorem 14.7, p. 93; [Milne-LEC] Example 14.8, p. 93; [SGA4-XVIII] Lemme 1.6.6, p. 545.
 
-*Needs:* EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves
-§§0.1–0.3; AbelianSchemesAndArithmeticModuli §A3.7 (*Polarized Weil pairings*); JacobianChallenge Layer D; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves
+§§0.1–0.3; AbelianSchemesAndArithmeticModuli §A3.7 (*Polarized Weil pairings*); JacobianChallenge Layer D; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -530,9 +532,9 @@ derived form by tensoring with `K` via the projection formula (2.13.1).
 Use [SGA4-XVIII] Théorème 2.9, p. 553; [SGA4-XVIII] Proposition 2.10, p. 559; [SGA4-XVIII] 2.13, (2.13.2), p.
 560; [SGA4-XVIII] Remarque 2.10.1, p. 559.
 
-*Needs:* §0.3; EtaleCohomologyFoundations §§0.11, F.6; EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves
-§0.4; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; `AlgebraicGeometry.Flat`;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §0.3; EtaleCohomologyFoundations §§0.11, F.6; EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves
+§0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; `AlgebraicGeometry.Flat`;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -574,7 +576,7 @@ used to deduce this identification.
 
 Use [SGA4-XVIII] Lemme 2.1, p. 550; [SGA4-XVIII] Remarque 2.10.1, p. 559.
 
-*Needs:* EtaleCohomologyFoundations §§0.11, F.6; EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves §0.4;
+*Needs:* EtaleCohomologyFoundations §§0.11, F.6; EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves §0.4;
 `IsSepClosed`.
 
 **Checks.**
@@ -616,7 +618,7 @@ constructibility/base-change hypotheses.
 Use [SGA4-XVIII] 3.2.6, p. 586; [Stacks-MoreEtale] Lemmas 11.5–11.6 (tags 0GLC–0GLD).
 
 *Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; §0.1; EtaleCohomologyFoundations
-§§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site
 contract above.
 
 **Checks.**
@@ -652,7 +654,7 @@ Finiteness of `H^i_c` and `H^i`: imported finiteness theorem.
 
 Use [SGA4-XVIII] 3.2.6, (3.2.6.2), p. 586; [Milne-LEC] Theorem 24.1, p. 144.
 
-*Needs:* §0.2; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -688,7 +690,7 @@ commutes with base change (Var 2); `R^jf_* = R^jf_!` commutes with base change (
 
 Use [Milne-LEC] §24, p. 145; [SGA4-XVIII] Proposition 2.12, p. 559-560.
 
-*Needs:* §0.4; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; §0.3.
+*Needs:* §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §0.3.
 
 **Checks.**
 
@@ -724,7 +726,7 @@ multiplicities.
 
 Use [Deligne-WeilI-1974] (2.4), p. 281.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -770,8 +772,8 @@ after `⊗E`.
 
 Use [Deligne-WeilI-1974] (2.14) A), p. 283.
 
-*Needs:* §0.5; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §0.5; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -939,7 +941,7 @@ The isomorphism in degree `2c` follows from the same sequence.
 
 Use [Milne-LEC] Lemma 23.1 (Semi-purity), p. 138.
 
-*Needs:* EtaleCohomologyFoundations §§0.10, F.6; EtaleCohomologyFoundations §§F.0–F.1, 0.7;
+*Needs:* EtaleCohomologyFoundations §§0.10, F.6; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7;
 EnhancedDerivedSheaves §§0.1–0.3; `PerfectField`.
 
 **Checks.**
@@ -1242,13 +1244,51 @@ SchemeAndStackFoundations §§5.1–5.6; §0.3; EtaleCohomologyFoundations §§0
 
 - A smooth quadric surface `Q ⊂ P³`: `Tr(h²) = 2`.
 
+### 1.4 The rationalized cycle class and the étale Weil realization
+
+Identify the rationalized cycle class of §1.3 with the cycle map of the étale Weil realization.
+
+**The rationalized cycle class is the Weil cycle class.** Let `X` be smooth projective of pure dimension over a perfect
+field `k` (componentwise in general), `ℓ` invertible in `k`, and `α ∈ CH^r(X)`. The image of `cl_X(α) ∈ H^{2r}(X, ℤ_ℓ(r))` in `H^{2r}(X_k̄, ℚ_ℓ(r))` is the
+cycle class of `α` in the étale realization of MotivesAndAlgebraicCycles §2.7, whose cycle map is the Chern-character
+map `cycleClassFromChern` of its §2.4 for the Kummer first Chern class. So the Weil cycle map factors through the
+integral class with supports of this layer: it is the image of the fundamental classes `s_α` of §1.1 with coefficients
+`ℤ/ℓ^a` under forgetting supports, the limit over `a`, rationalization and base change to `k̄`.
+
+Over an algebraically closed field this is [Milne-LEC] Theorem 23.4, p. 142, stated there without proof.
+
+Work with the following additional hypotheses. `X` smooth projective over a perfect field `k`, of pure dimension
+or componentwise; `ℓ` invertible in `k`; rational coefficients on the Weil side.
+
+Name the resulting statement weilCycleClassAgreement.
+
+A proof proceeds as follows.
+
+After rationalization and base change to `k̄`, `cl` is a ring homomorphism `CH^*(X)_ℚ → ⊕_r H^{2r}(X_k̄, ℚ_ℓ(r))`,
+compatible with flat pullback, in particular along projective and flag bundles, that sends a Cartier divisor `D` to
+the Kummer class `c₁(O(D))` (the interface of §1.3). Writing a line bundle as `O(D₁ − D₂)` with `D₁, D₂` effective
+gives `cl(c₁(L)) = c₁(L)`. The Whitney formula and the splitting principle of §1.2 then give `cl(c_i(E)) = c_i(E)`
+for every vector bundle `E`, so `cl` carries the Chow Chern character to the étale one and is `cycleClassFromChern`,
+by the uniqueness from first Chern classes of MotivesAndAlgebraicCycles §2.4.
+
+*Needs:* §§1.1–1.3; MotivesAndAlgebraicCycles §§2.4 and 2.7; SchemeAndStackFoundations §5.4.
+
+**Checks.**
+
+
+- For a hyperplane `H ⊂ P^n` over an algebraically closed field both classes are `h = c₁(O(1))`, and the class of a
+  closed point has trace `1` in both.
+
+- For the nodal cubic `C ⊂ P²` the class built on the smooth locus is `3h`, which is `c₁(O(3))`, the class that
+  MotivesAndAlgebraicCycles §2.4 gives the divisor `C`.
+
 ### Examples
 
 On `P²`, put `h=c₁(O(1))`. Whitney gives `c(O(1)⊕O(1))=1+2h+h²`. The square `h²` is a nonzero point class, although `c₂` of either line is zero. Its trace is 1. This checks both the rank convention and compatibility with intersection degree.
 
 ### Dependencies
 
-Layer 0; EtaleCohomologyFoundations §§0.9–0.10 and F.6–F.7; AlgebraicVectorBundles L0; SchemeAndStackFoundations §§5.1–5.6.
+Layer 0; EtaleCohomologyFoundations §§0.9–0.10 and F.6–F.7; AlgebraicVectorBundles L0; SchemeAndStackFoundations §§5.1–5.6. Section 1.4 also uses MotivesAndAlgebraicCycles §§2.4 and 2.7.
 
 ## Layer 2: abstract hearts and the perverse functor calculus
 
@@ -1267,7 +1307,9 @@ Work with the following additional hypotheses. `C` pretriangulated with the octa
 (no boundedness or nondegeneracy is needed). The abelian structure is the one supplied by Mathlib's
 AbelianSubcategory criterion; the theorem is that its two hypotheses hold for the heart.
 
-Name the resulting statement heartAbelianSubcategory; `heart_abelian` in `Suggested.lean` states existence of the abelian structure.
+Name the resulting statement heartAbelianSubcategory.
+
+*In Tau Ceti:* `CategoryTheory.Triangulated.TStructure.heartAbelian`, `CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`; (i) `CategoryTheory.Triangulated.TStructure.eq_zero_of_hom_ιHeart_obj_shift_neg`; (ii) `CategoryTheory.Triangulated.TStructure.shortExact_iff_exists_distTriang`, `CategoryTheory.Triangulated.TStructure.mor₃_eq_of_distTriang`; (iii) `CategoryTheory.Triangulated.TStructure.instIsTriangulatedClosed₂Heart_tauCeti`; (iv) `CategoryTheory.Triangulated.TStructure.nonempty_ιHeart_obj_cokernel_iso`, `CategoryTheory.Triangulated.TStructure.nonempty_shift_ιHeart_obj_kernel_iso`.
 
 A proof proceeds as follows.
 
@@ -1490,7 +1532,7 @@ self-injectivity or an unbounded proper-support lift.
 Use [BBD-1982] 1.4.3, (1.4.3.1)–(1.4.3.5), pp.44–45; 1.4.2.1, p.44; Remarque 1.4.8, p.48.
 For constructible preservation use §0.2 and [SGA4half] [Th. finitude] §§1–2.
 
-*Needs:* §0.2; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
+*Needs:* §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
 EtaleCohomologyFoundations §F.3 (`VanishingCycles.etaleFiniteness`); EnhancedDerivedSheaves §0.4
 (`ClassicalDerived.functorCoherence`); `CategoryTheory.Functor.IsTriangulated`;
 `CategoryTheory.Adjunction`.
@@ -1772,10 +1814,10 @@ Use [BBD-1982] 4.0, (4.0.1)–(4.0.2) and (4.0.1′), p.102; [BBD-1982] 2.2.9–
 Proposition 2.1.3, Corollaire 2.1.4, p.57; (2.1.2.1), p.57; [BBD-1982] proof of Proposition 4.2.8, p.112;
 4.2.9, p.112; [Stacks] Tag 04DY (Étale Cohomology, Section 59.45).
 
-*Needs:* §2.2; SchemeAndStackFoundations §0.7; EtaleCohomologyFoundations §§F.0–F.1, 0.7;
+*Needs:* §2.2; SchemeAndStackFoundations §0.7; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7;
 EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; §0.2;
 EtaleCohomologyFoundations §§0.10, F.6; `CategoryTheory.Triangulated.TStructure`;
-`CategoryTheory.Triangulated.TStructure.bounded`; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site
+`CategoryTheory.Triangulated.TStructure.bounded`; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site
 contract above.
 
 **Checks.**
@@ -1851,7 +1893,7 @@ of dimension `e` on which `K` has lisse cohomology, the costalk condition at `x`
 Use [BBD-1982] Définition 2.1.5, p.58; Proposition 2.1.20 and Corollaires 2.1.21–2.1.23, pp.64–65; [BBD-1982]
 2.2.8, p.69; 2.2.19, p.74; [BBD-1982] 4.0, Exemples, p.102.
 
-*Needs:* §2.1; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
+*Needs:* §2.1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3;
 `CategoryTheory.Triangulated.TStructure.heart`.
 
 **Checks.**
@@ -1900,7 +1942,7 @@ This is the argument of BBD 4.3.2 (p.112–113) and the example in 4.0 (p.102).
 Use [BBD-1982] 4.0, Exemples, p.102; [BBD-1982] Lemme 4.3.2 and its proof, pp.112–113.
 
 *Needs:* SchemeAndStackFoundations §0.7; EtaleCohomologyFoundations §§0.10, F.6; EtaleCohomologyFoundations
-§§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -1993,7 +2035,7 @@ Use [BBD-1982] 2.2.8, p.69; 2.2.11, p.70; [BBD-1982] 4.0, p.102; [Juteau-2009] �
 (arXiv:0901.3671v1).
 
 *Needs:* §2.4; §2.3; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; §0.2; §0.1;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -2036,8 +2078,8 @@ EtaleCohomologyFoundations §§F.0–F.6), so both one-sided statements combine;
 
 Use [BBD-1982] Proposition 2.2.5, p.68; Corollaire 2.2.6 and 2.2.7, p.69.
 
-*Needs:* §2.4; SchemeAndStackFoundations §0.7; §2.2; EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves
-§0.4; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0–F.6 and
+*Needs:* §2.4; SchemeAndStackFoundations §0.7; §2.2; EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves
+§0.4; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and
 the scheme-site contract above.
 
 **Checks.**
@@ -2077,7 +2119,7 @@ The adjunctions on perverse sheaves follow from BBD 1.3.17 (iii) applied to `(Rf
 
 Use [BBD-1982] 4.2.2–4.2.4, p.108.
 
-*Needs:* SchemeAndStackFoundations §0.7; §2.4; §2.2; §2.5; EtaleCohomologyFoundations §F.2;
+*Needs:* SchemeAndStackFoundations §0.7; §2.4; §2.2; §2.5; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0;
 EnhancedDerivedSheaves §0.4.
 
 **Checks.**
@@ -2117,8 +2159,8 @@ sheaf `H` because `f` has local sections and geometrically connected fibres (BBD
 Use [BBD-1982] 4.2.4 (smooth case), pp.108–109; Proposition 4.2.5, p.109; 4.2.6, Lemme 4.2.6.1 and Corollaire
 4.2.6.2, pp.110–111.
 
-*Needs:* §2.6; §2.2; §2.4; §2.3; EtaleCohomologyFoundations §§0.11, F.6; EtaleCohomologyFoundations §§F.0–F.1,
-0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract
+*Needs:* §2.6; §2.2; §2.4; §2.3; EtaleCohomologyFoundations §§0.11, F.6; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1,
+0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract
 above.
 
 **Checks.**
@@ -2166,8 +2208,8 @@ duality over a separably closed field.
 
 Use [BBD-1982] Théorème 4.1.1, p.102; Corollaires 4.1.2–4.1.5, p.103.
 
-*Needs:* §2.4; §2.6; §2.5; §2.2; §0.2; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves
-§§0.1–0.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §2.4; §2.6; §2.5; §2.2; §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves
+§§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -2253,7 +2295,7 @@ the exact external product exported by AutomorphicLFunctionsAndLocalFactors AL.3
 
 Use [BBD-1982] 4.2.7, pp.111–112; Proposition 4.2.8 and its proof, p.112.
 
-*Needs:* §2.4; §2.5; §0.2; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §2.4; §2.5; §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -2542,7 +2584,7 @@ Reduce to `(X_{k^perf})_red` by topological invariance (§2.4), so every irreduc
 
 Simplicity of `L[dim V]` on smooth irreducible `V` for irreducible `L`: a perverse subobject is `M[dim V]` on a dense
 open for a lisse subsheaf `M`; irreducibility persists on dense opens because `π₁(U) → π₁(V)` is surjective for `V`
-normal irreducible (Stacks Tag 0BQI, required from EtaleCohomologyFoundations §§F.0–F.6); then the
+normal irreducible (Stacks Tag 0BQI, required from InverseGaloisAndArithmeticFundamentalGroups §IG.5.7); then the
 no-sub/quotient characterisation of `j_!*` (BBD 4.3.3, citing 1.4.25: the no-boundary-subquotient criterion of
 §2.3).
 
@@ -2563,9 +2605,9 @@ identify the largest ones as stated (BBD §§4.2.6–4.2.6.2, pp.110–111).
 Use [BBD-1982] Théorème 4.3.1, Lemmes 4.3.2–4.3.3, 4.3.4, pp.112–113; [BBD-1982] 4.0 (b), p.101; [Stacks] Tag
 0BQI (Lemma 58.10.7).
 
-*Needs:* §2.8; §2.3; §2.4; EtaleCohomologyFoundations §§F.4, F.8; ramified coefficient refinement in §3.1
+*Needs:* §2.8; §2.3; §2.4; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.8; ramified coefficient refinement in §3.1
 here; `CategoryTheory.Simple`; `CategoryTheory.IsArtinianObject`; `CategoryTheory.IsNoetherianObject`;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; §2.7.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; InverseGaloisAndArithmeticFundamentalGroups §IG.5.7 (*Finite-cover criteria for full monodromy image*); §2.7.
 
 **Checks.**
 
@@ -2646,9 +2688,9 @@ maps (SchemeAndStackFoundations §0.7). Étale `u`: stalks and costalks are pres
 
 Use [BBD-1982] Définition 2.1.2 and the remarks after it, p.56; [BBD-1982] 4.0, (4.0.1)–(4.0.2), p.102.
 
-*Needs:* §2.4; SchemeAndStackFoundations §0.7; §2.2; EtaleCohomologyFoundations §§F.0–F.1, 0.7;
+*Needs:* §2.4; SchemeAndStackFoundations §0.7; §2.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7;
 EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -2705,8 +2747,8 @@ Cataldo–Migliorini Prop. 4.2.1, there over `ℂ` with a topologically locally 
 Use [deCataldo-Migliorini-2009] §4.2, Proposition 4.2.1 and Definition 4.2.2, p.56 (arXiv:0712.0349v2);
 [BBD-1982] 4.2.4, p.108.
 
-*Needs:* §2.4; §2.5; EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves §0.4; §0.4;
-EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0–F.6 and the
+*Needs:* §2.4; §2.5; EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves §0.4; §0.4;
+EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the
 scheme-site contract above.
 
 **Checks.**
@@ -2975,7 +3017,7 @@ and F.5; [TCR-EnhancedDerivedSheaves] §0.3 (ClassicalDerived.tensorHom,
 inverseLimits, derivedCompletion) and §E4.5.
 
 *Needs:* §3.1 (the normalized systems above); EnhancedDerivedSheaves §§0.3, E4.5; EtaleCohomologyFoundations §§0.7–0.8,
-F.2–F.3, F.4.2–F.4.5, F.5.
+F.2.1–F.2.7, F.3.0, F.3, F.4.2–F.4.5, F.5.
 
 **Checks.**
 
@@ -3031,8 +3073,8 @@ Use [Bhatt-Scholze-proetale-2015] Lemma 6.5.11, p.51; Proposition 6.6.11, p.54; 
 6.7.6–6.7.13, pp.56–57; 6.7.18–6.7.19, pp.57–58; [TCR-EtaleCohomologyFoundations] §F.4, normalized `ℤ_ℓ`
 realization and finite-`E` lattice coefficients.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; §3.1;
-EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §F.5;
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §3.1;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §F.5;
 EnhancedDerivedSheaves §0.4; §0.2; EtaleCohomologyFoundations §§0.11, F.6.
 
 **Checks.**
@@ -3088,7 +3130,7 @@ Use [Bhatt-Scholze-proetale-2015] Lemma 6.6.2, p.52; Lemma 6.7.13, p.57; 6.8.14�
 §2.2, p.72 (derived coefficient `Tor` sequence); 2.2.16, p.72 (adic `Hom`/Milnor sequence);
 [TCR-EtaleCohomologyFoundations] §F.4, normalized `ℤ_ℓ` realization and finite-`E` lattice coefficients.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; EtaleCohomologyFoundations
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; EtaleCohomologyFoundations
 §F.5; EnhancedDerivedSheaves §0.4; §0.4; EtaleCohomologyFoundations §0.9; §0.6; EtaleCohomologyFoundations
 §§0.10, F.6; §1.1; §1.3.
 
@@ -3192,8 +3234,8 @@ Use [Bhatt-Scholze-proetale-2015] 6.8.2, pp.58–59; 6.8.14–6.8.15, pp.61–62
 6.1.2(C′), pp.150–151; [TCR-EtaleCohomologyFoundations] §F.4, normalized `ℤ_ℓ` realization and finite-`E`
 lattice coefficients.
 
-*Needs:* §3.2; §3.3; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above;
-EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+*Needs:* §3.2; §3.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -3261,7 +3303,7 @@ arbitrary rings.
 Use [BBD-1982] 6.1.2(A), (A′), (A″), (B′), (B″), (C), (C′) and the proof, pp.148–151; [TCR-ComplexComparisonPartII]
 §§C−1.1,C6.0–C6.6.
 
-*Needs:* §2.4; §2.8; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §2.4; §2.8; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -3342,9 +3384,9 @@ Use [BBD-1982] 6.1.4, pp.151–152; [TCR-ComplexComparisonPartII] §§C5.4, C6.0
 comparison; [TCR-EtaleCohomologyFoundations] §F.4, normalized `ℤ_ℓ` realization and finite-`E` lattice
 coefficients.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; AlgebraicTopology Layer 6
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; AlgebraicTopology Layer 6
 (cohomology, products and manifold duality); `AlgebraicGeometry.Scheme.smallEtaleTopology`;
-`AlgebraicGeometry.Scheme.ellAdicSheaf`; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves
+`AlgebraicGeometry.Scheme.ellAdicSheaf`; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves
 §§0.1–0.3; §3.4.
 
 **Checks.**
@@ -3411,7 +3453,7 @@ Use [BBD-1982] 6.1.2(A′–C′), pp.149–151; 6.1.4, pp.151–152; [TCR-Compl
 C6.0–C6.6, constructible Artin comparison; [TCR-EtaleCohomologyFoundations] §F.4, normalized `ℤ_ℓ`
 realization and finite-`E` lattice coefficients.
 
-*Needs:* §3.2; §3.5; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above;
+*Needs:* §3.2; §3.5; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above;
 AlgebraicTopology Layer 6 (cohomology, products and manifold duality); EtaleCohomologyFoundations §§0.11, F.6;
 EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations §§0.10, F.6; §1.1; §1.3.
 
@@ -3778,7 +3820,7 @@ clause), with §F.5; [TCR-LefschetzPencilsAndVanishingCycles] §7b.9, Lemma (aff
 vanishing from a dual support bound).
 
 *Needs:* §2.7; §2.4; EtaleCohomologyFoundations §F.8 (integral `p/p+` tilt, pointwise criteria and duality);
-§2.5; EtaleCohomologyFoundations §§F.4, F.8; ramified coefficient refinement in §3.1 here.
+§2.5; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.8; ramified coefficient refinement in §3.1 here.
 
 **Checks.**
 
@@ -4620,7 +4662,7 @@ Descend finite diagrams to `E` and pass to `ℚ̄_ℓ` by finite coefficient ext
 Use [BBD-1982] Proposition 5.1.2, equations (5.1.2.1)–(5.1.2.5), pp.123–124.
 
 *Needs:* §§3.1–3.3; SchemeAndStackFoundations §2.15 / `hochschildSerre_galois_covering`;
-EnhancedDerivedSheaves Layer E4; EtaleCohomologyFoundations §§F.3–F.4.
+EnhancedDerivedSheaves Layer E4; EtaleCohomologyFoundations §§F.3.0, F.3, F.4.0–F.4.6.
 
 **Checks.**
 
@@ -4670,8 +4712,8 @@ is not the Frobenius of a continuous `ℓ`-adic Galois representation.
 
 Use [BBD-1982] 5.1.1–5.1.4, pp. 122–125 (Proposition 5.1.2 with Remark, Lemma 5.1.3, Remark 5.1.4).
 
-*Needs:* §2.4; §2.1; §3.1; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above;
-EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+*Needs:* §2.4; §2.1; §3.1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -4735,7 +4777,7 @@ smooth strata) hold by DeligneWeightsAndPurity §8.5 (BBD 5.1.7(ii)).
 
 Use [BBD-1982] 5.1.5–5.1.8, pp. 125–127; [Deligne-WeilII-1980] (6.1.11) and (6.2.2)–(6.2.4), pp. 246–247.
 
-*Needs:* §2.4; EtaleCohomologyFoundations §§F.4, F.8; ramified coefficient refinement in §3.1 here; §3.4;
+*Needs:* §2.4; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.8; ramified coefficient refinement in §3.1 here; §3.4;
 §2.5; DeligneWeightsAndPurity §8.1; DeligneWeightsAndPurity §8.2; DeligneWeightsAndPurity §8.5;
 DeligneWeightsAndPurity §8.11; DeligneWeightsAndPurity §5.3.
 
@@ -5887,7 +5929,7 @@ Over `ℂ`, the étale category is compared with the analytic one by §3.5.
 
 Use [BBD-1982] 6.1.8, Lemme 6.1.9 and 6.1.10, pp. 155–159.
 
-*Needs:* §3.5; §3.1; §2.4; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above;
+*Needs:* §3.5; §3.1; §2.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above;
 SchemeAndStackFoundations §§0.7, 0.9, 4.11 and the geometric contracts above.
 
 **Checks.**
@@ -6178,7 +6220,7 @@ Use [Varshavsky-LV-2007] Definition 1.1.4 and Remark 1.1.5, p. 7 (arXiv v2); [Lu
 Construction 2.6, p. 13 (arXiv v4).
 
 *Needs:* §6.1; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations
-§§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -6241,8 +6283,8 @@ Compatibility with composition reduces to the compatibility of base change morph
 
 Use [Varshavsky-LV-2007] 1.1.6 (a)–(b) and 1.1.7 (a)–(c), pp. 7–8 (arXiv v2).
 
-*Needs:* EtaleCohomologyFoundations §F.2; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §F.5;
-EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.7; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §F.5;
+EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -6311,7 +6353,7 @@ cohomological restrictions without identifying the two support schemes.
 Use [Varshavsky-LV-2007] 1.1.8–1.1.9, p. 8; Definition 1.5.1, Example 1.5.2, Lemma 1.5.3, 1.5.6–1.5.8, pp.
 14–16 (arXiv v2); [Varshavsky-LocalTerms-2023] §1.2 and Remark 1.3, p. 987; [Stacks] Tag 03SI.
 
-*Needs:* §0.2; EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above.
+*Needs:* §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -6387,7 +6429,7 @@ Compatibility with `RΓ_c`: compose the pushforwards of 1.1.6 and use proper bas
 
 Use [Lu-Zheng-2022] §2.2, Construction 2.6, p. 13 (arXiv v4).
 
-*Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0–F.1,
+*Needs:* EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1,
 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
@@ -6467,7 +6509,7 @@ Use [Varshavsky-LV-2007] 0.3–0.4, pp. 5–6; Notation 1.2.1, 1.2.2 (a)–(b) w
 
 *Needs:* GL2AutomorphicRepresentationsAndTransfer R17.6.3a / `proper-curve-correspondence-trace`;
 §6.2; §6.1; §0.2; §0.5; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4;
-EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -6559,7 +6601,7 @@ The right side is `π_{Fix(c)!}(Tr_c(u))`, which splits over the connected compo
 Use [Varshavsky-LV-2007] Corollary 1.2.6, p. 10 (arXiv v2).
 
 *Needs:* GL2AutomorphicRepresentationsAndTransfer R17.6.3a / `proper-curve-correspondence-trace`;
-§6.2; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
+§6.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -6641,7 +6683,7 @@ contributions. This proves Proposition 1.5.10 without choosing a splitting of th
 
 Use [Varshavsky-LV-2007] 1.5.9 and Proposition 1.5.10, p. 16; §5.1–5.3, pp. 39–44 (arXiv v2).
 
-*Needs:* §6.3; §6.2; §0.2; EtaleCohomologyFoundations §§F.0–F.2; EnhancedDerivedSheaves §§0.1–0.3.
+*Needs:* §6.3; §6.2; §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7, F.2.1–F.2.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -6716,7 +6758,7 @@ proved with cohomological morphisms in §4 (4.3.4).
 Use [Varshavsky-LV-2007] 1.3.1–1.3.4 and Proposition 1.3.5, pp. 10–12; 4.3.4, p. 35 (arXiv v2).
 
 *Needs:* LefschetzPencilsAndVanishingCycles §§0.5–0.8 and the specialization contract of §6.4; §6.3; §6.2;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; §3.1.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §3.1.
 
 **Checks.**
 
@@ -7121,7 +7163,7 @@ not change the element.
 Use [Varshavsky-LocalTerms-2023] Proposition 2.5, p. 989, and its proof in §7, pp. 1000–1004.
 
 *Needs:* §6.3; §6.4; LefschetzPencilsAndVanishingCycles §§0.5–0.8 and the specialization contract of §6.4;
-EtaleCohomologyFoundations §§F.0–F.6 and the scheme-site contract above; §0.2.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §0.2.
 
 **Checks.**
 
@@ -7324,7 +7366,7 @@ p. 995; Corollaries 5.4 and 5.6, p. 996.
 
 *Needs:* semisimpleCyclicClosure_diagonalizable; §7.2; §7.1; §6.3; ReductiveGroups Layer 4;
 SchemeAndStackFoundations §§0.7, 0.9, 4.11 and the geometric contracts above; EtaleCohomologyFoundations
-§§F.0–F.6 and the scheme-site contract above.
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -7390,13 +7432,238 @@ the geometric contracts above; §7.3; §7.4.
 
 - On `Spec k[x,y,z]/(x³+yz)` with `g=(x,−y,−z), char k≠2`, the reduced-origin cone has a fixed `x`-line. This disproves the reduced-point cone implication, but the full fixed scheme is `Spec k[x]/(x³)` and its conormal has eigenvalue `−1`. Part (b), applied to the full fixed subscheme, proves `LT_0(u)=Tr(u_0)`.
 
+### 7.6 Lefschetz numbers of finite-order automorphisms
+
+In this subsection `k` is an algebraic closure of a finite field of characteristic `p`, `ℓ ≠ p`, and `X`, `Y` are
+quasi-projective schemes over `k`; closed, open and locally closed subschemes, fixed-point schemes, finite products and
+quotients by finite groups (EtaleCohomologyFoundations §F.2.5a) of such schemes are again quasi-projective. Deligne and
+Lusztig state the integrality, the Jordan decomposition formula and the vanishing for free actions for separated
+schemes of finite type over an algebraically closed field of characteristic `p`; the restriction made here is that of
+[Dudas-Michel-2015]. Write `H^i_c(X) = H^i_c(X, ℚ̄_ℓ)` for the compactly supported cohomology of
+EtaleCohomologyFoundations §F.2.5, rationalized (§F.4.5) and extended to `ℚ̄_ℓ`; it is finite dimensional and vanishes
+outside `[0, 2 dim X]` (§F.3). A group acting on `X` by `k`-automorphisms acts on `H^i_c(X)` on the left by
+`γ ↦ (γ⁻¹)^*`. The Lefschetz number of an automorphism `g` of `X` of finite order is
+`Lef(g, X) = Σ_i (−1)^i tr(g | H^i_c(X))`. The statements below concern the groups `H^i_c(X)` as modules over the
+groups acting, and Lefschetz numbers.
+
+**Integrality and independence of `ℓ`.** For an automorphism `g` of `X` of finite order, `Lef(g, X)` is a rational
+integer, independent of `ℓ`, and `Lef(g, X) = Lef(g⁻¹, X)`. If `X` and `g` are defined over a finite subfield
+`𝔽_{q′}` of `k`, with `q′`-Frobenius endomorphism `Fr` of `X` commuting with `g`, then for every `m ≥ 1` the set
+`X^{g Fr^m}` of `k`-points fixed by `g∘Fr^m` is finite, `|X^{g Fr^m}| = Σ_i (−1)^i tr((g∘Fr^m)^* | H^i_c(X))`, and
+`Lef(g, X) = −R_g(∞)`, where `R_g(t) = Σ_{m≥1} |X^{g Fr^m}| t^m` is a rational function in `ℚ(t)`.
+
+Name the resulting statement lefschetzIntegrality.
+
+A proof proceeds as follows.
+
+Everything is defined over some finite subfield of `k`. For `m ≥ 1`, `g∘Fr^m` is the Frobenius endomorphism of a
+twisted `𝔽_{q′^m}`-form of `X`: Galois descent along the finite cyclic extension cut out by the order of `g`, effective
+for quasi-projective `X` by gluing over `⟨g⟩`-stable affine opens. The rational trace formula of
+InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3, applied to that form, gives the fixed-point count.
+
+The commuting operators `g^*`, of finite order and hence semisimple, and `Fr^*` can be triangularized simultaneously,
+with diagonal entries `ζ_j` and `α_j` in degrees `i_j`, so that `(g∘Fr^m)^*` has the diagonal entries `ζ_j α_j^m`;
+`Fr` is a universal homeomorphism, so `Fr^*` is invertible (EtaleCohomologyFoundations §F.0.4) and every `α_j` is
+nonzero. Hence `R_g(t) = Σ_j (−1)^{i_j} ζ_j α_j t/(1 − α_j t)` and `R_g(∞) = −Σ_j (−1)^{i_j} ζ_j`, minus the
+alternating trace of `g^*`. The series `R_g` has integer Taylor coefficients and does not involve `ℓ`, so its value at
+infinity is rational and independent of `ℓ`; it is also an algebraic integer, as a trace of a finite-order operator,
+hence an integer. The alternating trace of `(g⁻¹)^*` is the complex conjugate of the alternating trace of `g^*` under any
+embedding `ℚ̄_ℓ → ℂ`, and the latter is rational; this gives `Lef(g, X) = Lef(g⁻¹, X) = −R_g(∞)`.
+
+Use [Deligne-Lusztig-1976] Proposition 3.3; [Dudas-Michel-2015] Proposition 13.1 (iii) and Corollary 13.2.
+
+*Needs:* EtaleCohomologyFoundations §§F.0.4, F.2.5, F.3, F.4.5, F.10.1, F.10.2b; InverseGaloisAndArithmeticFundamentalGroups
+§IG.0.T3; SchemeAndStackFoundations §1.24 (Galois descent of affine schemes).
+
+**Checks.**
+
+- `X = 𝔾_m`, `g = 1`: `Lef = 1 − 1 = 0`, and `|𝔾_m(𝔽_{q′^m})| = q′^m − 1` gives `R_1(t) = q′t/(1 − q′t) − t/(1 − t)`,
+  with `R_1(∞) = −1 + 1 = 0`.
+- `X = 𝔾_m`, `g(x) = x⁻¹`: `g` acts on `H¹_c = ℚ̄_ℓ` by `−1` and on `H²_c` by `+1`, so `Lef = 2`, the number of fixed
+  points `±1` when `p ≠ 2`. When `p = 2`, `g` has the single fixed point `1` and still `Lef = 2`: the formula
+  `Lef(g, X) = |X^g|` is false in general.
+
+**Additivity, products, quotients and free actions.** Let `g` be an automorphism of `X` of finite order. (a) If
+`Z ⊂ X` is a `g`-stable closed subscheme with complement `V`, then `Lef(g, X) = Lef(g, Z) + Lef(g, V)`. Hence, if `X` is
+the disjoint union of finitely many `g`-stable locally closed subschemes `Z_1, …, Z_m` such that `Z_1 ∪ ⋯ ∪ Z_j` is
+closed for every `j`, then `Lef(g, X) = Σ_j Lef(g, Z_j)`. If `X` is finite, `H⁰_c(X)` is the permutation module on
+`X(k)`, the other groups vanish, and `Lef(g, X) = |X(k)^g|` ([Dudas-Michel-2015] Corollary 13.4). (b) For automorphisms
+`g` of `X` and `h` of `Y` of finite order, `Lef((g, h), X × Y) = Lef(g, X)·Lef(h, Y)`. (c) If a finite group `Π` acts
+on `X` and `g` commutes with `Π`, then `Lef(g, X/Π) = |Π|⁻¹ Σ_{γ∈Π} Lef(gγ, X)`, where `g` acts on `X/Π` by descent.
+(d) If a finite group `Π` acts freely on `X`, then `Lef(γ, X) = 0` for every `γ ∈ Π` whose order is not a power of `p`.
+
+Name the resulting statement lefschetzDevissage.
+
+A proof proceeds as follows.
+
+(a) The localization triangle `j_!j^* → id → i_*i^*` of EtaleCohomologyFoundations §F.2.5 is natural, so automorphisms
+preserving `Z` act compatibly on the long exact sequence `⋯ → H^i_c(V) → H^i_c(X) → H^i_c(Z) → H^{i+1}_c(V) → ⋯`, and
+alternating traces are additive along it. For the decomposition, `Z_m` is open in `X` with closed complement
+`Z_1 ∪ ⋯ ∪ Z_{m−1}`, decomposed by the remaining pieces in the same way; induct on `m`.
+
+(b) Künneth with compact supports (EtaleCohomologyFoundations §F.2.7), with field coefficients, gives
+`H^k_c(X × Y) ≅ ⊕_{i+j=k} H^i_c(X) ⊗ H^j_c(Y)` compatibly with automorphisms acting factorwise; take alternating traces.
+
+(c) The quotient `π : X → X/Π` is finite, and `H^i_c(X/Π) ≅ H^i_c(X)^Π` compatibly with every automorphism of `X`
+commuting with `Π` (EtaleCohomologyFoundations §F.2.5a). The trace of `g` on the invariants is the trace of `g`
+composed with the projector `|Π|⁻¹ Σ_{γ∈Π} γ`.
+
+(d) For a free action `π : X → X/Π` is a finite étale `Π`-torsor, and for every `ν ≥ 1` the complex
+`RΓ_c(X, ℤ/ℓ^ν)` is a perfect complex of `(ℤ/ℓ^ν)[Π]`-modules (EtaleCohomologyFoundations §F.10.4a). Let `γ ∈ Π` have
+order divisible by `ℓ`. The trace over `ℤ/ℓ^ν` of `γ` on a finitely generated projective `(ℤ/ℓ^ν)[Π]`-module is zero:
+restricted to `C = ⟨γ⟩ = C_ℓ × C_{ℓ′}` the module stays projective; `(ℤ/ℓ^ν)[C_{ℓ′}]` is a finite product of rings
+`𝒪_i/ℓ^ν` with `𝒪_i` unramified discrete valuation rings, so `(ℤ/ℓ^ν)[C] = ∏_i (𝒪_i/ℓ^ν)[C_ℓ]` is a product of local
+rings and the module is a sum of copies of the `(𝒪_i/ℓ^ν)[C_ℓ]`, on which `γ` acts by a scalar times a
+fixed-point-free permutation of the basis `C_ℓ`. So the trace of `γ` on the perfect complex of `ℤ/ℓ^ν`-modules
+`RΓ_c(X, ℤ/ℓ^ν)` (§F.10.3) is zero for every `ν`. It is the reduction modulo `ℓ^ν` of the trace of `γ` on the perfect
+complex `RΓ_c(X, ℤ_ℓ)` (§§F.4.4, F.4.6, F.10.3), which is `Lef(γ, X)` (§F.4.5). Hence `Lef(γ, X) = 0`. For `γ` whose
+order is not a power of `p`, take for `ℓ` a prime other than `p` dividing the order of `γ`; by lefschetzIntegrality the
+number does not depend on `ℓ`.
+
+Use [Dudas-Michel-2015] Propositions 13.3, 13.5 and 13.6 for (a)–(c); for (d), [Deligne-Lusztig-1976] §3 (the first
+step of the proof of Theorem 3.2), [Serre-1977] Corollaire 1 of Proposition 2 and [Illusie-Zheng-2013] Theorem 3.2 (b),
+(c).
+
+*Needs:* lefschetzIntegrality; EtaleCohomologyFoundations §§0.8, F.0.2, F.2.5, F.2.5a, F.2.7, F.3, F.4.4–F.4.6, F.10.3,
+F.10.4a.
+
+**Checks.**
+
+- (d) needs the condition on the order: `Π = ℤ/p` acting on `𝔸¹` by `x ↦ x + 1` is free, and `Lef(γ, 𝔸¹) = 1` for every
+  `γ`, since `H²_c` is the only nonzero group and `Π` acts trivially on it.
+- (c) with `X = 𝔾_m` and `Π = μ₂` acting by `x ↦ −x` (`p ≠ 2`): `X/Π ≅ 𝔾_m` and
+  `Lef(1, X/Π) = ½(Lef(1, X) + Lef(−1, X)) = 0`.
+
+**The Jordan decomposition formula.** Let `g` be an automorphism of `X` of finite order, and write `g = g_{p′} g_p` with
+`g_{p′}` of order prime to `p` and `g_p` of `p`-power order, both powers of `g`. Then
+`Lef(g, X) = Lef(g_p, X^{g_{p′}})`, where `X^{g_{p′}}` is the fixed-point scheme of `g_{p′}`.
+
+Name the resulting statement lefschetzJordanFormula.
+
+A proof proceeds as follows.
+
+Since `g_{p′}` acts trivially on `X^{g_{p′}}`, `Lef(g, X^{g_{p′}}) = Lef(g_p, X^{g_{p′}})`, and by lefschetzDevissage (a)
+it suffices to show `Lef(g, X ∖ X^{g_{p′}}) = 0`. Decompose `X ∖ X^{g_{p′}}` into the finitely many locally closed
+`g`-stable pieces on which the stabilizer in `⟨g⟩` is a fixed subgroup `Θ`, numbered by decreasing `|Θ|`. The union of
+the pieces with `|Θ| ≥ n` is the trace on `X ∖ X^{g_{p′}}` of the closed set `∪_{|Θ|≥n} X^Θ`, so lefschetzDevissage (a)
+applies. The group `⟨g⟩/Θ` acts freely on its piece, and the image of `g` there has order divisible by a prime other
+than `p`: no point of the piece is fixed by `g_{p′}`, so `g_{p′} ∉ Θ`. lefschetzDevissage (d) gives zero on each piece.
+
+Use [Deligne-Lusztig-1976] Theorem 3.2; [Dudas-Michel-2015] Proposition 13.10; [Serre-1977] Proposition 2.
+
+*Needs:* lefschetzIntegrality; lefschetzDevissage.
+
+**Checks.**
+
+- For `g` of order prime to `p` the formula reads `Lef(g, X) = Lef(1, X^g)`: for `x ↦ x⁻¹` on `𝔾_m` with `p ≠ 2`,
+  `X^g = {±1}` and both sides are `2`.
+- The fixed scheme of `g_{p′}` cannot be replaced by that of `g`: the translation `x ↦ x + 1` of `𝔸¹` has order `p`, so
+  `g_{p′} = 1` and the formula is a tautology; here `Lef(g, 𝔸¹) = 1`, whereas `𝔸¹` has no point fixed by `g`, so
+  `Lef(1, (𝔸¹)^g) = 0`.
+
+**Stabilizers of diagonalizable group actions.** This statement holds over any field and for any separated scheme of
+finite type. Let `F` be a field, `M` a finitely generated abelian group, `D = D(M)` the diagonalizable group over `F`
+with character group `M`, and `W` a separated `F`-scheme of finite type with an action of `D`. For `x ∈ W(F)` let
+`Stab_D(x) ⊂ D` be the closed subgroup scheme of the `d` with `dx = x`. Then `W` is the union of finitely many locally
+closed subsets on the `F`-points of each of which `Stab_D(x)` is constant; in particular the stabilizers `Stab_D(x)`,
+`x ∈ W(F)`, are finitely many.
+
+Name the resulting statement finitelyManyStabilizers.
+
+A proof proceeds as follows.
+
+Argue by Noetherian induction on the closed subsets `Z ⊂ W`, which need not be `D`-stable (a disconnected `D` can
+permute the irreducible components of `W`). Let `Z₁` be an irreducible component of `Z` with its reduced structure, an integral
+scheme with generic point `η`. The stabilizer family `S ⊂ D × Z₁`, the preimage of the diagonal of `W` under
+`(d, z) ↦ (dz, z)`, is closed because `W` is separated; it is a subgroup scheme of `D × Z₁` over `Z₁` whose fibre at
+`z ∈ Z₁(F)` is `Stab_D(z)`. The morphism `S → Z₁` is affine and of finite type, and `Z₁` is reduced and Noetherian, so
+by generic flatness (Tau Ceti `AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat`) `S` is flat over a dense open
+subset of `Z₁`; as `Z₁` is irreducible, that subset contains a dense affine open `V = Spec A ⊂ Z₁`, over which `S` is
+flat. The generic fibre `S_η` is a closed subgroup of `D` over the function field
+`K = Frac(A)`, so its coordinate ring is a quotient of `K[M]`, spanned by the images of the characters `χ_m`, `m ∈ M`,
+which are group-like; distinct group-like elements are linearly independent (Mathlib `linearIndepOn_isGroupLikeElem`),
+so `S_η = D(M/N)` where `N ⊂ M` is the group of characters trivial on `S_η`. The coordinate ring of `S_V` is flat, hence
+torsion-free (Mathlib `Module.Flat.torsion_eq_bot`), over the domain `A`, so it injects into that of `S_η`; each
+`χ_m − 1`, `m ∈ N`, therefore vanishes on `S_V`, and `S_V ⊂ D(M/N) × V`. The ideal of `S_V` in the coordinate
+ring `A[M/N]` of `D(M/N) × V` becomes, after `⊗_A K`, the ideal of `S_η = D(M/N)` in `K[M/N]`, which is zero; as
+`A[M/N]` is free over `A`, the ideal is zero and `S_V = D(M/N) × V`. So `Stab_D(z) = D(M/N)` for every
+`z ∈ V(F)`. The set `V ∖ (Z₂ ∪ ⋯ ∪ Z_r)`, where `Z₂, …, Z_r` are the other irreducible components of `Z`, is a
+nonempty open subset of `Z` (`Z₁` is irreducible and not contained in `Z₂ ∪ ⋯ ∪ Z_r`), and the induction applies to
+its closed complement in `Z`.
+
+*Needs:* ReductiveGroups Layer 4 (diagonalizable groups); Tau Ceti `AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat`
+(generic flatness); Mathlib `linearIndepOn_isGroupLikeElem`, `Module.Flat.torsion_eq_bot`.
+
+**Checks.**
+
+- `𝔾_m` acting on `𝔸²` by `t·(a, b) = (ta, t²b)` has exactly three stabilizers: `𝔾_m` at the origin, `μ₂` on the
+  punctured `b`-axis (`t² = 1`; in characteristic `2` the non-reduced `μ₂`, with one `F`-point) and the trivial group
+  where `a ≠ 0`.
+- The hypothesis that `D` is diagonalizable is needed: over an infinite field, `𝔾_a²` acting on `𝔸²` by
+  `(s, u)·(a, b) = (a, b + s + au)` has at `(a, b)` the stabilizer `{s + au = 0}`, a different line for each `a`.
+  Its stabilizer family `Spec F[s, u, a, b]/(s + au) ≅ Spec F[u, a, b]` is flat over `𝔸²`, so the step that makes a
+  flat family of subgroups constant is the one that fails.
+
+**Connected groups, tori and affine fibrations.** (a) A connected algebraic group `G` acting on `X` acts trivially on
+every `H^i_c(X)`. (b) If a torus `T` acts on `X` commuting with an automorphism `g` of finite order, then
+`Lef(g, X) = Lef(g, X^T)`. (c) Let `f : X → Y` be a morphism that is, Zariski-locally on `Y`, a projection
+`Y′ × 𝔸^d → Y′`, and let `g`, `g′` be automorphisms of finite order of `X`, `Y` with `f∘g = g′∘f`. Then
+`H^i_c(X) ≅ H^{i−2d}_c(Y)(−d)` compatibly with every such pair `(g, g′)`, hence with every group of such pairs, and
+`Lef(g, X) = Lef(g′, Y)`.
+
+Name the resulting statement lefschetzGroupActions.
+
+A proof proceeds as follows.
+
+(a) Let `pr : G × X → G` be the projection and `φ(h, x) = (h, hx)`, an automorphism of `G × X` over `G`. By base change
+for compactly supported direct images (EtaleCohomologyFoundations §F.2.4) along `G → Spec k`, `R^i pr_! Λ` is the
+constant sheaf on `G` with value `H^i_c(X, Λ)` (`Λ = ℤ/ℓ^r`; then pass to `ℚ̄_ℓ`, §F.4.5), and `φ` acts on it by an
+automorphism whose fibre at `h ∈ G(k)` is, again by base change, the action of `h` on `H^i_c(X)`. An endomorphism of a
+constant sheaf on a connected scheme is constant, so every `h` acts as `1` does, that is trivially. The action and
+projection maps `G × X → X` are not proper and induce no maps on `H^*_c` to compare: for `G = 𝔾_m` and `X` a point,
+`H⁰_c(X) ≠ 0` and `H⁰_c(G) = 0`.
+
+(b) Write `g = g_{p′} g_p` as in lefschetzJordanFormula. The constant group `⟨g_{p′}⟩`, cyclic of order `n` prime to
+`p`, is diagonalizable over `k` (it is `D(ℤ/n)`, as `k` contains the `n`-th roots of unity), so `D = T × ⟨g_{p′}⟩` is
+diagonalizable, and it acts on `X` because `T` commutes with `g`. By finitelyManyStabilizers the stabilizers
+`Stab_D(x)`, `x ∈ X(k)`, are finitely many. For each of them, `A` say, that does not contain `T`, the set of
+`t ∈ T(k)` with `g_{p′}t ∈ A` is empty or the set of points of a coset of the proper closed subgroup `A ∩ T`, so it
+lies in a proper closed subset of the irreducible `T`; as `T(k)` is dense in `T`, some `t ∈ T(k)` lies outside all of
+them. Every point of `T(k) ≅ (k^×)^r` has finite order prime to `p`, because `k` is an algebraic closure of a finite
+field; so `t` does. Then `X^{g_{p′}t}` and `(X^{g_{p′}})^T` have the same `k`-points (a point fixed by `g_{p′}t` has a
+stabilizer containing `g_{p′}t`, hence `T`, hence `g_{p′}`), hence the same reduced subscheme; as schemes they can
+differ. Then `Lef(g, X) = Lef(gt, X)` by (a), `= Lef(g_p, X^{g_{p′}t})` by lefschetzJordanFormula,
+`= Lef(g_p, (X^T)^{g_{p′}})` because a Lefschetz number depends only on the reduced subscheme (lefschetzDevissage (a)
+for the closed subscheme `Z_red ⊂ Z`, whose complement is empty, gives `Lef(h, Z) = Lef(h, Z_red)`),
+`= Lef(g, X^T)` by lefschetzJordanFormula on `X^T`.
+
+(c) On each chart `Y′ × 𝔸^d → Y′`, `Rf_!ℚ̄_ℓ` is concentrated in degree `2d` with `R^{2d}f_!ℚ̄_ℓ ≅ ℚ̄_ℓ(−d)` (the
+cohomology `H^*_c(𝔸^d)` and EtaleCohomologyFoundations §F.2.7). The smooth trace `Rf_!Λ(d)[2d] → Λ` of
+EtaleCohomologyFoundations §0.11 for the smooth morphism `f`, with `Λ = ℤ/ℓ^r`, is compatible with restriction to open
+subschemes and with composition, and the trace of an isomorphism is the identity. So it is defined globally, an
+automorphism of a chart over `Y′` preserves it, and it is an isomorphism because it is one on each chart. Passing to
+the `ℓ`-adic limit and rationalizing (§F.4.5) gives `Rf_!ℚ̄_ℓ ≅ ℚ̄_ℓ(−d)[−2d]`; an equivariant pair `(g, g′)` preserves
+the trace, so the resulting isomorphism `H^i_c(X) ≅ H^{i−2d}_c(Y)(−d)` is compatible with `(g, g′)`.
+
+Use [Deligne-Lusztig-1976] Proposition 6.4, stated for every connected algebraic group as recorded in [Serre-1977]
+Proposition 3, and [Dudas-Michel-2015] Proposition 13.9 (for connected linear groups) for (a); (b) is this roadmap's own
+formulation, proved by the route above; [Dudas-Michel-2015] Proposition 13.8 for (c), with Proposition 13.7 for
+`H^*_c(𝔸^d)`.
+
+*Needs:* lefschetzIntegrality; lefschetzDevissage; lefschetzJordanFormula; finitelyManyStabilizers (for (b));
+EtaleCohomologyFoundations §§0.11, F.2.4, F.2.5, F.2.7, F.4.5; ReductiveGroups Layer 4 (tori and diagonalizable groups).
+
+**Checks.**
+
+- (b): `T = 𝔾_m` acting on `ℙ¹` by scaling, `g = 1`: `Lef(1, ℙ¹) = 2 = |{0, ∞}| = Lef(1, (ℙ¹)^T)`.
+
 ### Examples
 
-Over `char(k)≠2`, on `Spec k[x,y,z]/(x³+yz)`, the involution `(x,y,z)↦(x,−y,−z)` has full fixed scheme `Spec k[x]/(x³)`. Its conormal weights are `−1` and the fixed cone is this Artin scheme. The cone at the reduced origin has a fixed `x`-line, so replacing the full fixed scheme invalidates the cone argument. For a characteristic-`p` translation on `P¹`, the unique fixed point has local term 2 and stalk trace 1: the tame/semisimple hypotheses are necessary.
+Over `char(k)≠2`, on `Spec k[x,y,z]/(x³+yz)`, the involution `(x,y,z)↦(x,−y,−z)` has full fixed scheme `Spec k[x]/(x³)`. Its conormal weights are `−1` and the fixed cone is this Artin scheme. The cone at the reduced origin has a fixed `x`-line, so replacing the full fixed scheme invalidates the cone argument. For a characteristic-`p` translation on `P¹`, the unique fixed point has local term 2 and stalk trace 1: the tame/semisimple hypotheses are necessary. Over an algebraic closure of a finite field, on `X = 𝔾_m` the identity has Lefschetz number `0` and the inversion `x ↦ x⁻¹` has Lefschetz number `2` in every characteristic, although in characteristic `2` it has one fixed point (§7.6). The group `ℤ/p` acting on `𝔸¹` in characteristic `p` by translation acts freely with Lefschetz numbers `1`, and `𝔾_m` acting on `ℙ¹` by scaling has `Lef(1, ℙ¹) = 2 = Lef(1, (ℙ¹)^{𝔾_m})`.
 
 ### Dependencies
 
-Layer 6; SchemeAndStackFoundations normal cones and deformation; ReductiveGroups Layer 4 and exact character projection on finite rational representations; ULA and nearby-cycle compatibility as specified in §7.2.
+Layer 6; SchemeAndStackFoundations normal cones and deformation; ReductiveGroups Layer 4 and exact character projection on finite rational representations; ULA and nearby-cycle compatibility as specified in §7.2. For §7.6: EtaleCohomologyFoundations §§0.8, 0.11, F.0.2, F.0.4, F.2.4, F.2.5, F.2.5a, F.2.7, F.3, F.4.4, F.4.5, F.4.6, F.10.1, F.10.2b, F.10.3 and F.10.4a; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3; SchemeAndStackFoundations §1.24; ReductiveGroups Layer 4 (tori and diagonalizable groups); Tau Ceti `AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat`.
 
 ## Layer 8: Frobenius reciprocity from graded duality
 
@@ -7413,7 +7680,9 @@ only then this simplifies to `det(φ)=(−1)^{m_−}c^{b/2}`. In odd rank retain
 Work with the following additional hypotheses. `char F ≠ 2`; form perfect and `ε`-symmetric; `φ` a similitude with
 factor `c`; no semisimplicity of `φ`.
 
-Name the resulting statement formSimilitudeDeterminant. In `Suggested.lean`, `form_similitude_det_alt` states the alternating determinant and even self-paired multiplicities, and `form_similitude_det_symm` states the symmetric multiplicity parity and both determinant signs. Both use scalar extension to an algebraically closed field and a chosen square root `s` of the multiplier.
+Name the resulting statement formSimilitudeDeterminant.
+
+*In Tau Ceti:* (a) `LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`; (b) `LinearMap.BilinForm.IsAlt.even_finrank`, `LinearMap.BilinForm.even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_pow_of_isAlt_of_compl₁₂_self_eq_smul`; (c) `LinearMap.BilinForm.even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul`.
 
 A proof proceeds as follows.
 
@@ -7468,15 +7737,17 @@ The interface consists of the following maps and identities.
 
 - `b_i = b_{2d−i}` for `0 ≤ i ≤ 2d`.
 
-- `χ := Σ_{i ≤ 2d} (−1)^i b_i ∈ ℤ` (`gradedEulerChar`).
+- `χ := Σ_{i ≤ 2d} (−1)^i b_i ∈ ℤ` (`TauCeti.gradedEulerChar`).
 
 - `P_i(t) := det(1 − t F_i)`, the reverse of the characteristic polynomial of `F_i` (`frobPoly`).
 
-- `Δ := ∏_{i ≤ 2d} det(F_i)^{(−1)^i} ∈ E^×` (`gradedDelta`).
+- `Δ := ∏_{i ≤ 2d} det(F_i)^{(−1)^i} ∈ E^×` (`TauCeti.gradedDelta`).
 
 - `⟨x, y⟩_d = (−1)^d ⟨y, x⟩_d` on `H^d`.
 
 - The datum of a smooth proper `X₀` of pure dimension `d` over `𝔽_q` (§§0.3–0.7), with `E = ℚ_ℓ`.
+
+*In Tau Ceti:* `TauCeti.GradedFrobeniusDuality`, `TauCeti.gradedEulerChar`, `TauCeti.gradedDelta`, `TauCeti.GradedFrobeniusDuality.finrank_eq`, `TauCeti.GradedFrobeniusDuality.pairing_self_comm`.
 
 A proof proceeds as follows.
 
@@ -7526,7 +7797,9 @@ Frobenius-equivariant isomorphism `a^!ℚ_ℓ ≅ ℚ_ℓ(d)[2d]` (homology mani
 an integer because `b_d` is even. For even `d` use `(d/2)·b_d`; writing `d·(b_d/2)` would be incorrect when `b_d` is
 odd.
 
-Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. Its definitions `gradedEulerChar` and `gradedDelta` take the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
+Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. It uses Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`, the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
+
+*In Tau Ceti:* (a) `TauCeti.GradedFrobeniusDuality.finrank_eq`; (b) `TauCeti.GradedFrobeniusDuality.C_det_mul_reverse_charpoly`; (c) `TauCeti.GradedFrobeniusDuality.det_mul_det`; in (d), the evenness of `b_d` for odd `d`, `TauCeti.GradedFrobeniusDuality.even_finrank_self`; (e) `TauCeti.GradedFrobeniusDuality.gradedDelta_sq`, `TauCeti.GradedFrobeniusDuality.even_mul_gradedEulerChar`; the invariance and multiplicativity of `Δ` and the additivity of `χ`, `TauCeti.gradedDelta_conj`, `TauCeti.gradedDelta_prodCongr`, `TauCeti.gradedEulerChar_add`.
 
 A proof proceeds as follows.
 
@@ -7552,7 +7825,7 @@ Use [Deligne-WeilI-1974] (2.4) and (2.6), pp. 281–282; [Milne-LEC] Remark 27.1
 
 - A smooth quadric surface over `𝔽_q (d = 2)` whose two rulings are swapped by Frobenius: `F` on `H² = ℚ_ℓ(−1)²` has eigenvalues `q` and `−q`, `m_− = 1`, so `det(F₂) = −q²`, the sign that the split quadric (eigenvalue `q` twice) does not have.
 
-- Identity Frobenius in every degree gives `gradedDelta = 1`, including zero-dimensional vector spaces; a one-dimensional degree-one factor with determinant a contributes `a⁻¹`, fixing the alternating sign.
+- Identity Frobenius in every degree gives `Δ = 1`, including zero-dimensional vector spaces; a one-dimensional degree-one factor with determinant a contributes `a⁻¹`, fixing the alternating sign.
 
 - For the numerical definitions alone, zero Betti numbers give `χ = 0` and three rank-one degrees 0,1,2 give `χ = 1`. Scalar automorphisms 2,3,5 on those three degrees give `Δ = 2·3⁻¹·5 = 10/3`. For `d = 0` and a single rank-one space with automorphism `q`, `Δ = q`. These test the actual alternating product and its endpoints; the arbitrary scalar triple is not claimed to satisfy Poincaré duality.
 
@@ -7566,7 +7839,7 @@ Layer 0 for geometric examples; Mathlib finite-dimensional linear algebra, gener
 
 ## Downstream consumers
 
-GeometricSatakeAndFusion uses intersection complexes and decomposition, and GlobalShtukasAndFunctionFieldLanglands §1.4 uses the perverse `t`-structure, intersection complexes and small maps of Layer 2 for its sheaves on algebraic stacks. WeilConjectures uses the complete-intersection results of §§4.3 and 4.7 and the graded reciprocal-polynomial and determinant identities, and ExponentialSumsAndCircleMethodPartII uses §§4.1, 4.3 and 4.6–4.7. This roadmap owns scheme pure decomposition (pureComplexGeometricSplitting, decompositionTheorem), relative perverse Lefschetz (relativeHardLefschetzTheorem) and general cohomological-correspondence local terms (fujiwaraVarshavskyTraceFormula and §6.3). EndoscopicTransferAndUnitaryTraceComparison §§3.14a,7.10a uses these interfaces for its applications; scheme-level shtuka constructions also use the correspondence and local-term API; stack applications go through the formalism of GlobalShtukasAndFunctionFieldLanglands §1.4.
+GeometricSatakeAndFusion uses intersection complexes and decomposition, and GlobalShtukasAndFunctionFieldLanglands §1.4 uses the perverse `t`-structure, intersection complexes and small maps of Layer 2 for its sheaves on algebraic stacks. WeilConjectures uses the complete-intersection results of §§4.3 and 4.7 and the graded reciprocal-polynomial and determinant identities, and ExponentialSumsAndCircleMethodPartII uses §§4.1, 4.3 and 4.6–4.7. This roadmap owns scheme pure decomposition (pureComplexGeometricSplitting, decompositionTheorem), relative perverse Lefschetz (relativeHardLefschetzTheorem) and general cohomological-correspondence local terms (fujiwaraVarshavskyTraceFormula and §6.3). EndoscopicTransferAndUnitaryTraceComparison §§3.14a,7.10a uses these interfaces for its applications; scheme-level shtuka constructions also use the correspondence and local-term API; stack applications go through the formalism of GlobalShtukasAndFunctionFieldLanglands §1.4. DeligneLusztigTheory Layer 1 (Deligne–Lusztig induction) uses the Lefschetz numbers of finite-order automorphisms of §7.6.
 
 ## Provenance
 
@@ -7618,7 +7891,7 @@ EtaleCohomologyFoundations is the first prerequisite. Its constructible coeffici
 
 DeligneWeightsAndPurity supplies scalar Weil numbers, Frobenius spectra, punctual and determinantal weights, the curve estimates, Weil II, mixed complexes and the directional six-operation weight bounds. It also supplies the weight filtration and geometric semisimplicity of **lisse** mixed sheaves and absolute hard Lefschetz. Here the new objects are mixed **perverse** sheaves, their weight filtration and geometric semisimplicity, categorical primitive summands, relative hard Lefschetz and decomposition. The vector-space primitive decomposition is used from that supplier; the extension to an abelian category with Tate twist is constructed here.
 
-SchemeAndStackFoundations supplies dimension functions, projective and blow-up geometry, Chow groups and their intersection operations. AlgebraicVectorBundles supplies finite locally free sheaves, duals and tensor operations. Their Chern theory in Chow groups is distinct from the étale Chern classes constructed here. JacobianChallenge supplies line bundles, degrees and the principally polarized Jacobian. LefschetzPencilsAndVanishingCycles supplies pencils, vanishing cycles and nearby cycles. AdicCoefficientsAndComparisons, ClassicalAdicEtaleCohomology and ComplexComparisonPartII supply the coefficient categories and comparison functors used above. Their exact ranges are part of the contracts, rather than implicit identifications of categories.
+SchemeAndStackFoundations supplies dimension functions, projective and blow-up geometry, Chow groups and their intersection operations. AlgebraicVectorBundles supplies finite locally free sheaves, duals and tensor operations. Their Chern theory in Chow groups is distinct from the étale Chern classes constructed here. JacobianChallenge supplies line bundles, degrees and the principally polarized Jacobian. LefschetzPencilsAndVanishingCycles supplies pencils, vanishing cycles and nearby cycles. AdicCoefficientsAndComparisons, ClassicalAdicEtaleCohomology and ComplexComparisonPartII supply the coefficient categories and comparison functors used above. Their exact ranges are part of the contracts, rather than implicit identifications of categories. MotivesAndAlgebraicCycles owns the abstract Weil cohomology and the étale realization with its Chern-character cycle map. Section 1.4 identifies the rationalized integral cycle class of §1.3 with that map.
 
 The scope is separated finite-type **schemes**. Absolute cohomological purity is LefschetzPencilsAndVanishingCycles §0.10, and perverse sheaves over a henselian trait with the rectified dimension function are its §6.2. The étale `f^!` is EtaleCohomologyFoundations §F.5, and cohomology with supports is its §0.7. Purity for the Brauer group of regular schemes is PurityForFlatCohomology Layer 8. Noetherian quasi-excellent bases, étale dimension functions on them and arbitrary monotone perversities are EtaleDualityAndPerverseSheavesPartII (its §§5.1 and 6.5). Constructible coefficients, the six operations, perverse sheaves and the Frobenius trace formula on algebraic stacks locally of finite type over a finite field or its algebraic closure are GlobalShtukasAndFunctionFieldLanglands §1.4. The curve Euler–Poincaré formula with Swan conductors on affine curves in characteristic `p` is FourierDeligneTransform §2.7; §5.2 imports it and adds proper curves and characteristic zero. The curve case of the classification of simple perverse sheaves of §2.10 is FourierDeligneTransform §5.2; §2.10 keeps the statement in every dimension. The growth of cohomology in étale towers (BBD 4.5) enters only the proof of the affine weight criterion, which AutomorphicLFunctionsAndLocalFactors AL.3.10.10 proves. Decomposition over `ℂ` or `ℚ̄_ℓ` does not assert semisimplicity over a smaller coefficient field. The supported topological interface is constructed in §3.6. Integral analytic realization and strong diamond transport retain the explicit additional hypotheses stated below.
 
@@ -7628,9 +7901,9 @@ The named suppliers below are the existing TauCetiRoadmap documents, with versio
 
 ### From Mathlib and Tau Ceti
 
-Use Mathlib at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti at `2fd255d997f47c0b5d834ee416c7015d55444ce5`. `CategoryTheory.Triangulated.TStructure` supplies the predicates `le`, `ge`, `heart`, `bounded`, the `Heart` inclusion class, and the functors `truncLE` and `truncGE`. `TStructure.heart` is the intersection of the two degree-zero object properties. Mathlib's [t-exactness classes](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Triangulated/TStructure/TExact.lean) `CategoryTheory.Functor.RightTExact`, `LeftTExact` and `TExact` supply preservation in every degree, with `RightTExact.mk` and `LeftTExact.mk` as degree-zero constructors; their functors carry `CommShift ℤ` and `IsTriangulated`. `Triangulated.AbelianSubcategory.abelian` supplies the admissible-subcategory criterion used to prove the heart theorem in Layer 2. `DerivedCategory.TStructure.t` and `DerivedCategory.homologyFunctor` supply the ordinary derived-category comparison. Ordinary category theory supplies adjunctions, images, kernels, full subcategories and finite biproducts.
+Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52` and Tau Ceti at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. `CategoryTheory.Triangulated.TStructure` supplies the predicates `le`, `ge`, `heart`, `bounded`, the `Heart` inclusion class, and the functors `truncLE` and `truncGE`. `TStructure.heart` is the intersection of the two degree-zero object properties. Mathlib's [t-exactness classes](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/CategoryTheory/Triangulated/TStructure/TExact.lean) `CategoryTheory.Functor.RightTExact`, `LeftTExact` and `TExact` supply preservation in every degree, with `RightTExact.mk` and `LeftTExact.mk` as degree-zero constructors; their functors carry `CommShift ℤ` and `IsTriangulated`. `Triangulated.AbelianSubcategory.abelian` supplies the admissible-subcategory criterion used to prove the heart theorem in Layer 2. `DerivedCategory.TStructure.t` and `DerivedCategory.homologyFunctor` supply the ordinary derived-category comparison. Ordinary category theory supplies adjunctions, images, kernels, full subcategories and finite biproducts.
 
-Scheme morphisms, fibre products, ideal sheaves and locally finite algebraic cycles use the native Mathlib carriers. `AlgebraicGeometry.AlgebraicCycle` alone does not provide Chow groups or a cycle class. Likewise `Scheme.ellAdicSheaf` is an underived sheaf construction, rather than the normalized constructible category used here. Module duals, perfect bilinear pairings, kernels and ranges, determinants, characteristic polynomials and generalized eigenspaces are the linear-algebra inputs. The existing transpose/inverse characteristic-polynomial identities and dual-map determinant are used in Layer 8.
+Scheme morphisms, fibre products, ideal sheaves and locally finite algebraic cycles use the native Mathlib carriers. `AlgebraicGeometry.AlgebraicCycle` alone does not provide Chow groups or a cycle class. Likewise `Scheme.ellAdicSheaf` is an underived sheaf construction, rather than the normalized constructible category used here. Module duals, perfect bilinear pairings, kernels and ranges, determinants, characteristic polynomials and generalized eigenspaces are the linear-algebra inputs. The existing transpose/inverse characteristic-polynomial identities and dual-map determinant are used in Layer 8. Section 7.6 uses `linearIndepOn_isGroupLikeElem` (group-like elements of a torsion-free coalgebra over a domain are linearly independent) and `Module.Flat.torsion_eq_bot` (a flat module has no torsion).
 
 The following Tau Ceti declarations supply the exact algebraic interfaces. Module names below are relative to `TauCeti`.
 
@@ -7641,6 +7914,7 @@ The following Tau Ceti declarations supply the exact algebraic interfaces. Modul
 | `LinearAlgebra.Trace.Pi` | `LinearMap.trace_pi` supplies `Tr(T) = Σ_i Tr(T_ii)` for an arbitrary endomorphism `T` of a finite product `∏_(i∈I) M_i` of finite free modules over a commutative semiring, with diagonal blocks `T_ii`. For an arbitrary self-map `σ` of `I` and the operator `T(x)_i = u_i(x_(σ(i)))` on `M^I`, the block `T_ii` is `u_i` when `σ(i)=i` and `0` otherwise, so `Tr(T) = Σ_(σ(i)=i) Tr(u_i)`. Section 6.3 identifies the geometric cohomological operator and local terms with these linear data; no additional ring-coefficient trace theorem is required. |
 | `LinearAlgebra.Determinant.Basic` | `LinearMap.det_eq_of_compl₁₂_self_eq_smul` identifies the multiplier of a nonzero alternating form with the determinant for a rank-two module with a chosen basis, assuming `IsCancelMulZero R` and `Module.IsTorsionFree R N` for its value module `N`. In particular it applies to a nonzero scalar-valued form over a field. The general-rank determinant is §8.1. |
 | `LinearAlgebra.BilinearForm.Isometry` | `TauCeti.BilinForm.IsIsometry.det_sq_mul_det_toMatrix_self` supplies the Gram-matrix determinant identity for an isometry over a commutative ring, with a finite basis. |
+| `AlgebraicGeometry.Morphisms.Flat.Generic` | `AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat` supplies generic flatness: a quasi-compact morphism, locally of finite type, to a reduced locally Noetherian scheme is flat over a dense open subset of its target. Section 7.6 applies it to the stabilizer family of a diagonalizable group action over an irreducible closed subset, to prove finitelyManyStabilizers. |
 | `CategoryTheory.InvolutiveDual` | `CategoryTheory.Functor.IsInvolutiveDual` and `CategoryTheory.Functor.dualityEquivalence` turn a double-dual isomorphism satisfying the triangle identity into an anti-equivalence whose inverse is the same duality. Section 0.2 constructs the geometric dual and its evaluation. |
 
 Roadmap section citations below specify mathematical interfaces with their coefficient and geometric hypotheses. They do not introduce Lean carriers: the suggested signatures use only declarations at the library pins.
@@ -7651,7 +7925,7 @@ Use EtaleCohomologyFoundations §§F.0–F.3 for constructible sheaves and stalk
 
 Sections F.4–F.6 supply normalized `ℤ_ℓ` realization, finite `E` through lattices, reduction and rationalization, `f^!` as right adjoint to `Rf_!`, Verdier duality in the constructible finite-Tor range, smooth purity, Poincaré duality, Gysin maps with projection, composition and transverse base change, self-intersection and rational étale Gauss–Bonnet. The closed-point calculation for an excellent regular one-dimensional base is supplied there in its finite-Tor range. The self-injective extension above keeps the same normalization.
 
-Section F.7 supplies the ordinary and compact global blow-up decomposition, including the actual exceptional columns and inverse signs, and constant-coefficient weak Lefschetz for smooth ample hyperplanes. Section F.8 supplies finite, integral `p/p⁺` and rational middle perversity, gluing, the abelian perverse heart, perverse cohomology, the image definition of open `j_!*`, and geometric affine vanishing, including the `p⁺` torsion boundary. Sections F.10.1–F.10.2b supply rational-point fixed loci and the comparison of scheme pullback with geometric cohomological Frobenius, including adic realization; §F.10.3 supplies perfect-complex trace, shift signs, cyclicity and coherent filtered additivity. These supplied definitions and their checks belong to those sections.
+Section F.7 supplies the ordinary and compact global blow-up decomposition, including the actual exceptional columns and inverse signs, and constant-coefficient weak Lefschetz for smooth ample hyperplanes. Section F.8 supplies finite, integral `p/p⁺` and rational middle perversity, gluing, the abelian perverse heart, perverse cohomology, the image definition of open `j_!*`, and geometric affine vanishing, including the `p⁺` torsion boundary. Sections F.10.1–F.10.2b supply rational-point fixed loci and the comparison of scheme pullback with geometric cohomological Frobenius, including adic realization; §F.10.3 supplies perfect-complex trace, shift signs, cyclicity and coherent filtered additivity; §F.2.5a supplies the invariants description of the compactly supported cohomology of a quotient by a finite group, and §F.10.4a the perfectness over the group ring of the compactly supported cohomology of a free action of a finite group, which §7.6 uses on quasi-projective schemes. These supplied definitions and their checks belong to those sections.
 
 EnhancedDerivedSheaves §§0.1–0.4 supply the ringed-site enhancement, tensor–`Hom` and coherent derived limits. Section 0.4's `ClassicalDerived.functorCoherence` supplies the enhanced inverse-image/direct-image adjunction, exact extension by zero, adjunction mates and base-change/projection transformations; `ClassicalDerived.functorCoherence.coefficientComparison` supplies their coefficient-forgetting and coefficient-change maps. For a closed/open pair, this gives `j^* ⊣ Rj_*` and `j_! ⊣ j^*`; EtaleCohomologyFoundations §0.7's `ClassicalAlgebraic.supportLocalization` constructs `i^!` and both localization triangles for arbitrary coefficient rings. These ambient recollement data do not require self-injectivity. Section 0.2 proves bounded constructible preservation for noetherian coefficients; §2.2 records the resulting recollement.
 
@@ -7663,7 +7937,7 @@ SchemeAndStackFoundations §0.7 supplies the dimension function and its speciali
 
 LefschetzPencilsAndVanishingCycles §§0.5–0.8 supply nearby cycles with a chosen geometric generic point, the vanishing triangle and their stated quasi-finite exchange maps; the all-finite-type and normalized-adic specialization extension is constructed in §6.4; §§3.3–3.5 supply pencil-axis geometry, Veronese re-embedding and smooth pencils; §7b.7 supplies generic restriction in its stated range. ReductiveGroups Layer 4 supplies diagonalizable groups, characters and semisimple elements. Section 7.4 constructs the diagonalizable reduced cyclic closure in semisimpleCyclicClosure_diagonalizable. Exact projection to character spaces is used only on finite-dimensional rational representations in the finite-jet argument of §7.4.
 
-FourierDeligneTransform §2.7 supplies the Euler–Poincaré formula with Swan conductors for lisse sheaves on smooth affine curves over an algebraically closed field of characteristic `p`, with free coefficients over finite local rings, finite fields, finite `E/ℚ_ℓ` and `ℚ̄_ℓ`, and with compact supports; §5.2 imports it. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 supplies the graph–diagonal formula for endomorphisms of smooth proper curves, and §IG.5.8 (*Euler characteristic of `ℓ`-torsion local systems on affine curves*) the Brauer-character form of Raynaud's argument in characteristic `p`; §5.2 uses both in characteristic zero.
+FourierDeligneTransform §2.7 supplies the Euler–Poincaré formula with Swan conductors for lisse sheaves on smooth affine curves over an algebraically closed field of characteristic `p`, with free coefficients over finite local rings, finite fields, finite `E/ℚ_ℓ` and `ℚ̄_ℓ`, and with compact supports; §5.2 imports it. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 supplies the graph–diagonal formula for endomorphisms of smooth proper curves, and §IG.5.8 (*Euler characteristic of `ℓ`-torsion local systems on affine curves*) the Brauer-character form of Raynaud's argument in characteristic `p`; §5.2 uses both in characteristic zero. InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3 supplies the rational trace formula for all powers of Frobenius, which §7.6 applies to twisted Frobenius endomorphisms; SchemeAndStackFoundations §1.24 supplies the Galois descent that produces the twisted forms.
 
 The following small geometric interfaces are required in addition to those headings. For a smooth centre, identify the exceptional divisor and its normal line with the conventions above. For a relatively ample line on a universally closed scheme, the complement of a section divisor is affine (Stacks Lemma 29.44.18, Tag 0EKE). Generic affine hyperplanes are smooth for a smooth source with unramified map, as in Katz, *Affine cohomological transforms*, Lemma 3.5, p.182. For fixed multidegree, the open locus of smooth complete intersections in the product of defining-form projective spaces has geometrically irreducible nonempty characteristic fibres and contains a member with a smooth ample chain. Section 4.3 proves the cohomology calculation first for that member and transports it to every smooth complete intersection by proper smooth base change; it does not require a smooth chain for each prescribed presentation. Their tangent–normal exact sequence gives `c(T_X)=(1+h)^{N+1}∏(1+d_i h)⁻¹` and `deg h^m=∏d_i`. The elementary geometric identifications and the two incidence/affineness lemmas are proved in the relevant Layer 4 subsections from the cited scheme geometry; their conclusions are not inferred from weak Lefschetz.
 
@@ -7695,6 +7969,10 @@ ClassicalAdicEtaleCohomology §§9.3–9.6, 8.2 and 11.1 supplies the chart-inde
 
 AdicCoefficientsAndComparisons §§L0–L3 supplies the ambient completed coefficient categories, the characteristic-`p` scheme/diamond functor `c*`, its full faithfulness, monoidality and pullback, `Rf!` comparison and right-adjoint recovery of `f!` and internal `Hom`. Sections L4 and L6 supply the complete-DVR proper-support and constructible direct-image/full-faithfulness comparisons in their finite prime-to-residue-characteristic range. These give the mate and recovery equations in §3.9. Strong `c*f!` comparison additionally requires the specified essential-image/counit condition; ambient full faithfulness alone does not imply it.
 
+### From MotivesAndAlgebraicCycles
+
+MotivesAndAlgebraicCycles §2.4 supplies `cycleClassFromChern`, the rational cycle map of a cohomology theory with a first Chern class and a projective-bundle formula, with its leading-term formula and its uniqueness from first Chern classes; its §2.7 supplies the étale realization, whose cycle map is that construction for the Kummer first Chern class. Section 1.4 proves that the rationalized integral cycle class of §1.3 is that cycle map; this roadmap constructs neither the Weil realization nor its cycle map.
+
 ## References
 
 - **[Angeniol-1976]** B. Angéniol, [Théorème de finitude en cohomologie étale (d’après P. Deligne)](https://www.numdam.org/article/AST_1976__36-37__152_0.pdf). Astérisque 36–37 (1976), pp. 152–162; Numdam public scan.
@@ -7703,11 +7981,15 @@ AdicCoefficientsAndComparisons §§L0–L3 supplies the ambient completed coeffi
 
 - **[Bhatt-Scholze-proetale-2015]** Bhargav Bhatt, Peter Scholze, [The pro-étale topology for schemes](https://arxiv.org/pdf/1309.1198v2). arXiv 1309.1198v2 (2014); published Astérisque 369 (2015).
 
+- **[Deligne-Lusztig-1976]** P. Deligne, G. Lusztig, Representations of reductive groups over finite fields. Ann. of Math. (2) 103 (1976), 103–161; DOI 10.2307/1971021; Zbl 0336.20029.
+
 - **[Deligne-WeilI-1974]** P. Deligne, [La conjecture de Weil. I](https://www.numdam.org/article/PMIHES_1974__43__273_0.pdf). Publ. Math. IHÉS 43 (1974), 273–307 (Numdam).
 
 - **[Deligne-WeilII-1980]** P. Deligne, [La conjecture de Weil. II](https://www.numdam.org/article/PMIHES_1980__52__137_0.pdf). Publ. Math. IHÉS 52 (1980), 137–252 (Numdam).
 
 - **[Dimca-2004]** Alexandru Dimca, Sheaves in Topology. Universitext, Springer, 2004.
+
+- **[Dudas-Michel-2015]** O. Dudas, J. Michel, [Lectures on finite reductive groups and their representations](https://webusers.imj-prg.fr/~jean.michel/papiers/lectures_beijing_2015.pdf). Lecture notes (2015), author's page; §13.
 
 - **[ECD-2026]** Peter Scholze, [Étale cohomology of diamonds](https://people.mpim-bonn.mpg.de/scholze/EtCohDiamonds.pdf). Author manuscript dated 14 April 2026; manuscript pagination.
 
@@ -7718,6 +8000,8 @@ AdicCoefficientsAndComparisons §§L0–L3 supplies the ambient completed coeffi
 - **[Hansen-Kaletha-Weinstein-2022]** D. Hansen, T. Kaletha, J. Weinstein, [On the Kottwitz conjecture for local shtuka spaces](https://arxiv.org/pdf/1709.06651v4). Forum Math. Pi 10 (2022); arXiv:1709.06651v4.
 
 - **[Huber-1996]** Roland Huber, [Étale Cohomology of Rigid Analytic Varieties and Adic Spaces](https://doi.org/10.1007/978-3-663-09991-8). Aspects of Mathematics E30, Vieweg (1996).
+
+- **[Illusie-Zheng-2013]** L. Illusie, W. Zheng, [Odds and ends on finite group actions and traces](https://arxiv.org/pdf/1001.1982v3). Int. Math. Res. Not. 2013, 1–62; arXiv:1001.1982v3.
 
 - **[Jantzen-2003]** J. C. Jantzen, Representations of Algebraic Groups. 2nd edition, Mathematical Surveys and Monographs 107, AMS (2003).
 
@@ -7736,6 +8020,8 @@ AdicCoefficientsAndComparisons §§L0–L3 supplies the ambient completed coeffi
 - **[Milne-LEC]** J. S. Milne, [Lectures on Étale Cohomology](https://www.jmilne.org/math/CourseNotes/LEC.pdf). Version 2.21, 22 March 2013 (202 pages; printed page = PDF page).
 
 - **[Raynaud-1965]** Michel Raynaud, [Caractéristique d'Euler–Poincaré d'un faisceau et cohomologie des variétés abéliennes](https://www.numdam.org/item/SB_1964-1966__9__129_0/). Séminaire Bourbaki, 17e année (1964/65), exposé 286, pp. 129–147; Numdam scan.
+
+- **[Serre-1977]** J.-P. Serre, [Représentations linéaires des groupes finis « algébriques » (d'après Deligne–Lusztig)](https://www.numdam.org/item/SB_1975-1976__18__256_0.pdf). Séminaire Bourbaki 1975/76, exposé 487, Lecture Notes in Mathematics 567, Springer (1977), 256–273; Numdam.
 
 - **[Serre-AlgLoc]** Jean-Pierre Serre, Algèbre locale. Multiplicités. Lecture Notes in Mathematics 11, Springer (1965).
 
