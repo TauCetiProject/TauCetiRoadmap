@@ -1,0 +1,74 @@
+name: assess-merge
+
+# Land generated section assessments (`<Area>/ASSESSMENTS.md`) in this repository.
+#
+# The validation and the landing live in a SHA-pinned reusable workflow in TauCetiProgress, as for
+# `progress-merge.yml`. `uses:` and `progress_ref` must name the same full SHA, bumped together with
+# the version the assessment writer runs.
+#
+# `pull_request_target`, so the App secret is available; safe only because the called workflow
+# never checks out or executes pull-request content. A pull request that fails any check is left for
+# a human to review.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to consider.
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      pr: ${{ steps.pick.outputs.pr }}
+    steps:
+      - name: Decide which pull request to consider
+        id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          # Through env, never interpolated into the script: attacker-controlled.
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request_target)
+              # A prefilter only; the gate re-checks the branch and is the authority.
+              if [ "${{ github.event.pull_request.draft }}" = "true" ]; then
+                echo "draft pull request; nothing to do"; echo "pr=" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              case "$PR_HEAD_REF" in
+                assess/*) ;;
+                *) echo "head branch is not an assessment branch"
+                   echo "pr=" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              esac
+              echo "pr=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT" ;;
+            workflow_dispatch)
+              echo "pr=${{ inputs.pr }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  gate:
+    needs: resolve
+    if: needs.resolve.outputs.pr != ''
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/assess-merge.yml@ca96df8f0651b9bfe96f88ce845e517cf16646e0
+    with:
+      pr: ${{ fromJSON(needs.resolve.outputs.pr) }}
+      progress_ref: ca96df8f0651b9bfe96f88ce845e517cf16646e0
+      # Every landing outside the merge queue restarts its merge groups, so an update offered while
+      # the queue is busy waits, open, for the next offer: a push, a reopen, or a dispatch, which
+      # lands regardless.
+      hold_while_queue_busy: ${{ github.event_name != 'workflow_dispatch' }}
+      # The App this repository's ruleset lists as a bypass actor, as in progress-merge.yml.
+      app_id: ${{ vars.SYNC_BOT_APP_ID }}
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.SYNC_BOT_APP_PRIVATE_KEY }}
