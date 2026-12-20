@@ -598,8 +598,9 @@ Outside this roadmap:
 
 ### From ConstructibleUniverse
 
-- §0.2 (the levels `L_α`, and `|L_α| = |α|` for infinite `α`), §0.3 (`constructibleUniverse`,
-  and every ordinal is in `L`), §1.1 (reflection for `L`), §1.2 (`L` satisfies `Theory.zf`),
+- §0.2 (the basic properties of the levels `L_α` of its Conventions, and `|L_α| = |α|` for
+  infinite `α`), §0.3 (`constructibleUniverse`, and every ordinal is in `L`), §1.1 (reflection
+  for `L`), §1.2 (`L` satisfies `Theory.zf`),
   §1.3 (absoluteness of `L` in inner models), §1.4 (the axiom of constructibility and
   minimality), §1.5 (the uniform formula for `z = L_δ`), §2.1 (the uniform definition of `<_L`),
   §2.2 (choice in `L`), §3.2 (constructible subsets of a cardinal), §3.3 (GCH in `L`).
