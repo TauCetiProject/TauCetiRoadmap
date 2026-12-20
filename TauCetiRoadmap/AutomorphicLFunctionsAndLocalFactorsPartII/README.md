@@ -265,7 +265,7 @@ Additional normalization checks:
 - For n=1,s=0,p=diag(4,1), trivial characters give scaling 2; the wrong row changes the inner variable.
 - Replacing d×X by 3d×X takes a section of value 2 to value 6.
 
-A proof can proceed as follows: Use the AnalyticNumberTheoryPartII §5.3g for the Schwartz carrier on the matrix space and the AutomorphicLFunctionsAndLocalFactors §AL.2.1.3 for the determinant-integral estimates. Use (0,X)p=(0,XD), set Y=XD, and use the unimodularity of GL_n to derive the displayed covariance, including both characters and the determinant ratio. Transport the construction to the EHLS family by the explicit split-group identification.
+A proof can proceed as follows: Use AnalyticNumberTheoryPartII §5.3g for the Schwartz carrier on the matrix space and AutomorphicLFunctionsAndLocalFactors §AL.2.1.3 for the determinant-integral estimates. Use (0,X)p=(0,XD), set Y=XD, and use the unimodularity of GL_n to derive the displayed covariance, including both characters and the determinant ratio. Transport the construction to the EHLS family by the explicit split-group identification.
 
 *Needs:* §1.1; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2 and AL.2.1.3 (Godement–Jacquet theory).
 
@@ -1244,11 +1244,37 @@ Prove the following basic properties of this construction.
 
 - Expose the displayed determinant integral and its multilinearity.
 
-- For k>1 the family generated after convolution equals the family without Φ.
-
 - At k=1 recover GJ with Φ, and at c=1 recover GL_k×GL₁ RS after the stated conventions.
 
 - Transport σ, its dual coefficient and the (k,c)-model realization together; the determinant integral is unchanged.
+
+**Absorbing the Schwartz function by the first unipotent block.** For `k > 1` and
+`X ∈ Mat_c(F)`, put `u(X) = I_(kc) + E_(1,2)(X)`, where `E_(1,2)(X)`
+places `X` in the first block above the diagonal. Use Haar measure `dX`
+self-dual for `(Y,X) ↦ ψ(tr(YX))` and set
+`Φ̂⁻(X) = ∫_(Mat_c(F)) Φ(Y) ψ(−tr(YX)) dY`. Define
+`W_Φ(h) = ∫_(Mat_c(F)) Φ̂⁻(X) W(h u(X)) dX`.
+Show that this is the model vector obtained by integrating the right action
+against `Φ̂⁻`. At a finite place the integral is a finite sum on the support
+by smoothness. At an archimedean place use moderate growth in the
+Casselman–Wallach seminorms and Schwartz decay to justify the vector integral
+and applying the model functional.
+
+The identity `e₁(g) u(X) = u(gX) e₁(g)`, model equivariance and Fourier
+inversion give `W_Φ(e₁(g)) = Φ(g) W(e₁(g))`. Deduce the equality of
+`Z_GL(s,ω,W,Φ)` with `Z_GL(s,ω,W_Φ)` in the common domain of absolute
+convergence and then by meromorphic continuation. For the reverse inclusion
+of the spans of integrals, at a finite place average over a compact open
+subgroup of the block fixing the vector. At an archimedean place restrict
+the smooth representation to the additive matrix block and use
+Dixmier–Malliavin to write every vector as a finite sum of convolutions with
+compactly supported smooth functions. These kernels are Fourier transforms
+of Schwartz functions by inversion. See CFK, Appendix A, pp. 42–43, the
+paragraph preceding (A.1).
+
+**Checks.** For `k = 2, c = 1`, this is the usual Whittaker translation
+`W(diag(g,1)u(x)) = ψ(gx) W(diag(g,1))`. For `Φ = 0` the averaged vector
+is zero.
 
 **Checks.**
 
@@ -1264,9 +1290,9 @@ Additional normalization checks:
 - For k=c=1, without Φ the shell sum has tails q^(−ms), m∈ℤ, requiring simultaneously Re(s)>0 and Re(s)<0.
 - For k>1, Φ=0 gives the zero integral; Fourier convolution absorbs nonzero Φ into the model vector, not by dropping its value.
 
-A proof can proceed as follows: Define the integral using growth and Schwartz estimates for (k,c) models. Use ψ-equivariance and Fourier convolution to absorb Φ when k>1. Compare the two boundary cases to the existing GJ and RS conventions.
+A proof can proceed as follows: Define the integral using growth and Schwartz estimates for (k,c) models. Apply the first-block identity when k>1. Compare the two boundary cases to the existing GJ and RS conventions.
 
-*Needs:* §5.2; §5.6; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2, AL.2.1.3 and AL.2.1.4 (Godement–Jacquet theory); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.1, AL.3.2.3 (Rankin–Selberg factors).
+*Needs:* §5.2; §5.6; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier inversion with its self-dual measure); AutomorphicFormsOnReductiveGroups §2.7 (Casselman–Wallach globalization and Dixmier–Malliavin); AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2, AL.2.1.3 and AL.2.1.4 (Godement–Jacquet theory); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.1, AL.3.2.3 (Rankin–Selberg factors).
 
 ### 7.2 auxiliary functional equation and multiplicativity
 
@@ -1282,7 +1308,7 @@ Assume k>1; unitary generic τ for multiplicativity and the pole analysis; π fi
 
 - For c=2, k=2 and π=sgn∘det on GL₂(ℝ), ω_π(−1)=π(−I₂)=sgn(det(−I₂))=sgn(1)=1, so γ_GL Z_GL=+Z_GL*; evaluating the determinant character itself at −1 would give −1. The sign is the central character at −I_c.
 
-A proof can proceed as follows: Prove the uniqueness bound for (A.2), following the proof that CFK attributes to KAP23 Theorem 25 (cited by its locator), and deduce the functional equation from the membership of Z_GL and Z_GL* in that space. Split the c coordinate and apply the root-elimination transforms to the two integrals. Justify each Fourier exchange with Schwartz convolution and Dixmier–Malliavin, then reduce to GL₁×GL_k RS integrals with compact outer integration.
+A proof can proceed as follows: Prove the uniqueness bound for (A.2), following the proof that CFK attributes to KAP23 Theorem 25 (cited by its locator), and deduce the functional equation from the membership of Z_GL and Z_GL* in that space. Split the c coordinate and apply the root-elimination transforms to the two integrals. Use §7.1 for the first-block convolution. For the separate elimination of the dz-integral, use the conjugating subgroup in CFK, Appendix A, pp. 43–44, and Dixmier–Malliavin at infinity. Justify the Fourier exchanges in the domains of absolute convergence before continuation, then reduce to GL₁×GL_k RS integrals with compact outer integration.
 
 *Needs:* §7.1; §5.4; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.3.3.1, AL.3.3.2 (Rankin–Selberg factors); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations).
 
@@ -1316,7 +1342,7 @@ Additional normalization checks:
 - Multiplication by exp(s) has order 0 everywhere and changes no archimedean pole order.
 - For {t⁻¹,t⁻²}, the common pole divisor has order 2, and t²·t⁻²=1 attains it.
 
-A proof can proceed as follows: Use the continued families and their relation to reflected companion integrals to bound pole orders locally. Construct the maximal common pole divisor and use convolution to realize its order at every point. Normalize the finite-place generator and prove the entire multiplicativity defect, additive-character independence and norm-shift property.
+A proof can proceed as follows: Use the continued families and their relation to reflected companion integrals to bound pole orders locally. Construct the maximal common pole divisor and use the convolution identity of §7.1 to realize its order at every point. Normalize the finite-place generator and prove the entire multiplicativity defect, additive-character independence and norm-shift property.
 
 *Needs:* §7.2; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.11 (Rankin–Selberg factors).
 
@@ -1420,7 +1446,7 @@ For a characteristic-zero local field, a unitary generic τ of GL_k, a unitary c
 
 A proof can proceed as follows: Apply the constant-term formula to the residual Speh datum, retaining the two surviving Weyl terms. Factor the intertwiners into GL rank-one operators with the explicit RS normalizing ratios. Use global RS holomorphy/nonvanishing, the local–global factorization of AutomorphicSpectralTheory §2.5 and the normalized operator comparison proved in this subsection.
 
-*Needs:* §8.1; AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.2 (Rankin–Selberg factors).
+*Needs:* §8.1; AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.2 and AL.3.6.3 (Rankin–Selberg factors and boundary nonvanishing).
 
 ### 8.3 residual exponents and the hermitian-support obstruction
 
@@ -1571,9 +1597,9 @@ Assume number field; G=SO₂ or GSpin₂, split; π cuspidal, and unitary for th
 
 - The same failure for GSpin₂: over ℚ(√−23) take (α,β)=(μ,1), so χ_π=μ, and τ=μ⁻¹. The §9.4 exclusion reads μ⁻¹≠|·|^(−it), which holds, but L(s,π×τ)=Λ_F(s)Λ(s,μ⁻¹) has a pole at s=1. Replacing τ by μ⁻¹ν, with ν ramified at one prime beyond the conductors of α and β there, makes both ατ and βτ ramified, and the function is entire.
 
-A proof can proceed as follows: Apply §6.11 at every place, so the completed product of §9.2 and the global ε-product split into the two GL₁×GL_k products. Import their continuation, functional equations, pole criterion, nonvanishing on Re(s)=1 and vertical-strip bounds from AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3, AL.3.9.2: the Hecke datum when k=1 and the Rankin–Selberg datum of unequal ranks when k≥2. The product of the two functional equations is the stated one, because (α⁻¹τ∨,β⁻¹τ∨) are the reflected data. For the converse half of the entireness criterion, a pole of Λ(s,ατ) at s=1−it is not cancelled: Λ(s,βτ) at that point either has a pole or is finite and nonzero, by nonvanishing on Re(s)=1 together with the nonzero archimedean and bad finite factors; the point s=−it follows by the functional equation.
+A proof can proceed as follows: Apply §6.11 at every place, so the completed product of §9.2 and the global ε-product split into the two GL₁×GL_k products. Import their continuation, functional equations, pole criterion, nonvanishing on Re(s)=1 and vertical-strip bounds from AutomorphicLFunctionsAndLocalFactors §§AL.2.4.1, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.9.2 and AL.3.9.4: the Hecke datum when k=1 and the Rankin–Selberg datum of unequal ranks when k≥2. The product of the two functional equations is the stated one, because (α⁻¹τ∨,β⁻¹τ∨) are the reflected data. For the converse half of the entireness criterion, a pole of Λ(s,ατ) at s=1−it is not cancelled: Λ(s,βτ) at that point either has a pole or is finite and nonzero, by nonvanishing on Re(s)=1 together with the nonzero archimedean and bad finite factors; the point s=−it follows by the functional equation.
 
-*Needs:* §6.11; §9.2; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3, AL.3.9.2 (Rankin–Selberg factors, pole criterion, boundary nonvanishing and vertical-strip bounds).
+*Needs:* §6.11; §9.2; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §§AL.2.4.1, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.9.2 and AL.3.9.4 (Rankin–Selberg factors, pole criterion, boundary nonvanishing and vertical-strip bounds).
 
 ### Examples
 
@@ -1581,7 +1607,7 @@ Moving a good place v into S replaces L^S by L^S/L_v and restores L_v in the fin
 
 ### Dependencies
 
-This layer follows Layer 5, Layer 6, Layer 7, Layer 8. The direct supplier inputs are AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1, AL.3.6.3, AL.3.9.2 (Rankin–Selberg factors, pole criterion, boundary nonvanishing and vertical-strip bounds).
+This layer follows Layer 5, Layer 6, Layer 7, Layer 8. The direct supplier inputs are AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors and canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §§AL.2.4.1, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.9.2 and AL.3.9.4 (Rankin–Selberg factors, pole criterion, boundary nonvanishing and vertical-strip bounds).
 
 ## Layer 10: weak and coarse standard transfer
 
@@ -1603,7 +1629,7 @@ For a number field M, a finite place v₀, a finite set T of other finite places
 
 ### 10.1 weak functorial transfer
 
-For automorphic π of G_c(A_F), a weak transfer is an irreducible automorphic Π of GL_N(A_F) whose Satake conjugacy class equals r_G(t_(π_v)) at almost all unramified finite places and whose infinitesimal character at every archimedean place is the one induced by r_G. This definition does not require equality of the entire archimedean local representations. The constructed transfer in §10.4 will satisfy that stronger archimedean comparison. The global GL isobaric-sum constructor is imported from AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, GLₙ isobaric sums, and nongeneric almost-everywhere support uniqueness from AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.2.
+For automorphic π of G_c(A_F), a weak transfer is an irreducible automorphic Π of GL_N(A_F) whose Satake conjugacy class equals r_G(t_(π_v)) at almost all unramified finite places and whose infinitesimal character at every archimedean place is the one induced by r_G. This definition does not require equality of the entire archimedean local representations. The constructed transfer in §10.4 will satisfy that stronger archimedean comparison. The global GL isobaric-sum constructor is imported from AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, GLₙ isobaric sums, and nongeneric almost-everywhere support uniqueness from AutomorphicLFunctionsAndLocalFactors §AL.3.7.2.
 
 Assume number field; the standard degree and central data of Layer 0; automorphic representations with fixed central characters. (CFK, Definition 2.2, p.9; Remark 4.9, p.41; CFK line 356.)
 
@@ -1693,7 +1719,7 @@ A proof can proceed as follows, after CKPSS01 §2: replace each nongeneric Π_v 
 
 The conclusion permits an automorphic, noncuspidal output and prescribes no equality at a place of S. The proof must treat every rank 1,…,N−1 in the fixed family and all archimedean factors; the generic and reduced-rank converse theorems supplied by §§AL.3.9.5 and AL.3.9.6 do not imply this statement by a change of labels.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.1.3.1 (Tate character-change normalization); AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 (canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.6.1, AL.3.6.2, AL.3.9.2, AL.3.9.5, AL.3.9.6 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors §AL.4.1.2 (right Euler convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors, with the character-change theorem proved here).
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.1.3.1 (Tate character-change normalization); AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 (canonical archimedean factors); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.1, AL.3.2.3, AL.3.5.3, AL.3.6.1, AL.3.6.2, AL.3.9.2, AL.3.9.5 and AL.3.9.6 (Rankin–Selberg factors); AutomorphicLFunctionsAndLocalFactors §AL.4.1.2 (right Euler convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors, with the character-change theorem proved here).
 
 ### 10.4 weak transfer of nongeneric cusp forms
 
@@ -1771,7 +1797,7 @@ Sp₂ transfers to GL₃ and SO₃ to GL₂. In degree two, the GL₂ trivial re
 
 ### Dependencies
 
-This layer follows Layer 0, Layer 6, Layer 9. The direct supplier inputs are SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); GL2AutomorphicRepresentationsAndTransfer R16.1.8 (finite Hecke characters with prescribed local components); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.7.2, AL.3.9.2 (Rankin–Selberg factors); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients); AutomorphicSpectralTheory Layer 4 (residual spectrum and cuspidal support); AutomorphicLFunctionsAndLocalFactors Representation prerequisites (GLₙ isobaric sums); EndoscopicTransferAndUnitaryTraceComparison §10.30 (identification with the classical correspondence); EndoscopicTransferAndUnitaryTraceComparison §§10.23 and 10.26 (segment-to-monodromy adapter and trace-defined Weil–Deligne parameter); EndoscopicTransferAndUnitaryTraceComparison §10.27 (highly ramified stability of pair factors); EndoscopicTransferAndUnitaryTraceComparison §10.28 (supercuspidal pair-factor compatibility); EndoscopicTransferAndUnitaryTraceComparison §6.1 (irreducibility of unitary parabolic induction for GL_n); SmoothRepresentationsOfLocalGroupsPartII §3.7 (Rodier's heredity of genericity); SmoothRepresentationsOfLocalGroups §SR.3.1 (*cuspidal-support*); SmoothRepresentationsOfLocalGroups §SR.5.1 (*mirabolic-derivatives*, *schwartz-submodule*); SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations*); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors).
+This layer follows Layer 0, Layer 6, Layer 9. The direct supplier inputs are SmoothRepresentationsOfLocalGroups Layer SR.4 (Satake theory); GL2AutomorphicRepresentationsAndTransfer R16.1.8 (finite Hecke characters with prescribed local components); AutomorphicFormsOnReductiveGroups §§2.1–2.7 (real representations and globalizations); AutomorphicSpectralTheory §§2.1–2.6 (meromorphic induction, intertwiners and ordered residues); AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.1, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.5.3, AL.3.6.1, AL.3.6.2, AL.3.7.2, AL.3.9.2, AL.3.9.4, AL.3.9.5 and AL.3.9.6 (Rankin–Selberg factors); EndoscopicTransferAndUnitaryTraceComparison §10.29 (canonical nongeneric GL factors); §5.2 (local generalized Speh comparison); SmoothRepresentationsOfLocalGroups §SR.3.3 (tempered support and Langlands quotients); AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2 (Satake Euler factors and convergence); AutomorphicFormsOnReductiveGroups §§3.4–3.5 (restricted tensor realizations); AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 (restricted products and quotient measures); AutomorphicFormsOnReductiveGroups §§4.1–4.3 (globalization, cuspidality and pairings); SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 (induction, Jacquet functors, geometric lemma and pairings) and §SR.0.4 (admissible duals and matrix coefficients); AutomorphicSpectralTheory Layer 4 (residual spectrum and cuspidal support); AutomorphicLFunctionsAndLocalFactors Representation prerequisites (GLₙ isobaric sums); EndoscopicTransferAndUnitaryTraceComparison §10.30 (identification with the classical correspondence); EndoscopicTransferAndUnitaryTraceComparison §§10.23 and 10.26 (segment-to-monodromy adapter and trace-defined Weil–Deligne parameter); EndoscopicTransferAndUnitaryTraceComparison §10.27 (highly ramified stability of pair factors); EndoscopicTransferAndUnitaryTraceComparison §10.28 (supercuspidal pair-factor compatibility); EndoscopicTransferAndUnitaryTraceComparison §6.1 (irreducibility of unitary parabolic induction for GL_n); SmoothRepresentationsOfLocalGroupsPartII §3.7 (Rodier's heredity of genericity); SmoothRepresentationsOfLocalGroups §SR.3.1 (*cuspidal-support*); SmoothRepresentationsOfLocalGroups §SR.5.1 (*mirabolic-derivatives*, *schwartz-submodule*); SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations*); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2 and AL.1.4.2 (Tate factors).
 
 ## Downstream consumers
 
@@ -1779,7 +1805,7 @@ The unitary pullback and critical archimedean sections are complex analytic outp
 
 ## Scope and ownership
 
-AutomorphicLFunctionsAndLocalFactors, Layers AL.0–AL.4, is the base roadmap. It stops at Fourier analysis, Tate, Godement–Jacquet, generic Rankin–Selberg and parameter/Euler-factor comparisons. Its Representation prerequisites owns GL isobaric sums, and §§AL.3.7.2, AL.3.9.5 and AL.3.9.6 owns isobaric strong multiplicity one and its stated GL converse theorems. These constructions are imported here; through them the split-torus groups SO₂ and GSpin₂ keep their full global scope in §§6.11 and 9.5, without a doubling period. The outside-S converse theorem with a fixed ramified twisting character in §10.3 has a different testing family and permits nongeneric candidate components. The base's Layer AL.5 owns period, sign and finite-correction interfaces; p-adic interpolation and integral congruence applications of the unitary doubling outputs are outside this roadmap.
+AutomorphicLFunctionsAndLocalFactors, Layers AL.0–AL.4, is the base roadmap. It stops at Fourier analysis, Tate, Godement–Jacquet, generic Rankin–Selberg and parameter/Euler-factor comparisons. Its Representation prerequisites owns GL isobaric sums, and §§AL.3.7.2, AL.3.9.5 and AL.3.9.6 supply isobaric strong multiplicity one and its stated GL converse theorems. These constructions are imported here; through them the split-torus groups SO₂ and GSpin₂ keep their full global scope in §§6.11 and 9.5, without a doubling period. The outside-S converse theorem with a fixed ramified twisting character in §10.3 has a different testing family and permits nongeneric candidate components. The base's Layer AL.5 owns period, sign and finite-correction interfaces; p-adic interpolation and integral congruence applications of the unitary doubling outputs are outside this roadmap.
 
 SmoothRepresentationsOfLocalGroups, SR.0–SR.5, owns smooth admissible categories, induction, Jacquet functors, Satake theory, Harish–Chandra support and GL segment/multisegment constructors. AutomorphicFormsOnReductiveGroups §§2.1–2.7, 3.4–3.5, 4.1–4.3, 5.3–5.4 and 6.1–6.2 owns their real, globalized and cohomological counterparts. No classification is rebuilt here. The local generalized Speh comparison of §5.2 identifies canonical quotient data with their (k,c) models over every characteristic-zero local field; it preserves the distinction between a possibly reducible inducing representation and its distinguished irreducible subquotient.
 
@@ -1835,7 +1861,11 @@ Consume R16.1.8, finite Hecke characters with prescribed full local components: 
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Use AnalyticNumberTheoryPartII §5.3g for Schwartz–Bruhat spaces, Fourier inversion and Schwartz convolution; §§AL.1.1.1, AL.1.2.1, AL.1.3.1 and AL.1.3.2 for Tate factors and character and conductor conventions; §§AL.2.1.2–AL.2.1.4 and §AL.3.3.8 for Godement–Jacquet integrals and the Jacquet–Shalika Satake bound; AL.3 generic GL pair factors, their finite/archimedean continuation, global poles, boundary nonvanishing, functional equations, isobaric strong multiplicity one and the vertical-strip bounds of its Hecke and Rankin–Selberg data, which §9.5 uses for the GL₁×GL_k functions of the split-torus branch; §§AL.4.1.1 and AL.4.1.2 for the unramified Euler factor det(1−T r(t))⁻¹ and right Euler convergence. Consume Representation prerequisites, GLₙ isobaric sums, for the isobaric constructor. The generic GL converse theorems in AL.3 have their stated testing families; §10.3 proves the fixed-ramified-character variant, together with the right convergence of the formal twisted products it needs, from the unramified factor (§AL.4.1.1) and the Jacquet–Shalika bound (§AL.3.3.8).
+Consume §§AL.1.1.1, AL.1.2.1, AL.1.3.1 and AL.1.3.2 for Tate factors and character and conductor conventions; §§AL.2.1.2–AL.2.1.4 and §AL.3.3.8 for Godement–Jacquet integrals and the Jacquet–Shalika Satake bound; AL.3 generic GL pair factors, their finite/archimedean continuation, global poles, boundary nonvanishing, functional equations, isobaric strong multiplicity one and the vertical-strip bounds of its Hecke and Rankin–Selberg data, which §9.5 uses for the GL₁×GL_k functions of the split-torus branch; §§AL.4.1.1 and AL.4.1.2 for the unramified Euler factor det(1−T r(t))⁻¹ and right Euler convergence. Consume Representation prerequisites, GLₙ isobaric sums, for the isobaric constructor. The generic GL converse theorems in AL.3 have their stated testing families; §10.3 proves the fixed-ramified-character variant, together with the right convergence of the formal twisted products it needs, from the unramified factor (§AL.4.1.1) and the Jacquet–Shalika bound (§AL.3.3.8).
+
+### From TauCetiRoadmap.AnalyticNumberTheoryPartII
+
+Section 5.3g supplies local Fourier inversion on matrix spaces with the self-dual measure. Section 7.1 proves the convolution identity in the (k,c) model.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 

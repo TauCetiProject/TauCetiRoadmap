@@ -997,6 +997,8 @@ Over `ℂ`, the trace Gaussian gives `πΓ_C`, while a weight-two real discrete-
 
 ### Dependencies
 
+The individual targets cite their local prerequisites within this roadmap. External suppliers include the following.
+
 AnalyticNumberTheoryPartI §2.3a; AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; ArithmeticGaloisRepresentations §2.7; GlobalNumberFields layers 9–10; ClassFieldTheory layer 7; AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3; the archimedean representation/parameter and restricted tensor prerequisites here.
 
 ## Layer AL.2: Godement–Jacquet standard functions
@@ -1088,7 +1090,7 @@ Work under the following hypotheses. Haar and `ψ` conventions agree with the lo
 
 (Source: Humphries, archimedean newforms, §2.4.4, (2.15), p.7, for the matrix equation and §2.1.2, p.3, for the additive character and measure; Chenevier–Taïbi, §2.1, p.274, footnote 6, for the positive-character epsilon convention. Humphries (2.18), p.8, displays negative powers of i and is not used for the epsilon sign.)
 
-*Needs:* The standard local L-factor (AL.2.1.4); the Fourier transform, self-dual measure and inversion on `Mat_n(F)` for the trace pairing, from **AnalyticNumberTheoryPartII**, §5.3g, at completions of number fields and from the trace-pairing instance of The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1) in positive characteristic. The matrix equation supplies the rank-one local equation by specialization.
+*Needs:* The standard local L-factor (AL.2.1.4); §AL.1.3.1 for the Tate normalization; the Fourier transform, self-dual measure and inversion on `Mat_n(F)` for the trace pairing, from **AnalyticNumberTheoryPartII**, §5.3g, at completions of number fields and from the trace-pairing instance of The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1) in positive characteristic. The matrix equation supplies the rank-one local equation by specialization.
 
 #### AL.2.1.6 The spherical matrix test vector
 
@@ -1287,6 +1289,8 @@ Work under the following hypotheses. Same hypotheses and gamma convention as The
 At rank one the matrix integral is the Tate integral; at rank two its determinant exponent is `s+1/2`. For an odd Maass form Duke's completion is `π` times the canonical completion.
 
 ### Dependencies
+
+The individual targets cite their local prerequisites within this roadmap. External suppliers include the following.
 
 AnalyticNumberTheoryPartI §§2.1a and 2.3a; AnalyticNumberTheoryPartII §5.3h; SmoothRepresentationsOfLocalGroups SR.3–SR.5; the archimedean representation/parameter and restricted tensor prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §2.3; AlgebraicCurves §3.3; IntegralHeckeAndGaloisDeterminants §3a.1; completed ArithmeticDirichletSeries layers 3 and 8.
 
@@ -2312,6 +2316,8 @@ For `GL₂×GL₁` the exponent is `s−1/2`; in equal rank one the product-char
 
 ### Dependencies
 
+The individual targets cite their local prerequisites within this roadmap. External suppliers include the following.
+
 Mathlib `Matrix.charpolyRev` and `Matrix.kronecker` for the function-field local determinants; SmoothRepresentationsOfLocalGroups SR.2–SR.5; the representation prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §§2.2–2.4; LFunctions §0.1 and ZerosOfLFunctions §§0.2–0.3 and 1.2 for the Rankin–Selberg analytic card; ArithmeticLocallySymmetricSpaces ALS.5b; AlgebraicCurves layers 0, 4, 5, 9 and 12; JacobianChallenge A and D–F; SchemeAndStackFoundations layers 0–3; AlgebraicVectorBundles L0B and L2B; AlgebraicModuliForArithmeticGeometry layers 1–5; SchemeAndStackFoundations §0.29 (scheme Frobenius); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and F.10.1–F.10.5; EtaleCohomologyFoundations §0.11 (smooth trace and curve duality), with §§0.9–0.10 for cycle classes and smooth-boundary purity; DeligneWeightsAndPurity DWP.0–DWP.1 and DWP.5–DWP.7, with §§0.17, 1.7, 1.10, 6.4, 7.15 and 10.1–10.3 for the weight-facing acceptance suite; EtaleCohomologyFoundations §§F.5–F.7 for that suite's duality, cycle classes and projective-space cohomology.
 
 ## Layer AL.4: Parameters and local determinant comparisons
@@ -2460,6 +2466,8 @@ The one-dimensional operators 2 and 3 give tensor polynomial `1−6T`; their dir
 
 ### Dependencies
 
+The individual targets cite their local prerequisites within this roadmap. External suppliers include the following.
+
 §§AL.2.1.4, AL.3.2.3 and AL.3.3.2 for local factors and their functional equation; ReductiveGroupsPartII RG2.5.2 for the L-group, with its unramified Frobenius coset formed in The unramified L-group Euler factor (AL.4.1.1); SmoothRepresentationsOfLocalGroups SR.4; IntegralHeckeAndGaloisDeterminants §3a.1; ArithmeticGaloisRepresentations §§2.4–2.7; the archimedean representation/parameter and restricted tensor prerequisites here; completed ArithmeticDirichletSeries layer 3. ArithmeticGaloisRepresentations §7.1 supplies the tensor induction of AL.4.2.5.
 
 ## Layer AL.5: Values, signs and finite corrections
@@ -2528,6 +2536,8 @@ Work under the following hypotheses. The constituents are distinct; with a repea
 
 The local `GL₂` comparison takes an actual holomorphic newform f over `ℚ` of weight `k+2`, a complex embedding of its coefficient field, nonzero periods `Ω⁺` and `Ω⁻` and its proved critical-value algebraicity theorem. For a primitive finite-order character `χ`, fix the convention that the analytic twist is `f⊗χ⁻¹` and the normalized value uses its primitive Gauss sum and sign `χ(−1)(−1)^j`. At `s=j+1, 0≤j≤k`, put `N=(2πi)^(j+1)Ω^sign/(G(χ)j!)`, with all factors nonzero, and require `L(f⊗χ⁻¹,j+1)/N` to belong to the chosen coefficient field enlarged by the character values. The completed value is `Γ∞(j+1)L(f⊗χ⁻¹,j+1)`, so division by `Γ∞(j+1)N` gives the same algebraic value. Conjugation acts on all coefficients, character values, Gauss sum and period representative together. This is a conditional comparison of actual complex values; it does not construct the periods or deduce algebraicity from a scalar division identity. Its critical-value hypotheses and rational period line are stated explicitly, with the classical finite and completed L-series supplied by Tau Ceti's modular L-function API. Source: Rodrigues Jacinto–Williams, Appendix B, Theorem B.1, pp.208–209, for the character, sign and conductor dictionary; the algebraicity theorem is an input. The rational-period comparison in §AL.3.15.1 provides the cohomological period class with its specified infinity generator when those rational structures have been identified; any use of its Gauss twisting relation carries the transported-generator hypothesis or the explicit infinity comparison scalar.
 
+*Needs:* §AL.3.15.1 for the conditional cohomological-period comparison; Tau Ceti’s modular L-function API and the stated critical-value algebraicity hypothesis.
+
 #### AL.5.2.2 The complex stabilization coefficient
 
 For `p∤level(f)`, choose a nonzero root `α` of `X²−a(p)X+ε(p)p^(k+1)`, and put `β=ε(p)p^(k+1)/α`. Thus `α+β=a(p)` and `αβ=ε(p)p^(k+1)`. Define `a_α`, the **complex stabilization coefficient**, `a_α(n)=a(n)−β·1_(p|n)a(n/p)`, the coefficient formula for `f_α=f−βf(pz)`. Prove the coefficient identities at indices prime to p and at multiples of p, the `U_p` eigenrelation, and the factor relation
@@ -2537,8 +2547,8 @@ For `p∤level(f)`, choose a nonzero root `α` of `X²−a(p)X+ε(p)p^(k+1)`, an
 in the absolute-convergence half-plane and then meromorphically, and compatibility with the chosen complex embedding. The coefficient adapter and its L-series reindexing identity are defined for arbitrary `β`; the `U_p`-eigenform assertion requires the Hecke-polynomial root condition above. Prove `U_p f_α=α f_α` from the good-prime Hecke recurrence. The relation uses multiplicativity of the character and absolute summability to reindex the L-series.
 
 *Needs:* §AL.5.1.1 (finite Euler corrections at critical points); Mathlib `LSeries` and
-`LSeriesSummable`; Tau Ceti's modular-form coefficient and L-function APIs, level raising, the
-good-prime Hecke recurrence and the `U_p` coefficient criterion.
+`LSeriesSummable`; Tau Ceti's modular-form coefficient and L-function APIs, `TauCeti.CuspForm.levelRaise` and
+`TauCeti.CuspForm.qExpansion_levelRaise`, the good-prime Hecke recurrence and the `U_p` coefficient criterion.
 
 **Checks.** `a_α(1)=a(1)` for `p>1`; at a normalized eigenform and an actual root, `a_α(p)=α`; for the weight-two level-32 form of `y²=x³−x, a(3)=0` and `ε(3)=1`: `α=1,β=3` satisfies only the product condition and gives `a_α(3)=a(3)−β·a(1)=−3≠α`, so `f_α` is not a `U₃`-eigenform with eigenvalue 1; if `χ` has p-power conductor greater than one, its zero-extended value at p is zero and the twisted correction equals 1. Its normalization is fixed independently of any construction of a p-adic distribution. The ordinary interpretation additionally requires `α` to be a p-adic unit; the complex formula itself is defined for any nonzero refinement.
 

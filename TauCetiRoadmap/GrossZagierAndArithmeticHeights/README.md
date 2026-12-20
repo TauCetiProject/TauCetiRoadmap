@@ -402,7 +402,7 @@ For a normalized weight-2k newform f of level N prime to the quadratic discrimin
 
 Assume the classical Rankin data (C).
 
-*Outline.* Use AnalyticNumberTheoryPartI §§2.10 and 2.25 for the genus-character classification and its ideal-character L-factorization. Compare the four local Satake products of the newform with its two quadratic twists, including discriminant and level primes; restore the Rankin convolution factor with exponent 2s−2k+1. Continue from the common absolute-convergence half-plane using AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1.
+*Outline.* Use AnalyticNumberTheoryPartI §§2.10 and 2.25 for the genus-character classification and its ideal-character L-factorization. Compare the four local Satake products of the newform with its two quadratic twists, including discriminant and level primes; restore the Rankin convolution factor with exponent 2s−2k+1. Use AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3 and AL.3.3.1 for the local factor comparison and §AL.3.6.1 for continuation from the common absolute-convergence half-plane.
 
 Its API consists of the following facts:
 
@@ -419,7 +419,7 @@ Its API consists of the following facts:
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), published Invent. Math. 84 (1986), Chapter IV, introduction, (0.3)–(0.4), p. 268.)
 
-*Needs:* AnalyticNumberTheoryPartI §§2.8, 2.10 and 2.25, AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1.
+*Needs:* AnalyticNumberTheoryPartI §§2.8, 2.10 and 2.25, AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1 and AL.3.6.1.
 
 ### 0.9 Trace versus normalised average of a Galois orbit
 
@@ -1003,7 +1003,7 @@ The API consists of the normalized-local-value bounds, their dyadic specializati
 - At p odd, a=2, b=1 the correction is −1/2; replacing it by 0 would erase the exceptional conductor-two bound.
 - At p=2, a=4, b=2 and k=2, the improved cusp bound is 1, whereas the general bound is 0. No theorem over ℚ₂ is silently used over a ramified dyadic field.
 
-*Needs for these bounds:* AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, “The normalized Whittaker newvector”, and GL2AutomorphicRepresentationsAndTransfer R16.2.1 local classification; AutomorphicLFunctionsAndLocalFactors §AL.1.3.1 for local factors and their additive-character normalization; ModularCurvesPartII §§4.1–4.8 cusp charts. (CNS Theorems 3.14–3.15, pp. 21–22, and Theorem 4.6, p. 30; cns line 1016, cns line 1053, cns line 1557.)
+*Needs for these bounds:* AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, “The normalized Whittaker newvector”, and GL2AutomorphicRepresentationsAndTransfer R16.2.1 local classification; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.4, AL.2.1.4 and AL.2.1.5 for additive-character normalization, Gauss sums, and the standard GL₂ factor and its functional equation; ModularCurvesPartII §§4.1–4.8 cusp charts. (CNS Theorems 3.14–3.15, pp. 21–22, and Theorem 4.6, p. 30; cns line 1016, cns line 1053, cns line 1557.)
 
 Let Γ₁(N)⊆Γ⊆Γ₀(N), let X_Γ be the compactified integral modular curve (and 𝒳_Γ the corresponding stack), and let Ω denote the relative dualizing sheaf, distinguished from the sheaf of Kähler differentials at a singular fibre. Let K be a number field and f a weight-two cusp form over K whose complex base change is a ℤ-linear combination of normalized newforms on Γ₀(N), that is, of trivial character. Then the differential ω_f=2πif(z)dz lies in H⁰(X_(Γ,O_K),Ω) and in H⁰(𝒳_(Γ,O_K),Ω), including at the primes dividing N (CNS Theorem 5.15). For a single normalized newform on Γ₀(N), ω_f is a primitive element of H⁰(X_Γ^sm,Ω¹) (CNS Remark 5.16). A newform with nontrivial character is not covered by this statement.
 
@@ -1196,7 +1196,7 @@ Assume Néron differential and normalized newform fixed; all constants taken up 
 
 ([The Manin constant and the modular degree](https://arxiv.org/pdf/1911.09446), Theorems1.1–1.2, p.3; §3, Theorems 3.14–3.15, p.21; Theorem 4.6, p.30; Theorem 5.15 and Proposition 6.2; Lemma 7.1 and Theorem 7.2, pp. 46–47.)
 
-*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), [3.6 Volume-normalized composition pairing](#36-volume-normalized-composition-pairing), AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.6.4, AutomorphicLFunctionsAndLocalFactors AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), NeronModelsAndSemistableAbelianVarieties Layer 1 (Néron lattices and isogeny pullback), TauCetiRoadmap.JacobianChallenge Layers E–F (Jacobians, Abel–Jacobi and Albanese functoriality).
+*Needs:* [3.5 Manin constant](#35-manin-constant), [3.1 Integral modular differential lattices at bad primes](#31-integral-modular-differential-lattices-at-bad-primes), [3.6 Volume-normalized composition pairing](#36-volume-normalized-composition-pairing), AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.6.4, AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), NeronModelsAndSemistableAbelianVarieties Layer 1 (Néron lattices and isogeny pullback), TauCetiRoadmap.JacobianChallenge Layers E–F (Jacobians, Abel–Jacobi and Albanese functoriality).
 
 ### 3.9 Petersson and modular-degree comparison
 
@@ -1244,7 +1244,7 @@ For a parametrization f and an isogeny ψ of degree d, the target height and deg
 
 ### Dependencies
 
-HilbertModularVarietiesAndShimuraCurves R18.4.25a–R18.4.25 and R18.3.29, with their stated comparison hypotheses; ModularCurvesPartII §§14.1–14.7, 14.13 and 16.2–16.5; AbelianSchemesAndArithmeticModuli A4.3; Earlier layers 0a, 0. The direct external interfaces used above are TauCetiRoadmap.JacobianChallenge Layer F, AbelianSchemesAndArithmeticModuli Layer A2, AbelianSchemesAndArithmeticModuli A6.13, AbelianSchemesAndArithmeticModuli A6.4 and A6.8, AbelianSchemesAndArithmeticModuli A6.7, AutomorphicFormsOnReductiveGroups §7.2, AutomorphicFormsOnReductiveGroups §4.2, AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.6.4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.30 (Raynaud's uniqueness of finite flat models for e<p−1), NeronModelsAndSemistableAbelianVarieties §6.4d (SemistableQuotientCotangent), AutomorphicLFunctionsAndLocalFactors AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), `GL2AutomorphicRepresentationsAndTransfer:R17.3/rational-models`, EllipticCurveModularity Layer R29.5, `GL2AutomorphicRepresentationsAndTransfer:R17.3`, HilbertModularVarietiesAndShimuraCurves R18.2.12, `ModularCurvesPartII:§§7.2,13.7`, `ModularCurvesPartII:R12.5`, `ModularCurvesPartII:§§2.1–2.3`, `ModularCurvesPartII:§§4.1–4.8`, `ModularCurvesPartII:§§5.1–5.3`, `ModularCurvesPartII:§13.1`, ModularCurvesPartII §§7.3–7.4, 9 and 13.2–13.4, `ModularCurvesPartII:§§14.6–14.7`, `ModularCurvesPartII:§14.5`, `NeronModelsAndSemistableAbelianVarieties:R11.1`, TauCetiRoadmap.SchemeAndStackFoundations §§0.17–0.18, TauCetiRoadmap.SchemeAndStackFoundations §2.20. The exact division of general imports and owned comparisons is given in Exact supplier contracts.
+HilbertModularVarietiesAndShimuraCurves R18.4.25a–R18.4.25 and R18.3.29, with their stated comparison hypotheses; ModularCurvesPartII §§14.1–14.7, 14.13 and 16.2–16.5; AbelianSchemesAndArithmeticModuli A4.3; Earlier layers 0a, 0. The direct external interfaces used above are TauCetiRoadmap.JacobianChallenge Layer F, AbelianSchemesAndArithmeticModuli Layer A2, AbelianSchemesAndArithmeticModuli A6.13, AbelianSchemesAndArithmeticModuli A6.4 and A6.8, AbelianSchemesAndArithmeticModuli A6.7, AutomorphicFormsOnReductiveGroups §7.2, AutomorphicFormsOnReductiveGroups §4.2, AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.6.4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1.30 (Raynaud's uniqueness of finite flat models for e<p−1), NeronModelsAndSemistableAbelianVarieties §6.4d (SemistableQuotientCotangent), AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), `GL2AutomorphicRepresentationsAndTransfer:R17.3/rational-models`, EllipticCurveModularity Layer R29.5, `GL2AutomorphicRepresentationsAndTransfer:R17.3`, HilbertModularVarietiesAndShimuraCurves R18.2.12, `ModularCurvesPartII:§§7.2,13.7`, `ModularCurvesPartII:R12.5`, `ModularCurvesPartII:§§2.1–2.3`, `ModularCurvesPartII:§§4.1–4.8`, `ModularCurvesPartII:§§5.1–5.3`, `ModularCurvesPartII:§13.1`, ModularCurvesPartII §§7.3–7.4, 9 and 13.2–13.4, `ModularCurvesPartII:§§14.6–14.7`, `ModularCurvesPartII:§14.5`, `NeronModelsAndSemistableAbelianVarieties:R11.1`, TauCetiRoadmap.SchemeAndStackFoundations §§0.17–0.18, TauCetiRoadmap.SchemeAndStackFoundations §2.20. The exact division of general imports and owned comparisons is given in Exact supplier contracts.
 ## Layer 4: Local toric functionals and test vectors
 
 Use the actual irreducible local representation and its conductor to determine the toric functional and its test line. A formal eigencondition on an arbitrary representation cannot prove multiplicity one or nonvanishing.
@@ -1316,7 +1316,7 @@ Its API consists of the following facts:
 
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), §3.1, pp.21–22.)
 
-*Needs:* [4.2 Saito–Tunnell dichotomy](#42-saitotunnell-dichotomy), AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.11, [0.10 Rescaling height and period identities](#010-rescaling-height-and-period-identities).
+*Needs:* [4.2 Saito–Tunnell dichotomy](#42-saitotunnell-dichotomy), AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.8, AL.3.3.9 and AL.3.3.11 (the last for tempered pairs), [0.10 Rescaling height and period identities](#010-rescaling-height-and-period-identities).
 
 ### 4.4 Admissible toric order
 
@@ -1343,7 +1343,7 @@ Its API consists of the following facts:
 
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), Definition1.3 and preceding conditions, pp.5–6.)
 
-*Needs:* [4.2 Saito–Tunnell dichotomy](#42-saitotunnell-dichotomy), AutomorphicLFunctionsAndLocalFactors AL.2.2.4, Casselman’s newvector theorem.
+*Needs:* [4.2 Saito–Tunnell dichotomy](#42-saitotunnell-dichotomy), AutomorphicLFunctionsAndLocalFactors §AL.2.2.4, Casselman’s newvector theorem.
 
 ### 4.5 Unramified toric value and finite product
 
@@ -1371,7 +1371,7 @@ Assume the exact admissible order and conductor choices of 4.4. For a particular
 
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), Definition1.4; Proposition3.7; §3.3.)
 
-*Needs:* [4.4 Admissible toric order](#44-admissible-toric-order), [4.3 Normalized local toric form](#43-normalized-local-toric-form), AutomorphicLFunctionsAndLocalFactors AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector).
+*Needs:* [4.4 Admissible toric order](#44-admissible-toric-order), [4.3 Normalized local toric form](#43-normalized-local-toric-form), AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector).
 
 ### 4.7 Explicit local toric constants at test vectors
 
@@ -1396,7 +1396,7 @@ Require π_v and χ_v themselves to be unitary and use their invariant positive 
 
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), §3.1, p.21, unitary reduction (cst line 1328 and cst line 1344); §3.4, Proposition 3.11, p. 26; Proposition 3.12, p. 27; §3.3, Lemma 3.5, p. 23; Lemma 3.13, p. 30; Lemma 3.14, p. 31.)
 
-*Needs:* [4.3 Normalized local toric form](#43-normalized-local-toric-form), [4.4 Admissible toric order](#44-admissible-toric-order), [4.6 Nonzero toric test vectors](#46-nonzero-toric-test-vectors), [0.7 Base-change signs and measure comparison](#07-base-change-signs-and-measure-comparison), AutomorphicLFunctionsAndLocalFactors AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.2.3, AL.3.3.6.
+*Needs:* [4.3 Normalized local toric form](#43-normalized-local-toric-form), [4.4 Admissible toric order](#44-admissible-toric-order), [4.6 Nonzero toric test vectors](#46-nonzero-toric-test-vectors), [0.7 Base-change signs and measure comparison](#07-base-change-signs-and-measure-comparison), AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.2.3, AL.3.3.6.
 
 ### Examples
 
@@ -1404,7 +1404,7 @@ At an unramified place use the spherical vector with the exact local measure to 
 
 ### Dependencies
 
-Earlier layers 0a, 0. The direct external interfaces used above are AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.2.3, AL.3.3.2, AL.3.3.6, AL.3.3.11, AutomorphicLFunctionsAndLocalFactors AL.2.2.4, Casselman’s newvector theorem, `GL2AutomorphicRepresentationsAndTransfer:R16.2/local-classification`, AutomorphicLFunctionsAndLocalFactors AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), `GL2AutomorphicRepresentationsAndTransfer:R16.2/spherical-whittaker-values`, `GL2AutomorphicRepresentationsAndTransfer:R17.1/local-quaternionic-comparison`, `GL2AutomorphicRepresentationsAndTransfer:R17.1/real-quaternionic-comparison`, `SmoothRepresentationsOfLocalGroups:SR.2`. The exact division of general imports and owned comparisons is given in Exact supplier contracts.
+Earlier layers 0a, 0. The direct external interfaces used above are AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.2.3, AL.3.3.2, AL.3.3.6, AL.3.3.11, AutomorphicLFunctionsAndLocalFactors §AL.2.2.4, Casselman’s newvector theorem, `GL2AutomorphicRepresentationsAndTransfer:R16.2/local-classification`, AutomorphicLFunctionsAndLocalFactors §AL.2.2.5, GL₂ newvectors (the normalized Whittaker newvector), `GL2AutomorphicRepresentationsAndTransfer:R16.2/spherical-whittaker-values`, `GL2AutomorphicRepresentationsAndTransfer:R17.1/local-quaternionic-comparison`, `GL2AutomorphicRepresentationsAndTransfer:R17.1/real-quaternionic-comparison`, `SmoothRepresentationsOfLocalGroups:SR.2`. The exact division of general imports and owned comparisons is given in Exact supplier contracts.
 ## Layer 5: Coherent theta lifting and central values
 
 The coherent theta comparison gives products of toric periods and central L-values. The split quaternionic case uses its Shimizu specialization; the binary norm space may remain anisotropic when its containing quaternion algebra is split.
@@ -1538,13 +1538,15 @@ Assume σ cuspidal; ψ and the local Haar measures as fixed in Conventions (Char
 
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), §2.1, Proposition 2.1 and (2.2), p. 14.)
 
-*Needs:* AutomorphicFormsOnReductiveGroups §4.2, AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.5.3, AL.3.6.4, `GL2AutomorphicRepresentationsAndTransfer:R16.1/iwasawa-cartan`, [0.7 Base-change signs and measure comparison](#07-base-change-signs-and-measure-comparison), [4.7 Explicit local toric constants at test vectors](#47-explicit-local-toric-constants-at-test-vectors).
+*Needs:* AutomorphicFormsOnReductiveGroups §4.2, AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.5.1–AL.3.5.3 and AL.3.6.4, `GL2AutomorphicRepresentationsAndTransfer:R16.1/iwasawa-cartan`, [0.7 Base-change signs and measure comparison](#07-base-change-signs-and-measure-comparison), [4.7 Explicit local toric constants at test vectors](#47-explicit-local-toric-constants-at-test-vectors).
 
 ### Examples
 
 For a trivial finite torus orbit the probability period is the value of the vector; the raw period is multiplied by its quotient volume. A double raw period has the square of that volume. Zero vectors force both sides of the bilinear formula to vanish without dividing by their Petersson pairing.
 
 ### Dependencies
+
+AutomorphicLFunctionsAndLocalFactors §§AL.3.5.1 and AL.3.5.2 supply the Eisenstein construction and residue for §5.6.
 
 Earlier layers 0a, 0, 3, 4. The direct external interfaces used above are AutomorphicFormsOnReductiveGroups §4.5, AutomorphicFormsOnReductiveGroups §4.2, AutomorphicLFunctionsAndLocalFactors §§AL.3.1.4, AL.3.2.3, AL.3.5.3, AL.3.6.1, AL.3.6.4, AL.3.16.1, AL.3.16.2, `GL2AutomorphicRepresentationsAndTransfer:R16.1/iwasawa-cartan`, MetaplecticAutomorphicForms §6.15, MetaplecticAutomorphicForms §6.16, MetaplecticAutomorphicForms §6.22, MetaplecticAutomorphicForms Layer 7. The exact division of general imports and owned comparisons is given in Exact supplier contracts.
 ## Layer 6: Rankin and arithmetic theta kernels
@@ -1603,7 +1605,7 @@ Its API consists of the following facts:
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Chapter IV §3, Proposition (3.3d–e), pp. 278–281, and §5, pp. 288–294; the derivative and tail bounds follow by differentiation and x=1+u in the displayed q-integral.)
 
-*Needs:* AutomorphicSpectralTheory §§0.39–0.45; Mathlib `MeasureTheory.integral`; AnalyticNumberTheoryPartI §2.1a for Mellin transforms and their differentiation.
+*Needs:* AutomorphicSpectralTheory §§0.39–0.45; Mathlib `MeasureTheory.integral`, `mellin` and `mellin_hasDerivAt_of_isBigO_rpow` for Mellin transforms and their differentiation.
 
 ### 6.3 Special correspondence cycle
 
@@ -2147,11 +2149,11 @@ For a weight-2k form, absolute convergence holds when Re(s)>k+1/2 for both the i
 
 Assume the classical Rankin data (C); the estimate uses no splitting condition at the primes dividing N.
 
-*Outline.* Import the §§AL.3.3.8, AL.3.5.3 and AL.4.2.4 arithmetic-to-unitary coefficient comparison and absolute-convergence estimates, with shift s↦s−k+1/2, and the ideal-count bound r_A(n)≪_ε n^ε. For any strict margin Re(s)−k−1/2>0 choose a smaller ε to justify the product and rearrangement. Chapter I p.229 explicitly records the weight-two specialization; the weight-2k bound is a derived extension, not a quotation from p.267. The half-plane is Re(s)>k+1/2; no rearrangement at the central point is used.
+*Outline.* Use AutomorphicLFunctionsAndLocalFactors §AL.4.2.4 for the shift s↦s−k+1/2. Apply Cauchy–Schwarz with the self-pair series of AutomorphicLFunctionsAndLocalFactors §AL.3.6.4, convergent in the unitary half-plane Re(s)>1, and the ideal-count bound r_A(n)≪_ε n^ε. For any strict margin Re(s)−k−1/2>0 choose a smaller ε to justify the product and rearrangement. Chapter I p.229 explicitly records the weight-two specialization; the weight-2k bound is a derived extension, not a quotation from p.267. The half-plane is Re(s)>k+1/2; no rearrangement at the central point is used.
 
 ([Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), published Invent. Math. 84 (1986), Chapter I, §5, p. 229 ('It is not difficult to show'; no proof given); [Heegner points and derivatives of L-series](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf), Chapter IV, introduction, p. 267, after (0.1).)
 
-*Needs:* [6.10 Ideal-class Rankin series](#610-ideal-class-rankin-series), AutomorphicLFunctionsAndLocalFactors §§AL.3.3.8, AL.3.5.3, AL.4.2.4.
+*Needs:* [6.10 Ideal-class Rankin series](#610-ideal-class-rankin-series), AutomorphicLFunctionsAndLocalFactors §§AL.3.3.8, AL.3.5.3, AL.3.6.4 and AL.4.2.4.
 
 ### 6.28 CM Hecke disjointness criterion
 
@@ -2887,6 +2889,8 @@ Consequently e(−I·τ′)·Ψ_j(f)(w) tends, as Im τ′ → ∞, to κ·η(τ
 For D=−3, the signed divisor sums give σ(3)=0 and σ(−3)=2. They cannot be replaced by a function of |n|. In the weight-two derivative Mellin integral the Fourier decay is exp(−4πmy), after extracting exp(2πimz). At an auxiliary S₂-place the two nonzero contributions are n_φ=−ψ₂/(1+q+q²) and c_φ=2n_φ log q; their combined defect d_φ is zero.
 
 ### Dependencies
+
+The self-pair estimate in §6.27 uses AutomorphicLFunctionsAndLocalFactors §AL.3.6.4.
 
 HilbertModularVarietiesAndShimuraCurves R18.1.3 (finite quaternionic Hecke tower); MotivesAndAlgebraicCycles §0.1; SchemeAndStackFoundations §§5.1–5.8; ModularForms Layers 3 and 5; Earlier layers 0a, 0, 1, 2, 3, 5. The direct external interfaces used above are AutomorphicSpectralTheory §§0.39–0.45 and 1.25–1.30, Mathlib `EisensteinSeries.E2`, Mathlib `EisensteinSeries.hasSum_qExpansion_E2`, Mathlib `EisensteinSeries.E2_slash_action`, Mathlib `Complex.Gamma`, Mathlib `Matrix.det_vandermonde`, Mathlib `Matrix.mul_apply`, Mathlib `MeasureTheory.integral`, Mathlib `Polynomial`, Tau Ceti `CuspForm.peterssonInnerCosets`, Tau Ceti `TauCeti.GlobalNumberFields.weakApproximation_denseRange`, TauCetiRoadmap.JacobianChallenge Layer F, AnalyticNumberTheoryPartI §§2.8, 2.10 and 2.25, AutomorphicFormsOnReductiveGroups §7.2, AutomorphicFormsOnReductiveGroups §7.2, AnalyticNumberTheoryPartII §§5.3g and 5.3h, AutomorphicLFunctionsAndLocalFactors §§AL.1.2.1 and AL.1.3.2, AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.5.1, AL.3.5.2, AL.3.5.3, AL.3.6.1, AL.4.2.4, AutomorphicSpectralTheory §§1.25–1.30 and 2.17–2.18, `GL2AutomorphicRepresentationsAndTransfer:R16.1/iwasawa-cartan`, `GL2AutomorphicRepresentationsAndTransfer:R17.4`, `GL2AutomorphicRepresentationsAndTransfer:R17.5`, [0a.1 Ring-class tower comparisons](#0a1-ring-class-tower-comparisons), [0a.2 The Heegner cyclic-isogeny pair](#0a2-the-heegner-cyclic-isogeny-pair-at-every-quadratic-discriminant), [0a.4 Quaternionic CM points](#0a4-quaternionic-cm-points-levels-and-canonical-model-descent), `HeightsRationalPointsAndObstructions:§§0.19–0.21`, `HeightsRationalPointsAndObstructions:§1.7`, HilbertModularVarietiesAndShimuraCurves Layer R18.5, MetaplecticAutomorphicForms §5.9, MetaplecticAutomorphicForms Layer 5, MetaplecticAutomorphicForms §§6.7–6.9, MetaplecticAutomorphicForms Layer 7, `ModularCurvesPartII:§§2.1–2.3`, `ModularCurvesPartII:§§4.1–4.8`, `ModularCurvesPartII:§§5.1–5.3`, ModularCurvesPartII §9, `ModularCurvesPartII:§§13.1–13.4`, ModularCurvesPartII §§7.3–7.4, 9 and 13.2–13.4, ModularCurvesPartII §§7.5–7.6 and 13.2–13.4, AutomorphicSpectralTheory §§1.14–1.15, 1.30 and 2.17–2.18; for §6.20a, ShimuraVarieties §§0.5, 2.3, 2.7, 2.8, 6.2 and 8.1, QSeriesPartitionsAndMockModularForms §8.5, ArithmeticLocallySymmetricSpaces ALS.5b.1 and ALS.5b.4, AutomorphicSpectralTheory §§5.10, 5.12 and 5.14, AutomorphicFormsOnReductiveGroups §5.4, ComplexKahlerGeometry §§4.5 and 6.3, ComplexComparisonPartII §C1.9, MetaplecticAutomorphicForms §§4.5 and 5.1, SchemeAndStackFoundations §§5.1 and 5.3; for §§6.19a and 6.19b, QSeriesPartitionsAndMockModularForms §§8.2, 8.3 and 8.5, MetaplecticAutomorphicForms §§4.5, 4.7 and 5.1, Mathlib `ModularGroup.truncatedFundamentalDomain`, `ModularGroup.isCompact_truncatedFundamentalDomain`, `UpperHalfPlane.volume_def`, `MeromorphicAt`, `EisensteinSeries.E2`, `EisensteinSeries.E2_slash_action`, `EisensteinSeries.E2_eq_tsum_cexp`, Tau Ceti `TauCeti.ModularForm.j`, `TauCeti.ModularForm.j_smul_SL2Z`; for §6.79, MetaplecticAutomorphicForms §§4.5 and 4.6, GeometryOfNumbersAndQuadraticArithmetic §4.3, AnalyticNumberTheoryPartI §2.1b, Mathlib `ModularForm.eta`. The exact division of general imports and owned comparisons is given in Exact supplier contracts.
 ## Layer 7: Local intersections, Green kernels and cancellation

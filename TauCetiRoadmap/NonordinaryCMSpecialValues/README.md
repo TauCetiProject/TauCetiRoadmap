@@ -238,7 +238,7 @@ For `K = Q(√−7)`, `p = 5`, `φ` canonical: `W(φ) = +1` (§1.1); for `ν ∈
 
 ### Dependencies
 
-Layer 0; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.4, AL.1.3.5, AL.5.1.1 and AL.5.3.2; ArithmeticGaloisRepresentations §2.7; LocalFieldsRamification Layers 2–3.
+Layer 0; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.1.1, AL.1.3.1, AL.1.3.4, AL.1.3.5, AL.5.1.1 and AL.5.3.2; ArithmeticGaloisRepresentations §2.7; LocalFieldsRamification Layers 2–3.
 
 ## Layer 2: Elliptic units and Kato's reciprocity law for CM characters
 
@@ -737,7 +737,7 @@ For `K = Q(√−7)`, `p = 5`, `l = 23`: `D^{1/4} = 7^{1/4}` has `v_5 = 0`; for 
 
 ### Dependencies
 
-Layers 0, 1, 2, 3 and 4; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.5 and AL.5.1.1; LocalFieldsRamification Layers 2–3; GlobalNumberFields Layer 10.
+Layers 0, 1, 2, 3 and 4; ComplexMultiplicationAndExplicitReciprocity §4.3; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.1.1 and AL.5.1.1; LocalFieldsRamification Layers 2–3; GlobalNumberFields Layer 10.
 
 ## Layer 6: Nonvanishing of central values
 
@@ -813,7 +813,7 @@ Worked parity table for `K = Q(√−7)`, `p = 5`, canonical `φ`, `ν ∈ X_{23
 
 ### Dependencies
 
-Layers 0 and 1; DiophantineApproximationAndTranscendence §§2.3, 2.9; ArithmeticDirichletSeries Layer 5 and Layer 6, 6.1 Abel summation; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.5, AL.5.1.1 and AL.5.3.2; ModularSymbolsPadicLFunctions §§1.2, 4.3; GL2AutomorphicRepresentationsAndTransfer R17.4.16; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 13.
+Layers 0 and 1; DiophantineApproximationAndTranscendence §§2.3, 2.9; ArithmeticDirichletSeries Layer 5 and Layer 6, 6.1 Abel summation; AnalyticNumberTheoryPartI §2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.5 and AL.5.1.1; ModularSymbolsPadicLFunctions §§1.2, 4.3; GL2AutomorphicRepresentationsAndTransfer R17.4.16; GlobalNumberFields Layers 9–10; ClassFieldTheory Layer 13.
 
 ## Downstream consumers
 

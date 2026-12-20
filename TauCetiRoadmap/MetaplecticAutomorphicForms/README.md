@@ -297,7 +297,7 @@ For the integer bilinear form `B(x,y)=x₀y₁`, the two orders give `B(e₀,e�
 
 ### Dependencies
 
-Within this roadmap: none. From other roadmaps: AnalyticNumberTheoryPartII §5.3g (self-dual Haar measures, local Schwartz–Bruhat spaces, local Fourier inversion); SmoothRepresentationsOfLocalGroups §§SR.0.2, SR.2.1; AutomorphicFormsOnReductiveGroups §2.7. Mathlib and Tau Ceti as in the supplier contracts.
+Within this roadmap: none. From other roadmaps: AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (self-dual Haar measures, local Schwartz–Bruhat spaces and local Fourier inversion); SmoothRepresentationsOfLocalGroups §§SR.0.2, SR.2.1; AutomorphicFormsOnReductiveGroups §2.7. Mathlib and Tau Ceti as in the supplier contracts.
 
 ## Layer 1: Stone–von Neumann and the oscillator normalizer
 
@@ -546,7 +546,7 @@ For `W=0` the metaplectic cover is `μ₂`, the kernel of `z↦z²` on the circl
 
 ### Dependencies
 
-Within this roadmap: Layers 0 and 1. From other roadmaps: AnalyticNumberTheoryPartII §5.3g (local Fourier inversion, including the real place in 2.8a); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1 and AL.1.3.5 (local epsilon factors); QuadraticFormInvariants §6C; GlobalQuadraticForms Layer 4.
+Within this roadmap: Layers 0 and 1. From other roadmaps: AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (local Fourier inversion); AnalyticNumberTheoryPartII §5.3g (real Fourier inversion in 2.8a); QuadraticFormInvariants §6C; GlobalQuadraticForms Layer 4.
 
 ## Layer 3: Dual pairs and local theta modules
 
@@ -1199,7 +1199,7 @@ A zero tensor factor enlarges the dual-pair kernel, so both factors are nonzero 
 
 ### Dependencies
 
-Within this roadmap: Layers 0–2. From other roadmaps: RepresentationTheory/ClassicalGroups Layer 0; GeometryOfNumbersAndQuadraticArithmetic §2.9; QuadraticFormInvariants §6C; AnalyticNumberTheoryPartII §5.3g (local Fourier inversion); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.4 and AL.1.3.5 (change of additive character, local epsilon factors and Gauss sums); SmoothRepresentationsOfLocalGroups §§SR.0.2, SR.2.1–SR.2.3, SR.3.1, SR.3.3, SR.4.1–SR.4.4; AutomorphicFormsOnReductiveGroups §§2.1, 2.4, 2.7, 5.4, 6.8; AdelicAlgebraicGroups §§1.1, 1.5; GL2AutomorphicRepresentationsAndTransfer R17.1.1; EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.3. Sections 3.46–3.47 also use EndoscopicTransferAndUnitaryTraceComparison §11.5, AutomorphicLFunctionsAndLocalFactors AL.1.3, AnalyticNumberTheoryPartII §5.3g and AutomorphicSpectralTheory §2.26.
+Within this roadmap: Layers 0–2. From other roadmaps: RepresentationTheory/ClassicalGroups Layer 0; GeometryOfNumbersAndQuadraticArithmetic §2.9; QuadraticFormInvariants §6C; AutomorphicLFunctionsAndLocalFactors §AL.0.3.1 (local Fourier inversion); AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.4 and AL.1.3.5 (change of additive character, local epsilon factors and Gauss sums); SmoothRepresentationsOfLocalGroups §§SR.0.2, SR.2.1–SR.2.3, SR.3.1, SR.3.3, SR.4.1–SR.4.4; AutomorphicFormsOnReductiveGroups §§2.1, 2.4, 2.7, 5.4, 6.8; AdelicAlgebraicGroups §§1.1, 1.5; GL2AutomorphicRepresentationsAndTransfer R17.1.1; EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.3. Sections 3.46–3.47 also use EndoscopicTransferAndUnitaryTraceComparison §11.5, AutomorphicLFunctionsAndLocalFactors §§AL.1.3, AnalyticNumberTheoryPartII §5.3g and AutomorphicSpectralTheory §2.26.
 
 ## Layer 4: Adelic metaplectic covers and finite Weil representations
 
@@ -1733,7 +1733,7 @@ Construct `standardDoublingFactors` for the GQT datum of §§2.1–2.2: orthogon
 
 Compute the unramified denominator `d_v(s,χV,v)` as the explicit product of Hecke factors of Lapid–Rallis p.334 Remark3, so a standard spherical section gives `Z_v=L_v/d_v`. For a number-field cuspidal π construct the partial Euler product, the ramified and infinity factors and the completed standard L-function; prove convergence in a right half-plane and meromorphic continuation from the global doubling integral and its functional equation. With the same unscaled spherical sections prove the convergence of `∏_v Z_v*` on `Re s>0` used in 6.12–6.13, with GQT's good-section and factorizability hypotheses. The unramified Tate computation (§AL.1.2.1), the rank-one local functional equation (§AL.1.3.2) and the standard local factor (§AL.2.1.4) of AutomorphicLFunctionsAndLocalFactors supply the factors in the denominators and Levi/rank-one comparisons; the classical and metaplectic standard factors are constructed here.
 
-(GQT, §11.6 PDF54, local GCD, normalized quotients and (11.3); LapidRallis05, Theorem4 and p.334 Remark3; Yamana14, local good-section GCD theorem cited in GQT §11.6; Gan12, §§5–6, pp.76–80, metaplectic factors and unramified comparison.) *Needs:* 5.16, 6.2, 6.10; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2 and AL.2.1.5 (Hecke and `GLₙ` comparisons); AnalyticNumberTheoryPartI §2.3a (Hecke continuation for the global denominators); SmoothRepresentationsOfLocalGroups §SR.2.2; AutomorphicSpectralTheory §§2.1–2.6.
+(GQT, §11.6 PDF54, local GCD, normalized quotients and (11.3); LapidRallis05, Theorem4 and p.334 Remark3; Yamana14, local good-section GCD theorem cited in GQT §11.6; Gan12, §§5–6, pp.76–80, metaplectic factors and unramified comparison.) *Needs:* 5.16, 6.2, 6.10; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2 and AL.2.1.5 (Hecke and `GLₙ` comparisons); AnalyticNumberTheoryPartI §2.3a (Hecke continuation for the global denominators); SmoothRepresentationsOfLocalGroups §SR.2.2; AutomorphicSpectralTheory §§2.1–2.6; AutomorphicLFunctionsAndLocalFactors §§AL.1.2.1, AL.1.3.2 and AL.2.1.4 (denominators and comparisons).
 
 **Checks.**
 
@@ -1881,7 +1881,7 @@ The GQT second-term equality holds modulo the image of `A₋₁`; at `r′=0` it
 
 ### Dependencies
 
-Within this roadmap: Layers 0–5. From other roadmaps: AdelicAlgebraicGroups §§0.2–0.4, 1.5, 2.3–2.4, 3.4; AnalyticNumberTheoryPartII §§5.3g and 5.3h; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2, AL.2.1.4 and AL.2.4.1; AutomorphicSpectralTheory §§0.6–0.7, 1.1–1.3, 2.4, 2.6; AutomorphicFormsOnReductiveGroups §§3.1, 4.1–4.2; SmoothRepresentationsOfLocalGroups §SR.2.2; QuadraticFormInvariants §6C; GlobalQuadraticForms Layers 3, 7 and 8; IntegralLattices Layer 1.
+Within this roadmap: Layers 0–5. From other roadmaps: AdelicAlgebraicGroups §§0.2–0.4, 1.5, 2.3–2.4, 3.4; AnalyticNumberTheoryPartII §§5.3g and 5.3h; AutomorphicLFunctionsAndLocalFactors §§AL.0.3.1, AL.1.2.1, AL.1.3.1, AL.1.3.2, AL.1.4.2, AL.2.1.4 and AL.2.1.5; AnalyticNumberTheoryPartI §2.3a; AutomorphicSpectralTheory §§0.6–0.7, 1.1–1.3, 2.4, 2.6; AutomorphicFormsOnReductiveGroups §§3.1, 4.1–4.2; SmoothRepresentationsOfLocalGroups §SR.2.2; QuadraticFormInvariants §6C; GlobalQuadraticForms Layers 3, 7 and 8; IntegralLattices Layer 1.
 
 ## Layer 7: Half-integral weight, plus spaces and Shimura lifting
 
@@ -2445,7 +2445,7 @@ The half-weight spectral eigenvalue is `1/4+(r/2)²`, while the corresponding we
 
 ### Dependencies
 
-Within this roadmap: Layers 3 and 5. From other roadmaps: GeometryOfNumbersAndQuadraticArithmetic §4.3; AutomorphicSpectralTheory §§0.25–0.28, 1.1–1.3, 1.16, 1.16a, 1.20–1.21, 2.19, 4.17a; AnalyticNumberTheoryPartII §5.3g; AnalyticNumberTheoryPartI §§2.1a and 2.3a; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.4.2 and AL.1.6.1; AutomorphicFormsOnReductiveGroups §§4.5, 7.2–7.3; AdelicAlgebraicGroups §4.5; FuchsianOrbifolds Layer 6; ModularForms Layer 0.
+Within this roadmap: Layers 3 and 5. From other roadmaps: GeometryOfNumbersAndQuadraticArithmetic §4.3; AutomorphicSpectralTheory §§0.25–0.28, 1.1–1.3, 1.16, 1.16a, 1.20–1.21, 2.19, 4.17a; AnalyticNumberTheoryPartI §§2.1a and 2.3a; AutomorphicLFunctionsAndLocalFactors §AL.1.4.2; AutomorphicFormsOnReductiveGroups §§4.5, 7.2–7.3; AdelicAlgebraicGroups §4.5; FuchsianOrbifolds Layer 6; ModularForms Layer 0.
 
 ## Layer 8: Genus-two Jacobi and Eisenstein analysis
 
@@ -2817,7 +2817,7 @@ Prove `theta_component_fourier_law`: For `Φ₁=Φ₀|J` and `a=m/N`, `E₁(g;ν
 
 Define `BFHDatum` as the structure bundling: positive integers `N`, m, `M` and an even integer `k≥2` with 8M∣N, N∣m and `4m∣N²`; a normalized holomorphic newform f of weight k, trivial character and conductor `M`, with Fourier coefficients `a(n)`; its Fricke transform `f̂(τ)=τ^(−k)f(−1/(Nτ))` at the auxiliary level `N`; a continuous finite-dimensional representation `σ` of `K=U(2)`, trivial on `−I`, with a vector v satisfying `vσ(κ)=ρ_k(κ)v` for `κ∈SO(2)`; and, for scalar statements, a continuous linear functional `T` on the space of `σ`. The seed (8.29), the section family (8.30), the Jacobi Eisenstein series (8.31), its Fourier coefficients (8.20, 8.22b) and theta components (8.22a), the Dirichlet series (8.66–8.67) and the Whittaker expansions (8.68–8.69) are all built from one BFH datum, and the theorems of 8.63–8.87 are statements about those objects, not about independent functions of the displayed variables. The newform's own completion uses its conductor `M`; the Fricke transform uses `N`.
 
-(BFH90, §1, pp.547–550, (1.11)–(1.16), and the standing assumptions of §§5–7). *Needs:* 8.14; ModularForms Layer 4; ModularForms Layer 6; AutomorphicLFunctionsAndLocalFactors AL.2.2.4 and AL.2.2.5 (`GL₂` newvectors).
+(BFH90, §1, pp.547–550, (1.11)–(1.16), and the standing assumptions of §§5–7). *Needs:* 8.14; ModularForms Layer 4; ModularForms Layer 6; AutomorphicLFunctionsAndLocalFactors §§AL.2.2.4 and AL.2.2.5 (`GL₂` newvectors).
 
 - `BFHDatum.level_dvd`: 8M∣N, N∣m and `4m∣N²`.
 - `BFHDatum.newform`: f is a normalized newform of weight k, trivial character and conductor `M`.
@@ -2833,7 +2833,7 @@ Define `BFHDatum` as the structure bundling: positive integers `N`, m, `M` and a
 
 Define `bfhSeed` as follows. For the normalized even-weight `k≥2` newform f of level `M`, `8M|N`, put `f̂(τ)=τ^−k f(−1/(Nτ))` and `F(Q)=f̂(Qi)(ci+d)^−k det(Q)^(k/2)`. Given continuous finite-dimensional right K-type `σ` trivial on `−I` and `vσ(κ)=ρ_k(κ)v` on `SO(2)`, define `I(t n(X)diag(Q,Q^−ᵀ)κ)=F(Q)vσ(κ)`. Iwasawa uniqueness makes this well defined; positive scalars act trivially. The original newform’s completion uses conductor `M`.
 
-(BFH90, §1, pp.547–550, (1.11)–(1.16)). *Needs:* 8.14; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layer 4; ModularForms Layer 6; AutomorphicLFunctionsAndLocalFactors AL.2.2.4 and AL.2.2.5 (`GL₂` newvectors).
+(BFH90, §1, pp.547–550, (1.11)–(1.16)). *Needs:* 8.14; AutomorphicFormsOnReductiveGroups §§7.2–7.3; ModularForms Layer 4; ModularForms Layer 6; AutomorphicLFunctionsAndLocalFactors §§AL.2.2.4 and AL.2.2.5 (`GL₂` newvectors).
 
 - `bfhSeed_identity`: `I(I₄)=F(I₂)v`.
 - `bfhSeed_zero`: `F=0` gives `I=0`.
@@ -3367,7 +3367,7 @@ Prove `genuine_induced_comparison`: First theta-decompose the Jacobi seed `I_s(g
 
 All objects here are built from one BFH datum (8.28a).
 
-(BFH90, §1, p.549, `I_s`; §2, pp.553–554; §8, pp.601–602). *Needs:* 8.29, 8.30, 8.31, 8.23, 8.25, 8.13, 8.53, 8.28a; AutomorphicSpectralTheory §§1.12–1.13; ModularForms Layer 4; ModularForms Layer 6; AutomorphicLFunctionsAndLocalFactors AL.2.2.4 and AL.2.2.5 (`GL₂` newvectors).
+(BFH90, §1, p.549, `I_s`; §2, pp.553–554; §8, pp.601–602). *Needs:* 8.29, 8.30, 8.31, 8.23, 8.25, 8.13, 8.53, 8.28a; AutomorphicSpectralTheory §§1.12–1.13; ModularForms Layer 4; ModularForms Layer 6; AutomorphicLFunctionsAndLocalFactors §§AL.2.2.4 and AL.2.2.5 (`GL₂` newvectors).
 
 The induced covariance is a property of the seed sections. The actual `ℰ_j` are automorphic Eisenstein sums and have the nonconstant Siegel-unipotent Fourier coefficients of 8.23 and 8.68.
 
@@ -3500,7 +3500,7 @@ Prove `quadraticTwist_kernelInputs`: For the BFH datum, export the actual ramifi
 
 Hypotheses: one BFH datum (8.28a) with its newform and local vectors, and the character and conductor conditions of BFH90 §1. No nonvanishing theorem under all local conditions is concluded here.
 
-(BFH90, §1 quadratic-twist completion, printed551, PDF10; §5 (5.2),(5.4), pp.580,582; §7 p.589; §8 p.601). *Needs:* 8.28a, 8.74a, 8.85, 8.86, 8.48, 8.49, 8.50; AutomorphicLFunctionsAndLocalFactors AL.1.2.3, AL.1.3.4, AL.1.3.5, AL.2.2.5 and AL.3.3.7 (ramified local theory, test vectors).
+(BFH90, §1 quadratic-twist completion, printed551, PDF10; §5 (5.2),(5.4), pp.580,582; §7 p.589; §8 p.601). *Needs:* 8.28a, 8.74a, 8.85, 8.86, 8.48, 8.49, 8.50; AutomorphicLFunctionsAndLocalFactors §§AL.1.2.3, AL.1.3.4, AL.1.3.5, AL.2.2.5 and AL.3.3.7 (ramified local theory, test vectors).
 
 **Checks.**
 
@@ -3524,7 +3524,7 @@ GanGrossPrasadUnitaryGroups §3.8 consumes the real mixed-model overlap estimate
 
 ## Scope and ownership
 
-This roadmap owns the oscillator side of the theory: bilinear Heisenberg extensions and Schrödinger models, the oscillator normalizer and the metaplectic double cover of `Sp(W)` over every local field, the Weil index, Leray invariant and Rao cocycle, the operator formulas, dual pairs with their splittings and local theta modules, the adelic cover and global Weil representation, theta kernels, genuine automorphic forms and theta lifts on covering groups, the Siegel–Weil, doubling and Rallis comparisons, half-integral-weight Maass forms with their plus space and Shimura lift, and the genus-two Jacobi analysis of Bump–Friedberg–Hoffstein. It uses smooth representation categories, induction and Jacquet functors from SmoothRepresentationsOfLocalGroups; local and vector-space Schwartz–Bruhat analysis and number-field Poisson summation from AutomorphicLFunctionsAndLocalFactors AL.0, with the scalar number-field adelic theory from ArithmeticGaloisRepresentations §2.7, *Global inputs*, and function-field completion-valued adeles and scalar Poisson summation from AutomorphicLFunctionsAndLocalFactors §AL.0.6.1, *Curve additive analysis*; adelic, quotient and Tamagawa measures from AdelicAlgebraicGroups; growth, constant terms and real representations from AutomorphicFormsOnReductiveGroups; and Eisenstein, intertwining and special-function analysis for linear groups from AutomorphicSpectralTheory. The arithmetic Waldspurger identities belong to GrossZagierAndArithmeticHeights and the final quadratic-twist nonvanishing argument to RankOneConverse §4.1; both consume this roadmap.
+This roadmap owns the oscillator side of the theory: bilinear Heisenberg extensions and Schrödinger models, the oscillator normalizer and the metaplectic double cover of `Sp(W)` over every local field, the Weil index, Leray invariant and Rao cocycle, the operator formulas, dual pairs with their splittings and local theta modules, the adelic cover and global Weil representation, theta kernels, genuine automorphic forms and theta lifts on covering groups, the Siegel–Weil, doubling and Rallis comparisons, half-integral-weight Maass forms with their plus space and Shimura lift, and the genus-two Jacobi analysis of Bump–Friedberg–Hoffstein. It uses smooth representation categories, induction and Jacquet functors from SmoothRepresentationsOfLocalGroups; local and vector-space Schwartz–Bruhat analysis and number-field Poisson summation from AutomorphicLFunctionsAndLocalFactors §§AL.0, with the scalar number-field adelic theory from ArithmeticGaloisRepresentations §2.7, *Global inputs*, and function-field completion-valued adeles and scalar Poisson summation from AutomorphicLFunctionsAndLocalFactors §AL.0.6.1, *Curve additive analysis*; adelic, quotient and Tamagawa measures from AdelicAlgebraicGroups; growth, constant terms and real representations from AutomorphicFormsOnReductiveGroups; and Eisenstein, intertwining and special-function analysis for linear groups from AutomorphicSpectralTheory. The arithmetic Waldspurger identities belong to GrossZagierAndArithmeticHeights and the final quadratic-twist nonvanishing argument to RankOneConverse §4.1; both consume this roadmap.
 
 ### Prerequisites and boundaries
 
@@ -3570,7 +3570,8 @@ The analytic and representation-theoretic supplier contracts are:
 | AutomorphicFormsOnReductiveGroups | §0.1 smooth finite-level functions; §§0.3–0.4 Schwartz functions on the group and uniform moderate growth; §§2.1, 2.4, 2.7 admissible `(𝔤,K)-modules`, discrete series and Langlands quotients, smooth Fréchet globalizations; §§3.1–3.2 smooth automorphic forms and central characters; §§4.1–4.2 constant terms and cuspidal occurrence; §4.5 Maass forms and their Fourier expansion; §§5.4, 6.8 Vogan–Zuckerman modules and holomorphic discrete series; §6.4 `GSp₄⁺(ℝ)`, its `positiveSimilitude` carrier and multiplier (8.11 supplies only the BFH coordinate comparison); §§7.2–7.3 `GL₂` adelization and Hecke normalization. Genuine forms on covering groups (Layers 5 and 8) follow the same definitions with a genuine central character |
 | ArithmeticGaloisRepresentations | §2.7, *Global inputs*: the common number-field adelic Schwartz–Bruhat space, restricted/completed tensor realization, self-dual Fourier transform and scalar Poisson summation |
 | AnalyticNumberTheoryPartII | §5.3g the standard additive characters, self-dual measures, Fourier inversion and partial Fourier transforms at every place of a number field, the real place included; §5.3h adelic Schwartz–Bruhat functions on a finite-dimensional space with a nondegenerate pairing over a number field, the triviality of the standard character on the field, vector-space Poisson summation and partial Fourier transforms |
-| AutomorphicLFunctionsAndLocalFactors | §AL.0.3.1 local Schwartz–Bruhat spaces, the `F^×`-action and tempered distributions over every local field, with lattice duality, self-dual measures and Fourier inversion in positive characteristic; §AL.0.5 *Bessel transforms*, identities of the K-Bessel kernel; §AL.0.6.1 *Curve additive analysis* (completion-valued function-field adeles, residue characters, self-dual measures and scalar Poisson summation); §§AL.1.2.1, AL.1.2.3, AL.1.3.1–AL.1.3.5 and AL.1.4.2 for Tate theory and archimedean and epsilon factors; §§AL.2.1.4, AL.2.1.5, AL.2.2.4, AL.2.2.5 and AL.3.3.7 for Godement–Jacquet factors, `GL₂` newvectors and test vectors; §AL.3.2.3 Rankin–Selberg factors; 4.1a supplies the function-field vector-space adapter |
+| AnalyticNumberTheoryPartI | §2.1a for the K-Bessel kernel and §2.3a for the completed Hecke L-function and its functional equation. |
+| AutomorphicLFunctionsAndLocalFactors | §AL.0.3.1 local Schwartz–Bruhat spaces, the `F^×`-action and tempered distributions over every local field, with lattice duality, self-dual measures and Fourier inversion in positive characteristic; §AL.0.5 *Bessel transforms*, identities of the K-Bessel kernel; §AL.0.6.1 *Curve additive analysis* (completion-valued function-field adeles, residue characters, self-dual measures and scalar Poisson summation); §§AL.1.2.1, AL.1.2.3, AL.1.3.1–AL.1.3.5 and AL.1.4.2 for Tate theory and archimedean and epsilon factors; §§AL.2.1.4, AL.2.1.5, AL.2.2.4, AL.2.2.5 and AL.3.3.7 for Godement–Jacquet factors, `GL₂` newvectors and test vectors; §§AL.3.2.3, AL.3.3.6, AL.3.5.3, AL.3.6.1 and AL.3.6.2 for the local and global Rankin–Selberg factors, the unramified test, poles and functional equation; 4.1a supplies the function-field vector-space adapter |
 | AutomorphicSpectralTheory | §§0.6–0.7 spectral theorem; §0.25 Bessel J and I; §§0.26–0.28 Whittaker `M` and `W`; §1.16 Kloosterman sums and the weight-k Laplacian; §§1.1–1.3, 1.12–1.13 normalized induction and convergent Eisenstein series; §§1.20–1.21 weight-two Poincaré one-forms; §§2.1–2.6, 2.17, 2.19 intertwining operators, continuation, residues and the resolvent; §4.17a genus characters and real-quadratic surfaces |
 | AutomorphicSpectralTheory | §2.26 Harish-Chandra's `Ξ`, the bounds of tempered matrix coefficients by `Ξ` and the Haar density in Cartan coordinates, which 3.46 uses for real unitary groups. |
 | EndoscopicTransferAndUnitaryTraceComparison | §§11.2–11.3 tempered and extended local unitary packets with their pairings, conditional on its classification inputs |

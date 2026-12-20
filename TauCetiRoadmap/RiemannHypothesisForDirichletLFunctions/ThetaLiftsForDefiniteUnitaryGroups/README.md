@@ -2020,7 +2020,7 @@ and with the other components chosen by (2) (at `v₁` a function of full rank w
 at the other split places, (c) at the inert places, (d) at the real places) and contains `a_v ∘ p′_v ≠ 0`. Hence
 `B_v = c_v · a_v ∘ p′_v`, and `c_v ≠ 0` by (2).
 (5) *Matching and the constant.* For matched pure tensors `p′_{1,v}(cone^∨_vΦ′_v) = c_v·a_v(p′_vΦ′_v) = c_v·a_v(p_vΦ_v) = c_v·p_{1,v}(e₀,vΦ_v)` at every place. The global dual cone of a pure tensor is the tensor product of the local dual cones
-(local Tate integrals; the product converges absolutely, `ε₀ + 1 ≥ 3`; AutomorphicLFunctionsAndLocalFactors AL.1), so
+(local Tate integrals; the product converges absolutely, `ε₀ + 1 ≥ 3`; AutomorphicLFunctionsAndLocalFactors §§AL.1.1.2, AL.1.2.1 and AL.1.2.3), so
 `c_β(G) = ∏_v c_v`. At the places outside `T` where the data, the lattice vectors and `ψ_v` are unramified, `c_v` is the
 unramified value of ThetaKernelsForUnitaryDualPairs §5.7c(d), a power of `q_v` fixed by the ideals times `ν_v(𝔟_v𝔠_v)⁻¹L_v(ε₀ + 1, ν_v)`; these values
 make up `L^T(ε₀ + 1, ν)` and `ν^T(𝔟𝔠)⁻¹`. At a split place where `ψ_v` is ramified, §5.7c(d) applies to the lattice
@@ -2519,7 +2519,7 @@ For `p = q = 0` at every real place, `V` is positive definite, `V′` negative d
 
 ### Dependencies
 
-Layers 0–5; ThetaKernelsForUnitaryDualPairs §§3.45, 3.47–3.47c, 4.4a, 5.7a–5.7e; MetaplecticAutomorphicForms §§0.15, 3.2a, 5.5, 6.4, 6.10, 6.15; HermitianFormsAndLattices §§0.2, 1.1, 1.2, 2.5, 3.1, 3.5, 4.2, 4.7; AutomorphicFormsOnReductiveGroups §§4.1, 4.3; AutomorphicSpectralTheory §§3.2, 3.4; AdelicAlgebraicGroups §§3.1, 3.4, 3.5, 4.2; AutomorphicLFunctionsAndLocalFactors AL.1.3.1, AL.1.3.5 and AL.1.4.3; AnalyticNumberTheoryPartI §2.3a; LFunctions Layer 7.
+Layers 0–5; ThetaKernelsForUnitaryDualPairs §§3.45, 3.47–3.47c, 4.4a, 5.7a–5.7e; MetaplecticAutomorphicForms §§0.15, 3.2a, 5.5, 6.4, 6.10, 6.15; HermitianFormsAndLattices §§0.2, 1.1, 1.2, 2.5, 3.1, 3.5, 4.2, 4.7; AutomorphicFormsOnReductiveGroups §§4.1, 4.3; AutomorphicSpectralTheory §§3.2, 3.4; AdelicAlgebraicGroups §§3.1, 3.4, 3.5, 4.2; AutomorphicLFunctionsAndLocalFactors §§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.2 and AL.1.3.4; AnalyticNumberTheoryPartI §2.3a; LFunctions Layer 7.
 
 ## Downstream consumers
 
@@ -2860,7 +2860,7 @@ Boundaries:
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-- AL.1: Tate's local theory (6.5, 6.12); AL.4.1.2: convergence of partial Euler products under a uniform bound on
+- §§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.2 and AL.1.3.4 supply Tate’s zeta integrals, local factors, functional equation and Gauss sums (6.5, 6.12). §AL.4.1.2 supplies convergence of partial Euler products under a uniform bound on
   Satake parameters (3.3).
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartI
