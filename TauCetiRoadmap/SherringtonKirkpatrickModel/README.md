@@ -52,6 +52,7 @@ does not depend on the law of the couplings.
 - **Configurations.** `x : Fin N → Bool`; the spin `spin x i` is `−1` when `x i` is true and `1`
   otherwise (QuantumOptimization §1.1). `overlap x y = (1/N) Σ_i spin x i · spin y i`, which is `0`
   when `N = 0`. `σ` stands for a configuration with its spins `σ_i`.
+- **Size.** Statements about configurations of `N` spins assume `N ≥ 1` unless they say otherwise.
 - **Mixtures.** A mixture is a sequence `(β_p)_{p ≥ 0}` with `β_0 = 0` and `Σ_p 2^p β_p² < ∞`. It
   defines `ξ(x) = Σ_p β_p² x^p`, `ξ'(x) = Σ_p p β_p² x^(p−1)` and
   `θ(x) = x ξ'(x) − ξ(x) = Σ_p (p − 1) β_p² x^p`, all smooth on a neighbourhood of `[−1, 1]`.
@@ -112,7 +113,7 @@ product of the Gaussian law of that covariance with `κ^N`; `partitionFunction`,
 `ProbabilityTheory.covariance_eval_multivariateGaussian`, `Matrix.PosSemidef.hadamard`,
 `MeasureTheory.Measure.infinitePi`.
 
-**Checks.**
+**Checks.** Where these Checks give `F_N`, they assume `E|h| < ∞`.
 
 - `N = 1`: `R = ±1`, and for `ξ(x) = β² x²/2` the two energies are equal, `H(σ) = (β/√2) g`. So
   `F_1 = log 2 + E log cosh h` for every `β`.
@@ -394,8 +395,9 @@ value at overlap `q`.
   `E(⟨σ_{i_1} ⋯ σ_{i_n}⟩ − ⟨σ_{i_1}⟩ ⋯ ⟨σ_{i_n}⟩)² ≤ K(n) ν((R_{1,2} − q)²)` (T, Proposition
   1.4.14).
 - Let `G_{N,n}` be the law of `(σ_1, …, σ_n)` under the Gibbs law and `μ_n` the product law with the
-  same means. Then `E(Σ_η |G_{N,n}{η} − μ_n{η}|)² ≤ K(n) ν((R_{1,2} − q)²)`; for the
-  Sherrington–Kirkpatrick model with `β < 1/2` the right side is at most `K/N` (T, Theorem 1.4.15).
+  same means. Then `E(Σ_η |G_{N,n}{η} − μ_n{η}|)² ≤ K(n) ν((R_{1,2} − q)²)` for every `q ∈ [0, 1]`.
+  For the Sherrington–Kirkpatrick model with `β < 1/2`, every `κ` and `q = rsOverlap β κ`, the right
+  side is at most `K/N`, with `K` depending on `n` and `β` only (T, Theorem 1.4.15).
 
 Route: by induction on `n` it is enough to bound `E⟨σ_1 ⋯ σ_{n−1} σ̇_n⟩²`, where `σ̇ = σ − ⟨σ⟩`.
 With two replicas this is `ν(Π_{i<n} σ_i¹ σ_i² · σ̇_n¹ σ̇_n²)`. Sum over all choices of `n` distinct
@@ -405,8 +407,12 @@ bound `N^n/(N(N − 1) ⋯ (N − n + 1)) · ν(R_{1,2}^{n−1} (σ̇¹ · σ̇�
 `R_{1,2}^{n−1}` by `R_{1,2}^{n−1} − q^{n−1}`, which is at most `(n − 1)|R_{1,2} − q|` in absolute
 value, and bound the second moment of `(σ̇¹ · σ̇²)/N` by a multiple of `ν((R_{1,2} − q)²)` with
 Jensen's inequality. The second item expands the two densities on `{−1, 1}^n` in products of spins.
+For the rate, if `E|h| < ∞` this is 2.3. For a general `κ`, apply 2.3 to the truncated fields
+`h_i 1{|h_i| ≤ M}`, for which its constant does not depend on the law of the field, and let `M → ∞`
+at fixed `N`: the Gibbs averages converge by bounded convergence, and `rsOverlap` converges because
+every limit point solves the equation for `κ`, whose solution is unique by 2.1.
 
-*Needs:* §1.1, §2.3.
+*Needs:* §1.1, §2.1, §2.3.
 
 **Checks.**
 
@@ -418,8 +424,8 @@ Jensen's inequality. The second item expands the two densities on `{−1, 1}^n` 
 ### 2.6 Local fields and the Thouless–Anderson–Palmer equations
 
 Let `0 ≤ β < 1/2`, let `h` be a constant field, `q = rsOverlap β δ_h`, and let `g_{ij} = g_{ji}` be
-the couplings of 1.1. Constants `K` depend on `β`, `h`, the integers named and, in the third item,
-on `U`, but not on `N`.
+the couplings of 1.1. Constants `K` depend on `β`, `h`, the integers named, on `δ` in the
+second item and on `U` in the third, but not on `N`.
 
 - For each `n` there is, for `N ≥ n`, a coupling of the disorder with independent standard Gaussian
   variables `z_1, …, z_n` such that `E Σ_{i ≤ n} (⟨σ_i⟩ − tanh(β z_i √q + h))² ≤ K/N` (T, Theorem
@@ -528,7 +534,7 @@ event of probability `o(1/N)`, then `x` would be close to `q`, against the secon
 ### Dependencies
 
 2.1 uses Mathlib and Tau Ceti only; 2.2 uses 1.1, 1.3, 2.1; 2.3 uses 1.3, 2.1, 2.2; 2.4 uses 1.1,
-1.3, 2.1; 2.5 uses 1.1, 2.3; 2.6 uses 2.1–2.5; 2.7 uses 2.1–2.4; 2.8 uses 2.1, 2.4, 2.7.
+1.3, 2.1; 2.5 uses 1.1, 2.1, 2.3; 2.6 uses 2.1–2.5; 2.7 uses 2.1–2.4; 2.8 uses 2.1, 2.4, 2.7.
 
 ## Layer 3: exchangeable Gram arrays and the Ghirlanda–Guerra identities
 
@@ -1398,8 +1404,8 @@ Transfer the bound from the average over the interval to `β_p` with the derivat
 
 **Checks.**
 
-- `β_l = 0` for `l ≠ 1` and `β_1 ≠ 0`: `R_{l,l'} → E tanh²(h + β_1 z)` in probability, and the
-  identities hold in the limit for the constant array.
+- `β_l = 0` for `l ≠ 1` and `β_1 ≠ 0`: `R_{l,l'} → E tanh²(h + β_1 z)` in probability for
+  `l ≠ l'`, and the identities hold in the limit for the array that is constant off the diagonal.
 - `β_p ≠ 0` is needed: for `ξ(x) = β² x²/2`, `h = 0` and odd `p`, the symmetry `σ ↦ −σ` gives
   `ν(R_{1,2}^p) = 0`; at large `β`, where `ν(R_{1,2}²)` has a positive limit by 8.1 and 7.3, the
   identity for `p = 1`, `n = 2` and `f = R_{1,2}` would read `0 = ½ ν(R_{1,2}²)` in the limit, since
