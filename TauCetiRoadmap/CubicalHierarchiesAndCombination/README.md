@@ -898,7 +898,7 @@ Prove:
   since it is separable (0.9, AGM Theorem 3.28) and the group is virtually torsion-free (0.9).
 
 The first item is the case without peripheral subgroups of the relative form, Hruska–Wise 2009,
-Theorem 9.3.
+Theorem 9.3, which RelativelyHyperbolicGroupsAndDehnFilling §7.3 states.
 
 *Needs:* 0.1, 0.3, 0.4, 0.9, 4.1.
 
