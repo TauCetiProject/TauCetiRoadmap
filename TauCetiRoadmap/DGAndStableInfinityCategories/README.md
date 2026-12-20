@@ -447,7 +447,14 @@ of stable ones.
 2. Prove that `Sp` is a commutative algebra of `Pr^L_ω`, the forgetful functor
    `Mod_{Sp}(Pr^L_ω) → Pr^L_ω` is fully faithful with essential image `Pr^L_{st,ω}`, and
    `Pr^L_{st,ω}`, with the tensor product and unit `Sp`, is a symmetric monoidal subcategory of
-   the stable presentable ∞-categories (HA Proposition 4.8.2.18, p. 722). Prove also that
+   the stable presentable ∞-categories. HA Proposition 4.8.2.18, p. 722, states the analogue in
+   `Pr^L`: the colimit-preserving functor from spaces to `Sp` sending the point to the sphere
+   spectrum exhibits `Sp` as an idempotent object, and the essential image is the stable
+   presentable ∞-categories. That functor preserves compact objects, `Sp` is compactly generated,
+   and an equivalence of ∞-categories preserves compact objects, so `Sp` is an idempotent object
+   of the symmetric monoidal subcategory `Pr^L_ω` (item 1) as well, and HA Propositions 4.8.2.9
+   and 4.8.2.10, p. 719, applied in `Pr^L_ω`, give the claims there: the essential image consists
+   of the `C` for which `C → C ⊗ Sp` is an equivalence, that is, the stable ones. Prove also that
    `Pr^L_{st,ω}` is closed under small colimits in `Pr^L_ω`, so that its tensor product preserves
    small colimits separately in each variable: if `Cᵢ` is a diagram of stable objects,
    `Sp ⊗ colim Cᵢ ≃ colim (Sp ⊗ Cᵢ) ≃ colim Cᵢ` by item 1, so the colimit is stable.
@@ -1065,7 +1072,8 @@ Theorem 5.8 and Example 5.11), which needs a theory of enriched ∞-categories t
   1.3.1.19–1.3.1.20 (p. 86), Remark 1.3.4.16 (p. 116), Proposition 1.3.4.22 (p. 118), Proposition
   4.1.7.4 (p. 486), Example 4.1.7.6 (p. 487), Proposition 4.3.3.15, Theorem 4.3.3.17, Corollaries
   4.2.3.2 (p. 527), 4.2.3.5 (p. 528), 4.2.3.7 (p. 529), 4.2.4.8 (p. 531), Corollary 4.7.3.16 (p.
-  689), Proposition 4.8.1.15 (p. 712), Proposition 4.8.2.18 (p. 722), Lemma 5.3.2.9 (p. 900), Lemma
+  689), Proposition 4.8.1.15 (p. 712), Propositions 4.8.2.9 and 4.8.2.10 (p. 719), Proposition
+  4.8.2.18 (p. 722), Lemma 5.3.2.9 (p. 900), Lemma
   5.3.2.11 (pp. 901–902), Proposition 7.1.2.8 (p. 1209), Proposition 7.1.2.11 (p. 1212), Proposition
   7.1.4.3 (p. 1220).
 - S. Schwede, B. Shipley, *Algebras and modules in monoidal model categories*, Proc. London Math.
