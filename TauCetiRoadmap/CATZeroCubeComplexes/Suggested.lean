@@ -12,7 +12,7 @@ has a real body.
 The vocabulary of cube complexes belongs to PolyhedralAndCubicalComplexesDictionary and that of
 hyperbolic groups to CoarseGeometryOfGroupsDictionary and GromovHyperbolicGroups. The definitions
 this file needs from them are copied verbatim into the marked sections below and are owned there;
-this roadmap redefines none of them.
+README Layer 0 states them as this roadmap uses them, and this file changes none of them.
 
 Hyperplanes of a CAT(0) cube complex are read through the halfspaces of its vertex graph, which
 README 3.3 identifies with the halfspaces of its hyperplanes, and a convex subcomplex through its
@@ -65,7 +65,8 @@ namespace TauCetiRoadmap.CATZeroCubeComplexes
 
 The definitions in this section are copied verbatim from the `Suggested.lean` of
 PolyhedralAndCubicalComplexesDictionary, §§4.1, 5.2, 6.3, 7.1 and 7.2, and are owned there. The
-section references in their docstrings are to that roadmap's README. -/
+section references in their docstrings are to that roadmap's README; this roadmap's README states
+them in §§0.1–0.3. -/
 
 section PolyhedralAndCubicalComplexesDictionary
 
