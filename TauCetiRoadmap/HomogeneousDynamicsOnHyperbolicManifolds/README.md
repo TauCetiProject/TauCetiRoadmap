@@ -1073,11 +1073,16 @@ Layer 7 uses Layers 2, 4 and 6.
 
 ## Downstream consumers
 
-- The good-pants constructions of surface subgroups, outside this roadmap: the Kahn–Markovic
-  theorem consumes §6.2 (Theorem 4.2) and §7.2 (Lemma 4.4) for closed 3-manifolds; the Ehrenpreis
-  conjecture consumes §6.2 (surfaces), §7.3 and §7.4; the cusped surface subgroup and ubiquity
-  theorems consume §6.2 (cusped form), §§7.5–7.7. Cooper–Futer's ubiquity in cusped manifolds
-  consumes only the closed case.
+- **SurfaceSubgroupsOfHyperbolicThreeManifolds**, for the good-pants constructions of surface
+  subgroups: the isomorphism `PSL(2, ℂ) ≅ SO₀(3, 1)` and lattices with their frame bundles (§§1.4,
+  1.5), the spectral gap of finite-volume 3-manifolds (§4.4), exponential mixing (§§6.2, 6.3) and
+  the connection counts of Layer 7 (§§7.1–7.7). The Kahn–Markovic theorem consumes §6.2 (Theorem
+  4.2) and §7.2 (Lemma 4.4) for closed 3-manifolds; the Ehrenpreis conjecture consumes §6.2
+  (surfaces), §7.3 and §7.4; the cusped surface subgroup and ubiquity theorems consume §6.2 (cusped
+  form), §§7.5–7.7. Cooper–Futer's ubiquity in cusped manifolds consumes only the closed case.
+- **GeometricallyFiniteKleinianGroups** uses the counting of lattice points (§2.7), for the critical
+  exponent of lattices.
+- **GeometricConvergenceOfHyperbolicManifolds** uses the finite generation of lattices (§1.5).
 - GeometryOfNumbersAndQuadraticArithmetic and ProbabilisticAndMetricNumberTheory can take the
   effective equidistribution and counting of §§6.3–6.4 for `PSL(2, ℤ)`.
 - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §4.1 applies the Cowling–Haagerup–Howe
