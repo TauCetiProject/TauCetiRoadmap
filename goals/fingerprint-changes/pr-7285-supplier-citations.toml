@@ -1,0 +1,48 @@
+[[roadmap]]
+roadmap = "ColemanIntegration"
+kind = "editorial"
+fp_rule = 1
+sections = 87
+digest = "8de05870d506fc14db4569a316b56fd82286bc53f75fac8a312aeaa3f0143cb6"
+
+[[roadmap]]
+roadmap = "LocallyAnalyticDistributions"
+kind = "editorial"
+fp_rule = 1
+sections = 35
+digest = "b439014f8eab203a3a5d60874dfae93e6ec12bf76322dfd4eeb8692958fd7192"
+
+[[roadmap]]
+roadmap = "ModularSymbolsPadicLFunctions"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "3994f073f3b08e70c151f9e15a68754ce4e9f5ac6925753529ddd9d5a3bf66b4"
+
+[[roadmap]]
+roadmap = "OverconvergentAutomorphicForms"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "1c7553ccc3d81e39ef728774bab0746a3b256e3a93130900d5eca58697144384"
+
+[[roadmap]]
+roadmap = "PadicDifferentialEquationsAndRigidCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 10
+digest = "29e48fc1176a7843ac496386f20323ba93668cff0c8b81c38f0770e7c7f97a6e"
+
+[[roadmap]]
+roadmap = "PadicFamilies"
+kind = "editorial"
+fp_rule = 1
+sections = 31
+digest = "cff85754f04d672e55921ca49de5815472a9ca27e1825c877a6d8a8f0ab3ef1d"
+
+[[roadmap]]
+roadmap = "VectorBundlesAndIsocrystalsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "6cce9e1ed52591dfc3ad55ee3bb705e6e4295a1db93411f1f2831f5d483d9aaf"
