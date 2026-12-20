@@ -456,17 +456,12 @@ edge homomorphisms, a pre-graph of groups (GraphsOfSpaces §1.1) whose edge maps
 injective. Prove AGM, Lemma 8.1: for each vertex group `A` with its splitting
 `π₁(Γ, 𝒜) ≅ A`, the induced map `π₁(Γ, 𝒜̄) → Ā` to the induced filling of `A` is an isomorphism.
 
-Prove Hruska, *Relative hyperbolicity and relative quasiconvexity for countable groups*, Theorem
-10.5, in the case used here: if `(G, P)` is relatively hyperbolic with `G` finitely generated and
-`H` is a finitely generated fully relatively quasiconvex subgroup, then `H` is undistorted in `G`.
-Hruska's theorem bounds the distortion of `H` by the superadditive closure of the distortions of
-the infinite `H ∩ gP_ig⁻¹` in `gP_ig⁻¹`; full relative quasiconvexity makes these of finite index,
-so linear. Route: Hruska's proof, a geodesic of the Cayley graph of `G` between points of `H` being
-cut into transition pieces near `H` and deep pieces in peripheral cosets, each deep piece being
-replaced by a path in `H ∩ gP_ig⁻¹`. AGM, Lemma 8.3(2), uses it, and no supplier states it.
+AGM, Lemma 8.3(2), uses that a finitely generated fully relatively quasiconvex subgroup is
+undistorted: the fully relatively quasiconvex case of Hruska, Theorem 10.5
+(RelativelyHyperbolicGroupsAndDehnFilling §6.4).
 
 *Needs:* CubicalHierarchiesAndCombination §§4.2, 5.1, 5.2;
-RelativelyHyperbolicGroupsAndDehnFilling §§1.3, 6.2, 6.3; GraphsOfSpaces §1.1.
+RelativelyHyperbolicGroupsAndDehnFilling §§1.3, 6.2, 6.3, 6.4; GraphsOfSpaces §1.1.
 
 **Checks.**
 
@@ -1493,15 +1488,13 @@ Layer 3.
 
 - VirtualPropertiesOfThreeManifoldGroups assembles Agol's Theorems 9.1 and 9.2 and Corollary 9.4
   from 14.1 (closed hyperbolic 3-manifold groups are virtually compact special, linear over `ℤ`,
-  large and virtually RFRS, with quasiconvex subgroups separable), with the geometrization
-  reduction and the passage from closed manifolds to all finitely generated Kleinian groups. It
-  consumes 14.1 (quasiconvex subgroup separability, virtual compact specialness, linearity,
-  largeness and virtual RFRS of cocompact Kleinian groups, torsion allowed) for the virtual
-  specialness of cusped hyperbolic 3-manifold groups by the route of Groves and Manning
-  (*Quasiconvexity and Dehn filling*, Theorem A), for which it also consumes 4.1 (Hruska's
-  Theorem 10.5 for fully relatively quasiconvex subgroups). It combines the virtual RFRS conclusion
-  of 14.1 with VirtualFibering §§5.4 and 6.1 for the virtual fibering of closed hyperbolic
-  3-manifolds.
+  large and virtually RFRS, with quasiconvex subgroups separable), with the geometrization reduction
+  and the passage from closed manifolds to all finitely generated Kleinian groups. It consumes 14.1
+  (quasiconvex subgroup separability, virtual compact specialness, linearity, largeness and virtual
+  RFRS of cocompact Kleinian groups, torsion allowed) for the virtual specialness of cusped
+  hyperbolic 3-manifold groups by the route of Groves and Manning (*Quasiconvexity and Dehn
+  filling*, Theorem A). It combines the virtual RFRS conclusion of 14.1 with VirtualFibering §§5.4
+  and 6.1 for the virtual fibering of closed hyperbolic 3-manifolds.
 - Wise's theorems on one-relator groups with torsion and on small cancellation groups consume
   6.5 and 12.1 once their cubulations are built.
 
@@ -1514,15 +1507,13 @@ Theorem 1.1 with its Lemma 4.1, Theorem 5.2, boundary patterns, gluing equations
 Groves–Manning's Theorems A (direction (2) ⇒ (1)), D and F, Bergeron–Wise's Theorem 5.3, and the
 corollaries for cocompact Kleinian groups and hyperbolic Coxeter groups.
 
-Also owned here, because no supplier states them, though their subjects are a supplier's: Hruska's
-Theorem 10.5 for finitely generated fully relatively quasiconvex subgroups (4.1; the subject of
-RelativelyHyperbolicGroupsAndDehnFilling Layer 6); the height of a finite family of quasiconvex
-subgroups and the peripheral structure it induces (13.2, GM18, Proposition 3.29 and Lemma 6.4; the
-subjects of GromovHyperbolicGroups Layer 9 and RelativelyHyperbolicGroupsAndDehnFilling Layer 6);
-the family forms of Agol's Lemma A.30 and Theorems A.31 and A.40 (13.3; the subjects of
-RelativelyHyperbolicGroupsAndDehnFilling Layers 7 and 10); and the quasiconvexity of the centraliser
-of an element of finite order in a hyperbolic group (14.2; the subject of GromovHyperbolicGroups
-Layer 6).
+Also owned here, because no supplier states them, though their subjects are a supplier's: the height
+of a finite family of quasiconvex subgroups and the peripheral structure it induces (13.2, GM18,
+Proposition 3.29 and Lemma 6.4; the subjects of GromovHyperbolicGroups Layer 9 and
+RelativelyHyperbolicGroupsAndDehnFilling Layer 6); the family forms of Agol's Lemma A.30 and
+Theorems A.31 and A.40 (13.3; the subjects of RelativelyHyperbolicGroupsAndDehnFilling Layers 7 and
+10); and the quasiconvexity of the centraliser of an element of finite order in a hyperbolic group
+(14.2; the subject of GromovHyperbolicGroups Layer 6).
 
 Not owned here:
 
