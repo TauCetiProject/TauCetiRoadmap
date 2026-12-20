@@ -19,8 +19,9 @@ identifies `H` with the fundamental group of the quotient graph of groups. A `Hi
 (README 2.2) is a finite tree of splittings: a leaf, or a splitting of `H` with a hierarchy of
 each vertex group. Hierarchies of groups are faithful by construction.
 
-The vocabulary of other roadmaps is copied verbatim into the marked sections below, each with a
-docstring naming its owner, and is owned there:
+The vocabulary of other roadmaps is copied into the marked sections below, the bodies verbatim,
+each with a docstring naming its owner, and is owned there; README Layer 0 states what this roadmap
+uses of it:
 
 * `relators`, `RightAngledArtinGroup` and `of` from RightAngledArtinGroups;
 * cube complexes, nonpositive curvature and CAT(0) cube complexes from
@@ -36,11 +37,10 @@ docstring naming its owner, and is owned there:
 
 Malnormal subgroups are Tau Ceti's `TauCeti.IsTISubgroup`. Virtually compact special groups are
 stated through RightAngledArtinGroupsAndSpecialCubeComplexes's stand-in `IsVirtuallyConvexInRAAG`
-(equivalent by its §4.4). In a hyperbolic group quasiconvex subgroups are the undistorted ones
-(GromovHyperbolicGroups §8.1), so quasiconvexity is stated as `IsUndistorted`. A relatively
-hyperbolic structure `(G, P)` on a hyperbolic group is stated in its equivalent form
-(RelativelyHyperbolicGroupsAndDehnFilling §5.2): a finite almost malnormal family of quasiconvex
-subgroups.
+(equivalent by README 0.9). In a hyperbolic group quasiconvex subgroups are the undistorted ones
+(README 0.1), so quasiconvexity is stated as `IsUndistorted`. A relatively hyperbolic structure
+`(G, P)` on a hyperbolic group is stated in its equivalent form (README 0.5): a finite almost
+malnormal family of quasiconvex subgroups.
 
 Two headline theorems are not statable at the pins:
 
@@ -298,19 +298,29 @@ CoarseGeometryOfGroupsDictionary, as their docstrings say; `IsUndistorted` and
 section GromovHyperbolicGroups
 
 /-- CoarseGeometryOfGroupsDictionary §3.1 (copied): Gromov's inequality with constant `δ`, with
-Mathlib's Gromov product, base point first. The name follows mathlib4#43723. -/
+Mathlib's Gromov product, base point first. The name follows `Metric.IsHyperbolicWith`, the name
+proposed for Mathlib (absent at the pin). -/
 def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
 
+/-- GromovHyperbolicGroups Conventions and CoarseGeometryOfGroupsDictionary §1.4: the group `G`
+with the word metric `d_P(g, h) = |g⁻¹h|_P` of the generating family `P`, a type synonym of `G`
+carrying Mathlib's `Group.Generators.normedGroup`, so that no word metric is an instance on `G`
+itself. -/
+def WordMetric {G ι : Type*} [Group G] (_P : Group.Generators G ι) : Type _ := G
+
+/-- The word metric of `P` on its type synonym. -/
+instance {G ι : Type*} [Group G] (P : Group.Generators G ι) : NormedGroup (WordMetric P) :=
+  P.normedGroup
+
 /-- GromovHyperbolicGroups Conventions: the word metric hyperbolicity of a generating family, the
-body of `Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
+body proposed for Mathlib's `Group.Generators.IsHyperbolicWith`. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
-  letI := P.normedGroup
-  IsHyperbolicWith G δ
+  IsHyperbolicWith (WordMetric P) δ
 
-/-- GromovHyperbolicGroups Conventions: a hyperbolic group, the class `Group.IsHyperbolic` of
-mathlib4#44339 and the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
+/-- GromovHyperbolicGroups Conventions: a hyperbolic group, the class proposed for Mathlib as
+`Group.IsHyperbolic` and the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
 class IsHyperbolicGroup (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWithGenerators :
     ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), IsHyperbolicWithGenerators P δ
@@ -612,9 +622,8 @@ section Layer5
 variable {G : Type u} [Group G]
 
 /-- README 5.3 (AGM, Theorem 3.33): let `G` be hyperbolic and virtually compact special and `P` a
-finite family of subgroups with `(G, P)` relatively hyperbolic, in the form
-RelativelyHyperbolicGroupsAndDehnFilling §5.2 gives it for hyperbolic `G`: the members are
-quasiconvex and form an almost malnormal collection. If `G` has a quasiconvex fully `P`-elliptic
+finite family of subgroups with `(G, P)` relatively hyperbolic, in the form README 0.5 gives it
+for hyperbolic `G`: the members are quasiconvex and form an almost malnormal collection. If `G` has a quasiconvex fully `P`-elliptic
 hierarchy terminating in `P`, there is a normal subgroup of finite index `G₀` such that every
 normal finite-index `G' ≤ G₀` has a hierarchy, each of whose edge groups is the intersection with
 `G'` of a conjugate of an edge group of the given one (as the induced hierarchy's are), which is
