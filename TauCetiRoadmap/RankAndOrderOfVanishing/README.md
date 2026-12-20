@@ -595,10 +595,10 @@ manuscript's formal library. Prove:
   with an absolute constant beyond some `y₀`; on `[1, y₀]`, `abs(θ(y) − y) ≤ θ(y₀) + y₀` while
   `y^σ (1 + log y)² ≥ 1`, and `log² y ≤ (1 + log y)²`.
 - **(b)** `RiemannHypothesis` implies `P(1/2)`: RiemannHypothesisStatementsAndConsequences §9.9 under
-  the Riemann hypothesis.
-- **(c)** `P(1/2)` holds: GeneralizedRiemannHypothesisFromWindowBounds §6.4 states
-  `θ(y) − y = O(√y log² y)` with no hypothesis, and the bound on `[1, y₀]` and the comparison
-  `log² y ≤ (1 + log y)²` of the route of (a) give one constant on `[1, ∞)`.
+  the Riemann hypothesis, with the bound on `[1, y₀]` and the comparison `log² y ≤ (1 + log y)²` of
+  the route of (a) for one constant on `[1, ∞)`.
+- **(c)** `P(1/2)` holds: (b), with `RiemannHypothesis` as a theorem
+  (GeneralizedRiemannHypothesisFromWindowBounds §5.2).
 - **(d)** `P(σ)` implies `P(σ′)` for `σ ≤ σ′`, and `P(1)` holds by Chebyshev's bound
   `θ(y) ≤ (log 4) y` (`Chebyshev.theta_le_log4_mul_x`); the content of (a) is `σ < 1`.
 
@@ -622,7 +622,7 @@ Lean: `UniformPrimeCount` is `P(σ)`, and (a) is `uniformPrimeCount_of_zeroFreeR
   the left side is `abs(0 − 1) = 1`.
 
 *Needs:* RiemannHypothesisStatementsAndConsequences §§9.2 and 9.9; GeneralizedRiemannHypothesisFromWindowBounds
-§6.4; Mathlib `Chebyshev.theta`, `Chebyshev.theta_le_log4_mul_x`, `riemannZeta`, `RiemannHypothesis`;
+§5.2; Mathlib `Chebyshev.theta`, `Chebyshev.theta_le_log4_mul_x`, `riemannZeta`, `RiemannHypothesis`;
 Tau Ceti `TauCeti.ZeroFreeRightOf`.
 
 ### Examples
@@ -632,7 +632,7 @@ The values of `θ` at `1` and `2` (4.1).
 ### Dependencies
 
 4.1 needs RiemannHypothesisStatementsAndConsequences §§9.2 and 9.9 and, for (c),
-GeneralizedRiemannHypothesisFromWindowBounds §6.4.
+GeneralizedRiemannHypothesisFromWindowBounds §5.2.
 
 ## Layer 5: the radial bound and the two joint statements
 
@@ -919,9 +919,9 @@ Stated by other roadmaps or already in the library, and used above:
   Layer 6); the Hasse bound (EllipticCurves Layer 3); newforms, their Fricke signs and their
   coefficients at the primes of the level; the Fricke matrix; the short Weierstrass curve
   `y² = x³ + Ax + B` and its scalings: already in Tau Ceti.
-- Prime counts under a zero-free half-plane: RiemannHypothesisStatementsAndConsequences §9.9;
-  `θ(x) − x = O(√x log² x)` with no hypothesis, from `RiemannHypothesis`:
-  GeneralizedRiemannHypothesisFromWindowBounds §6.4.
+- Prime counts under a zero-free half-plane and under `RiemannHypothesis`:
+  RiemannHypothesisStatementsAndConsequences §9.9. `RiemannHypothesis` as a theorem:
+  GeneralizedRiemannHypothesisFromWindowBounds §5.2.
 - The theorem of Gross, Zagier and Kolyvagin in analytic rank at most one, named only in Checks:
   ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*.
 
@@ -1044,8 +1044,7 @@ equivalence of 5.2, is outside this roadmap. The manuscript's applications
 
 ### From TauCetiRoadmap.GeneralizedRiemannHypothesisFromWindowBounds
 
-- §6.4: `θ(x) − x = O(√x log² x)` with no hypothesis, from `RiemannHypothesis` (its §5.2); used in
-  4.1 (c) and through it in 6.3 (b).
+- §5.2: `RiemannHypothesis` as a theorem; used in 4.1 (c) and through it in 6.3 (b).
 
 ### From TauCetiRoadmap.ArithmeticStatisticsPartVI
 
