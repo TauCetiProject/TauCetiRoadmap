@@ -10,7 +10,7 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Basic
 public import TauCeti.NumberTheory.LFunctions.Zeros.Completion.GeneralizedRiemannHypothesis
 
 /-!
-# Tent sums of Frobenius traces and zeros of elliptic L-functions: target signatures
+# Zeros of elliptic L-functions: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti, with the few definitions they need.
@@ -41,7 +41,7 @@ noncomputable section
 open Complex MeasureTheory Set NumberField IsDedekindDomain
 open TauCeti TauCeti.LFunctions
 
-namespace TauCetiRoadmap.TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions
+namespace TauCetiRoadmap.ZerosOfEllipticLFunctions
 
 /-! ## Layer 1: Frobenius power sums and the logarithmic derivative -/
 
@@ -261,4 +261,4 @@ theorem exists_norm_neg_rampSum_sub_le_of_ellipticRiemannHypothesis (E : Weierst
             x)‖ ≤ C := by
   sorry
 
-end TauCetiRoadmap.TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions
+end TauCetiRoadmap.ZerosOfEllipticLFunctions

@@ -1,4 +1,4 @@
-# Roadmap: tent sums of Frobenius traces and zeros of elliptic L-functions
+# Roadmap: zeros of elliptic L-functions
 
 **Summary.** Let `E` be an elliptic curve over `ℚ` of conductor `N` and
 `Λ(E, s) = N^(s/2) (2π)^(−s) Γ(s) L(E, s)` its completed L-function, entire with
@@ -1096,14 +1096,14 @@ Stated by other roadmaps or already in the library, and used above:
   multiplication, ModularityAndLanglandsExtensions §4.13 decomposes `Sym^m` into induced Hecke characters, and the
   continuation of the quotient by `Λ_0^(e_m)` is assembled by no roadmap.
 
-Stated by RankAndOrderOfVanishingForRationalEllipticCurves, and not used above.
-RankAndOrderOfVanishingForRationalEllipticCurves §2.1 states the Euler product of `L(E, s)` over the
+Stated by RankAndOrderOfVanishing, and not used above.
+RankAndOrderOfVanishing §2.1 states the Euler product of `L(E, s)` over the
 rational primes with the `ℚ_p` polynomials, in the sense of Mathlib's `HasProd`.
-RankAndOrderOfVanishingForRationalEllipticCurves §2.2 states the L-functions of `E` (entire functions
+RankAndOrderOfVanishing §2.2 states the L-functions of `E` (entire functions
 with that Euler product), their characterisation as the entire extensions of `E.LSeries` from
 `Re s > 3/2`, their uniqueness and existence, and their identification with the continuations of
 EllipticCurvePeriodsAndModularParametrizations §3.3; the function `L` of a completion (2.1) is such an
-L-function. RankAndOrderOfVanishingForRationalEllipticCurves §5.2 proves, for its zero-free statement on
+L-function. RankAndOrderOfVanishing §5.2 proves, for its zero-free statement on
 L-functions and a given entire completed function, the equivalence that 2.2 proves for the elliptic
 Riemann hypothesis; 2.2 differs in being stated for the completions of 2.1, of every level and sign, with
 the zeros read as meromorphic orders of `Λ`.
@@ -1120,7 +1120,7 @@ proof of the tent hypothesis for `E` is a proof of the Riemann hypothesis for `L
 states both directions of that equivalence and proves neither side. The rank side of the same
 manuscript (its Theorems 11.4 and 12.3) belongs to the analytic rank and is not stated here; the
 modularity statement and the prime count of the accompanying formal library are stated by
-RankAndOrderOfVanishingForRationalEllipticCurves Layers 3 and 4.
+RankAndOrderOfVanishing Layers 3 and 4.
 
 ## Exact supplier contracts
 
