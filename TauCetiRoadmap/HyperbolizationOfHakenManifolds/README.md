@@ -38,7 +38,8 @@ induction over a hierarchy. The headlines are:
 - **The skinning theorems** (§§6.3, 8.3). The skinning map of an acylindrical manifold has bounded
   image (Thurston), and it is a uniform contraction of the Teichmüller metric (McMullen, *Iteration
   on Teichmüller space*, Theorem 1.2), with Thurston's fixed-point theorem as consequence.
-- **Thurston's compactness theorem** (§6.2). For `(M, P)` pared acylindrical, `AH(M, P)` is compact.
+- **Thurston's compactness theorem** (§6.2). For `(M, P)` pared acylindrical with `π₁M` not
+  virtually abelian, `AH(M, P)` is compact.
 - **The double limit theorem** (§7.1). Quasi-Fuchsian groups whose two conformal structures tend to
   a binding pair of laminations have an algebraically convergent subsequence.
 
@@ -516,8 +517,9 @@ complex dimension `3g − 3 + n`. Let `M(X)` be the space of Beltrami differenti
 `⟨μ, q⟩ = ∫_X μ q`; the *Teichmüller norm* `‖[μ]‖_T = sup {|⟨μ, q⟩| : ‖q‖ = 1}` is the
 infinitesimal form of the Teichmüller metric `d_T(X, Y) = ½ inf log K(f)` over quasiconformal maps
 in the marked class (TeichmullerGeometry §7.4 for quasiconformal maps), so `d_T` is the path metric
-of this Finsler norm, and the cotangent space at `X` is `Q(X)` with the `L¹` norm (Gardiner,
-*Teichmüller theory and quadratic differentials*). Prove Teichmüller's existence and uniqueness
+of this Finsler norm, and the cotangent space at `X` is `Q(X)` with the `L¹` norm (McMullen,
+*Iteration on Teichmüller space*, §2.1, p. 428; Gardiner, *Teichmüller theory and quadratic
+differentials*). Prove Teichmüller's existence and uniqueness
 theorem for finite-type surfaces, by the route of TeichmullerGeometry §7.5 (Hamilton–Krushkal and
 Reich–Strebel inequalities for integrable `q`), and deduce: `d_T` is a complete metric inducing the
 topology of §1.1, `Mod(S)` acts by isometries, Teichmüller geodesics exist and are unique, and
@@ -734,7 +736,10 @@ real trees is compact in the projective space `P([0, ∞)^G)`.
 **Checks.**
 - *Lines.* `ℤ` acting on `ℝ` by translation by `1` has `ℓ(n) = |n|`; this action is abelian, and
   `ℤ` acting on the real tree obtained by attaching a ray at every integer has the same length
-  function with a larger tree: minimality and irreducibility are both needed for uniqueness.
+  function with a larger tree: minimality is needed for uniqueness.
+- *Irreducibility is needed.* `BS(1, 2) = ⟨a, t | tat⁻¹ = a²⟩` acts minimally on its Bass–Serre
+  tree, fixing an end, with length function `|φ|` for `φ(t) = 1, φ(a) = 0`; that is also the length
+  function of its action on `ℝ` through `φ`, and the two trees are not isometric.
 - *The zero function.* A trivial action has `ℓ_T = 0`, which has no projective class; the
   compactness statement is about nontrivial actions.
 - *Simplicial trees.* For a Bass–Serre tree with unit edge lengths, `ℓ_T(g)` is the combinatorial
@@ -747,8 +752,11 @@ real trees is compact in the projective space `P([0, ∞)^G)`.
 
 An action on a real tree is *stable* when every nondegenerate arc contains a nondegenerate subarc
 all of whose nondegenerate subarcs have the same stabilizer. Prove that an action whose arc
-stabilizers satisfy the ascending chain condition is stable, so a small action whose arc stabilizers
-are finitely generated abelian is stable. Prove the **Bestvina–Feighn splitting theorem**
+stabilizers satisfy the ascending chain condition is stable, so an action with abelian arc
+stabilizers of a group all of whose abelian subgroups are finitely generated is stable (the union
+of an ascending chain of arc stabilizers is abelian, hence finitely generated and equal to one of
+them).
+Prove the **Bestvina–Feighn splitting theorem**
 (Bestvina–Feighn, *Stable actions of groups on real trees*, Invent. Math. 121 (1995), Theorem 9.5;
 Rips): if a finitely presented group `G` has a nontrivial stable action on a real tree `T`, then
 either `G`
@@ -863,8 +871,9 @@ simple closed curves determine `μ`).
 ### 4.2 Skora's theorem
 
 Prove **Skora's theorem** (Skora, *Splittings of surfaces*, J. Amer. Math. Soc. 9 (1996)): for a
-finite-type surface `S`, every minimal small action of `π₁S` on a real tree in which every
-peripheral element is elliptic is equivariantly isometric to `T_μ` for a unique `μ ∈ ML(S) ∖ 0`.
+finite-type surface `S`, every nontrivial minimal small action of `π₁S` on a real tree in which
+every peripheral element is elliptic is equivariantly isometric to `T_μ` for a unique
+`μ ∈ ML(S) ∖ 0`.
 Route: Skora's proof of his Theorem 3.2. The Morgan–Otal resolution (his Theorem 2.3) gives an
 action of `π₁S` on the dual tree `R` of a measured compact geodesic lamination and an equivariant
 morphism `R → T` that does not fold at edge points, built from a transverse equivariant map
@@ -1010,14 +1019,23 @@ subgroup. Prove the **combination theorem along quasi-Fuchsian subgroups** (Mask
 Groups*, Springer (1988), Theorems VII.C.2 and VII.E.5; Morgan's account): let `Γ₁, Γ₂` be
 geometrically finite Kleinian groups with `H = Γ₁ ∩ Γ₂` quasi-Fuchsian with limit set the
 quasicircle `C`, bounding discs `B₁, B₂` such that `B₂` is precisely invariant under `H` in `Γ₁` and
-`B₁` is precisely invariant under `H` in `Γ₂`; suppose that every maximal parabolic subgroup of `Γ₁`
-or of `Γ₂` that meets `H` nontrivially is contained in `H`. Then `Γ = ⟨Γ₁, Γ₂⟩` is a geometrically
-finite Kleinian group, `Γ₁ *_H Γ₂ → Γ` is an isomorphism, and the Kleinian manifold of `Γ` is
-obtained from those of `Γ₁` and `Γ₂` by gluing the boundary component `B₂/H` of the first to the
-boundary component `B₁/H` of the second, both homeomorphic to the surface of `H`, by the
-homeomorphism that `H` determines. Prove the HNN form (second combination theorem) for `Γ₁` with two
-quasi-Fuchsian subgroups `H, H'` conjugate by a loxodromic `f` with `f(B) = Ĉ ∖ B̄'` for precisely
-invariant discs `B, B'`. Route: ping-pong on the closed discs and their translates (for trivial `H`
+`B₁` is precisely invariant under `H` in `Γ₂`, and the pair is *proper*: some point of `B₁` lies in
+no `Γ₁`-translate of `B₂`, or some point of `B₂` lies in no `Γ₂`-translate of `B₁`; suppose that
+every maximal parabolic subgroup of `Γ₁` or of `Γ₂` that meets `H` nontrivially is contained in
+`H`. Then `Γ = ⟨Γ₁, Γ₂⟩` is a geometrically finite Kleinian group, `Γ₁ *_H Γ₂ → Γ` is an
+isomorphism, and the Kleinian manifold of `Γ` is obtained from those of `Γ₁` and `Γ₂` by gluing the
+boundary component `B₂/H` of the first to the boundary component `B₁/H` of the second, both
+homeomorphic to the surface of `H`, by the homeomorphism that `H` determines. Prove the HNN form
+(second combination theorem) for `Γ₁` with two quasi-Fuchsian subgroups `H, H'` with limit sets
+`C, C'`, conjugate by a loxodromic `f` with `f(B) = Ĉ ∖ B̄'` for discs `B, B'` bounded by `C, C'`
+and precisely invariant under `H, H'` in `Γ₁`, where `C'` is not a `Γ₁`-translate of `C`. Prove that
+the pair is proper when `H` has infinite index in `Γ₁` or in `Γ₂`, and that in the HNN form `C'` is
+not a `Γ₁`-translate of `C` when `H` has infinite index in `Γ₁` and `B'` is not a `Γ₁`-translate of
+`B`: the limit set of such a group is not `C`, since otherwise `Ω(H)/H`, of finite area (§0.2),
+would cover the quotient of its domain of discontinuity with degree the index; a limit point off
+`C` lies in no translate of a precisely invariant disc, which lies in the domain of discontinuity;
+and `γC' = C` would make `γB'` the component `Ĉ ∖ B̄` of `Ω(Γ₁)`, so that `Λ(Γ₁) = C`. Route:
+ping-pong on the closed discs and their translates (for trivial `H`
 Tau Ceti's `FreeGroup.injective_lift_of_ping_pong_pair`), with a neighbourhood in `ℍ³` of a point of
 the convex hull of `C` as the set that reduced words move off itself; geometric finiteness by §0.1
 (every limit point conical or bounded parabolic): limit points are translates of limit points of the
@@ -1025,15 +1043,26 @@ factors or nested intersections of translates of `B̄₁, B̄₂`, which are con
 forms for extended Kleinian groups whose reflections preserve `C` or have mirrors orthogonal to it.
 
 **Checks.**
-- *Doubles of Fuchsian groups.* For a Fuchsian group `H = Γ₁ = Γ₂` of the first kind the
-  hypotheses fail (`Γ₁ ∩ Γ₂ = Γ₁`); for `Γ₁` uniformizing a manifold with a totally geodesic boundary
-  component and `Γ₂` its reflection, the theorem returns the group of the double.
+- *Doubles of Fuchsian groups.* For a quasi-Fuchsian `H = Γ₁ = Γ₂` with surface `S` the hypotheses
+  hold and the theorem is trivial: `Γ = H`, and `S × [0, 1]` glued to `S × [0, 1]` along an end is
+  `S × [0, 1]`; for `Γ₁` uniformizing a manifold with a totally geodesic boundary component and
+  `Γ₂` its reflection, the theorem returns the group of the double.
+- *Properness is needed.* Let `W ⊂ PGL(2, ℝ) ⊂ PSL(2, ℂ)` be generated by the reflections in the
+  sides of a compact right-angled hyperbolic pentagon, acting on `Ĉ` by Möbius maps, so that its
+  elements of negative determinant exchange the upper and lower half-planes `B₁, B₂`; let `H` be a
+  torsion-free normal subgroup of `W` of finite index inside `PSL(2, ℝ)`, `r₁, r₂` the reflections
+  in two adjacent sides, and `Γᵢ = H ∪ rᵢH`. Every hypothesis but properness holds (the
+  `Γ₁`-translates of `B₂` are `B₂` and `B₁`), and `⟨Γ₁, Γ₂⟩` contains `H` with index `4`, the
+  product `r₁r₂` having order two, while `(Γ₁ *_H Γ₂)/H ≅ ℤ/2 * ℤ/2` is infinite. In the HNN
+  form, `Γ₁ = H` with `B, B'` the two components of `Ω(H)` and `f ∈ H` loxodromic satisfies every
+  hypothesis but the last, and the stable letter times `f⁻¹` is a nontrivial element of the HNN
+  extension mapped to `1`.
 - *The precisely invariant discs are the skinning data.* For `M₁, M₂` with boundary components
   `S, S̄`, the component of `Ω(H)` precisely invariant in `Γ₁` is the one covering `S` in the
   conformal boundary of `M₁`; the hypothesis says that the other component of `Ω(H)` is the one
   covering `S̄` in the conformal boundary of `M₂`.
 
-*Needs:* §§0.1, 5.1, 5.3; Tau Ceti `FreeGroup.injective_lift_of_ping_pong_pair`.
+*Needs:* §§0.1, 0.2, 5.1, 5.3; Tau Ceti `FreeGroup.injective_lift_of_ping_pong_pair`.
 
 ### 5.5 The skinning map
 
@@ -1117,9 +1146,10 @@ through measured laminations in `M`.
 
 Prove **Thurston's compactness theorem** (Thurston, *Hyperbolic structures on 3-manifolds I*, Ann. of
 Math. 124 (1986), Theorems 1.2 and 7.1 in the eprint math/9801019 numbering): if `(M, P)` is pared
-acylindrical, then `AH(M, P)` is compact. Route: a sequence without convergent subsequence gives,
-by §3.4, a nontrivial small action of `π₁M` on a real tree with the `π₁ P_j` elliptic (they are
-parabolic for every `n`), contradicting §6.1. Thurston's original proof by pleated surfaces and
+acylindrical and `π₁M` is not virtually abelian, then `AH(M, P)` is compact. Route: a sequence
+without convergent subsequence gives, by §3.4, a nontrivial small action of `π₁M` on a real tree
+with the `π₁ P_j` elliptic (they are parabolic for every `n`), contradicting §6.1. Thurston's
+original proof by pleated surfaces and
 double incompressibility is recorded as the second route (§0.5).
 
 **Checks.**
@@ -1481,7 +1511,11 @@ component of `Ω(ρ(π₁S))` precisely invariant in one factor is the complemen
 invariant in the other; the first combination theorem along `ρ(π₁S)` (§5.4) glues components of `M`
 along `S` and `τ(S)` when these lie in different components of the partially glued manifold, and the
 second (HNN) form glues otherwise. Every maximal parabolic subgroup meeting `ρ(π₁S)` lies in it,
-because `P` meets `S` only along `∂S` (§5.4's hypothesis). The Kleinian manifold of the result is
+because `P` meets `S` only along `∂S` (§5.4's hypothesis). The properness conditions of §5.4 hold
+because `ρ(π₁S)` has infinite index in the group of the piece containing `S`, whose component of
+`M` is not an interval bundle once the interval bundles are eliminated as below (Hempel,
+*3-Manifolds*, Theorem 10.5), and the two discs of the HNN form cover different boundary
+components. The Kleinian manifold of the result is
 `M/τ` minus the image of `P` (§5.4), with empty conformal boundary, so the group has finite covolume
 (§0.1). An interval bundle component glued to a different
 component is eliminated by composing the gluing maps across it, and a twisted one is first replaced
@@ -2395,7 +2429,7 @@ It does not own:
 - V. Guirardel, *Actions of finitely generated groups on R-trees*, Ann. Inst. Fourier 58 (2008).
 - A. Hatcher, *Notes on Basic 3-Manifold Topology*, notes on the author's page (2007), whose page
   numbers are used here.
-- J. Hempel, *3-Manifolds*, Ann. of Math. Stud. 86 (1976), Chapter 13.
+- J. Hempel, *3-Manifolds*, Ann. of Math. Stud. 86 (1976), Theorem 10.5 and Chapter 13.
 - W. Jaco and P. B. Shalen, *Seifert fibered spaces in 3-manifolds*, Mem. Amer. Math. Soc. 220
   (1979).
 - W. Jaco and J. H. Rubinstein, *PL minimal surfaces in 3-manifolds*, J. Differential Geom. 27
