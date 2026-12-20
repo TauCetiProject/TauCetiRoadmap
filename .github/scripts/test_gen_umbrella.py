@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import types
 import unittest
@@ -4034,6 +4035,20 @@ Gamma §2.1.
             assert route_items == kept, (title, route_items)
             if title == "C#":                  # an item's title keeps its final `#` as well
                 assert items["FamRoute.2.2"]["desc"] == "§2.2 Over F#", items["FamRoute.2.2"]
+
+    def test_the_heading_pattern_reads_a_long_run_of_spaces_in_time(self) -> None:
+        # the text of a heading without the white space after it and a closing run of `#` after a space or a
+        # tab; a run of 5,000 spaces inside the text takes milliseconds (a minute, when the white space after
+        # the text could be taken in part, the closing run of `#` tried after each part)
+        generator = load_generator()
+        for line, text in (("## Layer 1: C#", "Layer 1: C#"), ("## Layer 1: C ##  ", "Layer 1: C"),
+                           ("### 1.1 A\t#", "1.1 A"), ("### 1.1 A\xa0#", "1.1 A\xa0#"), ("### 1.1 A \t \r", "1.1 A"),
+                           ("### 1.1 A  #  B", "1.1 A  #  B"), ("# #", ""), ("#  x", "x")):
+            assert generator.HEADING.match(line).group(2) == text, (line, generator.HEADING.match(line).groups())
+        line = "### 1.1 a" + " " * 5000 + "b"
+        start = time.monotonic()
+        assert generator.HEADING.match(line).group(2) == line[4:]
+        assert time.monotonic() - start < 2, time.monotonic() - start
 
     def test_the_sync_checks_what_it_wrote_before_it_stages_it(self) -> None:
         # the check runs on the files `--fix` wrote, outside any condition and before they are

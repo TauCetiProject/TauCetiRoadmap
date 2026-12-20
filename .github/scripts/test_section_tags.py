@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 sys.dont_write_bytecode = True
@@ -502,8 +503,9 @@ A paragraph
         # the closing ** in the text of a link, its destination, an image's description or a bare web
         # address; an anchor that an HTML declaration left open would take in; one after which the run
         # before it could open emphasis, so that the label's delimiters pair otherwise (as after `~`, which
-        # GitHub passes over when it reads the characters around a run); and labels that are fine: the
-        # closing ** after a symbol (GitHub counts no symbol as punctuation), after a web address
+        # GitHub passes over when it reads the characters around a run); the closing ** after a symbol, which
+        # the bundled cmark-gfm counts as no punctuation and CommonMark 0.31 counts as punctuation, so that
+        # the anchor may make the run close (`CLASSES`); a label after a bare web address (`WEB`)
         text = """## Layer 1: Examples
 
 **1.1 [a**b](u) c**
@@ -525,12 +527,13 @@ A paragraph
 **1.9 See www.x.org/** text
 """
         tagged, skipped = outcome(text)
-        assert tagged == [1, 17, 19] and sorted(skipped) == [3, 5, 7, 9, 11, 13, 15], (tagged, skipped)
+        assert tagged == [1] and sorted(skipped) == [3, 5, 7, 9, 11, 13, 15, 17, 19], (tagged, skipped)
         assert skipped[3] == "the closing ** of the label lies inside the text of a link", skipped
         assert skipped[5] == "the closing ** of the label lies inside a link's destination", skipped
         assert skipped[7] == "the closing ** of the label lies inside an image's description", skipped
         assert skipped[9] == "the closing ** of the label lies inside a web address", skipped
         assert skipped[11] == st.ALONE and skipped[13] == skipped[15] == st.PAIRING, skipped
+        assert skipped[17] == st.CLASSES and skipped[19] == st.WEB, skipped
 
     def test_read_inline(self) -> None:
         # how GitHub reads inline text: escapes outside code spans only, code spans closed by a run of the
@@ -548,6 +551,456 @@ A paragraph
         # `**` pairs as cmark-gfm pairs it: here the single star takes one character of the closing run
         assert st.read_inline("**1.3 *.**")[1] == [(6, 8, 1), (0, 8, 1)]
         assert st.read_inline('**1.3 *.**<a id="2bbbbb"></a>')[1] == [(0, 8, 2)]
+
+    def test_a_label_whose_closing_stars_lie_in_a_reference_or_a_nested_destination(self) -> None:
+        # the closing ** that the label's pattern finds lies in the description of a reference image whose
+        # label is defined, or of an inline image whose destination nests parentheses: skipped (GitHub would
+        # put the anchor into the image's `alt` attribute)
+        image = "the closing ** of the label lies inside an image's description"
+        for text in ("## Layer 1: Test\n\n**1.1 ![a**b][fig] Title.**\n\n[fig]: picture.png\n",
+                     "## Layer 1: Test\n\n**1.1 ![a**b](image(foo(bar)).png) Title.**\n"):
+            assert outcome(text) == ([1], {3: image}), (text, outcome(text))
+        # the neighbours, each outcome as cmark-gfm renders it: a full, collapsed or shortcut reference whose
+        # label is defined (ASCII case folded), a title or an unbalanced destination of an inline link, `![^`
+        # (no image: a link), a link around a link that a later `[` lets open; a reference whose label is not
+        # defined is text, and a link before the closing ** changes nothing; a reference whose text matches its
+        # definition only when `ß` is folded may resolve on GitHub or not (`References.resolves`)
+        text = """## Layer 1: Examples
+
+**1.1 [a**b][r] c**
+
+**1.2 [a**b][] c**
+
+**1.3 [a**b] c**
+
+**1.4 [a**b][nope] c**
+
+**1.5 [t](u "a**b") c**
+
+**1.6 [t](u((a) "x**y") z**
+
+**1.7 ![^a**b](u) c**
+
+**1.8 [[l](m)a**b[x]](u) c**
+
+**1.9 [STRASSE**] c**
+
+**1.10 [l](m) text.**
+
+[r]: /r
+[A**B]: /ab
+[straße**]: /s
+"""
+        link, destination = (f"the closing ** of the label lies inside {what}" for what in
+                             ("the text of a link", "a link's destination"))
+        tagged, skipped = outcome(text)
+        assert tagged == [1, 9, 21] and skipped == {3: link, 5: link, 7: link, 11: destination, 13: destination,
+                                                     15: link, 17: link, 19: st.UNSURE}, (tagged, skipped)
+        # a label of 990 bytes and more: with the anchor it would be over 1000, which would make `[a]` a link
+        long = "## Layer 1: Examples\n\n**1.9 [a][" + "b" * 990 + "**c] d**\n\n[a]: /u\n"
+        assert outcome(long) == ([1], {3: st.LINKED}), outcome(long)
+        assert outcome(long.replace("b" * 990, "b" * 970)) == ([1, 3], {})
+
+    def test_a_line_of_a_link_reference_definition_is_not_tagged(self) -> None:
+        # a label inside a definition's title, of each quote form, at the margin, in a quote, in a list item:
+        # GitHub shows none of it, and an anchor there would break the title or go into it
+        text = """## Layer 1: Examples
+
+[ref]: /url "A title
+    - **1.1 Example.**
+"
+
+[link][ref]
+
+[single]: /url 'A title
+    **1.2 In a title.**
+'
+
+> [quoted]: /url (A title
+>     - **1.3 Quoted.**
+> )
+
+- [item]: /url
+  "A title
+      **1.4 In an item.**"
+
+**1.5 Uses [single], [quoted] and [item].**
+"""
+        reason = ("the line is in a link reference definition, which GitHub does not show: the anchor would go into "
+                  "it, or break it")
+        assert outcome(text) == ([1, 21], {4: reason, 10: reason, 19: reason}), outcome(text)
+        blocks = st.read_blocks(text.split("\n"))
+        assert sorted(blocks.definitions) == [3, 4, 5, 9, 10, 11, 13, 14, 15, 17, 18, 19], blocks.definitions
+        assert blocks.labels == {"ref", "single", "quoted", "item"} and 21 in blocks.text, blocks
+
+    def test_a_definition_whose_destination_nests_parentheses(self) -> None:
+        # a definition alone in a list item is no block, whatever parentheses its destination nests (balanced,
+        # or not: cmark-gfm needs no `(` closed), so the item ends at the first blank line, and the line after
+        # the second is indented code; `/url` and `/u(a)` are the controls
+        text = "".join(f"## Layer {k}: Examples\n\n- [r]: {d}\n\n\n    - **{k}.1 Target.**\n\n" for k, d in
+                       enumerate(["/u(a(b))", "/url", "/u(a)", "/u((a)", "<u(>", '/u(a(b)) "t"'], 1))
+        code = "the line is in an indented code block, which would show the anchor as text"
+        assert outcome(text) == ([1, 8, 15, 22, 29, 36], {n: code for n in (6, 13, 20, 27, 34, 41)}), outcome(text)
+        assert sorted(st.read_blocks(text.split("\n")).definitions) == [3, 10, 17, 24, 31, 38]
+        review = "## Layer 1: Examples\n\n- [r]: /u(a(b))\n\n\n    - **1.1 Target.**\n"
+        assert outcome(review) == ([1], {6: code}) and st.code_lines(review.split("\n")) == {6}
+
+    def test_a_label_whose_anchor_would_break_the_definition_before_it(self) -> None:
+        # a definition's title that no unescaped quote closes is closed by its last escaped one, and reads on
+        # over the rest of its paragraph: the quotes of an anchor later in that paragraph would close it there
+        # and break the definition; a title closed by an unescaped quote is the control
+        text = '## Layer 1: Examples\n\n[x]: /u "A title closed by its escaped quote\\"\n    - **1.1 Target.**\n\n[x]\n'
+        assert outcome(text) == ([1], {4: st.DEFINES}), outcome(text)
+        assert st.read_blocks(text.split("\n")).opening == {4: ((3, 0),)}
+        control = text.replace("closed by its escaped quote\\", "closed by its quote")
+        assert outcome(control) == ([1, 4], {}), outcome(control)
+
+    def test_link_reference_definitions_are_read_as_github_reads_them(self) -> None:
+        # the lines of definitions (d), and the block of each other line, as cmark-gfm reads them: a definition
+        # ends its line; a title that the line does not end is left out, and the line is text; a definition
+        # opens the text of a paragraph only; one before a table's header row is text; at a setext underline the
+        # definitions are read, and the underline goes on in the paragraph when nothing else is left
+        cases = [
+            ("[a]: /u\n[b]:\n/v\n'title'\ntext\n", "ddddp.", {"a", "b"}),
+            ('[a]: /u "t" x\n', "p.", set()),
+            ('[a]: /u\n"t" x\n', "dp.", {"a"}),
+            ("text\n[a]: /u\n", "pp.", set()),
+            ("[a]: /u\n| x |\n|---|\n", "ptt.", set()),
+            ("[a]: /u\n===\n", "dp.", {"a"}),
+            ("[a]: /u\nHeading\n===\n", "dpp.", {"a"}),
+            ("[a\n b]: <u v> (t\n)\n", "ddd.", {"a b"}),
+            ("[ ]: /u\n", "p.", set()),
+            ("> [a]: /u\n>\n    **1.1 Code.**\n", "d.c.", {"a"}),
+            ("[STRASSE]: /u\n[\u212a]: /k\n", "dd.", {"strasse", "k"}),
+            ("[a]: <u\\>v> (x\ny\nz\\)\n", "ddd.", {"a"}),
+            ("[a]: /u 'x\\'\n", "d.", {"a"}),
+        ]
+        letter = {"code": "c", "fence": "f", "html": "h", "para": "p", "heading": "p", "table": "t", "break": "b"}
+        for text, expected, labels in cases:
+            lines = text.split("\n")
+            blocks = st.read_blocks(lines)
+            got = "".join("d" if n in blocks.definitions else letter.get(blocks.kind.get(n), ".") if line.strip()
+                          else "." for n, line in enumerate(lines, 1))
+            assert (got, blocks.labels) == (expected, labels), (text, got, blocks.labels)
+
+    def test_read_inline_links(self) -> None:
+        # links and images as cmark-gfm reads them: a destination nests parentheses at most 32 deep, need not
+        # close them, and ends at white space; a title ends at the first closing quote no backslash precedes; a
+        # reference resolves against the definitions' labels, a full one without falling back to its text, a
+        # collapsed or shortcut one only when no `[` opened inside its text; after a link no `[` opens one
+        # until another `[` is read; `![^` opens no image
+        assert st.link_destination("u(a(b)) x", 0) == 7 and st.link_destination("u((a) x", 0) == 5
+        assert st.link_destination("(" * 32 + "a" + ")" * 32 + ")", 0) == 65
+        assert st.link_destination("(" * 33 + "a" + ")" * 33 + ")", 0) is None
+        assert st.link_destination("<a b>)", 0) == 5 and st.link_destination("<a<b>)", 0) is None
+        assert st.link_destination("u", 0) is None and st.link_destination(")", 0) == 0
+        assert st.link_title('"a\\\\" b") x', 0) == 8 and st.link_title("(a(b)) x", 0) == 0
+        assert st.link_title("'t' x", 0) == 3 and st.link_title('"t', 0) == 0
+        # with no closing character that no backslash precedes, the last one closes the title; in `(…)`, an
+        # opening parenthesis bounds the text it may take
+        assert st.link_title('"a\\" b', 0) == 4 and st.link_title("(a\\)b(c))", 0) == 4
+        assert st.link_label("[a\\]b] x", 0) == ("a\\]b", 6) and st.link_label("[a[b]", 0) is None
+        assert st.link_label("[" + "é" * 500 + "]", 0) is not None and st.link_label("[" + "é" * 501 + "]", 0) is None
+        assert st.normal_label("  Straße \t\n X ") == "strasse x"
+        assert st.link_definitions("[a]: /u\n[b]: /v 't'\ntext\n") == (20, ["a", "b"])
+        assert st.link_definitions("[a]: /u 't' x\n") == (0, [])
+
+        def links(text: str, refs: set[str] = frozenset()) -> list[tuple[str, str]]:
+            return [(text[a:b], w.split()[-1]) for a, b, w in st.read_inline(text, frozenset(refs))[0]]
+        assert links("[t](u(a(b)) 'x') ![i](<a b>)") == [("[t]", "link"), ("(u(a(b)) 'x')", "destination"),
+                                                        ("![i](<a b>)", "description")]
+        assert links("[t][r] [t][] [r] [r][] [x][]", {"r"}) == [("[t]", "link"), ("[r]", "label"), ("[r]", "link"),
+                                                                ("[r]", "link"), ("[]", "label")]
+        assert links("[t][nope] [r]", {"r", "t"}) == [("[r]", "link")]
+        assert links("[a [x] b] [[l](m)](u) [[l](m)[x]](u)", {"a [x] b"}) == [
+            ("[l]", "link"), ("(m)", "destination"), ("[l]", "link"), ("(m)", "destination"),
+            ("[[l](m)[x]]", "link"), ("(u)", "destination")]
+        assert links("![^a](u) ![a [b](c) d](e)") == [("[^a]", "link"), ("(u)", "destination"), ("[b]", "link"),
+                                                      ("(c)", "destination"), ("![a [b](c) d](e)", "description")]
+
+    def test_a_reference_that_github_may_resolve_otherwise_is_not_tagged(self) -> None:
+        # a reference inside an inline link: the inline link holds only if the reference does not resolve, so
+        # the tool takes a reference to resolve, or not, only where that is sure whatever the Unicode tables of
+        # GitHub's build. A text that matches its definition only when letters outside ASCII are folded (a
+        # Georgian capital, which cmark-gfm's tables do not fold, against its small letter) may resolve or not:
+        # skipped, the closing ** in the inline link's title (either quotes), destination or text; a text that
+        # matches when ASCII letters alone are folded is the control
+        head = "## Layer 1: Examples\n\n"
+        text = (head + '**1.1 [a [Ა] b](u "x**y") c**\n\n**1.2 [a [Ა] b](u**v) c**\n\n'
+                "**1.3 [a [Ა] b**](u) c**\n\n**1.4 [a [Ა] b](u 'x**y') c**\n\n"
+                '**1.5 [a [R] b](u "x**y") c**\n\n[ა]: /p\n[r]: /q\n')
+        assert outcome(text) == ([1, 11], {3: st.UNSURE, 5: st.UNSURE, 7: st.UNSURE, 9: st.UNSURE}), outcome(text)
+        # a collapsed or shortcut reference whose text is over 1000 bytes, which cmark-gfm does not look up: the
+        # inline link around it holds, and the closing ** lies in its title or destination; with 990 spaces the
+        # reference resolves, and the inline link around it is none
+        gap = " " * 1001
+        text = (head + f'**1.1 [a [r{gap}s] b](u "x**y") c**\n\n**1.2 [a [r{gap}s][] b](u "x**y") c**\n\n'
+                f"**1.3 [a [r{gap}s] b](u**v) c**\n\n**1.4 [a [r{gap}s] b](u 'x**y') c**\n\n"
+                f'**1.5 [a [r{" " * 990}s] b](u "x**y") c**\n\n[r s]: /p\n')
+        destination = "the closing ** of the label lies inside a link's destination"
+        assert outcome(text) == ([1, 11], {n: destination for n in (3, 5, 7, 9)}), outcome(text)
+        # cmark-gfm resolves no reference once those it resolved expand to more than 100,000 bytes: 60 uses of a
+        # definition of 2,000 bytes may exhaust that before the references inside the inline links; 40 cannot
+        text = (head + "[r] " * 60 + '\n\n**1.1 [a [r] b](u "x**y") c**\n\n**1.2 [a [r] b](u**v) c**\n\n[r]: /'
+                + "u" * 2000 + "\n")
+        assert outcome(text) == ([1], {5: st.UNSURE, 7: st.UNSURE}), outcome(text)
+        assert outcome(text.replace("[r] " * 60, "[r] " * 40)) == ([1, 5, 7], {})
+
+    def test_references_are_resolved_only_where_that_is_sure(self) -> None:
+        # yes when the labels match with ASCII letters folded; no when they differ with every letter folded
+        # (Unicode never changes the folding of a character once it has one), when the text is over 1000 bytes
+        # or only white space; else either: letters outside ASCII folded, a character this Python does not know
+        # (a noncharacter stands for one), the README's references possibly past what cmark-gfm expands
+        refs = st.References(frozenset({"r s", "ა", "strasse"}), frozenset({"r s", "ა", "strasse"}))
+        assert [refs.resolves(k) for k in ("R  S", "ა", "Ა", "STRASSE", "Straße", "K", "t", " ",
+                                           "r" + " " * 999 + "s", "r" + " " * 997 + "s")] == [
+            True, True, None, True, None, False, False, False, False, True]
+        assert refs.resolves("t﷐") is None and refs._replace(wild=True).resolves("t") is None
+        assert refs._replace(full=True).resolves("r s") is None and refs._replace(full=True).resolves("t") is False
+        assert st.References(frozenset(), frozenset()).resolves("﷐") is False
+        # the uses that may expand past 100,000 bytes, or the size of a larger document: each `[` of the README
+        # counts the bytes of its longest definition and their `&`s, whatever the brackets hold (here a text
+        # over the lines of a block quote, which matches, and one that matches nothing)
+        definition = [("r", "[r]: /" + "u" * 2000 + "\n")]
+        for uses, full in ((40, False), (49, False), (50, True)):
+            assert st.references(["[r] " * uses], definition).full is full, uses
+        assert not st.references(["[r] " * 60, "x" * 150000], definition).full
+        assert st.references(["[r] " * 80, "x" * 150000], definition).full
+        quoted = [("a b", "[a b]: /" + "u" * 1000 + "\n")]
+        assert st.references(("> [a\n> b] " * 100).split("\n"), quoted).full
+        assert not st.references(("> [a\n> b] " * 99).split("\n"), quoted).full
+        assert st.references(("> [a\n> c] " * 100).split("\n"), quoted).full
+        assert st.references(["[r] " * 50], [("r", "[r]: /" + "&" * 1000 + "\n")]).full
+        blocks = st.read_blocks(["[x]: /u", "[ა]: /v", "", "[X] [Ა]"])
+        assert blocks.refs == st.References(frozenset({"x", "ა"}), frozenset({"x", "ა"})), blocks.refs
+        doubt: list[int] = []
+        assert st.read_inline("[X] [Ა] [y]", blocks.refs, doubt)[0] == [(0, 3, "the text of a link")]
+        assert doubt == [6], doubt
+        # a definition keeps a title that more follows on its line, as cmark-gfm does, though it ends before it
+        assert st.definitions('[x]: /u\n"t" x\n[y]: /v "w"\n') == [("x", 8, '"t"')]
+        assert st.definitions('[x]: /u\n"t"\n[y]: /v "w"\n') == [("x", 12, '"t"'), ("y", 24, '"w"')]
+
+    def test_a_label_in_a_title_that_github_keeps_is_not_tagged(self) -> None:
+        # cmark-gfm scans the title of a definition, and when more follows it on its line, ends the definition
+        # after its destination and keeps the title: an anchor that closes a title left open (by no closing
+        # quote, or by an escaped one only) or goes into one that more follows (in each quote form) changes the
+        # title of the links that use the definition; a title closed and alone on its line is the control
+        text = """## Layer 1: Examples
+
+[a]: /u
+"A title
+    - **1.1 First.**
+
+[b]: /u
+"A title\\"$
+    - **1.2 Target.**
+
+[c]: /url
+'A title
+    - **1.3 Example.**
+' x
+
+[d]: /url
+(A title
+    - **1.4 Example.**
+) x
+
+[e]: /u
+"A title"
+    - **1.5 Target.**
+
+[a] [b] [c] [d] [e]
+"""
+        assert outcome(text) == ([1, 23], {n: st.DEFINES for n in (5, 9, 13, 18)}), outcome(text)
+
+    def test_a_readme_that_github_divides_otherwise_is_not_tagged(self) -> None:
+        # a carriage return that no line feed follows breaks the line for GitHub and not for this tool or the
+        # generator (here it moves a definition out of a line this tool reads as text); a footnote definition is
+        # read by GitHub, which shows its text elsewhere, or not at all, and turns `[^label]` into a footnote
+        # reference: no unit of such a README is tagged
+        head = "## Layer 1: Examples\n\n"
+        for text, reason in ((head + "**1.1 ![a**b][fig] c**\n\n\r[fig]: /p.png\n", st.LONE_CR),
+                             ("\r[r]: /r\n\n" + head + "**1.1 [a**b][r] c**\n", st.LONE_CR),
+                             (head + "**1.1 [^a**b] c**\n\n[^a**b]: some note text\n", st.FOOTNOTES),
+                             (head + "[^n]: note\n        - **1.1 Target.**\n", st.FOOTNOTES),
+                             (head + "**1.1 a [^x**] c**\n\n[^x**]: a note\n", st.FOOTNOTES)):
+            path = "TauCetiRoadmap/Listing/README.md"
+            units = sorted(st.Tags({path: text}).units(path))
+            assert outcome(text) == ([], {n: reason for n in units}) and len(units) == 2, (text, outcome(text))
+        # a CRLF line break is read as GitHub reads it; a `[^label]` with no definition skips its own unit only
+        assert outcome((head + "**1.1 A label.**\n").replace("\n", "\r\n")) == ([1, 3], {})
+        assert outcome(head + "**1.1 A label.** [^n]\n") == ([1], {3: st.CARET})
+
+    def test_a_label_on_a_row_of_a_table_is_not_tagged(self) -> None:
+        # GitHub reads each cell of a table's row alone, so a label over two cells is no label there; a label on
+        # a table's header row is skipped (on a body row it is running prose)
+        head = "## Layer 1: Examples\n\n"
+        for text, line, reason in ((head + "**1.1 a | b**c d**\n|---|---|\n", 3, st.TABLE),
+                                   (head + "**1.1 [a | b**r] c**\n|---|---|\n\n[r]: /p\n", 3, st.TABLE),
+                                   (head + "| h | i |\n|---|---|\n**1.1 a | b**c d**\n", 5,
+                                    st.PROSE + "; a blank line before it makes it a label")):
+            assert outcome(text) == ([1], {line: reason}), outcome(text)
+
+    def test_a_label_above_a_table_header_is_not_tagged(self) -> None:
+        # where a paragraph's last line is a table's header row, GitHub reads the lines above it as a paragraph of
+        # their own, `\|` as `|` (here `[a\|b**]` is then a link to the definition of `a|b**`) and no link
+        # reference definition in them: a label there is skipped; one after a blank line is the control
+        head = "## Layer 1: Examples\n\n"
+        for text in (head + "- **1.1 [a\\|b**] c**\n[r]: /p\n | z\n  |---|---|\n\n[a|b**]: /p\n",
+                     head + "- **1.1 [a\\|b**] c** | \n[r]: /r\nz\n  |------|\n\n[a|b**]:/p\n",
+                     head + "**1.1 Label.**\n| a | b |\n|---|---|\n"):
+            assert outcome(text) == ([1], {3: st.TABLE_ABOVE}), (text, outcome(text))
+        assert outcome(head + "**1.1 Label.**\n\n| a | b |\n|---|---|\n") == ([1, 3], {})
+
+    def test_a_marker_before_a_vertical_tab_opens_no_list_item(self) -> None:
+        # cmark-gfm takes a list item's marker only before a space, a tab or the line's end: after `-` and a
+        # vertical tab or a form feed the line is text, so the indented label after the blank lines is code for
+        # GitHub (the tool read an item, which went on over the blank lines); a space before the tab is the control
+        head = "## Layer 1: Examples\n\n"
+        code = "the line is in an indented code block, which would show the anchor as text"
+        for text, line in ((head + "-\x0b [r]: /u(a(b))\n\n    - **1.1 Target.**\n", 5),
+                           (head + '-\x0b [r]: /u "t" x\n\n\n    - **1.1 Target.**\n', 6),
+                           (head + "-\x0c text\n\n    - **1.1 Target.**\n", 5)):
+            assert outcome(text) == ([1], {line: code}), (text, outcome(text))
+        assert outcome(head + "- \x0btext\n\n    - **1.1 Target.**\n") == ([1, 5], {})
+
+    def test_a_reference_that_a_kept_title_or_a_table_pushes_past_the_expansion_limit(self) -> None:
+        # cmark-gfm counts towards its expansion limit the title it scanned and kept after ending the
+        # definition before it (each quote form; 50,000 bytes used once, or 2,000 bytes used 60 times), and the
+        # uses in a table's cells, where it reads `[a\|b]` as `a|b`: it then resolves no reference inside the
+        # inline link, which holds, and the closing ** lies in its title or destination. The bound counts every
+        # `[` of the README, whatever it holds, times the longest definition with the title it scanned: such a
+        # label is skipped (`UNSURE`); a label with no `[` in its paragraph is tagged all the same
+        head = "## Layer 1: Examples\n\n"
+        for text, line in (
+                (head + '[r]\n\n**1.1 [a [r] b](u "x**y") c**\n\n[r]: /u\n"' + "T" * 50000 + '" x\n', 5),
+                (head + "[r]\n\n**1.1 [a [r] b](u 'x**y') c**\n\n[r]: /u\n'" + "T" * 50000 + "' x\n", 5),
+                (head + "[r]\n\n**1.1 [a [r] b](u**v) c**\n\n[r]: /u\n(" + "T" * 50000 + ") x\n", 5),
+                (head + "[r] " * 60 + '\n\n**1.1 [a [r] b](u "x**y") c**\n\n[r]: /u\n"' + "T" * 2000 + '" x\n', 5),
+                (head + "| h |\n|---|\n" + "| [a\\|b] |\n" * 60 + '\n**1.1 [x [a|b] y](u "x**y") c**\n\n[a|b]: /'
+                 + "u" * 2000 + "\n", 66)):
+            assert outcome(text) == ([1], {line: st.UNSURE}), (text[:40], outcome(text))
+            assert outcome(text.replace(head, head + "**1.0 Plain.**\n\n")) == ([1, 3], {line + 2: st.UNSURE})
+        # the bound's terms: a title that a definition keeps, two bytes for each tab (which cmark-gfm may read as
+        # three spaces)
+        kept = ["[r] [r]", "", "[r]: /u", '"' + "T" * 50000 + '" x']
+        assert st.read_blocks(kept).refs.full and not st.read_blocks(kept[:3]).refs.full
+        tabs = [("r", "[r]: /u '" + "\t" * 1000 + "'\n")]
+        assert st.references(["[r] " * 34], tabs).full and not st.references(["[r] " * 33], tabs).full
+
+    def test_a_label_or_heading_whose_text_holds_a_caret_bracket_is_not_tagged(self) -> None:
+        # GitHub renders with footnotes on: where a `]` closes a `[^` that is no link, it reads a footnote
+        # reference, and with no such footnote shows the text from `[^` to `]` as written, an anchor in it
+        # included (here after `[^`, `[^^`, `![^`, across two labels of a list, from a `[^` opened before the
+        # label, with a link definition elsewhere): a heading or a label whose text, or paragraph, holds `[^` is
+        # skipped (`CARET`)
+        head = "## Layer 1: Examples\n\n"
+        for text, skipped in ((head + "**1.1 [^a**b] c**\n", [3]),
+                              (head + "**1.1 a [^x**] c**\n", [3]),
+                              (head + "- **1.1 First.** [^x\n      - **1.2 Second.** y]\n", [3, 4]),
+                              (head + "- see [^note\n      - **1.1 First.** y] z\n", [4]),
+                              (head + "**1.1 [^a**b] c**\n\n[r]: /p\n", [3]),
+                              (head + "**1.1 [^^a**b] c**\n", [3]),
+                              (head + "**1.1 ![^a**b] c**\n", [3]),
+                              (head + "### 1.1 Title [^n]\n", [3])):
+            assert outcome(text) == ([1], {n: st.CARET for n in skipped}), (text, outcome(text))
+
+    def test_a_crlf_line_break_counts_one_byte_against_the_limit_of_1000(self) -> None:
+        # cmark-gfm reads each line without its line break and ends it with a line feed, so a reference's text,
+        # a full reference's label or a definition's label of 1000 bytes over a CRLF line break is one it reads:
+        # the label's closing ** lies in that link's text
+        crlf = lambda s: s.replace("\n", "\r\n")  # noqa: E731
+        head = "## Layer 1: Examples\n\n"
+        link = "the closing ** of the label lies inside the text of a link"
+        for text, line in ((head + "- see [r" + " " * 987 + "\n      - **1.2 s**] c\n\n[r - **1.2 s**]: /p\n", 4),
+                           (head + "**1.1 [a**b][r" + " " * 997 + "\ns] c**\n\n[r s]: /p\n", 3),
+                           (head + "**1.1 [a**b][r s] c**\n\n[r" + " " * 997 + "\ns]: /p\n", 3)):
+            assert outcome(crlf(text)) == ([1], {line: link}), outcome(crlf(text))
+        assert st.label_size("a\r\nb") == 3 and st.link_label("[" + "a" * 999 + "\r\n]", 0) is not None
+        assert st.link_label("[" + "a" * 1000 + "\r\n]", 0) is None
+        refs = st.References(frozenset({"r s"}), frozenset({"r s"}))
+        assert refs.resolves("r" + " " * 997 + "\r\ns") is True and refs.resolves("r" + " " * 998 + "\r\ns") is False
+
+    def test_a_readme_with_a_byte_order_mark_or_a_nul_is_not_tagged(self) -> None:
+        # GitHub drops a byte order mark that opens the README, which this tool and the generator read as the
+        # first character of line 1 (here it hides a definition from them, or a fence), and reads a NUL as
+        # U+FFFD (here it makes a label match a definition): no unit of such a README is tagged (`REWRITTEN`)
+        head = "## Layer 1: Examples\n\n"
+        path = "TauCetiRoadmap/Listing/README.md"
+        for text in ("\ufeff[r]: /r\n\n" + head + "**1.1 [a**b][r] c**\n",
+                     "\ufeff# Roadmap: x\n[r]: /r\n\n" + head + "**1.1 [a**b][r] c**\n",
+                     head + "**1.1 [a\ufffdb**] c**\n\n[a\x00b**]: /p\n",
+                     "\ufeff```\n## Layer 1: Examples\n```\n",
+                     head + "[a\x00b] " * 60 + '\n\n**1.1 [x [a\ufffdb] y](u "x**y") c**\n\n[a\ufffdb]: /' + "u" * 2000
+                     + "\n"):
+            units = sorted(st.Tags({path: text}).units(path))
+            assert units and outcome(text) == ([], {n: st.REWRITTEN for n in units}), (text[:30], outcome(text))
+        # a byte order mark after the start is a character like any other
+        assert outcome(head + "**1.1 A\ufefflabel.**\n") == ([1, 3], {})
+
+    def test_a_heading_for_the_generator_that_is_none_for_github_is_not_tagged(self) -> None:
+        # the generator takes any white space after a heading's `#`, cmark-gfm a space or a tab only: after a
+        # no-break space or a vertical tab the line is text for GitHub, here inside a code span, an HTML tag, a
+        # link's title, or the first line of a setext heading whose text runs on over the next line; and GitHub
+        # keeps in a heading's text the white space other than spaces and tabs around it, which the generator
+        # leaves out (here a vertical tab after a `*` that it then keeps from closing, and a no-break space)
+        head = "## Layer 1: Examples\n\n"
+        for text, line in ((head + "text `open\n###\xa01.1 X\nclose` more\n", 4),
+                           (head + 'text <b title="\n###\x0b1.1 X\n"> more\n', 4),
+                           (head + 'see [t](u "x\n###\xa01.1 X\ny") more\n', 4),
+                           (head + "###\xa01.1 `X\nmore` text\n---\n", 3),
+                           (head + "### 1.1 word***x1a-*\x0b\n", 3),
+                           (head + "### \xa01.1 X\n", 3),
+                           (head + "### 1.1 X\u2003 ##\n", 3)):
+            assert outcome(text) == ([1], {line: st.NOT_A_HEADING}), (text, outcome(text))
+        assert outcome(head + "###\t1.1 X\t ##\n") == ([1, 3], {})
+        assert outcome((head + "### 1.1 X ##\n").replace("\n", "\r\n")) == ([1, 3], {})
+
+    def test_a_label_whose_emphasis_github_may_pair_otherwise_is_not_tagged(self) -> None:
+        # a vertical tab is no white space for cmark-gfm: after `.**` the anchor would make the run close
+        # (`PAIRING`); whether a character outside ASCII is punctuation depends on the Unicode tables of the
+        # build (U+166D is for the bundled cmark-gfm and not for Python, U+2E52 and U+2E5D the other way
+        # round), so where the anchor changes the characters around a run, the pairs are compared for each class
+        # of those characters: next to the closing **, or around a `*` inside the label (`CLASSES`); a letter
+        # before the closing ** and a space after it, or a run that the anchor leaves alone, are the controls
+        head = "## Layer 1: Examples\n\n"
+        assert outcome(head + "**1.1 Label.**\x0brest\n") == ([1], {3: st.PAIRING})
+        for label in ("**1.1 a\u166d**b c**", "**1.1 Label.**\u2e52rest", "**1.1 Label.**\u2e5drest",
+                      "**1.1 a\u166d*\u2e52b.** c"):
+            assert outcome(head + label + "\n") == ([1], {3: st.CLASSES}), (label, outcome(head + label + "\n"))
+        for label in ("**1.1 Gau\u00df** text", "### 1.1 The *\u2113*-adic tower", "**1.1 Label.** \u00e9t\u00e9"):
+            assert outcome(head + label + "\n") == ([1, 3], {}), (label, outcome(head + label + "\n"))
+
+    def test_a_label_after_a_bare_web_address_is_not_tagged(self) -> None:
+        # cmark-gfm's autolinks: `www.` after white space other than a space, a tab or a line break starts no
+        # address; an address runs on over a vertical tab or a form feed, to a space, a tab, a line break or
+        # `<`; its host ends at punctuation (here `,`), which decides whether an `_` bars it. A label whose
+        # closing ** lies in an address that this tool reads is skipped for that; any other label whose
+        # paragraph holds `www.` or `://` outside code, HTML and the destinations of links (`WEB`); a link's
+        # destination is the control
+        head = "## Layer 1: Examples\n\n"
+        inside = "the closing ** of the label lies inside a web address"
+        for label, reason in (("**1.1 a\xa0www.b.org/*c.** d", st.WEB), ("**1.1 a\x0bwww.b.org/*c.** d", st.WEB),
+                              ("**1.1 www.a.org/b\x0bc**d", inside), ("**1.1 https://a.org/b\x0cc**d", inside),
+                              ("**1.1 www.a_b.c,x.y/*c.** d", st.WEB)):
+            assert outcome(head + label + "\n") == ([1], {3: reason}), (label, outcome(head + label + "\n"))
+        assert outcome(head + "**1.1 See [the page](https://example.org/a_b).** d\n") == ([1, 3], {})
+        assert st.web_link("a\xa0www.b.org", 2) is None and st.web_link("a\twww.b.org", 2) == 11
+        assert st.web_link("www.a.org/b\x0bc d", 0) == 13
+
+    def test_long_runs_of_brackets_are_read_in_linear_time(self) -> None:
+        # a line of 40,000 `\[` after a `[`, or of 40,000 `[^`, took seconds (the scan for bracketed texts and
+        # the footnote pattern started again at every `[`); `footnote_definition` finds what the pattern
+        # `\[\^[^\] \t\r\n\x00]+\]:` finds
+        head = "## Layer 1: Examples\n\n**1.1 Label.**\n\n[r]: /u\n\n"
+        start = time.perf_counter()
+        for tail in ("[" + "\\[" * 40000, "[^" * 40000, "[^a" * 40000 + "]"):
+            assert outcome(head + tail + "\n") == ([1, 3], {})
+        assert time.perf_counter() - start < 2, time.perf_counter() - start
+        pattern = re.compile(r"\[\^[^\] \t\r\n\x00]+\]:")
+        for text in ("[^a]:", "[^]:", "[^ a]:", "x[^a b]: [^c]:", "[^[^]:", "[^^]:", "]:[^a]", "[^a]]:",
+                     "[x][^a\x00]:", "a [^b\n]:", "[^a\v]:", "]:]:[^ab]:"):
+            assert st.footnote_definition(text) == bool(pattern.search(text)), text
 
     def test_assign_twice_is_a_no_op(self) -> None:
         readmes = {A: ALPHA, B: BETA, D: DONE}
@@ -696,6 +1149,89 @@ class CheckTest(unittest.TestCase):
             self.alone(self.edit(A, "Text of the first section.", "Text.\n\n" + anchored), f"{A}:9",
                        f"anchor 9zzzzz is on a unit that assign does not tag: the closing ** of the label lies inside "
                        f"{what}")
+
+    def test_2_an_anchor_in_a_link_or_a_link_reference_definition(self) -> None:
+        # the anchors that assign would have put into an image's description (a reference image, an inline
+        # image whose destination nests parentheses), into a definition's title, and into indented code after
+        # a definition whose destination nests parentheses; and an anchor on a definition's line that defines
+        # no unit: each a problem
+        unit = "anchor 9zzzzz is on a unit that assign does not tag: "
+        image = unit + "the closing ** of the label lies inside an image's description"
+        for text, line, message in (
+                ('Text.\n\n**1.1.1 ![a**<a id="9zzzzz"></a>b][fig] Title.**\n\n[fig]: picture.png', 9, image),
+                ('Text.\n\n**1.1.1 ![a**<a id="9zzzzz"></a>b](image(foo(bar)).png) Title.**', 9, image),
+                ('[ref]: /url "A title\n    - **1.1.1 Example.**<a id="9zzzzz"></a>\n"\n\n[link][ref]', 8,
+                 unit + "the line is in a link reference definition, which GitHub does not show: the anchor would "
+                        "go into it, or break it"),
+                ('- [r]: /u(a(b))\n\n\n    - **1.1.1 Target.**<a id="9zzzzz"></a>', 10,
+                 unit + "the line is in an indented code block, which would show the anchor as text"),
+                ('[x]: /u "A title\\"\n    - **1.1.1 Target.**<a id="9zzzzz"></a>\n\n[x]', 8, unit + st.DEFINES),
+                ('[ref]: /url "A title"<a id="9zzzzz"></a>\n\n[link][ref]', 7,
+                 "anchor 9zzzzz is on a line that defines no section or layer, in a link reference definition, which "
+                 "GitHub does not show")):
+            readmes = self.edit(A, "Text of the first section.", text)
+            self.alone(readmes, f"{A}:{line}", message)
+            assert check(readmes) == [f"{A}:{line}: {message}"], check(readmes)
+
+    def test_2_an_anchor_where_a_reference_or_a_kept_title_may_read_otherwise(self) -> None:
+        # the anchors that assign would have put after a reference that GitHub may resolve otherwise (folded
+        # outside ASCII, over 1000 bytes, past what references may expand to) inside an inline link, and into
+        # a title that a definition keeps: each a problem
+        unit = "anchor 9zzzzz is on a unit that assign does not tag: "
+        destination = unit + "the closing ** of the label lies inside a link's destination"
+        here, gap, uses = '<a id="9zzzzz"></a>', " " * 1001, "[r] " * 60 + "\n\n"
+        for text, line, message in (
+                (f'Text.\n\n**1.1.1 [a [Ა] b](u "x**{here}y") c**\n\n[ა]: /p', 9, unit + st.UNSURE),
+                (f"Text.\n\n**1.1.1 [a [Ა] b](u**{here}v) c**\n\n[ა]: /p", 9, unit + st.UNSURE),
+                (f"Text.\n\n**1.1.1 [a [Ა] b**{here}](u) c**\n\n[ა]: /p", 9, unit + st.UNSURE),
+                (f"Text.\n\n**1.1.1 [a [Ა] b](u 'x**{here}y') c**\n\n[ა]: /p", 9, unit + st.UNSURE),
+                (f'Text.\n\n**1.1.1 [a [r{gap}s] b](u "x**{here}y") c**\n\n[r s]: /p', 9, destination),
+                (f'Text.\n\n**1.1.1 [a [r{gap}s][] b](u "x**{here}y") c**\n\n[r s]: /p', 9, destination),
+                (f"Text.\n\n**1.1.1 [a [r{gap}s] b](u**{here}v) c**\n\n[r s]: /p", 9, destination),
+                (f"Text.\n\n**1.1.1 [a [r{gap}s] b](u 'x**{here}y') c**\n\n[r s]: /p", 9, destination),
+                (f'Text.\n\n{uses}**1.1.1 [a [r] b](u "x**{here}y") c**\n\n[r]: /' + "u" * 2000, 11, unit + st.UNSURE),
+                (f"Text.\n\n{uses}**1.1.1 [a [r] b](u**{here}v) c**\n\n[r]: /" + "u" * 2000, 11, unit + st.UNSURE),
+                (f'[x]: /u\n"A title\n    - **1.1.1 First.**{here}\n\n[x]', 9, unit + st.DEFINES),
+                (f'[x]: /u\n"A title\\"$\n    - **1.1.1 Target.**{here}\n\n[x]', 9, unit + st.DEFINES),
+                (f"[x]: /url\n'A title\n    - **1.1.1 Example.**{here}\n' x\n\n[x]", 9, unit + st.DEFINES),
+                (f"[x]: /url\n(A title\n    - **1.1.1 Example.**{here}\n) x\n\n[x]", 9, unit + st.DEFINES),
+                (f"Text.\n\n**1.1.1 a | b**{here}c d**\n|---|---|", 9, unit + st.TABLE)):
+            readmes = self.edit(A, "Text of the first section.", text)
+            assert check(readmes) == [f"{A}:{line}: {message}"], (text, check(readmes))
+        # in a README that holds a lone carriage return or a footnote definition, every anchored unit, though the
+        # anchor itself breaks what reads as one (here a label with no space in it)
+        for new, count, reason in (("Text of the\r first section.", 6, st.LONE_CR),
+                                   ("Text of the first section.\n\n[^n]: A note.", 6, st.FOOTNOTES),
+                                   (f"Text.\n\n**1.1.1 ![^a**{here}b]:][r] c**\n\n[r]: /p", 7, st.FOOTNOTES)):
+            problems = check(self.edit(A, "Text of the first section.", new))
+            assert len(problems) == count, problems
+            assert all(p.startswith(f"{A}:") and p.endswith(" assign does not tag: " + reason)
+                       for p in problems), problems
+
+    def test_2_an_anchor_where_github_reads_the_text_or_its_bytes_otherwise(self) -> None:
+        # the anchors that assign would have put after a reference that a kept title or a table's cells push
+        # past the expansion limit, after `[^`, on a heading that is none for GitHub, where the class of a
+        # character outside ASCII may change the emphasis, after a bare web address: each a problem; in a README
+        # that opens with a byte order mark or holds a NUL, every anchored unit
+        unit = "anchor 9zzzzz is on a unit that assign does not tag: "
+        here = '<a id="9zzzzz"></a>'
+        for text, line, reason in (
+                ('[r]\n\n**1.1.1 [a [r] b](u "x**' + here + 'y") c**\n\n[r]: /u\n"' + "T" * 50000 + '" x', 9,
+                 st.UNSURE),
+                ("| h |\n|---|\n" + "| [a\\|b] |\n" * 60 + '\n**1.1.1 [x [a|b] y](u "x**' + here + 'y") c**\n\n[a|b]: /'
+                 + "u" * 2000, 70, st.UNSURE),
+                (f"**1.1.1 [^a**{here}b] c**", 7, st.CARET),
+                (f"text `open\n###\xa01.1.1 X{here}\nclose` more", 8, st.NOT_A_HEADING),
+                (f"**1.1.1 Label.**{here}\u2e52rest", 7, st.CLASSES),
+                (f"**1.1.1 a\xa0www.b.org/*c.**{here} d", 7, st.WEB)):
+            readmes = self.edit(A, "Text of the first section.", text)
+            assert check(readmes) == [f"{A}:{line}: {unit}{reason}"], (text[:40], check(readmes))
+        for old, new in (("Text of the first section.", "Text of the\x00 first section."),
+                         ("# Roadmap: alpha", "\ufeff# Roadmap: alpha")):
+            problems = check(self.edit(A, old, new))
+            assert len(problems) == 6, problems
+            assert all(p.startswith(f"{A}:") and p.endswith(" assign does not tag: " + st.REWRITTEN)
+                       for p in problems), problems
 
     def test_3_a_retired_tag_that_a_unit_carries(self) -> None:
         self.alone(self.readmes, f"{A}:5", "is retired, and a retired tag is never given again",
@@ -1122,6 +1658,109 @@ class ScriptTest(unittest.TestCase):
         for name, (_text, line, _where, what) in cases.items():
             assert any(x.startswith(f"TauCetiRoadmap/{name}/README.md:{line}: anchor ") and what in x for x in lines), \
                 (name, output)
+
+    def test_links_and_definitions_on_the_command_line(self) -> None:
+        # assign skips a label whose closing ** lies in the description of a reference image or of an inline
+        # image whose destination nests parentheses, a label in a definition's title, and a label that a
+        # definition alone in a list item leaves in indented code; check reports the anchors put there by hand
+        cases = {
+            "A": ("## Layer 1: Test\n\n**1.1 ![a**b][fig] Title.**\n\n[fig]: picture.png\n", 3, "![a**",
+                  "an image's description"),
+            "InlineImage": ("## Layer 1: Test\n\n**1.1 ![a**b](image(foo(bar)).png) Title.**\n", 3, "![a**",
+                            "an image's description"),
+            "MultilineTitle": ('## Layer 1: Examples\n\n[ref]: /url "A title\n    - **1.1 Example.**\n"\n\n'
+                               "[link][ref]\n", 4, "**1.1 Example.**", "a link reference definition"),
+            "NestedParens": ("## Layer 1: Examples\n\n- [r]: /u(a(b))\n\n\n    - **1.1 Target.**\n", 6,
+                             "**1.1 Target.**", "an indented code block"),
+        }
+        root = self.tmp / "links"
+        self.tree(root, {f"TauCetiRoadmap/{name}/README.md": text for name, (text, *_rest) in cases.items()})
+        code, output = self.run_script(root, "assign", "--all")
+        skipped = sorted(line.split(": ", 2)[1:] for line in output.splitlines() if line.startswith("not tagged: "))
+        assert code == 0 and output.endswith("tagged 4 units in 4 files\n"), output
+        assert [where for where, _reason in skipped] == sorted(f"TauCetiRoadmap/{name}/README.md:{case[1]}"
+                                                                for name, case in cases.items()), output
+        assert all(case[3] in reason for (_where, reason), case in zip(skipped, cases.values())), output
+        assert self.run_script(root, "check")[0] == 0
+        for k, (name, (_text, _line, where, _what)) in enumerate(cases.items()):
+            self.edit(root, f"TauCetiRoadmap/{name}/README.md", where, where + f'<a id="9zzzz{"bcdf"[k]}"></a>')
+        code, output = self.run_script(root, "check")
+        lines = output.splitlines()
+        assert code == 1 and len(lines) == len(cases), output
+        for name, (_text, line, _where, what) in cases.items():
+            assert any(x.startswith(f"TauCetiRoadmap/{name}/README.md:{line}: anchor ") and what in x for x in lines), \
+                (name, output)
+
+    def test_references_and_kept_titles_on_the_command_line(self) -> None:
+        # assign skips a label after a reference inside an inline link that GitHub may resolve otherwise (its
+        # text matches only when a letter outside ASCII is folded; it is over 1000 bytes; the README's references
+        # may expand past what GitHub allows), and a label in a title that a definition keeps; check reports the
+        # anchors put there by hand
+        head = "## Layer 1: Examples\n\n"
+        cases = {
+            "Folded": (head + "**1.1 [a [Ა] b](u 'x**y') c**\n\n[ა]: /p\n", 3, "u 'x**", st.UNSURE),
+            "Long": (head + "**1.1 [a [r" + " " * 1001 + "s] b](u 'x**y') c**\n\n[r s]: /p\n", 3, "u 'x**",
+                     "a link's destination"),
+            "Expanded": (head + "[r] " * 60 + '\n\n**1.1 [a [r] b](u "x**y") c**\n\n[r]: /' + "u" * 2000 + "\n", 5,
+                         'u "x**', st.UNSURE),
+            "KeptTitle": (head + '[x]: /u\n"A title\n    - **1.1 First.**\n\n[x]\n', 5, "**1.1 First.**", st.DEFINES),
+        }
+        root = self.tmp / "references"
+        self.tree(root, {f"TauCetiRoadmap/{name}/README.md": text for name, (text, *_rest) in cases.items()})
+        code, output = self.run_script(root, "assign", "--all")
+        assert code == 0 and output.endswith("tagged 4 units in 4 files\n"), output
+        for name, (_text, line, _where, what) in cases.items():
+            assert any(x.startswith(f"not tagged: TauCetiRoadmap/{name}/README.md:{line}: ") and x.endswith(what)
+                       for x in output.splitlines()), (name, output)
+        assert self.run_script(root, "check")[0] == 0
+        for k, (name, (_text, _line, where, _what)) in enumerate(cases.items()):
+            self.edit(root, f"TauCetiRoadmap/{name}/README.md", where, where + f'<a id="9zzzz{"bcdf"[k]}"></a>')
+        code, output = self.run_script(root, "check")
+        lines = output.splitlines()
+        assert code == 1 and len(lines) == len(cases), output
+        for name, (_text, line, _where, what) in cases.items():
+            assert any(x.startswith(f"TauCetiRoadmap/{name}/README.md:{line}: anchor ") and x.endswith(what)
+                       for x in lines), (name, output)
+
+    def test_footnotes_bytes_classes_and_addresses_on_the_command_line(self) -> None:
+        # assign skips a label after a reference that a kept title or a table's cells push past the expansion
+        # limit, a label after `[^`, every unit of a README that opens with a byte order mark, a heading that
+        # is none for GitHub, a label where a character's class may change the emphasis, a label after a bare
+        # web address, and in a CRLF file a label in a link whose 1000-byte text holds a line break; check
+        # reports the anchors put there by hand
+        head = "## Layer 1: Examples\n\n"
+        cases = {
+            "Kept": (head + '[r]\n\n**1.1 [a [r] b](u "x**y") c**\n\n[r]: /u\n"' + "T" * 50000 + '" x\n', 5,
+                     'u "x**', st.UNSURE),
+            "Cells": (head + "| h |\n|---|\n" + "| [a\\|b] |\n" * 60 + '\n**1.1 [x [a|b] y](u "x**y") c**\n\n[a|b]: /'
+                      + "u" * 2000 + "\n", 66, 'u "x**', st.UNSURE),
+            "Caret": (head + "**1.1 [^a**b] c**\n", 3, "[^a**", st.CARET),
+            "Mark": ("\ufeff```\n## Layer 1: Examples\n```\n", 2, "## Layer 1: Examples", st.REWRITTEN),
+            "Heading": (head + "text `open\n###\xa01.1 X\nclose` more\n", 4, "###\xa01.1 X", st.NOT_A_HEADING),
+            "Classes": (head + "**1.1 Label.**\u2e52rest\n", 3, "**1.1 Label.**", st.CLASSES),
+            "Address": (head + "**1.1 a\xa0www.b.org/*c.** d\n", 3, "/*c.**", st.WEB),
+            "Lines": ((head + "- see [r" + " " * 987 + "\n      - **1.2 s**] c\n\n[r - **1.2 s**]: /p\n").replace(
+                "\n", "\r\n"), 4, "- **1.2 s**", "the text of a link"),
+        }
+        root = self.tmp / "otherwise"
+        self.tree(root, {f"TauCetiRoadmap/{name}/README.md": text for name, (text, *_rest) in cases.items()})
+        code, output = self.run_script(root, "assign", "--all")
+        assert code == 0 and output.endswith("tagged 7 units in 7 files\n"), output
+        for name, (_text, line, _where, what) in cases.items():
+            assert any(x.startswith(f"not tagged: TauCetiRoadmap/{name}/README.md:{line}: ") and x.endswith(what)
+                       for x in output.splitlines()), (name, output)
+        assert self.run_script(root, "check")[0] == 0
+        for k, (name, (_text, _line, where, _what)) in enumerate(cases.items()):
+            path = root / f"TauCetiRoadmap/{name}/README.md"            # as bytes: the CRLF line breaks stay
+            text = path.read_bytes().decode("utf-8")
+            assert where in text, (name, where)
+            path.write_bytes(text.replace(where, where + f'<a id="9zzzz{"bcdfghjk"[k]}"></a>', 1).encode("utf-8"))
+        code, output = self.run_script(root, "check")
+        lines = output.splitlines()
+        assert code == 1 and len(lines) == len(cases), output
+        for name, (_text, line, _where, what) in cases.items():
+            assert any(x.startswith(f"TauCetiRoadmap/{name}/README.md:{line}: anchor ") and x.endswith(what)
+                       for x in lines), (name, output)
 
     def test_two_branches_that_add_roadmaps_merge_cleanly(self) -> None:
         # two branches cut from one tree each add a roadmap and tag the tree; whichever lands first, the

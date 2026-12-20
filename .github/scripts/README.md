@@ -641,8 +641,8 @@ and the `root` directory (optionally a `goal`, the statement the target list
 opens with, and `exclude_layers`), run `--fix`, and commit both files. An umbrella file without `root`
 is left as it is.
 
-The generator reads every README through `strip_tags`, as it would be written
-without section tags (below), and reports the line numbers of the file.
+The generator reads every README through `readme_text`, as it would be
+written without section tags (below), and reports the line numbers of the file.
 
 ## `section_tags.py`
 
@@ -691,9 +691,14 @@ untagged unit is never a problem.
 
 The invariant: `strip_tags` (in `gen_umbrella.py`) removes the anchors of the
 tag syntax and nothing else, so it changes no line, and the text that is left
-is the README as it would be written without tags. `gen_umbrella.py` reads
-every README so. Any other tool that parses a roadmap README, or hashes it to
-identify a version of it, reads `strip_tags` of it, one substitution:
+is the README as it would be written without tags. Every other script here
+reads a README's file through `gen_umbrella.readme_text`, which decodes it and
+applies `strip_tags` (`gen_umbrella.py`, `check_sections.py`,
+`check_roadmap_areas.py`); `section_tags.py`, which reads the anchors as well,
+keeps the text as the file holds it and reads the units of `strip_tags` of it
+(its `strip` command prints `readme_text` of the file). Any other tool that
+parses a roadmap README, or hashes it to identify a version of it, reads
+`strip_tags` of it, one substitution:
 
 ```python
 re.sub(r'<a id="[2-9](?=[2-9]{0,4}[bcdfghjkmnpqrstvwxz])[2-9bcdfghjkmnpqrstvwxz]{5}"></a>', "", text)
@@ -713,16 +718,21 @@ directory, which stands for every roadmap's README in it.
   change. It leaves alone, and lists as `not tagged: path:line: reason`, a unit
   whose anchor would be wrong:
   - a unit on a line of an indented or a fenced code block, which would show
-    the anchor as text, or of an HTML block (raw HTML, a comment), which GitHub
-    passes on without reading Markdown in it. `read_blocks` finds these lines
+    the anchor as text, of an HTML block (raw HTML, a comment), which GitHub
+    passes on without reading Markdown in it, or of a link reference
+    definition (a label inside a title of several lines), which GitHub does
+    not show and which the anchor would break. `read_blocks` finds these lines
     once per README by reading its block structure line by line as GitHub's
     parser, cmark-gfm, does: block quotes and list items (each with its content
     column) and the lines that go on in them, paragraphs and their lazy
     continuation lines, fences (in list items as well), HTML blocks of each
-    kind, tables, link reference definitions, a tab counting to the next
-    multiple of four columns. A line indented four columns or more beyond the
-    content column of the container it goes on in is code unless the line
-    before it is in a paragraph, and a code block goes on over blank lines;
+    kind, tables, a tab counting to the next multiple of four columns, and the
+    link reference definitions a paragraph opens with (a destination whose
+    parentheses nest up to 32 deep, a title over several lines), which leave
+    the paragraph, and a list item that holds nothing else ends at a blank
+    line. A line indented four columns or more beyond the content column of the
+    container it goes on in is code unless the line before it is in a
+    paragraph, and a code block goes on over blank lines;
   - a bold label that does not open a block: the line before it is text
     (neither blank, nor a heading, nor a code fence), and the label is no list
     item. Such a line renders inside the paragraph above it. Most of these are
@@ -732,15 +742,56 @@ directory, which stands for every roadmap's README in it.
   - a shape whose rendering the anchor would change: a label closed by `***`; a
     label whose closing `**` lies inside a code span (a backslash escapes a
     backtick outside a code span only), raw HTML (a tag's attribute, a
-    comment), an autolink, a bare web address, the text or the destination of
-    a link, an image's description, or `$…$` math; a closing `**` that closes
+    comment), an autolink, a bare web address, the text, the destination or the
+    label of a link, an image's description (a reference link or image resolved
+    against the README's definitions), or `$…$` math; a closing `**` that closes
     nothing (escaped, after a space, or after punctuation and before a letter or
     a digit); a heading whose text ends in a backslash; and an anchor that would
-    not stand alone (raw HTML left open before it would take it in) or would
-    make the emphasis delimiters around it pair otherwise. `read_inline` reads
-    the paragraph that holds the label as cmark-gfm reads inline text, from
-    left to right, and pairs its delimiters as cmark-gfm does, with and without
-    the anchor.
+    not stand alone (raw HTML left open before it would take it in), would
+    change a link, would make the emphasis delimiters around it pair otherwise,
+    or would change a link reference definition that opens its paragraph (end
+    its title, or go into a title that GitHub keeps after it ended the
+    definition before it). `read_inline` reads the paragraph that holds the
+    label as cmark-gfm reads inline text, from left to right, and pairs its
+    delimiters as cmark-gfm does, with and without the anchor;
+  - a label whose paragraph, or a heading whose text, read with the anchor or
+    without, meets a reference that GitHub may resolve otherwise than the tool
+    can tell. The tool takes a reference to resolve only when its text or label
+    matches a definition with ASCII letters folded alone (as every build of
+    cmark-gfm folds them), and not to resolve when it is over 1000 bytes
+    (cmark-gfm looks none up; a CRLF line break counts one byte) or matches no
+    definition with every letter folded by Python (a character that Python's
+    Unicode does not know may fold in any way). Every other reference is open,
+    and a label or heading whose reading meets one is skipped;
+  - a label whose paragraph, or a heading whose text, holds a `[` while the
+    README's references may expand to more bytes than cmark-gfm allows (100,000
+    or the size of the README, whichever is larger), past which it resolves
+    none. The tool's bound on what they expand to is the number of `[` in the
+    README times its longest definition with the title cmark-gfm scanned for
+    it: at least cmark-gfm's count, whatever labels it matches;
+  - a label whose paragraph, or a heading whose text, holds `[^` (GitHub, with
+    footnotes on, may read a footnote reference there and show the text up to
+    the next `]` as written), or a bare web address (`www.` or `://` outside
+    code, raw HTML and the destinations of links), whose extent GitHub decides
+    by rules the tool does not follow to the character;
+  - a label or heading where the anchor may change how the emphasis delimiters
+    pair for some class of the characters outside ASCII next to them: whether
+    such a character is punctuation depends on the Unicode tables of GitHub's
+    build, so each is tried as punctuation and as none (unless the runs the
+    anchor touches pair and are used up alike whatever the classes; more than
+    eight such characters count as a change);
+  - a heading for the generator that is no ATX heading for GitHub, or one whose
+    text is not the generator's: white space other than a space or a tab after
+    its `#` or around its text, which the generator leaves out and GitHub keeps;
+  - a bold label on a row of a table, whose cells GitHub reads one by one, or
+    in a paragraph whose last line GitHub reads as a table's header row (it
+    then reads `\|` in the lines above as `|`, and no definition there);
+  - every unit of a README that holds a carriage return that no line feed
+    follows (GitHub breaks the line there, the scripts do not), that opens with
+    a byte order mark (which GitHub drops) or holds a NUL (which GitHub reads as
+    U+FFFD), or that holds text that may be a footnote definition (`[^label]:`
+    anywhere in a line), which GitHub reads and renders elsewhere or not at
+    all, and the tool does not read.
 
   Running it again changes nothing.
 - `check [--base REV] [--all-problems]` is described below.
@@ -771,7 +822,7 @@ prints a summary line and exits 0. It fails on:
    fence is none), on a unit that `assign` does not tag (for a bold label in
    running prose: put a blank line before it), not where the syntax puts it on
    its line, or two anchors on one line. The message of an anchor on a line of
-   a code block or an HTML block says so;
+   a code block, an HTML block or a link reference definition says so;
 3. a retired tag that a unit carries;
 4. a line of `retired_section_tags.txt` that is no tag, or a tag listed twice. A
    line `TAG -> NEWTAG` is read as well, and fails when no unit carries NEWTAG

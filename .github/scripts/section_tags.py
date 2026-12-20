@@ -25,7 +25,8 @@ which stays with it whatever its number.
 
 A PATH is a README or a directory, which stands for every roadmap's README in it; `--all` stands for
 every roadmap under TauCetiRoadmap/. `assign` anchors each structural unit that has no anchor (it never
-writes under Completed/), except a unit whose anchor would be wrong (`skip_reason`), which it lists.
+writes under Completed/), except a unit whose anchor would be wrong, or may be (`Tags.skip`), which it
+lists.
 `check` exits 1 with one line `path:line: message` per problem (`Tags.check`), else 0 with a summary;
 with `--base REV` it also compares the tree with the commit REV (`compare`), and fails only on what REV
 does not have, unless `--all-problems`. `where` says where a tag is, `strip` prints a README without
@@ -45,6 +46,7 @@ from __future__ import annotations
 import argparse
 import collections
 import hashlib
+import itertools
 import pathlib
 import re
 import subprocess
@@ -71,7 +73,8 @@ FENCE_START = re.compile(r"`{3,}(?=[^`]*$)|~{3,}")
 FENCE_STOP = re.compile(r"(`{3,}|~{3,})[ \t]*$")
 SETEXT_LINE = re.compile(r"(?:=+|-+)[ \t]*$")
 THEMATIC_BREAK = re.compile(r"([-*_])(?:[ \t]*\1){2,}[ \t]*$")
-ITEM_MARK = re.compile(r"[-+*](?=[ \t\v\f\r]|$)|([0-9]{1,9})[.)](?=[ \t\v\f\r]|$)")
+# a list item's marker, then a space, a tab or the line's end (`parse_list_marker`: no vertical tab or form feed)
+ITEM_MARK = re.compile(r"[-+*](?=[ \t\r]|$)|([0-9]{1,9})[.)](?=[ \t\r]|$)")
 TASK = re.compile(r"[ \t\v\f]*(?:[-+*]|[0-9]+[.)])[ \t\v\f]+\[[ xX]\][ \t\v\f]+")   # from the line's first column
 SP = r"[ \t\n\v\f\r]"
 OPEN_TAG = (r"[A-Za-z][A-Za-z0-9-]*(?:" + SP + r"+[A-Za-z_:][A-Za-z0-9_.:-]*(?:" + SP + r"*=" + SP +
@@ -101,24 +104,47 @@ RAW_HTML = re.compile("<(?:" + OPEN_TAG + "|" + CLOSE_TAG + r"|\?.*?\?>)", re.S)
 RAW_BANG = re.compile(r"<!(?:--->|-->|--(?:[^-]|-[^-]|--[^>])*-->|\[CDATA\[.*?\]\]>|[A-Z]+" + SP + r"+[^>\x00]*>)",
                       re.S)
 BACKTICKS = re.compile(r"`+")
-SCHEME_LINK = re.compile(r"(?:https?|ftp)://([A-Za-z0-9])[^ \t\n\v\f\r<]*", re.I)   # a bare web address
-WWW_LINK = re.compile(r"www\.[^ \t\n\v\f\r<]*")
+# a bare web address, to the next white space as `cmark_isspace` counts it (a vertical tab or a form feed is none)
+SCHEME_LINK = re.compile(r"(?:https?|ftp)://([A-Za-z0-9])[^ \t\n\r<]*", re.I)
+WWW_LINK = re.compile(r"www\.[^ \t\n\r<]*")
 HOST = re.compile(r"[^ \t\n\v\f\r<>/?#:]*")
-LINK_TAIL = re.compile(r"\]\(" + SP + r"*(?:<[^<>\n]*>|(?:[^\s()\\]|\\.|\((?:[^\s()\\]|\\.)*\))*)(?:" + SP +
-                       r"+(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\)))?" + SP + r"*\)", re.S)
 OPENS = frozenset(">#`~<=-*_+0123456789|:[")        # the characters a line that opens a block starts with
 ASCII_PUNCTUATION = frozenset("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
-# a link reference definition, where a paragraph's text, or what the definitions before it leave of it,
-# starts: a label with a character other than a space, `:`, a destination and a title, each after spaces
-# and at most one line break; the title is left out when the line it ends holds more
-LINK_DEFINITION = re.compile(r"\[[ \t\n]*(?:[^\[\]\\\s]|\\.)(?:[^\[\]\\]|\\.)*\]:[ \t]*\n?[ \t]*"
-                             r"(?:<(?:[^<>\n\\]|\\.)*>|(?!<)(?:[^\s()\\]|\\.|\((?:[^\s()\\]|\\.)*\))+)"
-                             r"(?:(?:[ \t]*\n[ \t]*|[ \t]+)"
-                             r"(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|\((?:[^()\\]|\\.)*\)))?"
-                             r"[ \t]*(?:\n|$)")
+SPACE = " \t\n\r"               # white space to cmark-gfm in a link's destination and label (`cmark_isspace`)
+PADDING = " \t\n\v\f\r"          # and around an inline link's destination and title (`scan_spacechars`)
+LABEL_SPACE = re.compile(r"[ \t\n\r]+")
 PROSE = "a bold label inside running prose (the line before it is text, and it is no list item)"
 ALONE = "the anchor would not stand alone: raw HTML left open before it would take it in"
 PAIRING = "the anchor would change how the emphasis delimiters around it pair (the run before it could open as well)"
+LINKED = "the anchor would change where a link or an image around it ends, or whether it is one"
+DEFINES = ("the anchor would change a link reference definition that opens its paragraph (the definition's title "
+           "would read on to the anchor's quotes, or hold the anchor)")
+UNSURE = ("a bracket in the heading, or in the label's paragraph, may be a reference link that GitHub resolves "
+          "otherwise than this tool can tell (its text matches a definition only by the case of letters outside "
+          "ASCII, or holds a character this Python does not know, or the README's references may expand to more "
+          "than GitHub allows)")
+TABLE = "the line is a row of a table, whose cells GitHub reads one by one: the label may span two of them"
+TABLE_ABOVE = ("the label's paragraph ends in a line that GitHub reads as the header row of a table, and it reads "
+               "the lines above that row otherwise than this tool (`\\|` as `|`, and no link reference definition)")
+LONE_CR = ("the README holds a carriage return that no line feed follows, which GitHub reads as a line break and "
+           "this tool does not")
+FOOTNOTES = ("the README holds `[^…]:`, which GitHub may read as a footnote definition (and its `[^…]` as references "
+             "to it), and this tool does not")
+REWRITTEN = ("the README opens with a byte order mark, which GitHub drops, or holds a NUL character, which GitHub reads "
+             "as U+FFFD: this tool reads neither as GitHub does")
+CARET = ("the heading, or the label's paragraph, holds `[^`, which GitHub may read as a footnote reference, showing the "
+         "text up to the next `]` as written")
+NOT_A_HEADING = ("the line is a heading for the generator and, for GitHub, no ATX heading or one whose text is not the "
+                 "generator's (white space other than a space or a tab after its `#` or around its text, which the "
+                 "generator leaves out and GitHub keeps)")
+CLASSES = ("a character outside ASCII next to an emphasis delimiter, in the heading or in the label's paragraph, may be "
+           "punctuation for GitHub or not (that depends on the Unicode tables of its build), and the anchor may change "
+           "how the delimiters pair under one of those readings")
+WEB = ("the heading, or the label's paragraph, holds a bare web address (`www.` or `://` outside code, HTML and the "
+       "destinations of links), whose extent GitHub decides by rules this tool does not follow to the character")
+WEB_START = re.compile(r"www\.|://", re.I)
+LINK_SPANS = frozenset(("the text of a link", "a link's destination", "a link's label", "an image's description"))
+EXPANSION = 100000              # what cmark-gfm lets the references of a document expand to, at the least
 
 
 def anchor(tag: str) -> str:
@@ -219,9 +245,251 @@ def anchor_column(line: str, how: str) -> int | None:
     return None if m is None else m.end(2) if how == "heading" else m.end(1) + 2
 
 
-def read_inline(text: str) -> tuple[list[tuple[int, int, str]], list[tuple[int, int, int]]]:
+def skip(text: str, i: int, chars: str) -> int:
+    """Where the run of `chars` that starts at `i` ends."""
+    while i < len(text) and text[i] in chars:
+        i += 1
+    return i
+
+
+def link_destination(text: str, i: int) -> int | None:
+    """Where the destination of a link or a link reference definition that starts at `i` ends, as
+    cmark-gfm reads it (`manual_scan_link_url`), or None: `<…>`, with no `<` or line break in it (a
+    backslash passes the character after it), and something after it; or characters other than white
+    space (`SPACE`), in which parentheses nest at most 32 deep (a backslash escapes the punctuation
+    character after it), up to white space or a `)` that closes nothing, which must follow: an
+    opening parenthesis need not be closed (`u((a)` is read whole before a space). An empty one is
+    read where white space or a `)` follows at once."""
+    n = len(text)
+    if i < n and text[i] == "<":
+        j = i + 1
+        while j < n:
+            c = text[j]
+            if c == ">":
+                return j + 1 if j + 1 < n else None
+            if c in "\n<":
+                return None
+            j += 2 if c == "\\" else 1
+        return None
+    j, depth = i, 0
+    while j < n:
+        c = text[j]
+        if c == "\\" and j + 1 < n and text[j + 1] in ASCII_PUNCTUATION:
+            j += 2
+        elif c == "(":
+            depth += 1
+            if depth > 32:
+                return None
+            j += 1
+        elif c == ")":
+            if not depth:
+                break
+            depth -= 1
+            j += 1
+        elif c in SPACE:
+            break
+        else:
+            j += 1
+    return j if j < n else None
+
+
+def link_title(text: str, i: int) -> int:
+    """The length of the title of a link or a link reference definition that starts at `i`, as
+    cmark-gfm reads it (`scan_link_title`: the longest match of its pattern, in which a backslash
+    before a closing character may escape it or be a character of its own), or 0: `"…"`, `'…'` or
+    `(…)`, closed by the first closing character that no backslash precedes, or, when there is none,
+    by the last closing character of the text; in `(…)`, an opening parenthesis that no backslash
+    precedes ends the text the title may take."""
+    n = len(text)
+    if i >= n or text[i] not in "\"'(":
+        return 0
+    close = ")" if text[i] == "(" else text[i]
+    last = 0
+    for j in range(i + 1, n):
+        c = text[j]
+        if c == close or close == ")" and c == "(":
+            if text[j - 1] != "\\":
+                return j + 1 - i if c == close else last
+            if c == close:
+                last = j + 1 - i
+    return last
+
+
+def link_label(text: str, i: int) -> tuple[str, int] | None:
+    """The link label that starts at `i`, as cmark-gfm reads it (`link_label`): `[`, then characters
+    other than brackets (a backslash escapes the punctuation character after it, an escaped bracket
+    included), at most 1000 bytes (`label_size`), then `]`; its text and where it ends, or None."""
+    n = len(text)
+    if i >= n or text[i] != "[":
+        return None
+    j, size = i + 1, 0
+    while j < n and text[j] not in "[]":
+        if text[j] == "\\" and j + 1 < n and text[j + 1] in ASCII_PUNCTUATION:
+            j, size = j + 2, size + 2
+        else:
+            if text[j] != "\r" or not text.startswith("\n", j + 1):     # a CRLF line break is one byte
+                size += 1 if text[j] < "\x80" else len(text[j].encode("utf-8", "surrogatepass"))
+            j += 1
+        if size > 1000:
+            return None
+    return (text[i + 1:j], j + 1) if j < n and text[j] == "]" else None
+
+
+def label_size(text: str) -> int:
+    """The bytes of a link label as cmark-gfm counts them against its limit of 1000: UTF-8, a CRLF line
+    break one byte (it reads each line without its line break, and ends it with a line feed)."""
+    return len(text.replace("\r\n", "\n").encode("utf-8", "surrogatepass"))
+
+
+def normal_label(label: str) -> str:
+    """A link label as cmark-gfm matches labels: case-folded (by this Python's tables), without the
+    white space around it, each run of white space inside it one space; "" for a label that matches
+    nothing."""
+    return LABEL_SPACE.sub(" ", label.casefold()).strip(" ")
+
+
+def ascii_label(label: str) -> str:
+    """A link label folded as every version of cmark-gfm folds it: ASCII letters in lower case, every
+    other character as it is, white space as `normal_label` has it. Two labels equal so match on GitHub,
+    whatever the Unicode tables of its build."""
+    return LABEL_SPACE.sub(" ", "".join(c.lower() if c < "\x80" else c for c in label)).strip(" ")
+
+
+def unknown(text: str) -> bool:
+    """Whether the text holds a character that this Python's Unicode tables do not have (category Cn):
+    a later Unicode, which GitHub's build may use, may give it a case folding."""
+    return any(c >= "\x80" and unicodedata.category(c) == "Cn" for c in text)
+
+
+class References(NamedTuple):
+    """The link reference definitions of a README, as `read_inline` looks a reference up in them
+    (`resolves`): their labels as `normal_label` and as `ascii_label` folds them, whether one of the
+    labels holds a character this Python does not know, and whether their uses may expand to more than
+    cmark-gfm allows, past which it resolves no reference (`references`)."""
+    labels: frozenset[str]
+    plain: frozenset[str]
+    wild: bool = False
+    full: bool = False
+
+    def resolves(self, key: str) -> bool | None:
+        """Whether cmark-gfm resolves a reference whose label, or text, is `key`: True or False when that
+        is sure, whatever the Unicode tables of GitHub's build, None when it may go either way.
+        - No: a key over 1000 bytes (`label_size`; cmark-gfm looks none up), or one that is only white space.
+        - Yes: a key that matches a label when ASCII letters alone are folded (`ascii_label`), unless the
+          README's references may exceed what cmark-gfm expands (`full`).
+        - No: a key that matches no label when case-folded by this Python (`normal_label`), if neither it
+          nor any label holds a character this Python does not know (`unknown`). Unicode never changes
+          the folding of a character once it has one, so a build of other tables folds each character
+          as this Python does, or not at all (one older than the character), and labels that differ when
+          both are folded by this Python differ for it as well.
+        - Else it may go either way: the key matches a label only when letters outside ASCII are folded,
+          or a character may fold in a way this Python does not know."""
+        if not self.labels or label_size(key) > 1000 or not normal_label(key):
+            return False
+        if ascii_label(key) in self.plain:
+            return None if self.full else True
+        if normal_label(key) in self.labels or self.wild or unknown(key):
+            return None
+        return False
+
+
+def line_end(text: str, i: int) -> int | None:
+    """Where the line break at `i` ends (`\\r`, `\\n` or both), or `i` at the end of the text; None
+    elsewhere."""
+    j = i + (text.startswith("\r", i))
+    j += text.startswith("\n", j)
+    return j if j > i or i >= len(text) else None
+
+
+def blank_and_break(text: str, i: int) -> int:
+    """Past the spaces and tabs at `i`, at most one line break, and the spaces and tabs after it."""
+    i = skip(text, i, " \t")
+    j = line_end(text, i)
+    return i if j is None else skip(text, j, " \t")
+
+
+def link_definition(text: str, i: int) -> tuple[str, int, str] | None:
+    """The link reference definition that starts at `i` (`[`), as cmark-gfm reads it
+    (`cmark_parse_reference_inline`): a label (`link_label`) with a character other than white space,
+    `:`, a destination (`link_destination`) after spaces and at most one line break, then, after
+    spaces and at most one line break, a title (`link_title`), then spaces and tabs to the end of the
+    line; when more follows the title on its line, the definition ends after its destination, which
+    must end its line, and it still has the title (cmark-gfm goes back without dropping what it
+    scanned). Its label, where it ends (after the line break) and its title as written (quotes
+    included, "" for none), or None."""
+    label = link_label(text, i)
+    if label is None or not label[0].strip(SPACE) or not text.startswith(":", label[1]):
+        return None
+    j = blank_and_break(text, label[1] + 1)
+    url = link_destination(text, j)
+    if url is None:
+        return None
+    j = blank_and_break(text, url)
+    title = link_title(text, j) if j != url else 0
+    end = line_end(text, skip(text, j + title if title else url, " \t"))
+    if end is None and title:
+        end = line_end(text, skip(text, url, " \t"))
+    return None if end is None else (label[0], end, text[j:j + title])
+
+
+def definitions(text: str) -> list[tuple[str, int, str]]:
+    """The link reference definitions that a paragraph's text (each of its lines followed by a line
+    break) opens with, as cmark-gfm reads them when it closes the paragraph
+    (`resolve_reference_link_definitions`), each as `link_definition` gives it."""
+    i, out = 0, []
+    while text.startswith("[", i) and (d := link_definition(text, i)):
+        out.append(d)
+        i = d[1]
+    return out
+
+
+def link_definitions(text: str) -> tuple[int, list[str]]:
+    """How many characters the link reference definitions that a paragraph's text opens with take
+    (`definitions`), and their labels."""
+    found = definitions(text)
+    return (found[-1][1] if found else 0), [d[0] for d in found]
+
+
+def link_end(text: str, i: int, inner: int, after: bool, refs: References | frozenset[str],
+             doubt: list[int] | None = None) -> tuple[int, str] | None:
+    """Where the link or image whose text, from `inner`, ends at the `]` at `i` ends, and what is read
+    after that text, as cmark-gfm reads it (`handle_close_bracket`); None when there is none:
+    - an inline link: `(`, a destination (`link_destination`) and a title (`link_title`), each after
+      white space, then `)`;
+    - else a reference link: a label (`link_label`) with a character other than white space, or, for
+      none or `[]` when no bracket opened after its own `[`, its text, that the definitions `refs`
+      resolve (`References.resolves`; a set of labels as `normal_label` folds them resolves those).
+      When that may go either way, the `]` is put in `doubt` and read as no link."""
+    if text.startswith("(", i + 1):
+        url = link_destination(text, skip(text, i + 2, PADDING))
+        if url is not None:
+            start = skip(text, url, PADDING)
+            end = skip(text, start if start == url else start + link_title(text, start), PADDING)
+            if text.startswith(")", end):
+                return end + 1, "a link's destination"
+    label = link_label(text, i + 1)
+    if label is not None and label[0].strip(SPACE):
+        key, end = label
+    elif not after:
+        key, end = text[inner:i], label[1] if label is not None else i + 1
+    else:
+        return None
+    if isinstance(refs, References):
+        found = refs.resolves(key)
+    else:
+        found = label_size(key) <= 1000 and normal_label(key) in refs
+    if found is None and doubt is not None:
+        doubt.append(i)
+    return (end, "a link's label") if found else None
+
+
+def read_inline(text: str, refs: References | frozenset[str] = frozenset(), doubt: list[int] | None = None
+                ) -> tuple[list[tuple[int, int, str]], list[tuple[int, int, int]], list[tuple]]:
     """How GitHub's parser, cmark-gfm, reads the inline text of a paragraph (its lines joined by line
-    breaks), from left to right, each construct from where the one before ends:
+    breaks), the link reference definitions of its README being `refs` (`link_end`; the `]` of each
+    reference that may resolve either way goes to `doubt`, and is read as no link: cmark-gfm reads the
+    text as this function does when `doubt` stays empty), from left to right, each construct from where
+    the one before ends:
     - a backslash escapes the punctuation character after it (it opens nothing), outside a code span
       only;
     - a run of backticks opens a code span, closed by the next run of the same length, inside which a
@@ -232,19 +500,28 @@ def read_inline(text: str) -> tuple[list[tuple[int, int, str]], list[tuple[int, 
       may hold anything, a processing instruction, a comment, a CDATA section, a declaration (after a
       `<!--` that no `-->` closes, none of the last three is read);
     - outside brackets, a bare web address (`web_link`);
-    - a link: `[`, or `![` for an image, and the next `]` (the brackets nest) followed by a destination
-      and a title, `(…)`; its text, and its destination; or an image's description and destination,
-      which GitHub puts into the image's attributes; no link is in a link;
+    - a link: `[`, or `![` for an image (not `![^`), and the next `]` (the brackets nest), which ends a
+      link when `link_end` reads an inline link or a reference link there; its text, and its
+      destination or label; or an image's description with its destination or label, which GitHub
+      puts into the image's attributes; after a link, no `[` opens a link until another `[` is read
+      (cmark-gfm's `no_link_openers`: the `[` of a link around a link opens none, unless a `[`
+      follows the inner link inside it), while `![` still opens an image;
     - a run of `*` or `_`, or one or two `~`, is an emphasis delimiter, which may open and may close
       as CommonMark's flanking rules say (`flanking`; the characters around a run of `*` or `_` are
       read past any `~`, as cmark-gfm does); brackets `[`, `![` and `]` bound links.
     Return the spans whose characters GitHub takes as written, where no delimiter is and an anchor
-    put in is no anchor, as (start, end, what); and how the delimiters pair (`pair_delimiters`), as
-    (start of the opening run, start of the closing run, characters used). A reference link (`[a][b]`)
-    is read as text: its brackets bound nothing."""
+    put in is no anchor, as (start, end, what); how the delimiters pair (`pair_delimiters`), as (start
+    of the opening run, start of the closing run, characters used); and the tokens they were paired
+    from: each delimiter run that may open or close, or has a character around it whose class
+    `classless` leaves open, as ("run", start, length, character, can open, can close, the character
+    before it, the character after it), and the brackets, as ("[", image) and ("]", whether it ends a
+    link)."""
     spans: list[tuple[int, int, str]] = []
-    tokens: list[tuple] = []        # ("run", start, length, character, can open, can close), ("[", image), ("]", link)
-    brackets: list[list] = []       # the open brackets: [start, image, active]; inside one no web address is read
+    tokens: list[tuple] = []
+    # the open brackets: [start, image, a bracket opened after it, where its text starts]; inside one no
+    # web address is read
+    brackets: list[list] = []
+    no_link = False                 # whether a link was read since the last `[`
     i, n = 0, len(text)
     bang = True                     # whether `<!` may open raw HTML
     scanned, ticks = False, {}      # whether a search for a closing run reached the end; the runs it passed
@@ -278,16 +555,17 @@ def read_inline(text: str) -> tuple[list[tuple[int, int, str]], list[tuple[int, 
                 spans.append((i, m.end(), what))
             i = m.end() if m is not None else i + 1
         elif c == "]" and brackets:
-            start, image, active = brackets.pop()
-            m = LINK_TAIL.match(text, i) if active else None
-            tokens.append(("]", m is not None))
-            if m and image:
-                spans.append((start, m.end(), "an image's description"))     # GitHub puts it in an attribute
-            elif m:
-                spans += [(start, i + 1, "the text of a link"), (i + 1, m.end(), "a link's destination")]
-                for b in brackets:
-                    b[2] = False                                    # no link in a link
-            i = m.end() if m else i + 1
+            start, image, after, inner = brackets.pop()
+            link = link_end(text, i, inner, after, refs, doubt) if image or not no_link else None
+            tokens.append(("]", link is not None))
+            if link and image:
+                spans.append((start, link[0], "an image's description"))     # GitHub puts it in an attribute
+            elif link:
+                spans.append((start, i + 1, "the text of a link"))
+                if link[0] > i + 1:
+                    spans.append((i + 1, link[0], link[1]))
+                no_link = True                                      # no link in a link
+            i = link[0] if link else i + 1
         elif not brackets and (m := web_link(text, i)):
             spans.append((i, m, "a web address"))
             i = m
@@ -300,17 +578,21 @@ def read_inline(text: str) -> tuple[list[tuple[int, int, str]], list[tuple[int, 
                 a -= 1
             while c != "~" and b < n and text[b] == "~":
                 b += 1
-            can_open, can_close = flanking(text[a] if a >= 0 else "\n", text[b] if b < n else "\n", c)
-            if (can_open or can_close) and (c != "~" or j - i <= 2):
-                tokens.append(("run", i, j - i, c, can_open, can_close))
+            before, after = text[a] if a >= 0 else "\n", text[b] if b < n else "\n"
+            can_open, can_close = flanking(before, after, c)
+            if (can_open or can_close or classless(before) or classless(after)) and (c != "~" or j - i <= 2):
+                tokens.append(("run", i, j - i, c, can_open, can_close, before, after))
             i = j
-        elif c == "[" or c == "!" and text.startswith("[", i + 1):
+        elif c == "[" or c == "!" and text.startswith("[", i + 1) and not text.startswith("^", i + 2):
+            if brackets:
+                brackets[-1][2] = True
+            no_link = no_link and c == "!"
             tokens.append(("[", c == "!"))
-            brackets.append([i, c == "!", True])
+            brackets.append([i, c == "!", False, i + 1 + (c == "!")])
             i += 1 if c == "[" else 2
         else:
             i += 1
-    return spans, pair_delimiters(tokens)
+    return spans, pair_delimiters(tokens), tokens
 
 
 def inline_spans(text: str) -> list[tuple[int, int, str]]:
@@ -319,25 +601,108 @@ def inline_spans(text: str) -> list[tuple[int, int, str]]:
 
 
 def space(c: str) -> bool:
-    """A white space character as cmark-gfm counts it."""
-    return c in " \t\n\v\f\r\xa0\u1680\u202f\u205f\u3000" or "\u2000" <= c <= "\u200a"
+    """A white space character as cmark-gfm counts it for emphasis (`cmark_utf8proc_is_space`, a fixed
+    list: a vertical tab is none)."""
+    return c in " \t\n\f\r\xa0\u1680\u202f\u205f\u3000" or "\u2000" <= c <= "\u200a"
 
 
 def punctuation(c: str) -> bool:
-    """A punctuation character as cmark-gfm counts it for emphasis: ASCII punctuation, or a Unicode
-    punctuation character (category P)."""
+    """A punctuation character as this Python counts it, which cmark-gfm's emphasis rules also do for an
+    ASCII character: ASCII punctuation, or a Unicode punctuation character (category P). For a
+    character outside ASCII GitHub's build may count otherwise (`classless`)."""
     return c in ASCII_PUNCTUATION or unicodedata.category(c)[0] == "P"
 
 
-def flanking(before: str, after: str, c: str) -> tuple[bool, bool]:
+def classless(c: str) -> bool:
+    """Whether the class of a character for the emphasis rules may differ between this Python and
+    GitHub's build: a character outside ASCII that is no white space (`space`, a list every build has) is
+    punctuation or not by the Unicode tables of the build (U+166D is punctuation for the bundled build
+    and not for this Python, U+2E52 the other way round), and CommonMark from 0.31 counts symbols as
+    well."""
+    return c >= "\x80" and not space(c)
+
+
+def flanking(before: str, after: str, c: str, classes: dict[str, bool] | None = None) -> tuple[bool, bool]:
     """Whether a run of `c` between the characters `before` and `after` (a line break at either end
     of the text) may open emphasis, and may close it: CommonMark's left- and right-flanking rules, and
-    for `_`, its rules inside a word."""
-    left = not space(after) and (not punctuation(after) or space(before) or punctuation(before))
-    right = not space(before) and (not punctuation(before) or space(after) or punctuation(after))
+    for `_`, its rules inside a word; `classes` says which characters to take as punctuation, or not,
+    in place of `punctuation`."""
+    def punct(x: str) -> bool:
+        return classes[x] if classes and x in classes else punctuation(x)
+    left = not space(after) and (not punct(after) or space(before) or punct(before))
+    right = not space(before) and (not punct(before) or space(after) or punct(after))
     if c == "_":
-        return left and (not right or punctuation(before)), right and (not left or punctuation(after))
+        return left and (not right or punct(before)), right and (not left or punct(after))
     return left, right
+
+
+def readings(*runs: tuple) -> list[list[tuple[bool, bool]]]:
+    """The flags (`flanking`) of the delimiter runs (tokens of `read_inline`), for each class of the
+    characters around them that `classless` leaves open: each taken as punctuation and as none."""
+    chars = sorted({c for t in runs for c in t[6:8] if classless(c)})
+    return [[flanking(t[6], t[7], t[3], dict(zip(chars, guess))) for t in runs]
+            for guess in itertools.product((False, True), repeat=len(chars))]
+
+
+def taken_whole(old: list[tuple], new: list[tuple], at: int, width: int) -> bool:
+    """Whether every delimiter run whose flags the anchor (of `width` characters, put in at `at`) may
+    change closes on the first run of the text, whatever the classes of the characters around the runs
+    (`readings`): in both texts, the token list holds no bracket before it, it may close, the first run
+    is of its character and its length (one or two) and may open and not close, and no run of its
+    character between the two may open or close. cmark-gfm then pairs the two in both texts, and uses
+    them up: the closers before it pair only runs between the two (none is before the first run), the
+    search for an opener passes over the runs of other characters, and the rule of three never parts
+    two runs of one length under three. The runs paired before and after are the same in both texts,
+    so the pairs are the same whatever the classes of other characters. The closing ** of a label at the
+    start of its paragraph, with no link before it and no `*` in its title, is such a run."""
+    where = {t[1] + (t[1] >= at) * width: k for k, t in enumerate(old) if t[0] == "run"}
+    if len(where) != sum(t[0] == "run" for t in new):
+        return False
+    for k, t in enumerate(new):
+        if t[0] != "run":
+            continue
+        j = where.get(t[1])
+        if j is None or old[j][2:4] != t[2:4]:
+            return False
+        if all(a == b for a, b in readings(old[j], t)):
+            continue
+        if t[2] > 2 or not j or not k or any(x[0] != "run" for x in old[:j] + new[:k]) \
+                or old[0][2:4] != t[2:4] or new[0][2:4] != t[2:4]:
+            return False
+        between = [x for x in old[1:j] + new[1:k] if x[3] == t[3]]
+        if len({c for x in between + [old[0], new[0], old[j], t] for c in x[6:8] if classless(c)}) > 8:
+            return False
+        for flags in readings(old[0], new[0], old[j], t, *between):
+            if flags[0] != (True, False) or flags[1] != (True, False) or not flags[2][1] or not flags[3][1] \
+                    or any(f != (False, False) for f in flags[4:]):
+                return False
+    return True
+
+
+def pairs_unsure(old: list[tuple], new: list[tuple], at: int, width: int) -> bool:
+    """Whether the delimiters of a text, whose tokens are `old` (`read_inline`), and of the text with an
+    anchor of `width` characters put in at `at`, whose tokens are `new`, may pair otherwise for GitHub
+    than for this tool, which reads them the same: with some class of the characters around the runs
+    that `classless` leaves open. Not when the anchor changes the flags of no run, or only of runs that
+    are paired and used up alike in both texts whatever those classes (`taken_whole`); else each such
+    character is taken as punctuation and as none, in every combination, and the pairs are compared
+    again (more combinations than 100,000 runs' worth of pairing count as unsure: more than eight such
+    characters, or a very long text)."""
+    runs = [t for t in old if t[0] == "run"], [t for t in new if t[0] == "run"]
+    chars = sorted({c for t in runs[0] + runs[1] for c in t[6:8] if classless(c)})
+    if not chars:
+        return False                    # the classes are this Python's, as `anchor_changes` compared them
+    if taken_whole(old, new, at, width):
+        return False
+    if len(chars) > 8 or 2 ** len(chars) * len(runs[1]) > 100000:
+        return True
+    for guess in itertools.product((False, True), repeat=len(chars)):
+        classes = dict(zip(chars, guess))
+        old_pairs, new_pairs = (pair_delimiters([t[:4] + flanking(t[6], t[7], t[3], classes) + t[6:]
+                                                 if t[0] == "run" else t for t in tokens]) for tokens in (old, new))
+        if sorted(new_pairs) != sorted((a + (a >= at) * width, b + (b >= at) * width, k) for a, b, k in old_pairs):
+            return True
+    return False
 
 
 def pair_delimiters(tokens: list[tuple]) -> list[tuple[int, int, int]]:
@@ -412,9 +777,10 @@ def pair_delimiters(tokens: list[tuple]) -> list[tuple[int, int, int]]:
 
 def web_link(text: str, i: int) -> int | None:
     """Where a bare web address that GitHub links, starting at `i`, ends, or None: `http://`, `https://`
-    or `ftp://` (in any case, after no letter) and a letter or digit, or `www.` (after a space, `*`,
-    `_`, `~`, `(` or nothing), whose host has no `_` in its last two parts, to the next space or `<`,
-    without the punctuation that ends it (`web_link_end`)."""
+    or `ftp://` (in any case, after no letter) and a letter or digit, or `www.` (after a space, a tab,
+    a line break, `*`, `_`, `~`, `(` or nothing: cmark-gfm's `cmark_isspace`, which takes no other white
+    space), whose host has no `_` in its last two parts, to the next space or `<`, without the
+    punctuation that ends it (`web_link_end`)."""
     m = SCHEME_LINK.match(text, i)
     if m:
         if i and text[i - 1].isascii() and text[i - 1].isalpha():
@@ -422,7 +788,7 @@ def web_link(text: str, i: int) -> int | None:
         host = HOST.match(text, m.start(1)).group()
     else:
         m = WWW_LINK.match(text, i)
-        if m is None or i and text[i - 1] not in "*_~(" and not space(text[i - 1]):
+        if m is None or i and text[i - 1] not in " \t\n\r*_~(":
             return None
         host = HOST.match(text, i).group()
     if "_" in "".join(host.split(".")[-2:]):
@@ -469,10 +835,22 @@ class Blocks(NamedTuple):
       (blank, or only the marks of its containers) has none;
     - `text`: for a line of a paragraph, or of the text of a setext heading, the first line of that
       text and the offset where the line's own text starts in it;
-    - `code`: the lines of the indented code blocks, with the blank lines between two of their lines."""
+    - `code`: the lines of the indented code blocks, with the blank lines between two of their lines;
+    - `definitions`: the lines of the link reference definitions (`link_definitions`), which are no
+      paragraph's text (`text` leaves them out, `kind` keeps the block a paragraph that goes on after
+      them has, as cmark-gfm's positions do);
+    - `labels`: the labels of those definitions (`normal_label`), which the README's reference links
+      may use;
+    - `opening`: for the first line of the text of a paragraph that opens with definitions, the lines
+      of those definitions that cmark-gfm read with that text, as (line, offset of its text);
+    - `refs`: the definitions as `read_inline` looks references up in them (`references`)."""
     kind: dict[int, str]
     text: dict[int, tuple[int, int]]
     code: set[int]
+    definitions: set[int]
+    labels: frozenset[str]
+    opening: dict[int, tuple[tuple[int, int], ...]]
+    refs: References = References(frozenset(), frozenset())
 
 
 # the blocks whose lines are no place for an anchor: what each is, what it does with an anchor on a line
@@ -480,15 +858,27 @@ class Blocks(NamedTuple):
 LITERAL = {"code": ("an indented code block", "which shows it as text", "which would show the anchor as text"),
            "fence": ("a fenced code block", "which shows it as text", "which would show the anchor as text"),
            "html": ("an HTML block", "which GitHub passes on as raw HTML",
-                    "which GitHub would pass on as raw HTML, reading no Markdown in it")}
+                    "which GitHub would pass on as raw HTML, reading no Markdown in it"),
+           "definition": ("a link reference definition", "which GitHub does not show",
+                          "which GitHub does not show: the anchor would go into it, or break it")}
+
+
+def literal(blocks: Blocks, no: int) -> str | None:
+    """The key of `LITERAL` for the line `no`: the block whose text it is, when an anchor there would be
+    no anchor (a link reference definition, a code block, an HTML block); else None."""
+    if no in blocks.definitions:
+        return "definition"
+    return blocks.kind.get(no) if blocks.kind.get(no) in LITERAL else None
 
 
 class _Block:
     """A block of `read_blocks`: its kind, the block it is in, its last child, whether it is open, what
     it needs (a list's marker, an item's content column, a fence, the text that ends an HTML block,
     whether a paragraph was tried as a table's header, or the line of that header), how many
-    blocks it holds, and the lines of its text or code as (line, offset of its text, blank)."""
-    __slots__ = ("kind", "parent", "last", "open", "data", "children", "lines")
+    blocks it holds, the lines of its text or code as (line, offset of its text, blank), and, for a
+    paragraph, how many of its first lines are link reference definitions, and from which of its lines
+    cmark-gfm last read them."""
+    __slots__ = ("kind", "parent", "last", "open", "data", "children", "lines", "defined", "start")
 
     def __init__(self, kind: str, parent: _Block | None, data=None):
         self.kind, self.parent, self.data = kind, parent, data
@@ -496,6 +886,7 @@ class _Block:
         self.open = True
         self.children = 0
         self.lines: list[tuple[int, int, bool]] = []
+        self.defined = self.start = 0
 
 
 class _Cursor:
@@ -562,17 +953,6 @@ def html_start(s: str, pos: int, lone_tag: bool) -> int | None:
     return next((k for k, (start, _end) in enumerate(HTML_BLOCK) if (lone_tag or k < 6) and start.match(s, pos)), None)
 
 
-def definitions_only(text: str) -> bool:
-    """Whether a paragraph's text is link reference definitions and nothing else (`LINK_DEFINITION`)."""
-    i = 0
-    while i < len(text):
-        m = LINK_DEFINITION.match(text, i)
-        if m is None or m.end() == i:
-            return False
-        i = m.end()
-    return True
-
-
 def table_cells(row: str) -> int:
     """The cells of a line as cmark-gfm counts them in a table's row (`row_from_string`): an optional
     leading `|`, then cells, each text (an escaped `\\|` included) or nothing before a `|`; 0 for a
@@ -605,7 +985,8 @@ def read_blocks(lines: list[str]) -> Blocks:
     2. Where the blocks it goes on in end, it opens blocks (`open_new_blocks`), as long as each it
        opens can hold another: a quote, an ATX heading, a fence, an HTML block (one that starts with a
        lone tag cannot interrupt a paragraph), the underline of a setext heading (under a paragraph
-       that is not only link definitions), a thematic break, a list item (indented less than four
+       that is not only link reference definitions, which it reads, `resolve`; under one that is, the
+       line goes on in the paragraph), a thematic break, a list item (indented less than four
        columns; one that interrupts a paragraph has text, and is numbered 1 if ordered; its content
        column is after the spaces that follow its marker, or one column after the marker when five
        or more, or none but the line's end, follow it), an indented code block (four columns or more,
@@ -618,22 +999,40 @@ def read_blocks(lines: list[str]) -> Blocks:
        line); else the blocks it does not go on in are closed, and its text goes to the block left
        open (an HTML block ends on the line holding the text that ends its type), or to a new
        paragraph. A blank line goes to no paragraph.
-    A paragraph that is closed, or underlined as a setext heading, while its text is link reference
-    definitions only (`definitions_only`) is none: it is removed from its container, and a list item
-    left with no block ends at the next blank line."""
+    When a paragraph is closed (or, at the end, left open), cmark-gfm reads the link reference
+    definitions its text opens with (`resolve`); a paragraph that is nothing else is none: it is
+    removed from its container, and a list item left with no block ends at the next blank line. A
+    paragraph that becomes a table reads none. The lines of the definitions are kept, as definitions
+    (`Blocks.definitions`), with their labels."""
     kind: dict[int, str] = {}
     paragraphs: list[_Block] = []
     codes: list[_Block] = []
+    defined: set[int] = set()
+    labels: set[str] = set()
+    found: list[tuple[str, str]] = []           # each definition's label, and its text with the title it scanned
 
-    def definitions(para: _Block) -> bool:
-        no, at, _blank = para.lines[0]
-        return lines[no - 1][at:].startswith("[") \
-            and definitions_only("\n".join(lines[n - 1][k:] for n, k, _b in para.lines))
+    def resolve(para: _Block) -> bool:
+        """Read the link reference definitions that what is left of the paragraph's text opens with
+        (`definitions`, each of its lines followed by a line break): their lines are definitions and
+        leave the paragraph's text; whether text is left."""
+        rows, para.start = para.lines[para.defined:], para.defined
+        if not rows or not lines[rows[0][0] - 1].startswith("[", rows[0][1]):
+            return bool(rows)
+        text = "".join(lines[no - 1][at:] + "\n" for no, at, _b in rows)
+        start = 0
+        for label, end, title in definitions(text):
+            found.append((label, text[start:end] + title))
+            labels.add(normal_label(label))
+            start = end
+        count = text.count("\n", 0, start)
+        defined.update(no for no, _at, _b in rows[:count])
+        para.defined += count
+        return para.defined < len(para.lines)
 
     def close(block: _Block) -> _Block:
-        """Close the block (a paragraph of link definitions only is removed); its container."""
+        """Close the block (a paragraph of link reference definitions only is removed); its container."""
         block.open = False
-        if block.kind == "para" and block.data != "definitions" and definitions(block):
+        if block.kind == "para" and block.data != "definitions" and not resolve(block):
             block.data = "definitions"
             block.parent.children -= 1
             if block.parent.last is block:
@@ -733,7 +1132,7 @@ def read_blocks(lines: list[str]) -> Blocks:
             elif not indented and c == "<" and (t := html_start(s, ln.first, container.kind != "para")) is not None:
                 container = add_child(container, "html", HTML_BLOCK[t][1])
             elif not indented and c in "=-" and container.kind == "para" and SETEXT_LINE.match(s, ln.first):
-                if not definitions(container):
+                if resolve(container):
                     container.kind = kind[no] = "heading"
                     ln.advance(len(s) - ln.offset, False)
             elif not indented and c in "-*_" and not (container.kind == "para" and not every) \
@@ -803,22 +1202,61 @@ def read_blocks(lines: list[str]) -> Blocks:
             container.lines.append((no, ln.first, False))
         current = container
     text: dict[int, tuple[int, int]] = {}
+    opening: dict[int, tuple[tuple[int, int], ...]] = {}
     for p in paragraphs:
-        if p.data == "definitions" or p.open and p.kind == "para" and definitions(p):
+        if p.open and p.kind == "para" and p.data != "definitions" and not resolve(p):
+            p.data = "definitions"
+        if p.data == "definitions":
             continue
-        for no, at, _blank in p.lines:
+        if p.start < p.defined and p.kind != "table":
+            opening[p.lines[p.defined][0]] = tuple((no, at) for no, at, _b in p.lines[p.start:p.defined])
+        for k, (no, at, _blank) in enumerate(p.lines):
             if p.kind == "table" and no >= p.data:
                 kind[no] = "table"
             else:
                 kind[no] = "heading" if p.kind == "heading" else "para"
-                text[no] = (p.lines[0][0], at)
+                if k >= p.defined:
+                    text[no] = (p.lines[p.defined][0], at)
     code: set[int] = set()
     for b in codes:
         rows = b.lines
         while rows and rows[-1][2]:
             rows.pop()
         code.update(no for no, _at, _blank in rows)
-    return Blocks(kind, text, code)
+    labels.discard("")
+    return Blocks(kind, text, code, defined, frozenset(labels), opening, references(lines, found))
+
+
+def references(lines: list[str], found: list[tuple[str, str]]) -> References:
+    """The link reference definitions of a README's lines, each as (label, its text followed by the title
+    it scanned), as `read_inline` looks references up in them; and whether their uses may expand to more
+    bytes than cmark-gfm allows (`References.full`), past which it resolves no reference: `EXPANSION` or
+    the size of the document, whichever is larger (`max_ref_size`; the README's text without anchors is
+    no larger than the document GitHub renders).
+    The bound is the number of `[` in the README times the most that one definition may expand to. It
+    is at least what cmark-gfm counts, whatever labels it matches and however it folds or reads them:
+    - every reference it resolves closes a `[` (or `![`) that it read as an opener, and takes that off
+      its stack, so it resolves at most as many references as its text holds `[`. Its text is the
+      README's with characters taken away or replaced, none by a `[`: the marks of containers, a CRLF
+      line break read as one byte, `\\|` in a table's cell read as `|` (so `[a\\|b]` there is looked up
+      as `a|b`), a NUL read as U+FFFD (a README with a NUL is not tagged at all: `unread`); an entity
+      such as `&#91;` is text, never a bracket;
+    - a reference counts the destination and the title of its definition as cmark-gfm stores them:
+      unescaped, which takes bytes away, with entities decoded, which adds one byte each at most
+      (`&nLt;`, five bytes, decodes to six), a tab that a container takes in part read as up to three
+      spaces, and the title being the one it scanned, also when it ended the definition before that
+      title and kept it (`link_definition`). So none counts more than the bytes of its definition's text
+      and of the title it scanned (a title inside the text is counted twice, which only makes the bound
+      larger), one more for each `&` and two more for each tab or NUL."""
+    if not found:
+        return References(frozenset(), frozenset())
+    wild = any(unknown(label) for label, _text in found)
+    largest = max(len(text.encode("utf-8", "surrogatepass")) + text.count("&") + 2 * (text.count("\t") + text.count("\0"))
+                  for _label, text in found)
+    whole = "\n".join(lines)
+    full = whole.count("[") * largest > max(EXPANSION, len(whole.encode("utf-8", "surrogatepass")))
+    labels = frozenset(normal_label(label) for label, _text in found) - {""}
+    return References(labels, frozenset(ascii_label(label) for label, _text in found), wild, full)
 
 
 def code_lines(lines: list[str]) -> set[int]:
@@ -843,58 +1281,98 @@ def paragraph(lines: list[str], blocks: Blocks, no: int) -> tuple[str, int]:
     return "\n".join(parts), shift
 
 
-def anchor_changes(text: str, at: int, read: tuple | None = None) -> str | None:
-    """What an anchor put into `text` at `at` would change in how GitHub reads it (`read_inline`, or
-    `read` if it is given), or None: raw HTML left open before it would take it in (a span would
-    change), or the emphasis delimiters would pair otherwise (the character after a run of them would
-    be `<`, which may let the run open emphasis as well as close it)."""
+def anchor_changes(text: str, at: int, read: tuple | None = None, refs: References | frozenset[str] = frozenset(),
+                   doubt: list[int] | None = None) -> str | None:
+    """What an anchor put into `text` at `at` would change in how GitHub reads it (`read_inline` with
+    the definitions `refs`, or `read` if it is given; a reference that may resolve either way goes to
+    `doubt`), or None: raw HTML left open before it would take it in (a span would change), a link or
+    image would end elsewhere or no longer be one, or the emphasis delimiters would pair otherwise (the
+    character after a run of them would be `<`, which may let the run open emphasis as well as close
+    it), for this Python's classes of characters (`PAIRING`) or for one that GitHub's build may have
+    (`pairs_unsure`, `CLASSES`)."""
     tag = anchor("2bbbbb")                   # every tag has characters of the same kinds
-    spans, pairs = read or read_inline(text)
-    new_spans, new_pairs = read_inline(text[:at] + tag + text[at:])
-    if sorted(new_spans) != sorted([(a + (a >= at) * len(tag), b + (b > at) * len(tag), what) for a, b, what in spans]
-                                   + [(at + a, at + b, what) for a, b, what in inline_spans(tag)]):
-        return ALONE
+    spans, pairs, tokens = read or read_inline(text, refs, doubt)
+    new_spans, new_pairs, new_tokens = read_inline(text[:at] + tag + text[at:], refs, doubt)
+    moved = sorted([(a + (a >= at) * len(tag), b + (b > at) * len(tag), what) for a, b, what in spans]
+                   + [(at + a, at + b, what) for a, b, what in inline_spans(tag)])
+    if sorted(new_spans) != moved:
+        other = lambda found: [x for x in found if x[2] not in LINK_SPANS]  # noqa: E731
+        return ALONE if other(sorted(new_spans)) != other(moved) else LINKED
     if sorted(new_pairs) != sorted((a + (a >= at) * len(tag), b + (b >= at) * len(tag), k) for a, b, k in pairs):
         return PAIRING
+    if pairs_unsure(tokens, new_tokens, at, len(tag)):
+        return CLASSES
     return None
 
 
 def skip_reason(lines: list[str], unit: gen.Unit, blocks: Blocks) -> str | None:
     """Why an anchor on the line of `unit` would be wrong, or None. `lines` are the README's lines
     without anchors, `blocks` their blocks (`read_blocks`).
-    - A unit on a line of an indented or fenced code block, which shows the anchor as text, or of an
-      HTML block, which passes the line on as raw HTML.
+    - A unit on a line of an indented or fenced code block, which shows the anchor as text, of an
+      HTML block, which passes the line on as raw HTML, or of a link reference definition, which
+      GitHub does not show (`literal`).
     - A bold label that does not open a block: the line before it is text (neither blank nor absent,
       nor a heading or a code fence that ends a block), and the label is no list item. Such a line
       renders inside the paragraph above it, and is most often a bold id in running prose.
+    - A bold label on a row of a table, whose cells GitHub reads one by one, or in a paragraph whose last
+      line GitHub reads as a table's header row (`TABLE_ABOVE`).
     - A shape whose rendering the anchor would change: a label closed by `***` (the anchor would split
       the delimiter), a label whose closing `**` lies inside a span that GitHub takes as written
-      (`inline_spans` of its paragraph: a code span, where the anchor would show as text, raw HTML, an
-      autolink, a web address, a link's destination) or inside `$…$` math, a closing `**` that closes
+      (`read_inline` of its paragraph, with the README's link reference definitions: a code span, where
+      the anchor would show as text, raw HTML, an autolink, a web address, a link's text, destination
+      or label, an image's description) or inside `$…$` math, a closing `**` that closes
       nothing (escaped or after a space, where the anchor would sit inside the label's text; or after
       punctuation and before a letter or digit, where the anchor would make it close), a heading
       whose text ends in a backslash (which would escape the anchor), an anchor that would not stand
-      alone or would make the emphasis around it pair otherwise (`anchor_changes`)."""
+      alone, would change a link, or would make the emphasis around it pair otherwise
+      (`anchor_changes`), or would break a link reference definition that opens its paragraph
+      (`definitions_change`).
+    - A heading or a paragraph whose reading, with the anchor or without, meets a reference that GitHub
+      may resolve otherwise than this tool can tell (`References.resolves`), which may decide all of
+      the above; or whose text this tool does not read as GitHub may, whatever the anchor would do
+      (`outright`).
+    - A heading for the generator that is no ATX heading for GitHub, or one whose text is not the
+      generator's: GitHub keeps around it the white space other than spaces and tabs that the generator
+      leaves out (`NOT_A_HEADING`)."""
     line = lines[unit.line - 1]
-    if blocks.kind.get(unit.line) in LITERAL:
-        what, _note, would = LITERAL[blocks.kind[unit.line]]
+    block = literal(blocks, unit.line)
+    if block:
+        what, _note, would = LITERAL[block]
         return f"the line is in {what}, {would}"
+    doubt: list[int] = []
     if unit.how == "heading":
-        text = gen.HEADING.match(line).group(2)
+        m = gen.HEADING.match(line)
+        if blocks.kind.get(unit.line) != "heading" or unit.line in blocks.text \
+                or line[:m.start(2)].strip("# \t") or line[m.end(2):].rstrip("\r").strip("# \t"):
+            return NOT_A_HEADING
+        text = m.group(2)
         if (len(text) - len(text.rstrip("\\"))) % 2:
             return "the heading's text ends in a backslash, which would escape the anchor"
-        return anchor_changes(text, len(text))
+        read = read_inline(text, blocks.refs, doubt)
+        changes = None if doubt else outright(text, read, blocks.refs) or \
+            anchor_changes(text, len(text), read, blocks.refs, doubt)
+        return UNSURE if doubt else changes
     prev = lines[unit.line - 2] if unit.line > 1 else ""
     if prev.strip() and line.lstrip().startswith("**") and not gen.HEADING.match(prev) \
             and not gen.FENCE_CLOSE.match(prev):
         return PROSE + "; a blank line before it makes it a label"
+    if blocks.kind.get(unit.line) == "table":
+        return TABLE
+    if unit.line in blocks.text:
+        last = unit.line
+        while blocks.text.get(last + 1, (0, 0))[0] == blocks.text[unit.line][0]:
+            last += 1
+        if blocks.kind.get(last + 1) == "table":
+            return TABLE_ABOVE
     m = gen.BOLD.match(line)
     close = m.end(1)                     # where the closing `**` starts
     before, after = line[close - 1], line[close + 2:close + 3]
     if after == "*":
         return "the label closes with ***, which the anchor would split"
     text, shift = paragraph(lines, blocks, unit.line)
-    read = read_inline(text)
+    read = read_inline(text, blocks.refs, doubt)
+    if doubt:
+        return UNSURE
     inside = next((what for a, b, what in read[0] if a < close + shift < b), None)
     if inside:
         return f"the closing ** of the label lies inside {inside}"
@@ -904,7 +1382,81 @@ def skip_reason(lines: list[str], unit: gen.Unit, blocks: Blocks) -> str | None:
         return "the closing ** of the label closes nothing"
     if punctuation(before) and after and not after.isspace() and not punctuation(after):
         return "the closing ** of the label closes nothing, and the anchor would make it close"
-    return anchor_changes(text, close + shift + 2, read)
+    reason = outright(text, read, blocks.refs)
+    if reason:
+        return reason
+    changes = anchor_changes(text, close + shift + 2, read, blocks.refs, doubt)
+    if doubt:
+        return UNSURE
+    return changes or definitions_change(lines, blocks, unit.line, text, close + shift + 2)
+
+
+def outright(text: str, read: tuple, refs: References) -> str | None:
+    """Why a heading's text, or a label's paragraph, read as `read` (`read_inline`), is no place for an
+    anchor whatever the anchor would change, or None; each a construct that this tool does not read as
+    GitHub may:
+    - `[^`, which GitHub, with footnotes on, may read as a footnote reference, and then shows the text
+      up to the next `]` as written, whether a footnote is defined or not (`CARET`);
+    - a `[` while the README's references may expand past what cmark-gfm allows (`References.full`):
+      any bracket may then be a reference that GitHub does not resolve (`UNSURE`);
+    - a bare web address, `www.` or `://` outside code spans, raw HTML, autolinks and the destinations
+      and labels of links (`WEB`)."""
+    if "[^" in text:
+        return CARET
+    if refs.full and "[" in text:
+        return UNSURE
+    plain = list(text)
+    for a, b, what in read[0]:
+        if what not in ("a web address", "the text of a link"):
+            plain[a:b] = " " * (b - a)
+    return WEB if WEB_START.search("".join(plain)) else None
+
+
+def footnote_definition(text: str) -> bool:
+    """Whether the text holds `[^label]:` anywhere, which cmark-gfm reads as a footnote definition where
+    it opens a block: a label of characters other than `]`, white space and NUL. From each `]:` back
+    over the characters a label may hold, to a `[^` with one of them after it: no character is passed
+    twice."""
+    i = text.find("]:")
+    while i >= 0:
+        k = i
+        while k and text[k - 1] not in "] \t\r\n\x00":
+            k -= 1
+        if i - k >= 3 and text.find("[^", k, i - 1) >= 0:
+            return True
+        i = text.find("]:", i + 2)
+    return False
+
+
+def unread(text: str) -> str | None:
+    """Why no unit of a README (its text without anchors) can be tagged, or None: a carriage return that
+    no line feed follows (GitHub breaks the line there, while this tool and the generator read lines
+    between line feeds); a byte order mark that opens the README, which GitHub drops and this tool and
+    the generator read as the first character of line 1, or a NUL, which GitHub reads as U+FFFD
+    (`REWRITTEN`); or `[^label]:` wherever it lies (`footnote_definition`): GitHub may read it as a
+    footnote definition, which it renders elsewhere or not at all, and this tool reads none."""
+    if re.search(r"\r(?!\n)", text):
+        return LONE_CR
+    if text.startswith("\ufeff") or "\0" in text:
+        return REWRITTEN
+    if footnote_definition(text):
+        return FOOTNOTES
+    return None
+
+
+def definitions_change(lines: list[str], blocks: Blocks, no: int, text: str, at: int) -> str | None:
+    """`DEFINES` when an anchor put at `at` into `text`, the text of the paragraph that holds the line
+    `no` (`paragraph`), would change the link reference definitions that open that paragraph
+    (`Blocks.opening`: where they end, their labels or their titles), else None: the title of a
+    definition reads on as far as the text lets it, and the quotes of an anchor may end it there,
+    which breaks the definition or gives it that title; a title that cmark-gfm scanned and then left
+    out of the definition, which keeps it, may hold the anchor."""
+    rows = blocks.opening.get(blocks.text[no][0]) if no in blocks.text else None
+    if not rows:
+        return None
+    head = "".join(lines[n - 1][k:] + "\n" for n, k in rows)
+    tagged = text[:at] + anchor("2bbbbb") + text[at:]
+    return DEFINES if definitions(head + text + "\n") != definitions(head + tagged + "\n") else None
 
 
 def read_retired(text: str) -> tuple[dict[str, str | None], dict[str, int], list[tuple[int, str, str]]]:
@@ -996,6 +1548,7 @@ class Tags:
         self._places: dict[str, list[tuple[str, int]]] = {}
         self._titles: dict[str, dict[str, list[tuple[str, gen.Unit]]]] = {}
         self._blocks: dict[str, Blocks] = {}
+        self._unread: dict[str, str | None] = {}
 
     def units(self, path: str) -> dict[int, gen.Unit]:
         return self.roadmap[path].units()
@@ -1027,7 +1580,12 @@ class Tags:
         return self._blocks[path]
 
     def skip(self, path: str, unit: gen.Unit) -> str | None:
-        return skip_reason(self.roadmap[path].readme.lines, unit, self.blocks(path))
+        """Why an anchor on the unit's line would be wrong (`skip_reason`), or None; every unit of a
+        README that GitHub divides otherwise than this tool can read (`unread`, of the text without
+        anchors, as `assign` sees it: an anchor that breaks what `unread` finds does not hide it)."""
+        if path not in self._unread:
+            self._unread[path] = unread(gen.strip_tags(self.text[path]))
+        return self._unread[path] or skip_reason(self.roadmap[path].readme.lines, unit, self.blocks(path))
 
     def title(self, path: str, unit: gen.Unit) -> str:
         """The unit's title as written (`written_title`)."""
@@ -1155,7 +1713,7 @@ class Tags:
                                    ("anchors", path, tags, content)))
                 continue
             if line not in units:
-                block = LITERAL.get(self.blocks(path).kind.get(line))
+                block = LITERAL.get(literal(self.blocks(path), line))
                 note = f", in {block[0]}, {block[1]}" if block else ""
                 out.append(Problem(path, line, f"anchor {a.tag} is on a line that defines no section or layer{note}",
                                    ("no unit", path, a.tag, content)))
@@ -1422,7 +1980,7 @@ def main(argv: list[str], root: pathlib.Path = ROOT) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "strip":
-        sys.stdout.write(gen.strip_tags(pathlib.Path(args.path).read_bytes().decode("utf-8", "replace")))
+        sys.stdout.write(gen.readme_text(pathlib.Path(args.path).read_bytes()))
         return 0
     if args.command == "check" and args.base is not None and not args.base.strip():
         print(f"{SCRIPT}: --base needs a revision", file=sys.stderr)
@@ -1479,7 +2037,7 @@ def main(argv: list[str], root: pathlib.Path = ROOT) -> int:
     for path, text in sorted(changed.items()):
         write_file(root / path, text.encode("utf-8"))
         # read back: the file without its tags is what it was
-        if gen.strip_tags((root / path).read_bytes().decode("utf-8", "replace")) != gen.strip_tags(tags.text[path]):
+        if gen.readme_text((root / path).read_bytes()) != gen.strip_tags(tags.text[path]):
             (root / path).write_bytes(tags.text[path].encode("utf-8"))
             refused.append((path, "its text without tags changed when written"))
             continue
