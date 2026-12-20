@@ -1,0 +1,59 @@
+# The link-diagram theory of KhovanovHomology moves to the new LinkDiagrams roadmap. KhovanovHomology
+# keeps the moved units under their ids, each stating its result and citing its LinkDiagrams owner,
+# and the other roadmaps cite LinkDiagrams instead of KhovanovHomology for that material.
+
+[[roadmap]]
+roadmap = "DiagrammaticCoherence"
+kind = "editorial"
+fp_rule = 1
+sections = 25
+digest = "b9d7db9644de7d819dfc9748f08988d609099de94af325ca1f91ef13153c5fc4"
+note = "citations of KhovanovHomology G retargeted to the LinkDiagrams sections that now own that material"
+
+[[roadmap]]
+roadmap = "EquivariantGlNLinkHomology"
+kind = "editorial"
+fp_rule = 1
+sections = 40
+digest = "614e61725b9b1c87b6bc5a857b8c9237180fa80cc11636240c2ef212cda84559"
+note = "citations of KhovanovHomology diagram carriers, planar moves, generic presentations and the affine chart retargeted to LinkDiagrams"
+
+[[roadmap]]
+roadmap = "Foams"
+kind = "editorial"
+fp_rule = 1
+sections = 66
+digest = "1d18b4801163444f190fa4b3f0dd3f6b18d31121906149bb6f09a831d87c94d9"
+note = "citations of KhovanovHomology's planar calculus and plane geometry retargeted to LinkDiagrams"
+
+[[roadmap]]
+roadmap = "KhovanovHomology"
+kind = "editorial"
+fp_rule = 1
+sections = 77
+digest = "5e31ef7c5ffb23843b64391454f5337c3971668fb7c9a980abd7db2f12e4c7ea"
+note = "moved citation: Layers 1 and 8, §§4.2-4.3, 5.10 and 7.1-7.4 keep their statements and cite their LinkDiagrams owners; the other sections cite LinkDiagrams for them"
+
+[[roadmap]]
+roadmap = "KnottedSurfaceMovies"
+kind = "editorial"
+fp_rule = 1
+sections = 30
+digest = "598783256df1bb33e28caf928a1f00cdd6d0e9f2c76975e0c29524756263aef4"
+note = "citations of KhovanovHomology plane diagrams, general position, ambient extension and movies retargeted to LinkDiagrams"
+
+[[roadmap]]
+roadmap = "PlanarMaps"
+kind = "editorial"
+fp_rule = 1
+sections = 36
+digest = "7bb7053add8b558afa191f19570d4117acff01445743918571766911988cf1f6"
+note = "full Tau Ceti lemma names, Tau Ceti plane trees in place of the BienaymeGaltonWatsonTrees import, LinkDiagrams in place of KhovanovHomology in a comparison"
+
+[[roadmap]]
+roadmap = "SurfacesInFourManifolds"
+kind = "editorial"
+fp_rule = 1
+sections = 43
+digest = "8157651653ba9bdf3afdd1a19d6753d0b37d8ad06375eddce3f7ba343474e559"
+note = "citations of KhovanovHomology link cobordisms, collars, the affine chart and movies retargeted to LinkDiagrams"
