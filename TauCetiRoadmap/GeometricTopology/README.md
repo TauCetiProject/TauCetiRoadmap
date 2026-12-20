@@ -8302,6 +8302,27 @@ fibre); Mathlib `Homeomorph`, `FundamentalGroup`, `HomotopyGroup`, `IsCoveringMa
 dependence on the slopes); Layer 7.2 (Mostow rigidity); Tau Ceti's Mayer–Vietoris sequence
 `TopCat.mayerVietorisδ` (for `H₁(W)`).
 
+### 7.5 The `ℓ¹` seminorm on relative homology
+
+For a pair of spaces `(X, A)` (Mathlib's `TopPair`) and `k ≥ 0`, define the **`ℓ¹` seminorm**
+`‖α‖₁` of a class `α` of the relative singular homology `H_k(X, A; ℝ)` (Tau Ceti's
+`TopPair.singularHomology`) as the infimum of the `ℓ¹` norms (the sum of the absolute
+values of the coefficients, Tau Ceti's `SSet.chainL1Norm`) of the singular chains
+`c ∈ C_k(X; ℝ)` with `∂c ∈ C_(k−1)(A; ℝ)` that represent `α`. Dropping from `c` the simplices
+contained in `A` changes neither its class nor the condition on `∂c`, so `‖α‖₁` is also the
+seminorm induced by the quotient norm on `C_k(X; ℝ)/C_k(A; ℝ)`, which counts only the simplices
+not contained in `A`; for `A = ∅` it is Tau Ceti's `SSet.homologyL1Seminorm` of the singular
+simplicial set of `X`. Prove:
+
+- `‖·‖₁` is a seminorm on `H_k(X, A; ℝ)`;
+- a continuous map of pairs `f : (X, A) → (Y, B)` does not increase it, `‖f_* α‖₁ ≤ ‖α‖₁`, since
+  `f` sends each singular simplex to one singular simplex; so a homotopy equivalence of pairs
+  preserves it;
+- the map `H_k(X; ℝ) → H_k(X, A; ℝ)` does not increase it.
+
+*Needs:* Tau Ceti `SSet.chainL1Norm`, `SSet.homologyL1Seminorm`, `TopPair.singularHomology`;
+Mathlib `TopPair`.
+
 ### Examples
 
 The upper half plane and half space; closed surfaces of genus two as quotients; the
@@ -10519,6 +10540,9 @@ Part II, and is no input of this layer.
   contractibility of `TauCeti.DiscDiff 2` in its §2.1, and Layer 3.13's closed subgroup
   `Diff(D, P; ∂D)` of the diffeomorphisms of the disc preserving a finite set of interior points
   in its §§2.1 and 2.5.
+- **ScalarCurvatureAndHyperbolicVolume** consumes Layer 7.5's `ℓ¹` seminorm on relative homology
+  for its relative simplicial volume (its §4.1), with Layers 7.1, 7.2, 7.3 and 7.3.1 and Layers
+  8.1, 8.2 and 8.4.
 
 ## Scope and ownership
 

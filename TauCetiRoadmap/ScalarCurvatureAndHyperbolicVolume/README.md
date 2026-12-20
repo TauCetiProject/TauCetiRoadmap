@@ -240,8 +240,10 @@ Define the **double** `DX = X ∪_∂X X̄` of a compact manifold with boundary 
 metric**, the metric with a corner along `∂X` given by `g` on both sides, with reflection `τ` an
 isometry of the length metric fixing `∂X`. Prove: the corner condition holds for the doubled
 metric exactly when `H(∂X, X) ≥ 0` on `∂X`, so in particular when `∂X` is minimal; the doubled
-metric is smooth across `∂X` exactly when `∂X` is totally geodesic. The same holds for the double
-along a union of components of `∂X`.
+metric is `C¹` across `∂X`, in the collar of `∂X` given by its normal geodesics, exactly when `∂X`
+is totally geodesic, so a doubled metric that is smooth across `∂X` has totally geodesic
+boundary; and if `∂X` is totally geodesic and `g` has constant curvature near `∂X`, the doubled
+metric is smooth. The same holds for the double along a union of components of `∂X`.
 
 Define the **drilling model** (Agol–Storm–Thurston, proof of Theorem 10.1): for a closed embedded
 geodesic link `γ` of total length `ℓ` in a hyperbolic three-manifold with an embedded open tube `C`
@@ -259,6 +261,12 @@ torus; the corner condition holds with equality.
 **Checks.**
 - *Totally geodesic boundary.* For `X` hyperbolic with totally geodesic boundary, the doubled
   metric is the smooth hyperbolic metric of `DX`.
+- *Totally geodesic is not enough for smoothness.* On `T² × [0, 1]` with
+  `g = dt² + φ(t)² (dx² + dy²)`, `φ(t) = 1 + t³ (1 − t)³`, both boundary tori are totally
+  geodesic (`φ′(0) = φ′(1) = 0`), but near `t = 0` the doubled metric is
+  `dt² + ψ(t)² (dx² + dy²)`, `ψ(t) = φ(|t|)`, whose scalar curvature `−4ψ″/ψ − 2ψ′²/ψ²` is
+  `−24 |t| + O(t²)` along the normal geodesics, not differentiable at `t = 0`, so the doubled
+  metric is not smooth.
 - *Arithmetic of the drilling model.* `κ³ (vol(M) − π ℓ sinh² R + (π ℓ/2) sinh 2R tanh 2R)
   = κ³ (vol(M) + (π/2) ℓ tanh R tanh 2R)`, since `sinh 2R tanh 2R / 2 − sinh² R =
   sinh² R (2 cosh² R/cosh 2R − 1) = tanh R tanh 2R /2` (Agol–Storm–Thurston, displayed computation
@@ -433,10 +441,10 @@ limit of the flows from smooth `ᵃg₀ → g₀` uniformly (Simon's proof of Th
 ### 3.4 Approximation, exhaustion, equivariance and scalar lower bounds
 
 Prove (Agol–Storm–Thurston, Theorem 6.1 and Corollaries 6.2–6.3, in the following form): let `g`
-be a complete `C⁰` metric, `h` a background `(1 + ε(n))`-fair to `g`, and `g_j` smooth complete
-metrics converging uniformly to `g` (so eventually `(1 + 2ε)`-fair to `h`). Let `g_j(t)` be the
-`h`-flows from `g_j` on `[0, T]`. Then a subsequence converges in `C^∞_loc(M × (0, T])` to an
-`h`-flow `g(t)` with `g(t) → g` as in §3.3. Moreover:
+be a complete `C⁰` metric, `h` a background `(1 + ε(n)/2)`-fair to `g`, and `g_j` smooth complete
+metrics converging uniformly to `g` (so that `h` is eventually `(1 + ε(n))`-fair to `g_j`). Let
+`g_j(t)` be the `h`-flows from `g_j` on `[0, T]` (§3.2). Then a subsequence converges in
+`C^∞_loc(M × (0, T])` to an `h`-flow `g(t)` with `g(t) → g` as in §3.3. Moreover:
 
 - **exhaustion form** (the form needed for cusped limits): let `M_j` be manifolds with open
   subsets `U_j` and diffeomorphisms `φ_j` from an exhaustion `V_1 ⊂ V_2 ⊂ ⋯` of `M` onto `U_j`, with
@@ -467,20 +475,24 @@ metrics converging uniformly to `g` (so eventually `(1 + 2ε)`-fair to `h`). Let
 ### 4.1 Relative simplicial volume
 
 For a compact oriented `n`-manifold `M` with boundary define the **relative simplicial volume**
-`‖M, ∂M‖` as the `ℓ¹` seminorm of the real relative fundamental class in `H_n(M, ∂M; ℝ)` (Gromov,
-*Volume and bounded cohomology*, §0.2; Frigerio, *Bounded cohomology of discrete groups*, Chapter
-7), extending Tau Ceti's `TauCeti.HomologicalOrientation.simplicialVolume`. Prove its basic
-theory: invariance under homeomorphisms of pairs; `|deg f| ‖M, ∂M‖ ≤ ‖N, ∂N‖` for maps of pairs;
-multiplicativity `‖M̃, ∂M̃‖ = d ‖M, ∂M‖` under finite `d`-sheeted covers (transfer for `≥`, lifting
-for `≤`); vanishing in the presence of self-maps of degree at least two; and the sum over
-components.
+`‖M, ∂M‖` as the `ℓ¹` seminorm on relative homology (GeometricTopology §7.5) of the real relative
+fundamental class in `H_n(M, ∂M; ℝ)` (Gromov, *Volume and bounded cohomology*, §0.2; Frigerio,
+*Bounded cohomology of discrete groups*, Chapter 7), extending Tau Ceti's
+`TauCeti.HomologicalOrientation.simplicialVolume`. Prove its basic theory: invariance under
+homeomorphisms of pairs and `|deg f| ‖N, ∂N‖ ≤ ‖M, ∂M‖` for a map of pairs
+`f : (M, ∂M) → (N, ∂N)` (from the monotonicity of GeometricTopology §7.5); multiplicativity
+`‖M̃, ∂M̃‖ = d ‖M, ∂M‖` under finite `d`-sheeted covers (the covering map, of degree `d`, for `≥`;
+the transfer, lifting each simplex to its `d` lifts, for `≤`); vanishing in the presence of
+self-maps of degree at least two; and the sum over components.
 
 *Needs:* Tau Ceti `TauCeti.HomologicalOrientation.simplicialVolume`,
 `TauCeti.HomologicalOrientation.abs_mul_simplicialVolume_le`,
 `TauCeti.HomologicalOrientation.simplicialVolume_eq_zero_of_one_lt_abs`,
 `TauCeti.HomologicalOrientation.fundamentalClassRel` (the integral fundamental class relative to a
-collared boundary); AlgebraicTopology Layer 2 (relative singular chains and homology) and
-AlgebraicTopology §6.3 (homological orientation and fundamental classes, with the relative class).
+collared boundary); GeometricTopology §7.5 (the `ℓ¹` seminorm on relative homology and its
+monotonicity under maps of pairs); AlgebraicTopology Layer 2 (relative singular chains and
+homology) and AlgebraicTopology §6.3 (homological orientation and fundamental classes, with the
+relative class).
 
 **Checks.**
 - *Spheres and `S² × S¹`.* `S³` and `S² × S¹` admit self-maps of degree `2`, so `‖S³‖ =
@@ -540,7 +552,8 @@ for gluings of manifolds all of whose boundary components have amenable fundamen
 Prove: for a complete finite-volume hyperbolic three-manifold `N` with compact core `N̄`,
 `v₃ ‖N̄, ∂N̄‖ = vol(N)` in the `ℓ¹` seminorm (Thurston, *The geometry and topology of
 3-manifolds*, §6.5; Francaviglia, Frigerio and Martelli, *Stable complexity and simplicial volume
-of manifolds*, J. Topol. 5 (2012), the relative proportionality theorem). Route:
+of manifolds*, J. Topol. 5 (2012), Theorem 1.4, with their §1.1 for the relative simplicial
+volume). Route:
 GeometricTopology §7.3 proves the equality for the relative measure seminorm; prove that the
 relative measure and
 `ℓ¹` seminorms agree on the relative fundamental class of a pair whose boundary has amenable
@@ -833,17 +846,28 @@ Define, for a compact orientable irreducible `Y` with a pared structure `(Y, P)`
 (CharacteristicSubmanifoldsOfThreeManifolds §1.5; `P = ∅` allowed) and `F = ∂Y ∖ int P`
 incompressible, its **guts** (Agol–Storm–Thurston, Definition 2.1): with the decomposition
 `Y = A_F ∪ A_I ∪ A_C` of CharacteristicSubmanifoldsOfThreeManifolds §6.4 for the pattern given by
-`P` and `F`, the union of the components of `A_C` that are not solid tori, with `∂₁` their frontier
-annuli and tori together with their intersections with `P`; so `(guts, ∂₁)` is pared acylindrical
-in the sense of Conventions 10 (its components are complementary pieces of the characteristic
-submanifold, which contain no essential embedded annulus,
-CharacteristicSubmanifoldsOfThreeManifolds §6.3, and the annulus theorem in its boundary-pattern
-form, CharacteristicSubmanifoldsOfThreeManifolds §5.2, turns an essential singular cylinder into an
-embedded one) and carries a hyperbolic metric
-with totally geodesic boundary (GeometrizationAndItsConsequences §5.3). Prove **Miyamoto's
-inequality** (Miyamoto, *Volumes of hyperbolic manifolds with geodesic boundary*, Topology 33
-(1994), the main theorem, in its pared form as used by
-Agol–Storm–Thurston, §2): a pared acylindrical `(Â, P)` with `∂_h Â ≠ ∅` satisfies
+`P` and `F`, the union of the simple pieces of `A_C`: its components other than the product regions
+`E × [0, 1]` between two frontier components of the characteristic submanifold
+(CharacteristicSubmanifoldsOfThreeManifolds §6.2), which are solid tori when `E` is an annulus and
+copies of `T² × [0, 1]` when `E` is a torus. Let `∂₁` be their frontier annuli and tori together
+with their intersections with `P`. Then `(guts, ∂₁)` is pared acylindrical in the sense of
+Conventions 10 and carries a hyperbolic metric with totally geodesic boundary
+(GeometrizationAndItsConsequences §5.3; a component disjoint from `F` has torus boundary, and its
+interior is complete hyperbolic of finite volume, GeometrizationAndItsConsequences §4.2). Route for
+the map-based condition: a component `C` of the guts is simple, neither a Seifert JS pair nor an
+`I`-pair, and contains no essential embedded annulus or torus
+(CharacteristicSubmanifoldsOfThreeManifolds §6.3), so by the characterization of
+CharacteristicSubmanifoldsOfThreeManifolds §6.2 its own characteristic submanifold, for the
+pattern induced from `Y`, consists of collars of torus components of `∂C`. By the homotopy form of
+the enclosing theorem (CharacteristicSubmanifoldsOfThreeManifolds §6.3) applied in `C`, an
+essential admissible map of a Seifert JS pair into `C` would be homotopic into these collars,
+hence into `∂C`, which essentiality excludes. So a `π₁`-injective map
+`(S¹ × [0, 1], S¹ × {0, 1}) → (C, C ∩ F)`, thickened to an admissible map of the Seifert JS pair
+`S¹ × [0, 1] × [0, 1]`, is homotopic as a map of pairs into `∂C`, and so relative to its boundary.
+This is where `C` not being an `I`-pair is used: the product `P₀ × [0, 1]` of Conventions 10 is its
+own characteristic submanifold. Prove **Miyamoto's inequality** (Miyamoto, *Volumes of hyperbolic
+manifolds with geodesic boundary*, Topology 33 (1994), the main theorem, in its pared form as used
+by Agol–Storm–Thurston, §2): a pared acylindrical `(Â, P)` with `∂_h Â ≠ ∅` satisfies
 `vol(Â ∖ P) ≥ −V₈ χ(Â)` for its hyperbolic metric with totally geodesic boundary, with equality
 exactly when it is a union of regular ideal octahedra glued in the pattern of an ideal
 triangulation. Route: Miyamoto's proof.
@@ -851,18 +875,19 @@ triangulation. Route: Miyamoto's proof.
 Prove the **guts bound**: `v₃ ‖D_F Y, ∂‖ ≥ vol(D(guts)) = 2 vol(guts) ≥ −2 V₈ χ(guts)`. Route:
 `D_F Y` is the union of `D(guts)` and of the doubles of the other pieces along incompressible tori
 (the doubles of the frontier annuli and tori); the doubles of the `I`-bundle and Seifert pieces of
-`A_I ∪ A_F` and of the solid tori of `A_C` along their intersections with `F` are Seifert fibred,
-so their union is a graph manifold; §4.3 (compatible additivity, vanishing for graph manifolds)
-and §4.4 give `v₃ ‖D_F Y, ∂‖ = vol(D(guts))`, the interior of `D(guts)` being hyperbolic with the
-doubled metric (§1.3); Miyamoto concludes.
+`A_I ∪ A_F` and of the product regions of `A_C` (solid tori and copies of `T² × [0, 1]`) along
+their intersections with `F` are Seifert fibred, so their union is a graph manifold; §4.3
+(compatible additivity, vanishing for graph manifolds) and §4.4 give
+`v₃ ‖D_F Y, ∂‖ = vol(D(guts))`, the interior of `D(guts)` being hyperbolic with the doubled metric
+(§1.3); Miyamoto concludes.
 
 Prove (Agol–Storm–Thurston, Corollary 2.2): for a closed hyperbolic `M` and a closed embedded
 incompressible surface `Σ ⊂ M` without sphere components,
 `vol(M) ≥ ½ v₃ ‖D(M ∖∖ Σ)‖ ≥ −V₈ χ(guts(M ∖∖ Σ))`. Route: §7.2 with `Z = M` (irreducible,
 GeometricTopology §7.2) and `S = Σ`, then the guts bound.
 
-*Needs:* §§1.3, 4.3, 4.4, 7.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 5.2, 6.3, 6.4;
-GeometrizationAndItsConsequences §5.3; GeometricTopology §7.2.
+*Needs:* §§1.3, 4.3, 4.4, 7.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 6.2, 6.3, 6.4;
+GeometrizationAndItsConsequences §§4.2 and 5.3; GeometricTopology §7.2.
 
 **Checks.**
 - *Fibroids.* If `vol(M) < V₈` then `guts(M ∖∖ Σ) = ∅` for every incompressible `Σ`, since
@@ -1323,8 +1348,9 @@ For a finite positive Borel measure `μ` on `∂ℍⁿ` without atoms of mass at
 normalized at a base point (Besson–Courtois–Gallot, *Minimal entropy and Mostow's rigidity
 theorems*, Ergodic Theory Dynam. Systems 16 (1996)). Prove existence, uniqueness (strict convexity
 of the Busemann functions along geodesics not ending at `θ`), equivariance under `Isom(ℍⁿ)`,
-smooth dependence on smoothly varying measures, and the implicit-function identity
-`∫ dB_θ|_x(·) dμ = 0` with its derivative.
+and the implicit-function identity `∫ dB_θ|_x(·) dμ = 0` with its derivative, which makes the
+barycentre of a family of measures depending on a parameter in a `C¹` way a `C¹` function of the
+parameter.
 
 *Needs:* GeometricTopology §7.1; Mathlib `MeasureTheory.Measure`.
 
@@ -1333,10 +1359,17 @@ smooth dependence on smoothly varying measures, and the implicit-function identi
 Let `f : M → N` be continuous of nonzero degree, `f̃` a lift to universal covers, and for
 `c > h(g)` define the **natural map** `F_c : M̃ → ℍⁿ`, `F_c(y)` the barycentre of
 `σ_y^c = ∫_{M̃} e^(−c d(y, z)) P(f̃(z), θ) dz dθ`, `P` the Poisson kernel of `ℍⁿ`. Prove: `F_c` is
-smooth and equivariant, descends to a map homotopic to `f`, and satisfies
-`|Jac F_c| ≤ (c/(n − 1))ⁿ` pointwise, with equality forcing `dF_c` to be a homothety
-(Besson–Courtois–Gallot 1996, the linear algebra lemma on `det(H)/det(K)^(1/2)` for positive
-symmetric `H` of trace one and the Cauchy–Schwarz estimate of `dF_c`).
+`C¹` and equivariant, descends to a map homotopic to `f`, and satisfies
+`|Jac F_c| ≤ (c/(n − 1))ⁿ` pointwise, with equality forcing `dF_c` to be a homothety. Regularity:
+`d(·, z)` is differentiable at `y`, with gradient of norm one, whenever `z ≠ y` lies outside the
+cut locus of `y`, a null set; so dominated convergence, with `e^(−c d(y, z))` integrable over `M̃`
+for `c > h(g)` (§9.1, critical exponent), makes `σ_y^c` depend on `y` in a `C¹` way, and §9.2
+gives `F_c ∈ C¹`; for a general `g` the kernel is only Lipschitz in `y`, and no more than `C¹` is
+claimed. The Jacobian bound (Besson–Courtois–Gallot 1996): with `H` the positive symmetric
+endomorphism of trace one at `F_c(y)` given by `∫ dB_θ ⊗ dB_θ dσ_y^c` normalized by the mass of
+`σ_y^c`, the barycentre identity differentiated and the Cauchy–Schwarz inequality give
+`|Jac F_c| ≤ (c/√n)ⁿ det(H)^(1/2)/det(I − H)`, and the linear algebra lemma
+`det(H)^(1/2)/det(I − H) ≤ (√n/(n − 1))ⁿ` for `n ≥ 3`, with equality only at `H = I/n`, concludes.
 
 *Needs:* §§9.1, 9.2; DifferentialGeometry Layer 10 (degree).
 
@@ -1406,9 +1439,10 @@ It does not own:
 - the existence and regularity of least-area surfaces, closed and cusped, the modified
   cusp metrics and the asymptotics of minimal ends in cusps (MinimalSurfacesInThreeManifolds);
 - geometrization, hyperbolization with cusps and with totally geodesic boundary
-  (GeometrizationAndItsConsequences); the simplicial volume of closed manifolds, Mostow–Prasad
-  rigidity and proportionality in the measure seminorm (GeometricTopology); convex hulls, convex
-  cores and cusp neighbourhoods of Kleinian groups (GeometricallyFiniteKleinianGroups); the
+  (GeometrizationAndItsConsequences); the simplicial volume of closed manifolds, the `ℓ¹`
+  seminorm on relative homology, Mostow–Prasad rigidity and proportionality in the measure
+  seminorm (GeometricTopology); convex hulls, convex cores and cusp neighbourhoods of Kleinian
+  groups (GeometricallyFiniteKleinianGroups); the
   characteristic submanifold (CharacteristicSubmanifoldsOfThreeManifolds);
 - the positive mass theorem for smooth metrics (PositiveMass), the Yamabe problem (Yamabe),
   Gromov–Lawson surgery and the index obstruction (PositiveScalarCurvature);
@@ -1473,7 +1507,8 @@ compact manifold).
 
 Uses §7.1 (hyperbolic space, its isometries and volume), §7.2 (simplicial volume, proportionality,
 bounded cohomology and duality, Mostow rigidity), §7.3 (finite-volume hyperbolic manifolds,
-Mostow–Prasad, relative measure proportionality), §7.3.1 (cusps), §8.1 (Dehn's lemma, the sphere
+Mostow–Prasad, relative measure proportionality), §7.3.1 (cusps), §7.5 (the `ℓ¹` seminorm on
+relative homology and its monotonicity under maps of pairs), §8.1 (Dehn's lemma, the sphere
 theorem, asphericity), §8.2 (prime decomposition), §8.4 (Seifert fibred spaces).
 
 ### From TauCetiRoadmap.GeometricTopologyPartII
@@ -1498,8 +1533,9 @@ manifolds), §5.2 (totally geodesic boundary), §5.3 (the pared form).
 ### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
 
 Uses §1.2 (`∂`-compression), §1.5 (pared manifolds), §3.1 (gluing along incompressible
-surfaces), §5.2 (the annulus theorem, in its boundary-pattern form), §6.3 (the complementary
-pieces of the characteristic submanifold), §6.4
+surfaces), §6.2 (uniqueness of the characteristic submanifold, its characterization by simple
+pieces, and the product regions of its complement), §6.3 (the enclosing theorem and the
+complementary pieces of the characteristic submanifold), §6.4
 (the characteristic submanifold relative to an incompressible boundary).
 
 ### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
@@ -1554,7 +1590,8 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
 - M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, *Isometric
   embeddings in bounded cohomology*, J. Topol. Anal. 6 (2014), 1–25; arXiv:1305.2612 (Theorem 3).
 - S. Francaviglia, R. Frigerio and B. Martelli, *Stable complexity and simplicial volume of
-  manifolds*, J. Topol. 5 (2012), 977–1010.
+  manifolds*, J. Topol. 5 (2012), 977–1010; arXiv:1201.0660 (§1.1, Theorem 1.4, numbered as in
+  the arXiv version).
 - W. P. Thurston, *The geometry and topology of three-manifolds*, Princeton lecture notes (§6.5).
 - Y. Miyamoto, *Volumes of hyperbolic manifolds with geodesic boundary*, Topology 33 (1994),
   613–629.
