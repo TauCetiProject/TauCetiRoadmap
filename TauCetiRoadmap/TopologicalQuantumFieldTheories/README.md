@@ -1304,10 +1304,10 @@ GeometrizationAndItsConsequences §7.4; CharacteristicSubmanifoldsOfThreeManifol
 
 ## Downstream consumers
 
-- **PositivityOfUniversalPairings** consumes the unitary TQFTs of §3.1, the Gram positivity of
-  §3.2 (to state that vectors of a universal pairing with zero norm vanish in every unitary TQFT),
-  the real Dijkgraaf–Witten package of §8.4 and the separation of §11.1 (Calegari–Freedman–Walker,
-  §3.2 and Appendix A).
+- **PositivityOfUniversalPairings** consumes the bordism categories of §1.4, the unitary TQFTs of
+  §3.1, the Gram positivity of §3.2 (to state that vectors of a universal pairing with zero norm
+  vanish in every unitary TQFT), the real Dijkgraaf–Witten package of §8.4 and the separation of
+  §11.1 (Calegari–Freedman–Walker, §3.2 and Appendix A).
 - **Foams** builds a combinatorial category of prefoams (Foams §0.3) whose oriented nilvalent
   prefoams model oriented surface cobordisms combinatorially; their comparison with `Bord_2^SO`
   through §5.2 is not made in this roadmap.
@@ -1350,8 +1350,11 @@ Left to other roadmaps:
   CharacteristicSubmanifoldsOfThreeManifolds §§8.1–8.2 own excellent 1-manifolds and Myers'
   theorem. Both roadmaps belong to the family on the path to Agol's virtual Haken theorem and the
   Calegari–Freedman–Walker positivity theorem.
-- PositivityOfUniversalPairings owns universal pairings, their positivity in every dimension and
-  every statement about them.
+- PositivityOfUniversalPairings owns universal pairings in dimensions at most four, their
+  positivity in dimensions at most three and its failure in dimension four, and every statement
+  about them in those dimensions.
+  Universal pairings in dimensions five and above (Kreck–Teichner) are not treated by this roadmap
+  or by PositivityOfUniversalPairings.
 - TQFTs whose input is a fusion, spherical, ribbon or modular tensor category (Turaev–Viro,
   Barrett–Westbury, Reshetikhin–Turaev) are not treated here; BraidedFusionAndModularData excludes
   them, and a series of dimension-three roadmaps treats them. Their overlaps with this
