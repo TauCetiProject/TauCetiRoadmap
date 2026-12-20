@@ -18,7 +18,12 @@ name: Goals
 # need or a long layer without sections (`check_sections.py --base BASE`), and writes what it finds to
 # the job summary. It also fails when the change alters the fingerprint of a section of an active roadmap
 # that no file of goals/fingerprint-changes/ classifies as editorial or strengthened, or edits or removes
-# a file of that directory (`check_fingerprint_changes.py --base BASE`).
+# a file of that directory (`check_fingerprint_changes.py --base BASE`). A pull request that cites a
+# roadmap another open pull request adds names that pull request in a block of its description,
+# `<!-- depends-on -->` ... `<!-- /depends-on -->`: the job fetches the head of each `#N` the block
+# names (at most twenty, as data: nothing of it is checked out or run) and passes it as `--pending`, so
+# that a citation that the supplier's roadmap resolves is PENDING, not an error, while a cycle through
+# that roadmap still is. Editing the description runs the workflow again.
 #
 # `check` runs when the pull request touches anything besides roadmaps and goals/fingerprint-changes/:
 # the generator's tests pass, and the committed items files and goals/DIAGNOSTICS.md equal what the
@@ -27,6 +32,7 @@ name: Goals
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     paths:
       - "TauCetiRoadmap/**"
       - "Completed/**"
@@ -93,12 +99,30 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      # The description is read from the environment, never written into the script; only the numbers of
+      # its depends-on block are used.
       - name: Check the sections of the READMEs the change touches
+        env:
+          BODY: ${{ github.event.pull_request.body }}
         run: |
           set -euo pipefail
+          numbers=$(printf '%s\n' "$BODY" | tr -d '\r' \
+            | awk '/<!-- \/depends-on -->/ { if (on) printf "%s", block; on = 0; next }
+                   on { block = block $0 "\n" }
+                   /<!-- depends-on -->/ { on = 1; block = "" }' \
+            | grep -oE '#[0-9]{1,7}\b' | tr -d '#' | awk '!seen[$0]++' | head -n 20 || true)
+          pending=()
+          for n in $numbers; do
+            if git fetch --no-tags --quiet --depth=1 origin "+refs/pull/$n/head:refs/pending/$n"; then
+              pending+=(--pending "$(git rev-parse "refs/pending/$n^{commit}")")
+            else
+              echo "::notice::could not fetch the head of pull request #$n: its roadmaps are not read"
+            fi
+          done
           { echo "## Section check"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           status=0
-          python3 .github/scripts/check_sections.py --base HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          python3 .github/scripts/check_sections.py --base HEAD^1 "${pending[@]}" | tee -a "$GITHUB_STEP_SUMMARY" \
+            || status=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
