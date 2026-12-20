@@ -72,7 +72,10 @@ complex; `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5); and the arc-group theo
 * The low-weight results with coefficients (5.5): their coefficients are `G`-modules pulled back
   along evaluation at `0`, which at the pins is only a homomorphism of point groups
   (`TauCeti.HopfAlgebra.positiveLoopEvalZero`), not a Hopf algebra map `O(G) → O(L⁺G)`, and their
-  weights are those of loop rotation, an action of `𝔾_m` on `L⁺G` that neither pinned library has.
+  weights are those of loop rotation, which at the pins is likewise an action on points only: the
+  homothety `t ↦ ut` (`TauCeti.FormalCoordinate.homothety`) acts on `G(R⟦t⟧)` by substituting
+  `u⁻¹t` (`TauCeti.FormalCoordinate.instMulDistribMulActionWithConv`), naturally in `R`, with no
+  coaction of `O(𝔾_m)` on `O(L⁺G)`, so no weight grading of `O(L⁺G)` or of its cohomology.
 -/
 
 noncomputable section
