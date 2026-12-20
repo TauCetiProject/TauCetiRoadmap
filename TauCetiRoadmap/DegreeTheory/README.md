@@ -589,8 +589,10 @@ Build the framework of Lempp–Lerman (pp. 2–5) for `n + 1` trees:
 Lempp–Lerman assume that the use of a given functional is bounded by the stage at which a
 computation first appears (p. 2), and that uses are increasing in the argument and nondecreasing in
 the stage (p. 14). The stage computations of ComputabilityTheory §0.2 have use at most the stage,
-but their uses are not increasing in the argument (the Check of ComputabilityTheory §9.1 has stage
-uses `0, 2, 0` at arguments `0, 1, 2`).
+but their uses need not increase in the argument (in the second Check below, the convergent
+computations at `0` and `1` have uses `2` and `0`), and they can decrease in the stage (in the
+first Check below, a change of the answer at `0` from `1` to `0` lowers the program's use from `4`
+to `1`).
 
 Define a **normalized stage approximation**, separate from ComputabilityTheory's stage evaluation,
 for a program `e` and a sequence of stage answers `X_s`. At stage `s`, simulate `e` on each argument
