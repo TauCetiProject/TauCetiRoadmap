@@ -162,7 +162,8 @@ finite set of marked points on the equator, in the sense of KnottedSurfaceMovies
 (Conventions 1–2). First prove the **corner comparison** with the rounded cylinder `C°` of the
 Conventions: the identity of `C` restricts to a diffeomorphism `C ∖ Γ ≅ C° ∖ Γ` (TangentialBordism
 §2.1 rounds in polar coordinates `(r, θ)` of a product collar of `Γ` and changes only the angular
-coordinate, so nothing changes off `r = 0`); a tangle in `C` misses `Γ`, since it meets `∂C` only
+coordinate, so the rounded structure agrees with the product structure off `r = 0`, as the
+supplier contract below records); a tangle in `C` misses `Γ`, since it meets `∂C` only
 at marked points of the open faces; and a diffeomorphism fixed on a neighbourhood of `∂C`, or of
 `∂C°`, is the identity near `Γ`, so it is smooth for one structure iff for the other. Hence the
 `(m, n)`-tangles in `C` are exactly the tangles in `M = C°` rel the same marked points, with the
@@ -194,8 +195,10 @@ orientation sign of each endpoint. Prove also:
   `TauCeti.BraidGroup n` embeds in the monoid of `(n, n)`-tangle classes under stacking, with
   image consisting of units;
 - **ball tangles**: fix a diffeomorphism `φ : C° ≅ B³` (`C°` is diffeomorphic to the solid
-  cylinder with rounded edges, a compact convex body with smooth boundary, which radial projection
-  from its centre carries onto `B³`) carrying the faces' marked points to the equatorial points in
+  cylinder with rounded edges, a compact convex body with smooth boundary, which a smooth radial
+  rescaling from its centre, the identity near the centre and radial projection near the
+  boundary, carries onto `B³`; radial projection itself is a homeomorphism but not smooth at the
+  centre) carrying the faces' marked points to the equatorial points in
   a fixed cyclic order and the collar of `C°` to that of `B³` near them. Conjugation by `φ` carries
   tangles rel boundary and their isotopies in `C°` to those in `B³`, so with the corner comparison
   it induces a bijection of relative isotopy classes between `(m, n)`-tangles in `C` and tangles
@@ -1019,7 +1022,11 @@ cylinder `M = C°` and for `M = B³` in §1.1.
 
 §2.1: corner rounding of a product of manifolds with boundary in polar coordinates of a product
 collar of the corner, fixed off a collar of the corner; applied to `D² × [0, 1]` to give the
-rounded cylinder `C°` of the Conventions, compared with `C` in §1.1.
+rounded cylinder `C°` of the Conventions, compared with `C` in §1.1. That comparison assumes of it
+that the rounded smooth structure agrees with the product structure on the complement of the
+corner, as it does when the collar chart is `(r, θ) ↦ (r, 2θ)` in polar coordinates, a
+diffeomorphism off `r = 0`; "fixed off a collar of the corner" alone says nothing inside the
+collar, through which a tangle may pass.
 
 ### From DiagrammaticCoherence
 
