@@ -1023,8 +1023,10 @@ and 11.2 and SeifertFiberedSpaces §§2.2 and 3.2 for the hyperbolicity of Yazdi
 
 ## Downstream consumers
 
-- **Agol's RFRS criterion for virtual fibering** (Agol, *Criteria for virtual fibering*, Theorems
-  3.7, 5.1 and 6.1), which lies outside this roadmap, uses:
+- **VirtualFibering**, for Agol's RFRS criterion for virtual fibering (Agol, *Criteria for virtual
+  fibering*, Theorems 3.7, 5.1 and 6.1), uses Reeb stability and finite-depth foliations with a
+  prescribed leaf (§§4.2, 5.2), the Euler class and Roussarie–Thurston general position (§§6.1,
+  6.2), and:
   1. the norm `x` on `H₂(M, ∂M)` and taut surfaces, Agol's Definitions 3.2–3.3: §1.3, §1.4;
   2. the cover formula and the lifting of taut and lw-taut surfaces: §7.2, §8.2;
   3. compact leaves of taut foliations transverse to `∂M` are taut, Agol's Theorem 3.5: §6.3;
@@ -1042,6 +1044,9 @@ and 11.2 and SeifertFiberedSpaces §§2.2 and 3.2 for the hyperbolicity of Yazdi
   11. guts, their complexity, and Agol's Lemmas 4.1, 4.3 and Corollary 4.2: §8.4.
 
   Fibred faces and Tischler's theorem, also used there, are GeometricTopologyPartII §11.1's.
+- **TamenessAndTheCoveringTheorem** uses double-curve sums and the norm on `H₂(M, K)` (§§1.2,
+  1.3) and the singular norm (§7.1), to which its relative singular norm on `H₂(Z, ∂_p Z)` reduces
+  by doubling.
 - **GeometricTopology** consumes as stated the proofs of `property_R` (its §5.3, from §7.5) and of
   `yazdi_infinite_family` (its §10.3, from §9.6).
 - **Tau Ceti's pinned propositions** `TauCeti.GabaiZeroSurgeryGenusTheorem` and
@@ -1080,7 +1085,10 @@ It does not own:
   table assigns Gabai's realization theorem, the singular norm and Yazdi's family away from it;
   they are here;
 - Stallings' fibration theorem, the BNS invariant, the RFRS property, Agol's RFRS criterion and
-  virtual depth one;
+  virtual depth one (VirtualFibering);
+- the singular norm relative to subsurfaces and half-open annuli on `H₂(Z, ∂_p Z)` for arbitrary
+  boundary, and its equality with the embedded norm (TamenessAndTheCoveringTheorem §7.1, which
+  reduces it by doubling to §7.1 here);
 - Haken hierarchies, normalization of incompressible surfaces and geometrization
   (GeometricTopology §§8.3, 8.6), from which §9.6 obtains the hyperbolicity of Yazdi's manifolds;
   Thurston's own proof of hyperbolization for atoroidal Haken manifolds, by Kleinian deformation
