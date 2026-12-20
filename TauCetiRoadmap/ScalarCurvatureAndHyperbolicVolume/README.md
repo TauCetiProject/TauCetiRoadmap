@@ -59,16 +59,19 @@ sectional curvature between `−1 − ε` and `0`. The headline results are thes
   equality exactly when `f` is homotopic to a homothetic covering. In particular
   `Ric(g) ≥ −(n − 1) g` forces `vol(M, g) ≥ |deg f| vol(N)`.
 
-The roadmap builds on four neighbours. SingularRicciFlows, with Poincare3D and RicciFlow, supplies
-Ricci flow with surgery and its long-time behaviour, from which Perelman's inequality is
+The roadmap builds on three neighbours. SingularRicciFlows, with Poincare3D and RicciFlow,
+supplies Ricci flow with surgery and its long-time behaviour, from which Perelman's inequality is
 assembled here. MinimalSurfacesInThreeManifolds supplies least-area surfaces in isotopy classes,
 closed and in cusped hyperbolic manifolds, along which manifolds are cut, and the modified cusp
-metrics used to close cusps. GeometrizationAndItsConsequences supplies geometrization and
-hyperbolic metrics with totally geodesic boundary, and GeometricTopology the simplicial volume,
-Mostow–Prasad rigidity and hyperbolic volume. In return the gluing inequality is the volume term
-of Calegari–Freedman–Walker's hyperbolic complexity in the PositivityOfUniversalPairings roadmap.
+metrics used to close cusps. GeometricTopology supplies geometrization of closed manifolds, the
+simplicial volume, Mostow–Prasad rigidity and hyperbolic volume. In return the gluing inequality
+is the volume term of Calegari–Freedman–Walker's hyperbolic complexity in the
+PositivityOfUniversalPairings roadmap.
 
-Layers 1–3 are the analysis of singular metrics: `C⁰` metrics, corners and the closing of cusps
+Layer 0 states the three-manifold topology and the theory of Kleinian groups that the volume
+theorems use: pared manifolds and gluing, the characteristic submanifold, geometrization and
+hyperbolization with torus boundary and with totally geodesic boundary, and convex cores of
+Kleinian groups. Layers 1–3 are the analysis of singular metrics: `C⁰` metrics, corners and the closing of cusps
 (Layer 1), smoothing with scalar curvature control and Miao's positive mass theorem (Layer 2),
 and Simon's flow (Layer 3). Layer 4 is the simplicial volume of three-manifolds, ending with
 Soma's theorem. Layer 5 proves Perelman's inequality, its hyperbolic equality case and its
@@ -133,10 +136,9 @@ Besson, Courtois and Gallot.
    translation (rank one), with metric `z⁻² (dx² + dy² + dz²)`; `T(z)` is the horospherical torus or
    annulus at height `z`. A *vertical* surface in a cusp is the image of a vertical plane
    `{ax + by = c}`; vertical surfaces are totally geodesic.
-10. **Gluing notation** (Calegari–Freedman–Walker, §4.1). For a pared manifold `(Â, P)`
-    (CharacteristicSubmanifoldsOfThreeManifolds §1.5) put `∂_h Â = ∂Â ∖ int P`. Throughout, *pared
-    acylindrical* is meant in Thurston's sense, as GeometrizationAndItsConsequences §5.3 states it:
-    `∂_h Â` is incompressible, and every `π₁`-injective map
+10. **Gluing notation** (Calegari–Freedman–Walker, §4.1). For a pared manifold `(Â, P)` (§0.1)
+    put `∂_h Â = ∂Â ∖ int P`. Throughout, *pared acylindrical* is meant in Thurston's sense, as
+    §0.1 defines it: `∂_h Â` is incompressible, and every `π₁`-injective map
     `(S¹ × [0, 1], S¹ × {0, 1}) → (Â, ∂_h Â)` is homotopic relative to the boundary into `∂Â`. The
     condition quantifies over maps, not over embedded annuli: `P₀ × [0, 1]`, `P₀` a pair of pants,
     contains no essential embedded annulus and is excluded (§8.5, Checks). Let `S` be an oriented
@@ -147,6 +149,253 @@ Besson, Courtois and Gallot.
     reversing the orientation of `B`, and `AA = A ∪_S Ā`, `BB = B ∪_S B̄` are the doubles. Each is
     the interior of a compact manifold with torus boundary, a union of the tori of `P` (the *free
     cusps*) and of tori made of annuli of `P` meeting `S` (the *transverse cusps*).
+
+## Layer 0: pared manifolds, characteristic submanifolds, hyperbolization and convex cores
+
+This layer states the three-manifold topology and the theory of Kleinian groups that Layers 4, 7
+and 8 use; each section names the roadmap and layer where it belongs. Three-manifolds here are
+compact, connected and orientable unless a statement says otherwise, and surfaces in them are
+properly embedded and two-sided. A connected surface other than a sphere or a disc is
+*incompressible* when every embedded disc meeting it exactly in its boundary has boundary bounding
+a disc in the surface (Hatcher's definition); by the loop theorem (GeometricTopology §8.1) this is
+injectivity on `π₁`. A surface is incompressible when each component is, and a three-manifold is
+*atoroidal* when every incompressible torus in it is `∂`-parallel.
+
+### 0.1 Pared manifolds, gluing and boundary compression
+
+A **pared manifold** `(M, P)` is an irreducible three-manifold `M` with a surface `P ⊂ ∂M`, a
+disjoint union of incompressible annuli and tori containing every torus component of `∂M`, such
+that every map `(S¹ × [0, 1], S¹ × {0, 1}) → (M, P)` injective on `π₁` is homotopic relative to
+the boundary into `P` (Thurston, *Hyperbolic structures on 3-manifolds I*, §7, conditions (a)–(d)
+in the orientable three-dimensional case), and every subgroup of `π₁(M)` isomorphic to `ℤ²` is
+conjugate into `π₁` of a component of `P`. Put `∂_h M = ∂M ∖ int P`. The pair is **pared
+acylindrical** (Thurston, §7) when `∂_h M` is incompressible and every map
+`(S¹ × [0, 1], S¹ × {0, 1}) → (M, ∂_h M)` injective on `π₁` is homotopic relative to the boundary
+into `∂M`; this quantifies over maps, not over embedded annuli (§8.5, Checks). Prove:
+
+- **gluing**: let `A` and `B` be irreducible, `F_A ⊂ ∂A` and `F_B ⊂ ∂B` compact subsurfaces whose
+  components are incompressible in `A` and in `B`, and `φ : F_A → F_B` a homeomorphism. Then
+  `X = A ∪_φ B` is irreducible, `π₁(A)` and `π₁(B)` inject into `π₁(X)`, and the image of `F_A` is
+  incompressible in `X`. The same holds when two disjoint such subsurfaces of `∂A` are glued to
+  each other;
+- **cutting**: if `M` is irreducible and `S ⊂ int M` is a closed incompressible surface, every
+  component `Y` of `M ∖∖ S` is irreducible, and the copies in `∂Y` of components of `S`, as well as
+  every surface in `Y` that is incompressible in `M`, are incompressible in `Y`;
+- **boundary compression** (Hatcher, *Notes on Basic 3-Manifold Topology*, Lemma 1.11): in an
+  irreducible `M`, an incompressible surface whose boundary lies in torus components of `∂M` is
+  `∂`-incompressible or a `∂`-parallel annulus.
+
+Route for the first two (the roadmap's own): an embedded sphere transverse to the gluing surface
+meets it in circles; an innermost one bounds a disc on one side whose boundary, by
+incompressibility, bounds a disc in the surface, and irreducibility of that side removes the
+circle; a sphere missing the surface bounds a ball on its side. A sphere in `Y` bounds a ball in
+`M`, which contains no component of `S`, a closed surface in a ball having trivial image in `π₁`.
+Injectivity on `π₁` is van Kampen (Tau Ceti `TauCeti.isPushout_fundamentalGroup`) with the
+injectivity of the factors of an amalgamated product and of the base of an HNN extension over
+injective edge maps (Mathlib `Monoid.PushoutI.of_injective`, `HNNExtension.of_injective`). The
+surfaces in `Y` are incompressible because their inclusions into `M` are injective on `π₁`. The
+third item is Hatcher's proof. These statements belong in
+CharacteristicSubmanifoldsOfThreeManifolds, Layers 1 and 3.
+
+**Checks.**
+- *Incompressibility is needed.* The double of a genus-two handlebody along its boundary is
+  `(S² × S¹) # (S² × S¹)`, which is reducible: the boundary of the handlebody compresses.
+
+*Needs:* GeometricTopology §8.1 (Dehn's lemma and the loop theorem); Tau Ceti
+`TauCeti.isPushout_fundamentalGroup`; Mathlib `Monoid.PushoutI.of_injective`,
+`HNNExtension.of_injective`.
+
+### 0.2 The characteristic submanifold of a pared manifold
+
+Let `(M, P)` be a pared manifold with `∂_h M` incompressible. A *Seifert pair* `(X, Φ)` is a
+Seifert fibred three-manifold `X` with a union `Φ` of fibred annuli and tori in `∂X`; an *`I`-pair*
+is an `I`-bundle `X` over a compact surface with `Φ` its `∂I`-subbundle. A map
+`f : (X, Φ) → (M, ∂_h M)` of such a pair is *essential* when it is injective on `π₁` of each
+component of `X`, no component is homotopic as a map of pairs into `∂M`, no component of `X` has
+finite `π₁`, and every component with infinite cyclic `π₁` meets `Φ`. Prove (Jaco–Shalen,
+*Seifert fibered spaces in 3-manifolds*, the characteristic pair theorem, p. 138, and the
+canonical splitting of Chapter V, §4, as Aschenbrenner–Friedl–Wilton, before their Theorem 1.8,
+and Neumann–Swarup, §4, cite them; Calegari–Freedman–Walker, Theorem 4.5 and the decomposition
+stated before their Remark 4.21, when `P = ∅`):
+
+- **the characteristic submanifold**: there is a compact submanifold `Σ ⊂ M`, unique up to an
+  isotopy preserving `P` and `∂_h M`, whose components are Seifert pairs and `I`-pairs
+  `(X, X ∩ ∂_h M)` and collars of torus components of `∂M`, whose frontier consists of annuli and
+  tori, essential except for the inner boundaries of those collars, such that every essential map
+  of a Seifert pair or an `I`-pair into `(M, ∂_h M)` is homotopic as a map of pairs into `Σ` (the
+  *enclosing property*), and which is minimal up to isotopy with these properties;
+- **the complementary pieces**: the closure of `M ∖ Σ` consists of product regions `E × [0, 1]`
+  between two frontier components `E × {0}` and `E × {1}` of `Σ`, `E` an annulus or a torus, and
+  of *simple pieces*. A simple piece `C`, with `∂_h C = C ∩ ∂_h M` and `P_C` the union of `C ∩ P`
+  and of the frontier of `C` in `M`, is atoroidal and neither a Seifert pair nor an `I`-pair, and
+  `(C, P_C)` is a pared manifold, pared acylindrical.
+
+Route: Jaco–Shalen's construction of `Σ` along a hierarchy (GeometricTopology §8.3.1), with the
+annulus and torus theorems and Kneser–Haken finiteness (GeometricTopology §8.2), and uniqueness by
+Waldhausen's isotopy of homotopic incompressible surfaces; the essential frontier of `Σ` is, up to
+isotopy and with parallel copies identified, the minimal family of essential annuli and tori that
+cuts `M` into Seifert pairs, `I`-pairs and simple pieces (Neumann–Swarup, §4, for `P = ∅`). By the
+minimality of `Σ`, a simple piece `C` is atoroidal, contains no essential embedded annulus with
+boundary in `∂_h C`, and is neither a Seifert pair nor an `I`-pair, so its own characteristic
+submanifold, for the pattern induced from `M`, consists of collars of torus components of `∂C`.
+For the map-based condition, thicken a map `(S¹ × [0, 1], S¹ × {0, 1}) → (C, ∂_h C)` injective on
+`π₁` to a map of the Seifert pair `(S¹ × [0, 1] × [0, 1], S¹ × {0, 1} × [0, 1])`. By the
+enclosing property in `C`, an essential map of this pair would be homotopic, as a map of pairs,
+into those collars, which do not meet `∂_h C`; so the map is not essential, hence homotopic as a
+map of pairs into `∂C`, and since the tracks of its ends lie in `∂C` the cylinder is homotopic
+relative to its boundary into `∂C`. This is where `C` not being an `I`-pair is used: `P₀ × [0, 1]`
+with `P = ∂P₀ × [0, 1]`, `P₀` a pair of pants, is its own characteristic submanifold (Checks). This
+section belongs in CharacteristicSubmanifoldsOfThreeManifolds, Layer 6.
+
+**Checks.**
+- *Products.* For `M = F × [0, 1]`, `F` closed of genus at least two, and `P = ∅`, `Σ = M` is a
+  single `I`-pair and there is no simple piece.
+- *Pair of pants.* For `M = P₀ × [0, 1]` and `P = ∂P₀ × [0, 1]`, `Σ = M` is an `I`-pair and there
+  is no simple piece, although `M` contains no essential embedded annulus with boundary in
+  `∂_h M = P₀ × {0, 1}`, every simple closed curve of `P₀` being peripheral.
+- *Totally geodesic boundary.* For `M` hyperbolic with totally geodesic boundary of genus at least
+  two and `P = ∅`, `Σ = ∅` and `M` is its own simple piece.
+
+*Needs:* §0.1; GeometricTopology §§8.2, 8.3, 8.3.1, 8.4.
+
+### 0.3 Geometrization and hyperbolization with torus boundary
+
+Prove (Aschenbrenner–Friedl–Wilton, *3-manifold groups*, Theorem 1.14, the geometrization theorem
+of Thurston and Perelman): let `N` be an irreducible three-manifold whose boundary is empty or a
+union of tori. There is a finite family of disjoint incompressible tori in `int N` that cuts `N`
+into pieces each of which is Seifert fibred or has interior carrying a complete hyperbolic metric
+of finite volume, and such a family with the fewest tori is unique up to isotopy. Consequently, if `N` is
+atoroidal and not Seifert fibred, `int N` carries a complete hyperbolic metric of finite volume
+(`TauCeti.IsFiniteVolumeHyperbolic`), unique up to isometry, and a closed such `N` is
+`TauCeti.IsHyperbolic`.
+
+Route: for closed `N` this is GeometricTopology §8.6 (`TauCeti.GeometrizationConjecture`). For
+nonempty boundary, a compressible boundary torus makes `N` a solid torus (the loop theorem and
+irreducibility, GeometricTopology §8.1), which is Seifert fibred; otherwise the relative JSJ
+theorem (GeometricTopology §8.5.1) cuts `N` into Seifert fibred and atoroidal pieces, and an
+atoroidal piece that is not Seifert fibred, Haken since its boundary is nonempty and
+incompressible, has finite-volume hyperbolic interior by Thurston's hyperbolization theorem for
+Haken manifolds (Aschenbrenner–Friedl–Wilton, §1.5, before their Theorem 1.12). Uniqueness of a
+least family follows from that of the JSJ tori (GeometricTopology §§8.5, 8.5.1). For the
+consequence, a family with the fewest tori contains no `∂`-parallel torus, since removing one
+merges a product `T² × [0, 1]` into the adjacent piece without changing that piece up to
+homeomorphism; for atoroidal `N` it is therefore empty, and `N` is Seifert fibred or hyperbolic.
+Uniqueness of the metric is Mostow–Prasad rigidity (GeometricTopology §7.3), and a hyperbolic
+metric on a closed manifold has finite volume (Tau Ceti
+`TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`). This section belongs in
+GeometrizationAndItsConsequences, Layers 3 and 4.
+
+**Checks.**
+- *Seifert exceptions.* The solid torus and `T² × [0, 1]` are atoroidal and Seifert fibred, and
+  neither interior is finite-volume hyperbolic: their fundamental groups `ℤ` and `ℤ²` have
+  nontrivial centre, which that of a connected finite-volume hyperbolic three-manifold does not
+  (GeometricTopology §7.3).
+
+*Needs:* GeometricTopology §§7.3, 8.1, 8.5, 8.5.1, 8.6; Tau Ceti `TauCeti.GeometrizationConjecture`,
+`TauCeti.IsFiniteVolumeHyperbolic`, `TauCeti.IsHyperbolic`,
+`TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`.
+
+### 0.4 Pared acylindrical manifolds: doubles and totally geodesic boundary
+
+Let `(Â, P)` be a pared acylindrical manifold (§0.1) with `∂_h Â ≠ ∅`, and let `DÂ` be the double
+of `Â` along `∂_h Â`. Prove (Thurston's hyperbolization
+theorem for Haken manifolds, in the form of Calegari–Freedman–Walker, Remark 5.2, and its cusped
+form, stated after their Theorem 5.5):
+
+- every component of `∂_h Â` has negative Euler characteristic;
+- `DÂ` is irreducible, `∂_h Â` is incompressible in it, its boundary is a union of tori (empty
+  when `P = ∅`), and it is atoroidal and not Seifert fibred, so that its interior carries a
+  complete hyperbolic metric of finite volume (§0.3);
+- `Â ∖ P` carries a complete hyperbolic metric of finite volume with totally geodesic boundary
+  `∂_h Â ∖ ∂P`, unique up to isometry, whose double is the metric of the previous item.
+
+Route:
+
+- a sphere component of `∂_h Â` would make `Â` a ball; `P` contains every torus of `∂Â`; a disc
+  component would have its boundary on an annulus of `P`, which would then compress; an annulus
+  component with its two boundary circles on distinct annuli of `P` is a cylinder injective on
+  `π₁` with boundary in `P` that is not homotopic into `P`, and with both on one annulus `Q` of
+  `P` its union with `Q` is a torus component of `∂Â` outside `P`;
+- irreducibility and incompressibility are §0.1 (gluing). An incompressible torus in `DÂ` meeting
+  `∂_h Â` in the fewest curves meets each copy of `Â` in incompressible annuli with boundary in
+  `∂_h Â`, each homotopic relative to its boundary into `∂Â` by acylindricity, hence parallel into
+  `∂Â` (Waldhausen's isotopy of homotopic incompressible surfaces). A parallelism into `∂_h Â`
+  would lower the number of curves, so either the torus is parallel to the double of an annulus of
+  `P`, a boundary torus of `DÂ`, or it misses `∂_h Â`; then it lies in one copy of `Â`, where the
+  condition on `ℤ²` subgroups makes it homotopic, hence parallel, to a torus of `P`. If `DÂ` were
+  Seifert fibred, `∂_h Â` would be horizontal (GeometricTopology §8.4) and `Â` an `I`-bundle over
+  a component `F` of `∂_h Â`; the vertical cylinder over a closed curve of `F` not homotopic into
+  `∂F`, which exists since `F` has negative Euler characteristic (a figure-eight curve when `F` is
+  a pair of pants), would contradict acylindricity;
+- Mostow–Prasad rigidity (GeometricTopology §7.3) makes the reflection of `DÂ` homotopic to an
+  isometric involution `σ`. For a lift of a component of `∂_h Â`, the lift of the reflection that
+  fixes it is an orientation-reversing isometric involution of `ℍ³` commuting with the infinite
+  stabilizer of that lift, hence the reflection in a plane; so the fixed set of `σ` is a properly
+  embedded totally geodesic surface homotopic to `∂_h Â`, and isotopic to it by Waldhausen's
+  theorem. Two such metrics double to hyperbolic metrics that are isometric by Mostow–Prasad
+  through an isometry homotopic to the identity, which then commutes with the reflection.
+
+This section belongs in GeometrizationAndItsConsequences, Layer 5.
+
+**Checks.**
+- *Products are excluded.* For `S` a once-punctured torus, `(S × [0, 1], ∂S × [0, 1])` is a pared
+  manifold with fundamental group free of rank two, but for an essential simple closed curve `γ`
+  of `S` the cylinder `γ × [0, 1]` is injective on `π₁`, has boundary in `∂_h = S × {0, 1}` and is
+  not homotopic relative to the boundary into `∂(S × [0, 1])`; so the pair is not pared
+  acylindrical, and its double along `∂_h` is `S × S¹`, Seifert fibred.
+
+*Needs:* §§0.1, 0.3; GeometricTopology §§7.1, 7.3, 8.4.
+
+### 0.5 Convex cores and geometric finiteness
+
+Let `Γ` be a torsion-free Kleinian group, a discrete subgroup of `PSL(2, ℂ)` acting on `ℍ³` by
+isometries (GeometricTopology §7.1), `Λ ⊂ Ĉ` its limit set, the set of accumulation points in `Ĉ`
+of an orbit in `ℍ³`, and `N = ℍ³/Γ`. For a closed `A ⊂ Ĉ` with at least two points, `CH(A) ⊂ ℍ³` is the smallest
+closed convex set containing every geodesic with both endpoints in `A`; when `Λ` has at least two
+points, the **convex core** is `C_N = CH(Λ)/Γ ⊂ N`. Prove (Thurston, *The geometry and topology of
+three-manifolds*, §§8.3–8.5):
+
+- `CH(A)` is the intersection of the closed half-spaces of `ℍ³` whose closures in the closed ball
+  contain `A`, and it has nonempty interior exactly when `A` does not lie in a round circle;
+  through each boundary point of a closed convex subset of `ℍ³` passes a support plane;
+- the nearest-point map `r : ℍ³ → K` onto a nonempty closed convex `K ⊂ ℍ³` is well defined,
+  `1`-Lipschitz and commutes with the isometries preserving `K`, and moving each point along the
+  geodesic to `r(x)` deforms `ℍ³` onto `K`; so `C_N` is a deformation retract of `N` (Thurston,
+  §8.3, after Definition 8.3.5);
+- when `Λ` does not lie in a round circle, `∂C_N` in its path metric is a complete hyperbolic
+  surface (Thurston, Proposition 8.5.1), and the points of `∂C_N` that lie in the interior of no
+  totally geodesic region of `∂C_N` form a geodesic lamination, the *bending lamination*
+  (Thurston, §8.5), empty exactly when `∂C_N` is totally geodesic;
+- every parabolic fixed point `ξ` has an open horoball `H_ξ`, with `γ H_ξ = H_{γξ}` for `γ ∈ Γ`
+  and the `H_ξ` pairwise disjoint, and its stabilizer `Γ_ξ` is free abelian of rank one or two;
+- `Γ` is **geometrically finite** when some `ε`-neighbourhood of `C_N` has finite volume
+  (Thurston, Definition 8.4.1), equivalently when every point of `Λ` is a conical limit point or a
+  bounded parabolic fixed point (Kapovich–Liu, *Geometric finiteness in negatively pinched
+  Hadamard manifolds*, Theorem 1.4, after Bowditch), a parabolic fixed point `ξ` being *bounded*
+  when `(Λ ∖ {ξ})/Γ_ξ` is compact (Kapovich–Liu, §1, p. 2). A parabolic fixed point is not a
+  conical limit point, so every parabolic fixed point of a geometrically finite group is bounded.
+  A parabolic fixed point at `∞` whose stabilizer is generated by `w ↦ w + 1` is bounded exactly
+  when `Λ ∖ {∞}` lies in a strip `{a ≤ Im w ≤ b}`; at a parabolic fixed point whose stabilizer
+  has rank two, `CH(Λ)` contains a horoball (Thurston, §8.4, p. 182).
+
+Route: the half-space description from the convexity of half-spaces; the nearest-point map from
+the strict convexity of the squared distance to a point and the convexity of `t ↦ d(γ(t), σ(t))`
+for geodesics `γ`, `σ` (RealSemisimpleLieGroups §5.4); the horoballs from the Margulis lemma
+(GeometricTopology §7.3), since parabolic elements with distinct fixed points generate a group
+that is not virtually abelian and so do not both move a point by less than the Margulis constant;
+the stabilizer is discrete and contains no loxodromic element, so it acts on `Ĉ ∖ {ξ} ≅ ℂ` as a
+lattice of translations. A parabolic fixed point `ξ` is not conical because a geodesic ray
+towards `ξ` eventually lies arbitrarily deep in `H_ξ`, which the orbit of a point outside the
+horoballs never enters; the strip criterion holds because a closed subset of `ℂ` is compact modulo
+`w ↦ w + 1` exactly when its imaginary parts are bounded. This section belongs in
+GeometricallyFiniteKleinianGroups, Layers 3 and 4.
+
+**Checks.**
+- *Fuchsian groups.* For a cocompact Fuchsian `Γ ⊂ PSL(2, ℝ)`, `Λ` is the round circle
+  `ℝ ∪ {∞}`, `CH(Λ)` is the vertical half-plane over `ℝ`, with empty interior, and the nearest-point
+  map sends `(w, t)` to `(Re w, √(t² + (Im w)²))`.
+
+*Needs:* GeometricTopology §§7.1, 7.3; RealSemisimpleLieGroups §5.4.
 
 ## Layer 1: `C⁰` metrics, corners and closing cusps
 
@@ -571,12 +820,11 @@ Prove (Soma 1981; Thurston, §6.5): for a closed orientable three-manifold `M`, 
 of the volumes of the hyperbolic pieces of the geometric decompositions of the prime summands of
 `M`; the same for compact orientable irreducible `M` with incompressible torus boundary and
 `‖M, ∂M‖`. Route: §4.3's connected-sum formula and §4.1's vanishing for `S² × S¹` and spherical
-space forms reduce to irreducible `M`; geometrization (GeometrizationAndItsConsequences §3.4)
-cuts `M` along incompressible tori into Seifert fibred and finite-volume hyperbolic pieces; §4.3's
-compatible additivity, §4.2's vanishing for Seifert pieces and §4.4 conclude.
+space forms reduce to irreducible `M`; geometrization (§0.3) cuts `M` along incompressible tori
+into Seifert fibred and finite-volume hyperbolic pieces; §4.3's compatible additivity, §4.2's
+vanishing for Seifert pieces and §4.4 conclude.
 
-*Needs:* §§4.1–4.4; GeometrizationAndItsConsequences §3.4; GeometricTopology §8.2 (prime
-decomposition).
+*Needs:* §§0.3, 4.1–4.4; GeometricTopology §8.2 (prime decomposition).
 
 **Checks.**
 - *Graph manifolds.* A closed graph manifold has `‖M‖ = 0`; a closed manifold with a hyperbolic
@@ -632,19 +880,28 @@ argument):
   any time `t`, `M` is the connected sum of the components of the slice at `t` and of spherical
   space forms and copies of `S² × S¹` (Poincare3D §6.2: the discarded components and the surgery
   caps), so `‖M‖ = Σ ‖components‖` (§§4.1, 4.3); if the flow becomes extinct, `‖M‖ = 0`;
-- otherwise, for large `t` the slice contains the embedded hyperbolic pieces `f_t(Y_t)` of
-  GeometrizationAndItsConsequences §3.2 (SingularRicciFlows §7.2 item 4 in the form proved there),
-  `β(t)`-close to isometric for `t⁻¹ g_t` from truncated hyperbolic manifolds `H_i` of curvature
-  `−1/4`, with incompressible boundary tori and graph manifold complement. Then
-  `vol(g_t) ≥ (1 − o(1)) 8 t^(3/2) Σ vol(H_i)` (the `H_i` of curvature `−1/4` have eight times the
-  hyperbolic volume), and on the thick part `R = −(3/2) t⁻¹ (1 + o(1))`, so
-  `−R_min/6 ≥ (4t)⁻¹ (1 − o(1))`, and `V_R(g_t) ≥ (1 − o(1)) Σ vol(H_i)`, the `vol` on the right
-  hyperbolic of curvature `−1`;
-- §4.3's subadditivity, its vanishing for the graph-manifold part and §4.4 give
-  `v₃ ‖component‖ ≤ Σ vol(H_i)` over the pieces in it; §5.2's monotonicity concludes.
+- otherwise, by SingularRicciFlows §7.2 items 3 and 5 (Bamler 2018, Theorems 1.1 and 1.4), there
+  is no surgery after some time, every component `M₀` of the slice is aspherical, and for large
+  `t`: if `M₀` is hyperbolic, `(4t)⁻¹ g_t` converges to its hyperbolic metric; if `M₀` is finitely
+  covered by `T³`, a Nil or a Sol manifold, `π₁(M₀)` is virtually solvable; otherwise `M₀`
+  contains, for each hyperbolic piece `H_j` of its geometric decomposition, a compact submanifold
+  `M_(j,t)` with interior diffeomorphic to `H_j`, bounded by tori parallel to the incompressible
+  fibres of the product regions between the pieces, on which `(4t)⁻¹ g_t` is `ε(t)`-close to the
+  hyperbolic metric of `H_j` truncated along horospherical tori of area `ε(t)`, `ε(t) → 0`, and the
+  closure of the complement of their union is a graph manifold, made of Seifert fibred pieces,
+  copies of `T² × [0, 1]` and twisted `I`-bundles over the Klein bottle glued along tori (Bamler's
+  items (e1), (e2) and (e6)). Call the hyperbolic components and the `H_j` the hyperbolic pieces
+  `H_i` of the slice. Then `vol(g_t) ≥ (1 − o(1)) 8 t^(3/2) Σ vol(H_i)` (the metric `4t` times a
+  hyperbolic one has `8 t^(3/2)` times its volume), and on the thick part
+  `R = −(3/2) t⁻¹ (1 + o(1))`, so `−R_min/6 ≥ (4t)⁻¹ (1 − o(1))` and
+  `V_R(g_t) ≥ (1 − o(1)) Σ vol(H_i)`;
+- a hyperbolic component has `v₃ ‖M₀‖ = vol(M₀)` (GeometricTopology §7.2), a component with
+  virtually solvable fundamental group has `‖M₀‖ = 0` (§4.2), and otherwise §4.3's subadditivity
+  along the boundary tori, its vanishing for the graph-manifold part and §4.4 give
+  `v₃ ‖M₀‖ ≤ Σ vol(H_j)`; so `v₃ ‖M‖ ≤ Σ vol(H_i)`, and §5.2's monotonicity concludes.
 
 *Needs:* §§4.1–4.4, 5.1, 5.2; Poincare3D §§1.3, 6.2, 7.2, 12.1; SingularRicciFlows §7.2;
-GeometrizationAndItsConsequences §3.2.
+GeometricTopology §7.2.
 
 **Checks.**
 - *Nonnegative scalar curvature.* If `R_min(g) ≥ 0` then `V_R(g) = 0`, so the inequality says
@@ -821,7 +1078,7 @@ minimal surface `S′` (components two-sided or one-sided), with `‖DX‖ = ‖
   of a one-sided least-area `P_j`, put `Z_j = Z_(j−1) ∖∖ P_j`, discarding the twisted `I`-bundle
   between `S_j` and `P_j`; if it is isotopic to a component of `∂Z_(j−1)`, put `Z_j = Z_(j−1)`,
   discarding the product region between them. Each `Z_j` is irreducible with minimal new boundary
-  (CharacteristicSubmanifoldsOfThreeManifolds §3.1 for cutting along incompressible surfaces).
+  (§0.1, cutting along incompressible surfaces).
   A later component that lies in a discarded twisted `I`-bundle or product is dropped: it is a
   closed incompressible surface there, hence horizontal, so the pieces of `Y` it cuts off are again
   products or twisted `I`-bundles;
@@ -831,8 +1088,7 @@ minimal surface `S′` (components two-sided or one-sided), with `‖DX‖ = ‖
   simplicial volume `0` (§4.2), so `‖DY‖ = ‖DX‖`;
 - apply §7.1 to `X`.
 
-*Needs:* §§4.2, 7.1; MinimalSurfacesInThreeManifolds §7.4;
-CharacteristicSubmanifoldsOfThreeManifolds §3.1.
+*Needs:* §§0.1, 4.2, 7.1; MinimalSurfacesInThreeManifolds §7.4.
 
 **Checks.**
 - *A fibre.* For `S` a fibre of a closed hyperbolic `M` fibring over the circle, `Y = S × [0, 1]`,
@@ -842,41 +1098,28 @@ CharacteristicSubmanifoldsOfThreeManifolds §3.1.
 
 ### 7.3 Guts and Miyamoto's inequality
 
-Define, for a compact orientable irreducible `Y` with a pared structure `(Y, P)`
-(CharacteristicSubmanifoldsOfThreeManifolds §1.5; `P = ∅` allowed) and `F = ∂Y ∖ int P`
-incompressible, its **guts** (Agol–Storm–Thurston, Definition 2.1): with the decomposition
-`Y = A_F ∪ A_I ∪ A_C` of CharacteristicSubmanifoldsOfThreeManifolds §6.4 for the pattern given by
-`P` and `F`, the union of the simple pieces of `A_C`: its components other than the product regions
-`E × [0, 1]` between two frontier components of the characteristic submanifold
-(CharacteristicSubmanifoldsOfThreeManifolds §6.2), which are solid tori when `E` is an annulus and
-copies of `T² × [0, 1]` when `E` is a torus. Let `∂₁` be their frontier annuli and tori together
+Define, for a compact orientable irreducible `Y` with a pared structure `(Y, P)` (§0.1; `P = ∅`
+allowed) and `F = ∂Y ∖ int P` incompressible, its **guts** (Agol–Storm–Thurston, Definition 2.1)
+as the union of the simple pieces of `(Y, P)` (§0.2): the components of the closure of the
+complement of the characteristic submanifold other than the product regions `E × [0, 1]` between
+two of its frontier components, which are solid tori when `E` is an annulus and copies of
+`T² × [0, 1]` when `E` is a torus. Let `∂₁` be the frontier annuli and tori of the guts together
 with their intersections with `P`. Then `(guts, ∂₁)` is pared acylindrical in the sense of
-Conventions 10 and carries a hyperbolic metric with totally geodesic boundary
-(GeometrizationAndItsConsequences §5.3; a component disjoint from `F` has torus boundary, and its
-interior is complete hyperbolic of finite volume, GeometrizationAndItsConsequences §4.2). Route for
-the map-based condition: a component `C` of the guts is simple, neither a Seifert JS pair nor an
-`I`-pair, and contains no essential embedded annulus or torus
-(CharacteristicSubmanifoldsOfThreeManifolds §6.3), so by the characterization of
-CharacteristicSubmanifoldsOfThreeManifolds §6.2 its own characteristic submanifold, for the
-pattern induced from `Y`, consists of collars of torus components of `∂C`. By the homotopy form of
-the enclosing theorem (CharacteristicSubmanifoldsOfThreeManifolds §6.3) applied in `C`, an
-essential admissible map of a Seifert JS pair into `C` would be homotopic into these collars,
-hence into `∂C`, which essentiality excludes. So a `π₁`-injective map
-`(S¹ × [0, 1], S¹ × {0, 1}) → (C, C ∩ F)`, thickened to an admissible map of the Seifert JS pair
-`S¹ × [0, 1] × [0, 1]`, is homotopic as a map of pairs into `∂C`, and so relative to its boundary.
-This is where `C` not being an `I`-pair is used: the product `P₀ × [0, 1]` of Conventions 10 is its
-own characteristic submanifold. Prove **Miyamoto's inequality** (Miyamoto, *Volumes of hyperbolic
-manifolds with geodesic boundary*, Topology 33 (1994), the main theorem, in its pared form as used
-by Agol–Storm–Thurston, §2): a pared acylindrical `(Â, P)` with `∂_h Â ≠ ∅` satisfies
-`vol(Â ∖ P) ≥ −V₈ χ(Â)` for its hyperbolic metric with totally geodesic boundary, with equality
-exactly when it is a union of regular ideal octahedra glued in the pattern of an ideal
-triangulation. Route: Miyamoto's proof.
+Conventions 10 (§0.2); a component of the guts meeting `F` carries a hyperbolic metric with
+totally geodesic boundary (§0.4), and a component disjoint from `F` has torus boundary and, being
+atoroidal and not Seifert fibred, interior complete hyperbolic of finite volume (§0.3). Prove
+**Miyamoto's inequality** (Miyamoto, *Volumes of hyperbolic manifolds with geodesic boundary*,
+Topology 33 (1994), the main theorem, in its pared form as used by Agol–Storm–Thurston, §2): a
+pared acylindrical `(Â, P)` with `∂_h Â ≠ ∅` satisfies `vol(Â ∖ P) ≥ −V₈ χ(Â)` for its hyperbolic
+metric with totally geodesic boundary (§0.4), with equality exactly when it is a union of regular
+ideal octahedra glued in the pattern of an ideal triangulation. Route: Miyamoto's proof.
 
 Prove the **guts bound**: `v₃ ‖D_F Y, ∂‖ ≥ vol(D(guts)) = 2 vol(guts) ≥ −2 V₈ χ(guts)`. Route:
 `D_F Y` is the union of `D(guts)` and of the doubles of the other pieces along incompressible tori
-(the doubles of the frontier annuli and tori); the doubles of the `I`-bundle and Seifert pieces of
-`A_I ∪ A_F` and of the product regions of `A_C` (solid tori and copies of `T² × [0, 1]`) along
-their intersections with `F` are Seifert fibred, so their union is a graph manifold; §4.3
+(the doubles of the frontier annuli and tori); the doubles of the components of the characteristic
+submanifold (Seifert pairs, `I`-pairs and collars of tori) and of the product regions (solid tori
+and copies of `T² × [0, 1]`) along their intersections with `F` are Seifert fibred, so their union
+is a graph manifold; §4.3
 (compatible additivity, vanishing for graph manifolds) and §4.4 give
 `v₃ ‖D_F Y, ∂‖ = vol(D(guts))`, the interior of `D(guts)` being hyperbolic with the doubled metric
 (§1.3); Miyamoto concludes.
@@ -886,8 +1129,7 @@ incompressible surface `Σ ⊂ M` without sphere components,
 `vol(M) ≥ ½ v₃ ‖D(M ∖∖ Σ)‖ ≥ −V₈ χ(guts(M ∖∖ Σ))`. Route: §7.2 with `Z = M` (irreducible,
 GeometricTopology §7.2) and `S = Σ`, then the guts bound.
 
-*Needs:* §§1.3, 4.3, 4.4, 7.2; CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 6.2, 6.3, 6.4;
-GeometrizationAndItsConsequences §§4.2 and 5.3; GeometricTopology §7.2.
+*Needs:* §§0.1–0.4, 1.3, 4.3, 4.4, 7.2; GeometricTopology §7.2.
 
 **Checks.**
 - *Fibroids.* If `vol(M) < V₈` then `guts(M ∖∖ Σ) = ∅` for every incompressible `Σ`, since
@@ -905,12 +1147,11 @@ three-manifold `N` whose convex core `C_N` is compact with nonempty interior,
   `{0 < d < 2r}`, and its Greene–Wu smoothing (§1.1) has a sublevel set `Q_r` with smooth strictly
   convex boundary, `C_N ⊂ Q_r ⊂ {d ≤ 2r}`; `Q_r` is a compact irreducible manifold homeomorphic
   to `C_N`. Route (proved here): `d(·, C_N)` is `C^(1,1)` on `{d > 0}` with gradient of norm `1`
-  and no critical points (GeometricallyFiniteKleinianGroups §3.1, the nearest-point retraction),
-  and its gradient flow, reparametrized, carries `{d ≤ 2r}` onto `C_N ∪ (∂C_N × [0, 2r])` and
-  `Q_r` onto a collar of `C_N`, transverse to `∂Q_r` since the smoothed function has nonzero
-  derivative along the flow; irreducibility from `N` being covered by `ℍ³`
-  (GeometricallyFiniteKleinianGroups §3.2, the deformation retraction onto the convex core, for
-  the homotopy type);
+  and no critical points (§0.5, the nearest-point map), and its gradient flow, reparametrized,
+  carries `{d ≤ 2r}` onto `C_N ∪ (∂C_N × [0, 2r])` and `Q_r` onto a collar of `C_N`, transverse to
+  `∂Q_r` since the smoothed function has nonzero derivative along the flow; irreducibility from
+  `N` being covered by `ℍ³` (§0.5, the deformation retraction onto the convex core, for the
+  homotopy type);
 - compress a parallel copy of `∂Q_r` in `Q_r` (Dehn's lemma, GeometricTopology §8.1) to an
   incompressible `S` bounding the inner region `Y` obtained from `Q_r` by removing a collar and
   finitely many `1`-handles; `DQ_r ≅ DC_N` is the connected sum of `DY` and copies of `S² × S¹` and
@@ -922,13 +1163,11 @@ three-manifold `N` whose convex core `C_N` is compact with nonempty interior,
   boundary, an equidistant surface of mean curvature `2 tanh ρ > 0`; this contradicts the
   maximum principle (MinimalSurfacesInThreeManifolds §1.2, in the universal cover). So
   `∂X ⊂ C_N`, and `X` misses the collar `Q_r ∖ C_N`, which is connected to `∂Q_r`;
-- if `vol(X) = vol(C_N)`, then `X = C_N` and `∂C_N = ∂X` is a smooth minimal surface; a pleated
-  surface that is smooth has zero bending, so `∂C_N` is totally geodesic. Otherwise
-  `vol(C_N) > vol(X) ≥ ½ v₃ ‖DC_N‖`.
+- if `vol(X) = vol(C_N)`, then `X = C_N` and `∂C_N = ∂X` is a smooth minimal surface bounding the
+  convex `C_N`; its second fundamental form is semidefinite with trace zero, hence zero, so
+  `∂C_N` is totally geodesic. Otherwise `vol(C_N) > vol(X) ≥ ½ v₃ ‖DC_N‖`.
 
-*Needs:* §§1.1, 4.3, 7.2; MinimalSurfacesInThreeManifolds §1.2; GeometricTopology §8.1;
-GeometricallyFiniteKleinianGroups §§3.1, 3.2 (convex hulls, support planes, the bent boundary of
-the convex core, the nearest-point retraction).
+*Needs:* §§0.5, 1.1, 4.3, 7.2; MinimalSurfacesInThreeManifolds §1.2; GeometricTopology §8.1.
 
 **Checks.**
 - *Fuchsian groups.* For `N = ℍ³/Γ` with `Γ` cocompact Fuchsian, `C_N` is a totally geodesic
@@ -958,24 +1197,20 @@ Theorem 5.23 uses.
 
 Route:
 
-- **topology of `AB`** (proved here; GeometrizationAndItsConsequences §5.1 proves it for the
-  double): `AB` is closed, orientable and irreducible with `S` incompressible
-  (CharacteristicSubmanifoldsOfThreeManifolds §3.1); it is atoroidal and not Seifert fibred by
-  the argument of GeometrizationAndItsConsequences §5.1, which uses only that each side is
-  atoroidal and acylindrical with incompressible boundary without torus components; so `AB`,
-  and likewise `AA` and `BB`, are hyperbolic (GeometrizationAndItsConsequences §3.5);
+- **topology of `AB`** (proved here; §0.4 proves it for the double): `AB` is closed, orientable
+  and irreducible with `S` incompressible (§0.1, gluing); it is atoroidal and not Seifert fibred by
+  the argument of §0.4's second item, which uses only that each side is pared acylindrical with
+  `P = ∅`; so `AB`, and likewise `AA` and `BB`, are hyperbolic (§0.3);
 - no two components of `S` are homotopic in `AB` and none bounds a twisted `I`-bundle, since
   either would make a component of `A` or `B` an `I`-bundle, which is not acylindrical; so
   MinimalSurfacesInThreeManifolds §8.2 (iii), with the trivial group, gives a least-area
   `S′` isotopic to `S`; cut `AB` along it into `A′ ≅ A` and `B′ ≅ B`;
 - apply §7.1 to `A′` and `B′`, where `D A′ ≅ AA` is hyperbolic with `v₃ ‖AA‖ = vol(AA)`
   (GeometricTopology §7.2), and sum. For the equivalent form of equality, the metrics with
-  totally geodesic boundary are those of GeometrizationAndItsConsequences §5.2, and Mostow
-  rigidity (GeometricTopology §7.2) identifies the glued metric with that of `AB`.
+  totally geodesic boundary are those of §0.4, and Mostow rigidity (GeometricTopology §7.2)
+  identifies the glued metric with that of `AB`.
 
-*Needs:* §7.1; CharacteristicSubmanifoldsOfThreeManifolds §3.1;
-GeometrizationAndItsConsequences §§3.5, 5.1, 5.2; MinimalSurfacesInThreeManifolds §8.2;
-GeometricTopology §7.2.
+*Needs:* §§0.1, 0.3, 0.4, 7.1; MinimalSurfacesInThreeManifolds §8.2; GeometricTopology §7.2.
 
 **Checks.**
 - *`B = A`.* Then `AB = AA`, `S` is totally geodesic by the symmetry, and equality holds.
@@ -990,12 +1225,10 @@ at least one cusp, the interior of a compact `N̄` with torus boundary.
 Let `Σ ⊂ N̄` be a properly embedded two-sided incompressible surface no component of which is a
 sphere, disc, annulus or torus. Prove:
 
-- `Σ` is `∂`-incompressible (CharacteristicSubmanifoldsOfThreeManifolds §1.2: an incompressible
-  surface in an irreducible manifold with incompressible boundary that is `∂`-compressible is a
-  `∂`-parallel annulus or is compressed further, and `N̄` has no essential annuli,
-  GeometricTopology §7.3);
-- the double `DN̄` along `∂N̄` is irreducible with `π₁(N̄)` injecting
-  (CharacteristicSubmanifoldsOfThreeManifolds §3.1), and the closed surface `DΣ = Σ ∪ Σ̄` is
+- `Σ` is `∂`-incompressible (§0.1, boundary compression: `N̄` is irreducible with torus boundary,
+  GeometricTopology §7.3, and no component of `Σ` is an annulus);
+- the double `DN̄` along `∂N̄` is irreducible with `π₁(N̄)` injecting (§0.1, gluing; the boundary
+  tori of `N̄` are incompressible, GeometricTopology §7.3), and the closed surface `DΣ = Σ ∪ Σ̄` is
   incompressible in it. Route (the roadmap's own): a compressing disc for `DΣ`, transverse to
   `∂N̄`, has its inessential circles of intersection with the incompressible tori removed by
   innermost discs and irreducibility; an outermost arc then cuts off a disc in one copy of `N̄`
@@ -1005,7 +1238,7 @@ sphere, disc, annulus or torus. Prove:
   `DN̄ ∖∖ DΣ` along all its boundary is the double of `D(N ∖∖ Σ)` (Conventions 7) along its boundary
   tori, so `‖D(DN̄ ∖∖ DΣ)‖ = 2 ‖D(N ∖∖ Σ), ∂‖` (§4.3).
 
-*Needs:* §4.3; CharacteristicSubmanifoldsOfThreeManifolds §§1.2, 3.1; GeometricTopology §7.3.
+*Needs:* §§0.1, 4.3; GeometricTopology §7.3.
 
 **Checks.**
 - *Closed surfaces.* If `Σ` is closed, `DΣ` is two disjoint copies of `Σ`, and
@@ -1050,16 +1283,14 @@ Let `N′` be a complete geometrically finite hyperbolic three-manifold whose co
 noncompact with nonempty interior. Prove:
 
 - **the convex core in the cusps** (the roadmap's own statement of the structure that
-  Agol–Storm–Thurston cite): a rank-two cusp has a neighbourhood contained in `C`; for a rank-one
-  cusp, normalized with the parabolic fixed point at `∞` and stabilizer generated by `w ↦ w + 1`,
-  the set `Λ ∖ {∞}` lies in a strip `{a ≤ Im w ≤ b}` with `a < b`, each boundary line meeting
-  `Λ`, and `CH(Λ) ∩ {z ≥ z′} = {a ≤ y ≤ b, z ≥ z′}` for large `z′`, so `∂C` is vertical, totally
-  geodesic, deep in the cusp. Route: the strip from the compactness of `(Λ ∖ {∞})/⟨w ↦ w + 1⟩`
-  (GeometricallyFiniteKleinianGroups §4.3: every parabolic fixed point of a geometrically finite
-  group is bounded, with GeometricallyFiniteKleinianGroups §4.2 for what that means); `⊆` from the
-  vertical
-  half-spaces over the half-planes `{Im w ≥ a}`, `{Im w ≤ b}`
-  (GeometricallyFiniteKleinianGroups §3.1); `⊇` from the vertical geodesics over points of `Λ` on
+  Agol–Storm–Thurston cite): a rank-two cusp has a neighbourhood contained in `C` (§0.5); for a
+  rank-one cusp, normalized with the parabolic fixed point at `∞` and stabilizer generated by
+  `w ↦ w + 1`, the set `Λ ∖ {∞}` lies in a strip `{a ≤ Im w ≤ b}` with `a < b`, each boundary line
+  meeting `Λ`, and `CH(Λ) ∩ {z ≥ z′} = {a ≤ y ≤ b, z ≥ z′}` for large `z′`, so `∂C` is vertical,
+  totally geodesic, deep in the cusp. Route: the strip because every parabolic fixed point of a
+  geometrically finite group is bounded, which at `∞` is the strip condition (§0.5); `⊆` from the
+  vertical half-spaces over the half-planes `{Im w ≥ a}`, `{Im w ≤ b}` (§0.5, the half-space
+  description of `CH(Λ)`); `⊇` from the vertical geodesics over points of `Λ` on
   the two boundary lines and their
   translates, whose convex hull contains the slab above height `L/2`, `L` the length of a period
   of the zigzag between them; `a = b` would put `Λ` in a circle, excluded by the nonempty
@@ -1075,7 +1306,7 @@ noncompact with nonempty interior. Prove:
   component of the outward normal, so `U_r` has locally convex boundary. Warp every cusp by §1.4
   (vertical slabs stay totally geodesic), truncate at the flat collars and double there; the
   result `Q` is compact, irreducible (the double of a compact irreducible manifold along
-  incompressible tori and annuli of its boundary, CharacteristicSubmanifoldsOfThreeManifolds §3.1),
+  incompressible tori and annuli of its boundary, §0.1, gluing),
   with weakly mean-convex boundary and `R ≥ −6(1 + ε)`, and `DQ` is the double of `DC̄` along its
   boundary tori. Compress a parallel copy of `∂Q` as in §7.4 and apply §7.2; then
   `(1 + ε)^(3/2) vol(Q) ≥ ½ v₃ ‖DQ‖ = v₃ ‖DC̄, ∂‖` (§4.3), and `vol(Q) → 2 vol(C)` as
@@ -1090,7 +1321,7 @@ noncompact with nonempty interior. Prove:
   continuation would put the whole vertical plane piece through that point in `∂X`, down into
   `{z < z₁}`, where `Ψ < Ψ(z₁)` and the quotient exceeds its maximum; below the collar the
   barriers are strictly mean convex and the maximum principle applies directly). Since `∂C` is not
-  totally geodesic, the support of its bending measure is nonempty; take `p` in it, so no
+  totally geodesic, its bending lamination (§0.5) is nonempty; take `p` on it, so no
   neighbourhood of `p` in `∂C` is planar. The surfaces `∂X`, which are stable with curvature
   bounded near `p` by Schoen's estimate (MinimalSurfacesInThreeManifolds §8.5 item 1, applied
   locally), stay at a definite distance from `p`: a sequence approaching `p` would converge, by the
@@ -1103,10 +1334,7 @@ noncompact with nonempty interior. Prove:
   outside the double of `C`, the region `B ∩ C` (in both copies) lies outside `X`, and
   `2 vol(C) − η ≥ ½ v₃ ‖DQ‖` in the limit, `η = 2 vol(B ∩ C) > 0`.
 
-*Needs:* §§1.4, 4.3, 7.2, 7.4; MinimalSurfacesInThreeManifolds §§1.2, 8.5;
-CharacteristicSubmanifoldsOfThreeManifolds §3.1; GeometricallyFiniteKleinianGroups §§3.1–3.3,
-4.2, 4.3 (convex hulls and support planes, the convex core, cusp neighbourhoods, bounded parabolic
-points, and that every parabolic fixed point of a geometrically finite group is bounded).
+*Needs:* §§0.1, 0.5, 1.4, 4.3, 7.2, 7.4; MinimalSurfacesInThreeManifolds §§1.2, 8.5.
 
 **Checks.**
 - *Finite volume.* If `N′` has finite volume then `C = N′`, `∂C = ∅`, and the statement is
@@ -1122,34 +1350,35 @@ of `S` of negative Euler characteristic, every component of `Â` and `B̂` meeti
 Prove: `AB`, `AA` and `BB` are interiors of compact orientable irreducible atoroidal manifolds with
 torus boundary, not Seifert fibred, so they carry complete hyperbolic metrics of finite volume,
 unique up to isometry; `S` is incompressible in `AB`, no two of its components are parallel, and
-none bounds a twisted `I`-bundle on either side. Route: irreducibility by
-CharacteristicSubmanifoldsOfThreeManifolds §3.1; for `AA` and `BB`, atoroidality and not being
-Seifert fibred are GeometrizationAndItsConsequences §5.3; for `AB` the same argument, which uses
-only that each side is pared acylindrical, is carried out here; hyperbolicity by
-GeometrizationAndItsConsequences §4.2; uniqueness by Mostow–Prasad (GeometricTopology §7.3);
+none bounds a twisted `I`-bundle on either side. Route: irreducibility by §0.1 (gluing); for `AA`
+and `BB`, atoroidality and not being Seifert fibred are §0.4; for `AB` the same argument, which
+uses only that each side is pared acylindrical, is carried out here; hyperbolicity by §0.3;
+uniqueness by Mostow–Prasad (GeometricTopology §7.3);
 parallel components or a twisted `I`-bundle would make a component of `Â` or `B̂` an `I`-bundle,
 which is not pared acylindrical. Each transverse cusp torus `T` of `AB` meets `S` in an even number
 of parallel essential curves, the cores of the annuli of `P` on `T`.
 
-*Needs:* CharacteristicSubmanifoldsOfThreeManifolds §§1.5, 3.1;
-GeometrizationAndItsConsequences §§4.2, 5.3; GeometricTopology §7.3.
+*Needs:* §§0.1, 0.3, 0.4; GeometricTopology §7.3.
 
 **Checks.**
 - *Products are excluded.* For `S` a once-punctured torus, the product `S × [0, 1]` with `P` the
   annulus over `∂S` is not pared acylindrical: its double along `∂_h = S × {0, 1}` is `S × S¹`,
-  Seifert fibred (GeometrizationAndItsConsequences §5.3, Check on products).
+  Seifert fibred (§0.4, Checks).
 - *Pairs of pants: maps, not embedded annuli.* For `P₀` a pair of pants, `Â = P₀ × [0, 1]` with
   `P = ∂P₀ × [0, 1]` contains no essential embedded annulus, every simple closed curve of `P₀`
   being peripheral; but the cylinder over a figure-eight curve of `P₀` is `π₁`-injective with
   boundary in `∂_h Â = P₀ × {0, 1}` and is not homotopic relative to the boundary into `∂Â`, so the
   pair is not pared acylindrical (Conventions 10). It must be excluded: for `A = B = P₀ × [0, 1]`
   and `S = P₀ ⊔ P₀`, every other hypothesis above holds, and `AB = AA = BB = P₀ × S¹` is Seifert
-  fibred (GeometrizationAndItsConsequences §5.3, Check on map-based acylindricity).
-- *Annuli to free cusps.* If `Â` had an essential annulus from a torus of `P` to `∂_h Â`, the
+  fibred.
+- *Annuli to free cusps.* If `Â` had an essential annulus from a torus `T` of `P` to `∂_h Â`, the
   double `AA` would contain an essential annulus joining two distinct cusps and could not be
-  hyperbolic; such annuli are excluded by the annulus condition of a pared manifold
-  (CharacteristicSubmanifoldsOfThreeManifolds §1.5), which Calegari–Freedman–Walker's
-  "irreducible, atoroidal and acylindrical" must be read to include.
+  hyperbolic. Map-based acylindricity (Conventions 10), which Calegari–Freedman–Walker's
+  "irreducible, atoroidal and acylindrical" must be read to include, excludes such annuli: the
+  frontier of a regular neighbourhood of `T` and the annulus contains an annulus with boundary in
+  `∂_h Â`, injective on `π₁`, that is not homotopic relative to its boundary into `∂Â`, since such a
+  homotopy would carry the `ℤ²` of `T` into the fundamental group of a component of `∂_h Â`, a
+  surface of negative Euler characteristic.
 
 ### 8.6 Least-area gluing surfaces and their ends
 
@@ -1258,7 +1487,7 @@ Prove (Calegari–Freedman–Walker, Theorem 5.5, with Remark 5.2, in the correc
 the setting of §8.5, `AB`, `AA`, `BB` admit unique complete hyperbolic structures of finite
 volume, and `2 vol(AB) ≥ vol(AA) + vol(BB)`, with equality exactly when `S` is totally geodesic in
 `AB`, equivalently when the totally geodesic boundary metrics on `S` from `A` and from `B`
-(GeometrizationAndItsConsequences §5.3) are isometric by an isometry isotopic to the identity.
+(§0.4) are isometric by an isometry isotopic to the identity.
 Consequently `vol(AB) ≥ min(vol(AA), vol(BB))`, with equality only if the three volumes agree and
 `S` is totally geodesic: the input of Calegari–Freedman–Walker's Theorem 5.23.
 
@@ -1289,8 +1518,7 @@ approximants of §8.7 for `B` gives `(1 + o(1)) vol(W_B) ≥ v₃ ‖W_B‖ = 2 
 Calegari–Freedman–Walker remark that, by a hyperbolic Dehn filling argument, only strictness is
 new beyond their Theorem 5.1; here the inequality comes from §8.2 instead.
 
-*Needs:* §§2.1, 2.3, 3.4, 4.4, 5.1, 5.3, 5.5, 8.2, 8.5–8.7; GeometricTopology §7.3;
-GeometrizationAndItsConsequences §5.3.
+*Needs:* §§0.4, 2.1, 2.3, 3.4, 4.4, 5.1, 5.3, 5.5, 8.2, 8.5–8.7; GeometricTopology §7.3.
 
 **Checks.**
 - *Thrice-punctured spheres.* If every component of `S` is a thrice-punctured sphere, `S` is
@@ -1431,19 +1659,24 @@ Calegari–Freedman–Walker's Lemmas 5.7–5.11 and 5.14–5.20 (orbifold filli
 orbifold surfaces, uniform plugs, uniform flows on the fillings, and the maximum-principle
 argument) are not stated: §8.8 proves their Theorem 5.5 without them.
 
+Layer 0 states, for Layers 4, 7 and 8, results whose home is in three other roadmaps, which develop
+the full theories: pared manifolds, the gluing lemma and the characteristic submanifold belong in
+CharacteristicSubmanifoldsOfThreeManifolds (its Layers 1, 3 and 6); geometrization with torus
+boundary, hyperbolization with cusps and hyperbolic metrics with totally geodesic boundary in
+GeometrizationAndItsConsequences (its Layers 3 to 5); convex cores and geometric finiteness of
+Kleinian groups in GeometricallyFiniteKleinianGroups (its Layers 3 and 4). Layer 0 states only what
+is used here.
+
 It does not own:
 
 - Ricci flow on closed manifolds and its estimates (RicciFlow), Ricci flow with surgery
-  (Poincare3D), singular Ricci flows and the long-time behaviour of the flow (SingularRicciFlows),
-  and the thick–thin structure of late slices (GeometrizationAndItsConsequences §3.2);
+  (Poincare3D), and singular Ricci flows and the long-time behaviour of the flow, with the
+  thick–thin decomposition of late slices (SingularRicciFlows);
 - the existence and regularity of least-area surfaces, closed and cusped, the modified
   cusp metrics and the asymptotics of minimal ends in cusps (MinimalSurfacesInThreeManifolds);
-- geometrization, hyperbolization with cusps and with totally geodesic boundary
-  (GeometrizationAndItsConsequences); the simplicial volume of closed manifolds, the `ℓ¹`
+- geometrization of closed manifolds, the simplicial volume of closed manifolds, the `ℓ¹`
   seminorm on relative homology, Mostow–Prasad rigidity and proportionality in the measure
-  seminorm (GeometricTopology); convex hulls, convex cores and cusp neighbourhoods of Kleinian
-  groups (GeometricallyFiniteKleinianGroups); the
-  characteristic submanifold (CharacteristicSubmanifoldsOfThreeManifolds);
+  seminorm (GeometricTopology); convexity on Hadamard manifolds (RealSemisimpleLieGroups);
 - the positive mass theorem for smooth metrics (PositiveMass), the Yamabe problem (Yamabe),
   Gromov–Lawson surgery and the index obstruction (PositiveScalarCurvature);
 - Calegari–Freedman–Walker's Lemma 5.4 and Theorem 5.23 (PositivityOfUniversalPairings);
@@ -1462,7 +1695,8 @@ It does not own:
 `Bundle.RiemannianMetric`, `Bundle.ContMDiffRiemannianMetric`, `IsManifold`, `ModelWithCorners`,
 `𝓡`, smooth partitions of unity, convolution (`MeasureTheory.convolution`), `intervalIntegral`,
 `MeasureTheory.Measure`, Arzelà–Ascoli (`BoundedContinuousFunction.arzela_ascoli`),
-`IsCoveringMap`, `FundamentalGroup`, `Manifold.riemannianEDist`.
+`IsCoveringMap`, `FundamentalGroup`, `Manifold.riemannianEDist`, `Monoid.PushoutI.of_injective`,
+`HNNExtension.of_injective`.
 
 ### From Tau Ceti
 
@@ -1479,7 +1713,9 @@ It does not own:
 `TauCeti.Yamabe.yamabeQuotient`, `TauCeti.IsFiniteVolumeHyperbolic`,
 `TauCeti.boundaryMeanCurvature`, `TauCeti.IsClosedConnectedThreeManifold`, `TauCeti.UniversalCover`
 with its manifold structure (`TauCeti.UniversalCover.instIsManifold`,
-`TauCeti.UniversalCover.isInvertible_mfderiv_proj`), `Bundle.ContMDiffRiemannianMetric.pullback`.
+`TauCeti.UniversalCover.isInvertible_mfderiv_proj`), `Bundle.ContMDiffRiemannianMetric.pullback`,
+`TauCeti.GeometrizationConjecture`, `TauCeti.isFiniteVolumeHyperbolic_iff_isHyperbolic`,
+`TauCeti.isPushout_fundamentalGroup`.
 
 ### From TauCetiRoadmap.RicciFlow
 
@@ -1495,7 +1731,9 @@ from a finite surgery history).
 
 ### From TauCetiRoadmap.SingularRicciFlows
 
-Uses §7.2 items 1 and 4 (positive scalar curvature; the hyperbolic thick part of late slices).
+Uses §7.2 items 1, 3 and 5 (positive scalar curvature; finitely many surgeries and aspherical
+late components; the long-time behaviour of the late components, with the thick–thin
+decomposition of Bamler 2018, Theorem 1.4).
 
 ### From TauCetiRoadmap.RiemannianGeometry
 
@@ -1508,8 +1746,11 @@ compact manifold).
 Uses §7.1 (hyperbolic space, its isometries and volume), §7.2 (simplicial volume, proportionality,
 bounded cohomology and duality, Mostow rigidity), §7.3 (finite-volume hyperbolic manifolds,
 Mostow–Prasad, relative measure proportionality), §7.3.1 (cusps), §7.5 (the `ℓ¹` seminorm on
-relative homology and its monotonicity under maps of pairs), §8.1 (Dehn's lemma, the sphere
-theorem, asphericity), §8.2 (prime decomposition), §8.4 (Seifert fibred spaces).
+relative homology and its monotonicity under maps of pairs), §8.1 (Dehn's lemma, the loop and
+sphere theorems, asphericity), §8.2 (prime decomposition, Kneser finiteness), §8.3 (Haken
+manifolds and hierarchies), §8.3.1 (compact Haken manifolds with boundary patterns), §8.4
+(Seifert fibred spaces), §§8.5–8.5.1 (the JSJ theorem, closed and with torus boundary), §8.6
+(geometrization, `TauCeti.GeometrizationConjecture`).
 
 ### From TauCetiRoadmap.GeometricTopologyPartII
 
@@ -1524,26 +1765,6 @@ Hass–Scott theorems, rel boundary), §8.5 (curvature bound for stable surfaces
 manifolds), §9.1 (modified cusp metrics and their curvature), §9.3 (properly embedded least-area
 surfaces bounding no twisted `I`-bundle), §9.4 (ends in cusps).
 
-### From TauCetiRoadmap.GeometrizationAndItsConsequences
-
-Uses §3.2 (thick–thin decomposition of late slices), §3.4 (geometrization), §3.5 (closed
-hyperbolization), §4.2 (hyperbolization with cusps), §5.1 (doubles of acylindrical
-manifolds), §5.2 (totally geodesic boundary), §5.3 (the pared form).
-
-### From TauCetiRoadmap.CharacteristicSubmanifoldsOfThreeManifolds
-
-Uses §1.2 (`∂`-compression), §1.5 (pared manifolds), §3.1 (gluing along incompressible
-surfaces), §6.2 (uniqueness of the characteristic submanifold, its characterization by simple
-pieces, and the product regions of its complement), §6.3 (the enclosing theorem and the
-complementary pieces of the characteristic submanifold), §6.4
-(the characteristic submanifold relative to an incompressible boundary).
-
-### From TauCetiRoadmap.GeometricallyFiniteKleinianGroups
-
-Uses §3.1 (convex hulls, support planes and the nearest-point retraction), §3.2 (the convex core and
-its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabolic points), §4.3
-(the equivalent definitions of geometric finiteness).
-
 ### From other roadmaps on main
 
 - Yamabe §0.1 (conformal change of scalar curvature), §3.1 (Yamabe invariant), §9.1 (the Yamabe
@@ -1555,6 +1776,7 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
   curvature metrics).
 - PDE §5.4 (De Giorgi–Nash–Moser estimates).
 - AmenableGroups §1.4 (invariant means).
+- RealSemisimpleLieGroups §5.4 (convexity of the distance on Hadamard manifolds).
 - GraphManifolds Layer 4 (graph manifolds).
 - DifferentialGeometry Layer 3 (flows of vector fields), Layer 10 (Brouwer degree).
 - AlgebraicTopology Layer 2 (relative singular chains and homology) and AlgebraicTopology §6.3
@@ -1568,8 +1790,8 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
   Theorem 6.1, Corollaries 6.2–6.3, Theorems 7.1, 8.1, 8.2, 9.1, 10.1, Corollaries 10.2, 11.2,
   Conjecture 12.3).
 - D. Calegari, M. H. Freedman and K. Walker, *Positivity of the universal pairing in 3
-  dimensions*, J. Amer. Math. Soc. 23 (2010), 107–188; arXiv:0802.3208 (§4.1, Theorem 5.1, Remark
-  5.2, Theorem 5.5, Lemmas 5.7–5.20, Sublemma 5.12, equation (5.3.2), Theorem 5.23).
+  dimensions*, J. Amer. Math. Soc. 23 (2010), 107–188; arXiv:0802.3208 (§4.1, Theorem 4.5, Theorem
+  5.1, Remark 5.2, Theorem 5.5, Lemmas 5.7–5.20, Sublemma 5.12, equation (5.3.2), Theorem 5.23).
 - P. Miao, *Positive mass theorem on manifolds admitting corners along a hypersurface*, Adv.
   Theor. Math. Phys. 6 (2002), 1163–1182; arXiv:math-ph/0212025 (Definition 1, Theorems 1 and 2,
   Corollary 1.1, Proposition 3.1, Corollary 3.1, Lemma 4.1, §4).
@@ -1592,7 +1814,8 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
 - S. Francaviglia, R. Frigerio and B. Martelli, *Stable complexity and simplicial volume of
   manifolds*, J. Topol. 5 (2012), 977–1010; arXiv:1201.0660 (§1.1, Theorem 1.4, numbered as in
   the arXiv version).
-- W. P. Thurston, *The geometry and topology of three-manifolds*, Princeton lecture notes (§6.5).
+- W. P. Thurston, *The geometry and topology of three-manifolds*, Princeton lecture notes (§§6.5,
+  8.3–8.5, Definition 8.4.1, Proposition 8.5.1, pp. 182–183).
 - Y. Miyamoto, *Volumes of hyperbolic manifolds with geodesic boundary*, Topology 33 (1994),
   613–629.
 - M. T. Anderson, *Canonical metrics on 3-manifolds and 4-manifolds*, Asian J. Math. 10 (2006),
@@ -1619,3 +1842,18 @@ its deformation retraction), §3.3 (cusp neighbourhoods), §4.2 (bounded parabol
   127–142.
 - M. Gromov and H. B. Lawson, *Spin and scalar curvature in the presence of a fundamental group I*,
   Ann. of Math. 111 (1980), 209–230.
+- W. P. Thurston, *Hyperbolic structures on 3-manifolds I: deformation of acylindrical
+  manifolds*, Ann. of Math. 124 (1986), 203–246; arXiv:math/9801019 (§7, in the arXiv version).
+- A. Hatcher, *Notes on Basic 3-Manifold Topology*, the author's notes (Lemma 1.11 of the revised
+  version; Lemma 1.10 of the 2007 version).
+- M. Aschenbrenner, S. Friedl and H. Wilton, *3-manifold groups*, EMS Series of Lectures in
+  Mathematics (2015); arXiv:1205.0202 (§1.5, Theorems 1.8 and 1.14, numbered as in the arXiv
+  version).
+- W. H. Jaco and P. B. Shalen, *Seifert fibered spaces in 3-manifolds*, Mem. Amer. Math. Soc. 21
+  (1979), no. 220 (the characteristic pair theorem, p. 138; Chapter V, §4).
+- W. D. Neumann and G. A. Swarup, *Canonical decompositions of 3-manifolds*, Geom. Topol. 1
+  (1997), 21–40; arXiv:math/9712227 (§4).
+- M. Kapovich and B. Liu, *Geometric finiteness in negatively pinched Hadamard manifolds*,
+  arXiv:1801.08239 (§1, Theorem 1.4).
+- R. H. Bamler, *Long-time behavior of 3-dimensional Ricci flow: introduction*, Geom. Topol. 22
+  (2018), 757–774; arXiv:1411.6658 (Theorems 1.1 and 1.4).
