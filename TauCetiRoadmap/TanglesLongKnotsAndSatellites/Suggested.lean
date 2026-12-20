@@ -77,7 +77,7 @@ def northPole : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
 def twiceToEquator (x : R3) : (ℝ ∙ (northPole : EuclideanSpace ℝ (Fin 4)))ᗮ :=
   ⟨!₂[2 * x 0, 2 * x 1, 2 * x 2, 0], by
     rw [Submodule.mem_orthogonal_singleton_iff_inner_right]
-    simp [northPole, EuclideanSpace.inner_single_left]⟩
+    simp [northPole]⟩
 
 /-- Inverse stereographic projection from the north pole,
 `x ↦ (2x, ‖x‖² - 1) / (‖x‖² + 1)` (README, Conventions). -/
