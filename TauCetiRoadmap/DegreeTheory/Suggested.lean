@@ -5,6 +5,7 @@ public import TauCeti.Computability.SacksSplitting.Degree
 public import TauCeti.Computability.Jump.Iterate
 public import TauCeti.Computability.Hierarchy.Post
 public import TauCeti.Computability.FriedbergMuchnik.Basic
+public import TauCeti.Computability.SingleOracle.Substitution.Basic
 
 /-!
 # The Turing degrees, minimal degrees and infinite injury: target signatures
@@ -28,8 +29,9 @@ Definitions:
 * `initSeg`, `IsOneGeneric`: initial segments and `1`-generic sets (§1.1);
 * `column`, `joinExcept`, `IsVeryIndependent`: columns and very independent sequences (§1.3);
 * `TruePath.Visits`, `TruePath.LeftVisits`, `TruePath.IsLiminfOutcome`, `TruePath.HasLiminfs`,
-  `TruePath.DecisionStages`, `TruePath.TerminalVisits`, `TruePath.truePath`, `TruePath.LeftOf`,
-  `TruePath.InitializedAt`, `TruePath.RestraintChangesAt`, `TruePath.InjuredAt` (§3.1);
+  `TruePath.DecisionStages`, `TruePath.TerminalVisits`, `TruePath.liminfOutcome`,
+  `TruePath.truePath`, `TruePath.LeftOf`, `TruePath.InitializedAt`, `TruePath.RestraintChangesAt`,
+  `TruePath.InjuredAt` (§3.1);
 * `TruePath.MillerOutcome` and Miller's stage guesses `TruePath.Miller.guess` (§3.2);
 * `Preservation.Successive`, `Preservation.Hyp` (§3.3);
 * `TrueStages.limSet`, `TrueStages.IsTrueStage`, `TrueStages.Survives`, `TrueStages.Permanent`,
@@ -275,11 +277,40 @@ theorem of_eq_bot_iff {A : Set ℕ} : of A = ⊥ ↔ ComputablePred (· ∈ A) :
   rw [← Set.partrec_oracle_iff, ← toAntisymmetrization_eq_bot_iff]
   exact Subtype.ext_iff
 
-/-- The jump of a set degree, through a representing set. -/
-noncomputable def jump (d : SetDegree) : SetDegree := of (d.exists_eq_of.choose.jump)
+open Oracle.Single in
+/-- For partial functions `f ≤_T g`, the diagonal halting set `{e | Φ_e^f(e)↓}` reduces one-one,
+hence Turing, to `{e | Φ_e^g(e)↓}`: substitute a program computing `f` from `g` for the oracle
+instruction of `Φ_e`, and fix the input `e`. -/
+theorem turingReducible_diagonal {f g : ℕ →. ℕ} (h : TuringReducible f g) :
+    TuringReducible {e | (Code.eval f (Denumerable.ofNat Code e) e).Dom}.oracle
+      {e | (Code.eval g (Denumerable.ofNat Code e) e).Dom}.oracle := by
+  obtain ⟨d, rfl⟩ := Code.exists_code.1 (RecursiveIn.iff_nat.1 h)
+  refine ManyOneReducible.turingReducible_oracle
+    ⟨fun e => ((Denumerable.ofNat Code e).subst d).haltingIndex e,
+      (Code.primrec₂_haltingIndex.comp
+        (Code.primrec₂_subst.comp (Primrec.ofNat Code) (Primrec.const d)) Primrec.id).to_comp,
+      fun e => ?_⟩
+  simp
 
-theorem jump_of (A : Set ℕ) : jump (of A) = of A.jump :=
-  of_eq_of.2 (Set.turingEquivalent_jump_jump (of_eq_of.1 (of A).exists_eq_of.choose_spec))
+open Oracle.Single in
+/-- The jump of a set degree: the degree of the diagonal halting set `{e | Φ_e^f(e)↓}` relative to
+any partial function `f` of the degree, which does not depend on `f` (`turingReducible_diagonal`);
+for the oracle of a set `A` this set is `A′`. -/
+noncomputable def jump (d : SetDegree) : SetDegree :=
+  ⟨Quotient.lift (fun f => toDeg {e | (Code.eval f (Denumerable.ofNat Code e) e).Dom}.oracle)
+      (fun _ _ (h : AntisymmRel TuringReducible _ _) =>
+        le_antisymm (turingDegree_le_iff.2 (turingReducible_diagonal h.1))
+          (turingDegree_le_iff.2 (turingReducible_diagonal h.2))) d.1,
+    let ⟨A, hA⟩ := d.2
+    ⟨A.jump, by
+      rw [← hA, show A.jump = {e | (Code.eval A.oracle (Denumerable.ofNat Code e) e).Dom} from
+        Set.ext fun _ => Set.mem_jump]
+      rfl⟩⟩
+
+theorem jump_of (A : Set ℕ) : jump (of A) = of A.jump := by
+  have e : {e | (Oracle.Single.Code.eval A.oracle (Denumerable.ofNat _ e) e).Dom} = A.jump :=
+    Set.ext fun _ => Set.mem_jump.symm
+  exact Subtype.ext (congrArg (fun X : Set ℕ => toDeg X.oracle) e)
 
 theorem lt_jump (d : SetDegree) : d < jump d := by
   obtain ⟨A, rfl⟩ := d.exists_eq_of
@@ -615,16 +646,41 @@ theorem IsLiminfOutcome.unique {β : List O} {o o' : O} (h : IsLiminfOutcome δ 
   · exact h.1 (h'.2.subset fun s hs => ⟨o, hlt, hs⟩)
   · exact h'.1 (h.2.subset fun s hs => ⟨o', hlt, hs⟩)
 
+/-- The liminf outcome of a node `β` that has one: the entry at position `|β|` of the guess at the
+least stage whose guess passes through `β ⌢ o` for a liminf outcome `o` of `β`. -/
+noncomputable def liminfOutcome {β : List O} (hβ : ∃ o, IsLiminfOutcome δ β o) : O :=
+  (δ (sInf {s | ∃ o, IsLiminfOutcome δ β o ∧ β ++ [o] <+: δ s}))[β.length]'(by
+    obtain ⟨o, ho⟩ := hβ
+    obtain ⟨s, hs⟩ := ho.1.nonempty
+    obtain ⟨o', -, h'⟩ := Nat.sInf_mem (s := {s | ∃ o, IsLiminfOutcome δ β o ∧ β ++ [o] <+: δ s})
+      ⟨s, o, ho, hs⟩
+    have := h'.length_le
+    simp at this
+    omega)
+
+/-- `liminfOutcome` is a liminf outcome: the guess at that least stage passes through `β ⌢ o`, so
+its entry at position `|β|` is `o`. -/
+theorem isLiminfOutcome_liminfOutcome {β : List O} (hβ : ∃ o, IsLiminfOutcome δ β o) :
+    IsLiminfOutcome δ β (liminfOutcome hβ) := by
+  obtain ⟨o, ho⟩ := hβ
+  obtain ⟨s, hs⟩ := ho.1.nonempty
+  obtain ⟨o', ho', h'⟩ := Nat.sInf_mem (s := {s | ∃ o, IsLiminfOutcome δ β o ∧ β ++ [o] <+: δ s})
+    ⟨s, o, ho, hs⟩
+  have e := h'.getElem (i := β.length) (by simp)
+  simp only [List.getElem_append_right le_rfl, List.getElem_singleton, Nat.sub_self] at e
+  rw [liminfOutcome, ← e]
+  exact ho'
+
 /-- Nodes of the true path, built by recursion and carrying their infinite visits. -/
 noncomputable def truePathNode (h : HasLiminfs δ) : ℕ → {β : List O // (Visits δ β).Infinite}
   | 0 => ⟨[], by simpa [Visits] using Set.infinite_univ⟩
   | n + 1 =>
     let β := truePathNode h n
-    ⟨β.1 ++ [(h β.1 β.2).choose], (h β.1 β.2).choose_spec.1⟩
+    ⟨β.1 ++ [liminfOutcome (h β.1 β.2)], (isLiminfOutcome_liminfOutcome (h β.1 β.2)).1⟩
 
-/-- The true path: the outcome chosen at its `n`th node. -/
+/-- The true path: the liminf outcome at its `n`th node. -/
 noncomputable def truePath (h : HasLiminfs δ) (n : ℕ) : O :=
-  (h (truePathNode h n).1 (truePathNode h n).2).choose
+  liminfOutcome (h (truePathNode h n).1 (truePathNode h n).2)
 
 variable (h : HasLiminfs δ)
 
@@ -650,7 +706,7 @@ theorem infinite_visits_node (n : ℕ) : (Visits δ (node h n)).Infinite := (tru
 
 /-- **The true path consists of liminf outcomes.** -/
 theorem isLiminfOutcome_truePath (n : ℕ) : IsLiminfOutcome δ (node h n) (truePath h n) :=
-  (h _ (truePathNode h n).2).choose_spec
+  isLiminfOutcome_liminfOutcome _
 
 /-- A prefix of a true-path node is the true-path node of its length. -/
 theorem eq_node_of_prefix {β : List O} {n : ℕ} (hβ : β <+: node h n) :

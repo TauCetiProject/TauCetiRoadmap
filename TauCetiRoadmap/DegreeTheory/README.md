@@ -105,17 +105,21 @@ TuringReducible (Set.oracle A)` with `A : Set ℕ`, with the inherited partial o
 - `SetDegree` is closed under `⊔` (the degree of `A ⊕ B` is the join of the degrees of `A` and `B`)
   and contains `⊥` (the degree of `∅`), so it is a `SemilatticeSup` with `OrderBot` by restriction;
   `of A ≤ of B ↔ A ≤_T B`, and `of A = ⊥` iff `A` is computable;
-- the jump `SetDegree.jump`, defined through any representing set, with `jump (of A) = of A′`
-  (well defined by `Set.turingEquivalent_jump_jump`), `d < jump d`, and `jump` monotone;
+- the jump `SetDegree.jump`, the degree of the diagonal halting set `{e | Φ_e^f(e)↓}` relative to
+  any partial function `f` of the degree, with `jump (of A) = of A′`, `d < jump d`, and `jump`
+  monotone; it does not depend on `f`, since for `f ≤_T g` substituting a program that computes `f`
+  from `g` for the oracle instruction reduces the set for `f` one-one to the set for `g`;
 - `D` has the cardinality of the continuum, and every degree has only countably many degrees below
   it (Shore, Thm 3.0.15, p. 8).
 
-*Needs:* §0.1; ComputabilityTheory §§2.2, 3.1; Mathlib `TuringDegree`, `Subtype.semilatticeSup`,
-`Subtype.orderBot`; Tau Ceti `Set.oracle`, `Set.partrec_oracle_iff`,
+*Needs:* §0.1; ComputabilityTheory §§0.2, 2.2, 3.1; Mathlib `TuringDegree`,
+`Subtype.semilatticeSup`, `Subtype.orderBot`; Tau Ceti `Set.oracle`, `Set.partrec_oracle_iff`,
 `TauCeti.turingDegree_le_iff`, `TauCeti.toAntisymmetrization_eq_bot_iff`,
 `TauCeti.toAntisymmetrization_oracle_empty`,
-`TuringDegree.toAntisymmetrization_oracle_turingJoin`, `Set.turingEquivalent_jump_jump`,
-`Set.turingReducible_jump`, `Set.not_jump_turingReducible`, `Set.turingReducible_jump_jump`.
+`TuringDegree.toAntisymmetrization_oracle_turingJoin`, `Set.turingReducible_jump`,
+`Set.not_jump_turingReducible`, `Set.turingReducible_jump_jump`,
+`TauCeti.Oracle.Single.Code.eval_subst`, `TauCeti.Oracle.Single.Code.primrec₂_subst`,
+`TauCeti.Oracle.Single.Code.haltingIndex`.
 
 **Checks.**
 
@@ -166,7 +170,7 @@ Define, in `SetDegree`:
 
 ### Dependencies
 
-Layer 0 uses ComputabilityTheory §§1.1, 2.2, 3.1 and 8.3, Mathlib and Tau Ceti.
+Layer 0 uses ComputabilityTheory §§0.2, 1.1, 2.2, 3.1 and 8.3, Mathlib and Tau Ceti.
 
 ## Layer 1: finite-extension constructions in `D`
 
@@ -421,8 +425,10 @@ For outcomes in a linear order `O` and stage guesses `δ : ℕ → List O`, defi
 
 Prove, under `HasLiminfs δ`:
 
-- the liminf outcome is unique; the **true path** (the outcome chosen at each true-path node) is
-  defined by recursion, each of its nodes is visited infinitely often, and it is a single branch;
+- the liminf outcome is unique, and `liminfOutcome` reads it at position `|β|` of the guess at the
+  least stage that passes through `β ⌢ o` for a liminf outcome `o`; the **true path** (the liminf
+  outcome at each true-path node) is defined by recursion, each of its nodes is visited infinitely
+  often, and it is a single branch;
 - **nodes strictly left of the true path are visited only finitely often**; equivalently the true
   path is the leftmost path visited infinitely often;
 - **a node on the true path is initialized only finitely often**;
@@ -439,7 +445,7 @@ Prove, under `HasLiminfs δ`:
   decision stages; when the guess at stage `s` has length `s`, a node has at most one terminal
   visit.
 
-*Needs:* Mathlib `List.IsPrefix`, `Set.Infinite`, `Set.Finite`.
+*Needs:* Mathlib `List.IsPrefix`, `Set.Infinite`, `Set.Finite`, `Nat.sInf_mem`.
 
 **Checks.**
 
@@ -875,7 +881,7 @@ Outside this roadmap:
   `ComputablePred.to_re`, `Nat.rfind`, `Nat.mem_rfind`;
 - `toAntisymmetrization`, `Subtype.semilatticeSup`, `Subtype.orderBot`, `CovBy`, `IsLUB`,
   `IsGLB`, `OrderEmbedding`, `DenselyOrdered`;
-- `List.IsPrefix`, `Set.Infinite`, `Set.Finite`, `Nat.find`, `Nat.findGreatest`.
+- `List.IsPrefix`, `Set.Infinite`, `Set.Finite`, `Nat.find`, `Nat.findGreatest`, `Nat.sInf_mem`.
 
 ### From Tau Ceti
 
@@ -894,6 +900,8 @@ Outside this roadmap:
   `TauCeti.ArithmeticalHierarchy.isSigma_one_jump`,
   `TauCeti.ArithmeticalHierarchy.isSigma_two_iff_isSigma_one_jump`,
   `TauCeti.Approximation.computableIn_jump_iff_exists_converges`;
+- substitution of programs (the jump of §0.2): `TauCeti.Oracle.Single.Code.eval_subst`,
+  `TauCeti.Oracle.Single.Code.primrec₂_subst`, `TauCeti.Oracle.Single.Code.haltingIndex`;
 - stage evaluation (§3.6): `TauCeti.Oracle.Single.Code.evalStage`,
   `TauCeti.Oracle.Single.Code.evalStage_use_le`,
   `TauCeti.Oracle.Single.Code.evalStage_eq_some_of_eqOn`, `TauCeti.Oracle.Single.Code.setAnswers`;
@@ -907,7 +915,8 @@ Outside this roadmap:
   arithmetical hierarchy and Post's theorem), §4.3 (the Limit Lemma, relativized), §5.3
   (Kleene–Post), §§6.1 and 6.3 (injury and initialization in finite-injury arguments, compared in
   the Conventions), §8.3 (Friedberg–Muchnik), §9.1 (length of agreement), §9.4 (the connective
-  corollaries of Sacks splitting).
+  corollaries of Sacks splitting). The jump of §0.2 above also uses the query substitution of
+  ComputabilityTheory §0.2.
 
 ## References
 
