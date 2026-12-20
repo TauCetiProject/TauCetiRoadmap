@@ -1917,9 +1917,9 @@ Layers 0, 2 and 4, FreeGroupsAndLimitGroups §§4.11, 6.0a, 6.1a and 6.4, and Ta
   (6.1, 6.2) and the Salvetti characterization (4.3).
 - CubulatedHyperbolicGroupsAreVirtuallySpecial uses 6.2 (quasiconvex subgroups of hyperbolic
   virtually special groups are separable, AGM Theorem 3.28), 7.4 (virtual specialness is a
-  property of the group), 4.6 (virtually special groups are virtually torsion-free and linear) and
-  6.4 (largeness).
-- VirtualFibering uses 8.1 and 8.3: the definition of RFRS, its subgroup and cofinal criteria,
+  property of the group), 4.1 (stability of the pathologies), 4.6 (virtually special groups are
+  virtually torsion-free and linear), 6.4 (largeness) and 8.3 (virtual RFRS).
+- VirtualFibering uses standard subgroups (1.2), and 8.1 and 8.3: the definition of RFRS, its subgroup and cofinal criteria,
   virtual RFRS and its closure properties, and virtual RFRS of virtually compact special groups
   and of finitely generated virtually special groups, the group-theoretic input of Agol's
   fibering criterion.
