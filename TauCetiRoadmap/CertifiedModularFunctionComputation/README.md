@@ -1808,16 +1808,19 @@ each matrix-entry norm at most one. Other groups require their own exact
 count and constants.
 
 Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-arXiv:1406.0571v2, Definition 1 and Appendix A Corollary 2, states
-weight-zero convergence and `Kl(1)=O(n)` for fixed polar frequency under
-normal finite-image unitary multipliers with diagonal translations.
-That source statement supplies no explicit certified `Z₀,j` here.
-Appendix B's local-uniform construction is not a proof that an arbitrary
-selected function equals the resulting automorphic integral: shadow,
+arXiv:1406.0571v2, is a proposed source whose original statement and
+claimed convergence/zeta estimates have not been independently verified
+here. This branch requires the ordinary-limit and effective-bound suppliers
+above as independent hypotheses; that citation does not discharge them.
+Keep the intended normal finite-image unitary multiplier, diagonal
+translations, exact width and fixed polar-frequency conventions explicit
+in any proposed supplier, and check them against the actual original before
+using it. In particular, no certified `Z₀,j` is supplied here.
+Any local-uniform construction still requires an independent proof that
+the selected function equals the resulting automorphic integral: shadow,
 strict physical polar data, other cusps and invariant constants must be
 matched through the independently owned actual-function interfaces.
-The normal-multiplier hypotheses and exact width/frequency conventions
-are retained; this is not a general complex-T or nonunitary producer.
+This branch does not supply a general complex-T or nonunitary producer.
 
 Set `R₁(x)=Real.besselI 1 x−x/2`. Its nonnegativity follows from the
 native n=1 Bessel series after removing its first term. Prove the remaining
@@ -2005,10 +2008,11 @@ shifted coefficient map; no substitute carrier is defined here.
   (A.3)–(A.5), pp. 41–42; coefficient normalization and its stated
   weight-zero/nontrivial-multiplier Kloosterman limitations.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition 1,
-  Appendix A Corollary 2 and Appendix B; normal finite-image unitary
-  multiplier hypotheses, without effective all-index constants or an
-  identification of an arbitrary selected function.
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). The original source
+  and the proposed convergence/zeta supplier use are unverified here.
+  Normal-multiplier hypotheses and precise width/frequency conventions
+  must be checked against the actual original; effective all-index constants
+  and identification of the selected function remain independent obligations.
 
 - D. Berghaus, H. Monien and D. Radchenko, *On the computation of modular forms on noncongruence subgroups*, [arXiv:2207.13365](https://arxiv.org/abs/2207.13365), §3.1: Hejhal’s method and its numerical formulation. Fourier collocation is the terminology defined here for the finite transformation-law equations. The paper explicitly warns that choosing truncation from asymptotic estimates at machine precision is non-rigorous; Remark 3.2 calls a second-height check heuristic. The uniform inequalities above are explicit proof targets derived from automorphy and Fourier extraction, not asserted as that paper's certified theorem. Its PSL₂ conventions do not replace the SL₂ representation assumed here.
 - T. Magnusson and M. Raum, *On the Computation of General Vector-valued Modular Forms*, [arXiv:2202.06676](https://arxiv.org/abs/2202.06676): a separate algebraic computation route for weight at least two and congruence-kernel representations. Those hypotheses and that algorithm do not supply this analytic collocation certificate or arbitrary finite-image membership.
