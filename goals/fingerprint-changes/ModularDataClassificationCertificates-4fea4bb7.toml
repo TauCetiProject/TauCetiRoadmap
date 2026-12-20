@@ -1,7 +1,0 @@
-[[roadmap]]
-roadmap = "ModularDataClassificationCertificates"
-kind = "strengthened"
-fp_rule = 1
-sections = 16
-digest = "4fea4bb7716110db19fa4bc8a68eb955cac1572d079d4e29f2f746fdc3f9eb10"
-note = "Current rule1 structural transitions against df213dda; the original-source correction changes section3.3.5. Distinct1984 papers and paper-local proof references are explicit; unread original theorem, formula images and complete quantitative proof verification remain open."
