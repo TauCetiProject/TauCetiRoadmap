@@ -1,0 +1,231 @@
+[[section]]
+key = "AutomorphicLFunctionsAndLocalFactorsPartII.7.1"
+from_fp = "e903cb40540b"
+to_fp = "8d2bc4ac068e"
+fp_rule = 1
+kind = "strengthened"
+note = "The explicit matrix-block convolution identity and realization of the model vectors are now required as part of this section."
+
+[[roadmap]]
+roadmap = "AbelianSurfacesModularity"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "2c4dfe7c30ac4c6de0c452ac94703bf9da083b2df75ac7813c783e8e7362ada0"
+
+[[roadmap]]
+roadmap = "AutomorphicCongruences"
+kind = "editorial"
+fp_rule = 1
+sections = 23
+digest = "acde0a3e994d44e5b06e5e86bad48ffe34bbd8410db427263d42bd0152fd9cf3"
+
+[[roadmap]]
+roadmap = "AutomorphicGaloisRepresentations"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "39d39e2360941ab9844a73c4cb8a74dc8030a8b3cb4a870e19b669e2e1afa58e"
+
+[[roadmap]]
+roadmap = "AutomorphicLFunctionsAndLocalFactors"
+kind = "editorial"
+fp_rule = 1
+sections = 158
+digest = "5fbc9919758237b554eeb7cb4bbbb60b9da75012d49d3e1ce6653b6555afb4a8"
+
+[[roadmap]]
+roadmap = "AutomorphicLFunctionsAndLocalFactorsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 82
+digest = "eafd9dac31569f32441e9fcea3381a0910ae4cea53ec2d71f694915733ac842c"
+
+[[roadmap]]
+roadmap = "AutomorphicSpectralTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 295
+digest = "b24b50819ba3d657282d997de6c48675cb4adea4bf5aa0356b62d4320cc8645f"
+
+[[roadmap]]
+roadmap = "ClassicalSerreModularity"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "b3d95fd11165e42a2be1c09eae56abcaa1169d493a129348805c99a784110c29"
+
+[[roadmap]]
+roadmap = "CongruenceSpectralGap"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "29bcd7babacf4b1e3c00275af470e572f5badd9f13a4534408c480b5b22b907f"
+
+[[roadmap]]
+roadmap = "EffectiveClassNumbers"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "4d3f841d6d9fceffd1fed4088cd880665b89bc39f70c75388184f41b920ebcf3"
+
+[[roadmap]]
+roadmap = "EndoscopicTransferAndUnitaryTraceComparison"
+kind = "editorial"
+fp_rule = 1
+sections = 86
+digest = "6ed52781511045c3d16c78e97c4f333618ffe26baa860fdfead0c8aec6612fad"
+
+[[roadmap]]
+roadmap = "ExceptionalThetaCorrespondencesForG2"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "473ae78d41d2011556f85069e988ee4b1b11763089276984b85e80b7b16dc2b5"
+
+[[roadmap]]
+roadmap = "ExoticMonoidalStructuresAndAbstractAutomorphicity"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "4212fac87e98564133f9612e1679e7b0bc1377dbffbd388822edde8dd7c0b019"
+
+[[roadmap]]
+roadmap = "GL2AutomorphicRepresentationsAndTransfer"
+kind = "editorial"
+fp_rule = 1
+sections = 149
+digest = "06fac8f3d79cb3154510b59a5fe180c38497a1fbad1b5330f283c8978369fd66"
+
+[[roadmap]]
+roadmap = "GSp4NonregularModularityLifting"
+kind = "editorial"
+fp_rule = 1
+sections = 16
+digest = "8cacc489e5d5ed294924abfd50efaf9c4cf5313cfd67d5c5bb5bec2b02502ac8"
+
+[[roadmap]]
+roadmap = "GanGrossPrasadUnitaryGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 51
+digest = "6e640c3c54408ea5a32ed21d3b8c112c162854491e518741338e8caf275f6b90"
+
+[[roadmap]]
+roadmap = "GlobalGaloisDeformationsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "e487f3f991e250192cf0e98cfb21a12bd3ae4ae56c24b5f9370539c4a56f1196"
+
+[[roadmap]]
+roadmap = "GlobalShtukasAndFunctionFieldLanglands"
+kind = "editorial"
+fp_rule = 1
+sections = 128
+digest = "b46e13b7abcf00d1b44d396e8404a985bb00259d06c0b238d8f16fdfd60581ca"
+
+[[roadmap]]
+roadmap = "GrossZagierAndArithmeticHeights"
+kind = "editorial"
+fp_rule = 1
+sections = 171
+digest = "a3d3165c6b04151290b865573ad784b9f90219dbf81b6cac629e07405437e719"
+
+[[roadmap]]
+roadmap = "LocalFactorsOfTwistsAndTypes"
+kind = "editorial"
+fp_rule = 1
+sections = 4
+digest = "895daf457bb5248aab189587b405c2dce59b264a6d6725cac05459196992c0b4"
+
+[[roadmap]]
+roadmap = "LocalLanglandsCorrespondenceForG2"
+kind = "editorial"
+fp_rule = 1
+sections = 53
+digest = "fc635250e439d47a2f1ab0fa904b0141b190d4da31eea11dcfa4c1e54a5a1c9a"
+
+[[roadmap]]
+roadmap = "MaassForms"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "2489441c5fad20e4c68342397422f5357603b4ccf8a992b055668fe16f07264b"
+
+[[roadmap]]
+roadmap = "MetaplecticAutomorphicForms"
+kind = "editorial"
+fp_rule = 1
+sections = 284
+digest = "127c9b2c045f99db652a545859f4384287ca673ab986789e80528ff9660d103b"
+
+[[roadmap]]
+roadmap = "ModularSymbolsPadicLFunctions"
+kind = "editorial"
+fp_rule = 1
+sections = 3
+digest = "e9693ff493a7b4290ffe2bcaef9d6fb508c241ecc30d3db695ef76685b18c45f"
+
+[[roadmap]]
+roadmap = "ModularityAndLanglandsExtensions"
+kind = "editorial"
+fp_rule = 1
+sections = 20
+digest = "a6ee9a3be26888a1b450f1f40691803ef3de101bdf575f67762d26483546c0e5"
+
+[[roadmap]]
+roadmap = "NonordinaryCMSpecialValues"
+kind = "editorial"
+fp_rule = 1
+sections = 38
+digest = "17302eb683251319d2c175168ccd30270b638b37c04df8ae0f450b8ae12e147c"
+
+[[roadmap]]
+roadmap = "PeriodsAndSpecialValues"
+kind = "editorial"
+fp_rule = 1
+sections = 28
+digest = "cb85917f5ae4395510224fbabda82d6d8785c31e034f74a34b4b3d130099dce6"
+
+[[roadmap]]
+roadmap = "PotentialAutomorphyInfrastructure"
+kind = "editorial"
+fp_rule = 1
+sections = 28
+digest = "2a3ad68fce9257a611860fa0494c15dc0c135d63cd04efd4cb81ee7f7f0f8cf6"
+
+[[roadmap]]
+roadmap = "RankOneConverse"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "b1a8bd7c4cd60ab9d4f7685f59d3331ae84973189d63297469e86c63b23234fa"
+
+[[roadmap]]
+roadmap = "SmoothRepresentationsOfLocalGroupsPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "f256cc72ef3b2588d64042fcdcdd6495064b93447184651cd8febe817f8c68ee"
+
+[[roadmap]]
+roadmap = "ThetaKernelsForUnitaryDualPairs"
+kind = "editorial"
+fp_rule = 1
+sections = 23
+digest = "4c0c842d2ae0c9d2d50346f981f03b22515def4fd8e07242abb9e0bae2c34594"
+
+[[roadmap]]
+roadmap = "ThetaLiftsForDefiniteUnitaryGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "cc0dd2aab421230e5e032ce3c4c47474f02a650a74ecead762a88b1061d5fff6"
+
+[[roadmap]]
+roadmap = "TwistedAutomorphicDescents"
+kind = "editorial"
+fp_rule = 1
+sections = 25
+digest = "23294764cc10672d4fbc1429ce46219f12c8582e6417da97ea9e1ce77af68d57"
