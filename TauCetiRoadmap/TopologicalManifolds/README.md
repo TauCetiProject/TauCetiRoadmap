@@ -126,7 +126,7 @@ Ann. of Math. 75 (1962); KS, Essay I, Theorem A.2, p. 40, as quoted in FNOP). De
 `M⁺ = M ∪_(∂M) (∂M × [0, 1))`, a manifold without boundary into which `M` includes as a deformation
 retract, and the tangent microbundle of `M` as the restriction of that of `M⁺`.
 
-*Needs:* SurgeryTheory §2.1; GeometricTopology §1.1.
+*Needs:* the SurgeryTheory roadmap §2.1; GeometricTopology §1.1.
 
 **Checks.**
 
@@ -176,7 +176,7 @@ the fibre sequence `PL/O → TOP/O → TOP/PL`. Define the orientation character
 constant, so continuous. Its kernel is `STOP(n)`, and `BSTOP(n) → BTOP(n) → K(ℤ/2, 1)` is a fibre
 sequence; composed with `BO(n) → BTOP(n)`, the second map is the first Stiefel–Whitney class.
 
-*Needs:* §1.2; SurgeryTheory §2.1; TopologicalKTheory T1.5–T1.6; GeneralizedCohomology §§2.9 and
+*Needs:* §1.2; the SurgeryTheory roadmap §2.1; TopologicalKTheory T1.5–T1.6; GeneralizedCohomology §§2.9 and
 2.10.
 
 **Checks.**
@@ -207,7 +207,7 @@ Define a topological reduction of a stable spherical fibration and give `[K, G/T
 structure by SurgeryTheory §3.2's argument for `[K, G/CAT]`, with `TOP` bundles in place of CAT
 bundles.
 
-*Needs:* §1.3; SurgeryTheory §§3.1 and 3.2; FourManifolds §3.6; TangentialBordism §4.3;
+*Needs:* §1.3; the SurgeryTheory roadmap §§3.1 and 3.2; FourManifolds §3.6; TangentialBordism §4.3;
 AlgebraicTopology §6.4.
 
 **Checks.**
@@ -259,7 +259,7 @@ spaces having the homotopy type of a CW-complex*, Trans. Amer. Math. Soc. 90 (19
 Corollary 1). State it in Tau Ceti's vocabulary as `TauCeti.CWType M`, in all dimensions including
 four.
 
-*Needs:* DiffeomorphismGroupsOfThreeManifolds §1.1; AlgebraicTopology §8.11; Tau Ceti
+*Needs:* the DiffeomorphismGroupsOfThreeManifolds roadmap §1.1; AlgebraicTopology §8.11; Tau Ceti
 `TauCeti.CWType`.
 
 **Checks.**
@@ -285,7 +285,7 @@ normal microbundles*, Topology 5 (1966)). Define the stable normal bundle `ν_M 
 stable inverse of `τ_M`, and prove that for a smooth or PL manifold it is the image of the smooth or
 PL stable normal bundle (SurgeryTheory §2.2).
 
-*Needs:* §§1.1–1.5; SurgeryTheory §2.2; GeometricTopology §1.1; Tau Ceti
+*Needs:* §§1.1–1.5; the SurgeryTheory roadmap §2.2; GeometricTopology §1.1; Tau Ceti
 `TauCeti.IsLocallyFlat`.
 
 **Checks.**
@@ -436,8 +436,8 @@ interior is a simply connected h-cobordism of dimension six from `S⁵` to `Σ`,
 obstructions lying in `H^(i+1)(−; Γ_i)` with `Γ_i = 0` for `i ≤ 4` (SurgeryTheory §3.3), and
 Whitehead triangulations are unique (GeometricTopology §11.3).
 
-*Needs:* TopologicalKTheory T7.1; StringOrientation §2.3; StableHomotopyKTheory §7.36;
-SurgeryTheory §§3.3, 5.1, 6.2, 8.4, 8.5 and 11.1; WhiteheadTorsionAndSCobordism §§1.2 and 5.4;
+*Needs:* TopologicalKTheory T7.1; StringOrientation §2.3; the StableHomotopyKTheory roadmap §7.36;
+the SurgeryTheory roadmap §§3.3, 5.1, 6.2, 8.4, 8.5 and 11.1; the WhiteheadTorsionAndSCobordism roadmap §§1.2 and 5.4;
 GeometricTopology §11.3.
 
 **Checks.**
@@ -559,8 +559,8 @@ theory of §8.4 use; no other roadmap supplies them. Each statement is given in 
   such frontiers far apart then bound a simply connected h-cobordism, a product
   (WhiteheadTorsionAndSCobordism §5.4), and stacking these products gives the collar.
 
-*Needs:* SurgeryTheory §§1.1, 1.2, 2.3, 3.3 and 6.1; TangentialBordism §8.4;
-WhiteheadTorsionAndSCobordism §§1.2 and 5.4.
+*Needs:* the SurgeryTheory roadmap §§1.1, 1.2, 2.3, 3.3 and 6.1; TangentialBordism §8.4;
+the WhiteheadTorsionAndSCobordism roadmap §§1.2 and 5.4.
 
 **Checks.**
 
@@ -669,7 +669,7 @@ the isotopy `h_t` with the translations by `−h_t(0)` gives an isotopy in `TOP(
 `n ≤ 4` are not stated here (FNOP, Proposition 7.6, gives `π₁(BTOP(n)) = ℤ/2` for every `n ≥ 2`,
 the case `n = 4` through Freedman and Quinn).
 
-*Needs:* §§1.3, 3.1, 3.2, 3.4 and 3.5; SurgeryTheory §§1.5, 2.3 and 13.3;
+*Needs:* §§1.3, 3.1, 3.2, 3.4 and 3.5; the SurgeryTheory roadmap §§1.5, 2.3 and 13.3;
 GeometricTopology §§2.2, 2.3 and 11.3; Tau Ceti `TauCeti.AnnulusConjecture`,
 `TauCeti.CoboundAnnulus`, `TauCeti.coboundAnnulus_iff`, `TauCeti.coboundAnnulus_congr`,
 `TauCeti.brownBicollaring`, `TauCeti.IsLocallyFlat`.
@@ -719,7 +719,7 @@ many charts, decompose each into handles `Bᵏ × ℝ^(m−k)`, and straighten t
 `[0, 1) × Bᵏ × ℝ^(m−k)` one handle at a time by the concordance handle straightening theorem,
 relative to the part already straightened.
 
-*Needs:* §§3.1 and 3.2; SurgeryTheory §1.4; WhiteheadTorsionAndSCobordism §§1.3 and 5.4;
+*Needs:* §§3.1 and 3.2; the SurgeryTheory roadmap §1.4; the WhiteheadTorsionAndSCobordism roadmap §§1.3 and 5.4;
 GeneralAlgebraicKTheory §10.12a; GeometricTopology §2.2.
 
 **Checks.**
@@ -768,7 +768,7 @@ smoothings of PL manifolds (SurgeryTheory §3.3), under which smoothings of `M` 
 and of `M × ℝˢ` compatible with `π × ℝˢ` both correspond to lifts of the PL tangent bundle to `BO`,
 the projection `M × ℝˢ → M` being a homotopy equivalence.
 
-*Needs:* SurgeryTheory §3.3; GeometricTopology §11.3.
+*Needs:* the SurgeryTheory roadmap §3.3; GeometricTopology §11.3.
 
 **Checks.**
 
@@ -857,8 +857,8 @@ Whitney sum as SurgeryTheory §3.2 does for `BPL → BG`, so that there is a del
 `B(TOP/PL) ≃ K(ℤ/2, 4)` and a fibre sequence `BPL → BTOP → K(ℤ/2, 4)`; the same holds for
 `BO → BTOP` and `B(TOP/O)`.
 
-*Needs:* §§2.2, 3.2, 4.2 and 4.3; SurgeryTheory §§1.4, 3.2, 13.2 and 13.3;
-WhiteheadTorsionAndSCobordism §1.3; GeneralizedCohomology §2.8; AlgebraicTopology §8.8c.
+*Needs:* §§2.2, 3.2, 4.2 and 4.3; the SurgeryTheory roadmap §§1.4, 3.2, 13.2 and 13.3;
+the WhiteheadTorsionAndSCobordism roadmap §1.3; GeneralizedCohomology §2.8; AlgebraicTopology §8.8c.
 
 **Checks.**
 
@@ -935,7 +935,7 @@ same size; so every closed PL manifold homotopy equivalent to `Tⁿ`, `n ≥ 5`,
 `Tⁿ`, by a homeomorphism homotopic to the given equivalence. Prove that the `2ⁿ`-fold cover of
 `Tⁿ_Σ` along the doubling map is PL homeomorphic to `Tⁿ` (SurgeryTheory §13.3).
 
-*Needs:* §§3.3 and 5.3; SurgeryTheory §§13.1–13.3.
+*Needs:* §§3.3 and 5.3; the SurgeryTheory roadmap §§13.1–13.3.
 
 **Checks.**
 
@@ -971,8 +971,8 @@ diffeomorphic to `Dⁿ` by the smooth h-cobordism theorem (WhiteheadTorsionAndSC
 `Γ_n ≅ Θ_n` for `n ≥ 6`. Compare with PseudoIsotopy §3.4's identification
 `π₀ Diff⁺(S^(n−1)) ≅ Γ_n`.
 
-*Needs:* SurgeryTheory §3.3; GeometricTopology §§1.4 and 3.3; WhiteheadTorsionAndSCobordism §§1.2
-and 5.4; PseudoIsotopy §3.4.
+*Needs:* the SurgeryTheory roadmap §3.3; GeometricTopology §§1.4 and 3.3;
+the WhiteheadTorsionAndSCobordism roadmap §§1.2 and 5.4; the PseudoIsotopy roadmap §3.4.
 
 **Checks.**
 
@@ -1008,8 +1008,8 @@ Studies 80 (1974), Part II, Theorem 4.2, as quoted in the proof of FNOP, Theorem
 §3). Prove the relative forms rel a closed set near which a smoothing is given.
 
 *Needs:* §§3.4 and 6.1; TopologicalKTheory T7.1; StringOrientation §2.3;
-StableHomotopyKTheory §7.36; SurgeryTheory §§3.3, 5.1, 7.6, 8.4 and 11.1;
-WhiteheadTorsionAndSCobordism §§1.2 and 5.4; AlgebraicTopology §8.9.
+the StableHomotopyKTheory roadmap §7.36; the SurgeryTheory roadmap §§3.3, 5.1, 7.6, 8.4 and 11.1;
+the WhiteheadTorsionAndSCobordism roadmap §§1.2 and 5.4; AlgebraicTopology §8.9.
 
 **Checks.**
 
@@ -1053,7 +1053,7 @@ topological invariants (Novikov, *Topological invariance of rational Pontrjagin 
 Akad. Nauk SSSR 163 (1965)). This route through `π_*(TOP/O)` is the one KS's computation makes
 available; Novikov's original proof is different.
 
-*Needs:* §§1.3, 1.5, 5.1, 5.3 and 6.2; SurgeryTheory §§3.2, 3.3, 3.4, 8.5 and 11.1;
+*Needs:* §§1.3, 1.5, 5.1, 5.3 and 6.2; the SurgeryTheory roadmap §§3.2, 3.3, 3.4, 8.5 and 11.1;
 TopologicalKTheory T7.1; GeneralizedCohomology §5.6; AlgebraicTopology §8.8d; IndexTheory §7.2.
 
 **Checks.**
@@ -1111,7 +1111,7 @@ series `x/tanh x` and `(x/2)/sinh(x/2)`, with `B_(2k)` the Bernoulli numbers. So
 is not an integer. This contradicts the integrality of the Â-genus of closed spin manifolds
 (IndexTheory §7.5). So no smoothing exists.
 
-*Needs:* §§6.2 and 6.3; SurgeryTheory §§1.5 and 3.3; GeometricTopologyPartII §12.1;
+*Needs:* §§6.2 and 6.3; the SurgeryTheory roadmap §§1.5 and 3.3; the GeometricTopologyPartII roadmap §12.1;
 IndexTheory §§7.2 and 7.5.
 
 **Checks.**
@@ -1149,7 +1149,7 @@ handle decomposition of that neighbourhood relative to the old part (SurgeryTheo
 the mapping cylinder neighbourhood theorem of the same essay (KS, Essay III, Theorem 2.2, p. 107),
 in the form stated there.
 
-*Needs:* §4.3; SurgeryTheory §1.3.
+*Needs:* §4.3; the SurgeryTheory roadmap §1.3.
 
 **Checks.**
 
@@ -1179,7 +1179,7 @@ Poincaré pair of formal dimension `m` in the sense of SurgeryTheory §4.1 (KS, 
 5.13, p. 136; FNOP, Theorem 14.9), and that a homeomorphism of compact manifolds is a simple
 homotopy equivalence, the induced homeomorphism of disc bundles being one by Chapman's theorem.
 
-*Needs:* §§1.2, 2.2, 4.2 and 4.3; WhiteheadTorsionAndSCobordism §4.3; SurgeryTheory §§4.1 and 4.2;
+*Needs:* §§1.2, 2.2, 4.2 and 4.3; the WhiteheadTorsionAndSCobordism roadmap §4.3; the SurgeryTheory roadmap §§4.1 and 4.2;
 AlgebraicTopology §6.4; Tau Ceti `TauCeti.FiniteCWType`.
 
 **Checks.**
@@ -1208,7 +1208,7 @@ handles: relative to the spheres it has homotopy dimension at most two, so the r
 in `H⁴` vanishes (§5.3). A neighbourhood of a whole pair of handles need not have one, the relative
 obstruction lying in `H⁴` and being nonzero in general for handles of index three and four.
 
-*Needs:* §§5.3, 7.1 and 7.2; SurgeryTheory §§1.3 and 1.4; WhiteheadTorsionAndSCobordism §§1.1, 5.4
+*Needs:* §§5.3, 7.1 and 7.2; the SurgeryTheory roadmap §§1.3 and 1.4; the WhiteheadTorsionAndSCobordism roadmap §§1.1, 5.4
 and 5.5.
 
 **Checks.**
@@ -1235,7 +1235,7 @@ is homeomorphic to `S^(n−1)` is homeomorphic to `Dⁿ`. Route:
 equivalent and so homeomorphic to `Sⁿ`; the glued disc is collared on both sides (§1.1), so its
 complement `W` is a disc by the generalized Schoenflies theorem (GeometricTopology §2.2).
 
-*Needs:* §§1.1, 3.4 and 5.3; SurgeryTheory §1.5; GeometricTopology §2.2; Tau
+*Needs:* §§1.1, 3.4 and 5.3; the SurgeryTheory roadmap §1.5; GeometricTopology §2.2; Tau
 Ceti `ContinuousMap.HomotopyEquiv.compactSpace_of_sphere`,
 `ContinuousMap.HomotopyEquiv.secondCountableTopology_of_sphere`; Mathlib
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`.
@@ -1255,7 +1255,7 @@ diffeomorphic, so the classification of GeometricTopologyPartII Layer 10 holds u
 Route: a homeomorphism is a simple homotopy equivalence (§7.2), so it preserves the Reidemeister
 torsion invariant on which that classification rests, whose proof uses only this invariance.
 
-*Needs:* §7.2; GeometricTopologyPartII Layer 10; Tau Ceti `TauCeti.LensSpace`.
+*Needs:* §7.2; the GeometricTopologyPartII roadmap Layer 10; Tau Ceti `TauCeti.LensSpace`.
 
 **Checks.**
 
@@ -1294,7 +1294,7 @@ This spectrum is the coefficient system of the controlled h-cobordism theory of 
 four-dimensional use is FourManifolds'; the invariance under inner automorphisms is what lets the
 neighbourhood fundamental groups of a reference map define a coefficient cosheaf.
 
-*Needs:* WhiteheadTorsionAndSCobordism §1.1; GeneralAlgebraicKTheory §§7.4, 10.3, 10.10, 10.11,
+*Needs:* the WhiteheadTorsionAndSCobordism roadmap §1.1; GeneralAlgebraicKTheory §§7.4, 10.3, 10.10, 10.11,
 10.13 and 13.7; StableHomotopyKTheory §7.27.
 
 **Checks.**
@@ -1378,7 +1378,7 @@ being FourManifolds'. Prove that the comparison maps `Ω^SO_* → Ω^SPL_* → �
 `MSO → MSPL → MSTOP`, and that Stiefel–Whitney numbers (§1.4) are bordism invariants of closed
 topological manifolds.
 
-*Needs:* §§1.4, 8.1 and 8.2; SurgeryTheory §2.3; TangentialBordism §§3.1–3.4 and 5.1;
+*Needs:* §§1.4, 8.1 and 8.2; the SurgeryTheory roadmap §2.3; TangentialBordism §§3.1–3.4 and 5.1;
 GeneralizedCohomology §2.7; GeometricTopology §1.1.
 
 **Checks.**
@@ -1520,7 +1520,7 @@ metric.
   finite-to-one, each closed top simplex meeting a fibre in finitely many points by (1) and `W*`; so
   `S(g′)` is closed, and of dimension zero by (vi).
 
-*Needs:* §§3.5 and 5.3; SurgeryTheory §1.1; AlgebraicKTheory §§4.3 and 4.4.
+*Needs:* §§3.5 and 5.3; the SurgeryTheory roadmap §1.1; AlgebraicKTheory §§4.3 and 4.4.
 
 **Checks.**
 
@@ -1559,7 +1559,7 @@ of `G/TOP` is FourManifolds'. Prove that the composite `G/TOP → BTOP → K(ℤ
 `π₄`, and that for a normal map to a PL manifold `X` with normal invariant `x`,
 `ks(M) = f*(ks(x))`, where `ks(x)` is the pullback of the universal class (§5.2).
 
-*Needs:* §§1.4, 5.1, 5.2 and 8.1; SurgeryTheory §§3.4, 4.1, 4.3, 5.1 and 5.2.
+*Needs:* §§1.4, 5.1, 5.2 and 8.1; the SurgeryTheory roadmap §§3.4, 4.1, 4.3, 5.1 and 5.2.
 
 **Checks.**
 
@@ -1615,7 +1615,7 @@ from each other and from `g″(Σ)` away from their collars since `2 + 2 < n` an
 smooth constructions of SurgeryTheory §§6.1, 8.1 and 9.1 are performed there. Prove that the
 forgetful maps from the PL sequence to the topological one commute with all maps of both sequences.
 
-*Needs:* §§5.1, 6.3, 7.1, 7.2, 7.3, 8.1, 8.4 and 9.1; SurgeryTheory §§2.5, 6.1, 6.2, 8.1–8.5,
+*Needs:* §§5.1, 6.3, 7.1, 7.2, 7.3, 8.1, 8.4 and 9.1; the SurgeryTheory roadmap §§2.5, 6.1, 6.2, 8.1–8.5,
 9.1, 9.2 and 10.1–10.4.
 
 **Checks.**
@@ -1642,7 +1642,7 @@ invariant `x + y`, and `ks(M) = f*(ks(x)) + f*(ks(y))` (§§5.2 and 9.1), where 
 constructed orientable manifolds with no PL structure in every dimension at least five (KS, Annex
 C, §2, as cited by FNOP, Theorem 3.6); dimension five is not reached by this route.
 
-*Needs:* §§5.2, 9.1 and 9.2; SurgeryTheory §§8.5 and 11.1; WhiteheadTorsionAndSCobordism §1.2.
+*Needs:* §§5.2, 9.1 and 9.2; the SurgeryTheory roadmap §§8.5 and 11.1; the WhiteheadTorsionAndSCobordism roadmap §1.2.
 
 **Checks.**
 
