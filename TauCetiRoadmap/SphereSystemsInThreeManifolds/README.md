@@ -1200,10 +1200,13 @@ Layers 4–7; CohomologyOfGroups §§2.3, 3.1–3.2.
 
 ## Downstream consumers
 
-- **Calegari–Freedman–Walker's positivity theorem** for the universal pairing in dimension three
-  uses 2.3 (sum graphs, adequacy, existence, and Lemma 3.14 as the realization formula's
-  corollary), 2.4 (relative sum graphs), 3.2 and 3.3 (Theorems 3.13 and 3.16) and 3.4 (Remark
-  3.17) for its complexity term `c₂`.
+- **PositivityOfUniversalPairings**, for Calegari–Freedman–Walker's positivity theorem for the
+  universal pairing in dimension three, uses sphere and disc systems (§1.2), abstract and relative
+  sum graphs (§§2.1, 2.2), 2.3 (sum graphs, adequacy, existence, and Lemma 3.14 as the realization
+  formula's corollary), 2.4 (relative sum graphs), 3.2 and 3.3 (Theorems 3.13 and 3.16) and 3.4
+  (Remark 3.17) for its complexity term `c₂`.
+- **GeometrizationAndItsConsequences** uses the model manifolds `M_{n,s}` (§1.3), Hatcher normal
+  form (§4.2) and Laudenbach's theorem (§4.3).
 - **AutomorphismsOfFreeGroups** lists Outer space and the geometry of `Out(F_n)` as outside its
   scope; they are Layers 7–8 here.
 - **TrainTracks** works with marked graphs (7.1) and topological representatives of outer
