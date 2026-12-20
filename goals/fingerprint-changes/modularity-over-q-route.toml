@@ -1,0 +1,23 @@
+[[section]]
+key = "EllipticCurveModularity.LayerR29.3"
+from_fp = "556f37d310c9"
+to_fp = "eb0190cb456f"
+fp_rule = 1
+kind = "strengthened"
+note = "The existence of an attached newform no longer rests on EllipticCurveModularityTotallyReal 4.4; it rests on the new modularity theorem R29.7.8 of this roadmap, which must now be proved."
+
+[[roadmap]]
+roadmap = "EllipticCurveModularityTotallyReal"
+kind = "editorial"
+fp_rule = 1
+sections = 56
+digest = "6ef81e610bee0788f56c868aed80f3d9b9d06075bef66f1a655416a601c093d8"
+note = "The opening and the remarks now describe the separate route over Q in EllipticCurveModularity; 2.1 moves its application to the systems of 1.3 into a remark and drops 1.4 from Needs, 4.3 adds a citation, 4.4 rewords a Check. No statement changes."
+
+[[roadmap]]
+roadmap = "EllipticCurveModularity"
+kind = "editorial"
+fp_rule = 1
+sections = 28
+digest = "a48d0cd85ee39d1f37a8f29eb8af9004afd21310947a1916a107c1eaa20d8d94"
+note = "The opening, the layer introduction of R29.3 and the remarks of R29.6 now name R29.7.8 instead of EllipticCurveModularityTotallyReal 4.4 as the source of existence; the statements of these sections, including the three formulations in R29.6, are unchanged."
