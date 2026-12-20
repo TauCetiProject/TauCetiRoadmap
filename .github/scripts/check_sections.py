@@ -13,8 +13,8 @@ kind:
     CYCLE: A -> B -> A (path:line; path:line)   sections mutually reachable through stated needs
     UNRESOLVED: path:line: <reference>: <why>   a reference read as a need that names no unit
     PENDING: path:line: <reference>: resolves to <unit> in <Roadmap> at <rev>
-                                                an unresolved reference that a roadmap added by a
-                                                `--pending` commit resolves
+                                                an unresolved reference that a roadmap added or
+                                                revised by a `--pending` commit resolves
     HELD: path:line: <unit>: <reason>           a route choice, or Dependencies text that names the
                                                 layer's sections in more than one place
     NO-NEEDS: path:line: <unit>                 no *Needs:* or *Prerequisites:* line (a sectionless
@@ -46,17 +46,23 @@ roadmaps' READMEs are compared, and no other README is read for a lost id. A REA
 everything: every finding in it is new, and its NO-NEEDS and UNSECTIONED findings are errors.
 
 With `--pending REV` (repeatable), a commit of the local repository that the caller has fetched, the head
-of an open pull request this change depends on, it reads besides this checkout the roadmaps REV adds:
-each directory under TauCetiRoadmap/ with a README.md at REV whose name no roadmap here has, active or
-archived (a revision of a roadmap already here is not read, and one two REVs add differently is not read
-at all). Of REV only those roadmaps' README.md and metadata.toml are read, as data (`git ls-tree` and `git
-cat-file`): nothing of REV is checked out or run, and its goals/cycle-exceptions.toml is not read. An
-UNRESOLVED finding, the same reference at the same line read with the suppliers beside this checkout,
-that then resolves to a unit of a supplier, is printed as PENDING instead. A cycle through a unit of a
-supplier with a member in a roadmap checked (with `--base`, in a README the change touches) is a CYCLE,
-with ` (through pending <Roadmap> at <rev>)` at the end of its line. Every other finding, and with `--base`
-what is new and what ids are lost, is read from this checkout alone; without `--pending` the output is
-as it was, and the summary names no PENDING.
+of an open pull request this change depends on, it reads besides this checkout what REV supplies. A roadmap
+REV adds, a directory under TauCetiRoadmap/ with a README.md at REV whose name no roadmap here has, active
+or archived, is read beside this checkout. A revision REV makes of an active roadmap here, at the same path,
+is read in place of this checkout's: when its README.md or metadata.toml differ from those of this checkout
+and from those at the merge base of REV and HEAD (at the `--base` REV, or HEAD without one, when that merge
+base is not in the local repository, as in a shallow clone), and this checkout leaves the roadmap as it is
+at the `--base` REV (without one, at that merge base). When this checkout changes the roadmap too, its own
+is read, and a note on standard error says so; a roadmap two REVs supply differently is not read at all,
+with a note. Of REV only those roadmaps' README.md and metadata.toml are read, as data (`git ls-tree` and
+`git cat-file`): nothing of REV is checked out or run, and its goals/cycle-exceptions.toml is not read. An
+UNRESOLVED finding in a roadmap no REV supplies, the same reference at the same line read with the
+suppliers, that then resolves to a unit of a supplier, is printed as PENDING instead. A cycle through a
+unit of a supplier with a member in a roadmap checked (with `--base`, in a README the change touches), and
+whose units this checkout alone does not have in one cycle group, is a CYCLE, with ` (through pending
+<Roadmap> at <rev>)` at the end of its line. Every other finding, and with `--base` what is new and what
+ids are lost, is read from this checkout alone: a revision that removes or renumbers an id cited here adds
+no finding. Without `--pending` the output is as it was, and the summary names no PENDING.
 """
 
 from __future__ import annotations
@@ -285,37 +291,90 @@ class Supplier:
     rel: str
     rev: str                   # the commit id it is read at
     files: tuple               # (path, blob id) of its README.md and metadata.toml
+    revises: bool = False      # a revision of a roadmap this checkout has, not a roadmap it lacks
 
 
-def suppliers(revs: list[str], gone=()) -> dict[str, Supplier]:
-    """The roadmaps that the commits `revs` add: each directory under TauCetiRoadmap/ (at any depth) with a
-    README.md at its commit whose name no roadmap of this checkout has, active or archived, nor names in
-    `gone`, and whose path this checkout lacks; by path. Only regular files are read, by `git ls-tree`: its
-    README.md and metadata.toml. A roadmap whose name two commits add with different paths or text is left
-    out (a note on standard error says so), as is one of a name the checkout has: v1 reads no revision of a
-    roadmap the checkout already has."""
+def git(*args: str, data: bytes | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, input=data)
+
+
+def roadmap_files(rev: str) -> dict[str, dict[str, str]]:
+    """Of the commit `rev`, the blob id of each roadmap's README.md and metadata.toml, regular files only, by the
+    roadmap's directory (under TauCetiRoadmap/, at any depth) and then the file's name."""
+    listing = git("ls-tree", "-r", "-z", rev, "--", gu.ROADMAP_DIR)
+    listing.check_returncode()
+    files: dict[str, dict[str, str]] = collections.defaultdict(dict)
+    for entry in filter(None, listing.stdout.split(b"\0")):
+        meta, _tab, path = entry.partition(b"\t")
+        mode, kind, sha = meta.split()
+        folder, _sl, base = path.decode("utf-8", "replace").rpartition("/")
+        if kind == b"blob" and mode in (b"100644", b"100755") and base in ("README.md", "metadata.toml") \
+                and folder.startswith(gu.ROADMAP_DIR + "/"):
+            files[folder][base] = sha.decode()
+    return files
+
+
+def here(rel: str) -> dict[str, str]:
+    """The blob id of the README.md and metadata.toml of the roadmap directory `rel` of this checkout (its work
+    tree, as `git add` would store them), as `roadmap_files` gives them."""
+    names = [b for b in ("README.md", "metadata.toml") if (ROOT / rel / b).is_file()]
+    if not names:
+        return {}
+    r = git("hash-object", "--", *(f"{rel}/{b}" for b in names))
+    r.check_returncode()
+    return dict(zip(names, r.stdout.decode().split()))
+
+
+def suppliers(revs: list[str], gone=(), base: str | None = None) -> dict[str, Supplier]:
+    """What the commits `revs` supply, by path: the roadmaps they add, and their revisions of roadmaps this
+    checkout has. Only regular files are read, by `git ls-tree`: a roadmap's README.md and metadata.toml.
+
+    A commit adds each directory under TauCetiRoadmap/ (at any depth) with a README.md at the commit whose name
+    no roadmap of this checkout has, active or archived, nor names in `gone`, and whose path this checkout
+    lacks. It revises an active roadmap of this checkout, at the same path, when its README.md and
+    metadata.toml differ both from this checkout's and from those at its merge base with HEAD (at `base`, or
+    HEAD without it, when the merge base is not in the local repository, as in a shallow clone): the
+    commit changes the roadmap, and this checkout lacks the change. A revision is read only when this checkout
+    leaves the roadmap as it is at `base` (without it, at that merge base); when this checkout changes it as
+    well, this checkout's is kept and a note on standard error says so. A roadmap that two commits supply with
+    different paths or text is left out, with a note."""
     taken = {e.name for e in Ids(ROOT).entries} | set(gone)
     by_name: dict[str, Supplier | None] = {}
+    at: dict[str, dict] = {}            # a commit -> roadmap_files of it, read once
+
+    def files_at(rev: str) -> dict[str, dict[str, str]]:
+        if rev not in at:
+            at[rev] = roadmap_files(rev)
+        return at[rev]
+    fallback = base or "HEAD"
     for rev in revs:
-        listing = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "-z", rev, "--", gu.ROADMAP_DIR],
-                                 check=True, capture_output=True).stdout
-        files: dict[str, dict[str, str]] = collections.defaultdict(dict)
-        for entry in filter(None, listing.split(b"\0")):
-            meta, _tab, path = entry.partition(b"\t")
-            mode, kind, sha = meta.split()
-            folder, _sl, base = path.decode("utf-8", "replace").rpartition("/")
-            if kind == b"blob" and mode in (b"100644", b"100755") and base in ("README.md", "metadata.toml") \
-                    and folder.startswith(gu.ROADMAP_DIR + "/"):
-                files[folder][base] = sha.decode()
+        files = files_at(rev)
+        mb = git("merge-base", "HEAD", rev)
+        start = mb.stdout.decode().strip() if mb.returncode == 0 and mb.stdout.strip() else fallback
         for rel, got in sorted(files.items()):
             name = rel.rsplit("/", 1)[-1]
-            if "README.md" not in got or name in taken or (ROOT / rel).exists():
+            if "README.md" not in got:
                 continue
-            s = Supplier(name, rel, rev, tuple(sorted((f"{rel}/{b}", sha) for b, sha in got.items())))
+            revises = False
+            if (ROOT / rel).exists():
+                if not (ROOT / rel / "README.md").is_file() or got == files_at(start).get(rel, {}):
+                    continue
+                mine = here(rel)
+                if got == mine:
+                    continue
+                if mine != files_at(base or start).get(rel, {}):
+                    print(f"note: --pending: {rev[:12]} and this checkout both change {rel}: "
+                          f"this checkout's is read", file=sys.stderr)
+                    continue
+                revises = True
+            elif name in taken:
+                continue
+            s = Supplier(name, rel, rev, tuple(sorted((f"{rel}/{b}", sha) for b, sha in got.items())), revises)
             other = by_name.setdefault(name, s)
             if other is not None and other is not s and (other.rel, other.files) != (s.rel, s.files):
-                print(f"note: --pending: {other.rev[:12]} and {rev[:12]} add {name} differently "
-                      f"({other.rel}, {rel}): neither is read", file=sys.stderr)
+                print(f"note: --pending: {other.rev[:12]} and {rev[:12]} "
+                      f"{'revise' if s.revises else 'add'} {name} differently ({other.rel}, {rel}): neither is read",
+                      file=sys.stderr)
                 by_name[name] = None
     return {s.rel: s for s in by_name.values() if s is not None}
 
@@ -323,8 +382,8 @@ def suppliers(revs: list[str], gone=()) -> dict[str, Supplier]:
 def overlay(into: pathlib.Path, sups: dict[str, Supplier]) -> None:
     """Under `into`, what the reader reads of this checkout (each roadmap's README.md, Suggested.lean and
     metadata.toml, and goals/ and umbrellas/, as `gen_goals.checkout_at` with `lists` takes them), and the
-    README.md and metadata.toml of each supplier, from its commit's objects: nothing of a commit is checked
-    out or run."""
+    README.md and metadata.toml of each supplier, from its commit's objects, in place of this checkout's for a
+    revision: nothing of a commit is checked out or run."""
     for top in (gu.ROADMAP_DIR, gu.COMPLETED_DIR):
         for f in gg.FP_FILES:
             for p in (ROOT / top).rglob(f) if (ROOT / top).is_dir() else ():
@@ -335,6 +394,9 @@ def overlay(into: pathlib.Path, sups: dict[str, Supplier]) -> None:
     for top in (gg.GOAL_DIR, gu.UMBRELLA_DIR):
         if (ROOT / top).is_dir():
             shutil.copytree(ROOT / top, into / top)
+    for s in sups.values():
+        for b in ("README.md", "metadata.toml"):
+            (into / s.rel / b).unlink(missing_ok=True)
     wanted = [(sha, path) for s in sups.values() for path, sha in s.files]
     if not wanted:
         return
@@ -351,13 +413,15 @@ def overlay(into: pathlib.Path, sups: dict[str, Supplier]) -> None:
 
 
 def with_pending(found: list[Finding], revs: list[str], scope: set[str] | None, layer_limit: int, gone=(),
-                 touched: set[str] | None = None) -> list[Finding]:
-    """`found`, the findings of this checkout, read again with the roadmaps that the commits `revs` add
-    (`suppliers`) beside it. An UNRESOLVED finding becomes PENDING when that reference, at the same line of
-    the same README and as cited, resolves to a unit of a supplier; and a cycle through a unit of a supplier,
-    with a member in a roadmap asked about (`scope`; with `touched`, in a README the change touches), is a
-    CYCLE. Every other finding is kept as it is."""
-    sups = suppliers(revs, gone)
+                 touched: set[str] | None = None, base: str | None = None) -> list[Finding]:
+    """`found`, the findings of this checkout, read again with what the commits `revs` supply (`suppliers`):
+    the roadmaps they add beside it, and their revisions in place of its roadmaps. An UNRESOLVED finding of a
+    roadmap no commit supplies becomes PENDING when that reference, at the same line of the same README and as
+    cited, resolves to a unit of a supplier; and a cycle through a unit of a supplier, with a member in a
+    roadmap asked about (`scope`; with `touched`, in a README the change touches), is a CYCLE, unless this
+    checkout alone has those units in one cycle group. Every other finding is kept as it is: a revision that
+    removes or renumbers an id cited here adds no finding."""
+    sups = suppliers(revs, gone, base)
     if not sups:
         return found
     with tempfile.TemporaryDirectory() as tmp:
@@ -370,10 +434,18 @@ def with_pending(found: list[Finding], revs: list[str], scope: set[str] | None, 
         if not mine:
             return found
         graph = gg.Closure(tree, [(rm, None) for rm in mine], exceptions=gg.load_exceptions(ROOT))
+        groups = []                    # this checkout's cycle groups through a revised roadmap
+        if any(s.revises for s in sups.values()):
+            alone = gg.GoalTree(ROOT, strict=False, gone=gone)
+            start = [alone.by_rel[rm.rel] for rm in mine if rm.rel in alone.by_rel]
+            if start:
+                was = gg.Closure(alone, [(rm, None) for rm in start], exceptions=gg.load_exceptions(ROOT))
+                groups = [frozenset(was.slug[u] for u in comp) for comp in was.comps
+                          if any(u.roadmap.rel in sups for u in comp)]
         refs = collections.defaultdict(list)
         for name in {f.ref[0].rsplit(":", 1)[0] for f in found if f.kind == "UNRESOLVED" and f.ref}:
             rm = tree.roadmaps.get(name)
-            for r in tree.refs(rm) if rm is not None and not rm.completed else ():
+            for r in tree.refs(rm) if rm is not None and not rm.completed and rm.rel not in sups else ():
                 refs[(r.where, r.what)].append(r)
         out = []
         for f in found:
@@ -391,7 +463,8 @@ def with_pending(found: list[Finding], revs: list[str], scope: set[str] | None, 
         rels = {rm.rel for rm in mine}
         for comp in graph.comps:
             at = {u.roadmap.rel for u in comp}
-            if not at & set(sups) or not at & rels or touched is not None and not at & touched:
+            if not at & set(sups) or not at & rels or touched is not None and not at & touched \
+                    or any(frozenset(graph.slug[u] for u in comp) <= g for g in groups):
                 continue
             cycles = [c for c in (gg.cycle_in(u, set(comp), graph.edges) for u in sorted(comp, key=graph.order)
                                   if u.roadmap.rel in sups) if c]
@@ -451,7 +524,7 @@ def against(base: str, layer_limit: int, strict: bool, only: set[str] | None = N
                 f.text += " (the id was removed by " + ", ".join(f"{r}/README.md" for r in by) + ")"
                 new.append(f)
     if pending and touched | citers:
-        new = with_pending(new, pending, touched | citers, layer_limit, gone, touched)
+        new = with_pending(new, pending, touched | citers, layer_limit, gone, touched, base)
     errors = 0
     for f in new:
         named = sorted({slugs_then.get(f.rel, {}).get(k) for k in f.keys} - {None}) if f.kind == "SLUG" else []
@@ -474,7 +547,8 @@ def main(argv: list[str]) -> int:
     p.add_argument("--strict", action="store_true", help="NO-NEEDS and UNSECTIONED are errors")
     p.add_argument("--pending", metavar="REV", action="append", default=[],
                    help="a commit of the local repository, the head of an open pull request this one depends on: "
-                        "a citation that only a roadmap it adds resolves is PENDING, not UNRESOLVED (repeatable)")
+                        "a citation that only a roadmap it adds, or its revision of a roadmap this change leaves alone, "
+                        "resolves is PENDING, not UNRESOLVED (repeatable)")
     p.add_argument("--layer-limit", type=int, default=LAYER_LIMIT, metavar="N",
                    help=f"characters of a layer without sections before it is reported (default {LAYER_LIMIT})")
     args = p.parse_args(argv)

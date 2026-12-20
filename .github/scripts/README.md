@@ -193,7 +193,7 @@ kind:
   `*Prerequisites:*` line, or in Dependencies text, that names no unit;
 - `PENDING: path:line: <reference>: resolves to <unit> in <Roadmap> at <rev>`:
   with `--pending`, an unresolved reference that a roadmap an open pull
-  request adds resolves;
+  request adds or revises resolves;
 - `HELD: path:line: <unit>: <reason>`: a route choice (`A or B` on a `*Needs:*`
   line), or Dependencies text that names the layer's sections in more than one
   place;
@@ -243,16 +243,23 @@ need, usually a few seconds.
 commit of the local repository, the head of an open pull request the change
 depends on, fetched by the caller. The roadmaps REV adds, directories under
 `TauCetiRoadmap/` whose name no roadmap of the working tree has, active or
-archived, are read beside the working tree: their `README.md` and
-`metadata.toml` only, from REV's objects, with nothing of REV checked out or
-run. A revision of a roadmap the working tree already has is not read, nor a
-roadmap two REVs add differently. An UNRESOLVED reference that then resolves,
-at the same line and as cited, to a unit of such a roadmap is printed as
-PENDING instead, and a cycle that runs through one, with a member in a roadmap
-checked, is a CYCLE error ending ` (through pending <Roadmap> at <rev>)`.
-Every other finding comes from the working tree alone, and without `--pending`
-the output is as it was. The `sections` job reads the pull request's
-description for a block
+archived, are read beside the working tree, and REV's revision of a roadmap
+the working tree has is read in place of the working tree's: their `README.md`
+and `metadata.toml` only, from REV's objects, with nothing of REV checked out
+or run. A revision is read when REV changes the roadmap (against its merge
+base with HEAD, or against `--base` when that merge base is not in the local
+repository, as in the shallow clone of CI), the working tree lacks the change,
+and the working tree itself leaves the roadmap as it is at `--base` (without
+`--base`, at that merge base); when both change it, the working tree's is read
+and a note says so. A roadmap two REVs supply differently is not read. An
+UNRESOLVED reference, in a roadmap no REV supplies, that then resolves at the
+same line and as cited to a unit of a supplied roadmap is printed as PENDING
+instead, and a cycle that runs through one, with a member in a roadmap
+checked, is a CYCLE error ending ` (through pending <Roadmap> at <rev>)`
+unless the working tree alone has it. Every other finding comes from the
+working tree alone: a revision that removes or renumbers an id cited elsewhere
+adds no finding. Without `--pending` the output is as it was. The `sections`
+job reads the pull request's description for a block
 
     <!-- depends-on -->
     - [ ] #7170 BGGCategoryO

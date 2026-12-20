@@ -19,7 +19,8 @@ name: Goals
 # the job summary. It also fails when the change alters the fingerprint of a section of an active roadmap
 # that no file of goals/fingerprint-changes/ classifies as editorial or strengthened, or edits or removes
 # a file of that directory (`check_fingerprint_changes.py --base BASE`). A pull request that cites a
-# roadmap another open pull request adds names that pull request in a block of its description,
+# roadmap another open pull request adds, or sections it adds to a roadmap this pull request leaves
+# alone, names that pull request in a block of its description,
 # `<!-- depends-on -->` ... `<!-- /depends-on -->`: the job fetches the head of each `#N` the block
 # names (at most twenty, as data: nothing of it is checked out or run) and passes it as `--pending`, so
 # that a citation that the supplier's roadmap resolves is PENDING, not an error, while a cycle through

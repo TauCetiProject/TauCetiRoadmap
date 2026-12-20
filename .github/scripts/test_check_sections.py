@@ -740,8 +740,8 @@ Kato §1.4 and the bound, 1.3.
         ])
 
 
-    def side(self, root: pathlib.Path, env: dict, branch: str, active: dict[str, str]) -> str:
-        """A commit on `branch`, off HEAD, that writes the READMEs `active`, as the head of a supplier's pull
+    def side(self, root: pathlib.Path, env: dict, branch: str, active: dict[str, str], parent: str = "HEAD") -> str:
+        """A commit on `branch`, off `parent`, that writes the READMEs `active`, as the head of a supplier's pull
         request; the work tree and the index are left alone. Its id."""
         env = dict(env, GIT_INDEX_FILE=str(self.base / f"{branch}.index"), GIT_AUTHOR_NAME="t", GIT_COMMITTER_NAME="t",
                    GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_EMAIL="t@example.invalid")
@@ -749,11 +749,11 @@ Kato §1.4 and the bound, 1.3.
         def git(*args, data=None):
             return subprocess.run(["git", "-C", str(root), *args], check=True, env=env, capture_output=True,
                                   input=data, text=True).stdout.strip()
-        git("read-tree", "HEAD")
+        git("read-tree", parent)
         for rel, text in active.items():
             blob = git("hash-object", "-w", "--stdin", data=text)
             git("update-index", "--add", "--cacheinfo", f"100644,{blob},TauCetiRoadmap/{rel}/README.md")
-        sha = git("commit-tree", git("write-tree"), "-p", "HEAD", "-m", branch)
+        sha = git("commit-tree", git("write-tree"), "-p", parent, "-m", branch)
         git("update-ref", f"refs/heads/{branch}", sha)
         return sha
 
@@ -807,7 +807,7 @@ Kato §1.4 and the bound, 1.3.
 
     def test_pending_not_resolved(self) -> None:
         # the supplier's README lacks the unit cited: still unresolved, though the reference may be read otherwise
-        # once a roadmap of that name exists; a supplier that only revises a roadmap the checkout has is not read
+        # once a roadmap of that name exists
         supp = "# Roadmap: supp\n\n### 1.1 Supplied\n\n*Needs:* none.\n"
         delta = "# Roadmap: delta\n\n### 1.1 Uses supp\n\n*Needs:* NewSupply §1.2; Beta §2.1.\n"
         root = self.tree("pending-not", {"Beta": BETA, "Delta": delta})
@@ -817,8 +817,73 @@ Kato §1.4 and the bound, 1.3.
         code, output = run("--roadmap", "Delta", "--pending", sha)
         self.assertEqual(code, 1, output)
         self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: NewSupply §1.2: ", output)
-        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §2.1: ", output)
-        self.assertIn("0 CYCLE, 2 UNRESOLVED, 0 PENDING", output)
+        self.assertIn(f"PENDING: TauCetiRoadmap/Delta/README.md:5: Beta §2.1: resolves to Beta.2.1 in Beta at {sha[:12]}\n",
+                      output)
+        self.assertIn("0 CYCLE, 1 UNRESOLVED, 1 PENDING", output)
+
+    def test_pending_revision(self) -> None:
+        # a supplier that adds a section to Beta, a roadmap the checkout has and does not change: a citation of it is
+        # PENDING; an id the revision removes adds no finding; the checkout's own change of Beta is read instead
+        beta2 = BETA + "\n### 2.1 Revised\n\n*Needs:* none.\n"
+        delta = "# Roadmap: delta\n\n### 1.1 Uses beta\n\n*Needs:* Beta §2.1; Beta §1.1.\n"
+        root = self.tree("pending-revision", {"Beta": BETA, "Gamma": "# Roadmap: gamma\n\n### 1.1 G\n\n*Needs:* Beta §1.1.\n"})
+        run, env = self.command(root)
+        self.commit(root, env)
+        older = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], check=True, capture_output=True,
+                               text=True).stdout.strip()
+        # the revision renumbers 1.1, which Gamma and Delta cite, as 1.0
+        sha = self.side(root, env, "supplier", {"Beta": beta2.replace("### 1.1 Base", "### 1.0 Base")})
+        self.write(root, "Delta", delta)
+        pending = f"PENDING: TauCetiRoadmap/Delta/README.md:5: Beta §2.1: resolves to Beta.2.1 in Beta at {sha[:12]}\n"
+        for args in (("--roadmap", "Delta"), ("--all",), ("--base", "HEAD")):
+            code, output = run(*args, "--pending", sha)
+            self.assertEqual(code, 0, (args, output))
+            self.assertIn(pending, output)
+            self.assertIn("0 CYCLE, 0 UNRESOLVED, 1 PENDING", output)
+        # the checkout changes Beta as well: its own is read, with a note
+        self.write(root, "Beta", BETA + "\nMore text.\n")
+        for args in (("--roadmap", "Delta"), ("--base", "HEAD")):
+            code, output = run(*args, "--pending", sha)
+            self.assertEqual(code, 1, (args, output))
+            self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §2.1: ", output)
+            self.assertIn("both change TauCetiRoadmap/Beta: this checkout's is read", output)
+        self.write(root, "Beta", BETA)
+        # two suppliers that revise Beta differently: neither is read; the same revision twice is read
+        other = self.side(root, env, "other", {"Beta": beta2 + "\nMore.\n"})
+        code, output = run("--roadmap", "Delta", "--pending", sha, "--pending", other)
+        self.assertEqual(code, 1, output)
+        self.assertIn("revise Beta differently", output)
+        twin = self.side(root, env, "twin", {"Beta": beta2.replace("### 1.1 Base", "### 1.0 Base")})
+        self.assertEqual(run("--roadmap", "Delta", "--pending", sha, "--pending", twin)[0], 0)
+        # main moves on: Beta gains a section, and a supplier from before that leaves Beta alone is not read
+        (root / "TauCetiRoadmap" / "Delta" / "README.md").unlink()
+        self.write(root, "Beta", BETA + "\n### 3.1 Later\n\n*Needs:* none.\n")
+        self.commit(root, env)
+        stale = self.side(root, env, "stale", {"NewSupply": "# Roadmap: supp\n\n### 1.1 S\n\n*Needs:* none.\n"},
+                          parent=older)
+        self.write(root, "Delta", delta)
+        code, output = run("--base", "HEAD", "--pending", sha, "--pending", stale)
+        self.assertEqual(code, 0, output)
+        self.assertIn(pending, output)
+        self.assertNotIn("differently", output)
+        # without --base, the checkout's Beta is compared with the merge base, which main's change has left behind
+        code, output = run("--roadmap", "Delta", "--pending", sha)
+        self.assertEqual(code, 1, output)
+        self.assertIn("both change TauCetiRoadmap/Beta", output)
+        # a cycle that the revision closes is an error, through the revision; one the checkout has is not repeated
+        cyclic = self.side(root, env, "cyclic", {"Beta": beta2.replace("### 2.1 Revised\n\n*Needs:* none.",
+                                                                       "### 2.1 Revised\n\n*Needs:* Delta §1.1.")})
+        code, output = run("--roadmap", "Delta", "--pending", cyclic)
+        self.assertEqual(code, 1, output)
+        self.assertIn("CYCLE: Delta.1.1 -> Beta.2.1 -> Delta.1.1 (TauCetiRoadmap/Delta/README.md:5; "
+                      f"TauCetiRoadmap/Beta/README.md:9) (through pending Beta at {cyclic[:12]})\n", output)
+        self.write(root, "Beta", BETA.replace("*Needs:* Mathlib `Finset.sum_comm`.", "*Needs:* Gamma §1.1."))
+        self.commit(root, env)
+        loop = self.side(root, env, "loop", {"Beta": BETA.replace("*Needs:* Mathlib `Finset.sum_comm`.", "*Needs:* Gamma §1.1.")
+                                             + "\n### 2.1 Revised\n\n*Needs:* none.\n"})
+        code, output = run("--roadmap", "Gamma", "--pending", loop)
+        self.assertEqual(output.count("CYCLE: "), 1, output)
+        self.assertNotIn("through pending", output)
 
 if __name__ == "__main__":
     unittest.main()
