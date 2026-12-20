@@ -193,8 +193,8 @@ Targets.
    inclusion of a summand whose complement is a coproduct of representables (Haesemeyer–Weibel,
    Corollary 12.13).
 
-*Needs:* §0.1; KanQuillen §1.4.3; Mathlib `SimplicialObject.Splitting`, `CategoryTheory.nerve`,
-`CategoryTheory.Comonad`.
+*Needs:* §0.1; the KanQuillen roadmap §1.4.3; Mathlib `SimplicialObject.Splitting`,
+`CategoryTheory.nerve`, `CategoryTheory.Comonad`.
 
 **Checks.**
 
@@ -341,7 +341,7 @@ Targets.
    the class of `f` with `f ⨿ id_{h_c} ∈ 𝓔₀` is weakly `Δ̄`-closed, and it contains the generators
    of `𝓔₀` because `h_{c′} ⨿ h_c = h_{c′ ⨿ c}` in `rad(C)`.
 
-*Needs:* §§0.2, 0.3; KanQuillen §1.4.3; Mathlib `CategoryTheory.SimplicialObject`,
+*Needs:* §§0.2, 0.3; the KanQuillen roadmap §1.4.3; Mathlib `CategoryTheory.SimplicialObject`,
 `CategoryTheory.IsFiltered`.
 
 **Checks.**
@@ -431,8 +431,8 @@ Targets.
    this is a Bousfield localization in the sense of Mathlib's `ObjectProperty.isLocal` and
    `MorphismProperty.isLocal`.
 
-*Needs:* §§0.1, 0.3, 0.4; BousfieldLocalization §§1.1.1, 1.1.2, 1.1.3, 2.1.1, 2.1.3, 2.2.1 and
-2.2.3; WeakFactorizationSystems §2.1.1; ModelCategories §4.1, ModelCategories §3.3,
+*Needs:* §§0.1, 0.3, 0.4; the BousfieldLocalization roadmap §§1.1.1, 1.1.2, 1.1.3, 2.1.1, 2.1.3,
+2.2.1 and 2.2.3; WeakFactorizationSystems §2.1.1; ModelCategories §4.1, ModelCategories §3.3,
 ModelCategories §2.1, ModelCategories §2.2; Mathlib
 `CategoryTheory.SmallObject.relativeCellComplexιObj`, `CategoryTheory.ObjectProperty.isLocal`,
 `CategoryTheory.MorphismProperty.IsStableUnderTransfiniteComposition`.
@@ -559,8 +559,16 @@ Targets.
    (Morel–Voevodsky §3.1, Lemma 1.17), to the homotopy groups of the homotopy fibres.
 4. *Descent spectral sequence.* For a Nisnevich-local fibrant `F` pointed by `x ∈ F_0(X)` there is
    a convergent spectral sequence
-   `E_2^{p,q} = H^p_Nis(X, π_q(F, x)) ⇒ π_{q−p}(F(X), x)` with the usual fringe conventions for
-   `q − p ≤ 1`, and `E_2^{p,q} = 0` for `p > dim X`.
+   `E_2^{p,q} = H^p_Nis(X, π_q(F, x)) ⇒ π_{q−p}(F(X), x)`, with `E_2^{p,q} = 0` for `p > dim X`.
+   It is the spectral sequence of the tower of fibrations obtained by evaluating at `X` a fibrant
+   model of the Postnikov tower of `F`, whose `n`-th fibre over `x` has the one homotopy sheaf
+   `π_n(F, x)`, in degree `n`, and has `H^{n−i}_Nis(X, π_n(F, x))` as `π_i` of its sections over
+   `X`; the tower converges to `F(X)` because every object of `C` has Nisnevich cohomological
+   dimension at most its Krull dimension (Morel–Voevodsky §2.1, Definitions 1.29 and 1.31,
+   Propositions 1.26 and 1.36, Theorems 1.34 and 1.37).
+   As for every tower of fibrations, `E_2^{p,q}` is defined for `0 ≤ p ≤ q`, the terms with
+   `q − p = 0` are pointed sets, those with `q − p = 1` are groups, and `E_2^{1,1}` is the
+   non-abelian `H¹` of the sheaf of groups `π_1(F, x)`.
 5. *Mayer–Vietoris.* For a Nisnevich-local fibrant pointed `F` and an elementary distinguished
    square there is a long exact sequence
    `⋯ → π_{n+1} F(W) → π_n F(X) → π_n F(U) × π_n F(V) → π_n F(W) → ⋯`, ending with an exact sequence
@@ -616,8 +624,8 @@ GeneralizedCohomology §2.1.
 - For a sheaf of abelian groups `A` and `n ≥ 0`, the simplicial presheaf `U ↦ K(Γ(U, I^•), n)` built
   from an injective resolution by Dold–Kan has the Brown–Gersten property, and target 5 is the
   Mayer–Vietoris sequence of Nisnevich cohomology.
-- The bound `p ≤ dim X` in target 4 is sharp for `X = ℙ¹` and `F` an Eilenberg–MacLane object of
-  `𝔾_m`: `H¹(ℙ¹, 𝔾_m) = ℤ`.
+- The bound `p ≤ dim X` in target 4 is sharp for `X = ℙ¹` and `F` an Eilenberg–MacLane object
+  `K(𝔾_m, n)` with `n ≥ 1`: `E_2^{1,n} = H¹(ℙ¹, 𝔾_m) = ℤ`.
 
 ### 1.3 Sheaves, points and the simplicial homotopy category
 
@@ -703,7 +711,13 @@ Targets.
    on sheaves are Quillen equivalent (Haesemeyer–Weibel, Lemma 12.64). Hence `H(S)` is equivalent
    to the category of Morel–Voevodsky §3.2, which is the localization of `H_s(Sm/S)` at the
    `𝔸¹`-weak equivalences, with the `𝔸¹`-local objects as a reflective subcategory
-   (Morel–Voevodsky §2.3, Theorem 3.2).
+   (Morel–Voevodsky §2.3, Theorem 3.2). The same holds for the pointed structures, so `H•(S)` is
+   equivalent to the localization of pointed simplicial Nisnevich sheaves on `Sm/S` at the
+   `𝔸¹`-weak equivalences: `C` has a terminal object `t`, and `h_t` is a radditive sheaf, terminal
+   and cofibrant in each of these structures (§0.1 target 6, and the left Quillen functors
+   `(−)^rad` and sheafification fix it), so a cofibrant pointed object is cofibrant,
+   sheafification keeps the base point, and the criterion for a Quillen equivalence passes to
+   pointed objects.
 4. *Properness.* `sPSh(C)_𝔸¹` is left proper. The injective `𝔸¹`-local structure on simplicial
    sheaves on `Sm/S` is left and right proper (Morel–Voevodsky §2.3, Theorem 3.2).
 5. *First `𝔸¹`-weak equivalences.* A vector bundle `E → X` is an `𝔸¹`-weak equivalence, and so is
@@ -729,9 +743,9 @@ Targets.
    - The left derived functor of `i^*` for `i : Sm/k → Norm/k` is a fully faithful functor
      `H•(Sm/k) → H•(Norm/k)` with a right adjoint (Haesemeyer–Weibel, Corollary 12.67).
 
-*Needs:* §§0.4, 0.5, 1.1, 1.2, 1.3; SchemeAndStackFoundations §§2.3 and 2.6 (torsor classes in
-`H¹`, and the vanishing of higher quasi-coherent cohomology on affine schemes, which makes a
-torsor under a vector bundle over an affine base trivial); Tau Ceti
+*Needs:* §§0.1, 0.3, 0.4, 0.5, 1.1, 1.2, 1.3; SchemeAndStackFoundations §§2.3 and 2.6 (torsor
+classes in `H¹`, and the vanishing of higher quasi-coherent cohomology on affine schemes, which
+makes a torsor under a vector bundle over an affine base trivial); Tau Ceti
 `TauCeti.AlgebraicGeometry.totalSpaceScheme`,
 `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_succ_of_isAffine`; Mathlib
 `AlgebraicGeometry.AffineSpace`.
@@ -1079,8 +1093,10 @@ Targets.
    condition, let `E → X` be an étale `G`-torsor over a henselian local `X` with closed point
    `x`; the twist `W = (E × 𝔸ⁿ)/G` is a vector bundle on `X`, `(E × U_m)/G` is open in `W^m`, and
    a section of `W^m` over `X` with values in this open set exists as soon as one exists over
-   `x`. For `GL_n`, `𝔾_m` and `μ_ℓ` the open set is the set of spanning `m`-tuples, respectively
-   of non-zero vectors, and has a rational point for `m ≥ n`. For a finite étale `G` of order
+   `x`. For `GL_n`, `𝔾_m` and `μ_ℓ` in their tautological representations the open set is the set
+   of spanning `m`-tuples, respectively of non-zero vectors. For any `ρ`, an `m`-tuple spanning
+   `𝔸ⁿ` has stabilizer `ker ρ = 1`, so the open set contains the `m`-tuples spanning the fibre of
+   `W`; it has a rational point for `m ≥ n`. For a finite étale `G` of order
    `g`, the complement is, over a separable closure of `κ(x)`, a union of at most `g` subspaces
    `L^m` with `L ⊂ 𝔸ⁿ` a proper linear subspace, so over a residue field with `q` elements it
    has at most `g q^{(n−1)m}` rational points and the open set has a rational point when
@@ -1427,8 +1443,7 @@ The MotivicSteenrodOperations roadmap constructs the reduced power operations fr
 model and symmetric group models of §4.3, the Thom isomorphism and Euler classes of §5.4, the
 suspension isomorphisms of §5.3 and the Eilenberg–MacLane spaces of §5.2, and uses the radditive
 presheaves on normal schemes and the `Δ̄`-closed and weakly `Δ̄`-closed classes of §§0.3, 0.4,
-1.2 and 2.1 to prove that symmetric powers preserve `𝔸¹`-weak equivalences. The SchemeKTheoryOperations roadmap uses `H•(S)`
-of §2.3 and the Grassmannians of §4.3 for the representability of algebraic K-theory.
+1.2 and 2.1 to prove that symmetric powers preserve `𝔸¹`-weak equivalences.
 
 ## Scope and ownership
 
@@ -1470,7 +1485,14 @@ The following belong elsewhere.
   theorem, motivic cohomology of smooth schemes and its comparison with Chow groups:
   MotivesAndAlgebraicCycles.
 - Representability of algebraic K-theory by `ℤ × Gr` and operations on K-theory:
-  SchemeKTheoryOperations.
+  SchemeKTheoryOperations. Its §6.9 constructs, over a regular Noetherian separated base `S` of
+  finite Krull dimension, the pointed `𝔸¹`-homotopy category and the infinite Grassmannian `Gr`
+  itself, takes nothing from this roadmap, and owns that construction over such a base. Its
+  category, the localization of pointed simplicial Nisnevich sheaves on `Sm/S` at the `𝔸¹`-weak
+  equivalences, is equivalent to `H•(S)` of §2.3 by §2.1 target 3, and its `Gr` is the colimit
+  over `n` of the Grassmannians `Gr(n, ∞)` of §4.3 target 2. This roadmap states the
+  construction for every Noetherian `S` of finite Krull dimension, and for simplicial presheaves
+  and radditive presheaves, which §6.9 does not.
 - Cohomology operations, the motivic Steenrod algebra and symmetric powers of motives:
   MotivicSteenrodOperations.
 - Stable motivic homotopy theory, `ℙ¹`-spectra and the six operations are outside this roadmap.
