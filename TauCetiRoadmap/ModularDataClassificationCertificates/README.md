@@ -1139,9 +1139,14 @@ proper homogeneous S-unit projective finiteness. To compare it with the
 affine tuple above, use (−1,x_0,…,x_(r−1)): positivity makes each proper
 nonempty subsum nonzero, and the fixed first coordinate −1 removes projective
 scaling. This comparison does not replace the native affine supplier or its
-proof. BNRW attributes the result to Evertse [25]; the 1984 original has not
-been obtained and independently read in this source audit, so its exact
-theorem number and parameters are unverified.
+proof. BNRW attributes the result to Evertse [25]. The cached original journal
+transcription of Evertse (1984), §1 Theorem 1 and part of its §3 proof, was
+actually read. Its prose supports the projective-scale and proper-subsum
+comparison. Original PDF images and exact printed theorem pages remain
+unavailable, and equations (6)–(8) and the c,d inequalities are lost or
+ambiguous in that rendering. The precise c=1,d=0 specialization is therefore
+unverified. These partial reads do not replace the native affine supplier
+or establish an effective list or stopping bound.
 SubspaceTheorem §8.2 states the affine
 unit-equation theorem; its proof remains an obligation of that supplier.
 Since d_0=1,
@@ -1186,10 +1191,28 @@ Source actually read: Bruillard–Ng–Rowell–Wang, *Rank-finiteness for modul
 categories*, arXiv:1310.7050v3, Theorem3.19 (p.18), Algorithm4.1 and
 Proposition4.3/Question4.6 (pp.19–21). Proposition4.3 bounds the number of
 dimension tuples; it does not bound their heights or supply a stopping rule.
-Its proof cites Evertse [26], Theorem3, a different 1995 paper. The 1984 and
-1995 Evertse originals have not been independently read in this audit; their
-exact statements and the quantitative bound's original derivation remain
-unverified. BNRW's categorical rank-finiteness theorem is not an unrestricted numerical classification theorem or an explicit
+Its proof cites Evertse [26], Theorem3, a different 1995 paper. The original-source audit has now actually read the cached 1984 theorem
+and partial proof, and the author-hosted 1995 manuscript's Theorem 3,
+its short proof, and §2 Theorem 4 and surrounding definitions. The author
+manuscript's exact binding to the published 1995 edition, original page
+images and printed theorem pages remain unavailable; the numerical exponent
+in Theorems 3–4 is garbled and is not independently verified.
+
+The 1995 Theorem 3 uses fixed nonzero coefficients, S-unit coordinates and
+non-vanishing nonempty subsums in an affine equation with right side 1.
+Its proof introduces the trivial Galois action and the extra coordinate 1,
+with last coefficient −1, then applies Theorem 4 to the corresponding
+homogeneous hyperplane. Theorem 4 counts Kˣ-cosets of nondegenerate vectors
+whose coordinate quotients are S-units. The fixed last coordinate removes
+scaling for those affine solutions. Its stated dimension restriction n≥2
+must be checked before that specialization; small affine cases require
+separate treatment. Here s counts all places in S, including the infinite
+places, so it cannot be identified with the cardinality of P alone. This
+comparison keeps the fixed-field, unit/ideal-support and positivity adapters
+separate from SubspaceTheorem §8.2. Theorem 4's quantitative Subspace-theorem
+dependency and full proof have not been independently verified here. No
+numerical solution-count formula, height bound, complete tuple list or
+stopping certificate is certified by these partial original reads. BNRW's categorical rank-finiteness theorem is not an unrestricted numerical classification theorem or an explicit
 height bound. This numerical conditional reduction retains all its stated
 hypotheses; the native number-field adapters are owned here and unit-equation
 finiteness is owned by SubspaceTheorem §8.2.
