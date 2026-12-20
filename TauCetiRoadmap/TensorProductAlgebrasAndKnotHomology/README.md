@@ -841,19 +841,11 @@ parabolic category `O` for `gl_N` (Webster, Cor. 9.10), and for general dominant
 subcategory `O^𝔭_λ` (Webster, Prop. 9.11); the equivalence has a graded lift (Webster, Cor. 9.15) and
 `T^λ_μ` is Koszul for fundamental labels (Webster, Prop. 9.14); braiding functors match twisting
 functors for `λ = (ω₁, …, ω₁)`, where the parabolic is the Borel subalgebra (Webster, Prop. 9.18,
-which assumes these labels), and cups and caps match Enright–Shelton functors for fundamental labels
-(Webster, Prop. 9.20), and the
-invariants agree with those of Sussan and Mazorchuk–Stroppel for labels `ω₁`, `ω_{n−1}` (Webster,
+which assumes these labels), and the invariants agree with those of Sussan and Mazorchuk–Stroppel for labels `ω₁`, `ω_{n−1}` (Webster,
 Prop. 9.21). Independently, this sum of blocks `O^𝔭_n`, for `𝔭 ⊂ gl_N` the block upper-triangular
 parabolic with blocks of sizes `π₁, …, π_ℓ` (`N = π₁ + ⋯ + π_ℓ`), spanned by the parabolic Verma
 modules whose `ρ`-shifted highest weights (Webster §9) have all entries in `{1, …, n}`, is a tensor
 product categorification of `⋀^{π₁}ℂ^n ⊗ ⋯ ⊗ ⋀^{π_ℓ}ℂ^n` (Losev–Webster, Def. 3.12 and the paragraph after it), so the equivalence also follows from 5.2.
-For `gl_{n|m}`, Brundan–Losev–Webster prove existence and uniqueness of `sl_I`-tensor product
-categorifications of tensor products of exterior powers of the natural module and its dual, with
-unique graded lifts (Brundan–Losev–Webster, Thm. 2.12, Thm. 5.12; Thm. B of the introduction), over
-an algebraically closed field of characteristic `0`; for finite intervals `I` the categorification
-is `T^λ`-mod by 5.2 and the comparison of their axioms (TP1)–(TP3) with (TPC1)–(TPC3), which this item
-proves.
 
 Category `O` and its parabolic subcategories `O^𝔭` for `gl_N` over `ℂ`, with their generalized
 Verma modules and their simple objects of highest weight in `ℤ^N` (the weights of Webster §9), are
@@ -863,13 +855,10 @@ the block decompositions of `O` and `O^𝔭` (§§2.1, 7.4, for `gl_N` through t
 translation, projective and twisting functors (§§3.1, 3.3–3.4), and the Koszul gradings of the
 blocks of `O` and of the integral blocks of `O^𝔭` (§§6.2, 7.5). The Brundan–Kleshchev isomorphism
 between blocks of cyclotomic Hecke algebras and cyclotomic KLR algebras, used in
-Webster, Thm. 9.5 and Prop. 9.6, and its grading are CyclotomicHeckeAlgebras §§1.3, 1.5. Category
-`O` for `gl_{n|m}` and the Enright–Shelton functors, which BGGCategoryO places outside its scope,
-are supplied by a roadmap not yet written, named under Exact supplier contracts.
+Webster, Thm. 9.5 and Prop. 9.6, and its grading are CyclotomicHeckeAlgebras §§1.3, 1.5.
 
 *Needs:* Layers 4–8; LocallyAnalyticRepresentationsOfLocalGroups §§4.2–4.3; BGGCategoryO §§0.1,
-2.1, 3.1, 3.3–3.4, 6.2, 7.1–7.5; CyclotomicHeckeAlgebras §§1.3, 1.5; the roadmap on category `O`
-for `gl_{n|m}` and Enright–Shelton functors of Exact supplier contracts; KLRAlgebras §6.2.
+2.1, 3.1, 3.3–3.4, 6.2, 7.1–7.5; CyclotomicHeckeAlgebras §§1.3, 1.5; KLRAlgebras §6.2.
 
 ## Layer 10: canonical bases
 
@@ -996,6 +985,13 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
 - The strong braid group action (Webster, Cor. 6.18), which rests on Elias–Williamson's coherence
   theorem for braid group actions (*Diagrammatics for Coxeter groups and their braid groups*,
   Cor. 1.18); Layer 6 proves the braid relations up to isomorphism.
+- The match of cups and caps with Enright–Shelton functors on parabolic category `O` for fundamental
+  labels (Webster, Prop. 9.20), and the comparison with category `O` for `gl_{n|m}`: Brundan–Losev–Webster
+  prove existence and uniqueness of `sl_I`-tensor product categorifications of tensor products of
+  exterior powers of the natural module and its dual, with unique graded lifts (Brundan–Losev–Webster,
+  Thm. 2.12, Thm. 5.12; Thm. B of the introduction), and for finite intervals `I` the categorification
+  is `T^λ`-mod once their axioms (TP1)–(TP3) are compared with (TPC1)–(TPC3). Both need Enright–Shelton
+  functors or category `O` for `gl_{n|m}`, which BGGCategoryO places outside its scope.
 - The comparison with Cooper–Krushkal's categorified Jones–Wenzl projectors (Webster, *Tensor
   product algebras, Grassmannians and Khovanov homology*, Thm. 1.2, Thm. 4.16, Cor. 4.19).
 - The comparison with foam homology over fields other than `ℂ`, and the comparison with Cautis's
@@ -1151,12 +1147,6 @@ and 7.5.
 §1.3 (the Brundan–Kleshchev isomorphism `R^Λ_α ≅ H^Λ_α`, degenerate and non-degenerate), §1.5 (the
 grading on `H^Λ` transported from `R^Λ_α`). Layer 9.4 consumes them (Webster, Thm. 9.5,
 Prop. 9.6).
-
-### From roadmaps not yet written
-
-- *A roadmap on category `O` for `gl_{n|m}` and Enright–Shelton functors*, both of which
-  BGGCategoryO places outside its scope. Layer 9.4 consumes it (Enright–Shelton functors for
-  Webster, Prop. 9.20; category `O` for `gl_{n|m}` for the Brundan–Losev–Webster comparison).
 
 ## Provenance
 
