@@ -22,7 +22,7 @@ Unless a section explicitly uses the general base below, a local field K is a fi
 
 **General base for the Bloch–Kato maps.** In §§1.0–1.4 and 1.7, K may instead be any complete discretely
 valued field of characteristic zero with perfect residue field k of characteristic p, in the conventions of
-PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. No finiteness of k or of [K:ℚₚ] is assumed. Write K₀=W(k)[1/p] and
+PadicPeriodRings §§2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4. No finiteness of k or of [K:ℚₚ] is assumed. Write K₀=W(k)[1/p] and
 C_K=completion(K̄); use the period rings built from O_(C_K) and the continuous action of G_K=Gal(K̄/K).
 In particular this includes discretely valued closed subfields of ℂₚ, such as the completion of ℚₚ^ur.
 It does not include every closed subfield of ℂₚ: discreteness is a hypothesis, and C_K is not assumed to
@@ -96,10 +96,10 @@ Define `H¹_g(K,V)=ker(H¹(K,V)→H¹(K,B_dR⊗V))` and prove `H¹_e⊆H¹_f⊆H
 
 Use the same cohomology-class subspaces in all regulator comparisons. The integral and torsion comparisons with SelmerIwasawaCohomology §4.9 specialize them where the Selmer roadmap works. The new comparison API places them in a common exact-sequence and regulator convention. Away from p the unramified equality is rational; a finite-coefficient unramified subgroup need not equal the propagated condition.
 
-- blochKatoHe V : Submodule ℚ_p (H^1(K, V)).
+- blochKatoE K V : Submodule ℚ_p (H^1(K, V)).
 - blochKatoF K V : Submodule ℚ_p (H^1(K, V)).
 - blochKatoG K V : Submodule ℚ_p (H^1(K, V)).
-- blochKatoHe V ≤ blochKatoF K V ≤ blochKatoG K V.
+- blochKatoE K V ≤ blochKatoF K V ≤ blochKatoG K V.
 - blochKatoF K T := preimage under H^1(K, T) → H^1(K, V); blochKatoF K (V/T) := image.
 - For a G_K-map V → V', H^1(K, V) → H^1(K, V') maps blochKatoF into blochKatoF (same for e, g).
 - For L/K finite, restriction maps blochKatoF K V into blochKatoF L V and corestriction maps back.
@@ -124,7 +124,7 @@ The checks below use K/ℚₚ finite.
 For a general base K and V a de Rham representation, use §1.0’s exponential, `exp_{K,V}` : D_dR(V)/Fil^0 D_dR(V) → H^1(K, V) is the connecting homomorphism of 0 → V → B_e ⊗ V → (B_dR/B_dR^+) ⊗ V → 0 (the exponential period sequence ⊗ V). Prove from §1.0 the normalized kernel and crystalline exact sequences 0 → H^0(K, V) → `D_cris(V)^{φ=1}` → D_dR(V)/Fil^0 → H^1_e(K, V) → 0 and 0 → H^0(K, V) → D_cris(V) → D_cris(V) ⊕ D_dR(V)/Fil^0 → H^1_f(K, V) → 0 (the middle arrow x ↦ ((1−φ)x, x̄)); in particular `im(exp_{K,V})` = H^1_e(K, V) and `ker(exp_{K,V})` is the image of `D_cris(V)^{φ=1}.` Explicitly, exp(x) is the class of g ↦ (g − 1)b for any b ∈ B_e ⊗ V with b − x ∈ B_dR^+ ⊗ V.
 
 - blochKatoExp K V : D_dR(V) ⧸ Fil^0 →ₗ[ℚ_p] H^1(K, V).
-- LinearMap.range (blochKatoExp K V) = blochKatoHe V.
+- LinearMap.range (blochKatoExp K V) = blochKatoE K V.
 - ker (blochKatoExp K V) = image of `D_cris(V)^{φ=1}` in D_dR(V)/Fil^0.
 - blochKatoExp K V is injective iff `D_cris(V)^{φ=1}` = H^0(K, V).
 - blochKatoExp K V x is represented by g ↦ (g − 1)b for b ∈ B_e ⊗ V lifting x.
@@ -173,7 +173,7 @@ See HK2011 Remark 1.3.3, p. 9; HK2011 §1.3, p. 8.
 
 ### 1.4 Kato's dual exponential
 
-**Definition on the general base.** Let `K` be a p-adic field and `V` de Rham.
+**Definition on the general base.** Let `K` be a general base as above and `V` de Rham.
 Use the cup-product comparison of Kato’s reciprocity theory, with the class `log χ_cyclo`:
 `c⁺_{K,V}:Fil⁰D_dR(V)=H⁰(K,B_dR⁺⊗V) ≃ H¹(K,B_dR⁺⊗V)`,
 `x↦[g↦log χ_cyclo(g)·x]`. Prove it using PadicPeriodRings §2.8's general-base Tate–Sen calculation,
@@ -2450,7 +2450,7 @@ This roadmap owns the normalization and comparison of regulators, the finite-res
 
 Submodule inverse images and preservation of dimension by linear equivalences use Mathlib `Submodule.comap` and `LinearEquiv.finrank_eq`; they are not separate transport constructions here. Reconstruction through a coordinate equivalence uses `LinearEquiv.symm_apply_apply`. The ordinary-to-indecomposable quotient and completed-to-inverse-limit identifications use KTheoryFiniteLocalFields §§3.5,6.2,6.8–6.10 together with K3BlochGroups §6.6. The regulator lattice theorem and its root-value normalization are the additional arithmetic assertions of Layer 5.
 
-PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 own the period rings, invariant functors and underlying fundamental sequence. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 supply the finite-flat realization comparisons. SelmerIwasawaCohomology §4.9 owns the finite Bloch–Kato condition on representations, lattices and discrete quotients, with its local duality. NoncommutativeAndEquivariantIwasawa §F.6 supplies the normalized finite Bloch–Kato complex, its cohomology comparison and the ordinary period boundaries. Section 1.4 defines the dual exponential and proves the finite-field adjunction. PhiGammaModulesAndIwasawaCohomology §5.7 reexports its exponential. Their finite-local-field constructions are consumed here. Sections 1.0–1.4 and 1.7 own the extension to complete discretely valued bases with arbitrary perfect residue field, the cup-product construction of exp*, and agreement with the supplied maps on finite K/ℚₚ. No general-base perfect local Tate pairing or absolute trace is assumed. The additional condition g, logarithm specializations and regulator-specific comparisons are the outputs here. SelmerIwasawaCohomology §4.26’s elliptic Kummer comparison is also consumed. The extension to abelian varieties of arbitrary reduction is stated for the functorial logarithm, without identifying a chosen differential with a minimal differential through an unproved scalar.
+PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4 own the period rings, invariant functors and underlying fundamental sequence. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 supply the finite-flat realization comparisons. SelmerIwasawaCohomology §4.9 owns the finite Bloch–Kato condition on representations, lattices and discrete quotients, with its local duality. NoncommutativeAndEquivariantIwasawa §F.6 supplies the normalized finite Bloch–Kato complex, its cohomology comparison and the ordinary period boundaries. Section 1.4 defines the dual exponential and proves the finite-field adjunction. PhiGammaModulesAndIwasawaCohomology §5.7 reexports its exponential. Their finite-local-field constructions are consumed here. Sections 1.0–1.4 and 1.7 own the extension to complete discretely valued bases with arbitrary perfect residue field, the cup-product construction of exp*, and agreement with the supplied maps on finite K/ℚₚ. No general-base perfect local Tate pairing or absolute trace is assumed. The additional condition g, logarithm specializations and regulator-specific comparisons are the outputs here. SelmerIwasawaCohomology §4.26’s elliptic Kummer comparison is also consumed. The extension to abelian varieties of arbitrary reduction is stated for the functorial logarithm, without identifying a chosen differential with a minimal differential through an unproved scalar.
 
 PhiGammaModulesAndIwasawaCohomology §5 supplies Fontaine's integral Iwasawa comparison and its coefficient, character and generator compatibilities. Its §§5.7 and 6 supply the local exponential, H¹_e, ψ-fixed Wach containment and good Wach bases with integral congruence. The present roadmap adds regulator normalization, image formulas and particular Coleman coordinates. These exponentials, §5.6a's differential module and NoncommutativeAndEquivariantIwasawa §F.6's maps are stated only for Galois representations. This roadmap therefore owns, in §9.30a, the differential module N_rig(D) of an arbitrary de Rham (φ,Γ)-module over the Robba ring, together with its Bloch–Kato exponential and dual exponential, their étale comparison and their differential interpolation. These are built from PadicHodgeTheory §§4.2, 4.5 and 5.2 (localization, positive de Rham realization with its sign adapter, and Berger's modification) and from PhiGammaModulesAndIwasawaCohomology §§1.6, 3.1–3.2, 3.4–3.4a, 3.9 and 5.3 (equivariant B-pair realization, Herr complexes, rational torsion-convention and Herr–Galois comparisons, the equivariant cohomology comparison and the cyclotomic deformation). LocalGaloisGroups Layer 7 owns the completed multiplicative carrier, its Galois action and torsion/free quotient. The unit filtration, the convergence and continuity of the logarithm on principal units and the deep-unit logarithm `TauCeti.deepUnitExpLogEquiv` are already in the pinned Tau Ceti library; the full local unit-log kernel and semilocal norm–trace of §§3.5(a),3.6 extend that interface. IntegralIwasawaTheory §§2.2 and 4.1 own the global unit localization, `leopoldtDefect`, `LeopoldtConjecture`, `leopoldtLogMap`, the all-embeddings logarithm matrix and its full-rank criterion; §3.5(b) consumes them and adds only the rank abbreviation rr_p in the row convention.
 
@@ -2470,7 +2470,7 @@ Use `TauCeti.teichmuller 𝒪[K]`, `TauCeti.unitsMap_residue_teichmuller` and `T
 
 ### From TauCetiRoadmap.PadicPeriodRings and the local cohomology suppliers
 
-From PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 consume B_cris, B_dR, B_e, D_cris, D_dR and the underlying fundamental exact sequence. From FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 consume the finite-flat realization comparisons; continuous cohomology comes from ArithmeticGaloisDuality §R02.1.2, with PerfectoidTowers §P9.0 for cochains into inverse limits and the Tau Ceti `TauCeti.ComplexTower` Milnor sequence catalogued in DerivedModuleAlgebra, on their stated domains. Section F.6 of NoncommutativeAndEquivariantIwasawa supplies the period sections; §1.4 proves the limit comparison for the dual exponential. From NoncommutativeAndEquivariantIwasawa §F.6 consume the normalized finite complex, its H⁰ and H¹_f comparisons, the exponential kernel sequence and coefficient change and restriction/corestriction functoriality. Its crystalline exact fragment is
+From PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 6.1–6.3, 7.1–7.4 consume B_cris, B_dR, B_e, D_cris, D_dR and the underlying fundamental exact sequence. From FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P2–R07.P5 consume the finite-flat realization comparisons; continuous cohomology comes from ArithmeticGaloisDuality §R02.1.2, with PerfectoidTowers §P9.0 for cochains into inverse limits and the Tau Ceti `TauCeti.ComplexTower` Milnor sequence catalogued in DerivedModuleAlgebra, on their stated domains. Section F.6 of NoncommutativeAndEquivariantIwasawa supplies the period sections; §1.4 proves the limit comparison for the dual exponential. From NoncommutativeAndEquivariantIwasawa §F.6 consume the normalized finite complex, its H⁰ and H¹_f comparisons, the exponential kernel sequence and coefficient change and restriction/corestriction functoriality. Its crystalline exact fragment is
 
 ```text
 0 → H⁰(K,V) → D_cris(V)
