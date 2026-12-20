@@ -1398,9 +1398,11 @@ it retains both boundaries rather than identifying their conclusions.
    of every cancellation class.
    **Sources and assumptions.**  CertifiedModularFunctionComputation §4.7.
    Its Bessel/Rademacher subbranches retain their precise multiplier,
-   convergence and effective-constant hypotheses.  Whalen's convergence and
-   Kloosterman estimates do not identify an arbitrary selected function or
-   furnish the required certified constants automatically.
+   convergence and effective-constant hypotheses.  Whalen's original source
+   and its proposed use as a convergence/Kloosterman supplier remain
+   unverified here.  The supplier's actual hypotheses and effective constants
+   must be checked; such estimates do not identify an arbitrary selected
+   function or furnish a certified whole-tail bound automatically.
    **Owner and dependencies.**  The exact coefficient-expansion provider owns
    the main term and tail; CertifiedModularFunctionComputation owns the final
    real-order deduction.  Integrality is independent and is combined only
@@ -1716,9 +1718,11 @@ generic categorical theorems retain their existing owners.
   inclusive actual principal map; its proof-availability limitation is retained
   in §3.4.2.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). Convergence and
-  Kloosterman bounds are consumed only with the hypotheses identified in
-  CertifiedModularFunctionComputation, not as unconditional positivity.
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). The original source
+  has not been independently read here, and its proposed supplier use is
+  unverified.  Convergence and Kloosterman bounds require their actual
+  hypotheses and effective constants; they do not establish unconditional
+  positivity.
 
 Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
 campaign. Mathematical sources: the papers and textbook above.
