@@ -791,14 +791,14 @@ Prove:
   `Σ_(k≥n) f_A θᵢ^(k) = ⊕_(εᵢ(b*)≥n) A G(b)` for every `i` and `n`, so the kernel equals
   `Σᵢ Σ_(n>⟨λ,hᵢ⟩) f_A θᵢ^(n)`. Route: Kashiwara 1991 works over `ℤ[q, q⁻¹]` throughout §§6–7. The
   image `ℤB(∞)` is §6.1: (6.1.3), (6.1.6)–(6.1.7) and Proposition 6.1.1(i), from the integrality of
-  the form, (6.1.9)–(6.1.11); `ℤB(λ)` is the remark after (6.1.17). The isomorphisms are the
-  statements (G_l.1)–(G_l.3) of §7.2, proved by induction on the height (Lemmas 7.1.1 and 7.1.2 of
-  §7.1, Lemmas 7.3.1 and 7.3.4, Proposition 7.4.1, Corollary 7.4.2, Lemmas 7.5.1 and 7.5.2), and the
-  `A`-bases are Theorem 7 with `n = 0`, that is (7.3.2), (7.3.4) and (7.5.6). The kernel: Theorem
-  7(i) with (6.1.5) gives `Σ_(k≥n) θᵢ^(k) f_A = ⊕_(εᵢ(b)≥n) A G(b)`; apply `*` and `G(b)* = G(b*)`,
-  and use that `π_λ(b) = 0` if and only if `εᵢ(b*) > ⟨λ, hᵢ⟩` for some `i` (Saito Lemma 3.4.1).
-  `lie-lean` formalizes this induction over `ℤ[v, v⁻¹]` (Provenance). Lean, for `V_A(λ)`:
-  `exists_integralBasis_irreducible`;
+  the form, (6.1.9)–(6.1.11); `ℤB(λ)` is the remark after (6.1.17). The isomorphisms are
+  (G_l.1)–(G_l.2) of §7.2, proved together with (G_l.3) by induction on the height (Lemmas 7.1.1 and
+  7.1.2 of §7.1, Lemmas 7.3.1 and 7.3.4, Proposition 7.4.1, Corollary 7.4.2, Lemmas 7.5.1 and
+  7.5.2), and the `A`-bases are Theorem 7 with `n = 0`, that is (7.3.2), (7.3.4) and (7.5.6). The
+  kernel: Theorem 7(i) with (6.1.5) gives `Σ_(k≥n) θᵢ^(k) f_A = ⊕_(εᵢ(b)≥n) A G(b)`; apply `*` and
+  `G(b)* = G(b*)`, and use that `π_λ(b) = 0` if and only if `εᵢ(b*) > ⟨λ, hᵢ⟩` for some `i` (Saito
+  Lemma 3.4.1). `lie-lean` formalizes this induction over `ℤ[v, v⁻¹]` (Provenance). Lean, for
+  `V_A(λ)`: `exists_integralBasis_irreducible`;
 - the string property: `fᵢG(b) = [εᵢ(b) + 1]ᵢG(f̃ᵢb) + Σ F^i_(b,b')G(b')` over `b'` with
   `εᵢ(b') ≥ εᵢ(b) + 2`, and the dual formula for `eᵢ` on `G_λ` (Banff Lemma 12.1);
   `fᵢ^m V(λ) = ⊕_(εᵢ(b)≥m) ℚ(v)G_λ(b)` and `eᵢ^m V(λ) = ⊕_(φᵢ(b)≥m) ℚ(v)G_λ(b)` (Banff
@@ -1419,7 +1419,7 @@ in Lusztig's normalization, with its grading variable equal to `v⁻¹`, and con
 - **6.4:** in finite type, the identification of `V_A(λ)` with QuantumEnvelopingAlgebras 4.1's.
 
 **Comparison with canonical bases.** GeometricKLRAlgebras (its §3.6 and Layer 6) and
-CyclotomicHeckeAlgebras, both in review, consume 5.5–5.6 for every symmetrizable datum: the
+CyclotomicHeckeAlgebras consume 5.5–5.6 for every symmetrizable datum: the
 `A`-bases `{G(b)}` of `f_A` and `{G(b)⁻u_λ ≠ 0}` of `V_A(λ)`, the kernel of `U⁻_A → V_A(λ)`, and
 Lusztig's characterization of the canonical basis, which the comparison of indecomposable
 projectives with canonical bases needs in affine type.
