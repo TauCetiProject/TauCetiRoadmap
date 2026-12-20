@@ -293,8 +293,8 @@ role. Prove, or take from the sources cited:
   hyperbolic `G` and a finite family `P`, `(G, P)` is relatively hyperbolic if and only if `P` is
   an almost malnormal collection (0.3) of quasiconvex subgroups;
 - *relative quasiconvexity* (Osin 2006, Definition 4.9 and Proposition 4.10; AGM, Definition
-  7.3): `H ≤ G` is relatively quasiconvex in `(G, P)` if, for a finite set `S` generating `G`
-  together with the members of `P`, every vertex of every geodesic of the relative Cayley graph
+  7.3): `H ≤ G` is relatively quasiconvex in `(G, P)` if, for a finite generating set `S` of `G`,
+  every vertex of every geodesic of the relative Cayley graph
   `Γ(G, S ⊔ ⋃P)` with endpoints in `H` lies within `d_S`-distance `λ` of `H`, for some `λ`; this
   does not depend on `S`. For the empty family the relative Cayley graph is the Cayley graph, and
   relative quasiconvexity is quasiconvexity. For the family `(G)` the relative Cayley graph has
@@ -361,8 +361,9 @@ cited:
   halfspaces and carriers span convex subcomplexes; finitely many pairwise intersecting convex
   subcomplexes have a common vertex, disjoint nonempty convex subcomplexes are separated by a
   hyperplane, and the nearest-point projection onto a nonempty convex subcomplex `Y` is a
-  combinatorial retraction `X → Y` for which the hyperplanes separating `x` from its image are
-  those separating `x` from `Y` (Roller 1998, Theorems 2.2, 2.7 and 2.8, for the vertex sets);
+  cellular retraction `X → Y` that maps each cube onto a cube, possibly of lower dimension, for
+  which the hyperplanes separating `x` from its image are those separating `x` from `Y` (Roller
+  1998, Theorems 2.2, 2.7 and 2.8, for the vertex sets);
 - *local isometries* (Haglund–Wise 2008, §2): a local isometry of connected NPC cube complexes lifts
   to an isomorphism of the universal cover of its source onto a convex subcomplex of that of its
   target, so it is injective on fundamental groups;
@@ -375,7 +376,10 @@ cited:
   locally finite, and `G` is finitely generated and quasi-isometric to the 1-skeleton (0.1);
   hyperplane stabilizers act cocompactly on the carriers; and the quotient by a free cubical action
   is an NPC cube complex with fundamental group `G` and universal cover `X`, compact if the action
-  is cocompact;
+  is cocompact. Conversely, a cocompact cubical action with finite vertex stabilizers is proper:
+  there are finitely many orbits of edges and the `g` with `gu = v` form a coset of the stabilizer
+  of `u`, so `X` is locally finite, a ball of the 1-skeleton has finitely many vertices, and only
+  finitely many `g` move a given vertex into it;
 - *fixed points* (Roller 1998, Theorem 11.9): a group acting cubically on `X` with a bounded orbit
   of vertices preserves a finite cube, so fixes its centre; in particular finite groups fix a point;
 - *semisimplicity* (Haglund 2007, Lemma 4.2, Lemma 6.1 and Theorem 1.4): every automorphism of `X`
@@ -452,7 +456,9 @@ in finitely many of its right cosets, and `IsVirtuallyConvexInRAAG G` says that 
 finite-index subgroup isomorphic to a convex subgroup of `A_Γ` for a finite `Γ`. A combinatorial map
 is *clean* if no two distinct oriented edges leaving a vertex map into one oriented wall, *fully
 clean* if no two map into one wall, and *special* if it is clean and does not inter-osculate
-(Haglund–Wise 2008, Definitions 6.1 and 6.2). Prove, or take from the sources cited:
+(Haglund–Wise 2008, Definitions 6.1 and 6.2); a cube complex is *fully clean* when its identity
+map is, that is, when no two distinct oriented edges leaving a vertex are dual to one hyperplane.
+Prove, or take from the sources cited:
 
 - a group is compact special if and only if it is isomorphic to a convex subgroup of `A_Γ` for a
   finite graph `Γ`, so `IsVirtuallyConvexInRAAG G` holds exactly when `G` is virtually compact
@@ -468,9 +474,13 @@ clean* if no two map into one wall, and *special* if it is clean and does not in
   `A → C(A, B)` lifting `f`, and a cellular retraction `C(A, B) → A`;
 - *separability* (Haglund–Wise 2008, Theorem 1.3; AGM, Theorem 3.28): every quasiconvex subgroup of
   a hyperbolic virtually compact special group is separable;
-- *largeness* (Agol 2013, Corollary 1.2): a hyperbolic group acting properly and cocompactly on a
-  CAT(0) cube complex that is not virtually cyclic is large, that is, has a finite-index subgroup
-  mapping onto a free group of rank two;
+- *largeness*: a hyperbolic virtually compact special group that is not virtually cyclic is large,
+  that is, has a finite-index subgroup mapping onto a free group of rank two (Agol 2013, Corollary
+  1.2, states it for groups acting properly and cocompactly on CAT(0) cube complexes, where it
+  rests on his Theorem 1.1). Route (that of RightAngledArtinGroupsAndSpecialCubeComplexes §6.4):
+  canonical completion and retraction make a finite-index subgroup of a quasiconvex free subgroup
+  of rank two a retract of a finite-index subgroup, which therefore maps onto a free group of rank
+  at least two;
 - *the Haglund–Wise criterion* (Haglund–Wise 2008, Theorem 1.4; AGM, Remark 2.2): a compact NPC cube
   complex with hyperbolic fundamental group all of whose quasiconvex subgroups are separable is
   virtually special; so a hyperbolic group acting properly and cocompactly on a CAT(0) cube complex
@@ -598,7 +608,7 @@ edge map at every level is π₁-injective. Prove:
   of classifying spaces (AGM Remark 3.17), by 1.2 at each level. This is where homotopy
   equivalences, rather than homeomorphisms, are needed.
 
-*Needs:* 1.1, 1.2.
+*Needs:* 1.1, 1.2, 2.2.
 
 **Checks.**
 
@@ -638,7 +648,8 @@ edge map).
 
 ### Dependencies
 
-GraphsOfSpaces Layers 2 to 6; GeometricTopology §§8.3, 8.3.1 for the Haken example.
+GraphsOfSpaces Layers 2 to 6; GeometricTopology §§8.3, 8.3.1 for the Haken example. Section 1.3
+also needs 2.2.
 
 ## Layer 2: splittings and hierarchies of groups
 
@@ -664,7 +675,7 @@ Conventions. Prove:
 *Needs:* Tau Ceti `TauCeti.GTree`, `TauCeti.GTree.quotient`, `TauCeti.GTree.quotientMap`,
 `TauCeti.GTree.Lifting`, `TauCeti.GTree.Lifting.graphOfGroups`,
 `TauCeti.GTree.Lifting.π₁TreeEquiv`, `TauCeti.GraphOfGroups.bassSerreTree`,
-`TauCeti.GTree.point`; FreeGroupsAndLimitGroups §§4.7, 4.8.
+`TauCeti.GTree.point`; FreeGroupsAndLimitGroups §§4.5, 4.7, 4.8.
 
 **Checks.**
 
@@ -758,8 +769,7 @@ degenerate hierarchy.
 
 ### Dependencies
 
-Layer 1 for the space side; Tau Ceti's G-trees and graphs of groups; FreeGroupsAndLimitGroups
-Layer 4.
+Tau Ceti's G-trees and graphs of groups; FreeGroupsAndLimitGroups Layer 4.
 
 ## Layer 3: induced hierarchies
 
@@ -825,15 +835,9 @@ Define (AGM Definition 3.9 and Remark 3.10; Wise, Definition 11.1):
 - `Hierarchy.IsLocallyAlmostMalnormal`: every edge group of a splitting of `L` is almost
   malnormal in `L`. This is Wise's condition, and what AGM Remark 6.4 shows suffices.
 
-AGM's quasiconvexity asks instead that every edge group of a splitting of `L` be undistorted in
-`L`, for finitely generated `G`. Prove that the two agree for finitely generated `G`, using 4.2:
-if every edge group is undistorted in `G`, then every group `L` at every level is undistorted in
-`G`, hence finitely generated, and an edge group `K ≤ L` undistorted in `G` is undistorted in `L`
-(the word metric of `L` dominates a multiple of that of `G` on `L`); conversely, AGM's condition
-gives by 4.2 that each `L` is undistorted in `G`, and an edge group undistorted in `L` is then
-undistorted in `G`. Prove that malnormal hierarchies are almost malnormal, and almost malnormal
-hierarchies locally almost malnormal (malnormality passes to subgroups containing the edge group,
-0.3), and that the refinement of 2.4 preserves all four properties.
+Prove that malnormal hierarchies are almost malnormal, and almost malnormal hierarchies locally
+almost malnormal (malnormality passes to subgroups containing the edge group, 0.3), and that the
+refinement of 2.4 preserves all four properties.
 
 *Needs:* 0.1, 0.3, 2.2, 2.4; Tau Ceti `TauCeti.IsTISubgroup`.
 
@@ -864,10 +868,18 @@ Prove:
 - `Hierarchy.IsQuasiconvex.isUndistorted` (AGM Corollary 3.21): every group at every level of a
   quasiconvex hierarchy is undistorted in `G`. Route: induction on levels with the previous item and
   0.3 (AGM Lemma 3.20), which needs finitely generated vertex groups, and the transfer of
-  undistortedness of 4.1;
+  undistortedness below;
 - (AGM Lemma 3.22) the hierarchy induced by a quasiconvex hierarchy on `G₀ ⊴˙ G` (3.2) is
   quasiconvex: finite-index subgroups are undistorted, and `gKg⁻¹ ∩ G₀` has finite index in the
   undistorted `gKg⁻¹`.
+
+AGM's quasiconvexity asks instead that every edge group of a splitting of `L` be undistorted in
+`L`, for finitely generated `G`. Prove that the two agree for finitely generated `G`, using the
+second item: if every edge group is undistorted in `G`, then every group `L` at every level is
+undistorted in `G`, hence finitely generated, and an edge group `K ≤ L` undistorted in `G` is
+undistorted in `L` (the word metric of `L` dominates a multiple of that of `G` on `L`); conversely,
+under AGM's condition the induction of the second item gives that each `L` is undistorted in `G`,
+and an edge group undistorted in `L` is then undistorted in `G`.
 
 *Needs:* 0.1, 0.3, 4.1; FreeGroupsAndLimitGroups §§4.3, 4.5.
 
@@ -1106,7 +1118,7 @@ Prove `Hierarchy.isHyperbolicGroup`: a group with a quasiconvex locally almost m
 whose terminal groups are hyperbolic is hyperbolic. Route: refine to one-edge splittings (2.4, which
 preserves the hypotheses by 4.1) and induct from the leaves. At a splitting `L = A ∗_C B` the groups
 `A`, `B` are hyperbolic by induction and undistorted in `G` (4.2), so `C` is undistorted, hence
-quasiconvex, in `A` and `B` (4.1, 0.1), and almost malnormal in `A` since it is in `L`; 0.3
+quasiconvex, in `A` and `B` (4.2, 0.1), and almost malnormal in `A` since it is in `L`; 0.3
 (malnormal amalgams, Kapovich's almost malnormal form) makes `L` hyperbolic. At `L = A ∗_C` with
 stable letter `t` and `tCt⁻¹ ≤ A`, almost malnormality of `C` in `L` gives the conjugate separation
 of the pair `(C, tCt⁻¹)` in `A` required by the HNN item of 0.3: `C ∩ a tCt⁻¹ a⁻¹` is finite because
@@ -1171,11 +1183,11 @@ groups and virtually torsion-free vertex groups has virtually torsion-free funda
 (AGM): choose torsion-free `N_v ⊴˙ A_v`; they meet the finite edge groups trivially, so the
 quotients `A_v ⧸ N_v` form a finite graph of finite groups and the vertex maps induce a surjection
 `q` of fundamental groups; a torsion element is conjugate into a vertex group (Tau Ceti
-`TauCeti.GraphOfGroups.exists_vertexHom_eq_of_isOfFinOrder`) and `A_v → A_v ⧸ N_v` has torsion-free
-kernel, so `ker q` is torsion-free; the target is virtually free (0.4), and the preimage of a free
-finite-index subgroup is torsion-free of finite index.
+`TauCeti.GraphOfGroups.π₁.exists_vertexHom_eq_of_isOfFinOrder`) and `A_v → A_v ⧸ N_v` has
+torsion-free kernel, so `ker q` is torsion-free; the target is virtually free (0.4), and the
+preimage of a free finite-index subgroup is torsion-free of finite index.
 
-*Needs:* 0.4, 2.1; Tau Ceti `TauCeti.GraphOfGroups.exists_vertexHom_eq_of_isOfFinOrder`.
+*Needs:* 0.4, 2.1; Tau Ceti `TauCeti.GraphOfGroups.π₁.exists_vertexHom_eq_of_isOfFinOrder`.
 
 **Checks.**
 
@@ -1545,8 +1557,8 @@ the additive constant, and their Theorem 5.13 provides the affine form). Two wal
   0.8: a path from `a` to `b` meets every wall separating them, since the
   two closed halfspaces cover it, so by compactness and local finiteness finitely many walls
   separate `a` and `b`; a point lies in finitely many walls by local finiteness; and no pair is a
-  partition, as `W` is nonempty, so condition (3) there is vacuous. The *dual cube complex* of the
-  topological wallspace is that of 0.8, with its canonical cubes, and a group
+  partition, as `W` is nonempty, so the last condition there is vacuous. The *dual cube complex* of
+  the topological wallspace is that of 0.8, with its canonical cubes, and a group
   acting on `X` and permuting the walls compatibly with the halfspaces acts on it;
 - transverse walls meet: if `W ∩ W' = ∅`, the connected `W'` lies in an open halfspace of `W`,
   say `←W − W`, and the connected `→W` misses `W'`, so it lies in an open halfspace of `W'`, and
@@ -2163,7 +2175,7 @@ that only malnormality of each edge group in the group it splits is used.
 Prove `Hierarchy.isVirtuallyConvexInRAAG` (Wise, Theorem 11.2): a hyperbolic group with a
 quasiconvex locally almost malnormal hierarchy whose terminal groups are virtually compact special
 is virtually compact special. Route: induction from the leaves; every group `L` at every level is
-undistorted in `G` (4.2), hence hyperbolic, and its edge groups are undistorted in `L` (4.1) and
+undistorted in `G` (4.2), hence hyperbolic, and its edge groups are undistorted in `L` (4.2) and
 almost malnormal in `L`, so 9.1 applies to `L`. Deduce
 `Hierarchy.isVirtuallyConvexInRAAG_of_isMalnormal` (AGM Theorem 6.1), the form with every edge
 group malnormal in `G` (4.1).
@@ -2315,7 +2327,7 @@ groups along malnormal subgroups and hyperbolic lattices with many totally geode
 
 Section 6.6, the case `∅ ⊆ P` of Martínez-Pedroza's theorem on nested peripheral structures for a
 hyperbolic group, belongs to RelativelyHyperbolicGroupsAndDehnFilling Layer 6, which owns that
-theorem and uses it in the route of its §6.3 without stating it; 6.7 needs it.
+theorem and states it inside the route of its §6.3; 6.7 needs it.
 
 Layer 0 states what this roadmap uses of the theories of hyperbolic groups, separability, relatively
 hyperbolic groups, cube complexes and special cube complexes. Those theories belong to
@@ -2401,7 +2413,7 @@ hierarchy theorem.
 - `TauCeti/GroupTheory/GraphOfGroups/BassSerre/Tree.lean`: `TauCeti.GraphOfGroups.bassSerreTree`;
   2.1.
 - `TauCeti/GroupTheory/GraphOfGroups/BassSerre/Torsion.lean`:
-  `TauCeti.GraphOfGroups.exists_vertexHom_eq_of_isOfFinOrder`; 6.5.
+  `TauCeti.GraphOfGroups.π₁.exists_vertexHom_eq_of_isOfFinOrder`; 6.5.
 - `TauCeti/Combinatorics/Graph/Serre/Basic.lean`,
   `TauCeti/Combinatorics/Graph/Serre/SpanningTree.lean`:
   `TauCeti.SerreGraph`, `TauCeti.SerreGraph.SpanningTree`; Conventions.

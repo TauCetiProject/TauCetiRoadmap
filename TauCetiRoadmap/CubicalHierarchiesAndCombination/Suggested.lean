@@ -452,7 +452,7 @@ def TerminatesIn {H : Subgroup G} (𝓗 : Hierarchy G H) (P : Set (Subgroup G)) 
   ∀ T ∈ 𝓗.terminalSubgroups, ∃ Q ∈ P, ∃ g : G, T = Q.map (MulAut.conj g).toMonoidHom
 
 /-- README 4.1: a quasiconvex hierarchy: `G` is finitely generated and every edge group is
-undistorted in `G`. README 4.1 proves this equivalent to AGM's Definition 3.9 (each edge group
+undistorted in `G`. README 4.2 proves this equivalent to AGM's Definition 3.9 (each edge group
 undistorted in the group it splits). -/
 def IsQuasiconvex {H : Subgroup G} (𝓗 : Hierarchy G H) : Prop :=
   Group.FG G ∧ ∀ K ∈ 𝓗.edgeSubgroups, IsUndistorted K
@@ -623,8 +623,9 @@ variable {G : Type u} [Group G]
 
 /-- README 5.3 (AGM, Theorem 3.33): let `G` be hyperbolic and virtually compact special and `P` a
 finite family of subgroups with `(G, P)` relatively hyperbolic, in the form README 0.5 gives it
-for hyperbolic `G`: the members are quasiconvex and form an almost malnormal collection. If `G` has a quasiconvex fully `P`-elliptic
-hierarchy terminating in `P`, there is a normal subgroup of finite index `G₀` such that every
+for hyperbolic `G`: the members are quasiconvex and form an almost malnormal collection. If `G`
+has a quasiconvex fully `P`-elliptic hierarchy terminating in `P`, there is a normal subgroup of
+finite index `G₀` such that every
 normal finite-index `G' ≤ G₀` has a hierarchy, each of whose edge groups is the intersection with
 `G'` of a conjugate of an edge group of the given one (as the induced hierarchy's are), which is
 quasiconvex, malnormal, fully elliptic for the family `P'` of the groups `gPg⁻¹ ∩ G'` and
