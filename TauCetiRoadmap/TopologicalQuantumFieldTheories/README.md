@@ -1351,8 +1351,10 @@ Left to other roadmaps:
   theorem. Both roadmaps belong to the family on the path to Agol's virtual Haken theorem and the
   Calegari–Freedman–Walker positivity theorem.
 - PositivityOfUniversalPairings owns universal pairings in dimensions at most four, their
-  positivity in dimensions at most three and its failure in dimension four, and every statement
-  about them in those dimensions.
+  positivity in dimensions at most two and, for oriented manifolds, in dimension three, and its
+  failure in dimension four, and every statement about them in those dimensions.
+  The positivity of the unoriented pairing in dimension three (Calegari–Freedman–Walker,
+  Theorem 7.1) is a target of neither this roadmap nor PositivityOfUniversalPairings.
   Universal pairings in dimensions five and above (Kreck–Teichner) are not treated by this roadmap
   or by PositivityOfUniversalPairings.
 - TQFTs whose input is a fusion, spherical, ribbon or modular tensor category (Turaev–Viro,
