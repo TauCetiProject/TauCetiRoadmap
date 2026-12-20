@@ -800,7 +800,11 @@ Haken (§3.2). The orientation clause is §5.1.
   `γ(x, y, z) = (1/2 − x, −y, z + 1/2)`, the coordinate permutation `σ(x, y, z) = (y, z, x)` satisfies
   `σασ⁻¹ = γ` and `σβσ⁻¹ = α`, so it induces a homeomorphism of order `3` carrying the fibre
   subgroup `⟨α²⟩` to `⟨γ²⟩`; it is not homotopic to a fibre-preserving map. The exception list of
-  Calegari–Freedman–Walker's Theorem 4.17 omits this manifold.
+  Calegari–Freedman–Walker's Theorem 4.17 omits this manifold. It arises among the closed gluings
+  that their exception list is meant to cover: gluing two copies of `K̃` by a map carrying the
+  boundary fibre of the fibration over `D²(2, 2)` to that of the fibration over the Möbius band,
+  with Euler number `0`, gives it, fibred over `P²(2, 2)` (the splitting curve above), as
+  PositivityOfUniversalPairings §8.3 uses.
 
 *Needs:* §§2.4, 3.2, 5.1; GeometricTopologyPartII §8.3; SurfaceBundlesAndMappingClassGroupsOfSpheres
 §4.4; Tau Ceti `TauCeti.Isotopic`.
@@ -1200,12 +1204,10 @@ ResidualFinitenessAndSubgroupSeparability §§1.2, 2.2, 4.5, 6.1, 7.2, 12.5.
   aspherical 3-manifolds (Agol [Ago13], Theorem 9.1), consumes §7.2 (finite covers with `b₁ > 0`,
   virtually Haken) in its Seifert case, and §7.3.
 - GeometrizationAndItsConsequences, which proves Hempel's theorem that the fundamental groups of
-  compact 3-manifolds are residually finite, consumes Layer 2 (the fibre subgroup and the
-  invariants read off `π₁`), §3.3 (`I`-bundles), §6.2 (the Seifert fibre space theorem), §7.1
-  (virtual circle bundles) and §7.3 (residual finiteness and LERF of Seifert groups).
-- CharacteristicSubmanifoldsOfThreeManifolds, which owns the `I`-bundle theorem and characteristic
-  submanifold theory, consumes §§2.1–2.2 (base orbifolds and the fibre exact sequence), §3.1
-  (horizontal surfaces), §3.3 (`I`-bundles) and §3.4 (`K̃` and its fibrations).
+  compact 3-manifolds are residually finite, consumes geometric structures on good orbifolds
+  (§1.6), Layer 2 (base orbifolds, the fibre subgroup and the invariants read off `π₁`), §3.4
+  (`K̃` and its fibrations), §6.2 (the Seifert fibre space theorem), §7.1 (virtual circle bundles)
+  and §7.3 (residual finiteness and LERF of Seifert groups).
 - SuturedManifoldsAndTautFoliations consumes §2.2 (the fibre exact sequence) and §3.2 (vertical
   incompressible tori in closed Seifert fibred spaces) to show that a closed manifold it builds is
   not Seifert fibred.
