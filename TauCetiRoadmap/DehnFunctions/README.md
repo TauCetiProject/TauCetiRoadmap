@@ -32,9 +32,11 @@ Write `f ≼ g` for functions `ℕ → ℕ` when `f(n) ≤ C · g(Cn + C) + Cn +
 
 Neighbours:
 - **Mathlib** supplies presentations as data (`Group.Presentation`) and finitely presented
-  groups. The definitions of area and of the Dehn function are those of the open Mathlib pull
-  request #42005, which this roadmap follows name for name.
-- **QuasiIsometries** supplies word lengths, quasi-isometries of groups and change of generators.
+  groups. The definitions of area and of the Dehn function are those of a Mathlib pull request
+  adding the file `Mathlib/Geometry/Group/DehnFunction.lean`, which this roadmap follows name for
+  name.
+- **CoarseGeometryOfGroupsDictionary** supplies quasi-isometries with their coarse inverses,
+  word metrics, change of generators and quasi-isometry of finitely generated groups.
 - **Tau Ceti's group cohomology** supplies 1-cocycles on free groups with prescribed values on
   the generators, which are Fox's free derivatives; Layer 4 turns them into lower bounds for area.
 - **Tau Ceti's graphs of groups** have the Baumslag–Solitar relator over `Bool`
@@ -65,19 +67,26 @@ word problem. Layers 4 and 6 are independent of Layer 3, and of each other.
   `P.rel ∪ P.rel⁻¹`. Relators are not assumed cyclically reduced, and `P.rel` is not assumed
   closed under inverses or cyclic permutations.
 - **The Dehn function** `P.dehn : ℕ → ℕ` is defined for every presentation with decidable
-  equality on `α` and is meaningful when `α` is finite; every lemma about it assumes `Finite α`.
+  equality on `α` and is meaningful when `α` is finite; every lemma about it assumes `Finite α`,
+  except the case without relators (§5.1), which holds for every `α`.
 - **Comparison.** `f ≼ g` and `f ≃ g` are as in the summary, with one constant `C : ℕ`. The
-  relation `≼` is transitive only when the functions compared are monotone, which Dehn functions
-  are; §2.1 says exactly what is proved.
+  relation `≼` is reflexive and transitive on monotone functions, which Dehn functions are, and
+  neither on all functions; §2.1 says exactly what is proved.
 - **Cocycles.** A 1-cocycle of a group `Γ` for a representation `ρ` on `V` is a function `f` with
   `f (g * h) = ρ g (f h) + f g`, Mathlib's `groupCohomology.cocycles₁`.
 - **Names.** `symmRel`, `IsConjRelDecomp`, `area`, `kerBall` and `dehn`, in the namespace
-  `Group.Presentation`, and the lemmas named in §§1.1–1.2, are the names of Mathlib pull request
-  #42005. A name in code font that is neither in Mathlib or Tau Ceti, nor in that pull request, nor
-  declared in `Suggested.lean`, is a proposed name for a target of this roadmap. The dot form of
+  `Group.Presentation`, and the lemmas named in §§1.1–1.2, are the names of a Mathlib pull request
+  adding the file `Mathlib/Geometry/Group/DehnFunction.lean` (References). A name in code font
+  that is neither in Mathlib or Tau Ceti nor declared in `Suggested.lean` is a proposed name for a
+  target of this roadmap, and is marked as one in the section that introduces it. The dot form of
   this text (`P.area w`) is the intended one; `Suggested.lean` declares its names inside the
   roadmap namespace, where a name whose first explicit argument has a Mathlib or Tau Ceti type is
   applied as a function (`area P w`).
+- **Quasi-isometries.** Finitely generated groups are quasi-isometric in the sense of
+  CoarseGeometryOfGroupsDictionary §1.4: the word metrics of some, equivalently all, finite
+  generating families are quasi-isometric. A quasi-isometry is that of
+  CoarseGeometryOfGroupsDictionary §1.2, a coarse Lipschitz map with a coarse Lipschitz coarse
+  inverse. `Group.QuasiIsometric G H` is a proposed name for the relation.
 
 ## Layer 1: area and the Dehn function
 
@@ -89,7 +98,8 @@ For `P : Group.Presentation G α` define
   lies in `Group.conjugatesOfSet P.symmRel`, and `l.prod = w`;
 - `P.area w : ℕ∞`, the infimum of `l.length` over the decompositions `l` of `w`.
 
-Prove:
+Prove the following. Of the names given, `Suggested.lean` declares `area_ne_top_iff`,
+`area_mul_le` and `area_conj`; the others are proposed names.
 - `exists_isConjRelDecomp_iff_mem_ker`: `w` has a decomposition iff `w ∈ P.lift.ker`; hence
   `area_ne_top_iff` and `area_eq_top_iff`;
 - the infimum is attained (`exists_isConjRelDecomp_length_eq_area`);
@@ -127,6 +137,9 @@ Prove that `kerBall` is monotone, contains `1`, is closed under inverses, and sa
 - `dehn_le_iff`: `P.dehn n ≤ m` iff `P.area w ≤ m` for all `w ∈ P.kerBall n`;
 - `dehn_zero` and `dehn_mono`.
 
+`Suggested.lean` declares `dehn_le_iff` and `dehn_mono`; `kerBall_finite`, `natCast_dehn`,
+`area_le_dehn` and `dehn_zero` are proposed names.
+
 A function `g` with `P.area w ≤ g (FreeGroup.norm w)` for all `w ∈ P.lift.ker` is an
 *isoperimetric function* of `P`; by `dehn_le_iff` the Dehn function is the least monotone one.
 
@@ -155,6 +168,9 @@ with generators `PresentedGroup.of` and relators `rels`. Prove:
 - `FreeGroup.norm_map_le`: if `FreeGroup.norm (φ (FreeGroup.of a)) ≤ K` for all `a`, then
   `FreeGroup.norm (φ w) ≤ K * FreeGroup.norm w`.
 
+`Group.Presentation.ofPresentedGroup`, `area_mono_rel`, `area_map_le` and `FreeGroup.norm_map_le`
+are proposed names.
+
 *Needs:* §1.1; Mathlib `PresentedGroup`, `PresentedGroup.of`, `FreeGroup.lift`, `FreeGroup.norm`.
 
 **Checks.**
@@ -178,7 +194,8 @@ For `f g : ℕ → ℕ` define
 - `Group.DehnEquiv f g`: `DehnLE f g` and `DehnLE g f`.
 
 Prove:
-- `DehnLE` is reflexive; `f ≤ g` pointwise implies `DehnLE f g`;
+- `DehnLE f f` for monotone `f`; `f ≤ g` pointwise implies `DehnLE f g` when `f` or `g` is
+  monotone;
 - for monotone `g`, the set of constants `C` that work is upward closed;
 - transitivity (`DehnLE.trans`): `DehnLE f g` and `DehnLE g h` imply `DehnLE f h` when `h` is
   monotone;
@@ -195,6 +212,15 @@ Prove:
 
 - `n ↦ n` and `n ↦ 0` are equivalent; `n ↦ n ^ 2` and `n ↦ n` are not.
 - `n ↦ n ^ 2 + 5 * n` and `n ↦ 3 * n ^ 2` are equivalent.
+- Reflexivity needs monotonicity. Let `f n = n ^ 2` for odd `n` and `f n = 0` for even `n`. For
+  odd `n` the number `C * n + C` is even, so the inequality of `DehnLE f f` reads
+  `n ^ 2 ≤ C * n + C`, which fails for odd `n > C + 1`. So `DehnLE f f` is false.
+- Transitivity needs the last function to be monotone; a monotone middle function is not
+  enough. Let `g 0 = 0` and `g m = k * k !` for `k ! ≤ m < (k + 1) !`, let
+  `f n = g (n + 1) + n + 1`, and let `h m = g (m - 1) - m` with truncated subtraction. Then `f`
+  and `g` are monotone, and `DehnLE f g` and `DehnLE g h` hold with `C = 1`. For every `C` the
+  inequality of `DehnLE f h` fails at `n = C ! - 1`: there `h (C * n + C) = 0`, so the right
+  side is `C * C !`, while `f n = (C + 1) !` for `C ≥ 1` and `f 0 = 2` for `C = 0`.
 
 ### 2.2 Polynomials and exponentials
 
@@ -235,9 +261,9 @@ Deduce:
 - **Isomorphism.** Finite presentations of isomorphic groups have equivalent Dehn functions.
 
 Define `Group.IsDehnFunction G f`, for a group `G` and `f : ℕ → ℕ`: there are `n`, a presentation
-`P : Group.Presentation G (Fin n)` with `P.rel` finite, and `Group.DehnEquiv P.dehn f`. Prove that
-it then holds for every finite presentation of `G`, and that it depends on `f` only up to
-`DehnEquiv` among monotone functions.
+`P : Group.Presentation G (Fin n)` with `P.rel` finite, and `Group.DehnEquiv P.dehn f`. Prove,
+for monotone `f`, that it then holds for every finite presentation of `G`, and that it depends on
+`f` only up to `DehnEquiv` among monotone functions.
 
 *Proof sketch of the lemma.* Put `M₁ = max_{r ∈ P.rel} Q.area (ψ r)`,
 `M₂ = max_b Q.area ((of b)⁻¹ * ψ (φ (of b)))` and `K = max_b norm (φ (of b))`. For `w ∈ Q.kerBall n`
@@ -260,7 +286,7 @@ invariance of area under conjugation, `Q.area (w * (ψ (φ w))⁻¹) ≤ M₂ * 
 For a generating family `P : Group.Generators G α` with `α` finite prove that `G` is finitely
 presented iff there is `k` such that `P.lift.ker` is the normal closure of
 `{w ∈ P.lift.ker | FreeGroup.norm w ≤ k}`, and that the presentation with these relators,
-`Group.Generators.presentationOfNormLE P k`, is then finite.
+`Group.Generators.presentationOfNormLE P k` (a proposed name), is then finite.
 
 *Needs:* Mathlib `Group.Generators`, `Group.Presentation`, `Group.IsFinitelyPresented`,
 `FreeGroup.norm`; Tau Ceti `Group.IsFinitelyPresented.isFinitelyNormallyGenerated_ker`.
@@ -272,13 +298,14 @@ presented iff there is `k` such that `P.lift.ker` is the normal closure of
 
 ### 3.3 Quasi-isometry invariance
 
-Prove (`Group.IsFinitelyPresented.of_quasiIsometric`, `Group.IsDehnFunction.of_quasiIsometric`):
-if `Group.QuasiIsometric G H` and `G` is finitely presented, then `H` is finitely presented, and
-`Group.IsDehnFunction G f` implies `Group.IsDehnFunction H f` for monotone `f`
-(clayMargalit17, Theorem 8.7; alonso90).
+Prove (proposed names `Group.IsFinitelyPresented.of_quasiIsometric` and
+`Group.IsDehnFunction.of_quasiIsometric`): if `G` and `H` are finitely generated groups that are
+quasi-isometric in the sense of CoarseGeometryOfGroupsDictionary §1.4, and `G` is finitely
+presented, then `H` is finitely presented, and `Group.IsDehnFunction G f` implies
+`Group.IsDehnFunction H f` for monotone `f` (clayMargalit17, Theorem 8.7; alonso90).
 
 *Proof sketch.* Let `P`, `Q` be finite generating families of `G`, `H`, let `u : H → G` be a
-quasi-isometry of the word metrics with quasi-inverse `v`, and fix for each pair `g, g'` of `G` a
+quasi-isometry of the word metrics with coarse inverse `v`, and fix for each pair `g, g'` of `G` a
 `P`-geodesic word `γ(g, g')` for `g⁻¹ g'`, with `γ(g', g) = γ(g, g')⁻¹`. The *transfer* of a word
 `b₁ ⋯ bₙ` in the letters of `Q`, read from `h ∈ H`, is the product of the words
 `γ(u(h b₁ ⋯ bᵢ₋₁), u(h b₁ ⋯ bᵢ))`. It is unchanged by free reduction, so it is a function
@@ -292,7 +319,7 @@ at most `k'`, with `k'` depending only on `k` and the constants. Finally `w` dif
 conjugate of `T'_{u 1} (T_1 w)` by a product of `norm w` conjugates of elements of `Q.lift.ker` of
 bounded norm, as in §3.1, because `v (u h)` is at bounded distance from `h`.
 
-*Needs:* §§3.1–3.2; QuasiIsometries §§1.4, 3.3, 5.1.
+*Needs:* §§3.1–3.2; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 
 **Checks.**
 
@@ -303,7 +330,7 @@ bounded norm, as in §3.1, because `v (u h)` is at bounded distance from `h`.
 
 ### Dependencies
 
-Layers 1–2; QuasiIsometries §§1.4, 3.3, 5.1; Mathlib `Group.Generators`,
+Layers 1–2; CoarseGeometryOfGroupsDictionary §§1.2, 1.4; Mathlib `Group.Generators`,
 `Group.IsFinitelyPresented`; Tau Ceti `Group.IsFinitelyPresented.isFinitelyNormallyGenerated_ker`.
 
 ## Layer 4: lower bounds from cocycles
@@ -318,8 +345,8 @@ values of the coefficients of `c` (of `c.coeff`, a finitely supported function `
 Prove:
 - for `w, w' ∈ P.lift.ker`: `f (w * w') = f w + f w'` and `f w⁻¹ = -f w`;
 - for `w ∈ P.lift.ker` and every `u`: `f (u * w * u⁻¹) = ρ (P.lift u) (f w)`;
-- **chains** (`IsConjRelDecomp.exists_chain`): if `P.IsConjRelDecomp w l`, there is a finitely
-  supported `c : P.rel →₀ MonoidAlgebra ℤ G` with `∑ r, ‖c r‖₁ ≤ l.length` and
+- **chains** (proposed name `IsConjRelDecomp.exists_chain`): if `P.IsConjRelDecomp w l`, there
+  is a finitely supported `c : P.rel →₀ MonoidAlgebra ℤ G` with `∑ r, ‖c r‖₁ ≤ l.length` and
   `f w = ∑ r, c r • f r`. The family `c` is obtained from a choice, for each entry of `l`, of a
   relator `r`, a sign `ε` and a conjugating element `u`: the entry contributes `ε` times the group
   element `P.lift u` to `c r`. In particular `c` does not depend on `V`, `ρ` or `f`.
@@ -342,7 +369,8 @@ Prove (`le_area_of_injective`): suppose the map `(P.rel →₀ MonoidAlgebra ℤ
 `DistribMulAction G V`, the cocycle identity written out, and `MonoidAlgebra ℤ G` unfolded to
 `G →₀ ℤ`, so that `c r • f r` is the sum of the `c r g • g • f r` over `g`.
 
-Define the **Fox cocycle** `Group.Presentation.foxCocycle P x`, for `x : α`: the 1-cocycle with
+Define the **Fox cocycle** `Group.Presentation.foxCocycle P x` (a proposed name), for `x : α`:
+the 1-cocycle with
 values in `MonoidAlgebra ℤ G`, for left multiplication through `P.lift`, taking the value `1` at
 `FreeGroup.of x` and `0` at the other generators; it is Tau Ceti's `Representation.freeCocycle`
 for Mathlib's `Representation.leftRegular`. In Fox's notation it is the image of `∂w/∂x` in the
@@ -371,15 +399,16 @@ Layer 1; Mathlib `groupCohomology.cocycles₁`, `Representation`; Tau Ceti
 ### 5.1 Presentations without relators
 
 Prove that a presentation `P` with `P.rel = ∅` has `P.area w = ⊤` for `w ≠ 1` and `P.dehn = 0`
-(`dehn_eq_zero_of_rel_eq_empty`), and that `Group.IsDehnFunction (FreeGroup (Fin n)) 0` for every
-`n`.
+(`dehn_eq_zero_of_rel_eq_empty`), for every index type `α`, finite or not, and that
+`Group.IsDehnFunction (FreeGroup (Fin n)) 0` for every `n`.
 
 *Needs:* §§1.2, 3.1.
 
 **Checks.**
 
-- `Group.IsDehnFunction ℤ f` holds for multiplicative `ℤ` iff `f` has at most linear growth, for
-  monotone `f`.
+- `Group.IsDehnFunction ℤ f` holds for multiplicative `ℤ` iff `f` has at most linear growth. No
+  hypothesis on `f` is needed: by §2.1 the functions of at most linear growth are equivalent to
+  each other, and `DehnLE f g` with `g` of at most linear growth gives the same for `f`.
 
 ### 5.2 Finite groups
 
@@ -433,7 +462,7 @@ it is freely trivial. (clayMargalit17, Office Hour 8, §8.2 and Exercise 5.)
 
 Define `BaumslagSolitar m n`, for integers `m, n`, as the group presented by generators `a`, `s`,
 indexed by `Fin 2`, and the relator `s⁻¹ * a ^ m * s * a ^ (-n)`, with its presentation
-`BaumslagSolitar.presentation m n` (§1.3). Tau Ceti has the relator
+`BaumslagSolitar.presentation m n` (§1.3); both are proposed names. Tau Ceti has the relator
 `TauCeti.GraphOfGroups.baumslagSolitarRelator m n : FreeGroup Bool`, the word
 `t * a ^ n * t⁻¹ * a ^ (-m)` with `a = false` and `t = true`, and results on the group it
 presents. With `s` for `t`, the relator here is a conjugate of the inverse of that one, so the
@@ -442,7 +471,7 @@ index type that `Group.IsDehnFunction` asks for. For `(m, n) = (1, 2)` prove:
 - there is a homomorphism to `GL (Fin 2) ℚ` with `a ↦ !![1, 1; 0, 1]` and `s ↦ !![1/2, 0; 0, 1]`;
   hence `a` has infinite order and the elements `aⁱ * s⁻ʲ`, for `i : ℤ` and `j : ℕ`, are pairwise
   distinct;
-- for `wₖ = [s⁻ᵏ a sᵏ, a]`, of norm `4k + 4`: `2 ^ (k + 1) - 2 ≤ area wₖ`;
+- for `wₖ = [s⁻ᵏ a sᵏ, a]`, of norm `4k + 4` for `k ≥ 1`: `2 ^ (k + 1) - 2 ≤ area wₖ`;
 - `dehn n ≤ n ^ 2 * 2 ^ n`;
 - `Group.IsDehnFunction (BaumslagSolitar 1 2) (2 ^ ·)` (clayMargalit17, Theorem 8.8).
 
@@ -509,7 +538,7 @@ the identity, and for each find the least `N` for which some list of `N` conjuga
 has that product; the search ends because the word represents the identity. (3) to (2) is
 immediate. (2) to (1): a word `w` of length `n` represents the identity iff it is a product of at
 most `g n` conjugates `u * r * u⁻¹` with `norm u ≤ M * g n + n`, by §6.1, and these are finitely
-many products, listed by Tau Ceti's `wordsOverOfLengthLE`.
+many products, listed by Tau Ceti's `FreeGroup.wordsOverOfLengthLE`.
 
 *Needs:* §§1.2, 6.1; Mathlib `Computable`, `ComputablePred`, `Group.Generators.wordProd`; Tau
 Ceti `FreeGroup.primrec_reduce`, `FreeGroup.primrecPred_mk_eq_one`,
@@ -528,8 +557,9 @@ free-group words.
 
 ## Downstream consumers
 
-- **HyperbolicGroups**: the Dehn function and its invariance (Layers 1–3), for the theorem that a
-  hyperbolic group `G` has `Group.IsDehnFunction G 0`, and §6.2 for its word problem.
+- **HyperbolicGroups**: area and the Dehn function (§§1.1, 1.2), change of presentation and
+  presentations by short relators (§§3.1, 3.2), for the theorem that a hyperbolic group `G` has
+  `Group.IsDehnFunction G 0`, and §6.2 for its word problem.
 - **RightAngledArtinGroups** and **ThompsonGroupF**: `Group.IsDehnFunction` is the form in which
   a quadratic Dehn function would be stated; both leave it out of scope.
 
@@ -547,8 +577,10 @@ free-group words.
 - **Supplied by Tau Ceti.** Free cocycles with prescribed values on generators; primitive
   recursive operations on free-group words; that the kernel of a homomorphism from a finitely
   generated group onto a finitely presented group is finitely normally generated.
-- **Left to QuasiIsometries.** Word metrics, quasi-isometries and their transfer between
-  generating families.
+- **Left to CoarseGeometryOfGroupsDictionary.** Word metrics, quasi-isometries with their coarse
+  inverses, change of generators and quasi-isometry of finitely generated groups.
+- **Left to QuasiIsometries.** That a subgroup of finite index is quasi-isometric to the group,
+  used in a Check of §3.3.
 - **Left to HyperbolicGroups.** Dehn presentations, and the linear bound on the area in a
   hyperbolic group.
 - **Not in scope.** Van Kampen diagrams as planar complexes, and the Cayley 2-complex
@@ -597,10 +629,19 @@ free-group words.
 - `FreeGroup.primrec_reduce`, `FreeGroup.primrecPred_mk_eq_one`, `FreeGroup.wordsOverOfLengthLE`
   (`TauCeti/GroupTheory/FreeGroup/Computability.lean`).
 
+### From CoarseGeometryOfGroupsDictionary
+
+- §1.2: quasi-isometries, as coarse Lipschitz maps with a coarse Lipschitz coarse inverse.
+- §1.4: the word metric of a generating family; the change of generators, which bounds the word
+  length for one family by a multiple of that for a finite one; quasi-isometry of finitely
+  generated groups, which does not depend on the finite families.
+
+Both are consumed in §3.3.
+
 ### From other roadmaps
 
-- **QuasiIsometries**, §1.4 (quasi-inverses), §3.3 (change of generators), §5.1
-  (`Group.QuasiIsometric`): consumed in §3.3. §5.2 is cited in a Check of §3.3.
+- **QuasiIsometries**, §5.2: a subgroup of finite index is quasi-isometric to the group; cited in
+  a Check of §3.3.
 
 ## References
 
@@ -619,6 +660,7 @@ free-group words.
   Cambridge University Press (1993), 79–96.
 - **lyndonSchupp77.** R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Springer
   (1977), Chapter V, §1 (diagrams).
-- **Existing formalization.** Mathlib pull request
-  [#42005](https://github.com/leanprover-community/mathlib4/pull/42005) (H. L. Su, J. Springer):
-  `Mathlib/Geometry/Group/DehnFunction.lean`, the definitions and lemmas of §§1.1–1.2.
+- **Existing formalization.** H. L. Su and J. Springer,
+  `Mathlib/Geometry/Group/DehnFunction.lean`, in a Mathlib pull request
+  (<https://github.com/leanprover-community/mathlib4/pull/42005>): the definitions and lemmas of
+  §§1.1–1.2.

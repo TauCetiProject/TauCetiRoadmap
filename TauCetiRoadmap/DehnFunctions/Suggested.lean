@@ -9,9 +9,9 @@ import Mathlib
 It states the roadmap's main definitions and headline theorems against the pinned Mathlib, each
 theorem with `sorry`; the forms are suggestions.
 
-The definitions `symmRel`, `IsConjRelDecomp`, `area`, `kerBall` and `dehn` are those of Mathlib
-pull request #42005, where they live in the namespace `Group.Presentation`; here they take the
-presentation as an explicit argument.
+The definitions `symmRel`, `IsConjRelDecomp`, `area`, `kerBall` and `dehn` are those of the file
+`Mathlib/Geometry/Group/DehnFunction.lean` of a Mathlib pull request, where they live in the
+namespace `Group.Presentation`; here they take the presentation as an explicit argument.
 
 Stated here: area and the Dehn function (§§1.1–1.2); the comparison of functions (§2.1); the
 comparison lemma and independence of the presentation (§3.1); the cocycle lower bound (§4.2),
@@ -20,12 +20,16 @@ relators and finite groups (§§5.1–5.2); the Dehn functions of `ℤ²` and `B
 for any presentation with the given relator; bounded conjugating elements and the word problem
 (§§6.1–6.2).
 
-Not stated here: quasi-isometry invariance (§3.3), since `Group.QuasiIsometric` is
-QuasiIsometries §5.1 and neither Mathlib nor Tau Ceti has quasi-isometries at the pins. Transport
-of area (§1.3), polynomials and exponentials (§2.2), short relators (§3.2) and chains (§4.1) are
-lemmas for other sections; they lack no carrier and are left to the README, as are the
-constructions `ofPresentedGroup` (§1.3), `presentationOfNormLE` (§3.2), `foxCocycle` (§4.2) and
-`BaumslagSolitar` (§5.4).
+`area_ne_top_iff`, `area_mul_le`, `area_conj`, `dehn_le_iff`, `dehn_mono` and `DehnLE.trans` are
+sanity checks of the definitions of §§1.1, 1.2 and 2.1, and `dehn_eq_zero_of_rel_eq_empty` is the
+boundary case without relators; the headline theorems are the others.
+
+Not stated here: quasi-isometry invariance (§3.3), since quasi-isometry of finitely generated
+groups is CoarseGeometryOfGroupsDictionary §1.4 and neither Mathlib nor Tau Ceti has
+quasi-isometries at the pins. Transport of area (§1.3), polynomials and exponentials (§2.2),
+short relators (§3.2) and chains (§4.1) are lemmas for other sections; they lack no carrier and
+are left to the README, as are the constructions `ofPresentedGroup` (§1.3),
+`presentationOfNormLE` (§3.2), `foxCocycle` (§4.2) and `BaumslagSolitar` (§5.4).
 -/
 
 namespace TauCetiRoadmap.DehnFunctions
@@ -143,8 +147,8 @@ theorem le_area_of_injective {V : Type*} [AddCommGroup V] [DistribMulAction G V]
 
 /-! ## Layer 5: examples -/
 
-/-- A presentation without relators has Dehn function `0` (§5.1). -/
-theorem dehn_eq_zero_of_rel_eq_empty [DecidableEq α] [Finite α] (P : Group.Presentation G α)
+/-- A presentation without relators has Dehn function `0`, for every index type (§5.1). -/
+theorem dehn_eq_zero_of_rel_eq_empty [DecidableEq α] (P : Group.Presentation G α)
     (hP : P.rel = ∅) : dehn P = 0 := by
   sorry
 
