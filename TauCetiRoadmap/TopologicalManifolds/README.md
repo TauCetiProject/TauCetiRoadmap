@@ -1648,6 +1648,9 @@ Layer 9 uses Layers 1–8, SurgeryTheory §§2.5, 3.4, 4.1, 4.3, 5.1, 5.2, 6.1, 
   leaves to topological handlebody theory.
 - **GeometricTopologyPartII.** §7.5 is the classification of lens spaces up to homeomorphism in
   dimensions at least five that its Layer 10 leaves to the high-dimensional development.
+- **PositivityOfUniversalPairings.** §3.5's realization of the automorphisms of the form of
+  `#_r (S² × S²)` by diffeomorphisms, and bounding with a prescribed kernel, enter its proof of
+  Wall's h-cobordism theorem for simply connected 4-manifolds.
 - **Mathlib.** §7.4 proves the case `n ≥ 5` of the `proof_wanted`
   `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere`, and the case `n = 5` of
   `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere`.
