@@ -1633,7 +1633,8 @@ equality, the natural maps converge to a homothetic local isometry. Deduce:
 
 - **PositivityOfUniversalPairings**: Calegari–Freedman–Walker's Theorem 5.23 (the `c_h` lemma)
   uses §7.5 and §8.8 in their consequence `vol(AB) ≥ min(vol(AA), vol(BB))` with its equality case,
-  together with its own Lemma 5.4.
+  together with its own Lemma 5.4, and the topology of the gluing (§8.5) for the hypotheses on
+  the gluing surface and its cusps.
 
 ## Scope and ownership
 
