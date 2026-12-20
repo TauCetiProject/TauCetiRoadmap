@@ -1861,8 +1861,16 @@ Prove (Agol 2008 Corollary 2.3 and its proof, for the first three items):
   the RFRS group `W'_{DJ(Γ)}` (8.2, 8.1);
 - fundamental groups of closed surfaces are virtually RFRS. For the 5-cycle Γ, `X_Γ` of 2.2 is the
   closed orientable surface of genus 5 (2.2, Checks), so `W'_Γ ≅ π₁(X_Γ)` is the surface group
-  `S⁺(5, 0)` (FreeGroupsAndLimitGroups §6.1a, the face group of the square complex `X_Γ` being its
-  fundamental group), RFRS by 8.2. For `g ≥ 2`, the kernel of a homomorphism of `S⁺(g, 0)` onto
+  `S⁺(5, 0)`, RFRS by 8.2. Indeed, with its 40 squares as faces `X_Γ` is a closed polygonal surface
+  model, every edge lying in two squares and every vertex link being a 5-cycle. It is orientable
+  (FreeGroupsAndLimitGroups §6.0a): number the vertices of Γ `0, …, 4` around the cycle and orient
+  the square with free coordinates `i, i + 1` (mod 5) as the `(x_i, x_{i+1})`-plane when its three
+  fixed coordinates have even sum and oppositely otherwise; then every edge is traversed once in
+  each direction. As `χ(X_Γ) = 32 − 80 + 40 = −8 = 2 − 2 · 5`, its face group is `S⁺(5, 0)`
+  (FreeGroupsAndLimitGroups §§6.0b and 6.1a), and the face group is `π₁(X_Γ)`: `X_Γ` is a CW
+  complex (0.2), whose fundamental group is that of its 1-skeleton, free on the edges outside a
+  maximal tree, modulo the normal closure of the based boundary loops of its squares (Hatcher,
+  Propositions 1.26 and 1A.2). For `g ≥ 2`, the kernel of a homomorphism of `S⁺(g, 0)` onto
   `ZMod 4` and the kernel of one of `S⁺(5, 0)` onto `ZMod (g − 1)` are both `S⁺(4g − 3, 0)`, their
   Euler characteristics being `4(2 − 2g) = (g − 1)(−8)` (FreeGroupsAndLimitGroups §6.4); so
   `S⁺(g, 0)` has a finite-index subgroup that is a subgroup of `W'_Γ`, RFRS by 8.1. For `g ≥ 3`, the
@@ -1897,8 +1905,8 @@ Prove (Agol 2008 Corollary 2.3 and its proof, for the first three items):
   Checks): `G_r^{(1)} = ⟨a⟩`, the subgroups `Gᵢ = ⟨a^{2^{i−1}}, b^{2^i}⟩` for `i ≥ 1` are normal
   (`b²` is central) and isomorphic to `ℤ²`, and `G = G₀ ≥ G₁ ≥ ⋯` is an RFRS sequence.
 
-*Needs:* 8.1, 8.2, 4.3, 4.4, 2.2; 0.1; FreeGroupsAndLimitGroups §§6.0a, 6.1a and 6.4; Mathlib
-`Subgroup.fg_of_index_ne_zero`.
+*Needs:* 8.1, 8.2, 4.3, 4.4, 2.2; 0.1, 0.2; FreeGroupsAndLimitGroups §§6.0a, 6.0b, 6.1a and 6.4;
+Mathlib `Subgroup.fg_of_index_ne_zero`.
 
 ### Examples
 
@@ -1907,8 +1915,8 @@ bottle group, RFRS and not bi-orderable; the Heisenberg group as a non-example.
 
 ### Dependencies
 
-Layers 0, 2 and 4, FreeGroupsAndLimitGroups §§4.11, 6.0a, 6.1a and 6.4, and Tau Ceti's residual
-`p`-finiteness of free groups.
+Layers 0, 2 and 4, FreeGroupsAndLimitGroups §§4.11, 6.0a, 6.0b, 6.1a and 6.4, and Tau Ceti's
+residual `p`-finiteness of free groups.
 
 ## Downstream consumers
 
@@ -1962,7 +1970,8 @@ Stated elsewhere and used here, not restated:
 - Gromov hyperbolic spaces, hyperbolic groups and quasiconvex subgroups (§§3.1, 4.1, 4.2):
   CoarseGeometryOfGroupsDictionary;
 - Bass–Serre trees and the structure theorem (§§4.7, 4.8), the Kurosh subgroup theorem (§4.11),
-  and surface groups and their finite-index subgroups (§§6.0a, 6.1a, 6.4): FreeGroupsAndLimitGroups;
+  and surface groups and their finite-index subgroups (§§6.0a, 6.0b, 6.1a, 6.4):
+  FreeGroupsAndLimitGroups;
 - cohomological against geometric dimension (§5.2): FinitenessAndDualityOfGroups;
 - Coxeter groups and their faithful reflection representation over `ℤ`, Artin–Tits groups,
   residual `p`-finiteness of free groups, universal covers and aspherical spaces: Tau Ceti.
@@ -2061,8 +2070,8 @@ of 0.1 in full, and the definitions of 0.1 in `Suggested.lean` are written as it
 - §§4.7, 4.8 the Bass–Serre tree and the structure theorem, by which a group acting freely on a
   tree is free; used in 0.9.
 - §4.11 the Kurosh subgroup theorem; used in 8.1.
-- §§6.0a, 6.1a, 6.4 surface models, their presentations, and the finite-index subgroups of surface
-  groups with their Euler characteristics; used in 8.3.
+- §§6.0a, 6.0b, 6.1a, 6.4 surface models, their normal forms and presentations, and the
+  finite-index subgroups of surface groups with their Euler characteristics; used in 8.3.
 
 ### From TauCetiRoadmap.FinitenessAndDualityOfGroups
 
@@ -2098,7 +2107,7 @@ of 0.1 in full, and the definitions of 0.1 in `Suggested.lean` are written as it
   (Theorem B, Lemmas 4.23 and 4.25, Corollary 4.24; Theorem H = Theorem 2.28 and Definition 2.24,
   through AGM).
 - A. Hatcher, *Algebraic topology*, Cambridge University Press, 2002; the author's web edition
-  (Proposition 1.26).
+  (Propositions 1.26 and 1A.2).
 - M. A. Roller, *Poc sets, median algebras and group actions. An extended study of Dunwoody's
   construction and Sageev's theorem*, Habilitationsschrift, Regensburg, 1998; arXiv:1607.07747
   (Proposition 10.2, Theorems 10.3 and 11.9).
