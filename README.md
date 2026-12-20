@@ -669,6 +669,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Low-rank, randomized and tensor approximation](TauCetiRoadmap/LowRankRandomizedAndTensorApproximation/README.md)
 - [Lubin–tate formal modules and quasi-canonical lifts](TauCetiRoadmap/LubinTateFormalModulesAndQuasiCanonicalLifts/README.md)
 - [Lumpability and kemeny's constant](TauCetiRoadmap/LumpabilityAndKemenyConstant/README.md)
+- [Lusztig's perverse sheaves on quiver representation spaces and the geometric realization of KLR algebras](TauCetiRoadmap/GeometricKLRAlgebras/README.md)
 - [Lyapunov stability of ordinary differential equations](TauCetiRoadmap/LyapunovStabilityOfODEs/README.md)
 - [Lévy processes](TauCetiRoadmap/LevyProcesses/README.md)
 - [Maass forms — the hyperbolic Laplacian on `Γ₀(N)\ℍ`, Hecke–Maass newforms, and their invariants](TauCetiRoadmap/MaassForms/README.md)
@@ -1584,21 +1585,23 @@ To avoid two contributors (human or AI) building the same thing, register what y
 work on and claim it. This is powered by the
 [intentions bot](https://github.com/leanprover-community/intentions) and the project board.
 
-1. **Register an intention.** Open an issue with the **Intention** template: pick the roadmap
-   area and list the specific targets you mean to take (keep the scope as narrow as you can, so
-   the rest stays open for others). Filing it through the API works as well as the web form:
-   title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
-   repository permissions are needed.
-2. **Claim it.** Comment `claim` on the issue. The bot assigns it to you and moves it to
-   *Claimed* on the board. For a custom window, comment `claim 3 weeks` or `claim 2026-08-01`;
-   bare `claim` uses the project default.
-3. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
+1. **Register an intention, which claims it.** Open an issue with the **Intention** template:
+   pick the roadmap area and list the specific targets you mean to take (keep the scope as
+   narrow as you can, so the rest stays open for others). Opening the issue claims it: the bot
+   assigns it to you, moves it to *Claimed* on the board until the form's **Claim expiry** (a
+   date or a duration; 30 days if blank), and confirms with a comment. Wait for that
+   confirmation; if none appears, comment `claim`, or `claim <the same date or duration>` if you
+   chose a custom expiry. Filing it through the API works as well as the web
+   form: title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
+   repository permissions are needed; a `### Claim expiry` section in the body sets the expiry.
+2. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
    released automatically if they go stale, so nothing stays blocked forever. Comment `claim`
-   again to extend, or `disclaim` to release early. Opening a PR that says `Closes #<issue>`
-   advances the card and refreshes the claim; merging it completes the task.
+   again to extend (`claim 3 weeks`, `claim 2026-08-01`), or `disclaim` to release early.
+   Opening a PR that says `Closes #<issue>` advances the card and refreshes the claim; merging
+   it completes the task.
 
 Automated roadmap workers **respect these claims**: within an area they will not author a
-target that someone else has claimed. So before a substantial push, register and claim it. A
+target that someone else has claimed. So register an intention before a substantial push. A
 claim is cooperative, not a hard lock; it signals intent so others (people and workers) can
 steer around you.
 
@@ -1607,7 +1610,30 @@ Use the **Roadmap issue** template to report a problem with a roadmap's content,
 
 ## Building
 
+Mathlib's cache covers only Mathlib. The Tau Ceti modules that `Suggested.lean` files import come
+from Tau Ceti's own public cache, which Lake needs to be told about once per machine. Add this to
+`~/.lake/config.toml`:
+
+```toml
+[[cache.service]]
+name = "tauceti-public"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+```
+
+Then, in a checkout:
+
 ```bash
 lake exe cache get
-lake build
+lake cache get --package=TauCeti --service=tauceti-public --repo=TauCetiProject/TauCeti \
+  --mappings-only --max-revs=20
+lake build TauCetiRoadmap.BorelEquivalenceRelations.Suggested
 ```
+
+The second command fetches only Tau Ceti's cache index, about 1 MB; the build then downloads the
+outputs of just the Tau Ceti modules it imports. `--max-revs` lets the lookup fall back to the
+nearest earlier Tau Ceti commit with published outputs, since the pinned commit may have none.
+Rerun it whenever the Tau Ceti pin moves. A bare `lake build` builds every roadmap. Skipping the
+second command still gives a correct build, but one that compiles every imported Tau Ceti module
+from source, which can take hours. CI's `build` check fetches the cache the same way.
