@@ -1189,17 +1189,27 @@ Layer 1; GeometricTopology §§1.7.2, 8.4, 9.1.
 
 ## Downstream consumers
 
-- **PositivityOfUniversalPairings** (Calegari–Freedman–Walker §§3.4, 4 and 6): Remark 3.21 (§3.1);
-  the term `m` of `c_S` and `m' ≤ m` (§3.2); Definition 4.4 and Theorem 4.5 with Remarks 4.7 and
-  4.21 (§6.4) and the facts behind Conventions 4.14–4.16 (§4.3); the compatibility of relative
-  and closed decompositions used in §6.1.1 (§6.6).
+- **PositivityOfUniversalPairings** (Calegari–Freedman–Walker §§3.4, 4 and 6): pared manifolds
+  (§1.5), Remark 3.21 (§3.1), essential annuli and tori in Seifert fibred spaces and the facts
+  behind Conventions 4.14–4.16 (§§4.1, 4.3), the annulus theorem (§5.2), uniqueness of the
+  characteristic submanifold and the enclosing theorem in its embedded simultaneous form (§§6.2,
+  6.3), Definition 4.4 and Theorem 4.5 with Remarks 4.7 and 4.21 (§6.4), the comparison with the
+  JSJ tori (§6.5), the compatibility of relative and closed decompositions used in §6.1.1 (§6.6),
+  and Myers' theorem (§8.2).
 - **TopologicalQuantumFieldTheories** §11.4: the gluing lemma for tori (§3.1)
   and Myers' excellent knots (§8.2).
-- **TamenessAndTheCoveringTheorem**: the union lemma for acylindrical caps (§3.3).
-- **GeometrizationAndItsConsequences**: the gluing lemma for doubles (§3.1), Waldhausen's isotopy of
-  surfaces (§2.1), the torus theorem for Haken manifolds (§5.3), Scott's torus theorem (§5.4), the
-  enclosing theorem (§§6.3, 6.5), AFW Proposition 1.9's criterion for JSJ tori and the centralizer
-  theorem for Haken manifolds (§6.5).
+- **TamenessAndTheCoveringTheorem**: Waldhausen's isotopy of surfaces (§2.1), the `I`-bundle
+  theorem (§2.3), the union lemma for acylindrical caps (§3.3), and excellent manifolds and Myers'
+  theorem (§§8.1, 8.2) for the caps of its Kleinian embedding.
+- **SurfaceSubgroupsOfHyperbolicThreeManifolds**: boundary patterns (§1.4) and the enclosing
+  theorem (§6.3).
+- **VirtualFibering**: the `I`-bundle theorem (§2.3) and gluing along incompressible surfaces
+  (§3.1).
+- **GeometrizationAndItsConsequences**: pared manifolds (§1.5), the gluing lemma for doubles (§3.1),
+  Waldhausen's isotopy of surfaces and essential surfaces in `I`-bundles (§§2.1, 2.2), homotopy
+  equivalences and finiteness for the Borel conjecture (§§7.1, 7.2), the torus theorem for Haken
+  manifolds (§5.3), Scott's torus theorem (§5.4), the enclosing theorem (§§6.3, 6.5), AFW
+  Proposition 1.9's criterion for JSJ tori and the centralizer theorem for Haken manifolds (§6.5).
 - **HyperbolizationOfHakenManifolds**: pared manifolds and pared acylindricity (§§1.5, 6.4),
   Johannson's finiteness (§7.3).
 - **SeifertFiberedSpaces** names this roadmap as the owner of the `I`-bundle
