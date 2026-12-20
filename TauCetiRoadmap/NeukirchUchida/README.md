@@ -326,8 +326,8 @@ DecompositionGroupsOfNumberFields §0.6.
   `α^n` on `k⁺` does not preserve `ℚ_p⁺`, which every field automorphism does
   [Hoshi–Nishio 2022, Lemma 2.4, from the Jannsen–Wingberg presentation, NSW (7.5.14)]. For
   `k = ℚ_p` itself this Check makes no claim: the construction of an outer automorphism of `G_{ℚ_p}` in
-  NSW VII §5, p. 422, on which the closing remark of XII §2 rests, contains a mistake
-  [Ishii 2026].
+  NSW VII §5, pp. 422–423, on which the closing remark of XII §2 rests, contains a mistake
+  [Ishii 2026], as the official errata record [NSW errata].
 
 *Needs:* §§3.1, 3.2; DecompositionGroupsOfNumberFields §0.1; Mathlib `IsSepClosure`,
 `IsSepClosure.equiv`.
@@ -434,6 +434,9 @@ compactness and uniqueness step (`Compactness.lean`) corresponds to §§2.2 and 
   Math. 106 (1977) 589–598.
 - [Hoshi–Nishio 2022] Y. Hoshi, Y. Nishio, *On the outer automorphism groups of the absolute Galois
   groups of mixed-characteristic local fields*, Res. Number Theory 8 (2022), Paper 56.
+- [NSW errata] J. Neukirch, A. Schmidt, K. Wingberg, *Errata for Cohomology of Number Fields*
+  (maintained by A. Schmidt), https://www.mathi.uni-heidelberg.de/~schmidt/papers/errata-nsw2e.pdf,
+  entry "p. 422–423 (noticed by S. Ishii)".
 - [Ishii 2026] S. Ishii, *Note on the last portion of Chapter 7 of Neukirch–Schmidt–Wingberg*
   (2026), https://sishii1214.github.io/notes/NSW7-5.pdf.
 - [Ikeda 1977] M. Ikeda, *Completeness of the absolute Galois group of the rational number field*,
