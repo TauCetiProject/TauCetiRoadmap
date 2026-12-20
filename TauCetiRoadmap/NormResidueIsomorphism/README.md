@@ -830,10 +830,14 @@ splitting off one tensor factor, `Sⁱ(A) → S^{i−1}(A) ⊗ A`, followed by `
   the `φᵢ` extend to cohomology operations `H̃^{2p+1,q}(−, R) → H̃^{2p(i+1)+2,q(i+1)}(−, R)` on
   pointed motivic spaces, in the sense of MotivicSteenrodOperations §0.1, and the extensions
   satisfy the identity of the previous item with its two consequences. Route: the resolution
-  `L_*` of UnstableMotivicHomotopyTheory §0.2 takes values in simplicial objects whose terms are
-  coproducts of representables, that is, in smooth simplicial schemes, and `L_*X → X` is a global
-  weak equivalence, natural in `X`; so the smooth simplicial schemes, with the `𝔸¹`-weak
-  equivalences inverted, form a category equivalent to `H(k)`. The motive of
+  `L^res = (L_*)^rad` of UnstableMotivicHomotopyTheory §0.3 takes values in simplicial objects
+  whose terms are coproducts of representables taken in radditive presheaves, that is, in smooth
+  simplicial schemes. It is joined to `X`, naturally in `X`, by the global weak equivalence
+  `L_*X → X` of UnstableMotivicHomotopyTheory §0.2 and the radditive reflection `L_*X → L^res X`,
+  which is an isomorphism on connected schemes (UnstableMotivicHomotopyTheory §0.3, target 3), so
+  on stalks, and hence a Nisnevich-local weak equivalence (UnstableMotivicHomotopyTheory §1.1,
+  target 2); so the smooth simplicial schemes, with the `𝔸¹`-weak equivalences inverted, form a
+  category equivalent to `H(k)`. The motive of
   UnstableMotivicHomotopyTheory §5.1 inverts `𝔸¹`-weak equivalences and is `R_tr` of §0.4 on
   smooth simplicial schemes (its targets 1–3). So the `φᵢ`, being natural, define operations on
   the motivic cohomology of every motivic space, natural on `H(k)`, and the identity of the
@@ -842,7 +846,7 @@ splitting off one tensor factor, `Sⁱ(A) → S^{i−1}(A) ⊗ A`, followed by `
   restriction to the base point, since `φᵢ(0) = 0`.
 
 *Needs:* §§0.4, 4.2–4.4; MotivicSteenrodOperations §§0.1, 5.5; UnstableMotivicHomotopyTheory
-§§0.2, 5.1, 5.2.
+§§0.2, 0.3, 1.1, 5.1, 5.2.
 
 **Checks.**
 
@@ -1395,6 +1399,9 @@ The following belong elsewhere.
 
 - §0.2: the resolution `L_*`, a functor to simplicial objects whose terms are coproducts of
   representables, with `L_*X → X` a global weak equivalence natural in `X`.
+- §0.3: the radditive reflection, an isomorphism on connected schemes, and the resolution
+  `L^res = (L_*)^rad`, whose terms are coproducts of representables taken in radditive presheaves.
+- §1.1: Nisnevich-local weak equivalences, detected on stalks.
 - §5.1: the motive of a motivic space, which inverts `𝔸¹`-weak equivalences and is `R_tr` on
   simplicial objects of ind-smooth schemes. §5.2: reduced motivic cohomology of pointed motivic
   spaces.
