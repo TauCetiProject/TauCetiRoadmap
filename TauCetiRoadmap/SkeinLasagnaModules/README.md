@@ -880,14 +880,6 @@ disjoint unions of balls have contractible blob complexes over a field (their Co
   around a local sphere filling is a one-blob diagram (the sphere evaluates to `0`, so it is a local
   relation) whose boundary is the sphere filling; so `[sphere] = 0` in `H₀`, as in §4.3.
 
-### 8.4 Beyond this roadmap
-
-The action of singular chains on the diffeomorphism group on the blob complex
-(Morrison–Walker, Theorem 5.2.1), the `A∞` gluing formula (their Theorem 7.2.1), the product
-formula, the comparison with Morrison–Walker's general definition through gluing decompositions,
-the skein exact triangle on blob homology, and homotopy-coherent lasagna theories lie outside this
-roadmap.
-
 ## Scope and ownership
 
 **This roadmap owns** the skein lasagna theory of an arbitrary functorial link homology in
@@ -942,8 +934,11 @@ GlNLinkHomologyFunctoriality Layer 8. Computations needing Rozansky's categorifi
 Khovanov's center theorem: Manolescu–Neithalath, Theorem 1.3 (disk bundles `D(p)`, `p ≠ 0`, and
 `ℂP²`, at `N = 2`), the knot-trace computations of Ren–Willis, and Manolescu–Walker–Wedrich,
 Theorem 1.5(b)–(c) and Theorem 4.23 (the module of `S¹ × B³` with `2p` parallel circles at `N = 2`:
-four-dimensional for `p = 1`, infinite dimensional for `p ≥ 2`). The
-material of §8.4.
+four-dimensional for `p = 1`, infinite dimensional for `p ≥ 2`). Beyond
+Layer 8: the action of singular chains on the diffeomorphism group on the blob complex
+(Morrison–Walker, Theorem 5.2.1), the `A∞` gluing formula (their Theorem 7.2.1), the product
+formula, the comparison with Morrison–Walker's general definition through gluing decompositions,
+the skein exact triangle on blob homology, and homotopy-coherent lasagna theories.
 
 ## Exact supplier contracts
 
