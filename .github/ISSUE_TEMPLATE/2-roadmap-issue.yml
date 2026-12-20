@@ -288,6 +288,7 @@ body:
         - DifferentialGeometry
         - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
+        - DigitalFunctionsAndPrimes
         - DimensionOfBrownianPaths
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
@@ -308,6 +309,7 @@ body:
         - ECM
         - EffectiveBoundsPartII
         - EffectiveClassNumbers
+        - EffectiveCountsOfNumberFieldsAndClassGroupTorsion
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
@@ -900,6 +902,7 @@ body:
         - PotentialModularityAndCompatibleSystems
         - PowerSpectraAndWienerKhinchin
         - PresentationsOfMonoidalCategories
+        - PrimeDetectingSieves
         - PrimeProductIntervals
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
