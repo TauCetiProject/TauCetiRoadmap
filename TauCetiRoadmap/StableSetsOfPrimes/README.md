@@ -18,15 +18,14 @@ persisting field. It is sharply `p`-stable if it is `p`-stable for `𝓛/K` when
 for `𝓛(μ_p)/K` otherwise. Every set of density one is persistent; so is every set that contains
 the primes completely split in a finite Galois extension, whatever its density.
 
-The headline theorems are these. Let `T ⊇ S ⊇ R` be sets of primes with `R` finite, and let
-`K_S^R` be the maximal extension of `K` unramified outside `S` in which the primes of `R` split
-completely.
+The headline theorems are these. For sets of primes `S ⊇ R` with `R` finite, `K_S^R` is the
+maximal extension of `K` unramified outside `S` in which the primes of `R` split completely.
 
 - **Hasse principle** [Ivanov 2016, Thm. 4.1]: if `𝓛/K` is Galois, `A` is a finite `Gal(𝓛/K)`-module
   and `T` is `p`-stable for `𝓛/K` for the smallest prime `p` dividing `#A`, then over a
   `p`-stabilizing field `L` every class of `H¹(𝓛/L, A)` that vanishes at all primes of `T` comes
   from the subgroup `H¹_*` of the trivializing extension `L(A)/L` cut out by its cyclic subgroups.
-- **Grunwald–Wang** [Ivanov 2016, Thm. 5.3]: if `S ∖ T` is `p`-stable for `K_{S∪S_p}/K` with a
+- **Grunwald–Wang** [Ivanov 2016, Thm. 5.3]: for `T ⊆ S`, if `S ∖ T` is `p`-stable for `K_{S∪S_p}/K` with a
   stabilizing field inside `K_S`, then outside the special case `H¹(K_S/L, ℤ/pʳ)` maps onto the
   product of the local groups at finitely many primes of `S`.
 - **Realization of local extensions** [Ivanov 2016, Thm. 5.1(A)]: if `S` is sharply `p`-stable for
@@ -34,11 +33,12 @@ completely.
   of `K_𝔭`, and at a prime outside `S` it contains the maximal unramified pro-`p` extension. When
   `S` contains the primes completely split in a finite Galois extension, the decomposition groups
   of `G_{K,S}^R` at the primes of `S ∖ R` are therefore the full local Galois groups.
-- **Riemann's existence theorem** [Ivanov 2016, Thm. 5.1(B)]: the Galois group of the maximal
-  pro-`p` extension of `K_S^R` inside `K_T` is the free pro-`p` product of the local groups at the
+- **Riemann's existence theorem** [Ivanov 2016, Thm. 5.1(B)]: for `T ⊇ S`, if `S` is sharply
+  `p`-stable for `K_S^R/K`, the Galois group of the maximal pro-`p` extension of `K_S^R` inside
+  `K_T` is the free pro-`p` product of the local groups at the
   primes above `R` and the inertia groups at the primes above `T ∖ S`.
-- **Cohomological dimension** [Ivanov 2016, Thm. 5.1(C)]: `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2` when
-  `p` is odd or `K` is totally imaginary.
+- **Cohomological dimension** [Ivanov 2016, Thm. 5.1(C)]: if `S` is sharply `p`-stable for
+  `K_S^R/K` and `p` is odd or `K` is totally imaginary, then `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`.
 
 The roadmap builds on the Chebotarev density theorem implemented in Tau Ceti, which supplies the
 densities of Frobenius sets that every example rests on; on ArithmeticGaloisDuality, which
@@ -112,9 +112,11 @@ with constant coefficients outside `S_p`.
   [NSW, Def. 9.1.5]; the special case `(k, m, T)` holds when moreover every place of `T`
   decomposes in `k(μ_{2ʳ})/k` [NSW, Def. 9.1.7]. In [NSW] `T` is a set of places. For a set `T` of
   primes, `(k, m, T)` means `T` read as a set of finite primes; for `Ш(K_S/L; −)`, which is also
-  trivial at the archimedean places, the special case is `(L, m, S ∪ S_∞)`. A real place does not
-  decompose in `L(μ_{2ʳ})` for `r ≥ 2`, so `(L, m, S ∪ S_∞)` holds exactly when `(L, m, S)` holds
-  and `L` is totally imaginary.
+  trivial at the archimedean places, the special case is `(L, m, S ∪ S_∞)`. A place decomposes
+  when its decomposition group in `Gal(L(μ_{2ʳ})/L)` is a proper subgroup. A real place, with
+  decomposition group `{1, c}`, decomposes unless `Gal(L(μ_{2ʳ})/L) = {±1}`; so `(L, m, S ∪ S_∞)`
+  holds exactly when `(L, m, S)` holds and either `L` is totally imaginary or
+  `Gal(L(μ_{2ʳ})/L)` has order greater than `2`.
 - **Degrees and free products.** `p^∞ | [𝓛 : K]` is divisibility of the supernatural degree.
   "Free pro-`p`" for an infinitely generated group is replaced by `cd_p ≤ 1` wherever only that
   is used.
@@ -419,14 +421,24 @@ divisor of `#A`, and `L` a `p`-stabilizing field for `S` for `K_S/K` with
 `H¹_*(L(A')/L, A') = 0`. Then `Ш²(K_S/L; A) = 0`. In particular `Ш²(K_S/L; A) = 0` for every finite
 `L ⊆ K_S` containing a `p`-stabilizing field that trivializes `A'`; and for `n ∈ N(S)` with
 smallest prime divisor `p` and `L` `p`-stabilizing, `Ш²(K_S/L; ℤ/n)` is `0` outside the special case
-`(L, n, S ∪ S_∞)` and `ℤ/2` in it. By the Conventions this is the special case `(L, n, S)` with `L`
-totally imaginary, because Poitou–Tate duality pairs `Ш²(K_S/L; ℤ/n)` with `Ш¹(K_S/L; μ_n)`, which
-is trivial at the archimedean places as well. Poitou–Tate duality identifies `Ш²(K_S/L; A)` with the dual of
+`(L, n, S ∪ S_∞)` and `ℤ/2` in it. The archimedean places enter because Poitou–Tate duality pairs
+`Ш²(K_S/L; ℤ/n)` with `Ш¹(K_S/L; μ_n)`, which is trivial at the archimedean places as well; by the
+Conventions this is the special case `(L, n, S)` with `L` totally imaginary or
+`[L(μ_{2ʳ}) : L] > 2`. Poitou–Tate duality identifies `Ш²(K_S/L; A)` with the dual of
 `Ш¹(K_S/L; A')`, and §2.4 applies with `T = S`.
 
 For constant coefficients the hypothesis `#A ∈ N(S)` is removed in §4.3.
 
 *Needs:* §2.4; ArithmeticGaloisDuality §R02.4.3.
+
+**Checks.**
+
+- A totally real field can be in the special case: for `L = K = ℚ(√7)`, `n = 8` and `S` all primes
+  (density one, so `2`-stable with stabilizing field `K`), `Gal(L(μ₈)/L) = (ℤ/8)^×` has order `4`.
+  Odd primes have cyclic decomposition groups, the prime above `2` has `L_𝔭 = ℚ₂(√7) = ℚ₂(i)` and a
+  decomposition group of order `2`, and so do the real places. So `(L, 8, S ∪ S_∞)` holds and
+  `Ш²(K_S/L; ℤ/8) = ℤ/2`, dual to `Ш¹(K_S/L; μ₈) = ℤ/2`, which is generated by `16`: an eighth
+  power at every place (`(√2)⁸` at the real places), but not in `ℚ(√7)` (Wang's example).
 
 ### 2.6 Finiteness and uniform bounds
 
@@ -440,7 +452,7 @@ For constant coefficients the hypothesis `#A ∈ N(S)` is removed in §4.3.
   subextension `L` of `𝓛/K`.
 - [Ivanov 2016, Cor. 4.12] Let `T` have density `0` and `𝓛 ⊆ K_S`. (i) If `S` is stable for `𝓛/K`,
   `#Ш¹(K_{S∪T}/L, S ∖ T; ℤ/n)` is bounded independently of the finite subextension `L` of `𝓛/K`.
-  (ii) If the primes dividing `n` are units away from `S ∪ T` and `S` is stable for `𝓛(μ_n)/K`, the
+  (ii) If `n ∈ N(S ∪ T)` and `S` is stable for `𝓛(μ_n)/K`, the
   same holds for `Ш¹(K_{S∪T}/L, S ∖ T; μ_n)`.
 
 Whether (ii) holds when `S` is stable for `𝓛/K` but not for `𝓛(μ_p)/K` is open [Ivanov 2016, Rem.
@@ -504,7 +516,8 @@ restricted product is the product.
   [NSW, Thm. 9.2.7]. It is more general: for `N ⊇ M ⊇ K` Galois and totally ramified at a prime
   `𝔩 | ℓ`, `σ̃ ∈ Gal(N/K)` over `σ ∈ Gal(M/K)`, `S ≃~ P_{M/K}(σ)` with `𝔩 ∉ S`, and
   `T ≃~ P_{M/K}(σ) ∖ P_{N/K}(σ̃)`, the hypothesis holds for every `p ≠ ℓ` with `L₀ = K`, and `T`
-  is persistent when the conjugacy class of `σ̃` is not the whole preimage of that of `σ` (Ivanov
+  is persistent for `K_{S∪S_p}/K` with persisting field `K` when the conjugacy class of `σ̃` is not
+  the whole preimage of that of `σ` (Ivanov
   omits this proviso; otherwise `T ≃~ ∅`, which is never stable).
 - [Ivanov 2016, Cor. 5.5] Let `T ⊆ S` with `T` finite, `A` a finite abelian group, and suppose that
   for each prime `p | #A`, `S` is `p`-stable for `K_{S∪S_p}/K` with stabilizing field `K`. For each
@@ -575,7 +588,9 @@ abelian quotients of unbounded rank.
 - (A_p) If `S` is sharply `p`-stable for `K_S^R(p)/K`, then `K_S^R(p)_𝔭 = K_𝔭(p)` for `𝔭 ∈ S` and
   `K_𝔭^{nr}(p)` for `𝔭 ∉ S`.
 - (A) If `S` is sharply `p`-stable for `K_S^R/K`, then `K^R_{S,𝔭} ⊇ K_𝔭(p)` for `𝔭 ∈ S` and
-  `K^R_{S,𝔭} ⊇ K_𝔭^{nr}(p)` for `𝔭 ∉ S`.
+  `K^R_{S,𝔭} ⊇ K_𝔭^{nr}(p)` for `𝔭 ∉ S`: `D_Q ∩ Gal(Ω/K_S^R)` lies in every open normal subgroup of
+  `D_Q` of `p`-power index (`decompositionGroup_inf_fixingSubgroup_le_of_index_eq_pow`), resp. in
+  every such subgroup containing `I_Q` (`decompositionGroup_inf_fixingSubgroup_le_of_notMem`).
 
 Sharp `p`-stability gives `S` a positive lower density bound over `K(μ_p)` (§1.4), so `S ∩ cs(K(μ_p)/K)` is infinite and §3.6 gives
 `p^∞ | [K_S^R(p) : K]`. Since `G_{K_𝔭}(p)` is solvable and the hypothesis passes to finite
@@ -699,7 +714,8 @@ theorem (ArithmeticGaloisDuality §R02.4.4a) identifies `Ш²` of `K_{S∪V}/L` 
 Cor. 4.24] is a thesis:
 
 - for `𝔭 ∈ V`, the decomposition group of `Gal(K'_{S∪V}(p)/K_S)` at a prime above `𝔭` is the Galois
-  group `I'_𝔭(p)` of the maximal pro-`p` extension of `K_{S,𝔭}`, by Thm. 5.1(A) for `S ∪ V`;
+  group `I'_𝔭(p)` of the maximal pro-`p` extension of `K_{S,𝔭}`, by §4.1(B) with `T = S ∪ V` and
+  `R = ∅`: the factors `I'_𝔭(p)` of the free product inject, so they are the decomposition groups;
 - `cd_p I'_𝔭(p) ≤ 1`, because `K_{S,𝔭} ⊇ K_𝔭^{nr}(p)` by Thm. 5.1(A), so `p^∞` divides the local
   degree and the `p`-part of the Brauer group of every finite extension of `K_{S,𝔭}` vanishes.
 

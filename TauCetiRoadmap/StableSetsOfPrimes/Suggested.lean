@@ -20,8 +20,8 @@ the density of a Chebotarev set pulled back to a finite extension (0.4), the pre
 Layer 1 for an algebraic extension `𝓛/K` inside a fixed field `Ω` (stabilizing and persisting
 fields, stable, persistent and sharply `p`-stable sets), Proposition 2.8 and Corollary 3.4 of
 Ivanov (1.4, 1.5), Ivanov's Lemma 4.4 on cyclic `p`-subgroups of a finite Galois group (2.2), the
-field `K_S^R` (3.1), the full local Galois groups of `K_S^R` for `S` almost containing `cs(M/K)`
-(3.8), and `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`, Ivanov's Theorem 5.1(C) (4.2). `K_S^R` lives in
+field `K_S^R` (3.1), the realization of local extensions, Ivanov's Theorem 5.1(A) (3.7), the full
+local Galois groups of `K_S^R` for `S` almost containing `cs(M/K)` (3.8), and `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`, Ivanov's Theorem 5.1(C) (4.2). `K_S^R` lives in
 `AlgebraicClosure K`, where ArithmeticGaloisRepresentations §2.1's decomposition groups live.
 
 A finite subextension `L` of `𝓛/K` is an intermediate field of `Ω/K` with `L ≤ 𝓛` and
@@ -202,6 +202,38 @@ abbrev galoisGroupSplitAt (S R : Set (HeightOneSpectrum (𝓞 K))) :=
   maxUnramifiedOutsideSplitAt K Ω S R ≃ₐ[K] maxUnramifiedOutsideSplitAt K Ω S R
 
 variable {K}
+
+/-- **Ivanov 2016, Theorem 5.1(A), primes of `S ∖ R` (§3.7).** If `S` is sharply `p`-stable for
+`K_S^R/K`, the completion of `K_S^R` at a prime `𝔭 ∈ S ∖ R` contains `K_𝔭(p)`: the subgroup
+`D_Q ∩ Gal(K̄/K_S^R)` of `D_Q = G_{K_𝔭}` lies in every open normal subgroup of `p`-power index. -/
+theorem decompositionGroup_inf_fixingSubgroup_le_of_index_eq_pow (p : ℕ) [Fact p.Prime]
+    {S R : Set (HeightOneSpectrum (𝓞 K))} (hR : R.Finite) (hRS : R ⊆ S)
+    (hS : IsSharplyStable (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R) S p)
+    (Q : Ideal (integralClosure (𝓞 K) (AlgebraicClosure K))) [Q.IsMaximal]
+    {v : HeightOneSpectrum (𝓞 K)} (hv : v ∈ S \ R) (hQ : Q.under (𝓞 K) = v.asIdeal)
+    (N : Subgroup (GaloisRep.decompositionGroup K Q)) [N.Normal]
+    (hN : IsOpen (N : Set (GaloisRep.decompositionGroup K Q))) (hp : ∃ n : ℕ, N.index = p ^ n) :
+    (GaloisRep.decompositionGroup K Q ⊓
+      (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R).fixingSubgroup).subgroupOf
+        (GaloisRep.decompositionGroup K Q) ≤ N :=
+  sorry
+
+/-- **Ivanov 2016, Theorem 5.1(A), primes outside `S` (§3.7).** If `S` is sharply `p`-stable for
+`K_S^R/K`, the completion of `K_S^R` at a prime `𝔭 ∉ S` contains `K_𝔭^{nr}(p)`: the subgroup
+`D_Q ∩ Gal(K̄/K_S^R)` lies in every open normal subgroup of `D_Q` of `p`-power index that contains
+the inertia group. -/
+theorem decompositionGroup_inf_fixingSubgroup_le_of_notMem (p : ℕ) [Fact p.Prime]
+    {S R : Set (HeightOneSpectrum (𝓞 K))} (hR : R.Finite) (hRS : R ⊆ S)
+    (hS : IsSharplyStable (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R) S p)
+    (Q : Ideal (integralClosure (𝓞 K) (AlgebraicClosure K))) [Q.IsMaximal]
+    {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) (hQ : Q.under (𝓞 K) = v.asIdeal)
+    (N : Subgroup (GaloisRep.decompositionGroup K Q)) [N.Normal]
+    (hN : IsOpen (N : Set (GaloisRep.decompositionGroup K Q))) (hp : ∃ n : ℕ, N.index = p ^ n)
+    (hI : (GaloisRep.inertiaGroup K Q).subgroupOf (GaloisRep.decompositionGroup K Q) ≤ N) :
+    (GaloisRep.decompositionGroup K Q ⊓
+      (maxUnramifiedOutsideSplitAt K (AlgebraicClosure K) S R).fixingSubgroup).subgroupOf
+        (GaloisRep.decompositionGroup K Q) ≤ N :=
+  sorry
 
 /-- **Full local Galois groups (§3.8).** If `S` almost contains the primes completely split in a
 finite Galois `M/K` and `R ⊆ S` is finite, then at a prime `𝔭 ∈ S ∖ R` the decomposition group

@@ -3697,7 +3697,7 @@ since `cd_p G_x = 0` forces `G_x = 1`. For a general class `c` it gives only
 `sup_x scd_p G_x ≤ scd_p(∗_X 𝒢) ≤ max(2, sup_x scd_p G_x)`, so the equalities hold when the
 supremum is at least `1`, respectively `2`.
 
-*Needs:* §14.1; Layer 6; §§10.1, 10.3–10.4 and 11.1.
+*Needs:* §14.1; §§1.4, 10.1, 10.3–10.4 and 11.1.
 
 **Checks.**
 
