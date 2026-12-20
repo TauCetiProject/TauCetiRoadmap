@@ -30,15 +30,17 @@ sequence splits when the first k-invariant of M vanishes. For simply connected M
 `Wh₁⁺` and `Wh₂` on either side of `π₀ P(M)` vanish and Cerf's theorem is recovered.
 
 The roadmap builds on [CerfTheory](../CerfTheory/README.md), which supplies triad functions,
-generic one-parameter paths, gradient-like fields and handle moves, and on
+generic one-parameter paths, gradient-like fields and handle moves, on the
+WhiteheadTorsionAndSCobordism roadmap for the handle chain complex over `ℤ[π]`, the Whitney trick
+with fundamental group and handle trading, and on
 [AlgebraicKTheory](../AlgebraicKTheory/README.md) for the Steinberg group and `K₂`. It
 feeds the KirbyCalculus roadmap, which uses the semi-local lemmas of Layer 2 to simplify Cerf
 graphics, and it is the high-dimensional counterpart of the stable four-dimensional
 pseudo-isotopy theorem of [FourManifolds](../FourManifolds/README.md).
 
-Layer 0 states the handle chain complex over the group ring and the Whitney trick with fundamental
-group. Layer 1 defines pseudo-isotopies and proves Cerf's functional reduction. Layer 2 builds
-two-parameter Cerf theory: the codimension-two strata, generic two-parameter families with their
+Layer 1 defines pseudo-isotopies and proves Cerf's functional reduction. Layer 2 builds
+two-parameter Cerf theory on compact cornered triads with frozen vertical boundary, `M × [0, 1]`
+being the case used here: the codimension-two strata, generic two-parameter families with their
 gradient-like fields, and the semi-local lemmas. Layer 3 proves Cerf's pseudo-isotopy theorem.
 Layer 4 defines `Wh₂`, `Wh₁⁺` and the first k-invariant and proves the Hatcher–Wagoner–Igusa
 exact sequence for `π₀ P(M)`.
@@ -62,57 +64,24 @@ exact sequence for `π₀ P(M)`.
    exactly on `M × {0}` and `M × {1}` and no critical points near `M × {0, 1}`; `𝓔(M) ⊆ 𝓕(M)` is
    the subspace of functions without critical points. These are the cornered triad functions of
    CerfTheory §1.3 for the triad `(M × [0, 1]; M × {0}, M × {1})` with frozen vertical boundary.
-4. **Graphics.** The graphic of a path `(f_t)` in `𝓕(M)` is the set of `(t, c)` with c a critical
+   More generally, for a compact cornered triad `(W; V₀, V₁)` with frozen vertical boundary
+   `∂_vW ≅ ∂V₀ × [0, 1]` and collar c (CerfTheory §1.3; the vertical boundary is empty for a triad
+   without corners), `𝓕(W)` is its function space, the smooth `f : W → [0, 1]` with `f⁻¹(0) = V₀`,
+   `f⁻¹(1) = V₁`, equal to the reference function `pr₂` on the frozen collar and with no critical
+   points on `∂W`, and `𝓔(W) ⊆ 𝓕(W)` the functions without critical points. Thus
+   `𝓕(M) = 𝓕(M × [0, 1])`. Layer 2 is stated for `𝓕(W)`; Layers 1, 3 and 4 use the case
+   `W = M × [0, 1]`.
+4. **Graphics.** The graphic of a path `(f_t)` in `𝓕(W)` is the set of `(t, c)` with c a critical
    value of `f_t`, labelled by indices (Cerf, Introduction, §5, p. 11). Two-parameter families are
-   smooth maps `[0, 1]² → 𝓕(M)` in the sense of CerfTheory Conventions 5.
+   smooth maps `[0, 1]² → 𝓕(W)` in the sense of CerfTheory Conventions 5. Gradient-like fields
+   for functions in `𝓕(W)` are taken equal, on the frozen collar, to the gradient of `pr₂` for a
+   metric that is a product there (the prescribed field of CerfTheory §3.1 in the relative case);
+   the collar is then invariant under their flows, so the trajectories through critical points
+   avoid it.
 5. **Algebraic K-theory.** `St(A)` and `K₂(A)` are AlgebraicKTheory §§5.1–5.2's Steinberg group
    and its kernel to `E(A)`; `K₃` is GeneralAlgebraicKTheory's Quillen K-group in degree three.
    Steinberg generators are `x_ij(λ)` with the relations of Hatcher–Wagoner, Introduction, p. 9,
    which agree with AlgebraicKTheory §5.1's.
-
-## Layer 0: handles with fundamental group
-
-The two sections of this layer state the part of the handle theory of h-cobordisms with arbitrary
-fundamental group that Layers 2 and 4 use. They belong in WhiteheadTorsionAndSCobordism Layer 5,
-which develops that theory together with Whitehead torsion and the s-cobordism theorem.
-
-### 0.1 The handle chain complex over `ℤ[π]`
-
-Let `(W; V₀, V₁)` be a connected compact triad, or a cornered triad with frozen vertical boundary
-(CerfTheory §1.3), with fundamental group π and universal cover `W̃`, and let `(f, ξ)` be a Morse
-datum whose critical values increase with the index, given with a path from each critical point
-to a base point and an orientation of each descending disc. Define its handle chain complex: in
-degree λ the free left `ℤ[π]`-module `H_λ(W̃_λ, W̃_(λ−1))`, where `W_λ = f⁻¹[0, r_λ]` for a
-regular value `r_λ` above the critical points of index at most λ and below the others, with one
-basis element for each critical point of index λ; the coefficient of a critical point p of index
-λ in the differential of a critical point q of index `λ + 1` is the equivariant intersection
-number in `ℤ[π]`, in the level `f⁻¹(r_λ)`, of the attaching sphere of q with the belt sphere of p,
-computed with the lifts to `W̃` that the paths fix. Prove that this is a chain complex of based
-free modules whose homology is `H_*(W̃, Ṽ₀)` (Hatcher–Wagoner, Chapter II, §2, p. 98), and that a
-handle slide (CerfTheory §3.2a) of a critical point q over a critical point p of the same index
-and lower value, along an arc representing `g ∈ π`, changes the basis by `e_q ↦ e_q ± g e_p`
-and fixes the other basis elements (Chapter II, §1, Lemma 1.2, p. 80).
-
-*Needs:* CerfTheory §§1.3, 3.2 and 3.2a; AlgebraicTopology §§4.1–4.3 (lifted CW structures on
-covers and cellular chains).
-
-### 0.2 The Whitney trick with fundamental group
-
-Let V be a connected manifold of dimension `p + q`, and P, Q closed connected submanifolds of its
-interior, of dimensions p and q, meeting transversally, oriented and given with lifts to the
-universal cover of V, so that each intersection point has a sign and an element of `π₁ V`, and the
-equivariant intersection number of P and Q is the sum of these signed elements in `ℤ[π₁ V]`.
-Suppose `p + q ≥ 5`, `q ≥ 3`, and either `p ≥ 3` or `p = 2` and `π₁(V − Q) → π₁ V` is injective.
-Prove that two intersection points of opposite signs with the same element of `π₁ V` are removed
-by an isotopy of V supported in a compact subset of the interior near an embedded Whitney disc,
-and hence that when the equivariant intersection number is `±g` for some `g ∈ π₁ V`, P can be
-isotoped to meet Q transversally in exactly one point. This is Milnor's Whitney trick
-(*Lectures on the h-cobordism theorem*, Theorem 6.6) with the null-homotopy of the loop through
-the two points in place of simple connectivity; Hatcher–Wagoner (Chapter V, §1, Proposition 1.2,
-p. 175, and its case `k = 0`, p. 176) place the obstruction to cancelling two critical points of
-adjacent indices in `ℤ[π₁ V]` in this way.
-
-*Needs:* GeometricTopology §§1.5 and 3.3 (tubular neighbourhoods, isotopy extension).
 
 ## Layer 1: pseudo-isotopies and the functional reduction
 
@@ -184,31 +153,49 @@ for `t ≥ 1/2`, and the same for paths (Hatcher–Wagoner, Chapter I, §1, p. 1
 **Checks.**
 - For a trivial h-cobordism `M × [0, 1]` the space `𝓔` is nonempty; a triad is a product exactly
   when its space of functions without critical points is nonempty (Cerf, Introduction, §3,
-  p. 10), so the s-cobordism theorem is the statement that, for an h-cobordism of dimension at
-  least six, `𝓔 ≠ ∅` exactly when its torsion vanishes, the "zero-parameter" case of the question
-  asked here.
+  p. 10), so the s-cobordism theorem (WhiteheadTorsionAndSCobordism §5.4) is the statement that,
+  for an h-cobordism of dimension at least six, `𝓔 ≠ ∅` exactly when its torsion vanishes, the
+  "zero-parameter" case of the question asked here.
 
 ## Layer 2: two-parameter Cerf theory
 
+Throughout this layer `(W; V₀, V₁)` is a compact cornered triad of dimension `n + 1` with frozen
+vertical boundary, `𝓕(W)` its function space (Conventions 3 and 4); `W = M × [0, 1]`, with
+`𝓕(W) = 𝓕(M)`, is the case Layers 3 and 4 use, and KirbyCalculus applies §§2.2–2.4 to surgery
+traces, which are not products. Cerf states Chapters I–IV for compact triads without vertical
+boundary, and Hatcher–Wagoner state Chapter I and Chapter V for `𝓕(M)`. The statements below concern
+the family near its critical points, its critical values and the trajectories of gradient-like
+fields between critical points. For a compact family the critical points lie in a compact subset of
+the interior of W away from the frozen collar (CerfTheory §1.2, uniform interior), every
+perturbation in the proofs can be supported there, and the trajectories through critical points
+avoid the collar (Conventions 4), so the proofs of the sources apply to cornered triads unchanged,
+except where §2.1 says how the symmetry group is adapted. Two parts are stated for `𝓕(M)` only, as
+in the source and as Layers 3 and 4 use them: Hatcher–Wagoner's suspension (§2.3), which changes the
+manifold, and their deformations of Chapter V (§2.4), whose two-index reduction uses that
+`M × [0, 1]` is an h-cobordism.
+
 ### 2.1 The strata of codimension two
 
-Define the codimension of a critical point, of a critical value and of a function, and the
-strata `𝓕⁰, 𝓕¹, 𝓕²` (Cerf, Chapter I, §3.1, pp. 22–25; Hatcher–Wagoner,
-Chapter I, §2, p. 20). Prove the normal forms of critical points of codimension 0, 1, 2 (Morse,
-birth–death and swallowtail `−x₁² − ⋯ − x_i² + x_(i+1)² + ⋯ + x_n² ± x_(n+1)⁴`, in local
-coordinates of the `(n + 1)`-manifold `M × [0, 1]`; Hatcher–Wagoner, Chapter I, §2, p. 21, index
-the same way, while Cerf's n is the dimension of the triad) and the
-classification of `𝓕²` into six cases: a swallowtail point; two birth points at distinct levels; a
-birth point and a double critical value of two Morse points; a birth point and a Morse point at
-the same level; a triple critical value; two double critical values (Cerf, Chapter I, §3.1,
-p. 25). Prove that `𝓕⁰ ∪ 𝓕¹ ∪ 𝓕²` is open, that `𝓕²` is a submanifold of codimension two of it,
-that on each stratum of codimension at most two the stratum is locally the orbit of
-`Diff(M × [0, 1]) × Diff([0, 1])` with locally trivial orbit map (Chapter I, §3.1, property 3°,
-p. 24, and the Appendice, §1, Propositions 1 and 1′, to which Cerf refers there), and the local description of the strata of
-Morse functions by the symmetric stratification (Chapter I, §3.2, Lemme 1, p. 26).
+Define the codimension of a critical point, of a critical value and of a function, and the strata
+`𝓕⁰, 𝓕¹, 𝓕²` (Cerf, Chapter I, §3.1, pp. 22–25; Hatcher–Wagoner, Chapter I, §2, p. 20). Prove the
+normal forms of critical points of codimension 0, 1, 2 (Morse, birth–death and swallowtail
+`−x₁² − ⋯ − x_i² + x_(i+1)² + ⋯ + x_n² ± x_(n+1)⁴`, in local coordinates of the `(n + 1)`-manifold
+W; Hatcher–Wagoner, Chapter I, §2, p. 21, index the same way for `W = M × [0, 1]`, while Cerf's n is
+the dimension of the triad) and the classification of `𝓕²` into six cases: a swallowtail point; two
+birth points at distinct levels; a birth point and a double critical value of two Morse points; a
+birth point and a Morse point at the same level; a triple critical value; two double critical values
+(Cerf, Chapter I, §3.1, p. 25). Prove that `𝓕⁰ ∪ 𝓕¹ ∪ 𝓕²` is open, that `𝓕²` is a submanifold of
+codimension two of it, that on each stratum of codimension at most two the stratum is locally the
+orbit, with locally trivial orbit map, of the group of pairs `(g, φ)`, g a diffeomorphism of W
+preserving `V₀` and `V₁` and φ one of `[0, 1]`, with g equal to `id × φ` on the frozen collar,
+acting by `f ↦ φ ∘ f ∘ g⁻¹` (Cerf, for a triad without vertical boundary and the group
+`Diff(W) × Diff([0, 1])`: Chapter I, §3.1, property 3°, p. 24, and the Appendice, §1, Propositions 1
+and 1′, to which Cerf refers there; the condition on the collar is kept by building g from
+gradient-like fields of the form of Conventions 4), and the local description of the strata of Morse
+functions by the symmetric stratification (Chapter I, §3.2, Lemme 1, p. 26).
 
-*Needs:* CerfTheory §§2.1–2.3, 2.5 (with §2.2 the parametrized birth–death normal form and §2.5
-birth–death genericity, the relative jet transversality through order three); Mathlib
+*Needs:* CerfTheory §§1.2–1.3, 2.1–2.3, 2.5 (with §2.2 the parametrized birth–death normal form
+and §2.5 birth–death genericity, the relative jet transversality through order three); Mathlib
 `ContDiffAt.implicitFunction`.
 
 **Checks.**
@@ -220,69 +207,72 @@ birth–death genericity, the relative jet transversality through order three); 
 
 ### 2.2 Generic two-parameter families
 
-Prove that a two-parameter family whose restriction to the boundary of the parameter square is
-transverse to the strata of partial spatial jets through order four can be made transverse to them
-on the whole square by a perturbation fixed near that boundary. Route: as in the route of
-CerfTheory §2.5's birth–death genericity, which treats order three, cover the compact part of
-`[0, 1]² × M × [0, 1]` by finitely many jet charts with compact pieces and treat them in turn,
-each perturbation a polynomial in the chart coordinates multiplied by a bump function of the
-space variable and a cutoff of the parameters vanishing near the boundary of the square; here the
-polynomials have degree at most four, and in each chart the universal family over the finite-dimensional
-space of their coefficients is a submersion onto the partial spatial jets through order four, so
-by Sard's theorem (DifferentialGeometry §10.2) almost every small coefficient vector gives a
-family transverse to the strata on that chart's compact piece; transversality on the charts
-already treated persists under the later, smaller perturbations by openness. These conditions
+Prove that a two-parameter family in `𝓕(W)` whose restriction to the boundary of the parameter
+square is transverse to the strata of partial spatial jets through order four can be made transverse
+to them on the whole square by a perturbation fixed near that boundary and on the frozen collar.
+Route: as in the route of CerfTheory §2.5's birth–death genericity, which treats order three, cover
+the part of `[0, 1]² × W` off a smaller collar of `∂W`, which contains every critical point of the
+family (CerfTheory §1.2, uniform interior), by finitely many jet charts with compact pieces and
+treat them in turn, each perturbation a polynomial in the chart coordinates multiplied by a bump
+function of the space variable and a cutoff of the parameters vanishing near the boundary of the
+square; here the polynomials have degree at most four, and in each chart the universal family over
+the finite-dimensional space of their coefficients is a submersion onto the partial spatial jets
+through order four, so by Sard's theorem (DifferentialGeometry §10.2) almost every small coefficient
+vector gives a family transverse to the strata on that chart's compact piece; transversality on the
+charts already treated persists under the later, smaller perturbations by openness. These conditions
 concern one point at a time; the coincidences of critical values are made transverse in a second
-step, as in the generic approximation of CerfTheory §2.5: add `Σ_i a_i β_i(x)`, multiplied by
-the same cutoff of the parameters, with `β_i` bump functions equal to `1` near the branches of
-critical points over the finitely many pieces of the square and the constants `a_i` small and
-chosen by Sard's theorem applied to the map sending a parameter and the `a_i` to the differences
-of the critical values at those branches. Deduce that two-parameter families transverse to the
-strata of codimension at most two are dense among families with given generic boundary path, that
-their singular set in
-the parameter square is a union of fold curves (births and deaths) with isolated swallowtail
-(dovetail) points, curves of double values with isolated triple points and isolated
+step, as in the generic approximation of CerfTheory §2.5: add `Σ_i a_i β_i(x)`, multiplied by the
+same cutoff of the parameters, with `β_i` bump functions equal to `1` near the branches of critical
+points over the finitely many pieces of the square and the constants `a_i` small and chosen by
+Sard's theorem applied to the map sending a parameter and the `a_i` to the differences of the
+critical values at those branches. Deduce that two-parameter families transverse to the strata of
+codimension at most two are dense among families with given generic boundary path, that their
+singular set in the parameter square is a union of fold curves (births and deaths) with isolated
+swallowtail (dovetail) points, curves of double values with isolated triple points and isolated
 intersections, and that every generic path in the square crosses these transversally
-(Hatcher–Wagoner, Chapter I, §2: local triviality of the stratification through codimension
-three, p. 22, approximation of k-parameter families by generic ones for `k ≤ 2`, pp. 27–28, and
-the description of generic k-parameter families, pp. 20–31).
+(Hatcher–Wagoner, Chapter I, §2: local triviality of the stratification through codimension three,
+p. 22, approximation of k-parameter families by generic ones for `k ≤ 2`, pp. 27–28, and the
+description of generic k-parameter families, pp. 20–31, for `𝓕(M)`; on a cornered triad by the same
+proofs, as explained at the head of this layer).
 
-*Needs:* §2.1; CerfTheory §§2.4–2.5 (with §2.5 birth–death genericity, the relative jet
+*Needs:* §2.1; CerfTheory §§1.2, 2.4–2.5 (with §2.5 birth–death genericity, the relative jet
 transversality through order three); DifferentialGeometry §10.2 (Sard).
 
 ### 2.3 Gradient-like fields in families
 
-For generic two-parameter families, construct families of gradient-like vector fields and prove
-Hatcher–Wagoner's results of Chapter I: the existence of nice families of gradient-like fields
-for generic k-parameter families with `k ≤ 2` (§3, Theorem 3.1, p. 42), the partial general
-position used in the later sections, in which, for the pairs of components of strata of the
-singular set named where it is applied, the family is deformed until the stable set of one is
-transverse to the unstable set of the other (§4, pp. 51–53, by isotopies of intermediate level
-surfaces as in the example there), the codimension-two handle-slide events, suspension (§5,
-p. 54), independence of birth and death points (§6, p. 62), the lemma of independent trajectories
-(§7, Lemma 7.1, p. 65), and one- and two-parameter ordering (§8, Proposition 8.1, p. 68, and
-Proposition 8.2, p. 70): a generic path can be deformed so that critical points of higher index
-lie above those of lower index, and similarly for two-parameter families under the index bounds
-stated there. Hatcher–Wagoner's Probable Theorem 4.1 of Chapter I, general position for all pairs
-of components at once, is not used.
+For generic two-parameter families in `𝓕(W)`, construct families of gradient-like vector fields of
+the form of Conventions 4 and prove Hatcher–Wagoner's results of Chapter I, which they state for
+`𝓕(M)` and which hold on cornered triads by the same proofs: the existence of nice families of
+gradient-like fields for generic k-parameter families with `k ≤ 2` (§3, Theorem 3.1, p. 42), the
+partial general position used in the later sections, in which, for the pairs of components of
+strata of the singular set named where it is applied, the family is deformed until the stable set
+of one is transverse to the unstable set of the other (§4, pp. 51–53, by isotopies of intermediate
+level surfaces as in the example there), the codimension-two handle-slide events, suspension for
+`𝓕(M)` only (§5, p. 54), independence of birth and death points (§6, p. 62), the lemma of
+independent trajectories (§7, Lemma 7.1, p. 65), and one- and two-parameter ordering (§8,
+Proposition 8.1, p. 68, and Proposition 8.2, p. 70): a generic path can be deformed so that
+critical points of higher index lie above those of lower index, and similarly for two-parameter
+families under the index bounds stated there. Hatcher–Wagoner's Probable Theorem 4.1 of Chapter I,
+general position for all pairs of components at once, is not used.
 
-*Needs:* §§2.1–2.2; CerfTheory §§3.1–3.4.
+*Needs:* §§2.1–2.2; CerfTheory §§1.2–1.3, 3.1–3.4.
 
 ### 2.4 The semi-local lemmas
 
-Prove Cerf's semi-local lemmas, each a statement that a graphic of one form can be deformed, rel
-its ends, into a graphic of another, under stated index and dimension hypotheses: the crossing
-lemmas (Chapter II, 4.1, Propositions 3 and 4), uniqueness of births (Chapter III, 1.3,
-Corollaire 2) and of deaths with Smale's criterion (Chapter III, 2.4, Proposition 4), the
-independent singularities lemma (Chapter IV, §1), the triangle lemma at a triple point
-(Chapter IV, 2.2, Proposition 2), the beak lemmas at a birth on a critical level (Chapter IV, 3.3,
-Proposition 4), and the swallowtail lemma (Chapter IV, 4.3, Proposition 5), as tabulated in
-Cerf's Introduction, §5, pp. 11–12. Prove Hatcher–Wagoner's deformations of the graphic
-(Chapter V): cancelling critical points (§1, p. 172), introducing critical
-points (§2, p. 180), the two-index reduction (§3, p. 184), the butterfly and the
-elliptic umbilic (§4, p. 199) and the elimination of dovetails (§5, p. 206).
+Prove Cerf's semi-local lemmas for paths in `𝓕(W)`, each a statement that a graphic of one form can
+be deformed, rel its ends, into a graphic of another, under stated index and dimension hypotheses
+(Cerf proves them for triads without vertical boundary; they hold on cornered triads by the same
+proofs, as explained at the head of this layer): the crossing lemmas (Chapter II, 4.1, Propositions
+3 and 4), uniqueness of births (Chapter III, 1.3, Corollaire 2) and of deaths with Smale's criterion
+(Chapter III, 2.4, Proposition 4), the independent singularities lemma (Chapter IV, §1), the
+triangle lemma at a triple point (Chapter IV, 2.2, Proposition 2), the beak lemmas at a birth on a
+critical level (Chapter IV, 3.3, Proposition 4), and the swallowtail lemma (Chapter IV, 4.3,
+Proposition 5), as tabulated in Cerf's Introduction, §5, pp. 11–12. For paths in `𝓕(M)`, prove
+Hatcher–Wagoner's deformations of the graphic (Chapter V): cancelling critical points (§1, p. 172),
+introducing critical points (§2, p. 180), the two-index reduction (§3, p. 184), the butterfly and
+the elliptic umbilic (§4, p. 199) and the elimination of dovetails (§5, p. 206).
 
-*Needs:* §§0.1–0.2, 2.1–2.3; CerfTheory §§3.2a, 3.4.
+*Needs:* §§2.1–2.3; CerfTheory §§1.3, 3.2a, 3.4; WhiteheadTorsionAndSCobordism §§5.1–5.3.
 
 **Checks.**
 - The swallowtail lemma deforms, rel its ends, a graphic in which a birth and a death of
@@ -379,7 +369,7 @@ multi-level words, §2, p. 98), the presentations of `Wh₂` and the constructio
 their invariance (Chapter IV, §§2–3, pp. 131–171). Prove that Σ is a surjective homomorphism for
 `dim M ≥ 5` (main theorem, p. 11).
 
-*Needs:* §§0.1–0.2, 1.2, 2.3–2.4, 4.1; CerfTheory §3.2a.
+*Needs:* §§1.2, 2.3–2.4, 4.1; WhiteheadTorsionAndSCobordism §§5.1–5.3; CerfTheory §3.2a.
 
 ### 4.3 The second obstruction and the exact sequence
 
@@ -448,28 +438,27 @@ degrees have zero coefficients. These sections are the σ of §4.3.
 
 ## Scope and ownership
 
-This roadmap owns the handle chain complex over `ℤ[π]` and the Whitney trick with fundamental
-group in the form Layers 2 and 4 use (Layer 0), the pseudo-isotopy groups and their comparison
-with Hatcher–Wagoner's, the codimension-three concordance theorem with
-Hatcher–Wagoner's Lemma 1.1, and Cerf's functional reduction (Layer 1),
-two-parameter Cerf theory on triads with frozen vertical boundary: the codimension-two strata,
-generic two-parameter families, gradient-like fields in families with Hatcher–Wagoner's
-independence and ordering results, and the semi-local lemmas of Cerf and Hatcher–Wagoner
-(Layer 2), Cerf's pseudo-isotopy theorem with its corollaries for discs and spheres (Layer 3), and
-the groups `Wh₂`, `Wh₁⁺`, the obstructions Σ and Θ, the realisation map ρ, the first k-invariant
-and the Hatcher–Wagoner–Igusa exact sequence for `π₀ P(M)` (Layer 4).
+This roadmap owns the pseudo-isotopy groups and their comparison with Hatcher–Wagoner's, the
+codimension-three concordance theorem with Hatcher–Wagoner's Lemma 1.1, and Cerf's functional
+reduction (Layer 1), two-parameter Cerf theory on compact cornered triads with frozen vertical
+boundary: the codimension-two strata, generic two-parameter families, gradient-like fields in
+families with Hatcher–Wagoner's independence and ordering results, and the semi-local lemmas of Cerf
+and Hatcher–Wagoner (Layer 2), Cerf's pseudo-isotopy theorem with its corollaries for discs and
+spheres (Layer 3), and the groups `Wh₂`, `Wh₁⁺`, the obstructions Σ and Θ, the realisation map ρ,
+the first k-invariant and the Hatcher–Wagoner–Igusa exact sequence for `π₀ P(M)` (Layer 4).
 
 It does not own: one-parameter Cerf theory, the parametrized birth–death normal form, relative
 jet transversality through order three, generic paths, gradient-like fields and the
 handle-move theorem (CerfTheory); the Whitehead group, Whitehead torsion, the s-cobordism
-theorem and the full handle theory of h-cobordisms with fundamental group, of which Layer 0 states
-a part (WhiteheadTorsionAndSCobordism); the Steinberg group and `K₂`
+theorem and the handle theory of h-cobordisms with fundamental group, namely the handle chain
+complex over `ℤ[π]`, the Whitney trick with fundamental group and handle trading
+(WhiteheadTorsionAndSCobordism); the Steinberg group and `K₂`
 (AlgebraicKTheory), the computation `K₂(ℤ) = ℤ/2` (K2SymbolsBrauer) and Quillen's higher
 K-groups (GeneralAlgebraicKTheory); the stable
 four-dimensional pseudo-isotopy theorem and nested-eye families in dimension four
 (FourManifolds); the higher homotopy groups of `P(M)`, the stability theorem and Waldhausen's
-A-theory, which are outside this roadmap. KirbyCalculus consumes §§2.1–2.4 for its
-three-dimensional graphics.
+A-theory, which are outside this roadmap. KirbyCalculus consumes §§2.2–2.4 on the cornered
+triads of surgery traces.
 
 ## Exact supplier contracts
 
@@ -493,6 +482,11 @@ relative jet transversality through order three and birth–death genericity of 
 without critical points), §§3.1–3.4 (gradient-like fields, Morse–Smale data, handle moves and their
 effect along generic paths).
 
+### From TauCetiRoadmap.WhiteheadTorsionAndSCobordism
+
+§§5.1–5.3 (the handle chain complex over `ℤ[π]`, the Whitney trick with fundamental group, handle
+trading, on triads and cornered triads), §5.4 (the s-cobordism theorem, in a Check of §1.2).
+
 ### From TauCetiRoadmap.AlgebraicKTheory
 
 §§1.1–1.3 (elementary matrices), §§5.1–5.2 (Steinberg groups, `K₂`).
@@ -508,14 +502,13 @@ Layer 3 (Quillen K-theory of rings, for `K₃(ℤ[π])`).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-§§4.1–4.3 (cellular chains, lifted CW structures on covers), §5.5 (mapping-path fibrations and
-fibre transport), §8.9 (obstructions to sections with local coefficients), §8.20 (Postnikov
-sections of Kan complexes).
+§5.5 (mapping-path fibrations and fibre transport), §8.9 (obstructions to sections with local
+coefficients), §8.20 (Postnikov sections of Kan complexes).
 
 ### From TauCetiRoadmap.GeometricTopology
 
-§1.1 (collars), §1.5 (tubular neighbourhoods), §§3.1–3.3 (the diffeomorphism group, smooth
-families, isotopy extension and the disc theorem).
+§1.1 (collars), §§3.1–3.3 (the diffeomorphism group, smooth families, isotopy extension and the disc
+theorem).
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -536,8 +529,8 @@ Layer 3 (flows of vector fields), §10.2 (Sard's theorem).
   own pagination: Introduction, pp. 9–12 (definitions, the groups `Wh₂` and `Wh₁⁺`, the main
   theorem with the note added in proof); Chapter I, §§1–8, pp. 16–78, with Lemma 1.1, p. 18,
   proved on p. 19, the Remark on p. 19 and the normal forms of §2, p. 21; Chapters II–VIII,
-  pp. 79–235, with Chapter II, §1, Lemma 1.2, p. 80, and §2, p. 98, Chapter V, §1,
-  Proposition 1.2, pp. 175–176, and Chapter VII, Proposition 5, p. 227; Part II (Hatcher), §§2, 4,
+  pp. 79–235, with Chapter II, §1, Theorem 1.1, p. 80, and §2, p. 98, and Chapter VII,
+  Proposition 5, p. 227; Part II (Hatcher), §§2, 4,
   5, pp. 244–275.
 - O. Singh, [*Pseudo-isotopies and diffeomorphisms of 4-manifolds*](https://arxiv.org/abs/2111.15658v3),
   arXiv:2111.15658v3, §1 (Introduction, p. 3): the statement of Igusa's exact sequence, the
@@ -557,5 +550,3 @@ Layer 3 (flows of vector fields), §10.2 (Sard's theorem).
 - S. Muñoz-Echániz, [*A Weiss–Williams theorem for spaces of embeddings and the homotopy type of
   spaces of long knots*](https://arxiv.org/abs/2311.05541v3), arXiv:2311.05541v3, Theorem 3.1,
   p. 12: Hudson's theorem for a compact submanifold meeting the boundary transversally.
-- J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press (1965): Theorem 6.6,
-  the Whitney trick.
