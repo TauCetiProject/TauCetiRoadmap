@@ -78,29 +78,40 @@ requires the other's headline theorem as a definition.
 
 **Dependencies:** Mathlib order, set, and countability APIs.
 
+### 0.1 Compatibility, density, predensity, and dense-open sets
 1. Develop compatibility and incompatibility, density, local density, predensity, and dense-open
    sets. Supply symmetry, strengthening, localization, finite intersection of dense-open sets, and
    downward-closure lemmas at the appropriate level of generality. In particular, prove that a
    filter meets a set exactly when it meets its downward closure, and that meeting a lower set can
    be localized below any condition in the filter.
+
+### 0.2 Genericity and the Rasiowa–Sikorski theorem
 2. Define family-relative genericity. Prove monotonicity in the family of tests, transport under
    equivalent presentations of tests, and the countable Rasiowa–Sikorski theorem through an
    arbitrary condition. Reuse the cofinal-ideal construction in the opposite order. Support both
    countable indexed families and countable sets of tests.
+
+### 0.3 Antichains and maximal-antichain genericity
 3. Develop incompatibility antichains, maximal antichains, and the correspondence between maximal
    antichains and predense antichains. Construct maximal antichain refinements of dense sets. Prove
    the precise equivalence of dense-test and maximal-antichain genericity when the test collections
    contain the required refinements and downward closures.
+
+### 0.4 Dense embeddings and the transport of filters
 4. Develop dense order embeddings and their composition. Forward filter transport is the upward
    closure of the image. Reverse transport is available under the local range condition
    `∀ q ∈ H, ∃ p, e p ∈ H ∧ e p ≤ q`.
    Prove that the relevant genericity hypotheses imply this condition, and prove inverse transport
    and transport of genericity. Meeting the range once is insufficient.
+
+### 0.5 The separative quotient
 5. Define the separative preorder by `p ≤* q` when every strengthening of `p` is compatible with
    `q`. Construct its antisymmetric quotient. Prove preservation and reflection of compatibility,
    its universal characterization by compatibility tests, and the generic-filter correspondence with
    the original presentation. Account explicitly for the extra dense tests needed to make that
    correspondence invertible.
+
+### 0.6 Restriction, weakest conditions, and atomlessness
 6. Develop restriction below a condition, addition of a weakest condition, and order-isomorphism
    transport. Define atomlessness by incompatible extensions below every condition, and prove its
    invariance under the appropriate separative and dense-equivalence constructions.
@@ -114,18 +125,25 @@ have empty preimage on an arbitrary filter.
 
 **Dependencies:** Layer 0; Mathlib finite sets, finite maps, and partial functions.
 
+### 1.1 Finite partial functions
 1. Develop finite partial functions `Fn(I, A)` and the dependent-value variant, ordered by reverse
    extension. Choose a representation compatible with Mathlib's finite-map API; expose restriction,
    extension by a fresh coordinate, compatible union, reindexing, and finite-support lemmas.
    Compatibility is agreement on the common domain.
+
+### 1.2 The union of a filter of finite partial functions
 2. Construct the union of a filter and prove that it is a partial function. Establish the
    correspondence between filters of finite restrictions and partial functions, with the relevant
    upward and finite-directed closure theorems. State exactly which finite restrictions belong to
    the reconstructed filter.
+
+### 1.3 Totality and surjectivity of generic unions
 3. For inhabited coordinate values, prove that the requirement to define a given coordinate is
    dense. A filter meets every coordinate requirement if and only if its union is total. For
    `Fn(ℕ, A)` with nonempty `A`, the requirement that a specified value occur in the range is dense;
    meeting all these requirements makes the union surjective.
+
+### 1.4 Total functions avoiding a countable family
 4. For binary values, define the requirement to disagree with a specified total function at some
    coordinate. On an infinite coordinate set it is dense. Obtain a total function avoiding a
    prescribed countable family by Rasiowa–Sikorski. For uncountable `I` the coordinate-totality
@@ -133,6 +151,8 @@ have empty preimage on an arbitrary filter.
    disagreement tests, take the partial union, and fill the undefined coordinates with `0`; each
    witnessed disagreement survives, so the result is a total function on `I` avoiding the family.
    Keep this theorem independent of set-model semantics.
+
+### 1.5 Finite binary sequences and coordinate projections
 5. Relate finite binary partial functions on `ℕ` to finite binary sequences through dense
    embeddings. Prove the corresponding generic unions agree. Develop reindexing and coordinate
    projections for `Fn(I, 2)`; use these in the Cohen applications and product comparison.
@@ -146,23 +166,32 @@ the stated family as its scope; it does not by itself prove a model-theoretic ne
 **Dependencies:** Layer 0; Mathlib lower sets, Heyting regular elements, and complete lattices. No
 material-model or forcing-theorem dependency.
 
+### 2.1 The complete Boolean algebra of regular elements of a frame
 1. Extend the regular-element construction for a frame to its complete Boolean algebra. Infima are
    inherited from the frame; suprema are the double-negation regularizations of frame suprema. Reuse
    `Heyting.Regular`, its regularization map, and its Galois insertion. Prove agreement with the
    existing finite Boolean operations. Use `CompleteBooleanAlgebra`, without an atomicity
    assumption.
+
+### 2.2 The regular completion of a preorder
 2. Define the completion of a preorder using regular lower sets:
    `RO(P) = Heyting.Regular (LowerSet P)`.
    Define `i(p)` as the double-negation regularization of the principal lower set of `p`. Prove
    nonzeroness, monotonicity, and
    `Compatible p q ↔ i(p) ⊓ i(q) ≠ ⊥`.
+
+### 2.3 The separative order in the completion
 3. Prove `p ≤* q ↔ i(p) ≤ i(q)`. Deduce an order embedding of the separative quotient into the
    positive cone, with dense range. For a separative partial order this is an order embedding of the
    original poset.
+
+### 2.4 Uniqueness of the completion
 4. Prove uniqueness of the completion: dense embeddings of the same separative order into positive
    cones of complete Boolean algebras induce a unique complete Boolean-algebra isomorphism agreeing
    on the embedded conditions. Specify preservation of arbitrary suprema explicitly when the
    available bundled morphism type only expresses finite operations.
+
+### 2.5 Antichains, chain conditions, and forcing equivalence
 5. Relate antichains, chain conditions, regular lower sets, and dense embeddings to this completion.
    Define forcing equivalence by isomorphism of completions and prove the expected consequences for
    the preceding dense-equivalence constructions.
@@ -180,11 +209,14 @@ and supremum formulas must distinguish inherited meets from regularized joins.
 ground pre-sets. The construction is parameterized by any complete Boolean algebra and does not
 require that it be a forcing completion.
 
+### 3.1 Boolean-weighted names, membership, and equality
 1. Construct well-founded Boolean-weighted names, with structural induction, recursion, rank or an
    equivalent well-founded measure, and an API for children and coefficients. Define Boolean
    membership by the weighted join of equality with children, and Boolean equality by mutual
    inclusion. Prove the recursive equations, reflexivity, symmetry, transitivity, and substitution
    in both membership arguments.
+
+### 3.2 Boolean values of formulas
 2. Interpret the language of set theory, with no function symbols and one binary membership symbol,
    over a stated domain of Boolean names: logical equality by Boolean equality, membership by
    Boolean membership, and each bounded formula of Mathlib's syntax by its recursive Boolean value,
@@ -195,6 +227,8 @@ require that it be a forcing completion.
    their congruence laws are supplied. Prove relabeling, lifting, capture-avoiding substitution, and
    extensionality under Boolean-equal assignments. Logical equality is interpreted by Boolean
    equality, not by an indicator of Lean equality.
+
+### 3.3 Canonical names and the Δ₀ fragment
 3. Construct canonical names for Mathlib ground sets; prove preservation and, for a nontrivial
    coefficient algebra, reflection of membership and extensional equality. Prove agreement for the
    two-element algebra and Δ₀ absoluteness for canonical names, over a domain of names that contains
@@ -202,14 +236,20 @@ require that it be a forcing completion.
    fragment by quantifiers restricted to membership in a set, and prove its closure rules. Mathlib's
    type `BoundedFormula` records the number of bound variables; its name does not imply
    membership-bounded quantification.
+
+### 3.4 Mixing and the maximum principle
 4. Prove mixing along disjoint coefficient families and partitions of unity. Prove refinement and
    uniqueness at the correct Boolean truth value. Establish the maximum principle for extensional
    predicates and existential formulas, with an explicit smallness hypothesis on coefficients
    relative to child-index size. The proof constructs witnesses; it does not assume them for the
    name universe.
+
+### 3.5 The separated quotient
 5. Form the separated quotient by equality value one and descend atomic and formula semantics to it.
    Prove that Lean equality on separated names is equivalent to Boolean equality one. This quotient
    is still Boolean-valued.
+
+### 3.6 Ultrafilter quotients and Łoś's theorem
 6. For a full Boolean-valued model of set theory and an ultrafilter, form the ordinary quotient by
    equality value belonging to the ultrafilter. Construct its ordinary first-order structure and
    prove the formula-by-formula Łoś theorem. Fullness here means attainment of each existential
@@ -230,21 +270,28 @@ interpretation of ground sets at the specified universe.
 **Dependencies:** Layers 0–1, Mathlib ground sets, well-founded recursion, and first-order
 syntax/semantics. Layers 2–3 are not prerequisites.
 
+### 4.1 The inherited membership structure and the ZFC axioms
 1. Equip a transitive material carrier with its inherited first-order membership structure. State
    the conventional ZFC theory as actual first-order axiom sentences and schemas: Extensionality,
    Empty Set, Pairing, Union, Power Set, Infinity, Separation, Replacement, Foundation, and Choice.
    Relate equivalent formulations of the schema presentation where used. Supply finite tuple,
    function, and formula coding with proved interpretation lemmas.
+
+### 4.2 Posets coded in a ground
 2. For a poset coded in a ground, construct its external condition type and prove faithful
    interpretation of condition membership and order. Distinguish the external preorder from the
    ground's set and relation codes. Translate ground-coded dense subsets, antichains, and filters to
    their typed counterparts, proving absoluteness of the elementary order assertions used by
    genericity.
+
+### 4.3 Poset names and the ground-name domain
 3. Construct raw poset names and valuation. Prove structural induction, subname closure, check-name
    valuation, and generic-name valuation. Define the canonical ground-name domain as the names coded
    hereditarily in the ground. Prove recognition, decoding, and representation, including canonical
    names, the generic-filter name, and the concrete names needed by the examples. Neither arbitrary
    ambient names nor a chosen incomplete family may stand in for all ground names.
+
+### 4.4 The forcing relation
 4. Define atomic forcing by a well-founded recursion with the standard density clauses. Define
    formula forcing on Mathlib syntax relative to an arbitrary stated family `N` of poset names, with
    the quantifiers ranging over `N` (as `ForcesFormula` of `cameronfreer/forcing` does), and
@@ -252,6 +299,8 @@ syntax/semantics. Layers 2–3 are not prerequisites.
    density regularity, the Boolean connective rules, and density of deciding
    conditions. The existential rule is formulated using densely available witnesses, so it does not
    erroneously require a single witness before the maximum principle is established.
+
+### 4.5 Definability of forcing in the ground
 5. Construct an effective syntactic translation sending each fixed formula `φ` to a formula
    `Force(φ)` and prove its realization-correctness theorem over the ground, formula by formula.
    This is a definability schema, not a single internal truth/forcing predicate correct for all
@@ -259,11 +308,15 @@ syntax/semantics. Layers 2–3 are not prerequisites.
    induction on each fixed formula or fixed complexity fragment. State and prove the ground theory
    used. The principal interface specializes to ZFC grounds; useful weaker assumptions may be
    exposed only as named, explicitly proved corollaries.
+
+### 4.6 The generic extension and the truth lemma
 6. For a ground-generic filter, construct the extension as valuations of ground names. Prove atomic
    soundness/truth and then the full truth lemma:
    `M[G] ⊨ φ(val_G(τ⃗)) ↔ ∃ p ∈ G, p ⊩_M φ(τ⃗)`.
    Quantifiers on the two sides range over the matching ground-name valuation image. Prove the
    parameter representation and assignment-transport lemmas needed for this statement.
+
+### 4.7 Generic filters over a countable ground
 7. Prove that an externally countable ground admits a generic filter through each condition. Keep
    this construction separate from the forcing theorem for an already supplied generic filter.
 
@@ -277,23 +330,34 @@ stronger metatheoretic meaning.
 
 **Dependencies:** Layer 4. No Boolean-valued transfer theorem is assumed.
 
+### 5.1 Basic properties and minimality of the extension
 1. Prove ground inclusion, membership of the generic filter in the extension, transitivity, and
    equality of the ground and extension ordinals. Develop rank bounds and the basic absoluteness
    lemmas needed by the name constructions. Prove the minimality characterization: every transitive
    ZFC model containing the ground and generic filter contains the extension.
+
+### 5.2 Empty Set, Pairing, Union, and Infinity
 2. Construct names for the empty set, pairs, unions, and an inductive set. Prove their exact
    valuation equations and resulting axioms. Theorems that only require a filter and particular
    ground axioms retain those weaker hypotheses.
+
+### 5.3 Separation
 3. Construct separation names for arbitrary formulas. Prove the boundedness and ground-membership of
    the defining set of name-condition pairs using Layer 4's definability theorem. Derive the full
    Separation schema in the extension.
+
+### 5.4 Replacement
 4. Prove the name-bounding and collection lemmas needed for Replacement. Given a forced functional
    relation on a named set, collect a ground set of candidate names, construct the image name, and
    verify the Replacement schema. Make the witness selection, rank bound, and use of ground
    Collection/Replacement explicit.
+
+### 5.5 Power Set
 5. Construct the Power Set name using a ground-bounded family of names for subsets. Prove both
    membership directions. This requires a set of candidate subset names in the ground, not an
    unrestricted collection of all ambient names.
+
+### 5.6 Foundation, Choice, and preservation of ZFC
 6. Prove Foundation from the well-founded/transitive interpretation. Prove Choice by a ground-coded
    well-order/surjection construction for the relevant name family, with all ground-set and size
    obligations discharged. Package the axiom-by-axiom development into preservation of the concrete
@@ -314,6 +378,7 @@ axioms.
 **Dependencies:** Layers 2–5. The external comparison uses Layers 2–4's name constructions without
 assuming a countable ground.
 
+### 6.1 Translating names between posets and Boolean algebras
 1. Translate a poset name to a Boolean name by replacing each condition label with its image in the
    completion. For the reverse translation, construct for each nonzero coefficient `b` a small
    refining family of conditions below `b` whose embedded values have supremum `b`; a maximal
@@ -323,6 +388,8 @@ assuming a countable ground.
    well-foundedness, check-name compatibility, and Boolean equality of the resulting round trips; on
    the poset side compare after translation to Boolean names. Expose an adequacy theorem for the
    selected quantifier domains.
+
+### 6.2 Forcing and Boolean truth values
 2. Prove atomic and formula comparison for matching name domains:
    `p ⊩_N φ(τ⃗) ↔ i(p) ≤ ⟦φ(τ̂⃗)⟧`.
    First state the right-hand quantifier domain as the translated domain. Replacing it by all
@@ -349,6 +416,8 @@ assuming a countable ground.
    `{r | r ≤ q} ∪ {r | ¬ Compatible r q}`, as every ground-generic filter does; then
    `(τ.relabel e.toFun).val U_G = τ.val G`. The local range condition alone does not suffice for a
    non-separative `P`, because `e r ≤ e p` gives only `r ≤* p` (see the Checks).
+
+### 6.3 The Boolean filter generated by a filter
 3. For a filter `G`, define the generated Boolean filter by
    `U_G = {b | ∃ p ∈ G, i(p) ≤ b}`.
    Prove properness. For a ground-generic `G`, prove that `U_G` is
@@ -359,12 +428,16 @@ assuming a countable ground.
    `P`, where `e` is an order embedding (Layer 2 item 3), with the local range condition of Layer 0
    item 4; in general, through the separative quotient. State which Boolean elements and tests are
    quantified over.
+
+### 6.4 The ground-internal regular completion
 4. Construct the **ground-internal** regular completion by coding the regular lower sets and
    operations inside a ZFC ground. Prove that each ground-coded family has its required join and
    meet. Decode the finite Boolean operations externally, but do not assert external completeness.
    Define the map `j` from the internal completion to the external regular completion of the decoded
    poset by decoding its regular lower sets. Prove injectivity, preservation of finite Boolean
    operations, and preservation of joins/meets of ground-coded families.
+
+### 6.5 Ground-internal Boolean values of formulas
 5. For each fixed formula, construct its ground-internal Boolean value as the regular cut
    `{p | p ⊩_M φ}`. Its ground code comes from Layer 4's per-formula definability theorem;
    regularity comes from density regularity. Form the ground set of attained truth values by
@@ -379,6 +452,8 @@ assuming a countable ground.
    This is the chosen comparison route: it shares the evaluator without imposing external
    completeness on the decoded internal algebra or constructing a universal internal truth
    predicate.
+
+### 6.6 The Boolean quotient and the material extension
 6. For a ground-generic filter `G`, form the quotient of the translated ground-name domain `D` by
    `eqVal ∈ U_G` and identify it with the material extension by valuation. Its truth comes from
    item 2 and the material truth lemma of Layer 4, for which the filter `U_G` suffices; no
@@ -405,11 +480,14 @@ formulas alone does not establish agreement of quantified formulas with differen
 **Dependencies:** Layers 0–2 for order properties; Layers 4–6 for model-internal and extension
 consequences.
 
+### 7.1 Linked, centered, Knaster, and ccc
 1. Define linked and centered subsets, their countable-cover versions, the Knaster property, and
    ccc. Centered means every nonempty finite subfamily has a common strengthening. Prove the
    implication diagram: countably centered implies countably linked, which implies Knaster, which
    implies ccc. Supply order-isomorphism, separative-quotient, and dense-equivalence results where
    valid, stating separately those properties that concern a chosen presentation.
+
+### 7.2 Chain conditions and preservation of cardinals and cofinalities
 2. For regular infinite cardinals, define the corresponding chain conditions using the ground's
    cardinal computation. Prove the deciding-antichain theorem for a name forced to belong to a
    specified checked ground set. Under ground ccc, obtain a ground-countable set of possible ground
@@ -417,6 +495,8 @@ consequences.
    all ground cardinals and cofinalities by ccc forcing. For ground-regular infinite `κ`, prove that
    internal `κ`-cc preserves every ground cardinal at least `κ` and the cofinality of every ordinal
    whose ground cofinality is at least `κ`.
+
+### 7.3 Closure and distributivity
 3. Define closure under decreasing sequences of length less than a cardinal and distributivity for
    intersections of fewer than that many dense-open sets. Include the countable-closure case
    explicitly. Prove closure implies distributivity by transfinite construction, with the choice and
@@ -424,6 +504,8 @@ consequences.
    distributivity for a separative `P` (or for the separative quotient of an arbitrary preorder):
    the completion cannot see dense-open distributivity of a non-separative preorder (see the
    Checks).
+
+### 7.4 Distributivity and new sequences
 4. Over a ZFC ground, prove that internal distributivity prevents new ordinal-valued sequences of
    the stated lengths, for an arbitrary preorder. Prove the converse, from no new sequences to
    distributivity, for a separative `P` (`SepLE p q → p ≤ q`; antisymmetry is not needed) or for
@@ -433,11 +515,15 @@ consequences.
    no-new-reals consequence for countable distributivity. Localize the proof to a specified family
    of coordinate-decision tests, so consumers can use the weaker theorem without assuming universal
    distributivity.
+
+### 7.5 Automorphisms and weak homogeneity
 5. Lift order automorphisms recursively to names and prove forcing equivariance by induction. Prove
    that canonical ground names are fixed. Define weak homogeneity by the existence, for each pair of
    conditions, of an automorphism moving one to compatibility with the other. With a weakest
    condition, prove that every sentence with invariant parameters is decided there. Supply the
    corresponding condition-local theorem without requiring a weakest condition.
+
+### 7.6 Value covers, resolution of tests, and equivariance
 6. Expose the reusable intermediate arguments: a small cover of possible values for a ground-valued
    name, a simultaneous resolution of specified tests, and equivariance with fixed parameters and
    dense deciders. Each has a concrete consumer above; no universal structure called a certificate
@@ -459,6 +545,7 @@ below.
 
 ### Cohen forcing
 
+### 8.1 The Knaster property of Cohen forcing
 1. For `Fn(I, 2)` with arbitrary coordinate set `I`, prove the Knaster property, hence ccc, using a
    full Δ-system lemma for uncountable families of finite sets and thinning to compatible root
    assignments. Build any required Δ-system theorem absent from the supplied combinatorics API as an
@@ -467,13 +554,19 @@ below.
    the same argument run inside `M` with a ground-internal Δ-system lemma: the external Knaster
    property of the decoded forcing is not the ground's ccc (Conventions), and item 3's preservation
    of cardinals uses the internal statement.
+
+### 8.2 Atomlessness and homogeneity of Cohen forcing
 2. Prove atomlessness for infinite `I`, the coordinate-flip and coordinate-permutation actions, and
    weak homogeneity. Prove the top-decision consequence for sentences with ground parameters.
+
+### 8.3 Cohen reals
 3. For a transitive ZFC ground, construct its canonical finite binary forcing presentation and its
    generic-real names. Prove that an `M`-generic real on `ℕ` is not in `M`, while the extension
    satisfies ZFC and has the same cardinals and cofinalities. For `Fn(κ × ℕ, 2)`, prove that the
    coordinate reals are distinct and that the extension has at least the ground cardinal `κ` many
    reals.
+
+### 8.4 A generic extension in which CH fails
 4. Give the conditional model-existence corollary: an externally countable transitive ZFC ground has
    a generic extension satisfying failure of CH by taking its own second uncountable cardinal as
    `κ`. This is a theorem about supplied transitive grounds, not the proof-theoretic statement
@@ -481,9 +574,12 @@ below.
 
 ### Collapse forcing
 
+### 8.5 Collapsing an ordinal to ℕ
 1. For an infinite ordinal `λ` in a ground, use the ground's finite partial functions from `ℕ` to
    `λ`. Prove density of the domain and range requirements and obtain a surjection from `ℕ` onto the
    ground `λ` in the extension. Exhibit a cardinal collapse when `λ` is uncountable in the ground.
+
+### 8.6 Collapsing an ordinal to a regular cardinal
 2. For a ground-regular infinite cardinal `κ` and a ground ordinal `λ ≥ κ`, define partial functions
    from `κ` to `λ` with domain size less than `κ`, ordered by reverse extension. Prove internal
    `<κ`-closure, the generic surjection onto `λ`, and preservation of sequences of ordinals of
@@ -492,6 +588,7 @@ below.
 
 ### Measure algebra and random forcing
 
+### 8.7 The measure algebra as a complete ccc Boolean algebra
 1. For a finite measure space, consume the measure algebra of VonNeumannAlgebras Layer 2: the
    measurable sets modulo null sets, with metric `d(A, B) = μ(A △ B)`, and its finite Boolean
    operations. On that quotient, define `μ̄(a) = d(a, 0)` and prove that it is strictly positive on
@@ -499,12 +596,16 @@ below.
    countable-subfamily reduction used for finite measures, so that the quotient is a complete
    Boolean algebra. Prove ccc from the finiteness of the measure, not from an assumption that the
    algebra is atomic.
+
+### 8.8 The random algebra of Cantor space
 2. Instantiate the construction with fair-coin product measure on Cantor space, using Mathlib's
    probability-product measure and proving its cylinder probabilities. Use the nonzero measure
    classes as conditions. Prove that the separative quotient of positive Borel sets ordered by
    inclusion is the corresponding positive measure algebra, and compare the Borel and
    completed-measurable quotients. The raw quotient map is not asserted to be an injective order
    embedding.
+
+### 8.9 Borel codes and the ground's code quotient
 3. Construct well-founded, countably branching Borel descriptions generated by cylinders,
    complement, and countable union, their external evaluator in Mathlib's measurable/Borel spaces,
    and their material ground-code adapter. Include rank certificates and the coding of countable
@@ -515,6 +616,8 @@ below.
    constructions are owned here. In the ground's code quotient, prove `[⋃ₙ cₙ] = ⋁ₙ [cₙ]` for every
    ground-coded sequence `⟨cₙ⟩`, from the absoluteness of coded measure, the closure of ground codes
    under finite meets, and countable additivity of the host measure.
+
+### 8.10 The random real
 4. Fix the forcing: the positive part of the ground's code quotient of item 3, with `G` an
    `M`-generic filter on it. Construct the random real from the decisions of `G` on coordinate
    cylinders. For each ground Borel code `c`, prove by code induction that the real belongs to the
@@ -539,23 +642,32 @@ forcing exercises measure quotients and the Boolean branch.
 **Dependencies:** Layers 0–8, except that the general construction does not depend on random
 forcing.
 
+### 9.1 Products and product genericity
 1. Develop products of forcing preorders and the coordinate projections. Prove the
    product-genericity theorem: a generic for the product yields a generic for the first forcing and
    a generic for the second over the first extension; conversely such a mutually generic pair gives
    a product generic. Explain the extra genericity over the intermediate model in the formal
    hypotheses.
+
+### 9.2 Projections and complete embeddings
 2. Define a projection from `P` to `Q` by its order and lifting properties, and prove the induced
    generic-filter and quotient-forcing theorems. Develop complete Boolean embeddings, the
    corresponding quotient algebra/forcing in an extension, and their compatibility with the
    completion construction.
+
+### 9.3 Two-step iterations
 3. For a ground name `Q̇` for a forcing notion that the first forcing forces to have a weakest
    condition `1̇`, construct the two-step iteration; for a merely nonempty `Q̇`, first adjoin a
    weakest condition by Layer 0. Bound and collect the required names to obtain an actual ground set
    of conditions. Prove its ordering, the canonical first-stage embedding `p ↦ (p, 1̇)`, the
    projection to the first stage, name evaluation, and the generic factorization theorem.
+
+### 9.4 The two-step extension as an iterated extension
 4. Prove the extension identity `M[G * H] = M[G][H]` in the chosen material representation, with the
    corresponding isomorphism statement when carriers are only canonically equivalent. Prove
    invariance under the permitted name presentations.
+
+### 9.5 Two-step preservation of ccc
 5. Prove two-step preservation of ccc when the first forcing is ccc in the ground and forces the
    second to be ccc. Include the standard finite-product consequences under sufficient hypotheses
    such as Knaster, and the decomposition of Cohen forcing over disjoint coordinate sets. Do not
