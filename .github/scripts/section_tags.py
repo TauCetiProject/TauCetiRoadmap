@@ -128,6 +128,9 @@ TABLE_ABOVE = ("the label's paragraph ends in a line that GitHub reads as the he
                "the lines above that row otherwise than this tool (`\\|` as `|`, and no link reference definition)")
 LONE_CR = ("the README holds a carriage return that no line feed follows, which GitHub reads as a line break and "
            "this tool does not")
+ESCAPED_CRLF = ("the README holds a backslash right before a CRLF line break: GitHub reads the line break as one line "
+                "feed after the backslash, this tool a carriage return, which the backslash escapes for it inside "
+                "`<…>` and not for GitHub")
 FOOTNOTES = ("the README holds `[^…]:`, which GitHub may read as a footnote definition (and its `[^…]` as references "
              "to it), and this tool does not")
 REWRITTEN = ("the README opens with a byte order mark, which GitHub drops, or holds a NUL character, which GitHub reads "
@@ -1482,7 +1485,12 @@ def footnote_definition(text: str) -> bool:
 def unread(text: str) -> str | None:
     """Why no unit of a README (its text without anchors) can be tagged, or None: a carriage return that
     no line feed follows (GitHub breaks the line there, while this tool and the generator read lines
-    between line feeds); a byte order mark that opens the README, which GitHub drops and this tool and
+    between line feeds); a backslash right before a CRLF line break (`ESCAPED_CRLF`: cmark-gfm reads each
+    line without its line break and puts one line feed after it, so what follows the backslash is a line
+    feed for it and a carriage return for this tool; inside a destination in `<…>` a backslash passes the
+    next character, and the two then end the destination at different places, so that a link or a link
+    reference definition for GitHub is none for this tool: every reading of a backslash before a line
+    break is left to the README without one); a byte order mark that opens the README, which GitHub drops and this tool and
     the generator read as the first character of line 1, or a NUL, which GitHub reads as U+FFFD
     (`REWRITTEN`); a vertical tab, a form feed or a character from U+001C to U+001F (`CONTROL`); or
     `[^label]:` wherever it lies (`footnote_definition`): GitHub may read it as a footnote definition,
@@ -1499,6 +1507,8 @@ def unread(text: str) -> str | None:
     not tagged at all, whatever construct the character is in."""
     if re.search(r"\r(?!\n)", text):
         return LONE_CR
+    if "\\\r\n" in text:
+        return ESCAPED_CRLF
     if text.startswith("\ufeff") or "\0" in text:
         return REWRITTEN
     if any(c in text for c in CONTROL_SPACE):

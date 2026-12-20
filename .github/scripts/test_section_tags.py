@@ -827,6 +827,22 @@ A paragraph
             path = "TauCetiRoadmap/Listing/README.md"
             units = sorted(st.Tags({path: text}).units(path))
             assert outcome(text) == ([], {n: reason for n in units}) and len(units) == 2, (text, outcome(text))
+        # a backslash right before a CRLF line break stands before a line feed for GitHub and before a carriage
+        # return for this tool: inside `<…>` it passes that character, so GitHub reads a definition, or an
+        # inline link, that this tool does not (the anchor would lie in the link's text), and a line this tool
+        # reads as a definition, leaving its brackets out of the bound on expanded references, is text for
+        # GitHub. No unit of such a README is tagged; with LF line breaks both read the same
+        big = "[b]: /" + "u" * 2000
+        bound = ["## Layer 1: Examples", "", big, "", "[d]: <u\\", "v>", "-", "[t1]: /x '" + "[b] " * 50 + "'", "",
+                 "**1.1 [a**b [b] c](u)**", ""]
+        for lf, units in ((head + "**1.1 [x**y][foo] b**\n\n[foo]: <a\\\nb>\n", 2),
+                          (head + "**1.1 [x**y](<a\\\nb>) c**\n", 2),
+                          ("\n".join(bound), 2)):
+            crlf = lf.replace("\n", "\r\n")
+            path = "TauCetiRoadmap/Listing/README.md"
+            found = sorted(st.Tags({path: crlf}).units(path))
+            assert len(found) == units and outcome(crlf) == ([], {n: st.ESCAPED_CRLF for n in found}), outcome(crlf)
+            assert st.ESCAPED_CRLF not in outcome(lf)[1].values() and outcome(lf)[0] == [1], outcome(lf)
         # a CRLF line break is read as GitHub reads it; a `[^label]` with no definition skips its own unit only
         assert outcome((head + "**1.1 A label.**\n").replace("\n", "\r\n")) == ([1, 3], {})
         assert outcome(head + "**1.1 A label.** [^n]\n") == ([1], {3: st.CARET})

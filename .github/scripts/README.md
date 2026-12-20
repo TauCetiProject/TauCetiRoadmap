@@ -854,7 +854,10 @@ directory, which stands for every roadmap's README in it.
     in a paragraph whose last line GitHub reads as a table's header row (it
     then reads `\|` in the lines above as `|`, and no definition there);
   - every unit of a README that holds a carriage return that no line feed
-    follows (GitHub breaks the line there, the scripts do not), that opens with
+    follows (GitHub breaks the line there, the scripts do not), that holds a
+    backslash right before a CRLF line break (for GitHub the backslash stands
+    before a line feed, for the tool before a carriage return, and inside
+    `<…>` it passes that character), that opens with
     a byte order mark (which GitHub drops) or holds a NUL (which GitHub reads as
     U+FFFD), or that holds text that may be a footnote definition (`[^label]:`
     anywhere in a line), which GitHub reads and renders elsewhere or not at
