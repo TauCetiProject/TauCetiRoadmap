@@ -1,7 +1,0 @@
-[[roadmap]]
-roadmap = "CertifiedModularFunctionComputation"
-kind = "strengthened"
-fp_rule = 1
-sections = 1
-digest = "706b34cd0ac8998052e4a02d6b9ccc9463a26fd215842135390e2cad4f09d0ce"
-note = "The proposed unread Whalen source does not discharge the independently required convergence, effective bound or actual-function suppliers."

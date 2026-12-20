@@ -1683,9 +1683,11 @@ with a nonempty finite polar set, `u_j>0`. Supply uniform bounds
 `|K_j(c,n)|≤C_j c^(1−ε_j)` for every admitted n and `c≥2`, where
 `C_j≥0`, `ε_j>0`, and `|K_j(1,n)|≤D_j`, `D_j≥0`.
 These are independent hypotheses. Manschot–Moore, *A Modern Fareytail*,
-arXiv:0712.0573v2, Appendix (A.3)–(A.5), printed pp. 41–42, uses this
-coefficient normalization and explicitly does not establish the required
-nontrivial-multiplier Kloosterman bound at weight zero. Neither a formal
+arXiv:0712.0573v2, is a proposed source whose exact Appendix (A.3)–(A.5)
+normalization, weight-zero hypotheses and multiplier restrictions remain
+unverified against the original pages here. The displayed coefficient
+identity and required Kloosterman bound are independently qualified supplier
+inputs; this citation does not discharge them. Neither a formal
 regularized series nor fixed-n convergence proves the displayed identity
 for the selected actual function. The dual cusp obstruction and invariant
 constant normalization remain separate inputs; this positive-frequency
@@ -2004,9 +2006,10 @@ shifted coefficient map; no substitute carrier is defined here.
 ## Sources and provenance
 
 - J. Manschot and G. W. Moore, *A Modern Fareytail*,
-  [arXiv:0712.0573v2](https://arxiv.org/abs/0712.0573v2), Appendix
-  (A.3)–(A.5), pp. 41–42; coefficient normalization and its stated
-  weight-zero/nontrivial-multiplier Kloosterman limitations.
+  [arXiv:0712.0573v2](https://arxiv.org/abs/0712.0573v2). The exact Appendix
+  (A.3)–(A.5) coefficient normalization and weight-zero/multiplier hypotheses
+  remain unverified against the original pages; their proposed supplier use
+  requires those checks and the independently stated exact inputs.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
   [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). The original source
   and the proposed convergence/zeta supplier use are unverified here.
