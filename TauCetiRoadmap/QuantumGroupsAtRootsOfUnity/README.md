@@ -113,7 +113,7 @@ The work is sequenced in three milestones.
   (7.1).
 
 Layers 5–6 depend only on Layers 1–3 here, QuantumEnvelopingAlgebras Layers 1–4 and 5.3, and
-KacMoodyPartII §§0.1, 1.3, 5.2, 5.4, 6.3–6.4, 7.3–7.5 and 7.8, so they can proceed in parallel with
+KacMoodyPartII §§0.1, 1.3, 5.2, 5.4, 6.3–6.4, 7.1–7.5 and 7.8, so they can proceed in parallel with
 Layers 7–9. Layer 7 depends on Layers 0–3 and KacMoodyPartII §§2.2, 3.2, 5.5 and 6.3–6.4, not on
 Layers 4–6. The general theorem 9.1 depends only on PivotalSpherical and
 TemperleyLieb Layer 7.
@@ -878,7 +878,7 @@ layer a based module is a finite-dimensional based module over `ℤ` in the sens
   "a basic example"). Owned by KacMoodyPartII §7.8; its basis `{G⁻_λ(b)}` is `𝐁(λ)v_λ`, the
   nonzero `G(b')⁻v_λ` (KacMoodyPartII §7.1, and 5.4 for `𝐁 = {G(b')⁻}`).
 
-*Needs:* KacMoodyPartII §§7.4, 7.8.
+*Needs:* 5.5; KacMoodyPartII §§7.1, 7.4, 7.8.
 
 ### 6.2 Tensor products of based modules
 
@@ -898,7 +898,7 @@ For based modules `(M, B)` and `(M', B')`:
   `V_A(λ₁) ⊗_A ⋯ ⊗_A V_A(λ_r)` (27.3.6), its basis being the canonical basis
   `{b₁ ◇ ⋯ ◇ b_r}`. Owned by KacMoodyPartII §7.8 (its `T^λ` with no factor `^ωV(λ_j)`).
 
-*Needs:* 6.1, 5.1, 2.1; KacMoodyPartII §§7.5, 7.8.
+*Needs:* 6.1, 5.1, 2.1; KacMoodyPartII §§7.2, 7.5, 7.8.
 
 ### 6.3 The filtration theorem
 
@@ -952,7 +952,8 @@ Let `R` be a commutative `A`-algebra, for instance a field `k` with `v ↦ q` fo
 
 ### Dependencies
 
-Layers 1, 2, 3 and 5; KacMoodyPartII §§1.3, 7.4, 7.5, 7.8; QuantumEnvelopingAlgebras 4.2, 5.3.
+Layers 1, 2, 3 and 5; KacMoodyPartII §§1.3, 7.1, 7.2, 7.4, 7.5, 7.8;
+QuantumEnvelopingAlgebras 4.2, 5.3.
 
 ## Layer 7: linkage (any field, `ℓ` finite)
 
@@ -1890,6 +1891,8 @@ From its Layer 7, in finite type, with `𝕜 = ℤ` and with `Θ^L` for its `Θ`
 
 - 7.1: the vectors `G⁻_λ(b)`, `b ∈ B(λ)`, which are the nonzero `G(b')⁻v_λ`, so that
   `{G⁻_λ(b)} = 𝐁(λ)v_λ`; bases at `v = ∞` for Lusztig's operators. Used in 6.1.
+- 7.2: for integrable modules `M`, `M'` with bases at `v = ∞` `(L, B)` and `(L', B')`, the
+  tensor product of the lattices with `B ⊗ B'` is a basis at `v = ∞` of `M ⊗ M'`. Used in 6.2.
 - 7.3: `ψ` on `U̇` with `ψ(u1_λ) = ψ(u)1_λ`, preserving `U̇_A`. Used in 5.1.
 - 7.4: based modules over `ℤ` and their morphisms; `ψ_M` is an involution preserving `M_A`. Used
   in 5.1 and 6.1.
