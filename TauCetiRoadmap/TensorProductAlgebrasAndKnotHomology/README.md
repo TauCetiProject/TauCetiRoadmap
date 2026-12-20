@@ -822,13 +822,17 @@ Mackaay–Webster, Thm. 5.10 (`𝒲^{i, j + wwr(L)}(L) ≅ 𝒬ℛ^{i+j, −j}(L
 2-functor to bimodules (Prop. 4.21), and the identification of the Rickard complex with the braiding
 functor (Thm. 5.3, Cor. 5.5), against the categorified skew Howe duality of the TwoKacMoodyAlgebras
 roadmap, whose foam 2-representation is the one through which EquivariantGlNLinkHomology §2.2 and
-GlNLinkHomologyFunctoriality Layer 2 build crossing complexes from ladder webs. Also prove the
-Koszulity of `T^λ` for `sl_n` and fundamental weights by the route of Mackaay–Webster, Thm. 3.29,
-from the Koszulity of the integral blocks of parabolic category `O` (BGGCategoryO §7.5).
+GlNLinkHomologyFunctoriality Layer 2 build crossing complexes from ladder webs. The route passes
+through parabolic category `O` by 9.4: Mackaay–Webster, Lemma 4.11, uses the equivalence of
+Webster, Cor. 9.10, and the Koszul duality of parabolic and singular blocks (BGGCategoryO §6.3), and
+their Thm. 3.29 takes the Koszulity of `T^λ` for `sl_n` and fundamental weights from Webster,
+Prop. 9.14 (stated in 9.4), and the t-exactness of Zuckerman and inclusion functors for the
+t-structure whose heart is the linear complexes of projectives from their Koszul duality with
+translation functors (BGGCategoryO §7.5).
 
-*Needs:* Layers 6–8; TwoKacMoodyAlgebras §§3.4, 5.1–5.3 (Rickard complexes, categorified skew Howe duality with foams);
+*Needs:* Layers 6–8; 9.4; TwoKacMoodyAlgebras §§3.4, 5.1–5.3 (Rickard complexes, categorified skew Howe duality with foams);
 EquivariantGlNLinkHomology §§2.2–2.3; GlNLinkHomologyFunctoriality §§0.3, 2.2; Foams §4.1;
-BGGCategoryO §7.5.
+BGGCategoryO §§6.3, 7.5.
 
 ### 9.4 Parabolic category O
 
@@ -899,19 +903,31 @@ for `gl_{n|m}` and Enright–Shelton functors of Exact supplier contracts; KLRAl
   weighted KLR algebras and the decomposition theorem (*Canonical bases*, Prop. 8.6, from Webster,
   *Weighted Khovanov–Lauda–Rouquier algebras*, Cor. 4.12 with Thm. 4.5 in arXiv v4, cited in
   *Canonical bases* as 4.9 of an earlier version). GeometricKLRAlgebras §8.4 supplies it for the
-  reduced quotient `W̄^ϑ(ν̃)`, `ν̃ = ν + α₀`, of the weighted KLR algebra of a tensor product
-  weighting of the Crawley-Boevey quiver of `|λ|` (GeometricKLRAlgebras §7.4), over `ℚ̄_ℓ`: an
-  isomorphism with an equivariant Ext algebra intertwining duality with Verdier duality, and
-  mixedness; field extension (*Canonical bases*, Thm. 7.8) passes to every field of
-  characteristic `0`. Prove, as part of this item, the identification `T̃^λ(ν) ≅ W̄^ϑ(ν̃)` that
-  carries this to `T̃^λ` (*Weighted Khovanov–Lauda–Rouquier algebras*, Thm. 3.5, for Webster's
+  reduced quotient `W̄^ϑ(ν̃)`, `ν̃ = ν + α₀`, of the weighted KLR algebra of a weighting `ϑ` of the
+  Crawley-Boevey quiver of `|λ|` (GeometricKLRAlgebras §7.4), over `ℚ̄_ℓ`: an isomorphism with an
+  equivariant Ext algebra intertwining duality with Verdier duality, and mixedness; field extension
+  (*Canonical bases*, Thm. 7.8) passes to every field of characteristic `0`. Take `ϑ` zero on the
+  old arrows and equal to `ϑ_r` on the `λ_r(i)` new arrows `0 → i` of the factor `λ_r`, with
+  `ϑ₁ > ⋯ > ϑ_ℓ`: the tensor product weighting of GeometricKLRAlgebras §7.4 for the reversed
+  sequence `(λ_ℓ, …, λ₁)`. A black `i`-strand at `x` carries its ghost for such an arrow at
+  `x + ϑ_r` (GeometricKLRAlgebras §7.1), so it interacts with the strand labelled `0`, at `x₀`,
+  where it passes `x₀ − ϑ_r`, and these positions carry `λ₁, …, λ_ℓ` from left to right. Let `B`
+  be the set of generic loadings of content `ν̃`, one for each Stendhal word `w` of `ν`, with the
+  point labelled `0` at `x₀` and the black points in the order of `w`, placed relative to the
+  positions `x₀ − ϑ_r` as `w` places its black letters relative to its red letters. Prove, as part
+  of this item, the identification `T̃^λ(ν) ≅ W̄^ϑ_B` with the reduced quotient of the weighted KLR
+  algebra on `B` (*Weighted Khovanov–Lauda–Rouquier algebras*, Thm. 3.5, for Webster's
   presentation, composed with the comparison isomorphism of 1.1). Route (*ibid.*, proof of
-  Thm. 3.5): turning the ghosts of the strand labelled `0` into red strands, and sending every
-  diagram with a dot on that strand to `0`, respects the relations, the bigon and triple point
-  corrections of the new edges becoming the red-black relations of Webster's presentation once that
-  dot is `0`; the map is onto, and it carries the diagram basis elements of `W^ϑ(ν̃)` with no dot
-  on that strand (GeometricKLRAlgebras §7.2), which span `W̄^ϑ(ν̃)`, bijectively onto the basis of
-  1.3 up to the signs of 1.1.
+  Thm. 3.5): drawing the red strand `λ_r` along the translate by `−ϑ_r` of the strand labelled `0`,
+  forgetting that strand, and sending every diagram with a dot on it to `0` respects the relations,
+  the bigon and triple point corrections of the new arrows becoming the red-black relations of
+  Webster's presentation once that dot is `0`; the map is onto, and it carries the diagram basis
+  elements of `W^ϑ_B` with no dot on the strand labelled `0` (GeometricKLRAlgebras §7.2), which
+  span `W̄^ϑ_B`, bijectively onto the basis of 1.3 up to the signs of 1.1. Every generic loading of
+  content `ν̃` is equivalent to one in `B`, and the dot on the strand labelled `0` is central, so
+  `W̄^ϑ_B` is Morita equivalent to `W̄^ϑ(ν̃)` (GeometricKLRAlgebras §7.3) by a graded equivalence
+  compatible with the anti-automorphisms `*`, which carries the conclusions of
+  GeometricKLRAlgebras §8.4 to `T̃^λ(ν)`. The two algebras are not isomorphic in general (Checks).
 - Consequently, under these hypotheses, indecomposable projectives map to Lusztig's canonical basis
   and simple modules to the dual canonical basis. For other parameters or in positive
   characteristic the orthodox basis need not be canonical: for `𝔤 = ŝl₂` and `Q₀₁(u, v) = u² + v²`
@@ -919,21 +935,30 @@ for `gl_{n|m}` and Enright–Shelton functors of Exact supplier contracts; KLRAl
   Prop. 8.4). For non-symmetric Cartan matrices this roadmap claims nothing.
 
 *Needs:* Layers 0, 3, 4; 1.1, 1.3; KacMoodyPartII Layer 5; QuantumGroupsAtRootsOfUnity §§6.1–6.2;
-GeometricKLRAlgebras §§7.2, 7.4 and 8.2–8.4.
+GeometricKLRAlgebras §§7.1–7.4 and 8.2–8.4.
 
-**Check.** `sl₂`, `λ = (ω, ω)`, weight `0`: the canonical basis is `{Fv ⊗ v, v ⊗ Fv + q Fv ⊗ v}`, the
-classes `p(a)`, `p(b)` of `P(1, i, 2)` and `P(1, 2, i)`: both are `ψ`-invariant, unitriangular in the
-pure tensor standard basis `{Fv ⊗ v, v ⊗ Fv}` for `a ≺ b` (the root function `(0, α, 0)` of `a`
-strictly dominates `(0, 0, α)`), and have Gram matrix `[[1, q], [q, 1 + q²]]`, which is
-`δ` modulo `qℤ[[q]]`. The pure tensor `v ⊗ Fv` is not `ψ`-invariant
-(`ψ(v ⊗ Fv) = v ⊗ Fv + (q − q⁻¹)Fv ⊗ v`), so the standard basis is not canonical.
+**Checks.**
+
+- `sl₂`, `λ = (ω, ω)`, weight `0`: the canonical basis is `{Fv ⊗ v, v ⊗ Fv + q Fv ⊗ v}`, the
+  classes `p(a)`, `p(b)` of `P(1, i, 2)` and `P(1, 2, i)`: both are `ψ`-invariant, unitriangular in
+  the pure tensor standard basis `{Fv ⊗ v, v ⊗ Fv}` for `a ≺ b` (the root function `(0, α, 0)` of
+  `a` strictly dominates `(0, 0, α)`), and have Gram matrix `[[1, q], [q, 1 + q²]]`, which is
+  `δ` modulo `qℤ[[q]]`. The pure tensor `v ⊗ Fv` is not `ψ`-invariant
+  (`ψ(v ⊗ Fv) = v ⊗ Fv + (q − q⁻¹)Fv ⊗ v`), so the standard basis is not canonical.
+- `sl₃` with colours `i`, `j`, `λ = (ωᵢ)`, `ν = αⱼ`: no arrow joins `0` and `j`, so all generic
+  loadings of content `α₀ + αⱼ` are equivalent, `W^ϑ(ν̃) = 𝕜[y₀, y_j]` on one loading, and
+  `W̄^ϑ(ν̃) ≅ 𝕜[y]` has rank `1` over `𝕜[y]`. `B` has the loadings of the words `(1, j)` and
+  `(j, 1)`, and `W̄^ϑ_B ≅ T̃^λ(αⱼ)` has rank `4` over `𝕜[y]` (Check of 1.3): it is `M₂(𝕜[y])`,
+  since `λ₁(j) = 0` makes the red-black bigon equal to `1`. So `T̃^λ(ν)` is Morita equivalent to
+  `W̄^ϑ(ν̃)` but not isomorphic to it.
 
 ## Scope and ownership
 
 This roadmap owns the tensor product algebras `T̃^λ`, `T^λ`, their double tensor product algebras and
 their bimodules for braids, cups and caps; their representation theory (Layers 1–5); the knot and
 tangle invariants built from them (Layers 6–8); and the comparisons of Layers 9–10, including the
-identification of `T̃^λ` with the reduced quotient of a weighted KLR algebra (Layer 10). It owns
+identification of `T̃^λ` with the reduced quotient of a weighted KLR algebra on the loadings of
+the Stendhal words (Layer 10). It owns
 Losev–Webster's uniqueness of simple categorifications (5.1), the abelian-category consequence of
 TwoKacMoodyAlgebras' universality that the tensor product theory uses. It owns the
 decategorified objects of Layer 0 that no supplier builds: tensor products of the modules
@@ -964,7 +989,7 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
 - The realization of `T^λ` as the reduced steadied quotient of a weighted KLR algebra, and of the
   braiding bimodules through changes of weighting (Webster, *Weighted Khovanov–Lauda–Rouquier
   algebras*, Thm. 3.6); Layer 10 uses only the identification of `T̃^λ` with the reduced quotient
-  (Thm. 3.5).
+  on the loadings of the Stendhal words (Thm. 3.5).
 - Functoriality of the invariants for link cobordisms, which Webster states as a conjecture
   (Webster, Conj. 8.13), and Webster's conjecture that only minuscule labels give finite-dimensional
   invariants (Conj. 8.5).
@@ -1103,7 +1128,9 @@ simple objects of `O^𝔭_alg`). Layer 9.4 uses them for `GL_N` over `ℂ`, whos
 
 ### From TauCetiRoadmap.GeometricKLRAlgebras
 
-§7.2 (the diagram basis of weighted KLR algebras), §7.4 (Crawley-Boevey quivers, the reduced
+§7.1 (weightings, ghosts and the weighted KLR algebra `W^ϑ_B` on a set `B` of loadings), §7.2
+(the diagram basis of weighted KLR algebras), §7.3 (equivalent loadings, and the Morita equivalence
+given by adding loadings), §7.4 (Crawley-Boevey quivers, the reduced
 quotients `W̄^ϑ(ν̃)` and tensor product weightings), §8.2 (the isomorphism of the equivariant Ext
 algebra of the loaded-flag complexes with `W^ϑ(ν)`), §8.3 (mixedness), §8.4 (the same for the
 reduced quotients, intertwining duality with Verdier duality). These are stated over `ℂ` with
@@ -1113,9 +1140,11 @@ reduced quotients, intertwining duality with Verdier duality). These are stated 
 
 §0.1 (the reductive form, through which the theorems cover `gl_N`), §2.1 (central characters and
 blocks), §3.1 (translation functors), §3.3 (projective functors), §3.4 (twisting functors), §6.2
-(Koszul gradings of the blocks), §§7.1–7.3 (`O^𝔭`, parabolic Verma modules, projectives and
-Zuckerman functors), §7.4 (blocks of `O^𝔭`), §7.5 (Koszulity of the integral blocks of `O^𝔭`,
-Backelin). Layer 9.4 consumes them, and the Koszulity item of 9.3 consumes §7.5.
+(Koszul gradings of the blocks), §6.3 (the Koszul duality of parabolic and singular blocks),
+§§7.1–7.3 (`O^𝔭`, parabolic Verma modules, projectives and Zuckerman functors), §7.4 (blocks of
+`O^𝔭`), §7.5 (Koszulity of the integral blocks of `O^𝔭`, Backelin, and the Koszul duality of
+Zuckerman and translation functors). Layer 9.4 consumes all but §6.3, and 9.3 consumes §§6.3
+and 7.5.
 
 ### From TauCetiRoadmap.CyclotomicHeckeAlgebras
 
