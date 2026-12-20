@@ -559,6 +559,14 @@ the increasing `n`-tuples of ordinals below `κ`, where `d_α` is the class of t
 in the ultrapower of `M_α` by `U_α`, an ordinal with `κ_α ≤ d_α < κ_{α+1}` that `j_{α+1,β}` fixes.
 For normal `U` this is the first item, since then `d_α = κ_α`.
 
+Route for this form, by induction on `β`. By Łoś's theorem (§3.1) an element of `M_{β+1}` is
+`(j_{β,β+1} g)(d_β)` for a function `g ∈ M_β` with domain `κ_β`, and an element of `M_λ` at a
+limit `λ` is `j_{βλ} y` for some `β < λ` and `y ∈ M_β` (§3.2). Write `g` or `y` by the induction
+hypothesis and use that `j_{β,β+1}` and `j_{βλ}` fix each `d_{α_i}`, an ordinal below
+`κ_{α_i+1} ≤ κ_β` (§4.1); in the successor case `d_β` is the last argument, as
+`d_{α_n} < κ_β ≤ d_β`. Further `κ_α ≤ d_α` because `U_α` contains no bounded subset of `κ_α`,
+and `d_α < j_{α,α+1} κ_α = κ_{α+1}`.
+
 *Needs:* §§3.1–3.2, 4.1.
 
 **Checks.**
