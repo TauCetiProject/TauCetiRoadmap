@@ -33,6 +33,10 @@ ungraded centre, and no graded centre of a shifted category exists at the pins. 
 `Γ`-equivariance of the formality zigzag of README §6.7 is stated in the README only: the pins
 have no group actions on DG categories.
 
+The projective model structure on complexes, Tabuada's model structure on DG categories and Toën's
+description of morphisms in `Hqe` (README §§1.1, 1.3 and the first statement of §1.4) are owned by
+DGAndStableInfinityCategories (its §§1.1, 1.3 and 5.1) and are not restated here.
+
 Headlines not statable at the pins, and the carrier each lacks:
 
 * the derived localization `L_S A` of a DG algebra and its universal property in the derived
