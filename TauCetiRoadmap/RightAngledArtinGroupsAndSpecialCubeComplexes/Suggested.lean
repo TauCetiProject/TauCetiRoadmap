@@ -10,27 +10,25 @@ headline theorems that are statable at the pinned Mathlib and Tau Ceti, each wit
 together with the definitions they need; every definition has a real body. It is not an
 exhaustive checklist of the README's targets.
 
-The vocabulary of other roadmaps is copied verbatim into the marked sections below, each with a
-docstring naming its owner, and is owned there:
+The definitions of README Layer 0 come first, in the sections headed "Layer 0". Layer 0
+states what the roadmap uses of theories that other roadmaps develop in full, and its definitions
+are written as those roadmaps write them:
 
-* `relators`, `RightAngledArtinGroup`, `of`, `coxeterMatrix` and `davisJanuszkiewicz` from
-  RightAngledArtinGroups;
-* cube complexes, nonpositive curvature and CAT(0) cube complexes from
-  PolyhedralAndCubicalComplexesDictionary, cubical actions, intervals and convex sets of graphs
-  from CATZeroCubeComplexes, as copied there;
-* the profinite topology, separability of subsets and virtual retracts from
-  ResidualFinitenessAndSubgroupSeparability; its `Subgroup.IsSeparable H` is by definition
-  `IsSeparable (H : Set G)`, and the statements here use that form;
-* hyperbolicity and quasiconvexity from GromovHyperbolicGroups, owned by
-  CoarseGeometryOfGroupsDictionary.
+* `relators`, `RightAngledArtinGroup`, `of`, `coxeterMatrix` and `davisJanuszkiewicz` (README 0.1),
+  as in RightAngledArtinGroups;
+* cube complexes, nonpositive curvature and CAT(0) cube complexes (README 0.2), cubical actions
+  (README 0.8), and intervals and convex sets of graphs (README 0.5), as in CATZeroCubeComplexes;
+* the profinite topology, separable subsets and virtual retracts (README 0.9), as in
+  ResidualFinitenessAndSubgroupSeparability; a subgroup `H` is separable when
+  `IsSeparable (H : Set G)`, the form the statements here use;
+* hyperbolicity and quasiconvexity (README 0.7): `IsHyperbolicWith` and `IsQuasiconvex` are copied
+  verbatim from CoarseGeometryOfGroupsDictionary, which owns them, and the other two are written as
+  in GromovHyperbolicGroups.
 
-PolyhedralAndCubicalComplexesDictionary §9.1 defines `A_Γ` in prose by the same relators as
-RightAngledArtinGroups §1.1, so the two suppliers have one group, the `RightAngledArtinGroup Γ`
-used here. Hyperplanes, and hence special cube complexes, have no Lean form in the copied
-vocabulary of PolyhedralAndCubicalComplexesDictionary, which owns special and virtually
-(compact) special groups (its §9.4) without a Lean form. The group-theoretic headline theorems
-about these groups (README 2.2, 4.6, 6.2, 6.4, 6.5, 7.4 and 8.3) are therefore stated through
-two group-theoretic stand-ins with names of their own: `IsVirtuallyConvexInRAAG`
+Hyperplanes, and hence special cube complexes and the special groups of README 0.4, have no Lean
+form in this file or at the pins. The group-theoretic headline theorems about these groups
+(README 2.2, 4.6, 6.2, 6.4, 6.5, 7.4 and 8.3) are therefore stated through two group-theoretic
+stand-ins with names of their own: `IsVirtuallyConvexInRAAG`
 (equivalent to virtually compact special by README 4.4) and `IsVirtuallyRAAGSubgroup`
 (equivalent to virtually special by README 4.3). The new definitions are `cayleyGraph`,
 `IsConvexSubgroup`, `RightAngledCoxeterGroup`, `graphProduct`, `IsVirtuallyConvexInRAAG`,
@@ -38,8 +36,8 @@ two group-theoretic stand-ins with names of their own: `IsVirtuallyConvexInRAAG`
 
 The headline theorems about cube complexes themselves are not statable at the pins and are not
 stated here. Each needs the hyperplanes of a cube complex, and with them the pathologies and
-special cube complexes (PolyhedralAndCubicalComplexesDictionary §§8.1–8.2 and 9.3), which have no
-Lean form at the pins or in the copied vocabulary:
+special cube complexes (README 0.3 and 0.4), which have no Lean form at the pins or in this
+file:
 
 * the Salvetti characterization and the typing maps (README 4.3), and its consequence that the
   compact special groups are the convex subgroups of right-angled Artin groups on finite graphs
@@ -67,30 +65,28 @@ universe u
 
 namespace TauCetiRoadmap.RightAngledArtinGroupsAndSpecialCubeComplexes
 
-/-! ## Copied from RightAngledArtinGroups
+/-! ## Layer 0: right-angled Artin groups
 
-The definitions in this section are copied verbatim from the `Suggested.lean` of
-RightAngledArtinGroups, §§1.1 and 3.1, and are owned there. -/
+The definitions of README 0.1, written as RightAngledArtinGroups writes them. -/
 
 section RightAngledArtinGroups
 
 variable {V : Type*}
 
-/-- RightAngledArtinGroups §1.1 (copied): the relators, the commutators of adjacent
-generators. -/
+/-- README 0.1: the relators, the commutators of adjacent generators. -/
 def relators (Γ : SimpleGraph V) : Set (FreeGroup V) :=
   {r | ∃ v w, Γ.Adj v w ∧ r = ⁅FreeGroup.of v, FreeGroup.of w⁆}
 
-/-- RightAngledArtinGroups §1.1 (copied): the right-angled Artin group of a graph. -/
+/-- README 0.1: the right-angled Artin group of a graph. -/
 abbrev RightAngledArtinGroup (Γ : SimpleGraph V) : Type _ :=
   PresentedGroup (relators Γ)
 
-/-- RightAngledArtinGroups §1.1 (copied): the generator of a vertex. -/
+/-- README 0.1: the generator of a vertex. -/
 def of (Γ : SimpleGraph V) (v : V) : RightAngledArtinGroup Γ :=
   PresentedGroup.of v
 
-/-- RightAngledArtinGroups §3.1 (copied): the Coxeter matrix of a graph, `2` at adjacent pairs
-and `0` at other distinct pairs. -/
+/-- README 0.1: the Coxeter matrix of a graph, `2` at adjacent pairs and `0` at other distinct
+pairs. -/
 def coxeterMatrix (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] :
     CoxeterMatrix V where
   M := Matrix.of fun v w ↦ if v = w then 1 else if Γ.Adj v w then 2 else 0
@@ -100,7 +96,7 @@ def coxeterMatrix (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] :
     simp only [Matrix.of_apply, h, ↓reduceIte]
     split_ifs <;> decide
 
-/-- RightAngledArtinGroups §3.1 (copied): the graph of Davis and Januszkiewicz. -/
+/-- README 0.1: the graph of Davis and Januszkiewicz. -/
 def davisJanuszkiewicz (Γ : SimpleGraph V) : SimpleGraph (V × Bool) where
   Adj x y := x.1 ≠ y.1 ∧ (x.2 = true → y.2 = true → Γ.Adj x.1 y.1)
   symm := ⟨fun _ _ h ↦ ⟨h.1.symm, fun hy hx ↦ (h.2 hx hy).symm⟩⟩
@@ -108,32 +104,28 @@ def davisJanuszkiewicz (Γ : SimpleGraph V) : SimpleGraph (V × Bool) where
 
 end RightAngledArtinGroups
 
-/-! ## Copied from PolyhedralAndCubicalComplexesDictionary and CATZeroCubeComplexes
+/-! ## Layer 0: cube complexes
 
-The definitions in this section are copied verbatim from the `Suggested.lean` of
-CATZeroCubeComplexes. Those up to `IsCAT0` are owned by PolyhedralAndCubicalComplexesDictionary,
-§§4.1, 5.2, 6.3, 7.1 and 7.2, and the cubical actions, `interval` and `IsConvexSet` by
-CATZeroCubeComplexes (its Conventions and §1.1). The section references in their docstrings are
-to the owners' READMEs. -/
+The definitions of README 0.2, 0.5 and 0.8, written as CATZeroCubeComplexes writes them. -/
 
 section CubeComplexes
 
-/-- The unit cube `[0,1]^k` in `EuclideanSpace ℝ (Fin k)` (README 4.1). -/
+/-- The unit cube `[0,1]^k` in `EuclideanSpace ℝ (Fin k)` (README 0.2). -/
 def unitCube (k : ℕ) : Set (EuclideanSpace ℝ (Fin k)) :=
   {x | ∀ i, x i ∈ Set.Icc (0 : ℝ) 1}
 
-/-- The face of the unit cube `[0,1]^k` cut out by `f` (README 4.1): a coordinate `i` with
+/-- The face of the unit cube `[0,1]^k` cut out by `f` (README 0.2): a coordinate `i` with
 `f i = some b` is fixed, at `1` when `b` is `true` and at `0` when it is `false`, and a coordinate
 with `f i = none` is free. Every nonempty face of the cube is `cubeFace f` for exactly one `f`. -/
 def cubeFace {k : ℕ} (f : Fin k → Option Bool) : Set (unitCube k) :=
   {x | ∀ i b, f i = some b → x.1 i = if b then 1 else 0}
 
-/-- The relative interior of `cubeFace f` (README 1.2): its points whose free coordinates lie in
+/-- The relative interior of `cubeFace f` (README 0.2): its points whose free coordinates lie in
 the open interval `(0,1)`. The relative interiors of the faces partition the cube. -/
 def cubeFaceInterior {k : ℕ} (f : Fin k → Option Bool) : Set (unitCube k) :=
   {x | x ∈ cubeFace f ∧ ∀ i, f i = none → x.1 i ∈ Set.Ioo (0 : ℝ) 1}
 
-/-- A cube complex (README 2.1 and 4.1): unit cubes `[0,1]^(dim i)` indexed by a type `Index` of
+/-- A cube complex (README 0.2): unit cubes `[0,1]^(dim i)` indexed by a type `Index` of
 any universe, with no finiteness or dimension bound, and an equivalence relation `rel` on the
 disjoint union of the cubes such that (a) no two distinct points of the relative interior of one
 face of one cube are identified, and (b) two identified points of the relative interiors of faces
@@ -146,12 +138,12 @@ structure CubeComplex where
   dim : Index → ℕ
   /-- The gluing relation on the disjoint union of the cubes. -/
   rel : Setoid (Σ i : Index, unitCube (dim i))
-  /-- Condition (a) of README 2.1: the quotient map is injective on the relative interior of every
-  face of every cube. -/
+  /-- Condition (a) above (README 0.2): the quotient map is injective on the relative interior of
+  every face of every cube. -/
   injOn_cubeFaceInterior (i : Index) (f : Fin (dim i) → Option Bool) (x y : unitCube (dim i)) :
     x ∈ cubeFaceInterior f → y ∈ cubeFaceInterior f → rel ⟨i, x⟩ ⟨i, y⟩ → x = y
-  /-- Condition (b) of README 2.1: identified points of the relative interiors of two faces are
-  matched by an isometry of the faces that commutes with the quotient map. -/
+  /-- Condition (b) above (README 0.2): identified points of the relative interiors of two faces
+  are matched by an isometry of the faces that commutes with the quotient map. -/
   exists_isometryEquiv (i j : Index) (f : Fin (dim i) → Option Bool)
     (g : Fin (dim j) → Option Bool) (x : cubeFace f) (y : cubeFace g) :
     x.1 ∈ cubeFaceInterior f → y.1 ∈ cubeFaceInterior g → rel ⟨i, x.1⟩ ⟨j, y.1⟩ →
@@ -160,20 +152,20 @@ structure CubeComplex where
 namespace CubeComplex
 
 /-- The space of a cube complex: the quotient of the disjoint union of its cubes by the gluing
-relation, with the quotient topology, which is the weak topology of README 2.2. -/
+relation, with the quotient topology, which is the weak topology of README 0.2. -/
 abbrev Space (X : CubeComplex.{u}) : Type u :=
   Quotient X.rel
 
-/-- The quotient map `p` from the disjoint union of the cubes onto the space (README 2.1). -/
+/-- The quotient map `p` from the disjoint union of the cubes onto the space (README 0.2). -/
 abbrev proj (X : CubeComplex.{u}) : (Σ i : X.Index, unitCube (X.dim i)) → X.Space :=
   Quotient.mk X.rel
 
 /-- A vertex of a cube complex: the image of a vertex of one of its cubes, a point of the cube all
-of whose coordinates are `0` or `1` (README 3.1, 4.1). -/
+of whose coordinates are `0` or `1` (README 0.2). -/
 def IsVertex (X : CubeComplex.{u}) (x : X.Space) : Prop :=
   ∃ (i : X.Index) (c : unitCube (X.dim i)), (∀ l, c.1 l = 0 ∨ c.1 l = 1) ∧ X.proj ⟨i, c⟩ = x
 
-/-- The simple graph of the 1-skeleton on the points of a cube complex (README 4.1, 7.3): two
+/-- The simple graph of the 1-skeleton on the points of a cube complex (README 0.2): two
 distinct points are adjacent when they are the images of two vertices of one cube that differ in
 exactly one coordinate, the two ends of an edge. Points that are not vertices are isolated. Loops
 and multiple edges of the 1-skeleton graph are forgotten, which changes no distance. -/
@@ -183,7 +175,7 @@ def oneSkeleton (X : CubeComplex.{u}) : SimpleGraph X.Space :=
     (∃ l, a.1 l ≠ b.1 l ∧ ∀ l', l' ≠ l → a.1 l' = b.1 l') ∧
     X.proj ⟨i, a⟩ = x ∧ X.proj ⟨i, b⟩ = y
 
-/-- A corner simplex of a cube complex (README 5.2): a cube `idx`, a vertex of that cube, given by
+/-- A corner simplex of a cube complex (README 0.2): a cube `idx`, a vertex of that cube, given by
 its coordinates (`true` for `1`, `false` for `0`), and a set `dirs` of coordinate directions,
 standing for the face of the cube through the vertex whose free coordinates are those in `dirs`.
 When `dirs` is nonempty it is the simplex of the vertex link at the image of the vertex spanned by
@@ -202,14 +194,13 @@ def Corner.face {X : CubeComplex.{u}} (a : X.Corner) : Fin (X.dim a.idx) → Opt
   fun l => if l ∈ a.dirs then none else some (a.vertex l)
 
 /-- The germ of a corner in the direction `l`: the edge of its cube at its vertex in the direction
-`l`, a vertex of the vertex link (README 5.2). -/
+`l`, a vertex of the vertex link (README 0.2). -/
 def Corner.germ {X : CubeComplex.{u}} (a : X.Corner) (l : Fin (X.dim a.idx)) : X.Corner :=
   ⟨a.idx, a.vertex, {l}⟩
 
-/-- Two corner simplices are the same simplex of the vertex link (README 5.2): an isometry
+/-- Two corner simplices are the same simplex of the vertex link (README 0.2): an isometry
 between their faces carries the vertex of the first to the vertex of the second, and every point
-of the first face is identified with its image. Such an isometry is the canonical isometry of
-README 2.1. -/
+of the first face is identified with its image. -/
 def CornerRel (X : CubeComplex.{u}) (a b : X.Corner) : Prop :=
   ∃ h : cubeFace a.face ≃ᵢ cubeFace b.face,
     (∀ z : cubeFace a.face, (∀ l, z.1.1 l = if a.vertex l then 1 else 0) →
@@ -222,7 +213,7 @@ def SpansGerms (X : CubeComplex.{u}) (b : X.Corner) (A : Set X.Corner) : Prop :=
   (∀ l ∈ b.dirs, ∃ e ∈ A, X.CornerRel (b.germ l) e) ∧
     ∀ e ∈ A, ∃ l ∈ b.dirs, X.CornerRel (b.germ l) e
 
-/-- A combinatorial map of cube complexes (README 6.3): a map of the spaces that carries every
+/-- A combinatorial map of cube complexes (README 0.2): a map of the spaces that carries every
 cube of `X` by an isometry onto a face of a cube of `Y`, compatibly with the quotient maps. The
 face need not be a cube of the index family of `Y`. -/
 def IsCombinatorialMap (X : CubeComplex.{u}) (Y : CubeComplex.{v}) (f : X.Space → Y.Space) :
@@ -231,7 +222,7 @@ def IsCombinatorialMap (X : CubeComplex.{u}) (Y : CubeComplex.{v}) (f : X.Space 
     (g : unitCube (X.dim i) ≃ᵢ cubeFace G),
       ∀ z : unitCube (X.dim i), f (X.proj ⟨i, z⟩) = Y.proj ⟨j, (g z).1⟩
 
-/-- A nonpositively curved cube complex (README 7.1): every vertex link is simplicial and flag.
+/-- A nonpositively curved cube complex (README 0.2): every vertex link is simplicial and flag.
 Read through corners, this says: the germs of a corner in two distinct directions are distinct
 germs; two corner simplices with the same germs are the same simplex; and a finite nonempty set
 of germs any two of which are germs of one corner simplex is the set of germs of a corner
@@ -244,26 +235,25 @@ def IsNonpositivelyCurved (X : CubeComplex.{u}) : Prop :=
     (∀ e ∈ A, ∀ e' ∈ A, ∃ b : X.Corner, X.SpansGerms b {e, e'}) →
       ∃ b : X.Corner, X.SpansGerms b ↑A
 
-/-- A CAT(0) cube complex (README 7.2): a nonpositively curved cube complex that is simply
+/-- A CAT(0) cube complex (README 0.2): a nonpositively curved cube complex that is simply
 connected for the weak topology. Mathlib's `SimplyConnectedSpace` includes nonemptiness and
 path-connectedness; no local finiteness or finite dimension is assumed. -/
 def IsCAT0 (X : CubeComplex.{u}) : Prop :=
   X.IsNonpositivelyCurved ∧ SimplyConnectedSpace X.Space
 
-/-- CATZeroCubeComplexes Conventions: a cubical action, all of whose values are combinatorial
-maps (PolyhedralAndCubicalComplexesDictionary §7.4). -/
+/-- README 0.8: a cubical action, all of whose values are combinatorial maps. -/
 def IsCubicalAction (X : CubeComplex.{u}) {G : Type*} [Group G] (ρ : G →* Equiv.Perm X.Space) :
     Prop :=
   ∀ g, X.IsCombinatorialMap X (ρ g)
 
-/-- CATZeroCubeComplexes Conventions: a proper cubical action, for which only finitely many
-elements move a vertex a bounded combinatorial distance. -/
+/-- README 0.8: a proper cubical action, for which only finitely many elements move a vertex a
+bounded combinatorial distance. -/
 def IsProperCubicalAction (X : CubeComplex.{u}) {G : Type*} [Group G]
     (ρ : G →* Equiv.Perm X.Space) : Prop :=
   ∀ x, X.IsVertex x → ∀ r : ℕ, {g | X.oneSkeleton.dist x (ρ g x) ≤ r}.Finite
 
-/-- CATZeroCubeComplexes Conventions: a cocompact cubical action, whose translates of one compact
-set cover the space. -/
+/-- README 0.8: a cocompact cubical action, whose translates of one compact set cover the
+space. -/
 def IsCocompactCubicalAction (X : CubeComplex.{u}) {G : Type*} [Group G]
     (ρ : G →* Equiv.Perm X.Space) : Prop :=
   ∃ K : Set X.Space, IsCompact K ∧ ⋃ g, ρ g '' K = univ
@@ -272,51 +262,47 @@ end CubeComplex
 
 variable {V : Type*}
 
-/-- CATZeroCubeComplexes 1.1 (copied): the interval `I(x, y)`, the vertices on geodesics from `x`
-to `y`. -/
+/-- README 0.5: the interval `I(x, y)`, the vertices on geodesics from `x` to `y`. -/
 def interval (Γ : SimpleGraph V) (x y : V) : Set V :=
   {z | Γ.dist x z + Γ.dist z y = Γ.dist x y}
 
-/-- CATZeroCubeComplexes Conventions (copied): a convex set of vertices, containing the interval
-between any two of its points. -/
+/-- README 0.5: a convex set of vertices, containing the interval between any two of its
+points. -/
 def IsConvexSet (Γ : SimpleGraph V) (S : Set V) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, interval Γ x y ⊆ S
 
 end CubeComplexes
 
-/-! ## Copied from ResidualFinitenessAndSubgroupSeparability
+/-! ## Layer 0: separability
 
-The definitions in this section are copied verbatim from the `Suggested.lean` of
-ResidualFinitenessAndSubgroupSeparability, §§1.1, 1.2 and 6.1, and are owned there. -/
+The definitions of README 0.9, written as ResidualFinitenessAndSubgroupSeparability writes
+them. -/
 
 section ResidualFinitenessAndSubgroupSeparability
 
 variable {G : Type*} [Group G]
 
-/-- ResidualFinitenessAndSubgroupSeparability 1.1 (copied): the profinite topology, generated by
-the left cosets of the finite-index subgroups. It is a definition, never an instance. -/
+/-- README 0.9: the profinite topology, generated by the left cosets of the finite-index
+subgroups. It is a definition, never an instance. -/
 @[instance_reducible]
 def profiniteTopology (G : Type*) [Group G] : TopologicalSpace G :=
   TopologicalSpace.generateFrom
     {S | ∃ (K : Subgroup G) (g : G), K.FiniteIndex ∧ S = g • (K : Set G)}
 
-/-- ResidualFinitenessAndSubgroupSeparability 1.2 (copied): a subset is separable when it is
-closed in the profinite topology. -/
+/-- README 0.9: a subset is separable when it is closed in the profinite topology. -/
 def IsSeparable (S : Set G) : Prop := IsClosed[profiniteTopology G] S
 
-/-- ResidualFinitenessAndSubgroupSeparability 6.1 (copied): a virtual retract, a retract of a
-finite-index subgroup containing it. -/
+/-- README 0.9: a virtual retract, a retract of a finite-index subgroup containing it. -/
 def IsVirtualRetract (H : Subgroup G) : Prop :=
   ∃ K : Subgroup G, K.FiniteIndex ∧ H ≤ K ∧
     ∃ ρ : K →* K, (∀ k, ρ k ∈ H.subgroupOf K) ∧ ∀ h : K, h ∈ H.subgroupOf K → ρ h = h
 
 end ResidualFinitenessAndSubgroupSeparability
 
-/-! ## Copied from GromovHyperbolicGroups
+/-! ## Layer 0: hyperbolic groups
 
-The definitions in this section are copied verbatim from the `Suggested.lean` of
-GromovHyperbolicGroups, which copies those owned by CoarseGeometryOfGroupsDictionary, and are
-owned where their docstrings say. -/
+The definitions of README 0.7. The first two are copied verbatim from the `Suggested.lean` of
+CoarseGeometryOfGroupsDictionary, which owns them. -/
 
 section GromovHyperbolicGroups
 
@@ -331,14 +317,15 @@ def IsQuasiconvex {G ι : Type*} [Group G] (P : Group.Generators G ι) (H : Subg
   ∀ l : List (ι × Bool), P.IsGeodesic l → P.wordProd l ∈ H →
     ∀ k : ℕ, ∃ h ∈ H, (P.wordLength ((P.wordProd (l.take k))⁻¹ * h) : ℝ) ≤ K
 
-/-- GromovHyperbolicGroups Conventions: the word metric hyperbolicity of a generating family. -/
+/-- README 0.7: the word metric of a generating family satisfies Gromov's inequality with
+constant `δ`. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
   letI := P.normedGroup
   IsHyperbolicWith G δ
 
-/-- GromovHyperbolicGroups Conventions: a hyperbolic group, one with a finite generating family
-whose word metric is hyperbolic, the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
+/-- README 0.7: a hyperbolic group, one with a finite generating family whose word metric is
+hyperbolic, the hyperbolic groups of CoarseGeometryOfGroupsDictionary §4.1. -/
 class IsHyperbolicGroup (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWithGenerators :
     ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), IsHyperbolicWithGenerators P δ
@@ -381,8 +368,7 @@ abbrev graphProduct (Γ : SimpleGraph V) (G : V → Type*) [∀ v, Group (G v)] 
 
 /-- README Conventions and 4.4: a group with a finite-index subgroup isomorphic to a convex
 subgroup of a right-angled Artin group on a finite graph. This is a stand-in for virtually
-compact special, which PolyhedralAndCubicalComplexesDictionary §9.4 owns; README 4.4 proves the
-equivalence. -/
+compact special (README 0.4); README 4.4 proves the equivalence. -/
 def IsVirtuallyConvexInRAAG (G : Type*) [Group G] : Prop :=
   ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧
     ∃ (n : ℕ) (Γ : SimpleGraph (Fin n)) (H : Subgroup (RightAngledArtinGroup Γ)),
@@ -390,8 +376,7 @@ def IsVirtuallyConvexInRAAG (G : Type*) [Group G] : Prop :=
 
 /-- README Conventions and 4.3: a group with a finite-index subgroup isomorphic to a subgroup of
 a right-angled Artin group, on a graph whose vertex type lies in the universe of the group. This
-is a stand-in for virtually special, which PolyhedralAndCubicalComplexesDictionary §9.4 owns;
-README 4.3 proves the equivalence. -/
+is a stand-in for virtually special (README 0.4); README 4.3 proves the equivalence. -/
 def IsVirtuallyRAAGSubgroup (G : Type u) [Group G] : Prop :=
   ∃ G₀ : Subgroup G, G₀.FiniteIndex ∧
     ∃ (V : Type u) (Γ : SimpleGraph V) (H : Subgroup (RightAngledArtinGroup Γ)),
