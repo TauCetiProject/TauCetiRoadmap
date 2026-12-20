@@ -7924,7 +7924,7 @@ Prove `generic_flatness`: for `f : X → S` of finite type with `S` integral, th
 (Raynaud–Gruson): for `f : X → S` proper with `S` Noetherian integral and `U ⊆ S` dense open over
 which `f` is flat, there is a `U`-admissible blow-up `S' → S` (StableReduction Layer 4) such that the
 strict transform of `X` (§4.11, with witness `U`) is flat over `S'`; and the module version for
-finite-type quasi-coherent `F` (Stacks, Theorem 38.30.7 (0815), Lemma 38.31.1 (081R), Definition
+finite-type quasi-coherent `F` flat over `U` (Stacks, Theorem 38.30.7 (0815), Lemma 38.31.1 (081R), Definition
 31.35.1 (080K), Lemma 31.35.2 (080L)). Prove `modification_domination`: every modification of a
 Noetherian integral scheme is dominated by a `U`-admissible blow-up, and two modifications are
 dominated by a common one (Stacks, Lemmas 38.31.3 (081S), 38.31.4 (081T), 38.11.5 (081M), 31.33.14
@@ -7936,6 +7936,8 @@ and for `X` proper over `S`, `X'` projective over `S` (Stacks, Lemma 30.18.1 (02
 only; it does not depend on StableReduction, so that JacobianChallenge Layer C's proper coherence
 (which consumes `chow_lemma`) and StableReduction Layer 2 (which consumes Layer C) form no cycle.
 
+`flattening_by_blowup` and its module version are the Noetherian integral, proper case of §4.12a.
+
 **Checks.**
 - The blow-up of `𝔸²` at the origin is flat over `𝔸² ∖ {0}`.
 - For `X = Bl_0 𝔸² → 𝔸²`, the flattening blow-up is the blow-up at
@@ -7945,6 +7947,82 @@ only; it does not depend on StableReduction, so that JacobianChallenge Layer C's
 
 *Lean:* `Formal.generic_flatness` (for the morphism, with `f` quasi-compact and locally of finite
 type).
+
+### 4.12a Flattening by admissible blow-ups over a quasi-compact quasi-separated base
+
+Let `S` be quasi-compact and quasi-separated and `U ⊆ S` a quasi-compact open. A `U`-admissible
+blow-up is the blow-up `b : S' → S` (StableReduction Layer 4) of a quasi-coherent ideal `J ⊆ O_S` of
+finite type with `V(J) ∩ U = ∅`. Define the strict transforms along `b`, with `E` its exceptional
+divisor: for `X → S` and a quasi-coherent `F` on `X`, the strict transform
+*blowupStrictTransformModule* `J F` of `F` is the quotient of its pullback to `X ×_S S'` by the
+sections supported on the preimage of `E`, equivalently annihilated locally by a power of the
+pulled-back ideal of `E`, and the strict transform of `X` is the closed subscheme whose structure
+sheaf is the strict transform of `O_X`, the scheme-theoretic closure of `X ×_S (S' ∖ E)` in
+`X ×_S S'` (Stacks, Definition 31.34.1 (080D), Lemma 31.34.2 (080E)). When `S ∖ V(J)` is dense in
+`S`, these are §4.11's `strictTransformModule` and `strictTransform` with witness `S ∖ V(J)`
+(`strictTransform_eq_blowup`).
+
+Prove *flattening_by_admissibleBlowup*: (i) if `f : X → S` is of finite type and quasi-separated and
+`X_U → U` is flat and locally of finite presentation, there is a `U`-admissible blow-up `S' → S` such
+that the strict transform of `X` is flat and of finite presentation over `S'` (Stacks, Lemma 38.31.1
+(081R)). Prove *flattening_by_admissibleBlowup_module*: (ii) if `X` is quasi-compact and locally of
+finite presentation over `S` and `F` is a quasi-coherent `O_X`-module of finite type with `F_U` of
+finite presentation and flat over `U`, there is a `U`-admissible blow-up `S' → S` such that the strict
+transform of `F` is of finite presentation and flat over `S'` (Stacks, Theorem 38.30.7 (0815)). No
+Noetherian or integral hypothesis is made on `S`, `U` need not be dense, and in (i) `f` need be
+neither proper nor of finite presentation: local finite presentation is asked only of `X_U → U`.
+
+This generalises §4.12's `flattening_by_blowup`, the case of `S` Noetherian integral, `U` dense and
+`f` proper. There (i) applies with the same `U`, since a proper `f` over a Noetherian base is of
+finite type, quasi-separated and locally of finite presentation, and the strict transform it makes
+flat is §4.11's with witness `U`: `S'` is integral, being the blow-up of the integral `S` along a
+nonzero ideal, and a nonzero local function on `S'` is a nonzerodivisor on a flat module, so the flat
+strict transform has no nonzero local section vanishing over the preimage of `U` and is the
+scheme-theoretic closure of that preimage. In the same way (ii) gives §4.12's module version.
+
+One proof route is as follows. (ii) is the module flattening theorem in the precise form of Stacks
+0815. (i) reduces to (ii) as in the proof of Stacks 081R. Cover `X` by finitely many affine opens `W`.
+Each `W` has an `S`-immersion into `𝔸^n_S` (Stacks, Lemma 29.40.2 (04II)), closed in a quasi-compact
+open `V ⊆ 𝔸^n_S`, and `V` is of
+finite presentation over `S`; apply (ii) to the pushforward of `O_W` to `V`, which is of finite type
+and, over `U`, flat and of finite presentation, because `W_U → U` is flat and locally of finite
+presentation. The blow-up along the product of the finitely many centre ideals so obtained is
+`U`-admissible, dominates each of them and flattens every `W`, since along a further blow-up the strict
+transform of a piece that is already flat is its base change; the strict transform of `X` is then flat
+and locally of finite presentation over `S'`, and of finite presentation because `f` is quasi-compact
+and quasi-separated. These steps use three properties of *blowupStrictTransformModule*: the blow-up in
+`J_1 J_2` is the blow-up in `J_1` followed by the blow-up in the pullback of `J_2` (Stacks, Lemma
+31.33.12 (080A)), and the strict transform along it is the strict transform of the strict transform
+(Lemma 31.34.6 (080I)); the strict transform of an `F` flat over `S` at the points over the centre is
+its pullback (Lemma 31.34.3 (080F)); and for an affine morphism `g` of `S`-schemes the strict
+transform of `g_* F` is the pushforward of the strict transform of `F` (Lemma 31.34.4 (080G)).
+No finite presentation of `f` itself is needed in (i), only over `U`. Generic
+flatness (§4.12; Stacks, Proposition 29.28.1 (052A)) gives a dense open over which `f` is flat when
+`S` is integral; over a Noetherian `S` such an open is a `U` as above.
+
+(Stacks, Theorem 38.30.7 (0815) and Lemma 38.31.1 (081R).)
+
+*Needs:* §0.9, §4.11; StableReduction Layer 4 (blow-ups of finite-type ideals and strict transforms
+along them).
+
+**Checks.**
+- For `S = Spec k[x, y]/(xy)`, `U` the complement of the origin and `X = 𝔸¹ ⊔ 𝔸¹ → S` the two
+  axes, `X_U → U` is an isomorphism. The blow-up of the origin separates the axes, so `S' ≅ X` over
+  `S`, and the strict transform of `X` is the graph of `X ≅ S'`, flat over `S'`. `S` is reduced and
+  not integral, so §4.12 does not apply.
+- For `S = 𝔸²_k`, `U = 𝔸² ∖ {0}` and `X = Bl_0 𝔸² ∖ {p}` with `p` a closed point of the
+  exceptional curve, `f` is of finite type and not proper. The blow-up of the origin flattens it: the
+  strict transform is the graph of the open immersion `X → Bl_0 𝔸²`.
+- For `X = Bl_0 𝔸² → S = 𝔸²` and `U = 𝔸² ∖ {0}`, the blow-up of the origin flattens with strict
+  transform an isomorphism, while `X ×_S S'` has the component `E × E ≅ ℙ¹ × ℙ¹` over the exceptional
+  curve `E` and is not flat over `S'`: the strict transform is not the total transform.
+- For `U = S` the only `U`-admissible blow-up is the identity, and (i) says that a quasi-separated
+  morphism of finite type that is flat and locally of finite presentation is of finite presentation.
+- For `S = X = 𝔸¹_k`, `U = 𝔾_m` and `F = k[t]/(t)`, `F_U = 0` and the identity is the `U`-admissible
+  blow-up of the invertible ideal `(t)`. The strict transform of `F`, its quotient by `t`-power
+  torsion, is `0`, which is flat, while `F` is not flat over `𝔸¹`.
+
+*Lean:* nothing of this subsection; both theorems are specified in this README only.
 
 ### 4.13 Regular schemes, resolution of curves, Serre's criterion, Bertini
 
@@ -10015,6 +10093,10 @@ of §4.25 in its §2.6. PrismaticCohomologyPartIII §6.36 uses the fppf-local sp
 show that the coboundary of the Bégueri resolution is fppf-locally surjective, and
 FlatCohomologyOfHenselianAndCompleteRings §§1.2 and 1.5 import that resolution.
 
+CrystallineCohomologyPartII §1.5 uses part (i) of the flattening of §4.12a over reduced affine
+Noetherian bases with several irreducible components, and AdicCoefficientsAndComparisonsPartII §0.6
+takes both parts of §4.12a at their stated generality.
+
 ## Scope and ownership
 
 The geometric operations on Chow groups graded by absolute closure dimension
@@ -10051,7 +10133,8 @@ fppf cohomology with supports (§2.9a), the pro-étale site foundations (replete
 left-completeness), coherent Grothendieck duality in the generality of the Stacks Project, the Brauer
 group of a scheme, abelian-extension boundaries, equivariant sheaf cohomology, the curve and Picard theory that no curve roadmap
 states, formal deformation theory with elementary obstruction theories, adic thickening systems, coherent existence and algebraization of compatible morphisms,
-strict transforms and alterations, the moduli stack of stable pointed curves, the operations on Tau
+strict transforms, flattening by admissible blow-ups over quasi-compact quasi-separated bases (§4.12a)
+and alterations, the moduli stack of stable pointed curves, the operations on Tau
 Ceti's Chow groups,
 Chern classes, refined Gysin maps, intersection products, a K-theoretic pushforward for
 Riemann–Roch, and surfaces. Formal geometry here uses chosen ideals and level-preserving adic thickening
@@ -10333,7 +10416,8 @@ Hartogs characterisation of `(S_2)` (§0.17), CM- and `(S_n)`-quasi-excellence, 
 and excellence (§§0.19–0.21), site-cohomology functoriality and étale cohomology of limits (§§2.1, 2.15), the
 pro-étale site foundations (§2.17), Picard torsors (§3.6), adic thickening systems and algebraization of compatible morphisms
 (§§4.7–4.10), deformation functors and Schlessinger's theorem (§§4.3–4.5), Hilbert and Quot schemes
-and Chow's lemma (§§4.12, 4.14), the moduli stack of stable pointed curves with its finite projective
+and Chow's lemma (§§4.12, 4.14), flattening by admissible blow-ups over quasi-compact
+quasi-separated bases (§4.12a), the moduli stack of stable pointed curves with its finite projective
 cover (§4.15), de Jong's alterations (§§4.16–4.20), the theorem on formal functions (§4.9, consumed by
 JacobianChallenge Layer C), and projective bundles with the splitting principle (§5.4) are planned
 here for the roadmaps that import them. So are the strict local rings of schemes (§0.12, on Tau

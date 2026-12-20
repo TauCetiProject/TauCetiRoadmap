@@ -1,16 +1,16 @@
 import Mathlib
 import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank
-import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
-import TauCeti.AlgebraicGeometry.LineBundle.Basic
+import TauCeti.AlgebraicGeometry.VectorBundle.Degree
 
 /-!
 # Counting bundles and Hall algebras of curves: target signatures
 
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
-headline theorems against the pinned APIs: the finite-field nilpotent matrix
-count and degree independence of the absolute
+headline theorems against the pinned APIs: degree independence of the absolute
 indecomposable bundle count. It uses
-native fixed-rank sheaves, coherent Euler characteristics and indecomposability.
+native fixed-rank sheaves, Tau Ceti's vector bundle degree and indecomposability.
+The finite-field nilpotent matrix count is a theorem of the pinned Tau Ceti,
+`TauCeti.nilpotent_matrix_count`, and is not restated here.
 
 The other headlines are not statable at the pins:
 * The nilpotent-pair exponential identity and Jordan fibre masses lack the coherent
@@ -56,14 +56,6 @@ universe u
 
 /-! ## Layer 0: universal coefficients, absolute counts and residues -/
 
-/-- The fixed-rank specialization of the Riemann--Roch degree:
-`chi(E) - r * chi(O_X)`, with both Euler characteristics truncated above degree one.
-It is the usual bundle degree on a smooth proper geometrically connected curve. -/
-noncomputable def bundleDegree (k : Type u) [Field k] (X : Scheme.{u})
-    [X.Over (Spec (.of k))] {r : ℕ} (E : FiniteLocallyFreeSheaf.FixedRank X r) : ℤ :=
-  Scheme.Modules.eulerCharBelow k X E.obj.obj 2 -
-    (r : ℤ) * Scheme.Modules.eulerCharBelow k X (InvertibleSheaf.trivial X).obj 2
-
 /-- A bundle is absolutely indecomposable if its pullback to the algebraic closure
 is nonzero and cannot be split as a biproduct of two nonzero sheaves. -/
 def IsAbsolutelyIndecomposable (k : Type u) [Field k] (X : Scheme.{u})
@@ -74,22 +66,15 @@ def IsAbsolutelyIndecomposable (k : Type u) [Field k] (X : Scheme.{u})
         (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))).obj E).obj.obj
 
 /-- The number of isomorphism classes of absolutely indecomposable rank-r,
-degree-d bundles. On the finite-field curves of the headline this skeleton is finite. -/
+degree-d bundles, the degree being Tau Ceti's `chi(E) - r * chi(O_X)` with both Euler
+characteristics truncated above degree one. On the finite-field curves of the headline
+this skeleton is finite. -/
 noncomputable def absIndecCount (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (Spec (.of k))] (r : ℕ) (d : ℤ) : ℕ :=
   Nat.card (Skeleton (ObjectProperty.FullSubcategory
     (fun E : FiniteLocallyFreeSheaf.FixedRank X r =>
-      bundleDegree k X E = d ∧ IsAbsolutelyIndecomposable k X E)))
-
-/-! ## Layer 1: coherent decomposition and finite-field enumeration -/
-
-/-- Over every finite field K, the number of nilpotent n-by-n matrices is
-`(Nat.card K) ^ (n * (n - 1))`, including the unique empty matrix at n = 0
-(Schiffmann, Corollary 2.5, p. 309; Fine--Herstein, Theorem 1, p. 499). -/
-theorem nilpotent_matrix_count (K : Type u) [Field K] [Finite K] (n : ℕ) :
-    Nat.card { A : Matrix (Fin n) (Fin n) K // IsNilpotent A } =
-      (Nat.card K) ^ (n * (n - 1)) := by
-  sorry
+      FiniteLocallyFreeSheaf.FixedRank.vectorBundleDegree k E = d ∧
+        IsAbsolutelyIndecomposable k X E)))
 
 /-! ## Layer 10: Mellit integrality and degree independence -/
 
