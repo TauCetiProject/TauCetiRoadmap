@@ -1053,7 +1053,16 @@ letters are all `−N`. Over a field
 `AFoam_N` is homotopy equivalent to a bounded complex over `AFoam_N^∘`, so that the inclusion
 induces an equivalence of bounded homotopy categories (Queffelec–Rose, Proposition 5.1, with the
 decategorified algorithm of their Lemma 5.2; Queffelec–Rose–Sartori, Theorem 3.2, for a streamlined
-proof in the limiting category). Prove that `AFoam_N^∘` is the vertical trace of `NFoam`, embedded in the horizontal trace as the
+proof in the limiting category). Those proofs are over `ℂ` but invert no scalar: they use only
+explicit isomorphisms `X ≅ Y` in `NFoam` between direct sums of shifted webs (Queffelec–Rose, their
+equations (5.6) and (5.7) and the categorical forms of the relations (5.4)), rungs slid around the annulus, and
+the Gaussian elimination of Queffelec–Rose–Sartori, equations (3.6)–(3.8), valid in any additive
+category. Each such isomorphism descends to `ℚ`: by Foams §§2.10 and 4.1 the degree-zero
+2-morphism spaces at `φ(eᵢ) = 0` are finite-dimensional over `ℚ` with scalar extensions those over
+`ℂ`, and `f : X → Y` is invertible exactly when composing with `f` maps `Hom(Y, X)` onto both
+`End(X)` and `End(Y)`, a condition given by nonvanishing minors with rational coefficients in the
+coordinates of `f`; a polynomial over `ℚ` nonzero at a complex point is nonzero at a rational one.
+Scalar extension from `ℚ` then runs the algorithm over every `𝕜`. Prove that `AFoam_N^∘` is the vertical trace of `NFoam`, embedded in the horizontal trace as the
 full subcategory on identity 1-morphisms (Queffelec–Rose–Sartori, §4.4), and that over `ℂ`, between
 words of positive letters, its morphisms are generated under the tensor product of nested circles
 by the
@@ -1065,7 +1074,7 @@ TwoKacMoodyAlgebras roadmap); extend this to words whose negative letters are `�
 with the downward `N`-labelled circles. Write `⟦T̂⟧_∘` for a complex over `AFoam_N^∘` homotopy equivalent
 to `[⟦T⟧]`; it is unique up to homotopy equivalence.
 
-*Needs:* §§1.1, 1.4, 5.1; Foams §§4.1, 5.1, 7.3; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1;
+*Needs:* §§1.1, 1.4, 5.1; Foams §§2.10, 4.1, 5.1, 7.3; GlNLinkHomologyFunctoriality §§0.3, 1.1–1.3, 3.1;
 EquivariantGlNLinkHomology §§2.2–2.3, 3.1; TwoKacMoodyAlgebras §§5.1–5.2 (the nonnegative quotients
 of `𝒰(gl_m)`, foamation and its eventual fullness) and §6.2 (the vertical trace of `𝒰(gl_m)`).
 
