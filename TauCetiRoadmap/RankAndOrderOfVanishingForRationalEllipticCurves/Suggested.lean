@@ -33,8 +33,9 @@ Stated here:
 The joint statements (5.3, 5.4) are propositions defined here; they enter the last theorem as
 hypotheses and are proved nowhere. Every headline of the roadmap is statable at the pins. The
 form 6.3 (b) of the rank equality, without `P(1/2)` among its hypotheses, is 6.3 (c) together with
-4.1 (c), which takes `P(1/2)` from `RiemannHypothesis` as a theorem of
-GeneralizedRiemannHypothesisFromWindowBounds §5.2; it is stated in the README only. The
+4.1 (c), which takes `P(1/2)` from the prime count with no hypothesis that
+GeneralizedRiemannHypothesisFromWindowBounds §6.4 derives from `RiemannHypothesis`; it is stated
+in the README only. The
 weak assertion of EllipticCurvePeriodsAndModularParametrizations §3.7, which 2.4 and 6.3 also
 reach, is a predicate of that roadmap and not of the pinned libraries; its content over `ℚ` is
 the convex reading of 1.2 at `τ = 3/2` and `z₀ = 1`, which the bridge covers.
