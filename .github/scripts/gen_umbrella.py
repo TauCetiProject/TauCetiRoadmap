@@ -295,6 +295,11 @@ def has_digit(t: str) -> bool:
     return any(c.isdigit() for c in t)
 
 
+def is_id(t: str) -> bool:
+    """Whether a word reads as an id: it has a digit, or it is lettered (`A`, `PD`, `ALS.F`, `LETTERED_ID`)."""
+    return has_digit(t) or LETTERED_ID_RE.fullmatch(t) is not None
+
+
 def prefix(t: str) -> str:
     return LETTERS.match(t).group(0)
 
@@ -1012,10 +1017,11 @@ class Readme:
             return no, lines[no - 1], title, how
         if layer:
             return None
-        # a paragraph labelled by the id (`2.2.3. Prove ...`): the title is its first clause
+        # a paragraph labelled by the id (`2.2.3. Prove ...`): the title is its first clause. The id
+        # has a digit: a letter before a full stop opens a reference as well (`- J. Milnor, ...`)
         idx = self.index()
         para = None
-        if ident in idx["para"]:
+        if has_digit(ident) and ident in idx["para"]:
             para = re.compile(r"\s*(?:[-*+]\s+)?§?" + re.escape(ident) + r"[.:]\s+(\S.*)")
         found = self._first(("para",), ident, para.match) if para else None
         if found:
@@ -1353,12 +1359,21 @@ class Roadmap:
         """The unit defined at `line`: the structural one, or a unit found through a citation,
         whose text ends at the next heading of its level (for a heading), the next heading or
         bold label (for a bold label), the next numbered item (for an item of a numbered list),
-        or the end of its paragraph."""
+        or the end of its paragraph. A line that names an id of its own (`unit_name`) has the span of that
+        id's definition, whichever id reached it first: `1. **aux.** ...` is item 1, whether `§1.1.1` or
+        `§aux` is read first. An item of a numbered list that names none is the whole item, even where an id
+        reaches it as a paragraph: `1. ...` under `### Remarks` is one unit as `§1` and as `§Remarks.1`."""
         units = self.units()
         if line in units:
             return units[line]
         if line in self.extra:
             return self.extra[line]
+        name = self.unit_name(Unit(self, line, 8, None, "section", line, False, ""))[0]
+        d = self.readme.find_definition(name[1], name[0] == "layer") if name else None
+        if d is not None and d[0] == line:
+            how = d[3]
+        elif name is None and how.startswith("paragraph") and NUMBERED.match(self.readme.lines[line - 1]):
+            how = "enumerated"
         rd = self.readme
         lines = rd.lines
         self.row(line)
@@ -1568,7 +1583,7 @@ def layer_heading_id(label: str) -> str | None:
     there) or lettered (`Layer A`, `Layer PD`, `Layer ALS.F`, `LETTERED_ID`), which `own_label` does
     not take, since no unit carries such an id; None for any other heading."""
     ids = [c for c in _start_candidates(label, LAYER_LEAD, False)
-           if c[-1].isalnum() and (has_digit(c) or LETTERED_ID_RE.fullmatch(c))]
+           if c[-1].isalnum() and is_id(c)]
     return max(ids, key=len) if ids else None
 
 
@@ -2737,7 +2752,7 @@ def net_list_only(t: str) -> bool:
     rest = "".join(kept)
     for m in NET_TOKEN.finditer(rest):
         word = m.group(0)
-        if not (has_digit(word) or LETTERED_ID_RE.fullmatch(word) or word.lower() in NET_LIST_WORDS):
+        if not (is_id(word) or word.lower() in NET_LIST_WORDS):
             return False
     return not NET_TOKEN.sub("", rest).strip(" \t\n,&–—−-§'’*`/:")
 

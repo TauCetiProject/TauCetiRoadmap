@@ -237,10 +237,10 @@ the reader could not settle.
 - [ ] `PDE.2.4` — §2.4 [B11] Gehring, BMO and VMO (fp: 878aeca86948; needs: none)
 
 ## PolynomialGaloisGroupsPartIII
-- [ ] `PolynomialGaloisGroupsPartIII.1.1` — §1.1 Conjugacy classes of transitive subgroups (fp: 6c08400fea1b; needs: none)
-- [ ] `PolynomialGaloisGroupsPartIII.1.2` — §1.2 Completeness by descent through transitive maximal subgroups (fp: 53fdd0cfc0ee; needs: PolynomialGaloisGroupsPartIII.1.3)
-- [ ] `PolynomialGaloisGroupsPartIII.1.3` — §1.3 The reference family through degree eleven (serves: BelyiMaps; fp: 46c08f824149; needs: none)
-- [ ] `PolynomialGaloisGroupsPartIII.1.4` — §1.4 Completeness and separation of the rows through degree eleven (serves: BelyiMaps; fp: fb3b2650054f; needs: PolynomialGaloisGroupsPartIII.1.1, PolynomialGaloisGroupsPartIII.1.2, PolynomialGaloisGroupsPartIII.1.3)
+- [ ] `PolynomialGaloisGroupsPartIII.1.1` — §1.1 Conjugacy classes of transitive subgroups (fp: 17868207300c; needs: none)
+- [ ] `PolynomialGaloisGroupsPartIII.1.2` — §1.2 Completeness by descent through transitive maximal subgroups (fp: 0cefa0edd19b; needs: PolynomialGaloisGroupsPartIII.1.3)
+- [ ] `PolynomialGaloisGroupsPartIII.1.3` — §1.3 The reference family through degree eleven (serves: BelyiMaps; fp: aaf75de691c0; needs: none)
+- [ ] `PolynomialGaloisGroupsPartIII.1.4` — §1.4 Completeness and separation of the rows through degree eleven (serves: BelyiMaps; fp: 2f17e164f415; needs: PolynomialGaloisGroupsPartIII.1.1, PolynomialGaloisGroupsPartIII.1.2, PolynomialGaloisGroupsPartIII.1.3)
 
 ## ProfiniteCohomology
 - [ ] `ProfiniteCohomology.0.1` — §0.1 Openness (fp: 5304eec21745; needs: none)
