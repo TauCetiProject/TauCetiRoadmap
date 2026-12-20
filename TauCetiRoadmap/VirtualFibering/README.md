@@ -1021,8 +1021,7 @@ FreeGroupsAndLimitGroups §4.11.
   compact ones with toral boundary and finite-volume hyperbolic interior, are virtually fibred (Agol
   2013, Theorem 9.2, discharging `TauCeti.VirtualFiberingConjecture`), from their virtual compact
   specialness and §5.4 in exactly its hypotheses: compact, connected, orientable, irreducible, toral
-  boundary, `π₁` infinite and virtually RFRS. It may use §6.1 for the abundance of fibrations
-  and §3.4 for `Σ¹`.
+  boundary, `π₁` infinite and virtually RFRS.
 - **GeometricTopology** §7.4 states `TauCeti.VirtualFiberingConjecture`; its proof is assembled in
   VirtualPropertiesOfThreeManifoldGroups from §5.4.
 - **TamenessAndTheCoveringTheorem** uses products detected by fundamental groups (§2.2), for the
