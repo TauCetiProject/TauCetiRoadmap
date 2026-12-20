@@ -637,8 +637,10 @@ Let `Q` be the fraction field of `R` (a domain, since `k` is one), on which `W` 
   `f ⊗ g = f · x(g)` for `f ∈ End([x])`, `g ∈ End([y])`. Construct the monoidal functor `Λ` from `𝒟`
   to the additive envelope of `Ω_Q W` with `Λ(s) = [e] ⊕ [s]`, so that `Λ(x̲)` is the sum of the
   `[x̲^e]` over the 01-sequences `e`, and with the images of the generators given in Localized
-  calculus §2 (the `2m_st`-valent vertex in §2.5 and Lemma 2.11 there), and prove that the images
-  satisfy every relation of §2.1.
+  calculus §2 (the `2m_st`-valent vertex in §2.5 and Lemma 2.11 there for a balanced realization,
+  and in §7.3 there for an odd-unbalanced one, where the two products of `m_st` roots that the
+  balanced formulas identify differ by a unit), and prove that the images satisfy every relation
+  of §2.1.
 - **The functor `ℱ`.** Define the `k`-linear graded monoidal functor `ℱ : 𝒟 → BSBim` sending `x̲`
   to `B_{x̲}`, the box `f` to multiplication by `f`, the dots to the multiplication `B_s → R(1)` and
   to `1 ↦ z_s`, the trivalent vertices to `1 ⊗ g ⊗ 1 ↦ ∂_s(g)` type maps and
@@ -1567,7 +1569,7 @@ for the comparison only.
   Proposition 6.8; Theorem 6.9; Remark 6.10; Theorems 6.19–6.21).
 - [EW-Loc] B. Elias and G. Williamson, *Localized calculus for the Hecke category*, Ann. Math.
   Blaise Pascal 30 (2023), arXiv:2011.05432, cited in the numbering of arXiv v2 (Theorem 1.6;
-  §§1, 2, 2.5; Lemma 2.11; §§5, 5.2, 5.3).
+  §§1, 2, 2.5; Lemma 2.11; §§5, 5.2, 5.3, 7.3).
 - [EW-SC] B. Elias and G. Williamson, *Soergel calculus*, Represent. Theory 20 (2016),
   arXiv:1309.0865, cited in the numbering of arXiv v1, which the published version does not
   share (Theorem 2.3; Lemma 2.10; Remark 2.13; Definitions 3.1, 3.5, 3.6, 3.8;
