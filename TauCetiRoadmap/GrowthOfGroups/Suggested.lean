@@ -13,25 +13,27 @@ A family of generators with prescribed values is given as a hypothesis on `P.val
 generating family has to be constructed here.
 
 Stated here: growth functions and submultiplicativity (§1.1); comparison and invariance (§1.2);
-the growth rate (§1.3); free abelian and free groups (§1.4); growth series (§2.1) and their
-product formulas (§2.2); free and free abelian groups (§2.3), the series of `ℤ` being the case
-`d = 1`; cones and regularity (§3.1); rational growth of regular languages (§3.2); geodesic
-normal forms (§3.3); hyperbolic groups (§3.4).
+the growth rate, exponential growth and its passage from a subgroup (§1.3); free abelian and
+free groups (§1.4); growth series (§2.1) and their product formulas (§2.2); free and free
+abelian groups (§2.3), the series of `ℤ` being the case `d = 1`; cones and regularity (§3.1);
+rational growth of regular languages (§3.2); geodesic normal forms (§3.3); hyperbolic groups
+(§3.4).
 
 Stated in a written-out form, the carrier not being at the pins: invariance under quasi-isometry
 (§1.2), for a quasi-isometric embedding given by two inequalities between word lengths, since
-`Group.QuasiIsometric` is QuasiIsometries §5.1; rationality (§§3.2–3.4), with `IsRational`, a
-copy of `Sequences.IsRational` of ClassicalArithmeticCompletion §2.26; hyperbolic groups (§3.4),
-with the four-point condition for the word metric, which HyperbolicGroups §4.1 packages as
-`Group.IsHyperbolic`.
+quasi-isometry of finitely generated groups is CoarseGeometryOfGroupsDictionary §1.4;
+rationality (§§3.2–3.4), with `IsRational`, a copy of `Sequences.IsRational` of
+ClassicalArithmeticCompletion §2.26; hyperbolic groups (§3.4), with the four-point condition for
+the word metric of the family, which is its Gromov hyperbolicity in the sense of
+CoarseGeometryOfGroupsDictionary §§3.1 and 4.1.
 
-Not stated here, for want of `Group.QuasiIsometric`: the invariance of the growth types under
-quasi-isometry (§1.3); that `ℤ^d` and `ℤ^e` are quasi-isometric exactly for `d = e`, and neither
-to a free group of rank at least two (§1.4). Not declared here: the predicates
-`Group.HasPolynomialGrowth` and `Group.HasExponentialGrowth` (§1.3). `one_lt_growthRate_iff`
-writes exponential growth out; the other statements made with the predicates (§§1.3, 1.4) are
-left to the README, as are the radius of convergence (§2.1) and the language of least geodesic
-words (§3.4), which lack no carrier.
+Not stated here, for want of that relation of quasi-isometry: the invariance of the growth types
+under quasi-isometry (§1.3); that `ℤ^d` and `ℤ^e` are quasi-isometric exactly for `d = e`, and
+neither to a free group of rank at least two (§1.4). Not declared here: the predicate
+`Group.HasPolynomialGrowth` (§1.3). `one_lt_growthRate_iff` writes exponential growth out; apart
+from `hasExponentialGrowth_of_subgroup`, the statements made with the two predicates (§§1.3,
+1.4) are left to the README, as are the radius of convergence (§2.1) and the language of least
+geodesic words (§3.4), which lack no carrier.
 -/
 
 namespace TauCetiRoadmap.GrowthOfGroups
@@ -107,6 +109,17 @@ theorem one_le_growthRate [Finite ι] (P : Group.Generators G ι) : 1 ≤ growth
 /-- The growth rate exceeds `1` exactly for exponential growth (§1.3). -/
 theorem one_lt_growthRate_iff [Finite ι] (P : Group.Generators G ι) :
     1 < growthRate P ↔ GrowthLE (fun n ↦ 2 ^ n) (growth P) := by
+  sorry
+
+/-- Exponential growth: for some finite generating family, `2 ^ n` grows at most as fast as the
+growth function (§1.3). -/
+def HasExponentialGrowth (G : Type*) [Group G] : Prop :=
+  ∃ (n : ℕ) (P : Group.Generators G (Fin n)), GrowthLE (fun k ↦ 2 ^ k) (growth P)
+
+/-- A finitely generated group with a subgroup of exponential growth has exponential growth, a
+consequence of `growthLE_growth_subgroup` (§1.3). -/
+theorem hasExponentialGrowth_of_subgroup [Group.FG G] (K : Subgroup G)
+    (h : HasExponentialGrowth K) : HasExponentialGrowth G := by
   sorry
 
 /-- The growth of `ℤ^d` for its standard family (§1.4). -/

@@ -34,14 +34,13 @@ when `f ≼ g` and `g ≼ f`. The headline theorems are these.
 Neighbours:
 - **Mathlib** supplies word lengths, the growth of powers of a finite set in a group (the folder
   `Mathlib/Geometry/Group/Growth`), regular languages with the Myhill–Nerode theorem, and
-  subadditive sequences.
-- **QuasiIsometries** supplies the finiteness of balls, change of generators and quasi-isometries
-  of groups.
+  submultiplicative sequences.
+- **CoarseGeometryOfGroupsDictionary** supplies the finiteness of balls, the change of
+  generators, quasi-isometry of finitely generated groups, slim triangles and hyperbolic groups.
 - **ClassicalArithmeticCompletion** owns rational power series (its §2.26), in which rationality
   of growth series is stated.
 - **KestenAmenabilityAndSpectralRadius** owns the count of words of length `n` that represent the
   identity, and the cogrowth of a free group; this roadmap counts elements, not words.
-- **HyperbolicGroups** supplies hyperbolic groups for §3.4.
 
 How to read the build: Layer 1 is growth functions, their invariance and growth types. Layer 2
 is growth series. Layer 3 is cones, regular languages and rationality.
@@ -49,7 +48,20 @@ is growth series. Layer 3 is cones, regular languages and rationality.
 ## Conventions
 
 - **Generating families** `P : Group.Generators G ι` have finite index type throughout, so that
-  balls are finite (QuasiIsometries §3.1). Word length is Mathlib's `P.wordLength`.
+  balls are finite (CoarseGeometryOfGroupsDictionary §1.4). Word length is Mathlib's
+  `P.wordLength`, and the word metric is `d(g, g') = P.wordLength (g⁻¹ * g')`.
+- **Quasi-isometries.** Finitely generated groups are quasi-isometric in the sense of
+  CoarseGeometryOfGroupsDictionary §1.4: the word metrics of some, equivalently all, finite
+  generating families are quasi-isometric. The statements here take a quasi-isometric embedding
+  `u` with one constant `c : ℕ`: `d(u g, u g') ≤ c * d(g, g') + c` and
+  `d(g, g') ≤ c * d(u g, u g') + c`. An `(L, C)`-quasi-isometric embedding of
+  CoarseGeometryOfGroupsDictionary §1.2 satisfies both for every natural number
+  `c ≥ max(L, L * C)`, and a map that satisfies both with `c ≥ 1` is a `(c, c)`-quasi-isometric
+  embedding. An `(L, C)`-quasi-isometry there and its coarse inverse are
+  `(L, 3C)`-quasi-isometric embeddings.
+- **Hyperbolic groups** are those of CoarseGeometryOfGroupsDictionary §4.1: the word metric of
+  some finite generating family is Gromov hyperbolic. The four-point inequality with constant `δ`
+  is `δ/2`-hyperbolicity in the Gromov-product form of CoarseGeometryOfGroupsDictionary §3.1.
 - **Growth function.** `P.growth n` is the number of `g` with `P.wordLength g ≤ n`, and
   `P.sphereGrowth n` the number with `P.wordLength g = n`. Both are natural numbers.
 - **Comparison.** `Group.GrowthLE f g` says `f n ≤ C * g (C * n)` for some `C : ℕ` and all `n`.
@@ -90,7 +102,7 @@ Define `P.growth n = Nat.card {g // P.wordLength g ≤ n}` and
   `P.growth n = Nat.card G` for all large `n`;
 - `P.sphereGrowth n ≠ 0` for all `n` when `G` is infinite.
 
-*Needs:* QuasiIsometries §3.1; Mathlib `Group.Generators.wordLength`,
+*Needs:* CoarseGeometryOfGroupsDictionary §1.4; Mathlib `Group.Generators.wordLength`,
 `Group.Generators.wordLength_mul_le`, `Finset.add_one_le_card_pow`.
 
 **Checks.**
@@ -111,21 +123,31 @@ equivalence relation. Prove:
   `P` of `G`, `GrowthLE Q.growth P.growth`;
 - **quotients** (`growth_map_le`): for a surjective `f : G →* H`,
   `(P.map f hf).growth n ≤ P.growth n`;
-- **quasi-isometry**: if `Group.QuasiIsometric G H`, with families `P` of `G` and `Q` of `H`,
-  then `GrowthEquiv P.growth Q.growth` (clayMargalit17, Office Hour 12, Exercise 2);
+- **quasi-isometry**: if `G` and `H` are quasi-isometric (Conventions), with families `P` of `G`
+  and `Q` of `H`, then `GrowthEquiv P.growth Q.growth` (clayMargalit17, Office Hour 12,
+  Exercise 2);
 - hence a subgroup of finite index has a growth function equivalent to that of the group.
 
-*Proof sketch of the last but one.* A quasi-isometry `u` of word metrics with constants `(c, b)`
-sends the ball of radius `n` into the ball of radius `c n + b + |u 1|`, and its fibres lie in
-balls of radius `c b`.
+*Proof sketch of the third.* A word `l` has `(P.map f hf).wordProd l = f (P.wordProd l)`, the
+letters of `P.map f hf` being the images of those of `P` (Mathlib's
+`Group.Generators.map_val`). By Mathlib's `Group.Generators.wordLength_le_iff`, an element `h`
+with `(P.map f hf).wordLength h ≤ n` is `(P.map f hf).wordProd l` for a word `l` of length at
+most `n`, so `h = f g` for `g = P.wordProd l`, and `P.wordLength g ≤ n`: the ball of radius `n`
+of `H` is the image of that of `G`.
+
+*Proof sketch of the last but one.* A `(c, b)`-quasi-isometric embedding `u` of word metrics, in
+the form of CoarseGeometryOfGroupsDictionary §1.2, sends the ball of radius `n` into the ball of
+radius `c n + b + |u 1|`, and its fibres lie in balls of radius `c b`.
 
 `Suggested.lean` states the quasi-isometry item for one map, with word lengths in place of the
 word metric (`growthLE_of_quasiIsometricEmbedding`): if `u : G → H` and `c` satisfy
 `Q.wordLength ((u g)⁻¹ * u g') ≤ c * P.wordLength (g⁻¹ * g') + c` and
 `P.wordLength (g⁻¹ * g') ≤ c * Q.wordLength ((u g)⁻¹ * u g') + c` for all `g`, `g'`, then
-`GrowthLE P.growth Q.growth`. A quasi-isometry and a quasi-inverse of it give both directions.
+`GrowthLE P.growth Q.growth`. A quasi-isometry and its coarse inverse give both directions
+(Conventions).
 
-*Needs:* §1.1; QuasiIsometries §§3.3, 3.4, 5.1, 5.2; Mathlib `Group.Generators.map`.
+*Needs:* §1.1; CoarseGeometryOfGroupsDictionary §§1.2, 1.4; QuasiIsometries §5.2; Mathlib
+`Group.Generators.map`, `Group.Generators.map_val`, `Group.Generators.wordLength_le_iff`.
 
 **Checks.**
 
@@ -145,16 +167,21 @@ Define, for a finitely generated group `G`:
 - `P.growthRate : ℝ`, the limit of `(P.growth n : ℝ) ^ (1 / n : ℝ)`.
 
 Prove that the limit exists (`tendsto_growthRate`) and equals the infimum, by submultiplicativity
-and Mathlib's `Subadditive.tendsto_lim`; that `1 ≤ P.growthRate` (`one_le_growthRate`), with
-`P.growthRate ^ n ≤ P.growth n`; and that `1 < P.growthRate` iff `G` has exponential growth
-(`one_lt_growthRate_iff`). Prove that both growth types are invariant under quasi-isometry, pass
-to finitely generated subgroups (polynomial) and from them (exponential), and that a group does
-not have both.
+(§1.1) and Mathlib's `Submultiplicative.tendsto_lim`; that `1 ≤ P.growthRate`
+(`one_le_growthRate`), with `P.growthRate ^ n ≤ P.growth n`, by Mathlib's
+`Submultiplicative.lim_le_rpow`; and that `1 < P.growthRate` iff `G` has exponential growth
+(`one_lt_growthRate_iff`). Prove that both growth types are invariant under quasi-isometry; that
+polynomial growth passes to finitely generated subgroups; that a finitely generated group with a
+subgroup of exponential growth has exponential growth (`hasExponentialGrowth_of_subgroup`); and
+that a group does not have both. In the third of these the group is assumed finitely generated,
+the predicate being false of a group with no finite generating family.
 
-`Suggested.lean` does not declare the two predicates: `one_lt_growthRate_iff` has
+`Suggested.lean` declares `HasExponentialGrowth`, with a family indexed by `Fin n` for some `n`,
+and does not declare `Group.HasPolynomialGrowth`, a proposed name. `one_lt_growthRate_iff` has
 `Group.GrowthLE (2 ^ ·) P.growth` on its right-hand side.
 
-*Needs:* §§1.1–1.2; QuasiIsometries §5.1; Mathlib `Subadditive.tendsto_lim`.
+*Needs:* §§1.1–1.2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `Group.FG`,
+`Submultiplicative.tendsto_lim`, `Submultiplicative.lim_le_rpow`.
 
 **Checks.**
 
@@ -176,8 +203,8 @@ Prove:
 - for `FreeGroup (Fin k)` with the family `FreeGroup.of`,
   `sphereGrowth n = 2 * k * (2 * k - 1) ^ (n - 1)` for `n ≥ 1` (`sphereGrowth_freeGroup`), and
   `growthRate = 2 * k - 1` for `k ≥ 1` (`growthRate_freeGroup`);
-- a group with a subgroup isomorphic to `FreeGroup (Fin 2)` has exponential growth; so
-  `FreeGroup (Fin k)`, `k ≥ 2`, is quasi-isometric to no `Multiplicative (Fin d → ℤ)`.
+- a finitely generated group with a subgroup isomorphic to `FreeGroup (Fin 2)` has exponential
+  growth; so `FreeGroup (Fin k)`, `k ≥ 2`, is quasi-isometric to no `Multiplicative (Fin d → ℤ)`.
 
 In `Suggested.lean` the standard family of `Multiplicative (Fin d → ℤ)` is a family `P` indexed
 by `Fin d` with `P.val i = Multiplicative.ofAdd (Pi.single i 1)`, and the basis of the free group
@@ -186,7 +213,7 @@ is a family with `P.val = FreeGroup.of`.
 The last item, for `d = 1` and `k = 2`, says that `ℤ` and `FreeGroup (Fin 2)` are not
 quasi-isometric; a Check of QuasiIsometries §5.4 points to it.
 
-*Needs:* §§1.2–1.3; QuasiIsometries §§3.1, 5.1; Mathlib `FreeGroup.norm`.
+*Needs:* §§1.2–1.3; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `FreeGroup.norm`.
 
 **Checks.**
 
@@ -195,8 +222,9 @@ quasi-isometric; a Check of QuasiIsometries §5.4 points to it.
 
 ### Dependencies
 
-QuasiIsometries §§3.1, 3.3, 3.4, 5.1, 5.2; Mathlib `Finset.add_one_le_card_pow`,
-`Subadditive.tendsto_lim`.
+CoarseGeometryOfGroupsDictionary §§1.2, 1.4; QuasiIsometries §5.2; Mathlib
+`Finset.add_one_le_card_pow`, `Group.Generators.wordLength_le_iff`, `Group.Generators.map_val`,
+`Submultiplicative.tendsto_lim`, `Submultiplicative.lim_le_rpow`.
 
 ## Layer 2: growth series
 
@@ -280,8 +308,7 @@ Define `P.cone g = {h | P.wordLength (g * h) = P.wordLength g + P.wordLength h}`
   `P.geodesicLanguage.leftQuotient l` is the set of geodesic words with product in `P.cone g`,
   and for a word that is not geodesic it is empty;
 - hence `(Set.range P.cone).Finite` iff `P.geodesicLanguage.IsRegular`, by Mathlib's
-  Myhill–Nerode theorem (`finite_range_cone_iff`; clayMargalit17, Theorem 12.2;
-  neumannShapiro95).
+  Myhill–Nerode theorem (`finite_range_cone_iff`; clayMargalit17, Theorem 12.2).
 
 *Needs:* §1.1; Mathlib `Group.Generators.IsGeodesic`, `Language.leftQuotient`,
 `Language.IsRegular`, `Language.isRegular_iff_finite_range_leftQuotient`.
@@ -306,7 +333,8 @@ the series of `L` is `languageGrowthSeries L`, the name `growthSeries` being tha
 `σ × σ` matrix whose `(p, q)` entry is the number of letters taking `p` to `q`. The number of
 accepted words of length `n` is `u ᵥ* Mⁿ ⬝ᵥ v` for the indicator vectors `u` of the initial state
 and `v` of the accepting states, and `∑ Mⁿ Xⁿ = (1 - M X)⁻¹`, whose entries are quotients of
-polynomials by `det (1 - M X)`, of constant term `1`.
+polynomials by `det (1 - M X)`, of constant term `1` (neumannShapiro95, §4, the proof of
+Proposition 4.2).
 
 *Needs:* ClassicalArithmeticCompletion §2.26; Mathlib `Language.IsRegular`, `DFA`,
 `Matrix.det`, `Matrix.adjugate`.
@@ -341,7 +369,8 @@ it to:
 
 ### 3.4 Hyperbolic groups
 
-Prove, for a hyperbolic group `G` and a generating family `P` with finite index type:
+Prove, for a hyperbolic group `G` (Conventions) and a generating family `P` with finite index
+type:
 - `(Set.range P.cone).Finite` (`finite_range_cone_of_fourPoint`; Cannon);
 - the language of the geodesic words that are least, in the lexicographic order induced by a
   linear order on `ι × Bool`, among the geodesic words with the same product is regular;
@@ -349,7 +378,10 @@ Prove, for a hyperbolic group `G` and a generating family `P` with finite index 
   (`isRational_growthSeries_of_fourPoint`).
 
 `Suggested.lean` states the first and the third with the hypothesis written out: for some `δ`,
-the four-point inequality for the distances `P.wordLength (g⁻¹ * h)`.
+the four-point inequality for the distances `P.wordLength (g⁻¹ * h)`, that is, Gromov
+hyperbolicity of the word metric of `P` (Conventions). Every finite generating family of a
+hyperbolic group satisfies it: the definition asks it of one family, and HyperbolicGroups §4.1
+proves that it does not depend on the family.
 
 *Proof sketch.* Fix `k` large in terms of the hyperbolicity constant. The cone of `g` is
 determined by the *`k`-tail* of `g`, the set of `h` with `P.wordLength h ≤ k` and
@@ -360,7 +392,7 @@ an automaton whose state, after a prefix `l`, is the set of `h` with `P.wordLeng
 that `P.wordProd l * h` is the product of a word of the length of `l`, less than `l`, that has
 stayed within `k` of `l` (epsteinEtAl92, Proposition 2.5.11 and Theorem 3.4.5).
 
-*Needs:* §§3.1–3.3; HyperbolicGroups §§2.2, 4.1.
+*Needs:* §§3.1–3.3; CoarseGeometryOfGroupsDictionary §§3.1, 3.3, 4.1; HyperbolicGroups §4.1.
 
 **Checks.**
 
@@ -369,8 +401,8 @@ stayed within `k` of `l` (epsteinEtAl92, Proposition 2.5.11 and Theorem 3.4.5).
 
 ### Dependencies
 
-Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.1; Mathlib
-`Language`, `DFA`.
+Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictionary §§3.1, 3.3,
+4.1; HyperbolicGroups §4.1; Mathlib `Language`, `DFA`.
 
 ## Downstream consumers
 
@@ -388,13 +420,18 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
   series of regular languages, geodesic normal forms, and cones and rational growth of hyperbolic
   groups (Layer 3).
 - **Supplied by Mathlib at the pin.** Word length; pointwise powers of finite sets and their
-  linear lower bound; subadditive sequences; power series; languages, automata and the
+  linear lower bound; submultiplicative sequences; power series; languages, automata and the
   Myhill–Nerode theorem; free products.
 - **Left to ClassicalArithmeticCompletion.** Rational power series.
 - **Left to KestenAmenabilityAndSpectralRadius.** Return probabilities, cogrowth and the count of
   words representing the identity (clayMargalit17, Office Hour 12, the fourth question of its
   introduction).
-- **Left to QuasiIsometries and HyperbolicGroups.** Quasi-isometries and hyperbolic groups.
+- **Left to CoarseGeometryOfGroupsDictionary.** The word metric with its finite balls and the
+  change of generators, quasi-isometries, quasi-isometry of finitely generated groups, slim
+  triangles and hyperbolic groups.
+- **Left to QuasiIsometries and HyperbolicGroups.** That a subgroup of finite index is
+  quasi-isometric to the group (QuasiIsometries §5.2); that hyperbolicity of the word metric does
+  not depend on the finite generating family (HyperbolicGroups §4.1).
 - **Not in scope.** Gromov's theorem that groups of polynomial growth are virtually nilpotent
   (clayMargalit17, Theorem 12.1), the growth of nilpotent groups, and the dichotomy for solvable
   and linear groups; groups of intermediate growth; context-free languages, unambiguous grammars
@@ -406,12 +443,14 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
 
 ### From Mathlib
 
-- `Group.Generators`, `Group.Generators.map`, `Group.Generators.wordLength`,
+- `Group.Generators`, `Group.Generators.map`, `Group.Generators.map_val`,
+  `Group.Generators.wordLength`, `Group.Generators.wordLength_le_iff`,
   `Group.Generators.wordLength_mul_le`, `Group.Generators.IsGeodesic`, `Group.Generators.wordProd`
   (`Mathlib/GroupTheory/Generators.lean`, `Mathlib/Geometry/Group/WordProd.lean`,
-  `Mathlib/Geometry/Group/WordMetric.lean`).
+  `Mathlib/Geometry/Group/WordMetric.lean`); `Group.FG` (`Mathlib/GroupTheory/Finiteness.lean`).
 - `Finset.add_one_le_card_pow` (`Mathlib/Geometry/Group/Growth/LinearLowerBound.lean`).
-- `Subadditive`, `Subadditive.tendsto_lim` (`Mathlib/Analysis/Subadditive.lean`).
+- `Submultiplicative`, `Submultiplicative.tendsto_lim`, `Submultiplicative.lim_le_rpow`
+  (`Mathlib/Analysis/Subadditive.lean`).
 - `PowerSeries`; `FormalMultilinearSeries.radius`.
 - `Language`, `Language.leftQuotient`, `Language.isRegular_iff_finite_range_leftQuotient`
   (`Mathlib/Computability/MyhillNerode.lean`); `Language.IsRegular`, `DFA`
@@ -422,12 +461,25 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
 
 - `Monoid.CoprodI.boolEquivCoprod` (`TauCeti/GroupTheory/CoprodI.lean`).
 
+### From CoarseGeometryOfGroupsDictionary
+
+- §1.2: `(L, C)`-quasi-isometric embeddings and quasi-isometries, with the translation between
+  the two forms.
+- §1.4: the word metric; finite closed balls for a finite family; the change of generators,
+  which bounds the word length for one family by a multiple of that for a finite one; that a
+  homomorphism between groups with finite generating families is Lipschitz; quasi-isometry of
+  finitely generated groups, which does not depend on the finite families.
+- §3.1: Gromov hyperbolicity and its four-point form.
+- §3.3: slim triangles and their comparison with Gromov's inequality.
+- §4.1: hyperbolic groups, and the slim triangles of vertex geodesics of a Cayley graph.
+
 ### From other roadmaps
 
-- **QuasiIsometries**: §3.1 (finite balls, `WithWordMetric`), §3.3 (change of generators), §3.4
-  (homomorphisms and quotients), §5.1 (`Group.QuasiIsometric`), §5.2 (finite index).
+- **QuasiIsometries**, §5.2: the inclusion of a subgroup of finite index is a quasi-isometry of
+  word metrics.
 - **ClassicalArithmeticCompletion**, §2.26: `Sequences.IsRational`.
-- **HyperbolicGroups**: §2.2 (slim triangles), §4.1 (`Group.IsHyperbolic`).
+- **HyperbolicGroups**, §4.1: hyperbolicity of the word metric of a finite generating family does
+  not depend on the family.
 
 ## References
 
@@ -441,6 +493,7 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; HyperbolicGroups §§2.2, 4.
 - **epsteinEtAl92.** D. B. A. Epstein, J. W. Cannon, D. F. Holt, S. V. F. Levy, M. S. Paterson
   and W. P. Thurston, *Word Processing in Groups*, Jones and Bartlett (1992), Chapters 2 and 3.
 - **neumannShapiro95.** W. D. Neumann and M. Shapiro, *Automatic structures, rational growth, and
-  geometrically finite hyperbolic groups*, Invent. Math. 120 (1995), 259–287.
+  geometrically finite hyperbolic groups*, Invent. Math. 120 (1995), 259–287;
+  arXiv:math/9401201v1, whose numbering is used: §4, Proposition 4.2.
 - **Existing formalization.** Mathlib's `Mathlib/Geometry/Group/Growth` (Y. Dillies, P. Luo and
   E. Rodriguez): growth of powers of finite sets.
