@@ -1,0 +1,23 @@
+[[section]]
+key = "GeometryOfNumbersAndQuadraticArithmetic.4.2"
+from_fp = "c342108820e1"
+to_fp = "3df6a510098f"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 4.2 adds the compact-return targets, compact return in real rank one from the structure of cusps, and Margulis's arithmeticity theorem as targets it must prove, and unipotentPropertyD now carries a full proof route over boxes."
+
+[[section]]
+key = "GeometryOfNumbersAndQuadraticArithmetic.4.2.5"
+from_fp = "8c7ab43ec238"
+to_fp = "3c2ba7bc8ac3"
+fp_rule = 1
+kind = "strengthened"
+note = "Measure classification is now stated for every discrete subgroup, not only lattices, and also asserts that the support of the measure is the orbit."
+
+[[section]]
+key = "GeometryOfNumbersAndQuadraticArithmetic.4.2.6"
+from_fp = "e959ddca4da9"
+to_fp = "085491821595"
+fp_rule = 1
+kind = "editorial"
+note = "Names explicitly the setting of 4.2.4 (connected linear semisimple G, lattice Gamma) that the statement already assumed, and renames no escape to compact return in Needs."
