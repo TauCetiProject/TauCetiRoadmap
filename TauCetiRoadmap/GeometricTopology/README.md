@@ -8826,7 +8826,11 @@ compact-exterior formulation, with the meridian and longitude orientation laws i
 *Needs:* 4.1, 4.3.4, 4.4, 4.9, 4.11; 5.1–5.2 and 5.4 (the cyclic surgery theorem as stated);
 6.2; 8.1 (the Gordon–Luecke filling theorem as stated, for the knot-equivalence consequence only),
 8.2–8.5 and 8.5.1 (the relative JSJ theorem as stated) and 11.2, with 8.3.1's relative Haken and
-peripheral realization. Neither geometrization nor closed hyperbolization is a premise.
+peripheral realization.
+
+The section itself takes neither geometrization nor closed hyperbolization as a premise; the cyclic
+surgery theorem of 5.4 that it uses is proved in the GeometricTopologyPartII roadmap (its §9.1)
+from geometrization as 8.6 states it.
 
 ### 8.6 Geometrization and the Poincaré conjecture
 
