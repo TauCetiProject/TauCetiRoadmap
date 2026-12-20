@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "GeometricTopology"
+kind = "editorial"
+fp_rule = 1
+sections = 103
+digest = "7606abf1871c94f788852f7a63a67ca2056f492262058ea5a0faac10a3a07c90"
+note = "The Layer 4 Dependencies name GarsideTheory and write the TypeAHeckeAlgebras locator as Layers 1 and 2; 4.12 states the same Garside results for the braid groups and now takes them from GarsideTheory as type A instances; the ownership paragraphs say so. No statement changes."
