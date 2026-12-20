@@ -29,9 +29,9 @@ The headline theorems are these.
 The roadmap builds on Mathlib's simple graphs: their induced subgraphs and induced containment,
 cycle graphs, cliques, the clique number, the independence number and the chromatic number.
 QuiverRepresentationsPartII states Dilworth's theorem for finite posets, which gives the
-perfection of complements of comparability graphs. GraphColouring, an open roadmap, proves bounds
-on the chromatic number and leaves perfect graphs to this one. The strong perfect graph theorem is
-not a target.
+perfection of complements of comparability graphs. GraphColouring proves bounds on the chromatic
+number and lists perfect graphs outside its scope. The strong perfect graph theorem is not a
+target.
 
 ## How to read the build
 
@@ -117,6 +117,8 @@ p. 140).
 `SimpleGraph.Embedding.induce`, `SimpleGraph.cycleGraph`, `SimpleGraph.IsClique`,
 `SimpleGraph.neighborSet`, `SimpleGraph.induce`, `SimpleGraph.Reachable`, `Minimal`.
 
+*In Tau Ceti:* `SimpleGraph.IsChordal`, `SimpleGraph.IsSimplicial`, `SimpleGraph.IsSeparator`, `SimpleGraph.IsMinimalSeparator`, `SimpleGraph.IsPerfectEliminationOrder`, `SimpleGraph.IsChordal.induce`, `SimpleGraph.isSeparator_iff`, `SimpleGraph.IsSeparator.mono`, `SimpleGraph.isMinimalSeparator_iff`.
+
 ### 1.2 Dirac's separator theorem
 
 Prove `isChordal_iff_forall_isMinimalSeparator_isClique`: `G` is chordal if and only if every
@@ -149,6 +151,8 @@ length at least four without a chord, which is absurd.
 *Needs:* 1.1; Mathlib `SimpleGraph.IsClique`, `SimpleGraph.Reachable`, `Minimal`. (Proved here,
 except as cited.)
 
+*In Tau Ceti:* `SimpleGraph.isChordal_iff_forall_isMinimalSeparator_isClique`.
+
 ### 1.3 Simplicial vertices
 
 Prove `IsChordal.exists_isSimplicial_not_adj`: for `[Finite V]`, a chordal graph `G` with `G ≠ ⊤`
@@ -173,6 +177,8 @@ of them lies in `Cₐ` (respectively `C_b`), where its neighbourhood is the same
 *Needs:* 1.1, 1.2; Mathlib `SimpleGraph.IsClique`, `SimpleGraph.induce`. (Proved here, except as
 cited.)
 
+*In Tau Ceti:* `SimpleGraph.IsChordal.exists_isSimplicial_not_adj`, `SimpleGraph.IsChordal.exists_isSimplicial`.
+
 ### 1.4 Perfect elimination orderings
 
 Prove `isChordal_iff_exists_isPerfectEliminationOrder`: for `[Finite V]`, `G` is chordal if and
@@ -196,6 +202,8 @@ chordal graph `G − v`.
 
 *Needs:* 1.1, 1.3; Mathlib `SimpleGraph.IsClique`, `SimpleGraph.induce`, `Equiv`. (Proved here,
 except as cited.)
+
+*In Tau Ceti:* `SimpleGraph.isChordal_iff_exists_isPerfectEliminationOrder`.
 
 ### Examples
 
@@ -229,6 +237,8 @@ Define `IsPerfect G` as in the Conventions (Diestel, §5.5, p. 139).
 - The empty set contributes `χ = 0 = ω`, so the graph on the empty vertex type is perfect.
 
 *Needs:* Mathlib `SimpleGraph.induce`, `SimpleGraph.chromaticNumber`, `SimpleGraph.cliqueNum`.
+
+*In Tau Ceti:* `SimpleGraph.IsPerfect`, `SimpleGraph.IsPerfect.induce`, `SimpleGraph.Iso.isPerfect_iff`.
 
 ### 2.2 Chordal graphs are perfect
 
@@ -280,6 +290,8 @@ part of a partial order is a strict order and conversely).
 
 *Needs:* Mathlib `SimpleGraph.fromRel`, `SimpleGraph.fromRel_adj`, `IsStrictOrder`.
 
+*In Tau Ceti:* `SimpleGraph.IsComparabilityGraph`.
+
 ### 3.2 Comparability graphs and their complements are perfect
 
 - `IsComparabilityGraph.isPerfect`: every comparability graph is perfect (Diestel, Chapter 5,
@@ -309,6 +321,8 @@ by the chains gives `χ(Gᶜ[s]) ≤ ω(Gᶜ[s])`.
 `SimpleGraph.IsClique.card_le_cliqueNum`, `SimpleGraph.Coloring.mk`,
 `SimpleGraph.Colorable.chromaticNumber_le`, `SimpleGraph.exists_isNClique_cliqueNum`;
 QuiverRepresentationsPartII §4.3 (`finite_dilworth`). (Proved here, except as cited.)
+
+*In Tau Ceti:* `SimpleGraph.IsComparabilityGraph.isPerfect`, `SimpleGraph.IsComparabilityGraph.isPerfect_compl`.
 
 ### 3.3 Interval graphs
 
@@ -390,6 +404,8 @@ and `(X ∖ {x}) ∪ {x'}` is independent and takes the last colour.
 `SimpleGraph.cliqueNum_le_chromaticNumber`, `SimpleGraph.Colorable.chromaticNumber_le`. (Proved
 here, following the cited route.)
 
+*In Tau Ceti:* `SimpleGraph.replicate`, `SimpleGraph.IsPerfect.replicate`.
+
 ### 4.2 The perfect graph theorem
 
 Prove `isPerfect_compl_iff`: `Gᶜ` is perfect if and only if `G` is (Lovász, 1972; Diestel,
@@ -469,11 +485,11 @@ Already in the libraries and therefore not targets:
   `SimpleGraph.IsIndContained` with its transitivity), cycle graphs, cliques, the clique number,
   the independence number with `SimpleGraph.cliqueNum_compl`, colourings and the chromatic number,
   and the bound `SimpleGraph.cliqueNum_le_chromaticNumber`. Mathlib has no chordal graphs, perfect
-  graphs, comparability graphs or interval graphs, and neither has Tau Ceti.
+  graphs, comparability graphs or interval graphs. Tau Ceti has no interval graphs; it realises
+  1.1–1.4, 2.1, 3.1, 3.2 and 4.1 above, which name its declarations on their *In Tau Ceti:* lines.
 - Tau Ceti's Menger theorem for simple graphs
   (`TauCeti/Combinatorics/SimpleGraph/Connectivity/Menger.lean`) phrases separation by deleting a
-  set of vertices and asking for non-reachability in the induced graph, as `IsSeparator` does here;
-  it has no minimal separators.
+  set of vertices and asking for non-reachability in the induced graph, as `IsSeparator` does here.
 
 Left to other roadmaps:
 
@@ -482,7 +498,7 @@ Left to other roadmaps:
   §1.2) and excludes Dilworth's theorem and treewidth. The minimal `a`–`b` separators here are its
   local vertex separators for a pair of simple-graph vertices, with minimality added; minimal
   separators and their cliques are not stated there.
-- GraphColouring (an open roadmap, not on main) proves bounds on the chromatic number and lists
+- GraphColouring proves bounds on the chromatic number and lists
   perfect graphs outside its scope; this roadmap does not depend on it. Its bound
   `n ≤ χ(G) · α(G)` (its §1.2) is a different statement from 4.3, which bounds `n` by `α · ω`.
 - GraphConnectivityAndFlows §6.7 owns Kőnig's theorem, in a capacitated form, from which Diestel
