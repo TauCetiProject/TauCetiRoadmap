@@ -1241,13 +1241,19 @@ of length `n` over a finite vertex set, with the relations of KLRAlgebras §1.1)
 `TauCeti.KLR.QuiverHeckeAlgebra.Generator`, `TauCeti.KLR.QuiverHeckeAlgebra.mkAlgHom` and
 `TauCeti.KLR.QuiverHeckeAlgebra.e`. These carry the statements of `Suggested.lean`.
 
-The pinned Tau Ceti has no grading on `TauCeti.KLR.QuiverHeckeAlgebra`, so `Suggested.lean` defines
-`generatorDegree` and `quiverHeckeGrading` itself. Tau Ceti main has the grading from 2026-12-08,
-after the pin: `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree`,
-`TauCeti.KLR.QuiverHeckeAlgebra.coloredGenerator` and `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`
-(the span of words in coloured generators of total degree `d`, a `GradedAlgebra` under
-`Fact P.IsHomogeneous`). At the next bump of the Tau Ceti pin these replace the local definitions,
-and `isMixedGrading_quiverHeckeGrading` is stated on `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`.
+The pinned Tau Ceti has the grading of `TauCeti.KLR.QuiverHeckeAlgebra`, in
+`TauCeti/RepresentationTheory/KLR/Grading.lean`: `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree`
+(the degree of a coloured generator), `TauCeti.KLR.QuiverHeckeAlgebra.coloredGenerator` (a
+presentation generator followed by a sequence idempotent) and
+`TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece` (the span of words in coloured generators of total
+degree `d`). For homogeneous parameters, `P.IsHomogeneous`, the pieces grade the algebra
+(`TauCeti.KLR.QuiverHeckeAlgebra.isInternal_gradedPiece`), and under `Fact P.IsHomogeneous` they
+form a `GradedAlgebra` (`TauCeti.KLR.QuiverHeckeAlgebra.instGradedAlgebra`). `Suggested.lean`
+states `isMixedGrading_quiverHeckeGrading` on its own `generatorDegree` and `quiverHeckeGrading`,
+which are the library's `generatorDegree` and `gradedPiece` under local names, with the same
+degrees and the same spans; they differ in form: the local `generatorDegree A g i` takes the
+generator and the colour sequence as two arguments, with `n` implicit, where the library's
+`generatorDegree A n (g, i)` takes them as a pair, with `n` explicit.
 
 ### From TauCetiRoadmap.KLRAlgebras
 

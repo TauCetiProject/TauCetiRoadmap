@@ -606,7 +606,22 @@ Layer 0 (residue degree and the structure adapters):
 
 ### From Tau Ceti
 
-At the pinned commit Tau Ceti proves every target of Layers 0–3; Layer 4 is not there. Files are
+At the pinned commit Tau Ceti proves every target of Layers 0–3. Of Layer 4 it has the definitions
+of 4.1 and 4.2, the same as the roadmap's: `TauCeti.RelativeGaloisSet`, and
+`TauCeti.WreathGaloisSet` with `TauCeti.WreathGaloisSet.mulAction` (`Relative.lean` and
+`Wreath.lean` under `TauCeti/FieldTheory/Galois/GaloisSet/`), and, under
+`TauCeti/NumberTheory/LocalField/EtaleMassFormula/`, `TauCeti.subgroupOrbitDiscriminantExponent`
+(`OrbitWeight.lean`), `TauCeti.RelativeGaloisSet.discriminantExponent` (`Relative.lean`),
+`TauCeti.WreathGaloisSet.conductor` and `TauCeti.wreathMass` (`WreathMass.lean`). In place of
+`WreathGaloisSet.baseMulAction` it has the base Galois set `TauCeti.WreathGaloisSet.base`
+(`Wreath.lean`), which acts on `Fin n` in the same way and through which `conductor` is defined.
+Of the theorems it has `tsum_relativeGaloisSet` of 4.2 as stated (`TauCeti.tsum_relativeGaloisSet`,
+`EtaleMassFormula/Relative.lean`), `wreathMass_one` of 4.1 as stated, under the name
+`TauCeti.wreathMass_one_left`, and the checks `n = 0` and `n = 1` of 4.1 as
+`TauCeti.wreathMass_zero_right` and `TauCeti.wreathMass_one_right` (`WreathMass.lean`). It has
+neither `WreathGaloisSet.IsBaseTransitive` nor `wreathTransitiveMass`, and none of the theorems of
+4.3–4.5: `natCard_base_fibre`, `wreathTransitiveMass_eq`, `wreathMass_recursion` and the headlines
+`wreathMass_two` and `exists_wreathMass_eq_aeval`. Files are
 under `TauCeti/NumberTheory/LocalField/EtaleMassFormula/` unless another directory is given; names
 are in namespace `TauCeti` unless they begin with `IntermediateField.` or `AlgEquiv.`.
 
