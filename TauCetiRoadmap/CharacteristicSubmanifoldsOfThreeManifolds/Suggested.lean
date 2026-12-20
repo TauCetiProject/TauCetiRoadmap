@@ -41,12 +41,13 @@ The following headline theorems are not stated here, each for the reason given.
 - The theorems about compact manifolds with nonempty boundary (the annulus theorem, the
   `I`-bundle theorem, the characteristic submanifold relative to the boundary with
   Calegari–Freedman–Walker's Definition 4.4, Johannson's homotopy equivalence theorem, the union
-  of acylindrical caps of §3.3, Myers' theorem for `1`-manifolds with boundary). The boundary `(𝓡∂ 3).boundary M` of a manifold modelled on
-  `EuclideanHalfSpace 3` is available, and a boundary component can be given as the image of a
-  closed surface, so the hypothesis of the `I`-bundle theorem is expressible; its twisted
-  conclusion needs an `I`-bundle carrier, which the pins lack, and the other theorems need
-  properly embedded surfaces with boundary, boundary patterns, cut manifolds or regluing of
-  `3`-manifolds along surfaces of higher genus, which the pins also lack.
+  of acylindrical caps of §3.3, Myers' theorem for `1`-manifolds with boundary). The boundary
+  `(𝓡∂ 3).boundary M` of a manifold modelled on `EuclideanHalfSpace 3` is available, and a
+  boundary component can be given as the image of a closed surface, so the hypothesis of the
+  `I`-bundle theorem is expressible; its twisted conclusion needs an `I`-bundle carrier, which the
+  pins lack, and the other theorems need properly embedded surfaces with boundary, boundary
+  patterns, cut manifolds or regluing of `3`-manifolds along surfaces of higher genus, which the
+  pins also lack.
 - Johannson's finiteness of the manifolds with nonempty incompressible boundary that share a
   fundamental group (§7.2): the pins have no predicate for a boundary all of whose components are
   incompressible and not spheres, which would have to be encoded through every closed surface
@@ -207,7 +208,7 @@ theorem finite_ambientMappingClassGroup
     (hsf : ¬ IsSeifertFibered M) : Finite (AmbientMappingClassGroup M) := by
   sorry
 
-/-! ## Layer 8: excellent knots -/
+/-! ## Layer 8: excellent `1`-manifolds -/
 
 /-- 8.2 **Myers' theorem** for knots in closed manifolds: every loop in a closed orientable
 `3`-manifold is homotopic to a locally flat knot whose complement is irreducible and atoroidal
