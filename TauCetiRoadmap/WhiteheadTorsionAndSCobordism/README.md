@@ -30,7 +30,7 @@ ring, elementary matrices and Whitehead's lemma, on
 [AlgebraicTopology](../AlgebraicTopology/README.md) for cellular chains, CW pairs and covering
 spaces, and on [CerfTheory](../CerfTheory/README.md) for ordered handle decompositions of a Morse
 function and the single handle moves. It feeds the PseudoIsotopy roadmap, which consumes the
-handle chain complex and the s-cobordism theorem.
+handle chain complex, the Whitney trick with fundamental group and handle trading of Layer 5.
 
 Layer 1 defines the Whitehead group and computes it for the trivial group, torsion-free abelian
 groups and `ℤ/5`. Layer 2 defines the torsion of a based acyclic chain complex over a ring and
@@ -398,13 +398,19 @@ h-cobordism (Conventions 7) is well defined.
 
 ### 5.1 The handle chain complex
 
-For an ordered handle decomposition of W on `M₀` (CerfTheory §3.2a) with universal cover `W̃`,
-define the handle chain complex: in degree λ the free left `ℤ[π₁ W]`-module on the λ-handles, a
-basis being a choice of a lift of each core to `W̃` and an orientation; the differential is given
-by the equivariant intersection numbers `Σ_{g ∈ π} (S̃⁻(q) · g S̃⁺(p)) g` of the attaching sphere
-of a (λ+1)-handle q with the translates of the belt sphere of a λ-handle p in the intermediate
-level of `W̃`. Prove that it is isomorphic, as a based complex, to the cellular complex
-`C_*(W̃, M̃₀)` of the CW structure obtained by collapsing each handle onto its core, and that its
+Let `(W; V₀, V₁)` be a compact connected triad, or a cornered triad with frozen vertical boundary
+(CerfTheory §1.3), with `π = π₁ W` and universal cover `W̃`, and fix an ordered handle
+decomposition of W on `V₀` (CerfTheory §3.2a), on a cornered triad one with no handles meeting the
+collar of the vertical boundary. Define the handle chain complex: in degree λ the free left
+`ℤ[π]`-module on the λ-handles, a basis being a choice of a lift of each core to `W̃` and an
+orientation; the differential is given by the equivariant intersection numbers
+`Σ_{g ∈ π} (S̃⁻(q) · g S̃⁺(p)) g` of the attaching sphere of a (λ+1)-handle q with the translates
+of the belt sphere of a λ-handle p in the intermediate level of `W̃`. Prove that it is a complex of
+based free modules isomorphic, as a based complex, to the cellular complex of `W̃` relative to the
+preimage of `V₀`, or of `V₀ ∪ ∂_vW` on a cornered triad, for the CW structure obtained by
+collapsing each handle onto its core, so that its homology is `H_*(W̃, Ṽ₀)` (on a cornered triad
+`∂_vW ≅ ∂V₀ × [0, 1]` deformation retracts onto `∂V₀ × {0} ⊆ V₀`). For an h-cobordism
+`(W; M₀, M₁)`, closed or in the relative form of Conventions 6, it is acyclic, and prove that its
 torsion is `τ(W, M₀)` as Conventions 7 defines it through a smooth triangulation (Milnor,
 *Whitehead torsion*, Theorem 9.3, p. 391, for the decomposition of a self-indexing Morse function:
 its torsion agrees with that of every smooth triangulation). Prove the effect of the single moves
@@ -413,8 +419,16 @@ the group element g of the band; a cancelling pair adds or removes a summand
 `ℤ[π] --±g--> ℤ[π]`; reordering on disjoint levels changes nothing; so all of them preserve the
 torsion, giving a second proof that it is a diffeomorphism invariant.
 
-*Needs:* §§2.1–2.2, 3.1–3.2; CerfTheory §§3.1, 3.2, 3.2a, 3.5; GeometricTopology §§1.3, 1.3.1 and
-11.3; AlgebraicTopology §§4.1–4.3; Milnor, *h-cobordism*, Theorems 3.14 and 4.8.
+Milnor states these results for triads without vertical boundary. Hatcher–Wagoner use the complex
+and the effect of a slide, `e_q ↦ e_q ± g e_p`, for functions on `M × [0, 1]` equal to the
+projection on `∂M × [0, 1]`, a cornered triad when `∂M` is nonempty (*Pseudo-isotopies of
+compact manifolds*, Chapter II, §1, Lemma 1.2, p. 80, and §2, p. 98). On a general cornered triad
+the proofs are those of the absolute case: the handles, their cores, attaching and belt spheres
+and the bands of slides lie in the complement of the collar of `∂_vW`, where the Morse datum is
+the product (CerfTheory §1.2, uniform interior).
+
+*Needs:* §§2.1–2.2, 3.1–3.2; CerfTheory §§1.2–1.3, 3.1, 3.2, 3.2a, 3.5; GeometricTopology
+§§1.3, 1.3.1 and 11.3; AlgebraicTopology §§4.1–4.3; Milnor, *h-cobordism*, Theorems 3.14 and 4.8.
 
 **Checks.**
 - For a product `M₀ × [0, 1]` with the empty decomposition the complex is zero and `τ = 0`.
@@ -423,20 +437,25 @@ torsion, giving a second proof that it is a diffeomorphism invariant.
 
 ### 5.2 The Whitney trick with fundamental group
 
-Let V be a connected smooth manifold of dimension `p + q`, P and Q closed connected transverse
-submanifolds of dimensions p and q, P simply connected or, more generally, the inclusions
-`P → V` and `Q → V` given with lifts to the universal cover. Two intersection points x, y of
-opposite sign with equal group element (the loop through x and y, along P then Q, is
-null-homotopic in V) can be removed by an ambient isotopy supported near a Whitney disc, provided
+Let V be a connected smooth manifold of dimension `p + q`, possibly with boundary (a level of a
+cornered triad), and P and Q closed connected transverse submanifolds of its interior, of
+dimensions p and q, P simply connected or, more generally, the inclusions `P → V` and `Q → V`
+given with lifts to the universal cover. Two intersection points x, y of opposite sign with equal
+group element (the loop through x and y, along P then Q, is null-homotopic in V) can be removed by
+an ambient isotopy of V supported in a compact subset of the interior near a Whitney disc, provided
 `p + q ≥ 5`, `q ≥ 3`, and either `p ≥ 3` or `p = 2` and `π₁(V − Q) → π₁(V)` is injective. Prove
 the local Whitney move on an embedded framed Whitney disc, the existence of the disc from the
 null-homotopy by general position in dimension `p + q ≥ 5`, its interior made disjoint from P and
 Q, and the framing, as in Milnor, *h-cobordism*, Theorem 6.6 and Lemmas 6.7–6.13, pp. 71–84, with
-simple connectivity of V replaced by the null-homotopy of the Whitney loop. Deduce: if the
+simple connectivity of V replaced by the null-homotopy of the Whitney loop. When `∂V` is nonempty
+the null-homotopy is first pushed off a collar of `∂V`, the inclusion of the interior being a
+homotopy equivalence, and the rest of the construction takes place in the interior. Deduce: if the
 equivariant intersection number of P and Q (with lifts) is a single `±g`, P can be isotoped to meet
-Q transversally in one point.
+Q transversally in one point. Hatcher–Wagoner place the obstruction to cancelling two critical
+points of adjacent indices in `ℤ[π₁ V]` in this way (*Pseudo-isotopies of compact manifolds*,
+Chapter V, §1, Proposition 1.2, p. 175, and its case `k = 0`, p. 176).
 
-*Needs:* §5.1; GeometricTopology §§1.5, 3.3; Milnor, *h-cobordism*, Theorems 6.4 and 6.6.
+*Needs:* §5.1; GeometricTopology §§1.1, 1.5, 3.3; Milnor, *h-cobordism*, Theorems 6.4 and 6.6.
 
 **Checks.**
 - The hypothesis on group elements is needed: two intersection points of opposite sign whose
@@ -449,7 +468,8 @@ Q transversally in one point.
 
 ### 5.3 Handle trading and normal form
 
-For an h-cobordism `(W; M₀, M₁)` of dimension `n + 1 ≥ 6`, prove:
+For an h-cobordism `(W; M₀, M₁)` of dimension `n + 1 ≥ 6`, closed or in the relative form of
+Conventions 6 with all handles away from the collar of the vertical boundary, prove:
 
 - **No 0- and 1-handles.** Cancel each 0-handle against a 1-handle (W is connected), and trade
   each 1-handle for a 3-handle: add a cancelling 2/3 pair, slide the 2-handle so that its
@@ -465,7 +485,13 @@ For an h-cobordism `(W; M₀, M₁)` of dimension `n + 1 ≥ 6`, prove:
   row to another) is realized by a handle slide, multiplying a row by `±g` by changing the lift
   and orientation, and stabilization `A ↦ A ⊕ (1)` by introducing a cancelling pair.
 
-*Needs:* §§5.1–5.2; CerfTheory §§3.2a, 3.5; Milnor, *h-cobordism*,
+Milnor proves these for h-cobordisms without vertical boundary. In the relative form every move
+used (creation and cancellation of pairs, slides, reordering, the Whitney trick of §5.2 in a level,
+and turning W upside down, which exchanges `M₀` and `M₁` and keeps the product structure of the
+vertical boundary) takes place away from the collar of the vertical boundary (CerfTheory §§1.3
+and 3.2a), so the same proofs apply.
+
+*Needs:* §§5.1–5.2; CerfTheory §§1.3, 3.2a, 3.5; Milnor, *h-cobordism*,
 Theorems 7.6, 7.8 and 8.1.
 
 ### 5.4 The s-cobordism theorem
@@ -538,8 +564,10 @@ Prove, for a closed connected smooth manifold `M₀` of dimension `n ≥ 5`:
 
 ## Downstream consumers
 
-The PseudoIsotopy roadmap consumes Layer 1, the handle chain complex of §5.1 and the
-s-cobordism theorem of §5.4. FourManifolds' identification `Wh(1) = Wh(ℤ) = 0` is §§1.2–1.3.
+The PseudoIsotopy roadmap consumes the handle chain complex, the Whitney trick with fundamental
+group and handle trading of §§5.1–5.3, on triads and on cornered triads with frozen vertical
+boundary, and refers to the s-cobordism theorem of §5.4. FourManifolds' identification
+`Wh(1) = Wh(ℤ) = 0` is §§1.2–1.3.
 
 ## Scope and ownership
 
@@ -619,8 +647,8 @@ slides), §3.5 (realization of handle decompositions by Morse data).
 
 ### From TauCetiRoadmap.GeometricTopology
 
-§§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.5 (tubular neighbourhoods), §3.3
-(isotopy extension), §11.3 (smooth triangulations), §11.5 (collapse).
+§1.1 (collars), §§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.5 (tubular
+neighbourhoods), §3.3 (isotopy extension), §11.3 (smooth triangulations), §11.5 (collapse).
 
 ### From TauCetiRoadmap.HilbertCubeAndZSets
 
@@ -664,6 +692,10 @@ ANR), for §§4.1–4.2.
   extension*](http://www.numdam.org/item/PMIHES_1964__22__61_0/), Publ. Math. IHÉS 22 (1964)
   61–79: Theorem 1, p. 62, Theorem 2 and its corollaries, p. 63, with §§2–4 (Theorem 3, p. 69)
   and §§5–6 (Theorem 6, p. 78), for §1.3.
+- A. Hatcher and J. Wagoner, [*Pseudo-isotopies of compact
+  manifolds*](http://www.numdam.org/item/AST_1973__6__1_0/), Astérisque 6 (1973), cited in its
+  own pagination: Chapter II, §1, Lemma 1.2, p. 80, and §2, p. 98 (§5.1); Chapter V, §1,
+  Proposition 1.2, pp. 175–176 (§5.2).
 - M. Kervaire, *Le théorème de Barden–Mazur–Stallings*, Comment. Math. Helv. 40 (1965) 31–42:
   the smooth s-cobordism theorem of §5.4.
 - T. A. Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)
