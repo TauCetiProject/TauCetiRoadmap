@@ -83,7 +83,8 @@ reciprocity map and proves the existence theorem and injectivity.
 - **Pairings put the Kummer or Artin–Schreier–Witt entry first.** For `μ_l ⊂ F`,
   `(a, α)_l = Ψ_F(α)(a^{1/l})/a^{1/l}`; in characteristic `p`, `[w, α)_r = Ψ_F(α)(y) − y` for
   `℘y = w`, `y ∈ W_r`. In dimension one these are the Hilbert symbol of [Serre, *Local Fields*,
-  XIV] and the Schmid–Witt symbol of FunctionFieldArithmetic §4.3.
+  XIV] and the Schmid–Witt symbol of FunctionFieldArithmetic §4.3. The first is the transpose of
+  the norm-residue symbol of ClassicalArithmeticCompletion §1.14: `(a, α)_l = (α, a)_{F,l}`.
 
 ## Layer 1: topologies
 
@@ -138,7 +139,10 @@ Provide the following API.
 the discrete topology on the first factors and the topology induced by 1.1 on `V_F`. It does not
 depend on the parameters; Cauchy sequences converge; multiplication is sequentially continuous.
 For `n ≤ 2`, `Fˣ` is a topological group with a countable base of open subgroups; for `n ≥ 3`
-it is not a topological group.
+it is not a topological group. [Zhukov 2000, §1.4.2, Property (3)] states the last for `m ≥ 3`;
+for `m = 2`, `n = 3` (mixed characteristic) its proof applies unchanged, since it uses only that
+`U_1U_2 = K_{n−1}` for neighbourhoods `U_1, U_2` of `0` in the residue field `K_{n−1}`, of
+dimension at least two [Zhukov 2000, §1.3.2, (3)].
 
 **Checks.**
 
@@ -200,7 +204,8 @@ Provide the following API.
 **Checks.**
 
 - `K_1^top(F) = Fˣ`. Outside the hypothesis this fails: if `char K_{n−1} = 0` the uniquely
-  divisible group `1 + 𝓂_{K_n}` lies in `Λ_1` [Fesenko 2000a, §6.3].
+  divisible group of principal units `1 + 𝔪` of the discrete valuation ring of `F` (for
+  `F = ℚ_p((X))`, `1 + Xℚ_p[[X]]`) lies in `Λ_1` [Fesenko 2000a, §6.3].
 - For a one-dimensional `F`, `K_3(F)` is a nonzero uniquely divisible group
   [Fesenko 2000a, §6.1] while `K_3^top(F) = 0` (2.3): `Λ_3(F)` is all of `K_3(F)`.
 
@@ -322,7 +327,7 @@ for `p ∤ i_l`, the sign coming from moving `dt_l/t_l` into place.
 - Swapping two entries of `{b_1, …, b_n}` changes the sign of the determinant, matching
   `v_F{t_2, t_1} = −1`.
 
-*Needs:* §§1.1–1.3, §§2.1–2.2; HigherLocalClassFieldTheoryFoundations §0.4; FunctionFieldArithmetic §3.1; FormalLaurentPuiseux L2–L3;
+*Needs:* §§1.1–1.3, §§2.1–2.2; HigherLocalClassFieldTheoryFoundations §0.4; FunctionFieldArithmetic §§3.1, 4.3; FormalLaurentPuiseux L2–L3;
 Mathlib `WittVector`, `LaurentSeries`.
 
 ### 2.6 Vostokov's map in mixed characteristic
@@ -564,7 +569,7 @@ norm group is the preimage of `dℤ` under `v_F`. ([Fesenko 2000c, §10.1] names
   another route in mixed characteristic.
 - `{t_1, …, t_n}` generates `K_n^top(F)/N_{F_d/F}K_n^top(F_d) ≅ ℤ/d`.
 
-*Needs:* §§2.2–2.3, §2.9; HigherLocalClassFieldTheoryFoundations §0.6.
+*Needs:* §§2.2–2.3, §2.5, §2.7, §2.9; HigherLocalClassFieldTheoryFoundations §0.6.
 
 ### 3.2 Cyclic extensions of prime degree
 
@@ -834,6 +839,17 @@ is the residue formula of FunctionFieldArithmetic §4.3. The pairing
 finite subgroups of `W_r(F)/℘` are exactly the open subgroups of finite index of `K_n^top(F)`
 containing `p^rK_n^top(F)`.
 
+The sources state nondegeneracy only [Fesenko 2000a, §6.4.3; Fesenko 2000b, §7.2], and [Fesenko
+2000c, §10.5] uses the case `r = 1` of the last clause without proof, so its route is this
+roadmap's own and does not use 5.4. An annihilator of a finite subgroup is open of finite index,
+by the sequential continuity of 2.5. Conversely, let `χ : K_n^top(F)/p → ℤ/p` be a character
+vanishing on an open subgroup. The basis symbols of 2.7 with exponent `i` tend to `0` as
+`t^i → 0` in `F`, so the exponents `i` with `χ ≠ 0` on the symbol of exponent `i` are, after
+negation, the support of an element of `F`. Solving the triangular system of the values of 2.5
+term by term, in the order of the exponents, gives `w ∈ F` with `χ = P_1(w, ·)`; the value on
+`{t_1, …, t_n}` is matched by a constant `a ∈ 𝔽_q`, by the first Check below. For `r > 1`,
+induct along `0 → W_{r−1} → W_r → W_1 → 0` (by `V`), with property (1) of 2.5.
+
 **Checks.**
 
 - For `a ∈ 𝔽_q`, `[a, α)_1 = v_F(α) · Tr_{𝔽_q/𝔽_p}(a)`, both from Parshin's formula (2.5) and
@@ -842,7 +858,7 @@ containing `p^rK_n^top(F)`.
   Schmid–Witt value `[t^{−1}, 1 − t) = −1` through `∂{1 − t_1, t_2} = 1 − t_1`.
 - "Open" alone does not suffice for `n ≥ 2`: on `𝔽_p((t₁))((t₂))` the annihilator of all
   `t_1^k t_2^{−1}`, `k ≥ 1`, is open and contains `pK_2^top(F)`, but has infinite index, since
-  `t_1^k t_2^{−1}` takes the value `−k` on `{1 + t_2 t_1^{−k}, t_2}` and `0` on
+  for `k` prime to `p`, `t_1^k t_2^{−1}` takes the value `−k ≠ 0` on `{1 + t_2 t_1^{−k}, t_2}` and `0` on
   `{1 + t_2 t_1^{−k'}, t_2}` for `k' ≠ k`.
 
 *Needs:* §§2.4–2.5, §2.7, §§4.5–4.6; FunctionFieldArithmetic §§3.1, 4.3.
@@ -889,7 +905,7 @@ norm group by 4.4.
   `ℓ^r`.
 - `v_F^{−1}(dℤ)` is the norm group of `F_d`.
 
-*Needs:* §2.3, §2.9, §4.4, §§5.1–5.3; FunctionFieldArithmetic §3.1; Tau Ceti `TauCeti.kummerMap`.
+*Needs:* §2.3, §2.9, §3.1, §4.4, §§5.1–5.3; FunctionFieldArithmetic §3.1; Tau Ceti `TauCeti.kummerMap`.
 
 ### 5.5 Injectivity
 
@@ -1021,8 +1037,7 @@ It does not own:
 
 ### From ClassFieldTheory and Tau Ceti
 
-- `TauCeti.ClassFieldTheory.artinMap`, `denseRange_artinMap`, `continuous_artinMap`,
-  `classField`, `exists_openSubgroup_artinMap_mem_iff`, and
+- `TauCeti.ClassFieldTheory.artinMap` and
   `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`; the Frobenius convention, Conventions C.6.
 - §7.3: a homomorphism `Kˣ → G_K^ab` sending every uniformizer to a lift of arithmetic Frobenius
   and trivial on each finite abelian `L/K` exactly on `N_{L/K}Lˣ` is `artinMap K`.

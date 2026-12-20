@@ -3,7 +3,8 @@
 **Summary.** An `n`-dimensional local field is a complete discretely valued field whose residue
 field is an `(n − 1)`-dimensional local field, the chain `F = K_n, K_{n−1}, …, K_0` ending in a
 finite field `K_0 = 𝔽_q`. The fields `𝔽_q((t₁))((t₂))` and `ℚ_p{{t}}` are two-dimensional, and
-so are the fraction fields of completed local rings of a surface at a point on a curve. This
+so is the field of a point on a curve on a surface: the fraction field of the completion, along
+the curve, of the localization at the curve of the completed local ring at the point. This
 roadmap builds the material that both class field theories of these fields start from: Fesenko's
 topological theory in HigherLocalClassFieldTheoryFesenko and Kato's cohomological theory in
 HigherLocalClassFieldTheoryKato.
@@ -70,7 +71,7 @@ description of the graded quotients below the top step.
   `F^pur = ⋃_d F_d = ⋃_{(l, p) = 1} F(μ_l)`. `Frob_F ∈ Gal(F^pur/F)` is `ζ ↦ ζ^q` on roots of
   unity of order prime to `p`. These are the extensions of the last residue field, the purely
   unramified extensions of [Zhukov 2000, §1.2]; an extension unramified at the top but not over
-  `K_0`, such as `𝔽_q((t₁))(t₁^{1/ℓ})((t₂))`, is not purely unramified.
+  `K_0`, such as `𝔽_q((t₁))(t₁^{1/ℓ})((t₂))` for a prime `ℓ ≠ p`, is not purely unramified.
 - **Differential forms.** For a field `k` of characteristic `p`, `Ω^j_k` is the `j`-th exterior
   power over `k` of Mathlib's `KaehlerDifferential` of `k` over `𝔽_p`, `Z^j_1 = ker d`,
   `B^j = dΩ^{j−1}_k`, `C : Z^j_1 → Ω^j_k` the Cartier operator and
@@ -83,9 +84,10 @@ Layer 0 holds for every higher local field.
 ### 0.1 Definition
 
 `IsHigherLocalField n F` as in the conventions [Zhukov 2000, §1.1]. The valuative relation of
-`𝓀[F]` is unique (`existsUnique_residue_valuativeRel`): a field that is henselian for two
-independent rank-one valuations is separably closed (F. K. Schmidt), and a higher local field is
-not, having the extensions `F_d`. Dimension one is `IsNonarchimedeanLocalField F` for the
+`𝓀[F]` is unique (`existsUnique_residue_valuativeRel`): for `n ≥ 1`, a field that is henselian for
+two independent rank-one valuations is separably closed (F. K. Schmidt), and a higher local field
+is not, having the extensions `F_d`; for `n = 0`, a finite field carries only the trivial
+valuative relation. Dimension one is `IsNonarchimedeanLocalField F` for the
 valuative topology (`isHigherLocalField_one_iff`), a complete discretely valued field with finite
 residue field being locally compact. With `m` the largest index such that `char K_m = p`, there
 are `n + 1` types: `char F = p` (`m = n`) and `char K_{m+1} = 0` for `0 ≤ m ≤ n − 1`; mixed
@@ -196,7 +198,8 @@ Provide the following API.
 
 ### 0.5 Finite extensions
 
-A finite extension `L` of an `n`-dimensional local field `F`, separable or not, is one. For a
+A finite extension `L` of an `n`-dimensional local field `F`, separable or not, is one
+(`exists_valuativeRel_isHigherLocalField_of_finiteDimensional`). For a
 finite extension `L` of a complete discretely valued field `K`, the valuation of `K` prolongs
 uniquely to `L`, the integral closure of the valuation ring is a discrete valuation ring, free of
 rank `[L : K]`, and `L` is complete [Serre, *Local Fields*, II §2, Proposition 3]; uniqueness of
@@ -209,7 +212,9 @@ With `e_i(L/F) = e(L_i/K_i)` and `f(L/F) = [L_0 : K_0]`,
 
 **Checks.**
 
-- `𝔽_p((t₁))(t₁^{1/ℓ})((t₂))` over `𝔽_p((t₁))((t₂))` has `e_1 = ℓ`, `e_2 = 1`, `f = 1`.
+- `𝔽_p((t₁))(t₁^{1/ℓ})((t₂))` over `𝔽_p((t₁))((t₂))`, `ℓ` prime, has `e_1 = ℓ`, `e_2 = 1`,
+  `f = 1`. For `ℓ = p` it is purely inseparable: the residue extension
+  `𝔽_p((t₁^{1/p}))/𝔽_p((t₁))` is.
 
 *Needs:* §§0.1–0.3; Mathlib `spectralNorm_unique`, `IsIntegralClosure`,
 `IsDiscreteValuationRing`.
@@ -298,18 +303,26 @@ such `K`:
   `(x dy_1/y_1 ∧ ⋯ ∧ dy_{q−1}/y_{q−1}, 0) ↦ {1 + π^m x̃, ỹ_1, …, ỹ_{q−1}}` and
   `(0, x dy_1/y_1 ∧ ⋯ ∧ dy_{q−2}/y_{q−2}) ↦ {1 + π^m x̃, ỹ_1, …, ỹ_{q−2}, π}`, for lifts `x̃`,
   `ỹ_i`, is well defined and onto. It depends on `π`. The proof is the symbol calculus of
-  (4.1)–(4.6), with `(1 + π^m x)^p ≡ 1 + pπ^m x^p` modulo higher terms.
-- **Below the top** [(4.7)]. For `0 < m < e'`, `ρ_m` factors through `Ω^{q−1}_k` if `p ∤ m`
-  (it kills the second summand), and through `Ω^{q−1}_k/Z^{q−1}_1 ⊕ Ω^{q−2}_k/Z^{q−2}_1` if
+  (4.1)–(4.6), with `(1 + π^m x)^p ≡ 1 + π^{mp} x^p` modulo `π^{mp+1}` when
+  `m(p − 1) < e` [(4.4)], and, for `e/(p − 1)` an integer,
+  `(1 + π^{e/(p−1)} x)^p ≡ 1 + (a x + x^p) π^{e'}` modulo `π^{e'+1}`, `a` the residue of `pπ^{−e}`
+  [proof of (5.1)].
+- **Below the top** [(4.7)]. For `0 < m < e'`, `ρ_m` factors through `Ω^{q−1}_k` if `p ∤ m`:
+  its restriction to the first summand is already onto, and
+  `ρ_m(0, ω) = (−1)^{q+1} m^{−1} ρ_m(dω, 0)`, so `ρ_m` kills the pairs `(dω, (−1)^q m ω)`
+  [(4.5)(ii), (4.7) with `s = 0`]; and through `Ω^{q−1}_k/Z^{q−1}_1 ⊕ Ω^{q−2}_k/Z^{q−2}_1` if
   `p ∣ m`.
 - **The top and above** [(5.1)]. `U^m k_q(K) = 0` for `m > e'`. If `e'` is an integer, `ρ_{e'}`
   kills `(1 + aC)Z^{q−1}_1 ⊕ (1 + aC)Z^{q−2}_1`, where `a` is the residue of `pπ^{−e}`.
-- **Depth zero.** `(λ_π, ∂) : gr^0 k_q(K) → k_q(k) ⊕ k_{q−1}(k)` is an isomorphism, inverse to
-  the lift `({ȳ_1, …, ȳ_q}, {z̄_1, …, z̄_{q−1}}) ↦ {ỹ_1, …, ỹ_q} + {z̃_1, …, z̃_{q−1}, π}`. The
-  specialization `λ_π` and the residue `∂` (K2SymbolsBrauer §9.11) kill `U^1`, since
-  `∂{1 + πx, y_1, …, y_{q−1}} = 0` and `λ_π{1 + πx, …} = 0`, and the lift is onto because
-  `𝒪_Kˣ` is generated by lifts and `1 + π𝒪_K`. With the differential symbol
-  (KTheoryFiniteLocalFields §3.0), `gr^0 k_q(K) ≅ ν_k(q) ⊕ ν_k(q − 1)` [Bloch–Kato 1986, (5.3)].
+- **Depth zero.** `(λ_π, ∂) : gr^0 k_q(K) → k_q(k) ⊕ k_{q−1}(k)` is an isomorphism. Integrally, the
+  kernel of `(λ_π, ∂)` on `K_q(K)` is `U^1 · K_{q−1}(K)` already at the pin
+  (`Valuation.serreMap_eq_zero_iff_of_mem_degree`), so what is left is the reduction modulo `p` and
+  the surjectivity. It is inverse to the lift `({ȳ_1, …, ȳ_q}, {z̄_1, …, z̄_{q−1}}) ↦ {ỹ_1, …, ỹ_q}
+  + {z̃_1, …, z̃_{q−1}, π}`. The specialization `λ_π` and the residue `∂` (K2SymbolsBrauer §9.11)
+  kill `U^1`, since `∂{1 + πx, y_1, …, y_{q−1}} = 0` and `λ_π{1 + πx, …} = 0`, and the lift is onto
+  because `𝒪_Kˣ` is generated by lifts and `1 + π𝒪_K`. With the differential symbol
+  (KTheoryFiniteLocalFields §3.0; Tau Ceti `TauCeti.MilnorK.dlog`), `gr^0 k_q(K) ≅ ν_k(q) ⊕ ν_k(q −
+  1)` [Bloch–Kato 1986, (5.3)].
 - **Products.** `U^m k_q(K) · U^{m'} k_r(K) ⊆ U^{m+m'} k_{q+r}(K)` for the product of Milnor
   K-groups, and on graded pieces the product is given on the images of `ρ_m` and `ρ_{m'}` by the
   symbol computation of [Bloch–Kato 1986, proof of (5.2)], which 2.3 uses.
@@ -323,21 +336,21 @@ such `K`:
   valuation, and `kˣ/p = 0` for `k` perfect.
 
 *Needs:* K2SymbolsBrauer §§5.4, 9.11; KTheoryFiniteLocalFields §3.0; Mathlib `KaehlerDifferential`,
-`exteriorPower`.
+`exteriorPower`; Tau Ceti `Valuation.serreMap_eq_zero_iff_of_mem_degree`, `TauCeti.MilnorK.dlog`.
 
 ### 2.2 The top symbol is nonzero
 
 Let `F` be an `n`-dimensional local field of mixed characteristic with `μ_p ⊂ F`, and `k = K_{n−1}`.
-Then `k_{n+1}(F) ≠ 0`. Since `[k : k^p] = p^{n−1}`, `Ω^n_k = 0` and `Z^{n−1}_1 = Ω^{n−1}_k`, so by
-2.1 every graded piece of `k_{n+1}(F)` below `e'` vanishes, and the statement is that
-`U^{e'} k_{n+1}(F) = k_{n+1}(F)` is nonzero. This is the input that [Bloch–Kato 1986, §5, proof
-of (5.2)] takes from [Kato 1980, §1, Theorem 2] and [Kato 1982, p. 227]; [Nakamura 2000, §4.4.1]
-reduces the case `n ≥ 2` to `n = 1`, where `k_2(F) = Br(F)[p] = ℤ/p`, by a cohomological residue
-[Kato 1980, §1.4; Kato 1982, §3]. Those papers are not followed here. The route below uses the
-norm residue isomorphism, the Hochschild–Serre spectral sequence and differential forms on `k`,
-and nothing from Kato's invariant or duality. Write `G_k = Gal(k^s/k)`, `F_ur` the maximal
-unramified extension of `F`, with `Gal(F_ur/F) ≅ G_k` (LocalFieldsRamificationPartII §2.2), and
-`μ_p^{⊗j} ≅ ℤ/p` as `G_F`-modules through `ζ_p ∈ F`.
+Then `k_{n+1}(F) ≠ 0` (`exists_mem_degree_forall_ne_nsmul`). Since `[k : k^p] = p^{n−1}`, `Ω^n_k =
+0` and `Z^{n−1}_1 = Ω^{n−1}_k`, so by 2.1 every graded piece of `k_{n+1}(F)` below `e'` vanishes,
+and the statement is that `U^{e'} k_{n+1}(F) = k_{n+1}(F)` is nonzero. This is the input that
+[Bloch–Kato 1986, §5, proof of (5.2)] takes from [Kato 1980, §1, Theorem 2] and [Kato 1982, p. 227];
+[Nakamura 2000, §4.4.1] reduces the case `n ≥ 2` to `n = 1`, where `k_2(F) = Br(F)[p] = ℤ/p`, by a
+cohomological residue [Kato 1980, §1.4; Kato 1982, §3]. Those papers are not followed here. The
+route below uses the norm residue isomorphism, the Hochschild–Serre spectral sequence and
+differential forms on `k`, and nothing from Kato's invariant or duality. Write `G_k = Gal(k^s/k)`,
+`F_ur` the maximal unramified extension of `F`, with `Gal(F_ur/F) ≅ G_k`
+(LocalFieldsRamificationPartII §2.2), and `μ_p^{⊗j} ≅ ℤ/p` as `G_F`-modules through `ζ_p ∈ F`.
 
 Targets:
 
@@ -513,8 +526,9 @@ It does not own:
   `𝓀[F]`, `Valued.mk'`; `IsNonarchimedeanLocalField`; `LaurentSeries` with
   `LaurentSeries.valued`; `WittVector`; `spectralNorm_unique`; `GaloisField`;
   `IsCyclotomicExtension`; `KaehlerDifferential`, `exteriorPower`; `Field.absoluteGaloisGroup`.
-- Tau Ceti: `TauCeti.zHat`; `TauCeti.MilnorK`, `Valuation.milnorResidue`,
-  `Valuation.milnorSpecialization`.
+- Tau Ceti: `TauCeti.zHat`; `TauCeti.MilnorK`, `TauCeti.MilnorK.degree`, `TauCeti.MilnorK.dlog`,
+  `Valuation.milnorResidue`, `Valuation.milnorSpecialization`,
+  `Valuation.serreMap_eq_zero_iff_of_mem_degree`.
 
 ## References
 

@@ -1902,7 +1902,7 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
 - §11.9: for every prime `p` and every field `F` of characteristic `p`, `H²(G_F, ℤ/p) = 0` and
   `TauCeti.cohomologicalDimensionAt p (Field.absoluteGaloisGroup F) ≤ 1`, from the Artin–Schreier
   sequence `0 → 𝔽_p → Fˢ → Fˢ → 0` and the vanishing of `Hⁱ(G_F, Fˢ)` for `i ≥ 1` (Serre, *Galois
-  Cohomology*, II §2.2, Proposition 3 and Corollary 1). Used in §3.5.
+  Cohomology*, II §2.2, Proposition 3). Used in §3.5.
 
 ## References
 
@@ -1928,7 +1928,7 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
   Publications Mathématiques de l'IHÉS 32 (1967): Lemma 17.7.5, pp. 73–74; Proposition 17.7.7,
   pp. 74–75; Proposition 18.6.8, p. 139; Proposition 18.6.14, p. 141.
 - **serre-cg**: J.-P. Serre, *Galois Cohomology*: I §3.4, Proposition 16; II §2.2,
-  Proposition 3 and Corollary 1.
+  Proposition 3.
 - **stacks-more-flatness**: The Stacks Project Authors, *More on Flatness*: Lemma 38.10.9
   (tag 05I7), Theorem 38.13.6 (tag 05IK), Lemma 38.13.7 (tag 05IL), and Proposition 38.13.10
   (tag 053G).

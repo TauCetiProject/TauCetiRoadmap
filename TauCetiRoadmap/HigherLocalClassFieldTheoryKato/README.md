@@ -283,11 +283,18 @@ by embedding such a field `k`, of transcendence degree `d` with a separating tra
 `t_1, …, t_d`, into a finite separable extension `k''` of `𝔽_p((t_1))⋯((t_d))`, which keeps the
 `p`-basis, so that `Ω_k → Ω_{k''}` and `Ω_k/Z_1 → Ω_{k''}/Z_1` are injective, and `K` into a
 complete discretely valued field `K'' ⊇ K` with uniformizer `π` and residue field `k''`, which
-exists for every extension of residue fields by Cohen's structure theory, a
+exists by the residue-field extension below, a
 `(d + 1)`-dimensional local field to which HigherLocalClassFieldTheoryFoundations §2.3 applies;
 and the case `char K = p`, where `k_q(K) ≅ ν_K(q) ⊆ Ω^q_K` by the differential symbol
 (KTheoryFiniteLocalFields §3.0) and the computation is one of differential forms on
 `K = k((π))`. Surjectivity of each `ρ` is symbol calculus [Kato 2000, Lemma 8 (1), (3)].
+
+**Extension of the residue field.** A target of this section: for a complete discretely valued
+field `K` with residue field `k` and any field extension `k''/k`, there is a complete discretely
+valued field `K'' ⊇ K` with `e(K''|K) = 1`, so that a uniformizer of `K` is one of `K''`, and
+residue field `k''` over `k`. [Matsumura, *Commutative Ring Theory*, Theorem 29.1] gives a
+discrete valuation ring `B ⊇ 𝒪_K` whose maximal ideal is `π B` and whose residue field is `k''`
+over `k`; `K''` is the fraction field of the completion of `B`.
 
 **Checks.**
 
@@ -318,7 +325,13 @@ Targets:
   bijective on the part prime to `char k`; if `char k = p`, it is injective on the `p`-part with
   image the `p`-part of `ker(H^q(K) → H^q(K_ur))`;
 - the exact sequence of [Kato 2000, Lemma 11 (1)],
-  `0 → H^q_m(k) → H^q_{m,ur}(K) → H^{q−1}_m(k) → 0`, `H^q_{m,ur}(K) = ker(H^q_m(K) → H^q_m(K_ur))`;
+  `0 → H^q_m(k) → H^q_{m,ur}(K) → H^{q−1}_m(k) → 0`, `H^q_{m,ur}(K) = ker(H^q_m(K) → H^q_m(K_ur))`,
+  on the `char k`-primary part for every `q ≥ 1` and on the part prime to `char k` for `q ≥ 2`,
+  where `H^q_m(K_ur) = 0` because `cd_ℓ G_{K_ur} ≤ 1` for `ℓ ≠ char k`, so that
+  `H^q_{m,ur}(K) = H^q_m(K)`. For `q = 1` and `m` prime to `char k` it fails:
+  `H^1_{m,ur}(K) = i_K^k(H^1_m(k))` is the first summand of
+  `H^1_m(K) ≅ H^1_m(k) ⊕ H^0_m(k)`, and the second summand, the tame characters, is ramified.
+  [Kato 2000, Lemma 11 (1)] states the sequence for every `q ≥ 1`;
 - **the top degree**: if `char k = p` and `[k : k^p] = p^{d−1}`, then `H^{d+1}(K_ur)` has no
   `p`-torsion, so `i` is onto in degree `d + 1` and `H^{d+1}(K) ≅ H^{d+1}(k) ⊕ H^d(k)`
   [Kurihara 2000, §5.1, Corollary]. In mixed characteristic this comes from §1.1 (4)–(5) over
@@ -408,7 +421,8 @@ unramified characters `χ` (§1.4).
 
 ### Dependencies
 
-Layer 0; HigherLocalClassFieldTheoryFoundations §§0.1, 2.1, 2.3; LocalFieldsRamificationPartII §§1.2, 2.2.
+Layer 0; HigherLocalClassFieldTheoryFoundations §§0.1, 2.1, 2.3; LocalFieldsRamificationPartII
+§§1.2, 2.2.
 
 ## Layer 2: reciprocity
 
@@ -436,7 +450,7 @@ Mathlib `Field.absoluteGaloisGroupAbelianization`.
 
 ### 2.2 Norms in cyclic extensions of prime degree
 
-[Kurihara 2000, §5.2; Kato 1980, §1 and p. 669; Kato 2000, Lemma 17; Serre, *Local Fields*,
+[Kurihara 2000, §5.2; Kato 1979, §1; Kato 1980, p. 669; Kato 2000, Lemma 17; Serre, *Local Fields*,
 V §3]. Let `K` be a complete discrete valuation field with residue field `k` of characteristic
 `p`, and `L/K` cyclic of degree `p` with generator `σ`, not unramified. Either `L/K` is totally
 ramified (case (i)), `h` a uniformizer of `L`, `f = 1`; or the residue extension is purely
@@ -470,13 +484,14 @@ finite abelian `L/F`, `Ψ_{L/F}` induces an isomorphism `K_n(F)/N_{L/F}K_n(L) �
   `n`; as `ℓK_n(F)` is a norm, it suffices to work modulo `ℓ`, with
   `K_n(F)/ℓ ≅ K_n(k)/ℓ ⊕ K_{n−1}(k)/ℓ` (K2SymbolsBrauer §§9.11, 9.17) for `ℓ ≠ char k` and
   `U^0/U^1 ≅ k_n(k) ⊕ k_{n−1}(k)` (§1.1 (1)) for `ℓ = char k`. If `L/F` is totally ramified
-  and `ℓ ≠ char k`, likewise through `N_{L/F}π_L`. If `ℓ = p = char k`, by §2.2 and `H^n(k, ℤ/p(n − 1))` having
-  order `p` (§1.4). For abelian `L/F`, the index is at most `[L : F]` by a tower of cyclic steps.
+  and `ℓ ≠ char k`, likewise through `N_{L/F}π_L`. If `ℓ = p = char k`, by §2.2 and
+  `H^n(k, ℤ/p(n − 1))` having order `p` (§1.4). For abelian `L/F`, the index is at most
+  `[L : F]` by a tower of cyclic steps.
 - **Surjectivity.** `Ψ_{L/F}` is onto when every nonzero character `χ` of `Gal(L/F)` has
   `{χ, α} ≠ 0` for some `α ∈ K_n(F)`; replacing `χ` by a multiple, `χ` has prime order `ℓ`. For
-  `ℓ = p` and `char F = 0`, adjoin `ζ_p` (degree prime to `p`, §0.4); then `χ` is Kummer, `a` its
-  radicand, and `{a, x} ≠ 0` in `k_{n+1}(F) = U^{e'}k_{n+1}(F)`, which has order `p`, for some
-  `x ∈ K_n(F)`, by the symbol computations of [Kurihara 2000, §5.2] in the cases
+  `ℓ = p = char k` and `char F = 0`, adjoin `ζ_p` (degree prime to `p`, §0.4); then `χ` is
+  Kummer, `a` its radicand, and `{a, x} ≠ 0` in `k_{n+1}(F) = U^{e'}k_{n+1}(F)`, which has order
+  `p`, for some `x ∈ K_n(F)`, by the symbol computations of [Kurihara 2000, §5.2] in the cases
   `a ∉ U^1`, `a ∈ U^i ∖ U^{i+1}` with `p ∤ i` or `p ∣ i`, and `a ∈ U^{e'}`. For `ℓ ≠ char k`,
   through `K_{n+1}(F)/ℓ = K_n(k)/ℓ`; for `char F = p = ℓ`, by Artin–Schreier theory and the same
   computation.
@@ -554,8 +569,9 @@ essentially small, `ind(C)` is equivalent to Mathlib's `CategoryTheory.Ind C` an
 of `C` with `p R = 0` such that, through `x ↦ x^p`, `R` is a free module of finite rank over
 itself, `R = [e, R]`, and `A` a ring with a nilpotent ideal `I`, `A/I = R`, with every
 `I^i/I^{i+1}` free of finite rank over `R`. Then there is a ring object `A` with `j : A ≅ [e, A]`
-and `θ : A → R` such that `[X, A]` is formally étale over `A` with
-`[X, A]/I[X, A] ≅ [X, R]` for every `X`; the triple is unique up to unique isomorphism; `A` is
+and `θ : A → R` such that `[e, θ] ∘ j` is the projection `A → A/I = R`, and `[X, A]` is
+formally étale over `A` with `[X, A]/I[X, A] ≅ [X, R]` for every `X`; the triple is unique up to
+unique isomorphism; `A` is
 isomorphic, as an object, to a finite power of `R`; and with finite limits in `C`, "free of
 finite rank" can be weakened to "direct summand of a free module of finite rank". The
 construction is `W_n([X, R]) ⊗_{W_n(R)} A`.
@@ -719,11 +735,12 @@ valuation field with residue field `k`, `m ≠ 0`, and write `k'` for the residu
 - **Functors on `E(K)`.** `H^r_{m,ur}(K') = ker(H^r_m(K') → H^r_m(K'_ur))` and the quotient
   `H^r_m/H^r_{m,ur}`; `I^r_m(K') = H^r_m(k')` with the restrictions `res_{k''/k'}` as transition
   maps, and `J^r_m(K') = H^r_m(k')` with transition maps `e(K''|K') · res_{k''/k'}`.
-- **Lemma 11.** (1) For `r ≥ 1`, the sequence `0 → I^r_m → H^r_{m,ur} → J^{r−1}_m → 0` of §1.2
-  is an exact sequence of functors. (2) `J^r_m` is in `N_{1,K}` for `r ≥ 0`. (3) For `q, r ≥ 1`,
-  `I^r_m` is in `N_{q,K}` exactly when `H^r_m`, as a functor on `E(k)`, is in `N_{q−1,k}`: by
-  `1 + 𝔪_K ⊆ N_{L/K}Lˣ` for unramified `L/K` and the split exact sequence
-  `0 → K_q(k) → K_q(K)/U^1K_q(K) → K_{q−1}(k) → 0`.
+- **Lemma 11.** (1) The sequence `0 → I^r_m → H^r_{m,ur} → J^{r−1}_m → 0` of §1.2 is an exact
+  sequence of functors on the `p`-primary part for `r ≥ 1` and on the part prime to `p` for `r ≥ 2`;
+  on the part prime to `p` with `r = 1`, `H^1_{m,ur} = I^1_m` (§1.2). (2) `J^r_m` is in `N_{1,K}`
+  for `r ≥ 0`. (3) For `q, r ≥ 1`, `I^r_m` is in `N_{q,K}` exactly when `H^r_m`, as a functor on
+  `E(k)`, is in `N_{q−1,k}`: by `1 + 𝔪_K ⊆ N_{L/K}Lˣ` for unramified `L/K` and the split exact
+  sequence `0 → K_q(k) → K_q(K)/U^1K_q(K) → K_{q−1}(k) → 0`.
 - **Lemma 13.** For a finite field `K` and an object `X` of `F_∞`, `Γ_q([X, 𝐊]) = 0` for `q ≥ 2`,
   and the norm `[X, 𝐋]ˣ → [X, 𝐊]ˣ` is onto for every finite `L/K`.
 
@@ -759,13 +776,22 @@ valuation field with residue field `k` of characteristic `p`, `π` a uniformizer
   `coker(U^1K_r(K) → H^r_p(K)) ≅ ν_{r−1}(k)` [Kato 1982], where
   `ν_s(k) = ker(F − 1 : Ω^s_k → Ω^s_k/dΩ^{s−1}_k)` (§0.3), which the differential symbol of
   KTheoryFiniteLocalFields §3.0 identifies with `K_s(k)/p`.
-- **Proposition 6.** For `q, r ≥ 1` and `m ≠ 0`, if `[k : k^p] ≤ p^{q+r−2}`, then
-  `H^r_m/H^r_{m,ur}` is in `N_{q,K}`, and, if `K` is an `n`-dimensional local field with
-  `n ≥ 1`, in `N^∞_{q,K}`. The proof reduces to `m = p` (for `m` prime to `p`,
-  `H^r_m = H^r_{m,ur}`), proves `U^1Γ_q([X, 𝐊]) ⊆ N_q(w, [X, 𝐊])` for standard `w` from the
-  norm computations of §2.2 carried out for the rings `[X, 𝐋]` in place of `L`, together with
-  Lemma 7 of §3.6, and reduces a general `w` to standard ones along towers of `p`-th roots of
-  a `p`-basis of `k`, by Lemma 14 and §1.3 [Kato 2000, §4.2, Steps 1–5, Lemmas 15–20].
+- **Proposition 6.** For `q, r ≥ 1` and `m ≠ 0`, if `[k : k^p] ≤ p^{q+r−2}`, then `H^r_m/H^r_{m,ur}`
+  is in `N_{q,K}`, and, if `K` is an `n`-dimensional local field with `n ≥ 1`, in `N^∞_{q,K}`. For
+  `m` prime to `p` and `r ≥ 2`, `H^r_m = H^r_{m,ur}` (§1.2). For `m = ℓ` a prime `≠ p` and `r = 1`,
+  the quotient `H^1_ℓ/H^1_{ℓ,ur} ≅ H^0_ℓ(k)` is the group of tame characters, and it is in
+  `N^∞_{q,K}` for every `q ≥ 1`: after adjoining `ζ_ℓ` (degree prime to `ℓ`, Lemma 10 (1)) it is
+  generated by the class of the Kummer character of a uniformizer `π`, which maps to `0` over
+  `K(π'^{1/ℓ})` for every uniformizer `π' = uπ`, `u ∈ 𝒪_Kˣ`, since the Kummer character of `u` is
+  unramified. `U^1Γ_q([X, 𝐊])` is `ℓ`-divisible (Lemma 8 (2)), so it lies in `N_{K(π'^{1/ℓ})/K}Γ_q`.
+  The norm of `{π'^{1/ℓ}, y_2, …, y_q}` is `{π', y_2, …, y_q} + {(−1)^{ℓ−1}, y_2, …, y_q}`; the
+  difference of two such norms for `π'` and `π` is `{u, y_2, …, y_q}`, so every symbol with a unit
+  first entry is in the norm group, and then so is every `{π', y_2, …, y_q}`. These symbols generate
+  `Γ_q([X, 𝐊])`, by `[X, 𝐊]ˣ ≅ [X, 𝒪_K]ˣ × Γ(Spec R, ℤ)`, `R = [X, 𝒪_K]/π` (Proposition 4 of §3.6).
+  Otherwise the proof reduces to `m = p`, proves `U^1Γ_q([X, 𝐊]) ⊆ N_q(w, [X, 𝐊])` for standard `w`
+  from the norm computations of §2.2 carried out for the rings `[X, 𝐋]` in place of `L`, together
+  with Lemma 7 of §3.6, and reduces a general `w` to standard ones along towers of `p`-th roots of a
+  `p`-basis of `k`, by Lemma 14 and §1.3 [Kato 2000, §4.2, Steps 1–5, Lemmas 15–20].
 
 **Checks.**
 
@@ -774,7 +800,7 @@ valuation field with residue field `k` of characteristic `p`, `π` a uniformizer
   inseparable of degree `p`, and it stays so after every extension of degree prime to `p`;
   a standard class with `r = 1` is of type (i), with a totally ramified extension.
 
-*Needs:* §§4.1–4.2, §0.3, §§1.1, 1.3, 2.2, 3.6; KTheoryFiniteLocalFields §3.0.
+*Needs:* §§4.1–4.2, §0.3, §§1.1–1.3, 2.2, 3.6; KTheoryFiniteLocalFields §3.0.
 
 ### 4.5 Openness of norm groups
 
@@ -784,7 +810,7 @@ valuation field with residue field `k` of characteristic `p`, `π` a uniformizer
   is in `L^∞_{q,K}` if `q + r = n + 1` and in `N^∞_{q,K}` if `q + r > n + 1`: for finite `K` by
   Lemma 13; for `n ≥ 1`, `H^r_{m,ur}` by Lemma 11 (1), the induction hypothesis for `I^r_m` and
   `J^{r−1}_m`, Lemma 8 of §3.6 and `U^1Γ_q([X, 𝐊]) ⊆ N_{L/K}Γ_q([X, 𝐋])` for unramified `L/K`,
-  and `H^r_m/H^r_{m,ur}` by Proposition 6.
+  and `H^r_m/H^r_{m,ur}` by Proposition 6, including, for `r = 1`, its tame characters.
 - **Proposition 1.** For a complete discrete valuation field `K` with residue field `k`, `q ≥ 1`
   and `r ≥ 0`, `(N^r_q, K)` holds exactly when `(N^r_{q−1}, k)` does: from Proposition 6,
   Lemma 10 and Lemma 11, using that `H^r_{p^i}(k)` is the `p^i`-torsion of `H^r(k)` (§0.4).
@@ -956,7 +982,9 @@ It does not own:
 - §5.4: Milnor K-theory of a field and its functoriality.
 - §9.11: residues and specialization of a discretely valued field, uniformizer last.
 - §9.17: rigidity `K_m(F)/l ≅ K_m(k)/l ⊕ K_{m−1}(k)/l` for `l` prime to `char k`.
-- §10.24: Kato's norm, transitive, the field norm in degree one; §10.26: the norm–residue square.
+- §10.24: Kato's norm, transitive, the field norm in degree one; §10.25, its filtered-colimit
+  compatibility: Milnor K-groups, residues and the norms of §10.24 commute with filtered
+  colimits of fields, used by the limit argument of §1.1; §10.26: the norm–residue square.
 
 ### From KTheoryFiniteLocalFields
 
@@ -1018,8 +1046,8 @@ It does not own:
 
 ## References
 
-- K. Kato, *A generalization of local class field theory by using K-groups* I, J. Fac. Sci.
-  Univ. Tokyo Sec. IA **26** (1979), 303–376; II, **27** (1980), 603–683 [Kato 1980]; III,
+- K. Kato, *A generalization of local class field theory by using K-groups* I, J. Fac. Sci. Univ.
+  Tokyo Sec. IA **26** (1979), 303–376 [Kato 1979]; II, **27** (1980), 603–683 [Kato 1980]; III,
   **29** (1982), 31–42.
 - K. Kato, *Galois cohomology of complete discrete valuation fields*, in *Algebraic K-theory,
   Part II* (Oberwolfach, 1980), Lecture Notes in Math. **967**, Springer, 1982, 215–238
@@ -1037,3 +1065,5 @@ It does not own:
     [Kurihara 2000];
   - K. Kato, *Existence theorem for higher local fields*, pp. 165–195 [Kato 2000].
 - J.-P. Serre, *Local Fields*, GTM 67: V §3 and XII [Serre, *Local Fields*].
+- H. Matsumura, *Commutative Ring Theory*, Cambridge Studies in Advanced Mathematics **8**,
+  Cambridge University Press, 1986: Theorem 29.1 [Matsumura, *Commutative Ring Theory*].

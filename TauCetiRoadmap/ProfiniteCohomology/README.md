@@ -42,9 +42,10 @@ of the character of `Γ` with kernel `Δ`, then `N(res y) = y ⌣ y + χ ⌣ y` 
 
 Tau Ceti already proves most of these theorems, and it has the norm with coefficients `𝔽₂` and its
 first laws. The work left includes the general norm with its laws, a few smaller statements, and
-one family of theorems that `Suggested.lean` states with the proofs left open. In Lean the
-dimension invariants carry an auxiliary universe level, and these theorems say that two levels
-giving the same coefficient modules give the same invariants.
+two families of theorems that `Suggested.lean` states with the proofs left open. In Lean the
+dimension invariants carry an auxiliary universe level, and the first family says that two levels
+giving the same coefficient modules give the same invariants. The second is the bound
+`cd_p G_K ≤ 1` for a field `K` of characteristic `p` (11.9).
 
 The roadmap builds on Mathlib's continuous and discrete group cohomology. Class Field Theory uses
 Layers 9 to 12 for its local class formation and finite local reciprocity. Quadratic Form
@@ -3175,13 +3176,15 @@ multiplication by `3` is not surjective although `3` is prime to `2`.
 
 For a prime `p` and every field `K` of characteristic `p`,
 `TauCeti.cohomologicalDimensionAt p (Field.absoluteGaloisGroup K) ≤ 1`
-[Serre, *Galois Cohomology*, II §2.2, Proposition 3 and Corollary 1]. Three steps, on the carrier
+[Serre, *Galois Cohomology*, II §2.2, Proposition 3]. Three steps, on the carrier
 `AbsoluteGaloisGroup K` of 9.1, read on `Field.absoluteGaloisGroup K` through
 `absoluteGaloisGroupRestrictEquiv`:
 
 1. **Additive Hilbert 90 in every degree.** `Hⁱ(G_K, Kˢ) = 0` for `i ≥ 1`, `Kˢ` with its discrete
-   topology. Degree one is Tau Ceti's `TauCeti.additiveHilbert90`. In every degree: for each finite
-   Galois `L/K`, the normal basis theorem makes `L` the coinduced module `K[Gal(L/K)]`, so
+   topology. Degree one is Tau Ceti's `TauCeti.additiveHilbert90`. In every degree: the stages of the
+   system of 10.1 at the open normal subgroups `G_L` are the `Hⁱ(Gal(L/K), L)` for finite Galois
+   `L/K` (the dictionary of 9.4), and for each such `L` the normal basis theorem (Mathlib's
+   `IsGalois.normalBasis`) makes `L` the coinduced module `K[Gal(L/K)]`, so
    `Hⁱ(Gal(L/K), L) = 0` for `i ≥ 1` by Shapiro (10.4), and `Kˢ` is the colimit of the `L`, so its
    cohomology is the colimit of theirs (10.1).
 2. **`H²(G_K, ℤ/p) = 0`.** `℘(x) = x^p − x` is additive and onto `Kˢ`, since `X^p − X − a` is
@@ -3189,8 +3192,10 @@ For a prime `p` and every field `K` of characteristic `p`,
    `G_K`-modules, and its long exact sequence (10.3) with step 1 gives `H²(G_K, ℤ/p) = 0`, for every
    field of characteristic `p`.
 3. **`cd_p ≤ 1`.** Let `P` be a Sylow pro-`p` subgroup of `G_K` (`TauCeti.exists_isProPSylow`). It
-   is closed, so `P = G_{K'}` for its fixed field `K'` (Mathlib's infinite Galois correspondence),
-   a field of characteristic `p`, and `H²(P, ℤ/p) = 0` by step 2. As `P` is pro-`p`,
+   is closed, so it is the fixing subgroup of its fixed field `K'` (Mathlib's infinite Galois
+   correspondence), and `G_{K'} ≃ₜ* P` as topological groups
+   (`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`). `K'` has characteristic `p`, so
+   `H²(P, ℤ/p) = 0` by step 2 transported along that isomorphism. As `P` is pro-`p`,
    `cd_p P ≤ 1` by `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`, and
    `cd_p G_K = cd_p P` by `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`.
 
@@ -3200,10 +3205,13 @@ For a prime `p` and every field `K` of characteristic `p`,
 - `K` separably closed of characteristic `p`: `G_K = 1` and `cd_p = 0`.
 - The bound is at the prime `p` only: for `K = 𝔽_p((t))` and `ℓ ≠ p`, `cd_ℓ G_K = 2`.
 
-*Needs:* §9.1, §§10.1, 10.3, 10.4, §11.6; Tau Ceti `TauCeti.additiveHilbert90`,
-`TauCeti.exists_isProPSylow`, `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`,
+*Needs:* §§9.1, 9.4, §§10.1, 10.3, 10.4; Tau Ceti `TauCeti.additiveHilbert90`,
+`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`, `TauCeti.exists_isProPSylow`, `TauCeti.IsProPSylow.cohomologicalDimensionAt_eq`,
 `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`; Mathlib
-`InfiniteGalois.fixingSubgroup_fixedField`.
+`InfiniteGalois.fixingSubgroup_fixedField`, `IsGalois.normalBasis`. The first Check also uses
+§11.6.
+
+Lean: `cohomologicalDimensionAt_absoluteGaloisGroup_le_one_of_charP` in `Suggested.lean`.
 
 ### Examples
 
@@ -4373,9 +4381,9 @@ Locators refer to the editions listed.
   Thm. 6.10.5 (Shapiro, stated for `Coind_H^G` by that name), §6.7 (restriction and
   corestriction), Cor. 7.2.5(a) (five-term), §7.1 (cd definitions), Thm. 7.3.1 (closed subgroups),
   §7.9 (cup products, with `Cor(a ∪ Res b) = Cor(a) ∪ b` at 7.9.6/7.9.7).
-- J-P. Serre, *Galois Cohomology*, Springer (1997), Ch. I §§2-4: the compact exposition this
-  layer structure follows; §2.2 Prop. 8 (the cohomology of a projective limit); Ch. II §2.2,
-  Proposition 3 and Corollary 1 (`cd_p ≤ 1` in characteristic `p`, §11.9).
+- J-P. Serre, *Galois Cohomology*, Springer (1997), Ch. I §§2-4: a compact exposition of the
+  same material; §2.2 Prop. 8 (the cohomology of a projective limit); Ch. II §2.2,
+  Proposition 3 (`cd_p ≤ 1` in characteristic `p`, §11.9).
 - J-P. Serre, *Local Fields*, Springer GTM 67 (1979), Part Three: Ch. VII (basic facts; §5 change
   of group; §7 Prop. 6 `Cor ∘ Res = n`; §8 the transfer), Ch. VIII (finite groups; §2 Props. 3-4;
   §3 cup products), Ch. X §3 (the profinite theory *defined* by the colimit over open normal

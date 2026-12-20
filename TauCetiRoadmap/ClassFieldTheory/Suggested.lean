@@ -149,7 +149,7 @@ theorem map_artinMap_unitFiltration_eq_upper
 
 /-- **Uniqueness of the local Artin map** (README §7.3). A homomorphism `r : Kˣ → G_K^ab` whose
 value at every uniformizer lifts to arithmetic Frobenius lifts, and which is trivial on a finite
-abelian `L/K` exactly on the norm group `N_{L/K}(Lˣ)`, is the local Artin map. -/
+abelian `L/K` only on the norm group `N_{L/K}(Lˣ)`, is the local Artin map. -/
 theorem eq_artinMap_of_isArithFrobeniusLift_of_normGroup
     (K : Type) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
     (r : Kˣ →* Field.absoluteGaloisGroupAbelianization K)
@@ -160,7 +160,7 @@ theorem eq_artinMap_of_isArithFrobeniusLift_of_normGroup
       [IsGalois K L], (∀ g h : L ≃ₐ[K] L, g * h = h * g) →
       ∀ (x : Kˣ) (σ : Field.absoluteGaloisGroup K),
         (QuotientGroup.mk σ : Field.absoluteGaloisGroupAbelianization K) = r x →
-          (AlgEquiv.restrictNormalHom L σ = 1 ↔ x ∈ normGroup K L)) :
+          (AlgEquiv.restrictNormalHom L σ = 1 → x ∈ normGroup K L)) :
     r = artinMap K :=
   sorry
 
