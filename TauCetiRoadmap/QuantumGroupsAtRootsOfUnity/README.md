@@ -953,7 +953,7 @@ Let `R` be a commutative `A`-algebra, for instance a field `k` with `v ↦ q` fo
 ### Dependencies
 
 Layers 1, 2, 3 and 5; KacMoodyPartII §§1.3, 7.1, 7.2, 7.4, 7.5, 7.8;
-QuantumEnvelopingAlgebras 4.2, 5.3.
+QuantumEnvelopingAlgebras §§4.2, 5.3.
 
 ## Layer 7: linkage (any field, `ℓ` finite)
 
