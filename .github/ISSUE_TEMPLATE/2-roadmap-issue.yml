@@ -268,6 +268,7 @@ body:
         - DeformationAndDerivedPatchingAlgebraPartII
         - DegreeOfRationalApproximation
         - DegreeTheory
+        - DeligneInterpolationCategories
         - DeligneLusztigTheory
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
@@ -461,6 +462,7 @@ body:
         - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
+        - GeometricKLRAlgebras
         - GeometricMeasureTheory
         - GeometricQuantization
         - GeometricRepresentationCategories
@@ -532,6 +534,7 @@ body:
         - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
+        - HigherRecursionTheory
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
@@ -665,6 +668,7 @@ body:
         - LocalPurity
         - LocalUniformization
         - LocalVariationalFieldTheory
+        - LocalWeakConvergenceOfGraphs
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
@@ -949,6 +953,7 @@ body:
         - QueueingNetworksAndReversibility
         - QueueingTheory
         - QuiverRepresentationsPartII
+        - RBoundedness
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers

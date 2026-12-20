@@ -562,7 +562,7 @@ headlines above.
   odd-difference integral.
 - §1.2: dilation and reflection rules.
 - §1.3: for integrable `f` the principal value exists almost everywhere; for `f ∈ Lᵖ`,
-  `1 < p < ∞`, it lies in `Lᵖ`.
+  `1 < p < ∞`, it lies in `Lᵖ` and the truncations converge to it in `Lᵖ`.
 - §2.1: `H P_y = Q_y`, and the conjugate Poisson integral tends to `H f` almost everywhere.
 - §3.1: `‖H f‖_p ≤ A_p ‖f‖_p`, and no smaller constant works for real-valued `f`.
 - §3.2: `∫ (H f) g = −∫ f (H g)` for `f ∈ Lᵖ`, `g ∈ L^{p'}`.
