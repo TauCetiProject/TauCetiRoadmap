@@ -1621,25 +1621,25 @@ Layer 11 uses Layers 1–5, 7, 8 and 10 and GeometricMeasureTheory §2.1.
 - **SurfaceSubgroupsOfHyperbolicThreeManifolds** takes the definitions of quasi-Fuchsian and
   `K`-quasi-Fuchsian groups and quasicircles (§10.1), the qualitative and quantitative
   local-to-global criteria (§10.4, through §9.3), quasiconformal conjugacy of holomorphic families
-  (§9.2), and the separation and quasiconvexity of quasi-Fuchsian surface subgroups (§10.3).
-- **TamenessAndTheCoveringTheorem** takes the convex core and its thick–thin decomposition
-  (§§3.1–3.3), the definitions of geometric finiteness (§4.3), the Kleinian manifold and Marden's
-  theorem (§§6.1–6.2), Ahlfors' finiteness theorem (§7.3) and the measure-zero theorem for
-  geometrically finite groups and for conical limit sets (§7.4).
+  (§9.2), and the separation and quasiconvexity of quasi-Fuchsian surface subgroups (§10.3), with
+  the closed ball and complex length (§§1.2, 1.4), limit sets (§2.1), convex cores (§§3.1, 3.3),
+  geometric finiteness and finite covolume (§§4.3, 4.4) and the cusped theory of §§5.1–5.4.
+- **TamenessAndTheCoveringTheorem** takes complex length and Jørgensen's inequality (§§1.4–1.5),
+  limit sets and elementary groups (§§2.1, 2.3–2.4), the convex core and its thick–thin
+  decomposition (§§3.1–3.3), the definitions of geometric finiteness and finite covolume (§§4.3,
+  4.4), Marden's theorem (§6.2), the measure-zero theorem for geometrically finite groups and for
+  conical limit sets (§7.4), and quasi-Fuchsian groups with their separation property (§§10.1,
+  10.3).
 - **VirtualPropertiesOfThreeManifoldGroups**, where Agol's Corollary 9.4 is assembled, takes the
   relative hyperbolicity of finite-volume groups and the identification of the Bowditch boundary
   with `Λ(Γ)` (§5.3), and geometric finiteness of subgroups as geometric finiteness of the action on
   the limit set in the Bowditch boundary (§5.4), which it composes with Hruska's equivalences
   (RelativelyHyperbolicGroupsAndDehnFilling §6.1).
-- **CubulatedHyperbolicGroupsAreVirtuallySpecial** and **CATZeroCubeComplexes** take
-  `∂Γ ≃ₜ Ĉ` for cocompact `Γ`, geometric finiteness equals quasiconvexity (§5.2), and the
-  quasiconvexity and separating Jordan-curve limit sets of quasi-Fuchsian surface subgroups
-  (§10.3).
+- **CubulatedHyperbolicGroupsAreVirtuallySpecial** takes finite covolume (§4.4) and `∂Γ ≃ₜ Ĉ`
+  for cocompact `Γ` with geometric finiteness equal to quasiconvexity (§5.2).
 - **GeometricConvergenceOfHyperbolicManifolds** takes the action on `Ĉ`, the classification of
   elements, complex length, Jørgensen's inequality and Shimizu–Leutbecher (§§1.1–1.5) and the
   elementary groups (§2.3).
-- **PositivityOfUniversalPairings** takes complex length and the correspondence between
-  loxodromic conjugacy classes and closed geodesics (§1.4).
 - **HyperbolizationOfHakenManifolds** takes the combination theorems (§8.1), quasiconformal
   deformations and stability (§§9.1–9.3) and Bers' simultaneous uniformization (§10.2).
 
