@@ -46,7 +46,7 @@ way to Agol's theorems.
 
 How to read the build. Layer 1 sets up complex distances, skew pants, complex Fenchel–Nielsen
 coordinates, frames and the perfect models. Layer 2 defines components and assemblies. Layer 3
-proves that good assemblies are nearly Fuchsian, following the appendix of Kahn–Wright, which
+proves that good assemblies are nearly Fuchsian, by the route of the appendix of Kahn–Wright, which
 replaces the derivative estimates of Kahn–Markovic by estimates on products of matrices. Layer 4
 counts good curves and good pants with the inputs of HomogeneousDynamicsOnHyperbolicManifolds. Layer
 5 matches pants and proves the closed theorem; Layer 6 adds hamster wheels and umbrellas for cusped
@@ -185,9 +185,14 @@ Tan):
 
 - the two skew hexagons cut out by the `γ_i` and `η_i` have equal complex side lengths, so
   `2 hl(γ_i) = λ(ρ(c_i))` in `ℂ/2πiℤ`;
-- for every `(h₀, h₁, h₂) ∈ (ℂ/2πiℤ)³` with `sinh h_i ≠ 0` there is a skew pair of pants with
-  `hl(γ_i) = h_i`, unique up to conjugacy, built by doubling the skew hexagon with alternate sides
-  `h_i`; the matrices can be chosen holomorphic in `(h₀, h₁, h₂)`;
+- for a real `r > 1` and every `(h₀, h₁, h₂) ∈ ℂ³` with `|h_i − r| < 1` there is a skew pair of
+  pants with `hl(γ_i) = h_i`, unique up to conjugacy, built by doubling the skew hexagon with
+  alternate sides `h_i`, and the matrices can be chosen holomorphic in `(h₀, h₁, h₂)` (the domain of
+  Kahn–Markovic §2.2, whose `R/2` is our `r`). The hexagon degenerates where
+  `cosh² h₀ + cosh² h₁ + cosh² h₂ + 2 cosh h₀ cosh h₁ cosh h₂ − 1`, which equals
+  `(cosh h₀ + cosh(h₁ − h₂))(cosh h₀ + cosh(h₁ + h₂))`, vanishes, that is where
+  `h₀ ≡ ±(h₁ ± h₂) + iπ` modulo `2πi`; on the polydisc every `h₀ ∓ (h₁ ± h₂)` has imaginary part of
+  modulus less than `3 < π`, so this does not happen;
 - `ρ` is conjugate into `PSL(2, ℝ)` with image uniformizing a pair of pants exactly when the
   `hl(γ_i)` are real and positive.
 
@@ -199,8 +204,14 @@ Tan):
   `cosh a = cosh R (1 + cosh R)/sinh² R` for the short orthogeodesics, so
   `sinh(a/2) = 1/(2 sinh(R/2))` and `a ~ 2e^{−R/2}`, the order of Kahn–Wright §2.9; a formula with
   `cos` in place of `cosh` gives no hexagon for large `R`.
-- Replacing `h_i` by `h_i + iπ` gives a different skew pants: Kahn–Wright §3.3 find exactly this
-  ambiguity as the second component of their parameter set of near-perfect pants.
+- The domain cannot be all `h` with `Re h_i > 0`: at `h = (1 + iπ, 2, 1)`, where
+  `h₀ = (h₁ − h₂) + iπ`, the law gives `cosh a₀ = 1`, `cosh a₁ = −1`, `cosh a₂ = 1` for the other
+  three sides, so the three axes coincide and no skew pants has these half-lengths.
+- Half-lengths are finer than squared traces: for `h = (1.2 + 0.3i, 2.1 − 0.4i, 1.7 + 0.2i)` the
+  representations with `tr² ρ(c_i) = 4 cosh² h_i` form two conjugacy classes, with half-lengths `h`
+  and `(h₀, h₁ + iπ, h₂)`, and the second triple lies in no polydisc `|h_i − r| < 1`. Kahn–Wright
+  §3.3 meet such pants, with one half-length `iπ` off, as the second component of their parameter
+  set of near-perfect pants.
 
 ### 1.3 Complex Fenchel–Nielsen coordinates and holomorphic families
 
@@ -213,10 +224,12 @@ half-length `hl(C)`. Its *reduced twist-bend* at `C` is
 
 - `s(C)` does not depend on which side is called `Π`;
 - *holomorphic families* (Kahn–Markovic §2.2, from Kourouniotis and Tan; *Counting essential
-  surfaces*, Proposition 3.1): given a viable `ρ₀` and a choice of lifts of its coordinates to `ℂ`,
-  there is a unique family `ρ_{z,w}`, holomorphic in `(z, w) ∈ (ℂ_{Re > 0})^𝒞 × ℂ^𝒞`, of viable
-  representations, normalized at one pants, with `hl(C) = z_C` and `s(C) = w_C`, and
-  `ρ_{z₀,w₀} = ρ₀`;
+  surfaces*, Proposition 3.1): given a real `r > 1`, a viable `ρ₀`, lifts `z₀` of its half-lengths
+  with `|(z₀)_C − r| < 1` for every `C` and lifts `w₀` of its reduced twist-bends, there is a unique
+  family `ρ_{z,w}`, holomorphic in `(z, w) ∈ D_r^𝒞 × ℂ^𝒞` with `D_r = {z ∈ ℂ : |z − r| < 1}`, of
+  viable representations, normalized at one pants, with `hl(C) = z_C` and `s(C) = w_C`, and
+  `ρ_{z₀,w₀} = ρ₀`. The domain is that of §1.2; the counting paper states its Proposition 3.1 on
+  all of `(ℂ_{Re > 0})^𝒞 × ℂ^𝒞`, which contains degenerate pants (§1.2, Checks);
 - `ρ_{z,w}` is conjugate into `PSL(2, ℝ)` when `z, w` are real, and is then the holonomy of the
   hyperbolic surface with Fenchel–Nielsen coordinates `(2z_C, w_C)` up to the marking of the cuffs
   (TeichmullerGeometry §7.3; the reduced twist is the arclength twist modulo `hl(C)`).
@@ -333,9 +346,10 @@ hamster wheel component `f : H_R → M` with rims `γ_l, γ_r` and rungs `λ_i` 
 there are slow and constant turning fields `v_l, v_r` with, for every `i`,
 `|d_{λ_i}(γ_l, γ_r) − (R − 2 log sinh 1)| < ε/R`, `|η_{il} − v_l| < ε/R` and
 `|d_{γ_l}(η_{il}, η_{(i+1)l}) − 2| < ε/R`, and likewise on the right (Kahn–Wright, (2.9.1)–(2.9.3)).
-Define the formal feet of each inner cuff `γ` (Kahn–Wright §2.9) whenever the feet `α_±` on `γ` of
-the short orthogeodesics to the adjacent inner cuffs satisfy `|α_+ − α_− − R| < 1`: they are the
-unique `α′_±` with `α′_+ − α_+ = α′_− − α_−` of modulus less than `1` and `α′_+ − α′_− = hl(γ)`. For
+Define the formal feet of each inner cuff `γ` (Kahn–Wright §2.9) whenever `R ≥ 3`, the feet `α_±`
+on `γ` of the short orthogeodesics to the adjacent inner cuffs satisfy `|α_+ − α_− − R| < 1`, and
+`γ` has a half-length `hl(γ)` (`2 hl(γ) = λ(γ)`, §1.1) with `|hl(γ) − R| < 1`: they are the unique
+`α′_±` with `α′_+ − α_+ = α_− − α′_−` of modulus less than `1` and `α′_+ − α′_− = hl(γ)`. For
 a good pants the formal feet are the feet, and its slow and constant turning field is the one
 through them (Kahn–Wright §2.10). Proved here.
 
@@ -345,6 +359,9 @@ through them (Kahn–Wright §2.10). Proved here.
 
 - The space of slow and constant turning fields on an `(R, ε)`-good curve is a circle: each is
   determined by its value at one point.
+- The formal feet move the two feet in opposite directions: for `α_+ = 0`, `α_− = −R − 0.1` and
+  `hl(γ) = R` they are `α′_+ = −0.05` and `α′_− = −R − 0.05`. Moving both feet the same way keeps
+  `α′_+ − α′_− = R + 0.1` and gives no formal feet.
 - In the perfect hamster wheel consecutive feet on a rim are exactly `2` apart and lie on the slow
   and constant turning field tangent to the wheel, so (2.9.2) and (2.9.3) hold with no error. The
   rungs lift the seam of `Q_R` joining its two cuffs of length `2`, so by the hexagon law of §1.2
@@ -405,7 +422,9 @@ Proved here.
 
 **Checks.**
 
-- The perfect surface of §1.5 is an `(R, 0)`-good representation into `PSL(2, ℝ)`.
+- The perfect surface of §1.5 is an `(R, ε)`-good representation into `PSL(2, ℝ)` for every
+  `ε > 0`: its half-lengths are `R` and its feet differ by exactly `1 + iπ` at every gluing. No
+  representation is `(R, 0)`-good, the inequalities being strict.
 - With shift `−1` in place of `1` the glued surface is the mirror image of a perfect one, not a good
   representation in this convention; the sign is fixed by Kahn–Wright's `τ(v) = v + 1 + iπ` and
   agrees with `s(C) = 1` of §1.3.
@@ -416,9 +435,9 @@ Layer 2 uses Layer 1 and GeometricallyFiniteKleinianGroups §1.4.
 
 ## Layer 3: good assemblies are nearly Fuchsian
 
-This layer follows Kahn–Wright, Appendix A, which proves their Theorem 2.2 without Kahn–Markovic §2;
-it applies to the good representations of §2.4, since its arguments use only the geometry of the
-lifted cuffs and orthogeodesics in `ℍ³`.
+The route is that of Kahn–Wright, Appendix A, which proves their Theorem 2.2 without Kahn–Markovic
+§2; it applies to the good representations of §2.4, since its arguments use only the geometry of
+the lifted cuffs and orthogeodesics in `ℍ³`.
 
 ### 3.1 An estimate for products of matrices
 
@@ -469,7 +488,10 @@ same for assemblies, gluing the perfect models with shift `1` at formal feet).
 
 **Checks.**
 
-- For the perfect hamster wheel all five estimates of Theorem A.25 hold with `ε = 0`.
+- For the perfect hamster wheel the five comparisons of Theorem A.25 are exact: the feet of the
+  short orthogeodesics on an inner cuff are `R` apart, so they are its formal feet (§2.2), and the
+  feet of the medium orthogeodesics on the outer cuffs lie on the slow and constant turning fields
+  tangent to the wheel.
 
 ### 3.4 Bounded distortion
 
@@ -613,7 +635,7 @@ Prove the form of Kahn–Markovic, Theorems 1.3 and 2.1, that Kahn–Wright, Rem
 are universal `K₀, ε₀, R₀` such that for `ε < ε₀` and `R > R₀`, every viable `ρ : π₁S → PSL(2, ℂ)`
 of a closed surface with a pants decomposition and `|hl(C) − R| < ε`, `|s(C) − 1| < ε/R` for all `C`
 is faithful and conjugate to the perfect representation with the same pants decomposition by a
-`(1 + K₀ε)`-quasiconformal map of `Ĉ`. Route: apply §3.7 with `K = 2` to obtain `ε₀`; let
+`(1 + K₀ε)`-quasiconformal map of `Ĉ`. Route: apply §3.7 with `K = 2` to obtain `ε₀ ≤ 1`; let
 `ζ_C = (hl(C) − R)/ε`, `η_C = R(s(C) − 1)/ε`, of modulus less than `1`, and consider the holomorphic
 family `ρ_t` of §1.3 with `hl(C)(t) = R + t ε₀ ζ_C`, `s(C)(t) = 1 + t ε₀ η_C / R`, `t ∈ 𝔻`, as at
 the end of Kahn–Markovic §2 (their Definition 2.2). Every `ρ_t` is `(R, ε₀)`-good, so faithful with
@@ -627,7 +649,7 @@ map between the surfaces (Kahn–Markovic's Ehrenpreis paper, Theorem 2.1, in th
 
 **Checks.**
 
-- At `ε = 0` the bound gives `K = 1`: the data are perfect.
+- Perfect data satisfy the hypotheses for every `ε ∈ (0, ε₀)`, so the bound gives `K = 1` for them.
 - This roadmap proves the linear bound only for assemblies of pants, where the coordinates of §1.3
   give the holomorphic family; for assemblies with hamster wheels §3.7 gives `K → 1` without a rate
   (Kahn–Wright, Remark 2.3, expect `1 + Cε` there as well).
@@ -1177,8 +1199,9 @@ loops in `M` have length at least `2s₀`.
 ### 8.2 The upper bound
 
 Prove the upper half of Kahn–Markovic, *Counting essential surfaces*, Theorem 1.1:
-`s₂(M, g) ≤ (c₂ g)^{2g}`, where `s₂(M, g)` is the number of conjugacy classes in `Γ` of surface
-subgroups of genus between `2` and `g` (`SurfaceSubgroupClasses`), with `c₂` depending only on `s₀`;
+`s₂(M, g) ≤ (c₂ g)^{2g}`, where `s₂(M, g)` is the number of conjugacy classes in `Γ` (`ConjInΓ`) of
+the surface subgroups of genus between `2` and `g` (`surfaceSubgroupsUpTo`), the classes forming
+`SurfaceSubgroupClasses`, with `c₂` depending only on `s₀`;
 in particular `s₂(M, g)` is finite. Route (their §2): their Lemma 2.1 (an `s`-thick surface of genus
 `g` has a Delaunay triangulation with geodesic edges of length at most `s`, at most `kg` vertices
 and edges and degrees at most `k(s)`), applied to the pleated surface of §8.1; their Lemma 2.2 (the
@@ -1201,16 +1224,20 @@ balls is at most `m · K^{kg}`.
 
 Prove Kahn–Markovic, *Counting essential surfaces*, §3: generalized pants decompositions and
 admissible representations (Definition 3.1), the holomorphic family `ρ_{z,w}` for them (Proposition
-3.1, from §1.3), Lemmas 3.1–3.3 (piecewise geodesic and nearly geodesic paths with long pieces and
-bending angles below a bound are uniformly bilipschitz), Theorem 3.1 (bending a `K`-quasi-Fuchsian
-representation along a sparse collection of curves `C₀`, with collars of width at least a constant,
-by angles `|θ_C| < 3π/4` gives a `K₁`-quasi-Fuchsian representation), Theorems 3.2 and 3.4 (the
-holomorphic family `G(τ, 1)` of good data bent along `C₀` is quasi-Fuchsian, with quasiconformal
-constant `(ε̂ + |τ|)/(ε̂ − |τ|)`, from §3.8 in place of their Theorem 3.4) and Theorem 3.3 (for
-`|τ|` small, every Möbius map preserving the limit set of `G(τ, 1)` preserves the set of bending
-lines). Route: theirs, with GromovHyperbolicGroups §3.4 in place of their Lemma 3.2's direct
-argument where convenient, and GeometricallyFiniteKleinianGroups §3.1 for the convex hull boundary
-in Theorem 3.3.
+3.1, on the domain of §1.3), Lemmas 3.1 and 3.2 (piecewise geodesic and nearly geodesic paths with
+long pieces and bending angles below a bound are uniformly bilipschitz), Lemma 3.3 (for a pleated
+plane whose bending lines have disjoint collars of width more than a universal `C₁` and bending
+angles of modulus in `[π/4, 3π/4]`, every point of a bending line is at distance more than a
+universal `δ₁` from one of the two boundary components of the convex hull of its boundary
+quasicircle, and every other geodesic in the hull has a point within `δ₁/3` of both), Theorem 3.1
+(bending a `K`-quasi-Fuchsian representation along a sparse collection of curves `C₀`, with collars
+of width at least a constant, by angles `|θ_C| < 3π/4` gives a `K₁`-quasi-Fuchsian
+representation), Theorems 3.2 and 3.4 (the holomorphic family `G(τ, 1)` of good data bent along
+`C₀` is quasi-Fuchsian, with quasiconformal constant `(ε̂ + |τ|)/(ε̂ − |τ|)`, from §3.8 in place of
+their Theorem 3.4) and Theorem 3.3 (for `|τ|` small, every Möbius map preserving the limit set of
+`G(τ, 1)` preserves the set of bending lines). Route: theirs, with GromovHyperbolicGroups §3.4 in
+place of their Lemma 3.2's direct argument where convenient, and GeometricallyFiniteKleinianGroups
+§3.1 for the convex hull boundary in Lemma 3.3, from which Theorem 3.3 follows.
 
 *Needs:* §§1.3, 3.8, 8.1; GromovHyperbolicGroups §3.4; GeometricallyFiniteKleinianGroups §3.1.
 
@@ -1228,11 +1255,13 @@ degree-`n` covers of two good surfaces along degree-`k` lifts of a common good c
 `π/2` there is a maximal surface subgroup of `Γ`. Also prove,
 from GeometricallyFiniteKleinianGroups §5.2 (a quasiconvex surface subgroup has finite index in its
 commensurator) and GromovHyperbolicGroups §8.3 (the commensurator of an infinite quasiconvex
-subgroup is the stabilizer of its limit set, and contains it with finite index): distinct maximal
-quasi-Fuchsian surface subgroups are not commensurable, even after conjugation in `Γ`, since
-commensurable quasi-Fuchsian subgroups `H₁, H₂` have the same limit set `Λ` and both lie in its
-side-preserving stabilizer `Stab₀(Λ) ≤ Γ`, which contains each with finite index and acts freely and
-cocompactly on one component of `Ω(H₁)`, so is a closed orientable surface group; maximality gives
+subgroup is the stabilizer of its limit set, and contains it with finite index): if `H₁, H₂` are
+maximal quasi-Fuchsian surface subgroups and `γH₁γ⁻¹` is commensurable with `H₂` for some `γ ∈ Γ`,
+then `γH₁γ⁻¹ = H₂`, so maximal ones that are not conjugate in `Γ` are inequivalent in the sense of
+§8.5. It suffices to take `γ = 1`, a conjugate of a maximal subgroup being maximal: commensurable
+quasi-Fuchsian subgroups `H₁, H₂` have the same limit set `Λ` and both lie in its side-preserving
+stabilizer `Stab₀(Λ) ≤ Γ`, which contains each with finite index and acts freely and cocompactly on
+one component of `Ω(H₁)`, so is a closed orientable surface group; maximality gives
 `H₁ = Stab₀(Λ) = H₂`.
 
 *Needs:* §8.3; GeometricallyFiniteKleinianGroups §5.2; GromovHyperbolicGroups §8.3.
@@ -1521,11 +1550,11 @@ Layer 10 uses Layers 1, 3, 5 and 9, GromovHyperbolicGroups §§8.1 and 8.3, and 
 
 ## Layer 11: cusped quasi-Fuchsian surfaces and peripheral walls
 
-Throughout, `Γ` is a torsion-free lattice with parabolic elements and `M = ℍ³/Γ`. This layer follows
-Cooper–Futer §§2–4 in the form of their Remarks 4.10–4.12, which use only the closed surface
+Throughout, `Γ` is a torsion-free lattice with parabolic elements and `M = ℍ³/Γ`. The route is that
+of Cooper–Futer §§2–4 in the form of their Remarks 4.10–4.12, which use only the closed surface
 subgroup theorem with ubiquity, the soft geometric convergence of Dehn fillings and no subgroup
-separability; it proves the weak form of their Theorem 1.5 with one slope (one surface for each
-slope), which is what the peripheral hypothesis of the relative cubulation needs, and not their
+separability; the layer proves the weak form of their Theorem 1.5 with one slope (one surface for
+each slope), which is what the peripheral hypothesis of the relative cubulation needs, and not their
 Theorems 1.1 and 1.2. Hyperbolic manifolds here may have boundary and need not be complete
 (Cooper–Futer §2.1).
 
@@ -1570,7 +1599,7 @@ Prove Cooper–Futer, Theorem 2.5 (*asymmetric combination theorem*): for every 
 `Y_i ∩ Y_j = ∅` unless `i = j` or one of them is `0`, and every component of `Y_i ∩ Y_j` contains a
 point of `M_i ∩ M_j`, then `M` has a convex hull and `CH(M) ⊆ N_ε(M₀; Y) ∪ N_R(M₁ ∪ ⋯ ∪ M_m; Y)`.
 Route: Cooper–Futer's, with Lemma 2.6 (for a triangle `abc` of `ℍ³`,
-`[a, c] ⊆ N_{R̂}([a, b]) ∪ N_{ε/4}([b, c])` with `R̂ = π/sinh(ε/4) + 2`, by comparing areas of a
+`[a, c] ⊆ N_{R̂}([a, b]) ∪ N_{ε/4}([b, c])` with `R̂ = π/sinh(ε/4) + ε/2`, by comparing areas of a
 rounded rectangle and the triangle, and the quadrilateral form) and Carathéodory's theorem
 (GeometricallyFiniteKleinianGroups §3.1), from the case `CH(M) ⊆ Th₈(M₀) ∪ ⋯ ∪ Th₈(M_m)`, which is
 Baker–Cooper's convex combination theorem (*Finite-volume hyperbolic 3-manifolds contain immersed
@@ -2122,7 +2151,8 @@ slopes at each cusp, and its ubiquity comes from the closed surfaces of §§7.1�
 
 ### Dependencies
 
-Layer 11 uses Layers 3, 5 and 7, GeometricallyFiniteKleinianGroups Layers 3, 4, 5 and 10, the
+Layer 11 uses Layers 3, 5 and 7, GeometricallyFiniteKleinianGroups §§3.1, 3.3, 4.1, 4.3, 4.4, 5.3,
+5.4 and 10.1, the
 orbifold Dehn fillings of GeometricConvergenceOfHyperbolicManifolds §§4.2–4.3, the covering theorem
 in TamenessAndTheCoveringTheorem §8.4, the Morse lemma in GromovHyperbolicGroups §3.2, Selberg's
 lemma in BallQuotientsAndComplexHyperbolicLattices §6.3, hyperbolic manifolds as quotients of `ℍ³`
