@@ -797,7 +797,9 @@ directory, which stands for every roadmap's README in it.
     paragraph, and a code block goes on over blank lines;
   - a bold label that does not open a block: the line before it is text
     (neither blank, nor a heading, nor a code fence), and the label is no list
-    item. Such a line renders inside the paragraph above it. Most of these are
+    item, each as GitHub reads it (only spaces and tabs make a line blank or
+    follow a list marker or a heading's `#`; a no-break space or U+2003 is
+    text). Such a line renders inside the paragraph above it. Most of these are
     bold ids in running prose (`AutomorphicGaloisRepresentations **§1.5** and` /
     `**§6.1**; and …`); a section label written so is tagged once a blank line
     separates it from the paragraph above;
@@ -829,13 +831,16 @@ directory, which stands for every roadmap's README in it.
     README's references may expand to more bytes than cmark-gfm allows (100,000
     or the size of the README, whichever is larger), past which it resolves
     none. The tool's bound on what they expand to is the number of `[` in the
-    README times its longest definition with the title cmark-gfm scanned for
-    it: at least cmark-gfm's count, whatever labels it matches;
-  - a label whose paragraph, or a heading whose text, holds `[^` (GitHub, with
-    footnotes on, may read a footnote reference there and show the text up to
-    the next `]` as written), or a bare web address (`www.` or `://` outside
-    code, raw HTML and the destinations of links), whose extent GitHub decides
-    by rules the tool does not follow to the character;
+    README outside the lines of its link reference definitions (which
+    cmark-gfm takes out before it reads inline text) times its longest
+    definition with the title cmark-gfm scanned for it: at least cmark-gfm's
+    count, whatever labels it matches;
+  - a label whose paragraph, or a heading whose text, holds `[` before `^`,
+    `\^` or `&` (GitHub, with footnotes on, may read a footnote reference
+    there, after an escaped caret or an entity as after `^`, and show the text
+    up to the next `]` as written), or a bare web address (`www.` or `://`
+    outside code, raw HTML and the destinations of links), whose extent GitHub
+    decides by rules the tool does not follow to the character;
   - a label or heading where the anchor may change how the emphasis delimiters
     pair for some class of the characters outside ASCII next to them: whether
     such a character is punctuation depends on the Unicode tables of GitHub's
@@ -853,7 +858,20 @@ directory, which stands for every roadmap's README in it.
     a byte order mark (which GitHub drops) or holds a NUL (which GitHub reads as
     U+FFFD), or that holds text that may be a footnote definition (`[^label]:`
     anywhere in a line), which GitHub reads and renders elsewhere or not at
-    all, and the tool does not read.
+    all, and the tool does not read;
+  - every unit of a README that holds a vertical tab, a form feed or a
+    character from U+001C to U+001F: Python, and so the generator, reads them
+    as white space (some as line ends), GitHub as text, or the first two as
+    white space in some constructs only;
+  - every unit of a README with a line that goes on in a paragraph lazily with
+    a tab before its text: GitHub writes the rest of a tab that a container
+    takes in part as spaces, so a label over that line break may be over 1000
+    bytes for GitHub and not for the tool;
+  - every unit of a README whose references may expand past cmark-gfm's limit
+    (by the bound above) and which, with an anchor on each unit, would hold
+    more than 100,000 bytes: the anchors are part of the document whose size
+    sets the limit, so an anchor anywhere could change which references
+    resolve.
 
   Running it again changes nothing.
 - `check [--base REV] [--all-problems]` is described below.

@@ -132,8 +132,19 @@ FOOTNOTES = ("the README holds `[^…]:`, which GitHub may read as a footnote de
              "to it), and this tool does not")
 REWRITTEN = ("the README opens with a byte order mark, which GitHub drops, or holds a NUL character, which GitHub reads "
              "as U+FFFD: this tool reads neither as GitHub does")
-CARET = ("the heading, or the label's paragraph, holds `[^`, which GitHub may read as a footnote reference, showing the "
-         "text up to the next `]` as written")
+CONTROL = ("the README holds a vertical tab, a form feed or a character from U+001C to U+001F, which Python reads as "
+           "white space and GitHub as text, or as white space in some places only: this tool and the generator may "
+           "read the lines around it otherwise than GitHub")
+CONTROL_SPACE = "\x0b\x0c\x1c\x1d\x1e\x1f"     # each found with `in`, which is faster than a pattern
+TABBED = ("the README has a line that goes on in a paragraph lazily with a tab before its text, which GitHub reads "
+          "as up to three spaces where a container takes part of it: this tool reads one tab, and may count a label "
+          "otherwise than GitHub against its limit of 1000 bytes")
+GROWS = ("the README's references may expand to more bytes than GitHub allows, and with an anchor on each unit it "
+         "would hold more than 100,000 bytes, which raises that limit: an anchor anywhere may change which references "
+         "GitHub resolves")
+CARET = ("the heading, or the label's paragraph, holds `[` before `^`, `\\^` or `&` (an entity may be `^`), which "
+         "GitHub may read as a footnote reference, showing the text up to the next `]` as written")
+CARET_OPEN = re.compile(r"\[(?:\\?\^|&)")
 NOT_A_HEADING = ("the line is a heading for the generator and, for GitHub, no ATX heading or one whose text is not the "
                  "generator's (white space other than a space or a tab after its `#` or around its text, which the "
                  "generator leaves out and GitHub keeps)")
@@ -843,7 +854,9 @@ class Blocks(NamedTuple):
       may use;
     - `opening`: for the first line of the text of a paragraph that opens with definitions, the lines
       of those definitions that cmark-gfm read with that text, as (line, offset of its text);
-    - `refs`: the definitions as `read_inline` looks references up in them (`references`)."""
+    - `refs`: the definitions as `read_inline` looks references up in them (`references`);
+    - `tabbed`: the lines that go on in a paragraph lazily with a tab before their text, of which a
+      container may take part (`unsure`)."""
     kind: dict[int, str]
     text: dict[int, tuple[int, int]]
     code: set[int]
@@ -851,6 +864,7 @@ class Blocks(NamedTuple):
     labels: frozenset[str]
     opening: dict[int, tuple[tuple[int, int], ...]]
     refs: References = References(frozenset(), frozenset())
+    tabbed: frozenset[int] = frozenset()
 
 
 # the blocks whose lines are no place for an anchor: what each is, what it does with an anchor on a line
@@ -1003,13 +1017,15 @@ def read_blocks(lines: list[str]) -> Blocks:
     definitions its text opens with (`resolve`); a paragraph that is nothing else is none: it is
     removed from its container, and a list item left with no block ends at the next blank line. A
     paragraph that becomes a table reads none. The lines of the definitions are kept, as definitions
-    (`Blocks.definitions`), with their labels."""
+    (`Blocks.definitions`), with their labels, and so are the lazy lines with a tab before their text
+    (`Blocks.tabbed`)."""
     kind: dict[int, str] = {}
     paragraphs: list[_Block] = []
     codes: list[_Block] = []
     defined: set[int] = set()
     labels: set[str] = set()
     found: list[tuple[str, str]] = []           # each definition's label, and its text with the title it scanned
+    tabbed: set[int] = set()
 
     def resolve(para: _Block) -> bool:
         """Read the link reference definitions that what is left of the paragraph's text opens with
@@ -1183,6 +1199,10 @@ def read_blocks(lines: list[str]) -> Blocks:
         # 3. the line's text
         ln.first_nonspace()
         if current is not matched and container is matched and not ln.blank and current.kind == "para":
+            # a lazy continuation line, which cmark-gfm adds from where its containers left it: it writes the
+            # rest of a tab that one of them took in part as spaces, where this reader keeps the tab (`unsure`)
+            if "\t" in s[:ln.first]:
+                tabbed.add(no)
             current.lines.append((no, ln.offset, False))
             continue
         while current is not matched:
@@ -1224,23 +1244,38 @@ def read_blocks(lines: list[str]) -> Blocks:
             rows.pop()
         code.update(no for no, _at, _blank in rows)
     labels.discard("")
-    return Blocks(kind, text, code, defined, frozenset(labels), opening, references(lines, found))
+    return Blocks(kind, text, code, defined, frozenset(labels), opening, references(lines, found, defined),
+                  frozenset(tabbed))
 
 
-def references(lines: list[str], found: list[tuple[str, str]]) -> References:
+def references(lines: list[str], found: list[tuple[str, str]], defined: Iterable[int] = ()) -> References:
     """The link reference definitions of a README's lines, each as (label, its text followed by the title
     it scanned), as `read_inline` looks references up in them; and whether their uses may expand to more
     bytes than cmark-gfm allows (`References.full`), past which it resolves no reference: `EXPANSION` or
     the size of the document, whichever is larger (`max_ref_size`; the README's text without anchors is
     no larger than the document GitHub renders).
-    The bound is the number of `[` in the README times the most that one definition may expand to. It
-    is at least what cmark-gfm counts, whatever labels it matches and however it folds or reads them:
-    - every reference it resolves closes a `[` (or `![`) that it read as an opener, and takes that off
-      its stack, so it resolves at most as many references as its text holds `[`. Its text is the
-      README's with characters taken away or replaced, none by a `[`: the marks of containers, a CRLF
-      line break read as one byte, `\\|` in a table's cell read as `|` (so `[a\\|b]` there is looked up
-      as `a|b`), a NUL read as U+FFFD (a README with a NUL is not tagged at all: `unread`); an entity
-      such as `&#91;` is text, never a bracket;
+    The bound is the number of `[` in the README outside the lines `defined`, the lines of its
+    definitions (`Blocks.definitions`; none given, every `[` counts), times the most that one definition
+    may expand to. It is at least what cmark-gfm counts, whatever labels it matches and however it folds
+    or reads them:
+    - every reference it resolves closes a `[` (or `![`) that it read as an opener in inline text, and
+      takes that off its stack, so it resolves at most as many references as its inline text holds `[`.
+      That text is the README's with characters taken away or replaced, none by a `[`: the marks of
+      containers (a task item's `[ ]` among them), a CRLF line break read as one byte, `\\|` in a table's
+      cell read as `|` (so `[a\\|b]` there is looked up as `a|b`), a NUL read as U+FFFD (a README with a
+      NUL is not tagged at all: `unread`); an entity such as `&#91;` is text, never a bracket. And it is
+      without the lines of the link reference definitions, which cmark-gfm takes out of their paragraph
+      before it reads inline text: a definition ends at the end of a line, so such a line holds no inline
+      text, also where a title runs over several lines; the lines of a paragraph after its definitions,
+      a title that cmark-gfm scanned and kept after ending the definition before it among them, are no
+      definition's lines (`read_blocks.resolve` counts the line breaks up to the end of the last
+      definition), and their `[` count. The lines left out are those `read_blocks` reads as definitions,
+      by cmark-gfm's rules on the characters cmark-gfm reads: where those differ in a way that could make
+      a definition for one and not for the other, the README is not tagged at all (a NUL, a byte order
+      mark, a lone carriage return: `unread`; a tab that a container takes in part, which may make a
+      label of 1000 bytes one of 1001 for cmark-gfm: `Blocks.tabbed`), and a CRLF line break counts one
+      byte, as for cmark-gfm. The lookups rest on the same lines: a definition this tool did not read, or
+      read where cmark-gfm does not, would already make it resolve references otherwise;
     - a reference counts the destination and the title of its definition as cmark-gfm stores them:
       unescaped, which takes bytes away, with entities decoded, which adds one byte each at most
       (`&nLt;`, five bytes, decodes to six), a tab that a container takes in part read as up to three
@@ -1254,7 +1289,8 @@ def references(lines: list[str], found: list[tuple[str, str]]) -> References:
     largest = max(len(text.encode("utf-8", "surrogatepass")) + text.count("&") + 2 * (text.count("\t") + text.count("\0"))
                   for _label, text in found)
     whole = "\n".join(lines)
-    full = whole.count("[") * largest > max(EXPANSION, len(whole.encode("utf-8", "surrogatepass")))
+    openers = whole.count("[") - sum(lines[no - 1].count("[") for no in set(defined))
+    full = openers * largest > max(EXPANSION, len(whole.encode("utf-8", "surrogatepass")))
     labels = frozenset(normal_label(label) for label, _text in found) - {""}
     return References(labels, frozenset(ascii_label(label) for label, _text in found), wild, full)
 
@@ -1312,8 +1348,9 @@ def skip_reason(lines: list[str], unit: gen.Unit, blocks: Blocks) -> str | None:
       HTML block, which passes the line on as raw HTML, or of a link reference definition, which
       GitHub does not show (`literal`).
     - A bold label that does not open a block: the line before it is text (neither blank nor absent,
-      nor a heading or a code fence that ends a block), and the label is no list item. Such a line
-      renders inside the paragraph above it, and is most often a bold id in running prose.
+      nor a heading or a code fence that ends a block), and the label is no list item, each as cmark-gfm
+      reads it. Such a line renders inside the paragraph above it, and is most often a bold id in
+      running prose.
     - A bold label on a row of a table, whose cells GitHub reads one by one, or in a paragraph whose last
       line GitHub reads as a table's header row (`TABLE_ABOVE`).
     - A shape whose rendering the anchor would change: a label closed by `***` (the anchor would split
@@ -1353,7 +1390,11 @@ def skip_reason(lines: list[str], unit: gen.Unit, blocks: Blocks) -> str | None:
             anchor_changes(text, len(text), read, blocks.refs, doubt)
         return UNSURE if doubt else changes
     prev = lines[unit.line - 2] if unit.line > 1 else ""
-    if prev.strip() and line.lstrip().startswith("**") and not gen.HEADING.match(prev) \
+    # white space as cmark-gfm reads it here, not as Python does (which takes in U+00A0, U+2003 and the
+    # like, text for cmark-gfm): a blank line holds only spaces and tabs, a list item's marker is followed by
+    # a space, a tab or the line's end (`ITEM_MARK`), and so are the hashes of an ATX heading (`ATX_START`)
+    if prev.strip(" \t\r") and not ITEM_MARK.match(line, len(line) - len(line.lstrip(" \t"))) \
+            and not (gen.HEADING.match(prev) and ATX_START.match(prev.removesuffix("\r"))) \
             and not gen.FENCE_CLOSE.match(prev):
         return PROSE + "; a blank line before it makes it a label"
     if blocks.kind.get(unit.line) == "table":
@@ -1395,13 +1436,23 @@ def outright(text: str, read: tuple, refs: References) -> str | None:
     """Why a heading's text, or a label's paragraph, read as `read` (`read_inline`), is no place for an
     anchor whatever the anchor would change, or None; each a construct that this tool does not read as
     GitHub may:
-    - `[^`, which GitHub, with footnotes on, may read as a footnote reference, and then shows the text
-      up to the next `]` as written, whether a footnote is defined or not (`CARET`);
+    - a `[` before `^`, `\\^` or `&` (`CARET_OPEN`), which GitHub, with footnotes on, may read as a
+      footnote reference, and then shows the text up to the next `]` as written, whether a footnote is
+      defined or not (`CARET`);
     - a `[` while the README's references may expand past what cmark-gfm allows (`References.full`):
       any bracket may then be a reference that GitHub does not resolve (`UNSURE`);
     - a bare web address, `www.` or `://` outside code spans, raw HTML, autolinks and the destinations
-      and labels of links (`WEB`)."""
-    if "[^" in text:
+      and labels of links (`WEB`).
+    cmark-gfm reads a footnote reference where a `]` closes a `[` that is no link and the node it read
+    right after that `[` is text that starts with `^`. That node is read from the character after the
+    `[`, as written (the README with a NUL, a byte order mark, a lone carriage return or a tab that
+    a container takes in part is not tagged at all: `Tags.skip`): text that starts there, so with `^`
+    itself; a backslash escape, which is text of the character escaped, so `\\^`; an entity, which is
+    text of what it decodes to (`&Hat;`, `&#94;`, `&#x5E;`: every `&` counts); or else no text, or text
+    of its own first character (a code span, raw HTML, an autolink, a line break, a run of `*`, `_` or
+    `~`, a bracket, a `!`, `<` or `]` read as text). So every `[` it may read so is one the pattern
+    finds; an escaped `\\[`, which opens nothing, is found as well."""
+    if CARET_OPEN.search(text):
         return CARET
     if refs.full and "[" in text:
         return UNSURE
@@ -1433,14 +1484,59 @@ def unread(text: str) -> str | None:
     no line feed follows (GitHub breaks the line there, while this tool and the generator read lines
     between line feeds); a byte order mark that opens the README, which GitHub drops and this tool and
     the generator read as the first character of line 1, or a NUL, which GitHub reads as U+FFFD
-    (`REWRITTEN`); or `[^label]:` wherever it lies (`footnote_definition`): GitHub may read it as a
-    footnote definition, which it renders elsewhere or not at all, and this tool reads none."""
+    (`REWRITTEN`); a vertical tab, a form feed or a character from U+001C to U+001F (`CONTROL`); or
+    `[^label]:` wherever it lies (`footnote_definition`): GitHub may read it as a footnote definition,
+    which it renders elsewhere or not at all, and this tool reads none.
+    Python counts the six characters of `CONTROL_SPACE` as white space (`\\s`, `strip`, `split`,
+    `isspace`), and all of them but U+001F as line ends (`splitlines`). cmark-gfm counts U+000B and
+    U+000C as white space in some places only (before the markers of a table's delimiter row, after the
+    tag name that opens an HTML block, between an inline link's parts; U+000C next to an emphasis
+    delimiter as well), and not where it measures indentation, finds a blank line or reads a
+    definition's destination; U+001C to U+001F in none of these places. So the generator, whose
+    patterns use `\\s`, may find a unit where GitHub reads text (`###\\v1.1`, `-\\x1c**1.1 \u2026**`), and the
+    block reader, the emphasis rules and the rules for addresses and tables would each have to follow
+    cmark-gfm's choice for each of these characters construct by construct; a README that holds one is
+    not tagged at all, whatever construct the character is in."""
     if re.search(r"\r(?!\n)", text):
         return LONE_CR
     if text.startswith("\ufeff") or "\0" in text:
         return REWRITTEN
+    if any(c in text for c in CONTROL_SPACE):
+        return CONTROL
     if footnote_definition(text):
         return FOOTNOTES
+    return None
+
+
+def unsure(blocks: Blocks, tagged: int) -> str | None:
+    """Why no unit of a README can be tagged, whatever the unit, from its blocks (`read_blocks`) and its
+    size in bytes with an anchor on each of its units (`Tags.tagged_size`), or None:
+    - a line that goes on in a paragraph lazily with a tab before its text (`Blocks.tabbed`; `TABBED`).
+      cmark-gfm adds such a line to its paragraph from where its containers left it, and writes the
+      rest of a tab of which one of them took some columns as one to three spaces, where this tool
+      keeps the tab, one byte: a label, a reference's text or a definition's label that runs over the
+      line break may then be over 1000 bytes for cmark-gfm only, and a link or a definition for one be
+      none for the other. Every other line goes to its block past such a tab (a line that goes on in
+      its paragraph, or opens one, from its first character that is no space or tab), or into no text
+      that this tool reads inline or measures (a line of a code block or an HTML block). Any tab before
+      the lazy line's text counts, taken in part or not, so the rule does not rest on this reader's
+      count of columns.
+    - references that may expand past cmark-gfm's limit (`References.full`) in a README that would hold
+      more than `EXPANSION` bytes with an anchor on each unit (`GROWS`). The limit is the larger of
+      `EXPANSION` and the size of the document, of which the anchors are part: an anchor that takes the
+      document over `EXPANSION` raises the limit, and a reference that resolves then and not before
+      takes the budget of later ones, wherever the anchor is. Otherwise no anchor changes which
+      references resolve: when the bound on what they expand to (`references`) is at most the limit of
+      the README without anchors, the smallest, no lookup reaches the limit, with or without anchors;
+      when the README with every anchor holds at most `EXPANSION` bytes, the limit is `EXPANSION` with
+      any of its anchors, a unit whose text or paragraph holds a `[` is skipped (`outright`), and an
+      anchor elsewhere adds no bracket to the text where cmark-gfm looks references up, so its lookups
+      are the same, in the same order. The size counts an anchor on every unit, tagged or not, so that
+      the answer does not depend on which units are tagged first."""
+    if blocks.tabbed:
+        return TABBED
+    if blocks.refs.full and tagged > EXPANSION:
+        return GROWS
     return None
 
 
@@ -1582,10 +1678,19 @@ class Tags:
     def skip(self, path: str, unit: gen.Unit) -> str | None:
         """Why an anchor on the unit's line would be wrong (`skip_reason`), or None; every unit of a
         README that GitHub divides otherwise than this tool can read (`unread`, of the text without
-        anchors, as `assign` sees it: an anchor that breaks what `unread` finds does not hide it)."""
+        anchors, as `assign` sees it: an anchor that breaks what `unread` finds does not hide it), or
+        whose units this tool cannot tag surely, whatever the unit (`unsure`)."""
         if path not in self._unread:
-            self._unread[path] = unread(gen.strip_tags(self.text[path]))
+            self._unread[path] = unread(gen.strip_tags(self.text[path])) \
+                or unsure(self.blocks(path), self.tagged_size(path))
         return self._unread[path] or skip_reason(self.roadmap[path].readme.lines, unit, self.blocks(path))
+
+    def tagged_size(self, path: str) -> int:
+        """The bytes of the README with an anchor on each of its units: the file's, and those of one anchor
+        more for each unit that has none on its line."""
+        have = {a.line for a in self.anchors[path]}
+        missing = sum(line not in have for line in self.units(path))
+        return len(self.text[path].encode("utf-8", "surrogatepass")) + missing * len(anchor("2bbbbb"))
 
     def title(self, path: str, unit: gen.Unit) -> str:
         """The unit's title as written (`written_title`)."""
