@@ -87,8 +87,11 @@ independent of its coefficient-prime theorem. Layer 5 identifies ordinary
 lattices, crystalline/Wach factors and CM lines. Layer 6 constructs integral
 Hecke families and their deformation maps from the whole geometric determinant.
 Layer 7 assembles strict fixed-form systems and their large-image and
-ordinary-density consequences. The internal prerequisites of each subsection
-point backward in this build. Suggested.lean states the ordinary-prime density
+ordinary-density consequences. Follow the subsection prerequisites for the build order.
+The surface construction and weight–monodromy in §0.7 have geometric inputs.
+Section 4.2 applies the tensor comparison of §0.7 to the Hilbert representation
+constructed in §3.10.
+Suggested.lean states the ordinary-prime density
 theorem of §7.7 on the pinned newform, coefficient-field and prime-density carriers.
 The analytic-form targets of §§0.2e–0.3 require the weight modules of §§0.2a–0.2b as
 modules over `Δ_P` and the Banach form spaces of §0.2c with their controlling operator,
@@ -1171,8 +1174,7 @@ intersection-cohomology case as cited in §4.2.)
 HilbertModularVarietiesAndShimuraCurves §R18.1.7, auxiliary PEL comparison;
 EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7, F.8; LefschetzPencilsAndVanishingCycles
 LPV.0–LPV.2; DeligneWeightsAndPurity §§4.3, 7.15;
-ArithmeticGaloisRepresentations §2.6. The tensor identification additionally
-uses §3.10; none of the construction or surface weight theorems uses §4.2.
+ArithmeticGaloisRepresentations §2.6; §3.10 for the tensor identification.
 
 ### Examples
 
@@ -1467,7 +1469,9 @@ Hecke quotient does not assert that the full old Hecke algebra is reduced.
 
 ### Dependencies
 
-Mathlib and Tau Ceti; TauCetiRoadmap.ModularForms; ModularCurvesPartII Layers 13–17; ArithmeticGaloisRepresentations Layers 1 and 6; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3; generic geometric comparison and resolution.
+Mathlib and Tau Ceti; TauCetiRoadmap.ModularForms; ModularCurvesPartII Layers 13–17; ArithmeticGaloisRepresentations Layers 1 and 6; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3;
+LocalGaloisDeformationRings §1.6 and AutomorphicGaloisRepresentationsPartII §AG2.P.2 for the
+coefficient comparison in §1.5a; generic geometric comparison and resolution.
 
 ## Layer 2: Weight-one representations
 
@@ -2013,7 +2017,7 @@ See [Takeshi Saito](https://arxiv.org/pdf/math/0612077v2) — Theorem 2, p. 13 o
 
 For every regular cohomological cuspidal `π`, its unitary twist `π⊗|det|^{w/2}` is tempered at every finite place. At an unramified place all roots of `P_v` have complex absolute value `q_v^{(w+1)/2}`, and `|t_v|≤2q_v^{(w+1)/2}` at every embedding. Exclude complementary-series parameters using the integrality of geometric weights and the local classification. In the remaining parallel-weight-two case use the degree-two cohomology of the quaternionic Shimura surface and weight-monodromy for surfaces; other geometric cases use the curve/unitary realisations. No residual irreducibility or finite discrete-series place is part of the theorem.
 
-*Needs:* [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.1 The quaternionic multiplicity space](#31-the-quaternionic-multiplicity-space); `DeligneWeightsAndPurity:§§4.3, 7.15`; [0.7 Quaternionic surfaces and weight-monodromy](#07-quaternionic-surfaces-and-weight-monodromy); `HilbertModularVarietiesAndShimuraCurves:R18.4`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:R16.2`; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); `GL2AutomorphicRepresentationsAndTransfer:R17.5`; `ArithmeticGaloisRepresentations:§§2.1–2.6`.
+*Needs:* §§0.7 and 3.10 (quaternionic surfaces, the tensor comparison, and the unrestricted Hilbert attachment); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.1 The quaternionic multiplicity space](#31-the-quaternionic-multiplicity-space); `DeligneWeightsAndPurity:§§4.3, 7.15`; `HilbertModularVarietiesAndShimuraCurves:R18.4`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:R16.2`; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); `GL2AutomorphicRepresentationsAndTransfer:R17.5`; `ArithmeticGaloisRepresentations:§§2.1–2.6`.
 
 See [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — Theorem 1, p. 1 (arXiv v1); [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — §2.2, p. 15; [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — §4.2, p. 21; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4.1, Remark, p. 252; [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — Proposition 2, p. 11, and Proposition 5, pp. 16–17.
 
