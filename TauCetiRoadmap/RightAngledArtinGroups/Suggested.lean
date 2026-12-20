@@ -20,13 +20,19 @@ Stated here: the group, its universal property and the graphs with no edges and 
 and disjoint sums (§1.3); pilings (§2.1); reduced words and the normal form theorem (§2.2);
 torsion and powers (§2.3); the embedding into a right-angled Coxeter group and its index
 (§3.1); squares in the braid group on three strands (§3.2); the kernel of the map to the
-integers (§3.3).
+integers (§3.3); the growth series (§4.1); the hyperbolicity criterion (§4.2).
+
+Copied from other roadmaps, the originals not being in the pinned libraries: `growthSeries`
+(GrowthOfGroups §2.1), with the number of elements of each word length written out;
+`Group.Generators.IsHyperbolicWith` and `Group.IsHyperbolic` (HyperbolicGroups §4.1), the
+four-point condition being written for the distances `P.wordLength (g⁻¹ * h)`.
+
+`commute_of`, `nonempty_mulEquiv_freeGroup` and `nonempty_mulEquiv_finsupp` are sanity checks of
+the definition of §1.1.
 
 Not stated here: the decidability of equality (§2.1), since an instance is data and `sorry`
-stands only in theorems, and `piling_eq_iff` is the statement behind it; the growth series
-(§4.1), since `growthSeries` is defined only in GrowthOfGroups §2.1; hyperbolicity and the bound
-for the asymptotic dimension (§4.2), since hyperbolic groups and `Group.asdim` are defined only
-in HyperbolicGroups and AsymptoticDimension.
+stands only in theorems, and `piling_eq_iff` is the statement behind it; the bound for the
+asymptotic dimension (§4.2), since `Group.asdim` is defined only in AsymptoticDimension §4.1.
 -/
 
 namespace TauCetiRoadmap.RightAngledArtinGroups
@@ -70,7 +76,8 @@ theorem nonempty_mulEquiv_finsupp (V : Type*) :
     Nonempty (RightAngledArtinGroup (⊤ : SimpleGraph V) ≃* Multiplicative (V →₀ ℤ)) := by
   sorry
 
-/-- Induced subgraphs give injective homomorphisms (§1.2). -/
+/-- Induced subgraphs give injective homomorphisms: the plain form of Theorem 14.1 of
+clayMargalit17, a consequence of `exists_leftInverse_hom_induce` (§1.2). -/
 theorem exists_injective_hom_induce (Γ : SimpleGraph V) (s : Set V) :
     ∃ φ : RightAngledArtinGroup (Γ.induce s) →* RightAngledArtinGroup Γ,
       Function.Injective φ ∧ ∀ v : s, φ (of (Γ.induce s) v) = of Γ v := by
@@ -230,6 +237,42 @@ theorem ker_eq_closure (Γ : SimpleGraph V) (hΓ : Γ.Connected)
     (χ : RightAngledArtinGroup Γ →* Multiplicative ℤ)
     (hχ : ∀ v, χ (of Γ v) = Multiplicative.ofAdd 1) :
     χ.ker = Subgroup.closure {g | ∃ v w, Γ.Adj v w ∧ g = of Γ v * (of Γ w)⁻¹} := by
+  sorry
+
+/-! ## Layer 4: invariants -/
+
+variable {G ι : Type*} [Group G]
+
+/-- The growth series: the coefficient of `X ^ n` is the number of elements of word length `n`
+(copy of GrowthOfGroups §2.1). -/
+noncomputable def growthSeries (P : Group.Generators G ι) : PowerSeries ℤ :=
+  PowerSeries.mk fun n ↦ (Nat.card {g : G // P.wordLength g = n} : ℤ)
+
+/-- The growth series for the standard family; the sum is over the cliques of `Γ` (§4.1). -/
+theorem growthSeries_mul_sum_cliques (Γ : SimpleGraph V) [Fintype V] [DecidableEq V]
+    [DecidableRel Γ.Adj] (P : Group.Generators (RightAngledArtinGroup Γ) V) (hP : P.val = of Γ) :
+    growthSeries P * ∑ K ∈ {K : Finset V | Γ.IsClique (K : Set V)},
+        (-2 * PowerSeries.X) ^ K.card * (1 + PowerSeries.X) ^ (Fintype.card V - K.card) =
+      (1 + PowerSeries.X) ^ Fintype.card V := by
+  sorry
+
+/-- The four-point condition for the word metric of `P`, in distance form (copy of
+HyperbolicGroups §4.1). -/
+def Group.Generators.IsHyperbolicWith (P : Group.Generators G ι) (δ : ℝ) : Prop :=
+  ∀ w x y z : G,
+    (P.wordLength (x⁻¹ * z) + P.wordLength (w⁻¹ * y) : ℝ) ≤
+      max (P.wordLength (x⁻¹ * y) + P.wordLength (w⁻¹ * z) : ℝ)
+        (P.wordLength (y⁻¹ * z) + P.wordLength (w⁻¹ * x) : ℝ) + 2 * δ
+
+/-- A hyperbolic group: some finite generating family has a hyperbolic word metric (copy of
+HyperbolicGroups §4.1). -/
+class Group.IsHyperbolic (G : Type*) [Group G] : Prop where
+  exists_isHyperbolicWith :
+    ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), Group.Generators.IsHyperbolicWith P δ
+
+/-- For finite `V`, the group is hyperbolic iff the graph has no edges (§4.2). -/
+theorem isHyperbolic_iff (Γ : SimpleGraph V) [Finite V] :
+    Group.IsHyperbolic (RightAngledArtinGroup Γ) ↔ Γ = ⊥ := by
   sorry
 
 end TauCetiRoadmap.RightAngledArtinGroups
