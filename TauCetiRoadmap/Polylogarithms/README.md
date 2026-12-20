@@ -1178,23 +1178,27 @@ The chain-map dictionary obligation of §5.5 applies to the raw cone; alternativ
 - At n=1, a divisor has C-degree 2 and its Green function D-degree 1, so their pair lies in fiber degree 2; at n=2 the degrees are 4,3 and 4. An unshifted cone would put these pairs in degrees 1 and 3. If H⁰ notation is desired, the entire fiber must additionally be shifted by [2n].
 - In Green pair coordinates, `d(W,0)=(div f,-P(W))` for the graph of f; with the normalized positive unit regulator this is `(div f,-log|f|)`. The second component of d² is `-Pdc+d_DP c=0`, fixing the coordinate sign.
 
+<a id="513-curve-complexes-tame-symbols-and-unramified-regulators"></a>
+
 ### 5.13 Signed tame symbols and the unramified eta regulator
 
-On a complex curve and away from the divisors of nonzero rational functions `f,g`, define
+Let `X/k` be a smooth geometrically integral algebraic curve with an embedding `k ↪ ℂ`, and let `F=k(X)`. The form and current formulas also apply when `X` is open. On `X(ℂ)`, away from the divisors of `f,g ∈ Fˣ`, define
 
 ```text
 η(f,g) = log|f| darg g − log|g| darg f.
 ```
 
-Its pointwise jet on values `f,g` and derivatives `df,dg` is `log|f| Im(dg/g)-log|g| Im(df/f)` on the unit locus. Prove antisymmetry and multiplicative bilinearity, `r₁(f∧g)=iη(f,g)`, closedness on the punctured curve, and the current equation
+Its pointwise jet on values `f,g` and derivatives `df,dg` is `log|f| Im(dg/g)-log|g| Im(df/f)` on the unit locus. Prove antisymmetry and multiplicative bilinearity, `r₁(f∧g)=iη(f,g)`, closedness on the punctured curve, and the current equation on `X(ℂ)`
 
 ```text
-d[η(f,g)] = 2π Σx log|tameₓ(f,g)| δx.
+d[η(f,g)] = 2π Σ_(x∈X(ℂ)) log|tameₓ(f,g)| δx.
 ```
 
-Use the signed tame symbol of K2SymbolsBrauer §9.5, fixed by `tameₓ(π,u)=u(x)⁻¹`; explicitly it is `(-1)^(v(f)v(g))·u_f^v(g)/u_g^v(f)` with `u_f=fπ^(-v(f))`. The sign disappears after the real logarithm, but it cannot be deleted from the integral tame-symbol theorem. Use PolylogarithmFunctions §5.4’s Steinberg one-form identity `η(f,1-f)=dD(f)` on the complement, and prove its locally integrable current extension here. These give curveEtaRegulator from classes in the kernel of the rational weight-two tame residue on Milnor K₂ to real de Rham cohomology, with the appropriate real-conjugation eigenspace for curves defined over ℝ. (Goncharov [G04], §6.1, p.52, and §6.3, (85), p.57; Zagier [Z07], §2, pp.6–8.)
+At a complex point, evaluate the tame symbol after base change to ℂ.
 
-State the Chern comparison separately: the symbol regulator above represents the unramified Beilinson regulator only after composing the specified rational Chern character and Deligne/de Rham comparison. Fix the convention by `ch₂,₂=-c₂,₂` and the cup product representing `iη`; under the corresponding product-symbol convention the minus sign in `c₂,₂` gives the positive displayed η regulator. Export curveEtaRegulator_beilinson, with the sign included, rather than calling every exterior symbol an integral `K₂` element. (Nekovář [NEK], §7.3, (7.3.2), and §7.4, (7.4.1), pp.23–24, for the curve differential; Schneider [SCH], §4, p.28, for the rational Chern-character sign and multiplicativity.) *Needs:* PolylogarithmFunctions §5.4’s Bloch–Wigner differential and PolylogarithmFunctions.blochWigner_fiveTerm, §§5.1–5.2, 5.9, K2SymbolsBrauer §9.5 (signed tame symbols), and the early MotivicEtaleKTheory §§7.1–7.4 Chern-character and unit/product conventions.
+Use the signed tame symbol of K2SymbolsBrauer §9.5, fixed by `tameₓ(π,u)=u(x)⁻¹`; explicitly it is `(-1)^(v(f)v(g))·u_f^v(g)/u_g^v(f)` with `u_f=fπ^(-v(f))`. The sign disappears after the real logarithm, but it cannot be deleted from the integral tame-symbol theorem. Use PolylogarithmFunctions §5.4’s Steinberg one-form identity `η(f,1-f)=dD(f)` on the complement, and prove its locally integrable current extension here. These give curveEtaRegulator from the kernel of `K₂ᴹ(F)⊗ℚ → ⊕_(x∈X⁽¹⁾) k(x)ˣ⊗ℚ` to `H¹_dR(X(ℂ),ℝ)`, with residues at the closed points of `X` and the real-conjugation eigenspace for curves defined over ℝ. A missing boundary point of an open curve contributes no residue on that curve. (Goncharov [G04], §6.1, p.52, and §6.3, (85), p.57; Zagier [Z07], Part I, §3, pp.10–11; Kato [Kato04], §2.10, p.130, for the open-curve regulator.)
+
+For smooth proper `X`, compare the regulator on the tame kernel with the unramified Beilinson regulator through the specified rational Chern character and Deligne/de Rham comparison. For two units on a smooth open curve, use the same comparison on their product symbol, by multiplicativity of the unit Chern classes on the open curve. Fix the convention by `ch₂,₂=-c₂,₂` and the cup product representing `iη`; under the corresponding product-symbol convention the minus sign in `c₂,₂` gives the positive displayed η regulator. Export curveEtaRegulator_beilinson, with the sign included, rather than calling every exterior symbol an integral `K₂` element. (Nekovář [NEK], §7.3, (7.3.2), and §7.4, (7.4.1), pp.23–24, for the curve differential; Schneider [SCH], §4, p.28, for the rational Chern-character sign and multiplicativity.) *Needs:* PolylogarithmFunctions §5.4’s Bloch–Wigner differential and PolylogarithmFunctions.blochWigner_fiveTerm, §§5.1–5.2 and 5.9, K2SymbolsBrauer §9.5 (signed tame symbols), and the early MotivicEtaleKTheory §§7.1–7.4 Chern-character and unit/product conventions.
 
 The one-form API requires the following facts.
 
@@ -1207,7 +1211,7 @@ The one-form API requires the following facts.
 - `η(2,e^{it})=log 2·dt`. A constant first function does not make η zero. The jet values `(f,g,df,dg)=(2,i,0,-1)` give `log 2`, pinning the sign at `t=π/2`.
 - On a punctured disk, `η(z,c)=-log|c| darg z`; its current differential is `-2π log|c|δ₀`. Since `tame₀(z,c)=c⁻¹`, the displayed current formula has this sign.
 - `η(f,1-f)` is dD(f), by PolylogarithmFunctions §5.4’s Bloch–Wigner differential. Reversing the two factors gives `-dD(f)` and would reverse the Steinberg identity.
-- On `ℙ¹`, take `f=t`, `g=t-a`, `a≠0`. The unsigned exterior residues at `0,a,∞` are `-a,a⁻¹,1`, with product `-1`. The signed integral tame product is `1`, because the infinity symbol contributes `-1`. The rational chain identity must not be misrepresented as the unsigned integral Weil reciprocity theorem.
+- On `ℙ¹`, take `f=t`, `g=t-a`, `a≠0`. With the displayed tame convention the symbols at `0,a,∞` are `(-a)⁻¹,a,-1`, with product `1`.
 - A symbol whose tame logarithm is nonzero at a point does not define a closed current. A finite sum may be closed because its residues cancel, even if its summands are ramified.
 
 ### 5.13a Unramified curve complexes in weights two and three
@@ -1222,12 +1226,16 @@ The displayed residue map is a degree-zero map into a shifted complex, using the
 
 In weight two the rational exterior residue of §3.3 uses the inverse of the unit convention in §5.13 and omits the integral sign. Compare the residues after rationalization. On the kernel of the cohomological residue in degree two, the resulting unramified weight-two classes give the domain of the regulator in §5.13.
 
+*Needs:* §§3.3 and 5.13.
+
 The curve-complex API requires the following facts.
 
 - Restriction from the unramified homotopy fiber has the full localization sequence and the declared first-cohomology kernel interpretation.
 - Finite curve pullback commutes with local residues after multiplication by ramification index; pushforward is not part of the API.
-**Check.**
 
+**Checks.**
+
+- For the `ℙ¹` example of §5.13 the unsigned exterior residues at `0,a,∞` are `-a,a⁻¹,1`, with product `-1`. The signed tame symbols have product `1`.
 - The fibre of a zero residue map is `Γ(F,n)⊕(⊕Γ(k(x),n-1)[-1])[-1]` with the cone grading. Replacing the homotopy fibre by the literal kernel loses this second summand and its localization sequence.
 
 ### 5.14 Chow dilogarithms and the two reciprocity triangles
@@ -1457,7 +1465,7 @@ For an elliptic Fourier calculation, first use a finite collection of nonzero tr
 
 ### Dependencies
 
-This layer uses PolylogarithmFunctions, Layers 2–4, DifferentialGeometry's form/integration interfaces, the lattice-specific Fourier adapter of §5.18, AlgebraicModuliForArithmeticGeometry §1.6 and Layer 9 for Chow parameters and resolutions, ComplexComparisonPartII §C−1.1 for analytification, MotivesAndAlgebraicCycles §§4.8a and 4.14 for relative cycles, algebraic curve and elliptic-curve geometry, and the early cycle/Chern/Deligne interfaces of MotivicEtaleKTheory §§1.1–1.4, 2.1–2.4, 6.1–6.3 and 7.1–7.4. Its analytic inputs include GeometricCurrents G1, ComplexKahlerGeometry K5a and ComplexComparisonPartII §C5.4; its additional targets are the BFT normalized-current dictionary, logarithmic polylogarithmic forms and explicit regulator comparisons. The multiplicity-bearing admissible incidence construction in §5.3 supplies the additional family input for the parameter-space forms of §5.11. Its chain comparison requires the raw/normalized dictionary and the universal Chern-character convention; its elliptic endpoint additionally requires the regularization and normalization obligations just stated.
+This layer uses PolylogarithmFunctions, Layers 2–4, K2SymbolsBrauer §9.5 for the signed tame symbol, DifferentialGeometry's form/integration interfaces, the lattice-specific Fourier adapter of §5.18, AlgebraicModuliForArithmeticGeometry §1.6 and Layer 9 for Chow parameters and resolutions, ComplexComparisonPartII §C−1.1 for analytification, MotivesAndAlgebraicCycles §§4.8a and 4.14 for relative cycles, algebraic curve and elliptic-curve geometry, and the early cycle/Chern/Deligne interfaces of MotivicEtaleKTheory §§1.1–1.4, 2.1–2.4, 6.1–6.3 and 7.1–7.4. Its analytic inputs include GeometricCurrents G1, ComplexKahlerGeometry K5a and ComplexComparisonPartII §C5.4; its additional targets are the BFT normalized-current dictionary, logarithmic polylogarithmic forms and explicit regulator comparisons. The multiplicity-bearing admissible incidence construction in §5.3 supplies the additional family input for the parameter-space forms of §5.11. Its chain comparison requires the raw/normalized dictionary and the universal Chern-character convention; its elliptic endpoint additionally requires the regularization and normalization obligations just stated.
 
 ## Layer 6: regulator diagnostics
 
@@ -1630,6 +1638,7 @@ The references specify the editions used by the locators. Page locators for prep
 - **[D96]** Alexander B. Goncharov, *Deninger's conjecture on L-functions of elliptic curves at s=3*, [arXiv:alg-geom/9512016v2](https://arxiv.org/abs/alg-geom/9512016v2) (1996), printed pp.0–36. The generalized elliptic series and regulator pairing are compared with the explicit normalization of §5.18.
 - **[DEM]** Jean-Pierre Demailly, *Complex Analytic and Differential Geometry*, [author's public manuscript](https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf). Chapters I and III provide test forms, currents, analytic cycle integration and the Poincaré–Lelong formula with explicit conventions.
 - **[BUR]** José Ignacio Burgos Gil, *Arithmetic Chow rings and Deligne–Beilinson cohomology*, [author's public thesis](https://www.icmat.es/miembros/burgos/files/tesis.pdf). Chapter II supplies support classes, logarithmic forms and Green representatives.
+- **[Kato04]** Kazuya Kato, *p-adic Hodge theory and values of zeta functions of modular forms*, [Astérisque 295 (2004), pp. 117–290](https://www.numdam.org/item/AST_2004__295__117_0/), §2.10, p. 130 for the regulator on smooth open curves.
 - **[NEK]** Jan Nekovář, *Beilinson's conjectures*, [public seminar reference](https://math.stanford.edu/~conrad/BSDseminar/refs/BeilinsonintroII.pdf), especially §§7.3–7.5 for the symbol/Chern normalization.
 - **[SCH]** Peter Schneider, *Introduction to the Beilinson conjectures*, [institutional seminar copy](https://math.stanford.edu/~conrad/BSDseminar/refs/BeilinsonintroI.pdf), §4, p.28, for the rational Chern-character sign and multiplicativity.
 - **[SHA]** Romyar Sharifi, *Iwasawa theory*, 189-page author notes, [author PDF](https://www.math.ucla.edu/~sharifi/iwasawa.pdf), §1.5, Proposition 1.5.6, Theorem 1.5.7 and Definitions 1.5.9–1.5.10, pp.31–32. The completed-unit and local-logarithm constructions are supplied by the named Iwasawa roadmaps; §6.1 uses the transposed all-embeddings matrix of IntegralIwasawaTheory §4.1.
