@@ -63,7 +63,7 @@ to 5, and Layer 7 combines Layer 6 with the extension of Layer 2.
   normalized to agree with Lebesgue measure on `k`-planes, as in GeometricMeasureTheory and
   Isoperimetry.
 - **Rotations.** The rotation group is `Matrix.orthogonalGroup (Fin d) ℝ`, the full orthogonal
-  group, acting by `rot`, which is Tau Ceti's `TauCeti.orthogonalGroupToLinearIsometryEquiv`. The
+  group, acting by `rot`, which is Tau Ceti's `Matrix.UnitaryGroup.toLinearIsometryEquiv`. The
   rotation probability `rotationMeasure d` is Tau Ceti's Euclidean Haar measure
   `TauCeti.orthogonalGroupMeasure` divided by its mass. Schneider and Weil integrate over the
   special orthogonal group and Adler and Taylor, (6.3.11)–(6.3.12), p. 145, over the full one;
@@ -747,7 +747,7 @@ By subject, its intended consumers are:
 
 - `TauCeti.orthogonalGroupMeasure`, `TauCeti.orthogonalGroupVolume_pos`,
   `TauCeti.map_orthogonalGroupLastColumn_orthogonalGroupMeasure`,
-  `TauCeti.orthogonalGroupToLinearIsometryEquiv` (4.1);
+  `Matrix.UnitaryGroup.toLinearIsometryEquiv` (4.1);
   `TauCeti.tendsto_volume_real_add_smul_closedBall_div`,
   `Convex.hasDerivWithinAt_measureReal_add_smul_closedBall`, `TauCeti.perimeter` (1.4);
   `TauCeti.Probability.uniformSphereMeasure`, `TauCeti.Probability.uniformSphereMeasure_def`

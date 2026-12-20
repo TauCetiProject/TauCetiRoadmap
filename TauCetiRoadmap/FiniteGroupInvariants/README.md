@@ -1141,13 +1141,13 @@ cycle lengths of `σ` on `G ⧸ H` (Tau Ceti
 `NumberField.Chebotarev.map_inertiaDeg_eq_fullCycleType_of_mem_frobeniusPrimeSet`), so the number
 of primes of degree one is the number of fixed points of `σ`; every class is the Frobenius class
 of infinitely many unramified primes (`NumberField.Chebotarev.infinite_frobeniusPrimeSet`).
+Bauer's theorem is not an input of this equivalence, whose two subgroups live in one Galois group;
+it is what lets 7.5 and 7.6 apply the equivalence to two arbitrary arithmetically equivalent fields.
 *Needs:* 7.1, 7.3; Tau Ceti `Ideal.doubleCosetQuotientEquivPrimesOverOfIsIntegralClosure` and its
 `e · f` and inertia formulas, `NumberField.Chebotarev.frobeniusPrimeSet`,
 `NumberField.Chebotarev.map_inertiaDeg_eq_fullCycleType_of_mem_frobeniusPrimeSet`,
 `NumberField.Chebotarev.infinite_frobeniusPrimeSet`; Mathlib `NumberField.dedekindZeta`,
-`LSeries_eq_iff_of_abscissaOfAbsConv_lt_top`. Bauer's theorem is not an input of this equivalence,
-whose two subgroups live in one Galois group; it is what lets 7.5 and 7.6 apply the equivalence to
-two arbitrary arithmetically equivalent fields.
+`LSeries_eq_iff_of_abscissaOfAbsConv_lt_top`.
 
 **Checks.**
 - `H = K` gives equal fields and both sides true.
@@ -1454,6 +1454,27 @@ has finitely many `ℤ`-classes. *Needs:* 10.1; Mathlib `Matrix.GeneralLinearGro
   order `1152`, a proper divisor of `5760` with quotient `5` (bbnwz, Table 1C, pp. 79–260; 10.4); Serre's
   Remark 2 (lines 131–133) records only that no other dimension is expected to attain the bound.
 
+### 10.2a Elements of order `ℓ` in `GL_n` over a number field
+
+Let `F ⊆ ℂ` be a number field, `ℓ` an odd prime and `t = [F(ζ_ℓ) : F]`. Prove that if `t > n`, no element of
+`GL (Fin n) F` has order `ℓ`. This is the vanishing case of Schur's bound (serre-bounds, §2.2, Theorem 2′, p. 9):
+let `a` be the largest integer such that `F(ζ_ℓ)` contains a primitive `ℓ^a`-th root of unity, and put
+`M_F(n, ℓ) = a⌊n/t⌋ + ⌊n/(ℓt)⌋ + ⌊n/(ℓ²t)⌋ + ⋯`; the order of a finite `ℓ`-subgroup of `GL (Fin n) ℂ` all of whose
+traces lie in `F` has `ℓ`-adic valuation at most `M_F(n, ℓ)`, and every term of `M_F(n, ℓ)` is `0` when `t > n`.
+Route, by the minimal polynomial and without Schur's bound: let `g` have order `ℓ`. Its minimal polynomial over `F`
+divides `X^ℓ − 1 = (X − 1)Φ_ℓ` and does not divide `X − 1`, as `g ≠ 1`; since `Φ_ℓ(1) = ℓ ≠ 0`, `X − 1` is prime to
+`Φ_ℓ`, so the minimal polynomial has an irreducible factor `f` over `F`
+dividing `Φ_ℓ`. A root `ζ` of `f` in `ℂ` is a primitive `ℓ`-th root of unity, so `f` is the minimal polynomial of `ζ`
+over `F`, of degree `[F(ζ) : F] = t`; and `f` divides the characteristic polynomial of `g`, of degree `n`. Hence
+`t ≤ n`. *Needs:* Mathlib `Matrix.GeneralLinearGroup`, `Polynomial.cyclotomic_prime_mul_X_sub_one`,
+`Matrix.minpoly_dvd_charpoly`, `Matrix.charpoly_natDegree_eq_dim`, `minpoly.eq_of_irreducible_of_monic`,
+`IntermediateField.adjoin.finrank`, `Polynomial.eval_one_cyclotomic_prime`, `Polynomial.isRoot_cyclotomic_iff`.
+
+**Checks.**
+- For `F = ℚ`, `M_ℚ(n, ℓ)` is the exponent of `ℓ` in `minkowskiBound n` (10.2).
+- The companion matrix of the `ℓ`-th cyclotomic polynomial has order `ℓ` in `GL (Fin (ℓ − 1)) ℚ`, and
+  `[ℚ(ζ_ℓ) : ℚ] = ℓ − 1`: the hypothesis `t > n` cannot be weakened to `t ≥ n`.
+
 ### 10.3 Dimensions one, two and three
 
 Define `IsConjSubgroup`, `FiniteSubgroupClasses Γ`, `ZClasses n` and `QClasses n`. Prove
@@ -1579,7 +1600,8 @@ Layers 6, 9; Mathlib; Tau Ceti `TauCeti.ClassificationStatement`.
 ## Downstream consumers
 
 SatoTateGroups consumes `jordanBound` and Jordan's theorem 10.5; AdelicImagesAndModularCurves
-consumes 7.1 and `AlmostConjugateOfFiniteIndex` (7.3); QuaternionArithmetic consumes 7.1; the
+consumes 7.1 and `AlmostConjugateOfFiniteIndex` (7.3); QuaternionArithmetic consumes 7.1;
+HermitianFormsAndLattices consumes Minkowski's bound 10.2 for its §5.2 (c); the
 roadmaps that construct finite groups (HyperellipticCurves, PadicExtensionFamilies,
 HypergeometricMotives, GroupActionsOnRiemannSurfaces, ArtinRepresentations) take the invariants of
 the abstract group from here.
@@ -1616,9 +1638,9 @@ and section, and does not plan again:
   irreducible complex characters (`TauCeti.irreducibleCharacters ℂ G`), their Galois orbits and
   `rationalCharacter`.
 - **RepresentationTheory/InductionRestriction** §2.1 (almost-conjugacy of subgroups of a finite
-  group, the fixed-coset criterion, `Gassmann.almostConjugate_iff_permutation_equiv`), §2.2 (the
+  group, the fixed-coset criterion, `TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`), §2.2 (the
   almost-conjugate, non-conjugate pair in `S₁₆` built from `C₄ × C₄` and `Q₈ × C₂`,
-  `Gassmann.exists_S16_gassmann_pair`) and Layer 7 (projective representations, the group
+  `TauCeti.exists_S16_gassmann_pair`) and Layer 7 (projective representations, the group
   `H²(G, kˣ)` of factor-set classes, which is `TauCeti.schurMultiplier` and not the integral
   multiplier `M(G)` below, and representation groups, that is Schur covers, with their existence
   and lifting theorems); **InverseGaloisAndArithmeticFundamentalGroups** IG.3.4,
@@ -1682,7 +1704,7 @@ of integers; continuous automorphisms of profinite groups (Completed/ProfiniteAr
 | representations | `Representation`, `Representation.character`, `Representation.IsIrreducible`, `IntermediateField.adjoin`, `IntermediateField.relfinrank`, `IsCyclotomicExtension.autEquivPow`, `MonoidAlgebra` |
 | orders and lattices | `Subalgebra`, `Submodule.span`, `IsSemisimpleRing`, Maschke's theorem (`MonoidAlgebra.Submodule.exists_isCompl`, with the `IsSemisimpleRing` instance on `MonoidAlgebra k G` when `#G` is invertible in `k`), `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure` |
 | number fields | `NumberField.dedekindZeta`, `LSeries_eq_iff_of_abscissaOfAbsConv_lt_top`, `NumberField.discr`, `NumberField.InfinitePlace.nrRealPlaces`, `NumberField.classNumber`, `NumberField.Units.regulator`, `NumberField.Units.unitLattice_rank`, `NumberField.IsTotallyReal`, `NumberField.RingOfIntegers`, `NumberField.RingOfIntegers.mapAlgEquiv`, the action of `Gal(L/K)` on `NumberField.InfinitePlace L` (`NumberField.InfinitePlace.smul_eq_comap`: `σ • w = w.comap σ⁻¹`), `CyclotomicField`, `IntermediateField.fixedField`, `IntermediateField.normalClosure`, `AlgebraicClosure` |
-| matrices | `Matrix.GeneralLinearGroup`, `Matrix.ProjGenLinGroup.mk`, `Matrix.SpecialLinearGroup`, `Matrix.unitaryGroup`, `RingHom.mapMatrix`, `Units.map`, `Module.Free`, `Module.Finite`, `Module.finrank`, `Subgroup.FiniteIndex`, `IsAlgClosed`, `IsAlgClosed.exists_pow_nat_eq`, `card_rootsOfUnity`, `Module.End.exists_eigenvalue`, `IsCyclotomicExtension.algEquiv`, `Real.sqrt` |
+| matrices | `Matrix.GeneralLinearGroup`, `Matrix.ProjGenLinGroup.mk`, `Matrix.SpecialLinearGroup`, `Matrix.unitaryGroup`, `RingHom.mapMatrix`, `Units.map`, `Module.Free`, `Module.Finite`, `Module.finrank`, `Subgroup.FiniteIndex`, `IsAlgClosed`, `IsAlgClosed.exists_pow_nat_eq`, `card_rootsOfUnity`, `Module.End.exists_eigenvalue`, `IsCyclotomicExtension.algEquiv`, `Real.sqrt`, `Matrix.minpoly_dvd_charpoly`, `Matrix.charpoly_natDegree_eq_dim`, `Polynomial.cyclotomic_prime_mul_X_sub_one`, `minpoly.eq_of_irreducible_of_monic`, `IntermediateField.adjoin.finrank`, `Polynomial.eval_one_cyclotomic_prime`, `Polynomial.isRoot_cyclotomic_iff` |
 | permutations | `Equiv.Perm`, `Equiv.Perm.isConj_iff_cycleType_eq`, `MulAction.IsPretransitive`, `alternatingGroup` |
 
 ### From Tau Ceti
@@ -1736,8 +1758,8 @@ representations with trace field finite over `k`. Used in 6.4 and 6.5, at `Γ = 
 
 ### From RepresentationTheory/InductionRestriction and InductionRestrictionPartII
 
-InductionRestriction §2.1 (`Gassmann.almostConjugate_iff_permutation_equiv`), §2.2
-(`Gassmann.exists_S16_gassmann_pair`), Layer 7 (representation groups, that is Schur covers: their
+InductionRestriction §2.1 (`TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`), §2.2
+(`TauCeti.exists_S16_gassmann_pair`), Layer 7 (representation groups, that is Schur covers: their
 existence and the lifting of every projective representation); InductionRestrictionPartII
 §RS.0.1 (stem surjectivity of the class map).
 
@@ -1811,7 +1833,7 @@ field, multiplicative and compatible with completions), §7.21 (`IntegralOrder.I
 - robinson: D. J. S. Robinson, *A Course in the Theory of Groups*, 2nd ed., Springer, 1996: 3.3.15,
   §5.4, §9.1, §10.1.
 - serre-bounds: J.-P. Serre, *Bounds for the orders of the finite subgroups of `G(k)`*,
-  arXiv:1011.0346v1, §1: Theorem 1, p. 3; Remarks 1–2, p. 3; Lemma 1, p. 4; §1.3.1, p. 4.
+  arXiv:1011.0346v1, §1: Theorem 1, p. 3; Remarks 1–2, p. 3; Lemma 1, p. 4; §1.3.1, p. 4; §2.2: Theorem 2′, p. 9.
 - sutherland-18785: A. Sutherland, *18.785 Number Theory I, Lecture 24: the Herbrand unit theorem*,
   MIT, 2021, Theorem 24.6.
 - szechtman-2015: F. Szechtman, *Groups having a faithful irreducible representation*,

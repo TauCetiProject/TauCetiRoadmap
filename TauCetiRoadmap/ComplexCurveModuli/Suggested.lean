@@ -5,7 +5,7 @@ import TauCeti.Analysis.Complex.RiemannSurface.ComplexTorus
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic
 import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.FiniteVolume
-import TauCeti.Geometry.Manifold.Riemannian.Restriction
+import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 
 /-!

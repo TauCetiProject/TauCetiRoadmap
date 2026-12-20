@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"LinearQuadraticControl","to_sha":"bc7cb2e1eadb2c76f818a520eb6957b25df51b1f","ts":"2026-12-15T02:42:58Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"IsSchurStabilizable/IsSchurDetectable, the discrete-time Hautus test, asymptotic controllability, detectability via free motions","state":"untouched"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"PSD DARE solutions are stabilizing, existence and uniqueness, convergence of iterates from every PSD start","state":"untouched"},{"id":"Layer 5","remaining":"convergence and stability of the steady-state Kalman filter by duality","state":"untouched"}],"readme_sha":"e69de170fc507f9bf4d51f907496963ccfd97fdedc812abea4341c5761d14771","roadmap":"LinearQuadraticControl","to_sha":"bc7cb2e1eadb2c76f818a520eb6957b25df51b1f"}-->
+# Status: LinearQuadraticControl
+
+This file documents the status of the LinearQuadraticControl roadmap up until `bc7cb2e` (2026-12-15T02:42:58Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The finite-horizon regulator (Layer 1) and the infinite-horizon regulator with value iteration and the algebraic Riccati equation (Layer 3) are done. Stabilizability and detectability (Layer 2), the stabilizing solution (Layer 4) and the steady-state Kalman filter (Layer 5) have not begun. Layer 3's convergence theorem assumes a stabilizing feedback gain explicitly, since Layer 2 has not yet defined stabilizability.
+
+### Named results
+
+- **The infinite-horizon regulator** — if `Q` is positive semidefinite, `R` positive definite and the Riccati iterates from `0` converge to `P`, the least infinite-horizon cost from `x₀` is `x₀ᵀ P x₀` ([`TauCeti.isLeast_lqrCostInf`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#TauCeti.isLeast_lqrCostInf)). An input attains it exactly when it is the stationary feedback of `P` ([`TauCeti.lqrCostInf_eq_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#TauCeti.lqrCostInf_eq_iff)).
+- **Convergence of value iteration under stabilizability** — if some feedback gain `F` makes the powers of `A + B F` tend to zero, the iterates from `0` converge ([`Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero)). That hypothesis on `A + B F` is Schur stability, by [`Matrix.isSchurStable_iff_isTopologicallyNilpotent`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/SchurStable.html#Matrix.isSchurStable_iff_isTopologicallyNilpotent).
+- **The finite-cost criterion** — value iteration from zero converges if and only if every initial state admits an input of finite total cost ([`Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#Matrix.PosSemidef.exists_tendsto_riccatiMap_iterate_zero_iff)). This goes beyond the README's 3.1.
+- **The least solution of the algebraic Riccati equation** — the iterates from `0` are nondecreasing in the Loewner order. Their limit, when it exists, is positive semidefinite, solves the equation and lies below every positive semidefinite solution ([`Matrix.dare_of_tendsto`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/ValueIteration.html#Matrix.dare_of_tendsto)).
+- **The finite-horizon regulator** — for time-varying coefficients, symmetric state and terminal weights and every `R(k) + B(k)ᵀ P(k+1) B(k)` positive definite, the least cost from `x₀` is `x₀ᵀ P(0) x₀` ([`TauCeti.isLeast_lqrCost`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.isLeast_lqrCost)). It is attained exactly by the regulator feedback ([`TauCeti.lqrCost_eq_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.lqrCost_eq_iff)).
+
+### Notable definitions and infrastructure
+
+- **The infinite-horizon cost** ([`TauCeti.lqrCostInf`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#TauCeti.lqrCostInf)) is a sum in `ℝ≥0∞`, so divergent costs need no side conditions. It splits at any time into the cost so far plus the cost from the current state. It bounds every finite-horizon cost from above, and it is [finite under stabilizing feedback](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#IsTopologicallyNilpotent.lqrCostInf_ne_top) whatever the signs of the weights.
+- **The completion of the square for a stationary solution** ([`TauCeti.lqrCost_eq_add_sum_of_riccatiMap_eq`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.lqrCost_eq_add_sum_of_riccatiMap_eq)) writes the cost of any input, with terminal weight a solution `P` of the algebraic Riccati equation, as `x₀ᵀ P x₀` plus weighted deviations from the feedback of `P`. This is the identity the uniqueness argument of Layer 4 runs on, applied to an arbitrary positive semidefinite solution.
+- **The regulator gain** ([`Matrix.lqrGain`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#Matrix.lqrGain)) is identified with the transposed Kalman gain of the dual problem. This is the duality Layer 5 needs.
+
+### Roadmap coverage
+
+Layers 1 and 3 are done. Layer 1 has the cost-to-go matrices, their positivity and the finite-horizon theorem, with the cost named `lqrCost` rather than the README's `lqCost`. Layer 3 has all three bullets of 3.1 and both theorems of 3.2, with `lqrCostInf` for the README's `lqCostInf`. The stabilizability hypothesis of 3.1 is stated through a feedback gain with vanishing closed-loop powers, not through a stabilizability predicate. Layers 2, 4 and 5 are untouched: the index has no stabilizability or detectability predicate, no discrete-time Hautus test, no stabilizing-solution theorem and no steady-state filter.
+
+## The frontier
+
+- **Stabilizability and detectability (2.1)**: define `IsSchurStabilizable` and `IsSchurDetectable`, and prove that controllable pairs and Schur stable `A` are stabilizable. [`Matrix.IsSchurStable`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/SchurStable.html#Matrix.IsSchurStable) is available. Once the predicate exists, Layer 3's convergence theorem can be restated with it directly.
+- **The discrete-time Hautus test and the trajectory characterizations (2.2–2.4)**: all three remain. For 2.3, one direction is nearly there, since states under a stabilizing feedback [have summable norms](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/InfiniteHorizon.html#IsTopologicallyNilpotent.summable_norm_ltvState). The converse and 2.2 need LinearSystemsAndControl's Kalman decomposition.
+- **Positive semidefinite solutions are stabilizing (4.1)**: closed-loop Schur stability of the feedback of any positive semidefinite solution, under detectability. This needs the detectability rank test of 2.2.
+- **Existence, uniqueness and convergence from every start (4.2–4.3)**: the stationary completion of the square, the infinite-horizon regulator and the [Stein equation for Schur stable matrices](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Stein.html#Matrix.IsSchurStable.stein_eq_iff) are all available. These wait on 4.1.
+- **The steady-state Kalman filter (5.1)**: obtained by duality from Layer 4 once that is done.

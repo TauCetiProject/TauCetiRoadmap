@@ -28,8 +28,9 @@ The other headlines are not statable at the pins:
 * Layer 6: global real Dirac variation and Hilbert/Belinfante comparison require the
   Lorentzian spinor bundle, fixed-carrier metric/coframe variations and density adapters.
 
-The scalar and oscillator calculations are README Checks. Native real descent is
-an imported supplier, not a new acceptance theorem.
+The scalar and oscillator calculations are README Checks. Native real descent and
+its rank identity are proved in the pinned Tau Ceti (`TauCeti.realPointsEquiv`,
+`TauCeti.finrank_selfAdjoint_submodule`), an imported supplier, and are not restated.
 -/
 
 noncomputable section
@@ -82,27 +83,5 @@ theorem dirac_covariance_and_pairing
           diracVector (timeFirstToNative (Pi.single 0 1)) * diracWeyl s =
         diracVector (timeFirstToNative (Pi.single 0 1)) := by
   sorry
-
-/-! ## Real fields: conjugation-fixed subspaces of a complex field space -/
-
-section RealFields
-
-open scoped TensorProduct
-
-variable {V : Type*} [AddCommGroup V] [Module ℂ V]
-    [StarAddMonoid V] [StarModule ℂ V]
-
-/-- The canonical complexification map of the native fixed real subspace is an equivalence. -/
-theorem realField_descent :
-    ∃ e : (ℂ ⊗[ℝ] selfAdjoint V) ≃ₗ[ℂ] V,
-      ∀ (z : ℂ) (v : selfAdjoint V), e (z ⊗ₜ[ℝ] v) = z • (v : V) := by
-  sorry
-
-/-- Conjugation-fixed real fields have the original complex dimension. -/
-theorem realField_finrank [FiniteDimensional ℂ V] :
-    Module.finrank ℝ (selfAdjoint V) = Module.finrank ℂ V := by
-  sorry
-
-end RealFields
 
 end TauCetiRoadmap.LocalVariationalFieldTheory

@@ -770,7 +770,7 @@ Monte Carlo.
 
 - `Kernel.toMatrix`, `Kernel.toMatrix_pow` (for a finite kernel on a finite type) and
   `Kernel.toMatrix_mem_rowStochastic` (for a Markov kernel)
-  (`TauCeti/Probability/Kernel/Matrix.lean`).
+  (`TauCeti/Probability/Kernel/Matrix/Basic.lean`).
 - `Kernel.period`, `Kernel.IsAperiodic` and
   `Kernel.IsAperiodic.eventually_pos_pow_apply_singleton` (for an irreducible aperiodic kernel
   with measurable singletons, `(κ ^ n) x {y} > 0` for all large `n`)
