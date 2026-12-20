@@ -57,7 +57,7 @@ convexity, projections, the Bruhat–Tits fixed point theorem and flat strips) a
 dictionaries: PolyhedralAndCubicalComplexesDictionary supplies the model spaces, convex cells,
 polyhedral and cube complexes, their string metrics and their links, and
 LengthSpacesAndPointedLimitsDictionary the Euclidean cone and rescaling. CoarseGeometryOfGroupsDictionary
-and GromovHyperbolicGroups supply Gromov hyperbolicity, the visual boundary as a set and the Gromov
+supplies Gromov hyperbolicity, the visual boundary as a set and the Gromov
 boundary. Tau Ceti's universal cover and graphs of spaces (GraphsOfSpaces) and Bass–Serre trees
 (FreeGroupsAndLimitGroups) carry the topology of Layers 6, 13 and 14. The link condition, the
 Cartan–Hadamard theorem and the gluing theorems are the metric input that a theory of CAT(0) cube
@@ -149,7 +149,7 @@ Haefliger's developability theorem.
 - **Boundaries.** Geodesic rays, asymptoty and the visual boundary `∂X` as a set of classes of
   rays are CoarseGeometryOfGroupsDictionary §3.2. Gromov hyperbolicity is that of
   CoarseGeometryOfGroupsDictionary §§3.1 and 3.3; the Gromov boundary with its topology is
-  CoarseGeometryOfGroupsDictionary §3.2, and its ray model GromovHyperbolicGroups §4.1.
+  CoarseGeometryOfGroupsDictionary §3.2, as is the map to it from the visual boundary.
 - **Sources.** "BH" is Bridson–Haefliger, *Metric Spaces of Non-Positive Curvature*, with item
   numbers in the form Part.Chapter.Item (`II.4.1`). "AKP" is Alexander–Kapovitch–Petrunin,
   *Alexandrov geometry: foundations*, cited by the numbering of arXiv:1903.08539v6. "Proved here"
@@ -218,8 +218,8 @@ PolyhedralAndCubicalComplexesDictionary §1.1). Prove that for `p̄` at fraction
 models is `InnerProductGeometry.angle` of the initial vectors, taken for `−[·, ·]` when κ < 0) is
 `comparisonAngle κ c b a`.
 
-*Needs:* §1.1; PolyhedralAndCubicalComplexesDictionary §1.1; Mathlib `InnerProductGeometry.angle`,
-`EuclideanGeometry.law_cos`.
+*Needs:* §1.1; the PolyhedralAndCubicalComplexesDictionary roadmap §1.1; Mathlib
+`InnerProductGeometry.angle`, `EuclideanGeometry.law_cos`.
 
 **Checks.**
 
@@ -305,8 +305,8 @@ geometry. Prove (proved here): `S_p` of a point of an inner product space of dim
 isometric to the unit sphere with its angle metric (LengthSpacesAndPointedLimitsDictionary §3.1,
 `AngleSphere n`), and `S_o` of the tripod's centre is three points at mutual distance `π`.
 
-*Needs:* §2.1; LengthSpacesAndPointedLimitsDictionary §3.1; Mathlib `UniformSpace.Completion`,
-`SeparationQuotient`.
+*Needs:* §2.1; the LengthSpacesAndPointedLimitsDictionary roadmap §3.1; Mathlib
+`UniformSpace.Completion`, `SeparationQuotient`.
 
 **Checks.**
 
@@ -400,7 +400,8 @@ geodesic has a first time where it stops being one; subdivide at the midpoint an
 comparison for the triangle formed by the endpoints and a nearby point, as in BH's proof of
 II.1.4(2), where the angle at the break point is `π` (§2.1) and (3) of §3.2 gives a contradiction.
 
-*Needs:* §§1.1, 2.1, 3.1–3.2; CATZeroSpaces §§2.1, 3.1; LengthSpacesAndPointedLimitsDictionary §2.1.
+*Needs:* §§1.1, 2.1, 3.1–3.2; CATZeroSpaces §§2.1, 3.1;
+the LengthSpacesAndPointedLimitsDictionary roadmap §2.1.
 
 **Checks.**
 
@@ -424,7 +425,8 @@ Prove (proved here unless cited):
 
 Riemannian manifolds of sectional curvature at most κ are treated in §6.5, after the Cartan–Hadamard theorem.
 
-*Needs:* §§1.2, 2.1, 3.1–3.3; PolyhedralAndCubicalComplexesDictionary §1.1; ContinuumRandomTrees §1.3.
+*Needs:* §§1.2, 2.1, 3.1–3.3; the PolyhedralAndCubicalComplexesDictionary roadmap §1.1;
+ContinuumRandomTrees §1.3.
 
 **Checks.**
 
@@ -537,8 +539,8 @@ LengthSpacesAndPointedLimitsDictionary §3.1 for κ = 0) and the API (BH I.5.7�
   Route: the distance from `b` is `r`, and the formulas of §1.1 compute `d(E[r, u], E[s, v])` from
   `⟨u, v⟩ = cos(angle)`. This is the polar form of the exponential map of M_κⁿ at `b`, written explicitly.
 
-*Needs:* §§1.1–1.2, 2.1; LengthSpacesAndPointedLimitsDictionary §3.1;
-PolyhedralAndCubicalComplexesDictionary §1.1.
+*Needs:* §§1.1–1.2, 2.1; the LengthSpacesAndPointedLimitsDictionary roadmap §3.1;
+the PolyhedralAndCubicalComplexesDictionary roadmap §1.1.
 
 **Checks.**
 
@@ -559,7 +561,7 @@ exists) and (BH I.5.15): `C_0(Y₁ * Y₂)` is isometric to the `ℓ²` product
 The join of `n + 1` one-point spaces is the all-right spherical `n`-simplex, the unit vectors of
 the positive orthant of `ℝⁿ⁺¹` with the angle metric; `S⁰ * S⁰` is the circle of length `2π`.
 
-*Needs:* §5.1; Mathlib `WithLp`; LengthSpacesAndPointedLimitsDictionary §3.1.
+*Needs:* §5.1; Mathlib `WithLp`; the LengthSpacesAndPointedLimitsDictionary roadmap §3.1.
 
 **Checks.**
 
@@ -826,7 +828,7 @@ same linear parts. By the short-strings item, strings within `ε(x)/2` of `x` me
 Homogeneity: the isometries of M_κ exchanging two points of the relative interior of a face and
 preserving the planes through them, as in BH's proof of I.7.56, applied to the finitely many shapes.
 
-*Needs:* §§5.1–5.2; PolyhedralAndCubicalComplexesDictionary §§1.1–1.2, 2.1–2.2, 5.1.
+*Needs:* §§5.1–5.2; the PolyhedralAndCubicalComplexesDictionary roadmap §§1.1–1.2, 2.1–2.2, 5.1.
 
 **Checks.**
 
@@ -850,7 +852,7 @@ over strings with a bounded number of pieces.
 
 Route: BH's induction on dimension in the proof of I.7.28, using §8.1 at the vertices.
 
-*Needs:* §8.1; PolyhedralAndCubicalComplexesDictionary §§2.1–2.2, 3.1–3.2.
+*Needs:* §8.1; the PolyhedralAndCubicalComplexesDictionary roadmap §§2.1–2.2, 3.1–3.2.
 
 ### 8.3 Bridson's theorem
 
@@ -875,8 +877,8 @@ strict cube complex, `ε(x)` equals the corresponding quantity for the open cell
 homotopy inverse, the map from the subdivision into `3ⁿ` subcubes expanding each middle cube onto its
 cube, which is cellular and `3`-Lipschitz.
 
-*Needs:* §§8.1–8.2; PolyhedralAndCubicalComplexesDictionary §§2.2, 3.1, 4.1, 7.3; Mathlib
-`ContinuousMap.HomotopyEquiv`.
+*Needs:* §§8.1–8.2; the PolyhedralAndCubicalComplexesDictionary roadmap §§2.2, 3.1, 4.1, 7.3;
+Mathlib `ContinuousMap.HomotopyEquiv`.
 
 **Checks.**
 
@@ -916,7 +918,7 @@ point `x` in an open cell `σ` has, by the homogeneity of §8.1, a small ball is
 about a point `x′` of `σ` close to a vertex `v` of `σ`, and that ball lies in the CAT(κ) neighbourhood of
 `v`, where small balls are convex (§3.3).
 
-*Needs:* §§3.3–3.4, 5.3, 8.1, 8.3; PolyhedralAndCubicalComplexesDictionary §5.1.
+*Needs:* §§3.3–3.4, 5.3, 8.1, 8.3; the PolyhedralAndCubicalComplexesDictionary roadmap §5.1.
 
 **Checks.**
 
@@ -976,7 +978,7 @@ than `π`), proved in finite dimension from the finite-dimensional case of B.6 b
 subcomplex; then strings and triangles of perimeter less than `2π` lie in finite full subcomplexes, which
 are CAT(1), and B.7 transfers distances.
 
-*Needs:* §§5.2, 8.3, 9.1–9.2; PolyhedralAndCubicalComplexesDictionary §§3.1, 3.4.
+*Needs:* §§5.2, 8.3, 9.1–9.2; the PolyhedralAndCubicalComplexesDictionary roadmap §§3.1, 3.4.
 
 **Checks.**
 
@@ -1014,8 +1016,8 @@ isometric to the geometric link (PolyhedralAndCubicalComplexesDictionary §5.2),
 Proposition C.6), applies the simply connected case to the universal cover (Leary, Theorem B.8, through
 Theorem B.9 for combinatorially convex subcomplexes), and concludes by Theorem C.9.
 
-*Needs:* §§5.1, 6.3, 8.1, 8.3, 9.1–9.3; PolyhedralAndCubicalComplexesDictionary §§3.4, 4.1, 5.2, 6.3,
-7.1–7.3.
+*Needs:* §§5.1, 6.3, 8.1, 8.3, 9.1–9.3;
+the PolyhedralAndCubicalComplexesDictionary roadmap §§3.4, 4.1, 5.2, 6.3, 7.1–7.3.
 
 **Checks.**
 
@@ -1164,7 +1166,7 @@ side far from the other two sides lies in a fixed compact set (cocompactness); l
 X being proper, and the flat triangle lemma (§4.2) produce flat triangles of arbitrarily large inradius, and a
 last such limit produces a flat plane.
 
-*Needs:* §§4.2, 10.3; CoarseGeometryOfGroupsDictionary §§3.1, 3.3; GromovHyperbolicGroups Layer 2.
+*Needs:* §§4.2, 10.3; CoarseGeometryOfGroupsDictionary §§3.1, 3.3.
 
 **Checks.**
 
@@ -1211,23 +1213,30 @@ boundary.
 
 ### 12.3 Comparison with the Gromov boundary
 
-Prove: for a proper CAT(0) space X that is Gromov hyperbolic, the bijection of GromovHyperbolicGroups §4.1 from
-the visual boundary to the Gromov boundary (CoarseGeometryOfGroupsDictionary §3.2) is a homeomorphism for the
-cone topology, and so is its extension to `X̄` by the identity of X, for the topology on the bordification of
-CoarseGeometryOfGroupsDictionary §3.2 (BH III.H.3.7, proved there for proper geodesic hyperbolic spaces and the
-topology of III.H.3.5, which for CAT(0) spaces is the cone topology).
+Prove: for a proper CAT(0) space X that is Gromov hyperbolic, the map of CoarseGeometryOfGroupsDictionary §3.2
+from the visual boundary to the Gromov boundary (the class of a ray `c` to the class of `n ↦ c n`) is a
+bijection and a homeomorphism for the cone topology, and so is its extension to `X̄` by the identity of X, for
+the topology on the bordification of CoarseGeometryOfGroupsDictionary §3.2 (BH III.H.3.7, proved there for
+proper geodesic hyperbolic spaces and the topology of III.H.3.5, which for CAT(0) spaces is the cone topology).
 
-Route: GromovHyperbolicGroups §4.1 shows that the topology on rays from `x₀` generated by fellow-travelling
-(rays within `k` of each other up to time `t`) agrees with the Gromov topology. In a CAT(0) space the basic sets
-`U(c, r, ε)` of §12.2 and these fellow-travelling sets are cofinal in each other, by the convexity of
-`t ↦ d(c t, c′ t)` for rays from a common point (CATZeroSpaces §2.1), choosing `r` at least the
-fellow-travelling time in one direction and conversely. For the extension to `X̄`, a basic neighbourhood
-`U(c, r, ε)` of `ξ` and a Gromov neighbourhood `{z : (z | ξ)_{x₀} > R}` contain each other for suitable
-parameters: for `z ∈ X`, the geodesic segment from `x₀` to `z` plays the role of the ray, and thin triangles
-bound the Gromov product `(z | ξ)_{x₀}` below by the time up to which that segment fellow-travels `c`, up to
-a constant depending on the hyperbolicity constant (proved here).
+Route (proved here). Fix `x₀`; by §12.1 each point of the visual boundary is the class of exactly one ray from
+`x₀`. Slim triangles (CoarseGeometryOfGroupsDictionary §§3.1, 3.3) give a constant `C ≥ 0`, depending only on
+the hyperbolicity constant, such that unit-speed geodesics `γ, γ′` from `x₀` to points `y, y′` of `X̄`
+(segments or rays) satisfy `d(γ t, γ′ t) ≤ C` for `0 ≤ t ≤ T = (y | y′)_{x₀} − C`; as `t ↦ d(γ t, γ′ t)` is
+convex and vanishes at `0` (CATZeroSpaces §2.1), `d(γ t, γ′ t) ≤ C t / T` there.
 
-*Needs:* §12.2; CATZeroSpaces §2.1; GromovHyperbolicGroups §4.1; CoarseGeometryOfGroupsDictionary §3.2.
+- Injective: two rays from `x₀` sent to the same `ξ` have `T = (ξ | ξ)_{x₀} − C = ∞`, and a bounded convex
+  function vanishing at `0` vanishes, so they are equal.
+- Surjective: if `(xₙ)` converges at infinity, `(x_m | x_n)_{x₀} → ∞`, so the segments from `x₀` to the `xₙ`
+  converge uniformly on compact sets to a ray `c` from `x₀` (X is complete), and `n ↦ c n` lies in the class
+  of `(xₙ)`.
+- Topology: for `ξ` the class of `c` and `z ∈ X̄` reached from `x₀` by `γ`, `p_r(z) = γ r` when
+  `d(x₀, z) ≥ r` (CATZeroSpaces §3.3). If `d(γ r, c r) < ε` then `(z | ξ)_{x₀} ≥ r − ε − C`; if
+  `(z | ξ)_{x₀} > R` then `d(x₀, z) > R` for `z ∈ X`, and `d(γ r, c r) ≤ C r / (R − C)` for `r ≤ R − C`. So
+  the sets `U(c, r, ε)` of §12.2 and the Gromov neighbourhoods `{z : (z | ξ)_{x₀} > R}` are cofinal in each
+  other; on `∂X` both topologies are the subspace topologies of `X̄`.
+
+*Needs:* §§12.1–12.2; CATZeroSpaces §§2.1, 3.3; CoarseGeometryOfGroupsDictionary §§3.1–3.3.
 
 **Checks.**
 
@@ -1235,7 +1244,7 @@ a constant depending on the hyperbolicity constant (proved here).
 
 ### Dependencies
 
-Layer 12 uses CATZeroSpaces and the cited suppliers; §12.3 uses §12.2.
+Layer 12 uses CATZeroSpaces and the cited suppliers; §12.3 uses §§12.1–12.2.
 
 ## Layer 13: gluing
 
@@ -1422,8 +1431,8 @@ freely on `X̃_i`); and `X′ = X̃′/G′` is Agol's mapping-cylinder orbicomp
 `Ỹ_k` into `X̃_i` are isometric onto convex subcomplexes because the inclusion of `Y_k` is a local isometry
 for `d₂` (§9.4) and §7.1 applies.
 
-*Needs:* §§7.1, 9.4, 13.4; FreeGroupsAndLimitGroups §§4.2, 4.7; PolyhedralAndCubicalComplexesDictionary
-§§4.1, 6.3, 7.2.
+*Needs:* §§7.1, 9.4, 13.4; FreeGroupsAndLimitGroups §§4.2, 4.7;
+the PolyhedralAndCubicalComplexesDictionary roadmap §§4.1, 6.3, 7.2.
 
 **Checks.**
 
@@ -1460,7 +1469,7 @@ cellular action of a group on K induces an action on the scwol of `K′` satisfy
 K itself (2) can fail, for instance for a rotation of a square (BH III.C.1.12(b)); actions on polyhedral
 complexes are therefore always read on the scwol of `K′`.
 
-*Needs:* PolyhedralAndCubicalComplexesDictionary §§2.1, 3.1–3.2.
+*Needs:* the PolyhedralAndCubicalComplexesDictionary roadmap §§2.1, 3.1–3.2.
 
 **Checks.**
 
@@ -1532,7 +1541,7 @@ Shapes finite, `G(Y)` has curvature at most κ if and only if, for every vertex 
 τ in its local development, with its spherical structure, is CAT(1). Prove (BH III.C.4.11) that for the
 complex of groups of an action the local developments are the open stars in the acting complex.
 
-*Needs:* §§9.1, 14.3; PolyhedralAndCubicalComplexesDictionary §§3.2, 5.1.
+*Needs:* §§9.1, 14.3; the PolyhedralAndCubicalComplexesDictionary roadmap §§3.2, 5.1.
 
 **Checks.**
 
@@ -1689,8 +1698,8 @@ point theorem, flat strips and `ℓ²` products (CATZeroSpaces); model spaces, c
 complexes, their string metrics, links, combinatorial NPC and CAT(0) cube complexes
 (PolyhedralAndCubicalComplexesDictionary); the Euclidean cone and rescaling
 (LengthSpacesAndPointedLimitsDictionary); geodesic segments, length spaces and universal covers (Tau Ceti);
-the visual boundary as a set and Gromov hyperbolicity (CoarseGeometryOfGroupsDictionary); the Gromov
-boundary and its ray model (GromovHyperbolicGroups); topological graphs of spaces and their total spaces
+the visual boundary as a set, Gromov hyperbolicity and the Gromov
+boundary (CoarseGeometryOfGroupsDictionary); topological graphs of spaces and their total spaces
 (GraphsOfSpaces); graphs of groups and Bass–Serre trees (FreeGroupsAndLimitGroups); Jacobi fields and the
 Rauch comparison theorem (RiemannianGeometry); normal and strong-convexity radii (SmoothBundlesConnections);
 the space glued from two metric spaces along isometric embeddings of a nonempty metric space, its metric and
@@ -1701,7 +1710,9 @@ comparison geometry beyond §6.5 (RiemannianGeometry); orbifolds and Riemannian 
 other applications of III.G.2.15); hyperplanes of cube complexes (PolyhedralAndCubicalComplexesDictionary
 Layer 8) and Sageev's construction; the Tits metric
 and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGroups); quasi-isometries and the
-Švarc–Milnor lemma (CoarseGeometryOfGroupsDictionary, GromovHyperbolicGroups).
+Švarc–Milnor lemma (CoarseGeometryOfGroupsDictionary, GromovHyperbolicGroups); the ray model of the Gromov
+boundary of a general proper geodesic hyperbolic space (GromovHyperbolicGroups §4.1), of which §12.3 proves
+the CAT(0) case.
 
 ## Exact supplier contracts
 
@@ -1771,14 +1782,8 @@ and visibility spaces (BH II.9); symmetric spaces (BH II.10, RealSemisimpleLieGr
 ### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
 
 - §§2.1–2.2 proper and cocompact actions: Layers 6, 10. §§3.1, 3.3 Gromov hyperbolicity and slim triangles:
-  §§3.5, 11.3. §3.2 geodesic rays, asymptoty, the visual boundary as a set and the Gromov boundary: Layer 12.
-
-### From TauCetiRoadmap.GromovHyperbolicGroups
-
-- §4.1, for proper geodesic hyperbolic spaces: compactness of the bordification, the bijection from
-  asymptote classes of rays to the Gromov boundary, and the agreement of the topology `T_{x,k}` of
-  fellow-travelling rays with the Gromov topology (Druțu–Kapovich, Lemma 11.103 and Theorem 11.104): §12.3.
-  Layer 2 (hyperbolic spaces and their slim triangles): §11.3.
+  §§3.5, 11.3, 12.3. §3.2 geodesic rays, asymptoty, the visual boundary as a set, the Gromov boundary and the
+  map between them: Layer 12.
 
 ### From TauCetiRoadmap.ContinuumRandomTrees
 
