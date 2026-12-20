@@ -646,10 +646,11 @@ scheme `R(π₁ M̄)` is cut out of `SL₂^m` by `3p + 2k` equations and has dim
 Let `M` be cusped hyperbolic with compact core `M̄`, `ρ₀` a lift to `SL(2, ℂ)` of the holonomy of the
 complete structure (§1.2) and `χ₀` its character. The **canonical component** `X₀` is the
 irreducible component of `X(π₁ M̄)` containing `χ₀`; it is unique because `χ₀` is a smooth point
-(§3.3, which uses only the dimension statement below). Prove: every irreducible component of
-`X(π₁ M̄)` through `χ₀` has dimension `k`, so `dim X₀ = k`; the morphism
-`(I_{μ_1}, …, I_{μ_k}) : X₀ → 𝔸^k` has `χ₀` as an isolated point of its fibre and is open at `χ₀`
-in the classical topology; and `X₀` does not depend on the lift up to the action of
+(§3.3, which uses only the dimension statement below), and the statements of this section hold
+for every irreducible component through `χ₀`, without that uniqueness. Prove: every irreducible
+component of `X(π₁ M̄)` through `χ₀` has dimension `k`, so `dim X₀ = k`; the morphism
+`(I_{μ_1}, …, I_{μ_k}) : X₀ → 𝔸^k` has `χ₀` as an isolated point of its fibre (its openness at
+`χ₀` is §4.7); and `X₀` does not depend on the lift up to the action of
 `Hom(π₁ M̄, {±1})` (Thurston, Theorem 5.6; Culler–Shalen, Proposition
 3.2.1; Boileau–Porti, *Geometrization of 3-orbifolds of cyclic type*, Astérisque 272 (2001), the
 generalized hyperbolic Dehn filling theorem, Chapter II, Theorem 1.1, in arXiv:math/9805073). Route: by §1.5 every character near `χ₀` with all `I_{μ_i} = ±2` and all
@@ -660,20 +661,14 @@ open condition, so for `ρ` near `ρ₀` with `I_{μ_i}(ρ) = ±2` the matrix `�
 parabolic, and `ρ(λ_i)`, which commutes with it, is `±` a parabolic or `±1`, so `I_{λ_i}(ρ) = ±2`
 (characters near the irreducible `χ₀` are characters of representations near `ρ₀`, Layer 2.1);
 the fibre-dimension formula, applied to each irreducible component through `χ₀` and the closure of
-its image in `𝔸^k`, gives `dim_{χ₀} X(π₁ M̄) ≤ k`, and §3.1 gives `≥ k`. Openness at `χ₀`
-follows from §4.1, which uses only the dimension statement here (through §3.3): on the branched
-cover of §4.1 the `u_i` are coordinates near the point over `χ₀`, and `I_{μ_i} = ±2 cosh(u_i / 2)`
-is a nonconstant holomorphic function of `u_i` alone, hence open by the one-variable open mapping
-theorem; so the composite of `(I_{μ_1}, …, I_{μ_k})` with the covering map is open near that point,
-and the image of every neighbourhood of `χ₀` contains a neighbourhood of the value `(±2, …, ±2)`.
+its image in `𝔸^k`, gives `dim_{χ₀} X(π₁ M̄) ≤ k`, and §3.1 gives `≥ k`.
 
 **Checks.**
 - *Figure-eight knot.* `X₀` is the curve `(1 − r) y + r² − r + 1 = 0` of Layer 7.2, of dimension
   `1 = k`.
 - *Two cusps.* For the Whitehead link complement `dim X₀ = 2`.
 
-*Needs:* §§1.2, 1.5, 3.1; §4.1 for openness; Mathlib
-`AnalyticAt.eventually_constant_or_nhds_le_map_nhds`; Layer 2; SchemeAndStackFoundations §0.7
+*Needs:* §§1.2, 1.5, 3.1; Layer 2; SchemeAndStackFoundations §0.7
 (local dimension and the fibre-dimension formula `dim_x X_{f(x)} ≥ dim X − dim Y` for a dominant
 morphism `f : X → Y` of integral schemes of finite type over a field).
 
@@ -694,9 +689,8 @@ infinitesimal level: by Raghunathan's spectral bound every closed `L²` form wit
 flat bundle is exact, so `H¹(M̄, ∂M̄) → H¹(M̄)` vanishes (Porti, Theorem B.1, Corollary B.4 and the
 proof of Theorem B.7, an argument that does not use the number of cusps). Deduce: `χ₀` is a
 smooth point of `X(π₁ M̄)` of dimension `k` (its Zariski tangent space has dimension at most `dim H¹ = k`, the local dimension given by §3.2), so
-it lies on exactly one irreducible component, `X₀`; and `(I_{μ_1}, …, I_{μ_k})`, or equivalently
-`u = (u_1, …, u_k)` near `u = 0` after a square root, gives local coordinates on a branched double
-cover (§4.1).
+it lies on exactly one irreducible component, `X₀`. On this smooth germ §4.1 builds the local
+coordinates `u = (u_1, …, u_k)` on a branched cover of a neighbourhood of `χ₀`.
 
 **Checks.**
 - *Dimension count.* `dim H¹(P_i; sl₂(ℂ)_{Ad ρ₀}) = 2` for a rank-two parabolic `ρ₀(P_i)`: the
@@ -892,6 +886,20 @@ exactly two in `u` and is not constant.
 
 *Needs:* §§3.2–3.3, 4.3.
 
+### 4.7 Openness of the meridian traces at the complete structure
+
+Prove that the morphism `(I_{μ_1}, …, I_{μ_k}) : X₀ → 𝔸^k` of §3.2 is open at `χ₀` in the
+classical topology: the image of every neighbourhood of `χ₀` in `X₀(ℂ)` contains a neighbourhood
+of its value `(±2, …, ±2)` (Thurston, *The Geometry and Topology of Three-Manifolds*, proof of
+Theorem 5.8.2; Boileau–Porti, Chapter II, Theorem 1.1, in the arXiv version). Route: on the
+branched cover of §4.1 the `u_i` are coordinates near the point over `χ₀`, and
+`I_{μ_i} = ±2 cosh(u_i / 2)` is a nonconstant holomorphic function of `u_i` alone, hence open by
+the one-variable open mapping theorem; so the composite of `(I_{μ_1}, …, I_{μ_k})` with the
+covering map is open near that point, and the image of every neighbourhood of `χ₀` contains a
+neighbourhood of `(±2, …, ±2)`.
+
+*Needs:* §§3.2, 4.1; Mathlib `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`.
+
 **Examples.** The figure-eight knot (exceptional slopes, cusp shape, `Q`), the Whitehead link and the Weeks
 manifold.
 
@@ -957,16 +965,22 @@ nontrivial peripheral `γ ∈ P_i`, then every boundary component of the surface
 closed (Culler–Shalen, Proposition 2.3.1; CGLS, Propositions 1.3.8 and 1.3.9, as restated in
 Boyer–Zhang, Proposition 4.7).
 
-- A boundary slope detected this way is a **strict boundary slope** in the sense of CGLS. Every
-  hyperbolic knot exterior has at least two strict boundary slopes (CGLS, Proposition 1.3.9;
-  Boyer–Zhang, Propositions 4.7 and 5.2): the canonical curve `X₀` is not projective, so it has ideal points, and §5.4's norm
-  polygon has at least two pairs of vertices, each a detected slope.
+- When `∂M̄` is a single torus, a boundary slope detected at an ideal point of a curve that
+  contains the character of an irreducible representation and is not index-two virtually abelian
+  (Boyer–Zhang, Definition 4.5) is a **strict boundary slope** in the sense of CGLS: the boundary
+  slope of an essential surface that is not a fibre of a fibration of `M̄` over the circle
+  (Boyer–Zhang, §2 and Proposition 4.7 (2)).
 
 **Checks.**
 - *Small manifolds.* The figure-eight knot exterior is small (no closed essential surface), so every
   surface detected on its canonical curve has nonempty boundary, of slope `±4` (the boundary slopes
   of the figure-eight knot are `0` and `±4`; Hatcher–Thurston, *Incompressible surfaces in 2-bridge
   knot complements*).
+- *The hypothesis on the curve is needed.* For the solid torus `S¹ × D²`, `X(ℤ)` is a curve of
+  abelian characters; its ideal point detects the slope of the meridian disc (the meridian of the
+  solid torus is trivial in `π₁`, so its trace is `2`), and the meridian discs, the only connected
+  essential surfaces (Hatcher, *Notes on Basic 3-Manifold Topology*, Lemma 1.10), are fibres of
+  `S¹ × D² → S¹`: the detected slope is a boundary slope but not a strict one.
 
 *Needs:* §5.2; GeometricTopology 8.1 (loop theorem, Dehn's lemma) and 8.3 (incompressible surfaces,
 normal position).
@@ -989,6 +1003,11 @@ which every `f_γ` shares; linearity of `γ ↦ Z_x(f_γ)` on the cone of slopes
 `Z_x(f_α) = min` gives the norm.
 
 - For cusped hyperbolic `M` with one cusp, `X₀` is a norm curve (§4.6).
+- Every hyperbolic knot exterior has at least two strict boundary slopes (CGLS, Proposition 1.3.9;
+  Boyer–Zhang, Propositions 4.7 and 5.2): the canonical curve `X₀` is not projective, so it has
+  ideal points, and the unit ball of its norm has at least two pairs of vertices, each a rational
+  multiple of a detected slope, strict by §5.3 because `X₀` contains the irreducible `χ₀` and the
+  image of `ρ₀`, a lattice, has no abelian subgroup of index two.
 
 **Checks.**
 - *Figure-eight knot.* The boundary slopes of the figure-eight knot are `0` and `±4`, and only
@@ -1052,7 +1071,7 @@ and records the character-variety reading: a nonabelian representation in normal
   §6.4 becomes `y − r + 1`, and its figure-eight value `u² + (3 − y) u + 3 − y` becomes
   `(1 − r) y + r² − r + 1` (by evaluation at `u = r − 2`).
 
-*Needs:* Layer 2; TanglesLongKnotsAndSatellites §6.4; GeometricTopology 4.4.8.
+*Needs:* Layer 2; the TanglesLongKnotsAndSatellites roadmap §6.4; GeometricTopology 4.4.8.
 
 ### 7.2 The nonabelian character curve
 
