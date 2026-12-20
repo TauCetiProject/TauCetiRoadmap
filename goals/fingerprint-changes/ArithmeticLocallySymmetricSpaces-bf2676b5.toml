@@ -1,0 +1,39 @@
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4"
+from_fp = "9ba28044fcd6"
+to_fp = "e374f93572d4"
+fp_rule = 1
+kind = "strengthened"
+note = "now owns and requires the finite-type cohomological form with coefficients, H^p(u_J, L(λ)) ≅ ⊕ L_J(w·λ), previously left to ArithmeticLocallySymmetricSpaces ALS.4.5"
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.5"
+from_fp = "26c97527bb51"
+to_fp = "89f02ef01eab"
+fp_rule = 1
+kind = "strengthened"
+note = "its text now carries the new finite-type cohomological form with coefficients that §4.4 must prove"
+
+[[roadmap]]
+roadmap = "ArithmeticLocallySymmetricSpaces"
+kind = "editorial"
+fp_rule = 1
+sections = 24
+digest = "7129e2e66f703c7b32bfb5ad4e65ecc204b81246cbf86133e6dbda7e5fd9967b"
+note = "ALS.4.5 keeps its statement and now derives it from CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 and ReductiveGroups §7.6 instead of owning Kostant's theorem; ALS.4.14's route follows; Tau Ceti pointers and dependency lists updated"
+
+[[roadmap]]
+roadmap = "CohomologyOfGroupSchemesAndCurrentAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 45
+digest = "cd0d8f4c6e539b240b4af04460e68e7d6b3cc38545e97fea6580a2f3f1918b5b"
+note = "Chevalley–Eilenberg citations move from ALS.F.5 to Tau Ceti, the pinned-revision caveats are dropped, the Gabber–Kac identification is made explicit in §4.4's route, and Suggested.lean statements of existing claims are named"
+
+[[roadmap]]
+roadmap = "ReductiveGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 143
+digest = "16abbbb01184ce76438d611e2b95d25166ac34a1e4f87d4dbfe0ab53353f606b"
+note = "the opening names pinned Tau Ceti Lie algebras of dynamic subgroups, and Layer 7's dependencies and the consumers paragraph mention the new §7.6; no existing section's statement changes"
