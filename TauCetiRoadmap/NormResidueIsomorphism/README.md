@@ -87,6 +87,10 @@ induction and states the theorems.
   of MotivesAndAlgebraicCycles Layer 4 that enter them are proved over perfect fields. The
   conditions `H90(n)` and `BK(n)` quantify over all fields containing `1/ℓ`. §1.2 shows that each
   field condition may be tested on perfect fields.
+- A *smooth simplicial scheme* over `k` is a simplicial scheme whose terms are disjoint unions,
+  finite or infinite, of schemes in `Sm/k`, as in Voevodsky, *On motivic cohomology with
+  ℤ/l-coefficients*, §2; `R_tr` of such a term is the direct sum of the `R_tr` of the schemes in
+  the union.
 - For a smooth scheme `X`, `Č(X)` is its Čech simplicial scheme with `Č(X)_i = X^{i+1}`, and
   `Σ̃Č(X)` its reduced suspension (MotivicSteenrodOperations §4.3). In Layers 3–6, where a variety
   `X` is fixed, we write `𝔛 = Č(X)`.
@@ -669,8 +673,11 @@ preserves these kernels because `βQᵢ = −Qᵢβ`.
 For a Noetherian scheme `S`, let `Sm/S` be the smooth separated `S`-schemes of finite type and
 `Cor(S, R)` the category of finite correspondences over `S` with coefficients in `R`, built from
 the relative cycles of MotivesAndAlgebraicCycles §4.8a; define presheaves with transfers over `S`
-and the base change functors `f^*` for a morphism `f : S′ → S` (HW, §6.1). For a simplicial scheme
-`S_•` with Noetherian terms define:
+and the base change functors `f^*` for a morphism `f : S′ → S` (HW, §6.1). Over a disjoint union
+`∐_j S_j` of Noetherian schemes, finite or infinite, a presheaf with transfers is a family of
+presheaves with transfers over the `S_j`; for finitely many `S_j` this is the definition above,
+since `Cor(∐_j S_j, R)` is then the product of the categories `Cor(S_j, R)`. For a simplicial
+scheme `S_•` whose terms are such disjoint unions define:
 
 - a presheaf with transfers over `S_•`: presheaves with transfers `Fᵢ` over `Sᵢ` with maps
   `α^*(Fⱼ) → Fᵢ` for each simplicial operator `α : [j] → [i]`, compatible with composition
@@ -818,9 +825,24 @@ splitting off one tensor factor, `Sⁱ(A) → S^{i−1}(A) ⊗ A`, followed by `
   states it for classes of positive weight) `φᵢ(γσ) = γ^{i+1}φᵢ(σ)` for all
   `γ ∈ H^{2s,r}(S_•, R)` and `σ ∈ H^{2p+1,q}(S_•, R)` with `p, q, r, s ≥ 0`; in particular
   (HW, Proposition 6.31) `φᵢ(cz) = c^{i+1}φᵢ(z)` for integers `c`, and `φᵢ` vanishes on
-  simplicial suspensions.
+  simplicial suspensions;
+- (Voevodsky, *On motivic cohomology with ℤ/l-coefficients*, the paragraph after Corollary 3.5)
+  the `φᵢ` extend to cohomology operations `H̃^{2p+1,q}(−, R) → H̃^{2p(i+1)+2,q(i+1)}(−, R)` on
+  pointed motivic spaces, in the sense of MotivicSteenrodOperations §0.1, and the extensions
+  satisfy the identity of the previous item with its two consequences. Route: the resolution
+  `L_*` of UnstableMotivicHomotopyTheory §0.2 takes values in simplicial objects whose terms are
+  coproducts of representables, that is, in smooth simplicial schemes, and `L_*X → X` is a global
+  weak equivalence, natural in `X`; so the smooth simplicial schemes, with the `𝔸¹`-weak
+  equivalences inverted, form a category equivalent to `H(k)`. The motive of
+  UnstableMotivicHomotopyTheory §5.1 inverts `𝔸¹`-weak equivalences and is `R_tr` of §0.4 on
+  smooth simplicial schemes (its targets 1–3). So the `φᵢ`, being natural, define operations on
+  the motivic cohomology of every motivic space, natural on `H(k)`, and the identity of the
+  previous item holds for them, since it can be checked on a smooth simplicial scheme weakly
+  equivalent to the space. On a pointed space they preserve the reduced groups, the kernels of
+  restriction to the base point, since `φᵢ(0) = 0`.
 
-*Needs:* §§4.2–4.4; MotivicSteenrodOperations §5.5.
+*Needs:* §§0.4, 4.2–4.4; MotivicSteenrodOperations §§0.1, 5.5; UnstableMotivicHomotopyTheory
+§§0.2, 5.1, 5.2.
 
 **Checks.**
 
@@ -833,21 +855,28 @@ splitting off one tensor factor, `Sⁱ(A) → S^{i−1}(A) ⊗ A`, followed by `
 Write `φ_V = φ_{ℓ−1}`.
 
 - (HW, Corollary 6.34) For `R = ℤ/ℓ` and `p = q = b`, the operation `φ_V` is
-  `βP^b : H^{2b+1,b}(−, ℤ/ℓ) → H^{2bℓ+2,bℓ}(−, ℤ/ℓ)`. Route: by §5.1, `φ_V` extends to an
-  operation on reduced cohomology in the sense of MotivicSteenrodOperations §0.1 (Voevodsky, the
-  paragraph after Corollary 3.5), is linear over `ℤ/ℓ`, because `c^ℓ = c` in `ℤ/ℓ`, and vanishes
-  on simplicial suspensions, so by §5.3 it is a multiple of `βP^b`; the multiple is found by
-  evaluating both on the class `u^b α₁` on `ℙ^N × B_•(ℤ/ℓ)` for `N > bℓ`, with
-  `u ∈ H^{2,1}(ℙ^N, ℤ/ℓ)` the class of a hyperplane and `α₁ ∈ H^{1,0}(B_•(ℤ/ℓ), ℤ/ℓ)` the
-  canonical class of the simplicial classifying space of MotivicSteenrodOperations §0.2. The
-  uniqueness theorem of MotivicSteenrodOperations §6.6 (HW, Theorem 6.33) does not suffice here:
-  it concerns operations on integral classes, so it compares `φ_V` with `βP^b` only on
-  reductions of integral classes, and `u^b α₁` is not one, since its Bockstein `u^b β(α₁)` is not
-  zero.
+  `βP^b : H^{2b+1,b}(−, ℤ/ℓ) → H^{2bℓ+2,bℓ}(−, ℤ/ℓ)`. Route: by the last item of §5.1, `φ_V`
+  is an operation on reduced cohomology in the sense of MotivicSteenrodOperations §0.1; it is
+  linear over `ℤ/ℓ`, because `c^ℓ = c` in `ℤ/ℓ`, and vanishes on simplicial suspensions, so by
+  §5.3 `φ_V = λ · βP^b` for some `λ ∈ ℤ/ℓ`. To find `λ`, evaluate both on `x = u^b α₁` on
+  `ℙ^N × B_•(ℤ/ℓ)` for `N > bℓ`, with `u ∈ H^{2,1}(ℙ^N, ℤ/ℓ)` the class of a hyperplane and
+  `α₁ ∈ H^{1,0}(B_•(ℤ/ℓ), ℤ/ℓ)` the canonical class of the simplicial classifying space of
+  MotivicSteenrodOperations §0.2. By the projective bundle formula the cohomology of
+  `ℙ^N × B_•(ℤ/ℓ)` is free over that of `B_•(ℤ/ℓ)` with basis `1, u, …, u^N`. The product
+  formula of §5.1 and its value on `H^{1,0}` give `φ_V(x) = u^{bℓ} φ_V(α₁) = u^{bℓ} β(α₁)`. In
+  the Cartan formula for `βP^b(x)`, `P^i(u^b) = C(b, i) u^{b+i(ℓ−1)}`, by `P⁰(u) = u`,
+  `P¹(u) = u^ℓ` and instability, and `β(u) = 0`, since `u` is the reduction of an integral class;
+  so every term other than `P^b(u^b) β(α₁) = u^{bℓ} β(α₁)` either vanishes or has a lower power of
+  `u`. Comparing the coefficients of `u^{bℓ}` gives `λ β(α₁) = β(α₁)`, and `β(α₁) ≠ 0` in
+  `H^{2,0}(B_•(ℤ/ℓ), ℤ/ℓ) = H²(ℤ/ℓ, ℤ/ℓ)`, so `λ = 1`. The uniqueness theorem of
+  MotivicSteenrodOperations §6.6 (HW, Theorem 6.33) does not suffice here: it concerns
+  operations on integral classes, so it compares `φ_V` with `βP^b` only on reductions of
+  integral classes, and `u^b α₁` is not one, since its Bockstein `u^b β(α₁)` is not zero.
 - (HW, Lemma 5.14) If `z̄ ∈ H^{2b+1,b}(𝔛, ℤ/ℓ)` has `Qᵢ(z̄) = 0` for `0 ≤ i ≤ n − 2`, then
   `βP^b(z̄) = (−1)^{n−1}Q_{n−1}(z̄)`.
 
-*Needs:* §§5.1, 5.3; MotivicSteenrodOperations §§0.2, 2.1, 3.3.
+*Needs:* §§5.1, 5.3; MotivicSteenrodOperations §§0.1, 0.2, 2.1, 2.2, 2.3, 3.3;
+MotivesAndAlgebraicCycles §4.12.
 
 **Checks.**
 
@@ -1346,8 +1375,8 @@ The following belong elsewhere.
 
 - §0.1: cohomology operations as classes on the motivic Eilenberg–MacLane spaces `K(A(s), r)`.
 - §0.2: the Bocksteins `β̃` and `β`, and the simplicial classifying space `B_•(ℤ/ℓ)`, which
-  represents `H^{1,0}(−, ℤ/ℓ)`. §2.1: the operations `Pⁱ` and `β`. §2.2: `Pⁿ(y) = y^ℓ` in bidegree
-  `(2n, n)`, and bistability.
+  represents `H^{1,0}(−, ℤ/ℓ)`. §2.1: the operations `Pⁱ` and `β`. §2.2: `P⁰ = id`, `Pⁿ(y) = y^ℓ`
+  in bidegree `(2n, n)`, instability, and bistability. §2.3: the Cartan formula.
 - §3.3: the Milnor operations `Qᵢ` of bidegree `(2ℓⁱ − 1, ℓⁱ − 1)`, with `Qᵢ² = 0` and
   `QᵢQⱼ = −QⱼQᵢ`.
 - §4.3: `Č(X)`, its reduced suspension, the exponent of its motivic cohomology, and
@@ -1361,6 +1390,14 @@ The following belong elsewhere.
   scalar weight. §6.3: `S^ℓ_tr(𝕃ⁿ)`. §6.4: the Künneth formula for proper Tate motives.
 - §6.6: the skeletal spectral sequence, the kernel of `d_1` on the monomials of degree `ℓ`, the
   nonvanishing of `βPⁿ`, and its uniqueness on integral classes.
+
+### From UnstableMotivicHomotopyTheory
+
+- §0.2: the resolution `L_*`, a functor to simplicial objects whose terms are coproducts of
+  representables, with `L_*X → X` a global weak equivalence natural in `X`.
+- §5.1: the motive of a motivic space, which inverts `𝔸¹`-weak equivalences and is `R_tr` on
+  simplicial objects of ind-smooth schemes. §5.2: reduced motivic cohomology of pointed motivic
+  spaces.
 
 ### From NormVarietiesAndRostVarieties
 
@@ -1410,8 +1447,8 @@ The following belong elsewhere.
 - V. Voevodsky, *Motivic cohomology with ℤ/2-coefficients*, Publ. Math. IHÉS 98 (2003), 59–104.
 - V. Voevodsky, *On motivic cohomology with ℤ/l-coefficients*, Ann. of Math. 174 (2011), 401–438,
   [arXiv:0805.4430](https://arxiv.org/abs/0805.4430), cited by the numbering of the arXiv version:
-  Theorem 2.1 with Lemmas 2.2–2.10 and Proposition 2.6; Proposition 3.4 and the paragraph after
-  Corollary 3.5.
+  the convention at the start of §2, Theorem 2.1 with Lemmas 2.2–2.10 and Proposition 2.6;
+  Proposition 3.4 and the paragraph after Corollary 3.5.
 - V. Voevodsky, *Motivic Eilenberg–MacLane spaces*, Publ. Math. IHÉS 112 (2010), 1–99,
   [arXiv:0805.4432](https://arxiv.org/abs/0805.4432), cited by the numbering of the arXiv version:
   Theorems 2.76, 3.25 and 3.32, Corollaries 3.27 and 3.33.
