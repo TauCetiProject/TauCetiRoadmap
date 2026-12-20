@@ -460,27 +460,22 @@ handles the non-unit local volumes needed for Tamagawa measure.
   - At a complex place the character is `|z|²`; multiplication by `2` has character `4`.
   - The principal idele `2` over `ℚ` has character `1`: its finite part has character `1/2`
     and pushes finite-adele Haar measure to twice itself; its real part has character `2`.
-- **Normalized Haar measure on the ideles.** For a number field `K`, define
-  the measure `d^×x` on the idele group `𝔸_K^×` as the restricted
-  product, through the topological isomorphism `𝔸_K^× ≅ Πʳ v, [K_v^×, 𝒪_v^×]` (finite part) times
-  `∏_{w|∞} K_w^×`, of the Haar measures `d^×x_v` with `vol(𝒪_v^×) = 1` at finite places, `dx/|x|`
-  at real places and `2 dx dy/(x² + y²)` at complex places. Prove that it is a Haar measure on
-  the idele group and that `d^×x` of
+- **Normalized Haar measure on the ideles.** For a number field `K`, let `d^×x` be the Haar
+  measure on the idele group `𝔸_K^×` of AnalyticNumberTheoryPartII §5.3j. Prove that the
+  topological isomorphism `𝔸_K^× ≅ Πʳ v, [K_v^×, 𝒪_v^×]` (finite part) times
+  `∏_{w|∞} K_w^×` carries it to the restricted product of the Haar measures `d^×x_v` with
+  `vol(𝒪_v^×) = 1` at finite places, `dx/|x|` at real places and `2 dx dy/(x² + y²)` at complex
+  places, that it is a Haar measure on Mathlib's idele group, and that `d^×x` of
   `∏_v 𝒪_v^×` times a box at infinity is the archimedean volume of the box. The normalization
-  `vol(𝒪_v^×) = 1` is this roadmap's convention; [Rosengarten], §1, p. 2, forms restricted products
-  of local Haar measures on adelic points. It is `|d_K|^{1/2}` times the measure `d^×x` of
-  AnalyticNumberTheoryPartII §5.3j, which has the same archimedean factors and gives `𝒪_v^×` the
-  mass `N(𝔇_v)^{−1/2}`, `𝔇_v` the local different, so the two differ only at the finitely many
-  places dividing the different, where `∏_v N(𝔇_v) = |d_K|`. The archimedean factor `d^×x_∞` is fixed
-  by an equation: carried to `K_∞`, it is the additive measure
+  `vol(𝒪_v^×) = 1` is that of AnalyticNumberTheoryPartII §5.3j; [Rosengarten], §1, p. 2,
+  forms restricted products of local Haar measures on adelic points. Prove also that the
+  archimedean factor `d^×x_∞`, carried to `K_∞`, is the additive measure
   `μ_∞` (`dx`, `2 dx dy`) restricted to the units with density `∏_w |x_w|_w⁻¹`, the
   normalized absolute value being squared at complex places (Mathlib
-  `NumberField.mixedEmbedding.norm`). Without this equation the statement about `∏_v 𝒪_v^×` would only tie
-  `d^×x` to an archimedean measure left unspecified. *Needs:* AnalyticNumberTheoryPartII §5.3f,
-  and §5.3j for the comparison; Mathlib
+  `NumberField.mixedEmbedding.norm`). *Needs:* AnalyticNumberTheoryPartII §§5.3f and 5.3j; Mathlib
   `NumberField.IdeleGroup`, `RestrictedProduct.unitsEquiv`, `NumberField.mixedEmbedding.norm`;
   GlobalNumberFields, layer 6.
-  *Lean:* none; specified in the README only.
+  *In Tau Ceti:* `TauCeti.GlobalNumberFields.ideleHaar`, `TauCeti.GlobalNumberFields.isHaarMeasure_ideleHaar`, `TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar`, `TauCeti.GlobalNumberFields.ideleHaar_preimage_mixedSpace_prod_integralUnits`, `TauCeti.GlobalNumberFields.map_infiniteIdeleHaar`, `TauCeti.mixedMultHaar_eq_withDensity`.
 
   **Checks.**
   - For `K = ℚ`, `d^×x(∏_p ℤ_p^× × [1, e]) = 1`.
@@ -490,10 +485,6 @@ handles the non-unit local volumes needed for Tamagawa measure.
     `d^×x` mass `(1 − 2⁻¹)⁻¹ · 4⁻¹ = 1/2`; without the factor at `2` it would be `1/4`.
   - At the complex place of an imaginary quadratic field the annulus `1 ≤ |z| ≤ e` has
     `d^×x_∞` mass `2 · 2π · log e = 4π`; the density `dx dy/(x² + y²)` would give `2π`.
-  - Over `ℚ(i)`, `∏_v 𝒪_v^×` times that annulus has mass `4π` here and `2π` under the
-    measure of AnalyticNumberTheoryPartII §5.3j: the different of `ℤ[i]` is `(2) = (1+i)²`, of
-    norm `4 = |d_{ℚ(i)}|`, so the finite masses there multiply to `4^{−1/2} = 1/2`. Over `ℚ` the
-    two measures agree.
 - **Products of form measures need convergence factors.** For `K = ℚ` and `ω = dx/x` on `G_m`,
   prove that the local measures `|ω|_p` built from the additive normalization `μ_p(ℤ_p) = 1` give
   `vol(ℤ_p^×) = 1 − p⁻¹`, and that `∏_p (1 − p⁻¹)` diverges to `0`. Hence the family `|ω|_p` does
@@ -517,7 +508,8 @@ that the form measures `|dx/x|_p` are not a restricted product of Haar measures.
 Mathlib's restricted products, product and Haar measures, and number-field adeles; Tau Ceti's
 nonarchimedean local fields at finite places; GlobalNumberFields, layers 4 and 6, for the finite
 adeles and the ideles; AnalyticNumberTheoryPartII §5.3f for the restricted product of Haar
-measures, and §§5.3h and 5.3j for the self-dual normalizations compared in §0.4.
+measures, §5.3j for the idele measure of §0.4, and §5.3h for the self-dual normalization compared
+in §0.4.
 
 ## Layer 1: adelic points of algebraic groups
 
@@ -2141,6 +2133,117 @@ gauge forms and the global discriminant; these are not supplied by the linear la
     Without the factors `|d|^{−d/2}` the two sides would be multiplied by
     `|d_F|^{[E:F]/2}` and `|d_E|^{1/2}`, which are `1` and `2` for `ℚ(i)/ℚ`.
 
+### 2.8 Rational masses of compact open subgroups
+
+- **Compact open masses are rational.** (*rational-compact-open-mass*) Let `K` be a
+  nonarchimedean local field of characteristic zero whose residue field has `q` elements, `q` a
+  power of the prime `p`; let `H` be a smooth affine algebraic `K`-group of dimension `d`, with no
+  connectedness, reductivity or integral model assumed, and `ω` a nonzero left-invariant top form
+  on `H` defined over `K`, with the measure `|ω|` of *The Haar measure of a gauge form over a
+  local field* (product additive measure with `vol(𝒪_K) = 1`). Prove that `|ω|(W)` is a positive
+  element of `ℤ[1/p]` for every nonempty compact open subset `W ⊂ H(K)`, in particular for every
+  compact open subgroup `U ⊂ H(K)`; that `|ω|(U) = [U : U′] · |ω|(U′)` for compact open subgroups
+  `U′ ⊂ U`; and that `|cω|(U) = |c|_K · |ω|(U)` with `|c|_K ∈ q^ℤ` for `c ∈ K^×`. Every compact
+  open subgroup is covered, not only the integral points of a smooth model whose invariant top
+  forms `ω` generates, so ramified groups and arbitrary levels are included.
+
+  Global form: for a number field `F`, an affine algebraic `F`-group `G` of dimension `d` and one
+  gauge form `ω` defined over `F`, the local measure `|ω|_v` of the scalar extension of `ω`
+  (§2.4) gives every compact open subgroup `U_v ⊂ G(F_v)`, at every finite place `v`, a positive
+  mass in `ℤ[1/p_v]`, `p_v` the residue characteristic of `v`. For every smooth affine group scheme
+  `𝓗` over `𝒪_{F,S}` with generic fibre `G` (§1.1), `ω` generates the invariant top forms of
+  `𝓗 ⊗ 𝒪_v` for all but finitely many `v ∉ S`, and at those places
+  `|ω|_v(𝓗(𝒪_v)) = #𝓗(k_v) q_v^{−d}` by *Weil's volume formula for integral points*; at the
+  remaining finite places the first paragraph applies with the same `ω`.
+
+  Route: take an RG2.0 chart at the identity in which `ω = f dx₁ ∧ ⋯ ∧ dx_d` with `f` analytic and
+  `f(1) ≠ 0`. On a neighbourhood of `1` the ultrametric inequality gives `|f|_K = |f(1)|_K ∈ q^ℤ`.
+  Choose a compact open subgroup `V` inside it, small enough that `W` is a finite disjoint union of
+  left cosets `gV`. The chart image of `V` is a compact open subset of `K^d`, a finite disjoint
+  union of boxes `a + ϖ^m 𝒪_K^d` of additive mass `q^{−md}`, so `|ω|(V) = |f(1)|_K` times a finite
+  sum of such masses; left invariance gives `|ω|(W)` as a positive integer multiple of `|ω|(V)`.
+  For the global form, the invariant top forms of `𝓗` are an invertible `𝒪_{F,S}`-module and
+  `ω` is a unit multiple of a local generator outside finitely many places.
+  *Needs:* §2.4; §1.1; ReductiveGroupsPartII, RG2.0 *smooth-group-analytic-charts*.
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `G_m` over `ℚ_p`, `ω = dT/T` and `U = 1 + p^nℤ_p` with `n ≥ 1`, the index in `ℤ_p^×` is
+    `(p − 1)p^{n−1}`, so `|ω|(U) = (1 − p^{−1})/((p − 1)p^{n−1}) = p^{−n}`; for `ω = p·dT/T` the
+    mass is `p^{−n−1}`.
+  - For `G_a` over `ℚ_p` and `ω = dT`, the compact open subset `ℤ_p^×` has mass `1 − p^{−1}`, which
+    lies in `ℤ[1/p]` and not in `ℤ`.
+  - For the trivial group over `ℚ_2` and the degree-zero form `2`, the one-point group has mass
+    `|2|_2 = 1/2`.
+  - The compact group `SL₁(D)(ℚ_p)` of a quaternion division algebra `D` over `ℚ_p` is itself a
+    compact open subgroup; the statement gives it a positive rational mass for every rational
+    gauge form, with no hyperspecial model.
+  - The nonarchimedean hypothesis cannot be dropped: over `ℝ`, `SO(2) = {x² + y² = 1}` is a compact
+    open subgroup of its own real points, and the invariant form `x dy − y dx`, which is `dθ` in the
+    angle chart, gives it mass `2π`, which is irrational.
+
+### 2.9 Artin–Tate convergence factors and Gross's measures
+
+- **Gross's local factors and hyperspecial volumes.** (*artin-tate-convergence-factors*) Let `F`
+  be a number field, `ψ` a nontrivial character of `𝔸_F/F`, `H` a connected reductive group over `F`
+  with a gauge form `ω_H` defined over `F`, `|ω_H|_v` the Haar measure on `H(F_v)` defined by `ω_H`
+  and the `ψ_v`-self-dual measure on `F_v`, and `M_H = ⊕_{d≥1} V_d(1 − d)` the Artin–Tate motive
+  of `H`: for a maximal torus `T` in a Borel subgroup, both defined over `F`, of the quasi-split
+  inner form of `H`, with Weyl group `W(T)`, and `I₊` the ideal of elements of positive degree in
+  `Sym(X*(T) ⊗ ℚ)^{W(T)}`, `V_d` is the degree-`d` part of `I₊/I₊²` (the primitive invariants of degree
+  `d`, not all invariant polynomials of that degree) with the Galois action induced from `X*(T)`.
+  Let `Δ_{H,v} = L_v(0, M_H^∨(1))` be its local factor at a finite place
+  `v` (`Δ_{H,v} = 1` at the archimedean places), and, for a finite set `S` of places containing the
+  archimedean ones, `Δ_H^{S,*}` the leading coefficient at `s = 0` of `L^S(s, M_H^∨(1))`. Prove:
+  (1) at every finite `v` where `ψ_v` has conductor `𝒪_v` and `H` has a smooth reductive model
+  `𝓗_v` whose invariant top forms `ω_H` generates, `vol_{|ω_H|_v}(𝓗_v(𝒪_v)) = q_v^{−dim H} #𝓗_v(k_v) = Δ_{H,v}^{−1}`; (2) hence the
+  measure `dh = (Δ_H^*)^{−1} ∏_v Δ_{H,v}|ω_H|_v`, defined for `S` containing the places where `H`,
+  `ω_H` or `ψ` ramifies as `(Δ_H^{S,*})^{−1} ∏_{v∈S} |ω_H|_v ⊗ ⊗_{v∉S} dh_v`, with `dh_v` the Haar
+  measure giving `𝓗_v(𝒪_v)` volume one and `Δ_H^* = Δ_H^{S,*} ∏_{v∈S finite} Δ_{H,v}`, does not
+  depend on `S` nor on `ω_H` (product formula), and its partial measures at the places of `S` are
+  the `|ω_H|_v` ([BPCZ], §§2.3.2–2.3.3); (3) for every such `H`, unitary groups and `GL_n`
+  included, `dh` is the Tamagawa measure of §2.4 with its Artin convergence factors of the
+  character module: the `ψ_v`-self-dual measures are the additive measures of §2.4 times constants
+  whose product over all places is `|d_F|^{−1/2}`, which gives its factor `|d_F|^{−dim H/2}`; the
+  degree-one part of `M_H` is the character module, its factors and leading coefficient are those
+  of §2.4, and the factors of
+  the higher degrees form an absolutely convergent product equal to their contribution to
+  `Δ_H^*`; (4) for a unipotent `F`-group `N` the motive is zero, `Δ_N = 1`, and `[N]` has volume
+  one for `|ω_N|` with `ω_N` rational; (5) for `H = H₁ × H₂`, `M_H = M_{H₁} ⊕ M_{H₂}` and
+  `dh = dh₁ ⊗ dh₂`, while a subgroup such as the diagonal `U(W)` in `U(V) × U(W)` carries its own
+  `dh`, not a restriction. For the unitary group `U(V)` of a Hermitian space of rank `n` over a quadratic
+  extension `E/F` with character `η`, the primitive invariants are the elementary symmetric
+  polynomials of degrees `1, …, n` (`W(T) = S_n`), on which the nontrivial element of `Gal(E/F)` acts
+  by `(−1)^i` in degree `i`; hence `M_{U(V)} = ⊕_{i=1}^{n} η^i(1 − i)` and
+  `Δ_{U(V),v} = ∏_{i=1}^{n} L_v(i, η^i)` at every finite place and for every inner form.
+
+  Route: (1) is *Weil's volume formula for integral points* together with the count of
+  `#𝓗_v(k_v)` by the Frobenius action on the primitive invariants of the Weyl group; (2) follows
+  from (1) and the product formula for `ω_H ↦ cω_H`; (3) compares the degree-one part with the
+  convergence factors of §2.4; for (4), a unipotent `F`-group has a chain of normal `F`-subgroups
+  with successive quotients `G_a` (`F` has characteristic zero), the volume of `[N]` is
+  multiplicative along it by the quotient measures of §§2.2–2.3, and `𝔸_F/F` has volume one for
+  the self-dual measure (AnalyticNumberTheoryPartII §5.3h); (5) is additivity of `M_H`.
+  *Needs:* §§2.2–2.4 (quotient measures, Tamagawa normalization) and *Weil's volume formula for
+  integral points*; ReductiveGroupsPartII, RG2.3 (reductive models and hyperspecial subgroups);
+  AnalyticNumberTheoryPartII §§5.3g–5.3h (self-dual measures; volume one of `𝔸_F/F`).
+
+  **Checks.**
+  - For `U(1)` over an inert place `v` with `q_v = 2`, `#U(1)(𝔽₂) = 3 = q + 1` and
+    `vol = 3/2 = (1 + q^{−1}) = L_v(1, η)^{−1}` with `η(ϖ) = −1`: the factor is `L_v(1, η)`, not
+    `ζ_v(1)`.
+  - For `GL_1 = G_m`, `M = ℚ(0)`, `Δ_v = ζ_v(1)` and `#𝔽_q^× q^{−1} = 1 − q^{−1} = ζ_v(1)^{−1}`;
+    `L^S(s, ℚ(1))` has a pole at `s = 0`, so the leading coefficient, not the value, enters
+    `Δ^{S,*}`. Only the primitive invariant `x` counts: all of `ℚ[x]` would give
+    `∏_{d≥1} ζ_v(d)`, whose first two factors alone give `2 · 4/3 = 8/3 ≠ 2` at `q_v = 2`. The
+    leading coefficient `Δ^* = Res_{s=1} ζ_F` is the `ρ` of §2.4, so (3) holds for `G_m` although
+    `X*_F(G_m) ≠ 0`.
+  - For `U(2)` at an inert place with `q_v = 2`, `#U(2)(𝔽₂) = 2 · 3 · 3 = 18` and
+    `18/2⁴ = 9/8 = (1 + 1/2)(1 − 1/4) = L_v(1, η)^{−1} L_v(2, η²)^{−1}`; counting both invariants
+    `e₁²` and `e₂` of degree two would give a second factor `1 − 1/4`.
+  - For `N = G_a` over `ℚ` and `ω = dT`, `[N] = ℚ\𝔸` has volume one, the value recorded in the
+    examples of this layer.
+
 ### Examples
 
 for `n ≥ 1`, `X*_F(GL_n) ≃ ℤ`, generated by the determinant, and `a_{GL_n}` is one-dimensional
@@ -2152,6 +2255,9 @@ the idele normalization by `1 − p⁻¹`, `τ_{G_a}` of `[0,1) × ℤ̂` for `G
 `L_v^split(1,1)` is `2` at residue cardinality `2`, and rank two gives `4`.
 
 ### Dependencies
+
+§2.9 uses the reductive models and hyperspecial subgroups of ReductiveGroupsPartII RG2.3 and the
+self-dual measures of AnalyticNumberTheoryPartII §§5.3g–5.3h, under which `𝔸_F/F` has volume one.
 
 Layers 0 and 1; Mathlib's group-like elements, modular character,
 fundamental domains, `L²` spaces, exterior powers and Dedekind zeta residues; Tau Ceti's geometric
@@ -2336,7 +2442,8 @@ subgroup orbit maps.
   define admissibility: a maximal compact subgroup `K = ∏_v K_v` of `G(𝔸_F)` is
   admissible relative to `M_0` if `K_v = 𝓗(𝒪_v)` is hyperspecial for all but finitely many `v`,
   each `K_v` is a special maximal compact subgroup in good position relative to `M_0` at finite
-  `v` and a maximal compact subgroup of `G(F_v)` at archimedean `v`. Prove
+  `v` and, at archimedean `v`, the subgroup of fixed points of a Cartan involution of `G(F_v)`
+  that stabilises `S_0(F_v)`, a maximal compact subgroup of `G(F_v)`. Prove
   `G(F_v) = P_0(F_v) K_v` at every place, finite and archimedean. Define the compact subgroup
   `∏_v K_v` of `G(𝔸)`, and prove that it is compact and
   that an admissible `K` exists for every minimal parabolic
@@ -2354,6 +2461,15 @@ subgroup orbit maps.
   and reductive fibres, and equality with that model's integral points. The global
   subgroup is the intersection of the comaps of all these local subgroups.
 
+  At archimedean `v` a Cartan involution stabilising `S_0(F_v)` exists ([Witte Morris], §19.4,
+  Exercise 1, p. 402, states it for `ℚ`-split tori of semisimple groups over `ℚ`; its argument
+  applies at every archimedean place). Prove that for every standard `P` the intersection `K ∩ M_P(𝔸)` is
+  admissible in `M_P(𝔸)` relative to `M_0`, for the minimal parabolic `P_0 ∩ M_P`. Route: at
+  archimedean `v` the involution inverts the positive real points of `S_0`, so it stabilises
+  `M_P`, the centraliser of `A_P ⊂ S_0`, and restricts to a Cartan involution of `M_P(F_v)`; at
+  finite `v` the special point fixed by `K_v` is special for `M_P` and `K_v ∩ M_P(F_v)` is its
+  stabiliser in `M_P(F_v)`, hyperspecial where `K_v` is.
+
   **Checks.**
   - For `GL_n` over `ℚ`, `O(n) × ∏_p GL_n(ℤ_p)` is admissible.
   - For the trivial group, the compact is the whole group.
@@ -2361,6 +2477,11 @@ subgroup orbit maps.
   - The Iwahori subgroup (upper triangular modulo `p`) is a proper subgroup of `GL_2(ℤ_p)`, so a
     product of Iwahori subgroups is not maximal compact and not admissible
     (including residue characteristic two).
+  - For `GL_2/ℚ`, `x ≠ 0` and `n(x) = [[1, x], [0, 1]]`, the maximal compact subgroup
+    `K_∞ × ∏_p GL_2(ℤ_p)` with `K_∞ = n(x) O(2) n(−x)` has `G(ℝ) = P_0(ℝ) K_∞` but is not
+    admissible: `n(−x) diag(a, b) n(x) = [[a, x(a − b)], [0, b]]` is orthogonal only for
+    `a = b = ±1`, so `K_∞` meets the diagonal torus `M_0(ℝ)` in `{±I}`, not in its maximal
+    compact subgroup `{diag(±1, ±1)}` as the intersection statement above requires.
 - **Adelic Iwasawa factorization.** For connected reductive `G/F`, minimal-parabolic data and
   an admissible `K`, prove that multiplication
   `N_P(𝔸) × M_P(𝔸)^1 × A_P(ℝ)^0 × K → G(𝔸)` is surjective and open for each standard `P`, and
@@ -3839,6 +3960,131 @@ These check the logarithm itself, beyond its simple-root evaluations.
 | The real groups `N`, `A`, `M`, `M^+`, `M^+ K` | one-point factors for the trivial group; for `G_m`, `N=1`, `M={±1}`, `M^+=1`, `A=G⁺` and `M^+ K=K`; at `P=𝐆=PGL₂`, `N=A=1`, `M=PGL₂(ℝ)`, `M^+=G` and `M^+ K=G`; for the upper Borel of `SL₂`, `M=M^+={±I}` while `M⁰=1`; nonempty simple roots force `N≠1`. |
 | `Reduction.levelArithmetic` | the whole level gives all rational points; the trivial level gives only one; exact finite diagonal membership at `x = 1`. |
 
+### 3.9 Heights, fibres and volumes on parabolic quotients
+
+Throughout this subsection `G` is connected reductive over `F` with minimal-parabolic data, `K`
+is admissible, `‖·‖` is a height of *adelic-height* and `P ⊂ Q` are standard parabolic subgroups.
+For every standard parabolic `R`, `K ∩ M_R(𝔸)` is an admissible maximal compact subgroup of
+`M_R(𝔸)` relative to `M_0` (§3.1), for the minimal parabolic `P_0 ∩ M_R` of `M_R`; the Siegel
+sets of `M_R` are formed with it, and `H_0` for `M_R` is then the restriction of `H_0`. Put
+`[G]_P = M_P(F)N_P(𝔸)\G(𝔸)`, a quotient by a closed unimodular subgroup, and
+`Y_P^Q = P(F)N_Q(𝔸)\G(𝔸)`; since `M_P(F)N_P(𝔸) = P(F)N_P(𝔸)` and `P(F)N_Q(𝔸) ⊂ M_Q(F)N_Q(𝔸)`, there
+are projections `Y_P^Q → [G]_P` and `p_P^Q : Y_P^Q → [G]_Q`, with `Y_P^P = [G]_P` and
+`[G]_G = G(F)\G(𝔸)`. For `T_1 ∈ a_0` and compact `ω ⊂ N_0(𝔸)M_0(𝔸)^1` the `P`-Siegel set is
+
+`𝔖^P(T_1, ω) = {pak : p ∈ ω, a ∈ A_0(ℝ)^0, k ∈ K, β(H_0(a) − T_1) > 0 for all β ∈ Δ_0^P}`,
+
+the adelic Siegel set of §3.4 with only the simple roots of `M_P` imposed, so that
+`𝔖^G(T_1, ω) = 𝔖(T_1, ω)` and `H_0(pak) = H_0(a)`. For `t > 0` let `Y_P^Q(t)` be the image in
+`Y_P^Q` of the `g ∈ 𝔖^P(T_1, ω)` with `β(H_0(g)) > log t` for every `β ∈ Δ_0^Q ∖ Δ_0^P`. For
+`P = Q` there is no such root, `Y_P^P(t)` is the image of the whole Siegel set and `p_P^P` is the
+identity. The `P`-Siegel sets are those of [Arthur], §8, pp. 37–38, over `ℚ`. [BPCZ], §2.4,
+pp. 202–208, states the height comparison, fibre bound, deep separation and volume estimate of
+the four named targets below when `K` is a good maximal compact subgroup in good position
+relative to `M_0`, with the region of threshold `t` in `Y_P^Q` cut out by `d_P^Q > t`, `d_P^Q`
+the minimum over the roots `α` of `A_0` in `n_P/n_Q` of Franke's weights `d_{P,α}`, which are
+comparable to `e^{⟨α, H_0⟩}` on Siegel sets. Each such `α` is a nonnegative integral combination
+of `Δ_0^Q` with a positive coefficient on some root of `Δ_0^Q ∖ Δ_0^P`, so there are `0 < c ≤ 1`
+and `n ≥ 1` with `Y_P^Q(t)` inside the region of threshold `c·min(t, t^n)` for every `t > 0`.
+
+- **Siegel sets of a standard parabolic cover its quotient.** Prove that there are `T_1` and `ω`
+  with `G(𝔸) = P(F)𝔖^P(T_1, ω)`; consequently `G(𝔸) = M_P(F)N_P(𝔸)𝔖^P(T_1, ω)`, and every point of
+  `[G]_P` and of `Y_P^Q` has a representative in `𝔖^P(T_1, ω)`. Route: by the adelic Iwasawa
+  decomposition `G(𝔸) = N_P(𝔸)M_P(𝔸)K` and *Siegel sets cover `G(F)\G(𝔸)`* for the connected
+  reductive group `M_P` with its minimal parabolic `P_0 ∩ M_P` and admissible compact `K ∩ M_P(𝔸)`,
+  every `g` is `μnpak` with `μ ∈ M_P(F)`, `n ∈ N_P(𝔸)`, `k ∈ K` and `p`, `a` as in a Siegel set of
+  `M_P`; write `n = νn′` with `ν ∈ N_P(F)` and `n′` in a compact set of representatives of
+  `N_P(F)\N_P(𝔸)` (the adelic quotient of a unipotent group is compact, §3.4; *Compact sets lift
+  to a closed homogeneous quotient*), and enlarge `ω` by that compact set.
+  *Needs:* §3.4; §3.1; §2.2.
+  *Lean:* none; specified in the README only.
+- **Heights on parabolic quotients.** (*parabolic-quotient-height*) For `y = [g] ∈ [G]_P` put
+  `n_P(y) = inf_{x ∈ M_P(F)N_P(𝔸)} ‖xg‖`. Prove that the infimum is attained, that `n_P ≥ 1`, that
+  `n_P(yh) ≤ n_P(y)‖h‖` for `h ∈ G(𝔸)`, and that `{y ∈ [G]_P : n_P(y) ≤ t}` is compact for every
+  `t`, so `n_P` is a proper height on `[G]_P`. Prove that for every `T_1` and compact `ω` there are
+  `C, N > 0` with `n_P([g]) ≤ ‖g‖ ≤ C n_P([g])^N` for all `g ∈ 𝔖^P(T_1, ω)` ([BPCZ], (2.4.1.3),
+  p. 202, states it with `N = 1` for the height of an embedding). A second height of
+  *Comparison of heights* changes `n_P` polynomially in both directions. Route:
+  the orbit `M_P(F)N_P(𝔸)g` is closed and meets every compact height ball in a compact set; for
+  the comparison write `g = nmk`, bound the height of the `M_P`-component of an element of `P(𝔸)`
+  polynomially by its height (the projection `P → M_P` is algebraic), and reduce to the case
+  `P = G` for `M_P`, where a point of a Siegel set has height bounded by a power of the height of
+  each of its rational translates.
+  *Needs:* §3.5; §3.4; §3.1.
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `G = P = G_m` over `ℚ`, with the height whose real factor is `sqrt(x² + x^{−2})` and whose
+    `p`-adic factor is `max(|x|_p, |x^{−1}|_p)`, the idele class of `t > 0` at the real place and `1`
+    elsewhere has `n_G = sqrt(t² + t^{−2})`: for coprime nonzero integers `a, b` the rational
+    translate by `a/b` has height `sqrt(a⁴t² + b⁴t^{−2})`, smallest at `a = b = ±1`.
+  - On a compact quotient `n_G` is bounded, while for `SL₂/ℚ` it is unbounded on the cusp.
+- **Fibres over cusp regions.** (*parabolic-quotient-fibres*) Prove that for every `T_1` and compact
+  `ω` there are `c > 0` and `r ≥ 0` such that for every `0 < ε ≤ 1` and every `y ∈ [G]_Q` the set
+  `(p_P^Q)^{−1}(y) ∩ Y_P^Q(ε)` has at most `c ε^{−r}` elements. The constants do not depend on `ε`
+  or `y`. Route: two points of one fibre have representatives `g, μng` in the Siegel set with
+  `μ ∈ M_Q(F)` and `n ∈ N_Q(𝔸)`; their `M_Q`-components lie in a Siegel set of `M_Q` whose
+  threshold on `Δ_0^Q ∖ Δ_0^P` is `log ε` and whose threshold on `Δ_0^P` is that of `T_1`. The fibre
+  therefore has at most as many points as there are cosets `(P ∩ M_Q)(F)μ` of elements `μ ∈ M_Q(F)`
+  with `μ𝔖 ∩ 𝔖 ≠ ∅` for that Siegel set `𝔖` of `M_Q`, a finite number by the *Siegel property* for
+  `M_Q`. That property gives no rate. The bound by a power of `ε^{−1}`, uniform in `y`, is
+  [BPCZ], Lemma 2.4.4.1 (3), p. 207, for the regions cut out by `d_P^Q`; since `Y_P^Q(ε)` lies in
+  the region of threshold `cε^n`, it gives the bound here for such `K`, with `r` multiplied by `n`.
+  *Needs:* §3.4; §3.5; §3.1.
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `SL₂/ℚ`, `P = B`, `Q = G`, the level `SL₂(ℤ̂)` and `ω` with `B(ℚ)ω = N_0(𝔸)M_0(𝔸)^1`, the
+    fibre over the orbit of `z` in the standard fundamental domain consists of the classes of `γz`,
+    `γ ∈ Γ_∞\SL₂(ℤ)`, with `Im γz > ε`, that is of coprime `(c, d)` up to sign with
+    `|cz + d|² < Im z/ε`. This forces `c² < 1/(ε Im z)`; there are at most a constant times `ε^{−1}`
+    such classes, and only `c = 0` when `Im z > 1/ε`.
+  - For `P = Q` every fibre is a single point.
+- **Deep points of `Y_P^Q` are separated.** (*parabolic-quotient-deep-separation*) Prove that for
+  every `T_1`, compact `ω` and `ε > 0` there is `C ≥ ε` such that if `x ∈ Y_P^Q(ε)`,
+  `x′ ∈ Y_P^Q(C)` and `p_P^Q(x) = p_P^Q(x′)`, then `x = x′` ([BPCZ], Lemma 2.4.4.1 (4), p. 207,
+  for such `K` and the regions cut out by `d_P^Q`, which contain `Y_P^Q(ε)` and, for large `C`,
+  `Y_P^Q(C)` at the thresholds above). With both points in `Y_P^Q(C)` this is
+  the adelic form, for a pair of standard parabolics, of *Deep self-intersections come from the
+  parabolic* (§3.6).
+  *Needs:* §3.4; §3.1.
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `SL₂/ℚ`, `P = B`, `Q = G`, the level `SL₂(ℤ̂)` and `ω` with `B(ℚ)ω = N_0(𝔸)M_0(𝔸)^1`, where
+    `Y_B^G(t)` is the set of classes of `z` with `Im z > t`: if `Im z > ε` and `c ≠ 0` then
+    `Im γz = Im z/|cz + d|² ≤ 1/(c² Im z) < 1/ε`, so `C = 1/ε` works when `ε ≤ 1`.
+  - In that setting `C` cannot be taken equal to `ε`: for `ε < √3/2` and `z = e^{iθ}` with
+    `π/3 < θ < π/2`, the points `z` and `−1/z = −z̄` both have imaginary part `sin θ > ε`, are
+    distinct modulo translation by `ℤ`, and have the same image in `SL₂(ℤ)\ℍ`.
+- **Volumes of translated neighbourhoods.** (*parabolic-quotient-volumes*) Give `[G]_P` the quotient
+  measure of §2.2 (a Haar measure of `G(𝔸)` divided by counting measure on `M_P(F)` and a Haar
+  measure on `N_P(𝔸)`). Let `U` be a compact neighbourhood of `1` in `G(𝔸)`, for example `U = U_∞J`
+  with `J ⊂ G(𝔸_f)` a fixed compact open subgroup (the finite level) and `U_∞` a compact
+  neighbourhood of `1` in `G(F_∞)`. Prove that for every `T_1` and compact `ω` there are `c, C > 0`
+  with `c e^{−2ρ_0(H_0(g))} ≤ vol_{[G]_P}([g]U) ≤ C e^{−2ρ_0(H_0(g))}` for all `g ∈ 𝔖^P(T_1, ω)`,
+  where `[g]U` is the image of `gU` in `[G]_P` and `ρ_0 = ρ_{P_0}`. The constants depend on `U`,
+  `T_1` and `ω` ([BPCZ], (2.4.5.23) and its proof, p. 208). Route: in `(N_P(𝔸), M_P(𝔸), K)`
+  coordinates the quotient measure is `δ_P(m)^{−1} dm dk` on `M_P(F)\M_P(𝔸) × K` (§3.1); this
+  reduces the statement to `P = G` for `M_P`, where the
+  image of `gU` in `(P_0 ∩ M_P)(F)(N_0 ∩ M_P)(𝔸)\M_P(𝔸)` has mass comparable to
+  `e^{−2ρ_0^P(H_0(g))}` (`ρ_0^P` is `ρ_{P_0 ∩ M_P}` for `M_P`). Both that quotient and
+  `M_P(F)\M_P(𝔸)` receive `(P_0 ∩ M_P)(F)\M_P(𝔸)`. Upper bound: the map to `M_P(F)\M_P(𝔸)` does not
+  increase the mass of an image, and the fibres over the other quotient are copies of the compact
+  `(N_0 ∩ M_P)(F)\(N_0 ∩ M_P)(𝔸)`. Lower bound: choose a neighbourhood `U′` of `1` with `U′U′ ⊂ U`;
+  the image of `gU` meets each such fibre through a point of the image of `gU′` in a set of mass
+  bounded below, because conjugation by `a` with `β(H_0(a)) > β(T_1)` for `β ∈ Δ_0^P` contracts
+  `(N_0 ∩ M_P)(F_∞)` by at most a bounded factor, and the map to `M_P(F)\M_P(𝔸)` has multiplicity on
+  that image bounded by the *Siegel property*. Finally `ρ_0 = ρ_P + ρ_0^P` on `a_0`. *Needs:*
+  §2.2; §3.1; §3.4. *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `SL₂/ℚ`, `P = G`, `J = SL₂(ℤ̂)` and `g` with real component `diag(y^{1/2}, y^{−1/2})`,
+    `2ρ_0(H_0(g)) = log y`. For large `y` the image of `gU` in `SL₂(ℤ)\ℍ` is a band of full width one
+    between heights comparable to `y`, of hyperbolic area comparable to `y^{−1} = e^{−2ρ_0(H_0(g))}`.
+  - Scaling the Haar measure of `G(𝔸)` by `c` scales both constants by `c`; on a compact quotient
+    the volumes are bounded above and below.
+
 ### Examples
 
 `GL_3` has four standard parabolics, and the lower triangular Borel of `GL_2` is conjugate to the
@@ -5089,6 +5335,67 @@ not, for which `∏_{v∈S} G(F_v)` is noncompact, `G(F)·∏_{v∈S} G(F_v)` is
   - Translates of these kernel Haar probabilities have the same limit, even if the translating points vary.
   - Repeating one character allows its kernel Haar probability as a limit, which is not invariant under the full group.
 
+### 4.15 Central characters of a Levi subgroup at fixed level
+
+- **The central parameter lattice of a Levi subgroup.** (*levi-central-character-lattice*) Let `G`
+  be connected reductive over `F`, `M` a standard Levi subgroup (§3.1), `Z_M` its centre, an
+  `F`-group of multiplicative type that may be disconnected, `Z ⊂ Z_M` the maximal `F`-split
+  central torus of `G`, `J ⊂ Z_M(𝔸_f)` a compact open subgroup and `ω` a continuous unitary
+  character of `Z(F)\Z(𝔸)`. Write `Z_M(𝔸)^1 = Z_M(𝔸) ∩ M(𝔸)^1`, `c_M` for the real Lie algebra
+  of `Z_M(F_∞)` and `c_M^1 ⊂ c_M` for the kernel of the differential of `H_M` on `Z_M(F_∞)`.
+  Identify `(c_M^1)^*` with the linear forms on `c_M` vanishing on the Lie algebra of
+  `A_M(ℝ)^0`, and `(a_M^G)^*` with the forms `λ ∘ dH_M` for `λ ∈ a_M^*` vanishing on `a_G`.
+  Prove:
+  (i) `Z_M(𝔸) = Z_M(𝔸)^1 × A_M(ℝ)^0`, `Z_M(𝔸)/Z_M^0(𝔸)` is compact for the identity component
+  `Z_M^0`, and `C_J = Z_M(F)\Z_M(𝔸)^1/J` is a compact abelian Lie
+  group, isomorphic to a compact torus times a finite group; its identity component is the image
+  of the identity component of `Z_M(F_∞) ∩ Z_M(𝔸)^1` and has Lie algebra `c_M^1`.
+  (ii) Let `X_J(ω)` be the set of continuous unitary characters `ξ` of `Z_M(F)\Z_M(𝔸)` trivial on
+  `J` with `ξ|_{Z(𝔸)} = ω`, and let `s ∈ i(a_M^G)^*` act on it by `ξ ↦ ξ·e^{⟨s, H_M(·)⟩}`; these
+  twists are trivial on `Z(𝔸)`, because `H_M(Z(𝔸)) ⊂ a_G`. Write `dξ ∈ c_{M,ℂ}^*` for the
+  differential of `ξ` on `Z_M(F_∞)^0`. If `X_J(ω)` is nonempty, the image of `{dξ : ξ ∈ X_J(ω)}`
+  in `c_{M,ℂ}^*/(a_M^G)_ℂ^*` is an affine lattice `a + ℤb_1 + ⋯ + ℤb_k`, `0 ≤ k ≤ dim c_M^1`, whose
+  generators `b_i` are images of elements of `i(c_M^1)^*` and are linearly independent over `ℂ`;
+  the lattice `ℤb_1 + ⋯ + ℤb_k` is the set of differentials of the characters of `C_J` trivial on
+  the image of `Z(𝔸) ∩ Z_M(𝔸)^1`, and the component of `a` along `a_G^*` is the differential of
+  `ω` on `A_G(ℝ)^0 ⊂ Z(𝔸)`. Each point of this affine lattice is the image of only finitely many
+  `i(a_M^G)^*`-orbits in `X_J(ω)`.
+  Route: (i) follows from *split-centre-decomposition* for `M`, compactness of
+  `Z_M^0(F)\Z_M^0(𝔸)^1` (*Anisotropic groups have compact quotients* for the torus `Z_M^0`), the
+  compactness of `Z_M(𝔸)/Z_M^0(𝔸)`, and openness of the product of the
+  identity component of `Z_M(F_∞) ∩ Z_M(𝔸)^1` with `J`. That quotient is compact because at
+  almost every finite place `v`, where `Z_M` splits over an unramified extension, both
+  `Z_M(F_v)/Z_M(𝒪_v)` and `Z_M^0(F_v)/Z_M^0(𝒪_v)` map isomorphically, by valuations of characters,
+  onto the Frobenius-invariant cocharacters of `Z_M^0` (restriction maps `X*(Z_M)` onto
+  `X*(Z_M^0)` with finite kernel), so `Z_M(F_v) = Z_M^0(F_v)Z_M(𝒪_v)` there, while at the other
+  places `Z_M^0(F_v)` has finite index in `Z_M(F_v)`. For (ii), two elements of `X_J(ω)` differ
+  by a character trivial on `J` and on `Z(𝔸)`; its restriction to `A_M(ℝ)^0` is `e^{⟨s, H_M⟩}` with
+  `s` vanishing on `a_G`, and dividing by that twist leaves a character of `C_J` trivial on the
+  image of `Z(𝔸)`. The differentials of characters of `C_J` form the full dual lattice of its
+  identity torus in `i(c_M^1)^*`, so those of any subgroup of characters form a discrete subgroup,
+  free on `ℝ`-independent generators, which stay `ℂ`-independent in `(c_M^1)_ℂ^*`; this subspace of
+  `c_{M,ℂ}^*` meets `(a_M^G)_ℂ^*` only in `0`, so it embeds in the quotient, as a complement of the
+  image of `a_{G,ℂ}^*`. A character with zero differential and trivial on `A_M(ℝ)^0` and `J` factors
+  through the finite group `Z_M(F)\Z_M(𝔸)/(Z_M(F_∞)^0 J)` (*class-number-finite* for `Z_M`).
+  *Needs:* §1.2; §1.7; §2.1; §3.1; §3.4; Mathlib `PontryaginDual`.
+  *Lean:* none; specified in the README only.
+
+  **Checks.**
+  - For `G = M = G_m` over `ℚ`, `J = ℤ̂^×` and `ω` unramified, `c_M^1 = 0`, `(a_M^G)^* = 0` and
+    `X_J(ω) = {ω}`: the image is one point and `k = 0`.
+  - For `G = GL₂` over `ℚ`, `M` the diagonal torus, `ω = 1` and `J` the product of two copies of
+    `∏_{ℓ≠3} ℤ_ℓ^× × (1 + 3ℤ_3)`, `c_M^1 = 0` and `X_J(1)` consists of the pairs `(ξ_1, ξ_1^{−1})`
+    with `ξ_1 = χ|·|^{it}`, `χ` a Dirichlet character modulo `3` and `t` real. The twists
+    `(|·|^{s}, |·|^{−s})`, `s ∈ iℝ`, leave two orbits, one for each `χ`, over the single point
+    of the image.
+  - For `G = M = Res_{E/ℚ} G_m` with `E` imaginary quadratic, `O_E^× = {±1}`, `J = Ô_E^×` and
+    `ω = 1` on `Z(𝔸) = 𝔸^×`: `X_J(1)` consists of the unramified Hecke characters of `E` with
+    archimedean component `(z/|z|)^n`, and `n` must be even because `−1 ∈ E^× ∩ J`. The
+    differentials form the rank-one lattice of even `n` in `i(c_M^1)^*`, although
+    `(a_M^G)^* = 0`; for `E = ℚ(√−5)` each even `n` carries `h_E = 2` characters.
+  - For `G = M = SL₂` over `ℚ`, `c_M = 0` and `Z` is trivial: every element of `X_J(1)` has
+    differential zero, and there are finitely many because `μ₂(ℚ)\μ₂(𝔸)/J` is finite.
+
 ### Examples
 
 `μ_2` over `ℚ` fails weak approximation at `{∞, 2}` and `G_m` over `ℚ` fails strong approximation
@@ -5103,7 +5410,7 @@ positive scalar direction disappears in idele classes modulo squares, while a no
 
 ### Dependencies
 
-Layers 1–3; Mathlib's double cosets, action categories, properly discontinuous actions and
+Layers 1–3; Mathlib's double cosets, action categories, Pontryagin duals (§4.15), properly discontinuous actions and
 covering maps; Tau Ceti's Hecke degrees, covering-map composition and quaternion norm form;
 ReductiveGroups, layers 1, 6 and 7; ReductiveGroupsPartII, RG2.3 and RG2.4; GlobalNumberFields,
 layers 1 and 6; Chebotarev, layer 10; GlobalQuadraticForms, layer 5; ClassFieldTheory, layers 5,
@@ -5826,6 +6133,9 @@ the neat levels of §4.3.
 | HilbertModularVarietiesAndShimuraCurves, R18.3 | §4.2 *quaternion-norm-one-strong-approximation*; §4.4 *s-arithmetic-double-cosets* | Quaternionic components use the specified split finite place and the actual away-level stabilizers. |
 | AutomorphicFormsOnReductiveGroups, §0.3 | §0.1 *linear-haar-change-of-variables*; §0.4 *adelic-borel-structure*, *idele-haar-character* and `μ_𝔸` | Integration uses the single product Borel structure and the normalized Haar measure; the additive rational fundamental domain has mass `\|d_F\|^{1/2}`. |
 | ClassicalArithmeticCompletion, §§7.26, 7.44 | §1.2 *restricted-product-comparison*; §3.4 the norm-one group `SL₁(D)` of a central division algebra; §4.2 the strong approximation predicate with `G(𝔸^S) = G(F)U` for every open `U`, strong approximation for semisimple groups (`Approximation.hasStrongApproximation_of_simplyConnected`) and its absolutely almost simple case *strong-approximation-sufficiency* | §7.26 constructs the norm-one groups `SL₁(C)` of the simple components itself, for every central simple `C`, as the kernel of the reduced norm, and identifies its `SL₁(D)` with §3.4's for a central division algebra `D`; §7.44 restates the predicate and the theorem for semisimple groups, citing §4.2 as their owner, and applies strong approximation to the norm-one groups `SL₁(C)` of the components satisfying Eichler's condition, with `S` the archimedean places. Its finite-image Artin functions (§7.30) are AnalyticNumberTheoryPartI §2.18a, which §2.4 consumes. |
+| AutomorphicSpectralTheoryPartII, §§4.1, 4.5, 4.7 and 4.8 | §4.15 *levi-central-character-lattice* | Its normalized central data lie on the affine lattice of §4.15. |
+| AutomorphicSpectralTheoryPartII, the supplier contracts used by §§2.1–2.4 | §3.9 *parabolic-quotient-height*, *parabolic-quotient-fibres*, *parabolic-quotient-deep-separation*, *parabolic-quotient-volumes* | §3.9 gives its quotient heights, fibre bounds, deep-cusp separation and neighbourhood volumes for every admissible `K`, whose intersection with `M_R(𝔸)` is admissible in `M_R(𝔸)` for every standard parabolic `R` (§3.1). |
+| BorelRegulators, §3.5 | §2.8 *rational-compact-open-mass* | Every finite factor, ramified ones included, has a positive rational mass for one rational gauge form. |
 | KleinianGroups, Layer 3, `isDiscrete_bianchi` | §3.4 arithmetic discreteness for the integral `SL₂` level over an imaginary quadratic field | KleinianGroups identifies the integral level and the chosen complex embedding, then passes through the finite centre to its Bianchi subgroup of `PSL₂(ℂ)`. |
 
 For this specialization take `x = 1` and the compact open level `∏_{v finite} SL₂(𝒪_v)`;
@@ -5875,14 +6185,18 @@ coefficients are owned by AnalyticNumberTheoryPartI §2.18a; §2.4 consumes them
 convergence factors of the character module. These ownership assignments concern the stated generic-measure and
 finite-image targets, rather than all subjects envisaged under either successor name.
 
+GanGrossPrasadUnitaryGroups §§4.1, 5.4, 5.5, 6.1, 6.1a, 6.2a, 6.4, 7.3 and 7.4 use the Artin–Tate convergence factors and measures of §2.9.
+
 ## Scope and ownership
 
 The roadmap owns:
 
 - the shared measure theory of restricted products (Layer 0): the Borel structure of a
-  restricted product, the convergent rescaling that absorbs non-unit local volumes, and the
-  normalized Haar measures on the adeles and ideles of a number field, built on the restricted
-  product `∏ʳ μ i` of Haar measures of AnalyticNumberTheoryPartII §5.3f. This layer is written for
+  restricted product, the convergent rescaling that absorbs non-unit local volumes, the
+  normalized Haar measure on the adeles of a number field, built on the restricted
+  product `∏ʳ μ i` of Haar measures of AnalyticNumberTheoryPartII §5.3f, and the identification of
+  the idele measure `d^×x` of AnalyticNumberTheoryPartII §5.3j with a restricted product on
+  Mathlib's idele group. This layer is written for
   countable families of second countable locally compact groups so that function-field
   applications can use it unchanged;
 - the adelic points of an affine algebraic `F`-group (carrying Tau Ceti's point topology),
@@ -6232,7 +6546,7 @@ Restricted products: `RestrictedProduct.topologicalSpace_eq_iSup`,
 `MeasureTheory.Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`,
 `MeasureTheory.QuotientMeasureEqMeasurePreimage`, `QuotientGroup.integral_eq_integral_automorphize`,
 `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`,
-`MeasureTheory.Lp`, `MonoidHom.isOpenMap_of_sigmaCompact`, and the general theory of locally
+`MeasureTheory.Lp`, `MonoidHom.isOpenMap_of_sigmaCompact`, `PontryaginDual` (§4.15), and the general theory of locally
 compact groups, quotient topologies and summable series. Number fields: `NumberField.AdeleRing`,
 `IsDedekindDomain.FiniteAdeleRing`, `NumberField.IdeleGroup`, `NumberField.IdeleClassGroup`,
 `NumberField.mixedEmbedding.volume_fundamentalDomain_stdBasis`, `NumberField.mixedEmbedding.norm`,
@@ -6372,15 +6686,17 @@ there; *convergence-factors* and §2.5 consume it.
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartII
 
+§2.9 consumes §5.3g (the local self-dual measures, `N(𝔇_v)^{−1/2} dx_v` at a finite place for the
+standard character) and §5.3h (the volume one of `𝔸_F/F` for their product).
+
 §5.3f (restricted products of Haar measures,
 `TauCetiRoadmap.AnalyticNumberTheoryPartII.exists_unique_restrictedAddHaar`: the unique Haar
 measure with the box formula, its restriction to the level subgroups and the normalized local
 measures `dx_v`), consumed by Layer 0; §5.3k (quotient measures and the two quotient conventions,
 `TauCetiRoadmap.AnalyticNumberTheoryPartII.exists_unique_quotientMeasure`), consumed by
 §§2.2–2.3 and the quotient-measure arguments of §3.4; §5.3h (the self-dual measure on
-`𝔸_F`, under which `𝔸_F/F` has volume one) and §5.3j (the multiplicative measure `d^×x` on
-`𝔸_F^×` built from the self-dual local measures), against which §0.4 compares its own
-normalizations.
+`𝔸_F`, under which `𝔸_F/F` has volume one), against which §0.4 compares its own normalization, and §5.3j (the
+multiplicative measure `d^×x` on `𝔸_F^×`), which is the idele measure of §0.4.
 
 ### From other roadmaps
 
@@ -6414,6 +6730,10 @@ number-field sources named there.
 
 - **Arthur**: James Arthur, *An introduction to the trace formula*. Clay Mathematics Proceedings 4
   (2005), pp. 1–263. <https://www.claymath.org/library/cw/arthur/pdf/62.pdf>
+- **BPCZ**: Raphaël Beuzart-Plessis, Pierre-Henri Chaudouard and Michał Zydor, *The global
+  Gan–Gross–Prasad conjecture for unitary groups: the endoscopic case*. Publications
+  mathématiques de l'IHÉS 135 (2022), pp. 183–336.
+  <https://pmihes.centre-mersenne.org/item/10.1007/s10240-021-00129-1.pdf>
 - **Borel**: Armand Borel, *Some finiteness properties of adele groups over number fields*.
   Publications mathématiques de l'IHÉS 16 (1963), pp. 5–30.
   <http://www.numdam.org/item/PMIHES_1963__16__5_0.pdf>

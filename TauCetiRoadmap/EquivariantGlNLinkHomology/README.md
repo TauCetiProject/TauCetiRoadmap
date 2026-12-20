@@ -863,7 +863,9 @@ Layers 2–5. SpectralSequencesAndConvergence §§3.4, 5.1, 5.3. Tau Ceti: filte
 Throughout this layer coefficients are `ℂ`, `N ≥ 2`, and knots carry the label `1`. The
 concordance properties of the invariants defined here (slice-genus bounds, Lobb's homomorphisms
 `s_N`, the comparison with Rasmussen's invariant, slice-torus invariants) need the cobordism maps
-of the downstream GlNLinkHomologyFunctoriality roadmap and are proved there.
+of the downstream GlNLinkHomologyFunctoriality roadmap and are proved there; the axioms of a
+slice-torus invariant, their consequences and the Milnor conjecture they imply are
+GeometricTopology §6.6's.
 
 ### 7.1 The filtration degrees of a knot
 
