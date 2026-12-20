@@ -1134,9 +1134,15 @@ The sum is 1; every nonempty subsum is positive under the embedding,
 so `TauCeti.IsNondegenerateSolution` holds. This gives a finite set X
 of positive ordered affine tuples on the same number-field and prime-ideal
 carriers. It needs no added coordinate −1 or projective scaling argument.
-Evertse's Theorem 1 is the primary mathematical source; its proper
-projective formulation is an alternative source comparison, not an extra
-native supplier constructed here. SubspaceTheorem §8.2 states the affine
+BNRW v3 Theorem 3.19 (p.18) is the actually read mathematical source for
+proper homogeneous S-unit projective finiteness. To compare it with the
+affine tuple above, use (−1,x_0,…,x_(r−1)): positivity makes each proper
+nonempty subsum nonzero, and the fixed first coordinate −1 removes projective
+scaling. This comparison does not replace the native affine supplier or its
+proof. BNRW attributes the result to Evertse [25]; the 1984 original has not
+been obtained and independently read in this source audit, so its exact
+theorem number and parameters are unverified.
+SubspaceTheorem §8.2 states the affine
 unit-equation theorem; its proof remains an obligation of that supplier.
 Since d_0=1,
 δ=1/x_0 and d_i²=x_i/x_0; each real nonzero d_i has only its two sign choices.
@@ -1176,11 +1182,14 @@ these supply carriers and valuation identities. SubspaceTheorem §8.2
 supplies `finite_setOf_sum_unit_eq_one` with the native
 `TauCeti.IsNondegenerateSolution` predicate. This roadmap owns fixed-field
 and norm-to-ideal-support adapters and the finite-dimension spectral target.
-Sources: J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
-Math.53(2)(1984),225–244, Theorem1 with c=1,d=0; Bruillard–Ng–Rowell–Wang,
-*Rank-finiteness for modular categories*, arXiv:1310.7050v3, §3.2/Theorem3.19,
-Algorithm4.1, Proposition4.3 and Question4.6. BNRW's categorical rank-finiteness
-theorem is not an unrestricted numerical classification theorem or an explicit
+Source actually read: Bruillard–Ng–Rowell–Wang, *Rank-finiteness for modular
+categories*, arXiv:1310.7050v3, Theorem3.19 (p.18), Algorithm4.1 and
+Proposition4.3/Question4.6 (pp.19–21). Proposition4.3 bounds the number of
+dimension tuples; it does not bound their heights or supply a stopping rule.
+Its proof cites Evertse [26], Theorem3, a different 1995 paper. The 1984 and
+1995 Evertse originals have not been independently read in this audit; their
+exact statements and the quantitative bound's original derivation remain
+unverified. BNRW's categorical rank-finiteness theorem is not an unrestricted numerical classification theorem or an explicit
 height bound. This numerical conditional reduction retains all its stated
 hypotheses; the native number-field adapters are owned here and unit-equation
 finiteness is owned by SubspaceTheorem §8.2.
@@ -1409,10 +1418,13 @@ it retains both boundaries rather than identifying their conclusions.
    bound supplied by §3.3.5.  An effective enumeration further needs explicit
    height or coordinate bounds, certified ideal/unit enumeration and a stopping
    theorem.
-   **Sources and assumptions.**  This roadmap §§3.3.1–3.3.5; Evertse Theorem 1
-   and SubspaceTheorem §8.2 for nondegenerate affine S-unit finiteness; BNRW
-   Theorem 3.19 and Algorithm 4.1 for rank-finiteness context.  A bound on the
-   number of solutions is not an effective list.
+   **Sources and assumptions.**  This roadmap §§3.3.1–3.3.5 and
+   SubspaceTheorem §8.2's retained nondegenerate affine S-unit proof obligation;
+   the actually read BNRW v3 Theorem3.19 (p.18) for proper projective
+   finiteness, and Algorithm4.1, Proposition4.3 and Question4.6 (pp.19–21)
+   for categorical context and the distinction between counts and heights.
+   The Evertse originals and their exact theorem parameters remain unverified
+   in this audit. A bound on the number of solutions is not an effective list.
    **Owner and dependencies.**  This roadmap owns fixed-field transport,
    formal-codegree integrality, ideal-support transport, the spectral fusion
    bound and branch assembly.  SubspaceTheorem owns its S-unit theorem.
@@ -1687,7 +1699,11 @@ generic categorical theorems retain their existing owners.
 
 - J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
   Mathematica 53(2) (1984),225–244,
-  [Theorem1](https://www.numdam.org/item/CM_1984__53_2_225_0/).
+  [original paper](https://www.numdam.org/item/CM_1984__53_2_225_0/),
+  cited by BNRW [25]; original not independently read in this audit.
+- J.-H. Evertse, *The Number of Solutions of Decomposable Form Equations*,
+  Invent. Math.122 (1995),559–601, cited by BNRW [26], Theorem3 in its
+  Proposition4.3 proof; original not independently read in this audit.
 - P. Bruillard, S.-H. Ng, E.C. Rowell and Z. Wang, *Rank-finiteness for modular
   categories*, J. Amer. Math. Soc.29(3)(2016),857–881; source locators above
   use [arXiv:1310.7050v3](https://arxiv.org/abs/1310.7050v3), §3.2/Theorem3.19
