@@ -970,9 +970,11 @@ three- and four-term cancellations.
   it (Lewark, Theorems 1–3): triply graded homology from Soergel bimodules is the SoergelBimodules
   roadmap's (its Layer 6); the Khovanov–Rozansky matrix factorization definition and Rasmussen's
   spectral sequences from it to `sl(N)` homology are outside that roadmap as well (its Scope and
-  ownership), since no roadmap owns graded matrix factorizations; Lewark's results, which are
-  proved with Khovanov–Rozansky's matrix factorization complexes and Rasmussen's spectral
-  sequences, are not targets here.
+  ownership), since the StablePeriodicCurved roadmap owns only `ℤ/2`-graded matrix factorizations
+  (its Layer 7) and no roadmap owns the internally graded ones of a homogeneous potential that
+  Khovanov–Rozansky's complexes are built from; Lewark's results, which are proved with
+  Khovanov–Rozansky's matrix factorization complexes and Rasmussen's spectral sequences, are not
+  targets here.
 - *Lewark–Lobb's sliceness obstructions beyond slice-torus invariants and computer calculations*
   (their §§4–6), and the topological applications of `ℷ_N` (their Propositions 1.11–1.12): they rest
   on computations with specific knots.
