@@ -1,0 +1,2543 @@
+[[section]]
+key = "AutomorphismsOfTheAffinePlane.2.1"
+from_fp = "7d56265c72ac"
+to_fp = "6263198663e6"
+fp_rule = 1
+kind = "editorial"
+note = "In the comparison remark the degree count of d(x), d(y) is reworded as the values of the derivation at x and y; statements and Needs unchanged."
+
+[[section]]
+key = "AutomorphismsOfTheAffinePlane.4.2"
+from_fp = "8db491321e07"
+to_fp = "cdd7c62b310e"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains the Tau Ceti lemma liftBaseChange_invariants_bijective; nothing is removed and the statements are unchanged."
+
+[[section]]
+key = "AutomorphismsOfTheAffinePlane.4.3"
+from_fp = "1616c00de2f5"
+to_fp = "29f6ec3ef6c2"
+fp_rule = 1
+kind = "editorial"
+note = "The route of the amalgam statement now defines the length of an element of U and contrasts it with r of 2.3; the statements are unchanged."
+
+[[section]]
+key = "ClassicalSerreModularity.I.0"
+from_fp = "4de64515354f"
+to_fp = "6a41fa90bf1d"
+fp_rule = 1
+kind = "editorial"
+note = "Only Layer I Dependencies changed: its closing sentence (separate outputs, none assumes the final theorem) became a paragraph; the Needs list is unchanged."
+
+[[section]]
+key = "ClassicalSerreModularity.I.1"
+from_fp = "083b857328cb"
+to_fp = "b8e9923b88b0"
+fp_rule = 1
+kind = "editorial"
+note = "Route corrected (F' with soluble closure, E' unramified with divisible residue degree, not inert); results (a), (b) and the theorem unchanged; Needs gains R02.4.6."
+
+[[section]]
+key = "ClassicalSerreModularity.I.2"
+from_fp = "60f64ea382e1"
+to_fp = "c9cef8146c05"
+fp_rule = 1
+kind = "editorial"
+note = "Only Layer I Dependencies changed: its closing sentence (separate outputs, none assumes the final theorem) became a paragraph; the Needs list is unchanged."
+
+[[section]]
+key = "ClassicalSerreModularity.I.3"
+from_fp = "9c7bdbc3acb2"
+to_fp = "ff7fd178c906"
+fp_rule = 1
+kind = "editorial"
+note = "Only Layer I Dependencies changed: its closing sentence (separate outputs, none assumes the final theorem) became a paragraph; the Needs list is unchanged."
+
+[[section]]
+key = "ClassicalSerreModularity.Layer"
+from_fp = "6a1c88c652df"
+to_fp = "6dd0bb8a6cbf"
+fp_rule = 1
+kind = "editorial"
+note = "The closing sentence of the layer Needs line became its own paragraph; the list of suppliers is unchanged."
+
+[[section]]
+key = "ClassicalSerreModularity.Potentially"
+from_fp = "3df3bb8576e5"
+to_fp = "f908d85052e0"
+fp_rule = 1
+kind = "editorial"
+note = "Only Layer I Dependencies changed: its closing sentence (separate outputs, none assumes the final theorem) became a paragraph; the Needs list is unchanged."
+
+[[section]]
+key = "DegreeTheory.0"
+from_fp = "ea3f313acbef"
+to_fp = "3e3a8c2f9c56"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.0.1"
+from_fp = "241b6aeb3554"
+to_fp = "8d3ac7f4523f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies line changed, to the union of the sections' own Needs; this unit's text and Needs are unchanged."
+
+[[section]]
+key = "DegreeTheory.0.2"
+from_fp = "f72c4b7cb8f7"
+to_fp = "ab7f1fb108a3"
+fp_rule = 1
+kind = "strengthened"
+note = "The jump is redefined through the halting set relative to any partial function of the degree, with a new independence claim; a supplier lemma is replaced."
+
+[[section]]
+key = "DegreeTheory.0.3"
+from_fp = "38a82897ff70"
+to_fp = "ec0cb6abae90"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies line changed, to the union of the sections' own Needs; this unit's text and Needs are unchanged."
+
+[[section]]
+key = "DegreeTheory.0.4"
+from_fp = "b92a57d144c8"
+to_fp = "981507dba18b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies line changed, to the union of the sections' own Needs; this unit's text and Needs are unchanged."
+
+[[section]]
+key = "DegreeTheory.1.1"
+from_fp = "cbd630caf6c1"
+to_fp = "9ef78d031b7d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.1.2"
+from_fp = "33984525a076"
+to_fp = "9bca6d15b2e7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.1.3"
+from_fp = "8a540cd83511"
+to_fp = "ff965aec96cd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.1.4"
+from_fp = "50b300ad3818"
+to_fp = "1ae0130df30c"
+fp_rule = 1
+kind = "editorial"
+note = "Adds a proof remark (a set computable from B and C comes from one e) besides the Layer 1 Dependencies rewrite; theorem and corollaries unchanged."
+
+[[section]]
+key = "DegreeTheory.1.5"
+from_fp = "18cbc8562610"
+to_fp = "94c2e401c1a7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.2.1"
+from_fp = "aa01e43cd62f"
+to_fp = "623ec9b8869c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.2.2"
+from_fp = "f544cd6f3253"
+to_fp = "0b85dc72c6a7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.2.3"
+from_fp = "54e5047059ef"
+to_fp = "940d2c84b0cd"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.20"
+from_fp = "9e764e3a0fde"
+to_fp = "3a0f89520011"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.21"
+from_fp = "f26f89d2b649"
+to_fp = "20b6995a6a2c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.3.1"
+from_fp = "d1de0834c769"
+to_fp = "8453ea9c858d"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds the definition liminfOutcome (the entry of the guess at the least stage through a liminf outcome) and builds the true path from it; new Lean def."
+
+[[section]]
+key = "DegreeTheory.3.2"
+from_fp = "5d47b2d4fbd2"
+to_fp = "6d53d24204fc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 3 Dependencies line changed, adding that 3.5 uses CT 3.1; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.3.3"
+from_fp = "9529144c5685"
+to_fp = "6b1e8cfb9d08"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 3 Dependencies line changed, adding that 3.5 uses CT 3.1; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.3.4"
+from_fp = "af3dae0de508"
+to_fp = "220893fe95a5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 3 Dependencies line changed, adding that 3.5 uses CT 3.1; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.3.5"
+from_fp = "78b62f1c8f86"
+to_fp = "1b6f2672d329"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains ComputabilityTheory 3.1 and the layer line records it; the statements are unchanged."
+
+[[section]]
+key = "DegreeTheory.3.6"
+from_fp = "03af0feb32bb"
+to_fp = "985b2e3e585b"
+fp_rule = 1
+kind = "editorial"
+note = "The motivating remark on the uses of the CT 0.2 stage computations is corrected; the normalized approximation and its properties are unchanged."
+
+[[section]]
+key = "DegreeTheory.4.1"
+from_fp = "cda7a978f512"
+to_fp = "b4434f575273"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.4.2"
+from_fp = "eab229361d54"
+to_fp = "19ec899cd9e0"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.4.3"
+from_fp = "7e136d26977b"
+to_fp = "ebaad4361951"
+fp_rule = 1
+kind = "strengthened"
+note = "A Check's claim changed quantifier order (a degree below every noncomputable c.e. degree, now one below each) and a remark was cut; density unchanged."
+
+[[section]]
+key = "DegreeTheory.4.4"
+from_fp = "31d94e11925c"
+to_fp = "b9be51427c4c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.A"
+from_fp = "cf7702a0df92"
+to_fp = "5c58aedda3e1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.B"
+from_fp = "0d8c29178dae"
+to_fp = "8411cf52358d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.C"
+from_fp = "580647306b4d"
+to_fp = "a2534dc8c506"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.D"
+from_fp = "b0ccd6729adb"
+to_fp = "b236e9a1f816"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.Layer0"
+from_fp = "9a41283b3913"
+to_fp = "1fae260449dd"
+fp_rule = 1
+kind = "editorial"
+note = "Dependencies line rewritten from CT Layers 1-4 and 8.3 to the union of the sections' Needs (0.2, 1.1, 2.2, 3.1, 8.3); no section's Needs lost a CT section."
+
+[[section]]
+key = "DegreeTheory.Layer1"
+from_fp = "13abb1c2736c"
+to_fp = "3f26411572c8"
+fp_rule = 1
+kind = "editorial"
+note = "Dependencies line changed from CT Layers 3-5 to the union of the sections' unchanged Needs (1.1, 2.2, 3.1, 3.2, 4.3, 5.3)."
+
+[[section]]
+key = "DegreeTheory.Layer2"
+from_fp = "32195c28d046"
+to_fp = "468f87879a6d"
+fp_rule = 1
+kind = "editorial"
+note = "Dependencies line changed from CT Layers 0, 3, 4 and 9 to the union of the sections' unchanged Needs (0.2, 3.1, 4.3, 9.4)."
+
+[[section]]
+key = "DegreeTheory.Layer3"
+from_fp = "faa37f02fdfc"
+to_fp = "a13ff5870203"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies line now records that 3.5 uses CT 3.1, which 3.5's Needs gained; nothing is removed."
+
+[[section]]
+key = "DegreeTheory.Layer4"
+from_fp = "e7bbf5a5684a"
+to_fp = "76178e827a15"
+fp_rule = 1
+kind = "editorial"
+note = "Dependencies line changed from CT Layers 0-4 and 9 to the union of the sections' unchanged Needs (0.2, 1.2, 3.2, 4.3, 9.1, 9.4)."
+
+[[section]]
+key = "DegreeTheory.Miller32pp.6869"
+from_fp = "f15be676d1c2"
+to_fp = "8a24762dea34"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 3 Dependencies line changed, adding that 3.5 uses CT 3.1; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.MillerThm32.1pp.6873"
+from_fp = "720e2b7cc423"
+to_fp = "e568f3e72dc7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.ShoreDef.9.2.1p.118"
+from_fp = "9da58c6cc5ca"
+to_fp = "0d3fb44709aa"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.ShoreThm5.2.15p.40"
+from_fp = "22ce4090a153"
+to_fp = "561ddf2c9a82"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.ShoreThm9.3.1p.124"
+from_fp = "b8ce7cb4a834"
+to_fp = "53f804a61bf8"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.a"
+from_fp = "bd1ea019a530"
+to_fp = "bb704fdacf77"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DegreeTheory.pp.1319"
+from_fp = "ea90e409ae10"
+to_fp = "5465cb7ddb92"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 4 Dependencies line changed, to the union of the sections' unchanged Needs; this unit's text is unchanged."
+
+[[section]]
+key = "DistinctDistances.1.1"
+from_fp = "feb3d4e2410e"
+to_fp = "3e64ac76d9db"
+fp_rule = 1
+kind = "editorial"
+note = "Labels naming undeclared lemmas (eq_empty_iff, mono, image_isometry) are dropped and monotonicity spelled out; the statements are unchanged."
+
+[[section]]
+key = "DistinctDistances.2.2"
+from_fp = "0236da4adedb"
+to_fp = "24929e937e1e"
+fp_rule = 1
+kind = "editorial"
+note = "The undeclared label esLine_injective is dropped before the same injectivity statement."
+
+[[section]]
+key = "DistinctDistances.2.3"
+from_fp = "dae94e792a22"
+to_fp = "2e6ab4e3a773"
+fp_rule = 1
+kind = "editorial"
+note = "The undeclared label esLine_skew is dropped before the same statement."
+
+[[section]]
+key = "DistinctDistances.3.1"
+from_fp = "d5e5334cc54b"
+to_fp = "c5aa95e53dc8"
+fp_rule = 1
+kind = "editorial"
+note = "The undeclared label richPoints_anti is replaced by 'also' before the same inclusion."
+
+[[section]]
+key = "DistinctDistances.4.2"
+from_fp = "745b2fb31e9a"
+to_fp = "6a9015004ce0"
+fp_rule = 1
+kind = "editorial"
+note = "The route cites the isometry invariance of 1.1 in words instead of an undeclared lemma name; statements and Suggested.lean unchanged."
+
+[[section]]
+key = "FatouComponentsOfRationalMaps.0.1"
+from_fp = "59c39cbd18ae"
+to_fp = "3b8086c70569"
+fp_rule = 1
+kind = "strengthened"
+note = "A new claim joins the dictionary: a rational map of degree d has 2d-2 critical points with multiplicity, via a Tau Ceti theorem added to Needs."
+
+[[section]]
+key = "FatouComponentsOfRationalMaps.5.1"
+from_fp = "f39e8d791b89"
+to_fp = "91e2369e9fc4"
+fp_rule = 1
+kind = "editorial"
+note = "Only the argument inside a Check (rotation number determined modulo integers) is rewritten; its claim and the statements are unchanged."
+
+[[section]]
+key = "Forcing.0.1"
+from_fp = "b79f1fdcf6e2"
+to_fp = "a046c0a8635c"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.0.2"
+from_fp = "e9ee88710895"
+to_fp = "58b024245e53"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.0.3"
+from_fp = "b887a6c0faa1"
+to_fp = "9f3a3a4fa7c1"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.0.4"
+from_fp = "0a7ec16a7ccb"
+to_fp = "fbb20ce9f5c9"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.0.5"
+from_fp = "167982859fb7"
+to_fp = "4b13c868bfc9"
+fp_rule = 1
+kind = "editorial"
+note = "Item 5 of the list of Layer 0 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.0.6"
+from_fp = "85aa990db2c7"
+to_fp = "f2d47b60e5de"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 6 of the list of Layer 0 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.1.1"
+from_fp = "9dbc9f4d3400"
+to_fp = "e9ceb26d8816"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.1.2"
+from_fp = "5dab7d52d28f"
+to_fp = "450eaf153ef9"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.1.3"
+from_fp = "6f0c77c8fbb2"
+to_fp = "a792a7dadc5f"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.1.4"
+from_fp = "7c29bb17b40a"
+to_fp = "231e288b0090"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 1 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.1.5"
+from_fp = "0b1ea580b2d3"
+to_fp = "61897f57d358"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 5 of the list of Layer 1 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.2.1"
+from_fp = "685cae32e574"
+to_fp = "f60099cce36d"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.2.2"
+from_fp = "5fc91b64600d"
+to_fp = "031877166dc7"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.2.3"
+from_fp = "04ed861e5235"
+to_fp = "869f4e90d684"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.2.4"
+from_fp = "43cb9b7828ea"
+to_fp = "9298fcde561f"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 2 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.2.5"
+from_fp = "9f02df3ba8d2"
+to_fp = "fc62cd142a10"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 5 of the list of Layer 2 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.3.1"
+from_fp = "4b46ed595e94"
+to_fp = "2348e9b17f50"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.3.2"
+from_fp = "cdfd09be4d54"
+to_fp = "7f205b04773e"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.3.3"
+from_fp = "609d4eefefcf"
+to_fp = "5d33dc4a09ef"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.3.4"
+from_fp = "7508a43f8582"
+to_fp = "15ec15c0652e"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.3.5"
+from_fp = "11ea8c1970de"
+to_fp = "6184c2738197"
+fp_rule = 1
+kind = "editorial"
+note = "Item 5 of the list of Layer 3 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.3.6"
+from_fp = "3f7566b9eeb6"
+to_fp = "3e7fccdd08c1"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 6 of the list of Layer 3 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.4.1"
+from_fp = "a22183a5d27d"
+to_fp = "0ca77b89c00a"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.4.2"
+from_fp = "8963ef4bab3d"
+to_fp = "5e6c635b7745"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.4.3"
+from_fp = "d3e727ecccc0"
+to_fp = "fd156a3306d9"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.4.4"
+from_fp = "8453106b46dc"
+to_fp = "f14edb9068e0"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.4.5"
+from_fp = "41e72ca067c6"
+to_fp = "d660056f9fab"
+fp_rule = 1
+kind = "editorial"
+note = "Item 5 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.4.6"
+from_fp = "acc2bfdd02f1"
+to_fp = "c73915febc3d"
+fp_rule = 1
+kind = "editorial"
+note = "Item 6 of the list of Layer 4 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.4.7"
+from_fp = "5388cfd2e42a"
+to_fp = "714b32cb9cc7"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 7 of the list of Layer 4 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.5.1"
+from_fp = "337c469bafd8"
+to_fp = "faf7038aa644"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.5.2"
+from_fp = "a515cc592876"
+to_fp = "ba66956e6406"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.5.3"
+from_fp = "29baa6b6bb7a"
+to_fp = "1c1d1fae7d33"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.5.4"
+from_fp = "38fc74f59ac5"
+to_fp = "41a0368ec164"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.5.5"
+from_fp = "66843930abe9"
+to_fp = "477e5c8b7959"
+fp_rule = 1
+kind = "editorial"
+note = "Item 5 of the list of Layer 5 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.5.6"
+from_fp = "dd8b00ada7cd"
+to_fp = "7deaec886967"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 6 of the list of Layer 5 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.6.1"
+from_fp = "d0778fa9d479"
+to_fp = "f1b9e0499fb7"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.6.2"
+from_fp = "f6835d6af4e2"
+to_fp = "22aaee52bb8a"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.6.3"
+from_fp = "09dc3e8770fc"
+to_fp = "038934617b2e"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.6.4"
+from_fp = "91c28372a86f"
+to_fp = "8ac762df6ee0"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.6.5"
+from_fp = "4e8bc4cabd08"
+to_fp = "53d3a32380e9"
+fp_rule = 1
+kind = "editorial"
+note = "Item 5 of the list of Layer 6 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.6.6"
+from_fp = "43e655745fa8"
+to_fp = "4a2c89eae90b"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 6 of the list of Layer 6 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.7.1"
+from_fp = "2dd4aed7123b"
+to_fp = "8ba3779a201b"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.7.2"
+from_fp = "cb0955f2413e"
+to_fp = "cbf5714e0f46"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.7.3"
+from_fp = "efe49c0f7f70"
+to_fp = "aebf90096cca"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.7.4"
+from_fp = "06beb5e8584b"
+to_fp = "faae4513979b"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.7.5"
+from_fp = "3fdaeff38f20"
+to_fp = "66ea38174258"
+fp_rule = 1
+kind = "editorial"
+note = "Item 5 of the list of Layer 7 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.7.6"
+from_fp = "7dfd0b2dca45"
+to_fp = "0e753605e856"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 6 of the list of Layer 7 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.9.1"
+from_fp = "994632efcbe4"
+to_fp = "f10b99d936f4"
+fp_rule = 1
+kind = "editorial"
+note = "Item 1 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.9.2"
+from_fp = "da0835c41b14"
+to_fp = "6dddd4a15a44"
+fp_rule = 1
+kind = "editorial"
+note = "Item 2 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.9.3"
+from_fp = "527b2b1e932b"
+to_fp = "bb5956ee6be2"
+fp_rule = 1
+kind = "editorial"
+note = "Item 3 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.9.4"
+from_fp = "c4e5c8b33680"
+to_fp = "78f8c24be818"
+fp_rule = 1
+kind = "editorial"
+note = "Item 4 of the list of Layer 9 is now a section under a new titled heading; the item's own text is unchanged."
+
+[[section]]
+key = "Forcing.9.5"
+from_fp = "3b7bdcb3d8ce"
+to_fp = "91cfc829e76f"
+fp_rule = 1
+kind = "strengthened"
+note = "Item 5 of the list of Layer 9 is now a titled section that also holds the layer's closing Checks paragraph, which the item did not own; the item's text is unchanged."
+
+[[section]]
+key = "Forcing.Layer0"
+from_fp = "5e629a73c7aa"
+to_fp = "7f54b3823134"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 0.1 to 0.6 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer1"
+from_fp = "c987e1ec3c33"
+to_fp = "44e7e36b3a41"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 1.1 to 1.5 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer2"
+from_fp = "3d8b245f8835"
+to_fp = "a6c71f4d136c"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 2.1 to 2.5 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer3"
+from_fp = "39d19975448b"
+to_fp = "94b5983140ca"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 3.1 to 3.6 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer4"
+from_fp = "201abaa06b2d"
+to_fp = "681dee75eeca"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 4.1 to 4.7 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer5"
+from_fp = "1e653353638a"
+to_fp = "d0c301dcdd77"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 5.1 to 5.6 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer6"
+from_fp = "9bfdf61b8b43"
+to_fp = "55c7919d8678"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 6.1 to 6.6 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer7"
+from_fp = "e0fa44a2cf22"
+to_fp = "bc9dbe43b5b7"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 7.1 to 7.6 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer8"
+from_fp = "260f57fb6b74"
+to_fp = "fe3397ef620e"
+fp_rule = 1
+kind = "editorial"
+note = "The items under the Cohen, collapse and random subheadings now lie in ten new units 8.1 to 8.10; no sentence of the layer was changed."
+
+[[section]]
+key = "Forcing.Layer9"
+from_fp = "6fac87b4949d"
+to_fp = "d69515c4a684"
+fp_rule = 1
+kind = "editorial"
+note = "The numbered items and the closing Checks, until now the layer's own text, now lie in the sections 9.1 to 9.5 under new headings; no sentence of the layer was changed."
+
+[[section]]
+key = "LinesOnSurfacesInThreeSpace.2.2"
+from_fp = "5b9180ecfb5f"
+to_fp = "205f5617f9c8"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains 1.1; nothing is removed and the statements are unchanged."
+
+[[section]]
+key = "LinesOnSurfacesInThreeSpace.3.1"
+from_fp = "2fac53e55e46"
+to_fp = "eed9f1ae46f1"
+fp_rule = 1
+kind = "editorial"
+note = "In a Check the locator 'section 1' becomes 'Layer 1'; the claim is unchanged."
+
+[[section]]
+key = "LinesOnSurfacesInThreeSpace.4.3"
+from_fp = "bc681c5cd3c4"
+to_fp = "d40b54c78e44"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains 1.1 and 3.1; nothing is removed and the statements are unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.1.1"
+from_fp = "3b0e57a81a68"
+to_fp = "b48e5562b6c6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits (summary aligned with the units, a predicate renamed, a convention used in no unit's statement tightened) and a supplier added to the Layer 1 Dependencies; unit text unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.1.2"
+from_fp = "0e2389506b88"
+to_fp = "d9f1fee3b5e2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits (summary aligned with the units, a predicate renamed, a convention used in no unit's statement tightened) and a supplier added to the Layer 1 Dependencies; unit text unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.1.3"
+from_fp = "0119e56175b0"
+to_fp = "9a4bfec04938"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits (summary aligned with the units, a predicate renamed, a convention used in no unit's statement tightened) and a supplier added to the Layer 1 Dependencies; unit text unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.1.4"
+from_fp = "c5fc8d8d34bf"
+to_fp = "ef6faba9c12a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits (summary aligned with the units, a predicate renamed, a convention used in no unit's statement tightened) and a supplier added to the Layer 1 Dependencies; unit text unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.1.5"
+from_fp = "117aad45c1d9"
+to_fp = "09aac2fc9e37"
+fp_rule = 1
+kind = "editorial"
+note = "Cites AdditivePolynomials 1.1 for the background form of additive polynomials and adds it to Needs; the Prove items are unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.2.1"
+from_fp = "9760d9e0c00f"
+to_fp = "455c1fa85c88"
+fp_rule = 1
+kind = "editorial"
+note = "Subring.IsFactoriallyClosed is renamed IsFactoriallyClosed, the name Suggested.lean declares for the same predicate; statements unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.2.2"
+from_fp = "ba9b694f2c84"
+to_fp = "d0938cd0cffe"
+fp_rule = 1
+kind = "editorial"
+note = "A Mathlib lemma in Needs is cited as Nat.Prime.emultiplicity_choose instead of Nat.Prime.multiplicity_choose; the statements are unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.2.3"
+from_fp = "12e2852bdbd2"
+to_fp = "fa5580d55898"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.3.1"
+from_fp = "9b8588f06379"
+to_fp = "9c313d25bee9"
+fp_rule = 1
+kind = "editorial"
+note = "Names the Lean target invariants_eq_algebraicClosure_of_trdeg_one for the existing claim; Needs gains Subalgebra.algebraicClosure."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.3.2"
+from_fp = "d7b525cd18eb"
+to_fp = "af72374f0d00"
+fp_rule = 1
+kind = "strengthened"
+note = "Checks changed: 'nontrivial' is added to the exponential map of one Check, and the k[x,1/x] Check now claims non-isomorphism to a subalgebra."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.4.1"
+from_fp = "a7fcd1231106"
+to_fp = "31e686d113c4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.4.2"
+from_fp = "32e96b208847"
+to_fp = "a48366e2f3b3"
+fp_rule = 1
+kind = "strengthened"
+note = "Filtered form's hypotheses changed: the filtration must be separated and each A_n spanned by monomials in the generators (was: top parts generate gr A)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.4.3"
+from_fp = "63b46c61a7eb"
+to_fp = "2c0ee9784ae6"
+fp_rule = 1
+kind = "editorial"
+note = "Route corrected (a_i = 0 unless i tau is an integer; the formula for phi-bar(a)); the rigidity statements are unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.4.4"
+from_fp = "c9e6a019bc59"
+to_fp = "7d3c67b005e7"
+fp_rule = 1
+kind = "editorial"
+note = "The undeclared label makarLimanov_tensorProduct_of_trdeg_one is replaced by a bold title; the statement is unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.4.5"
+from_fp = "a50e2282bba4"
+to_fp = "4aa1c1bd9e0e"
+fp_rule = 1
+kind = "strengthened"
+note = "A Check now claims the n=1 exchange is an automorphism (so ML(R) in k) and for n=2 that no automorphism maps x to y; Lean name added."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.4.6"
+from_fp = "628a35629564"
+to_fp = "c604c5cdf752"
+fp_rule = 1
+kind = "editorial"
+note = "Names Lean targets makarLimanov_korasRussell and isEmpty_algEquiv_korasRussell_mvPolynomial, matching the existing statements."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.5.1"
+from_fp = "bdd8569b18ee"
+to_fp = "8155fe545594"
+fp_rule = 1
+kind = "editorial"
+note = "Undeclared lemma labels are replaced by bold titles (Residue criterion; Factorial domains ...); the statements are unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.5.2"
+from_fp = "c88ad1e07490"
+to_fp = "2dc28167e943"
+fp_rule = 1
+kind = "editorial"
+note = "The undeclared label bijective_aeval_of_baseChange is replaced by a bold title; the statement is unchanged."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.5.3"
+from_fp = "ea8a41506d3c"
+to_fp = "a75ff1be8ebe"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.5.4"
+from_fp = "98ff4b2349a8"
+to_fp = "3c4c8a4e0651"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.5.5"
+from_fp = "dadcec2c18ae"
+to_fp = "30f066f2cf36"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.Layer1"
+from_fp = "8bb0afe79028"
+to_fp = "2dbbddc4ef64"
+fp_rule = 1
+kind = "editorial"
+note = "Layer Dependencies now say 1.5 uses AdditivePolynomials 1.1 (an addition); opening edits align summary and names and tighten a convention used in no unit's statement."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.Layer2"
+from_fp = "1531137f814b"
+to_fp = "bf80dd3559de"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.Layer3"
+from_fp = "58c91c168903"
+to_fp = "8510af2dda19"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.Layer4"
+from_fp = "5f4a27dbd137"
+to_fp = "6a78ea57bb63"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "LocallyNilpotentDerivationsAndExponentialMaps.Layer5"
+from_fp = "13359f2eb665"
+to_fp = "e53fe41a918d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: summary aligned with 4.5 and 5.3, predicate renamed IsFactoriallyClosed, 'geometrically factorial' now also asks A factorial (the term is in no unit's statement)."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.1.1"
+from_fp = "5a8e140cea9b"
+to_fp = "9542d5f084fd"
+fp_rule = 1
+kind = "editorial"
+note = "The last item unfolds 'measurable in the sense of 1.2' into that definition (aleph0 < c and such an ultrafilter on c.ord.ToType)."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.1.4"
+from_fp = "94606d8a1e08"
+to_fp = "b5d11e5e6da9"
+fp_rule = 1
+kind = "editorial"
+note = "The attribution 'attributed there to Silver' is removed from a citation; the statements are unchanged."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.2.1"
+from_fp = "e04f528237ee"
+to_fp = "224d8710bf71"
+fp_rule = 1
+kind = "strengthened"
+note = "Set-likeness weakened: every member of [g] is the class of such an f (was: the members are the classes of those f)."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.2.2"
+from_fp = "1ccad9c8a3d0"
+to_fp = "4d565d19a0f1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the justification inside a Check is rewritten; the Check's claim and the statements are unchanged."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.4.1"
+from_fp = "d5543b9ed038"
+to_fp = "b78137d13f0d"
+fp_rule = 1
+kind = "strengthened"
+note = "Hypotheses added: kappa_alpha inaccessible in M_alpha needs 1 < theta, and the inclusion of M_beta in M_alpha needs every ordinal to lie in M."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.4.2"
+from_fp = "5b33b867bd44"
+to_fp = "23ed7f41195c"
+fp_rule = 1
+kind = "strengthened"
+note = "A new statement is added: the representation of M_beta for non-normal U through the ordinals d_alpha, with its route."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.4.3"
+from_fp = "861829185ea3"
+to_fp = "2b4c5feb6d5f"
+fp_rule = 1
+kind = "editorial"
+note = "The measurable cardinal of Gaifman's item is now named c, the letter the item already used; the statement is unchanged."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.5.1"
+from_fp = "091a4b4bc812"
+to_fp = "bc660b9de430"
+fp_rule = 1
+kind = "editorial"
+note = "The phrase 'with the proof of Galvin and Prikry' is removed from the citation; the statement is unchanged."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.5.2"
+from_fp = "451c8e3e8124"
+to_fp = "ef19be67b64c"
+fp_rule = 1
+kind = "editorial"
+note = "The route for the last item is expanded into a direct argument; the statements and Needs are unchanged."
+
+[[section]]
+key = "MeasurableCardinalsAndUltrapowers.6.3"
+from_fp = "a027e1eadccc"
+to_fp = "0fe27bd7b3aa"
+fp_rule = 1
+kind = "strengthened"
+note = "Hypothesis 'proper' (NeBot) added to the filter-extension condition, the strong compactness characterization and a Check."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.1"
+from_fp = "a963a8fcd884"
+to_fp = "4f1e4ffa0c36"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.2"
+from_fp = "4e0078ff4fc5"
+to_fp = "092a61863db1"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.3"
+from_fp = "a54199d0684a"
+to_fp = "294fe5875379"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.4"
+from_fp = "cf599017bd53"
+to_fp = "34a136645814"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.5"
+from_fp = "b543de04318a"
+to_fp = "91a8178eb304"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.6"
+from_fp = "0334dbf7d03f"
+to_fp = "ff0354026798"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.1"
+from_fp = "c220ff8be847"
+to_fp = "243ea6f2d285"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.10"
+from_fp = "c0f3328e18b9"
+to_fp = "9090899067cc"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.11"
+from_fp = "cdd3ad292aa8"
+to_fp = "f85700908bc7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.12"
+from_fp = "5466cf8254dd"
+to_fp = "d78c054567d2"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.13"
+from_fp = "16e293c9be45"
+to_fp = "704fa5a151f7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.14"
+from_fp = "1aced4068fa9"
+to_fp = "8a1a5c1e14ed"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.15"
+from_fp = "9de7036baa5d"
+to_fp = "60562666bbc1"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.16"
+from_fp = "7e4978dfc49f"
+to_fp = "115278699c84"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains 2.13 and the layer line lists it with AGR 3.11-3.14; nothing removed; statements unchanged; opening edits editorial."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.2.9"
+from_fp = "6cda208cf5c5"
+to_fp = "c5c3efa323fb"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies only gained suppliers for 2.16; in the opening an overview is reworded and a build note dropped; this unit's text is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.3.36"
+from_fp = "aeb5b999fdb3"
+to_fp = "22002ed47de6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.3.37"
+from_fp = "c5d9c2704090"
+to_fp = "c0305a89b1af"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.3.38"
+from_fp = "9c483e7dfe7f"
+to_fp = "a4b4f645c4e4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.3.39"
+from_fp = "5a1bf3618f28"
+to_fp = "bdecbaae6f4e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.4.20"
+from_fp = "495cb46e586a"
+to_fp = "ae434f342fd8"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.4.3"
+from_fp = "c17c3ea44ec2"
+to_fp = "ab1b197130f0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.4.6a"
+from_fp = "5041c4b8775b"
+to_fp = "4f46a7c5ccf5"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.5.1"
+from_fp = "d921646ce712"
+to_fp = "d053f42787ec"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.5.10"
+from_fp = "42934009aa2a"
+to_fp = "76d0a3075fb9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.5.1a"
+from_fp = "9931376a24eb"
+to_fp = "2f7332f9922d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.5.3"
+from_fp = "3915940ad0ce"
+to_fp = "0128984b49e3"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.5.8"
+from_fp = "262cc0b06b53"
+to_fp = "8d77cac0e20c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.5.9"
+from_fp = "80ee5c777038"
+to_fp = "33cb82205ffd"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.14"
+from_fp = "8096deb7274f"
+to_fp = "44c50d988c12"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.15"
+from_fp = "533e6174f832"
+to_fp = "234edcab4a07"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.16"
+from_fp = "cafc17501cc8"
+to_fp = "c0cca268703f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.3"
+from_fp = "2d09d470a4ef"
+to_fp = "ef508444b04c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.4"
+from_fp = "99d9a05206ec"
+to_fp = "f39ceabe0da3"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.5"
+from_fp = "a5a686c88fb7"
+to_fp = "99393faffe73"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.6.6"
+from_fp = "cabdebabfb95"
+to_fp = "331f236fa01c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.ACC"
+from_fp = "7c9c156f4ffe"
+to_fp = "0ca1351ae2a7"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.BCGP"
+from_fp = "3d0dcb76014b"
+to_fp = "40c908666576"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.BCGP25"
+from_fp = "7a249574f89a"
+to_fp = "7d7c4fb9c54f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.BLGG12"
+from_fp = "e1d327d858e9"
+to_fp = "890923445fdd"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.BLGG13"
+from_fp = "6af77e25049b"
+to_fp = "395f9f40dcff"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.DDP"
+from_fp = "554bd1d5a3c3"
+to_fp = "69f48917464e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.DKV16"
+from_fp = "bee5df2997ea"
+to_fp = "b3c05d0dc40f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.EPW"
+from_fp = "b6bdf7a6d40a"
+to_fp = "cc9e37cbf187"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Layer1"
+from_fp = "ebfbde352140"
+to_fp = "0a27697f28bb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Layer2"
+from_fp = "1ebf766c3864"
+to_fp = "65fac29549d3"
+fp_rule = 1
+kind = "editorial"
+note = "Layer Dependencies: 2.16 now also uses 2.13 and AutomorphicGaloisRepresentations 3.11-3.14 (additions only); opening edits editorial."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Layer3"
+from_fp = "4dc85eda3563"
+to_fp = "57d45d1969c9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Layer4"
+from_fp = "5d785628278f"
+to_fp = "110588582f0e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Layer5"
+from_fp = "6d4065b637fc"
+to_fp = "c7e4d3fe804c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Layer6"
+from_fp = "2ad0838236b5"
+to_fp = "b452ca083a34"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.NT"
+from_fp = "283eadf38c01"
+to_fp = "f43085e796e1"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Proposition2.3.2"
+from_fp = "179caf8a7eaf"
+to_fp = "eee087a131d6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Proposition2.3.5"
+from_fp = "988c2e2889d9"
+to_fp = "2779468a4101"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.SW"
+from_fp = "3aa4ae850125"
+to_fp = "e2a0fc0ea6ba"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.SW01"
+from_fp = "c04baa77ead5"
+to_fp = "bfb190053479"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.SW99"
+from_fp = "22f7f1d506f8"
+to_fp = "4530878e31dd"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.Shimura78"
+from_fp = "7201213d1eb4"
+to_fp = "28de0f3c75eb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: overview of ClassicalSerreModularity I.1 reworded, build note '5.1a before 5.3' dropped (5.3's Needs never listed 5.1a)."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.1.1"
+from_fp = "10565e2e6bed"
+to_fp = "0640d1223907"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.1.2"
+from_fp = "15b0772f9554"
+to_fp = "44f0b2d8b608"
+fp_rule = 1
+kind = "strengthened"
+note = "Tau Ceti supplier exists_continuousOn_closedBall_bijOn_ball_... replaced by exists_homeomorph_closedBall_closure_... (stronger); statements unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.1.3"
+from_fp = "cd47fe800e7d"
+to_fp = "5962aa6efcb2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.1"
+from_fp = "3e97273d1313"
+to_fp = "f9c6d8128fc3"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.10"
+from_fp = "bfe2478b8ffa"
+to_fp = "ad25f65dfd28"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.2"
+from_fp = "e07bf0d1af27"
+to_fp = "93781b67a1a9"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.3"
+from_fp = "bd501e757c1f"
+to_fp = "caadbd503805"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.4"
+from_fp = "64227b9fd6a2"
+to_fp = "ce5e5a715888"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.5"
+from_fp = "c19821a32286"
+to_fp = "aa0f0582672e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.2.6"
+from_fp = "d4a6c54c8031"
+to_fp = "9cd5090f14fa"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.3.1"
+from_fp = "19e9c1691f87"
+to_fp = "07c7219ae6d3"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.3.2"
+from_fp = "1c6ceb07994e"
+to_fp = "cc255dcdea15"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.3.3"
+from_fp = "638981da914b"
+to_fp = "acc822f8ce65"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.3.4"
+from_fp = "95a66d5795b1"
+to_fp = "c18cc3653316"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.4.1"
+from_fp = "9dd9920b270d"
+to_fp = "6fb7a62d6958"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.4.2"
+from_fp = "a63b4052614e"
+to_fp = "f828ceb46349"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.4.3"
+from_fp = "20fb5dd1c458"
+to_fp = "9dcf767fe700"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.5.1"
+from_fp = "6176e030cc4e"
+to_fp = "b865af1ba11d"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.5.2"
+from_fp = "d5fe6678b0d8"
+to_fp = "16d04e5817fc"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.6.1"
+from_fp = "18a74e33587a"
+to_fp = "bef9115e5fc6"
+fp_rule = 1
+kind = "editorial"
+note = "Overline notation replaced by conj(...) in formulas, and the Summary aligned with 3.3 and 7.2; the statements are unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.6.2"
+from_fp = "2644b41a5077"
+to_fp = "658be2972658"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.6.3"
+from_fp = "74422ac4e616"
+to_fp = "df5ffad33835"
+fp_rule = 1
+kind = "strengthened"
+note = "A Check (the Dehn twist example) gains the hypothesis s_j = r_j."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.7.1"
+from_fp = "ce82cbd2e899"
+to_fp = "27783c758a1b"
+fp_rule = 1
+kind = "strengthened"
+note = "Tau Ceti supplier for Caratheodory replaced by exists_homeomorph_closedBall_closure_... (stronger); overline becomes conj; statements unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.7.2"
+from_fp = "191aadc8df20"
+to_fp = "9deed3c9daa0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.7.4"
+from_fp = "c74a1c17ac40"
+to_fp = "5abdf02d2b03"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.AhlforsChapterVSectionCMcMullen5.9"
+from_fp = "63be0cea1da1"
+to_fp = "a08dd1bb0ac7"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer1"
+from_fp = "bb6c1782ba51"
+to_fp = "c265b475ea1c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer2"
+from_fp = "21add25e9009"
+to_fp = "f20b7d0cd60f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer3"
+from_fp = "9ca604226ffd"
+to_fp = "1f0049234039"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer4"
+from_fp = "c90ca86249d1"
+to_fp = "70bf16b66258"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer5"
+from_fp = "9b85fce99d44"
+to_fp = "12749e31fb0c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer6"
+from_fp = "b3627ebd521c"
+to_fp = "7494385ac7f9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PlanarQuasiconformalMaps.Layer7"
+from_fp = "748bef3a4a30"
+to_fp = "cebc074c3fec"
+fp_rule = 1
+kind = "editorial"
+note = "Opening only: the Summary gains the hypotheses already in 3.3 (complement has two points) and 7.2 (fixes infinity); this unit's text is unchanged."
+
+[[section]]
+key = "PolynomialPartitioningAndIncidences.2.4"
+from_fp = "3c8f740a2efa"
+to_fp = "0ded6e8c753e"
+fp_rule = 1
+kind = "strengthened"
+note = "The statement that a line lies in Z(f) or meets it in at most deg f points is no longer a target (now cited from Tau Ceti)."
+
+[[section]]
+key = "QuasiconformalDeformationsOfRationalMaps.0.1"
+from_fp = "f8774aea3d11"
+to_fp = "ff8f4546715e"
+fp_rule = 1
+kind = "strengthened"
+note = "This supplier-contract entry no longer takes the 2d-2 critical-point count from FatouComponents 0.1 (now taken from Tau Ceti)."
+
+[[section]]
+key = "QuasiconformalDeformationsOfRationalMaps.4.1"
+from_fp = "3316e00c7324"
+to_fp = "77055fbd17e7"
+fp_rule = 1
+kind = "strengthened"
+note = "The source of the 2d-2 critical-point count in the route moved from FatouComponents 0.1 to a Tau Ceti theorem added to Needs."
+
+[[section]]
+key = "QuasiregularMaps.1.1"
+from_fp = "ed3bda263060"
+to_fp = "ea0c53def262"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 1 Dependencies changed only the source of J(A), which 1.1 does not use; its text and Needs are unchanged."
+
+[[section]]
+key = "QuasiregularMaps.1.2"
+from_fp = "6b3a126053a1"
+to_fp = "e7eb6686d8de"
+fp_rule = 1
+kind = "strengthened"
+note = "J(A) and its Needs move from SobolevMapsBetweenManifolds 6.1 to Tau Ceti Orientation.orientedJacobian lemmas (supplier replaced)."
+
+[[section]]
+key = "QuasiregularMaps.1.3"
+from_fp = "8089e0e28031"
+to_fp = "dd95d13bb96b"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.abs_orientedJacobian; J(A) now Tau Ceti's."
+
+[[section]]
+key = "QuasiregularMaps.1.4"
+from_fp = "5d3698871faa"
+to_fp = "b62b4a2ee7cf"
+fp_rule = 1
+kind = "strengthened"
+note = "q_S is defined through J(A), whose supplier the layer Dependencies changed from SobolevMaps 6.1 to Tau Ceti orientedJacobian."
+
+[[section]]
+key = "QuasiregularMaps.1.5"
+from_fp = "de7159c92910"
+to_fp = "3465279f2b35"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs: SobolevMapsBetweenManifolds 6.1 replaced by Tau Ceti Orientation.orientedJacobian_self; J(A) now Tau Ceti's."
+
+[[section]]
+key = "QuasiregularMaps.2.1"
+from_fp = "2384e1b0c191"
+to_fp = "5a573c657f5e"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: gap annotations dropped and SobolevMapsBetweenManifolds 3.1 added; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.2"
+from_fp = "7c061957f30f"
+to_fp = "322254c8a3dc"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: gap annotations dropped and SobolevMapsBetweenManifolds 3.1 added; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.25"
+from_fp = "c76fcafe7b46"
+to_fp = "6bcb960879bb"
+fp_rule = 1
+kind = "strengthened"
+note = "The (2.25) inequalities use q_O, q_I built on J(A), whose supplier the layer Dependencies changed to Tau Ceti orientedJacobian."
+
+[[section]]
+key = "QuasiregularMaps.2.3"
+from_fp = "f06c6357699f"
+to_fp = "f4f502ec7a59"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: gap annotations dropped and SobolevMapsBetweenManifolds 3.1 added; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.4"
+from_fp = "fc63e81c2a03"
+to_fp = "18755574c0a2"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.5"
+from_fp = "a8ab5dd0b733"
+to_fp = "c081233896df"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.6"
+from_fp = "5f9d7b0fad87"
+to_fp = "6c58b1a35fd4"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: gap annotations dropped and SobolevMapsBetweenManifolds 3.1 added; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.7"
+from_fp = "63d08da8b69e"
+to_fp = "afc437dc905d"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: gap annotations dropped and SobolevMapsBetweenManifolds 3.1 added; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.8"
+from_fp = "e42b4515b88a"
+to_fp = "cac4cfa84dba"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: gap annotations dropped and SobolevMapsBetweenManifolds 3.1 added; no supplier removed; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.2.9"
+from_fp = "75cfda04399e"
+to_fp = "6f193b357bcd"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.1"
+from_fp = "7496a032c4b9"
+to_fp = "a0c1a757a5f7"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.2"
+from_fp = "0fc7fe7ea1eb"
+to_fp = "6a75a821b653"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.3"
+from_fp = "0d31d6599315"
+to_fp = "24ee1e1991fe"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.4.4"
+from_fp = "7c52061b85fb"
+to_fp = "82bf1c2abb7b"
+fp_rule = 1
+kind = "editorial"
+note = "Needs: the gap annotations after the SobolevMapsBetweenManifolds sections are dropped; same sections; statements unchanged."
+
+[[section]]
+key = "QuasiregularMaps.Layer1"
+from_fp = "8ddbd60e7d62"
+to_fp = "df06fe18710b"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer Dependencies: J(A) now from Tau Ceti Orientation.orientedJacobian instead of SobolevMapsBetweenManifolds 6.1 (supplier replaced)."
+
+[[section]]
+key = "ThompsonGroupF.1.1"
+from_fp = "d5ff481212e6"
+to_fp = "cb0e17276881"
+fp_rule = 1
+kind = "editorial"
+note = "The Mathlib file locator for the group structure on order isomorphisms is updated; opening edits editorial."
+
+[[section]]
+key = "ThompsonGroupF.1.2"
+from_fp = "ef6806df14ca"
+to_fp = "5ed77073067a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.2.1"
+from_fp = "415238958e42"
+to_fp = "36a4226a8c15"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.2.2"
+from_fp = "b9a09838ca9e"
+to_fp = "3ac4269568d9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.2.3"
+from_fp = "d2ca7d7e80a6"
+to_fp = "efd46afc8e2a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.3.1"
+from_fp = "23342ea91150"
+to_fp = "fd2b2f229963"
+fp_rule = 1
+kind = "editorial"
+note = "Names the relator set infiniteRelators, declared in Suggested.lean with the same relators; statements unchanged."
+
+[[section]]
+key = "ThompsonGroupF.3.2"
+from_fp = "43295739f043"
+to_fp = "582dfc6eb0be"
+fp_rule = 1
+kind = "editorial"
+note = "Names the relator set twoRelators, declared in Suggested.lean with the same two relators; statements unchanged."
+
+[[section]]
+key = "ThompsonGroupF.4.1"
+from_fp = "2add73a31293"
+to_fp = "90a5dd603b77"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 4 Dependencies swapped suppliers used only by 4.3 and 4.5; this unit's text and Needs are unchanged."
+
+[[section]]
+key = "ThompsonGroupF.4.2"
+from_fp = "4b465e56c795"
+to_fp = "adf6f04a649b"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 4 Dependencies swapped suppliers used only by 4.3 and 4.5; this unit's text and Needs are unchanged."
+
+[[section]]
+key = "ThompsonGroupF.4.3"
+from_fp = "9e4501cfa73d"
+to_fp = "c4c7a964880d"
+fp_rule = 1
+kind = "strengthened"
+note = "Wreath product now an explicit subgroup of Mathlib's regular wreath product with a new finite-support claim and Check; LamplighterGroups 1.1 dropped."
+
+[[section]]
+key = "ThompsonGroupF.4.4"
+from_fp = "24f2e7727df8"
+to_fp = "b5eae41c0ae9"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 4 Dependencies swapped suppliers used only by 4.3 and 4.5; this unit's text and Needs are unchanged."
+
+[[section]]
+key = "ThompsonGroupF.4.5"
+from_fp = "dd5f0fe07975"
+to_fp = "059a6ef75861"
+fp_rule = 1
+kind = "strengthened"
+note = "Exponential growth and hyperbolicity restated by explicit definitions; suppliers LamplighterGroups, GrowthOfGroups, HyperbolicGroups replaced."
+
+[[section]]
+key = "ThompsonGroupF.Layer1"
+from_fp = "3c6e40705abe"
+to_fp = "d01d99e7b95e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.Layer2"
+from_fp = "52665faa425e"
+to_fp = "313dcc8f1364"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.Layer3"
+from_fp = "123f01eb2c8e"
+to_fp = "ba463aeab33a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.Layer4"
+from_fp = "0bfe447567f9"
+to_fp = "de2080f42df4"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer Dependencies: LamplighterGroups, GrowthOfGroups, HyperbolicGroups replaced by AsymptoticDimension 4.1-4.3, CoarseGeometry 4.1, Mathlib."
+
+[[section]]
+key = "ThompsonGroupF.brinSquier85"
+from_fp = "22ed05e97a42"
+to_fp = "0e59bc46d5be"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.cannonFloydParry96"
+from_fp = "ba53552a748d"
+to_fp = "c492849578a5"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "ThompsonGroupF.clayMargalit17"
+from_fp = "645c0e7f40c0"
+to_fp = "8dfd0c656698"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: 'every finite rank', neighbours of 4.3/4.5 replaced, notes on how Suggested.lean states the generators; none bears on this unit."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.0.1"
+from_fp = "4ab1e61fb689"
+to_fp = "a693819a6122"
+fp_rule = 1
+kind = "editorial"
+note = "A Tau Ceti lemma is cited as realize_extensionality of ZFSet.IsTransitive (same declaration); opening edits editorial."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.0.2"
+from_fp = "cef89fe84726"
+to_fp = "816f6383df67"
+fp_rule = 1
+kind = "editorial"
+note = "ZFSet.IsFunc attributed to Mathlib and a lemma cited in dot form; the layer line adds 0.1; statements unchanged."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.0.3"
+from_fp = "a91e66512c1d"
+to_fp = "ad1f5cbecd10"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 0 Dependencies line adds that 0.2 uses 0.1 and the opening is reworded; this unit still uses Mathlib and Tau Ceti only."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.0.4"
+from_fp = "eea3f5e271c9"
+to_fp = "525ecf29e4b4"
+fp_rule = 1
+kind = "editorial"
+note = "Proposed names ZFSet.transitiveClosure and ZFSet.hereditarilyLT shortened to transitiveClosure and hereditarilyLT; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.1.1"
+from_fp = "fa9a14425b4a"
+to_fp = "626387ef0824"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.1.2"
+from_fp = "a77e8ba6aeff"
+to_fp = "c415b3acacae"
+fp_rule = 1
+kind = "editorial"
+note = "A Tau Ceti lemma is cited as realize_embedding of IsDeltaZero (same declaration); opening edits editorial."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.1.3"
+from_fp = "a494fcacd22d"
+to_fp = "c2a4cb4de02c"
+fp_rule = 1
+kind = "strengthened"
+note = "Six notions (singleton, pair, ordered pair, function, injection, surjection) join the Delta0 targets; a Check gains the hypothesis omega in C."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.1.4"
+from_fp = "8a387ea4c4c9"
+to_fp = "e44e8a7be222"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.2.1"
+from_fp = "ada205ab5786"
+to_fp = "1dc04a9c0371"
+fp_rule = 1
+kind = "editorial"
+note = "Tau Ceti lemmas are cited in dot form (same declarations); opening edits editorial."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.2.2"
+from_fp = "2f90ebe52442"
+to_fp = "8432cdf2b55b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.2.3"
+from_fp = "98e17832731c"
+to_fp = "95c076e0405a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.2.4"
+from_fp = "2144c4475b92"
+to_fp = "ea1383d51f15"
+fp_rule = 1
+kind = "strengthened"
+note = "The last item is generalized: its hypothesis 'inner model' is weakened to 'transitive class' satisfying ZFC."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.2009"
+from_fp = "3e62452dd538"
+to_fp = "cf280da2963d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.3.1"
+from_fp = "b55804436997"
+to_fp = "b7e9bcaa8dd0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.3.2"
+from_fp = "0540ac59c40d"
+to_fp = "123faf6a75af"
+fp_rule = 1
+kind = "strengthened"
+note = "A Check's conclusion is strengthened: the least elementary level is also above omega."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.3.3"
+from_fp = "0a659141a768"
+to_fp = "fe04bcecad40"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.4.1"
+from_fp = "0946880f9e6d"
+to_fp = "9f0ec987f95e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.4.2"
+from_fp = "fb2b088d1534"
+to_fp = "253a2a77e6f7"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.5.1"
+from_fp = "8ada8b02a94b"
+to_fp = "dbbc3ccb3084"
+fp_rule = 1
+kind = "strengthened"
+note = "Hypothesis added: j f has domain j d and range j r only when the domain d and range r of f are members of M."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.5.2"
+from_fp = "9e745c139273"
+to_fp = "e0c18748d53d"
+fp_rule = 1
+kind = "editorial"
+note = "The route takes a function onto x from 2.4 instead of a bijection; Needs gains 4.2; the statements are unchanged."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.5.3"
+from_fp = "de60b0c61ed1"
+to_fp = "b4d32fcd2a93"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.5.4"
+from_fp = "9af30380cfa3"
+to_fp = "7cd356f93ca0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.5.5"
+from_fp = "40f7861a7492"
+to_fp = "2ac4cbcb3977"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.Layer0"
+from_fp = "afbc6cde877d"
+to_fp = "7a25457b2dd8"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies line now says 0.2 uses 0.1, as 0.2's Needs already did; opening edits editorial."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.Layer1"
+from_fp = "22d1e78a080a"
+to_fp = "9da42ac85e74"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.Layer2"
+from_fp = "5423f1fb568b"
+to_fp = "f01f27e95d64"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.Layer3"
+from_fp = "42bfd7f81c72"
+to_fp = "95afa779e960"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.Layer4"
+from_fp = "ae18d9d2400b"
+to_fp = "d29e0732c38a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
+
+[[section]]
+key = "TransitiveModelsAndAbsoluteness.Layer5"
+from_fp = "f0c88c4c9739"
+to_fp = "dc7af0b3c1eb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening edits only: ZF axioms called weak forms (was Kunen's formulation) and Tau Ceti's IsDeltaZero described as including bottom; same definitions."
