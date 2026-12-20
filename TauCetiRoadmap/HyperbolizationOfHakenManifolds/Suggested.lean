@@ -42,9 +42,10 @@ Mathlib at the pin; their statements are in the README only:
 - the bounded image theorem and McMullen's contraction theorem (README §§6.3 and 8.3): Teichmüller
   spaces of finite-type surfaces with the Teichmüller metric, and the skinning map.
 
-Three definitions are copied from supplier roadmaps, in marked sections naming the owner:
-`HasTorusEnds` from GeometrizationAndItsConsequences, and `limitSet` and `IsConicalLimitPoint`
-from GeometricallyFiniteKleinianGroups.
+The three definitions are those of README Layer 0: `HasTorusEnds` (README §0.7, the notion of
+GeometrizationAndItsConsequences §1.3), and `limitSet` and `IsConicalLimitPoint` (README §0.1, the
+limit set and conical points of CoarseGeometryOfGroupsDictionary §§5.1–5.2 for the action of a
+subgroup of `PSL(2, ℂ)` on `Ĉ`).
 -/
 
 noncomputable section
@@ -56,36 +57,27 @@ universe u
 
 namespace TauCetiRoadmap.HyperbolizationOfHakenManifolds
 
-/-! ## Copied from GeometrizationAndItsConsequences
+/-! ## Layer 0: torus-ended manifolds and limit sets -/
 
-The owner is GeometrizationAndItsConsequences, §1.3 and Convention 5; this is a verbatim copy of
-its declaration, whose section numbers are the owner's. -/
-
-/-- 1.3 A space is **torus-ended** when it has finitely many pairwise disjoint closed embeddings of
+/-- 0.7 A space is **torus-ended** when it has finitely many pairwise disjoint closed embeddings of
 `T² × [0, ∞)` whose open parts `T² × (0, ∞)` have compact complement. With no ends this says that
 the space is compact. The interior of a compact 3-manifold whose boundary is a union of tori is
-torus-ended, and every torus-ended 3-manifold is such an interior (README §1.3). -/
+torus-ended, and every torus-ended 3-manifold is such an interior (README §0.7). -/
 def HasTorusEnds (N : Type*) [TopologicalSpace N] : Prop :=
   ∃ (k : ℕ) (e : Fin k → C((Circle × Circle) × ℝ≥0, N)),
     (∀ i, IsClosedEmbedding (e i)) ∧ Pairwise (Disjoint on fun i ↦ range (e i)) ∧
       IsCompact (⋃ i, e i '' {p | 0 < p.2})ᶜ
 
-/-! ## Copied from GeometricallyFiniteKleinianGroups
-
-The owner is GeometricallyFiniteKleinianGroups, §§2.1 and 4.1; these are verbatim copies of its
-declarations, with the notation `Ĉ` unfolded to `OnePoint ℂ`, and their section numbers are the
-owner's. -/
-
 section Kleinian
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+/-- 0.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
 of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
 action of `Γ` on `Ĉ`. -/
 def limitSet : Set (OnePoint ℂ) := {x | ∃ y : OnePoint ℂ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
-/-- 4.1 A point `ξ` is a *conical limit point* if there are elements `γ_n` and points `a ≠ b`
+/-- 0.1 A point `ξ` is a *conical limit point* if there are elements `γ_n` and points `a ≠ b`
 with `γ_n ξ → a` and `γ_n y → b` for every `y ≠ ξ` (CoarseGeometryOfGroupsDictionary §5.2, for
 the action on `Ĉ`). -/
 def IsConicalLimitPoint (ξ : OnePoint ℂ) : Prop :=
