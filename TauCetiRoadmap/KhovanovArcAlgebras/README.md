@@ -267,7 +267,7 @@ coalgebra and handle formulas, §1.2 their base change and the universal pair ov
 the changes of variable and the comparison `A_{0,0} ≅ R[ε]`, and §1.4 the twists. Arbitrary finite
 free Frobenius algebras, used in §2.4 and Layer 7, come from a perfect trace by Foams §0.8.
 
-*Needs:* EquivariantKhovanovHomology §§1.1–1.4, 2.1; Mathlib `PiTensorProduct`,
+*Needs:* the EquivariantKhovanovHomology roadmap §§1.1–1.4, 2.1; Mathlib `PiTensorProduct`,
 `Coalgebra.IsFrobenius`, `Coalgebra.IsCocomm`; Tau Ceti `PiTensorProduct.fiberwiseMul`,
 `PiTensorProduct.fiberwiseMul_comp`, `TauCeti.Khovanov.fiberwiseSplit`,
 `TauCeti.Khovanov.coalgebra`; Foams §0.8.
@@ -301,8 +301,8 @@ reuses, as independent of the algebra, for the Frobenius algebras satisfying the
 §1.7; prove it here for every Frobenius algebra and for these saddle sequences, by the same
 spanning-tree contraction.
 
-*Needs:* §2.1; KhovanovHomology §3.7 and EquivariantKhovanovHomology §3.1, as the model of the
-argument.
+*Needs:* §2.1; KhovanovHomology §3.7 and the EquivariantKhovanovHomology roadmap §3.1, as the
+model of the argument.
 
 **Checks.**
 
@@ -1115,8 +1115,8 @@ For upward-oriented webs with 2-labelled edges, the gl(2) web algebras of Ehrig�
 are isomorphic to arc algebras only after the explicit sign twist of their Theorem 3.7 and
 Proposition 3.15; that comparison is not part of this roadmap.
 
-*Needs:* §§2.3–2.5, 7.1–7.2; Foams §§1.1–1.2, 1.4, 2.9–2.11, 4.1, 7.2; GlNLinkHomologyFunctoriality
-§7.1.
+*Needs:* §§2.3–2.5, 7.1–7.2; Foams §§1.1–1.2, 1.4, 2.9–2.11, 4.1, 7.2; the
+GlNLinkHomologyFunctoriality roadmap §7.1.
 
 **Checks.**
 
@@ -1143,7 +1143,7 @@ reversal), prove:
 - `T = 0` recovers `H^m` over `R` and `T = 1` (ungraded) gives the arc algebra of Lee's Frobenius
   algebra `R[x]/(x² − 1)`, the extension `A_{0,1}` of EquivariantKhovanovHomology §1.3.
 
-*Needs:* §7.3; EquivariantKhovanovHomology §1.3 and Conventions 5.
+*Needs:* §7.3; the EquivariantKhovanovHomology roadmap §1.3 and Conventions 5.
 
 **Checks.**
 
@@ -1186,8 +1186,8 @@ So `Y⟦T⟧` extends Khovanov's tangle invariant to the arc algebras of the uni
 Frobenius algebra over `Λ₂`. Tangle diagrams whose boundary signs do not alternate need webs with
 `2`-labelled ends, and are not treated here.
 
-*Needs:* §§5.1–5.4, 7.2–7.3; Foams §§4.1, 7.2; EquivariantGlNLinkHomology §§1.5, 2.3, 3.2;
-GlNLinkHomologyFunctoriality §§7.1–7.2.
+*Needs:* §§5.1–5.4, 7.2–7.3; Foams §§4.1, 7.2; EquivariantGlNLinkHomology §§1.5, 2.3, 3.2; the
+GlNLinkHomologyFunctoriality roadmap §§7.1–7.2.
 
 **Checks.**
 
