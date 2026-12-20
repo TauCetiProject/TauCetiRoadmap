@@ -1357,6 +1357,9 @@ and PolyhedralAndCubicalComplexesDictionary §9.2.
   properness and local finiteness criteria (§§8.2–8.3), bounded packing with the lemmas of HW09 §2
   and HW09, Theorem 2.12 (§8.3), Sageev's cocompactness (§9.1) and the boundary criterion (§9.3),
   and proves the relative versions.
+- SurfaceSubgroupsOfHyperbolicThreeManifolds uses `H`-walls and properness on the dual cube
+  complex (§§8.1, 8.2) for the peripheral walls of cusped manifolds, and the geometric walls of
+  §9.2 with the hypothesis of §9.3 for the walls of quasi-Fuchsian surface subgroups.
 - GeometricTopology §7.4 states the consequences of cubulation for 3-manifold groups; the cube
   complex side of those statements is this roadmap together with the roadmaps above.
 
