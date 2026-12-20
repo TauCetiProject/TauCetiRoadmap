@@ -61,7 +61,8 @@ theorem mk_subst (φ : FreeGroup α →* FreeGroup α) (l : List (α × Bool)) :
     FreeGroup.mk (subst φ l) = φ (FreeGroup.mk l) := by
   sorry
 
-/-- The length of an image is at most the length of the substitution (§1.1). -/
+/-- The length of an image is at most the length of the substitution, a sanity check of `subst`
+(§1.1). -/
 theorem norm_apply_le (φ : FreeGroup α →* FreeGroup α) (g : FreeGroup α) :
     FreeGroup.norm (φ g) ≤ (subst φ g.toWord).length := by
   sorry
@@ -190,7 +191,8 @@ def bookExample : FreeGroup (Fin 3) →* FreeGroup (Fin 3) :=
 theorem isTrainTrack_bookExample : IsTrainTrack bookExample := by
   sorry
 
-/-- The characteristic polynomial of its transition matrix is `X³ − X − 1` (§3.1). -/
+/-- The characteristic polynomial of its transition matrix is `X³ − X − 1`, a sanity check of
+`transitionMatrix` (§3.1). -/
 theorem charpoly_transitionMatrix_bookExample :
     ((transitionMatrix bookExample).map (Nat.cast : ℕ → ℤ)).charpoly =
       Polynomial.X ^ 3 - Polynomial.X - 1 := by

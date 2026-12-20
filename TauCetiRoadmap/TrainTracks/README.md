@@ -44,7 +44,7 @@ The headline theorems are these.
 
 Neighbours:
 - **Mathlib** supplies free groups with reduced words and `FreeGroup.norm`, irreducible
-  matrices, and subadditive sequences.
+  matrices, and submultiplicative sequences.
 - **Tau Ceti** supplies the Perron–Frobenius theorem for irreducible matrices
   (`TauCeti/LinearAlgebra/Matrix/PerronFrobenius`), Serre graphs with their folds, collapses and
   subdivisions, and the outer automorphism group.
@@ -103,8 +103,8 @@ Define `φ.subst l`, for a word `l`: replace each letter `(a, true)` by the redu
 reducing. Define `φ.transitionMatrix`. Prove:
 - `FreeGroup.mk (φ.subst l) = φ (FreeGroup.mk l)` (`mk_subst`); `subst` commutes with
   concatenation and with `FreeGroup.invRev`;
-- with `count l : α → ℕ` the number of letters at each `a`,
-  `count (φ.subst l) = φ.transitionMatrix *ᵥ count l`;
+- the *letter count* of a word `l` is the vector `α → ℕ` of the numbers of letters of `l` at each
+  `a`; if `w` is the letter count of `l`, that of `φ.subst l` is `φ.transitionMatrix *ᵥ w`;
 - `FreeGroup.norm (φ g) ≤ (φ.subst g.toWord).length` (`norm_apply_le`), with equality iff
   `φ.subst g.toWord` is reduced;
 - `(ψ.comp φ).transitionMatrix ≤ ψ.transitionMatrix * φ.transitionMatrix` entrywise, with
@@ -140,12 +140,13 @@ Prove:
   the turns taken by the words `φ.subst [x]`, `x` in `l`;
 - legality of a turn is decidable, as the set of turns is finite;
 - if `φ.IsTrainTrack` and `l` is legal, then `φ.subst l` is legal;
-- the **criterion** (`isTrainTrack_iff`): `φ.IsTrainTrack` iff for all `k` and `a` the word
-  `φ.subst^[k] [(a, true)]` is reduced;
+- the **criterion** (`isTrainTrack_iff`): `φ.IsTrainTrack` iff for all `k` and `a` the `k`-fold
+  substitution of `[(a, true)]` is reduced, where the *`k`-fold substitution* of a word is the
+  result of applying `φ.subst` to it `k` times (`(subst φ)^[k]` in `Suggested.lean`);
 - if every `φ (of a)` has a nonempty reduced word without letters `(·, false)`, then
   `φ.IsTrainTrack` (`isTrainTrack_of_positive`).
 
-*Needs:* §1.1; Mathlib `Sym2`, `Function.iterate`.
+*Needs:* §1.1; Mathlib `Sym2`, `Nat.iterate`.
 
 **Checks.**
 
@@ -161,8 +162,9 @@ Prove:
 ### 1.3 Exact stretching
 
 For `φ.IsTrainTrack` with `M = φ.transitionMatrix`, prove:
-- for a legal word `l`, `(φ ^ k) (FreeGroup.mk l)` has reduced word `φ.subst^[k] l`, and
-  `FreeGroup.norm ((φ ^ k) (FreeGroup.mk l)) = ∑ i, (M ^ k *ᵥ count l) i`;
+- for a legal word `l` with letter count `w` (§1.1), the reduced word of
+  `(φ ^ k) (FreeGroup.mk l)` is the `k`-fold substitution of `l`, and
+  `FreeGroup.norm ((φ ^ k) (FreeGroup.mk l)) = ∑ i, (M ^ k *ᵥ w) i`;
 - `(φ ^ k).transitionMatrix = M ^ k`, and `FreeGroup.norm ((φ ^ k) (of a)) = ∑ i, (M ^ k) i a`
   (`norm_iterate_of`);
 - if `ℓ : α → ℝ` satisfies `ℓ ᵥ* M = λ • ℓ`, then for a legal word `l` the `ℓ`-length
@@ -199,10 +201,20 @@ Write `M.perronRoot` for `λ`. `Suggested.lean` declares `perronRoot M` as the s
 `M`, and states for it the existence of `v` and `ℓ` and `1 ≤ λ`
 (`exists_mulVec_eq_perronRoot_smul`).
 
+Tau Ceti has the first item for irreducible real matrices: `v` with an eigenvalue `λ > 0`
+(`Matrix.IsIrreducible.exists_mulVec_eq_smul`), `ℓ` for the same `λ`
+(`Matrix.IsIrreducible.exists_vecMul_eq_smul`), and the uniqueness for `v`
+(`Matrix.IsIrreducible.exists_pos_eq_smul_of_mulVec_eq_smul`), which gives that for `ℓ` on the
+transpose. By `Matrix.spectralRadius_eq_of_mulVec_eq_smul` this `λ` is the spectral radius of `M`,
+which is `perronRoot M`. Left to prove are the second and third items, which use that the entries
+are integers.
+
 *Needs:* Mathlib `Matrix.IsIrreducible`, `Matrix.IsIrreducible.transpose`, `Matrix.charpoly`;
 Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul`,
+`Matrix.IsIrreducible.exists_vecMul_eq_smul`,
 `Matrix.IsIrreducible.eq_of_mulVec_eq_smul_of_nonneg`,
-`Matrix.IsIrreducible.exists_pos_eq_smul_of_mulVec_eq_smul`.
+`Matrix.IsIrreducible.exists_pos_eq_smul_of_mulVec_eq_smul`,
+`Matrix.spectralRadius_eq_of_mulVec_eq_smul`.
 
 **Checks.**
 
@@ -244,7 +256,7 @@ Define `φ.growthRate : ℝ`, the limit of `(N k) ^ (1 / k)` for
   (`growthRate_eq_perronRoot`); hence two train track bases for one automorphism, with
   irreducible matrices, give the same `λ`.
 
-*Needs:* §§1.1, 2.1, 2.2; Mathlib `Subadditive.tendsto_lim`, `MulAut`.
+*Needs:* §§1.1, 2.1, 2.2; Mathlib `Submultiplicative.tendsto_lim`, `MulAut`.
 
 **Checks.**
 
@@ -256,7 +268,7 @@ Define `φ.growthRate : ℝ`, the limit of `(N k) ^ (1 / k)` for
 
 ### Dependencies
 
-Layer 1; Mathlib `Matrix.IsIrreducible`, `Subadditive.tendsto_lim`; Tau Ceti
+Layer 1; Mathlib `Matrix.IsIrreducible`, `Submultiplicative.tendsto_lim`; Tau Ceti
 `Matrix.IsIrreducible.exists_mulVec_eq_smul`.
 
 ## Layer 3: examples
@@ -304,7 +316,8 @@ For `FreeGroup (Fin 2)`, with basis `a, b`, prove:
 
 - For `a ↦ b`, `b ↦ b⁻¹ a` the matrix is `!![0, 1; 1, 1]`, with the characteristic polynomial
   `X² − X − 1` of `!![1, 1; 1, 0]`.
-- Polynomial growth is possible only for reducible matrices, by §2.2.
+- Unbounded polynomial growth of a train track map is possible only for reducible matrices, by
+  §2.2.
 
 ### Dependencies
 
@@ -321,8 +334,8 @@ reversal. The path `f(e)` (`f.mapDart e`) may be empty and need not be reduced. 
 paths by concatenation (`f.mapPath`). Define:
 - the identity (`PathMap.id Γ`), and the composition `(g ∘ f)(e) = g(f(e))` (`g.comp f`), without
   reducing; the path map of a morphism of Serre graphs (`PathMap.ofHom`);
-- `f.tighten`, which replaces each `f(e)` by its reduced form; `f` is *tight* when it equals
-  `f.tighten` (`f.IsTight`, stated as: every `f(e)` is reduced);
+- the *tightening* of `f`, which replaces each `f(e)` by its reduced form; `f` is *tight* when it
+  equals its tightening (`f.IsTight`, stated as: every `f(e)` is reduced);
 - *homotopy*: `f ≃ g` (`f.Homotopic g`) when there are paths `h(a)` from `f(a)` to `g(a)`, one for
   each vertex `a`, such that `f(e) · h(tgt e)` is homotopic to `h(src e) · g(e)` for each dart
   `e`.
@@ -332,8 +345,8 @@ Prove:
   of its image, and homotopic paths to homotopic paths;
 - `f` induces `f_* : π₁(Γ, v) →* π₁(Δ, f(v))` (`f.mapPathGroup v`), with
   `(g ∘ f)_* = g_* ∘ f_*`;
-- `f ≃ f.tighten`, with all `h(a)` empty; homotopy is an equivalence relation compatible with
-  composition;
+- `f` is homotopic to its tightening, with all `h(a)` empty; homotopy is an equivalence relation
+  compatible with composition;
 - a homotopy `h` from `f` to `g` makes `g_*` the composite of `f_*` with the change of base
   vertex along `h(v)`.
 
@@ -447,10 +460,11 @@ spanning trees of the `C_k` to one of `Γ`. For the fourth, collapsing `C` would
 finite tree with an edge, which has an end other than the image of `C`. For the last, the sum of
 the valences is twice the number of edges.
 
-*Needs:* §4.2; FreeGroupsAndLimitGroups §2.2; AutomorphismsOfFreeGroups §1.1 (free groups of finite
-rank are Hopfian); Mathlib `Monoid.Coprod`, `Monoid.CoprodI`, `Subgroup.isFreeGroupOfIsFreeGroup`;
-Tau Ceti `SerreGraph.degree`, `SerreGraph.card_E_eq_two_mul_card_geomEdge`,
-`SerreGraph.IsTree.exists_ne_and_degree_eq_one`.
+*Needs:* §4.2; FreeGroupsAndLimitGroups §2.2; Mathlib `Monoid.Coprod`, `Monoid.CoprodI`,
+`Subgroup.isFreeGroupOfIsFreeGroup`; Tau Ceti `SerreGraph.degree`,
+`SerreGraph.card_E_eq_two_mul_card_geomEdge`, `SerreGraph.IsTree.exists_ne_and_degree_eq_one`,
+`Group.ResiduallyFinite.injective_of_surjective` and Tau Ceti's instance that free groups are
+residually finite (free groups of finite rank are Hopfian).
 
 **Checks.**
 
@@ -463,7 +477,7 @@ Tau Ceti `SerreGraph.degree`, `SerreGraph.card_E_eq_two_mul_card_geomEdge`,
 
 ### Dependencies
 
-FreeGroupsAndLimitGroups §§2.1, 2.2; AutomorphismsOfFreeGroups §1.1.
+FreeGroupsAndLimitGroups §§2.1, 2.2.
 
 ## Layer 5: train track maps on graphs and irreducibility
 
@@ -482,7 +496,8 @@ For a path map `f : Γ → Δ` of finite graphs, define `f.transitionMatrix`, in
 Prove:
 - `(g ∘ f).transitionMatrix = g.transitionMatrix * f.transitionMatrix`
   (`PathMap.transitionMatrix_comp`);
-- the matrix of `f.tighten` is entrywise at most that of `f`, with equality iff `f` is tight;
+- the matrix of the tightening of `f` is entrywise at most that of `f`, with equality iff `f` is
+  tight;
 - the criterion (`PathMap.isTrainTrack_iff`): `f.IsTrainTrack` iff for all `k` and `e` the path
   `f^k(e)`, formed without reducing, is reduced;
 - if `f.IsTrainTrack`, then `f` maps legal paths to legal paths; if moreover `ℓ` is a vector on
@@ -613,7 +628,17 @@ representative `f` arises from `g` by tightening and collapsing an invariant for
 *Proof sketch.* Pair `A *ᵥ w ≤ r • w` with a positive left eigenvector of `A`. For the comparison,
 let `w` be the restriction of a positive eigenvector of `B`.
 
-*Needs:* §§2.1, 5.1, 5.3.
+Tau Ceti has the inequality of subinvariance, as the bound `‖μ‖ ≤ r` for every complex eigenvalue
+`μ` of `A` (`Matrix.norm_le_of_mulVec_le_smul`), and the strict comparison on one index type: if
+`B` is irreducible, `0 ≤ A ≤ B` entrywise and `A ≠ B`, the spectral radius of `A` is less than
+that of `B` (`Matrix.spectralRadius_lt_spectralRadius_of_le_of_ne`). Left to prove for the two
+items are the case of equality of subinvariance, for which
+`Matrix.IsIrreducible.mulVec_eq_smul_of_smul_le_mulVec` applies to `−w`, and the passage from one
+index type to an injection `j`.
+
+*Needs:* §§2.1, 5.1, 5.3; Tau Ceti `Matrix.norm_le_of_mulVec_le_smul`,
+`Matrix.IsIrreducible.mulVec_eq_smul_of_smul_le_mulVec`,
+`Matrix.spectralRadius_lt_spectralRadius_of_le_of_ne`.
 
 **Checks.**
 
@@ -835,6 +860,9 @@ representative `f` of `φ` that is a train track map:
 - `Φ.growthRate = λ(φ)`, for the growth rate of §2.3 (`growthRate_eq_eigenvalue`);
 - `λ(ψ * φ * ψ⁻¹) = λ(φ)`, and `λ(φ) = 1` iff `φ` has finite order (`eigenvalue_eq_one_iff`).
 
+These statements are proved here, from the train track property of `f` (§5.1) and the growth rate
+of §2.3, as in the sketch below.
+
 `Suggested.lean` states the second item as `λ(f) ≤ λ(f')` for every irreducible representative
 `f'` of `φ`, and writes `λ(φ)` as `λ(f)` in the items after it.
 
@@ -927,8 +955,7 @@ Layers 2–7.
 
 - The growth rate (§2.3) is an invariant of conjugacy classes in `Aut(Fₙ)`, and the stretch
   factor (§7.3) is one of conjugacy classes of irreducible elements in `Out(Fₙ)`. A roadmap on
-  the dynamics of `Out(Fₙ)` would build on them. AutomorphismsOfFreeGroups is a supplier of this
-  roadmap and states neither.
+  the dynamics of `Out(Fₙ)` would build on them. AutomorphismsOfFreeGroups states neither.
 
 ## Scope and ownership
 
@@ -938,10 +965,12 @@ Layers 2–7.
   `growthRate` (Layer 2); the examples (Layers 3, 8); path maps of Serre graphs and their
   homotopies, marked graphs, free factor families (Layer 4); train track maps on graphs and
   irreducible outer automorphisms (Layer 5); the moves on representatives (Layer 6); the
-  existence theorem and the stretch factor (Layer 7).
+  existence theorem and the stretch factor (Layer 7). The marking of §4.3, the collapse item of
+  §4.2 and the edge bound of §4.4 are owned here, and SphereSystemsInThreeManifolds (its section
+  7.1) uses the same three for its poset of marked graphs.
 - **Supplied by Mathlib and Tau Ceti at the pin.** Free groups and reduced words; irreducible
   matrices; the Perron–Frobenius theorem; Serre graphs with folds, collapses and subdivisions as
-  graphs; `OuterAut`.
+  graphs; `OuterAut`; the Hopfian property of free groups of finite rank.
 - **Left to FreeGroupsAndLimitGroups.** Serre graphs, spanning trees, the freeness of `π₁`, and
   the folding of labelled graphs.
 - **Left to AutomorphismsOfFreeGroups.** Bases, Nielsen automorphisms, the map to `GL(n, ℤ)`.
@@ -960,7 +989,7 @@ Layers 2–7.
   `FreeGroup.IsReduced`, `FreeGroup.lift`, `FreeGroup.of`.
 - `Matrix.mulVec`, `Matrix.vecMul`, `Matrix.charpoly`; `Matrix.IsIrreducible`,
   `Matrix.IsIrreducible.transpose` (`Mathlib/LinearAlgebra/Matrix/Irreducible/Defs.lean`).
-- `Subadditive.tendsto_lim`; `Sym2`; `MulAut`; `Monoid.End`.
+- `Submultiplicative.tendsto_lim`; `Sym2`; `Nat.iterate`; `MulAut`; `Monoid.End`.
 - `Matrix.pow_apply_pos_iff_nonempty_path`; `FreeGroup.reduceCyclically`; `Quiver.Path`;
   `Monoid.Coprod`, `Monoid.CoprodI`; `Subgroup.isFreeGroupOfIsFreeGroup` (Nielsen–Schreier).
 
@@ -970,6 +999,14 @@ Layers 2–7.
   `Matrix.IsIrreducible.eq_of_mulVec_eq_smul_of_nonneg`,
   `Matrix.IsIrreducible.exists_pos_eq_smul_of_mulVec_eq_smul`
   (`TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Irreducible.lean`).
+- `Matrix.IsIrreducible.exists_vecMul_eq_smul`,
+  `Matrix.IsIrreducible.mulVec_eq_smul_of_smul_le_mulVec` (the same file);
+  `Matrix.spectralRadius_eq_of_mulVec_eq_smul`, `Matrix.norm_le_of_mulVec_le_smul`
+  (`TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Positive.lean`);
+  `Matrix.spectralRadius_lt_spectralRadius_of_le_of_ne`
+  (`TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Comparison.lean`). For §2.1 they give the positive
+  left eigenvector and the equality of `λ` with the spectral radius; for §6.1 the inequality of
+  subinvariance, an input to its case of equality, and the strict comparison on one index type.
 - `SerreGraph`, `SerreGraph.GeomEdge`, `SerreGraph.Path.Homotopic`, `SerreGraph.Path.reduce`,
   `SerreGraph.IsAcyclic`, `SerreGraph.degree`, `SerreGraph.card_E_eq_two_mul_card_geomEdge`,
   `SerreGraph.IsTree.exists_ne_and_degree_eq_one` (`TauCeti/Combinatorics/Graph/Serre`).
@@ -980,6 +1017,10 @@ Layers 2–7.
   §§4.2 and 6.2 here.
 - `TauCeti.OuterAut`, `TauCeti.OuterAut.congr`
   (`TauCeti/GroupTheory/Automorphism/Outer/Basic.lean`).
+- `Group.ResiduallyFinite.injective_of_surjective` (`TauCeti/GroupTheory/ResiduallyFinite.lean`)
+  and the instance that free groups are residually finite
+  (`TauCeti/GroupTheory/FreeGroup/ResiduallyP.lean`): free groups of finite rank are Hopfian, for
+  the second item of §4.4.
 
 ### From FreeGroupsAndLimitGroups
 
@@ -988,18 +1029,14 @@ Layers 2–7.
 - §2.2: spanning trees, the freeness and rank of `π₁(Γ, v)`, and its compatibility with connected
   subgraphs and changes of the spanning tree.
 
-### From AutomorphismsOfFreeGroups
-
-- §1.1: free groups of finite rank are Hopfian.
-
 ## References
 
 - **clayMargalit17.** M. Clay and D. Margalit (eds.), *Office Hours with a Geometric Group
   Theorist*, Princeton University Press (2017). Office Hour 6 (M. Clay, *Automorphisms of free
   groups*): §§6.2–6.3, Theorem 6.1.
 - **bestvinaHandel92.** M. Bestvina and M. Handel, *Train tracks and automorphisms of free
-  groups*, Ann. of Math. 135 (1992), 1–51. §1 is the irreducible case; Layers 5–7 follow it in the
-  form of lyman22, §2, which gives the numbers of its lemmas.
+  groups*, Ann. of Math. 135 (1992), 1–51. §1 is the irreducible case; Layers 5–7 state its
+  results in the form of lyman22, §2, which gives the numbers of its lemmas.
 - **lyman22.** R. A. Lyman, *Train track maps on graphs of groups*, Groups Geom. Dyn. 16 (2022),
   1389–1422, arXiv:2102.02848. §2, for graphs with trivial vertex and edge groups.
 - **bestvina11.** M. Bestvina, *A Bers-like proof of the existence of train tracks for free
