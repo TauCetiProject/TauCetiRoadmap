@@ -10,29 +10,33 @@ import TauCeti.Topology.MetricSpace.Length
 It states the roadmap's main definitions and headline theorems against the pinned Mathlib and
 Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 
-`IsHyperbolicWith` and `IsHyperbolic` are the definitions of Mathlib pull request #43723, where
-they live in the namespace `Metric`. The definitions for groups follow pull request #44339; here
-the four-point condition for a word metric is written out in its distance form, because the type
-synonym `Group.Generators.WithWordMetric` of QuasiIsometries §3.1 is not in the pinned libraries.
-`IsQuasiGeodesicWith` restates QuasiIsometries §2.3, the quasi-isometric embedding of §3.2 is
-given by the two inequalities of QuasiIsometries §1.3, and the metrically proper and cobounded
-action of §4.2 by the two conditions of QuasiIsometries §4.1.
+`IsHyperbolicWith` and `IsHyperbolic` are the definitions of a Mathlib pull request adding the
+file `Mathlib/Topology/MetricSpace/Hyperbolic.lean`, where they live in the namespace `Metric`.
+The definitions for groups follow a second one (README, References); here the four-point
+condition for a word metric is written out in its distance form, because the type synonym
+carrying the word metric (CoarseGeometryOfGroupsDictionary §1.4) is not in the pinned libraries.
+`IsQuasiGeodesicWith` restates CoarseGeometryOfGroupsDictionary §1.3, the quasi-isometric
+embeddings of §§3.2 and 4.2 are given by the two inequalities of
+CoarseGeometryOfGroupsDictionary §1.2, and the metrically proper and cobounded action of §4.2 by
+the two conditions of CoarseGeometryOfGroupsDictionary §§2.1–2.2. The constants of these
+inequalities are written as in the Conventions of the README.
 
 Stated here: the four-point condition (§1.1); slim triangles and the comparison (§2.2); the upper
 half-plane (§2.3); the stability of quasi-geodesics (§3.1) and invariance under quasi-isometric
 embeddings (§3.2); hyperbolic groups, independence of the generating family and finite groups
-(§4.1); geometric actions (§4.2); `ℤ`, free groups and `ℤⁿ` (§4.3); groups acting on the upper
-half-plane (§4.4); local geodesics (§5.1); locally geodesic words (§5.2); finite presentability
-and the word problem (§5.3); cyclic subgroups and centralizers (§§6.1–6.2).
+(§4.1); quasi-isometry invariance for groups and geometric actions (§4.2); `ℤ`, free groups and
+`ℤⁿ` (§4.3); groups acting on the upper half-plane (§4.4); local geodesics (§5.1); locally
+geodesic words (§5.2); the linear bound on area, finite presentability and the word problem
+(§5.3); cyclic subgroups and centralizers (§§6.1–6.2).
 
 Not stated here, each because it needs an object that is neither in the pinned libraries nor
 defined in this file, and that a hypothesis cannot stand for:
 * the geometric realization of a graph (§2.1) and the comparison of a word metric with its Cayley
   graph (§3.2): the type `SimpleGraph.Realization` is the construction of §2.1 itself;
-* quasi-isometry invariance for groups (§4.2): `Group.QuasiIsometric` is QuasiIsometries §5.1;
-* Dehn presentations and the linear Dehn function (§5.3): `symmRel`, `area` and `dehn` are
-  DehnFunctions §§1.1–1.2, `Group.IsDehnFunction` and `presentationOfNormLE` are DehnFunctions
-  §§3.1–3.2.
+* the existence of Dehn presentations and the linear Dehn function (§5.3): `dehn` is
+  DehnFunctions §1.2, `Group.IsDehnFunction` and `presentationOfNormLE` are DehnFunctions
+  §§3.1–3.2. The linear bound on area is stated with `area` and `symmRel` of DehnFunctions §1.1
+  written out.
 
 The other targets of the README need none of these objects and are left to it.
 -/
@@ -110,7 +114,7 @@ theorem isHyperbolicWith_upperHalfPlane : IsHyperbolicWith UpperHalfPlane (Real.
 
 /-! ## Layer 3: stability of quasi-geodesics -/
 
-/-- `γ` is a `(c, b)`-quasi-geodesic on `[t, t']` (QuasiIsometries §2.3). -/
+/-- `γ` is a `(c, b)`-quasi-geodesic on `[t, t']` (CoarseGeometryOfGroupsDictionary §1.3). -/
 def IsQuasiGeodesicWith (c b : ℝ≥0) (γ : ℝ → X) (t t' : ℝ) : Prop :=
   ∀ s ∈ Set.Icc t t', ∀ s' ∈ Set.Icc t t',
     dist (γ s) (γ s') ≤ c * |s - s'| + b ∧ |s - s'| ≤ c * dist (γ s) (γ s') + c * b
@@ -156,6 +160,17 @@ theorem Group.isHyperbolic_iff [Finite ι] (P : Group.Generators G ι) :
 
 /-- A finite group is hyperbolic (§4.1). -/
 theorem Group.IsHyperbolic.of_finite [Finite G] : Group.IsHyperbolic G := by
+  sorry
+
+/-- **Quasi-isometry invariance** (§4.2): hyperbolicity passes along a quasi-isometric embedding
+with quasi-dense range between the word metrics of finite generating families. -/
+theorem Group.IsHyperbolic.of_quasiIsometric {H κ : Type*} [Group H] [Finite ι] [Finite κ]
+    (P : Group.Generators G ι) (Q : Group.Generators H κ) {c b : ℝ≥0} {C : ℝ} {f : G → H}
+    (hf : ∀ g g' : G,
+      (Q.wordLength ((f g)⁻¹ * f g') : ℝ) ≤ c * P.wordLength (g⁻¹ * g') + b ∧
+        (P.wordLength (g⁻¹ * g') : ℝ) ≤ c * Q.wordLength ((f g)⁻¹ * f g') + c * b)
+    (hC : ∀ h : H, ∃ g : G, (Q.wordLength ((f g)⁻¹ * h) : ℝ) ≤ C) [Group.IsHyperbolic G] :
+    Group.IsHyperbolic H := by
   sorry
 
 open scoped Pointwise in
@@ -217,6 +232,16 @@ theorem exists_forall_wordProd_ne_one [Group.IsHyperbolic G] [Finite ι]
     ∃ k : ℕ, ∀ l : List (ι × Bool), l ≠ [] →
       (∀ l' : List (ι × Bool), l' <:+: l → l'.length ≤ k → P.IsGeodesic l') →
       P.wordProd l ≠ 1 := by
+  sorry
+
+open scoped Pointwise in
+/-- **The linear bound on area** (§5.3): a hyperbolic group has a finite presentation in which
+every `w` representing the identity is a product of at most `FreeGroup.norm w` conjugates of
+relators and inverse relators. -/
+theorem Group.IsHyperbolic.exists_presentation_area_le [Group.IsHyperbolic G] :
+    ∃ (n : ℕ) (P : Group.Presentation G (Fin n)), P.rel.Finite ∧
+      ∀ w ∈ P.lift.ker, ∃ l : List (FreeGroup (Fin n)), l.length ≤ FreeGroup.norm w ∧
+        (∀ x ∈ l, x ∈ Group.conjugatesOfSet (P.rel ∪ P.rel⁻¹)) ∧ l.prod = w := by
   sorry
 
 /-- A hyperbolic group is finitely presented (§5.3). -/
