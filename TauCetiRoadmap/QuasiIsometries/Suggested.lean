@@ -13,18 +13,20 @@ Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 Stated here: quasi-isometric embeddings, quasi-isometries and quasi-inverses (§§1.1–1.5); chains
 and coarsely geodesic spaces (§2.1); the Cayley graph of a generating family and its distance
 (§3.2); change of generators (§3.3); Lipschitz maps out of a group (§3.4); metrically proper and
-cobounded actions, the Milnor–Schwarz lemma and its topological form (§§4.1–4.4); finite-index
-subgroups and finite kernels (§5.2); `ℤⁿ` in Euclidean space (§5.3).
+cobounded actions, the Milnor–Schwarz lemma and its topological form (§§4.1–4.4); quasi-isometry
+of groups (§5.1); finite-index subgroups and finite kernels (§5.2); `ℤⁿ` in Euclidean space
+(§5.3); free groups of rank at least `2` (§5.4).
 
 The type synonym `Group.Generators.WithWordMetric` (§3.1) is not defined here, and neither Mathlib
 nor Tau Ceti has it at the pins. A statement that a given map out of or into a word metric is
 Lipschitz or a quasi-isometry is given as inequalities between word lengths and distances, which
-is what it unfolds to.
+is what it unfolds to. The relation `Group.QuasiIsometric` (§5.1) is stated with the metric of
+Mathlib's definition `Group.Generators.normedGroup` passed explicitly; that metric is
+`dist g h = P.wordLength (g⁻¹ * h)`.
 
-Not stated here, because they are relations between the spaces `P.WithWordMetric` and not
-statements about a given map: quasi-isometry of groups, `Group.QuasiIsometric` (§5.1); virtual
-isomorphism (§5.2); the quasi-isometry of free groups of rank at least `2` (§5.4). The
-quasi-isometry group (§1.6), length spaces (§2.2) and quasi-geodesics (§2.3) are specified in
+Not stated here: virtual isomorphism (§5.2), which combines the two statements of §5.2 through
+the relation of §5.1; the relation form of §5.3, which the map form stated here gives at once.
+The quasi-isometry group (§1.6), length spaces (§2.2) and quasi-geodesics (§2.3) are specified in
 `README.md` only.
 -/
 
@@ -72,7 +74,8 @@ structure IsQuasiIsometry (f : X → Y) : Prop where
 def QuasiIsometric (X Y : Type*) [PseudoMetricSpace X] [PseudoMetricSpace Y] : Prop :=
   ∃ f : X → Y, IsQuasiIsometry f
 
-/-- An isometry is a `(1, 0)`-quasi-isometric embedding (§1.3). -/
+/-- An isometry is a `(1, 0)`-quasi-isometric embedding: a sanity check of the definition of
+§1.3. -/
 theorem _root_.Isometry.isQuasiIsometricEmbeddingWith {f : X → Y} (hf : Isometry f) :
     IsQuasiIsometricEmbeddingWith 1 0 f := by
   sorry
@@ -220,6 +223,13 @@ theorem Group.Generators.isQuasiIsometry_smul_const_of_properlyDiscontinuousSMul
 
 /-! ## Layer 5: consequences -/
 
+/-- Two groups are quasi-isometric: they have finite generating families whose word metrics,
+those of `Group.Generators.normedGroup`, are quasi-isometric (§5.1). -/
+def Group.QuasiIsometric (G H : Type*) [Group G] [Group H] : Prop :=
+  ∃ (k l : ℕ) (P : Group.Generators G (Fin k)) (Q : Group.Generators H (Fin l)),
+    @QuasiIsometries.QuasiIsometric G H P.normedGroup.toPseudoMetricSpace
+      Q.normedGroup.toPseudoMetricSpace
+
 /-- The inclusion of a finite-index subgroup is a quasi-isometry of word metrics (§5.2): word
 lengths in `H` and in `G` bound each other, and `H` is quasi-dense. -/
 theorem Subgroup.isQuasiIsometry_subtype [Finite ι] [Finite κ] (P : Group.Generators G ι)
@@ -247,6 +257,11 @@ theorem Int.isQuasiIsometry_pi_euclideanSpace {n : ℕ} [Finite ι]
         dist (e v) (e w) ≤ c * P.wordLength (-v + w) + b ∧
           (P.wordLength (-v + w) : ℝ) ≤ c * dist (e v) (e w) + b) ∧
       QuasiDenseRange e := by
+  sorry
+
+/-- Free groups of ranks at least `2` are quasi-isometric (§5.4). -/
+theorem FreeGroup.quasiIsometric_of_two_le {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) :
+    Group.QuasiIsometric (FreeGroup (Fin m)) (FreeGroup (Fin n)) := by
   sorry
 
 end TauCetiRoadmap.QuasiIsometries
