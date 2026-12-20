@@ -63,10 +63,10 @@ For a finite subset `P` of a metric space define
 
 Prove:
 
-- `distinctDistances_eq_empty_iff`: it is empty if and only if `#P ≤ 1`;
-  `pos_of_mem_distinctDistances`; `distinctDistances_mono`;
+- it is empty if and only if `#P ≤ 1`;
+  `pos_of_mem_distinctDistances`; `distinctDistances P ⊆ distinctDistances P'` for `P ⊆ P'`;
   `card_distinctDistances_le`: `#(distinctDistances P) ≤ (#P choose 2)`.
-- `distinctDistances_image_isometry`: an isometry preserves `distinctDistances`.
+- an isometry preserves `distinctDistances`.
 - `card_sub_two_le_two_mul_sq`: for a finite `P ⊆ E` with `N = #P ≥ 2`,
   `N − 2 ≤ 2 · #(distinctDistances P)²` (Erdős).
 
@@ -194,7 +194,7 @@ Prove:
 - `rotationCoord_mem_esLine_iff`: for a rotation `g`, `rotationCoord g ∈ esLine p q` if and only
   if `g p = q` (Guth–Katz, Proposition 2.7; Guth, lecture of 5 October 2012, Propositions 1 and
   2, whose parametrization is the one used here).
-- `esLine_injective`: `(p, q) ↦ esLine p q` is injective; `card_esLines`:
+- `(p, q) ↦ esLine p q` is injective; `card_esLines`:
   `#(esLines P) = N²`.
 - `motionCount_eq_card_lines`: for a rotation `g`, `motionCount P g` is the number of lines of
   `esLines P` through `rotationCoord g`; hence `rotationCoord` maps the rotations in
@@ -225,7 +225,7 @@ last statement is §2.1 with the translations bounded by `N³`.
 
 Prove:
 
-- `esLine_skew`: for `q ≠ q'` the lines `esLine p q` and `esLine p q'` are disjoint and not
+- for `q ≠ q'` the lines `esLine p q` and `esLine p q'` are disjoint and not
   parallel (Guth–Katz, the proof of Proposition 2.8; Guth, lecture of 5 October 2012, Lemma 8).
 - `card_esLines_in_plane_le`: at most `N` lines of `esLines P` lie in any plane (Guth–Katz,
   Proposition 2.8).
@@ -297,7 +297,7 @@ Prove, for finite sets `S` of points and `𝔏` of lines in `ℝ³`, with `L = #
 - `card_richPoints_le`: there is `C` with `#P_k(𝔏) ≤ C (L²/k³ + L/k)` for all `k ≥ 2`
   (Guth–Katz, Theorem 4.6, in `ℝⁿ`).
 - `card_richPoints_succ`: for a line `ℓ ∈ 𝔏` and `k ≥ 2`,
-  `#P_k(𝔏) ≤ #P_k(𝔏 ∖ {ℓ}) + #(ℓ ∩ P_k(𝔏))`; `richPoints_anti`: `P_{k+1}(𝔏) ⊆ P_k(𝔏)` and
+  `#P_k(𝔏) ≤ #P_k(𝔏 ∖ {ℓ}) + #(ℓ ∩ P_k(𝔏))`; also `P_{k+1}(𝔏) ⊆ P_k(𝔏)` and
   `P_k(𝔏') ⊆ P_k(𝔏)` for `𝔏' ⊆ 𝔏`.
 
 Route. Choose a linear map `π : ℝ³ → E` whose kernel is spanned by a vector `w` that is not a
@@ -525,7 +525,7 @@ Prove:
   `c * P.card / Real.log P.card ≤ (distinctDistances P).card`.
 
 Route. By §1.2 and §4.1, `#(distinctDistances P) ≥ (N² − N)² / #Q(P) ≥ (N²/2)² / (C N³ log N)`.
-The second statement follows by `distinctDistances_image_isometry` for the isometry
+The second statement follows by the invariance of `distinctDistances` under isometries (§1.1) for the isometry
 `Complex.orthonormalBasisOneI.repr`.
 
 *Needs:* §1.1, §1.2, §4.1; Mathlib `Complex.orthonormalBasisOneI`, `LinearIsometryEquiv`.
