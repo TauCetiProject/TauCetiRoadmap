@@ -1758,6 +1758,8 @@ AlgebraicTopology §§4.5, 5.3 and 5.4.
   (§§1.4–1.5), the microbundle carrier and `BPL` (§2.1), smoothing theory (§3.3), `G/PL` and its
   homotopy (§§3.2 and 11.1), and Shaneson's splitting (Layer 12), and states topological surgery on
   top of them.
+- **PositivityOfUniversalPairings** uses surgery on a normal map (§6.1), to make a bordism between
+  closed simply connected 4-manifolds simply connected, in its proof of Wall's h-cobordism theorem.
 - **FourManifolds** needs the decorated L-groups with their chain-level model (§§7.1–7.5), `BG`,
   `G/PL`, `π_i(G/PL)` and the Postnikov stage through dimension five (§§3.1, 3.2, 11.1 and 11.2),
   and Shaneson's splitting for `π = ℤ` (§12.3). It lists them among its own supplier requirements
