@@ -58,12 +58,12 @@ curvature bounds) every existence proof here ends in; on Poincare3D Layer 9, who
 area, discs in manifolds with `π₂ = 0` and least nontrivial sphere area it generalizes; on
 Varifolds and GeometricCurrents for the measure-theoretic limits of Layers 7 and 10; and on
 GeometricTopology Layer 8, whose topological Dehn's lemma, loop and sphere theorems the
-least-area and equivariant forms here strengthen. It is written for three planned roadmaps on
-the path to Agol's virtual Haken theorem and the Calegari–Freedman–Walker positivity theorem:
-TamenessAndTheCoveringTheorem (least-area surfaces with mean-convex barriers, for
-shrinkwrapping), ScalarCurvatureAndHyperbolicVolume (least-area incompressible surfaces in closed
-and cusped hyperbolic manifolds and orbifolds, and their limits) and PositivityOfUniversalPairings
-(the equivariant Dehn's lemma, loop theorem and sphere theorem).
+least-area and equivariant forms here strengthen. It feeds roadmaps on the path to Agol's virtual
+Haken theorem and the Calegari–Freedman–Walker positivity theorem: TamenessAndTheCoveringTheorem
+(least-area surfaces with mean-convex barriers, for shrinkwrapping),
+ScalarCurvatureAndHyperbolicVolume (least-area incompressible surfaces in closed and cusped
+hyperbolic manifolds, and their limits) and GeometrizationAndItsConsequences (the equivariant
+sphere theorem).
 
 Layer 1 fixes the ambient: weakly mean-convex boundary, the barrier principle, the flaring
 extension that reduces a manifold with strictly mean-convex boundary to a manifold without
@@ -1334,20 +1334,23 @@ MinimalSurfaces §5.2, §7.5, §7.7.
 
 ## Downstream consumers
 
-- **TamenessAndTheCoveringTheorem** (planned, Layer "Γ-minimal surfaces and shrinkwrapping",
-  Calegari–Gabai §1): the least-area surfaces in isotopy classes in compact manifolds with
-  weakly mean-convex (totally geodesic) boundary (§7.4, §8.3, in the form of Calegari–Gabai,
-  Lemma 1.20), the barrier principle (§1.2) and confinement by mean-convex foliations (§1.3),
-  and the limits of least-area surfaces under changing metrics (§7.5, for Lemma 1.24).
-- **ScalarCurvatureAndHyperbolicVolume** (planned): least-area incompressible surfaces in closed
-  hyperbolic manifolds with their curvature and area bounds (§8.5, for Agol–Storm–Thurston and
-  CFW, Theorem 5.1); in cusped manifolds (§9.3, for CFW, Theorem 5.5); in closed hyperbolic
-  orbifolds through finite manifold covers, invariant under the orbifold group when the orbifold
-  surface is two-sided, as for CFW's separating gluing surfaces (§8.4); limits under geometric convergence (§7.5, for
-  CFW, Lemma 5.7); and the asymptotics of ends in cusps (§9.4, for CFW, Sublemma 5.12).
-- **PositivityOfUniversalPairings** (planned, CFW §7.2): the equivariant Dehn's lemma and loop
-  theorem (§6.4) and the equivariant sphere theorem (§6.6), for matching compressing discs and
-  prime decompositions of good orbifolds presented as quotients of manifolds by finite groups.
+- **TamenessAndTheCoveringTheorem** (its Γ-minimal surfaces and shrinkwrapping, Calegari–Gabai
+  §1): the barrier principle (§1.2), confinement by mean-convex foliations (§§1.3–1.4), the
+  least-area surfaces in isotopy classes in compact manifolds with weakly mean-convex boundary
+  (§§7.4, 8.3, in the form of Calegari–Gabai, Lemma 1.20), the limits of least-area surfaces under
+  changing metrics (§7.5, for Lemma 1.24), and least-area surfaces in hyperbolic 3-manifolds (§8.5).
+- **ScalarCurvatureAndHyperbolicVolume**: weakly mean-convex boundary and the maximum principle
+  (§§1.1, 1.2), exchange and roundoff (§6.1), least-area surfaces in isotopy classes and their
+  limits (§§7.4, 7.5), the equivariant and mean-convex forms of Meeks–Simon–Yau and Hass–Scott
+  (§§8.2, 8.3), least-area incompressible surfaces in hyperbolic manifolds with their curvature
+  and area bounds (§8.5, for Agol–Storm–Thurston and Calegari–Freedman–Walker, Theorem 5.1), and in
+  cusped manifolds the modified cusp metrics, existence and the asymptotics of ends (§§9.1, 9.3,
+  9.4).
+- **GeometrizationAndItsConsequences**: the equivariant sphere theorem (§6.6), for the prime and
+  JSJ decompositions of finite covers.
+- **HyperbolizationOfHakenManifolds** states, relative to a boundary subsurface and for compact
+  manifolds, the forms of the equivariant Dehn's lemma, loop theorem and sphere theorem (§§6.4,
+  6.6) that it uses.
 
 ## Scope and ownership
 
@@ -1412,10 +1415,9 @@ Boundaries:
 - **PositiveMass** §3.1 owns Gauss–Bonnet and the torus obstruction to positive scalar curvature
   by homological minimization; §5.4 here is the `π₁`-injective obstruction by homotopy
   minimization.
-- Γ-minimal surfaces, shrinkwrapping and the modified metrics of Calegari–Gabai, and CFW,
-  Theorems 5.1 and 5.5 and the rest of CFW §5.3, including Sublemma 5.12, are outside this roadmap
-  and in no roadmap; they are the subject of the planned roadmaps TamenessAndTheCoveringTheorem
-  and ScalarCurvatureAndHyperbolicVolume, which would consume Layers 7–9.
+- Γ-minimal surfaces, shrinkwrapping and the modified metrics of Calegari–Gabai belong to
+  TamenessAndTheCoveringTheorem, and CFW, Theorems 5.1 and 5.5 and the rest of CFW §5.3, including
+  Sublemma 5.12, to ScalarCurvatureAndHyperbolicVolume; both consume Layers 7–9.
 
 Outside this roadmap: free-boundary min-max and Almgren–Pitts theory in higher dimensions;
 Ketover's genus bound with multiplicities; the
