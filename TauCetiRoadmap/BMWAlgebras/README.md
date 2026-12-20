@@ -384,8 +384,9 @@ pairs `(l, μ)`, first by `l` and then by dominance. The route's Hecke input is 
 TypeAHeckeAlgebras §1.2; the pinned `TauCeti.TypeAHeckeAlgebra.murphyCellularBasis` orders them
 lexicographically, a refinement of dominance, and does not give it. Prove that restrictions of
 cell modules from `BW_{n+1}` to `BW_n` have order-preserving cell filtrations (Corollary 6.17). At
-`q = 1`, `ζ = 1` this is the cellular basis of the Brauer algebra (Enyang–Goodman §6.3),
-transported along 4.1. Xi (2000) and Enyang (2004) gave earlier cellular structures on `BW_n`;
+`q = 1`, `ζ = 1` the basis specializes, transported along 4.1, to the cellular basis of the Brauer
+algebra of Enyang–Goodman §6.3; they do not state this comparison, and proving it, by matching
+their formulas (6.2) with §6.3.1, is part of this target. Xi (2000) and Enyang (2004) gave earlier cellular structures on `BW_n`;
 this roadmap uses Enyang–Goodman's because it is proved over the generic ring `R₀` and
 specializes to the Brauer algebra.
 
