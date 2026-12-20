@@ -1432,9 +1432,13 @@ it retains both boundaries rather than identifying their conclusions.
    proper principal images, nonzero kernels, resonant recurrence freedoms and
    empty coordinate intervals exactly as specified in
    PrincipalPartsOfVectorValuedModularForms §4.2.
-   **Sources and assumptions.**  Ng–Rowell–Wen Definition II.5/equation (41)
-   for the raw convention; this roadmap §§1.2,3.3.4 and
-   PrincipalPartsOfVectorValuedModularForms §4.2 for the degeneracies.
+   **Sources and assumptions.**  The raw relation is defined independently in
+   this roadmap §§1.2,3.3.4. Ng–Rowell–Wen v2, Definition II.5,
+   equations (39)–(40) (p.13) and equation (41) (p.14), describes unitary and
+   signed-diagonal changes of representation basis, not this unit-fixed raw
+   relabeling relation. Those larger basis changes do not enlarge the raw
+   quotient here. PrincipalPartsOfVectorValuedModularForms §4.2 retains the
+   degeneracies.
    **Owner and dependencies.**  This roadmap owns raw-equivalence invariance
    and orbit bookkeeping; each analytic or recurrence owner transports its own
    degenerate carriers.
