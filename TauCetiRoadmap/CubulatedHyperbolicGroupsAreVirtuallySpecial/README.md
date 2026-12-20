@@ -1495,8 +1495,6 @@ Layer 3.
   hyperbolic 3-manifold groups by the route of Groves and Manning (*Quasiconvexity and Dehn
   filling*, Theorem A). It combines the virtual RFRS conclusion of 14.1 with VirtualFibering §§5.4
   and 6.1 for the virtual fibering of closed hyperbolic 3-manifolds.
-- Wise's theorems on one-relator groups with torsion and on small cancellation groups consume
-  6.5 and 12.1 once their cubulations are built.
 
 ## Scope and ownership
 
