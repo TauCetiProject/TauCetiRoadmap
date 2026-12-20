@@ -256,8 +256,8 @@ def IsUniformConvergenceAction (G Y : Type*) [Group G] [MulAction G Y] [Topologi
     Prop :=
   IsConvergenceAction G Y ∧ IsCocompactAction G (distinctTriples G Y)
 
-/-- README 7.2 and 8.2: the limit set of `H` in the boundary of `(G, d_P)`, the classes of
-sequences of elements of `H` converging at infinity. README 7.2 proves that it is the Dictionary's
+/-- README 7.3 and 8.2: the limit set of `H` in the boundary of `(G, d_P)`, the classes of
+sequences of elements of `H` converging at infinity. README 7.3 proves that it is the Dictionary's
 `limitSet` for the action of `H`. -/
 def subgroupLimitSet {G ι : Type*} [Group G] (P : Group.Generators G ι) (H : Subgroup G) :
     Set (WordBoundary P) :=
@@ -644,15 +644,19 @@ theorem height_lt_top_and_width_lt_top {H : Subgroup G} {K : ℝ} (hH : IsQuasic
 
 /-! ## Layer 10 -/
 
-/-- README 10.1, Gitik's ping-pong: if `A, B` are `K`-quasiconvex and every element of
-`(A ∪ B) ∖ (A ∩ B)` is farther than `C(δ, K)` from `A ∩ B`, then alternating products of elements of
-`A ∖ L` and `B ∖ L` do not lie in `L = A ∩ B`, and `⟨A, B⟩` is quasiconvex. -/
+/-- README 10.1, Gitik's ping-pong (Gitik, Theorem 1): there is `C`, depending on `P`, `δ` and
+`K`, such that for `K`-quasiconvex `A, B` with `L = A ∩ B` and subgroups `A₁ ≤ A`, `B₁ ≤ B` with
+`A₁ ∩ B₁ = L` whose elements of length at most `C` lie in `L`, no alternating product of elements
+of `A₁ ∖ L` and `B₁ ∖ L` lies in `L` (the natural map `A₁ ∗_L B₁ → G` is injective), and
+`⟨A₁, B₁⟩` is quasiconvex when `A₁` and `B₁` are. -/
 theorem gitik_ping_pong {δ : ℝ} (hδ : IsHyperbolicWithGenerators P δ) (K : ℝ) :
-    ∃ C : ℝ, ∀ A B : Subgroup G, IsQuasiconvex P A K → IsQuasiconvex P B K →
-      (∀ a : G, (a ∈ A ∨ a ∈ B) → a ∉ A ⊓ B → ∀ l ∈ A ⊓ B, C < P.wordLength (a⁻¹ * l)) →
-      (∀ l : List G, l ≠ [] → (∀ x ∈ l, (x ∈ A ∨ x ∈ B) ∧ x ∉ A ⊓ B) →
-        l.IsChain (fun x y => (x ∈ A ∧ y ∈ B) ∨ (x ∈ B ∧ y ∈ A)) → l.prod ∉ A ⊓ B) ∧
-      ∃ K', IsQuasiconvex P (A ⊔ B) K' := sorry
+    ∃ C : ℝ, ∀ A B A₁ B₁ : Subgroup G, IsQuasiconvex P A K → IsQuasiconvex P B K →
+      A₁ ≤ A → B₁ ≤ B → A₁ ⊓ B₁ = A ⊓ B →
+      (∀ x : G, (x ∈ A₁ ∨ x ∈ B₁) → (P.wordLength x : ℝ) ≤ C → x ∈ A ⊓ B) →
+      (∀ l : List G, l ≠ [] → (∀ x ∈ l, (x ∈ A₁ ∨ x ∈ B₁) ∧ x ∉ A ⊓ B) →
+        l.IsChain (fun x y => (x ∈ A₁ ∧ y ∈ B₁) ∨ (x ∈ B₁ ∧ y ∈ A₁)) → l.prod ∉ A ⊓ B) ∧
+      ((∃ K₁, IsQuasiconvex P A₁ K₁) → (∃ K₂, IsQuasiconvex P B₁ K₂) →
+        ∃ K', IsQuasiconvex P (A₁ ⊔ B₁) K') := sorry
 
 /-- README 10.2, the ping-pong step in the proof of Agol's Lemma 4.1, for torsion-free subgroups:
 in a non-elementary hyperbolic group, which may have torsion, given torsion-free quasiconvex
