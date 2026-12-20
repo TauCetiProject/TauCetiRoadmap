@@ -621,7 +621,7 @@ Route. Let `𝓜` be the set of such lines. By §4.1 every regulus minor vanishe
   So each `ℓ ∈ 𝓜` has more than `9d − 12 ≥ 3d − 4` critical or flat points and is special
   (§2.2), and `#𝓜 ≤ d (3d − 4)` by §2.4.
 
-*Needs:* §1.1, §1.3, §2.1, §2.2, §2.4, §3.2, §4.1, §4.2.
+*Needs:* §1.1, §1.3, §2.1, §2.2, §2.4, §3.1, §3.2, §4.1, §4.2.
 
 **Checks.**
 - The hypothesis `d ≥ 3` is needed: every line of `Z(x₁ x₂ − x₃)` consists of points on a
