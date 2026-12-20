@@ -460,7 +460,9 @@ Prove (Jech, Chapter 12; Kanamori, §1):
 - The closure condition holds at `λ = ω` and at `λ = 1` and fails at `λ = 2`, where
   `x = {∅}` and `f ∅ = {∅}` have range `{{∅}} ∉ V_ 2`: the hypothesis `λ > ω` is needed for the
   equivalence.
-
+- If `κ` is the least ordinal with `V_ κ ⊨ Theory.zfc`, then `κ` has cofinality `ω`, so it is
+  not `κ'.ord` for an inaccessible `κ'`: satisfaction of ZFC by `V_ κ` does not imply the closure
+  condition.
 
 ### 2.3 The sets `H_κ`
 
@@ -721,8 +723,8 @@ every `α < κ`; it is unique when it exists. Prove (Kanamori, §5; Jech, Chapte
   has a critical point.
 
 Route for the second item: by induction on membership, if `j` fixes every ordinal of `M` and
-every member of `x`, take in `M` a bijection `f` from an ordinal `α` onto `x`; then `j f` is a
-bijection from `α` onto `j x` with `(j f) ξ = j (f ξ) = f ξ`, so `j x = x`.
+every member of `x`, take in `M` a function `f` from an ordinal `α` onto `x` (§2.4); then `j f` is
+a function from `α` onto `j x` with `(j f) ξ = j (f ξ) = f ξ`, so `j x = x`.
 
 *Needs:* Mathlib `FirstOrder.Language.ElementaryEmbedding`; Tau Ceti
 `FirstOrder.Language.Theory.zfc`; §§1.4, 2.4, 4.2, 5.1.
