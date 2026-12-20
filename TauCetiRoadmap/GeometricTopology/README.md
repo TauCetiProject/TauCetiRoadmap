@@ -8316,12 +8316,13 @@ simplicial set of `X`. Prove:
 
 - `‖·‖₁` is a seminorm on `H_k(X, A; ℝ)`;
 - a continuous map of pairs `f : (X, A) → (Y, B)` does not increase it, `‖f_* α‖₁ ≤ ‖α‖₁`, since
-  `f` sends each singular simplex to one singular simplex; so a homotopy equivalence of pairs
-  preserves it;
+  `f` sends each singular simplex to one singular simplex. Maps of pairs homotopic through maps
+  of pairs induce the same map on `H_k(X, A; ℝ)`, so a homotopy equivalence of pairs (a map of
+  pairs with a homotopy inverse of pairs, the homotopies through maps of pairs) preserves it;
 - the map `H_k(X; ℝ) → H_k(X, A; ℝ)` does not increase it.
 
-*Needs:* Tau Ceti `SSet.chainL1Norm`, `SSet.homologyL1Seminorm`, `TopPair.singularHomology`;
-Mathlib `TopPair`.
+*Needs:* Tau Ceti `SSet.chainL1Norm`, `SSet.homologyL1Seminorm`, `TopPair.singularHomology`,
+`TopPair.Homotopy.congr_singularHomologyMap`; Mathlib `TopPair`, `TopPair.Homotopy`.
 
 ### Examples
 
@@ -10542,7 +10543,7 @@ Part II, and is no input of this layer.
   in its §§2.1 and 2.5.
 - **ScalarCurvatureAndHyperbolicVolume** consumes Layer 7.5's `ℓ¹` seminorm on relative homology
   for its relative simplicial volume (its §4.1), with Layers 7.1, 7.2, 7.3 and 7.3.1 and Layers
-  8.1, 8.2 and 8.4.
+  8.1, 8.2, 8.3, 8.3.1, 8.4, 8.5, 8.5.1 and 8.6.
 
 ## Scope and ownership
 
