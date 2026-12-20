@@ -1209,8 +1209,24 @@ must be checked before that specialization; small affine cases require
 separate treatment. Here s counts all places in S, including the infinite
 places, so it cannot be identified with the cardinality of P alone. This
 comparison keeps the fixed-field, unit/ideal-support and positivity adapters
-separate from SubspaceTheorem §8.2. Theorem 4's quantitative Subspace-theorem
-dependency and full proof have not been independently verified here. No
+separate from SubspaceTheorem §8.2.
+
+The cited 1984 papers have different roles. BNRW [25] is *On sums of
+S-units and linear recurrences*, Compositio Mathematica53(2),225–244.
+The 1995 manuscript's Lemma6 instead invokes Theorem1 of its reference [3],
+*On equations in S-units and the Thue-Mahler equation*, Inventiones
+Mathematicae75,561–584, for the two-variable S-unit case. That original
+Theorem1 has not been read; the Compositio transcription cannot verify it.
+The same Inventiones paper is reference [4] of the published 1996
+*An improvement of the quantitative subspace theorem*. Reference [6]
+of the 1995 manuscript is that quantitative-subspace paper, whereas [6]
+of the 1996 paper is *An explicit version of Faltings' Product theorem
+and an improvement of Roth's lemma*. Reference numbers are local to each
+paper and do not identify interchangeable proof suppliers. The retained
+1995 Lemma6 prose and 1996 bibliography support this dependency comparison;
+they do not verify the unread 1984 theorem or the missing formula images.
+
+Theorem4's full quantitative proof chain is therefore unverified. No
 numerical solution-count formula, height bound, complete tuple list or
 stopping certificate is certified by these partial original reads. BNRW's categorical rank-finiteness theorem is not an unrestricted numerical classification theorem or an explicit
 height bound. This numerical conditional reduction retains all its stated
@@ -1725,10 +1741,22 @@ generic categorical theorems retain their existing owners.
 - J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
   Mathematica 53(2) (1984),225–244,
   [original paper](https://www.numdam.org/item/CM_1984__53_2_225_0/),
-  cited by BNRW [25]; original not independently read in this audit.
+  cited by BNRW [25]; cached theorem/proof prose was read, with the
+  original-page and formula qualifications in §3.3.5.
 - J.-H. Evertse, *The Number of Solutions of Decomposable Form Equations*,
   Invent. Math.122 (1995),559–601, cited by BNRW [26], Theorem3 in its
-  Proposition4.3 proof; original not independently read in this audit.
+  Proposition4.3 proof. The author-hosted manuscript's theorem and proof
+  prose was read; its exact published-edition binding and numerical
+  formula images remain unverified, as specified in §3.3.5.
+- J.-H. Evertse, *On equations in S-units and the Thue-Mahler equation*,
+  Invent. Math.75 (1984),561–584, Theorem1, cited as [3] by the 1995
+  manuscript and [4] by the 1996 quantitative-subspace paper. This original
+  theorem remains unread and is a distinct dependency from BNRW [25].
+- J.-H. Evertse, *An improvement of the quantitative subspace theorem*,
+  Compositio Mathematica101(3) (1996),225–311. Its original §2–3 prose
+  and bibliography were read; numerical formulas with missing or ambiguous
+  images remain unverified. Its reference [6] is the Faltings' Product
+  theorem paper, not the 1995 manuscript's reference [6].
 - P. Bruillard, S.-H. Ng, E.C. Rowell and Z. Wang, *Rank-finiteness for modular
   categories*, J. Amer. Math. Soc.29(3)(2016),857–881; source locators above
   use [arXiv:1310.7050v3](https://arxiv.org/abs/1310.7050v3), §3.2/Theorem3.19
@@ -1741,9 +1769,10 @@ generic categorical theorems retain their existing owners.
   inclusive actual principal map; its proof-availability limitation is retained
   in §3.4.2.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). The original source
-  has not been independently read here, and its proposed supplier use is
-  unverified.  Convergence and Kloosterman bounds require their actual
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). Cached fragments
+  of Definition1 and AppendicesA–B were read; their exact v2 binding and
+  ambiguous formula images remain unverified, as does the proposed supplier
+  use. Convergence and Kloosterman bounds require their actual
   hypotheses and effective constants; they do not establish unconditional
   positivity.
 
