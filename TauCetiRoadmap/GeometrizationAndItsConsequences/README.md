@@ -1317,13 +1317,16 @@ GeometricTopology §§3.3, 8.2.
 - **VirtualPropertiesOfThreeManifoldGroups**: the reduction of Agol's Theorem 9.1 (closed
   aspherical 3-manifolds are virtually Haken) to hyperbolic manifolds uses §3.4 and §§3.5, 4.2; its
   finite-volume headline uses §4.2.
-- **PositivityOfUniversalPairings**: Calegari–Freedman–Walker's Remark 5.2 in closed and cusped
-  form (§§5.2–5.3), geometrization of JSJ pieces (§§3.4, 4.1), and residual finiteness (§7.4).
+- **PositivityOfUniversalPairings**: doubles of acylindrical manifolds and
+  Calegari–Freedman–Walker's Remark 5.2 in closed and cusped form (§§5.1–5.3), geometrization of JSJ
+  pieces (§§3.4, 4.1), and residual finiteness (§7.4).
 - **TopologicalQuantumFieldTheories**: residual finiteness of compact
   3-manifold groups, §7.4 (its §11.1), and the Haken case (its §11.4).
-- **TamenessAndTheCoveringTheorem**: §4.2 for the hyperbolic structure on the Kleinian embedding
-  manifold, §5.2 for the acylindrical manifolds `N_g` with totally geodesic boundary, and §8.2 for
-  Scott's core theorem.
+- **TamenessAndTheCoveringTheorem**: torus-ended manifolds (§1.3), closed hyperbolization (§3.5),
+  §4.2 for the hyperbolic structure on the Kleinian embedding manifold, §§5.1–5.2 for the
+  acylindrical manifolds `N_g` with totally geodesic boundary, and §8.2 for Scott's core theorem.
+- **VirtualFibering**: geometrization with torus boundary (§4.1), for the irreducible manifolds
+  with toral boundary to which its fibering criteria apply.
 
 §3.4 also proves the statement `TauCeti.GeometrizationConjecture`, which SeifertFiberedSpaces §§5.4
 and 6.2 and GeometricTopologyPartII §8.4 take as a hypothesis and SuturedManifoldsAndTautFoliations
