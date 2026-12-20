@@ -1658,8 +1658,9 @@ Layer 14 uses Layers 6, 8 and 9, FreeGroupsAndLimitGroups Layer 4 and the cited 
   consequences (§§6.3, 6.4), local isometries (§7.1), combinatorial against metric local
   isometries of cube complexes (§9.4), hyperbolic isometries and proper cocompact actions
   (§§10.2, 10.3), and the gluing along orbi-covers of Agol, Theorem 3.1 (§13.5).
-- **CubicalHierarchiesAndCombination** states as inputs, from Layers 2, 6, 9 and 13, the metric on
-  graphs of NPC spaces and mapping cylinders (§13.3) and trees of CAT(0) spaces (§13.4).
+- **CubicalHierarchiesAndCombination** states as inputs, from Layers 2, 6, 9 and 13, the Alexandrov
+  angle (§2.1), the Cartan–Hadamard theorem (§6.3), the cube complex criterion and local isometries
+  of cube complexes (§9.4) and local gluing, tubes and graphs of NPC spaces (§13.3).
 - **GeometricallyFiniteKleinianGroups** uses Riemannian manifolds of sectional curvature at most
   `κ` (§6.5).
 - **TamenessAndTheCoveringTheorem** uses CAT(κ) spaces (§3.1), the Cartan–Hadamard theorem
