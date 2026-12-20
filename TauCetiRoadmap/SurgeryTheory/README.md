@@ -332,20 +332,52 @@ decomposition with handles attached in order of increasing index (Rourke–Sande
 For a compact PL cobordism `(W; M₀, M₁)` with W connected, define the handle chain complex, a
 based complex of free `ℤ[π₁W]`-modules, and identify it up to simple chain equivalence with the
 cellular chains of the universal cover relative to the preimage of `M₀`. Prove handle
-cancellation, handle trading and handle slides in the PL category. Prove the PL Whitney trick: in a
-connected PL manifold M of dimension `m = p + q ≥ 5` with `q ≥ 3`, and, if `p ≤ 2`, with
-`π₁(M ∖ Q) → π₁(M)` injective, two locally flat compact PL submanifolds P and Q of dimensions p
-and q in general position, whose equivariant intersection number in `ℤ[π₁M]` vanishes, can be
-separated by an ambient PL isotopy supported near a union of Whitney discs. The Whitney discs are
-embedded by §1.1 because `2·2 < m`. The route is the argument of the smooth Whitney trick, carried
-out with PL discs (Milnor, *Lectures on the h-cobordism theorem*, §6, for the simply connected
-case; Rourke–Sanderson, Chapter 7, for the PL version).
+cancellation, handle trading and handle slides in the PL category. Prove the Whitney trick in the
+following three forms, the first two for PL submanifolds with PL Whitney discs, the third for
+immersions in either category, with PL or smooth Whitney discs.
+
+- Pairs of intersection points. Let M be a connected PL manifold of dimension `m = p + q ≥ 5`
+  with `p ≥ 2` and `q ≥ 3`, and P and Q closed connected locally flat PL submanifolds of the
+  interior of M of dimensions p and q, meeting transversely in finitely many points; if `p = 2`,
+  suppose that `π₁(M ∖ Q) → π₁(M)` is injective. Let x and y be points of `P ∩ Q` joined by arcs
+  α in P and β in Q that meet `P ∩ Q` only at x and y, such that the loop `α ∪ β` is
+  null-homotopic in M and the intersection signs at x and y, for orientations of P along α, of Q
+  along β and of M along `α ∪ β`, are opposite. Then an ambient PL isotopy of M, supported near a
+  Whitney disc bounded by `α ∪ β` and fixed near the other points of `P ∩ Q`, moves P to meet Q in
+  `(P ∩ Q) ∖ {x, y}`. The route is Milnor's construction of the Whitney disc and the Whitney move
+  in the smooth category (*Lectures on the h-cobordism theorem*, §6, Theorem 6.6, p. 71).
+- Vanishing equivariant intersection number. Suppose in addition that P and Q are orientable and
+  that the images of `π₁P` and `π₁Q` in `π₁M` are trivial. Choose lifts P̃ and Q̃ to the universal
+  cover M̃ and orientations of P̃, Q̃ and M̃, and put `λ(P̃, Q̃) = Σ_(g ∈ π₁M) (P̃ · g⁻¹Q̃) g` in
+  `ℤ[π₁M]`, with `P̃ · g⁻¹Q̃` the integral intersection number. If `λ(P̃, Q̃) = 0`, an ambient PL
+  isotopy of M makes P and Q disjoint: the points of `P ∩ Q` pair off with opposite signs and equal
+  group elements, and each pair satisfies the hypotheses of the first form, the arcs lifting to P̃
+  and to a translate of Q̃ (Lück, proof of the Homology Lemma 1.22, pp. 14–15, in the smooth
+  category).
+- Pairs of double points. Let `f : N → M` be a CAT immersion, CAT = PL or Diff, of a closed
+  connected k-manifold in a CAT manifold of dimension 2k, `k ≥ 3`, with finitely many double points,
+  each transverse. Let d and e be double points, and suppose there are disjoint arcs `u₀` and `u₁`
+  in N, `u₀` from a preimage of d to a preimage of e and `u₁` between the other two preimages,
+  meeting the preimages of double points only at their ends, such that `f ∘ u₀` and `f ∘ u₁` are
+  homotopic relative to their end points and the signs of d and e, with the sheet through `u₀` taken
+  first and for orientations of N along `u₀` and `u₁` and of M along `f(u₀ ∪ u₁)`, are opposite.
+  Then f is regularly homotopic to an immersion whose double points are those of f other than d
+  and e, by composing f near `u₀` with an ambient isotopy supported near a Whitney disc bounded by
+  `f(u₀ ∪ u₁)` (Lück, proof of Theorem 4.8, pp. 84–85, in the smooth category).
+
+In each form the Whitney disc is embedded by general position because `2·2 < m`. Its interior
+misses P because `2 + p < m`, misses Q because `2 + q < m` when `p ≥ 3` and by the hypothesis on
+`π₁(M ∖ Q)` when `p = 2`, and misses `f(N)` because `2 + k < 2k`. The PL route is the smooth
+argument carried out with PL discs, general position (§1.1) and regular neighbourhoods (§1.2); the
+smooth route of the third form uses transversality (TangentialBordism §2.1), tubular neighbourhoods
+(GeometricTopology §1.5) and isotopy extension (GeometricTopology §3.3).
 
 The handle API is the PL form of CerfTheory §3.2a and of the smooth handle chain complex: the same
 ordered decompositions, attaching and belt spheres, and based handle complex, now with PL
 attaching maps.
 
-*Needs:* §§0.2 and 1.1–1.2; CerfTheory §3.2a; AlgebraicTopology §4.3.
+*Needs:* §§0.2 and 1.1–1.2; CerfTheory §3.2a; AlgebraicTopology §4.3; TangentialBordism §2.1;
+GeometricTopology §§1.5 and 3.3.
 
 **Checks.**
 
@@ -354,6 +386,9 @@ attaching maps.
   whose torsion is zero.
 - The bound `m ≥ 5` is used: in dimension four the Whitney disc can meet the two submanifolds, and
   the trick fails.
+- Connectedness is used: in `S³ × S³` let P be `S³ × a` together with `S³ × b` with the reversed
+  orientation, and `Q = c × S³`. The two points of `P ∩ Q` have opposite signs, but no arc in P
+  joins them, and no isotopy separates P from Q, since `[S³ × a] · [Q] = 1`.
 
 ### 1.4 The PL h- and s-cobordism theorems
 
@@ -409,8 +444,8 @@ relative form: a compact contractible PL m-manifold W, `m ≥ 6`, with a PL home
 
 ### Dependencies
 
-Layer 1 uses §§0.1–0.3, GeometricTopology §§1.6, 2.1 and 11.3, AlgebraicTopology §§1.4, 4.3, 8.3
-and 8.5 and CerfTheory §3.2a.
+Layer 1 uses §§0.1–0.3, GeometricTopology §§1.5, 1.6, 2.1, 3.3 and 11.3, AlgebraicTopology §§1.4,
+4.3, 8.3 and 8.5, CerfTheory §3.2a and TangentialBordism §2.1.
 
 ## Layer 2: microbundles, PL bundles, transversality and immersions
 
@@ -876,8 +911,11 @@ None of these is stated in Wall; the routes are not taken from a source.
 
 - `η(id_X) = 0`, and `η(f) = 0` for a CAT isomorphism f, which is normally bordant to the identity
   through its mapping cylinder.
-- The bijection depends on the base point: composing with a self homotopy equivalence h of X that
-  is not normally bordant to the identity translates `[X, G/CAT]` by `η(h)`.
+- The bijection depends on the base point: composing normal maps with a self homotopy equivalence
+  h of X acts on `[X, G/CAT]` by `x ↦ η(h) + (h⁻¹)*x`, in the group structure of §3.2, since the
+  bundle of `h ∘ f` is `(h⁻¹)*ν`. It sends the base point to `η(h)`, and it is not a translation in
+  general: the swap s of `S⁴ × S⁴` is a PL isomorphism, so `η(s) = 0`, while `s*` exchanges the
+  pullbacks of a nonzero class of `π₄(G/PL)` along the two projections, which differ on `S⁴ × pt`.
 - For `X = Sᵐ` and `Y` a point, restriction sends every normal invariant to the trivial one, and
   the pinch action of `π_m(G/CAT)` on `[Sᵐ, G/CAT] = π_m(G/CAT)` is addition.
 
@@ -988,17 +1026,19 @@ class of a single form and that `[ψ] = 0` exactly when ψ is stably hyperbolic.
 Define a based ε-quadratic formation of rank r as a nonsingular form together with two based
 lagrangians, normalized as `(H_ε(R^r); R^r ⊕ 0, G)` with `G = (R^r ⊕ 0)α` for an X-isometry α of the
 hyperbolic form (Ranicki, *Algebraic and geometric surgery*, Definition 12.1 and Proposition 12.3).
-Define isomorphisms of formations, sums, and boundary formations, those admitting a lagrangian
-complementary to both (Ranicki, Proposition 12.19). Ranicki's formations there are unbased; the
-based version, with every change of basis of a lagrangian and every complement required to have
-class in X, is an adaptation made here, matching Wall's simple unitary groups for `X = s`. Define
+Define isomorphisms of formations, sums, boundary formations, those admitting a lagrangian
+complementary to both (Ranicki, Proposition 12.19), and trivial formations, those whose two
+lagrangians are complementary, such as `(H_ε(R^r); R^r ⊕ 0, 0 ⊕ R^r)`. Ranicki's formations there
+are unbased; the based version, with every change of basis of a lagrangian and every complement
+required to have class in X, is an adaptation made here, matching Wall's simple unitary groups for
+`X = s`. Define
 `L^X_(2k+1)(R)` as the group of cobordism classes of `(−1)^k`-quadratic X-based formations, with
 inverse
 `−(K, λ, μ; F, G) = (K, −λ, −μ; F, G)` (Ranicki, Definition 12.23 and Proposition 12.21). Prove that
 it agrees with Wall's odd group, the stable special unitary group `SU(Λ)` modulo the subgroup
 `RU(Λ)` generated by `TU(Λ)` and the element σ (Wall, §6, Lemma 6.2 and Theorem 6.3). The formal
 group is `OddLGroup R ε X`, generated by the based formations `SplitFormation R ε X r` modulo the
-relations of isomorphism, sum and boundary.
+relations of isomorphism and sum and the vanishing of boundary and trivial formations.
 
 Formations already exist in two other roadmaps, and neither is the object needed here.
 GeometryOfNumbersAndQuadraticArithmetic §6.8 defines formations of symmetric spaces in an exact
@@ -1141,8 +1181,10 @@ does not depend. Route: `q(a) = μ(xa) − ā μ(x) a` vanishes on π and satisf
 class in `Q_k`; in particular `q(−g) = w(g) χ_N(x)`. So `μ(xa) = ā μ(x) a` for every a when
 `χ_N(x) = 0`, as for the immersions with trivial normal bundle of §6.1 that §8.2 uses; otherwise
 Wall's (v) needs the correction term, which is Teichner's (recorded in a footnote to Wall's
-Theorem 5.2). For `k ≥ 3` the class x is represented by an embedding exactly when `μ(x) = 0`, by the
-Whitney trick of §1.3.
+Theorem 5.2). For `k ≥ 3` the class x is represented by an embedding exactly when `μ(x) = 0`: when
+`μ(x) = 0` the double points pair off, after reordering sheets, with opposite signs and equal group
+elements, and the form of the Whitney trick of §1.3 for pairs of double points removes them pair
+by pair (Lück, Theorem 4.8, p. 84).
 
 *Needs:* §§1.3, 2.5, 6.1 and 7.1.
 
@@ -1767,7 +1809,7 @@ AlgebraicTopology §§4.5, 5.3 and 5.4.
 
 ## Scope and ownership
 
-This roadmap owns: PL general position, regular neighbourhoods, PL handles, the PL Whitney trick,
+This roadmap owns: PL general position, regular neighbourhoods, PL handles, the Whitney trick,
 the PL h- and s-cobordism theorems in dimension at least six and the PL Poincaré conjecture in
 dimension at least six (Layer 1); the microbundle carrier, PL microbundles, `PL(n)`, `BPL(n)`,
 `BPL`, the Kuiper–Lashof theorem, stable normal PL bundles, PL transversality, Pontryagin–Thom for

@@ -293,8 +293,10 @@ def FormationIsoTo {ε : ℤˣ} {X : Decoration R} {r : ℕ} (K : SplitFormation
 abbrev SomeFormation (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration R) :=
   Σ r : ℕ, SplitFormation R ε X r
 
-/-- The isomorphism, sum and boundary relations of the odd L-group (README §7.3; Ranicki,
-*Algebraic and geometric surgery*, Proposition 12.19 and Definition 12.23). -/
+/-- The relations of the odd L-group (README §7.3; Ranicki, *Algebraic and geometric surgery*,
+Proposition 12.19 and Definition 12.23): isomorphism and sum, and the vanishing of trivial
+formations, whose two lagrangians are `X`-simply complementary, and of boundary formations, which
+admit a lagrangian `X`-simply complementary to both. -/
 def oddRelations (R : Type u) [Ring R] [StarRing R] (ε : ℤˣ) (X : Decoration R) :
     Set (FreeAddCommGroup (SomeFormation R ε X)) :=
   {x | (∃ (r : ℕ) (F G : SplitFormation R ε X r),
