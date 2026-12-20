@@ -160,12 +160,7 @@ of (d) is a consequence of AdelicAlgebraicGroups §2.3 (finite covolume forces u
 the unfolding identity of AnalyticNumberTheoryPartII §5.3k, and (g) of Weil's formula of §5.3k for Borel functions
 and of the unfolding over a fundamental domain.
 
-*Proof route on a homogeneous space:* take the supplied quotient measure of AnalyticNumberTheoryPartII §5.3k
-with the matching modular functions and Haar normalisations. Apply its Weil formula and ordinary unfolding in
-(d) and (f), and use (g) to compare the weighted integral with this measure. The cutoff lemmas below for proper
-actions and the diagonal integral in (e) supply the extra identities on the ambient space.
-
-*Method of the source proof:* the source integrates on the ambient space: for a cutoff `β` it integrates
+*Method of the formal proof:* [ShortProof] integrates on the ambient space: for a cutoff `β` it integrates
 invariant functions against the measure `βμ` on the space itself (`New.Space.quotMeasure` of 4.3 is this measure on
 `G(s)`), whose image on the quotient is the quotient measure ((g)). (a) is Tonelli's theorem for the defining identity
 of a cutoff. (b) follows by unfolding twice: both distributions are computed from `μ` through (a). For a proper action
@@ -174,7 +169,13 @@ takes a Borel fundamental domain. Unimodularity compares the weighted integral o
 that of the weight. The library has the unfolding identity with a fundamental domain and a measure on `G ⧸ Γ`, for the
 quotient by right translations (`QuotientGroup.integral_eq_integral_automorphize`).
 
-*Proof route:* (d) Let `D` be a fundamental domain of `Γ` in `G`. For Borel `f ≥ 0`,
+*Proof route:* for homogeneous spaces with matching modular functions and Haar normalisations,
+use the quotient measure of AnalyticNumberTheoryPartII §5.3k. Its Weil formula gives the unfolding in (f)
+and in (d) when the modular character of `G` is trivial on `Γ`. Clause (g) compares the weighted integral
+with this quotient measure where the modular functions match. The cutoff lemmas and the diagonal
+integral in (e) supply the remaining identities on the ambient space.
+
+(d) For a general discrete subgroup, let `D` be a fundamental domain of `Γ` in `G`. For Borel `f ≥ 0`,
 `∫_G f dμ = ∑_{γ∈Γ} ∫_D f(γx) dμ(x)` (Mathlib `MeasureTheory.IsFundamentalDomain.lintegral_eq_tsum''`), which is
 `∫_{Γ\G} ∑_{γ∈Γ} f(γg) dg` because the quotient measure is the image of `μ` restricted to `D`; applied to `|f|` this
 gives the convergence and the integrability for `f ∈ L¹(G)`, and `MeasureTheory.IsFundamentalDomain.integral_eq_tsum''`
@@ -476,8 +477,7 @@ cosets act on `W^K` on the right, `[KgK]` acting there as the operator `π(1_{Kg
 
 *Needs:* AutomorphicFormsOnReductiveGroups §0.6 (Hecke operators on invariants);
 SmoothRepresentationsOfLocalGroups §SR.1.2 (the convolution model and right action); Mathlib `HeckeRing`, `IsHeckeTriple`;
-Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `DoubleCoset.multiplicity_def`,
-`LeftCosetModule`.
+Tau Ceti `HeckeCosetModule.mul`, `HeckeCosetModule.instRingHeckeRing`, `LeftCosetModule`.
 
 [ShortProof], `Lib/Adelic/Hecke/Basic.lean` (`New.levelSpace`, `New.heckeFun`, `New.heckeCoset`, `New.classAut`,
 `New.classSum`, `New.relIndex_mul_measure_inf`, `New.heckeFun_eq_sum`, `New.heckeFun_heckeFun`);
@@ -1420,14 +1420,17 @@ Let `E` be a CM field and `V` a space with an adelic frame of signs `(1, …, 1)
   representation used on forms is `ρ(z) = ρ_{κ,e}(z̄)` on `U(n)^Φ`, as in
   IntegralRepresentationsOfGeneralLinearGroups §2.4, `z̄` the entrywise complex conjugate (`= (z^T)⁻¹` on `U(n)`); the
   hermitian form is invariant under `ρ` (IntegralRepresentationsOfGeneralLinearGroups §2.3 (c)). `U(J)(E⁺)` acts on `W` through `γ ↦ ρ((x⁻¹γx)_∞)`.
-- Use Gross's rational coefficient model of AutomorphicFormsOnReductiveGroups §7.4 for the group `U(J)`
-  over `E⁺`, with finite adelic points read in `G_f` through the frame and coefficient action
-  `γ ↦ ρ((x⁻¹γx)_∞)`. At compact open level `K`, these are the forms in that model over `ℂ`,
-  in the coordinates `φ(γ_f g) = ρ(γ_∞)φ(g)` and `φ(gk) = φ(g)`. The space with open stabiliser
-  is their directed union under restriction, with right translation. For a character `χ` of an
-  open level `K`, its `χ`-eigenspace consists of the vectors satisfying `φ(gk) = χ(k)φ(g)`.
-  Every such vector is fixed by a compact open subgroup of `ker χ`, so this is a subspace of
-  the same smooth carrier.
+- An *algebraic modular form of weight `(κ, e)`* on `V` is an element of the directed union
+  over compact open levels of Gross's rational coefficient model of AutomorphicFormsOnReductiveGroups
+  §7.4, taken over `ℂ` for `U(J)` over `E⁺`. Read the finite adelic points in `G_f` through the
+  frame and use the coefficient action `γ ↦ ρ((x⁻¹γx)_∞)`. At compact open level `K` the
+  model gives the functions with `φ(γ_f g) = ρ(γ_∞)φ(g)` and `φ(gk) = φ(g)`. The directed
+  union is the smooth carrier for right translation, so each vector has open right stabiliser.
+  For an open subgroup `K` and a character `χ` of `K`, the *forms of level `(K, χ)`*
+  are the vectors in this smooth carrier satisfying `φ(gk) = χ(k)φ(g)`. A nonzero such
+  vector has right stabiliser intersecting `K` in `ker χ`, so `ker χ` is open and contains a
+  compact open subgroup fixing the vector. When `ker χ` is non-open the space is zero.
+  Write *forms of level `K`* for the case `χ = 1`.
 - For `l = (l_τ)`, `l_τ ∈ ℤ^n`, the *highest vector* `v⁺_l ∈ W` is the evaluation vector `ev_y` of
   IntegralRepresentationsOfGeneralLinearGroups §1.1 (e) at the array `y` with entry `1` in row `i` of block `τ` and
   column `#{j : l_{τ,j} > l_{τ,i}}`, and `0` elsewhere: a highest weight vector of `ρ_{κ,e}` for the order of the
@@ -1503,20 +1506,23 @@ IntegralRepresentationsOfGeneralLinearGroups §2.4 (c), (d) (Schur orthogonality
 of the finite stabilisers (AutomorphicFormsOnReductiveGroups §7.5, `S(J, M) ≅ ⊕_i M^{Γ_i}`): here finiteness at every
 open level with a character, an invariant positive definite form, and spanning by Hecke eigenforms.
 
-*Proof route:* for (a), use evaluation on the double cosets. At a representative `g`, the possible
-values are precisely the vectors on which each `γ ∈ Γ ∩ gKg⁻¹` acts by `χ(g⁻¹γg)`. In (b),
-use the finite stabiliser decomposition of AutomorphicFormsOnReductiveGroups §7.5 for the ordinary level
-spaces of 6.1. For an open kernel choose a compact open subgroup of it and take the `χ`-eigenspace in the resulting level
-space. A nonzero smooth vector of character `χ` forces `ker χ` to be open.
-The positive invariant form is the class integral of the invariant inner product of `W` (6.2 (a)).
+*Method of the formal proof:* (a) evaluate at representatives of the finitely many double cosets.
+At a representative `g` the allowed values are vectors on which each `γ ∈ Γ ∩ gKg⁻¹` acts
+by `χ(g⁻¹γg)`. (b) use the class integral of the invariant inner product of `W` (6.2 (a)).
 (c) an element of `K₀` outside `H` has some component `g_w ≠ 1`, an open condition, and `K₀ ∖ H` is compact, so
 finitely many places `w` suffice and form an `S`; for a minimal `S`, the splitting `g = ab` of 3.2 (b) along `{w, w̄}`
 shows that `w, w̄ ∉ S` when `K₀,w ⊂ H`; the second sentence follows, as `K₀,w` is trivial at `S` when `w, w̄ ∉ S`.
 (d) the Hecke operators at split places off `S` commute and are normal for the form of (b), the adjoint of `T_{w,j}`
 being `T_{w̄,j}`, the operator of the inverse double coset (WeilRepresentationsOnBanachSpacesOfData §9.2 (a)); so `M`
 is spanned by joint eigenvectors (WeilRepresentationsOnBanachSpacesOfData §9.2 (b)), which are Hecke eigenforms off
-`S`. For the class-set inner product, the adjointness of the operators of `KgK` and `Kg⁻¹K` is also the Hecke-adjoint
-clause of DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a.
+`S`.
+
+*Proof route:* for (b), use the finite stabiliser decomposition of AutomorphicFormsOnReductiveGroups
+§7.5 for the compact open level spaces of 6.1. If `ker χ` is open, choose a compact open
+subgroup `H ⊆ ker χ` and impose the `χ` covariance on the finite-dimensional space
+of forms fixed by `H`. Every form of level `(K, χ)` is fixed by `H`. For non-open kernel,
+§6.1 gives the zero space. In (d), the adjointness of `KgK` and `Kg⁻¹K` for the class-set
+inner product also follows from DiscreteSeriesCoefficientsAndAutomorphicMetrics §7.5a.
 
 (a) Let `G` be a topological group, `Γ → G` an injective homomorphism, `K ⊂ G` a subgroup with `(Γ, K)` of finite type,
 `χ` a character of `K` that is trivial on a neighbourhood of `1`, and `ρ` a representation of `Γ` on a

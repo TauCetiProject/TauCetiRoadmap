@@ -721,7 +721,9 @@ invariance under the unitary groups, for `n′ = n` (a) with `z = 1` is its cont
 `⟨S_κ(w)ξ, η⟩_G = ⟨ξ, S_κ(w*)η⟩_G`, and (b) bounds the operator norm of the action of `z` for these norms.
 
 The rational unitary matrices in (d) act through the representation of 1.3 on each complex factor.
-Their invariance follows from (c) after applying the specified embeddings to the unitary matrix identity.
+Each specified embedding commutes with complex conjugation by the CM field property, so applying
+the embedding to the unitary matrix identity gives a unitary complex matrix. The invariance of
+`⟨·,·⟩_G` under the resulting action follows from (c).
 
 *Needs:* 1.3, 2.1; Mathlib `Matrix.IsHermitian` (spectral theorem, for the singular values).
 
