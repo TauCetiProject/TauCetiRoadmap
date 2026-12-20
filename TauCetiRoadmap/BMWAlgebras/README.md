@@ -240,7 +240,7 @@ the empty diagram (their §2, as in the proof of Proposition 3.1), and a nonzero
 `∅`. Define the **Dubrovnik invariant** `D_Λ : MT_0 ≃ₗ[Λ] Λ` with `D_Λ(∅) = 1`; then `D` is
 `D_Λ` followed by `Λ → T`. Prove `e(D_Λ(K)) = δ^{μ(K)}` (Proposition 4.1).
 
-*Needs:* 2.1, 2.2, 0.1; GeometricTopology 4.6.1 (the regular-isotopy construction and the
+*Needs:* 2.1, 2.2, 0.1; GeometricTopology §4.6.1 (the regular-isotopy construction and the
 split-union law).
 
 **Checks.**
@@ -485,7 +485,7 @@ elements it contains, with explicit labels, and Corollary 1.7: `S^{sy}_K(2m, n) 
 for `π` the dominant weights of `V^{⊗n}` and every commutative `A`-algebra `K` (both from
 Theorem 1.4 and a dimension count over fields, as in the proof of Corollary 4.20).
 
-*Needs:* 7.2; QuantumEnvelopingAlgebras 5.3; QuantumGroupsAtRootsOfUnity 6.3.
+*Needs:* 7.2; QuantumEnvelopingAlgebras §5.3; QuantumGroupsAtRootsOfUnity §6.3.
 
 ### 7.4 The commutant of `U_K`
 
@@ -521,7 +521,7 @@ hyperalgebra `U_K(sp₂ₘ)` (QuantumEnvelopingAlgebras 3.3, the Kostant form) i
 `U_K(sp₂ₘ)`. The commutant of the group `Matrix.symplecticGroup (Fin m) K` over an infinite field
 `K` is SchurWeyl §9.3's symplectic first fundamental theorem and is not stated here.
 
-*Needs:* 7.2, 7.4, 4.2; QuantumEnvelopingAlgebras 3.3; Tau Ceti `TauCeti.brauerActionSymp`,
+*Needs:* 7.2, 7.4, 4.2; QuantumEnvelopingAlgebras §3.3; Tau Ceti `TauCeti.brauerActionSymp`,
 `TauCeti.BrauerDiagram.symplecticActionMatrix`, `TauCeti.symplecticPermTensorAction`,
 `TauCeti.symplecticCupCapAt`.
 
