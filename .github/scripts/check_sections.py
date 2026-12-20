@@ -45,24 +45,25 @@ that the change edits or deletes loses ids in the same way, though it is not its
 roadmaps' READMEs are compared, and no other README is read for a lost id. A README that REV does not have is held to
 everything: every finding in it is new, and its NO-NEEDS and UNSECTIONED findings are errors.
 
-With `--pending REV` (repeatable), a commit of the local repository that the caller has fetched, the head
-of an open pull request this change depends on, it reads besides this checkout what REV supplies. A roadmap
-REV adds, a directory under TauCetiRoadmap/ with a README.md at REV whose name no roadmap here has, active
-or archived, is read beside this checkout. A revision REV makes of an active roadmap here, at the same path,
-is read in place of this checkout's: when its README.md or metadata.toml differ from those of this checkout
-and from those at the merge base of REV and HEAD (at the `--base` REV, or HEAD without one, when that merge
-base is not in the local repository, as in a shallow clone), and this checkout leaves the roadmap as it is
-at the `--base` REV (without one, at that merge base). When this checkout changes the roadmap too, its own
-is read, and a note on standard error says so; a roadmap two REVs supply differently is not read at all,
-with a note. Of REV only those roadmaps' README.md and metadata.toml are read, as data (`git ls-tree` and
-`git cat-file`): nothing of REV is checked out or run, and its goals/cycle-exceptions.toml is not read. An
-UNRESOLVED finding in a roadmap no REV supplies, the same reference at the same line read with the
-suppliers, that then resolves to a unit of a supplier, is printed as PENDING instead. A cycle through a
-unit of a supplier with a member in a roadmap checked (with `--base`, in a README the change touches), and
-whose units this checkout alone does not have in one cycle group, is a CYCLE, with ` (through pending
-<Roadmap> at <rev>)` at the end of its line. Every other finding, and with `--base` what is new and what
-ids are lost, is read from this checkout alone: a revision that removes or renumbers an id cited here adds
-no finding. Without `--pending` the output is as it was, and the summary names no PENDING.
+With `--pending REV` (repeatable), a commit of the local repository that the caller has fetched, the head of
+an open pull request this change depends on, it reads besides this checkout what REV supplies. A roadmap REV
+adds, a directory under TauCetiRoadmap/ with a README.md at REV whose name no roadmap here has, active or
+archived, is read beside this checkout. A revision REV makes of an active roadmap here, at the same path, is
+read in place of this checkout's: when REV changes its README.md or metadata.toml against the merge base of
+REV and HEAD, they differ from this checkout's, and this checkout leaves the roadmap as it is at the
+`--base` REV (without one, at that merge base). When this checkout changes the roadmap too, its own is read,
+and a note on standard error says so. A REV whose merge base with HEAD is not in the local repository (a
+shallow clone needs `git fetch --filter=tree:0 --unshallow`) revises nothing, with a note; a roadmap two
+REVs supply differently is not read at all, with a note. Of REV only those roadmaps' README.md and
+metadata.toml are read, as data (`git ls-tree`, `git diff-tree` and `git cat-file`): nothing of REV is
+checked out or run, and its goals/cycle-exceptions.toml is not read. An UNRESOLVED finding in a roadmap no
+REV supplies, the same reference at the same line read with the suppliers, that then resolves to a unit of a
+supplier, is printed as PENDING instead. A cycle through a unit of a supplier with a member in a roadmap
+checked (with `--base`, in a README the change touches), and whose units this checkout alone does not have
+in one cycle group, is a CYCLE, with ` (through pending <Roadmap> at <rev>)` at the end of its line. Every
+other finding, and with `--base` what is new and what ids are lost, is read from this checkout alone: a
+revision that removes or renumbers an id cited here adds no finding. Without `--pending` the output is as it
+was, and the summary names no PENDING.
 """
 
 from __future__ import annotations
@@ -325,44 +326,65 @@ def here(rel: str) -> dict[str, str]:
     return dict(zip(names, r.stdout.decode().split()))
 
 
+def files_of(rev: str, rel: str) -> dict[str, str]:
+    """The roadmap directory `rel` at the commit `rev`, as `roadmap_files` gives it."""
+    r = git("ls-tree", "-z", rev, "--", f"{rel}/README.md", f"{rel}/metadata.toml")
+    r.check_returncode()
+    out = {}
+    for entry in filter(None, r.stdout.split(b"\0")):
+        meta, _tab, path = entry.partition(b"\t")
+        mode, kind, sha = meta.split()
+        if kind == b"blob" and mode in (b"100644", b"100755"):
+            out[path.decode("utf-8", "replace").rpartition("/")[2]] = sha.decode()
+    return out
+
+
+def changed_since(start: str, rev: str) -> set[str]:
+    """The roadmap directories whose README.md or metadata.toml the commit `rev` changes against `start`, by `git
+    diff-tree`, which reads only the trees along the paths that differ."""
+    r = git("diff-tree", "-r", "--name-only", "-z", "--no-renames", start, rev, "--", gu.ROADMAP_DIR)
+    r.check_returncode()
+    return {path.rpartition("/")[0] for path in filter(None, r.stdout.decode("utf-8", "replace").split("\0"))
+            if path.rpartition("/")[2] in ("README.md", "metadata.toml")}
+
+
 def suppliers(revs: list[str], gone=(), base: str | None = None) -> dict[str, Supplier]:
     """What the commits `revs` supply, by path: the roadmaps they add, and their revisions of roadmaps this
     checkout has. Only regular files are read, by `git ls-tree`: a roadmap's README.md and metadata.toml.
 
     A commit adds each directory under TauCetiRoadmap/ (at any depth) with a README.md at the commit whose name
     no roadmap of this checkout has, active or archived, nor names in `gone`, and whose path this checkout
-    lacks. It revises an active roadmap of this checkout, at the same path, when its README.md and
-    metadata.toml differ both from this checkout's and from those at its merge base with HEAD (at `base`, or
-    HEAD without it, when the merge base is not in the local repository, as in a shallow clone): the
-    commit changes the roadmap, and this checkout lacks the change. A revision is read only when this checkout
-    leaves the roadmap as it is at `base` (without it, at that merge base); when this checkout changes it as
-    well, this checkout's is kept and a note on standard error says so. A roadmap that two commits supply with
-    different paths or text is left out, with a note."""
+    lacks. It revises an active roadmap of this checkout, at the same path, when it changes the roadmap's
+    README.md or metadata.toml against its merge base with HEAD, and they differ from this checkout's: the
+    commit changes the roadmap, and this checkout lacks the change. A commit whose merge base with HEAD is not
+    in the local repository (as in a shallow clone) revises nothing, and a note on standard error says so. A
+    revision is read only when this checkout leaves the roadmap as it is at `base` (without it, at that merge
+    base); when this checkout changes it as well, this checkout's is kept, with a note. A roadmap that two
+    commits supply with different paths or text is left out, with a note."""
     taken = {e.name for e in Ids(ROOT).entries} | set(gone)
     by_name: dict[str, Supplier | None] = {}
-    at: dict[str, dict] = {}            # a commit -> roadmap_files of it, read once
-
-    def files_at(rev: str) -> dict[str, dict[str, str]]:
-        if rev not in at:
-            at[rev] = roadmap_files(rev)
-        return at[rev]
-    fallback = base or "HEAD"
     for rev in revs:
-        files = files_at(rev)
+        files = roadmap_files(rev)
         mb = git("merge-base", "HEAD", rev)
-        start = mb.stdout.decode().strip() if mb.returncode == 0 and mb.stdout.strip() else fallback
+        start = mb.stdout.decode().strip() if mb.returncode == 0 else ""
+        if start:
+            changed = changed_since(start, rev)
+        else:
+            changed = set()
+            print(f"note: --pending: {rev[:12]} has no merge base with HEAD in the local repository: its revisions "
+                  f"of roadmaps here are not read", file=sys.stderr)
         for rel, got in sorted(files.items()):
             name = rel.rsplit("/", 1)[-1]
             if "README.md" not in got:
                 continue
             revises = False
             if (ROOT / rel).exists():
-                if not (ROOT / rel / "README.md").is_file() or got == files_at(start).get(rel, {}):
+                if rel not in changed or not (ROOT / rel / "README.md").is_file():
                     continue
                 mine = here(rel)
                 if got == mine:
                     continue
-                if mine != files_at(base or start).get(rel, {}):
+                if mine != files_of(base or start, rel):
                     print(f"note: --pending: {rev[:12]} and this checkout both change {rel}: "
                           f"this checkout's is read", file=sys.stderr)
                     continue
@@ -547,8 +569,8 @@ def main(argv: list[str]) -> int:
     p.add_argument("--strict", action="store_true", help="NO-NEEDS and UNSECTIONED are errors")
     p.add_argument("--pending", metavar="REV", action="append", default=[],
                    help="a commit of the local repository, the head of an open pull request this one depends on: "
-                        "a citation that only a roadmap it adds, or its revision of a roadmap this change leaves alone, "
-                        "resolves is PENDING, not UNRESOLVED (repeatable)")
+                        "a citation that only a roadmap it adds, or its revision of a roadmap this change leaves "
+                        "alone, resolves is PENDING, not UNRESOLVED (repeatable)")
     p.add_argument("--layer-limit", type=int, default=LAYER_LIMIT, metavar="N",
                    help=f"characters of a layer without sections before it is reported (default {LAYER_LIMIT})")
     args = p.parse_args(argv)

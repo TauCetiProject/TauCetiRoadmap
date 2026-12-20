@@ -22,9 +22,11 @@ name: Goals
 # roadmap another open pull request adds, or sections it adds to a roadmap this pull request leaves
 # alone, names that pull request in a block of its description,
 # `<!-- depends-on -->` ... `<!-- /depends-on -->`: the job fetches the head of each `#N` the block
-# names (at most twenty, as data: nothing of it is checked out or run) and passes it as `--pending`, so
-# that a citation that the supplier's roadmap resolves is PENDING, not an error, while a cycle through
-# that roadmap still is. Editing the description runs the workflow again.
+# names (at most twenty, as data: nothing of it is checked out or run), then the history of commits
+# without their trees (`--filter=tree:0 --unshallow`) so that each head's merge base can be found, and
+# passes each head as `--pending`, so that a citation that the supplier's roadmap resolves is PENDING,
+# not an error, while a cycle through that roadmap still is. Editing the description runs the workflow
+# again.
 #
 # `check` runs when the pull request touches anything besides roadmaps and goals/fingerprint-changes/:
 # the generator's tests pass, and the committed items files and goals/DIAGNOSTICS.md equal what the
@@ -113,13 +115,21 @@ jobs:
                    /<!-- depends-on -->/ { on = 1; block = "" }' \
             | grep -oE '#[0-9]{1,7}\b' | tr -d '#' | awk '!seen[$0]++' | head -n 20 || true)
           pending=()
+          fetched=()
           for n in $numbers; do
             if git fetch --no-tags --quiet --depth=1 origin "+refs/pull/$n/head:refs/pending/$n"; then
               pending+=(--pending "$(git rev-parse "refs/pending/$n^{commit}")")
+              fetched+=("+refs/pull/$n/head:refs/pending/$n")
             else
               echo "::notice::could not fetch the head of pull request #$n: its roadmaps are not read"
             fi
           done
+          # the commits without their trees, for the merge base of each head with HEAD: a supplier's revision
+          # of a roadmap this change leaves alone is read only against it
+          if [ ${#fetched[@]} -gt 0 ] \
+              && ! git fetch --no-tags --quiet --filter=tree:0 --unshallow origin "${fetched[@]}"; then
+            echo "::notice::could not fetch the history: revisions of roadmaps by the pull requests named are not read"
+          fi
           { echo "## Section check"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           status=0
           python3 .github/scripts/check_sections.py --base HEAD^1 "${pending[@]}" | tee -a "$GITHUB_STEP_SUMMARY" \

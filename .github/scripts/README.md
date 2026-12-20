@@ -246,12 +246,13 @@ depends on, fetched by the caller. The roadmaps REV adds, directories under
 archived, are read beside the working tree, and REV's revision of a roadmap
 the working tree has is read in place of the working tree's: their `README.md`
 and `metadata.toml` only, from REV's objects, with nothing of REV checked out
-or run. A revision is read when REV changes the roadmap (against its merge
-base with HEAD, or against `--base` when that merge base is not in the local
-repository, as in the shallow clone of CI), the working tree lacks the change,
-and the working tree itself leaves the roadmap as it is at `--base` (without
-`--base`, at that merge base); when both change it, the working tree's is read
-and a note says so. A roadmap two REVs supply differently is not read. An
+or run. A revision is read when REV changes the roadmap against its merge
+base with HEAD, the working tree lacks the change, and the working tree itself
+leaves the roadmap as it is at `--base` (without `--base`, at that merge base);
+when both change it, the working tree's is read and a note says so. A REV
+whose merge base is not in the local repository revises nothing (a shallow
+clone needs `git fetch --filter=tree:0 --unshallow` first, as the `sections`
+job does). A roadmap two REVs supply differently is not read. An
 UNRESOLVED reference, in a roadmap no REV supplies, that then resolves at the
 same line and as cited to a unit of a supplied roadmap is printed as PENDING
 instead, and a cycle that runs through one, with a member in a roadmap

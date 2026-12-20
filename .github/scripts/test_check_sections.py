@@ -741,19 +741,20 @@ Kato §1.4 and the bound, 1.3.
 
 
     def side(self, root: pathlib.Path, env: dict, branch: str, active: dict[str, str], parent: str = "HEAD") -> str:
-        """A commit on `branch`, off `parent`, that writes the READMEs `active`, as the head of a supplier's pull
-        request; the work tree and the index are left alone. Its id."""
+        """A commit on `branch`, off `parent` (with no parent when it is None, from HEAD's tree), that writes the
+        READMEs `active`, as the head of a supplier's pull request; the work tree and the index are left alone.
+        Its id."""
         env = dict(env, GIT_INDEX_FILE=str(self.base / f"{branch}.index"), GIT_AUTHOR_NAME="t", GIT_COMMITTER_NAME="t",
                    GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_EMAIL="t@example.invalid")
 
         def git(*args, data=None):
             return subprocess.run(["git", "-C", str(root), *args], check=True, env=env, capture_output=True,
                                   input=data, text=True).stdout.strip()
-        git("read-tree", parent)
+        git("read-tree", parent or "HEAD")
         for rel, text in active.items():
             blob = git("hash-object", "-w", "--stdin", data=text)
             git("update-index", "--add", "--cacheinfo", f"100644,{blob},TauCetiRoadmap/{rel}/README.md")
-        sha = git("commit-tree", git("write-tree"), "-p", parent, "-m", branch)
+        sha = git("commit-tree", git("write-tree"), *(("-p", parent) if parent else ()), "-m", branch)
         git("update-ref", f"refs/heads/{branch}", sha)
         return sha
 
@@ -853,6 +854,11 @@ Kato §1.4 and the bound, 1.3.
         code, output = run("--roadmap", "Delta", "--pending", sha, "--pending", other)
         self.assertEqual(code, 1, output)
         self.assertIn("revise Beta differently", output)
+        # a supplier with no merge base with HEAD here, as in a shallow clone: its revision is not read
+        orphan = self.side(root, env, "orphan", {"Beta": beta2}, parent=None)
+        code, output = run("--roadmap", "Delta", "--pending", orphan)
+        self.assertEqual(code, 1, output)
+        self.assertIn("has no merge base with HEAD", output)
         twin = self.side(root, env, "twin", {"Beta": beta2.replace("### 1.1 Base", "### 1.0 Base")})
         self.assertEqual(run("--roadmap", "Delta", "--pending", sha, "--pending", twin)[0], 0)
         # main moves on: Beta gains a section, and a supplier from before that leaves Beta alone is not read
