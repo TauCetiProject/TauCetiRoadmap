@@ -22,7 +22,8 @@ orientable smooth `3`-manifold modelled on `EuclideanSpace ℝ (Fin 3)`), irredu
 `TauCeti.IsSphereBoundsBall`, incompressibility `TauCeti.IsIncompressible` (an embedding injective
 on `π₁`), local flatness `TauCeti.IsLocallyFlat`, bicollars `TauCeti.IsBicollared`, atoroidality
 and peripheral tori `TauCeti.IsAtoroidal`, `TauCeti.IsPeripheralTorus`, JSJ decompositions
-`TauCeti.IsJSJDecomposition`, Seifert fibrations `TauCeti.IsSeifertFibered`, closed Haken
+`TauCeti.IsJSJDecomposition`, whose pieces are the connected components of the complement of the
+tori, Seifert fibrations `TauCeti.IsSeifertFibered`, closed Haken
 manifolds `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold`, ambient isotopies
 `TauCeti.AmbientIsotopy` with the homeomorphisms modulo ambient isotopy
 `TauCeti.AmbientMappingClassGroup`, Heegaard splittings `TauCeti.HeegaardSplitting` and lens spaces
@@ -31,9 +32,10 @@ manifolds `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold`, ambient iso
 Stated here: Waldhausen's isotopy theorem for homotopic incompressible surfaces in closed
 manifolds (§2.1), the gluing lemma in its closed separating form (§3.1), the Kneser–Haken bound on
 independent tori and its comparison with the number of JSJ tori (§3.2), the torus theorem for
-closed Haken manifolds (§5.3), Scott's torus theorem (§5.4), Johannson's finiteness theorems for
-closed simple Haken manifolds (§7.3), Myers' theorem on excellent knots in closed manifolds (§8.2)
-and Bonahon's uniqueness of genus-one Heegaard tori in lens spaces (§9.1).
+closed Haken manifolds (§5.3), Scott's torus theorem (§5.4), the centralizer theorem for closed
+Haken manifolds in the form of Aschenbrenner–Friedl–Wilton's Theorem 3.1 (§6.5), Johannson's
+finiteness theorems for closed simple Haken manifolds (§7.3), Myers' theorem on excellent knots in
+closed manifolds (§8.2) and Bonahon's uniqueness of genus-one Heegaard tori in lens spaces (§9.1).
 
 The following headline theorems are not stated here, each for the reason given.
 - The theorems about compact manifolds with nonempty boundary (the annulus theorem, the
@@ -49,11 +51,10 @@ The following headline theorems are not stated here, each for the reason given.
   fundamental group (§7.2): the pins have no predicate for a boundary all of whose components are
   incompressible and not spheres, which would have to be encoded through every closed surface
   embedded in the boundary.
-- The characteristic submanifold of a closed manifold, the enclosing theorem, the centralizer
-  theorem and the finite index of the mapping classes supported in the characteristic submanifold
-  (§§6.1–6.3, 6.5, 7.3): the pins have no Seifert fibred submanifold with its frontier, only Seifert
-  fibred open subsets, and the last two name a component of the characteristic submanifold in
-  their conclusions.
+- The characteristic submanifold of a closed manifold, the enclosing theorem and the finite index
+  of the mapping classes supported in the characteristic submanifold (§§6.1–6.3, 7.3): the pins
+  have no Seifert fibred submanifold with its frontier, only Seifert fibred open subsets, and the
+  last names the characteristic submanifold in its conclusion.
 - Myers' anannularity clause: in the open complement of a knot there is no boundary for a
   properly embedded annulus to end on.
 -/
@@ -164,6 +165,27 @@ theorem exists_isIncompressible_torus_or_cyclic_normal (hM : IsSphereBoundsBall 
     (∃ S : C(Circle × Circle, M), IsLocallyFlat (EuclideanSpace ℝ (Fin 2)) ℝ S ∧
         IsIncompressible S) ∨
       ∃ N : Subgroup (FundamentalGroup M x), N.Normal ∧ IsCyclic N ∧ N ≠ ⊥ := by
+  sorry
+
+/-! ## Layer 6: the characteristic submanifold -/
+
+/-- 6.5 **Centralizer theorem**, closed case (Jaco–Shalen; Aschenbrenner–Friedl–Wilton,
+*3-manifold groups*, Theorem 3.1): in a closed orientable Haken `3`-manifold with JSJ tori `T`, the
+centralizer of a nontrivial element `g` of `π₁`, when it is not cyclic, is the image of `π₁` of one
+of the JSJ tori, or lies in the image of `π₁` of a Seifert fibred component of the complement of
+the tori, in both cases up to the conjugation carried by the path `p` to the base point. -/
+theorem centralizer_eq_jsjTorus_or_le_seifertPiece
+    (hM : IsPossiblyNonorientableClosedHakenThreeManifold M) {n : ℕ}
+    {T : Fin n → C(Circle × Circle, M)} (hT : IsJSJDecomposition T) {x : M}
+    {g : FundamentalGroup M x} (hg : g ≠ 1) (hc : ¬ IsCyclic (Subgroup.centralizer {g})) :
+    (∃ (i : Fin n) (t : Circle × Circle) (p : Path (T i t) x),
+        Subgroup.centralizer {g} = ((FundamentalGroup.map (T i) t).range).map
+          (FundamentalGroup.fundamentalGroupMulEquivOfPath p).toMonoidHom) ∨
+      ∃ (U : TopologicalSpace.Opens M) (u : U),
+        (U : Set M) = connectedComponentIn (⋃ i, range (T i))ᶜ u ∧ IsSeifertFibered U ∧
+          ∃ p : Path (u : M) x, Subgroup.centralizer {g} ≤ ((FundamentalGroup.map
+            (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) u).range).map
+            (FundamentalGroup.fundamentalGroupMulEquivOfPath p).toMonoidHom := by
   sorry
 
 /-! ## Layer 7: Johannson's theorems -/

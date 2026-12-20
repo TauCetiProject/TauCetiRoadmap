@@ -8,8 +8,9 @@ Haken `3`-manifold `M` with incompressible boundary contains, up to isotopy, a u
 collar of a torus component of `∂M`, whose frontier consists of essential annuli and tori together
 with the inner boundaries of those collars, and which contains up to homotopy every essential map of
 a Seifert fibred space or an `I`-bundle into `M` (the **enclosing theorem**). The pieces of the
-complement are atoroidal and acylindrical, apart from product regions `T² × [0, 1]` or `A × [0, 1]`
-between two parallel frontier components of `Σ`. When `∂M` consists of tori, the frontier tori of
+complement, apart from product regions `T² × [0, 1]` or `A × [0, 1]` between two parallel frontier
+components of `Σ`, are atoroidal, and acylindrical once their frontier is taken as the paring
+locus (pared acylindrical). When `∂M` consists of tori, the frontier tori of
 `Σ` that are not inner boundaries of collars are the JSJ tori.
 
 The headline theorems are these.
@@ -49,12 +50,11 @@ The headline theorems are these.
   isotopic, and every diffeomorphism is isotopic to one preserving the standard Heegaard torus.
 
 The roadmap builds on GeometricTopology Layer 8, which supplies Dehn's lemma and the loop theorem,
-Kneser–Haken finiteness, Haken hierarchies, normal surfaces relative to boundary patterns and
-Seifert fibred spaces with their vertical and horizontal surfaces; on GeometricTopologyPartII
-Layer 8, which proves the JSJ theorems for closed and torus-boundary manifolds and
-Waldhausen's isotopy theorem for homeomorphisms; on SeifertFiberedSpaces, for base orbifolds,
-`I`-bundles and the twisted `I`-bundle over the Klein bottle; and on GraphManifolds and
-GraphsOfSpaces for gluing along boundary tori and surfaces with van Kampen's theorem. It supplies
+Kneser–Haken finiteness, Haken hierarchies, normal surfaces relative to boundary patterns,
+Seifert fibred spaces with their vertical and horizontal surfaces, and the JSJ theorems for closed
+and torus-boundary manifolds; on GraphManifolds, for Seifert fibred spaces with boundary, their
+horizontal surfaces and fundamental groups, and gluing along boundary tori; and on GraphsOfSpaces
+for gluing along surfaces with van Kampen's theorem. It supplies
 the positivity of the universal pairing in dimension three (PositivityOfUniversalPairings) with the
 relative characteristic submanifold and the gluing lemmas, TopologicalQuantumFieldTheories with
 excellent knots and the gluing lemma, TamenessAndTheCoveringTheorem with the union lemma for
@@ -111,8 +111,8 @@ excellent `1`-manifolds, and Layer 9 Bonahon's theorem on lens spaces.
   in `M` is `∂`-parallel. For a surface `S ⊂ ∂M`, `M` is *acylindrical relative to `S`* when every
   incompressible annulus in `M` with boundary in `S` is parallel into `S` (relative to its
   boundary); *acylindrical* means relative to `∂M`. The interior form of atoroidality,
-  `TauCeti.IsAtoroidal` of `int M`, is compared with this one by GeometricTopologyPartII
-  §8.2 for torus boundary. *Homotopically atoroidal* means that every subgroup of `π₁(M)`
+  `TauCeti.IsAtoroidal` of `int M`, is compared with this one by GeometricTopology §8.5.1
+  for torus boundary. *Homotopically atoroidal* means that every subgroup of `π₁(M)`
   isomorphic to `ℤ²` is conjugate into `π₁` of a boundary component; it implies atoroidality
   (§2.3), and the converse fails (§1.3's Check).
 - **Essential maps.** A map `f : (A, ∂A) → (M, ∂M)` of an annulus, or `f : T² → M` of a torus, is
@@ -127,11 +127,14 @@ excellent `1`-manifolds, and Layer 9 Bonahon's theorem on lens spaces.
   `(S¹ × D², ∅)` mapped around a closed geodesic is injective on `π₁` and not homotopic into
   `∂M = ∅`; Aschenbrenner–Friedl–Wilton's Theorem 1.8 excludes `S¹ × D²` and `S¹ × S²` likewise.
 - **Seifert fibred spaces and `I`-bundles.** Seifert fibrations are Tau Ceti's
-  (`TauCeti.IsSeifertFibration`), with base orbifolds as in SeifertFiberedSpaces §2.1.
-  `I`-bundles, their horizontal boundary `∂ₕN` and vertical boundary `∂ᵥN`, products and twisted
-  bundles, `F ×~ I`, and `K̃ = K ×~ I` (the orientable twisted `I`-bundle over the Klein bottle) are
-  SeifertFiberedSpaces Conventions. In an orientable `M` every `I`-bundle is the orientable
-  one over its base.
+  (`TauCeti.IsSeifertFibration`), with base orbifolds as in GeometricTopology §8.4 and
+  GraphManifolds §2.1. An *`I`-bundle* `N` over a compact surface `B` is a fibre bundle `N → B`
+  with fibre `[0, 1]`; its *horizontal boundary* `∂ₕN` is the subbundle of endpoints of the fibres,
+  a two-sheeted cover of `B`, and its *vertical boundary* `∂ᵥN` is the part over `∂B`. It is the
+  product `B × [0, 1]` or *twisted*; `F ×~ I` is the orientable twisted `I`-bundle over a
+  nonorientable surface `F`, whose horizontal boundary is the orientation double cover of `F`, and
+  `K̃ = K ×~ I` is the one over the Klein bottle. In an orientable `M` every `I`-bundle is the
+  orientable one over its base.
 - **Seifert pairs.** GraphManifolds uses "Seifert pair" for the local invariant `(α, β)` of a fibre
   (its Convention 5). Here the term is Jaco–Shalen's, and is always written *JS pair* to avoid the
   clash: a pair `(X, Φ)` of a compact `3`-manifold and a surface `Φ ⊂ ∂X`, either a *Seifert JS
@@ -201,7 +204,7 @@ form. Prove: an atoroidal irreducible `M` stays atoroidal after removing a colla
 component, and the same for anannular and acylindrical; an incompressible torus in `M` is
 `∂`-parallel exactly when it is isotopic into a collar of a boundary torus; for `M` with
 torus boundary, `M` is atoroidal in this sense exactly when the interior is atoroidal in the sense
-of `TauCeti.IsAtoroidal` (GeometricTopologyPartII §8.2).
+of `TauCeti.IsAtoroidal` (GeometricTopology §8.5.1).
 
 **Checks.**
 - *Figure-eight exterior.* It is atoroidal and anannular (its interior is hyperbolic,
@@ -214,7 +217,7 @@ of `TauCeti.IsAtoroidal` (GeometricTopologyPartII §8.2).
   generated by the fibre and a lift of an infinite-order element of the triangle group.
 - *`T³`.* It is not atoroidal: a coordinate torus is incompressible and there is no boundary.
 
-*Needs:* §§1.1–1.2; GeometricTopology §§7.3, 8.3.1, 8.4; GeometricTopologyPartII §8.2.
+*Needs:* §§1.1–1.2; GeometricTopology §§7.3, 8.3.1, 8.4, 8.5.1.
 
 ### 1.4 Boundary patterns
 
@@ -260,22 +263,33 @@ three-dimensional manifolds*, in *The Smith Conjecture*, Academic Press (1984), 
 incompressible annuli and tori containing every torus component of `∂M`, such that every subgroup
 of `π₁(M)` isomorphic to `ℤ²` is conjugate into `π₁` of a component of `P`, and every
 `π₁`-injective map `(S¹ × [0, 1], S¹ × {0, 1}) → (M, P)` is homotopic relative to the boundary
-into `P`. It is *pared acylindrical* when `∂M ∖ P` is incompressible and `M` is acylindrical
-relative to `∂M ∖ P`. A boundary pattern is attached to `(M, P)` by taking the components of `P`
-and of `∂M ∖ int P`. Prove that the conditions are invariant under isotopy of `P` in `∂M`.
+into `P`. It is *pared acylindrical* when `∂M ∖ int P` is incompressible and every `π₁`-injective
+map `(S¹ × [0, 1], S¹ × {0, 1}) → (M, ∂M ∖ int P)` is homotopic relative to the boundary into
+`∂M` (Thurston's condition, on maps rather than embedded annuli). A boundary pattern is attached to
+`(M, P)` by taking the components of `P` and of `∂M ∖ int P`. Prove that the conditions are
+invariant under isotopy of `P` in `∂M`.
 
 **Checks.**
 - *Cusped hyperbolic.* For the compact core of a finite-volume hyperbolic `3`-manifold with torus
   boundary, `(M, ∂M)` is a pared manifold (every `ℤ²` is peripheral, GeometricTopology §7.3).
 - *`P` must contain the tori.* `(T² × [0, 1], ∅)` fails the `ℤ²` condition, and `T² × [0, 1]`
   with `P = ∂M` fails the annulus condition through `c × [0, 1]`.
+- *Maps, not embeddings.* For a pair of pants `P₀` and `M = P₀ × [0, 1]`, `(M, ∂P₀ × [0, 1])` is
+  a pared manifold with `P₀ × {0, 1}` incompressible: `π₁(M)` is free of rank `2`, powers of
+  distinct boundary curves of `P₀` are not conjugate, and a power of a boundary curve has
+  centralizer generated by that curve. Every simple closed curve of `P₀` is peripheral, so by §2.2
+  no annulus with boundary in `P₀ × {0, 1}` is essential, and every incompressible one is parallel
+  into `∂M`. The map `(θ, t) ↦ (γ(θ), t)` for a figure-eight curve `γ` of `P₀` is `π₁`-injective,
+  and it is not homotopic relative to the boundary into `∂M`, since `γ × {0}` and `γ × {1}` are not
+  freely homotopic in the genus-`2` surface `∂M`; so the pair is not pared acylindrical, although
+  the condition on embedded annuli holds.
 
 *Needs:* §§1.1–1.4; GeometricTopology §7.3.
 
 ### Dependencies
 
-GeometricTopology §§7.3, 8.1–8.4, 8.3.1, 11.2; GeometricTopologyPartII §8.2; Tau Ceti
-`TauCeti.IsIncompressible`, `TauCeti.IsHakenSurfaceEmbedding`, `TauCeti.IsBicollared`.
+GeometricTopology §§7.3, 8.1–8.4, 8.3.1, 8.5.1, 11.2; Tau Ceti `TauCeti.IsIncompressible`,
+`TauCeti.IsHakenSurfaceEmbedding`, `TauCeti.IsBicollared`.
 
 ## Layer 2: product regions and `I`-bundles
 
@@ -323,7 +337,9 @@ two-sided curve or properly embedded arc of `B`) or a *horizontal* one (transver
 covering `B`); an essential annulus with boundary in `∂ₕN` is vertical, over an essential
 two-sided curve of `B`; consequently an `I`-bundle over `B` with `χ(B) < 0` is
 not acylindrical relative to `∂ₕN`. Prove that `∂ₕN` is incompressible exactly when `B` is not a
-disc, a sphere or a projective plane (SeifertFiberedSpaces §3.3).
+disc, a sphere or a projective plane: `∂ₕN → B` is a two-sheeted cover and `N → B` a homotopy
+equivalence, so `∂ₕN` is injective on `π₁`, and by §1.1 it is incompressible unless a component is
+a disc or a sphere, which happens exactly for these three bases.
 
 **Checks.**
 - *Product over a pair of pants.* In `P × [0, 1]` the vertical squares (discs) over the three
@@ -332,17 +348,16 @@ disc, a sphere or a projective plane (SeifertFiberedSpaces §3.3).
   two-sided essential curve, so the twisted bundle `B ×~ I`, whose boundary is connected, contains
   an essential vertical annulus.
 
-*Needs:* §§1.2, 1.4, 2.1; SeifertFiberedSpaces §3.3; GeometricTopology §1.7.
+*Needs:* §§1.1, 1.2, 1.4, 2.1; GeometricTopology §1.7.
 
 ### 2.3 The `I`-bundle theorem
 
 Prove: let `M` be compact orientable irreducible and `F` a component of `∂M`, not a sphere,
 incompressible, with `π₁(F) → π₁(M)` of finite index `n`. Then `n = 1` and there is a homeomorphism
 `M ≅ F × [0, 1]` carrying `F` to `F × {0}`, or `n = 2` and `M` is the twisted `I`-bundle over a
-closed nonorientable surface `B` with `∂ₕM = F` (Hempel, *3-Manifolds*, Theorem 10.5, as
-SeifertFiberedSpaces §3.3 also cites it; the book was not available to check its exact
-hypotheses, and the first Check below shows that a statement for subsurfaces `F ⊂ ∂M` needs an extra
-hypothesis). Deduce: an irreducible `M` with incompressible boundary homotopy equivalent to a closed
+closed nonorientable surface `B` with `∂ₕM = F` (Hempel, *3-Manifolds*, Theorem 10.5; the first
+Check below shows that a statement for subsurfaces `F ⊂ ∂M` needs an extra hypothesis). Deduce:
+an irreducible `M` with incompressible boundary homotopy equivalent to a closed
 surface `B ≠ S², P²` is an `I`-bundle over `B`; if a component of `M ∖∖ F`, for `F` a closed
 incompressible surface, has `π₁` equal to the image of `π₁` of a copy of `F` in its boundary, it is
 a product region. Deduce also that *homotopically atoroidal implies atoroidal*: let `T ⊂ M` be an
@@ -367,12 +382,11 @@ order `n ≤ 2`.
 - *`K̃`.* For the twisted `I`-bundle over the Klein bottle, `π₁(∂K̃) = ℤ²` has index `2` in the
   Klein bottle group.
 
-*Needs:* §§2.1–2.2; GeometricTopology §§8.3, 8.3.1; SeifertFiberedSpaces §3.3.
+*Needs:* §§2.1–2.2; GeometricTopology §§8.3, 8.3.1.
 
 ### Dependencies
 
-Layer 1; GeometricTopology §§1.7, 3.3, 8.3, 8.3.1; GraphsOfSpaces §6.1; SeifertFiberedSpaces
-§3.3.
+Layer 1; GeometricTopology §§1.7, 3.3, 8.3, 8.3.1; GraphsOfSpaces §6.1.
 
 ## Layer 3: gluing and finiteness
 
@@ -437,7 +451,7 @@ Prove, for compact irreducible `M`:
   complexity `c_S` (Definition 4.20), "the maximum number of pairwise disjoint pairwise
   non-isotopic incompressible tori".
 - *Comparison with JSJ.* For closed orientable irreducible `M`, the tori of a JSJ decomposition
-  (GeometricTopologyPartII §8.1) form an independent family, so their number `m'` satisfies
+  (GeometricTopology §8.5) form an independent family, so their number `m'` satisfies
   `m' ≤ m`; two isotopic JSJ tori would cobound a product region whose removal from the family
   leaves a torus decomposition, contradicting minimality.
 - *The same for annuli.* For `M` with incompressible boundary the number of disjoint pairwise
@@ -455,8 +469,8 @@ families.
   decomposition of `Σ_g` give `m = 3g − 3`, while the JSJ family is empty, `m' = 0`.
 - *Anosov torus bundle.* `m = m' = 1`.
 
-*Needs:* §§1.2, 2.1; GeometricTopology §§8.2, 8.3.1, 11.2; GeometricTopologyPartII §8.1; Tau
-Ceti `TauCeti.IsJSJDecomposition`, `TauCeti.AmbientIsotopy`.
+*Needs:* §§1.2, 2.1; GeometricTopology §§8.2, 8.3.1, 8.5, 11.2; Tau Ceti
+`TauCeti.IsJSJDecomposition`, `TauCeti.AmbientIsotopy`.
 
 ### 3.3 The union lemma for acylindrical caps
 
@@ -475,7 +489,8 @@ along `F_i ≅ ∂N_i` by an orientation-reversing homeomorphism; let `W = C ∪
   of `∂C`, which is a component of `∂W`;
 - `W` is not Seifert fibred: an incompressible surface of genus `≥ 2` in an irreducible Seifert
   fibred space is horizontal (GeometricTopology §8.4), so cutting along `F_i` would make `N_i` an
-  `I`-bundle with connected horizontal boundary, which is not acylindrical (§2.2);
+  `I`-bundle (GraphManifolds §2.8) with connected horizontal boundary, which is not acylindrical
+  (§2.2);
 - `W` is Haken.
 
 This is the topological lemma by which TamenessAndTheCoveringTheorem proves that a finitely
@@ -495,12 +510,12 @@ structure on `W` are not part of this section.
   `N`, glued so that `W` is the double of `N` along its boundary, `W` is the orientable circle
   bundle over `B`, which is Seifert fibred.
 
-*Needs:* §§2.2, 3.1; GeometricTopology §8.4; SeifertFiberedSpaces §3.1.
+*Needs:* §§2.2, 3.1; GeometricTopology §8.4; GraphManifolds §2.8.
 
 ### Dependencies
 
-Layers 1–2; GraphsOfSpaces §§6.1–6.2; GraphManifolds §1.3; GeometricTopology §§1.3, 8.1–8.4,
-8.3.1, 11.2; GeometricTopologyPartII §8.1; SeifertFiberedSpaces §3.1.
+Layers 1–2; GraphsOfSpaces §§5.1, 6.1–6.2; GraphManifolds §§1.3, 2.8; GeometricTopology §§1.3,
+8.1–8.5, 8.3.1, 11.2.
 
 ## Layer 4: Seifert pairs and `I`-pairs
 
@@ -513,7 +528,7 @@ unless `X` is `S¹ × D²`, `T² × [0, 1]` or `K̃`, in which it is vertical fo
 (Hatcher, Lemma 1.16 and Proposition 1.14, with boundary patterns). For closed `X`, every
 incompressible torus is isotopic to a vertical torus or to a horizontal one, and horizontal tori
 occur exactly when the base orbifold is Euclidean and the Euler number is `0` (GeometricTopology
-§8.4's vertical and horizontal surfaces; SeifertFiberedSpaces §3.1); the restrictions of two
+§8.4's vertical and horizontal surfaces; GraphManifolds §2.8); the restrictions of two
 fibrations of `X` to `∂X` are isotopic unless `X` is one of these three (Hatcher, Lemma 1.17); an
 atoroidal compact irreducible manifold containing an essential annulus with boundary on tori is
 Seifert fibred (Hatcher, Lemma 1.18), and its generalization with a boundary pattern.
@@ -527,19 +542,18 @@ Seifert fibred (Hatcher, Lemma 1.18), and its generalization with a boundary pat
   `S²(2, 3, 6)` with Euler number `0`, has its fibre torus horizontal and incompressible; it is
   not isotopic to a vertical torus, `S²(2, 3, 6)` having no essential curve.
 
-*Needs:* §§1.2–1.4; GeometricTopology §8.4; SeifertFiberedSpaces §§2.1, 3.1, 3.4;
-GeometricTopologyPartII §8.1.
+*Needs:* §§1.2–1.4; GeometricTopology §8.4; GraphManifolds §§2.1, 2.8.
 
 ### 4.2 JS pairs
 
 A **Seifert JS pair** is `(X, Φ)` with `X` compact orientable Seifert fibred and `Φ ⊂ ∂X` a union
 of fibred annuli and tori; an **`I`-pair** is `(X, ∂ₕX)` for an `I`-bundle `X` over a compact
 surface. A JS pair `(X, Φ)` in `(M, ∂M)` is a submanifold `X ⊂ M` with `X ∩ ∂M = Φ` whose
-frontier is a union of essential annuli and tori of `M`, except that, by the collar convention
+frontier is a union of properly embedded annuli and tori of `M`; by the collar convention
 (Conventions), a component of `X` may be a collar `T × [0, 1]` of a torus component `T` of `∂M`
-(a Seifert JS pair with `Φ = T × {0}`), whose frontier torus `T × {1}` is `∂`-parallel; it is
-*essential* when, in addition, every frontier component other than such a `T × {1}` is essential
-and no two components of `X` meet. **Product components are allowed**: a component of `X` may be
+(a Seifert JS pair with `Φ = T × {0}`), whose frontier torus `T × {1}` is `∂`-parallel. It is
+*essential* when every frontier component other than such a `T × {1}` is essential and no two
+components of `X` meet. **Product components are allowed**: a component of `X` may be
 a product region `A × [0, 1]` or `T² × [0, 1]` between two parallel frontier components, for
 example a *rectangle* `A × [0, 1]` with `A` an annulus, `(∂A) × [0, 1]` its frontier and
 `A × {0, 1} ⊂ ∂M`, which is an `I`-pair over the annulus `A`, or the collar of a JSJ torus lying
@@ -547,8 +561,8 @@ between two simple pieces (AFW's item (3)). This is the convention of Jaco–Sha
 AFW, it is the one used in §§6.1–6.6, and §6.4 lists rectangles among the components of `Σ`.
 Prove:
 an `I`-pair over an annulus or a Möbius band is also a Seifert JS pair (`A × [0, 1]` and
-the twisted `I`-bundle over the Möbius band, a solid torus fibred with one exceptional fibre of
-multiplicity `2`, SeifertFiberedSpaces §3.3); the regular neighbourhood of a
+the twisted `I`-bundle over the Möbius band, a solid torus whose core is an exceptional fibre of
+multiplicity `2`, the model `V(1, 2)` of GraphManifolds §2.2); the regular neighbourhood of a
 vertical essential annulus or torus in a Seifert JS pair is a Seifert JS pair; the union of two
 essential JS pairs meeting along frontier annuli whose fibrations agree is an essential JS pair.
 
@@ -564,7 +578,7 @@ essential JS pairs meeting along frontier annuli whose fibrations agree is an es
 - *`I`-bundle over a disc.* `(D² × [0, 1], D² × {0, 1})` is an `I`-pair, inessential because its
   frontier annulus `∂D² × [0, 1]` is compressible.
 
-*Needs:* §§1.2, 2.2, 4.1; SeifertFiberedSpaces §3.3.
+*Needs:* §§1.2, 2.2, 4.1; GraphManifolds §2.2.
 
 ### 4.3 Small pieces
 
@@ -577,9 +591,9 @@ submanifold and its users need:
   every other case the solid torus has one Seifert structure compatible with its annuli (the
   mathematics of Calegari–Freedman–Walker's Convention 4.14);
 - `K̃` has the two fibrations, over the disc with two cone points of order `2` and over the
-  Möbius band with no exceptional fibre (SeifertFiberedSpaces §3.4), and as a JS pair
-  meeting `∂M` in annuli it is a Seifert JS pair for exactly those of the two fibrations whose
-  fibres are isotopic to the cores of the annuli, and for neither otherwise
+  Möbius band with no exceptional fibre (GeometricTopology §8.4, from Hatcher, Theorem 2.3), and
+  as a JS pair meeting `∂M` in annuli it is a Seifert JS pair for exactly those of the two
+  fibrations whose fibres are isotopic to the cores of the annuli, and for neither otherwise
   (Calegari–Freedman–Walker, before Convention 4.16);
 - `T² × [0, 1]` with `Φ = T² × {0, 1}` is an `I`-pair, and with `Φ` a union of parallel annuli in
   one end it is a Seifert JS pair for the fibration by circles parallel to them.
@@ -588,12 +602,11 @@ submanifold and its users need:
 - *The two solid tori of degree `2`.* The first meets `∂M` in two annuli and the second in one,
   so they are distinguished by `Φ`, as Calegari–Freedman–Walker distinguish them.
 
-*Needs:* §§4.1–4.2; SeifertFiberedSpaces §§3.3, 3.4.
+*Needs:* §§4.1–4.2; GeometricTopology §8.4; GraphManifolds §2.2.
 
 ### Dependencies
 
-Layers 1–2; GeometricTopology §8.4; GeometricTopologyPartII §8.1; SeifertFiberedSpaces
-§§2.1, 3.1, 3.3, 3.4.
+Layers 1–2; GeometricTopology §8.4; GraphManifolds §§2.1, 2.2, 2.8.
 
 ## Layer 5: the annulus and torus theorems
 
@@ -670,8 +683,8 @@ is parallel into `P`). Requiring only that essential annuli be parallel into `P`
 **Checks.**
 - *The Seifert alternative is needed.* Let `M` be the closed orientable Seifert fibred space
   over `S²(3, 6, 6)` with fibre invariants `(3, −1)`, `(6, 1)`, `(6, 1)`, so Euler number
-  `−1/3 + 1/6 + 1/6 = 0`. Euler number `0` gives a horizontal surface (SeifertFiberedSpaces
-  §3.1), of genus `≥ 2` as the base is hyperbolic, so `M` is Haken; `π₁(M)` contains `ℤ²`
+  `−1/3 + 1/6 + 1/6 = 0`. Euler number `0` gives a horizontal surface (GraphManifolds
+  §2.8), of genus `≥ 2` as the base is hyperbolic, so `M` is Haken; `π₁(M)` contains `ℤ²`
   (the fibre and a lift of an infinite-order element of the base group); and `M` contains no
   incompressible torus, the base having no essential curve and no horizontal torus existing.
 - *The Haken hypothesis.* `Σ(2, 3, 7)` (§1.3's Check) has `ℤ² ≤ π₁` and no incompressible torus;
@@ -686,8 +699,8 @@ is parallel into `P`). Requiring only that essential annuli be parallel into `P`
   `(S¹ × [0, 1], S¹ × {0, 1}) → (M, P)` joining two components of `P`, so `(M, P)` is not
   pared.
 
-*Needs:* §§1.4, 1.5, 4.1, 4.2, 5.1–5.2; SeifertFiberedSpaces §3.1; GeometricTopology
-§§7.2, 8.3, 8.4.
+*Needs:* §§1.4, 1.5, 4.1, 4.2, 5.1–5.2; GraphManifolds §2.8; GeometricTopology §§7.2, 8.3,
+8.4.
 
 ### 5.4 Scott's torus theorem
 
@@ -710,7 +723,7 @@ is GeometrizationAndItsConsequences' and is stated there.
 
 ### Dependencies
 
-Layers 1–4; GeometricTopology §§7.2, 8.1–8.4, 8.3.1; SeifertFiberedSpaces §3.1.
+Layers 1–4; GeometricTopology §§7.2, 8.1–8.4, 8.3.1; GraphManifolds §2.8.
 
 ## Layer 6: the characteristic submanifold
 
@@ -741,9 +754,13 @@ pattern; every homeomorphism of `(M, m)` carries `Σ` to a submanifold isotopic 
 *essential frontier* of `Σ`, its frontier components other than the inner boundaries of collars of
 torus components of `∂M`, is, up to isotopy and with parallel components identified, the unique
 family of essential annuli and tori that is minimal under inclusion among families cutting `M` into
-JS pairs and pieces that are *simple* (atoroidal and acylindrical relative to their intersection
-with `∂M`, and neither a Seifert JS pair nor an `I`-pair) (Johannson, LNM 761; Neumann–Swarup,
-*Canonical decompositions of 3-manifolds*, Geom. Topol. 1 (1997)). The collars are not seen by this
+JS pairs and pieces that are *simple* (Johannson, LNM 761; Neumann–Swarup, *Canonical
+decompositions of 3-manifolds*, Geom. Topol. 1 (1997)). A piece `C` is simple when it is
+atoroidal, neither a Seifert JS pair nor an `I`-pair, and every incompressible annulus in `C` with
+boundary in `C ∩ ∂M` is parallel, relative to its boundary, into `C ∩ ∂M` or onto a frontier
+annulus of `C` together with two collars of its boundary circles in `C ∩ ∂M` (the second
+alternative is Neumann–Swarup's parallelism to the frontier, their Definition 3.1; it is needed
+because a frontier annulus pushed into `C` is such an annulus). The collars are not seen by this
 characterization: they are the collars that §6.1 adds, of the torus components of `∂M` disjoint from
 `Σ₀`. *Parallel components identified* means: a product component `E × [0, 1]` of `Σ` (§4.2: a
 rectangle, or the collar of a torus between two simple pieces) has two frontier components `E × {0}`
@@ -773,8 +790,7 @@ annuli in the pieces.
 ### 6.3 The enclosing theorem
 
 Prove: every essential admissible map of a Seifert JS pair or an `I`-pair into `(M, m)` is
-homotopic, through admissible maps, into `Σ`, and two such maps into the same component of `Σ`
-that are homotopic in `M` are homotopic in `Σ`. Route: by the defining property of §6.1, with
+homotopic, through admissible maps, into `Σ`. Route: by the defining property of §6.1, with
 the uniqueness of §6.2 making the conclusion independent of the choice of `Σ`.
 
 Prove the **embedded, simultaneous form**: let `F₁, …, Fₙ` be pairwise disjoint embedded essential
@@ -783,10 +799,10 @@ JS pairs in `(M, ∂M)`, admissible for `m` and disjoint from the `Fᵢ`. Then o
 isotopy of `M` carries every `Fᵢ` into `Σ` (into the interior of a component, or onto a frontier
 component) and every `Xⱼ` into `Σ`. Moreover, if some of the `Fᵢ` already lie in `Σ` or in its
 frontier, the isotopy can be taken to fix them. The surface case is Jaco–Shalen's statement that
-every essential annulus or torus is isotopic into the characteristic pair, and Johannson's
-statement of the enclosing property for essential submanifolds, both in the sources cited in
-§6.1; the theorem numbers were not checked, and the simultaneous form and the relative clause are
-assembled here. Route:
+every essential annulus or torus is isotopic into the characteristic pair (*Seifert fibered
+spaces in 3-manifolds*), and Johannson's statement of the enclosing property for essential
+submanifolds (*Homotopy equivalences of 3-manifolds with boundaries*); the simultaneous form and
+the relative clause are assembled here. Route:
 - a regular neighbourhood of `Fᵢ` is a Seifert JS pair (`E × [0, 1]` or `T² × [0, 1]`), so the
   homotopy form above homotopes the inclusion of each `Fᵢ` and each `Xⱼ` admissibly into `Σ`;
 - inside a component of `Σ` an essential annulus or torus is homotopic to a vertical one, or to a
@@ -816,11 +832,12 @@ from `m` (§1.4). Then:
   annulus) is parallel, relative to the pattern, into `P_C ∪ R_C`, that is, cobounds with an
   annulus of `P_C ∪ R_C` meeting `∂P_C` in one circle a solid torus in which it is parallel;
 - no component of `R_C` is an annulus with boundary in `∂P_C`;
-- together with the simplicity of `C` (atoroidal, acylindrical relative to `R_C`, neither a
-  Seifert JS pair nor an `I`-pair), `(C, P_C)` is a pared manifold in the sense of §1.5 with
-  `R_C` incompressible, and is pared acylindrical.
+- together with the simplicity of `C` (§6.2), `(C, P_C)` is a pared manifold in the sense of §1.5
+  with `R_C` incompressible, and is pared acylindrical: every `π₁`-injective map
+  `(S¹ × [0, 1], S¹ × {0, 1}) → (C, R_C)` is homotopic relative to the boundary into `∂C`.
 This is Johannson's statement that the complementary pieces of the characteristic submanifold,
-with their induced boundary patterns, are simple (LNM 761); the statement number was not checked.
+with their induced boundary patterns, are simple (*Homotopy equivalences of 3-manifolds with
+boundaries*, LNM 761).
 Route: maximality of `Σ`. An annulus `E` of the first or second kind that is not parallel into
 `P_C ∪ R_C` has its boundary circles parallel to the cores of the frontier annuli it meets (they are
 essential there). For an adjacent Seifert component the circles `∂E` are fibres, and a regular
@@ -834,12 +851,37 @@ kind, so it is parallel into `P_C`, and then `C` is the product region between t
 against simplicity. The case analysis by the type of the adjacent components is written out here
 following Johannson's maximality argument, not taken from a stated lemma.
 
+The map forms that §1.5 asks for come from the homotopy form of the enclosing theorem (first
+paragraph), through the Bass–Serre tree of the splitting of `π₁(M)` along the frontier of `Σ`,
+whose vertex and edge groups inject (GraphsOfSpaces §§5.1, 5.3): a subgroup of `π₁(C)` that is
+conjugate in `π₁(M)` into the group of a component of `Σ` fixes two vertices, so it is conjugate in
+`π₁(C)` into the group of a component of `P_C`. This puts every `ℤ²` of `π₁(C)`, whose torus map is
+homotopic into `Σ`, into the group of a torus of `P_C`. A `π₁`-injective map of an annulus into
+`(C, P_C)` that is not homotopic relative to the boundary into `P_C`, extended across the adjacent
+components of `Σ` as in the embedded case, would be an essential map of a JS pair not homotopic into
+`Σ`. A `π₁`-injective map of an annulus into `(C, R_C)` that is essential in `M` is homotopic into
+`Σ` with its ends moving in `∂M`, so its ends are homotopic in `R_C` to powers of circles of
+`∂P_C`; sliding them onto `P_C` gives a map of the previous kind, so the given map is homotopic
+relative to the boundary into `∂C`. One that is homotopic in `M` into `∂M` is homotopic relative to
+the boundary into `∂C`, the homotopy being pushed off the incompressible frontier.
+
 **Checks.**
 - *A JSJ torus.* For a closed `M` with one JSJ torus `T` separating two hyperbolic pieces, `T` is
   carried onto the frontier of the product component `T × [0, 1]` of `Σ`; the isotopy cannot carry
   `T` into a simple piece.
+- *An annular frontier.* Glue two hyperbolic manifolds `M₁`, `M₂` with totally geodesic boundary
+  of genus `2` along annular neighbourhoods `E` of simple closed geodesics in their boundaries.
+  Both are simple, so `Σ` is the rectangle `E × [0, 1]` (§6.2), and the piece `C ≅ M₁` has
+  `P_C = E × {0}`. The frontier annulus pushed into `C` is incompressible with boundary in `R_C`
+  and is parallel onto `E × {0}`, not into `R_C`; `C` is simple and `(C, P_C)` pared acylindrical
+  because §6.2 admits that parallelism and §1.5 asks for a homotopy into `∂C`, not into `R_C`.
+- *Homotopic in `M`, not in `Σ`.* For a torus bundle `M` with Anosov monodromy `A`, `Σ` is the
+  complement of an open collar of the fibre, a copy of `T² × [0, 1]` (§6.2). The inclusion `f` of a
+  fibre into `Σ` and `f ∘ A` are homotopic in `M`, by pushing once around the base circle, but not
+  in `Σ`, where they induce `1` and `A` on `π₁ = ℤ²`: the enclosing theorem places a map in `Σ`
+  up to homotopy in `M` only.
 
-*Needs:* §§1.5, 2.1, 4.1–4.3, 6.2.
+*Needs:* §§1.5, 2.1, 4.1–4.3, 6.2; GraphsOfSpaces §§5.1, 5.3.
 
 ### 6.4 The characteristic submanifold relative to an incompressible boundary
 
@@ -894,7 +936,7 @@ Calegari–Freedman–Walker's Definition 4.4 and Theorem 4.5:
 ### 6.5 Comparison with the JSJ tori and centralizers
 
 Prove: for `M` with empty or toroidal boundary, the frontier tori of `Σ` are, up to isotopy, the
-JSJ tori of GeometricTopologyPartII §§8.1–8.2 together with tori parallel to boundary
+JSJ tori of GeometricTopology §§8.5 and 8.5.1 together with tori parallel to boundary
 components adjacent to atoroidal pieces, and the Seifert components of `Σ` are the Seifert JSJ
 pieces, with collars added. Deduce the enclosing theorem in the form of Aschenbrenner–Friedl–Wilton,
 *3-manifold groups*, EMS (2015), Theorem 1.8: for `N` compact orientable irreducible with empty or
@@ -909,10 +951,14 @@ Haken `N`): for `N` compact orientable irreducible Haken with empty or toroidal 
 `g ∈ π₁(N)` nontrivial with non-cyclic centralizer `C(g)`, there are a component `C` of the
 characteristic submanifold and `h ∈ π₁(N)` with `g ∈ h π₁(C) h⁻¹` and
 `C(g) = h C_{π₁(C)}(h⁻¹ g h) h⁻¹`; equivalently one of AFW's cases (1)–(3) holds (a JSJ torus, a
-boundary torus or a Seifert piece carries `C(g)`). Route: the centralizer is a noncyclic subgroup
-fixing a point or an axis of the Bass–Serre tree of the JSJ decomposition (GraphsOfSpaces §5.3); a
-noncyclic abelian subgroup of the group of an atoroidal non-Seifert piece is peripheral by §5.3;
-Seifert pieces by the fibre exact sequence (SeifertFiberedSpaces §2.2).
+boundary torus or a Seifert piece carries `C(g)`). `Suggested.lean` states the closed case as
+`centralizer_eq_jsjTorus_or_le_seifertPiece`, for the tori of a `TauCeti.IsJSJDecomposition` and
+the Seifert fibred components of their complement: cases (1) and (3), the second as the inclusion
+`C(g) ≤ h π₁(C) h⁻¹`, which with `g ∈ C(g)` gives the equality. Route: the centralizer is a
+noncyclic subgroup fixing a point or an axis of the Bass–Serre tree of the JSJ decomposition
+(GraphsOfSpaces §5.3); a noncyclic abelian subgroup of the group of an atoroidal non-Seifert piece
+is peripheral by §5.3; Seifert pieces through the normal cyclic subgroup generated by the fibre
+(GraphManifolds §2.7).
 
 **Checks.**
 - *Graph manifold.* In `N = E₁ ∪_T E₂`, two trefoil exteriors glued along their boundary tori with
@@ -923,8 +969,8 @@ Seifert pieces by the fibre exact sequence (SeifertFiberedSpaces §2.2).
   Seifert fibred, every noncyclic centralizer is a peripheral `ℤ²`, and there is none when `N` is
   closed.
 
-*Needs:* §§5.3, 6.2; GeometricTopologyPartII §§8.1–8.2; GraphsOfSpaces §§5.3, 6.2;
-SeifertFiberedSpaces §2.2.
+*Needs:* §§5.3, 6.2; GeometricTopology §§8.5, 8.5.1; GraphsOfSpaces §§5.3, 6.2;
+GraphManifolds §2.7.
 
 ### 6.6 Characteristic submanifolds and gluing
 
@@ -956,12 +1002,12 @@ exceed two (second Check), where CFW §6.1.1 writes "a pair of essential circles
   meets that piece in a connected surface with four boundary circles. If `S` met that piece in
   annuli instead, an annulus of `T` could be `∂`-parallel there and two circles removed.
 
-*Needs:* §§3.1, 6.3, 6.4; GeometricTopologyPartII §8.1.
+*Needs:* §§3.1, 6.3, 6.4; GeometricTopology §8.5.
 
 ### Dependencies
 
-Layers 1–5; GeometricTopologyPartII §§8.1–8.2; GraphsOfSpaces §6.2; SeifertFiberedSpaces
-§2.2; GeometricTopology §8.3.1.
+Layers 1–5; GeometricTopology §§8.3.1, 8.5, 8.5.1; GraphsOfSpaces §§5.1, 5.3, 6.2;
+GraphManifolds §2.7.
 
 ## Layer 7: Johannson's theorems
 
@@ -975,9 +1021,9 @@ closure of `M ∖ Σ_M` onto the closure of `N ∖ Σ_N` and to a homotopy equiv
 (Johannson, LNM 761). Deduce: if `Σ_M` is empty or consists of collars of boundary tori, every
 admissible homotopy equivalence `M → N` is homotopic to a homeomorphism; for `M` with
 incompressible boundary, an isomorphism of fundamental groups preserving the peripheral structure
-is induced by a homeomorphism (Waldhausen, Ann. of Math. 87 (1968), as AFW Theorem 2.4 (3) cites
-it; AFW and GeometricTopology §8.3.1 give different corollary numbers, 7.5 and 6.5, and neither is
-used here; through GeometricTopology §8.3.1, items 2–3, for torus boundary). Route:
+is induced by a homeomorphism (Waldhausen, *On irreducible 3-manifolds which are sufficiently
+large*, Ann. of Math. 87 (1968), as AFW Theorem 2.4 (3) cites it; through GeometricTopology §8.3.1,
+items 2–3, for torus boundary). Route:
 Johannson's, the enclosing theorem (§6.3) carrying `f(Σ_M)` into `Σ_N`, then GeometricTopology
 §8.3.1 item 2's relative Waldhausen realization on the simple pieces.
 
@@ -1016,22 +1062,25 @@ Prove, for `M` compact orientable irreducible Haken with incompressible boundary
   Low-Dimensional Manifolds*, LNM 722 (1979)); `Suggested.lean` states the closed case, `M`
   atoroidal and not Seifert fibred, for the homeomorphisms modulo ambient isotopy as
   `finite_ambientMappingClassGroup`;
-- for closed orientable Haken `M` that is atoroidal and not Seifert fibred, `Out(π₁(M))` is finite,
-  through GeometricTopologyPartII §8.3's identification `π₀ Homeo(M) ≅ Out(π₁(M))`.
-  `Suggested.lean` states this as `finiteIndex_range_conj`.
+- for closed orientable Haken `M` that is atoroidal and not Seifert fibred, `Out(π₁(M))` is finite:
+  `M` is aspherical (GeometricTopology §8.1, the sphere theorem), so every automorphism of `π₁(M)`
+  is induced by a homotopy equivalence `M → M`, which Waldhausen's theorem (GeometricTopology §8.3)
+  homotopes to a homeomorphism; hence `π₀ Homeo(M)`, finite by the second item, maps onto
+  `Out(π₁(M))`. `Suggested.lean` states this as `finiteIndex_range_conj`.
 
 **Checks.**
-- *`T³`.* `π₀ Homeo(T³) = GL₃(ℤ)` is infinite (GeometricTopologyPartII §8.3), and `Σ = T³`,
-  so every mapping class is supported in `Σ`.
+- *`T³`.* The linear automorphisms of `ℝ³` preserving `ℤ³` descend to `T³` and induce every
+  element of `GL₃(ℤ) = Out(π₁(T³))`, so `π₀ Homeo(T³)` is infinite; `Σ = T³`, so every mapping
+  class is supported in `Σ`.
 - *Hyperbolic.* For closed hyperbolic `M`, `Out(π₁)` is the finite isometry group
   (GeometricTopology §7.2), consistently with the third item.
 
-*Needs:* §§6.2, 7.1; GeometricTopologyPartII §8.3; GeometricTopology §7.2; Tau Ceti
+*Needs:* §§6.2, 7.1; GeometricTopology §§7.2, 8.1, 8.3; Tau Ceti
 `TauCeti.AmbientMappingClassGroup`.
 
 ### Dependencies
 
-Layer 6; GeometricTopology §§7.2, 8.3.1, 8.4; GeometricTopologyPartII §8.3.
+Layer 6; GeometricTopology §§7.2, 8.1, 8.3, 8.3.1, 8.4.
 
 ## Layer 8: excellent `1`-manifolds
 
@@ -1109,7 +1158,8 @@ facts).
 - *Tori, not ordered splittings.* The statement carries Heegaard tori as sets; it does not say
   that the two solid tori of one splitting go to the corresponding solid tori of the other.
 - *Lens spaces of the same `π₁`.* `L(5, 1)` and `L(5, 2)` both have genus-one splittings and are
-  not homeomorphic (GeometricTopologyPartII Layer 10); uniqueness is within one manifold.
+  not homeomorphic (GeometricTopology §5.4.2, the classification of lens spaces); uniqueness is
+  within one manifold.
 
 *Needs:* §1.2; GeometricTopology §§8.4, 9.1; Tau Ceti `TauCeti.HeegaardSplitting`,
 `TauCeti.LensSpace`, `TauCeti.AmbientIsotopy`.
@@ -1171,8 +1221,9 @@ for Haken manifolds and its behaviour under gluing (Layer 6); Johannson's homoto
 finiteness and mapping class group theorems (Layer 7); excellent manifolds and Myers' theorem
 (Layer 8); Bonahon's genus-one theorem and the mapping classes of lens spaces (Layer 9).
 
-It does not own: the JSJ theorem for closed and torus-boundary manifolds and Waldhausen's isotopy
-theorem for homeomorphisms (GeometricTopologyPartII Layer 8); Dehn's lemma, the loop and
+It does not own: the JSJ theorems for closed and torus-boundary manifolds (stated in
+GeometricTopology §§8.5 and 8.5.1 and proved in GeometricTopologyPartII) and Waldhausen's isotopy
+theorem for homeomorphisms (GeometricTopologyPartII); Dehn's lemma, the loop and
 sphere theorems, prime decomposition, Kneser–Haken finiteness for closed surfaces, Haken
 hierarchies, normal surfaces with boundary patterns, Waldhausen's homotopy equivalence and relative
 realization theorems, and Seifert fibred spaces with their vertical and horizontal surfaces
@@ -1196,9 +1247,11 @@ submanifolds.
 
 ### From Mathlib
 
-`FundamentalGroup`, `ContinuousMap.Homotopic`, `Subgroup.Normal`, `IsCyclic`,
-`Subgroup.FiniteIndex`, `MulAut.conj`, `Multiplicative`, `ModelWithCorners.boundary`,
-`EuclideanHalfSpace`, `Trivialization`, `Circle` with its charted space structure.
+`FundamentalGroup`, `FundamentalGroup.map`, `FundamentalGroup.fundamentalGroupMulEquivOfPath`,
+`Path`, `ContinuousMap.Homotopic`, `Subgroup.Normal`, `Subgroup.centralizer`, `IsCyclic`,
+`Subgroup.FiniteIndex`, `MulAut.conj`, `Multiplicative`, `connectedComponentIn`,
+`TopologicalSpace.Opens`, `ModelWithCorners.boundary`, `EuclideanHalfSpace`, `Trivialization`,
+`Circle` with its charted space structure.
 
 ### From Tau Ceti
 
@@ -1214,26 +1267,22 @@ submanifolds.
 
 ### From TauCetiRoadmap.GeometricTopology
 
-§§1.2, 1.3, 1.7, 1.7.2 (surfaces and their mapping classes), 3.3 (isotopy extension), 7.2–7.3
-(hyperbolic manifolds, for Checks), 8.1 (Dehn's lemma, loop theorem), 8.2 (Kneser–Haken
-finiteness), 8.3 and 8.3.1 (Haken hierarchies, normal surfaces with boundary patterns, relative
-Waldhausen realization), 8.4 (Seifert fibred spaces, vertical and horizontal surfaces), 8.5 (for a
-Check), 9.1 (Heegaard splittings, Waldhausen's theorem for `S³`), 11.2 (triangulations).
-
-### From TauCetiRoadmap.GeometricTopologyPartII
-
-§8.1 (the JSJ theorem), §8.2 (the relative JSJ theorem for torus boundary and the interior
-comparison of atoroidality), §8.3 (Waldhausen's isotopy theorem and `π₀ Homeo ≅ Out(π₁)` for
-closed aspherical Haken manifolds), Layer 10 (lens spaces, for a Check).
-
-### From TauCetiRoadmap.SeifertFiberedSpaces
-
-§2.1 (base orbifolds), §2.2 (the fibre exact sequence), §3.1 (horizontal surfaces), §3.3
-(`I`-bundles), §3.4 (`K̃` and its fibrations).
+§§1.2, 1.3, 1.7, 1.7.2 (surfaces and their mapping classes), 3.3 (isotopy extension), 5.4.2 (the
+classification of lens spaces, for a Check), 7.2–7.3 (hyperbolic manifolds, for Checks), 8.1
+(Dehn's lemma, the loop and sphere theorems), 8.2 (Kneser–Haken finiteness), 8.3 and 8.3.1 (Haken
+hierarchies, Waldhausen's theorem for closed Haken manifolds, normal surfaces with boundary
+patterns, relative Waldhausen realization), 8.4 (Seifert fibred spaces, their base orbifolds,
+vertical and horizontal surfaces, and the manifolds with several Seifert fibrations, among them
+`K̃` with its two), 8.5 and 8.5.1 (the JSJ theorems for closed and torus-boundary manifolds, and the
+comparison of `TauCeti.IsAtoroidal` of the interior with boundary parallelism), 9.1 (Heegaard
+splittings, Waldhausen's theorem for `S³`), 11.2 (triangulations).
 
 ### From TauCetiRoadmap.GraphManifolds
 
-§1.3 (gluing along boundary tori), Conventions 1 and 5.
+§1.3 (gluing along boundary tori), §2.1 (the base of a Seifert fibred space with boundary), §2.2
+(the fibred solid tori `V(p, q)`), §2.7 (the normal cyclic subgroup generated by a fibre), §2.8
+(a horizontal surface exists exactly when the relative Euler number vanishes, and cutting along it
+gives an `I`-bundle), Conventions 1 and 5.
 
 ### From TauCetiRoadmap.GraphsOfSpaces
 
@@ -1259,7 +1308,7 @@ Kampen and HNN).
 - C. D. Feustel, *On the torus theorem and its applications*, Trans. Amer. Math. Soc. 217 (1976),
   1–43.
 - A. Hatcher, *Notes on Basic 3-Manifold Topology*: Proposition 1.7, Theorem 1.9, Lemmas
-  1.10–1.11, 1.16–1.18, Propositions 1.12–1.14.
+  1.10–1.11, 1.16–1.18, Propositions 1.12–1.14, Theorem 2.3.
 - J. Hempel, *3-Manifolds*, Ann. of Math. Studies 86 (1976): Theorem 10.5.
 - W. Jaco, P. Shalen, *Seifert fibered spaces in 3-manifolds*, Mem. Amer. Math. Soc. 21 (1979),
   no. 220.
@@ -1273,7 +1322,7 @@ Kampen and HNN).
 - R. Myers, *Uncountably many arcs in S³ whose complements have non-isomorphic, indecomposable
   fundamental groups*, arXiv:math/9901106: §5, Lemma 5.2 and the proof of Lemma 5.3.
 - W. Neumann, G. Swarup, *Canonical decompositions of 3-manifolds*, Geom. Topol. 1 (1997), 21–40:
-  §4.
+  Definition 3.1, §4.
 - P. Scott, *A new proof of the annulus and torus theorems*, Amer. J. Math. 102 (1980), 241–277.
 - F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of Math. 87
   (1968), 56–88.
