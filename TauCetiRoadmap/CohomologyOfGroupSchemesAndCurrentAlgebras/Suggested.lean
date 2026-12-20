@@ -1,5 +1,7 @@
 import Mathlib
+import TauCeti.Algebra.AlgebraicGroup.LoopGroup.Jet
 import TauCeti.Algebra.AlgebraicGroup.Representation.Differential
+import TauCeti.Algebra.AlgebraicGroup.Semisimple.Basic
 import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Basic
 import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Basic
 import TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
@@ -36,17 +38,17 @@ algebra `L` with trivial radical (that is, semisimple) in characteristic zero, t
 `Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as restriction to the constant currents),
 with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from it, and the relative vanishing
 `Hⁿ(L[t], L; k) = 0` for `n > 0` with all cochains (4.5), on Tau Ceti's relative Chevalley–Eilenberg
-complex; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
+complex; `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5); and the arc-group theorem `Hⁿ(L⁺G, k) = 0` for
+`n > 0` and `G` connected semisimple (5.4).
 
 *Not stated here.*
 
 * Rational hypercohomology of bounded-below complexes (1.5): its spectral sequence
   `Hᵃ(G, H^b(D)) ⇒ H^{a+b}(G, D)` with its grading, and its computation by the Hochschild double
   complex. Mathlib has spectral sequences (`CategoryTheory.SpectralSequence`) but not their
-  convergence, which SpectralSequencesAndConvergence supplies, and the Hochschild complex of a
-  comodule is absent at the pins. What remains statable, the collapse of the spectral sequence for
-  a complex with cohomology in one degree, holds for every complex in every abelian category with
-  a derived category and so tests nothing of 1.5.
+  convergence, which SpectralSequencesAndConvergence supplies. What remains statable, the collapse
+  of the spectral sequence for a complex with cohomology in one degree, holds for every complex in
+  every abelian category with a derived category and so tests nothing of 1.5.
 * The colimit theorem (1.3), the Hochschild–Serre spectral sequence (2.5) and the semidirect
   product isomorphism `Hⁿ(K ⋊ Q, M) ≅ Hⁿ(K, M)^Q` (2.6): they compare cohomology groups along the
   pullback maps of 1.2 and use the action of a quotient on `Hⁿ(N, M)`, both of which are targets
@@ -67,8 +69,10 @@ complex; and `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5).
 * Garland's decomposition of `Hⁿ(t𝔤[t], k)` as a graded `𝔤`-module and the Laplacian identity
   for `𝔰𝔩₂` (4.5): neither `Ext` over `U(t𝔤[t])` nor the pinned Chevalley–Eilenberg cohomology of
   `t𝔤[t]` carries the action of the constant `𝔤` or the weight grading.
-* The arc-group theorem `H^*(L⁺G, k) = k` (5.4) and the low-weight results with coefficients
-  (5.5): the coordinate Hopf algebra of the positive loop group `L⁺G` is absent at the pins.
+* The low-weight results with coefficients (5.5): their coefficients are `G`-modules pulled back
+  along evaluation at `0`, which at the pins is only a homomorphism of point groups
+  (`TauCeti.HopfAlgebra.positiveLoopEvalZero`), not a Hopf algebra map `O(G) → O(L⁺G)`, and their
+  weights are those of loop rotation, an action of `𝔾_m` on `L⁺G` that neither pinned library has.
 -/
 
 noncomputable section
@@ -215,7 +219,7 @@ theorem finrank_lieCohomology_positiveCurrents_sl₂ [CharZero k] (n : ℕ) :
 
 end Currents
 
-/-! ## Layer 5: jet groups -/
+/-! ## Layer 5: jet groups and arc groups -/
 
 section Jets
 
@@ -246,6 +250,30 @@ theorem exists_nontrivial_rationalCohomology_jetSL₂ [CharZero k] (N : ℕ) (hN
     ∃ n, 0 < n ∧
       Nontrivial
         (rationalCohomology.{u, w} k (jetSL₂ k N) (TauCeti.ComoduleCat.trivial k _) n) :=
+  sorry
+
+/-- The coordinate Hopf algebra `O(L⁺G)` is flat over the field `k`, being free, as
+`rationalCohomology` requires. -/
+instance (G : TauCeti.FiniteTypeCommHopfAlgCat.{u, u} k) :
+    Module.Flat k (TauCeti.HopfAlgebra.positiveLoopHopfAlgebra k G) :=
+  haveI := Module.Free.of_divisionRing k (TauCeti.HopfAlgebra.positiveLoopHopfAlgebra k G)
+  Module.Flat.of_free
+
+/-- **The arc-group theorem (5.4).** Over a field of characteristic zero, let `G` be a connected
+semisimple group (Tau Ceti's `semisimpleCommHopfAlgProperty`: smooth, geometrically connected, and
+with no nontrivial smooth connected normal solvable subgroup over an algebraic closure). Its
+positive loop group `L⁺G`, with points `G(R⟦t⟧)` and coordinate Hopf algebra Tau Ceti's
+`positiveLoopHopfAlgebra k O(G)`, has `Hⁿ(L⁺G, k) = 0` for `n > 0`, that is `H^*(L⁺G, k) = k`.
+This is rational cohomology of the group scheme `L⁺G`, not of the abstract group `G(k⟦t⟧)`. -/
+theorem subsingleton_rationalCohomology_positiveLoop [CharZero k]
+    (G : TauCeti.FiniteTypeCommHopfAlgCat.{u, u} k)
+    (hG : TauCeti.semisimpleCommHopfAlgProperty k G)
+    [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} k
+      (TauCeti.HopfAlgebra.positiveLoopHopfAlgebra k G))]
+    (n : ℕ) (hn : 0 < n) :
+    Subsingleton
+      (rationalCohomology.{u, w} k (TauCeti.HopfAlgebra.positiveLoopHopfAlgebra k G)
+        (TauCeti.ComoduleCat.trivial k _) n) :=
   sorry
 
 end Jets

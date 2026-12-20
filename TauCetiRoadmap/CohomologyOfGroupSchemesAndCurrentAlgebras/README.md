@@ -1071,6 +1071,9 @@ of the abstract group `G(k⟦t⟧)`. By 5.3, `Hⁿ(L⁺G, k) ≅ Hⁿ_gr(𝔤[t]
 `Hⁿ(K₁/K_N, k) ≅ Hⁿ(t𝔤[t]/t^N, k)`, `G`- and `𝔾_m`-equivariantly (3.3 with its equivariance
 clause); the weight-`w` cochains of `t𝔤[t]/t^N` and `t𝔤[t]` agree for `N > w`; the colimit over
 `N` (1.3); and `G`-invariants equal `𝔤`-invariants for connected `G` (FormalConnectionsOpers F4.3).
+`Suggested.lean` states the theorem as `subsingleton_rationalCohomology_positiveLoop`, with
+`O(L⁺G)` Tau Ceti's `positiveLoopHopfAlgebra k O(G)` (5.1) and "connected semisimple" Tau Ceti's
+`TauCeti.semisimpleCommHopfAlgProperty`.
 
 *Rank one.* For `G = SL₂` and `G = PGL₂`, with `O(SL₂)` and `O(PGL₂)` Tau Ceti's
 `TauCeti.SpecialLinear.coordinateHopfAlgebra k 2` and
@@ -1086,7 +1089,7 @@ gives `H¹(K, k)^Q ≅ H²(Q, k)` through the transgression; hence if `Q` acts t
 `H¹(K, k)` and `H²(Q, k) = 0`, then `H¹(K, k) = 0` and `K = 1` by 1.4.
 
 *Needs:* 5.1–5.3, 2.6, 3.3, 4.5, 2.5 and 1.4 (kernels of quotients); FormalConnectionsOpers
-F3.1 and F4.3; Tau Ceti `SpecialLinear.coordinateHopfAlgebra`,
+F3.1 and F4.3; Tau Ceti `semisimpleCommHopfAlgProperty`, `SpecialLinear.coordinateHopfAlgebra`,
 `ProjectiveGeneralLinear.coordinateHopfAlgebra`.
 
 **Checks.**
@@ -1225,6 +1228,8 @@ colimit over `N` (5.3).
 - `AdjoinRoot.powerBasis'`, `PowerBasis.finite`, `Algebra.FinitePresentation.of_finiteType` and the
   base-change instance `Algebra.FinitePresentation.baseChange`: the truncated polynomial ring
   `k[t]/(t^N)` and the jet group `J_N SL₂` of `Suggested.lean`.
+- `Module.Free.of_divisionRing`, `Module.Flat.of_free`: the flatness over `k` of `O(L⁺G)` in
+  `Suggested.lean`'s arc-group theorem.
 - `LieModule.Cohomology.d₁₂`, `twoCocycle` (`Mathlib/Algebra/Lie/Cochain.lean`): low-degree
   cochains, agreeing with Tau Ceti's complex in degrees `≤ 2`.
 - `Polynomial`, `PowerSeries`, `Ideal.Quotient`; filtered colimits in `ModuleCat` and their
@@ -1244,7 +1249,8 @@ colimit over `N` (5.3).
   `Derivation k H (TauCeti.Bialgebra.CounitAlgebra k H k)` with
   `Derivation.instLieAlgebraCounitAlgebra` (`Tangent/Lie/Basic`).
 - `TauCeti.reductiveCommHopfAlgProperty`, `TauCeti.FiniteTypeCommHopfAlgCat`,
-  `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.SmoothUnipotentCommHopfAlgCat`.
+  `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.SmoothUnipotentCommHopfAlgCat`,
+  `TauCeti.semisimpleCommHopfAlgProperty` (`Algebra/AlgebraicGroup/Semisimple/Basic`).
 - `CommHopfAlgCat.exists_finiteType_injective_range_contains`
   (`Algebra/AlgebraicGroup/CommHopfAlgCat/FiniteType`).
 - `TauCeti.SpecialLinear.coordinateHopfAlgebra`, `TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebra`,
