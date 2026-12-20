@@ -503,8 +503,8 @@ and Freudenburg, Theorem 5.2; the line is Dutta, Gupta and Lahiri, Theorem 2.9, 
 Route. `A` is finitely generated, and the isomorphism is defined over a finite subextension,
 hence over a finite Galois extension `K/k` (§4.1). The class of `A` in `H¹(G, Aut_K K[x, y])`
 is trivial by §4.3, so `A` is a trivial form by §4.1. Kambayashi's paper derives Theorem 3 from
-his Lemma 2 by the general theory of forms without spelling out the reduction to a finite Galois
-extension; that reduction is §4.1. For
+his Lemma 2 by the general theory of forms (Serre, *Cohomologie galoisienne*, Chapter III, §1)
+without spelling out the reduction to a finite Galois extension; that reduction is §4.1. For
 the line use
 `Aut_K K[x] = Aff_1(K)` (§1.1) and §4.2.
 
@@ -662,6 +662,8 @@ consulted directly.
   33–41.
 - M. Nagata, *On automorphism group of `k[x, y]`*, Lectures in Mathematics, Kyoto University 5,
   Kinokuniya, 1972.
+- J.-P. Serre, *Cohomologie galoisienne*, 5th ed., Lecture Notes in Mathematics 5, Springer,
+  1994: Chapter III, §1.
 - J.-P. Serre, *Corps locaux*, 2nd ed., Hermann, 1968: Chapter X, as cited by Kambayashi.
 - J.-P. Serre, *Trees*, Springer, 1980: Chapter I, §4.3, Theorem 8 (bounded subgroups of
   amalgams), as quoted by Freudenburg; §6.5.
