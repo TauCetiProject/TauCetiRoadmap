@@ -1684,6 +1684,9 @@ GeometricTopologyPartII §8.2 and Tau Ceti `TauCeti.GrushkoDecomposition`.
   9.2 in the virtual Haken paper); the Kleinian embedding (§§10.3–10.4) with Selberg's lemma, the
   Burns–Romanovskii theorem (ResidualFinitenessAndSubgroupSeparability §8.2) and "LERF passes to
   subgroups" (ResidualFinitenessAndSubgroupSeparability §1.5) gives Agol's Corollary 9.4.
+- SurfaceSubgroupsOfHyperbolicThreeManifolds: pleated surfaces realizing a given lamination (§3.3)
+  for the Kahn–Markovic surfaces, and geometric finiteness of subgroups of geometrically finite
+  groups of infinite covolume (§8.4) for the surfaces lifted to covers with boundary.
 - GeometrizationAndItsConsequences §8.2 points here for McCullough's relative core (§1.4) and the
   tameness theory of ends.
 
