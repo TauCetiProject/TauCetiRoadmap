@@ -757,23 +757,29 @@ Galois transform, forcing every coefficient to be fixed and hence to lie in `B^{
 Dimension bounds and the period-line invertibility criterion characterizing dimension equality are stated
 for finite-dimensional continuous `V`, as in the usual regularity theorem.
 
-**Crystalline and maximal invariant periods.** For a finite-dimensional continuous
-`ℚ_p`-representation `V` of `G_K`, with `K` as in the Conventions, put
+**Crystalline and maximal invariant periods.** For a finite-dimensional `ℚ_p`-vector space
+`V` with a linear action of `G_K`, with `K` as in the Conventions, put
 `D_max(V)=(B_max⊗_{ℚ_p}V)^{G_K}`. The equivariant embedding `B_cris→B_max` of §5.2 induces a
 natural `K₀`-linear isomorphism `D_cris(V) ≃ D_max(V)`, compatible with semilinear Frobenius
 and any commuting coefficient action. The square given by the period-ring embedding and
 the two comparison maps commutes. In particular `B_max⊗_{K₀}D_max(V)→B_max⊗_{ℚ_p}V` is injective.
 
 Indeed, Frobenius on `D_cris(V)` is injective by §§5.2–5.3 and semilinear for the automorphism of
-`K₀=W(k)[1/p]` from the perfect residue field. The dimension bound above makes it bijective on
-`D_cris(V)`. For `x∈D_max(V)`, its Frobenius image lies in `D_cris(V)` by §5.2. Choose
+`K₀=W(k)[1/p]` from the perfect residue field. Injectivity of the crystalline comparison map bounds
+`dim_{K₀} D_cris(V)` by `dim_{ℚ_p} V` by extension to `Frac(B_cris)`. This makes the
+semilinear Frobenius bijective on `D_cris(V)`. For `x∈D_max(V)`, its Frobenius image lies in `D_cris(V)` by §5.2. Choose
 `y∈D_cris(V)` with the same Frobenius image. Injectivity on `B_max⊗_{ℚ_p}V` gives `x=y`
 under the embedding. For injectivity of the maximal comparison map, apply Frobenius to a
 finite relation of `K₀`-independent invariant periods with coefficients in `B_max`. The transformed
 periods remain independent over `K₀` and their coefficients lie in `B_cris`. The crystalline
 comparison-map injectivity above forces those coefficients to vanish, and injective Frobenius
 on `B_max` gives the original assertion. For the trivial line this gives `B_max^{G_K}=K₀` by §7.1.
-The argument applies at `p=2` and to arbitrary perfect residue fields.
+The argument applies at `p=2`, to arbitrary perfect residue fields and, by equality of
+invariants under a surjection, to the pulled-back action of §6.1.
+
+*Source for the invariant comparison:* Colmez, *Théorie d'Iwasawa des représentations de
+de Rham d'un corps local*, §III.2, author-posted p. 24, on replacing `B_cris` by `B_max`.
+Frobenius injectivity is supplied by §5.3 (Brinon, Theorem 1).
 
 **Stable period lines and invertibility.** This section owns the classification and unit statements
 for the concrete period rings, at the general base of the Conventions. Put `P₀=W(k̄)[1/p]`, the
@@ -834,6 +840,10 @@ the crystalline tensor expression. The left side remains `1⊗v`. Since `B_cris�
 is injective, this gives the same equality in `B_cris⊗_{ℚ_p}V` and makes `α_cris,V` surjective.
 Use §7.2 for its injectivity. For the pulled-back action the same argument applies since the image
 of `Γ` on the period rings is the image of `G_K`, so the coefficient fixed fields are unchanged.
+
+*Source for the maximal-period criterion:* Colmez, *Théorie d'Iwasawa des représentations de
+de Rham d'un corps local*, §III.2, author-posted p. 24, for `φ(B_max)⊆B_cris⊆B_max`.
+Use §7.2 for comparison-map injectivity and §5.3 (Brinon, Theorem 1) for Frobenius injectivity.
 
 **Coefficient-field independence.** This definition both avoids restricting to coefficient fields finite-dimensional
 over `ℚ_p` and avoids specifying a chosen coefficient field as part of the definition. For example it applies

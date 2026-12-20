@@ -1,0 +1,59 @@
+[[section]]
+key = "NoncommutativeAndEquivariantIwasawa.F.6"
+from_fp = "d56214d3af14"
+to_fp = "212b0453ad00"
+fp_rule = 1
+kind = "strengthened"
+note = "The rational dimension formula over a finite base is an explicit consequence of the finite complex."
+
+[[section]]
+key = "PadicPeriodRings.7.2"
+from_fp = "b1b6de2db3b1"
+to_fp = "3feae32b30f3"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds comparison of crystalline and maximal invariant periods and injectivity of the maximal comparison map."
+
+[[section]]
+key = "PadicPeriodRings.7.3"
+from_fp = "468c6fc96098"
+to_fp = "aeb3f0b40ec6"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds the maximal-period criterion for crystallinity for arbitrary linear actions."
+
+[[section]]
+key = "SelmerIwasawaCohomology.4.9"
+from_fp = "be8c93f1607c"
+to_fp = "9003a4b04623"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds the lattice rank and propagated finite-quotient count, including at p = 2."
+
+[[roadmap]]
+roadmap = "CrystallineRepresentationsAndKisinModules"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "3ef758a9fce65e0c6688fe127deb94a33fc77707c9c2a26887f3d028c5e848ee"
+
+[[roadmap]]
+roadmap = "PadicHodgeRegulators"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "6e0f700ffa0a6235f2a47541ddaa29c55110541eccbe6de2bc401a1c86b1c024"
+
+[[roadmap]]
+roadmap = "PadicPeriodRings"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "c936c75e895b6e92aa5349fdaa3aaf86beef391762b1e9d666b9580978d5edb5"
+
+[[roadmap]]
+roadmap = "SelmerIwasawaCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 87
+digest = "fe6e3f9ab5a4f138c8b9a5e8fb1f684b653c466a0f7605d21c82462818035996"

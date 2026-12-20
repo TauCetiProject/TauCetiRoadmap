@@ -215,11 +215,13 @@ Prove the period-specific limit hypotheses as in Kato1993 §1.2.7. The adjunctio
 
 Here K/ℚₚ is finite; these numerical formulas are not assertions on the general base of §§1.0–1.4.
 
-Let K/Q_p be finite and V a de Rham representation. Then dim H^1_f(K, V) = `dim_{Q_p}` D_dR(V)/Fil^0 + dim H^0(K, V); dim H^1_f/H^1_e = dim `D_cris(V)^{φ=1};` dim H^1_g(K, V) = dim H^1_f(K, V) + dim `D_cris(V^*(1))^{φ=1};` and dim H^1(K, V) = [K : Q_p]·dim V + dim H^0(K, V) + dim H^0(K, V^*(1)).
+Let K/Q_p be finite and V a de Rham representation. Use the rational dimension formula
+for H^1_f(K, V) from NoncommutativeAndEquivariantIwasawa §F.6.
+Then dim H^1_f/H^1_e = dim `D_cris(V)^{φ=1};` dim H^1_g(K, V) = dim H^1_f(K, V) + dim `D_cris(V^*(1))^{φ=1};` and dim H^1(K, V) = [K : Q_p]·dim V + dim H^0(K, V) + dim H^0(K, V^*(1)).
 
 See BK1990 Corollary 3.8.4 and equation (3.8.5), pp. 355–356; Benois2014 Proposition 2.8.2(i), p. 44; BK1990 §3.7, equations (3.7.1)–(3.7.3), Proposition 3.8 and Corollary 3.8.4, pp. 353–355.
 
-*Needs:* §§1.1–1.2,1.4; NoncommutativeAndEquivariantIwasawa §F.3 local Euler characteristic.
+*Needs:* §§1.1–1.2, 1.4; NoncommutativeAndEquivariantIwasawa §F.3 (local Euler characteristic) and §F.6 (dimension of H^1_f).
 
 **Checks.**
 
