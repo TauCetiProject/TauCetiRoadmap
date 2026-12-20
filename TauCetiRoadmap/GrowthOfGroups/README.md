@@ -33,12 +33,14 @@ when `f ≼ g` and `g ≼ f`. The headline theorems are these.
 
 Neighbours:
 - **Mathlib** supplies word lengths, the growth of powers of a finite set in a group (the folder
-  `Mathlib/Geometry/Group/Growth`), regular languages with the Myhill–Nerode theorem, and
-  submultiplicative sequences.
+  `Mathlib/Geometry/Group/Growth`), and regular languages with the Myhill–Nerode theorem.
 - **CoarseGeometryOfGroupsDictionary** supplies the finiteness of balls, the change of
   generators, quasi-isometry of finitely generated groups, slim triangles and hyperbolic groups.
 - **ClassicalArithmeticCompletion** owns rational power series (its §2.26), in which rationality
   of growth series is stated.
+- **EntropySpeedAndLiouvillePropertyOfRandomWalks** owns the volume growth exponent of a finite
+  generating family and proves the limit that defines it (its §3.2); the growth rate here is
+  its exponential.
 - **KestenAmenabilityAndSpectralRadius** owns the count of words of length `n` that represent the
   identity, and the cogrowth of a free group; this roadmap counts elements, not words.
 
@@ -166,22 +168,28 @@ Define, for a finitely generated group `G`:
   `Group.GrowthLE (2 ^ ·) P.growth`;
 - `P.growthRate : ℝ`, the limit of `(P.growth n : ℝ) ^ (1 / n : ℝ)`.
 
-Prove that the limit exists (`tendsto_growthRate`) and equals the infimum, by submultiplicativity
-(§1.1) and Mathlib's `Submultiplicative.tendsto_lim`; that `1 ≤ P.growthRate`
-(`one_le_growthRate`), with `P.growthRate ^ n ≤ P.growth n`, by Mathlib's
-`Submultiplicative.lim_le_rpow`; and that `1 < P.growthRate` iff `G` has exponential growth
-(`one_lt_growthRate_iff`). Prove that both growth types are invariant under quasi-isometry; that
-polynomial growth passes to finitely generated subgroups; that a finitely generated group with a
-subgroup of exponential growth has exponential growth (`hasExponentialGrowth_of_subgroup`); and
-that a group does not have both. In the third of these the group is assumed finitely generated,
+The limit is that of EntropySpeedAndLiouvillePropertyOfRandomWalks §3.2 in exponential form. That
+section proves, for a finite generating family, that `Real.log (P.growth n) / n` tends to the
+volume growth exponent `v` of `P`, the infimum of these quotients over `n ≥ 1`; the clause does
+not involve the step law of the theorem it stands in, which can be taken to be the point mass
+at `1`. Prove the comparison `Real.log P.growthRate = v` (`log_growthRate`), and with it that
+the limit defining `P.growthRate` exists (`tendsto_growthRate`); that `1 ≤ P.growthRate`
+(`one_le_growthRate`), with `P.growthRate ^ n ≤ P.growth n`, both from the comparison; and that
+`1 < P.growthRate` iff `G` has exponential growth (`one_lt_growthRate_iff`).
+
+Prove that both growth types are invariant under quasi-isometry; that polynomial growth passes
+to finitely generated subgroups; that a finitely generated group with a subgroup of exponential
+growth has exponential growth (`hasExponentialGrowth_of_subgroup`); and that a group does not
+have both. In the third of these the group is assumed finitely generated,
 the predicate being false of a group with no finite generating family.
 
 `Suggested.lean` declares `HasExponentialGrowth`, with a family indexed by `Fin n` for some `n`,
 and does not declare `Group.HasPolynomialGrowth`, a proposed name. `one_lt_growthRate_iff` has
-`Group.GrowthLE (2 ^ ·) P.growth` on its right-hand side.
+`Group.GrowthLE (2 ^ ·) P.growth` on its right-hand side, and `log_growthRate` has `v` written
+out as `⨅ n : ℕ, Real.log (P.growth (n + 1)) / (n + 1)`.
 
-*Needs:* §§1.1–1.2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `Group.FG`,
-`Submultiplicative.tendsto_lim`, `Submultiplicative.lim_le_rpow`.
+*Needs:* §§1.1–1.2; CoarseGeometryOfGroupsDictionary §1.4;
+EntropySpeedAndLiouvillePropertyOfRandomWalks §3.2; Mathlib `Group.FG`.
 
 **Checks.**
 
@@ -222,9 +230,9 @@ quasi-isometric; a Check of QuasiIsometries §5.4 points to it.
 
 ### Dependencies
 
-CoarseGeometryOfGroupsDictionary §§1.2, 1.4; QuasiIsometries §5.2; Mathlib
-`Finset.add_one_le_card_pow`, `Group.Generators.wordLength_le_iff`, `Group.Generators.map_val`,
-`Submultiplicative.tendsto_lim`, `Submultiplicative.lim_le_rpow`.
+CoarseGeometryOfGroupsDictionary §§1.2, 1.4; EntropySpeedAndLiouvillePropertyOfRandomWalks §3.2;
+QuasiIsometries §5.2; Mathlib `Finset.add_one_le_card_pow`,
+`Group.Generators.wordLength_le_iff`, `Group.Generators.map_val`.
 
 ## Layer 2: growth series
 
@@ -409,8 +417,8 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictio
 - **LamplighterGroups** and **ThompsonGroupF**: exponential growth of their groups (§1.3).
 - **RightAngledArtinGroups**: its §4.1 uses the growth series and the product formulas
   (§§2.1, 2.2).
-- **KestenAmenabilityAndSpectralRadius** and **AmenableGroups**: a group of subexponential growth
-  is amenable; the statement belongs with Følner sets and is not made here.
+- A statement that would build on §1.3 and is not made here: a group of subexponential growth
+  is amenable. It belongs with Følner sets.
 
 ## Scope and ownership
 
@@ -420,9 +428,12 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictio
   series of regular languages, geodesic normal forms, and cones and rational growth of hyperbolic
   groups (Layer 3).
 - **Supplied by Mathlib at the pin.** Word length; pointwise powers of finite sets and their
-  linear lower bound; submultiplicative sequences; power series; languages, automata and the
+  linear lower bound; power series; languages, automata and the
   Myhill–Nerode theorem; free products.
 - **Left to ClassicalArithmeticCompletion.** Rational power series.
+- **Left to EntropySpeedAndLiouvillePropertyOfRandomWalks.** The volume growth exponent of a
+  finite generating family and the limit that defines it. The growth rate of §1.3 is its
+  exponential, and §1.3 proves the comparison.
 - **Left to KestenAmenabilityAndSpectralRadius.** Return probabilities, cogrowth and the count of
   words representing the identity (clayMargalit17, Office Hour 12, the fourth question of its
   introduction).
@@ -449,8 +460,6 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictio
   (`Mathlib/GroupTheory/Generators.lean`, `Mathlib/Geometry/Group/WordProd.lean`,
   `Mathlib/Geometry/Group/WordMetric.lean`); `Group.FG` (`Mathlib/GroupTheory/Finiteness.lean`).
 - `Finset.add_one_le_card_pow` (`Mathlib/Geometry/Group/Growth/LinearLowerBound.lean`).
-- `Submultiplicative`, `Submultiplicative.tendsto_lim`, `Submultiplicative.lim_le_rpow`
-  (`Mathlib/Analysis/Subadditive.lean`).
 - `PowerSeries`; `FormalMultilinearSeries.radius`.
 - `Language`, `Language.leftQuotient`, `Language.isRegular_iff_finite_range_leftQuotient`
   (`Mathlib/Computability/MyhillNerode.lean`); `Language.IsRegular`, `DFA`
@@ -460,6 +469,13 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictio
 ### From Tau Ceti
 
 - `Monoid.CoprodI.boolEquivCoprod` (`TauCeti/GroupTheory/CoprodI.lean`).
+
+### From EntropySpeedAndLiouvillePropertyOfRandomWalks
+
+- §3.2: for a finite generating family `P`, `Real.log (P.growth n) / n` tends to the volume
+  growth exponent, the infimum of these quotients over `n ≥ 1`. It is the first clause of
+  `avezEntropy_le_walkSpeed_mul_growthExponent`; the growth function of that section counts the
+  elements of word length at most `n`, as `P.growth` does. Consumed in §1.3.
 
 ### From CoarseGeometryOfGroupsDictionary
 

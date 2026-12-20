@@ -96,10 +96,17 @@ theorem growthLE_of_quasiIsometricEmbedding [Finite ι] [Finite κ] (P : Group.G
 noncomputable def growthRate (P : Group.Generators G ι) : ℝ :=
   Filter.limUnder Filter.atTop fun n : ℕ ↦ (growth P n : ℝ) ^ (1 / (n : ℝ))
 
-/-- The limit defining the growth rate exists (§1.3). -/
+/-- The limit defining the growth rate exists: the exponential form of the limit of
+EntropySpeedAndLiouvillePropertyOfRandomWalks §3.2 (§1.3). -/
 theorem tendsto_growthRate [Finite ι] (P : Group.Generators G ι) :
     Filter.Tendsto (fun n : ℕ ↦ (growth P n : ℝ) ^ (1 / (n : ℝ))) Filter.atTop
       (nhds (growthRate P)) := by
+  sorry
+
+/-- The logarithm of the growth rate is the volume growth exponent of
+EntropySpeedAndLiouvillePropertyOfRandomWalks §3.2, written out as an infimum (§1.3). -/
+theorem log_growthRate [Finite ι] (P : Group.Generators G ι) :
+    Real.log (growthRate P) = ⨅ n : ℕ, Real.log (growth P (n + 1)) / (n + 1) := by
   sorry
 
 /-- The growth rate is at least `1` (§1.3). -/
