@@ -114,7 +114,7 @@ transitive class satisfies Extensionality and every class satisfies Foundation.
 `FirstOrder.Language.BoundedFormula.IsDeltaZero`,
 `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`,
 `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_val_comp`,
-`ZFSet.IsTransitive.realize_extensionality`, `ZFSet.realize_foundation_coe`.
+`realize_extensionality` of `ZFSet.IsTransitive`, `ZFSet.realize_foundation_coe`.
 
 **Checks.**
 
@@ -153,7 +153,8 @@ inaccessible in every class.
 *Needs:* Mathlib `Ordinal.toZFSet`, `ZFSet.IsOrdinal`, `ZFSet.isOrdinal_iff_mem_range_toZFSet`,
 `Cardinal.IsRegular`, `Cardinal.IsStrongLimit`, `Cardinal.IsInaccessible`, `Cardinal.ord`;
 Tau Ceti `ZFSet.IsInjFunc`, `ZFSet.exists_isInjFunc_iff_card_le`,
-`FirstOrder.Language.set.isOrdinalFormula`, `ZFSet.IsTransitive.realize_isOrdinalFormula`; §0.1.
+`FirstOrder.Language.set.isOrdinalFormula`, `realize_isOrdinalFormula` of `ZFSet.IsTransitive`;
+§0.1.
 
 **Checks.**
 
@@ -279,8 +280,8 @@ For structures `M` and `N` of the language of set theory, a map `f : M → N` is
   map is `Σ_n`-elementary;
 - a `Σ₀`-elementary map is injective and preserves and reflects membership; an embedding whose
   range contains every `N`-member of each of its elements is `Σ₀`-elementary (Tau Ceti's
-  `IsDeltaZero.realize_embedding`); in particular the inclusion of a transitive class in a larger
-  transitive class is `Σ₀`-elementary;
+  `realize_embedding` of `IsDeltaZero`); in particular the inclusion of a transitive class in a
+  larger transitive class is `Σ₀`-elementary;
 - if `f` is `Σ_n`-elementary, then a `Σ_{n+1}` formula true in `M` at `v` is true in `N` at
   `f ∘ v`, and a `Π_{n+1}` formula true in `N` at `f ∘ v` is true in `M` at `v`;
 - the **Tarski–Vaught criterion**: `f` is `Σ_{n+1}`-elementary exactly when it is
@@ -337,7 +338,7 @@ transitive class `C`:
 *Needs:* Mathlib `ZFSet.omega`, `ZFSet.powerset`, `ZFSet.prod`, `ZFSet.IsFunc`; Tau Ceti
 `FirstOrder.Language.set.pairFormula`, `FirstOrder.Language.set.isFuncFormula`,
 `FirstOrder.Language.set.isInjFuncFormula`, `FirstOrder.Language.set.isOrdinalFormula`,
-`ZFSet.IsTransitive.realize_isInjFuncFormula`,
+`realize_isInjFuncFormula` of `ZFSet.IsTransitive`,
 `FirstOrder.Language.BoundedFormula.exMem`; §§0.1–0.2, 1.1–1.2.
 
 **Checks.**
@@ -426,8 +427,8 @@ instance of Replacement.
 `FirstOrder.Language.set.realize_pairing`, `FirstOrder.Language.set.realize_union`,
 `FirstOrder.Language.set.realize_powerSet`, `FirstOrder.Language.set.realize_infinity`,
 `FirstOrder.Language.set.realize_separation`, `FirstOrder.Language.set.realize_replacement`,
-`FirstOrder.Language.set.realize_choice`, `ZFSet.IsTransitive.realize_emptySet_iff`,
-`ZFSet.IsTransitive.sep_mem_of_realize_separation`; §0.1.
+`FirstOrder.Language.set.realize_choice`, `realize_emptySet_iff` and
+`sep_mem_of_realize_separation` of `ZFSet.IsTransitive`; §0.1.
 
 **Checks.**
 
@@ -912,8 +913,8 @@ All paths are relative to the Tau Ceti repository.
   `set.realize_separation_of_model_zf`, `set.realize_replacement_of_model_zf`.
 - `TauCeti/ModelTheory/SetTheory/ZFSet.lean`: `ZFSet.instStructureSet`, `ZFSet.model_zfc`,
   `ZFSet.instStructureCoe`, `ZFSet.subtypeEmbedding`, `ZFSet.realize_foundation_coe`,
-  `ZFSet.IsTransitive.realize_extensionality`, `ZFSet.IsTransitive.realize_emptySet_iff`,
-  `ZFSet.IsTransitive.sep_mem_of_realize_separation`,
+  `realize_extensionality`, `realize_emptySet_iff` and `sep_mem_of_realize_separation` of
+  `ZFSet.IsTransitive`,
   `BoundedFormula.IsDeltaZero.realize_val_comp`.
 - `TauCeti/ModelTheory/SetTheory/DeltaZero.lean`: `BoundedFormula.allMem`, `BoundedFormula.exMem`,
   `BoundedFormula.IsDeltaZero`, `BoundedFormula.IsDeltaZero.subst`,
