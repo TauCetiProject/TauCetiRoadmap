@@ -111,7 +111,11 @@ Source: [BN1] Proposition 3.10 (its hypothesis concerns the image of `C′`).
 Suggested.lean states this as `frobeniusPerronGlobalDim_exactness_criterion`.
 
 Prove [BN1] Corollary 4.16: an exact extension whose two end categories are
-fusion over algebraically closed `k` has fusion middle category. For a
+fusion over algebraically closed `k` has fusion middle category.
+Suggested.lean states the semisimplicity half of this as
+`isFiniteSemisimple_of_exactSequence_of_fusion_ends`; the finiteness of the
+set of simple classes of the middle category is stated here and is not part
+of that declaration's conclusion. For a
 finite group `G` acting by tensor autoequivalences on `C`, prove the exact
 sequence `Rep_k(G)→C^G→C`, using the existing action and forgetful functors.
 It is an exact sequence of fusion categories when `k` is algebraically
@@ -132,10 +136,9 @@ TensorGroupActionsAndEquivariantization §1.1.
 A full fusion subcategory `C′⊆C` is **normal** when there is a normal
 dominant tensor functor `F:C→C″` of fusion categories whose kernel is `C′`,
 that is, the replete closure of `C′` inside `C` equals `Ker(F)`
-([BN1] Definition 5.16; the functor starts at the ambient category `C`, and
-the subcategory itself is the kernel, as in [BN1] Proposition 5.17, whose
-algebra lies in `C′` and whose sequence is `C′→C→mod_C(A,σ)` with the
-inclusion). Define
+([BN1] Definition 5.16; [BN1] Proposition 5.17 realizes such an `F` as
+`C′→C→mod_C(A,σ)` for an algebra `A` lying in `C′`, with the inclusion as
+the first arrow). Define
 simplicity by non-equivalence to `Vect_k` and the requirement that every
 exact sequence with this middle category has a trivial end category
 ([BN1] Definition 5.18). Prove invariance of simplicity under tensor
@@ -149,8 +152,7 @@ and dominant with kernel `Vec_Z` ([BN1] Proposition 2.9 applied to
 is nevertheless not normal in `Vec_G`: by [BN1] Proposition 3.6 every exact
 sequence with middle category `Vec_G` induces an exact sequence of Picard
 groups, so every kernel is `Vec_N` for a normal `N⊴G`, and `H` is not
-normal in `G`. Defining normality by abstract tensor equivalence to some
-kernel must fail this Check.
+normal in `G`.
 
 *Needs:* §0.2.
 
@@ -184,7 +186,7 @@ HopfologicalAlgebra §§1.1–2.1.
 Define monads and bimonads on a monoidal category, their opmonoidal
 structure, modules and forgetful/free adjunction, and the left and right
 fusion operators. A Hopf monad has invertible fusion operators ([BLV]
-Definition 2.1; [BN1] §§1.5–1.8 gives the antipode form on a rigid
+§§2.6–2.7; [BN1] §§1.5–1.8 gives the antipode form on a rigid
 category); prove the
 monoidal module-category construction and the rigid/antipode interfaces.
 For a tensor functor with left adjoint `L`, construct `T=F∘L` and its Hopf
@@ -254,7 +256,7 @@ sequences give group-scheme equivariantizations, without identifying all
 finite group schemes with discrete groups.
 
 In algebraically closed characteristic zero, prove [BN2] Proposition 4.2:
-for a central exact sequence of **fusion** categories `C′→C→C″`, put `A=ĩ(C′)⊆Z(C)`. Construct the
+for a central exact sequence of fusion categories `C′→C→C″`, put `A=ĩ(C′)⊆Z(C)`. Construct the
 braided modularization exact sequence `A→C_{Z(C)}(A)→Z(C″)`, with the
 dominant forgetful morphism to the original sequence and compatible
 equivariantizations of `Z(C″)` and `C″` for the same finite group. Consume centralizers and transparent centres from
@@ -279,11 +281,15 @@ unit explicitly proves the two additional facts the source's proof needs.
 First, a weakly integral but nonintegral fusion category has a faithful
 `ℤ/2` grading and therefore even Frobenius–Perron dimension `FPdim(C)`,
 as used in [BN2] §6.2, proof of Theorem 6.2; the global dimension is an
-element of `k` and is a different invariant. Second, in a nondegenerate
-braided fusion category the squared Frobenius–Perron dimension of a simple
-object divides that of the category, applied in the source to `Z(C)`.
-Assemble the exact-sequence/equivariantization consequence using §§1.1
-and 2.2.
+element of `k` and is a different invariant. Second, in a weakly integral
+nondegenerate braided fusion category `C` the ratio `FPdim(C)/FPdim(X)²` is
+an integer for every simple `X` ([ENO2] Theorem 2.11(i)). Weak integrality
+belongs to the statement: the Fibonacci category is nondegenerate braided
+with `FPdim(C)=(5+√5)/2` and `FPdim(τ)²=(3+√5)/2`, and their ratio is
+`(5−√5)/2`. The source applies the fact to `Z(C)` after reducing to
+integral `C`, for which `Z(C)` is integral and hence weakly integral
+([BN2] §6.2, proof of Theorem 6.2). Assemble the
+exact-sequence/equivariantization consequence using §§1.1 and 2.2.
 
 *Needs:* §§1.1, 2.2; FusionArithmeticAndLifting §0.3;
 TensorGroupActionsAndEquivariantization §1.1.
@@ -368,23 +374,23 @@ of this section are what the instantiation adds.
 with the regular action, and `F(a)=a⊗−`. The relative kernel is all of
 `A` and relative normality holds; `FPdim(B)=2=2·1`. The sign-action
 endofunctor is not a sum of identity functors, so the absolute kernel is
-`Vec`. Prove this comparison; substituting absolute normality/kernel in
-Theorem 3.4 must fail this Check.
+`Vec`. Prove this comparison.
 
 *Needs:* §0.2; FiniteTensorAndExactModuleCategories §§0.4–0.5, 2.1–2.2;
 TensorMoritaAndCentres §§2.1–2.4.
 
-## Layer 5: a source-driven braided application
+## Layer 5: braided fusion categories of odd square-free dimension
 
 ### 5.1 Odd square-free braided fusion categories
 
 For braided fusion `C` over algebraically closed characteristic-zero `k`
 of odd square-free Frobenius–Perron dimension, prove the tensor equivalence
 `C≃Rep_k(Γ)` for a finite group ([BN1] Theorem 0.1 and Lemmas 6.1–6.4).
-After complex realization, weak integrality gives pseudo-unitarity: this is
-BraidedFusionAndModularData §4.2 ([BN1] §6.1 cites [ENO] Proposition 8.24
-for it), and it is consumed here rather than proved again, with
-PivotalSpherical §6.3 supplying the canonical spherical structure.
+Suggested.lean states this as `braided_oddSquarefree_equiv_fdRep`.
+After complex realization, weak integrality gives pseudo-unitarity, which
+BraidedFusionAndModularData §4.2 supplies ([BN1] §6.1 cites [ENO]
+Proposition 8.24 for it), with PivotalSpherical §6.3 supplying the
+canonical spherical structure.
 Consume the transparent
 centre of BraidedFusionAndModularData §§0.1–0.2, 1.2,
 and Tannakian braided quotient of
@@ -406,8 +412,10 @@ ConcreteFusionCategories §2.1 to prove that the odd square-free modular
 quotient is pointed and has a fibre functor ([BN1] Lemma 6.3); that step
 also uses the integrality of the simple dimensions stated in §2.3, without
 which `FPdim(X)²=3` would not be excluded for `FPdim(C)=15`, together with
-the squared-simple-dimension divisibility of §2.3 and the arithmetic
-framework of FusionArithmeticAndLifting §0.3.
+the squared-simple-dimension integrality of §2.3 and the arithmetic
+framework of FusionArithmeticAndLifting §0.3. The modular quotient has odd
+integer Frobenius–Perron dimension, so it is weakly integral and the
+hypothesis of the §2.3 fact is met.
 
 Prove the final Hopf-algebra theorem as an explicit local target: a
 finite-dimensional quasitriangular Hopf algebra over algebraically closed
@@ -455,11 +463,21 @@ completion.
   on monoidal categories*, arXiv:1003.1920v2; Advances in Mathematics 227
   (2011), 745–800, DOI 10.1016/j.aim.2011.02.008. This is reference [7] of
   [BN1] and the source of the definition of a Hopf monad by invertible
-  fusion operators used in §2.0.
+  fusion operators used in §2.0. Fusion operators are defined in §2.6 and
+  left, right and two-sided Hopf monads in §2.7, in running text; the
+  arXiv v2 has no numbered definition for either.
 - **[ENO]** Pavel Etingof, Dmitri Nikshych and Viktor Ostrik, *On fusion
   categories*, Annals of Mathematics 162 (2005), 581–642,
   DOI 10.4007/annals.2005.162.581; arXiv:math/0203060. Proposition 8.24 is
   the pseudo-unitarity statement cited in §5.1.
+- **[ENO2]** Pavel Etingof, Dmitri Nikshych and Viktor Ostrik, *Weakly
+  group-theoretical and solvable fusion categories*, arXiv:0809.3031v2;
+  Advances in Mathematics 226 (2011), 176–205,
+  DOI 10.1016/j.aim.2010.06.009. Theorem 2.11(i), attributed there to
+  [ENO] Propositions 8.23, 8.24, 8.27 and to Etingof–Gelaki, is the
+  squared-simple-dimension integrality used in §§2.3 and 5.1; it assumes
+  the braided category is weakly integral and nondegenerate. Locators
+  here use arXiv v2 numbering.
 - **[N]** Sonia Natale, *R-matrices and Hopf algebra quotients*,
   International Mathematics Research Notices 2006 (2006), 1–18,
   DOI 10.1155/imrn/2006/47182; arXiv:math/0605731v1, Theorem 1.2.

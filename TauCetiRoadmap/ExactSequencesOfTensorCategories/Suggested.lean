@@ -16,12 +16,13 @@ normality of [BN1] Definitions 2.4 and 2.7. Dominance has a supplier in
 FiniteTensorAndExactModuleCategories 0.5; `IsDominant` records its equivalent
 monomorphism form ([BN1] Lemma 2.1).
 
-The existing unfolding, transport, unit and inclusion declarations are sanity
-checks, not headline targets. `frobeniusPerronGlobalDim_exactness_criterion` below spells out [BN1]
+The unfolding, transport, unit and inclusion declarations are sanity checks,
+not headline targets. `frobeniusPerronGlobalDim_exactness_criterion` below spells out [BN1]
 Proposition 3.10 using the pinned global-dimension carrier and explicit exact
-linear monoidal functors. Its theorem proof is an unfinished headline target.
+linear monoidal functors; its proof carries a `sorry`.
 The generic relative-image definitions make the distinction from absolute
-triviality explicit; the End(M) inclusion must still be instantiated.
+triviality explicit, and README 4.1 instantiates them at the `End(M)`
+inclusion.
 
 `braided_oddSquarefree_equiv_fdRep` states [BN1] Theorem 0.1, the end theorem
 of the roadmap, and `isFiniteSemisimple_of_exactSequence_of_fusion_ends`
@@ -274,8 +275,11 @@ variable {E : Type uE} [Category.{vE} E] [Abelian E]
   [EssentiallySmall.{wE} E] [Fintype (TauCeti.SimpleClasses E)] [HasFiniteBiproducts E]
 
 /-- [BN1] Corollary 4.16: an exact sequence whose two end categories are fusion over an
-algebraically closed field has fusion middle category. The body is an unfinished headline
-target. -/
+algebraically closed field has fusion middle category. The conclusion here is the
+semisimplicity half only: `TauCeti.IsFiniteSemisimpleCategory M` says that every object of
+`M` is a finite biproduct of simple objects and says nothing about the number of simple
+classes, so the finiteness half of "fusion" is stated in README 1.1 and not here. The
+proof carries a `sorry`. -/
 theorem isFiniteSemisimple_of_exactSequence_of_fusion_ends
     [Artinian M] [Noetherian M]
     (i : A ⥤ M) [i.Monoidal] [i.Linear k] [i.Full] [i.Faithful]
