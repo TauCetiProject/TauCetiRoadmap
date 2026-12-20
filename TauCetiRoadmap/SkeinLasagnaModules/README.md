@@ -276,7 +276,7 @@ likewise on abstract 3-balls. Prove:
   `−S³ ≅ S³` with GlNLinkHomologyFunctoriality §§7.2–7.3 (Beliakova–Hogancamp–Putyra–Wehrli,
   Theorem 4.6; Ren–Willis, (9)).
 
-*Needs:* §§1.1–1.2; the GlNLinkHomologyFunctoriality roadmap §§0.2, 6.2–6.3, 7.2–7.3, 8.1, 8.3;
+*Needs:* §§1.1–1.2; GlNLinkHomologyFunctoriality §§0.2, 6.2–6.3, 7.2–7.3, 8.1, 8.3;
 EquivariantGlNLinkHomology §1.1 (specializations); KhovanovHomology §5.4 (mirror image);
 GeometricTopology §3.3 (the disc theorem).
 
@@ -314,7 +314,7 @@ the graded `ℚ[T]`-complex (a filtration by subcomplexes, increasing in `p`); o
 `−χ(Σ)` and that the framing change shifts the filtration by `−w(L', L)`. Prove the quantum `ℤ/4`
 grading of Ren–Willis, §2.3: the `T`-family grading reduced modulo `4` survives at `T = 1`.
 
-*Needs:* §1.3; the GlNLinkHomologyFunctoriality roadmap §§6.2, 7.4, 8.3, 9.1;
+*Needs:* §1.3; GlNLinkHomologyFunctoriality §§6.2, 7.4, 8.3, 9.1;
 EquivariantGlNLinkHomology §6.1.
 
 **Checks.**
@@ -416,7 +416,7 @@ surface and input balls (Morrison–Walker–Wedrich, §5.3, by the argument of 
 supplied in GlNLinkHomologyFunctoriality §8.1, which does not use the link homology). Deduce that
 such diffeomorphisms act trivially on `𝓗(D)`.
 
-*Needs:* §2.3; the GlNLinkHomologyFunctoriality roadmap §8.1 (Lemma 4.7 of Morrison–Walker–Wedrich);
+*Needs:* §2.3; GlNLinkHomologyFunctoriality §8.1 (Lemma 4.7 of Morrison–Walker–Wedrich);
 GeometricTopology §3.3.
 
 ## Layer 3: lasagna fillings and the skein lasagna module
@@ -781,8 +781,7 @@ EquivariantKhovanovHomology §5.4. Define `s_gl2(L) := q(x_{o_L}) − 1` and pro
 `s_gl2(L) = −s(mL) − w(L)` for Rasmussen's `s` of EquivariantKhovanovHomology Layer 7
 (Ren–Willis, (13)).
 
-*Needs:* §§1.3–1.4; the GlNLinkHomologyFunctoriality roadmap §§4.3, 7.1–7.2; the
-EquivariantKhovanovHomology roadmap §§5.3–5.4; the EquivariantKhovanovHomology roadmap Layer 7.
+*Needs:* §§1.3–1.4; GlNLinkHomologyFunctoriality §§4.3, 7.1–7.2; EquivariantKhovanovHomology §§5.3–5.4; EquivariantKhovanovHomology Layer 7.
 
 ### 7.2 The Lee skein lasagna module
 
