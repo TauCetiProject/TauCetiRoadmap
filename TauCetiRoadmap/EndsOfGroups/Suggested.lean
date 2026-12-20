@@ -10,9 +10,9 @@ It states the roadmap's main definition and headline theorems against the pinned
 theorem with `sorry`; the forms are suggestions.
 
 The Cayley graph of a generating family `P` is written `SimpleGraph.mulCayley (Set.range P.val)`,
-which is the definition of `Group.Generators.cayleySimpleGraph` in QuasiIsometries §3.2. The
-theorems about groups are stated for the Cayley graph of an arbitrary generating family with
-finite index type, which is what `Group.numEnds` of §2.1 unfolds to.
+the graph whose distance CoarseGeometryOfGroupsDictionary §1.4 computes. The theorems about
+groups are stated for the Cayley graph of an arbitrary generating family with finite index type,
+which is what `Group.numEnds` of §2.1 unfolds to.
 
 Stated here: the number of ends of a graph and its description by Mathlib's ends (§1.1); the
 ray, the line, the grid and trees (§1.2); invariance under quasi-isometry of graphs (§1.3);
@@ -21,10 +21,11 @@ normal subgroups (§2.2); the Freudenthal–Hopf theorem (§2.3); free abelian a
 (§3.1); semidirect products (§3.2); two-ended groups (§4.1).
 
 Not stated here, with what each lacks:
-* that `ℝ` is not quasi-isometric to a half-line (§1.3): `Metric.QuasiIsometric` is
-  QuasiIsometries §1.5 and is not at the pins;
+* that `ℝ` is not quasi-isometric to a half-line (§1.3): quasi-isometric metric spaces are
+  CoarseGeometryOfGroupsDictionary §1.2 and are not at the pins;
 * invariance under quasi-isometry of groups (§2.2) and groups quasi-isometric to `ℤ` (§4.2):
-  `Group.QuasiIsometric` is QuasiIsometries §5.1.
+  quasi-isometric finitely generated groups are CoarseGeometryOfGroupsDictionary §1.4 and are
+  not at the pins.
 -/
 
 namespace TauCetiRoadmap.EndsOfGroups
@@ -42,15 +43,15 @@ theorem numEnds_eq_card_end {V : Type*} (G : SimpleGraph V) [G.LocallyFinite]
     (hG : G.Connected) : numEnds G = ENat.card G.end := by
   sorry
 
-/-- The ray has one end (§1.2). -/
+/-- The ray has one end, a sanity check of the definition of `numEnds` (§1.2). -/
 theorem numEnds_hasse_nat : numEnds (SimpleGraph.hasse ℕ) = 1 := by
   sorry
 
-/-- The line has two ends (§1.2). -/
+/-- The line has two ends, a sanity check of the definition of `numEnds` (§1.2). -/
 theorem numEnds_hasse_int : numEnds (SimpleGraph.hasse ℤ) = 2 := by
   sorry
 
-/-- The planar grid has one end (§1.2). -/
+/-- The planar grid has one end, a sanity check of the definition of `numEnds` (§1.2). -/
 theorem numEnds_boxProd_hasse_int :
     numEnds ((SimpleGraph.hasse ℤ).boxProd (SimpleGraph.hasse ℤ)) = 1 := by
   sorry

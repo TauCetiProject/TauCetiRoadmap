@@ -27,12 +27,13 @@ The headline theorems are these.
 Neighbours:
 - **Mathlib** supplies the ends of a graph as a type (`SimpleGraph.end`), the components of the
   complement of a set of vertices, and virtually cyclic groups.
-- **QuasiIsometries** supplies the Cayley graph of a generating family with its distance,
-  change of generators and quasi-isometry of groups; it cites this roadmap for the fact that `ℝ`
-  is not quasi-isometric to a half-line and for groups quasi-isometric to `ℤ`.
+- **CoarseGeometryOfGroupsDictionary** supplies quasi-isometries, the distance of the Cayley
+  graph of a generating family, change of generators and quasi-isometry of groups.
+- **QuasiIsometries** supplies the quasi-isometry of a group with a subgroup of finite index and
+  with a quotient by a finite normal subgroup; it cites this roadmap for the fact that `ℝ` is
+  not quasi-isometric to a half-line and for groups quasi-isometric to `ℤ`.
 - **GraphSymmetryAndCayleyGraphs** supplies the automorphisms of a Cayley graph given by left
   multiplication, used to translate finite sets in the Freudenthal–Hopf argument.
-- **GraphConnectivityAndFlows** owns connectivity of finite graphs; nothing of it is used.
 - **FreeGroupsAndLimitGroups** owns splittings of groups; Stallings' theorem on groups with more
   than one end would connect the two roadmaps and is not a target here.
 
@@ -54,9 +55,19 @@ Layer 4 is two-ended groups.
   metric space structure on the vertices: a map `f : V → W` between connected graphs `G` and `H`
   is a quasi-isometry when there is `c : ℕ` with `H.dist (f u) (f v) ≤ c * G.dist u v + c` and
   `G.dist u v ≤ c * H.dist (f u) (f v) + c` for all `u, v`, and every vertex of `H` is within
-  `H.dist` at most `c` of the range of `f`.
-- **Groups.** `Group.numEnds G` is defined for groups with `Group.FG G`. The Cayley graph is that
-  of QuasiIsometries §3.2, `P.cayleySimpleGraph`, for a generating family `P`.
+  `H.dist` at most `c` of the range of `f`. With the graph distances as metrics on `V` and `W`,
+  such an `f` is an `(L, c)`-quasi-isometric embedding with `c`-dense image for `L = max c 1`,
+  hence a quasi-isometry in the sense of CoarseGeometryOfGroupsDictionary §1.2; conversely an
+  `(L, C)`-quasi-isometry of that section satisfies the three conditions for every natural
+  number `c ≥ max(L, 3·L·C)`.
+- **Groups.** `Group.numEnds G` is defined for groups with `Group.FG G`. The Cayley graph of a
+  generating family `P` is Mathlib's `SimpleGraph.mulCayley (Set.range P.val)`, and its distance
+  is computed in CoarseGeometryOfGroupsDictionary §1.4. For a finite index type the set
+  `Set.range P.val` is finite, and the Cayley graph of a finite set is locally finite by Tau
+  Ceti's `TauCeti.fintypeNeighborSetMulCayley`, which is stated for a `Finset`.
+  `Group.QuasiIsometric G H` is a proposed name for the relation of
+  CoarseGeometryOfGroupsDictionary §1.4: `G` and `H` are finitely generated groups whose word
+  metrics, for some finite generating families, are quasi-isometric.
 - **Names.** A name in code font that is neither in Mathlib or Tau Ceti nor declared in
   `Suggested.lean` is a proposed name for a target of this roadmap. The dot form of this text
   (`G.numEnds`) is the intended one; `Suggested.lean` declares its names inside the roadmap
@@ -77,7 +88,7 @@ complement of `K`. Prove, for a locally finite connected graph `G`:
   contained in one of them, for example the balls `{v | G.dist v₀ v ≤ n}` about a vertex;
 - `numEnds_eq_card_end`: `G.numEnds = ENat.card G.end`, for Mathlib's `SimpleGraph.end`; that
   the right-hand side is not `0` for infinite `V` is Mathlib's
-  `SimpleGraph.nonempty_ends_of_infinite`;
+  `SimpleGraph.nonempty_ends_of_infinite`, which is stated for a vertex type in `Type`;
 - `G.numEnds = 0` iff `V` is finite;
 - a graph isomorphism preserves `numEnds`.
 
@@ -123,10 +134,10 @@ Prove (`SimpleGraph.numEnds_eq_of_quasiIsometry`): if `G` and `H` are locally fi
 graphs and `f : V → W` is a quasi-isometry in the sense of the conventions, then
 `G.numEnds = H.numEnds`.
 
-Deduce that `ℝ` and `Set.Ici (0 : ℝ)` are not quasi-isometric as metric spaces
-(`Metric.QuasiIsometric` of QuasiIsometries §1.5): otherwise `ℤ` and `ℕ`, with the restricted
-metrics, which are the graph distances of `SimpleGraph.hasse ℤ` and `SimpleGraph.hasse ℕ`, would
-be quasi-isometric.
+Deduce that `ℝ` and `Set.Ici (0 : ℝ)` are not quasi-isometric as metric spaces, in the sense of
+CoarseGeometryOfGroupsDictionary §1.2: otherwise `ℤ` and `ℕ`, with the restricted metrics, which
+are the graph distances of `SimpleGraph.hasse ℤ` and `SimpleGraph.hasse ℕ`, would be
+quasi-isometric.
 
 *Proof sketch.* For a finite `K ⊆ W` let `K'` be the set of vertices of `G` whose image is within
 `2 c` of `K`; it is finite. Two vertices in one component of the complement of `K'` have images
@@ -134,9 +145,9 @@ in one component of the complement of `K`, because adjacent vertices have images
 of length at most `2 c`, which avoids `K`. The fibres of `f` are finite, so this gives a map from
 infinite components for `K'` to infinite components for `K`. It is onto, because the range of `f`
 is `c`-dense and the finite components for `K'` have finitely many vertices in all. Hence
-`H.numEnds ≤ G.numEnds`, and symmetrically with a quasi-inverse.
+`H.numEnds ≤ G.numEnds`, and symmetrically with a coarse inverse of `f`.
 
-*Needs:* §§1.1, 1.2; QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.dist`.
+*Needs:* §§1.1, 1.2; CoarseGeometryOfGroupsDictionary §1.2; Mathlib `SimpleGraph.dist`.
 
 **Checks.**
 
@@ -146,25 +157,27 @@ is `c`-dense and the finite components for `K'` have finitely many vertices in a
 
 ### Dependencies
 
-QuasiIsometries §§1.4, 1.5; Mathlib `SimpleGraph.end`, `SimpleGraph.ComponentCompl`.
+CoarseGeometryOfGroupsDictionary §1.2; Mathlib `SimpleGraph.end`, `SimpleGraph.ComponentCompl`.
 
 ## Layer 2: ends of groups
 
 ### 2.1 The number of ends of a group
 
-Define `Group.Generators.numEnds P` as `P.cayleySimpleGraph.numEnds`, and prove that for
-generating families `P`, `Q` of the same group with finite index types,
-`P.numEnds = Q.numEnds` (`numEnds_mulCayley_eq`; clayMargalit17, Theorem 10.2). Define
-`Group.numEnds G : ℕ∞`, for a group with `Group.FG G`, as this common value, and prove
-`Group.numEnds G = P.numEnds` for every generating family `P` with finite index type.
+Define `Group.Generators.numEnds P` as `(SimpleGraph.mulCayley (Set.range P.val)).numEnds`, the
+number of ends of the Cayley graph of `P`, and prove that for generating families `P`, `Q` of
+the same group with finite index types, `P.numEnds = Q.numEnds` (`numEnds_mulCayley_eq`;
+clayMargalit17, Theorem 10.2). Define `Group.numEnds G : ℕ∞`, for a group with `Group.FG G`, as
+this common value, and prove `Group.numEnds G = P.numEnds` for every generating family `P` with
+finite index type.
 
 `Suggested.lean` declares neither definition. It writes `P.numEnds` as
 `numEnds (SimpleGraph.mulCayley (Set.range P.val))`, and it states a theorem about
 `Group.numEnds G`, in this layer and in Layers 3 and 4, for every generating family `P` of `G`
 with finite index type.
 
-*Needs:* §§1.1, 1.3; QuasiIsometries §§3.2, 3.3; GraphSymmetryAndCayleyGraphs §3.1; Mathlib
-`Group.Generators`, `Group.fg_iff_nonempty_finite_generators`.
+*Needs:* §§1.1, 1.3; CoarseGeometryOfGroupsDictionary §1.4; GraphSymmetryAndCayleyGraphs §3.1;
+Mathlib `Group.Generators`, `Group.fg_iff_nonempty_finite_generators`, `SimpleGraph.mulCayley`;
+Tau Ceti `TauCeti.fintypeNeighborSetMulCayley`.
 
 **Checks.**
 
@@ -176,15 +189,16 @@ with finite index type.
 ### 2.2 Invariance
 
 Prove:
-- `Group.numEnds_eq_of_quasiIsometric`: if `Group.QuasiIsometric G H` then
-  `Group.numEnds G = Group.numEnds H` (clayMargalit17, Theorem 10.3);
+- `Group.numEnds_eq_of_quasiIsometric`, a proposed name that `Suggested.lean` does not declare:
+  if `Group.QuasiIsometric G H` (Conventions) then `Group.numEnds G = Group.numEnds H`
+  (clayMargalit17, Theorem 10.3);
 - for a subgroup `H` of finite index in a finitely generated group `G`,
   `Group.numEnds H = Group.numEnds G` (`numEnds_mulCayley_subgroup`; clayMargalit17, Theorem
   10.6);
 - for a finite normal subgroup `N`, `Group.numEnds (G ⧸ N) = Group.numEnds G`
   (`numEnds_mulCayley_quotient`).
 
-*Needs:* §§1.3, 2.1; QuasiIsometries §§3.2, 5.1, 5.2.
+*Needs:* §§1.3, 2.1; CoarseGeometryOfGroupsDictionary §1.4; QuasiIsometries §5.2.
 
 **Checks.**
 
@@ -205,7 +219,7 @@ locally finite, so some `g` has `g K` disjoint from `K` and contained in an infi
 others lie inside `C` and are components of the complement of `K ∪ g K`. That complement has at
 least `(m - 1) + (m - 1) > m` infinite components.
 
-*Needs:* §§1.1, 2.1; QuasiIsometries §3.2; GraphSymmetryAndCayleyGraphs §3.2.
+*Needs:* §§1.1, 2.1; CoarseGeometryOfGroupsDictionary §1.4; GraphSymmetryAndCayleyGraphs §3.2.
 
 **Checks.**
 
@@ -214,7 +228,8 @@ least `(m - 1) + (m - 1) > m` infinite components.
 
 ### Dependencies
 
-Layer 1; QuasiIsometries §§3.2, 3.3, 5.1, 5.2; GraphSymmetryAndCayleyGraphs §§3.1, 3.2.
+Layer 1; CoarseGeometryOfGroupsDictionary §1.4; QuasiIsometries §5.2;
+GraphSymmetryAndCayleyGraphs §§3.1, 3.2; Tau Ceti `TauCeti.fintypeNeighborSetMulCayley`.
 
 ## Layer 3: computations
 
@@ -233,7 +248,7 @@ lines; the complement of a finite set in it has one infinite component for `n �
 For the free group, a closed walk without backtracking in the Cayley graph would give a nonempty
 reduced word with trivial product.
 
-*Needs:* §§1.2, 2.1; QuasiIsometries §3.2; Mathlib `FreeGroup.norm`.
+*Needs:* §§1.2, 2.1; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `FreeGroup.norm`.
 
 **Checks.**
 
@@ -254,7 +269,7 @@ finitely many cosets `g N` avoid `K`, each such coset spans a connected subgraph
 these subgraphs are joined through a third; every vertex outside a larger finite set is joined to
 one of them. (clayMargalit17, Office Hour 10, Exercises 14–16.)
 
-*Needs:* §2.1; QuasiIsometries §3.2; Mathlib `SemidirectProduct`.
+*Needs:* §2.1; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `SemidirectProduct`.
 
 **Checks.**
 
@@ -263,7 +278,7 @@ one of them. (clayMargalit17, Office Hour 10, Exercises 14–16.)
 
 ### Dependencies
 
-Layers 1–2; QuasiIsometries §3.2; Mathlib `SemidirectProduct`.
+Layers 1–2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `SemidirectProduct`.
 
 ## Layer 4: groups with two ends
 
@@ -283,8 +298,8 @@ index at most `2`. On `H` the function `g ↦ |g A \ A| - |A \ g A|` is a homomo
 finite kernel and nonzero image. (clayMargalit17, Office Hour 7, §7.5; stallings71; scottWall79,
 Theorem 5.12.)
 
-*Needs:* §§2.1–2.3, 3.1; QuasiIsometries §3.2; GraphSymmetryAndCayleyGraphs §3.2; Mathlib
-`Group.IsVirtuallyCyclic`.
+*Needs:* §§2.1–2.3, 3.1; CoarseGeometryOfGroupsDictionary §1.4;
+GraphSymmetryAndCayleyGraphs §3.2; Mathlib `Group.IsVirtuallyCyclic`.
 
 **Checks.**
 
@@ -298,7 +313,7 @@ Theorem 5.12.)
 Prove (clayMargalit17, Theorem 7.6): if `Group.QuasiIsometric G (Multiplicative ℤ)`, then `G` has
 a subgroup of finite index isomorphic to `Multiplicative ℤ`.
 
-*Needs:* §§2.2, 3.1, 4.1; QuasiIsometries §5.1.
+*Needs:* §§2.2, 3.1, 4.1; CoarseGeometryOfGroupsDictionary §1.4.
 
 **Checks.**
 
@@ -307,7 +322,7 @@ a subgroup of finite index isomorphic to `Multiplicative ℤ`.
 
 ### Dependencies
 
-Layers 1–3; QuasiIsometries §§3.2, 5.1; GraphSymmetryAndCayleyGraphs §3.2; Mathlib
+Layers 1–3; CoarseGeometryOfGroupsDictionary §1.4; GraphSymmetryAndCayleyGraphs §3.2; Mathlib
 `Group.IsVirtuallyCyclic`.
 
 ## Downstream consumers
@@ -328,13 +343,16 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
   quasi-isometric to `ℤ` (Layer 4).
 - **Supplied by Mathlib at the pin.** Components of complements, the type of ends of a graph and
   its nonemptiness for infinite locally finite connected graphs, Hasse diagrams and box products
-  of graphs, semidirect products, virtually cyclic groups.
-- **Left to QuasiIsometries.** Cayley graphs and their distance, quasi-isometries of groups.
+  of graphs, Cayley graphs, semidirect products, virtually cyclic groups.
+- **Left to CoarseGeometryOfGroupsDictionary.** Quasi-isometries of metric spaces, the distance
+  of a Cayley graph, change of generators, quasi-isometry of finitely generated groups.
+- **Left to QuasiIsometries.** The quasi-isometry of a group with a subgroup of finite index and
+  with a quotient by a finite normal subgroup.
 - **Left to GraphSymmetryAndCayleyGraphs.** The action of a group on its Cayley graphs.
-- **Left to SurfaceBundlesAndMappingClassGroupsOfSpheres.** That the braid groups on at least
-  three strands have one end (clayMargalit17, Theorem 10.7); it follows from §§2.2 and 3.2 once
-  the pure braid group is written as a semidirect product of a free group by a pure braid group
-  on one strand less.
+- **Braid groups.** That the braid groups on at least three strands have one end
+  (clayMargalit17, Theorem 10.7) is not treated here. It would need the pure braid group written
+  as a semidirect product of a free group by a pure braid group on one strand less, and then
+  §§2.2 and 3.2.
 - **Not in scope.** Stallings' theorem, that a finitely generated group with more than one end
   splits over a finite subgroup; the topology on the space of ends, the space of ends of a tree
   as a Cantor set, and the action of a group on its ends (clayMargalit17, §10.5); ends of
@@ -368,12 +386,16 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
 - `TauCeti.connected_mulCayley_iff` (`TauCeti/Combinatorics/SimpleGraph/Cayley/Basic.lean`) and
   `TauCeti.mulLeftIso` (`TauCeti/Combinatorics/SimpleGraph/Cayley/Sabidussi.lean`), the two
   declarations of GraphSymmetryAndCayleyGraphs cited below.
+- `TauCeti.fintypeNeighborSetMulCayley` (`TauCeti/Combinatorics/SimpleGraph/Cayley/Basic.lean`):
+  the Cayley graph of a `Finset` is locally finite.
 
 ### From other roadmaps
 
-- **QuasiIsometries**: §1.4 (quasi-inverses), §1.5 (`Metric.QuasiIsometric`), §3.2
-  (`Group.Generators.cayleySimpleGraph`, `dist_cayleySimpleGraph`), §3.3 (change of generators),
-  §5.1 (`Group.QuasiIsometric`), §5.2 (finite index and finite kernels).
+- **CoarseGeometryOfGroupsDictionary**: §1.2 (quasi-isometries with coarse inverses, their form
+  as quasi-isometric embeddings of dense image, quasi-isometric spaces), §1.4
+  (`dist_cayleySimpleGraph`, the change of generators `wordLength_le_iSup_mul_wordLength`,
+  quasi-isometric finitely generated groups).
+- **QuasiIsometries**: §5.2 (finite index and finite kernels).
 - **GraphSymmetryAndCayleyGraphs**: §3.1 (`connected_mulCayley_iff`), §3.2 (`mulLeftIso`).
 
 ## References
