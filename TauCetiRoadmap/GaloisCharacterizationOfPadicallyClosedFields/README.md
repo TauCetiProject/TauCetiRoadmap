@@ -69,7 +69,8 @@ Transfer Lemma, and Layer 6 the Main Theorem and its corollaries.
   carrying the structure `FirstOrder.Ring.compatibleRingOfRing`. Elementary equivalence of valued
   fields is in AxKochenErshov's `valLang`.
 - **Power classes.** `K^{×p}` is the subgroup of `p`-th powers of `Kˣ`, and `K^p` the set of
-  `p`-th powers of `K`, including `0`. For `char K = p`, `℘(x) = x^p − x` is the Artin–Schreier
+  `p`-th powers of `K`, including `0`. `(K^× : K^{×p})` is the index of `K^{×p}` in `K^×`;
+  Koenigsmann writes it `[K : K^p]`. For `char K = p`, `℘(x) = x^p − x` is the Artin–Schreier
   map.
 - **`ζ_n`** is a primitive `n`-th root of unity. Statements "`ζ_p ∈ K`" include `char K ≠ p`.
 
@@ -107,8 +108,8 @@ Multiplicative Hilbert 90 and Kummer theory for `C_p`-extensions when `ζ_p ∈ 
 Hilbert 90 for cyclic extensions, in the form "trace zero exactly when `x = g y − y`", is Tau
 Ceti's `TauCeti.exists_apply_sub_eq_iff_trace_eq_zero` (Gitin–Koenigsmann–Stock
 Thms. 3.22–3.24). Artin–Schreier theory when `char K = p`, the analogue of `isCyclic_tfae` for
-`C_p`-extensions in characteristic `p`, is not in Mathlib at the pin and is built here as
-`isCyclic_charP_tfae`. Build:
+`C_p`-extensions in characteristic `p`, is not in Mathlib at the pin and is built here, under a
+proposed name such as isCyclic_charP_tfae. Build:
 
 - In characteristic `p`, every `C_p`-extension `L/K` is contained in a `C_{p²}`-extension
   (Gitin–Koenigsmann–Stock Lem. 3.25). Route: for `L = K(x)` with `x^p − x = a`,
@@ -188,10 +189,11 @@ degree, equivalently to `K(p)` (Koenigsmann 1995b, Introduction; Gitin–Koenigs
 Def. 2.36). Henselian valuations are `p`-henselian for every `p`.
 
 - *Relative algebraic closures and composition* (Koenigsmann 1995b Obs. 1.1): if `(F, v)` is
-  `p`-henselian and `F' ⊆ F` is relatively algebraically closed, then `(F', v|F')` is
-  `F' ∩ F(p)`-henselian; if `w` is a coarsening of `v` and `v̄` the valuation induced on `Fw`, then
-  `v` is `p`-henselian exactly when `w` is `p`-henselian and `v̄` extends uniquely to the extension
-  of `Fw` induced by `F(p)`.
+  `p`-henselian and `F' ⊆ F` is relatively algebraically closed, then `v|F'` extends uniquely to
+  `F̃' ∩ F(p)`, where `F̃'` is the algebraic closure of `F'` in that of `F` (Koenigsmann writes
+  "`Ω`-henselian" for "extends uniquely to `Ω`"); if `w` is a coarsening of `v` and `v̄` the
+  valuation induced on `Fw`, then `v` is `p`-henselian exactly when `w` is `p`-henselian and `v̄`
+  extends uniquely to the extension of `Fw` induced by `F(p)`.
 - *Hensel and Newton* (Prop. 1.2): `v` is `p`-henselian exactly when Hensel's lemma holds for
   polynomials over `O` splitting over `F(p)`, exactly when Newton's lemma holds for them, exactly
   when `F = Fʰ ∩ F(p)` for a henselization `Fʰ` (LocalFieldsRamificationPartII §1.3). Route: the
@@ -371,10 +373,10 @@ Setting). `a ∈ K \ K^p` is *strongly `p`-rigid* when `K^p + aⁱK^p ⊆ K^p �
 - If `v` is `p`-henselian with `char Kv ≠ p` and `v(a) ∉ pvK`, then `a` is strongly `p`-rigid
   (Example 1 and the remark after the Definition). This holds for every prime `p`, including
   `p = 2`: `v(x^p) ≠ v(a y^p)`, and `1 + 𝔪 ⊆ K^p` by 1.1 (a).
-- *Strongly `p`-rigid calculus* (Prop. 1.1): for `[K : K^p] > p`, `a` is strongly `p`-rigid
+- *Strongly `p`-rigid calculus* (Prop. 1.1): for `(K^× : K^{×p}) > p`, `a` is strongly `p`-rigid
   exactly when `K^p + aK^p + ⋯ + a^{p−1}K^p ⊆ K^p ∪ aK^p ∪ ⋯ ∪ a^{p−1}K^p`, exactly when every sum
   `a^{i₁}K^p + ⋯ + a^{i_r}K^p` with `0 ≤ i₁ < ⋯ < i_r ≤ p − 1` lies in `a^{i₁}K^p ∪ ⋯ ∪ a^{i_r}K^p`;
-  for `[K : K^p] = p` the first and third conditions are still equivalent. Route: otherwise the
+  for `(K^× : K^{×p}) = p` the first and third conditions are still equivalent. Route: otherwise the
   sums of `p`-th powers form a proper subfield of index `p`, which happens only in characteristic
   `p` or for finite fields (Koenigsmann 1995 cites its reference [Jo], Cor. (2.9)).
 - *The set `I`* (Lem. 1.2): for strongly `p`-rigid `a` with `1 − a ∈ K^p`, the set
@@ -386,7 +388,7 @@ Setting). `a ∈ K \ K^p` is *strongly `p`-rigid* when `K^p + aⁱK^p ⊆ K^p �
 
 - On `ℚ_q(ζ_p)`, `q ≠ p`, a uniformizer is strongly `p`-rigid, by the first bullet.
 - `p`-rigid does not imply strongly `p`-rigid (Koenigsmann 1995, after the Definition): in a finite
-  field `F` with `ζ_p ∈ F`, every `a ∉ F^p` is `p`-rigid (Example 2, `[F^× : F^{×p}] = p`), but
+  field `F` with `ζ_p ∈ F`, every `a ∉ F^p` is `p`-rigid (Example 2, `(F^× : F^{×p}) = p`), but
   `x^p + 2y^p = 4z^p` has a nontrivial solution in almost all finite fields, so `a = 2` is not
   strongly `p`-rigid when `2 ∉ F^p`.
 
@@ -417,19 +419,19 @@ Setting). `a ∈ K \ K^p` is *strongly `p`-rigid* when `K^p + aⁱK^p ⊆ K^p �
 
 ### 2.5 Pairs of `p`-rigid elements
 
-Koenigsmann 1995 Prop. 3.1: if `char K ≠ p`, `ζ_p ∈ K`, `[K : K^p] < ∞`, and `a, b ∈ K \ K^p` have
-`𝔽_p`-independent classes in `K^×/K^{×p}` with every `aⁱbʲ`, `(i, j) ≠ (0, 0)`, `p`-rigid, then `a`
-or `b` is strongly `p`-rigid. Route: "`p`-rigid calculus" on the exponents of `a` and `b`, with the
-fact, cited there, that a subgroup `G` of finite index in `K^×` has `K = G − G`, for the subclaim `b
-∈ K^p + aK^p + a^kK^p`. Combined with 2.4, a field with `[K^× : K^{×p}] = p²` all of whose
-non-`p`-th powers are `p`-rigid carries a `p`-henselian valuation with residue characteristic `≠ p`
-and value group not `p`-divisible.
+As in 2.3–2.4, `p` is odd (Koenigsmann 1995 Setting). Koenigsmann 1995 Prop. 3.1: if `char K ≠ p`,
+`ζ_p ∈ K`, `(K^× : K^{×p}) < ∞`, and `a, b ∈ K \ K^p` have `𝔽_p`-independent classes in `K^×/K^{×p}`
+with every `aⁱbʲ`, `(i, j) ≠ (0, 0)`, `p`-rigid, then `a` or `b` is strongly `p`-rigid. Route:
+"`p`-rigid calculus" on the exponents of `a` and `b`, with the fact, cited there, that a subgroup
+`G` of finite index in `K^×` has `K = G − G`, for the subclaim `b ∈ K^p + aK^p + a^kK^p`. Combined
+with 2.4, a field with `(K^× : K^{×p}) = p²` all of whose non-`p`-th powers are `p`-rigid carries a
+`p`-henselian valuation with residue characteristic `≠ p` and value group not `p`-divisible.
 
 **Checks.**
 
-- `ℚ_q(ζ_p)`, `q ≠ p`: `[K^× : K^{×p}] = p²`, and every non-`p`-th power is `p`-rigid by
+- `ℚ_q(ζ_p)`, `q ≠ p`: `(K^× : K^{×p}) = p²`, and every non-`p`-th power is `p`-rigid by
   Koenigsmann 1995 Example 3, since the `q`-adic valuation is `p`-henselian with finite residue
-  field `k`, `[k^× : k^{×p}] = p`.
+  field `k`, `(k^× : k^{×p}) = p`.
 
 ### Dependencies
 
@@ -593,7 +595,10 @@ From Gitin–Koenigsmann–Stock §3.1:
 - *Degree Lemma* (Lem. 3.15): for `F/ℚ_p` of degree `n` and `ζ_q ∈ F`,
   `dim_{𝔽_q}(F^×/F^{×q})` is `2` for `q ≠ p` and `n + 2` for `q = p`. More generally
   (Rem. 3.16), for `(K, v)` henselian of characteristic `0` with `ζ_p ∈ K`, least positive value
-  `1`, `v(p) = e(p − 1)` and residue field `𝔽_{p^f}`, `dim_{𝔽_p}(K^×/K^{×p}) = e(p − 1)f + 2`.
+  `1`, `(vK : pvK) = p`, `v(p) = e(p − 1)` and residue field `𝔽_{p^f}`,
+  `dim_{𝔽_p}(K^×/K^{×p}) = e(p − 1)f + 2`. The hypothesis `(vK : pvK) = p` is missing from
+  Rem. 3.16 and is needed: `ℚ_p(ζ_p)((t))` with the composite valuation has `e = f = 1` and
+  dimension `p + 2`, not `p + 1`. Step 3.3 of 6.2 applies it to value groups that are `ℤ`-groups.
 - `ℚ_p` has finitely many extensions of each degree (Cor. 3.17), so `G_{ℚ_p}` is small; 0.3 gives
   the same from Completed/LocalGaloisGroups.
 
@@ -796,7 +801,7 @@ Theorem): for every field `K`, `G_K ≅ G_{ℚ_p}` exactly when `K ≡ ℚ_p`.
 
 ### Dependencies
 
-PadicallyClosedFields §1.1, §3.3 and Layer 7; AxKochenErshov §6.1;
+PadicallyClosedFields §§1.1 and 3.3 and PadicallyClosedFields Layer 7; AxKochenErshov §6.1;
 SaturationAndQuantifierElimination §3.3; Mathlib `FirstOrder.Language.ElementarilyEquivalent`,
 `FirstOrder.Ring.compatibleRingOfRing`, `Field.absoluteGaloisGroup`, `ContinuousMulEquiv`;
 Layers 0, 3, 4 and 5.
@@ -923,7 +928,7 @@ Layer 7: topological finite generation of `G_F` for finite `F/ℚ_p`.
   3.29–3.30, Rem. 3.31, Lem. 3.32, Prop. 3.33, Lems. 3.34–3.36, Cor. 3.37, Lem. 4.9, Cor. 4.10,
   §4.3, Prop. 5.1, Fact 5.2, §5 Steps 1.1–3.3, Main Theorem.
 - J. Koenigsmann, From p-rigid elements to valuations (with a Galois-characterization of p-adic
-  fields), *J. reine angew. Math.* 465 (1995), 165–182. Cited: Setting, Examples 1–2, Definition
+  fields), *J. reine angew. Math.* 465 (1995), 165–182. Cited: Setting, Examples 1–3, Definition
   (p. 167), Main theorem, Prop. 1.1, Lem. 1.2, Lem. 2.1, Cor. 2.2, Prop. 3.1, Thm. 4.1, Cor. 4.2.
 - J. Koenigsmann, p-Henselian fields, *manuscripta math.* 87 (1995), 89–99 (Koenigsmann 1995b).
   Cited: Obs. 1.1, Props. 1.2–1.4, Thm. 1.5, Thm. 2.1, Cor. 2.2, Rem. 2.3, Prop. 3.1, Thm. 3.2.
@@ -937,6 +942,9 @@ Layer 7: topological finite generation of `G_F` for finite `F/ℚ_p`.
   *J. Number Theory* 11 (1979), 1–13. Cited: Theorem (p. 2), §2 Example (1).
 - J. Neukirch, Kennzeichnung der p-adischen und der endlichen algebraischen Zahlkörper, *Invent.
   Math.* 6 (1969), 296–314. Cited: Theorem 1.
+- J. Koenigsmann, Encoding valuations in absolute Galois groups, in *Valuation Theory and Its
+  Applications*, Vol. II, AMS, 2003, 107–132. Not consulted; cited through Gitin–Koenigsmann–Stock
+  (Prop. 3.1).
 - F. Pop, Galoissche Kennzeichnung p-adisch abgeschlossener Körper, *J. reine angew. Math.* 392
   (1988), 145–175. Not consulted; cited through Gitin–Koenigsmann–Stock (Thm. E.11, Kor. 2.7) and
   Koenigsmann 1995 (Satz 1.13, E.9).
