@@ -3,8 +3,6 @@ module
 public import Mathlib
 public import TauCeti.ModelTheory.SetTheory.Function
 public import TauCeti.ModelTheory.SetTheory.ZFSet
-public import TauCetiRoadmap.TransitiveModelsAndAbsoluteness.Suggested
-public import TauCetiRoadmap.ConstructibleUniverse.Suggested
 
 /-!
 # The fine structure of the constructible hierarchy: target signatures
@@ -16,10 +14,24 @@ lists, routes and Checks are not restated, and the forms below are suggestions, 
 checklist.
 
 Everything is in universe `0`. The hierarchy is Schindler–Zeman's: `jensen α` is the level `S_α`
-built from their fifteen basis functions, and is `J_α` for limit `α` (README Conventions).
-Statements are made for the pure structures `J_α`, without a predicate; `J`-structures with a
-predicate, reducts and the higher projecta of README Layers 2–4 need the language `set⁺` of
-AdmissibleSets and are specified in the README only.
+built from their fifteen basis functions, and is `J_α` for limit `α` (README Conventions). The
+definitions used from other roadmaps (the Lévy hierarchy, `Σ_n`-elementary maps and cardinals in a
+class of TransitiveModelsAndAbsoluteness, `Def`, `L_α` and the ordinal of a set of AdmissibleSets,
+and the class `L` of ConstructibleUniverse) are restated here under their names, so that this file
+imports no other roadmap.
+
+Statements are made for the pure structures `J_α`, without a predicate. These headline theorems
+are not statable at the pins:
+
+- Theorem 1.15 in its coded form (README 1.3), a single `Σ₁` formula `Ψ(i, a, y)` that is a Skolem
+  function for every `Σ₁` formula at once: it needs a coding, inside `J_α`, of formulas by natural
+  numbers and of finite assignments by sets, which neither Mathlib nor Tau Ceti has. Its
+  consequence for one formula at a time, uniformly in `α`, is
+  `exists_uniform_sigma_one_uniformization`.
+- The soundness of every `J_α` (README 5.1), the extension of embeddings (README Layer 3) and the
+  fine ultrapowers (README Layer 4): they need `J`-structures with a predicate and the reducts
+  `M^{n,p}`, structures for the language `set⁺` of AdmissibleSets with one predicate, which the
+  pins lack; the fine ultrapowers also need extenders over such structures.
 -/
 
 @[expose] public section
@@ -27,7 +39,57 @@ AdmissibleSets and are specified in the README only.
 namespace TauCetiRoadmap.FineStructureOfL
 
 open FirstOrder FirstOrder.Language Cardinal Ordinal
-open TauCetiRoadmap.TransitiveModelsAndAbsoluteness TauCetiRoadmap.ConstructibleUniverse
+
+/-! ## Restated from TransitiveModelsAndAbsoluteness, AdmissibleSets and ConstructibleUniverse -/
+
+mutual
+  /-- The `Σ_n` formulas of the Lévy hierarchy (TransitiveModelsAndAbsoluteness §1.1). -/
+  inductive IsLevySigma {α : Type} : ℕ → ∀ {k : ℕ}, Language.set.BoundedFormula α k → Prop
+    | zero {k : ℕ} {φ : Language.set.BoundedFormula α k} (h : φ.IsDeltaZero) : IsLevySigma 0 φ
+    | of_pi {n k : ℕ} {φ : Language.set.BoundedFormula α k} (h : IsLevyPi n φ) :
+        IsLevySigma (n + 1) φ
+    | ex {n k : ℕ} {φ : Language.set.BoundedFormula α (k + 1)} (h : IsLevySigma (n + 1) φ) :
+        IsLevySigma (n + 1) φ.ex
+  /-- The `Π_n` formulas of the Lévy hierarchy (TransitiveModelsAndAbsoluteness §1.1). -/
+  inductive IsLevyPi {α : Type} : ℕ → ∀ {k : ℕ}, Language.set.BoundedFormula α k → Prop
+    | zero {k : ℕ} {φ : Language.set.BoundedFormula α k} (h : φ.IsDeltaZero) : IsLevyPi 0 φ
+    | of_sigma {n k : ℕ} {φ : Language.set.BoundedFormula α k} (h : IsLevySigma n φ) :
+        IsLevyPi (n + 1) φ
+    | all {n k : ℕ} {φ : Language.set.BoundedFormula α (k + 1)} (h : IsLevyPi (n + 1) φ) :
+        IsLevyPi (n + 1) φ.all
+end
+
+/-- A map of structures of the language of set theory is `Σ_n`-elementary when it preserves and
+reflects every `Σ_n` formula (TransitiveModelsAndAbsoluteness §1.2). -/
+def IsSigmaElementary (n : ℕ) {M N : Type*} [Language.set.Structure M] [Language.set.Structure N]
+    (f : M → N) : Prop :=
+  ∀ (k : ℕ) (φ : Language.set.Formula (Fin k)), IsLevySigma n φ →
+    ∀ v : Fin k → M, φ.Realize (f ∘ v) ↔ φ.Realize v
+
+/-- `α` is a cardinal in the class `C`: `C` contains no injection of `α` into a smaller ordinal
+(TransitiveModelsAndAbsoluteness §0.2). -/
+def IsCardinalIn (C : Set ZFSet.{0}) (α : Ordinal.{0}) : Prop :=
+  ∀ β < α, ∀ f ∈ C, ¬ ZFSet.IsInjFunc α.toZFSet β.toZFSet f
+
+/-- `Def(X)`: the subsets of `X` definable over `(X, ∈)` with parameters (AdmissibleSets §2.1). -/
+noncomputable def definableSubsets (X : ZFSet.{0}) : ZFSet.{0} :=
+  X.powerset.sep fun y => ∃ (k : ℕ) (φ : Language.set.Formula (Fin 1 ⊕ Fin k)) (w : Fin k → X),
+    ∀ (z : ZFSet.{0}) (hz : z ∈ X), z ∈ y ↔ φ.Realize (Sum.elim ![⟨z, hz⟩] w)
+
+/-- The constructible hierarchy `L_α` (AdmissibleSets §2.1). -/
+noncomputable def constructible (α : Ordinal.{0}) : ZFSet.{0} :=
+  Ordinal.limitRecOn α ∅ (fun _ X => definableSubsets X)
+    (fun o _ ih => ZFSet.iUnion fun β : Set.Iio o => ih β.1 β.2)
+
+/-- The ordinal of a set: the least ordinal that is not a member (AdmissibleSets §0.3). -/
+noncomputable def ordinalOf (A : ZFSet.{0}) : Ordinal.{0} :=
+  sInf {α | α.toZFSet ∉ A}
+
+/-- The constructible universe `L` (ConstructibleUniverse §0.3). -/
+def constructibleUniverse : Set ZFSet.{0} :=
+  {x | ∃ α, x ∈ constructible α}
+
+/-! ## Layer 0: rudimentary functions and the Jensen hierarchy -/
 
 open scoped Classical in
 /-- The first coordinate of an ordered pair, and `∅` for a set that is not an ordered pair. -/
@@ -50,7 +112,7 @@ noncomputable def relImage (x z : ZFSet.{0}) : ZFSet.{0} :=
     if (∃ u v, p.1 = ZFSet.pair u v) ∧ pairLeft p.1 = z then {pairRight p.1} else ∅)
 
 open scoped Classical in
-/-- Schindler–Zeman's basis functions `F_0, …, F_14` (README 0.3). -/
+/-- Schindler–Zeman's basis functions `F_0, …, F_14` (README 0.1). -/
 noncomputable def basisFn : Fin 15 → ZFSet.{0} → ZFSet.{0} → ZFSet.{0}
   | 0, x, y => {x, y}
   | 1, x, y => x \ y
@@ -83,8 +145,6 @@ noncomputable def jensen (α : Ordinal.{0}) : ZFSet.{0} :=
   Ordinal.limitRecOn α ∅ (fun _ U => jensenStep U)
     (fun o _ ih => ZFSet.iUnion fun β : Set.Iio o => ih β.1 β.2)
 
-/-! ## Layer 0: rudimentary functions and the Jensen hierarchy -/
-
 /-- The rudimentary functions (README 0.1; Schindler–Zeman, Definition 1.1, with `A = ∅`). -/
 inductive IsRud : ∀ {k : ℕ}, ((Fin k → ZFSet.{0}) → ZFSet.{0}) → Prop
   | proj {k : ℕ} (i : Fin k) : IsRud fun x => x i
@@ -99,6 +159,13 @@ inductive IsRud : ∀ {k : ℕ}, ((Fin k → ZFSet.{0}) → ZFSet.{0}) → Prop
 theorem isRud_basisFn (i : Fin 15) : IsRud fun x : Fin 2 → ZFSet.{0} => basisFn i (x 0) (x 1) :=
   sorry
 
+/-- Lemma 1.4 (README 0.2): for a transitive set `U`, the subsets of `U` in the rudimentary closure
+of `U ∪ {U}` are exactly the subsets of `U` definable over `(U, ∈)` with parameters. -/
+theorem rud_inter_powerset_eq_definableSubsets {U : ZFSet.{0}} (hU : U.IsTransitive) :
+    {y | ∃ (k : ℕ) (f : (Fin k → ZFSet.{0}) → ZFSet.{0}) (x : Fin k → ZFSet.{0}),
+      IsRud f ∧ (∀ i, x i ∈ insert U U) ∧ y = f x ∧ y ⊆ U} =
+      (definableSubsets U : Set ZFSet.{0}) := sorry
+
 /-- `J_{α+ω}` is the rudimentary closure of `J_α ∪ {J_α}` (README 0.3). -/
 theorem jensen_add_omega {α : Ordinal.{0}} (hα : α = 0 ∨ Order.IsSuccLimit α) :
     (jensen (α + ω) : Set ZFSet.{0}) =
@@ -109,11 +176,34 @@ theorem jensen_add_omega {α : Ordinal.{0}} (hα : α = 0 ∨ Order.IsSuccLimit 
 theorem ordinalOf_jensen {α : Ordinal.{0}} (hα : Order.IsSuccLimit α) :
     ordinalOf (jensen α) = α := sorry
 
-/-- Schindler–Zeman, Lemma 1.7 (README 0.3). -/
+/-- `J_{α+ω} ∩ P(J_α) = Def(J_α)` (README 0.3; Schindler–Zeman, Lemma 1.7). -/
 theorem sep_subset_jensen_add_omega {α : Ordinal.{0}} (hα : α = 0 ∨ Order.IsSuccLimit α) :
     (jensen (α + ω)).sep (· ⊆ jensen α) = definableSubsets (jensen α) := sorry
 
 /-! ## Layer 1: `J`-structures and `Σ₁` definability -/
+
+/-- `Σ₁` uniformization over the levels, uniformly in `α` (README 1.3; a consequence of
+Schindler–Zeman, Theorem 1.15): for every `Σ₁` formula `φ(x, y, w⃗)` there is one `Σ₁` formula
+`ψ(x, y, w⃗)` that, in every `J_α` with `α` a limit and for all parameters `w⃗`, defines a partial
+function of `x` with the same domain as `φ` whose graph is contained in `φ`. -/
+theorem exists_uniform_sigma_one_uniformization {k : ℕ}
+    (φ : Language.set.Formula (Fin 2 ⊕ Fin k)) (hφ : IsLevySigma 1 φ) :
+    ∃ ψ : Language.set.Formula (Fin 2 ⊕ Fin k), IsLevySigma 1 ψ ∧
+      ∀ α : Ordinal.{0}, Order.IsSuccLimit α → ∀ w : Fin k → jensen α,
+        (∀ x : jensen α, (∃ y, φ.Realize (Sum.elim ![x, y] w)) →
+          ∃ y, ψ.Realize (Sum.elim ![x, y] w)) ∧
+        ∀ x y : jensen α, ψ.Realize (Sum.elim ![x, y] w) →
+          φ.Realize (Sum.elim ![x, y] w) ∧ ∀ y', ψ.Realize (Sum.elim ![x, y'] w) → y' = y := sorry
+
+/-- Lemma 1.17 (README 1.3): for a limit `α`, a partial map of `α` onto `J_α` that is `Σ₁` over
+`J_α` with parameters. -/
+theorem exists_sigma_one_surjection {α : Ordinal.{0}} (hα : Order.IsSuccLimit α) :
+    ∃ (k : ℕ) (φ : Language.set.Formula (Fin 2 ⊕ Fin k)) (w : Fin k → jensen α),
+      IsLevySigma 1 φ ∧
+      (∀ ξ x x' : jensen α, φ.Realize (Sum.elim ![ξ, x] w) →
+        φ.Realize (Sum.elim ![ξ, x'] w) → x = x') ∧
+      (∀ ξ x : jensen α, φ.Realize (Sum.elim ![ξ, x] w) → ξ.1 ∈ α.toZFSet) ∧
+      ∀ x : jensen α, ∃ ξ : jensen α, φ.Realize (Sum.elim ![ξ, x] w) := sorry
 
 /-- Condensation for the pure levels (README 1.4; Schindler–Zeman, Theorem 1.16). -/
 theorem exists_eq_jensen_of_isSigmaElementary {α : Ordinal.{0}} (hα : Order.IsSuccLimit α)
@@ -126,15 +216,15 @@ def IsAcceptable (α : Ordinal.{0}) : Prop :=
     (∃ x ∈ jensen (ξ + ω), x ⊆ τ.toZFSet ∧ x ∉ jensen ξ) →
       ∃ f ∈ jensen (ξ + ω), ZFSet.IsSurjFunc τ.toZFSet ξ.toZFSet f
 
-/-- README 1.6. -/
+/-- `L_α ⊆ J_{ω·α} ⊆ L_{ω·α}` for every ordinal `α` (README 1.6). -/
 theorem constructible_subset_jensen (α : Ordinal.{0}) :
     constructible α ⊆ jensen (ω * α) ∧ jensen (ω * α) ⊆ constructible (ω * α) := sorry
 
-/-- README 1.6. -/
+/-- `J_α = L_α` whenever `ω·α = α` (README 1.6). -/
 theorem jensen_eq_constructible {α : Ordinal.{0}} (hα : ω * α = α) :
     jensen α = constructible α := sorry
 
-/-- README 1.6. -/
+/-- `L` is the union of the `J_λ` over limit ordinals `λ` (README 1.6). -/
 theorem constructibleUniverse_eq :
     constructibleUniverse = {x | ∃ α, Order.IsSuccLimit α ∧ x ∈ jensen α} := sorry
 

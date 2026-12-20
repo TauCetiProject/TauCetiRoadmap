@@ -17,7 +17,7 @@ The headline theorems are these.
   parameters. So `J_{α+ω} ∩ P(J_α) = Def(J_α)`, and `L_α ⊆ J_{ω·α} ⊆ L_{ω·α}` for every ordinal
   `α`; in particular `J_α = L_α` whenever `ω·α = α`, and the union of the `J_α` is `L`.
 - **`Σ₁` structure.** Each `J_α` has a `Σ₁` Skolem function defined by a single `Σ₁` formula
-  uniformly in `α`, and a `Σ₁` definable map from the finite subsets of `α` onto `J_α`. A
+  uniformly in `α`, and a partial map of `α` onto `J_α` that is `Σ₁` over `J_α`. A
   transitive structure that is `Σ₁`-elementarily embedded in a `J_α` is a `J_β` (condensation).
   Each `J_α` is *acceptable*: a new subset of `τ` appearing at level `ξ + ω` brings with it a map
   of `τ` onto `ξ`.
@@ -94,9 +94,9 @@ every `J_α` is acceptable and sound, the uniformization theorem, and `□` unde
 Define, for a class `B` of sets, the *rudimentary in `B`* functions `(Fin k → ZFSet) → ZFSet` as
 the least class containing the projections, `x ↦ x_i \ x_j`, `x ↦ {x_i, x_j}`, `x ↦ x_1 ∩ B`, and
 closed under composition and under `f ↦ (x ↦ ⋃_{y ∈ x_1} f(y, x_2, …, x_k))` (Schindler–Zeman,
-Definition 1.1); *rudimentary* means rudimentary in `∅`. A relation is rudimentary in `B` when it
-is the set of arguments at which some rudimentary in `B` function is nonempty (Definition 1.2).
-Prove:
+Definition 1.1); *rudimentary* means rudimentary in `∅` (`IsRud`). A relation is rudimentary in
+`B` when it is the set of arguments at which some rudimentary in `B` function is nonempty
+(Definition 1.2). Prove:
 
 - the closure properties of Proposition 1.3: non-membership and membership in `B` are
   rudimentary in `B`; rudimentary in `B` relations are closed under complement, intersection and
@@ -106,7 +106,9 @@ Prove:
   `{⟨u, z, v⟩ | z ∈ x ∧ ⟨u, v⟩ ∈ y}`, `{⟨u, v, z⟩ | z ∈ x ∧ ⟨u, v⟩ ∈ y}`, `⋃ x`, `dom x`,
   `∈ ∩ (x × x)`, `{x''{z} | z ∈ y}`, `⟨x, y⟩`, `x''{y}`, `⟨left y, x, right y⟩`,
   `⟨left y, right y, x⟩`, `{left y, ⟨right y, x⟩}`, `{left y, ⟨x, right y⟩}`, with `left` and
-  `right` the coordinates of an ordered pair and `∅` elsewhere), defined here, are rudimentary;
+  `right` the coordinates of an ordered pair and `∅` elsewhere), defined here as `basisFn` with
+  `pairLeft`, `pairRight`, `triple` and `relImage` for `left`, `right`, triples and `x''{z}`, are
+  rudimentary (`isRud_basisFn`);
 - every relation defined by a `Δ₀` formula of set theory is rudimentary, and every relation
   defined by a `Δ₀` formula of `set⁺` whose predicate is read as `B` is rudimentary in `B`;
 - **the basis theorem**: every rudimentary function is a composition of projections and the
@@ -131,12 +133,12 @@ Prove:
 - `rud(U)` is a set, includes `U`, is closed under every rudimentary function, and is transitive
   when `U` is;
 - **Lemma 1.4**: for transitive `U`, `P(U) ∩ rud(U ∪ {U}) = Def(U)`, the operator of
-  AdmissibleSets §2.1;
-- **Lemma 1.5** (`Σ₀` comprehension): if `U` is transitive, closed under the functions
-  rudimentary in `B`, and every element of `U` lies in a transitive element of `U`, then for every
-  `Δ₀` formula of `set⁺` with parameters in `U`, its predicate read as `B`, and every transitive
-  `x ∈ U` the subset of `x` it defines is in `U`;
-- an amenable structure `⟨J_λ, B⟩` (§0.3) is closed under the functions rudimentary in `B`.
+  AdmissibleSets §2.1 (`rud_inter_powerset_eq_definableSubsets`, with `definableSubsets` for
+  `Def`);
+- **Lemma 1.5** (`Σ₀` comprehension): if `U` is transitive and closed under rudimentary functions,
+  every element of `U` lies in a transitive element of `U`, and `B ∩ u ∈ U` for every `u ∈ U`, then
+  for every `Δ₀` formula of `set⁺` with parameters in `U`, its predicate read as `B`, and every
+  `x ∈ U` the subset of `x` it defines is in `U`.
 
 *Needs:* AdmissibleSets §§0.4, 2.1; §0.1.
 
@@ -148,29 +150,33 @@ Prove:
 
 Define the operator `S(U) = ⋃_{i ≤ 14} F_i''(U ∪ {U})²` with the fifteen functions `F_0, …, F_14` of
 §0.1 (Schindler–Zeman's `F_15`, which intersects with the predicate of the construction, is absent
-for pure `L`), the hierarchy `S_0 = ∅`, `S_{α+1} = S(S_α)`, unions at limits, and `J_α = S_α`.
+for pure `L`) (`jensenStep`), the hierarchy `S_0 = ∅`, `S_{α+1} = S(S_α)`, unions at limits, and
+`J_α = S_α` (`jensen`).
 Prove, for every ordinal `α` and every limit ordinal `λ` (Schindler–Zeman, §1):
 
 - every `S_α` is transitive, `S_α ⊆ S_β` for `α ≤ β`, and `S_α ∈ S_{α+1}`;
-- `J_λ` is closed under rudimentary functions, `J_λ ∩ On = λ`, and `J_{λ+ω} = rud(J_λ ∪ {J_λ})`;
-  the same holds for `λ = 0` with `J_ω = V_ω`;
-- **Lemma 1.7**: `P(J_λ) ∩ J_{λ+ω} = Def(J_λ)`;
+- `J_λ` is closed under rudimentary functions, `J_λ ∩ On = λ` (`ordinalOf_jensen`, with
+  `ordinalOf` the ordinal of a set of AdmissibleSets §0.3), and `J_{λ+ω} = rud(J_λ ∪ {J_λ})`
+  (`jensen_add_omega`); the same holds for `λ = 0` with `J_ω = V_ω`;
+- **Lemma 1.7**: `P(J_λ) ∩ J_{λ+ω} = Def(J_λ)` (`sep_subset_jensen_add_omega`);
 - **Lemma 1.8**: for every relation `B` that is `Σ₀`-definable over `J_λ` with parameters,
   `⟨J_λ, B⟩` is amenable: `B ∩ x ∈ J_λ` for every `x ∈ J_λ`;
-- `|J_λ| = |λ|` for every infinite limit `λ`.
+- `|J_λ| = |λ|` for every infinite limit `λ`;
+- an amenable structure `⟨J_λ, B⟩` is closed under the functions rudimentary in `B`.
 
-*Needs:* Mathlib `Ordinal.limitRecOn`, `ZFSet.range`; §§0.1–0.2.
+*Needs:* Mathlib `Ordinal.limitRecOn`, `ZFSet.range`; AdmissibleSets §0.3; §§0.1–0.2.
 
 **Checks.**
 
 - `S_n` is finite for every natural number `n`, and `J_ω = S_ω = V_ω`.
 - `S_{ω+1}` is not closed under `x ↦ {x}`: each `F_i` raises rank by at most a fixed finite
-  amount, so every element of `S_{ω+1}` has rank at most `ω + c` for one natural number `c`, and
-  `c + 1` iterated singletons of `ω` have rank `ω + c + 1`.
+  amount, so every element of `S_{ω+1}` has rank at most `ω + c` for one natural number `c`, while
+  `S_ω = V_ω` is an element of `S_{ω+1}` of rank `ω` (it is `F_1(V_ω, ∅)`) and `c + 1` iterated
+  singletons of `V_ω` have rank `ω + c + 1`.
 
 ### Dependencies
 
-Layer 0 uses AdmissibleSets §§0.4, 2.1.
+Layer 0 uses AdmissibleSets §§0.3, 0.4, 2.1.
 
 ## Layer 1: `J`-structures and `Σ₁` definability
 
@@ -182,6 +188,9 @@ Define the `Σ_n` and `Π_n` formulas of `set⁺` as in TransitiveModelsAndAbsol
 states its results for the language `set` only; the `set⁺` versions of its §§1.1–1.2 (closure of
 the classes under bounded quantification and the propositional connectives, composition of
 `Σ_n`-elementary maps, and the Tarski–Vaught test) are targets of this section, proved as there.
+For the language `set`, `Suggested.lean` restates the classes and maps of
+TransitiveModelsAndAbsoluteness §§1.1–1.2 under their names, `IsLevySigma`, `IsLevyPi` and
+`IsSigmaElementary`.
 
 Define a *`J`-structure* as a pair `⟨J_α, B⟩` with `α` a limit ordinal that is amenable
 (Definition 1.9), and `Σ_n^M(X)`. Prove that `⟨J_α, ∅⟩` is a `J`-structure, and that a
@@ -214,11 +223,15 @@ Prove, for `J`-structures (Schindler–Zeman, §1):
 - **Theorem 1.15**: there is a `Σ₁` formula `Ψ(i, a, y)` defining, in every `J`-structure `M`, a
   partial `Σ₁` Skolem function `h_M`: whenever `φ_i = ∃ v φ_j` and `M ⊨ φ_i[a]`, then
   `h_M(i, a)` is defined and `M ⊨ φ_j[a, h_M(i, a)]`;
+- consequently, for every `Σ₁` formula `φ(x, y, w⃗)` there is a `Σ₁` formula `ψ(x, y, w⃗)` such
+  that in every `J`-structure `M` and for all `w⃗` in `M`, `ψ` defines a partial function of `x`
+  that is defined exactly where `∃ y φ` holds and whose graph is contained in that of `φ`
+  (`exists_uniform_sigma_one_uniformization` for the pure levels);
 - for `X ⊆ M` the *`Σ₁` hull* `h_M''(ω × X^{<ω})` is the least `Σ₁`-elementary substructure of `M`
   containing `X`;
 - **Lemma 1.17**: there is a `Σ₁^M` surjection of `[α]^{<ω}` onto `J_α`; if `α` is closed under
   Gödel pairing there is a `Σ₁^M` surjection of `α` onto `J_α`; and for every `α` there is a
-  `Σ₁^M` surjection of `α` onto `J_α`.
+  `Σ₁^M` partial map of `α` onto `J_α` (`exists_sigma_one_surjection` for the pure levels).
 
 *Needs:* §§1.1–1.2.
 
@@ -226,7 +239,7 @@ Prove, for `J`-structures (Schindler–Zeman, §1):
 
 Prove **Theorem 1.16**: if `M = ⟨J_α, B⟩` is a `J`-structure, `M̄` is a transitive
 `set⁺`-structure and `π : M̄ →_{Σ₁} M`, then `M̄ = ⟨J_ᾱ, B̄⟩` for some `ᾱ ≤ α` and `B̄`, and it is a
-`J`-structure.
+`J`-structure. For the pure levels this is `exists_eq_jensen_of_isSigmaElementary`.
 
 *Needs:* §§1.2–1.3.
 
@@ -237,9 +250,10 @@ Prove **Theorem 1.16**: if `M = ⟨J_α, B⟩` is a `J`-structure, `M̄` is a tr
 
 ### 1.5 Acceptability
 
-Define *Q-formulas* (Definition 1.18) and the *acceptable* `J`-structures: `⟨J_α, B⟩` such that
-whenever `ξ < α` is a limit ordinal, `τ < ξ`, and some subset of `τ` is in `J_{ξ+ω}` and not in
-`J_ξ`, then `J_{ξ+ω}` contains a surjection of `τ` onto `ξ` (Definition 1.20). Prove:
+Define the *Q-formulas* (Definition 1.18), the formulas `∀u ∃v (u ⊆ v ∧ ψ(v, x⃗))` with `ψ` a
+`Σ₁` formula of `set⁺`, and the *acceptable* `J`-structures: `⟨J_α, B⟩` such that whenever `ξ < α`
+is a limit ordinal, `τ < ξ`, and some subset of `τ` is in `J_{ξ+ω}` and not in `J_ξ`, then `J_{ξ+ω}`
+contains a surjection of `τ` onto `ξ` (Definition 1.20; `IsAcceptable` for the pure levels). Prove:
 
 - Q-formulas are preserved downward by `Σ₁`-elementary maps and upward by cofinal
   `Σ₁`-elementary maps between transitive structures;
@@ -262,9 +276,10 @@ whenever `ξ < α` is a limit ordinal, `τ < ξ`, and some subset of `τ` is in 
 
 Prove, for every ordinal `α`:
 
-- `L_α ⊆ J_{ω·α} ⊆ L_{ω·α}`;
-- `J_α = L_α` whenever `ω·α = α`;
-- the union of the `J_λ` over limit ordinals `λ` is the class `L` of ConstructibleUniverse §0.3.
+- `L_α ⊆ J_{ω·α} ⊆ L_{ω·α}` (`constructible_subset_jensen`, with `constructible α` for `L_α`);
+- `J_α = L_α` whenever `ω·α = α` (`jensen_eq_constructible`);
+- the union of the `J_λ` over limit ordinals `λ` is the class `L` of ConstructibleUniverse §0.3
+  (`constructibleUniverse_eq`, with `constructibleUniverse` for `L`).
 
 Route. By induction on `α`, `L_α ∈ J_{ω·α+ω}`: the sequence of the `L_γ` for `γ < α` is
 `Σ₁`-definable over `J_{ω·α}` (§1.2), and `Def(L_γ)` is computed from `L_γ` and its
@@ -288,16 +303,19 @@ and ConstructibleUniverse §§0.2–0.3.
 ### 2.1 The first projectum
 
 For an acceptable `J`-structure `M = ⟨J_α, B⟩` define `ρ(M)`, the least `ρ` such that some subset
-of `ρ` in `Σ₁^M` is not a member of `M` (Definition 2.1). Prove:
+of `ρ` in `Σ₁^M` is not a member of `M` (Definition 2.1). For the pure levels this is
+`firstProjectum`, with `IsSigmaDefinableOver` for the subsets of a set that are `Σ_n` over it with
+parameters. Prove:
 
 - `ω ≤ ρ(M) ≤ α`;
-- **Lemma 2.2**: if `ρ(M) < α` then `ρ(M)` is a cardinal in `M`;
+- **Lemma 2.2**: if `ρ(M) < α` then `ρ(M)` is a cardinal in `M` (`isCardinalIn_firstProjectum`,
+  with `IsCardinalIn` the cardinals in a class of TransitiveModelsAndAbsoluteness §0.2);
 - **Lemma 2.3**: `ρ(M)` is a `Σ₁` cardinal in `M`: no `Σ₁^M` partial map sends some `γ < ρ(M)`
   onto `ρ(M)`;
 - **Corollary 2.4**: for `B' ⊆ J_{ρ(M)}` in `Σ₁^M`, `⟨J_{ρ(M)}, B'⟩` is amenable, and
   `J_{ρ(M)} = H_{ρ(M)}^M`.
 
-*Needs:* §§1.3, 1.5.
+*Needs:* TransitiveModelsAndAbsoluteness §0.2; §§1.3, 1.5.
 
 **Checks.**
 
@@ -336,19 +354,22 @@ Define, by recursion on `n` (Definition 5.1), the `n`-th projectum `ρ_n(M)`, th
 and the ultimate projectum `ρ_ω(M) = min_n ρ_n(M)`. Define the good and very good parameters
 `P^n_M`, `R^n_M` (Definition 5.2): `P^0_M = R^0_M = {∅}`, and `p ∈ P^{n+1}_M` when
 `p↾n ∈ P^n_M`, `ρ(M^{n,p↾n}) = ρ_{n+1}(M)` and `p(n) ∈ P_{M^{n,p↾n}}`, with `R` in place of `P`
-throughout for `R^{n+1}_M`. Define the Skolem functions `h^{n+1}_M` by recursion from `h_M` of
-§1.3 and the Skolem functions `h_{M^{n,p}}` of the reducts, as in Schindler–Zeman before
-Lemma 5.4. `M` is *`n`-sound* when `R^n_M = P^n_M`, *sound* when `n`-sound for every `n`
-(Definition 5.7). Prove:
+throughout for `R^{n+1}_M`. Define, for `p ∈ Γ^{n+1}_M`, the Skolem functions `h^{n+1}_M` by
+recursion (Schindler–Zeman, before Lemma 5.4): `h^0_M` is the identity, and
+`h^{n+1}_M(i, x) = h^n_M((i)_0, h_{M^{n,p↾n}}((i)_1, ⟨x, p(n)⟩))` for `i ∈ ω` and `x` in
+`M^{n+1,p}`, where `h_{M^{n,p↾n}}` is the `Σ₁` Skolem function of §1.3 for the reduct and `(i)_0`,
+`(i)_1` are the coordinates of `i` under a fixed pairing of `ω`; so `h^1_M(i, x)` is
+`h_M((i)_1, ⟨x, p(0)⟩)`. `M` is *`n`-sound* when `R^n_M = P^n_M`, *sound* when `n`-sound for
+every `n` (Definition 5.7). Prove:
 
 - `ρ_1(M) = ρ(M)`, and `ρ_{n+1}(M) ≤ ρ_n(M)`;
 - **Lemma 5.3**: `R^n_M ⊆ P^n_M ≠ ∅`; for `p ∈ R^n_M`, `ρ(M^{n,p}) = ρ_{n+1}(M)` and every
   `A^{n,q}_M` is rudimentary over `M^{n,p}` in parameters;
 - **Lemma 5.4**: the `(n+1)`-st Skolem function `h^{n+1}_M` is `Σ_ω^M`, and
-  `M = h^{n+1}_M''(ρ_{n+1}(M) ∪ {p})` for `p ∈ R^{n+1}_M`;
-- **(I.19)**: for `p ∈ R^n_M`, `m ≤ n` with `m > 0`, and `φ` a `Σ₀` formula, the relation
-  `φ(x, h^m_M(y))` of `x, y ∈ M^{m,p↾m}` is `Δ₁` over `M^{m-1,p↾(m-1)}`, uniformly
-  (Schindler–Zeman, proof of Lemma 5.5);
+  `M = h^{n+1}_M''(ω × [ρ_{n+1}(M)]^{<ω})` for `p ∈ R^{n+1}_M`;
+- **the `Δ₁` reduction of `h^m`**: for `p ∈ R^n_M`, `0 < m ≤ n`, `i ∈ ω` and `φ` a `Σ₀` formula,
+  the relation `φ(x, h^m_M(i, y))` of `x, y ∈ M^{m,p↾m}` is `Δ₁` over `M^{m-1,p↾(m-1)}`,
+  uniformly (Schindler–Zeman, proof of Lemma 5.5);
 - **Lemmas 5.5–5.6**: for `p ∈ R^n_M`, `Σ_ω^M ∩ P(M^{n,p}) = Σ_ω^{M^{n,p}}`, and a `Σ_{n+1}^M`
   subset of `M^{n,p}` is `Σ₁^{M^{n,p}}`.
 
@@ -358,8 +379,10 @@ Lemma 5.4. `M` is *`n`-sound* when `R^n_M = P^n_M`, *sound* when `n`-sound for e
 
 Define the order `<*` on finite sets of ordinals by `a <* b` when `max(a △ b) ∈ b`
 (Definition 6.1), the `n`-th standard parameter `p_n(M)`, the `<*`-least element of `P^n_M`
-(Definition 6.3), the `n`-th reduct `M^n = M^{n, p_n(M)}` at the standard parameter, and the
-standard parameter `p(M)` when the `p_n(M)` cohere (Definition 6.6). Prove:
+(Definition 6.3), where a sequence `p ∈ Γ^n_M` is compared through the finite set `⋃_{i<n} p(i)`
+(as the `p(i)` lie in the disjoint intervals `[ρ_{i+1}(M), ρ_i(M))`, this is the lexicographic
+order of `p(0), p(1), …` under `<*`), the `n`-th reduct `M^n = M^{n, p_n(M)}` at the standard
+parameter, and the standard parameter `p(M)` when the `p_n(M)` cohere (Definition 6.6). Prove:
 
 - **Lemma 6.2**: `<*` well-orders the finite sets of ordinals, and is rudimentary;
 - **Lemma 6.4**: every `p ∈ R^n_M` extends to some element of `P^{n+1}_M`;
@@ -410,11 +433,11 @@ for every `k < n`, `p_1(M^k) = p_n(M)(k)` and `M^k` is `1`-solid (Definition 7.1
   range of `π`, and `π⁻¹(p_{n-1}(M)) ∈ P^{n-1}_{M̄}`, then `p_n(M̄) = π⁻¹(p_n(M))` and `M̄` is
   `n`-solid.
 
-*Needs:* §§1.3–1.4, 2.4–2.5.
+*Needs:* TransitiveModelsAndAbsoluteness §4.1; §§1.3–1.4, 2.4–2.5.
 
 ### Dependencies
 
-Layer 2 uses Layer 1.
+Layer 2 uses Layer 1 and TransitiveModelsAndAbsoluteness §§0.2, 4.1.
 
 ## Layer 3: extension of embeddings
 
@@ -444,11 +467,11 @@ model form used in Layer 4: without the hypothesis that `π` is strong, the cons
 structure `M`, possibly ill-founded, and a map `π̃`, with the same properties for its well-founded
 part.
 
-*Needs:* §§2.2–2.3, 3.1.
+*Needs:* TransitiveModelsAndAbsoluteness §4.1; §§2.2–2.3, 3.1.
 
 ### Dependencies
 
-Layer 3 uses Layers 1–2.
+Layer 3 uses Layers 1–2 and TransitiveModelsAndAbsoluteness §4.1.
 
 ## Layer 4: fine ultrapowers
 
@@ -457,9 +480,26 @@ Layer 3 uses Layers 1–2.
 For an acceptable `M` and an ordinal `μ ∈ M`, an *`M`-ultrafilter on `[μ]^k`* is a set `U` of
 subsets of `[μ]^k` that are members of `M`, such that for every `X ⊆ [μ]^k` in `M` exactly one of
 `X` and `[μ]^k \ X` is in `U`, `∅ ∉ U`, and `U` is closed under finite intersections and supersets
-in `M`. Define (Definition 8.1) a *`(κ, ν)`-extender over* `M`: a family `E = ⟨E_a | a ∈ [ν]^{<ω}⟩`
-of `M`-ultrafilters `E_a` on `[μ_a]^{|a|}`, satisfying the coherency, uniformity and normality
-conditions there; `σ(E) = sup{μ_a + 1}`; *short* when `σ(E) = κ + 1`. Prove **Theorem 8.2**: if `M`
+in `M`. This differs from the `M`-ultrafilter of MeasurableCardinalsAndUltrapowers §3.1, which is
+taken over a transitive model of ZFC and is required to be `M`-complete and to contain no
+singleton: here `M` is only acceptable, and `U` may be principal.
+
+Define (Definition 8.1) a *`(κ, ν)`-extender over* `M`, for ordinals `κ < ν`: a family
+`E = ⟨E_a | a ∈ [ν]^{<ω}⟩` of `M`-ultrafilters `E_a` on `[μ_a]^{|a|}`, for ordinals `μ_a ∈ M`, such
+that:
+
+- *coherency*: for `a ⊆ b` and `X ⊆ [μ_a]^{|a|}` in `M`, `X ∈ E_a` exactly when `X^{ab} ∈ E_b`,
+  where `X^{ab}` is the set of the `u ∈ [μ_b]^{|b|}` whose elements at the places that the elements
+  of `a` occupy in `b` form a member of `X`;
+- *uniformity*: `[μ]^{|a|} ∉ E_a` for every `μ < μ_a`;
+- *normality*: if `f ∈ M` is a function on `[μ_a]^{|a|}` with `f(u) < max u` for `E_a`-almost every
+  `u`, then there is `ξ < max a` such that, for `b = a ∪ {ξ}`, `f` sends the part of `u` at the
+  places of `a` in `b` to the element of `u` at the place of `ξ` in `b`, for `E_b`-almost every `u`;
+- *critical point `κ`*: for `a ⊆ κ`, `X ∈ E_a` exactly when `a ∈ X`; `E_{{κ}}` contains no
+  singleton; and every `E_a` contains the intersection of every sequence in `M` of fewer than `κ`
+  of its members.
+
+Put `σ(E) = sup{μ_a + 1}`; `E` is *short* when `σ(E) = κ + 1`. Prove **Theorem 8.2**: if `M`
 and `N` are acceptable, `π : M →_{Σ₀} N` is cofinal with critical point `κ` and `ν ≤ N ∩ On`, then
 `E_a = {X ∈ P([μ_a]^{|a|}) ∩ M | a ∈ π(X)}`, with `μ_a` least such that `a ⊆ π(μ_a)`, is a `(κ,
 ν)`-extender over `M`, the extender *derived from `π`* (Definition 8.3). Prove that the same
@@ -476,8 +516,8 @@ Prove **Theorem 8.4**: for a `(κ, ν)`-extender `E` over an acceptable `M` ther
 `π : M →_{Σ₀} N` cofinal with critical point `κ`, whose well-founded part is transitive and
 includes `ν`, with `N = {π(f)(a) | a ∈ [ν]^{<ω}, f ∈ M}` and `X ∈ E_a ↔ a ∈ π(X)`, unique up to
 isomorphism; define `Ult_0(M; E) = N` and `π_E = π` (Definition 8.5). Define `Ult_n(M; E)` for
-`n`-sound `M` with `ρ_n(M) > σ(E)` from the `Σ₀` ultrapower of `M^n` and the term model of §3.2
-(Definition 8.6). Prove:
+`n`-sound `M` with `σ(E) ≤ ρ_n(M)`, that is, with `μ_a < ρ_n(M)` for every `a`, from the `Σ₀`
+ultrapower of `M^n` and the term model of §3.2 (Definition 8.6). Prove:
 
 - **Łoś's theorem** for `Ult_0`: `N ⊨ φ[π(f_1)(a_1), …]` for `Σ₀` formulas `φ` exactly when the
   corresponding set is in `E_a` for `a` the union of the `a_i`;
@@ -485,11 +525,12 @@ isomorphism; define `Ult_0(M; E) = N` and `π_E = π` (Definition 8.5). Define `
   `π(p_{n+1}(M))` is a good parameter, then `π` is an `n`-embedding, `Ult_n(M; E)` is
   `(n+1)`-solid and `π(p_{n+1}(M)) = p_{n+1}(Ult_n(M; E))`;
 - **Lemma 8.8** (interpolation): if `π : M̄ → M` is `rΣ_{n+1}` elementary with critical point
-  `κ`, `ν ≤ sup π''(M̄ ∩ On)`, `M̄` is `n`-sound with `ρ_n(M̄) > κ`, and `E` is the
-  `(κ, ν)`-extender derived from `π`, there is a weakly `rΣ_{n+1}` elementary
-  `σ : Ult_n(M̄; E) → M` with `σ↾ν = id` and `σ ∘ π_E = π`.
+  `κ`, `ν ≤ sup π''ρ_n(M̄)`, `M̄` is `n`-sound with `ρ_n(M̄) > κ`, and `E` is the
+  `(κ, ν)`-extender derived from `π`, then every `μ_a` is below `ρ_n(M̄)`, so `Ult_n(M̄; E)` is
+  defined, and there is a weakly `rΣ_{n+1}` elementary `σ : Ult_n(M̄; E) → M` with `σ↾ν = id`
+  and `σ ∘ π_E = π`.
 
-*Needs:* §§2.5–2.6, 3.2, 4.1.
+*Needs:* TransitiveModelsAndAbsoluteness §4.1; §§2.5–2.6, 3.2, 4.1.
 
 ### 4.3 Close extenders
 
@@ -502,9 +543,12 @@ is `(n+1)`-solid, so is the ultrapower, and `π` preserves `p_{n+1}`.
 
 ### 4.4 Completeness and well-foundedness
 
-Define *`λ`-complete* extenders (Definition 8.11). Prove **Lemma 8.12**, **Corollary 8.13** (an
-`ℵ₀`-complete extender has a well-founded `Ult_0`, and `Ult_n` is well-founded when
-`ρ_n(M) ≥ σ(E)`) and **Lemma 8.14**: if `θ` is regular, `π : H̄ → H_θ` is elementary and not the
+Call an extender `E` over `M` *`λ`-complete* (Definition 8.11) when for every sequence
+`⟨(a_i, X_i) | i < λ⟩` with `X_i ∈ E_{a_i}` there is an order-preserving map `τ` from `⋃_i a_i`
+into the ordinals with `τ''a_i ∈ X_i` for every `i < λ`. Prove **Lemma 8.12**, **Corollary 8.13**
+(if `E` is `ℵ₀`-complete, then `Ult_0(M; E)` is well-founded, and so is `Ult_n(M; E)` for every
+`n` for which it is defined, that is, with `M` `n`-sound and `σ(E) ≤ ρ_n(M)`) and
+**Lemma 8.14**: if `θ` is regular, `π : H̄ → H_θ` is elementary and not the
 identity with `H̄` transitive and closed under `λ`-sequences, `κ = crit π` (so `λ < κ`), `M` is
 acceptable, `ρ` is regular in `M` with `H_ρ^M ⊆ H̄`, and `ν = sup π''ρ`, then the
 `(κ, ν)`-extender derived from `π↾H_ρ^M` (§4.1) is `λ`-complete.
@@ -513,15 +557,16 @@ acceptable, `ρ` is regular in `M` with `H_ρ^M ⊆ H̄`, and `ν = sup π''ρ`,
 
 ### Dependencies
 
-Layer 4 uses Layers 1–3 and TransitiveModelsAndAbsoluteness §0.4.
+Layer 4 uses Layers 1–3 and TransitiveModelsAndAbsoluteness §§0.4, 4.1.
 
 ## Layer 5: the fine structure of `L`
 
 ### 5.1 Every `J_α` is acceptable and sound
 
 Prove **Lemmas 9.1 and 9.2**: for every limit ordinal `α`, `J_α` (with the empty predicate) is
-acceptable and sound. Route: simultaneous induction on `α`, using soundness of `J_α` to prove
-acceptability of `J_{α+ω}`, with condensation (§1.4) and downward extension (§3.1).
+acceptable and sound (`isAcceptable_jensen` states acceptability). Route: simultaneous induction
+on `α`, using soundness of `J_α` to prove acceptability of `J_{α+ω}`, with condensation (§1.4) and
+downward extension (§3.1).
 
 *Needs:* §§1.4–1.5, 2.3–2.4, 3.1.
 
@@ -530,16 +575,20 @@ acceptability of `J_{α+ω}`, with condensation (§1.4) and downward extension (
 Prove **Jensen's uniformization theorem** (Jensen, Theorem 3.1): for every limit ordinal `α` and
 every `n ≥ 1`, every relation `R ⊆ J_α × J_α` that is `Σ_n^{J_α}` is uniformized by a partial
 function `f` that is `Σ_n^{J_α}`: `f(x)` is defined exactly when `R(x, y)` for some `y`, and then
-`R(x, f(x))`. Prove the consequence that `J_α` has a `Σ_n` Skolem function that is `Σ_n^{J_α}`, and
-that the `Σ_n` hull in `J_α` of a set `X` is the image of `ω × X^{<ω}` under it.
+`R(x, f(x))` (`exists_sigma_uniformization`). Prove the consequence that `J_α` has a `Σ_n` Skolem
+function that is `Σ_n^{J_α}`, and that the `Σ_n` hull in `J_α` of a set `X` is the image of
+`ω × X^{<ω}` under it.
 
-Route (Jensen, §3). Let `p ∈ R^{n-1}_{J_α}`. By Lemma 5.4 every element of `J_α` is a value of
-`h^{n-1}` on the reduct `J_α^{n-1,p}` (for `n = 1`, read `h^0` as the identity); by (I.19) and
-Lemma 5.6 the pullback along `h^{n-1}` of a `Σ_n^{J_α}` relation is `Σ₁` over the reduct in a
-parameter. Uniformize the pullback of `{(x, (x', y')) | h^{n-1}(x') = x ∧ R(x, h^{n-1}(y'))}` there
-by the `Σ₁` Skolem function of §1.3 for the reduct, and push the result forward along `h^{n-1}`.
+Route (Jensen, §3). Let `p ∈ R^{n-1}_{J_α}` and `N = J_α^{n-1,p}`. By Lemma 5.4 every element of
+`J_α` is `h^{n-1}(i, z)` for some `i ∈ ω` and `z ∈ N` (for `n = 1`, `h^0` is the identity and `N`
+is `J_α`); by the `Δ₁` reduction of §2.3 and Lemma 5.6 the pullback `R̃` of `R`, the set of pairs
+`((i, z), (j, w))` with `R(h^{n-1}(i, z), h^{n-1}(j, w))`, is `Σ₁` over `N` in a parameter.
+Uniformize `R̃` by a `Σ₁^N` partial function `f̃` (§1.3, `N` being a `J`-structure), and put
+`f(x) = h^{n-1}(f̃(x̂))`, where `x̂` is the least pair `(i, z)` with `h^{n-1}(i, z) = x` in the
+order of `ω × N` given by the canonical well-order of `N` (§1.2); taking the least preimage makes
+`f(x)` depend on `x` alone.
 
-*Needs:* §§1.3, 2.3, 5.1.
+*Needs:* §§1.2–1.3, 2.3, 5.1.
 
 **Checks.**
 
@@ -547,11 +596,11 @@ by the `Σ₁` Skolem function of §1.3 for the reduct, and push the result forw
 
 ### 5.3 `□` under `V = L`
 
-For an infinite cardinal `κ`, `□_κ` is the statement that there is a family `C_ν`, for limit
-ordinals `κ < ν < κ⁺`, such that each `C_ν` is a closed unbounded subset of `ν` of order type at
-most `κ`, and `C_μ = C_ν ∩ μ` whenever `μ < ν` is a limit point of `C_ν`. Prove **Theorem 9.5**
-(Jensen, Theorem 5.2): if every set is constructible, then `□_κ` holds for every uncountable
-cardinal `κ`.
+For an infinite cardinal `κ`, `□_κ` (`Square`) is the statement that there is a family `C_ν`, for
+limit ordinals `κ < ν < κ⁺`, such that each `C_ν` is a closed unbounded subset of `ν` of order
+type at most `κ`, and `C_μ = C_ν ∩ μ` whenever `μ < ν` is a limit point of `C_ν`. Prove
+**Theorem 9.5** (Jensen, Theorem 5.2): if every set is constructible, then `□_κ` holds for every
+uncountable cardinal `κ` (`square_of_forall_mem`).
 
 Prove it in two steps.
 
@@ -569,7 +618,8 @@ Prove it in two steps.
 - **Full `□_κ`** from the restricted family, by the argument of Devlin, *Constructibility*,
   pp. 158ff., as cited by Schindler–Zeman (Jech, Chapter 27, presents the theorem).
 
-*Needs:* Mathlib `IsClub`; ConstructibleUniverse §0.3; §§1.4, 2.4–2.6, 3.1, 4.2, 5.1.
+*Needs:* Mathlib `IsClub`; ConstructibleUniverse §0.3; TransitiveModelsAndAbsoluteness §4.1;
+§§1.4, 2.4–2.6, 3.1, 4.2, 5.1.
 
 **Checks.**
 
@@ -578,7 +628,7 @@ Prove it in two steps.
 
 ### Dependencies
 
-Layer 5 uses Layers 1–4 and ConstructibleUniverse §0.3.
+Layer 5 uses Layers 1–4, ConstructibleUniverse §0.3 and TransitiveModelsAndAbsoluteness §4.1.
 
 ## Scope and ownership
 
@@ -619,18 +669,21 @@ Outside this roadmap:
 
 ### From AdmissibleSets
 
-- §0.4 (the language `set⁺` with one predicate and its `Δ₀` formulas), §2.1 (`Def` and the
-  levels `L_α`).
+- §0.3 (the ordinal of a set, `ordinalOf`), §0.4 (the language `set⁺` with one predicate and its
+  `Δ₀` formulas), §2.1 (`Def` and the levels `L_α`, `definableSubsets` and `constructible`).
+  `Suggested.lean` restates the three definitions named, for the language `set` at universe `0`.
 
 ### From TransitiveModelsAndAbsoluteness
 
-- §0.2 (cardinals in a class), §0.4 (`H_κ`), §1.1 (the Lévy hierarchy), §1.2 (`Σ_n`-elementary
-  maps), §2.1 (the axioms of `Theory.zfc` as sentences), §4.1 (transitive collapse), all at
-  `u = 0`.
+- §0.2 (cardinals in a class, `IsCardinalIn`), §0.4 (`H_κ`), §1.1 (the Lévy hierarchy,
+  `IsLevySigma` and `IsLevyPi`), §1.2 (`Σ_n`-elementary maps, `IsSigmaElementary`), §2.1 (the
+  axioms of `Theory.zfc` as sentences), §4.1 (transitive collapse), all at `u = 0`.
+  `Suggested.lean` restates the four definitions named under their names.
 
 ### From ConstructibleUniverse
 
-- §0.2 (the levels `L_α`), §0.3 (the class `L`).
+- §0.2 (the levels `L_α`), §0.3 (the class `L`, `constructibleUniverse`, which `Suggested.lean`
+  restates under its name).
 
 ## References
 
