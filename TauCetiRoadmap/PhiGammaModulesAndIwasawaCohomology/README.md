@@ -1,6 +1,6 @@
 # Roadmap: (φ,Γ)-modules, Herr complexes and local Iwasawa cohomology
 
-**Summary.** Let `K/ℚ_p` be a finite extension and `Γ_K=Gal(K(μ_{p^∞})/K)`. A continuous p-adic
+**Summary.** Let `K` be a p-adic field with perfect residue field and `Γ_K=Gal(K(μ_{p^∞})/K)`. A continuous p-adic
 representation of the absolute Galois group of K can be traded for a (φ,Γ_K)-module: a module over a ring
 of Laurent series with a Frobenius φ and a commuting action of Γ_K. Galois cohomology then becomes the
 cohomology of small complexes. This roadmap makes that dictionary work integrally and in families,
@@ -15,15 +15,16 @@ hypothesis. Beside it the roadmap proves the Artin–Schreier–Witt equivalence
 `W_n(R)`-modules with invertible Frobenius linearization and finite locally free `ℤ/p^n`-sheaves on the
 étale site of Spec R.
 
-The second theorem says that Herr complexes compute Galois cohomology. The coefficients may be a
-finite Galois module of p-power order, a lattice over the valuation ring of a finite extension E of `ℚ_p`,
-or a finite projective representation over A. The roadmap then treats every finite projective
-(φ,Γ_K)-module M over the relative Robba ring, étale or not. Its Herr complex is perfect over A of
+The second theorem says that the Herr complex over the completed coefficient ring computes
+Galois cohomology over the general p-adic base, for finite p-primary modules, lattices and rational
+representations. The passage to overconvergent and Robba rings uses the coefficient-ring comparisons
+specified below; the affinoid-family comparison is stated on its finite-local-field base. The roadmap then treats every finite projective
+(φ,Γ_K)-module M over the relative Robba ring, étale or not. For finite `K/ℚ_p`, its Herr complex is perfect over A of
 amplitude [0,2], with Euler characteristic `−[K:ℚ_p]·rank(M)` on each connected component; for the
 trivial line over K, `h¹=[K:ℚ_p]+1`. Cup product gives a duality `Cφ,γ(M^∨(1)) ≃ RHom_A(Cφ,γ(M),A)[−2]`,
 and the complex commutes with derived base change along every map of affinoid algebras.
 
-The third theorem concerns local Iwasawa cohomology. For T a finite Galois module of p-power order or a
+The third theorem concerns local Iwasawa cohomology. The arithmetic comparison, finiteness and image theorems below are stated on their finite-local-field domain. For T a finite Galois module of p-power order or a
 Galois-stable finite free lattice over the valuation ring of E, it is defined without period rings or ψ, as
 the derived inverse limit of the Galois cochains of T over `K(μ_{p^n})` along corestriction. It is
 computed by the two-term complex `ψ−1: D(T)→D(T)` in degrees 1 and 2, where D(T) is the étale
@@ -31,7 +32,7 @@ computed by the two-term complex `ψ−1: D(T)→D(T)` in degrees 1 and 2, where
 complex is perfect over the analytic functions on the characters of Γ_K with coefficients in A. Its
 amplitude is [0,2], not [1,2], since its `H¹` may have torsion.
 
-The last theorem concerns families over a reduced rigid analytic space X over E with irreducible connected
+The last theorem takes finite `K/ℚ_p` and concerns families over a reduced rigid analytic space X over E with irreducible connected
 components. A triangulation of a (φ,Γ_K)-module over X is a filtration stable under φ and Γ_K, with
 finite projective quotients and graded pieces `R(δ_i)⊗L_i`, for continuous characters δ_i of `K^×`
 with values in the invertible functions on X and line bundles L_i. Let M of rank d be strictly trianguline, with ordered
@@ -51,16 +52,26 @@ Layer 0 treats Frobenius descent and compact cochains. Layer 1 extends the field
 relative and equivariant modules. Layer 2 constructs ψ on modules and analytic coefficient rings for Γ_K.
 Layer 3 forms the Herr comparisons. Layer 4 proves finiteness, first over fields, then perfectness and
 derived base change in families. Layer 5 builds the Iwasawa tower and its comparisons, and an all-level
-exponential-image criterion. Layers 6 and 7 give Wach coordinates and global triangulations. Each result's
+exponential-image criterion. Layers 6 and 7 give Wach coordinates and global triangulations; Layer 6 also
+compares Wach modules with `D_cris` over the open disc and proves Wach's crystallinity criterion. Each result's
 Needs clause separates its inputs from later consequences.
 
 ## Conventions
 
-Fix a prime `p`, a finite extension `K/ℚ_p`, a separable closure, `K_∞ = K(μ_{p^∞}), H_K = Gal(K̄/K_∞)`, and
+Fix a prime `p`, a p-adic field `K` in the sense of PadicPeriodRings (complete discretely valued,
+mixed characteristic, perfect residue field), a separable closure, `K_∞ = K(μ_{p^∞}), H_K = Gal(K̄/K_∞)`, and
 `Γ_K = Gal(K_∞/K)`. The all-component construction uses `Γ=Γ_{ℚ_p}` and the stabilizer
 `Γ_K`; ordinary single-component module actions, including those called `Γ` actions, are actions of `Γ_K`.
 Finite coefficient fields `E/ℚ_p` and their valuation rings `O_E` are distinguished from a
-possibly nonreduced `ℚ_p`-affinoid algebra `A`. When embeddings of `K` are used, `E` contains their images.
+possibly nonreduced `ℚ_p`-affinoid algebra `A`. On the general base retain `K⊗_{ℚ_p}E`
+without choosing labelled components. Embedding-labelled constructions use finite `K/ℚ_p`
+and `E` containing its embeddings. The field realization and compatible field-radius models of
+§§1.0, 1.2 and 5.6a use the general base. The affinoid-family comparison and the local-field
+arithmetic theorems of Layers 2–5 use finite `K/ℚ_p` when they invoke the KPX cohomology package,
+finite local Tate duality or a finite-local-field character space. The finite-generation and tower-limit
+arguments of §5.1 use finite `K/ℚ_p`, and the all-level image criterion of §5.7 uses `K=ℚ_p`.
+The named cochain constructions, the completed-coefficient Herr comparison (§3.4.1) and §5.7’s imported boundary use the general base.
+The rank-one and triangulation applications in Layer 7 use finite `K/ℚ_p`.
 Tensor products of analytic coefficient spaces are separated completed projective tensor products; algebraic
 tensor products are written without a hat. Finite projective modules need not be free or have the same rank on
 distinct connected components.
@@ -300,7 +311,9 @@ Retain the derived coefficient triangles and their ordinary reduction comparison
 under this specialization. Sources: NoncommutativeAndEquivariantIwasawa §F.3; Nekovář, *Selmer complexes*,
 §§3.7, 4.1.1–4.1.3 and 4.2.1–4.2.9; Stacks Tag 07KY for the Milnor sequence. *Needs:*
 NoncommutativeAndEquivariantIwasawa §F.3; ProfiniteCohomology Layers 0–12; PerfectoidTowers P9.0;
-DerivedModuleAlgebra §§1.T.1,1.1,S.1; native localization; PadicMeasuresIwasawaAlgebras §5.2.
+DerivedModuleAlgebra §§1.1, S.1 and Tau Ceti's module towers (`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, `TauCeti.ModuleTower.limSubsequenceEquiv`);
+native localization; PadicMeasuresIwasawaAlgebras §5.2.
 
 For a profinite `G`, a closed normal subgroup `H`, quotient `Q=G/H` and a finite discrete continuous
 `G`-module `F`, the finite-coefficient Hochschild–Serre roof denotes the specialization of
@@ -312,7 +325,7 @@ finite-index transfer, cup maps, edge maps and five-term sequence; nothing is re
 coefficient condition concerns `F`, not the generally infinite groups of cochains.
 Sources: NoncommutativeAndEquivariantIwasawa §F.3; NSW, Chapter II §4, Theorem 2.4.1, p.111.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 For an open normal subgroup `H` with finite quotient `Q`, construct the compact finite-descent map `RΓ(G,T) ≃ RΓ(Q,RΓ(H,T))` as the finite-quotient application of this derived Hochschild–Serre roof to the imported
 cochains, using it modulo `ϖ^m`. Keep the coherent `Q` action before passing to the limit; the result is
@@ -324,7 +337,7 @@ finite-index transfer for compact finite descent. Sources: NSW, Chapter II §4, 
 Nekovář, *Selmer complexes*, §§4.1.1–4.1.3; the cochain-limit contracts above. The Banach period version is the
 separate target of §3.6; compact descent does not assert exactness of Banach invariants.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 For finite `K/ℚ_p`, use NoncommutativeAndEquivariantIwasawa §F.3's arithmeticLocalDuality on finite
 `O_E`-lattices and finite-dimensional E-representations, including its evaluation pairing, invariant and Euler
@@ -387,7 +400,8 @@ Use the field core and construct §§1.0–1.0c before the relative and equivari
 coefficients throughout; the later uniform finiteness argument does not assume such a filtration for affinoid
 families.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers (`TauCeti.ModuleTower`,
+`TauCeti.ComplexTower`).
 
 ### 1.0 Cyclotomic norm fields and field realization
 
@@ -400,7 +414,7 @@ compatibility with reduction, tensor products over B, coefficient change and the
 This adds coefficient-algebra actions to the field/lattice contract; the norm field, period embeddings,
 étale unit/counit and representation-valued radius models are the supplied objects. Sources: KL-I
 Theorems 9.5.4–9.5.6, pp.200–202; CC-1998 §§III.2–III.5; KPX Theorem 2.2.17.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 1, with its integral finite-module equivalence;
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.1, with its integral finite-module equivalence;
 §0.4 for finite Witt descent; native module categories and tensor products.
 
 **API.**
@@ -475,7 +489,7 @@ rank times slope on pure objects; rank zero has an empty slope list. Tensor, dua
 bounded pure descent and Γ stability are transported from this same filtration. In particular tR has KPX
 slope −1. This is a sign convention on a supplied field object, not a filtration for arbitrary affinoid A.
 Sources: KL-I Definition 4.1.6 and Remark 4.1.12, pp.104–105; KPX §4.3.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 2 and its normalization v_p(p)=1.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.2 and its normalization v_p(p)=1.
 
 Write `ℤ_(p^d)=W(𝔽_(p^d))` and `ℚ_(p^d)=ℤ_(p^d)[1/p]`, with their arithmetic Frobenius. For a perfect uniform
 adic Banach `R` over `𝔽_(p^d)`, d>0, define an isogeny (c,d)-local system over R as an object in the isogeny category of
@@ -522,7 +536,8 @@ For `e>0`, construct the finite étale degree-e map `X_(R,ed)→X_(R,d)` and its
 quotienting by `φ^d`; pullback corresponds to iterating the module's Frobenius e times. Sources: KL-I
 Definition 6.3.1, Theorems 6.3.12 and 8.7.7, Definition 8.7.11, manuscript pp.138,141–142,178–179.
 *Needs:* §1.0b extended period rings; AdicSpaces Layer 6 curve; AdicSpacesPartII §§R0.3 and R0.5;
-AlgebraicVectorBundles §§L0A–L2B.
+AlgebraicVectorBundles Layers 1–2 and Tau Ceti's finite locally free sheaves
+(`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`).
 
 The chosen untilt gives a Cartier divisor `Z_(R,d)` on `X_(R,d)` by its theta section. Construct the
 patching rings `B_(e,R,d)=Γ(X_(R,d)∖Z_(R,d),O)`, `B_(dR,R,d)^+` from the completion along `Z_(R,d)`, and
@@ -538,7 +553,8 @@ the classical B-pair specialization specializes to `d=1` and the ordinary `(B_e,
 assertions are §1.6. For finite `E` include coefficient extension and field restriction/trace. Sources: KL-I
 Theorem 8.9.6 and Definitions 9.3.9, 9.3.11, manuscript pp.188,197.
 *Needs:* §1.0b extended period rings; AdicSpaces Layer 6 curve; AdicSpacesPartII §§R0.3 and R0.5;
-AlgebraicVectorBundles §§L0A–L2B.
+AlgebraicVectorBundles Layers 1–2 and Tau Ceti's finite locally free sheaves
+(`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`).
 
 Construct the period-sheaf cohomology roof for (R,d,A) identifying the `φ^d−1` cohomology of the period-module
 realization with its native derived bundle cohomology and the difference-map complex of
@@ -586,7 +602,7 @@ A chosen component has stabilizer `Γ_K`; restriction and `Ind_{Γ_K}^{Γ}` comp
 with the all-component `Γ`-module through the coset permutation action. This does not identify a
 product ring with one factor. The ordinary rings `R_K`, `R_{A,K}` and the Herr/Iwasawa constructions
 use a chosen component and `Γ_K`. Source: KL-I Definitions 9.5.1–9.5.2 and Remark 9.5.3, pp.200–201.
-*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6 stage 1 field annuli; AdicSpacesPartII §§R0.3 and
+*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6.1 field annuli; AdicSpacesPartII §§R0.3 and
 R0.5 completed tensors.
 
 For an arbitrary affinoid `A`, construct the relative annulus R_(A,K)^[s,r] and the relative Robba ring R_(A,K) using completed
@@ -596,7 +612,7 @@ direction: the target annulus ring is finite free over the image of the source u
 basis is `(1+π)^i, 0≤i<p`. At a finite extension `K′/K`, rescale radii by the norm-field ramification index
 and record both the coefficient rank and the `Γ` coset index; their product is `[K′:K]`. Sources: KPX §2.2,
 especially Notation 2.2.1 and Definition 2.2.2, pp.15–16; KL-I §9.5, pp.200–202.
-*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6 stage 1 field annuli; AdicSpacesPartII §§R0.3 and
+*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6.1 field annuli; AdicSpacesPartII §§R0.3 and
 R0.5 completed tensors.
 
 **API.**
@@ -636,10 +652,11 @@ the global sections and recover each stage by scalar extension. The annular crit
 rings in their norm-field coordinates; the disc and annular cases apply to the Γ coordinates of §2.8,
 including finite products and finite coefficient-field extensions (KPX Definition 2.1.3 and Lemma 2.1.4,
 pp.6–7).
-*Needs:* §1.1 relative annuli; RigidAnalyticGeometry §§1.1–1.4 affinoid products and §§6.1–6.3 coherent
-sheaves; AdicSpacesPartIII §R3.4 dense restrictions, dense Banach inverse-system exactness and Theorems A–B;
-PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §§1.T.1 and 1.1
-for derived inverse limits.
+*Needs:* §1.1 relative annuli; RigidAnalyticGeometry §§1.1–1.4 affinoid products and §§6.1–6.3 G-topologies,
+sheaves and rigid spaces; AdicSpacesPartIII §§R3.2–R3.4 coherent sheaves, dense restrictions, dense Banach
+inverse-system exactness and Theorems A–B;
+PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
+(`TauCeti.ModuleTower`, `TauCeti.ModuleTower.derivedLimit`) for derived inverse limits.
 
 Define uniform finite generation, respectively uniform finite presentation, by the existence of one
 admissible annular/disc cover by intervals with nonempty interiors, admitting a locally finite
@@ -700,7 +717,7 @@ Frobenius to its rescaled annuli, obtaining the same generator and relation boun
 (KPX Proposition 2.2.7, p.17). Finite projective models are not replaced by free models. Source: KPX §§2.2.6–2.2.9, pp.17–19.
 *Needs:* §§1.0–1.1 field realization and relative annuli; §1.1a uniform presentation;
 §0.1 finite-projective Frobenius modules;
-PadicPeriodRings §§1.1–1.5 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
+PadicPeriodRings §§1.1–1.9 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
 
 Construct the relative realization D_rig(V) for a finite-projective A-module `V` with continuous `G_K` action, as an exact
 fully faithful functor with tensor, dual, affinoid coefficient change and field extension comparisons. Prove
@@ -717,7 +734,7 @@ The inverse, unit/counit and coefficient maps retain nilpotents; this is the ord
 inverting t. Its cohomology export Herr cohomology uses §§3.4–3.6 and §§4.4–4.5.
 *Needs:* §§1.0–1.1 field realization and relative annuli; §1.1a uniform presentation;
 §0.1 finite-projective Frobenius modules;
-PadicPeriodRings §§1.1–1.5 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
+PadicPeriodRings §§1.1–1.9 Tate–Sen estimates; RigidAnalyticGeometry §§1.1–1.4 descent.
 
 **API.**
 
@@ -751,7 +768,7 @@ coefficient-change API and the `Γ` adapter for finite torsion Cohen-ring module
 modules it agrees with the torsion equivalence of §1.0, on lattices with reduction mod `p^n`, and after
 inverting `p` with rational realization. Sources: KL-I Theorems 9.5.4 and 9.5.6, pp.201–202; the torsion input
 specified in the supplier contracts.
-*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.5 normalized trace
+*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9 normalized trace
 estimates.
 
 For a `G_K`-stable finite `O_E` lattice `T`, construct the overconvergent lattice D^†(T) by
@@ -763,7 +780,7 @@ overconvergent ring, with errors tending p-adically to zero; §III.5 identifies 
 displayed intersection. Source: CC-1998 Propositions III.2.4, III.2.6–III.2.7 and Corollary III.2.8, pp.17–19,
 Lemma III.4.4 and Corollary III.4.5, p.22, and Proposition III.5.1 and Corollary III.5.2, p.23. These lattice
 assertions refine the rational overconvergence of §1.0.
-*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.5 normalized trace
+*Needs:* §1.0 integral realization; §§1.1–1.2 radius models; PadicPeriodRings §§1.1–1.9 normalized trace
 estimates.
 
 **API.**
@@ -794,7 +811,7 @@ contracting complement to descend Frobenius and the gluing maps; uniqueness foll
 estimates to Hom. Source: KL-I Theorem 9.5.8, p.202, using §§8.6 and 9.5; FF Theorem 11.5.1, pp.383–384. The
 small-group step is §0.5.
 *Needs:* §0.5 small-group descent; §§1.0–1.3 period rings, radius models and integral intersections;
-NoncommutativeAndEquivariantIwasawa §F.6 stage 1 étale comparison.
+NoncommutativeAndEquivariantIwasawa §F.6.1 étale comparison.
 
 **API.**
 
@@ -891,7 +908,7 @@ realization is insufficient.
 ### Dependencies
 
 Layer 0; period, torsion and pure-local-system contracts; affinoid completed tensors;
-AdicSpacesPartIII §R3.4 for §1.1a, before the radius-model construction. The equivariant
+AdicSpacesPartIII §§R3.2–R3.4 for §1.1a, before the radius-model construction. The equivariant
 comparison uses the supplied nonequivariant roofs only after the arbitrary-module decompletion is constructed.
 
 ## Layer 2: module ψ and analytic coefficient rings
@@ -1337,6 +1354,36 @@ maps; §0.6 coherent bar action.
 - Over `ℚ₂, (1+s)/2` is the projector for `s²=1`. Over `ℤ₂` that formula is undefined; §3.7 supplies derived
   descent instead.
 
+### 3.4.1 Herr comparison over the completed coefficient ring
+
+For every p-adic field `K` of the Conventions, and every finite p-primary representation
+`T` of `G_K`, construct the natural comparison
+`RΓ_cont(G_K,T) ≃ C_{φ,Γ_K}(D(T))` for the étale module on the completed integral Cohen ring.
+Use the Artin–Schreier–Witt Frobenius resolution on the separable norm field and continuous
+Hochschild–Serre for `H_K ⊂ G_K`. On the procyclic quotient use the resolution by `γ−1`,
+retaining prime-to-`p` torsion invariants. At `p=2` with nontrivial 2-torsion, use derived
+descent from `K(μ₄)` with the coherent quotient action. Section 3.7 develops this adapter.
+The cup comparison is with the ordinary Galois cup product, with the signs of §§3.1 and 3.4.
+In particular the comparison is independent of the local invariant.
+
+For a finite free `O_E`-lattice, take the derived inverse limit of the comparisons modulo
+`ϖ_E^m`, identifying the degreewise cochain limit and the completed Herr model.
+Retain the Milnor term on cohomology until its vanishing is proved; surjective coefficient
+transitions do not imply that the finite-level cohomology groups are finite. For
+`V=T[1/p]` invert `p`; a continuous cochain from the compact power of `G_K` has bounded
+image in `V` and takes values in a common lattice multiple. The resulting comparison is
+independent of the lattice and retains coefficient extension, restriction and corestriction.
+(Herr, *Sur la cohomologie galoisienne des corps p-adiques*, Introduction and Theorem 2.1.)
+
+*Needs:* §1.0; §§3.1, 3.4; NoncommutativeAndEquivariantIwasawa §F.3 for continuous cochains, Hochschild–Serre and compact coefficient limits; PerfectoidTowers §P9.0; Tau Ceti `TauCeti.ComplexTower` for the Milnor sequence.
+
+**Checks.**
+
+- For `K=W(𝔽̄_p)[1/p]` and odd `p`, the degree-one comparison for `μ_p` computes
+  `K^×/(K^×)^p`. By the p-adic logarithm the principal units contribute
+  `p W(𝔽̄_p)/p² W(𝔽̄_p)≃𝔽̄_p`, so this cohomology group is infinite.
+- At `p=2`, the finite quotient bar construction keeps the descent terms before rationalization.
+
 ### 3.4a Field Herr comparison, Euler characteristic and duality
 
 Here `E/ℚ_p` and `K/ℚ_p` are finite, and all Robba coefficients are field-valued. The constructions below
@@ -1348,14 +1395,14 @@ Recover the general E-valued cohomology theorems by the coefficient restriction 
 §§3.1–3.4 signed complexes, torsion and generator conventions; preceding field bootstrap steps in this
 subsection.
 
-**Étale field comparison.** For every finite-dimensional continuous E-representation V of G_K, construct
-the field Herr/Galois comparison for V between continuous `RΓ(K,V)` of §0.6 and the arithmetic signed Herr complex of
-its realization from §1.0. Use the norm-field Frobenius exact sequence and the Γ resolution; compare the
-cocycle, transfer and tensor maps. Transfer finiteness, the Euler formula and local duality from §0.6 to
-étale modules. The cohomological cup is the signed tensor cup, with degree-one formula
+**Étale Robba comparison over a finite local field.** For finite `K/ℚ_p` and a finite-dimensional
+continuous `E`-representation `V`, use §3.4.1 over the completed coefficient ring. Prove that
+extension to the overconvergent and Robba models gives the same derived comparison, preserving
+cocycles, transfer and tensor maps. Transfer finiteness, the Euler formula and local duality from
+§0.6 to étale modules. The cohomological cup is the signed tensor cup, with degree-one formula
 `x₂⊗γ(y₁)−x₁⊗φ(y₂)`, and its invariant is the normalized Galois invariant. Sources: Liu §2, especially
 Theorem 2.8 and Corollary 2.9; KPX Proposition 2.3.7 and Definition 2.3.10, pp.22–23.
-*Needs:* §0.6 field cochains and Tate duality; §1.0 field realization; §1.0b supplied slope filtration;
+*Needs:* §3.4.1; §0.6 field cochains and Tate duality; §1.0 field realization; §1.0b supplied slope filtration;
 §§3.1–3.4 signed complexes, torsion and generator conventions; preceding field bootstrap steps in this
 subsection.
 
@@ -1570,18 +1617,18 @@ comparison and slopes; ClassFieldTheory Layers 6–7 reciprocity.
 
 ### 3.6 Integral and affinoid Galois comparison
 
-Construct the integral Herr comparison for T for a finite p-primary `G_K` module or a finite `O_E` lattice, and
-the affinoid Herr comparison for V for a finite-projective `A` representation. These are natural roofs from native
-continuous derived Galois cochains to the arithmetic Herr complexes of the realizations, extending the field
-roof of §3.4a and compatible with restriction, transfer and coefficient pairing. For finite coefficients use
-the Artin–Schreier–Witt exact sequence on the norm-field separable closure and `cd_p(H_K)=1`, then the `Γ`
-resolution. For lattices pass through the mod `p^n` system: finite-level compactness and the surjective
-coefficient systems control the derived limit and its possible `R¹lim` term. For rational Banach coefficients
+Use the integral Herr comparison of §3.4.1 on the completed ring and §3.6a for the general field comparisons with the integral overconvergent and rational Robba models. Use §3.4a for the finite-local-field Robba comparison. The ordinary
+affinoid comparison below takes finite `K/ℚ_p` and a finite-projective `A`-representation.
+For a finite projective `A`-module `V` with continuous `A`-linear `G_K`-action, construct the natural
+quasi-isomorphism `RΓ_cont(G_K,V) ≃ C_{φ,Γ_K}(D_rig(V))` from continuous Galois cochains to the
+arithmetic Herr complex over the Robba ring with coefficients in `A`. It extends the field comparison
+and preserves restriction, transfer and coefficient pairing.
+For rational Banach coefficients
 use the Tate–Sen normalized trace decomposition, its strict continuous contracting complement and the
 small-action matrix descent of §1.2; verify completed tensor exactness before extending from a finite
 coefficient field to `A`. Sources: CC-1998 §III.5, pp.23–24; Pottharst Theorem 2.8 and Lemma 2.9,
 pp.1598–1599; KPX Proposition 2.3.7, p.22.
-*Needs:* §0.6 continuous Hochschild–Serre and coefficient limits; §1.2 Tate–Sen effectivity; §2.5 period ψ;
+*Needs:* §3.4.1; §0.6 continuous Hochschild–Serre and coefficient limits; §1.2 Tate–Sen effectivity; §2.5 period ψ;
 §§3.3–3.5 rational Herr comparison; PadicFunctionalAnalysis §§1.3–1.4 and 2.2–2.4 strict Banach resolutions.
 
 State period-resolution acyclicity through two precise quasi-isomorphisms. If `B̃_r` denotes the universal
@@ -1617,6 +1664,33 @@ is the later theorem of §4.5; perfectness, Euler characteristic and relative ev
 - The dyadic integral trivial representation is routed through §3.7; using ordinary invariants under its `C₂`
   quotient fails the finite-coefficient test there.
 
+### 3.6a Overconvergent and Robba comparison over perfect residue fields
+
+For every p-adic field `K` and every prime `p`, prove that scalar extension and the natural
+comparison maps identify the completed and integral overconvergent `φ`-Herr complexes of a
+Galois lattice `T` with `RΓ_cont(G_K,T)`. For `V=T[1/p]`, also identify the rational
+overconvergent and Robba `φ`-Herr complexes with `RΓ_cont(G_K,V)`. Use Gao–Zhao,
+[*Cohomology of (φ,τ)-modules*](https://arxiv.org/abs/2402.02492), Theorems 10.6 and 10.10.
+For the rational comparison use the Frobenius complexes over the perfect period rings and
+the comparison with locally analytic vectors on closed annuli before descending to the
+ordinary Robba ring. Compare the bounded overconvergent and Robba Frobenius complexes
+by their Proposition 9.7. Recover the integral comparison from the exact sequence
+`0 → D†(T) → D†(T)[1/p] ⊕ D(T) → D(T)[1/p] → 0`, using the reduction
+`D†(T)/p^n ≃ D(T)/p^n` and the completed comparison of §3.4.1. Use derived cyclotomic
+descent as in §3.7 at `p=2`.
+
+**Explicit ψ comparison over the completed unramified tower.** For odd `p`, let `F` be
+finite unramified over the completion of the unramified `ℤ_p`-extension of `ℚ_p`.
+Use Loeffler–Zerbes, [*Ultra-Kolyvagin systems and non-ordinary Selmer groups*](https://arxiv.org/abs/2511.08793v2),
+§2.2, Propositions 2.3 and 2.5. Compare the signed `φ` and `ψ` complexes using the
+`γ−1` calculation on `D^{ψ=0}`. Prove surjectivity of `ψ−1` by prime-to-`p`
+residue descent and the overconvergent cokernel injection, and use the bounded-to-Robba
+comparison on `φ−1` cokernels for the rational Robba model. Identify `H¹` by the étale
+extension class, `H⁰` by fixed vectors and `H²=0` by the `ψ`-cokernel calculation.
+Use the maps of §3.4.1 on the completed ring.
+
+*Needs:* §§1.0, 1.3, 2.5, 3.2, 3.4.1.
+
 ### 3.7 Dyadic derived descent
 
 For `p=2` put `K′=K(μ₄), Q=Gal(K′/K)`, of order one or two. Construct dyadic derived Herr descent for T as the total
@@ -1629,8 +1703,7 @@ Hochschild–Serre. The construction may be unbounded before the Galois comparis
 two-term averaging construction. Prove compatibility with the cofinal `K′` cyclotomic tower and corestriction.
 Sources: §0.6 and its continuous Hochschild–Serre comparison, CC-1999 §II.1–§II.3, pp.11–15, and KPX's torsion
 convention in §2.3, pp.20–21.
-*Needs:* §0.6 coherent finite-quotient descent; §§3.1–3.4 signed complexes and action homotopies; §3.6
-period resolution before finite-quotient descent.
+*Needs:* §0.6 coherent finite-quotient descent; §§3.1–3.4 signed complexes and action homotopies; §3.4.1’s Frobenius resolution over the torsion-free subtower.
 
 **API.**
 
@@ -2004,8 +2077,9 @@ model `g(m⊗λ)=gm⊗[ḡ]⁻¹λ`; `id⊗ι` identifies the opposite conventio
 This is the specialization interface for SelmerIwasawaCohomology §§3.1–3.2. The analytic Banach coefficient
 extension uses the strict completed cochain comparisons of §3.6 and the weight exhaustion of §2.8; it is not
 obtained by declaring all affinoid Banach spaces compact.
-*Needs:* §0.6 arithmetic cochains; DerivedModuleAlgebra §§1.T.1 and 1.1 inverse limits; ProfiniteCohomology
-Shapiro; §3.6 strict completed cochain comparison; §2.8 weight discs.
+*Needs:* §0.6 arithmetic cochains; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
+(`TauCeti.ModuleTower`, `TauCeti.ModuleTower.derivedLimit`) for inverse limits; ProfiniteCohomology Shapiro;
+§3.6 strict completed cochain comparison; §2.8 weight discs.
 
 **API.**
 
@@ -2026,6 +2100,7 @@ Shapiro; §3.6 strict completed cochain comparison; §2.8 weight discs.
 
 ### 5.1 Integral comparison with the independent tower
 
+For the tower comparison and the compactness and finiteness arguments below, take finite `K/ℚ_p`.
 Let `T` be a finite p-primary `G_K` module or a `G_K`-stable finite free `O_E` lattice. Write
 `K_n=K(μ_{p^n})`, allowing a cofinal subsequence and repeated initial fields. Construct
 the integral Iwasawa comparison for T between the independent `Rlim_n RΓ(K_n,T)` of §5.0, whose transition maps are
@@ -2073,6 +2148,17 @@ integral and dyadic descent.
   not the identity transition.
 - At `p=2`, passing to the `μ₄` cofinal tower agrees with the original derived descent, retaining the `C₂`
   cohomology before rationalization.
+
+**Size of the ψ-cokernel over a perfect residue field.** For general `K`, prove that
+`D(T)/(ψ−1)D(T)` is a `ℤ_p`-linear quotient of a finite free `𝒪_K`-module.
+After inverting `p` this gives a `ℚ_p`-linear quotient of a finite-dimensional
+`K`-vector space. Use the finite Laurent-strip argument of Cherbonnier–Colmez,
+§I.7, Lemmas I.7.2–I.7.3, for the reduction modulo `p`, with the finite extension
+of residue constants in the cyclotomic norm field. Lift the strip bound through
+the `p`-power quotients, proving the convergence or separation needed to obtain
+an actual surjection on the integral cokernel. The comparison of quotients uses
+the `ℤ_p`-linear map since `ψ` acts semilinearly on the residue constants.
+*Needs:* §§1.0, 2.5.
 
 ### 5.2 Functoriality and finite characters
 
@@ -2272,9 +2358,9 @@ double vanishing; §4.4 finite ψ cokernel.
 
 ### 5.6a De Rham differential-equation realization
 
-For a finite-dimensional de Rham E-representation V of G_K, use the supplied embedded lattice
+For a p-adic field `K` and a finite-dimensional de Rham E-representation V of G_K, use the supplied embedded lattice
 `N_dR(V) ⊂ D_rig(V)[1/t]` and its sufficiently deep localizations
-`K_n[[t]]⊗_K D_dR(V)`, retaining all coefficient and embedding factors. This is the unfiltered de Rham
+`K_n[[t]]⊗_K D_dR(V)`, retaining its coefficient action and the embedding factors when the base is finite. This is the unfiltered de Rham
 lattice; the filtered lattice determining D_rig(V) is different. The supplied connection, rank,
 t-localization equality, tensor, dual and arbitrary-weight twist laws use this actual inclusion.
 For a compatible radius model in §1.2, take the supplied radius lattice
@@ -2282,8 +2368,8 @@ For a compatible radius model in §1.2, take the supplied radius lattice
 and every sufficiently deep cyclotomic localization. For the all-level criterion, use these specializations directly and compare their
 intersections with D_rig(V) inside the same ambient module. No horizontal basis is chosen.
 Sources: Berger-diffeq Theorem 5.10; Berger-intro §IV.4.1, pp.29–30; Colmez-GL2 §VI.4 and §§VIII.1–VIII.2.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 3; §1.2 radius models and their restriction maps;
-PadicPeriodRings §§4.1–4.3 de Rham periods and invariant functor.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.3; §1.2 radius models and their restriction maps;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham periods and invariant functor.
 
 **API.**
 
@@ -2313,10 +2399,10 @@ PadicPeriodRings §§4.1–4.3 de Rham periods and invariant functor.
 
 ### 5.7 The local exponential and the all-level image condition
 
-Reexport NoncommutativeAndEquivariantIwasawa §F.6's period-boundary package for every finite `K/ℚ_p`,
+Use NoncommutativeAndEquivariantIwasawa §F.6’s period-boundary package for every p-adic field `K`,
 finite coefficient field `E/ℚ_p` and finite-dimensional continuous E-representation `V` of `G_K`.
 Use its fundamental, pullback and companion sequences, their continuous nonequivariant sections and
-tensor-cochain long exact sequences on the period topologies of PadicPeriodRings §§1.5 and 4.1–4.3.
+tensor-cochain long exact sequences on the period topologies of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 The cochains are §F.3's cochains used in §0.6, so this reexport is a definitional identification.
 *Needs:* NoncommutativeAndEquivariantIwasawa §§F.3 and F.6 period boundary; §§5.1–5.5 comparison and
 integration; §§5.6–5.6a geometric vanishing and embedded lattice; §1.0 étale fixed-vector comparison.
@@ -2404,9 +2490,9 @@ checks both `ψ` cokernels separately before its annular generation consequence.
 
 ## Layer 6: specialized Wach interfaces
 
-### 6.0 Wach modules and filtered crystalline reduction
+### 6.0 Wach modules
 
-For finite unramified `F/ℚ_p`, a crystalline E-representation `V` and a `G_F`-stable `O_E` lattice `T`,
+For `F=W(k)[1/p]` with `k` perfect, a crystalline E-representation `V` and a `G_F`-stable `O_E` lattice `T`,
 construct the rational N_F(V) and the embedded integral lattice
 N_F(T)=N_F(V)∩D(T) inside the positive period realization. Fix a bounded weight
 interval and twist to the positive convention. Impose finite freeness over `E⊗B_F^+` rationally and
@@ -2414,31 +2500,25 @@ interval and twist to the positive convention. Impose finite freeness over `E⊗
 q-height bound, with `q=φ(π)/π`; untwist with the specified lattice. The `φ`-linearization is invertible
 after the required `q` or `π` localization, not necessarily over the positive ring. Prove existence,
 uniqueness inside `D(V)` and `D(T)` respectively, reconstruction of the lattice/representation, tensor,
-dual and interval-twist laws. Identify N_F(T)[1/p] with N_F(V) and construct the canonical
-filtered comparison `D_cris(V) ≅ N(V)/πN(V)`, with
-filtration `Fil^i N(V)={x∈N(V) : φ(x)∈q^i N(V)}` in the applicable twisted convention and the induced filtration
-on reduction. The crystalline Frobenius and coefficient Frobenius are retained. Sources: Berger-Wach-2004
-Proposition II.1.1, §§II–III and Proposition III.4.2, with the cited errata; Theorem III.4.4 and
-Corollary III.4.5, manuscript p.22, for the filtration; LLZ-2011 §2C.  The specialized base changes
+dual and interval-twist laws. Identify N_F(T)[1/p] with N_F(V). The filtered comparison
+`D_cris(V) ≅ N(V)/πN(V)` of these modules is deduced from Berger's comparison over the open disc and is stated
+in §6.4a. Sources: Berger-Wach-2004
+Proposition II.1.1, §§II–III and Proposition III.4.2, with the cited errata; LLZ-2011 §2C.  The specialized base changes
 and good-basis coordinates are §§6.1–6.2.
-*Needs:* §§1.0–1.3 integral realization and positive period rings; PadicPeriodRings §§4.1–4.3 crystalline
+*Needs:* §§1.0–1.3 integral realization and positive period rings; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline
 periods and invariant functor.
 
 **API.**
 
 - Wach modules are unique with the stated embedded-lattice, height and Γ conditions; scalar extension
   recovers the prescribed crystalline representation.
-- Reduction modulo π recovers D_cris with its displayed filtration; tensor and Tate twist use the height and
-  period factors fixed below.
+- Tensor and Tate twist use the height and period factors fixed below.
 
 **Checks.**
 
-- The trivial lattice has the standard positive rank-one module, trivial `Γ` reduction and height zero; its
-  filtered reduction has only jump zero.
+- The trivial lattice has the standard positive rank-one module, trivial `Γ` reduction and height zero.
 - For `T=O_E(r)`, the crystalline basis `t^(−r)e_r` has Frobenius `p^(−r)`, whereas the Tate basis of its
   Robba realization is `φ`-fixed. The interval twist must reproduce both conventions.
-- For `V=ℚ_p(−1)`, put `n=πe_(−1)`. Then `φ(n)=qn`, so the image of `n` lies in
-  `Fil¹(N(V)/π)` and spans it, matching `Fil¹ D_cris(V)=D_cris(V)`. Using `qφ*N=q²N` would lose it.
 - Replacing `T` by pT scales its embedded Wach lattice by `p` while leaving `N(V)` unchanged after
   rationalization.
 - A noncrystalline de Rham representation is excluded; a finite ramified `F` is outside this unramified Wach
@@ -2448,38 +2528,38 @@ periods and invariant functor.
 
 ### 6.1 Unramified base and coefficient change
 
-Let `F/ℚ_p` be finite unramified, `V` crystalline over `F` with a `G_F`-stable finite `O_E` lattice `T`, and
+Let `F=W(k)[1/p]` with `k` perfect, `V` crystalline over `F` with a `G_F`-stable finite `O_E` lattice `T`, and
 `F′/F` finite unramified. Construct the unramified Wach comparison as the canonical comparison
 `A_{F′}^+⊗_{A_F^+}N_F(T) ≅ N_{F′}(T|G_{F′})`, with the corresponding rational comparison. Prove its embedding
 into the period realization, `Γ` and `φ` compatibility, transitivity, tensor/twist compatibility and
-compatibility with filtered reduction modulo `π`. Finite base extension makes the displayed tensor complete;
+compatibility with the filtered reduction modulo `π` of §6.4a. Finite base extension makes the displayed tensor complete;
 do not replace it by an arbitrary infinite unramified completed union. Source: Berger-Wach-2004 Proposition
 II.1.1, pp.11–13, and Proposition III.4.2, p.21, using uniqueness of the Wach module of §6.0. No ramified-base
 version is asserted.
-*Needs:* §6.0 embedded Wach uniqueness and filtered reduction; §1.0 finite field and coefficient realization.
+*Needs:* §6.0 embedded Wach uniqueness; §6.4a filtered reduction; §1.0 finite field and coefficient realization.
 
 For a finite flat map `C→C′` of integral coefficient rings for which the finite-free Wach category of §6.0 and
 its height interval are defined, construct C′⊗_C N(T) ≅ N(C′⊗_C T); in
 particular this includes `O_E→O_{E′}` for a finite coefficient field extension. Check freeness, trivial `Γ`
 reduction and the q-height conditions after flat scalar extension, then use uniqueness inside the period
 realization. After rationalization obtain the corresponding comparison for `N(V)`, `D_cris(V)` and their
-filtered identification. Prove compatibility with unramified field extension through the commuting square of
+filtered identification of §6.4a. Prove compatibility with unramified field extension through the commuting square of
 the two scalar changes, and with compositions and interval twists. These are consequences of the same Wach
 uniqueness theorem and the supplied finite coefficient comparison; an arbitrary nonflat map does not preserve
 the height and kernel conditions by this argument.
-*Needs:* §6.0 embedded Wach uniqueness and filtered reduction; §1.0 finite field and coefficient realization.
+*Needs:* §6.0 embedded Wach uniqueness; §6.4a filtered reduction; §1.0 finite field and coefficient realization.
 
 **API.**
 
-- For finite unramified base extension, the Wach comparison preserves the embedded integral lattice and
-  filtered crystalline reduction.
+- For finite unramified base extension, the Wach comparison preserves the embedded integral lattice and the
+  filtered crystalline reduction of §6.4a.
 - These comparisons compose for a tower of unramified extensions and commute with finite flat coefficient
   change on the stated coefficient rings.
 
 **Checks.**
 
-- Extending coefficients and then extending `F` gives the same embedded Wach lattice and filtered reduction as
-  performing the operations in the opposite order.
+- Extending coefficients and then extending `F` gives the same embedded Wach lattice and filtered reduction
+  (§6.4a) as performing the operations in the opposite order.
 - For `F′=F` the map is the identity, not a choice of a new basis.
 - For the trivial lattice the map is the scalar extension of `A_F^+⊗O_E` and reduces to the usual unramified
   `D_cris` scalar extension.
@@ -2514,7 +2594,7 @@ For the prescribed rational crystalline-basis version the rational good-basis th
 `Fil⁰D_cris(V)=D_cris(V)`. In the standing convention this means weights `0≤s_1≤⋯≤s_d`; LLZ-2011 §1.3.4
 and §2.1 label these by their negatives, `−s_d≤⋯≤−s_1≤0`. For any E-basis `ν_i` of `D_cris(V)`, choose
 an `E⊗B^+` basis `n_i` of `N(V)` lifting
-it such that `(1+π)φ(n_i)` form a `Λ_E(Γ)`-basis of `(φ*N(V))^{ψ=0}`. With `D(Γ,E)` the analytic
+it through the filtered reduction of §6.4a such that `(1+π)φ(n_i)` form a `Λ_E(Γ)`-basis of `(φ*N(V))^{ψ=0}`. With `D(Γ,E)` the analytic
 distribution algebra of §2.7, prove the scalar-extension isomorphism the analytic coordinate comparison:
 `D(Γ,E)⊗_(Λ_E(Γ))(φ*N(V))^{ψ=0} ≅ (φ*N_Wach,rig^+(V))^{ψ=0}`, induced by `λ⊗x↦λ·x`.
 The same vectors are then a `D(Γ,E)`-basis of this positive analytic target. Sources: LLZ-2011
@@ -2526,8 +2606,8 @@ formulation in LLZ-2010 Lemma 3.15, manuscript pp.12–13: for a positive V with
 are not identified with coordinates for `V`. The Tate twist has the same meaning in both conventions:
 `V(m)` has standing weights `r_i−m`, while its source labels are `m−r_i`. The global hypothesis `p` odd
 in both LLZ papers is retained.
-*Needs:* §§6.0–6.1 Wach modules and coefficient change; §2.5 integral ψ coordinates; §§2.7–2.8 scalar
-Mellin; TauCeti.completedGroupAlgebra.
+*Needs:* §§6.0–6.1 Wach modules and coefficient change; §6.4a filtered reduction, for the lift of a basis of
+`D_cris(V)`; §2.5 integral ψ coordinates; §§2.7–2.8 scalar Mellin; TauCeti.completedGroupAlgebra.
 
 Define the Wach ψ-zero coordinate isomorphism only from a chosen good basis, and prove inverse, coefficient extension,
 analytic extension and the matrix basis-change formula. If `n′=Bn`, the Frobenius vectors change by `φ(B)`, so
@@ -2538,8 +2618,8 @@ Mellin; TauCeti.completedGroupAlgebra.
 
 **API.**
 
-- Under the stated odd-prime positivity hypotheses a prescribed crystalline basis has a good Wach lift, and
-  its ψ-zero vectors give the analytic coordinate isomorphism.
+- Under the stated odd-prime positivity hypotheses a prescribed crystalline basis has a good Wach lift
+  through the filtered reduction of §6.4a, and its ψ-zero vectors give the analytic coordinate isomorphism.
 - Changing a good basis changes coordinates by its Frobenius-transformed transition matrix; the integral
   good-basis statement retains its own hypotheses.
 
@@ -2604,16 +2684,194 @@ and its normalization; the containment theorem itself has its stated unramified 
 - On a `ψ`-fixed vector `x, ψ((1−φ)x)=x−x=0`. The sign agrees with the image in §5.7, while the generation
   theorem's `φ−1` differs by the unit `−1`.
 
+### 6.4 Berger's comparison over the open disc
+
+Sections 6.4, 6.5 and 6.6 continue §6.0, for `F=W(k)[1/p]` with `k` perfect as there: Berger's comparison
+of a Wach module with its crystalline module over the open unit disc (6.4), the action of `Γ_F` modulo
+`φ^{s−1}(q)` (6.5) and Wach's crystallinity criterion (6.6). Throughout §§6.4–6.6, `E/ℚ_p` is finite, `V`, `T`,
+`N(V)`, `N(T)` and `q = φ(π)/π` are as in §6.0, and Hodge–Tate weights are in the standing convention
+(`ℚ_p(1)` has weight `−1`). Write `B_rig,F^+` for the ring of power series in `π` over `F`
+converging on the open unit disc, with the Frobenius `φ` (the Witt Frobenius on coefficients and
+`φ(π) = (1+π)^p − 1`) and the action of `Γ_F` extended from `B_F^+`; put `t = log(1+π) ∈ B_rig,F^+`, so that `t = π∏_{s≥1}φ^{s−1}(q)/p`
+(Berger-Wach-2004, Exemple I.3.3); `F_s = F(ζ_{p^s})` and `Γ_s ⊆ Γ_F` the subgroup fixing it, for
+`s ≥ 1`; and `C` the completion of `F̄`, with `F̂_∞ = C^{H_F}`. Evaluation at `ζ_{p^s} − 1`
+identifies `B_F^+/φ^{s−1}(q) = B_rig,F^+/φ^{s−1}(q)` with `F_s`, compatibly with `Γ_F`
+(Berger-Wach-2004, Remarque I.3.1).
+
+Let `V` be a positive crystalline `E`-representation of `G_F` (`Fil⁰D_cris(V) = D_cris(V)`, all
+Hodge–Tate weights `≥ 0`) and `0 ≤ r_1 ≤ ⋯ ≤ r_m` its Hodge–Tate weights as a `ℚ_p`-representation,
+`m = [E:ℚ_p]·dim_E V`. Prove:
+
+1. (*inclusion*) `D_cris(V) ⊆ B_rig,F^+ ⊗_{B_F^+} N(V)` and
+   `D_cris(V) = (B_rig,F^+ ⊗_{B_F^+} N(V))^{Γ_F}`;
+2. (*elementary divisors*) over `B_rig,F^+`, the elementary divisors of
+   `B_rig,F^+ ⊗_F D_cris(V) ⊆ B_rig,F^+ ⊗_{B_F^+} N(V)` are `(t/π)^{r_1}, …, (t/π)^{r_m}`.
+
+Consequently, for every crystalline `V`,
+`B_rig,F^+[1/t] ⊗_{B_F^+} N(V) = B_rig,F^+[1/t] ⊗_F D_cris(V)`, compatibly with `φ`, `Γ_F` and `E`:
+for positive `V` because `(t/π)^{r_j}` divides `t^{r_j}`, in general by the interval twist of §6.0.
+Sources: Berger-Wach-2004 Proposition II.2.1, Propositions II.3.1 and III.2.1.
+The route takes two inputs, proved here with it: for positive crystalline `V`, `D_cris(V) ⊆ D_rig(V)`,
+the Robba realization of §1.2, without inverting `t` (Berger-diffeq Theorem 3.6 and Proposition 3.7, the
+crystalline case); and `B_rig,F^+` has elementary divisors: every square matrix over it is
+`P·Diag(f_1, …, f_n)·Q` with `P`, `Q` invertible and `f_1 ∣ ⋯ ∣ f_n` (Berger-diffeq Proposition 4.12 (5)).
+These give (1), and elementary divisors that are stable under `Γ_F`, hence of the form
+`π^{β_{0,j}}∏_{s≥1}(φ^{s−1}(q)/p)^{β_{s,j}}` with integers `β_{s,j} ≥ 0` (Berger-Wach-2004 Lemme I.3.2 and
+Proposition II.3.1). The exponents are computed inside this route. `β_{0,j} = 0` because `Γ_F` acts
+trivially on `N(V)/πN(V)`. For `s ≥ 1`, the computation in the route of §6.5, which does not use the values
+of the exponents, shows that `Γ_s` acts on `N(V)/φ^{s−1}(q)N(V)` diagonally by the `χ(γ)^{−β_{s,j}}`;
+`θ∘φ^{−s}` embeds this `m`-dimensional `F_s`-space, linearly over `B_F^+/φ^{s−1}(q)` (so
+`σ^{−s}`-semilinearly over `F_s`, `σ` the Witt Frobenius of `F` extended by `σ(ζ_{p^s}) = ζ_{p^s}`) and
+`Γ_F`-equivariantly, in
+`(C⊗V)^{H_F} ≅ ⊕_j F̂_∞(−r_j)`, in which the vectors on which `Γ_s` acts by `χ^{−b}` form an `F_s`-space
+of dimension `#{j : r_j = b}` (Tate's calculation, PadicPeriodRings §1.9); so `#{j : β_{s,j} = b}` is at
+most `#{j : r_j = b}` for every `b`, both sum to `m`, and `β_{s,j} = r_j` (Berger-Wach-2004
+Proposition III.2.2, and Proposition III.1.2 for the Sen-module form of this count).
+*Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)` only; the filtered comparison is deduced
+from (1) and (2)); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§1.1–1.9 (Tate–Sen) and
+3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and invariant functor.
+
+**API.**
+
+- The comparison is compatible with direct sums, tensor products and Tate twists of crystalline
+  representations.
+
+**Checks.**
+
+- `V = E`: `N(V) = E⊗B_F^+` and `D_cris(V) = E⊗F`; the inclusion of (2) is an equality, all
+  elementary divisors being `1`.
+- (*`t` must be inverted*) `F = ℚ_p`, `V = ℚ_p(−1)` (weight `1`), `d = te_{−1}` spanning
+  `D_cris(V)`: the Wach generator is `πe_{−1} = (π/t)·d` (§6.4a's Checks), so
+  `d = (t/π)·πe_{−1}` with `t/π = ∏_{s≥1}φ^{s−1}(q)/p`, the elementary divisor of (2) with exponent
+  `1`. `π/t` has a pole at every `ζ_{p^s} − 1`, `s ≥ 1`: `N(V)` is not contained in
+  `B_rig,F^+ ⊗ D_cris(V)`, and `B_rig,F^+ ⊗ N(V)` has no `Γ_F`-invariant basis, its invariant
+  vectors being the multiples of `d`, where `t/π` vanishes at those points. The comparison holds
+  after `t` is inverted.
+- More generally, for a crystalline character of weight `a ≥ 0` the factor relating the two
+  generators is `(π/t)^a`.
+- (*the divisors are taken over `B_rig,F^+`*) `[F:ℚ_p] = 2`, `E ⊇ F`, a crystalline character with
+  `φ(e_{i−1}e) = u_iq^{k_i}e_ie` (`u_i` units): on the factor `i` of `E⊗B_rig,F^+` the generator of
+  `D_cris(V)` is a unit times `∏_{s≥1}(φ^{s−1}(q)/p)^{k_{i−s+1}}`, for `(k_0, k_1) = (5, 0)` the
+  product over the odd `s` on one factor and over the even `s` on the other, neither a power of
+  `t/π`; over `B_rig,F^+` the divisors are `1` and `(t/π)^5`, each `[E:F]` times, the weights of the
+  underlying `ℚ_p`-representation being `0` and `5`.
+
+### 6.4a Filtered crystalline reduction
+
+For `F`, `V` and the Wach module `N(V)` as in §6.0, construct the canonical filtered comparison
+`D_cris(V) ≅ N(V)/πN(V)`, with filtration `Fil^i N(V)={x∈N(V) : φ(x)∈q^i N(V)}` in the applicable twisted
+convention and the induced filtration on reduction. The crystalline Frobenius and coefficient Frobenius are retained. The comparison is deduced from
+§6.4 (1)–(2). Sources: Berger-Wach-2004 Theorem III.4.4 and Corollary III.4.5, manuscript p.22, for the
+filtration.
+*Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)`); §6.4 inclusion and elementary divisors;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and invariant functor.
+
+**API.**
+
+- Reduction modulo π recovers D_cris with its displayed filtration.
+
+**Checks.**
+
+- For the trivial lattice the filtered reduction has only jump zero.
+- For `V=ℚ_p(−1)`, put `n=πe_(−1)`. Then `φ(n)=qn`, so the image of `n` lies in
+  `Fil¹(N(V)/π)` and spans it, matching `Fil¹ D_cris(V)=D_cris(V)`. Using `qφ*N=q²N` would lose it.
+
+### 6.4b The positive analytic Wach module over `ℚ_p`
+
+Let `F = ℚ_p` and `p` odd, the setting of §6.2. The rings `E⊗_{ℚ_p}B_F^+` and `E⊗_{ℚ_p}B_rig,F^+`, with
+`B_rig,F^+` as in §6.4, are the rings `B_E^+` and `B_rig,E^+` of §6.2, compatibly with `φ` and `Γ`: in a
+`ℚ_p`-basis of `E`, an `E`-valued power series converges on the open unit disc exactly when each of its
+coordinates does. Hence `(E⊗B_rig,F^+) ⊗_{E⊗B_F^+} N(V)`, with `N(V)` as in §6.0, is the positive analytic
+Wach module `N_Wach,rig^+(V)` of §6.2 with its `φ` and `Γ`; and, for positive `V`, each standing weight
+`s_i` of §6.2 occurs `[E:ℚ_p]` times among the weights `r_j` of §6.4.
+*Needs:* §6.2 (the definitions of `B_E^+`, `B_rig,E^+`, `N_Wach,rig^+(V)` and the weights `s_i`, for
+`F = ℚ_p`, `p` odd); §6.4 the ring `B_rig,F^+` and the weights `r_j`; §6.0 the Wach module `N(V)`.
+
+### 6.5 The action of `Γ_F` modulo `φ^{s−1}(q)`
+
+Let `V` be a positive crystalline `E`-representation of `G_F`, `s ≥ 1` and `Γ_s ⊆ Γ_F` the subgroup
+fixing `F_s`. Then `N(V)/φ^{s−1}(q)N(V)` is an `F_s`-vector space on which `Γ_s` acts linearly; prove
+that it has a basis in which every `γ ∈ Γ_s` acts by `Diag(χ(γ)^{−r_1}, …, χ(γ)^{−r_m})`, `r_j` as in
+§6.4.
+
+By §6.4 (2) there are bases of `D_cris(V)` and of `B_rig,F^+⊗N(V)` with transition matrix
+`Diag((t/π)^{r_j})·M`, `M` invertible; `Γ_F` fixes `D_cris(V)` and `(t/π)^r/γ((t/π)^r)` takes the
+value `χ(γ)^{−r}` at `ζ_{p^s} − 1` for `γ ∈ Γ_s`, which gives the characteristic polynomial; the
+action is semisimple because `θ∘φ^{−s}` embeds the quotient, `Γ_F`-equivariantly, in `(C⊗V)^{H_F}`,
+and `C⊗V ≅ ⊕_j C(−r_j)`: `V` is de Rham (PadicPeriodRings §7.3), so `grⁱD_dR(V)`, of total
+dimension `m`, embeds in `(C(i)⊗V)^{G_F}` (PadicPeriodRings §3.3), and Tate's `H⁰` (PadicPeriodRings
+§1.9) makes the sum over `i` of
+the `C`-spans of these invariants in `C⊗V` direct. Sources: Berger-Wach-2004 Propositions III.2.1
+and III.2.2.
+*Needs:* §6.4; §6.0 (`N(V) ⊆ D^+(V)`); PadicPeriodRings §§1.1–1.9 (Tate–Sen) and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
+
+**Checks.**
+
+- `V = E`: `N(V)/qN(V) = E⊗F_1` with the trivial action, eigenvalue `1 = χ(γ)^0`.
+- `F = ℚ_p`, `V = ℚ_p(−1)`, `n = πe_{−1}`, `γ` fixing `F_1`: `γ(n) = (γ(π)/π)·χ(γ)^{−1}n`, and
+  `γ(π)/π` takes the value `1` at `π = ζ_p − 1`, so `γ` acts on `N(V)/qN(V)` by `χ(γ)^{−1}`, for the
+  weight `1`. The sign `χ(γ)^{r}` would give `χ(γ)`.
+- An element of `Γ_F` not fixing `F_1` acts semilinearly, through `Gal(F_1/F)`, on `E⊗F_1`; the
+  statement is for the subgroup fixing `F_1`.
+
+### 6.6 Wach's crystallinity criterion
+
+Let `T` be a `G_F`-stable `O_E`-lattice in an `E`-representation `V` of `G_F`, not assumed
+crystalline, with étale module `D(T)` over `O_E⊗A_F` (§1.0). Let `N ⊆ D(T)` be a finite free
+`O_E⊗A_F^+`-submodule with `(O_E⊗A_F) ⊗_{O_E⊗A_F^+} N = D(T)`, and suppose that for an integer
+`h ≥ 0`: `φ(N) ⊆ N`, `q^hN ⊆ φ^*N` (the `O_E⊗A_F^+`-span of `φ(N)`), and `(g − 1)N ⊆ πN` for every
+`g ∈ Γ_F`. Prove that `V` is crystalline with Hodge–Tate weights in `[0, h]`, and that `N = N(T)`.
+
+A `φ`-stable finitely generated `O_E⊗A_F^+`-submodule of `D(T)` lies in the positive part
+`D^+(T)`, the `H_F`-invariants of `A^+⊗T`: modulo `p` its coordinates in a basis of `T` have
+valuations bounded below, while `φ` multiplies negative valuations by `p`, and one climbs from `p`
+to `p^k` because `p·a ∈ A^+` implies `a ∈ A^+`. So `V` is of finite height, and `N` is a free
+`φ`- and `Γ_F`-stable lattice of finite `q`-height in `D^+(T)` on which `Γ_F` acts trivially modulo
+`π`: Wach's criterion makes `V` crystalline, its weights being the jumps of the filtration
+`Fil^iN(V) = {x : φ(x) ∈ q^iN(V)}` of §6.4a, which lie in `[0, h]`. The uniqueness of §6.0 gives
+`N = N(T)`. Sources: Wach-1996, Théorème, p. 380, with Remarque a), p. 381 (crystallinity of a
+representation of finite height with such an `N`); Berger-Wach-2004 Définition III.4.1 and
+Proposition III.4.2, read with the erratum, and Proposition II.1.1 (the weights and `N = N(T)`).
+*Needs:* §1.0 integral étale realization; §6.0 Wach lattices and uniqueness; §6.4a filtration; PadicPeriodRings
+§§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline representations.
+
+**API.**
+
+- Once `V` is known to be crystalline, the identification `N = N(T)` is the uniqueness of §6.0; the
+  criterion supplies the crystallinity and the weight bound.
+
+**Checks.**
+
+- (*the `Γ` condition*) `F = ℚ_p`, `T = O_E`, `N = πO_E[[π]]`: `N` is free and spans `D(T)`,
+  `φ(N) ⊆ qN ⊆ N` and `φ^*N = qN`, so the height hypotheses hold with `h = 1`; but for `γ` with
+  `χ(γ) = 1 + p`, `(γ − 1)π = pπ + ⋯ ∉ π²O_E[[π]]`, and indeed `N ≠ N(O_E) = O_E[[π]]`. Without the
+  `Γ` condition the conclusion `N = N(T)` fails.
+- `T = O_E`, `N = O_E⊗A_F^+`: `h = 0`, `V = E` is crystalline of weight `0`, and `N = N(O_E)`.
+- `F = ℚ_p`, `T = ℤ_p(−1)`, `N = πe_{−1}ℤ_p[[π]]`: `φ(πe_{−1}) = qπe_{−1}`, so `φ(N) ⊆ N` and
+  `φ^*N = qN`, `h = 1`; `γ(πe_{−1}) = (γ(π)/π)χ(γ)^{−1}πe_{−1}` with `γ(π)/π ≡ χ(γ)` modulo `π`, so
+  `Γ_F` is trivial modulo `π`. The weight `1` lies in `[0, 1]`.
+
 ### Examples
 
 Constant basis change gives a computed inverse coordinate factor. A nonconstant basis change explains why
 `φ(B)` appears. The two pole bounds show where the no-trivial-quotient condition enters the Iwasawa interface,
 independently of the existence of a Wach module.
 
+For `F = ℚ_p` and `V = ℚ_p(−1)`, the Wach generator `πe_{−1}` is `π/t` times the crystalline period
+`te_{−1}`: this is why the comparison of §6.4 inverts `t`; for `γ` fixing `F_1`, `γ` acts on it modulo
+`q` by `χ(γ)^{−1}` (§6.5). The lattice `πO_E[[π]]` in `D(O_E)` satisfies the height hypotheses of §6.6
+but not the `Γ` condition.
+
 ### Dependencies
 
-Layers 1,2 and 5; the Wach and crystalline comparisons of §6.0. Good-basis coordinates have the odd-prime
-restriction of their original sources; no dyadic extension is inferred from rational averaging.
+Layers 1,2 and 5; the Wach comparisons of §6.0 and the crystalline comparison of §6.4a. Good-basis
+coordinates have the odd-prime restriction of their original sources; no dyadic extension is inferred from
+rational averaging.
+
+Sections 6.4–6.6 use the Wach modules of §6.0 with their existence, uniqueness and interval twist; §6.4a
+deduces their filtered comparison from §6.4, and §6.6 uses its filtration; §6.4b uses §6.2 for the positive
+analytic module when `F = ℚ_p` and `p` is odd; §§1.0 and 1.2;
+PadicPeriodRings §§1.1–1.9 and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ## Layer 7: characters, weights and global triangulations
 
@@ -2779,7 +3037,7 @@ unique up to isomorphism, with `M≅R_{X,K}(δ)⊗L` and trivial `φ,Γ` action 
 and §§6.2.16–6.2.20, pp.62–64. Over a finite local Artinian algebra `L` is free, but a global trivialization
 is not canonical.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§4.1–4.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 For a coefficient field `E`, prove the de Rham/local-algebraicity criterion: `R_{E,K}(δ)` is de Rham
 exactly when `δ` is locally algebraic. Use the actual de Rham period functor and its full-rank dimension
@@ -2793,7 +3051,7 @@ Sources: Ding §2.1, PDF p.9; BHS Lemma 3.3.6, pp.345–346, for the de Rham rea
 The criterion is for field coefficients; the nilpotent-sensitive family statements still require the full
 weight and graph arguments above.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§4.1–4.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 Construct the rank-one parameter graph inside `X×W_{K^×}` as the intersection of the cohomological supports of the
 two Tate-dual `H²` modules controlling the parameters of `M` and `M^∨`. Derived base change and field duality
@@ -2805,7 +3063,7 @@ ambiguity. A
 bijection on rigid points by itself is insufficient. The graph proof is KPX §§6.2.15–6.2.20, pp.62–64; Example
 6.2.21, p.65, is the negative control for removing the quasicompactness step.
 *Needs:* §§7.1–7.3 character lines, field classification and weights; §§4.4–4.5 perfectness and derived
-change; §1.6 B-pairs; PadicPeriodRings §§4.1–4.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
+change; §1.6 B-pairs; PadicPeriodRings §§2.8, 3.1–3.3, 6.1, 7.1–7.3 de Rham criterion; RigidAnalyticGeometry §§6.1–6.3.
 
 **API.**
 
@@ -2871,8 +3129,8 @@ rather than the full fiber product, is the blowup of the extended ideal: both ar
 open chart in the localization by `f_i`. Source: the construction used in KPX Corollary 6.3.6, pp.67–68, with
 this qualification on its base-change language; the Rees-chart proof and its universal property supply the
 geometric carrier needed there.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 For `φ:C→D` between locally free coherent sheaves, assume its cokernel has constant generic rank `r` on `X`.
@@ -2887,8 +3145,8 @@ invertible non-zero-divisor generator of `Fitt_r` force the image to be free, by
 maximal nonzero minor. The unrestricted further-pullback assertion in KPX Corollary 6.3.6(1), p.67, requires
 this qualification, as the dual-number example below shows. The generic-rank criterion and free-summand shift
 use the native Fitting ideal API; no new Fitting-ideal carrier is defined.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 For a bounded-above locally free complex with constant generic ranks of its cohomology and cokernels,
@@ -2900,8 +3158,8 @@ unrestricted ordinary fiber-product assertion is false. Every step is a modifica
 componentwise dominant over the preceding step; hence the non-zero-divisor condition just established
 preserves the flat images already obtained. In the bounded `[0,2]` situation the finite sequence makes `H⁰`
 locally free and `H¹,H²` of Tor dimension at most one. Include the corresponding `M/t_σ` complexes from §7.1.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 
@@ -2946,7 +3204,8 @@ Its kernel is finite projective of rank `d−1`. Its cokernel is locally killed 
 a closed bad locus disjoint from `f⁻¹Z`; on the complement `λ` is a surjection and its dual spans the required
 `H⁰`. For a smooth rigid curve `X` one can take `X′=X`. Source: KPX Theorem 6.3.9, pp.68–70.
 *Needs:* §7.6 flattening; §§7.1–7.2 period factors and field submodules; §§4.4–4.5 perfect cohomology and
-derived fibers; RigidAnalyticGeometry §§6.1–6.3 coherent sheaves.
+derived fibers; RigidAnalyticGeometry §§6.1–6.3 G-topologies, sheaves and rigid spaces;
+AdicSpacesPartIII §§R3.2–R3.4 coherent sheaves.
 
 The construction first normalizes and treats connected normal components, so generic ranks are constant. Apply
 §7.6 to `M^∨(δ)` and its `t_σ` quotients: `H⁰` becomes a line bundle, `H¹,H²` have Tor dimension at most one,
@@ -2957,7 +3216,8 @@ propagates a uniform local bound through the radii. Finally flatten its presenta
 projective of rank `d−1`. This last modification is necessary; a pointwise rank count alone does not construct
 a subbundle.
 *Needs:* §7.6 flattening; §§7.1–7.2 period factors and field submodules; §§4.4–4.5 perfect cohomology and
-derived fibers; RigidAnalyticGeometry §§6.1–6.3 coherent sheaves.
+derived fibers; RigidAnalyticGeometry §§6.1–6.3 G-topologies, sheaves and rigid spaces;
+AdicSpacesPartIII §§R3.2–R3.4 coherent sheaves.
 
 **API.**
 
@@ -3071,13 +3331,14 @@ This roadmap owns Frobenius-module algebra needed for descent, finite Witt-vecto
 overconvergent lattices, arbitrary-module radius models and cyclotomic equivariant decompletion. It owns
 module `ψ`, the explicit signed comparison and its homotopy, integral and affinoid Herr comparison, analytic
 `Γ` coefficient rings, relative finiteness and derived base change, the comparison with independently defined
-Iwasawa cohomology, specialized Wach coordinates, and relative character classification and triangulation.
+Iwasawa cohomology, specialized Wach coordinates, the open-disc comparison and crystallinity criterion of Wach
+modules, and relative character classification and triangulation.
 
 The underlying completed fields, Fontaine period carriers, their natural topologies and fundamental period
-identity come from PadicPeriodRings §§1–4. NoncommutativeAndEquivariantIwasawa §F.6 stages 1–3 supply the
+identity come from PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.3 supply the
 cyclotomic norm field, field period and Robba rings, integral étale equivalence, field overconvergence and
 radius models, saturated slope filtration and embedded de Rham differential lattice. These are used directly
-on their common finite-K/E domain. Section 1.0 adds finite coefficient-algebra actions; §1.0b adds perfect
+on the general p-adic base with finite coefficient extensions for the field realization. Section 1.0 adds finite coefficient-algebra actions; §1.0b adds perfect
 uniform Banach bases and the pure local-system dictionary, using the supplied field filtration with negated
 KPX slope labels. Sections 1.1–1.6 add relative coefficients, integral intersections, arbitrary-module radius
 models and equivariant sheaf comparisons. Field Herr comparison and Wach modules are §§3.4a and 6.0.
@@ -3162,8 +3423,9 @@ and the residue-field fiber-rank criterion. The fiber-rank theorem is not a flat
 original module. These are the native Λ and Fitting-ideal carriers used here; `Suggested.lean` uses only
 Mathlib interfaces available at these pins.
 
-Use Tau Ceti `Module.Dual.traceCompEquiv` and `Module.Dual.traceCompEquiv_apply` in
-`TauCeti/RingTheory/Trace/Dual.lean` for the F-linear equivalence
+Use Tau Ceti `LinearMap.dualTransferEquiv` and `LinearMap.dualTransferEquiv_apply` in
+`TauCeti/LinearAlgebra/Dual/Transfer.lean`, at the trace `Algebra.trace F E`, whose multiplication pairing
+is perfect by `Algebra.isPerfPair_mul_compr₂_trace` in `TauCeti/RingTheory/Trace/Dual.lean`, for the F-linear equivalence
 `Hom_E(V,E) ≃ Hom_F(V,F)`, sending f to `Tr_(E/F)∘f`. Its hypotheses are a finite separable field
 extension E/F, an E-vector space V and compatible F-scalars (`IsScalarTower F E V`); V need not be
 finite-dimensional. The evaluation formula is `f,v ↦ Tr_(E/F)(f(v))`. Section 3.4a uses this coefficient
@@ -3177,9 +3439,8 @@ with `MulSemiringAction (Multiplicative ℕ) S` induced by the iterates of σ; i
 
 ### From the period, cohomology and geometric roadmaps
 
-PadicPeriodRings §§1.1–1.5 supply the completed algebraic closure, its continuous Galois action, fixed
-fields, normalized cyclotomic traces, Tate–Sen estimates and naturally topologized de Rham periods. Its
-§§3–4.3 supply `B_cris`, `B_st` and `B_dR`, their structure maps, invariant functors, regularity and the
+PadicPeriodRings §§1.1–1.9, 3.1–3.3 supply the completed algebraic closure, its continuous Galois action, fixed
+fields, normalized cyclotomic traces, Tate–Sen estimates and naturally topologized de Rham periods. Its §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 supply `B_cris`, `B_st` and `B_dR`, their structure maps, invariant functors, regularity and the
 underlying fundamental period sequence. NoncommutativeAndEquivariantIwasawa §F.6 supplies its continuous
 nonequivariant sections, tensor-cochain long exact sequences and boundary on invariant quotient periods
 for every finite-dimensional continuous representation. Its restriction to de Rham periods is the supplied
@@ -3226,10 +3487,10 @@ normal subgroup with its coherent quotient action and compact coefficient limit.
 finite-`O_E`/E specializations directly and constructs the finite-quotient descent compact finite descent. The period-coefficient acyclicity and Herr
 comparisons remain the targets of §3.6.
 
-NoncommutativeAndEquivariantIwasawa §F.6 stage 1 supplies the cyclotomic norm field, its Galois and finite
+NoncommutativeAndEquivariantIwasawa §F.6.1 supplies the cyclotomic norm field, its Galois and finite
 extension equivalences, Cohen and field Robba rings, their annular restrictions and commuting Frobenius and
 cyclotomic actions, integral étale unit/counit and reduction, exact tensor realization, overconvergence and
-compatible radius models for every finite K and E. Stage 2 supplies the saturated field slope filtration and
+compatible radius models for every p-adic field K and finite coefficient extension E. Stage 2 supplies the saturated field slope filtration and
 bounded descent of pure modules. Use its valuation-positive degree normalized by v_p(p)=1; the KPX degree
 and slope here are their negatives, on the same submodules. Stage 3 supplies the embedded differential
 lattice inside the localized realization, its unfiltered cyclotomic localizations, connection, φ, Γ,
@@ -3263,12 +3524,13 @@ PadicMeasuresIwasawaAlgebras §5.2 supplies exactness for compact Hausdorff inve
 compactness hypotheses and without requiring every transition to be surjective.
 
 RigidAnalyticGeometry §§1.1–1.4 supply affinoid algebras, finite modules, completed tensors and rational
-charts; §§6.1–6.3 and 7.3 supply the admissible site, properness tests, coherent sheaves and their affinoid
-equivalence. §8.1 supplies relative analytification of schemes locally of finite type over an affinoid base,
-and §8.4 proper GAGA. Analytic blowups and flattening are not assumed from these contracts. The needed
+charts; §§6.1–6.3 supply the admissible site, its sheaves, rigid spaces and properness tests. §8.1 supplies
+relative analytification of schemes locally of finite type over an affinoid base, and AdicSpacesPartIII §R3.7
+proper GAGA. Analytic blowups and flattening are not assumed from these contracts. The needed
 finite-type Rees charts and their analytic gluing are specified in Layer 7.
 
-AdicSpacesPartIII §R3.4 supplies quasi-Stein exhaustions, dense restriction of coherent sections,
+AdicSpacesPartIII §§R3.2–R3.3 supply Kiehl's theorem, coherent sheaves with their affinoid equivalence and
+their operations. Its §R3.4 supplies quasi-Stein exhaustions, dense restriction of coherent sections,
 exactness of countable dense Banach inverse systems, and Theorems A–B. Use these on the relative
 one-variable annular and disc exhaustions of §1.1a. The additional global finite-generation and
 finite-presentation criterion there requires uniform bounds on an admissible cover.
@@ -3298,6 +3560,9 @@ reported claim.
 - **KL-families** — Kedlaya and Liu, *On families of φ,Γ-modules*, Algebra & Number Theory 4 (2010),
   943–967, [publisher PDF](https://msp.org/ant/2010/4-7/ant-v4-n7-p06-s.pdf), especially §§3–5. The original
   relative realization is distinguished from a converse effectivity statement with smallness hypotheses.
+- **Herr** — Laurent Herr, [Sur la cohomologie galoisienne des corps p-adiques](https://smf.emath.fr/system/files/2017-08/smf_bull_126_563-600.pdf), Bull. Soc. Math. France 126 (1998), 563–600, Introduction and Theorem 2.1.
+- **Loeffler–Zerbes** — David Loeffler and Sarah Livia Zerbes, [Ultra-Kolyvagin systems and non-ordinary Selmer groups](https://arxiv.org/abs/2511.08793), §2.2, Propositions 2.3 and 2.5.
+
 - **CC-1998** — Frédéric Cherbonnier and Pierre Colmez, *Représentations p-adiques surconvergentes*,
   Inventiones Mathematicae 133 (1998), 581–611, [author
   manuscript](https://webusers.imj-prg.fr/~pierre.colmez/CCinv.pdf), §§III.2–III.5, numbered manuscript
@@ -3308,7 +3573,8 @@ reported claim.
 - **Berger-intro** — Laurent Berger, *An introduction to the theory of p-adic representations*,
   [arXiv:math/0210184](https://arxiv.org/abs/math/0210184), for period and exponential conventions.
 - **Berger-diffeq** — Laurent Berger, *Représentations p-adiques et équations différentielles*, Inventiones
-  Mathematicae 148 (2002), 219–284, [arXiv:math/0102179](https://arxiv.org/abs/math/0102179), Theorem 5.10.
+  Mathematicae 148 (2002), 219–284, [arXiv:math/0102179](https://arxiv.org/abs/math/0102179), Theorem 3.6,
+  Propositions 3.7 and 4.12, and Theorem 5.10.
 - **Bloch–Kato** — Spencer Bloch and Kazuya Kato, *L-functions and Tamagawa numbers of motives*, The
   Grothendieck Festschrift I (1990), 333–400, Proposition 1.17 and Remark 1.18, pp.340–341, for the
   continuous period-sequence sections and boundary; Lemma 3.8.1, Corollary 3.8.4, Example 3.9 and Definition
@@ -3319,9 +3585,14 @@ reported claim.
   comparison and Appendix A, Theorem A.3, manuscript pp.26–27.
 - **Berger-Wach-2004** — Berger, *Limites de représentations cristallines*, Compositio Mathematica 140
   (2004), 1473–1498, [author manuscript](https://perso.ens-lyon.fr/laurent.berger/articles/article06.pdf),
-  Proposition II.1.1 and §III.4. Read with the author's
+  Exemple I.3.3, Remarque I.3.1, Propositions II.1.1, II.2.1, II.3.1, III.2.1 and III.2.2 and
+  §III.4. Read with the author's
   [errata](https://perso.ens-lyon.fr/laurent.berger/articles/errata.pdf): the rational Wach module becomes
   étale after the correct B_F scalar extension, not an incorrect overconvergent one.
+- **Wach-1996** — Nathalie Wach, *Représentations p-adiques potentiellement cristallines*, Bulletin
+  de la Société Mathématique de France 124 (1996), no. 3, 375–400,
+  [Numdam](https://www.numdam.org/item/BSMF_1996__124_3_375_0/), Théorème, p.380, with Remarque a),
+  p.381.
 - **LLZ-2010** — Antonio Lei, David Loeffler and Sarah Livia Zerbes, *Wach modules and Iwasawa theory for
   modular forms*, Asian Journal of Mathematics 14 (2010), 475–528, [institutional
   manuscript](https://wrap.warwick.ac.uk/id/eprint/38052/1/WRAP_Loeffler_modularforms.pdf), Theorem 3.5 and

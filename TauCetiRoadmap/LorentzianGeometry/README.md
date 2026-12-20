@@ -1465,7 +1465,7 @@ alone does not supply a continuous classical curvature tensor.
   (`TauCeti/Geometry/Manifold/VectorBundle/Riemannian/Existence.lean`): auxiliary Riemannian
   metrics, used for smoothing time orientations and for Lipschitz parametrizations.
 - `TauCeti.Manifold.IsPiecewiseContMDiffOn` (`TauCeti/Geometry/Manifold/PiecewisePath.lean`).
-- `TauCeti.roundMetricCircle` (`TauCeti/Geometry/Manifold/Riemannian/Circle.lean`): the round
+- `TauCeti.roundMetricCircle` (`TauCeti/Geometry/Manifold/Riemannian/Circle/Basic.lean`): the round
   metric of the unit circle, used for the periodic factors of §2.3.
 - The orientation double cover `TauCeti.Manifold.OrientationCover`
   (`TauCeti/Geometry/Manifold/Orientation/Cover/`) as the model for §3.1's double cover.

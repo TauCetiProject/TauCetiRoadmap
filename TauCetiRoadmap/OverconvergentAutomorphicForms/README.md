@@ -246,7 +246,7 @@ Prove injectivity of algebraic restriction into induction: for dominant algebrai
 - The locally analytic distribution on a torus is the dual of the κ-action line, so its action character is κ⁻¹. A nontrivial character and its dual do not have the same action in general.
 - The induction multiplication sends z⊗z² to z³ in a compatible one-variable chart, with the product Borel character. Multiplication by the trivial-weight constant 1 is the identity; a fixed nontrivial weight space need not contain that constant.
 
-*Needs:* finite projective modules and representations; AutomorphicBundles B0 and B2; AdicSpacesPartII R0.5; LocallyAnalyticDistributions Layers 0 and 4 for analytic charts and restriction; PadicFamilies §§2a.1–2a.14 for family finite-slope applications.
+*Needs:* finite projective modules and representations; AutomorphicBundles Layer 0 and Layer 3; AdicSpacesPartII R0.5; LocallyAnalyticDistributions Layers 0 and 4 for analytic charts and restriction; PadicFamilies §§2a.1–2a.14 for family finite-slope applications.
 
 ### 0.5 Normalized Siegel coefficients and the induction dictionary
 
@@ -459,7 +459,7 @@ The basic theory of these definitions has the following interfaces.
 - For inverted left cocycle of that identity left cocycle, take A=[1,1;0,1], B=[1,0;1,1]. Then J_(AB)=AB=[2,1;1,1], different from BA=[1,1;1,2]. The inverse two-step factor is B⁻¹A⁻¹=[1,−1;−1,2], whereas A⁻¹B⁻¹=[2,−1;−1,1]. This detects a reversed noncommutative cocycle or omitted coefficient inversion.
 - For inverted left cocycle of the trivial left cocycle, J=1 at every argument; a nontrivial arbitrary function is not asserted to satisfy a cocycle law. A constant frame change conjugates the factor and multiplies vectors by ρ(b⁻¹). For a line and b=2 over ℚ₅, this halves the coordinate; the inverse frame change recovers it.
 
-*Needs:* §0.4 representations; group actions and inversion; AutomorphicBundles B0 for the associated-bundle convention.
+*Needs:* §0.4 representations; group actions and inversion; AutomorphicBundles Layer 0 for the associated-bundle convention.
 
 ### 1.2 Analytic coefficient equalizers and functoriality
 
@@ -564,7 +564,7 @@ Define the geometric Hilbert coefficient line at (κ,n,ε) independently as the 
 
 Prove Hilbert algebraic specialization: after generic splitting, the line of algebraic geometric weight κ=∏σ σ^kσ is canonically the analytification of ⊗σ ωσ^kσ on the admitted domain. Negative integers use dual lines. The proof compares the actual Hodge–Tate differential frame with the supplied classical frame and its factor j, rather than declaring the two lines equal because both have rank one. Retain any finite-order nebentype when κ is locally algebraic. Sources: BHW Remark 6.7, p.1758; AIP-adic §4.1 and Proposition 4.3, pp.15–16; AutomorphicBundles B4 supplies the classical line. In the notation ω^1, distinguish the literal character 1 from parallel weight one, which is the norm character.
 
-*Needs:* §2.2; HodgeTateAndCanonicalSubgroups §§5.8 and 5.10–5.12 for the actual differential frame; AutomorphicBundles B4 for the classical line; generic splitting of §0.1.
+*Needs:* §2.2; HodgeTateAndCanonicalSubgroups §§5.8 and 5.10–5.12 for the actual differential frame; AutomorphicBundles Layer 11 for the classical line; generic splitting of §0.1.
 
 ### Examples
 
@@ -606,7 +606,7 @@ The basic theory of these definitions has the following interfaces.
 
 - For rational weight pullback, prove specialization to the pulled-back character, identity and composition, and commutation with level and radius maps.
 - For integral weight pullback, prove the analogous comparison only under the stated flat formal and completion hypotheses or the actual AIP integral chart theorem.
-- For rational and integral fixed-radius form modules, prove sectionwise radius, level and weight maps, integral inclusion, and identity and composition. Arithmetic variants use the independently defined presentations of Layer 4.
+- For rational and integral fixed-radius form modules, prove sectionwise radius, level and weight maps, integral inclusion, and identity and composition. The arithmetic variants, on the independently defined presentations of Layer 4, are §4.5's.
 
 **Checks.**
 
@@ -614,7 +614,7 @@ The basic theory of these definitions has the following interfaces.
 - At the trivial weight it gives the structure sheaf of the new base. A character and its inverse specialize to different coefficient actions at a denominator 2.
 - The integral weight pullback along a flat compatible formal chart preserves a unit frame. Reduction modulo p is not flat over ℤₚ and cannot be substituted into this assertion without a separate integral comparison.
 
-For an actual polarization component c and admitted finite or infinite level, define the fixed-radius Hilbert form module at (κ,n,ε,c) as H⁰ of the specified coefficient sheaf on that domain times U, and integral fixed-radius Hilbert form module using the integral lattice. Define the arithmetic versions only after the independent arithmetic presentations of Layer 4. Their APIs are restrict radius for fixed-radius Hilbert form module, level change, weight pullback and integral inclusion. These are section modules; projective Banach assertions are later cuspidal theorems with substantially stronger hypotheses. Source: BHW Definition 6.8, p.1758, and §9.1, pp.1780–1781.
+For an actual polarization component c and admitted finite or infinite level, define the fixed-radius Hilbert form module at (κ,n,ε,c) as H⁰ of the specified coefficient sheaf on that domain times U, and integral fixed-radius Hilbert form module using the integral lattice. Their APIs are restrict radius for fixed-radius Hilbert form module, level change, weight pullback and integral inclusion. These are section modules; projective Banach assertions are later cuspidal theorems with substantially stronger hypotheses. Source: BHW Definition 6.8, p.1758, and §9.1, pp.1780–1781.
 
 **Checks.**
 
@@ -628,9 +628,8 @@ For an actual polarization component c and admitted finite or infinite level, de
 - The integral weight pullback of the trivial weight on a torsor with integral function descent gives the new base's O⁺; multiplying a rational frame by p changes the lattice and cannot be an integral unit trivialization.
 - The integral fixed-radius Hilbert form module for the trivial weight on an affinoid is its actual bounded-function ring; a function with norm greater than 1 is a rational section outside this lattice.
 - The integral fixed-radius Hilbert form module is closed under admitted radius restriction and contains zero; an equality after rational inclusion is already an equality in the lattice in the torsion-free setting. For a nontrivial character, a nonzero constant on the cover need not be a section.
-- The arithmetic fixed-radius versions remember polarization transport: a pure determinant element acts by κ(d)⁻¹w(d), rather than just κ(d)⁻¹. At w=t=x,F=ℚ,d=2 the former is 1 and the latter 1/2.
 
-*Needs:* §§2.2 and 3.1; AdicSpacesPartIV R5.7 for product coefficient functions; the stated formal flatness and completion hypotheses for integral weight maps. The arithmetic variants are constructed after Layer 4’s independent presentations.
+*Needs:* §§2.2 and 3.1; AdicSpacesPartIV R5.7 for product coefficient functions; the stated formal flatness and completion hypotheses for integral weight maps.
 
 ### 3.3 The positive-radius colimit
 
@@ -798,7 +797,17 @@ The basic theory of these definitions has the following interfaces.
 - For F=ℚ, the narrow class group is trivial and one component suffices. For a field with several narrow classes, dropping every but one component does not give the direct-sum quotient.
 - Two choices of representatives of the same class are identified by the supplied positive principal transport. A residual stabilizer must give the identity; an arbitrary unspecified scalar cannot be introduced as a choice isomorphism.
 
-*Needs:* §§4.1–4.3; Tau Ceti narrow class group finiteness and prime-to-p representatives; the supplied positive principal polarization transports.
+*Needs:* §§4.1–4.3 and 4.5 (arithmetic section modules); Tau Ceti narrow class group finiteness and prime-to-p representatives; the supplied positive principal polarization transports.
+
+### 4.5 Arithmetic fixed-radius form modules
+
+Define the arithmetic versions of the fixed-radius Hilbert form modules of §3.2 and of their integral versions, using the independent arithmetic presentations of §4.1, with the same APIs: radius restriction, level change, weight pullback and integral inclusion. Source: BHW Definition 6.8, p.1758, and §9.1, pp.1780–1781.
+
+**Checks.**
+
+- The arithmetic fixed-radius versions remember polarization transport: a pure determinant element acts by κ(d)⁻¹w(d), rather than just κ(d)⁻¹. At w=t=x,F=ℚ,d=2 the former is 1 and the latter 1/2.
+
+*Needs:* §3.2 (fixed-radius section modules and their APIs); §4.1 (the arithmetic coefficient equalizers).
 
 ### Examples
 
@@ -945,7 +954,7 @@ Prove the family Koecher theorem for d>1: on the admitted Hilbert family, deleti
 - The integral fixed-radius cusp form module contains zero and maps injectively to rational forms on a torsion-free model. Reduction modulo p may kill a nonzero p-multiple, so reduction is not this injection.
 - The integral overconvergent cusp form module is formed before rationalization; q and its positive-radius restrictions agree in it. A rational section with no integral representative is not inserted merely because it is cuspidal.
 
-*Needs:* Layers 2–5; AutomorphicBundles B3 and B5; HodgeTateAndCanonicalSubgroups §5.1 for ordinary finite Igusa torsors on toroidal semiabelian charts; ShimuraCompactifications §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for toroidal charts, semiabelian families and the normal minimal contraction, §§8.45–8.50 and 8.56–8.57 for all-prime ordinary models, level maps and cusp-unit gluing, with the specified codimension condition.
+*Needs:* Layers 2–5; AutomorphicBundles Layer 5 and Layer 12; HodgeTateAndCanonicalSubgroups §5.1 for ordinary finite Igusa torsors on toroidal semiabelian charts; ShimuraCompactifications §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for toroidal charts, semiabelian families and the normal minimal contraction, §§8.45–8.50 and 8.56–8.57 for all-prime ordinary models, level maps and cusp-unit gluing, with the specified codimension condition.
 
 ### 6.2 Integral boundary vanishing and its coefficient consequence
 
@@ -1250,7 +1259,7 @@ The basic theory of these definitions has the following interfaces.
 - On the modular toroidal cusp of §7.5 at κ=1, the toroidal extension of res_(∞,ε) sends q_1 to q_1 and its p-th power is the image q in V_(∞,1)^tor. For a finite transition, both routes send q_n to q_(n+1)^p; a map into the fixed tame equalizer would fail the first equality.
 - For a two-sheet split finite correspondence, trace of (1,1) is 2, and restricting before or after tracing gives 2. If the normalization divides by 2 at p=2, the rational normalized value is 1; that division is not multiplication by an integral unit. This distinguishes geometric restriction from normalized trace and tests the torsion diagram before rational normalization.
 
-*Needs:* §§3.2–3.3 and 7.1–7.3; §§4.1–4.3 for arithmetic transport; §§5.1–5.4 and 1.3 for the independent ordinary AIP comparison; §§6.3–6.5 for correspondence and expansion compatibility.
+*Needs:* §§3.2–3.3 and 7.1–7.3; §§4.1–4.3 and 4.5 for arithmetic transport; §§5.1–5.4 and 1.3 for the independent ordinary AIP comparison; §§6.3–6.5 for correspondence and expansion compatibility.
 
 ### 7.5 Toroidal extension and ordinary minimal coefficients
 
@@ -1285,7 +1294,7 @@ The basic theory of these definitions has the following interfaces.
 - On the blow-up of the quadrant at the origin, with x=u and y=uv, the pullback of the reduced boundary ideal (xy) is (u²v), whereas the reduced total toroidal boundary has ideal (uv). Their exceptional orders are 2 and 1, detecting naive boundary-ideal pullback through a refinement. The contracted origin's ideal (x,y) pulls back to (u), also different from (uv); a minimal cusp ideal does not define the toroidal boundary kernel.
 - The normalized two-sheet correspondence at p=2 has trace 2 on 1 and rational normalization 2/2=1 on both toroidal and minimal descriptions. Its unnormalized torsion trace is computed before completion; multiplication by 1/2 is not an integral-unit operation. For κ=x, p=5 and frame change u=2, both weighted descriptions multiply the coordinate by 1/2, retaining the inverse character.
 
-*Needs:* §§1.3, 3.1–3.4, 4.1–4.3, 5.1–5.4, 6.1–6.7 and 7.1–7.4 for coefficient, lattice, boundary and Hecke comparisons; HodgeTateAndCanonicalSubgroups §§4.3 and 5.1 for the canonical quotient and ordinary Igusa torsors on semiabelian/one-motive charts; ShimuraCompactifications §§4.1–4.4 for level maps, correspondences and common refinements, §4.7 for coherent formal functions, §§4.9–4.11 for boundary and completed refinement comparisons, §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for semiabelian charts and proper minimal contractions, and §§8.45–8.50, 8.56–8.57 for integral ordinary charts, level maps, stabilizers and gluing; AutomorphicBundles B3.Hilbert.1–3 for the ramified boundary and algebraic coefficient models; PerfectoidShimuraVarieties §0.general.1, §§1.13–1.14 and 5.4–5.10 for the tower limits and their compatible maps.
+*Needs:* §§1.3, 3.1–3.4, 4.1–4.3, 5.1–5.4, 6.1–6.7 and 7.1–7.4 for coefficient, lattice, boundary and Hecke comparisons; HodgeTateAndCanonicalSubgroups §§4.3 and 5.1 for the canonical quotient and ordinary Igusa torsors on semiabelian/one-motive charts; ShimuraCompactifications §§4.1–4.4 for level maps, correspondences and common refinements, §4.7 for coherent formal functions, §§4.9–4.11 for boundary and completed refinement comparisons, §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for semiabelian charts and proper minimal contractions, and §§8.45–8.50, 8.56–8.57 for integral ordinary charts, level maps, stabilizers and gluing; AutomorphicBundles §§7.3–7.5 for the ramified boundary and algebraic coefficient models; PerfectoidShimuraVarieties §0.general.1, §§1.13–1.14 and 5.4–5.10 for the tower limits and their compatible maps.
 
 ### Examples
 

@@ -145,7 +145,7 @@ affine scheme of the dehomogenisation at Y. Prove EllipticScheme.cover:
 `D₊(Z) ∪ D₊(Y) = E_W`, because a point with `Y = Z = 0` on the cubic has `X³ = 0`, hence `X = 0`,
 which no point of `ℙ²` satisfies. Prove EllipticScheme.zeroSection_mem: under the two-chart comparison, the supplied zero section
 is the closed point in `D₊(Y) − D₊(Z)` with residue field `F`
-(Poonen, *Rational points on varieties*, §5.7.6, display (5.7.29), PDF p. 158). *Needs:* ModularCurves Layer 1A; Mathlib `Proj`,
+(Poonen, *Rational points on varieties*, §5.7.6, display (5.7.29), PDF p. 158). *Needs:* ModularCurves Layer 1.1; Mathlib `Proj`,
 `Proj.awayι`, `WeierstrassCurve.IsElliptic`.
 
 **Checks.**
@@ -170,7 +170,7 @@ For every field `K` and ring map `R → K`, the base-change comparison identifie
 with the projective model of the coefficientwise image of `W` over `K`; that scheme is integral
 by `WeierstrassCurve.isIntegral_projModel`. This is precisely Mathlib's
 `AlgebraicGeometry.GeometricallyIntegral` condition, and does not assert that the total space is
-integral over a nonreduced base. *Needs:* ModularCurves Layer 1A (base-change comparison);
+integral over a nonreduced base. *Needs:* ModularCurves Layer 1.1 (base-change comparison);
 Tau Ceti `WeierstrassCurve.isIntegral_projModel`; Mathlib `AlgebraicGeometry.GeometricallyIntegral`.
 
 For every field `F` and every Weierstrass curve `W` over `F`, including singular ones, prove
@@ -240,7 +240,7 @@ Layer 2A; Stacks, Theorem 53.2.6, tag 0BY1). This is what turns every statement 
 statement about the existing function-field API. W.toAffine.CoordinateRing is a Dedekind domain
 for elliptic `W` by Tau Ceti's `isIntegrallyClosed_coordinateRing` and
 `isDedekindDomain_coordinateRing_of_isIntegrallyClosed`; it is derived, not assumed. *Needs:*
-§§1.1–1.2; ModularCurves Layer 2A; AlgebraicCurves Layers 12A–12C; Tau Ceti
+§§1.1–1.2; ModularCurves Layer 2.1; AlgebraicCurves Layers 12A–12C; Tau Ceti
 pointEquivDegreeOnePlace.
 
 **Checks.**
@@ -265,7 +265,7 @@ and Jacobian coordinate changes (Projective.Point.toAffineAddEquiv,
 `Jacobian.Point.toAffineAddEquiv`). The target adds these diagrams, rather than another
 points equivalence or group law (Weibel, *K-book*, Example I.5.16, pp. 58–59, for the divisor
 interpretation; Tau Ceti's computation rule `val_pointEquivDegreeZeroDivisorClass_some`).
-*Needs:* §§1.1, 1.4; ModularCurves Layers 1B, 1D; Tau Ceti's two point/place/class equivalences.
+*Needs:* §§1.1, 1.4; ModularCurves Layers 1.2, 1.4; Tau Ceti's two point/place/class equivalences.
 
 **Checks.**
 
@@ -298,7 +298,7 @@ The zero morphism, the constant map to O, is a morphism of schemes outside this 
 because it induces no embedding of function fields. Define it separately as zeroHom, and prove
 zeroHom_pullback_lineBundle: it pulls every line bundle back to the trivial one; divisor pullback
 along it is defined only for divisors whose support avoids O, where it is zero. *Needs:* §1.4;
-AlgebraicCurves Layer 12C; ModularCurves Layers 2B–2C; Tau Ceti `TauCeti.Isogeny`,
+AlgebraicCurves Layer 12C; ModularCurves Layers 2.2–2.3; Tau Ceti `TauCeti.Isogeny`,
 TauCeti.Divisor.conorm.
 
 **Checks.**
@@ -457,7 +457,7 @@ closure: over an imperfect field `Pic⁰(E_{F̄})^{Aut(F̄/F)}` can contain clas
 `E(F^{perf}) ⊋ E(F)`. The general relative statement belongs to ModularCurves Layer 2D; this target is
 its pointed field-valued specialisation, the case `T = Spec F` of JacobianChallenge Layer D's
 obstruction sequence written with Galois invariants. *Needs:* §2.4; EllipticCurves Layer 0.5;
-ModularCurves Layer 2D; JacobianChallenge Layer D.
+ModularCurves Layer 2.4; JacobianChallenge Layer D.
 
 **Checks.**
 
@@ -1021,7 +1021,7 @@ prove three cases.
   `f_*f^*(1) ≠ 2 · 1`.
 
 (Weibel, *K-book*, V.3.12, p. 395, with `x = 1`.) *Needs:* §§1.6, 2.4–2.7, 5.1–5.2; ModularCurves
-Layer 2D; EllipticCurves Layer 1; Tau Ceti TauCeti.Isogeny.degree.
+Layer 2.4; EllipticCurves Layer 1; Tau Ceti TauCeti.Isogeny.degree.
 
 **Checks.**
 
@@ -1503,7 +1503,7 @@ weierstrassModel_regular_iff: the projective Weierstrass model of an equation mi
 over `v` if and only if the minimal regular model has irreducible fibre at `v` (Conrad, Corollary 4.7 and
 proof, p. 12; this covers Kodaira types I_0, I_1, II). The comparison Checks below use the
 Néron-model supplier contract: smoothness alone does not give a regular proper model.
-*Needs:* §1.2; ArithmeticKTheory §1.1; StableReduction Layer 5; ModularCurves Layer 1A over O;
+*Needs:* §1.2; ArithmeticKTheory §1.1; StableReduction Layer 5; ModularCurves Layer 1.1 over O;
 NeronModelsAndSemistableAbelianVarieties §§1.8, 2.7, 6.5.
 
 **Checks.**
@@ -1550,7 +1550,7 @@ dominates `Spec O`. Preservation of the regular locus follows by taking normaliz
 normalized blow-ups supported at singular points in the proof of Stacks, Theorem 54.14.5,
 tag 0BGP. Compare X with any supplied marked regular model by the common resolution of §6.4,
 without asserting a canonical choice of resolution. Lemma 55.8.3, tag 0C2U, supplies local existence. A normal surface can still have singular points that must be resolved. Over each localisation `O_(v)` a minimal regular model exists and is unique in genus one
-(StableReduction Layer 5; Stacks, Lemma 55.10.1, tag 0C6B; Conrad, Theorem 3.10, p. 8). *Needs:* §6.1; excellentSurfaceResolution in this section; StableReduction Layer 5 for the local minimal model; ModularCurves Layer 1A;
+(StableReduction Layer 5; Stacks, Lemma 55.10.1, tag 0C6B; Conrad, Theorem 3.10, p. 8). *Needs:* §6.1; excellentSurfaceResolution in this section; StableReduction Layer 5 for the local minimal model; ModularCurves Layer 1.1;
 RelativeJacobiansAndIntegralCurveModels §5.1. *Needs for the comparison:* §6.4; it is not an input to resolution.
 
 **Checks.**

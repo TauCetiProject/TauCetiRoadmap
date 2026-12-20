@@ -6,7 +6,7 @@ import TauCeti.AlgebraicTopology.Singular.Torus.ZLattice
 import TauCeti.Algebra.Module.ZLattice.Family.Basic
 import TauCeti.Algebra.Module.ZLattice.Family.Manifold
 import TauCeti.Algebra.Module.ZLattice.Family.DiffeomorphProd
-import TauCeti.AlgebraicTopology.Singular.Torus.Family
+import TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic
 import TauCeti.Algebra.Module.ZLattice.Family.RotatedDisc
 import TauCeti.RepresentationTheory.Cyclic.Affine
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.CyclicAutomorphism

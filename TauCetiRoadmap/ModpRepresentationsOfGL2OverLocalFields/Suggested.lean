@@ -236,7 +236,7 @@ theorem exists_coind_approximation_of_lattice {F L : Type u}
         (∀ b : B, ((b : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 0 = 1 →
           ((b : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 1 = 1 → σ b = 1) ∧
         ∃ f : ContIntertwiningMap
-            (σ.coind (⟨B.subtype, continuous_subtype_val⟩ : B →ₜ* GL (Fin 2) F)) ρ,
+            (σ.coind (⟨B.subtype, continuous_subtypeVal⟩ : B →ₜ* GL (Fin 2) F)) ρ,
           Module.Finite 𝒪[L] (LinearMap.ker f.toContinuousLinearMap.toLinearMap) ∧
           Module.Finite 𝒪[L] (Θ ⧸ LinearMap.range f.toContinuousLinearMap.toLinearMap) := by
   sorry

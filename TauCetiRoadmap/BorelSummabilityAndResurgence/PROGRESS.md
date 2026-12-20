@@ -1,0 +1,12 @@
+# Progress log: BorelSummabilityAndResurgence
+
+An append-only record of what landed on the BorelSummabilityAndResurgence roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"b09cb2db665f88bc267222e76b6d73e7e428d6d4","prs":[56052],"roadmap":"BorelSummabilityAndResurgence","to_sha":"51781f97055ac92adb859626970950eefba37125"}-->
+## BorelSummabilityAndResurgence: 2026-12-12 to 2026-12-13 (`b09cb2d` to `51781f9`)
+
+The roadmap's first contribution lays almost all of Layer 1 in one piece of work (TauCeti#56052). It defines [Gevrey series](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Gevrey/Basic.html#TauCeti.IsGevrey) of real order `s`, with coefficients bounded by `C Aⁿ (n!)^s`, and the [formal Borel transform of level `k`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Gevrey/BorelTransform.html#TauCeti.borelTransform), which sends `xⁿ` to `ξⁿ / Γ(1 + n/k)`. It then proves the layer's headline, [Gevrey order and Borel radius](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Gevrey/BorelTransform.html#TauCeti.isGevrey_iff_radius_borelTransform_pos): a series is Gevrey of order `1/k` exactly when its level-`k` Borel transform has a positive radius of convergence. The statement holds over any nontrivially normed field that is a real normed space, and the Gevrey-order-zero case is the familiar "geometric bound iff positive radius". A sharper statement sits behind it: the Borel transform of level `k` [lowers the Gevrey order by exactly `1/k`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Gevrey/BorelTransform.html#TauCeti.isGevrey_borelTransform_iff).
+
+The algebra of Gevrey series also landed. The [products-and-derivatives theorem](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Gevrey/Basic.html#TauCeti.isGevrey_mul_deriv) shows that Cauchy products and formal derivatives keep the order, for every real `s` with no sign condition. Termwise products of Gevrey series of orders `s` and `t` are Gevrey of order `s + t`. The supporting analysis is a set of Stirling-type two-sided bounds on `Γ(x + 1)`, and from them a comparison of `Γ(1 + n/k)` with `(n!)^(1/k)` up to geometric factors, together with factorial-power estimates. Composition of Gevrey series (via Faà di Bruno) is the one Layer 1 target not yet proved. Nothing from the sectorial theory of Layer 2 onward exists yet.

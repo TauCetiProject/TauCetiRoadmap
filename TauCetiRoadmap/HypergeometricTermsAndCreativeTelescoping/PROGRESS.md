@@ -1,0 +1,12 @@
+# Progress log: HypergeometricTermsAndCreativeTelescoping
+
+An append-only record of what landed on the HypergeometricTermsAndCreativeTelescoping roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"e59173885fc7dc18d6ace6d2c0bffc243c7d019b","prs":[57633],"roadmap":"HypergeometricTermsAndCreativeTelescoping","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+## HypergeometricTermsAndCreativeTelescoping: 2026-12-12 to 2026-12-13 (`e591738` to `5979d7e`)
+
+The roadmap's first work completes its last layer: the Wilf–Zeilberger certification theorem landed in all three forms the README asks for (TauCeti#57633). A [Wilf–Zeilberger pair](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/WilfZeilberger.html#TauCeti.IsWZPair) is a pair `F, G : ℕ → ℤ → E` with `F(n + 1, k) − F(n, k) = G(n, k + 1) − G(n, k)`, and such pairs form an additive group under pointwise operations. If `G(n, k) → 0` as `k → ±∞`, the [symmetric form](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/WilfZeilberger.html#TauCeti.IsWZPair.hasSum_symmetricIcc_eq) shows that the limit of the symmetric partial sums of `F(n, ·)` does not depend on `n`. The [unconditional form](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/WilfZeilberger.html#TauCeti.IsWZPair.tsum_eq) does the same for summable `F(n, ·)`. A [one-sided form](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/WilfZeilberger.html#TauCeti.tendsto_sum_range_sub_of_wz) handles sums over `k ≥ 0` and keeps track of the boundary term `−G(n, 0)`. Wilf and Zeilberger's [companion identity](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/WilfZeilberger.html#TauCeti.IsWZPair.tendsto_sum_Ico_companion) for `∑ₙ G(n, k)` landed too, with the convergence of that sum stated as an explicit hypothesis. All of these hold in any Hausdorff additive group with continuous subtraction. Two supporting lemmas, telescoping sums and products over integer intervals, were added alongside them.
+
+Nothing has landed yet for the first five layers: hypergeometric terms, Gosper forms, Gosper's algorithm, bivariate and proper terms, and Sister Celine's and Zeilberger's theorems. The README makes Layer 6 independent of these layers, so this result does not depend on them. The bridge from Zeilberger telescopers to WZ pairs is only a remark in the README and is still to come.

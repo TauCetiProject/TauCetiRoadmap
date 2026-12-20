@@ -59,19 +59,22 @@ error. Layers 6 and 7 treat automorphic functions and Eisenstein series.
 
 Layer 0 fixes the setting and conventions and transports F. K. Schmidt's theorem to divisors.
 Layers 1–3 are independent of each other: Layer 1 is the polynomial-lattice description of
-`L(D)`, Layer 2 the volumes and Fourier transforms of divisor lattices, Layer 3
-Artin–Schreier–Witt theory. Layer 4 needs Layer 3 for the Schmid–Witt symbol and Layer 0 for
-the valuation degree and the degree-one divisors used in §4.5; its local-coordinate comparison
+`L(D)`, with CM types relative to the place at infinity of `k(x)` in §1.3, Layer 2 the volumes
+and Fourier transforms of divisor lattices, Layer 3 Artin–Schreier–Witt theory. Layer 4 needs
+Layer 3 for the Schmid–Witt symbol and Layer 0 for the valuation degree and the degree-one
+divisors used in §4.5; its local-coordinate comparison
 uses the residue conductor and the local self-dual volume of AutomorphicLFunctionsAndLocalFactors
 §§AL.0.3.1 and AL.0.6.1.
 Its geometric branch (§§4.6–4.10) uses the supplied rigidified Picard spaces and
 finite-field Lang covers, curve Riemann–Roch and compatible finite Artin reciprocity. It does not
-depend on Layer 5's Chebotarev estimate or on the higher-rank automorphic results.
-Layer 5 needs Layer 0 and AlgebraicCurves Layers 3–5. Layer 6
+depend on Layer 5's Chebotarev estimate or on the higher-rank automorphic results. Section 4.11,
+Hecke characters, uses ArithmeticGaloisDuality §R02.3.2, the ray quotients of §4.5 and the local
+norm characters of ClassFieldTheory §7.2.
+Layer 5 needs Layer 0 and AlgebraicCurves Layers 3–5; §5.7a also needs §4.11. Layer 6
 needs Layer 2 (divisor-lattice volumes, for the integrality of unipotent volumes) and Layer 0.
-Layer 7 needs Layers 0, 5 and 6; it uses Layer 5 only through §§5.1–5.5, to continue the good
-Euler product of §7.6, and takes its additive measures from §§AL.0.3.1 and AL.0.6.1. The worked
-examples after Layer 7 use Layers 0, 1, 2, 3 and 5.
+Layer 7 needs Layers 0, 5 and 6, and §4.11 for the quadratic character; it uses Layer 5 only
+through §§5.1–5.5, to continue the good Euler product of §7.6, and takes its additive measures
+from §§AL.0.3.1 and AL.0.6.1. The worked examples after Layer 7 use Layers 0, 1, 2, 3 and 5.
 
 ## Conventions
 
@@ -214,6 +217,52 @@ Tau Ceti `Divisor.degreeClass`, `Divisor.finite_ker_degreeClass`, `Divisor.class
 - Over `ℝ` the same comparison has nonzero cokernel `Br(ℝ) = ℤ/2` (the pointless conic), so
   `Br(k) = 0` is a genuine hypothesis.
 
+### 0.4 Rational theta characteristics
+
+Prove exists_thetaCharacteristic: let `F = k(X)` with finite exact constants `k`, and
+`K` the divisor of a nonzero Weil differential of `F`, so that `deg K = 2g − 2`
+(`TauCeti.degree_weilDifferentialDivisor`) and the class of `K` is the canonical class of
+AlgebraicCurves §4.3. Then there is `D : TauCeti.Divisor k F` with `2D − K` principal; necessarily
+`deg D = g − 1`. Equivalently, the invertible sheaf `L = 𝒪_X(D)` on `X` admits an isomorphism
+`L ⊗ L ≅ Ω_{X/k}`, so `X` has a theta characteristic defined over `k`. The classes of all such `D`
+form one coset of the `2`-torsion subgroup `Cl(F)[2]`, which equals `Cl⁰(F)[2] ≅ J(k)[2]` (§0.3).
+No rational point of `X` is assumed, and `D` need not be effective.
+
+*Source and proof sketch.* For odd `p` the existence of `D` is taken from Arm67, pp. 238–246, as
+cited by Dor23, Remark A.2, p. 50, for a rational theta characteristic on a curve over a finite
+field of odd characteristic; it is not derived in this section. For `p = 2` it is derived here. As
+`k` is perfect, `F` has a separating element `f`, and at a place `P` every uniformizer `t` is
+separating with `dt` of order zero at `P`; so the order of `df` at `P` is that of `df/dt`, whose
+expansion in `κ(P)((t))` is the formal derivative of that of `f` and, in characteristic `2`, has
+only even powers of `t`. Hence `(df) = 2D` for a divisor `D`, and `2D − K = (df) − K` is principal
+(AlgebraicCurves §4.3). The other assertions follow from the cited sections. Principal divisors
+have degree zero (`TauCeti.Divisor.degree_principal`), so
+`2 deg D = 2g − 2`. Through §0.3, JacobianChallenge §A.2 identifies divisor classes with
+isomorphism classes of invertible sheaves, sums with tensor products, so
+`𝒪_X(D) ⊗ 𝒪_X(D) ≅ 𝒪_X(2D) ≅ 𝒪_X(K)`; JacobianChallenge §B.2 reads `Ω_{X/k}` as `𝒪_X(K′)` for
+the divisor `K′` of a nonzero Weil differential, and `K′ − K` is principal (AlgebraicCurves §4.3).
+If `2D − K` and `2D′ − K` are both principal, the class of `D − D′` is killed by `2` and so has
+degree zero; conversely, adding such a class to `D` preserves the condition.
+
+*Needs:* Layer 0.3; AlgebraicCurves §4.3; JacobianChallenge §§A.2 and B.2; Tau Ceti
+`degree_weilDifferentialDivisor` and `Divisor.degree_principal`; for `p = 2`, Tau Ceti
+`IsFunctionField.exists_transcendental_and_isSeparable_adjoin_of_perfectField`,
+`Place.transcendental_and_isSeparable_adjoin_of_ord_eq_one`,
+`weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero`,
+`Place.ord_derivativeOfSeparating_eq_sub` and
+`Place.laurentSeriesExpansionResidueField_derivativeOfSeparating`.
+
+**Checks.**
+
+- For `F = 𝔽_q(t)`, `K = (dt) = −2∞` (worked example 1) and `D = −∞` works: `L = 𝒪(−1)` and
+  `L ⊗ L = 𝒪(−2) ≅ Ω_{ℙ¹}`, with `deg D = −1 = g − 1`. Since `Cl⁰(F) = 0` this is the only class,
+  and it contains no effective divisor.
+- For `y² = x³ + x + 1` over `𝔽_5` (worked example 2), `g = 1`, so `K` has degree `0` and
+  `ℓ(K) = g = 1`; hence `K` is principal and `D = 0` works. As `h = 9` is odd, `Cl⁰(F)[2] = 0`
+  and this class is the only one.
+- Over `ℝ` the pointless conic (§0.2, Checks) has `deg K = −2`, but every divisor has even degree,
+  so no `D` of degree `−1` exists: the finiteness of `k` is used.
+
 ### Examples
 
 For `F = 𝔽_q(t)`: `k̃ = 𝔽_q`, `g = 0`, `h = 1`, the place `∞` has degree one, and the idele with
@@ -225,7 +274,8 @@ AlgebraicCurves Layers 0, 3, 5, 8 and 12; ArithmeticGaloisDuality §R02.3.2;
 AutomorphicLFunctionsAndLocalFactors §AL.0.6.1 *Curve additive analysis*; SchemeAndStackFoundations
 §3.6 and §5.11; DeligneWeightsAndPurity §1.9; ClassFieldTheory Layer 5; Tau Ceti
 `Divisor.degree`, `Divisor.degree_principal`, `Place.ordAddMonoidHom`, `Divisor.degreeClass`,
-`Divisor.finite_ker_degreeClass` and `Divisor.classNumber`.
+`Divisor.finite_ker_degreeClass` and `Divisor.classNumber`. Section 0.4 also uses AlgebraicCurves
+§4.3 and JacobianChallenge §§A.2 and B.2.
 
 ## Layer 1: Riemann–Roch spaces over a polynomial subring
 
@@ -337,6 +387,84 @@ exact constants); Mathlib matrices over `Polynomial k` and `RatFunc k`.
   Here the native supremum over `k` is `TauCeti.genus k F = 3`; using it in Hess's formula
   would incorrectly give `deg_k D − 4 − n`.
 
+### 1.3 CM fields and CM types relative to the place at infinity
+
+Keep `x ∈ F` transcendental over `k`, and assume `F/k(x)` separable. Let `∞` be the place of
+`k(x)` at which `1/x` is a uniformizer, `k(x)_∞ = k((1/x))` its completion (AlgebraicCurves §5.7)
+and `Ω` a fixed algebraic closure of `k(x)_∞`. For a finite separable extension `L/k(x)` put
+`J_L := Hom_{k(x)}(L, Ω)`, on which `Aut(Ω/k(x)_∞)` acts by composition on the target,
+`σ ↦ τ ∘ σ`. Call `L` **totally real** when every element of `J_L` takes its values in `k(x)_∞`.
+Call `F` a **CM field** (relative to `x`)
+when, `F⁺` being its largest totally real subfield, every place of `F⁺` above `∞` has exactly one
+place of `F` above it; equivalently, for every `ν ∈ J_{F⁺}` the elements of `J_F` restricting to
+`ν` form one orbit. For a CM field `F` and an integer `d ≥ 1`, a **generalized CM type of weight
+`d`** is a function `Φ : J_F → ℤ_{≥0}` with
+
+```text
+Σ_{σ ∈ J_F, σ|_{F⁺} = ν} Φ(σ) = d      for every ν ∈ J_{F⁺},
+```
+
+and a **CM type** is a generalized CM type of weight one: the choice of one `σ ∈ J_F` above each
+`ν ∈ J_{F⁺}`. (Brownawell–Chang–Papanikolas–Wei, §3.1, Definition 3.1.1 and Remark 3.1.2 (1),
+pp. 18–19, over `𝔽_q(t)`, and §3.3, Definition 3.3.2, p. 21, for geometric CM fields over
+`𝔽_q(t)`, those with constant field `𝔽_q` (the general case is their Appendix A, Definition A.2.1,
+pp. 55–56), with `J_F` read as the embeddings into `ℂ_∞` sending `t` to `θ`; their Remark 3.1.2 (1)
+also counts every totally real field as a CM field.) Prove cmType_basic: `J_L` has `[L : k(x)]`
+elements and its orbits are the places of
+`L` above `∞` (for `L = F`, the places of the infinite chart `O_∞` of §1.1), the orbit of a place
+`w` having `e_w f_w` elements; `L` is totally real exactly when `∞` splits completely in `L`; the
+compositum of two totally real subfields of `F` is totally real, so `F⁺` exists; every totally real
+`F` is a CM field with `F⁺ = F`; the sum of types of weights `d` and `d′` is a type of weight
+`d + d′`; and the types of each weight carry two actions, additive in `Φ` and commuting with each
+other, `(τΦ)^ρ = τ(Φ^ρ)`:
+
+- `Aut(Ω/k(x))` acts on the left through the target, `(τΦ)(σ) = Φ(τ⁻¹ ∘ σ)`, since `τ` carries the
+  elements of `J_F` restricting to `ν ∈ J_{F⁺}` onto those restricting to `τ ∘ ν`;
+- `Aut(F/k(x))` acts on the right through the source, `(Φ^ρ)(σ) = Φ(σ ∘ ρ⁻¹)`, so that
+  `(Φ^ρ)^{ρ′} = Φ^{ρρ′}`, since `ρ(F⁺)` is totally real of the degree of `F⁺`, hence equal to `F⁺`,
+  and `σ ↦ σ ∘ ρ` carries the elements of `J_F` restricting to `ν` onto those restricting to
+  `ν ∘ ρ|_{F⁺}`.
+
+The orbits in the definition of a CM field and in cmType_basic are those of the subgroup
+`Aut(Ω/k(x)_∞)` acting through the target.
+
+These are the function-field counterparts of the number-field notions of ShimuraVarieties §5.1
+(CM types of CM algebras, with their reflex data), ComplexMultiplicationAndExplicitReciprocity §1.2
+(types lifted from a CM subfield) and PELModuli §M0.25 (generalized CM types `Σ r_τ τ` of a CM
+number field). Here `Ω` replaces `ℂ`, the place `∞` replaces the archimedean places, and `[F : F⁺]`
+need not be two. Under this comparison the action through the target is that of `Aut(ℂ)` on types
+in ShimuraVarieties §5.1, through which the reflex field is read there (`τ` fixes `E*` exactly when
+`τΦ = Φ`), and the action through the source is composition of embeddings with automorphisms of the
+field, through which primitivity is read there, as a right stabiliser in a Galois closure. For
+`k = 𝔽_q` and `x = θ`, the embeddings of `L` into the field `ℂ_∞` of
+DrinfeldModulesAndTModulesPartII §0.0 are the elements of `J_L`, through the algebraic closure of
+`k(θ)_∞` inside `ℂ_∞`, and `ρ ∈ Aut(L/k(θ))` acts on them by `σ ↦ σ ∘ ρ`.
+
+*Needs:* Layer 1.1; AlgebraicCurves §§5.7, 6.1 and 6.3 (completions, the places of an extension
+above a place and the identity `Σ_w e_w f_w = [L : k(x)]`); Mathlib `AlgebraicClosure`,
+`LaurentSeries`, `spectralNorm` and `spectralNorm_unique_field_norm_ext` (the unique extension of
+the absolute value of `k(x)_∞` to `Ω`, through which an element of `J_L` determines a place of `L`
+above `∞`).
+
+**Checks.**
+
+- `k = 𝔽_q` with `q ≥ 3` and `F = k(x)(y)`, `y^(q−1) = x`: `x` has order `−1` at `∞`, so `∞` is
+  totally ramified in `F` and in every intermediate field `k(x)(y^((q−1)/m))`, `m ∣ q − 1`, `m > 1`.
+  Hence `F⁺ = k(x)`, `F` is a CM field with `[F : F⁺] = q − 1`, `J_F = {y ↦ ζ y₀ : ζ ∈ μ_{q−1}}`
+  for a root `y₀ ∈ Ω`, the CM types are the `q − 1` singletons, and there are `q(q − 1)/2` types of
+  weight two; for `q = 3` they are `(2, 0)`, `(1, 1)` and `(0, 2)`.
+- `q` odd and `F = k(x)(y)`, `y² = 1 + 1/x`: `1 + 1/x ≡ 1` modulo `1/x` is a square in
+  `k((1/x))`, so `∞` splits, `F` is totally real and `F⁺ = F`. The unique CM type takes the value
+  `1` on both elements of `J_F`; choosing one of two "conjugate" embeddings, as for a number field,
+  fails the fibre condition.
+- For `F = k(x)`, `J_F` is the inclusion and the unique type of weight `d` takes the value `d`.
+- The two actions differ. `k = 𝔽_q` with `q ≡ 2 mod 3` and `F = k(x)(y) = k(y)`, `y³ = x`: `∞` is
+  totally ramified and `[F : k(x)] = 3` is prime, so `F⁺ = k(x)` and `F` is a CM field whose CM
+  types are the three singletons of `J_F = {y ↦ ζ^i y₀ : i = 0, 1, 2}`, for a root `y₀ ∈ Ω` and a
+  primitive cube root of unity `ζ ∈ Ω`. `Aut(Ω/k(x))` permutes them transitively, while
+  `Aut(F/k(x))` is trivial, since `y` is the only cube root of `x` in `k(y)` (`3 ∤ q − 1`, so
+  `ζ ∉ k`). In the first Check both actions induce the same permutations of `J_F`, by `μ_{q−1}`.
+
 ### Examples
 
 On `𝔽_5(x, y)` with `y² = x³ + x + 1`, `L(2·O) = span(1, x)` and `L(3·O) = span(1, x, y)`,
@@ -345,7 +473,9 @@ where `O` is the place at infinity, `(x)_∞ = 2·O`; the invariants of `D = 0` 
 ### Dependencies
 
 AlgebraicCurves Layers 2, 3 and 4; Tau Ceti `riemannRochSpace`, `genus`; Mathlib matrices over
-`Polynomial k` and `RatFunc k`.
+`Polynomial k` and `RatFunc k`. Section 1.3 also uses AlgebraicCurves §§5.7, 6.1 and 6.3 and
+Mathlib `AlgebraicClosure`, `LaurentSeries`, `spectralNorm` and
+`spectralNorm_unique_field_norm_ext`.
 
 ## Layer 2: divisor lattices and self-dual volumes in the completed adeles
 
@@ -414,7 +544,7 @@ For a nonzero rational differential `ω` with local conductor exponents `n_v = o
 `Σ_v n_v d_v = 2g − 2` by `TauCeti.degree_weilDifferentialDivisor`), let `μ_{ω,v}` be the Haar
 measure on `K_v` that is self-dual for the pairing `(a, b) ↦ ψ_{ω,v}(ab)` (AutomorphicLFunctionsAndLocalFactors
 §AL.0.3.1, with conductor `ν = n_v` by §AL.0.6.1), and `μ_ω` their restricted product on `𝔸_K`
-(AdelicAlgebraicGroups Layer AA.0), the self-dual measure of §AL.0.6.1. The local volume
+(AdelicAlgebraicGroups Layer 0), the self-dual measure of §AL.0.6.1. The local volume
 `μ_{ω,v}(O_v) = q_v^(−n_v/2)`, the annihilator `π_v^(−n_v) O_v` of `O_v`, the behaviour under
 `ω ↦ fω`, the comparison with the measure `μ_int` giving every `O_v` volume one and the quotient
 volume `μ_ω(𝔸_K/K) = 1` are those supplier statements. Prove selfDual_global_volumes: for every
@@ -434,7 +564,7 @@ p. 10, the volume formulas before (9) and formula (10); see the remark on source
 below.)
 
 *Needs:* Layer 2.1; AutomorphicLFunctionsAndLocalFactors §§AL.0.3.1 and AL.0.6.1;
-AdelicAlgebraicGroups Layer AA.0; Tau Ceti `degree_weilDifferentialDivisor`.
+AdelicAlgebraicGroups Layer 0; Tau Ceti `degree_weilDifferentialDivisor`.
 
 **Checks.**
 
@@ -507,7 +637,7 @@ On `𝔽_q(t)`, `ω = dt`: `μ_ω(A(m∞)) = q^(m+1)`, which for `m ≥ 0` is `q
 ### Dependencies
 
 AutomorphicLFunctionsAndLocalFactors §§AL.0.1.7–AL.0.1.8, §AL.0.3.1 and §AL.0.6.1 *Curve additive
-analysis*; AdelicAlgebraicGroups Layer AA.0; AlgebraicCurves Layers 4 and 5; Tau Ceti
+analysis*; AdelicAlgebraicGroups Layer 0; AlgebraicCurves Layers 4 and 5; Tau Ceti
 `degree_weilDifferentialDivisor`, `riemannRochSpace`, `repartitionSpace`, `adeleFiltration`,
 `diagonalRepartitions`, `finrank_quotient_repartitionSpace`, `Divisor.indexOfSpecialty`,
 `repartitionToFiniteAdeles`, `denseRange_repartitionToFiniteAdeles`,
@@ -1325,7 +1455,7 @@ Conversely, the rigidified bundle associated to `div f` with `f ≡ 1 mod m` is 
 so any such factorization kills that divisor. This proof uses no fundamental-group
 invariance for affine bundles.
 
-*Needs:* §4.6; §AL.3.10.4, *Ramified rank-one curve reciprocity* (the finite-field Abel map);
+*Needs:* §4.6; AutomorphicLFunctionsAndLocalFactors §AL.3.10.4, *Ramified rank-one curve reciprocity* (the finite-field Abel map);
 JacobianChallenge Layers A–C (coherent cohomology and base change);
 SchemeAndStackFoundations §§1.1 and 3.7 (descent and ordinary Abel maps); Tau Ceti
 `TauCeti.homDescentEquiv` (descent of morphisms along the Abel map and to `k`).
@@ -1371,7 +1501,7 @@ ray-class isomorphism. The inverse direction for the rigidification must not be 
 without also inverting its section. (Conrad, §2 and Theorem 3.2, pp. 1–4; Guignard,
 §4.7, pp. 1317–1318.)
 
-*Needs:* §AL.3.10.4, *Ramified rank-one curve reciprocity*; §4.6; AlgebraicCurves Layers 3–5
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.10.4, *Ramified rank-one curve reciprocity*; §4.6; AlgebraicCurves Layers 3–5
 (divisors and approximation).
 
 **Checks.**
@@ -1405,7 +1535,7 @@ character. Geometric Frobenius has the opposite translation. The rank-one local-
 convention in §AL.3.10.4 evaluates a character on inverse arithmetic Artin, so it inverts
 these deck eigenvalues. (Conrad, Theorem 3.2, p. 4.)
 
-*Needs:* §AL.3.10.4, *Ramified rank-one curve reciprocity*; ArithmeticGaloisDuality §R02.3.2;
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.10.4, *Ramified rank-one curve reciprocity*; ArithmeticGaloisDuality §R02.3.2;
 §§4.6–4.8; ReductiveGroupsPartII RG2.3.7 for the supplied Lang isogeny.
 
 **Checks.**
@@ -1519,6 +1649,95 @@ pp. 22–23, with the correction of §4.4, for the local wild filtration.)
   constant term by `+d·θ(b)`. Their sum is still `θ([v])`, so the complete torsor and
   its least conductor do not depend on this auxiliary choice.
 
+### 4.11 Hecke characters of a function field
+
+Let `F` be as in the Conventions (written `K` in §§4.5–4.10), with the idele group `J_F`, the idele
+class group `C_F = J_F/Fˣ`, the degree, the idele-class norms and the reciprocity maps of
+ArithmeticGaloisDuality §R02.3.2. Let `R` be `ℂ`, a field with the discrete topology, or a finite
+extension of `ℚ_ℓ` with `ℓ ≠ p`. A **Hecke character** of `F` with values in `R` is a continuous
+homomorphism `χ : C_F → Rˣ` (Mathlib's `ContinuousMonoidHom`), that is, a continuous character of
+`J_F` trivial on `Fˣ`. Its local component `χ_v : F_vˣ → Rˣ` is its restriction to the ideles equal
+to `1` away from `v`. It is **unramified at `v`** when `χ_v` is trivial on `O_vˣ`, and then
+`χ(ϖ_v) := χ_v(π_v)` does not depend on the uniformizer `π_v`. Its local conductor exponent
+`c_v(χ)` is the least `j ≥ 0` with `χ_v` trivial on `U_v^j` (`U_v^0 = O_vˣ`, `U_v^j = 1 + 𝔭_v^j`);
+for `R = ℂ` it is Tau Ceti's `TauCeti.ClassFieldTheory.characterConductorExp` applied to `χ_v`. Its
+conductor is the effective divisor `𝔣(χ) = Σ_v c_v(χ)[v]`. A complex Hecke character is
+**unitary** when `|χ| = 1`. For a finite étale `F`-algebra `F′ = ∏_i F_i`, the `F_i` finite
+separable extension fields of `F`, put `C_{F′} := ∏_i C_{F_i}`: a Hecke character of `F′` is a
+family of Hecke characters of the `F_i`, and its restriction to `C_F` is its composite with the
+product of the idele-class maps `C_F → C_{F_i}` of the class formation of ArithmeticGaloisDuality
+§R02.3.2. (Feng–Yun–Zhang, §2.1, p. 8, use complex Hecke characters of a quadratic étale `F′`
+over odd `q`, and their restriction to `C_F`, in this form.) Prove heckeCharacter_structure:
+
+- every Hecke character is unramified at all but finitely many places, each `c_v(χ)` exists, and
+  `χ` factors through the ray quotient `C_m` of §4.5 exactly when `𝔣(χ) ≤ m`; in particular it is
+  unramified everywhere exactly when it factors through `C_0 ≅ Pic(X)`;
+- for `z ∈ Rˣ`, `x ↦ z^(deg x)` is an everywhere unramified Hecke character, and every Hecke
+  character is `χ₀ · z^(deg)` with `χ₀` of finite order and `z ∈ Rˣ` (the degree-zero idele classes
+  are compact and `C_F ≅ ker(deg) × ℤ`); a complex `χ` is unitary exactly when `|z| = 1`;
+- `χ` has finite order exactly when it factors through a finite quotient of `C_F`. Then it factors
+  through `C_{𝔣(χ)}/⟨a^r⟩` for a class `a ∈ C_{𝔣(χ)}` of degree one and `r` the order of `χ(a)`,
+  so it is the selected global character of RayCharacterData (§4.5) at the modulus `𝔣(χ)`,
+  whose selected-character conductor is `𝔣(χ)`, and the Artin character of a finite abelian ray
+  cover of §4.10;
+- for a finite separable extension `F′/F` of function fields, `χ ∘ N_{F′/F}`, with
+  `N_{F′/F} : C_{F′} → C_F` the idele-class norm, is a Hecke character of `F′`, unramified above
+  every place where `χ` is unramified.
+
+**The quadratic character.** Let `E` be a quadratic étale `F`-algebra: a separable quadratic
+extension field of `F`, or `F × F`; for instance the function algebra `F′` of a finite étale double
+cover `X′ → X` (§7.1). For each place `v`, let `η_v = η_{E_v/F_v}` be the norm character
+(ClassFieldTheory §7.2) of the quadratic étale `F_v`-algebra `E_v = E ⊗_F F_v`, and put
+`η_{E/F}(x) = ∏_v η_v(x_v)` for `x ∈ J_F`, a finite product because `E/F` is unramified at all but
+finitely many places and `η_v` is trivial on `O_vˣ` at those. Prove quadraticCharacter_reciprocity:
+for a field `E` and every place `v`, `E ⊗_F F_v ≅ ∏_{w ∣ v} E_w` as `F_v`-algebras, `E_w` the
+completions of `E` at the places above `v` (at the places of an affine model, Tau Ceti's
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`), so `E_v` is a field exactly
+when one place `w` lies above `v`, and `N(E_vˣ)` is then the norm group of `E_w/F_v`.
+`η_{E/F}` is continuous and trivial on `Fˣ`, a character `C_F → {±1}`, so through `{±1} ⊆ Rˣ` a
+Hecke character for every `R` above of characteristic different from two. For a field `E` it is
+the reciprocity map `C_F → Gal(E/F)` of ArithmeticGaloisDuality §R02.3.2 followed by
+`Gal(E/F) ≅ {±1}`, so it corresponds under reciprocity to the Galois character
+`G_F → Gal(E/F) ≅ {±1}`, and its kernel is
+`N_{E/F}(C_E)`, of index two; for `E = F × F` it is trivial. It is unramified exactly at the places
+unramified in `E`, with `η_{E/F}(ϖ_v) = 1` at a split and `−1` at an inert place; for `E = F′` from
+an étale double cover it is unramified everywhere, a character of `Pic(X)`. It is the character `η`
+of §7.1. *Route:* the reciprocity map is continuous, its kernel `N_{E/F}(C_E)` being open, and is
+compatible with local reciprocity. An idele is the product of finitely many ideles concentrated at
+single places and of an idele that is `1` at the places ramified in `E` and a unit elsewhere, which
+is a norm and has trivial symbol. Read in `{±1}`, the local Artin symbol at `v` is `η_v`, by the
+decomposition of `E_v` and ClassFieldTheory §7.2 for `E_w/F_v`; at a split place the
+decomposition group and `η_v` are trivial. Triviality on `Fˣ` follows.
+
+The number-field quadratic character is ClassFieldTheory §11.3, and number-field Hecke characters,
+with the idelic character attached to a Dirichlet character over `ℚ`, are GlobalNumberFields
+Layer 9; this section is their function-field counterpart. FunctionFieldArithmeticPartII §10.14
+defines `η` for a finite flat double cover with reduced branch divisor, through the finite Artin
+norm quotient: the case of this section where `E` is the function field of the cover.
+
+*Needs:* §§0.1, 4.5 and 4.10; ArithmeticGaloisDuality §R02.3.2 (idele classes, degree, compactness
+of the degree-zero classes, idele-class norms and the reciprocity maps compatible with local
+reciprocity); ClassFieldTheory §7.2 (local norm characters); AlgebraicCurves §§5.7, 6.1 and 7.1–7.2
+(completions, the places of `E` above a place, and the finiteness of the places ramified in a
+finite separable extension); Tau Ceti
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` and
+`TauCeti.ClassFieldTheory.characterConductorExp`.
+
+**Checks.**
+
+- For `z ∈ ℂˣ` not a root of unity, `z^(deg)` has the open kernel `ker(deg)` but infinite order:
+  for a function field an open kernel does not give finite order, unlike the number-field
+  equivalence of GlobalNumberFields Layer 9. It is unitary exactly when `|z| = 1`.
+- For the constant extension `E = F ⊗_{𝔽_q} 𝔽_{q²}`, `E_v` is an unramified field when `deg v` is
+  odd and is split when `deg v` is even, so
+  `η_{E/F}(x) = ∏_{deg v odd} (−1)^(ord_v x_v) = (−1)^(deg x)`, the character `z^(deg)` at
+  `z = −1`, everywhere unramified.
+- For odd `q` and `E = F(√t)` over `F = 𝔽_q(t)`, ramified exactly at `t = 0` and `t = ∞`, tamely:
+  `𝔣(η) = [0] + [∞]`, and at the place `t − c`, `c ∈ 𝔽_qˣ`, `η(ϖ) = 1` exactly when `c` is a square
+  in `𝔽_q`. At the principal idele `t`: at `0` and at `∞`, `−t = N(√t)` is a norm, and the unit
+  `−1` is a norm from the ramified extension exactly when it is a square in `𝔽_q`, so both
+  components are `(−1)^((q−1)/2)`; every other component is `1`; the product is `1`.
+
 ### Examples
 
 Over `𝔽_3((T))`: the length-one class of `[T^(−2)]` has conductor exponent `3`; the length-two class
@@ -1556,7 +1775,7 @@ formal-group and local-expansion declarations listed under *From Tau Ceti* (amon
 `TauCeti.LaurentSeries.isNonarchimedeanLocalField` and
 `TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`);
 AlgebraicCurves Layers 3, 5 and 9; ArithmeticGaloisDuality §R02.3.2; Mathlib `FormalGroup` and
-`PowerSeries`.
+`PowerSeries`. Section 4.11 also uses AlgebraicCurves §§5.7, 6.1 and 7.1–7.2.
 The geometric branch also uses AlgebraicCurves Layers 8 and 12, JacobianChallenge Layers
 A–C, SchemeAndStackFoundations §1.1, §§3.3, 3.6–3.7, Tau Ceti's affine descent
 (`TauCeti.DescentDatum.descended`, `TauCeti.DescentDatum.isPullback_toDescended`) and
@@ -1578,7 +1797,7 @@ SchemeAndStackFoundations §5.11 *The Weil bound via surfaces*, never derived he
 ### 5.1 The zeta series, its Euler product and point counts
 
 Define `effectiveDivisorCount n := #{D : Divisor k F | D effective, deg D = n}` (finite by
-`TauCeti.Divisor.finite_setOf_isEffective_degree_le`), the zeta series
+`TauCeti.Divisor.finite_setOf_nonneg_degree_le`), the zeta series
 `zeta F := Σ_{n ≥ 0} effectiveDivisorCount n · T^n ∈ ℤ[[T]]`, `placeCount d := #{v : deg v = d}`
 (finite by AlgebraicCurves Layer 5) and `pointCount r := Σ_{d ∣ r} d · placeCount d` for `r ≥ 1`.
 Prove `zeta_eulerProduct`: `zeta F = ∏_v (1 − T^(deg v))⁻¹` as formal power series (each coefficient
@@ -1610,7 +1829,7 @@ and the degree-one ones are counted by `d ∣ r`. (Roquette, *Class field theory
 characteristic p*, equation (4), p. 22, for the Euler product; §4.3.3, pp. 25–26,
 for the zeta-function setting.)
 
-*Needs:* Tau Ceti `Divisor.finite_setOf_isEffective_degree_le`, `Place.degree`,
+*Needs:* Tau Ceti `Divisor.finite_setOf_nonneg_degree_le`, `Place.degree`,
 `Place.one_le_degree_of_isFunctionField`; AlgebraicCurves Layers 5, 8 and 12; Layer 0.1.
 
 **Checks.**
@@ -1878,6 +2097,60 @@ bridge above; Layer 5.1.
   `P_v=1−aT`; at a zero stalk it is `1`. In either case the constant
   coefficient is a unit, which justifies inversion in the Euler product.
 
+### 5.7a Hecke `L`-functions of a function field
+
+For a Hecke character `χ : C_F → Rˣ` (§4.11) and a finite set `S` of places containing every place
+where `χ` is ramified, define the partial Hecke `L`-series
+
+```text
+L_S(χ, T) := ∏_{v ∉ S} (1 − χ(ϖ_v) T^(d_v))⁻¹   ∈ R[[T]],
+```
+
+a `T`-adically convergent product because there are finitely many places of each degree
+(AlgebraicCurves Layer 5), and the Hecke `L`-series `L(χ, T) := L_{S(χ)}(χ, T)` for the set `S(χ)`
+of places where `χ` is ramified, whose local factor at a ramified place is `1`. For `R = ℂ` and
+`T = q^(−s)` these are the Hecke `L`-functions `L_S(χ, s)` and `L(χ, s)`. Prove heckeLSeries_basic:
+
+- `L_S(χ, T) = Σ_D χ(D) T^(deg D)`, the sum over the effective divisors `D` with support outside
+  `S`, where `χ(D) = ∏_v χ(ϖ_v)^(D_v)`;
+- for `S ⊆ S′`, `L_{S′}(χ, T) = L_S(χ, T) · ∏_{v ∈ S′ ∖ S} (1 − χ(ϖ_v) T^(d_v))`;
+- `L_∅(1, T)` is the zeta series `zeta F` of §5.1, and `L_S(χ · z^(deg), T) = L_S(χ, zT)` for
+  `z ∈ Rˣ`;
+- **Dirichlet characters of `𝔽_q[t]`.** Let `F = 𝔽_q(t)`, `A = 𝔽_q[t]`, `g ∈ A` nonzero and `χ` a
+  character of `(A/g)ˣ`, extended by `0` to the residues not prime to `g`. Let `χ̃` be the Hecke
+  character that is trivial on `Fˣ` and, on the open subgroup `W = F_∞ˣ × ∏_{v ≠ ∞} O_vˣ`, is
+  `x ↦ χ_∞(x_∞) · χ((x_v)_{v ∣ g} mod g)⁻¹`. Here `χ_∞` is trivial on `t` and on `1 + 𝔭_∞` and
+  agrees with `χ` on `𝔽_qˣ`, and `(x_v)_{v ∣ g} mod g` is the image in
+  `∏_{v ∣ g} (O_v/𝔭_v^(ord_v g))ˣ = (A/g)ˣ`. It is well defined because `J_F = Fˣ · W` (`A` is a
+  principal ideal domain) and `Fˣ ∩ W = 𝔽_qˣ`, on which the two factors cancel. Then
+  `χ̃(ϖ_P) = χ(P)` for every monic irreducible `P ∤ g`, and for `S = {∞} ∪ {v ∣ g}`,
+  `L_S(χ̃, T) = Σ_{f ∈ A monic, (f, g) = 1} χ(f) T^(deg f)`, the Dirichlet `L`-series of `χ` in
+  `T = q^(−s)`.
+
+The number-field Hecke `L`-functions are LFunctions §6.5 (algebraic characters presented at a
+modulus) and AnalyticNumberTheoryPartI §2.3a (unitary characters, with completed functions); this
+section is the function-field case. The Euler product `L_n(s)` of §7.6 is
+`∏_{i=1}^{n} L_∅(η^i, q^(−i−2s))` for the everywhere unramified quadratic character `η` of the
+double cover (Feng–Yun–Zhang, §2.6, p. 13, where `L_n(s) = ∏_{i=1}^{n} L(i + 2s, η^i)`).
+
+*Needs:* §§4.11 and 5.1; AlgebraicCurves Layers 1 and 5 (the places of `𝔽_q(t)` and the finiteness
+of the places of each degree).
+
+**Checks.**
+
+- For `F = 𝔽_q(t)` and the trivial character modulo `g = 1`, `S = {∞}` and
+  `L_S(χ̃, T) = Σ_{f monic} T^(deg f) = Σ_n q^n T^n = 1/(1 − qT)`, which is `zeta F · (1 − T)`
+  (§5.1, Checks): the factor of the degree-one place `∞` is removed.
+- For nontrivial `χ` modulo `g`, `L_S(χ̃, T)` is a polynomial of degree at most `deg g − 1`: for
+  `n ≥ deg g`, `f ↦ f mod g` maps the monic polynomials of degree `n` onto `A/g` with fibres of size
+  `q^(n − deg g)`, and `Σ_{a ∈ (A/g)ˣ} χ(a) = 0`. For `q = 3`, `g = t` and `χ` the quadratic
+  character of `(A/t)ˣ = 𝔽₃ˣ`, the monic `f` of degree one prime to `t` are `t + 1` and `t + 2`,
+  with `χ(1) + χ(2) = 0`, and `L_S(χ̃, T) = 1`.
+- For the constant quadratic extension, `η = (−1)^(deg)` (§4.11, Checks), so
+  `L_∅(η, T) = zeta F(−T)` and `zeta F(T) · zeta F(−T)` is §5.5's identity at `r = 2`: a place of
+  odd degree `d` is inert and contributes `(1 + T^d)⁻¹`, the quotient of the factor
+  `(1 − T^(2d))⁻¹` of the place above it by `(1 − T^d)⁻¹`.
+
 ### 5.8 Quantitative Chebotarev in each degree
 
 Let `M/F` be a finite Galois extension of function fields over `k`, with exact constants
@@ -1996,11 +2269,12 @@ function field `y² = x³ + x + 1` over `𝔽_5` (discriminant `−16·31 ≢ 0`
 Layers 0.1–0.2; AlgebraicCurves Layers 2, 3, 4, 5, 6, 8 and 12; DeligneWeightsAndPurity §§1.6 and 1.9; WeilConjectures WC.1 and §5.20; ArithmeticGaloisRepresentations §§2.5 and 5.13;
 EtaleCohomologyFoundations §§F.2.5, F.3 and
 F.10.2–F.10.3; PadicMeasuresIwasawaAlgebras §5.1; Tau Ceti
-`Divisor.finite_setOf_isEffective_degree_le`, `Place.degree`,
+`Divisor.finite_setOf_nonneg_degree_le`, `Place.degree`,
 `Place.one_le_degree_of_isFunctionField`, `Divisor.classNumber`, `Divisor.finite_ker_degreeClass`,
 `genus`, `Place.restrict`, `Place.ramificationIdx`, `Place.residueAut`,
 `Place.residueAut_residue`, `Place.residueAut_surjective` and `Place.ker_residueAut`; Mathlib
-`IsArithFrobAt`, `ValuationSubring.decompositionSubgroup` and `algebraicClosure`.
+`IsArithFrobAt`, `ValuationSubring.decompositionSubgroup` and `algebraicClosure`. Section 5.7a also
+uses §4.11 and AlgebraicCurves Layer 1.
 
 ## Layer 6: automorphic functions over function fields
 
@@ -2142,7 +2416,7 @@ so the integral is defined in `R`. Define
 with vector-group quotients on which `P` acts linearly (Morris I, §5.4, p. 104, after SGA 3 XXVI,
 Proposition 2.1, and Borel–Tits, Théorème 3.17), and the compactness of `K∖𝔸` (§AL.0.6.1) gives compactness of `N(K)∖N(𝔸)`; the
 quotient measure is built in stages from these vector-group quotients and AdelicAlgebraicGroups
-Layer AA.0's Haar products. (Böckle–Harris–Khare–
+Layer 0's Haar products. (Böckle–Harris–Khare–
 Thorne, §8.1, definition of `C_cusp(U, R)`, p. 34, for `G` split semisimple over `𝔽_q`;
 Ciubotaru–Harris, *On the generalized Ramanujan and Arthur conjectures over function fields*, §3,
 p. 8, for semisimple `G`; Morris, *Eisenstein series for reductive
@@ -2153,7 +2427,7 @@ lattice has volume `q^(deg D + 1 − g)`, and every compact open subgroup of `�
 divisor lattices with `p`-power indices, so `μ(J) ∈ ℤ[1/p]`); AutomorphicLFunctionsAndLocalFactors
 §AL.0.6.1 *Curve additive analysis* (compactness of `K∖𝔸`, the covolume-one self-dual measure,
 rational unipotent quotients and integration in stages);
-AdelicAlgebraicGroups Layer AA.0;
+AdelicAlgebraicGroups Layer 0;
 ReductiveGroupsPartII Layer RG2.4 (parabolic subgroups and decompositions).
 
 **Checks.**
@@ -2192,7 +2466,8 @@ central comparison. The reduction API is:
 - Decreasing the lower bound or increasing the upper bound enlarges the region.
 
 (Morris I, §§4.1–4.3, p. 101; §§4.4–4.7, pp. 102–103; Harder, §§1.1–1.2,
-pp. 252–256, for the split specialization.) *Needs:* §6.1; ArithmeticGaloisDuality
+pp. 252–256, for the split specialization.) *Needs:* §6.1; §6.10 (the invariant measure modulo
+`Z(𝔸)`); ArithmeticGaloisDuality
 §R02.3.2 (compact degree-zero idele classes); ReductiveGroupsPartII RG2.3–RG2.4
 (relative roots, rational parabolics and local Iwasawa decomposition).
 
@@ -2380,6 +2655,268 @@ nonzero conductor*; Tau Ceti `degree_weilDifferentialDivisor`.
 - With the uncorrected sign the scalar would double the degree to `2n(n−1)(g − 1)` instead of
   cancelling it (visible already for `n = 2`, `g = 2`).
 
+### 6.8 Generation of `SL₂(𝔸)` by unipotent and rational elements
+
+Let `N ⊆ GL₂` be the upper unipotent subgroup, `u(b) = (1 b; 0 1)`, `u⁻(c) = (1 0; c 1)` and
+`w = (0 1; −1 0) ∈ SL₂(K)`, so that `w u(b) w⁻¹ = u⁻(−b)`. Prove sl2Adelic_unipotentGeneration:
+every `g ∈ SL₂(𝔸)` is a product `g = u⁻(−s) u(x) u⁻(c) u(y)` with `s, x, c, y ∈ 𝔸`. Hence
+`SL₂(𝔸)` is generated by `N(𝔸)` and `w`, and the subgroup of `GL₂(𝔸)` generated by `N(𝔸)` and
+`GL₂(K)` is `SL₂(𝔸)·GL₂(K) = {g ∈ GL₂(𝔸) : det g ∈ Kˣ}`. In particular a function on `GL₂(𝔸)`
+that is left-invariant under `GL₂(K)` and under `N(𝔸)` is left-invariant under `SL₂(𝔸)`. No
+approximation theorem enters: the factorization is chosen place by place.
+
+*Proof sketch.* Let `g_v = (a b; c d)` be the component of `g` at `v`. If `c` is a unit of `O_v`
+(when `g_v ∈ SL₂(O_v)`) or nonzero (otherwise), put `s_v = 0`. If not, `a` is a unit (resp.
+nonzero) because `ad − bc = 1`; put `s_v = 1`, so that the lower left entry `c + s_v a` of `u⁻(s_v) g_v`
+is a unit (resp. nonzero). A matrix `(a′ b′; c′ d′)` of determinant one with `c′` invertible
+equals `u((a′ − 1)/c′) u⁻(c′) u((d′ − 1)/c′)`, by multiplying out and using `a′d′ − b′c′ = 1`. At
+almost all places `g_v ∈ SL₂(O_v)` (§6.1), and there the four parameters `s_v`, `(a′ − 1)/c′`, `c′`
+and `(d′ − 1)/c′` lie in `O_v`; so they are the components of adeles, the `s`, `x`, `c` and `y` of
+the statement, and multiplication in `GL₂(𝔸)` is coordinatewise. For the last assertions, `det` is
+trivial on `N(𝔸)` and on `SL₂(𝔸)` and maps `GL₂(K)` onto `Kˣ`; conversely, if `det g = a ∈ Kˣ` then
+`g·diag(a, 1)⁻¹ ∈ SL₂(𝔸)`, and `SL₂(𝔸)` is normal in `GL₂(𝔸)`.
+
+*Needs:* Layer 6.1.
+
+**Checks.**
+
+- For `g = 1` every lower left entry is `0`, so `s_v = 1` at every place and
+  `1 = u⁻(−1) u(0) u⁻(1) u(0)`; without the shift the parameter `(a − 1)/c` is undefined.
+- The idele equal to `π_v` at `v` and `1` elsewhere has valuation degree `d_v ≠ 0`, so it is not
+  principal (§0.1, Checks), and `diag(π_v, 1)` does not lie in the subgroup generated by `N(𝔸)`
+  and `GL₂(K)`; that subgroup is not all of `GL₂(𝔸)`.
+- `N(𝔸)` alone is commutative and `w` alone generates a finite group (`w² = −1`, so `w⁴ = 1`),
+  so neither generates.
+- The argument divides only by invertible lower left entries, so it holds for every `q`, including
+  `q = 2` and `q = 3`.
+
+### 6.9 Determinant fibres and pushforward for `GL₂`
+
+Let `G = GL₂` and `G¹ = SL₂` over `K`, so that `G¹(𝔸)` is the kernel of `det : G(𝔸) → 𝔸ˣ`; let
+`Γ = G(K)`, `Γ¹ = G¹(K) = Γ ∩ G¹(𝔸)` and `C_K = Kˣ∖𝔸ˣ`. Write `C_c^∞(Γ∖G(𝔸))` for the complex
+functions on `G(𝔸)` that are left-invariant under `Γ`, right-invariant under some compact open
+subgroup and supported on a set compact modulo `Γ`, and `C_c^∞(C_K)` for the locally constant
+compactly supported complex functions on `C_K`. Prove the following.
+
+1. **Fibres.** `det` is continuous, open and surjective. `ΓG¹(𝔸) = det⁻¹(Kˣ)` is closed in `G(𝔸)`,
+   and `G¹(𝔸)` is open in it. For `g ∈ G(𝔸)`, `h ↦ Γhg` is a homeomorphism of `Γ¹∖G¹(𝔸)` onto the
+   fibre over `Kˣ det g` of the map `Γ∖G(𝔸) → C_K` induced by `det`, and that fibre is closed.
+2. **Measures.** `G(𝔸)` and `G¹(𝔸)` are unimodular, and conjugation by any element of `G(𝔸)`
+   preserves Haar measure on `G¹(𝔸)`. For Haar measures `dg` on `G(𝔸)` and `dh` on `G¹(𝔸)` there is
+   a unique Haar measure `d^×a` on `𝔸ˣ` with
+   `∫_{G(𝔸)} φ(g) dg = ∫_{𝔸ˣ} ∫_{G¹(𝔸)} φ(h·diag(a, 1)) dh d^×a` for every compactly supported
+   continuous `φ`. Let `dġ`, `dḣ` and `d^×ȧ` be the quotient measures on `Γ∖G(𝔸)`, `Γ¹∖G¹(𝔸)` and `C_K`
+   obtained from `dg`, `dh`, `d^×a` and counting measure.
+3. **Pushforward.** For `f ∈ C_c^∞(Γ∖G(𝔸))` and `a ∈ 𝔸ˣ` put `p(f)(a) = ∫_{Γ¹∖G¹(𝔸)} f(hg) dḣ` for
+   any `g ∈ G(𝔸)` with `det g ∈ Kˣa`. The integrand is continuous with compact support, the value
+   does not depend on `g`, and `p(f) ∈ C_c^∞(C_K)`: it is invariant under the open subgroup
+   `det(U)` when `f` is right `U`-invariant, and its support lies in the image under `det` of the
+   support of `f`. For `x ∈ G(𝔸)`, `p(f(·x))(a) = p(f)(a·det x)`.
+4. **Disintegration.** For every locally constant function `φ` on `C_K`,
+   `∫_{Γ∖G(𝔸)} f(g) φ(det g) dġ = ∫_{C_K} p(f)(a) φ(a) d^×ȧ`. In particular `∫ f dġ = ∫ p(f) d^×ȧ`, so
+   `p(f) ≠ 0` whenever `f ≥ 0` and `f ≠ 0`.
+
+*Proof sketch.* (1) The map `(h, a) ↦ h·diag(a, 1)` is a homeomorphism `G¹(𝔸) × 𝔸ˣ → G(𝔸)`, with
+inverse `g ↦ (g·diag(det g, 1)⁻¹, det g)`, continuous because the point topology of §6.1 is
+functorial for every map of coordinate algebras, and `det` corresponds to the second projection; so
+`det` is open. `Kˣ` is closed and discrete in `𝔸ˣ` (§6.1 for `𝔾_m`), so `det⁻¹(Kˣ)` is closed, and
+`G¹(𝔸) = det⁻¹(Kˣ) ∩ det⁻¹(V)` for an open `V ∋ 1` with `V ∩ Kˣ = {1}`. Thus every `γG¹(𝔸)` is open
+in `ΓG¹(𝔸)`, the bijection `Γ¹∖G¹(𝔸) → Γ∖ΓG¹(𝔸)` is continuous and open, and the fibre over `Kˣ det g`
+is the right translate by `g` of the closed `Γ`-saturated set `Γ∖ΓG¹(𝔸)`. (2) `G(𝔸)` is the
+union of the open subgroups `G_S = ∏_{v∈S} G(K_v) × ∏_{v∉S} G(O_v)` over finite sets `S` of places
+(§6.1). The modular character of `G(𝔸)` restricts on `G_S` to that of `G_S`, the product of the
+trivial modular characters of the `G(K_v)` (ReductiveGroupsPartII §RG2.4.4) and of a compact group
+(AdelicAlgebraicGroups §1.5). The same holds for `G¹`, and both adelic groups are second countable,
+as countable unions of such open subgroups. The modulus of conjugation by `x ∈ G(𝔸)` on Haar
+measure of `G¹(𝔸)` is a homomorphism `G(𝔸) → ℝ_{>0}`, trivial on `G¹(𝔸)` by unimodularity and on
+the centre, so it factors through `G(𝔸)/(Z(𝔸)G¹(𝔸)) ≅ 𝔸ˣ/(𝔸ˣ)²`, a group of exponent two, and is
+trivial. AnalyticNumberTheoryPartII §5.3k applies to `G¹(𝔸) ≤ G(𝔸)` and to the countable discrete
+subgroups `Γ ≤ G(𝔸)`, `Γ¹ ≤ G¹(𝔸)` and `Kˣ ≤ 𝔸ˣ`. Its quotient measure on `G¹(𝔸)∖G(𝔸)`, carried to
+`𝔸ˣ` by `det` through (1), is `d^×a`, because `G¹(𝔸)g = G¹(𝔸)·diag(det g, 1)`. (3) The integrand is
+`f` composed with the embedding of (1). If `det g′ ∈ Kˣ det g`, then `g′ = h₁γg` with
+`γ = diag(c, 1) ∈ Γ` and `h₁ ∈ G¹(𝔸)`, and left `Γ`-invariance gives `f(hg′) = f((γ⁻¹hγ)(γ⁻¹h₁γ)g)`;
+conjugation by `γ` preserves `Γ¹` and `dh`, hence `dḣ` by the uniqueness in §5.3k, and right translation
+by `γ⁻¹h₁γ ∈ G¹(𝔸)` preserves `dḣ`. Invariance under `det(U)` follows by taking `gu`, `u ∈ U`, as the
+representative over `a·det u`, and `det(U)` is open by (1). The support statement and the
+equivariance are immediate. (4) By §5.3k, `f(g) = Σ_{γ∈Γ} F(γg)` for a compactly supported
+continuous `F` on `G(𝔸)`, and by (2) the left side equals
+`∫_{G(𝔸)} F(g) φ(det g) dg = ∫_{𝔸ˣ} φ(a) ∫_{G¹(𝔸)} F(h·diag(a, 1)) dh d^×a`. Fold the outer integral
+over `Kˣ` and the inner one over `Γ¹` (§5.3k). Conjugation invariance of `dh` moves `diag(c, 1)`,
+`c ∈ Kˣ`, to the left of `h`, and `Γ = ⊔_{c∈Kˣ} diag(c, 1)Γ¹` turns the double sum into
+`Σ_{γ∈Γ} F(γh·diag(a, 1)) = f(h·diag(a, 1))`, so the result is `∫_{C_K} φ(a) p(f)(a) d^×ȧ`. Sums and
+integrals are interchanged for `F ≥ 0` by Tonelli and in general by linearity.
+
+*Needs:* Layer 6.1; AnalyticNumberTheoryPartII §5.3k; AdelicAlgebraicGroups §1.5;
+ReductiveGroupsPartII §RG2.4.4.
+
+**Checks.**
+
+- Integrating over `G¹(𝔸)` instead of `Γ¹∖G¹(𝔸)` counts every point of a fibre once for each
+  element of the infinite group `Γ¹`: for `f ≥ 0` the integral `∫_{G¹(𝔸)} f(hg) dh` is `0` or `∞`.
+- For a scalar `z = b·1₂`, `p(f(·z))(a) = p(f)(a b²)`, since `det z = b²`. For `a₁` with
+  `deg a₁ = 1` (§6.2), translating `f` by `a₁·1₂` translates `p(f)` by the idele `a₁²`, of
+  valuation degree `2`. No nonzero `f ∈ C_c^∞(Γ∖G(𝔸))` is invariant under `a₁·1₂`: the
+  valuation degree of `det` is bounded on the support of `f`.
+- Replacing `dh` by `c·dh` with `dg` fixed replaces `d^×a` by `c⁻¹d^×a`, `dḣ` by `c·dḣ` and `p`
+  by `c·p`; the identity of (4) is unchanged.
+
+### 6.10 The automorphic quotient and parabolic quotients
+
+For an affine group scheme `G` of finite type over `K` (§6.1), the **automorphic quotient** is
+`[G] := G(K)∖G(𝔸)` with the quotient topology, on which `G(𝔸)` acts continuously by right
+translation; for a closed central subgroup `Ξ` of `G(𝔸)`, such as the discrete `Ξ` of §6.2 or
+`Z(𝔸)`, `[G]_Ξ := G(K)∖G(𝔸)/Ξ` also carries the quotient topology. Now let `G` be connected
+reductive, with group `X_K^*(G)` of `K`-rational characters `χ : G → 𝔾_m`. Put
+`G(𝔸)^1 := ⋂_{χ ∈ X_K^*(G)} ker(deg ∘ χ)`, the common kernel of the valuation degrees (§0.1) of the
+ideles `χ(g)`, equivalently of their absolute values `|χ(g)| = q^(−deg χ(g))`, and
+`[G]^1 := G(K)∖G(𝔸)^1`. For a parabolic `K`-subgroup `P` with unipotent radical `U_P`, the
+**parabolic quotient** is `X_P := P(K)U_P(𝔸)∖G(𝔸)`. Prove automorphicQuotient_basic:
+
+- `[G]` is Hausdorff, because `G(K)` is closed (adelicPoints_diagonal_discrete);
+- `G(𝔸)^1` is an open normal subgroup containing `G(K)` (product formula), so `[G]^1` is open and
+  closed in `[G]`;
+- `P(K)U_P(𝔸)` is a closed subgroup, equal to `M_P(K)U_P(𝔸)` for every Levi `K`-subgroup `M_P` of
+  `P`, so `X_P = U_P(𝔸)M_P(K)∖G(𝔸)` is a Hausdorff right `G(𝔸)`-space, and `X_G = [G]`;
+- `G(𝔸)` is unimodular, its modular character being trivial on each open subgroup
+  `∏_{v ∈ S} G(K_v) × ∏_{v ∉ S} 𝒢(O_v)` of §6.1's restricted product (ReductiveGroupsPartII
+  §RG2.4.4 at the places of `S`, AdelicAlgebraicGroups §1.5 on the compact factor, as in §6.9), so
+  for every Haar measure `dg` on `G(𝔸)` the quotient of `dg` by counting measure on `G(K)`
+  (AnalyticNumberTheoryPartII §5.3k) is a right `G(𝔸)`-invariant Radon measure on `[G]`, multiplied
+  by `c` when `dg` is;
+- `G(𝔸)` is second countable, a countable union of those open subgroups, so
+  AnalyticNumberTheoryPartII §5.3k applies to its closed unimodular subgroups;
+- `U_P(𝔸)` is unimodular and conjugation by every `γ ∈ P(K)` preserves its Haar measures:
+  `U_P(K)` is a discrete (§6.1), hence countable, subgroup of the second countable group
+  `U_P(𝔸) ⊆ G(𝔸)`, and `U_P(K)∖U_P(𝔸)` is compact (§6.3), so `U_P(𝔸)` is unimodular and `U_P(K)`
+  has a Borel fundamental domain `D` of finite positive measure (AdelicAlgebraicGroups §2.3,
+  *finite-covolume-unimodular*, with `T = U_P(𝔸)` and `Λ = U_P(K)`). As `γ` normalises `U_P(K)`,
+  `γDγ⁻¹` is again a Borel fundamental domain; two fundamental domains of the countable group
+  `U_P(K)` have the same measure, so the modulus of conjugation by `γ` is `1`;
+- `U_P(𝔸)` is open and normal in `P(K)U_P(𝔸)`: it is the kernel of the projection
+  `P(𝔸) → M_P(𝔸)`, which maps `P(K)U_P(𝔸)` onto the discrete `M_P(K)` (§6.1); so the modular
+  character of `P(K)U_P(𝔸)` at `γu` is the modulus of conjugation by `γu` on `U_P(𝔸)`, which is
+  `1`: `P(K)U_P(𝔸)` is unimodular. Let `du` be
+  the Haar measure of `U_P(𝔸)` giving `U_P(K)∖U_P(𝔸)` mass one and `dh` the Haar measure of
+  `P(K)U_P(𝔸)` restricting to `du`, so that `∫ f dh = Σ_{γ ∈ M_P(K)} ∫_{U_P(𝔸)} f(γu) du`. For every
+  Haar measure `dg` on `G(𝔸)` the quotient `dx` of `dg` by `dh` is a right `G(𝔸)`-invariant Radon
+  measure on `X_P`, multiplied by `c` when `dg` is; for `P = G` it is the measure on `[G]`;
+- `G(K)Z(𝔸)` is the preimage, under the continuous homomorphism `G(𝔸) → (G/Z)(𝔸)` with kernel
+  `Z(𝔸)` (ReductiveGroups §3.3 for the quotient `G/Z` of `G` by its centre `Z`, Tau Ceti's
+  `centerDefiningIdeal`, a normal closed subgroup by `isNormal_centerDefiningIdeal`; `G/Z` is of
+  finite type by `HopfIdeal.IsNormal.finiteType_coinvariants`, `G` being smooth; §6.1), of the
+  image of `G(K)`, a subgroup of the discrete `(G/Z)(K)`; so it is a closed subgroup in which
+  `Z(𝔸)` is open and central, hence unimodular, and for Haar measures `dg` on `G(𝔸)` and `dz` on
+  `Z(𝔸)` the quotient of `dg` by the Haar measure of `G(K)Z(𝔸)` restricting to `dz` is a right
+  `G(𝔸)`-invariant Radon measure on `[G]_{Z(𝔸)} = G(K)Z(𝔸)∖G(𝔸)`.
+
+Over number fields these quotients, with `[G]^1` and its measure, are AdelicAlgebraicGroups §2.3,
+and the parabolic quotients `M_P(F)N_P(𝔸)∖G(𝔸)` are those of AutomorphicSpectralTheoryPartII
+§2.1; this section is the function-field case. For `G = GL_n` the quotient `GL_n(K)∖GL_n(𝔸)`, with
+the Haar measure giving `∏_v GL_n(O_v)` volume one, and integration on it are
+AutomorphicSpectralTheory §1.10a, which writes `deg` for Yu's degree; `G(𝔸)^1` is the same
+subgroup for either sign. The quotient measures of `GL₂` and `SL₂` in §6.9 are cases of the
+measure here. Sections 6.2–6.4 work on the quotients `G(K)∖G(𝔸)/U` and `G(K)∖G(𝔸)/Z(𝔸)` of
+`[G]`; the invariant quotient volume modulo `Z(𝔸)` of §6.4 is that of the measure on `[G]_{Z(𝔸)}`
+above.
+
+*Needs:* §§0.1, 6.1 and 6.3; Tau Ceti `TauCeti.CommHopfAlgCat.centerDefiningIdeal`,
+`TauCeti.CommHopfAlgCat.isNormal_centerDefiningIdeal` and
+`TauCeti.HopfIdeal.IsNormal.finiteType_coinvariants` (the centre `Z`, its normality and the finite
+type of `G/Z`); ArithmeticGaloisDuality §R02.3.2 (the product formula for the
+degree); ReductiveGroups §§3.3 and 7.3 (the quotient `G/Z`, parabolic subgroups and Levi
+decompositions); ReductiveGroupsPartII §RG2.4.4 (unimodularity of the local groups);
+AdelicAlgebraicGroups §1.5 and §2.3 (*finite-covolume-unimodular*); AnalyticNumberTheoryPartII
+§5.3k.
+
+**Checks.**
+
+- `G = 𝔾_a`: `[G] = K∖𝔸` is compact (§AL.0.6.1).
+- `G = 𝔾_m`: `X_K^*(𝔾_m) = ℤ`, generated by the identity, so `G(𝔸)^1` is the group of degree-zero
+  ideles; `[G] = C_K` is not compact, the degree mapping it onto `ℤ`, while `[G]^1 = ker(deg)/Kˣ` is
+  compact (ArithmeticGaloisDuality §R02.3.2).
+- `G = GL_n`: `X_K^*(GL_n) = ℤ · det`, so `G(𝔸)^1 = {g : deg det g = 0}`, and `[G]` is the disjoint
+  union over `d ∈ ℤ` of the open and closed fibres of `g ↦ deg det g`, the fibre over `d` being the
+  translate of `[G]^1` by `diag(a^d, 1, …, 1)` for an idele `a` of degree one (§0.2). The scalar
+  `a · 1_n` moves `[G]^1` to the fibre over `n`, not over `1`.
+- The measure on `X_P` transforms on the left by a modulus. For a Levi `K`-subgroup `M_P` with
+  centre `Z_P` and `z ∈ Z_P(𝔸)`, `x ↦ zx` is well defined on `X_P` (`z` normalises `U_P(𝔸)` and
+  commutes with `M_P(K)`), and `∫_{X_P} F(zx) dx = δ_P(z) ∫_{X_P} F(x) dx` for compactly
+  supported continuous `F`, where `vol(zEz⁻¹) = δ_P(z) vol(E)` for Borel `E ⊆ U_P(𝔸)`: write
+  `F(x) = ∫ f(hx) dh` (AnalyticNumberTheoryPartII §5.3k) and use `hz = z(z⁻¹hz)`. For `GL₂`, the
+  upper Borel `B` and `z = diag(a, b)`, conjugation multiplies the upper right entry by `a/b`, so
+  `δ_B(z) = |a/b| = q^(deg b − deg a)`; for `a` of degree one (§0.2) and `b = 1` the factor is
+  `q^(−1)`, so the measure on `X_B` is not invariant under the left action of the diagonal torus.
+  For `z ∈ Z_P(K)`, which acts trivially, the factor is `1`, conjugation by `P(K)` preserving the
+  Haar measure of `U_P(𝔸)`; for `GL₂` this is the product formula `|a/b| = 1`.
+- The normalisation is the one that makes averaging over the fibres of `P(K)∖G(𝔸) → X_P` exact:
+  for `F ≥ 0` on `P(K)∖G(𝔸)`, with the quotient of `dg` by counting measure,
+  `∫_{P(K)∖G(𝔸)} F = ∫_{X_P} ∫_{U_P(K)∖U_P(𝔸)} F(ux) du dx` (AnalyticNumberTheoryPartII §5.3k in
+  stages along `P(K) ≤ P(K)U_P(𝔸)`, where `P(K)∖P(K)U_P(𝔸) = U_P(K)∖U_P(𝔸)` carries the mass-one
+  measure). Replacing `dx` by the measure built from a Haar measure of `U_P(𝔸)` giving
+  `U_P(K)∖U_P(𝔸)` mass `c` multiplies the right side by `c⁻¹`.
+
+### 6.11 Relative constant terms and cuspidal functions on parabolic quotients
+
+Let `G` be connected reductive over `K` and `R` a commutative ring in which `p` is invertible. A
+function `φ : X_P → R` on a parabolic quotient (§6.10) is **smooth** when it is right invariant
+under some compact open subgroup of `G(𝔸)`; no automorphy, central character, growth or support
+condition is imposed. Let `Q ⊆ P` be parabolic `K`-subgroups and `M_P` a Levi `K`-subgroup of `P`.
+Prove relativeParabolic_basic: `U_P ⊆ U_Q`; the image of `Q` under `P → P/U_P ≅ M_P` is
+`Q ∩ M_P`, a parabolic `K`-subgroup of `M_P` with unipotent radical `U_Q ∩ M_P`; and
+`U_Q = (U_Q ∩ M_P) ⋉ U_P`. (Morris I, §3.7, Lemma (i), p. 101, for the image of `Q` and its
+unipotent radical.) *Route:* over an algebraic closure, `U_P` is a connected solvable
+normal subgroup of `P`, so it lies in every Borel subgroup of `P`, hence in `Q`, and, being
+connected, unipotent and normal in `Q`, in `U_Q`; `Q/U_P` is smooth and contains the image of a
+Borel subgroup, so it is parabolic in `P/U_P` with unipotent radical `U_Q/U_P` (ReductiveGroups
+§7.3); the Levi `K`-subgroups of `P` are conjugate under `U_P(K) ⊆ Q(K)`, so the statements hold
+for each of them. Hence `U_Q(K)U_P(𝔸)∖U_Q(𝔸) = (U_Q ∩ M_P)(K)∖(U_Q ∩ M_P)(𝔸)`, compact by §6.3
+applied to the parabolic `Q ∩ M_P` of `M_P`. Give it the invariant measure of total mass one and
+define the **relative constant term**
+
+```text
+C_{P,Q} φ (g) := ∫_{U_Q(K)U_P(𝔸)∖U_Q(𝔸)} φ(ug) du,
+```
+
+well defined because `φ` is left invariant under `P(K)U_P(𝔸) ⊇ U_Q(K)U_P(𝔸)`, and a finite weighted
+sum with weights in `ℤ[1/p]` summing to `1`, as in §6.3. The function `φ` is **cuspidal relative
+to `P`** when `C_{P,Q} φ = 0` for every parabolic `K`-subgroup `Q ⊊ P`. Prove
+relativeConstantTerm_basic:
+
+- `C_{P,Q} φ` is a smooth function on `X_Q`, and `C_{P,Q}` is `R`-linear, commutes with right
+  translation by `G(𝔸)`, and at `R = ℂ` is the ordinary integral;
+- `C_{Q,Q′} ∘ C_{P,Q} = C_{P,Q′}` for parabolic `K`-subgroups `Q′ ⊆ Q ⊆ P`;
+- the functions cuspidal relative to `P` form an `R`-submodule stable under right translation;
+- for `P = G`, `X_G = [G]` and `C_{G,Q}` is the constant term `CT_Q` of §6.3, so an element of
+  `𝒜(G,U,Ξ;R)` is cuspidal relative to `G` exactly when it lies in `C_cusp(G,U,Ξ;R)`.
+
+Over number fields, constant terms and cusp forms on `[G]` are ArithmeticLocallySymmetricSpaces
+§ALS.F.6, with their transitivity in AutomorphicFormsOnReductiveGroups §4.1, and holomorphic cusp
+forms are AutomorphicBundles §11.2. AutomorphicSpectralTheoryPartII §2.16 has, for standard
+parabolics `P ⊂ Q` of a group over a number field `F`, the constant term `CT_P^Q` from
+`M_Q(F)N_Q(𝔸)∖G(𝔸)` to `M_P(F)N_P(𝔸)∖G(𝔸)`, extending that of AutomorphicFormsOnReductiveGroups
+§§4.1–4.2, as a continuous map on its space `T₀` of measures of moderate growth and on its spaces
+`T_N` of functions of uniform moderate growth. This section does not state the number-field case of
+the composition law `C_{Q,Q′} ∘ C_{P,Q} = C_{P,Q′}` or of cuspidality relative to a parabolic, and
+AutomorphicSpectralTheoryPartII §2.16 states neither. Cuspidality relative to `P` is the kernel
+predicate `IsCuspidalFor(CT,v)` of AutomorphicFormsOnReductiveGroups §4.1, stated there over a
+number field, for the family `(C_{P,Q})_{Q ⊊ P}`.
+
+*Needs:* §§6.3 and 6.10; ReductiveGroups §7.3 (parabolic subgroups and Levi decompositions);
+AutomorphicLFunctionsAndLocalFactors §AL.0.6.1 *Curve additive analysis* (compact
+rational unipotent quotients and integration in stages).
+
+**Checks.**
+
+- If `P` is minimal among the parabolic `K`-subgroups, there is no parabolic `K`-subgroup
+  `Q ⊊ P`, so every smooth function on `X_P` is cuspidal relative to `P`; for anisotropic `G`,
+  `P = G` and every smooth function on `[G]` is cuspidal.
+- For `G = SL₂` and the upper Borel `B`, the constant function `1` on `[G]` has `C_{G,B} 1 = 1`, the
+  total mass, so it is not cuspidal relative to `G`; its constant term, the constant function `1`
+  on `X_B`, is cuspidal relative to `B` by the previous Check.
+- For `G = GL₃` and the standard parabolic `P` of type `(2, 1)`, every parabolic `K`-subgroup
+  `Q ⊊ P` is a Borel subgroup, and `C_{G,B} = C_{P,B} ∘ C_{G,P}` for the upper Borel `B ⊂ P`; on a
+  constant function all three are the identity, each quotient having mass one.
+
 ### Examples
 
 For `G = 𝔾_m`, `K = 𝔽_q(t)`, `U = ∏_v O_vˣ` and `Ξ` generated by the idele `t⁻¹` at `∞`: the
@@ -2390,11 +2927,14 @@ operator at `∞` acts by `1`.
 
 Layers 0.1–0.2 and 2; AutomorphicLFunctionsAndLocalFactors §AL.0.6.1, §AL.R.3, §§AL.3.4.1–AL.3.4.2
 and §AL.3.14.1; ArithmeticGaloisDuality §R02.3.2;
-AdelicAlgebraicGroups Layer AA.0; ReductiveGroupsPartII Layer RG2.4; SmoothRepresentationsOfLocalGroups
+AdelicAlgebraicGroups Layer 0; ReductiveGroupsPartII Layer RG2.4; SmoothRepresentationsOfLocalGroups
 §SR.4.1; Tau Ceti `AlgHom.convGroupOfSemiring`, `ReductiveAffineGroupSchemeCat`, the point-topology
 declarations of §6.1 (the `TauCeti.PointTopology` instances and homeomorphism named in its
 *Needs* line and `BialgHom.continuous_mapDomain`) and `degree_weilDifferentialDivisor`; Mathlib
-`RestrictedProduct` and `RestrictedProduct.unitsEquiv`.
+`RestrictedProduct` and `RestrictedProduct.unitsEquiv`. Sections 6.9 and 6.10 also use
+AnalyticNumberTheoryPartII §5.3k and AdelicAlgebraicGroups §1.5. Sections 6.10 and 6.11 also use
+ReductiveGroups §7.3; Section 6.10 also uses ReductiveGroups §3.3, AdelicAlgebraicGroups §2.3 and
+the Tau Ceti declarations for the centre and `G/Z` named in its *Needs* line.
 
 ## Layer 7: unitary Siegel–Eisenstein series and their nonsingular coefficients
 
@@ -2410,7 +2950,7 @@ ReductiveGroupsPartII Layers RG2.3–RG2.4 and SmoothRepresentationsOfLocalGroup
 
 ### 7.1 Inducing characters and the unramified obstruction
 
-Let `η : C_F → {±1}` be the quadratic character of `F′/F`, with arithmetic reciprocity
+Let `η : C_F → {±1}` be the quadratic character of `F′/F` (§4.11), with arithmetic reciprocity
 from ArithmeticGaloisDuality §R02.3.2 (trivial for `F′ = F × F`). For `n ≥ 0`, prove
 **the unramified extension criterion**: an everywhere-unramified character
 `χ : C_{F′} → ℂˣ` with `χ|_{C_F} = η^n` exists if and only if `η^n` is trivial on
@@ -2452,7 +2992,8 @@ therefore finite ramification. The inducing-character API is:
 - The ratio of any two choices is a character trivial on `C_F`, and multiplication by
   such a character gives every other choice.
 
-*Needs:* ArithmeticGaloisDuality §R02.3.2 (idele classes, topology and reciprocity);
+*Needs:* §4.11 (the quadratic character `η`); ArithmeticGaloisDuality §R02.3.2 (idele classes,
+topology and reciprocity);
 Layer 0.3; SchemeAndStackFoundations §§2.11 and 3.6 (Hilbert 90 and Picard objects); Tau Ceti
 `Divisor.conorm`, `Divisor.conorm_principal` and `Divisor.conormClassGroup` (the pullback `ν^*`
 on divisors and divisor classes);
@@ -3010,6 +3551,76 @@ unframed bundle is asserted in the ramified case. *Needs:* §§5.1–5.5, 7.1–
 - Moving one unramified spherical place into `S` replaces its factor
   `L_{n,v}(s)⁻¹Den_v` by exactly that Whittaker integral, leaving the product unchanged.
 
+### 7.7 Eisenstein constituents for split `GL₂`
+
+As in §§7.1–7.3, `p ≠ 2`. Take the split cover `F′ = F × F` and `n = 1`, so that `H₁ ≅ GL₂` over
+`F`; let `B = TN` be the upper triangular Borel subgroup with diagonal torus `T`, `Γ = GL₂(F)` and
+`K = GL₂(Ô)`. Write `C^∞(Γ∖GL₂(𝔸))` for the `GL₂(𝔸)`-module, under right translation, of all
+complex functions on `GL₂(𝔸)` that are left-invariant under `Γ` and right-invariant under some
+compact open subgroup, with no condition on support or growth. Prove
+eisensteinConstituent_automorphic: for every continuous character `μ = (μ₁, μ₂)` of
+`T(F)∖T(𝔸) = C_F × C_F`, every irreducible subquotient of the smooth induced representation
+`Ind_{B(𝔸)}^{GL₂(𝔸)} μ`, normalized or unnormalized, is isomorphic to a subquotient of
+`C^∞(Γ∖GL₂(𝔸))`. Parameters at which the Eisenstein series has a pole, or at which the induced
+representation is reducible, are included.
+
+*Proof sketch.* Unnormalized induction of `μ` is normalized induction of `μδ_B^(−1/2)`, again a
+character of `T(F)∖T(𝔸)` by the product formula, so let `I(μ)` denote normalized induction. Since
+`C_F⁰ = ker(deg)` is compact (ArithmeticGaloisDuality §R02.3.2) and `deg` is surjective
+(Layer 0.2), `|μ₁μ₂| = r^deg` for some `r > 0`. For `ν = r^(deg/2)`, `I(μ) = I(μ′) ⊗ (ν∘det)` with
+`μ′ = (μ₁ν⁻¹, μ₂ν⁻¹)`, and multiplication by `ν∘det` is an isomorphism
+`C^∞(Γ∖GL₂(𝔸)) ⊗ (ν∘det) ≅ C^∞(Γ∖GL₂(𝔸))`; so assume `μ₁μ₂` unitary. Then `|μ₁| = s^deg` and
+`|μ₂| = s^(−deg)` for some `s > 0`, and `μ = μ⁰ζ₀` with `μ⁰ = (μ₁/|μ₁|, μ₂/|μ₂|)` unitary, where
+`ζ ∈ ℂˣ` denotes the point of the fixed-centre parameter group `𝒯_T^{GL₂}` of §7.2 acting by
+`diag(t₁, t₂) ↦ ζ^(deg t₂ − deg t₁)`, and `ζ₀ = s⁻¹`.
+
+By the Iwasawa decomposition `GL₂(𝔸) = B(𝔸)K` (ReductiveGroupsPartII Layer RG2.4), restriction to
+`K` identifies every `I(μ⁰ζ)` with one space `V_K`. The module `ℋ = ℂ[ζ^(±1)] ⊗ V_K` of
+Laurent-polynomial families of sections is free over `ℂ[ζ^(±1)]` and stable under right
+translation, and evaluation at `ζ₀` is an equivariant surjection `ℋ → I(μ)` with kernel
+`(ζ − ζ₀)ℋ`. Let `π ≅ V₁/V₂` with `V₂ ⊂ V₁ ⊆ I(μ)` and choose `v ∈ V₁ ∖ V₂`, so that the
+subrepresentation `⟨v⟩` generated by `v` maps onto `π`. Let `f ∈ V_K` be the flat section through
+`v`, fixed with `v` by a compact open `U ⊆ K`, and `ℋ_f` the `ℂ[ζ^(±1)]`-span of its right
+translates; evaluation at `ζ₀` maps `ℋ_f` onto `⟨v⟩` with kernel `ℋ_f ∩ (ζ − ζ₀)ℋ`. Cuspidal
+Eisenstein rational continuation (§7.2, for `P = B`, the cuspidal datum `μ⁰` and the parameter
+group `𝒯_T^{GL₂}`) gives a nonzero Laurent polynomial `D` with `D(ζ)E_B(x, f_ζ)` a Laurent
+polynomial for every `x`; let `m` be its order at `ζ₀`. Since `E_B(x, (R_g h)_ζ) = E_B(xg, h_ζ)`,
+for every `h ∈ ℋ_f` and every `x` the function `E_B(x, h_ζ)` has a pole of order at most `m` at
+`ζ₀`.
+
+Let `e_j(h)(x)` be the coefficient of `(ζ − ζ₀)^j` in the Laurent expansion of `E_B(x, h_ζ)` at
+`ζ₀`. Each `e_j(h)` lies in `C^∞(Γ∖GL₂(𝔸))`, since left `Γ`-invariance holds as an identity of
+rational functions and `h` is fixed by a compact open subgroup, and
+`Ψ = (e_{−m}, …, e_1) : ℋ_f → C^∞(Γ∖GL₂(𝔸))^{m+2}` is equivariant. If `Ψ(h) = 0`, then
+`E_B(x, h_ζ) = O((ζ − ζ₀)²)` for every `x`, hence so is its constant term along `B`, a finite
+weighted sum of values as in §6.3. By the constant-term formula of §7.2 this constant term at `x`
+is `a(ζ) + b(ζ)`, with `a(ζ) = h_ζ(x)` and `b(ζ) = (M(w, μ⁰, ζ)h_ζ)(x)`, and the two terms
+transform on the left under `T(𝔸)` by `μ⁰ζδ_B^(1/2)` and by `w(μ⁰ζ)δ_B^(1/2)`. Choose
+`t = diag(t₁, t₂) ∈ T(𝔸)` with `deg t₂ − deg t₁ = 1` (Layer 0.2) and put `α = μ⁰(t)` and
+`β = (wμ⁰)(t)`. Evaluating at `x` and at `tx`, and dividing by `δ_B^(1/2)(t)`, gives
+`a + b = O((ζ − ζ₀)²)` and `αζa + βζ⁻¹b = O((ζ − ζ₀)²)`, hence
+`(βζ⁻¹ − αζ)a = O((ζ − ζ₀)²)`. The factor `βζ⁻¹ − αζ` vanishes at `ζ₀` to order at most one, its
+derivative being `−2α` wherever it vanishes, so `h_ζ(x) = O(ζ − ζ₀)` for every `x`. On `K`, where
+a basis of `V_K` does not depend on `ζ`, this gives `h ∈ (ζ − ζ₀)ℋ`. Hence
+`ker Ψ ⊆ ℋ_f ∩ (ζ − ζ₀)ℋ`, and `⟨v⟩`, hence `π`, is a quotient of the submodule `Ψ(ℋ_f)` of
+`X^{m+2}`, `X = C^∞(Γ∖GL₂(𝔸))`. If a submodule `A ⊆ X^{m+2}` maps onto the irreducible `π`, the
+least `j` for which `A ∩ X^j` maps onto `π` exhibits `π` as a quotient of a submodule of
+`X^j/X^{j−1} ≅ X`.
+
+*Needs:* §7.2 (cuspidal Eisenstein rational continuation and the constant-term formula); §6.3;
+Layer 0.2; ArithmeticGaloisDuality §R02.3.2; ReductiveGroupsPartII Layer RG2.4.
+
+**Checks.**
+
+- For `μ = (|·|^(−1/2), |·|^(1/2))`, `μδ_B^(1/2) = 1`, so the constant functions lie in `I(μ)`;
+  the constituent `1∘det` is realized by the constant functions of `C^∞(Γ∖GL₂(𝔸))`, which are
+  not cuspidal (§6.3, Checks), so cusp forms alone do not realize every constituent.
+- For `μ⁰ = 1`, `βζ⁻¹ − αζ = ζ⁻¹ − ζ` vanishes at `ζ₀ = ±1` with derivative `−2`. There the
+  exponents `μ⁰ζ` and `w(μ⁰ζ)` coincide, and the realization uses one Laurent coefficient more
+  than at a point where they differ.
+- For `μ₁ = μ₂ = |·|^σ` with `σ` real, the reduction takes `ν = |·|^σ` and `μ′ = (1, 1)`.
+- The pole order `m` depends on the level `U` of `v`; no bound uniform in the level is used.
+
 ### Examples
 
 For `n = 1`, `X = ℙ¹`, `F′ = F × F` and `(𝓔, a)` self-dual, the formula reads
@@ -3017,7 +3628,7 @@ For `n = 1`, `X = ℙ¹`, `F′ = F × F` and `(𝓔, a)` self-dual, the formula
 
 ### Dependencies
 
-Layers 0, 5 (§§5.1–5.5) and 6; ArithmeticGaloisDuality §R02.3.2;
+Layers 0, 5 (§§5.1–5.5) and 6; §4.11; ArithmeticGaloisDuality §R02.3.2;
 AutomorphicLFunctionsAndLocalFactors §§AL.0.3.1 and AL.0.6.1;
 ReductiveGroupsPartII Layers RG2.3–RG2.4; SmoothRepresentationsOfLocalGroups
 §§SR.2.1–SR.2.3, SR.4.1 and SR.4.4;
@@ -3078,11 +3689,14 @@ wrong; each is a test of the layers cited.
   with its Satake normalization (§§6.2–6.6).
 - **FunctionFieldArithmeticPartII**: the conventions of §0.1, the completed adelic divisor
   lattices of §2.1, the equal-characteristic local Artin and norm-quotient comparisons of
-  §§4.1–4.2 and 4.5, and the ray characters, rigidified Picard objects and finite covers of
-  §§4.5–4.10.
+  §§4.1–4.2 and 4.5, the ray characters, rigidified Picard objects and finite covers of
+  §§4.5–4.10, and the quadratic character `η_{E/F}` of §4.11, which its §10.14 takes at the
+  function field of a double cover.
 - **ExoticMonoidalStructuresAndAbstractAutomorphicity**: §§0.1–0.3 and 2.1–2.3, the ray
   geometry of §§4.8–4.10, degree-sensitive Chebotarev (§5.8) and the adelic points and
-  automorphic function modules of §§6.1–6.4.
+  automorphic function modules of §§6.1–6.4. Its §8.5 uses the generation of `SL₂(𝔸)` (§6.8)
+  and the determinant pushforward (§6.9), its §10.5 the automorphy of Eisenstein constituents
+  (§7.7), and its §11.1 the rational theta characteristic (§0.4).
 - **DrinfeldModulesAndTModulesPartII**: the global function fields and curve arithmetic of
   Layers 0–5, which its scope section takes from this roadmap.
 - **CountingBundlesAndHallAlgebrasOfCurves**: degree-one divisors and Picard points (§§0.2–0.3)
@@ -3124,7 +3738,8 @@ This roadmap owns:
 
 - the conventions for finite exact constants, valuation and idele degrees, and arithmetic
   versus geometric Frobenius (Layer 0);
-- the reduced-basis description of `L(D)` relative to a polynomial subring `k[x] ⊆ F` (Layer 1);
+- the reduced-basis description of `L(D)` relative to a polynomial subring `k[x] ⊆ F`, and CM
+  fields and generalized CM types relative to the place at infinity of `k(x)` (Layer 1);
 - divisor lattices in the completed adeles, their volumes for the self-dual measure of
   AutomorphicLFunctionsAndLocalFactors §AL.0.6.1 and the Fourier transforms of their indicators
   (Layer 2);
@@ -3136,15 +3751,20 @@ This roadmap owns:
   Schmid–Witt symbol and the Artin–Schreier–Witt conductor formula; affineness over the
   ordinary Picard scheme and the additional structure assertions for rigidified Picard
   spaces, Rosenlicht's perfect-field universal property at a fixed modulus, and the extension
-  of the supplied rank-one Lang-cover dictionary to arbitrary finite abelian groups (Layer 4);
+  of the supplied rank-one Lang-cover dictionary to arbitrary finite abelian groups; Hecke
+  characters of a function field and the quadratic character of a quadratic étale algebra over it
+  (Layer 4);
 - the zeta function and `L`-polynomial of a function field over `𝔽_q`, their Riemann–Roch
   properties, their comparison with the scheme-theoretic zeta function, recovery from `g` point
-  counts, finite-coefficient `L`-functions of local systems, and quantitative degree-sensitive
-  Chebotarev with an explicit error term (Layer 5);
-- adelic points of affine groups over a function field, automorphic function modules with
-  coefficients in a `ℤ[1/p]`-algebra, constant terms, cusp modules, Harder's finiteness theorem,
-  integral coefficient models, the global unramified Hecke action and Yu's degree-zero
-  nonvanishing (Layer 6);
+  counts, finite-coefficient `L`-functions of local systems, Hecke `L`-series of function fields
+  with the Dirichlet `L`-series of `𝔽_q[t]`, and quantitative degree-sensitive Chebotarev with an
+  explicit error term (Layer 5);
+- adelic points of affine groups over a function field, the automorphic and parabolic quotients
+  with the invariant measures on `G(K)∖G(𝔸)`, `G(K)∖G(𝔸)/Z(𝔸)` and `X_P`, relative constant terms
+  and cuspidality on parabolic quotients, automorphic function modules with coefficients in a
+  `ℤ[1/p]`-algebra, constant terms, cusp modules, Harder's finiteness theorem, integral
+  coefficient models, the global unramified Hecke action and Yu's degree-zero nonvanishing
+  (Layer 6);
 - inducing characters with their unramified obstruction and finite ramification, unitary
   Eisenstein continuation from all parabolics and discrete data, the Siegel series and its
   Hermitian Fourier coefficients, split Hermitian local densities, the local Whittaker–density
@@ -3214,7 +3834,9 @@ It leaves the following to the roadmaps that state them, and states none of them
   invariants (Layer 5), the local class formation, finite and absolute reciprocity and
   conductors (Layers 6–7) and the prime-to-`p` local existence theorem of Layer 8. Its scope
   section excludes Lubin–Tate theory, Artin–Schreier–Witt theory and `p`-primary existence in
-  equal characteristic; those are Layers 3–4 here.
+  equal characteristic; those are Layers 3–4 here. Its §7.2 supplies the norm character of a
+  quadratic étale algebra over a local field, from which §4.11 builds the quadratic character of
+  a function field.
 - **Already in the library**: the lower and upper ramification groups, Herbrand functions,
   Herbrand's theorem for quotients, Hasse–Arf and the upper-numbering form of the norm-group
   conductor are proved in the pinned Tau Ceti for every nonarchimedean local field, equal
@@ -3227,9 +3849,10 @@ It leaves the following to the roadmaps that state them, and states none of them
   index is therefore the least `n` with `U^(n) ⊆ H` once §4.2 supplies that class field, and
   is not a target here. Homomorphisms and isomorphisms of one-dimensional formal group laws
   and their points in topologically nilpotent elements are also in the pinned Tau Ceti.
-- **ReductiveGroupsPartII**: §RG2.3.7 Lang's theorem, Layer RG2.4 Iwasawa and Cartan
+- **ReductiveGroups**: §7.3 parabolic subgroups over a field and their Levi decompositions.
+  **ReductiveGroupsPartII**: §RG2.3.7 Lang's theorem, Layer RG2.4 Iwasawa and Cartan
   decompositions. **SmoothRepresentationsOfLocalGroups**: §SR.4.1 the Satake transform and
-  isomorphism, §SR.4.4 unramified unitary groups. **AdelicAlgebraicGroups**: Layer AA.0
+  isomorphism, §SR.4.4 unramified unitary groups. **AdelicAlgebraicGroups** Layer 0
   restricted products of Haar measures (stated for countable families of second countable
   locally compact groups, so it applies to function fields unchanged).
 - **GeometryOfNumbersAndQuadraticArithmetic**, §3.2: Hermitian local densities, the normalized
@@ -3238,7 +3861,9 @@ It leaves the following to the roadmaps that state them, and states none of them
   finite-field Hermitian embedding and isotropic-frame counts, including in characteristic two.
 
 The adelic points of an affine group over a function field (§6.1) are built here because
-AdelicAlgebraicGroups Layer 1 is written for number fields only. The split and inert equal-characteristic-two cases of Hermitian
+AdelicAlgebraicGroups Layer 1 is written for number fields only, and so are the automorphic and
+parabolic quotients of §6.10, which AdelicAlgebraicGroups §2.3 states over number fields. The
+split and inert equal-characteristic-two cases of Hermitian
 local density (§7.4) are built here because GeometryOfNumbersAndQuadraticArithmetic §3.2
 supplies the inert case over base fields of characteristic different from two, including
 dyadic residue fields.
@@ -3269,7 +3894,9 @@ and `RestrictedProduct.unitsEquiv`; `Valuation.Completion`; `LaurentSeries` and
 `LaurentSeries.ratfuncAdicComplRingEquiv`; `FormalGroup` (one-dimensional formal group laws;
 commutativity is a separate hypothesis); `Field.absoluteGaloisGroup`; `IsIntegrallyClosedIn`,
 `algebraicClosure`; `MeasureTheory.Measure.haar`; `Algebra.trace_surjective`
-(`Mathlib/RingTheory/Trace/Basic.lean`, for a finite-dimensional separable field extension).
+(`Mathlib/RingTheory/Trace/Basic.lean`, for a finite-dimensional separable field extension);
+`AlgebraicClosure`, `spectralNorm` and `spectralNorm_unique_field_norm_ext`
+(`Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean`, §1.3) and `ContinuousMonoidHom` (§4.11).
 
 ### From Tau Ceti
 
@@ -3282,7 +3909,7 @@ constants); `TauCeti.Place`, `TauCeti.Place.degree`, `TauCeti.Place.one_le_degre
 `TauCeti.Divisor.principal`, `TauCeti.Divisor.degree_principal`, `TauCeti.Divisor.dim`;
 `TauCeti.Divisor.degree_eq_zero_iff` (`TauCeti/FieldTheory/FunctionField/Divisor/Basic.lean`,
 for an effective divisor and an explicit function-field hypothesis);
-`TauCeti.riemannRochSpace`; `TauCeti.genus`; `TauCeti.Divisor.finite_setOf_isEffective_degree_le`,
+`TauCeti.riemannRochSpace`; `TauCeti.genus`; `TauCeti.Divisor.finite_setOf_nonneg_degree_le`,
 `TauCeti.Divisor.finite_ker_degreeClass`, `TauCeti.Divisor.classNumber`,
 `TauCeti.Divisor.classNumber_pos`; `TauCeti.weilDifferentialSpace`,
 `TauCeti.degree_weilDifferentialDivisor` (a nonzero Weil differential over exact constants has
@@ -3434,6 +4061,26 @@ affine, flat and surjective, and identifies the descended scheme with the suppli
 space through the fppf sheaf property of that space. Section 4.7 uses `TauCeti.homDescentEquiv`
 along the smooth surjective high-degree Abel map and along `Spec k̄ → Spec k`.
 
+Section 4.11 uses the semilocal decomposition `K_v ⊗_K L ≅ ∏_{w ∣ v} L_w` of a finite extension of
+Dedekind domains, `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv`
+(`TauCeti/RingTheory/DedekindDomain/AdicValuation/Semilocal.lean`), at the places of an affine
+model of the curve. For a complex Hecke character it reads `c_v(χ)` as
+`TauCeti.ClassFieldTheory.characterConductorExp`
+(`TauCeti/NumberTheory/ClassFieldTheory/Local/Conductor/Basic.lean`), the least `n` with a
+continuous character `Kˣ → ℂˣ` of a nonarchimedean local field `K` trivial on `U(K,n)`, applied to
+`χ_v` on `F_v`, which `TauCeti.Place.instIsNonarchimedeanLocalFieldCompletion`
+(`TauCeti/FieldTheory/FunctionField/Place/Completion/LocalField.lean`) makes a nonarchimedean
+local field.
+
+Section 6.10 uses the centre of an affine group scheme over a field, in
+`TauCeti/Algebra/AlgebraicGroup/`: `TauCeti.CommHopfAlgCat.centerDefiningIdeal`
+(`Center/Basic.lean`), the Hopf ideal cutting out the centre `Z`, whose points are the universally
+central points; `TauCeti.CommHopfAlgCat.isNormal_centerDefiningIdeal` (`Center/Quotient.lean`), its
+normality; and `TauCeti.HopfIdeal.IsNormal.finiteType_coinvariants`
+(`HopfIdeal/Coinvariants/FiniteType.lean`), the coinvariants of a normal Hopf ideal of a
+geometrically reduced Hopf algebra of finite type are of finite type, so that the quotient `G/Z` of
+a smooth `G` is an affine group scheme of finite type.
+
 ### From TauCetiRoadmap.AlgebraicCurves
 
 AlgebraicCurves Layers 0–12 provide intrinsic function fields and the chosen-generator
@@ -3456,6 +4103,9 @@ supplies a degree-one idele under these same finite exact-constant hypotheses.
 The constant-field projection is arithmetic Frobenius to the valuation degree;
 equivalently it is inverse Frobenius to Yu's degree. The discrete `ℤ` degree direction is
 completed to `ℤ̂`, so the uncompleted idele class group is not itself profinite.
+Section 4.11 uses its idele classes with their topology, the degree, the compactness of the
+degree-zero classes, the idele-class norms and the finite reciprocity maps compatible with local
+reciprocity.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
@@ -3510,7 +4160,10 @@ Layer 7's conductors are minima of unit-kernel depths. Two of these statements c
 unit-filtration argument of §4.2: Layer 6's finite reciprocity map has kernel the norm group,
 and Layer 7's `artinMap_restrict` makes each finite map the restriction of the absolute one.
 Together with the Tau Ceti conductor criterion above they give unit-filtration reciprocity in
-both characteristics, consumed by §4.4.
+both characteristics, consumed by §4.4. Section 7.2 supplies the norm character of a quadratic
+étale algebra over a local field, of either characteristic, with kernel the norm group, its
+reading through the local Artin map, its conductor and its unramified values; §4.11 builds the
+quadratic character of a function field from it.
 
 ### From TauCetiRoadmap.LubinTateFormalModulesAndQuasiCanonicalLifts
 
@@ -3588,12 +4241,21 @@ faithfully flat. The supplier's
 rigidification `O_m ≅ L|_m` is the convention used here; no inversion is required.
 A presentation using `L|_m ≅ O_m` must invert its trivialization before comparison.
 
+### From TauCetiRoadmap.ReductiveGroups
+
+ReductiveGroups §7.3 supplies the parabolic subgroups of a connected reductive group over any
+field, their unipotent radicals and their Levi decompositions `P = L ⋉ U`; §§6.10 and 6.11 use
+them over the global field `K`. Its §3.3 supplies the affine quotient of a group scheme of finite
+type over a field by a normal closed subgroup, with that subgroup as scheme kernel; §6.10 uses it
+for `G → G/Z`.
+
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
 ReductiveGroupsPartII §RG2.3.7 states Lang's theorem for a smooth connected group over `𝔽_q`.
 Section 4.9 uses its commutative form `Frob_q − id` on a generalized Jacobian, including its
 unipotent part. RG2.0a supplies affine restriction of scalars along finite locally free
-maps, so `Res_{m/k} 𝔾_m` includes nonreduced finite `m`.
+maps, so `Res_{m/k} 𝔾_m` includes nonreduced finite `m`. Its §RG2.4.4 supplies the unimodularity
+of the local groups `G(K_v)`, used by §§6.9 and 6.10.
 
 ReductiveGroupsPartII RG2.0 plans affine point topologies, their functoriality and the
 topological group of points over every topological base algebra; the pinned declarations it
@@ -3608,9 +4270,14 @@ algebra with `Z[q_v^(±1/2)]`-coefficients and its compatibility with parabolic 
 
 ### From TauCetiRoadmap.AdelicAlgebraicGroups
 
-AdelicAlgebraicGroups Layer AA.0 supplies restricted products of Haar measures for
+AdelicAlgebraicGroups Layer 0 supplies restricted products of Haar measures for
 countable families of second countable locally compact groups. The places of a finite-
-constant-field function field satisfy these hypotheses.
+constant-field function field satisfy these hypotheses. AdelicAlgebraicGroups §1.5 states, for
+every locally compact group, the triviality of the modular character on compact subgroups;
+§§6.9 and 6.10 use it. Its §2.3 gives a countable discrete subgroup of a second countable locally
+compact Hausdorff group a Borel fundamental domain, of finite positive measure when the quotient is
+compact, and then makes the group unimodular (*finite-covolume-unimodular*); §6.10 applies it to
+`U_P(K) ≤ U_P(𝔸)`.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -3651,6 +4318,17 @@ operators, split étale comparison, unitary dual-pair splittings and Hermitian o
 normalizations. Section 7.5 constructs the local Siegel–Weil section and its density
 comparison from these interfaces, for the odd-characteristic global branch of Layer 7.
 
+### From TauCetiRoadmap.AnalyticNumberTheoryPartII
+
+AnalyticNumberTheoryPartII §5.3k supplies, for a second countable locally compact Hausdorff group
+and a closed subgroup with the same modular character, the right-invariant quotient measure with
+its integration formula, its extension to nonnegative Borel and to integrable functions, its
+scaling and its composition in stages, and the description of the compactly supported continuous
+functions on the quotient as fibre averages. Section 6.9 applies it to `SL₂(𝔸) ≤ GL₂(𝔸)` and to
+the countable discrete subgroups `GL₂(K)`, `SL₂(K)` and `Kˣ`; §6.10 applies it to `G(K) ≤ G(𝔸)` for
+connected reductive `G`, and to the closed unimodular subgroups `P(K)U_P(𝔸)` and `G(K)Z(𝔸)` of
+`G(𝔸)`.
+
 ## References
 
 - **Rosen**: M. Rosen, *Number Theory in Function Fields*, Graduate Texts in Mathematics 210,
@@ -3677,6 +4355,11 @@ comparison from these interfaces, for the odd-characteristic global branch of La
   Toulouse Math. 17 (2008), 411–438, [Numdam](https://www.numdam.org/item/10.5802/afst.1188.pdf).
 - **Hess**: F. Hess, *Computing Riemann–Roch spaces in algebraic function fields and related
   topics*, J. Symbolic Comput. 33 (2002); author manuscript (21 pp.) used for the page numbers.
+- **Brownawell–Chang–Papanikolas–Wei**: W. D. Brownawell, C.-Y. Chang, M. A. Papanikolas and
+  F.-T. Wei, *Function field analogue of Shimura's conjecture on period symbols*,
+  [arXiv:2203.09131v2](https://arxiv.org/abs/2203.09131v2). §3.1, Definition 3.1.1 and
+  Remark 3.1.2, pp. 18–19; §3.3, Definition 3.3.2, p. 21; Appendix A, Definition A.2.1,
+  pp. 55–56.
 - **Parshin**: A. N. Parshin, *Notes on the Poisson formula*,
   [arXiv:1011.3392v1](https://arxiv.org/abs/1011.3392v1). §2.1, p. 7; §2.2, pp. 9–10.
 - **Roquette**: P. Roquette, *Class field theory in characteristic p, its origin and development*,
@@ -3732,3 +4415,10 @@ comparison from these interfaces, for the odd-characteristic global branch of La
   [Exposé XXVI](https://wstein.org/sga/SGA3/Expo26.pdf).
 - **Borel–Tits**: A. Borel and J. Tits, *Groupes réductifs*, Publ. Math. IHÉS 27 (1965),
   Théorème 3.17, [publisher archive](https://www.numdam.org/item/PMIHES_1965__27__55_0/).
+- **Dor23**: Gal Dor, [Exotic Monoidal Structures and Abstractly Automorphic Representations for
+  GL(2)](https://doi.org/10.1017/fmp.2023.18), Forum of Mathematics, Pi 11 (2023), e20,
+  pp. 1–52, version of record.
+- **Arm67**: J. V. Armitage, [On a theorem of Hecke in number fields and function
+  fields](https://doi.org/10.1007/BF01425516), Inventiones mathematicae 2 (1967), pp. 238–246.
+  Cited by Dor23 Remark A.2, p. 50, for existence of a rational theta characteristic; the text is
+  uncertified and cited by locator alone.
