@@ -48,10 +48,7 @@ open scoped MatrixGroups Pointwise UpperHalfPlane
 
 noncomputable section
 
-/-! ## Copied from GeometricallyFiniteKleinianGroups
-
-The following notation and definitions are copied verbatim from GeometricallyFiniteKleinianGroups
-§§2.1 and 10.1, which owns them; a roadmap's target file imports no other roadmap's module. -/
+/-! ## Conventions -/
 
 /-- The Riemann sphere `Ĉ = ℂ ∪ {∞}`. -/
 scoped notation "Ĉ" => OnePoint ℂ
@@ -60,25 +57,6 @@ scoped notation "Ĉ" => OnePoint ℂ
 scoped notation "ℍ³" => TauCeti.UpperHalfSpace ℂ
 
 variable (Γ : Subgroup PSL(2, ℂ))
-
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
-of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
-action of `Γ` on `Ĉ`. -/
-def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
-
-/-- 2.1 The domain of discontinuity `Ω(Γ) = Ĉ ∖ Λ(Γ)`. -/
-def domainOfDiscontinuity : Set Ĉ := (limitSet Γ)ᶜ
-
-/-- 10.1 A *quasi-Fuchsian group*: a finitely generated discrete group whose limit set is a
-Jordan curve, each of whose two complementary components is preserved by every element. -/
-def IsQuasiFuchsian : Prop :=
-  DiscreteTopology Γ ∧ Group.FG Γ ∧
-    (∃ e : Circle → Ĉ, Continuous e ∧ Function.Injective e ∧ range e = limitSet Γ) ∧
-    ∀ g ∈ Γ, ∀ z ∈ domainOfDiscontinuity Γ,
-      connectedComponentIn (domainOfDiscontinuity Γ) (g • z) =
-        connectedComponentIn (domainOfDiscontinuity Γ) z
-
-/-! ## Conventions -/
 
 /-- The extended real line `ℝ̂ = ℝ ∪ {∞} ⊆ Ĉ`, the boundary circle of the upper half-plane. -/
 def realCircle : Set Ĉ := ((↑) : ℂ → Ĉ) '' range ((↑) : ℝ → ℂ) ∪ {OnePoint.infty}
@@ -90,6 +68,28 @@ def IsRoundCircle (C : Set Ĉ) : Prop := ∃ c : PSL(2, ℂ), C = c • realCirc
 fundamental group of the closed orientable surface of genus `g`. -/
 def IsSurfaceGroup (H : Subgroup PSL(2, ℂ)) (g : ℕ) : Prop :=
   Nonempty (H ≃* SurfaceGroup.Orientable g 0)
+
+/-! ## Layer 0: limit sets and quasi-Fuchsian groups
+
+README §0.2 introduces these definitions, whose general theory belongs in
+GeometricallyFiniteKleinianGroups, Layers 2 and 10. -/
+
+/-- 0.2 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
+action of `Γ` on `Ĉ`. -/
+def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
+
+/-- 0.2 The domain of discontinuity `Ω(Γ) = Ĉ ∖ Λ(Γ)`. -/
+def domainOfDiscontinuity : Set Ĉ := (limitSet Γ)ᶜ
+
+/-- 0.2 A *quasi-Fuchsian group*: a finitely generated discrete group whose limit set is a
+Jordan curve, each of whose two complementary components is preserved by every element. -/
+def IsQuasiFuchsian : Prop :=
+  DiscreteTopology Γ ∧ Group.FG Γ ∧
+    (∃ e : Circle → Ĉ, Continuous e ∧ Function.Injective e ∧ range e = limitSet Γ) ∧
+    ∀ g ∈ Γ, ∀ z ∈ domainOfDiscontinuity Γ,
+      connectedComponentIn (domainOfDiscontinuity Γ) (g • z) =
+        connectedComponentIn (domainOfDiscontinuity Γ) z
 
 /-- A *quasi-Fuchsian surface subgroup* of `Γ`: a subgroup of `Γ` that is quasi-Fuchsian and a
 surface group of genus at least `2`. -/
