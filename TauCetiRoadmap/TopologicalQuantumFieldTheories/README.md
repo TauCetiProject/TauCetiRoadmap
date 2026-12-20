@@ -1181,8 +1181,9 @@ max(Z_G(A ∪_S Ā), Z_G(B ∪_S B̄))` for that `G`.
   nontrivial finite quotients does.
 
 *Needs:* Layer 8; §3.2; Mathlib residually finite groups (`Group.ResiduallyFinite`); for the
-three-dimensional form also GeometricTopology §8.1 and GeometrizationAndItsConsequences §7.4
-(residual finiteness of fundamental groups of compact 3-manifolds).
+three-dimensional form also GeometricTopology §8.1 and
+the GeometrizationAndItsConsequences roadmap §7.4 (residual finiteness of fundamental groups of
+compact 3-manifolds).
 
 ### 11.2 Heegaard genus bounds
 
@@ -1290,10 +1291,10 @@ Route (the construction of the proof of Theorem B.1, with `M_i = DC_i`):
 
 *Needs:* §§11.1–11.3; GeometricTopology §1.5 (closed tubular neighbourhoods, and their exteriors
 in a closed manifold), GeometricTopology §8.3 (Haken manifolds), GeometricTopology §9.2,
-GeometricTopology §11.2 (triangulations of 3-manifolds); GeometrizationAndItsConsequences §7.4
-(Hempel's residual finiteness for Haken manifolds); CharacteristicSubmanifoldsOfThreeManifolds §3.1
-(the gluing lemma), CharacteristicSubmanifoldsOfThreeManifolds §8.1 (excellent knots),
-CharacteristicSubmanifoldsOfThreeManifolds §8.2 (Myers' theorem); Tau Ceti `TauCeti.IsTriangulable`,
+GeometricTopology §11.2 (triangulations of 3-manifolds);
+the GeometrizationAndItsConsequences roadmap §7.4 (Hempel's residual finiteness for Haken manifolds);
+the CharacteristicSubmanifoldsOfThreeManifolds roadmap §§3.1, 8.1 and 8.2 (the gluing lemma,
+excellent knots and Myers' theorem); Tau Ceti `TauCeti.IsTriangulable`,
 `TauCeti.IsSphereBoundsBall`, `TauCeti.heegaardGenus`; Mathlib singular homology (Mayer–Vietoris).
 
 ### Dependencies
