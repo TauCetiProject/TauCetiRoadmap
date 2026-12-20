@@ -582,7 +582,10 @@ k`. Prove:
 - *Local quasi-geodesics* (`exists_isQuasiIsometricEmbedding_of_local`): for all `δ`, `L ≥ 1` and
   `C ≥ 0` there are `k` and `(L', C')` such that every `k`-local `(L, C)`-quasi-geodesic in a Rips
   `δ`-hyperbolic geodesic space is a global `(L', C')`-quasi-geodesic (Gromov 7.2.B;
-  Coornaert–Delzant–Papadopoulos, Chapitre 3, Théorème 1.4). Route: apply the Morse lemma at scale
+  Coornaert–Delzant–Papadopoulos, Chapitre 3, Théorème 1.4). The scale `k` and the constants
+  `(L', C')` are functions of `(δ, L, C)` alone, independent of the space and of the path, and the
+  conclusion holds with the same `(L', C')` at every scale `k' ≥ k`, since a `k'`-local
+  quasi-geodesic is `k`-local. Route: apply the Morse lemma at scale
   `k` and the local geodesic statement to a piecewise geodesic through points of `c` spaced at scale
   `k/2`.
 - *Closed local geodesics are short*: a `k`-local geodesic with `c a = c b` and `k > 8δ` has `b − a
@@ -1732,7 +1735,14 @@ Layers 1, 2, 3, 5, 6, 8 and 9; FreeGroupsAndLimitGroups Layer 4. 11.2 needs 1.3;
   (7.4–7.6) as the absolute case of Yaman's theorem, quasiconvex subgroups (Layer 8), height and the
   induced peripheral structure (9.2–9.4), local-to-global quasi-geodesics (3.4).
 - **GeometricallyFiniteKleinianGroups**: the boundary and its examples (4.1–4.5), the hyperbolicity
-  of `ℍⁿ` (2.4), limit sets of subgroups (7.3), quasiconvexity and its equivalences (8.1, 8.2).
+  of `ℍⁿ` (2.4), the local-to-global principle with its dependence on constants (3.4) for the
+  stability of convex cocompact representations and the quasi-Fuchsian criteria, limit sets of
+  subgroups (7.3), quasiconvexity and its equivalences (8.1–8.4).
+- **CubulatedHyperbolicGroupsAreVirtuallySpecial**: the Cayley graph and coarse geometry (1.2, 1.3,
+  Layers 2–3), finite subgroups, centralizers and infinite subgroups (5.5, 6.2, 7.2), quasiconvex
+  subgroups, height and the induced peripheral structure (Layers 8–9), free products of conjugates
+  (10.2), and the corollaries of the combination theorem with the quasiconvexity of vertex and edge
+  groups (11.5, 11.6).
 - **CATZeroSpacesPartII**: the geometry of hyperbolic spaces (Layer 2), which its §11.3 (the flat
   plane theorem) uses, and the ray model of the boundary (4.1), to which its §12.3 adds the
   comparison of the cone topology with the Gromov topology.
