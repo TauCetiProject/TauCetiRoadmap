@@ -1,7 +1,7 @@
 # Roadmap: pseudo-isotopy and two-parameter Cerf theory
 
 **Summary.** A pseudo-isotopy of a compact smooth manifold M is a diffeomorphism of `M × [0, 1]`
-that is the identity on `M × {0}` and preserves the levels of `∂M × [0, 1]`. Its restriction to
+that is the identity on `M × {0}` and preserves the levels near `∂M × [0, 1]`. Its restriction to
 `M × {1}` is a diffeomorphism of M, and two diffeomorphisms of M are pseudo-isotopic when they
 differ by such a restriction. Isotopic diffeomorphisms are pseudo-isotopic; the question is the
 converse, which asks for the path components of the group `P(M)` of pseudo-isotopies. Cerf's
@@ -26,21 +26,22 @@ sequence
 
 where `Wh₂(π)` is Milnor's `K₂(ℤ[π])` modulo the symbols of trivial units and `Wh₁⁺` is a
 quotient of the group ring of π with coefficients in `ℤ/2 × π₂ M`. The first map vanishes and the
-sequence splits when the first k-invariant of M vanishes. For simply connected M both outer groups
-vanish and Cerf's theorem is recovered.
+sequence splits when the first k-invariant of M vanishes. For simply connected M the groups
+`Wh₁⁺` and `Wh₂` on either side of `π₀ P(M)` vanish and Cerf's theorem is recovered.
 
 The roadmap builds on [CerfTheory](../CerfTheory/README.md), which supplies triad functions,
-generic one-parameter paths, gradient-like fields and handle moves, on the
-WhiteheadTorsionAndSCobordism roadmap for the handle chain complex and the s-cobordism theorem,
-and on [AlgebraicKTheory](../AlgebraicKTheory/README.md) for the Steinberg group and `K₂`. It
+generic one-parameter paths, gradient-like fields and handle moves, and on
+[AlgebraicKTheory](../AlgebraicKTheory/README.md) for the Steinberg group and `K₂`. It
 feeds the KirbyCalculus roadmap, which uses the semi-local lemmas of Layer 2 to simplify Cerf
 graphics, and it is the high-dimensional counterpart of the stable four-dimensional
 pseudo-isotopy theorem of [FourManifolds](../FourManifolds/README.md).
 
-Layer 1 defines pseudo-isotopies and proves Cerf's functional reduction. Layer 2 builds
+Layer 0 states the handle chain complex over the group ring and the Whitney trick with fundamental
+group. Layer 1 defines pseudo-isotopies and proves Cerf's functional reduction. Layer 2 builds
 two-parameter Cerf theory: the codimension-two strata, generic two-parameter families with their
 gradient-like fields, and the semi-local lemmas. Layer 3 proves Cerf's pseudo-isotopy theorem.
-Layer 4 defines `Wh₂` and `Wh₁⁺` and proves the Hatcher–Wagoner–Igusa exact sequence for `π₀ P(M)`.
+Layer 4 defines `Wh₂`, `Wh₁⁺` and the first k-invariant and proves the Hatcher–Wagoner–Igusa
+exact sequence for `π₀ P(M)`.
 
 ## Conventions
 
@@ -49,9 +50,12 @@ Layer 4 defines `Wh₂` and `Wh₁⁺` and proves the Hatcher–Wagoner–Igusa 
    topology, and paths of functions are jointly smooth and constant near the ends.
 2. **Pseudo-isotopies.** For a compact smooth manifold M of dimension n, `P(M)` is the group of
    smooth diffeomorphisms f of `M × [0, 1]` with `f(x, 0) = (x, 0)` for `x ∈ M` and
-   `pr₂ ∘ f = pr₂` on `∂M × [0, 1]` (Hatcher–Wagoner, Introduction, p. 9), with composition as
-   product and the `C^∞` topology. For closed M this is Cerf's group (Introduction, Définition 2,
-   p. 7), the relative diffeomorphism group `PseudoIsotopyGroup` of `Suggested.lean`. The group
+   `pr₂ ∘ f = pr₂` on a neighbourhood of `∂M × [0, 1]`, with composition as product and the `C^∞`
+   topology, so that `P(M)` acts on the space `𝓕(M)` of Conventions 3. Hatcher–Wagoner
+   (Introduction, p. 9) ask `pr₂ ∘ f = pr₂` on `∂M × [0, 1]` only; their group does not act on
+   `𝓕(M)`, and §1.1 proves that the inclusion of `P(M)` into it is a weak homotopy equivalence.
+   For closed M both are Cerf's group (Introduction, Définition 2, p. 7), the relative
+   diffeomorphism group `PseudoIsotopyGroup` of `Suggested.lean`. The group
    `J(M) ⊆ P(M)` of isotopies is the subgroup preserving `pr₂` everywhere.
 3. **The function spaces of a pseudo-isotopy problem.** `𝓕(M)` is the space of smooth functions
    `M × [0, 1] → [0, 1]` equal to `pr₂` on a neighbourhood of `∂M × [0, 1]`, with `0` and `1`
@@ -66,6 +70,50 @@ Layer 4 defines `Wh₂` and `Wh₁⁺` and proves the Hatcher–Wagoner–Igusa 
    Steinberg generators are `x_ij(λ)` with the relations of Hatcher–Wagoner, Introduction, p. 9,
    which agree with AlgebraicKTheory §5.1's.
 
+## Layer 0: handles with fundamental group
+
+The two sections of this layer state the part of the handle theory of h-cobordisms with arbitrary
+fundamental group that Layers 2 and 4 use. They belong in WhiteheadTorsionAndSCobordism Layer 5,
+which develops that theory together with Whitehead torsion and the s-cobordism theorem.
+
+### 0.1 The handle chain complex over `ℤ[π]`
+
+Let `(W; V₀, V₁)` be a connected compact triad, or a cornered triad with frozen vertical boundary
+(CerfTheory §1.3), with fundamental group π and universal cover `W̃`, and let `(f, ξ)` be a Morse
+datum whose critical values increase with the index, given with a path from each critical point
+to a base point and an orientation of each descending disc. Define its handle chain complex: in
+degree λ the free left `ℤ[π]`-module `H_λ(W̃_λ, W̃_(λ−1))`, where `W_λ = f⁻¹[0, r_λ]` for a
+regular value `r_λ` above the critical points of index at most λ and below the others, with one
+basis element for each critical point of index λ; the coefficient of a critical point p of index
+λ in the differential of a critical point q of index `λ + 1` is the equivariant intersection
+number in `ℤ[π]`, in the level `f⁻¹(r_λ)`, of the attaching sphere of q with the belt sphere of p,
+computed with the lifts to `W̃` that the paths fix. Prove that this is a chain complex of based
+free modules whose homology is `H_*(W̃, Ṽ₀)` (Hatcher–Wagoner, Chapter II, §2, p. 98), and that a
+handle slide (CerfTheory §3.2a) of a critical point q over a critical point p of the same index
+and lower value, along an arc representing `g ∈ π`, changes the basis by `e_q ↦ e_q ± g e_p`
+and fixes the other basis elements (Chapter II, §1, Lemma 1.2, p. 80).
+
+*Needs:* CerfTheory §§1.3, 3.2 and 3.2a; AlgebraicTopology §§4.1–4.3 (lifted CW structures on
+covers and cellular chains).
+
+### 0.2 The Whitney trick with fundamental group
+
+Let V be a connected manifold of dimension `p + q`, and P, Q closed connected submanifolds of its
+interior, of dimensions p and q, meeting transversally, oriented and given with lifts to the
+universal cover of V, so that each intersection point has a sign and an element of `π₁ V`, and the
+equivariant intersection number of P and Q is the sum of these signed elements in `ℤ[π₁ V]`.
+Suppose `p + q ≥ 5`, `q ≥ 3`, and either `p ≥ 3` or `p = 2` and `π₁(V − Q) → π₁ V` is injective.
+Prove that two intersection points of opposite signs with the same element of `π₁ V` are removed
+by an isotopy of V supported in a compact subset of the interior near an embedded Whitney disc,
+and hence that when the equivariant intersection number is `±g` for some `g ∈ π₁ V`, P can be
+isotoped to meet Q transversally in exactly one point. This is Milnor's Whitney trick
+(*Lectures on the h-cobordism theorem*, Theorem 6.6) with the null-homotopy of the loop through
+the two points in place of simple connectivity; Hatcher–Wagoner (Chapter V, §1, Proposition 1.2,
+p. 175, and its case `k = 0`, p. 176) place the obstruction to cancelling two critical points of
+adjacent indices in `ℤ[π₁ V]` in this way.
+
+*Needs:* GeometricTopology §§1.5 and 3.3 (tubular neighbourhoods, isotopy extension).
+
 ## Layer 1: pseudo-isotopies and the functional reduction
 
 ### 1.1 The pseudo-isotopy group
@@ -77,12 +125,27 @@ reparametrize it to the constant path), that isotopic diffeomorphisms are pseudo
 that pseudo-isotopy agrees with isotopy on `π₀` exactly when the image of `π₀ P(M)` in
 `π₀ Diff(M)` is trivial.
 
+Prove that the inclusion of `P(M)` into Hatcher–Wagoner's group, the diffeomorphisms f of
+`M × [0, 1]` with `f(x, 0) = (x, 0)` and `pr₂ ∘ f = pr₂` on `∂M × [0, 1]` (Conventions 2), is a
+weak homotopy equivalence, so that the two groups have the same `π₀`. Route: both groups map, by
+taking germs along `∂M × [0, 1]`, to contractible spaces of germs: for `P(M)` the germs of
+isotopies of a collar of `∂M` starting at the identity; for Hatcher–Wagoner's group germs that
+restrict on `∂M × [0, 1]` to an isotopy of `∂M` starting at the identity, these isotopies forming
+a contractible space (Hatcher–Wagoner, Chapter I, §1, Remark, p. 19), and the germs equal to the
+identity on `∂M × [0, 1]` contracting by rescaling in a collar of `∂M`. Both maps are fibrations
+by isotopy extension, with the same fibre, the pseudo-isotopies equal to the identity near
+`∂M × [0, 1]`.
+
 Prove that concordance implies isotopy in codimension at least three: if Q is a compact manifold
 and N a manifold with `dim N ≥ dim Q + 3`, two embeddings `Q → N` that agree near `∂Q` and are
 concordant, that is, joined by an embedding `Q × [0, 1] → N × [0, 1]` that meets `N × {i}` exactly
 in the image of `Q × {i}`, restricts there to the two embeddings and is the product near
-`∂Q × [0, 1]`, are isotopic rel a neighbourhood of `∂Q` (Hudson's theorem, as recalled in Cerf,
-Introduction, Remarque 5, p. 9; Hatcher–Wagoner use it in this relative form, Chapter I, p. 19).
+`∂Q × [0, 1]`, are isotopic rel a neighbourhood of `∂Q` (Hudson, *Concordance, isotopy, and
+diffeotopy*, Theorem 2.1 and Addendum 2.1.2, as stated by Muñoz-Echániz, Theorem 3.1, p. 12, for
+a compact submanifold meeting the boundary of a compact ambient manifold transversally, to which
+this form reduces by cutting N along the boundary of a tubular neighbourhood of the image of a
+collar of `∂Q`; recalled in Cerf, Introduction, Remarque 5, p. 9; Hatcher–Wagoner use it in this
+relative form, Chapter I, p. 19).
 Deduce Hatcher–Wagoner's Lemma 1.1 (Chapter I, §1, p. 18, proved on p. 19): for `dim M ≥ 6`,
 `π₀ P(M)` is abelian. Route: fix `3 ≤ k ≤ dim M − 3`, an ordered Morse function f on M and a
 regular value c separating the critical points of index less than k from the others; both
@@ -91,19 +154,26 @@ least three in M, so the concordance theorem, applied handle by handle with isot
 deforms two pseudo-isotopies F and G within `P(M)` until F is the identity on `A × [0, 1]` and G
 the identity on `B × [0, 1]`, and then F and G commute.
 
-*Needs:* CerfTheory §§1.1–1.3, 3.2a (ordered handle decompositions); GeometricTopology §§3.1–3.3;
-Tau Ceti `TauCeti.RelativeDiff`, `TauCeti.Diff`, `TauCeti.Diffeotopy`.
+*Needs:* CerfTheory §§1.1–1.3, 3.2 and 3.2a (general position of gradient-like fields, ordered
+handle decompositions); GeometricTopology §§1.1, 3.1–3.3; Tau Ceti `TauCeti.RelativeDiff`,
+`TauCeti.Diff`, `TauCeti.Diffeotopy`.
 
 **Checks.**
 - For M a point, `P(M)` is the group of diffeomorphisms of `[0, 1]` fixing `0`, which is convex
   in `C^∞([0, 1], ℝ)` and hence contractible.
+- For `M = [0, 1]` and `0 < ε < 4`, `g(x, t) = (x, t + ε x(1 − x) t(1 − t))` is a diffeomorphism
+  of the square (its t-derivative is at least `1 − ε/4 > 0`) that is the identity on `M × {0}` and
+  preserves levels on `{0, 1} × [0, 1]`, so it lies in Hatcher–Wagoner's group; it preserves levels
+  on no neighbourhood of `{0, 1} × [0, 1]`, so it is not in `P(M)`, and `g · pr₂ = pr₂ ∘ g⁻¹`
+  differs from `pr₂` at every point with `0 < x < 1` and `0 < t < 1`, so it is not in `𝓕(M)`.
 
 ### 1.2 Cerf's functional reduction
 
 Let `P(M)` act on `𝓕(M)` by `g · f = f ∘ g⁻¹`. Prove Cerf's lemma (Introduction, §3, Lemme,
 p. 9; Hatcher–Wagoner, Chapter I, §1, p. 17): `𝓔(M)` is the orbit of `pr₂`, the stabilizer of
 `pr₂` is `J(M)`, and the orbit map has a continuous section (for `f ∈ 𝓔(M)` flow `M × {0}` along
-the normalized gradient of f for a fixed Riemannian metric), so `P(M) ≅ J(M) × 𝓔(M)` as spaces.
+the normalized gradient of f for a product metric on `M × [0, 1]`, so that the section is the
+identity near `∂M × [0, 1]`, where `f = pr₂`), so `P(M) ≅ J(M) × 𝓔(M)` as spaces.
 Deduce `π₀ P(M) ≅ π₀ 𝓔(M) ≅ π₁(𝓕(M), 𝓔(M), pr₂)`, using that `𝓕(M)` is convex, hence
 contractible. Under these bijections composition in `P(M)` corresponds to stacking: for f and g
 equal to `pr₂` near `M × {0, 1}`, `f # g` is `f(x, 2t)/2` for `t ≤ 1/2` and `(1 + g(x, 2t − 1))/2`
@@ -112,8 +182,9 @@ for `t ≥ 1/2`, and the same for paths (Hatcher–Wagoner, Chapter I, §1, p. 1
 *Needs:* §1.1; CerfTheory §§1.3, 2.6; DifferentialGeometry Layer 3 (flows).
 
 **Checks.**
-- For a trivial h-cobordism `M × [0, 1]` the space `𝓔` is nonempty; the s-cobordism theorem
-  (WhiteheadTorsionAndSCobordism §5.4) is the statement that, for an h-cobordism of dimension at
+- For a trivial h-cobordism `M × [0, 1]` the space `𝓔` is nonempty; a triad is a product exactly
+  when its space of functions without critical points is nonempty (Cerf, Introduction, §3,
+  p. 10), so the s-cobordism theorem is the statement that, for an h-cobordism of dimension at
   least six, `𝓔 ≠ ∅` exactly when its torsion vanishes, the "zero-parameter" case of the question
   asked here.
 
@@ -124,7 +195,9 @@ for `t ≥ 1/2`, and the same for paths (Hatcher–Wagoner, Chapter I, §1, p. 1
 Define the codimension of a critical point, of a critical value and of a function, and the
 strata `𝓕⁰, 𝓕¹, 𝓕²` (Cerf, Chapter I, §3.1, pp. 22–25; Hatcher–Wagoner,
 Chapter I, §2, p. 20). Prove the normal forms of critical points of codimension 0, 1, 2 (Morse,
-birth–death and swallowtail `−x₁² − ⋯ − x_i² + x_(i+1)² + ⋯ + x_(n−1)² ± x_n⁴`) and the
+birth–death and swallowtail `−x₁² − ⋯ − x_i² + x_(i+1)² + ⋯ + x_n² ± x_(n+1)⁴`, in local
+coordinates of the `(n + 1)`-manifold `M × [0, 1]`; Hatcher–Wagoner, Chapter I, §2, p. 21, index
+the same way, while Cerf's n is the dimension of the triad) and the
 classification of `𝓕²` into six cases: a swallowtail point; two birth points at distinct levels; a
 birth point and a double critical value of two Morse points; a birth point and a Morse point at
 the same level; a triple critical value; two double critical values (Cerf, Chapter I, §3.1,
@@ -158,8 +231,15 @@ polynomials have degree at most four, and in each chart the universal family ove
 space of their coefficients is a submersion onto the partial spatial jets through order four, so
 by Sard's theorem (DifferentialGeometry §10.2) almost every small coefficient vector gives a
 family transverse to the strata on that chart's compact piece; transversality on the charts
-already treated persists under the later, smaller perturbations by openness. Deduce that two-parameter families transverse to the strata of codimension
-at most two are dense among families with given generic boundary path, that their singular set in
+already treated persists under the later, smaller perturbations by openness. These conditions
+concern one point at a time; the coincidences of critical values are made transverse in a second
+step, as in the generic approximation of CerfTheory §2.5: add `Σ_i a_i β_i(x)`, multiplied by
+the same cutoff of the parameters, with `β_i` bump functions equal to `1` near the branches of
+critical points over the finitely many pieces of the square and the constants `a_i` small and
+chosen by Sard's theorem applied to the map sending a parameter and the `a_i` to the differences
+of the critical values at those branches. Deduce that two-parameter families transverse to the
+strata of codimension at most two are dense among families with given generic boundary path, that
+their singular set in
 the parameter square is a union of fold curves (births and deaths) with isolated swallowtail
 (dovetail) points, curves of double values with isolated triple points and isolated
 intersections, and that every generic path in the square crosses these transversally
@@ -202,7 +282,7 @@ Cerf's Introduction, §5, pp. 11–12. Prove Hatcher–Wagoner's deformations of
 points (§2, p. 180), the two-index reduction (§3, p. 184), the butterfly and the
 elliptic umbilic (§4, p. 199) and the elimination of dovetails (§5, p. 206).
 
-*Needs:* §§2.1–2.3; CerfTheory §§3.2a, 3.4; WhiteheadTorsionAndSCobordism §5.2.
+*Needs:* §§0.1–0.2, 2.1–2.3; CerfTheory §§3.2a, 3.4.
 
 **Checks.**
 - The swallowtail lemma deforms, rel its ends, a graphic in which a birth and a death of
@@ -237,7 +317,7 @@ index i below its level and the q of index `i + 1` above it (Cerf, Chapter V, 2.
 Prove Cerf's Théorème 2 (Chapter V, 2.1, p. 100): if `n ≥ 6`, V is simply connected and
 `2 ≤ i ≤ n − 3`, then `𝓖_i` is path-connected, using the beak and swallowtail lemmas.
 
-*Needs:* §3.1.
+*Needs:* §§2.4, 3.1.
 
 ### 3.3 The nerve and the algebraic lemma
 
@@ -256,12 +336,15 @@ at least five, `P(V)` is connected. Deduce Corollaire 2 (p. 8): for `n ≥ 6`,
 `π₀ Diff⁺(Dⁿ) = 0` (`natCard_zerothHomotopy_diff_closedBall`, in the form that `Diff(Dⁿ)` has
 exactly two path components, those of the identity and of a reflection),
 `π₀ Diff⁺(Sⁿ⁻¹) ≅ Γₙ`, and `π₁ Diff⁺(Sⁿ⁻¹)` is an extension of `Γₙ₊₁`, that is, maps onto it.
-The first clause holds because a diffeomorphism of `Dⁿ` is isotopic to one that is the identity
-on the ball of radius `1/2`, whose restriction to the remaining annulus is a pseudo-isotopy of
-`Sⁿ⁻¹`; the other two follow from the first, in dimensions n and `n + 1`, and the exact sequence
-`π₁ Diff⁺(Sⁿ⁻¹) → π₀ Diff⁺(Sⁿ) → π₀ Diff⁺(Dⁿ) → π₀ Diff⁺(Sⁿ⁻¹) → Γₙ → 0` stated there.
+Here `Γₙ` is the cokernel of the restriction `π₀ Diff⁺(Dⁿ) → π₀ Diff⁺(Sⁿ⁻¹)`. The first clause
+holds because an orientation-preserving diffeomorphism of `Dⁿ` is isotopic to one that is the
+identity on the ball of radius `1/2`, whose restriction to the remaining annulus is a
+pseudo-isotopy of `Sⁿ⁻¹`; the other two follow from the first, in dimensions n and `n + 1`, and
+the exact sequence `π₁ Diff⁺(Sⁿ⁻¹) → π₀ Diff⁺(Sⁿ) → π₀ Diff⁺(Dⁿ) → π₀ Diff⁺(Sⁿ⁻¹) → Γₙ → 0`
+stated there.
 
-*Needs:* §§1.2, 3.1–3.3.
+*Needs:* §§1.2, 3.1–3.3; GeometricTopology §§1.1 and 3.3 (collars, isotopy extension and the disc
+theorem).
 
 **Checks.**
 - Simple connectivity is needed (Cerf, Introduction, Remarque 6, p. 9, citing Siebenmann's
@@ -285,8 +368,7 @@ Hatcher–Wagoner and Singh write `Wh₁(π₁ M; ℤ/2 × π₂ M)`. Prove func
 of order two generated by `{−1, −1}`, and §6.12 that `{−1, −1} = w₁₂(1)⁴` over ℤ) and
 `Wh₁⁺(1; Γ) = 0`.
 
-*Needs:* AlgebraicKTheory §§5.1–5.2; K2SymbolsBrauer §§6.12, 12.10; WhiteheadTorsionAndSCobordism
-§1.1.
+*Needs:* AlgebraicKTheory §§5.1–5.2; K2SymbolsBrauer §§6.12, 12.10.
 
 ### 4.2 The first obstruction Σ
 
@@ -297,7 +379,7 @@ multi-level words, §2, p. 98), the presentations of `Wh₂` and the constructio
 their invariance (Chapter IV, §§2–3, pp. 131–171). Prove that Σ is a surjective homomorphism for
 `dim M ≥ 5` (main theorem, p. 11).
 
-*Needs:* §§1.2, 2.3–2.4, 4.1; WhiteheadTorsionAndSCobordism §§5.1–5.3; CerfTheory §3.2a.
+*Needs:* §§0.1–0.2, 1.2, 2.3–2.4, 4.1; CerfTheory §3.2a.
 
 ### 4.3 The second obstruction and the exact sequence
 
@@ -311,25 +393,27 @@ invariant x (Chapter VII, Proposition 5, p. 227; Singh, §8, p. 33); its end lie
 Prove Igusa's exact sequence for compact connected M of dimension `n ≥ 6`:
 `K₃(ℤ[π]) --χ--> Wh₁⁺(π; ℤ/2 × π₂ M) --ρ--> π₀ P(M) --Σ--> Wh₂(π) → 0`. It includes that the
 element realised by x depends only on the class of x in `Wh₁⁺`, that ρ is a homomorphism and that
-its image is `ker Σ`. Here χ is Igusa's homomorphism, natural in M, whose component in
-`Wh₁⁺(π; π₂ M)` passes through the cap product with the first k-invariant `k₁ M ∈ H³(π; π₂ M)`
-(Igusa, *Second obstruction to pseudoisotopy I*, §2, p. 14). When `k₁ M` vanishes, `χ = 0` and
-the sequence splits by a homomorphism `Θ_σ : π₀ P(M) → Wh₁⁺(π; ℤ/2 × π₂ M)` depending on a section
-σ of the second Postnikov stage of M over the first, the restriction of `Θ_σ` to `ker Σ` being
+its image is `ker Σ`. Here χ is Igusa's homomorphism of 1984, natural in M, and constructing it,
+with both its components, is part of this target; the 1984 construction is cited here through
+Singh, §1, p. 3, and Igusa's 2021 paper, by which the component of χ in `Wh₁⁺(π; π₂ M)` passes
+through the cap product with the first k-invariant `k₁ M ∈ H³(π; π₂ M)` of §4.5 (Igusa,
+*Second obstruction to pseudoisotopy I*, §2, p. 14). When `k₁ M` vanishes, `χ = 0` and the
+sequence splits by a homomorphism `Θ_σ : π₀ P(M) → Wh₁⁺(π; ℤ/2 × π₂ M)` depending on a section σ
+of the second Postnikov stage of M over the first (§4.5), the restriction of `Θ_σ` to `ker Σ` being
 Hatcher–Wagoner's Θ and independent of σ (Igusa, as restated in Singh, arXiv:2111.15658v3, §1,
 p. 3). Hatcher–Wagoner's main theorem (p. 11), that `Σ ⊕ Θ` is an isomorphism for `dim M ≥ 7`
 (with the note added in proof lowering this to 6), is the case `k₁ M = 0`; their definition of Θ
 is valid only in that case (Singh, §8, p. 33).
 
-*Needs:* §§4.1–4.2; GeneralAlgebraicKTheory Layer 3 (Quillen K-theory of rings); AlgebraicTopology
-§§8.19–8.20 (twisted Eilenberg–MacLane fibrations and Postnikov sections, for the first k-invariant).
+*Needs:* §§4.1–4.2, 4.5; GeneralAlgebraicKTheory Layer 3 (Quillen K-theory of rings).
 
 ### 4.4 Consequences
 
 Prove the product and duality formulae (Chapter VIII, p. 231; Part II, §4, p. 264) and the
 comparison of pseudo-isotopy with isotopy through the restriction `P(M) → Diff(M)` (Part II,
 §5, p. 271). Recover Cerf's theorem in the simply connected case from Layer 4 when
-`dim M ≥ 6` (both outer groups vanish), consistently with §3.4.
+`dim M ≥ 6` (the groups `Wh₁⁺(1; ℤ/2 × π₂ M)` and `Wh₂(1)` on either side of `π₀ P(M)` vanish
+by §4.1), consistently with §3.4.
 
 *Needs:* §§3.4, 4.1–4.3.
 
@@ -338,21 +422,48 @@ comparison of pseudo-isotopy with isotopy through the restriction `P(M) → Diff
   finitely generated (Hatcher–Wagoner, Introduction, p. 12): the second obstruction does not
   behave additively under connected sum.
 
+### 4.5 The first k-invariant
+
+Let M be a connected manifold with fundamental group π, `K = Sing M` its singular Kan complex and
+`q : P₂K → P₁K` the map of Postnikov sections of AlgebraicTopology §8.20, so that `|P₁K|` is a
+`K(π, 1)` and `|P₂K|` has the homotopy groups of M in degrees one and two and no others. Replace
+the realization of q by its mapping-path fibration (AlgebraicTopology §5.5), a Serre fibration
+whose fibre is simply connected, with `π₂` isomorphic to `π₂ M` and no higher homotopy; its fibre
+transport makes `π₂ M` the local system on `|P₁K|` given by the action of π. Define the first
+k-invariant `k₁ M ∈ H³(π; π₂ M)`, written for `H³(|P₁K|; π₂ M)` with these local coefficients, as
+the first obstruction to a section of this fibration (AlgebraicTopology §8.9; Singh, §2.4,
+Definition 2.11, pp. 11–12). Prove that it does not depend on the choices made, and that it
+vanishes exactly when the fibration has a section, that is, when the realization of q has a
+section up to homotopy: the fibre has no homotopy above degree two, so the obstructions in higher
+degrees have zero coefficients. These sections are the σ of §4.3.
+
+*Needs:* AlgebraicTopology §§5.5, 8.9 and 8.20.
+
+**Checks.**
+- For `M = ℝP² × D⁴`, of dimension six, π is `ℤ/2` acting on `π₂ M ≅ ℤ` by `−1` (the antipodal
+  map of `S²` has degree `−1`), `H³(ℤ/2; ℤ⁻) ≅ ℤ/2`, and `k₁ M` is its nonzero element: a section
+  would make `H³(|P₁K|; ℤ/2) = H³(ℝP^∞; ℤ/2) ≠ 0` inject into `H³(|P₂K|; ℤ/2)`, which injects into
+  `H³(M; ℤ/2) = 0` because `M → |P₂K|` is 3-connected (an isomorphism on `π₁` and `π₂`, with no
+  `π₃` in the target). A definition that ignored the action would land in `H³(ℤ/2; ℤ) = 0`.
+
 ## Scope and ownership
 
-This roadmap owns the pseudo-isotopy groups, the codimension-three concordance theorem with
+This roadmap owns the handle chain complex over `ℤ[π]` and the Whitney trick with fundamental
+group in the form Layers 2 and 4 use (Layer 0), the pseudo-isotopy groups and their comparison
+with Hatcher–Wagoner's, the codimension-three concordance theorem with
 Hatcher–Wagoner's Lemma 1.1, and Cerf's functional reduction (Layer 1),
 two-parameter Cerf theory on triads with frozen vertical boundary: the codimension-two strata,
 generic two-parameter families, gradient-like fields in families with Hatcher–Wagoner's
 independence and ordering results, and the semi-local lemmas of Cerf and Hatcher–Wagoner
 (Layer 2), Cerf's pseudo-isotopy theorem with its corollaries for discs and spheres (Layer 3), and
-the groups `Wh₂`, `Wh₁⁺`, the obstructions Σ and Θ, the realisation map ρ and the
-Hatcher–Wagoner–Igusa exact sequence for `π₀ P(M)` (Layer 4).
+the groups `Wh₂`, `Wh₁⁺`, the obstructions Σ and Θ, the realisation map ρ, the first k-invariant
+and the Hatcher–Wagoner–Igusa exact sequence for `π₀ P(M)` (Layer 4).
 
 It does not own: one-parameter Cerf theory, the parametrized birth–death normal form, relative
 jet transversality through order three, generic paths, gradient-like fields and the
-handle-move theorem (CerfTheory); the Whitehead group, the handle chain complex and the
-s-cobordism theorem (WhiteheadTorsionAndSCobordism); the Steinberg group and `K₂`
+handle-move theorem (CerfTheory); the Whitehead group, Whitehead torsion, the s-cobordism
+theorem and the full handle theory of h-cobordisms with fundamental group, of which Layer 0 states
+a part (WhiteheadTorsionAndSCobordism); the Steinberg group and `K₂`
 (AlgebraicKTheory), the computation `K₂(ℤ) = ℤ/2` (K2SymbolsBrauer) and Quillen's higher
 K-groups (GeneralAlgebraicKTheory); the stable
 four-dimensional pseudo-isotopy theorem and nested-eye families in dimension four
@@ -382,11 +493,6 @@ relative jet transversality through order three and birth–death genericity of 
 without critical points), §§3.1–3.4 (gradient-like fields, Morse–Smale data, handle moves and their
 effect along generic paths).
 
-### From TauCetiRoadmap.WhiteheadTorsionAndSCobordism
-
-§1.1 (Whitehead groups), §§5.1–5.3 (handle chain complex, Whitney trick with fundamental group,
-handle trading), §5.4 (the s-cobordism theorem).
-
 ### From TauCetiRoadmap.AlgebraicKTheory
 
 §§1.1–1.3 (elementary matrices), §§5.1–5.2 (Steinberg groups, `K₂`).
@@ -402,11 +508,14 @@ Layer 3 (Quillen K-theory of rings, for `K₃(ℤ[π])`).
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
-§§8.19–8.20 (twisted Eilenberg–MacLane fibrations and Postnikov sections of Kan complexes).
+§§4.1–4.3 (cellular chains, lifted CW structures on covers), §5.5 (mapping-path fibrations and
+fibre transport), §8.9 (obstructions to sections with local coefficients), §8.20 (Postnikov
+sections of Kan complexes).
 
 ### From TauCetiRoadmap.GeometricTopology
 
-§§3.1–3.3 (the diffeomorphism group, smooth families, isotopy extension).
+§1.1 (collars), §1.5 (tubular neighbourhoods), §§3.1–3.3 (the diffeomorphism group, smooth
+families, isotopy extension and the disc theorem).
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
@@ -417,7 +526,8 @@ Layer 3 (flows of vector fields), §10.2 (Sard's theorem).
 - J. Cerf, [*La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*](http://www.numdam.org/item/PMIHES_1970__39__5_0/), Publ. Math.
   IHÉS 39 (1970) 5–173, cited in its own pagination (pp. 7–173): Introduction, Définition 2, p. 7,
-  Théorème 0 and Corollaire 2, p. 8, Remarques 5 and 6 and Lemme, p. 9, §5, pp. 11–12; Chapter I,
+  Théorème 0 and Corollaire 2, p. 8, Remarques 5 and 6 and Lemme, p. 9, §3, p. 10, §5,
+  pp. 11–12; Chapter I,
   §3.1, pp. 22–25, and Appendice, §1, §3.2, Lemme 1, p. 26; Chapter II, 4.1; Chapter III, 1.3
   and 2.4; Chapter IV, §§1–4; Chapter V, 1.1 (Définitions 1 and 2, p. 95, Théorèmes 1 and 1′,
   p. 96) and 2.1 (Théorème 2, p. 100); Chapter VI, §3; Chapter VII, §§1–4.
@@ -425,16 +535,27 @@ Layer 3 (flows of vector fields), §10.2 (Sard's theorem).
   manifolds*](http://www.numdam.org/item/AST_1973__6__1_0/), Astérisque 6 (1973), cited in its
   own pagination: Introduction, pp. 9–12 (definitions, the groups `Wh₂` and `Wh₁⁺`, the main
   theorem with the note added in proof); Chapter I, §§1–8, pp. 16–78, with Lemma 1.1, p. 18,
-  proved on p. 19; Chapters II–VIII, pp. 79–235, with Chapter VII, Proposition 5, p. 227;
-  Part II (Hatcher), §§2, 4, 5, pp. 244–275.
+  proved on p. 19, the Remark on p. 19 and the normal forms of §2, p. 21; Chapters II–VIII,
+  pp. 79–235, with Chapter II, §1, Lemma 1.2, p. 80, and §2, p. 98, Chapter V, §1,
+  Proposition 1.2, pp. 175–176, and Chapter VII, Proposition 5, p. 227; Part II (Hatcher), §§2, 4,
+  5, pp. 244–275.
 - O. Singh, [*Pseudo-isotopies and diffeomorphisms of 4-manifolds*](https://arxiv.org/abs/2111.15658v3),
   arXiv:2111.15658v3, §1 (Introduction, p. 3): the statement of Igusa's exact sequence, the
-  vanishing of χ and the splitting when `k₁ = 0`; §8, p. 33: the realisation of the generators of
+  vanishing of χ and the splitting when `k₁ = 0`; §2.4, Definition 2.11, pp. 11–12: Postnikov
+  towers and the first k-invariant; §8, p. 33: the realisation of the generators of
   `Wh₁⁺` and the remark that Hatcher–Wagoner's definition of Θ is valid only when `k₁ = 0`.
 - K. Igusa, *What happens to Hatcher and Wagoner's formula for `π₀ C(M)` when the first Postnikov
   invariant of M is nontrivial?*, in Algebraic K-Theory, Number Theory, Geometry and Analysis,
-  Lecture Notes in Math. 1046, Springer (1984): the exact sequence of §4.3 and the homomorphism χ,
-  cited through Singh and through Igusa's paper below.
+  Lecture Notes in Math. 1046, Springer (1984), pp. 104–172: the exact sequence of §4.3 and the
+  homomorphism χ, cited through Singh and through Igusa's paper below.
 - K. Igusa, [*Second obstruction to pseudoisotopy I*](https://arxiv.org/abs/2110.09659v1),
   arXiv:2110.09659v1, Introduction, p. 2 (the exact sequence with χ) and §2, p. 14 (the component
   of χ in `Wh₁⁺(π; π₂ M)` through the cap product with `k₁`).
+- J. F. P. Hudson, *Concordance, isotopy, and diffeotopy*, Ann. of Math. (2) 91 (1970), 425–448:
+  Theorem 2.1 and Addendum 2.1.2, the smooth concordance theorem in codimension at least three,
+  cited through Muñoz-Echániz below.
+- S. Muñoz-Echániz, [*A Weiss–Williams theorem for spaces of embeddings and the homotopy type of
+  spaces of long knots*](https://arxiv.org/abs/2311.05541v3), arXiv:2311.05541v3, Theorem 3.1,
+  p. 12: Hudson's theorem for a compact submanifold meeting the boundary transversally.
+- J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press (1965): Theorem 6.6,
+  the Whitney trick.
