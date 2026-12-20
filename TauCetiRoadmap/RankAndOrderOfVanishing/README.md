@@ -1,4 +1,4 @@
-# Roadmap: rank and order of vanishing for rational elliptic curves
+# Roadmap: rank and order of vanishing
 
 **Summary.** For an elliptic curve `E` over `ℚ`, the rank part of the conjecture of Birch and
 Swinnerton-Dyer says that the rank of the Mordell–Weil group `E(ℚ)` equals the order of vanishing of

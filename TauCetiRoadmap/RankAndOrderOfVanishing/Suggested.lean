@@ -17,7 +17,7 @@ public import TauCeti.NumberTheory.LSeries.EntireExtension
 public import TauCeti.NumberTheory.ModularForms.Fricke.Matrix
 
 /-!
-# Rank and order of vanishing for rational elliptic curves: target signatures
+# Rank and order of vanishing: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti, with the few definitions they need.
@@ -48,7 +48,7 @@ noncomputable section
 open Complex Polynomial Filter Topology
 open scoped ModularForm
 
-namespace TauCetiRoadmap.RankAndOrderOfVanishingForRationalEllipticCurves
+namespace TauCetiRoadmap.RankAndOrderOfVanishing
 
 /-! ## Layer 1: orders of Dirichlet series under continuation -/
 
@@ -249,4 +249,4 @@ theorem rankEquality_of_jointStatements_of_uniformPrimeCount (hA : ArithmeticJoi
     InternalRankStatement E ∧ MeromorphicRankStatement E ∧ E.WeakBirchSwinnertonDyer := by
   sorry
 
-end TauCetiRoadmap.RankAndOrderOfVanishingForRationalEllipticCurves
+end TauCetiRoadmap.RankAndOrderOfVanishing
