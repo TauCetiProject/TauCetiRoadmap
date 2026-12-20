@@ -861,7 +861,11 @@ representative `f` of `φ` that is a train track map:
 - `λ(ψ * φ * ψ⁻¹) = λ(φ)`, and `λ(φ) = 1` iff `φ` has finite order (`eigenvalue_eq_one_iff`).
 
 These statements are proved here, from the train track property of `f` (§5.1) and the growth rate
-of §2.3, as in the sketch below.
+of §2.3, as in the sketch below. bestvina11 states them for metric graphs, as statements on the
+displacement `log λ` of a class in the Lipschitz metric on outer space, which is not in scope:
+Corollary 7 and its proof, that a legal loop has its length multiplied by exactly `λ ^ k`;
+Remark 8, that a graph with a train track map has the least displacement of the class; and
+§3.1, that a class fixing a point of outer space has finite order.
 
 `Suggested.lean` states the second item as `λ(f) ≤ λ(f')` for every irreducible representative
 `f'` of `φ`, and writes `λ(φ)` as `λ(f)` in the items after it.
@@ -1040,5 +1044,6 @@ Layers 2–7.
 - **lyman22.** R. A. Lyman, *Train track maps on graphs of groups*, Groups Geom. Dyn. 16 (2022),
   1389–1422, arXiv:2102.02848. §2, for graphs with trivial vertex and edge groups.
 - **bestvina11.** M. Bestvina, *A Bers-like proof of the existence of train tracks for free
-  group automorphisms*, Fund. Math. 214 (2011), 1–12.
+  group automorphisms*, Fund. Math. 214 (2011), 1–12, arXiv:1001.0325. Corollary 7, Remark 8
+  and §3.1, in the numbering of arXiv:1001.0325v2.
 - **seneta06.** E. Seneta, *Non-negative Matrices and Markov Chains*, Springer (2006).
