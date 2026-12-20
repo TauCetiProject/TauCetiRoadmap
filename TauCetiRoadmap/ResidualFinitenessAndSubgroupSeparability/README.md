@@ -1382,7 +1382,7 @@ FuchsianOrbifoldsPartII Layers 0 and 3; FreeGroupsAndLimitGroups Layer 6.
   property (LR) of surface groups (§12.5), and LERF of finitely generated Fuchsian groups
   (§12.6).
 
-Further applications, outside this roadmap, on the path to Agol's virtual Haken theorem:
+Further consumers, on the path to Agol's virtual Haken theorem:
 
 - **RightAngledArtinGroupsAndSpecialCubeComplexes** (special cube complexes, the Haglund–Wise
   canonical completion and retraction, separability of quasiconvex subgroups, RFRS): the
@@ -1407,7 +1407,14 @@ Further applications, outside this roadmap, on the path to Agol's virtual Haken 
   3-manifold groups): separability, RF and LERF (§§1.2, 1.3, 1.5); separability across finite
   index (§2.2); Selberg's lemma for Kleinian groups (§3.3); the virtual-fibre lemma (§5.2); free
   groups are LERF (§7.2); Burns–Romanovskii (§8.2), for the reduction to freely indecomposable
-  groups.
+  groups;
+- **TamenessAndTheCoveringTheorem** (the subgroup dichotomy and the covering theorem): LERF
+  (§1.5); Selberg's lemma for Kleinian groups (§3.3); the virtual-fibre separability lemma (§5.2);
+  Burns–Romanovskii (§8.2);
+- **VirtualFibering** (Agol's RFRS criterion): groups in which finitely generated subgroups are
+  virtual retracts (§6.2);
+- **SurfaceSubgroupsOfHyperbolicThreeManifolds** (surfaces of one immersed slope in cusped
+  manifolds): free groups are LERF (§7.2) and Scott's criterion (§10.2).
 
 ## Scope and ownership
 
