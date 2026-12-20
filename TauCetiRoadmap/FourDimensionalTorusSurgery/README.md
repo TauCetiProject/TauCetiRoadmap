@@ -386,7 +386,7 @@ Throughout, `X` is a boundaryless smooth four-manifold, Hausdorff and second cou
 Prove:
 
 - **Slope theorem.** If `surgerySlope A = surgerySlope A'` then `X_A ≃ X_{A'}`
-  (`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq`; Gompf–Stipsicz, Section 8.3): `A' = A B` with
+  (`TorusSurgery.nonempty_diffeomorph_of_surgerySlope_eq`; Gompf–Stipsicz, Section 3.3): `A' = A B` with
   `B ∈ meridianStabilizer` (§0.2), and `L_B` extends over the cap (§0.3), so §1.4's cap
   automorphism applies. Define `TorusSurgery Φ s` for a slope `s` as `X_A` for a chosen
   `A ∈ SL₃(ℤ)` with `surgerySlope A = s` (§0.2); the choice changes it only up to diffeomorphism.
@@ -950,8 +950,9 @@ Rational symmetric forms and their signature (§4.4).
 ## References
 
 - R. E. Gompf and A. I. Stipsicz, *4-Manifolds and Kirby Calculus*, Graduate Studies in
-  Mathematics 20, AMS, 1999, Section 8.3, pp. 310–311 (logarithmic transforms; dependence on the image of the
-  meridian), cited in §2.1.
+  Mathematics 20, AMS, 1999, Section 3.3 ("Logarithmic transformation", from p. 82: the transform and
+  its dependence on the image of the meridian), cited in §2.1; Kirby diagrams of logarithmic transforms
+  are in Chapter 8 (Figures 8.25 and 8.26).
 - R. Fintushel and R. J. Stern, *Knots, links, and 4-manifolds*, Invent. Math. 134 (1998),
   363–400, Section 1 (the definition of knot surgery `X_K` and the paragraph after it: homology,
   intersection pairing and simple connectivity), cited in §5.2.
