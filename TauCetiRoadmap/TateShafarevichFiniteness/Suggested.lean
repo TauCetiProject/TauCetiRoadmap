@@ -14,7 +14,7 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Ample
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Mumford
 
 /-!
-# Torsor points and pairing increments for Tate–Shafarevich classes: target signatures
+# Finiteness of Tate–Shafarevich groups: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
@@ -58,7 +58,7 @@ Not statable at the pins:
 
 noncomputable section
 
-namespace TauCetiRoadmap.TorsorPointsAndPairingIncrementsForTateShafarevichClasses
+namespace TauCetiRoadmap.TateShafarevichFiniteness
 
 universe u
 
@@ -292,4 +292,4 @@ theorem finrank_tateModule_pSelmer_of_periodBound (h : PeriodBound.{u}) {K : Typ
       Module.finrank ℤ (RationalPoints A) := by
   sorry
 
-end TauCetiRoadmap.TorsorPointsAndPairingIncrementsForTateShafarevichClasses
+end TauCetiRoadmap.TateShafarevichFiniteness

@@ -1,4 +1,4 @@
-# Roadmap: torsor points and pairing increments for Tate–Shafarevich classes
+# Roadmap: finiteness of Tate–Shafarevich groups
 
 **Summary.** This roadmap reduces the finiteness of Tate–Shafarevich groups of abelian varieties over number fields to a bound on the periods of geometrically simple, principally polarised varieties, and develops the descent theory at a prime power that finiteness yields. It contains neither the points of torsors nor pairing increments: the title names the argument of a machine-written manuscript that aims at the period bound by following the points of a torsor of large period at one prime and bounding the increments of a pairing between them, and no roadmap of the repository states those objects (Downstream consumers, below). No case of the conjecture is proved: the period bound is a predicate.
 
