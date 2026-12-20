@@ -244,6 +244,21 @@ Weil restriction along `k → k[t]/(t^N)` of the base change of `SL₂`. -/
 abbrev jetSL₂ (N : ℕ) : Type u :=
   TauCeti.Algebra.WeilRestriction k (jetAlgebra k N) (jetAlgebra k N ⊗[k] slTwoCoordinate k)
 
+/-- **Jet-group cohomology as relative Lie algebra cohomology (5.2), reductive case.** Over a
+field of characteristic zero, the rational cohomology of the jet group `J_N SL₂` with trivial
+coefficients is the cohomology of `𝔰𝔩₂[t]/t^N` relative to the constant jets `𝔰𝔩₂`, with trivial
+coefficients: `Hⁿ(J_N SL₂, k) ≅ Hⁿ(𝔰𝔩₂[t]/t^N, 𝔰𝔩₂; k)`. This is 5.2's comparison for `G = SL₂`,
+where the Levi complement is `G` itself, so `𝔩 = 𝔤`. -/
+theorem nonempty_rationalCohomology_jetSL₂_addEquiv_relativeCohomology [CharZero k] (N : ℕ)
+    [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} k (jetSL₂ k N))] (n : ℕ) :
+    Nonempty
+      (rationalCohomology.{u, w} k (jetSL₂ k N) (TauCeti.ComoduleCat.trivial k _) n ≃+
+        TauCeti.LieModule.Cohomology.relativeCohomology k
+          (TrivialLieModule k (jetAlgebra k N ⊗[k] LieAlgebra.SpecialLinear.sl (Fin 2) k) k)
+          (LieAlgebra.ExtendScalars.map (Algebra.ofId k (jetAlgebra k N))
+            (LieHom.id : LieAlgebra.SpecialLinear.sl (Fin 2) k →ₗ⁅k⁆ _)).range n) :=
+  sorry
+
 /-- **Jet groups have higher cohomology (5.2).** Over a field of characteristic zero, for every
 `N ≥ 2` the jet group `J_N SL₂` has nonzero rational cohomology with trivial coefficients in some
 positive degree (in degree `3(N − 1)`, the top degree of `t𝔰𝔩₂[t]/t^N`), although

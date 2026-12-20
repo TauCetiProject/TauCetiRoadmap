@@ -1031,7 +1031,9 @@ cohomology: `H^d(J_N G, k) ≅ k` in the top degree `d = (N − 1) dim 𝔤`. Ro
 `tr(ad x) = 0` for every `x ∈ 𝔫`, and therefore the differential `C^{d−1}(𝔫, k) → C^d(𝔫, k)`
 vanishes; hence `H^d(𝔫, k) = (Λ^d 𝔫)^*` is one-dimensional. The constant `𝔤` acts on it by
 `−tr(ad z|_𝔫)`, which is `0` because `𝔤` is perfect, so `G` (connected) acts trivially (3.2).
-`Suggested.lean` states the case `G = SL₂` as `exists_nontrivial_rationalCohomology_jetSL₂`.
+`Suggested.lean` states the case `G = SL₂`, with trivial coefficients, of the comparison as
+`nonempty_rationalCohomology_jetSL₂_addEquiv_relativeCohomology` and of the nonvanishing as
+`exists_nontrivial_rationalCohomology_jetSL₂`.
 
 **Checks.**
 
