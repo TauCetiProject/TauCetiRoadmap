@@ -314,8 +314,9 @@ cofree acyclicity, derived-functor comparison); SpectralSequencesAndConvergenceP
 ### Examples
 
 For `G = 𝔾_a` over `ℚ`, the class of `x ∈ k ⊗ k[x]` generates `H¹(𝔾_a, ℚ)`; Layer 3 shows
-`Hⁿ(𝔾_a, ℚ) = 0` for `n ≥ 2`. Over `𝔽_p` the same group has `H²(𝔾_a, 𝔽_p) ≠ 0` (Jantzen I.4.27),
-so nothing in Layer 1 sees the characteristic.
+`Hⁿ(𝔾_a, ℚ) = 0` for `n ≥ 2`. Over `𝔽_p` the same group has `H²(𝔾_a, 𝔽_p) ≠ 0` (Jantzen I.4.27):
+the statements of Layer 1 hold in every characteristic, while the cohomology groups they are
+about depend on it.
 
 ### Dependencies
 
