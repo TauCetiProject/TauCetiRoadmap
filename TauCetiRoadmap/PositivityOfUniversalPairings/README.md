@@ -1739,10 +1739,9 @@ separates them.
 
 - No roadmap consumes this one: it is an endpoint of the family of 3-manifold roadmaps.
 - TopologicalQuantumFieldTheories §3.2 states that a combination of bordisms with zero Gram norm
-  vanishes in every unitary TQFT. That roadmap leaves universal pairings, their positivity in every
-  dimension and every statement about them to this one, which plans dimensions at most four (Scope
-  and ownership); Theorem A (§12.3) and §§14.3–14.5 are the statements a reader of that roadmap is
-  sent to.
+  vanishes in every unitary TQFT. That roadmap leaves universal pairings in dimensions at most four,
+  their positivity and every statement about them to this one (Scope and ownership); Theorem A
+  (§12.3) and §§14.3–14.5 are the statements a reader of that roadmap is sent to.
 
 ## Scope and ownership
 
