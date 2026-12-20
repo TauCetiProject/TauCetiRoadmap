@@ -1,0 +1,3007 @@
+[[section]]
+key = "CertifiedModularFunctionComputation.4.2"
+from_fp = "3bf17cba550c"
+to_fp = "c4bfcf0b7a11"
+fp_rule = 1
+kind = "editorial"
+note = "Raw-function qExpansion_coeff_unique now cited from Mathlib instead of Tau Ceti, same name and premises (analytic cusp function, HasSum at every tau)."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.1"
+from_fp = "4de4a2cb4f03"
+to_fp = "d1d40f33d86f"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.2"
+from_fp = "caeb19f9f0de"
+to_fp = "059598a9389b"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.3"
+from_fp = "421466b19046"
+to_fp = "76dbdc93e24d"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.4"
+from_fp = "954ec31d7401"
+to_fp = "067d4b66fe67"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.5"
+from_fp = "ca633d49de3c"
+to_fp = "76d8c1022765"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.1"
+from_fp = "bbd6a6614bb0"
+to_fp = "81b93fbc6101"
+fp_rule = 1
+kind = "strengthened"
+note = "Text and Needs replace the char-0 supplier faithfullyFlat_of_injective_of_charZero by CommHopfAlgCat.Hom.faithfullyFlat_of_injective, a different any-field result."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.2"
+from_fp = "03169808ce0a"
+to_fp = "28f12fe24c9e"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.3"
+from_fp = "722e52351709"
+to_fp = "953322cf5276"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.4"
+from_fp = "526bc2091745"
+to_fp = "a364e48e7cf2"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.5"
+from_fp = "527e6a4046f3"
+to_fp = "042c07a9ca10"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.6"
+from_fp = "6031c1ff9667"
+to_fp = "4322b0364619"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.1"
+from_fp = "5b831184fefa"
+to_fp = "56aee6bc053a"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.2"
+from_fp = "b1b2523474c5"
+to_fp = "c63cd0e71e13"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.3"
+from_fp = "252469e74428"
+to_fp = "825b1cec43b4"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.3.1"
+from_fp = "43ff2d45b28e"
+to_fp = "45d49b44d55d"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.3.2"
+from_fp = "77128e9ad3cb"
+to_fp = "9cd139e40399"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.4"
+from_fp = "866e0bb1bb8a"
+to_fp = "2951cbbfcbd4"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.1"
+from_fp = "584fd03c23e2"
+to_fp = "41a79d266472"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.2"
+from_fp = "2e5e70cdee54"
+to_fp = "c433b4ceb18a"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.3"
+from_fp = "cabc213665b0"
+to_fp = "4e58b70ed779"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4"
+from_fp = "9ba28044fcd6"
+to_fp = "28163b5d7624"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.1"
+from_fp = "11ba76ad8d55"
+to_fp = "05ff3ba47676"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.2"
+from_fp = "37b278524c5f"
+to_fp = "3e010d8e80a0"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.3"
+from_fp = "fe3a85b76efe"
+to_fp = "1f583e0d0d48"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.4"
+from_fp = "84bf2ca866fc"
+to_fp = "c2bd70536ccb"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.5"
+from_fp = "26c97527bb51"
+to_fp = "ac77aa5e7e6f"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.5"
+from_fp = "a95b01683281"
+to_fp = "2d73f3f09cb1"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.1"
+from_fp = "426bea007f1b"
+to_fp = "df48589023aa"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.2"
+from_fp = "bb584b21a5e2"
+to_fp = "d78bdd1b1c9b"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.3"
+from_fp = "fe6562ee9042"
+to_fp = "1dc7f1118479"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.4"
+from_fp = "10fa7c881736"
+to_fp = "ed33bf97d8a8"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.5"
+from_fp = "810c3c1bc2be"
+to_fp = "67c082024ff0"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.6.3"
+from_fp = "c055cfb787ae"
+to_fp = "af1c24213c83"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.ALS.F.5"
+from_fp = "c7f6ffe07726"
+to_fp = "cb49075f514f"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Affine"
+from_fp = "98216ca35547"
+to_fp = "4d14c712b673"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Characteristic"
+from_fp = "0258fd3e22f1"
+to_fp = "e2298457af9e"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Currents"
+from_fp = "b0f7060d09e3"
+to_fp = "6eba4c8beec8"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Groups"
+from_fp = "c22adcb0a5a0"
+to_fp = "814fd6087eb3"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer1"
+from_fp = "73f0cff549da"
+to_fp = "a022b79a925b"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer2"
+from_fp = "797a6ebcfd81"
+to_fp = "5080524cc354"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer3"
+from_fp = "25c9c19c617b"
+to_fp = "aca6787896f1"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer4"
+from_fp = "953e4ec1733d"
+to_fp = "c67a982f50ac"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer5"
+from_fp = "c6b9752853cb"
+to_fp = "0458485de2e4"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Lie"
+from_fp = "a048294ac689"
+to_fp = "affebc60784b"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Rational"
+from_fp = "eda38738142d"
+to_fp = "7f2840f9985b"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Spectral"
+from_fp = "6accae95e054"
+to_fp = "c58a5e7cf5f6"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Tau"
+from_fp = "fdb2c88ffa98"
+to_fp = "1a41cc71dd43"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Weights"
+from_fp = "e20cb94a629b"
+to_fp = "5153bff52e06"
+fp_rule = 1
+kind = "editorial"
+note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
+
+[[section]]
+key = "ConvexAnalysisAndDuality.3.2"
+from_fp = "b8372272c21a"
+to_fp = "20506b808196"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier nonempty_subdifferential_of_mem_interior (interior case) replaced by TauCeti's intrinsicInterior version, which the text now says proves the headline."
+
+[[section]]
+key = "DeRhamCohomologyAndDuality.1.1"
+from_fp = "aed5559a08ab"
+to_fp = "febe9f623275"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 1 Dependencies and the supplier list move the LocalPrimitive.lean locator to LocalPrimitive/Basic.lean (Suggested import too); no statement changed."
+
+[[section]]
+key = "DeRhamCohomologyAndDuality.1.2"
+from_fp = "843dc0bc01ba"
+to_fp = "2ae59e53a47a"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 1 Dependencies and the supplier list move the LocalPrimitive.lean locator to LocalPrimitive/Basic.lean (Suggested import too); no statement changed."
+
+[[section]]
+key = "DeRhamCohomologyAndDuality.1.3"
+from_fp = "758bb19b3167"
+to_fp = "a1c6ae973e00"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 1 Dependencies and the supplier list move the LocalPrimitive.lean locator to LocalPrimitive/Basic.lean (Suggested import too); no statement changed."
+
+[[section]]
+key = "DeRhamCohomologyAndDuality.Layer1"
+from_fp = "3acf0aa18e6a"
+to_fp = "b8a5f1ee6fdc"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 1 Dependencies and the supplier list move the LocalPrimitive.lean locator to LocalPrimitive/Basic.lean (Suggested import too); no statement changed."
+
+[[section]]
+key = "EllipticLegendreCharacterInterfaces.0.10"
+from_fp = "83807376c2dc"
+to_fp = "bf7b1ad519fc"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier y_eq_zero_of_order_two (one implication) replaced in text and Needs by Affine.Point.two_nsmul_some_eq_zero_iff, an iff: a different cited result."
+
+[[section]]
+key = "EnhancedDerivedSheaves.E0.1E0.3E0.7"
+from_fp = "d2272174d7f3"
+to_fp = "b51472ca03dc"
+fp_rule = 1
+kind = "editorial"
+note = "Only edit: the From Tau Ceti file locator of SSet.slice moved to SimplicialSet/Slice/Basic.lean; no statement, definition or dependency changed."
+
+[[section]]
+key = "EnhancedDerivedSheaves.E0.6E1.3"
+from_fp = "bcb1d157c83b"
+to_fp = "5e2df21e4507"
+fp_rule = 1
+kind = "editorial"
+note = "Only edit: the From Tau Ceti file locator of SSet.slice moved to SimplicialSet/Slice/Basic.lean; no statement, definition or dependency changed."
+
+[[section]]
+key = "EnhancedDerivedSheaves.Section0.2E0.6"
+from_fp = "96bf7aed8da0"
+to_fp = "22805c659530"
+fp_rule = 1
+kind = "editorial"
+note = "Only edit: the From Tau Ceti file locator of SSet.slice moved to SimplicialSet/Slice/Basic.lean; no statement, definition or dependency changed."
+
+[[section]]
+key = "EnhancedDerivedSheaves.Section0.2E1.2"
+from_fp = "317d0a5bf145"
+to_fp = "c0ad947aa49e"
+fp_rule = 1
+kind = "editorial"
+note = "Only edit: the From Tau Ceti file locator of SSet.slice moved to SimplicialSet/Slice/Basic.lean; no statement, definition or dependency changed."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.0.4"
+from_fp = "4a350a113907"
+to_fp = "625b20b79d05"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.2AN1000p"
+from_fp = "b152dd2c8bbb"
+to_fp = "3a5d155e11a1"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.4.1"
+from_fp = "4a257cab1b8b"
+to_fp = "aa49767255a2"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.4.2"
+from_fp = "d86f95825bbd"
+to_fp = "e9b4b5529315"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.4.3"
+from_fp = "2dad868ef457"
+to_fp = "f1ec3c28e906"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.4.4"
+from_fp = "b5bcb365f593"
+to_fp = "511ae4149087"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.4.5"
+from_fp = "a77dda561b30"
+to_fp = "96a7604787bb"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.Layer4"
+from_fp = "7c7ba92fd710"
+to_fp = "61e749c7d6af"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "ExplicitCharacterSumsAndSieves.trevino201534lines6371025and10941323"
+from_fp = "e44cc78da6af"
+to_fp = "d08dfcbe8394"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier DirichletCharacter.sum_range_level_eq_zero now cited as sum_range_eq_zero_of_ne_one: same conclusion, weaker library hypotheses, identical for the complex characters used here."
+
+[[section]]
+key = "GeometricCurrents.G2"
+from_fp = "787f2d9b63a1"
+to_fp = "8af9ab44d31d"
+fp_rule = 1
+kind = "editorial"
+note = "File locator of the integral-current declarations moved to Rectifiable/Integral/Basic.lean (Suggested import too); names and statements unchanged."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.1.1"
+from_fp = "51220d48df39"
+to_fp = "456b78efddcf"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.1.2"
+from_fp = "442cf114d0da"
+to_fp = "ff7d718f63f1"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.1.3"
+from_fp = "913a0c6d108e"
+to_fp = "5995db3829e4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.2.1"
+from_fp = "213f545cfa43"
+to_fp = "064f56530420"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.2.2"
+from_fp = "78a5863ef46c"
+to_fp = "5031b182ab61"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.3.1"
+from_fp = "1646e0b9fec0"
+to_fp = "562a5f4c56b6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.3.2"
+from_fp = "4fd443f6d9e2"
+to_fp = "36bd416db41a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.3.3"
+from_fp = "1f746b0baced"
+to_fp = "c881f07c5607"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.4.1"
+from_fp = "720f40701885"
+to_fp = "1d7ab0f686c2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.4.2"
+from_fp = "40aa94c3e677"
+to_fp = "f5daa4755907"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.4.3"
+from_fp = "311b66cbd6e6"
+to_fp = "7397fd7d89c2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.Layer1"
+from_fp = "96f0b4a943d5"
+to_fp = "e3505c4bc27a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.Layer2"
+from_fp = "3cd74b832cb2"
+to_fp = "9931cc275b77"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.Layer3"
+from_fp = "79023a70724a"
+to_fp = "431455135a89"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.Layer4"
+from_fp = "655873180d87"
+to_fp = "2a8461801c21"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "GlauberDynamicsOfTheIsingModel.n2"
+from_fp = "66119ef001d4"
+to_fp = "bf932bae2f58"
+fp_rule = 1
+kind = "editorial"
+note = "Opening remark now notes Tau Ceti has backwardMap as TauCeti.Probability.backwardMap; the roadmap still copies both definitions, so no statement changed."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.1"
+from_fp = "6e05d88ba6cd"
+to_fp = "c1d44139f92d"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.1.1"
+from_fp = "565950a63e9c"
+to_fp = "00a8297d16ad"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.1.2"
+from_fp = "7f601f32cc1c"
+to_fp = "bee6d14b08be"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.1.3"
+from_fp = "edc3e1f09bf2"
+to_fp = "a3e21db2957b"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.1.4"
+from_fp = "779d5de374fe"
+to_fp = "86e57707ba53"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.10.1"
+from_fp = "aef75935330a"
+to_fp = "865eff939dc6"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.10.2"
+from_fp = "9987b12f58f5"
+to_fp = "d8bc2579333f"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.10.3"
+from_fp = "fd5b1eba040d"
+to_fp = "b1152ebfd135"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.10.4"
+from_fp = "3350fe004a16"
+to_fp = "afc0311ada91"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.10.5"
+from_fp = "f172f301e9ea"
+to_fp = "4d3d612b4f90"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.11.1"
+from_fp = "96d00819a2ab"
+to_fp = "9d121136e158"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.11.2"
+from_fp = "e9d36d591eb3"
+to_fp = "d77c3868779f"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.11.3"
+from_fp = "6c04cee3d88e"
+to_fp = "924d53027d4c"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.11.4"
+from_fp = "5575cfe4c035"
+to_fp = "e4b22a65b3b5"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.2.1"
+from_fp = "259d8c58378d"
+to_fp = "73efe85563f6"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.2.2"
+from_fp = "ee45c7c1a637"
+to_fp = "312b878a69b8"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.2.3"
+from_fp = "aa3ff5f4bc3f"
+to_fp = "9c9c17839d30"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.2.4"
+from_fp = "3501c3c1716e"
+to_fp = "b095565c4233"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.3.1"
+from_fp = "f3cd09c5a37b"
+to_fp = "6598af887fcb"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.3.2"
+from_fp = "d764feb9efd8"
+to_fp = "42e7f676e1ad"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.3.3"
+from_fp = "60d8df08162c"
+to_fp = "7749269c4ab4"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.4.1"
+from_fp = "3832ee46405a"
+to_fp = "6430820e9918"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.4.2"
+from_fp = "b3586a1d2a30"
+to_fp = "ab67be8bb63a"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.4.3"
+from_fp = "b3dded6c8c49"
+to_fp = "fe721c3fbddc"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.5.1"
+from_fp = "d58ca01c5824"
+to_fp = "fa6817afc7db"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.5.2"
+from_fp = "47e744846640"
+to_fp = "21c6d7bb0e14"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.5.3"
+from_fp = "e9f64047b574"
+to_fp = "5639a2f76a35"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.5.4"
+from_fp = "f0d52d427b59"
+to_fp = "fac79c711aca"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.5.5"
+from_fp = "724a5f054cb4"
+to_fp = "b53aaa805224"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.6.1"
+from_fp = "28bac4c9d9ff"
+to_fp = "977d63b0f993"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.6.2"
+from_fp = "23a91a4ecb09"
+to_fp = "6414047fd041"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.6.3"
+from_fp = "288c4b1873ee"
+to_fp = "6fa259e0bee2"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.6.4"
+from_fp = "cb39f513c956"
+to_fp = "241de5e36635"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.6.5"
+from_fp = "885ab5c5acb2"
+to_fp = "4eb498000741"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.7.1"
+from_fp = "6d24c4550bb5"
+to_fp = "2b1c33051956"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.7.2"
+from_fp = "a8d0dabf942c"
+to_fp = "2310f4566416"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.7.3"
+from_fp = "481918687e75"
+to_fp = "90e0a2da263e"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.7.4"
+from_fp = "1e39913ade28"
+to_fp = "c7d6554c0a4a"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.8.1"
+from_fp = "7c5e79a7ee7e"
+to_fp = "075bdee81266"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.8.2"
+from_fp = "3c596d6440be"
+to_fp = "6f1f70dec855"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.8.3"
+from_fp = "1187f56ff216"
+to_fp = "e47b15cd5583"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.8.4"
+from_fp = "6ed385932d02"
+to_fp = "cf6ff79a4af7"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.8.5"
+from_fp = "cb0c2c77d757"
+to_fp = "3cb2d2826806"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.9.1"
+from_fp = "09a3c41a9fee"
+to_fp = "04f556106a9f"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.9.2"
+from_fp = "34973106b9b8"
+to_fp = "b69b411aa0ad"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.9.3"
+from_fp = "5b2b17aed1ef"
+to_fp = "c375d5258f2d"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.9.4"
+from_fp = "2fc449a4ff39"
+to_fp = "82ea0754b72c"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.A"
+from_fp = "1cea31540fc0"
+to_fp = "814eb7505882"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.A0"
+from_fp = "7ccd884f0199"
+to_fp = "b5f4b907c7f4"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.A0BI"
+from_fp = "6dc8bd6ace00"
+to_fp = "e654fae8176e"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer1"
+from_fp = "3dbc0e03b39d"
+to_fp = "1f673fd0f610"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer10"
+from_fp = "f51eeff2d5ef"
+to_fp = "492c23937812"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer11"
+from_fp = "a2a0fa48b1fc"
+to_fp = "9a2d2acd0aa2"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer2"
+from_fp = "69e45068bd1e"
+to_fp = "0242d79f687b"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer3"
+from_fp = "e226ea3179ad"
+to_fp = "162563e77c4d"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer4"
+from_fp = "cfeb6b8af549"
+to_fp = "6bd1360ba613"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer5"
+from_fp = "6decd25c1623"
+to_fp = "8cb6b4a539e4"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer6"
+from_fp = "edaa8b0650e6"
+to_fp = "dafe13d09b9f"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer7"
+from_fp = "04f68df0a72e"
+to_fp = "2756abd04419"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer8"
+from_fp = "769f83a5fb5c"
+to_fp = "0cc2b4270ba0"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.Layer9"
+from_fp = "03d01049965b"
+to_fp = "e120aa3b7654"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.SK"
+from_fp = "f44d80ee4822"
+to_fp = "d45fe208c6d6"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.m1"
+from_fp = "926196abcbb0"
+to_fp = "b1c809820ffc"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "HyperbolicSystemsOfConservationLaws.m1Af"
+from_fp = "d4e063102b79"
+to_fp = "dd56ca05339b"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions now say Tau Ceti's RankineHugoniot.lean is at the pinned revision (was: not); the verbatim definitions and all statements are unchanged."
+
+[[section]]
+key = "IntegralIwasawaTheory.4.1b"
+from_fp = "e1ed015e56f8"
+to_fp = "ff6ce400947f"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier renamed IsNonarchimedean.apply_le_one_of_isIntegral_int -> AbsoluteValue.apply_le_one_of_isIntegral_int; same statement (integral over Z gives <= 1)."
+
+[[section]]
+key = "LieHighestWeight.3.1"
+from_fp = "fc6a0aea4716"
+to_fp = "4da91be2ef94"
+fp_rule = 1
+kind = "editorial"
+note = "File locator of Subalgebra.centerAlgebra moved to Subalgebra/Center/Basic.lean; no statement or dependency changed."
+
+[[section]]
+key = "ModularCurves.3.2"
+from_fp = "da2b3ea10dd1"
+to_fp = "9a54e64590bd"
+fp_rule = 1
+kind = "strengthened"
+note = "Pinned gammaNaiveAction now described as the adjugate action phi o adj(g)^T with full-to-point map phi(e2), not phi o g and phi(e1): supplier changed in content."
+
+[[section]]
+key = "ModularCurves.4.2"
+from_fp = "3fd4d0ad8ef0"
+to_fp = "a87740d2f627"
+fp_rule = 1
+kind = "strengthened"
+note = "Pinned gammaAction on [Gamma(N)]-structures now described as the adjugate action phi o adj(g)^T instead of the source action phi o g: supplier changed in content."
+
+[[section]]
+key = "ModularCurves.6.2"
+from_fp = "8c9e2832ae3e"
+to_fp = "3ddaf875f483"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs remark now says the pinned full-to-point map and matrix action are the second-vector and adjugate ones used here (was: source APIs, not these)."
+
+[[section]]
+key = "ModularCurves.6.2.8"
+from_fp = "d873415b37f3"
+to_fp = "3fc476045c85"
+fp_rule = 1
+kind = "strengthened"
+note = "Needs remark now says the pinned full-to-point map and matrix action are the second-vector and adjugate ones used here (was: source APIs, not these)."
+
+[[section]]
+key = "ModularCurves.8.9"
+from_fp = "b78432ae7b5a"
+to_fp = "720bbd41ae41"
+fp_rule = 1
+kind = "strengthened"
+note = "Prototype regular_quotient_gamma_primePow: hypothesis _hact now composes the redefined pinned gammaAction with adjugateTranspose; signature and supplier changed."
+
+[[section]]
+key = "NilpotentLieHeightsAndFiltrations.3.2"
+from_fp = "7d75a68307d4"
+to_fp = "ea71bd84ac04"
+fp_rule = 1
+kind = "strengthened"
+note = "Cited Module.Basis.repr_lie_eq_zero_of_weight_lt (lower central series) replaced by LieFiltration.IsAdapted.repr_lie_eq_zero_of_lt, a different result."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.0.0"
+from_fp = "7c24d9558a2a"
+to_fp = "5c7b89b03781"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.0.1"
+from_fp = "64d757174194"
+to_fp = "df4366b7cee9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.0.1a"
+from_fp = "812efbce5e2d"
+to_fp = "0fe825320b83"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.0.2"
+from_fp = "08ec93d1312a"
+to_fp = "b3ee6ee57097"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.0.3"
+from_fp = "a397ad3c7428"
+to_fp = "360a8f2fe292"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.0.4"
+from_fp = "9741a97a1697"
+to_fp = "569bcb25d7f4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.1"
+from_fp = "30c9dfafb7e5"
+to_fp = "3c503a943c98"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.2"
+from_fp = "730851b0da8f"
+to_fp = "98412cd75344"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.3"
+from_fp = "8f62cdce4038"
+to_fp = "e3355084249a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.4"
+from_fp = "f159b2b6e440"
+to_fp = "75a6b3ba0e76"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.4a"
+from_fp = "0f8828cb93cb"
+to_fp = "477df01e8868"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.4b"
+from_fp = "6fcd12d32c41"
+to_fp = "32fbd71ce607"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.1.4c"
+from_fp = "a9ae9582e198"
+to_fp = "4e357e92b208"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.2.1"
+from_fp = "4cafe7b4892c"
+to_fp = "5ea86f5fd6cc"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.2.2"
+from_fp = "f5155ce0593f"
+to_fp = "b067c1c20814"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.2.3"
+from_fp = "04ea2b413f63"
+to_fp = "5f7497a34310"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.3.1"
+from_fp = "f88ed545509b"
+to_fp = "4485b14bafdb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.3.2"
+from_fp = "85ee8c807047"
+to_fp = "d55a12a993c2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.4.1"
+from_fp = "1d1d7f5311af"
+to_fp = "d7ea39f630eb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.4.2"
+from_fp = "b6bb3c578d77"
+to_fp = "c639c7f3372c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.4.3"
+from_fp = "02fbeb98704f"
+to_fp = "720098beaa11"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.A"
+from_fp = "037b5a0ffdaf"
+to_fp = "4fb82628d96b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.Layer0"
+from_fp = "7112a4c41761"
+to_fp = "dba678a6c7de"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.Layer1"
+from_fp = "fa68e34dbd56"
+to_fp = "b1c6c7f88ca6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.Layer2"
+from_fp = "a358f35fbd1f"
+to_fp = "794639af6055"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.Layer3"
+from_fp = "5fbd010e6aac"
+to_fp = "8bb5edaa9366"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "OrthogonalTamagawaAndLatticeMass.Layer4"
+from_fp = "f6cf373ac937"
+to_fp = "ff16b9f19a55"
+fp_rule = 1
+kind = "editorial"
+note = "Opening citation pin moved to Tau Ceti 9843f4fa and one locator line 196->184 (dyadicJordanProfile); cited names and described statements unchanged."
+
+[[section]]
+key = "QuadraticFormInvariants.0A"
+from_fp = "0e152fe9741f"
+to_fp = "41ead6a52359"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.0B"
+from_fp = "0318451848ba"
+to_fp = "3c708d69d8b7"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.0C"
+from_fp = "cef4bac309c4"
+to_fp = "565100d999c7"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.0D"
+from_fp = "d4aa19f24d5d"
+to_fp = "21b8db5cd1a2"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.0E"
+from_fp = "2d5102b6d7a8"
+to_fp = "9c5417e553c4"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.0F"
+from_fp = "a35f8e3eba94"
+to_fp = "72aa5be9731b"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.0G"
+from_fp = "2e90d69f9183"
+to_fp = "2f0adb4c3cce"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "QuadraticFormInvariants.Layer0"
+from_fp = "2c50ab7afcc4"
+to_fp = "97cdb3e9347a"
+fp_rule = 1
+kind = "editorial"
+note = "Binary normal-form file locator moved from QuadraticForm/Binary.lean to Binary/Basic.lean (0C, Layer 0 Examples, Dependencies); no statement changed."
+
+[[section]]
+key = "RandomGraphs.4.1"
+from_fp = "1fd3ddb94160"
+to_fp = "be4607f30ac9"
+fp_rule = 1
+kind = "editorial"
+note = "File locator of HasExtensionProperty.exists_adj_iff moved to ExtensionProperty/Finite.lean; no statement or dependency changed."
+
+[[section]]
+key = "ReductiveGroups.1.1"
+from_fp = "16f1182d041a"
+to_fp = "49e910847e22"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10A"
+from_fp = "3adf1152de39"
+to_fp = "409e3869b394"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10A.1"
+from_fp = "e89d20233ad3"
+to_fp = "0878465687d7"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10A.2"
+from_fp = "0b382ff45c4f"
+to_fp = "2b93669ff32c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10A.2.1"
+from_fp = "8f866dbe6ff3"
+to_fp = "ba3749387df9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10A.2.2"
+from_fp = "8c9afdea3dd1"
+to_fp = "a22ed0dbde7a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10A.2.3"
+from_fp = "78b9f732fa00"
+to_fp = "769801d18d89"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10B"
+from_fp = "37b2d56c7e11"
+to_fp = "e1dd0711ec68"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10C"
+from_fp = "13d997d95358"
+to_fp = "bec268010be2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.10D"
+from_fp = "c15733b2f7da"
+to_fp = "94555f8c13e0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11A"
+from_fp = "f477ca9d93fa"
+to_fp = "5eaea7b023df"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11B"
+from_fp = "edd800c1a15a"
+to_fp = "60f74e559d2b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11C"
+from_fp = "a8d6fc506198"
+to_fp = "42550e695834"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11D"
+from_fp = "87ea32b63538"
+to_fp = "f03f2c4a771f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11E"
+from_fp = "ed1b4775f60d"
+to_fp = "c7eac44b712b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11F"
+from_fp = "4e7cffc3074e"
+to_fp = "aeb45dfd7378"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.11G"
+from_fp = "70341e980c31"
+to_fp = "d19904181386"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.12I212I2"
+from_fp = "67b9b38a8d3d"
+to_fp = "7de19ad552f9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.1979"
+from_fp = "a25fce8cf2e2"
+to_fp = "54a29c687f6f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3.1"
+from_fp = "31636843416d"
+to_fp = "a37732006f3e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3.2"
+from_fp = "b9524daa8e4b"
+to_fp = "44ca313f09c1"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3.3"
+from_fp = "2a2c65a20e4e"
+to_fp = "2d187aa9427e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3.4"
+from_fp = "a586fd5f1ed6"
+to_fp = "a9d05b197243"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3.5"
+from_fp = "03769622bef0"
+to_fp = "bf95478f6bff"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.1"
+from_fp = "b57d53d94a6f"
+to_fp = "de627e35e46a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.2"
+from_fp = "4663e61b4f1b"
+to_fp = "968525dd1e20"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.3"
+from_fp = "f13bac14ca90"
+to_fp = "b1d1cba84ef6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.4"
+from_fp = "9e12241ca64e"
+to_fp = "a395240b020b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5"
+from_fp = "40830a542d58"
+to_fp = "53061222a8b8"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5a"
+from_fp = "7082d69d9587"
+to_fp = "94fd108e0ca1"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5b"
+from_fp = "11adcc315c02"
+to_fp = "dfc919643634"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5c"
+from_fp = "6e7c7dd0fd71"
+to_fp = "c2fa11f2ae23"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5d"
+from_fp = "8fbc2c88497e"
+to_fp = "37fa58436d95"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5e"
+from_fp = "fde01f8b2743"
+to_fp = "99c1154395ee"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.5f"
+from_fp = "3aca5025c810"
+to_fp = "6783faf82ffa"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.6"
+from_fp = "717f2f23aa65"
+to_fp = "da38903c7dd0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.3A.7"
+from_fp = "d40a39298acb"
+to_fp = "36ba404b3a75"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.4.1"
+from_fp = "22f3a92f2f40"
+to_fp = "b2a8ac100ff1"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.4.2"
+from_fp = "843290d4f024"
+to_fp = "52685aa348f7"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.4.3"
+from_fp = "323dd5d5f30e"
+to_fp = "26001f7fcd6b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6.1"
+from_fp = "72c53d7e6791"
+to_fp = "aa599be2ba04"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6.2"
+from_fp = "02a64202bbbb"
+to_fp = "a2275b99fc2e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6.3"
+from_fp = "dd28f2969b26"
+to_fp = "2c9361208a4a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6A.1"
+from_fp = "39a4b38a6a30"
+to_fp = "87d4269f1444"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6A.2"
+from_fp = "de7877330c2a"
+to_fp = "99df1d3a7781"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6A.3"
+from_fp = "1da339e359f5"
+to_fp = "380a2e58517d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.6A.4"
+from_fp = "10fbec6ccd2c"
+to_fp = "6af53f666641"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.1"
+from_fp = "c1105478d74e"
+to_fp = "32787358ca42"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.2"
+from_fp = "9980682c18b7"
+to_fp = "fd915012dfd5"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.3"
+from_fp = "ad9dc5078246"
+to_fp = "49bef8532721"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.4"
+from_fp = "f7cba522bfba"
+to_fp = "352adc5fcc64"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.5"
+from_fp = "812610230bfa"
+to_fp = "b589e3c61ee4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7C.1"
+from_fp = "6b2db466261a"
+to_fp = "84dfb3db9db5"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7C.2"
+from_fp = "21490731581e"
+to_fp = "fd8336d3f67e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7C.3"
+from_fp = "9fdf5f04190d"
+to_fp = "1e5beb659195"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7C.4"
+from_fp = "122aa04aa1f1"
+to_fp = "de7bae22fa71"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7C.5"
+from_fp = "1d09db423d43"
+to_fp = "2594b7a60da6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7C.6"
+from_fp = "44fa461aa937"
+to_fp = "9fe3cd57a90c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7a.1"
+from_fp = "5343fb736bce"
+to_fp = "ae46b767288a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7a.2"
+from_fp = "22e318a22773"
+to_fp = "f75f051c1fcb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7a.3"
+from_fp = "ac255b5fb318"
+to_fp = "708a58278c17"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7a.4"
+from_fp = "41164d6989b5"
+to_fp = "c97ede2fe1dd"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7a.5"
+from_fp = "d22eb6a59f02"
+to_fp = "237279eaa4e5"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7a.6"
+from_fp = "be9caaea9ed0"
+to_fp = "3aed610efc1f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7b.1"
+from_fp = "453bd8050ced"
+to_fp = "888a4a448e19"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7c.1"
+from_fp = "cc0a74ddbcf1"
+to_fp = "26e412a935e6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7h.1"
+from_fp = "3557e5c8c7a1"
+to_fp = "b796cdd7a43e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7h.2"
+from_fp = "eb9aaae34fbc"
+to_fp = "b5810a17be85"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7h.3"
+from_fp = "790456305214"
+to_fp = "ee2dffca0ce5"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7i.1"
+from_fp = "4a572c62cb27"
+to_fp = "9ae2f73569b9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7i.2"
+from_fp = "614e333ef5fe"
+to_fp = "efed641d09c9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7i.3"
+from_fp = "662436f8b3ca"
+to_fp = "5128814adabd"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.8.1"
+from_fp = "947e54fa87fb"
+to_fp = "f5005a9d6de4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.8.2"
+from_fp = "b062497a807b"
+to_fp = "e4f890313810"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A"
+from_fp = "52b95fde01bf"
+to_fp = "a5c2ca190beb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.1"
+from_fp = "3ca7ab69ccb2"
+to_fp = "c2727fbaf055"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.1a"
+from_fp = "1f05daa5023f"
+to_fp = "da3faad35818"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.1a-L"
+from_fp = "fc62b85f8775"
+to_fp = "96d15509c60b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.1b"
+from_fp = "900dc94d8bc4"
+to_fp = "6b384a7acda2"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.1c"
+from_fp = "716c4dbdb683"
+to_fp = "38a5594a212b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.2"
+from_fp = "a05633124742"
+to_fp = "13ad6d7838eb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.3"
+from_fp = "a75d8eb0c166"
+to_fp = "cdbf265fee31"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.4"
+from_fp = "d1f0c5ca9d81"
+to_fp = "cc7c7763a0ad"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9A.5"
+from_fp = "e3100a6503e2"
+to_fp = "56cd3f91f8ae"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B"
+from_fp = "a8f6d40e10d3"
+to_fp = "73281666d02f"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.0"
+from_fp = "ba7bf2ba4f66"
+to_fp = "e6da015f0938"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.1"
+from_fp = "5078d6da2b92"
+to_fp = "e5c8da27c1da"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.2"
+from_fp = "9a2cc638ecca"
+to_fp = "8b6ff67821a3"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.3"
+from_fp = "7dfef0b0e73b"
+to_fp = "3f1ac8076a00"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.4"
+from_fp = "a8f63e034cde"
+to_fp = "b3999bbe50ab"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.5"
+from_fp = "9349820841ee"
+to_fp = "2be6ad751a3a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.59B.8"
+from_fp = "abfdab4efdb2"
+to_fp = "50bbaedda825"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.6"
+from_fp = "b35ec2756167"
+to_fp = "06777c82ad27"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.7"
+from_fp = "641b4b8d8e75"
+to_fp = "8292fedea6b0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.8"
+from_fp = "ea299de11a6e"
+to_fp = "d73839bbdb3c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.9"
+from_fp = "41674b02b57c"
+to_fp = "bd31dc590c2b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.9.1"
+from_fp = "a0b1f0b19cbe"
+to_fp = "ace236304df9"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.9.2"
+from_fp = "a4928010f4fb"
+to_fp = "04460723849e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9B.9.3"
+from_fp = "b2741121179b"
+to_fp = "ec438a4d38a4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9C"
+from_fp = "1b7b2b100ed1"
+to_fp = "1e183c55d022"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.1"
+from_fp = "c56985b5bb46"
+to_fp = "25d7266ae928"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.10"
+from_fp = "f337dadbd386"
+to_fp = "ab26d7c45fed"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.11"
+from_fp = "65dea0d11c28"
+to_fp = "71a59fac8caa"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.2"
+from_fp = "3058e217e28f"
+to_fp = "131acde8e7b7"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.3"
+from_fp = "4bb130dd7b06"
+to_fp = "39ea90354d96"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.4"
+from_fp = "f135c59633a4"
+to_fp = "50da92006ce3"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.5"
+from_fp = "406539636546"
+to_fp = "9d1a7f455174"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.6"
+from_fp = "401f2bb98b0b"
+to_fp = "6e52467f48bb"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.7"
+from_fp = "8a5733591de5"
+to_fp = "034a8d326151"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.8"
+from_fp = "2abb5a055497"
+to_fp = "204b0a6cf586"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.9D.9"
+from_fp = "70888fe05917"
+to_fp = "4ee75a1b434c"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.API"
+from_fp = "17581dcbb8cc"
+to_fp = "bf731a1dba30"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Commutative"
+from_fp = "7bb61d9bdcb7"
+to_fp = "044c4d813e04"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Group"
+from_fp = "5e4d9e45ba1a"
+to_fp = "b15121790b62"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer0"
+from_fp = "81dcaab9d9b9"
+to_fp = "7d4a12efcd24"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer1"
+from_fp = "93f15d0a3f22"
+to_fp = "3cbe1a180f38"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer10"
+from_fp = "f5eb0f2ad78e"
+to_fp = "b940b6b4bd96"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer11"
+from_fp = "fa3b078afd72"
+to_fp = "e6bed84c30b8"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer2"
+from_fp = "02aac260cf51"
+to_fp = "ecc2513df012"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer3"
+from_fp = "8514b2b0c2f7"
+to_fp = "08c66600720e"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer3A"
+from_fp = "4993ec152ca8"
+to_fp = "c6ba076192b8"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer4"
+from_fp = "a818c8bc4911"
+to_fp = "72dae8746cf4"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer5"
+from_fp = "d16a5e50276f"
+to_fp = "673892044f79"
+fp_rule = 1
+kind = "strengthened"
+note = "Supplier derived-series criterion now for geometrically reduced G over any field (was reduced, alg. closed), covering a target here; a perfect-field supplier widened."
+
+[[section]]
+key = "ReductiveGroups.Layer5P"
+from_fp = "07d8e1c1f156"
+to_fp = "ce12c31efaf0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer6"
+from_fp = "85dd391b0a37"
+to_fp = "ba19a23150ac"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer6A"
+from_fp = "7abafc8647db"
+to_fp = "75206f715408"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer6B"
+from_fp = "8c6d739862f9"
+to_fp = "72b0cbfb0fee"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7"
+from_fp = "3c1d131dbe96"
+to_fp = "b2faff650d7a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7C"
+from_fp = "6b7c88b51d5e"
+to_fp = "26275036382d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7a"
+from_fp = "17ee99c42b90"
+to_fp = "6040d5f81cc3"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7b"
+from_fp = "cf235d21e272"
+to_fp = "9506d81b6e4a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7c"
+from_fp = "bd378315b957"
+to_fp = "080f51f3f5ed"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7d"
+from_fp = "8532dfcd5ac6"
+to_fp = "6a25d8a7b49b"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7e"
+from_fp = "bd0f2d9289cc"
+to_fp = "17b73459b2ba"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7f"
+from_fp = "47ed5d943fc9"
+to_fp = "1be80fd50247"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7h"
+from_fp = "86cef56ac517"
+to_fp = "f814b109ebf6"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer7i"
+from_fp = "becc3a9a7348"
+to_fp = "b92615ca4fec"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer8"
+from_fp = "a15fb04488a2"
+to_fp = "d06f9a933a76"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer9"
+from_fp = "0a40a0935e57"
+to_fp = "42fb3ab0e35a"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer9D"
+from_fp = "386f23bd5b1a"
+to_fp = "45ed88b29000"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.Layer9E"
+from_fp = "be2954f668e4"
+to_fp = "6b271e86147d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.The"
+from_fp = "817db9fad67b"
+to_fp = "9d3f702ee9ee"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.l2"
+from_fp = "893bce0712cc"
+to_fp = "730a60b4bb2d"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "RestrictedPowerSeries.5.4"
+from_fp = "4daca3fbec0e"
+to_fp = "3de692dd5242"
+fp_rule = 1
+kind = "strengthened"
+note = "Common-exponent supplier restrictedRescaleExpand replaced by per-variable restrictedRescaleExpandPi and its lemmas, a different result matching this target."
+
+[[section]]
+key = "RieszPotentialTheory.1.1"
+from_fp = "b667d8af58f5"
+to_fp = "c121a9c69b32"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.1.10"
+from_fp = "2599e5bef905"
+to_fp = "2a2c6b23e144"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.1.2"
+from_fp = "51fcbfd0fb9e"
+to_fp = "ec8270ecacb9"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.1.3"
+from_fp = "097d8327aede"
+to_fp = "1b56ab71fadf"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.1.4"
+from_fp = "1835d0e68d31"
+to_fp = "8ce36d981f84"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.2.1"
+from_fp = "c5b291c96557"
+to_fp = "bc8f4cfc525d"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.2.2"
+from_fp = "3dadacb85ddc"
+to_fp = "bd07ecffc223"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.3.1"
+from_fp = "bc8c9e2a781f"
+to_fp = "dca37055b9a7"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.3.2"
+from_fp = "79cff0661260"
+to_fp = "d91a8256b454"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.4.1"
+from_fp = "1aecd0db48fb"
+to_fp = "b0425823ad43"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.4.2"
+from_fp = "fabcb7bd5099"
+to_fp = "02aab7ead2c4"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.Layer1"
+from_fp = "a157f6dd1110"
+to_fp = "1e2a9c3b5c19"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.Layer2"
+from_fp = "01569bc1e324"
+to_fp = "3271440e963e"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.Layer3"
+from_fp = "6ffd36598c0c"
+to_fp = "314a7182e192"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.Layer4"
+from_fp = "7a07d4d3043e"
+to_fp = "0fa1c0786602"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "RieszPotentialTheory.Scopeand4.2sroute"
+from_fp = "94d87adeb22f"
+to_fp = "4ca66f5492ac"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions and the 3.1 Needs now say the Tau Ceti energy/capacity file is at the pin (was: newer); the verbatim copies and all statements are unchanged."
+
+[[section]]
+key = "SchemeAndStackFoundations.0.17"
+from_fp = "2bf7690aa692"
+to_fp = "63b17473e7db"
+fp_rule = 1
+kind = "editorial"
+note = "Only line-number locators of cited Tau Ceti declarations changed (e.g. :181 -> :268); names and described statements are unchanged."
+
+[[section]]
+key = "SchemeAndStackFoundations.0.29"
+from_fp = "3384f075df2a"
+to_fp = "099f7e8d48a7"
+fp_rule = 1
+kind = "editorial"
+note = "Only line-number locators of cited Tau Ceti declarations changed (e.g. :181 -> :268); names and described statements are unchanged."
+
+[[section]]
+key = "SchemeAndStackFoundations.0.3"
+from_fp = "795ed1f02ef8"
+to_fp = "335044439f1b"
+fp_rule = 1
+kind = "editorial"
+note = "Only line-number locators of cited Tau Ceti declarations changed (e.g. :181 -> :268); names and described statements are unchanged."
+
+[[section]]
+key = "SchemeAndStackFoundations.0.4"
+from_fp = "38d896db4c4f"
+to_fp = "532b24a0b364"
+fp_rule = 1
+kind = "editorial"
+note = "Only line-number locators of cited Tau Ceti declarations changed (e.g. :181 -> :268); names and described statements are unchanged."
+
+[[section]]
+key = "SchemeAndStackFoundations.2.3"
+from_fp = "de686f3af6d0"
+to_fp = "ff711df27a25"
+fp_rule = 1
+kind = "editorial"
+note = "Only line-number locators of cited Tau Ceti declarations changed (e.g. :181 -> :268); names and described statements are unchanged."
+
+[[section]]
+key = "StandardDistributions.7.8"
+from_fp = "f736f09f3ddf"
+to_fp = "ad4f73f1a15b"
+fp_rule = 1
+kind = "editorial"
+note = "Needs file locator Probability/Moments/Tilted.lean moved to Moments/Tilted/Basic.lean; no statement or dependency changed."
+
+[[section]]
+key = "SubspaceTheorem.0.1"
+from_fp = "25d7c610d2c3"
+to_fp = "de173818cd9e"
+fp_rule = 1
+kind = "editorial"
+note = "Supplier renamed IsNonarchimedean.apply_le_one_of_isIntegral -> AbsoluteValue.apply_le_one_of_isIntegral; same described statement (<= 1 on integral elements)."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.1.1"
+from_fp = "3fada4cf288e"
+to_fp = "57c251c5f806"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.1.2"
+from_fp = "c280f96793e5"
+to_fp = "6ba0b1e79a0e"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.1.3"
+from_fp = "78639f63656d"
+to_fp = "79a6d52b26c4"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.2.1"
+from_fp = "d5b258528071"
+to_fp = "a6fe94cae0c2"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.2.2"
+from_fp = "aaf08db7ebdb"
+to_fp = "1203d7176801"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.2.3"
+from_fp = "ead680c5d9d5"
+to_fp = "a8a2321e17a6"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.4.1"
+from_fp = "7c43d2333229"
+to_fp = "f0701c6736bf"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.4.2"
+from_fp = "6312b09ae49e"
+to_fp = "d42a19d8f364"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.4.3"
+from_fp = "9ef4ff4347ed"
+to_fp = "64b950586735"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.4.4"
+from_fp = "3d9b36b371f9"
+to_fp = "fcaaac9e40a7"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.4.5"
+from_fp = "85430b279303"
+to_fp = "94806cd9c79b"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.Layer1"
+from_fp = "7241eba5c50c"
+to_fp = "1d7ce02fc4c0"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.Layer2"
+from_fp = "a614af573e66"
+to_fp = "fd1c20cf9a0d"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.Layer3"
+from_fp = "0ea3362c25f3"
+to_fp = "0f1e4e5983f4"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.Layer4"
+from_fp = "e0e0c9fb6444"
+to_fp = "c66019c63837"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
+
+[[section]]
+key = "ZerosOfOrthogonalPolynomials.OrthogonalL2Bases"
+from_fp = "f1a5807e2904"
+to_fp = "363b310032b1"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions file locator of the Chebyshev arcsine results moved from Arcsine.lean to Arcsine/Zeros.lean; no statement or dependency changed."
