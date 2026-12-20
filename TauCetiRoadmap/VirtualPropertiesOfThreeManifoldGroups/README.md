@@ -185,9 +185,9 @@ Mathlib `Group.ResiduallyFinite`, `TopologicalSpace.generateFrom`, `Subgroup.Fin
 A *peripheral structure* on a group `G` is a finite family `P = (P_i)` of subgroups; finite members
 are allowed. `(G, P)` is *relatively hyperbolic* when `G` is finitely generated and hyperbolic
 relative to the family of its infinite members in the family form of CoarseGeometryOfGroupsDictionary
-§6.2 (Agol, Definition A.21 and Remark A.23). For a finite generating set `S` of `G` containing
-generating sets of the `P_i`, the *relative Cayley graph* is the Cayley graph of `S ∪ ⋃ P_i`, and the
-*cusped space* is the Cayley graph of `S` with a combinatorial horoball attached along each left
+§6.2, taken in its graph form (Agol, Definition A.21 and Remark A.23). For a finite generating set
+`S` of `G` containing generating sets of the `P_i`, the *relative Cayley graph* is the Cayley graph
+of `S ∪ ⋃ P_i`, and the *cusped space* is the Cayley graph of `S` with a combinatorial horoball attached along each left
 coset of each `P_i` (GM08, Definition 3.12); its Gromov boundary, for the infinite members, is the
 *Bowditch boundary* `∂(G, P)`, well defined up to equivariant homeomorphism (Hruska, Theorem 7.2).
 A family `N = (N_i)` with `N_i ⊴ P_i` gives
@@ -244,9 +244,10 @@ Let `(G, P)` be relatively hyperbolic (0.2). Prove:
   on `F`; if moreover every `P_i/N_i` is hyperbolic, `G(N)` is hyperbolic (Osin 2007, Corollary 1.2);
 - for all sufficiently long fillings the quotient of the cusped space by `ker φ` is `δ′`-hyperbolic
   with `δ′` independent of the filling (AGM09, Proposition 2.3, for torsion-free `G`; Agol, Theorem
-  A.36(1)); a relatively quasiconvex `H`, with the peripheral structure of 0.2, has an
-  `H`-equivariant Lipschitz map from its cusped space to that of `(G, P)` with quasiconvex image
-  (AGM09, Lemma 3.1);
+  A.36(1)); a finitely generated relatively quasiconvex `H`, with the peripheral structure of 0.2,
+  has an `H`-equivariant Lipschitz map from its cusped space to that of `(G, P)` (AGM09, Lemma 3.1)
+  with quasiconvex image, since AGM09's relative quasiconvexity, which asks for this, agrees with
+  that of 0.2 for finitely generated `H` (MMP, Theorem A.10);
 - *quasiconvex Dehn filling* (AGM16, Theorem 7.11, from AGM09, Propositions 4.3–4.5, for
   torsion-free `G` and MMP, Appendix B, with torsion): for `H` fully relatively quasiconvex and
   finite `F ⊆ G`, all sufficiently long `H`-fillings `φ` make `φ(H)` fully relatively quasiconvex in
@@ -399,10 +400,12 @@ CoarseGeometryOfGroupsDictionary §§5.1–5.4 for the action on `Ĉ` (Kapovich�
   of the part of the convex hull of `Λ(Γ)` outside a `Γ`-invariant family of disjoint horoballs at
   the parabolic fixed points (Bowditch 1995, as stated in Kapovich–Liu, Theorem 1.4; Beardon–Maskit
   1974);
-- *lattices*: a Kleinian group of finite covolume (`Subgroup.IsCofiniteKleinian`) is geometrically
-  finite with `Λ(Γ) = Ĉ` (Kapovich–Liu, Theorem 1.4, (4)); a geometrically finite group has a convex
-  fundamental polyhedron with finitely many faces (Bowditch 1993), whose face pairings generate it,
-  so it is finitely generated; `ℍ³/Γ` is compact iff `Γ` has finite covolume and no parabolic
+- *lattices*: a Kleinian group `Γ` of finite covolume (`Subgroup.IsCofiniteKleinian`) is finitely
+  generated (DK18, §12.2), so the orders of its finite subgroups are bounded, each injecting into
+  the quotient by a torsion-free normal subgroup of finite index (Selberg's lemma, 0.1); with the
+  finite volume of `ℍ³/Γ` this makes `Γ` geometrically finite with `Λ(Γ) = Ĉ` (Kapovich–Liu,
+  Theorem 1.4, (4)); a geometrically finite group has a convex fundamental polyhedron with finitely
+  many faces (Bowditch 1993), whose face pairings generate it, so it is finitely generated; `ℍ³/Γ` is compact iff `Γ` has finite covolume and no parabolic
   element; a geometrically finite group has finitely many conjugacy classes of maximal parabolic
   subgroups, each virtually `ℤ` or `ℤ²` (Kapovich–Liu, Theorem 1.4, (1)), virtually `ℤ²` for a
   lattice, and for a torsion-free lattice they are the cusp groups `ℤ²` of the cusps of
@@ -425,7 +428,7 @@ CoarseGeometryOfGroupsDictionary §§5.1–5.4 for the action on `Ĉ` (Kapovich�
 
 This section belongs to GeometricallyFiniteKleinianGroups, Layers 2, 4 and 5.
 
-*Needs:* 0.2; KleinianGroups §§1.1, 1.3; GeometricTopology §§7.1, 7.3, 7.3.1;
+*Needs:* 0.1, 0.2; KleinianGroups §§1.1, 1.3; GeometricTopology §§7.1, 7.3, 7.3.1;
 CoarseGeometryOfGroupsDictionary §§2.2, 3.2, 4.1, 4.2, 4.3, 5.1, 5.2, 5.3, 5.4, 6.2; Tau Ceti
 `Subgroup.IsCofiniteKleinian`, `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`; Mathlib
 `FreeGroup.injective_lift_of_ping_pong`, `Subgroup.exists_finiteIndex_of_leftCoset_cover`.
@@ -620,7 +623,7 @@ its fibre group as a virtual fibre subgroup.
 0.1 needs BallQuotientsAndComplexHyperbolicLattices §6.3 and FreeGroupsAndLimitGroups §§2.11 and
 4.11; 0.2 needs CoarseGeometryOfGroupsDictionary §§1.4, 3.2, 5.4 and 6.2; 0.3 needs 0.1 and 0.2;
 0.4 needs CoarseGeometryOfGroupsDictionary §§1.4, 2.2 and 4.2; 0.5 needs 0.1, 0.4 and
-CoarseGeometryOfGroupsDictionary §§4.1 and 4.2; 0.6 needs 0.2, KleinianGroups §§1.1 and 1.3,
+CoarseGeometryOfGroupsDictionary §§4.1 and 4.2; 0.6 needs 0.1, 0.2, KleinianGroups §§1.1 and 1.3,
 GeometricTopology §§7.1, 7.3 and 7.3.1 and CoarseGeometryOfGroupsDictionary §§2.2, 3.2, 4.1–4.3,
 5.1–5.4 and 6.2; 0.7 needs
 0.2, 0.4, 0.6 and GeometricTopology §§7.1, 7.3 and 7.3.1; 0.8 needs 0.1, 0.4, 0.5 and 0.6; 0.9 needs
@@ -858,9 +861,7 @@ quasiconvex. Route:
 ### 2.4 Relative cocompactness for hemiwallspaces
 
 This section belongs to RelativelyHyperbolicGroupsAndDehnFilling Layer 12 (relative cubulation),
-whose §12.1 states HW14, Theorem 7.10 with the peripheral subcomplexes left unspecified; §7.1
-needs them to be the complexes `C*(P)` below, and the theorem is stated here in that form, with
-HW14's proofs.
+whose §12.1 states it.
 
 For a wallspace `(G, V)`, a *hemiwallspace* is a set `U` of halfspaces containing at least one
 halfspace of each wall (HW14, Definition 3.18). Its dual `C(U)` has as `0`-cubes the sets of
@@ -1248,10 +1249,10 @@ geometrically finite and finitely generated. Route:
   undistortion item of 0.7). Its separation hypothesis holds with closed surfaces (0.7, ubiquity
   and walls), and its peripheral hypothesis by the strips and peripheral walls item of 0.7 applied
   to `H_{α,i}` and `H_{β,i}`, whose restricted walls on `P_i` run in the two directions `α_i` and
-  `β_i`. It gives finitely many closed-surface walls with a proper action; adding the `2m` cusped
-  walls keeps the action proper, since the number of walls separating `1` from `g` only grows (0.4,
-  properness). So `Γ` acts properly on the cube complex `X` dual to this finite family, which
-  contains no other cusped walls, and freely, because cube stabilizers are finite and `Γ` is
+  `β_i`. It gives finitely many closed-surface walls which, together with cusped walls among the
+  `2m`, act properly; taking all `2m` cusped walls keeps the action proper, since the number of
+  walls separating `1` from `g` only grows (0.4, properness). So `Γ` acts properly on the cube
+  complex `X` dual to this finite family, which contains no other cusped walls, and freely, because cube stabilizers are finite and `Γ` is
   torsion-free (0.4);
 - *relative cocompactness.* The walls above are walls of finitely generated relatively
   quasiconvex subgroups (§2.2), so §2.4 (HW14, Theorem 7.10 (1)) gives
@@ -1513,18 +1514,17 @@ Theorem 9.1; the composite "geometrically finite equals relatively quasiconvex" 
 peripheral subgroups; orbifold fillings of lattices as group quotients; MMP, Proposition 5.3 with
 its hypothesis discharged; Agol's Corollary 9.4; the cocompact cubulation of cusped lattices (CF,
 Corollary 1.3 and Theorem 8.3); wide fillings and GM21's Propositions 4.5–4.7 and 6.2 and Lemmas
-5.1–5.2; GM21's Theorem A and Corollary B; HW14's hemiwallspaces (Definitions 3.18 and 7.4,
-Construction 3.21, Remark 3.22, Lemmas 3.23–3.24) and Theorem 7.10 (1), in §2.4, a section that
-belongs to RelativelyHyperbolicGroupsAndDehnFilling Layer 12, whose §12.1 states Theorem 7.10 with
-the peripheral subcomplexes unspecified; the relative boundary criterion, in §2.5, which belongs to
-the same layer and is stated here because it rests on §2.4; the taming of locally flat surfaces in
-3-manifolds; the answers to Thurston's Questions 15–18.
+5.1–5.2; GM21's Theorem A and Corollary B; the taming of locally flat surfaces in 3-manifolds; the
+answers to Thurston's Questions 15–18.
 
 Layer 0 states what this roadmap uses of the theories of separable subgroups, relatively hyperbolic
 groups and Dehn filling, cube complexes and special cube complexes, geometrically finite Kleinian
 groups, surface subgroups, orbifold Dehn filling, Seifert fibred spaces and virtual fibering. Those
 theories belong to the roadmaps listed below; each section of Layer 0 names the roadmap and layer
-whose subject it is, and states only the part used here.
+whose subject it is, and states only the part used here. Likewise §2.4 states HW14's
+hemiwallspaces (Definitions 3.18 and 7.4, Construction 3.21, Remark 3.22, Lemmas 3.23–3.24) and
+Theorem 7.10 (1), and §2.5 the relative boundary criterion; both belong to
+RelativelyHyperbolicGroupsAndDehnFilling Layer 12, whose §§12.1 and 12.3 state them.
 
 Not owned here:
 
