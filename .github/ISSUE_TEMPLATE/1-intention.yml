@@ -1214,6 +1214,7 @@ body:
         - TotalNonnegativityAndBidiagonalFactorization
         - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
+        - TransienceOfInfiniteNetworksAndTrees
         - TransitiveModelsAndAbsoluteness
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
