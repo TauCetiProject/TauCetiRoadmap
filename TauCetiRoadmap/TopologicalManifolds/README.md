@@ -339,17 +339,21 @@ Call a homeomorphism `g` of `ℝⁿ` *bounded* when `sup |g(x) − x| < ∞`, an
 finite composite of homeomorphisms each of which is the identity on a nonempty open set (FNOP,
 Definition 4.2). A homeomorphism between open subsets of `ℝⁿ` is stable when each point has a
 neighbourhood on which it is the restriction of a stable homeomorphism of `ℝⁿ`; this defines stable
-atlases, stable manifolds and stable homeomorphisms between them, and smooth and PL manifolds are
-stable manifolds (Kirby, 1969, p. 577). Prove, in every dimension, Kirby's elementary propositions
+atlases, stable manifolds and stable homeomorphisms between them, and oriented smooth and PL
+manifolds are stable manifolds through their orientation-preserving charts (Kirby, 1969, p. 577).
+A stable atlas orients its manifold, since stable homeomorphisms of `ℝⁿ` preserve orientation.
+Prove, in every dimension, Kirby's elementary propositions
 (Kirby, 1969, pp. 577–578): a homeomorphism of `ℝⁿ` agreeing with a stable one on a nonempty open
 set is stable (Proposition 1); a bounded homeomorphism is stable (Proposition 2, which is Lemma 5 of
 Connell, *Approximating stable homeomorphisms by piecewise linear ones*, Ann. of Math. 78 (1963));
 every matrix of `SL_n(ℤ)` is the action on `π₁` of a diffeomorphism of `Tⁿ`, being a product of
 elementary matrices, each realised by a diffeomorphism (Proposition 4); and a homeomorphism of a
 connected stable manifold that is stable on a nonempty open set is stable (Proposition 5). Prove
-Kirby's lemma (Kirby, 1969, p. 578): every homeomorphism `h` of `Tⁿ`, with the stable structure
-given by the covering `e : ℝⁿ → Tⁿ`, is stable. Route: after composing with a diffeomorphism moving
-`h(0)` back to `0` and one given by Proposition 4, `h` fixes `0` and acts on `π₁` as the identity,
+Kirby's lemma (Kirby, 1969, p. 578): every orientation-preserving homeomorphism `h` of `Tⁿ`, with
+the stable structure given by the covering `e : ℝⁿ → Tⁿ`, is stable. Route: the action of `h` on
+`π₁(Tⁿ) = ℤⁿ` has determinant the degree of `h`, which is `1`, so it lies in `SL_n(ℤ)`; after
+composing with a diffeomorphism moving `h(0)` back to `0` and one given by Proposition 4, both
+orientation-preserving, `h` fixes `0` and acts on `π₁` as the identity,
 so its lift to `ℝⁿ` fixing `0` fixes the integer lattice and moves every unit cube as it moves
 `[0, 1]ⁿ`, hence is bounded, hence stable.
 
@@ -376,6 +380,10 @@ homeomorphism `g` of `ℝⁿ` is isotopic to the identity by the Alexander isoto
 - The homeomorphism `x ↦ 2x` of `ℝ` is not bounded, and `t g(x/t) = 2x` for every `t`, so the
   isotopy does not tend to the identity; `x ↦ 2x` is nevertheless stable, being isotopic to the
   identity.
+- Kirby's lemma needs its orientation hypothesis: the reflection `(x₁, …, x_n) ↦ (−x₁, x₂, …, x_n)`
+  of `Tⁿ` is, in the charts given by `e`, a linear reflection of local degree `−1`, while a stable
+  homeomorphism of `ℝⁿ` has local degree `+1`; so it is not stable, and its action on `π₁` has
+  determinant `−1`, outside the reach of Proposition 4.
 
 ### 3.3 Local contractibility of homeomorphism groups
 
@@ -411,8 +419,8 @@ Prove `Θ₅ = 0`: every smooth homotopy 5-sphere `Σ` is diffeomorphic to `S⁵
 The proof is by surgery on a framed 6-manifold in the manner of Kervaire and Milnor (*Groups of
 homotopy spheres I*, 1963). Route. (1) `Σ` is stably parallelizable, its stable tangent bundle being
 classified by an element of `π₅(BO) = π₄(O) = 0` (TopologicalKTheory T7.1). (2) A stable framing of
-`Σ` gives a class in the framed bordism group `Ω₅^fr ≅ π₅ˢ`, which is zero (StringOrientation §2.3,
-the value `π₅ˢ = 0` in its Checks), so `Σ = ∂W` for a compact framed 6-manifold `W`. (3) The
+`Σ` gives a class in the framed bordism group `Ω₅^fr ≅ π₅ˢ` (StringOrientation §2.3), which is zero
+(StableHomotopyKTheory §7.36), so `Σ = ∂W` for a compact framed 6-manifold `W`. (3) The
 framing makes the collapse `(W, Σ) → (D⁶, S⁵)` a degree-one normal map that is a homotopy
 equivalence on the boundary (SurgeryTheory §5.1); surgery below the middle dimension makes it
 3-connected (SurgeryTheory §6.2), and the obstruction to completing surgery relative to the boundary
@@ -428,8 +436,9 @@ interior is a simply connected h-cobordism of dimension six from `S⁵` to `Σ`,
 obstructions lying in `H^(i+1)(−; Γ_i)` with `Γ_i = 0` for `i ≤ 4` (SurgeryTheory §3.3), and
 Whitehead triangulations are unique (GeometricTopology §11.3).
 
-*Needs:* TopologicalKTheory T7.1; StringOrientation §2.3; SurgeryTheory §§3.3, 5.1, 6.2, 8.4, 8.5
-and 11.1; WhiteheadTorsionAndSCobordism §§1.2 and 5.4; GeometricTopology §11.3.
+*Needs:* TopologicalKTheory T7.1; StringOrientation §2.3; StableHomotopyKTheory §7.36;
+SurgeryTheory §§3.3, 5.1, 6.2, 8.4, 8.5 and 11.1; WhiteheadTorsionAndSCobordism §§1.2 and 5.4;
+GeometricTopology §11.3.
 
 **Checks.**
 
@@ -569,8 +578,8 @@ WhiteheadTorsionAndSCobordism §§1.2 and 5.4.
 
 Layer 3 uses Layers 1–2, GeometricTopology §§1.1, 2.2 and 11.3, SurgeryTheory §§1.1, 1.2, 2.3, 3.3,
 5.1, 6.1, 6.2, 8.4, 8.5 and 11.1, WhiteheadTorsionAndSCobordism §§1.2 and 5.4,
-TopologicalKTheory T7.1, StringOrientation §2.3, TangentialBordism §8.4, FourManifolds §3.4 and Tau
-Ceti.
+TopologicalKTheory T7.1, StringOrientation §2.3, StableHomotopyKTheory §7.36,
+TangentialBordism §8.4, FourManifolds §3.4 and Tau Ceti.
 
 ## Layer 4: stable homeomorphisms, handle straightening and the product structure theorem
 
@@ -579,8 +588,10 @@ Ceti.
 Prove Kirby's stable homeomorphism theorem: for `n ≥ 5` every orientation-preserving homeomorphism
 of `ℝⁿ` is stable (Kirby, 1969, Theorem 1 for `n ≥ 6`, and the addendum for `n = 5`; FNOP, Theorem
 4.3). Route, after Kirby (1969, pp. 578–579). Let `g` be an orientation-preserving homeomorphism of
-`ℝⁿ`. Pulling back the smooth structure of `ℝⁿ` along the local homeomorphism `g ∘ α` gives a smooth
-manifold `T̃` with underlying space `T₀ = Tⁿ − D`; since `α` and `g ∘ α` are smooth, hence stable,
+`ℝⁿ`, and compose `α` with a reflection of `ℝⁿ` if necessary so that it preserves orientation.
+Pulling back the smooth structure of `ℝⁿ` along the local homeomorphism `g ∘ α` gives a smooth
+manifold `T̃` with underlying space `T₀ = Tⁿ − D`; since `α` and `g ∘ α` are smooth and
+orientation-preserving, hence stable,
 `g` is stable as soon as the identity `T₀ → T̃` is stable on a nonempty open set (§3.2, Propositions
 1 and 5). The open set `E = int(2D) − D`, with the structure of `T̃`, is a smooth manifold
 homeomorphic to `S^(n−1) × ℝ`.
@@ -627,10 +638,12 @@ homeomorphic, hence properly homotopy equivalent, to `S⁴ × ℝ`): it gives a 
 `(Tⁿ − D) ∪ (N × [−∞, 0])` with boundary the PL sphere `N`, and coning off the boundary gives a
 closed PL manifold `τ`. The sphere `∂(2D)` lies in a PL ball of `τ` and is locally flat, so it
 bounds a ball (GeometricTopology §2.2), and coning extends the identity of `Tⁿ − 2D` to a
-homeomorphism `f : Tⁿ → τ`. So `τ` is a PL manifold homotopy equivalent to `Tⁿ`; its covering of
-degree `2ⁿ` corresponding to the doubling map has a PL homeomorphism `k : Tⁿ → τ̃`
-(SurgeryTheory §13.3), and the lift `f̃ : Tⁿ → τ̃` of `f` is stable, since `k⁻¹ ∘ f̃` is stable by
-Kirby's lemma (§3.2) and `k` is PL. So `f` is stable on `Tⁿ − 2D`, where it is the identity
+homeomorphism `f : Tⁿ → τ`. So `τ` is a PL manifold homotopy equivalent to `Tⁿ`, oriented so that
+`f` preserves orientation; its covering `τ̃` of degree `2ⁿ` corresponding to the doubling map has a
+PL homeomorphism `k : Tⁿ → τ̃` (SurgeryTheory §13.3), orientation-preserving after composing it
+with a coordinate reflection of `Tⁿ` if necessary, and the lift `f̃ : Tⁿ → τ̃` of `f` is stable,
+since `k⁻¹ ∘ f̃` preserves orientation, hence is stable by Kirby's lemma (§3.2), and `k` is an
+orientation-preserving PL homeomorphism. So `f` is stable on `Tⁿ − 2D`, where it is the identity
 `T₀ → T̃`, and `g` is stable. Kirby's text assumes a classification of homotopy tori stronger than
 SurgeryTheory §13.3 and notes that only a stable homeomorphism `Tⁿ → τ` is needed; the `2ⁿ`-fold
 covering supplies it.
@@ -726,8 +739,10 @@ PL or DIFF: let `M` be a topological manifold of dimension `m`, `s ≥ 1`, and `
 suppose `m ≥ 6`, or `m = 5` and `∂M ⊆ U`. Then there is a CAT structure `σ` on `M` extending `ρ`
 near any closed subset of `U` and a concordance from `Σ` to `σ × ℝˢ` rel `U × ℝˢ`; `σ` is unique up
 to concordance rel `U` (KS, Essay I, Complement 5.1.1). Route (KS, Essay I, §5, pp. 32–35). By the
-stable homeomorphism theorem in dimension `m` (§4.1) and Proposition 5 of §3.2, `M` has a stable
-atlas compatible with `Σ`, KS's hypothesis (H). Reduce to `s = 1` by induction,
+stable homeomorphism theorem in dimensions `m` to `m + s` (§4.1) and Proposition 5 of §3.2, an
+oriented `M` has a stable atlas compatible with `Σ`, KS's hypothesis (H). The route uses (H) only in
+the model case below, which the induction applies to charts of `M`, copies of `ℝᵐ` or of a
+half-space; these are orientable, so `M` need not be. Reduce to `s = 1` by induction,
 `M × ℝˢ = (M × ℝ^(s−1)) × ℝ`. In the model case `M = ℝᵐ`, `m ≥ 5`, or a half-space, `m ≥ 6`, the
 stability of the transition makes `Σ` concordant to the standard structure; two applications of
 concordance implies isotopy (§4.2), the second with `ε`-control, make `Σ` standard near `M × [1, ∞)`
@@ -976,8 +991,8 @@ one dimension higher. `Σ` is stably parallelizable, with a unique stable framin
 since `π₆(BO) = π₅(O) = 0` and `π₆(O) = 0` (TopologicalKTheory T7.1). The collapse of a closed
 framed 6-manifold onto `S⁶` is a degree-one normal map (SurgeryTheory §5.1), and a framed bordism
 gives a normal bordism of the collapses, so the surgery obstruction in `L₆(ℤ) = ℤ/2` depends only on
-the class in `Ω₆^fr ≅ π₆ˢ = ℤ/2` (SurgeryTheory §8.4; StringOrientation §2.3, the value
-`π₆ˢ = ℤ/2` in its Checks). It is one for the Lie group framing of `S³ × S³` (SurgeryTheory §11.1)
+the class in `Ω₆^fr ≅ π₆ˢ = ℤ/2` (SurgeryTheory §8.4; StringOrientation §2.3;
+StableHomotopyKTheory §7.36). It is one for the Lie group framing of `S³ × S³` (SurgeryTheory §11.1)
 and zero for `S⁶` with the framing that extends over `D⁷`, so these represent the two classes; it is
 zero for `Σ`, whose collapse is a homotopy equivalence, so `Σ = ∂W` for a compact framed 7-manifold
 `W`. The obstruction to completing surgery on `(W, Σ) → (D⁷, S⁶)` relative to the boundary lies in
@@ -992,8 +1007,9 @@ concordant, hence isotopic (Hirsch–Mazur, *Smoothings of piecewise linear mani
 Studies 80 (1974), Part II, Theorem 4.2, as quoted in the proof of FNOP, Theorem 3.5 (2); FNOP,
 §3). Prove the relative forms rel a closed set near which a smoothing is given.
 
-*Needs:* §§3.4 and 6.1; TopologicalKTheory T7.1; StringOrientation §2.3; SurgeryTheory §§3.3, 5.1,
-7.6, 8.4 and 11.1; WhiteheadTorsionAndSCobordism §§1.2 and 5.4; AlgebraicTopology §8.9.
+*Needs:* §§3.4 and 6.1; TopologicalKTheory T7.1; StringOrientation §2.3;
+StableHomotopyKTheory §7.36; SurgeryTheory §§3.3, 5.1, 7.6, 8.4 and 11.1;
+WhiteheadTorsionAndSCobordism §§1.2 and 5.4; AlgebraicTopology §8.9.
 
 **Checks.**
 
@@ -1112,8 +1128,9 @@ IndexTheory §§7.2 and 7.5.
 ### Dependencies
 
 Layer 6 uses Layers 1–5, SurgeryTheory §§1.5, 3.2, 3.3, 3.4, 5.1, 7.6, 8.4, 8.5 and 11.1,
-TopologicalKTheory T7.1, StringOrientation §2.3, GeneralizedCohomology §5.6, IndexTheory §§7.2 and
-7.5, GeometricTopologyPartII §12.1, WhiteheadTorsionAndSCobordism §§1.2 and 5.4, PseudoIsotopy §3.4,
+TopologicalKTheory T7.1, StringOrientation §2.3, StableHomotopyKTheory §7.36,
+GeneralizedCohomology §5.6, IndexTheory §§7.2 and 7.5, GeometricTopologyPartII §12.1,
+WhiteheadTorsionAndSCobordism §§1.2 and 5.4, PseudoIsotopy §3.4,
 AlgebraicTopology §§8.8d and 8.9 and GeometricTopology §§1.4, 3.3, 6.4 and 11.3.
 
 ## Layer 7: handlebodies, s-cobordism and the Poincaré conjecture
@@ -1845,8 +1862,7 @@ that are not second countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ### From TauCetiRoadmap.StringOrientation
 
-- §2.3 the framed Pontryagin–Thom isomorphism `Ω^fr_n ≅ π_nˢ`, with the stems `π₅ˢ = 0` and
-  `π₆ˢ = ℤ/2` among its Checks; 3.4 and 6.2.
+- §2.3 the framed Pontryagin–Thom isomorphism `Ω^fr_n ≅ π_nˢ`; 3.4 and 6.2.
 
 ### From TauCetiRoadmap.GeneralAlgebraicKTheory
 
@@ -1857,7 +1873,8 @@ that are not second countable; Hilbert cube manifolds beyond Chapman's theorem.
 
 ### From TauCetiRoadmap.StableHomotopyKTheory
 
-- §7.27 the Atiyah–Hirzebruch spectral sequence; 7.6.
+- §7.27 the Atiyah–Hirzebruch spectral sequence; 7.6. §7.36 the stable stems `π₅ˢ = 0` and
+  `π₆ˢ = ℤ/2` of the sphere spectrum; 3.4 and 6.2.
 
 ### From TauCetiRoadmap.IndexTheory
 
