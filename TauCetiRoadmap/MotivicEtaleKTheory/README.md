@@ -296,7 +296,7 @@ The construction has the following API.
 
 For every smooth separated finite-type complex X and every smooth proper SNC compactification j:X→W, the holomorphic logarithmic complex maps by a bifiltered quasi-isomorphism for (W,F) to E_W(log D), and the real logarithmic model represents Rj_*ℝ. On hypercohomology the rational structure and F define the geometric mixed Hodge structure; its cohomological weight WₘHⁱ is induced by Wₘ₋ᵢ on the logarithmic complex. The Hodge spectral sequence degenerates at E₁ and the weight spectral sequence at E₂. Every morphism of compactifications fixing X induces a real F-filtered quasi-isomorphism on derived global sections. No invariance of the unshifted residue filtration W on complexes under a blowup is asserted. (DeligneHodgeII, Proposition 3.1.8, Theorem 3.2.5 and Corollary 3.2.13, pp.33,35–38; DeligneHodgeII line 1044, DeligneHodgeII line 1142, DeligneHodgeII line 1242; Burgos94 Theorem 2.1/Corollary 2.2, p.67, Burgos94 line 181).
 
-Import ComplexComparisonPartII §C5.6’s regularSingularDeRhamComparison for the trivial connection with Ē=O_W: every residue is 0 and hence is not a positive integer. This supplies the all-dimensional unfiltered logarithmic comparison. Identify the residue graded pieces with shifted forms on intersections of boundary components, including their order signs and Tate markings. Apply proper geometric Hodge theory to these strata; strictness of the resulting opposed filtrations gives the two degenerations and the shifted cohomological weight. For its smooth resolution prove the following local estimates here. In an SNC coordinate polydisk U⊂ℂᵈ with coordinate hypersurfaces Hᵢ, let f be smooth and flat on their union. For any fixed nonnegative integers aᵢ,bᵢ,cᵢ, both f/∏ᵢ(zᵢ^(aᵢ)z̄ᵢ^(bᵢ)) and f∏ᵢ(log|zᵢ|²)^(cᵢ) on the complement extend by 0 smoothly and remain flat on that union; so does the combined expression f∏ᵢ(zᵢ^(−aᵢ) z̄ᵢ^(−bᵢ)(log|zᵢ|²)^(cᵢ)). Derivative estimates follow from flatness to every order, and the supplier’s Whitney/Borel and real-analytic flat-ideal results supply the remaining local resolution steps. (Burgos94 Proposition 4.1, p.75, Burgos94 line 379–381; Theorem 2.1, p.67, Burgos94 line 181.) Fine acyclicity then proves the Burgos comparison. For a refinement, the underlying Betti map is identity and the cohomology map is a strict mixed-Hodge isomorphism; E₁ degeneration upgrades it to the F-filtered comparison.
+Import ComplexComparisonPartII §C5.6’s regularSingularDeRhamComparison for the trivial connection with Ē=O_W: every residue is 0 and hence is not a positive integer. This supplies the all-dimensional unfiltered logarithmic comparison. Identify the residue graded pieces with shifted forms on intersections of boundary components, including their order signs and Tate markings. Apply proper geometric Hodge theory to these strata; strictness of the resulting opposed filtrations gives the two degenerations and the shifted cohomological weight. For its smooth resolution prove the following local estimates here. In an SNC coordinate polydisk U⊂ℂᵈ with coordinate hypersurfaces Hᵢ, let f be smooth and flat on their union. For any fixed nonnegative integers aᵢ,bᵢ,cᵢ, both f/∏ᵢ(zᵢ^(aᵢ)z̄ᵢ^(bᵢ)) and f∏ᵢ(log|zᵢ|²)^(cᵢ) on the complement extend by 0 smoothly and remain flat on that union; so does the combined expression f∏ᵢ(zᵢ^(−aᵢ) z̄ᵢ^(−bᵢ)(log|zᵢ|²)^(cᵢ)). Derivative estimates follow from flatness to every order, and the Whitney/Borel extension of §3.5 and the real-analytic flat-ideal sum of §3.6 supply the remaining local resolution steps. (Burgos94 Proposition 4.1, p.75, Burgos94 line 379–381; Theorem 2.1, p.67, Burgos94 line 181.) Fine acyclicity then proves the Burgos comparison. For a refinement, the underlying Betti map is identity and the cohomology map is a strict mixed-Hodge isomorphism; E₁ degeneration upgrades it to the F-filtered comparison.
 
 The local estimates have the following API.
 
@@ -312,7 +312,7 @@ The local estimates have the following API.
 - With f(z)=1, 1/z has a pole and log|z|² diverges at 0; the flatness hypothesis cannot be omitted. With all exponents 0, the extension is f itself and has its original values.
 - On ℂ², f(z,w)=exp(−1/|zw|²) off zw=0 and 0 on the axes is flat on their union. The extension of f log|z|²/(zw̄) has zero jets on both axes and value −(e⁻¹ᐟ⁴ log 4)/2 at (z,w)=(−2,1), excluding a changed denominator or an extension by an unrelated value.
 
-*Needs:* §3.1; ComplexComparisonPartII §§C5.1, C5.3, C5.5–C5.6; EtaleCohomologyFoundations §§G.1–G.3; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.6, 6.4; EnhancedDerivedSheaves §§0.1–0.4, E2.6; Tau Ceti `TauCeti.Hodge.MixedHodgeStructure`; Tau Ceti `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`; gap:smooth-whitney-extension; gap:flat-ideal-regular-situation.
+*Needs:* §3.1; §§3.5–3.6; ComplexComparisonPartII §§C5.1, C5.3, C5.5–C5.6; EtaleCohomologyFoundations §§G.1–G.3; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.6, 6.4; EnhancedDerivedSheaves §§0.1–0.4, E2.6; Tau Ceti `TauCeti.Hodge.MixedHodgeStructure`; Tau Ceti `TauCeti.Hodge.MixedHodgeStructure.Hom.range_inf_F_eq_map_F`.
 
 ### 3.3 The Deligne functor on Dolbeault complexes
 
@@ -359,13 +359,38 @@ The construction has the following API.
 
 *Needs:* §3.2; §3.3; EtaleCohomologyFoundations §§G.1–G.3; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.6, 6.1–6.4; EnhancedDerivedSheaves §§0.1–0.4, E1.4, E2.6.
 
+### 3.5 Whitney jets and relative Borel extension
+
+Let U⊂ℝⁿ be open, A⊂U relatively closed and E a finite-dimensional real vector space. A jet on A is a family F=(F_α) of continuous maps A→E indexed by the multi-indices α∈ℕⁿ. It is a Whitney jet when, for every compact K⊂A, every m≥0 and every |α|≤m, the order-m remainder `F_α(y) − Σ_(|β|≤m−|α|) F_(α+β)(x)·(y−x)^β/β!` is o(‖y−x‖^(m−|α|)) as ‖y−x‖→0, uniformly for x,y∈K. The jet of a smooth f:U→E on A is the family of restrictions of its partial derivatives ∂^αf to A; by Taylor's theorem it is a Whitney jet. Prove Whitney's extension theorem: every Whitney jet on A is the jet of a smooth map U→E (Burgos94 Theorem 3.1, p.72). In particular, for a coordinate subspace Y=U∩(ℝᵏ×{0}) with normal coordinates t, every formal power series Σ_β F_β t^β whose coefficients F_β:Y→E are smooth is the normal Taylor series of a smooth f:U→E, that is ∂_t^β f=β!·F_β on Y (Burgos94 Theorem 3.3, p.73, where Y is the complex hyperplane z₁=0 of ℂᵈ=ℝ²ᵈ and the series is in z₁ and z̄₁). Complex coefficients are treated through real and imaginary parts. These are statements of smooth analysis rather than of this roadmap's subject: their place is beside the smooth calculus of DifferentialGeometry Layers 0–1, and they are stated here for §3.2.
+
+**Checks.**
+
+- At A={0}⊂ℝ, Taylor coefficients 1,1,2 give derivatives 1,1,4. Coefficients n! give derivatives (n!)²; the smooth extension exists although the power series has radius zero.
+- Along x=0 in ℝ², prescribed normal derivatives ∂ₓᵐf(0,y)=(m!)² sin y have a smooth extension. At m=2,y=π/2 the value is 4, so a scalar Borel theorem without parameters does not specify this jet.
+- Empty A imposes zero jet conditions; at A=U the prescribed smooth function extends as itself. At U=ℝ,A={0}, both 0 and exp(−1/x²), extended by 0, have all jet entries 0, so uniqueness of extension is false.
+- On A=U=ℝ, the family F₀(x)=x, F_k=0 for k≥1 has order-1 remainder y−x at α=0, which is not o(|y−x|). It is not a Whitney jet and is the jet of no smooth function, so the remainder condition cannot be dropped.
+
+*Needs:* Mathlib `ContDiff`; Mathlib `iteratedFDeriv`.
+
+### 3.6 Flat ideals of real-analytic sets
+
+For U⊂ℝⁿ open and A⊂U relatively closed, let I∞(A) be the ideal of smooth f:U→ℝ flat on A, that is with ∂^αf=0 on A for every α, and let W(A) be the space of real Whitney jets on A of §3.5. For relatively closed A,B⊂U, restriction W(A∪B)→W(A)⊕W(B) and the difference of restrictions W(A)⊕W(B)→W(A∩B) form a complex whose first map is injective and whose second map is surjective by §3.5; A and B are regularly situated when it is also exact in the middle. A relatively closed subset of U is real-analytic when every point of U has a neighbourhood V on which it is the common zero set of finitely many real-analytic functions on V. Prove Łojasiewicz's theorem that two relatively closed real-analytic subsets A,B⊂U are regularly situated (Burgos94 Theorem 3.5, p.74), and deduce with §3.5 that I∞(A∩B)=I∞(A)+I∞(B) (Burgos94 Theorem 3.4, p.73): for f flat on A∩B, the pair (jet of f on A, 0) comes from a Whitney jet on A∪B, and a smooth extension g of it gives f=(f−g)+g with f−g∈I∞(A) and g∈I∞(B). Complex-valued functions satisfy the componentwise identity. Like §3.5, this belongs beside the smooth calculus of DifferentialGeometry and is stated here for §3.2.
+
+**Checks.**
+
+- For A=B={0}, exp(−1/x²), extended by 0, lies in I∞({0})=I∞({0})+I∞({0}) and has value e⁻¹ at x=1; an analytic-function model would give only 0.
+- For A=∅, B=U, the formula reads C∞(U)=C∞(U)+0. For A=B=U it reads 0=0+0.
+- For A={x=0},B={y=0} in ℝ², let φ(t)=exp(−1/t²), φ(0)=0. The function φ(x)+φ(y) is flat at A∩B={(0,0)} and splits into the two flat ideals; at (0,1) it has value e⁻¹, excluding their intersection as the answer.
+
+*Needs:* §3.5; Mathlib `AnalyticOnNhd`.
+
 ### Examples
 
 For a punctured coordinate disk, the period of dz/z is 2πi. On a point, weight 0 has H⁰=ℝ and weight 1 has H¹=ℂ/ℝ(1)≃ℝ. Two compactifications of the two-dimensional torus are compared after blowing up a boundary crossing.
 
 ### Dependencies
 
-ComplexComparisonPartII §§C−1.1, C−1.4, C5.1, C5.3–C5.6; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.6, 6.1–6.4; EtaleCohomologyFoundations §§G.1–G.3; EnhancedDerivedSheaves §§0.1–0.4, E0.6, E1.4, E2.6; DifferentialGeometry Layers 0–1, 5–9; ComplexKahlerGeometry K1–K2. The proper algebraic case uses ComplexComparisonPartII §C5.3’s properPureHodge and relativeHodgeBundles; the smooth local-resolution route also needs gap:smooth-whitney-extension and gap:flat-ideal-regular-situation.
+ComplexComparisonPartII §§C−1.1, C−1.4, C5.1, C5.3–C5.6; ResolutionOfSingularitiesCharacteristicZero §§5.1–5.6, 6.1–6.4; EtaleCohomologyFoundations §§G.1–G.3; EnhancedDerivedSheaves §§0.1–0.4, E0.6, E1.4, E2.6; DifferentialGeometry Layers 0–1, 5–9; ComplexKahlerGeometry K1–K2. The proper algebraic case uses ComplexComparisonPartII §C5.3’s properPureHodge and relativeHodgeBundles; the smooth local-resolution route of §3.2 also needs §§3.5–3.6, and §3.6 needs §3.5.
 
 ## Layer 4: the logarithmic Deligne product
 
@@ -723,23 +748,7 @@ Use `TauCeti.Hodge.MixedHodgeStructure` from TauCeti/Geometry/Hodge/Mixed/Basic.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
-Layers 0–1, Layers 5–9. Native forms, pullback, wedge, exterior derivative, integration, Stokes, real de Rham comparison and smooth manifold duality. The extra closed-jet inputs for §3.2 are gap:smooth-whitney-extension and gap:flat-ideal-regular-situation specified here.
-
-What DifferentialGeometry must provide (gap:smooth-whitney-extension): For U⊂ℝⁿ open, A⊂U relatively closed and E a finite-dimensional real vector space, every infinite-order E-valued Whitney jet on A is the jet of a smooth U→E, including relative Borel extension along a coordinate hyperplane with smooth transverse parameters. The supplier section is Part II: Whitney jets and flat functions. A jet satisfies Whitney compatibility when each order-m Taylor remainder for derivative α is o(‖y−x‖^(m−|α|)), uniformly on compact subsets of A, for every m≥|α|. Complex coefficients use real and imaginary parts. This is an extension of the supplier’s manifold calculus. (Burgos94 Theorems 3.1 and 3.3, pp.72–73, Burgos94 line 316 and Burgos94 line 337.)
-
-**Checks.**
-
-- At A={0}⊂ℝ, Taylor coefficients 1,1,2 give derivatives 1,1,4. Coefficients n! give derivatives (n!)²; the smooth extension exists although the power series has radius zero.
-- Along x=0 in ℝ², prescribed normal derivatives ∂ₓᵐf(0,y)=(m!)² sin y have a smooth extension. At m=2,y=π/2 the value is 4, so a scalar Borel theorem without parameters does not specify this jet.
-- Empty A imposes zero jet conditions; at A=U the prescribed smooth function extends as itself. At U=ℝ,A={0}, both 0 and exp(−1/x²), extended by 0, have all jet entries 0, so uniqueness of extension is false.
-
-What DifferentialGeometry must provide (gap:flat-ideal-regular-situation): For U⊂ℝⁿ open and relatively closed real-analytic subsets A,B⊂U, the scalar smooth flat ideals satisfy I∞(A∩B)=I∞(A)+I∞(B). The supplier section is Part II: Whitney jets and flat functions. Complex-valued functions satisfy the componentwise version. (Burgos94 Theorems 3.4–3.5, pp.73–74, Burgos94 line 345 and Burgos94 line 358.)
-
-**Checks.**
-
-- For A=B={0}, exp(−1/x²), extended by 0, lies in I∞({0})=I∞({0})+I∞({0}) and has value e⁻¹ at x=1; an analytic-function model would give only 0.
-- For A=∅, B=U, the formula reads C∞(U)=C∞(U)+0. For A=B=U it reads 0=0+0.
-- For A={x=0},B={y=0} in ℝ², let φ(t)=exp(−1/t²), φ(0)=0. The function φ(x)+φ(y) is flat at A∩B={(0,0)} and splits into the two flat ideals; at (0,1) it has value e⁻¹, excluding their intersection as the answer.
+Layers 0–1, Layers 5–9. Native forms, pullback, wedge, exterior derivative, integration, Stokes, real de Rham comparison and smooth manifold duality. The closed-jet inputs of §3.2, Whitney extension and the flat-ideal sum of real-analytic sets, are §§3.5–3.6 here and are not taken from this supplier.
 
 The coordinate-division and logarithmic-power estimates used in the smooth logarithmic resolution are targets of §3.2 here, using Burgos94 Proposition 4.1; they are not supplier-extension requirements.
 
