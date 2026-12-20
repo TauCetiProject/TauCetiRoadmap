@@ -27,7 +27,8 @@ Seven definitions are stated.
 * `minScalarCurvature`, the infimum of the scalar curvature of a smooth metric.
 * `perelmanVolume`, Perelman's scale-invariant volume
   `V_R(g) = vol(M, g) · (max(0, −R_min(g)/6))^(3/2)` of a smooth metric on a compact manifold
-  (README §5.1), and `totalVolume`, the total volume of a smooth metric on a compact manifold.
+  (README, Conventions), and `totalVolume`, the total volume of a smooth metric on a compact
+  manifold.
 * `yamabeConstant`, the Yamabe invariant `Y(M, [g])` of the conformal class of a smooth metric:
   the infimum of Tau Ceti's Yamabe quotient over smooth positive functions (README §6.2).
 * `volumeEntropy`, the volume entropy `h(g)` of a smooth metric on a closed manifold: the
@@ -86,16 +87,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The infimum `R_min(g)` of the scalar curvature of a smooth metric `g` (README §5.1). On a
-compact manifold it is attained; on an empty manifold it is the junk value of `⨅` over an empty
+/-- The infimum `R_min(g)` of the scalar curvature of a smooth metric `g` (README, Conventions).
+On a compact manifold it is attained; on an empty manifold it is the junk value of `⨅` over an empty
 type, and `perelmanVolume` is then `0` because the volume is. -/
 def minScalarCurvature (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) :
     ℝ :=
   ⨅ x, g.scalarCurvature x
 
 /-- **Perelman's volume** `V_R(g) = vol(M, g) · (max(0, −R_min(g)/6))^(3/2)` of a smooth metric
-on a compact manifold (README §5.1). It is invariant under constant rescaling of `g` in dimension
-three, vanishes when `R_min(g) ≥ 0`, and equals `vol(M, g)` when `R_min(g) = −6`. -/
+on a compact manifold (README, Conventions). It is invariant under constant rescaling of `g` in
+dimension three, vanishes when `R_min(g) ≥ 0`, and equals `vol(M, g)` when `R_min(g) = −6`. -/
 def perelmanVolume [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) : ℝ :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩

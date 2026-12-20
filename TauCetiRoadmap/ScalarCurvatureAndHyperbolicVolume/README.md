@@ -183,7 +183,21 @@ into `∂M`; this quantifies over maps, not over embedded annuli (§8.5, Checks)
   every surface in `Y` that is incompressible in `M`, are incompressible in `Y`;
 - **boundary compression** (Hatcher, *Notes on Basic 3-Manifold Topology*, Lemma 1.11): in an
   irreducible `M`, an incompressible surface whose boundary lies in torus components of `∂M` is
-  `∂`-incompressible or a `∂`-parallel annulus.
+  `∂`-incompressible or a `∂`-parallel annulus;
+- **homotopy and isotopy** (Waldhausen, *On irreducible 3-manifolds which are sufficiently
+  large*, Ann. of Math. 87 (1968), §5): let `M` be irreducible and `F ⊂ M` a properly embedded
+  incompressible surface with no sphere or disc component. If the inclusion of `F` is homotopic
+  relative to `∂F` to a map into `∂M`, then each component `F₀` of `F` is *parallel into `∂M`*:
+  some embedding of `F₀ × [0, 1]` in `M` is the inclusion on `F₀ × {0}` and maps
+  `F₀ × {1} ∪ ∂F₀ × [0, 1]` into `∂M`.
+  Let moreover `B ⊂ ∂M` be a compact subsurface such that the components of `B` and of the
+  closure `B′` of `∂M ∖ B` are incompressible, and every disc in `M` whose boundary is an arc of
+  `B` followed by an arc of `B′` has boundary bounding a disc in `∂M` (for `B = ∂M` this says
+  that `∂M` is incompressible). Let `F` and a second such surface `G` have boundary in `B`, have
+  no component parallel into `∂M`, and be `∂`-incompressible relative to `B`: no disc in `M` has
+  boundary made of an arc essential in the surface and an arc of `B`. If the inclusions of `F`
+  and `G` are homotopic as maps of pairs into `(M, B)` after a homeomorphism `F ≅ G`, then `F`
+  and `G` are isotopic through properly embedded surfaces with boundary in `B`.
 
 Route for the first two (the roadmap's own): an embedded sphere transverse to the gluing surface
 meets it in circles; an innermost one bounds a disc on one side whose boundary, by
@@ -194,8 +208,8 @@ Injectivity on `π₁` is van Kampen (Tau Ceti `TauCeti.isPushout_fundamentalGro
 injectivity of the factors of an amalgamated product and of the base of an HNN extension over
 injective edge maps (Mathlib `Monoid.PushoutI.of_injective`, `HNNExtension.of_injective`). The
 surfaces in `Y` are incompressible because their inclusions into `M` are injective on `π₁`. The
-third item is Hatcher's proof. These statements belong in
-CharacteristicSubmanifoldsOfThreeManifolds, Layers 1 and 3.
+third item is Hatcher's proof, the fourth Waldhausen's. These statements belong in
+CharacteristicSubmanifoldsOfThreeManifolds, Layers 1 to 3.
 
 **Checks.**
 - *Incompressibility is needed.* The double of a genus-two handlebody along its boundary is
@@ -230,9 +244,11 @@ stated before their Remark 4.21, when `P = ∅`):
   and of the frontier of `C` in `M`, is atoroidal and neither a Seifert pair nor an `I`-pair, and
   `(C, P_C)` is a pared manifold, pared acylindrical.
 
-Route: Jaco–Shalen's construction of `Σ` along a hierarchy (GeometricTopology §8.3.1), with the
-annulus and torus theorems and Kneser–Haken finiteness (GeometricTopology §8.2), and uniqueness by
-Waldhausen's isotopy of homotopic incompressible surfaces; the essential frontier of `Σ` is, up to
+Route: Jaco–Shalen's construction of `Σ` along a hierarchy (GeometricTopology §8.3.1), with
+Kneser–Haken finiteness (GeometricTopology §8.2) and their analysis of essential singular annuli
+and tori, and uniqueness by the isotopy of homotopic essential annuli and tori (§0.1, homotopy
+and isotopy, with `B = ∂_h M`, whose disc condition fails only when `M` is a solid torus, which
+contains no essential annulus or torus); the essential frontier of `Σ` is, up to
 isotopy and with parallel copies identified, the minimal family of essential annuli and tori that
 cuts `M` into Seifert pairs, `I`-pairs and simple pieces (Neumann–Swarup, §4, for `P = ∅`). By the
 minimality of `Σ`, a simple piece `C` is atoroidal, contains no essential embedded annulus with
@@ -319,10 +335,11 @@ Route:
 - irreducibility and incompressibility are §0.1 (gluing). An incompressible torus in `DÂ` meeting
   `∂_h Â` in the fewest curves meets each copy of `Â` in incompressible annuli with boundary in
   `∂_h Â`, each homotopic relative to its boundary into `∂Â` by acylindricity, hence parallel into
-  `∂Â` (Waldhausen's isotopy of homotopic incompressible surfaces). A parallelism into `∂_h Â`
+  `∂Â` (§0.1, homotopy and isotopy). A parallelism into `∂_h Â`
   would lower the number of curves, so either the torus is parallel to the double of an annulus of
   `P`, a boundary torus of `DÂ`, or it misses `∂_h Â`; then it lies in one copy of `Â`, where the
-  condition on `ℤ²` subgroups makes it homotopic, hence parallel, to a torus of `P`. If `DÂ` were
+  condition on `ℤ²` subgroups makes it homotopic into a torus of `P`, hence parallel to it (§0.1,
+  homotopy and isotopy). If `DÂ` were
   Seifert fibred, `∂_h Â` would be horizontal (GeometricTopology §8.4) and `Â` an `I`-bundle over
   a component `F` of `∂_h Â`; the vertical cylinder over a closed curve of `F` not homotopic into
   `∂F`, which exists since `F` has negative Euler characteristic (a figure-eight curve when `F` is
@@ -331,8 +348,12 @@ Route:
   isometric involution `σ`. For a lift of a component of `∂_h Â`, the lift of the reflection that
   fixes it is an orientation-reversing isometric involution of `ℍ³` commuting with the infinite
   stabilizer of that lift, hence the reflection in a plane; so the fixed set of `σ` is a properly
-  embedded totally geodesic surface homotopic to `∂_h Â`, and isotopic to it by Waldhausen's
-  theorem. Two such metrics double to hyperbolic metrics that are isometric by Mostow–Prasad
+  embedded totally geodesic surface homotopic to `∂_h Â`. Truncated at `σ`-invariant
+  horospherical tori, it is isotopic to `∂_h Â` in `DÂ` (§0.1, homotopy and isotopy, with
+  `B = ∂DÂ`: both surfaces are incompressible with no annulus component, so they are
+  `∂`-incompressible by boundary compression, and no component is parallel into a boundary torus,
+  an incompressible surface parallel into a torus being an annulus or a torus). Two such
+  metrics double to hyperbolic metrics that are isometric by Mostow–Prasad
   through an isometry homotopic to the identity, which then commutes with the reflection.
 
 This section belongs in GeometrizationAndItsConsequences, Layer 5.
@@ -816,7 +837,8 @@ GeometricTopology §7.2's absolute comparison. Deduce `v₃ ‖DN̄‖ = 2 vol(N
 
 ### 4.5 Soma's theorem
 
-Prove (Soma 1981; Thurston, §6.5): for a closed orientable three-manifold `M`, `v₃ ‖M‖` is the sum
+Prove (Soma 1981, Lemma 2 (i) and its proof, p. 448, for sufficiently large `M`; Thurston,
+§6.5): for a closed orientable three-manifold `M`, `v₃ ‖M‖` is the sum
 of the volumes of the hyperbolic pieces of the geometric decompositions of the prime summands of
 `M`; the same for compact orientable irreducible `M` with incompressible torus boundary and
 `‖M, ∂M‖`. Route: §4.3's connected-sum formula and §4.1's vanishing for `S² × S¹` and spherical
@@ -1316,11 +1338,12 @@ noncompact with nonempty interior. Prove:
   leave unidentified): the minimal surfaces `∂X ⊂ Q` given by §7.2 lie in the double of `C`
   (containment as in §7.4 on the compact part; in the warped cusps, the sublevel sets
   `{y − b ≤ sinh(c) Ψ(z)}` are weakly mean convex for `g_Ψ` by the formula above, and if the
-  maximum of `(y − b)/Ψ(z)` on `∂X` were attained in the flat collar `{z ≥ z₁}`, where these
-  barriers are totally geodesic vertical planes, the strong maximum principle and unique
-  continuation would put the whole vertical plane piece through that point in `∂X`, down into
-  `{z < z₁}`, where `Ψ < Ψ(z₁)` and the quotient exceeds its maximum; below the collar the
-  barriers are strictly mean convex and the maximum principle applies directly). Since `∂C` is not
+  maximum `sinh(c)` of `(y − b)/Ψ(z)` on `∂X` were attained in the flat collar `{z ≥ z₁}`, where
+  these barriers are totally geodesic vertical planes, the barrier principle
+  (MinimalSurfacesInThreeManifolds §1.2) in that sublevel set would need the component of its
+  boundary through that point to have `H ≡ 0`, while it is strictly mean convex in `{z < z₁}`;
+  below the collar the barriers are strictly mean convex and the maximum principle applies
+  directly). Since `∂C` is not
   totally geodesic, its bending lamination (§0.5) is nonempty; take `p` on it, so no
   neighbourhood of `p` in `∂C` is planar. The surfaces `∂X`, which are stable with curvature
   bounded near `p` by Schoen's estimate (MinimalSurfacesInThreeManifolds §8.5 item 1, applied
@@ -1661,8 +1684,9 @@ orbifold surfaces, uniform plugs, uniform flows on the fillings, and the maximum
 argument) are not stated: §8.8 proves their Theorem 5.5 without them.
 
 Layer 0 states, for Layers 4, 7 and 8, results whose home is in three other roadmaps, which develop
-the full theories: pared manifolds, the gluing lemma and the characteristic submanifold belong in
-CharacteristicSubmanifoldsOfThreeManifolds (its Layers 1, 3 and 6); geometrization with torus
+the full theories: pared manifolds, the gluing lemma, Waldhausen's isotopy of homotopic surfaces
+and the characteristic submanifold belong in CharacteristicSubmanifoldsOfThreeManifolds (its
+Layers 1 to 3 and 6); geometrization with torus
 boundary, hyperbolization with cusps and hyperbolic metrics with totally geodesic boundary in
 GeometrizationAndItsConsequences (its Layers 3 to 5); convex cores and geometric finiteness of
 Kleinian groups in GeometricallyFiniteKleinianGroups (its Layers 3 and 4). Layer 0 states only what
@@ -1808,7 +1832,8 @@ surfaces bounding no twisted `I`-bundle), §9.4 (ends in cusps).
 - G. Perelman, *The entropy formula for the Ricci flow and its geometric applications*,
   arXiv:math/0211159; *Ricci flow with surgery on three-manifolds*, arXiv:math/0303109.
 - M. Gromov, *Volume and bounded cohomology*, Publ. Math. IHÉS 56 (1982), 5–99 (§§0.2, 3, 3.5).
-- T. Soma, *The Gromov invariant of links*, Invent. Math. 64 (1981), 445–454.
+- T. Soma, *The Gromov invariant of links*, Invent. Math. 64 (1981), 445–454 (Lemma 2 (i) and its
+  proof).
 - R. Frigerio, *Bounded cohomology of discrete groups*, Math. Surveys Monogr. 227, AMS (2017).
 - M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, *Isometric
   embeddings in bounded cohomology*, J. Topol. Anal. 6 (2014), 1–25; arXiv:1305.2612 (Theorem 3).
@@ -1847,6 +1872,8 @@ surfaces bounding no twisted `I`-bundle), §9.4 (ends in cusps).
   manifolds*, Ann. of Math. 124 (1986), 203–246; arXiv:math/9801019 (§7, in the arXiv version).
 - A. Hatcher, *Notes on Basic 3-Manifold Topology*, the author's notes (Lemma 1.11 of the revised
   version; Lemma 1.10 of the 2007 version).
+- F. Waldhausen, *On irreducible 3-manifolds which are sufficiently large*, Ann. of Math. 87
+  (1968), 56–88 (§5).
 - M. Aschenbrenner, S. Friedl and H. Wilton, *3-manifold groups*, EMS Series of Lectures in
   Mathematics (2015); arXiv:1205.0202 (§1.5, Theorems 1.8 and 1.14, numbered as in the arXiv
   version).
