@@ -860,8 +860,8 @@ a field isomorphism of the algebraic closures.
    the automorphism it induces on the group-theoretically reconstructed `K⁺` does not preserve
    `ℚ_p⁺` [Hoshi–Nishio 2022, Lem. 2.4]; by 6.4 no such power is
    `(0, ∞)`-filtered. For `G_{ℚ_p}` itself this example makes no claim: the construction of an
-   outer automorphism of `G_{ℚ_p}` in Neukirch–Schmidt–Wingberg, VII §5, p. 422, which Hoshi 2013,
-   Rem. 3.3.1, uses, contains a mistake [Ishii 2026].
+   outer automorphism of `G_{ℚ_p}` in Neukirch–Schmidt–Wingberg, VII §5, pp. 422–423, which Hoshi
+   2013, Rem. 3.3.1, uses, contains a mistake [Ishii 2026], as the official NSW errata record.
 
 ### Dependencies
 
@@ -1035,6 +1035,10 @@ correspondence, `AdicCompletion`, `cyclotomicCharacter`, `NormedSpace.log`.
   Rem. 3.3.1.
 - Y. Hoshi and Y. Nishio, *On the outer automorphism groups of the absolute Galois groups of
   mixed-characteristic local fields*, Res. Number Theory **8** (2022), Paper 56 — Lem. 2.4.
+- J. Neukirch, A. Schmidt and K. Wingberg, *Errata for Cohomology of Number Fields* (maintained
+  by A. Schmidt), https://www.mathi.uni-heidelberg.de/~schmidt/papers/errata-nsw2e.pdf — entry
+  "p. 422–423 (noticed by S. Ishii)": the homomorphism `ψ` of p. 422 does not induce the claimed
+  automorphisms, and Ishii showed that it cannot.
 - S. Ishii, *Note on the last portion of Chapter 7 of Neukirch–Schmidt–Wingberg* (2026),
   https://sishii1214.github.io/notes/NSW7-5.pdf — the construction of NSW VII §5, p. 422, for
   `G_{ℚ_p}` is mistaken.
