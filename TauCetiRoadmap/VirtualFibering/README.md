@@ -1025,8 +1025,9 @@ FreeGroupsAndLimitGroups §4.11.
   and §3.4 for `Σ¹`.
 - **GeometricTopology** §7.4 states `TauCeti.VirtualFiberingConjecture`; its proof is assembled in
   VirtualPropertiesOfThreeManifoldGroups from §5.4.
-- **SuturedManifoldsAndTautFoliations** lists Agol's criterion as the consumer of its Layer 8; that
-  use is §§5.1, 5.2 and 6.2 here.
+- **TamenessAndTheCoveringTheorem** uses products detected by fundamental groups (§2.2), for the
+  product regions of end-manifolds, and Stallings' fibration theorem (§2.3), for its definition of
+  virtual fibre subgroups.
 
 ## Scope and ownership
 
