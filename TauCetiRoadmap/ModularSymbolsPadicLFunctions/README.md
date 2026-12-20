@@ -1421,8 +1421,10 @@ isometrically, with the bounded sequences ([PS] Proposition 3.1). For `r < p, γ
 at most 1 ([PS] proof of Lemma 6.2, p. 27). The restriction `r < p` is needed: for `r ≥ p` the factor `a + cz` can
 vanish on `B[ℤ_p, r]`, so the action does not preserve `A[r]` ([PS] §3.3 and Lemma 6.2 state the action for all `r`;
 every radius used below is `≤ 1` or slightly above 1). The restriction maps `A[r₁] → A[r₂], r₁ > r₂`, are
-completely continuous with dense image (LocallyAnalyticDistributions §0.3, compact restriction to a
-smaller radius). API: `D_k(ℤ_p), D_k` and `D†_k` with the right weight-`k` action of `Σ₀(p)`;
+completely continuous by recentering at each smaller disc and truncating the Taylor series there. The
+tails tend to zero in operator norm because `r₂/r₁ < 1`. LocallyAnalyticDistributions §0.3 gives the
+step `A[1] → A[1/p]` used below. The image is dense by the Weierstrass-domain presentation of the
+smaller union of discs in the larger one. API: `D_k(ℤ_p), D_k` and `D†_k` with the right weight-`k` action of `Σ₀(p)`;
 the isometry of `D` with bounded sequences; the identification of `D†` with sequences `O(r^j)` for every
 `r > 1`; and the contraction above. *Needs:* LocallyAnalyticDistributions
 §0.0 (Nonarchimedean topology, exact categories and completed tensors), §0.1 (Discs, locally analytic
@@ -1540,7 +1542,7 @@ spanning `𝒪`-lattice `Y` and acting with finite image on each `Y/π^nY, X = X
 finite-dimensional, `u` invertible on `X_ord` with bounded inverse powers, `u^nx → 0` on `X_nil`, and
 `e_ord = lim u^{n!}` (finite-image decompositions on the quotients, then the complete inverse limit;
 [PS] Lemma 5.5 and Proposition 5.6, pp. 23–24); it agrees with the slope-zero summand of `u` in the
-slope decomposition of LocallyAnalyticDistributions §§4.7–4.8, by uniqueness of slope decompositions.
+slope decomposition of LocallyAnalyticDistributions §4.16, by uniqueness of slope decompositions.
 Second, the stable lattice `Y_ϕ = {Φ in the unit ball of X_ϕ : |Φ(D)(z^j)| ≤ p^{−(h−j)} for 0 ≤ j ≤ ⌊h⌋ and all D ∈ Δ₀}`: `u` preserves it because `(Φ|u)(D)(z^r) = λ⁻¹Σ_aΣ_jC(r, j)a^{r−j}p^jΦ(D_a)(z^j)` with `D_a = β(a, p)D` and every
 `|p^jΦ(D_a)(z^j)| ≤ p^{−h}` (by the defining bound for `j ≤ ⌊h⌋`, and because `j > h` otherwise); membership
 depends only on `ρ*_k(Φ)` in the moments it constrains, and `ρ*_k(Φ|u) = ρ*_k(Φ)`. At `h = k + 1` the bound for
@@ -1549,7 +1551,7 @@ why `Y_ϕ` is used. `Y_ϕ` is closed, bounded and spanning; finitely many Manin 
 space inside a finite product of copies of `D_k`; `U_p` is completely continuous because each `|β(a, p)` maps
 `D[1]` into `D[1/p]` and `D[1/p] → D[1]` is dual to the completely continuous restriction `A[1] → A[1/p]`
 ([PS] §§5.2–5.3, Proposition 5.7, pp. 23–25). No affinoid property `(Pr)` is used. *Needs:* §2.3 (Lifting;
-Specialisation); LocallyAnalyticDistributions §§4.1, 4.7–4.8 (complete continuity over a field, finite
+Specialisation); LocallyAnalyticDistributions §§4.1, 4.7–4.8, 4.14 and 4.16 (complete continuity over a field, finite
 projective slope summands, uniqueness of `h`-slope decompositions); §2.2 (Distribution modules).
 
 **Stevens' control theorem in small slope** (theorem). Specialisation induces isomorphisms
@@ -1677,7 +1679,7 @@ divisors.
 
 ### Dependencies
 
-Layers 0 and 1; LocallyAnalyticDistributions §§0.0, 0.1, 0.3, 2.1, 4.1, 4.7–4.8 and 4.15; PadicMeasuresIwasawaAlgebras for
+Layers 0 and 1; LocallyAnalyticDistributions §§0.0, 0.1, 0.3, 2.1, 4.1, 4.7–4.8 and 4.14–4.16; PadicMeasuresIwasawaAlgebras for
 integral measures; ModularForms Layer 4; Mathlib `PadicInt`, `PadicInt.toZModPow`.
 
 ## Layer 3: critical slope
@@ -2143,7 +2145,7 @@ character and its top secondary L-function interpolates.
 
 ### Dependencies
 
-Layer 2; §3.0; LocallyAnalyticDistributions §§2.3, 3.3, 4.15–4.16;
+Layer 2; §3.0; LocallyAnalyticDistributions §§1.4, 2.1, 2.3, 3.3 and 4.15–4.16;
 AlgebraicModularFormsAndSerreWeights R15.5A.2; ArithmeticGaloisRepresentations §7.2;
 SelmerIwasawaCohomology §§2.1–2.2 and 4.9; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 IntegralHeckeAndGaloisDeterminants §§0.5, 1.3 and 1.5;
@@ -2484,7 +2486,7 @@ At `p = 3` for the newform of level 11 and `j = 0`, the two Euler factors give `
 
 ### Dependencies
 
-Layers 1–3; PadicMeasuresIwasawaAlgebras; LocallyAnalyticDistributions §§1.1, 1.2 and 1.4; ModularForms Layers 4
+Layers 1–3; PadicMeasuresIwasawaAlgebras; LocallyAnalyticDistributions §1.2; ModularForms Layers 4
 and 8G; Mathlib `PowerSeries.binomialSeries`, `Polynomial.cyclotomic`; Tau Ceti `levelRaise` and the
 Hecke coefficient criteria.
 
@@ -2614,7 +2616,7 @@ It leaves to other roadmaps, and cites:
   analytic functions on `ℤ_p`, locally analytic functions and distributions `D(ℤ_p)`, inductive and projective
   locally convex limits, compact restriction to a smaller radius), §§2.1 and 2.3 (distributions of order `r`,
   that is `h`-admissible distributions, with the Amice–Vélu–Višik extension and uniqueness theorem and
-  its strict threshold), and §§4.1–4.2 and 4.7–4.8 (complete continuity, Fredholm series, Riesz projectors and
+  its strict threshold), and §§4.1–4.2, 4.7–4.8, 4.14 and 4.16 (complete continuity, Fredholm series, Riesz projectors and
   slope decompositions).
 - **PadicMeasuresIwasawaAlgebras.** Bounded measures on `ℤ_p^×` and on `ℤ_{p,M}^×`, the Iwasawa algebra
   `𝒪⟦ℤ_p^×⟧` and its identification with bounded power series on each branch, and the `μ`- and
@@ -2760,10 +2762,10 @@ principle on `ℂ_p`-points, the stages of locally analytic functions and their 
 Fréchet structure; §0.3 (Compact restriction to a smaller radius) supplies the finite-chart
 restriction comparison using CompactOperators §0.3. The nonarchimedean inductive and projective locally convex limits are
 §0.0 (Nonarchimedean topology, exact categories and completed tensors). §2.1 (Functions of class `C^r` and distributions of order `r`): Distributions of order `r` (admissible distributions), that is `D_r(ℤ_p, L)` with its Amice-transform growth criterion, which is
-Pollack–Stevens' `h`-admissibility, order zero equals bounded measures, and §2.3 (Uniqueness, the critical case and ray-class adapters), the Amice–Vélu–Višik
+Pollack–Stevens' `h`-admissibility, order zero equals bounded measures, and the Amice–Vélu–Višik
 theorem: two distributions of order `r` agreeing on locally polynomial functions of degree `≤ N` coincide
-when `r < N + 1`, and `d^{N+1}δ₀` shows the threshold is sharp. §4.1 (Banach modules, complete continuity and orthonormalizable modules), §4.2 (Fredholm determinants),
-§§4.7–4.8 (root projectors and finite projective root kernels), and §4.16 (Banach complexes and
+when `r < N + 1`, and `d^{N+1}δ₀` shows the threshold is sharp. §2.3 supplies the several-variable uniqueness and ray-class adapters. §4.1 (Banach modules, complete continuity and orthonormalizable modules), §4.2 (Fredholm determinants),
+§§4.7–4.8 (root projectors and finite projective root kernels), §4.14 (slope summands), and §4.16 (Banach complexes and
 finite-slope decompositions): complete continuity over a field, Fredholm series, Riesz projectors,
 finite projective slope summands and uniqueness of `h`-slope decompositions.
 §4.15 (Universal-character coefficient action; Cocycle law and handedness) supplies the generic

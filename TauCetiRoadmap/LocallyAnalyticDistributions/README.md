@@ -869,7 +869,7 @@ The Amice transform of `δ_a` is `(1+T)^a`; the derivative transposes to multipl
 
 ### Dependencies
 
-§§0.1 and 0.3 (stages, distributions, charts); RestrictedPowerSeries §§7.1 and 2.1 (open-disc algebra and evaluation); Mathlib `PowerSeries`, `AbstractMeasure.amiceTransform`; PadicMeasuresIwasawaAlgebras Layer 2 (bounded Amice transform, φ, ψ, dilation, residue restriction) and §3.1 (pseudo-measures); PadicFunctionalAnalysis §4.7 (the unbounded Amice transform, point masses and convolution); PadicLocalLanglandsForGL2Qp §0.1 (pushforward and `distributionConvolution` on strong duals).
+§§0.0, 0.1 and 0.3 (projective limits, stages, distributions and charts); RestrictedPowerSeries §§7.1 and 2.1 (open-disc algebra and evaluation); Mathlib `PowerSeries`, `AbstractMeasure.amiceTransform`; PadicMeasuresIwasawaAlgebras Layer 2 (bounded Amice transform, φ, ψ, dilation, residue restriction) and §3.1 (pseudo-measures); PadicFunctionalAnalysis §4.7 (the unbounded Amice transform, point masses and convolution); PadicLocalLanglandsForGL2Qp §0.1 (pushforward and `distributionConvolution` on strong duals).
 
 ## Layer 2: admissible growth, vector order and uniqueness
 
@@ -1116,7 +1116,7 @@ Hypotheses shared by several targets of this subsection, cited by letter below: 
 
 ### Dependencies
 
-§0.3 (analytic charts and their changes); §§1.1 and 1.4 (Amice transform and differentiation); Mathlib `LocallyConstant`, `PadicInt.mahlerEquiv`; PadicMeasuresIwasawaAlgebras Layers 0 and 2.
+§0.3 (analytic charts and their changes); §1.4 (differentiation and twists); Mathlib `LocallyConstant`, `PadicInt.mahlerEquiv`; PadicMeasuresIwasawaAlgebras Layers 0 and 2.
 
 ## Layer 3: character spaces and Mellin transforms
 
@@ -1326,7 +1326,7 @@ For the trivial finite character and `μ = δ_u` the component Mellin series is 
 
 ### Dependencies
 
-§§1.1–1.4 (Amice, analytic series and distribution operations); §0.3 (compact analytic charts); PhiGammaModulesAndIwasawaCohomology §2.7 (compact abelian character space, strong-dual Mellin and finite-component descent), with its §2.8 relative Γ-ring interface; PadicMeasuresIwasawaAlgebras §3a.1 (pointwise characters, algebraic universal character, the decompositions at odd p and p = 2) and §3.1 (pseudo-measures and clearing); AdicSpaces §0.5 and §§5.1, 5.3 (weighted series, opens and gluing); AdicSpacesPartII §§R1.1, R1.7 (rigid carriers, sections and rigid–adic comparison) for §3.3–§3.4.
+§§1.2 and 1.3 (analytic series and distribution operations); §0.3 (compact analytic charts); PhiGammaModulesAndIwasawaCohomology §2.7 (compact abelian character space, strong-dual Mellin and finite-component descent), with its §2.8 relative Γ-ring interface; PadicMeasuresIwasawaAlgebras §3a.1 (pointwise characters, algebraic universal character, the decompositions at odd p and p = 2) and §3.1 (pseudo-measures and clearing); AdicSpaces §0.5 and §§5.1, 5.3 (weighted series, opens and gluing); AdicSpacesPartII §§R1.1, R1.7 (rigid carriers, sections and rigid–adic comparison) for §3.3–§3.4.
 
 ## Layer 4: analytic families, Fredholm theory and finite-slope complexes
 
@@ -2517,7 +2517,7 @@ The identity on c₀(ℕ, A) is not completely continuous, while the identity on
 
 ## Downstream consumers
 
-The constructions of p-adic L-functions on ray-class groups (ray-class character spaces, growth adapters and evaluation, §§2.2–2.3 and 3.3), the p-adic L-functions of modular symbols (the strict slope threshold of §§2.1 and 2.3 and the operator theorems of §§4.1, 4.7–4.8 and 4.15–4.16), p-adic families and eigenvarieties (the Banach stages of §§0.1 and 0.3 and specialization of finite-slope decompositions in §§4.14–4.16), Coleman integration (local primitives and open-disc series, §§1.2 and 1.5), Dirichlet p-adic L-functions (branches, logarithms and poles, §§1.4–1.5, 3.2 and 3.4), p-adic regulators (the Amice transform and its operator dictionary, §§1.1 and 1.4), the Iwasawa cohomology of (φ, Γ)-modules (finite-slope complexes, §4.16) and the removal of auxiliary geometric hypotheses by finite-slope base change for automorphic Galois representations (§4.16) consume this roadmap through the targets named in each layer. None of them is a prerequisite of anything here.
+The constructions of p-adic L-functions on ray-class groups (ray-class character spaces, growth adapters and evaluation, §§2.2–2.3 and 3.3), the p-adic L-functions of modular symbols (the strict slope threshold of §§2.1 and 2.3 and the operator theorems of §§4.1, 4.7–4.8 and 4.15–4.16), p-adic families and eigenvarieties (the Banach stages of §§0.1 and 0.3 and specialization of finite-slope decompositions in §§4.14–4.16), Coleman integration (local primitives and open-disc series, §§1.2 and 1.5), Dirichlet p-adic L-functions (Amice, distribution operations and character evaluation, §§1.1–1.4 and 3.1–3.2), p-adic regulators (the Amice transform and its operator dictionary, §§1.1 and 1.4), the Iwasawa cohomology of (φ, Γ)-modules (finite-slope complexes, §4.16) and the removal of auxiliary geometric hypotheses by finite-slope base change for automorphic Galois representations (§4.16) consume this roadmap through the targets named in each layer. None of them is a prerequisite of anything here.
 
 LocallyAnalyticRepresentationsOfLocalGroups §§0.2, 0.3 and 0.5 use §0.0 (*Barrelled spaces*, *Banach–Steinhaus for barrelled spaces*), and its §§0.9 and 1.5 use §0.0 (*Exactness of the compact-type completed tensor*).
 
