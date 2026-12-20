@@ -55,8 +55,10 @@ make it possible to state. Several are stated here and proved
 elsewhere. The Smale conjecture, Hatcher's theorem, says that the inclusion of the orthogonal
 group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence;
 DiffeomorphismGroupsOfThreeManifolds proves it. GeometricTopology, Part II starts where this
-roadmap stops, and proves the JSJ theorem from the statements made here. The Poincaré conjecture,
-that every closed simply connected
+roadmap stops, and proves the JSJ theorem from the statements made here.
+DehnSurgeryIntersectionGraphs proves the Gordon–Luecke theorem, that nontrivial surgery on a
+nontrivial knot is never `S³`, and, with the Poincaré conjecture, Property P. The Poincaré
+conjecture, that every closed simply connected
 three-manifold is homeomorphic to `S³`, is stated with geometrization; their proofs by Ricci flow
 belong to RicciFlow and Poincare3D. `Suggested.lean` states the headline theorems in Lean.
 
@@ -5281,8 +5283,8 @@ On `𝒯={T(p,q):2≤p<q, gcd(p,q)=1, (p,q)∉{(2,3),(2,5),(3,4)}}`, `u(T(p,q))=
 bound is 4.11's standard unknotting movie, the lower bound the Milnor conjecture
 `g₄(T(p,q))=(p−1)(q−1)/2` with `g₄≤u` (Kronheimer–Mrowka, *Gauge theory for embedded surfaces I*,
 Topology 32 (1993); Rasmussen, *Khovanov homology and the slice genus*, Invent. Math. 182 (2010),
-Corollary 1), consumed as stated; its proof is CombinatorialHeegaardFloer's (Lane G, items 7
-and 10, through its Lane K comparison with Layer 4's knots). Prove the coordinatewise adjacency
+Corollary 1), consumed as stated; 6.6 derives it from any function `ν` with `ν ≤ 2g_s` and the
+torus values, and CombinatorialHeegaardFloer §3.10 supplies one, twice its grid invariant `τ`. Prove the coordinatewise adjacency
 T(a,b) ≼ T(p,q) for coprime
 positive a ≤ p, b ≤ q by monotone lifted diagrams and local crossing changes
 ([Feller, Theorems 2–3 and their thickened-torus proof](https://arxiv.org/html/1301.5248v2)).
@@ -6720,7 +6722,7 @@ pairs of slopes, `TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic` and
 `TauCeti.CosmeticSurgeryConjecture` (open, not asserted; Kirby's Problem 1.81), and Mathieu's
 case `k = 0` below as the proposition `TauCeti.MathieuChirallyCosmeticTheorem`. State the
 Gordon–Luecke corollary that the only slope on a nontrivial knot whose filling is `S³` is `∞`
-(Layer 8.1; its proof is GeometricTopology, Part II's). Prove Mathieu's theorem: for the
+(Layer 8.1; its proof is DehnSurgeryIntersectionGraphs §6.2). Prove Mathieu's theorem: for the
 right-handed trefoil and every `k ≥ 0`, the fillings along `(18k + 9)/(3k + 1)` and
 `(18k + 9)/(3k + 2)` in the preferred framing are orientation-reversingly homeomorphic Seifert
 fibred spaces (Mathieu, *Closed 3-manifolds unchanged by Dehn surgery*, J. Knot Theory
@@ -6739,13 +6741,15 @@ nontrivial, the `+1`-surgery admits a nontrivial homomorphism `π₁ → SO(3)`,
 1, that `S³_{+1}(K)` is not a homotopy sphere, holds; `−1` follows by mirroring, and every other
 slope through the cyclic surgery theorem of Culler–Gordon–Luecke–Shalen, Ann. of Math. 125
 (1987), and Moser's torus-knot surgeries, 5.4), or the Poincaré conjecture (Layer 8.6) together
-with the Gordon–Luecke theorem. Property R, `property_R`, concludes `IsEmpty (Y ≃ₜ S¹ × S²)` for
-every slope; Gabai's form, the filling along the longitude of the preferred framing (5.1), is its
+with the Gordon–Luecke theorem, the route DehnSurgeryIntersectionGraphs §6.5 proves. Property R,
+`property_R`, concludes `IsEmpty (Y ≃ₜ S¹ × S²)` for every slope; Gabai's form, the filling along
+the longitude of the preferred framing (5.1), is its
 case `s = 0`. `Suggested.lean` states the Gordon–Luecke theorem in the same form as
 `gordon_luecke_theorem`: for `K` and `Φ` as above and `s` other than the meridian,
 `IsEmpty (Y ≃ₜ S³)` (Gordon–Luecke, *Knots are determined by their complements*, J. Amer. Math.
-Soc. 2 (1989)); its corollary, that knots with homeomorphic complements are carried onto each
-other by a homeomorphism of `S³`, is Layer 8.1's `gordon_luecke`.
+Soc. 2 (1989)), whose proof is DehnSurgeryIntersectionGraphs §6.2; its corollary, that knots
+with homeomorphic complements are carried onto each other by a homeomorphism of `S³`, is Layer
+8.1's `gordon_luecke`.
 
 **Cosmetic pairs.** On the exterior of a knot in a space oriented by
 `o : TauCeti.HomologicalOrientation`, two slopes are purely cosmetic
@@ -7083,7 +7087,9 @@ notions are `TauCeti.IsSmoothlySlice`, `TauCeti.IsTopologicallySlice` and
 `TauCeti.sliceGenus`. This layer builds the concordance group, the signature invariants, the
 concordance invariance of the knot Arf invariant and the theorems of Kirby's list about
 concordance.
-It also defines link cobordisms and proves the slice genus inequalities for them (6.5).
+It also defines link cobordisms and proves the slice genus inequalities for them (6.5), and
+derives the Milnor conjecture and the computations of Livingston and Lewark from the axioms of a
+slice-torus invariant (6.6).
 
 ### 6.1 The concordance group
 
@@ -7647,9 +7653,8 @@ Hypothesis 6.4 and Freedman's theorem (6.4), `W_(+,0)(T(2,3))`, of Seifert genus
   is why its non-sliceness in 6.1's Checks uses the Arf invariant (6.2.1, item 5) instead.
 - *Torus knots.* `T(2, 5)` has `σ = −4` and genus `2`, so `g_s = 2`; the bound is sharp for the
   two-strand torus knots `T(2, 2k + 1)`, of signature `−2k` and genus `k`. The Milnor
-  conjecture, `g_s(T(p, q)) = (p − 1)(q − 1)/2` (`2` for `T(2, 5)`, as above), is consumed as
-  stated in 4.8.3; its proof is CombinatorialHeegaardFloer's (Lane G, items 7 and 10), and it is
-  not proved here.
+  conjecture, `g_s(T(p, q)) = (p − 1)(q − 1)/2` (`2` for `T(2, 5)`, as above), needs an invariant
+  sharp on every torus knot, which the signature is not (6.6, Checks).
 - *Unknot to trefoil.* A genus-one cobordism between the unknot and the trefoil exists (the
   trefoil's genus-one Seifert surface with an open disc removed, pushed into `S³ × [0, 1]`),
   consistent with `|0 − (−2)| ≤ 2`.
@@ -7658,6 +7663,117 @@ Hypothesis 6.4 and Freedman's theorem (6.4), `W_(+,0)(T(2,3))`, of Seifert genus
 `Manifold.IsSmoothEmbedding`; Layer 1.7 (the genus of a compact surface), Layer 2.1 (locally
 flat surfaces in `S³ × [0, 1]`), Layer 6.1 (concordance and the slice genera), Layer 6.2 and
 6.2.1 (the signature functions and their bounds).
+
+### 6.6 Slice-torus invariants and the Milnor conjecture
+
+A **slice-torus invariant** is a group homomorphism `ν : C → ℝ` from the smooth concordance group
+of 6.1 such that
+
+- *(slice)* `ν(K) ≤ 2g_s(K)` for every knot `K`, and
+- *(torus)* `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1`, that is `2g(T(p, q))` (4.11),
+
+in Lewark's normalization (Lewark, *Rasmussen's spectral sequences and the sl_N-concordance
+invariants*, the Definition in §1); Livingston's axioms for the Ozsváth–Szabó invariant `τ` are
+those of `ν/2` (Livingston, *Computations of the Ozsváth–Szabó knot concordance invariant*,
+Theorem 1). The slice-torus invariants form a convex subset of the real vector space of
+homomorphisms `C → ℝ`, closed under pointwise limits. Twice the Ozsváth–Szabó invariant,
+Rasmussen's `s` and Lobb's `s_N` for `N ≥ 2` in Lewark's normalization (the `q`-shift `s′_N` of
+filtered `sl_N`-homology divided by `1 − N`; Lewark, Proposition 2.6) are slice-torus invariants;
+constructing them and verifying the two conditions belongs to the roadmaps that define them, and
+this section proves what follows
+from the conditions alone. Two hypotheses on a function `ν` from knots in `S³` (Tau Ceti's
+`SmoothCircleEmbedding (𝓡 3) S³`) to `ℝ` recur below: the *cobordism bound*
+`|ν(K₀) − ν(K₁)| ≤ 2g` for knots `K₀`, `K₁` joined by a connected link cobordism of genus `g`
+(6.5), and the *torus values* `ν(T(p, q)) = (p − 1)(q − 1)` for coprime `p, q ≥ 1`. Neither
+asks `ν` to be a homomorphism or to vanish on slice knots.
+
+**Cobordism distance and the slice genus.** Prove `cobordismDistance_unknot_eq_sliceGenus`: the
+cobordism distance of a knot `K` to the unknot (Tau Ceti's `TauCeti.cobordismDistance`, the
+least genus of a knot cobordism, on the images of the knots) is `g_s(K)`. Route: removing from
+a slice surface a small disc about a point where it meets a small round ball transversally
+leaves a knot cobordism from the unknot in the boundary of that ball, of the same genus, after
+the radial identification of the shell with `S³ × [0, 1]`; conversely capping a knot cobordism
+from the unknot with the flat disc gives a slice surface of the same genus (6.1, 6.5). Prove
+that a crossing change is realized by a connected genus-one cobordism, the composite of two
+cobordisms of Euler characteristic `−1`, each a first Reidemeister move followed by a saddle,
+one resolving the crossing and one inserting the crossing of the other sign (Lewark, Lemma 5.2
+and its figure); so `g_s(K) ≤ g_s(J) + 1` for knots differing by one crossing change, and
+`g_s(K) ≤ u(K)` for the unknotting number of 4.7.1.
+
+**The Milnor conjecture.** Prove `sliceGenus_torusKnot_of_le_two_mul_sliceGenus`: let `ν` be a
+function from knots in `S³` to `ℝ` with `ν(K) ≤ 2g_s(K)` for every knot `K`, and let `p, q ≥ 1`
+be coprime with `ν(T(p, q)) ≥ (p − 1)(q − 1)`. Then `g_s(T(p, q)) = (p − 1)(q − 1)/2` and
+`ν(T(p, q)) = (p − 1)(q − 1)`. Route: `(p − 1)(q − 1) ≤ ν(T(p, q)) ≤ 2g_s(T(p, q)) ≤ 2g(T(p, q))`
+by 6.1, and `2g(T(p, q)) = (p − 1)(q − 1)` by 4.11 (for `p = 1` or `q = 1` the torus knot is the
+unknot and both sides vanish). With `g_s ≤ u` above, `u(T(p, q)) ≥ (p − 1)(q − 1)/2`, which with
+the upper bound by explicit crossing changes that 4.8.3 uses is Milnor's conjecture
+`u(T(p, q)) = g_s(T(p, q)) = (p − 1)(q − 1)/2`. Every slice-torus invariant satisfies the two
+hypotheses, and so does every function with the cobordism bound and the torus values: the torus
+values give `ν(unknot) = 0` (`T(1, q)` is the unknot), and a slice surface of genus `g` with a
+small disc removed is a connected link cobordism of genus `g` from the unknot to `K`. This is the
+library's derivation of the Milnor conjecture for knots in `S³` from such an invariant: a roadmap
+that constructs an invariant with these properties obtains the conjecture by applying this
+theorem. The grid-link form of CombinatorialHeegaardFloer §3.7, about the crossing-change graph of
+grid links, is a separate statement.
+
+**Consequences of the cobordism bound.** For a function `ν` with the cobordism bound and the
+torus values prove the following (Livingston, Theorem 4 and Corollary 7; Lewark, Lemma 5.4).
+
+- *Subsurfaces of torus knot surfaces.* Let `F` be the canonical Seifert surface (4.3.5) of the
+  closure of the positive braid `(σ₁ ⋯ σ_{n−1})^q`, which is `T(n, q)` for `q` coprime to `n`
+  (4.11), and let a knot `K` in the interior of `F` be the oriented boundary of a subsurface
+  `G ⊂ F`. Then
+  `ν(K) = 2g_s(K) = 2g(K) = 2g(G)`. Route: `F ∖ int(G)` is connected, since `F` is and `K` is
+  connected, and a Morse function on it equal to `0` on `K` and `1` on `∂F`, paired with the
+  inclusion of `F` in `S³`, gives a connected cobordism of genus `g(F) − g(G)` between `T(n, q)`
+  and `K`; with the torus value,
+  `2g(F) − ν(K) ≤ 2(g(F) − g(G))`, so `2g(G) ≤ ν(K) ≤ 2g_s(K) ≤ 2g(K) ≤ 2g(G)`, the second
+  inequality by the cobordism bound to the unknot, where `ν` vanishes, and the last two by 6.1
+  and because `G` is a Seifert surface of `K`.
+- *Positive braids.* If a positive braid word with `n` strands and `k` letters closes to a knot
+  `K`, then `ν(K) = 2g_s(K) = 2g(K) = 1 + k − n`. Route: the word is a subword of
+  `(σ₁ ⋯ σ_{n−1})^q` for `q ≥ k`, chosen with `q ≡ 1 mod n`; deleting the bands of the remaining
+  letters exhibits its canonical surface, of Euler characteristic `n − k` (4.3.5), as a
+  subsurface of that of `T(n, q)`, whose boundary pushed into the interior is isotopic to `K`.
+
+**Consequences for slice-torus invariants.** For a slice-torus invariant `ν` prove:
+
+- `|ν(K)| ≤ 2g_s(K)` (Livingston, Corollary 2; Lewark, Proposition 5.1 (i)), from
+  `ν(−K̄) = −ν(K)` and `g_s(−K̄) = g_s(K)` (6.1);
+- the cobordism bound (Lewark, Proposition 5.1 (ii)): for a connected link cobordism of genus
+  `g` between knots `K₀` and `K₁`, `K₀ # (−K̄₁)` bounds a slice surface of genus `g`, as in 6.5,
+  so `|ν(K₀) − ν(K₁)| ≤ 2g`; in particular the two consequences above hold for `ν`;
+- the crossing-change inequality `0 ≤ ν(K₊) − ν(K₋) ≤ 2` for knots with diagrams differing in one
+  crossing, positive in `K₊` and negative in `K₋` (Livingston, Corollary 3; Lewark, Proposition
+  5.3). Route, following Livingston's proof: the genus-one cobordism above gives
+  `|ν(K₊) − ν(K₋)| ≤ 2`; changing that crossing of `K₊` and one negative crossing of
+  `−T̄(2, 3)` to the unknot gives an immersed disc in `D⁴` with two double points of opposite
+  signs bounded by `K₊ # (−T̄(2, 3)) # (−K̄₋)`, and tubing them together along an arc of the disc
+  gives a slice surface of genus one, so `|ν(K₊) − 2 − ν(K₋)| ≤ 2`;
+- the slice-Bennequin inequality for braids: if a braid word with `n` strands and writhe `w`
+  closes to a knot `K`, then `ν(K) ≥ 1 + w − n` (Livingston, Corollary 11, there for more
+  positive than negative letters). Route: changing each of the `k₋` negative letters to the
+  positive one keeps the permutation, so the closure `K′` is a knot with
+  `ν(K′) = 1 + k₊ + k₋ − n` by the positive-braid formula, and the crossing-change inequality
+  gives `ν(K′) − ν(K) ≤ 2k₋` (the route of Lewark's proof of Proposition 5.6). With (slice) this
+  is Rudolph's slice-Bennequin inequality `2g_s(K) ≥ 1 + w − n`.
+
+**Checks.**
+- *A positive braid that is not a torus knot.* `10₁₃₉` is the closure of a positive braid word
+  on `3` strands with `10` letters (Livingston, Example 8), so `ν(10₁₃₉) = 1 + 10 − 3 = 8` and
+  `g_s(10₁₃₉) = g(10₁₃₉) = 4`; the count `k − n = 7` without the `1` would be odd, impossible for
+  `2g`. On `T(2, 3)`, the closure of `σ₁³`, the formula gives `1 + 3 − 2 = 2`, the torus value.
+- *(slice) does not give (torus).* Minus the signature of 6.2 is a homomorphism `C → ℤ` with
+  `−σ ≤ 2g_s` (6.5), equal to `2` on `T(2, 3)` and `6` on `T(3, 4)`, but `−σ(T(3, 7)) = 8`
+  while `(3 − 1)(7 − 1) = 12`: the eigenvalues of 6.2's `V⁻¹Vᵀ` for the tensor-product Seifert
+  matrix are `e^{2πi(i/3 + j/7)}`, `1 ≤ i ≤ 2`, `1 ≤ j ≤ 6`, and ten of the twelve exponents
+  `i/3 + j/7` lie within `1/2` of `1`, each contributing `−1`, the other two `+1`; so it is not a slice-torus invariant, and the
+  theorem above needs the torus value at every `(p, q)` it is applied to.
+
+*Needs:* Layer 4.3 (Seifert genus), 4.3.5 (canonical surfaces of braid closures), 4.7.1 (the
+unknotting number), 4.11 (torus knots, their braid presentation and genus), Layer 6.1, 6.2 (the
+signature, for the Check), 6.5 (link cobordisms); Tau Ceti `TauCeti.torusKnot`,
+`TauCeti.sliceGenus`, `TauCeti.cobordismDistance`, `TauCeti.unknot`, `TauCeti.BraidWord.closure`.
 
 ### Examples
 
@@ -8367,9 +8483,9 @@ homeomorphism of `S³`, hence are equivalent up to mirror image and reversal (Go
 
 `Suggested.lean` states Alexander's theorem as `alexander_sphere_bounds_ball`, the knot-group
 theorem as `smoothAmbientIsotopic_unknot_of_knotGroup` and the Gordon–Luecke theorem as
-`gordon_luecke`; the proofs of the first two are targets of this layer, and the proof of the
-third, through the cyclic surgery theorem stated in Layer 5.4 and the analysis of reducible
-fillings, is GeometricTopology, Part II's. It states the sphere theorem as `sphere_theorem`: for a
+`gordon_luecke`; the proofs of the first two are targets of this layer, and the third is
+deduced below from the Gordon–Luecke filling theorem, whose proof is DehnSurgeryIntersectionGraphs
+§6.2. It states the sphere theorem as `sphere_theorem`: for a
 smooth orientable `3`-manifold without boundary whose `π₂` (Mathlib's `HomotopyGroup`) at some
 base point is nontrivial, there is a locally flat closed embedding of `S²` (`TauCeti.IsLocallyFlat`,
 the shape `TauCeti.IsSphereBoundsBall` tests) homotopic to no constant map. Orientability is the
@@ -8383,13 +8499,34 @@ generality by Layer 11.2, and two-sidedness is automatic. Its proof is a target 
 for every nontrivial tame knot K in `S³` and every slope r on its compact exterior,
 `X_K(r) ≅ S³` implies `r = μ_K`, with no primality hypothesis; the meridian filling gives the
 converse. Its proof (punctured planar surfaces, filling caps, intersection graphs) is
-GeometricTopology, Part II's, and it is consumed here as stated; the cyclic-surgery distance bound
-alone does not give it. Assuming it, prove the extension theorem: for nontrivial K, J and a
+DehnSurgeryIntersectionGraphs §6.2, and it is consumed here as stated; the cyclic-surgery distance
+bound alone does not give it. Assuming it, prove the extension theorem: for nontrivial K, J and a
 homeomorphism `h : X_K ≃ₜ X_J` of exteriors, `X_J(h_*μ_K) ≅ S³` by transport, so
 `h_*μ_K = μ_J`, and this `h` itself extends, by 5.2's marked solid-torus extension after adjusting collars, to a homeomorphism
 of `S³` carrying one core knot onto the other, with its orientation and core-parametrization
 laws. The filling and slope comparisons are 5.2's. The unknot has other `S³` fillings, so
-nontriviality cannot be dropped. The proof does not use 8.5.2. Reference: [Gordon–Luecke,
+nontriviality cannot be dropped. The proof does not use 8.5.2.
+
+Prove the passage from complements to exteriors, which with the extension theorem gives
+`gordon_luecke`: if `S³ ∖ K ≅ S³ ∖ J` for tame knots K and J, their knot groups are isomorphic,
+so by the knot-group theorem either both knots are trivial, and are then carried onto each other
+by a homeomorphism of `S³`, or both are nontrivial, and then `X_K ≅ X_J`. Route in the nontrivial
+case: take the homeomorphism `g : S³ ∖ K ≃ₜ S³ ∖ J` to be a diffeomorphism (11.2) and the tube of
+J thin enough to miss the compact set `g(X_K)` (5.1's independence of the neighbourhood). The
+torus `T = g⁻¹(∂X_J)` then lies in `int ν(K) ∖ K ≅ T² × (0, 1)`, where `X_K = S³ ∖ int ν(K)`,
+and separates its two ends. It is incompressible there, since `∂X_J` is incompressible in
+`S³ ∖ J`, which deformation retracts onto `X_J` (5.1): otherwise the loop theorem gives a
+compressing disc in the irreducible `X_J`, making
+it a solid torus, which the exterior of a nontrivial knot is not (5.1). By the product theorem
+below, T and `∂X_K` cobound a product `T² × [0, 1]`, so `g⁻¹(X_J)`, which is `X_K` with that
+product attached along `∂X_K`, is homeomorphic to `X_K` (1.1's collars). Prove the product
+theorem: a closed incompressible torus in the interior of `T² × [0, 1]` cobounds with `T² × {0}` a
+region homeomorphic to `T² × [0, 1]`. Route: `T² × [0, 1]` is irreducible, the universal cover of
+its interior being `ℝ³`, and, viewed as a circle bundle over an annulus, its closed
+incompressible tori are isotopic to vertical tori over essential circles of the annulus
+(Hatcher, *Notes on Basic 3-Manifold Topology*, the remark after Proposition 1.6, p. 9, and the
+proof of Lemma 2.7, p. 37). This is the product case of 8.4's essential-surface theorem, proved
+here because 8.4 rests on this layer. Reference: [Gordon–Luecke,
 *Knots are determined by their complements*, J. Amer. Math. Soc. 2 (1989),
 371–415](https://doi.org/10.1090/S0894-0347-1989-0965210-7).
 
@@ -8409,7 +8546,9 @@ nontriviality cannot be dropped. The proof does not use 8.5.2. Reference: [Gordo
   `y₁ ↦ −y₁` gives an oriented atlas. The hypothesis asks that some oriented atlas exist (by
   evaluation).
 
-*Needs:* Layer 11.2 (PL structures in dimension three), Layer 5.1, Layer 4.4; Tau Ceti
+*Needs:* Layer 11.2 (PL structures in dimension three), Layer 5.1, Layer 5.2 (slopes, fillings
+and the marked solid-torus extension), Layer 4.4, Layer 1.1 (collars), Layer 1.7 (circles in an
+annulus); Tau Ceti
 `TauCeti.IsSphereBoundsBall`, `TauCeti.IsIncompressible`, `TauCeti.IsLocallyFlat`,
 `TauCeti.Orientable`, `TauCeti.IsOrientedAtlas`, `TauCeti.IsOrientedAtlas.orientable`; Mathlib
 `FundamentalGroup`, `HomotopyGroup`.
@@ -8812,7 +8951,7 @@ Applying 8.3.1's group-to-pair realization to ψ gives the exterior homeomorphis
 basepoint comparison; it need not realize the original isomorphism.
 
 **Knot equivalence and sharp scope.** Assuming in addition 8.1's Gordon–Luecke filling theorem
-(proved in GeometricTopology, Part II), the chosen exterior homeomorphism sends the source
+(proved in DehnSurgeryIntersectionGraphs §6.2), the chosen exterior homeomorphism sends the source
 meridian to the target meridian (8.1's meridian uniqueness), and 8.1's extension theorem
 extends it over the meridional fillings, so K and J are carried onto each other by a homeomorphism
 of `S³`, allowing reflection and reversal of the knot orientation; conversely such a homeomorphism
@@ -10584,8 +10723,9 @@ roadmap and outside GeometricTopology, Part II, and is no input of this layer.
   neighbourhoods; it builds its own collared, component-labelled link cobordisms, with boundary
   `∂Σ = −L₀ ⊔ L₁` (6.5 relates this convention to its own).
   CombinatorialHeegaardFloer's Lane K also consumes Layer 4's polynomials; nothing of
-  CombinatorialHeegaardFloer is consumed here as a supplier. Its Lane G, items 7 and 10, proves
-  the Milnor conjecture that 4.8.3 consumes as stated, and its `τ` with the bound `|τ(K)| ≤ g_s(K)` enters
+  CombinatorialHeegaardFloer is consumed here as a supplier. Its §3.10 verifies for `2τ` the
+  hypotheses of 6.6's Milnor theorem, giving the Milnor conjecture that 4.8.3 consumes as stated,
+  and its `τ` with the bound `|τ(K)| ≤ g_s(K)` enters
   GeometricTopology, Part II's Mazur-satellite formulas.
 - **FourManifolds** consumes Layers 1, 2, 3, 5 and 6, Layer 4's Seifert surfaces, Seifert
   matrices and Alexander polynomial, Layer 4.3.1's finite quadratic Arf algebra and its knot
@@ -10614,6 +10754,9 @@ roadmap and outside GeometricTopology, Part II, and is no input of this layer.
   `3`-manifolds (its Layer 13) and on Mathlib's
   `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (its target 15.2), which 8.6 does
   not restate.
+- **DehnSurgeryIntersectionGraphs** consumes Layers 1.5, 1.7.2, 2.1, 3.3, 4.11, 5.1–5.4, 8.1–8.4,
+  11.2 and 11.2.1, and proves the Gordon–Luecke filling theorem that 5.3 and 8.1 state and
+  Property P (5.3), as *Scope and ownership* records.
 - **GeometricTopology, Part II** consumes the foundational layers needed by each of its
   developments and owns the developments listed under *Scope and ownership*.
 - **InverseGaloisAndArithmeticFundamentalGroupsPartII** consumes Layer 3.12's weak
@@ -10718,6 +10861,12 @@ This roadmap owns the following, by layer.
   It also owns the bounds `g_s^{top} ≤ g_s ≤ g` between the slice genera and the Seifert genus
   (Layer 6.1), and link cobordisms with the slice genus inequalities, among them
   `|σ(K₀, ω) − σ(K₁, ω)| ≤ 2g` for a cobordism of genus `g` between knots (Layer 6.5).
+  It owns slice-torus invariants as an axiomatic theory: the identification of the slice genus
+  with the cobordism distance to the unknot, `g_s ≤ u`, the derivation of the Milnor conjecture
+  from any function bounded by `2g_s` and sharp on the torus knots, and the consequences of the
+  axioms (Livingston's subsurface and positive-braid computations, the crossing-change and
+  slice-Bennequin inequalities) (Layer 6.6). The construction of particular slice-torus
+  invariants and the verification of their axioms belong to the roadmaps that define them.
 - **Layer 7.** Hyperbolic manifolds, Mostow rigidity and the finite-volume Mostow–Prasad
   theorem in dimension three with their volume and isometry-group consequences, Thurston's
   smooth measure homology with Löh's isometric comparison to singular homology, through the
@@ -10878,7 +11027,10 @@ This roadmap leaves the following to other roadmaps.
   roadmap, owns the Ricci-surgery proof of the Poincaré theorem and states its smooth forms,
   including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6).
   CerfTheory §5.3 proves Cerf's theorem and DiffeomorphismGroupsOfThreeManifolds Layer 3 the
-  Smale conjecture, both as Layer 3.4 states them. The proof of Freedman's theorem is
+  Smale conjecture, both as Layer 3.4 states them. DehnSurgeryIntersectionGraphs, which
+  consumes this roadmap, proves the Gordon–Luecke filling theorem stated in Layers 5.3 and 8.1
+  (its §6.2, by intersection graphs of planar surfaces in thin position) and Property P stated in
+  Layer 5.3 (its §6.5, from §6.2 and the Poincaré conjecture). The proof of Freedman's theorem is
   the disc embedding theorem in dimension four (FourManifolds), which also owns the
   dimension-four case of the annulus theorem and the existence of normal bundles for
   locally flat surfaces in topological four-manifolds stated in Layer 2.1. Manolescu's theorem is proved by
@@ -10896,8 +11048,7 @@ This roadmap leaves the following to other roadmaps.
   surfaces at ideal points of the character variety), Thurston's hyperbolic Dehn surgery theorem
   stated in Layer 7.3 (from Layers 5.2 and 7.1–7.3, through the deformation space of the holonomy
   of the compact core near the complete structure, Thurston, Theorem 5.6 and Lemma 5.8.1, and
-  Mostow–Prasad rigidity), the Gordon–Luecke theorem with its
-  corollary on `S³` fillings (from Layers 5 and 8.1), and the JSJ theorem, including its
+  Mostow–Prasad rigidity), and the JSJ theorem, including its
   compact torus-boundary relative extension stated in Layer 8.5.1 (from Layers 8.1–8.4 and
   11.2). It also owns the developments that consume roadmaps downstream of this one: the Lee
   deformation of Khovanov
@@ -10929,9 +11080,11 @@ This roadmap leaves the following to other roadmaps.
   TeichmullerGeometry, TangentialBordism or FourManifolds, every one of which consumes this
   roadmap.
 - **The Milnor conjecture** `u(T(p, q)) = g₄(T(p, q)) = (p − 1)(q − 1)/2` for coprime
-  `p, q ≥ 1`, which 4.8.3 consumes as stated, is CombinatorialHeegaardFloer's: its end goal v1,
-  through Lane G, items 7 (`|τ(K)| ≤ u(K)` and `τ(T(p, q))`) and 10 (`|τ(K)| ≤ g_s(K)`), carried
-  to Layer 4's knots by its Lane K. That roadmap consumes this one, so it is not a supplier here.
+  `p, q ≥ 1`, which 4.8.3 consumes as stated, is proved in 6.6 from any function `ν` with
+  `ν ≤ 2g_s` and the torus values, in particular from any slice-torus invariant. The invariants
+  that satisfy these hypotheses are constructed elsewhere: CombinatorialHeegaardFloer §3.10
+  verifies them for twice its grid invariant `τ`, carried to Layer 4's knots by its Lane K. That
+  roadmap consumes this one, so it is not a supplier here.
 - **The Kirby–Siebenmann theorem** lies outside this roadmap and outside GeometricTopology, Part II:
   a closed topological manifold `M` of dimension at least five has a PL structure exactly when its
   class `ks(M) ∈ H⁴(M; ℤ/2)` vanishes, the PL structures up to concordance then forming a torsor
@@ -11918,6 +12071,14 @@ unit disc, where the gauge is the norm.
   AMS GSM 20 (1999), Section 4.1. J. Milnor, *Lectures on the h-cobordism Theorem*, Princeton
   (1965), Section 3; *A procedure for killing homotopy groups of differentiable manifolds*, Proc.
   Sympos. Pure Math. 3 (1961), 39–55, Section 1.
+- C. Livingston, [Computations of the Ozsváth–Szabó knot concordance invariant](https://arxiv.org/abs/math/0311036),
+  Geom. Topol. 8 (2004), 735–742: Theorem 1 (the three properties of `τ`), Corollaries 2 and 3,
+  Theorem 4 (knots on torus knot fibre surfaces), Corollaries 7 and 11, Example 8 (Layer 6.6).
+  L. Lewark,
+  [Rasmussen's spectral sequences and the sl_N-concordance invariants](https://arxiv.org/abs/1310.3100),
+  Adv. Math. 260 (2014), 59–83 (locators to arXiv v3): the Definition of slice-torus invariants
+  in §1, Proposition 2.6 (the normalization of `s_N`), Proposition 5.1, Lemma 5.2, Proposition
+  5.3, Lemma 5.4 and the proof of Proposition 5.6 (Layer 6.6).
 - C. Livingston, *A survey of classical knot concordance*, arXiv math/0307077, Theorem 2.2.
   A. Conway, *The Levine–Tristram signature: a survey*, arXiv 1903.04477, Propositions 2.3
   and 2.7, Theorems 2.9 and 2.12. L. Piccirillo, *The Conway knot is not slice*, Ann. of
