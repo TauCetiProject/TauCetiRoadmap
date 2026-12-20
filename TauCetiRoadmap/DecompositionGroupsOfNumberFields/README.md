@@ -596,8 +596,8 @@ cyclotomic characters for every prime `ℓ`, and the set of Frobenius lifts.
 - An inner automorphism of `G_κ` preserves Frobenius lifts trivially; the content is for outer
   automorphisms, which exist for `p` odd and `κ/ℚ_p` quadratic [Hoshi–Nishio 2022, Lemma 2.4]. For
   `κ = ℚ_p` this Check makes no claim: [Ishii 2026] points out that the construction of an outer
-  automorphism of `G_{ℚ_p}` in NSW VII §5, p. 422, does not work, since its automorphism `ψ` does
-  not preserve the kernel of `W/W³ → V/V³`.
+  automorphism of `G_{ℚ_p}` in NSW VII §5, pp. 422–423, does not work, since its automorphism `ψ`
+  does not preserve the kernel of `W/W³ → V/V³`; the official errata record this [NSW errata].
 
 *Needs:* §§0.5, 4.1; LocalAnabelianGeometry §§2.1–2.3; ArithmeticGaloisRepresentations §2.1 (*The
 local embedding*); Completed/LocalGaloisGroups Layer 0 (`TauCeti.localCyclotomicCharacter`);
@@ -776,6 +776,9 @@ with attribution.
   fields*, J. reine angew. Math. 789 (2022) 153–186.
 - [Hoshi–Nishio 2022] Y. Hoshi, Y. Nishio, *On the outer automorphism groups of the absolute Galois
   groups of mixed-characteristic local fields*, Res. Number Theory 8 (2022), Paper 56.
+- [NSW errata] J. Neukirch, A. Schmidt, K. Wingberg, *Errata for Cohomology of Number Fields*
+  (maintained by A. Schmidt), https://www.mathi.uni-heidelberg.de/~schmidt/papers/errata-nsw2e.pdf,
+  entry "p. 422–423 (noticed by S. Ishii)".
 - [Ishii 2026] S. Ishii, *Note on the last portion of Chapter 7 of Neukirch–Schmidt–Wingberg*
   (2026), https://sishii1214.github.io/notes/NSW7-5.pdf.
 - [Jarden–Ritter 1979] M. Jarden, J. Ritter, *On the characterization of local fields by their
