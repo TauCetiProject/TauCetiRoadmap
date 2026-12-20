@@ -455,13 +455,14 @@ The library has stable lattices for a continuous representation of a compact gro
 *Origin:* adapted from the theory of pseudocharacters (Taylor, *Galois representations associated to Siegel modular
 forms of low weight* (1991), Theorem 1; Rouquier, *Caractérisation des caractères et pseudo-caractères* (1996)): the
 hypothesis here is the whole set of polynomial relations satisfied by the traces of `n`-dimensional representations,
-which is stronger than the pseudocharacter relations and lets the reconstruction proceed without invariant theory.
+which is stronger than the pseudocharacter relations. This stronger hypothesis lets [ShortProof] reconstruct
+the representation by a trace-pairing and Wedderburn argument without invariant theory.
 
 Let `k` be an algebraically closed field of characteristic `0`, `G` a group and `n ≥ 0`. Let `T : G → k` be such that
 every polynomial `B` in variables indexed by `G` that vanishes at `(tr x(g))_{g∈G}` for every homomorphism
 `x : G → GL_n(k)` also vanishes at `(T(g))_{g∈G}`. Then `T = tr r` for a semisimple `r : G → GL_n(k)`.
 
-*Proof route:* use the semisimple reconstruction of field determinants in
+*Proof route* (separate from [ShortProof]): use the semisimple reconstruction of field determinants in
 IntegralHeckeAndGaloisDeterminants §1.2, with its §§0.2 and 0.5. For `n = 0` the polynomial `X_g` vanishes at the traces of
 the representations of rank `0`, so `T = 0`, the trace of the representation of rank `0`. Let `n ≥ 1` and extend `T`
 linearly to `k[G]`. The polynomials `X_1 − n`, `X_{gh} − X_{hg}` and, for `g_1, …, g_{n+1} ∈ G`,
@@ -2451,6 +2452,8 @@ On Tau Ceti's main branch, later than the revision pinned here:
   imported through CrystallineRepresentationsAndKisinModules §3.1; its equivalence with the auxiliary `B_max`
   criteria is CrystallineRepresentationsAndKisinModules §3.1 (a).
 - Chebotarev's density theorem (1.2): `ArithmeticGaloisRepresentations §5.1`.
+- Pseudocharacters, their comparison with determinants over `ℚ`-algebras, and semisimple reconstruction
+  over an algebraically closed field (2.3): `IntegralHeckeAndGaloisDeterminants §§0.2, 0.5, 1.2`.
 - Local class field theory at a finite place, with the Artin map normalised by Frobenius, its compatibility with norms
   and the image of the units in inertia (6.4, 8.2, 8.3, 8.4): `ClassFieldTheory §6.1`, `ClassFieldTheory §7.1`, read at
   places of `Ω` through IdelicReciprocityCountsAndCyclotomicClassGroups §2.1.
