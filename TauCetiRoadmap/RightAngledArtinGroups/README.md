@@ -207,7 +207,10 @@ family `P` (in `Suggested.lean`, a family `P` with `P.val = of Γ`):
   `x x⁻¹`
 
 (clayMargalit17, Theorem 14.4; servatius89, to which Lemma 1 of crispGodelleWiest09 attributes
-the third statement; green90; hermillerMeier95).
+the third statement; green90, Theorem 3.9, the normal form theorem for graph products, with
+Definition 3.5 and Corollary 3.13; hermillerMeier95, §3, Propositions 3.1–3.3). The last two
+sources treat graph products of groups, with syllables, the maximal subwords from one vertex
+group, in place of letters.
 
 *Needs:* §2.1; Mathlib `Group.Generators.IsGeodesic`, `Group.Generators.wordLength`.
 
@@ -448,8 +451,10 @@ Layers 1–2; GrowthOfGroups §§2.1, 2.2; CoarseGeometryOfGroupsDictionary §4.
 - **davisJanuszkiewicz00.** M. W. Davis and T. Januszkiewicz, *Right-angled Artin groups are
   commensurable with right-angled Coxeter groups*, J. Pure Appl. Algebra 153 (2000), 229–235.
 - **green90.** E. R. Green, *Graph products of groups*, PhD thesis, University of Leeds (1990).
+  Chapter 3: Definition 3.5, Theorem 3.9, Corollary 3.13.
 - **hermillerMeier95.** S. Hermiller and J. Meier, *Algorithms and geometry for graph products
-  of groups*, J. Algebra 171 (1995), 230–257.
+  of groups*, J. Algebra 171 (1995), 230–257. §3, Propositions 3.1–3.3, in the numbering of
+  the copy on the first author's web page.
 - **servatius89.** H. Servatius, *Automorphisms of graph groups*, J. Algebra 126 (1989), 34–60.
 - **Existing formalization.** Tau Ceti's `TauCeti/GroupTheory/Coxeter/Artin.lean`: Artin groups
   of Coxeter matrices, their universal property and exponent sums.
