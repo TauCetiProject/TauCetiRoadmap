@@ -879,7 +879,7 @@ compatible with both Bockstein maps. Its summands are generalized weights
 For every morphism of noetherian schemes use the pullback-compatible operations required of
 SchemeKTheoryOperations §6.8 (gap:general-scheme-adams-pullback) to preserve rational eigenspaces. The cycle comparison and the finite weight bound apply after scalar
 extension only when the resulting curve remains regular.
-*Needs:* §§2.1, 4.1, 4.4; SchemeKTheoryOperations §§2.6, 3.3, 4.5, 5.1–5.2, 6.8–6.11 (gap:general-scheme-adams-pullback, gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); KTheoryFiniteLocalFields §3.0a; StableHomotopyKTheory §§7.21–7.29; MotivicEtaleKTheory §§2.2–2.3.
+*Needs:* §§2.1, 4.1, 4.4; SchemeKTheoryOperations §§2.6, 3.3, 4.5, 5.1–5.2, 6.8–6.11 (gap:general-scheme-adams-pullback, gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8; KTheoryFiniteLocalFields §§3.0, 3.0a, 5.17 and 6.10; StableHomotopyKTheory §§7.21–7.29; MotivicEtaleKTheory §§2.2–2.3.
 
 **Checks.**
 
@@ -906,7 +906,7 @@ Use K3BlochGroups §2.2's natural integral edge equivalence
 weight comparison. Together they identify `K_3^ind(L)_ℚ` with `K_3(L)_ℚ^{(2)}`;
 `K_3(L)_ℚ` has only weights two and three and its Milnor image is weight three.
 Weights j≥4 vanish by `2j−3>j` and the field diagonal bound; weight one is zero
-by the weight-one identification of MotivesAndAlgebraicCycles §4.4 (gap:field-motivic-comparisons) and
+by the identification of the Bloch complex `ℤ(1)` with `𝔾_m[−1]` (KTheoryFiniteLocalFields §6.10) and
 weight zero is zero in positive degree. The diagonal symbol is
 `H³(L,ℤ(3)) ≅ K^M_3(L)` (KTheoryFiniteLocalFields §3.0a; Weibel VI.4.3, p. 481).
 For a regular curve `X` over `F` prove K3_curve_weights: pullback maps `K_3^ind(F)_ℚ` into
@@ -917,7 +917,7 @@ eigenvalues do not supply integral projectors. The map `K^M_3(L) → K_3(L)` its
 injective (Weibel, *K-book*, Proposition VI.4.3.2, p. 482); the weaker bound that its kernel
 is killed by two does not exhibit a nonzero kernel. The integral indecomposable quotient
 is supplied by K3BlochGroups §2.1. *Needs:* §4.5; K3BlochGroups §§2.1–2.2, 2.5;
-KTheoryFiniteLocalFields §3.0a; MotivicEtaleKTheory §2.3; MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); SchemeKTheoryOperations §§6.8, 6.11.
+KTheoryFiniteLocalFields §3.0a; MotivicEtaleKTheory §2.3; MotivesAndAlgebraicCycles §§4.4, 4.7–4.8; KTheoryFiniteLocalFields §6.10; SchemeKTheoryOperations §§6.8, 6.11.
 
 **Checks.**
 
@@ -934,8 +934,8 @@ the weights of `K_0` are `0, 1` with basis `1, 1 − [O(−1)]`. For `E = 37a1`,
 
 ### Dependencies
 
-Layers 2–3; StableHomotopyKTheory Layer 7; MotivicEtaleKTheory §§2.2–2.3; MotivesAndAlgebraicCycles §§4.4, 4.7–4.8, 4.17 (gap:field-motivic-comparisons); KTheoryLowDegrees §8.1; SchemeKTheoryOperations §§2.2–2.4, 4.5, 5.1–5.5, 6.8–6.11, 7.6 (gap:general-scheme-adams-pullback, gap:motivic-k-comparisons);
-K3BlochGroups §§2.1–2.2, 2.5; KTheoryFiniteLocalFields §3.0a.
+Layers 2–3; StableHomotopyKTheory Layer 7; MotivicEtaleKTheory §§2.2–2.3; MotivesAndAlgebraicCycles §§4.4, 4.7–4.8, 4.17; KTheoryLowDegrees §8.1; SchemeKTheoryOperations §§2.2–2.4, 4.5, 5.1–5.5, 6.8–6.11, 7.6 (gap:general-scheme-adams-pullback, gap:motivic-k-comparisons);
+K3BlochGroups §§2.1–2.2, 2.5; KTheoryFiniteLocalFields §§3.0, 3.0a, 5.17 and 6.10.
 ## Layer 5: Functoriality, isogenies and curves over finite fields
 
 This layer makes K-theory of curves functorial along the maps of Layer 1, computes the effect of an
@@ -1263,7 +1263,7 @@ transition maps (finite constant-field base change), and use scheme K-theory con
 (SchemeKTheoryOperations §2.7), naturally for the maps of curveEInvariant_naturality; by
 Harder every positive geometric K-group is torsion with no `p`-part (§5.6); the universal coefficient
 sequences (StableHomotopyKTheory §§7.4, 7.8) and the motivic spectral sequence with its étale
-comparison (KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9, gap:motivic-k-comparisons; MotivesAndAlgebraicCycles §4.4, gap:field-motivic-comparisons) reduce the computation to `Hⁱ(X̄, ℚ_ℓ/ℤ_ℓ(j))`, `i = 0, 1, 2`,
+comparison (KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9, gap:motivic-k-comparisons; MotivesAndAlgebraicCycles §4.4 and KTheoryFiniteLocalFields §6.10) reduce the computation to `Hⁱ(X̄, ℚ_ℓ/ℤ_ℓ(j))`, `i = 0, 1, 2`,
 which are `ℚ_ℓ/ℤ_ℓ(j)`, `J(F̄_q)[ℓ^∞](j − 1)` by Kummer theory, and `ℚ_ℓ/ℤ_ℓ(j − 1)` by the trace
 (EtaleDualityAndPerverseSheaves §0.3); the spectral sequence degenerates and the two even coefficient
 terms split by curveCoefficientEdge_split and curveEInvariant_naturality (Weibel, *K-book*, Example VI.6.3, p. 503). A
@@ -1272,7 +1272,7 @@ table of VI.6.4, p. 503, correctly uses X̄. In its proof on p. 504, the e-invar
 must instead read `K_{2i}(X̄;ℚ_ℓ/ℤ_ℓ)`; the arithmetic and geometric groups differ (at `n = 2`,
 `X = ℙ¹/𝔽₂`, integral `K_1(X) = 0` while `K_2(X̄; ℚ_ℓ/ℤ_ℓ)` has two non-zero divisible summands). The
 source's `μ(i)` means `ℚ/ℤ[1/p](i)`, the roots of unity with the twist, not one further twist. *Needs:*
-§5.6; curveEInvariant, curveCoefficientEdge_split and curveEInvariant_naturality in this section; SchemeKTheoryOperations §2.7; KTheoryFiniteLocalFields §1.6; KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons);
+§5.6; curveEInvariant, curveCoefficientEdge_split and curveEInvariant_naturality in this section; SchemeKTheoryOperations §2.7; KTheoryFiniteLocalFields §1.6; KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8; KTheoryFiniteLocalFields §§3.0, 5.17 and 6.10;
 EtaleDualityAndPerverseSheaves §0.3; StableHomotopyKTheory §§7.4, 7.8.
 
 **Checks.**
@@ -1332,7 +1332,7 @@ surviving differentials; curveCoefficientEdge_split and curveEInvariant_naturali
 separately by the exact reciprocity sequence and the degree-one zero-cycle splitting of §5.5, which covers the
 weight-one boundary without applying §5.8 outside its range. Assemble the primary parts using finite
 support. The resulting map is the base-change map of K-theory, not an arbitrary additive equivalence.
-*Needs:* §§4.1–4.2, 5.5–5.8; KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); StableHomotopyKTheory §§7.4, 7.8.
+*Needs:* §§4.1–4.2, 5.5–5.8; KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8; KTheoryFiniteLocalFields §§3.0, 5.17 and 6.10; StableHomotopyKTheory §§7.4, 7.8.
 
 **Checks.**
 
@@ -1430,7 +1430,7 @@ Over `𝔽₂` the curve `37a1`, `y² + y = x³ − x`, has `E(𝔽₂) ≅ ℤ/
 Layers 1–4; MotivicEtaleKTheory §§2.2–2.3; SchemeKTheoryOperations §§2.2–2.4, 2.6–2.7, 3.5, 5.5; GeneralAlgebraicKTheory §§3.2, 4.14;
 SchemeAndStackFoundations §5.11; AlgebraicCurves Layer 12; JacobianChallenge Layers A–B;
 KTheoryLowDegrees §§11.2, 12.3; K2SymbolsBrauer §§10.30, 10.32c, 10.33; GeneralAlgebraicKTheory §13.8c;
-KTheoryFiniteLocalFields §§1.6, 3.0, 3.4, 5.17; ArithmeticKTheory §3.2 (the finiteness criterion and curveSteinbergHomology_fg); KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8 (gap:field-motivic-comparisons); StableHomotopyKTheory §§7.4, 7.8; SelmerIwasawaCohomology §2.7;
+KTheoryFiniteLocalFields §§1.6, 3.0, 3.4, 5.17; ArithmeticKTheory §3.2 (the finiteness criterion and curveSteinbergHomology_fg); KTheoryFiniteLocalFields §§3.0a and 3.0b; SchemeKTheoryOperations §§4.5, 6.9 (gap:motivic-k-comparisons); MotivesAndAlgebraicCycles §§4.4, 4.7–4.8; KTheoryFiniteLocalFields §6.10; StableHomotopyKTheory §§7.4, 7.8; SelmerIwasawaCohomology §2.7;
 EtaleDualityAndPerverseSheaves §§0.3, 0.5; WeightsInEtaleCohomology R34.2; ArithmeticGaloisDuality
 R02.2 and Layer D7; DeligneWeightsAndPurity DWP.0 §0.2 and DWP.1 §§1.4, 1.6–1.7; ProfiniteCohomology
 Layers 10–11; ModularCurves Layer 2D; EllipticCurves Layers 1–3.
@@ -2470,7 +2470,7 @@ The libraries and other roadmaps supply the following foundations.
   `S`-integers of number fields with finiteness of their positive even groups (§§3.2–3.4). The
   K-groups of curves over finite fields, including the reduction from several points at infinity
   to one, are §5.5 here.
-- **KTheoryFiniteLocalFields** §§3.0, 3.0a, 3.0b and 5.17 owns the shared Bloch complexes, field diagonal, integral and coefficient motivic-to-K towers, Bloch–Gabber–Kato and Geisser–Levine, and in §3.0b the form on those complexes of the norm-residue comparison, which **NormResidueIsomorphism** §§7.3–7.4 proves. **MotivesAndAlgebraicCycles** §§4.7–4.8 consumes the same complexes and maps; §4.4 owns the Suslin–Tate weight-one complex, and its identification with the Bloch weight-one model together with the field-limit compatibilities are required of it (gap:field-motivic-comparisons). MotivesAndAlgebraicCycles §4.17 owns its perfect-field higher-Chow comparison. **SchemeKTheoryOperations** owns the operations; the extension of pullback-compatible Adams operations to every noetherian scheme is required of its §6.8 (gap:general-scheme-adams-pullback), and the Adams action, rational weight comparison and finite-coefficient étale comparison on the supplied motivic tower are required of its §§4.5, 6.9 (gap:motivic-k-comparisons). **MotivicEtaleKTheory** §2.3 owns the supported rational cycle-to-K comparison for every regular quasi-projective scheme over any field, including the full-support curve specialisation. Its §2.2 identifies the smooth comparison with the universal character. The rational regular-curve comparison, supported cycle construction and weight decomposition belong to those suppliers. Section 4.5 retains the integral motivic-tower extension to regular curves over arbitrary fields and its comparison with the supplied rational map.
+- **KTheoryFiniteLocalFields** §§3.0, 3.0a, 3.0b and 5.17 owns the shared Bloch complexes, field diagonal, integral and coefficient motivic-to-K towers, Bloch–Gabber–Kato and Geisser–Levine, and in §3.0b the form on those complexes of the norm-residue comparison, which **NormResidueIsomorphism** §§7.3–7.4 proves. **MotivesAndAlgebraicCycles** §§4.7–4.8 consumes the same complexes and maps; §4.4 owns the Suslin–Tate weight-one complex. KTheoryFiniteLocalFields §6.10 identifies the Bloch weight-one complex with `𝔾_m[−1]` over every field, and the field-limit compatibilities follow from the field-map naturality of its §§3.0a and 5.17 and the Milnor colimit of its §3.0. MotivesAndAlgebraicCycles §4.17 owns its perfect-field higher-Chow comparison. **SchemeKTheoryOperations** owns the operations; the extension of pullback-compatible Adams operations to every noetherian scheme is required of its §6.8 (gap:general-scheme-adams-pullback), and the Adams action, rational weight comparison and finite-coefficient étale comparison on the supplied motivic tower are required of its §§4.5, 6.9 (gap:motivic-k-comparisons). **MotivicEtaleKTheory** §2.3 owns the supported rational cycle-to-K comparison for every regular quasi-projective scheme over any field, including the full-support curve specialisation. Its §2.2 identifies the smooth comparison with the universal character. The rational regular-curve comparison, supported cycle construction and weight decomposition belong to those suppliers. Section 4.5 retains the integral motivic-tower extension to regular curves over arbitrary fields and its comparison with the supplied rational map.
 - **StableHomotopyKTheory** Layer 7 owns Moore-spectrum coefficients, the universal coefficient
   sequences and exact couples. **EtaleDualityAndPerverseSheaves** Layer 0 owns the trace and
   Kummer description of the étale cohomology of a smooth proper curve over an algebraically
@@ -2698,7 +2698,8 @@ form NormResidueIsomorphism §7.4 states on the Suslin–Tate complexes of Motiv
 §5.17 `geisserLevine_motivicConcentration` and `geisserLevine_fieldComparison`: for every field
 of characteristic `p`, `n≥0`, `ν≥1`, the coefficient diagonal `K^M_n(F)/p^ν ≅ K_n(F;ℤ/p^ν)`,
 no `p`-torsion, and uniquely `p`-divisible kernel and cokernel of the integral symbol map,
-with field-map, norm and coefficient naturality (Weibel, VI.4.7, p. 485).
+with field-map, norm and coefficient naturality (Weibel, VI.4.7, p. 485). §6.10: the identification
+`O^×[−1] ≃ ℤ(1)` of the Bloch complex on smooth schemes over every field.
 
 **From ArithmeticKTheory.** §1.1: `O_{F,S}` as a localisation of `O_F`, and the principal-open
 description after inverting finitely many primes using the torsion class group. §§2.1, 2.4: the
@@ -2719,14 +2720,14 @@ hypothesis is part of the contract: for `𝔽₂[t, t⁻¹]` in rank one the aut
 `{t^k} ≅ ℤ`, with `H₁ = ℤ` infinite. §§3.2–3.4: finite generation of `K_n(O_{F,S})` and finiteness
 of its positive even groups for a number field `F`.
 
-**From MotivesAndAlgebraicCycles.** §4.4: the Suslin–Tate complex and its weight-one identification with `𝔾_m[−1]` over every field. §§4.7–4.8 consume KTheoryFiniteLocalFields §3.0a’s same Bloch complexes, localisation, flat homotopy invariance and cycle descent. Section 4.17 supplies the perfect-field comparison; the arbitrary-field weight-one identification and field-limit compatibility are required below (gap:field-motivic-comparisons).
-
-What MotivesAndAlgebraicCycles must provide (gap:field-motivic-comparisons): §§4.4, 4.7–4.8 must
-identify the Bloch complex `ℤ(1)` of KTheoryFiniteLocalFields §3.0a with the Suslin–Tate units complex
-`𝔾_m[−1]` over every field `F`, compatibly with finite-extension norms, and identify the induced maps
-on `H^n(F, ℤ(n))` and, in characteristic `p`, on `H^n(F, ℤ/p^ν(n))` with the filtered colimits of the
-same diagonal and logarithmic comparisons over the finitely generated subfields of `F`, for `n ≥ 0`
-and `ν ≥ 1`.
+**From MotivesAndAlgebraicCycles.** §4.4: the Suslin–Tate complex and its weight-one identification with `𝔾_m[−1]` over every field. §§4.7–4.8 consume KTheoryFiniteLocalFields §3.0a’s same Bloch complexes, localisation, flat homotopy invariance and cycle descent. Section 4.17 supplies the perfect-field comparison. Over every field `F` the Bloch complex `ℤ(1)` of
+KTheoryFiniteLocalFields §3.0a is identified with `𝔾_m[−1]` by its §6.10, hence with the weight-one
+complex of §4.4, compatibly with finite-extension norms (for finite `L/F` its §3.0a identifies the
+pushforward `H^1(L, ℤ(1)) = L^× → F^×` with the norm). Its §3.0 identifies `K^M_*(F)` with the filtered colimit of the
+Milnor K-groups of the finitely generated subfields of `F`; since the diagonal `H^n(F, ℤ(n)) ≅ K^M_n(F)`
+of its §3.0a and, in characteristic `p`, the identification `H^n(F, ℤ/p^ν(n)) ≅ K^M_n(F)/p^ν` of its
+§5.17 and the logarithmic symbols of its §3.0 are natural in field maps, each comparison over `F` is
+the filtered colimit of the same comparisons over those subfields, for `n ≥ 0` and `ν ≥ 1`.
 
 **From MotivicEtaleKTheory.** §2.3 supplies the supported and absolute rational cycle-to-K
 isomorphisms for regular quasi-projective finite-type schemes over every field, naturally for flat
