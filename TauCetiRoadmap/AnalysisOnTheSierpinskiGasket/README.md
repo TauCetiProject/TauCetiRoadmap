@@ -989,8 +989,8 @@ Route (proved here; Barlow gives the symmetry argument in a few lines).
    `U(y) ∩ V_n` consists of `y` and its neighbours in `G_n`, the subgraph on `U(y)` is one or two
    copies of `G₁` glued at `y`, and the walk from `y` stays in `U(y)` until it reaches
    `V_n \ {y}`.
-2. *The excursion.* Fold `U(y)` onto `V₁` by sending `F_w(z)` to `g_w(z)`, where `g_w` is the
-   symmetry of the triangle that carries the corner of `F_w(T)` at `y` to `p₀`; each `g_w` maps
+2. *The excursion.* Fold `U(y)` onto `V₁` by sending `F_w(z)` to `g_w(z)`, where `g_w` is a
+   symmetry of the triangle that takes to `p₀` the corner `pᵢ` with `F_w(pᵢ) = y`; each `g_w` maps
    `V₁` and the level-1 edges onto themselves, since `g ∘ F_j = F_(θ j) ∘ g` for the permutation
    `θ` of the corners induced by `g`. Until the exit, the folded path is the walk on `G₁` from
    `p₀`: at `y` each of the two neighbours of `p₀` receives total probability `1/2`, and inside a
@@ -1005,11 +1005,12 @@ Route (proved here; Barlow gives the symmetry argument in a few lines).
    the maps preserve the law of the stopped path, and they act transitively on the exits. Hence
    `P_y(exit at z, duration d) = ν{d}/deg_n(y)` for every neighbour `z` of `y` in `G_n`.
 3. *Strong Markov property.* The `σ_k` are stopping times (6.1), finite almost surely by
-   induction on `k` (step 2). At `σ_k` the future path is the walk from the skeleton point
-   `s_k`, independent of the past up to `σ_k`: the strong Markov property is applied to the
-   events `{s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1)}`, which lie in the σ-algebra
-   of `σ_k` because `σ_j ≤ σ_k` for `j ≤ k`. The next skeleton point and the duration are
-   functions of the future path. By step 2 and induction on `k`,
+   induction on `k` (step 2). Given `s_k`, the path from `σ_k` on is the walk from `s_k`,
+   independent of the past up to `σ_k`; without the condition it is not, since `s_k` is seen both
+   by the past and at time `0` of that path. The strong Markov property is applied to the events
+   `{s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1)}`, which lie in the σ-algebra of `σ_k`
+   because `σ_j ≤ σ_k` for `j ≤ k`, and which fix `s_k = y_k` (`s₀ = x` when `k = 0`). The next
+   skeleton point and the duration are functions of the future path. By step 2 and induction on `k`,
    `P(s₁ = y₁, …, s_k = y_k, D₀ = d₀, …, D_(k−1) = d_(k−1))` is the product over `j < k` of
    `1/deg_n(y_j)` (zero unless `y_(j+1)` is a neighbour of `y_j`) and of `ν{d_j}`, with
    `y₀ = x`. These are the cylinder values of the product law. Both laws live on paths in the
@@ -1326,9 +1327,10 @@ decimation identity or branching identity.
   `MeasureTheory.Adapted.isStoppingTime_hittingAfter` (for an adapted process with values in a
   measurable space and a measurable set, with a countable, well-founded, conditionally complete
   linear index, it is a stopping time).
-- `Mathlib/Probability/Distributions/Geometric.lean`: `ProbabilityTheory.geometricMeasure` (mass
-  `(1 − p)^k p` at `k`) and `ProbabilityTheory.integral_geometricMeasure` (for `p ≠ 0`, integrals
-  against it are the corresponding series). `Mathlib/Analysis/SpecificLimits/Normed.lean`:
+- `Mathlib/Probability/Distributions/Geometric.lean`: `ProbabilityTheory.geometricMeasure` (for
+  `p ≠ 0`, mass `(1 − p)^k p` at `k`; for `p = 0`, the point mass at `0`) and
+  `ProbabilityTheory.integral_geometricMeasure` (for `p ≠ 0`, integrals against it are the
+  corresponding series). `Mathlib/Analysis/SpecificLimits/Normed.lean`:
   `summable_pow_mul_geometric_of_norm_lt_one` (`∑ k^j r^k` converges for `‖r‖ < 1`).
 - `Mathlib/Probability/ProductMeasure.lean`: `MeasureTheory.Measure.infinitePi` (the product of a
   family of probability measures). `Mathlib/MeasureTheory/Constructions/Cylinders.lean`:
@@ -1364,8 +1366,9 @@ decimation identity or branching identity.
   law of the chain with an initial measure and a Markov kernel).
 - `TauCeti/Probability/MarkovChain/Cylinder.lean`:
   `MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq` (with measurable singletons, the
-  probability of prescribed states at nondecreasing times is the product of the transition
-  probabilities).
+  probability of prescribed states at nondecreasing times is the mass of the first state under the
+  law at the first time, times the product of the transition probabilities over the gaps, an empty
+  product being `1`).
 - `TauCeti/Probability/MarkovChain/StrongMarkov/Basic.lean`:
   `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate` (for a finite
   initial measure, a stopping time `τ` of the coordinate filtration and a set `A` of the
