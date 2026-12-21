@@ -3382,6 +3382,111 @@ Fock theorem retains arbitrary symmetric forms. For 0.3c, LatticeFinite
 and the general/A₁ constructors provide proof material for the bounded
 charge and field-locality comparisons, with their respective hypotheses.
 
+#### Thin-adapter batch migration charter
+
+Migrate independently closed proof blocks from the maintained slim source through
+shared dictionaries to the existing canonical carriers. Extend the accepted
+translation baseline from roadmap PR #6434. Select named endpoint theorems and
+close the definitions, operations and lemmas their proofs actually consume.
+Also retain the complete source import manifest, without confusing imported
+packaging with mathematical prerequisites. A complete VOA reconstruction is
+a prerequisite only for endpoints that actually use it.
+
+Use immutable maintained source `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1` and
+record original Popov/Rastelli provenance. Resolve forwarding imports before
+reading proofs: `VOA/Core/FieldProductIterate.lean`, for example, forwards to
+`VOA/Maintained/Foundations/Core/FieldProductIterate.lean`.
+
+At this pin, the full import closure of that file contains 19 source modules:
+`LocalSystemBare` reaches `LocalSystem`, then `FieldOps`, which imports
+`Reconstruction`, among other files. That packaging does not add a reconstruction
+assumption to `mode_prod_iterate`. Audit the complete source closure, then port
+the selected proof/operation closure against canonical imports. Validate that
+the resulting consumer compiles without unused framework imports; do not make
+rebuilding every imported source theory a prerequisite for this endpoint.
+
+The first shared boundary is the coefficient/mode dictionary. The native
+`TauCeti.VertexCoefficientComparison.toNativeFields` and
+`regularCoefficientsEquivNativeFields` preserve each exponent coefficient and
+read mode n at exponent −n−1. Their regularity bound depends on both the state
+and the action vector. Reuse these inverses and mode lemmas; do not replace
+pointwise regularity with one bound for all vectors. The coefficient predicate
+has weaker scalar assumptions than the bundled equivalence: retain each
+declaration's actual assumptions when specialising it to the complex source.
+
+For the integer-product block, compare the maintained
+`VOA.Fld.mode_prod_iterate` with native
+`VertexOperator.ncoeff_nthProduct_apply_eq_finsum`. The source endpoint acts on
+a vector and uses complex generalized binomials; the native endpoint acts on
+a vector and uses integer `Ring.choose` and `Int.negOnePow`. Establish the
+scalar/sign dictionary and both product branches before transporting consumers.
+The negative source branch uses inverse factorial times iterated ordinary
+derivatives; the native branch uses Hasse derivatives. Keep the lower-truncation
+and finite-support evidence after evaluation on each vector. Neither endpoint
+requires mutual locality or Jacobi; do not add either as a batch prerequisite.
+Their matching displayed formulas do not by themselves establish a product
+carrier equivalence.
+
+The shared field adapter Φ_M must preserve every exponent coefficient on M,
+hence every mode as an endomorphism, in both directions. Its product contract
+is Φ_M(prod ℓ a b) = nthProduct ℓ (Φ_M a) (Φ_M b) for all integers ℓ and all
+source fields a,b. Its derivative and normal-order contracts preserve the
+ordinary derivative and the same-variable normal product; over ℂ the divided
+derivative contract identifies (1/k!)∂ᵏ with native Hasse derivative k.
+Prove these shared operation comparisons once, including each product branch,
+then transport the entire selected endpoint family through them. These are
+required adapter theorems, not claims that the source/native equivalence has
+already been established. For linear maps intertwining every mode, retain the
+same all-mode naturality in the transported products and module morphisms.
+
+For original mathematical conventions, use Edward Frenkel, [*Vertex algebras
+and algebraic curves*](https://arxiv.org/abs/math/0007054v4) (7 September 2001), §2.1,
+printed pp. 875-03–04, and §2.4, p. 875-08. The former explicitly allows
+pointwise mode truncation in place of the exposition's finite graded pieces.
+The latter defines normal ordering with physical modes m and integral
+conformal dimension Δ: the first summation has m ≤ −Δ. Under the standard
+mode index n = m+Δ−1 this is exactly n < 0. Preserve that shift and the
+factorials in the source derivative convention. This page supports the
+normal-order convention, not the all-integer iterate formula or a claim
+that its reconstruction theorem's locality assumptions can be dropped.
+
+The weak-module block is separate. The maintained `VOA.WeakModule` stores its
+state-field map, vacuum law, pointwise truncation and all-integer module Jacobi
+law over a source `VertexOperatorAlgebra`. Reuse the field dictionary, then
+compare the complete Jacobi law, state product and every-mode morphisms before
+claiming a record equivalence. Retain the source VOA's grading/CFT assumptions
+at specialisation. An ordinary-module extension additionally compares actual
+weight spaces, internal direct sum, finite pieces and the stated lower bound;
+it is not a prerequisite for an independent weak-module batch.
+
+Frenkel §3.4, p. 875-13, uses a nonnegative graded module and a rational
+product/iterate expansion law. It is not the maintained ungraded weak-module
+record's all-integer Jacobi presentation. Keep that distinction explicit:
+proving the complete presentation comparison requires its own original-source
+and support checks, rather than citing this graded definition as an equivalence.
+
+For each batch, save source and target pins, the resolved import graph,
+endpoint signatures, exact hypotheses and operation directions, one owner,
+retained source/validation receipts, output and acceptance conditions. Classify it as
+transportable through an existing verified dictionary, needing a shared adapter,
+or needing a new mathematical proof. A missing operation blocks its consumers,
+not every independent batch. Preserve existing owners and completed results;
+record a missing validation result as unknown rather than as a completed gate.
+
+Acceptance requires a consumer using the canonical carrier and the whole
+selected endpoint list, with no duplicated theory or hidden stronger premise.
+Actually read and retain the relevant original mathematical text, with edition,
+page/theorem and excerpts or page images, and compare its hypotheses and
+formula conventions. Source-code reads alone do not complete that gate.
+Record original-text support, source/native transport, Lean validation,
+public delivery and upstream acceptance separately. An unread reference or old
+CI receipt cannot certify a new batch. Reuse the exact qualified environment
+within its verified scope.
+
+Preserve Fedor K. Popov and Leonardo Rastelli's authorship and Apache-2.0
+notices. Tau Ceti contribution by Jin-Cheng Guu <jcguu95@gmail.com>,
+aided by Muse Spark and Codex.
+
 #### Module comparison proof material
 
 The maintained fork jcguu95/Lean_VOA at immutable 72b113f is proof material related to the original Fedor-Popov repository, not an imported dependency or alternate target carrier. Keep exact names in the maintained-source subsection or source appendix only:
