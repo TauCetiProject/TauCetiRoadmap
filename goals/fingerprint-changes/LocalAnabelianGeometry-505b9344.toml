@@ -1,7 +1,15 @@
 [[section]]
 key = "LocalAnabelianGeometry.2.2"
 from_fp = "af2e35a38eb9"
-to_fp = "1f3cbb0f47a3"
+to_fp = "f146610616ef"
 fp_rule = 1
 kind = "strengthened"
-note = "adds the criterion that an element of G_K is an arithmetic Frobenius lift iff its l-adic cyclotomic character is q for every prime l != p (isArithFrobeniusLift_iff_forall_localCyclotomicCharacter), a new target"
+note = "adds the criterion that an element of G_K is an arithmetic Frobenius lift iff its l-adic cyclotomic character is q for every prime l != p (isArithFrobeniusLift_iff_forall_localCyclotomicCharacter), a new target, with a locator in Hoshi 2021"
+
+[[section]]
+key = "LocalAnabelianGeometry.19"
+from_fp = "636729285370"
+to_fp = "dc8466e7e756"
+fp_rule = 1
+kind = "editorial"
+note = "References: adds the locators Def. 3.8 and Prop. 3.9 to the Hoshi 2021 entry"
