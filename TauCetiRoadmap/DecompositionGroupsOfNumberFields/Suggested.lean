@@ -112,14 +112,17 @@ theorem center_eq_bot (hΩ : IsSolvablyClosed Ω) : Subgroup.center (Ω ≃ₐ[k
 
 /-- **Neukirch's theorem** [NSW 12.1.9]: a closed subgroup of `G(Ω/k)` isomorphic to the absolute
 Galois group of a finite extension of `ℚ_p` lies in the decomposition group of exactly one prime of
-`Ω`; that prime lies over `p`, and `H` has finite index in its decomposition group. -/
+`Ω`; that prime lies over `p`, and `H` has finite index in its decomposition group. Uniqueness is
+among all primes whose decomposition group contains `H`, as in §3.2. -/
 theorem existsUnique_le_stabilizer (hΩ : IsSolvablyClosed Ω) {p : ℕ} [Fact p.Prime]
     {κ : Type*} [Field κ] [ValuativeRel κ] [TopologicalSpace κ] [IsNonarchimedeanLocalField κ]
     [FinitePadicExtension κ p] (H : Subgroup (Ω ≃ₐ[k] Ω)) (hH : IsClosed (H : Set (Ω ≃ₐ[k] Ω)))
     (e : H ≃ₜ* Field.absoluteGaloisGroup κ) :
-    ∃! P : {w : Place Ω // IsNonarchimedean w.val},
-      H ≤ MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1 ∧ P.1.val.under ℚ = Rat.AbsoluteValue.padic p ∧
-        (H.subgroupOf (MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1)).FiniteIndex :=
+    ∃ P : {w : Place Ω // IsNonarchimedean w.val},
+      (H ≤ MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1 ∧ P.1.val.under ℚ = Rat.AbsoluteValue.padic p ∧
+        (H.subgroupOf (MulAction.stabilizer (Ω ≃ₐ[k] Ω) P.1)).FiniteIndex) ∧
+      ∀ Q : {w : Place Ω // IsNonarchimedean w.val},
+        H ≤ MulAction.stabilizer (Ω ≃ₐ[k] Ω) Q.1 → Q = P :=
   sorry
 
 /-- **Decomposition groups are the maximal local subgroups** [NSW 12.1.11]: a closed subgroup is
