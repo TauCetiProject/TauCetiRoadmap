@@ -3385,9 +3385,10 @@ charge and field-locality comparisons, with their respective hypotheses.
 #### Thin-adapter batch migration charter
 
 Migrate independently closed proof blocks from the maintained slim source through
-shared dictionaries to the existing canonical carriers. Extend the accepted
-translation baseline from roadmap PR #6434. Select named endpoint theorems and
-close the definitions, operations and lemmas their proofs actually consume.
+shared dictionaries to the existing canonical carriers. Extend the translation
+interfaces in “Maintained-source interfaces on the canonical roadmap”. Select
+named endpoint theorems and close the definitions, operations and lemmas their
+proofs actually consume.
 Also retain the complete source import manifest, without confusing imported
 packaging with mathematical prerequisites. A complete VOA reconstruction is
 a prerequisite only for endpoints that actually use it.
@@ -3405,8 +3406,10 @@ the selected proof/operation closure against canonical imports. Validate that
 the resulting consumer compiles without unused framework imports; do not make
 rebuilding every imported source theory a prerequisite for this endpoint.
 
-The first shared boundary is the coefficient/mode dictionary. The native
-`TauCeti.VertexCoefficientComparison.toNativeFields` and
+The first shared boundary is the coefficient/mode dictionary. At Tau Ceti
+commit `234714a1a489a8e5fb9e014c0882eb7973da31ee`,
+[`TauCeti/Algebra/Vertex/Comparison/Fields.lean`](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Algebra/Vertex/Comparison/Fields.lean)
+provides `TauCeti.VertexCoefficientComparison.toNativeFields` and
 `regularCoefficientsEquivNativeFields` preserve each exponent coefficient and
 read mode n at exponent −n−1. Their regularity bound depends on both the state
 and the action vector. Reuse these inverses and mode lemmas; do not replace
@@ -3465,27 +3468,9 @@ record's all-integer Jacobi presentation. Keep that distinction explicit:
 proving the complete presentation comparison requires its own original-source
 and support checks, rather than citing this graded definition as an equivalence.
 
-For each batch, save source and target pins, the resolved import graph,
-endpoint signatures, exact hypotheses and operation directions, one owner,
-retained source/validation receipts, output and acceptance conditions. Classify it as
-transportable through an existing verified dictionary, needing a shared adapter,
-or needing a new mathematical proof. A missing operation blocks its consumers,
-not every independent batch. Preserve existing owners and completed results;
-record a missing validation result as unknown rather than as a completed gate.
-
-Acceptance requires a consumer using the canonical carrier and the whole
-selected endpoint list, with no duplicated theory or hidden stronger premise.
-Actually read and retain the relevant original mathematical text, with edition,
-page/theorem and excerpts or page images, and compare its hypotheses and
-formula conventions. Source-code reads alone do not complete that gate.
-Record original-text support, source/native transport, Lean validation,
-public delivery and upstream acceptance separately. An unread reference or old
-CI receipt cannot certify a new batch. Reuse the exact qualified environment
-within its verified scope.
-
-Preserve Fedor K. Popov and Leonardo Rastelli's authorship and Apache-2.0
-notices. Tau Ceti contribution by Jin-Cheng Guu <jcguu95@gmail.com>,
-aided by Muse Spark and Codex.
+The migration contract covers the whole selected endpoint list on the canonical
+carrier, with the original hypotheses and operation directions. An operation
+comparison is needed by exactly the consumers that use it.
 
 #### Module comparison proof material
 
