@@ -695,6 +695,7 @@ Simple tensors over ℚ with |·|₃; labels, wires and the cut pseudometric; th
 ### Dependencies
 
 9.1 uses 8.3. 9.2 uses 8.1, 8.2, 8.4, 9.1 and SpectralPointsOfPlacedTensors 1.2 and 1.4(b). 9.3 uses 9.1, 9.2, SpectralPointsOfPlacedTensors 4.1, 4.2, 5.1, 8.1 and 9.2, and AsymptoticSpectra 3.1.
+9.4 uses 8.1–8.4, 9.3 and SpectralPointsOfPlacedTensors §§1.3, 1.4, 4.1, 4.2 and 5.1.
 
 ## Layer 10: Elementary divisors and forced values
 

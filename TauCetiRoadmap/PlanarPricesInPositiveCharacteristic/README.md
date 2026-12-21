@@ -135,7 +135,7 @@ API, proved here:
 
 - *The reading at 2 is not the dyadic reading.* A host whose pin counts at an input are 0 at the pin 0 and 1 at the pin 1 has value 2^(−1)·1 = 1/2 in the reading of ArithmeticTensorPricesPartII §8.1 and value 0 in the residue reading at 2.
 - *Nearness on integers.* 7 and 1 are 0-near modulo 3, as 7 − 1 − 3·2 = 0; 7 and 2 are not 1/4-near modulo 3, since 5 − 3z is never in [−1/4, 1/4].
-- *Negative ε.* For ε < 0 no two reals are ε-near modulo m, so nearness is congruence only for 0 ≤ ε < 1/2.
+- *Negative ε and ε = 1.* For ε < 0 no two reals are ε-near modulo m, so the API needs 0 ≤ ε. On integers, ε-nearness modulo m is congruence for every 0 ≤ ε < 1, since u − u′ − m·z is an integer and so is 0 when its absolute value is at most ε; it is not at ε = 1: 7 and 2 are 1-near modulo 3, as abs(5 − 3·2) = 1, although 3 does not divide 5.
 
 ### 2.2 Local certificates on port maps
 
@@ -601,7 +601,7 @@ The unit square under the five forms; two points; three non-collinear points; �
 
 ## Downstream consumers
 
-- 6.3 provides, for every prime p, the planar input (P′)_p of DivisorClassesOnSurfacesOverFiniteFields. The route of 6.2(c) is that roadmap's own passage from a geometric price over 𝔽̄_p to (P′)_p, with a = V₁(S).
+- 6.3 provides, for every prime p, the planar input (P′)_p of DivisorClassesOnSurfacesOverFiniteFields. With 6.1, 6.2(c) at K = 𝔽̄_p gives that roadmap the passage from a geometric price over 𝔽̄_p to (P′)_p, with a = V₁(S).
 - GaussianModelsFromPlanarPrices reads its tensor valuations as ln 2 times price systems; 5.1 and 5.2 give them their joint convexity and their shared bit V₁ on convex sets.
 - *Roadmaps that could cite this one.* 4.3 and 6.2 complete in positive characteristic the characteristic-0 statements ArithmeticTensorPricesPartII §§8.4(d) and 9.3(b)–(c). 6.4 decides over every field the criterion of SpectralPointsOfPlacedTensors §9.2. 6.4(b) satisfies over every field the hypothesis of ArithmeticTensorPrices §9.3(d). 6.4(c) gives, over every field, a price system on ℝ² over that field with Euclidean wires, the planar hypothesis that RankTestsAndBlockApproximation, a roadmap on rank tests over function fields, keeps; 1.2 passes from a dual-test price to such a price system.
 
