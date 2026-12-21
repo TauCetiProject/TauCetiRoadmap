@@ -440,9 +440,10 @@ general; quasiconformal maps are those of TeichmullerGeometry §7.4. Prove:
 
 These statements belong in GeometricallyFiniteKleinianGroups Layers 9 and 10. Prove:
 
-- *holomorphic families* (Bers–Royden; Mañé–Sad–Sullivan, the λ-lemma, §I.2, p. 193, proved in
-  §II; Slodkowski): let `Γ` be a non-elementary Kleinian group and `t ↦ ρ_t`, `t ∈ 𝔻`, a family
-  of faithful homomorphisms `Γ → PSL(2, ℂ)` with discrete images, holomorphic in `t`, with `ρ_0`
+- *holomorphic families* (Bers–Royden, Theorem 1; Mañé–Sad–Sullivan, the λ-lemma, §I.2, p. 193,
+  proved in §II; Slodkowski, stated and proved in Douady's Bourbaki exposé, Théorème 2): let `Γ`
+  be a non-elementary Kleinian group and `t ↦ ρ_t`, `t ∈ 𝔻`, a family of faithful homomorphisms
+  `Γ → PSL(2, ℂ)` with discrete images, holomorphic in `t`, with `ρ_0`
   the inclusion. Then `ρ_t(γ) = f_t ∘ γ ∘ f_t⁻¹` for a `K`-quasiconformal homeomorphism `f_t` of
   `Ĉ` with `K ≤ (1 + |t|)/(1 − |t|)`. Route: `ρ_t` preserves the type of every element, the fixed
   points of the parabolic and loxodromic elements move holomorphically and injectively, giving an
@@ -607,8 +608,8 @@ These statements belong in ResidualFinitenessAndSubgroupSeparability Layers 7 an
 of a group `G` is *separable* if it is an intersection of subgroups of finite index, and `G` is
 *LERF* if its finitely generated subgroups are separable. Prove:
 
-- free groups are LERF (M. Hall), hence so are the fundamental groups of compact surfaces with
-  nonempty boundary;
+- free groups are LERF (M. Hall, Theorem 5.1), hence so are the fundamental groups of compact
+  surfaces with nonempty boundary;
 - *Scott's criterion* (Scott, *Subgroups of surface groups are almost geometric*, Lemma 1.4): let
   `X` be a connected Hausdorff space with a universal cover, `H ≤ π₁X` separable and `X_H` the cover
   for `H`. For every compact `C ⊆ X_H` there is a subgroup `K ⊇ H` of finite index such that
@@ -645,8 +646,10 @@ boundaries*, Chapter I). Prove:
   points whose curves are essential in `∂M` is useful: for a disc `D` as above, `∂D` bounds a disc
   of `∂M`, which contains no whole pattern curve and so meets the curves in arcs joining the at most
   three crossing points, that is in at most one arc;
-- *the enclosing theorem* (Johannson, *Homotopy equivalences of 3-manifolds with boundaries*; Jaco–
-  Shalen, *Seifert fibered spaces in 3-manifolds*): for a useful boundary pattern, every essential
+- *the enclosing theorem* (Johannson, *Homotopy equivalences of 3-manifolds with boundaries*,
+  Corollaries 10.9 and 10.10 and Theorem 12.5, which Canary–McCullough combine in §2.9 as Theorem
+  2.9.1 with the enclosing property (3); Jaco–Shalen, *Seifert fibered spaces in 3-manifolds*, the
+  Characteristic Pair Theorem, p. 138): for a useful boundary pattern, every essential
   admissible singular annulus or torus in `M` is homotopic, through admissible maps, into the
   characteristic submanifold of `M`, a union of Seifert fibred and `I`-bundle pieces meeting `∂M` in
   faces of the pattern; inside a piece it is homotopic to a vertical annulus or torus.
@@ -2603,9 +2606,10 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
    of Theorem 7.3, where Jaco's annulus theorem is cited).
 9. *Quasi-Fuchsian.* `Z′` is convex of finite volume with `∂Z′ ≠ ∅`, and `Th₁(Z′)` has finite
    volume: outside a compact set `∂Z′` lies in the two special cusps (the rank-two cusps lie in its
-   interior), and a special cusp is an excellent rank-one cusp (BC §3), after conjugation the slab
-   `{|Im z| ≤ c, t ≥ h}` modulo `z ↦ z + a`, whose `1`-neighbourhood lies in
-   `{|Im z| ≤ c + t sinh 1, t ≥ h/e}`, of volume `a(e²c/h² + 2e sinh 1/h)` modulo `z ↦ z + a`. And
+   interior), and the end of `Z′` in a special cusp lies in an excellent rank-one cusp of the
+   thickening of `Q̂` (BC §3), after conjugation in the slab `{|Im z| ≤ c, t ≥ h}` modulo
+   `z ↦ z + a`, whose `1`-neighbourhood lies in `{|Im z| ≤ c + t sinh 1, t ≥ h/e}`, of volume
+   `a(e²c/h² + 2e sinh 1/h)` modulo `z ↦ z + a`. And
    `π₁E → π₁Z′ ≤ Γ` is injective (seventh step) and type-preserving (eighth step), so `H = π₁E` is
    quasi-Fuchsian by §11.4, second item. Its parabolic elements are peripheral in `E`, so conjugate
    into the holonomy of a special cusp, a subgroup of a conjugate of `P_α`, which gives (a) after
@@ -2878,6 +2882,8 @@ cusp horodiscs), for §0.4.
 - R. Mañé, P. Sad, D. Sullivan, *On the dynamics of rational maps*, Ann. Sci. École Norm. Sup. 16
   (1983).
 - Z. Slodkowski, *Holomorphic motions and polynomial hulls*, Proc. Amer. Math. Soc. 111 (1991).
+- A. Douady, *Prolongement de mouvements holomorphes [d'après Slodkowski et autres]*, Séminaire
+  Bourbaki exp. 775, Astérisque 227 (1995). Cited as Douady's Bourbaki exposé.
 - L. Bers, H. L. Royden, *Holomorphic families of injections*, Acta Math. 157 (1986).
 - C. Earle, I. Kra, S. Krushkal, *Holomorphic motions and Teichmüller spaces*, Trans. Amer. Math.
   Soc. 343 (1994).
@@ -2898,3 +2904,6 @@ cusp horodiscs), for §0.4.
 - K. Johannson, *Homotopy equivalences of 3-manifolds with boundaries*, Lecture Notes in Math. 761,
   Springer (1979).
 - W. Jaco, P. Shalen, *Seifert fibered spaces in 3-manifolds*, Mem. Amer. Math. Soc. 220 (1979).
+- R. Canary, D. McCullough, *Homotopy equivalences of 3-manifolds and deformation theory of
+  Kleinian groups*, Mem. Amer. Math. Soc. 812 (2004), in the authors' version. Cited as
+  Canary–McCullough.
