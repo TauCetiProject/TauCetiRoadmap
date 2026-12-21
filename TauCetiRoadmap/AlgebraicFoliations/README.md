@@ -1631,7 +1631,7 @@ rational top form, and discrepancies `a(E; X, Δ)` depending only on the valuati
 - [cascSpicer2021] P. Cascini, C. Spicer, MMP for co-rank one foliations on threefolds, Invent. Math. 225
   (2021), 603–690; arXiv:1808.02711 (numbering of the arXiv version).
 - [cascSpicer2025] P. Cascini, C. Spicer, On the MMP for rank one foliations on threefolds, Forum Math. Pi 13
-  (2025), e20; arXiv:2012.11433.
+  (2025), e20; arXiv:2012.11433 (numbering of the arXiv version).
 - [bogomolovMcQuillan2016] F. Bogomolov, M. McQuillan, Rational curves on foliated varieties, Simons
   Symposia, Springer (2016), 21–51.
 - [saito1980] K. Saito, Theory of logarithmic differential forms and logarithmic vector fields, J. Fac. Sci.
@@ -1639,9 +1639,10 @@ rational top form, and discrepancies `a(E; X, Δ)` depending only on the valuati
 - [cano2004] F. Cano, Reduction of the singularities of codimension one singular foliations in dimension
   three, Ann. of Math. 160 (2004), 907–1011.
 - [canoRocheSpivakovsky2014] F. Cano, C. Roche, M. Spivakovsky, Reduction of singularities of
-  three-dimensional line foliations, RACSAM 108 (2014), 221–258; arXiv:1009.1348.
+  three-dimensional line foliations, RACSAM 108 (2014), 221–258; arXiv:1009.1348 (numbering of the
+  arXiv version).
 - [rebeloReis] J. C. Rebelo, H. Reis, On resolution of 1-dimensional foliations on 3-manifolds,
-  arXiv:1712.10286.
+  arXiv:1712.10286v3 (2020).
 - [matteiMoussu1980] J.-F. Mattei, R. Moussu, Holonomie et intégrales premières, Ann. Sci. ÉNS (4) 13
   (1980), 469–523.
 - [stacksDivisors] The Stacks Project, Chapter 31 (Divisors), Sections 31.11–31.12 and 31.33.
