@@ -334,16 +334,6 @@ theorem isCompact_setOf_displacement {ε : ℝ} (hε : 0 < ε) :
         ∀ γ ∈ Γ, IsOfFinOrder γ → γ = 1} := by
   sorry
 
-/-- 3.5: covolume is lower semicontinuous for geometric convergence to a discrete group. -/
-theorem covolume_le_liminf
-    {Γs : ℕ → ClosedSubgroup PSL(2, ℂ)}
-    (hΓs : ∀ n, DiscreteTopology (Γs n : Subgroup PSL(2, ℂ)))
-    {Γ : ClosedSubgroup PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ))
-    [DiscreteTopology (Γ : Subgroup PSL(2, ℂ))] :
-    covolume (Γ : Subgroup PSL(2, ℂ)) ℍ³ ≤
-      liminf (fun n => covolume (Γs n : Subgroup PSL(2, ℂ)) ℍ³) atTop := by
-  sorry
-
 end Quotients
 
 /-! ## Layer 5: the length spectrum -/
