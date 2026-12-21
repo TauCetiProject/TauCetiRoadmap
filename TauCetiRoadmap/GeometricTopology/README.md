@@ -879,10 +879,11 @@ classifications.
 ### 1.7.1a The surface disc test
 
 Prove that a finite simplicial complex whose realization is a connected compact PL `2`-manifold
-with nonempty connected boundary and Euler characteristic `1` is PL homeomorphic to the
-`2`-simplex: by the classification of compact surfaces of §1.7, through the smoothing and the
-Hauptvermutung of §11.2.1, the only connected compact surface with one boundary circle and Euler
-characteristic `1` is the disc. Contractibility of the realization is not used, and for
+with nonempty boundary and Euler characteristic `1` is PL homeomorphic to the `2`-simplex, so
+that its boundary is one circle: by the classification of compact surfaces of §1.7, through the
+smoothing and the Hauptvermutung of §11.2.1, the surface is presented with `p` handles, `q`
+crosscaps and `r ≥ 1` boundary circles, and `χ = 2 − 2p − q − r = 1` (§1.7.1, item 2) forces
+`p = q = 0` and `r = 1`: it is the disc. Contractibility of the realization is not used, and for
 triangulated `2`-complexes that are not manifolds it does not suffice (the dunce hat of §11.5).
 
 *Needs:* §§1.7, 1.7.1, 11.2.1, 11.3.
