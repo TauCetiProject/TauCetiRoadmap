@@ -257,7 +257,7 @@ Mathlib `isSplittingField_X_pow_sub_C_of_root_adjoin_eq_top`,
 
 ### 0.6 Field isomorphisms are determined by their action on primes
 
-[Saïdi–Tamagawa 2022, Lemma 1.8.] Let `E, F` be algebraic over `ℚ`. A field isomorphism
+[Saïdi–Tamagawa 2022, Lemma 1.8, p. 163.] Let `E, F` be algebraic over `ℚ`. A field isomorphism
 `τ : E ≃+* F` induces the bijection `Primes F ≃ Primes E`, `w ↦ w.comap τ` (Tau Ceti
 `AbsoluteValue.Place.comap`). Two isomorphisms `τ, τ'` that induce the same bijection are equal.
 Proof, as in the source: `ρ = τ'⁻¹ ∘ τ ∈ Aut(E)` fixes every prime of `E`. Let `E₀` be its fixed
@@ -606,10 +606,13 @@ cyclotomic characters for every prime `ℓ`, and the set of Frobenius lifts.
 - `κ = ℚ_p`: the Frobenius lifts are the elements with `χ_ℓ = p` for every `ℓ ≠ p`; complex
   conjugation's local analogue does not occur, as `G_κ` has no element of order `2` (`cd_2 = 2`).
 - An inner automorphism of `G_κ` preserves Frobenius lifts trivially; the content is for outer
-  automorphisms, which exist for `p` odd and `κ/ℚ_p` quadratic [Hoshi–Nishio 2022, Lemma 2.4]. For
-  `κ = ℚ_p` this Check makes no claim: [Ishii 2026] points out that the construction of an outer
-  automorphism of `G_{ℚ_p}` in NSW VII §5, pp. 422–423, does not work, since its automorphism `ψ`
-  does not preserve the kernel of `W/W³ → V/V³`; the official errata record this [NSW errata].
+  automorphisms, which exist for `p` odd and every quadratic `κ/ℚ_p` [Hoshi–Nishio 2022, Lemma 2.4,
+  p. 8]. For `κ = ℚ_p` this Check makes no claim: [Ishii 2026] points out that the construction of
+  an outer automorphism of `G_{ℚ_p}` in NSW VII §5, pp. 422–423, does not work. That construction
+  starts from an automorphism of the free pro-`p` operator group `W` of NSW (7.5.14), which maps
+  onto the wild inertia subgroup `V` of `G_{ℚ_p}`, and this automorphism does not preserve the
+  kernel of `W/W³ → V/V³`, where `W^i` and `V^i` are the lower `p`-central series [Ishii 2026,
+  Thm. 1.3]; the official errata record this [NSW errata].
 
 *Needs:* §§0.5, 4.1; LocalAnabelianGeometry §§2.1–2.3; ArithmeticGaloisRepresentations §2.1 (*The
 local embedding*); Completed/LocalGaloisGroups Layer 0 (`TauCeti.localCyclotomicCharacter`);
