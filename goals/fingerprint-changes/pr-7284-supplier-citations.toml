@@ -172,7 +172,7 @@ roadmap = "ModularityAndLanglandsExtensions"
 kind = "editorial"
 fp_rule = 1
 sections = 20
-digest = "a6ee9a3be26888a1b450f1f40691803ef3de101bdf575f67762d26483546c0e5"
+digest = "6b5e907e0527579d894d9e110d5f68b4bc2274116063585fca4c6a8f6894818f"
 
 [[roadmap]]
 roadmap = "NonordinaryCMSpecialValues"

@@ -59,7 +59,7 @@ Every assertion below is of one of three kinds. A known result is a theorem. A c
 
 For RAC `π` of rank n with system `R_π`, unramified LGC gives `L^S(R_π,s)=L^S(π,s+(1−n)/2)`, initially on a right half-plane and then on common meromorphic continuations. At infinity ACC+ 7.1.1 additionally needs purity, density-one generic irreducibility and its field setting; Hodge lists alone do not fix real signs. Full `Λ`-comparison also needs all ramified factors/coherent `ε`. Under these hypotheses transfer the shifted automorphic continuation/functional equation.
 
-Proof route: match reciprocal local polynomials with shift `(1−n)/2`; apply ACC+ 7.1.1 with its stated archimedean hypotheses, the ramified/epsilon comparisons and AL.2.
+Proof route: match reciprocal local polynomials with shift `(1−n)/2`; apply ACC+ 7.1.1 with its stated archimedean hypotheses, the ramified/epsilon comparisons and AutomorphicLFunctionsAndLocalFactors §AL.2.4.1.
 
 For `n = 2` and `π` attached to an elliptic curve `E/ℚ`: `L(R_π, s) = L(E, s)` and `Λ(E, s) = N^{s/2}Γ_ℂ(s)L(E, s)` satisfies `Λ(E, s) = ±Λ(E, 2 − s)`.
 
@@ -250,7 +250,7 @@ For cuspidal `π` on `GL_n(𝔸_F)`, F a number field, and algebraic `R:GL_n→G
 - The identity representation of the L-group has the original automorphic representation as its lift.
 - `L(s,R(π))=L(s,π,R)`.
 
-Construction: finite and archimedean LLC; uniqueness by isobaric strong multiplicity one (§AL.3.7.1).
+Construction: finite and archimedean LLC; uniqueness by isobaric strong multiplicity one (AutomorphicLFunctionsAndLocalFactors §AL.3.7.2).
 
 **Checks.**
 
@@ -263,7 +263,7 @@ Construction: finite and archimedean LLC; uniqueness by isobaric strong multipli
 
 ([NT I], Introduction, 'Context', p. 1.)
 
-*Needs:* SR §SR.5.2; [AutomorphicLFunctionsAndLocalFactors, Representation prerequisites: archimedean GL_n parameters](../AutomorphicLFunctionsAndLocalFactors/README.md); AutomorphicLFunctionsAndLocalFactors §AL.3.7.1 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing).
+*Needs:* SR §SR.5.2; [AutomorphicLFunctionsAndLocalFactors, Representation prerequisites: archimedean GL_n parameters](../AutomorphicLFunctionsAndLocalFactors/README.md); AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing).
 
 ### 1.7 The finite-field projective image condition
 
@@ -364,7 +364,7 @@ Used in Newton–Thorne II, Appendix A, for icosahedral weight-one forms.
 
 ([NT II], Appendix A, proof of Thm. A.1, p. 28; [Ramakrishnan](#reference-ramakrishnan-2000), §3, Thm. M, p. 54 (Ann. of Math. 152; arXiv:math/0007203v1).)
 
-*Needs:* [§1.6]; AutomorphicLFunctionsAndLocalFactors §AL.3.7.1 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing).
+*Needs:* [§1.6]; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing).
 
 ### 1.12 The statement `SP_n` (Newton–Thorne, Conjecture B)
 
@@ -1364,7 +1364,7 @@ LIR route: maximal parabolics,opposite signs,multiplicity-one non-tempered Jacqu
 
 Throughout §§3.3–3.4, 3.9 and 3.14, S is a finite set of places containing every archimedean place and every ramified place of all representations and characters involved. Every partial-factor API carries this finite admissible-set hypothesis; independence quantifies only over such sets.
 
-For number field F,`m≥1`,unitary cuspidal `GL_m` `π`,unitary Hecke `χ` and finite admissible S,continue `L^S(s,π,Sym²⊗χ)`,`L^S(s,π,∧²⊗χ)` meromorphically,matching AL§4’s unramified factors. Shahidi1.1 gives no zeros on `Re s=1`,allowing poles (order`≤0`),for arbitrary m,`χ`,even quadratic `χ` without a Hecke square root.
+For number field F,`m≥1`,unitary cuspidal `GL_m` `π`,unitary Hecke `χ` and finite admissible S,continue `L^S(s,π,Sym²⊗χ)`,`L^S(s,π,∧²⊗χ)` meromorphically,matching the unramified factors of AutomorphicLFunctionsAndLocalFactors §AL.4.1.1. Shahidi1.1 gives no zeros on `Re s=1`,allowing poles (order`≤0`),for arbitrary m,`χ`,even quadratic `χ` without a Hecke square root.
 
 For `m=2n` and `π≅π∨⊗χ⁻¹`, factor `L^S(s,π×π⊗χ)` into these two square factors. Their nonpositive orders sum to `−1`, hence exactly one has a simple pole at 1 and the other is holomorphic/nonzero there. For `m=4` this is the proof of BCGP Lemma 8.3.2, p.247.
 
@@ -1417,7 +1417,7 @@ Quadratic `GL₁` characters are orthogonal; trivial-central-character cuspidal 
 
 ([Arthur], §1.5, Thm. 1.5.3 and the paragraph before it, pp. 47–48 (2011 manuscript).)
 
-*Needs:* For the pole dichotomy, [§3.3] and §§AL.3.3.1 and AL.3.6.1, and §AL.4.2.3. For the equivalence with transfer, additionally ET §11.0h and [§3.17].
+*Needs:* For the pole dichotomy, §3.3 and AutomorphicLFunctionsAndLocalFactors §§AL.3.3.1, AL.3.6.1 and AL.4.1.1. For the equivalence with transfer, additionally EndoscopicTransferAndUnitaryTraceComparison §11.0h and §3.17.
 
 ### 3.5 The local Langlands correspondence for `GSp₄` (Gan–Takeda)
 
@@ -1507,7 +1507,7 @@ For `SO₃≅PGL₂`, `1⊠ν₂` is discrete with trivial-representation packet
 
 ([Arthur], §1.4, (1.4.3)–(1.4.9), pp. 30–35; §1.5, (1.5.6)–(1.5.7), pp. 46–47 (2011 manuscript); [Mok15], §2.3, p. 15.)
 
-*Needs:* [§3.4]; AutomorphicLFunctionsAndLocalFactors §AL.3.7.1 (strong multiplicity one); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
+*Needs:* [§3.4]; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
 
 ### 3.9 Discrete automorphic representations of `GSp₄`: symplectic type, general type and transfer
 
@@ -2245,7 +2245,7 @@ Proof route: Jacquet–Shalika on the unitary cuspidal constituents gives `|α|^
 
 ([BCGNT], Lemma 6.1.3 and proof (Jacquet–Shalika bound [JS81, Cor. 2.5]), §6.1, p. 58 (published p. 52).)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.3.8, Whittaker realizations and parameter estimates; PMCS §§1.7–1.8 (operations on systems).
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); PMCS §§1.7–1.8 (operations on systems).
 
 ### 4.21 Purity and potential automorphy of symmetric powers when `det r_λ = ε^{−m}` (BCGNT Theorem 6.2.1)
 
@@ -2405,7 +2405,7 @@ Define `SymmetricPower.frobeniusAngle E p` by the real arccosine of `(p+1−#E_p
 - The chosen roots are `−1+2i` at 5 and `−2+i√3` at 7, with squared moduli 5 and 7. Their real parts divided by √p give exactly the two cosines above; conjugating the roots reverses the imaginary sign.
 - E′ above has the same angle at 5 as E after minimization; counting the singular displayed reduction would not give the elliptic Frobenius angle. No Frobenius interpretation is asserted at the bad prime 23.
 
-Proof route: `SU₂` irreducibles are `Sym^m`, `m≥0`, and the Weyl measure is `(2/π)sin²θ` `dθ` (Kedlaya §24.5), so by [§4.14] it suffices that for every `m≥1` the good-prime Euler product `L^S(Sym^mE,s+m/2)` is holomorphic and nonzero on `Re s≥1`. Take `𝓜={m}` and `F′=F^suffices` in [§2.39]: `F′` is totally real and Galois over `ℚ`, and `Sym^mH_{E,ℓ}|G_{F′}` is `r_{l,ι}(π)` for a cuspidal `π` on `GL_{m+1}(𝔸_{F′})`. Brauer's theorem writes the trivial character of `Gal(F′/ℚ)` as `Σ_j n_j Ind ψ_j` with integers `n_j`, characters `ψ_j` of `G_{F_j}` and each `Gal(F′/F_j)` soluble. For a prime `ℓ>m` with `r̄_{E,ℓ}(G_{F′})=GL₂(𝔽_ℓ)` ([§2.18]), `Sym^mH_{E,ℓ}` is irreducible on `G_{F′}`, so soluble descent makes its restriction to `G_{F_j}` equal to `r_{l,ι}(π_j)` for a cuspidal `π_j` on `GL_{m+1}(𝔸_{F_j})`. Hence `L^S(Sym^mE,s)=∏_j L^{S_j}(π_j⊗ψ_j,s)^{n_j}`; in unitary normalization each factor is entire (AL.2) and nonzero on `Re s≥1` (§§AL.3.6.1 and AL.3.6.3), so the product is holomorphic and nonzero there.
+Proof route: `SU₂` irreducibles are `Sym^m`, `m≥0`, and the Weyl measure is `(2/π)sin²θ` `dθ` (Kedlaya §24.5), so by [§4.14] it suffices that for every `m≥1` the good-prime Euler product `L^S(Sym^mE,s+m/2)` is holomorphic and nonzero on `Re s≥1`. Take `𝓜={m}` and `F′=F^suffices` in [§2.39]: `F′` is totally real and Galois over `ℚ`, and `Sym^mH_{E,ℓ}|G_{F′}` is `r_{l,ι}(π)` for a cuspidal `π` on `GL_{m+1}(𝔸_{F′})`. Brauer's theorem writes the trivial character of `Gal(F′/ℚ)` as `Σ_j n_j Ind ψ_j` with integers `n_j`, characters `ψ_j` of `G_{F_j}` and each `Gal(F′/F_j)` soluble. For a prime `ℓ>m` with `r̄_{E,ℓ}(G_{F′})=GL₂(𝔽_ℓ)` ([§2.18]), `Sym^mH_{E,ℓ}` is irreducible on `G_{F′}`, so soluble descent makes its restriction to `G_{F_j}` equal to `r_{l,ι}(π_j)` for a cuspidal `π_j` on `GL_{m+1}(𝔸_{F_j})`. Hence `L^S(Sym^mE,s)=∏_j L^{S_j}(π_j⊗ψ_j,s)^{n_j}`; in unitary normalization each factor is entire (AutomorphicLFunctionsAndLocalFactors §AL.2.4.1) and nonzero on `Re s≥1` (§§AL.3.6.1 and AL.3.6.3), so the product is holomorphic and nonzero there.
 
 ∫`₀^πsin²θ` `dθ=π/2`.
 
@@ -2826,7 +2826,7 @@ Proof route: Jacquet–Shalika on unitary constituents and local symmetric-power
 
 ([ACC+], §1, paragraph after Thm. 1.0.2, p. 3.)
 
-*Needs:* [§5.2]; [§1.10]; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8, Whittaker realizations and parameter estimates; AutomorphicSpectralTheory §7.1, cyclic base change; [EndoscopicTransferAndUnitaryTraceComparison §6.24, its all-place compatibility](../EndoscopicTransferAndUnitaryTraceComparison/README.md).
+*Needs:* [§5.2]; [§1.10]; AutomorphicLFunctionsAndLocalFactors §AL.3.3.8 (the Jacquet–Shalika Satake bound); AutomorphicSpectralTheory §7.1, cyclic base change; [EndoscopicTransferAndUnitaryTraceComparison §6.24, its all-place compatibility](../EndoscopicTransferAndUnitaryTraceComparison/README.md).
 
 ### Examples
 
@@ -2970,17 +2970,21 @@ Import the Chenevier–Harris definite-unitary eigenvariety at AG2.3's stated sc
 
 Varma's LGC (semisimplified, with the monodromy bound) for RAC `π` over CM fields, used for temperedness at ramified places in BCGNT Thm. 7.1.1. In Qian’s Steinberg argument compare at the auxiliary prime `λ′≠l` where the fibre is semisimple; preserve the maximal Jordan-block conclusion. Transport at `λ` alone identifies its global semisimplification.
 
-#### From AutomorphicLFunctionsAndLocalFactors, Layer AL.2
+#### From AutomorphicLFunctionsAndLocalFactors §§AL.2.1.4 and AL.2.4.1
 
-Godement–Jacquet: cuspidal `GL_n`, `n≥2`, has entire `L^S`, standard functional equation and finite-order twists (Brauer induction in BLGGT 5.4.3). §AL.3.3.8, Whittaker realizations and parameter estimates, supplies Jacquet–Shalika’s unitary cuspidal Satake bound for BCGNT 6.1.`3/ACC+` 7.1.13 purity.
+Use the standard local factor and Godement–Jacquet's global standard `L`-function, including entireness for cuspidal `GL_n` with `n≥2` and the standard functional equation. Apply these also to finite-order twists in the Brauer induction argument in BLGGT 5.4.3.
 
-#### From AutomorphicLFunctionsAndLocalFactors §AL.3.3.8
+#### From AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.1, AL.3.3.8 and AL.3.5.3
 
-For unitary cuspidal `π` on `GL_n` and `π′` on `GL_{n′}`, `L^S(π×π′∨,s)` is meromorphic, holomorphic/nonzero at 1 except for a simple pole when `n=n′`,`π≅π′`. Norm twists shift that pole (Jacquet–Shalika/Shahidi 1981). Also import cuspidal/isobaric strong multiplicity one and cuspidal `GL_n` boundary nonvanishing on `Re s=1`. These supply irreducibility, type, lift uniqueness and Sato–Tate.
+These supply the local Rankin–Selberg factor, its behavior under normalized induction, the Jacquet–Shalika Satake bound used for BCGNT §6.1 and ACC+ §7.1.13, and the global Rankin–Selberg unfolding.
 
-#### From AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.1.2
+#### From AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1–AL.3.6.3 and AL.3.7.1–AL.3.7.2
 
-Use its unramified L-group factors and convergence domain. Analytic continuation, functional equations, poles and boundary nonvanishing require the separate [§3.3] below. They are not consequences of the factor definition.
+Use meromorphic continuation and the Rankin–Selberg pole criterion of §AL.3.6.1, the global functional equation of §AL.3.6.2, and boundary nonvanishing on `Re s=1` from §AL.3.6.3. For unitary cuspidal `π` and `π′`, the pole of `L^S(π×π′∨,s)` at 1 is simple and occurs when `π≅π′`; norm twists shift the pole. Sections AL.3.7.1 and AL.3.7.2 supply strong multiplicity one for cuspidal representations and isobaric sums, respectively.
+
+#### From AutomorphicLFunctionsAndLocalFactors §§AL.4.1.1 and AL.4.2.2
+
+Use the unramified L-group Euler factors and their functorial operations. The analytic properties of the partial symmetric- and exterior-square L-functions are supplied by [§3.3].
 
 #### From EndoscopicTransferAndUnitaryTraceComparison, Layer 4
 
