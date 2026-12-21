@@ -46,7 +46,7 @@ weakly group-theoretical cores, or braid-image property F.
   de-equivariantization functor must use that normality carrier.  No second normality predicate is introduced here.
 - The contracts consumed from `FusionArithmeticAndLifting` and
   `ExactSequencesOfTensorCategories` are identified by roadmap name and
-  numbered section in the consuming prose and "Exact supplier contracts".
+  numbered section on the consuming `*Needs:*` lines and in "Exact supplier contracts".
 - Tau Ceti already provides `TauCeti.GroupCompositionSeries`, its factor
   multiset `Multiset TauCeti.IsoClass`, `TauCeti.GroupCompositionSeries.factors_eq`,
   `TauCeti.compositionFactors` and `TauCeti.compositionLength`.  `Suggested.lean` packages exactly this output shape
@@ -81,9 +81,6 @@ and require each new degree to be `q` of the original degree. Its neutral
 subcategory is exactly `C_ker(q)`. A proper inserted step has
 `1⊊ker(q)⊊G`; either endpoint would introduce a forbidden trivial step.
 
-Source: [Natale] Proposition 2.1 and its following remark; this is not
-assumed from a supplier that only defines grading components.
-
 Prove that the series is a composition series exactly when every `Gᵢ` is a
 simple group.  Refine each finite factor group by its native group composition
 series and prove existence of a categorical composition series.  The proof
@@ -96,15 +93,13 @@ intermediate categories.
 is a composition series of length zero and has no nontrivial refinement.
 This convention excludes trivial extension steps in [Natale] Definition 3.1.
 
-The extension towers this section refines come from `FusionArithmeticAndLifting`
-§0.1; see "Exact supplier contracts".
-
-*Needs:* FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories
-§§0.1, 4.1; Tau Ceti `TauCeti.GroupCompositionSeries` and
+*Needs:* FusionArithmeticAndLifting §0.1; FusionExtensionsAndBrauerPicard §2.1;
+ConcreteFusionCategories §§0.1, 4.1; Tau Ceti `TauCeti.GroupCompositionSeries` and
 `TauCeti.GroupCompositionSeries.extension`.
 
-Source: [Natale] Definition 3.1,
-Lemma 3.2, Remark 3.3 and Example 3.4.
+Source: [Natale] Proposition 2.1 and its following remark, Definition 3.1,
+Lemma 3.2, Remark 3.3 and Example 3.4. The normal-subgroup refinement
+correspondence is a local proof target, not supplied merely by grading components.
 
 ### 0.2 Central series in Drinfeld centres
 
@@ -130,12 +125,9 @@ and faithful-extension dimension multiplication to derive
 dimension, so a `Vect` endpoint has no positive-length composition series.
 Central terms are not asserted to form a chain of fusion subcategories.
 
-The extension towers and the weakly-group-theoretical and nilpotent predicates
-used here come from `FusionArithmeticAndLifting` §§0.1–0.2; see "Exact supplier contracts".
-
-*Needs:* §0.4; TensorMoritaAndCentres §§3.1–3.3;
-TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.1–3.2;
-BraidedFusionAndModularData §0.1.
+*Needs:* FusionArithmeticAndLifting §§0.1–0.2; §0.4; TensorMoritaAndCentres §§3.1–3.3;
+TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.1–3.2; BraidedFusionAndModularData
+§0.1.
 
 Source: [Natale] Definition 3.5.
 
@@ -150,11 +142,8 @@ identifies the new definition with §0.1 on its overlap and proves existence
 for every weakly group-theoretical category after transport along a Morita
 witness.
 
-The nilpotent predicate compared here comes from `FusionArithmeticAndLifting`
-§0.2; see "Exact supplier contracts".
-
-*Needs:* §§0.1–0.2, 0.4;
-TensorMoritaAndCentres §§2.2, 3.2–3.3.
+*Needs:* FusionArithmeticAndLifting §0.2; §§0.1–0.2, 0.4; TensorMoritaAndCentres §§2.2,
+3.2–3.3.
 
 Source: [Natale] Remark 3.6 and the
 characterization recalled immediately before Definition 3.5.
@@ -210,7 +199,7 @@ construction, a neutral category first known to be Morita equivalent to
 of the graded Morita-transport lemma in [ENO] §3; preserve the faithful
 grading and the resulting Morita witness. These constructions remain targets.
 
-*Needs:* TensorMoritaAndCentres §§2.2, 3.1–3.3;
+*Needs:* FusionArithmeticAndLifting §0.2; TensorMoritaAndCentres §§2.2, 3.1–3.3;
 TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.1–3.2;
 FusionExtensionsAndBrauerPicard §2.1; BraidedFusionAndModularData §0.1.
 
@@ -238,29 +227,33 @@ with the categorical empty tower, rather than silently assigning it length one.
 Source: [HopfJH] Definition 1.1 and Theorem 1.2; the reduced unit convention
 is our explicit normalization of the recursive definition.
 
-Construct here the fusion-category structure on the actual category
-`Rep_k(H)` of finite-dimensional left modules for a finite-dimensional
-semisimple Hopf algebra `H` over the global algebraically closed
-characteristic-zero field. Morphisms are `H`-linear maps. Use the tensor
-product over `k` with action induced by `Δ` and the counit representation
-as tensor unit; prove the associativity and unit coherence and bilinearity.
-The unit is one-dimensional and simple, with endomorphism algebra `k`.
-Finite-dimensional module theory makes this a finite `k`-linear abelian
-category, and semisimplicity of `H` makes every object semisimple; algebraic
-closedness gives the split simple-object endomorphism algebras.
-Use the usual vector-space dual with antipode-induced left action and
-inverse-antipode-induced right action, including the evaluation and
-coevaluation maps and triangle identities, to construct rigidity.
-For the convention allowing a possibly nonbijective antipode, first use
-finite dimensionality to obtain its bijectivity. These data prove the fusion
-axioms, rather than assuming that a pointed-category or grading supplier
-already constructs `Rep_k(H)`. This local carrier supplies §§0.6 and 3.2;
-semisimplicity alone does not assert weak group-theoreticity or nilpotence.
+Use the native category `TauCeti.FiniteHopfModuleCat k H` of
+finite-dimensional left `H`-modules, with its monoidal and `MonoidalLinear`
+structures from `TauCeti.FiniteHopfModuleCat.instMonoidalCategory` and the
+instances in `FiniteHopfModuleCat/Monoidal.lean`. QuantumGroups §8.5 owns
+this native tensor/dual interface. Its right dual through `S` is
+`TauCeti.FiniteHopfModuleCat.instRightRigidCategory`; its left dual through
+`S⁻¹` is part of `TauCeti.FiniteHopfModuleCat.rigidCategory hS`, installed
+locally. Both dual objects are left `H`-modules. These are the library's
+left/right names; [EGNO] Corollary 5.3.7 uses the opposite dual naming.
+For finite-dimensional `H`, obtain `hS` from `TauCeti.antipode_bijective`
+in `Algebra/HopfAlgebra/Frobenius.lean`, also used by HopfologicalAlgebra
+§1.2. Consume these carriers, coherence, evaluation, coevaluation and
+triangle identities rather than constructing them again.
+
+For finite-dimensional semisimple `H` over the global algebraically closed
+characteristic-zero field, prove that this native category is finite,
+split semisimple and has simple split tensor unit, hence is fusion.
+Finite-dimensional module theory gives finiteness and `k`-linearity;
+semisimplicity of `H` gives semisimplicity; algebraic closedness splits the
+simple-object endomorphism algebras. The counit unit is one-dimensional
+with endomorphism algebra `k`. This fusion-property proof supplies §§0.6
+and 3.2; it does not assert weak group-theoreticity or nilpotence.
 
 Source: [EGNO] Definition 1.8.5 and the equivalent conditions in 1.8.6
 (pp. 9–10), Definition 4.1.1 (p. 65), the representation construction in
 §5.2 (pp. 92–93), Corollary 5.3.7 (p. 95) and Proposition 5.3.15
-(pp. 96–97). The fusion-structure assembly is a local target.
+(pp. 96–97). The finite split semisimple and simple-unit properties of the native category are local proof targets.
 
 For semisimple `H` over `k` in the global characteristic-zero scope, prove
 the correspondence between faithful gradings of `Rep(H)` and central exact
@@ -277,11 +270,9 @@ actual central injection `k^G→H`; `H_g=p_g H` encodes the grading and
 For `kG` and `k^G`, prove that the reduced Hopf factors are respectively
 the group algebras and dual group algebras of the native group factors.
 
-The Hopf exact sequences this section reads come from
-`ExactSequencesOfTensorCategories` §1.3; see "Exact supplier contracts".
-
-*Needs:* FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories §0.1;
-Tau Ceti `TauCeti.GroupCompositionSeries`.
+*Needs:* ExactSequencesOfTensorCategories §1.3; QuantumGroups §8.5; HopfologicalAlgebra
+§1.2; FusionExtensionsAndBrauerPicard §2.1; ConcreteFusionCategories §0.1; Tau Ceti
+`TauCeti.GroupCompositionSeries`.
 
 ### 0.6 Matched pairs and bicrossed-product Morita witnesses
 
@@ -322,7 +313,7 @@ and its tensor dual; group order alone is not a Morita witness.
 TensorMoritaAndCentres §§1.1–1.2, 2.2.
 
 Source: [HopfJH] §5 abelian-extension example for the basis formulas;
-[GT-Hopf] introduction's theorem on exact factorizations and §4 for the
+[GT-Hopf] Theorem 1.3 and §4 for the
 explicit monoidal equivalence; [Natale] §5.3 and Example 5.4.
 
 ## Layer 1: de-equivariantization exchange lemmas
@@ -340,10 +331,9 @@ dimension count or faithfulness alone does not establish fullness.  The
 normality and tensor-kernel carriers are consumed from
 `ExactSequencesOfTensorCategories` §§0.1–0.2, 1.1.
 
-See "Exact supplier contracts" for the normality and tensor-kernel inputs.
-
-*Needs:* TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2;
-BraidedFusionAndModularData §0.1.
+*Needs:* ExactSequencesOfTensorCategories §§0.1–0.2, 1.1;
+TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2; BraidedFusionAndModularData
+§0.1.
 
 Source: [Natale] Proposition 4.2 and
 Lemma 2.3.
@@ -421,12 +411,10 @@ over `D₀`; both inductions have strictly smaller actual series length. Allow t
 empty (`r=0`) and handle `Vect` endpoints before taking final factors;
 no positive-length common series is assumed.
 
-Source: the centralizing case in [Natale]
-Theorem 4.4; the product lemma is a local target, not an unnamed supplier.
-
 *Needs:* §§0.2–0.4, 1.1–1.4; BraidedFusionAndModularData §0.1.
 
-Source: the proof of [Natale] Theorem 4.4.
+Source: the proof of [Natale] Theorem 4.4, including its centralizing case.
+The product lemma is a local proof target.
 
 ### 2.2 Jordan–Hölder theorem
 
@@ -441,11 +429,8 @@ The conclusion is not an ordered list and not merely a multiset of group
 orders.  `Suggested.lean` checks the exact profile interface against Tau
 Ceti's native group Jordan–Hölder factors.
 
-The closure properties of the weakly-group-theoretical predicate used here come
-from `FusionArithmeticAndLifting` §0.2; see "Exact supplier contracts".
-
-*Needs:* §2.1; TensorMoritaAndCentres §§2.2, 3.2–3.3; Tau Ceti
-`TauCeti.GroupCompositionSeries.factors_eq`.
+*Needs:* FusionArithmeticAndLifting §0.2; §2.1; TensorMoritaAndCentres §§2.2, 3.2–3.3;
+Tau Ceti `TauCeti.GroupCompositionSeries.factors_eq`.
 
 Source: [Natale] Theorem 4.4
 and the opening of §5.
@@ -465,10 +450,8 @@ and §0.1 to refine the group factor before concatenating series.
 Prove that the opposite tensor category has the same factor profile using
 its Morita witness with `C`; do not confuse it with opposite arrows.
 
-The solvable predicate used here comes from `FusionArithmeticAndLifting` §0.2; see "Exact supplier contracts".
-
-*Needs:* §§0.1, 0.3–0.4, 2.2;
-TensorMoritaAndCentres §2.2.
+*Needs:* FusionArithmeticAndLifting §0.2; §§0.1, 0.3–0.4, 2.2; TensorMoritaAndCentres
+§2.2.
 
 Source: solvability in [Natale] opening of §5;
 the central-step length formula is derived from [Natale] subsection 5.1 using §0.4;
@@ -494,12 +477,9 @@ not a claim that Corollary 5.1 already has the wider signature.
 For equivariantization, construct the crossed-product category and its Morita
 witness; do not identify extension and equivariantization directly.
 
-The weakly-group-theoretical closure input is
-`FusionArithmeticAndLifting` §0.2; see "Exact supplier contracts".
-
-*Needs:* §§0.1, 0.4, 2.2–2.3;
-TensorGroupActionsAndEquivariantization §§1.1, 1.3;
-FusionExtensionsAndBrauerPicard §4.2; `TauCeti.GroupCompositionSeries.factors_add`.
+*Needs:* FusionArithmeticAndLifting §0.2; §§0.1, 0.4, 2.2–2.3;
+TensorGroupActionsAndEquivariantization §§1.1, 1.3; FusionExtensionsAndBrauerPicard
+§4.2; `TauCeti.GroupCompositionSeries.factors_add`.
 
 Source: [Natale] Corollary 5.1.
 
@@ -523,12 +503,10 @@ identification of the two theories. For the symmetric-group family
 `k^(A_(n−1))`; its reduced Hopf length is `2+Ω(n)` while the categorical
 length is 2. For `n=5`, the categorical factors are `A₅,ℤ/2`, but the Hopf
 factors are `k^(ℤ/2), k^(ℤ/2), k^(ℤ/3), k^(ℤ/2), k(ℤ/5)`, with length 5,
-because `A₄` is not simple. The `n=5` endpoint uses the group factors of `A₄`, which is not simple.
+because `A₄` is not simple.
 
-The Hopf exact sequences behind the reduced Hopf factors come from
-`ExactSequencesOfTensorCategories` §1.3; see "Exact supplier contracts".
-
-*Needs:* §§0.5–0.6, 2.2, 3.1; ConcreteFusionCategories §§0.1, 4.1.
+*Needs:* ExactSequencesOfTensorCategories §1.3; §§0.5–0.6, 2.2, 3.1;
+ConcreteFusionCategories §§0.1, 4.1.
 
 Source: [Natale] Corollaries
 5.2–5.3 and Example 5.4.
@@ -565,19 +543,18 @@ centre doubling and twisted-double implication in Corollaries 5.5–5.6.
 - The bicrossed-product example of §3.2 keeps Hopf and categorical factors
   distinct.
 
-## Completion and native-contract boundary
+## Mathematical scope and native contracts
 
-Full completion includes all original categorical Jordan–Hölder and Layer 3
-applications, together with the central-step, Hopf and bicrossed-product prerequisites
+The mathematical scope comprises categorical Jordan–Hölder, all Layer 3
+applications and the central-step, Hopf and bicrossed-product prerequisites
 in §§0.4–0.6.
 The wider extension theorem and central-step length formula are labelled
 derived statements. No implication from group-factor arithmetic alone to
 categorical Morita equivalence is used.
 
-`Suggested.lean` retains proved sanity checks of the output profile and
-its native group specialization. It does not prove categorical Jordan–Hölder.
-At the recorded pin the following headline contracts cannot yet be stated
-with actual categorical carriers: §2.2 needs fusion categories and central
+`Suggested.lean` proves the output-profile identities and native group
+specialization. Categorical Jordan–Hölder has the following contracts:
+§2.2 requires fusion categories and central
 composition series with Tannakian/de-equivariantization witnesses; §2.3
 needs that series carrier and the solvable-category predicate; §3.1 needs
 faithful extensions, coherent actions and Morita witnesses; §3.3 needs the
@@ -592,7 +569,8 @@ hypotheses remain in the numbered sections above.
   weakly group-theoretical fusion categories; the exchange lemmas needed for
   their refinements; categorical Jordan–Hölder uniqueness; the resulting
   factor profile, length and the applications in Layer 3; the central-step
-  bridge and neutral-category existence in §0.4, Hopf fusion-category carrier and composition-series
+  bridge and neutral-category existence in §0.4, the fusion-property proof for
+  the native finite Hopf-module category and Hopf composition-series
   prerequisites in §0.5 and matched-pair/Morita
   construction in §0.6 needed for those applications.
 - **Consumed.** Group composition series and group Jordan–Hölder from Tau
@@ -628,18 +606,25 @@ hypotheses remain in the numbered sections above.
   extension components, crossed extensions and crossed products.
 - `FusionArithmeticAndLifting` §§0.1–0.2 supplies
   extension towers and weakly-group-theoretical, nilpotent and solvable
-  predicates with closure. Consumed by §§0.1–0.3, 2.2–2.3 and 3.1.
+  predicates with closure. Consumed by §§0.1–0.4, 2.2–2.3 and 3.1.
 - `ExactSequencesOfTensorCategories` §§0.1–0.2, 1.1
   supplies normal tensor functors and tensor kernels; §1.3 supplies normal
   Hopf-subalgebra, normal Hopf-ideal, quotient/cokernel and exact-sequence
   contracts. Consumed by §§0.5, 1.1 and 3.2.
 - `QuasiHopfAlgebrasAndTwists` §4.2 supplies the actual braided equivalence
   `Rep(D^ω(G))≃Z(Vec_G^ω)`; the ordinary Hopf double is insufficient.
+- QuantumGroups §8.5 and the pinned Tau Ceti category
+  `TauCeti.FiniteHopfModuleCat k H` supply the native finite-dimensional
+  left-module carrier, `TauCeti.FiniteHopfModuleCat.instMonoidalCategory`,
+  its `MonoidalLinear` instance, `TauCeti.FiniteHopfModuleCat.instRightRigidCategory`
+  and `TauCeti.FiniteHopfModuleCat.rigidCategory` (installed locally with
+  bijective antipode). HopfologicalAlgebra §1.2 and
+  `TauCeti.antipode_bijective` in `Algebra/HopfAlgebra/Frobenius.lean`
+  supply antipode bijectivity for finite-dimensional `H`.
 - §§0.4–0.6 here supply the central-step bridge and neutral-category
-  existence, the semisimple Hopf
-  fusion-category carrier and the Hopf and
-  bicrossed-product prerequisite contracts. These are mathematical targets,
-  not already completed library providers.
+  existence, the finite split semisimple/simple-unit proof for that native
+  Hopf-module category, Hopf composition theory and bicrossed-product
+  Morita witnesses. These are mathematical proof targets.
 
 ## References
 
@@ -664,4 +649,4 @@ hypotheses remain in the numbered sections above.
   example in §4 and the basis formulas in §5 use arXiv v1 numbering.
 - [GT-Hopf] S. Natale, *On group theoretical Hopf algebras and exact
   factorizations of finite groups*, arXiv:math/0208054v1; Journal of Algebra
-  270 (2003), 199–211. Introduction's exact-factorization theorem and §4.
+  270 (2003), 199–211. Theorem 1.3 and §4.
