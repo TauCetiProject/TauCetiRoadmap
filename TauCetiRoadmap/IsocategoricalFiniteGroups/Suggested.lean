@@ -5,12 +5,17 @@ import Mathlib.GroupTheory.SpecificGroups.Dihedral
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Mathlib.GroupTheory.Subgroup.Simple
 import Mathlib.Basic.Complex.Basic
+import Mathlib.Algebra.Group.Equiv.TypeTags
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.Data.ZMod.Basic
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 
 /-!
 # Isocategorical finite groups: native acceptance carriers
 
+These are suggested forms, never an exhaustive checklist of the roadmap.
 The definitive specification is `README.md`. This file records the part of
-the headline interface that is already honest on pinned Mathlib: finite group
+the headline interface on pinned Mathlib and Tau Ceti: finite group
 representation categories and monoidal equivalences between them.
 
 The Etingof–Gelaki classification additionally needs normalized Drinfeld
@@ -21,7 +26,9 @@ file does not replace them by an arbitrary relation on groups.
 
 The consequence contracts below are statable without those assembled
 carriers. Their `sorry` bodies are explicit roadmap obligations.
-Elaboration of these statements does not establish the classification proofs.
+The natural symplectic matrix action and its finite semidirect-product carrier
+are constructed below. Elaboration of the admitted consequence contracts does
+not establish the classification or nonrigidity proofs.
 -/
 
 namespace TauCetiRoadmap.IsocategoricalFiniteGroups
@@ -98,8 +105,77 @@ theorem d8_q8 (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] :
     ¬ Isocategorical k (DihedralGroup 4) (QuaternionGroup 2) := by
   sorry
 
+
+
+open scoped Matrix
+
+/-- The additive symplectic space in standard matrix coordinates, with multiplicative notation
+for its translation group. -/
+abbrev SymplecticTranslations (n : ℕ) := Multiplicative (Fin (n + n) → ZMod 2)
+
+/-- The natural action of the symplectic matrix group on translations, using the given matrix
+rather than an arbitrary action on an abstract group. -/
+def symplecticTranslationAction (n : ℕ) :
+    TauCeti.GLSymplecticFin n (ZMod 2) →* MulAut (SymplecticTranslations n) where
+  toFun g :=
+    (Matrix.GeneralLinearGroup.toLin
+      (g : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2))).toLinearEquiv.toAddEquiv.toMultiplicative
+  map_one' := by
+    ext v : 1
+    change Multiplicative.ofAdd
+      ((Matrix.GeneralLinearGroup.toLin
+        (1 : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2))).toLinearEquiv
+        (Multiplicative.toAdd v)) = v
+    rw [map_one]
+    rfl
+  map_mul' g h := by
+    ext v : 1
+    change Multiplicative.ofAdd
+      ((Matrix.GeneralLinearGroup.toLin
+        ((g : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2)) *
+          (h : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2)))).toLinearEquiv
+        (Multiplicative.toAdd v)) =
+      Multiplicative.ofAdd
+        ((Matrix.GeneralLinearGroup.toLin
+          (g : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2))).toLinearEquiv
+          ((Matrix.GeneralLinearGroup.toLin
+            (h : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2))).toLinearEquiv
+            (Multiplicative.toAdd v)))
+    rw [map_mul]
+    rfl
+
+/-- The natural action is matrix multiplication on the underlying vector. -/
+@[simp]
+theorem symplecticTranslationAction_apply (n : ℕ)
+    (g : TauCeti.GLSymplecticFin n (ZMod 2)) (v : SymplecticTranslations n) :
+    Multiplicative.toAdd (symplecticTranslationAction n g v) =
+      (g : Matrix.GeneralLinearGroup (Fin (n + n)) (ZMod 2)) *ᵥ Multiplicative.toAdd v := by
+  exact Matrix.GeneralLinearGroup.toLin_apply _ _
+
+/-- The specific split affine symplectic group, with its natural translation action.
+The nonsplit affine pseudosymplectic modification is a separate roadmap target. -/
+abbrev AffineSymplectic (n : ℕ) :=
+  SemidirectProduct (SymplecticTranslations n)
+    (TauCeti.GLSymplecticFin n (ZMod 2)) (symplecticTranslationAction n)
+
+/-- Finiteness follows from the finite translation and matrix groups via the product bijection. -/
+noncomputable instance affineSymplecticFintype (n : ℕ) : Fintype (AffineSymplectic n) := by
+  letI : Fintype (TauCeti.GLSymplecticFin n (ZMod 2)) := Fintype.ofFinite _
+  exact Fintype.ofEquiv
+    (SymplecticTranslations n × TauCeti.GLSymplecticFin n (ZMod 2))
+    SemidirectProduct.equivProd.symm
+
+
+/-- Headline contract for the explicit family: the natural affine symplectic group is not
+categorically rigid over ℂ for n ≥ 3. Etingof–Gelaki, arXiv:math/0007196v1,
+Theorem 1.2; its affine pseudosymplectic modification remains a classification target. -/
+theorem affineSymplectic_nonrigid (n : ℕ) (hn : 3 ≤ n) :
+    ¬ CategoricallyRigid ℂ (AffineSymplectic n) := by
+  sorry
+
 /-- Headline existence contract: a finite nonrigid group exists over ℂ.
-Etingof–Gelaki, arXiv v1, Theorem 1.2; the explicit family remains in README §3. -/
+Etingof–Gelaki, arXiv v1, Theorem 1.2; the specific family is
+`affineSymplectic_nonrigid` and README §3. -/
 theorem exists_nonrigid : ∃ (G : Type) (_ : Group G) (_ : Fintype G),
     ¬ CategoricallyRigid ℂ G := by
   sorry

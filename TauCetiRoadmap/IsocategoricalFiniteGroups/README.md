@@ -12,15 +12,19 @@ criteria, the prime-to-characteristic comparison, the affine
 pseudosymplectic counterexamples, and the resulting criterion for ordinary
 Hopf-algebra isomorphisms between twists of finite group algebras.
 
-The general twist, gauge-equivalence and representation-category machinery is
-not rebuilt here. `QuasiHopfAlgebrasAndTwists` §2.2 owns ordinary Hopf twists
-and the induced monoidal equivalence. `NonsymmetricTannakaReconstruction`
-§§4.2–4.3 owns twisted fibre functors and the commutativity criterion for a
-twist supported on a normal abelian subgroup. This roadmap consumes those
-constructions and owns their finite-group classification and rigidity
-application.
+`QuasiHopfAlgebrasAndTwists` supplies ordinary twists and their monoidal
+module equivalences. `NonsymmetricTannakaReconstruction` supplies twisted
+fibre functors and the normal-abelian commutativity criterion.
+`FiniteTensorAndExactModuleCategories` supplies the dimension invariance used
+in the change-of-characteristic comparison. This roadmap builds their
+finite-group classification and rigidity applications.
 
-## Conventions and scope
+Layers 0–1 construct the tensor-equivalence, support and modified-group
+classification. Layer 2 develops rigidity and change of characteristic.
+Layer 3 builds the affine pseudosymplectic family, and Layer 4 derives the
+ordinary Hopf-isomorphism criterion.
+
+## Conventions
 
 - Unless a section explicitly says otherwise, `k` is algebraically closed of
   characteristic zero and all groups are finite. The primary classification
@@ -281,21 +285,33 @@ identify `A=V` with `A^∨`, construct the twist
 
 Keep the base-field roles distinct: `V` is over `𝔽₂`, while the twist and
 representation categories are over the characteristic-zero coefficient field
-`k`. *Needs:* 1.3–1.4, finite symplectic spaces and semidirect products.
-Source: [EG] §4; the displayed twist is in the proof of Lemma 4.2.
+`k`.
 
-For the native explicit-family headline, construct the standard matrix action
-`φ_n : TauCeti.GLSymplecticFin n (ZMod 2) →*
-  MulAut (Multiplicative (Fin (n+n) → ZMod 2))` by transporting each
-invertible matrix's additive linear action to `Multiplicative`. Form the
-semidirect product with this specified action and prove its comparison with
-`ASp(V)` after a symplectic basis choice. The resulting headline for `n≥3`
-is `¬ CategoricallyRigid ℂ (SemidirectProduct V_n H_n φ_n)`, where
-`V_n=Multiplicative (Fin (n+n) → ZMod 2)` and
-`H_n=TauCeti.GLSymplecticFin n (ZMod 2)`. The action and comparison are
-construction targets of this section; a statement quantified over an
-arbitrary action would not express Theorem 1.2.
+The standard matrix action is provided in `Suggested.lean` by
+`symplecticTranslationAction`, on the translation group `SymplecticTranslations n =
+Multiplicative (Fin (n+n) → ZMod 2)`. It transports each element of
+`TauCeti.GLSymplecticFin n (ZMod 2)` through
+`Matrix.GeneralLinearGroup.toLin`, its additive equivalence and
+`AddEquiv.toMultiplicative`. The lemma `symplecticTranslationAction_apply` states
+that its underlying additive action is matrix multiplication `g *ᵥ v`.
+`AffineSymplectic n` is the semidirect product with this specified action;
+`affineSymplecticFintype` supplies finiteness via the product bijection and the
+finite translation and matrix groups.
 
+The explicit-family contract `affineSymplectic_nonrigid` states
+`¬ CategoricallyRigid ℂ (AffineSymplectic n)` for `3 ≤ n`, beside
+`exists_nonrigid`. Its proof is an admitted roadmap obligation of §3.3; the contract here states
+the interface. Prove the comparison of this standard-coordinate group with
+`ASp(Y⊕Y*)` after a symplectic basis choice; retain the twist, transgression and
+`APs(V)` constructions above and the nonisomorphism proof of §§3.2–3.3.
+The action is fixed by the matrix group, so an arbitrary-action statement would
+not express [EG] Theorem 1.2.
+
+*Needs:* §§1.3–1.4; Mathlib's matrix general-linear group, additive equivalences
+and semidirect products; Tau Ceti `GLSymplecticFin` in
+`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Symplectic/Basic.lean`;
+finite symplectic spaces. Source: [EG] Theorem 1.2 and §4; the displayed twist
+is in the proof of Lemma 4.2.
 
 ### 3.2 Nontriviality of the extension
 
@@ -424,30 +440,7 @@ with the triangular structures as data; an ordinary Hopf isomorphism cannot
 preserve an unnamed R-matrix. *Needs:* 2.1 and 4.2. Source: [EG]
 Corollary 5.3.
 
-## Dependency map and non-goals
-
-- `QuasiHopfAlgebrasAndTwists` §§2.1–2.2 supplies normalized twists, gauge
-  equivalence, twisted coproducts and monoidal equivalences of modules.
-- `NonsymmetricTannakaReconstruction` §§2.2 and 4.1–4.3 supplies
-  reconstruction, twisted fibre functors and the normal-abelian commutativity
-  criterion.
-- `HopfBraidingAndDoubles` §1.1 supplies ordinary triangular Hopf and R-matrix
-  conventions. Equality or braided equivalence of doubles is not used as an
-  isocategorical criterion.
-- `InductionRestriction` §7.2 supplies projective representations and twisted group
-  algebras. A Drinfeld twist of the coproduct is not a twisted group-algebra
-  multiplication.
-- FiniteTensorAndExactModuleCategories §0.5 supplies abstract Frobenius–Perron
-  dimension invariance for §2.2; this roadmap owns the regular-representation
-  order calculation and same-order adapter.
-- Generic finite-group extension and cohomology complexes are consumed from
-  Mathlib. The missing explicit
-  transgression-to-extension comparison is built in §§1.3–1.4.
-- This roadmap does not classify all monoidal autoequivalences of `Rep(G)`, all
-  triangular semisimple Hopf algebras, or all groups with equivalent character
-  tables. It does not claim a modular-characteristic theorem when `p∣|G|`.
-
-## Checks and completion contract
+## Worked examples and completion contract
 
 **Check: different supports, the same output class.** For
 `D₈=⟨r,s | r⁴=s²=1, srs=r⁻¹⟩`, put `a=r²`, `b=s` and
@@ -475,15 +468,74 @@ a `k`-linear tensor equivalence. This normalization is a target needed when
 applying the `k`-linear reconstruction theorem in §0.2; it is not assumed
 from a bare monoidal structure without proof.
 
-`Suggested.lean` contains proved closure sanity checks and six explicitly
-unproved headline contracts: odd-order rigidity, twice-odd-order rigidity,
+`Suggested.lean` contains proved closure sanity checks, the natural matrix
+action and finite affine-symplectic carrier, and seven explicitly unproved
+headline contracts: odd-order rigidity, twice-odd-order rigidity,
 simple-group rigidity, the `D₈/Q₈` distinction, existence of a nonrigid
-group over `ℂ`, and the prime-to-characteristic comparison. These contracts
+group over `ℂ`, the explicit affine-symplectic family for `n≥3`, and the
+prime-to-characteristic comparison. These contracts
 are roadmap proof obligations. Full completion also
 requires the actual support, transgression, modified group and quotient
 classification in §§1.1–1.5, the §3.2 nonvanishing proof and §3.3 extension
 comparison, and the §4.2 quantified factorization theorem. None of these
 goals is discharged by the simpler consequence signatures.
+
+## Scope and ownership
+
+This roadmap owns the finite-group support, transgression, modified-group
+classification, rigidity and ordinary Hopf-isomorphism applications. General
+twist, reconstruction and representation APIs are consumed from the supplier
+contracts below. The general minimal triangular-support and symmetric-twist
+lemmas overlap `TriangularHopfClassification` §§2.1 and 2.3; their use and
+coordination are specified in §1.1.
+
+This roadmap does not classify all monoidal autoequivalences of `Rep(G)`, all
+triangular semisimple Hopf algebras, or all groups with equivalent character
+tables. It does not claim a modular-characteristic theorem when `p∣|G|`.
+
+## Exact supplier contracts
+
+### From QuasiHopfAlgebrasAndTwists
+
+Sections 2.1–2.2 supply normalized twists, gauge equivalence, twisted
+coproducts and monoidal equivalences of modules.
+
+### From NonsymmetricTannakaReconstruction
+
+Sections 2.2 and 4.1–4.3 supply reconstruction, twisted fibre functors and the
+normal-abelian commutativity criterion.
+
+### From MotivesAndAlgebraicCycles
+
+Section 6.8 supplies the tensor-isomorphism torsor for two neutral fibre
+functors used in §0.1; the finite-group specialization has a point over the
+algebraically closed coefficient field.
+
+### From HopfBraidingAndDoubles
+
+Section 1.1 supplies ordinary triangular Hopf and R-matrix conventions.
+Equality or braided equivalence of doubles is not used as an isocategorical
+criterion.
+
+### From InductionRestriction
+
+Section 7.2 supplies projective representations and twisted group algebras.
+A Drinfeld twist of the coproduct is not a twisted group-algebra multiplication.
+
+### From FiniteTensorAndExactModuleCategories
+
+Section 0.5 supplies abstract Frobenius–Perron dimension invariance for §2.2;
+this roadmap owns the regular-representation order calculation and same-order
+adapter.
+
+### From Mathlib and Tau Ceti
+
+Mathlib supplies generic finite-group extension and cohomology complexes;
+the explicit transgression-to-extension comparison is built in §§1.3–1.4.
+Its general-linear group, additive-equivalence and semidirect-product APIs
+support the natural affine-symplectic carrier of §3.1. Tau Ceti supplies
+`GLSymplecticFin` and the simplicity, centre and finite-order declarations
+named with their exact hypotheses and files in §3.3.
 
 ## References
 
