@@ -192,13 +192,6 @@ theorem nonempty_algEquiv_mvPolynomial_fin_two {k A : Type*} [Field k] [CommRing
     Nonempty (A ≃ₐ[k] MvPolynomial (Fin 2) k) := by
   sorry
 
-/-- Cancellation for the plane with the variable adjoined as `MvPolynomial (Fin 1) A`. -/
-theorem nonempty_algEquiv_mvPolynomial_fin_two_of_mvPolynomial {k A : Type*} [Field k]
-    [CommRing A] [Algebra k A]
-    (e : MvPolynomial (Fin 1) A ≃ₐ[k] MvPolynomial (Fin (1 + 2)) k) :
-    Nonempty (A ≃ₐ[k] MvPolynomial (Fin 2) k) := by
-  sorry
-
 /-- **Cancellation for factorial surfaces** (README 5.5): over an algebraically closed field,
 finitely generated unique factorisation domains `A`, `A'` of transcendence degree two with
 `A[x] ≅ A'[x]` are isomorphic. -/

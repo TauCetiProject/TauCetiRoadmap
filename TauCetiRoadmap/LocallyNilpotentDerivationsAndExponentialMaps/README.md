@@ -160,7 +160,7 @@ Define `φ.invariants`. For `r : R` define `φ.evalAt r : A ≃ₐ[R] A`,
 
 Let `A` be a `ℚ`-algebra. Prove:
 
-- For a locally nilpotent `D`, Tau Ceti's `Derivation.taylorExpPolynomial D hD` is an exponential
+- `ExponentialMap.exists_toAlgHom_eq_taylorExpPolynomial`: for a locally nilpotent `D`, Tau Ceti's `Derivation.taylorExpPolynomial D hD` is an exponential
   map `ExponentialMap.ofDerivation D hD`, with components `Dⁿ/n!` and invariants `ker D`.
 - `φ ↦ φ.derivation` and `D ↦ ExponentialMap.ofDerivation D` are inverse bijections between
   exponential maps on `A` over `R` and locally nilpotent `R`-derivations of `A`.
@@ -255,7 +255,7 @@ Prove (Crachiola and Makar-Limanov 2005, §2 and Lemma 2.1; Kuroda, §2):
   `φ.degree (a + b) ≤ max`, with equality when the degrees differ, and `φ.degree a = ⊥` only for
   `a = 0`. `A^φ` is the set of elements of degree at most `0`.
 - `φ.leadingCoeff a ∈ A^φ`, and more precisely `φ.degree (Dᵢ a) ≤ φ.degree a − i` (Lemma 2.1(c)).
-- `A^φ` is factorially closed in `A` (Lemma 2.1(a)).
+- `ExponentialMap.isFactoriallyClosed_invariants`: `A^φ` is factorially closed in `A` (Lemma 2.1(a)).
 - General facts about a factorially closed subring `B` of a domain `A`, proved for the predicate
   `IsFactoriallyClosed`: `Aˣ ⊆ B`; `B` is algebraically closed in `A` (Lemma 2.1(b)); an
   element of `B` is irreducible in `B` if and only if it is irreducible in `A`; an element of
@@ -729,7 +729,7 @@ Prove:
 - The same statement in Mathlib vocabulary:
   `(Polynomial A ≃ₐ[k] MvPolynomial (Fin 3) k) → Nonempty (A ≃ₐ[k] MvPolynomial (Fin 2) k)`, and
   with `MvPolynomial (Fin 1) A ≃ₐ[k] MvPolynomial (Fin (1 + 2)) k` as hypothesis.
-- **Cancellation for factorial surfaces** (Crachiola 2009, Corollary 3.2, as quoted by Kuroda, §1,
+- **Cancellation for factorial surfaces** (`nonempty_algEquiv_of_polynomial_algEquiv_of_ufd`; Crachiola 2009, Corollary 3.2, as quoted by Kuroda, §1,
   and by Freudenburg, Theorem 10.5, whose proof in characteristic zero is the route below). Let `k`
   be algebraically closed and `A`, `A'` finitely generated `k`-domains of transcendence degree two
   that are `UniqueFactorizationMonoid`s. If `A[x] ≅ A'[x]` then `A ≅ A'`.
