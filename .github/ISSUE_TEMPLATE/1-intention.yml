@@ -53,6 +53,7 @@ body:
         - AlgebraicTopology
         - AlgebraicTopologyPartII
         - AlgebraicVectorBundles
+        - AlgebraicWeakFactorizationSystems
         - AlmostPeriodicityAndBohrSets
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
@@ -295,6 +296,7 @@ body:
         - DiamondsAndVStacksPartII
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
+        - DifferentialPosets
         - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
         - DigitalFunctionsAndPrimes
