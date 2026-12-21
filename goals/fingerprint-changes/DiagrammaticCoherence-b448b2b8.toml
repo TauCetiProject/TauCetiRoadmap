@@ -15,7 +15,7 @@ roadmap = "EquivariantGlNLinkHomology"
 kind = "editorial"
 fp_rule = 1
 sections = 40
-digest = "614e61725b9b1c87b6bc5a857b8c9237180fa80cc11636240c2ef212cda84559"
+digest = "7fe647e235cb460ca5f2d9d077222a9aa5802fd39e755716251ecd283804ee0d"
 note = "citations of KhovanovHomology diagram carriers, planar moves, generic presentations and the affine chart retargeted to LinkDiagrams"
 
 [[roadmap]]
