@@ -7,8 +7,8 @@ separable closure `k̄_i` or the maximal solvable extension.
 
 - **The Neukirch–Uchida theorem.** Every isomorphism of topological groups
   `σ : G(Ω₁/k₁) ≃ₜ* G(Ω₂/k₂)` is induced by a unique field isomorphism `τ : Ω₂ ≃ Ω₁` carrying `k₂`
-  onto `k₁`: `σ(g) = τ⁻¹ ∘ g ∘ τ` [NSW 12.2.1; Uchida 1979, Theorem, as stated in Uchida 1981,
-  p. 595; Neukirch 1977, Theorem and the closing Bemerkung].
+  onto `k₁`: `σ(g) = τ⁻¹ ∘ g ∘ τ` [NSW 12.2.1; Uchida 1979, Theorem, p. 359; Neukirch 1977,
+  Theorem and the closing Bemerkung].
 - **Outer form.** For number fields `k₁, k₂`, the natural map `Iso(k₂, k₁) → OutIso(G_{k₁}, G_{k₂})`
   is a bijection; in particular `Aut(k) ≅ Out(G_k)`, and every automorphism of `G_ℚ` is inner [NSW
   12.2.2–12.2.3]. Number fields with isomorphic absolute Galois groups are isomorphic.
@@ -49,7 +49,8 @@ proves the theorem and its corollaries.
 - **Arithmetic equivalence.** Number fields `F, F'` are arithmetically equivalent if
   `NumberField.dedekindZeta F = NumberField.dedekindZeta F'`, as in FiniteGroupInvariants; the
   notion does not refer to an ambient field.
-- **Solvably closed.** `IsSolvablyClosed` is DecompositionGroupsOfNumberFields §0.1.
+- **Solvably closed.** `IsSolvablyClosed` is DecompositionGroupsOfNumberFields §0.1;
+  `Suggested.lean` restates its definition instead of importing that roadmap's file.
 - **Group rings.** For a finite group `H` and a prime `p`, `𝔽_p[H] = MonoidAlgebra (ZMod p) H`, on
   which `H` acts by left multiplication. For a subgroup `S ≤ H` and a character `χ : S → 𝔽_p^×`,
   `I(S, χ) = Σ_{s ∈ S} (s − χ(s)) · 𝔽_p[H]`, a right ideal stable under left multiplication by `S`;
@@ -129,7 +130,7 @@ closing Bemerkung, for solvably closed `Ω`.] Let `σ : G(Ω₁/k₁) ≃ₜ* G(
 
 `H` is a finite group and `p` a prime with `p ≡ 1 mod #H`. This puts a cyclic group of every order
 dividing `#H` in `𝔽_p^×`, and it implies `p > #H`, which is all the count of §1.2 uses; no further
-size condition is needed. Corato–Saïdi take `p > (#H)²`.
+size condition is needed, as in Uchida 1979, pp. 360–361. Corato–Saïdi take `p > (#H)²`.
 
 ### 1.1 Twisted augmentation ideals
 
@@ -151,9 +152,10 @@ Let `T ⊴ S ≤ H` and let `χ : S → 𝔽_p^×` be a character trivial on `T`
 
 ### 1.2 The coefficient count
 
-[Corato–Saïdi, proof of Thm 4.10, p. 27. Uchida 1976, proof of the Theorem, pp. 618–619, reaches
-the same conclusion in the ambient form through the idempotents of `𝔽_p[H₁]` instead.] Let `T_j ⊴ S_j ≤ H` and
-`χ_j : S_j → 𝔽_p^×` trivial on `T_j`, for `j = 1, 2`, and `h ∈ H`.
+[Corato–Saïdi, proof of Thm 4.10, p. 27; Uchida 1979, proof of the Theorem, p. 361, where the
+count of pairs is below `p`. Uchida 1976, proof of the Theorem, pp. 618–619, reaches the same
+conclusion in the ambient form through the idempotents of `𝔽_p[H₁]` instead.] Let
+`T_j ⊴ S_j ≤ H` and `χ_j : S_j → 𝔽_p^×` trivial on `T_j`, for `j = 1, 2`, and `h ∈ H`.
 
 - If `h · Σ_{t ∈ T₁} (t − 1) ∈ I(T₂, 1)`, then `h T₁ h⁻¹ ⊆ T₂`.
 - If `s ∈ S₁` and `h · (s − χ₁(s)) ∈ I(S₂, χ₂)`, then `h s = s' h` for some `s' ∈ S₂` with
@@ -208,8 +210,9 @@ in `Ω_K`.
 
 ### 2.1 Equivariant embeddings at finite level
 
-[Corato–Saïdi, Thm 4.10 and its proof, pp. 24–27, read for isomorphisms; Uchida 1976, Lemma 3,
-and the proof of the Theorem for the ambient form; Neukirch 1977, proof of the Theorem.] Let `L'/L` be a finite Galois
+[Corato–Saïdi, Thm 4.10 and its proof, pp. 24–27, read for isomorphisms; Uchida 1979, proof of the
+Theorem, pp. 360–361, for solvably closed `Ω_i`; Uchida 1976, Lemma 3, and the proof of the
+Theorem for the ambient form; Neukirch 1977, proof of the Theorem.] Let `L'/L` be a finite Galois
 subextension of `Ω'_L`, and `K' = L'^{σ'^{-1}}`. Then there is an equivariant embedding `L' → K'`,
 and every one is an isomorphism carrying `L` onto `K`.
 
@@ -278,12 +281,12 @@ DecompositionGroupsOfNumberFields §0.6 it is the only one when `Ω'_K` is solva
 
 ### 3.1 Existence
 
-[NSW 12.2.1; Uchida 1979, Theorem, as stated in Uchida 1981, p. 595; Neukirch 1977, Theorem and
-the closing Bemerkung.] Let `σ : G(Ω₁/k₁) ≃ₜ* G(Ω₂/k₂)` with
-`Ω_i` solvably closed and Galois over the number field `k_i`. Then `σ` is induced by a field
-isomorphism `τ : Ω₂ ≃ Ω₁` carrying `k₂` onto `k₁`. Proof: §2.2 with `K = k₁`, `L = k₂`,
-`Ω_K = Ω'_K = Ω₁`, `Ω_L = Ω'_L = Ω₂`. (A) holds since `Ω₂` is solvably closed
-(DecompositionGroupsOfNumberFields §0.1), and (E) is DecompositionGroupsOfNumberFields §4.3.
+[NSW 12.2.1; Uchida 1979, Theorem, p. 359; Neukirch 1977, Theorem and the closing Bemerkung.]
+Let `σ : G(Ω₁/k₁) ≃ₜ* G(Ω₂/k₂)` with `Ω_i` solvably closed and Galois over the number field
+`k_i`. Then `σ` is induced by a field isomorphism `τ : Ω₂ ≃ Ω₁` carrying `k₂` onto `k₁`. Proof:
+§2.2 with `K = k₁`, `L = k₂`, `Ω_K = Ω'_K = Ω₁`, `Ω_L = Ω'_L = Ω₂`. (A) holds since `Ω₂` is
+solvably closed (DecompositionGroupsOfNumberFields §0.1), and (E) is
+DecompositionGroupsOfNumberFields §4.3.
 
 **Check.** Solvable closedness is needed: inversion on `G(ℚ^ab/ℚ) ≅ Ẑ^×` is a continuous
 automorphism that no field automorphism of `ℚ^ab` induces, since every induced automorphism of the
@@ -324,10 +327,11 @@ DecompositionGroupsOfNumberFields §0.6.
 - The local analogue is false: for `p` odd and `k/ℚ_p` quadratic, `G_k` has an outer automorphism
   `α` such that no nonzero power of `α` lies in the image of `Aut(k) → Out(G_k)`: the action of
   `α^n` on `k⁺` does not preserve `ℚ_p⁺`, which every field automorphism does
-  [Hoshi–Nishio 2022, Lemma 2.4, from the Jannsen–Wingberg presentation, NSW (7.5.14)]. For
-  `k = ℚ_p` itself this Check makes no claim: the construction of an outer automorphism of `G_{ℚ_p}` in
-  NSW VII §5, pp. 422–423, on which the closing remark of XII §2 rests, contains a mistake
-  [Ishii 2026], as the official errata record [NSW errata].
+  [Hoshi–Nishio 2022, Lemma 2.4, p. 8, for every quadratic `k/ℚ_p`; `α` is defined on the
+  generators of the Jannsen–Wingberg presentation, NSW (7.5.14), as before NSW (7.5.15)]. For
+  `k = ℚ_p` itself this Check makes no claim: the construction of an outer automorphism of
+  `G_{ℚ_p}` in NSW VII §5, pp. 422–423, on which the closing remark of XII §2 rests, contains a
+  mistake [Ishii 2026], as the official errata record [NSW errata].
 
 *Needs:* §§3.1, 3.2; DecompositionGroupsOfNumberFields §0.1; Mathlib `IsSepClosure`,
 `IsSepClosure.equiv`.
@@ -427,9 +431,7 @@ compactness and uniqueness step (`Compactness.lean`) corresponds to §§2.2 and 
   Astérisque 41–42 (1977) 67–79.
 - [Uchida 1976] K. Uchida, *Isomorphisms of Galois groups*, J. Math. Soc. Japan 28 (1976) 617–620.
 - [Uchida 1979] K. Uchida, *Isomorphisms of Galois groups of solvably closed Galois extensions*,
-  Tôhoku Math. J. 31 (1979).
-- [Uchida 1981] K. Uchida, *Homomorphisms of Galois groups of solvably closed Galois extensions*,
-  J. Math. Soc. Japan 33 (1981) 595–604.
+  Tôhoku Math. J. 31 (1979) 359–362.
 - [Uchida 1977] K. Uchida, *Isomorphisms of Galois groups of algebraic function fields*, Ann. of
   Math. 106 (1977) 589–598.
 - [Hoshi–Nishio 2022] Y. Hoshi, Y. Nishio, *On the outer automorphism groups of the absolute Galois

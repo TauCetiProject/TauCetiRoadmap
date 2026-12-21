@@ -1,9 +1,11 @@
 module
 
 public import Mathlib.Algebra.MonoidAlgebra.Defs
+public import Mathlib.FieldTheory.Galois.Infinite
 public import Mathlib.FieldTheory.IsSepClosed
+public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import Mathlib.NumberTheory.NumberField.DedekindZeta
-public import TauCetiRoadmap.DecompositionGroupsOfNumberFields.Suggested
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
 /-!
 # The Neukirch–Uchida theorem: target signatures
@@ -17,9 +19,11 @@ normal-field theorem (0.3), the membership criterion for twisted augmentation id
 coefficient count (1.2), Uchida's lemma in relative form (2.2), the theorem for solvably closed
 Galois extensions (3.1–3.2), its absolute and ambient forms (3.3) and `Aut(G(Ω/ℚ)) ≅ G(Ω/ℚ)` (3.4).
 
-Solvably closed fields are `DecompositionGroupsOfNumberFields.IsSolvablyClosed`, and arithmetic
-equivalence is the equation `NumberField.dedekindZeta F = NumberField.dedekindZeta F'`; no new
-predicate is introduced for either.
+Solvably closed fields are `IsSolvablyClosed`, restated below with the body of
+DecompositionGroupsOfNumberFields §0.1 so that this file imports no other roadmap's module; once
+that definition is in Tau Ceti, this copy is replaced by an import. Arithmetic equivalence is the
+equation `NumberField.dedekindZeta F = NumberField.dedekindZeta F'`; no new predicate is
+introduced for it.
 
 Not stated here:
 
@@ -35,9 +39,13 @@ Suggested home: `TauCeti/NumberTheory/NumberField/Anabelian/`.
 
 @[expose] public section
 
-open TauCetiRoadmap.DecompositionGroupsOfNumberFields
-
 namespace TauCetiRoadmap.NeukirchUchida
+
+/-- A field is **solvably closed** when every separable polynomial whose Galois group is solvable
+splits. This is `TauCetiRoadmap.DecompositionGroupsOfNumberFields.IsSolvablyClosed`
+(DecompositionGroupsOfNumberFields §0.1), restated with the same body. -/
+def IsSolvablyClosed (F : Type*) [Field F] : Prop :=
+  ∀ p : Polynomial F, p.Separable → Group.IsSolvable p.Gal → p.Splits
 
 /-! ## 0.1 Corresponding subextensions -/
 
