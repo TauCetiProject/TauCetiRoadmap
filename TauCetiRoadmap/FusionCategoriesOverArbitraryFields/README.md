@@ -232,7 +232,8 @@ Source: [EG] Theorem 4.3(i), proof, pp. 14–15.
 ### 3.2 Construction from a two-torsion division algebra
 
 For central division `Q` with period dividing two, construct `D_Q^+` and `D_Q^-` by Brauer-class
-descent of the two `C₂`-graded categories, as in [EG] §3.8 and the proof of Theorem 4.3.
+descent of the two `C₂`-graded categories, as in [EG] §3.7, Example 3.11 (arXiv v2, p. 11),
+and the proof of Theorem 4.3 (p. 15).
 The positive sign becomes untwisted `Vec_{C₂}` after algebraic closure; the negative sign
 becomes `Vec_{C₂}` with its nontrivial associator class. Use finite-dimensional `k`-vector
 spaces in degree zero and finite-dimensional right `Q`-modules in degree one. For the
@@ -241,11 +242,15 @@ equivalence with vector spaces. Supply compatible associator/descent data, prove
 and rigidity, and prove independence of splitting choices. The simple classes are `1, X`,
 with `End(X) ≃ₖ Q` and `X² = (dimₖ Q)·1`. Prove equivalence classification and, for `Q = k`,
 recover both pointed categories.
+The general `C₂` converse over a perfect field of characteristic different from two is a
+target of 3.2–3.3, supported by [EG] Example 3.11 and Theorem 4.3.
+ConcreteFusionCategories §0.1 supplies the characteristic-zero comparison over an
+algebraically closed field; it does not supply the positive-characteristic case.
 
 *Needs:* 3.1; RepresentationTheory/SemisimpleAlgebras §§6.1–6.2;
 PivotalSpherical §8.1 for the construction and cohomologous-cocycle equivalence;
-ConcreteFusionCategories §0.1 for the converse equivalence classification after algebraic
-closure. Source: [EG] Theorem 4.3(i)–(ii), with characteristic different from two.
+ConcreteFusionCategories §0.1 for the characteristic-zero converse comparison.
+Source: [EG] §3.7, Example 3.11, and Theorem 4.3(i)–(ii), with characteristic different from two.
 
 ### 3.3 Classification
 
@@ -253,9 +258,13 @@ Every categorification of `R_n` is equivalent to exactly one `D_Q^±`, modulo al
 of the division representative and the associator class. Marked and unmarked equivalence classes
 coincide, since `R_n` has no nontrivial based automorphism. Describe tensor autoequivalences
 separately; equality of equivalence classes does not assert triviality of autoequivalences.
+Keep the converse over every perfect field of characteristic different from two, including
+positive characteristic, as the target here; use ConcreteFusionCategories §0.1 only for the
+characteristic-zero comparison.
 
 *Needs:* 3.1–3.2; RepresentationTheory/SemisimpleAlgebras §6.1 for unique division
-representatives; ConcreteFusionCategories §0.1. Source: [EG] Theorem 4.3(i)–(ii).
+representatives; ConcreteFusionCategories §0.1 for the characteristic-zero comparison.
+Source: [EG] §3.7, Example 3.11, and Theorem 4.3(i)–(ii).
 
 ## Layer 4: arithmetic restrictions and examples
 
@@ -326,7 +335,9 @@ Source: [EG] Theorem 4.3(v).
 - SemisimpleAlgebras Layer 2 supplies Wedderburn decomposition, §§4.1–4.4 scalar extensions,
   §6.1 division representatives, §6.2 splitting, and §6.4 the real Brauer group.
 - PivotalSpherical §8.1 supplies pointed construction; ConcreteFusionCategories §0.1
-  supplies converse classification over the algebraic closure.
+  supplies converse classification over an algebraically closed field of characteristic zero.
+  The general `C₂` converse over perfect fields of characteristic different from two is
+  owned by 3.2–3.3 here, with [EG] Example 3.11 and Theorem 4.3 as sources.
 - Tau Ceti's `Mat_` and `Karoubi` monoidal/preadditive/rigid instances and their monoidal
   embeddings supply the envelope structures. TemperleyLieb §§7.1, 8.1 supplies monoidal
   linear lifts and extension along these envelopes; Layer 2 supplies the new scalar-Hom
