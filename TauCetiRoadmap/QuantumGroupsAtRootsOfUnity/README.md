@@ -556,7 +556,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 - The linearity and hexagon identities hold in `U̇_A^(⊗2)` and `U̇_A^(⊗3)`, so they specialize to
   every `k`.
 
-*Needs:* QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
+*Needs:* QuantumEnvelopingAlgebras §§1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
 
 ### 2.2 The braiding
 
@@ -593,7 +593,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 
 ### Dependencies
 
-Layer 1; QuantumEnvelopingAlgebras 1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
+Layer 1; QuantumEnvelopingAlgebras §§1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
 QuantumGroups 8.5; Tau Ceti's pivotal, spherical and balanced categories (supplier contracts).
 
 ## Layer 3: the semisimple case `ℓ = ∞` (`q` not a root of unity, or `q = ±1` in characteristic `0`)
@@ -771,7 +771,8 @@ The rest of this section is the finite-type case of KacMoodyPartII Layer 7:
   1993, Theorem 4.1.2 and Corollary 4.1.3; his `Θ_(αᵢ) = −(vᵢ − vᵢ⁻¹) Fᵢ ⊗ Eᵢ`). Owned by
   KacMoodyPartII §7.5, through `Θ = (ψ ⊗ ψ)(Θ^L)` (2.1).
 
-*Needs:* 2.1; KacMoodyPartII §§0.1, 5.2, 7.3, 7.4, 7.5, 7.8; QuantumEnvelopingAlgebras 3.1, 4.1, 5.3.
+*Needs:* 2.1; KacMoodyPartII §§0.1, 5.2, 7.3, 7.4, 7.5, 7.8;
+QuantumEnvelopingAlgebras §§3.1, 4.1, 5.3.
 
 **Checks.**
 
@@ -790,7 +791,7 @@ target is the comparison:
   for the Chevalley anti-involution `τ` (`Fᵢ ↦ Eᵢ`, reversing products) and `y, y' ∈ U^-_(−ν)`,
   `p(τ(y), y') = v^(−(ν,ν)/2) · (y, y')`, where `(ν, ν)/2 ∈ ℤ`.
 
-*Needs:* KacMoodyPartII §5.4; QuantumEnvelopingAlgebras 1.0, 1.3, 1.4.
+*Needs:* KacMoodyPartII §5.4; QuantumEnvelopingAlgebras §§1.0, 1.3, 1.4.
 
 **Checks.**
 
@@ -811,7 +812,7 @@ Both are KacMoody, Part II's contract (P) (its 6.3), Saito's theorem in all fini
 the unbarred `Tᵢ` of QuantumEnvelopingAlgebras the same holds for `ℤ[v]` and `v → 0`, but not for
 `ℤ[v⁻¹]`. In simply-laced types there is also the algebraic route of Lusztig 1990 (JAMS 3),
 §§2–3, and Lusztig 1993, Chapter 42 (the ADE case). *Needs:* 5.1, 5.2; KacMoodyPartII §6.3;
-QuantumEnvelopingAlgebras 2.2, 3.2.
+QuantumEnvelopingAlgebras §§2.2, 3.2.
 
 **Checks.**
 
@@ -844,8 +845,8 @@ geometric proof is Lusztig 1993, Chapter 14 (the signed basis of `f`), with Chap
 
 ### Dependencies
 
-Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4, 6.3, 6.4, 7.3–7.5, 7.8; QuantumEnvelopingAlgebras 1.0,
-1.3, 1.4, 2.1–2.2, 3.1–3.2, 4.1, 5.3.
+Layer 2; KacMoodyPartII §§0.1, 5.2, 5.4, 6.3, 6.4, 7.3–7.5, 7.8;
+QuantumEnvelopingAlgebras §§1.0, 1.3, 1.4, 2.1–2.2, 3.1–3.2, 4.1, 5.3.
 
 ## Layer 6: based modules and Weyl filtrations, integrally (all types)
 
