@@ -1382,6 +1382,10 @@ Layers 0–3; §§6.2, 6.4 (Checks); SchemeAndStackFoundations §§0.21, 4.11, 4
   transcendence defect and its necessary condition (§§5.1–5.2, 5.6).
 - Local semistable reduction arguments that separate monomial from non-monomial valuations use §§1.2
   and 5.3.
+- ResolutionInPositiveCharacteristic, which reduces log resolution by one blow-up over a perfect field to
+  a graded affine statement, takes the points of its blow-ups inside the function field to be the points
+  of the blow-up of a submodule of a field (§2.6), and reads an integral separated scheme inside its
+  function field through the centres of local subrings (§0.5).
 
 ## Scope and ownership
 
