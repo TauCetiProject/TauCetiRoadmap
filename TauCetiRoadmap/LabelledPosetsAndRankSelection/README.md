@@ -343,6 +343,10 @@ Prop. 19.3; Gessel 2016, §7.1 (p. 10, the uniformly graded case); Axiom
 `Order.krullDim`, `Flag`, `Polynomial.reflect`.
 
 **Checks.**
+- Injectivity of `γ` is needed, monotonicity alone does not give it: on the two-element antichain
+  the constant labelling `0` is vacuously strictly monotone, both linear extensions have comajor
+  index `0`, and `W = 2`, which is neither monic nor of degree `C(2, 2) − 0 = 1`, and `reflect 1 W =
+  2X ≠ W` although the δ-chain condition holds.
 
 - The `p`-element chain: `Ω_P(m) = ((m + p − 1) choose p)`, zeros at `−1, …, −(p − 1)`,
   `Ω_P(−p) = (−1)^p`, `W_P = 1`, of degree `(p choose 2) − (p choose 2) = 0`.
@@ -440,8 +444,10 @@ composition `c(n, S) = (a_1, a_2 − a_1, …, n − a_k)`:
   descent set `S`, the value at `q = Q` of `β_n(S, q)` of SieveMethodsAndRookTheory §1.4.
 
 *Route.* A chain with grade set exactly `S` is a strictly increasing chain of subspaces of
-dimensions `a_1, …, a_k`, a partial flag of type `c(n, S)`, all of whose parts are positive;
-MatricesOverFiniteFields §1.2 counts them. Theorem 3.13.3 follows from (2.20) of
+dimensions `a_1, …, a_k`, a partial flag of type `c(n, S)`; for `n > 0` all parts of `c(n, S)` are positive, and
+MatricesOverFiniteFields §1.2 counts them. For `n = 0` the only set is `S = ∅`, the cut-difference
+formula gives the composition `(0)`, and both sides are `1`: the one chain `{0}`, the empty
+permutation, and `[0]_Q! / [0]_Q! = 1`. Theorem 3.13.3 follows from (2.20) of
 SieveMethodsAndRookTheory §1.4, `Σ_(D(w) ⊆ T) q^(inv w) = [n; c(n, T)]_q`, evaluated at `q = Q`,
 and inclusion–exclusion over `T ⊆ S` (§3.1).
 

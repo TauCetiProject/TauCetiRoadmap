@@ -44,9 +44,9 @@ The partition lattice, its lattice structure, its grading and its upper and lowe
 those of GradedPosetsAndGeometricLattices. BellPolynomialsAndRiordanArrays supplies the partial
 Bell polynomials, the Faà di Bruno formula, the Bell matrices with their multiplicativity and the
 count of set partitions by block type; this roadmap identifies the lower-interval sums of the
-partition lattices with its Bell matrices. MobiusFunctionsOfLattices computes the Möbius function
-of the partition lattice with its own proof, on `Setoid`, of the interval decomposition, which
-agrees with the one proved here; neither roadmap uses the other's. The compositional formula over
+partition lattices with its Bell matrices. MobiusFunctionsOfLattices §4.1 owns the interval
+decomposition on `Setoid`, in the route to its Möbius function; this roadmap owns it on
+`Finpartition`, with the correspondence of blocks. The compositional formula over
 `Π_n` comes from SymbolicMethodAndCombinatorialClasses and ExponentialFormulaAndLabelledStructures;
 the exponential structures generalize it. LatticePointEnumeration supplies the magic squares whose
 decomposition into components Layer 4 studies.
@@ -113,7 +113,8 @@ The upper and lower intervals, `Set.Ici σ ≃o Finpartition (univ : Finset σ.p
 `Set.Iic π ≃o ((B : π.parts) → Finpartition B)` (`Finpartition.exists_orderIso_Ici`,
 `Finpartition.exists_orderIso_Iic`), are GradedPosetsAndGeometricLattices §1.2. This section owns
 the decomposition of a general interval, with the correspondence of blocks that Layers 2 and 3 count
-with, and states its relabelling and `Setoid` forms.
+with, and its relabelling. The same decomposition on `Setoid` belongs to MobiusFunctionsOfLattices
+§4.1 (Step 2 of its route) and is not restated.
 
 - **The interval decomposition (5.11)** (`Finpartition.exists_orderIso_Icc`). For `σ ≤ π`, the map
   `τ ↦ (τ|_{σ,B})_{B ∈ π.parts}` is an order isomorphism from `Set.Icc σ π` onto
@@ -126,13 +127,6 @@ with, and states its relabelling and `Setoid` forms.
   by `e`); the bundled isomorphism, which Mathlib does not have at the pin, takes the name
   `Finpartition.congr`. For finite types, `Π(univ α) ≃o Π(univ β)`; hence `Π(s) ≃o Π_{#s}` for every
   finset `s`.
-- **The decomposition on `Setoid`** (`Setoid.exists_orderIso_Icc`). For a finite type `α` and
-  `σ ≤ π` in `Setoid α`, `Set.Icc σ π` is order-isomorphic to
-  `(c : π.classes) → Setoid {x // x ∈ σ.classes ∧ x ⊆ c}`: `τ` goes to the family of relations "in
-  the same class of `τ`" on the classes of `σ`. This is compatible with the `Finpartition` form
-  along the isomorphism `Finpartition univ ≃o Setoid α`, which is
-  `Finpartition.exists_orderIso_setoid` of GradedPosetsAndGeometricLattices §1.2
-  (`Finpartition s ≃o Setoid s`) at `s = univ`, carried along `univ ≃ α`.
 
 *Source:* EC2 (5.11); EC1 Example 3.10.4; Doubilet–Rota–Stanley, §5.2; Axiom
 `EnumerativeCombinatorics/ExponentialFormula/PartitionLatticeInterval.lean`.
@@ -279,7 +273,8 @@ Mathlib `PowerSeries.subst`, `PowerSeries.HasSubst.of_constantCoeff_zero'`,
 `PowerSeries.subst_comp_subst_apply`, `PowerSeries.subst_X`, `PowerSeries.X_subst`,
 `PowerSeries.substInvOfIsUnit`.
 
-**Checks.**
+**Checks** (over `ℚ`; over the zero ring the monoid has one element, and over a ring of
+characteristic `2` the first witness fails).
 - `X² * (X + X²) = (X + X²)² = X² + 2X³ + X⁴`, while `(X + X²) * X² = X² + X⁴`: the monoid is not
   commutative, and the product is `φ(ψ)`, not `ψ(φ)`.
 - `X²` is not a unit, its linear coefficient being `0`; `X + X²` is, with inverse
@@ -336,7 +331,7 @@ Bergeron–Labelle–Leroux, substitution of species, for composition as substit
   `E_F(E_G) = e^{X + X²/2} − 1`. Composing in the wrong order would give `10` for `FG`.
 - Bell form for the same pair: `∑_k g(k) B_{4,k}(1, 1, …) = S(4, 1) + S(4, 2) = 1 + 7 = 8`.
 - Linear coefficient zero: `F` multiplicative with `f(2) = 1` and `f(n) = 0` otherwise, so
-  `E_F = X²/2` and `F` is not a unit. With `G = ζ`, `(FG)_4(⊥, ⊤) = 3`, the perfect matchings of
+  `E_F = X²/2` and, over `K = ℚ`, `F` is not a unit. With `G = ζ`, `(FG)_4(⊥, ⊤) = 3`, the perfect matchings of
   `Fin 4`, and `4! [X⁴] (e^{X²/2} − 1) = 24/8 = 3`.
 - `E_μ(E_ζ) = log(1 + (eˣ − 1)) = X = E_δ`.
 - `μ_{Π_n}(⊥, ⊤) = 1, −1, 2, −6, 24` for `n = 1, …, 5`.
@@ -589,8 +584,8 @@ with no entry equal to `r`. Over a commutative `ℚ`-algebra `K`, write `∑ a(n
 - **Proposition 5.5.8** (`sqFactorialEGF_lineSum_eq_exp`). For `r ≥ 1` and every `t : ℕ → K`,
   `∑_n (∑_A ∏_{(S, T) irreducible} t(#S)) Xⁿ/n!² = exp ∑_{n ≥ 1} f_r(n) t(n) Xⁿ/n!²`, the inner sum
   over the line-sum matrices of size `n`. With `K = MvPolynomial ℕ ℚ` and `t = X` this is the form
-  with indeterminates `t_i`, and the coefficient of `∏ t_i^{a_i}` is the number of matrices with
-  `a_i` irreducible components of size `i`.
+  with indeterminates `t_i`, and, for `n = ∑ i a_i`, `n!² [Xⁿ ∏ t_i^{a_i}]` of the right-hand series
+  is the number of matrices with `a_i` irreducible components of size `i`.
 - **Corollary 5.5.9** (`sqFactorialEGF_lineSumMatrices`). `∑ H_n(r) Xⁿ/n!² = exp ∑ f_r(n) Xⁿ/n!²`
   and `∑ H*(n, r) Xⁿ/n!² = e^{−X} ∑ H_n(r) Xⁿ/n!²`.
 
@@ -676,7 +671,7 @@ Layer 3; LatticePointEnumeration §6.1; Mathlib `Matrix`, `Equiv.Perm.permMatrix
 ## Scope and ownership
 
 This roadmap owns: the explicit interval decomposition of the partition lattice, with its block
-correspondence, on `Finpartition` and on `Setoid`, the relabelling of partition lattices,
+correspondence, on `Finpartition`, the relabelling of partition lattices,
 intervals, minimal elements and maximal chains of finite products, and the uniqueness of the
 factors of a product of partition lattices (Layer 1); multiplicative sequences of incidence
 functions on the partition lattices with their composition law, units and inverses, the
@@ -695,9 +690,8 @@ Left to named roadmaps:
   formula, Bell matrices, their multiplicativity and exponential Riordan arrays belong to
   BellPolynomialsAndRiordanArrays (§§4.1, 4.2, 5.1, 5.2, 6.1, 6.4). That roadmap's series theorems
   carry no partition lattice; the identification of Bell matrices with lower-interval sums is here.
-- The Möbius function of the partition lattice belongs to MobiusFunctionsOfLattices §4.1, whose
-  route proves the interval decomposition on `Setoid` itself; it agrees with that of §1.1 and is not
-  taken from it. §2.3 recovers `μ(⊥, ⊤)` as a corollary of
+- The Möbius function of the partition lattice, and the interval decomposition on `Setoid` that its
+  route proves, belong to MobiusFunctionsOfLattices §4.1. §2.3 recovers `μ(⊥, ⊤)` as a corollary of
   Theorem 5.1.11.
 - The exponential generating function, the exponential formula, the derivative form, the
   calculus of exponential generating functions, the recurrences from `E_h = exp E_f` and the

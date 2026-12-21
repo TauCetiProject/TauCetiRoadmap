@@ -9,7 +9,7 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: the explicit interval
-decomposition of the partition lattice on `Finpartition` and on `Setoid`, and relabelling (§1.1);
+decomposition of the partition lattice on `Finpartition`, and relabelling (§1.1);
 intervals, minimal elements and maximal chains of finite products (§1.2); the uniqueness of the
 factors of a product of partition lattices (§1.3); multiplicative sequences of incidence functions
 with their composition law, units and inverses (§2.1); the composition monoid
@@ -37,10 +37,7 @@ Owned by other roadmaps and not restated here: the count of set partitions by bl
 (BellPolynomialsAndRiordanArrays §4.2, used in §3.2); the upper and lower intervals
 `Finpartition.exists_orderIso_Ici`, `Finpartition.exists_orderIso_Iic`
 (GradedPosetsAndGeometricLattices §1.2, on which §1.1 builds); the unit criterion of an incidence
-algebra (IncidenceAlgebrasAndBinomialPosets §1.2, used in §2.1). Not statable at the pins, and
-therefore not stated: the compatibility of the `Setoid` form of §1.1 with the `Finpartition` form,
-which needs the isomorphism `Finpartition.exists_orderIso_setoid` of
-GradedPosetsAndGeometricLattices §1.2.
+algebra (IncidenceAlgebrasAndBinomialPosets §1.2, used in §2.1).
 -/
 
 noncomputable section
@@ -101,16 +98,6 @@ theorem Finpartition.exists_orderIso_map_equiv {β : Type*} [DecidableEq β] (e 
     (s : Finset α) :
     ∃ E : Finpartition s ≃o Finpartition (s.map e.toEmbedding),
       ∀ P : Finpartition s, (E P).parts = P.parts.image (·.map e.toEmbedding) := by
-  sorry
-
-/-- **The interval decomposition on `Setoid`** (§1.1), the form in which MobiusFunctionsOfLattices
-§4.1 proves the same decomposition on `Setoid` for its own use. Two classes of `σ` are related by
-the `c`-component of `τ` when they lie in one class of `τ`. -/
-theorem Setoid.exists_orderIso_Icc [Finite α] {σ π : Setoid α} (h : σ ≤ π) :
-    ∃ e : Set.Icc σ π ≃o
-        ((c : π.classes) → Setoid {x : Set α // x ∈ σ.classes ∧ x ⊆ (c : Set α)}),
-      ∀ (τ : Set.Icc σ π) (c : π.classes) (x y : {x : Set α // x ∈ σ.classes ∧ x ⊆ (c : Set α)}),
-        (e τ c) x y ↔ ∃ d ∈ (τ : Setoid α).classes, (x : Set α) ⊆ d ∧ (y : Set α) ⊆ d := by
   sorry
 
 /-- Intervals of a product (§1.2). -/

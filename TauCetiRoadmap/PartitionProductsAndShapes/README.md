@@ -230,7 +230,7 @@ parts; hence the two sets have the same number of elements. With §2.1 this give
 `Σ_k a^k q^{k(k+1)/2}/(q; q)_k` is the Euler identity of QSeriesPartitionsAndMockModularForms
 §2.4.
 
-*Source:* EC1 Proposition 1.8.6(c) and its proof, p. 72; Pak, *Partition bijections*, §2.3.4
+*Source:* EC1 Proposition 1.8.6(c), p. 72, proof p. 73; Pak, *Partition bijections*, §2.3.4
 (Sylvester's triangle); Axiom `Partition/Restricted.lean`.
 
 *Needs:* §1.1; Mathlib `Nat.Partition.distincts`.
@@ -340,8 +340,9 @@ Andrews, *The Theory of Partitions*, Theorem 3.1; Axiom `Partition/Basic.lean`.
   inversions; `∅` has `0 0 1 1` (none) and `(2, 2)` has `1 1 0 0` (four). The six diagrams have
   sizes `0, 1, 2, 2, 3, 4`.
 - The rectangle with 2 rows and 3 columns: `(1)` has boundary word `0 0 1 0 1`, with one inversion.
-- Placing the 1 of row i at `i + μ.rowLen i` instead counts `jk − |μ|` inversions: `∅` in the
-  1 × 1 rectangle would get the word `1 0`, with one inversion.
+- Placing the 1s at `i + μ.rowLen i` instead can merge their positions: `(1)` in the 2 × 2
+  rectangle gives `0 1 0 0`, with only one 1 and two inversions. Even the empty 1 × 1 diagram gets
+  `1 0`, with one inversion instead of none.
 - `L(1, n)` corresponds to the one-row diagrams `(0), (1), …, (n)`.
 
 ## Layer 4: covers in Young's lattice
@@ -365,11 +366,14 @@ Prove:
   `n − j` (nothing when `j = n`) and adds the cell at the end of the first row of that length;
 - hence the number of cover pairs `μ ⋖ ν` with `|μ| = n` is `p(0) + p(1) + ⋯ + p(n)`.
 
-The second and third statements give `#(covers above μ) = #(covers below μ) + 1`. The grading, the
-cover description and the two counts are targets of this section, and TableauAlgorithms §2.2 uses
-the cover description. That Young's lattice is a 1-differential poset, and what follows from that
-for its rank numbers, belong to DifferentialPosets; the count of cover pairs here is proved without
-it.
+DifferentialPosets §4.2 owns the order theory of Young's lattice as a whole: its
+`isDifferential_youngDiagram` gives a rank function rising by one along covers (D1) and
+`#(covers above μ) = #(covers below μ) + 1` (D2), and the *Covers* step of its proof is the cover
+description above. This section takes those facts from there and does not restate them as
+targets. It adds the instance `GradeMinOrder ℕ YoungDiagram`, which DifferentialPosets does not
+declare, the cover description as the named lemma `covBy_iff` for TableauAlgorithms §2.2, the
+refinement of the two counts by distinct row lengths, and the cover-pair bijection with its
+count.
 
 *Source:* EC2, second edition, supplementary problem 1 for Chapter 7, p. 575, solution p. 626
 (cover pairs of Young's lattice); EC1 §3.21, Example 3.21.2(2),
@@ -377,7 +381,7 @@ p. 379, and Proposition 3.21.4, p. 382; R. P. Stanley, *Differential posets*, J.
 1 (1988), §1; S. Fomin, *Duality of graded graphs*, J. Algebraic Combin. 3
 (1994).
 
-*Needs:* §1.1; Tau Ceti `YoungDiagram.IsAddable`, `YoungDiagram.addables`,
+*Needs:* §1.1; DifferentialPosets §4.2; Tau Ceti `YoungDiagram.IsAddable`, `YoungDiagram.addables`,
 `YoungDiagram.mem_addables`, `YoungDiagram.addCell`, `YoungDiagram.card_addCell`,
 `YoungDiagram.isAddable_iff_rowLen`, `YoungDiagram.IsCorner`, `YoungDiagram.corners`,
 `YoungDiagram.erase`, `YoungDiagram.addCell_erase`, `YoungDiagram.erase_addCell`,
@@ -557,9 +561,9 @@ parts, multiplicity vectors and `n(λ)` (§1.1); products over part sizes in one
 many variables (§1.2); partitions by number of parts and Euler's recurrence (§2.1); the staircase
 shift for distinct parts (§2.2); the Durfee-square series at fixed side with a length marker and
 the two-variable Durfee identity (§2.3); the bridge between the rectangle carriers, transposition
-of a rectangle and boundary words (§3.1); the grading of Young's lattice, the description
-of its covers by addable cells, the counts of addable cells and of corners, and the cover-pair
-bijection (§4.1); the unimodality predicates (§5.1); double partitions, V-partitions
+of a rectangle and boundary words (§3.1); the instance `GradeMinOrder ℕ YoungDiagram`, the cover description as a
+named lemma, the counts of addable cells and of corners by distinct row lengths, and the
+cover-pair bijection (§4.1); the unimodality predicates (§5.1); double partitions, V-partitions
 and unimodal sequences of weight n (§§5.2–5.3).
 
 Taken from elsewhere, not restated:
@@ -584,11 +588,9 @@ Taken from elsewhere, not restated:
 - WordAndPermutationStatistics §1.3: inversions of words of given content and q-multinomial
   coefficients, in particular the inversion distribution of words with j letters 0 and k
   letters 1.
-- DifferentialPosets: differential posets, the 1-differential structure of Young's lattice and its
-  consequences. The order-theoretic facts about Young's lattice itself (its grading by the number
-  of cells, the description of its covers, and that a diagram has one more addable cell than
-  corners) are owned here, in §4.1; TableauAlgorithms §2.2 uses the
-  covers.
+- DifferentialPosets: differential posets and their consequences; from §4.2, that Young's
+  lattice is 1-differential, with its rank function, the description of its covers by addable
+  cells and corners, and `#(covers above μ) = #(covers below μ) + 1`.
 
 Outside this roadmap: plane partitions (PlanePartitions); tableaux and their enumeration
 (TableauAlgorithms, TableauEnumeration); the asymptotics of `p(n)` (PartitionFunctionAsymptotics);
@@ -650,6 +652,13 @@ entries (StirlingLahAndBellNumbers).
   `TauCeti.formalQPochhammerTail_one` (`TauCeti/RingTheory/QCalculus/FormalProduct.lean`),
   `Finset.inversions` (`TauCeti/Data/Finset/Inversions.lean`), `Nat.choose_succ_le_of_half_le`
   (`TauCeti/Data/Nat/Choose/Unimodal.lean`), `TauCeti.IsPeck` (`TauCeti/Order/Peck/Basic.lean`).
+
+### From DifferentialPosets
+
+Section 4.2 supplies `isDifferential_youngDiagram : IsDifferential YoungDiagram 1`: finite
+principal down-sets, a rank function vanishing at `∅` and rising by one along covers, and
+`{ν | μ ⋖ ν}.encard = {ν | ν ⋖ μ}.encard + 1`; its *Covers* step proves that the upper covers of
+`μ` are the `addCell μ c`, `c` addable, and the lower covers the `erase μ c`, `c` a corner.
 
 ### From PartitionFunctionAsymptotics
 

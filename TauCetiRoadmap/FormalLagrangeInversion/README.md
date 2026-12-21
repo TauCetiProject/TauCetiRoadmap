@@ -851,8 +851,8 @@ the determinant is `1`. Multiplying by `n` removes the exponent `n − k − 1`.
 ### 7.4 Rooted forests by parent functions
 
 *Needs:* [DirectedMatrixTreeAndBEST] 1.2; [LaplacianSpectraAndSpanningTrees] 2.1; Tau Ceti
-`TauCeti.IsArborescence`, `SimpleGraph.spanningTrees`; Mathlib `Relation.ReflTransGen`,
-`SimpleGraph.fromEdgeSet`, `SimpleGraph.IsTree`.
+`TauCeti.IsArborescence`, `SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests`; Mathlib
+`Relation.ReflTransGen`, `SimpleGraph.fromEdgeSet`, `SimpleGraph.IsTree`.
 
 **Definitions.** For `p : V → Option V` on a finite type `V`: `IsRootedForest p`, when the extension
 `o ↦ o.bind p` of `p` to `Option V` is an arborescence converging to `none` in the sense of

@@ -26,8 +26,9 @@ size and length of a multiplicity vector, and the row-index sum `n(λ)` with Sta
 for `p(n)` (§2.1); the staircase shift for distinct parts (§2.2); the Durfee-square series at a
 fixed side with a length marker, its value at marker `1`, and the two-variable Durfee identity
 (§2.3); the bridge between the two rectangle carriers, transposition of a rectangle, and the
-boundary word with its inversion count (§3.1); the grading of Young's lattice, its covers, the count
-of covers and the cover-pair bijection with its count (§4.1); the unimodality predicates with the
+boundary word with its inversion count (§3.1); the grading instance of Young's lattice, its covers as
+taken from DifferentialPosets §4.2, the counts of addable cells and corners by distinct row lengths,
+and the cover-pair bijection with its count (§4.1); the unimodality predicates with the
 valley criterion, the zero-padding bridge, log-concavity, symmetric rank sequences and the rows of
 Pascal's triangle (§5.1); double partitions, V-partitions, the sieve formula and Proposition 2.5.1
 (§5.2); Proposition 2.5.2 and Corollary 2.5.3 (§5.3).
@@ -339,12 +340,15 @@ instance instGradeMinOrderYoungDiagram : GradeMinOrder ℕ YoungDiagram where
     rw [h.eq_bot]
     simp
 
-/-- §4.1: the covers in Young's lattice add one addable cell. -/
+/-- §4.1: the covers in Young's lattice add one addable cell. This is the *Covers* step of
+DifferentialPosets §4.2, which proves it on the way to `isDifferential_youngDiagram` without naming
+it; it is named here for TableauAlgorithms §2.2. -/
 theorem covBy_iff {μ ν : YoungDiagram} :
     μ ⋖ ν ↔ ∃ c, μ.IsAddable c ∧ ν = μ.addCell c := by
   sorry
 
-/-- §4.1: the diagrams covering `μ` are counted by its addable cells. -/
+/-- §4.1: the diagrams covering `μ` are counted by its addable cells (again from the *Covers* step
+of DifferentialPosets §4.2). -/
 theorem natCard_covBy (μ : YoungDiagram) :
     Nat.card {ν // μ ⋖ ν} = #μ.addables := by
   sorry

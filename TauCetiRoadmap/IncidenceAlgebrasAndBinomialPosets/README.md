@@ -303,7 +303,7 @@ elements (equivalently `c_(k+2)(0̂, 1̂)` in `P̂`, `chainCount`), and define S
 - the forward differences satisfy `(Δ^i Z(P, ·))(2) = b_(i+2)` for every `i` (Mathlib `fwdDiff`
   with step `1`);
 - `Z(P, x) = 0` exactly when `P` is empty (`stanleyZeta_eq_zero_iff`); for nonempty `P`, `Z(P, x)`
-  has degree `ℓ(P)` (`Order.krullDim P`) and leading coefficient `b_(ℓ+2) / ℓ!`;
+  has degree `ℓ(P)` (`Order.krullDim P`; `stanleyZeta_degree`) and leading coefficient `b_(ℓ+2) / ℓ!`;
 - `Z(P, 2) = p` (`stanleyZeta_eval_two`);
 - `Z(P, 1) = 1 + μ_(P̂)(0̂, 1̂) = 1 + χ̃(Δ(P))` (`stanleyZeta_eval_one`);
 - for bounded `P` (`stanleyZeta_eq_zetaPoly`, `stanleyZeta_eval_int`): `Z(P, x) = Z(⊥, ⊤; x)`, the
@@ -453,7 +453,7 @@ SymbolicMethodAndCombinatorialClasses §1.4; StirlingLahAndBellNumbers §§1.1�
 
 For a finite bounded poset `P` with a grading and `n = ρ(⊤)`, define
 `χ_P = Σ_t μ(⊥, t) X^(n − ρ(t))` in `ℤ[X]` (`charPoly`, EC1 (3.39)); the exponents never truncate
-since `ρ(t) ≤ n`. The coefficient of `X^(n−k)` is the Whitney number of the first kind
+since `ρ(t) ≤ n`. For `0 ≤ k ≤ n`, the coefficient of `X^(n−k)` is the Whitney number of the first kind
 `w_k = Σ_(ρ(t) = k) μ(⊥, t)`.
 
 - **API.** `χ` is invariant under order isomorphisms (the grading is unique by

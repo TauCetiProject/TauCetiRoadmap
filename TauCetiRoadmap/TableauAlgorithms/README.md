@@ -433,7 +433,7 @@ The covers `μ ⋖ ν` of Young's lattice are the pairs `ν = μ.addCell c` with
 Deduce that the linear extensions of the skew cells, the saturated chains and the standard skew
 tableaux of shape `λ/μ` are equinumerous, and that the saturated chains from `⊥` to `μ` and the cone
 paths to `μ` both number `f^μ`. The count of the chains from `⊥` to `μ` is also obtained in
-DifferentialPosets, by recursion on the corners of `μ`; the equivalence here refines it.
+DifferentialPosets §4.3, by recursion on the corners of `μ`; the equivalence here refines it.
 
 *Source:* Adin–Roichman, Definition 2.3 and §2.5 (linear extensions, chains in Young's lattice,
 ballot sequences and lattice paths, with the skew case); EC2 Prop. 7.10.3; Axiom

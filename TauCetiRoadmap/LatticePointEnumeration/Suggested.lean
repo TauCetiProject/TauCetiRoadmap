@@ -477,6 +477,7 @@ def latticeCount (P : Set (ι → ℝ)) (m : ℕ) : ℕ :=
 def relintLatticeCount (P : Set (ι → ℝ)) (m : ℕ) : ℕ :=
   Nat.card {z : ι → ℤ // (fun i => (z i : ℝ)) ∈ (m : ℝ) • intrinsicInterior ℝ P}
 
+omit [Fintype ι] in
 /-- §5.2, a sanity check of `latticeCount` at `m = 0`: the `0`-th dilate of a nonempty set is
 `{0}`, with one integer point. -/
 theorem latticeCount_zero {P : Set (ι → ℝ)} (hne : P.Nonempty) :

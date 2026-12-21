@@ -494,7 +494,7 @@ variable {R : Type*} [CommRing R]
 theorem isUnit_coe_lagrangeSolution (u : R⟦X⟧ˣ) :
     IsUnit ((lagrangeSolution (u : R⟦X⟧) : R⟦X⟧) : R⸨X⸩) :=
   LaurentSeries.isUnit_coe_of_isUnit_coeff_one (constantCoeff_lagrangeSolution _)
-    (by simpa [coeff_one_lagrangeSolution] using (PowerSeries.isUnit_iff_constantCoeff.mp u.isUnit))
+    (by simp [coeff_one_lagrangeSolution])
 
 /-- 4.5: **Lagrange inversion for Laurent series** (Stanley EC2, Theorem 5.4.2, (5.55), and
 Corollary 5.4.3, (5.65); Gessel, Theorem 2.1.1, (2.1.1)), over a commutative ring: if

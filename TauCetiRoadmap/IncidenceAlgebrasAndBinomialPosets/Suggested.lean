@@ -261,7 +261,8 @@ theorem stanleyZeta_eval_nat (n : ℕ) (hn : 2 ≤ n) :
     (stanleyZeta P).eval (n : ℚ) = Nat.card {f : Fin (n - 1) → P // Monotone f} := by
   sorry
 
-/-- §2.2 `Z(P, 2) = #P`. -/
+/-- §2.2 `Z(P, 2) = #P`; a sanity check of the definition, a special case of
+`stanleyZeta_eval_nat`. -/
 theorem stanleyZeta_eval_two : (stanleyZeta P).eval 2 = Fintype.card P := by
   sorry
 
@@ -272,6 +273,12 @@ theorem stanleyZeta_eval_one [LocallyFiniteOrder (WithBot (WithTop P))] :
 
 /-- §2.2 `Z(P, x) = 0` exactly when `P` is empty. -/
 theorem stanleyZeta_eq_zero_iff : stanleyZeta P = 0 ↔ IsEmpty P := by
+  sorry
+
+/-- §2.2 Prop. 3.12.1(a): for nonempty `P`, `Z(P, x)` has degree `ℓ(P)`, the length of the
+longest chain. -/
+theorem stanleyZeta_degree [Nonempty P] :
+    (stanleyZeta P).degree.map (fun n : ℕ => (n : ℕ∞)) = Order.krullDim P := by
   sorry
 
 /-- §2.2 Prop. 3.12.1(c): for bounded `P`, Stanley's zeta polynomial is the pair polynomial
@@ -422,7 +429,7 @@ structure IsBinomialPoset (P : Type*) [PartialOrder P] [OrderBot P] [LocallyFini
 
 variable {P : Type*} [PartialOrder P] [OrderBot P] [LocallyFiniteOrder P] [GradeMinOrder ℕ P]
 
-/-- §4.1 `B(0) = B(1) = 1`. -/
+/-- §4.1 `B(0) = B(1) = 1`; a sanity check of the definition. -/
 theorem IsBinomialPoset.factorial_zero_one {B : ℕ → ℕ} (h : IsBinomialPoset P B) :
     B 0 = 1 ∧ B 1 = 1 := by
   sorry

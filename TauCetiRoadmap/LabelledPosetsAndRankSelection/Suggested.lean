@@ -303,12 +303,12 @@ def UniformlyGraded : Prop :=
 
 /-- §2.4, [EC1, Cor. 3.15.13]: for a natural labelling `W_P` is monic of degree
 `(p choose 2) - δ(P)`. -/
-theorem comajPoly_monic_natDegree {γ : P → ℕ} (hγ : StrictMono γ) :
+theorem comajPoly_monic_natDegree {γ : P → ℕ} (hγ : StrictMono γ) (hγi : Function.Injective γ) :
     (comajPoly γ).Monic ∧ (comajPoly γ).natDegree = (Fintype.card P).choose 2 - heightSum P := by
   sorry
 
 /-- §2.4, [EC1, Thm. 3.15.16]: the δ-chain condition holds iff `W_P` is palindromic. -/
-theorem deltaChain_iff_reflect {γ : P → ℕ} (hγ : StrictMono γ) :
+theorem deltaChain_iff_reflect {γ : P → ℕ} (hγ : StrictMono γ) (hγi : Function.Injective γ) :
     DeltaChain P ↔
       (comajPoly γ).reflect ((Fintype.card P).choose 2 - heightSum P) = comajPoly γ := by
   sorry
