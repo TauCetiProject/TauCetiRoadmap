@@ -579,9 +579,9 @@ criterion.
 
 ### From InductionRestriction
 
-Sections 7.2–7.3 supply projective representations and factor sets (§7.2)
-and twisted group algebras (§7.3), respectively.
-A Drinfeld twist of the coproduct is not a twisted group-algebra multiplication.
+Section 7.2 supplies the projective representations and factor sets consumed
+in §3.3. Section 7.3 is cited only for comparison: its twisted group-algebra
+multiplication differs from a Drinfeld twist of the coproduct.
 
 ### From FiniteTensorAndExactModuleCategories
 
