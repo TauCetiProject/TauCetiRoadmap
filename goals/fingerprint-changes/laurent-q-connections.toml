@@ -1,7 +1,7 @@
 [[section]]
 key = "HabiroCohomologyFoundations.1.23"
 from_fp = "401b22f97c46"
-to_fp = "c23e035281ef"
+to_fp = "0e7a9ea7d2c9"
 fp_rule = 1
 kind = "strengthened"
 note = "Require compatibility of the lattice action with coefficient change."
@@ -21,14 +21,6 @@ to_fp = "e607ef3d3456"
 fp_rule = 1
 kind = "editorial"
 note = "Spell out the generator action in the same skew group ring equivalence."
-
-[[section]]
-key = "HabiroCohomologyFoundations.7.2"
-from_fp = "4593c16f68ba"
-to_fp = "ad9710c2c2ce"
-fp_rule = 1
-kind = "editorial"
-note = "Use the library name for the same coordinate scaling."
 
 [[section]]
 key = "QDifferenceIsomonodromy.0.1"
