@@ -2450,7 +2450,15 @@ on a stable lattice `T` by inverse image and on `W=V/T` by image. Away from `p` 
 rational condition and its propagated lattice and discrete conditions. The raw unramified condition
 on a finite quotient may differ. Give coefficient and restriction compatibility.
 
-For de Rham `V` use the finite-complex comparison of NoncommutativeAndEquivariantIwasawa §F.6.
+Use the finite-complex comparison of NoncommutativeAndEquivariantIwasawa §F.6 for de Rham `V`.
+In particular, for crystalline `V` over finite `K/ℚ_p`, that comparison supplies the exact sequence
+
+```text
+0 → H⁰(K,V) → D_cris(V) → D_cris(V) ⊕ D_dR(V)/Fil⁰ → H¹_f(K,V) → 0,
+x ↦ ((1−φ)x, x mod Fil⁰).
+```
+
+Here `1−φ` is `ℚ_p`-linear and is generally not `K₀`-linear.
 At finite `K/ℚ_p` use its rational dimension formula and exact-annihilator theorem for `V` and
 `V*(1)`. Use propagation through `T→V→W` and the corresponding dual coefficient maps for duality
 compatibility. Compute the values on `ℚ_p` and `ℚ_p(1)` over finite `K/ℚ_p` by the unramified

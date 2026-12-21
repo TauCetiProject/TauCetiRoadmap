@@ -25,7 +25,7 @@ note = "Adds the maximal-period criterion for crystallinity for arbitrary linear
 [[section]]
 key = "SelmerIwasawaCohomology.4.9"
 from_fp = "be8c93f1607c"
-to_fp = "9003a4b04623"
+to_fp = "cd6e88b7296f"
 fp_rule = 1
 kind = "strengthened"
 note = "Adds the lattice rank and propagated finite-quotient count, including at p = 2."
