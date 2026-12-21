@@ -13,16 +13,17 @@ specification.
 Stated here, against the pinned Mathlib and Tau Ceti: the class-two quotients `G^2` and `G^2(ℓ)`
 (0.1), the product decomposition (0.2), the cup-product comparison (0.3), admissibility of an
 imaginary quadratic field at `ℓ` and of the five fields (3.2), and the theorems of Layer 3: KP
-Thm. 1.2 (with its odd and dyadic halves, 1.7 and 2.9), Cor. 1.3, Thm. 1.1, Thm. 8.1, the part of
-Thm. 1.4 about `χ₋₁`, and Cor. 1.5.
+Thm. 1.2 (with its odd and dyadic halves, 1.7 and 2.9), Cor. 1.3, Thm. 1.1, Thm. 8.1 with its
+consequence for `ker χ₋₁` over every number field, Thm. 1.4, and Cor. 1.5.
 
 Not stated here: the vertices, characters, labels, auxiliary fields `K(S₀, m)` and groups
 `H(S₀, m)` of Layers 1 and 2, and the statements that `G_K^2(ℓ)` is a weakly Rado group. They are
 specified in `README.md`; their Lean forms are instances of DecoratedRadoGroups' `DecoratedGraph`
 and `TwoNilpotentGroupOn`, which are roadmap signatures and not yet Tau Ceti declarations, and the
 Kummer and Frobenius coordinates need the arithmetic of ClassFieldTheory. Also not stated: 0.4,
-which uses DecoratedRadoGroups' `IsFreeOnAbelianization`, and the part of Thm. 1.4 about the
-cyclotomic character, which is DecoratedRadoGroups' `map_ker_χOne` for the group of 1.3 and 2.6.
+which uses DecoratedRadoGroups' `IsFreeOnAbelianization`. The cyclotomic half of Thm. 1.4,
+`map_ker_cyc`, is stated through Mathlib's `cyclotomicCharacter`; its proof applies
+DecoratedRadoGroups' `map_ker_χOne` to the groups of 1.3 and 2.6.
 
 Suggested home: `TauCeti/NumberTheory/NumberField/ClassTwoGaloisGroup/`, with Layer 0 in
 `TauCeti/Topology/Algebra/Group/Profinite/ClassTwo/`.
@@ -115,7 +116,8 @@ end Admissible
 
 section Theorems
 
-/-- **KP Thm. 6.6** (1.7). -/
+/-- **KP Thm. 6.6** (1.7): the odd half of Theorem 1.2, a milestone from which
+`nonempty_continuousMulEquiv_classTwoProP` is assembled (3.1). -/
 theorem nonempty_continuousMulEquiv_classTwoProP_of_odd (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : ℓ ≠ 2)
     (K₁ K₂ : Type*) [Field K₁] [NumberField K₁] [IsTotallyComplex K₁] [Field K₂]
     [NumberField K₂] [IsTotallyComplex K₂] (h₁ : Module.finrank ℚ K₁ = 2)
@@ -124,7 +126,8 @@ theorem nonempty_continuousMulEquiv_classTwoProP_of_odd (ℓ : ℕ) [Fact ℓ.Pr
       classTwoProP (Field.absoluteGaloisGroup K₂) ℓ) :=
   sorry
 
-/-- **KP Thm. 7.10** (2.9). -/
+/-- **KP Thm. 7.10** (2.9): the dyadic half of Theorem 1.2, a milestone from which
+`nonempty_continuousMulEquiv_classTwoProP` is assembled (3.1). -/
 theorem nonempty_continuousMulEquiv_classTwoProP_two
     (K₁ K₂ : Type*) [Field K₁] [NumberField K₁] [IsTotallyComplex K₁] [Field K₂]
     [NumberField K₂] [IsTotallyComplex K₂] (h₁ : Module.finrank ℚ K₁ = 2)
@@ -198,10 +201,9 @@ theorem isChiNegOne_of_cup
     IsChiNegOne χ₀ :=
   sorry
 
-/-- **KP Thm. 1.4(b)**, the part about `χ₋₁` (3.5): for `K` imaginary quadratic and admissible at
-`2`, every automorphism of `G_K^2(2)` preserves the kernel of `χ₋₁`. -/
-theorem map_ker_chiNegOne [IsTotallyComplex K] (hK : Module.finrank ℚ K = 2)
-    (hK2 : IsAdmissible 2 K)
+/-- **KP Thm. 8.1, in particular** (3.4), which gives the `χ₋₁` half of KP Thm. 1.4(b) (3.5): for
+every number field `K`, every automorphism of `G_K^2(2)` preserves the kernel of `χ₋₁`. -/
+theorem map_ker_chiNegOne
     (χ : classTwoProP (Field.absoluteGaloisGroup K) 2 →ₜ* Multiplicative (ZMod 2))
     (hχ : ∀ σ : Field.absoluteGaloisGroup K,
       χ (toClassTwoProP (Field.absoluteGaloisGroup K) 2 σ) = 1 ↔
@@ -209,6 +211,19 @@ theorem map_ker_chiNegOne [IsTotallyComplex K] (hK : Module.finrank ℚ K = 2)
     (α : classTwoProP (Field.absoluteGaloisGroup K) 2 ≃ₜ*
       classTwoProP (Field.absoluteGaloisGroup K) 2) :
     (χ.toMonoidHom.ker).map α.toMulEquiv.toMonoidHom = χ.toMonoidHom.ker :=
+  sorry
+
+/-- **KP Thm. 1.4**, the cyclotomic half (3.5; 1.7, 2.9): for `K` imaginary quadratic and
+admissible at `ℓ`, every automorphism of `G_K^2(ℓ)` preserves `ker π_cyc`. The subgroup `N` is
+`ker π_cyc`, described by its preimage in `G_K`: the `σ` whose `ℓ`-adic cyclotomic character has
+finite order in `ℤ_ℓ^×`. -/
+theorem map_ker_cyc (ℓ : ℕ) [Fact ℓ.Prime] [IsTotallyComplex K] (hK : Module.finrank ℚ K = 2)
+    (hKℓ : IsAdmissible ℓ K) (N : Subgroup (classTwoProP (Field.absoluteGaloisGroup K) ℓ))
+    (hN : ∀ σ : Field.absoluteGaloisGroup K, toClassTwoProP _ ℓ σ ∈ N ↔
+      IsOfFinOrder (cyclotomicCharacter (AlgebraicClosure K) ℓ (galAct σ).toRingEquiv))
+    (α : classTwoProP (Field.absoluteGaloisGroup K) ℓ ≃ₜ*
+      classTwoProP (Field.absoluteGaloisGroup K) ℓ) :
+    N.map α.toMulEquiv.toMonoidHom = N :=
   sorry
 
 /-- **KP Cor. 1.5** (3.6): `G^2` of `ℚ(√−7)` is not isomorphic to `G^2` of any of the five fields

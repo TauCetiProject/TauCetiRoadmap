@@ -10,10 +10,11 @@ isomorphic to `ℚ₃(ζ₃)`. Since a profinite group of nilpotency class at mo
 its maximal pro-`ℓ` quotients, the full groups `G_K^2` of `ℚ(√−11)`, `ℚ(√−19)`, `ℚ(√−43)`,
 `ℚ(√−67)` and `ℚ(√−163)` are all isomorphic, so two non-isomorphic number fields can have
 isomorphic two-step nilpotent Galois groups. The condition at `2` cannot be dropped: `G^2` of
-`ℚ(√−7)` is not isomorphic to those five. The reason is a positive result, that a group-theoretic
-property of characters singles out the quadratic character `χ₋₁` of `K(√−1)/K`, so that its
-kernel and the kernel of the cyclotomic character are preserved by every automorphism of
-`G_K^2(ℓ)`.
+`ℚ(√−7)` is not isomorphic to those five. The reason is a positive result: for every number field
+`K`, a group-theoretic property of characters singles out the quadratic character `χ₋₁` of
+`K(√−1)/K`, so its kernel is preserved by every automorphism of `G_K^2(2)`. Independently, for the
+fields of the theorem the kernel of the cyclotomic character is preserved by every automorphism of
+`G_K^2(ℓ)`, a property of weakly Rado groups.
 
 The proof attaches to `G_K^2(ℓ)` the data of DecoratedRadoGroups: the vertices are the places `v`
 of `K` with `q(v) ≡ 1 mod ℓ` together with the cyclotomic and anticyclotomic `ℤ_ℓ`-extensions,
@@ -25,15 +26,15 @@ Rado. DecoratedRadoGroups then supplies the isomorphism.
 
 The roadmap consumes DecoratedRadoGroups, for decorated graphs, the groups on `(Ω, f, g)` and the
 isomorphism and characteristic-kernel theorems; ClassFieldTheory, for global and local reciprocity,
-local invariants and Hilbert reciprocity; ArithmeticGaloisDuality, for the local–global principle in
-degree two with its dyadic exception; and Tau Ceti's Chebotarev density theorem, maximal pro-`p`
-quotients and tame presentation.
+local invariants and Hilbert reciprocity; GlobalNumberFields, for ray class groups and their exact
+sequence; ArithmeticGaloisDuality, for the local–global principle in degree two with its dyadic
+exception; and Tau Ceti's Chebotarev density theorem, maximal pro-`p` quotients and tame
+presentation.
 
 Layer 0 is group theory: the class-two quotients, the product decomposition of pronilpotent groups,
 and inflation from abelian quotients, with the consequence for cup products and Tate's vanishing.
-Layer 1 shows that `G_K^2(ℓ)` is a weakly Rado group for odd `ℓ` (KP §6), Layer 2 does the same at
-`ℓ = 2` (KP §7), and Layer 3 proves the theorems of KP §8 and verifies the hypotheses for the five
-fields.
+Layer 1 shows that `G_K^2(ℓ)` is a weakly Rado group for odd `ℓ`, Layer 2 does the same at
+`ℓ = 2`, and Layer 3 proves the theorems and verifies the hypotheses for the five fields.
 
 ## Conventions
 
@@ -56,7 +57,7 @@ fields.
   (ClassFieldTheory, Conventions C.6), defined up to conjugacy and inertia; for a place `𝔚` above `w`
   of a finite Galois extension unramified at `w`, `Frob_𝔚` is the element. `σ_w` is a generator of the
   image of tame inertia at `w` with `π_w(σ_w) = 1`, and `[Frob_w, σ_w] = σ_w^{q(w)−1}` (Tau Ceti
-  `iwasawaSigma_mul_iwasawaTau_mul_inv`).
+  `TauCeti.iwasawaSigma_mul_iwasawaTau_mul_inv`).
 - **Logarithm and labels.** A logarithm normalization `log_ℓ : 1 + qℤ_ℓ ≅ ℤ_ℓ` (`q = ℓ` for odd `ℓ`,
   `q = 4` for `ℓ = 2`) is fixed, as in DecoratedRadoGroups (Conventions, *Logarithm*); every
   statement holds for each. Labels are DecoratedRadoGroups' order-free labels, defined by
@@ -66,8 +67,12 @@ fields.
 - **Characters and symbols.** `π_fcyc : G_K → ℤ_ℓ^×` is the `ℓ`-adic cyclotomic character, and
   `π_cyc` its projection to the principal units `1 + qℤ_ℓ` (dividing by the Teichmüller part for odd
   `ℓ`, by `±1` for `ℓ = 2`). For `a ∈ K^×`, `χ_a : G_K → 𝔽₂` is the Kummer character of `K(√a)/K`
-  (Tau Ceti `TauCeti.kummerCharacter`). Hilbert symbols `(a, b)_w` are written additively, with values
-  in `𝔽₂`; `χ_a(Art_w(b)) = (a, b)_w` (ClassFieldTheory §14.1).
+  (Tau Ceti `TauCeti.kummerCharacter`, in
+  `FieldTheory/GaloisCohomology/MuTwo/KummerCharacter.lean`).
+  Hilbert symbols `(a, b)_w` are written additively, with values in `𝔽₂`;
+  `χ_a(Art_w(b)) = (a, b)_w`: ClassFieldTheory §6.1 (Tau Ceti
+  `TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_hilbertSymbol`, on the layer `K_w(√a)`,
+  against the symbol of §5.1), with §7.1 for the absolute Artin map.
 - **Roots of unity.** For the Kummer coordinates of 1.5 and 2.8 a primitive root of unity `ζ` of
   order `ℓ^N` is fixed in `K̄`, and `μ_{ℓ^k}` is identified with `ℤ/ℓ^k` for `k ≤ N` by
   `i_k(ζ^{ℓ^{N−k}}) = 1`; these identifications are compatible with reduction.
@@ -78,14 +83,13 @@ fields.
 
 For a profinite group `G`: `λ_2 = TauCeti.pLowerCentralSeries 0 G 2` is a closed normal subgroup, and
 `G^2 = G/λ_2` is a profinite group of class at most `2`, through which every continuous homomorphism
-from `G` to a topological group of class at most `2` factors uniquely
-(`classTwoQuotient.lift`). `G^2(ℓ)` is pro-`ℓ` of class at most `2` and has the same universal
-property for pro-`ℓ` targets of class at most `2`; it is also `G(ℓ)/λ_2(G(ℓ))`
-(`nonempty_classTwoProP_equiv`), since both are universal for the same targets. Both constructions are
-functorial for continuous homomorphisms, and isomorphisms of topological groups induce
-isomorphisms. For a field `K`, the fixed field `K^2` of `λ_2(G_K)` is the compositum of the finite
-Galois extensions of `K` with Galois group of class at most `2`, and `Gal(K^2/K) ≅ G_K^2` (Mathlib's
-`InfiniteGalois` correspondence).
+from `G` to a topological group of class at most `2` factors uniquely. `G^2(ℓ)` is pro-`ℓ` of
+class at most `2` and has the same universal property for pro-`ℓ` targets of class at most `2`; it
+is also `G(ℓ)/λ_2(G(ℓ))` (`nonempty_classTwoProP_equiv`), since both are universal for the same
+targets. Both constructions are functorial for continuous homomorphisms, and isomorphisms of
+topological groups induce isomorphisms. For a field `K`, the fixed field `K^2` of `λ_2(G_K)` is the
+compositum of the finite Galois extensions of `K` with Galois group of class at most `2`, and
+`Gal(K^2/K) ≅ G_K^2` (Mathlib's `InfiniteGalois` correspondence).
 
 *Needs:* Tau Ceti `TauCeti.pLowerCentralSeries`, `TauCeti.maximalProPQuotient`,
 `TauCeti.existsUnique_continuousMonoidHom_maximalProPQuotient`; Mathlib `InfiniteGalois`.
@@ -115,7 +119,7 @@ isomorphism `G_{K₁}^2 ≅ G_{K₂}^2` induces isomorphisms `G_{K₁}^2(ℓ) �
 
 ### 0.3 Inflation from abelian quotients
 
-Let `G` be profinite, `ρ : G → A` a continuous surjection onto a profinite abelian group, and `B`
+Let `G` be profinite, `ρ : G → A` a continuous homomorphism to a profinite abelian group, and `B`
 a finite abelian group or `ℤ_ℓ`, with trivial action. For `c ∈ H²(A, B)` (continuous cochains):
 
 1. `ρ^* c = 0` in `H²(G, B)` if and only if `ρ` lifts to a continuous homomorphism `G → E_c`, where
@@ -123,8 +127,8 @@ a finite abelian group or `ℤ_ℓ`, with trivial action. For `c ∈ H²(A, B)` 
    `TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv`).
 2. `E_c` has class at most `2`, and is pro-`ℓ` when `A` and `B` are. Hence the inflation of `c` to
    `G` vanishes if and only if its inflation to `G^2` vanishes, and, when `A` and `B` are pro-`ℓ`, if
-   and only if its inflation to `G^2(ℓ)` vanishes (`inflation_eq_zero_iff_classTwo`). A lift to
-   `E_c` factors through `G^2` (resp. `G^2(ℓ)`) by 0.1.
+   and only if its inflation to `G^2(ℓ)` vanishes. A lift to `E_c` factors through `G^2` (resp.
+   `G^2(ℓ)`) by 0.1.
 3. **Cup products of characters.** For continuous `χ, χ' : G → ℤ/n`, `χ ∪ χ' = 0` in `H²(G, ℤ/n)`
    if and only if the same holds for the induced characters of `G^2`, and, for `n = ℓ^k`, of
    `G^2(ℓ)` (`isContCoboundary_cup_comp_iff`): apply 2 to `A = ℤ/n × ℤ/n` and the cup class of the two
@@ -155,7 +159,7 @@ group is its `ℓ`-primary part.
 *Needs:* §0.3; DecoratedRadoGroups §4.4, §4.5; ArithmeticGaloisRepresentations §7.6; ProfiniteCohomology
 §4.3, §5.3.
 
-## Layer 1: odd `ℓ` (KP §6)
+## Layer 1: odd `ℓ`
 
 Throughout, `ℓ` is odd and `K` is admissible at `ℓ`. The pro-`ℓ` part of `𝒪_K^×` is trivial: the
 only roots of unity of an imaginary quadratic field have order dividing `4` or `6`, and `ζ₃ ∈ K`
@@ -174,7 +178,8 @@ every choice. `π_{v_ℓ(1)} = log_ℓ ∘ π_cyc : G_K ↠ ℤ_ℓ` (surjective
 cyclotomic `ℤ_ℓ`-extension of `ℚ`), and `π_{v_ℓ(2)} : G_K ↠ ℤ_ℓ` is a fixed anticyclotomic character
 (complex conjugation acts on it by `−1`).
 
-*Needs:* ClassFieldTheory §11.1, §13.1; Tau Ceti `NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
+*Needs:* GlobalNumberFields Layer 2; ClassFieldTheory §11.1, §13.1; Tau Ceti
+`NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
 
 **Checks.**
 
@@ -230,7 +235,8 @@ side is `λ(x, w)` by the normalization of `θ_w`. With `x = v_ℓ(1)` this is (
 `λ(v_ℓ(1), w) = log_ℓ(q(w)) mod ℓ^{f(w)} = logLabel(f(w), g(w))`. The graph `Φ_{S_K}` of DecoratedRadoGroups
 §5.3 therefore has `λ(x, y) = π_x(Frob_y)` for all `x ≠ y`, `y` finite.
 
-*Needs:* §1.3; DecoratedRadoGroups §5.3, §5.5, §5.7; Tau Ceti `iwasawaSigma_mul_iwasawaTau_mul_inv`.
+*Needs:* §1.3; DecoratedRadoGroups §5.3, §5.5, §5.7; Tau Ceti
+`TauCeti.iwasawaSigma_mul_iwasawaTau_mul_inv`.
 
 **Checks.**
 
@@ -320,7 +326,7 @@ DecoratedRadoGroups §5.10, `ker(π_cyc : G_K^2(ℓ) → 1 + ℓℤ_ℓ)` is pre
 
 *Needs:* §§1.3, 1.6; DecoratedRadoGroups §5.9, §5.10.
 
-## Layer 2: `ℓ = 2` (KP §7)
+## Layer 2: `ℓ = 2`
 
 Throughout, `K` is admissible at `2`: imaginary quadratic, `h` odd, `2` inert, so `K₂ ≅ ℚ₄`, the
 unramified quadratic extension of `ℚ₂`, and `K ≠ ℚ(i)`. The `2`-part of `𝒪_K^×` is `{±1}`. `K` is
@@ -339,8 +345,14 @@ genus theory these are the fields `ℚ(√−p)`, `p ≡ 3 mod 8` prime; that eq
 ```
 
 So `u₀` is the unramified class (it pairs trivially with every unit and nontrivially with `2`), and the
-pairing is nondegenerate on `⟨ε, −1⟩`. Proof by computation in `ℚ₄ = ℚ₂(√5)`: square classes of units
-depend only on the class mod `8`, and `(−1, −1) = 0` since `−1 = ζ₃ + ζ₃²` is a sum of two squares.
+pairing is nondegenerate on `⟨ε, −1⟩`. Proof by computation in `ℚ₄ = ℚ₂(√5)`: square classes of
+units depend only on the class mod `8`, and `(−1, −1) = 0` since `−1 = ζ₃ + ζ₃²` is a sum of two
+squares.
+
+An identification `K₂ = ℚ₂(√5)`, that is a square root `√5` of `5` in `K₂`, is fixed once and for
+all. The other one replaces `ε` by `2 − √5 = −ε^{−1}`, of the class of `−ε`, and so changes which
+generator of a prime of level `1` is normalized in 2.4; every statement below holds for either
+choice.
 
 *Needs:* ClassFieldTheory §5.1, §14.1.
 
@@ -408,13 +420,15 @@ character of it, so such a character exists, and `(π_{v₂(1)}, π_{v₂(2)})` 
 onto `ℤ₂²`. Moreover `π_fcyc = (−1)^{π_{v₂(2)}} · log₂^{−1}(π_{v₂(1)})`: the sign of `π_fcyc(σ)` is `−1`
 exactly when `σ(i) = −i`, that is when `χ₋₁(σ) = 1`.
 
-*Needs:* §§2.1, 2.3; ClassFieldTheory §7.1, §11.1, §13.1, §14.1; ProfiniteCohomology §9.8.
+*Needs:* §§2.1, 2.3; GlobalNumberFields Layer 2; ClassFieldTheory §6.1, §7.1, §11.1, §13.1, §14.1;
+ProfiniteCohomology §9.8.
 
 **Checks.**
 
-- `K = ℚ(√−11)`: the prime `((1 + √−11)/2)` has norm `3`, `f = 1`; its normalized generator is
-  `−(1 + √−11)/2`, while `(1 − √−11)/2` is already normalized. The prime `((3 + √−11)/2)` has norm `5`,
-  `f = 2`, and `(3 + √−11)/2` is normalized.
+- `K = ℚ(√−11)`, with `√5 ∈ K₂` chosen so that `(1 + √−11)/2 ≡ (1 − √5)/2 mod 2`: the prime
+  `((1 + √−11)/2)` has norm `3`, `f = 1`; its normalized generator is `−(1 + √−11)/2`, while
+  `(1 − √−11)/2` is already normalized (with the other `√5`, the signs are exchanged). The prime
+  `((3 + √−11)/2)` has norm `5`, `f = 2`, and `(3 + √−11)/2` is normalized for either choice.
 - For `f(v) = 1` the unramified-outside-`v` extension is trivial (`2^{f(v)−1} = 1`), so the construction
   of KP's proof yields a character unramified at `v`; `χ_{α_v}` is ramified at `v`.
 
@@ -423,7 +437,7 @@ exactly when `σ(i) = −i`, that is when `χ₋₁(σ) = 1`.
 [KP Prop. 7.5]. `π_•` factors through `G_K(2)` and identifies `G_K(2)^ab` with
 `ℤ₂² × ∏_{v∈Ω_fin} ℤ/2^{f(v)}`. The proof of 1.2 applies, with 2.4 for the places above `2`.
 
-*Needs:* §2.4.
+*Needs:* §2.4; GlobalNumberFields Layer 2; ClassFieldTheory §11.1, §13.1.
 
 ### 2.6 `G_K^2(2)` is a reciprocity group
 
@@ -440,14 +454,15 @@ exactly when `σ(i) = −i`, that is when `χ₋₁(σ) = 1`.
 `λ(w, v) mod 2 = (α_v, α_w)_v`; Hilbert reciprocity leaves the dyadic term, which by 2.4(1–2) and 2.1 is
 `x_v x_w (ε, ε)₂ = [f(v) = 1][f(w) = 1]`.
 
-*Needs:* §§0.3, 2.3, 2.4, 2.5; DecoratedRadoGroups §1.2, §5.2, §5.3, §5.5, §5.7; ClassFieldTheory §14.1;
-Tau Ceti `iwasawaSigma_mul_iwasawaTau_mul_inv`.
+*Needs:* §§0.3, 2.3, 2.4, 2.5; DecoratedRadoGroups §1.2, §5.2, §5.3, §5.5, §5.7; ClassFieldTheory
+§6.1, §14.1; Tau Ceti `TauCeti.iwasawaSigma_mul_iwasawaTau_mul_inv`.
 
 **Checks.**
 
-- `K = ℚ(√−11)`, `v = ((1 + √−11)/2)` with `α_v = −(1 + √−11)/2` and `w = ((1 − √−11)/2)` with
-  `α_w = (1 − √−11)/2`, both of norm `3` and level `1`: `χ_{α_v}(Frob_w) = 1` and `χ_{α_w}(Frob_v) = 0`,
-  sum `1`. With `w` replaced by `((3 + √−11)/2)` (norm `5`, level `2`) both are `0`.
+- `K = ℚ(√−11)` with `√5` as in the Check of 2.4, `v = ((1 + √−11)/2)` with
+  `α_v = −(1 + √−11)/2` and `w = ((1 − √−11)/2)` with `α_w = (1 − √−11)/2`, both of norm `3` and
+  level `1`: `χ_{α_v}(Frob_w) = 1` and `χ_{α_w}(Frob_v) = 0`, sum `1` (with the other `√5` the two
+  values are exchanged). With `w` replaced by `((3 + √−11)/2)` (norm `5`, level `2`) both are `0`.
 - For normalized generators of about `3000` pairs of primes of small norm in each of `ℚ(√−11)`,
   `ℚ(√−59)` and `ℚ(√−83)` (`h = 1, 3, 3`), `χ_{α_v}(Frob_w) + χ_{α_w}(Frob_v) = [f(v) = f(w) = 1]`.
 
@@ -500,10 +515,10 @@ factor `2^{1+|S₀|}`, and the cyclotomic coordinate is taken modulo `2^{2m+1}` 
 
 **Checks.**
 
-- `S₀ = {s}`, `f(s) = 1`, `m = 1`: `K(S₀, 1) = K(ζ₈, √α_s)`, of degree `8 = |H| = 2^{2+3+1−1−1}`, while
-  `|P| = 32`.
+- `S₀ = {s}`, `f(s) = 1`, `m = 1`: `K(S₀, 1) = K(ζ₈, √α_s)`, of degree
+  `8 = |H| = 2^{2+3+1−2−1}`, while `|P| = 32`.
 - `S₀ = {s}`, `f(s) ≥ 2`, `m = 2`: `[K(ζ₃₂) : K] = 16`, then factors `2` (`π_{v₂(2)} mod 4` beyond
-  `χ₋₁`), `4` (`π_s mod 4`) and `2` (`α_s^{1/4}` over `K(√α_s)`): `256 = |H| = 2^{4+5+2−1−1}`.
+  `χ₋₁`), `4` (`π_s mod 4`) and `2` (`α_s^{1/4}` over `K(√α_s)`): `256 = |H| = 2^{4+5+2−2−1}`.
 - For two `s, t` with `f ≥ 2` in `ℚ(√−11)`, `ℚ(√−59)`, `ℚ(√−83)`, all `16` values of the quartic residue
   symbols `((α_s/v)₄, (α_t/v)₄)` occur at primes `v` with `q(v) ≡ 1 mod 4`: there is no relation among
   Kummer coordinates beyond `κ ≡ ρ mod 2`.
@@ -548,7 +563,7 @@ preserved by every automorphism of `G_K^2(2)`.
 
 *Needs:* §§2.6, 2.8; DecoratedRadoGroups §5.9, §5.10.
 
-## Layer 3: the theorems (KP §8)
+## Layer 3: the theorems
 
 ### 3.1 Theorem 1.2
 
@@ -561,10 +576,12 @@ preserved by every automorphism of `G_K^2(2)`.
 ### 3.2 The five fields
 
 For `p ∈ {11, 19, 43, 67, 163}`, `K = ℚ(√−p)` is admissible at every prime `ℓ`
-(`isAdmissible_of_discr`): `h = 1` (Tau Ceti `NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`);
-`p ≡ 3 mod 8`, so `2` is inert; and `3` is unramified in `K`, so `K ⊗ ℚ₃` contains no `ζ₃`.
+(`isAdmissible_of_discr`): `h = 1` (Tau Ceti
+`TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`); `p ≡ 3 mod 8`, so `2` is
+inert; and `3` is unramified in `K`, so `K ⊗ ℚ₃` contains no `ζ₃`.
 
-*Needs:* Tau Ceti `NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`; Mathlib `KummerDedekind`.
+*Needs:* Tau Ceti `TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`; Mathlib
+`KummerDedekind`.
 
 **Checks.**
 
@@ -598,9 +615,15 @@ Symmetrically `χ₀ = 0` forces `χ₋₁ = 0`. If both are nonzero and distinc
 claim of KP (a `χ⁽³⁾ = χ_{γ_{n₁}γ_{n₂}}` built by Chebotarev and two applications of the pigeonhole
 principle, with `χ⁽¹⁾ ∪ χ⁽³⁾ = 0 ≠ χ⁽²⁾ ∪ χ⁽³⁾`) contradicts the property for one of them.
 
-*Needs:* ClassFieldTheory §5.1, §14.1; ArithmeticGaloisDuality §R02.4.5b, §R02.4.6; ProfiniteCohomology
-§8.6, §9.8; Tau Ceti
-`NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
+**In particular** (KP Thm. 8.1, last sentence), for every number field `K`, every automorphism of
+the topological group `G_K^2(2)` preserves `ker(χ₋₁ : G_K^2(2) → 𝔽₂)` (`map_ker_chiNegOne`).
+Characters of `G_K` with values in `𝔽₂` or `ℤ/4` are those of `G_K^2(2)` (0.1), and by 0.3(3) cup
+products of `𝔽₂`-characters vanish in `G_K^2(2)` exactly when they vanish in `G_K`; so the property
+above is a property of `G_K^2(2)` alone, preserved by automorphisms, and `χ₋₁` is the only
+character that has it. No hypothesis on `K` enters.
+
+*Needs:* §§0.1, 0.3; ClassFieldTheory §5.1, §14.1; ArithmeticGaloisDuality §R02.4.5b, §R02.4.6;
+ProfiniteCohomology §8.6, §9.8; Tau Ceti `NumberField.Chebotarev.infinite_frobeniusPrimeSet`.
 
 **Checks.**
 
@@ -612,13 +635,13 @@ principle, with `χ⁽¹⁾ ∪ χ⁽³⁾ = 0 ≠ χ⁽²⁾ ∪ χ⁽³⁾`) c
 ### 3.5 Theorem 1.4
 
 [KP Thm. 1.4]. Let `K` be imaginary quadratic and admissible at `ℓ`. Every automorphism of the
-topological group `G_K^2(ℓ)` preserves `ker π_cyc` (1.7, 2.9), and, for `ℓ = 2`, also `ker χ₋₁`
-(`map_ker_chiNegOne`). For the latter: characters of `G_K` with values in `𝔽₂` or `ℤ/4` are those of
-`G_K^2(2)`, and by 0.3(3) cup products of `𝔽₂`-characters vanish in `G_K^2(2)` exactly when they vanish in
-`G_K`; so the property of 3.4 is a property of `G_K^2(2)` alone, preserved by automorphisms, and `χ₋₁` is
-the only character that has it.
+topological group `G_K^2(ℓ)` preserves `ker π_cyc` (1.7, 2.9; `map_ker_cyc`), and, for `ℓ = 2`, also
+`ker χ₋₁` (3.4, which holds for every number field). In Lean, `ker π_cyc` is described through
+Mathlib's `cyclotomicCharacter`: `σ ∈ G_K` maps into it exactly when `π_fcyc(σ)` has finite order
+in `ℤ_ℓ^×`, since the torsion of `ℤ_ℓ^×` is `μ_{ℓ−1}` (`±1` for `ℓ = 2`) and `1 + qℤ_ℓ` is
+torsion-free.
 
-*Needs:* §§0.3, 1.7, 2.9, 3.4.
+*Needs:* §§1.7, 2.9, 3.4.
 
 ### 3.6 Corollary 1.5
 
@@ -680,6 +703,7 @@ It does not own:
 - **Decorated graphs and groups on `(Ω, f, g)`**: DecoratedRadoGroups, including the Rado and weak Rado
   conditions, the back-and-forth isomorphism, the model groups and Props. 4.14, 5.9.
 - **Class field theory**, Hilbert reciprocity and local duality: ClassFieldTheory.
+- **Ray class groups and the ray-class exact sequence**: GlobalNumberFields.
 - **Poitou–Tate and Grunwald–Wang**: ArithmeticGaloisDuality.
 - **Tate's vanishing `H²(G_K, ℚ/ℤ) = 0`**: ArithmeticGaloisRepresentations §7.6.
 - **The Chebotarev density theorem**, maximal pro-`p` quotients, Shafarevich's freeness theorem for local
@@ -702,12 +726,19 @@ It does not own:
 
 - **§5.1** Local invariants, `Br(K_v)[n]` cyclic of order `n` when `μ_n ⊂ K_v`, the local Hilbert pairing
   and local duality for `H²(G_{K_v}, ℤ/n)`.
-- **§7.1** The local Artin map, mapping units onto inertia, and `χ_a(Art_v(b)) = (a, b)_v`.
+- **§6.1** Finite local reciprocity, with the quadratic test
+  `TauCeti.ClassFieldTheory.localArtinMap_quadratic_eq_hilbertSymbol`: `χ_a(Art_v(b)) = (a, b)_v`.
+- **§7.1** The absolute local Artin map, mapping units onto inertia.
 - **§11.1** `globalArtinMap`, trivial on principal ideles (`globalArtinMap_principal`), with arithmetic
   Frobenius at unramified primes.
-- **§13.1** Class fields of moduli: ray class fields and the exact sequence
-  `𝒪_K^× → (𝒪_K/𝔪)^× → Cl(K, 𝔪) → Cl(K) → 0`.
+- **§13.1** Class fields of moduli: ray class fields and their Galois groups
+  (`gal_rayClassField_equiv_rayClassGroup`).
 - **§14.1** `hilbertProductFormula`.
+
+### From GlobalNumberFields (completed)
+
+- **Layer 2: moduli and ray class carriers**: `RayClassGroup` and the ray-class exact sequence
+  `𝒪_K^× → (𝒪_K/𝔪)^× → Cl(K, 𝔪) → Cl(K) → 0`, used in §§1.1, 2.4 and 2.5.
 
 ### From ArithmeticGaloisDuality
 
@@ -735,8 +766,9 @@ It does not own:
   (`Topology/Algebra/Group/Profinite/MaximalProP.lean`); `TauCeti.IsProP`.
 - `TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` (`Topology/Algebra/GroupExtension/`).
 - `TauCeti.nonempty_continuousMulEquiv_freeProP_of_not_mu` (`NumberTheory/LocalField/ProP/Free.lean`).
-- `iwasawaSigma_mul_iwasawaTau_mul_inv` (`NumberTheory/LocalField/Tame/Presentation.lean`).
-- `NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants` (`NumberTheory/ClassNumberOne/`).
+- `TauCeti.iwasawaSigma_mul_iwasawaTau_mul_inv` (`NumberTheory/LocalField/Tame/Presentation.lean`).
+- `TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`
+  (`NumberTheory/ClassNumberOne/`).
 
 ### From Mathlib
 
