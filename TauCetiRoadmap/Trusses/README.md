@@ -32,8 +32,7 @@ the augmented simplex category, functor categories and categories of a preorder.
 diagrammatic side of Tau Ceti: the zigzag comparison of Layer 2 gives a combinatorial carrier
 for diagrams in associative higher categories next to the coherence theory of
 DiagrammaticCoherence, which it neither needs nor replaces. It uses no topology; the geometric
-realization of trusses as framed regular cell complexes belongs to RegularCellComplexes and
-FiniteStratifications and is outside this roadmap.
+realization of trusses as framed regular cell complexes is outside this roadmap.
 
 - **Layer 1** defines 1-trusses, their maps and bordisms, classifies both, and builds labelled
   bordisms and their composition.
@@ -86,30 +85,36 @@ FiniteStratifications and is outside this roadmap.
 
 ### 1.1 1-trusses and their maps
 
-A **1-truss** is a finite nonempty type `T` with a partial order `⊴`, a map `dim : T → Fin 2` and
-a linear order `≼` such that (i) `a ◁ b` implies `dim a = 1` and `dim b = 0`, and (ii) `a` and `b`
-are comparable and distinct for `⊴` exactly when one covers the other for `≼`. Write `sing T` and
+A **1-truss** (`OneTruss`) is a finite nonempty type `T` with a partial order `⊴`, a map
+`dim : T → Fin 2` and a linear order `≼` such that (i) `a ◁ b` implies `dim a = 1` and `dim b = 0`,
+and (ii) `a` and `b` are comparable and distinct for `⊴` exactly when one covers the other for `≼`
+(Dorn–Douglas, Definition 2.9, p. 81; condition (i) strengthens theirs, which asks only that `dim`
+be monotone from `⊴` to the opposite order of `Fin 2`). Write `sing T` (`OneTruss.sing`) and
 `reg T` for the singular and regular elements and `end₋ T`, `end₊ T` for the `≼`-minimum and
-maximum.
+maximum (Terminology 2.12 and Definition 2.21 there).
 
 Prove:
 
-- the coordinate 1-truss `𝕋(n, d)` satisfies the axioms, and every 1-truss `T` has a unique
-  isomorphism (preserving `⊴`, `≼` and `dim`) onto `𝕋(#T, dim (end₋ T))`; two coordinate
-  1-trusses are isomorphic only if equal. Consecutive elements in `≼` have different
-  dimensions, so the dimensions alternate;
+- the coordinate 1-truss `𝕋(n, d)` (its face order is `coordFaceLE`) satisfies the axioms, and
+  every 1-truss `T` has a unique isomorphism (preserving `⊴`, `≼` and `dim`) onto
+  `𝕋(#T, dim (end₋ T))` (`OneTruss.existsUnique_orderIso_coord`); two coordinate 1-trusses are
+  isomorphic only if equal (compare Dorn–Douglas, Remark 2.20 and Terminology 2.22, pp. 83–84).
+  Consecutive elements in `≼` have different dimensions, so the dimensions alternate;
 - the face order is recovered from `≼` and `dim`: `a ◁ b` iff `b` covers or is covered by `a` in
   `≼` and `dim a = 1`. Conversely a finite nonempty linear order with an alternating dimension
   map defines a 1-truss in this way, and the two constructions are inverse;
-- `sing T` and `reg T` are antichains for `⊴` and chains for `≼`, alternating in `≼`; the
-  numbers of singular and regular elements and the endpoint types determine one another as in
-  the Conventions;
+- `sing T` and `reg T` are antichains for `⊴` and chains for `≼`, alternating in `≼`
+  (Dorn–Douglas, Remark 2.13, p. 82); `#sing T − #reg T` is `1`, `0` or `−1` according as `T` is
+  closed, half-open or open;
 - **maps.** A 1-truss map is *singular* if it sends singular elements to singular elements
   (`dim (F x) ≤ dim x`), *regular* if it sends regular elements to regular elements, and
-  *balanced* if both. Regular maps between open 1-trusses and singular maps between closed
-  1-trusses are balanced. Balanced isomorphisms are unique when they exist;
+  *balanced* if both (Definitions 2.15–2.16 there, pp. 82–83). Injective regular maps between
+  open 1-trusses and injective singular maps between closed 1-trusses are balanced
+  (Terminology 2.212 and Observation 2.213 there, p. 126). Balanced isomorphisms are unique when
+  they exist (Remark 2.20 there, p. 83);
 - **duality.** `T† = (T, ⊴ᵒᵈ, 1 − dim, ≼)` is a 1-truss; `†` is an involution exchanging
-  singular and regular elements, open and closed 1-trusses, and singular and regular maps.
+  singular and regular elements, open and closed 1-trusses, and singular and regular maps
+  (Construction 2.26 and Observations 2.28–2.29 there, pp. 84–85).
 
 *Needs:* Mathlib `PartialOrder`, `LinearOrder`, `CovBy`, `Fin`, `Fintype`, `OrderDual`,
 `OrderIso`.
@@ -124,14 +129,16 @@ Prove:
   frame-adjacent.
 - The map `𝕋(3, 1) → 𝕋(1, 1)` sending everything to the regular element is a regular map that
   is not singular. The map `𝕋(3, 0) → 𝕋(1, 0)` sending everything to the point is singular and
-  not regular.
+  not regular. Neither is injective, so injectivity cannot be dropped from the statement on
+  balanced maps.
 - Dropping condition (i), a two-element set with `a ◁ b`, both of dimension `0`, satisfies (ii)
   but is not a 1-truss: the dimension condition is strict.
 
 ### 1.2 Bordisms
 
-A **bordism** `R : T ⇸ S` of 1-trusses is a nonempty relation, written as a profunctor
-(Conventions), such that
+A **bordism** `R : T ⇸ S` of 1-trusses (`IsBordism`; Dorn–Douglas, Definitions 2.30, 2.38 and
+2.40 and Remark 2.41, pp. 86–87) is a nonempty relation, written as a profunctor (Conventions),
+such that
 
 - *bifunctionality:* on `sing T × sing S` it is the graph of a function `sing_R : sing T → sing S`,
   and on `reg T × reg S` it is the converse of the graph of a function `reg^R : reg S → reg T`;
@@ -141,40 +148,54 @@ Prove:
 
 - `R(a, b)` implies `dim b ≤ dim a`; `R` relates `end₋ T` to `end₋ S` and `end₊ T` to `end₊ S`;
   every element of `T` is related to some element of `S`, and every element of `S` to some
-  element of `T`;
+  element of `T` (Lemmas 2.49–2.50 and Corollary 2.52 there, pp. 89–90);
 - **singular determination.** `R ↦ sing_R` is a bijection from bordisms `T ⇸ S` to
   `≼`-monotone maps `f : sing T → sing S` that send every singular endpoint of `T` to the
-  endpoint of `S` on the same side (which is then singular). For a regular `a`, `R(a, b)` holds
-  exactly when `b` lies in the frame interval between `f` of the singular neighbours of `a`,
-  read as `end₋ S` or `end₊ S` when a neighbour is missing. Dually `R ↦ reg^R` is a bijection
-  onto monotone maps `reg S → reg T` respecting regular endpoints;
-- a bimonotone relation that relates every element on both sides and is functional on singular
-  elements, or cofunctional on regular ones, is a bordism;
+  endpoint of `S` on the same side, which is then singular (`exists_bordism_equiv_singMap`).
+  For a regular `a`, `R(a, b)` holds exactly when `b` lies in the frame interval between `f` of
+  the singular neighbours of `a`, read as `end₋ S` or `end₊ S` when a neighbour is missing.
+  Dually `R ↦ reg^R` is a bijection onto monotone maps `reg S → reg T` respecting regular
+  endpoints (Lemma 2.51 there, p. 90);
+- a relation satisfying the profunctor condition of the Conventions that is bimonotone, relates
+  every element on both sides and is functional on singular elements, or cofunctional on regular
+  ones, is a bordism (Corollary 2.53 there, p. 90);
 - **the category.** Relational composition of bordisms is a bordism, with
   `sing_(R'∘R) = sing_R' ∘ sing_R` and `reg^(R'∘R) = reg^R ∘ reg^R'`; the face order `⊴` of `T`
-  is the identity bordism. This makes `TBord`. Invertible bordisms are the graphs of balanced
-  isomorphisms and are unique when they exist;
-- **open and closed.** Sending an open 1-truss of length `k` to `k` and a bordism to `sing_R`
-  is an equivalence from the full subcategory of open 1-trusses onto `AugmentedSimplexCategory`;
-  under it `reg^R` is the regular dual `f^r`. Sending a closed 1-truss to its number of regular
-  elements and `R` to `reg^R` is an equivalence from the closed 1-trusses onto
-  `AugmentedSimplexCategoryᵒᵖ`;
+  is the identity bordism (Observation 2.44 and Notation 2.45 there, p. 88, whose regular
+  composite is written in the other order). This makes `TBord`. Invertible bordisms are the
+  relations `R(a, b) ⟺ φ(a) ⊴ b` for a balanced isomorphism `φ : T → S`, and are unique when
+  they exist (compare Remark 2.47 there, p. 88);
+- **open and closed.** Sending an open 1-truss of length `k` to `k` and a bordism to its singular
+  function is an equivalence from the full subcategory of open 1-trusses onto
+  `AugmentedSimplexCategory`; under it `reg^R` is the regular dual `f^r`. Sending a closed
+  1-truss to its number of regular elements and `R` to `reg^R` is an equivalence from the closed
+  1-trusses onto `AugmentedSimplexCategoryᵒᵖ`. Open 1-trusses have no singular endpoint and
+  closed ones no regular endpoint, so both follow from singular and regular determination and the
+  composition rules above; the regular dual is Wraith's equivalence `Δ₊ ≃ Δ₌ᵒᵖ`
+  (Heidemann–Reutter–Vicary, §2, p. 7);
 - **duality.** `R ↦ Rᵀ` (the transposed relation) and `T ↦ T†` define an isomorphism of
-  categories `TBord ≅ TBordᵒᵖ`, carrying open 1-trusses to closed ones.
+  categories `TBord ≅ TBordᵒᵖ`, carrying open 1-trusses to closed ones (Dorn–Douglas,
+  Construction 2.48, pp. 88–89).
 
 *Needs:* §1.1; Mathlib `AugmentedSimplexCategory`, `CategoryTheory.Equivalence`, `Relation.Comp`.
 
 **Checks.**
 
-- The trivial closed 1-truss is terminal in `TBord` and the trivial open one is initial.
-- From the open 1-truss of length `1` to that of length `0` there is no bordism, since `sing_R`
-  would be a map from a nonempty set to the empty one; from length `0` to length `1` there is
-  exactly one, relating `r₀` to all three elements. This matches `Fin 1 → Fin 0` and
+- The trivial closed 1-truss is terminal in `TBord` and the trivial open one is initial
+  (Dorn–Douglas, Observation 2.46, p. 88).
+- From the open 1-truss of length `1` to that of length `0` there is no bordism, since its singular
+  function would be a map from a nonempty set to the empty one; from length `0` to length `1`
+  there is exactly one, relating `r₀` to all three elements. This matches `Fin 1 → Fin 0` and
   `Fin 0 → Fin 1` in the augmented simplex category.
 - Between closed 1-trusses `𝕋(1, 0) ⇸ 𝕋(3, 0)` there is no bordism: the single point is both
   endpoints and would have to go to both endpoints of the target.
 - The relation `{(s₀, s₁), (s₁, s₀)}` between two copies of `𝕋(3, 0)` on its singular elements,
   extended by the profunctor condition, is functional on singulars but not bimonotone.
+- The identity bordism of `𝕋(3, 1)` relates `r₀` to `r₀` and to `s₀`, so it is not the graph of a
+  map: invertible bordisms are not graphs of isomorphisms.
+- The diagonal relation on `𝕋(3, 1)` is bimonotone, relates every element on both sides and is
+  functional on `{s₀}`, but it is not a bordism: it fails the profunctor condition at `r₀ ◁ s₀`,
+  since `R(s₀, s₀)` holds and `R(r₀, s₀)` does not.
 
 ### 1.3 Labelled 1-trusses and labelled bordisms
 
@@ -182,7 +203,8 @@ A **`C`-labelled 1-truss** is a 1-truss `T` with a functor `L : T ⥤ C` (on the
 bordism `R : T ⇸ S` its *collage* `T ⊕_R S` is the partial order on `T ⊕ S` restricting to `⊴` on
 each summand, with `inl a ≤ inr b` iff `R(a, b)` and no relation from `S` to `T`. A **labelled
 bordism** `(T, L) ⇸ (S, L')` is a bordism `R` with a functor `F : T ⊕_R S ⥤ C` restricting to `L`
-and `L'`.
+and `L'` (Dorn–Douglas, Definitions 2.130 and 2.132, p. 110, where the collage is the total poset
+of `R` over `[1]`).
 
 Prove:
 
@@ -193,11 +215,12 @@ Prove:
   it are face-comparable, and functoriality of `F` and `F'` on the collages, which agree with
   `L'` on `S`, identifies the two composites. These morphisms define a functor on the collage of
   `R' ∘ R`; composition is associative and unital, with identity the labelling of `T ⊕_⊴ T`
-  induced by `L`. This is the category `LBord C`;
+  induced by `L`. This is the category `LBord C` (Definition 2.134, Lemma 2.135 and
+  Definition 2.136 there, pp. 110–111);
 - the forgetful functor `LBord C ⥤ TBord` and, for every functor `G : C ⥤ D`, the change-of-label
   functor `LBord C ⥤ LBord D` (post-composition with `G`), functorial in `G` and compatible with
-  the forgetful functors; a natural isomorphism `G ≅ G'` induces a natural isomorphism of the
-  change-of-label functors;
+  the forgetful functors (Definition 2.139 and Terminology 2.140 there, p. 112); a natural
+  isomorphism `G ≅ G'` induces a natural isomorphism of the change-of-label functors;
 - for a preorder `C`, a labelled bordism is a bordism `R` with `L(a) ≤ L'(b)` whenever `R(a, b)`,
   and `LBord C` is then a wide subcategory of the category of labelled 1-trusses and bordisms.
 
@@ -218,36 +241,40 @@ collage `PartialOrder` built from `R`.
 
 ### 2.1 1-truss bundles and their classification
 
-A **1-truss bundle** over a finite poset `B` is a finite poset `T` (the total poset) with a
-monotone map `p : T → B`, an antitone map `dim : T → Fin 2` and, on each fibre `p⁻¹(x)`, a linear
-order `≼ₓ`, such that every fibre with the restricted face order, `dim` and `≼ₓ` is a 1-truss, and
-for every `x ≤ y` the relation `R_(x,y)(a, b) ↔ a ≤ b` between `p⁻¹(x)` and `p⁻¹(y)` is a
-bordism. A `C`-labelled bundle adds a functor `L : T ⥤ C`.
+A **1-truss bundle** (`OneTrussBundle`) over a finite poset `B` is a finite poset `T` (the total
+poset) with a monotone map `p : T → B`, an antitone map `dim : T → Fin 2` and, on each fibre
+`p⁻¹(x)`, a linear order `≼ₓ`, such that every fibre with the restricted face order, `dim` and
+`≼ₓ` is a 1-truss, and for every `x ≤ y` the relation `R_(x,y)(a, b) ↔ a ≤ b` between `p⁻¹(x)`
+and `p⁻¹(y)` is a bordism (Dorn–Douglas, Definition 2.54, pp. 90–91). A `C`-labelled bundle adds
+a functor `L : T ⥤ C` (Definition 2.146 there, p. 114).
 
 Prove:
 
 - **classification.** `x ↦ p⁻¹(x)`, `(x ≤ y) ↦ R_(x,y)` is a functor `χ_p : B ⥤ TBord`; that is,
   `R_(y,z) ∘ R_(x,y) = R_(x,z)` for `x ≤ y ≤ z` (both sides have the same singular map, by
-  transitivity and uniqueness of singular images, and §1.2 determines a bordism by it);
+  transitivity and uniqueness of singular images, and §1.2 determines a bordism by it)
+  (Construction 2.68 there, p. 93);
 - **totalization.** For `F : B ⥤ TBord`, the set `Tot F = Σ x, F x` with `(x, a) ≤ (y, b)` iff
   `x ≤ y` and `F(x ≤ y)(a, b)` is a 1-truss bundle over `B`. Then `χ_(Tot F) = F`, and `Tot χ_p`
-  is isomorphic to `p` by a unique base-preserving balanced isomorphism of bundles;
+  is isomorphic to `p` by a unique base-preserving balanced isomorphism of bundles
+  (Construction 2.69 and Observation 2.74 there, pp. 93–94);
 - **morphisms.** Natural transformations `χ_p ⟶ χ_q` correspond bijectively to isomorphism
   classes, relative to the given identifications of the ends, of bundles over `B × Fin 2`
   restricting to `p` and `q` (*concordances*); the correspondence is the classification over the
-  base `B × Fin 2`, using that functors `B × Fin 2 ⥤ TBord` are morphisms of `B ⥤ TBord`.
+  base `B × Fin 2`, using that functors `B × Fin 2 ⥤ TBord` are morphisms of `B ⥤ TBord`
+  (Definition 2.70, Remark 2.71 and Construction 2.73 there, pp. 93–94).
   Base-preserving maps of bundles are a different notion: they are exactly families of fibrewise
   1-truss maps carrying each `R_(x,y)` into the corresponding relation, and they are not the
   morphisms of `B ⥤ TBord`;
 - **pullback.** For a monotone `G : B' → B`, `G^* p = Tot (G ⋙ χ_p)`, with its canonical map to `p`
   over `G`, which is fibrewise a balanced isomorphism; restriction to a subposet is the case of an
-  order embedding;
+  order embedding (Definition 2.76 and Remark 2.78 there, pp. 94–95);
 - **labelled version.** The same statements with labels: `C`-labelled bundles over `B` correspond
   to functors `B ⥤ LBord C`, by labelled totalization, whose labelling on `(x, a) ≤ (y, b)` is the
   label of `F(x ≤ y)` on `inl a ⟶ inr b`; functoriality of the total labelling is the
-  independence of §1.3;
+  independence of §1.3 (Constructions 2.153–2.154 and Observation 2.159 there, pp. 115–116);
 - **duality.** `p† = (Tᵒᵈ, 1 − dim, ≼ₓ) → Bᵒᵈ` is a 1-truss bundle and `χ_(p†)` is `χ_p` followed
-  by the duality of §1.2;
+  by the duality of §1.2 (Definition 2.80 and Remark 2.81 there, pp. 95–96);
 - over the one-point poset, bundles are 1-trusses and the classification is §1.1; a bundle is
   *open* (*closed*) if all fibres are, and the classification restricts to functors into the open
   (closed) 1-trusses, so open bundles over `B` correspond to functors `B ⥤ AugmentedSimplexCategory`.
@@ -270,7 +297,8 @@ Prove:
 
 An **`n`-truss** is a sequence of 1-truss bundles `T_n → T_(n−1) → ⋯ → T_1 → T_0`, with `T_0` the
 one-point poset and the total poset of each bundle the base of the next. It is *open* (*closed*)
-if every bundle is. A `C`-labelled `n`-truss adds a functor `T_n ⥤ C`. Maps of `n`-trusses are
+if every bundle is (Dorn–Douglas, Definition 2.125 and Terminology 2.126, p. 108). A `C`-labelled
+`n`-truss adds a functor `T_n ⥤ C` (Definition 2.168 there, p. 117). Maps of `n`-trusses are
 families of bundle maps commuting with the projections.
 
 Prove:
@@ -281,7 +309,8 @@ Prove:
 - define `LBordⁿ C` by `LBord⁰ C = C` and `LBord^(n+1) C = LBord (LBordⁿ C)`. `C`-labelled
   `n`-trusses correspond to `LBordⁿ C`-labelled points, compatibly with change of labels and with
   restriction to open `n`-trusses: open `C`-labelled `n`-trusses correspond to the objects of the
-  iterated category of open labelled 1-trusses;
+  iterated category of open labelled 1-trusses (compare Definitions 2.176–2.177 and
+  Proposition 2.179 there, pp. 119–120);
 - an `n`-truss has a dual `n`-truss, reversing every face order, and the correspondence commutes
   with duality.
 
@@ -303,25 +332,33 @@ with *singular slices* `f_i : X(s_i) ⟶ Y(s_(f i))` and *regular slices*
 `g_m : X(r_(f^r m)) ⟶ Y(r_m)` such that
 
 - for every `i` and `m` with `r_(f^r m) ◁ s_i` in the source and `r_m ◁ s_(f i)` in the target,
-  `X(r_(f^r m) ⟶ s_i) ≫ f_i = g_m ≫ Y(r_m ⟶ s_(f i))`; and
+  `X(r_(f^r m) ⟶ s_i) ≫ f_i = g_m ≫ Y(r_m ⟶ s_(f i))`;
 - for every singular height `m'` of the target not in the image of `f`,
-  `g_(m') ≫ Y(r_(m') ⟶ s_(m')) = g_(m'+1) ≫ Y(r_(m'+1) ⟶ s_(m'))`.
+  `g_(m') ≫ Y(r_(m') ⟶ s_(m')) = g_(m'+1) ≫ Y(r_(m'+1) ⟶ s_(m'))`; and
+- for consecutive singular heights `i` and `i + 1` of the source with `f(i) = f(i + 1)`,
+  `X(r_(i+1) ⟶ s_i) ≫ f_i = X(r_(i+1) ⟶ s_(i+1)) ≫ f_(i+1)`.
 
-Composition composes the maps of the augmented simplex category and the slices. Prove:
+Composition composes the maps of the augmented simplex category and the slices
+(Heidemann–Reutter–Vicary, Definitions 1–2, pp. 6–8). Prove:
 
 - the full subcategory of `LBord C` on open labelled 1-trusses is equivalent to `Zig C`, by a
   functor that is the identity on the underlying zigzags and sends a labelled bordism to its
   singular map and its singular and regular cross labels; the forgetful functors to
-  `AugmentedSimplexCategory` correspond;
-- **globular maps.** The morphisms of `Zig C` whose regular slices are identities form a
-  subcategory, the zigzag maps of Reutter and Vicary; it corresponds to labelled bordisms whose
-  regular cross labels are identities;
+  `AugmentedSimplexCategory` correspond. Neither Heidemann–Reutter–Vicary nor Dorn–Douglas
+  states this comparison. Route: in the collage of a bordism with singular map `f`, the arrows
+  `s_i ⟶ s_(f i)` and `r_(f^r m) ⟶ r_m` together with the face arrows of the two summands generate
+  every arrow, and the three conditions above are the relations among them;
+- **maps with identity regular slices.** The morphisms of `Zig C` whose regular slices are
+  identities form a subcategory, the zigzag maps of Reutter and Vicary (Reutter–Vicary,
+  Definition 7, pp. 7–8); it corresponds to labelled bordisms whose regular cross labels are
+  identities;
 - **simple degeneracies.** For `(k, X)` and `j ≤ k`, let `X'` be the zigzag of length `k + 1`
   obtained by inserting the identity cospan `X(r_j) = X(r_j) = X(r_j)` as singular height `j`.
   The face map `Fin k → Fin (k + 1)` skipping `j`, with identity singular and regular slices, is a
-  morphism `(k, X) → (k + 1, X')`, the *simple degeneracy* at `j`. Under the equivalence it is
-  the labelled bordism whose underlying relation is the bordism with that singular map and whose
-  cross labels are identities;
+  morphism `(k, X) → (k + 1, X')`, the *simple degeneracy* at `j` (Heidemann–Reutter–Vicary,
+  Lemma 4 and Definition 5, pp. 10–11). Under the equivalence it is the labelled bordism whose
+  underlying relation is the bordism with that singular map and whose cross labels are
+  identities;
 - **normality at one level.** A labelled open 1-truss admits a nontrivial labelled coarsening
   (§3.1) iff some singular height has both legs identities. The condition that both legs be
   isomorphisms gives a different class: in the walking isomorphism, the cospan `0 → 1 ← 0` with
@@ -337,6 +374,11 @@ Composition composes the maps of the augmented simplex category and the slices. 
 - With `C` the poset `ℕ`: from the zigzag of length `0` labelled `0` to the zigzag
   `0 → 1 ← 0` of length `1` there is exactly one morphism, over the empty map `Fin 0 → Fin 1`,
   with identity regular slices; there is none back, since `Fin 1 → Fin 0` is empty.
+- With `C` the walking parallel pair `u, v : a ⟶ b`, let `X` be the zigzag of length `2` constant
+  at `a` with identity legs and `Y = (a →u b ←v a)`. The constant map `Fin 2 → Fin 1` with
+  singular slices `u`, `v` and identity regular slices satisfies the first two conditions but not
+  the third, which reads `u = v`; it is the image of no labelled bordism, since in the collage
+  `r₁` lies below the target point through both `s₀` and `s₁`.
 
 ## Layer 3: strict normalization
 
@@ -344,10 +386,13 @@ Composition composes the maps of the augmented simplex category and the slices. 
 
 A **coarsening** of a 1-truss bundle `p : T → B` is a base-preserving regular bundle map
 `q : T → T'` onto a bundle over `B` that is surjective and restricts on each fibre to a 1-truss
-map. Its *retained set* is `Ret q = {a ∈ sing T : q a ∈ sing T'}`. A **labelled coarsening** of a
-`C`-labelled bundle `(p, L)` is a coarsening with a labelling `L'` of `T'` with `L = q ⋙ L'`
-(strictly). A set `S ⊆ sing T` is *closed* if `a ∈ S`, `x = p a ≤ y` and `b = sing_(R_(x,y))(a)`
-imply `b ∈ S`.
+map (compare Dorn–Douglas, Terminologies 2.214 and 2.217, pp. 127–128; unlike there, a coarsening
+need not preserve the endpoint type of a fibre, so a singular endpoint may be removed). Its
+*retained set* is `Ret q = {a ∈ sing T : q a ∈ sing T'}`. A **labelled coarsening**
+(`IsLabelledCoarsening`) of a `C`-labelled bundle `(p, L)` is a coarsening with a labelling `L'`
+of `T'` with `L = q ⋙ L'` (strictly; the normalization of Heidemann–Reutter–Vicary is defined up
+to isomorphism). A set `S ⊆ sing T` is *closed* if `a ∈ S`, `x = p a ≤ y` and
+`b = sing_(R_(x,y))(a)` imply `b ∈ S`.
 
 Prove:
 
@@ -366,8 +411,11 @@ Prove:
 - **normal form.** Let `N₀ ⊆ sing T` be the set of singular elements with some non-identity
   fibre leg, and `N` its closure. Then `q_N` is a labelled coarsening, terminal among labelled
   coarsenings: for every labelled coarsening `r : T → D` there is a unique labelled coarsening
-  `h : D → N_T` with `r ≫ h = q_N`. The bundle `N_T` is *normal*: its only labelled coarsening is
-  the identity; normalizing it again gives it back up to the unique isomorphism;
+  `h : D → N_T` with `r ≫ h = q_N` (`exists_terminal_labelledCoarsening`). The bundle `N_T` is
+  *normal*: its only labelled coarsening is the identity; normalizing it again gives it back up to
+  the unique isomorphism. For stratified trusses compare Dorn–Douglas, Definition 5.3, p. 192, and
+  Proposition 5.69, p. 213; for zigzags up to isomorphism, Heidemann–Reutter–Vicary,
+  Proposition 15, p. 15;
 - **base change.** For a monotone `G : B' → B`, the pullback of a coarsening is a coarsening with
   retained set the preimage of `Ret q`; the normal form of `G^* p` is a coarsening of the
   pullback of the normal form of `p`, and the two agree when `G` is an order embedding onto a
@@ -375,7 +423,7 @@ Prove:
 - the normal form commutes with change of labels along functors that reflect identities
   (`G.map f` is an identity only if `f` is one).
 
-*Needs:* §2.1.
+*Needs:* §2.1; Mathlib `Monotone.functor`.
 
 **Checks.**
 
@@ -388,6 +436,10 @@ Prove:
   form drops the point, while the pullback of the normal form keeps it.
 - *Walking isomorphism.* The labelled open 1-truss of length one labelled `0 → 1 ← 0` by the
   isomorphism `0 ≅ 1` on both legs is normal (§2.3).
+- *Endpoint type.* The closed `𝕋(3, 0)` labelled by identities has as normal form the open
+  `𝕋(1, 1)`: no point has a non-identity leg, so the retained set is empty. Under the
+  endpoint-preserving coarsenings of Dorn–Douglas it is already normal, since a surjective regular
+  map from it onto a closed 1-truss is an isomorphism.
 
 ### 3.2 Normalization of towers
 
@@ -398,13 +450,18 @@ map. A labelled coarsening of a `C`-labelled `n`-truss satisfies `L = q_n ⋙ L'
 
 Prove that every `C`-labelled `n`-truss `T` has a labelled coarsening `q : T ⟶ N` such that for
 every labelled coarsening `r : T ⟶ D` there is a unique labelled coarsening `h : D ⟶ N` with
-`r ≫ h = q`; `N` is normal and unique up to unique isomorphism under `T`. Route: normalize the top
-bundle over the fixed base `T_(n−1)` by §3.1; by §2.2 the result is the `(n−1)`-truss `T_(n−1)`
-labelled in `LBord C`; normalize that by induction and pull the top bundle back along the
-resulting coarsening of the base, using the base-change statement of §3.1 and the uniqueness of
-factorizations to obtain terminality.
+`r ≫ h = q`; `N` is normal and unique up to unique isomorphism under `T` (compare Dorn,
+Theorem S.3.4.1, p. 62, for labelled singular cubes; Dorn–Douglas, Proposition 5.69, p. 213, for
+stratified trusses; Heidemann–Reutter–Vicary, Proposition 15, p. 15, up to isomorphism). Route:
+normalize the top bundle over the fixed base `T_(n−1)` by §3.1; by §2.2 the result is the
+`(n−1)`-truss `T_(n−1)` labelled in `LBord C` by a functor `L₁`. Normalize that by induction,
+giving a coarsening `q_(n−1) : T_(n−1) → D_(n−1)` and a labelling `L₁'` with
+`L₁ = q_(n−1) ⋙ L₁'`. The new top bundle is the labelled totalization (§2.1) of `L₁'` over
+`D_(n−1)`; the normalized top bundle is its pullback along `q_(n−1)`, and the canonical map of
+that pullback (§2.1) is the top component of the coarsening. Terminality follows from the
+base-change statement of §3.1 and the uniqueness of factorizations.
 
-*Needs:* §§2.2, 3.1.
+*Needs:* §§2.1, 2.2, 3.1.
 
 **Checks.**
 
@@ -452,18 +509,24 @@ factorizations to obtain terminality.
 - `AugmentedSimplexCategory` (`Mathlib/AlgebraicTopology/SimplexCategory/Augmented/Basic.lean`,
   `WithInitial SimplexCategory`), `SimplexCategory.mk`, `SimplexCategory.δ`: §§1.2, 2.1, 2.3.
 - `Relation.Comp` and relations as `α → β → Prop`: §1.2.
+- `Monotone.functor`, the functor of a monotone map between preorders: §3.1.
 
 ## References
 
-- C. L. Douglas and C. Dorn, *Framed combinatorial topology*, arXiv:2112.14700, Chapter 2
-  (1-trusses, bordisms, bundles, truss induction, `n`-trusses and labelled trusses) and Chapter 3
-  for the coarsest truss.
-- C. Dorn, *Associative n-categories*, D.Phil. thesis, arXiv:1812.10586, the collapse normal form.
+- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, arXiv:2112.14700, cited by the
+  numbering of v1: Chapter 2 (1-trusses, bordisms, bundles, `n`-trusses and labelled trusses,
+  Definition 2.9 to Terminology 2.217) and Chapter 5 (normalized stratified trusses, Definition 5.3
+  and Proposition 5.69).
+- C. Dorn, *Associative n-categories*, D.Phil. thesis, arXiv:1812.10586: the collapse normal form,
+  Theorem S.3.4.1.
 - D. Reutter and J. Vicary, *High-level methods for homotopy construction in associative
-  n-categories*, LICS 2019, arXiv:1902.03831: zigzags and zigzag maps with identity regular
-  slices.
-- C. Heidemann, D. Reutter and J. Vicary, *Zigzag normalisation for associative n-categories*,
-  LICS 2022, arXiv:2205.08952, Definitions of zigzags and zigzag maps with nonidentity regular
-  slices, degeneracies and normalization.
-- Prior formalization: Y. Wei's Lean development of trusses (`Truss/{OneTruss,Bordism,Bundle,NTruss,Zigzag,Transfer}`),
-  cited as a source; the specification above is independent of its module structure.
+  n-categories*, LICS 2019, arXiv:1902.03831: zigzag maps with identity regular slices,
+  Definition 7.
+- L. Heidemann, D. Reutter and J. Vicary, *Zigzag normalisation for associative n-categories*,
+  LICS 2022, arXiv:2205.08952: zigzags and zigzag maps with nonidentity regular slices (§2,
+  Definitions 1–2), simple degeneracies (Lemma 4 and Definition 5) and normalisation
+  (Proposition 15).
+- Prior formalization: Y. Wei, *truss-transfer-thesis*, a Lean 4 development of trusses,
+  https://github.com/wei-yuhang/truss-transfer-thesis (Apache-2.0 licence), modules
+  `Truss/{OneTruss,Bordism,Bundle,NTruss,Zigzag,Transfer}`; the specification above is
+  independent of its module structure.

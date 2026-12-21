@@ -5,20 +5,28 @@ public import Mathlib
 /-!
 # Finite trusses, labelled zigzags and strict normalization: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It suggests forms for the roadmap's
-Layer 1 headline theorems against the pinned Mathlib, each with `sorry`, together with the few
-definitions they need; every definition has a real body. It is not exhaustive, and discharging
-these statements does not finish the roadmap.
+The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
+theorems that are statable against the pinned Mathlib, each with `sorry`, together with the few
+definitions they need; every definition has a real body: the classification of 1-trusses and the
+singular determination of bordisms (§§1.1–1.2), and the strict normal form of one labelled 1-truss
+bundle (§3.1).
 
 A 1-truss is a finite nonempty type whose `PartialOrder` instance is the face order `⊴`, in which
 an open interval (regular, dimension `1`) lies below the points (singular, dimension `0`) in its
 closure, with a dimension map and a second, bundled linear order, the frame order. A bordism is a
 relation `T → S → Prop`, downward closed in its source and upward closed in its target for the face
-orders.
+orders. A 1-truss bundle is a total poset over a base poset whose fibres are 1-trusses and whose
+fibre transitions are bordisms.
 
-Not restated here: the categories `TBord` and `LBord C` of §§1.2–1.3, whose composition laws are
-targets there, and everything stated through them — the bundle classification and `n`-trusses of
-§§2.1–2.2, the zigzag comparison of §2.3 and the normal forms of Layer 3.
+Not statable at the pins:
+* the equivalences of open 1-trusses with `AugmentedSimplexCategory` and of closed ones with its
+  opposite (§1.2), the bundle classification and the iterated classification of `n`-trusses
+  (§§2.1–2.2), and the comparison of open labelled 1-trusses with zigzags (§2.3): each is a
+  statement about the categories `TBord` and `LBord C` of §§1.2–1.3, which Mathlib lacks and
+  whose composition laws are themselves targets of the roadmap;
+* the normal form of labelled `n`-trusses (§3.2): it needs `n`-trusses, towers of bundles whose
+  total posets change from stage to stage, for which the pins have no carrier. Its route rests on
+  the one-stage normal form stated here.
 -/
 
 @[expose] public section
@@ -26,6 +34,8 @@ targets there, and everything stated through them — the bundle classification 
 noncomputable section
 
 namespace TauCetiRoadmap.Trusses
+
+universe u
 
 /-! ## Layer 1: 1-trusses and bordisms -/
 
@@ -75,7 +85,7 @@ structure IsBordism (t : OneTruss T) (s : OneTruss S) (R : T → S → Prop) : P
 /-- 1.2 Singular determination: restriction to singular elements is a bijection from bordisms onto
 the frame-monotone maps of singular elements that send every singular endpoint to the endpoint of
 the target on the same side. -/
-theorem nonempty_bordism_equiv_singMap [Fintype T] [Fintype S] [Nonempty T] [Nonempty S]
+theorem exists_bordism_equiv_singMap [Fintype T] [Fintype S] [Nonempty T] [Nonempty S]
     (t : OneTruss T) (s : OneTruss S) :
     ∃ e : {R // IsBordism t s R} ≃
         {f : t.sing → s.sing //
@@ -87,16 +97,48 @@ theorem nonempty_bordism_equiv_singMap [Fintype T] [Fintype S] [Nonempty T] [Non
       ∀ (R : {R // IsBordism t s R}) (a : t.sing), R.1 a.1 ((e R).1 a).1 := by
   sorry
 
-/-- 1.2 Open 1-trusses: bordisms between open 1-trusses with `k` and `l` singular elements
-correspond to monotone maps `Fin k → Fin l`, the morphisms of the augmented simplex category. -/
-theorem nonempty_bordism_equiv_orderHom_of_open [Fintype T] [Fintype S] [Nonempty T]
-    [Nonempty S] (t : OneTruss T) (s : OneTruss S) {k l : ℕ}
-    (ht : ∀ a, t.dim a = 0 → ∃ a₁ a₂, t.dim a₁ = 1 ∧ t.dim a₂ = 1 ∧
-      @LT.lt T t.frame.toLT a₁ a ∧ @LT.lt T t.frame.toLT a a₂)
-    (hs : ∀ b, s.dim b = 0 → ∃ b₁ b₂, s.dim b₁ = 1 ∧ s.dim b₂ = 1 ∧
-      @LT.lt S s.frame.toLT b₁ b ∧ @LT.lt S s.frame.toLT b b₂)
-    (hk : Nat.card t.sing = k) (hl : Nat.card s.sing = l) :
-    Nonempty ({R // IsBordism t s R} ≃ (Fin k →o Fin l)) := by
+open CategoryTheory
+
+/-! ## Layer 2: bundles, towers and zigzags -/
+
+/-- 2.1 A **1-truss bundle** over a poset `B` with total poset `T`: a monotone projection, a 1-truss
+structure on each fibre with the face order restricted from `T`, such that for every `x ≤ y` the
+order of `T` between the fibres over `x` and over `y` is a bordism. -/
+structure OneTrussBundle (B T : Type*) [PartialOrder B] [PartialOrder T] where
+  /-- The projection to the base. -/
+  proj : T →o B
+  /-- The 1-truss structure of each fibre. -/
+  fibre : ∀ x : B, OneTruss {a : T // proj a = x}
+  /-- The fibre transitions are bordisms. -/
+  bordism : ∀ x y : B, x ≤ y → IsBordism (fibre x) (fibre y) (fun a b => a.1 ≤ b.1)
+
+/-! ## Layer 3: strict normalization -/
+
+/-- 3.1 A **labelled coarsening** `q : (p, L) → (p', L')` of `C`-labelled 1-truss bundles over the
+same base: a surjective monotone map of total posets over the base that sends regular elements to
+regular ones and is monotone for the frame order of each fibre, with `L = q ⋙ L'` as functors (an
+equality, not an isomorphism). -/
+def IsLabelledCoarsening {B T T' C : Type*} [PartialOrder B] [PartialOrder T] [PartialOrder T']
+    [Category C] (p : OneTrussBundle B T) (L : T ⥤ C) (p' : OneTrussBundle B T') (L' : T' ⥤ C)
+    (q : T →o T') : Prop :=
+  (∀ a, p'.proj (q a) = p.proj a) ∧ Function.Surjective q ∧
+  (∀ (x : B) (a : {a : T // p.proj a = x}) (ha : p'.proj (q a.1) = x),
+    (p.fibre x).dim a = 1 → (p'.fibre x).dim ⟨q a.1, ha⟩ = 1) ∧
+  (∀ (x : B) (a b : {a : T // p.proj a = x}) (ha : p'.proj (q a.1) = x)
+    (hb : p'.proj (q b.1) = x), @LE.le _ (p.fibre x).frame.toLE a b →
+      @LE.le _ (p'.fibre x).frame.toLE ⟨q a.1, ha⟩ ⟨q b.1, hb⟩) ∧
+  L = q.monotone.functor ⋙ L'
+
+/-- 3.1 Strict normal form: every `C`-labelled 1-truss bundle over a finite poset has a terminal
+labelled coarsening, one through which every labelled coarsening factors by a unique labelled
+coarsening. -/
+theorem exists_terminal_labelledCoarsening {B : Type*} {T : Type u} {C : Type*} [PartialOrder B]
+    [Fintype B] [PartialOrder T] [Fintype T] [Category C] (p : OneTrussBundle B T) (L : T ⥤ C) :
+    ∃ (N : Type u) (_ : PartialOrder N) (pN : OneTrussBundle B N) (LN : N ⥤ C) (q : T →o N),
+      IsLabelledCoarsening p L pN LN q ∧
+      ∀ (D : Type u) (_ : PartialOrder D) (pD : OneTrussBundle B D) (LD : D ⥤ C) (r : T →o D),
+        IsLabelledCoarsening p L pD LD r →
+          ∃! h : D →o N, IsLabelledCoarsening pD LD pN LN h ∧ h.comp r = q := by
   sorry
 
 end TauCetiRoadmap.Trusses
