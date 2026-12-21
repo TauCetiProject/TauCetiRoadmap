@@ -18,8 +18,9 @@ remaining targets, API lists and most Checks are not restated, and discharging t
 does not finish the roadmap.
 
 CW complexes are Mathlib's classical `Topology.CWComplex C` for `C : Set X`. Cells of all
-dimensions form `Cells C`, preordered by inclusion of closed cells; this preorder is antisymmetric
-in every CW complex (§1.2). Order complexes are Tau Ceti's
+dimensions form `Cells C`, preordered by inclusion of closed cells; in every CW complex this
+preorder is antisymmetric and a strict face has smaller dimension, while a cover raises the
+dimension by exactly one only under regularity (§1.2). Order complexes are Tau Ceti's
 `TauCeti.AbstractSimplicialComplex.orderComplex`, realized by
 `AbstractSimplicialComplex.Realization`, whose points are finitely supported barycentric weights;
 the support of a point is the chain of its nonzero weights. The sphere of
@@ -94,9 +95,18 @@ theorem Cells.face_antisymm {C : Set X} [CWComplex C] {c d : Cells C} (hcd : c �
     (hdc : d ≤ c) : c = d := by
   sorry
 
-/-- 1.2 A strict face has strictly smaller dimension, and a cover raises it by one. -/
-theorem IsRegular.dim_lt_of_lt [T2Space X] {C : Set X} [CWComplex C] (hC : IsRegular C)
-    {c d : Cells C} (hcd : c < d) : c.1 < d.1 ∧ (c ⋖ d → d.1 = c.1 + 1) := by
+/-- 1.2 In every CW complex a strict face has strictly smaller dimension: the open cell of `c`
+lies in the skeleton of dimension `d.1`, and with equal dimensions it would meet the open cell
+of `d`. -/
+theorem Cells.dim_lt_of_lt {C : Set X} [CWComplex C] {c d : Cells C} (hcd : c < d) :
+    c.1 < d.1 := by
+  sorry
+
+/-- 1.2 In a regular CW complex in a Hausdorff space a cover in the face order raises the dimension
+by exactly one. Regularity is needed: in the `2`-sphere with one `0`-cell and one `2`-cell, the
+`2`-cell covers the `0`-cell. -/
+theorem IsRegular.dim_eq_add_one_of_covBy [T2Space X] {C : Set X} [CWComplex C]
+    (hC : IsRegular C) {c d : Cells C} (hcd : c ⋖ d) : d.1 = c.1 + 1 := by
   sorry
 
 /-! ## Layer 2: reconstruction and recognition -/
@@ -213,11 +223,11 @@ augmented poset `WithBot (WithTop P)`, the intervals with an endpoint `⊥` or `
 def IsThin (Q : Type*) [PartialOrder Q] : Prop :=
   ∀ x z : Q, (∃ y, x ⋖ y ∧ y ⋖ z) → Nat.card (Icc x z) = 4
 
-/-- 3.1 Internal diamonds only: the rank-two intervals of `P` itself have four elements. This is
-the unaugmented thinness of Douglas–Dorn (Terminology 3.29, used in their Proposition 3.28); it says
-nothing at the end ranks. -/
+/-- 3.1 Internal diamonds only: the rank-two intervals of `P` itself have four elements, that is,
+`IsThin` asked of `P` and not of its augmentation. This is the unaugmented thinness of Douglas–Dorn
+(Terminology 3.29, used in their Proposition 3.28); it says nothing at the end ranks. -/
 def IsThinInterior (P : Type*) [PartialOrder P] : Prop :=
-  ∀ x z : P, (∃ y, x ⋖ y ∧ y ⋖ z) → Nat.card (Icc x z) = 4
+  IsThin P
 
 variable (P : Type) [PartialOrder P] [Fintype P] [DecidableEq P]
 

@@ -79,7 +79,7 @@ A classical CW complex `C` is **regular** if `Set.InjOn (map n i) (closedBall 0 
 - regularity is preserved by transport of CW structures along closed embeddings
   (`Topology.IsClosedEmbedding.relCWComplex`), passes to subcomplexes and to disjoint unions;
 - **normality.** Every closed cell of a regular CW complex is the underlying set of a subcomplex:
-  `cellFrontier n i` is the union of the closed cells it meets, all of dimension less than `n`.
+  `cellFrontier n i` is the union of the closed cells it contains, all of dimension less than `n`.
   Prove by induction on `n`, using that `cellFrontier n i` is a sphere of dimension `n − 1`
   contained in the `(n − 1)`-skeleton and invariance of domain for its intersections with the open
   cells of dimension `n − 1` (Lundell–Weingram, Chapter III, §2). State the normality property as a
@@ -114,12 +114,15 @@ A classical CW complex `C` is **regular** if `Set.InjOn (map n i) (closedBall 0 
 For a finite regular CW complex in a Hausdorff space, the **face poset** `P(C)` is the type of
 all cells `Σ n, cell C n` with the face order. Prove:
 
-- the face order is a partial order, as it is for every CW complex: if each closed cell contains
-  the other, each open cell lies in the skeleton of the other's dimension, so the dimensions agree,
-  the open cells meet, and the two cells coincide; `c < d` implies `dim c < dim d`, and if `d`
-  covers `c` then `dim d = dim c + 1`, because by normality and invariance of domain the frontier
-  of `d` is the union of the closed cells of dimension `dim d − 1` it contains; every cell of
-  dimension `n ≥ 1` has a face of every dimension below `n`;
+- for every CW complex, regular or not, the face order is a partial order and `c < d` implies
+  `dim c < dim d`: if `closedCell c ⊆ closedCell d`, the open cell of `c` lies in the skeleton of
+  dimension `dim d`, so `dim c ≤ dim d`; when the dimensions agree it misses `cellFrontier d`,
+  which lies in the skeleton of smaller dimension, so it meets the open cell of `d` and `c = d`;
+- for `C` regular, if `d` covers `c` then `dim d = dim c + 1`, because by normality and invariance
+  of domain the frontier of `d` is the union of the closed cells of dimension `dim d − 1` it
+  contains; this needs regularity, since in the `2`-sphere with one `0`-cell and one `2`-cell the
+  `2`-cell covers the `0`-cell. Every cell of dimension `n ≥ 1` has a face of every dimension
+  below `n`;
 - `P(C)_<d` is the face poset of the subcomplex `cellFrontier d` and `P(C)_≤d` that of
   `closedCell d`; the map from subcomplexes to their sets of cells is an order isomorphism onto
   the lower sets of `P(C)` (Mathlib `LowerSet`);
