@@ -218,7 +218,7 @@ PolyhedralAndCubicalComplexesDictionary §1.1). Prove that for `p̄` at fraction
 models is `InnerProductGeometry.angle` of the initial vectors, taken for `−[·, ·]` when κ < 0) is
 `comparisonAngle κ c b a`.
 
-*Needs:* §1.1; the PolyhedralAndCubicalComplexesDictionary roadmap §1.1; Mathlib
+*Needs:* §1.1; PolyhedralAndCubicalComplexesDictionary §1.1; Mathlib
 `InnerProductGeometry.angle`, `EuclideanGeometry.law_cos`.
 
 **Checks.**
@@ -305,7 +305,7 @@ geometry. Prove (proved here): `S_p` of a point of an inner product space of dim
 isometric to the unit sphere with its angle metric (LengthSpacesAndPointedLimitsDictionary §3.1,
 `AngleSphere n`), and `S_o` of the tripod's centre is three points at mutual distance `π`.
 
-*Needs:* §2.1; the LengthSpacesAndPointedLimitsDictionary roadmap §3.1; Mathlib
+*Needs:* §2.1; LengthSpacesAndPointedLimitsDictionary §3.1; Mathlib
 `UniformSpace.Completion`, `SeparationQuotient`.
 
 **Checks.**
@@ -315,8 +315,8 @@ isometric to the unit sphere with its angle metric (LengthSpacesAndPointedLimits
 
 ### Dependencies
 
-Layer 2 uses §1.1 only. It assumes no curvature bound, so §§2.1–2.2 apply to spaces of curvature
-bounded below as well.
+§2.1 uses §1.1; §2.2 uses §2.1 and LengthSpacesAndPointedLimitsDictionary §3.1. Layer 2 assumes no
+curvature bound, so §§2.1–2.2 apply to spaces of curvature bounded below as well.
 
 ## Layer 3: CAT(κ) spaces and spaces of curvature at most κ
 
@@ -401,7 +401,7 @@ comparison for the triangle formed by the endpoints and a nearby point, as in BH
 II.1.4(2), where the angle at the break point is `π` (§2.1) and (3) of §3.2 gives a contradiction.
 
 *Needs:* §§1.1, 2.1, 3.1–3.2; CATZeroSpaces §§2.1, 3.1;
-the LengthSpacesAndPointedLimitsDictionary roadmap §2.1.
+LengthSpacesAndPointedLimitsDictionary §2.1.
 
 **Checks.**
 
@@ -425,7 +425,7 @@ Prove (proved here unless cited):
 
 Riemannian manifolds of sectional curvature at most κ are treated in §6.5, after the Cartan–Hadamard theorem.
 
-*Needs:* §§1.2, 2.1, 3.1–3.3; the PolyhedralAndCubicalComplexesDictionary roadmap §1.1;
+*Needs:* §§1.2, 2.1, 3.1–3.3; PolyhedralAndCubicalComplexesDictionary §1.1;
 ContinuumRandomTrees §1.3.
 
 **Checks.**
@@ -539,8 +539,8 @@ LengthSpacesAndPointedLimitsDictionary §3.1 for κ = 0) and the API (BH I.5.7�
   Route: the distance from `b` is `r`, and the formulas of §1.1 compute `d(E[r, u], E[s, v])` from
   `⟨u, v⟩ = cos(angle)`. This is the polar form of the exponential map of M_κⁿ at `b`, written explicitly.
 
-*Needs:* §§1.1–1.2, 2.1; the LengthSpacesAndPointedLimitsDictionary roadmap §3.1;
-the PolyhedralAndCubicalComplexesDictionary roadmap §1.1.
+*Needs:* §§1.1–1.2, 2.1; LengthSpacesAndPointedLimitsDictionary §3.1;
+PolyhedralAndCubicalComplexesDictionary §1.1.
 
 **Checks.**
 
@@ -561,7 +561,7 @@ exists) and (BH I.5.15): `C_0(Y₁ * Y₂)` is isometric to the `ℓ²` product
 The join of `n + 1` one-point spaces is the all-right spherical `n`-simplex, the unit vectors of
 the positive orthant of `ℝⁿ⁺¹` with the angle metric; `S⁰ * S⁰` is the circle of length `2π`.
 
-*Needs:* §5.1; Mathlib `WithLp`; the LengthSpacesAndPointedLimitsDictionary roadmap §3.1.
+*Needs:* §5.1; Mathlib `WithLp`; LengthSpacesAndPointedLimitsDictionary §3.1.
 
 **Checks.**
 
@@ -828,7 +828,7 @@ same linear parts. By the short-strings item, strings within `ε(x)/2` of `x` me
 Homogeneity: the isometries of M_κ exchanging two points of the relative interior of a face and
 preserving the planes through them, as in BH's proof of I.7.56, applied to the finitely many shapes.
 
-*Needs:* §§5.1–5.2; the PolyhedralAndCubicalComplexesDictionary roadmap §§1.1–1.2, 2.1–2.2, 5.1.
+*Needs:* §§5.1–5.2; PolyhedralAndCubicalComplexesDictionary §§1.1–1.2, 2.1–2.2, 5.1.
 
 **Checks.**
 
@@ -852,7 +852,7 @@ over strings with a bounded number of pieces.
 
 Route: BH's induction on dimension in the proof of I.7.28, using §8.1 at the vertices.
 
-*Needs:* §8.1; the PolyhedralAndCubicalComplexesDictionary roadmap §§2.1–2.2, 3.1–3.2.
+*Needs:* §8.1; PolyhedralAndCubicalComplexesDictionary §§2.1–2.2, 3.1–3.2.
 
 ### 8.3 Bridson's theorem
 
@@ -877,7 +877,7 @@ strict cube complex, `ε(x)` equals the corresponding quantity for the open cell
 homotopy inverse, the map from the subdivision into `3ⁿ` subcubes expanding each middle cube onto its
 cube, which is cellular and `3`-Lipschitz.
 
-*Needs:* §§8.1–8.2; the PolyhedralAndCubicalComplexesDictionary roadmap §§2.2, 3.1, 4.1, 7.3;
+*Needs:* §§8.1–8.2; PolyhedralAndCubicalComplexesDictionary §§2.2, 3.1, 4.1, 7.3;
 Mathlib `ContinuousMap.HomotopyEquiv`.
 
 **Checks.**
@@ -894,7 +894,7 @@ Mathlib `ContinuousMap.HomotopyEquiv`.
 
 ### Dependencies
 
-Layer 8 uses Layer 5 and PolyhedralAndCubicalComplexesDictionary Layers 1–5 and §7.3.
+Layer 8 uses Layer 5 and PolyhedralAndCubicalComplexesDictionary §§1.1–1.2, 2.1–2.2, 3.1–3.2, 4.1, 5.1 and 7.3.
 
 ## Layer 9: the link condition
 
@@ -918,7 +918,7 @@ point `x` in an open cell `σ` has, by the homogeneity of §8.1, a small ball is
 about a point `x′` of `σ` close to a vertex `v` of `σ`, and that ball lies in the CAT(κ) neighbourhood of
 `v`, where small balls are convex (§3.3).
 
-*Needs:* §§3.3–3.4, 5.3, 8.1, 8.3; the PolyhedralAndCubicalComplexesDictionary roadmap §5.1.
+*Needs:* §§3.3–3.4, 5.3, 8.1, 8.3; PolyhedralAndCubicalComplexesDictionary §5.1.
 
 **Checks.**
 
@@ -978,7 +978,7 @@ than `π`), proved in finite dimension from the finite-dimensional case of B.6 b
 subcomplex; then strings and triangles of perimeter less than `2π` lie in finite full subcomplexes, which
 are CAT(1), and B.7 transfers distances.
 
-*Needs:* §§5.2, 8.3, 9.1–9.2; the PolyhedralAndCubicalComplexesDictionary roadmap §§3.1, 3.4.
+*Needs:* §§5.2, 8.3, 9.1–9.2; PolyhedralAndCubicalComplexesDictionary §§3.1, 3.4.
 
 **Checks.**
 
@@ -1017,7 +1017,7 @@ Proposition C.6), applies the simply connected case to the universal cover (Lear
 Theorem B.9 for combinatorially convex subcomplexes), and concludes by Theorem C.9.
 
 *Needs:* §§5.1, 6.3, 8.1, 8.3, 9.1–9.3;
-the PolyhedralAndCubicalComplexesDictionary roadmap §§3.4, 4.1, 5.2, 6.3, 7.1–7.3.
+PolyhedralAndCubicalComplexesDictionary §§3.4, 4.1, 5.2, 6.3, 7.1–7.3.
 
 **Checks.**
 
@@ -1432,7 +1432,7 @@ freely on `X̃_i`); and `X′ = X̃′/G′` is Agol's mapping-cylinder orbicomp
 for `d₂` (§9.4) and §7.1 applies.
 
 *Needs:* §§7.1, 9.4, 13.4; FreeGroupsAndLimitGroups §§4.2, 4.7;
-the PolyhedralAndCubicalComplexesDictionary roadmap §§4.1, 6.3, 7.2.
+PolyhedralAndCubicalComplexesDictionary §§4.1, 6.3, 7.2.
 
 **Checks.**
 
@@ -1469,7 +1469,7 @@ cellular action of a group on K induces an action on the scwol of `K′` satisfy
 K itself (2) can fail, for instance for a rotation of a square (BH III.C.1.12(b)); actions on polyhedral
 complexes are therefore always read on the scwol of `K′`.
 
-*Needs:* the PolyhedralAndCubicalComplexesDictionary roadmap §§2.1, 3.1–3.2.
+*Needs:* PolyhedralAndCubicalComplexesDictionary §§2.1, 3.1–3.2.
 
 **Checks.**
 
@@ -1541,7 +1541,7 @@ Shapes finite, `G(Y)` has curvature at most κ if and only if, for every vertex 
 τ in its local development, with its spherical structure, is CAT(1). Prove (BH III.C.4.11) that for the
 complex of groups of an action the local developments are the open stars in the acting complex.
 
-*Needs:* §§9.1, 14.3; the PolyhedralAndCubicalComplexesDictionary roadmap §§3.2, 5.1.
+*Needs:* §§9.1, 14.3; PolyhedralAndCubicalComplexesDictionary §§3.2, 5.1.
 
 **Checks.**
 
