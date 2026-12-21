@@ -62,15 +62,17 @@ exact sequence for `π₀ P(M)`.
 3. **The function spaces of a pseudo-isotopy problem.** `𝓕(M)` is the space of smooth functions
    `M × [0, 1] → [0, 1]` equal to `pr₂` on a neighbourhood of `∂M × [0, 1]`, with `0` and `1`
    exactly on `M × {0}` and `M × {1}` and no critical points near `M × {0, 1}`; `𝓔(M) ⊆ 𝓕(M)` is
-   the subspace of functions without critical points. These are the cornered triad functions of
-   CerfTheory §1.3 for the triad `(M × [0, 1]; M × {0}, M × {1})` with frozen vertical boundary.
-   More generally, for a compact cornered triad `(W; V₀, V₁)` with frozen vertical boundary
-   `∂_vW ≅ ∂V₀ × [0, 1]` and collar c (CerfTheory §1.3; the vertical boundary is empty for a triad
-   without corners), `𝓕(W)` is its function space, the smooth `f : W → [0, 1]` with `f⁻¹(0) = V₀`,
-   `f⁻¹(1) = V₁`, equal to the reference function `pr₂` on the frozen collar and with no critical
-   points on `∂W`, and `𝓔(W) ⊆ 𝓕(W)` the functions without critical points. Thus
-   `𝓕(M) = 𝓕(M × [0, 1])`. Layer 2 is stated for `𝓕(W)`; Layers 1, 3 and 4 use the case
-   `W = M × [0, 1]`.
+   the subspace of functions without critical points. For a compact cornered triad `(W; V₀, V₁)`
+   with frozen vertical boundary `∂_vW ≅ ∂V₀ × [0, 1]` and collar c (CerfTheory §1.3; the vertical
+   boundary is empty for a triad without corners), `𝓕(W)` is its function space, the smooth
+   `f : W → [0, 1]` with `f⁻¹(0) = V₀`, `f⁻¹(1) = V₁`, equal to the reference function `pr₂` on the
+   frozen collar and with no critical points on `∂W`, and `𝓔(W) ⊆ 𝓕(W)` the functions without
+   critical points. For `W = M × [0, 1]`, with vertical boundary `∂M × [0, 1]` and the collar
+   `c((y, t), s) = (γ(y, s), t)` given by a smooth collar `γ : ∂M × [0, 1) → M`, the frozen collar
+   is `γ(∂M × [0, 1/2)) × [0, 1]`, and `𝓕(M × [0, 1])` is the subspace of the functions of `𝓕(M)`
+   equal to `pr₂` there, a proper subspace when `∂M` is nonempty. Layer 2 is stated for `𝓕(W)`;
+   Layers 1, 3 and 4 work in `𝓕(M)`, which for closed M is `𝓕(M × [0, 1])`, and Layers 3 and 4
+   apply Layer 2 to it through the case `W = M × [0, 1]` and the comparison of §1.2.
 4. **Graphics.** The graphic of a path `(f_t)` in `𝓕(W)` is the set of `(t, c)` with c a critical
    value of `f_t`, labelled by indices (Cerf, Introduction, §5, p. 11). Two-parameter families are
    smooth maps `[0, 1]² → 𝓕(W)` in the sense of CerfTheory Conventions 5. Gradient-like fields
@@ -148,7 +150,21 @@ contractible. Under these bijections composition in `P(M)` corresponds to stacki
 equal to `pr₂` near `M × {0, 1}`, `f # g` is `f(x, 2t)/2` for `t ≤ 1/2` and `(1 + g(x, 2t − 1))/2`
 for `t ≥ 1/2`, and the same for paths (Hatcher–Wagoner, Chapter I, §1, p. 18).
 
-*Needs:* §1.1; CerfTheory §§1.3, 2.6; DifferentialGeometry Layer 3 (flows).
+Prove that for every smooth collar γ of `∂M` the inclusion `𝓔(M × [0, 1]) ⊆ 𝓔(M)` of
+Conventions 3 is a weak homotopy equivalence, so that, both function spaces being convex, the
+inclusion of pairs induces bijections `π₀ 𝓔(M × [0, 1]) ≅ π₀ 𝓔(M)` and
+`π₁(𝓕(M × [0, 1]), 𝓔(M × [0, 1]), pr₂) ≅ π₁(𝓕(M), 𝓔(M), pr₂)`. Route: let `ρ_s`, `s ∈ [0, 1]`,
+be a smooth family of embeddings of `[0, 1)` into itself with `ρ₀ = id`, `ρ_s(r) ≥ r`,
+`ρ_s(r) = r` for r near 1 and `ρ₁(0) = 1/2`, and `λ_s` the embedding of M equal to
+`γ ∘ (id × ρ_s) ∘ γ⁻¹` on the image of γ and to the identity off it. Replacing f by the function
+equal to `f ∘ (λ_s × id)⁻¹` on the image of `λ_s × id` and to `pr₂` off it gives a smooth
+function, since f equals `pr₂` near `∂M × [0, 1]`, continuous in f and s; it has the critical
+points of f moved by `λ_s × id` and no others, it stays in `𝓕(M × [0, 1])` when f is there, and
+at `s = 1` it lies in `𝓕(M × [0, 1])`. This deforms every compact family in `𝓔(M)`, through
+`𝓔(M)`, into `𝓔(M × [0, 1])`, keeping in `𝓔(M × [0, 1])` the members already there.
+
+*Needs:* §1.1; CerfTheory §§1.3, 2.6; DifferentialGeometry Layer 3 (flows); GeometricTopology
+§1.1 (collars).
 
 **Checks.**
 - For a trivial h-cobordism `M × [0, 1]` the space `𝓔` is nonempty; a triad is a product exactly
@@ -160,19 +176,19 @@ for `t ≥ 1/2`, and the same for paths (Hatcher–Wagoner, Chapter I, §1, p. 1
 ## Layer 2: two-parameter Cerf theory
 
 Throughout this layer `(W; V₀, V₁)` is a compact cornered triad of dimension `n + 1` with frozen
-vertical boundary, `𝓕(W)` its function space (Conventions 3 and 4); `W = M × [0, 1]`, with
-`𝓕(W) = 𝓕(M)`, is the case Layers 3 and 4 use, and KirbyCalculus applies §§2.2–2.4 to surgery
-traces, which are not products. Cerf states Chapters I–IV for compact triads without vertical
-boundary, and Hatcher–Wagoner state Chapter I and Chapter V for `𝓕(M)`. The statements below concern
-the family near its critical points, its critical values and the trajectories of gradient-like
-fields between critical points. For a compact family the critical points lie in a compact subset of
-the interior of W away from the frozen collar (CerfTheory §1.2, uniform interior), every
-perturbation in the proofs can be supported there, and the trajectories through critical points
-avoid the collar (Conventions 4), so the proofs of the sources apply to cornered triads unchanged,
-except where §2.1 says how the symmetry group is adapted. Two parts are stated for `𝓕(M)` only, as
-in the source and as Layers 3 and 4 use them: Hatcher–Wagoner's suspension (§2.3), which changes the
-manifold, and their deformations of Chapter V (§2.4), whose two-index reduction uses that
-`M × [0, 1]` is an h-cobordism.
+vertical boundary, `𝓕(W)` its function space (Conventions 3 and 4); `W = M × [0, 1]`, whose
+function space §1.2 compares with `𝓕(M)`, is the case Layers 3 and 4 use, and KirbyCalculus
+applies §§2.2–2.4 to surgery traces, which are not products. Cerf states Chapters I–IV for compact
+triads without vertical boundary, and Hatcher–Wagoner state Chapter I and Chapter V for functions
+on `M × [0, 1]`. The statements below concern the family near its critical points, its critical
+values and the trajectories of gradient-like fields between critical points. For a compact family
+the critical points lie in a compact subset of the interior of W away from the frozen collar
+(CerfTheory §1.2, uniform interior), every perturbation in the proofs can be supported there, and
+the trajectories through critical points avoid the collar (Conventions 4), so the proofs of the
+sources apply to cornered triads unchanged, except where §2.1 says how the symmetry group is
+adapted. Two parts are stated for `W = M × [0, 1]` only, as in the source and as Layers 3 and 4 use
+them: Hatcher–Wagoner's suspension (§2.3), which changes the manifold, and their deformations of
+Chapter V (§2.4), whose two-index reduction uses that `M × [0, 1]` is an h-cobordism.
 
 ### 2.1 The strata of codimension two
 
@@ -232,8 +248,8 @@ swallowtail (dovetail) points, curves of double values with isolated triple poin
 intersections, and that every generic path in the square crosses these transversally
 (Hatcher–Wagoner, Chapter I, §2: local triviality of the stratification through codimension three,
 p. 22, approximation of k-parameter families by generic ones for `k ≤ 2`, pp. 27–28, and the
-description of generic k-parameter families, pp. 20–31, for `𝓕(M)`; on a cornered triad by the same
-proofs, as explained at the head of this layer).
+description of generic k-parameter families, pp. 20–31, for functions on `M × [0, 1]`; on a
+cornered triad by the same proofs, as explained at the head of this layer).
 
 *Needs:* §2.1; CerfTheory §§1.2, 2.4–2.5 (with §2.5 birth–death genericity, the relative jet
 transversality through order three); DifferentialGeometry §10.2 (Sard).
@@ -242,14 +258,14 @@ transversality through order three); DifferentialGeometry §10.2 (Sard).
 
 For generic two-parameter families in `𝓕(W)`, construct families of gradient-like vector fields of
 the form of Conventions 4 and prove Hatcher–Wagoner's results of Chapter I, which they state for
-`𝓕(M)` and which hold on cornered triads by the same proofs: the existence of nice families of
-gradient-like fields for generic k-parameter families with `k ≤ 2` (§3, Theorem 3.1, p. 42), the
-partial general position used in the later sections, in which, for the pairs of components of
-strata of the singular set named where it is applied, the family is deformed until the stable set
-of one is transverse to the unstable set of the other (§4, pp. 51–53, by isotopies of intermediate
-level surfaces as in the example there), the codimension-two handle-slide events, suspension for
-`𝓕(M)` only (§5, p. 54), independence of birth and death points (§6, p. 62), the lemma of
-independent trajectories (§7, Lemma 7.1, p. 65), and one- and two-parameter ordering (§8,
+functions on `M × [0, 1]` and which hold on cornered triads by the same proofs: the existence of
+nice families of gradient-like fields for generic k-parameter families with `k ≤ 2` (§3,
+Theorem 3.1, p. 42), the partial general position used in the later sections, in which, for the
+pairs of components of strata of the singular set named where it is applied, the family is deformed
+until the stable set of one is transverse to the unstable set of the other (§4, pp. 51–53, by
+isotopies of intermediate level surfaces as in the example there), the codimension-two
+handle-slide events, suspension for `W = M × [0, 1]` only (§5, p. 54), independence of birth and
+death points (§6, p. 62), the lemma of independent trajectories (§7, Lemma 7.1, p. 65), and one- and two-parameter ordering (§8,
 Proposition 8.1, p. 68, and Proposition 8.2, p. 70): a generic path can be deformed so that
 critical points of higher index lie above those of lower index, and similarly for two-parameter
 families under the index bounds stated there. Hatcher–Wagoner's Probable Theorem 4.1 of Chapter I,
@@ -267,10 +283,11 @@ proofs, as explained at the head of this layer): the crossing lemmas (Chapter II
 (Chapter III, 2.4, Proposition 4), the independent singularities lemma (Chapter IV, §1), the
 triangle lemma at a triple point (Chapter IV, 2.2, Proposition 2), the beak lemmas at a birth on a
 critical level (Chapter IV, 3.3, Proposition 4), and the swallowtail lemma (Chapter IV, 4.3,
-Proposition 5), as tabulated in Cerf's Introduction, §5, pp. 11–12. For paths in `𝓕(M)`, prove
-Hatcher–Wagoner's deformations of the graphic (Chapter V): cancelling critical points (§1, p. 172),
-introducing critical points (§2, p. 180), the two-index reduction (§3, p. 184), the butterfly and
-the elliptic umbilic (§4, p. 199) and the elimination of dovetails (§5, p. 206).
+Proposition 5), as tabulated in Cerf's Introduction, §5, pp. 11–12. For paths in
+`𝓕(M × [0, 1])`, prove Hatcher–Wagoner's deformations of the graphic (Chapter V): cancelling
+critical points (§1, p. 172), introducing critical points (§2, p. 180), the two-index reduction
+(§3, p. 184), the butterfly and the elliptic umbilic (§4, p. 199) and the elimination of dovetails
+(§5, p. 206).
 
 *Needs:* §§2.1–2.3; CerfTheory §§1.3, 3.2a, 3.4; WhiteheadTorsionAndSCobordism §§5.1–5.3.
 
@@ -313,8 +330,10 @@ Prove Cerf's Théorème 2 (Chapter V, 2.1, p. 100): if `n ≥ 6`, V is simply co
 
 Build the algebraic complexes of Cerf's Chapter VI from `GL(q, ℤ)`, triangular and symmetric
 subgroups, prove the fundamental lemma (Chapter VI, §3) giving generators of the relative `π₁`, and
-the covering of the nerve of `𝓖_q` (Chapter VII, §§1–3), identifying each generator with a
-codimension-two singularity whose semi-local lemma (§2.4) lifts it.
+the covering of the nerve of `𝓖_(i,q)`, the part of `𝓖_i` (§3.2) formed by the ordered Morse
+functions with q critical points of each of the indices i and `i + 1` (Chapter VII, §§1–3),
+identifying each generator with a codimension-two singularity whose semi-local lemma (§2.4) lifts
+it.
 
 *Needs:* §§2.4, 3.2; AlgebraicKTheory §§1.1–1.3.
 
@@ -385,9 +404,14 @@ Prove Igusa's exact sequence for compact connected M of dimension `n ≥ 6`:
 element realised by x depends only on the class of x in `Wh₁⁺`, that ρ is a homomorphism and that
 its image is `ker Σ`. Here χ is Igusa's homomorphism of 1984, natural in M, and constructing it,
 with both its components, is part of this target; the 1984 construction is cited here through
-Singh, §1, p. 3, and Igusa's 2021 paper, by which the component of χ in `Wh₁⁺(π; π₂ M)` passes
-through the cap product with the first k-invariant `k₁ M ∈ H³(π; π₂ M)` of §4.5 (Igusa,
-*Second obstruction to pseudoisotopy I*, §2, p. 14). When `k₁ M` vanishes, `χ = 0` and the
+Singh, §1, p. 3, and Igusa's later papers. The component of χ in `Wh₁⁺(π; ℤ/2)` is induced by
+Igusa's generalized Grassmann invariant `K₃(ℤ[π]) → H₀(π; ℤ/2[π])`, defined on pictures for the
+Steinberg group of `ℤ[π]` (Igusa, *Generalized Grassmann invariant – redrawn*, §3, p. 12). The
+component in `Wh₁⁺(π; π₂ M)` is the composite of the map `K₃(ℤ[π]) → H₃(GL(ℤ[π]))`, a map to
+`H₀(π; π₂ M[π])` given on chains by a 3-cocycle representing the first k-invariant
+`k₁ M ∈ H³(π; π₂ M)` of §4.5, and the projection to `Wh₁⁺(π; π₂ M)` (Igusa, *Second obstruction to
+pseudoisotopy in dimension 3*, Theorem 3.1, p. 6); it passes through the cap product with `k₁ M`
+(Igusa, *Second obstruction to pseudoisotopy I*, §2, p. 14). When `k₁ M` vanishes, `χ = 0` and the
 sequence splits by a homomorphism `Θ_σ : π₀ P(M) → Wh₁⁺(π; ℤ/2 × π₂ M)` depending on a section σ
 of the second Postnikov stage of M over the first (§4.5), the restriction of `Θ_σ` to `ker Σ` being
 Hatcher–Wagoner's Θ and independent of σ (Igusa, as restated in Singh, arXiv:2111.15658v3, §1,
@@ -540,10 +564,17 @@ Layer 3 (flows of vector fields), §10.2 (Sard's theorem).
 - K. Igusa, *What happens to Hatcher and Wagoner's formula for `π₀ C(M)` when the first Postnikov
   invariant of M is nontrivial?*, in Algebraic K-Theory, Number Theory, Geometry and Analysis,
   Lecture Notes in Math. 1046, Springer (1984), pp. 104–172: the exact sequence of §4.3 and the
-  homomorphism χ, cited through Singh and through Igusa's paper below.
+  homomorphism χ, cited through Singh and through Igusa's papers below.
 - K. Igusa, [*Second obstruction to pseudoisotopy I*](https://arxiv.org/abs/2110.09659v1),
   arXiv:2110.09659v1, Introduction, p. 2 (the exact sequence with χ) and §2, p. 14 (the component
   of χ in `Wh₁⁺(π; π₂ M)` through the cap product with `k₁`).
+- K. Igusa,
+  [*Second obstruction to pseudoisotopy in dimension 3*](https://arxiv.org/abs/2112.08293v1),
+  arXiv:2112.08293v1, Theorem 3.1, p. 6: the component of χ in `Wh₁⁺(π; π₂ M)` on chains, through
+  the 3-cocycle representing `k₁`.
+- K. Igusa, [*Generalized Grassmann invariant – redrawn*](https://arxiv.org/abs/2502.19147v2),
+  arXiv:2502.19147v2, §3, p. 12: the generalized Grassmann invariant
+  `K₃(ℤ[π]) → H₀(π; ℤ/2[π])`, which induces the component of χ in `Wh₁⁺(π; ℤ/2)`.
 - J. F. P. Hudson, *Concordance, isotopy, and diffeotopy*, Ann. of Math. (2) 91 (1970), 425–448:
   Theorem 2.1 and Addendum 2.1.2, the smooth concordance theorem in codimension at least three,
   cited through Muñoz-Echániz below.
