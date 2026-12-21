@@ -433,9 +433,11 @@ every `ℓ ≠ p`, then `σ` raises every root of unity of order prime to `p` to
 these generate the maximal unramified extension of `K`: every root of `X^{q^f} − X` is `0` or such
 a root of unity, so `σ` is a Frobenius lift by Tau Ceti's `isArithFrobeniusLift_iff`. Both sides
 depend only on the image of `σ` in `G_K/I_K ≅ Ẑ`, and the criterion amounts to the injectivity of
-`Ẑ → ∏_{ℓ ≠ p} ℤ_ℓ^×`, `1 ↦ q`. All `ℓ ≠ p` are needed, in that no finite set `S` of them
-suffices: for a prime `r ∉ S ∪ {p}`, the closure of `q^ℤ` in `∏_{ℓ ∈ S} ℤ_ℓ^×` has finite `r`-part,
-so the `χ^{(ℓ)}`, `ℓ ∈ S`, are trivial on an open subgroup of the factor `ℤ_r` of `Ẑ`. With the
+`Ẑ → ∏_{ℓ ≠ p} ℤ_ℓ^×`, `1 ↦ q`. Since the tame inertia `I_K/P_K` is `∏_{ℓ ≠ p} ℤ_ℓ(1)`, this is
+the condition that `σ` acts on `I_K/P_K` by `q`, which is how Hoshi 2021, Def. 3.8 and Prop. 3.9,
+recover the Frobenius element of `G_K/I_K`. No finite set `S` of primes `ℓ ≠ p` suffices: for a
+prime `r ∉ S ∪ {p}`, the closure of `q^ℤ` in `∏_{ℓ ∈ S} ℤ_ℓ^×` has finite `r`-part, so the
+`χ^{(ℓ)}`, `ℓ ∈ S`, are trivial on an open subgroup of the factor `ℤ_r` of `Ẑ`. With the
 Recovery above and `q` from 2.1, every continuous isomorphism `G_K ≃ₜ* G_{K'}` carries Frobenius
 lifts to Frobenius lifts.
 
@@ -1066,7 +1068,8 @@ correspondence, `AdicCompletion`, `cyclotomicCharacter`, `NormedSpace.log`.
   https://sishii1214.github.io/notes/NSW7-5.pdf — the construction of NSW VII §5, pp. 422–423, for
   `G_{ℚ_p}` is mistaken.
 - Y. Hoshi, *Introduction to mono-anabelian geometry*, Publ. Math. Besançon Algèbre Théorie
-  Nr. (2021), 5–44 — §3: Lem. 3.4, Def. 3.5, Prop. 3.6, Def. 3.10, Prop. 3.11.
+  Nr. (2021), 5–44 — §3: Lem. 3.4, Def. 3.5, Prop. 3.6, Def. 3.8, Prop. 3.9, Def. 3.10,
+  Prop. 3.11.
 - J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of number fields*, 2nd ed., Grundlehren
   **323**, Springer, 2008 — VII §5 ((7.5.14), the Jannsen–Wingberg presentation, and
   pp. 422–423), XII §2, (12.2.7) and its footnote (continuity of automorphisms).
