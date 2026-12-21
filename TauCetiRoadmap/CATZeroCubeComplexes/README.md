@@ -110,9 +110,9 @@ examples.
   which G acts geometrically, with `(G, d_P)` as its vertex set.
 - **Hyperbolic groups and boundaries.** Hyperbolic groups, quasiconvex subgroups (`IsQuasiconvex P H
   K`), the Gromov boundary `∂G` and limit sets `ΛH` are those of CoarseGeometryOfGroupsDictionary
-  §§3.2, 4.1–4.3 and 5.1 and of §0.7. For a subset `S ⊆ G`, its *limit set* `ΛS ⊆ ∂G` is the set of
-  boundary points represented by a sequence of elements of S converging at infinity; for a subgroup
-  it is `ΛH`.
+  §§3.2, 4.1–4.3 and 5.1 and of §0.7 below. For a subset `S ⊆ G`, its *limit set* `ΛS ⊆ ∂G` is the
+  set of boundary points represented by a sequence of elements of S converging at infinity; for a
+  subgroup it is `ΛH`.
 - **Wallspaces.** Wallspaces are those of Hruska–Wise, §2.1 and Remark 2.3: a *wall* of a set X is a
   pair of subsets, its two closed halfspaces, whose union is X. They may intersect, and walls are
   indexed, so that equal pairs may occur as different walls unless they are genuine partitions
@@ -314,8 +314,8 @@ CoarseGeometryOfGroupsDictionary §§1.2–1.4, 2.2, 3.1, 4.2.
 ### 0.7 Boundaries and quasiconvex subgroups of hyperbolic groups
 
 Use GromovHyperbolicGroups §§4.1, 4.3–4.4 for geodesic representatives, boundary extensions and
-boundary cardinality; §6.1 for infinite-order elements; §§7.1–7.3 for convergence actions,
-infinite subgroups and their limit sets; and §§8.1–8.2, 9.1–9.2 for quasiconvex subgroups,
+boundary cardinality; its §6.1 for infinite-order elements; its §§7.1–7.3 for convergence actions,
+infinite subgroups and their limit sets; and its §§8.1–8.2 and 9.1–9.2 for quasiconvex subgroups,
 intersections, geodesics with endpoints in their limit sets, and finite height. The boundary,
 bordification and convergence-action vocabulary use CoarseGeometryOfGroupsDictionary §§3.2,
 4.3 and 5.1.
@@ -1144,16 +1144,19 @@ Prove (Caprace–Sageev):
 - (*rank rigidity*, Theorem A and Theorem 6.3) if Γ fixes no point of `X ∪ ∂X`, there is a
   Γ-invariant convex subcomplex Y of X that is either a product of two unbounded cube subcomplexes
   or on which some element of Γ acts as a contracting isometry. If the action is essential and Γ
-  fixes no point of `∂X`, then either X is a product of two cube subcomplexes or every hyperplane of
-  X is skewered by a contracting isometry in Γ. When X is locally finite and Γ acts cocompactly, the
-  same conclusion holds even if Γ fixes a point of `∂X`.
+  fixes no point of `∂X`, then either X is a product of two unbounded cube subcomplexes or every
+  hyperplane of X is skewered by a contracting isometry in Γ. When X is locally finite and Γ acts
+  cocompactly, the same conclusion holds even if Γ fixes a point of `∂X`. Theorem 6.3 omits the word
+  unbounded, but its proof treats irreducible X; under an essential action a factor that is not a
+  single vertex has a hyperplane with two Γ-deep halfspaces, so it is unbounded.
 
 The first statement of rank rigidity follows from the corrected essential core and the second
 statement applied to Z (proved here; Caprace–Sageev deduce it from the embedding). Here `∂Z = ∂Y ⊆
-∂X` because C is bounded, so Γ fixes no point of `∂Z`. A product decomposition of Z gives one of `Y
-= Z × C` into two unbounded factors. An element acting on Z as a contracting isometry with axis λ
-fixes a point c of the bounded CAT(0) space C and acts on Y with axis `λ × {c}`. Projections to that
-axis differ from those in Z by at most the diameter of C, so the element is contracting on Y.
+∂X` because C is bounded, so Γ fixes no point of `∂Z`. A decomposition `Z = Z₁ × Z₂` into two
+unbounded factors gives `Y = Z₁ × (Z₂ × C)`, again with two unbounded factors. An element acting on
+Z as a contracting isometry with axis λ fixes a point c of the bounded CAT(0) space C and acts on Y
+with axis `λ × {c}`. Projections to that axis differ from those in Z by at most the diameter of C,
+so the element is contracting on Y.
 
 The double skewering lemma follows from two flips: flip d to get g with `g h* ⊆ g d* ⊆ d`, then flip
 `g h*`.
@@ -1783,7 +1786,5 @@ groups, which this roadmap does not touch.
   consulted).
 - D. T. Wise, *From riches to raags: 3-manifolds, right-angled Artin groups, and cubical geometry*,
   CBMS 117, AMS (2012) (not consulted).
-- C. Druțu and M. Kapovich, *Geometric Group Theory*, AMS Colloquium Publications 63 (2018); read in
-  the authors' draft, whose numbering is cited (DK18).
 - M. Bożejko, T. Januszkiewicz and R. Spatzier, *Infinite Coxeter groups do not have Kazhdan's
   property*, J. Operator Theory 19 (1988), 63–67 (not consulted).
