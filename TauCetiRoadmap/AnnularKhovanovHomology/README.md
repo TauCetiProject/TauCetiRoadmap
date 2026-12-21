@@ -368,7 +368,8 @@ faithfulness of the Artin action (Artin.F).
 *Needs:* §§1.4, 2.1; KhovanovHomology §§8.4–8.6; DiagrammaticCoherence §1.5 (Morse words of tangles
 and the effect of changing cut levels); GeometricTopology §4.2 (braids and closures) and §4.2.8
 (the Artin action, its image and faithfulness, the monodromy of braid complements); Tau Ceti
-`TauCeti.BraidWord.toBraid`, `TauCeti.Diffeotopy`; Mathlib `FundamentalGroup`.
+`TauCeti.BraidWord.toBraid`, `TauCeti.Diffeotopy`, `TauCeti.isPushout_fundamentalGroupoidOn` (van Kampen
+on a set of basepoints, for gluing the ends of the cylinder); Mathlib `FundamentalGroup`.
 
 **Checks.**
 - The closures of `σ₁` on two strands and of the empty word on one strand are both unknots in
@@ -1053,8 +1054,8 @@ letters are all `−N`. Over a field
 `AFoam_N` is homotopy equivalent to a bounded complex over `AFoam_N^∘`, so that the inclusion
 induces an equivalence of bounded homotopy categories (Queffelec–Rose, Proposition 5.1, with the
 decategorified algorithm of their Lemma 5.2; Queffelec–Rose–Sartori, Theorem 3.2, for a streamlined
-proof in the limiting category). Those proofs are over `ℂ` but invert no scalar: they use only
-explicit isomorphisms `X ≅ Y` in `NFoam` between direct sums of shifted webs (Queffelec–Rose, their
+proof in the limiting category). Those proofs are over `ℂ`, but use the coefficients only through
+the existence of isomorphisms `X ≅ Y` in `NFoam` between direct sums of shifted webs (Queffelec–Rose, their
 equations (5.6) and (5.7) and the categorical forms of the relations (5.4)), rungs slid around the annulus, and
 the Gaussian elimination of Queffelec–Rose–Sartori, equations (3.6)–(3.8), valid in any additive
 category. Each such isomorphism descends to `ℚ`: by Foams §§2.10 and 4.1 the degree-zero
