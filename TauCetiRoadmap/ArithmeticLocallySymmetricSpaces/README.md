@@ -566,8 +566,8 @@ LocallySymmetric.EquivariantSheaf.invariantSectionsWithSupport — closed suppor
 and their derived localization triangle. Discrete `derivedSections` is defined for every `X`.
 
 *Needs:* ALS.F.3; Mathlib `CategoryTheory.Adjunction.map_injective`;
-SmoothRepresentationsOfLocalGroups SR.0 (smooth representations) and SR.0d.2
-(`derived-invariants`).
+SmoothRepresentationsOfLocalGroups Layer SR.0 (smooth representations) and
+SmoothRepresentationsOfLocalGroups §SR.0d.2 (`derived-invariants`).
 
 **Checks.**
 
@@ -620,8 +620,9 @@ LocallySymmetric.lieCochains.invariantForms — `H`-invariant `W`-valued forms o
 
 *Needs:* Mathlib `LieModule.Cohomology`, `LieAlgebra`, `LieModule`;
 ALS.F.1;
-RepresentationTheory/LieGroups, Layer 2; DifferentialGeometry, Layers 0 and 6 (forms and the de Rham
-complex).
+RepresentationTheory/LieGroups, Layer 2; SmoothBundlesConnections §B1.4 (the smooth quotient `H/K`
+by a closed subgroup); DifferentialGeometry, Layers 0 and 6 (forms and the de Rham complex) and
+DifferentialGeometry §§1.1 and 1.3 (the exterior derivative of forms with values in a fixed space).
 
 **Checks.**
 
@@ -792,8 +793,9 @@ of this section with the cited sources.
 Mathlib (`DerivedCategory`, `CategoryTheory.Sheaf.H`, `LieModule.Cohomology`, `Module.Projective`);
 RepresentationTheory/LieGroups, Layers 2 and 9; RepresentationTheory/LieHighestWeight, Layers 5,
 7 and 9; Tau Ceti (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
-`TauCeti.exists_isCompl_of_isKilling`); DifferentialGeometry, Layers 0 and 6; AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.4, 3.6;
-ALS.F.4; SmoothRepresentationsOfLocalGroups SR.0 and SR.0d.2.
+`TauCeti.exists_isCompl_of_isKilling`); DifferentialGeometry, Layers 0 and 6 and DifferentialGeometry §§1.1 and 1.3;
+SmoothBundlesConnections §B1.4; AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.4, 3.6; ALS.F.4;
+SmoothRepresentationsOfLocalGroups Layer SR.0 and SmoothRepresentationsOfLocalGroups §SR.0d.2.
 
 ## Layer ALS.0: Symmetric spaces, arithmetic quotients and local geometry
 
@@ -1247,7 +1249,7 @@ Over an arbitrary local ring these preimages modulo the maximal ideal are the gr
 the valuation ring of a nonarchimedean local field. The pullback of the upper triangular
 congruence subgroup to `SL_2(ℤ)` agrees with Mathlib's classical `Γ₀(N)` for every natural number `N`.
 
-*Needs:* ALS.0.6; ReductiveGroupsPartII RG2.3.3 (parahoric and Iwahori
+*Needs:* ALS.0.6; ReductiveGroupsPartII §§RG2.3.3 (parahoric and Iwahori
 subgroups), RG2.3.5 (lattice-chain stabilizers) and the examples of Layer RG2.3
 (`classical-level-subgroups`); Mathlib `Matrix.GeneralLinearGroup`, `Matrix.GeneralLinearGroup.map`;
 Tau Ceti `TauCeti.upperTriangularGroup`, `TauCeti.upperUnitriangularGroup`.
@@ -1398,7 +1400,7 @@ AdelicAlgebraicGroups §4.3 (`Neat.IsNeatAut`); ALS.0.11.
 ### Dependencies
 
 Layer ALS.F (ALS.F.1); AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.1–3.4, 3.6, 4.3–4.5, 5.2;
-RepresentationTheory/LieGroups, Layer 9; ReductiveGroupsPartII RG2.3.3, RG2.3.5 and the examples of
+RepresentationTheory/LieGroups, Layer 9; ReductiveGroupsPartII §§RG2.3.3, RG2.3.5 and the examples of
 Layer RG2.3; AlgebraicTopology, Stage 6; Mathlib (`ProperlyDiscontinuousSMul`,
 `ContractibleSpace`, `UpperHalfPlane`, `CongruenceSubgroup.Gamma0`, `Matrix.GeneralLinearGroup`);
 Tau Ceti (`TauCeti.LocalCoefficientSystem`, `TauCeti.upperTriangularGroup`,
@@ -2398,7 +2400,7 @@ of the representatives, with the degree formula on the trivial module given belo
 `HeckeCosetModule.instRingHeckeRing`; Tau Ceti `HeckeCoset.degree_eq_relIndex`; Tau Ceti
 `LeftCosetModule.deg`, `LeftCosetModule.degree_smul_eq_deg` (degree action on coefficient sums,
 used on the trivial module in hecke_degree_eq_index); Tau Ceti `HeckeCoset.heckeSum`;
-SmoothRepresentationsOfLocalGroups SR.1.1 (Haar measures and convolution Hecke algebras) and SR.1.2
+SmoothRepresentationsOfLocalGroups §§SR.1.1 (Haar measures and convolution Hecke algebras) and SR.1.2
 (`permutation-hecke-algebra`, `hecke-ring-comparison`); Mathlib `DerivedCategory`.
 
 **Checks.**
@@ -2835,9 +2837,9 @@ Lemma 2.1.4, p. 11]; [CN23, §2.1.2, Lemma 2.1.5, p. 11])
 *Needs:* ALS.3.3; ALS.0.9;
 ALS.2.3; ALS.F.4 (equivariant
 sheaves for locally profinite groups and discrete groups, smooth sections on compact spaces, preservation of
-injectives); ALS.F.3; SmoothRepresentationsOfLocalGroups SR.0 (smooth
-representations) and SR.0d.2 (`derived-invariants`, the derived invariants of the smooth derived
-category).
+injectives); ALS.F.3; SmoothRepresentationsOfLocalGroups Layer SR.0 (smooth
+representations) and SmoothRepresentationsOfLocalGroups §SR.0d.2 (`derived-invariants`, the derived
+invariants of the smooth derived category).
 
 **Checks.**
 
@@ -3091,8 +3093,8 @@ ALS.0.10.
 ### Dependencies
 
 Layers ALS.F and ALS.0–ALS.2; IntegralHeckeAndGaloisDeterminants, Layer 2;
-SmoothRepresentationsOfLocalGroups SR.0, SR.0d.2, SR.1.1 and SR.1.2; ClassFieldTheory, Layers 7, 10
-and 11; AdelicAlgebraicGroups §4.5; ProfiniteCohomology, Layer 10;
+SmoothRepresentationsOfLocalGroups Layer SR.0 and SmoothRepresentationsOfLocalGroups §§SR.0d.2,
+SR.1.1 and SR.1.2; ClassFieldTheory, Layers 7, 10 and 11; AdelicAlgebraicGroups §4.5; ProfiniteCohomology, Layer 10;
 ALS.F.4; AlgebraicTopology, Stages 5 and 6; Mathlib (`IsHeckeTriple`,
 `HeckeCoset`, `HeckeRing`, `Subgroup.relIndex`); Tau Ceti (`HeckeCosetModule.instRingHeckeRing`,
 `HeckeCoset.degree_eq_relIndex`).
@@ -5058,7 +5060,10 @@ canonical models and their compactifications are not treated.
   compact manifolds with boundary).
 - **DifferentialGeometry**: Layer 0 (differential forms and the wedge), Layer 2 (orientations),
   Layer 6 (the de Rham complex and cohomology), Layer 8 (the de Rham theorem with real
-  coefficients).
+  coefficients), §§1.1 and 1.3 (the exterior derivative of forms with values in a fixed space and
+  `d ∘ d = 0`, for the invariant forms of ALS.F.5).
+- **SmoothBundlesConnections**: §B1.4 (for a closed subgroup `K` of a Lie group `H`, the smooth
+  quotient `H/K` with `H → H/K` a principal `K`-bundle), for the invariant forms of ALS.F.5.
 - **GeometricTopology**: Layer 11 (`IsTriangulable`). The smooth triangulation theorem is item 1
   ("Smooth implies PL") of its section *The smoothing-and-triangulation comparison*, outside its
   layers and without boundary; ALS.2.11 states the form with boundary as its own target.
