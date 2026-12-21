@@ -268,6 +268,7 @@ body:
         - DeformationAndDerivedPatchingAlgebraPartII
         - DegreeOfRationalApproximation
         - DegreeTheory
+        - DehnSurgeryIntersectionGraphs
         - DeligneInterpolationCategories
         - DeligneLusztigTheory
         - DeligneWeightsAndPurity
@@ -288,6 +289,7 @@ body:
         - DifferentialGeometry
         - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
+        - DigitalFunctionsAndPrimes
         - DimensionOfBrownianPaths
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
@@ -308,6 +310,7 @@ body:
         - ECM
         - EffectiveBoundsPartII
         - EffectiveClassNumbers
+        - EffectiveCountsOfNumberFieldsAndClassGroupTorsion
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
@@ -462,6 +465,7 @@ body:
         - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
+        - GeometricKLRAlgebras
         - GeometricMeasureTheory
         - GeometricQuantization
         - GeometricRepresentationCategories
@@ -533,6 +537,7 @@ body:
         - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
+        - HigherRecursionTheory
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
@@ -586,6 +591,7 @@ body:
         - IntegralLattices
         - InteriorPointMethods
         - IntervalArithmeticAndVerifiedEnclosures
+        - InvariantDescriptiveSetTheory
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
         - IrreducibilityCriteriaAndPrimeDivisors
@@ -666,6 +672,7 @@ body:
         - LocalPurity
         - LocalUniformization
         - LocalVariationalFieldTheory
+        - LocalWeakConvergenceOfGraphs
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
         - LocallyAnalyticRepresentationsOfLocalGroups
@@ -897,6 +904,7 @@ body:
         - PotentialModularityAndCompatibleSystems
         - PowerSpectraAndWienerKhinchin
         - PresentationsOfMonoidalCategories
+        - PrimeDetectingSieves
         - PrimeProductIntervals
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
@@ -950,6 +958,7 @@ body:
         - QueueingNetworksAndReversibility
         - QueueingTheory
         - QuiverRepresentationsPartII
+        - RBoundedness
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
@@ -1049,6 +1058,7 @@ body:
         - SeriesOfIndependentRandomVariables
         - SerreModularityByCompatibleSystems
         - SerreWeightAndLevelOptimisation
+        - ShalikaModelsAndPadicLFunctions
         - SheafConvolutionOnAbelianVarieties
         - SheafTheoreticSmithTheory
         - ShimuraCompactifications
@@ -1201,6 +1211,7 @@ body:
         - TotalNonnegativityAndBidiagonalFactorization
         - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
+        - TransienceOfInfiniteNetworksAndTrees
         - TransitiveModelsAndAbsoluteness
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
