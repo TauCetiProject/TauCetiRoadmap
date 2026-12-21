@@ -183,7 +183,7 @@ In the Lean docstrings for the labelled subspaces and the matching predicate, st
 
 **Checks.**
 
-- The Lean example in `Suggested.lean` proves that the eigencondition on `ℂ_p(r)` has a nonzero solution exactly when `m = r`.
+- The Lean examples in `Suggested.lean` prove that the eigencondition on `ℂ_p(r)` has a nonzero solution exactly when `m = r` and that `PadicComplex.hodgeTateJump` at index `−m` on `ℤ_p(1)` gives multiplicity one for `m = 1` and zero otherwise.
 - For the adelic norm on `GL₁`, the infinitesimal character is `1`. The cyclotomic character gives `q⁻¹` on geometric Frobenius away from p, as required by §3.2. At p its line has weight `+1` and filtration jump `−1`, so `μ_j(t) = t`. The inverse norm has weight `−1` and cocharacter `t ↦ t⁻¹`.
 - In a split diagonal two-torus, the two cocharacters `(t,1)` and `(1,t)` have identical multisets of weights in the standard faithful representation. Only one gives a prescribed ordered pair of distinct weight lines. Conjugacy in the torus preserves those lines.
 - For a quadratic norm-one torus the nontrivial component exchanges a cocharacter with its negative. Check the effect on the two labels.
@@ -252,7 +252,7 @@ Neither the L-arithmeticity predicate nor the conjectural existence of a paramet
 
 ### From Tau Ceti
 
-Use the crossed-cocycle description of sections in §1.1 and the closed embedding and fixed-basis theorems in §5.1. The sign check in §5.2 uses `TauCeti.padicComplexTateTwistContinuousRep` and `PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq`. In §7.4 use the finite comodule matrix coefficient lemmas underlying `TauCeti.FGComoduleCat.exists_isTensorGenerator` to treat the specified faithful representation.
+Use the crossed-cocycle description of sections in §1.1 and the closed embedding and fixed-basis theorems in §5.1. The first sign check in §5.2 uses `TauCeti.padicComplexTateTwistContinuousRep` and `PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq`. The second applies `PadicComplex.hasHodgeTateJumps_of_cyclotomic` to `TauCeti.ContinuousRep.cyclotomicLine`. In §7.4 use the finite comodule matrix coefficient lemmas underlying `TauCeti.FGComoduleCat.exists_isTensorGenerator` to treat the specified faithful representation.
 
 ### From TauCetiRoadmap.ReductiveGroups
 

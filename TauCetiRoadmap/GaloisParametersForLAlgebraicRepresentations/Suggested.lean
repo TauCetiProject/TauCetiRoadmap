@@ -3,6 +3,8 @@ module
 import Mathlib.GroupTheory.SemidirectProduct
 import TauCeti.GroupTheory.CrossedCocycle.Continuous
 import TauCeti.GroupTheory.CrossedCocycle.Splitting
+import TauCeti.NumberTheory.GaloisRepresentation.TateTwist
+import TauCeti.NumberTheory.Padics.Complex.HodgeTate.Twist
 import TauCeti.NumberTheory.Padics.Complex.TateTwist
 import TauCeti.RepresentationTheory.PeriodRing.FixedBasis
 
@@ -86,5 +88,39 @@ example {p : ℕ} [Fact p.Prime] (K : IntermediateField ℚ_[p] (PadicAlgCl p))
       ← mul_assoc, twist_neg_mul_twist, one_mul]
   · rintro rfl
     exact ⟨1, one_ne_zero, fun γ ↦ by simp⟩
+
+/-! ### Reading Tau Ceti's jump index
+
+For a finite-dimensional space of Hodge–Tate maps, `PadicComplex.hodgeTateJump`
+returns its dimension. In `PadicComplex.hodgeTateMaps j ρ γ u`, the API uses
+`j` for the map of Galois groups and `γ` for the coefficient map. A
+`γ`-semilinear map `f` satisfies
+`f (ρ g v) = χ_cyc(j g)^(-u) • (j g • f v)` near the identity for each `v`.
+So weight `m` of the representation contributes at **jump** `u = -m`.
+
+Here is the check for Tau Ceti's actual cyclotomic line `ℤ_p(1)` over `ℚ_p`.
+Its jump is −1, so evaluating the jump multiplicity at `-m` gives 1 precisely
+for **weight** `m = +1`. This checks the index only. Section 5.2 needs the
+projected subspaces themselves as well as their dimensions.
+-/
+
+open PadicComplex TauCeti Filter in
+example {p : ℕ} [Fact p.Prime] (m : ℤ) :
+    hodgeTateJump (MonoidHom.id _)
+      (ContinuousRep.cyclotomicLine p ℚ_[p]).toRepresentation
+      ((algebraMap ℚ_[p] ℂ_[p]).comp (algebraMap ℤ_[p] ℚ_[p])) (-m) =
+        if m = 1 then 1 else 0 := by
+  have h := hasHodgeTateJumps_of_cyclotomic
+    (j := MonoidHom.id _)
+    (ρ := (ContinuousRep.cyclotomicLine p ℚ_[p]).toRepresentation)
+    (γ := (algebraMap ℚ_[p] ℂ_[p]).comp (algebraMap ℤ_[p] ℚ_[p]))
+    (by simp) (fun x ↦ Eventually.of_forall fun g ↦
+      smul_algebraMap (R := ℚ_[p]) (A := ℂ_[p]) g (x : ℚ_[p]))
+    (fun g ↦ (localCyclotomicCharacter p ℚ_[p] g : ℤ_[p])) 1
+    (Eventually.of_forall fun g ↦ by
+      rw [localCyclotomicCharacter_apply p ℚ_[p] g, twist_def, zpow_one]
+      rfl)
+    (fun x ↦ Eventually.of_forall fun g ↦ ContinuousRep.cyclotomicLine_apply p ℚ_[p] g x)
+  simpa [Multiset.count_singleton] using (hasHodgeTateJumps_iff _ _ _ _).mp h (-m)
 
 end TauCetiRoadmap.GaloisParametersForLAlgebraicRepresentations
