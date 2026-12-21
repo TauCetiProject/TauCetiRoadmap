@@ -3225,10 +3225,12 @@ constructions they share with it and their single owners.
   **AnalyticNumberTheoryPartI** (5, 5.6.2–5.6.3, 12), **GeneralizedCohomology** (12.1's metrics),
   **TaubesGromov** (forms, metrics and orientations) and **HamiltonianFloerOperations** (forms,
   flows, orientations and Poincaré duality).
-- Flows: **ComplexCurveModuli** (3, 3.5), **DiagrammaticCoherence** (3.2, 3.3, 3.5 and 10.2) and
-  **LinkDiagrams** (2, 3 with 3.2, 3.3, 3.5, and 5.1's boundary orientation).
-- Orientations and the degree (2, 10): **ComplexManifolds** and **DGFloer**. Sard (10.2):
-  **AffineMorseLefschetz** and **TensorProductCombinatorics**.
+- Flows: **ComplexCurveModuli** (3, 3.5), **DiagrammaticCoherence** (3.2, 3.3, 3.5 and 10.2),
+  **LinkDiagrams** (2, 3 with 3.2, 3.3, 3.5, and 5.1's boundary orientation) and
+  **SurfacesInFourManifolds** (2, 3, 5.1's boundary orientation and 5.5b's faces).
+- Orientations and the degree (2, 10): **ComplexManifolds** and **DGFloer**. Orientations (2):
+  **KnottedSurfaceMovies**. Sard (10.2): **AffineMorseLefschetz** and
+  **TensorProductCombinatorics**.
 - Planar Green (5.6) and *Rectifiable curves and geometric measure theory*:
   **GeometricMeasureTheory** (with 12.5's Euclidean divergence theorem) and **Isoperimetry**.
 
