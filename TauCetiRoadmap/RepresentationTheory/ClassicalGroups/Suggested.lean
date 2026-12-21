@@ -13,10 +13,11 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned APIs, with admissions for their proofs.
 
-The headlines are rational complete reducibility and unique GL classification;
+The headlines are unique GL classification;
 the Schur-module isomorphism; representation-level GL branching; SO/Sp rational classification and character formulas; normalized
 GL/SO/Sp GT bases and their operator formulas; and diagonal-overgroup classification
-with restriction of external tensor products. The tensor-square isomorphism
+with restriction of external tensor products. Rational complete reducibility (README §0.4)
+is the pinned `TauCeti.IsRationalRep.isSemisimpleRepresentation` and is not restated. The tensor-square isomorphism
 and signed-pattern count are consumed from the native declarations listed in
 README.md. The full Schur-character and rational Weyl-dimension comparisons
 are acceptance theorems here.
@@ -44,14 +45,6 @@ open Matrix CategoryTheory
 open scoped TensorProduct
 
 universe u
-
-/-! ## Layer 0: rational representations -/
-
-/-- Every finite-dimensional rational complex GL representation is semisimple. -/
-theorem rationalRep_isSemisimple {n : ℕ} {W : Type u} [AddCommGroup W] [Module ℂ W]
-    [FiniteDimensional ℂ W] (ρ : Representation ℂ (GL (Fin n) ℂ) W)
-    (h : TauCeti.IsRationalRep ρ) :
-    IsSemisimpleModule (MonoidAlgebra ℂ (GL (Fin n) ℂ)) ρ.asModule := sorry
 
 /-! ## Layer 3: highest-weight classification -/
 

@@ -455,8 +455,9 @@ noncomputable def unmarkedStabilizer [Fintype G] (k : Type) [Field k] (c : ConjC
       show UnmarkedFibre.mk (Quotient.out (b • q)) = b • UnmarkedFibre.mk (Quotient.out q)
       simp only [UnmarkedFibre.mk, Quotient.out_eq]
     simp only [LinearMap.coe_comp, Function.comp_apply, MonoidAlgebra.lsingle_apply,
-      Representation.ofMulAction_single, LinearEquiv.coe_coe, MonoidAlgebra.coeffLinearEquiv_apply,
-      MonoidAlgebra.coeff_single, Finsupp.linearCombination_single, one_smul, MonoidHom.comp_apply]
+      Representation.ofMulAction_single, LinearEquiv.coe_toLinearMap,
+      MonoidAlgebra.coeffLinearEquiv_apply, MonoidAlgebra.coeff_single,
+      Finsupp.linearCombination_single, one_smul, MonoidHom.comp_apply]
     rw [unmarkedGlueSum_eq_of_mk_eq k c full m hq]
     classical
     simp only [unmarkedGlueSum, map_sum, Representation.ofMulAction_single, glue_smul]
