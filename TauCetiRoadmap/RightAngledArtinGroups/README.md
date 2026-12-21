@@ -252,8 +252,8 @@ Layer 1; Mathlib `Group.Generators.wordProd`, `Group.Generators.wordLength`.
 
 Define `Γ.davisJanuszkiewicz : SimpleGraph (V × Bool)`: `(v, a)` and `(w, b)` are adjacent iff
 `v ≠ w` and, in case `a = b = true`, `v` and `w` are adjacent in `Γ`. Write `W` for the Coxeter
-group of its Coxeter matrix and `s x` for its simple reflections. Prove (davisJanuszkiewicz00;
-clayMargalit17, Theorem 14.3):
+group of its Coxeter matrix and `s x` for its simple reflections. Prove (davisJanuszkiewicz00,
+the Theorem of §1 with formula (4); clayMargalit17, Theorem 14.3):
 - there is a homomorphism `β : Γ.RightAngledArtinGroup →* W` with
   `β (of v) = s (v, true) * s (v, false)` (in davisJanuszkiewicz00, where `V` is finite, the image
   of `of v` is the inverse of this product);
@@ -450,6 +450,7 @@ Layers 1–2; GrowthOfGroups §§2.1, 2.2; CoarseGeometryOfGroupsDictionary §4.
   Proposition 7.
 - **davisJanuszkiewicz00.** M. W. Davis and T. Januszkiewicz, *Right-angled Artin groups are
   commensurable with right-angled Coxeter groups*, J. Pure Appl. Algebra 153 (2000), 229–235.
+  §1: the graph on `I × {0, 1}`, formula (4) and the Theorem, which is not numbered.
 - **green90.** E. R. Green, *Graph products of groups*, PhD thesis, University of Leeds (1990).
   Chapter 3: Definition 3.5, Theorem 3.9, Corollary 3.13.
 - **hermillerMeier95.** S. Hermiller and J. Meier, *Algorithms and geometry for graph products
