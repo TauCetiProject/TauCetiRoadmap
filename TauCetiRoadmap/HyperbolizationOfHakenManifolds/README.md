@@ -101,7 +101,8 @@ headlines.
    is moreover `∂`-incompressible and not parallel into `∂M`; boundary patterns and their admissible
    surfaces are those of GeometricTopology §8.3.1, item 1. A compact irreducible 3-manifold is
    *Haken* when it contains a properly embedded two-sided incompressible surface other than a sphere
-   or a disc (GeometricTopology §8.3, Tau Ceti's `TauCeti.IsHakenSurfaceEmbedding`); for closed
+   or a disc (GeometricTopology §8.3, Tau Ceti's `TauCeti.IsHakenSurfaceEmbedding` with the
+   additional requirement that the surface is not a disc); for closed
    manifolds this is `TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold` together with an
    orientation. A compact irreducible 3-manifold with nonempty boundary that is not a ball is Haken
    (GeometricTopology §8.3: its first homology is infinite). *Atoroidal* is Tau Ceti's
@@ -252,7 +253,8 @@ with interior `ℍ³/Γ` and fundamental group `Γ`. Prove:
 
 - *Ahlfors' finiteness theorem* (Ahlfors, *Finitely generated Kleinian groups*, Amer. J. Math. 86
   (1964); Kent, *Skinning maps*, §1.3): if `Γ` is finitely generated, `Ω(Γ)/Γ` is a finite union
-  of Riemann surfaces of finite type.
+  of compact Riemann surfaces with finitely many punctures. If `Γ` is nonelementary, every
+  component has negative Euler characteristic, hence is of finite type in Convention 6.
 - *Marden's theorem* (Marden, *The geometry of finitely generated Kleinian groups*, Ann. of Math.
   99 (1974); Thurston's notes, Proposition 8.4.3): if `Γ` is geometrically finite, the Kleinian
   manifold minus disjoint open horoball neighbourhoods of its cusps is a compact 3-manifold onto
@@ -338,8 +340,9 @@ parabolic locus. Prove:
 - *Pleated surfaces* (Thurston's notes, Definition 8.8.1, Theorem 8.10.8 and Corollary 8.10.9): a
   pleated surface is a path-isometric map of a finite-area hyperbolic surface, totally geodesic off
   a geodesic lamination whose leaves it maps to geodesics. If `f : S → N` is injective on `π₁` and
-  sends no nonperipheral element to a parabolic one, and `Γ` is geometrically finite of infinite
-  covolume, then every geodesic lamination of `S` is realized by a pleated surface homotopic to `f`.
+  sends every nontrivial peripheral element to a parabolic one and no nonperipheral element to
+  a parabolic one, and `Γ` is geometrically finite of infinite covolume, then every geodesic
+  lamination of `S` is realized by a pleated surface homotopic to `f`.
 - *Relative cores and ends* (Calegari–Gabai, *Shrinkwrapping and the taming of hyperbolic
   3-manifolds*, J. Amer. Math. Soc. 19 (2006), §7, citing McCullough and Bonahon): `P` is a finite
   union of tori and open annuli; `N₀` has a *relative compact core* `C`, a compact core meeting
@@ -549,7 +552,7 @@ simple closed geodesics have disjoint collars, and cusps have disjoint embedded 
 neighbourhoods. Prove **Mumford's compactness criterion**: for `ε > 0`, the set of
 `X ∈ Teich(S)` whose shortest closed geodesic has length at least `ε` is `Mod(S)`-cocompact, so its
 image in the moduli space `Teich(S)/Mod(S)` is compact. Route: a pants decomposition of length at
-most a Bers constant (Buser, *Geometry and spectra of compact Riemann surfaces*), the collar
+most a Bers constant (Buser, *Geometry and spectra of compact Riemann surfaces*, Chapter 5), the collar
 lemma, and §1.1's Fenchel–Nielsen coordinates with twists reduced modulo the Dehn twists.
 
 **Checks.**
@@ -627,9 +630,12 @@ eprint math/9801045, Theorem 2.2; Fathi–Laudenbach–Poénaru): `Teich(S) ∪ 
 topology homeomorphic to a closed ball of dimension `6g − 6 + 2n` with boundary sphere `PML(S)`, on
 which `Mod(S)` acts continuously; a sequence `X_i ∈ Teich(S)` converges to `[μ] ∈ PML(S)` exactly
 when there are `μ_i ∈ ML(S)`, tending to infinity and converging projectively to `μ`, with
-`ℓ_{X_i}(ν)/i(μ_i, ν) → 1` for every `ν` with `i(ν, μ) ≠ 0`; then `ℓ_{X_i}(μ_i)` stays bounded.
-Route: the embedding `X ↦ [ℓ_X(γ)]_γ` of `Teich(S)` in the projective space of functions on
-simple closed curves and its closure, following Fathi–Laudenbach–Poénaru.
+`ℓ_{X_i}(ν)/i(μ_i, ν) → 1` for every `ν` with `i(ν, μ) ≠ 0` and with
+`sup_i ℓ_{X_i}(μ_i) < ∞`. Both conditions are required of the chosen witnesses.
+For `3g − 3 + n > 0`, a route is the embedding `X ↦ [ℓ_X(γ)]_γ` of `Teich(S)` in the
+projective space of functions on simple closed curves and its closure, following
+Fathi–Laudenbach–Poénaru. For the thrice-punctured sphere, `Teich(S)` is a point and `PML(S)`
+is empty, so the compactification is that point.
 
 **Checks.**
 - *Dehn twists.* For the Dehn twist `τ_γ` and any `X`, `τ_γⁿ(X) → [γ]` as `n → ±∞`. The weighted
@@ -646,9 +652,11 @@ simple closed curves and its closure, following Fathi–Laudenbach–Poénaru.
 
 A pair `(μ, ν)` of measured laminations is *binding* when `i(λ, μ) + i(λ, ν) > 0` for every
 `λ ∈ ML(S) ∖ 0`. Prove Thurston's characterization (*Hyperbolic structures on 3-manifolds II*,
-Proposition 2.3): `(μ, ν)` binds exactly when they have no common leaf and each complementary region
+Proposition 2.3), for `3g − 3 + n > 0`: `(μ, ν)` binds exactly when they have no common leaf and
+each complementary region
 of `μ ∪ ν` is a compact polygon, a polygon with one ideal vertex tending to a cusp, or a punctured
-polygon around a cusp. Prove **binding confinement** (Proposition 2.4): for a binding pair and
+polygon around a cusp. On the thrice-punctured sphere, `ML(S) = {0}` and `(0, 0)` binds
+vacuously. Prove **binding confinement** (Proposition 2.4): for a binding pair and
 `C > 0`, `{X ∈ Teich(S) : ℓ_X(μ) ≤ C, ℓ_X(ν) ≤ C}` is compact. Route: Thurston's, from §2.2.
 
 **Checks.**
@@ -797,12 +805,18 @@ Duke Math. J. 56 (1988), and Paulin, *Topologie de Gromov équivariante, structu
 arbres réels*, Invent. Math. 94 (1988)): if `ε_n → 0`, a subsequence of the rescaled spaces
 `(ℍ³, ε_n d)` with the actions `ρ_n` and minimizing base points converges in Paulin's equivariant
 Gromov–Hausdorff topology to a nontrivial action of `G` on a real tree `T`, with `ε_n ℓ_{ρ_n} → ℓ_T`
-pointwise. The *Morgan–Shalen compactification* of the character variety `X(G)`, the
-`PSL(2, ℂ)` character variety of SurfaceGroupCharacterVarieties §7.1, adds the projective classes
-of these length functions, the projectivized translation-length map `[ℓ_ρ]` being continuous to
-`P([0, ∞)^G)`; compactness of the
-union follows from §3.1. Prove that if every `ρ_n` is discrete and faithful, the limit action is
-small: an element fixing a nondegenerate arc of `T` moves points of the rescaled ℍ³ far less than
+pointwise. Construct the *Morgan–Shalen compactification* of the `PSL(2, ℂ)` character variety
+`X(G)` of SurfaceGroupCharacterVarieties §7.1 by the graph construction of He–Wentworth–Zhang,
+*ℤ/2 harmonic 1-forms, ℝ-trees, and the Morgan–Shalen compactification*, §2.2, using squared
+traces for `PSL(2, ℂ)`. Let `X(G)⁺` be its one-point compactification and `t_g(ρ) = tr(ρ̃(g))²`, independent of the choice of lift `ρ̃(g)` to
+`SL(2, ℂ)`. Take the closure of the graph
+`[ρ] ↦ ([ρ], [g ↦ log(2 + |t_g(ρ)|)])` in `X(G)⁺ × P([0, ∞)^G)`.
+Prove that this is compact, contains `X(G)` with its original topology, and has boundary
+consisting of projective nonzero limiting tree length functions. The logarithmic coordinates
+are everywhere nonzero, including at the trivial character; their rescaled limits agree with
+those of translation lengths. The map `[ρ] ↦ [ℓ_ρ]` is continuous only on the locus
+`ℓ_ρ ≠ 0` and is not used to embed `X(G)`. Prove that if every `ρ_n` is discrete and faithful, the
+limit action is small: an element fixing a nondegenerate arc of `T` moves points of the rescaled ℍ³ far less than
 the arc length, and two such elements generate, for large `n`, a group lying in a Margulis region,
 hence virtually abelian (the Margulis lemma, GeometricTopology §7.3); for
 torsion-free `G` arc stabilizers are abelian.
@@ -818,6 +832,9 @@ torsion-free `G` arc stabilizers are abelian.
   length about `1/2`.
 - *Parabolic elements.* If `ρ_n(g)` is parabolic for every `n`, then `ℓ_{ρ_n}(g) = 0` and `g` is
   elliptic on `T`.
+- *Zero and proportional lengths.* The trivial representation has `ℓ_ρ = 0` but logarithmic
+  coordinates `log 6`. For `G = ℤ`, loxodromic generators of lengths `1` and `2` have the same
+  projective length function `[n ↦ |n|]`; the graph retains their distinct characters.
 
 *Needs:* §3.1; SurfaceGroupCharacterVarieties §7.1; GeometricTopology §7.3.
 
@@ -852,9 +869,11 @@ Layer 2; §§0.1, 0.3; FreeGroupsAndLimitGroups §§4.6, 9.2, 9.3; SurfaceGroupC
 
 ### 4.1 The dual tree of a measured lamination
 
-For `μ ∈ ML(S) ∖ 0`, construct the dual real tree `T_μ`: the leaf space of the lift of `μ` to the
-universal cover `ℍ²` (complementary regions collapsed to points), with the metric given by the
-transverse measure. Prove that `π₁S` acts on `T_μ` minimally and with small arc stabilizers
+For `μ ∈ ML(S) ∖ 0`, construct the dual real tree `T_μ`: lift `μ` to the universal cover `ℍ²`,
+replace each atomic leaf of weight `w` by a foliated strip of transverse width `w`, and take the
+metric leaf space for the transverse measure, identifying points at zero transverse distance
+and collapsing complementary regions to points. Thus each atomic leaf contributes a whole
+interval of length `w`. Prove that `π₁S` acts on `T_μ` minimally and with small arc stabilizers
 (cyclic, generated by elements represented by closed leaves), that peripheral elements are
 elliptic, and that `ℓ_{T_μ}(γ) = i(μ, γ)` for every `γ ∈ π₁S`. Prove that `μ ↦ ℓ_{T_μ}` is a
 homeomorphism of `ML(S)` onto its image in `[0, ∞)^{π₁S}`, by §2.1 (intersection numbers with
@@ -949,9 +968,10 @@ on orientable finite manifold covers of `O` and their orientation-preserving dec
 - *Accidental parabolics are excluded.* A representation of a genus-two handlebody group sending a
   nonperipheral curve on the boundary to a parabolic lies in `AH(M, ∅)` but not in `GF(M, ∅)`.
 - *Orientation is part of the data.* For `ρ ∈ GF(M, P)` the complex conjugate `ρ̄` is
-  geometrically finite with Kleinian manifold homeomorphic to `M` only by orientation-reversing
-  homeomorphisms; it lies in `GF(M̄, P)`, and without the orientation condition `GF(M, P)` would
-  have two components exchanged by conjugation whenever `M` has no orientation-reversing
+  geometrically finite, and conjugation supplies an orientation-reversing identification of the
+  Kleinian manifolds; it lies in `GF(M̄, P)`. An orientation-preserving marking may also exist:
+  for a real Fuchsian representation of `S × [0, 1]`, `ρ̄ = ρ`. Without the orientation condition
+  `GF(M, P)` would have two components exchanged by conjugation whenever `M` has no orientation-reversing
   self-homotopy-equivalence.
 
 *Needs:* §§0.1, 0.2, 0.3; GeometricTopology §7.2.
@@ -1080,9 +1100,9 @@ from `Ω` to `∂_c` along the covering maps of the components of `Ω(ρ(π₁S)
 way, on `Teich` of the boundary 2-orbifolds (§1.4).
 
 **Checks.**
-- *Interval bundles.* For `S̄ × [0, 1]` the skinning map exchanges the two factors and preserves the
-  Teichmüller norm exactly; no contraction holds, which is why interval bundles are excluded from
-  McMullen's contraction theorem.
+- *Interval bundles.* For `S̄ × [0, 1]` with `3g − 3 + n > 0`, the skinning map exchanges the two
+  factors and preserves the Teichmüller norm exactly; no strict contraction holds, which is why
+  interval bundles are excluded from McMullen's contraction theorem.
 - *Totally geodesic boundary.* If `M` has a hyperbolic structure with totally geodesic boundary,
   the Fuchsian uniformization `X₀` of `∂M` has `σ_M(X₀) = X̄₀`: the covering groups are Fuchsian.
 
@@ -1156,7 +1176,8 @@ double incompressibility is recorded as the second route (§0.5).
 - *Finite volume.* When `∂₀M = ∅`, `AH(M, P)` has at most two points, exchanged by complex
   conjugation, by Mostow–Prasad rigidity (GeometricTopology §7.3; §5.1's Check); the content of
   the theorem is for `∂₀M ≠ ∅`.
-- *Products.* For `S̄ × [0, 1]`, `AH` contains `QF(S) ≅ Teich(S) × Teich(S̄)`, noncompact;
+- *Products.* For `S̄ × [0, 1]` with `3g − 3 + n > 0`, Fuchsian representations with one fixed
+  curve's translation length tending to infinity leave every compact subset of `AH`;
   acylindricity is needed.
 - *Handlebodies.* `AH` of a handlebody with `P = ∅` contains Schottky space, noncompact, while
   suitable `P` make it compact (Thurston's remark after Theorem 7.1).
@@ -1186,8 +1207,8 @@ there is nothing to prove, or `Ω(ρ_a) ≠ ∅` and Anderson–Canary, *Cores o
 limits of Kleinian groups*, Amer. J. Math. 118 (1996), Corollary B, gives the embedding.
 
 **Checks.**
-- *Interval bundles.* For `S̄ × [0, 1]` the skinning map is an isometry onto `Teich(S̄) × Teich(S)`,
-  unbounded; acylindricity is needed.
+- *Interval bundles.* For `S̄ × [0, 1]` with `3g − 3 + n > 0`, the skinning map is an isometry
+  onto `Teich(S̄) × Teich(S)`, unbounded; acylindricity is needed.
 - *Totally geodesic boundary.* The skinning image contains `X̄₀` for the Fuchsian point `X₀`
   of §5.5's Check, consistently with boundedness.
 
@@ -1395,9 +1416,10 @@ covering, as for the classical Poincaré series of Bers and Kra, the sum running
 `H\Γ` when `Y = D/H` and `X = D/Γ`. Prove **McMullen's theorem** (McMullen, *Amenability, Poincaré
 series and quasiconformal maps*, Invent. Math. 97 (1989), the Kra Theta conjecture, stated as
 Theorem 2.3 of McMullen, *Riemann surfaces and the geometrization of 3-manifolds*, Bull. Amer. Math.
-Soc. 27 (1992)): `‖Θ_{Y/X}‖ < 1` exactly when the covering is nonamenable, that is, when the deck
-action on a fundamental-domain tessellation of `Y` (for a normal covering; the Schreier graph in
-general) has positive Cheeger constant. Prove also, from *Iteration on Teichmüller
+Soc. 27 (1992)): when `Q(X) ≠ 0`, `‖Θ_{Y/X}‖ < 1` exactly when the covering is nonamenable, that
+is, when the deck action on a fundamental-domain tessellation of `Y` (for a normal covering; the Schreier graph in
+general) has positive Cheeger constant. If `Q(X) = 0`, the operator is zero and has norm `0`,
+regardless of amenability. Prove also, from *Iteration on Teichmüller
 space*, §2: for coverings determined by a fixed proper incompressible subsurface,
 `‖Θ_{Y/X}‖ ≤ c([X]) < 1` with `c` continuous on moduli space (Theorem 2.1); if `‖Θ(φ_n)‖ → 1` for
 unit-norm `φ_n`, most of the mass of `|φ_n|` lies in the amenable part, the lift of the liftable
@@ -1409,8 +1431,10 @@ random walk on the covering and Kesten's criterion; Theorem 2.1 from compactness
 of moduli space (§1.3) and the continuity of the tessellation in `X`.
 
 **Checks.**
-- *Finite coverings.* A finite covering is amenable and `‖Θ‖ = 1`: `Θ` of the pull-back of
-  `q ∈ Q(X)` is `deg(π) · q`, and the norm of the pull-back is `deg(π) ‖q‖`.
+- *Rigid base.* For the identity covering of the thrice-punctured sphere, `Q(X) = 0`,
+  `Θ = 0` and `‖Θ‖ = 0`, although the covering is amenable.
+- *Finite coverings.* A finite covering is amenable and, when `Q(X) ≠ 0`, `‖Θ‖ = 1`: `Θ` of the pull-back of
+  a nonzero `q ∈ Q(X)` is `deg(π) · q`, and the norm of the pull-back is `deg(π) ‖q‖`.
 - *Universal covering.* The universal covering of a closed surface of genus `g ≥ 2` is nonamenable
   (`π₁X` contains a free group of rank two), and `‖Θ_{ℍ²/X}‖ < 1`.
 - *Cyclic coverings.* A `ℤ`-covering of a closed surface is amenable, and `‖Θ‖ = 1`.
@@ -1543,25 +1567,18 @@ Let a finite group `H` act smoothly on a compact orientable irreducible 3-manifo
 compact subsurface `F ⊆ ∂N`. Prove the **equivariant Dehn's lemma, loop theorem, sphere, annulus and
 torus theorems**: if `F` is compressible in `N` there is a compressing disc `D` with every translate
 `hD` equal to `D` or disjoint from it; if `N` contains an essential sphere, an essential annulus
-with boundary in `F`, an essential torus, or a two-sided incompressible surface other than a sphere
-or a disc, there is one of the same kind with the same property (Meeks and Yau,
-*The equivariant Dehn's lemma and loop theorem*, Comment. Math. Helv. 56 (1981), and *The classical
+with boundary in `F`, or an essential torus, there is one of the same kind with the same property
+(Meeks and Yau, *The equivariant Dehn's lemma and loop theorem*, Comment. Math. Helv. 56 (1981), and *The classical
 Plateau problem and the topology of three-dimensional manifolds*, Topology 21 (1982); Dunwoody, *An
 equivariant sphere theorem*, Bull. London Math. Soc. 17 (1985), for spheres; Meeks and Scott,
 *Finite group actions on 3-manifolds*, Invent. Math. 86 (1986), and Jaco and Rubinstein, *PL minimal
 surfaces in 3-manifolds*, J. Differential Geom. 27 (1988), and *PL equivariant surgery and invariant
-decompositions of 3-manifolds*, Adv. Math. 73 (1989), 149–191, for tori and incompressible
-surfaces). These are the forms used by Otal (*Thurston's hyperbolization of Haken manifolds*,
-Proposition 7.5 and the proof of the Gluing theorem in §8) and by Morgan (Propositions 14.3 and
+decompositions of 3-manifolds*, Adv. Math. 73 (1989), 149–191, for tori). These are the forms used
+by Otal (*Thurston's hyperbolization of Haken manifolds*, Proposition 7.5 and the proof of the Gluing theorem in §8) and by Morgan (Propositions 14.3 and
 16.2). The equivariant Dehn's lemma and loop theorem for the whole boundary and the equivariant
 sphere theorem for closed manifolds belong in MinimalSurfacesInThreeManifolds Layer 6 (its §§6.4
 and 6.6); they are stated here in the forms relative to `F`, and for compact `N`, that Layers 9–11
-use, with the annulus, torus and incompressible-surface forms. Route (the roadmap's, on the model
-of the second Jaco–Rubinstein paper): fix an `H`-invariant triangulation of `N`, lifted from a
-triangulation of the quotient orbifold; among essential surfaces of the given kind in normal form
-take one, `S`, of least PL area; if a translate `hS ≠ S` meets `S`, exchange and roundoff along
-`S ∩ hS` give a surface of the same kind and smaller area, one of the pieces staying essential by
-the innermost-curve and outermost-arc arguments.
+use, with the annulus and torus forms.
 
 Prove the **conjugacy of finite group actions** in the form used below: let `N` be compact,
 orientable, irreducible and Haken, with empty or toroidal boundary, whose interior carries a
@@ -1572,10 +1589,8 @@ GeometricTopology §7.3), these isometries form an action of `H`, and the two ac
 on the interior by a diffeomorphism homotopic to the identity. The main theorem of Zimmermann, *Das
 Nielsensche Realisierungsproblem für hinreichend große 3-Mannigfaltigkeiten*, Math. Z. 180 (1982),
 349–359, is the realization (existence) statement; the uniqueness used here is attributed to no
-statement of that paper and rests on the route. Route: an `H`-invariant hierarchy from the
-equivariant theorems above, along which the relative Waldhausen theorem (GeometricTopology §8.3.1,
-item 2) is applied equivariantly piece by piece, ending with balls on which the stabilizers act by
-reflections.
+statement of that paper. The conjugacy assertion is a separate target: the disc, sphere, annulus
+and torus theorems do not supply an invariant hierarchy of arbitrary incompressible surfaces.
 
 **Checks.**
 - *Fundamental domains.* For the group `(ℤ/2)^k` of a right-angled pattern, an invariant essential
@@ -1637,9 +1652,8 @@ of §9.2 makes it conjugate to the given one.
   `H = ℤ/2` exchanging the copies, the `H`-invariant fixed point has `σ(X) = X̄`, the boundary
   groups are Fuchsian, and the involution of the double is the isometric reflection in the totally
   geodesic surface `∂M₁`.
-- *Uniqueness is needed.* For an interval bundle glued by a periodic map, `τσ` has a
-  positive-dimensional fixed set, and a finite group acting on it need not fix a point of it; the
-  fibred case goes through rigidity and §9.2 instead.
+- *Uniqueness is needed.* For identity monodromy on a closed genus-`g` surface, `g ≥ 2`, the
+  fixed locus has real dimension `6g − 6`, so the uniqueness argument does not apply.
 
 *Needs:* §§1.4, 5.2, 7.4, 7.5, 8.3, 9.1, 9.2; GeometricTopology §7.3.
 
@@ -1719,7 +1733,8 @@ orthogonally; with angles `π/l` the fixed planes of `r_f, r_{f'}` meet at angle
 (Morgan, §6, Lemma 6.1 and Corollaries 6.2 and 6.10): a convex hyperbolic structure of finite volume
 on a pared `(M, P)` with `π₁M` not virtually abelian is the same as a point of `GF(M, P)` (§5.1),
 the structure embedding as a convex submanifold of the Kleinian manifold carrying its fundamental
-group, and conversely the convex core with its cusps removed being `(M, P)`.
+group. Conversely, cusp truncation of the Kleinian manifold of §0.2 gives the topological pair
+`(M, P)`; the convex core itself can be two-dimensional for a Fuchsian group.
 
 **Checks.**
 - *Right-angled polyhedra.* For `M` a ball, `P = ∅`, `∂₀𝒫 = ∅` and all angles `π/2`, `D` is the
@@ -2098,9 +2113,10 @@ and its solution is a geometric realization of `(M, 𝒫)`.
 
 Prove **Thurston's hyperbolization theorem for pared manifolds** in Morgan's form (Theorems A' and
 B', §§5–6): every Haken pared manifold `(M, P)` has a convex hyperbolic structure of finite volume;
-equivalently, there is a geometrically finite complete hyperbolic manifold `N` with `(C(N)₀, P_N)`
-homeomorphic to `(M, P)`. Deduce: for `(M, P)` pared (Convention 3) with `M` Haken and `π₁M` not
-virtually abelian, `GF(M, P) ≠ ∅` (§10.1), and `GF(M, P) ≅ Teich(∂₀M)` when `∂₀M` is
+equivalently, there is a geometrically finite complete hyperbolic manifold `N = ℍ³/Γ` whose
+Kleinian manifold `(ℍ³ ∪ Ω(Γ))/Γ`, after cusp truncation as in §0.2, gives a compact pair
+`(N₀, P_N)` homeomorphic to `(M, P)`, with `P_N` the truncation annuli and tori. Deduce: for
+`(M, P)` pared (Convention 3) with `M` Haken and `π₁M` not virtually abelian, `GF(M, P) ≠ ∅` (§10.1), and `GF(M, P) ≅ Teich(∂₀M)` when `∂₀M` is
 incompressible (§5.2). Route (Morgan, §16): fix a hierarchy `(M₀, P₀), …, (M_n, P_n)` (§11.1); the
 balls `(M_n, ∅)` have convex structures; for the step from `i + 1` to `i`, give `(M_i, P_i)` the
 fine pattern `𝒫'` of §11.2 and cut along the surface `Z_i` of the hierarchy, isotoped to cross the
@@ -2141,9 +2157,13 @@ SuturedManifoldsAndTautFoliations §9.6 uses, which GeometrizationAndItsConseque
 through Ricci flow.
 
 **Checks.**
-- *Small Seifert spaces.* The Seifert fibred space over `S²(2, 3, 7)` with Euler number zero is a
-  surface bundle with periodic monodromy: closed, Haken, atoroidal in the embedded sense and not
-  hyperbolic. It is excluded by "not Seifert fibred", and in the `ℤ²` form by the `ℤ²` generated by
+- *Small Seifert spaces.* The Seifert fibred space over `S²(3, 6, 6)` with invariants
+  `b = −1`, `(3, 2), (6, 1), (6, 1)` has Euler number
+  `e = −(−1 + 2/3 + 1/6 + 1/6) = 0` and base orbifold Euler characteristic
+  `−1 + 1/3 + 1/6 + 1/6 = −1/3`. Its degree-six horizontal surface has
+  `χ = 6(−1/3) = −2`; it is a genus-two surface bundle with periodic monodromy:
+  closed, Haken, atoroidal in the embedded sense and not hyperbolic. It is excluded by "not Seifert
+  fibred", and in the `ℤ²` form by the `ℤ²` generated by
   the fibre and a lift of an infinite-order element of the base orbifold group.
 - *Non-Haken manifolds.* The Weeks manifold is closed hyperbolic and not Haken; the theorem does not
   reach it, and GeometrizationAndItsConsequences §3.5 does.
@@ -2205,9 +2225,9 @@ conjugate of its conformal boundary, a fixed point of `p ∘ σ_M`, so it corres
 **Checks.**
 - *Pants times an interval is excluded.* `(P₀ × [0, 1], ∂P₀ × [0, 1])` for a pair of pants `P₀` has
   no essential embedded annulus with boundary in `∂₀M`, but the figure-eight cylinder makes it not
-  pared acylindrical (Convention 3); `σ` is then the isometry of §5.5's interval-bundle Check, and
-  `p ∘ σ` exchanges the two ends with no contraction. Its double along `∂₀M` is `P₀ × S¹`, Seifert
-  fibred, and `M ∖ P` has no structure with totally geodesic boundary. With the embedded-annulus
+  pared acylindrical (Convention 3). Here `Teich(∂₀M)` is a point, so `p ∘ σ` has a fixed point
+  and image diameter `0`, but its Fuchsian convex core is two-dimensional. Its double along
+  `∂₀M` is `P₀ × S¹`, Seifert fibred, and `M ∖ P` has no structure with totally geodesic boundary. With the embedded-annulus
   wording of acylindricity the statement would be false for it.
 - *Products are excluded.* `S̄ × [0, 1]` with `P = ∂S̄ × [0, 1]` is not acylindrical, and the
   theorem gives nothing, consistently with its double `S × S¹` minus tori being Seifert fibred.
@@ -2429,6 +2449,8 @@ It does not own:
 - V. Guirardel, *Actions of finitely generated groups on R-trees*, Ann. Inst. Fourier 58 (2008).
 - A. Hatcher, *Notes on Basic 3-Manifold Topology*, notes on the author's page (2007), whose page
   numbers are used here.
+- S. He, R. Wentworth and B. Zhang, *ℤ/2 harmonic 1-forms, ℝ-trees, and the Morgan–Shalen
+  compactification*, arXiv:2409.04956v2 (2024), §2.2, whose numbering is used here.
 - J. Hempel, *3-Manifolds*, Ann. of Math. Stud. 86 (1976), Theorem 10.5 and Chapter 13.
 - W. Jaco and P. B. Shalen, *Seifert fibered spaces in 3-manifolds*, Mem. Amer. Math. Soc. 220
   (1979).
