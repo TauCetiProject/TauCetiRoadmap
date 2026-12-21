@@ -83,7 +83,13 @@ Source: [EG] Definition 4.1 (weak **unital** based rings, without a finite-basis
 
 - Group-ring bases have weight one. `x² = 4` has weights `1, 4` and is not ordinary based.
 - Tensor products have weight `d_i e_j`, not `d_i + e_j`.
-- For the infinite monomial-correspondence ring on `ℂˣ`, the basis curve `u = v²` has weight
+- Let `A` be the `ℤ`-span of the indicator functions `b_(a,b,c)` of the curves
+  `uᵃ = c·vᵇ` in `ℂˣ × ℂˣ`, where `a, b ≥ 1` are coprime and `c ∈ ℂˣ`.
+  Multiplication is convolution `(f ∗ g)(u,w) = Σ_v f(u,v)g(v,w)`; each sum is finite.
+  Distinct curves have finite intersections, giving independence of their indicators;
+  composition is a finite sum of such curves with positive integral multiplicities.
+  The unit is `b_(1,1,1)`, transposition sends `(a,b,c)` to `(b,a,c⁻¹)`, and weight is `b`.
+  In this infinite weak unital ring, the basis curve `u = v²` has weight
   two, while its transpose `u² = v` has weight one: their products are respectively `2·1`
   and `1 + b_(1,1,−1)`. It satisfies the weak unital axioms and refutes unrestricted symmetry.
 
@@ -100,7 +106,8 @@ For every object of a rigid `k`-linear monoidal category, construct the linear o
 comparison `End(Xᵛ) ≃ₖ End(X)ᵐᵒᵖ`, and deduce equality of endomorphism dimensions.
 This argument does not require simplicity or a finite set of simple classes.
 
-*Needs:* the Schur declarations above; Mathlib categorical duality, `DivisionRing` and
+*Needs:* the Schur declarations above; Mathlib `CategoryTheory.RigidCategory`,
+`CategoryTheory.rightAdjointMate`, `DivisionRing` and
 `FiniteDimensional`; PivotalSpherical §§3.1–3.4 for the split comparisons.
 Source: [EGNO] §§1.8, 4.16.
 
@@ -114,7 +121,8 @@ multiplicity. For a simple unit that is not split, state the corresponding multi
 `dim_End(1) End(S)` and prove `multiplicity · dimₖ End(1) = dimₖ End(S)`.
 
 *Needs:* 1.1; `TauCeti.IsFiniteSemisimpleCategory`, `TauCeti.SimpleClasses`,
-`TauCeti.simpleMultiplicities`; rigid linear Hom equivalences.
+`TauCeti.simpleMultiplicities`; `TauCeti.tensorLeftHomLinearEquiv` and
+`TauCeti.tensorRightHomLinearEquiv` from `Monoidal/Rigid/Preadditive.lean`.
 Source: [EG] Proposition 4.2, p. 14 (positivity); [EGNO] §4.16, p. 88 (the split-unit value).
 
 ### 1.3 The weak Grothendieck ring
@@ -126,9 +134,11 @@ For nonsplit simple unit, give the normalized-weight comparison of 1.2 instead o
 unnormalized dimensions. Prove functoriality for linear tensor equivalences; an arbitrary tensor
 functor need not preserve the simple basis.
 
+Generalize the split-simple assumptions of the existing split interfaces explicitly;
+those declarations supply the comparison, not the nonsplit result.
+
 *Needs:* Layer 0, 1.1–1.2; `TauCeti.SplitK0`, `TauCeti.fusionCoeff`,
-`TauCeti.SimpleClasses`, `TauCeti.simpleMultiplicities`. Generalize their split-simple assumptions
-explicitly; the existing split declarations supply the comparison, not the nonsplit result.
+`TauCeti.SimpleClasses`, `TauCeti.simpleMultiplicities`.
 
 ### Checks
 
@@ -143,10 +153,13 @@ explicitly; the existing split declarations supply the comparison, not the nonsp
 
 ### 2.1 Scalar extension and finite semisimple products
 
-For `k → K`, extend Hom spaces and take the additive Karoubi envelope. State its universal
-property for linear functors to idempotent-complete `K`-linear categories, with the scalar
-restriction made explicit. Construct monoidal and rigid structures and coherent comparisons
-for duals, tensor equivalences and towers of fields.
+For `k → K`, construct the category with Hom spaces `K ⊗ₖ Hom(X,Y)`, extending composition,
+tensor products and evaluation/coevaluation `K`-linearly. Supply its `K`-linear monoidal
+structure and duals, and take its additive Karoubi envelope using the existing Tau Ceti
+instances and TemperleyLieb §§7.1, 8.1. Consume that supplier's extension of additive strong
+monoidal linear functors; state the resulting universal property with restriction of scalars
+explicit. Construct the new comparisons for scalar extension, duals, tensor equivalences and
+towers of fields.
 
 Supply the finite algebra model over the perfect base field here: for representatives `S_i`,
 `P = ⊕ S_i` is a projective generator, and `Hom(P,−)` identifies the category with finite
@@ -155,14 +168,19 @@ progenerator argument of FiniteTensorAndExactModuleCategories §0.1 without usin
 closedness; no assertion about split simples is imported from that roadmap.
 
 Construct the finite semisimple Deligne product over the perfect field as the additive
-Karoubi envelope of the `k`-linear tensor product, with its bilinear right-exact universal
-property and algebra-model comparison. Its semisimplicity follows from separability of the
+Karoubi envelope of the `k`-linear tensor product, consuming the same envelope instances and
+TemperleyLieb extension property. Supply its bilinear right-exact universal property and
+algebra-model comparison. Its semisimplicity follows from separability of the
 finite semisimple algebra models. For simple `S, T`, the external product has endomorphism
 algebra `End(S) ⊗ₖ End(T)`; decompose it by that algebra's Wedderburn blocks.
 Do not assert that every `S ⊠ T` is simple. Prove compatibility with scalar extension using
 the algebra-model and universal-property comparisons.
 
-*Needs:* Mathlib scalar extension and idempotent completion;
+*Needs:* Mathlib scalar extension and idempotent completion; TemperleyLieb §§7.1, 8.1;
+Tau Ceti `CategoryTheory.Mat_.instMonoidalCategory`, `CategoryTheory.Mat_.instMonoidalPreadditive`,
+`CategoryTheory.Mat_.embeddingMonoidal`, `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`,
+`CategoryTheory.Idempotents.Karoubi.instMonoidalPreadditive`,
+`CategoryTheory.Idempotents.toKaroubiMonoidal`, `CategoryTheory.Idempotents.Karoubi.instRigidCategory`;
 RepresentationTheory/SemisimpleAlgebras Layer 2 for finite semisimple algebra models;
 FiniteTensorAndExactModuleCategories §0.1 for the progenerator proof pattern only.
 Source: [EG] §3.1; [EGNO] §4.16. The perfect-field product is an explicit target here.
@@ -175,7 +193,8 @@ For perfect `k` and a finite separable extension splitting `End(S)`, relate the 
 become scalar over an algebraic closure. Over a nonperfect field, require separability of the
 simple endomorphism algebras; arbitrary scalar extension need not preserve semisimplicity.
 
-*Needs:* 2.1; RepresentationTheory/SemisimpleAlgebras Layer 2, §§4.1–4.3, 6.2;
+*Needs:* 2.1; RepresentationTheory/SemisimpleAlgebras Layer 2;
+RepresentationTheory/SemisimpleAlgebras §§4.1–4.3, 6.2;
 Mathlib `FiniteDimensional`, `Algebra.IsSeparable`, `IsGalois`.
 Source: [EG] §3.1 and the proof of Theorem 4.3; [EGNO] §4.16.
 
@@ -212,10 +231,16 @@ Source: [EG] Theorem 4.3(i), proof, pp. 14–15.
 
 ### 3.2 Construction from a two-torsion division algebra
 
-For central division `Q` with period dividing two, construct `D_Q^+` and `D_Q^-` with
-simple classes `1, X`, `End(X) ≃ₖ Q` and `X² = (dimₖ Q)·1`. After algebraic closure these
-are the two associator classes of `Vec_{C₂}`. Prove rigidity, the pentagon, independence of
-splitting choices and equivalence classification. For `Q = k`, recover both pointed categories.
+For central division `Q` with period dividing two, construct `D_Q^+` and `D_Q^-` by Brauer-class
+descent of the two `C₂`-graded categories, as in [EG] §3.8 and the proof of Theorem 4.3.
+The positive sign becomes untwisted `Vec_{C₂}` after algebraic closure; the negative sign
+becomes `Vec_{C₂}` with its nontrivial associator class. Use finite-dimensional `k`-vector
+spaces in degree zero and finite-dimensional right `Q`-modules in degree one. For the
+odd-odd tensor product, choose `Q ⊗ₖ Q ≅ M_N(k)`, where `N = dimₖ Q`, and use its Morita
+equivalence with vector spaces. Supply compatible associator/descent data, prove the pentagon
+and rigidity, and prove independence of splitting choices. The simple classes are `1, X`,
+with `End(X) ≃ₖ Q` and `X² = (dimₖ Q)·1`. Prove equivalence classification and, for `Q = k`,
+recover both pointed categories.
 
 *Needs:* 3.1; RepresentationTheory/SemisimpleAlgebras §§6.1–6.2;
 PivotalSpherical §8.1 for the construction and cohomologous-cocycle equivalence;
@@ -241,10 +266,10 @@ For a central division `Q`, its index is `deg(Q) > 0`. If its period divides two
 dividing its index is two, hence `deg(Q) = 2ᵐ` and `dimₖ Q = 4ᵐ`. Apply 3.1 to obtain
 the full categorical necessity statement `n = 4ᵐ` together with `dimₖ End(X) = n`.
 For period one the division representative is `k`, so `m = 0` is included.
+The general period–index theorem belongs to RealSurfacePeriodIndex.
 
 *Needs:* 3.1; RealSurfacePeriodIndex §0.12; RepresentationTheory/SemisimpleAlgebras §4.2
 for degree squared equals dimension. Source: [EG] Theorem 4.3(iii) and Theorem 4.4.
-The general period–index theorem belongs to RealSurfacePeriodIndex, not this section.
 
 ### 4.2 Existence of every fourth power
 
@@ -264,8 +289,8 @@ opposite-algebra comparison, so the period divides two. For `m ≥ 1`, division 
 greater than one exclude the trivial Brauer class, giving period exactly two.
 This argument is the algebraic target owned here, independently of the categorical 3.2.
 
-*Needs:* 3.2; generic quaternion division and tensor-product independence, stated as the
-algebraic input here. Source: [EG] Theorem 4.3(vi), proof, p. 15.
+*Needs:* 3.2; generic quaternion division and tensor-product independence.
+Source: [EG] Theorem 4.3(vi), proof, p. 15.
 
 ### 4.3 Number fields and the real field
 
@@ -275,10 +300,11 @@ period dividing two has degree one or two. For `ℝ`, use `Br(ℝ) ≅ ℤ/2ℤ`
 `dimₖ End(X) = n`. Conversely the scalar representative and a quaternion division algebra
 give both values. Existence of a quaternion division algebra over every number field is a
 separate input, supplied by BorelRegulators §3.2 with degree parameter `a = 2`.
+BorelRegulators consumes ClassFieldTheory's Albert–Brauer–Hasse–Noether theorem for these inputs.
 
 *Needs:* 3.2–3.3; RepresentationTheory/SemisimpleAlgebras §6.4;
-BorelRegulators §§3.1–3.2 (period equals index and division-algebra existence), which consume
-ClassFieldTheory's Albert–Brauer–Hasse–Noether theorem. Source: [EG] Theorem 4.3(v).
+BorelRegulators §§3.1–3.2 (period equals index and division-algebra existence).
+Source: [EG] Theorem 4.3(v).
 
 ### Checks
 
@@ -301,6 +327,10 @@ ClassFieldTheory's Albert–Brauer–Hasse–Noether theorem. Source: [EG] Theor
   §6.1 division representatives, §6.2 splitting, and §6.4 the real Brauer group.
 - PivotalSpherical §8.1 supplies pointed construction; ConcreteFusionCategories §0.1
   supplies converse classification over the algebraic closure.
+- Tau Ceti's `Mat_` and `Karoubi` monoidal/preadditive/rigid instances and their monoidal
+  embeddings supply the envelope structures. TemperleyLieb §§7.1, 8.1 supplies monoidal
+  linear lifts and extension along these envelopes; Layer 2 supplies the new scalar-Hom
+  category, scalar restriction, tower comparisons and finite semisimple product.
 - RealSurfacePeriodIndex §0.12 supplies general period–index prime support;
   BorelRegulators §§3.1–3.2 supply the number-field restriction and its converse examples.
 - PresentationsOfMonoidalCategories keeps the split F- and R-matrix theory. Nonsplit
@@ -316,5 +346,8 @@ ClassFieldTheory's Albert–Brauer–Hasse–Noether theorem. Source: [EG] Theor
   Mathematics Research Notices **2012**, no. **13**, **3040–3063**;
   DOI [10.1093/imrn/rnr119](https://doi.org/10.1093/imrn/rnr119),
   [arXiv:1102.0657v2](https://arxiv.org/abs/1102.0657v2), §§3–4.
-- [CatLib] C. Shen, *CatLib*, `FusionRing/PositiveBasis.lean`: historical interface reference,
-  not a library dependency. The mathematical specifications above use Mathlib's basis APIs.
+- [CatLib] Ce Shen, [*CatLib*, `CatLib/FusionRing/PositiveBasis.lean` at `828e6f1`](https://github.com/shencebebetterme/CatLib/blob/828e6f106ffc1d3b585c801ccd17671223b09163/CatLib/FusionRing/PositiveBasis.lean).
+  The positive-basis, duality and weak-weight target carriers overlap this source, including
+  the unit-support functional. This is a source/interface reference, not a library dependency.
+  The file declares Ce Shen's copyright; no project license was located at that head, and
+  redistribution permission remains unverified. The source permission question remains open.

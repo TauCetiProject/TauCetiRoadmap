@@ -13,9 +13,10 @@ They do not assume the dimension restrictions they are meant to establish.
 
 The scalar-extension category and its perfect-field Deligne product (Layer 2), the constructed
 `D_Q^+` and `D_Q^-` (3.2), their equivalence classification (3.3), and the generic quaternion
-existence witness (4.2) still need carriers. Their full specifications remain in the README.
-The finite weight-one comparison uses BasedRingsAndFusionGradings 0.1, an open supplier absent
-from this head; no second ordinary BasedRingData carrier is declared here.
+existence witness (4.2) are specified in the README: the respective missing carriers are a
+scalar-Hom category and bilinear product, a descended graded category, tensor equivalences,
+and a division-algebra existence witness. The ordinary based-ring comparison uses the carrier
+of BasedRingsAndFusionGradings §0.1; no second ordinary BasedRingData carrier is declared here.
 -/
 
 namespace TauCetiRoadmap.FusionCategoriesOverArbitraryFields
@@ -36,9 +37,6 @@ structure PositiveBasis (ι : Type u) (A : Type v) [Ring A] where
 namespace PositiveBasis
 
 variable {ι : Type u} {A : Type v} [Ring A] (B : PositiveBasis ι A)
-
-/-- The coefficient of `b_k` in `b_i b_j`. -/
-noncomputable def coeff (i j k : ι) : ℤ := B.basis.repr (B.basis i * B.basis j) k
 
 /-- The functional summing coordinates supported by the unit. -/
 noncomputable def tau : A →ₗ[ℤ] ℤ :=
@@ -63,10 +61,6 @@ structure WeakBasedRingData (ι : Type u) (A : Type v) [Ring A] extends BasedDua
   weight : ι → ℕ+
   tau_mul : ∀ i j, toPositiveBasis.tau (basis i * basis j) =
     if i = dual j then (weight i : ℤ) else 0
-
-/-- The finite weight-one case is compared with the supplier's ordinary based-ring carrier. -/
-def WeakBasedRingData.HasUnitWeights {ι : Type u} {A : Type v} [Ring A]
-    (B : WeakBasedRingData ι A) : Prop := ∀ i, B.weight i = 1
 
 /-- Finite weak fusion rings have symmetric weights. Infinite weak unital rings need not;
 the finite non-basis-unit case is not asserted. -/
