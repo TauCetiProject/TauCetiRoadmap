@@ -9,6 +9,7 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
+- `PadicHodgeTheory.4.4` (TauCetiRoadmap/PadicHodgeTheory/README.md:838): Dependencies line 935 names sections of the layer in more than one place. Goals: GRH.
 - `PadicLocalLanglandsForGL2Qp.0.5` (TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md:164): Dependencies line 186 names sections of the layer in more than one place. Goals: GRH.
 - `QuadraticFormInvariants.7B` (TauCetiRoadmap/QuadraticFormInvariants/README.md:1898): unresolved reference QuadraticFormInvariants §2.8. Goals: GRH.
 - `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:4579): Dependencies line 6081 names sections of the layer in more than one place. Goals: GRH.
