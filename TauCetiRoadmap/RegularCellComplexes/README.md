@@ -57,11 +57,12 @@ develops, and the regular cell complexes stratified in FiniteStratifications.
   of dimension `−1` is empty. A poset "realizes to a sphere" if its order complex is homeomorphic
   to one of these.
 - *Thinness* follows Björner. For a finite poset `P`, `P̂` is `P` with a new least element `0̂` and
-  a new greatest element `1̂` (Mathlib's `WithBot (WithTop P)`). A graded poset is *thin* if every
-  interval `[x, z]` of rank `2` has exactly four elements. Thinness is always asked of `P̂`, and the
+  a new greatest element `1̂` (Mathlib's `WithBot (WithTop P)`). A poset is *thin* (`IsThin`) if
+  every interval `[x, z]` containing a chain `x ⋖ y ⋖ z` of covers has exactly four elements; for a
+  graded poset these are the intervals of rank `2`. Thinness is always asked of `P̂`, and the
   intervals involving `0̂` and `1̂` count: thinness of `P̂` is not a condition on the intervals of `P`
-  alone. The unaugmented condition used in Douglas–Dorn, Lemma 3.27, is the internal thinness of
-  §3.1, which needs the end-rank conditions beside it.
+  alone. The unaugmented condition of Douglas–Dorn, Terminology 3.29, used in their Proposition 3.28
+  (p. 147), is the internal thinness of §3.1, which needs the end-rank conditions beside it.
 - *Shellings* are of finite simplicial complexes; dimension of a face is its cardinality minus
   one, *facets* are maximal faces, *ridges* are faces of dimension `d − 1` in a complex pure of
   dimension `d` (Tau Ceti `PreAbstractSimplicialComplex.IsPure`).
@@ -70,28 +71,30 @@ develops, and the regular cell complexes stratified in FiniteStratifications.
 
 ### 1.1 Regularity and normality
 
-A classical CW complex `C` is **regular** if `Set.InjOn (map n i) (closedBall 0 1)` for every
-`n` and `i`. For `X` Hausdorff prove:
+A classical CW complex `C` is **regular** (`IsRegular`) if `Set.InjOn (map n i) (closedBall 0 1)`
+for every `n` and `i`. For `X` Hausdorff prove:
 
 - each `map n i` restricts to a closed embedding of the closed ball, so `closedCell n i` is
   homeomorphic to the closed ball and `cellFrontier n i` to the sphere of dimension `n − 1`,
-  with `openCell n i = closedCell n i \ cellFrontier n i`;
+  with `openCell n i = closedCell n i \ cellFrontier n i`
+  (`IsRegular.nonempty_homeomorph_closedCell`);
 - regularity is preserved by transport of CW structures along closed embeddings
   (`Topology.IsClosedEmbedding.relCWComplex`), passes to subcomplexes and to disjoint unions;
-- **normality.** Every closed cell of a regular CW complex is the underlying set of a subcomplex:
-  `cellFrontier n i` is the union of the closed cells it meets, all of dimension less than `n`.
-  Prove by induction on `n`, using that `cellFrontier n i` is a sphere of dimension `n − 1`
-  contained in the `(n − 1)`-skeleton and invariance of domain for its intersections with the open
-  cells of dimension `n − 1` (Lundell–Weingram, Chapter III, §2). State the normality property as a
-  predicate on CW complexes of its own, so that the intermediate statements need it and not
-  regularity;
+- **normality.** Every closed cell of a regular CW complex is the underlying set of a subcomplex
+  (`IsRegular.exists_subcomplex_eq_closedCell`): `cellFrontier n i` is the union of the closed cells
+  it contains, all of dimension less than `n`. Prove by induction on `n`, using that
+  `cellFrontier n i` is a sphere of dimension `n − 1` contained in the `(n − 1)`-skeleton and
+  invariance of domain for its intersections with the open cells of dimension `n − 1`
+  (Lundell–Weingram, Chapter III, §2). State the normality property as a predicate on CW complexes
+  of its own, so that the intermediate statements need it and not regularity;
 - the realization of a finite abstract simplicial complex with its pinned CW structure
   (`AbstractSimplicialComplex.realizationCWComplex`) is regular, by the pinned
   `injOn_characteristicMap_closedBall`; the closed `n`-ball with two hemispherical cells in each
   dimension below `n` and one `n`-cell is regular.
 
-*Needs:* Mathlib `Topology.CWComplex`, `RelCWComplex.Subcomplex`, `IsCompact.isClosedEmbedding`;
-Tau Ceti `Topology.IsClosedEmbedding.relCWComplex`, `AbstractSimplicialComplex.realizationCWComplex`,
+*Needs:* Mathlib `Topology.CWComplex`, `RelCWComplex.Subcomplex`; Tau Ceti
+`IsCompact.isClosedEmbedding_domRestrict`, `Topology.IsClosedEmbedding.relCWComplex`,
+`AbstractSimplicialComplex.realizationCWComplex`,
 `injOn_characteristicMap_closedBall`, invariance of domain
 (`TauCeti/AlgebraicTopology/Singular/InvarianceOfDomain.lean`).
 
@@ -101,16 +104,29 @@ Tau Ceti `Topology.IsClosedEmbedding.relCWComplex`, `AbstractSimplicialComplex.r
   closed interval go to the vertex. The circle with two `0`-cells and two `1`-cells is regular.
 - *Normal, not regular.* The `2`-sphere with one `0`-cell and one `2`-cell is normal (each closed
   cell is a subcomplex) and not regular.
-- The cellular incidence numbers of a regular CW complex are units, by the pinned
-  `isUnit_cellularIncidence_of_injective` (`TauCeti/AlgebraicTopology/Cellular/Regular.lean`).
+- *Incidence numbers.* In a regular CW complex the incidence number of an `n`-cell `i` in an
+  `(n + 1)`-cell `j` is a unit (`±1` over `ℤ`) when `i` is a face of `j`, by the pinned
+  `isUnit_cellularIncidence_of_injective` for `n ≥ 1`
+  (`TauCeti/AlgebraicTopology/Cellular/Regular.lean`) and `isUnit_cellularIncidence_zero_of_injective`
+  for `n = 0` (`TauCeti/AlgebraicTopology/Cellular/EdgeIncidence.lean`), and it is `0` when `i` is
+  not a face, since by normality the open cell of `i` then misses `cellFrontier j`
+  (`cellularIncidence_eq_zero_of_not_mem_cellFrontier`). In the boundary of the tetrahedron on
+  `{1, 2, 3, 4}` the edge `{1, 2}` is not a face of the triangle `{1, 3, 4}`, and their incidence
+  number is `0`.
 
 ### 1.2 Face posets
 
 For a finite regular CW complex in a Hausdorff space, the **face poset** `P(C)` is the type of
-all cells `Σ n, cell C n` with the face order. Prove:
+all cells `Σ n, cell C n` with the face order (`Cells C`, whose face preorder is defined for every
+CW complex). Prove:
 
-- the face order is a partial order; `c < d` implies `dim c < dim d`, and if `d` covers `c` then
-  `dim d = dim c + 1`; every cell of dimension `n ≥ 1` has a face of every dimension below `n`;
+- for every CW complex, the face order is a partial order (`Cells.le_antisymm`) and `c < d`
+  implies `dim c < dim d` (`Cells.dim_lt_of_lt`): if `closedCell c ⊆ closedCell d` and `c ≠ d`,
+  the open cell of `c` misses that of `d`, so it lies in `cellFrontier d`, which lies in finitely
+  many open cells of smaller dimension;
+- if `d` covers `c` then `dim d = dim c + 1` (`IsRegular.dim_eq_add_one_of_covBy`), which needs
+  regularity: in the `2`-sphere with one `0`-cell and one `2`-cell of §1.1 the `2`-cell covers the
+  `0`-cell; every cell of dimension `n ≥ 1` has a face of every dimension below `n`;
 - `P(C)_<d` is the face poset of the subcomplex `cellFrontier d` and `P(C)_≤d` that of
   `closedCell d`; the map from subcomplexes to their sets of cells is an order isomorphism onto
   the lower sets of `P(C)` (Mathlib `LowerSet`);
@@ -121,7 +137,8 @@ all cells `Σ n, cell C n` with the face order. Prove:
   the face poset of a disjoint union is the disjoint union of face posets.
 
 *Needs:* §1.1; Tau Ceti `Topology/CWComplex/Comparison.lean`, `realizationCWComplex`; Mathlib
-`LowerSet`.
+`LowerSet`, `CWComplex.cellFrontier_subset_finite_openCell`, `RelCWComplex.disjoint_openCell_of_ne`,
+`RelCWComplex.openCell_nonempty`.
 
 **Checks.**
 
@@ -137,24 +154,27 @@ all cells `Σ n, cell C n` with the face order. Prove:
 ### 2.1 The order complex of the face poset
 
 Let `C` be a finite regular CW complex in a Hausdorff space `X`, with face poset `P`. Prove that
-there is a homeomorphism `h : |Δ(P)| ≃ₜ C` such that, for every cell `c`, `h` carries
-`|Δ(P_≤c)|` onto `closedCell c`, `|Δ(P_<c)|` onto `cellFrontier c`, and the points whose support
-has maximum `c` onto `openCell c`. Construct `h` by induction on dimension: a homeomorphism of
-`|Δ(P_<c)|` onto the sphere `cellFrontier c`, compatible with those already chosen on its closed
-cells, extends to the cone `|Δ(P_≤c)|`, which is the cone on `|Δ(P_<c)|` with apex `c`, by coning
-into the closed ball through `map c`. The choices are explicit: the homeomorphism depends on the
-characteristic maps and on the radial structure of the ball.
+there is a homeomorphism `h : |Δ(P)| ≃ₜ C` such that, for every cell `c`, `h` carries `|Δ(P_≤c)|`
+onto `closedCell c`, `|Δ(P_<c)|` onto `cellFrontier c`, and the points whose support has maximum `c`
+onto `openCell c` (`IsRegular.exists_homeomorph_realization_orderComplex`; Björner 1984, §3, as
+recorded in Douglas–Dorn, Proposition 1.206(3), in the entrance order). Construct `h` by induction
+on dimension: a homeomorphism of `|Δ(P_<c)|` onto the sphere `cellFrontier c`, compatible with those
+already chosen on its closed cells, extends to the cone `|Δ(P_≤c)|`, which is the cone on
+`|Δ(P_<c)|` with apex `c`, by coning into the closed ball through `map c`. The choices are explicit:
+the homeomorphism depends on the characteristic maps and on the radial structure of the ball.
 
-Prove also: an isomorphism of face posets of two finite regular CW complexes induces a
-homeomorphism carrying each closed cell onto the corresponding closed cell, through the
-homeomorphisms above and the realization of the induced isomorphism of order complexes
-(`orderComplexMap`); and the realization `|Δ(P)|` is homeomorphic to the realization of the nerve
-of `P` (the pinned `orderComplexRealizationHomeomorph`), compatibly with the closed cells.
+Prove also: an isomorphism of face posets of two finite regular CW complexes induces a homeomorphism
+carrying each closed cell onto the corresponding closed cell
+(`IsRegular.exists_homeomorph_of_orderIso`), through the homeomorphisms above and the realization of
+the induced isomorphism of order complexes (`orderComplexMap`); and the realization `|Δ(P)|` is
+homeomorphic to the realization of the nerve of `P` (the pinned
+`orderComplexRealizationHomeomorph`), compatibly with the closed cells.
 
 *Needs:* §1.2; Tau Ceti `AbstractSimplicialComplex.orderComplex`, `orderComplexMap`,
-`orderComplexRealizationHomeomorph`, the cone on a realization
-(`AbstractSimplicialComplex.coneContraction`, `Realization/Cone.lean`), the closed gluing of
-homeomorphisms on finite closed covers; GeometricTopology §11.1.
+`orderComplexRealizationHomeomorph`, the cone coordinates of a closed vertex star
+(`AbstractSimplicialComplex.starToCone`, `Realization/Star/Cone.lean`); Mathlib
+`LocallyFinite.continuous` and `Continuous.homeoOfEquivCompactToT2` (gluing on a finite closed
+cover); GeometricTopology §11.1.
 
 **Checks.**
 
@@ -165,7 +185,9 @@ homeomorphisms on finite closed covers; GeometricTopology §11.1.
 
 ### 2.2 Recognition of face posets
 
-For a finite poset `P` prove that the following are equivalent:
+For a finite poset `P` prove that the following are equivalent (Björner 1984, Prop. 3.1;
+Douglas–Dorn, Definition 1.204 and Proposition 1.206(1)–(2), in the entrance order); the
+equivalence of 1 and 2 is `nonempty_orderIso_cells_iff`:
 
 1. `P` is isomorphic to the face poset of a finite regular CW complex in a Hausdorff space;
 2. for every `x ∈ P`, `|Δ(P_<x)|` is homeomorphic to a sphere (of dimension `−1` when `x` is
@@ -180,10 +202,13 @@ linear extension of `P`.
 *PL form.* If every `Δ(P_<x)` is a combinatorial sphere (`IsCombinatorialSphere`, of dimension
 `d − 1`; for minimal `x` the void complex), then the regular CW structure in 3 can be chosen so that
 every characteristic map, read in the barycentric coordinates of `|Δ(P)|`, is piecewise linear on
-the closed ball with piecewise-linear inverse on the closed cell (`TauCeti.IsPLOn`), using the
-pinned PL homeomorphism of a combinatorial sphere with the boundary of a simplex and the PL coning
-of `TauCeti.IsPLOn.coneMap`. Conversely, for such a structure each `Δ(P_<x)` is PL homeomorphic
-(`PLHomeomorphic`) to the boundary of a simplex.
+the closed ball with piecewise-linear inverse on the closed cell (`TauCeti.IsPLOn`;
+`exists_isRegular_isPLOn_of_isCombinatorialSphere`), using the pinned PL homeomorphism of a
+combinatorial sphere with the boundary of a simplex and the PL coning of `TauCeti.IsPLOn.coneMap`.
+Conversely, for such a structure each `Δ(P_<x)` is PL homeomorphic (`PLHomeomorphic`) to the
+boundary of a simplex. This form is derived from these pinned inputs, not taken from a source; the
+corresponding condition on posets is the PL cellularity of Douglas–Dorn, Definition 1.219, which is
+stronger than 2 (their Remark 1.220).
 
 *Needs:* §2.1; Tau Ceti `IsCombinatorialSphere`, `IsCombinatorialSphere.plHomeomorphic_standardSimplexBoundary`,
 `PLHomeomorphic`, `TauCeti.IsPLOn.coneMap`; GeometricTopology §§1.6, 11.1.
@@ -203,27 +228,32 @@ of `TauCeti.IsPLOn.coneMap`. Conversely, for such a structure each `Δ(P_<x)` is
 A finite simplicial complex `K` pure of dimension `d` is **shellable** if its facets admit a linear
 order `F₁, …, F_t` such that for each `j ≥ 2` the intersection of the closed simplex of `F_j` with
 the union of the closed simplices of `F₁, …, F_(j−1)` is pure of dimension `d − 1`, that is, a
-nonempty union of facets of the boundary of `F_j`. Prove:
+nonempty union of facets of the boundary of `F_j` (`IsShellable`). Prove:
 
-- shellability is decidable for complexes on a finite vertex type, through a checker that tests a
-  given facet order and its specification theorem, and searches all orders;
+- a linear order `F₁, …, F_t` of the facets is a shelling exactly when for all `i < j` there is
+  `k < j` with `F_i ∩ F_j ⊆ F_k ∩ F_j` and `|F_k ∩ F_j| = d`, the form `IsShelling` takes: the
+  intersection in the definition is the complex generated by the faces `F_i ∩ F_j` with `i < j`,
+  and it is pure of dimension `d − 1` exactly when each of them lies in one with `d` vertices;
 - a shellable complex of dimension `d ≥ 1` is strongly connected: any two facets are joined by a
   sequence of facets in which consecutive ones share a ridge;
 - **links.** The link of a face of a shellable complex is shellable, and a join of complexes is
-  shellable iff each factor is; a simplex and the boundary of a simplex are shellable;
-- **thinness.** For a nonempty finite poset `P`, `Δ(P)` is pure of dimension `d` iff `P̂` is
-  graded of rank `d + 2`. In that case `P̂` is thin iff every ridge of `Δ(P)` lies in exactly two
-  facets, where for `d = 0` the only ridge is the empty face, so that the condition says that `P`
-  has exactly two elements. A ridge is a maximal chain with one rank removed, and the facets
-  containing it correspond to the elements other than its neighbours of the interval of rank two
-  in `P̂` between them; when the removed rank is the first or the last of `P`, that interval has
-  `0̂` or `1̂` as an endpoint;
-- **internal and end-rank conditions.** Call `P` *internally thin* if every interval `[x, z]` of
-  `P` itself of rank two has exactly four elements. For `P` as above with `d ≥ 1`, `P̂` is thin iff
-  `P` is internally thin and both *end-rank conditions* hold: every element of rank one covers
-  exactly two minimal elements, and every element of corank one is covered by exactly two maximal
-  elements. These are the intervals `[0̂, y]` and `[x, 1̂]` of rank two; for `d ≥ 1` the interval
-  `[0̂, 1̂]` has rank at least three.
+  shellable iff each factor is (Wachs, Theorems 3.1.5 and 3.1.6); a simplex and the boundary of a
+  simplex are shellable;
+- **thinness.** For a nonempty finite poset `P`, `Δ(P)` is pure of dimension `d` iff `P̂` is graded
+  of rank `d + 2`. In that case `P̂` is thin iff every ridge of `Δ(P)` lies in exactly two facets
+  (`isThin_withBot_withTop_iff`; this ridge condition alone is `IsPseudomanifoldOfDim`, without the
+  purity and strong connectivity of a pseudomanifold), where for `d = 0` the only ridge is the empty
+  face, so that the condition says that `P` has exactly two elements. A ridge is a maximal chain
+  with one rank removed, and the facets containing it correspond to the elements other than its
+  neighbours of the interval of rank two in `P̂` between them; when the removed rank is the first or
+  the last of `P`, that interval has `0̂` or `1̂` as an endpoint;
+- **internal and end-rank conditions.** Call `P` *internally thin* (`IsThinInterior`) if every
+  interval `[x, z]` of `P` itself of rank two has exactly four elements. For `P` as above with
+  `d ≥ 1`, `P̂` is thin iff `P` is internally thin and both *end-rank conditions* hold
+  (`isThin_withBot_withTop_iff_isThinInterior`): every element of rank one covers exactly two
+  minimal elements, and every element of corank one is covered by exactly two maximal elements.
+  These are the intervals `[0̂, y]` and `[x, 1̂]` of rank two; for `d ≥ 1` the interval `[0̂, 1̂]`
+  has rank at least three.
 
 *Needs:* Tau Ceti `PreAbstractSimplicialComplex.IsPure`, `IsPure.link`,
 `PreAbstractSimplicialComplex.link`, `join`, `simplex`, `simplexBoundary`,
@@ -251,26 +281,43 @@ Prove:
   proper subcomplex of `∂σ`, then `B ∪ σ` is a combinatorial `d`-ball, whose boundary is obtained
   from that of `B` by removing the interiors of the shared facets and adding the others; if it is
   all of `∂σ`, then `B ∪ σ` is a combinatorial `d`-sphere. A nonempty proper union of facets of
-  `∂σ` is a combinatorial `(d − 1)`-ball (Rourke–Sanderson, Chapter 3, unions of balls);
+  `∂σ` is a combinatorial `(d − 1)`-ball: one facet is a simplex (the pinned
+  `isCombinatorialBall_simplex`), and the union of the facets opposite to `k` vertices, with
+  `2 ≤ k ≤ d`, is the join of the boundary of the face on those vertices with the complementary
+  face (the pinned `isCombinatorialBall_join_simplexBoundary_simplex`). Combinatorial
+  balls and spheres are Lickorish's stellar ones (Lickorish, Definition 3.1), and the step is
+  proved in that setting, with no comparison of stellar equivalence with PL homeomorphism: prove
+  that every combinatorial ball can be starred, that is, carried to the cone on its boundary by
+  stellar moves at faces not in its boundary (Lickorish, Definition 3.3 and Theorem 3.6), and
+  Alexander's gluing theorem in its stellar form (Lickorish, Theorem 3.9, through Lemma 3.7 and
+  Newman's Theorem 3.8), which gives the first case; in the second, a starring of `B` turns
+  `B ∪ σ` into the suspension of `∂σ`, a combinatorial sphere by the pinned
+  `isCombinatorialSphere_join_simplexBoundary_simplexBoundary`;
 - **the theorem.** A nonempty finite complex pure of dimension `d ≥ 1`, shellable, with every ridge
-  in exactly two facets, is a combinatorial `d`-sphere (`IsCombinatorialSphere`). By induction along
-  the shelling, every initial segment `F₁ ∪ ⋯ ∪ F_j` with `j < t` is a combinatorial `d`-ball whose
-  boundary consists of the ridges lying in exactly one of its facets, and the last facet is
-  attached along its whole boundary. In dimension `0` the complex is two points, the
-  combinatorial `0`-sphere. If instead every ridge lies in at most two facets and some ridge in
-  exactly one, the complex is a combinatorial `d`-ball;
-- **cellular posets (Björner, Prop. 4.5).** If `P̂` is thin and `Δ(P)` is shellable, then `|Δ(P)|` is a combinatorial
-  sphere of dimension `rank P̂ − 2`; for every non-minimal `x`, `Δ(P_<x)` is a combinatorial sphere,
-  being the link in `Δ(P)` of a saturated chain from `x` to a maximal element of `P`, hence
-  shellable by §3.1, with `P̂_≤x` thin; and `P` is the face poset of a regular CW decomposition of
-  `|Δ(P)|` with PL characteristic maps, by §2.2;
+  in exactly two facets, is a combinatorial `d`-sphere (`IsCombinatorialSphere`;
+  `isCombinatorialSphere_of_isShellable`; Danaraj–Klee, in the form of Wachs, Theorem 3.1.11, which
+  states the conclusion up to homeomorphism). By induction along the shelling, every initial segment
+  `F₁ ∪ ⋯ ∪ F_j` with `j < t` is a combinatorial `d`-ball whose boundary consists of the ridges
+  lying in exactly one of its facets, and the last facet is attached along its whole boundary. In
+  dimension `0` the complex is two points, the combinatorial `0`-sphere. If instead every ridge lies
+  in at most two facets and some ridge in exactly one, the complex is a combinatorial `d`-ball;
+- **cellular posets (Björner, Prop. 4.5; Wachs, Theorem 3.1.12).** If `P̂` is thin and `Δ(P)` is
+  shellable, then `|Δ(P)|` is a combinatorial sphere of dimension `rank P̂ − 2`; for every
+  non-minimal `x`, `Δ(P_<x)` is a combinatorial sphere, being the link in `Δ(P)` of a saturated
+  chain from `x` to a maximal element of `P`, hence shellable by §3.1, with `P̂_≤x` thin
+  (`isCombinatorialSphere_orderComplex`); and `P` is the face poset of a regular CW decomposition
+  of `|Δ(P)|` with PL characteristic maps, by §2.2
+  (`exists_isRegular_isPLOn_of_isCombinatorialSphere`);
 - **the unaugmented form.** For `d ≥ 1`, if `P` is internally thin, satisfies both end-rank
-  conditions and `Δ(P)` is shellable, then `Δ(P)` is a combinatorial `d`-sphere and `P` is the
-  face poset of a regular CW decomposition of it. This is the preceding statement through the
-  equivalence of §3.1; internal thinness alone does not suffice (§3.1 Checks).
+  conditions and `Δ(P)` is shellable, then `Δ(P)` is a combinatorial `d`-sphere
+  (`isCombinatorialSphere_orderComplex_of_isThinInterior`) and `P` is the face poset of a regular
+  CW decomposition of it. This is the preceding statement through the equivalence of §3.1; internal
+  thinness alone does not suffice (§3.1 Checks).
 
 *Needs:* §§2.2, 3.1; Tau Ceti `IsCombinatorialBall`, `IsCombinatorialSphere`,
-`IsCombinatorialBall.isCombinatorialSphere_manifoldBoundary`, stellar equivalence up to relabeling
+`IsCombinatorialBall.isCombinatorialSphere_manifoldBoundary`, `IsCombinatorialManifold`,
+`isCombinatorialBall_simplex`, `isCombinatorialBall_join_simplexBoundary_simplex`,
+`isCombinatorialSphere_join_simplexBoundary_simplexBoundary`, stellar equivalence up to relabeling
 (`Subdivision/Stellar/*`); GeometricTopology §11.3.
 
 **Checks.**
@@ -279,17 +326,21 @@ Prove:
   the simplex satisfy the theorem.
 - The boundary of the `4`-simplex, with its five tetrahedra in any order, is a shelling whose last
   facet is attached along its whole boundary.
-- *Pseudomanifolds that are not spheres.* In a triangulation of the suspension of two disjoint
+- *The ridge condition without a sphere.* In a triangulation of the suspension of two disjoint
   circles every edge lies in exactly two triangles, and the space is not a sphere; the complex is
-  not strongly connected, so it is not shellable. A triangulated torus is strongly connected, has
-  every edge in two triangles, and is not shellable, being no sphere.
+  not strongly connected, so it is not a pseudomanifold in the usual sense and not shellable. A
+  triangulated torus is a pseudomanifold (pure, strongly connected, every edge in two triangles)
+  and is not shellable, being no sphere.
 
 ## Worked examples
 
 - The `n`-simplex and its boundary: face posets, order complexes (barycentric subdivisions), and
   shellings in the lexicographic order of facets.
-- The cube `[0, 1]ⁿ` with its product cell structure is a finite regular CW complex whose face
-  poset with `0̂` and `1̂` adjoined is thin and whose order complex is shellable.
+- The boundary of the cube `[0, 1]ⁿ`, `n ≥ 1`, with its product cell structure is a finite regular
+  CW complex whose face poset with `0̂` and `1̂` adjoined is the face lattice of the cube, which is
+  thin, and whose order complex is shellable. The cube itself is regular but its face poset is not
+  thin once `0̂` and `1̂` are adjoined: the `n`-cell is its greatest element, so for a facet `F` the
+  interval `[F, 1̂]` has three elements.
 - The circle with one vertex and one edge, and the `2`-sphere with one vertex and one `2`-cell:
   CW complexes outside the scope of Layer 2.
 
@@ -301,7 +352,7 @@ Prove:
   of finite simplicial complexes and of order complexes, and the theorem that thin shellable
   complexes are combinatorial spheres.
 - GeometricTopology owns the simplicial polyhedra, their CW structures and the PL groupoid
-  (Layers 1.6, 11.1, 11.3), consumed here; MobiusFunctionsOfLattices excludes EL- and
+  (§§1.6, 11.1, 11.3), consumed here; MobiusFunctionsOfLattices excludes EL- and
   CL-labelings and shellability, and this roadmap does not treat lexicographic shellability.
   EulerianPosetsAndCdIndex owns the enumerative theory of Eulerian posets, which includes the
   face posets of regular CW spheres with `0̂` and `1̂` adjoined; this roadmap does not prove that
@@ -317,16 +368,24 @@ Prove:
 - `Topology.CWComplex`, `Topology.RelCWComplex.map`, `openCell`, `closedCell`, `cellFrontier`,
   `RelCWComplex.Finite`, `RelCWComplex.Subcomplex` (`Mathlib/Topology/CWComplex/Classical/*`):
   Layer 1.
-- `IsCompact.isClosedEmbedding`, `Metric.closedBall`, `Metric.sphere`, `EuclideanSpace`: §§1.1, 2.1.
+- `Metric.closedBall`, `Metric.sphere`, `EuclideanSpace`: §§1.1, 2.1.
+- `CWComplex.cellFrontier_subset_finite_openCell`, `RelCWComplex.disjoint_openCell_of_ne`,
+  `RelCWComplex.openCell_nonempty`: §1.2.
+- `LocallyFinite.continuous`, `Continuous.homeoOfEquivCompactToT2`: §2.1.
 - `LowerSet`, `Set.Iio`, `Set.Iic`, `WithBot`, `WithTop`, `GradeOrder`: §§1.2, 3.1.
 
 ### From Tau Ceti
 
 - `AbstractSimplicialComplex.realizationCWComplex`, `injOn_characteristicMap_closedBall`
   (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/CWComplex/Basic.lean`): §§1.1, 1.2.
+- `IsCompact.isClosedEmbedding_domRestrict` (`TauCeti/Topology/Compactness/Compact.lean`): §1.1.
 - `Topology.IsClosedEmbedding.relCWComplex`, `TauCeti/Topology/CWComplex/Comparison.lean`: §1.1–1.2.
-- `isUnit_cellularIncidence_of_injective` (`TauCeti/AlgebraicTopology/Cellular/Regular.lean`): §1.1
-  Checks.
+- `isUnit_cellularIncidence_of_injective` (`TauCeti/AlgebraicTopology/Cellular/Regular.lean`),
+  `isUnit_cellularIncidence_zero_of_injective` (`TauCeti/AlgebraicTopology/Cellular/EdgeIncidence.lean`),
+  `cellularIncidence_eq_zero_of_not_mem_cellFrontier` (`TauCeti/AlgebraicTopology/Cellular/LocalDegree.lean`):
+  §1.1 Checks.
+- `AbstractSimplicialComplex.starToCone`
+  (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Star/Cone.lean`): §2.1.
 - `AbstractSimplicialComplex.orderComplex`, `orderComplexMap`
   (`TauCeti/AlgebraicTopology/SimplicialComplex/OrderComplex.lean`) and
   `orderComplexRealizationHomeomorph` (`TauCeti/AlgebraicTopology/SimplicialSet/Realization/OrderComplex.lean`):
@@ -345,12 +404,17 @@ Prove:
 - A. Björner, *Posets, regular CW complexes and Bruhat order*, European J. Combin. 5 (1984), 7–16:
   CW posets, Prop. 3.1 (recognition) and Prop. 4.5 (thin shellable posets).
 - G. Danaraj and V. Klee, *Shellings of spheres and polytopes*, Duke Math. J. 41 (1974), 443–451:
-  shellable pseudomanifolds are spheres or balls.
+  shellable pseudomanifolds are spheres or balls (stated as Wachs, Theorem 3.1.11).
 - A. T. Lundell and S. Weingram, *The Topology of CW Complexes*, Van Nostrand Reinhold (1969),
   Chapter III: regular complexes are normal, and the triangulation of regular complexes.
-- C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
-  Chapters 1–3.
-- C. L. Douglas and C. Dorn, *Framed combinatorial topology*, arXiv:2112.14700, §1.3 and Lemma 3.27
-  (use of thin shellable face posets, with the unaugmented thinness condition).
-- A. Björner, *Shellable and Cohen–Macaulay partially ordered sets*, Trans. Amer. Math. Soc. 260
-  (1980), 159–183: shellability of order complexes and its behaviour under links and joins.
+- W. B. R. Lickorish, *Simplicial moves on complexes and manifolds*, Geom. Topol. Monogr. 2 (1999),
+  299–320, arXiv:math/9911256: stellar balls and spheres (Definition 3.1, p. 304), starring of
+  stellar balls (Definition 3.3, p. 305, and Theorem 3.6, p. 307), Lemma 3.7 (p. 307), Newman's
+  theorem (Theorem 3.8, p. 308) and Alexander's theorem (Theorem 3.9, p. 308).
+- C. L. Douglas and C. Dorn, *Framed combinatorial topology*, arXiv:2112.14700: cellular posets and
+  regular cell complexes (Definition 1.204, Proposition 1.206), PL cellular posets (Definition 1.219,
+  Remark 1.220), and thin shellable posets with the unaugmented thinness condition (Proposition 3.28
+  and Terminology 3.29, p. 147).
+- M. L. Wachs, *Poset topology: tools and applications*, lecture notes, arXiv:math/0602226v2: links
+  and joins of shellable complexes (Theorems 3.1.5 and 3.1.6), the Danaraj–Klee theorem
+  (Theorem 3.1.11) and Björner's thin shellable posets (Theorem 3.1.12).

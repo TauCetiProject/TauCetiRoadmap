@@ -6,6 +6,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Pure
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
+public import TauCeti.Topology.PL.Map
 
 /-!
 # Finite regular cell complexes and shellability: target signatures
@@ -17,21 +18,22 @@ remaining targets, API lists and most Checks are not restated, and discharging t
 does not finish the roadmap.
 
 CW complexes are Mathlib's classical `Topology.CWComplex C` for `C : Set X`. Cells of all
-dimensions form `Cells C`, preordered by inclusion of closed cells; regularity makes this a partial
-order (§1.2). Order complexes are Tau Ceti's `TauCeti.AbstractSimplicialComplex.orderComplex`,
+dimensions form `Cells C`, preordered by inclusion of closed cells; this preorder is antisymmetric
+for every CW complex (§1.2), and regularity is used only for the statement that a cover raises the
+dimension by one. Order complexes are Tau Ceti's `TauCeti.AbstractSimplicialComplex.orderComplex`,
 realized by `AbstractSimplicialComplex.Realization`, whose points are finitely supported
 barycentric weights; the support of a point is the chain of its nonzero weights. The sphere of
 dimension `d - 1` is the unit sphere of `EuclideanSpace ℝ (Fin d)`, empty for `d = 0`.
 
 Thinness follows Björner: for a finite poset `P`, the augmented poset `P̂` is
 `WithBot (WithTop P)`, and `P̂` is thin when every interval of rank two has four elements. The
-intervals with an endpoint `⊥` or `⊤` count. DD's unaugmented form, internal diamonds only, is
-`IsThinInterior`; it is strictly weaker (`isThinInterior_fin_two`, `not_isThin_fin_two`), and the
+intervals with an endpoint `⊥` or `⊤` count. The unaugmented form of Douglas–Dorn (*Framed
+combinatorial topology*, Terminology 3.29), internal diamonds only, is `IsThinInterior`; it is
+strictly weaker (the two-element chain satisfies it, while its augmentation is not thin), and the
 form used by `isCombinatorialSphere_orderComplex_of_isThinInterior` adds both end-rank conditions.
 
-Not restated here: the PL form of the recognition theorem (§2.2), which needs PL characteristic
-maps read in the barycentric coordinates of `|Δ(P)|`; the link and join closure of shellability
-and the ball step (§§3.1–3.2).
+Every headline theorem of the README is statable at the pins and is stated here. The README's
+intermediate targets (the link and join closure of shellability, the ball step) are not restated.
 -/
 
 @[expose] public section
@@ -81,22 +83,21 @@ def Cells (C : Set X) [CWComplex C] : Type _ :=
 instance (C : Set X) [CWComplex C] : Preorder (Cells C) :=
   Preorder.lift fun c : Cells C => RelCWComplex.closedCell (C := C) c.1 c.2
 
-/-- 1.2 For a regular CW complex in a Hausdorff space the face preorder is antisymmetric, and a
-strict face has strictly smaller dimension. -/
-theorem IsRegular.face_antisymm [T2Space X] {C : Set X} [CWComplex C] (hC : IsRegular C)
-    {c d : Cells C} (hcd : c ≤ d) (hdc : d ≤ c) : c = d := by
+/-- 1.2 For every CW complex the face preorder is antisymmetric: two cells with the same closed
+cell are equal. -/
+theorem Cells.le_antisymm {C : Set X} [CWComplex C] {c d : Cells C} (hcd : c ≤ d) (hdc : d ≤ c) :
+    c = d := by
   sorry
 
-/-- 1.2 A strict face has strictly smaller dimension, and a cover raises it by one. -/
-theorem IsRegular.dim_lt_of_lt [T2Space X] {C : Set X} [CWComplex C] (hC : IsRegular C)
-    {c d : Cells C} (hcd : c < d) : c.1 < d.1 ∧ (c ⋖ d → d.1 = c.1 + 1) := by
+/-- 1.2 For every CW complex a strict face has strictly smaller dimension. -/
+theorem Cells.dim_lt_of_lt {C : Set X} [CWComplex C] {c d : Cells C} (hcd : c < d) :
+    c.1 < d.1 := by
   sorry
 
-/-- 1.1 Check: the pinned CW structure on the realization of an abstract simplicial complex is
-regular. -/
-theorem isRegular_realizationCWComplex {ι : Type*} [LinearOrder ι] (K : AbstractSimplicialComplex ι) :
-    letI := AbstractSimplicialComplex.realizationCWComplex K
-    IsRegular (Set.univ : Set (Realization K)) := by
+/-- 1.2 In a regular CW complex in a Hausdorff space a cover in the face order raises the dimension
+by exactly one. -/
+theorem IsRegular.dim_eq_add_one_of_covBy [T2Space X] {C : Set X} [CWComplex C] (hC : IsRegular C)
+    {c d : Cells C} (hcd : c ⋖ d) : d.1 = c.1 + 1 := by
   sorry
 
 /-! ## Layer 2: reconstruction and recognition -/
@@ -138,6 +139,24 @@ theorem nonempty_orderIso_cells_iff (P : Type) [PartialOrder P] [Finite P] :
         (Realization (orderComplex ↥(Iio x)) ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin d)) 1) := by
   sorry
 
+/-- 2.2 Recognition, PL form: if the order complex of every strict lower interval of a finite
+poset `P` is a combinatorial sphere (for a minimal element it is void), then the realization
+`|Δ(P)|` carries a regular CW structure whose characteristic maps are piecewise linear on the closed
+ball, read in the barycentric coordinates of `|Δ(P)|`, and whose closed cells are the subpolyhedra
+`|Δ(P_≤x)|`, so that its face poset is `P`. -/
+theorem exists_isRegular_isPLOn_of_isCombinatorialSphere (P : Type) [PartialOrder P] [Finite P]
+    [DecidableEq P]
+    (h : ∀ x : P, IsMin x ∨ ∃ d : ℕ, IsCombinatorialSphere (orderComplex ↥(Iio x)).1 d) :
+    ∃ cw : CWComplex (univ : Set (Realization (orderComplex P))),
+      @IsRegular _ _ univ cw ∧
+      (∀ (n : ℕ) (i : @CWComplex.cell _ _ univ cw n),
+        TauCeti.IsPLOn (fun v : Fin n → ℝ => ⇑(@CWComplex.map _ _ univ cw n i v).val)
+          (closedBall 0 1)) ∧
+      ∃ e : @Cells _ _ univ cw ≃o P, ∀ c : @Cells _ _ univ cw,
+        @CWComplex.map _ _ univ cw c.1 c.2 '' closedBall 0 1 =
+          {x | ∀ p ∈ x.val.support, p ≤ e c} := by
+  sorry
+
 /-! ## Layer 3: shellings -/
 
 section Shelling
@@ -156,8 +175,9 @@ def IsShelling (K : PreAbstractSimplicialComplex ι) (d : ℕ) {t : ℕ} (F : Fi
 def IsShellable (K : PreAbstractSimplicialComplex ι) (d : ℕ) : Prop :=
   ∃ (t : ℕ) (F : Fin t → Finset ι), IsShelling K d F
 
-/-- 3.1 The pseudomanifold condition in dimension `d`: every ridge, a face with `d` vertices or,
-when `d = 0`, the empty face, lies in exactly two facets. -/
+/-- 3.1 The ridge condition of a `d`-pseudomanifold, and only that condition (purity and strong
+connectivity are not part of it): every ridge, a face with `d` vertices or, when `d = 0`, the empty
+face, lies in exactly two facets. -/
 def IsPseudomanifoldOfDim (K : PreAbstractSimplicialComplex ι) (d : ℕ) : Prop :=
   ∀ ρ : Finset ι, (ρ = ∅ ∨ ρ ∈ K) → ρ.card = d →
     Nat.card {τ : Finset ι // τ ∈ K ∧ ρ ⊆ τ ∧ τ.card = d + 1} = 2
@@ -173,13 +193,15 @@ end Shelling
 
 section Thin
 
-/-- 3.1 Björner's thinness: every interval of rank two has exactly four elements. Applied to the
-augmented poset `WithBot (WithTop P)`, the intervals with an endpoint `⊥` or `⊤` count. -/
+/-- 3.1 Björner's thinness: every interval `[x, z]` containing a chain `x ⋖ y ⋖ z` of covers (in a
+graded poset, every interval of rank two) has exactly four elements. Applied to the augmented poset
+`WithBot (WithTop P)`, the intervals with an endpoint `⊥` or `⊤` count. -/
 def IsThin (Q : Type*) [PartialOrder Q] : Prop :=
   ∀ x z : Q, (∃ y, x ⋖ y ∧ y ⋖ z) → Nat.card (Icc x z) = 4
 
 /-- 3.1 Internal diamonds only: the rank-two intervals of `P` itself have four elements. This is
-the unaugmented condition of DD `pq.tex:4603–4613`; it says nothing at the end ranks. -/
+the unaugmented condition of Douglas–Dorn, *Framed combinatorial topology*, Terminology 3.29, used
+in their Proposition 3.28; it says nothing at the end ranks. -/
 def IsThinInterior (P : Type*) [PartialOrder P] : Prop :=
   ∀ x z : P, (∃ y, x ⋖ y ∧ y ⋖ z) → Nat.card (Icc x z) = 4
 
@@ -202,29 +224,23 @@ theorem isThin_withBot_withTop_iff_isThinInterior [Nonempty P] (d : ℕ)
       (∀ x : P, ¬ IsMax x → (∀ z, x < z → IsMax z) → Nat.card (Ioi x) = 2) := by
   sorry
 
-/-- 3.1 Check: the two-element chain has no interval of rank two, so it is thin in the interior. -/
-theorem isThinInterior_fin_two : IsThinInterior (Fin 2) := by
-  sorry
-
-/-- 3.1 Check: the augmented two-element chain is not thin; `[⊥, 1]` has three elements. -/
-theorem not_isThin_fin_two : ¬ IsThin (WithBot (WithTop (Fin 2))) := by
-  sorry
-
 /-- 3.2 Björner, Prop. 4.5: if the augmented poset is thin and the order complex is shellable,
-the order complex is a combinatorial sphere, and `P` is the face poset of a finite regular CW
-complex. -/
+the order complex is a combinatorial sphere, so is the order complex of every strict lower interval
+of a non-minimal element, and `P` is the face poset of a finite regular CW complex. -/
 theorem isCombinatorialSphere_orderComplex [Nonempty P] (d : ℕ)
-    (hpure : IsPure (orderComplex P).1 d) (hthin : IsThin (WithBot (WithTop P)))
+    (hthin : IsThin (WithBot (WithTop P)))
     (hsh : IsShellable (orderComplex P).1 d) :
     IsCombinatorialSphere (orderComplex P).1 d ∧
+      (∀ x : P, IsMin x ∨ ∃ e : ℕ, IsCombinatorialSphere (orderComplex ↥(Iio x)).1 e) ∧
       ∃ (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (C : Set X) (_ : CWComplex C),
         RelCWComplex.Finite C ∧ IsRegular C ∧ Nonempty (Cells C ≃o P) := by
   sorry
 
-/-- 3.2 DD's form of Björner's proposition, as a corollary: in positive dimension, internal
+/-- 3.2 The unaugmented form of Björner's proposition (Douglas–Dorn, Proposition 3.28, with the
+end-rank conditions that their thinness omits), as a corollary: in positive dimension, internal
 diamonds and both end-rank conditions with a shelling give a combinatorial sphere. -/
 theorem isCombinatorialSphere_orderComplex_of_isThinInterior [Nonempty P] (d : ℕ)
-    (hpure : IsPure (orderComplex P).1 d) (hd : 1 ≤ d) (hint : IsThinInterior P)
+    (hd : 1 ≤ d) (hint : IsThinInterior P)
     (hbot : ∀ y : P, ¬ IsMin y → (∀ x < y, IsMin x) → Nat.card (Iio y) = 2)
     (htop : ∀ x : P, ¬ IsMax x → (∀ z, x < z → IsMax z) → Nat.card (Ioi x) = 2)
     (hsh : IsShellable (orderComplex P).1 d) :
