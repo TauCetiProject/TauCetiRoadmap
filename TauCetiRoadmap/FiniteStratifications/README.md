@@ -23,9 +23,9 @@ spaces, and the simplicial set of entrance paths. The headline theorems are thes
   classifying stratification of its entrance poset.
 - *Entrance paths.* The stratified maps from the classifying stratifications of the simplices
   `[n]` form a simplicial set with a map to the nerve of the entrance poset. For finite regular
-  cell complexes and their open constructible subsets its homotopy category is equivalent to the
-  entrance poset: entrance paths up to homotopy form the poset. Moreover the map to the nerve is a
-  categorical equivalence of quasicategories.
+  cell complexes and their constructible subsets, the unions of open cells, its homotopy category
+  is equivalent to the entrance poset: entrance paths up to homotopy form the poset. Moreover the
+  map to the nerve is a categorical equivalence of quasicategories.
 
 The roadmap builds on Mathlib's Alexandrov and upper/lower-set topologies, connectedness and
 quotient maps, compact-open mapping spaces, simplicial sets and nerves, and on Tau Ceti's finite
@@ -181,7 +181,7 @@ For a finite poset `P`, the **classifying stratification** of `P` is
   homeomorphism of RegularCellComplexes §2.1, `|Δ(F)| ≃ₜ X`, is an isomorphism of stratified spaces
   from the classifying stratification of `Fᵒᵈ` (since `Δ(Fᵒᵈ) = Δ(F)`, with least and greatest
   support elements exchanged) to the open-cell stratification (Dorn–Douglas, Proposition 1.206(3),
-  p. 61);
+  p. 61, whose proof refers to Björner 1984, §3);
 - for a finite abstract simplicial complex, the open simplices of its realization are connected
   and, by AlgebraicTopologyPartII §16.1a, satisfy the frontier condition with incidence order the
   strict face order; by the frontier bullet of §1.1 they form a stratification with the frontier
@@ -191,8 +191,9 @@ For a finite poset `P`, the **classifying stratification** of `P` is
 `TauCeti.AbstractSimplicialComplex.orderComplex`,
 `TauCeti.AbstractSimplicialComplex.orderComplexMap`,
 `PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
-`AbstractSimplicialComplex.openStarRealization`, the cone on a realization and the join laws;
-GeometricTopology §11.1.
+`AbstractSimplicialComplex.openStarRealization`,
+`AbstractSimplicialComplex.puncturedClosedStarHomeomorph`, `AbstractSimplicialComplex.starToCone`,
+`PreAbstractSimplicialComplex.closedStarJoinHomeomorph`; GeometricTopology §11.1.
 
 **Checks.**
 
@@ -220,16 +221,25 @@ entrance posets such that `τ ∘ f = φ ∘ σ` (Dorn–Douglas, Definition B.4
 - a **stratumwise locally trivial bundle** is a stratified map `p : E → B` over a monotone map of
   entrance posets such that for every stratum `B_b` the restriction of `p` to `p⁻¹(B_b)` is locally
   trivial: every point of `B_b` has a neighbourhood `W` in `B_b` and a stratified space `F` with a
-  homeomorphism `p⁻¹(W) ≃ₜ W × F` over `W` carrying the strata of `E` to the products of `W` with
-  the strata of `F` (Dorn–Douglas, Definition B.64, p. 248). Pullbacks along stratified maps are
-  stratumwise locally trivial (Dorn–Douglas, Observation B.68, p. 249);
+  homeomorphism `p⁻¹(W) ≃ₜ W × F` over `W` carrying the connected components of the traces
+  `E_e ∩ p⁻¹(W)` of the strata of `E` onto the products of the connected components of `W` with
+  the strata of `F` (Dorn–Douglas, Definition B.64, p. 248, with the restricted stratification of
+  Terminology B.51, p. 245);
+- for such a bundle `p` and a stratified map `G : B′ → B`, the pullback `E ×_B B′` is partitioned
+  into the connected components of the sets `E_e ×_B B′_b′` (Dorn–Douglas, Terminology B.66,
+  p. 249). When the strata of `B` or those of `B′` are locally connected, these components are
+  finitely many, they form the connected refinement (§1.2) of the map from `E ×_B B′` onto its
+  image in the product poset `P_E × P_B′`, and the projection to `B′` is stratumwise locally
+  trivial with the fibres of `p` (Dorn–Douglas, Observation B.68, p. 249). Without that hypothesis
+  there can be infinitely many;
 - **conical charts.** The stratified spaces of finite regular cell complexes, of finite products of
-  them and of their open constructible subsets are conical at every point, with the charts of
-  §2.1 transported along the homeomorphisms of that section (Dorn–Douglas, Remark B.74,
-  Proposition B.76 and Observation B.77, p. 251).
+  them and of their constructible subsets are conical at every point: the charts are those of
+  §2.1, transported along the homeomorphisms of that section, and on a constructible subset their
+  traces, whose links are the constructible subsets of the links over the strata it contains
+  (Dorn–Douglas, Remark B.74, Proposition B.76 and Observation B.77, p. 251).
 
-*Needs:* §2.1; Mathlib `ContinuousMap`, `ContinuousMap.curry`, `ContinuousMap.continuous_comp'`,
-`ContinuousEval`, `FiberBundle`, `Trivialization`.
+*Needs:* §§1.2 and 2.1; Mathlib `ContinuousMap`, `ContinuousMap.curry`,
+`ContinuousMap.continuous_comp'`, `ContinuousEval`, `FiberBundle`, `Trivialization`.
 
 **Checks.**
 
@@ -240,6 +250,16 @@ entrance posets such that `τ ∘ f = φ ∘ σ` (Dorn–Douglas, Definition B.4
   stratum, is stratified and not stratumwise locally trivial: the fibre over `0` is a point and the
   other fibres are intervals. With the base stratified by `(0, 1]` and `{0}`, and the triangle by
   the preimages of these strata, it is stratumwise locally trivial.
+- The connected double cover of the circle, both circles with one stratum, is stratumwise locally
+  trivial with fibre two points: over an arc the trace of the total space has two components, one
+  over each point of the fibre.
+- *Infinite pullback.* Let `T ⊂ ℝ²` be the closed topologist's sine curve, the graph `Γ` of
+  `sin(1/x)` over `(0, 1]` with the segment `J = {0} × [−1, 1]`. The identity from `T` stratified
+  by `Γ` and `J` to `T` with one stratum is stratumwise locally trivial with fibre a point, since
+  each component of the trace on `T` of a small ball lies in `Γ` or in `J`. Let `B′ ⊂ ℝ³` be the
+  union of `T × {0}` and the graphs `Γ_k = {(x, sin(1/x), x/k) : 0 < x ≤ 1}` for `k ≥ 1`, compact
+  and connected, with one stratum, mapped to `T` by forgetting the last coordinate. In the pullback
+  the trace of `Γ` has the infinitely many components `Γ × {0}` and `Γ_k`.
 
 ## Layer 3: path comparison
 
@@ -281,18 +301,21 @@ Prove:
 
 ### 3.2 Regular cell complexes: the homotopy category
 
-Prove that for a finite regular CW complex `X`, stratified by its open cells, and for every open
+Prove that for a finite regular CW complex `X`, stratified by its open cells, and for every
 constructible subset `U` of it, the homotopy category of `Entr U` (Mathlib `SSet.hoFunctor`) is
 equivalent to the entrance poset `P_U` of `U` as a category, compatibly with the map to
 `nerve P_U`: for points `x ∈ U_s` and `y ∈ U_t` there is an entrance path from `x` to `y` iff
-`s ≤ t`, and any two are homotopic through the `2`-simplices of `Entr U`. Route: reduce to the open
-star of the stratum of `y`, which is the open cone of §2.1 and in which entrance paths contract
-radially; every stratum of `U` is an open cell, hence contractible, which gives uniqueness within
-a stratum. The statement is the homotopy category of the equivalence of Dorn–Douglas, Lemma B.80
-and Corollary B.81, p. 252.
+`s ≤ t`, and any two are homotopic through the `2`-simplices of `Entr U`. Route: each stratum of a
+stratified simplex maps into the stratum of one of its vertices, so `Entr U` is the full
+simplicial subset of `Entr X` on the points of `U`, and by the frontier condition (§2.1) `P_U` is
+the full subposet of `P_X` on the strata of `U`; so it suffices to take `U = X`. Then reduce to
+the open star of the stratum of `y`, which is the open cone of §2.1 and in which entrance paths
+contract radially; every stratum of `X` is an open cell, hence contractible, which gives
+uniqueness within a stratum. The statement is the homotopy category of the equivalence of
+Dorn–Douglas, Lemma B.80 and Corollary B.81, p. 252.
 
-*Needs:* §3.1; RegularCellComplexes §2.1; Mathlib `SSet.hoFunctor`, `CategoryTheory.nerve`,
-`CategoryTheory.Equivalence`.
+*Needs:* §§2.1 and 3.1; RegularCellComplexes §2.1; Mathlib `SSet.hoFunctor`,
+`CategoryTheory.nerve`, `CategoryTheory.Equivalence`.
 
 **Checks.**
 
@@ -309,16 +332,18 @@ Prove that for `X` and `U` as in §3.2, `Entr U` is a quasicategory (Mathlib `SS
 and `Entr U ⟶ nerve P_U` is a categorical equivalence of quasicategories
 (`SSet.QCat.IsCategoricalEquivalence`; Dorn–Douglas, Lemma B.80 and Corollary B.81, p. 252; for
 simplicial complexes, Lurie, *Higher Algebra*, Theorem A.6.10, p. 1435, in the exit convention).
-Route: fill inner horns through the conical charts of §2.2 (Lurie, *Higher Algebra*, Theorem A.6.4,
-p. 1428, in the exit convention); for strata `s ≤ t` prove the mapping space from a point of
-`U_s` to a point of `U_t` in `Entr U` contractible, by reduction to the open star of `t`, which is
-a cone, and for `s ≰ t` empty; compare the mapping spaces used with Tau Ceti's model
-(`TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/*`) explicitly. The equivalence of homotopy
-categories of §3.2 does not imply this: the map from the singular simplicial set of the
-`2`-sphere, with one stratum, to `Δ[0]` induces an equivalence of homotopy categories and is not a
-categorical equivalence.
+Route: as in §3.2 it suffices to take `U = X`, since a full simplicial subset of a quasicategory is
+a quasicategory with the same mapping spaces, and `nerve P_U` is the full simplicial subset of
+`nerve P_X` on the strata of `U`. Fill inner horns through the conical charts of §2.2 (Lurie,
+*Higher Algebra*, Theorem A.6.4, p. 1428, in the exit convention); for strata `s ≤ t` prove the
+mapping space from a point of `X_s` to a point of `X_t` in `Entr X` contractible, by reduction to
+the open star of `t`, which is a cone, and for `s ≰ t` empty; compare the mapping spaces used with
+Tau Ceti's model (`TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/*`) explicitly. The
+equivalence of homotopy categories of §3.2 does not imply this: the map from the singular
+simplicial set of the `2`-sphere, with one stratum, to `Δ[0]` induces an equivalence of homotopy
+categories and is not a categorical equivalence.
 
-*Needs:* §3.2; Tau Ceti `SSet.QCat.IsCategoricalEquivalence`,
+*Needs:* §§2.2 and 3.2; Tau Ceti `SSet.QCat.IsCategoricalEquivalence`,
 `TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/*`; Mathlib `SSet.Quasicategory`,
 `CategoryTheory.nerve`.
 
@@ -337,8 +362,8 @@ categorical equivalence.
   classifying stratification of a finite poset and its conical structure, the open-cell
   stratification of finite regular cell complexes, stratified maps and their mapping spaces,
   stratumwise locally trivial bundles, the entrance simplicial set, and the comparison of entrance
-  paths with the entrance poset for finite regular cell complexes and their open constructible
-  subsets, both through the homotopy category and as quasicategories.
+  paths with the entrance poset for finite regular cell complexes and their constructible subsets,
+  both through the homotopy category and as quasicategories.
 - AlgebraicTopologyPartII §§16.1a–16.1e own smooth stratifications, Whitney's condition (b), control
   data and Thom's isotopy lemma; ImplicitAtlases §6.1 owns cell-like stratifications. Neither is
   restated here; §2.1 above takes the frontier condition of open simplices from
@@ -375,8 +400,13 @@ categorical equivalence.
   (`TauCeti/AlgebraicTopology/SimplicialComplex/OrderComplex.lean`),
   `PreAbstractSimplicialComplex.SimplicialMap.realizationMap`
   (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Map.lean`),
-  `AbstractSimplicialComplex.openStarRealization`
-  (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Star/Basic.lean`): §2.1.
+  `AbstractSimplicialComplex.openStarRealization`,
+  `AbstractSimplicialComplex.puncturedClosedStarHomeomorph`
+  (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Star/Basic.lean`),
+  `AbstractSimplicialComplex.starToCone`
+  (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Star/Cone.lean`),
+  `PreAbstractSimplicialComplex.closedStarJoinHomeomorph`
+  (`TauCeti/AlgebraicTopology/SimplicialComplex/Realization/Star/Join.lean`): §2.1.
 - `SSet.QCat.IsCategoricalEquivalence`
   (`TauCeti/AlgebraicTopology/Quasicategory/CategoricalEquivalence.lean`),
   `TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/*`: §3.3.
@@ -403,5 +433,4 @@ categorical equivalence.
   regular cell complexes); pages are the printed pages of v1.
 - J. Lurie, *Higher Algebra* (version of September 2017 on the author's page), Appendix A.6 (exit
   paths of conical stratifications).
-- D. Treumann, *Exit paths and constructible stacks*, Compos. Math. 145 (2009).
 - A. Björner, *Posets, regular CW complexes and Bruhat order*, European J. Combin. 5 (1984).
