@@ -35,12 +35,23 @@ Not statable at the pins:
   does not depend on them is a theorem (3.2), not a simple definition. On one model `𝒳` over the
   discrete valuation ring, the density on `𝒳̂_η` of the functions `log|𝔟|` of vertical ideal sheaves
   is the case `𝔞 = (ϖ)` of `exists_approx_log_absIdeal`, since `𝒳̂_η` is that slice (2.4);
+* the map from the Zariski–Riemann space and its Hausdorff quotient at a normal surface point
+  (2.6): the map is built from the coarsening chain of a valuation ring and the valuations it
+  induces on residue fields, which neither pinned library provides, so stating it would mean
+  defining new data here;
+* the analytic structure over a trivially valued field and the normalized spaces of special formal
+  schemes (2.7): neither pinned library has non-archimedean analytic spaces or the Berkovich space
+  of a formal scheme (Tau Ceti has `TauCeti.FormalScheme` and `TauCeti.Spectrum`, the spectrum of a
+  seminormed ring, but no analytic structure on them);
 * the dual complex and the skeleton of a strict normal crossings pair with its retraction (5.1–5.3),
-  the skeleta of models (5.4), and the limit theorems for a pair (5.6) and for the valuation space
-  of a regular excellent `ℚ`-scheme (5.7): neither pinned library has strict normal crossings
-  divisors on a scheme (Tau Ceti has only affine normal crossings charts over a field), log
-  resolutions or the monomial valuations of a regular local ring (whose existence is itself a
-  theorem of LocalUniformization §1.2).
+  the skeleta of models (5.4), the limit theorems for a pair (5.6) and for the valuation space of a
+  regular excellent `ℚ`-scheme (5.7), and the contraction of a punctured tube onto its skeleton with
+  the homotopy types of punctured tubes, normalized links and dual complexes (5.8): Tau Ceti has
+  strict normal crossings divisors on a scheme (`AlgebraicGeometry.Scheme.SNCData` with
+  `AlgebraicGeometry.Scheme.SNCData.IsTransverse`, and
+  `AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`), but neither pinned library has
+  their incidence complexes with the realizations, log resolutions, or the monomial valuations of a
+  regular local ring (whose existence is itself a theorem of LocalUniformization §1.2).
 
 The definitions `IsIntegralOverIdeal` and `idealIntegralClosure` repeat, with the same bodies,
 those of IntegralClosureOfIdealsAndReductionsPartII, so that the integral-closure criterion can be

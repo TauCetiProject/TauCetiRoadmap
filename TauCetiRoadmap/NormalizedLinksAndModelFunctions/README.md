@@ -24,18 +24,24 @@ valuation ring, of any residue characteristic, the model functions of vertical d
 are dense in `C(X^an, ℝ)`. If `X` is a Noetherian quasi-excellent `ℚ`-scheme with `X ∖ Z` regular and
 dense, and `V(𝔞) = Z`, the slice `v(𝔞) = 1` is the inverse limit, along continuous retractions, of
 the dual complexes of the strict normal crossings preimages of `Z` on the log resolutions of `(X, 𝔞)`.
+Over a perfect trivially valued field, the punctured tube of a strict normal crossings divisor `D`
+contracts onto its skeleton, homeomorphic to `|Δ(D)| × (0, ∞)`, so it and the normalized link have
+the homotopy type of the dual complex `|Δ(D)|`; at a normal point of a surface, the normalized link is
+the largest Hausdorff quotient of the Zariski–Riemann space.
 
 TropicalAndBerkovichArithmetic supplies the analytification with which `X^ℶ` and generic fibres are
-compared; IntegralClosureOfIdealsAndReductionsPartII integral closure and its valuative criterion;
-LocalUniformization the monomial valuations that become the points of skeleta;
-ResolutionOfSingularitiesCharacteristicZero the principalizations behind log resolutions;
-ConeComplexesAndSubdivisions the cone complexes in which dual complexes live.
+compared, and the analytic spaces in which they live; IntegralClosureOfIdealsAndReductionsPartII
+integral closure and its valuative criterion; LocalUniformization the monomial valuations that become
+the points of skeleta; ResolutionOfSingularitiesCharacteristicZero the principalizations behind log
+resolutions; ConeComplexesAndSubdivisions the cone complexes in which dual complexes live;
+ToroidalEmbeddings the étale charts behind the contraction.
 
 The layers below build this in order: Layer 1 the space `X^ℶ` with its centre, support, scaling and
-values of ideals; Layer 2 tubes, normalized links, generic fibres of models and links at infinity and
-at closed points; Layer 3 divisorial points and integral closure on the punctured tube; Layer 4 the
-density theorems; Layer 5 dual complexes, skeleta with their retractions, log resolutions and the
-limit theorems.
+values of ideals; Layer 2 tubes, normalized links, generic fibres of models, links at infinity and
+at closed points, the map from the Zariski–Riemann space, and the analytic structure over a trivially
+valued field with special formal schemes; Layer 3 divisorial points and integral closure on the
+punctured tube; Layer 4 the density theorems; Layer 5 dual complexes, skeleta with their retractions,
+log resolutions, the limit theorems and the contraction onto the skeleton with its homotopy types.
 
 ## Conventions
 
@@ -72,8 +78,10 @@ limit theorems.
   the existence of a morphism of models (unique when it exists) (MN (2.2.1)). A *projective model*
   is a projective one, and for `X` smooth projective and `k` of characteristic zero these are the models of
   BFJ16 §2.4.
-- **Strict normal crossings.** A strict normal crossings divisor is SchemeAndStackFoundations §4.17's
-  (`SNCData` with `IsTransverse`, on a Noetherian scheme regular along `D`): reduced components `D_i`,
+- **Strict normal crossings.** A strict normal crossings divisor is SchemeAndStackFoundations §4.17's,
+  realised in Tau Ceti as `AlgebraicGeometry.Scheme.SNCData` with
+  `AlgebraicGeometry.Scheme.SNCData.IsTransverse`, on a Noetherian scheme regular along `D`
+  (`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`): reduced components `D_i`,
   every nonempty intersection `D_J` regular of codimension `|J|`. Intersections may be disconnected;
   their connected components are irreducible because `D_J` is regular. Multiplicities enter only
   through divisors supported on `D`.
@@ -109,15 +117,18 @@ and Proposition 1.9 (1)–(2) with their proofs; dF Lemma 2.8):
 Route. Every commutative ring `A` is a normed ring for the trivial norm (`‖a‖ = 1` for `a ≠ 0`), for
 which `M₁(A)` is the spectrum of TropicalAndBerkovichArithmetic §0.1 with the topology of its §0.3 and
 every ring map is bounded; compactness and Hausdorffness of the first bullet and the pull-back of the
-second are §§0.7–0.9 there, applied to this norm (directly: `M₁(A)` is closed in `[0, 1]^A`, the seminorm
-axioms and `p(1) = 1` being closed conditions). `M₁(A)` is a carrier of its own only because a bare ring
-carries no norm; the rest of the section is new. On the zero ring `p(1) = p(0)` is impossible, and a
-nonzero ring has a maximal ideal whose trivial absolute value pulls back to a point. Non-archimedean:
-expand `(a + b)ⁿ`, bound each binomial coefficient by `1`, take `n`-th roots. A non-archimedean `p ≤ 1`
-is a valuation into `ℝ_{≥0}`, so `Valuation.isPrime_centerIdeal` applies with `R = K = A`. *Needs:*
-Mathlib `MulRingSeminorm`, `MulRingSeminorm.ext`; Tau Ceti `Valuation.centerIdeal`,
-`Valuation.mem_centerIdeal`, `Valuation.isPrime_centerIdeal`; TropicalAndBerkovichArithmetic §§0.1, 0.3,
-0.7–0.9, 0.15.
+second are §§0.7–0.9 there, applied to this norm, and are in Tau Ceti as `TauCeti.Spectrum` with
+`TauCeti.Spectrum.instCompactSpace`, `TauCeti.Spectrum.instT2Space` and `TauCeti.Spectrum.comap`
+(directly: `M₁(A)` is closed in `[0, 1]^A`, the seminorm axioms and `p(1) = 1` being closed
+conditions). `M₁(A)` is a carrier of its own only because a bare ring carries no norm; the rest of the
+section is new. On the zero ring `p(1) = p(0)` is impossible, and a nonzero ring has a maximal ideal
+whose trivial absolute value pulls back to a point. Non-archimedean: expand `(a + b)ⁿ`, bound each
+binomial coefficient by `1`, take `n`-th roots. A non-archimedean `p ≤ 1` is a valuation into
+`ℝ_{≥0}`, so `Valuation.isPrime_centerIdeal` applies with `R = K = A`. *Needs:* Mathlib
+`MulRingSeminorm`, `MulRingSeminorm.ext`; Tau Ceti `Valuation.centerIdeal`,
+`Valuation.mem_centerIdeal`, `Valuation.isPrime_centerIdeal`, `TauCeti.Spectrum`,
+`TauCeti.Spectrum.instCompactSpace`, `TauCeti.Spectrum.instT2Space`, `TauCeti.Spectrum.comap`;
+TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9, 0.15.
 
 **Checks.**
 - `A = k[u]`: the points with centre `(u)` and support `0` are the `x_r` of the Conventions; the
@@ -153,8 +164,8 @@ Route. On a basic open `D(f)` the extension `p(a/fⁿ) = p(a)` holds where `p(f)
 functions of `V^ℶ` are continuous on each closed set `{p(f_i) = 1}`, which cover the image. Compactness:
 finitely many compact pieces, each the compact `M₁(𝒪(U))` (1.1, which holds for every ring).
 Hausdorffness is proved in 1.6 from the continuous functions `|𝔟|`, which need only the pieces and
-the topology of this section. The analytic structure is stated in prose only; it plays no role in
-the statements of this roadmap.
+the topology of this section. The analytic structure is stated in 2.7; no other statement of this
+roadmap uses it.
 *Needs:* 1.1; Mathlib `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.IsLocallyNoetherian`,
 `AlgebraicGeometry.IsAffineOpen`.
 
@@ -323,8 +334,8 @@ where every point has a centre; the line with doubled origin, Hausdorff but not 
 ### Dependencies
 
 Mathlib `MulRingSeminorm`, `AlgebraicGeometry.Scheme.IdealSheafData`, the valuative criteria; Tau Ceti
-`Valuation.centerIdeal`; TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9, 0.15, 0.19, 0.22;
-IntegralClosureOfIdealsAndReductionsPartII §7.1; EtaleCohomologyFoundations §G.2.
+`Valuation.centerIdeal`, `TauCeti.Spectrum`; TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9,
+0.15, 0.19, 0.22; IntegralClosureOfIdealsAndReductionsPartII §7.1; EtaleCohomologyFoundations §G.2.
 
 ## Layer 2: Tubes, punctured tubes and normalized links
 
@@ -377,7 +388,7 @@ supported in `Z` (Th Proposition 1.11; BBT Proposition 4.5.1; Fa (2.27), (3.5)).
 *valuative description* of the points used here: a point of `X^ℶ` is the same as a point `ξ` of `X`, a
 real valuation of `κ(ξ)` with valuation ring `V`, and a morphism `Spec V → X` extending the canonical
 morphism `Spec κ(ξ) → X` (for `X` Noetherian, a valuative point in the sense of
-AdicCoefficientsAndComparisonsPartII §PA.1.3, whose pointed schemes are quasi-compact and
+AdicCoefficientsAndComparisonsPartII §1.3, whose pointed schemes are quasi-compact and
 quasi-separated), the centre being the image of the closed point.
 
 Route. Bijectivity: for `x ∈ T(X, Z)`, `s(x)` lies in `X ∖ Z` and lifts uniquely to `X′`; the valuative
@@ -386,7 +397,7 @@ lift has centre in `f⁻¹(Z)`. Homeomorphism: `(f^ℶ)⁻¹(U^ℶ) = (f⁻¹U)^
 `f^ℶ` is closed over each `U^ℶ`, hence closed; `T(X′, f⁻¹Z)` is the full preimage of `T(X, Z)`.
 *Needs:* 1.2–1.6, 2.1; Mathlib `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`,
 `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion`; Tau Ceti
-`AlgebraicGeometry.Scheme.IdealSheafData.blowup`; AdicCoefficientsAndComparisonsPartII §PA.1.3.
+`AlgebraicGeometry.Scheme.IdealSheafData.blowup`; AdicCoefficientsAndComparisonsPartII §1.3.
 
 **Checks.**
 - The blow-up `X′ → 𝔸²_k` of the origin, `Z = {0}`: the monomial point `v(u) = 1, v(w) = √2` of
@@ -510,7 +521,7 @@ BFJ08's (a smooth closed point in characteristic zero) are not used. *Needs:* 1.
 Let `X` be an integral separated scheme of finite type over an algebraically closed field `k`, of
 dimension `d > 0`, with function field `K`, and `x` a closed point with local ring `(𝒪, 𝔪)`. Let
 `RZ(X, x)` be the set of valuation rings of `K` containing `k` that dominate `𝒪`, with the Zariski
-topology; it is the subset of rings centred at `x` of AdicCoefficientsAndComparisonsPartII §PA.1.7's
+topology; it is the subset of rings centred at `x` of AdicCoefficientsAndComparisonsPartII §1.7's
 `Val_K(X)′`. For `ν ∈ RZ(X, x)` of height `r`, let `ν₁` be the height-one coarsening and `j` the least
 index for which the `j`-th coarsening is centred at `x` (LocalFieldsRamificationPartII §§5.1–5.2);
 define `π(ν) ∈ NL(X, x)` as the class of `ν₁` when `j = 1`. Otherwise the image of the `j`-th
@@ -519,16 +530,34 @@ coarsening in the residue field of the `(j − 1)`-th is the valuation ring of a
 (LocalFieldsRamificationPartII §5.1); `ν̄_{j−1}` is the height-one coarsening of the valuation of
 height `r − j + 1` that `ν` induces on that residue field, and equals it only when `j = r`. Define
 `π(ν)` as the class of the semivaluation of `𝒪` given by `ν̄_{j−1}` on residue classes, infinite exactly
-on the elements of `𝒪` in the maximal ideal of the `(j − 1)`-th coarsening (dF §2.3). Prove that `π`
-is continuous and surjective, and that it sends a height-one valuation ring to the class of its
-valuation (dF Proposition 2.12, Lemma 2.13). Route: surjectivity by extending a semivaluation with
-support `𝔮` to a composite of a valuation dominating `𝒪_𝔮` with the induced valuation of `𝒪/𝔮`
-(Mathlib `LocalSubring.exists_le_valuationSubring`); continuity on sub-basic sets
-`{a < v(f)/v(𝔪) < b}` through the centres on normalized blow-ups of `𝔪^N + (f)` (dF's argument).
-*Needs:* 2.3, 2.5;
-AdicCoefficientsAndComparisonsPartII §PA.1.7; LocalFieldsRamificationPartII §§5.1–5.2; Mathlib
-`ValuationSubring`, `LocalSubring.exists_le_valuationSubring`, `AlgebraicGeometry.Scheme.Hom.normalization`;
-Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
+on the elements of `𝒪` in the maximal ideal of the `(j − 1)`-th coarsening (dF §2.3). Prove (dF
+Proposition 2.12, Lemma 2.13, §5.1, Proposition 5.1):
+
+- `π` is continuous and surjective, and sends a height-one valuation ring to the class of its valuation;
+- for `d = 2` and `𝒪` normal, `π` induces a homeomorphism from the largest Hausdorff quotient `H` of
+  `RZ(X, x)` (Mathlib `T2Quotient`) onto `NL(X, x)`: two valuation rings have the same image under `π`
+  exactly when no continuous map from `RZ(X, x)` to a Hausdorff space separates them.
+
+Route. Surjectivity by extending a semivaluation with support `𝔮` to a composite of a valuation
+dominating `𝒪_𝔮` with the induced valuation of `𝒪/𝔮` (Mathlib `LocalSubring.exists_le_valuationSubring`);
+continuity on sub-basic sets `{a < v(f)/v(𝔪) < b}` through the centres on normalized blow-ups of
+`𝔪^N + (f)` (dF's argument). The second bullet: `RZ(X, x)` is the fibre over the closed point `x` of the
+centre map `Val_K(X)′ → X`, which is continuous for the Zariski topology (dF §2.1), on the quasi-compact
+`Val_K(X)′` (AdicCoefficientsAndComparisonsPartII §1.7); so `H` is compact, and a continuous bijection
+from it onto the Hausdorff `NL(X, x)` (2.3) is a homeomorphism. For injectivity let `π(ν) = π(ν′)`. If
+the support of this class is `0`, then `j = 1` for both, their height-one coarsenings are the valuation
+ring `R_v` of the class, and both lie in the closure `{R : R ⊆ R_v}` of `R_v` in `RZ(X, x)`, so no
+continuous map to a Hausdorff space separates them. Otherwise the support `𝔮` is neither `0` nor `𝔪`, so
+it has height one; heights of valuations dominating `𝒪` are at most `2` (LocalUniformization §0.3), so `ν`
+and `ν′` have height two with `j = 2`, and their height-one coarsenings dominate `𝒪_𝔮`, a normal
+Noetherian local domain of dimension one, hence a discrete valuation ring (Mathlib
+`IsDiscreteValuationRing.TFAE`) and equal to both. The induced height-one valuations of `κ(𝔮)` agree on
+`𝒪/𝔮` up to scaling, so they have the same ring, and `ν = ν′` (LocalFieldsRamificationPartII §5.1). The
+graphs, cores and dual graphs of dF §§4, 5.2–5.3 are not used. *Needs:* 2.3, 2.5;
+AdicCoefficientsAndComparisonsPartII §1.7; LocalFieldsRamificationPartII §§5.1–5.2;
+LocalUniformization §0.3; Mathlib `ValuationSubring`,
+`LocalSubring.exists_le_valuationSubring`, `AlgebraicGeometry.Scheme.Hom.normalization`, `T2Quotient`,
+`IsDiscreteValuationRing.TFAE`; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
 
 **Checks.**
 - `X = 𝔸²_k`, the height-two valuation `ν` with `ν(u) = (1, 0)`, `ν(w) = (0, 1)` lexicographically
@@ -544,20 +573,108 @@ Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
   its coarsening `ord_E`, and `π(ν)` is `f ↦ ord_E(f(0, w, z))`, infinite on `u`, with value `1` on `w`,
   `z` and `𝔪`. The last step `ord_{w/z = 0}`, on the residue field of the second coarsening, would give
   instead the semivaluation infinite on all of `𝔪`, the trivial point `σ(x)`, outside `T(X, {x})`.
+- Fibres of `π` over a surface point: on `𝔸²_k` at the origin, the lexicographic `ν` of the first Check
+  is the only ring over its image, since `𝒪_{(u)}` is the only ring with that coarsening. Over the class
+  of `ord_E`, `E` the exceptional curve of the blow-up of the origin, lie the ring of `ord_E` and its
+  composites with the places of `k(E) = k(w/u)` at the points of `E`, one for each point; all have
+  `j = 1`, all lie in the closure of the ring of `ord_E`, and `H` identifies them.
+- Normality is needed: for `char k ≠ 2` and `X = Spec k[u, w, z]/(z² − u²(u + 1))` at the origin, a
+  surface with a double line `u = z = 0`, `t = z/u` is integral over `𝒪` (`t² = u + 1`), and the two
+  branches give two discrete valuation rings over `𝒪_{(u, z)}` with `t ≡ 1` and `t ≡ −1`. Their composites
+  with `ord_w` on `k(w)` have the same image under `π` (support `(u, z)`, value `ord_w` on `𝒪/(u, z)`), but
+  lie in the open sets `{R : 1/(t + 1) ∈ R}` and `{R : 1/(t − 1) ∈ R}` respectively, which are disjoint
+  in `RZ(X, x)`: a ring in both contains `1/(t² − 1) = 1/u`, while `u ∈ 𝔪`.
+
+### 2.7 Analytic structure over a trivially valued field and special formal schemes
+
+Let `k` be a field with the trivial absolute value. `k`-analytic spaces and their morphisms are those of
+TropicalAndBerkovichArithmetic §0.21 over `k`, which allows the trivially valued field, with the completed
+residue fields `H(x)` of its §0.15. A *special formal `k`-scheme* (Fa (2.1)–(2.3), (2.5)) is a separated
+Noetherian formal scheme `𝔜` over `k` (a `TauCeti.FormalScheme` with `TauCeti.FormalScheme.IsNoetherian`),
+locally the formal spectrum of a Noetherian adic `k`-algebra `A` with `A/J` of finite type over `k` for an
+ideal of definition `J`; the completion `𝔛` of a separated `k`-scheme `X` of finite type along a closed
+subset `Z` is one. For `𝔜 = Spf A`, `𝔜^ℶ` is the set of seminorms on `A` bounded by one and continuous
+for the `J`-adic topology, that is the tube of `V(J)` in `(Spec A)^ℶ` (2.1, Route), and these glue to
+`𝔜^ℶ` (Fa (2.17)); the *specialization* `sp : 𝔜^ℶ → 𝔜` sends a point to the open prime on which it is
+less than one (Fa (2.21)); the *punctured space* is `𝔜* = 𝔜^ℶ ∖ 𝔜₀^ℶ`, with `𝔜₀` the reduced closed
+subscheme defined by the largest ideal of definition (Fa (2.23)), and the *normalized space* is
+`T_𝔜 = 𝔜*/ℝ_{>0}` with the quotient topology (Fa (3.6)). `𝔜` is *admissible* when `𝒪_𝔜 → sp_*𝒪_{𝔜*}` is
+injective (Fa (2.28)). Each statement below refines the topological statement of the section it names,
+which stays the general one. Prove, for `X` a `k`-scheme of finite type, `Z ⊆ X` closed and `𝔛` the
+completion of `X` along `Z` (Th Proposition et Définition 1.3, Remarque 1.4, Propositions 1.5, 1.6,
+Définition et Proposition 1.7, Remarque 1.8, Propositions 1.10 (3), 1.11; Fa (2.17), (2.21)–(2.23),
+(2.26)–(2.28), (3.1)–(3.6), Lemma (3.11), (3.14), (3.15), (4.6)–(4.8), (4.11), Propositions (4.21),
+(5.7), proof of (6.4); BBT §2.4.2, Proposition 4.5.1):
+
+- *the space* (1.2, 1.3): `X^ℶ` is the underlying space of a `k`-analytic space in which each piece
+  `U^ℶ = M(𝒪(U))`, `U` affine, is an affinoid domain, and the support map `s = ρ_X : X^ℶ → X` is a
+  morphism of `k`-locally ringed spaces;
+- *morphisms* (1.4): for a morphism `f : Y → X` of `k`-schemes of finite type, `f^ℶ` is a morphism of
+  `k`-analytic spaces; for a closed subscheme `Y ⊆ X` it is a closed immersion with image `s⁻¹(Y)`;
+- *tubes* (2.1): the tube `c⁻¹(Z)` is the `k`-analytic space `𝔛^ℶ`, and `T(X, Z)`, an open subspace, is
+  Thuillier's generic fibre `𝔛_η`, equal to Fantini's `𝔛*`: a `k`-analytic space that depends only on `𝔛`
+  and is functorial for adic morphisms of special formal `k`-schemes;
+- *invariance* (2.2): for `f : X′ → X` proper and an isomorphism over `X ∖ Z`, the homeomorphism
+  `T(X′, f⁻¹(Z)) → T(X, Z)` of 2.2 is an isomorphism of `k`-analytic spaces;
+- *special formal schemes* (1.5, 2.3): for every special formal `k`-scheme `𝔜`, `ℝ_{>0}` acts on `𝔜*` by
+  `|f|(x^t) = |f|(x)^t`, by homeomorphisms, freely, and equivariantly for adic morphisms; the quotient
+  map `𝔜* → T_𝔜` is open, and `T_𝔜` is Hausdorff and compact; `sp` induces an anticontinuous map
+  `T_𝔜 → 𝔜`, onto when `𝔜` is admissible; for `X` separated, `𝔛* = T(X, Z)` and `T_𝔛 = NL(X, Z)`;
+- *equal characteristic* (2.4): let `𝔜_t` be a special formal `k[[t]]`-scheme (Fa (2.2), with `R = k[[t]]`),
+  `𝔜` the same formal scheme over `k`, and `0 < r < 1`. The set `{|t| = r}` of `𝔜^ℶ`, the fibre over `r`
+  of `𝔜^ℶ → Spf(k[[t]])^ℶ ≅ [0, 1)`, is a `k((t))`-analytic space for the absolute value with `|t| = r`,
+  isomorphic to the Berkovich space `𝔜_t^ℶ` of `𝔜_t` over `k((t))`, and it maps homeomorphically onto the
+  open subset of `T_𝔜` where `t` does not vanish; when `𝔜_t` is of finite type over `k[[t]]`, `t` vanishes
+  nowhere on `T_𝔜`, so `T_𝔜` is homeomorphic to `𝔜_t^ℶ`.
+
+Route. A `k`-algebra of finite type with the trivial norm is a strict `k`-affinoid algebra, since over a
+trivially valued field the Tate algebra of radius one is the polynomial ring
+(TropicalAndBerkovichArithmetic §0.17); the pieces `U^ℶ` and the affinoid domains of 1.2's first bullet
+glue to Thuillier's space (Th Proposition et Définition 1.3), and `ρ_X` is glued from the maps
+`𝒪(U) → 𝒪(U^ℶ)` (Th Proposition 1.6). On affine pieces `f^ℶ` is the map of spectra of a bounded map
+(§0.21), and `M(A/I) → M(A)` is a closed immersion of affinoid spaces (Th Proposition 1.5 (2)). The tube
+is the increasing union of the affinoid domains `{max_i |f_i| ≤ r}`, `r < 1`, which by the completion
+statement of 2.1 are those of `𝔛^ℶ` (Th Proposition 1.5 (1)); removing the closed subspace `Z^ℶ = s⁻¹(Z)`
+gives `𝔛_η` (Th Définition et Proposition 1.7, Remarque 1.8). Invariance: `f^ℶ` is a bijective morphism
+on the punctured tubes (2.2), and the preimage of each affinoid domain is a compact analytic domain
+mapped isomorphically (Th Proposition 1.11; BBT Proposition 4.5.1; Fa (2.27)). Special formal schemes: as
+in 1.5 and 2.3 on each `Spf A`, the slice `{max_i |f_i| = r}` for generators `f_i` of `J` being closed in
+the compact `M₁(A)` and contained in `(Spf A)*`, so `T_𝔜` is a finite union of compact images (Fa Lemma
+(3.11), Proposition (5.7), proof of (6.4)); surjectivity of the specialization for admissible `𝔜` is Fa
+Proposition (4.21). Equal characteristic: on affine `𝔜_t`, both sides are increasing unions of affinoid
+domains cut out by `|Y_i| ≤ 1 − ε` (and `ε ≤ |t| ≤ 1 − ε`), whose affinoid algebras correspond by completed
+scalar extension along `k{εt⁻¹, (1 − ε)⁻¹t} → H(r)` (TropicalAndBerkovichArithmetic §§0.17, 0.18; Fa Lemma
+(4.7)); the scaling action is transitive on `Spf(k[[t]])* ≅ (0, 1)` (Fa (4.8)). *Needs:* 1.2–1.5, 2.1–2.4;
+TropicalAndBerkovichArithmetic §§0.15, 0.17–0.22; Tau Ceti `TauCeti.FormalScheme`,
+`TauCeti.FormalScheme.IsNoetherian`; Mathlib `AdicCompletion`.
+
+**Checks.**
+- `𝔜 = Spf k[[u]]`: `𝔜^ℶ ≅ [0, 1)` through `|u|`, the point `|u| = 0` being `𝔜₀^ℶ`; `𝔜* ≅ (0, 1)` is one free
+  orbit, `T_𝔜` is a point, `sp` maps it onto the one point of `𝔜`, and `𝔜` is admissible, a nonzero
+  `f ∈ k[[u]]` having `|f| = r^{ord f} ≠ 0` at the point `|u| = r` (Fa (2.24)). This is the completion
+  Check of 2.1.
+- A formal scheme of finite type over `k` has `𝔜₀ = 𝔜` and `𝔜* = ∅` (Fa (2.24)): `T(X, X) = ∅` in 2.1.
+- `𝔜_t = Spf k[[t, u]]`, not of finite type over `k[[t]]`: `T_𝔜 = NL(𝔸²_k, 0)` (2.1, 2.3), and `t`
+  vanishes at one point of it, the class of `f ↦ ord_u f(0, u)`, with support `(t)`. The class of the
+  monomial point with `v(t) = a`, `v(u) = b` goes to the Gauss point of radius `r^{b/a}` of the open unit
+  disc `{|u| < 1}` over `k((t))`, which is `𝔜_t^ℶ`.
 
 ### Examples
 
 The punctured tube of the origin of `𝔸¹` (an open interval) and of `𝔸²` (whose normalized link over
 `ℂ` is the valuative tree); the disc and annulus of 2.4 as generic fibres of `Spec R[x]` and
 `Spec R[x, y]/(xy − ϖ)`; the link at infinity of `𝔸¹ ⊆ ℙ¹`, a point; the lexicographic valuation of
-2.6 and its image.
+2.6 and its image; the surface with a double line, where `π` identifies two separated rings; the
+special formal scheme `Spf k[[t, u]]` over `k[[t]]` and its open disc.
 
 ### Dependencies
 
-Layer 1; TropicalAndBerkovichArithmetic §§0.15, 0.22; AdicCoefficientsAndComparisonsPartII §§PA.1.3,
-PA.1.7; LocalFieldsRamificationPartII §§5.1–5.2; Mathlib `AdicCompletion`, `IsDiscreteValuationRing`,
-`ValuationSubring`, the valuative criteria, `AlgebraicGeometry.Scheme.Hom.normalization`; Tau Ceti
-`AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
+Layer 1; TropicalAndBerkovichArithmetic §§0.15, 0.17–0.22; AdicCoefficientsAndComparisonsPartII §§1.3,
+1.7; LocalFieldsRamificationPartII §§5.1–5.2; LocalUniformization §0.3; Mathlib `AdicCompletion`,
+`IsDiscreteValuationRing`, `IsDiscreteValuationRing.TFAE`, `ValuationSubring`, `T2Quotient`, the
+valuative criteria, `AlgebraicGeometry.Scheme.Hom.normalization`; Tau Ceti
+`AlgebraicGeometry.Scheme.IdealSheafData.blowup`, `TauCeti.FormalScheme`,
+`TauCeti.FormalScheme.IsNoetherian`.
 
 ## Layer 3: Divisorial points, functions of ideals and integral closure
 
@@ -1291,17 +1408,90 @@ valuations: rational points of the cones (5.2), and for `D = ∅` the trivial va
   log resolutions of products of ideals `𝔞_j + 𝔪ⁿ`, with divisors over the origin, and their retractions
   converge to it.
 
+### 5.8 The contraction of a punctured tube onto its skeleton
+
+Let `k` be a perfect field with the trivial absolute value, `X` a `k`-scheme of finite type and
+`D = (D_i)` a strict normal crossings divisor on `X` (Conventions; a divisor with multiplicities in the
+sense of Th Définition 4.1 enters only through the components of its support). `X` is regular at the
+points of `Supp D`, so its regular locus `X°`, open as `X` is excellent (SchemeAndStackFoundations
+§0.21), is an open neighbourhood of `Supp D` (Th Remarque 4.3), and `T(X, Supp D) = T(X°, Supp D)` (2.1).
+Let `𝔞` be the ideal of `Supp D`. Prove (Th Théorème 3.26, Corollaire 3.27, Propositions 3.7, 4.7,
+Théorèmes 4.8, 4.10; Fa Remark (3.18); MN (6.1.4)):
+
+- *contraction:* there is a continuous `H : [0, 1] × (X°)^ℶ → (X°)^ℶ` with `H(0, ·)` the identity,
+  `H(1, ·)` a retraction onto a closed subset `𝔖`, and `H(t, x) = x` for `x ∈ 𝔖` and every `t`; each
+  `H(t, ·)` maps `T(X, Supp D)` into itself, so `H` contracts `T(X, Supp D)` onto `𝔖 ∩ T(X, Supp D)`;
+- *the skeleton:* `𝔖 ∩ W(X°, D) = Sk(X°, D)` and `H(1, ·) = ρ_{X°,D}` on `W(X°, D)` (5.2, 5.3); so
+  `𝔖 ∩ T(X, Supp D) = Sk(X°, D) ∩ T(X°, Supp D)`, and `x ↦ (x^{1/v_x(𝔞)}, v_x(𝔞))` with 5.2's
+  `Sk ∩ S_𝔞 ≅ |Δ(D)|` makes it homeomorphic to `|Δ(D)| × (0, ∞)`;
+- *homotopy type:* `T(X, Supp D)` and `NL(X, Supp D)` have the homotopy type of `|Δ(D)|`, with no
+  separatedness hypothesis; both are empty when `Supp D` is;
+- *modifications* (Th Théorème 4.8): for a closed `Y ⊆ X` and proper morphisms `f_j : X_j → X`,
+  `j = 1, 2`, that are isomorphisms over `X ∖ Y`, with `f_j⁻¹(Y)` the support of a strict normal crossings
+  divisor `D_j` on `X_j`, the spaces `|Δ(D_1)|` and `|Δ(D_2)|` have the homotopy type of `T(X, Y)`, hence
+  of each other (Th asks the closed subscheme `f_j⁻¹(Y)` to be the divisor; only its support enters);
+- *compactifications* (Th Théorème 4.10): if `X_1`, `X_2` are regular proper `k`-schemes containing `X` as
+  a dense open subscheme, with `X_j ∖ X` the support of a strict normal crossings divisor `D_j`, then
+  `|Δ(D_1)|` and `|Δ(D_2)|` are homotopy equivalent.
+
+Route. Over the perfect `k` the regular `X°` is smooth. At a closed point `x` of `Supp D`, local equations
+`z_i` of the components through `x`, completed by parameters `z_j` vanishing at `x` and shifted to the
+units `z_j + 1`, define an étale `γ : U → 𝔸^d_k` on an open `U ∋ x` under which `U ∖ Supp D` is the
+preimage of the torus `𝔾_m^d` (Th, proof of Proposition 4.7); so `X° ∖ Supp D ⊆ X°` is a simple toroidal
+embedding over `k` (ToroidalEmbeddings §9.2 and its Checks). On the toric model, `H(t, y)` is the image of
+the Gauss point `g(t)` of the polydisc `{|χ^{m_i} − 1| ≤ t}` of the analytic torus, base-changed to
+`H(y)`, under the action map (Th Lemme 2.15, Remarque 2.16, Propositions 2.17, 2.19; the Gauss norm is
+multiplicative by RestrictedPowerSeries §1.1, and base change is TropicalAndBerkovichArithmetic §§0.17,
+0.18, 0.22). Explicitly, writing `f(T_1(1 + X_1), …, T_d(1 + X_d)) = Σ_ν a_ν X^ν` for a function `f` on an
+invariant affine open, `|f|(H(t, y)) = max_ν |a_ν|(y) t^{|ν|}`: this is `|f|(y)` at `t = 0`, fixes the
+monomial points, and at `t = 1` is the monomial point with the values `|T_i|(y)`, since the Gauss norm of
+radius one is unchanged by `X_i = S_i − 1`. The homotopy lifts uniquely along `γ` (Th Lemme 3.19,
+Définition 3.21, Proposition 3.23; Proposition 3.7 for the skeleton of a chart), the lifts agree on
+overlaps and glue (Th Lemme 3.24, Proposition 3.25, Théorème 3.26), and `H(t, ·)` preserves centres and
+supports for `t < 1` (Th Remarque 3.22), hence `T(X, Supp D)` (Th Corollaire 3.27). The skeleton: a
+monomial point `Mon(η, α)` of a chart maps under `γ^ℶ` to the toric monomial point with the same weights,
+admissible expansions at `γ(η)` staying admissible at `η` (LocalUniformization §1.2), and `γ^ℶ` is
+injective on the preimage of the toric skeleton (Th Proposition 3.7); the toric `H(1, ·)` keeps `|T_i|`
+for the `i` with `T_i` vanishing at the centre and moves the centre to the stratum point generizing it,
+which are the cell and the coordinates of `ρ_{X°,D}` (5.3). Homotopy type: `x ↦ (x^{1/v_x(𝔞)}, v_x(𝔞))`
+is also a homeomorphism `T(X, Supp D) ≅ S_𝔞 × (0, ∞)` (1.5, 1.6), and `S_𝔞 ≅ NL(X, Supp D)` (2.3); Fa
+Remark (3.18) asks for `X` separated only to identify `NL` with `T_𝔛` (2.7). Modifications:
+`T(X_j, f_j⁻¹(Y)) ≅ T(X, Y)` (2.2), and the third bullet applies to the `X_j`, of finite type over `k`.
+Compactifications: `T(X_j, Supp D_j)` is the link at infinity of `X ⊆ X_j`, homeomorphic to
+`X^an ∖ i_X(X^ℶ)` (2.5), which does not depend on `j`. *Needs:* 1.2–1.7, 2.1–2.3, 2.5, 5.1–5.3;
+SchemeAndStackFoundations §§0.21, 4.17; ToroidalEmbeddings §9.2; LocalUniformization §1.2;
+RestrictedPowerSeries §1.1; TropicalAndBerkovichArithmetic §§0.15, 0.17, 0.18, 0.21, 0.22.
+
+**Checks.**
+- `X = 𝔸²_k`, `D = V(u)`, and `y` the monomial point at `(0, 1)` in the parameters `(u, w − 1)` with
+  weights `(1, 1)`. The chart is `γ = (u, w)` on `{w ≠ 0}`, and `w − 1 = T_2 − 1` gives
+  `a_0 = T_2 − 1`, `a_{(0,1)} = T_2`, so `|w − 1|(H(t, y)) = max(e^{−1}, t)` and `|u|(H(t, y)) = e^{−1}` for all
+  `t`; the centre stays `(0, 1)` for `t < 1`, and `H(1, y) = e^{−ord_u} = ρ(y)`, the vertex of
+  `|Δ(D)| × (0, ∞)` at height `1`. `|Δ(D)|` is a point and `T(X, Supp D)` is contractible.
+- `X = 𝔾_{m,k}` in `X_1 = ℙ¹_k`, `D_1 = {0} + {∞}`: `|Δ(D_1)|` is two points, and `T(ℙ¹, {0, ∞})` is two
+  disjoint open intervals, the points `|u| = r` and `|u⁻¹| = r`, `0 < r < 1`.
+- `X = 𝔸²_k` in `ℙ²_k` (boundary a line, `|Δ|` a point) and in `ℙ¹_k × ℙ¹_k` (two lines meeting once, `|Δ|`
+  a segment): both are contractible, as Th Théorème 4.10 requires.
+- `X = 𝔸²_k`, `Y` the origin: the blow-up of the origin has `|Δ|` a point; blowing up a point of the
+  exceptional curve gives two curves meeting once, `|Δ|` a segment; both have the homotopy type of
+  `T(𝔸², 0)`, which is contractible.
+- `Supp D = ∅`: `T(X, ∅) = ∅` (2.1) and `|Δ(D)| = ∅` (5.1).
+- Perfectness enters through the charts: for `a ∈ k ∖ k^p` the divisor `V(t^p − a)` on `𝔸¹_k` is strict
+  normal crossings with no étale chart over `k` (ToroidalEmbeddings §9.2, Checks), although there
+  `T(𝔸¹, V(t^p − a))` is an open interval and `|Δ|` a point.
+
 ### Examples
 
 The order dependence of the incidence complex of a chain of three curves; the circle dual complex of
 two curves meeting twice and its barycentric subdivision; the skeleton of the annulus model and its
 retraction; the monomial points of `𝔸²` and their divisorial rational points; the limit description of the
-valuative slice of `𝔸²` at the origin.
+valuative slice of `𝔸²` at the origin; Thuillier's contraction of `T(𝔸², V(u))` onto the ray of `ord_u`.
 
 ### Dependencies
 
 Layers 1–4; SchemeAndStackFoundations §§0.21, 4.11, 4.12, 4.17; ConeComplexesAndSubdivisions §§1.1–1.3, 3.3,
-5.1; ToroidalEmbeddings §§2.3, 3.4, 6.1–6.3; LocalUniformization §§1.1, 1.2, 2.2, 2.5, 6.3;
+5.1; ToroidalEmbeddings §§2.3, 3.4, 6.1–6.3, 9.2; LocalUniformization §§1.1, 1.2, 2.2, 2.5, 6.3;
+RestrictedPowerSeries §1.1; TropicalAndBerkovichArithmetic §§0.15, 0.17, 0.18, 0.21, 0.22;
 ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; Mathlib `SSet`, `SimplexCategory`; Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
 
@@ -1311,8 +1501,10 @@ ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; Mathlib `SSet`, `Simpl
   divisors on excellent schemes, the skeleta of models over a complete discrete valuation ring and their
   retractions (Layer 5, with 2.4).
 - Roadmaps on skeleta of toroidal embeddings and on homotopy types of Berkovich spaces use `X^ℶ`, the
-  punctured tube and its invariance (Layers 1–2), and the skeleton of a pair (5.2–5.3), into which the
-  cone complex of a toroidal embedding maps.
+  punctured tube and its invariance with their analytic structure (Layers 1–2, 2.7), the skeleton of a
+  pair (5.2–5.3), into which the cone complex of a toroidal embedding maps, and the contraction of a
+  punctured tube onto it with the homotopy types of punctured tubes, normalized links and dual
+  complexes (5.8).
 - Roadmaps that build modifications of a scheme through the valuations centred in a closed subset use
   the normalized link, its compactness and the integral-closure criterion (2.3, 3.3), and the limit
   theorem (5.6).
@@ -1326,13 +1518,17 @@ ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; Mathlib `SSet`, `Simpl
 **Owned here.** The space `X^ℶ` of centred seminorms of a locally Noetherian scheme with its topology,
 centre and support maps, functoriality, scaling action and values of ideals (Layer 1); tubes, punctured
 tubes, normalized links and their slices, invariance under modifications, generic fibres of models over a
-complete discrete valuation ring as slices, links at infinity and at closed points, and de Felipe's map
-from the Zariski–Riemann space (Layer 2); divisorial points in the senses of the sources, functions of
+complete discrete valuation ring as slices, links at infinity and at closed points, de Felipe's map
+from the Zariski–Riemann space and its Hausdorff quotient at a normal surface point, and the analytic
+structure over a trivially valued field with the normalized spaces of special formal schemes (Layer
+2); divisorial points in the senses of the sources, functions of
 ideals and of vertical fractional ideals, and the integral-closure criterion on the punctured tube (Layer
 3); functions of ideals cosupported in the centre, flag ideals and piecewise linear functions, model
 functions of algebraic models, and the density theorems (Layer 4); dual complexes and cone complexes of
 strict normal crossings divisors on Noetherian schemes, the skeleton of a pair with its retraction, log
-resolutions of a pair and the limit theorems (Layer 5). The dual and cone complexes, the monomial points
+resolutions of a pair, the limit theorems, and Thuillier's contraction of the punctured tube of a strict
+normal crossings divisor over a perfect field onto its skeleton with the homotopy types it gives (Layer
+5). The dual and cone complexes, the monomial points
 and the blow-ups of strata are also planned, for normal crossing divisors on smooth varieties over a
 field, by LogCalabiYauPairs, and the cone complexes and the blow-ups of strata, for regular schemes with
 a strict normal crossings divisor, by ToroidalEmbeddings (both compared below). The carrier is stated
@@ -1341,9 +1537,10 @@ Noetherianity; the trivially valued and discretely valued settings of the source
 (1.7, 2.4).
 
 **Stated by other roadmaps and imported.** The Berkovich spectrum of a normed ring with its topology,
-compactness and pull-back, completed residue fields, affinoid domains and analytification:
-TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9, 0.15, 0.19, 0.22. Valuative points and the space of
-valuation rings with a centre: AdicCoefficientsAndComparisonsPartII §§PA.1.3, PA.1.7. Composites and
+compactness and pull-back, completed residue fields, affinoid algebras and their scalar extension,
+affinoid domains, analytic spaces and analytification: TropicalAndBerkovichArithmetic §§0.1, 0.3,
+0.7–0.9, 0.15, 0.17–0.22. Multiplicativity of the Gauss norm: RestrictedPowerSeries §1.1. Valuative points and the space of
+valuation rings with a centre: AdicCoefficientsAndComparisonsPartII §§1.3, 1.7. Composites and
 coarsening chains of valuations: LocalFieldsRamificationPartII §§5.1–5.2. Integral closure, persistence,
 localization, discrete valuation rings over a Noetherian domain, the valuative criterion, values on
 ideals, the dimension formula, analytic unramifiedness of Nagata local domains, Rees valuations and
@@ -1351,12 +1548,13 @@ divisorial valuations with respect to a Noetherian domain: IntegralClosureOfIdea
 §§5.1, 5.2, 7.1, 7.3, 7.4, 8.1, 11.2, 12.1, 12.2, 12.7; `Suggested.lean` repeats its two definitions
 `IsIntegralOverIdeal` and `idealIntegralClosure`, with the same bodies, to state the criterion of 3.3.
 Expansions with unit coefficients, monomial valuations of regular local rings in every residue
-characteristic, monoidal transforms, quasi-monomial
-valuations and their characterization on excellent regular `ℚ`-schemes: LocalUniformization §§1.1, 1.2,
-2.2, 2.5, 6.3. Cone complexes, their supports, slicing functions, star and barycentric subdivisions:
+characteristic, the height bound of the Abhyankar inequality, monoidal transforms, quasi-monomial
+valuations and their characterization on excellent regular `ℚ`-schemes: LocalUniformization §§0.3, 1.1,
+1.2, 2.2, 2.5, 6.3. Cone complexes, their supports, slicing functions, star and barycentric subdivisions:
 ConeComplexesAndSubdivisions §§1.1–1.3, 3.3, 5.1. The cone complex of a regular scheme with a strict
 normal crossings divisor, as a toroidal scheme, and the blow-ups of the closures of its strata as star
-and barycentric subdivisions: ToroidalEmbeddings §§2.3, 3.4, 6.1–6.3. Nagata and excellent schemes and
+and barycentric subdivisions, and toroidal embeddings over a field with étale charts:
+ToroidalEmbeddings §§2.3, 3.4, 6.1–6.3, 9.2. Nagata and excellent schemes and
 finiteness of normalization, modifications, domination by admissible blow-ups and Chow's lemma, strict
 normal crossings divisors: SchemeAndStackFoundations §§0.20, 0.21, 4.11, 4.12, 4.17. Strong resolution and
 principalization of Noetherian quasi-excellent `ℚ`-schemes: ResolutionOfSingularitiesCharacteristicZero
@@ -1396,18 +1594,18 @@ on a quasi-excellent `ℚ`-scheme. These are different objects, and neither road
 **Already in the library.** Multiplicative ring seminorms (Mathlib `MulRingSeminorm`), the lattice
 Stone–Weierstrass theorem (Mathlib `ContinuousMap.sublattice_closure_eq_top`), ideal sheaves, relative
 normalization and the valuative criteria: Mathlib. Centres of valuations
-(`Valuation.centerIdeal`), blow-ups along ideal sheaves with their exceptional divisors, normal
-schemes, and finiteness of the normalization of integral schemes with Japanese rings of sections: Tau
-Ceti. Normalized blow-ups enter only as the normalization of a blow-up (3.2); their theory (universal
+(`Valuation.centerIdeal`), Berkovich spectra of seminormed rings, strict normal crossings divisors,
+formal schemes, blow-ups along ideal sheaves with their exceptional divisors, normal schemes, and
+finiteness of the normalization of integral schemes with Japanese rings of sections: Tau Ceti. Normalized blow-ups enter only as the normalization of a blow-up (3.2); their theory (universal
 property, Rees algebra description, contracted ideals) has no owner and is not needed here.
 
 **Outside this roadmap.**
 
-- The skeleton of a toric variety and of a toroidal embedding, the contraction of Th Théorème 3.26 and
-  Corollaire 3.27, the incidence complexes of normal crossings divisors that are not strict (Th Définition
-  et Proposition 4.6; ACP Remark 6.1.6, Example 6.1.7, Proposition 6.2.6), Th Proposition 4.7 and Théorèmes
-  4.8, 4.10 and Fa Remark (3.18) (homotopy types of punctured tubes and normalized links), and de Felipe
-  Proposition 5.1 with the surface theory (Fa §§7–10; dF Theorem B): a Part II roadmap built on this one,
+- The skeleton and the contraction of a toric variety and of a toroidal embedding in general (Th §§2.1,
+  3.3; 5.8 uses them only on the charts of a strict normal crossings divisor), the incidence complexes of
+  normal crossings divisors that are not strict and their homotopy types (Th Définition et Proposition
+  4.6, Corollaire 3.30; ACP Remark 6.1.6, Example 6.1.7, Proposition 6.2.6), 5.8 over an imperfect field,
+  and the surface theory (Fa §§7–10; dF §§4, 5.2–5.3, Theorem B): a Part II roadmap built on this one,
   under the proposed name NormalizedLinksAndModelFunctionsPartII, which no roadmap states and on which
   nothing here depends; besides this roadmap it needs ToroidalEmbeddings.
 - For pairs beyond those treated above: the comparison of slices of punctured tubes with the Berkovich
@@ -1416,7 +1614,7 @@ property, Rees algebra description, contracted ideals) has no owner and is not n
   asymptotic Samuel function on the punctured tube; the description of the functions of 4.1 by divisors on
   log resolutions for general pairs; the limit theorems outside quasi-excellent `ℚ`-schemes: the same
   proposed Part II.
-- The structure sheaf of the normalized space (Fa §§4–6) and tubular descent of coherent sheaves (BBT
+- The structure sheaf of the normalized space (Fa §§4–6, beyond the statements of 2.7) and tubular descent of coherent sheaves (BBT
   Theorem 2.4.8); log discrepancies, weight functions and multiplier ideals (JM §§5–7; BdFFU §§3–5; MN
   §§4–6); test configurations and the interpretation of piecewise linear functions through them (BJ
   §§1.2–1.4, 2.2); the realization of subdivisions of a dual complex by blow-ups (BFJ16 Theorem 3.15):
@@ -1453,6 +1651,10 @@ property, Rees algebra description, contracted ideals) has no owner and is not n
   valuative criteria, with uniqueness and existence of lifts of `Spec V → X` for valuation rings `V`.
 - `AdicCompletion`, `IsDiscreteValuationRing`, `ValuationSubring`, `LocalSubring.exists_le_valuationSubring`,
   `Real.rpow`, `Topology.IsInducing`, `SSet`, `SimplexCategory`.
+- `T2Quotient` (`Topology/Separation/Hausdorff.lean`: the largest Hausdorff quotient of a topological
+  space) and `IsDiscreteValuationRing.TFAE` (`RingTheory/DiscreteValuationRing/TFAE.lean`: a Noetherian
+  local domain that is not a field is a discrete valuation ring exactly when it is integrally closed with
+  a unique nonzero prime, among other conditions), for 2.6.
 - `Topology.IsQuotientMap.continuous_lift_prod_right` (`Topology/CompactOpen.lean`: for a quotient map
   `f : X₀ → X` and a locally compact `Y`, a map on `Y × X` is continuous when its composite with
   `id × f` is) and `Real.continuousAt_rpow_of_pos` (`Analysis/SpecialFunctions/Pow/Continuity.lean`:
@@ -1467,9 +1669,23 @@ property, Rees algebra description, contracted ideals) has no owner and is not n
   `AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase`
   (`TauCeti/AlgebraicGeometry/Blowup/IdealSheaf.lean`) and
   `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase`
-  (`TauCeti/AlgebraicGeometry/Blowup/ExceptionalDivisor.lean`): the blow-up along an ideal sheaf, proper
+  (`TauCeti/AlgebraicGeometry/Blowup/EffectiveCartier.lean`): the blow-up along an ideal sheaf, proper
   when the ideal is finitely generated on affine opens, on which the pulled-back ideal is effective
   Cartier.
+- `TauCeti.Spectrum`, `TauCeti.Spectrum.instCompactSpace`, `TauCeti.Spectrum.instT2Space`,
+  `TauCeti.Spectrum.comap` (`TauCeti/Analysis/Normed/Ring/BerkovichSpectrum.lean`): the Berkovich
+  spectrum of a seminormed ring, the multiplicative seminorms bounded by the norm with the topology of
+  pointwise convergence, compact and Hausdorff, and contravariant along bounded ring maps; used in 1.1
+  for the trivial norm.
+- `AlgebraicGeometry.Scheme.SNCData`, `AlgebraicGeometry.Scheme.SNCData.IsTransverse`,
+  `AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`
+  (`TauCeti/AlgebraicGeometry/NormalCrossings/Strict.lean`): a finite family of ideal sheaves whose
+  nonempty partial intersections are regular of local codimension their number, and the divisor of such
+  a family on a scheme regular along it; the strict normal crossings divisors of the Conventions.
+- `TauCeti.FormalScheme`, `TauCeti.FormalScheme.IsNoetherian`
+  (`TauCeti/AlgebraicGeometry/FormalScheme/Basic.lean`, `TauCeti/AlgebraicGeometry/FormalScheme/Noetherian.lean`):
+  locally ringed spaces covered by formal spectra of complete adic rings with finitely generated ideals of
+  definition, and the Noetherian ones; the carrier of the special formal schemes of 2.7.
 - `TauCeti.AlgebraicGeometry.IsNormalScheme` (`TauCeti/AlgebraicGeometry/Scheme/Normal.lean`).
 - `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese`
   (`TauCeti/AlgebraicGeometry/Normalization/Finite.lean`): the normalization of an integral scheme whose
@@ -1479,10 +1695,13 @@ property, Rees algebra description, contracted ideals) has no owner and is not n
 
 §0.1 (the spectrum of a normed ring as norm-dominated multiplicative seminorms), §0.3 (pointwise
 topology), §§0.7–0.9 (compactness, Hausdorffness, pull-back), §0.15 (completed residue fields `H(x)`),
-§0.19 (affinoid domains), §0.22 (analytification of a scheme locally of finite type over a complete
-non-archimedean field, the trivially valued one included; Hausdorff and compact for proper `X`, the only
-case used here, separation being tested on chart overlaps for `X` locally of finite type). For comparison
-only: §0.23, §§6.1, 6.4.
+§0.17 (affinoid algebras at arbitrary radii over a possibly trivially valued field, and completed scalar
+extension), §0.18 (base change of spectra along a complete valued extension), §0.19 (affinoid domains),
+§0.20 (the affinoid structure sheaf), §0.21 (the category of `K`-analytic spaces, trivially valued and
+non-strict ones included, with its morphisms), §0.22 (analytification of a scheme locally of finite type
+over a complete non-archimedean field, the trivially valued one included, compatible with scalar
+extension; Hausdorff and compact for proper `X`, the only case used here, separation being tested on chart
+overlaps for `X` locally of finite type). For comparison only: §0.23, §§6.1, 6.4.
 
 ### From TauCetiRoadmap.IntegralClosureOfIdealsAndReductionsPartII
 
@@ -1496,7 +1715,8 @@ finite type over a locally analytically unramified ring).
 
 ### From TauCetiRoadmap.LocalUniformization
 
-§1.1 (expansions with unit coefficients over a subring), §1.2 (existence, uniqueness, centre, value group
+§0.3 (the Abhyankar inequality; a valuation dominating a Noetherian local domain has height at most its
+dimension), §1.1 (expansions with unit coefficients over a subring), §1.2 (existence, uniqueness, centre, value group
 and independence of parameters of the monomial valuations `val_{y,α}` of a Noetherian regular local ring,
 `α ∈ ℝ_{≥0}^d`, every residue characteristic), §2.2 (monoidal transforms along primes generated by part of
 a regular system of parameters are regular), §2.5 (quasi-monomial valuations), §6.3 (quasi-monomial
@@ -1516,7 +1736,9 @@ point is free on the classes of local equations of the boundary components throu
 regular toroidal scheme, the blow-up of the closure of a stratum of codimension at least two is the
 modification of the star subdivision at the barycentre of its cone), §6.3 (on a regular toroidal scheme,
 blowing up the strict transforms of the closures of the strata, in decreasing codimension, gives the
-modification of the barycentric subdivision).
+modification of the barycentric subdivision), §9.2 (toroidal embeddings over a field in Thuillier's
+sense, with étale charts to toric varieties; simple ones have Zariski charts; over a perfect field the
+complement of a strict normal crossings divisor on a smooth variety is one, by its Checks).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1543,9 +1765,14 @@ field). For comparison only: §7.6 (1).
 
 ### From TauCetiRoadmap.AdicCoefficientsAndComparisonsPartII
 
-§PA.1.3 (valuative points of pointed schemes, quasi-compact and quasi-separated, and their centres),
-§PA.1.7 (the space `Val_K` of valuation rings of a field and
-its subset `Val_K(X)′` of rings with a centre on `X`).
+§1.3 (valuative points of pointed schemes, quasi-compact and quasi-separated, and their centres),
+§1.7 (the space `Val_K` of valuation rings of a field and its subset `Val_K(X)′` of rings with a centre
+on `X`, compact in the constructible topology and so quasi-compact in the Zariski topology).
+
+### From TauCetiRoadmap.RestrictedPowerSeries
+
+§1.1 (the weighted Gauss norm on restricted power series, multiplicative when the coefficient norm is),
+for the Gauss points of polydiscs in 5.8.
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 
