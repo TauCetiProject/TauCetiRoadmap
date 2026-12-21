@@ -121,7 +121,7 @@ Sizes are those of EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2. Thes
 
 Route.
 
-- (i) Pair the terms repeatedly: a sum of two elements of size g′ has size g′ + 1 (EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2), and k steps of pairing take 2^k terms to one. Degrees and the sums of absolute values of coefficients are additive and multiplicative under products.
+- (i) Pair the terms repeatedly: a sum of two elements of size g′ has size g′ + 1 (EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2), and k steps of pairing take 2^k terms to one. Under products, total degrees are subadditive and the sums of absolute values of coefficients are submultiplicative.
 - (ii) The determinant is a sum of n! ≤ 2^(n²) signed products of n entries, each of size n·g by (i).
 - (iii) An element of size g over S is the value at S of an integer polynomial in n variables of total degree at most g whose coefficients have absolute values adding up to at most 2^g (renaming variables, §2.2 of the base). Such a polynomial has at most (g+1)^n monomials, each with one of at most 2^(g+1) + 1 ≤ 2^(g+2) coefficients.
 - (iv) Collect the coefficient of X^l. The l-th derivative of Σ_i a_i·X^i is Σ_(i≥l) (i!/(i−l)!)·a_i·X^(i−l), of total degree at most d + 1 and with coefficients adding up to at most (d+1)! ≤ 2^((2d+1)(2d+2)); those of X − j are X − j, 1 and 0.
@@ -487,7 +487,7 @@ Route. The source's. Let Ω be an algebraic closure of L (Mathlib `AlgebraicClos
 
 **Checks.**
 
-- A bound linear in the degree is false: ℚ(√2, √3) has degree 4 and five subfields over ℚ (Tau Ceti `TauCeti.Multiquadratic.card_intermediateField_adjoin_range` counts the subfields of ℚ(√d₁, …, √d_r), for radicands no nonempty product of which is a square, as the subspaces of (ℤ/2)^r), within 2^4 = 16.
+- The bound [L:k] is false: ℚ(√2, √3) has degree 4 and five subfields over ℚ (Tau Ceti `TauCeti.Multiquadratic.card_intermediateField_adjoin_range` counts the subfields of ℚ(√d₁, …, √d_r), for radicands no nonempty product of which is a square, as the subspaces of (ℤ/2)^r), within 2^4 = 16.
 - Separability is needed: for k = 𝔽_p(s, t) and L = k(s^(1/p), t^(1/p)), of degree p², the fields k(s^(1/p) + c·t^(1/p)), c ∈ k, are infinitely many intermediate fields.
 - ℚ(ζ₇) has degree 6 and four subfields, one for each divisor of 6.
 
@@ -511,7 +511,7 @@ Route. The source's.
 
 - Fix an admissible minor set 𝒟 for d (7.11). Let M be the product of the primes dividing m (Mathlib `Nat.primeFactors`), squarefree with the prime divisors of m and M ≤ m; R₀ = σ(s+10) and H = R₀·(log m)/σ(s), so that exp(H/R₀) = m^(1/σ(s)) and G_d < R₀. By 8.4 at the level s + 10, the set S_α of α ∈ A algebraic of degree at most d with P_M(α) ∈ R(R₀, {M}, (R₀)_l, H) has at most T₄(σ(s+37))·m^(1/σ(s)) elements. It suffices that every K counted is ℚ(i, α) for some α ∈ S_α.
 - Let n = [K:ℚ] ≤ d < G_d ≤ σ(s). By 9.1 with k = ℚ(i), K = ℚ(i, α) for a relative minimum α of K with h(α) ≤ 8·(1 + log n) + log abs(disc K)/n + 1 ≤ log m + 14n + 1 (10.1). As log m ≥ log 2 > 1/2, h(α) + 1 ≤ 32·σ(s)·log m.
-- Then H ≥ log m ≥ log M, and G_d·(2d+1)·(h(α) + 1) ≤ 32·σ(s)²·(2σ(s) + 1)·log m ≤ H, as 32·σ(s)³·(2σ(s) + 1) ≤ σ(s)^11 ≤ σ(s+10) (§2.9(ii) of the base). K is unramified outside M, so 8.3 gives P_M(α) ∈ R(R₀, {M}, (R₀)_l, H). The minimal polynomial of α over ℚ is the same in K and in A, of degree n ≤ d; so α ∈ S_α.
+- Then H ≥ log m ≥ log M, and G_d·(2d+1)·(h(α) + 1) ≤ 32·σ(s)²·(2σ(s) + 1)·log m ≤ H, as 32·σ(s)³·(2σ(s) + 1) ≤ σ(s)^11 ≤ σ(s+10) (§2.9(ii) of the base). K is unramified outside M, so 8.3 gives P_M(α) ∈ R(R₀, {M}, (R₀)_l, H). The minimal polynomial of α over ℚ is the same in K and in A, of degree at most n ≤ d; so α ∈ S_α.
 
 *Needs:* §§7.11, 8.3, 8.4, 9.1 and 10.1; EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§1.2, 2.9 and 3.1; Mathlib `Nat.primeFactors`; Tau Ceti `Nat.tower`.
 
