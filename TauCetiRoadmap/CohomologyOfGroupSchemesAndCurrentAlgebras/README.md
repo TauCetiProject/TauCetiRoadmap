@@ -1032,7 +1032,7 @@ cohomology: `H^d(J_N G, k) ≅ k` in the top degree `d = (N − 1) dim 𝔤`. Ro
 vanishes; hence `H^d(𝔫, k) = (Λ^d 𝔫)^*` is one-dimensional. The constant `𝔤` acts on it by
 `−tr(ad z|_𝔫)`, which is `0` because `𝔤` is perfect, so `G` (connected) acts trivially (3.2).
 `Suggested.lean` states the case `G = SL₂`, with trivial coefficients, of the comparison as
-`nonempty_rationalCohomology_jetSL₂_addEquiv_relativeCohomology` and of the nonvanishing as
+`nonempty_rationalCohomology_jetSL₂_linearEquiv_relativeCohomology` and of the nonvanishing as
 `exists_nontrivial_rationalCohomology_jetSL₂`.
 
 **Checks.**
@@ -1224,7 +1224,9 @@ colimit over `N` (5.3).
   `ModuleCat` (`Mathlib/Algebra/Category/ModuleCat/Ext/HasExt.lean`) and its `k`-module structure
   through `ModuleCat.linearOverField`: the trivial-coefficient Lie algebra cohomology of
   `Suggested.lean`; `CategoryTheory.HasExt`, the hypothesis under which `Suggested.lean` takes
-  `Ext` in the category of comodules for rational cohomology, with `HasExt.standard` supplying it.
+  `Ext` in the category of comodules for rational cohomology, with `HasExt.standard` supplying it;
+  the module structure on `Ext` in a linear abelian category
+  (`Mathlib/Algebra/Homology/DerivedCategory/Ext/Linear.lean`): rational cohomology as a `k`-module.
 - `DerivedCategory.Plus`, `CochainComplex.IsStrictlyGE`, `HasDerivedCategory.standard`,
   `DerivedCategory.singleFunctor`, `DerivedCategory.Q`, `CategoryTheory.ShiftedHom`,
   `HomologicalComplex.homology`: rational hypercohomology (1.5).
@@ -1240,8 +1242,9 @@ colimit over `N` (5.3).
 
 ### From Tau Ceti (pinned revision)
 
-- `TauCeti.Comodule`, `TauCeti.ComoduleCat` and its `Abelian` instance
-  (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`); `TauCeti.Comodule.fixedSubcomodule`,
+- `TauCeti.Comodule`, `TauCeti.ComoduleCat`, its `Abelian` instance and its linear structure
+  `TauCeti.ComoduleCat.linear` (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`,
+  `Preadditive`); `TauCeti.Comodule.fixedSubcomodule`,
   `Hom.fixedMap` (`Fixed`); `Comodule.cofree`, `cofreeEquiv` (`Cofree`); `Comodule.induced`,
   `inducedEquiv`, `inducedMap` (`Induced`); `Corestrict`, `TauCeti.ComoduleCat.corestrict`
   (`Corestrict`); `iUnion_finiteSubcomodules_eq_univ`; `TauCeti.Comodule.trivial` and its bundled

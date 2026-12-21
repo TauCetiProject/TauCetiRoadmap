@@ -32,10 +32,12 @@ counit-derivation Lie algebra) through `TauCeti.Comodule.differential`. The jet 
 `Res_{(k[t]/t^N)/k}` of the base change of `G`, Tau Ceti's `TauCeti.Algebra.WeilRestriction`
 (README 5.1).
 
-*Stated below.* Hochschild's theorem for smooth unipotent groups (3.3); the nonvanishing of the
-higher cohomology of the jet groups `J_N SL₂` for `N ≥ 2` (5.2); for a finite-dimensional Lie
-algebra `L` with trivial radical (that is, semisimple) in characteristic zero, the isomorphism
-`Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as restriction to the constant currents),
+*Stated below.* Hochschild's theorem for smooth unipotent groups (3.3); for the jet groups
+`J_N SL₂` (5.2), the comparison `Hⁿ(J_N SL₂, k) ≅ Hⁿ(𝔰𝔩₂[t]/t^N, 𝔰𝔩₂; k)` of `k`-vector spaces
+with trivial coefficients, and the nonvanishing of their higher cohomology for `N ≥ 2`; for a
+finite-dimensional Lie algebra `L` with trivial radical (that is, semisimple) in characteristic
+zero, the isomorphism `Hⁿ(L[t], k) ≅ Hⁿ(L, k)` (4.5; the README fixes the map as restriction to
+the constant currents),
 with its instance `Hⁿ(𝔰𝔩₂[t], k) ≅ Hⁿ(𝔰𝔩₂, k)` derived from it, and the relative vanishing
 `Hⁿ(L[t], L; k) = 0` for `n > 0` with all cochains (4.5), on Tau Ceti's relative Chevalley–Eilenberg
 complex; `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5); and the arc-group theorem `Hⁿ(L⁺G, k) = 0` for
@@ -55,11 +57,13 @@ complex; `dim Hⁿ(t·𝔰𝔩₂[t], k) = 2n + 1` (4.5); and the arc-group theo
   of this roadmap (1.2, 2.4, 2.6). At the pins the pullback is only `Functor.mapExtAddHom` of
   `TauCeti.ComoduleCat.corestrict`, under which the trivial comodule is preserved only up to
   isomorphism. Mathlib has no spectral sequence of a composite functor.
-* Hochschild's theorem for connected groups (3.4) and the jet-group comparison (5.2): they compute
-  `Hⁿ(G, M)` as `Hⁿ(𝔤, 𝔩; M)` with `𝔩` the Lie algebra of a Levi complement `L` of `G`, and
-  neither pinned library has Levi complements of smooth connected affine groups (ReductiveGroups
-  6A). Tau Ceti has the unipotent radical and the Levi decomposition of the dynamic parabolic of a
-  cocharacter, not the decomposition `G = R_u(G) ⋊ L` of an arbitrary smooth connected group.
+* Hochschild's theorem for connected groups (3.4) and the jet-group comparison (5.2) for a general
+  `G`: they compute `Hⁿ(G, M)` as `Hⁿ(𝔤, 𝔩; M)` with `𝔩` the Lie algebra of a Levi complement `L`
+  of `G`, and neither pinned library has Levi complements of smooth connected affine groups
+  (ReductiveGroups 6A). Tau Ceti has the unipotent radical and the Levi decomposition of the
+  dynamic parabolic of a cocharacter, not the decomposition `G = R_u(G) ⋊ L` of an arbitrary smooth
+  connected group. The case `G = SL₂` of 5.2 with trivial coefficients, where `L = G` and
+  `𝔩 = 𝔤`, is stated below.
 * The Garland–Lepowsky theorem for the parabolics of symmetrizable Kac–Moody algebras whose Levi
   factor is of finite type, and its finite-type case, Kostant's theorem with coefficients (4.4):
   Tau Ceti has the presented algebra `TauCeti.KacMoody.PresentedLieAlgebra` of a realization and
@@ -105,6 +109,12 @@ def rationalCohomology [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)]
 instance [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)] (M : TauCeti.ComoduleCat.{u, u, u} R A)
     (n : ℕ) : AddCommGroup (rationalCohomology.{u, w} R A M n) :=
   inferInstanceAs (AddCommGroup (Abelian.Ext (TauCeti.ComoduleCat.trivial R A) M n))
+
+/-- The `R`-module structure of `Hⁿ(G, M)`: Mathlib's module structure on `Ext` in an `R`-linear
+abelian category, the category of comodules being `R`-linear (`TauCeti.ComoduleCat.linear`). -/
+instance [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} R A)] (M : TauCeti.ComoduleCat.{u, u, u} R A)
+    (n : ℕ) : Module R (rationalCohomology.{u, w} R A M n) :=
+  inferInstanceAs (Module R (Abelian.Ext (TauCeti.ComoduleCat.trivial R A) M n))
 
 /-- The Lie algebra `Lie G` of the group with coordinate Hopf algebra `A`: the counit-valued
 derivations, with Tau Ceti's bracket. -/
@@ -246,13 +256,13 @@ abbrev jetSL₂ (N : ℕ) : Type u :=
 
 /-- **Jet-group cohomology as relative Lie algebra cohomology (5.2), reductive case.** Over a
 field of characteristic zero, the rational cohomology of the jet group `J_N SL₂` with trivial
-coefficients is the cohomology of `𝔰𝔩₂[t]/t^N` relative to the constant jets `𝔰𝔩₂`, with trivial
-coefficients: `Hⁿ(J_N SL₂, k) ≅ Hⁿ(𝔰𝔩₂[t]/t^N, 𝔰𝔩₂; k)`. This is 5.2's comparison for `G = SL₂`,
-where the Levi complement is `G` itself, so `𝔩 = 𝔤`. -/
-theorem nonempty_rationalCohomology_jetSL₂_addEquiv_relativeCohomology [CharZero k] (N : ℕ)
+coefficients is, as a `k`-vector space, the cohomology of `𝔰𝔩₂[t]/t^N` relative to the constant
+jets `𝔰𝔩₂`, with trivial coefficients: `Hⁿ(J_N SL₂, k) ≅ Hⁿ(𝔰𝔩₂[t]/t^N, 𝔰𝔩₂; k)`. This is 5.2's
+comparison for `G = SL₂`, where the Levi complement is `G` itself, so `𝔩 = 𝔤`. -/
+theorem nonempty_rationalCohomology_jetSL₂_linearEquiv_relativeCohomology [CharZero k] (N : ℕ)
     [HasExt.{w} (TauCeti.ComoduleCat.{u, u, u} k (jetSL₂ k N))] (n : ℕ) :
     Nonempty
-      (rationalCohomology.{u, w} k (jetSL₂ k N) (TauCeti.ComoduleCat.trivial k _) n ≃+
+      (rationalCohomology.{u, w} k (jetSL₂ k N) (TauCeti.ComoduleCat.trivial k _) n ≃ₗ[k]
         TauCeti.LieModule.Cohomology.relativeCohomology k
           (TrivialLieModule k (jetAlgebra k N ⊗[k] LieAlgebra.SpecialLinear.sl (Fin 2) k) k)
           (LieAlgebra.ExtendScalars.map (Algebra.ofId k (jetAlgebra k N))
