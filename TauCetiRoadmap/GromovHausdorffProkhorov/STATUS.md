@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"GromovHausdorffProkhorov","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"2.4: the class space GHPSpace, its Kuratowski presentation, MetricSpace instance and forgetful map to GHSpace","state":"partial"},{"id":"Layer 3","remaining":"3.2–3.7; 3.1 is proved, and 3.4 has only its Lévy–Prokhorov finite-net half","state":"partial"},{"id":"Layer 4","remaining":"4.1–4.4; needs GHPSpace (2.4) and the lower bound 3.5","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"6.1, 6.2, and in 6.3 the full-support equivalence and the two counterexamples","state":"partial"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"84a67a317d3a52e976c28e635fdf7cd091418b0aa0a182182899c319f7947988","roadmap":"GromovHausdorffProkhorov","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: GromovHausdorffProkhorov
+
+This file documents the status of the GromovHausdorffProkhorov roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done. Of Layer 2, everything except the class space is proved: the Gromov–Hausdorff–Prokhorov distance is defined, finite, symmetric, invariant, satisfies the triangle inequality and separates measured-isometry classes. Layer 3 has its first estimate and Layer 6 the support half of 6.3. The class space `GHPSpace`, the Polish structure, the rooted versions and random spaces have not begun.
+
+### Named results
+
+- **Separation** — two compact spaces are at distance zero exactly when an isometry of one whole carrier onto the other pushes one measure to the other. The hypotheses are a finite measure and measurable open sets on the first space and a Borel second space: [`ghpEDist_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Separation.html#TauCeti.ghpEDist_eq_zero_iff). The proof passes through selections of correspondences that [converge uniformly to an isometry](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/GromovHausdorff/Correspondence.html#TauCeti.exists_isometryEquiv_tendstoUniformly_of_tendsto_distortion), not the README's diagonal extraction.
+- **The triangle inequality** — holds whenever the open sets of the middle space are measurable, by gluing near-optimal couplings with the Abraham–Delmas–Hoscheit gluing bound: [`ghpEDist_triangle`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Distance.html#TauCeti.ghpEDist_triangle).
+- **The correspondence estimate** — a correspondence of distortion at most 2η, together with a measure coupling giving outer mass at most ε to its complement, bounds the distance by η + max(η, ε), on pseudometric spaces with any σ-algebras: [`ghpEDist_le_of_isCorrespondence`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Correspondence.html#TauCeti.ghpEDist_le_of_isCorrespondence).
+- **The diameter bound** — bounded nonempty spaces with measures of equal mass are at distance at most the larger diameter, so the distance is finite: [`ghpEDist_le_max_diam`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Distance.html#TauCeti.ghpEDist_le_max_diam).
+- **Supports in the limit** — if embedded measures converge weakly, every point of the limit support is approached by the embedded moving supports: [`tendsto_infDist_support`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/SupportConvergence.html#TauCeti.tendsto_infDist_support).
+
+### Notable definitions and infrastructure
+
+- **The distance** — [`ghpEDist`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Distance.html#TauCeti.ghpEDist) is the infimum, in `[0, ∞]`, of the [cost](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Cost.html#TauCeti.ghpCost) of all metric couplings: the Hausdorff distance between the whole carriers plus the Lévy–Prokhorov distance of the measures. Compact common spaces in the carriers' universe [approach it](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/Distance.html#TauCeti.exists_isometry_of_ghpEDist_lt), so it agrees with the infimum over all common metric spaces.
+- **Measured isometry of the whole carrier** — [`AreMeasuredIsometric`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/MeasuredIsometric.html#TauCeti.AreMeasuredIsometric) is the equivalence relation the distance is invariant under and separates. It is the intended setoid of `GHPSpace`.
+- **Measured Gromov–Hausdorff convergence on supports** — [`TendstoMeasuredGHOnSupports`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/OptimalTransport/MetricMeasure/GromovHausdorffProkhorov/SupportConvergence.html#TauCeti.TendstoMeasuredGHOnSupports) writes out the common-ambient condition that 6.3 compares with convergence of classes.
+
+### Roadmap coverage
+
+Layer 1 is done. Layer 2 is done except for 2.4, the class space `GHPSpace` with its Kuratowski presentation, metric structure and forgetful map to `GHSpace`. A search of the tree finds no `GHPSpace` or `toGHPSpace`. Layer 3 has 3.1 only. For 3.4, the measure half exists as a [finite-net Lévy–Prokhorov approximation](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/LevyProkhorovMetric/FiniteNet.html#MeasureTheory.Measure.exists_probabilityMeasure_levyProkhorovEDist_map_le), but not the distance bound `exists_finite_ghpEDist_le`. Layer 6 is partial: 6.3 has its definition and its support-approximation bullet. The full-support equivalence and the two counterexamples are missing, and so are 6.1 and 6.2. Layers 4, 5 and 7 are untouched; the tree has no `rootedGHPEDist` and no Layer 4 or 7 milestone.
+
+## The frontier
+
+- **The Gromov–Prokhorov comparison (6.2)** — `gromovProkhorovEDist ≤ ghpEDist` should follow coupling by coupling, since the Lévy–Prokhorov term of each cost is what the Gromov–Prokhorov distance takes the infimum of. It needs only 2.1. The convergence statement also needs 2.4.
+- **The class space (2.4)** — `GHPSpace` as a quotient of measured compact subsets of `ℓ^∞`, with `toGHPSpace`, `dist_toGHPSpace` and `MetricSpace GHPSpace`. All its inputs (2.1–2.3) are now proved. Nearly everything later waits on it.
+- **The remaining estimates (3.2–3.4)** — dense-range parametrizations, approximate isometries and the finite-net bound. For 3.4 the measure half is in place. 3.2 transports through the Kuratowski copies of 2.4.
+- **The Gromov–Hausdorff lower bound (3.5)** — `ghDist ≤ ghpDist`. Mathlib's Gromov–Hausdorff distance is now [the infimum of Hausdorff terms of metric couplings](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/GromovHausdorff/MetricCoupling/Distance.html#TauCeti.ofReal_ghDist_eq_iInf_hausdorffEDist), which compares it with the cost term by term. The README's route for arbitrary universes passes through 2.4.
+- **The rooted distance (5.1)** — `rootedGHPEDist` with the root cross distance added to the cost, mirroring 2.1. It has not been started.

@@ -20,3 +20,20 @@ in its own supplier contracts.
    isofibrations and the comparison of strict pullbacks with pseudopullbacks; diagram categories; categories
    of algebras and coalgebras for endofunctors, pointed endofunctors and monads; preimages of accessibly
    embedded subcategories; completeness and the adjoint functor theorems for locally presentable categories.
+2. [**WeakFactorizationSystems**](WeakFactorizationSystems/README.md): the calculus of lifting classes; the
+   small object argument for a small set in a locally presentable category and the accessibility of its
+   factorization functor; accessible weak factorization systems, cloven maps, and the theorem that
+   accessible weak factorization systems lift along left and right adjoints; algebraic weak factorization
+   systems and Garner's small object argument.
+3. [**ModelCategories**](ModelCategories/README.md): model structures as derivability structures; Quillen
+   functors, adjunctions and equivalences with their derived functors; homotopy colimit and limit cocones,
+   homotopy cocartesian squares and properness; cofibrantly generated, combinatorial and accessible model
+   categories; Smith's recognition theorem; left- and right-induced model structures and the acyclicity
+   theorem; projective and injective model structures on diagram categories and homotopy Kan extensions.
+
+## Scope and boundaries
+
+- **Homotopy invariants are stated on a category with weak equivalences.** Homotopy categories are
+  localizations in Mathlib's sense, derived functors are Mathlib's, and a model structure is a hypothesis
+  that supplies a derivability structure. Part ModelCategories Layer 1 sets this up and every later Part
+  follows it.

@@ -117,10 +117,10 @@ closure of `ℚ_p`. It restricts to an embedding of `K` with image an intermedia
 `K_ι ⊆ PadicAlgCl p`, and `σ ↦ ι σ ι⁻¹` is an isomorphism of topological groups
 `G_K ≃ₜ* K_ι.fixingSubgroup ≤ Gal(PadicAlgCl p/ℚ_p)`. Composed with
 `IntermediateField.fixingSubgroupEquiv` it lands in `PadicAlgCl p ≃ₐ[K_ι] PadicAlgCl p`, the `G_K`
-of PadicPeriodRings §1. Two choices of `ι` differ by an element of `Gal(PadicAlgCl p/ℚ_p)`, which
+of PadicPeriodRings §2.1. Two choices of `ι` differ by an element of `Gal(PadicAlgCl p/ℚ_p)`, which
 conjugates one model onto the other, so every dimension of invariants below is independent of `ι`.
 Through the model, `G_K` acts continuously on `ℂ_p` (PadicPeriodRings §1.1), and
-`localCyclotomicCharacter p K` is the cyclotomic character of PadicPeriodRings §1: both are
+`localCyclotomicCharacter p K` is the cyclotomic character of PadicPeriodRings §0.6: both are
 Mathlib's `cyclotomicCharacter` on roots of unity, which `ι` preserves.
 
 **Checks.**
@@ -565,20 +565,20 @@ FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1: `Σ_i d^i_K(V) = dim_K D
 
 - `V = ℚ_p(1) ⊕ ℚ_p`: `d^1 = d^0 = 1`, the sum is `2 = dim V`.
 - `V = ℚ_p^2` with `σ ↦ [[1, log χ_cyc(σ)], [0, 1]]`, a `1`-step solvable representation: `d^0 = 1`,
-  since `log χ_cyc` is a nonzero class in `H¹(G_K, ℂ_p)` (PadicPeriodRings §1.4), and `d^i = 0`
+  since `log χ_cyc` is a nonzero class in `H¹(G_K, ℂ_p)` (PadicPeriodRings §1.9), and `d^i = 0`
   for `i ≠ 0`. The sum is `1 < 2`: `V` is not Hodge–Tate.
 
-*Needs:* 0.1; PadicPeriodRings §§1.1, 1.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
+*Needs:* 0.1; PadicPeriodRings §§1.1, 1.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
 
 ### 4.2 Lines with coefficients
 
 For `E/ℚ_p` finite Galois with an embedding of `K`, and `V` an `E`-linear Hodge–Tate representation
 of `E`-dimension `1`, `d^i_K(V) = [E : K] · #{τ : K → E | HT_τ(V) = i}`: decompose
 `ℂ_p ⊗_{ℚ_p} V = ∏_{τ' : E → ℂ_p} ℂ_p ⊗_{E,τ'} V`, whose factors are permuted by `G_K` in
-`[K : ℚ_p]` orbits of size `[E : K]`, and use `tateSen_H0` (PadicPeriodRings §1.4)
+`[K : ℚ_p]` orbits of size `[E : K]`, and use `tateSen_H0` (PadicPeriodRings §1.9)
 [Serre, *Abelian ℓ-adic representations*, III, App. §5; Mochizuki 2012, Prop. 3.2].
 
-*Needs:* 4.1; PadicPeriodRings §1.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
+*Needs:* 4.1; PadicPeriodRings §1.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.P7.1.
 
 ### 4.3 Descent of invariants
 
@@ -663,7 +663,7 @@ characters with `d^{−1} = 1` are uniformizing.
 ### Dependencies
 
 Layer 0 (0.1–0.4); ClassFieldTheory Layer 7; FilteredLocalGaloisGroups §3.1; PadicPeriodRings
-§§1.1, 1.2 and 1.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1, R07.P7.3.
+§§1.1–1.2, 1.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1, R07.P7.3.
 
 ## Layer 5: geometricity criteria
 
@@ -854,8 +854,15 @@ a field isomorphism of the algebraic closures.
 ### Examples
 
 1. **Inner automorphisms only.** Every `(0, ∞)`-filtered automorphism of `G_{ℚ_p}` is inner (6.4,
-   `ℚ_p` having no nontrivial automorphisms). Without the filtration this fails: for `p` odd,
-   `G_{ℚ_p}` has outer automorphisms [Neukirch–Schmidt–Wingberg, VII §5; Hoshi 2013, Rem. 3.3.1].
+   `ℚ_p` having no nontrivial automorphisms). Without the filtration the corresponding statement
+   fails over quadratic extensions: for `p` odd and `K/ℚ_p` quadratic, `G_K` has an outer
+   automorphism `α` such that no nonzero power of `α` is induced by an automorphism of `K`, since
+   for every `n ≠ 0` the automorphism that `αⁿ` induces on the group-theoretically reconstructed
+   `K⁺` does not preserve `ℚ_p⁺` [Hoshi–Nishio 2022, Lem. 2.4: `p` odd, `[K : ℚ_p] = 2`]; by 6.4
+   no such power is `(0, ∞)`-filtered. For `G_{ℚ_p}` itself this example makes no claim: the
+   construction of an outer automorphism of `G_{ℚ_p}` in Neukirch–Schmidt–Wingberg, VII §5,
+   pp. 422–423, which Hoshi 2013, Rem. 3.3.1, uses, contains a mistake [Ishii 2026], as the
+   official NSW errata record.
 
 ### Dependencies
 
@@ -949,11 +956,11 @@ kernel being exactly `μ_{p^∞}(K)` is not part of it.
 
 [PadicPeriodRings](../PadicPeriodRings/README.md):
 
-- §1.1: the continuous action of `G_K` on `ℂ_p = PadicComplex p`, for `K` a finite intermediate
+- §§1.1, 2.1: the continuous action of `G_K` on `ℂ_p = PadicComplex p`, for `K` a finite intermediate
   field of `PadicAlgCl p` (`completedGaloisAction`, `completedGaloisAction_continuous`).
 - §1.2: Ax–Sen–Tate, `padicComplex_fixed_eq` and `padicComplex_fixed_closure_eq` (the fixed points
   of a closed subgroup `H ≤ G_{ℚ_p}` are the closure of its fixed field).
-- §1.4: Tate's `tateSen_H0`, `ℂ_p(i)^{G_K} = 0` for `i ≠ 0` and `K` for `i = 0`, and the class of
+- §1.9: Tate's `tateSen_H0`, `ℂ_p(i)^{G_K} = 0` for `i ≠ 0` and `K` for `i = 0`, and the class of
   `log χ` in `H¹(G_K, ℂ_p)` from `tateSen_H1`.
 
 ### From FiniteFlatGroupsAndIntegralPadicHodgeTheory
@@ -984,7 +991,7 @@ Ceti:
   (`hasSum_log_of_mem_unitFiltration_one`, `continuous_log_unitFiltration`).
 - `TauCeti.inertiaSubgroup`, `TauCeti.wildInertiaSubgroup`, `TauCeti.maximalUnramifiedExtension`,
   and the Sylow statements `isProPSylow_wildInertiaSubgroup` and
-  `eq_subgroupOf_wildInertiaSubgroup_of_isProPSylow` (`TauCeti/NumberTheory/LocalField/WildInertia.lean`):
+  `eq_subgroupOf_wildInertiaSubgroup_of_isProPSylow` (`TauCeti/NumberTheory/LocalField/WildInertia/Basic.lean`):
   wild inertia is the unique Sylow pro-`p` subgroup of inertia, the `G_K` case of 2.3.
 - `TauCeti.localCyclotomicCharacter`, agreeing with Mathlib's `cyclotomicCharacter` (LocalGaloisGroups
   Layer 5).
@@ -1027,11 +1034,20 @@ correspondence, `AdicCompletion`, `cyclotomicCharacter`, `NormedSpace.log`.
 - Y. Hoshi, *A note on the geometricity of open homomorphisms between the absolute Galois groups of
   p-adic local fields*, Kodai Math. J. **36** (2013), 284–298 — Def. 1.2, Lem. 1.4, Thm. 3.3,
   Rem. 3.3.1.
+- Y. Hoshi and Y. Nishio, *On the outer automorphism groups of the absolute Galois groups of
+  mixed-characteristic local fields*, Res. Number Theory **8** (2022), Paper 56 — Lem. 2.4.
+- J. Neukirch, A. Schmidt and K. Wingberg, *Errata for Cohomology of Number Fields* (maintained
+  by A. Schmidt), https://www.mathi.uni-heidelberg.de/~schmidt/papers/errata-nsw2e.pdf — entry
+  "p. 422–423 (noticed by S. Ishii)": the homomorphism `ψ` of p. 422 does not induce the claimed
+  automorphisms, and Ishii showed that it cannot.
+- S. Ishii, *Note on the last portion of Chapter 7 of Neukirch–Schmidt–Wingberg* (2026),
+  https://sishii1214.github.io/notes/NSW7-5.pdf — the construction of NSW VII §5, pp. 422–423, for
+  `G_{ℚ_p}` is mistaken.
 - Y. Hoshi, *Introduction to mono-anabelian geometry*, Publ. Math. Besançon Algèbre Théorie
   Nr. (2021), 5–44 — §3: Lem. 3.4, Def. 3.5, Prop. 3.6, Def. 3.10, Prop. 3.11.
 - J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of number fields*, 2nd ed., Grundlehren
-  **323**, Springer, 2008 — VII §5 (outer automorphisms of `G_{ℚ_p}`, `p` odd), XII §2, (12.2.7)
-  and its footnote (continuity of automorphisms).
+  **323**, Springer, 2008 — VII §5 ((7.5.14), the Jannsen–Wingberg presentation, and
+  pp. 422–423), XII §2, (12.2.7) and its footnote (continuity of automorphisms).
 - J.-P. Serre, *Local Fields*, GTM 67 — VII §8 (transfer), XI §3 (functoriality of reciprocity),
   XV §2 (the unit filtration).
 - J.-P. Serre, *Abelian ℓ-adic representations and elliptic curves*, III, Appendix, §5 — locally

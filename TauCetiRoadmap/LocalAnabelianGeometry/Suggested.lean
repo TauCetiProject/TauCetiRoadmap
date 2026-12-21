@@ -5,7 +5,7 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Characte
 public import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
 public import TauCeti.NumberTheory.LocalField.DeepUnits.Basic
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
-public import TauCeti.NumberTheory.LocalField.WildInertia
+public import TauCeti.NumberTheory.LocalField.WildInertia.Basic
 
 /-!
 # Anabelian geometry of `p`-adic local fields: target signatures

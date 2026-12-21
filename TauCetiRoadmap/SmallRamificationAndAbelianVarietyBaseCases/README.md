@@ -147,7 +147,7 @@ owner of the general result and the part used here.
 | `TauCetiRoadmap.NumberFieldArithmetic`, Layer 5 | Localisation of the different, completions and decomposition degrees |
 | `Tau Ceti NumberFieldArithmetic, Layer 6` | Compatibility of local ramification with global inertia |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.1.2, R07.1.7, R07.1.20, R07.1.23, R07.1.34–R07.1.39 | Étale Galois modules, Cartier duality, flat closure, simplicity, Oort–Tate order-p classification, Katz–Mazur extensions and gluing of Hom and Ext |
-| `ModularCurves`, Layers 0B–0C | Finite locally free closed subgroups, representable fppf quotients and exactness, used in the finite-flat filtrations |
+| `ModularCurves`, §§0.2, 0.3 and 0.10 | Finite locally free closed subgroups, representable fppf quotients and exactness, used in the finite-flat filtrations |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.G5, `admissible-global-ext-vanishing` / `admissibleConnectedEtaleFiltration` | All-prime global Ext vanishing and the admissible connected–étale filtration over `ℤ`; §3.3 specializes at `ℓ = 2` after §3.2 establishes admissibility |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5` | Fontaine's strict different bound for a finite flat group scheme killed by p |
 | `AbelianSchemesAndArithmeticModuli A2` | Polarizations and isogenies to the dual abelian variety |
@@ -824,7 +824,7 @@ strict degree thresholds applies to degree one.
 Mathlib discriminants, root discriminants, Minkowski, real analysis and number-field signatures; Tau
 Ceti positive definiteness and local unit filtrations; LocalFieldsRamification Layers 1, 3 and 4,
 PadicExtensionFamilies §§2.3, 3.3 and 7.1–7.3, NumberFieldArithmetic Layers 5–6, ClassFieldTheory Layers 7 and 13, ArithmeticGaloisRepresentations
-Layer 4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5, and §1.0.
+Layer 4, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5; and §1.0.
 
 ## Layer 2: The Tate–Serre base cases
 
@@ -2117,7 +2117,7 @@ and proof, pp. 15–18, and the proofs of Theorem 4.3, pp. 19–21; version of r
 244–245, and proof of Theorem 5.4, pp. 247–248. The terminal case at five also retains the
 crystalline or weight-two Steinberg member selected in Dieulefait–Pacetti, §2, Paso 6, p. 14.
 
-*Needs:* §§2.1 and 5.0a for level-one residual representations and condition (A1); §5.7 for the
+*Needs:* §§2.1 and 5.0a for the level-one residual hypotheses of the minimal-lift theorem; §5.7 for the
 residual weight and ordinarity alternatives; AlgebraicModularFormsAndSerreWeights §§4.1–4.5 for the
 Serre weight; AlgebraicModularFormsAndSerreWeights §6.2 for the classical attachments that carry
 modularity between members; ArithmeticGaloisRepresentations §§1.1, 1.2, 1.5, 1.6, 1.7, 1.9 and 1.10
@@ -2642,7 +2642,7 @@ exceptional local type; it is not added to the exclusion theorem.
 ### Dependencies
 
 Layers 2–4; the targets of §5.0; ArithmeticGaloisRepresentations Layers 1, 4 and 6;
-AlgebraicModularFormsAndSerreWeights R15.4 and R15.5A.2; GL2AutomorphicRepresentationsAndTransfer
+AlgebraicModularFormsAndSerreWeights Layer 4 and §6.2; GL2AutomorphicRepresentationsAndTransfer
 R17.3.1, R17.3.10, R17.4.10 and R17.6.4, R17.6.17–R17.6.19; NeronModelsAndSemistableAbelianVarieties
 §§5.1–5.3 and 6.10; AbelianSchemesAndArithmeticModuli A2–A3 and A6; ShimuraVarieties §§8.1–8.5
 and 8.18–8.19; LocalGaloisDeformationRings §0.3 / `RankTwoOrdinaryEndpoints` and §§5.4–5.5;

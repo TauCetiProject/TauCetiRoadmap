@@ -534,7 +534,7 @@ continuous-time chains and countable state spaces beyond 1.2.
   `MeasureTheory.Measure.markovChainLaw_map_prefix_shift_iterate_eq_compProd` (for a finite
   initial measure, the prefix up to time `n` and the path shifted by `n` have the joint law of the
   prefix composed with the path law started at the state at time `n`).
-- `TauCeti/Probability/MarkovChain/StrongMarkov.lean`:
+- `TauCeti/Probability/MarkovChain/StrongMarkov/Basic.lean`:
   `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate` (for a stopping
   time of the natural filtration and an event of its σ-algebra, the path after the stopping time,
   on that event intersected with finiteness, has the path law started from the stopped state).
@@ -542,7 +542,7 @@ continuous-time chains and countable state spaces beyond 1.2.
 - `TauCeti/Probability/Kernel/Reachability.lean`:
   `ProbabilityTheory.Kernel.isIrreducible_count_iff_forall_reaches` (irreducibility for the
   counting measure is reachability of every state from every state).
-- `TauCeti/Probability/Kernel/Matrix.lean`: `ProbabilityTheory.Kernel.toMatrix`, used by the
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `ProbabilityTheory.Kernel.toMatrix`, used by the
   copied `transitionMatrix`.
 - `TauCeti/Probability/Kernel/PMF.lean`: `ProbabilityTheory.Kernel.ofPMF` and its
   `IsMarkovKernel` instance, used by the copied `walk`.

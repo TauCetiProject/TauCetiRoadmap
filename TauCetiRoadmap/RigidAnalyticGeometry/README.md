@@ -1944,6 +1944,70 @@ finite type morphisms); [Huber-FR] §4.
   `|c|ⁿ=|ϖ|^(n/(n+1))>|ϖ|`. This tests
   `r(X)` affinoid iff `X` affinoid in both directions.
 
+### 8.5 The normal locus and Cohen–Macaulay local rings of a rigid space
+
+For an affinoid algebra `A` write `Nor(A)` for the set of primes `𝔭` of `A`
+with `A_𝔭` normal, normal meaning an integrally closed local domain as in
+§8.1. Prove the following.
+
+- (a) `Nor(A)` is open in `Spec A`: its complement is
+  `Supp(𝔑)∪Supp(A_red^ν/A_red)`, where `𝔑` is the nilradical of `A` and
+  `A_red^ν` is the integral closure of `A_red` in its total ring of
+  fractions, a finite `A_red`-module.
+- (b) For a classical point `x` of `Sp A` with maximal ideal `𝔪`,
+  `𝒪_{Sp A,x}` is normal iff `A_𝔪` is, and `𝒪_{Sp A,x}` is Cohen–Macaulay
+  iff `A_𝔪` is.
+- (c) For a rigid space `X` (§6.2), the set of points `x` at which `𝒪_{X,x}`
+  is normal is Zariski open: its complement is an analytic subset in the
+  sense of §7.3. On an affinoid open `Sp A⊂X` it is `Nor(A)∩Max A`, and the
+  set of points of `Sp A` at which `𝒪_{X,x}` is Cohen–Macaulay is the set of
+  `x∈Max A` with `A_{𝔪ₓ}` Cohen–Macaulay.
+
+Here `K` is any complete nontrivially valued nonarchimedean field, as in the
+Conventions, and `A`, `X` may be nonreduced.
+
+One proof route is the following. `A_red` is a reduced affinoid algebra, so
+`A_red^ν` is a finite `A_red`-module by `TauCeti.IsAffinoidAlgebra.isN1`.
+For a prime `𝔭`, if `A_𝔭` is a domain then `𝔑_𝔭=0`;
+if `𝔑_𝔭=0` then `A_𝔭=(A_red)_𝔭`, whose integral closure in its total ring of
+fractions is `(A_red^ν)_𝔭`, and a reduced noetherian local ring that equals
+this integral closure is a domain, since the idempotents of its total ring
+of fractions are integral over it. Hence `A_𝔭` is normal iff
+`𝔑_𝔭=0` and `(A_red^ν/A_red)_𝔭=0`, and the supports of these finite modules
+are closed, which is (a). For (b), the normal case is §8.1 applied to
+`Spec A` over `Sp A`, whose relative analytification is `Sp A` itself; for
+the Cohen–Macaulay case, the germ map `A_𝔪→𝒪_{Sp A,x}` of §4.2 is a flat
+local map of noetherian local rings under which `𝔪` generates the maximal
+ideal, so `Module.isCohenMacaulay_self_iff_of_flat_of_map_maximalIdeal_eq`
+applies. For (c), the stalk of `X` at a point of an affinoid open `Sp A` is
+the stalk of `Sp A`; apply (a) and (b) on the members of an admissible
+affinoid covering of `X`, on each of which the complement is the zero set
+of the ideal `Ann(𝔑)·Ann(A_red^ν/A_red)`.
+
+*Needs:* §4.2 (the stalk and the faithfully flat germ map); §6.2 (rigid
+spaces and their affinoid opens); §7.3 (analytic subsets); §8.1 (normality
+of local rings under relative analytification); Tau Ceti
+`TauCeti.IsAffinoidAlgebra.isN1`,
+`Module.isCohenMacaulay_self_iff_of_flat_of_map_maximalIdeal_eq`,
+`Module.IsCohenMacaulay`; Mathlib `integralClosure`, `IsIntegrallyClosed`,
+`Module.support`, `Module.support_eq_zeroLocus`.
+
+**Checks.**
+
+- For the coordinate axes `A=K⟨X,Y⟩/(XY)`, `A_red^ν=K⟨X⟩×K⟨Y⟩` and
+  `A_red^ν/A_red≅K`, supported at the origin: the normal locus is the
+  complement of the origin, while the stalk at the origin, a reduced
+  one-dimensional local ring, is Cohen–Macaulay.
+- For the cusp `A=K⟨X,Y⟩/(Y²−X³)`, `A^ν=K⟨t⟩` with `X=t²`, `Y=t³`, and
+  `A^ν/A≅K·t` is supported at the origin; the cusp is a one-dimensional
+  domain at the origin, Cohen–Macaulay and not normal.
+- For `A=K⟨X,Y⟩/(Y²)` the nilradical `(Y)` has support all of `Spec A`, so
+  the normal locus is empty, although every stalk is Cohen–Macaulay: `A` is
+  free of rank two over `K⟨X⟩` on `1,Y`, so at each point a uniformizer of
+  the discrete valuation ring of `K⟨X⟩` at its image is a nonzerodivisor on
+  the one-dimensional local ring of `A`. A normality test reading only
+  `A_red` would accept it.
+
 ### Examples
 
 The analytification of the affine line is the union of the discs `|T|≤|ϖ|⁻ⁿ`
@@ -2029,6 +2093,9 @@ elaborating roadmap prototype is not a proof or an implementation milestone.
   predicates, decomposition and projection of §7.2; it owns the comparison
   of the classical root test with the geometric one, the numerical
   normalisation, functoriality and uniqueness.
+- TriangulineVarietyAndItsLocalModel §§7.5 and 8.4 use the open normal
+  locus and the normality and Cohen–Macaulay comparisons of local rings of
+  §8.5.
 
 ## Scope and ownership
 

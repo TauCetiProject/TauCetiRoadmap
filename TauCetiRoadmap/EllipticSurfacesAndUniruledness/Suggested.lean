@@ -2,10 +2,10 @@ import Mathlib
 import TauCeti.AlgebraicGeometry.Cohomology.Genus
 import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
 import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFree
-import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Quasicoherent
+import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Coherence
 import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.LocallyConstantRank
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 
 /-!
 # Elliptic surfaces and uniruledness: target signatures

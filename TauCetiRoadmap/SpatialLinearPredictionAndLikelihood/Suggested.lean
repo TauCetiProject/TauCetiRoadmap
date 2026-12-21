@@ -112,7 +112,7 @@ end LocalCopies
 #check @Classical.epsilon_spec
 #check @Fintype.range_linearCombination
 #check @Matrix.add_mul_mul_inv_eq_sub
-#check @tendstoInDistribution_iff_tendstoInDistribution_inner
+#check @MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner
 #check @ProbabilityTheory.meas_ge_le_variance_div_sq
 #check @MeasureTheory.Measure.infinitePi
 #check @ProbabilityTheory.stdGaussian_map

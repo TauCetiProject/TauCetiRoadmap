@@ -1,45 +1,56 @@
-<!--tauceti-status:v1 {"roadmap":"CohomologyOfGroups","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b","ts":"2026-12-05T16:52:09Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"homological c_g, inner triviality in ordinary (co)homology, conjRes/conjCores, quotient action, additivity, permutation modules, discrete comparison","state":"partial"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"},{"id":"Layer 5","state":"unassessed"},{"id":"Layer 6","state":"unassessed"},{"id":"Layer 7","state":"unassessed"},{"id":"Layer 8","state":"unassessed"}],"readme_sha":"d68f9c8e2aede7a040f35920cd88cbe51875ab298a594a0872462177d1963287","roadmap":"CohomologyOfGroups","to_sha":"1b93b9e6a15c1cfd5c5d717ba8b86c513806ba1b"}-->
+<!--tauceti-status:v1 {"roadmap":"CohomologyOfGroups","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"homological c_g; compatibilities of c_g with res/cor/transfer/connecting maps; homological and degree-zero quotient action; additivity; permutation modules; discrete Θₙ","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"double coset formula (normal-subgroup case exists) and the stable element theorem","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"9da534b2f72f07b8d933f93bbd38b00a2e00c14e664ee06a829d2309b89408dd","roadmap":"CohomologyOfGroups","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
 # Status: CohomologyOfGroups
 
-This file documents the status of the CohomologyOfGroups roadmap up until `1b93b9e` (2026-12-05T16:52:09Z). There may have been subsequent updates.
+This file documents the status of the CohomologyOfGroups roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 has started. Conjugation on group cohomology is defined, and its basic laws are proved. Its Tate-cohomology counterpart, triviality under inner conjugation, is also proved. This is the first report for the roadmap and it sees only its most recent work. That work touches nothing in Layers 2–8, and this report cannot say whether anything landed there earlier.
+**At a glance.** Layer 1 is partial. Most of the conjugation package of §1.1 is in place: conjugation on cohomology, `conjRes` and `conjCores` with their laws, and inner triviality in cohomology, homology and Tate cohomology. The quotient action of §1.2 exists on the cohomological side only, and §§1.3–1.5 have barely begun. A search of the tree finds none of the milestones of Layers 2–8.
 
 ### Named results
 
-- **Inner conjugation is trivial on Tate cohomology.** For a finite group, conjugating by one of its own elements and acting by that element on the coefficients induces the identity on Tate cohomology in every degree. This is the Tate case of the inner-triviality statement in §1.1 ([`TauCeti.TateCohomology.map_inner`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/TateCohomology/Functoriality.html#TauCeti.TateCohomology.map_inner)).
-- **Conjugation composes.** For a subgroup H, conjugating first by h and then by g agrees with conjugating by gh, once g(hHh⁻¹)g⁻¹ is identified with (gh)H(gh)⁻¹. Conjugation by 1 is the identity ([`Subgroup.groupCohomologyConj_mul`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Conjugation.html#Subgroup.groupCohomologyConj_mul), [`Subgroup.groupCohomologyConj_one`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Conjugation.html#Subgroup.groupCohomologyConj_one)).
+- **Inner automorphisms act trivially.** Conjugating by g ∈ G while acting by g on the coefficients is the identity in every degree, on [group cohomology](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/InnerConjugation.html#TauCeti.groupCohomology.map_eq_id_of_inner), on [group homology](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/InnerConjugation.html#TauCeti.groupHomology.map_eq_id_of_inner) (with g⁻¹ acting on the coefficients) and, for finite G, on [Tate cohomology](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/TateCohomology/Functoriality.html#TauCeti.TateCohomology.map_inner).
+- **Conjugation composes.** c_g ∘ c_h is c_{gh} once g(hHh⁻¹)g⁻¹ is identified with (gh)H(gh)⁻¹, and c_1 is the identity ([`Subgroup.groupCohomologyConj_mul`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Conjugation.html#Subgroup.groupCohomologyConj_mul)).
+- **`conjRes` depends only on the coset gA.** Replacing g by ga for a ∈ A leaves conjugation-and-restriction unchanged, so each term of the double coset formula is independent of its representative ([`TauCeti.groupCohomology.conjRes_mul_of_mem`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/InnerConjugation.html#TauCeti.groupCohomology.conjRes_mul_of_mem)).
+- **`conjCores` satisfies the dual laws.** A further change-of-group map composes into β, with no injectivity needed ([`TauCeti.groupHomology.conjCores_comp`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/Conjugation.html#TauCeti.groupHomology.conjCores_comp)), and the map depends only on the coset gA ([`TauCeti.groupHomology.conjCores_mul_right`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/Conjugation.html#TauCeti.groupHomology.conjCores_mul_right)).
+- **A normal subgroup acts trivially on its own cohomology.** For x ∈ N, the conjugation action of x on Hⁿ(N, A) is the identity, so the action of G factors through G ⧸ N ([`TauCeti.groupCohomology.conjNormalMap_eq_id_of_mem`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/InnerConjugation.html#TauCeti.groupCohomology.conjNormalMap_eq_id_of_mem)).
 
 ### Notable definitions and infrastructure
 
-- **Conjugation on group cohomology.** [`Subgroup.groupCohomologyConj`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Conjugation.html#Subgroup.groupCohomologyConj) is the map c_g from Hⁿ(H, M) to Hⁿ(gHg⁻¹, M). It is built as the map induced by pulling back along x ↦ g⁻¹xg together with the action of g on the coefficients, exactly as the roadmap's conventions prescribe. In degree zero it is m ↦ g·m on invariants. This map is what §1.2, the double coset formula and the stable element theorem are all phrased in terms of.
-- **Coset sums along a tower.** For subgroups K ≤ H of finite index, a sum over the cosets of K of an H-invariant orbit map is [H : K] times the corresponding sum over the cosets of H ([`Subgroup.sum_out_smul_eq_relIndex_nsmul`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Coset/Basic.html#Subgroup.sum_out_smul_eq_relIndex_nsmul)). The same tower rule is proved for the relative norm ([`Representation.relNorm_apply_eq_relIndex_nsmul_relNorm_apply`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/RelativeNorm.html#Representation.relNorm_apply_eq_relIndex_nsmul_relNorm_apply)).
+- **Conjugation on group cohomology.** [`Subgroup.groupCohomologyConj`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Conjugation.html#Subgroup.groupCohomologyConj) is c_g : Hⁿ(H, M) → Hⁿ(gHg⁻¹, M) in the roadmap's convention. In degree zero it is m ↦ g·m on invariants.
+- **Conjugation combined with restriction and with corestriction.** [`conjRes`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Conjugation.html#TauCeti.groupCohomology.conjRes) is Hⁿ(A, M) → Hⁿ(B, M) and [`conjCores`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/Conjugation.html#TauCeti.groupHomology.conjCores) is Hₙ(B, M) → Hₙ(A, M). Both run along b ↦ g⁻¹β(b)g for any β : B → G landing in gAg⁻¹. These are the forms in which Layer 7 states the double coset formula and the stable element theorem.
+- **The quotient action on cohomology.** [`TauCeti.groupCohomology.quotientConjNormalRepresentation`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/InnerConjugation.html#TauCeti.groupCohomology.quotientConjNormalRepresentation) makes Hⁿ(N, A) a representation of G ⧸ N. Its invariants are the G-invariants, and on a one-cocycle g acts by n ↦ g·f(g⁻¹ng).
 
 ### Roadmap coverage
 
-Layer 1 is partial. In §1.1, only these pieces are done: cohomological conjugation with its identity and composition laws and its degree-zero formula, plus inner triviality in Tate cohomology. The rest of §1.1 is missing:
+Layer 1 is partial.
 
-- the homological conjugation map;
-- inner triviality for ordinary cohomology and homology;
-- the compatibilities with coefficient maps, connecting maps, restriction, corestriction and transfer;
-- `conjRes` and `conjCores`.
+- **§1.1, done:** c_g on cohomology with its laws; `conjRes` and `conjCores` with their composition laws, degree-zero formulas and g = 1 cases; inner triviality in all three theories.
+- **§1.1, missing:**
+  - a standalone homological c_g;
+  - the compatibilities of c_g with coefficient maps, connecting maps, restriction, corestriction and transfer;
+  - a stated identification of `conjRes` with c_g when B = gAg⁻¹.
+- **§1.2:** only the cohomological quotient representation and its basic laws exist.
+- **§1.3:** only a binary case is present, the [cohomology of a biproduct](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Functoriality.html#CategoryTheory.Limits.BinaryBicone.IsBilimit.groupCohomologyProdEquiv).
+- **§§1.4–1.5:** nothing has appeared.
 
-Nothing from §§1.2–1.5 appears in the evidence: the quotient action, additivity, permutation modules over a G-set, and the comparison of continuous and discrete cohomology. The evidence shows no work on Layers 2–8, from hypercohomology through Tate duality and periodicity, but it cannot rule out earlier work, so those layers are unassessed here.
+Layers 2–8 are untouched. Searches of the tree for hyperhomology, the tree sequences, the group cup and cap products, Künneth, Hochschild–Serre, Hopf's formula, the double coset formula, stable elements, Tate duality and periodicity found no declarations realising them. The library does hold some of the suppliers these layers name, such as inflation–restriction and the vanishing of free-group homology with trivial coefficients.
 
 ## The frontier
 
-- **Finish conjugation (§1.1).** What remains:
-  - the homological map c_g;
-  - inner triviality for g ∈ H on Hⁿ(H, M) and Hₙ(H, M) for an arbitrary group;
-  - compatibility with restriction, corestriction, transfer and connecting maps;
-  - the composite maps `conjRes` and `conjCores`, with their composition laws.
-- **The quotient action (§1.2).** Let G/N act on Hⁿ(N, M) and Hₙ(N, M), and identify the degree-zero case with Mathlib's quotient-to-invariants and quotient-to-coinvariants functors. This needs inner triviality in ordinary cohomology and homology.
-- **Additivity and permutation modules (§§1.3–1.4).** Prove that (co)homology commutes with sums and products. Then prove the orbit decomposition Hₙ(G, k[X] ⊗ M) ≅ ⊕ Hₙ(G_x, M) and its cohomological dual, through the projection formula and Shapiro's lemma that the roadmap lists as supplied.
-- **Discrete continuous cohomology (§1.5).** Build the comparison isomorphism Θₙ between continuous cohomology and group cohomology for a discrete group with discrete coefficients. At present Tau Ceti has only an existence statement for finite groups, as the README notes.
-- **The double coset formula (§7.1).** This is the first downstream payoff of conjugation. It needs `conjRes` from §1.1 and the permutation-module work of §1.4, together with the Mackey decomposition the roadmap lists as supplied.
+- **Homological c_g and the compatibilities (§1.1).** Define c_g on Hₙ(H, M) with its composition law and the formula [m] ↦ [g·m] on coinvariants. Then show that c_g commutes with coefficient maps, connecting maps, restriction, corestriction and transfer. The corestriction compatibility is what moves c_k past corestriction in the double coset formula.
+- **The quotient action, completed (§1.2).** Still needed:
+  - the homological representation of G ⧸ N on Hₙ(N, M);
+  - the degree-zero identifications with Mathlib's quotient-to-invariants and quotient-to-coinvariants functors;
+  - functoriality and connecting maps;
+  - naturality in pairs (G, N);
+  - H¹(N, M) ≅ Hom(N^ab, M) as G ⧸ N-representations.
+
+  Inner triviality, the prerequisite, is now available on both sides.
+- **Additivity and permutation modules (§§1.3–1.4).** Prove additivity for arbitrary families: homology against direct sums, cohomology against products. Then derive the orbit decomposition of the (co)homology of k[X] ⊗ M through the projection formula and Shapiro's lemma.
+- **Discrete continuous cohomology (§1.5).** Build the comparison Θₙ between continuous cohomology and group cohomology for discrete groups, with its naturality and its agreement with the explicit comparisons in degrees 0, 1 and 2.
+- **The double coset formula (§7.1).** Its summands now exist in both cohomology and homology. The library already has the case of a normal subgroup ([`TauCeti.groupCohomology.corestriction_comp_map_subtype_eq_sum`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Corestriction/Normal.html#TauCeti.groupCohomology.corestriction_comp_map_subtype_eq_sum)). The general formula waits on the corestriction compatibility of §1.1 and the permutation-module work of §1.4.

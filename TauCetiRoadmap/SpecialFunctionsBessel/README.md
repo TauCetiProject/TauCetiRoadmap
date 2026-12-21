@@ -62,7 +62,7 @@ parabolic cylinder and error functions. Layers 9 to 11 treat large order, the re
 integrals. The next section explains how each layer rests on the earlier ones.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/Bessel/`, beside Tau Ceti's
-`TauCeti/Analysis/SpecialFunctions/BesselI.lean`, which this roadmap extends.
+`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`, which this roadmap extends.
 
 ## How to read the build
 
@@ -1891,10 +1891,10 @@ The following are consumed with the hypotheses and conventions stated there.
   `Real.hasDerivAt_besselI`, `Real.besselI_sub_besselI`, `Real.hasDerivAt_rpow_neg_mul_besselI`,
   `Real.tendsto_rpow_neg_mul_besselI_nhdsGT_zero`, `Real.besselI_zero`, `Real.besselI_pos` and
   `Real.integral_exp_mul_cos_mul_cos` (10.32.3 at real argument)
-  (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`, owned by StandardDistributions). 1.3 proves
+  (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`, owned by StandardDistributions). 1.3 proves
   that `Complex.besselI` restricts to it on `(0, ∞)`.
 - **Regularized hypergeometric series.**
-  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean),
+  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean),
   the `HasSum` form of `𝐅` and `𝐌`.
 - **Wronskians.** `TauCeti.wronskian_eq_of_hasDerivAt` (`TauCeti/Analysis/ODE/Wronskian.lean`),
   for the real Wronskians of 6.4 and Layer 10.

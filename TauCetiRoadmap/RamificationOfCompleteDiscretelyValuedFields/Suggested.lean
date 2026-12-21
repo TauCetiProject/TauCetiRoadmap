@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.RingTheory.LocalRing.RamificationGroup
+public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 
 /-!
 # Ramification of complete discretely valued fields: target signatures

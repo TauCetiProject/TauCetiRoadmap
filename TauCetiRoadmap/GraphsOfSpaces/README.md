@@ -247,7 +247,7 @@ Prove, for every pre-graph of groups over a connected `Γ` and spanning tree `T`
    this extends `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`, with which it agrees through §1.2.
    The injective case is FreeGroupsAndLimitGroups §4.5 (1), and is not restated here.
 2. **HNN extensions.** For injective `f g : C →* G`, `L(f, g).π₁Tree ∅` is isomorphic to
-   `HNNExtension G f.range g.range (TauCeti.GraphOfGroups.loopEquiv f g hf hg)` by the composite of
+   `HNNExtension G f.range g.range (MonoidHom.rangeEquivRange f g (MonoidHom.ker_eq_ker_of_injective hf hg))` by the composite of
    §1.2 and `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension`; the dart `((), true)` goes to `t⁻¹`.
    This is FreeGroupsAndLimitGroups §4.5 (2) transported along §1.2; only the transport is a
    target here.
@@ -973,7 +973,7 @@ At the commit pinned by this repository's manifest.
   `of`, `edge`, `lift`, `homEquiv`, `hom_ext`, `vertexEquivOfIsEmpty`, `equivFreeGroup`: the
   injective graphs of groups and their presentation, §§1.1–1.3.
 - `TauCeti.GraphOfGroups.segmentMaps`, `TauCeti.GraphOfGroups.π₁Tree.equivPushoutI`,
-  `TauCeti.GraphOfGroups.loopEquiv`, `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension` (the loop dart
+  `MonoidHom.rangeEquivRange`, `TauCeti.GraphOfGroups.π₁Tree.equivHNNExtension` (the loop dart
   `((), true)` goes to `t⁻¹`), `TauCeti.GraphOfGroups.π₁Tree.of_injective_segment`,
   `TauCeti.GraphOfGroups.π₁Tree.of_injective_loop`: one-edge comparisons and injectivity, §§1.4, 5.1.
 - `TauCeti.FundamentalGroupoid.glue`, `TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`,

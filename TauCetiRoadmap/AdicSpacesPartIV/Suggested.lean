@@ -1,30 +1,44 @@
-import Mathlib
-import TauCeti.RingTheory.Huber.Pair
-import TauCeti.RingTheory.Huber.PowerBounded
+import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import Mathlib.Combinatorics.Quiver.ReflQuiver
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.MvPowerSeries.GaussNorm
+import Mathlib.RingTheory.MvPowerSeries.Restricted
+import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Topology.UniformSpace.Uniformizable
+import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Basic
+import TauCeti.RingTheory.Huber.Pair.InfinitesimalLifting
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Basic
 import TauCeti.RingTheory.Huber.Uniform
-import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Completion
+import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.PairOfDefinition
 import TauCeti.Topology.Algebra.Module.Compact
-import TauCetiRoadmap.AdicEtaleGeometry.Suggested
-import TauCetiRoadmap.PerfectoidSpaces.Suggested
 
 /-!
-# Foundations of adic spaces, Part IV: representative target signatures
+# Foundations of adic spaces, Part IV: target signatures
 
-This file is a set of suggested forms, not an exhaustive checklist: the README is definitive.
+The roadmap is `README.md`; this file is not the roadmap. It states, against the pinned Mathlib
+and Tau Ceti, the parts of the roadmap that are a few lines over the pinned carriers.
 
-Huber rings and pairs, adic spectra, rational localisations, Tate algebras and the category
-`TauCeti.AdicSpace` are Tau Ceti's; AdicSpacesPartII supplies affinoid charts and Huber's
-morphism classes, PerfectoidSpaces the perfectoid Tate-ring predicate, AdicEtaleGeometry open subspaces, the étale morphisms by local description and fibre products. RigidAnalyticGeometry Layers 3–4 supply reducedness of rational affinoid subdomains;
+Huber rings and pairs, Huber's square-zero lifting test for morphisms of Huber pairs, adic
+spectra, rational localisations and the Tate algebras `K⟨T₁, …, Tₙ⟩` are Tau Ceti's.
+RigidAnalyticGeometry Layers 3–4 supply reducedness of rational affinoid subdomains;
 the plus-ring comparison belongs to R5.6's `rational-integral-compatibility` in the README.
 Completeness includes the Hausdorff property. This file states the parts that are a few lines
 over these carriers:
 
 * R4: strict normal crossings charts of rings, of complete affinoid algebras and of smooth schemes;
-* R5: BHW's sousperfectoid product of a perfectoid space with a smooth space, profinite flat modules,
-  small `ℤ_p`-algebras and the integral mixed completed tensor product;
+* R5: profinite flat modules, small `ℤ_p`-algebras and the integral mixed completed tensor product;
 * F1: overconvergent power series, dagger algebras and their completions, weak completions,
   algebras of Monsky–Washnitzer type and universally finite differentials.
+
+Not statable at the pins: BHW's product of a perfectoid space with a smooth space
+(*perfectoid-times-smooth-fibre-product*, R5.5). Its statement needs smooth morphisms of adic
+spaces (AdicSpacesPartII R0, *smooth-morphism*) and sousperfectoid adic spaces (PerfectoidSpaces
+§P3.17a.4), and the pinned Tau Ceti has neither.
 
 The étale and pro-étale sites on these carriers, smooth pairs as global objects, the boundary
 complement functors, coefficient sheaves, dagger spaces, their de Rham cohomology with supports
@@ -41,32 +55,6 @@ noncomputable section
 namespace TauCetiRoadmap.AdicSpacesPartIV
 
 open TauCeti
-
-/-! ## Headline R5.5: products with smooth spaces (*perfectoid-times-smooth-fibre-product*) -/
-
-namespace AdicSpace
-
-open CategoryTheory TauCeti.Huber
-open TauCetiRoadmap.AdicSpacesPartII.AdicSpace (Affinoid Chart Smooth)
-open TauCetiRoadmap.AdicEtaleGeometry.AdicSpace (FibreProduct)
-open TauCetiRoadmap.PerfectoidSpaces.Perfectoid (IsPerfectoidTateRing)
-
-/-- BHW's product: for perfectoid fields `L → L'` (as affinoids `Spa(L, O_L)`, `Spa(L', O_{L'})`),
-a perfectoid space `X` over `L` and a smooth `Y` over `L'`, the fibre product `X ×_L Y` exists and
-is sousperfectoid, as in *perfectoid-times-smooth-fibre-product* (BHW, Cor. 3.4, pp. 1724–1725). -/
-theorem perfectoidTimesSmooth_exists (p : ℕ) [Fact p.Prime] (L L' : Affinoid)
-    (hL : IsField L.ring) (hL' : IsField L'.ring) [IsTateRing L.ring] [IsTateRing L'.ring]
-    [IsPerfectoidTateRing p L.ring] [IsPerfectoidTateRing p L'.ring]
-    (hLplus : L.pair.plus = powerBoundedSubring L.ring)
-    (hLplus' : L'.pair.plus = powerBoundedSubring L'.ring) (σ : L'.spa ⟶ L.spa)
-    (X Y : TauCeti.AdicSpace) (f : X ⟶ L.spa) (g : Y ⟶ L'.spa)
-    (hX : ∀ x : X.obj, ∃ (c : Chart X) (_ : IsTateRing c.affinoid.ring),
-      IsPerfectoidTateRing p c.affinoid.ring ∧ x ∈ Set.range c.ι.hom.base)
-    (hg : Smooth g) :
-    ∃ P : FibreProduct f (g ≫ σ),
-      PerfectoidSpaces.AdicSpace.IsSousperfectoid p P.space := sorry
-
-end AdicSpace
 
 /-! ## Layer R4: étale sites, smooth pairs and boundary complements -/
 
@@ -154,7 +142,7 @@ end SchemePair
 
 section Affinoid
 
-open TauCeti.Huber TauCetiRoadmap.AdicSpacesPartII.Huber
+open TauCeti.Huber
 
 universe u
 
@@ -163,9 +151,9 @@ variable (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
 
 /-- An affinoid strict normal crossings chart of the ideal `I` of a complete Huber pair `(A, A⁺)`
 over `K`: a morphism of Huber pairs `(K⟨T₁, …, Tₙ⟩, K⟨T⟩°) → (A, A⁺)` over `K`, topologically of
-finite type and étale in Huber's lifting sense (AdicSpacesPartII `Etale_affinoid`), with
-`I = (h(T₁ ⋯ T_r))` as an equality of ideals (DLLZ-A, Ex. 2.3.17, pp. 16–17; Huber96,
-Def. 1.6.5). -/
+finite type and formally étale in Huber's square-zero lifting sense (Tau Ceti
+`Pair.Hom.IsFormallyEtale`), with `I = (h(T₁ ⋯ T_r))` as an equality of ideals, `Tᵢ` the variables
+of Tau Ceti's Tate algebra (DLLZ-A, Ex. 2.3.17, pp. 16–17; Huber96, Def. 1.6.5). -/
 structure AffinoidChart {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     [IsTopologicalRing A] [IsHuberRing A] [CompleteSpace A] [T2Space A] [Algebra K A]
     (S : Pair A) (I : Ideal A) where
@@ -178,9 +166,10 @@ structure AffinoidChart {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAdd
   coord : Pair.Hom (Pair.powerBounded (restrictedMvPowerSeriesCompletion n K)) S
   scalars : coord.toRingHom.comp (algebraMap K _) = algebraMap K A
   finiteType : IsTopologicallyFiniteType coord.toRingHom
-  etale : AdicSpacesPartII.AdicSpace.Etale_affinoid.{u, u, u} coord
-  ideal_eq : I = Ideal.span {(coord.toRingHom
-    (TateAlgebra.ofMvPolynomial K n (∏ i : Fin r, X (Fin.castLE le i))))}
+  etale : coord.IsFormallyEtale
+  ideal_eq : I = Ideal.span {coord.toRingHom (∏ i : Fin r,
+    (weightedX (fun _ : Fin n ↦ ({1} : Set K)) isWeightFamily_one_weight (Fin.castLE le i) :
+      restrictedMvPowerSeriesCompletion n K))}
 
 variable {K}
 variable {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
@@ -188,15 +177,17 @@ variable {A : Type u} [CommRing A] [UniformSpace A] [IsUniformAddGroup A] [IsTop
 
 /-- The boundary of an affinoid chart is a reduced effective Cartier divisor. -/
 theorem AffinoidChart.isCartier (c : AffinoidChart K S I) :
-    c.coord.toRingHom (TateAlgebra.ofMvPolynomial K c.n
-      (∏ i : Fin c.r, X (Fin.castLE c.le i))) ∈ nonZeroDivisors A ∧ I.IsRadical := sorry
+    c.coord.toRingHom (∏ i : Fin c.r,
+      (weightedX (fun _ : Fin c.n ↦ ({1} : Set K)) isWeightFamily_one_weight (Fin.castLE c.le i) :
+        restrictedMvPowerSeriesCompletion c.n K)) ∈ nonZeroDivisors A ∧ I.IsRadical := sorry
 
 /-- On a chart the boundary complement is the locus where every boundary coordinate has nonzero
 valuation; for `r = 0` it is everything (Huber96, §1.1, pp. 38–39). -/
 theorem AffinoidChart.mem_complement_iff (c : AffinoidChart K S I)
     (v : ValuationSpectrum.spa S.plus) :
-    ¬ I ≤ v.1.supp ↔ ∀ i : Fin c.r, c.coord.toRingHom (TateAlgebra.ofMvPolynomial K c.n
-      (X (Fin.castLE c.le i))) ∉ v.1.supp := sorry
+    ¬ I ≤ v.1.supp ↔ ∀ i : Fin c.r, c.coord.toRingHom
+      (weightedX (fun _ : Fin c.n ↦ ({1} : Set K)) isWeightFamily_one_weight (Fin.castLE c.le i) :
+        restrictedMvPowerSeriesCompletion c.n K) ∉ v.1.supp := sorry
 
 end Affinoid
 
@@ -207,7 +198,8 @@ theorem AffinoidChart.no_doubled_origin (K : Type) [NontriviallyNormedField K]
     [NonarchimedeanRing K] [Huber.IsTateRing K] :
     IsEmpty (AffinoidChart K
       (Huber.Pair.powerBounded (Huber.restrictedMvPowerSeriesCompletion 1 K))
-      (Ideal.span {(AdicSpacesPartII.Huber.TateAlgebra.ofMvPolynomial K 1 (X 0)) ^ 2})) := sorry
+      (Ideal.span {(Huber.weightedX (fun _ : Fin 1 ↦ ({1} : Set K)) Huber.isWeightFamily_one_weight 0 :
+        Huber.restrictedMvPowerSeriesCompletion 1 K) ^ 2})) := sorry
 
 end SmoothPair
 
@@ -270,11 +262,11 @@ def IsSmallZpAlgebra.topology [IsSmallZpAlgebra p R] : TopologicalSpace R :=
 /-- Small `ℤ_p`-algebras are noetherian. -/
 theorem IsSmallZpAlgebra.isNoetherianRing [IsSmallZpAlgebra p R] : IsNoetherianRing R := sorry
 
-/-- With its canonical topology a small `ℤ_p`-algebra is a profinite flat `ℤ_p`-module, and it is
-`p`-adically complete. -/
-theorem IsSmallZpAlgebra.isProfiniteFlat [IsSmallZpAlgebra p R] :
-    (letI := IsSmallZpAlgebra.topology p R; IsProfiniteFlat ℤ_[p] R) ∧
-      IsAdicComplete (Ideal.span {(p : R)}) R := sorry
+/-- With its canonical topology (a topology equal to `IsSmallZpAlgebra.topology`) a small
+`ℤ_p`-algebra is a profinite flat `ℤ_p`-module, and it is `p`-adically complete. -/
+theorem IsSmallZpAlgebra.isProfiniteFlat [IsSmallZpAlgebra p R] [t : TopologicalSpace R]
+    (ht : t = IsSmallZpAlgebra.topology p R) :
+    IsProfiniteFlat ℤ_[p] R ∧ IsAdicComplete (Ideal.span {(p : R)}) R := sorry
 
 end Small
 
@@ -461,9 +453,7 @@ theorem washnitzerAlgebra.isRegularRing :
 
 /-- `W_n → T_n` is faithfully flat (GK00, §1, Prop. 1.5). -/
 theorem washnitzerAlgebra.faithfullyFlat [NonarchimedeanRing K] :
-    letI := (washnitzerAlgebra.toTate n K).toAlgebra
-    Module.FaithfullyFlat (washnitzerAlgebra n K) (Huber.restrictedMvPowerSeriesCompletion n K) :=
-  sorry
+    (washnitzerAlgebra.toTate n K).FaithfullyFlat := sorry
 
 /-- Contraction `m ↦ m ∩ W_n` is a bijection from maximal ideals of `T_n` to those of `W_n`
 (GK00, §1, Prop. 1.5). -/
@@ -474,7 +464,7 @@ theorem washnitzerAlgebra.existsUnique_isMaximal_comap [NonarchimedeanRing K]
 
 end Washnitzer
 
-/-! ### F1.2 Dagger algebras
+/-! ### F1.2–F1.3 Dagger algebras
 (*dagger-algebra*, *dagger-noether-normalisation*, *dagger-completion-comparison*,
 *dagger-weak-completeness*, *dagger-finite-extension*) -/
 
@@ -497,40 +487,38 @@ instance IsDaggerAlgebra.quotient [IsDaggerAlgebra K A] (J : Ideal A) :
   obtain ⟨n, φ, hφ⟩ := IsDaggerAlgebra.exists_surjective (K := K) (A := A)
   exact ⟨⟨n, (Ideal.Quotient.mkₐ K J).comp φ, (Ideal.Quotient.mkₐ_surjective K J).comp hφ⟩⟩
 
-variable (K A) [IsDaggerAlgebra K A]
-
-/-- The least number of variables of a presentation `W_n ↠ A`. -/
-def presentationDim : ℕ := by
-  classical
-  exact Nat.find (IsDaggerAlgebra.exists_surjective (K := K) (A := A))
-
-/-- A chosen presentation `W_n ↠ A` with `n = presentationDim K A`. -/
-def presentation : washnitzerAlgebra (presentationDim K A) K →ₐ[K] A := by
-  classical
-  exact (Nat.find_spec (IsDaggerAlgebra.exists_surjective (K := K) (A := A))).choose
-
-theorem presentation_surjective : Function.Surjective (presentation K A) := by
-  classical
-  exact (Nat.find_spec (IsDaggerAlgebra.exists_surjective (K := K) (A := A))).choose_spec
+variable (K A) in
+/-- A *presentation* of `A` by overconvergent power series: a surjective `K`-algebra homomorphism
+`W_n ↠ A`. `A` is a dagger algebra exactly when it has one (GK00, §1, 1.2). -/
+structure Presentation where
+  /-- The number of variables. -/
+  n : ℕ
+  /-- The surjection `W_n ↠ A`. -/
+  toAlgHom : washnitzerAlgebra n K →ₐ[K] A
+  surjective : Function.Surjective toAlgHom
 
 variable [NonarchimedeanRing K]
 
-/-- The completion `Â = T_n / I T_n` of `A = W_n / I`, a `K`-affinoid algebra independent of the
-presentation up to unique isomorphism under `A` (GK00, §1, 1.2 and Thm 1.7). -/
-abbrev completion : Type _ :=
-  Huber.restrictedMvPowerSeriesCompletion (presentationDim K A) K ⧸
-    Ideal.map (washnitzerAlgebra.toTate (presentationDim K A) K) (RingHom.ker (presentation K A))
+/-- The completion `Â = T_n / I T_n` of `A = W_n / I` for a presentation `P : W_n ↠ A`, a
+`K`-affinoid algebra; the completions of two presentations are isomorphic under `A` (GK00, §1, 1.2
+and Thm 1.7). -/
+abbrev completion (P : Presentation K A) : Type _ :=
+  Huber.restrictedMvPowerSeriesCompletion P.n K ⧸
+    Ideal.map (washnitzerAlgebra.toTate P.n K) (RingHom.ker P.toAlgHom)
 
-/-- The completion map `τ : A → Â`. -/
-def toCompletion : A →+* completion K A :=
-  (Ideal.quotientMap _ (washnitzerAlgebra.toTate (presentationDim K A) K) Ideal.le_comap_map).comp
-    ((Ideal.quotientKerAlgEquivOfSurjective (presentation_surjective K A)).symm : A →+* _)
+/-- The completion map `τ : A → Â` of a presentation. -/
+def toCompletion (P : Presentation K A) : A →+* completion P :=
+  (Ideal.quotientMap _ (washnitzerAlgebra.toTate P.n K) Ideal.le_comap_map).comp
+    ((Ideal.quotientKerAlgEquivOfSurjective P.surjective).symm : A →+* _)
 
-/-- The integral subring `A^int = τ⁻¹(Â°)`: the elements of supremum norm `≤ 1`. -/
-def intSubring : Subring A :=
-  (Huber.powerBoundedSubring (completion K A)).comap (toCompletion K A)
+variable (K A) in
+/-- The integral subring `A^int`: the elements `a` with `τ a ∈ Â°` for every presentation, that is,
+the elements of supremum norm `≤ 1`. The completions of two presentations are isomorphic under `A`,
+so each single presentation already cuts out this subring. -/
+def intSubring [IsDaggerAlgebra K A] : Subring A :=
+  ⨅ P : Presentation K A, (Huber.powerBoundedSubring (completion P)).comap (toCompletion P)
 
-variable {K A} [CompleteSpace K]
+variable [IsDaggerAlgebra K A] [CompleteSpace K]
 
 /-- Dagger algebras are noetherian and Jacobson, with residue fields finite over `K` (GK00, §1,
 1.4). -/
@@ -546,32 +534,36 @@ theorem exists_finite_injective_washnitzer [Nontrivial A] :
 
 /-- The faithful-flatness statement of *dagger-completion-comparison*: `Â` is `K`-affinoid
 and `τ : A → Â` is faithfully flat (GK00, §1, Thm 1.7(1)). -/
-theorem completion_isAffinoid :
-    Huber.IsStrictlyTopologicallyFiniteType (algebraMap K (completion K A)) ∧
-      (letI := (toCompletion K A).toAlgebra; Module.FaithfullyFlat A (completion K A)) := sorry
+theorem completion_isAffinoid (P : Presentation K A) :
+    Huber.IsStrictlyTopologicallyFiniteType (algebraMap K (completion P)) ∧
+      (toCompletion P).FaithfullyFlat := sorry
 
 /-- The point comparison of *dagger-completion-comparison*: every maximal ideal of a dagger
 algebra is the contraction of exactly one maximal ideal of its completion (GK00, Thm 1.7(1)). -/
-theorem completion_existsUnique_isMaximal_comap (m : Ideal A) (hm : m.IsMaximal) :
-    ∃! m' : Ideal (completion K A), m'.IsMaximal ∧ m'.comap (toCompletion K A) = m := sorry
+theorem completion_existsUnique_isMaximal_comap (P : Presentation K A) (m : Ideal A)
+    (hm : m.IsMaximal) :
+    ∃! m' : Ideal (completion P), m'.IsMaximal ∧ m'.comap (toCompletion P) = m := sorry
 
 /-- The regularity comparison of *dagger-completion-comparison*: a dagger algebra is regular
 exactly when its completion is regular, in every characteristic (GK00, Thm 1.7(2)–(3)). -/
-theorem completion_isRegular_iff : IsRegularRing A ↔ IsRegularRing (completion K A) := sorry
+theorem completion_isRegular_iff (P : Presentation K A) :
+    IsRegularRing A ↔ IsRegularRing (completion P) := sorry
 
 /-- In characteristic zero, the completion of a reduced dagger algebra is reduced
 (GK00, §1, Thm 1.7(3), using the excellence supplied by `dagger-algebra-excellent`). -/
-theorem completion_isReduced [CharZero K] [IsReduced A] : IsReduced (completion K A) := sorry
+theorem completion_isReduced [CharZero K] [IsReduced A] (P : Presentation K A) :
+    IsReduced (completion P) := sorry
 
 /-- A reduced affinoid completion is uniform: its power-bounded subring is bounded. This is
 the boundedness input for `fringe-plus-compactification` (Vezzani, Appendix A, proof of
 Prop. A.14); reducedness of the completion is an explicit hypothesis in every characteristic. -/
-theorem completion_isUniform [IsReduced (completion K A)] :
-    Huber.IsUniform (completion K A) := sorry
+theorem completion_isUniform (P : Presentation K A) [IsReduced (completion P)] :
+    Huber.IsUniform (completion P) := sorry
 
 /-- `a ∈ A` is a unit iff `τ a` is a unit of `Â` (GK00, §1, Thm 1.7(1): `τ` is faithfully flat,
 which reflects units). -/
-theorem isUnit_iff_isUnit_completion (a : A) : IsUnit a ↔ IsUnit (toCompletion K A a) := sorry
+theorem isUnit_iff_isUnit_completion (P : Presentation K A) (a : A) :
+    IsUnit a ↔ IsUnit (toCompletion P a) := sorry
 
 /-- Finite algebras over dagger algebras are dagger algebras (GK00, §1, Lem. 1.10). Each
 generator can be rescaled so that its monic equation has power-bounded coefficients at a fringe
@@ -579,10 +571,10 @@ stage. -/
 theorem IsDaggerAlgebra.of_finite {B : Type*} [CommRing B] [Algebra K B] [Algebra A B]
     [IsScalarTower K A B] [Module.Finite A B] : IsDaggerAlgebra K B := sorry
 
-/-- The completion of `W_n` is `T_n`, compatibly with `W_n → T_n`. -/
-theorem completion_washnitzerAlgebra (n : ℕ) :
-    ∃ e : completion K (washnitzerAlgebra n K) ≃+* Huber.restrictedMvPowerSeriesCompletion n K,
-      ∀ f, e (toCompletion K (washnitzerAlgebra n K) f) = washnitzerAlgebra.toTate n K f := sorry
+/-- The completion of `W_n` for every presentation is `T_n`, compatibly with `W_n → T_n`. -/
+theorem completion_washnitzerAlgebra (n : ℕ) (P : Presentation K (washnitzerAlgebra n K)) :
+    ∃ e : completion P ≃+* Huber.restrictedMvPowerSeriesCompletion n K,
+      ∀ f, e (toCompletion P f) = washnitzerAlgebra.toTate n K f := sorry
 
 end DaggerAlgebra
 
@@ -626,12 +618,12 @@ def weakCompletionSet {ι : Type*} [Fintype ι] (x : ι → S) : Set (piAdicComp
     ∀ k : ℕ, AdicCompletion.eval _ S k z = Submodule.Quotient.mk
       (∑ j ∈ Finset.range k, algebraMap O S π ^ j * MvPolynomial.aeval x (P j))}
 
-/-- The weak completion `S† ⊆ Ŝ` of a finitely generated `O`-algebra: generated by
-`weakCompletionSet` for a chosen finite generating set, which is already a subalgebra
-(`coe_weakCompletion`) (Kedlaya01, §2, p. 2). -/
+/-- The weak completion `S† ⊆ Ŝ` of a finitely generated `O`-algebra: the subalgebra generated by
+the sets `weakCompletionSet π x` of all finite generating families `x`; each of these sets is
+already all of `S†` (`coe_weakCompletion`) (Kedlaya01, §2, p. 2). -/
 def weakCompletion [Algebra.FiniteType O S] : Subalgebra O (piAdicCompletion π S) :=
-  Algebra.adjoin O (weakCompletionSet π
-    (fun x : ((Algebra.FiniteType.out (R := O) (A := S)).choose : Set S) ↦ (x : S)))
+  Algebra.adjoin O (⋃ (n : ℕ) (x : Fin n → S) (_ : Algebra.adjoin O (Set.range x) = ⊤),
+    weakCompletionSet π x)
 
 variable {S}
 
@@ -774,11 +766,12 @@ theorem IsMWType.projective_differentials (h : IsMWType O K A) :
     Module.Projective A (Omega K A) := sorry
 
 /-- For `S` smooth and finitely generated over `O`, with `O` the unit ball of `K`, `S† ⊗ K` is of
-MW-type with reduction `S/πS` (GK02, Introduction; Kedlaya06, §3.2). -/
+MW-type with reduction `S/πS` (GK02, Introduction; Kedlaya06, §3.2). The dagger-algebra instance
+on `S† ⊗ K` is `weakCompletion.isDaggerAlgebra_genericFibre`. -/
 theorem IsMWType.of_smooth [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
     (π : O) (hπ : Irreducible π) (hO : ∀ x : K, ‖x‖ ≤ 1 ↔ ∃ a : O, algebraMap O K a = x)
-    (S : Type*) [CommRing S] [Algebra O S] [Algebra.FiniteType O S] [Algebra.Smooth O S] :
-    haveI := weakCompletion.isDaggerAlgebra_genericFibre π hπ K hO (S := S)
+    (S : Type*) [CommRing S] [Algebra O S] [Algebra.FiniteType O S] [Algebra.Smooth O S]
+    [IsDaggerAlgebra K (weakCompletion.genericFibre π S K)] :
     IsMWType O K (weakCompletion.genericFibre π S K) := sorry
 
 end MWType

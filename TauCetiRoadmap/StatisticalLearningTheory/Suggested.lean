@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import TauCeti.Probability.McDiarmid
-public import TauCeti.Probability.Moments.Bernstein
+public import TauCeti.Probability.McDiarmid.Basic
+public import TauCeti.Probability.Moments.Bernstein.Basic
 public import TauCeti.Probability.Distributions.Laplace.Basic
 public import TauCeti.Probability.Exchangeability.Family
 public import TauCeti.Probability.Process.EmpiricalMeasure
