@@ -57,3 +57,11 @@ fp_rule = 1
 sections = 43
 digest = "8157651653ba9bdf3afdd1a19d6753d0b37d8ad06375eddce3f7ba343474e559"
 note = "citations of KhovanovHomology link cobordisms, collars, the affine chart and movies retargeted to LinkDiagrams"
+
+[[section]]
+key = "DifferentialGeometry.210"
+from_fp = "53b390effbf1"
+to_fp = "6b009539e8e8"
+fp_rule = 1
+kind = "editorial"
+note = "the list of consumers of the flows and of Sard (10.2) names LinkDiagrams, SurfacesInFourManifolds and KnottedSurfaceMovies"
