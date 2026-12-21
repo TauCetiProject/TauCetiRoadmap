@@ -463,7 +463,7 @@ irreducibles, and the degree and value constraints these impose: the degrees sat
 `1 ± ψ₁(1) ± ψ₂(1) (± ψ₃(1)) = 0`, the values at `z` the same relation, and the values on `K`
 the relations read off from `β_j` and `f`. Use the Galois action of CharacterTheory §4.4 to move
 between the `χ_j` of a fixed parity and to compare the constituents of different `α_{j,j'}`.
-*Needs:* §2.3; OddOrderTheorem F2 §2.4; InductionRestriction Layer 2; ModularCharactersAndBlocks M8;
+*Needs:* §2.3; OddOrderTheorem F2 §2.4; InductionRestriction Layer 2; ModularCharactersAndBlocks Layer 8;
 CharacterTheory §4.4; Tau Ceti `TauCeti.ClassFunction.characterPairing`.
 
 **Checks.**
@@ -661,7 +661,7 @@ system, lift roots of unity (M1), and compare with the fixed system by M2; M4 ch
 block partition by congruence of reduced central characters on integral class sums, and the
 principal block as the block of the trivial character, whose central character is `g ↦ |Cl(g)|`.
 Prove that the criterion is independent of the choice of `m` among maximal ideals containing
-`2`. *Needs:* CharacterTheory §4.3; ModularCharactersAndBlocks M1, M2, M4; Tau Ceti
+`2`. *Needs:* CharacterTheory §4.3; ModularCharactersAndBlocks Layer 1, Layer 2, Layer 4; Tau Ceti
 `TauCeti.irreducibleCharacters`, `TauCeti.Representation.centralCharacter`; Mathlib
 `integralClosure`, `Ideal.IsMaximal`.
 
@@ -807,7 +807,7 @@ Apply block-section orthogonality (M5) to `B₀(G)` for the pairs `(s, t)` and `
 conjugation is needed). Adding, `∑_{χ ∈ B₀} χ(s) (χ(t) + χ(1)) = 0`. By §4.3 every nontrivial
 term is zero, and the trivial character contributes `1 · (1 + 1) = 2 ≠ 0`. Hence no minimal
 counterexample has a second involution in `S`. Verify that the trivial character lies in
-`B₀(G)` and is counted once (§3.1). *Needs:* §3.1, §4.3; ModularCharactersAndBlocks M5.
+`B₀(G)` and is counted once (§3.1). *Needs:* §3.1, §4.3; ModularCharactersAndBlocks §7.2.
 
 **Checks.**
 - The relation is false for conjugate `2`-parts: in `S₃` with `g = h = (12)`,
@@ -861,7 +861,7 @@ Prove:
 - transport: the conclusion for `t` in `G` gives the conclusion for `g t g⁻¹`, for the image of
   `t` in every quotient, and for `t` in every subgroup containing it (§1.2).
 
-*Needs:* §1.2, §5.1; ModularCharactersAndBlocks M8.
+*Needs:* §1.2, §5.1; ModularCharactersAndBlocks Layer 8.
 
 **Checks.**
 - `S₃`, `t = (12)`, `χ = sgn`: `χ(t) = −1 = −χ(1)`; `χ` of degree two is not in `B₀` and has

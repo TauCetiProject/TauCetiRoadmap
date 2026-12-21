@@ -147,7 +147,7 @@ Use ZerosOfLFunctions §§6.2–6.4 through §0.30. For `q,|t|≤T`, `log(q(|t|+
 - Trivial zeros (`Re ρ≤0`) satisfy the bound once `c≤log 2`, and Mathlib's totalized `riemannZeta 1=(γ−log(4π))/2≈−0.98` is not a zero, so the pole at 1 is not counted.
 - A zero on the critical line satisfies the bound once `c≤(log T)/2`; at `T=3` this asks `c≤0.549`, so the constant must be chosen below both thresholds.
 
-See [47][R47], §12 opening, p. 386; Bombieri §5 p.39; Iwaniec–Kowalski Theorem 5.26; [109], §1 and Theorem 1.
+See [47][R47], §12 opening, p. 386; [99][R99], §6, p. 39; [117], Theorem 5.26; [109], §1 and Theorem 1.
 
 *Needs:* `DirichletCharacter.LFunction`; `DirichletCharacter.conductor`; §0.30; §0.34.
 
@@ -162,7 +162,7 @@ For primitive `q≥400000` these give `L(1,χ)≥12/√q`; above `26500000000` t
 
 See [48][R48], Proposition 1.11, p.436, and its proof, pp.491–494; Bennett–Siksek §12, p.387, uses this estimate.
 
-*Needs:* `DirichletCharacter.LFunction`; ImaginaryQuadraticClassNumber H2.2.
+*Needs:* `DirichletCharacter.LFunction`; ImaginaryQuadraticClassNumber §2.2.
 
 ### 0.8 Weighted-prime sum input to the factorial estimate
 
@@ -478,7 +478,7 @@ Use the character explicit formula. The conductor-uniform region of ZerosOfLFunc
 - For `N>X` the bound is trivial: the error is at least `C X e^(−c)(log 3)^4`, while `|Σ_{m≤X}χ(m)Λ(m)|≤ψ(X)`, which is `O(X)` by Chebyshev.
 - The principal character is excluded: `Σ_{m≤X}Λ(m)=ψ(X)∼X`, while at `N=1` the stated error vanishes identically because `log 1=0`.
 
-See [47][R47], Theorem 5, (26), p. 374; Iwaniec–Kowalski Theorem 5.27; both carry the exceptional term that §0.34 removes.
+See [47][R47], Theorem 5, (26), p. 374; [117], Theorem 5.27; both carry the exceptional term that §0.34 removes.
 
 *Needs:* §0.1; §0.30; §0.34.
 
@@ -637,15 +637,11 @@ Checks for `IsCenteredOrderOne`:
 - `exp(z²)` fails at `ε=1/2`: at real `x` the bound would need `x²≤C(1+x^(3/2))` for all `x`, false for large `x` whatever `C`.
 - `1/Γ` satisfies it although no bound `exp(C(1+|z|))` holds: by reflection `|1/Γ(−n−1/2)|=Γ(n+3/2)/π`, which grows like `exp(n log n)`. A definition with `ε=0` (exponential type) would exclude it.
 
-`pairedHadamard_derivatives_positive`: let `f` satisfy `IsCenteredOrderOne f`, `f(−z)=δf(z)` with `δ∈{1,−1}`, have every zero on the imaginary axis, and be positive real at all sufficiently large positive real `x`. If `f` is not a polynomial, every derivative `f^(k)(x)` is strictly positive for `x>0`, and with `m` the order of `f` at 0 its Taylor coefficients of degrees `m+2j`, `j≥0`, are positive. Expand the paired product of §0.29a: each factor `1+z²/λ_j²` has nonnegative coefficients, so every coefficient of `f` is nonnegative; a nonpolynomial `f` has infinitely many factors, so every coefficient of degree `m+2j` is positive, and every derivative at `x>0` is a positive series.
+See [54][R54], Appendix B.1, order definition and (B.3), pp.902–903.
 
-`cosh(z)` has infinitely many purely imaginary zero pairs and strictly positive same-parity Taylor coefficients. The polynomial `1+z²` satisfies the pairing hypotheses but its fourth derivative is zero; nonpolynomiality is essential. Coefficients of degree below `m` vanish, including same-parity ones; positivity starts at degree `m`. Negating `cosh` preserves its zero locations and parity but makes its even derivatives negative; eventual positivity is essential.
+*Needs:* [ZerosOfLFunctions 0.1–0.2][R11].
 
-See [54][R54], Appendix B.1, order definition, (B.3), Proposition B.1 and its proof, pp.902–903.
-
-*Needs:* §0.29a; [ZerosOfLFunctions 0.1–0.2][R11].
-
-**§0.29a Pairing imaginary zeros.** `pairedHadamard_factorization`: under the hypotheses of §0.29 without nonpolynomiality, there are `m≥0`, `c>0` and a finite or countable multiset of positive reals `λ_j`, one for each positive-imaginary zero occurrence and with `Σ_jλ_j⁻²<∞`, such that `f(z)=c z^m∏_j(1+z²/λ_j²)` locally uniformly on `ℂ` and `δ=(−1)^m`. Finite and empty families are included.
+**§0.29a Pairing imaginary zeros.** `pairedHadamard_factorization`: let `f` satisfy `IsCenteredOrderOne f`, `f(−z)=δf(z)` with `δ∈{1,−1}`, have every zero on the imaginary axis, and be positive real at all sufficiently large positive real `x`. Then there are `m≥0`, `c>0` and a finite or countable multiset of positive reals `λ_j`, one for each positive-imaginary zero occurrence and with `Σ_jλ_j⁻²<∞`, such that `f(z)=c z^m∏_j(1+z²/λ_j²)` locally uniformly on `ℂ` and `δ=(−1)^m`. Finite and empty families are included.
 
 Eventual positivity excludes `f≡0`, so `m` is finite; let `g` be the entire extension of `f(z)/z^m`, with `g(0)=f^(m)(0)/m!≠0` and `OrderLE g 1` by the growth equivalence of §0.29. Apply §0.22 and [ZerosOfLFunctions 5.4–5.6][R15] to `g`: its zero divisor, genus-one product and affine exponential `exp(a+bz)`. Parity of `f` makes the zeros of `g` symmetric under `z↦−z` with equal multiplicities; pair `±iλ_j`, and `E₁(z/(iλ))E₁(z/(−iλ))=1+z²/λ²` cancels the exponentials of each pair. Then `g` even forces `b=0`, `δ=(−1)^m`, and positivity at large real `x` fixes `c=e^a>0`.
 
@@ -658,6 +654,12 @@ See [54][R54], Appendix B.1, (B.3) and Proposition B.1, pp.902–903. *Needs:* �
 Checks: `1+z²` has fourth derivative zero; `z³(1+z²)` has zero coefficients below degree 3, including degree 1 of the same parity; `cosh z` has positive even coefficients and zero odd coefficients, while its odd derivatives are positive for `x>0`.
 
 See [54][R54], Appendix B.1, proof of Proposition B.1, pp.902–903. *Needs:* §0.29a.
+
+**§0.29c Strict positivity of derivatives.** `pairedHadamard_derivatives_positive`: let `f` satisfy `IsCenteredOrderOne f`, `f(−z)=δf(z)` with `δ∈{1,−1}`, have every zero on the imaginary axis, and be positive real at all sufficiently large positive real `x`. If `f` is not a polynomial, every derivative `f^(k)(x)` is strictly positive for `x>0`, and with `m` the order of `f` at 0 its Taylor coefficients of degrees `m+2j`, `j≥0`, are positive. Expand the paired product of §0.29a: each factor `1+z²/λ_j²` has nonnegative coefficients, so every coefficient of `f` is nonnegative; a nonpolynomial `f` has infinitely many factors, so every coefficient of degree `m+2j` is positive, and every derivative at `x>0` is a positive series.
+
+`cosh(z)` has infinitely many purely imaginary zero pairs and strictly positive same-parity Taylor coefficients. The polynomial `1+z²` satisfies the pairing hypotheses but its fourth derivative is zero; nonpolynomiality is essential. Coefficients of degree below `m` vanish, including same-parity ones; positivity starts at degree `m`. Negating `cosh` preserves its zero locations and parity but makes its even derivatives negative; eventual positivity is essential.
+
+See [54][R54], Appendix B.1, Proposition B.1 and its proof, pp.902–903. *Needs:* §0.29; §0.29a.
 
 ### 0.30 Rational Dirichlet-to-ray-class dictionary
 
@@ -789,7 +791,7 @@ The proof is a determinant method. Let `d` be as in §0.34a, `K=ℚ(√d)`, `R=X
 2. An archimedean upper bound. Both conjugates satisfy `|x±y√d|≤N(1+√|d|)≤2N√q`, every entry of `v_(r,s)` is at most `R^N(2N√q)^(r+s)` in absolute value, and Hadamard's inequality `det G≤∏G_ii` gives `log det G≤RS(R+S)log(2N√q)+O(X³)`.
 3. A `p`-adic lower bound at each odd prime `p≤X` with `χ(p)=−1`. Then `(d/p)=−1`, so `(x+y√d)^p≡x−y√d mod pℤ[√d]` and `z^p−z′` vanishes modulo `p` at every point. Replacing `z^r z′^s` by `z^(r−ph)(z^p−z′)^h z′^s` with `h=min(⌊r/p⌋,S−1−s)` changes the row by earlier rows only, which preserves `det G`, and makes every entry of the new row divisible by `p^h`; hence `v_p(det G)≥2Σ_(r,s)min(⌊r/p⌋,S−1−s)`.
 
-Comparing `Σ_p v_p(det G)log p≤log det G` with facts 2 and 3, and using `Σ_(s<S)min(k,S−1−s)≥Sk−k²` and `⌊r/p⌋≥r/p−1`, gives `Σ_(p≤X,χ(p)=−1)(log p)/p≤(1+1/C)(2/3+1/(2C))log X+O_C(1)`, which is at most `(3/4)log X+O_C(1)` for large `C`; the prime 2 contributes `O(1)`. Hadamard's inequality for positive semidefinite real matrices, the resultant multiplicity bound and the multiplicity estimate are targets here: Mathlib has no Hadamard inequality at the pin, and `Matrix.det_le` alone loses a factor 2 in the exponent, which destroys the saving. Source: [110], Theorem 1.1, §§2–6 and Appendix A; the source takes `R=X`, `S=J=⌊X/C⌋`, `N=2X^(1/2)` and `C` even and obtains the constant `1/2+O(1/C)`, while the parameters `N=X^(2/3)`, `J=N` and `3∣C` above are this roadmap's own choice and `3/4` is the weakened constant they give, not a constant of the source. *Needs:* §0.34a; `Matrix.gram`; `Matrix.posSemidef_gram`; `Matrix.det_gram_ne_zero_iff_linearIndependent`; `Polynomial.resultant_eq_zero_iff`; `MvPolynomial.schwartz_zippel_totalDegree`.
+Comparing `Σ_p v_p(det G)log p≤log det G` with facts 2 and 3, and using `Σ_(s<S)min(k,S−1−s)≥Sk−k²` and `⌊r/p⌋≥r/p−1`, gives `Σ_(p≤X,χ(p)=−1)(log p)/p≤(1+1/C)(2/3+1/(2C))log X+O_C(1)`, which is at most `(3/4)log X+O_C(1)` for large `C`; the prime 2 contributes `O(1)`. Hadamard's inequality for positive semidefinite real matrices, the resultant multiplicity bound and the multiplicity estimate are targets here: Mathlib has no Hadamard inequality at the pin, and `Matrix.det_le` alone loses a factor 2 in the exponent, which destroys the saving. For a Gram matrix, as `G` is, Hadamard's inequality is SuccessiveMinima §0.1 (target 0.1.2), already in Tau Ceti as `Matrix.det_gram_le_prod_norm_sq` (`TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`); the route uses only this Gram form, from which the positive semidefinite form follows, a positive semidefinite matrix being the Gram matrix of the columns of its square root. Source: [110], Theorem 1.1, §§2–6 and Appendix A; the source takes `R=X`, `S=J=⌊X/C⌋`, `N=2X^(1/2)` and `C` even and obtains the constant `1/2+O(1/C)`, while the parameters `N=X^(2/3)`, `J=N` and `3∣C` above are this roadmap's own choice and `3/4` is the weakened constant they give, not a constant of the source. *Needs:* §0.34a; `Matrix.gram`; `Matrix.posSemidef_gram`; `Matrix.det_gram_ne_zero_iff_linearIndependent`; `Polynomial.resultant_eq_zero_iff`; `MvPolynomial.schwartz_zippel_totalDegree`; Tau Ceti `Matrix.det_gram_le_prod_norm_sq`.
 
 **Checks.**
 
@@ -809,7 +811,7 @@ See [109], Theorem 1, §2 and §6 for the theorem and the deduction from the pri
 - **Primitive formulas:** §0.30a uses imported strip growth, Euler product and divisor to obtain conductor-uniform compact-height counts and simultaneous safe heights with multiplicities. §1.4a includes parity, both safe heights and endpoint corrections. Full unsubtracted formulas and imprimitive deleted factors remain separate. Low zeros use `min(1,1/|ρ|)`, never `1/|Imρ|`.
 - **Exceptional families:** supplier 6.3–6.4 gives per-character uniqueness/simplicity, and §0.34 empties the exceptional set at width `c_LS`, so §§0.6, 0.18 and 0.28 carry no exceptional term and §0.24 holds vacuously at `c_star≤c_LS`. Local family repulsion (§§0.17, 0.27) still requires the two-character positivity proof, conductor-product width and numerical constants. Siegel–Walfisz uses §0.18 and logarithmic-modulus optimization.
 - **Computational hypotheses:** `SchoenfeldFiniteRangeInput`, `RosserSchoenfeldFiniteRangeInput`, `BMORFiniteInput`, `BMORClassNumberInput`, `ModEightFiniteInput` and `PrimeProductFiniteInput` are explicit hypotheses of §§0.3, 0.5, 0.7, 0.16 and 0.25 and of every use of their literal constants. The analytic tails beyond `exp(10000)`, the progression subtraction at `k,k/2` for `k≥2·10^10`, the strict higher-power bound of §0.4 and the thresholds 286 and 319 of §§0.19–0.20 are proved here.
-- **Landau–Siegel / Mertens:** §0.34 requires the classification §0.34a, the Landau deduction §0.34b and the determinant method §0.34c, whose Hadamard inequality, resultant multiplicity bound and multiplicity estimate are targets; its finitely many small conductors use §0.12, not a computation. §0.9 deduces the effective `L(1,χ)≥c/log q` from §0.34 and §0.30a; ImaginaryQuadraticClassNumber's ineffective H2.4 bounds are not inputs. §0.11 uses only `Σ_(n≤x)log n=xlog x−x+O(log x)` and convergence of `Σlog m/[m(m−1)]`, without quantitative PNT. §0.26 additionally needs the tilted finite product, prime-tail integral, positive-real Euler product/pole adapter and `κ=∫(1_[0,1](u)−exp(−u))/u du=γ`; reversing this integrand changes the sign.
+- **Landau–Siegel / Mertens:** §0.34 requires the classification §0.34a, the Landau deduction §0.34b and the determinant method §0.34c, whose resultant multiplicity bound and multiplicity estimate are targets, its Hadamard step being Tau Ceti's Gram form `Matrix.det_gram_le_prod_norm_sq`; its finitely many small conductors use §0.12, not a computation. §0.9 deduces the effective `L(1,χ)≥c/log q` from §0.34 and §0.30a; ImaginaryQuadraticClassNumber's ineffective H2.4 bounds are not inputs. §0.11 uses only `Σ_(n≤x)log n=xlog x−x+O(log x)` and convergence of `Σlog m/[m(m−1)]`, without quantitative PNT. §0.26 additionally needs the tilted finite product, prime-tail integral, positive-real Euler product/pole adapter and `κ=∫(1_[0,1](u)−exp(−u))/u du=γ`; reversing this integrand changes the sign.
 - **Koymans–Pagano contracts ([51][R51]):** §3.12a and §3.41 cover every fixed A. Keep `Q_d≤4|d|, log(Q_dQ_e)≤5log(|d|+4), c_Landau≤3c_star/5`, and higher-power/Abel/envelope prime-interval transfer. §2.31e supplies Aramata, integral orders, cyclic restriction and subgroup averages without general Artin holomorphy. Exact repulsion constants and original density proofs remain requirements.
 - **Green–Tao:** high-height logarithmic/reciprocal bounds, bounded-height completion and weak convexity are required. Before applying Siegel–Walfisz to growing `W(N)`, prove `W(N)≤(log N)^B`; fixed-modulus PNT is insufficient.
 
@@ -1067,6 +1069,24 @@ See [53][R53], §7.3, equation (7.3.1), p. 46; §10.3, equation (10.3.1), p. 61.
 
 *Needs:* §1.6; [ZerosOfLFunctions Truncated von Mangoldt formula][R18]; [ZerosOfLFunctions Riemann–von Mangoldt zero count][R17]; §1.4; `Chebyshev.psi`; `DirichletCharacter.sum_char_inv_mul_char_eq`.
 
+### 1.10 Linnik's theorem: the least prime in a reduced residue class
+
+There are absolute constants `C>0` and `L>0` such that for every integer `m≥2` and every integer `a` with `gcd(a,m)=1` there is a prime `p≡a mod m` with `p≤C m^L`. The constants depend on neither `a` nor `m`; their effectivity is not part of the statement. The signature is `linnik_least_prime`.
+
+Fix an integer `L>14`, put `x=m^L` and `T=m²`, and let `S` be the sum of `Λ(n)` over the integers `x/2<n≤x` with `n≡a mod m`. Orthogonality (`DirichletCharacter.sum_char_inv_mul_char_eq`) writes `S` as `φ(m)^(−1)Σ_χ χ̄(a)Σ_(x/2<n≤x)χ(n)Λ(n)` over the characters `χ` modulo `m`, which correspond one-to-one to the primitive characters of conductor dividing `m`; replacing `χ` by the primitive character inducing it changes its inner sum by at most `ω(m)log x`. The principal character contributes at least `(ψ(x)−ψ(x/2)−ω(m)log x)/φ(m)≥x/(3φ(m))` once `m` is large, by the prime number theorem. For a nonprincipal primitive character of conductor `q≤m`, §1.4 at the height `T` with the kernel bound of §1.4c bounds the inner sum by `2Σ_(|Im ρ|≤T)m_ρ x^(Re ρ)+C′(x log²(mx)/T+log²(mx))`; summed over the characters and divided by `φ(m)`, the second part is `o(x/φ(m))`. By §0.6 at the height `T`, which has `q≤m≤T`, every zero in that sum has `Re ρ≤1−c/(2 log m)`. The zeros with `Re ρ<1/2` number at most `C″(T+1)log²(m(T+2))` for each character by §1.4d, since `min(1,1/|ρ|)≥1/(T+1)` for them, and contribute `O(m²log²m·√x)` to `S`, which is `o(x/φ(m))` because `L>14`. For the others, §1.7 at `Q=m` and `ε=1` bounds the number of zeros with `Re ρ≥σ`, over all primitive characters of conductor at most `m`, by `C₁m^(14(1−σ))`, and partial summation in `σ` from `1/2` to `1−c/(2 log m)` gives `Σ x^(Re ρ−1)≤C₁m^(7−L/2)+C₁(L/(L−14))e^(−c(L−14)/2)`. Choose `L` with `C₁(L/(L−14))e^(−c(L−14)/2)≤1/24`. Then `S≥x/(6φ(m))` for every `m` beyond a threshold `m₀` depending on `L`, while the prime powers `p^j≤x` with `j≥2` contribute at most `2√x log²x<x/(6φ(m))` there; so some prime `p≡a mod m` lies in `(x/2,x]`, and `p≤m^L`. Each of the finitely many moduli `m<m₀` has a prime in every reduced class (`Nat.forall_exists_prime_gt_and_eq_mod`), and `C` is taken at least `1` and at least each of these least primes divided by the corresponding `m^L`.
+
+**Checks.**
+
+- Coprimality cannot be dropped: a prime `p≡a mod m` is divisible by `gcd(a,m)`, so for `gcd(a,m)>1` the class contains at most one prime, and the class of `0` modulo `4` contains none.
+- `L≥1` is forced: the least prime `≡−1 mod m` is at least `m−1`, so `C m^L≥m−1` for every `m≥2`.
+- §0.32 gives no polynomial bound: its range `m≤(log x)^B` yields a prime below `x` only for `x≥exp(m^(1/B))`.
+- The density bound must be log-free: a factor `(log QT)^A` in §1.7 would multiply the last term of the partial summation by `(3 log m)^A`, which no fixed `L` keeps below `1/24` for every `m`.
+- §0.34 enters through §0.6: without it the region would allow one real zero `β` of a real character with `1−β` much smaller than `1/log m`, whose term `(x^β−(x/2)^β)/β` nearly cancels the principal term for every fixed `L`; the classical route then needs the Deuring–Heilbronn repulsion.
+
+See [99][R99], §6, Théorème 13, p. 39, where the least such prime is at most `m^(C₀)` for every `m≥2`, with an effectively computable `C₀`.
+
+*Needs:* §0.6; §1.4; §1.4c; §1.4d; §1.7; `DirichletCharacter.primitiveCharacter`; `DirichletCharacter.sum_char_inv_mul_char_eq`; `Nat.forall_exists_prime_gt_and_eq_mod`; the qualitative prime asymptotics listed under Prerequisites and boundaries.
+
 ### Proof-route checks
 
 - The half-interval contour retains multiplicities and bounded low-zero kernels; ZerosOfLFunctions Layer 8 supplies the generic rational formula/residues.
@@ -1260,7 +1280,7 @@ as an identity of meromorphic germs.
 - The unbalanced completion `Λ(s,ω)=A^(−s/2)Λ_H(ω,s)=L_∞(s,ω)∏_vL_v(s,ω_v)` satisfies `Λ(s,ω)=W(ω)A^(1/2−s)Λ(1−s,ω⁻¹)`.
 - Complex norm twists translate: `Λ_H(ω|·|^u,s)=A^(−u/2)Λ_H(ω,s+u)`.
 - On `Re s>1` the Euler product is the ideal series `Σ_𝔞χ(𝔞)N𝔞^(−s)` of the ideal character `χ` of `ω` over ideals prime to `𝔣(ω)`, with `χ(𝔭_v)=ω_v(ϖ_v)`.
-- For finite-order `ω`, `Λ_H` is the primitive completion of [LFunctions Layer 5][R57], with the same root number. For an algebraic type-`A₀` character `χ₀` of primitive conductor `𝔣₀`, written `χ₀=χ₀,u|·|^σ` with `χ₀,u` unitary and `σ` LFunctions Layer 6's ideal-side shift, and for `t∈ℂ`, LFunctions' balanced completion of `χ₀` at `s+t` is `Λ_H(χ₀,u,s+t−σ)`, with the same root number and polar divisor transported by `s↦s+t−σ`. The conductor power uses the primitive conductor `A=|D_K|N𝔣₀`, never a presentation modulus; an imprimitive presentation at `𝔪` multiplies the finite series by LFunctions Layer 5's `eulerCorrection` at the primes dividing `𝔪` and not `𝔣₀`.
+- For finite-order `ω`, `Λ_H` is the primitive completion of [LFunctions Layer 5][R57], with the same root number. For an algebraic type-`A₀` character `χ₀` of primitive conductor `𝔣₀`, written `χ₀=χ₀,u|·|^(−σ)` with `χ₀,u` unitary and `σ` LFunctions Layer 6's ideal-side shift, and for `t∈ℂ`, LFunctions' balanced completion of `χ₀` at `s+t` is `Λ_H(χ₀,u,s+t−σ)`, with the same root number and polar divisor transported by `s↦s+t−σ`. The conductor power uses the primitive conductor `A=|D_K|N𝔣₀`, never a presentation modulus; an imprimitive presentation at `𝔪` multiplies the finite series by LFunctions Layer 5's `eulerCorrection` at the primes dividing `𝔪` and not `𝔣₀`.
 - Any continuation agreeing with the full Euler product and archimedean factors on `Re s>1` is this one, including its principal parts.
 - `W(ω)` is the normalized Gauss sum of the finite part of `ω` times the archimedean signs.
 
@@ -1313,15 +1333,15 @@ See [64][R64], Theorem 3.2 and proof of Corollary 3.3, pp.383–384.
 
 ### 2.7 Quadratic zeta factorization and the residue quotient
 
-For a quadratic extension `E/F` of number fields with its canonical nontrivial finite-order Hecke character `η`, the primitive quadratic ray character of conductor `D_(E/F)`, `ζ_E(s)=ζ_F(s)L_f(s,η)` on `Re s>1`, including every ramified Euler factor.
+For a quadratic extension `E/F` of number fields with its canonical nontrivial finite-order Hecke character `η`, the primitive quadratic ray class character whose conductor has finite part `D_(E/F)` and infinite part the real places of `F` that become complex in `E`, `ζ_E(s)=ζ_F(s)L_f(s,η)` on `Re s>1`, including every ramified Euler factor. Here `η` is the quadratic character `η_{E/F}` of [ClassFieldTheory §11.3][R27], read as a ray class character.
 
-Route: §2.18a's ramified induction formula with `L=E`, `H=1` and `σ` trivial gives, at each prime `p` of `F`, `P_(p,Ind 1)(T)=∏_(q|p)(1−T^(f(q/p)))`, and `Ind_1^(Gal(E/F))1=1⊕η_Artin` splits it as `(1−T)P_(p,η_Artin)(T)`: a split `p` gives `(1−T)²`, an inert `p` gives `1−T²=(1−T)(1+T)`, and a ramified `p` gives `1−T`, with `η_Artin` inertia-nontrivial there so that `P_(p,η_Artin)=1`. The one-dimensional Artin–Hecke comparison of §2.18a and ClassFieldTheory Layer 11 identify `L_F(s,η_Artin)` with `L_f(s,η)` factor by factor, the conductor `D_(E/F)` coming from ClassFieldTheory Layer 13, so `η(p)=0` exactly at the ramified primes. Extend the identity to the canonical continuations; the residue quotient `κ_E/κ_F=L(1,η)` is a separate result.
+Route: §2.18a's ramified induction formula with `L=E`, `H=1` and `σ` trivial gives, at each prime `p` of `F`, `P_(p,Ind 1)(T)=∏_(q|p)(1−T^(f(q/p)))`, and `Ind_1^(Gal(E/F))1=1⊕η_Artin` splits it as `(1−T)P_(p,η_Artin)(T)`: a split `p` gives `(1−T)²`, an inert `p` gives `1−T²=(1−T)(1+T)`, and a ramified `p` gives `1−T`, with `η_Artin` inertia-nontrivial there so that `P_(p,η_Artin)=1`. The one-dimensional Artin–Hecke comparison of §2.18a and ClassFieldTheory Layer 11 identify `L_F(s,η_Artin)` with `L_f(s,η)` factor by factor, the finite conductor `D_(E/F)` coming from ClassFieldTheory Layer 13, so `η(p)=0` exactly at the ramified primes. Extend the identity to the canonical continuations; the residue quotient `κ_E/κ_F=L(1,η)` is a separate result.
 
 Checks: `F=ℚ` recovers ImaginaryQuadraticClassNumber H2.2's `ζ_K=ζ·L(s,χ_D)` and LFunctions Layer 4's `dedekindZetaC_quadratic`; for `E=ℚ(i)`, `p=2` is ramified with one prime above it of residue degree 1, so both sides have the factor `1−T` and `χ₋₄(2)=0`; `p=5` splits and gives `(1−T)²`; `p=3` is inert and gives `1−T²`.
 
 See Neukirch [98], Chapter VII §10, Definition (10.1) with its inertia-invariant local factors and the corollary expressing `ζ_L` as the product of the Artin `L`-series `L(L|K,χ,s)^(χ(1))` over the irreducible characters, specialized to a quadratic extension.
 
-*Needs:* §2.18a; [GlobalNumberFields Layer 9][R19]; [ClassFieldTheory §11.1][R27]; [ClassFieldTheory §13.1][R28].
+*Needs:* §2.18a; [GlobalNumberFields Layer 9][R19]; [ClassFieldTheory §11.1][R27]; [ClassFieldTheory §11.3][R27]; [ClassFieldTheory §13.1][R28].
 
 ### 2.8 Partial ideal zeta series
 
@@ -1546,7 +1566,7 @@ Multiply the continued quadratic factorization by `s−1` and take the limit at 
 
 See [64][R64], proof of Corollary 3.3, p.384 (it bounds `L(1,ρ)` through Brauer's induction theorem and Brauer–Siegel; for a quadratic `η` the residue quotient above is that step); [73][R73], equations (2-1)–(2-7).
 
-*Needs:* §2.7 (the continued quadratic factorization); §2.5 (the positive Dedekind residues); §2.3a (holomorphy of the nontrivial Hecke factor at 1); [LFunctions Layer 5][R57]; ClassFieldTheory §11.1 (the character `η` attached by global Artin reciprocity).
+*Needs:* §2.7 (the continued quadratic factorization); §2.5 (the positive Dedekind residues); §2.3a (holomorphy of the nontrivial Hecke factor at 1); [LFunctions Layer 5][R57]; ClassFieldTheory §11.1 (global Artin reciprocity); ClassFieldTheory §11.3 (the quadratic character `η_{E/F}`, as in §2.7).
 
 ### 2.18 Norm-regrouped Artin coefficient comparison
 
@@ -1778,7 +1798,7 @@ For nontrivial `H_i`, `codim V^(H_i)≤χ(1)` and `|H_i|≤2(|H_i|−1)`; trivia
 
 Required interfaces are the normal-closure discriminant bound, the subfield discriminant bound, the Artin analytic-conductor bound and the quadratic analytic-conductor identity. They use §2.2a's conductors and LocalFieldsRamification's different; their inequalities are local adapters here.
 
-*Needs:* §2.2 (the Artin analytic conductor); §2.2a (Artin conductors, the lower filtration and the conductor–discriminant formula); ClassFieldTheory §13.1 (the quadratic conductor `f_η=D_(E/F)`); [NumberFieldArithmetic Layer 7][R26] (normal closures); LocalFieldsRamification's different `TauCeti.differentExponent` and its tower formula.
+*Needs:* §2.2 (the Artin analytic conductor); §2.2a (Artin conductors, the lower filtration and the conductor–discriminant formula); ClassFieldTheory §13.1 (the finite part `f_η` of the conductor of `η` is `D_(E/F)`); [NumberFieldArithmetic Layer 7][R26] (normal closures); LocalFieldsRamification's different `TauCeti.differentExponent` and its tower formula.
 
 **Checks.**
 
@@ -2797,7 +2817,9 @@ Thus for `b=N+1/2, a=√b`, the finite main-sum cutoff includes `n` exactly at t
 - `cutoff(12π,1)=4`; doubling both `T` and `b` doubles cutoff, giving `cutoff(8π,2)=2`.
 - At `T=0` the displayed algebraic expression is 0, but none of its positive-domain denominator or saddle consequences applies. Increasing `b` strictly decreases cutoff when `T>0`.
 
-*Needs:* §§3.23a,c; `log/arcsinh` differentiation; integration by parts at∞; real square-root algebra. §3.23f's integrated exchange uses these estimates after this theorem has been proved, so the two theorems do not depend circularly on one another.
+§3.23f's integrated exchange uses these estimates after this theorem has been proved, so the two theorems do not depend circularly on one another.
+
+*Needs:* §§3.23a,c; `log/arcsinh` differentiation; integration by parts at∞; real square-root algebra.
 
 **§3.23f Divisor Voronoi identity, convergence and integrated exchange.** For each `x>0`, prove the endpoint Voronoi identity as the limit of partial sums in increasing positive integer `n`:
 
@@ -3375,6 +3397,7 @@ The uniform exclusion of Landau–Siegel zeros (§0.34) and its effective coroll
 - QuadraticCharactersAndReduction: its §1.4 primitive discriminant of a real character at every level, through §0.34a (`quadratic_character_kronecker`).
 - SieveMethodsAndPrimePatterns: its small-conductor and Bombieri–Vinogradov estimates, through §§0.18 and 0.32.
 - The explicit prime-counting roadmaps, through Siegel–Walfisz (§0.32) and the real-character estimates (§§0.18, 0.31b), and AnalyticNumberTheoryPartII, through §2.31e, whose quadratic step uses the effective gap of §0.31b.
+- GaloisSectionsPadicPeriodMaps: the polynomial bound for the least prime in a reduced residue class, through Linnik's theorem (§1.10), whose zero-free input is §0.6.
 
 Weil's explicit formula for `ζ` with `C¹` tests (§1.8a) has this downstream consumer:
 
@@ -3386,7 +3409,7 @@ ZerosOfLFunctions and ImaginaryQuadraticClassNumber stand before this part and k
 
 This part owns Layers 0–3: quantitative refinement and arithmetic comparison. It consumes ArithmeticDirichletSeries Layers 1–10, LFunctions Layers 0–7 and ZerosOfLFunctions Layers 0–8 for order-one growth, Gamma estimates, degree-one zeros, rational explicit formulas and prime-number estimates.
 
-This part owns the entire-function theory it uses beyond ZerosOfLFunctions' order-one canonical products and entire logarithm: Weierstrass primary factors and products of every genus with equal-divisor factorization (§§0.15–0.15a), finite-order Hadamard factorization with its summability, good-circle estimate and polynomial-degree bound (§0.23), and centered order-one growth with the paired Hadamard theorem (§§0.29–0.29b). It also owns the analytic and arithmetic objects behind its Hecke, Artin and quadratic-period targets: the K-Bessel kernel (§2.1a); the level-one nonholomorphic Eisenstein series with its completion, Fourier expansion, continuation and critical-line cusp estimates (§2.1b); real quadratic reduced cycles, genus characters and Nielsen surfaces (§2.1c); Artin and Swan conductors with their integrality, induction formula and conductor–discriminant formula (§2.2a); Hecke's continuation and functional equation for every unitary idele-class character, by Hecke's theta method (§2.3a); finite-image Artin `L`-functions with their local factors, induction formula, one-dimensional comparison and Brauer continuation (§2.18a); the CM quadratic completion with its gamma correction (§2.22a); and the first-kind Bessel API on Mathlib's `Complex.besselJ` (§3.23b).
+This part owns the entire-function theory it uses beyond ZerosOfLFunctions' order-one canonical products and entire logarithm: Weierstrass primary factors and products of every genus with equal-divisor factorization (§§0.15–0.15a), finite-order Hadamard factorization with its summability, good-circle estimate and polynomial-degree bound (§0.23), and centered order-one growth with the paired Hadamard theorem (§§0.29–0.29c). It also owns the analytic and arithmetic objects behind its Hecke, Artin and quadratic-period targets: the K-Bessel kernel (§2.1a); the level-one nonholomorphic Eisenstein series with its completion, Fourier expansion, continuation and critical-line cusp estimates (§2.1b); real quadratic reduced cycles, genus characters and Nielsen surfaces (§2.1c); Artin and Swan conductors with their integrality, induction formula and conductor–discriminant formula (§2.2a); Hecke's continuation and functional equation for every unitary idele-class character, by Hecke's theta method (§2.3a); finite-image Artin `L`-functions with their local factors, induction formula, one-dimensional comparison and Brauer continuation (§2.18a); the CM quadratic completion with its gamma correction (§2.22a); and the first-kind Bessel API on Mathlib's `Complex.besselJ` (§3.23b).
 
 The finite-image Artin `L`-function of §2.18a (local factors on inertia invariants, induction at every finite place, the one-dimensional comparison with primitive Hecke functions, Brauer continuation with order `dim V^G` at 1) and the Artin conductors of §2.2a with their integrality, induction formula and conductor–discriminant formula have their single owner here; AdelicAlgebraicGroups and ArithmeticGaloisRepresentations consume them from here. LFunctions (Not owned here) leaves Artin representations, their local polynomials and conductors, Artin `L`-functions, Brauer induction and the Artin formalism to ArtinRepresentations. Of these, the objects just listed are owned here, stated for continuous finite-image representations of `Gal(F̄/F)` (§2.18a) and for representations of finite Galois groups with inflation invariance (§2.2a); ArtinRepresentations reads them on its carrier `ArtinRep F V`, the same object as in §2.18a, through finite Galois factorization: its Euler product with Artin's formalism, its continuation by Brauer induction with the order at 1, and its conductor–discriminant formula are transported from §§2.18a and 2.2a, not constructed again.
 
@@ -3467,7 +3490,7 @@ Restrict the supplier divisor to the critical strip and `|Imρ|<T`, excluding he
 
 ### From ClassFieldTheory
 
-[Layer 11][R27] identifies finite one-dimensional Galois characters with primitive finite-order Hecke/ray characters via `globalArtinMap`, `globalArtinMap_local` and the ideal Artin map, retaining arithmetic Frobenius and conductors. This also gives the abelian Dedekind product. [Layer 7][R29] supplies `characterConductorExp` and exponent zero iff inertia-triviality. [Layer 13][R28] supplies conductor–discriminant; for quadratic `E/F`, `f_η=D_(E/F)` and `D_F N(f_η)=D_E/D_F`.
+[Layer 11][R27] identifies finite one-dimensional Galois characters with primitive finite-order Hecke/ray characters via `globalArtinMap`, `globalArtinMap_local` and the ideal Artin map, retaining arithmetic Frobenius and conductors. This also gives the abelian Dedekind product. [Layer 7][R29] supplies `characterConductorExp` and exponent zero iff inertia-triviality. [Layer 13][R28] supplies conductor–discriminant; for quadratic `E/F`, the finite part `f_η` of the conductor of `η` is `D_(E/F)`, and `D_F N(f_η)=D_E/D_F`.
 
 ### From LocalFieldsRamification
 
@@ -3550,7 +3573,7 @@ Completed ContourIntegration Layer 4 and `TauCeti.Contour.Cycle.classicalResidue
 - [96][R96] `H`. Kösters, *The Riemann Zeta-Function and the Sine Kernel*, arXiv:0803.1141v1, §3 pp.9–15 and Appendix A p.20.
 - [97][R97] Matti Jutila, *On Linnik's constant*, Math. Scand. 41 (1977), 45–62; Theorem 1 and §3.
 - [98] Jürgen Neukirch, *Algebraic Number Theory*, Grundlehren der mathematischen Wissenschaften 322, Springer, 1999; Chapter VII §§6–8 (Hecke's theta method), §10 (Artin `L`-series) and §11 (Artin conductors).
-- [99][R99] Enrico Bombieri, *Le grand crible dans la théorie analytique des nombres*, Astérisque 18 (second edition, 1987); §10, Théorème 20.
+- [99][R99] Enrico Bombieri, *Le grand crible dans la théorie analytique des nombres*, Astérisque 18 (second edition, 1987); §6 (Lemme de Landau–Page and Théorème 13, p. 39) and §10, Théorème 20.
 - [100] Hugh L. Montgomery, *Topics in Multiplicative Number Theory*, Lecture Notes in Mathematics 227, Springer, 1971; Theorem 12.1.
 - [101][R55] Gergő Nemes, *Error bounds and exponential improvements for the asymptotic expansions of the gamma function and its reciprocal*, Proc. Roy. Soc. Edinburgh Sect. A 145 (2015), 571–596; arXiv:1310.0166v2.
 - [102][R68] Habiba Kadiri and Nathan Ng, *Explicit zero density theorems for Dedekind zeta functions*, J. Number Theory 132 (2012), 748–775; arXiv:1201.3932v1.
@@ -3568,6 +3591,7 @@ Completed ContourIntegration Layer 4 and `TauCeti.Contour.Cycle.classicalResidue
 - [114] Walter Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill, 1987; Chapter 15 (infinite products and Weierstrass factorization).
 - [115] Jean-Pierre Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979; Chapter VI (Artin and Swan representations, conductors) and Chapter XV §2 (upper numbering and local reciprocity).
 - [116][R116] Alex Kontorovich, Terence Tao and contributors, *Prime Number Theorem and More* (PrimeNumberTheoremAnd), Lean formalization, GitHub repository, 2024–2026, commit `127b50e` of 20 October 2026, which the link names. Paths are from the repository root; its folder `PrimeNumberTheoremAnd/Mathlib/` holds the project's own files, not Mathlib's; names in parentheses are blueprint labels or declarations of the file named. Cited for §§0.8, 0.11, 0.11a, 0.11d, 0.14, 0.15, 0.21, 0.23, 0.26, 0.26a, 0.30a, 0.33, 0.33a, 1.8a, 2.1b and 3.4.
+- [117] H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53, 2004; Theorems 5.26 and 5.27.
 
 - **Bessel functions.** [NIST Digital Library of Mathematical Functions, Chapter 10][DLMF-Bessel], particularly §§10.2,10.4,10.6,10.9,10.16; equation numbers are the locators in this unpaginated reference.
 - **Nemes.** [Gergő Nemes — Error bounds for the large-argument asymptotic expansions of the Hankel and Bessel functions][Nemes], arXiv:1606.07961v2, 2017; positive-axis remainder theory and Appendix A.

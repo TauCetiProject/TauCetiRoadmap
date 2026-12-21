@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.BesselI
-public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric
+public import TauCeti.Analysis.SpecialFunctions.Bessel.I
+public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 
 /-!
 # Bessel functions: target signatures

@@ -816,7 +816,7 @@ and Lorentzian forms with these explicit image and component qualifications.
 For a positive-dimensional
 nondegenerate real quadratic space, consume the native normalized full Clifford cover
 `CliffordAlgebra.cliffordFullCover Q` inside `lipschitzGroup Q`
-(`TauCeti/LinearAlgebra/CliffordAlgebra/Lipschitz/FullCover.lean`), with its action
+(`TauCeti/LinearAlgebra/CliffordAlgebra/Lipschitz/FullCover/Basic.lean`), with its action
 `cliffordFullCoverToOrthogonal` and the inclusion `spinToCliffordFullCover`: its elements
 are those whose unit-valued reverse norm `cliffordNorm Q x = reverse(x)·x` is `±1`. Since
 `star=reverse∘involute`, the norm `N(x)=x star(x)` agrees with it on even elements and is its
@@ -1040,9 +1040,8 @@ negative generator. Use the native lift transport equation to identify the
 resulting homomorphisms. The three Lie-module intertwiners are native over ℚ
 (`d4VectorToSpinMinusEquiv`, `d4SpinMinusToSpinPlusEquiv`, `d4SpinPlusToVectorEquiv` in the
 rational-triality contract, intertwining each Chevalley generator after `trialityPermD4`);
-base-change them to the actual complex vector and half-spin carriers of Q₈ along the
-isometry of §8.2 item 2, as in8C below, first at Lie level. This is representation-level
-triality independently of any group-differential construction.
+their base change to the actual complex vector and half-spin carriers of Q₈ is made in 8C,
+first at Lie level.
 
 The construction has the following API.
 
@@ -1055,7 +1054,7 @@ The construction has the following API.
 - `[E₄,F₄]=C₃C₄A₄A₃−A₄A₃C₃C₄=N₃N₄−(1−N₃)(1−N₄)=N₃+N₄−1`, which acts by −1 on the vacuum 1; with `F₄=A₃A₄` the bracket changes sign and acts by +1 there.
 - The four Cartan elements and the 24 root vectors give `4+24=28=dim so₈`, the Serre dimension; omitting the negative root vectors would give 16.
 
-*Needs:* Native `TypeDStd.serreRepresentation`, `P.typeDQuadraticEquiv`, root-space basis and Serre surjectivity; LieHighestWeight Layer 7 for injectivity; RootSystems §4.3 numbered D₄ datum; §4.1 algebraic Fock action and §5.1 weights; for the intertwiners, the native rational triality intertwiners `d4VectorToSpinMinusEquiv`, `d4SpinMinusToSpinPlusEquiv`, `d4SpinPlusToVectorEquiv` and the isometry of §8.2 item 2.
+*Needs:* Native `TypeDStd.serreRepresentation`, `P.typeDQuadraticEquiv`, root-space basis and Serre surjectivity; LieHighestWeight Layer 7 for injectivity; RootSystems §4.3 numbered D₄ datum; §4.1 algebraic Fock action and §5.1 weights; for the intertwiners, the native rational triality intertwiners `d4VectorToSpinMinusEquiv`, `d4SpinMinusToSpinPlusEquiv`, `d4SpinPlusToVectorEquiv`.
 
 
 ### 8.2 Pinned tripled and Clifford carriers
@@ -1210,7 +1209,7 @@ The construction has the following API.
 - The torus is injective with the specified character and coroot lattices, root conjugation equations and big-cell chart.
 - The comparison and inverse preserve every numbered root subgroup and torus parameter, commute with represented points and have the specified differential.
 
-*Needs:* §8.1 numbered generators; ReductiveGroups §9B pinned groups, root generation and isomorphism theorem; native TypeDSpinCarrier and D4Tripled contracts; native faithful even Fock action and complex double cover; native `CliffordAlgebra.pathConnectedSpace_spinGroup_of_two_le_finrank` for the whole complex-point group. Item 3 also uses Items 1–2.
+*Needs:* §8.1 numbered generators; ReductiveGroups §§9B, 9B.1, 9B.3 and 9B.9 pinned groups, root generation and isomorphism theorem; native TypeDSpinCarrier and D4Tripled contracts; native faithful even Fock action and complex double cover; native `CliffordAlgebra.pathConnectedSpace_spinGroup_of_two_le_finrank` for the whole complex-point group. Item 3 also uses Items 1–2.
 
 
 ### 8.3 Three blocks and oriented pullbacks
@@ -1249,8 +1248,10 @@ shown. Over ℚ the inverses of the native block equivalences have these values:
 coordinate vector to the exterior basis vector of the same weight with sign `+`, and
 `vectorBlockEquiv_apply_apply` carries the signs `TauCeti.D4Tripled.vectorBasisSign` of
 row 0–7; their `_serreE`, `_serreF` and `_serreH` equations give the full H/E/F agreement.
-The Lie intertwiners required in8A are the base changes of these equations to Q₈. For the
-group comparison prove the same equations
+The Lie intertwiners of8A are the base changes of these equations to Q₈: base-change the three
+native rational intertwiners to the actual complex vector and half-spin carriers of Q₈ along the
+isometry of §8.2 item 2, first at Lie level. This is representation-level triality independently
+of any group-differential construction. For the group comparison prove the same equations
 on each x_±i(u) and on T(s), then use root generation from8B to obtain
 `J_j β_j(g)=ρ_j(Ψ g) J_j` for every g. All group actions are on these actual
 native vector/parity carriers. The full `TauCeti.spinRep Q₈ P` is16-dimensional
@@ -1305,7 +1306,7 @@ The construction has the following API.
 - The J maps and inverses intertwine H/E/F, root subgroups and the torus; lowering words give the displayed normalized values.
 - The K maps intertwine the three oriented pullbacks and have cyclic composite the identity.
 
-*Needs:* §8.1 numbered Lie maps and §8.2 root/torus comparison; native D4Tripled block preservation and triality permutation; native rational block equivalences `vectorBlockEquiv`, `d4SpinMinusBlockEquiv`, `d4SpinPlusBlockEquiv` and intertwiners `d4VectorToSpinMinusEquiv`, `d4SpinMinusToSpinPlusEquiv`, `d4SpinPlusToVectorEquiv`; native Fock/half-spin carriers and §5.1 weights.
+*Needs:* §8.1 numbered Lie maps and §8.2 root/torus comparison and item 2 isometry; native D4Tripled block preservation and triality permutation; native rational block equivalences `vectorBlockEquiv`, `d4SpinMinusBlockEquiv`, `d4SpinPlusBlockEquiv` and intertwiners `d4VectorToSpinMinusEquiv`, `d4SpinMinusToSpinPlusEquiv`, `d4SpinPlusToVectorEquiv`; native Fock/half-spin carriers and §5.1 weights.
 
 
 ### 8.4 Integration and invariant triality form
@@ -1376,7 +1377,7 @@ The displayed lowering tables have eight independent weights in each block. On t
 
 ### Dependencies
 
-§§2.3, 3.2, 4.1 and 5.1 as specified separately above; LieHighestWeight Layer 7, RootSystems §4.3, ReductiveGroups §9B and LieGroups Layers 4–5.
+§§2.3, 3.2, 4.1 and 5.1 as specified separately above; LieHighestWeight Layer 7, RootSystems §4.3, ReductiveGroups §§9B, 9B.1, 9B.3 and 9B.9 and LieGroups Layers 4–5.
 
 ## Layer 9: Lie algebras acting through the Clifford algebra, and Kostant's isotypy corollary
 
@@ -1807,9 +1808,10 @@ with the two-fold central cover Spin(p,q)→H.
 ### From TauCetiRoadmap.ReductiveGroups
 
 Consume [ReductiveGroups §9B](../../ReductiveGroups/README.md#9b-pinned-groups-and-their-explicit-carriers)
-for the Chevalley–Demazure construction, base change, root generation and the isomorphism
-theorem for pinned split reductive groups. Layer 8 supplies the specific complex Clifford
-and tripled carriers and proves the hypotheses before applying that theorem.
+for the Chevalley–Demazure construction and base change, with §§9B.1 and 9B.9 for root generation
+and §9B.3 for the isomorphism theorem for pinned split reductive groups. Layer 8 supplies the
+specific complex Clifford and tripled carriers and proves the hypotheses before applying that
+theorem.
 
 ### From TauCetiRoadmap.QuadraticFormInvariants
 

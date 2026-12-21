@@ -1,11 +1,11 @@
 module
 
 public import Mathlib
-public import TauCeti.GroupTheory.SpecificGroups.Heisenberg
-public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient
+public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
+public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
-public import TauCeti.RepresentationTheory.Continuous.LeftRegular
-public import TauCeti.RepresentationTheory.Continuous.OneParameter
+public import TauCeti.RepresentationTheory.Continuous.LeftRegular.Basic
+public import TauCeti.RepresentationTheory.Continuous.OneParameter.Basic
 public import TauCeti.RepresentationTheory.Continuous.Invariants
 
 /-!
@@ -630,8 +630,8 @@ def circleDenominator (g : SU11) (z : ℂ) : ℂ := entryB g * z + conj (entryA 
 /-- README 2.1. The right action `e^{iθ} ↦ (a e^{iθ} + conj b) / (b e^{iθ} + conj a)` of
 `SU(1,1)` on the circle, written on angles. -/
 def circleAct (g : SU11) (θ : 𝕋) : 𝕋 :=
-  ((Complex.arg ((entryA g * fourier 1 θ + conj (entryB g)) /
-    circleDenominator g (fourier 1 θ)) : ℝ) : 𝕋)
+  ((Complex.arg ((entryA g * AddCircle.fourier 1 θ + conj (entryB g)) /
+    circleDenominator g (AddCircle.fourier 1 θ)) : ℝ) : 𝕋)
 
 /-- README 2.1. **The circle as an `SU(1,1)`-space**: `circleAct` is a right action. -/
 theorem circleAct_mul (g h : SU11) (θ : 𝕋) : circleAct (g * h) θ = circleAct h (circleAct g θ) := by
@@ -656,13 +656,13 @@ scoped instance circleMulAction : MulAction SU11 𝕋 where
 theorem map_circleAct_haar (g : SU11) :
     Measure.map (circleAct g) (haarAddCircle (T := 2 * π)) =
       (haarAddCircle (T := 2 * π)).withDensity
-        (fun θ => ENNReal.ofReal (‖entryA g - entryB g * fourier 1 θ‖ ^ 2)⁻¹) := by
+        (fun θ => ENNReal.ofReal (‖entryA g - entryB g * AddCircle.fourier 1 θ‖ ^ 2)⁻¹) := by
   sorry
 
 /-- README 2.1. The principal-series multiplier `|u|^{2τ} (u / |u|)^{e}`, `u = b e^{iθ} + conj a`,
 with `e = 2ε ∈ {0, 1}`. -/
 def principalMultiplier (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) : ℂ :=
-  let u := circleDenominator g (fourier 1 θ)
+  let u := circleDenominator g (AddCircle.fourier 1 θ)
   ((‖u‖ : ℂ) ^ (2 * τ)) * (u / (‖u‖ : ℂ)) ^ (e : ℕ)
 
 /-- README 2.1. The principal-series action on functions on the circle. -/
@@ -731,8 +731,8 @@ theorem inner_principalSeries (τ : ℂ) (e : Fin 2) (g : SU11)
 /-- README 2.1. **Weights.** `e_m = e^{inθ}`, `m = n - e/2`, satisfies
 `T(k_α) e_m = e^{imα} e_m`. -/
 theorem principalSeries_rotation (τ : ℂ) (e : Fin 2) (n : ℤ) (α : ℝ) :
-    principalSeries τ e (rotation α) (fourierLp (T := 2 * π) 2 n) =
-      Complex.exp (((n : ℂ) - (e : ℂ) / 2) * α * Complex.I) • fourierLp (T := 2 * π) 2 n := by
+    principalSeries τ e (rotation α) (AddCircle.fourierLp (T := 2 * π) 2 n) =
+      Complex.exp (((n : ℂ) - (e : ℂ) / 2) * α * Complex.I) • AddCircle.fourierLp (T := 2 * π) 2 n := by
   sorry
 
 /-- README 2.1. `k_{2π} = -1`, a sanity check of the coordinates (the Check of 0.1). -/
@@ -1078,7 +1078,7 @@ end MatrixElements
 /-- README 3.3. **Euler factorization of matrix elements.** With `e_m = e^{inθ}`, `m = n - e/2`,
 `D_{m'm}(g(α, t, γ)) = e^{im'α} D_{m'm}(b_t) e^{imγ}`. -/
 theorem principalSeries_matrixElement_euler (τ : ℂ) (e : Fin 2) (n' n : ℤ) (α t γ : ℝ) :
-    let D := matrixElement (SU11.principalSeries τ e) (fourierBasis (T := 2 * π)) n' n
+    let D := matrixElement (SU11.principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n
     D (SU11.euler α t γ) =
       Complex.exp (((n' : ℂ) - (e : ℂ) / 2) * α * Complex.I) * D (SU11.boost t) *
         Complex.exp (((n : ℂ) - (e : ℂ) / 2) * γ * Complex.I) := by
@@ -1097,7 +1097,7 @@ operators of the principal series exist, `J₊ = -A₁ + iA₂` raises `m` with 
 theorem principalSeries_ladder (τ : ℂ) (e : Fin 2) (n : ℤ) :
     let U := SU11.principalSeries τ e
     let m : ℂ := (n : ℂ) - (e : ℂ) / 2
-    let v : ℤ → Lp ℂ 2 (haarAddCircle (T := 2 * π)) := fun j => fourierLp 2 j
+    let v : ℤ → Lp ℂ 2 (haarAddCircle (T := 2 * π)) := fun j => AddCircle.fourierLp 2 j
     HasDerivAt (fun s => U (SU11.boost s) (v n)) (infinitesimal U SU11.boost (v n)) 0 ∧
     HasDerivAt (fun s => U (SU11.boostY s) (v n)) (infinitesimal U SU11.boostY (v n)) 0 ∧
     HasDerivAt (fun s => U (SU11.rotation s) (v n)) (infinitesimal U SU11.rotation (v n)) 0 ∧
@@ -1111,7 +1111,7 @@ theorem principalSeries_ladder (τ : ℂ) (e : Fin 2) (n : ℤ) :
 /-- README 4.2. **Casimir eigenvalue.** `A₁² + A₂² - A₃²` acts on `e^{inθ}` by `τ(τ + 1)`. -/
 theorem principalSeries_casimir (τ : ℂ) (e : Fin 2) (n : ℤ) :
     let U := SU11.principalSeries τ e
-    let v : Lp ℂ 2 (haarAddCircle (T := 2 * π)) := fourierLp 2 n
+    let v : Lp ℂ 2 (haarAddCircle (T := 2 * π)) := AddCircle.fourierLp 2 n
     infinitesimal U SU11.boost (infinitesimal U SU11.boost v) +
         infinitesimal U SU11.boostY (infinitesimal U SU11.boostY v) -
         infinitesimal U SU11.rotation (infinitesimal U SU11.rotation v) = (τ * (τ + 1)) • v := by
@@ -1122,7 +1122,7 @@ theorem principalSeries_casimir (τ : ℂ) (e : Fin 2) (n : ℤ) :
 `P'' + coth t P' - (m'² + m² - 2m'm cosh t) / sinh² t · P = τ(τ + 1) P` for `t > 0`. -/
 theorem principalSeries_matrixElement_ode (τ : ℂ) (e : Fin 2) (n' n : ℤ) :
     let P : ℝ → ℂ := fun t =>
-      matrixElement (SU11.principalSeries τ e) (fourierBasis (T := 2 * π)) n' n (SU11.boost t)
+      matrixElement (SU11.principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (SU11.boost t)
     let m' : ℂ := (n' : ℂ) - (e : ℂ) / 2
     let m : ℂ := (n : ℂ) - (e : ℂ) / 2
     ContDiff ℝ ∞ P ∧ ∀ t : ℝ, 0 < t →

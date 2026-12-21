@@ -12,8 +12,8 @@ for each headline are:
 * Kato's rational main conjecture for every CM newform and every prime (README §8.6), and the
   elliptic-unit generator at height zero (§7.8): the native `HeckeRing.GL2.Newform` has no
   attached Galois realization; its cyclotomic arithmetic Iwasawa cohomology, zeta morphism and
-  Beilinson–Kato submodule are absent. The unmarked module structure is supplied by
-  KatoEulerSystems §4.4 and is not a second target here.
+  Beilinson–Kato submodule are absent. Section 7.8 proves CM cyclotomic degree-two vanishing and
+  applies KatoEulerSystems §4.4 under that hypothesis for the degree-one structure.
 * The rational equivariant equality with tame Euler factors (§6.2): native ray class fields
   and Artin reciprocity exist as `TauCeti.ClassFieldTheory.rayClassField` and
   `TauCeti.ClassFieldTheory.rayClassArtinEquiv`, but the norm limits of their p-units and class
