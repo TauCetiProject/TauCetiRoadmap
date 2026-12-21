@@ -876,6 +876,23 @@ for item 3; native projectivization, Euclidean spaces, matrices and stereographi
 The model and separation results serve later knot and JSJ applications without consuming their
 classifications.
 
+### 1.7.1a The surface disc test
+
+Prove that a finite simplicial complex whose realization is a connected compact PL `2`-manifold
+with nonempty connected boundary and Euler characteristic `1` is PL homeomorphic to the
+`2`-simplex: by the classification of compact surfaces of §1.7, through the smoothing and the
+Hauptvermutung of §11.2.1, the only connected compact surface with one boundary circle and Euler
+characteristic `1` is the disc. Contractibility of the realization is not used, and for
+triangulated `2`-complexes that are not manifolds it does not suffice (the dunce hat of §11.5).
+
+*Needs:* §§1.7, 1.7.1, 11.2.1, 11.3.
+
+**Checks.**
+
+- The Möbius band has connected boundary and Euler characteristic `0`, and the annulus has
+  Euler characteristic `0` and two boundary circles; neither satisfies the hypotheses.
+- The cone on a triangulated circle is a disc with Euler characteristic `1`.
+
 ### 1.7.2 Mapping class groups of compact surfaces and Dehn twists
 
 Let `F` be a compact connected smooth surface, with or without boundary. The mapping class

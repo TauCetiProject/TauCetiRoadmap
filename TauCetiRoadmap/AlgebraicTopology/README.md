@@ -3098,6 +3098,26 @@ alternating cell counts of the successive pairs.
 - S² filtered by a point, the equator and the sphere: the relative counts are 1, −1 and 2,
   summing to χ(S²)=2; a formula that dropped the middle pair would give 3.
 
+### 7.3a The signed Euler valuation of polyhedral partitions
+
+A *finite cell decomposition* of a subset `X` of a finite-dimensional real vector space is a
+finite partition of `X` into relative interiors of bounded convex polytopes. Define
+`χ_c(X) = Σ_c (−1)^(dim c)` over the cells and prove that it does not depend on the
+decomposition, by a common refinement of two decompositions and the value `(−1)^d` on the relative
+interior of a `d`-polytope. Prove additivity, `χ_c(X ∪ Y) = χ_c X + χ_c Y − χ_c(X ∩ Y)` for
+decomposable `X`, `Y`, and that `χ_c X` is the Euler characteristic of §7.1 when `X` is compact
+(van den Dries, *Tame topology and o-minimal structures*, Chapter 4, §2).
+
+*Needs:* §§7.1–7.3; GeometricTopology §11.1a.
+
+**Checks.**
+
+- The half-open interval `[0, 1)`: the decompositions `{0} ⊔ (0, 1)` and
+  `{0} ⊔ (0, 1/2) ⊔ {1/2} ⊔ (1/2, 1)` both give `χ_c = 0`, while the Euler characteristic of
+  `[0, 1)` as a space is `1`.
+- An open triangle together with one closed edge: `1 − 1 + 2 = 2`.
+- A closed triangle: `1 − 3 + 3 = 1`, its Euler characteristic.
+
 ### 7.4 Standard Euler values
 
 *Needs:* §7.1.
