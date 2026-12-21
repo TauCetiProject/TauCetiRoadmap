@@ -3,6 +3,9 @@ import TauCeti.GroupTheory.CompositionSeries.JordanHolder
 /-!
 # Composition-factor profiles for weakly group-theoretical fusion categories
 
+These are suggested forms, never an exhaustive checklist of the roadmap.
+README.md is the definitive specification.
+
 The roadmap's categorical series carriers depend on the specified suppliers
 for weakly group-theoretical categories, de-equivariantization, Morita centres
 and normal tensor functors.  This file therefore does not replace those
@@ -11,8 +14,8 @@ carriers by an unconstrained categorical predicate.
 It records the exact output type of the Jordan--Hölder theorem: a length and a
 multiset of finite-group isomorphism classes, with multiplicity.  The carrier
 is anchored to Tau Ceti's implemented group composition series and its
-Jordan--Hölder theorem.  Once the categorical series carrier lands, its factor
-profile is to use this same structure. These proved theorems are sanity
+Jordan--Hölder theorem. The categorical composition-series factor profile
+is to use this same output structure. These proved theorems are sanity
 checks of that output shape and the native group specialization, not
 categorical acceptance theorems.
 
