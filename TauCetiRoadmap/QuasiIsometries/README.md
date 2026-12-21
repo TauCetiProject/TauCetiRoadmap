@@ -281,8 +281,8 @@ in `ripsGraph X r` from `x₀` to `xₙ` (consecutive points may coincide); and 
 
 Prove the **coarse Lipschitz criterion** (`IsCoarselyGeodesicSpaceWith.coarseLipschitzWith`): if
 `X` is `(r, L, C)`-coarsely geodesic and `f : X → Y` has `dist (f x) (f x') ≤ K` whenever
-`dist x x' ≤ r`, then `CoarseLipschitzWith (K * L) (K * C) f` (cornulierHarpe16, Proposition
-3.B.9(1)).
+`dist x x' ≤ r`, then `CoarseLipschitzWith (K * L) (K * C) f` (compare cornulierHarpe16,
+Proposition 3.B.9(1), which assumes a bound at every scale).
 
 Prove **invariance**: if `f : X → Y` is a quasi-isometry and `X` is coarsely geodesic, so is `Y`
 (cornulierHarpe16, Proposition 3.B.7(5)).
@@ -462,7 +462,8 @@ Prove:
 - `dist_le_mul_wordLength`: if `φ : G → X` satisfies `dist (φ g) (φ (g * P.val i)) ≤ K` for all
   `g` and `i`, then `dist (φ g) (φ h) ≤ K * P.wordLength (g⁻¹ * h)`;
 - for a homomorphism `f : G →* H`, a generating family `R` of `H` and finite `ι`, `f` is Lipschitz
-  from `P.WithWordMetric` to `R.WithWordMetric`;
+  from `P.WithWordMetric` to `R.WithWordMetric` (compare cornulierHarpe16, Proposition
+  4.B.10(1));
 - for surjective `f`, `(P.map f hf).wordLength (f g) ≤ P.wordLength g`, and
   `(P.map f hf).wordLength h` is the least `P.wordLength g` over `g` with `f g = h`.
 
@@ -520,7 +521,8 @@ Let `G` act by isometries on a pseudometric space `X` that is `r`-coarsely conne
 be a bounded set with `⋃ g, g • s = Set.univ`. Put `B = Metric.cthickening r s` and
 `S = {g | (g • B ∩ B).Nonempty}`. Prove that `S` generates `G`, and that if `x ∈ g • s`,
 `x' ∈ g' • s` and `dist x x' ≤ r`, then `g⁻¹ * g' ∈ S`. Deduce `Group.fg_of_isCoboundedSMul`: if
-moreover the action is metrically proper, `G` is finitely generated.
+moreover the action is metrically proper, `G` is finitely generated (cornulierHarpe16, Theorem
+4.C.5(1), has this as compact generation, for locally compact groups).
 
 The topological counterpart, for a connected space and an open set whose translates cover it, is
 Tau Ceti's `TauCeti.closure_macbeathGenerators_eq_top`; neither statement contains the other.
@@ -552,8 +554,9 @@ quasi-isometry.
 h • x₀` with `n ≤ L * dist (g • x₀) (h • x₀) + C` and elements `gᵢ` with `xᵢ' ∈ gᵢ • s`, `g₀ = g`,
 `gₙ = h`; by §4.2 each `gᵢ⁻¹ * gᵢ₊₁` lies in `S`. With metric properness `S` is finite, and §3.3
 passes from `P_S` to `P`. (svarc55; milnor68; clayMargalit17, Theorem 7.5; bridsonHaefliger99,
-Proposition I.8.19; loeh17, Proposition 5.4.1; cornulierHarpe16, Theorem 4.C.5(1), for locally
-compact groups.)
+Proposition I.8.19; loeh17, Proposition 5.4.1; cornulierHarpe16, for locally compact groups:
+Theorem 4.C.5(1) is the lemma for the pseudometric pulled back from the orbit, and Proposition
+3.B.9(2) passes to the word metric.)
 
 *Needs:* §§1.4, 2.1, 3.1, 3.3, 3.4, 4.1, 4.2; Mathlib `Group.Generators.ofSet`, `Metric.diam`.
 
@@ -606,9 +609,10 @@ reduces by `Group.Generators.reindex` (§3.1), and with the metric of Mathlib's
 not declared there.
 
 Prove that the condition of the definition then holds for all generating families with finite
-index types (§3.3), that the relation is symmetric and transitive and is reflexive on finitely
-generated groups, and that isomorphic finitely generated groups are quasi-isometric. Prove that a
-finitely generated group is quasi-isometric to the trivial group iff it is finite.
+index types (§3.3; compare cornulierHarpe16, Corollary 4.B.11), that the relation is symmetric
+and transitive and is reflexive on finitely generated groups, and that isomorphic finitely
+generated groups are quasi-isometric. Prove that a finitely generated group is quasi-isometric
+to the trivial group iff it is finite.
 
 *Needs:* §§1.5, 3.1, 3.3; Mathlib `Group.FG`, `Group.fg_iff_nonempty_finite_generators`.
 
@@ -805,7 +809,7 @@ from Mathlib's `Group.Generators` and cite no section of this roadmap.
 - **cornulierHarpe16.** Y. Cornulier and P. de la Harpe, *Metric Geometry of Locally Compact
   Groups*, EMS (2016). Cited in the numbering of arXiv:1403.3796v4: Definitions 3.A.3, 3.A.8,
   3.B.1 and 3.B.5 (coarsely connected and large-scale geodesic spaces), 4.B.2 and 4.C.1,
-  Propositions 3.B.7 and 3.B.9, Theorem 4.C.5.
+  Propositions 3.B.7, 3.B.9 and 4.B.10, Corollary 4.B.11, Theorem 4.C.5.
 - **milnor68.** J. Milnor, *A note on curvature and fundamental group*, J. Differential Geom. 2
   (1968), 1–7.
 - **svarc55.** A. S. Švarc, *A volume invariant of coverings*, Dokl. Akad. Nauk SSSR 105 (1955),
