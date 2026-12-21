@@ -53,8 +53,7 @@ Layer 0 is field theory without valuations. Layer 1 builds the henselization of 
 proves that a flat algebra of finite type over a domain is finitely presented. Layer 2 builds the
 tower and six classes of extensions. Above it the build has two independent branches. Layer 3 proves
 the splitting over henselian fields. Layer 4 proves Krasner's lemma over a henselian, possibly
-incomplete, base, identifies the absolute Galois group of a henselian field of height one with that
-of its completion, and uses approximation to extend the splitting to height one. Layer 5 composes
+incomplete, base and uses approximation to extend the splitting to height one. Layer 5 composes
 valuations and proves the Abhyankar inequality. Layer 6 joins the branches, proving the tameness
 theorem by induction on the height and by descent to subfields of finite transcendence degree.
 
