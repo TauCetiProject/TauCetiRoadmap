@@ -1173,7 +1173,7 @@ quasi-functors identifies those of `C^δ` with those of `C`, regraded, and carri
 5. **A quiver.** Over a field `k`, let `C` be the linear category of the quiver `1 → 2`. For its
    arrow, the homotopy categories of the pretriangulated envelopes of Toën's localization and
    Drinfeld's quotient by the cone identify with the Verdier quotient of
-   `H⁰(pretr C) ≃ Dᵇ(fd kQ)` by that simple module,
+   `H⁰(pretr C) ≃ Dᵇ(fd kQ)` by the simple module at vertex `2`, which is the cone of the arrow,
    equivalent to `Dᵇ(fd k)`; these are bounded derived categories of finite-dimensional right
    modules (§§4.3–4.4).
 6. **Formality in the diagonal grading.** For the `ℤ`-graded category of the Check of §5.4 with
