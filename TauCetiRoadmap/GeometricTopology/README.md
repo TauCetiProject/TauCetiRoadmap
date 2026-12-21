@@ -10214,6 +10214,100 @@ the coordinates of the other vertices.
 - The complete graph `K₅` and the complete bipartite graph `K₃,₃` (dimension `1`) embed in `ℝ³` by
   the moment curve.
 
+### 11.1b Order complexes of finite posets
+
+For a partial order `P`, the pin has the order complex `AbstractSimplicialComplex.orderComplex P`,
+whose faces are the finite nonempty chains of `P`, and for a monotone map `f : P →o Q` the
+simplicial map `AbstractSimplicialComplex.orderComplexMap f`. Write `|Δ P|` for the realization of
+the order complex. This section builds the cell structure of `|Δ P|` indexed by `P` and the
+piecewise-linear comparisons of these realizations that respect it.
+
+*Dual cells.* The support of a point `x ∈ |Δ P|` is a finite nonempty chain, so it has a least
+element, the *least vertex* of `x`. The *dual cell* of `p ∈ P` is the set of points whose least
+vertex is `p`, the union of the open simplices of the chains with least element `p`. Prove that the
+dual cells partition `|Δ P|` and that the dual cell of `p` contains the vertex `p`, so that a set
+`A ⊆ P` is recovered from the union of the dual cells of its elements. For an upper set `A`, prove
+that this union is the realization of the full subcomplex on `A`, the points whose support lies in
+`A`, hence closed, and compact when `P` is finite; for a lower set `A` it is open. Prove that the
+closure of the dual cell of `p` is the realization of the full subcomplex on `Ici p`. For the face
+poset of a simplicial complex ordered by inclusion, `|Δ P|` is the barycentric subdivision and the
+dual cell of a face `σ` is its dual cell in the classical sense, the union of the open simplices of
+the barycentric subdivision whose least face is `σ` (Rourke–Sanderson, *Introduction to
+Piecewise-Linear Topology*, Chapter 2, derived subdivisions); ordered by reverse inclusion, it is
+the open simplex of `σ`.
+
+*Monotone maps.* For `f : P →o Q`, the realization of `orderComplexMap f` pushes barycentric weights
+forward along `f`, adding the weights of vertices with one image. Prove that it sends the least
+vertex of `x` to `f` of the least vertex, so it carries the dual cell of `p` into that of `f p`
+and the dual cells of `f⁻¹ A` into those of `A`. For finite `P` and `Q` it is the restriction of a
+continuous linear map `(P → ℝ) → (Q → ℝ)`, hence PL in ambient barycentric coordinates
+(`TauCeti.IsPLOn`, as in the pinned `PreAbstractSimplicialComplex.PLHomeomorphic`); an order
+isomorphism realizes to a homeomorphism that is PL in both directions and carries cells along it.
+
+*PL comparisons.* For finite posets `P` and `Q`, call a homeomorphism `H : |Δ P| ≃ₜ |Δ Q|`
+*bi-PL* when `H` and `H.symm` agree on the realizations with ambient maps that are PL on the
+coordinate images, the relation of `PLHomeomorphic`, and say that `H` *carries cells along*
+`f : P → Q` when the least vertex of `H x` is `f` of the least vertex of `x`. Prove that both
+notions are closed under identity, inverse (for a bijective `f`, along `f⁻¹`) and composition,
+and that for finite posets a homeomorphism whose forward map is PL is bi-PL, by the pinned inverse
+criterion for maps affine on the simplices of a finite cover.
+
+*Common subdivisions.* Let `B` and `C` be finite posets and `H : |Δ B| ≃ₜ |Δ C|` a bi-PL
+homeomorphism carrying cells along `f : B → C`. Prove that there are a finite poset `R`, a monotone
+`r : R →o B`, a bi-PL homeomorphism `A : |Δ R| ≃ₜ |Δ B|` carrying cells along `r`, and continuous
+linear maps `a : (R → ℝ) → (B → ℝ)` and `d : (R → ℝ) → (C → ℝ)` with `A` the restriction of `a` and
+`H ∘ A` the restriction of `d`; then `H ∘ A` carries cells along `f ∘ r`. Construct `R` from a
+finite subdivision `J` of the coordinate complex of `Δ B` on whose simplices `H` is affine
+(`TauCeti.IsPLOn.exists_isSubdivision_eqOn`): `R` is the face poset of `J` ordered by reverse
+inclusion, `|Δ R|` is the realization of the barycentric subdivision of `J`
+(`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`), and `r` sends a face to
+the least vertex of the carrier of its barycentre. This replaces a PL comparison by two maps linear
+in barycentric coordinates, the base case of the invariance of realizations of truss bundles under
+coarsening (Y. Wei, *Framed combinatorial constructions of embedded manifolds*, transfer thesis,
+Lemma 3.10).
+
+*Linear embeddings with one image.* For finite posets `P` and `Q`, a finite-dimensional real normed
+space `V` and continuous linear maps `φ : (P → ℝ) → V` and `ψ : (Q → ℝ) → V`, injective on the
+coordinates of `|Δ P|` and of `|Δ Q|` and with the same image there, prove that `ψ⁻¹ ∘ φ` is a
+bi-PL homeomorphism `|Δ P| ≃ₜ |Δ Q|`: `ψ` is a closed embedding of the compact realization, and
+the inverse of an injective PL map of a compact polyhedron is PL. It carries cells along `f` when
+any two points with one image have least vertices related by `f`. The statement holds for any two
+precomplexes with finitely many faces on finite vertex types, as `PLHomeomorphic`; it is the
+comparison step of the PL lift through a closed `1`-truss layer (Wei, *loc. cit.*).
+
+**Checks.**
+- *An edge.* For `P = {0 < 1}`, `|Δ P|` is an edge; the dual cell of `1` is the vertex `1` and that
+  of `0` is the edge without the vertex `1`, whose closure is the whole edge, the full subcomplex
+  on `Ici 0 = P`. The lower set `{0}` has open cells and the upper set `{1}` closed ones.
+- *A triangle.* For the face poset of a triangle `t` ordered by inclusion, the dual cell of `t` is
+  its barycentre, the dual cell of an edge `e` is the segment from the barycentre of `e` to that of
+  `t` without its endpoint at `t`, and the dual cell of a vertex `v` is its open star in the
+  barycentric subdivision, the quadrilateral with vertices `v`, the barycentres of the two edges at
+  `v` and that of `t`, without its two sides through the barycentre of `t`; ordered by reverse
+  inclusion, the dual cell of `t` is the open triangle.
+- *Monotonicity is needed.* For `P = {0 < 1}` and the two-element antichain `{a, b}`, the map
+  `0 ↦ a`, `1 ↦ b` sends the chain `{0, 1}` to `{a, b}`, which is not a chain, so it induces no
+  map of order complexes. Collapsing `P` to a point is monotone and sends both dual cells into the
+  one dual cell of the point.
+- *Bi-PL without carrying cells.* For `P = Q = {0 < 1}`, `ψ` the identity of `ℝ²` and `φ` the swap
+  of coordinates, the images agree and `ψ⁻¹ ∘ φ` is the flip of the edge. It is bi-PL but carries
+  cells along no map `f`: the vertices force `f 0 = 1` and `f 1 = 0`, the midpoint `f 0 = 0`.
+- *A non-linear comparison.* The PL homeomorphism `H` of the edge `|Δ {0 < 1}|` that fixes its
+  vertices and sends the midpoint to the point of weight `1/3` on `0` carries cells along the
+  identity but is not linear in barycentric coordinates. Subdividing at the midpoint `m`, `R` has
+  five elements, the vertices `0`, `m`, `1` and the edges `[0, m]`, `[m, 1]` of the subdivided edge,
+  each edge below its vertices, and `r` sends the vertex `1` to `1` and every other element to `0`.
+
+*Needs:* §1.6, §11.1; Tau Ceti `AbstractSimplicialComplex.orderComplex`,
+`AbstractSimplicialComplex.orderComplexMap`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
+`PreAbstractSimplicialComplex.PLHomeomorphic`, `TauCeti.IsPLOn`,
+`TauCeti.IsPLOn.exists_isSubdivision_eqOn`,
+`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`,
+`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`,
+`AbstractSimplicialComplex.isClosedEmbedding_restrictInclusion_realizationMap`; Mathlib
+`IsChain`, `IsUpperSet`, `IsLowerSet`, `closure`, `ContinuousLinearMap`.
+
 ### 11.2 Triangulations and PL structures in dimension three
 
 Prove Moise's theorems: every topological `3`-manifold is triangulable, `TauCeti.IsTriangulable`,
