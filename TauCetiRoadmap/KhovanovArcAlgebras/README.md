@@ -21,7 +21,7 @@ every commutative ring, a quasi-hereditary algebra over every field with standar
 modules and Cartan matrix `C(q) = D(q) D(q)ᵀ` for the explicit `q`-decomposition matrix `D(q)`, and
 a Koszul algebra. The idempotent truncation of `K_Λ` at the weights of maximal defect is the
 generalized Khovanov algebra `H_Λ`, and `K_Λ` is recovered from it as the endomorphism algebra of
-the truncated projectives (the double centralizer property). For `n > 0`, `Hⁿ` itself has infinite
+the truncated projectives (the double centralizer property). For `n > 0`, `Hⁿ` over a field itself has infinite
 global dimension.
 
 The roadmap also builds bigraded Hochschild homology for internally graded algebras: Hochschild
