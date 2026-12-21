@@ -1,10 +1,10 @@
-[[section]]
-key = "ArithmeticGaloisDuality.D7.6a"
-from_fp = "8a6e9f5e4f64"
-to_fp = "080b53644a05"
-fp_rule = 1
+[[roadmap]]
+roadmap = "ArithmeticGaloisDuality"
 kind = "editorial"
-note = "Milne locator corrected from p. 56 to pp. 56–57"
+fp_rule = 1
+sections = 87
+digest = "e3e5d73ae20349c148be3438822eea43ca88040c390c76af6fcce06d6abefa74"
+note = "opening material names the new last Layer R02.7; D7.6a: Milne locator now pp. 56–57"
 
 [[roadmap]]
 roadmap = "ProfiniteCohomology"
