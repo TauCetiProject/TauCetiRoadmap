@@ -640,20 +640,19 @@ A PL manifold is a charted space `M` with `HasGroupoid M (TauCeti.PLGroupoid I)`
 Euclidean or half-space model; a PL map is the pinned `TauCeti.IsPLMap`, piecewise affine in
 charts of the maximal PL atlases. The pin has the compact comparison on coordinate spaces
 (`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`: a map PL on a compact subset of `ι → ℝ` is
-piecewise affine there with finitely many cells), products of PL manifolds
-(`TauCeti.hasGroupoid_PLGroupoid_prod`), open subsets (Mathlib's
+piecewise affine there with finitely many cells) and on finite-dimensional real normed spaces
+(`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional`: for `f : E → F` and a
+compact `K ⊆ E`, `TauCeti.IsPLOn f K` implies `TauCeti.IsPiecewiseAffineOn f K`), products of PL
+manifolds (`TauCeti.hasGroupoid_PLGroupoid_prod`), open subsets (Mathlib's
 `TopologicalSpace.Opens.instHasGroupoid` with the pinned closure of `TauCeti.PLGroupoid I` under
-restriction), composition of PL maps (`TauCeti.IsPLMap.comp`) and the inverse criterion for maps
-affine on the simplices of a finite cover
-(`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`). Prove what it lacks: the compact
-comparison for finite-dimensional real normed spaces `E, F`, a map `f : E → F` and a compact
-`K ⊆ E`, that `TauCeti.IsPLOn f K` implies `TauCeti.IsPiecewiseAffineOn f K`, by transport along
-continuous linear equivalences with coordinate spaces, which carry convex polyhedra to convex
-polyhedra and affine maps to affine maps (Rourke–Sanderson, Chapter 2, local and finite
-polyhedral descriptions); that boundaries of PL manifolds are PL; that a PL homeomorphism between
-PL manifolds has a PL inverse (finite polyhedral neighbourhoods in charts, inversion on their
-image cells by the pinned criterion); and that gluing along a PL homeomorphism of boundaries with
-PL collars produces a PL manifold, parallel to Layer 1.3.
+restriction), the PL structure on the boundary of a PL manifold with boundary
+(`TauCeti.hasGroupoid_PLGroupoid_boundary`), composition of PL maps (`TauCeti.IsPLMap.comp`), PL
+inverses of PL homeomorphisms between PL manifolds whose model has convex polyhedral range
+(`TauCeti.IsPLMap.symm`, which covers the Euclidean and half-space models) and the inverse
+criterion for maps affine on the simplices of a finite cover
+(`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`). Prove what it lacks: that gluing
+along a PL homeomorphism of boundaries with PL collars produces a PL manifold, parallel to Layer
+1.3.
 
 - The forgetful map from PL to topological manifolds is
   `TauCeti.PLGroupoid_le_continuousGroupoid`.
@@ -709,6 +708,8 @@ PL collars produces a PL manifold, parallel to Layer 1.3.
 
 *Needs:* Tau Ceti `TauCeti.PLGroupoid`, `TauCeti.IsPLOn`, `TauCeti.IsPiecewiseAffineOn`,
 `TauCeti.IsPLMap`, `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`,
+`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional`,
+`TauCeti.hasGroupoid_PLGroupoid_boundary`, `TauCeti.IsPLMap.symm`,
 `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`; Mathlib `HasGroupoid`,
 `ContinuousLinearEquiv`, finite-dimensional compactness.
 
@@ -989,12 +990,9 @@ composition with open embeddings and products, prove:
 
 - **Composition.** If `f : N → M` is locally flat with model `F × F'` and `g : M → P` is
   locally flat with model `(F × F') × G'`, then `g ∘ f` is locally flat with model
-  `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. Route: a slice chart `ψ` of
-  `P` for `g` at `g(f(x))`, shrunk so that its target is `V × B` with `0 ∈ B`, restricts along
-  `V × {0}` to a chart `θ` of `M` with source `g⁻¹(ψ⁻¹(V × B))`; for any slice chart `φ` of `M`
-  for `f` at `f(x)`, `((φ ∘ θ⁻¹) × id_B) ∘ ψ`, on the points whose first coordinate lies in
-  `θ(θ.source ∩ φ.source)`, is a slice chart of `P` for `g ∘ f`; so the chart-compatibility
-  hypothesis of the pinned `TauCeti.IsLocallyFlat.comp` is derivable.
+  `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. This is the pinned
+  `TauCeti.IsLocallyFlat.comp`, which assumes no compatibility between the flattening charts of
+  `f` and `g`.
 - **Codimension-one collaring.** A locally flat embedding of an `(n−1)`-manifold into an
   `n`-manifold is locally bicollared (`TauCeti.IsLocallyBicollared`), and a two-sided locally
   flat closed hypersurface is globally bicollared (Brown, *Locally flat imbeddings of
@@ -1075,13 +1073,15 @@ composition with open embeddings and products, prove:
   `TauCeti.BrownBicollaring n`, proved as `TauCeti.brownBicollaring` for every `n` through
   Jordan–Brouwer separation, so that a locally flat `n`-sphere in `Sⁿ⁺¹` is bicollared in every
   dimension, `n = 0` included; and the collar theorem for compact boundaries
-  `TauCeti.IsLocallyCollared.isCollared`. Prove the remaining general statements of Brown,
-  *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorems 1 and 2:
-  a locally flat embedding of a closed connected `(n−1)`-manifold `N` into a connected
-  `n`-manifold `M` whose image separates `M` is bicollared, with the two sides of the bicollar in
-  the two complementary components; and the boundary of every topological manifold with compact
-  boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem). *Needs:* Mathlib
-  `Topology.IsEmbedding`, `IsPreconnected`.
+  `TauCeti.IsLocallyCollared.isCollared`, with its manifold form
+  `TauCeti.isCollared_subtypeVal_boundary`: the boundary of a Hausdorff manifold with compact
+  boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem, Brown, *Locally flat
+  imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorem 2). Prove Brown's
+  Theorem 1 in the language of local flatness: a locally flat embedding of a closed connected
+  `(n−1)`-manifold `N` into a connected `n`-manifold `M` whose image separates `M` is bicollared,
+  with the two sides of the bicollar in the two complementary components, by the pinned
+  equivalence with local bicollaring and `TauCeti.IsLocallyBicollared.exists_isBicollar`.
+  *Needs:* Mathlib `Topology.IsEmbedding`, `IsPreconnected`.
 
 **Checks.**
 - *Composite of axes.* For the `90°` rotation of the axis `ℝ × {0} ⊂ ℝ²` and `ℝ² × {0} ⊂ ℝ³`, the
