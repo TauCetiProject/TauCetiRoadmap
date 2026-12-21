@@ -59,9 +59,9 @@ develops, and the regular cell complexes stratified in FiniteStratifications.
 - *Thinness* follows Björner. For a finite poset `P`, `P̂` is `P` with a new least element `0̂` and
   a new greatest element `1̂` (Mathlib's `WithBot (WithTop P)`). A graded poset is *thin* if every
   interval `[x, z]` of rank `2` has exactly four elements. Thinness is always asked of `P̂`, and the
-  intervals involving `0̂` and `1̂` count: thinness of `P̂` is not a condition on the intervals of `P`
-  alone. The unaugmented condition used in Douglas–Dorn, Lemma 3.27, is the internal thinness of
-  §3.1, which needs the end-rank conditions beside it.
+  intervals involving `0̂` and `1̂` count: thinness of `P̂` is not a condition on the intervals of
+  `P` alone. The unaugmented condition used in Dorn–Douglas, Lemma 3.3.23, is the internal thinness
+  of §3.1, which needs the end-rank conditions beside it.
 - *Shellings* are of finite simplicial complexes; dimension of a face is its cardinality minus
   one, *facets* are maximal faces, *ridges* are faces of dimension `d − 1` in a complex pure of
   dimension `d` (Tau Ceti `PreAbstractSimplicialComplex.IsPure`).
@@ -149,14 +149,14 @@ all cells `Σ n, cell C n` with the face order. Prove:
 ### 2.1 The order complex of the face poset
 
 Let `C` be a finite regular CW complex in a Hausdorff space `X`, with face poset `P`. Prove that
-there is a homeomorphism `h : |Δ(P)| ≃ₜ C` such that, for every cell `c`, `h` carries
-`|Δ(P_≤c)|` onto `closedCell c`, `|Δ(P_<c)|` onto `cellFrontier c`, and the points whose support
-has maximum `c` onto `openCell c` (Douglas–Dorn, Proposition 1.206(3), stated in the entrance
-order). Construct `h` by induction on dimension: a homeomorphism of `|Δ(P_<c)|` onto the sphere
-`cellFrontier c`, compatible with those already chosen on its closed cells, extends to the cone
-`|Δ(P_≤c)|`, which is the cone on `|Δ(P_<c)|` with apex `c`, by coning into the closed ball through
-`map c`. The choices are explicit: the homeomorphism depends on the
-characteristic maps and on the radial structure of the ball.
+there is a homeomorphism `h : |Δ(P)| ≃ₜ C` such that, for every cell `c`, `h` carries `|Δ(P_≤c)|`
+onto `closedCell c`, `|Δ(P_<c)|` onto `cellFrontier c`, and the points whose support has maximum `c`
+onto `openCell c` (Dorn–Douglas, Proposition 1.3.15(3), stated for the fundamental poset, in the
+entrance order). Construct `h` by induction on dimension: a homeomorphism of `|Δ(P_<c)|` onto the
+sphere `cellFrontier c`, compatible with those already chosen on its closed cells, extends to the
+cone `|Δ(P_≤c)|`, which is the cone on `|Δ(P_<c)|` with apex `c`, by coning into the closed ball
+through `map c`. The choices are explicit: the homeomorphism depends on the characteristic maps and
+on the radial structure of the ball.
 
 Prove also: an isomorphism of face posets of two finite regular CW complexes induces a
 homeomorphism carrying each closed cell onto the corresponding closed cell, through the
@@ -181,7 +181,7 @@ homeomorphisms on finite closed covers; GeometricTopology §11.1.
 ### 2.2 Recognition of face posets
 
 For a finite poset `P` prove that the following are equivalent (Björner 1984, Prop. 3.1;
-Douglas–Dorn, Proposition 1.206(1)–(2), stated in the entrance order):
+Dorn–Douglas, Proposition 1.3.15(1)–(2), stated for the fundamental poset, in the entrance order):
 
 1. `P` is isomorphic to the face poset of a finite regular CW complex in a Hausdorff space;
 2. for every `x ∈ P`, `|Δ(P_<x)|` is homeomorphic to a sphere (of dimension `−1` when `x` is
@@ -388,10 +388,12 @@ equivalence up to relabeling (`Subdivision/Stellar/*`); GeometricTopology §11.3
   Chapter III: regular complexes are normal, and the triangulation of regular complexes.
 - C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
   Chapters 1–3.
-- C. L. Douglas and C. Dorn, *Framed combinatorial topology*, arXiv:2112.14700v1, §1.3 with
-  Proposition 1.206 (regular cell complexes and cellular posets, in the entrance order), and
-  Lemma 3.27 with Proposition 3.28 and Terminology 3.29 (use of thin shellable face posets, with
-  the unaugmented thinness condition).
+- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, book version, cited by its
+  chapter.section.item numbering (arXiv:2112.14700 is an earlier version, numbered differently):
+  §1.3 with Definition 1.3.13 and Proposition 1.3.15 (regular cell complexes and cellular posets,
+  for the fundamental poset, in the entrance order), and Lemma 3.3.23 with Proposition 3.3.19 and
+  Terminologies 3.3.20–3.3.22 (use of thin shellable face posets, with the unaugmented thinness
+  condition).
 - A. Björner, *Shellable and Cohen–Macaulay partially ordered sets*, Trans. Amer. Math. Soc. 260
   (1980), 159–183: shellability of order complexes and its behaviour under links and joins.
 - M. L. Wachs, *Poset topology: tools and applications*, IAS/Park City Mathematics Institute

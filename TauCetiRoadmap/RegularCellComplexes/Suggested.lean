@@ -28,7 +28,7 @@ dimension `d - 1` is the unit sphere of `EuclideanSpace ℝ (Fin d)`, empty for 
 
 Thinness follows Björner: for a finite poset `P`, the augmented poset `P̂` is
 `WithBot (WithTop P)`, and `P̂` is thin when every interval of rank two has four elements. The
-intervals with an endpoint `⊥` or `⊤` count. The unaugmented form of Douglas–Dorn, internal
+intervals with an endpoint `⊥` or `⊤` count. The unaugmented form of Dorn–Douglas, internal
 diamonds only, is `IsThinInterior`; it is strictly weaker, since the two-element chain satisfies it
 while its augmentation is not thin (README §3.1, Checks), and the form used by
 `isCombinatorialSphere_orderComplex_of_isThinInterior` adds both end-rank conditions.
@@ -224,8 +224,8 @@ def IsThin (Q : Type*) [PartialOrder Q] : Prop :=
   ∀ x z : Q, (∃ y, x ⋖ y ∧ y ⋖ z) → Nat.card (Icc x z) = 4
 
 /-- 3.1 Internal diamonds only: the rank-two intervals of `P` itself have four elements, that is,
-`IsThin` asked of `P` and not of its augmentation. This is the unaugmented thinness of Douglas–Dorn
-(Terminology 3.29, used in their Proposition 3.28); it says nothing at the end ranks. -/
+`IsThin` asked of `P` and not of its augmentation. This is the unaugmented thinness of Dorn–Douglas
+(Terminology 3.3.22, used in their Proposition 3.3.19); it says nothing at the end ranks. -/
 def IsThinInterior (P : Type*) [PartialOrder P] : Prop :=
   IsThin P
 
@@ -258,7 +258,7 @@ theorem isCombinatorialSphere_orderComplex [Nonempty P] (d : ℕ)
       ∃ _ : CWComplex (Set.univ : Set (Realization (orderComplex P))), IsPLCellDecomposition P := by
   sorry
 
-/-- 3.2 Björner's proposition with the unaugmented thinness of Douglas–Dorn, as a corollary: in
+/-- 3.2 Björner's proposition with the unaugmented thinness of Dorn–Douglas, as a corollary: in
 positive dimension, internal diamonds and both end-rank conditions with a shelling give a
 combinatorial sphere and a PL regular cell decomposition of `|Δ(P)|` with face poset `P`. -/
 theorem isCombinatorialSphere_orderComplex_of_isThinInterior [Nonempty P] (d : ℕ)
