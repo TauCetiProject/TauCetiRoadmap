@@ -713,6 +713,36 @@ along a PL homeomorphism of boundaries with PL collars produces a PL manifold, p
 `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`; Mathlib `HasGroupoid`,
 `ContinuousLinearEquiv`, finite-dimensional compactness.
 
+### 1.6a PL collars and marked control
+
+Let `K` be a finite simplicial complex whose realization is a compact PL `n`-manifold with
+boundary, the boundary being the realization of the boundary subcomplex. Prove that the boundary
+has a PL collar: a PL embedding `c : ∂|K| × [0, 1] → |K|` with `c (x, 0) = x` whose image is a
+neighbourhood of `∂|K|`, constructed in the second derived subdivision as the simplicial
+neighbourhood of the boundary (Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3,
+Corollary 3.17). For a subcomplex `L` whose realization is a neat PL submanifold, meaning
+`|L| ∩ ∂|K| = ∂|L|` and the link pair in `(|K|, |L|)` of every point of `∂|L|` is the standard
+half pair, prove that there is such a collar with `c⁻¹ (|L|) = ∂|L| × [0, 1]`.
+
+*Gluing with supplied collars.* Given compact PL manifolds `M₁`, `M₂`, a PL homeomorphism
+`φ : B₁ → B₂` between unions of boundary components and PL collars of `B₁` and `B₂`, prove that
+the pushout `M₁ ∪_φ M₂` is a PL manifold whose atlas restricts to the given atlases on `M₁` and
+`M₂`, and that the two inclusions are PL embeddings meeting in the image of `B₁`. Gluing takes
+the collars as data; existence of collars is the first paragraph.
+
+*Needs:* §§1.6, 11.1, 11.1a; Tau Ceti `Geometry/Manifold/Boundary/Collar/Pushout.lean`,
+`Geometry/Manifold/PLGroupoid/Boundary.lean`.
+
+**Checks.**
+
+- `[0, 1]²` triangulated by two triangles: the collar of the boundary square is the closed
+  annulus between the square and a smaller concentric square, and its image is a neighbourhood
+  of the boundary.
+- *The marked pair (disc, diameter).* The collar restricts on the diameter to collars of its two
+  endpoints in the diameter.
+- Gluing two copies of `[0, 1]` along `{1}` with the identity gives `[0, 2]` with its standard PL
+  structure, each inclusion an embedding onto `[0, 1]` or `[1, 2]`.
+
 ### 1.7 Compact smooth surfaces
 
 Consume Layer 11.2.1 for the uniqueness up to isotopy of smooth structures on surfaces, the
