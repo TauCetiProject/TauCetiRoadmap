@@ -1,0 +1,290 @@
+# Roadmap: local conditions on Galois parameters for L-algebraic representations
+
+**Summary.** Let G be a connected reductive group over a number field F, let π be an L-algebraic automorphic representation of G, and let p be a prime. Fix a field isomorphism ι from ℂ to ℚ̄_p. In [Conjecture 3.2.1 (arXiv:1009.0785)](https://arxiv.org/abs/1009.0785), Buzzard and Gee predict that there is a continuous Galois representation `ρ : Gal(F̄/F) → ᴸG(ℚ̄_p)` associated to π. Its composite with the projection to `Gal(F̄/F)` must be the identity. This roadmap defines the three local conditions that ρ must satisfy in terms of π. At almost every finite place v away from p, the restriction of ρ to the local Weil group must agree up to dual-group conjugacy with the unramified parameter of π_v transported by ι. At every place above p, ρ must be de Rham. With our sign convention, each labelled Hodge–Tate cocharacter of ρ is the negative of the corresponding infinitesimal character of π at infinity, under the identification given by the dual root datum. At each real place v, the Langlands parameter of π_v determines the conjugacy class of the image under ρ of complex conjugation at v.
+
+We give tests for all three conditions. The finite test uses sums over cosets and one geometric Frobenius. The real test uses membership in an explicit real packet followed by evaluation on the diagonal of the complexified Deligne torus. The p-adic test compares a full grading under conjugation by the connected dual group. The later comparison targets prove the equivalences with the corresponding intrinsic descriptions and the invariance of these tests under changes of choices. The existence of a global parameter satisfying them is a conjecture outside this roadmap.
+
+ReductiveGroupsPartII supplies based root data, the pinned dual and its Galois action. AutomorphicFormsOnReductiveGroups supplies the representation spaces and the infinitesimal character. SmoothRepresentationsOfLocalGroups supplies the level Hecke action and normalized Satake theory. LanglandsParametersAndPacketsDictionary supplies parameters over the Galois and Weil groups and the real-parameter involution. PadicPeriodRings supplies the completed coefficient fields and period rings.
+
+Layer 1 fixes the groups, local restrictions and labels. Layer 2 presents the input representations with their local factors. Layers 3, 4 and 5 construct the good finite, real and p-adic tests independently. Layer 6 assembles the local predicates. Layer 7 proves the comparisons with the intrinsic constructions.
+
+## Conventions
+
+Write `Γ_K` for the absolute Galois group. For each number field `F` choose an algebraic closure `F̄`. Use actual connected reductive `G/F` without quasi-splitness at the bad places or infinity. Use the full real point groups with maximal compact subgroups including their component groups. All automorphic and Harish-Chandra modules are complex. Right translation is `R(g)f(x) = f(xg)`. Parabolic induction is normalized by the positive square root of the modulus. The Harish-Chandra isomorphism uses the linear Weyl action with the half-sum already incorporated in the infinitesimal parameter.
+
+Fix an embedding `a : ℚ̄ → ℂ`, a prime `p`, and an abstract field isomorphism `ι : ℂ ≃ ℚ̄_p`. Write `a_p = ι ∘ a`. Transport points of the dual group using this coefficient convention. No continuity of `ι` is assumed. Following [Shin, §1.4 and Remark 3.1.3], we send a uniformizer to geometric Frobenius and give the p-adic cyclotomic character Hodge–Tate weight −1. Thus the comparison in [BG, Remark 3.2.3] reads `μ_j = −λ_σ` after transport of the infinitesimal character `λ_σ` as in §1.3. We retain all three local conditions of [BG, Conjecture 3.2.1].
+
+## Layer 1: L-groups, localizations and labels
+
+### 1.1 Pinned data and sections
+
+For `G` as above take a pinned split connected reductive dual with a specified identification of its based root datum with the dual of the absolute based root datum of `G`. Use the Galois action induced from `G` under that identification and the pinning, factoring through a finite quotient. A presentation can carry these choices with proofs of the identification and compatibility. In particular the action is determined on the pinning and based root datum. Use the supplied integral model after base change for the canonical construction.
+
+For every coefficient field `R` under consideration use `Ĝ(R) ⋊ Γ_F` with the pinned action. Expose representatives of the supplied continuous Galois parameters at `R = ℚ̄_p` with `pr ∘ ρ = id`, and the quotient by conjugation by `Ĝ(R)`. Relate a representative to the continuous crossed cocycle `g ↦ ρ(g).left`. Identify its topology using the point topology on `Ĝ(R)` and the profinite topology on `Γ_F`. Prove that gauge change agrees with conjugation by `(h,1)`. Include projection to every finite Galois form through which the action factors. [BG, §2.1.]
+
+*Needs:* ReductiveGroups §7.2. ReductiveGroupsPartII §§RG2.5.1, RG2.5.2. LanglandsParametersAndPacketsDictionary §3.3. Tau Ceti `TauCeti.CrossedCocycle.semidirectHomEquiv` and `TauCeti.CrossedCocycle.continuousSubMulAction`.
+
+**Checks.** On split GLₙ the first coordinate is an ordinary representation. For a quadratic norm-one torus the nontrivial component acts by inversion. Arbitrary homomorphisms with nonidentity projection fail the section law.
+
+### 1.2 Restriction to a place
+
+For a place `v` and an embedding `e_v : F̄ → F̄_v` over the completion map, construct `d_v : Γ_{F_v} → Γ_F`. Include the real and complex cases. Identify the local based root datum of `G_v` with the restriction of the global datum by base changing a geometric Borel pair. Prove equivariance and independence of the Borel pair under the canonical based identifications. Construct the local L-group homomorphism over `d_v`, identify the local point group with the pullback, and restrict a representative `ρ` to a section `ρ_v` there. Prove compatibility with coefficient change, with conjugation and with projection to a finite form. For a real place the image of the nontrivial element under `d_v` must satisfy the existing predicate for complex conjugation at `v`.
+
+Prove the formula for replacement of `e_v` by `e_v ∘ γ`, `γ ∈ Γ_F`. Transport the root data by the same change. The decomposition map becomes `γ⁻¹ d_v(·) γ`, and the comparison of sections uses `ρ(γ)` and the pinned action of `γ`. After transporting the pinned identification the residual conjugation is by an element of the dual group.
+
+*Needs:* §1.1. ArithmeticGaloisRepresentations §§2.1, 4.1. ReductiveGroupsPartII §§RG2.5.1, RG2.5.2. LanglandsParametersAndPacketsDictionary §§0.1, 0.3.
+
+**Check.** For `G = Res_{E/F} 𝔾_m` and `E/F` quadratic the action swaps two coordinates at an inert prime and fixes both at a split prime.
+
+### 1.3 Archimedean and p-adic labels
+
+For every field isomorphism `b : F̄ ≃ ℚ̄`, use `a ∘ b` and `a_p ∘ b` to construct a place `w | ∞`, a place `v | p`, and maps
+`e_w : F̄ → F̄_w`, `σ : F̄_w ≃ ℂ`, `e_v : F̄ → F̄_v`, `j : F̄_v ≃ ℚ̄_p`
+with `σ ∘ e_w = a ∘ b` and `j ∘ e_v = a_p ∘ b`. The two local isomorphisms are continuous in the induced local topologies. Construct these diagrams by completion and extension to algebraic closures, giving existence and the change-of-choice formula. Use the embeddings belonging to the label. An independently preselected prolongation to `F̄` need not be the prolongation induced by `b`.
+
+Identify the Weyl orbits of geometric weights at the two places via the absolute character lattice over `F̄`. Construct the map from the archimedean quotient back to this absolute quotient and then out to the p-adic quotient, as in the corrected [BG, Remark 3.2.3]. Use the dual root datum to identify the latter with conjugacy classes of dual cocharacters. Establish transport under change of compatible diagrams.
+
+*Needs:* §§1.1, 1.2. ReductiveGroups §§4.3, 7.1, 7.2. PadicPeriodRings §2.1.
+
+**Check.** A complex place has two embeddings. The two induced labels can have distinct weights even when the underlying infinite place is the same.
+
+## Layer 2: automorphic representations with local factors
+
+### 2.1 The factored presentation
+
+Construct the presentation used in [BG, §3.1]. Take a family of actual irreducible admissible Harish-Chandra modules at the infinite places and smooth irreducible admissible representations at the finite places. Outside a finite set take nonzero spherical reference vectors for the compact subgroups of an adelic integral model. Form its restricted tensor product with the finite tensor product of the infinite factors. Construct the `(𝔤,K_∞) × G(𝔸_f)` action by finite-stage formulas and prove compatibility with the transition maps. Require the resulting module to be an irreducible admissible subquotient of the space of automorphic forms using the supplied occurrence predicate. Include the module isomorphism when a separate global carrier is used.
+
+Construct restriction to each given factor, the map forgetting the presentation, and transport under local isomorphisms carrying the reference lines to one another almost everywhere. Prove invariance of occurrence under such transport and rescaling, using the chosen scalars to construct the isomorphism. No square-integrability, cuspidality, regularity or unitarity condition is imposed.
+
+*Needs:* AutomorphicFormsOnReductiveGroups §§2.1, 3.2, 3.4. AdelicAlgebraicGroups §§1.1, 3.1. SmoothRepresentationsOfLocalGroups §SR.0.4. ArithmeticLocallySymmetricSpaces §ALS.F.6.
+
+**Check.** The constant functions give a factored occurrence of the trivial representation. The full archimedean group need not preserve the space of compact-finite vectors.
+
+### 2.2 L-algebraicity and the integral weight class
+
+Apply the local predicate `IsLAlgebraic` to every infinite factor. For each embedding of the algebraic closure of the completion into ℂ, expose the infinitesimal weight class of the factor as a Weyl orbit in the complexification of the character lattice. For a complex place use both direct summands of the complexified real Lie algebra. For integral parameters produce the unique orbit in the actual character lattice mapping to this orbit. Prove independence under isomorphism and change of geometric torus and positive system. Expose the individual classes for later transport in §5.2. [BG, §2.3 and Definition 3.1.1.]
+
+*Needs:* §2.1. AutomorphicFormsOnReductiveGroups §§2.2, 5.1. ReductiveGroups §§4.3, 7.1, 7.2.
+
+**Checks.** The trivial module of real GL₂ has infinitesimal parameter `(1/2,−1/2)` up to permutation and fails the test. Its twist by `|det|^(1/2)` passes. The trivial and sign characters of real GL₁ both have weight zero.
+
+## Layer 3: the unramified test
+
+### 3.1 A spherical character on double cosets
+
+Let `k = F_v` be nonarchimedean. Say that the local pair is unramified if the group is quasi-split and splits over a finite unramified extension, and the representation has nonzero fixed vectors under a hyperspecial subgroup. Take such a subgroup `K` from a reductive integral model. Take a rational Borel pair `B = TN` compatible with `K`, so that `G(k) = B(k)K`, and work with the abstract dual torus points `T̂(ℂ) = Hom(X_*(T), ℂˣ)` given by the cocharacter lattice. The identification with the torus of a pinned dual group first enters §3.2.
+
+For `b ∈ B(k)` let `ν(b) ∈ X_*(T)^{Γ_k}` be given by pairing with every geometric character of `T` and taking the normalized valuation of that character on the torus projection of `b` over an unramified splitting field. A uniformizer has valuation +1. For `t ∈ T̂(ℂ)` put
+`f_t(bk₀) = δ_B(b)^(1/2) · ν(b)(t)` for `k₀ ∈ K`,
+using `X_*(T) = X^*(T̂)` and `δ_B(b) = |det(Ad(b) on Lie N)|_k`. Prove independence of the splitting extension and of the Iwasawa decomposition. Both characters of `B(k)` here are trivial on the compact intersection with `K`.
+
+Define the normalized Satake relation between the local representation and `t` by requiring, for every `g ∈ G(k)` and every `u ∈ π_v^K`,
+
+```text
+∑_{xK ∈ KgK/K} π_v(x) u = (∑_{xK ∈ KgK/K} f_t(x)) u.
+```
+
+Prove finiteness and independence of coset representatives, the equivalence to equality on the level Hecke algebra with volume of `K` equal to one, and invariance under representation isomorphism. The nonzero fixed-space requirement is essential. Retain the choice of good data in this relation. The orbit classification is a separate comparison in §7.2. [BG, §2.2.]
+
+*Needs:* §2.1. SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.1.2. ReductiveGroupsPartII §§RG2.1.1, RG2.3.1, RG2.4.4. AdelicAlgebraicGroups §2.2.
+
+**Checks.** A character of `GL₁(k)` gives `t = π_v(ϖ)`. For split GL₂ and `diag(ϖ,1)` compute the scalar `√q · (t₁ + t₂)` using the upper triangular Borel. The trivial representation gives `q + 1` at the unordered pair `q^(1/2), q^(−1/2)`.
+
+### 3.2 Matching the entire unramified Weil homomorphism
+
+Use the Borel pair to identify this dual torus with the pinned dual torus of §1.1. For a good finite place away from p define matching by existence of the data of §3.1 satisfying its relation and the following two requirements.
+
+- The dual coordinate of `ρ_v` on inertia is trivial.
+- For a lift `Φ` of **geometric** Frobenius, one element of `Ĝ(ℚ̄_p)` conjugates `ρ_v(Φ)` to `(ι(t), Φ)` in the local Galois-form L-group.
+
+Give the equivalent formulation on the full local Weil group. Use the map `n : W_k → ℤ` which is +1 on geometric Frobenius, the negative of an arithmetic degree. In the unramified quotient take `(t, Fr_geom)^n(w)` and pair its dual coordinate with the **actual** Galois image of `w` to obtain `r_t(w)`. Prove multiplicativity because inertia acts trivially on the dual group. Changing coefficients by `ι` gives a continuous map in this case since the first coordinate factors through the discrete degree. No general continuous change of coefficients along `ι` is available.
+
+Show that the conditions are independent of the lift and equivalent to the existence of a single dual element conjugating `ρ_v|W_k` to `ι(r_t)` on all of `W_k`. Use the inertia kernel and the cyclic quotient. Include invariance under twisted torus conjugation, conjugating `ρ`, and simultaneous change of the localization data. Do not pass to a semisimplification. [BG, §§2.2, 3.2 and Remark 3.2.5.]
+
+*Needs:* §§1.2, 3.1. ArithmeticGaloisRepresentations §2.9. LanglandsParametersAndPacketsDictionary §§0.1, 0.3.
+
+**Checks.** An unramified split torus gives equality on geometric Frobenius. A ramified character agreeing there fails the inertia test. For an unramified quadratic norm-one torus, conjugating the Frobenius element by a dual point changes its coordinate by a square.
+
+## Layer 4: the real test
+
+### 4.1 The relative discrete series relation
+
+Work with a real connected reductive group `M`, including its full group of real points. Take an L-algebraic real parameter for `M` in the sense of LanglandsParametersAndPacketsDictionary §3.4. Require its image in the Galois-form L-group to be contained in no proper L-Levi. Write `r(j) = (u,c)`, with `c` complex conjugation. Define a relation with an irreducible admissible module `D` by these conditions.
+
+- `D` is essentially square-integrable modulo the split centre. Allow a positive real character twist and use a unitary realization of the twisted module.
+- Its infinitesimal character is the orbit of the first exponent of `r|ℂˣ` under the dual root-datum identification, using the chosen complex embedding.
+- For every real cocharacter `a : 𝔾_m → Z(M)°`, the action of `a(−1)` is the scalar `â(u)`, where `â` is the corresponding Galois-invariant algebraic character of `M̂`. This character exists since the central cocharacter pairs trivially with the roots. The central element has finite order and acts through the full maximal compact subgroup.
+
+Prove that these tests match the infinitesimal and radical characters in [AV, Proposition 4.6 and Definition 6.6]. The radical is the connected centre. Its character on the real identity component is fixed by its differential. Its components are represented by signs from the maximal real split subtorus. Compute each sign by pushing the parameter to the split GL₁ L-group along `â` and using the image of `j` in the abelianization. Prove invariance under dual conjugation and module isomorphism.
+
+*Needs:* AutomorphicFormsOnReductiveGroups §§2.2, 2.4. ReductiveGroups §§4.3, 7.2. LanglandsParametersAndPacketsDictionary §§2.1, 3.1, 3.4.
+
+**Check.** For real GL₁ the trivial character and the sign character have the same infinitesimal character but opposite values at `−1`. Only the second has `u = −1`.
+
+### 4.2 Packet membership and complex conjugation
+
+Give the following explicit relation between an L-algebraic real parameter `φ` of `G_v` and the infinite factor `π_v`. Use [AV, Definitions 4.10 and 6.15, (6.12) and Lemmas 6.13–6.14].
+
+1. Choose an algebraic torus of the dual group maximal among the tori centralizing `r_φ(W_ℝ)`. Centralize this torus in the Galois-form L-group. This gives a Levi `dM` through which `r_φ` factors discretely. Use simultaneous commutation with the image as the defining predicate on tori.
+2. Conjugate this pair into standard position for the Levi. Take a real parabolic Levi `M` in the given real form of `G_v` of the corresponding geometric type. Use the standard L-group identification induced by conjugacy of the Levis and the based data as in [AV, Lemma 6.14], sending the pinned lift of `c` to the pinned lift of `c`. Require this identification explicitly. If no compatible real Levi exists the relation is empty.
+3. Take a module `D` satisfying §4.1 for the resulting parameter of `M`. Choose a real parabolic `P = MN` with the real part of its inducing exponent in the closed positive chamber. Explicitly, restrict the differential of the radical character to the split component of `M`, extend by zero on the complementary Cartan directions, and require nonnegative real pairing with the coroots for `Lie N`. Require `π_v` to be an irreducible **quotient** of the normalized induction of `D` from `P`, allowing `P = G_v`.
+
+Use existential quantification over the indicated witnesses. Define real matching by the existence of such a parameter for `π_v` with `ρ_v(c)` conjugate by a dual point to `ι(α_φ)`, where `α_φ` is the involution of LanglandsParametersAndPacketsDictionary §3.4 in the original ambient L-group. Prove invariance under change of representatives, base change to the chosen coefficient field and simultaneous transport of the real localization. This relation uses neither a choice function for the archimedean correspondence nor a free packet predicate.
+
+*Needs:* §§1.2, 2.2, 4.1. LanglandsParametersAndPacketsDictionary §§2.1, 2.2, 2.3, 2.4, 3.1, 3.4. AutomorphicFormsOnReductiveGroups §§2.3, 2.4. ReductiveGroupsPartII §RG2.5.2.
+
+**Checks.** In the relative discrete series case use `P = G_v`. For the real GL₂ character `|det|^(1/2)`, the normalized induction with inducing characters `|·|, 1` has this character as a quotient. The involution has dual eigenvalues `−1, 1`. The real test is absent for complex places.
+
+## Layer 5: the test at p
+
+### 5.1 Finite forms and the de Rham condition
+
+Let `k = F_v` for `v | p`, write `C_k` for the completed algebraic closure, and localize the section as in §1.2. For a finite Galois splitting extension `k′/k`, project to the algebraic group
+`H = Ĝ ⋊ Gal(k′/k)`
+over `ℚ̄_p`. Realize the finite group as a constant group scheme. Construct the multiplication on the finite disjoint union and prove `H° = Ĝ`.
+
+Use test data consisting of such an extension, a faithful algebraic representation given by a closed immersion `s : H → GL_n`, and a finite coefficient field `E ⊂ ℚ̄_p` over which this data is defined and in which all entries of the composite lie. Write `V = Eⁿ` with this continuous linear action of `Γ_k`. Construct such data by linearity of affine algebraic groups, descent of finite presentations and the compact-image coefficient theorem. In particular the representation may be tested after restricting scalars from E to `ℚ_p`.
+
+Require that `B_dR(C_k) ⊗_{ℚ_p} V` have a basis over the period field consisting of fixed vectors for the diagonal semilinear action. Give the equivalent fixed-span test. Use the canonical period ring and action. Prove invariance under change of basis and enlargement of the coefficient field. [BG, §2.4.]
+
+*Needs:* §1.2. ArithmeticGaloisRepresentations §1.5. PadicPeriodRings §§2.1, 3.1. ReductiveGroupsPartII §RG2.5.2. Tau Ceti `Representation.periodComparison_surjective_iff_exists_basis` for the comparison when the regular-period-ring hypotheses are available.
+
+**Checks.** The trivial representation has a fixed basis. If the splitting group acts nontrivially on the dual group, retaining just the first coordinate need not give a linear representation of `Γ_k`.
+
+### 5.2 Matching a labelled cocharacter by its graded spaces
+
+Use the compatible diagrams of §1.3. For a label `b` giving `v`, take test data as in §5.1 for the corresponding localization. Put `i : ℚ̄_p → C_k` equal to the inverse of `j` followed by completion. Use the projection
+`q_i : C_k ⊗_{ℚ_p} V → C_k ⊗_{E,i} V`.
+For every integer `m`, form the subspace
+
+```text
+D_m(i) = span over C_k of
+  {q_i(x) | x ∈ C_k ⊗_{ℚ_p} V,  γx = χ_cyc(γ)^(−m) x for every γ ∈ Γ_k}.
+```
+
+The action is diagonal on `C_k ⊗_{ℚ_p} V`. The exponent is `−m` because a copy of `C_k(r)` has Hodge–Tate weight `−r`. Take the eigencondition **before** projection. The group need not preserve the factor defined by `i|E`.
+
+Use §2.2 with the complex embedding `σ` belonging to this label. Transport its integral class `λ_σ` through the absolute lattice as in §1.3. Choose a representative `λ` of the transported class and extend it to `C_k` via `i`. The predicted Hodge–Tate class is represented by `t ↦ λ(t⁻¹)`. Require a **single** `h ∈ Ĝ(C_k)` for which, simultaneously for all integers `m`,
+
+```text
+D_m(i) = {x ∈ C_k ⊗_{E,i} V |
+          s(h λ(t⁻¹) h⁻¹) x = t^m x for every t ∈ C_kˣ}.
+```
+
+All algebraic maps in this formula are base changed via `i`. Prove that the equalities imply a full grading and are unchanged by the choice of representative in the dual Weyl orbit, simultaneous transport of the diagrams, and change of basis. For fixed test data, two cocharacters inducing these very subspaces are equal by faithfulness. Replacing `j` by `j ∘ γ` replaces the class by the inverse Galois translate, as in [BG, Lemma 2.4.1].
+
+Define matching at `v | p` by requiring, for every label inducing this place, existence of compatible diagrams and test data satisfying both the de Rham test and all the displayed equalities. Prove that every such place admits labels. Include the full dependence of `ρ_v` on the chosen prolongation. Prove the equivalent formulation using any fixed compatible diagrams and transport of the labels. [BG, §2.4 and corrected Remark 3.2.3, with the sign of Shin, Remark 3.1.3.]
+
+*Needs:* §§1.3, 2.2, 5.1. PadicPeriodRings §2.1. ArithmeticGaloisRepresentations §1.2.
+
+**Checks.**
+
+- For the adelic norm on `GL₁`, the infinitesimal character is `1`. The cyclotomic character gives `q⁻¹` on geometric Frobenius away from p, as required by §3.2. At p its line has grade `−1`, so `μ_j(t) = t⁻¹`.
+- In a split diagonal two-torus, the two cocharacters `(t,1)` and `(1,t)` have identical multisets of weights in the standard faithful representation. Only one gives a prescribed ordered pair of distinct weight lines. Conjugacy in the torus preserves those lines.
+- For a quadratic norm-one torus the nontrivial component exchanges a cocharacter with its negative. Check the effect on the two labels.
+
+## Layer 6: global use of the tests
+
+### 6.1 Local compatibility of a section with an automorphic representation
+
+For the factored representation of §2.1, a proof of its L-algebraicity, coefficient data and a continuous Galois section, expose the following three predicates separately.
+
+- The match of §3.2 holds at cofinitely many finite places away from p.
+- The match of §5.2 holds at **every** place over p.
+- The match of §4.2 holds at **every** real place.
+
+Define their conjunction and prove that the first condition is equivalent to the existence of a finite exceptional set of places containing all infinite places, all places over p and all ramified places of the representation, with the unramified match everywhere outside that set. A positive match supplies good data. Conversely one can enlarge the exceptional set by any finite set. Prove that changing representatives of the global section or the factored module preserves each condition. Prove compatibility with changing all auxiliary closure choices by transport. State no global existence assertion in this development.
+
+*Needs:* §§3.2, 4.2, 5.2.
+
+**Checks.** Adding an exceptional finite place over p does not discharge its p-adic condition. A real place imposes a condition even though it belongs to every exceptional set. There is no crystalline requirement and no condition at an exceptional finite place away from p.
+
+## Layer 7: comparisons with canonical constructions
+
+### 7.1 Independence of the presentation of an automorphic representation
+
+Prove that every irreducible admissible automorphic subquotient has a factored presentation and that the local isomorphism classes are independent of the presentation. Deduce that the algebraicity condition, the integral classes, and the three tests descend to the corresponding isomorphism classes. Use this result to compare the presentation with the canonical local factors from Flath factorization.
+
+*Needs:* §6.1. AutomorphicFormsOnReductiveGroups §3.5.
+
+**Check.** Multiplying infinitely many spherical reference vectors by nonzero scalars preserves all the local conditions.
+
+### 7.2 Comparison with normalized Satake
+
+Identify the eigenvalue of §3.1 with evaluation of the normalized Satake transform on the complex relative dual torus, via restriction to `X_*(T)^{Γ_k}`. Track the positive square root of `q` and the pseudoroot converting twisted Weyl action to ordinary Weyl action. Prove existence of a lift to the absolute dual torus, identify its ambiguity with the kernel of restriction and relate this to twisted Frobenius conjugacy. Prove that the `Ĝ`-conjugacy class of `r_t` is the unramified class of [BG, §2.2], independent of all allowed choices of lifts, Borel pair and spherical hyperspecial subgroup. Include the spherical-line theorem and the resulting equivalence between §3.2 and comparison with the unramified parameter.
+
+*Needs:* §3.2. SmoothRepresentationsOfLocalGroups §§SR.3.1, SR.4.1, SR.4.2.
+
+**Check.** Twisting by an unramified power of a rational character changes the parameter by the corresponding central element evaluated at `q^(−s)` on geometric Frobenius.
+
+### 7.3 Comparison with real packets
+
+Identify the packet relation in §4.2 with the construction of [AV, §§4 and 6]. Prove the reduction to split central signs, conjugacy of maximal centralizing tori in the centralizer of the parameter, standardization of the resulting Levi, and independence of the parabolic and Levi choices. Use the relative discrete series classification for the initial packets and the quotient construction for the general case. Deduce equivalence of the real test with the prescribed involution for a representation with its Langlands parameter. Compare to the explicit real GLₙ correspondence where available. A classification of all complex packets or a parametrization of individual members by component groups is outside the target.
+
+*Needs:* §4.2. AutomorphicFormsOnReductiveGroups §§2.4, 2.5. LanglandsParametersAndPacketsDictionary §§2.1, 2.2, 3.1.
+
+**Check.** The split GL₁ characters `1`, `sgn`, and `|·|` have respective dual involution coordinates `1, −1, −1`.
+
+### 7.4 Comparison with the intrinsic Hodge–Tate class
+
+Compare the fixed-basis test with de Rham admissibility by the period comparison map. Use closure under tensor operations, subquotients and scalar extensions, and generation by a faithful representation and its dual, to prove independence of the faithful representation and coefficient descent. Handle enlargement of the splitting extension by its finite kernel, passing to a common finite extension of the local base and using descent of de Rham admissibility.
+
+Apply PadicHodgeTheory §4.6 to the rational representation. Its cocharacter `μ_Sen(t) = t^Θ` takes values in the Zariski closure of the image inside the restriction of scalars of the descended finite form. Project `μ_Sen(t⁻¹)` to the `i|E` factor over `C_k` to obtain our cocharacter `μ_j` in the connected dual group. Prove that its weight-`m` space in the test representation is `D_m(i)` of §5.2. Deduce that the simultaneous subspace equalities there are equivalent to `μ_j = −λ_σ` as `Ĝ`-conjugacy classes after transport. Identify the class over `ℚ̄_p` via the absolute Weyl quotient. Prove independence of all test data and recover [BG, Lemma 2.4.1 and Remark 3.2.3] by reversing the sign convention.
+
+*Needs:* §5.2. PadicPeriodRings §7.3. PadicHodgeTheory §§3.3, 4.6.
+
+**Check.** For a finite-image representation the cocharacter is trivial. For `ℚ_p ⊕ ℚ_p(1)`, check that `μ_Sen(t) = diag(1,t)` gives `μ_j(t) = diag(1,t⁻¹)` in the same ordered basis.
+
+## Scope and ownership
+
+The targets here are the comparisons connecting the input representations to the three local conditions and their invariance. Use the existing groups, actions, period rings, Hecke operators, algebraicity predicates and tensor products in the supplier roadmaps. In particular no second L-group, automorphic-form space or local L-algebraicity predicate is requested. Give the tests first, then prove their comparison with the canonical constructions. Section 6.1 is usable before Layer 7.
+
+Neither the L-arithmeticity predicate nor the conjectural existence of a parameter is needed to define these comparisons. Other normalizations, C-groups, refinements of ramification bounds and the crystalline variant of the conjecture are outside this roadmap.
+
+## Exact supplier contracts
+
+### From TauCetiRoadmap.ReductiveGroups
+
+Use §§4.3, 7.1 and 7.2 for characters of tori, conjugacy and based root data. We supply the transport between the particular absolute and local Weyl quotients of the labels.
+
+### From TauCetiRoadmap.ReductiveGroupsPartII
+
+Use §§RG2.1.1, RG2.3.1 and RG2.4.4 for local tori, integral models and Iwasawa decomposition, §§RG2.5.1 and RG2.5.2 for the pinned dual, the L-group, projection to finite forms and standard Levi inclusions.
+
+### From TauCetiRoadmap.AdelicAlgebraicGroups
+
+Use §§1.1, 2.2 and 3.1 for adelic groups, compact levels from models, modulus and Iwasawa data.
+
+### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
+
+Use §ALS.F.6 for the automorphic forms and their compatible actions.
+
+### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
+
+Use §§2.1, 2.2, 2.3 and 2.4 for Harish-Chandra modules, infinitesimal characters, induction and essentially square-integrable representations. Use §§3.2, 3.4 and 5.1 for occurrence, restricted tensors and local L-algebraicity. The comparisons use §§2.5 and 3.5 for the available archimedean parameters and Flath factorization.
+
+### From TauCetiRoadmap.SmoothRepresentationsOfLocalGroups
+
+Use §§SR.0.4 and SR.1.2 for admissibility and the level Hecke action. The comparison uses §§SR.3.1, SR.4.1 and SR.4.2 for the spherical theory and normalization.
+
+### From TauCetiRoadmap.LanglandsParametersAndPacketsDictionary
+
+Use §§0.1 and 0.3 for local Weil data and L-groups, §§2.1, 2.2, 2.3 and 2.4 for Levi subgroups and relevance, §§3.1 and 3.3 for parameters, and §3.4 for the involution. This roadmap supplies the relation with representations of the real point group.
+
+### From TauCetiRoadmap.ArithmeticGaloisRepresentations
+
+Use §§1.2, 1.5, 2.1, 2.9 and 4.1 for the cyclotomic twist, descent of coefficients, localization, ramification and real complex conjugations.
+
+### From TauCetiRoadmap.PadicPeriodRings
+
+Use §§2.1 and 3.1 for the completed algebraic closure and the de Rham period field with its action. The comparison uses §7.3 for the rational comparison predicate and coefficient independence.
+
+### From TauCetiRoadmap.PadicHodgeTheory
+
+Use §§3.3 and 4.6 in the comparison for Hodge–Tate descent, de Rham stability, and the cocharacter in the Zariski closure of a rational representation. In §7.4 precompose that cocharacter with inversion to obtain our sign convention.
+
+## References
+
+- [BG] K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and Galois representations](https://arxiv.org/abs/1009.0785v3), §§2.1–2.4, 3.1 and 3.2. Use the [corrected transport of weights](https://arxiv.org/pdf/1009.0785#page=19).
+- [AV] J. Adams and D. A. Vogan, Jr., [Contragredient representations and characterizing the local Langlands correspondence](https://arxiv.org/abs/1201.0496), §§3, 4 and 6, especially Proposition 4.6 and Definitions 4.10, 6.6 and 6.15.
+- [Shin] S. W. Shin, [Weak transfer from classical groups to general linear groups](https://math.berkeley.edu/~swshin/weak_transfer.pdf), §1.4 and [Conjecture 3.1.2 and Remark 3.1.3](https://math.berkeley.edu/~swshin/weak_transfer.pdf#page=22).
