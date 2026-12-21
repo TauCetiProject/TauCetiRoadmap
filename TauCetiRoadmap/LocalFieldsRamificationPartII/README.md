@@ -1643,6 +1643,9 @@ coarsening chains, the Abhyankar inequality and the height bound, and the compos
 (Layer 5); and the general tameness theorem with its separable export (Layer 6).
 
 **Left to other roadmaps and the libraries.**
+- Separable-algebraic closedness of a henselian field in its completion, in any height, is
+  DefectOfValuedFields §4.1, which builds on §4.1 here; the first statement of §4.6 is its
+  height-one case, proved here by the route of §4.6 so that §4.6 needs only §4.1.
 - The henselization of a pair, its universal property, the local case, functoriality, ind-étaleness
   and flatness, directed colimits and radical-equivalent ideals are at the pinned Tau Ceti
   (`TauCeti.Henselization.algebra`, `TauCeti.Henselization.existsUnique_lift`,
@@ -2022,7 +2025,8 @@ coarsening chains, the Abhyankar inequality and the height bound, and the compos
   p. 110, has a single assertion.
 - Ćmiel–Kuhlmann–Szewczyk 2023, proof of Theorem 16(c), p. 14: the argument proves the non-strict
   bound of the statement on p. 13, which is attained for `f = X`, `g = X − 2` over `ℚ_2` (§4.1).
-- Gitin–Koenigsmann–Stock 2026, proof of Proposition 2.34, p. 19, maps `K(β)` to `F = K̂(β)`;
-  `K(β)/K` need not be Galois. The Galois extension of `K` corresponding to `F` is the splitting
-  field of `g`, whose roots all lie in `F` because `g` is the minimal polynomial of `β` over `K̂`
-  (§4.6).
+- Gitin–Koenigsmann–Stock 2026, proof of Proposition 2.34, p. 19, maps `K(β)` to `F = K̂(β)`
+  without saying why `K(β)/K` is Galois. It is: the splitting field of `g` over `K` lies in `F`,
+  because `g` is the minimal polynomial of `β` over `K̂`, and by the linear disjointness of `Kˢ`
+  and `K̂` over `K` it has degree at most `[F : K̂]` over `K`, so it is `K(β)`. §4.6 takes the
+  splitting field of `g`, which is that field.
