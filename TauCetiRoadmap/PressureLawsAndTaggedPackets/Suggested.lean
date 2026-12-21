@@ -34,14 +34,14 @@ Stated here:
 
 Not statable at the pins:
 
-* destruction (§5.8): every setup over a number field satisfying the world rules, the pressure
-  laws, harvest and rebates has caps and turns the coarse input into calibration and the prime
-  count `P(1/2)`. It lacks the carriers of Layers 1 and 2: scenes and frames with their cells
-  (§1.1), signal models over `ℂ_p` (§1.3), rings of two-sided ghost sequences (§1.4), worlds
-  (§1.5), tests, flows and the flow laws (§§1.6–1.8), setups of desks and batches (§§1.9–1.10),
-  and the interfaces of Layer 2. The same carriers are missing for caps from the pressure laws and
-  rebates (§2.13), the merge inequality (`Coarse ⇒ Fade`, §5.2), shadows from fading (§5.5) and
-  calibration (§5.7).
+* destruction (§5.8): under WAPI (the world rules and the tag rule, §2.1), every setup over a
+  number field satisfying the pressure laws, harvest and rebates has caps and turns the coarse
+  input into calibration and the prime count `P(1/2)`. It lacks the carriers of Layers 1 and 2:
+  scenes and frames with their cells (§1.1), signal models over `ℂ_p` (§1.3), rings of two-sided
+  ghost sequences (§1.4), worlds (§1.5), tests, flows and the flow laws (§§1.6–1.8), setups of
+  desks and batches (§§1.9–1.10), and the interfaces of Layer 2. The same carriers are missing for
+  caps from the pressure laws and rebates (§2.13), the merge inequality (`Coarse ⇒ Fade`, §5.2),
+  shadows from fading (§5.5) and calibration (§5.7).
 -/
 
 noncomputable section

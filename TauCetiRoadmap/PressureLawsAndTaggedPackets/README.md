@@ -5,8 +5,9 @@ pressure laws and tagged packets aimed at the zeros of Dedekind zeta functions; 
 from a machine-written, unrefereed manuscript and its formal library. The setting runs from
 *scenes* and *frames*, cut into *cells* and measured by a Gaussian measure Λ, through signal models
 over `ℂ_p`, two-sided ghost sequences and *worlds*, to *setups* of desks over a number field and
-batches of tagged signals with their excess over a band. The interfaces (world rules, pressure laws, harvest, rebates, Gaussian coupons, engines, caps, the coarse
-input, calibration, destruction and packet estimates) are conditions on setups, stated here as
+batches of tagged signals with their excess over a band. The interfaces (world rules and the tag
+rule, pressure laws, harvest, rebates, Gaussian coupons, engines, caps, the coarse input,
+calibration, destruction and packet estimates) are conditions on setups, stated here as
 hypotheses; their instances are the subject of planned Parts II and III.
 
 The headline theorems are these.
@@ -25,9 +26,9 @@ The headline theorems are these.
   exponential; an upper bound of that kind suffices alone, and a lower bound when `ξ_K` has no real
   zero. Hence a *shadow*, a uniform lower bound for the low diagonal plus the pair sums of kernels,
   places the zeros of `ξ_ℚ` and `ξ_K` on the line, and its height is nonnegative.
-- *Destruction.* Under the world rules, a setup over a number field satisfying the pressure laws,
-  harvest and rebates has caps at every Galois field and, for every Galois totally complex field,
-  turns the coarse input into calibration and `abs(θ(e^x) − e^x) ≤ C e^(x/2)(1 + x)²`.
+- *Destruction.* Under the world rules and the tag rule, a setup over a number field satisfying the
+  pressure laws, harvest and rebates has caps at every Galois field and, for every Galois totally
+  complex field, turns the coarse input into calibration and `abs(θ(e^x) − e^x) ≤ C e^(x/2)(1 + x)²`.
 
 The roadmap rests on LFunctions (the completed Dedekind zeta function, theta inversion),
 ZerosOfLFunctions (the entire completion, location and summability of zeros),
@@ -790,7 +791,7 @@ For every number field `K` and real `s > 1`,
 `abs(d_K)^(s/2)` times `Σ_(J ⊇ 𝒪_K) N(J)^s`, which is `ζ_K(s)` (put `J = I⁻¹` for the nonzero ideals
 `I` of `𝒪_K`), times the product over the infinite places of `∫_ℝ e^(m_w s y − π m_w e^(2y)) dy`;
 with `u = e^(2y)` that integral is `Γ_ℝ(s)/2` at a real place and `Γ_ℂ(s)/4` at a complex one, and
-`r₁ + 2r₂ = n`. (OAI26lib: Analytic/Zeta/Mellin.lean.)
+`r₁ + 2r₂ = n`. (OAI26lib: Analytic/Zeta/Mellin.lean, moment_mellin, for Galois `K`.)
 
 *Needs:* §3.2; Mathlib `NumberField.dedekindZeta`, `Complex.Gammaℝ`, `Complex.Gammaℂ`,
 `MeasureTheory.lintegral_lintegral_swap`, `Real.Gamma_eq_integral`.
@@ -1022,7 +1023,8 @@ kernel_K(A, B; i, j) = e^((i+j)/2) [glass_K(1/a′, 1/a″) − glass_K(1/b′, 
 With `flash_A(z) = a^(−z) − b^(−z)` and `toll(A, B; z) = flash_A(z) flash_B(1 − z)/(z(1 − z))`: for
 every number field `K`, the sum over the spectrum of `toll(A, B; z) e^((j−i)(z−1/2))` converges
 absolutely to `kernel_K(A, B; i, j)`, and `toll(A, B; z) ≠ 0` at every point of the spectrum.
-(OAI26lib: Analytic/DES/Wave.lean, glass, flash, toll, kernel, kernel_sum, toll_ne.)
+(OAI26lib: Analytic/DES/Wave.lean, glass, flash, toll, kernel; kernel_sum and toll_ne, for Galois
+`K`.)
 
 Route: the four-corner sum of `x^z y^(1−z)` over `x ∈ {1/a, 1/b}`, `y ∈ {1/a″, 1/b″}` with signs is
 `flash_A(z) flash_B(1 − z)`, the terms `(x + y)/2` cancel, a shift by `e^i` multiplies flash by
@@ -1302,9 +1304,10 @@ needs 3.6, 4.1, 4.4 and 5.3. 5.5 needs 2.5, 2.7, 2.11, 2.13, 4.1, 5.2 and 5.3. 5
 
 ## Downstream consumers
 
-- The planned PressureLawsAndTaggedPacketsPartII would prove instances of the world rules (2.1),
-  the pressure laws (2.5), harvest (2.6), rebates (2.7) and Gaussian coupons (2.8), and that a setup
-  over a Galois field with the pressure laws, harvest and rebates has Gaussian coupons.
+- The planned PressureLawsAndTaggedPacketsPartII would prove instances of the world rules and the
+  tag rule (2.1), the pressure laws (2.5), harvest (2.6), rebates (2.7) and Gaussian coupons (2.8),
+  and that a setup over a Galois field with the pressure laws, harvest and rebates has Gaussian
+  coupons.
 - The planned PressureLawsAndTaggedPacketsPartIII would prove engines (2.10), the coarse input (2.11)
   and the packet estimates (2.12) together with `P(1/2)`.
 - These instances lie outside this roadmap, and no roadmap it cites states them.
@@ -1448,5 +1451,6 @@ function by citing other work, are not stated here.
   (p. 266), the merge inequality (3.24) and Definition 3.135 (p. 272), 3.6.12 (p. 273), §3.7
   (p. 286), §3.8 (p. 287), §3.9 (p. 288).
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
-  `openai/math`, folder `lean/OAI/NumberTheory/RankCircuits` (Lean 4 with Mathlib); machine-written,
-  unrefereed, consulted as text. Cited by path and declaration name at each section.
+  `openai/math` at commit `25d68c0`, folder `lean/OAI/NumberTheory/RankCircuits` (Lean 4 with
+  Mathlib); machine-written, unrefereed, consulted as text. Cited by path and declaration name at
+  each section.
