@@ -519,6 +519,11 @@ two-factor restriction and quotient compatibility belong to §4.1 here.
 
 - **[EO]** P. Etingof and V. Ostrik, *On Semisimplification of Tensor
   Categories*, arXiv:1801.04409v4, §4, Proposition 4.1 through Theorem 4.14.
+- **[EGNO]** Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
+  *Tensor Categories*, Mathematical Surveys and Monographs 205,
+  American Mathematical Society, 2015;
+  [author’s final version](https://math.mit.edu/~etingof/egnobookfinal.pdf),
+  §1.11, Definition 1.11.1 and Proposition 1.11.2, pp.15–16.
 - **[A]** J. L. Alperin, *Local Representation Theory*, Cambridge Studies in
   Advanced Mathematics 11, Chapter III.
 - **[G]** J. A. Green, *On the indecomposable representations of a finite
