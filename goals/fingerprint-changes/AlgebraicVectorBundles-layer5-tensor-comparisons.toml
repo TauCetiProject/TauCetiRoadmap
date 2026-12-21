@@ -1,15 +1,15 @@
 [[section]]
 key = "AlgebraicVectorBundles.5.1"
 from_fp = "758d3e73175b"
-to_fp = "a7b0a3958890"
+to_fp = "fa07cbfc6dfb"
 fp_rule = 1
 kind = "strengthened"
-note = "At the base the id 5.1 resolved to the supplier-contract line citing PadicMeasuresIwasawaAlgebras §5.1; it now names the new section 5.1, which adds requirements."
+note = "At exact main, this key reaches the unchanged PadicMeasuresIwasawaAlgebras supplier-contract paragraph; it now also names the added affine tensor-equivalence section. The original contract is retained."
 
 [[roadmap]]
 roadmap = "AlgebraicVectorBundles"
 kind = "editorial"
 fp_rule = 1
 sections = 14
-digest = "5858efd3db3a6c4a1bbdf6fdb4926f387d8026c00f90c372aa10e8255ef23b70"
-note = "Only the opening material changed: the guide to the layers gains a sentence on Layer 5, and the antecedent of the L0A line's reference to §1.3 is made explicit. What these sections require is unchanged."
+digest = "fcb833e3d02b9c6c3eb8913ea7313f55f1f72770db30c0253128ba6a90e9775b"
+note = "Only opening material changes for these fourteen existing items: Layer 5 is introduced, exactness is attributed to the pin, and the section reference and provider path are corrected. Their own requirements, layers and Lean signatures are unchanged."

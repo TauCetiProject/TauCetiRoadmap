@@ -56,8 +56,7 @@ Headline theorems of the roadmap that are not statable at the pins:
 * the monoidal structures on the affine equivalences of quasi-coherent, finitely presented and
   finite locally free sheaves with modules, the localization formula for the tensor comparison,
   and the monoidal and dual compatibilities of these equivalences (Layer 5): monoidal structures
-  and natural isomorphisms are data, so exactness of tensoring with a finite locally free sheaf
-  is the one statement of the layer given here.
+  and natural isomorphisms are data.
 -/
 
 namespace TauCetiRoadmap.AlgebraicVectorBundles
@@ -220,14 +219,5 @@ isomorphism. README §4.2. -/
 theorem isIso_unit_app_iff_isAffineHom {X : Scheme.{u}}
     (adj : (qcqsFunctions X).rightOp ⊣ relativeSpecQcqs X) (T : QcqsOver X) :
     IsIso (adj.unit.app T) ↔ IsAffineHom T.hom := sorry
-
-/-! ## Layer 5: tensor categories of quasi-coherent sheaves and vector bundles -/
-
-open MonoidalCategory in
-/-- On every scheme, tensoring with a finite locally free sheaf preserves finite limits of
-`𝒪_X`-modules; it preserves finite colimits as a left adjoint, so it is exact. This extends Tau
-Ceti's `Scheme.Modules.preservesFiniteLimits_tensorLeft_free` from free sheaves (README §5.2). -/
-theorem preservesFiniteLimits_tensorLeft_of_isFiniteLocallyFree {X : Scheme.{u}} (E : X.Modules)
-    (hE : isFiniteLocallyFree X E) : PreservesFiniteLimits (tensorLeft E) := sorry
 
 end TauCetiRoadmap.AlgebraicVectorBundles
