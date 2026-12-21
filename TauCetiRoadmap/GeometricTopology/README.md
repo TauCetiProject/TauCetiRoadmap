@@ -992,7 +992,9 @@ composition with open embeddings and products, prove:
   locally flat with model `(F × F') × G'`, then `g ∘ f` is locally flat with model
   `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. This is the pinned
   `TauCeti.IsLocallyFlat.comp`, which assumes no compatibility between the flattening charts of
-  `f` and `g`.
+  `f` and `g`: its slice chart for `g ∘ f` is a slice chart of `P` for `g`, followed by the
+  change from the chart it induces on `M` along `g` to a slice chart of `M` for `f`, times the
+  identity of `G'`.
 - **Codimension-one collaring.** A locally flat embedding of an `(n−1)`-manifold into an
   `n`-manifold is locally bicollared (`TauCeti.IsLocallyBicollared`), and a two-sided locally
   flat closed hypersurface is globally bicollared (Brown, *Locally flat imbeddings of
@@ -1078,9 +1080,9 @@ composition with open embeddings and products, prove:
   boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem, Brown, *Locally flat
   imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorem 2). Prove Brown's
   Theorem 1 in the language of local flatness: a locally flat embedding of a closed connected
-  `(n−1)`-manifold `N` into a connected `n`-manifold `M` whose image separates `M` is bicollared,
-  with the two sides of the bicollar in the two complementary components, by the pinned
-  equivalence with local bicollaring and `TauCeti.IsLocallyBicollared.exists_isBicollar`.
+  `(n−1)`-manifold `N` into a connected Hausdorff `n`-manifold `M` whose image separates `M` is
+  bicollared, with the two sides of the bicollar in the two complementary components, by the
+  pinned equivalence with local bicollaring and `TauCeti.IsLocallyBicollared.exists_isBicollar`.
   *Needs:* Mathlib `Topology.IsEmbedding`, `IsPreconnected`.
 
 **Checks.**
@@ -10682,7 +10684,8 @@ This roadmap owns the following, by layer.
   11.3, and, with Layer 11.3, the comparison of the pinned PL groupoid with the PL structures of
   combinatorial manifolds.
 - **Layer 2.** The structural theory of locally flat embeddings beyond what Tau Ceti has at
-  the pins (composition and codimension-one collaring), Brown's generalized Schoenflies
+  the pins (composition, realised by the pinned `TauCeti.IsLocallyFlat.comp`, and
+  codimension-one collaring), Brown's generalized Schoenflies
   theorem, and the statement of the annulus theorem in every dimension.
   It also owns the three boundary variants of local flatness, the link-pair criterion for local
   flatness of PL embeddings, Brown's separating-hypersurface theorem, the topological collar
@@ -11076,9 +11079,8 @@ This roadmap leaves the following to other roadmaps.
 
 ### From Tau Ceti (commit f98bd9c3)
 
-The following pinned declarations supply the carriers and results used above. Layer 1.6
-transfers the pinned compact PL comparison from coordinate spaces to finite-dimensional normed
-spaces, Layer 4.6 constructs the HOMFLY coefficient substitution, and
+The following pinned declarations supply the carriers and results used above. Layer 4.6
+constructs the HOMFLY coefficient substitution, and
 Layer 5.1 adds the smooth structure of the pinned link exterior.
 
 - **Boundaries and collars** (`Geometry/Manifold/Boundary/`): `TauCeti.isManifold_boundary`
@@ -11093,7 +11095,8 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `TauCeti.IsProductCollarChart.diffeomorphProd` (`Boundary/Collar/Local.lean`,
   `Boundary/Collar/Diffeomorph.lean`); the collar predicates are in `Boundary/Collar/Global.lean`,
   and Brown's collaring theorem `TauCeti.IsLocallyCollared.isCollared` for a compact domain is in
-  `Boundary/Collar/Brown.lean`.
+  `Boundary/Collar/Brown.lean`, with its manifold form `TauCeti.isCollared_subtypeVal_boundary`
+  for a Hausdorff manifold with compact boundary in `Boundary/Collar/Topological.lean`.
 - **Gluing of atlases** (`Geometry/Manifold/Gluing.lean`): `TauCeti.chartedSpaceOfIsOpenEmbedding`
   builds a charted space and `IsManifold` instance from an open cover by manifolds with smooth
   transition maps.
@@ -11204,8 +11207,11 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   and the witness `TauCeti.doubleRight_mem_PLGroupoid` of a PL map that is not affine; PL maps
   between PL manifolds `TauCeti.IsPLMap` with `TauCeti.IsPLMap.comp` (`PLGroupoid/Map.lean`),
   products `TauCeti.hasGroupoid_PLGroupoid_prod` (`PLGroupoid/Product.lean`), the compact
-  comparison `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact` on `ι → ℝ`
-  (`Topology/PL/Compact.lean`)
+  comparison `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact` on `ι → ℝ` and its form
+  `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional` on finite-dimensional
+  real normed spaces (`Topology/PL/Compact.lean`), the PL boundary
+  `TauCeti.hasGroupoid_PLGroupoid_boundary` (`PLGroupoid/Boundary.lean`), PL inverses
+  `TauCeti.IsPLMap.symm` (`PLGroupoid/Inverse.lean`)
   and the inverse criterion `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`
   (`Topology/PL/Inverse.lean`).
 - **Locally flat embeddings** (`Geometry/Manifold/LocallyFlat/`): `TauCeti.IsSliceChart`,
@@ -11222,15 +11228,16 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   concordance (`Concordance/Smooth.lean`).
   The closure API of `TauCeti.IsLocallyFlat` in `Geometry/Manifold/LocallyFlat/Basic.lean`
   comprises `restrict`, `of_forall_exists_isOpen`, `homeomorph_comp`, `comp_homeomorph`,
-  `isOpenEmbedding_comp`, `codRestrict`, `transHomeomorph`, `prodMap`, `comp` under its
-  chart-compatibility hypothesis, `isLocallyFlat_iff_isOpenEmbedding` in codimension zero,
+  `isOpenEmbedding_comp`, `codRestrict`, `transHomeomorph`, `prodMap`, `comp`,
+  `isLocallyFlat_iff_isOpenEmbedding` in codimension zero,
   `isLocallyClosed_range` and `exists_isOpenEmbedding_prod`; further
   `TauCeti.IsLocallyFlat.of_isSmoothEmbedding` (`LocallyFlat/Smooth.lean`),
   `TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary` for neat embeddings
   (`LocallyFlat/Neat.lean`), `TauCeti.SimplePolygon.isLocallyFlat_realize` for simple polygons
   (`LocallyFlat/Polygon.lean`), `TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`
   (`LocallyFlat/Bicollar.lean`), `TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`
-  (`LocallyFlat/TwoSided.lean`) and
+  (`LocallyFlat/TwoSided.lean`),
+  `TauCeti.IsLocallyBicollared.exists_isBicollar` and
   `TauCeti.IsLocallyBicollared.isBicollared_of_not_isPreconnected_compl_range`
   (`LocallyFlat/Separation.lean`); the files of Brown's theorem and of the annulus conjecture are
   `LocallyFlat/Sphere.lean`, `LocallyFlat/Brown.lean` and `LocallyFlat/Annulus/`; the
