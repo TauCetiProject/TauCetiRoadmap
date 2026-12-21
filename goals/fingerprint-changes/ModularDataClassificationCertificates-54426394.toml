@@ -1,7 +1,0 @@
-[[roadmap]]
-roadmap = "ModularDataClassificationCertificates"
-kind = "strengthened"
-fp_rule = 1
-sections = 22
-digest = "54426394c1c67c20864012a8ae6cbcfa7c09caeaf6e796ed24314689bfa017f0"
-note = "Actual CI rule1 assignable transitions against 02b0655e; the original-source correction changes section3.3.5. Distinct1984 papers and paper-local proof references are explicit; unread original theorem, formula images and complete quantitative proof verification remain open."

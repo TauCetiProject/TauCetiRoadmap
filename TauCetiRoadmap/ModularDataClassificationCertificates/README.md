@@ -1134,19 +1134,23 @@ The sum is 1; every nonempty subsum is positive under the embedding,
 so `TauCeti.IsNondegenerateSolution` holds. This gives a finite set X
 of positive ordered affine tuples on the same number-field and prime-ideal
 carriers. It needs no added coordinate −1 or projective scaling argument.
-BNRW v3 Theorem 3.19 (p.18) is the actually read mathematical source for
-proper homogeneous S-unit projective finiteness. To compare it with the
+BNRW v3 Theorem 3.19 (p.18) states proper homogeneous S-unit projective
+finiteness. To compare it with the
 affine tuple above, use (−1,x_0,…,x_(r−1)): positivity makes each proper
 nonempty subsum nonzero, and the fixed first coordinate −1 removes projective
 scaling. This comparison does not replace the native affine supplier or its
-proof. BNRW attributes the result to Evertse [25]. The cached original journal
-transcription of Evertse (1984), §1 Theorem 1 and part of its §3 proof, was
-actually read. Its prose supports the projective-scale and proper-subsum
-comparison. Original PDF images and exact printed theorem pages remain
-unavailable, and equations (6)–(8) and the c,d inequalities are lost or
-ambiguous in that rendering. The precise c=1,d=0 specialization is therefore
-unverified. These partial reads do not replace the native affine supplier
-or establish an effective list or stopping bound.
+proof. BNRW attributes the result to Evertse [25], *On sums of S-units
+and linear recurrences*, Compositio Mathematica 53(2) (1984), §1,
+Theorem 1, printed p.227. The theorem assumes c>0, 0≤d<1 and a finite
+set S of places of K containing all infinite places. At c=1,d=0, its
+admissible projective points have homogeneous S-unit coordinates; the
+definitions on pp.226–227 use S-integrality and inequality (6). Equations
+(7)–(8) require the full sum to vanish and every proper nonempty subsum
+to be nonzero. For (−1,x_0,…,x_(r−1)), positivity and Σ_m x_m=1 give
+exactly that nondegeneracy, while the fixed coordinate −1 makes projective
+scaling unique. The archimedean places join P to form S; their inclusion
+does not change the finite-prime unit condition. This is a finiteness
+comparison, not an effective list, height bound or stopping theorem.
 SubspaceTheorem §8.2 states the affine
 unit-equation theorem; its proof remains an obligation of that supplier.
 Since d_0=1,
@@ -1177,26 +1181,25 @@ on the number of solutions alone provides neither their heights nor an
 exhaustive stopping rule. Full member soundness, raw-orbit representatives and
 comparison with the specified published lists remain separate targets.
 
-*Needs:* §§1.1–1.2,2.1,3.3.1 and the Verlinde contraction of §3.3.3,
-not its H-hypothesis total-count conclusion; integer fusion-matrix eigenvalues and
-formal codegrees; existing number-field/ring-of-integers/prime-ideal arithmetic;
+The spectral argument uses the Verlinde contraction also appearing in
+§3.3.3, independently of that section's H-dependent total-count conclusion.
+The integer fusion-matrix eigenvalue/formal-codegree and norm-to-ideal-support
+adapters are proof targets owned by this section.
+
+*Needs:* §§1.1–1.2,2.1,3.3.1; SubspaceTheorem §8.2;
+Mathlib number-field/ring-of-integers/prime-ideal arithmetic;
 `Set.unit` and `Set.unitEquivUnitsInteger` in
 Mathlib/RingTheory/DedekindDomain/SInteger.lean and the multiplicative
 HeightOneSpectrum valuations in DedekindDomain/AdicValuation/Valuation.lean;
-these supply carriers and valuation identities. SubspaceTheorem §8.2
-supplies `finite_setOf_sum_unit_eq_one` with the native
-`TauCeti.IsNondegenerateSolution` predicate. This roadmap owns fixed-field
-and norm-to-ideal-support adapters and the finite-dimension spectral target.
-Source actually read: Bruillard–Ng–Rowell–Wang, *Rank-finiteness for modular
-categories*, arXiv:1310.7050v3, Theorem3.19 (p.18), Algorithm4.1 and
-Proposition4.3/Question4.6 (pp.19–21). Proposition4.3 bounds the number of
+these supply carriers and valuation identities.
+
+Bruillard–Ng–Rowell–Wang, *Rank-finiteness for modular categories*,
+arXiv:1310.7050v3, Theorem3.19 (p.18), Algorithm4.1 and
+Proposition4.3/Question4.6 (pp.19–21) supply the categorical source context.
+Proposition4.3 bounds the number of
 dimension tuples; it does not bound their heights or supply a stopping rule.
-Its proof cites Evertse [26], Theorem3, a different 1995 paper. The original-source audit has now actually read the cached 1984 theorem
-and partial proof, and the author-hosted 1995 manuscript's Theorem 3,
-its short proof, and §2 Theorem 4 and surrounding definitions. The author
-manuscript's exact binding to the published 1995 edition, original page
-images and printed theorem pages remain unavailable; the numerical exponent
-in Theorems 3–4 is garbled and is not independently verified.
+Its proof cites Evertse [26], Theorem3, *The Number of Solutions of
+Decomposable Form Equations* (1995), a different paper from [25].
 
 The 1995 Theorem 3 uses fixed nonzero coefficients, S-unit coordinates and
 non-vanishing nonempty subsums in an affine equation with right side 1.
@@ -1216,19 +1219,17 @@ S-units and linear recurrences*, Compositio Mathematica53(2),225–244.
 The 1995 manuscript's Lemma6 instead invokes Theorem1 of its reference [3],
 *On equations in S-units and the Thue-Mahler equation*, Inventiones
 Mathematicae75,561–584, for the two-variable S-unit case. That original
-Theorem1 has not been read; the Compositio transcription cannot verify it.
+Theorem1 is a separate supplier; the Compositio theorem does not prove it.
 The same Inventiones paper is reference [4] of the published 1996
 *An improvement of the quantitative subspace theorem*. Reference [6]
 of the 1995 manuscript is that quantitative-subspace paper, whereas [6]
 of the 1996 paper is *An explicit version of Faltings' Product theorem
 and an improvement of Roth's lemma*. Reference numbers are local to each
-paper and do not identify interchangeable proof suppliers. The retained
-1995 Lemma6 prose and 1996 bibliography support this dependency comparison;
-they do not verify the unread 1984 theorem or the missing formula images.
-
-Theorem4's full quantitative proof chain is therefore unverified. No
-numerical solution-count formula, height bound, complete tuple list or
-stopping certificate is certified by these partial original reads. BNRW's categorical rank-finiteness theorem is not an unrestricted numerical classification theorem or an explicit
+paper and do not identify interchangeable proof suppliers. A quantitative
+application must independently supply the exact count formula and full
+proof chain of the selected theorem. No numerical solution-count formula,
+height bound, complete tuple list or stopping certificate is consumed here.
+BNRW's categorical rank-finiteness theorem is not an unrestricted numerical classification theorem or an explicit
 height bound. This numerical conditional reduction retains all its stated
 hypotheses; the native number-field adapters are owned here and unit-equation
 finiteness is owned by SubspaceTheorem §8.2.
@@ -1284,12 +1285,13 @@ group models. Its coverage, reduction, soundness and raw-invariance inputs
 remain separate; the bound adds only a finite family of group indices, not
 finite raw fibres or uniqueness of a relabeling witness.
 
-**Owner, dependencies and acceptance.** The modular-order owner supplies the
-categorical raw-order adapter and the exact chosen lift. The representation
-and group-family owners supply the positive-level carrier, pointwise
-factorization, cardinality comparison and isomorphism coverage. The raw
-classification owner supplies X_C, Z_C, f_C, reduction, soundness and the
-original equivalence invariance. Acceptance requires the finite-range,
+**Owner, dependencies and acceptance.** ModularDataClassificationCertificates
+§§2.1,3.3.1 owns the categorical raw-order adapter and the exact chosen lift.
+ModularRepresentationCertificates §§4.1–4.2 owns the positive-level
+factorization witnesses; this section owns the finite-carrier cardinality
+comparison. ModularDataClassificationCertificates §§3.3.2–3.3.4 owns
+model coverage, X_C,Z_C,f_C, reduction, soundness and raw-equivalence
+invariance. Acceptance requires the finite-range,
 level-one, quotient and uniform bounds on the same retained raw datum and
 representation, followed by the finite-union and unique-representative
 statements with all reconstruction inputs explicitly verified. No feasible
@@ -1313,8 +1315,8 @@ or counting of all modular categories of a fixed rank; Algorithm 4.1 is not
 a completed finite candidate generator or a numerical fusion-height bound.
 
 *Needs:* §§2.1,3.3.1,3.3.4; ModularRepresentationCertificates §§4.1–4.2;
-the independent categorical order bound and exact congruence-factorization
-witnesses.
+Mathlib finite matrices, finite-function cardinalities, subgroup ranges and
+quotient-group maps.
 
 ### 3.4 Cross-roadmap eight-obligation completion contract
 
@@ -1371,10 +1373,12 @@ it retains both boundaries rather than identifying their conclusions.
    family claim.
 
 3. **Allowed-space parameterization.**
-   **Statement.**  For the bounded space `W_N=P_λ⁻¹(Q_N)`, use the actual image
-   `R_N=range(P_λ)∩Q_N` and kernel `K=ker(P_λ)`.  After choosing actual bases
-   and lifts, every `F∈W_N` has unique coordinates
-   `F=Σ_a z_a X_a+Σ_b t_b H_b`; every displayed combination lies in `W_N`.
+   **Statement.** For the exact width-h bounded space
+   `W^h_N=(P^h_λ)⁻¹(Q^h_N)=P_μ⁻¹(Q̃_N)` defined below, use its actual
+   image `range(P^h_λ)∩Q^h_N` and kernel `ker P_μ`. Transport them by
+   R_h⁻ from the supplier’s width-one map at μ and exact Q̃_N. After
+   choosing actual bases and lifts, every `F∈W^h_N` has unique coordinates
+   `F=Σ_a z_a X_a+Σ_b t_b H_b`; every displayed combination lies in W^h_N.
    The range may be proper and the kernel may be nonzero.
    **Sources and assumptions.**  PrincipalPartsOfVectorValuedModularForms
    §§2.1,4.1 and Gannon 2013 Theorem 3.2(a),(b), with that source's stated
@@ -1437,10 +1441,11 @@ it retains both boundaries rather than identifying their conclusions.
    of every cancellation class.
    **Sources and assumptions.**  CertifiedModularFunctionComputation §4.7.
    Its Bessel/Rademacher subbranches retain their precise multiplier,
-   convergence and effective-constant hypotheses.  Whalen's original source
-   and its proposed use as a convergence/Kloosterman supplier remain
-   unverified here.  The supplier's actual hypotheses and effective constants
-   must be checked; such estimates do not identify an arbitrary selected
+   convergence and effective-constant hypotheses. Whalen v2 Definition1,
+   Appendix A Corollary2 and Appendix B Theorem8 concern normal finite-image
+   unitary multipliers with diagonal translations, not general complex-T or
+   nonunitary inputs. Effective constants and the actual coefficient identity
+   remain separate suppliers; such estimates do not identify an arbitrary selected
    function or furnish a certified whole-tail bound automatically.
    **Owner and dependencies.**  The exact coefficient-expansion provider owns
    the main term and tail; CertifiedModularFunctionComputation owns the final
@@ -1461,11 +1466,12 @@ it retains both boundaries rather than identifying their conclusions.
    theorem.
    **Sources and assumptions.**  This roadmap §§3.3.1–3.3.5 and
    SubspaceTheorem §8.2's retained nondegenerate affine S-unit proof obligation;
-   the actually read BNRW v3 Theorem3.19 (p.18) for proper projective
+   BNRW v3 Theorem3.19 (p.18) and Evertse 1984 Compositio Theorem1 (p.227)
+   at c=1,d=0 for proper projective
    finiteness, and Algorithm4.1, Proposition4.3 and Question4.6 (pp.19–21)
    for categorical context and the distinction between counts and heights.
-   The Evertse originals and their exact theorem parameters remain unverified
-   in this audit. A bound on the number of solutions is not an effective list.
+   The affine/projective and fixed-field comparison is stated in §3.3.5.
+   A bound on the number of solutions is not an effective list.
    **Owner and dependencies.**  This roadmap owns fixed-field transport,
    formal-codegree integrality, ideal-support transport, the spectral fusion
    bound and branch assembly.  SubspaceTheorem owns its S-unit theorem.
@@ -1502,7 +1508,9 @@ it retains both boundaries rather than identifying their conclusions.
 
 #### Conditional decorated-data application of relative assembly
 
-Fix an integer weight k, the cusp at infinity and a positive integer width h.
+Fix an integer weight k, the cusp at infinity and any positive integer period h.
+The strict width of SL₂(ℤ) is one; h specifies the retained width-h covering
+coordinate, not a different modular group or a restriction to h=1.
 Let D be the type of records d consisting of a raw datum a of rank 1≤r≤12,
 a genuine representation ρ:SL₂(ℤ)→GL_r(ℂ), the chosen linear-lift
 normalization witnesses of §2.1, a translation eigenbasis, an exponent vector
@@ -1527,16 +1535,79 @@ Here GenuineLift includes the recorded normalization and central witnesses.
 Let X(d) be the actual complex vector space of weight-k functions with
 representation ρ, holomorphic on the upper half-plane and meromorphic at the
 cusp, in this eigenbasis. Its central compatibility and complete expansion
-are actual-function conditions. With q=exp(2πiτ/h), write
-`F_j(τ)=exp(2πiλ_jτ/h) Σ_(n∈ℤ) c_j(n)q^n` and use the inclusive
-principal map of PrincipalPartsOfVectorValuedModularForms §1.1. Define
+are actual-function conditions. Put q₁=exp(2πiτ), q_h=exp(2πiτ/h).
+The width-h expansion is
+`F_j(τ)=exp(2πiλ_jτ/h) Σ_(ℓ∈ℤ) c_j(ℓ)q_h^ℓ`.
+The following dictionary identifies the principal map before it is consumed.
 
-`Target(d,F) ⇔ M(d,F) ∧ (∀j,n<−N_j, c_j(n)=0) ∧
- (∀j,n, c_j(n)∈ℤ) ∧ (∀j,n, 0≤Re(c_j(n)))`.
+For each translation eigenvalue t_j of ρ(T), choose the unique integer κ_j
+with −h<κ_j≤0 and exp(2πi(λ_j+κ_j)/h)=t_j. Such an integer exists because
+t_j^h=exp(2πiλ_j); reducing any compatible integer lift modulo h gives
+this representative. Set μ_j=(λ_j+κ_j)/h, so exp(2πiμ)=ρ(T). These are
+derived coordinate witnesses, not an additional restriction on AllowedInput,
+λ, the normalization policy or the original input class. They commute with
+the recorded simultaneous permutations, including repeated eigenvalues.
+No individual exponent is assumed real and no unitarity is added.
+
+On the same actual function write
+`F_j(τ)=exp(2πiμ_jτ) Σ_(n∈ℤ) a_j(n)q₁^n`. Define full coefficient transport
+R_h by `c_j(h n+κ_j)=a_j(n)` and c_j(ℓ)=0 off that residue class; its inverse
+on this support image reads a_j(n)=c_j(h n+κ_j). The identity
+`μ_j+n=(λ_j+h n+κ_j)/h` proves equality of actual frequencies. The complete
+locally convergent Laurent sums are reindexed, with q₁=q_h^h, on the same
+high half-plane. This is the coefficient-period substitution of
+VectorValuedModularFunctions §§2.1–2.2,4.2, with explicit integer lifts.
+It is not equality of an unchecked prefix or of two merely formal objects.
+
+Let PP_h=ℂ^r[q_h⁻¹] include degree zero, and let S_h⊆PP_h be the subspace
+supported at ℓ≡κ_j modulo h in component j. Since −h<κ_j≤0,
+`h n+κ_j≤0 ⇔ n≤0`. Thus the restricted map R_h⁻ is a complex-linear
+isomorphism from the width-one principal carrier onto S_h. Define
+`P^h_λ(F)=Σ_(ℓ≤0)c_j(ℓ)q_h^ℓ` componentwise; then
+`P^h_λ=R_h⁻∘P_μ` and `ker P^h_λ=ker P_μ` as actual-function subspaces.
+Here P_μ is exactly PrincipalPartsOfVectorValuedModularForms §1.1
+in its stated width-one convention, not a principal map with exponent λ.
+
+Define Q^h_N⊆PP_h by support −N_j≤ℓ≤0, and
+`Q̃_N=(R_h⁻)⁻¹(Q^h_N∩S_h)`. Its component indices are exactly
+`{n∈ℤ:−N_j≤h n+κ_j≤0}`, equivalently
+`−floor((N_j+κ_j)/h)≤n≤0`; an empty interval gives the zero component.
+The bounded actual space is
+`W^h_N=(P^h_λ)⁻¹(Q^h_N)=P_μ⁻¹(Q̃_N)`. Its realizable principal image is
+`R_h⁻(range P_μ∩Q̃_N)`, and its kernel is the same ker P_μ, not a newly
+postulated width-h kernel. Apply the supplier §§2.1a–2.1c,4.1–4.3 to μ
+and this exact finite coordinate subspace. The image/kernel exact sequence,
+chosen bases, actual lifts and finite separating key give the coordinates
+on W^h_N; proper images, nonzero kernels and empty components are retained.
+For h=1, κ=0 and μ=λ this is the original supplier. For h≥2 it is never
+replaced by the supplier’s unrelated P_λ⁻¹(Q_N).
+
+Across rows2–6, transport every pole bound, principal/kernel coefficient and
+finite comparison index by ℓ=h n+κ_j, including n=0. All-index integrality
+and nonnegativity are equivalent on the supported indices, with exact zeros
+elsewhere. Main terms, tails, cutoffs and cancellation classes use physical
+frequency μ_j+n=(λ_j+ℓ)/h and the same actual function; a bound in one
+coordinate is not inserted unchanged into another. Rows1,7,8 retain their
+full raw classification, no-loss enumeration and exact orbit hypotheses.
+
+Define
+
+`Target(d,F) ⇔ M(d,F) ∧ (∀j,ℓ<−N_j, c_j(ℓ)=0) ∧
+ (∀j,ℓ, c_j(ℓ)∈ℤ) ∧ (∀j,ℓ, 0≤Re(c_j(ℓ)))`.
 
 The casts use the fixed embedding ℤ→ℂ. The two arithmetic conditions are
 separate; M may impose a specified constant coefficient, but it cannot
 silently change the raw admissibility or realize a category.
+
+Define datum transports on all records d,e:D, independently of the finite
+catalogue: a unit-fixed simultaneous permutation carries the raw datum,
+representation, eigenbasis, λ,N and all recorded normalization witnesses.
+Identity, inverse and composite transports act on the same actual functions.
+On every decorated record (d,F), F∈X(d), define
+`(d,F)≈(e,G) ⇔ ∃ a datum transport p:d→e, G=p⋅F`.
+Identity, inverse and composition prove the equivalence-relation laws. The
+predicate-preservation clauses below apply to these transports and their
+inverses, not only to records occurring in a candidate set.
 
 The following are independent hypotheses of the conditional theorem.
 
@@ -1544,14 +1615,16 @@ The following are independent hypotheses of the conditional theorem.
    of every AllowedInput record by exact datum transport. Transport is one
    unit-fixed simultaneous permutation of S,T,duality and the recorded lift,
    eigenbasis, λ,N and normalization witnesses; its inverse preserves
-   AllowedInput. The catalogue covers the policy H, not merely raw matrices.
-2. Each such transport induces an equivalence on the same actual X(d), with
+   AllowedInput. Every admitted datum transport and its inverse preserves
+   AllowedInput; identity and composition are coherent. The catalogue covers
+   the policy H, not merely raw matrices.
+2. Every such datum transport induces an equivalence on the same actual X(d), with
    F transported by that permutation matrix. Prove Target invariance in both
    directions, including M, every Laurent index and all pole bounds. At a
    fixed d_i let G_i be the subgroup of unit-fixed permutations preserving
    the whole record and both predicates. Its action on X(d_i) is supplied;
    it is finite, and contains no additional Galois or gauge quotient.
-3. For each i supply the actual bounded space W_i=P_λ⁻¹(Q_N), its actual
+3. For each i supply the actual bounded space W_i=W^h_N=P_μ⁻¹(Q̃_N), its actual
    principal image and kernel, and the bijective coordinate map φ_i from
    their chosen bases and lifts as in row3. The image may be proper and the
    kernel nonzero. Prove that every Target function lies in W_i, with the
@@ -1562,9 +1635,9 @@ The following are independent hypotheses of the conditional theorem.
    X(d_i) is G_i-equivalent to some φ_i(c), with c∈C_i. This no-loss
    enumeration hypothesis is row7; finite dimension, a finite jet or
    soundness of surviving candidates does not imply it.
-5. On the tagged candidate set E={(d_i,φ_i(c)):i∈I,c∈C_i}, supply the
-   exact equivalence induced by the datum transports and actual-function
-   actions. Apply row8 to select one member of every E-orbit and prove
+5. On the tagged candidate set E={(d_i,φ_i(c)):i∈I,c∈C_i}, restrict the
+   globally defined equivalence ≈ above. Apply row8 to select one member
+   of every E-orbit and prove
    pairwise inequivalence. Alternative catalogued records may be equivalent;
    the equivalence must allow their exact transports, not compare only
    candidates with the same tag.
@@ -1597,10 +1670,17 @@ and exact coordinates → same-function comparison → all-degree arithmetic →
 no-loss candidates and exact orbits. A surviving formal key cannot establish
 an actual transformation law, categorical realization or catalogue coverage.
 
-*Needs:* This roadmap §§1.1–3.3; ModularRepresentationCertificates §4.3;
+*Needs:* §§1.1–3.3; ModularRepresentationCertificates §4.3;
 VectorValuedModularFunctions §§2.1–2.2,4.1–4.2;
 PrincipalPartsOfVectorValuedModularForms §§1.1,2.1,4.1–4.3;
 CertifiedModularFunctionComputation §§4.1–4.2,4.6–4.8.
+
+**Checks.** For rank one, ρ(T)=−1, h=2 and λ=0, the dictionary has
+κ=−1 and μ=−1/2, so P_μ is defined and c(2n−1)=a(n); P_0 at width
+one is unavailable. For trivial ρ, h=2, λ=0 and N=1, J has c(−2)=1
+and is excluded from W^2_1; the unrelated width-one P_0⁻¹(Q_1) contains J.
+When h=2,κ=−1,N=0 the finite principal coordinate interval is empty, but
+W^h_N still retains ker P_μ. At h=1 the diagram is the original supplier.
 
 The ledger and this consumer instantiation do not transfer supplier ownership.
 
@@ -1648,16 +1728,15 @@ high-decay threshold or complete proof of that step. The independently stated
 supplier in §§2.1a–2.1c is therefore still needed; the source assertion does
 not replace it or give a uniform pole bound for all admitted functions.
 
-*Needs:* PrincipalPartsOfVectorValuedModularForms §§1.1,2.1a–2.1c,4.1–4.3;
-row3's actual image/kernel coordinates and row4's same-function separation.
+*Needs:* §3.4; PrincipalPartsOfVectorValuedModularForms §§1.1,2.1a–2.1c,4.1–4.3;
+CertifiedModularFunctionComputation §4.2.
 
 ### 3.4.3 From finite reconstruction branches to final raw equivalence
 
 Consume §3.3.4 for the finite union of retained raw fibres, its full validity
 predicate, coverage, reduction, soundness and invariance. Section 3.3.6 adds
 the conditional bounded group indices; it supplies none of the retained
-coordinate sets or their reconstruction. No unpinned implementation is an
-input to this roadmap.
+coordinate sets or their reconstruction.
 
 The remaining normalization target fixes a finite retained raw list L, a
 subset Q with one member per raw orbit, and canon:L→Q such that
@@ -1678,8 +1757,10 @@ unrestricted rank-twelve classification. The original categorical hypotheses,
 all twelve exceptional-level conditions and Appendix G's nonunitary and
 Galois members remain exactly as in §§3.1–3.3.
 
-*Needs:* §§1.1–1.2,3.3.4,3.3.6; exact retained-fibre and RawEquivalent
-normalization witnesses.
+The exact retained-fibre and normalization witnesses are hypotheses of the
+canonical-selection statement above.
+
+*Needs:* §§1.1–1.2,3.3.4,3.3.6.
 
 ## Ownership, references and credits
 
@@ -1741,21 +1822,22 @@ generic categorical theorems retain their existing owners.
 - J.-H. Evertse, *On sums of S-units and linear recurrences*, Compositio
   Mathematica 53(2) (1984),225–244,
   [original paper](https://www.numdam.org/item/CM_1984__53_2_225_0/),
-  cited by BNRW [25]; cached theorem/proof prose was read, with the
-  original-page and formula qualifications in §3.3.5.
+  cited by BNRW [25]; §1, Theorem1, p.227 and the admissibility definitions
+  on pp.226–227, with the exact c=1,d=0 affine comparison in §3.3.5.
 - J.-H. Evertse, *The Number of Solutions of Decomposable Form Equations*,
   Invent. Math.122 (1995),559–601, cited by BNRW [26], Theorem3 in its
-  Proposition4.3 proof. The author-hosted manuscript's theorem and proof
-  prose was read; its exact published-edition binding and numerical
-  formula images remain unverified, as specified in §3.3.5.
+  Proposition4.3 proof; Theorems3–4 and Lemma6 in the
+  [author-hosted manuscript](https://pub.math.leidenuniv.nl/~evertsejh/95-decforms.pdf).
+  The projective-coset to affine comparison in §3.3.5 retains all places in
+  S and the dimension restriction; no quantitative formula is consumed.
 - J.-H. Evertse, *On equations in S-units and the Thue-Mahler equation*,
   Invent. Math.75 (1984),561–584, Theorem1, cited as [3] by the 1995
   manuscript and [4] by the 1996 quantitative-subspace paper. This original
-  theorem remains unread and is a distinct dependency from BNRW [25].
+  theorem is a distinct dependency from BNRW [25].
 - J.-H. Evertse, *An improvement of the quantitative subspace theorem*,
-  Compositio Mathematica101(3) (1996),225–311. Its original §2–3 prose
-  and bibliography were read; numerical formulas with missing or ambiguous
-  images remain unverified. Its reference [6] is the Faltings' Product
+  Compositio Mathematica101(3) (1996),225–311,
+  [original paper](https://www.numdam.org/item/CM_1996__101_3_225_0/),
+  §§2–3. Its reference [6] is the Faltings' Product
   theorem paper, not the 1995 manuscript's reference [6].
 - P. Bruillard, S.-H. Ng, E.C. Rowell and Z. Wang, *Rank-finiteness for modular
   categories*, J. Amer. Math. Soc.29(3)(2016),857–881; source locators above
@@ -1769,12 +1851,11 @@ generic categorical theorems retain their existing owners.
   inclusive actual principal map; its proof-availability limitation is retained
   in §3.4.2.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2). Cached fragments
-  of Definition1 and AppendicesA–B were read; their exact v2 binding and
-  ambiguous formula images remain unverified, as does the proposed supplier
-  use. Convergence and Kloosterman bounds require their actual
-  hypotheses and effective constants; they do not establish unconditional
-  positivity.
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition1 (p.3),
+  Appendix A Corollary2 and Appendix B Theorem8 (p.13). Normal finite-image
+  unitary multipliers with diagonal translations are required; effective
+  constants and identification of the selected actual function are separate
+  obligations. These results do not establish unconditional positivity.
 
 Authorship: Jin-Cheng Guu, with sol 6.1 assistance for the original roadmap
 campaign. Mathematical sources: the papers and textbook above.
