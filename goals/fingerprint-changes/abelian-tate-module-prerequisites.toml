@@ -1,0 +1,7 @@
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.1"
+from_fp = "8c1127447079"
+to_fp = "01d601c16f06"
+fp_rule = 1
+kind = "editorial"
+note = "Pin the descent, finite étale monodromy and Tate twist suppliers already used by the integral Tate module construction."

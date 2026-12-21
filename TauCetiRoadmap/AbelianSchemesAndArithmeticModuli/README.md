@@ -1701,7 +1701,10 @@ including its argument order and transition maps; AbelianTate.divisible_iff (a h
 `f` is divisible by `ℓ^r` in `Hom(A, B)` iff `T_ℓ f` is divisible by `ℓ^r`, the realization form of A3.4).
 `Suggested.lean` states the field-level rank theorem as `OverField.tateModule_rank`, on
 `OverField.tateModule` of the geometric point group `OverField.geometricPoints`.
-*Needs:* A2.5 and A3.7; A3.2, A3.4, A3.5; Tau Ceti `TateModule`; SchemeAndStackFoundations Layer 1.
+*Needs:* A2.5 and A3.7; A3.2, A3.4, A3.5; Tau Ceti `TateModule`;
+SchemeAndStackFoundations §1.1 (étale descent of sheaves);
+EtaleCohomologyFoundations §§F.0.1–F.0.2 (finite lisse sheaves, geometric fibres and monodromy)
+and §F.0.3 (finite Tate twists and their coefficient reductions).
 
 **Checks.**
 
