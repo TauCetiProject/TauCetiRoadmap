@@ -24,7 +24,8 @@ incompressible surface of infinite fundamental group), atoroidality is `TauCeti.
 (embedded tori) and the conclusions are `TauCeti.IsHyperbolic` and
 `TauCeti.IsFiniteVolumeHyperbolic`. The statements have the same shape as the Ricci-flow
 statements of GeometrizationAndItsConsequences §§3.5 and 4.2; README §§11.5 and 11.6 prove them
-for Haken manifolds by Kleinian deformation theory, without Ricci flow.
+for Haken manifolds by Kleinian deformation theory, using equivariant Ricci flow for the
+finite-action conjugacy of README §9.2.
 
 The other headlines are not stated here, because a carrier they need is in neither Tau Ceti nor
 Mathlib at the pin; their statements are in the README only:
@@ -101,8 +102,8 @@ theorem volume_setOf_not_isConicalLimitPoint (Γ : Subgroup PSL(2, ℂ)) [Discre
 
 /-- 11.5 **Thurston's hyperbolization theorem for closed Haken manifolds**: a closed connected
 orientable Haken smooth 3-manifold that is atoroidal and not Seifert fibred carries a hyperbolic
-metric for its given smooth structure. The proof (README Layers 5–11) is Thurston's, by Kleinian
-deformation theory along a Haken hierarchy, and does not use Ricci flow. -/
+metric for its given smooth structure. The proof (README Layers 5–11) uses Kleinian
+deformation theory along a Haken hierarchy, with equivariant Ricci flow for finite-action conjugacy. -/
 theorem isHyperbolic_of_isClosedHaken (M : Type u) [MetricSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
     [ConnectedSpace M] [Orientable (𝓡 3) M]
