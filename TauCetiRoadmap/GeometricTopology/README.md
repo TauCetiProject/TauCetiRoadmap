@@ -10156,6 +10156,51 @@ restriction, cone and glued-homotopy facts of `Realization/`,
 `PreAbstractSimplicialComplex`, `Topology.IsClosedEmbedding`, `CompactSpace`,
 `CompactlyGeneratedSpace`, `Topology.CWComplex`, `Topology.RelCWComplex`, `LinearOrder`.
 
+### 11.1a Finite polyhedra, projections and general position
+
+A *finite polyhedral family* in a finite-dimensional real vector space `E` is a finite family of
+bounded convex polytopes `P i ⊆ E`. Prove that the union `⋃ i, P i` is the carrier of a finite
+geometric simplicial complex `K` such that every `P i` is the carrier of a subcomplex of `K`
+(Rourke–Sanderson, Chapter 2, Theorem 2.11 and Addendum 2.12). For a linear map `π : E → F` to a
+finite-dimensional space, prove the projection form: there are finite complexes `K` on
+`⋃ i, P i` and `L` on `π (⋃ i, P i)`, each `P i` and each `π (P i)` the carrier of a subcomplex,
+with `π` simplexwise linear from `K` to `L`: every simplex of `K` maps linearly onto a simplex of
+`L`. Construct `L` by triangulating the image family, pull back its simplices, intersect them with
+the `P i` and triangulate the resulting finite polyhedral family by the first statement; then pass
+to derived subdivisions of `K` and `L` with barycentres chosen compatibly under `π`
+(Rourke–Sanderson, Chapter 2, Theorem 2.14). The dimension of a simplex may drop under `π`, so the
+pullback of a subdivision along `π` is a target here and is not the injective pullback of
+`Analysis/Convex/SimplicialComplex/Subdivision/Map.lean`.
+
+*General position.* A finite abstract simplicial complex of dimension `d` has a geometric
+realization in `ℝ^(2d+1)` that is a PL embedding, by placing its vertices on the moment curve
+`t ↦ (t, t², …, t^(2d+1))` at distinct parameters: any `2d + 2` such points are affinely
+independent (Matoušek, *Using the Borsuk–Ulam theorem*, Section 1.6). For a finite geometric
+complex `K` in `ℝ^m` and finitely many polynomials in the vertex coordinates that do not vanish
+identically, prove that the vertex positions at which none of them vanishes are dense; so
+arbitrarily small vertex perturbations keep every simplex affinely independent and avoid the
+conditions. Prove the relative version fixing the vertices of a subcomplex `K₀`, for polynomials
+that do not vanish identically on the positions extending the fixed ones.
+
+*Needs:* §11.1; Tau Ceti `Analysis/Convex/SimplicialComplex/CommonSubdivision/Basic.lean`,
+`Analysis/Convex/SimplicialComplex/CommonSubdivision/Finite.lean`,
+`Analysis/Convex/SimplicialComplex/Arrangement.lean`,
+`Analysis/Convex/SimplicialComplex/Relative.lean`; Mathlib `AffineIndependent`, `MvPolynomial`,
+`Convex`.
+
+**Checks.**
+
+- Two triangles in `ℝ²` meeting in a segment contained in an edge of each: every triangulation
+  respecting both has the segment's endpoints as vertices.
+- The projection of a tetrahedron to a plane in general position: `L` triangulates the image
+  quadrilateral with the images of all four vertices as vertices, and the edge of the
+  tetrahedron projecting into the interior of the image is subdivided in `K`.
+- *A dimension drop.* The projection of a triangle onto a line through one of its edges sends the
+  triangle onto a segment; `K` subdivides the triangle so that each simplex maps linearly onto a
+  vertex or an edge of `L`.
+- The complete graph `K₅` and the complete bipartite graph `K₃,₃` (dimension `1`) embed in `ℝ³` by
+  the moment curve.
+
 ### 11.2 Triangulations and PL structures in dimension three
 
 Prove Moise's theorems: every topological `3`-manifold is triangulable, `TauCeti.IsTriangulable`,
