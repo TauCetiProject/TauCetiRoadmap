@@ -893,7 +893,7 @@ Outside this roadmap:
   `TuringDegree.toAntisymmetrization_oracle_turingJoin`, `TuringDegree.instSemilatticeSup`,
   `TuringDegree.instOrderBot`;
 - the jump: `Set.jump`, `Set.turingReducible_jump`, `Set.not_jump_turingReducible`,
-  `Set.turingReducible_jump_jump`, `Set.turingEquivalent_jump_jump`,
+  `Set.turingReducible_jump_jump`,
   `Set.turingReducible_jump_of_rePred`, `Set.rePred_mem_jump_empty`,
   `Set.not_computablePred_mem_jump`, `Set.strictMono_degree_iterate_jump`;
 - hierarchy and approximation: `TauCeti.ArithmeticalHierarchy.IsSigma`,

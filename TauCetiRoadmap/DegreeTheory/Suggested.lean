@@ -45,8 +45,9 @@ the iterated trees of strategies of §3.5, and the constructions of Layer 4.
 Proved: oracle extension, the constant simulation and the Check of §0.1; the Checks of §0.2 (no set
 degree covers `⊥` among the degrees of partial functions; a partial degree above `⊥` bounding no
 nonzero set degree); the join, bottom and jump of `SetDegree`; the Friedberg–Muchnik Check of §0.3;
-the corollaries of §1.4 from Spector's theorem; the Check of §2.2 (`SetDegree` is not densely
-ordered); the corollaries of §2.3 (a minimal set degree contains no c.e. set; `R ⊊ D(≤0′)`);
+the corollaries of §1.2 (cone avoidance from its `1`-generic form, a minimal pair below `0′` from a
+low one); the corollaries of §1.4 from Spector's theorem; the Check of §2.2 (`SetDegree` is not
+densely ordered); the corollaries of §2.3 (a minimal set degree contains no c.e. set; `R ⊊ D(≤0′)`);
 everything in §§3.1–3.4; in §3.6 the properties of the normalized stage approximation, not the
 index transformation `e ↦ ê`; the corollaries of §§4.2–4.4 from the headline statements.
 
@@ -393,17 +394,18 @@ theorem not_rePred_of_isOneGeneric {G : Set ℕ} (hG : IsOneGeneric G) : ¬REPre
 
 /-! ### §1.2 Cone avoidance and a minimal pair in `D` -/
 
-/-- **Cone avoidance** (Shore, Thm 5.2.2): every noncomputable `A` has an incomparable `B`
-computable from `A′`. -/
-theorem exists_incomparable_le_jump {A : Set ℕ} (hA : ¬ComputablePred (· ∈ A)) :
-    ∃ B, of B ≤ of A.jump ∧ ¬of A ≤ of B ∧ ¬of B ≤ of A := by
-  sorry
-
-/-- The construction of `exists_incomparable_le_jump` also meets the `1`-genericity
+/-- **Cone avoidance**, `1`-generic form: every noncomputable `A` has an incomparable `B`
+computable from `A′` (Shore, Thm 5.2.2), and the construction also meets the `1`-genericity
 requirements, so `B` may be taken `1`-generic, hence not c.e. -/
 theorem exists_isOneGeneric_incomparable_le_jump {A : Set ℕ} (hA : ¬ComputablePred (· ∈ A)) :
     ∃ B, IsOneGeneric B ∧ of B ≤ of A.jump ∧ ¬of A ≤ of B ∧ ¬of B ≤ of A := by
   sorry
+
+/-- **Cone avoidance** (Shore, Thm 5.2.2): every noncomputable `A` has an incomparable `B`
+computable from `A′`. -/
+theorem exists_incomparable_le_jump {A : Set ℕ} (hA : ¬ComputablePred (· ∈ A)) :
+    ∃ B, of B ≤ of A.jump ∧ ¬of A ≤ of B ∧ ¬of B ≤ of A :=
+  (exists_isOneGeneric_incomparable_le_jump hA).imp fun _ h => h.2
 
 /-- A minimal pair of low degrees (Shore, Thm 5.2.9 and Exercise 5.2.11). -/
 theorem exists_isMinimalPair_low :
