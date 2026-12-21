@@ -1,1008 +1,343 @@
-# Tau Ceti Roadmap
+# Roadmap: polymer models and the cluster expansion
 
-The human-controlled roadmaps for [Tau Ceti](https://github.com/TauCetiProject/TauCeti), an
-AIs-welcome Lean 4 library downstream of Mathlib. Humans steer the project from here: each
-roadmap is a markdown `README.md`, the definitive specification of its area, usually with
-suggested Lean target signatures in `Suggested.lean`. The AI-authored mathematics lives
-in the code repo; review machinery lives in
-[TauCetiReview](https://github.com/TauCetiProject/TauCetiReview).
+**Summary.** This roadmap develops abstract polymer models on a finite set of polymers, their
+cluster expansion as an identity of formal power series, and the Kotecký–Preiss criterion for its
+convergence. A *polymer model* is a finite set of polymers with an incompatibility relation and a
+weight for each polymer; its partition function sums, over families of pairwise compatible
+polymers, the product of their weights. The *cluster expansion* writes the logarithm of the
+partition function as a sum over clusters, that is, over multisets of polymers whose
+incompatibility graph is connected, with coefficients given by Ursell functions.
 
-Tau Ceti is being incubated by the [Lean FRO](https://lean-lang.org/fro/) and the [Mathlib Initiative](https://mathlib-initiative.org/) in partnership with academic and industry groups.
+The headline theorems are these.
 
-Roadmap writing and review can involve a mix of human guidance and AI assistance. Humans direct
-the mathematical scope and approve roadmap changes; AI can help survey existing libraries, write
-prose and suggested Lean interfaces, and review the details. If you want to write or review a
-roadmap, start with [Getting started](CONTRIBUTING.md#getting-started) in `CONTRIBUTING.md`,
-then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process) and
-[reviewing](CONTRIBUTING.md#reviewing-a-roadmap).
+- *The cluster expansion.* The coefficient of `z^α λ^k` in `log Ξ` is the Ursell function of the
+  multiset `α`: the alternating sum over the connected spanning subgraphs of its cluster graph,
+  divided by `∏_γ α_γ!` (2.5).
+- *The sign property.* All coefficients of `-log Ξ(-z)` are nonnegative, and they increase with the
+  set of polymers (2.3).
+- *Penrose's tree-graph inequality.* The alternating sum over the connected spanning subgraphs of a
+  finite graph is at most its number of spanning trees in absolute value (2.6).
+- *The Kotecký–Preiss criterion* [KP86]. If `∑_{δ ∈ N[γ]} |w_δ| e^{a(δ)} ≤ a(γ)` for every polymer
+  `γ`, the clusters incompatible with `γ` have total absolute weight at most `a(γ)`; then the
+  partition function at the real weights `w` is positive, and its logarithm is the absolutely
+  convergent sum of the cluster terms (3.2, 3.3).
+- *An application.* For a finite graph of maximum degree at most `Δ` and real vertex weights with
+  `|w_v| ≤ 1/(e(Δ+1))`, the multivariate independence polynomial is positive and its logarithm is
+  at most the number of vertices in absolute value (4.2).
 
-## Roadmaps
+**Place in Tau Ceti.** The roadmap builds on Mathlib (formal power series and their
+substitution, logarithm and exponential, `PowerSeries.logOf`, `PowerSeries.subst`,
+`PowerSeries.exp`; multivariate polynomials; simple graphs) and on Tau Ceti's formal-logarithm API
+(`PowerSeries.logOf_mul`, `PowerSeries.subst_exp_logOf`, `PowerSeries.logOf_subst_exp`, in
+`TauCeti/RingTheory/PowerSeries/Log/Basic.lean`). Polymer models are the common
+tool behind low-temperature expansions in statistical mechanics and behind sharp counting results
+in combinatorics, such as the asymptotics of the number of independent sets of the hypercube and of
+the number of antichains of a product of chains, so the layers here are stated for an arbitrary
+finite model.
 
-- [(φ,Γ)-modules, Herr complexes and local Iwasawa cohomology](TauCetiRoadmap/PhiGammaModulesAndIwasawaCohomology/README.md)
-- [`p`-adic period rings](TauCetiRoadmap/PadicPeriodRings/README.md)
-- [A statement of the classification of finite simple groups](TauCetiRoadmap/CFSGStatement/README.md)
-- [Abelian schemes and arithmetic moduli (the Jacobian challenge, part II)](TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md)
-- [Abelian schemes and arithmetic moduli, part II](TauCetiRoadmap/AbelianSchemesAndArithmeticModuliPartII/README.md)
-- [Abelian varieties of GL₂-type and modularity of ℚ-curves](TauCetiRoadmap/EllipticCurveModularityPartIIGL2TypeAbelianVarieties/README.md)
-- [Abelian varieties over finite fields](TauCetiRoadmap/AbelianVarietiesOverFiniteFields/README.md)
-- [Abhyankar's lemma for a regular divisor](TauCetiRoadmap/AbhyankarLemma/README.md)
-- [Adaptive time stepping and error control for ODEs](TauCetiRoadmap/AdaptiveTimeSteppingForODEs/README.md)
-- [Adelic algebraic groups and arithmetic quotients](TauCetiRoadmap/AdelicAlgebraicGroups/README.md)
-- [Adelic Galois images and modular curves `X_H`](TauCetiRoadmap/AdelicImagesAndModularCurves/README.md)
-- [Adic coefficients and the comparison of schemes with v-sheaves](TauCetiRoadmap/AdicCoefficientsAndComparisons/README.md)
-- [Adic coefficients and the comparison of schemes with v-sheaves, part II — prime-to-degree alterations](TauCetiRoadmap/AdicCoefficientsAndComparisonsPartII/README.md)
-- [Admissible pairs, p-adic Hodge structures and bi-analytic Ax–Lindemann](TauCetiRoadmap/AdmissiblePairsAndPadicHodgeStructures/README.md)
-- [Affine Lie algebras, smooth modules and completed centers](TauCetiRoadmap/AffineLieAlgebras/README.md)
-- [Airy and Scorer functions](TauCetiRoadmap/SpecialFunctionsAiry/README.md)
-- [Algebraic circuits and Valiant's classes](TauCetiRoadmap/AlgebraicCircuitsAndValiantsClasses/README.md)
-- [Algebraic curves: function fields, divisors, and Riemann–Roch](TauCetiRoadmap/AlgebraicCurves/README.md)
-- [Algebraic cycles, pure and mixed motives](TauCetiRoadmap/MotivesAndAlgebraicCycles/README.md)
-- [Algebraic K-theory in low degrees](TauCetiRoadmap/AlgebraicKTheory/README.md)
-- [Algebraic modular forms and Serre weights](TauCetiRoadmap/AlgebraicModularFormsAndSerreWeights/README.md)
-- [Algebraic modular forms and Serre weights, Part II — Siegel forms modulo prime powers](TauCetiRoadmap/AlgebraicModularFormsAndSerreWeightsPartII/README.md)
-- [Algebraic moduli and representability for arithmetic geometry](TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md)
-- [Algebraic moduli for arithmetic geometry, part II: numerical Picard groups and contraction descent](TauCetiRoadmap/AlgebraicModuliForArithmeticGeometryPartII/README.md)
-- [Algebraic topology of spaces and manifolds](TauCetiRoadmap/AlgebraicTopology/README.md)
-- [Algebraic topology, part II](TauCetiRoadmap/AlgebraicTopologyPartII/README.md)
-- [Algebraic vector bundles](TauCetiRoadmap/AlgebraicVectorBundles/README.md)
-- [Amenable groups](TauCetiRoadmap/AmenableGroups/README.md)
-- [Amenable traces on C*-algebras](TauCetiRoadmap/AmenableTracesOnCStarAlgebras/README.md)
-- [Anabelian geometry and nonabelian Chabauty](TauCetiRoadmap/AnabelianGeometryAndNonabelianChabauty/README.md)
-- [Analytic adic geometry for diamonds](TauCetiRoadmap/AdicEtaleGeometry/README.md)
-- [Analytic families and moduli of complex curves](TauCetiRoadmap/ComplexCurveModuli/README.md)
-- [Analytic number theory, Part I](TauCetiRoadmap/AnalyticNumberTheoryPartI/README.md)
-- [Analytic number theory, Part II](TauCetiRoadmap/AnalyticNumberTheoryPartII/README.md)
-- [Analytic number theory, part III — smoothing, contour shifts and the classical Dirichlet series](TauCetiRoadmap/AnalyticNumberTheoryPartIII/README.md)
-- [Analytic stable maps and their implicit atlases](TauCetiRoadmap/AnalyticStableMaps/README.md)
-- [Analytic stacks and their six-functor formalisms](TauCetiRoadmap/AnalyticStacks/README.md)
-- [Analytic toric geometry, part II — nonarchimedean models and perfectoid approximation](TauCetiRoadmap/AnalyticToricGeometryPartII/README.md)
-- [Approximation guarantees in combinatorial optimization](TauCetiRoadmap/ApproximationGuarantees/README.md)
-- [Approximation spaces and real interpolation of quasi-normed groups](TauCetiRoadmap/ApproximationSpaces/README.md)
-- [Approximation, deformation and rigidity of finite factors](TauCetiRoadmap/FactorRigidity/README.md)
-- [Arakelov geometry and abelian heights, part II](TauCetiRoadmap/ArakelovGeometryAndAbelianHeightsPartII/README.md)
-- [Arakelov geometry and heights of abelian varieties](TauCetiRoadmap/ArakelovGeometryAndAbelianHeights/README.md)
-- [Archimedean regulators, primitive periods and arithmetic volumes](TauCetiRoadmap/BorelRegulators/README.md)
-- [Arithmetic Dirichlet series and Tauberian methods, part II — poles of higher order](TauCetiRoadmap/ArithmeticDirichletSeriesPartII/README.md)
-- [Arithmetic dynamics](TauCetiRoadmap/ArithmeticDynamics/README.md)
-- [Arithmetic Fuchsian groups, commensurators and isospectral covers](TauCetiRoadmap/ArithmeticFuchsianGroups/README.md)
-- [Arithmetic Galois representations and conductors](TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md)
-- [Arithmetic Iwasawa theory and the main conjecture](TauCetiRoadmap/IntegralIwasawaTheory/README.md)
-- [Arithmetic Iwasawa theory and the main conjecture, part II — the Gross–Stark conjecture](TauCetiRoadmap/IntegralIwasawaTheoryPartII/README.md)
-- [Arithmetic K-theory of number fields and S-integers](TauCetiRoadmap/ArithmeticKTheory/README.md)
-- [Arithmetic locally symmetric spaces and their cohomology](TauCetiRoadmap/ArithmeticLocallySymmetricSpaces/README.md)
-- [Arithmetic locally symmetric spaces, part II — weight multiplicities](TauCetiRoadmap/ArithmeticLocallySymmetricSpacesPartII/README.md)
-- [Arithmetic of quaternion algebras, their orders, and the Shimura curves of the LMFDB](TauCetiRoadmap/QuaternionArithmetic/README.md)
-- [Arithmetic statistics, Part I: families, heights and local specifications](TauCetiRoadmap/ArithmeticStatisticsPartI/README.md)
-- [Arithmetic statistics, Part II: integral orbit dictionaries](TauCetiRoadmap/ArithmeticStatisticsPartII/README.md)
-- [Arithmetic statistics, Part III: uniform orbit counts and sieves](TauCetiRoadmap/ArithmeticStatisticsPartIII/README.md)
-- [Arithmetic statistics, Part IV: finite groups, matrix laws and moment tools](TauCetiRoadmap/ArithmeticStatisticsPartIV/README.md)
-- [Arithmetic statistics, Part V: fields and class-group statistics](TauCetiRoadmap/ArithmeticStatisticsPartV/README.md)
-- [Arithmetic statistics, Part VI: Selmer averages and arithmetic applications](TauCetiRoadmap/ArithmeticStatisticsPartVI/README.md)
-- [Arithmetic statistics, Part VII: quadratic probability models and twist applications](TauCetiRoadmap/ArithmeticStatisticsPartVII/README.md)
-- [Arithmetic statistics, Part VIII: function-field distributions and geometric statistics](TauCetiRoadmap/ArithmeticStatisticsPartVIII/README.md)
-- [Arithmetic Λ-rings and q-Witt vectors](TauCetiRoadmap/QWittVectors/README.md)
-- [Artin representations, Artin L-functions, and the LMFDB invariants](TauCetiRoadmap/ArtinRepresentations/README.md)
-- [Artin v-stacks, solid and lisse coefficient categories](TauCetiRoadmap/VStackSheavesAndLisseCategories/README.md)
-- [Artin v-stacks, solid and lisse coefficient categories, part II — decent v-stacks, cohomological correspondences and the Lefschetz–Verdier trace formula](TauCetiRoadmap/VStackSheavesAndLisseCategoriesPartII/README.md)
-- [Association schemes](TauCetiRoadmap/AssociationSchemes/README.md)
-- [Asymptotic and robust statistics](TauCetiRoadmap/MathematicalStatisticsAsymptotic/README.md)
-- [Asymptotic expansions](TauCetiRoadmap/AsymptoticExpansions/README.md)
-- [Asymptotic spectra](TauCetiRoadmap/AsymptoticSpectra/README.md)
-- [Asymptotically Euclidean geometry and positive mass](TauCetiRoadmap/PositiveMass/README.md)
-- [Automorphic bundles and classical automorphic forms](TauCetiRoadmap/AutomorphicBundles/README.md)
-- [Automorphic bundles and classical automorphic forms, part II](TauCetiRoadmap/AutomorphicBundlesPartII/README.md)
-- [Automorphic congruences and reverse main-conjecture divisibilities](TauCetiRoadmap/AutomorphicCongruences/README.md)
-- [Automorphic forms on reductive groups](TauCetiRoadmap/AutomorphicFormsOnReductiveGroups/README.md)
-- [Automorphic Galois representations, part II — regular algebraic `GL_n`](TauCetiRoadmap/AutomorphicGaloisRepresentationsPartII/README.md)
-- [Automorphic L-functions and local factors](TauCetiRoadmap/AutomorphicLFunctionsAndLocalFactors/README.md)
-- [Automorphic L-functions and local factors, part II](TauCetiRoadmap/AutomorphicLFunctionsAndLocalFactorsPartII/README.md)
-- [Automorphic spectral theory and trace distributions](TauCetiRoadmap/AutomorphicSpectralTheory/README.md)
-- [Automorphic spectral theory and trace distributions, part II](TauCetiRoadmap/AutomorphicSpectralTheoryPartII/README.md)
-- [Automorphisms of free groups and the abelianization representation](TauCetiRoadmap/AutomorphismsOfFreeGroups/README.md)
-- [Automorphy lifting beyond the Taylor–Wiles method](TauCetiRoadmap/AutomorphyLiftingBeyondTaylorWiles/README.md)
-- [Ball quotients and complex hyperbolic lattices](TauCetiRoadmap/BallQuotientsAndComplexHyperbolicLattices/README.md)
-- [Banach algebras](TauCetiRoadmap/BanachAlgebras/README.md)
-- [Banach space theory](TauCetiRoadmap/BanachSpaceTheory/README.md)
-- [Belyi maps, dessins d'enfants, and three-point covers](TauCetiRoadmap/BelyiMaps/README.md)
-- [Berkovich spaces, tropical curves and nonarchimedean arithmetic](TauCetiRoadmap/TropicalAndBerkovichArithmetic/README.md)
-- [Bernoulli bond percolation](TauCetiRoadmap/BernoulliPercolation/README.md)
-- [Bessel functions](TauCetiRoadmap/SpecialFunctionsBessel/README.md)
-- [Best-arm identification](TauCetiRoadmap/BestArmIdentification/README.md)
-- [Bhargava's mass formula for étale algebras over a local field](TauCetiRoadmap/EtaleMassFormula/README.md)
-- [Bianchi modular forms](TauCetiRoadmap/BianchiModularForms/README.md)
-- [Bilinear complexity and border rank](TauCetiRoadmap/BilinearComplexityAndBorderRank/README.md)
-- [Bochner spaces](TauCetiRoadmap/BochnerSpaces/README.md)
-- [Bordism, formal groups and chromatic operations](TauCetiRoadmap/BordismFormalGroups/README.md)
-- [Borel equivalence relations, the G₀ dichotomy and Silver's theorem](TauCetiRoadmap/BorelEquivalenceRelations/README.md)
-- [Bounded Laplace and ordered Dirichlet boundary convergence](TauCetiRoadmap/TauberianBoundaryConvergence/README.md)
-- [Bounds on codes](TauCetiRoadmap/BoundsOnCodes/README.md)
-- [C*-algebras, operator spaces and approximation](TauCetiRoadmap/CStarAlgebras/README.md)
-- [Calibrations, volume minimization and special Lagrangian geometry](TauCetiRoadmap/CalibratedGeometry/README.md)
-- [Canonical models, plane models, and gonality of curves](TauCetiRoadmap/CanonicalModelsAndGonality/README.md)
-- [Categorical operator algebras and planar constructions](TauCetiRoadmap/CategoricalOperatorAlgebras/README.md)
-- [Certified robustness by Lipschitz margins, LipSDP and bound propagation](TauCetiRoadmap/RobustnessCertificates/README.md)
-- [Character sums over finite fields](TauCetiRoadmap/CharacterSumsOverFiniteFields/README.md)
-- [Characteristic classes and Chern–Weil theory](TauCetiRoadmap/CharacteristicClasses/README.md)
-- [Characteristic polynomials and star complements](TauCetiRoadmap/CharacteristicPolynomialsAndStarComplements/README.md)
-- [Chevalley groups and the Chevalley–Demazure group schemes](TauCetiRoadmap/ChevalleyGroups/README.md)
-- [Class field theory](TauCetiRoadmap/ClassFieldTheory/README.md)
-- [Classical analytic étale cohomology](TauCetiRoadmap/ClassicalAdicEtaleCohomology/README.md)
-- [Classical analytic étale cohomology, part II — almost duality and constructible proper base change](TauCetiRoadmap/ClassicalAdicEtaleCohomologyPartII/README.md)
-- [Classical arithmetic, sequences, polynomials and reciprocity](TauCetiRoadmap/ClassicalArithmeticCompletion/README.md)
-- [Classical ergodic theory, entropy, the variational principle and flows](TauCetiRoadmap/ClassicalErgodicTheory/README.md)
-- [Classical groups, part II: rational symplectic-similitude characters](TauCetiRoadmap/ClassicalGroupsPartII/README.md)
-- [Classification of AF and purely infinite simple C*-algebras](TauCetiRoadmap/CStarClassification/README.md)
-- [Classification of parabolic subgroups and projective homogeneous spaces](TauCetiRoadmap/FlagVarieties/README.md)
-- [Classifying spaces of discrete groups](TauCetiRoadmap/ClassifyingSpaces/README.md)
-- [Clebsch–Gordan and Racah theory for SU(2), Hahn and Racah polynomials](TauCetiRoadmap/SpecialFunctionsClebschGordan/README.md)
-- [Clifford bundles, spin structures, and Dirac geometry](TauCetiRoadmap/SpinGeometry/README.md)
-- [Closed exponential cone and elementary conic representations](TauCetiRoadmap/ExponentialCone/README.md)
-- [Cluster algebras](TauCetiRoadmap/ClusterAlgebras/README.md)
-- [Cm rank-zero converses and twist nonvanishing](TauCetiRoadmap/CMRankZeroConverse/README.md)
-- [Coboundary expansion with group coefficients](TauCetiRoadmap/CoboundaryExpansion/README.md)
-- [Cocliques, colourings and theta](TauCetiRoadmap/CocliquesColouringsAndTheta/README.md)
-- [Cohomology comparisons, part II — classical syntomic producers and relative open-curve coefficients](TauCetiRoadmap/CohomologyComparisonsPartII/README.md)
-- [Cohomology of groups](TauCetiRoadmap/CohomologyOfGroups/README.md)
-- [Coleman integration and noncritical Dirichlet `L`-values](TauCetiRoadmap/ColemanIntegration/README.md)
-- [Coleman integration, part ii — harmonic realizations, indices and descent](TauCetiRoadmap/ColemanIntegrationPartII/README.md)
-- [Coleman power series, local units and cyclotomic-unit quotients](TauCetiRoadmap/ColemanPowerSeries/README.md)
-- [Combinatorial Heegaard Floer and grid homology](TauCetiRoadmap/CombinatorialHeegaardFloer/README.md)
-- [Commutative algebra for deformation theory and patching](TauCetiRoadmap/DeformationAndDerivedPatchingAlgebra/README.md)
-- [Commutative algebra for deformation theory and patching, Part II — Kawasaki's Cohen–Macaulay blowing-ups](TauCetiRoadmap/DeformationAndDerivedPatchingAlgebraPartII/README.md)
-- [Compact operators and nonarchimedean Fredholm theory](TauCetiRoadmap/CompactOperators/README.md)
-- [Compact quantum metric spaces](TauCetiRoadmap/CompactQuantumMetricSpaces/README.md)
-- [Comparison sorting and selection](TauCetiRoadmap/ComparisonSortingAndSelection/README.md)
-- [Completed cohomology and local–global compatibility, part II: patched modules and density in local deformation rings](TauCetiRoadmap/CompletedCohomologyAndLocalGlobalCompatibilityPartII/README.md)
-- [Completed cohomology and p-adic local–global compatibility over ℚ](TauCetiRoadmap/CompletedCohomologyAndLocalGlobalCompatibility/README.md)
-- [Completed cohomology, homology and arithmetic towers — Part II](TauCetiRoadmap/CompletedCohomologyPartII/README.md)
-- [Complex comparison, part II — coherent, de Rham–Betti and étale comparison](TauCetiRoadmap/ComplexComparisonPartII/README.md)
-- [Complex hessian equations](TauCetiRoadmap/ComplexHessianEquations/README.md)
-- [Complex manifolds, Dolbeault theory, and Kähler geometry](TauCetiRoadmap/ComplexKahlerGeometry/README.md)
-- [Complex manifolds: transport, quotients, bundles, and gluing](TauCetiRoadmap/ComplexManifolds/README.md)
-- [Complex Morse theory, affine topology and weak Lefschetz](TauCetiRoadmap/AffineMorseLefschetz/README.md)
-- [Complex multiplication and explicit reciprocity](TauCetiRoadmap/ComplexMultiplicationAndExplicitReciprocity/README.md)
-- [Complex multiplication and explicit reciprocity, part ii](TauCetiRoadmap/ComplexMultiplicationAndExplicitReciprocityPartII/README.md)
-- [Complex Shimura varieties and canonical models](TauCetiRoadmap/ShimuraVarieties/README.md)
-- [Complex tori: varying lattices and logarithmic transforms](TauCetiRoadmap/ComplexTori/README.md)
-- [Compressible Euler equations, symmetric hyperbolic systems and maximal developments](TauCetiRoadmap/CompressibleEulerEquations/README.md)
-- [Computability theory and finite-injury constructions](TauCetiRoadmap/ComputabilityTheory/README.md)
-- [Conditioning and perturbation of linear systems and eigenvalues](TauCetiRoadmap/ConditioningAndPerturbation/README.md)
-- [Confluent hypergeometric functions](TauCetiRoadmap/SpecialFunctionsConfluent/README.md)
-- [Conformal mapping and the geometric theory of holomorphic functions, part II](TauCetiRoadmap/ConformalMappingPartII/README.md)
-- [Connected symplectic gauge field theory and quilted sewing](TauCetiRoadmap/GaugeQuiltFieldTheory/README.md)
-- [Contact homology and the symplectic field theory formalism](TauCetiRoadmap/SymplecticFieldTheory/README.md)
-- [Continuous cohomology of profinite groups](TauCetiRoadmap/ProfiniteCohomology/README.md)
-- [Continuous cohomology of profinite groups, part II — compact coefficients and arithmetic duality](TauCetiRoadmap/ArithmeticGaloisDuality/README.md)
-- [Continuous cohomology of profinite groups, part II — Massey products and unipotent lifting](TauCetiRoadmap/ProfiniteCohomologyPartII/README.md)
-- [Continuous-time markov chains](TauCetiRoadmap/ContinuousTimeMarkovChains/README.md)
-- [Convergence of first-order optimization methods](TauCetiRoadmap/FirstOrderOptimization/README.md)
-- [Convergence of one-step methods for ordinary differential equations](TauCetiRoadmap/OneStepMethodsForODEs/README.md)
-- [Convex analysis and duality](TauCetiRoadmap/ConvexAnalysisAndDuality/README.md)
-- [Cooperative games in characteristic-function form](TauCetiRoadmap/CooperativeGames/README.md)
-- [Coulomb functions](TauCetiRoadmap/SpecialFunctionsCoulomb/README.md)
-- [Countable structure spaces, Part II: Borel reducibility of isomorphism relations and Borel completeness](TauCetiRoadmap/CountableStructureSpacesPartII/README.md)
-- [Counting bundles and Hall algebras of curves](TauCetiRoadmap/CountingBundlesAndHallAlgebrasOfCurves/README.md)
-- [Counting countable models: Morley's theorem and the Vaught toolkit](TauCetiRoadmap/CountableModelCounting/README.md)
-- [Counting totally ramified extensions of a local field, and Serre's mass formula](TauCetiRoadmap/MassFormula/README.md)
-- [Critical Hecke values and their p-adic measures over totally imaginary fields](TauCetiRoadmap/AutomorphicPadicLFunctionsPartII/README.md)
-- [Crystalline cohomology, de Rham–Witt complexes and logarithmic structures](TauCetiRoadmap/CrystallineCohomology/README.md)
-- [Crystalline cohomology, de Rham–Witt complexes and logarithmic structures, Part II: Witt vector cohomology of singular varieties](TauCetiRoadmap/CrystallineCohomologyPartII/README.md)
-- [Curvature, Jacobi fields, submanifolds, and Bochner geometry](TauCetiRoadmap/RiemannianGeometry/README.md)
-- [Curves over finite fields — zeta functions, the Riemann hypothesis, and Weil polynomials](TauCetiRoadmap/CurvesOverFiniteFields/README.md)
-- [Cyclic cohomology, spectral triples and noncommutative tori](TauCetiRoadmap/NoncommutativeGeometry/README.md)
-- [Cyclotomic class groups and Stickelberger theory](TauCetiRoadmap/CyclotomicClassGroupsAndStickelberger/README.md)
-- [Cyclotomic completions and classical Habiro rings](TauCetiRoadmap/HabiroCyclotomicCompletions/README.md)
-- [Decision tree complexity](TauCetiRoadmap/DecisionTreeComplexity/README.md)
-- [Deligne weights and purity, part II — weight–monodromy by tilting](TauCetiRoadmap/DeligneWeightsAndPurityPartII/README.md)
-- [Deligne weights, purity and the Weil bounds](TauCetiRoadmap/DeligneWeightsAndPurity/README.md)
-- [Delsarte theory of codes and designs](TauCetiRoadmap/DelsarteTheoryOfCodesAndDesigns/README.md)
-- [Derived de Rham cohomology](TauCetiRoadmap/DerivedDeRhamCohomology/README.md)
-- [Derived module algebra](TauCetiRoadmap/DerivedModuleAlgebra/README.md)
-- [DG and A-infinity algebras, categories, and modules](TauCetiRoadmap/DGAInfinity/README.md)
-- [Diagrammatic coherence for monoidal categories and duality](TauCetiRoadmap/DiagrammaticCoherence/README.md)
-- [Diamonds and v-stacks](TauCetiRoadmap/DiamondsAndVStacks/README.md)
-- [Diamonds and v-stacks, part II — integral recovery and kimberlite specialization](TauCetiRoadmap/DiamondsAndVStacksPartII/README.md)
-- [Differential geometry — forms, de Rham cohomology, flows, and degree](TauCetiRoadmap/DifferentialGeometry/README.md)
-- [Differential geometry, Part II — relative de Rham theory, fundamental classes and relative transversality](TauCetiRoadmap/DeRhamCohomologyAndDuality/README.md)
-- [Dimer models and lozenge tilings](TauCetiRoadmap/DimerModelsAndLozengeTilings/README.md)
-- [Diophantine approximation and transcendence](TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md)
-- [Diophantine approximation and transcendence, Part II — arithmetic algebraization](TauCetiRoadmap/DiophantineApproximationAndTranscendencePartII/README.md)
-- [Dirac scattering and the non-linear Fourier transform](TauCetiRoadmap/DiracScatteringAndNonlinearFourierTransform/README.md)
-- [Direct summands and big Cohen–Macaulay algebras](TauCetiRoadmap/DirectSummandsAndBigCohenMacaulay/README.md)
-- [Dirichlet p-adic L-functions, special values and Eisenstein measures](TauCetiRoadmap/DirichletPadicLFunctions/README.md)
-- [Distance-regular graphs, perfect codes and generalized polygons](TauCetiRoadmap/DistanceRegularGraphsCodesAndPolygons/README.md)
-- [Drinfeld modules, t-motives and characteristic-p special values, part II](TauCetiRoadmap/DrinfeldModulesAndTModulesPartII/README.md)
-- [Dynamical degrees of rational maps](TauCetiRoadmap/DynamicalDegreesOfRationalMaps/README.md)
-- [Dyson Brownian motion](TauCetiRoadmap/DysonBrownianMotion/README.md)
-- [Effective arithmetic bounds and geometry of numbers, part ii](TauCetiRoadmap/EffectiveBoundsPartII/README.md)
-- [Effective Diophantine methods and exact rational points](TauCetiRoadmap/EffectiveDiophantineMethods/README.md)
-- [Effective lower bounds for class numbers of imaginary quadratic fields](TauCetiRoadmap/EffectiveClassNumbers/README.md)
-- [Ehrenfeucht–Mostowski models and Hanf numbers for Lω₁ω](TauCetiRoadmap/HanfNumbers/README.md)
-- [Eigenvalue and singular value inequalities](TauCetiRoadmap/EigenvalueAndSingularValueInequalities/README.md)
-- [Eigenvalue iterations](TauCetiRoadmap/EigenvalueIterations/README.md)
-- [Eisenstein ideal and rational torsion of modular Jacobians](TauCetiRoadmap/EisensteinIdealAndRationalTorsion/README.md)
-- [Electrical networks and random walks](TauCetiRoadmap/ElectricalNetworksAndRandomWalks/README.md)
-- [Elliptic analysis of pseudoholomorphic curves](TauCetiRoadmap/PseudoholomorphicCurveAnalysis/README.md)
-- [Elliptic cohomology and topological modular forms](TauCetiRoadmap/EllipticCohomology/README.md)
-- [Elliptic curves](TauCetiRoadmap/EllipticCurves/README.md)
-- [Elliptic curves, Part II — Legendre models, descent and character interfaces](TauCetiRoadmap/EllipticLegendreCharacterInterfaces/README.md)
-- [Elliptic index theory and the Atiyah–Singer theorem](TauCetiRoadmap/IndexTheory/README.md)
-- [Elliptic integrals, the AGM, and Jacobi elliptic functions](TauCetiRoadmap/EllipticIntegrals/README.md)
-- [Elliptic-curve factorization and Montgomery arithmetic](TauCetiRoadmap/ECM/README.md)
-- [Endoscopic transfer and unitary trace comparison](TauCetiRoadmap/EndoscopicTransferAndUnitaryTraceComparison/README.md)
-- [Endoscopic transfer and unitary trace comparison, part II — relative endoscopy for unitary Friedberg–Jacquet periods](TauCetiRoadmap/EndoscopicTransferAndUnitaryTraceComparisonPartII/README.md)
-- [Enhanced derived categories of sheaves](TauCetiRoadmap/EnhancedDerivedSheaves/README.md)
-- [Enriques surfaces and nonexistence over the integers](TauCetiRoadmap/EnriquesSurfacesAndIntegralNonexistence/README.md)
-- [Enriques surfaces, projective models and automorphisms](TauCetiRoadmap/EnriquesSurfaces/README.md)
-- [Equiangular lines and two-graphs](TauCetiRoadmap/EquiangularLinesAndTwoGraphs/README.md)
-- [Equidistribution, three gaps and rhythm on the circle](TauCetiRoadmap/Equidistribution/README.md)
-- [Equivariant intersection theory and Picard groups of quotient stacks](TauCetiRoadmap/EquivariantIntersectionTheory/README.md)
-- [Euclidean isoperimetry, sharp inequalities, and rigidity](TauCetiRoadmap/Isoperimetry/README.md)
-- [Euclidean motion groups and Bessel functions](TauCetiRoadmap/SpecialFunctionsMotionGroupsBessel/README.md)
-- [Euler systems and the unconditional cyclotomic main conjecture](TauCetiRoadmap/EulerSystemsCyclotomicMainConjecture/README.md)
-- [Euler systems, Kolyvagin systems and higher-rank descent](TauCetiRoadmap/EulerSystemsAndKolyvaginSystems/README.md)
-- [Exact arithmetic presentations and quantitative number theory](TauCetiRoadmap/ComputationalNumberTheory/README.md)
-- [Exact lifting and matched finite outer approximations](TauCetiRoadmap/ConvexLifting/README.md)
-- [Exceptional theta correspondences for G₂](TauCetiRoadmap/ExceptionalThetaCorrespondencesForG2/README.md)
-- [Excursion operators and the spectral action, part II](TauCetiRoadmap/ExcursionOperatorsAndSpectralActionPartII/README.md)
-- [Exotic monoidal structures and abstract automorphicity](TauCetiRoadmap/ExoticMonoidalStructuresAndAbstractAutomorphicity/README.md)
-- [Expander graphs](TauCetiRoadmap/ExpanderGraphs/README.md)
-- [Explicit `K₂`: symbols, residues and reciprocity](TauCetiRoadmap/K2SymbolsBrauer/README.md)
-- [Explicit bounds for the zeta function and Dirichlet L-functions](TauCetiRoadmap/ExplicitZetaBounds/README.md)
-- [Explicit exponential sums, character sums and sieve bounds](TauCetiRoadmap/ExplicitCharacterSumsAndSieves/README.md)
-- [Explicit K₃ and Bloch groups](TauCetiRoadmap/K3BlochGroups/README.md)
-- [Explicit multiplicative functions](TauCetiRoadmap/ExplicitMultiplicativeFunctions/README.md)
-- [Explicit number fields](TauCetiRoadmap/ExplicitNumberFields/README.md)
-- [Explicit prime counting](TauCetiRoadmap/ExplicitPrimeCounting/README.md)
-- [Exponential integrators](TauCetiRoadmap/ExponentialIntegrators/README.md)
-- [Exponential sums and the circle method, part II](TauCetiRoadmap/ExponentialSumsAndCircleMethodPartII/README.md)
-- [Exponential, logarithmic, error and incomplete Gamma functions](TauCetiRoadmap/SpecialFunctionsEiLiErfIncompleteGamma/README.md)
-- [Expressivity of ReLU networks](TauCetiRoadmap/ReLUNetworkExpressivity/README.md)
-- [Faltings finiteness, semisimplicity and isogeny theorems](TauCetiRoadmap/FaltingsFinitenessAndIsogenyTheorems/README.md)
-- [Filtered local Galois groups and their solvable quotients](TauCetiRoadmap/FilteredLocalGaloisGroups/README.md)
-- [Financial mathematics: one-factor markets and replication](TauCetiRoadmap/FinancialMathematics/README.md)
-- [Finite flat group schemes and integral `p`-adic Hodge theory](TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md)
-- [Finite flat group schemes and integral p-adic Hodge theory, part II](TauCetiRoadmap/FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII/README.md)
-- [Finite graph connectivity and network flows](TauCetiRoadmap/GraphConnectivityAndFlows/README.md)
-- [Finite group actions on compact Riemann surfaces](TauCetiRoadmap/GroupActionsOnRiemannSurfaces/README.md)
-- [Finite reflection invariants, degrees, and Weyl exponents](TauCetiRoadmap/ReflectionInvariantTheory/README.md)
-- [Finite simultaneous affine bound tightening](TauCetiRoadmap/FiniteAffineBoundTightening/README.md)
-- [Finite étale covers of punctured spectra and local purity](TauCetiRoadmap/LocalPurity/README.md)
-- [Finiteness and duality of groups](TauCetiRoadmap/FinitenessAndDualityOfGroups/README.md)
-- [Finiteness and simplicity of the groups on the CFSG list](TauCetiRoadmap/CFSGBasicProperties/README.md)
-- [Fixed fibers, parity obstructions and finite reduced-multiplier calculations (induction, restriction, and Mackey theory for finite groups, part II)](TauCetiRoadmap/InductionRestrictionPartII/README.md)
-- [Flow matching and probability-flow ODEs](TauCetiRoadmap/FlowMatching/README.md)
-- [Foams](TauCetiRoadmap/Foams/README.md)
-- [Forcing, generic extensions, and Boolean-valued semantics](TauCetiRoadmap/Forcing/README.md)
-- [Formal algebraic connections, loop gauge groupoids and opers](TauCetiRoadmap/FormalConnectionsOpers/README.md)
-- [Formal Laurent fields, Puiseux expansions and continuous differential calculus](TauCetiRoadmap/FormalLaurentPuiseux/README.md)
-- [Foundations of adic spaces, part II — morphisms and analytification](TauCetiRoadmap/AdicSpacesPartII/README.md)
-- [Foundations of adic spaces, part III — formal geometry, formal models and coherent sheaves](TauCetiRoadmap/AdicSpacesPartIII/README.md)
-- [Foundations of adic spaces, part IV — étale sites, families and dagger geometry](TauCetiRoadmap/AdicSpacesPartIV/README.md)
-- [Foundations of adic spaces, part V — rigid-analytic Zariski geometry, classical points and resolution](TauCetiRoadmap/AdicSpacesPartV/README.md)
-- [Foundations of mathematical statistics](TauCetiRoadmap/MathematicalStatisticsFoundations/README.md)
-- [Four-dimensional manifolds, intersection forms and elliptic examples](TauCetiRoadmap/FourManifolds/README.md)
-- [Four-dimensional Seiberg–Witten theory](TauCetiRoadmap/SeibergWittenTheory/README.md)
-- [Fourier analysis of Boolean functions](TauCetiRoadmap/BooleanFunctionAnalysis/README.md)
-- [Fourier-analytic additive combinatorics](TauCetiRoadmap/FourierAnalyticAdditiveCombinatorics/README.md)
-- [Fractal geometry: iterated function systems and fractal dimensions](TauCetiRoadmap/FractalGeometry/README.md)
-- [Free groups, equations over groups, and limit groups](TauCetiRoadmap/FreeGroupsAndLimitGroups/README.md)
-- [Free probability, free products, and random matrix models](TauCetiRoadmap/FreeProbability/README.md)
-- [Fuchsian groups and orbifold Riemann surfaces](TauCetiRoadmap/FuchsianOrbifolds/README.md)
-- [Fuchsian orbifolds, part II — Nielsen cores and quadratic classes](TauCetiRoadmap/FuchsianOrbifoldsPartII/README.md)
-- [Fukaya categories of compact Lagrangian branes](TauCetiRoadmap/FukayaTheory/README.md)
-- [Function field arithmetic — algebraic curves, Part II](TauCetiRoadmap/FunctionFieldArithmetic/README.md)
-- [Function field arithmetic, part II](TauCetiRoadmap/FunctionFieldArithmeticPartII/README.md)
-- [Galois groups of polynomials, Part II — ramified merging and random partitions](TauCetiRoadmap/PolynomialGaloisGroupsPartII/README.md)
-- [Galois groups of polynomials, part III — transitive groups through degree eleven, radicals and arithmetic equivalence](TauCetiRoadmap/PolynomialGaloisGroupsPartIII/README.md)
-- [Galois representations attached to modular and Hilbert modular forms](TauCetiRoadmap/AutomorphicGaloisRepresentations/README.md)
-- [Galois sections and p-adic period mappings](TauCetiRoadmap/GaloisSectionsPadicPeriodMaps/README.md)
-- [Gaschütz splitting and complements to abelian normal subgroups](TauCetiRoadmap/FiniteGroupExtensionSplitting/README.md)
-- [Gaussian comparison inequalities](TauCetiRoadmap/GaussianComparisonInequalities/README.md)
-- [Gaussian denoising diffusion, Tweedie's formula and score matching](TauCetiRoadmap/DenoisingDiffusion/README.md)
-- [Gaussian linear models](TauCetiRoadmap/GaussianLinearModels/README.md)
-- [General algebraic K-theory](TauCetiRoadmap/GeneralAlgebraicKTheory/README.md)
-- [General orthogonal polynomials](TauCetiRoadmap/SpecialFunctionsOrthogonalPolynomialsGeneral/README.md)
-- [Generalized cohomology, spectra and orientations](TauCetiRoadmap/GeneralizedCohomology/README.md)
-- [Generic double-point interpolation](TauCetiRoadmap/GenericDoublePointInterpolation/README.md)
-- [Geometric Frey–Mazur and bounded-gonality rigidity](TauCetiRoadmap/GeometricFreyMazur/README.md)
-- [Geometric measure theory: rectifiability, BV, and finite perimeter](TauCetiRoadmap/GeometricMeasureTheory/README.md)
-- [Geometric representation categories and coherent local transport](TauCetiRoadmap/GeometricRepresentationCategories/README.md)
-- [Geometric Satake and fusion over the Fargues–Fontaine curve](TauCetiRoadmap/GeometricSatakeAndFusion/README.md)
-- [Geometric Satake and fusion, part II — integral local models](TauCetiRoadmap/GeometricSatakeAndFusionPartII/README.md)
-- [Geometric topology and the Kirby-list problems](TauCetiRoadmap/GeometricTopology/README.md)
-- [Geometry of numbers, quadratic forms and homogeneous arithmetic](TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md)
-- [Gibbs measures and the Ising model](TauCetiRoadmap/GibbsMeasuresAndTheIsingModel/README.md)
-- [Global Galois deformation rings](TauCetiRoadmap/GlobalGaloisDeformations/README.md)
-- [Global Galois deformations, part II — G-valued lifting](TauCetiRoadmap/GlobalGaloisDeformationsPartII/README.md)
-- [Global holomorphic functions of one complex variable](TauCetiRoadmap/GlobalHolomorphicFunctions/README.md)
-- [Global quadratic forms over number fields](TauCetiRoadmap/GlobalQuadraticForms/README.md)
-- [Global shtukas and Langlands over function fields](TauCetiRoadmap/GlobalShtukasAndFunctionFieldLanglands/README.md)
-- [Global shtukas and Langlands over function fields, part II — Ramanujan and Arthur weights](TauCetiRoadmap/GlobalShtukasAndFunctionFieldLanglandsPartII/README.md)
-- [GL₂ automorphic representations and transfer](TauCetiRoadmap/GL2AutomorphicRepresentationsAndTransfer/README.md)
-- [GL₂ modularity lifting](TauCetiRoadmap/GL2ModularityLifting/README.md)
-- [Gl₂ modularity lifting, part ii — minimal defect-one R = T](TauCetiRoadmap/GL2ModularityLiftingPartII/README.md)
-- [Graph colouring](TauCetiRoadmap/GraphColouring/README.md)
-- [Graph regularity, finite weak regularity, and arity-3 hypergraph complexes](TauCetiRoadmap/Regularity/README.md)
-- [Graph spectra](TauCetiRoadmap/GraphSpectra/README.md)
-- [Graph symmetry and Cayley graphs](TauCetiRoadmap/GraphSymmetryAndCayleyGraphs/README.md)
-- [Graphical models and conditional independence](TauCetiRoadmap/GraphicalModelsAndConditionalIndependence/README.md)
-- [Gromov–Witten theory of closed symplectic manifolds](TauCetiRoadmap/GromovWittenTheory/README.md)
-- [Gross–zagier formulas and arithmetic heights](TauCetiRoadmap/GrossZagierAndArithmeticHeights/README.md)
-- [Grothendieck groups, cartan maps and euler forms, part II: explicit ring and curve K₀ and stable-matrix K₁](TauCetiRoadmap/KTheoryLowDegrees/README.md)
-- [Grothendieck groups, Cartan maps, and Euler forms](TauCetiRoadmap/GrothendieckEulerForms/README.md)
-- [Group schemes over a base](TauCetiRoadmap/GroupSchemesOverABase/README.md)
-- [Gröbner bases, affine semigroups and algebraic degenerations](TauCetiRoadmap/GroebnerGeometry/README.md)
-- [Hamiltonian cycles](TauCetiRoadmap/HamiltonianCycles/README.md)
-- [Hamiltonian Floer operations: geometric product and multiplicative PSS](TauCetiRoadmap/HamiltonianFloerOperations/README.md)
-- [Hamilton–Jacobi equations and scalar conservation laws](TauCetiRoadmap/HamiltonJacobiAndConservationLaws/README.md)
-- [Hankel forms and real moment problems](TauCetiRoadmap/HankelFormsAndRealMomentProblems/README.md)
-- [Hard-sphere dynamics and kinetic limits](TauCetiRoadmap/HardSphereDynamicsAndKineticLimits/README.md)
-- [Hardy, Hilbert and Carleman inequalities](TauCetiRoadmap/HardyHilbertAndCarlemanInequalities/README.md)
-- [Hecke stacks and local shtuka cohomology](TauCetiRoadmap/HeckeStacksAndLocalShtukas/README.md)
-- [Hecke stacks and local shtukas, part II — affine Deligne–Lusztig dimensions](TauCetiRoadmap/HeckeStacksAndLocalShtukasPartII/README.md)
-- [Heegaard Floer homology, analytically](TauCetiRoadmap/HeegaardFloer/README.md)
-- [Heegner-point Euler systems and arithmetic descent](TauCetiRoadmap/HeegnerPointEulerSystems/README.md)
-- [Heights, rational points and obstructions](TauCetiRoadmap/HeightsRationalPointsAndObstructions/README.md)
-- [Heights, rational points and obstructions, part II — uniform Bogomolov and Mordell–Lang](TauCetiRoadmap/HeightsRationalPointsAndObstructionsPartII/README.md)
-- [Hermitian K-theory of Poincaré categories and the flavours of L-theory](TauCetiRoadmap/HermitianKTheoryOfPoincareCategories/README.md)
-- [Heun's equation and its confluent forms](TauCetiRoadmap/SpecialFunctionsHeun/README.md)
-- [Hidden Markov models](TauCetiRoadmap/HiddenMarkovModels/README.md)
-- [High-dimensional differential topology and homotopy spheres](TauCetiRoadmap/HomotopySpheres/README.md)
-- [High-dimensional statistics](TauCetiRoadmap/MathematicalStatisticsHighDimensional/README.md)
-- [Higher Hida and Coleman theory](TauCetiRoadmap/HigherHidaAndColemanTheory/README.md)
-- [Higher-order asymptotics and resampling](TauCetiRoadmap/MathematicalStatisticsHigherOrderAndResampling/README.md)
-- [Highest weight theory, part II — sl₂-triples, weight filtrations and weight patterns](TauCetiRoadmap/LieHighestWeightPartII/README.md)
-- [Hilbert C*-modules, Morita equivalence, and continuous trace](TauCetiRoadmap/HilbertModules/README.md)
-- [Hilbert modular forms](TauCetiRoadmap/HilbertModularForms/README.md)
-- [Hilbert modular surfaces](TauCetiRoadmap/HilbertModularSurfaces/README.md)
-- [Hilbert modular varieties and quaternionic Shimura curves](TauCetiRoadmap/HilbertModularVarietiesAndShimuraCurves/README.md)
-- [Hives, honeycombs, puzzles and type-A tensor products](TauCetiRoadmap/TensorProductCombinatorics/README.md)
-- [Hochschild homology and the Hochschild–Kostant–Rosenberg theorem](TauCetiRoadmap/HochschildHomologyAndHKR/README.md)
-- [Hodge classes for the Jacquet–Langlands correspondence](TauCetiRoadmap/HodgeClassesForJacquetLanglands/README.md)
-- [Hodge–Tate theory, canonical subgroups, and automorphic period maps](TauCetiRoadmap/HodgeTateAndCanonicalSubgroups/README.md)
-- [Homological stability of general linear groups](TauCetiRoadmap/HomologicalStabilityOfGeneralLinearGroups/README.md)
-- [Homotopy foundations for algebraic K-theory](TauCetiRoadmap/StableHomotopyKTheory/README.md)
-- [Hopfological algebra](TauCetiRoadmap/HopfologicalAlgebra/README.md)
-- [Hyperbolic dynamics and thermodynamic formalism](TauCetiRoadmap/HyperbolicDynamicsAndThermodynamicFormalism/README.md)
-- [Hyperelliptic curves — Weierstrass models, genus-2 invariants, minimal models and cluster pictures](TauCetiRoadmap/HyperellipticCurves/README.md)
-- [Hypergeometric motives over ℚ](TauCetiRoadmap/HypergeometricMotives/README.md)
-- [Hölder maps between manifolds and Hölder diffeomorphism groups](TauCetiRoadmap/HolderMapsBetweenManifolds/README.md)
-- [Igusa varieties and torsion concentration, Part II: compact unitary Shimura varieties](TauCetiRoadmap/IgusaVarietiesAndTorsionConcentrationPartII/README.md)
-- [Igusa varieties, compactified period fibres and torsion concentration](TauCetiRoadmap/IgusaVarietiesAndTorsionConcentration/README.md)
-- [Imaginary quadratic fields: class numbers, finiteness and class number one](TauCetiRoadmap/ImaginaryQuadraticClassNumber/README.md)
-- [Implicit atlases and rational virtual fundamental classes](TauCetiRoadmap/ImplicitAtlases/README.md)
-- [Importance sampling and variance reduction](TauCetiRoadmap/ImportanceSamplingAndVarianceReduction/README.md)
-- [Incompressible fluids](TauCetiRoadmap/IncompressibleFluids/README.md)
-- [Inert anticyclotomic CM main conjecture](TauCetiRoadmap/InertAnticyclotomicCMMainConjecture/README.md)
-- [Infinitary model existence, omitting types and interpolation](TauCetiRoadmap/InfinitaryModelExistence/README.md)
-- [Infinitely divisible laws and triangular arrays](TauCetiRoadmap/InfinitelyDivisibleLawsAndTriangularArrays/README.md)
-- [Inhomogeneous Bessel equations: Struve, Lommel, Anger and Weber functions](TauCetiRoadmap/SpecialFunctionsStruve/README.md)
-- [Instanton Floer theory](TauCetiRoadmap/InstantonFloerTheory/README.md)
-- [Integer polyhedra and total unimodularity](TauCetiRoadmap/IntegerPolyhedraAndTotalUnimodularity/README.md)
-- [Integral `A_inf` cohomology and Breuil–Kisin–Fargues structures](TauCetiRoadmap/AInfCohomology/README.md)
-- [Integral currents, geometric homology and minimizing hypersurfaces](TauCetiRoadmap/GeometricCurrents/README.md)
-- [Integral Hecke actions, determinants and interpolation](TauCetiRoadmap/IntegralHeckeAndGaloisDeterminants/README.md)
-- [Integral quadratic forms and lattices](TauCetiRoadmap/IntegralLattices/README.md)
-- [Interior-point methods](TauCetiRoadmap/InteriorPointMethods/README.md)
-- [Invariants of finite groups](TauCetiRoadmap/FiniteGroupInvariants/README.md)
-- [Inverse Galois theory and arithmetic fundamental groups](TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md)
-- [Inverse Galois theory and arithmetic fundamental groups, Part II: homological stability for Hurwitz spaces](TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroupsPartII/README.md)
-- [Isocrystals, vector bundles and Banach–Colmez spaces](TauCetiRoadmap/VectorBundlesAndIsocrystals/README.md)
-- [Isolated involutions and Glauberman's Z* theorem](TauCetiRoadmap/GlaubermanZStar/README.md)
-- [Iterative methods for linear systems](TauCetiRoadmap/IterativeMethodsForLinearSystems/README.md)
-- [Jacobian elliptic functions of a complex variable](TauCetiRoadmap/SpecialFunctionsJacobiElliptic/README.md)
-- [K-theory of curves and elliptic curves](TauCetiRoadmap/EllipticKTheory/README.md)
-- [K-theory of finite and local fields](TauCetiRoadmap/KTheoryFiniteLocalFields/README.md)
-- [K-theory of schemes, localisation and operations](TauCetiRoadmap/SchemeKTheoryOperations/README.md)
-- [K-theory of schemes, localisation and operations, part II — supported formal K-theory and derived intersection degrees](TauCetiRoadmap/SchemeKTheoryOperationsPartII/README.md)
-- [K3 surfaces, cohomology, periods, cones and Torelli](TauCetiRoadmap/K3Surfaces/README.md)
-- [K3 surfaces, part ii — picard lattices and symplectic boundedness](TauCetiRoadmap/K3SurfacesAndSymplecticBoundedness/README.md)
-- [Kac–Moody algebras, integrable modules and path crystals](TauCetiRoadmap/KacMoody/README.md)
-- [Kakutani's fixed-point theorem and continuous games](TauCetiRoadmap/KakutaniFixedPointAndContinuousGames/README.md)
-- [Kalman filtering](TauCetiRoadmap/KalmanFiltering/README.md)
-- [Kato's Euler systems](TauCetiRoadmap/KatoEulerSystems/README.md)
-- [Kernels and spectral methods](TauCetiRoadmap/KernelsAndSpectralMethods/README.md)
-- [Khovanov homology of classical links](TauCetiRoadmap/KhovanovHomology/README.md)
-- [Kleinian groups, hyperbolic 3-manifolds, and arithmetic volume](TauCetiRoadmap/KleinianGroups/README.md)
-- [Kloosterman sheaves and Bessel F-isocrystals for reductive groups](TauCetiRoadmap/KloostermanSheavesAndBesselIsocrystals/README.md)
-- [Kullback–Leibler bound for one reverse step of a diffusion model](TauCetiRoadmap/DiffusionReverseStepKLBound/README.md)
-- [K₂ symbols and Brauer groups, part II](TauCetiRoadmap/K2SymbolsBrauerPartII/README.md)
-- [L-functions — completions and functional equations](TauCetiRoadmap/LFunctions/README.md)
-- [Lamé functions](TauCetiRoadmap/SpecialFunctionsLame/README.md)
-- [Langevin and Hamiltonian Monte Carlo samplers](TauCetiRoadmap/LangevinAndHamiltonianMonteCarlo/README.md)
-- [Laplacian eigenvalues of graphs](TauCetiRoadmap/LaplacianEigenvaluesOfGraphs/README.md)
-- [Laplacian spectra and spanning trees](TauCetiRoadmap/LaplacianSpectraAndSpanningTrees/README.md)
-- [Large deviations](TauCetiRoadmap/LargeDeviations/README.md)
-- [Lattice packings, perfect forms, and the geometric invariants of positive definite lattices](TauCetiRoadmap/LatticePackingsAndPerfectForms/README.md)
-- [Lefschetz pencils and vanishing cycles, Part II — curves over the same field through rational points](TauCetiRoadmap/LefschetzPencilsAndVanishingCyclesPartII/README.md)
-- [Lefschetz pencils, nearby cycles and vanishing cycles](TauCetiRoadmap/LefschetzPencilsAndVanishingCycles/README.md)
-- [Legendre functions and spherical harmonics](TauCetiRoadmap/SpecialFunctionsLegendre/README.md)
-- [Lie algebroids, Lie groupoids and Poisson geometry](TauCetiRoadmap/LieGroupoidsPoisson/README.md)
-- [Lie groups, part II — minimal parabolic subgroups, the Bruhat decomposition and the self-adjoint matrix model of real reductive groups](TauCetiRoadmap/LieGroupsPartII/README.md)
-- [Line systems and switching](TauCetiRoadmap/LineSystemsAndSwitching/README.md)
-- [Linear forms in logarithms, Baker's theorem over `ℂ` and `ℂ_p`](TauCetiRoadmap/LinearFormsInLogarithms/README.md)
-- [Linear multistep methods](TauCetiRoadmap/LinearMultistepMethods/README.md)
-- [Linear symmetric hyperbolic systems](TauCetiRoadmap/SymmetricHyperbolicSystems/README.md)
-- [Linear systems and control](TauCetiRoadmap/LinearSystemsAndControl/README.md)
-- [Local fields and ramification, part II — general valued fields](TauCetiRoadmap/LocalFieldsRamificationPartII/README.md)
-- [Local Galois deformation rings and their components](TauCetiRoadmap/LocalGaloisDeformationRings/README.md)
-- [Local limit theorems](TauCetiRoadmap/LocalLimitTheorems/README.md)
-- [Local variational field theory](TauCetiRoadmap/LocalVariationalFieldTheory/README.md)
-- [Locally analytic distributions, growth and character spaces](TauCetiRoadmap/LocallyAnalyticDistributions/README.md)
-- [Locally analytic distributions, part II: noncommutative distribution algebras and microlocalisation](TauCetiRoadmap/LocallyAnalyticDistributionsPartII/README.md)
-- [Locally analytic representations of p-adic reductive groups](TauCetiRoadmap/LocallyAnalyticRepresentationsOfLocalGroups/README.md)
-- [Logic, definability, valued fields and motivic integration](TauCetiRoadmap/LogicAndDefinabilityInNumberTheory/README.md)
-- [Lorentzian geometry and causality](TauCetiRoadmap/LorentzianGeometry/README.md)
-- [Lubin–tate formal modules and quasi-canonical lifts](TauCetiRoadmap/LubinTateFormalModulesAndQuasiCanonicalLifts/README.md)
-- [Maass forms — the hyperbolic Laplacian on `Γ₀(N)\ℍ`, Hecke–Maass newforms, and their invariants](TauCetiRoadmap/MaassForms/README.md)
-- [Main conjectures for modular forms and their families](TauCetiRoadmap/ModularIwasawaMainConjectures/README.md)
-- [Main conjectures for modular forms and their families, part II — CM forms at every prime](TauCetiRoadmap/ModularIwasawaMainConjecturesPartII/README.md)
-- [Mapping class groups and canonical representations of surface groups](TauCetiRoadmap/MappingClassGroupsAndCanonicalRepresentations/README.md)
-- [Markoff dynamics over finite fields](TauCetiRoadmap/ArithmeticDynamicsPartII/README.md)
-- [Markov chains and renewal processes](TauCetiRoadmap/MarkovChainsAndRenewal/README.md)
-- [Markov decision processes, dynamic programming and Q-learning](TauCetiRoadmap/MarkovDecisionProcesses/README.md)
-- [Martingale central limit theorems](TauCetiRoadmap/MartingaleCentralLimitTheorem/README.md)
-- [Matching theory](TauCetiRoadmap/MatchingTheory/README.md)
-- [Mates as a double isomorphism](TauCetiRoadmap/MatesDoubleCategories/README.md)
-- [Mathematical billiards](TauCetiRoadmap/MathematicalBilliards/README.md)
-- [Mathematical foundations of quantum systems](TauCetiRoadmap/QuantumFoundations/README.md)
-- [Mathematical population dynamics](TauCetiRoadmap/PopulationDynamics/README.md)
-- [Mathieu functions and Hill's equation](TauCetiRoadmap/SpecialFunctionsMathieu/README.md)
-- [Matrix elements of SU(1,1), addition theorems and the Mehler–Fock transform](TauCetiRoadmap/SpecialFunctionsSU11MatrixElements/README.md)
-- [Matrix elements of SU(2) and SO(3), Jacobi and Legendre functions](TauCetiRoadmap/SpecialFunctionsSU2MatrixElements/README.md)
-- [Matroid optimization and submodular functions](TauCetiRoadmap/MatroidOptimization/README.md)
-- [McKay correspondence, skew-group algebras and algebraic Weyl functors](TauCetiRoadmap/McKaySkewGroup/README.md)
-- [Mean width and Cauchy's formulas](TauCetiRoadmap/MeanWidthAndCauchyFormulas/README.md)
-- [Means, majorization and discrete inequalities](TauCetiRoadmap/MeansMajorizationAndDiscreteInequalities/README.md)
-- [Metaplectic automorphic forms, part II: finite Weil–Heisenberg representations](TauCetiRoadmap/MetaplecticAutomorphicFormsPartII/README.md)
-- [Metaplectic groups, Weil representations and automorphic theta kernels](TauCetiRoadmap/MetaplecticAutomorphicForms/README.md)
-- [Minimal modularity lifting for GSp₄ in nonregular weight](TauCetiRoadmap/GSp4NonregularModularityLifting/README.md)
-- [Mixed Hodge modules, exponential mixed Hodge structures and the irregular Hodge filtration](TauCetiRoadmap/MixedHodgeModulesAndIrregularHodgeTheory/README.md)
-- [Mixing of finite Markov chains](TauCetiRoadmap/MarkovChainMixing/README.md)
-- [Modular characters and blocks, Part II — the Glauberman correspondence and heights of characters](TauCetiRoadmap/ModularCharactersAndBlocksPartII/README.md)
-- [Modular curves, following Katz–Mazur](TauCetiRoadmap/ModularCurves/README.md)
-- [Modular curves, Part II — uniformization, integral boundary and Hecke cohomology](TauCetiRoadmap/ModularCurvesPartII/README.md)
-- [Modular forms of half-integral weight](TauCetiRoadmap/HalfIntegralWeightModularForms/README.md)
-- [Modular forms — Hecke theory, newforms, and L-functions](TauCetiRoadmap/ModularForms/README.md)
-- [Modular forms, Part II — noncongruence subgroups and the unbounded denominators theorem](TauCetiRoadmap/ModularFormsPartII/README.md)
-- [Modular symbols and analytic p-adic L-functions of modular forms](TauCetiRoadmap/ModularSymbolsPadicLFunctions/README.md)
-- [Modularity and Langlands extensions](TauCetiRoadmap/ModularityAndLanglandsExtensions/README.md)
-- [Modularity and Langlands extensions, part II — the proof of symmetric power functoriality](TauCetiRoadmap/ModularityAndLanglandsExtensionsPartII/README.md)
-- [Modularity and modular parametrisations of elliptic curves over ℚ](TauCetiRoadmap/EllipticCurveModularity/README.md)
-- [Modularity of elliptic curves over imaginary quadratic fields](TauCetiRoadmap/EllipticCurveModularityImaginaryQuadratic/README.md)
-- [Modularity of elliptic curves over imaginary quadratic fields, Part II: all CM fields](TauCetiRoadmap/EllipticCurveModularityImaginaryQuadraticPartII/README.md)
-- [Modularity of elliptic curves over totally real fields](TauCetiRoadmap/EllipticCurveModularityTotallyReal/README.md)
-- [Modularity of elliptic curves over ℚ, part II: effective residual comparisons](TauCetiRoadmap/EllipticCurveModularityPartII/README.md)
-- [Modules over preadditive categories, flatness, and perfect rings](TauCetiRoadmap/NoncommutativeFlatness/README.md)
-- [Moduli of smoothness, classical approximation and Besov spaces](TauCetiRoadmap/ClassicalApproximationSpaces/README.md)
-- [Morse and Floer homology with DG local coefficients](TauCetiRoadmap/DGFloer/README.md)
-- [Morse functions, sublevel topology and Morse–Bott attachments](TauCetiRoadmap/MorseTheory/README.md)
-- [Morse–Novikov homology and dynamical Reidemeister torsion](TauCetiRoadmap/MorseNovikov/README.md)
-- [Motivic cycle comparisons and real Deligne regulators](TauCetiRoadmap/MotivicEtaleKTheory/README.md)
-- [Multi-armed bandits, regret bounds and lower bounds](TauCetiRoadmap/MultiArmedBandits/README.md)
-- [Multiquadratic fields and genus theory, part ii: real quadratic signs and form characters](TauCetiRoadmap/MultiquadraticPartII/README.md)
-- [Nahm series, asymptotics and Habiro integrality](TauCetiRoadmap/HabiroNahmSeries/README.md)
-- [Nash blowups](TauCetiRoadmap/NashBlowups/README.md)
-- [Neuromanifolds, parametrisations, and neurovarieties](TauCetiRoadmap/Neuromanifolds/README.md)
-- [Newton and quasi-newton methods](TauCetiRoadmap/NewtonAndQuasiNewtonMethods/README.md)
-- [Newton polygons of polynomials and power series](TauCetiRoadmap/NewtonPolygons/README.md)
-- [Niemeier glue data and explicit Leech constructions](TauCetiRoadmap/Rank24LatticeConstructions/README.md)
-- [Nilpotent orbits, Springer resolution and subregular geometry](TauCetiRoadmap/NilpotentOrbits/README.md)
-- [Nonabelian level structures on elliptic curves](TauCetiRoadmap/NonabelianLevelStructures/README.md)
-- [Nonabsolute integration](TauCetiRoadmap/NonabsoluteIntegration/README.md)
-- [Noncommutative and equivariant Iwasawa theory](TauCetiRoadmap/NoncommutativeAndEquivariantIwasawa/README.md)
-- [Noncommutative integration and martingale inequalities](TauCetiRoadmap/NoncommutativeIntegration/README.md)
-- [Noncompact quantum symmetry and particle representations](TauCetiRoadmap/NoncompactQuantumSymmetry/README.md)
-- [Noncongruence subgroups of the modular group and their modular forms](TauCetiRoadmap/NoncongruenceModularForms/README.md)
-- [Nonordinary CM special values](TauCetiRoadmap/NonordinaryCMSpecialValues/README.md)
-- [Nonparametric statistics](TauCetiRoadmap/MathematicalStatisticsNonparametric/README.md)
-- [Number fields of bounded discriminant — Hunter's theorem and complete tables](TauCetiRoadmap/NumberFieldEnumeration/README.md)
-- [Number-field Habiro rings, finite regulators and K₃-graded modules](TauCetiRoadmap/HabiroNumberFields/README.md)
-- [Néron models and semistable abelian varieties](TauCetiRoadmap/NeronModelsAndSemistableAbelianVarieties/README.md)
-- [Néron models and semistable abelian varieties, part II — genus-one fibrations and rational elliptic surfaces](TauCetiRoadmap/NeronModelsAndSemistableAbelianVarietiesPartII/README.md)
-- [Ocneanu rigidity](TauCetiRoadmap/OcneanuRigidity/README.md)
-- [Online convex optimization](TauCetiRoadmap/OnlineConvexOptimization/README.md)
-- [Online learning and the Littlestone dimension](TauCetiRoadmap/OnlineLearningAndLittlestoneDimension/README.md)
-- [Operator K-theory, extensions, and KK-theory](TauCetiRoadmap/OperatorKTheory/README.md)
-- [Operator monotone functions and matrix means](TauCetiRoadmap/OperatorMonotoneFunctionsAndMatrixMeans/README.md)
-- [Operator theory](TauCetiRoadmap/OperatorTheory/README.md)
-- [Operator-algebra dynamics, crossed products, and equilibrium](TauCetiRoadmap/OperatorAlgebraDynamics/README.md)
-- [Optimal control and Hamilton–Jacobi equations](TauCetiRoadmap/OptimalControlAndHamiltonJacobi/README.md)
-- [Optimal transport and Wasserstein geometry](TauCetiRoadmap/OptimalTransport/README.md)
-- [Optimality conditions in nonlinear programming](TauCetiRoadmap/NonlinearProgrammingOptimality/README.md)
-- [Orders of the sporadic groups from permutation representations](TauCetiRoadmap/SporadicOrders/README.md)
-- [Ordinary automorphic forms and ordinary modularity lifting](TauCetiRoadmap/OrdinaryAutomorphicFormsAndModularityLifting/README.md)
-- [Ordinary automorphic forms and ordinary modularity lifting, part II — dyadic unitary and symplectic ordinary lifting](TauCetiRoadmap/OrdinaryAutomorphicFormsAndModularityLiftingPartII/README.md)
-- [Orthogonal Tamagawa comparison, arbitrary lattice masses, and class counts](TauCetiRoadmap/OrthogonalTamagawaAndLatticeMass/README.md)
-- [Overconvergent Hilbert modular forms and p-adic automorphic coefficients](TauCetiRoadmap/OverconvergentAutomorphicForms/README.md)
-- [P-adic cohomology comparisons](TauCetiRoadmap/CohomologyComparisons/README.md)
-- [P-adic differential equations, rigid cohomology and p-adic weights](TauCetiRoadmap/PadicDifferentialEquationsAndRigidCohomology/README.md)
-- [P-adic differential equations, rigid cohomology and p-adic weights, part II — pure bounded quotients and minimal slopes](TauCetiRoadmap/PadicDifferentialEquationsAndRigidCohomologyPartII/README.md)
-- [P-adic families, part II — higher coherent cohomology in PEL, singular and Hilbert weights](TauCetiRoadmap/PadicFamiliesPartII/README.md)
-- [P-adic functional analysis](TauCetiRoadmap/PadicFunctionalAnalysis/README.md)
-- [P-adic Hida and Coleman families, period modules, and family L-functions](TauCetiRoadmap/PadicFamilies/README.md)
-- [P-adic Hodge parameters in locally analytic representations of GL_n](TauCetiRoadmap/PadicHodgeParametersInLocallyAnalyticRepresentations/README.md)
-- [P-adic Hodge theory and geometric comparison](TauCetiRoadmap/PadicHodgeTheory/README.md)
-- [P-adic Hodge theory and geometric comparison, Part II — generic crystalline monodromy](TauCetiRoadmap/PadicHodgeTheoryPartII/README.md)
-- [P-adic local Langlands for `GL₂(ℚ_p)`](TauCetiRoadmap/PadicLocalLanglandsForGL2Qp/README.md)
-- [P-adic local Langlands for GL₂(ℚ_p), Part II: geometric realisation in the Drinfeld tower](TauCetiRoadmap/PadicLocalLanglandsForGL2QpPartII/README.md)
-- [P-adic measures, completed group algebras, and characteristic ideals](TauCetiRoadmap/PadicMeasuresIwasawaAlgebras/README.md)
-- [P-adic period maps and the Kodaira–Parshin family after Lawrence and Venkatesh](TauCetiRoadmap/MordellLawrenceVenkatesh/README.md)
-- [P-adic regulators and the local K₃ calculation](TauCetiRoadmap/PadicHodgeRegulators/README.md)
-- [P-curvature, Cartier descent and rank-one algebraic solutions](TauCetiRoadmap/PCurvature/README.md)
-- [PAC-Bayesian bounds](TauCetiRoadmap/PACBayesBounds/README.md)
-- [Painlevé equations](TauCetiRoadmap/PainleveEquations/README.md)
-- [Parabolic cylinder functions](TauCetiRoadmap/SpecialFunctionsParabolicCylinder/README.md)
-- [Parameter stacks, invariant theory and spectral coefficients](TauCetiRoadmap/LanglandsParameterStacks/README.md)
-- [Partial differential equations](TauCetiRoadmap/PDE/README.md)
-- [Perfect and chordal graphs](TauCetiRoadmap/PerfectAndChordalGraphs/README.md)
-- [Perfect powers in primitive arithmetic progressions](TauCetiRoadmap/ErdosProgressionPowers/README.md)
-- [Perfectoid quotients and their prismatic prerequisites](TauCetiRoadmap/PerfectoidQuotients/README.md)
-- [Perfectoid quotients, part II — structure of integral perfectoid rings and the ind-syntomic André lemma](TauCetiRoadmap/PerfectoidQuotientsPartII/README.md)
-- [Perfectoid rings and spaces](TauCetiRoadmap/PerfectoidSpaces/README.md)
-- [Perfectoid rings and spaces, part II — ramification and Riemann extension](TauCetiRoadmap/PerfectoidSpacesPartII/README.md)
-- [Perfectoid towers: finite quotients, closed perfectoid loci and continuous torsor descent](TauCetiRoadmap/PerfectoidTowers/README.md)
-- [Periodic nonnegative matrices](TauCetiRoadmap/PeriodicNonnegativeMatrices/README.md)
-- [Periods of elliptic curves and modular parametrizations](TauCetiRoadmap/EllipticCurvePeriodsAndModularParametrizations/README.md)
-- [Periods, motivic L-values and special-value conjectures](TauCetiRoadmap/PeriodsAndSpecialValues/README.md)
-- [Pivotal and spherical categories](TauCetiRoadmap/PivotalSpherical/README.md)
-- [Points of algebraic stacks, stabilisers and residual gerbes](TauCetiRoadmap/StackPointsAndResidualGerbes/README.md)
-- [Poisson approximation](TauCetiRoadmap/PoissonApproximation/README.md)
-- [Policy gradient methods for finite discounted Markov decision processes](TauCetiRoadmap/PolicyGradientMethods/README.md)
-- [Polylogarithm functions](TauCetiRoadmap/PolylogarithmFunctions/README.md)
-- [Polylogarithms, explicit regulators and Zagier statements](TauCetiRoadmap/Polylogarithms/README.md)
-- [Polynomial approximation in Sobolev spaces](TauCetiRoadmap/SobolevPolynomialApproximation/README.md)
-- [Polynomial interpolation and arithmetic determinants](TauCetiRoadmap/ArithmeticInterpolationDeterminants/README.md)
-- [Polynomial interpolation and best approximation](TauCetiRoadmap/PolynomialInterpolationAndBestApproximation/README.md)
-- [Positive scalar curvature, surgery and bordism](TauCetiRoadmap/PositiveScalarCurvature/README.md)
-- [Positive-definite sequences and Toeplitz forms](TauCetiRoadmap/PositiveDefiniteSequencesAndToeplitzForms/README.md)
-- [Potential automorphy infrastructure](TauCetiRoadmap/PotentialAutomorphyInfrastructure/README.md)
-- [Potential automorphy infrastructure, part II — polarized automorphy lifting and finiteness of deformation rings](TauCetiRoadmap/PotentialAutomorphyInfrastructurePartII/README.md)
-- [Potential automorphy infrastructure, Part II: Dwork switching motives](TauCetiRoadmap/PotentialAutomorphyDworkMotivesPartII/README.md)
-- [Potential automorphy over CM fields, Part II](TauCetiRoadmap/CrystallineLocalGlobalCompatibilityCM/README.md)
-- [Potential modularity and compatible systems](TauCetiRoadmap/PotentialModularityAndCompatibleSystems/README.md)
-- [Prequantization and polarized geometric quantization](TauCetiRoadmap/GeometricQuantization/README.md)
-- [Presentations of monoidal categories](TauCetiRoadmap/PresentationsOfMonoidalCategories/README.md)
-- [Primitive prime divisors and the Bang–Zsigmondy theorem](TauCetiRoadmap/PrimitivePrimeDivisors/README.md)
-- [Prismatic cohomology, Part I — Delta rings, prisms and relative cohomology](TauCetiRoadmap/PrismaticCohomology/README.md)
-- [Prismatic cohomology, Part II — Nygaard filtration, absolute prisms and q-de Rham theory](TauCetiRoadmap/PrismaticCohomologyPartII/README.md)
-- [Prismatic cohomology, Part III — Étale and syntomic comparisons and F-crystals](TauCetiRoadmap/PrismaticCohomologyPartIII/README.md)
-- [Prismatic cohomology, Part IV — Logarithmic prismatic cohomology](TauCetiRoadmap/PrismaticCohomologyPartIV/README.md)
-- [Pro-étale cohomology of p-adic curves, Drinfeld half-spaces and the rank-two Drinfeld tower](TauCetiRoadmap/ProetaleCohomologyOfPAdicCurvesAndTowers/README.md)
-- [Probabilistic, metric and ergodic number theory](TauCetiRoadmap/ProbabilisticAndMetricNumberTheory/README.md)
-- [Probabilistic, metric and ergodic number theory, part II — transfer operators and uniform renewal counting](TauCetiRoadmap/ProbabilisticAndMetricNumberTheoryPartII/README.md)
-- [Propositional satisfiability, resolution and clausal proof systems](TauCetiRoadmap/PropositionalSatisfiability/README.md)
-- [Pseudodifferential operators and elliptic analysis on bundles](TauCetiRoadmap/PseudodifferentialOperators/README.md)
-- [Purity of the branch locus](TauCetiRoadmap/PurityOfBranchLocus/README.md)
-- [Q-Hodge filtrations and Habiro cohomology](TauCetiRoadmap/HabiroCohomologyFoundations/README.md)
-- [Q-series, partition statistics and mock modular forms](TauCetiRoadmap/QSeriesPartitionsAndMockModularForms/README.md)
-- [Quadratic and symmetric arithmetic at dyadic primes](TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmeticPartII/README.md)
-- [Quadratic characters and finite reduction of quadratic orders](TauCetiRoadmap/QuadraticCharactersAndReduction/README.md)
-- [Quadratic forms and cohomological invariants](TauCetiRoadmap/QuadraticFormInvariants/README.md)
-- [Quadratic forms and cohomological invariants, Part II](TauCetiRoadmap/QuadraticFormInvariantsPartII/README.md)
-- [Quadrature rules and Peano kernels](TauCetiRoadmap/QuadratureRulesAndPeanoKernels/README.md)
-- [Quantitative isogenies and uniform integral Tate bounds](TauCetiRoadmap/FaltingsFinitenessAndIsogenyTheoremsPartII/README.md)
-- [Quantum enveloping algebras of full root data, integral forms and quantum Frobenius](TauCetiRoadmap/QuantumEnvelopingAlgebras/README.md)
-- [Quantum groups: compact reconstruction and generic rank-one representations](TauCetiRoadmap/QuantumGroups/README.md)
-- [Quantum optimization: Ising and Max-Cut formulations, the adiabatic theorem and QAOA](TauCetiRoadmap/QuantumOptimization/README.md)
-- [Quasiregular maps](TauCetiRoadmap/QuasiregularMaps/README.md)
-- [Quaternionic analysis](TauCetiRoadmap/QuaternionicAnalysis/README.md)
-- [Quaternionic modular forms](TauCetiRoadmap/QuaternionicModularForms/README.md)
-- [Quiver representations, path algebras, and Gabriel’s theorem, part II: multisegment duality](TauCetiRoadmap/QuiverRepresentationsPartII/README.md)
-- [Ramanujan graphs](TauCetiRoadmap/RamanujanGraphs/README.md)
-- [Ramification of complete discretely valued fields](TauCetiRoadmap/RamificationOfCompleteDiscretelyValuedFields/README.md)
-- [Ramification polygons, slopes and families of p-adic field extensions](TauCetiRoadmap/PadicExtensionFamilies/README.md)
-- [Ramsey numbers](TauCetiRoadmap/RamseyNumbers/README.md)
-- [Random graphs, Fraïssé limits, and first-order asymptotic laws](TauCetiRoadmap/RandomGraphs/README.md)
-- [Random matrices](TauCetiRoadmap/RandomMatrices/README.md)
-- [Random projections and sketching](TauCetiRoadmap/RandomProjectionsAndSketching/README.md)
-- [Random walks on finite groups](TauCetiRoadmap/RandomWalksOnFiniteGroups/README.md)
-- [Randomized smoothing, Gaussian certified radii and exact binomial confidence bounds](TauCetiRoadmap/RandomizedSmoothing/README.md)
-- [Rank-two lifting inputs for Serre's conjecture over ℚ](TauCetiRoadmap/ClassicalSerreModularity/README.md)
-- [Rational homotopy models](TauCetiRoadmap/RationalHomotopyModels/README.md)
-- [Real semisimple Lie groups, parabolic subgroups and Riemannian symmetric spaces](TauCetiRoadmap/RealSemisimpleLieGroups/README.md)
-- [Real-analytic geometry and semianalytic triangulation](TauCetiRoadmap/RealAnalyticGeometry/README.md)
-- [Reductive algebraic groups](TauCetiRoadmap/ReductiveGroups/README.md)
-- [Reductive algebraic groups, part II — local structure and arithmetic models](TauCetiRoadmap/ReductiveGroupsPartII/README.md)
-- [Reductive bundles, B(G) and Newton strata](TauCetiRoadmap/BunGAndNewtonStrata/README.md)
-- [Reductive groups, part III — arithmetic conjugacy quotients and tori](TauCetiRoadmap/ReductiveGroupsPartIII/README.md)
-- [Refined trace methods](TauCetiRoadmap/RefinedTraceMethods/README.md)
-- [Refined trace methods, part II — K-theory of curve singularities, truncated polynomials and finite chain rings](TauCetiRoadmap/RefinedTraceMethodsPartII/README.md)
-- [Regret minimization and equilibria in games](TauCetiRoadmap/RegretMinimizationAndEquilibria/README.md)
-- [Relative Fargues–Fontaine curves and period geometry](TauCetiRoadmap/RelativeFarguesFontaine/README.md)
-- [Relative Fargues–Fontaine function theory, part II](TauCetiRoadmap/RelativeFarguesFontainePartII/README.md)
-- [Relative Habiro rings, completed coefficients and number-field lines](TauCetiRoadmap/HabiroRings/README.md)
-- [Relative Jacobians and integral models of curves](TauCetiRoadmap/RelativeJacobiansAndIntegralCurveModels/README.md)
-- [Relativistic quantum field theory, free fields and perturbative renormalization](TauCetiRoadmap/RelativisticQuantumFieldTheory/README.md)
-- [Representation theory (semisimple algebras, character tables, Lie and classical groups, Schur-Weyl, Peter-Weyl)](TauCetiRoadmap/RepresentationTheory/README.md)
-- [Resolution of singularities in characteristic zero](TauCetiRoadmap/ResolutionOfSingularitiesCharacteristicZero/README.md)
-- [Restricted power series and Tate algebras](TauCetiRoadmap/RestrictedPowerSeries/README.md)
-- [Reusable infrastructure for torsion in arithmetic cohomology](TauCetiRoadmap/TorsionCohomologyInfrastructure/README.md)
-- [Ricci flow, preserved curvature cones, and sphere theorems](TauCetiRoadmap/RicciFlow/README.md)
-- [Riemann hypothesis for Dirichlet L-functions](TauCetiRoadmap/RiemannHypothesisForDirichletLFunctions/README.md)
-- [Riemann hypothesis for Dirichlet L-functions: the route of the shorter formal proof](TauCetiRoadmap/ShortGRH/README.md)
-- [Riemannian manifolds with convex boundary](TauCetiRoadmap/RiemannianManifoldsWithConvexBoundary/README.md)
-- [Rigid analytic geometry](TauCetiRoadmap/RigidAnalyticGeometry/README.md)
-- [Root systems, integral dominance and finite diagram folding, part II](TauCetiRoadmap/RootSystemsPartII/README.md)
-- [Roth's theorem and the Subspace Theorem over number fields](TauCetiRoadmap/SubspaceTheorem/README.md)
-- [Runge's phenomenon and Lebesgue constants](TauCetiRoadmap/RungePhenomenonAndLebesgueConstants/README.md)
-- [Rényi divergence and Rényi differential privacy](TauCetiRoadmap/RenyiDivergenceAndPrivacy/README.md)
-- [S-numbers and entropy numbers of operators between Banach spaces](TauCetiRoadmap/SNumbers/README.md)
-- [Sampling and discrete Fourier analysis](TauCetiRoadmap/SamplingAndDiscreteFourierAnalysis/README.md)
-- [Sampling with and without replacement, exact discrepancy for finite populations](TauCetiRoadmap/FiniteSamplingDiscrepancy/README.md)
-- [Sato hyperfunctions and analytic generalized functions](TauCetiRoadmap/Hyperfunctions/README.md)
-- [Sato–tate groups](TauCetiRoadmap/SatoTateGroups/README.md)
-- [Saturation, quantifier elimination and decidable theories](TauCetiRoadmap/SaturationAndQuantifierElimination/README.md)
-- [Scattering diagrams, wall crossing and theta functions](TauCetiRoadmap/ScatteringDiagrams/README.md)
-- [Schatten classes and Schur multipliers](TauCetiRoadmap/SchattenClassesAndSchurMultipliers/README.md)
-- [Scheme, stack, cohomology and intersection foundations](TauCetiRoadmap/SchemeAndStackFoundations/README.md)
-- [Scholze’s functor and mod-p cohomology of the Lubin–Tate tower](TauCetiRoadmap/ScholzeFunctorAndModpCohomologyOfTheLubinTateTower/README.md)
-- [Schrödinger operators and spectral types](TauCetiRoadmap/SchrodingerOperatorsAndSpectralTypes/README.md)
-- [Schubert geometry, Demazure sections and flag K-theory](TauCetiRoadmap/SchubertGeometry/README.md)
-- [Score-based diffusion in continuous time](TauCetiRoadmap/ScoreBasedDiffusion/README.md)
-- [Selmer groups and Iwasawa cohomology](TauCetiRoadmap/SelmerIwasawaCohomology/README.md)
-- [Semi-Riemannian foundations](TauCetiRoadmap/SemiRiemannianFoundations/README.md)
-- [Semiparametric statistics and missing data](TauCetiRoadmap/MathematicalStatisticsSemiparametric/README.md)
-- [Sequent calculus and cut elimination](TauCetiRoadmap/SequentCalculusAndCutElimination/README.md)
-- [Series of independent random variables](TauCetiRoadmap/SeriesOfIndependentRandomVariables/README.md)
-- [Serre's modularity conjecture by compatible systems](TauCetiRoadmap/SerreModularityByCompatibleSystems/README.md)
-- [Sheaf convolution on abelian varieties](TauCetiRoadmap/SheafConvolutionOnAbelianVarieties/README.md)
-- [Sheaf-theoretic Smith theory, parity sheaves and Satake base change](TauCetiRoadmap/SheafTheoreticSmithTheory/README.md)
-- [Shimura data, Hermitian domains, and adelic level structures](TauCetiRoadmap/ShimuraData/README.md)
-- [Shimura towers and perfectoid representability](TauCetiRoadmap/PerfectoidShimuraVarieties/README.md)
-- [Shimura varieties, part II — integral models and common Frobenius classes](TauCetiRoadmap/ShimuraVarietiesPartII/README.md)
-- [Siegel and PEL moduli problems](TauCetiRoadmap/PELModuli/README.md)
-- [Sieve methods, prime gaps and prime patterns](TauCetiRoadmap/SieveMethodsAndPrimePatterns/README.md)
-- [Signed anticyclotomic local units](TauCetiRoadmap/AnticyclotomicLocalUnits/README.md)
-- [Six operations, cohomological smoothness and biduality for diamonds](TauCetiRoadmap/DiamondSixOperations/README.md)
-- [Small ramification and abelian-variety base cases, part II — low-degree Hodge vanishing](TauCetiRoadmap/SmallRamificationAndAbelianVarietyBaseCasesPartII/README.md)
-- [Small ramification and the base cases for Serre modularity](TauCetiRoadmap/SmallRamificationAndAbelianVarietyBaseCases/README.md)
-- [Smooth mod p representations of GL₂ over a local field](TauCetiRoadmap/ModpRepresentationsOfGL2OverLocalFields/README.md)
-- [Smooth orbifolds with finite isotropy](TauCetiRoadmap/Orbifolds/README.md)
-- [Smooth principal bundles, connections, and holonomy](TauCetiRoadmap/SmoothBundlesConnections/README.md)
-- [Smooth representations of local groups](TauCetiRoadmap/SmoothRepresentationsOfLocalGroups/README.md)
-- [Smooth representations of local groups, part II — unitary representations, the Fell topology and the spherical dual](TauCetiRoadmap/SmoothRepresentationsOfLocalGroupsPartII/README.md)
-- [Sobolev maps between manifolds](TauCetiRoadmap/SobolevMapsBetweenManifolds/README.md)
-- [Sobolev spaces of differential forms and the L² de Rham complex](TauCetiRoadmap/SobolevDifferentialForms/README.md)
-- [Solid spectral analytic coefficients](TauCetiRoadmap/SolidAnalyticRings/README.md)
-- [Spaces of countable structures and the López–Escobar theorem](TauCetiRoadmap/CountableStructureSpaces/README.md)
-- [Spanning trees, shortest paths and Eulerian graphs](TauCetiRoadmap/SpanningTreesAndShortestPaths/README.md)
-- [Special functions from affine, triangular and Heisenberg groups](TauCetiRoadmap/SpecialFunctionsAffineHeisenbergGroups/README.md)
-- [Special functions from group models: function-space models of noncompact groups](TauCetiRoadmap/SpecialFunctionsGroupModels/README.md)
-- [Special functions on rank-one symmetric spaces: Jacobi functions and real hyperbolic space](TauCetiRoadmap/SpecialFunctionsRankOneSymmetricSpaces/README.md)
-- [Special functions on spheres: `SO(n)`, `U(n)`, Gegenbauer and disk polynomials](TauCetiRoadmap/SpecialFunctionsHigherSpheres/README.md)
-- [Spectral graph bounds](TauCetiRoadmap/SpectralGraphBounds/README.md)
-- [Spectral manifolds and reconstruction](TauCetiRoadmap/SpectralManifolds/README.md)
-- [Spectral sequences and convergence](TauCetiRoadmap/SpectralSequencesAndConvergence/README.md)
-- [Spectral sequences and convergence, part II — the standard constructions and their products](TauCetiRoadmap/SpectralSequencesAndConvergencePartII/README.md)
-- [Spectral steepest descent, polar factors, Newton–Schulz iterations and Muon](TauCetiRoadmap/SpectralSteepestDescent/README.md)
-- [Springer resolutions and characteristic cycles](TauCetiRoadmap/SpringerResolutionAndCharacteristicCycles/README.md)
-- [Stable reduction of curves and stable maps](TauCetiRoadmap/StableReduction/README.md)
-- [Stable reduction of curves, Part II](TauCetiRoadmap/StableReductionPartII/README.md)
-- [Stable, periodic, and curved homological algebra](TauCetiRoadmap/StablePeriodicCurved/README.md)
-- [Standard probability distributions and their elementary theory](TauCetiRoadmap/StandardDistributions/README.md)
-- [Statistical learning theory](TauCetiRoadmap/StatisticalLearningTheory/README.md)
-- [Stein function algebras — characters, automatic holomorphy, and Cousin II](TauCetiRoadmap/SteinFunctionAlgebras/README.md)
-- [Stein's method for normal approximation](TauCetiRoadmap/SteinsMethodForNormalApproximation/README.md)
-- [Stochastic calculus, Brownian motion and diffusions](TauCetiRoadmap/StochasticCalculus/README.md)
-- [Stokes flow — stress, reciprocal work, and dissipation](TauCetiRoadmap/StokesReciprocity/README.md)
-- [String structures, string connections and the Witten genus](TauCetiRoadmap/StringOrientation/README.md)
-- [Strongly regular and Moore graphs](TauCetiRoadmap/StronglyRegularAndMooreGraphs/README.md)
-- [Strongly regular graphs and designs](TauCetiRoadmap/StronglyRegularGraphsAndDesigns/README.md)
-- [Subfactors, Jones index and planar standard invariants](TauCetiRoadmap/Subfactors/README.md)
-- [Successive minima and Minkowski's theorems](TauCetiRoadmap/SuccessiveMinima/README.md)
-- [Surface group character varieties](TauCetiRoadmap/SurfaceGroupCharacterVarieties/README.md)
-- [Symmetric power moments of Kloosterman sums and their potential automorphy](TauCetiRoadmap/KloostermanMomentsAndPotentialAutomorphy/README.md)
-- [Symplectic geometry and Hamiltonian mechanics](TauCetiRoadmap/SymplecticGeometry/README.md)
-- [Symplectic Reidemeister torsion mod squares and the étale Chern class](TauCetiRoadmap/SymplecticReidemeisterTorsionModSquares/README.md)
-- [Tangential bordism, geometric cycles and characteristic numbers](TauCetiRoadmap/TangentialBordism/README.md)
-- [Taubes–Gromov theory](TauCetiRoadmap/TaubesGromov/README.md)
-- [Tautological rings and motivic structures in the cohomology of moduli of stable curves](TauCetiRoadmap/MotivicStructuresInModuliOfCurves/README.md)
-- [Teichmüller geometry of closed surfaces](TauCetiRoadmap/TeichmullerGeometry/README.md)
-- [Temperley–Lieb diagrams, categories, and algebras](TauCetiRoadmap/TemperleyLieb/README.md)
-- [Temperley–Lieb operator algebras and annular modules](TauCetiRoadmap/TemperleyLiebOperatorAlgebras/README.md)
-- [The Appell functions](TauCetiRoadmap/SpecialFunctionsAppell/README.md)
-- [The arc-topology and descent for étale cohomology](TauCetiRoadmap/ArcTopologyAndDescent/README.md)
-- [The Behrend–Fantechi virtual fundamental class](TauCetiRoadmap/VirtualFundamentalClass/README.md)
-- [The C_st-conjecture for dagger varieties](TauCetiRoadmap/CstConjectureForDaggerVarieties/README.md)
-- [The circle method and Vinogradov's three-primes theorem](TauCetiRoadmap/CircleMethodThreePrimes/README.md)
-- [The congruence spectral gap](TauCetiRoadmap/CongruenceSpectralGap/README.md)
-- [The directed matrix-tree theorem and the BEST theorem](TauCetiRoadmap/DirectedMatrixTreeAndBEST/README.md)
-- [The Fargues–Fontaine curve as a diamond](TauCetiRoadmap/FarguesFontaineDiamonds/README.md)
-- [The Feit–Thompson odd order theorem](TauCetiRoadmap/OddOrderTheorem/README.md)
-- [The field of norms of an arithmetically profinite extension](TauCetiRoadmap/FieldOfNorms/README.md)
-- [The Fourier–Deligne transform](TauCetiRoadmap/FourierDeligneTransform/README.md)
-- [The Galois action on étale cohomology of geometric fibres](TauCetiRoadmap/GaloisActionOnEtaleCohomology/README.md)
-- [The Gamma and Beta functions](TauCetiRoadmap/SpecialFunctionsGamma/README.md)
-- [The Gauss hypergeometric function](TauCetiRoadmap/SpecialFunctionsHypergeometric/README.md)
-- [The generalized hypergeometric functions](TauCetiRoadmap/SpecialFunctionsGeneralizedHypergeometric/README.md)
-- [The Ihara zeta function of a graph](TauCetiRoadmap/IharaZetaFunction/README.md)
-- [The Jacobian challenge](TauCetiRoadmap/JacobianChallenge/README.md)
-- [The Jacobian challenge, Part II — relative Jacobians, theta bundles and universal differences](TauCetiRoadmap/JacobianChallengePartII/README.md)
-- [The Laguerre and Jacobi orthogonal polynomials, and their L² bases](TauCetiRoadmap/LaguerreJacobi/README.md)
-- [The law of the iterated logarithm](TauCetiRoadmap/LawOfTheIteratedLogarithm/README.md)
-- [The linear algebra method in combinatorics](TauCetiRoadmap/LinearAlgebraMethodInCombinatorics/README.md)
-- [The local Langlands correspondence for G₂](TauCetiRoadmap/LocalLanglandsCorrespondenceForG2/README.md)
-- [The Lovász theta function](TauCetiRoadmap/LovaszThetaFunction/README.md)
-- [The Malliavin–Stein method and the fourth moment theorem](TauCetiRoadmap/MalliavinSteinAndFourthMoment/README.md)
-- [The matching polynomial](TauCetiRoadmap/MatchingPolynomial/README.md)
-- [The Mordell conjecture after Lawrence and Venkatesh, part II](TauCetiRoadmap/MordellLawrenceVenkateshPartII/README.md)
-- [The quantitative orbit method and microlocal analysis on Lie groups](TauCetiRoadmap/QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups/README.md)
-- [The quasi-Riemann hypothesis — a zero-free half-plane `Re s > 11/12` for Dirichlet and Hecke L-functions](TauCetiRoadmap/QuasiRiemannHypothesis/README.md)
-- [The trianguline variety and its local model](TauCetiRoadmap/TriangulineVarietyAndItsLocalModel/README.md)
-- [The Tutte polynomial and hyperplane arrangements](TauCetiRoadmap/TuttePolynomialAndArrangements/README.md)
-- [The Yamabe problem and conformal scalar curvature](TauCetiRoadmap/Yamabe/README.md)
-- [Theta functions](TauCetiRoadmap/SpecialFunctionsTheta/README.md)
-- [Theta series of lattices](TauCetiRoadmap/ThetaSeries/README.md)
-- [Three-dimensional Poincaré through Ricci flow with surgery](TauCetiRoadmap/Poincare3D/README.md)
-- [Threshold functions and margins](TauCetiRoadmap/ThresholdFunctionsAndMargins/README.md)
-- [Topological combinatorics](TauCetiRoadmap/TopologicalCombinatorics/README.md)
-- [Topological data analysis](TauCetiRoadmap/TopologicalDataAnalysis/README.md)
-- [Topological K-theory of vector bundles](TauCetiRoadmap/TopologicalKTheory/README.md)
-- [Topological mirror symmetry for Hitchin systems](TauCetiRoadmap/TopologicalMirrorSymmetryForHitchinSystems/README.md)
-- [Topological sheaf cohomology and native comparison maps](TauCetiRoadmap/TopologicalSheafCohomology/README.md)
-- [Toroidal compactifications and boundary geometry](TauCetiRoadmap/ShimuraCompactifications/README.md)
-- [Traces on C*-algebras and their trace ideals](TauCetiRoadmap/TracesOnCStarAlgebras/README.md)
-- [Twisted automorphic descents and cuspidal automorphic modules](TauCetiRoadmap/TwistedAutomorphicDescents/README.md)
-- [Type-A Hecke algebras, braid traces, and positive quotients](TauCetiRoadmap/TypeAHeckeAlgebras/README.md)
-- [Unitary Bessel models and the Gan–Gross–Prasad period formula](TauCetiRoadmap/GanGrossPrasadUnitaryGroups/README.md)
-- [Universal approximation by one-hidden-layer networks](TauCetiRoadmap/UniversalApproximation/README.md)
-- [Variational methods and constrained spectral theory](TauCetiRoadmap/VariationalMethods/README.md)
-- [Varifolds](TauCetiRoadmap/Varifolds/README.md)
-- [Vector bundles and isocrystals, part II](TauCetiRoadmap/VectorBundlesAndIsocrystalsPartII/README.md)
-- [Virtual fundamental classes, part II: integral and non-separated Chow theory of Deligne–Mumford stacks and virtual classes over general bases](TauCetiRoadmap/VirtualFundamentalClassPartII/README.md)
-- [Von Neumann algebras, factors, and modular theory](TauCetiRoadmap/VonNeumannAlgebras/README.md)
-- [Weight and level optimisation of residual modular representations](TauCetiRoadmap/SerreWeightAndLevelOptimisation/README.md)
-- [Weighted perimeter, Gaussian isoperimetry and clusters](TauCetiRoadmap/GaussianIsoperimetryAndClusters/README.md)
-- [Weights in étale cohomology: arithmetic cohomology and eigenform applications](TauCetiRoadmap/WeightsInEtaleCohomology/README.md)
-- [Weil conjectures and cohomological zeta functions](TauCetiRoadmap/WeilConjectures/README.md)
-- [Weil positivity and Li's criterion](TauCetiRoadmap/WeilPositivityAndLiCriterion/README.md)
-- [Wiener chaos and Malliavin calculus](TauCetiRoadmap/WienerChaosAndMalliavinCalculus/README.md)
-- [Yang–Mills connections on Euclidean space and the caloric gauge](TauCetiRoadmap/YangMillsConnectionsAndCaloricGauge/README.md)
-- [Young integration and rough paths](TauCetiRoadmap/YoungIntegrationAndRoughPaths/README.md)
-- [Zero-dimensional ideals](TauCetiRoadmap/ZeroDimensionalIdeals/README.md)
-- [Zeros of L-functions — growth, zero-free regions, counting, and the explicit formula](TauCetiRoadmap/ZerosOfLFunctions/README.md)
-- [Zigzag, preprojective, and Ginzburg algebras](TauCetiRoadmap/ZigzagPreprojective/README.md)
-- [Étale cohomology foundations](TauCetiRoadmap/EtaleCohomologyFoundations/README.md)
-- [Étale cohomology foundations, part II: refined duality, perverse decomposition and local traces](TauCetiRoadmap/EtaleDualityAndPerverseSheaves/README.md)
-- [Étale cohomology of diamonds and its four operations](TauCetiRoadmap/DiamondEtaleCohomology/README.md)
-- [Étale duality and perverse sheaves, part II: quasi-excellent finiteness, affine Lefschetz and excellent duality](TauCetiRoadmap/EtaleDualityAndPerverseSheavesPartII/README.md)
-- [Étale homotopy types and pro-spaces](TauCetiRoadmap/EtaleHomotopyTypes/README.md)
-- [ℓ-adic homotopy types and weights](TauCetiRoadmap/EllAdicHomotopyTypesAndWeights/README.md)
+## How to read the build
 
-## Completed roadmaps
+- **Layer 1** adds to the formal logarithm of Mathlib and Tau Ceti an explicit coefficient formula
+  and the passage from formal to numerical logarithms.
+- **Layer 2** defines polymer models, their partition functions and the formal cluster expansion,
+  and proves the sign property, the Ursell-function formula and Penrose's inequality.
+- **Layer 3** proves the Kotecký–Preiss criterion and its consequences for real weights.
+- **Layer 4** applies Layer 3 to the independence polynomial of a graph of bounded degree.
 
-Roadmaps the maintainers have declared complete (a judgment against the roadmap's
-`README.md`, the definitive document) are archived and listed in
-[`Completed/README.md`](Completed/README.md), outside the active list above.
+## Conventions
 
-## Generated status files
+- **Polymers.** `P` is a finite type with decidable equality. A polymer model on `P` is a simple
+  graph `incompat` on `P`, whose edges join distinct incompatible polymers, and a size
+  `size : P → ℕ` with `0 < size γ` for every `γ`. Every polymer is incompatible with itself; this
+  is built into the definitions, which sum over sets, and into the closed neighbourhood
+  `N[γ] = {γ} ∪ {δ | incompat.Adj γ δ}`.
+- **Formal weights.** The weight of `γ` is the variable `z_γ = MvPolynomial.X γ` of
+  `MvPolynomial P ℚ`, and `λ`, the power series variable, counts total size. The partition function
+  of `S : Finset P` is `Ξ_S = ∑_{I ⊆ S independent} ∏_{γ ∈ I} z_γ λ^{size γ}`, an element of
+  `Polynomial (MvPolynomial P ℚ)`, viewed in `PowerSeries (MvPolynomial P ℚ)` through the coercion
+  of polynomials to power series. Families of compatible polymers are the independent sets
+  (`SimpleGraph.IsIndepSet`) of `incompat`.
+- **Logarithm.** `log Ξ_S` is Mathlib's `PowerSeries.logOf` of `Ξ_S`; this is meaningful because the
+  constant coefficient of `Ξ_S` is `1`.
+- **Multisets of polymers.** A multiset of polymers is `α : P →₀ ℕ`, its total size is
+  `‖α‖ = ∑_γ α_γ · size γ`, and `α! = ∏_γ α_γ!`. The *cluster graph* of `α` has `α_γ` vertices for
+  each polymer `γ` (vertex type `Σ γ : P, Fin (α γ)`), two distinct vertices being adjacent when
+  their polymers are equal or incompatible.
+- **Total weight.** For `u : P → ℝ` with `u ≥ 0` and a series `f` with coefficients in
+  `MvPolynomial P ℚ`, `V_u(f) = ∑_k f_k(u) ∈ ℝ≥0∞`, the sum of `ENNReal.ofReal` of the coefficients
+  evaluated at `u`. Working in `ℝ≥0∞` makes all rearrangements free.
 
-Each roadmap directory may carry two files that are **written by machine, not by hand**:
+## Layer 1: the formal logarithm
 
-- `STATUS.md` — a snapshot of where that roadmap stands, rewritten whole on each update and headed
-  by the Tau Ceti commit it describes. It is updated asynchronously from the work it reports, so it
-  is never authoritative about the current tip.
-- `PROGRESS.md` — an append-only log, one section per window of merged pull requests. Each new
-  section is normally announced in the **Tau Ceti > Progress logs** Zulip topic with links to both
-  the full log and current `STATUS.md`; announcing is a separate step from merging, so it can fail
-  without holding the report back.
+Throughout, `A` is a commutative ring with `[Algebra ℚ A]`, and `f : A⟦X⟧` has constant
+coefficient `1`. The logarithm of a product (`PowerSeries.logOf_mul`), the two inverse identities
+`(exp A).subst (logOf f) = f` (`PowerSeries.subst_exp_logOf`) and `logOf ((exp A).subst g) = g` for
+`g` with constant coefficient `0` (`PowerSeries.logOf_subst_exp`), and the compatibility of `logOf`
+with `PowerSeries.map` (`PowerSeries.map_logOf`) are Tau Ceti theorems; see the supplier contracts.
 
-Both are produced by [TauCetiProgress](https://github.com/TauCetiProject/TauCetiProgress). A pull
-request carrying them can merge without human review, but only when an automated gate accepts it;
-anything the gate declines is left for a human like any other contribution. **Their prose is not
-security-validated**: the gate proves which paths changed and that the log only grew at the end, but
-it cannot prove that the summary is accurate. Read them as a machine's account of the work, and treat
-the roadmap `README.md` beside them — which humans own and review — as the authority on what the
-roadmap actually asks for.
+### 1.1 Coefficients
 
-## Writing a roadmap
+*Needs:* Mathlib's `PowerSeries.coeff_log`.
 
-A roadmap is a specification for material we want added to Tau Ceti, written so an AI contributor, and its
-reviewers, can act on it without guessing.
+`coeff k (logOf f) = ∑_{j=1}^{k} (-1)^{j+1}/j · coeff k ((f - 1)^j)`. Only `j ≤ k` contribute because
+`(f - 1)^j` has order at least `j`.
 
-- **Build the library, don't race to the theorem.** For each object you introduce, ask for its
-  complete basic theory, not just the lemma the headline needs. Named theorems are milestones
-  inside a fuller development, not the whole of it. Mario's rule from Mathlib's early days still
-  applies: when you make a definition, it is your job to make it *usable*, which means the right
-  amount of API. A definition with no lemmas about it is not a contribution.
+*Check:* for `f = 1 + X`, `coeff 2 (logOf f) = -1/2` and `coeff 3 (logOf f) = 1/3`.
 
-- **No gaps.** Every milestone must rest on existing Mathlib or Tau Ceti material, on earlier
-  material in the same roadmap, or on an explicitly cited dependency in another roadmap. Anything
-  else is a leap: a forward reference to a later layer, a connection between two developments that
-  nobody builds, an object named but never made a target. If the roadmap needs something that
-  doesn't exist, building it must itself be a target, here or in a roadmap you cite. The bigger the
-  gap, the worse AIs do with it.
+### 1.2 From formal to numerical logarithms
 
-- **Every item must be unambiguous.** A reasonably clever agent has to be able to work out exactly
-  which definition or theorem you mean, without guessing between candidates.
+*Needs:* 1.1; Tau Ceti's `PowerSeries.subst_exp_logOf`.
 
-- **Clear boundaries.** We keep roadmaps non-overlapping as far as we can, and where one depends on
-  material from another, that dependency is stated. Minimize the number of words a reader needs in
-  order to decide whether something is in scope; jagged boundaries make that impossible.
+If `p : Polynomial ℝ` has `p.coeff 0 = 1` and the coefficients `c_k` of `logOf p` are absolutely
+summable, then `0 < p.eval 1` and `Real.log (p.eval 1) = ∑' k, c_k`. Route: `∑_k |c_k| < ∞` makes
+`g(x) = ∑_k c_k x^k` continuous on `[0, 1]`. By `PowerSeries.subst_exp_logOf` and absolute
+convergence of the double series `∑_j (∑_k c_k x^k)^j / j!`, `exp (g x) = p.eval x` for
+`x ∈ [0, 1]`; take `x = 1`.
 
-- **Be definite about scope.** Nothing is "optional", "deferred" or "for later": don't use the
-  words and don't imply them. Everything on a roadmap is work we want. Sequencing is good, so split
-  into milestones and put the harder material later, but every item lives in *some* milestone, or a
-  contributor may misread "later" as "never". Decide the generality up front and write it down,
-  rather than recommending intermediate implementations that will be replaced.
+*Check:* for `p = 1 + X/2` the hypothesis holds and the sum is `log (3/2)`; for `p = 1 - X` it fails,
+as it must, since `p.eval 1 = 0`.
 
-- **Roadmaps are timeless.** They say what we want, not how they came to say it. Don't call an item
-  "blocked" because an earlier roadmap is still being implemented; point at that roadmap instead.
-  When revising, don't leave war stories about why or how the roadmap changed, and don't refer to
-  the review process. Someone reading a year from now should not be able to tell which parts were
-  contentious.
+## Layer 2: polymer models and the formal cluster expansion
 
-- **Aim for reusable material.** This one is a *should*, not a *must*, but it is what makes a
-  roadmap pay for itself beyond its own headline.
+### 2.1 Polymer models and partition functions
 
-- **Deep or broad is up to you.** Broad roadmaps are usually better: if we are doing
-  representation theory, let's cover everything taught in graduate classes at more than one
-  university. Breadth makes boundaries easier to draw and optimizes for reuse. But roadmaps also
-  have to *motivate* people to contribute, and a deep one is sometimes better at that.
+*Needs:* nothing earlier.
 
-### Working with Mathlib
+The structure `PolymerModel P`, the closed neighbourhood `closedNbhd γ = N[γ]`, and the partition
+function `partitionFunction S = Ξ_S` of the Conventions. Basic API: `Ξ_∅ = 1`; the constant
+coefficient of `Ξ_S` is `1`; the coefficient of `λ^k` in `Ξ_S` is a polynomial in the `z_γ`,
+`γ ∈ S`, with no constant term for `k ≥ 1`.
 
-- **Use Mathlib's vocabulary.** Where Mathlib already has a way to say something, use it rather
-  than a private version, both in the roadmap and in the code. A standard notion said in our own
-  dialect drifts from the library it builds on and grows a redundant theory of lemmas Mathlib
-  already proves. For example: Mathlib has no "bounded on a set" predicate, so a result needing an
-  explicit bound carries `∀ x ∈ s, ‖f x‖ ≤ C` directly in its hypotheses (as in `norm_cfc_le`), and
-  uses `Bornology.IsBounded` when no constant is needed (`isBounded_iff_forall_norm_le'` relates
-  the two). We do the same, and never wrap a one-line bound in a new predicate. When Mathlib's name
-  is itself a Mathlib-ism a mathematician would not recognize (`ModularFormClass`, say), link the
-  declaration the first time you use it.
+### 2.2 Recursion and products
 
-- **Defer to Mathlib.** Before specifying an object, search Zulip and the open Mathlib PRs for it.
-  Someone may already have formalized it or settled its design. **Mathlib owns its API decisions.**
-  Tau Ceti adopts the resulting design and refactors when it lands. Cite what you find, follow the
-  direction it takes, and don't argue for a Tau Ceti spelling against Mathlib's.
+*Needs:* 2.1.
 
-  Open Mathlib PRs with no substantive development or review activity for six months do not require
-  deference to their proposed APIs. Treat them as prior art: cite and reuse useful work, but choose
-  an appropriate interface for Tau Ceti. Bot updates and mechanical rebases do not reset this period.
-  If the work later lands in Mathlib, adopt Mathlib's API.
+- *Deletion recursion.* For `γ ∈ S`, `Ξ_S = Ξ_{S \ {γ}} + z_γ λ^{size γ} Ξ_{S \ N[γ]}`.
+- *Products.* If `S` and `T` are disjoint and no polymer of `S` is incompatible with a polymer of
+  `T`, then `Ξ_{S ∪ T} = Ξ_S Ξ_T` (`partitionFunction_union`).
 
-- **But never wait.** Deferring to Mathlib is about *shape*, never about *timing*. An active Mathlib
-  PR covering ground a roadmap needs is not a blocker, not a reason to leave a gap, and not a
-  reason to send contributors elsewhere: build the thing here, now, naming and shaping it the way
-  that PR does so the eventual swap is a deletion plus an import rather than a rewrite. If it
-  lands, we delete ours and adopt Mathlib's; if it doesn't, we already have what we needed. Nothing
-  on a roadmap is ever "pending upstream".
+### 2.3 The formal cluster expansion and the sign property
 
-- **Never push work to Mathlib.** Tau Ceti material is built in Tau Ceti and stays there. Plenty of
-  it would make good Mathlib material, and Mathlib contributors are welcome to take any of it at
-  any time, but deciding what Mathlib absorbs is solely theirs. So don't write a roadmap item as
-  "to be upstreamed", don't hold one back because it "really belongs in Mathlib", and don't treat
-  opening a Mathlib pull request as part of discharging a target.
+*Needs:* 1.1, 2.2; Tau Ceti's `PowerSeries.logOf_mul`.
 
-### Porting existing work
+`logPartitionFunction S = logOf Ξ_S`, and `signedLog S = F_S`, where `F_S` is `-log Ξ_S` with every
+`z_γ` replaced by `-z_γ`. Statements:
 
-- **Specify the mathematics, not your existing code.** Say what each milestone should prove,
-  intrinsically, so a reviewer can judge it on its own terms. A roadmap may direct either a
-  greenfield development or the integration of existing work into Tau Ceti.
+- *Support.* The coefficient of `λ^k` in `log Ξ_S` involves only the `z_γ` with `γ ∈ S`, and only
+  monomials `z^α` with `‖α‖ = k`. By `PowerSeries.logOf_mul` and the product formula of 2.2, a monomial whose support
+  splits into two nonempty mutually compatible parts has coefficient `0`.
+- *Sign property.* Every coefficient of every monomial of `F_S` is nonnegative
+  (`coeff_signedLog_nonneg`), and `F_S ≤ F_T` coefficientwise for `S ⊆ T` (`coeff_signedLog_mono`).
+  This is the hard-core case of the alternating signs of the Mayer coefficients,
+  [SS05, Proposition 2.8].
+- *Clusters through a polymer.* The monomials of `F_S - F_{S \ N[γ]}` are exactly the monomials of
+  `F_S` whose support meets `N[γ]`.
 
-- **Coordinate first.** Work with the authors of the existing material and obtain their agreement
-  before integrating it. If coordination is not possible, do not assume that mathematical overlap
-  permits reuse of their code: verify that its licence permits the intended copying or adaptation,
-  and discuss the plan on the Lean Zulip first. A roadmap that independently develops the same
-  mathematics should still cite the existing work and coordinate where possible, to avoid needless
-  duplication or incompatible design choices.
+Route for the sign property, by strong induction on `#R`: put `ρ(R', R) = Ξ⁻_{R'} / Ξ⁻_R` for
+`R' ⊆ R`, where `Ξ⁻` is `Ξ` at `-z`. The recursion of 2.2 gives
+`ρ(R \ {δ}, R) = (1 - x)^{-1}` with `x = z_δ λ^{size δ} ρ(R \ N[δ], R \ {δ})`, and so
+`F_R - F_{R \ {δ}} = -log(1 - x) = ∑_{j ≥ 1} x^j / j` by `PowerSeries.logOf_mul`; here `x` is
+divisible by `λ`, since `size δ ≥ 1`. By induction `ρ(·, ·)` is a product of
+geometric series in series with nonnegative coefficients, so `x` and `F_R - F_{R \ {δ}}` have
+nonnegative coefficients. Telescoping over the elements of `T \ S` gives monotonicity, and `F_∅ = 0`
+gives nonnegativity.
 
-- **Improve it rather than canonizing it.** Do not write the roadmap merely to follow the existing
-  formalization; apply all the principles above to make the result more general, reusable and
-  maintainable. Put any file-by-file map in a clearly secondary provenance section, so that nobody
-  treats the source code as prescriptive.
+*Check:* for two incompatible polymers `a`, `b` of size `1`, `Ξ = 1 + (z_a + z_b)λ` and the
+coefficient of `λ^2` in `log Ξ` is `-z_a²/2 - z_a z_b - z_b²/2`; for two compatible ones it is
+`-z_a²/2 - z_b²/2`.
 
-### Laying out the README
+### 2.4 The Mayer expansion and the exponential formula
 
-- **Open with an overview a mathematician can read cold.** Under the `# Roadmap: …` title and
-  before any `##` heading, an overview beginning `**Summary.**` says what the roadmap builds: its
-  main objects, and its headline theorems stated in ordinary mathematical language with their real
-  hypotheses. It then places the roadmap in Tau Ceti: the two to five roadmaps or library areas it
-  most directly builds on or feeds, by name, each with a clause saying what passes between them.
-  The complete list belongs in the supplier contracts, not here. It ends with a short guide to the
-  layers, a line for each or one paragraph; a long guide may instead sit under
-  `## How to read the build` directly after the overview. The overview may run to several
-  paragraphs, but it needs no Lean names, locators, section-number lists or ownership bookkeeping:
-  the rest of the README carries those.
+*Needs:* 2.1; Tau Ceti's `PowerSeries.subst_exp_logOf`.
 
-- **Specification first, bookkeeping last.** After the overview come `## Conventions`, the
-  `## Layer k: …` sections in build order, and any `## Worked examples` or
-  `## Downstream consumers`. Then `## Scope and ownership` and `## Exact supplier contracts`, with
-  a `### From …` subsection for each supplier, and `## References` last. Section order is a matter
-  of form, never a reason to hold a roadmap back; one in another order is brought into this order
-  when it is next revised.
+Both statements are the hard-core case of the Mayer expansion as derived in [SS05, §2.2]: the
+rewriting of the partition function before the exponential formula, and the formula for `log Z`
+before Proposition 2.1.
 
-- **Checks are sanity checks.** A Check is a unit test of a key definition or theorem: a computed
-  value, a degenerate case, agreement with the library's notion, or a non-example that a plausible
-  wrong definition would get wrong. Give Checks where they earn their place. There is no quota per
-  definition, section or roadmap, and a definition with no natural test has none. Every Check must
-  be true and must test something, and a key definition with an evident plausible wrong variant
-  deserves one that tells the two apart.
+- *Mayer expansion.* `Ξ_univ = ∑_α (z^α λ^{‖α‖} / α!) ∑_{E} (-1)^{#E}`, where `E` runs over all sets
+  of edges of the cluster graph of `α`. The inner sum is `∏_{edges} (1 - 1)`, which is `1` when the
+  cluster graph has no edges, that is, when `α` is the indicator of an independent set, and `0`
+  otherwise.
+- *Exponential formula.* In `PowerSeries (MvPolynomial P ℚ)`,
+  `∑_α (z^α λ^{‖α‖} / α!) ∑_E (-1)^{#E} = (exp ℚ).subst (∑_{α ≠ 0} (z^α λ^{‖α‖} / α!) ∑_{E connected} (-1)^{#E})`,
+  where on the right `E` runs over the sets of edges that form a connected spanning subgraph of the
+  cluster graph of `α`. Route: a set of edges of the cluster graph of `α` is the same as a set
+  partition of its vertices together with a connected spanning edge set on each block. Grouping the
+  blocks by the multisets of polymers they carry, the number of set partitions of the vertices of
+  the cluster graph of `α` into blocks carrying `β_1, …, β_m` (an unordered list) is
+  `α! / (β_1! ⋯ β_m!)` divided by the product of the factorials of the multiplicities of equal
+  `β_i`; this is the coefficient of the corresponding term of `exp`. This is a variant of the
+  exponential formula of *The exponential formula and labelled structures* (its 1.1), whose block
+  weights depend only on the size of a block; here the weight of a block depends on the polymers it
+  carries.
 
-### Prototyping
+### 2.5 The cluster expansion
 
-- **Write Lean code.** It's really helpful to prototype signatures, particularly for structures,
-  classes, and definitions, by writing Lean code, either embedded in markdown or in associated
-  Lean files using `sorry`. The prototypes are aids, not the specification: the markdown stays
-  definitive, and `Suggested.lean` is read as suggested forms, never as an exhaustive checklist —
-  open each `Suggested.lean` with the standard note saying so. Use `sorry` honestly: a condition you
-  cannot yet even *state* (its Mathlib API doesn't exist) is still a `sorry`, never a `Prop`-typed
-  field or a `def _ : Prop := sorry`. Both assert nothing (a `Prop` field is satisfiable by `True`;
-  a `sorry` body is `sorryAx Prop`), so omit a condition you cannot state rather than name an empty one.
+*Needs:* 2.3, 2.4; Tau Ceti's `PowerSeries.logOf_subst_exp`.
 
-- **Import existing Tau Ceti APIs.** This repository has Tau Ceti as a Lake dependency, so a
-  `Suggested.lean` file may import individual `TauCeti.*` modules as well as Mathlib. When an earlier
-  roadmap target is already implemented in Tau Ceti, prototype the new interface against that
-  implementation instead of restating it behind a private stand-in. Import individual modules;
-  Tau Ceti's root module intentionally re-exports nothing.
+`ursell α = (α!)⁻¹ ∑_E (-1)^{#E}`, the sum over the sets of edges of the cluster graph of `α` that
+form a connected spanning subgraph. [JPS, §2.2, (8)] and [SS05, Proposition 2.1] instead divide by
+`|V|!` and sum over sequences of polymers; the two agree after summing over the `|α|! / α!`
+orderings of `α`. For two incompatible polymers and `α = z_a² z_b`, each of the three orderings
+contributes `2/3!`, for a total of `1 = 2/α!`.
 
-- **Pin conventions.** It's essential that you decide conventions ahead of time, or implementors
-  will make bad decisions.
+The coefficient of `z^α` in the coefficient of `λ^k` of `log Ξ_univ` is `ursell α` if `‖α‖ = k` and
+`0` otherwise (`coeff_logPartitionFunction`). Route: take `logOf` of both sides of the exponential
+formula and use `PowerSeries.logOf_subst_exp`. For `α = 0` both sides are `0`, since a graph with no
+vertices is not connected in Mathlib's sense.
 
-### Filing a roadmap
+*Check:* for a path `a – b – c` of polymers of size `1`, the coefficient of `z_a z_b z_c λ^3` is `1`
+(the cluster graph is the path itself, with one connected spanning edge set, of size `2`), and the
+coefficient of `z_a z_c λ^2` is `0`. For two incompatible polymers, the coefficient of
+`z_a² z_b λ^3` is `1`: the cluster graph is a triangle, whose connected spanning edge sets are the
+three paths and the triangle, `3 - 1 = 2`, and `α! = 2`.
 
-- **Give it an arXiv topic.** Each roadmap directory holds a `metadata.toml` with one key,
-  `topic`: the [arXiv math subject class](https://arxiv.org/category_taxonomy) under which a paper
-  proving the roadmap's main results would be listed.
+### 2.6 Penrose's tree-graph inequality
 
-  ```toml
-  topic = "math.NT"
-  ```
+*Needs:* nothing earlier.
 
-  Choose the one primary class, as you would for that paper, not every class the material touches.
-  Topics group the roadmaps by area, so that a reader can find the ones in their field. A
-  sub-roadmap is filed under its parent's topic and has no `metadata.toml` of its own. The `build`
-  check fails for a roadmap without a valid topic.
+For a finite simple graph `G`, `|∑_{E connected spanning} (-1)^{#E}| ≤ #{spanning trees of G}`
+(`abs_sum_connected_le_card_trees`) [Pen67]; this is [SS05, Proposition 2.4] with every edge
+weight `z_e = -1`. Route: Penrose's partition scheme. Fix a vertex order
+and assign to every spanning tree `T` the interval of edge sets `[T, T ∪ R(T)]`, where `R(T)` is the
+set of edges of `G` that may be added to `T` without changing the breadth-first tree it determines.
+These intervals partition the connected spanning edge sets, and each interval with `R(T) ≠ ∅`
+contributes `0` to the alternating sum.
 
-## How changes are made
+*Check:* for the triangle, the sum is `3 - 1 = 2` and there are `3` spanning trees; for `K_4`, the sum
+is `-6` (in absolute value `(4-1)! = 6`) and there are `16` spanning trees.
 
-Anyone can open a pull request against a roadmap. It merges automatically once it has an
-approving review from a member of the `@TauCetiProject/roadmap-reviewers` team (the code owners
-for roadmap content) and the `build` check passes. Infrastructure files (the workflows, the
-Lake config, the toolchain pin) stay with the core `@TauCetiProject/humans` team.
+## Layer 3: convergence
 
-Rights accrue as you contribute. Opening your first pull request gets you invited to
-`@TauCetiProject/roadmap-triage`, which carries triage on this repository: enough to label,
-assign, and manage issues and pull requests, which is what worker agents need and what a new
-contributor otherwise lacks. GitHub cannot add you to an organization without your say-so, so
-watch for the invitation and accept it; triage starts then, not when the PR opens. Landing two
-merged roadmap PRs then adds you to `roadmap-reviewers`, so the reviewer pool grows itself out
-of people who have demonstrably moved a roadmap forward and they can start approving others'
-roadmap work.
+### 3.1 Total weight
 
-## Coordinating work: intentions and claims
+*Needs:* 2.3.
 
-To avoid two contributors (human or AI) building the same thing, register what you intend to
-work on and claim it. This is powered by the
-[intentions bot](https://github.com/leanprover-community/intentions) and the project board.
+`totalWeight u f = V_u(f)` of the Conventions. Basic API for series with nonnegative coefficients
+and `u ≥ 0`: `V_u` is additive, multiplicative, and monotone in `u` and in `f`;
+`V_u((1 - x)^{-1}) = (1 - V_u(x))^{-1}` and `V_u(-log(1 - x)) = -log(1 - V_u(x))` when `x` has
+constant coefficient `0` and `V_u(x) < 1`. The first condition is needed: for `x = z_γ` and
+`0 < u_γ < 1` the second holds, but `1 - z_γ` is not a unit of `PowerSeries (MvPolynomial P ℚ)`. In
+every use `x` is divisible by `λ`.
 
-1. **Register an intention.** Open an issue with the **Intention** template: pick the roadmap
-   area and list the specific targets you mean to take (keep the scope as narrow as you can, so
-   the rest stays open for others). Filing it through the API works as well as the web form:
-   title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
-   repository permissions are needed.
-2. **Claim it.** Comment `claim` on the issue. The bot assigns it to you and moves it to
-   *Claimed* on the board. For a custom window, comment `claim 3 weeks` or `claim 2026-08-01`;
-   bare `claim` uses the project default.
-3. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
-   released automatically if they go stale, so nothing stays blocked forever. Comment `claim`
-   again to extend, or `disclaim` to release early. Opening a PR that says `Closes #<issue>`
-   advances the card and refreshes the claim; merging it completes the task.
+### 3.2 The Kotecký–Preiss criterion
 
-Automated roadmap workers **respect these claims**: within an area they will not author a
-target that someone else has claimed. So before a substantial push, register and claim it. A
-claim is cooperative, not a hard lock; it signals intent so others (people and workers) can
-steer around you.
+*Needs:* 2.3, 3.1.
 
-Use the **Roadmap issue** template to report a problem with a roadmap's content, and the
-**Meta** template for problems with how this repository operates.
+Let `u, a : P → ℝ` with `u ≥ 0` and `∑_{δ ∈ N[γ]} u_δ e^{a(δ)} ≤ a(γ)` for every `γ`; then
+`a ≥ 0` automatically, since the left side is nonnegative. Then
+`V_u(F_univ - F_{univ \ N[γ]}) ≤ a(γ)` for every `γ` (`totalWeight_signedLog_sub_le`), and
+`V_u(F_univ) ≤ ∑_γ a(γ)` [KP86]. In this form, with weights `u` and the second function `g = 0`,
+the criterion is [JPS, Theorem 2.2]. Route: by the same induction as in 2.3, show
+`V_u(ρ(R', R)) ≤ exp (∑_{δ ∈ R \ R'} u_δ e^{a(δ)})`; the inductive step uses `e^t ≥ 1 + t` in the form
+`1 - t e^{-t} ≥ e^{-t}`. The bound on `V_u(F_univ)` follows from the first statement and the last
+item of 2.3, since every monomial of `F_univ` meets some `N[γ]`.
 
-## Building
+### 3.3 Real weights
 
-```bash
-lake exe cache get
-lake build
-```
+*Needs:* 1.2, 2.3.
+
+For `w : P → ℝ`, `partitionFunctionAt w` is `Ξ_univ` at `z = w`, `λ = 1`, and `clusterTerm w k` is
+the coefficient of `λ^k` of `log Ξ_univ` at `z = w`. If `V_{|w|}(F_univ) < ∞`, then the partition
+function at `w` is positive, `∑_k |clusterTerm w k| < ∞`, and
+`Real.log (partitionFunctionAt w) = ∑' k, clusterTerm w k` (`log_partitionFunctionAt_eq_tsum`).
+Route: by 2.3 the coefficient of `z^α` in `log Ξ` and in `F` agree up to the sign `(-1)^{|α| + 1}`, so
+`|clusterTerm w k|` is at most the coefficient of `λ^k` of `F_univ` at `|w|`; then 1.2.
+
+### 3.4 Tails
+
+*Needs:* 3.1, 3.3.
+
+If `θ : P → ℝ` and every `α` with `‖α‖ ≥ r` has `∑_γ α_γ θ(γ) ≥ c`, then
+`∑_{k ≥ r} |clusterTerm w k| ≤ e^{-c} V_{|w| e^θ}(F_univ)`. Route: compare monomial by monomial,
+using the sign property.
+
+## Layer 4: the independence polynomial of a graph of bounded degree
+
+### 4.1 The independence polynomial as a polymer model
+
+*Needs:* 2.1.
+
+For a finite simple graph `G` on `V` and `w : V → ℝ`, `independencePolynomial G w` is
+`∑_{I independent} ∏_{v ∈ I} w_v`. It is the partition function at `w` and `λ = 1` of the polymer
+model on `V` with `incompat = G` and all sizes `1`.
+
+### 4.2 Positivity for small weights
+
+*Needs:* 3.2, 3.3, 4.1.
+
+If every vertex has degree at most `Δ` and `|w_v| ≤ 1/(e(Δ+1))` for every `v`, then
+`independencePolynomial G w > 0` and `|log (independencePolynomial G w)| ≤ #V`
+(`independencePolynomial_pos`). Route: 3.2 with `u = |w|` and `a = 1`, since
+`#N[v] · e / (e(Δ+1)) ≤ 1`; then 3.3, with `V_{|w|}(F) ≤ #V`. Positivity alone also follows from
+[SS05, Corollary 5.3], whose radius `Δ^Δ / (Δ+1)^{Δ+1}` is at least `1/(e(Δ+1))`, since
+`(1 + 1/Δ)^Δ ≤ e`.
+
+*Check:* for the cycle `C_5` and `w ≡ -1/(3e)`, the independence polynomial is `0.462…`; for `K_4` and
+`w ≡ -1/(4e)`, it is `1 - 1/e = 0.632…`.
+
+## Scope and ownership
+
+In scope: everything in Layers 1–4, for finite sets of polymers.
+
+Outside this roadmap:
+
+- infinite polymer models, infinite-volume limits, and cluster expansions of continuum systems.
+  No roadmap owns them: *Infinite-volume Gibbs point processes* (`InfiniteVolumeGibbsPointProcesses`)
+  does not treat cluster expansions;
+- the Ising model and its Gibbs measures, which belong to *Gibbs measures and the Ising model*
+  (`GibbsMeasuresAndTheIsingModel`);
+- Shearer's optimal zero-free region of the independence polynomial and the Lovász local lemma;
+- graph containers, and the counting of independent sets in the hypercube and of antichains in
+  products of chains.
+
+Siblings: the exponential formula of 2.4 is a variant of 1.1 of *The exponential formula and
+labelled structures* (`ExponentialFormulaAndLabelledStructures`), with weights that depend on the
+polymers carried by a block rather than on its size only; 2.4 is proved here in that form.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `PowerSeries.log`, `PowerSeries.logOf`, `PowerSeries.coeff_log`: Layer 1.
+- `PowerSeries.subst`, `PowerSeries.HasSubst`, `PowerSeries.exp`, `PowerSeries.derivative`,
+  `PowerSeries.map`, `PowerSeries.coeff`, `PowerSeries.constantCoeff`: Layers 1 and 2.
+- `Polynomial.coeToPowerSeries` (the coercion `Polynomial R → PowerSeries R`): Layer 2.
+- `MvPolynomial`, `MvPolynomial.X`, `MvPolynomial.aeval`, and coefficients `p.coeff α`: weights.
+- `SimpleGraph.IsIndepSet`, `SimpleGraph.fromRel`, `SimpleGraph.fromEdgeSet`,
+  `SimpleGraph.edgeFinset`, `SimpleGraph.Connected`, `SimpleGraph.IsTree`, `SimpleGraph.degree`:
+  Layers 2 and 4.
+- `ENNReal`, `ENNReal.ofReal`, `tsum`, `Summable`, `Real.log`, `Real.exp`: Layer 3.
+
+### From Tau Ceti
+
+All in `TauCeti/RingTheory/PowerSeries/Log/Basic.lean`, for a commutative ring `A` with
+`[Algebra ℚ A]`:
+
+- `PowerSeries.logOf_mul`: `logOf (f * g) = logOf f + logOf g` when `f` and `g` have constant
+  coefficient `1`. Used in 2.3.
+- `PowerSeries.subst_exp_logOf`: `(exp A).subst (logOf f) = f` when `f` has constant coefficient
+  `1`. Used in 1.2 and 2.4.
+- `PowerSeries.logOf_subst_exp`: `logOf ((exp A).subst g) = g` when `g` has constant coefficient
+  `0`. Used in 2.5.
+- `PowerSeries.map_logOf`: `map φ (logOf f) = logOf (map φ f)` for a ring homomorphism `φ` between
+  `ℚ`-algebras. Used for the substitution `z ↦ -z` in 2.3.
+
+## References
+
+- [KP86] R. Kotecký and D. Preiss, *Cluster expansion for abstract polymer models*, Comm. Math.
+  Phys. 103 (1986), 491–498 (cited for 3.2; the form used there is that of [JPS, Theorem 2.2]).
+- [Pen67] O. Penrose, *Convergence of fugacity expansions for classical systems*, in: Statistical
+  Mechanics: Foundations and Applications (T. A. Bak, ed.), Benjamin, New York, 1967, 101–109
+  (cited for 2.6, as stated in [SS05, Proposition 2.4]).
+- [JPS] M. Jenssen, J. Park and M. Sarantis, *On the number of antichains in `{0,1,2}^n`*,
+  arXiv:2601.07650v1: §2.2 and (8) for polymer models, clusters and Ursell functions (2.5);
+  Theorem 2.2 for the Kotecký–Preiss criterion (3.2).
+- [SS05] A. D. Scott and A. D. Sokal, *The repulsive lattice gas, the independent-set polynomial,
+  and the Lovász local lemma*, J. Stat. Phys. 118 (2005), 1151–1261; arXiv:cond-mat/0309352. The
+  locators refer to the arXiv version of 8 September 2004 (v5): §2.2 and Proposition 2.1 (Mayer
+  expansion, 2.4 and 2.5), Proposition 2.4 (Penrose's bound, 2.6), Proposition 2.8 (signs of the
+  Mayer coefficients, 2.3), Corollary 5.3 (zero-free polydisc for the independent-set polynomial,
+  4.2).
+- S. Friedli and Y. Velenik, *Statistical Mechanics of Lattice Systems*, Cambridge University
+  Press, 2017, Chapter 5 (general reference for the cluster expansion).
