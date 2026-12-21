@@ -18,7 +18,7 @@ Layer 1 sets up β_ζ and residues at discrete valuations; Layers 2 to 5 follow 
 
 ## How to read the build
 
-Layer 1 compares coefficient models and fixes every root and residue transport. Layer 2 realizes the resulting Brauer symbol by a finite free algebra, retaining its degree when the radical polynomial factors. Layer 3 transports the supplied local K₂ maps and scalar invariant comparison to the Brauer and conic dictionaries. Layer 4 assembles those maps at every place and proves the K₂ form of reciprocity. Layer 5 first constructs the adic Tate symbol, its torsion and Picard theorems, and number-field coefficient reduction; it then identifies the same maps in the local, global and S-integer comparisons and in finite étale Chern theory. The README is the specification of all five layers. `Suggested.lean` states the conic definition with the field-generic conic/Hilbert equality and total real criterion of Layer 3. The pinned Tau Ceti proves the central-simplicity, splitting and matrix-corner headlines of Layer 2, whose declarations §§2.1–2.3 name, so they are not restated there; the module docstring says what the other headlines lack at the pins.
+Layer 1 compares coefficient models and fixes every root and residue transport. Layer 2 realizes the resulting Brauer symbol by a finite free algebra, retaining its degree when the radical polynomial factors. Layer 3 transports the supplied local K₂ maps and scalar invariant comparison to the Brauer and conic dictionaries. Layer 4 assembles those maps at every place and proves the K₂ form of reciprocity. Layer 5 first constructs the adic Tate symbol, its torsion and Picard theorems, and number-field coefficient reduction; it then identifies the same maps in the local, global and S-integer comparisons and in finite étale Chern theory. The README is the specification of all five layers. The pinned Tau Ceti proves the central-simplicity, splitting and matrix-corner headlines of Layer 2 and the conic definition with the field-generic conic/Hilbert equality and total real criterion of Layer 3, whose declarations §§2.1–2.3 and 3.3–3.4 name, so `Suggested.lean` restates none of them and declares nothing; its module docstring says what the other headlines lack at the pins.
 
 ## Conventions
 
@@ -371,6 +371,8 @@ The tame symbol is not the definition. When m is prime to the residue characteri
 
 *Needs:* KTheoryFiniteLocalFields §§3.1–3.2; K2SymbolsBrauer §§5.1–5.2, 7.1–7.3; ClassicalArithmeticCompletion §§1.14, 1.25.
 
+*In Tau Ceti:* `TauCeti.SymbolGroup.normResidueHom`, `TauCeti.SymbolGroup.normResidueHom_symbol`, `TauCeti.SymbolGroup.rootsOfUnityPowOfDvd_normResidueHom`, `TauCeti.SymbolGroup.normResidueHom_surjective`, on the symbol group `TauCeti.SymbolGroup`, the first argument entering the arithmetic Artin map.
+
 **Checks.**
 
 - For F=Q₂,m=2, N{-1,-1}=-1. This is the nonsplit Hamilton quaternion value from the dyadic Hilbert formula.
@@ -392,6 +394,8 @@ This supplies a cyclic summand of order m. The Moore kernel and its divisibility
 
 *Needs:* §3.1; KTheoryFiniteLocalFields §3.3; K2SymbolsBrauer §§7.1–7.3. No divisibility theorem about the kernel enters the section.
 
+*In Tau Ceti:* `TauCeti.SymbolGroup.exists_normResidueHom_comp_eq_id`, on the symbol group `TauCeti.SymbolGroup`.
+
 **Checks.**
 
 - For Q₂ the full root group is μ₂ and H₂(-1,-1)=-1. Thus -1↦{-1,-1} gives the displayed section.
@@ -401,7 +405,7 @@ This supplies a cyclic summand of order m. The Moore kernel and its divisibility
 
 ### 3.3 A total conic-solvability sign
 
-For every field F, in every characteristic, and r,s∈F, define `conicSymbol F r s`∈Zˣ to be 1 when there exist x,y∈F with rx²+sy²=1, and -1 otherwise. This is a total sign of solvability, with zero inputs permitted. The definition uses classical decidability of this proposition; it is not a decision algorithm for rational points. (Weibel, III.Example 6.2.2 and Example 6.2.5, pp.233–234, for the local conic criterion; zero inputs and the field-generic API are specified here.)
+For every field F, in every characteristic, and r,s∈F, define `TauCeti.conicSymbol F r s`∈Zˣ to be 1 when there exist x,y∈F with rx²+sy²=1, and -1 otherwise. This is a total sign of solvability, with zero inputs permitted. The definition uses classical decidability of this proposition; it is not a decision algorithm for rational points. (Weibel, III.Example 6.2.2 and Example 6.2.5, pp.233–234, for the local conic criterion; zero inputs and the field-generic API are specified here.)
 
 Its API includes:
 
@@ -410,7 +414,7 @@ Its API includes:
 - At (1,s) the sign is 1, with witness (1,0), for every s∈F.
 - At (r,1-r) the sign is 1, with witness (1,1), including zero coefficients.
 - Under (2:F)≠0 and r,s∈Fˣ, the norm criterion below identifies the value with the norm-equation sign.
-- Over R, `conicSymbol_real_eq_neg_one_iff` gives the total real criterion below.
+- Over R, `TauCeti.conicSymbol_real_eq_neg_one_iff` gives the total real criterion below.
 
 Prove the norm criterion: if (2:F)≠0 and r,s∈Fˣ, then
 
@@ -420,7 +424,7 @@ conicSymbol F r s = 1  ↔  ∃ x,y∈F, s=x²-r y².
 
 For the forward direction, a conic solution (u,v) with v≠0 gives x=1/v and y=u/v. If v=0, then ru²=1, so r is a square and the split norm form represents every s by difference of squares; 2 and a square root of r are nonzero, so all required denominators are invertible. Conversely, a norm solution (x,y) with x≠0 gives the conic solution (y/x,1/x). If x=0, then s=-ry² and y≠0; the resulting split binary form again represents 1. Stating both exceptional-coordinate cases avoids dividing by zero in either implication.
 
-Over R prove `conicSymbol_real_eq_neg_one_iff` for all r,s∈R:
+Over R prove `TauCeti.conicSymbol_real_eq_neg_one_iff` for all r,s∈R:
 
 ```text
 conicSymbol R r s = -1  ↔  r≤0 and s≤0.
@@ -429,6 +433,8 @@ conicSymbol R r s = -1  ↔  r≤0 and s≤0.
 If both coefficients are nonpositive, every left-hand side rx²+sy² is nonpositive. If one coefficient is positive, set the other variable to zero and use its inverse square root. On nonzero real inputs this is exactly the familiar strict-negative criterion. The total definition does not inherit bilinearity over an arbitrary field. The exact rational counterexample below tests why the local bilinearity hypothesis is necessary. The acceptance headlines of this layer are the field-generic conic/Hilbert equality and the total real criterion.
 
 *Needs:* Mathlib fields, units, classical existence and real square roots. The norm bridge uses only (2:F)≠0 and the two nonzero coefficients.
+
+*In Tau Ceti:* `TauCeti.conicSymbol`, `TauCeti.conicSymbol_eq_one_iff`, `TauCeti.conicSymbol_eq_neg_one_iff`, `TauCeti.conicSymbol_comm`, `TauCeti.conicSymbol_one_left`, `TauCeti.conicSymbol_one_sub`, `TauCeti.conicSymbol_eq_one_iff_exists_eq_sq_sub_mul_sq`, `TauCeti.conicSymbol_real_eq_neg_one_iff`, `TauCeti.conicSymbol_rat_neg_one_eq_neg_one`, `TauCeti.conicSymbol_rat_mul_ne_mul`.
 
 **Checks.**
 
@@ -442,7 +448,7 @@ If both coefficients are nonpositive, every left-hand side rx²+sy² is nonposit
 
 ### 3.4 Quadratic Hilbert homomorphisms on K₂
 
-Let F be a nonarchimedean local field with (2:F)≠0. Use N at m=2, transported by μ₂(F)≃Zˣ, as the Hilbert homomorphism on K₂ᶜˡ(F). KTheoryFiniteLocalFields §3.1 supplies its equality with the unit-input Hilbert pairing. First prove `conicSymbol_eq_hilbertSymbol` for every field F with (2:F)≠0 and all r,s∈Fˣ, using §3.3's norm criterion and `TauCeti.hilbertSymbol_eq_one_iff`. Its local specialization gives the conic formula here. Then prove the Hilbert symbol formula:
+Let F be a nonarchimedean local field with (2:F)≠0. Use N at m=2, transported by μ₂(F)≃Zˣ, as the Hilbert homomorphism on K₂ᶜˡ(F). KTheoryFiniteLocalFields §3.1 supplies its equality with the unit-input Hilbert pairing. First prove `TauCeti.conicSymbol_eq_hilbertSymbol` for every field F with (2:F)≠0 and all r,s∈Fˣ, using §3.3's norm criterion and `TauCeti.hilbertSymbol_eq_one_iff`. Its local specialization gives the conic formula here. Then prove the Hilbert symbol formula:
 
 ```text
 hilbertK2{r,s} = hilbertSymbol r s = conicSymbol F r s.
@@ -450,7 +456,7 @@ hilbertK2{r,s} = hilbertSymbol r s = conicSymbol F r s.
 
 The supplied map already has the symbol property; the conic witness (1,1) verifies its Steinberg value whenever r and 1-r are units. This step does not assert bilinearity for a generic field. (Weibel, III.Examples 6.2.1–6.2.2, pp.232–233, and 6.2.5, p.234; QuadraticFormInvariants §6C.)
 
-Use the supplied real sign homomorphism of K2SymbolsBrauer §12.5 over R, writing the real Hilbert homomorphism for that same map in this dictionary. The new comparison identifies its unit-symbol values with `conicSymbol`: the value is -1 exactly when both inputs are negative, and otherwise 1. This follows from §3.3's weak real criterion after restricting to units; it does not reconstruct the sign homomorphism of K2SymbolsBrauer §12.5. Complex symbol values are all 1. The real comparison is separate from the nonarchimedean instances. (Weibel, III.Example 6.2.1, p.232; K2SymbolsBrauer §12.5.)
+Use the supplied real sign homomorphism of K2SymbolsBrauer §12.5 over R, writing the real Hilbert homomorphism for that same map in this dictionary. The new comparison identifies its unit-symbol values with `TauCeti.conicSymbol`: the value is -1 exactly when both inputs are negative, and otherwise 1. This follows from §3.3's weak real criterion after restricting to units; it does not reconstruct the sign homomorphism of K2SymbolsBrauer §12.5. Complex symbol values are all 1. The real comparison is separate from the nonarchimedean instances. (Weibel, III.Example 6.2.1, p.232; K2SymbolsBrauer §12.5.)
 
 The Hilbert homomorphism API includes:
 
@@ -461,6 +467,8 @@ The Hilbert homomorphism API includes:
 Prove the quadratic norm-residue equality for the nonarchimedean map at m=2 under the canonical group equivalence μ₂(F)≃Zˣ sending -1 to -1. Use the existing arithmetic norm criterion or QFI §6E's cohomological theorem, together with the symbol formula. Prove uniqueness on local and real symbols for the local and real maps from their prescribed values on symbols. Since both groups have two sign values, agreement on the solvable norm cases and their complements fixes the value; at higher m, a norm-kernel argument alone would not determine a scalar.
 
 *Needs:* §§3.1, 3.3; native `TauCeti.hilbertSymbol_eq_one_iff`; QuadraticFormInvariants §§6C, 6E; K2SymbolsBrauer §12.5 for the real map and §§5.1–5.2 for uniqueness.
+
+*In Tau Ceti:* `TauCeti.conicSymbol_eq_hilbertSymbol` (the field-generic conic/Hilbert equality).
 
 **Checks.**
 
@@ -889,7 +897,7 @@ The same Tau Ceti pin supplies the following arithmetic objects. In `NumberTheor
 
 The algebraic Brauer group of a field K is Mathlib's `BrauerGroup` (`Mathlib/Algebra/BrauerGroup/Defs.lean`), the finite-dimensional central simple K-algebras up to Brauer equivalence, with the commutative group law `TauCeti.BrauerGroup.instCommGroup` of `Algebra/BrauerGroup/Group.lean` (tensor product, identity the class of K, inverse the opposite algebra) on algebras in the universe of K; the classes of the symbol algebras and crossed products above live there. `TauCeti.brauerCohomologyEquiv` in `Algebra/CrossedProduct/Comparison.lean` sends an algebraic Brauer class to continuous H² with units coefficients; `brauerCohomologyEquiv_crossedProductClass` characterizes it by inflation of the actual crossed-product cocycle. `brauerCohomologyEquiv_quaternionClass` in `Algebra/CrossedProduct/CupProduct.lean` identifies the quaternion class with the ordered mod-two Kummer cup. `TauCeti.hilbertSymbol` is the generic unit-input norm-equation sign. Its symmetry, square rescaling and norm criterion, the local bimultiplicativity theorems, dyadic formulas, real formula, and `TauCeti.hilbertSymbol_eq_cohomological` are consumed through QuadraticFormInvariants. The only new conic object has arbitrary field elements as inputs, including zero.
 
-The acceptance file imports `TauCeti.NumberTheory.HilbertSymbol.Basic` for the field-generic conic/Hilbert comparison. The Kummer coefficient map `TauCeti.ClassFieldTheory.h2MuToBr` in `NumberTheory/ClassFieldTheory/Brauer/Torsion.lean` sends H²(F,μ_m) to Br(F), the cohomological Brauer group `TauCeti.ClassFieldTheory.Br F`, which is H²(G_F,(Fˢ)ˣ); its injectivity and m-torsion image hold when m is invertible in F. `TauCeti.ClassFieldTheory.brauerGroupEquivBr` in `NumberTheory/ClassFieldTheory/Brauer/CentralSimple/Basic.lean` identifies the algebraic Brauer group with this Br(F): it is the crossed-product comparison `TauCeti.brauerExplicitH2Equiv` followed by the change of Galois and coefficient model, so it agrees with `brauerCohomologyEquiv` after that change. `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass` in `NumberTheory/ClassFieldTheory/Brauer/Kummer/SymbolAlgebra.lean` states that, for ζ∈F primitive of order n>0 and a,b∈Fˣ, `brauerGroupEquivBr` sends the class of the cyclic algebra with x^n=a, y^n=b and yx=ζxy to `TauCeti.ClassFieldTheory.kummerBrauerClass`, the image under `h2MuToBr` of the ordered cup of the Kummer classes of a and b along `kummerCupPairing`; §2.4 transports it.
+The Kummer coefficient map `TauCeti.ClassFieldTheory.h2MuToBr` in `NumberTheory/ClassFieldTheory/Brauer/Torsion.lean` sends H²(F,μ_m) to Br(F), the cohomological Brauer group `TauCeti.ClassFieldTheory.Br F`, which is H²(G_F,(Fˢ)ˣ); its injectivity and m-torsion image hold when m is invertible in F. `TauCeti.ClassFieldTheory.brauerGroupEquivBr` in `NumberTheory/ClassFieldTheory/Brauer/CentralSimple/Basic.lean` identifies the algebraic Brauer group with this Br(F): it is the crossed-product comparison `TauCeti.brauerExplicitH2Equiv` followed by the change of Galois and coefficient model, so it agrees with `brauerCohomologyEquiv` after that change. `TauCeti.ClassFieldTheory.brauerGroupEquivBr_brauerClass` in `NumberTheory/ClassFieldTheory/Brauer/Kummer/SymbolAlgebra.lean` states that, for ζ∈F primitive of order n>0 and a,b∈Fˣ, `brauerGroupEquivBr` sends the class of the cyclic algebra with x^n=a, y^n=b and yx=ζxy to `TauCeti.ClassFieldTheory.kummerBrauerClass`, the image under `h2MuToBr` of the ordered cup of the Kummer classes of a and b along `kummerCupPairing`; §2.4 transports it.
 
 ### From AlgebraicKTheory and KTheoryLowDegrees
 
