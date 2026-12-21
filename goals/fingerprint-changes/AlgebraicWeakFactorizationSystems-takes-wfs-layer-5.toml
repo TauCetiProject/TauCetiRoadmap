@@ -1,0 +1,23 @@
+[[roadmap]]
+roadmap = "AlgebraicWeakFactorizationSystems"
+kind = "strengthened"
+fp_rule = 1
+sections = 95
+digest = "39efcc3fc379058ab7d33186a1c6090603e60ce326db7b22be38bcfc1cba5768"
+note = "Layer 5 of WeakFactorizationSystems moves here: the definition of an AWFS, its underlying weak factorization system, the double categories, the Beck theorem, accessibility, Garner's small object argument and the liftings along adjoints are now stated and proved in this roadmap instead of cited, so sections that rested on those citations require more; §2.1.1 is a new definition and the former §2.1.1 is §2.1.2"
+
+[[roadmap]]
+roadmap = "ModelCategoryTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 6
+digest = "e947b00d96f621bfd86390103fe3559685c13deddeea241fddcf1182363e5186"
+note = "the description of Part WeakFactorizationSystems no longer lists algebraic weak factorization systems, which moved to the roadmap AlgebraicWeakFactorizationSystems; no Part requires more"
+
+[[roadmap]]
+roadmap = "WeakFactorizationSystems"
+kind = "editorial"
+fp_rule = 1
+sections = 37
+digest = "63e624af0342ae06cff1d3c3b7178606a74f921baba5b327e10898e6b3ddd687"
+note = "Layer 5 moved to the roadmap AlgebraicWeakFactorizationSystems and the summary no longer lists it; Layers 1–4 are unchanged"

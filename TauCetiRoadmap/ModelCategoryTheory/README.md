@@ -23,8 +23,7 @@ in its own supplier contracts.
 2. [**WeakFactorizationSystems**](WeakFactorizationSystems/README.md): the calculus of lifting classes; the
    small object argument for a small set in a locally presentable category and the accessibility of its
    factorization functor; accessible weak factorization systems, cloven maps, and the theorem that
-   accessible weak factorization systems lift along left and right adjoints; algebraic weak factorization
-   systems and Garner's small object argument.
+   accessible weak factorization systems lift along left and right adjoints.
 3. [**ModelCategories**](ModelCategories/README.md): model structures as derivability structures; Quillen
    functors, adjunctions and equivalences with their derived functors; homotopy colimit and limit cocones,
    homotopy cocartesian squares and properness; cofibrantly generated, combinatorial and accessible model
