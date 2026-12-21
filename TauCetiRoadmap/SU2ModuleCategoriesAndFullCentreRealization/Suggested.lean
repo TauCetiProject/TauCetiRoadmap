@@ -15,11 +15,6 @@ the graph theorem does not implement them.
 
 namespace TauCetiRoadmap.SU2ModuleCategoriesAndFullCentreRealization
 
-open CategoryTheory
-
-/-- The actual finite vertex category, roadmap 0.3. -/
-abbrev VertexCategory (I : Type) := Discrete I ⥤ FGModuleCat.{0} ℂ
-
 /-- Integral recurrence including the Jones–Wenzl cutoff, roadmap 0.1. -/
 def fused {I : Type} [Fintype I] [DecidableEq I]
     (A : Matrix I I ℤ) : ℕ → Matrix I I ℤ

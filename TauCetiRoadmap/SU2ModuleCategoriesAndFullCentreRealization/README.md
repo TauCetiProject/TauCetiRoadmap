@@ -72,7 +72,7 @@ graph isomorphism. Compute nonnegativity for 0 ≤ a ≤ h−2 and
 N_(h−1) = 0 on every family, with explicit chain formulas and
 branching recurrences.
 
-*Needs:* SU2ModularInvariantClassification §§0.1–0.2 for the label and
+*Needs:* SU2ModularInvariantClassification §0.1 for the label and
 height conventions; Mathlib `Fin`, `Fintype`, `Matrix`, polynomials,
 finite sums, finite undirected graph paths and natural-number
 arithmetic.
@@ -84,7 +84,7 @@ Source: [O] §6.2 records the A–D–E–T based-module graph list.
 [EO] Theorem 3.12(i) classifies actual module categories at even order
 2h and excludes T; its odd-order part (ii) has a different quantum
 model. The integer recurrence and family formulas are targets here,
-on SU2ModularInvariantClassification §§0.1–0.2 conventions.
+on the label and height conventions of SU2ModularInvariantClassification §0.1.
 
 ### 0.2 Classification of connected integral fusion graphs
 
@@ -139,9 +139,8 @@ TensorMoritaAndCentres §0.3.
 
 Source: [EO] Theorem 2.5 and equation (3) for the matrix-category action
 description; TensorMoritaAndCentres §0.3 supplies the endofunctor
-comparison. The four Suggested.lean definitions are matched to their
-sections: VertexCategory (0.3), fused, chainAdjacency and
-tadpoleAdjacency (0.1); fusionGraph_classification states the §0.2 target.
+comparison. The three Suggested.lean definitions fused, chainAdjacency and
+tadpoleAdjacency match §0.1; fusionGraph_classification states the §0.2 target.
 
 ## Layer 1: actual Temperley–Lieb actions
 
@@ -308,38 +307,36 @@ here, retaining their actual algebra structures.
 
 ### 3.1 Braided induction and the full-centre comparison
 
-Consume α⁺ and α⁻ from TensorMoritaAndCentres §1.3 and the general
-modular-category comparison from FullCentresAndModularInvariants §2.3.
-For the right-module category of the algebra in §2.2, transport the
-comparison with its explicit left/right-module, braiding-sign and
-dual-index dictionary. Identify
-Z_ab = dimℂ Hom(α⁺(V_a),α⁻(V_b))
-with M_A(a,b), the multiplicity of V_a ⊠ V_b∨ in the full centre.
-Use the supplier's comparison maps and naturality; do not reconstruct
-the general comparison for SU(2) alone. In FRS1's raw convention,
-dim Hom(α⁻(U_k),α⁺(U_l)) = Z_FRS(l∨,k). Converting this to
-the displayed α⁺/α⁻ order and right-module action requires the
-supplier's explicit adapter; self-dual SU(2) labels do not prove it. Retain full-centre multiplication
-and unit through the central-algebra transport.
+Consume the braided induction functors of TensorMoritaAndCentres §1.3
+and the general comparison of §3.5. For the right-module category of the
+algebra in §2.2, use the explicitly transported endofunctors β⁺ and β⁻
+of that section and identify
+Z_ab = dimℂ Nat_C(β⁻(V_b),β⁺(V_a)) = M_A(a,b),
+the multiplicity of V_a ⊠ V_b∨ in the full centre. The reverse Hom order
+has the same dimension by the finite split semisimple bimodule pairing;
+it is not the same comparison map. Use the natural comparison and its
+side, sign and dual-index dictionary, including its named comparison with
+the supplier's α⁺ and α⁻. Self-dual SU(2) labels do not replace that
+general dictionary. Retain full-centre multiplication and unit through
+the central-algebra transport.
 
 Apply regular-bimodule simplicity and §2.3 to prove Z_00 = 1 and use
 the supplier's categorical S/T commutation. Transport its normalization
 and inverse-twist convention to the numerical CIZ labels a+1.
 
-*Needs:* §§2.2–2.3; TensorMoritaAndCentres §1.3;
-FullCentresAndModularInvariants §§2.1–2.3;
+*Needs:* §§2.2–2.3, 3.5; TensorMoritaAndCentres §1.3;
+FullCentresAndModularInvariants §§2.1–2.2;
 SU2ModularInvariantClassification §4.1.
 
-Source: [FRS1] §5.4, Proposition 5.7 and equations (5.64)–(5.65),
-with Theorem 5.1; [FFRS] Appendix A, (A.1)–(A.3), for the
-object-level left-centre comparison; [KR] Proposition 2.7 for the
-full-centre setting. The sign, side and dual-index adapters are part
-of the general supplier's theorem, not implicit identifications.
+Source: the general theorem is stated in §3.5, from [FRS1] §5.4,
+Proposition 5.7 and (5.64)–(5.65), with Theorem 5.1; [FFRS]
+Appendix A, (A.1)–(A.3); and [KR] Proposition 2.7. This section
+specializes that theorem to the constructed SU(2) algebras.
 
 ### 3.2 Exponents, diagonal coefficients and module rank
 
 Consume the general simple-module rank and spectral-multiplicity theorem
-of FullCentresAndModularInvariants §2.4, applied to the simple
+of §3.6, applied to the simple
 trace-nondegenerate algebra of §§2.2–2.3. Thus the multiplicity of the
 fusion-ring character labelled by a equals M_A(a,a), and the number
 of simple module objects equals Tr(M_A). These are general modular
@@ -349,21 +346,20 @@ With normalized SU(2) S and zero-based indices, define
 P_a = S_(0,a−1) Σ_b S_(b,a−1) N_b on ℂ^I, for 1 ≤ a ≤ h−1.
 Prove P_a P_c = δ_ac P_a, Σ_a P_a = I, and that N_b acts on
 image(P_a) by S_(b,a−1)/S_(0,a−1). Use sine orthogonality to identify
-these with the general supplier's character projectors. Deduce
+these with the general character projectors of §3.6. Deduce
 Z_(a−1,a−1) = Tr(P_a), the multiplicity of 2 cos(πa/h) in A, and
 rank(M) = Tr(Z), where rank(M) denotes the number of simple module
 objects rather than the rank of the numerical matrix Z. Consume the
 A–D–E exponent multisets, including repeated D exponents, from
 SU2ModularInvariantClassification §3.4; the tadpole calculation is §0.2.
 
-*Needs:* §§0.2, 0.3, 2.1, 2.3, 3.1;
-FullCentresAndModularInvariants §2.4;
+*Needs:* §§0.2, 0.3, 2.1, 2.3, 3.1, 3.6;
 SU2ModularInvariantClassification §§0.1–0.2, 3.4;
 QuantumGroupModularData §4.3 for normalized sine orthogonality.
 
 Source: [FRS1] §5.7, Theorem 5.18, and §5.8, Theorem 5.20(iv),
-Remark 5.21(ii)–(iii), Proposition 5.22. Their coefficient convention
-has Tr(C Z_FRS); the general supplier proves its conversion to Tr(M_A).
+Remark 5.21(ii)–(iii), Proposition 5.22. Section 3.6 states the
+general theorem and converts Tr(C Z_FRS) to Tr(M_A).
 [KR] §4.2, in the paragraph after (4.6), identifies the diagonal
 dimensions with Hom(Z(A),U_i ⊠ U_i∨); it quotes that count from
 [FRS1] Lemma 5.6, which is where it is proved. [O] §5.3 Claim 4 is
@@ -411,17 +407,131 @@ Own corollary of §§2.1–2.2, 3.2–3.3. The injectivity uses the complete SU(
 graph/exponent and numerical classifications; it is not a general
 reconstruction of an algebra from its numerical matrix.
 
+### 3.5 General alpha-induction and full-centre comparison
+
+Let C be a finite split semisimple ℂ-linear modular tensor category,
+with simple unit, fixed ribbon structure, simple representatives U_i,
+dual label i∨ and normalized modular S with S² = C, where
+C_ij = δ_(i,j∨). Let A be a simple trace-nondegenerate algebra.
+Use its normalized-special symmetric Frobenius structure and its finite
+semisimple right-module category C_A. These are general full-centre
+comparison targets belonging to Layer 2 of FullCentresAndModularInvariants;
+this section states the coefficient theorem consumed by §3.1.
+
+Fix the doubled central equivalence E with positive first factor and
+inverse-braided second factor, and write
+K_A(i,j) = dimℂ Hom(U_i ⊠ U_j, E⁻¹Z(A)),
+M_A(i,j) = K_A(i,j∨).
+Here Z(A) retains its full-centre algebra structure and terminal central
+map. Distinguish it from the object called Z(A) in [FFRS] (3.9).
+Construct the comparison from that object's Appendix A left-centre
+model to this full centre, including the second-factor dual relabelling.
+Prove K_A = Z_FRS and M_A = Z_FRS C = C Z_FRS in these conventions.
+The commutation with C follows from the supplied S commutation and
+S² = C; no positivity or unitarity assumption is imposed.
+
+In the FRS convention define B⁺(U) and B⁻(U) on A ⊗ U, with left
+A-action m ⊗ id_U and right actions
+(m ⊗ id_U) ∘ (id_A ⊗ c_(U,A)) and
+(m ⊗ id_U) ∘ (id_A ⊗ c_(A,U)⁻¹), respectively.
+Use right-module Eilenberg–Watts to define the C-module endofunctors
+β⁺(U)(m) = m ⊗_A B⁺(U), β⁻(U)(m) = m ⊗_A B⁻(U).
+The action gives a balanced isomorphism q_(m,U):m ⊗_A (A ⊗ U)→m ⊗ U.
+Use τ⁺_(U,m) = c_(U,m)⁻¹ ∘ q_(m,U) and
+τ⁻_(U,m) = c_(m,U) ∘ q_(m,U) as the component maps to U ⊗ m.
+Prove these are right A-linear and transport the C-module-functor
+comparisons to c_(U,X) and c_(X,U)⁻¹, respectively, with the module
+associators of TensorMoritaAndCentres §1.3. Thus they give named
+comparisons β⁺ ≅ α⁺ and β⁻ ≅ α⁻; give their unit and tensor comparisons.
+Right Eilenberg–Watts reverses tensor order under endofunctor composition:
+F_B ∘ F_D ≅ F_(D ⊗_A B). Use its monoidal-opposite source and the
+braided tensor-order comparison to prove monoidality of τ⁺ and τ⁻.
+The inverse-braided second factor of E retains tensor order; it is
+different from this monoidal opposite. Do not identify the two module
+structures merely because the underlying endofunctors are isomorphic.
+
+Construct a nondegenerate natural pairing between
+Hom(U_i ⊠ U_j∨, E⁻¹Z(A)) and Hom_A|A(B⁻(U_j),B⁺(U_i));
+equivalently, identify the first space with the linear dual of the second.
+The source left-centre calculation uses Hom from the centre to a simple,
+whereas M_A uses Hom in the reverse direction. Retain that duality in
+the comparison maps. Prove the dimension consequence
+M_A(i,j) = dimℂ Hom_A|A(B⁻(U_j),B⁺(U_i))
+         = dimℂ Nat_C(β⁻(U_j),β⁺(U_i)).
+For the proof use the local-coupling projector and the mutually inverse
+maps f(λ) = (id_A ⊗ λ) ∘ (Δ ⊗ id), g(γ) = (ε ⊗ id) ∘ γ
+of [FRS1] Proposition 5.7. Its raw coefficient is Z_FRS(i∨,j),
+which equals M_A(i,j) by the displayed charge-conjugation conversion.
+Retain the left/right and opposite-category comparisons explicitly.
+The reverse Hom space has the same dimension by the nondegenerate
+composition pairing in the finite split semisimple bimodule category;
+construct that pairing instead of asserting a natural identification
+with the forward Hom space. Transport multiplication, unit and central
+map through the full-centre algebra comparison, not just its dimensions.
+
+*Needs:* FullCentresAndModularInvariants §§0.2, 1.2, 2.1–2.2;
+TensorMoritaAndCentres §§0.1–0.3, 1.3;
+FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1–3.2.
+
+**Check.** For the unit algebra in the pointed modular category on ℤ/3,
+K_𝟙 is charge conjugation while M_𝟙 is the identity. This detects an
+omitted second-factor dual; SU(2) self-duality does not detect it.
+
+Source: [FRS1] Proposition 5.7 and (5.64)–(5.65); [FFRS] §3.5,
+(3.9), and Appendix A (A.1)–(A.3); [KR] Proposition 2.7 and its
+full-centre conventions. The object-level Appendix A isomorphism is
+an input to the algebra comparison, not itself its universal property.
+
+### 3.6 General simple-module rank and spectral multiplicities
+
+In the setting of §3.5 let J index simple right A-modules and set
+N_b(r,s) = dimℂ Hom_A(m_r,U_b ⊗ m_s). Let
+χ_i([U_b]) = S_bi/S_0i. Prove that the fusion-ring representation
+on ℂ^J is the direct sum of χ_i with multiplicity M_A(i,i).
+In particular, |J| = ∑_i M_A(i,i) = Tr(M_A).
+This is a general full-centre target belonging to Layer 2 of
+FullCentresAndModularInvariants, stated here for use in §3.2.
+
+Define P_i = S_0i ∑_b (S⁻¹)_ib N_b. Prove P_i P_j = δ_ij P_i,
+∑_i P_i = identity, N_b P_i = χ_i([U_b]) P_i, and
+Tr(P_i) = rank(P_i) = M_A(i,i). Deduce
+Tr(N_b) = ∑_i M_A(i,i) S_bi/S_0i.
+Here |J| is module-category rank; it is not the rank of M_A.
+
+Use the local-coupling spaces and mutually inverse boundary matrices
+S^A and S̃^A of [FRS1] §§5.7–5.8. Their theorem is for simple left
+A-modules with right C-action M ⊗ U_b. Construct the duality and
+opposite-category transport to right A-modules with left C-action:
+(M ⊗ U_b)∨ identifies with U_b∨ ⊗ M∨. Track the dual permutation
+of fusion characters and use C Z_FRS = Z_FRS C to identify the
+resulting multiplicities with M_A(i,i).
+The raw count is Tr(C Z_FRS), the raw local multiplicity is
+Z_FRS(i,i∨), and the charge-conjugation conversion of §3.5 gives
+Tr(M_A). Identify the annulus coefficients with the module-action
+Hom dimensions, so that the spectral result applies to these N_b,
+not to an unrelated numerical NIM-rep.
+
+*Needs:* §3.5; FullCentresAndModularInvariants §§2.1–2.2;
+FiniteTensorAndExactModuleCategories §§1.1–1.2, 3.1–3.2;
+PivotalSpherical §§3.1–3.4; BraidedFusionAndModularData §§1.1, 2.1–2.2;
+Mathlib finite-dimensional linear algebra and spectral idempotents.
+
+**Checks.** For A = 𝟙, every fusion character occurs once. In Vec_ℂ,
+A = Mat_n(ℂ) has |J| = 1, not n². In SU(2), S⁻¹ = S and the
+projectors specialize to §3.2's sine formula, including repeated D exponents.
+
+Source: [FRS1] Lemma 5.6, Theorem 5.18, Theorem 5.20(iv),
+Remark 5.21(ii)–(iii) and Proposition 5.22; [KR] §4.2 after (4.6),
+where the local diagonal dimension is Hom(Z(A),U_i ⊠ U_i∨).
+
 ## Scope and ownership
 
-FullCentresAndModularInvariants §§2.3–2.4 must supply the general
-coefficient and spectral comparisons, including coherent side, sign and
-dual-index adapters. These inputs are prerequisites for §§3.1–3.2;
-the SU(2) specialization does not replace their general proofs.
-
-
 This roadmap owns actual SU(2) module-category realization and its
-algebras, traces and coefficient comparisons. Numerical classification,
-general Morita and full-centre theory, subfactor classification and
+algebras, traces and coefficient comparisons. Sections 3.5–3.6 state the
+general coefficient and module-rank inputs explicitly; their reusable
+placement is Layer 2 of FullCentresAndModularInvariants. General full-centre
+existence and the universal property remain with that supplier. Numerical
+classification, general Morita theory, subfactor classification and
 quantum/TL presentation remain with their named suppliers. The fixed
 model matters: fusion rules alone do not choose an associator, nor
 does a monoidal equivalence choose a pivotal structure. No CFT, VOA
@@ -464,10 +574,10 @@ source-composition Eilenberg–Watts; §1.3 supplies braided induction;
 
 §§0.2, 1.1–1.2, 2.1–2.2 supply centre maps, Morita transport,
 regular-trace Frobenius comparison, doubled centres and modular
-matrices. Section 2.3 supplies the general alpha-induction/full-centre
-comparison with its side/sign/index adapters; §2.4 the general
-simple-module count and spectral multiplicities. Sections 2.2–2.3 here
-discharge the simple trace-nondegenerate algebra hypotheses.
+matrices. The general comparison and module-rank targets of §§3.5–3.6
+here are stated explicitly in their full-centre setting and belong to
+that supplier's Layer 2. Sections 2.2–2.3 here discharge the simple
+trace-nondegenerate algebra hypotheses for the SU(2) specialization.
 
 ### From QuantumGroupModularData
 
