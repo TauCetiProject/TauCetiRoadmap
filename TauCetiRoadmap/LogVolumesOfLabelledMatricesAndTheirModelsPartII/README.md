@@ -77,7 +77,7 @@ Lean: `IsPositiveValuation.join_inclusion_of_convexOn` for (a) and `IsPositiveVa
 
 Route:
 
-- (a) Subtracting a constant from val keeps a positive valuation and keeps the convexity, so let val∘u = h be linear. Let F be the value of the join of four, and put w(a) = u(b − r + a) ⊔ u(a), so that w(r) = u(b) ⊔ u(r). F(t·(a, a, a, a)) = val u(t·a) = t·h(a) for every real t, so LogVolumesOfLabelledMatricesAndTheirModels §6.2(b), at the point (b − r, 0, b − r, 0), gives val w(a) = val w(0) + h(a): val∘w is affine, hence concave. The map (z, z′) ↦ val(w(z) ⊔ w(z′)) is F at (b − r + z, z, b − r + z′, z′), convex as F composed with an affine map (Mathlib `ConvexOn.translate_right`, `ConvexOn.comp_linearMap`). So 9.1 gives (w(p) ⊔ w(r)) ⊓ (w(r) ⊔ w(q)) = w(r), and the left side lies above (u(b) ⊔ u(p)) ⊓ (u(b) ⊔ u(q)).
+- (a) Subtracting a constant from val keeps a positive valuation and keeps the convexity, so let val∘u = h be linear. Let F be the value of the join of four, and put w(a) = u(b − r + a) ⊔ u(a), so that w(r) = u(b) ⊔ u(r). F(t·(a, a, a, a)) = val u(t·a) = t·h(a) for every real t, so LogVolumesOfLabelledMatricesAndTheirModels §6.2(a), at the point (b − r, 0, b − r, 0), gives val w(a) = val w(0) + h(a): val∘w is affine, hence concave. The map (z, z′) ↦ val(w(z) ⊔ w(z′)) is F at (b − r + z, z, b − r + z′, z′), convex as F composed with an affine map (Mathlib `ConvexOn.translate_right`, `ConvexOn.comp_linearMap`). So 9.1 gives (w(p) ⊔ w(r)) ⊓ (w(r) ⊔ w(q)) = w(r), and the left side lies above (u(b) ⊔ u(p)) ⊓ (u(b) ⊔ u(q)).
 - (b) Apply (a) to the order dual of L with −val, a positive valuation there (ContinuousRankLatticesAndFiltrationsPartIII §3.1(c)). Its join of four is the meet of four, whose value under −val is convex (Mathlib `neg_convexOn_iff`).
 
 (LSABC26, New/Model/Gaussian/LogVolume/Convexity.lean: sup_inf_sup_le_of_convexOn and inf_le_inf_sup_inf_of_concaveOn, for val∘u linear. Affine val∘u is this roadmap's.)
@@ -207,7 +207,7 @@ Route:
 - (b) Some realisation exists (LogVolumesOfLabelledMatricesAndTheirModels §§8.1 and 8.3). In it, hom(o, U(zero, −e)) is an O-submodule of the 1 × 1 matrices (DimensionModulesAndDefinableSubspaces §1.1), so I_e is an ideal by (a). The first two claims are LogVolumesOfLabelledMatricesAndTheirModels §6.3(b). For the product: Φ(−e, 1) is exact, hence lax (DimensionModulesAndDefinableSubspaces §7.3(a)), and sends o to U(zero, −e) and U(zero, −e′) to U(zero, −e − e′) (10.2(a)). So (b′) ∈ hom(o, U(zero, −e′)) gives (b′) ∈ hom(U(zero, −e), U(zero, −e − e′)), and composing with (a′) ∈ hom(o, U(zero, −e)) ((P2) of DimensionModulesAndDefinableSubspaces §1.1) gives (b′a′) ∈ hom(o, U(zero, −e − e′)).
 - (c) (O) of LogVolumesOfLabelledMatricesAndTheirModels §7.1 makes the image of a of order ≥ e for Δ_𝔭, and (a) applies to Δ_𝔭 over A_𝔭.
 
-(LSABC26, New/Model/Gaussian/LogVolume/Realization.lean, smul_mem_hom, the "if" direction for e ∈ ℕ. The converse, real e, (b) and local coefficients in (c) are this roadmap's.)
+(LSABC26, New/Model/Gaussian/LogVolume/Realization.lean, smul_mem_hom, the "only if" direction (order ≥ e gives the inclusion) for e ∈ ℕ. The converse, real e, (b) and local coefficients in (c) are this roadmap's.)
 
 *Needs:* §§10.1 and 10.2; LogVolumesOfLabelledMatricesAndTheirModels 6.3; LogVolumesOfLabelledMatricesAndTheirModels 7.1; LogVolumesOfLabelledMatricesAndTheirModels 8.1; LogVolumesOfLabelledMatricesAndTheirModels 8.3; DimensionModulesAndDefinableSubspaces §1.1; DimensionModulesAndDefinableSubspaces §2.1; DimensionModulesAndDefinableSubspaces §3.3; DimensionModulesAndDefinableSubspaces §7.3.
 
@@ -508,7 +508,7 @@ This roadmap owns:
 
 Stated elsewhere and used here, not restated:
 
-- LogVolumesOfLabelledMatricesAndTheirModels: coefficient paths and their dilations (§3.1), symmetries (§3.4), labels and their actions (§4.1), frames and convexity in the labels (§4.2), convex log volumes (§6.1), the line lemma (§6.2(b)), pair values and orders of scalars (§6.3), homogeneity (§6.4), families with local coefficients (§7.1), and the realisation in the completed calculus with the action of shifts and symmetries (§§8.1 and 8.3). 10.1(b) and (c) are the statements of §§8.1(b), 8.1(c) and 8.2 there, made for every realisation by the same routes.
+- LogVolumesOfLabelledMatricesAndTheirModels: coefficient paths and their dilations (§3.1), symmetries (§3.4), labels and their actions (§4.1), frames and convexity in the labels (§4.2), convex log volumes (§6.1), the line lemma (§6.2(a)), pair values and orders of scalars (§6.3), homogeneity (§6.4), families with local coefficients (§7.1), and the realisation in the completed calculus with the action of shifts and symmetries (§§8.1 and 8.3). 10.1(b) and (c) are the statements of §§8.1(b), 8.1(c) and 8.2 there, made for every realisation by the same routes.
 - LatticeSystemsAtAPlaceAndIntegralStructures: lattice systems at a place (§1.1), the lattice system of a discrete valuation ring (§1.2, in the Checks of 10.2), balls (§1.3), symmetries (§1.4), windows (§2.1), numbers of conditions and the chain rule (§2.2), depth shifts and rays (§3.1), monotone nets of sequences (§3.2), limit rays (§3.3), the module of rays with its images as limit rays (§4.1), dimension as a growth rate (§4.2) and the action of symmetries on rays (§4.3).
 - DimensionModulesAndDefinableSubspaces: submodule calculi and the rules (§1.1), the distance and continuity (§1.2), strict calculi (§2.1), points (§2.4), the lattice of subspaces (§3.1), products and boxes (§3.2), rules of calculation (§3.3), images (§3.4), the metric lattice of one arity (§4.1), continuity of boxes (§4.4), lax maps (§7.1) and exact maps (§7.3).
 - DimensionModulesAndDefinableSubspacesPartII: log-volume functions and (V1) (§13.1).
@@ -548,7 +548,7 @@ Nothing. The pinned Tau Ceti has no metric lattices in the sense of Layer 9, no 
 - §4.1: labels, their partial order, the actions of S, of dilations and of raising, and their commutation; used in 10.1, 10.2, 11.2, 12.1, 13.1 and 13.4.
 - §4.2: frames, frame_g(c·v) = c·frame_g(v), frame_g(0, β) = (zero, β), every label a frame value, and convexity in the labels; used in 10.1, 11.1, 11.2, 12.1, 12.2, 13.1, 13.2 and 13.3.
 - §6.1: convex log volumes with (C1)–(C3), and (b), no convex log volume over the zero ring; used in 10.1. Its Checks (J₀ and Δ_ℓ) in the Checks of Layers 10–13.
-- §6.2(b): a convex function F with F(t·w) ≤ t·γ for every real t is additive along w; used in 9.2.
+- §6.2(a): a convex function F with F(t·w) ≤ t·γ for every real t is additive along w; used in 9.2.
 - §6.3: pair values with (a), and orders of scalars with (b); used in 10.1, 10.4 and 13.2.
 - §6.4: homogeneity (H); used in 13.4. Its Checks (J₀ homogeneous, Δ_ℓ not) in the Checks of 13.4.
 - §7.1: families of log volumes at all primes with local coefficients, and (O); used in 10.4.
