@@ -10165,36 +10165,49 @@ geometric simplicial complex `K` such that every `P i` is the carrier of a subco
 finite-dimensional space, prove the projection form: there are finite complexes `K` on
 `⋃ i, P i` and `L` on `π (⋃ i, P i)`, each `P i` and each `π (P i)` the carrier of a subcomplex,
 with `π` simplexwise linear from `K` to `L`: every simplex of `K` maps linearly onto a simplex of
-`L`. Construct `L` by triangulating the image family, pull back its simplices, intersect them with
-the `P i` and triangulate the resulting finite polyhedral family by the first statement; then pass
-to derived subdivisions of `K` and `L` with barycentres chosen compatibly under `π`
-(Rourke–Sanderson, Chapter 2, Theorem 2.14). The dimension of a simplex may drop under `π`, so the
-pullback of a subdivision along `π` is a target here and is not the injective pullback of
-`Analysis/Convex/SimplicialComplex/Subdivision/Map.lean`.
+`L`. Construct them in four steps (Rourke–Sanderson, Chapter 2, Theorem 2.14). Triangulate the
+`P i` by a finite complex `K₁` (the first statement). Triangulate the finite polyhedral family of
+the images `π σ`, for `σ ∈ K₁`, by a finite complex `L₁`. The cells `σ ∩ π⁻¹(ρ)`, for `σ ∈ K₁` and
+`ρ ∈ L₁` with `ρ ⊆ π σ`, form a cell complex subdividing `K₁`, and `π` maps each of them linearly
+onto the simplex `ρ`. Let `L` be the derived subdivision of `L₁` from a point `b ρ` of the open
+simplex of each `ρ ∈ L₁`, and `K` the derived subdivision of this cell complex whose point in each
+cell `C` lies over `b (π C)`, built by coning each cell from its point in order of dimension, as
+`Geometry.SimplicialComplex.exists_subdivision` does with prescribed points. The third step pulls
+`L₁` back along `π`; as the dimension of a simplex may drop under `π`, it is not the injective
+pullback of `Analysis/Convex/SimplicialComplex/Subdivision/Map.lean`.
 
 *General position.* A finite abstract simplicial complex of dimension `d` has a geometric
 realization in `ℝ^(2d+1)` that is a PL embedding, by placing its vertices on the moment curve
 `t ↦ (t, t², …, t^(2d+1))` at distinct parameters: any `2d + 2` such points are affinely
 independent (Matoušek, *Using the Borsuk–Ulam theorem*, Section 1.6). For a finite geometric
 complex `K` in `ℝ^m` and finitely many polynomials in the vertex coordinates that do not vanish
-identically, prove that the vertex positions at which none of them vanishes are dense; so
+identically, prove that the vertex positions at which none of them vanishes are dense: their
+product is a nonzero polynomial, and a nonzero real polynomial vanishes on no nonempty open set,
+since such a set contains a box with infinite sides (Mathlib `MvPolynomial.funext_set`). So
 arbitrarily small vertex perturbations keep every simplex affinely independent and avoid the
 conditions. Prove the relative version fixing the vertices of a subcomplex `K₀`, for polynomials
-that do not vanish identically on the positions extending the fixed ones.
+that do not vanish identically on the positions extending the fixed ones, by the same argument in
+the coordinates of the other vertices.
 
-*Needs:* §11.1; Tau Ceti `Analysis/Convex/SimplicialComplex/CommonSubdivision/Basic.lean`,
-`Analysis/Convex/SimplicialComplex/CommonSubdivision/Finite.lean`,
-`Analysis/Convex/SimplicialComplex/Arrangement.lean`,
-`Analysis/Convex/SimplicialComplex/Relative.lean`; Mathlib `AffineIndependent`, `MvPolynomial`,
-`Convex`.
+*Needs:* §11.1; Tau Ceti `Geometry.SimplicialComplex.IsSubdivision`,
+`Geometry.SimplicialComplex.exists_subdivision`,
+`Geometry.SimplicialComplex.exists_space_eq_union`,
+`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`,
+`Geometry.SimplicialComplex.exists_finite_isSubdivision_isSubdivision`,
+`Geometry.SimplicialComplex.IsSubdivision.exists_finite_extension`; Mathlib
+`Geometry.SimplicialComplex`, `AffineIndependent`, `Convex`, `MvPolynomial`,
+`MvPolynomial.funext_set`, `Matrix.det_vandermonde_ne_zero_iff`.
 
 **Checks.**
 
 - Two triangles in `ℝ²` meeting in a segment contained in an edge of each: every triangulation
   respecting both has the segment's endpoints as vertices.
-- The projection of a tetrahedron to a plane in general position: `L` triangulates the image
-  quadrilateral with the images of all four vertices as vertices, and the edge of the
-  tetrahedron projecting into the interior of the image is subdivided in `K`.
+- *A tetrahedron onto a square.* Let `π(x, y, z) = (y, z)` and take the tetrahedron with
+  vertices `A = (1, 1, 1)`, `B = (1, −1, −1)`, `C = (−1, 1, −1)`, `D = (−1, −1, 1)`. Its image is
+  the square with corners `(±1, ±1)`, and the edges `AB` and `CD` project onto its two diagonals,
+  which cross at the origin. In every pair `K`, `L` of the projection form, `L` has the four
+  corners and the origin among its vertices, so the triangulation of the square by one diagonal
+  admits no `K`, and both `AB` and `CD` are subdivided in `K`, at `(1, 0, 0)` and `(−1, 0, 0)`.
 - *A dimension drop.* The projection of a triangle onto a line through one of its edges sends the
   triangle onto a segment; `K` subdivides the triangle so that each simplex maps linearly onto a
   vertex or an edge of `L`.
@@ -11116,6 +11129,10 @@ This roadmap leaves the following to other roadmaps.
   (`Mathlib/Algebra/Quandle.lean`), `PresentedGroup`, `Group.rank` for finitely generated groups
   (`Mathlib/GroupTheory/Rank.lean`), `Group.IsPerfect`, `commutator`, `ZMod`.
   `Group.rank` needs `[Group.FG G]`; also `Matrix.det` and `PresentedMonoid`.
+  For Layer 11.1a: `AffineIndependent`, `Convex`, `MvPolynomial` with `MvPolynomial.funext_set`
+  (a multivariate polynomial over a domain that vanishes on a box with infinite sides is zero) and
+  `Matrix.det_vandermonde_ne_zero_iff` (a Vandermonde determinant over a domain is nonzero exactly
+  when the nodes are distinct).
 - Graphs: `SimpleGraph` and `SimpleGraph.Connected`, for the curve graph and the pants graph of
   Layer 9.3.
 
@@ -11870,6 +11887,9 @@ unit disc, where the gauge is the norm.
   combinatorial manifolds, collapse). Hatcher, *Algebraic Topology*, also: Section 2.2 and Theorem
   2.35 (cellular chains), Corollary 3.45 (Alexander duality, from the relative form Theorem 3.44),
   Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6).
+- J. Matoušek, *Using the Borsuk–Ulam Theorem*, Universitext, Springer (2003; corrected printing
+  2008), Section 1.6 (geometric realization of a `d`-dimensional complex in `ℝ^(2d+1)` by the
+  moment curve, for Layer 11.1a).
 - M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
   74–76; *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), 331–341.
   R. Kirby, *Stable homeomorphisms and the annulus conjecture*, Ann. of Math. 89 (1969),
