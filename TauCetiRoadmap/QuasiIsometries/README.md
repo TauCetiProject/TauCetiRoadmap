@@ -308,7 +308,8 @@ Prove that a length space with finite distances (Tau Ceti `TauCeti.IsLengthSpace
 pseudometric space) is `(r, r⁻¹, 2)`-coarsely geodesic for every `r > 0`, and that a geodesic
 space (Tau Ceti `TauCeti.IsGeodesicSpace`) is `(r, r⁻¹, 1)`-coarsely geodesic for every `r > 0`.
 Real normed spaces are geodesic spaces by Tau Ceti's `TauCeti.IsGeodesicSpace.of_normedAddTorsor`,
-so they are coarsely geodesic.
+so they are coarsely geodesic. For geodesic spaces compare cornulierHarpe16, Remark 3.B.2, which
+has the implication without constants; the case of length spaces is proved here without a source.
 
 *Proof sketch.* Along a geodesic segment from `x` to `x'` take the points at parameters `k / n`,
 `n = ⌈dist x x' / r⌉`. In a length space take a curve of length less than `dist x x' + r` and cut
@@ -657,7 +658,9 @@ through `f`, transitively, and `{g | f g ∈ B * B⁻¹}` is finite for finite `
 Prove that for every generating family `P` of the additive group `Fin n → ℤ` with finite index
 type, the inclusion `P.WithWordMetric → EuclideanSpace ℝ (Fin n)` is a quasi-isometry
 (`Int.isQuasiIsometry_pi_euclideanSpace`; proposed name `Int.quasiIsometric_pi_euclideanSpace`
-for the relation). For `n = 1` this is the inclusion of `ℤ` in `ℝ`.
+for the relation). For `n = 1` this is the inclusion of `ℤ` in `ℝ`. Compare cornulierHarpe16,
+Proposition 4.C.11(3), where a cocompact closed subgroup of a compactly generated locally compact
+group carries the metric restricted from the group.
 
 *Needs:* §§1.5, 4.4; Mathlib `EuclideanSpace`, `AddGroup.Generators`.
 
@@ -808,8 +811,8 @@ from Mathlib's `Group.Generators` and cite no section of this roadmap.
   and 5.4.7.
 - **cornulierHarpe16.** Y. Cornulier and P. de la Harpe, *Metric Geometry of Locally Compact
   Groups*, EMS (2016). Cited in the numbering of arXiv:1403.3796v4: Definitions 3.A.3, 3.A.8,
-  3.B.1 and 3.B.5 (coarsely connected and large-scale geodesic spaces), 4.B.2 and 4.C.1,
-  Propositions 3.B.7, 3.B.9 and 4.B.10, Corollary 4.B.11, Theorem 4.C.5.
+  3.B.1 and 3.B.5 (coarsely connected and large-scale geodesic spaces), 4.B.2 and 4.C.1, Remark
+  3.B.2, Propositions 3.B.7, 3.B.9, 4.B.10 and 4.C.11, Corollary 4.B.11, Theorem 4.C.5.
 - **milnor68.** J. Milnor, *A note on curvature and fundamental group*, J. Differential Geom. 2
   (1968), 1–7.
 - **svarc55.** A. S. Švarc, *A volume invariant of coverings*, Dokl. Akad. Nauk SSSR 105 (1955),
