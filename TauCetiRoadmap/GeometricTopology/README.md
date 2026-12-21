@@ -715,31 +715,65 @@ along a PL homeomorphism of boundaries with PL collars produces a PL manifold, p
 
 ### 1.6a PL collars and marked control
 
-Let `K` be a finite simplicial complex whose realization is a compact PL `n`-manifold with
-boundary, the boundary being the realization of the boundary subcomplex. Prove that the boundary
-has a PL collar: a PL embedding `c : ∂|K| × [0, 1] → |K|` with `c (x, 0) = x` whose image is a
-neighbourhood of `∂|K|`, constructed in the second derived subdivision as the simplicial
-neighbourhood of the boundary (Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3,
-Corollary 3.17). For a subcomplex `L` whose realization is a neat PL submanifold, meaning
-`|L| ∩ ∂|K| = ∂|L|` and the link pair in `(|K|, |L|)` of every point of `∂|L|` is the standard
-half pair, prove that there is such a collar with `c⁻¹ (|L|) = ∂|L| × [0, 1]`.
+Let `K` be a finite combinatorial `n`-manifold on a vertex type `ι`, `n ≥ 1`, and give `|K|` the
+PL structure of §11.3 on `𝓡∂ n`: the chart at a vertex has the open star of that vertex as its
+source and is given, with its inverse, by maps that are PL in the coordinates of `ι → ℝ`; any two
+atlases of such charts are PL compatible, so this names one structure. Its boundary `∂|K|` is the
+realization of the boundary subcomplex (§11.3), a PL `(n − 1)`-manifold
+(`TauCeti.hasGroupoid_PLGroupoid_boundary`). Give `[0, 1]` Mathlib's charts
+(`instIccChartedSpace`) and prove that they form a PL atlas on `𝓡∂ 1`, their transition
+`t ↦ 1 − t` being affine, so that `∂|K| × [0, 1]` is a PL manifold
+(`TauCeti.hasGroupoid_PLGroupoid_prod`). Prove that the boundary has a PL collar: a PL embedding
+`c : ∂|K| × [0, 1] → |K|` with `c (x, 0) = x` whose image is a neighbourhood of `∂|K|`,
+constructed in the second derived subdivision as the simplicial neighbourhood of the boundary
+(Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3, Corollary 3.17).
 
-*Gluing with supplied collars.* Given compact PL manifolds `M₁`, `M₂`, a PL homeomorphism
-`φ : B₁ → B₂` between unions of boundary components and PL collars of `B₁` and `B₂`, prove that
-the pushout `M₁ ∪_φ M₂` is a PL manifold whose atlas restricts to the given atlases on `M₁` and
-`M₂`, and that the two inclusions are PL embeddings meeting in the image of `B₁`. Gluing takes
-the collars as data; existence of collars is the first paragraph.
+For a subcomplex `L` that is a combinatorial `k`-manifold, `k ≤ n`, whose realization is a neat PL
+submanifold, meaning `|L| ∩ ∂|K| = ∂|L|` and the link pair in `(|K|, |L|)` of every point of
+`∂|L|` is the standard half pair, prove that there is such a collar with
+`c⁻¹ (|L|) = ∂|L| × [0, 1]`. For `1 ≤ k ≤ n` the standard half pair is, up to PL homeomorphism,
+the pair of links of `0` in `(Hⁿ, Hᵏ)`, where `Hⁿ = {x ∈ ℝⁿ : xₙ ≥ 0}` and `Hᵏ` is its
+intersection with the span of the last `k` coordinate vectors: a PL `(n − 1)`-ball `D` and a PL
+`(k − 1)`-ball `E ⊆ D` with `E ∩ ∂D = ∂E`. Route: at a point of `∂|L|` the cone on the link pair
+is a neighbourhood of the point in `(|K|, |L|)`, PL homeomorphic to a neighbourhood of `0` in
+`(Hⁿ, Hᵏ)`, where the vertical collar `h (x, t) = x + t eₙ` of `∂Hⁿ` has
+`h⁻¹ (Hᵏ) = ∂Hᵏ × [0, ∞)`; a point of `∂|K|` off the closed set `|L|` has a local collar missing
+`|L|`; and finitely many such local collars are assembled into one by the pushes along local
+collar lines that prove the pinned `TauCeti.IsLocallyCollared.isCollared`, with a PL partition of
+unity, every push keeping `|L|` together with its external collar `∂|L| × (−∞, 0]` invariant.
 
-*Needs:* §§1.6, 11.1, 11.1a; Tau Ceti `Geometry/Manifold/Boundary/Collar/Pushout.lean`,
-`Geometry/Manifold/PLGroupoid/Boundary.lean`.
+*Gluing with supplied collars.* Given compact PL manifolds `M₁`, `M₂` of the same dimension `n`,
+a PL homeomorphism `φ : B₁ → B₂` between unions of boundary components and PL collars of `B₁` and
+`B₂`, prove that the pushout `M₁ ∪_φ M₂` is a PL manifold whose atlas restricts to the given
+atlases on `M₁` and `M₂`, and that the two inclusions are PL embeddings meeting in the image of
+`B₁`. This is the gluing target of §1.6, stated in full; near the seam the atlas is read through
+the signed cylinder `B₁ × (−1, 1)` of the two collars (`TauCeti.IsCollar.glueHomeomorph`). Gluing
+takes the collars as data; their existence is the first paragraph, transported along the
+triangulation of compact PL manifolds of §11.3 and restricted to `B₁` and `B₂`.
+
+*Needs:* §§1.6, 11.1, 11.1a and 11.3; Tau Ceti `TauCeti.hasGroupoid_PLGroupoid_boundary`,
+`TauCeti.isPLMap_subtypeVal_boundary`, `TauCeti.hasGroupoid_PLGroupoid_prod`,
+`TauCeti.IsLocallyCollared.isCollared`, `TauCeti.IsCollar.glueHomeomorph`; Mathlib
+`instIccChartedSpace`.
 
 **Checks.**
 
-- `[0, 1]²` triangulated by two triangles: the collar of the boundary square is the closed
-  annulus between the square and a smaller concentric square, and its image is a neighbourhood
-  of the boundary.
-- *The marked pair (disc, diameter).* The collar restricts on the diameter to collars of its two
-  endpoints in the diameter.
+- *Second, not first, derived.* Triangulate `[0, 1]²` by the two triangles on either side of the
+  diagonal from `(0, 0)` to `(1, 1)`. In the first derived subdivision every triangle has a vertex
+  of `K`, and all four lie on the boundary, so the simplicial neighbourhood of the boundary is the
+  whole square, a disc and not a collar. Take the barycentric first derived subdivision; in the
+  second, with the derived points of the simplices that meet the boundary without lying in it
+  placed on `∂[ε, 1 − ε]²` for small `ε > 0`, the collar is the closed annulus between the two
+  squares. With barycentres in the second as well, its inner frontier passes through
+  `(1/4, 1/4)` and `(7/12, 1/6)`, at distances `1/4` and `1/6` from the boundary, so it is no
+  square `∂[a, 1 − a]²`.
+- *Neatness is needed.* In `[−1, 1]²`, triangulated with the polygonal arc `L` from `(−1/2, 0)`
+  through `(0, −1)` to `(1/2, 0)` as a subcomplex, `|L|` meets the boundary at `(0, −1)`, which is
+  not an endpoint of the arc. No collar has `c⁻¹ (|L|) = ∂|L| × [0, 1]`, since
+  `c ((0, −1), 0) = (0, −1)` lies in `|L|`.
+- *The half pair is not a face pair.* For `n = 2` and `k = 1` the standard half pair is an arc
+  `D` with an interior point `E`, so `E ∩ ∂D = ∅ = ∂E`; an edge with one of its vertices, the
+  link pair at the end of an arc running along the boundary, has `E ∩ ∂D = E ≠ ∂E`.
 - Gluing two copies of `[0, 1]` along `{1}` with the identity gives `[0, 2]` with its standard PL
   structure, each inclusion an embedding onto `[0, 1]` or `[1, 2]`.
 
@@ -10769,6 +10803,9 @@ This roadmap owns the following, by layer.
   pinned forgetful map from PL to topological manifolds with the smooth-to-PL passage of Layer
   11.3, and, with Layer 11.3, the comparison of the pinned PL groupoid with the PL structures of
   combinatorial manifolds.
+- **Layer 1.6a.** PL collars of the boundary of a finite combinatorial manifold, their marked
+  form for a neat PL submanifold, and gluing of compact PL manifolds along boundary components
+  with supplied PL collars.
 - **Layer 2.** The structural theory of locally flat embeddings beyond what Tau Ceti has at
   the pins (composition and codimension-one collaring), Brown's generalized Schoenflies
   theorem, and the statement of the annulus theorem in every dimension.
@@ -11128,7 +11165,8 @@ This roadmap leaves the following to other roadmaps.
   Also `Pregroupoid.groupoid`, `ModelWithCorners.IsBoundaryPoint`, the quadrant model
   `modelWithCornersEuclideanQuadrant`, `Manifold.IsSmoothEmbedding I J n f` with
   `Manifold.IsImmersion` in its chart normal form, `Matrix.orthogonalGroup (Fin n) ℝ` and
-  `LieGroup`; Mathlib's `analyticGroupoid` is not at the pin and is not used.
+  `LieGroup`; Mathlib's `analyticGroupoid` is not at the pin and is not used. For Layer 1.6a,
+  the two charts `instIccChartedSpace` of an interval `[a, b]` over `𝓡∂ 1`.
 - Riemannian geometry: `RiemannianBundle`, `IsRiemannianManifold`, `riemannianEDist`,
   `EMetricSpace.ofRiemannianMetric`, `MetricSpace.ofRiemannianMetric`, path length
   (`Mathlib/Geometry/Manifold/Riemannian/`).
