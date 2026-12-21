@@ -11,8 +11,8 @@ incompatibility graph is connected, with coefficients given by Ursell functions.
 The headline theorems are these.
 
 - *The cluster expansion.* The coefficient of `z^α λ^k` in `log Ξ` is the Ursell function of the
-  multiset `α`: the alternating sum over the connected spanning subgraphs of its cluster graph,
-  divided by `∏_γ α_γ!` (2.5).
+  multiset `α` when `‖α‖ = k`, and is zero otherwise: the Ursell function is the alternating sum
+  over the connected spanning subgraphs of the cluster graph of `α`, divided by `∏_γ α_γ!` (2.5).
 - *The sign property.* All coefficients of `-log Ξ(-z)` are nonnegative, and they increase with the
   set of polymers (2.3).
 - *Penrose's tree-graph inequality.* The alternating sum over the connected spanning subgraphs of a
@@ -269,9 +269,9 @@ model on `V` with `incompat = G` and all sizes `1`.
 If every vertex has degree at most `Δ` and `|w_v| ≤ 1/(e(Δ+1))` for every `v`, then
 `independencePolynomial G w > 0` and `|log (independencePolynomial G w)| ≤ #V`
 (`independencePolynomial_pos`). Route: 3.2 with `u = |w|` and `a = 1`, since
-`#N[v] · e / (e(Δ+1)) ≤ 1`; then 3.3, with `V_{|w|}(F) ≤ #V`. Positivity alone also follows from
-[SS05, Corollary 5.3], whose radius `Δ^Δ / (Δ+1)^{Δ+1}` is at least `1/(e(Δ+1))`, since
-`(1 + 1/Δ)^Δ ≤ e`.
+`#N[v] · e / (e(Δ+1)) ≤ 1`; then 3.3, with `V_{|w|}(F) ≤ #V`. For `Δ ≥ 1`, positivity alone also follows
+from [SS05, Corollary 5.3], whose radius `Δ^Δ / (Δ+1)^{Δ+1}` is at least `1/(e(Δ+1))`, since
+`(1 + 1/Δ)^Δ ≤ e`; for `Δ = 0` the polynomial is `∏_v (1 + w_v)` with `|w_v| ≤ 1/e`.
 
 *Check:* for the cycle `C_5` and `w ≡ -1/(3e)`, the independence polynomial is `0.462…`; for `K_4` and
 `w ≡ -1/(4e)`, it is `1 - 1/e = 0.632…`.
@@ -335,7 +335,8 @@ All in `TauCeti/RingTheory/PowerSeries/Log/Basic.lean`, for a commutative ring `
   Theorem 2.2 for the Kotecký–Preiss criterion (3.2).
 - [SS05] A. D. Scott and A. D. Sokal, *The repulsive lattice gas, the independent-set polynomial,
   and the Lovász local lemma*, J. Stat. Phys. 118 (2005), 1151–1261; arXiv:cond-mat/0309352. The
-  locators refer to the arXiv version of 8 September 2004 (v5): §2.2 and Proposition 2.1 (Mayer
+  locators refer to arXiv v2 (submitted 16 September 2004, dated 8 September 2004 on its title
+  page): §2.2 and Proposition 2.1 (Mayer
   expansion, 2.4 and 2.5), Proposition 2.4 (Penrose's bound, 2.6), Proposition 2.8 (signs of the
   Mayer coefficients, 2.3), Corollary 5.3 (zero-free polydisc for the independent-set polynomial,
   4.2).
