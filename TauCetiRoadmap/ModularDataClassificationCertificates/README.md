@@ -1434,8 +1434,9 @@ it retains both boundaries rather than identifying their conclusions.
 
 6. **All-coefficient nonnegativity.**
    **Statement.**  In the same fixed coordinates prove reality and
-   `0≤Re(c_i(n))` for every component and degree.  A sufficient certificate is
-   an exact finite prefix together with an effective cutoff and, for every
+   `0≤Re(c_i(n))` for every component and degree.  A sufficient certificate
+   includes independently proved `∀i,n, Im(c_i(n))=0`, an exact finite prefix,
+   an effective cutoff and, for every
    later degree, a real grouped main term and whole-tail error satisfying
    `|c_i(n)−M_i(n)|≤E_i(n)≤M_i(n)`, with explicit zero or next-scale treatment
    of every cancellation class.
@@ -1449,9 +1450,12 @@ it retains both boundaries rather than identifying their conclusions.
    function or furnish a certified whole-tail bound automatically.
    **Owner and dependencies.**  The exact coefficient-expansion provider owns
    the main term and tail; CertifiedModularFunctionComputation owns the final
-   real-order deduction.  Integrality is independent and is combined only
+   real-order deduction after the independent reality proof.  The tail bound
+   gives `Re(c_i(n))≥M_i(n)−E_i(n)≥0`; it does not prove coefficient reality.
+   Integrality is independent and is combined only
    afterwards to obtain natural-number witnesses.
-   **Acceptance.**  Verify the prefix and the quantified whole-tail theorem,
+   **Acceptance.**  Verify the all-coefficient reality proof, the prefix and
+   the quantified whole-tail theorem,
    including the cutoff boundary and exceptional sets.  Plots, implicit
    asymptotics and finitely many large-degree checks are not evidence for this
    row.
