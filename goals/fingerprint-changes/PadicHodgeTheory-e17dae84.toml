@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "PadicHodgeTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "e17dae842e5664f6f1bba30eed739440ef1a705edd033e5712c523455d41e91f"
+note = "Layer 4 Dependencies gained a sentence about the new sections 4.7 and 4.8, which have their own Needs lines"
