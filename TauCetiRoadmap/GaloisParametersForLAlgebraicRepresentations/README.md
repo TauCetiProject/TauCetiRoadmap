@@ -145,9 +145,9 @@ over `ℚ̄_p`. Realize the finite group as a constant group scheme. Construct t
 
 Use test data consisting of such an extension, a faithful algebraic representation given by a closed immersion `s : H → GL_n`, and a finite coefficient field `E ⊂ ℚ̄_p` over which this data is defined and in which all entries of the composite lie. Write `V = Eⁿ` with this continuous linear action of `Γ_k`. Construct such data by linearity of affine algebraic groups, descent of finite presentations and the compact-image coefficient theorem. In particular the representation may be tested after restricting scalars from E to `ℚ_p`.
 
-Require that `B_dR(C_k) ⊗_{ℚ_p} V` have a basis over the period field consisting of fixed vectors for the diagonal semilinear action. Give the equivalent fixed-span test. Use the canonical period ring and action. Prove invariance under change of basis and enlargement of the coefficient field. [BG, §2.4.]
+Require that `B_dR(C_k) ⊗_{ℚ_p} V` have a basis over the period field consisting of fixed vectors for the diagonal semilinear action. Give the equivalent fixed-span test. For a regular period ring, identify the fixed-basis condition with surjectivity of the comparison map. Use the canonical period ring and action. Prove invariance under change of basis and enlargement of the coefficient field. [BG, §2.4.]
 
-*Needs:* §1.2. ArithmeticGaloisRepresentations §1.5. PadicPeriodRings §§2.1, 3.1. ReductiveGroupsPartII §RG2.5.2. Tau Ceti `Representation.periodComparison_surjective_iff_exists_basis` for the comparison when the regular-period-ring hypotheses are available.
+*Needs:* §1.2. ArithmeticGaloisRepresentations §1.5. PadicPeriodRings §§2.1, 3.1. ReductiveGroupsPartII §RG2.5.2. Tau Ceti `TauCeti.AffineGroupSchemeCat.exists_isClosedImmersion_generalLinear` and `Representation.periodComparison_surjective_iff_exists_basis`.
 
 **Checks.** The trivial representation has a fixed basis. If the splitting group acts nontrivially on the dual group, retaining just the first coordinate need not give a linear representation of `Γ_k`.
 
@@ -219,7 +219,7 @@ Identify the eigenvalue of §3.1 with evaluation of the normalized Satake transf
 
 ### 7.3 Comparison with real packets
 
-Identify the packet relation in §4.2 with the construction of [AV, §§4 and 6]. Prove the reduction to split central signs, conjugacy of maximal centralizing tori in the centralizer of the parameter, standardization of the resulting Levi, and independence of the parabolic and Levi choices. Use the relative discrete series classification for the initial packets and the quotient construction for the general case. Deduce equivalence of the real test with the prescribed involution for a representation with its Langlands parameter. Compare to the explicit real GLₙ correspondence where available. A classification of all complex packets or a parametrization of individual members by component groups is outside the target.
+Identify the packet relation in §4.2 with the construction of [AV, §§4 and 6]. Prove the reduction to split central signs, conjugacy of maximal centralizing tori in the centralizer of the parameter, standardization of the resulting Levi, and independence of the parabolic and Levi choices. Use the relative discrete series classification for the initial packets and the quotient construction for the general case. Deduce equivalence of the real test with the prescribed involution for a representation with its Langlands parameter. For real GLₙ prove agreement with the explicit correspondence of AutomorphicFormsOnReductiveGroups §2.5. A classification of all complex packets or a parametrization of individual members by component groups is outside the target.
 
 *Needs:* §4.2. AutomorphicFormsOnReductiveGroups §§2.4, 2.5. LanglandsParametersAndPacketsDictionary §§2.1, 2.2, 3.1.
 
@@ -229,9 +229,11 @@ Identify the packet relation in §4.2 with the construction of [AV, §§4 and 6]
 
 Compare the fixed-basis test with de Rham admissibility by the period comparison map. Use closure under tensor operations, subquotients and scalar extensions, and generation by a faithful representation and its dual, to prove independence of the faithful representation and coefficient descent. Handle enlargement of the splitting extension by its finite kernel, passing to a common finite extension of the local base and using descent of de Rham admissibility.
 
+Prove the generation assertion for **each** closed immersion `s : H → GL_n` over the coefficient field. The pullback on coordinate rings is surjective. The entries of the standard representation and its dual generate the coordinate ring of `GL_n`, since the inverse determinant is the determinant of the inverse matrix. Thus the coefficients of tensor words in `s` and its dual span the coordinate ring of `H`. Use the matrix coefficient criterion to exhibit every finite-dimensional representation as a subquotient of a finite direct sum of these words. This strengthens the existence of some tensor generator for the purpose of comparing two choices of `s`.
+
 Apply PadicHodgeTheory §4.6 to the rational representation. Its cocharacter `μ_Sen(t) = t^Θ` takes values in the Zariski closure of the image inside the restriction of scalars of the descended finite form. Project `μ_Sen(t⁻¹)` to the `i|E` factor over `C_k` to obtain our cocharacter `μ_j` in the connected dual group. Prove that its weight-`m` space in the test representation is `D_m(i)` of §5.2. Deduce that the simultaneous subspace equalities there are equivalent to `μ_j = −λ_σ` as `Ĝ`-conjugacy classes after transport. Identify the class over `ℚ̄_p` via the absolute Weyl quotient. Prove independence of all test data and recover [BG, Lemma 2.4.1 and Remark 3.2.3] by reversing the sign convention.
 
-*Needs:* §5.2. PadicPeriodRings §7.3. PadicHodgeTheory §§3.3, 4.6.
+*Needs:* §5.2. PadicPeriodRings §7.3. PadicHodgeTheory §§3.3, 4.6. Tau Ceti `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorObj` and `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi`.
 
 **Check.** For a finite-image representation the cocharacter is trivial. For `ℚ_p ⊕ ℚ_p(1)`, check that `μ_Sen(t) = diag(1,t)` gives `μ_j(t) = diag(1,t⁻¹)` in the same ordered basis.
 
@@ -242,6 +244,10 @@ The targets here are the comparisons connecting the input representations to the
 Neither the L-arithmeticity predicate nor the conjectural existence of a parameter is needed to define these comparisons. Other normalizations, C-groups, refinements of ramification bounds and the crystalline variant of the conjecture are outside this roadmap.
 
 ## Exact supplier contracts
+
+### From Tau Ceti
+
+Use the crossed-cocycle description of sections in §1.1 and the closed embedding and fixed-basis theorems in §5.1. In §7.4 use the finite comodule matrix coefficient lemmas underlying `TauCeti.FGComoduleCat.exists_isTensorGenerator` to treat the specified faithful representation.
 
 ### From TauCetiRoadmap.ReductiveGroups
 

@@ -772,12 +772,14 @@ For a connected reductive group over ℝ and a parameter `φ` of §3.1, compose 
 
 Show that L-algebraicity is equivalent to having, after a single dual conjugation, the formula `r(z) = (λ(z) μ(z̄),1)` for two integral cocharacters of the pinned dual torus. Prove that the image of `A` is a torus by the theory of quotients of tori, place it in a maximal torus and conjugate. Conversely take the product of the two cocharacters and undo the conjugation. This is the integral-exponent form of [Buzzard–Gee, §2.3, Definition 2.3.1](https://arxiv.org/pdf/1009.0785#page=12).
 
+For the relation with `IsLAlgebraic` on Harish-Chandra modules in AutomorphicFormsOnReductiveGroups §5.1, the first exponent represents the infinitesimal character and the Weil generator transports it to the second. The real packet comparison in GaloisParametersForLAlgebraicRepresentations §§4.1, 4.2 and 7.3 uses this agreement of the integrality tests.
+
 **The involution.** Put `J = r(j)`, regard the values of `A` as elements of the kernel of projection to `Γ_ℝ`, and prove
 `J A(x,y) J⁻¹ = A(y,x)` by the preceding density statement. Here conjugation by `J` is algebraic over ℂ, since the action of the nontrivial component on the dual group is pinned. Prove `J² = A(−1,−1)`.
 
 Given `i² = −1`, define `α = A(i,i) J`. Prove that `α` lies above `c`, that `α² = 1`, and that replacing `i` by `−i` conjugates `α` by `A(−1,1)`. Interchanging the two coordinates fixes the diagonal. Conjugating the parameter by `g ∈ Ĝ(ℂ)` conjugates the algebraic extension and `α` by the same `g`. Deduce a well-defined dual-conjugacy class on L-algebraic parameter classes. Identify the displayed formula in a torus realization with `λ(i) μ(i) r(j)` for the conjugated parameter, as in [Buzzard–Gee, Lemma 2.3.2](https://arxiv.org/pdf/1009.0785#page=12). Prove compatibility with algebraic maps of the Galois-form L-groups over `Γ_ℝ` by applying the map to `A` and `J`.
 
-*Needs:* §§0.1, 0.3, 3.1. ReductiveGroupsPartII §§RG2.0a.3, RG2.5.1, RG2.5.2. ReductiveGroups §§3.3, 4.2, 4.3, 7.1. Tau Ceti `TauCeti.DeligneTorus.complexSplitting_real`, `TauCeti.DeligneTorus.complexSplitting_diagonal`, `TauCeti.DeligneTorus.complexSplitting_mu` and `TauCeti.ClassFieldTheory.WeilGroupReal.j`.
+*Needs:* §§0.1, 0.3, 3.1. ReductiveGroupsPartII §§RG2.0a.3, RG2.5.1, RG2.5.2. ReductiveGroups §§3.3, 4.2, 4.3, 7.1. Tau Ceti `TauCeti.DeligneTorus.complexSplitting_real`, `TauCeti.DeligneTorus.complexSplitting_diagonal`, `TauCeti.DeligneTorus.complexSplitting_mu`, `TauCeti.ClassFieldTheory.WeilGroupReal.j`, `TauCeti.ClassFieldTheory.WeilGroupReal.j_sq` and `TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j`.
 
 **Checks.**
 
@@ -793,7 +795,8 @@ principal parameter of `GLₙ` run through the layer.
 ### Dependencies
 
 Layers 0 and 2; LanglandsParameterStacks §0.1; NilpotentOrbits Layer 2; ReductiveGroupsPartII
-§RG2.5.2.
+§RG2.5.2. Section 3.4 also uses ReductiveGroupsPartII §§RG2.0a.3 and RG2.5.1 and
+ReductiveGroups §§3.3, 4.2, 4.3 and 7.1.
 
 ## Layer 4: centralizers, component groups and temperedness
 
@@ -1444,6 +1447,10 @@ assumed as at the pin.
   `TauCeti.ClassFieldTheory.WeilGroupReal.includeComplex`, `TauCeti.ClassFieldTheory.WeilGroupReal.normHom`,
   `TauCeti.ClassFieldTheory.WeilGroupReal.logNormUnipotent`, `TauCeti.ClassFieldTheory.WeilGroupComplex`,
   `TauCeti.ClassFieldTheory.IsBoundedParameter` (relatively compact image in `GLₙ(ℂ)`).
+- For §3.4 use `TauCeti.ClassFieldTheory.WeilGroupReal.j_sq` and
+  `TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j`, and the splitting formulas
+  `TauCeti.DeligneTorus.complexSplitting_real`, `TauCeti.DeligneTorus.complexSplitting_diagonal` and
+  `TauCeti.DeligneTorus.complexSplitting_mu`.
 - Weil–Deligne parameters: `TauCeti.WeilDeligneParameter` (with `r(w) N r(w)⁻¹ = q^{deg w} N`),
   `TauCeti.LocalWeilDeligneParameter`, `TauCeti.WeilDeligneParameter.IsFrobeniusSemisimple`,
   `TauCeti.WeilDeligneParameter.special` (weights `ω^i`, `ω = q^{deg}`).
@@ -1583,6 +1590,9 @@ component group and the central element `[−Id]`), agreement Check of §6.2.
 
 ## References
 
+- K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and
+  Galois representations](https://arxiv.org/abs/1009.0785v3), arXiv:1009.0785v3,
+  Definition 2.3.1 and Lemma 2.3.2, pp. 12–13.
 - T. Kaletha, *Rigid inner forms of real and p-adic groups*, Ann. of Math. 184 (2016); arXiv
   1304.3292v5; the page numbers cited are those of the arXiv version.
 - T. Kaletha, *Rigid inner forms vs isocrystals*, J. Eur. Math. Soc. (2018); arXiv 1502.00650v2;
