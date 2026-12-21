@@ -1,0 +1,79 @@
+[[section]]
+key = "HabiroCohomologyFoundations.1.23"
+from_fp = "401b22f97c46"
+to_fp = "c23e035281ef"
+fp_rule = 1
+kind = "strengthened"
+note = "Require compatibility of the lattice action with coefficient change."
+
+[[section]]
+key = "HabiroCohomologyFoundations.1.24"
+from_fp = "3db5f2e333ee"
+to_fp = "8ada89295b27"
+fp_rule = 1
+kind = "strengthened"
+note = "Require the generator construction, duals and coefficient extension on equivariant modules."
+
+[[section]]
+key = "HabiroCohomologyFoundations.1.25"
+from_fp = "ba19048820c6"
+to_fp = "e607ef3d3456"
+fp_rule = 1
+kind = "editorial"
+note = "Spell out the generator action in the same skew group ring equivalence."
+
+[[section]]
+key = "HabiroCohomologyFoundations.7.2"
+from_fp = "4593c16f68ba"
+to_fp = "ad9710c2c2ce"
+fp_rule = 1
+kind = "editorial"
+note = "Use the library name for the same coordinate scaling."
+
+[[section]]
+key = "QDifferenceIsomonodromy.0.1"
+from_fp = "0fe8f73d4814"
+to_fp = "15d195f12034"
+fp_rule = 1
+kind = "strengthened"
+note = "Require the comparison with equivariant modules for the integer action."
+
+[[section]]
+key = "QDifferenceIsomonodromy.0.4"
+from_fp = "7b8eaa5b59ef"
+to_fp = "28969ae43410"
+fp_rule = 1
+kind = "strengthened"
+note = "Include the equivariant Laurent embedding and its scalar extension comparisons."
+
+[[section]]
+key = "QDifferenceIsomonodromy.0.5"
+from_fp = "9d9929280454"
+to_fp = "5d6f381eaa8f"
+fp_rule = 1
+kind = "editorial"
+note = "Factor the same skew Laurent comparison through equivariant modules."
+
+[[section]]
+key = "QDifferenceIsomonodromy.1.6"
+from_fp = "1e8b8aac19fe"
+to_fp = "bad402345710"
+fp_rule = 1
+kind = "strengthened"
+note = "Identify the pole-free affine torus systems with the specified modified connections."
+
+[[section]]
+key = "QDifferenceIsomonodromy.3.6"
+from_fp = "413649c5498a"
+to_fp = "2ffa3768220b"
+fp_rule = 1
+kind = "strengthened"
+note = "Realize the pure model with the Laurent scalar extension functor of section 0.2a."
+
+[[section]]
+key = "QDifferenceIsomonodromy.5.1"
+from_fp = "a57509b9550f"
+to_fp = "659a07e69b9a"
+fp_rule = 1
+kind = "strengthened"
+note = "Use the same Laurent scalar extension functor for filtered models."

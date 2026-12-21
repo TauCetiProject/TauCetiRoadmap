@@ -530,61 +530,101 @@ Use the following maps and laws:
 
 ### 1.23 Integer coordinate scaling on the torus
 
-For a commutative B, unit q∈B× and C=B[ℤ^d], set σ_a(x^m)=q^⟨a,m⟩x^m for a,m∈ℤ^d, fixing B. Construct this B-algebra automorphism for every a, including negative coordinates, and prove σ_0=id, `σ_{a+b}=σ_aσ_b` and `σ_{−a}=σ_a^(−1)`. This is the integer coordinate-scaling action, used for a quotient prestack rather than a coarse orbit space. It extends the framed action to Laurent coordinates and a unit parameter, with no smoothness or h-completion requirement. The endomorphism σ_a is the native `torusScaleHom q a`, obtained from Mathlib's `AddMonoidAlgebra.lift` and the character m↦single m `q^{Σ_i a_i m_i}`. Its action law is `torusScaleHom_action`, and `torusScale_exists_unique` states the invertible refinement.
+Let B be any commutative ring, q∈B× and d≥0. Write C=B[ℤ^d] for the Laurent ring
+`TauCeti.LaurentRing B (Fin d)`. For a∈ℤ^d let σ_a be the B-algebra automorphism
+`LaurentRing.torusScale q a`. Its value on a monomial is
 
-(See Sch §8, p.16, coordinate torus action; §7, Definition 7.3, p.15, for the framed connection application.)
+    σ_a(r x^m) = r q^⟨a,m⟩ x^m,     ⟨a,m⟩ = ∑ᵢ aᵢ mᵢ.
 
-This uses Mathlib AddMonoidAlgebra, Mathlib AlgEquiv, HQ.1.
+Use the uniqueness of the automorphism with this formula and the laws σ_0=id,
+σ_{a+b}=σ_a σ_b and σ_{−a}=σ_a⁻¹ to give C its lattice action. Write σ_i for
+the shift by the i-th standard basis vector. Keep the whole acting lattice even
+when the character a↦(q^{a_i}) has a kernel. The action commutes with change
+of coefficients B→B′ carrying q to q′.
 
-Use the following maps and laws:
+(See Sch §8, p.16, coordinate torus action and §7, Definition 7.3, p.15.)
 
-- `torusScale_exists_unique`: There is exactly one native B-algebra equivalence of B[ℤ^d] sending each single monomial (m,1) to `(m,q^{Σ_i a_i m_i})`.
-- `torusScaleHom`: The native B-algebra endomorphism of AddMonoidAlgebra B (Fin d→ℤ) lifting that character; σ_a is its invertible refinement.
-- `torusScaleHom_action`: torusScaleHom q 0 is the identity and torusScaleHom q (a+b) is the composite of torusScaleHom q a after torusScaleHom q b.
-- The B-algebra automorphism σ_a of AddMonoidAlgebra B (Fin d→ℤ), whose existence and uniqueness is the native `torusScale_exists_unique`; its underlying map is the native `torusScaleHom q a`.
-- σ_a(single m r)=single m `(r·q^{Σ_i a_i m_i})`, with integer powers of the unit q.
-- σ_0 is the identity B-algebra equivalence.
-- `σ_{a+b}(f)=σ_a(σ_b(f))` for every Laurent polynomial f.
-- `σ_{−a}` equals the inverse equivalence σ_a⁻¹.
-- Any B-algebra automorphism with the same single-monomial formula equals σ_a.
+*Needs:* Tau Ceti `LaurentRing.torusScale`, `torusScale_single`,
+`torusScale_add`, `torusScale_symm` and `torusScale_exists_unique`;
+Mathlib `MulSemiringAction`.
 
 **Checks.**
 
-- For d=0 every σ_a is the identity, using the native B[Z^0] carrier.
-- For q=1 and any d,a, σ_a is identity. The group of labels still exists.
-- For d=1, a=(1), m=(−1), σ_a(single m 1)=single m q⁻¹.
-- For d=2, a=(2,−1) and m=(−1,3), σ_a(single m 1)=single m q⁻⁵.
+- For d=0 the lattice is trivial and C≃B. For q=1 every σ_a is the identity.
+- For d=1, σ_1(x⁻¹)=q⁻¹x⁻¹. For a=(2,−1) and m=(−1,3) the multiplier is q⁻⁵.
 
 ### 1.24 Modified q-connections on a Habiro torus
 
-A modified connection on C=B[x_1^±1,…,x_d^±1] is a C-module with commuting invertible σ_i-semilinear Γ_i. Define ∇̃_i=x_i^(−1)(Γ_i−id); its rule is ∇̃_i(fm)=σ_i(f)∇̃_i(m)+x_i^(−1)(σ_i(f)−f)m. Tensor products use Γ_i⊗Γ_i. All modules give the descent heart and finite projectives give vector bundles. There is no congruence modulo h and no division by h. Recovering an ordinary q-connection from Γ_i=id+hx_i∇_i requires h-completeness, continuity, regularity and the divisibility congruence as additional assumptions.
+A modified q-connection is a C-module equivariant for the lattice action of §1.23.
+Use `TauCeti.EquivariantModuleCat` for its objects and morphisms. The category
+contains all such modules. Its vector bundles are the objects whose underlying
+C-module is finite projective.
 
-(See Sch Definition 7.3 and Remark 7.4, §7, p.15, for the ordinary framed notion; the invertible semilinear variant here is the algebraic action used in the quotient construction below.)
+Write Γ_i for the action of the i-th standard generator. Prove that the Γ_i
+are commuting invertible σ_i-semilinear maps and that any such family on a
+C-module M extends uniquely to this action by a↦∏ᵢ Γ_i^{a_i}. A C-linear
+map is horizontal exactly when it intertwines every Γ_i. In one coordinate
+the action is given by the integer powers of a single operator Γ.
 
-This uses HQ.1, Mathlib LinearEquiv.
+Use the diagonal action on M⊗_C N and σ_i on the unit C. Verify balancing
+and give the inverse tensor operators. On finite projectives give the dual
+action f↦σ_i ∘ f ∘ Γ_i⁻¹ and verify horizontality of evaluation and coevaluation.
+For B→B′ as in §1.23 put C′=B′[ℤ^d]. On C′⊗_C M use
+Γ′_i(c′⊗m)=σ′_i(c′)⊗Γ_i(m). Compare identities, composition, tensor and
+finite projective duals under this extension.
 
-Use the following maps and laws:
+Define the modified derivatives ∇̃_i=x_i⁻¹(Γ_i−id). Prove that they commute,
+that Γ_i=id+x_i∇̃_i and that
 
-- Commuting invertible σ_i-semilinear automorphisms of a C-module.
-- ∇̃_i(m)=x_i⁻¹·(Γ_i(m)−m).
-- Γ_i(m)=m+x_i·∇̃_i(m).
-- Balanced semilinear tensor action with inverse; target on M⊗_C N.
-- On complete formal modules Γ_i=id+h x_i∇_i; ∇̃=h∇, subject to the stated completeness and regularity hypotheses.
+    ∇̃_i(fm) = σ_i(f)∇̃_i(m) + x_i⁻¹(σ_i(f)−f)m.
+
+*Needs:* §1.23; Tau Ceti `EquivariantModuleCat`; Mathlib semilinear
+`LinearEquiv`, module tensor products, duals and scalar extension.
 
 **Checks.**
 
-- On M=C with Γ=σ, ∇̃(x^n)=(q^n−1)x^(n−1); no q−1 denominator.
-- id+x_i∇̃_i returns Γ_i, including on negative Laurent exponents.
-- Γ((fm)⊗n)=σ(f)Γ(m)⊗Γ(n)=Γ(m)⊗σ(f)Γ(n).
-- On C=Q[x±1]⟦h⟧ with q=1+h, Γ(f)=2σ(f) is invertible but Γ(1)−1=1 is not divisible by h; it is not from an ordinary q-connection.
+- On the unit, ∇̃(x^n)=(q^n−1)x^(n−1) for every integer n.
+- Γ_i((fm)⊗n)=σ_i(f)Γ_i(m)⊗Γ_i(n)=Γ_i(m)⊗σ_i(f)Γ_i(n).
+- For q=1 over ℚ in one coordinate, Γ=2 id on C defines a modified connection.
+  Replacing the lattice by its image in Aut(C) would exclude this example.
+
+### 1.24a Framed flat q-connections on the completed torus
+
+Take S=A[x_1^±1,…,x_d^±1], h a formal parameter, q=1+h and Ĉ=S[[h]].
+Use the continuous extensions of the coordinate shifts to Ĉ. On a finite
+projective, h-adically complete and separated Ĉ-module M with h regular,
+identify framed flat q-connections with continuous commuting invertible
+σ_i-semilinear operators Γ_i satisfying (Γ_i−id)M⊆hM. The formulas are
+
+    Γ_i = id + h x_i ∇_i,     ∇̃_i = h ∇_i.
+
+Prove invertibility by h-adic convergence and recover ∇_i by unique division
+by h x_i. Check the twisted Leibniz rule, commutation for distinct coordinates
+and equality of the two conditions on horizontal maps. Here the operators
+act on the completed Laurent ring, with the same generator formulas as in §1.24.
+
+(See Sch Definition 7.3 and Remark 7.4, §7, p.15.)
+
+*Needs:* §§1.22–1.24; Mathlib adic completeness and separatedness.
+
+**Check.** On ℚ[x^±1][[h]], Γ=2σ is invertible but Γ(1)−1=1 is not divisible by h.
 
 ### 1.25 Torus descent for modified q-connections
 
-The ordinary equivariant-module category for the lattice action is the category of modified connections, equivalently modules over C⋊ℤ^d. Its enhanced analogue is QCoh([Spec `C/ℤ^d])≃D(C)^{hℤ^d}`. Here homotopy fixed points mean coherent descent, not commuting maps in the homotopy category. The action need not be free. The following two targets specify the enhanced import and its heart; this quotient comparison says nothing about analytic Habiro cohomology.
+For the lattice action of §1.23 specialize the equivalence between equivariant
+modules and left modules over the skew group ring to the category of §1.24.
+On a modified connection the element c[a] of C⋊ℤ^d acts by
+m↦c(∏ᵢ Γ_i^{a_i})(m). Recover Γ_i from the corresponding basis element.
+Compare the underlying C-modules and horizontal maps. Freeness of the action
+on the torus is unnecessary.
 
-(See DAG VIII Proposition 2.7.6 and Definition 2.7.8, §2.7, p.71; Remark 2.7.10 and Proposition 2.7.14, §2.7, p.72, for the enhanced descent construction.)
+Sections 1.26–1.28 give the enhanced descent statement and identify its heart.
+Homotopy fixed points there encode coherent descent data.
 
-This uses HQ.1.
+(See DAG VIII Proposition 2.7.6 and Definition 2.7.8, §2.7, p.71 and
+Remark 2.7.10 and Proposition 2.7.14, §2.7, p.72.)
+
+*Needs:* §§1.23–1.24; Tau Ceti `EquivariantModuleCat.equivalenceModuleSkewMonoidAlgebra`.
 
 ### 1.26 Derived modified q-connections on a torus
 
@@ -2062,7 +2102,7 @@ This uses HQ.1, HQ.3, HQ.5, HQ.2.
 
 ### 7.2 Native and enhanced signature interfaces
 
-The polynomial Jackson operator is imported from HabiroCyclotomicCompletions §1.1. Its divided-difference identity, twisted product rule and derivative specialization hold over every commutative coefficient ring. Multiplying it by h gives the framed q-Hodge differential xⁿ↦(qⁿ−1)xⁿ⁻¹, which vanishes at q=1, including for n=0. Over ℤ[q], [2]_q=2+(q−1) and [3]_q=3q+(q−1)²; at q=2, [2]_q−(q−1)=2 and [2]_q+(q−1)=4. On the Laurent torus, `torusScaleHom` is the coordinate scaling of §1.23, with action law `torusScaleHom_action` and invertible characterization `torusScale_exists_unique`. The decomposition `cyclotomic_prime_decomposition` of §8.2 is the integral identity behind the denominators of §§1.5–1.8. Coherent pairs, completion, animation, décalage and cohomology objects use the enhanced suppliers of Layers 1–5. An ordinary categorical cokernel is sufficient only where staticity and vanishing of the preceding kernel have first been proved.
+The polynomial Jackson operator is imported from HabiroCyclotomicCompletions §1.1. Its divided-difference identity, twisted product rule and derivative specialization hold over every commutative coefficient ring. Multiplying it by h gives the framed q-Hodge differential xⁿ↦(qⁿ−1)xⁿ⁻¹, which vanishes at q=1, including for n=0. Over ℤ[q], [2]_q=2+(q−1) and [3]_q=3q+(q−1)²; at q=2, [2]_q−(q−1)=2 and [2]_q+(q−1)=4. On the Laurent torus, `LaurentRing.torusScale` gives the coordinate scaling of §1.23 and `torusScale_exists_unique` characterizes it. The decomposition `cyclotomic_prime_decomposition` of §8.2 is the integral identity behind the denominators of §§1.5–1.8. Coherent pairs, completion, animation, décalage and cohomology objects use the enhanced suppliers of Layers 1–5. An ordinary categorical cokernel is sufficient only where staticity and vanishing of the preceding kernel have first been proved.
 
 (See QH Remark 1.13, §1, p.7; Definition 3.2, §3, p.20.)
 
@@ -2316,7 +2356,7 @@ CohomologyComparisons §§1.2, 1.4, 1.7–1.9 and 6.10. The analytic problem doe
 
 ## Scope and ownership
 
-The following ownership conventions keep the constructions reusable. Polynomial Jackson calculus, the initial differential q-Witt system, generic completion and regular-sequence Koszul acyclicity belong to the named suppliers below. Cyclotomic radical comparison and comaximal coefficient splitting belong to QWittVectors §6.2 and HabiroCyclotomicCompletions §5.2; this roadmap owns their enhanced closed-cover application. Split-torus character evaluation belongs to Tau Ceti; §1.23 adds its Laurent-algebra automorphisms over an arbitrary commutative ring and unit parameter.
+The following ownership conventions keep the constructions reusable. Polynomial Jackson calculus, the initial differential q-Witt system, generic completion and regular-sequence Koszul acyclicity belong to the named suppliers below. Cyclotomic radical comparison and comaximal coefficient splitting belong to QWittVectors §6.2 and HabiroCyclotomicCompletions §5.2; this roadmap owns their enhanced closed-cover application. Sections 1.23–1.25 use Tau Ceti’s Laurent scalings and equivariant modules to supply modified q-connections over any commutative ring with a unit parameter.
 
 | Supplier | Imported mathematics and use |
 | --- | --- |
@@ -2346,9 +2386,7 @@ new construction in HQ.1.
 
 CohomologyComparisons §1.7 owns compatibility of the local AΩ/prismatic specializations. Sections 8.18–8.19 here instead compare those supplied maps with the composite β_S from the global arithmetic qΩ construction. HabiroRings §§0.1–0.6 own general ordinary marked étale deformations; §0.3 here constructs the enhanced cohomological coefficient lifts and their full cyclotomic descent.
 
-The native algebraic starting point is Mathlib at
-`1b1ccf4b088b32fa3f23f2de1127433254a81e1e`, with Tau Ceti at
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`. Reuse `Polynomial`, `PowerSeries`,
+Use Mathlib and Tau Ceti for `Polynomial`, `PowerSeries`,
 `MvPolynomial`, modules, linear maps, monoid algebras, finite projectivity,
 ordinary categorical diagrams, Kähler differentials, étale and smooth
 algebras, cyclotomic polynomials and degree-zero Witt vectors. In particular:
@@ -2377,13 +2415,9 @@ HQ.4 precedes HQ.3 in construction order: its twisted q-Witt and Nygaard
 objects are inputs to the chosen-filtration descent, while its framed
 constructions do not use that descent.
 
-Tau Ceti at the pin supplies general split-torus character evaluation in
-`TauCeti/LinearAlgebra/Basis/DiagonalTorus/Basic.lean`:
-`TauCeti.torusCharacter`, `torusCharacter_add`, `torusCharacter_neg` and
-`torusCharacter_zsmul`. For the point with coordinates `q^{a_i}`, its value
-on m is `q^{Σ_i a_i m_i}`; no new character-evaluation theory is proposed.
-The torus application above instead constructs the associated algebra
-automorphisms and their coherent module descent. AlgebraicVectorBundles
+The coordinate action evaluates a character at the point with coordinates
+`q^{a_i}`. Sections 1.23–1.25 describe this action on modules by generators
+and give its modified derivatives. AlgebraicVectorBundles
 Layers L0B and L2B own ordinary finite locally free sheaves and their
 geometric total spaces; the lattice application uses that dictionary and
 adds its specified semilinear equivariance.
@@ -2392,11 +2426,15 @@ adds its specified semilinear equivariance.
 
 ### From Mathlib
 
-Use the native algebraic interfaces listed in Scope and ownership. `AddMonoidAlgebra.lift` in `Mathlib/Algebra/MonoidAlgebra/Basic.lean` makes the Laurent coefficient character into a B-algebra homomorphism; no domain or nonzero-ring hypothesis is needed. `Polynomial.cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean` gives the geometric-sum formula with `[Fact p.Prime]`; `Polynomial.eval_one_cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Eval.lean` gives its value p at one. `Algebra.Etale` and `Algebra.Smooth` in `Mathlib/RingTheory/Etale/Basic.lean` and `Mathlib/RingTheory/Smooth/Basic.lean` include finite presentation. `IsAdicComplete` in `Mathlib/RingTheory/AdicCompletion/Basic.lean` includes ordinary separatedness and completeness, with no enhanced derived-completion data.
+Use the native algebraic interfaces listed in Scope and ownership. `MulSemiringAction` records the lattice action on the Laurent ring. `Polynomial.cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean` gives the geometric-sum formula with `[Fact p.Prime]`; `Polynomial.eval_one_cyclotomic_prime` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Eval.lean` gives its value p at one. `Algebra.Etale` and `Algebra.Smooth` in `Mathlib/RingTheory/Etale/Basic.lean` and `Mathlib/RingTheory/Smooth/Basic.lean` include finite presentation. `IsAdicComplete` in `Mathlib/RingTheory/AdicCompletion/Basic.lean` includes ordinary separatedness and completeness, with no enhanced derived-completion data.
 
 ### From Tau Ceti
 
-Use `TauCeti.torusCharacter` and its addition, negation and integer-scaling laws in `TauCeti/LinearAlgebra/Basis/DiagonalTorus/Basic.lean`, as specified in Scope and ownership. These evaluate a unit-valued character of a finite lattice; the Laurent-algebra action and its coherent module descent are the distinct constructions of §§1.23–1.28.
+Use `TauCeti.LaurentRing.torusScale` from `TauCeti/Algebra/MvPolynomial/Laurent/Scale.lean`
+for coordinate scaling, including its monomial formula, action laws and uniqueness.
+Use `TauCeti.EquivariantModuleCat` and its equivalence with modules over the skew
+monoid algebra from `TauCeti/Algebra/Category/EquivariantModuleCat/Basic.lean`
+for the ordinary categories of §§1.24–1.25.
 
 ### From TauCetiRoadmap: algebraic and cohomological interfaces
 

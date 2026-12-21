@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.CategoryTheory.Core
-import Mathlib.CategoryTheory.Discrete.Basic
-import Mathlib.CategoryTheory.Functor.Const
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+module
+
+public import TauCetiRoadmap.HabiroCohomologyFoundations.Suggested
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.CategoryTheory.Core
+public import Mathlib.CategoryTheory.Discrete.Basic
+public import Mathlib.CategoryTheory.Functor.Const
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 
 /-!
 # Suggested interfaces for q-difference equations and isomonodromy
@@ -14,8 +17,9 @@ algebraic targets. It uses the native scalar extension, categorical pullback and
 The two theorem declarations state targets with `sorry`.
 -/
 
-namespace TauCetiRoadmap.QDifferenceIsomonodromy
+@[expose] public section
 
+namespace TauCetiRoadmap.QDifferenceIsomonodromy
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -39,6 +43,26 @@ abbrev FixedObjectModels (F : C ⥤ D) (M : D) :=
   CategoricalPullback F.core ((Functor.const (Discrete PUnit.{1})).obj (show Core D from ⟨M⟩))
 
 end Models
+
+section Laurent
+
+variable {B : Type*} [CommRing B]
+
+/-- §0.2a. A Laurent q-difference module is a modified q-connection in one
+coordinate. This specialization also fixes the horizontal maps. -/
+abbrev LaurentDifferenceModule (q : Bˣ) :=
+  HabiroCohomologyFoundations.ModifiedQConnection 1 q
+
+/-- The positive generator acts by the shift on the scalar factor. -/
+example (q : Bˣ) (M : LaurentDifferenceModule q)
+    (f : TauCeti.LaurentRing B (Fin 1)) (m : M) :
+    Multiplicative.ofAdd (1 : Fin 1 → ℤ) • (f • m) =
+      TauCeti.LaurentRing.torusScale q (1 : Fin 1 → ℤ) f •
+        (Multiplicative.ofAdd (1 : Fin 1 → ℤ) • m) := by
+  let := HabiroCohomologyFoundations.torusAction 1 q
+  exact smul_distrib_smul _ f m
+
+end Laurent
 
 section Matrices
 
