@@ -861,11 +861,13 @@ representative `f` of `φ` that is a train track map:
 - `λ(ψ * φ * ψ⁻¹) = λ(φ)`, and `λ(φ) = 1` iff `φ` has finite order (`eigenvalue_eq_one_iff`).
 
 These statements are proved here, from the train track property of `f` (§5.1) and the growth rate
-of §2.3, as in the sketch below. bestvina11 states them for metric graphs, as statements on the
-displacement `log λ` of a class in the Lipschitz metric on outer space, which is not in scope:
-Corollary 7 and its proof, that a legal loop has its length multiplied by exactly `λ ^ k`;
-Remark 8, that a graph with a train track map has the least displacement of the class; and
-§3.1, that a class fixing a point of outer space has finite order.
+of §2.3, as in the sketch below. bestvina11 states the first two, and one direction of the last,
+for metric graphs, as statements on the displacement `log λ` of a class in the Lipschitz metric
+on outer space, which is not in scope: Corollary 7 and its proof, that a legal loop has its
+length multiplied by exactly `λ ^ k`; Remark 8, that a graph with a train track map has the
+least displacement of the class; and §3.1, that a class fixing a point of outer space has
+finite order. The equality with the growth rate of §2.3 and the invariance under conjugation
+are proved here without a source.
 
 `Suggested.lean` states the second item as `λ(f) ≤ λ(f')` for every irreducible representative
 `f'` of `φ`, and writes `λ(φ)` as `λ(f)` in the items after it.
