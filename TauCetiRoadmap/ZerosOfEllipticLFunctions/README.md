@@ -175,7 +175,8 @@ Lean: `ellipticVonMangoldt`, real-valued, with the completion of `K` at `𝔭` f
   Layer R29.6) requires.
 
 *Needs:* 1.1; EllipticCurvePeriodsAndModularParametrizations §3.2; EllipticCurveModularity
-Layer R29.6; Mathlib `logDeriv_tprod_eq_tsum`, `LSeries_analyticOnNhd`, `LSeriesSummable`,
+Layer R29.6 (*Elliptic coefficient summability*, and *Quadratic base change factorization* for a
+Check); Mathlib `logDeriv_tprod_eq_tsum`, `LSeries_analyticOnNhd`, `LSeriesSummable`,
 `ArithmeticFunction.vonMangoldt`.
 
 ### 1.3 Rational primes and the `ℚ_p` factors
@@ -197,8 +198,8 @@ For `K = ℚ`, index the local data by rational primes. Prove:
   `j = 1, …, 4`, agreeing with 1.1.
 - 37a1 at its nonsplit multiplicative prime `37`: `P = 1 + X`, `b(37^j) = (−1)^j 37^(−j/2)`.
 
-*Needs:* 1.1, 1.2; EllipticCurveModularity Layer R29.4; Mathlib
-`Rat.HeightOneSpectrum.adicCompletion.padicEquiv`,
+*Needs:* 1.1, 1.2; EllipticCurveModularity Layer R29.4 (*The bad factors and all Dirichlet
+coefficients*); Mathlib `Rat.HeightOneSpectrum.adicCompletion.padicEquiv`,
 `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv`; Tau Ceti
 `WeierstrassCurve.frobeniusAngle`, `WeierstrassCurve.cos_frobeniusAngle`,
 `WeierstrassCurve.map_localPolynomial_eq_mul`.
@@ -210,8 +211,10 @@ For `K = ℚ`, index the local data by rational primes. Prove:
 ### Dependencies
 
 1.1 needs EllipticCurves Layer 3, EllipticCurves §4.1 and the pinned libraries. 1.2 needs 1.1,
-EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6. 1.3
-needs 1.1, 1.2 and EllipticCurveModularity Layer R29.4.
+EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6
+(*Elliptic coefficient summability*; a Check of 1.2 uses *Quadratic base change factorization*
+there). 1.3 needs 1.1, 1.2 and EllipticCurveModularity Layer R29.4 (*The bad factors and all
+Dirichlet coefficients*).
 
 ## Layer 2: completions of the elliptic L-function and the statement on zeros
 
@@ -229,16 +232,19 @@ every `s ∈ ℂ`. A completion of `E` is a completion of some level and some si
 - **Same zeros.** If `(L, Λ)` is a completion, `meromorphicOrderAt Λ s = meromorphicOrderAt L s` for
   `Re s > 0`, since `N^(s/2)(2π)^(−s)Γ(s)` is analytic and nonzero there.
 - **Uniqueness.** A completion determines its level and its sign, and `E` has at most one completion.
-  Route: two completions share `L`, since both are entire and agree with `E.LSeries` on `Re s > 3/2`;
-  `Λ` is not identically zero there, because `E.LSeries` does not vanish on `Re s > 3/2`; on
+  Route: two completions share `L`, the L-function of `E`, since an entire function that agrees with
+  `E.LSeries` on `Re s > 3/2` is the L-function of `E` and `E` has only one (RankAndOrderOfVanishing
+  §2.2); `Λ` is not identically zero there, because `E.LSeries` does not vanish on `Re s > 3/2`; on
   `0 < Re s < 2` the two relations give `w′(N′/N)^(s/2) Λ(s) = w (N′/N)^(1 − s/2) Λ(s)`, so
   `(N′/N)^(s − 1)` is constant on an open set where `Λ ≠ 0`, which forces `N′ = N`, then `w′ = w` and
   `Λ′ = Λ`.
-- **Existence.** `E` has a completion: EllipticCurveModularity Layer R29.6 gives an entire `Λ` with
-  the relation on `Re s > 3/2` and the functional equation, with `N` the level of the attached newform
-  `F_E`, which is the conductor `N_E` (EllipticCurveModularity Layer R29.4); put
-  `L(s) = Λ(s) N^(−s/2) (2π)^s / Γ(s)`, entire because `1/Γ` is, and the relation holds on `Re s > 0`
-  where `Γ` has neither zeros nor poles. The completed function is Tau Ceti's
+- **Existence.** `E` has a completion. EllipticCurveModularity Layer R29.6 (*Continuation and the
+  functional equation*) gives an entire `Λ` with the relation on `Re s > 3/2` and
+  `Λ(s) = wΛ(2 − s)` for every `s` (the functional equation asked here, with `s` replaced by `2 − s`),
+  where `w = ±1` and `N` is the level of the attached newform `F_E`, which is the conductor `N_E`
+  (EllipticCurveModularity Layer R29.4). For such a triple `(Λ, N, w)`, RankAndOrderOfVanishing §5.2
+  proves that `L(s) = Λ(s) N^(−s/2) (2π)^s / Γ(s)` is the L-function of `E` and that the relation holds
+  on `Re s > 0`. The completed function is Tau Ceti's
   `CuspForm.frickeCompletedL` of `F_E` at level `N_E`, the Mellin transform of `t ↦ F_E(it/√N_E)`:
   both are entire and agree on `Re s > 3/2` through the coefficient identity `A_n(F_E) = a_n(E)`.
 - **Reality.** `Λ(conj s) = conj Λ(s)` and `L(conj s) = conj L(s)`: the coefficients of `E.LFunction`
@@ -264,8 +270,11 @@ and `RankCircuits/Analytic/HW/Radial.lean`, `IsLFunction.unique`, for the notion
   pair `(L, 0)` would satisfy both relations; the zero function has infinite order at every point,
   and the elliptic Riemann hypothesis of 2.2 would then fail for every `E`.
 
-*Needs:* EllipticCurvePeriodsAndModularParametrizations §3.2; EllipticCurveModularity Layers R29.3,
-R29.4 and R29.6; Mathlib `Complex.Gamma_ne_zero_of_re_pos`, `Complex.differentiable_one_div_Gamma`,
+*Needs:* EllipticCurvePeriodsAndModularParametrizations §3.2; EllipticCurveModularity Layer R29.3
+(*The newform of an elliptic curve*), EllipticCurveModularity Layer R29.4 (*The level is the
+conductor* and *The bad factors and all Dirichlet coefficients*) and EllipticCurveModularity
+Layer R29.6 (*Continuation and the functional equation*); RankAndOrderOfVanishing §§2.2 and 5.2;
+Mathlib `Complex.Gamma_ne_zero_of_re_pos`, `Complex.differentiable_one_div_Gamma`,
 `Complex.Gamma_zero`, `Complex.Gamma_neg_nat_eq_zero`,
 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`; Tau Ceti `CuspForm.frickeCompletedL`,
 `CuspForm.differentiable_frickeCompletedL`.
@@ -277,10 +286,14 @@ Define the **elliptic Riemann hypothesis** for `E` as the statement: for every c
 completion `(L, Λ)`:
 
 - The hypothesis holds exactly when `Λ` is zero-free right of `1`, exactly when `L` is zero-free
-  right of `1`, and exactly when `L(s) ≠ 0` for every `s` with `Re s > 1`. Route: the zero set of `Λ` is
-  invariant under `s ↦ 2 − s` (functional equation) and `s ↦ conj s` (reality, 2.1), and `L` and `Λ`
-  have the same orders on `Re s > 0`; `L` is entire and not identically zero, so a positive order is a
-  vanishing value.
+  right of `1`, and exactly when the zero-free statement `ZF(E)` of RankAndOrderOfVanishing §5.1 holds,
+  that is, `L(s) ≠ 0` for every `s` with `Re s > 1`, `L` being the L-function of `E` (2.1). Route:
+  RankAndOrderOfVanishing §5.2, for the triple `(Λ, N, w)`, whose hypotheses a completion meets, makes
+  `ZF(E)` equivalent to every zero of `Λ` having real part `1`; this is the hypothesis, since a
+  completion is unique (2.1) and the entire function `Λ`, not identically zero, vanishes exactly where
+  its order is positive. The two zero-free forms follow because `L` and `Λ` have the same orders on
+  `Re s > 0` (2.1) and a positive order of the entire function `L`, not identically zero, is a vanishing
+  value.
 - By 2.1 the hypothesis is not vacuous: it holds exactly when every zero of the entire completed
   function of EllipticCurveModularity Layer R29.6 has real part `1`.
 - It is invariant under isogeny over `ℚ`: isogenous curves have the same `E.LFunction` (Tau Ceti
@@ -298,7 +311,8 @@ Lean: `EllipticRiemannHypothesis`.
 - Zero-free right of `1` is the right threshold: a zero at `1 + 0.1 + it` would reflect to `1 − 0.1 − it`;
   zero-freeness right of `3/2` (the Euler product) says nothing about the strip `1 < Re s ≤ 3/2`.
 
-*Needs:* 2.1; RiemannHypothesisStatementsAndConsequences §9.2; Tau Ceti `TauCeti.ZeroFreeRightOf`,
+*Needs:* 2.1; RiemannHypothesisStatementsAndConsequences §9.2; RankAndOrderOfVanishing §§5.1 and
+5.2; Tau Ceti `TauCeti.ZeroFreeRightOf`,
 `TauCeti.Isogeny.LFunction_eq`; Mathlib `meromorphicOrderAt`.
 
 ### 2.3 Finite order of Fricke-completed L-functions of cusp forms
@@ -325,9 +339,6 @@ at level `N_E` (2.1), and a translate of the variable keeps the order (`TauCeti.
 (OAI26RHE, proof of Lemma 11.13, p. 973, for the consequence for `E`: the Mellin integral of its
 newform split at height one, and the growth bound `exp(O((1 + |z|) log(2 + |z|)))`.)
 
-This section belongs with ZerosOfLFunctions Layer 3, beside ZerosOfLFunctions §3.1 (finite order from
-split Mellin integrals for the Dedekind and Hecke families).
-
 **Checks.**
 
 - The order is exactly one, not less: for 11a1 and real `σ → ∞`, `Λ(σ) = 11^(σ/2) (2π)^(−σ) Γ(σ) L(E, σ)`
@@ -349,9 +360,12 @@ Tau Ceti `CuspForm.frickeCompletedL`, `CuspForm.frickeCompletedL_eq_cpow_mul_Λ`
 
 ### Dependencies
 
-2.1 needs EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layers R29.3,
-R29.4 and R29.6. 2.2 needs 2.1 and RiemannHypothesisStatementsAndConsequences §9.2. 2.3 needs 2.1 and
-the pinned libraries.
+2.1 needs EllipticCurvePeriodsAndModularParametrizations §3.2, EllipticCurveModularity Layer R29.3
+(*The newform of an elliptic curve*), EllipticCurveModularity Layer R29.4 (*The level is the
+conductor* and *The bad factors and all Dirichlet coefficients*), EllipticCurveModularity Layer R29.6
+(*Continuation and the functional equation*) and RankAndOrderOfVanishing §§2.2 and 5.2. 2.2 needs 2.1,
+RiemannHypothesisStatementsAndConsequences §9.2 and RankAndOrderOfVanishing §§5.1 and 5.2. 2.3 needs
+2.1 and the pinned libraries.
 
 ## Layer 3: tent sums of Dirichlet series and a zero criterion
 
@@ -542,7 +556,7 @@ normalisation after it, p. 978.)
 - The hypothesis is two-sided (3.4).
 
 *Needs:* 1.2, 2.1, 2.2, 3.4, 4.1; EllipticCurvePeriodsAndModularParametrizations §3.2;
-EllipticCurveModularity Layer R29.6.
+EllipticCurveModularity Layer R29.6 (*Continuation and the functional equation*).
 
 ### 4.3 Number fields
 
@@ -575,9 +589,10 @@ Lean: `meromorphicOrderAt_eq_zero_of_integrableOn_tentSum_numberField` states th
 ### Dependencies
 
 4.1 needs 1.2, 1.3 and 3.1; 4.2 needs 1.2, 2.1, 2.2, 3.4 and 4.1 (its first Check uses 3.1 and 3.2),
-with EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6; 4.3
-needs 1.2, 3.4 and 4.1 (its first Check uses 4.2) and EllipticCurvePeriodsAndModularParametrizations
-§§3.2 and 3.3, and its second Check uses EllipticCurveModularity Layer R29.6.
+with EllipticCurvePeriodsAndModularParametrizations §3.2 and EllipticCurveModularity Layer R29.6
+(*Continuation and the functional equation*); 4.3 needs 1.2, 3.4 and 4.1 (its first Check uses 4.2)
+and EllipticCurvePeriodsAndModularParametrizations §§3.2 and 3.3, and its second Check uses
+EllipticCurveModularity Layer R29.6 (*Quadratic base change factorization*).
 
 ## Layer 5: the explicit formula for tent sums and the converse
 
@@ -797,7 +812,8 @@ Lean: `tfae_ellipticRiemannHypothesis_tentSum` is the equivalence, and
 - `Σ_u m_u/u² < ∞` because the completion has order at most one, so the zero series is bounded by
   `8 Σ_u m_u/u²`; the gamma series is bounded by `Σ_n 1/n² = π²/6` on `x ≥ h`.
 
-*Needs:* 2.2, 3.1, 4.1, 4.2, 5.2, 5.3, 5.4; EllipticCurveModularity Layer R29.6.
+*Needs:* 2.2, 3.1, 4.1, 4.2, 5.2, 5.3, 5.4; EllipticCurveModularity Layer R29.6 (*Continuation and the
+functional equation*).
 
 ### 5.6 The ramp sum of a record
 
@@ -878,9 +894,9 @@ Section II, pp. 215–216.)
 3.1, 3.4, 5.1, 5.2 and RiemannHypothesisStatementsAndConsequences §9.3. 5.4 needs 1.2, 2.1–2.3, 4.1, 5.1
 and 5.3 (its second Check uses 5.2), RiemannHypothesisStatementsAndConsequences §9.2 and LFunctions
 Layer 0, and the first Check of 5.4 uses ZerosOfLFunctions §2.4. 5.5 needs 2.2, 3.1, 4.1, 4.2, 5.2–5.4
-and EllipticCurveModularity Layer R29.6, and the first Check of 5.5 uses
-EllipticCurvePeriodsAndModularParametrizations §3.4. 5.6 needs 3.1, 3.2 and 5.1–5.3. 5.7 needs 1.2,
-2.1, 2.2, 3.1, 5.4 and 5.6.
+and EllipticCurveModularity Layer R29.6 (*Continuation and the functional equation*), and the first
+Check of 5.5 uses EllipticCurvePeriodsAndModularParametrizations §3.4. 5.6 needs 3.1, 3.2 and 5.1–5.3.
+5.7 needs 1.2, 2.1, 2.2, 3.1, 5.4 and 5.6.
 
 ## Layer 6: symmetric powers
 
@@ -1037,14 +1053,16 @@ RiemannHypothesisStatementsAndConsequences §9.3 and GeneralizedRiemannHypothesi
 ## Scope and ownership
 
 Owned here: the Frobenius power sums and the elliptic von Mangoldt coefficients over every number
-field (1.1–1.2), the `ℚ_p` reading of the local data (1.3), completions of `L(E, s)` and the elliptic
-Riemann hypothesis (2.1, 2.2), the finite order of Fricke-completed L-functions of cusp forms (2.3,
-which belongs with ZerosOfLFunctions Layer 3), tent sums of Dirichlet series with their Laplace
-transform and the zero criterion (Layer 3), the elliptic tent hypothesis and the deductions of Layer 4,
-Euler sums of records, the explicit formula for tent sums of a record, the equivalence of the Riemann
-hypothesis of a record with bounded tent sums, the elliptic record, the ramp sum of a record and the
-weighted count (Layer 5), and the unitary data, continuation hypothesis and critical-line statement for
-symmetric powers (Layer 6). No other roadmap states these: the nearest are
+field (1.1–1.2), the `ℚ_p` reading of the local data (1.3), completions of `L(E, s)` with their level
+and sign, and the elliptic Riemann hypothesis with its forms through `TauCeti.ZeroFreeRightOf`
+(2.1, 2.2), the finite order of Fricke-completed L-functions of cusp forms
+(2.3; ZerosOfLFunctions §3.1 proves finite order for the Dedekind and Hecke records only), tent sums of
+Dirichlet series with their Laplace transform and the zero criterion (Layer 3), the elliptic tent
+hypothesis and the deductions of Layer 4, Euler sums of records, the explicit formula for tent sums of
+a record, the equivalence of the Riemann hypothesis of a record with bounded tent sums, the elliptic
+record, the ramp sum of a record and the weighted count (Layer 5), and the unitary data, continuation
+hypothesis and critical-line statement for symmetric powers (Layer 6). No other roadmap states these:
+the nearest are
 PositivityOfDirichletSeriesWithKernels Layer 6 (one-sided Landau arguments for Laplace transforms),
 GeneralizedRiemannHypothesisFromWindowBounds Layers 1–3 (one-sided window bounds for Riesz remainders of
 characters), RiemannHypothesisStatementsAndConsequences §8.4a (the explicit formula for Riesz remainders
@@ -1071,6 +1089,15 @@ Stated by other roadmaps or already in the library, and used above:
   EllipticCurveModularity Layers R29.3, R29.4 and R29.6; the transport of local polynomials from the
   completions of `ℚ` to `ℚ_p`: EllipticCurveModularity Layer R29.4; the factorisation of the L-function
   of a quadratic base change: EllipticCurveModularity Layer R29.6.
+- The L-function of `E`, the entire extension of `E.LSeries` from `Re s > 3/2`, and its uniqueness:
+  RankAndOrderOfVanishing §2.2; the zero-free statement `ZF(E)`: RankAndOrderOfVanishing §5.1; for an
+  entire completed function with a level and a sign, the quotient by the gamma factor as the
+  L-function, the relation with `Γ` on `Re s > 0`, and the equivalence of `ZF(E)` with every zero of
+  the completed function having real part `1`: RankAndOrderOfVanishing §5.2. The existence of a
+  completion (2.1) and the equivalence of the elliptic Riemann hypothesis with `ZF(E)` (2.2) are taken
+  from there; 2.1 and 2.2 add the level and the sign as data of a completion with their uniqueness,
+  reality, the trivial zeros, the zeros read as meromorphic orders of `Λ`, and the forms through
+  `TauCeti.ZeroFreeRightOf`.
 - The equality of the L-functions of isogenous curves, which EllipticCurves §7.2 states: already in Tau
   Ceti (`TauCeti.Isogeny.LFunction_eq`).
 - The local Galois inputs of the bound in 6.1: potential good reduction, its `j`-integrality criterion
@@ -1096,17 +1123,9 @@ Stated by other roadmaps or already in the library, and used above:
   multiplication, ModularityAndLanglandsExtensions §4.13 decomposes `Sym^m` into induced Hecke characters, and the
   continuation of the quotient by `Λ_0^(e_m)` is assembled by no roadmap.
 
-Stated by RankAndOrderOfVanishing, and not used above.
-RankAndOrderOfVanishing §2.1 states the Euler product of `L(E, s)` over the
-rational primes with the `ℚ_p` polynomials, in the sense of Mathlib's `HasProd`.
-RankAndOrderOfVanishing §2.2 states the L-functions of `E` (entire functions
-with that Euler product), their characterisation as the entire extensions of `E.LSeries` from
-`Re s > 3/2`, their uniqueness and existence, and their identification with the continuations of
-EllipticCurvePeriodsAndModularParametrizations §3.3; the function `L` of a completion (2.1) is such an
-L-function. RankAndOrderOfVanishing §5.2 proves, for its zero-free statement on
-L-functions and a given entire completed function, the equivalence that 2.2 proves for the elliptic
-Riemann hypothesis; 2.2 differs in being stated for the completions of 2.1, of every level and sign, with
-the zeros read as meromorphic orders of `Λ`.
+Stated by RankAndOrderOfVanishing and not used above: the Euler product of `L(E, s)` over the
+rational primes with the `ℚ_p` polynomials, in the sense of Mathlib's `HasProd`
+(RankAndOrderOfVanishing §2.1).
 
 Not planned in any roadmap: the derivation of the tent hypothesis. The manuscript OAI26RHE asserts the
 tent hypothesis for every `E` and for every symmetric power (display (1.2), p. 4; the proof of
@@ -1208,14 +1227,28 @@ RankAndOrderOfVanishing Layers 3 and 4.
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 
-- Layer R29.3: the attached newform `F_E` with integer coefficients; used in 2.1.
-- Layer R29.4: the level of an attached newform is the conductor, every local factor and Dirichlet
-  coefficient agrees with the newform's, and the transport of local polynomials from completions of `ℚ`
-  to `ℚ_p`; used in 1.3 and 2.1.
-- Layer R29.6: elliptic coefficient summability on `Re s > 3/2` over every number field, and the entire
-  completed function `N^(s/2)(2π)^(−s)Γ(s)L(E, s)` with `Λ(E, s) = w_E Λ(E, 2 − s)`, `w_E = ±1`; used in
-  1.2, 2.1, 4.2 and 5.5. Its quadratic base change factorisation `L(E_K, s) = L(E, s) L(E^K, s)`, with
-  the local identity of Euler polynomials behind it, is named in Checks of 1.2 and 4.3.
+- Layer R29.3, *The newform of an elliptic curve*: the attached newform `F_E` with integer
+  coefficients; used in 2.1.
+- Layer R29.4, *The level is the conductor*: the level of an attached newform is the conductor; used in
+  2.1. *The bad factors and all Dirichlet coefficients*: every local factor and Dirichlet coefficient
+  agrees with the newform's, and the transport of local polynomials from completions of `ℚ` to `ℚ_p`;
+  used in 1.3 and 2.1.
+- Layer R29.6, *Elliptic coefficient summability*: summability on `Re s > 3/2` over every number field;
+  used in 1.2. *Continuation and the functional equation*: the entire completed function
+  `N^(s/2)(2π)^(−s)Γ(s)L(E, s)` with `Λ(E, s) = w_E Λ(E, 2 − s)`, `w_E = ±1`; used in 2.1, 4.2 and 5.5.
+  *Quadratic base change factorization*: `L(E_K, s) = L(E, s) L(E^K, s)`, with the local identity of
+  Euler polynomials behind it, named in Checks of 1.2 and 4.3.
+
+### From TauCetiRoadmap.RankAndOrderOfVanishing
+
+- §2.2: the L-function of `E`, an entire function with the Euler product of `E`, equivalently an entire
+  extension of `E.LSeries` from `Re s > 3/2`, and its uniqueness; used in 2.1.
+- §5.1: the zero-free statement `ZF(E)`, that every L-function of `E` is nonzero on `Re s > 1`; used in
+  2.2.
+- §5.2: for an entire `Λ`, a natural number `N ≥ 1` and `w ∈ {1, −1}` with
+  `Λ(s) = N^(s/2)(2π)^(−s)Γ(s)·E.LSeries s` on `Re s > 3/2` and `Λ(s) = wΛ(2 − s)` for every `s`, the
+  function `Λ(s) N^(−s/2)(2π)^s/Γ(s)` is the L-function of `E`, the relation with `Γ` holds on
+  `Re s > 0`, and `ZF(E)` holds exactly when every zero of `Λ` has real part `1`; used in 2.1 and 2.2.
 
 ### From TauCetiRoadmap.EllipticCurves
 
