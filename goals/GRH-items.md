@@ -1605,12 +1605,12 @@ the reader could not settle.
 
 ## IntegralHeckeAndGaloisDeterminants
 - [ ] `IntegralHeckeAndGaloisDeterminants.0.1` — §0.1 Homogeneous and multiplicative laws (fp: 020c993231aa; needs: PadicMeasuresIwasawaAlgebras.5.1, ReductiveGroups.1.1, SchemeAndStackFoundations.2.22, SmoothRepresentationsOfLocalGroups.SR.6.1, SmoothRepresentationsOfLocalGroups.SR.6.3)
-- [ ] `IntegralHeckeAndGaloisDeterminants.0.2` — §0.2 Scalar-extension laws and degree one (serves: AuxiliaryAlgebraAndAnalysisForThetaLifts; fp: 6b7cd3ec52bf; needs: none)
+- [ ] `IntegralHeckeAndGaloisDeterminants.0.2` — §0.2 Scalar-extension laws and degree one (serves: GaloisRepresentationsOfUnitaryEigenforms, AuxiliaryAlgebraAndAnalysisForThetaLifts; fp: 6b7cd3ec52bf; needs: none)
 - [ ] `IntegralHeckeAndGaloisDeterminants.0.3` — §0.3 Kernels and quotient laws (fp: 1a5344b66c35; needs: none)
 - [ ] `IntegralHeckeAndGaloisDeterminants.0.4` — §0.4 Roby algebras and representability (fp: 59f4e13554c5; needs: none)
-- [ ] `IntegralHeckeAndGaloisDeterminants.0.5` — §0.5 Characteristic coefficients and trace comparisons (serves: CongruencesOfTwistedThetaLifts, AuxiliaryAlgebraAndAnalysisForThetaLifts; fp: 71c149689acb; needs: none)
+- [ ] `IntegralHeckeAndGaloisDeterminants.0.5` — §0.5 Characteristic coefficients and trace comparisons (serves: CongruencesOfTwistedThetaLifts, GaloisRepresentationsOfUnitaryEigenforms, AuxiliaryAlgebraAndAnalysisForThetaLifts; fp: 71c149689acb; needs: none)
 - [ ] `IntegralHeckeAndGaloisDeterminants.1.1` — §1.1 The Cayley–Hamilton ideal and Cayley–Hamilton algebras (fp: 3e3ca248bb49; needs: none)
-- [ ] `IntegralHeckeAndGaloisDeterminants.1.2` — §1.2 Field structure and semisimple reconstruction (fp: 39acd05aa211; needs: SemisimpleAlgebras.0.1, SemisimpleAlgebras.0.2, SemisimpleAlgebras.2.1, SemisimpleAlgebras.2.2, SemisimpleAlgebras.2.3, SemisimpleAlgebras.2.4, SemisimpleAlgebras.4.1, SemisimpleAlgebras.4.2, SemisimpleAlgebras.4.3, SemisimpleAlgebras.4.4, SchemeAndStackFoundations.2.22)
+- [ ] `IntegralHeckeAndGaloisDeterminants.1.2` — §1.2 Field structure and semisimple reconstruction (serves: GaloisRepresentationsOfUnitaryEigenforms; fp: 39acd05aa211; needs: SemisimpleAlgebras.0.1, SemisimpleAlgebras.0.2, SemisimpleAlgebras.2.1, SemisimpleAlgebras.2.2, SemisimpleAlgebras.2.3, SemisimpleAlgebras.2.4, SemisimpleAlgebras.4.1, SemisimpleAlgebras.4.2, SemisimpleAlgebras.4.3, SemisimpleAlgebras.4.4, SchemeAndStackFoundations.2.22)
 - [ ] `IntegralHeckeAndGaloisDeterminants.1.3` — §1.3 Henselian lifting and generalized matrix algebras (fp: 339a8cce2b4d; needs: none)
 - [ ] `IntegralHeckeAndGaloisDeterminants.1.5` — §1.5 Universal algebras and coefficient descent (fp: 1b897e4606f5; needs: none)
 
@@ -3888,7 +3888,7 @@ the reader could not settle.
 - [ ] `GaloisRepresentationsOfUnitaryEigenforms.1.6` — §1.6 Characteristic polynomials of attached representations, and rank one (fp: 8d9b670566f6; needs: GaloisRepresentationsOfUnitaryEigenforms.1.2, GaloisRepresentationsOfUnitaryEigenforms.1.5, IdelicReciprocityCountsAndCyclotomicClassGroups.7.5, IdelicReciprocityCountsAndCyclotomicClassGroups.9.1)
 - [ ] `GaloisRepresentationsOfUnitaryEigenforms.2.1` — §2.1 Semisimple representations: conjugacy, continuity, twists and cancellation (serves: CongruencesOfTwistedThetaLifts; fp: 4333f6770cbd; needs: none)
 - [ ] `GaloisRepresentationsOfUnitaryEigenforms.2.2` — §2.2 Stable lattices and spanning families (fp: 25888967847b; needs: none)
-- [ ] `GaloisRepresentationsOfUnitaryEigenforms.2.3` — §2.3 A function obeying every trace identity is a trace (fp: 835684a93b39; needs: GaloisRepresentationsOfUnitaryEigenforms.2.1)
+- [ ] `GaloisRepresentationsOfUnitaryEigenforms.2.3` — §2.3 A function obeying every trace identity is a trace (fp: 120048150b67; needs: IntegralHeckeAndGaloisDeterminants.0.2, IntegralHeckeAndGaloisDeterminants.0.5, IntegralHeckeAndGaloisDeterminants.1.2)
 - [ ] `GaloisRepresentationsOfUnitaryEigenforms.2.4` — §2.4 Limits of traces (fp: 21e193f4a448; needs: GaloisRepresentationsOfUnitaryEigenforms.2.1, GaloisRepresentationsOfUnitaryEigenforms.2.3)
 - [ ] `GaloisRepresentationsOfUnitaryEigenforms.3.1` — §3.1 The ultrametric Stone–Weierstrass theorem for modules (fp: 3f512f4e1f8e; needs: none)
 - [ ] `GaloisRepresentationsOfUnitaryEigenforms.3.2` — §3.2 Matrix coefficients of free weights are dense (fp: c34088d92ffd; needs: GaloisRepresentationsOfUnitaryEigenforms.3.1, IntegralRepresentationsOfGeneralLinearGroups.1.1, IntegralRepresentationsOfGeneralLinearGroups.1.2, IntegralRepresentationsOfGeneralLinearGroups.1.3)
