@@ -177,6 +177,8 @@ over unit vectors `v` of `V`, the quantity written `ℓ(T)` in MartioRickmanVais
 - The supplied perturbation bound makes `ℓ` `1`-Lipschitz for the operator norm, hence continuous
   and Borel.
 
+*In Tau Ceti:* `LinearMap.minimalStretch`.
+
 **Checks.**
 
 - For `A = diag(3, 1/2)` on `ℝ²`, `ℓ(A) = 1/2`, `‖A‖ = 3`, `‖A⁻¹‖ = 2`, and `ℓ(A)‖A⁻¹‖ = 1`.
@@ -230,6 +232,8 @@ positive, so the denominators do not vanish.
   `J(U) = 1`.
 - For fixed orientations, `q_O` is lower semicontinuous on the space of linear maps `V → W`, and
   `q_O`, `q_I` are Borel.
+
+*In Tau Ceti:* `Orientation.outerDistortion`, `Orientation.innerDistortion`.
 
 **Checks.**
 
@@ -316,6 +320,8 @@ Prove, for a real-linear map `A z = a z + b z̄` of `ℂ`, with `ℂ` oriented b
 coefficients are `a = (A 1 − i A i)/2` and `b = (A 1 + i A i)/2`. When `A` is the derivative of
 a map `g` at `x`, they are Tau Ceti's `TauCeti.wirtingerDeriv g x 1` and
 `TauCeti.conjWirtingerDeriv g x 1`.
+
+*In Tau Ceti:* `Orientation.orientedJacobian_wirtingerPartsCLM`.
 
 **Checks.**
 
@@ -587,6 +593,8 @@ Definition 2.20; Prywes2019 §1, p. 1). Route: SobolevMapsBetweenManifolds §7.1
   taken to be `fderiv ℝ f` (`TauCeti.hasWeakFDerivOn_of_differentiableOn`), and the condition
   is the pointwise inequality of §2.7 almost everywhere.
 
+*In Tau Ceti:* `TauCeti.IsQuasiregularOn`.
+
 **Checks.**
 
 - The radial stretch `x ↦ |x|^{a−1} x` of `ℝⁿ`, `n ≥ 2`, `a > 0`, is smooth off `0`. Its derivative has
@@ -721,6 +729,9 @@ Route: at almost every `x ∈ Ω`, either `det Du(x) > 0`, where §1.3 applies t
 `det Du(x) ≤ 0`, where the outer inequality forces `Du(x) = 0` and both sides vanish (for
 `n ≥ 1`). Two weak derivatives agree almost everywhere (`TauCeti.HasWeakFDerivOn.ae_eq`).
 
+*In Tau Ceti:* `TauCeti.IsQuasiregularOn.det_le_pow_mul_minimalStretch_pow`,
+`TauCeti.IsQuasiregularOn.of_det_le_mul_minimalStretch_pow`.
+
 **Checks.**
 
 - Winding map: `K_O = 4 = K_I²`.
@@ -821,7 +832,7 @@ Let `g_M`, `g'_M` be continuous metrics on `M` with `a|v| ≤ |v|' ≤ b|v|` for
 Route: the second metric through `TauCeti.WithMetric`; the density `ρ_M` is the square root of
 the Gram determinant of `g'_M` in a `g_M`-orthonormal basis, whose eigenvalues lie in
 `[a², b²]` (`Orientation.volumeForm_robust`, `TauCeti.riemannianVolumeForm`); the norm comparison
-of SobolevMapsBetweenManifolds §5.3 (Rickman1993, Ch. I; HeikkilaPankka2025 §1, p. 1).
+of SobolevMapsBetweenManifolds §5.3 (Rickman1993, Ch. I), applied to the definition (HeikkilaPankka2025 §1, p. 1, (1.1)).
 
 **Checks.**
 
@@ -847,7 +858,7 @@ Prove that `f` is `K`-quasiregular for `(o_M, o_N)` iff it is for `(−o_M, −o
 `J_f`, `K_O(f)` and `K_I(f)`. For `(o_M, −o_N)` the Jacobian is `−J_f`. If `f` is quasiregular
 for both `(o_M, o_N)` and `(o_M, −o_N)`, then `Df = 0` almost everywhere, and `f` is constant on
 each component of `M` (§2.6). Route: `Orientation.volumeForm_neg_orientation` and the sign law of
-SobolevMapsBetweenManifolds §6.2 (HeikkilaPankka2025 §1, p. 1).
+SobolevMapsBetweenManifolds §6.2, applied to the definition (HeikkilaPankka2025 §1, p. 1, (1.1)).
 
 **Checks.**
 
@@ -961,6 +972,8 @@ is §5.3 in dimension `0`, where `ℝ⁰` is a point and both sides of the equiv
   composition with continuous linear maps `F → F'`, and `ACL^q` implies `ACL^p` for `p ≤ q`.
 - `C¹` maps are `ACL^p` for every `p`; locally Lipschitz maps are `ACL^∞`.
 
+*In Tau Ceti:* `TauCeti.formalDeriv`, `TauCeti.IsACLOn`, `TauCeti.IsACLpOn`.
+
 **Checks.**
 
 - For `F = C([0, 1], ℝ)` with the supremum norm, `u(t)(s) = |t − s|` on `(0, 1)` satisfies
@@ -1001,7 +1014,7 @@ on `Ω` if and only if there is `Du` with `TauCeti.HasWeakFDerivOn volume Ω u D
 `L^p` on every compact subset of `Ω` (`isACLpOn_iff_exists_hasWeakFDerivOn`; Vaisala1971, Ch. 3;
 Rickman1993, Ch. I). Prove also that if `u` is continuous on `Ω` and `Du` is any weak derivative
 of `u` on `Ω`, then for almost every `x ∈ Ω` and every `i` the partial derivative `∂ᵢu(x)` exists
-and equals `Du(x) eᵢ` (`ae_hasLineDerivAt_of_hasWeakFDerivOn`); in particular `Du = u'` almost
+and equals `Du(x) eᵢ` (`TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt`); in particular `Du = u'` almost
 everywhere on `Ω`. That statement needs no exponent beyond the local integrability that is part
 of a weak derivative. The equality `Du = u'` alone would not contain the existence of the partial
 derivatives, since `u'` is `0` where one fails to exist.
@@ -1020,6 +1033,8 @@ with that derivative (`TauCeti.HasWeakLineDerivOn.ae_hasDerivAt`), which is the 
 statement of PDE §1.1. Since a compact box in `Ω` lies in a slightly larger open box in `Ω`, the
 closed segments of the definition are covered. The same argument gives `Du = u'` almost
 everywhere, and then `u'` is in `L^p` on compact sets because `Du` is.
+
+*In Tau Ceti:* `TauCeti.isACLpOn_iff_exists_hasWeakFDerivOn`, `TauCeti.HasWeakFDerivOn.ae_hasLineDerivAt`.
 
 **Checks.**
 
