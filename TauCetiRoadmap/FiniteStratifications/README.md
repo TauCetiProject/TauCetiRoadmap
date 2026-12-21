@@ -228,10 +228,13 @@ entrance posets such that `τ ∘ f = φ ∘ σ` (Dorn–Douglas, Definition B.4
 - for such a bundle `p` and a stratified map `G : B′ → B`, the pullback `E ×_B B′` is partitioned
   into the connected components of the sets `E_e ×_B B′_b′` (Dorn–Douglas, Terminology B.66,
   p. 249). When the strata of `B` or those of `B′` are locally connected, these components are
-  finitely many, they form the connected refinement (§1.2) of the map from `E ×_B B′` onto its
-  image in the product poset `P_E × P_B′`, and the projection to `B′` is stratumwise locally
-  trivial with the fibres of `p` (Dorn–Douglas, Observation B.68, p. 249). Without that hypothesis
-  there can be infinitely many;
+  finitely many, since for a clopen subset `C` of `E_e ×_B B′_b′` the number of components of the
+  fibre of `E_e ×_B B′_b′` over `y ∈ B′_b′` that lie in `C` is locally constant, hence constant, on
+  the connected stratum `B′_b′`, so that `E_e ×_B B′_b′` has at most as many components as one of
+  these fibres; they form the connected refinement (§1.2) of the map from `E ×_B B′` onto its image
+  in the product poset `P_E × P_B′`. The projection to `B′` is then stratumwise locally trivial
+  with the fibres of `p` (Dorn–Douglas, Observation B.68, p. 249). Without the hypothesis on the
+  strata there can be infinitely many components;
 - **conical charts.** The stratified spaces of finite regular cell complexes, of finite products of
   them and of their constructible subsets are conical at every point: the charts are those of
   §2.1, transported along the homeomorphisms of that section, and on a constructible subset their
