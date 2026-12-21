@@ -105,6 +105,65 @@ Proposition 8.20.12. The former already gives the S-matrix/nondegeneracy criteri
 Proposition 8.20.12 supplies the factorizability equivalence. The transparent-centre criterion is not
 inferred from nondegeneracy of a pivotal trace pairing.
 
+### 1.3 Invertible objects, the identity functor and pivotal structures
+
+Let k be algebraically closed of characteristic zero. No pivotal structure, positivity or
+S-matrix is assumed in this section, except where a pivotal structure is the subject of a statement.
+Write Aut_⊗(id_C) for the group of monoidal natural automorphisms of the identity functor, and
+Inv(C) for the group of isomorphism classes of invertible objects.
+
+**Half-braidings on the unit.** For a fusion category C over k, prove that a ↦ (𝟙, a), using
+the unitors to read a as a half-braiding on 𝟙, is an injective group homomorphism from
+Aut_⊗(id_C) to Inv(Z(C)). Prove that its image is the kernel of the map Inv(Z(C)) → Inv(C) induced
+by the forgetful functor.
+
+**Double braiding with an invertible object.** For a braided fusion category C and an invertible
+object Y, the double braiding on Y ⊗ X has the form id_Y ⊗ α(Y)_X for a unique automorphism
+α(Y)_X of X. Prove that α(Y) is a monoidal natural automorphism of id_C, that it depends only on the
+isomorphism class of Y, and that α : Inv(C) → Aut_⊗(id_C) is a group homomorphism whose kernel
+consists of the transparent invertible classes.
+
+**The nondegenerate case.** If C′ ≃ Vec_k, prove that α is an isomorphism ([DGNO]
+Lemma 3.31(iii)). Injectivity is the preceding kernel computation. For surjectivity, take
+a ∈ Aut_⊗(id_C). By 1.2 the invertible object (𝟙, a) of Z(C) is the image of a simple object Y ⊠ Z of
+C ⊠ C^revBraided. Forgetting the half-braiding gives Y ⊗ Z ≅ 𝟙, so Y and Z are inverse invertible
+objects. Take half-braidings in the direction A ⊗ X → X ⊗ A, as in Mathlib's `HalfBraiding`, so that
+0.2 uses β_(Y,X) on Y and β^rev_(Z,X) = (β_(X,Z))⁻¹ on Z. By naturality of β at Y ⊗ Z ≅ 𝟙, the
+half-braiding on Y ⊗ Z is the inverse of the double braiding with Z, so a = α(Z)⁻¹ = α(Y).
+Combine α with `TauCeti.monoidalAutCharacterEquiv` to obtain a perfect pairing between Inv(C) and
+the universal grading group of C, with values in kˣ.
+
+**Pivotal structures.** By `TauCeti.PivotalCategory.instTorsor`, the pivotal structures on a fusion
+category form an empty set or a torsor under Aut_⊗(id_C). Deduce that a nondegenerate
+braided fusion category that admits a pivotal structure has exactly |Inv(C)| of them, and that a
+nondegenerate braided fusion category with no nontrivial invertible object has at most one.
+
+For a pivotal structure j on a fusion category C, let s_j = j ≫ jᘁᘁ ≫ (radfordIso C)⁻¹ be the
+monoidal automorphism of id_C from PivotalSpherical §6.7. Use the trace characterization
+there to prove that on a simple object it is the ratio of the two dimensions, and hence that j is
+spherical iff s_j = id. Deduce that if Aut_⊗(id_C) is trivial, then C has at most one pivotal
+structure and any pivotal structure on C is spherical. This applies when C is nondegenerate
+braided with no nontrivial invertible object, where the structure is also ribbon, and when C
+is any fusion category such that Z(C) has no nontrivial invertible object.
+
+All hypotheses here concern only the braided monoidal category. They do not include
+pseudo-unitarity, or that dimensions of simple objects are positive.
+
+*Needs:* 0.1–0.2, 1.2; PivotalSpherical §§6.1, 6.7, 10.1; FiniteTensorAndExactModuleCategories §0.4;
+Mathlib `CategoryTheory.Center`; Tau Ceti `TauCeti.PivotalCategory.instTorsor`,
+`TauCeti.monoidalAutCharacterEquiv` and `TauCeti.universalGradingGroup`.
+
+**Checks.**
+
+- The Yang–Lee and Fibonacci braided categories have no nontrivial invertible object, so
+  each has a unique pivotal structure. Over ℂ, the nontrivial simple object of Yang–Lee has
+  dimension (1−√5)/2 < 0 in it.
+- An Ising braided category has invertible classes 𝟙 and ψ, and exactly two pivotal structures.
+  Both are spherical, and they give the third simple object the dimensions √2 and −√2.
+- For Rep(C₂) with its symmetric braiding, α is trivial although Inv and Aut_⊗(id) both have
+  order two. Nondegeneracy cannot be dropped.
+- Vec_k has trivial Aut_⊗(id) and one pivotal structure.
+
 ## Layer 2: modular identities
 
 ### 2.1 The square identity and inverse
@@ -290,7 +349,8 @@ classification, nonsemisimple factorizability or congruence results.
 
 Squared norms, characteristic-zero nonvanishing, ribbon compatibility and
 centre fusion/global-dimension statements are used under their specified
-hypotheses. Section 11.6 supplies the pivot-free fusion centre FP-dimension
+hypotheses. Sections 6.1 and 6.7 supply the double-dual traces and the Radford
+isomorphism used in 1.3. Section 11.6 supplies the pivot-free fusion centre FP-dimension
 square for 1.2; 11.4's squared-norm/categorical formula is different.
 The FP formula uses the induction and positive-character comparisons
 of 11.1/11.6, independently of module-dual FP invariance.
@@ -348,4 +408,5 @@ Theorem 8.16.1 and Proposition 8.20.12.
 
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
-  for the pivot-free general characteristic-zero criterion.
+  for the pivot-free general characteristic-zero criterion, and Lemma 3.31
+  for invertible objects and tensor automorphisms of the identity.

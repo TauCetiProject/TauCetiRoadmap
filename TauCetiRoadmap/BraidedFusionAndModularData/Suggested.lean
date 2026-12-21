@@ -244,3 +244,48 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
+
+/-! ## Invertible objects and pivotal structures (README §1.3)
+
+Invertibility is stated through a tensor inverse, and nondegeneracy through transparent simple
+objects. No pivotal structure is assumed except where it is the subject of the statement. -/
+
+namespace TauCetiRoadmap.BraidedFusionAndModularData.Invertible
+
+universe uₖ v₁ u₁
+
+variable (k : Type uₖ) [Field k] [IsAlgClosed k] [CharZero k]
+variable (C : Type u₁) [Category.{v₁} C] [Abelian C] [MonoidalCategory C]
+  [MonoidalPreadditive C] [RigidCategory C] [Linear k C] [MonoidalLinear k C]
+  [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
+  [Simple (𝟙_ C)] [Finite (SimpleClasses C)]
+
+include k
+
+/-- Every tensor automorphism of the identity of a nondegenerate braided fusion category is the
+double braiding with an invertible object ([DGNO] Lemma 3.31(iii)). -/
+theorem exists_doubleBraiding_eq [BraidedCategory C]
+    (hC : ∀ X : C, Simple X → (∀ Y : C, (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y)) →
+      Nonempty (X ≅ 𝟙_ C))
+    (a : 𝟭 C ≅ 𝟭 C) [NatTrans.IsMonoidal a.hom] :
+    ∃ Y Z : C, Nonempty (Y ⊗ Z ≅ 𝟙_ C) ∧
+      ∀ X : C, (β_ Y X).hom ≫ (β_ X Y).hom = Y ◁ a.hom.app X := by
+  sorry
+
+/-- A nondegenerate braided fusion category with no nontrivial invertible object has at most one
+pivotal structure. -/
+theorem subsingleton_pivotalCategory [BraidedCategory C]
+    (hC : ∀ X : C, Simple X → (∀ Y : C, (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y)) →
+      Nonempty (X ≅ 𝟙_ C))
+    (hinv : ∀ Y Z : C, Nonempty (Y ⊗ Z ≅ 𝟙_ C) → Nonempty (Y ≅ 𝟙_ C)) :
+    Subsingleton (PivotalCategory C) := by
+  sorry
+
+/-- If the Drinfeld centre of a fusion category has no nontrivial invertible object, every pivotal
+structure on the category is spherical. -/
+theorem sphericalCategory_of_center [PivotalCategory C]
+    (hinv : ∀ Y Z : Center C, Nonempty (Y ⊗ Z ≅ 𝟙_ (Center C)) → Nonempty (Y ≅ 𝟙_ (Center C))) :
+    SphericalCategory C := by
+  sorry
+
+end TauCetiRoadmap.BraidedFusionAndModularData.Invertible
