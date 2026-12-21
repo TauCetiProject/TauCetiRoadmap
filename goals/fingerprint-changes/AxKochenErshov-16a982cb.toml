@@ -3,13 +3,13 @@ roadmap = "AxKochenErshov"
 kind = "editorial"
 fp_rule = 1
 sections = 31
-digest = "9b0b91c91d7c9e9fd07cadddafec507b1c1d7073c7a1ff565c47b610a0bdb8d9"
-note = "The overview and the Downstream consumers name CiFieldsAndArtinsConjecture as an existing roadmap and say which sections it uses; no statement changes."
+digest = "44ec6895df7a4778405a9ded789ad19b341415fd9119ab24dc46fb5cec48070f"
+note = "The overview and the Downstream consumers name CiFieldsAndArtinsConjecture as an existing roadmap and say which sections it uses; the route of 3.1 applies Hensel's lemma for monic polynomials to the reversed polynomial. No statement changes."
 
 [[roadmap]]
 roadmap = "PadicallyClosedFields"
 kind = "editorial"
 fp_rule = 1
 sections = 23
-digest = "671e254c03fbc1b6e26ec03b55e00130da6ce2bdfb2fe47ccdea978317d3af5e"
-note = "The overview and the Downstream consumers name CiFieldsAndArtinsConjecture as an existing roadmap and say which section it uses; no statement changes."
+digest = "3cfc9505e3f58a8953ee2e674e10aa6cc7993175c1919c93ea6f30bf62463b94"
+note = "The overview and the Downstream consumers name CiFieldsAndArtinsConjecture as an existing roadmap and say which section it uses. 1.3 says the Eisenstein polynomial of Lem. 3.5 is over K for the valuation of K, the statement of the source; the second Check of 1.5 is replaced by a counterexample showing the p-rank hypothesis is needed; the remark after Thm. 4.1 is reworded. Nothing to prove changes."
