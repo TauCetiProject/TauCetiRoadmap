@@ -31,8 +31,8 @@ The headline theorems are these.
   embedding, the `Σ₀` and `rΣ_{n+1}` ultrapowers by an extender, the preservation of projecta and
   standard parameters by ultrapowers by close extenders, and the well-foundedness of ultrapowers
   by countably complete extenders.
-- **The fine structure of `L`.** Every `J_α` is acceptable and sound. For every `n ≥ 1`, every
-  `Σ_n` relation over `J_α` is uniformized by a `Σ_n` partial function over `J_α` (Jensen's
+- **The fine structure of `L`.** Every `J_α` is acceptable, sound and solid. For every `n ≥ 1`,
+  every `Σ_n` relation over `J_α` is uniformized by a `Σ_n` partial function over `J_α` (Jensen's
   uniformization theorem). If every set is constructible, `□_κ` holds for every uncountable
   cardinal `κ`.
 
@@ -46,7 +46,8 @@ predicate. Layer 1 treats `J`-structures, `Σ₁` satisfaction and Skolem functi
 acceptability, and compares `J` with `L`. Layer 2 builds projecta, standard codes and reducts, good
 and very good parameters, standard parameters, `rΣ_{n+1}` elementary maps and solidity. Layer 3
 proves the downward and upward extension of embeddings. Layer 4 builds fine ultrapowers. Layer 5
-proves that every `J_α` is acceptable and sound, the uniformization theorem, and `□` under `V = L`.
+proves that every `J_α` is acceptable, sound and solid, the uniformization theorem, and `□` under
+`V = L`.
 
 ## Conventions
 
@@ -432,8 +433,12 @@ and *weakly `rΣ_{n+1}` elementary* when the last of these is only `Σ₀`-eleme
 
 ### 2.6 Solidity
 
-Define *witnesses* (Definition 7.1) and the *standard witness* `W^{ν,p}_M`, the transitive collapse
-of the `Σ₁` hull (§1.3) of `ν ∪ (p \ (ν+1))` in `M` (Definition 7.3); `M` is *`1`-solid* when
+For an acceptable `M`, a finite set `p` of ordinals of `M` and `ν ∈ p`, a *witness* for `ν ∈ p`
+(Definition 7.1) is a pair `(W, r)` of an acceptable structure `W` with `ν ⊆ W` and a finite set
+`r` of ordinals of `W` such that, for every `Σ₁` formula `φ` and all `ξ_0, …, ξ_l < ν`, if
+`M ⊨ φ(ξ_0, …, ξ_l, p \ (ν+1))` then `W ⊨ φ(ξ_0, …, ξ_l, r)`. Define the *standard witness*
+`W^{ν,p}_M`, the transitive collapse of the `Σ₁` hull (§1.3) of `ν ∪ (p \ (ν+1))` in `M`
+(Definition 7.3); `M` is *`1`-solid* when
 `W^{ν,p_1(M)}_M ∈ M` for every `ν ∈ p_1(M)` (Definition 7.5), and *`n`-solid*, for `n > 0`, when
 for every `k < n`, `p_1(M^k) = p_n(M)(k)` and `M^k` is `1`-solid (Definition 7.10). An
 *`n`-embedding* `π : M → N` is an `rΣ_{n+1}` elementary map between `n`-sound structures with
@@ -542,13 +547,14 @@ Prove **Theorem 8.4**: for a `(κ, ν)`-extender `E` over an acceptable `M` ther
 includes `ν`, with `N = {π(f)(a) | a ∈ [ν]^{<ω}, f ∈ M}` and `X ∈ E_a ↔ a ∈ π(X)`, unique up to
 isomorphism; define `Ult_0(M; E) = N` and `π_E = π` (Definition 8.5). Define `Ult_n(M; E)` for
 `n`-sound `M` with `σ(E) ≤ ρ_n(M)`, that is, with `μ_a < ρ_n(M)` for every `a`, from the `Σ₀`
-ultrapower of `M^n` and the term model of §3.2 (Definition 8.6). Prove:
+ultrapower of `M^n` and the term model of §3.2 (Definition 8.6), and write `π_E : M → Ult_n(M; E)`
+also for its ultrapower map, the extension by §3.2 of the map `M^n → Ult_0(M^n; E)`. Prove:
 
 - **Łoś's theorem** for `Ult_0`: `N ⊨ φ[π(f_1)(a_1), …]` for `Σ₀` formulas `φ` exactly when the
   corresponding set is in `E_a` for `a` the union of the `a_i`;
 - **Theorem 8.7**: if `M` is `n`-sound and `(n+1)`-solid, `Ult_n(M; E)` is transitive and
-  `π(p_{n+1}(M))` is a good parameter, then `π` is an `n`-embedding, `Ult_n(M; E)` is
-  `(n+1)`-solid and `π(p_{n+1}(M)) = p_{n+1}(Ult_n(M; E))`;
+  `π_E(p_{n+1}(M))` is a good parameter, then `π_E` is an `n`-embedding, `Ult_n(M; E)` is
+  `(n+1)`-solid and `π_E(p_{n+1}(M)) = p_{n+1}(Ult_n(M; E))`;
 - **Lemma 8.8** (interpolation): if `π : M̄ → M` is `rΣ_{n+1}` elementary with critical point
   `κ`, `ν ≤ sup π''ρ_n(M̄)`, `M̄` is `n`-sound with `ρ_n(M̄) > κ`, and `E` is the
   `(κ, ν)`-extender derived from `π`, then every `μ_a` is below `ρ_n(M̄)`, so `Ult_n(M̄; E)` is
@@ -559,10 +565,12 @@ ultrapower of `M^n` and the term model of §3.2 (Definition 8.6). Prove:
 
 ### 4.3 Close extenders
 
-Define *close* extenders (Definition 8.9). Prove **Theorem 8.10**: if `E` is a short
+Call a `(κ, ν)`-extender `E` over an acceptable `M` *close* to `M` (Definition 8.9) when for every
+`a ∈ [ν]^{<ω}`, `E_a` is `Σ₁^M` in a parameter from `M`, and `E_a ∩ Y ∈ M` for every `Y ∈ M` of
+cardinality at most `κ` in `M`. Prove **Theorem 8.10**: if `E` is a short
 `(κ, ν)`-extender close to `M`, `ρ_{n+1}(M) ≤ κ < ρ_n(M)`, `M` is `n`-sound and `Ult_n(M; E)` is
 transitive, then `P(κ) ∩ M = P(κ) ∩ Ult_n(M; E)` and `ρ_{n+1}(M) = ρ_{n+1}(Ult_n(M; E))`; if `M`
-is `(n+1)`-solid, so is the ultrapower, and `π` preserves `p_{n+1}`.
+is `(n+1)`-solid, so is the ultrapower, and `π_E` preserves `p_{n+1}`.
 
 *Needs:* §§2.6, 4.2.
 
@@ -570,13 +578,19 @@ is `(n+1)`-solid, so is the ultrapower, and `π` preserves `p_{n+1}`.
 
 Call an extender `E` over `M` *`λ`-complete* (Definition 8.11) when for every sequence
 `⟨(a_i, X_i) | i < λ⟩` with `X_i ∈ E_{a_i}` there is an order-preserving map `τ` from `⋃_i a_i`
-into the ordinals with `τ''a_i ∈ X_i` for every `i < λ`. Prove **Lemma 8.12**, **Corollary 8.13**
-(if `E` is `ℵ₀`-complete, then `Ult_0(M; E)` is well-founded, and so is `Ult_n(M; E)` for every
-`n` for which it is defined, that is, with `M` `n`-sound and `σ(E) ≤ ρ_n(M)`) and
-**Lemma 8.14**: if `θ` is regular, `π : H̄ → H_θ` is elementary and not the
-identity with `H̄` transitive and closed under `λ`-sequences, `κ = crit π` (so `λ < κ`), `M` is
-acceptable, `ρ` is regular in `M` with `H_ρ^M ⊆ H̄`, and `ν = sup π''ρ`, then the
-`(κ, ν)`-extender derived from `π↾H_ρ^M` (§4.1) is `λ`-complete.
+into the ordinals with `τ''a_i ∈ X_i` for every `i < λ`. Prove:
+
+- **Lemma 8.12**: if `M` is acceptable, `E` is a `(κ, ν)`-extender over `M` and `λ < |κ|` is an
+  infinite cardinal, then `E` is `λ`-complete exactly when for every `Σ₀`-elementary substructure
+  `U` of `Ult_0(M; E)` of cardinality `λ` there is a `Σ₀`-elementary map `φ : U → M` with
+  `φ(π_E(x)) = x` whenever `π_E(x) ∈ U`;
+- **Corollary 8.13**: for such `M` and `E`, if `E` is `ℵ₀`-complete, then `Ult_0(M; E)` is
+  well-founded, and so is `Ult_n(M; E)` for every `n` for which it is defined, that is, with `M`
+  `n`-sound and `σ(E) ≤ ρ_n(M)`;
+- **Lemma 8.14**: if `θ` is regular, `π : H̄ → H_θ` is elementary and not the identity with `H̄`
+  transitive and closed under `λ`-sequences, `κ = crit π`, `λ < κ`, `M` is acceptable, `ρ > κ` is
+  regular in `M` with `H_ρ^M ⊆ H̄`, and `ν = sup π''ρ`, then the `(κ, ν)`-extender derived from
+  `π↾H_ρ^M` (§4.1) is `λ`-complete.
 
 *Needs:* TransitiveModelsAndAbsoluteness §0.4; §4.2.
 
@@ -586,14 +600,27 @@ Layer 4 uses Layers 1–3 and TransitiveModelsAndAbsoluteness §§0.4, 4.1.
 
 ## Layer 5: the fine structure of `L`
 
-### 5.1 Every `J_α` is acceptable and sound
+### 5.1 Every `J_α` is acceptable, sound and solid
 
 Prove **Lemmas 9.1 and 9.2**: for every limit ordinal `α`, `J_α` (with the empty predicate) is
 acceptable and sound (`isAcceptable_jensen` states acceptability). Route: simultaneous induction
 on `α`, using soundness of `J_α` to prove acceptability of `J_{α+ω}`, with condensation (§1.4) and
 downward extension (§3.1).
 
-*Needs:* §§1.4–1.5, 2.3–2.4, 3.1.
+Prove that every `J_α` is *solid*: `n`-solid (§2.6) for every `n > 0`. Schindler–Zeman's proof of
+Theorem 9.5 uses this when it puts the standard witnesses of the reducts `J_α^k` into the range of a
+hull. Route, given the soundness of `J_α`: first, `p_1(J_α^k) = p_{k+1}(J_α)(k)`, by the minimality
+of the standard parameters and Corollary 6.5. Let `N = J_α^k` and `ν ∈ p_1(N)`. By condensation
+(§1.4) and downward extension (§3.1, Lemmas 5.8–5.10), `W^{ν,p_1(N)}_N = J_ᾱ^{k,p̄}` for a limit
+`ᾱ ≤ α` and some `p̄ ∈ R^k_{J_ᾱ}`, with a `Σ₁`-elementary `σ̃ : J_ᾱ → J_α` sending `p̄` to
+`p_k(J_α)`. If `ᾱ < α`, the witness is in `J_α`, of cardinality `|ν| < ρ_k(J_α)` there, so it is in
+`J_{ρ_k(J_α)}` (Corollary 1.27). If `ᾱ = α`, then `p̄ = p_k(J_α)`, since `σ̃` moves no ordinal down
+and `p_k(J_α)` is `<*`-least; so the witness is `N` itself, and `N` is the `Σ₁` hull of `ν` and the
+preimage `r` of `p_1(N) \ (ν+1)` under the collapse. Then `p_1(N)` is `Σ₁`-definable over `N` from
+`r` and ordinals below `ν`, which gives a good parameter of `N` that is `<*`-below `p_1(N)`, against
+its minimality.
+
+*Needs:* §§1.4–1.5, 2.3–2.4, 2.6, 3.1.
 
 ### 5.2 `Σ_n` uniformization
 
@@ -601,8 +628,9 @@ Prove **Jensen's uniformization theorem** (Jensen, Theorem 3.1): for every limit
 every `n ≥ 1`, every relation `R ⊆ J_α × J_α` that is `Σ_n^{J_α}` is uniformized by a partial
 function `f` that is `Σ_n^{J_α}`: `f(x)` is defined exactly when `R(x, y)` for some `y`, and then
 `R(x, f(x))` (`exists_sigma_uniformization`). Prove the consequence that `J_α` has a `Σ_n` Skolem
-function that is `Σ_n^{J_α}`, and that the `Σ_n` hull in `J_α` of a set `X` is the image of
-`ω × X^{<ω}` under it.
+function that is `Σ_n^{J_α}` in a parameter `q`, and that the `Σ_n` hull in `J_α` of a set `X`
+with `q ∈ X` is the image of `ω × X^{<ω}` under it; for `n = 1` the function `h_{J_α}` of §1.3
+needs no parameter.
 
 Route (Jensen, §3). Let `p ∈ R^{n-1}_{J_α}` and `N = J_α^{n-1,p}`. By Lemma 5.4 every element of
 `J_α` is `h^{n-1}(i, z)` for some `i ∈ ω` and `z ∈ N` (for `n = 1`, `h^0` is the identity and `N`
@@ -638,8 +666,9 @@ Prove it in two steps.
   `σ(ν̄) = ν` when `ν̄ ∈ J_{α(ν̄)}`; such a `σ` is unique. Prove that `D_ν` is closed, that
   `D_ν̄ = D_ν ∩ ν̄` for `ν̄ ∈ D_ν`, and that `D_ν` is unbounded in `ν` when `cf ν > ω`
   (Claim 1, by interpolation, Lemma 8.8, through a countable hull containing the standard
-  witnesses of §2.6). From the `D_ν` define by recursion `C_ν ⊆ ν` closed of order type at most
-  `κ`, for `ν ∈ S`, coherent at its limit points (Claim 3).
+  witnesses of §2.6 of the reducts `J_{α(ν)}^k`, `k ≤ n(ν)`, which are elements of these reducts by
+  the solidity of `J_{α(ν)}` (§5.1)). From the `D_ν` define by recursion `C_ν ⊆ ν` closed of order
+  type at most `κ`, for `ν ∈ S`, coherent at its limit points (Claim 3).
 - **Full `□_κ`** from the restricted family, by the argument of Devlin, *Constructibility*,
   pp. 158ff., as cited by Schindler–Zeman (Jech, Chapter 27, presents the theorem).
 
@@ -663,8 +692,8 @@ condensation for `J`-structures, acceptability, projecta, standard codes and red
 good and standard parameters, soundness and solidity, `rΣ_{n+1}` elementary maps and
 `n`-embeddings, the downward and upward extension of embeddings, extenders over acceptable
 structures, the fine ultrapowers `Ult_0` and `Ult_n` with their preservation and well-foundedness
-theorems, the acceptability and soundness of every `J_α`, `Σ_n` uniformization over `J_α`, and `□`
-under `V = L`.
+theorems, the acceptability, soundness and solidity of every `J_α`, `Σ_n` uniformization over
+`J_α`, and `□` under `V = L`.
 
 Condensation for the levels `L_α`, for `Σ₁`-elementary substructures of limit levels, is
 AdmissibleSets §2.4, and the class `L`, its well-order and GCH are ConstructibleUniverse; §1.6
@@ -714,9 +743,10 @@ Outside this roadmap:
 
 - R. Schindler and M. Zeman, *Fine structure*, in Handbook of Set Theory, M. Foreman and
   A. Kanamori (eds.), Springer, 2010, pp. 605–656,
-  [doi:10.1007/978-1-4020-5764-9_10](https://doi.org/10.1007/978-1-4020-5764-9_10); preprint at
-  https://ivv5hpp.uni-muenster.de/u/rds/finestructure.pdf, whose numbering of Definitions, Lemmas
-  and Theorems is the one cited.
+  [doi:10.1007/978-1-4020-5764-9_10](https://doi.org/10.1007/978-1-4020-5764-9_10); draft of
+  11 September 2006 on Zeman's page,
+  https://webapps.math.uci.edu/~mzeman/RTG-2010/GSS-2012/finestructure.pdf, whose numbering of
+  Definitions, Lemmas and Theorems is the one cited.
 - R. B. Jensen, *The fine structure of the constructible hierarchy*, Ann. Math. Logic 4 (1972),
   229–308, [doi:10.1016/0003-4843(72)90001-0](https://doi.org/10.1016/0003-4843(72)90001-0):
   Lemma 1.8 (the basis), Theorem 3.1 (`Σ_n` uniformization), Theorem 5.2 (`□` in `L`), as cited

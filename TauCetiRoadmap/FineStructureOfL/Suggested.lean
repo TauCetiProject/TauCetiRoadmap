@@ -28,10 +28,11 @@ are not statable at the pins:
   numbers and of finite assignments by sets, which neither Mathlib nor Tau Ceti has. Its
   consequence for one formula at a time, uniformly in `α`, is
   `exists_uniform_sigma_one_uniformization`.
-- The soundness of every `J_α` (README 5.1), the extension of embeddings (README Layer 3) and the
-  fine ultrapowers (README Layer 4): they need `J`-structures with a predicate and the reducts
-  `M^{n,p}`, structures for the language `set⁺` with one predicate of README 0.4, which the
-  pins lack; the fine ultrapowers also need extenders over such structures.
+- The soundness and solidity of every `J_α` (README 5.1), the extension of embeddings (README
+  Layer 3) and the fine ultrapowers (README Layer 4): they need `J`-structures with a predicate and
+  the reducts `M^{n,p}`, structures for the language `set⁺` with one predicate of README 0.4, which
+  the pins lack; solidity also needs the standard witnesses, collapses of hulls of such structures,
+  and the fine ultrapowers extenders over such structures.
 -/
 
 @[expose] public section
