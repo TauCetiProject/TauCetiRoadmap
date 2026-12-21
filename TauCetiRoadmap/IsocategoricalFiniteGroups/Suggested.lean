@@ -23,6 +23,9 @@ twists of group algebras, their minimal triangular support, the transgression
 `H²(A^∨, kˣ)^K → H²(K, A)`, and the resulting extension group `G_b`. Those
 assembled carriers are absent at the pins and remain roadmap targets; this
 file does not replace them by an arbitrary relation on groups.
+Sections 4.2–4.3 also need the assembled twisted-Hopf and categorical-isomorphism
+carriers, the quantified Hopf-isomorphism factorization and the strong-rigidity
+comparison of triangular structures; those headlines remain roadmap targets.
 
 The consequence contracts below are statable without those assembled
 carriers. Their `sorry` bodies are explicit roadmap obligations.
@@ -173,12 +176,13 @@ theorem affineSymplectic_nonrigid (n : ℕ) (hn : 3 ≤ n) :
     ¬ CategoricallyRigid ℂ (AffineSymplectic n) := by
   sorry
 
-/-- Headline existence contract: a finite nonrigid group exists over ℂ.
+/-- Consequence/sanity check: the explicit family gives a finite nonrigid group over ℂ.
 Etingof–Gelaki, arXiv v1, Theorem 1.2; the specific family is
 `affineSymplectic_nonrigid` and README §3. -/
 theorem exists_nonrigid : ∃ (G : Type) (_ : Group G) (_ : Fintype G),
     ¬ CategoricallyRigid ℂ G := by
-  sorry
+  exact ⟨AffineSymplectic 3, inferInstance, inferInstance,
+    affineSymplectic_nonrigid 3 (by decide)⟩
 
 /-- Headline contract: prime-to-order isocategoricality agrees with the
 characteristic-zero case. Etingof–Gelaki, arXiv v1, Theorem 3.10. -/
