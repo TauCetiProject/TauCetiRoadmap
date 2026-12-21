@@ -289,7 +289,7 @@ critical points (§1, p. 172), introducing critical points (§2, p. 180), the tw
 (§3, p. 184), the butterfly and the elliptic umbilic (§4, p. 199) and the elimination of dovetails
 (§5, p. 206).
 
-*Needs:* §§2.1–2.3; CerfTheory §§1.3, 3.2a, 3.4; WhiteheadTorsionAndSCobordism §§5.1–5.3.
+*Needs:* §§2.1–2.3; CerfTheory §§1.3, 3.2a, 3.4; the WhiteheadTorsionAndSCobordism roadmap §§5.1–5.3.
 
 **Checks.**
 - The swallowtail lemma deforms, rel its ends, a graphic in which a birth and a death of
@@ -388,7 +388,7 @@ multi-level words, §2, p. 98), the presentations of `Wh₂` and the constructio
 their invariance (Chapter IV, §§2–3, pp. 131–171). Prove that Σ is a surjective homomorphism for
 `dim M ≥ 5` (main theorem, p. 11).
 
-*Needs:* §§1.2, 2.3–2.4, 4.1; WhiteheadTorsionAndSCobordism §§5.1–5.3; CerfTheory §3.2a.
+*Needs:* §§1.2, 2.3–2.4, 4.1; CerfTheory §3.2a; the WhiteheadTorsionAndSCobordism roadmap §§5.1–5.3.
 
 ### 4.3 The second obstruction and the exact sequence
 
