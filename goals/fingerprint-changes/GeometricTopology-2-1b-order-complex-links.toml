@@ -1,32 +1,32 @@
-# GeometricTopology Layer 2's Dependencies paragraph now also names Layer 11.1b, for the order
-# complexes used by the new §2.1b. No statement of Layer 2, §2.1, §2.2 or §2.3 changes, and none
-# of them gains or loses a result it rests on.
+# GeometricTopology Layer 2's Dependencies paragraph now also names Layers 11.1 and 11.1a, for the
+# link pairs of §2.1a, and Layer 11.1b, for the order complexes of the new §2.1b. No statement of
+# Layer 2, §2.1, §2.2 or §2.3 changes, and none of them gains or loses a result it rests on.
 
 [[section]]
 key = "GeometricTopology.Layer2"
 from_fp = "903477317b7a"
-to_fp = "bea50d1ee922"
+to_fp = "861805dba060"
 fp_rule = 1
 kind = "editorial"
 
 [[section]]
 key = "GeometricTopology.2.1"
 from_fp = "2fcaf50bfff8"
-to_fp = "42e2099e8d43"
+to_fp = "aaa093b75d7e"
 fp_rule = 1
 kind = "editorial"
 
 [[section]]
 key = "GeometricTopology.2.2"
 from_fp = "f7b84b4cb2bc"
-to_fp = "d6357384843a"
+to_fp = "0363691ed491"
 fp_rule = 1
 kind = "editorial"
 
 [[section]]
 key = "GeometricTopology.2.3"
 from_fp = "43baba336e49"
-to_fp = "f1530439ed77"
+to_fp = "2da8951b2e7f"
 fp_rule = 1
 kind = "editorial"
 

@@ -1390,9 +1390,9 @@ trefoil as the PL negative control and the cone on the unknot as its positive co
 Tau Ceti's locally flat embeddings, bicollars, Brown bicollaring and annulus statement;
 Layer 11.2 for the three-dimensional case of the annulus theorem; Tau Ceti's Schoenflies
 theorem on `S²` for comparison in dimension two.
-Also Layer 1.1 for the boundary manifold, Layer 1.6 for PL maps and Layer 11.1b for the order
-complexes of §2.1b; Tau Ceti's smooth, neat and polygonal local flatness, two-sided bicollaring,
-collar theorem and `TauCeti.filledHull`;
+Also Layer 1.1 for the boundary manifold, Layer 1.6 for PL maps, Layers 11.1 and 11.1a for the
+link pairs of §2.1a and Layer 11.1b for the order complexes of §2.1b; Tau Ceti's smooth, neat and
+polygonal local flatness, two-sided bicollaring, collar theorem and `TauCeti.filledHull`;
 Mathlib's `Topology.IsEmbedding` API; Tau Ceti's van Kampen theorem for the trefoil group. The
 high-dimensional route of the annulus theorem, Kirby's stable homeomorphism theorem and
 Kirby–Siebenmann normal bundles, lies outside this roadmap and outside GeometricTopology, Part II.
