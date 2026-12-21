@@ -32,6 +32,7 @@ spaces, and on [CerfTheory](../CerfTheory/README.md) for ordered handle decompos
 function and the single handle moves. It feeds the PseudoIsotopy roadmap, which consumes the
 handle chain complex, the Whitney trick with fundamental group and handle trading of Layer 5.
 
+Layer 0 states the facts about cell-like maps and Hilbert cube manifolds that Layer 4 uses.
 Layer 1 defines the Whitehead group and computes it for the trivial group, torsion-free abelian
 groups and `ℤ/5`. Layer 2 defines the torsion of a based acyclic chain complex over a ring and
 proves its algebraic properties. Layer 3 builds the torsion of CW pairs and homotopy equivalences
@@ -83,6 +84,48 @@ group and proves the s-cobordism theorem with its realization and classification
    complex of any handle decomposition of W on `M₀`. Base points and identifications of
    fundamental groups are along paths; the conjugation action is trivial on `Wh` (§1.1), so the
    torsion is independent of these choices.
+
+## Layer 0: cell-like maps and Hilbert cube manifolds
+
+This layer states the facts about cell-like maps and Hilbert cube manifolds that Layer 4 uses.
+They belong to the roadmaps CellLikeMapsAndNearHomeomorphisms (its Layers 1 and 3),
+HilbertCubeAndZSets (its Layer 1) and HilbertCubeManifolds (its Layers 1, 3 and 4).
+
+### 0.1 Cell-like maps and near-homeomorphisms
+
+Spaces are metrizable, maps are continuous, and metric ANRs are those of AlgebraicTopology §8.11.
+A map `f : X → Y` is a *near-homeomorphism* when for every open cover `𝒰` of Y there is a
+homeomorphism `h : X ≃ₜ Y` such that for each x some member of `𝒰` contains `f x` and `h x`; for
+compact metric X and Y this says that f is a uniform limit of homeomorphisms. A compact space K is
+*cell-like* when it is nonempty and every map from K to a metric ANR is null-homotopic, and a map
+is *cell-like* when it is proper and surjective and its fibres are cell-like. Prove that a compact
+contractible space is cell-like, by composing a contraction with the map, and that for a cell-like
+f and a space K the product `f × id_K` is cell-like, its fibres being those of f times a point.
+
+*Needs:* Mathlib `Homeomorph`, `IsProperMap`, `ContinuousMap.Nullhomotopic`, `ContractibleSpace`;
+AlgebraicTopology §8.11.
+
+### 0.2 Hilbert cube manifolds
+
+The Hilbert cube is `Q = ℕ → unitInterval` with the product topology. A *Q-manifold* is a second
+countable Hausdorff space in which every point has an open neighbourhood homeomorphic to an open
+subset of Q (a `ChartedSpace Q` structure). Prove:
+
+- `Q × Q` is homeomorphic to Q, by regrouping the coordinates along a bijection `ℕ ⊕ ℕ ≃ ℕ`;
+- Q is a metric ANR: `x ↦ (((n + 1) x n + 1) / 2)ₙ` is a homeomorphism onto Q from the compact
+  convex subset `{x | ∀ n, |x n| ≤ 1 / (n + 1)}` of `ℓ²`, to which maps from closed subsets of
+  metric spaces extend by Dugundji's theorem (AlgebraicTopology §8.11);
+- **Edwards's theorems**: if M is a Q-manifold and `π : M → X` is a cell-like map onto a locally
+  compact metric ANR, then `π × id_Q : M × Q → X × Q` is a near-homeomorphism; and `X × Q` is a
+  Q-manifold for every locally compact separable metric ANR X (Toruńczyk, *On CE-images of the
+  Hilbert cube and characterization of Q-manifolds*, p. 31 and §1, (F), p. 34, where both are
+  stated as Edwards's, with references to Chapman's *Lectures on Hilbert cube manifolds*, §§43–44).
+
+*Needs:* §0.1; Mathlib `unitInterval`, `ChartedSpace`, `lp`; AlgebraicTopology §8.11.
+
+**Checks.**
+- For the Cantor set C, `C × Q` is not a Q-manifold: its components `{c} × Q` are not open, while
+  Q is locally connected. The ANR hypothesis of Edwards's second theorem is needed.
 
 ## Layer 1: the Whitehead group
 
@@ -340,34 +383,27 @@ Prove:
 
 ### 4.1 Hilbert cube manifolds
 
-The Hilbert cube is `Q = ∏_{n ∈ ℕ} [0, 1]` with the product topology (Mathlib's
-`ℕ → unitInterval`), with the Z-sets of HilbertCubeAndZSets (Conventions and §2.2) and the
-Q-manifolds of HilbertCubeManifolds (§1.1). This layer uses from those roadmaps the
-homeomorphisms `Q × Q ≅ Q` and `Q × [0, 1] ≅ Q` (HilbertCubeAndZSets §1.1), Anderson's
-homeomorphism extension theorem for Z-sets of Q and the homogeneity of Q (HilbertCubeAndZSets
-§§3.1 and 3.2), and Edwards's theorem that `X × Q` is a Q-manifold for every compact ANR X
-(HilbertCubeManifolds §4.2). Prove that for every finite CW complex X, `X × Q` is a compact
-Q-manifold: X is a compact ANR, by induction on the number of cells, since a closed disc is an AR
-and its boundary sphere an ANR (AbsoluteRetractsAndExtensors §§1.2 and 3.1), and attaching a cell
-to a compact ANR along a map of its boundary sphere gives a compact ANR
-(AbsoluteRetractsAndExtensors §3.4, adjunction spaces).
+The Hilbert cube Q and Q-manifolds are those of §0.2. Prove that for every finite CW complex X,
+`X × Q` is a compact Q-manifold: X embeds in some `ℝⁿ` as a retract of an open neighbourhood
+(Hatcher, *Algebraic Topology*, Corollary A.10, p. 527), so X is a compact metric ANR, since open
+subsets of `ℝⁿ` are metric ANRs and a retract of an ANE is an ANE (AlgebraicTopology §8.11, with
+ANR ⇔ ANE); Edwards's second theorem (§0.2) then applies.
 
-*Needs:* Mathlib `unitInterval`, `Topology.CWComplex`; HilbertCubeAndZSets §§1.1, 2.2, 3.1 and
-3.2; HilbertCubeManifolds §§1.1 and 4.2; AbsoluteRetractsAndExtensors §§1.2, 3.1 and 3.4.
+*Needs:* §0.2; Mathlib `Topology.CWComplex`; AlgebraicTopology §8.11.
 
 ### 4.2 Cell-like maps and simple homotopy equivalences
 
 Prove that for an elementary collapse `K → L` of finite CW complexes, the induced
-`K × Q → L × Q` is homotopic to a homeomorphism: the retraction `K → L` of the collapse is
-cell-like, its fibres being compact and contractible (CellLikeMapsAndNearHomeomorphisms §§3.1
-and 3.2), so its product with `id_Q` is a cell-like map between compact Q-manifolds (§4.1), hence
-a near-homeomorphism (HilbertCubeManifolds §3.1, its corollary for maps between Q-manifolds), and
-a homeomorphism close enough to it is homotopic to it (AbsoluteRetractsAndExtensors §2.3). Deduce
-that for a simple homotopy equivalence `f : X → Y` of finite CW complexes, `f × id_Q` is
-homotopic to a homeomorphism.
+`K × Q → L × Q` is homotopic to a homeomorphism: the retraction `r : K → L` of the collapse is
+cell-like, its fibres being compact and contractible (§0.1), so `r × id_Q` is a cell-like map from
+the compact Q-manifold `K × Q` (§4.1) onto `L × Q`, a compact metric ANR as a product of two
+(§§0.2 and 4.1, AlgebraicTopology §8.11). By Edwards's first theorem (§0.2), `r × id_Q × id_Q` is
+a near-homeomorphism, hence so is `r × id_Q`, through `Q × Q ≅ Q` (§0.2) on both sides; and a
+homeomorphism close enough to it is homotopic to it, as close maps into a metric ANR are
+(AlgebraicTopology §8.11). Deduce that for a simple homotopy equivalence `f : X → Y` of finite CW
+complexes, `f × id_Q` is homotopic to a homeomorphism.
 
-*Needs:* §§3.3, 4.1; HilbertCubeManifolds §§1.1 and 3.1; CellLikeMapsAndNearHomeomorphisms §§1.1,
-3.1 and 3.2; AbsoluteRetractsAndExtensors §2.3.
+*Needs:* §§0.1, 0.2, 3.3, 4.1; AlgebraicTopology §8.11.
 
 ### 4.3 Chapman's theorem
 
@@ -588,12 +624,11 @@ It does not own: K₁ of a ring, elementary matrices, Whitehead's lemma and `K�
 resolution theorem and the polynomial and Laurent invariance of noetherian `G₀`
 (GeneralAlgebraicKTheory); CW complexes, cellular chains, lifted CW structures on covers and CW
 type of manifolds (AlgebraicTopology); ordered handle decompositions,
-handle moves and Cerf's one-parameter theory (CerfTheory); the Hilbert cube, its Z-sets, its
-homogeneity and Anderson's homeomorphism extension theorem (HilbertCubeAndZSets); Q-manifolds,
-the theorem that cell-like maps between them are near-homeomorphisms and Edwards's theorem for
-compact ANRs (HilbertCubeManifolds); cell-like maps and near-homeomorphisms
-(CellLikeMapsAndNearHomeomorphisms); absolute neighbourhood retracts
-(AbsoluteRetractsAndExtensors); field-valued Reidemeister torsion and its dynamical applications
+handle moves and Cerf's one-parameter theory (CerfTheory); metric absolute neighbourhood retracts
+and Dugundji's extension theorem (AlgebraicTopology §8.11); the theory of cell-like maps, of the
+Hilbert cube and its Z-sets and of Q-manifolds (CellLikeMapsAndNearHomeomorphisms,
+HilbertCubeAndZSets and HilbertCubeManifolds), of which Layer 0 states only what Layer 4 uses;
+field-valued Reidemeister torsion and its dynamical applications
 (Tau Ceti and MorseNovikov); the classification of lens spaces up to diffeomorphism, and up to
 homeomorphism in dimension three (GeometricTopologyPartII); pseudo-isotopy and higher simple
 homotopy theory (the PseudoIsotopy roadmap); the PL h- and s-cobordism theorems in dimensions at
@@ -614,7 +649,8 @@ their simple decorations are outside this roadmap; their s-decorations consume L
 `HomologicalComplex.mappingCone`, `Homotopy`, `ShortComplex.ShortExact`, `Topology.CWComplex`,
 `Topology.RelCWComplex`, `IsCoveringMap`, `FundamentalGroup`, `ContinuousMap.HomotopyEquiv`,
 `LaurentPolynomial`, `IsNoetherianRing`, `IsMulTorsionFree`, `unitInterval`,
-`ModelWithCorners.boundary`, `modelWithCornersEuclideanHalfSpace`, `Diffeomorph`.
+`ModelWithCorners.boundary`, `modelWithCornersEuclideanHalfSpace`, `Diffeomorph`, `Homeomorph`,
+`IsProperMap`, `ContinuousMap.Nullhomotopic`, `ContractibleSpace`, `ChartedSpace`, `lp`.
 
 ### From Tau Ceti
 
@@ -640,6 +676,9 @@ global dimension), for §1.3.
 §§4.1–4.3 (cellular chains, differentials, comparison, lifted CW structures on covers), §4.5
 (cofibrations and CW transport), §5.8 (pointed covers), §§7.1–7.3 (Euler characteristic), §8.5
 and §8.18 (Whitehead's theorem, with local coefficients), §8.7 (CW type of compact manifolds).
+§8.11 (metric ANRs and ANEs, ANR ⇔ ANE, Dugundji's extension theorem into convex subsets of
+normed spaces, open subsets and finite products of ANRs, close maps into an ANR are homotopic),
+for Layers 0 and 4.
 
 ### From TauCetiRoadmap.CerfTheory
 
@@ -651,30 +690,6 @@ slides), §3.5 (realization of handle decompositions by Morse data).
 
 §1.1 (collars), §§1.3, 1.3.1 (handle attachment, Morse functions on triads), §1.5 (tubular
 neighbourhoods), §3.3 (isotopy extension), §11.3 (smooth triangulations), §11.5 (collapse).
-
-### From TauCetiRoadmap.HilbertCubeAndZSets
-
-The Hilbert cube `ℕ → unitInterval` and its Z-sets (Conventions), §1.1 (the homeomorphisms
-`Q × Q ≅ Q` and `Q × [0, 1] ≅ Q`), §2.2 (Z-sets in ANRs), §3.1 (Anderson's homeomorphism
-extension theorem) and §3.2 (homogeneity), for §4.1.
-
-### From TauCetiRoadmap.HilbertCubeManifolds
-
-§1.1 (Q-manifolds, which are ANRs), §3.1 (a cell-like map between Q-manifolds is a
-near-homeomorphism) and §4.2 (Edwards's theorem: `X × Q` is a Q-manifold for every compact ANR X),
-for §§4.1–4.2.
-
-### From TauCetiRoadmap.CellLikeMapsAndNearHomeomorphisms
-
-§1.1 (near-homeomorphisms, uniform limits of homeomorphisms in the compact case), §3.1 (a compact
-contractible metrizable space is cell-like) and §3.2 (cell-like maps and their products), for
-§4.2.
-
-### From TauCetiRoadmap.AbsoluteRetractsAndExtensors
-
-§1.2 (closed balls are ARs), §2.3 (close maps into an ANR are homotopic), §3.1 (manifolds, in
-particular spheres, are ANRs) and §3.4 (a compact adjunction space of ANRs along a closed ANR is an
-ANR), for §§4.1–4.2.
 
 ## References
 
@@ -703,6 +718,11 @@ ANR), for §§4.1–4.2.
 - T. A. Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)
   488–497, and *Lectures on Hilbert cube manifolds*, CBMS Regional Conf. Ser. Math. 28, AMS
   (1976): Layer 4.
+- H. Toruńczyk, [*On CE-images of the Hilbert cube and characterization of
+  Q-manifolds*](https://eudml.org/doc/211103), Fund. Math. 106 (1980) 31–40: Edwards's theorems,
+  p. 31 and §1, (F), p. 34 (§0.2).
+- A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002): Appendix, Corollary A.10,
+  p. 527 (§4.1).
 - C. Moraga Ferrándiz, [*The s-cobordism theorem seen as a particular case of Latour's
   theorem*](https://arxiv.org/abs/1312.2564v2), arXiv:1312.2564v2: §1, Theorem 1 (functional
   formulation of the s-cobordism theorem) and footnote 1, p. 1 (W is a product exactly when the
