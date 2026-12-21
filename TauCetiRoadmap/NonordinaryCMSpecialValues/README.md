@@ -645,7 +645,7 @@ For `K = Q(√−7)` (`D = 7`), tower prime `23`, valuation prime `5`: `D^{1/4} 
 
 ### Dependencies
 
-AL.1; AnalyticNumberTheoryPartI §2.3a; ComplexMultiplicationAndExplicitReciprocity §1.2; EllipticCurves Layers 1–2; AutomorphicPadicLFunctionsPartII §§5.1, 6.1–6.2, 8.5; PadicMeasuresIwasawaAlgebras §§1.7, 4.3, 4.5; GlobalNumberFields Layer 10; Tau Ceti `HeckeCharacter`.
+AutomorphicLFunctionsAndLocalFactors §§AL.1.3.4 and AL.1.3.5; AnalyticNumberTheoryPartI §2.3a; ComplexMultiplicationAndExplicitReciprocity §1.2; EllipticCurves Layers 1–2; AutomorphicPadicLFunctionsPartII §§5.1, 6.1–6.2, 8.5; PadicMeasuresIwasawaAlgebras §§1.7, 4.3, 4.5; GlobalNumberFields Layer 10; Tau Ceti `HeckeCharacter`.
 
 ## Layer 5: Unit values in the canonical family
 

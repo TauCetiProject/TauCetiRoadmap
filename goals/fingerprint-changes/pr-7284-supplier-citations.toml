@@ -74,7 +74,7 @@ roadmap = "EndoscopicTransferAndUnitaryTraceComparison"
 kind = "editorial"
 fp_rule = 1
 sections = 86
-digest = "6d1c679fd0ec4ac8f133e5c242388b2eda980da1ec23ce1a73d2a142bac5405c"
+digest = "cb0d5b742fecffd6ebc9d77a277012770c4fec4ad15f47b1b43f6e67d1ddaf02"
 
 [[roadmap]]
 roadmap = "ExceptionalThetaCorrespondencesForG2"
@@ -178,8 +178,8 @@ digest = "3234dca7f76be21c2456ac34af30a1fe511ff5ea84ed702759124e32fad5b808"
 roadmap = "NonordinaryCMSpecialValues"
 kind = "editorial"
 fp_rule = 1
-sections = 38
-digest = "17302eb683251319d2c175168ccd30270b638b37c04df8ae0f450b8ae12e147c"
+sections = 48
+digest = "1470859c28167e9dd4a3eaa40219c53b6f4c2fbbc35f627786573dd40640596f"
 
 [[roadmap]]
 roadmap = "PeriodsAndSpecialValues"
