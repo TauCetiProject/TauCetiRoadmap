@@ -1,4 +1,5 @@
 import Mathlib.RepresentationTheory.FDRep
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 import Mathlib.CategoryTheory.EpiMono
 import Mathlib.GroupTheory.Sylow
@@ -13,30 +14,22 @@ literal retract-of-an-induced-module definition of relative projectivity, its
 minimal-subgroup vertex predicate, and restriction to a Sylow normalizer.
 
 The Layer 0 vertex, Sylow-vertex and Green statements below are explicit
-unfinished theorem targets. Each has an admitted proof; none is a proved
-classification result. Their field, indecomposability and vertex hypotheses
+theorem statements. Their field, indecomposability and vertex hypotheses
 remain explicit. The existing `of_iso` proof is only a transport sanity check.
 
-Later headlines require the following explicit carrier work:
-* 1.1: identify the underlying linear map of an `FDRep` morphism and define
-  negligibility by the trace pairing; then state the index restriction
-  implication. This direct trace definition may be available at the pins;
-  its declaration path and elaboration remain to be audited.
-* 1.2: an actual negligible-quotient category of `FDRep`, its quotient tensor
-  functor, and the descended `sylowNormalizerRestriction` with the commuting
-  square. This file constructs none of these quotient carriers.
-* 2.3: a symmetric tensor `Ver_p⁺` model, coherent action and cocycle data,
-  the corresponding central extension with parity, and the Deligne product
-  with `Rep_k(L̃,z)`, together with equivalence interfaces.
-* 3.1: the symmetric-group restriction functor and its index-criterion
-  descent, in addition to the product carriers of 2.3. A Sylow-normalizer
-  restriction alone does not provide this functor.
-* 4.1: the abelian Deligne envelope at integral parameter, the generated
-  ultraproduct model and its negligible quotient, and the two-factor
-  restriction functor; also the parity supergroup Deligne-product carrier.
-These are missing from this acceptance file, not claims that the pinned
-libraries cannot state them. These missing carriers remain part of the roadmap; elaborating the
-Layer 0 statements does not construct them.
+Section 1.1 is stated below using the ordinary linear trace of FDRep morphisms.
+Later headlines use additional category constructions:
+* 1.2: the ideal of trace-negligible FDRep morphisms, the quotient tensor
+  functor and descended restriction with its commuting square. The trace
+  predicate below alone does not construct the ideal or its tensor quotient.
+* 2.3: the Verlinde model, coherent action, factor set, central extension,
+  parity representation category and their symmetric tensor product.
+* 3.1: symmetric-group restriction and its index descent, with the product
+  carriers of 2.3; for p=2,3 the subgroup is already the Sylow normalizer.
+* 4.1: the abelian Deligne envelope, generated ultraproduct model and trace
+  quotient, the two-factor restriction, and products allowing infinitely
+  many simple classes. The finite-category product does not cover this case.
+The corresponding README units own these constructions and their interfaces.
 -/
 
 namespace TauCetiRoadmap.ModularRepresentationSemisimplification
@@ -76,8 +69,21 @@ noncomputable def sylowNormalizerRestriction {p : ℕ} (P : Sylow p G) :
     FDRep k G ⥤ FDRep k (Subgroup.normalizer (P : Set G)) :=
   Action.res (FGModuleCat k) (Subgroup.normalizer (P : Set G)).subtype
 
-/-- Candidate Green decomposition, including the exclusion condition on every
-indecomposable retract of the remainder. No claim of existence is made. -/
+/-- A morphism is negligible when its trace pairing with every reverse morphism
+vanishes; EO Proposition 4.1. -/
+def IsNegligible {X Y : FDRep k G} (f : X ⟶ Y) : Prop :=
+  ∀ g : Y ⟶ X, LinearMap.trace k X (g.hom.hom.hom ∘ₗ f.hom.hom.hom) = 0
+
+/-- Restriction to a Sylow normalizer preserves trace-negligible morphisms;
+README §1.1, EO Proposition 4.1 and Corollary 3.23. -/
+theorem res_negligible [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
+    [IsAlgClosed k] (P : Sylow p G) {X Y : FDRep k G}
+    (f : X ⟶ Y) (hf : IsNegligible f) :
+    IsNegligible ((sylowNormalizerRestriction (k := k) P).map f) := by
+  sorry
+
+/-- Green decomposition, including the exclusion condition on every
+indecomposable retract of the remainder. -/
 def GreenDecomposition [Finite G] {p : ℕ} (P : Sylow p G)
     (X : FDRep k G)
     (Y R : FDRep k (Subgroup.normalizer (P : Set G))) : Prop :=
@@ -88,7 +94,7 @@ def GreenDecomposition [Finite G] {p : ℕ} (P : Sylow p G)
     ¬ IsVertex Z ((P : Subgroup G).subgroupOf _)
 
 /-- Vertex existence, conjugacy and p-group structure; README §0.2,
-EO Proposition 4.5. This is an unfinished theorem target. -/
+EO Proposition 4.5.  -/
 theorem vertex_conjugacy [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
     (M : FDRep k G) (hM : Indecomposable M) :
     (∃ P, IsVertex M P) ∧
@@ -98,7 +104,7 @@ theorem vertex_conjugacy [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
   sorry
 
 /-- Nonzero field-valued dimension forces a Sylow vertex; README §0.3,
-EO Proposition 4.7. This is an unfinished theorem target. -/
+EO Proposition 4.7.  -/
 theorem sylow_vertex [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
     [IsAlgClosed k] (M : FDRep k G) (hM : Indecomposable M)
     (hd : (Module.finrank k M : k) ≠ 0) (P : Subgroup G) (hP : IsVertex M P) :
@@ -107,7 +113,7 @@ theorem sylow_vertex [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 /-- Green decomposition and uniqueness of its correspondent up to isomorphism;
 README §0.4, EO Theorem 4.8 restricted to the Sylow vertex P.
-This is an unfinished theorem target. -/
+ -/
 theorem green_existence_unique [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
     [IsAlgClosed k] (P : Sylow p G) (X : FDRep k G)
     (hX : Indecomposable X) (hv : IsVertex X (P : Subgroup G)) :
@@ -116,7 +122,7 @@ theorem green_existence_unique [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
   sorry
 
 /-- Injectivity on isomorphism classes of the Sylow-vertex Green correspondence;
-README §0.4. This is an unfinished theorem target. -/
+README §0.4.  -/
 theorem green_injective [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
     [IsAlgClosed k] (P : Sylow p G) (X X' : FDRep k G)
     (hX : Indecomposable X) (hX' : Indecomposable X')
@@ -127,7 +133,7 @@ theorem green_injective [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
   sorry
 
 /-- Surjectivity on isomorphism classes of the Sylow-vertex Green correspondence;
-README §0.4. This is an unfinished theorem target. -/
+README §0.4.  -/
 theorem green_surjective [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
     [IsAlgClosed k] (P : Sylow p G)
     (Y : FDRep k (Subgroup.normalizer (P : Set G))) (hY : Indecomposable Y)

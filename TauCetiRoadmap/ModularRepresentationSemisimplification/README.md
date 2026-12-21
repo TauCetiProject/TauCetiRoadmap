@@ -9,18 +9,17 @@ projectivity, vertices and Green correspondence. This roadmap develops that
 modular-representation layer, proves the normalizer equivalence, and then
 computes its cyclic-Sylow, symmetric-group and Deligne-category consequences.
 
-The construction of semisimplification is not repeated:
-`QuantumGroupsAtRootsOfUnity` §9.1 owns negligible morphisms and the general
-semisimplicity theorem. `TensorCategorySemisimplificationFunctoriality` owns
-the general descent criterion. Existing induction/restriction, Mackey,
-Sylow, equivariantization, modular-block, Verlinde, supergroup and Deligne
-category roadmaps supply their general frameworks; §§2.1, 2.2, 3.2 and
-4.1 below explicitly own the special inputs those suppliers do not state. This roadmap owns relative projectivity,
-module vertices and Green correspondence in the generality needed here; it
-does not rebuild Brauer correspondence or the cyclic-defect/Brauer-tree
-specialization.
+QuantumGroupsAtRootsOfUnity supplies the negligible ideal and general
+semisimplicity theorem; TensorCategorySemisimplificationFunctoriality supplies
+tensor-functor descent and compatibility with equivariantization. Existing
+induction, Mackey and Sylow theory supply the modular-representation interfaces.
 
-## Conventions and ownership boundary
+Layer 0 builds relative projectivity, vertices and Green correspondence.
+Layer 1 constructs the normalizer equivalence; Layers 2–3 develop the cyclic-Sylow
+coherence class and symmetric-group applications; Layer 4 constructs the
+abelian Deligne-envelope comparison.
+
+## Conventions
 
 - In Layers 0–3, `k` is algebraically closed of characteristic `p>0`, with
   `p` prime. Layer 4 works over `ℂ` and has its own hypotheses. All
@@ -56,7 +55,9 @@ retract definition to direct summands of group-algebra modules.
 
 The subgroup and induced object must remain explicit. An existential claim
 that `M` is merely projective as a `k[G]`-module is the special case `H=1`,
-not the definition. Source: [EO] Definition 4.4.
+not the definition.
+
+Source: [EO] Definition 4.4.
 
 `IsRelativelyProjective` uses the pinned finite-dimensional induction carrier
 `TauCeti.indFDRep`. The proved `IsRelativelyProjective.of_iso` is a sanity
@@ -73,8 +74,12 @@ under module isomorphism and group conjugation.
 
 Do not identify a module vertex with the defect group of its block. Existing
 block roadmaps deliberately construct defect groups through Brauer maps and
-relative traces without owning module vertices. *Needs:* §0.1. Source: [EO]
-Proposition 4.5 and Definition 4.6, pp.15–16; [A] Chapter III, §9.
+relative traces without owning module vertices.
+
+*Needs:* §0.1.
+
+Source: [EO]
+Proposition 4.5 and Definition 4.6, p.16; [A] Chapter III, §9.
 The EO vertex paragraph allows any characteristic-p field. Existence
 also uses finite subgroup minimality and relative G-projectivity; neither
 conjugacy nor p-group structure is a field of `IsVertex`.
@@ -93,8 +98,12 @@ divisible by `[P:P∩sHs⁻¹]`, hence zero in `k`.
 
 Use this to prove that an indecomposable module whose dimension is nonzero in
 `k` has Sylow `p`-subgroup vertex. The converse is not asserted: a module with
-Sylow vertex can still have zero dimension. *Needs:* §§0.1--0.2;
-RepresentationTheory/InductionRestriction §3.1. Source: [EO] Proposition 4.7, p.16, including its Mackey/Green proof;
+Sylow vertex can still have zero dimension.
+
+*Needs:* §§0.1--0.2;
+RepresentationTheory/InductionRestriction §3.1.
+
+Source: [EO] Proposition 4.7, pp.16–17, including its Mackey/Green proof;
 [G] Theorem 9 is cited indirectly through EO. Here “dimension nonzero”
 is `(Module.finrank k M : k) ≠ 0`, not positivity of its natural-number
 dimension. The nonzero indecomposable hypothesis is retained. The
@@ -117,7 +126,11 @@ isomorphism from that uniqueness.
 Only the Sylow-vertex instance needed below is owned here; a broader Green
 triple must separately assume the usual normalizer-containment hypotheses.
 The Brauer-tree application for a cyclic defect block remains with its
-specialized roadmap. *Needs:* §§0.1--0.3. Source: [EO] Theorem 4.8; [A]
+specialized roadmap.
+
+*Needs:* §§0.1--0.3.
+
+Source: [EO] Theorem 4.8; [A]
 Chapter III. The statement is restricted to `H=P`: for a broader vertex H≤N_G(P),
 the Green triple must additionally provide N_G(H)≤N_G(P). The raw
 EO formulation for every H≤N_G(P) is false, even over an algebraically
@@ -126,7 +139,11 @@ projective isomorphism classes). For our P, P is normal in N_G(P),
 so “vertex different from P” is equivalently “vertex not conjugate to P”.
 Uniqueness means uniqueness of the correspondent up to representation
 isomorphism; no canonical splitting or uniqueness of all remainders is
-asserted. EO pp.16–17 states the decomposition and uses this Sylow case.
+asserted. EO p.17 states the decomposition and uses this Sylow case.
+The three Green statements in Suggested.lean retain algebraic closedness
+as an explicit scope choice matching the later semisimplification applications;
+the Mackey and Krull–Schmidt correspondence itself holds over any
+field of characteristic p.
 
 ## Layer 1: the Sylow-normalizer equivalence
 
@@ -143,8 +160,12 @@ with the two quotient functors.
 Restriction does not preserve negligibility for an arbitrary subgroup whose
 index vanishes in `k`; the Sylow-normalizer index is an essential hypothesis.
 *Needs:* QuantumGroupsAtRootsOfUnity §9.1;
-TensorCategorySemisimplificationFunctoriality §4.3. Source: [EO]
+TensorCategorySemisimplificationFunctoriality §4.3.
+
+Source: [EO]
 Proposition 4.1 and Corollary 3.23.
+`IsNegligible` defines the native FDRep trace pairing; `res_negligible` states
+its preservation under `sylowNormalizerRestriction`.
 
 ### 1.2 Equivalence on semisimplifications
 
@@ -160,7 +181,9 @@ rings are `k`; prove that restriction gives the unital `k`-linear
 isomorphism on each such endomorphism ring and that Hom spaces between
 distinct simples vanish. Extend this to finite direct sums to establish full
 faithfulness, together with essential surjectivity. A bijection on simple
-objects alone is not the full-faithfulness proof. *Needs:* §§0.4 and 1.1.
+objects alone is not the full-faithfulness proof.
+
+*Needs:* §§0.3--0.4 and 1.1.
 Source: [EO] Theorem 4.2.
 
 ### 1.3 Equivariantization by the Sylow quotient
@@ -173,9 +196,13 @@ finite-group equivariantization to obtain
 `Rep̄_k(G) ≃ Rep̄_k(P)^L`.
 
 Do not replace the extension action by a semidirect-product action unless the
-extension splits. *Needs:* §1.2;
+extension splits.
+
+*Needs:* §1.2;
 TensorGroupActionsAndEquivariantization §1.1b;
-TensorCategorySemisimplificationFunctoriality §§3.2–3.3. Source: [EO]
+TensorCategorySemisimplificationFunctoriality §§3.2–3.3.
+
+Source: [EO]
 Corollary 4.3.
 
 ## Layer 2: cyclic Sylow subgroups
@@ -187,20 +214,30 @@ standing algebraically closed field; they are targets, not facts discharged
 by the tilting-module construction alone. Construct a symmetric tensor
 equivalence from the negligible quotient of `Rep_k(ℤ/p)` to the
 tilting-module model of `Ver_p` in QuantumGroupsAtRootsOfUnity §9.2
-([EO] Example 2.7(2), Corollary 4.9). For odd `p`, construct `Ver_p⁺` as
+([O] §4.3.2, using §4.3.1 and Theorem 1.5, for p>2).
+For p=2, construct the comparison directly with `Ver_2=Vec`.
+For odd `p`, construct `Ver_p⁺` as
 the full tensor subcategory with simple labels `L_1,L_3,…,L_(p−2)`, prove
 the symmetric tensor decomposition `Ver_p≃Ver_p⁺⊠Supervec`, and prove
 that every symmetric tensor autoequivalence of `Ver_p` is monoidally
 isomorphic to the identity, while the identity of `Ver_p⁺` has no
 nontrivial tensor automorphisms ([EO] §4.3 after Corollary 4.9, citing [O]).
 The autoequivalence statement concerns isomorphism classes of functors; it
-does not eliminate coherence data for actions. In the directly read [O]
-source, §3.1 and Definition 3.1 give the cyclic-group model and Proposition
-3.3(iii) gives the decomposition for p>3; p=3 is the direct Supervec case.
-The two autoequivalence/identity-automorphism assertions are relayed by
-EO §4.3, but no theorem stating them was located in that [O] snapshot;
-their proofs and exact primary locators remain local obligations. Equality
+does not eliminate coherence data for actions. [O] §3.1 and Definition 3.1 give the cyclic-group model; Proposition
+3.3(iii) gives the decomposition for p>3, and p=3 is the direct Supervec case.
+The two autoequivalence/identity-automorphism assertions are targets
+of this unit, asserted without proof in [EO] §4.3, p.18. Equality
 of fusion rings alone does not identify the symmetric tilting model.
+
+This unit constructs `Supervec` over the standing field of odd
+characteristic: objects are finite-dimensional ℤ/2-graded vector spaces,
+morphisms preserve degree, tensor degree is addition modulo two,
+and the symmetry on homogeneous vectors of degrees i,j is the flip
+multiplied by (−1)^(ij). Prove the symmetry, rigidity and split-simple
+properties, with the even and odd lines as simples. The symmetry used
+here is the Supervec factor of [O] Proposition 3.3(iii) and [EO] §4.3;
+[O] §1.1 introduces Supervec and the parity-representation category in
+Examples 1.1(i),(iii).
 
 Identify `Rep̄_k(P)` with `Ver_p` and deduce
 `Rep̄_k(G)≃Ver_p^L`. For `p=2`, specialize `Ver_2=Vec` and recover
@@ -210,7 +247,11 @@ autoequivalences of `Ver_p`, together with the absence of nontrivial tensor
 automorphisms of the identity functor of `Ver_p⁺`, to isolate the action on
 `Supervec`.
 
-*Needs:* §1.3; QuantumGroupsAtRootsOfUnity §§9.1–9.2. Source: [EO]
+*Needs:* §1.3; QuantumGroupsAtRootsOfUnity §§9.1–9.2;
+PivotalSpherical §6.4 for the finite split semisimple product;
+the odd-characteristic Supervec construction of this unit.
+
+Source: [EO]
 Example 2.7(2), §4.3 and Corollary 4.9; [O].
 
 ### 2.2 The canonical super cocycle
@@ -226,15 +267,29 @@ class is pulled back through `L→Aut(ℤ/p)=ℤ/(p−1)` from a canonical class
 order-two subgroup and analyzing the semisimplification of the dihedral group
 `D_p=ℤ/2⋉ℤ/p` and its invertible object of dimension `p−1`.
 
+This unit constructs the normalized factor-set model of
+`H²(L,ℤ/2)` with trivial coefficient action and its comparison with
+`groupCohomology.H2`. For a cocycle c, define the central extension on
+ℤ/2×L by `(a,l)(b,m)=(a+b+c(l,m),lm)`, prove the group laws, and
+identify cohomologous cocycles by the change `(a,l)↦(a+d(l),l)`.
+Construct pullback along `L→ℤ/(p−1)` on cocycles and on extensions;
+the factor-set model alone does not classify coherent tensor actions.
+
 The coherence class cannot be discarded merely because `Ver_p` has no
-nontrivial symmetric tensor autoequivalences. *Needs:* §2.1; finite group
-cohomology; the action-classification target of this unit. Source: [EO]
+nontrivial symmetric tensor autoequivalences.
+
+*Needs:* §2.1; finite group
+cohomology as `groupCohomology.H2`; the normalized factor-set and
+central-extension construction of this unit; the action-classification
+target of this unit.
+
+Source: [EO]
 §4.3, paragraph preceding Proposition 4.10 and Proposition 4.10.
 
 **Check.** For `G=S₃`, `p=3`, the four surviving indecomposables have
 dimensions `1,1,2,2`. Prove that the invertible objects form `ℤ/4`,
 generated by the image of `V_2`; a trivial coherence class would instead
-give `ℤ/2×ℤ/2`. This is a target Check, not a completed verification.
+give `ℤ/2×ℤ/2`. 
 
 ### 2.3 Central extension and supergroup representations
 
@@ -245,8 +300,23 @@ Continue to assume `p` is odd. Let `L̃` be the central extension of `L` by
 
 `Rep̄_k(G) ≃ Ver_p⁺ ⊠ Rep_k(L̃,z)`.
 
+This unit constructs `Rep_k(L̃,z)` over the standing field of odd
+characteristic as finite-dimensional super representations with
+degree-preserving action, where the central involution z acts as
++1 on the even part and −1 on the odd part. Give it tensor products,
+duals and the Koszul symmetry from §2.1, and prove finite split
+semisimplicity using that |L̃| is invertible in k. The equality with
+the equivariantization is a theorem with the specified coherent action,
+as in [EO] Corollary 4.11.
+
 Track the chosen cocycle only up to cohomology and prove independence of the
-extension presentation. *Needs:* §§2.1--2.2. Source: [EO] Corollary 4.11.
+extension presentation.
+
+*Needs:* §§2.1--2.2; PivotalSpherical §6.4
+for finite split semisimple products; the odd-characteristic
+parity-representation construction of this unit.
+
+Source: [EO] Corollary 4.11.
 
 ## Layer 3: symmetric groups
 
@@ -259,8 +329,9 @@ For `0≤n<p`, compute the normalizer of a Sylow `p`-subgroup of `S_(p+n)` as
 
 for odd `p`, with the stated `p=2` exceptions. Prove that
 `S_n×S_p↪S_(p+n)` induces an isomorphism of Sylow normalizers and hence that
-restriction induces an equivalence on semisimplifications. This subgroup
-is not a Sylow normalizer: construct descent separately using
+restriction induces an equivalence on semisimplifications. For p=2 or p=3, this subgroup is the Sylow normalizer, so §1.1
+applies directly. For p≥5 it is strictly larger than the Sylow normalizer:
+construct descent using
 `[S_(p+n):S_n×S_p]=C(p+n,n)≡1 (mod p)` for `n<p` and the index
 criterion of TensorCategorySemisimplificationFunctoriality §4.3
 ([EO] Corollary 3.22). Then use the coincident Sylow normalizers to prove
@@ -271,7 +342,11 @@ State the endpoints rather than hiding them: for `p=2` and `n=0,1`, prove
 of invertible objects as `ℤ/2×ℤ/2(p−1)`.
 
 *Needs:* §§1.2 and 2.3; TensorCategorySemisimplificationFunctoriality §4.3;
-finite symmetric-group Sylow theory. Source: [EO]
+PivotalSpherical §6.4 for finite split semisimple products;
+§2.3 for odd-characteristic parity representations;
+finite symmetric-group Sylow theory.
+
+Source: [EO]
 Proposition 4.12.
 
 ### 3.2 Explicit generators for `Rep̄_k(S_p)`
@@ -286,8 +361,12 @@ have defect zero, all their indecomposable modules have dimension zero in
 hypothesis. These are targets from [EO] §4.4 before Proposition 4.13; the
 general modular-block roadmap does not discharge these special facts. Also
 prove that `Λ^i V_(p−1)` is indecomposable for `0≤i≤p−1`, and
-use its noninvertibility for `0<i<p−1` to determine the character
-generator as in [EO] §4.4.
+for `0<i<p−1` its vector-space dimension is greater than one,
+so it is isomorphic neither to the trivial nor to the sign representation.
+Its semisimplified image is nevertheless invertible: its dimension is
+`C(p−1,i)≡(−1)^i` in k. Use the distinct indecomposable representatives
+to deduce that this image is neither `𝟙` nor `χ^(p−1)` and determine
+the character generator as in [EO] §4.4, p.19.
 Compute the images of the
 `(p−2)`-dimensional irreducible `V_(p−2)`, its exterior powers, and the
 permutation quotient `V_(p−1)`. Choose the generator `χ` of
@@ -349,14 +428,40 @@ where `(−1,−1)` acts as parity. A version over a general characteristic-zero
 field requires a separate scalar-extension and descent theorem with explicit
 hypotheses; it is not inferred from the complex ultraproduct argument.
 
+This unit also constructs the product carriers needed here beyond
+finite tensor categories. For the semisimple split factors in the final
+equivalence, form the additive completion of the category of pairs
+with tensor-product Hom spaces and finite direct sums of pairs of
+simples. Allow infinitely many simple classes while every object is a
+finite sum, and prove the bilinear universal property, componentwise
+tensor product, rigidity and symmetry. For the intermediate product
+`Rep_ℂ(S_n)⊠Rep̲^ab_ℂ(S_0)`, use the finite split semisimple first
+factor to construct finite families indexed by its simple classes in
+the second factor, prove the right-exact bilinear universal property,
+and supply the tensor structure. PivotalSpherical §6.4 and
+FiniteTensorAndExactModuleCategories §0.4 supply the finite cases;
+the stated extensions are local targets of this unit, with the locally
+finite universal property of [EGNO] Definition 1.11.1 and Proposition 1.11.2
+(pp.15–16). Define
+`Rep_ℂ(G,ε)` using the central involution acting by parity and the
+Koszul symmetry, and identify the finite-dimensional algebraic
+representation category for `G=GL(1)×SL(2)`. The characteristic-zero
+parity framework is TannakianCategories §4.4; no finite-category
+product theorem is applied to its infinitely many simple classes.
+
 The ultraproduct compatibility is a proof obligation; it must not be assumed
-for arbitrary filtered products of tensor categories. *Needs:* §§3.1--3.2;
+for arbitrary filtered products of tensor categories.
+
+*Needs:* §§3.1--3.2;
 DeligneInterpolationCategories §4.1;
 DeligneAbelianEnvelopesAndTensorIdeals §§0.3 and 4.4; the realization,
-restriction and quotient-compatibility targets of this unit. Source: [EO]
+restriction, product and quotient-compatibility targets of this unit;
+TannakianCategories §4.4 for characteristic-zero parity representations.
+
+Source: [EO]
 Theorem 4.14; [Ha] Theorem 1.1(b).
 
-## Dependency order and completion criterion
+## Scope and ownership
 
 The critical paths are `0.1→0.2→0.3→0.4`,
 `{0.4,1.1}→1.2→1.3→2.1→2.2→2.3`, and
@@ -368,9 +473,49 @@ equivalence. The supplier chain runs through DeligneInterpolationCategories
 §4.1 and DeligneAbelianEnvelopesAndTensorIdeals §§0.3 and 4.4, with
 TensorCategorySemisimplificationFunctoriality §§3.2–3.3 and 4.3 as
 additional dependencies. Every locally owned supplier target in §§2.1,
-2.2, 3.2 and 4.1 must also be discharged; a locator or TODO is not proof.
+2.2, 3.2 and 4.1 must also be discharged; the local constructions and their stated compatibility theorems are part of completion.
 
-## Sources
+## Suggested theorem targets
+
+`vertex_conjugacy` states §0.2; `sylow_vertex` states the nonzero-dimension
+conclusion of §0.3. `green_existence_unique`, `green_injective` and
+`green_surjective` state the decomposition and the isomorphism-class
+bijection of §0.4. `IsNegligible` and `res_negligible` state §1.1.  `GreenDecomposition` spells out the actual restriction isomorphism
+and exclusion of vertex-P indecomposable retracts of the remainder.
+The later categorical statements use the quotient, action, parity and product
+carriers specified in the corresponding units.
+
+
+## Exact supplier contracts
+
+### From QuantumGroupsAtRootsOfUnity
+
+Sections 9.1–9.2 provide the general negligible ideal, semisimplification and
+tilting-model Verlinde category. This roadmap owns its cyclic-representation
+comparison and the special modular-representation applications.
+
+### From TensorCategorySemisimplificationFunctoriality
+
+Sections 3.2–3.3 provide equivariantization compatibility; §4.3 provides
+nonzero-index restriction descent. They do not construct the special
+Sylow-normalizer equivalence or the generated ultraproduct comparison here.
+
+### From the finite-product and parity roadmaps
+
+PivotalSpherical §6.4 provides finite split semisimple products;
+FiniteTensorAndExactModuleCategories §0.4 provides finite abelian products.
+TannakianCategories §4.4 provides the characteristic-zero parity framework.
+The odd-characteristic constructions and products allowing infinitely many
+simple classes belong to §§2.1–2.3 and 4.1 of this roadmap.
+
+### From the Deligne roadmaps
+
+DeligneInterpolationCategories §4.1 provides the interpolation framework;
+DeligneAbelianEnvelopesAndTensorIdeals §§0.3 and 4.4 provide the Karoubian
+quotient and abelian-envelope recognition. The specific generated ultraproduct,
+two-factor restriction and quotient compatibility belong to §4.1 here.
+
+## References
 
 - **[EO]** P. Etingof and V. Ostrik, *On Semisimplification of Tensor
   Categories*, arXiv:1801.04409v4, §4, Proposition 4.1 through Theorem 4.14.
@@ -384,13 +529,3 @@ additional dependencies. Every locally owned supplier target in §§2.1,
   characteristic*, arXiv:1503.01492; the autoequivalence input cited in
   [EO] §4.3.
 
-## Suggested theorem targets
-
-`vertex_conjugacy` states §0.2; `sylow_vertex` states the nonzero-dimension
-conclusion of §0.3. `green_existence_unique`, `green_injective` and
-`green_surjective` state the decomposition and the isomorphism-class
-bijection of §0.4. Each is an unfinished theorem target with an admitted
-proof. `GreenDecomposition` spells out the actual restriction isomorphism
-and exclusion of vertex-P indecomposable retracts of the remainder.
-The proposition contracts are replaced by these theorem statements;
-the general proofs and all later categorical carriers remain to construct.
