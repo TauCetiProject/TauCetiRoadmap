@@ -5,6 +5,9 @@ its exact level n = ord(ρ(t)), with N | n | 12N; prove that all matrix
 entries lie in its embedded cyclotomic field ℚ(ζₙ); and prove that the
 square Galois action is conjugation by a signed permutation in the same
 categorical simple-label basis.
+For an automorphism γ of k, it also describes the conjugate category, whose modular
+data are the images under γ, and the sign relating γ(√(dim C)) to the positive square
+root for the conjugate.
 This supplies the general theorem used by quantum and finite-group
 specializations. Exact matrix certificates and abstract admissible modular
 data retain their separate owners: an abstract matrix datum is not thereby
@@ -311,19 +314,124 @@ datum, a bound on all possible ranks, or completeness of an enumeration.
 
 *Needs:* Layers 0–4.
 
+## Layer 6: Galois conjugates of modular categories
+
+Here γ is an automorphism of the whole field k, and C^γ is the conjugate category of
+PivotalSpherical §12.1: the same braided monoidal category with a : k acting by γ⁻¹(a).
+Layers 3–4 act on the entries of matrices attached to one category. This layer
+constructs the categories whose matrices are the conjugated ones. By
+`AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed`, every automorphism of
+ℚ(ζₙ) ⊆ k is the restriction of some such γ.
+
+### 6.1 Conjugate modular data
+
+Let A be a braided spherical fusion category over k. Give A^γ the same braiding and
+spherical structure. Prove, for the same simple labels,
+
+    S_D(A^γ) = γ(S_D(A)),   Θ(A^γ) = γ(Θ(A)),   C(A^γ) = C(A),
+    d_i(A^γ) = γ(d_i(A)),   p±(A^γ) = γ(p±(A)),
+
+entrywise, and the same for the S and inverse-twist T of BraidedFusionAndModularData §3.3.
+Deduce that A^γ is modular iff A is, that the uniform Frobenius–Schur exponents
+agree, and that β_(A^γ) is the composite of β_A with the map induced by γ on PGL(k^I).
+If ρ is an ordinary lift of β_A, then γ∘ρ, formed entrywise, is an ordinary lift
+of β_(A^γ) with ord(γ(t_ρ)) = ord(t_ρ).
+
+*Needs:* §§0.1–0.3; PivotalSpherical §§12.1–12.3; BraidedFusionAndModularData §3.3.
+
+**Check.** For the semion category, with θ = (1, i), and γ(i) = −i, the conjugate has θ = (1, −i)
+and the same S-matrix.
+
+### 6.2 Centralizers, algebras and centre relations
+
+For a braided fusion category C over k, with no pivotal structure assumed, prove that
+the centralizer of a fusion subcategory of C is its centralizer in C^γ, and that the
+transparent objects agree. Hence C is nondegenerate iff C^γ is. Prove (C^rev)^γ ≃ (C^γ)^rev, and
+make the equivalence of PivotalSpherical §12.5 braided for braided C and D.
+
+For fusion categories C, D and A, with C and D braided, prove that a k-linear braided equivalence
+C ⊠ D^rev ≃ Z(A) induces a k-linear braided equivalence C^γ ⊠ (D^γ)^rev ≃ Z(A^γ). In particular C is
+braided equivalent to a Drinfeld centre iff C^γ is.
+
+An algebra object A of C is one of C^γ, with the same multiplication and unit.
+Commutativity, a bimodule section of the multiplication, and dim Hom(𝟙, A) agree in the two
+categories. The category of right A-modules in C^γ is the conjugate of that in C, compatibly with
+free modules and the forgetful functor. For k = ℂ and A commutative, prove this for the full
+subcategory of local modules, as a braided monoidal category.
+
+*Needs:* PivotalSpherical §§12.1–12.2, 12.5–12.6; BraidedFusionAndModularData §§0.1–0.2, 1.2;
+TensorGroupActionsAndEquivariantization §0.3; Mathlib `CategoryTheory.MonObj` and
+`CategoryTheory.IsCommMonObj`.
+
+### 6.3 The dimension signature and the central charge
+
+Let k = ℂ. For a fusion category C write dim C for the global dimension of
+PivotalSpherical §6.2. Prove that it is a positive real number with no pivotal structure assumed:
+the pivotalization of PivotalSpherical §6.8 has global dimension 2 dim C, and for a pivotal fusion
+category over ℂ each squared norm of a simple object is positive. Write √(dim C) for the positive
+square root. Since dim(C^γ) = γ(dim C) is again positive, define ε_γ(C) ∈ {1, −1} by
+
+    γ(√(dim C)) = ε_γ(C) √(dim C^γ).
+
+Prove that ε_γ(C) depends only on the monoidal equivalence class of C, that
+ε_(δγ)(C) = ε_δ(C^γ) ε_γ(C), and that ε_γ(C ⊠ D) = ε_γ(C) ε_γ(D). Prove ε_γ(Z(A)) = 1 for every
+fusion category A: here √(dim Z(A)) = dim A, and γ(dim A) = dim(A^γ) is positive. Deduce that a
+braided equivalence C ⊠ D^rev ≃ Z(A) implies ε_γ(C) = ε_γ(D).
+
+For modular C over ℂ, define its multiplicative central charge ξ(C) = p₊(C)/√(dim C), for the given
+spherical structure. With the same spherical structure on C^γ, prove
+
+    ξ(C^γ) = ε_γ(C) γ(ξ(C)).
+
+For this, apply γ to p₊(C) = ξ(C) √(dim C) and use §6.1.
+
+Source: [NRWZ] Definition 3.1, Lemma 3.3 and Theorem 3.5 for E = Vec. The central charge formula is
+the identity γ(p₊)/|γ(p₊)| = ε_γ(C) γ(ξ(C)) in the proof of their Theorem 4.1, read in C^γ. Their
+statement of that theorem concerns the higher Gauss sums of C itself.
+
+*Needs:* §6.1; PivotalSpherical §§6.1–6.2, 6.4, 6.8, 11.4, 12.3, 12.5–12.6;
+BraidedFusionAndModularData §3.1; Tau Ceti `TauCeti.endAlgEquivOfSimple_globalDim`.
+
+**Checks.**
+
+- For the semion category, dim = 2 and ξ = ζ₈ with ζ₈ = e^(2πi/8). If γ(ζ₈) = ζ₈³, then
+  γ(√2) = −√2, so ε_γ = −1 and ξ(C^γ) = −ζ₈³ = ζ₈⁻¹. This is the central charge of the conjugate,
+  whose nontrivial twist is −i. Omitting the sign gives the wrong value ζ₈³.
+- An Ising category has dim = 4, so ε_γ = 1 for every γ, although γ may change the sign of √2.
+
+### 6.4 Comparison with the square Galois action
+
+Let A be modular, ρ an ordinary lift of β_A, n = ord(t_ρ), and σ the restriction of γ to K_n. By
+Layer 4, γ²∘ρ = G_σ ρ G_σ⁻¹. Combine this with §6.1: the lifts γ²∘ρ of β_(A^(γ²)) and ρ of β_A are
+conjugate by a signed permutation of the common simple labels. State this comparison for matrices
+only. It does not give a braided equivalence between A^(γ²) and A.
+
+*Needs:* §6.1; Layers 3–4.
+
+**Check.** Let A be the Fibonacci category over ℂ with θ_τ = e^(4πi/5), and take the lift with
+t_ρ = diag(e^(−7πi/30), e^(17πi/30)) in the order (𝟙, τ), so n = 60. For γ(ζ₆₀) = ζ₆₀⁷, the map γ²
+sends ζ₆₀ to ζ₆₀⁴⁹ and exchanges the two entries of t_ρ, with G_σ = [[0, 1], [−1, 0]] up to sign.
+It fixes √5, so A^(γ²) has the same dimensions as A, but its nontrivial twist is e^(−4πi/5).
+Since A has only one pivotal structure, braided equivalences preserve twists, and A^(γ²) is not
+braided equivalent to A.
+
 ## Scope and ownership
 
 This roadmap owns the modular-category convention adapter, generalized
 indicators and congruence/Galois proofs. BraidedFusionAndModularData §3.3
 owns the general-field modular-matrix identities. PivotalSpherical owns
-generic trace, fusion-center and adjunction constructions. Finite matrix
+generic trace, fusion-center and adjunction constructions, and the conjugate
+of a category along a field automorphism; Layer 6 here owns its modular
+data, its compatibility with centralizers and local modules, and the
+dimension signature. Finite matrix
 certificates, abstract admissible modular data and categorical quantum
 specializations retain their separate owners. Analytic modular forms,
 VVMF reconstruction and numerical enumeration are outside this scope.
 
 Dependency order: §0.1 → §0.2; §0.1 → §0.3; §0.3 → Layer 1;
 §0.2 + Layer 1 → Layer 2; §§0.2–0.3 → Layer 3;
-Layers 0–3 + the §5 indicator lemma → Layer 4; Layers 0–4 → Layer 5.
+Layers 0–3 + the §5 indicator lemma → Layer 4; Layers 0–4 → Layer 5;
+§§0.1–0.3 → §6.1 → §6.3; §6.1 + Layers 3–4 → §6.4. Section 6.2 needs no earlier layer.
 The center action, exponent and center-rationality constructions precede
 the congruence conclusion, which supplies none of its own premises.
 Quantum, quasi-Hopf and abstract classification targets are downstream
@@ -335,7 +443,8 @@ consumers, not construction prerequisites.
 
 PivotalSpherical §§2.1, 6.9, 10.1 and 11.1–11.5 supply actual traces,
 nonvanishing, ribbon compatibility, coherent forgetful adjunction and the
-finite spherical center under their stated hypotheses. BraidedFusionAndModularData
+finite spherical center under their stated hypotheses. Its §§12.1–12.3 and
+12.5–12.6 supply conjugate categories to Layer 6. BraidedFusionAndModularData
 §3.3 supplies the general-field matrix, character, Verlinde and Gauss-sum
 identities. Its §§0.2 and 1.2 supply central tensor functors and the
 pivot-free factorizability comparison. The general-k center modularity,
@@ -395,6 +504,10 @@ Layer 5; they do not supply the general-k categorical construction.
   [published paper](https://www.math.ru.nl/~mueger/PDF/10.pdf),
   Theorem 1.2 (printed pp. 160–161), Theorem 3.16, Corollary 5.6,
   Theorem 7.10 and Proposition 8.1.
+- [NRWZ] S.-H. Ng, E. C. Rowell, Y. Wang and Q. Zhang, *Higher central
+  charges and Witt groups*, Advances in Mathematics 404 (2022), 108388,
+  [author version](https://arxiv.org/abs/2002.03570v3), Definition 3.1,
+  Lemma 3.3 and Theorems 3.5 and 4.1.
 - [SZ] Y. Sommerhäuser and Y. Zhu, *Hopf algebras and congruence subgroups*,
   [author version](https://arxiv.org/abs/0710.0705v2), 6 February 2008,
   the orbit theorem in §1.3 and its §1.2/§1.3 arithmetic inputs.

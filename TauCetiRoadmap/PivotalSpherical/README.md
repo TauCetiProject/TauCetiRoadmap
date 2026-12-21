@@ -55,7 +55,8 @@ traces on objects with scalar endomorphisms and dual bases of morphism spaces. L
 the Perron root of a primitive real matrix of positive size strictly dominates every other
 eigenvalue in modulus. Layer 6 holds the first two main theorems, Layer 11 the third and Layer 10
 the fourth. Layers 8 and 9 treat `Vec^ω_G`, graded modules over a commutative ring with associator
-twisted by a 3-cocycle ω.
+twisted by a 3-cocycle ω. Layer 12 changes the scalars of a category along an automorphism of
+the base field and follows dimensions, Deligne products and centres through the change.
 
 ## How to read the build
 
@@ -772,11 +773,137 @@ Layers 3, 6 and 10; supplier contracts of Layer 10. The native
 `TauCeti.frobeniusPerronGlobalDim` declarations in the Layer 6 supplier
 contracts supply the character and global dimension used in 11.6.
 
+## Layer 12: Galois conjugation of fusion categories
+
+### 12.1 The conjugate linear category
+
+Let `k` be a commutative ring, `γ : k ≃+* k`, and `C` a `k`-linear category. The conjugate `C^γ`
+has the same objects, morphisms, composition and additive structure as `C`, and `a : k` acts on a
+morphism `f` of `C^γ` as `γ⁻¹(a) • f` does in `C`. Thus the identity on morphisms carries `a • f`
+in `C` to `γ(a) • f` in `C^γ`: it is `γ`-semilinear. This fixes the direction, so that a scalar `a`
+read in `C` is read as `γ(a)` in `C^γ`, for a single choice of `γ` and not its inverse.
+Carry `C^γ` on a type synonym of `C`, so that the two linear structures are never instances on one
+type.
+
+Construct `C^γ` as a `k`-linear category. Give the `k`-linear equivalences `C^id ≃ C` and
+`(C^γ)^δ ≃ C^(δγ)` that are the identity on objects and morphisms. Prove that a `k`-linear functor
+`F : C ⥤ D` is `k`-linear as a functor `F^γ : C^γ ⥤ D^γ`, compatibly with composition, natural
+transformations and equivalences.
+
+If `C` is monoidal with `k`-bilinear tensor product, give `C^γ` the same tensor product, unit,
+associator and unitors, and prove its tensor product `k`-bilinear. The two equivalences above are
+monoidal, and a monoidal structure on `F` is one on `F^γ`. Right and left duals, with their
+evaluations and coevaluations, are those of `C`. A braiding of `C` is a braiding of `C^γ`; the
+same holds for a symmetric braiding, and conjugation commutes with reversing the braiding.
+Lean: `Conjugate`, `Conjugate.homEquiv_smul`.
+
+*Needs:* Mathlib `CategoryTheory.Linear`, `CategoryTheory.MonoidalLinear`, `Module.compHom`,
+`CategoryTheory.RigidCategory` and `CategoryTheory.BraidedCategory`.
+
+**Checks.**
+
+- For the category of finite-dimensional `k`-vector spaces, `V ↦ k ⊗_(γ) V` is a `k`-linear
+  monoidal equivalence from the conjugate category to the original one.
+- For `k = ℂ`, `γ` with `γ(√2) = −√2`, and `f = √2 • g` in `C`, one has `f = −√2 • g` in `C^γ`.
+
+### 12.2 Fusion structure and Frobenius–Perron data
+
+Let `k` be a field. Prove that `Hom_(C^γ)(X, Y)` and `Hom_C(X, Y)` have the same dimension over
+`k`, and that `C` and `C^γ` have the same simple objects, isomorphism classes and direct sum
+decompositions. Deduce that `C^γ` is finite semisimple, has split simples, has simple unit, or is a
+fusion category exactly when `C` is. The bijection on simple classes preserves fusion coefficients
+and duals, giving an isomorphism of split Grothendieck rings with their bases, and hence
+`FPdim_(C^γ)(X) = FPdim_C(X)` and `FPdim(C^γ) = FPdim(C)`.
+Lean: `Conjugate.finrank_hom`.
+
+*Needs:* 12.1; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, `TauCeti.SimpleClasses`,
+`TauCeti.SplitK0`, `TauCeti.fusionCoeff`, `TauCeti.frobeniusPerronDim` and
+`TauCeti.frobeniusPerronGlobalDim`.
+
+### 12.3 Traces, dimensions and pivotal structures
+
+A pivotal structure on `C` is one on `C^γ`, with the same components, and this is a bijection
+between the pivotal structures of `C` and of `C^γ` that preserves sphericality. The left and right
+traces of an endomorphism are the same morphisms `𝟙 ⟶ 𝟙` in `C` and in `C^γ`. When `𝟙` has scalar
+endomorphisms, reading them as scalars gives
+
+    dimL_(C^γ)(X) = γ(dimL_C(X)),    dimR_(C^γ)(X) = γ(dimR_C(X)),
+
+and likewise for the trace of every endomorphism. Without a pivotal structure, prove that
+double-dual traces, squared norms and `normGlobalDim` are carried to their images under `γ`, so
+`dim(C^γ) = γ(dim C)`. For fusion `C`, the canonical
+isomorphism `radfordIso` of `C^γ` is that of `C`. For a finite
+semisimple pivotal `C` over a field, the higher Frobenius–Schur indicators satisfy
+`ν_n^(C^γ)(X) = γ(ν_n^C(X))`.
+
+Over `ℂ`, let `C` be pseudo-unitary. Prove that `C^γ` is pseudo-unitary iff `γ(FPdim C) = FPdim C`.
+The canonical positive structure of `C` gives a pivotal structure on `C^γ` whose dimensions are
+`γ(FPdim X)`. When `C^γ` is pseudo-unitary, this is its canonical positive structure iff `γ` fixes
+`FPdim X` for every simple `X`. Positivity is therefore never carried across conjugation without
+this condition.
+Lean: `Conjugate.leftDim_eq`.
+
+*Needs:* 12.1–12.2, 6.1–6.3, 6.7; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.SphericalCategory`,
+`TauCeti.leftTrace`, `TauCeti.rightTrace`, `TauCeti.globalDim` and `TauCeti.frobeniusSchurIndicator`.
+
+**Checks.**
+
+- For the Fibonacci category, with `φ = (1+√5)/2`, and `γ(√5) = −√5`, the nontrivial simple of the
+  conjugate has dimension `−φ⁻¹` and Frobenius–Perron dimension `φ`. The conjugate has global
+  dimension `1 + φ⁻²` and Frobenius–Perron dimension `1 + φ²`, so it is not pseudo-unitary.
+- An Ising fusion category has both global dimensions equal to `4`, so all its conjugates are
+  pseudo-unitary. For `γ(√2) = −√2` the positive structure is still carried to one with a simple of
+  dimension `−√2`, which is not the canonical positive structure of the conjugate.
+
+### 12.4 Conjugated structure constants
+
+For F-symbols `P` over `k`, let `γ(P)` be their entrywise image. Construct a `k`-linear monoidal
+equivalence `Model(P)^γ ≃ Model(γ(P))` that is the identity on simple labels. For R-symbols `R`,
+prove that it is braided for `R` and `γ(R)`. More generally, bases of the multiplicity spaces of a
+split fusion category `C` with F-symbols `P` are bases for `C^γ` with F-symbols `γ(P)`. This
+compares the conjugate category with conjugated numerical data; the data alone do not define it.
+
+*Needs:* 12.1–12.2; PresentationsOfMonoidalCategories §§0.1–0.2, 1.1–1.3, 2.2–2.4, 4.1–4.2.
+
+**Check.** For `ω` a 3-cocycle representing a generator of `H³(C₃, ℂˣ) ≅ ℤ/3` and `γ` complex
+conjugation, the conjugate of `Vec^ω_(C₃)` is `Vec^(ω⁻¹)_(C₃)`. Automorphisms of `C₃` act trivially
+on `H³(C₃, ℂˣ)`, so the two are not monoidally equivalent: a category need not be equivalent to its
+conjugates.
+
+### 12.5 Conjugation and Deligne products
+
+For `C` and `D` as in 6.4, construct a `k`-linear equivalence `(C ⊠ D)^γ ≃ C^γ ⊠ D^γ` commuting
+with the external products `(X, Y) ↦ X ⊠ Y`. On Hom spaces it is the additive map
+`(M ⊗[k] N)^γ → M^γ ⊗[k] N^γ` that fixes each `m ⊗ n`; prove it well defined, `k`-linear and
+bijective. Prove it compatible with the universal property of 6.4 and natural in `C` and `D`. For
+monoidal `C` and `D` make it monoidal, and for pivotal `C` and `D` prove that it preserves the
+product pivotal structure.
+
+*Needs:* 12.1–12.3, 6.4; Mathlib `TensorProduct` and `CategoryTheory.Mat_`.
+
+### 12.6 Conjugation and Drinfeld centres
+
+A half-braiding on an object of `C` is the same as one on that object of `C^γ`. Construct the
+`k`-linear braided monoidal equivalence `Z(C)^γ ≃ Z(C^γ)` that is the identity on underlying
+objects, half-braidings and morphisms, and prove that it commutes with the forgetful functors. For
+pivotal `C` prove that it preserves the inherited pivotal structures, and for spherical fusion `C`
+the ribbon twists. For fusion `C` over an algebraically closed field of characteristic zero it
+carries the induction functor of `C` to that of `C^γ`; in particular the images of `𝟙` under
+induction correspond.
+Lean: `Conjugate.centerEquivalence`.
+
+*Needs:* 12.1–12.3, 11.1, 11.3, 11.5; Mathlib `CategoryTheory.Center`; Tau Ceti
+`CategoryTheory.Center.instLinear` and `CategoryTheory.Center.pivotalCategory`.
+
+**Check.** For `C = Vec(C₂)` over `ℂ` the centre has twists `1, 1, 1, −1`, fixed by every `γ`.
+
 ## Downstream consumers
 
 - Presentations of monoidal categories by F- and R-matrices: Layers 2, 3 (`IsSplitSimpleFamily`)
   and 8.
 - Ocneanu rigidity: 6.1, 6.2, 6.9, 11.1, 11.2.
+- [ModularCategoryCongruenceAndGalois](../ModularCategoryCongruenceAndGalois/README.md) Layer 6:
+  12.1–12.3, 12.5 and 12.6.
 - [RepresentationTheory/CharacterTheory](../RepresentationTheory/CharacterTheory/README.md): Layer 7.
 
 ## Scope and ownership
@@ -902,7 +1029,8 @@ F-symbols, the split matrix model, extraction and reconstruction from a
 split simple family, comparison with the abelian field-based model and
 rigidity through the standard simple duals. The use in 6.9 needs no
 pivotal structure, separability, Ocneanu rigidity or characteristic-zero
-nonvanishing. This roadmap supplies finite-field descent, transport of
+nonvanishing. Its §§0.1 and 4.1–4.2 also supply the R-symbols and braidings
+compared in 12.4. This roadmap supplies finite-field descent, transport of
 squared norms and the field-embedding argument on top of those contracts.
 
 ## References
