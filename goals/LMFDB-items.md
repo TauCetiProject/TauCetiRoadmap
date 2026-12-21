@@ -131,10 +131,10 @@ the reader could not settle.
 - [ ] `FormalLaurentPuiseux.L3` — §L3 residue, primitives and coefficient duality (serves: AlgebraicCurves; fp: 651cf6b3586e; needs: none)
 
 ## GeometricTopology
-- [ ] `GeometricTopology.1.5` — §1.5 Tubular neighbourhoods (fp: fcc041cdc5de; needs: none)
-- [ ] `GeometricTopology.1.6` — §1.6 PL manifolds through charts (fp: cd272aa8baf5; needs: none)
-- [ ] `GeometricTopology.11.1` — §11.1 The realization and its CW structure (fp: 27933939da47; needs: none)
-- [ ] `GeometricTopology.11.3` — §11.3 Smooth triangulations and combinatorial manifolds (serves: AlgebraicTopology; fp: 01b060c25e83; needs: GeometricTopology.1.6, GeometricTopology.11.1)
+- [ ] `GeometricTopology.1.5` — §1.5 Tubular neighbourhoods (fp: 6bcd97838d8d; needs: none)
+- [ ] `GeometricTopology.1.6` — §1.6 PL manifolds through charts (fp: 1829d6bb536b; needs: none)
+- [ ] `GeometricTopology.11.1` — §11.1 The realization and its CW structure (fp: 2ce6d0bcab77; needs: none)
+- [ ] `GeometricTopology.11.3` — §11.3 Smooth triangulations and combinatorial manifolds (serves: AlgebraicTopology; fp: 38e89596dc83; needs: GeometricTopology.1.6, GeometricTopology.11.1)
 
 ## GlobalHolomorphicFunctions
 - [ ] `GlobalHolomorphicFunctions.0.1` — §0.1 Wirtinger operators (fp: 1f7a9e5b6a75; needs: none)
