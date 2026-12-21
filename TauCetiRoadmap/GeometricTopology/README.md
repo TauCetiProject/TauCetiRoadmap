@@ -1141,20 +1141,40 @@ composition with open embeddings and products, prove:
 ### 2.1a PL link pairs and PL local flatness
 
 For a finite triangulated pair `(K, L)`, `L` a subcomplex of `K`, and a point `x ∈ |L|`, the *link
-pair* at `x` is `(Lk_K v, Lk_L v)` for `x` a vertex `v` of a subdivision of the pair. Prove its
-invariance: two triangulations of the same polyhedral pair give PL homeomorphic link pairs at
-`x`, and a PL homeomorphism of pairs defined near `x` carries the link pair at `x` to the link
-pair at its image (Rourke–Sanderson, Chapter 2, Lemma 2.19 and Corollary 2.21, by common
-subdivision and comparison of small simplicial neighbourhoods). Call `|L| ⊆ |K|` *PL locally
-flat* at `x` if a neighbourhood pair of `x` is PL homeomorphic to a neighbourhood of `0` in
-`(ℝ^m, ℝ^n × {0})`, and prove: `|L|` is PL locally flat at an interior point `x` iff the link
-pair at `x` is PL homeomorphic to the standard pair `(∂Δ^m, ∂τ)` for an `n`-face `τ` of `Δ^m`;
-at a point of the boundary, with the half pair `(Δ^(m−1), Δ^(n−1))` of a face of the boundary of
-a simplex. PL local flatness at every point implies the topological local flatness of §2.1. The
+pair* at `x` is `(Lk_K′ v, Lk_L′ v)` for a subdivision `(K′, L′)` of the pair that has `x` as a
+vertex `v`. Prove its invariance: two triangulations of the same polyhedral pair give PL
+homeomorphic link pairs at `x`, and a PL homeomorphism of pairs defined near `x` carries the link
+pair at `x` to the link pair at its image (Rourke–Sanderson, Chapter 2, Lemma 2.19 and Corollary
+2.21, by common subdivision and comparison of small simplicial neighbourhoods). The pin has the
+step for one complex and one stellar move: the link of a vertex is stellar equivalent, hence PL
+homeomorphic, to the link of the corresponding vertex of the stellar subdivision (the vertex
+itself, or the new vertex when the starred face is that vertex); the pair form and arbitrary
+subdivisions are proved here.
+
+For `0 ≤ n ≤ m`, call `|L| ⊆ |K|` *PL locally flat* at `x` if some neighbourhood `U` of `x` in
+`|K|` has a PL homeomorphism onto a neighbourhood of `0` in `ℝ^m` that takes `x` to `0` and
+`U ∩ |L|` onto the part of the image in `ℝ^n × {0}`. For `1 ≤ n ≤ m`, call it *neatly PL locally
+flat* at `x` if the same holds with the half-space pair
+`(ℝ^(m−1) × [0, ∞), ℝ^(n−1) × {0} × [0, ∞))` in place of `(ℝ^m, ℝ^n × {0})`; near `x`, `|K|` is
+then a PL manifold with boundary and `|L|` meets that boundary exactly in its own boundary.
+Prove: `|L|` is PL locally flat at `x` iff the link pair at `x` is PL homeomorphic to the standard
+sphere pair `(∂Δ^m, ∂τ)` for an `n`-face `τ` of `Δ^m`; and `|L|` is neatly PL locally flat at `x`
+iff the link pair at `x` is PL homeomorphic to the standard ball pair `(c ∗ ∂Δ^(m−1), c ∗ ∂τ)`,
+the cone from a new vertex `c` on the standard sphere pair for an `(n−1)`-face `τ` of `Δ^(m−1)`,
+which is the link pair of `0` in the half-space pair. Its small ball meets the boundary of the
+large one only in its own boundary; for `n = 1`, `∂τ` is empty and the small ball is the cone
+point `c`, an interior point. Both directions pass through the closed star pair at `x`, the cone
+on the link pair, and the invariance above. PL local flatness or neat PL local flatness at every
+point of `|L|` implies that the inclusion `|L| → |K|` is topologically locally flat (§2.1), with
+the half-space tangential model of the neat variant of §2.1 when some point is neat. PL local
+flatness at every point is the local unknottedness of the PL bullets of §2.1, whose criterion by
+codimension is the "if" direction of the first equivalence followed by this implication. The
 topological converse is not a target.
 
 *Needs:* §§1.6, 2.1, 11.1, 11.1a; Tau Ceti `PreAbstractSimplicialComplex.link`,
-`TauCeti.IsLocallyFlat`.
+`PreAbstractSimplicialComplex.PLHomeomorphic`,
+`PreAbstractSimplicialComplex.exists_singleton_mem_stellarSubdivision_stellarEquivalent_link`,
+`PreAbstractSimplicialComplex.StellarEquivalent.plHomeomorphic`, `TauCeti.IsLocallyFlat`.
 
 **Checks.**
 
@@ -1162,6 +1182,15 @@ topological converse is not a target.
   point of the edge is a circle with two points, the standard pair.
 - The cone on a polygonal trefoil in `∂Δ⁴`: the link pair at the cone point is the trefoil pair
   `(S³, K)`, which is not standard, its complement having non-abelian fundamental group.
+- *A neat edge and an edge in the boundary.* Subdivide the triangle `p q r`, with `p = (−1, 0)`,
+  `q = (0, 1)` and `r = (1, 0)`, at the midpoint `x = (0, 0)` of `p r` into the triangles `x p q`
+  and `x q r`, and take `L` the edge `x q`. The link pair at `x` is the arc `p q r` with its
+  interior point `q`, the standard ball pair for `m = 2`, `n = 1`, and `L` is neatly PL locally
+  flat at `x`. For the triangle `abc` and its edge `L = ab`, the link pair at `a` is
+  `([b, c], {b})`, an arc with an endpoint, which is not standard: removing the point disconnects
+  the arc only in the first case.
+  Neither form of local flatness holds at `a`, since every point of `ab` is a boundary point of
+  the triangle while the image of `ab` in either model contains interior points.
 
 ### 2.2 The generalized Schoenflies theorem
 
