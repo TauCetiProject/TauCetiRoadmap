@@ -2658,6 +2658,164 @@ G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements app
   and the target of the map is `ℤ[[t]]`; a statement for local G-rings alone does not reach this
   case.
 
+### 0.32 Fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms
+
+For `f : X → Y` affine and `M` quasi-coherent, Tau Ceti has `H^i(Y, f_*M) ≅ H^i(X, M)` for every
+`i` (`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`) and the equality of
+Euler characteristics over a field (`AlgebraicGeometry.Scheme.Hom.eulerCharBelow_pushforward_of_isAffineHom`),
+base change of `f_*` along every cartesian square
+(`AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`), and, for every
+morphism `f` and every finite locally free `E` on `Y`, the projection formula
+`f_*M ⊗ E ≅ f_*(M ⊗ f^*E)` (`AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`). For `f`
+finite, flat and locally of finite presentation, `f_*` keeps finite local freeness
+(`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward`) and the rank of `f_*O_X` at
+`y` is Mathlib's `AlgebraicGeometry.Scheme.Hom.finrank f y`
+(`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pushforward_unit_apply`). Prove the
+following.
+
+- *pushforward_fibre*: for `f` affine, `y ∈ Y` and `M` quasi-coherent on `X`, the fibre
+  `(f_*M)_y ⊗ κ(y)` is the module of global sections of the restriction of `M` to the
+  scheme-theoretic fibre `X_y`; this is base change along `Spec κ(y) → Y`.
+- *affineProjectionFormula*: for `f` affine, `M` quasi-coherent on `X` and `G` quasi-coherent on
+  `Y`, the canonical projection morphism `G ⊗ f_*M → f_*(f^*G ⊗ M)` (Tau Ceti's
+  `AlgebraicGeometry.Scheme.Hom.tensorPushforwardHom`) is an isomorphism; with the symmetry of the
+  tensor product on both sides, `f_*(M ⊗ f^*G) ≅ f_*M ⊗ G`. Neither flatness nor finiteness is asked
+  of `G`. For finite locally free `G` the morphism is invertible for every `f`
+  (`AlgebraicGeometry.Scheme.Hom.isIso_tensorPushforwardHom`), and it is the forward map of the
+  projection formula cited above.
+- *rank_pushforward*: for `f` finite, flat and locally of finite presentation of constant rank `r`
+  and `M` finite locally free of constant rank `m` on `X`, `f_*M` is finite locally free of constant
+  rank `r·m`. The fibre `X_y` is the spectrum of an artinian `κ(y)`-algebra of dimension `r`, over
+  which a projective module of constant rank `m` is free.
+- *finiteFlatDualizing*: for `f` finite, flat and locally of finite presentation, let `ω_f` be the
+  quasi-coherent `O_X`-module whose direct image is `Hom_{O_Y}(f_*O_X, O_Y)` with its
+  `f_*O_X`-module structure (through `relativeSpec_modulesEquiv` of §0.2). Then
+  `Hom_{O_Y}(f_*O_X, G) ≅ f_*(ω_f ⊗ f^*G)` for every quasi-coherent `G` on `Y`;
+  `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)` naturally in finite locally free `M` on `X`;
+  `ω_{g∘f} ≅ ω_f ⊗ f^*ω_g` for a second such morphism `g : Y → Z`; `ω_f ≅ O_X` when `f` is an
+  isomorphism; and `ω_f` is coherent when `Y` is locally noetherian. No noetherian hypothesis enters
+  the first four statements.
+
+Route for *affineProjectionFormula*: affine opens form a basis of `Y`, so it suffices that the
+morphism is bijective on sections over every affine open `V = Spec A` of `Y`. There `f⁻¹V = Spec B`
+is affine, `f_*M` is quasi-coherent (§0.4, `f` being quasi-compact and separated) and so is `f^*G`
+(`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pullback`). The sections over an affine open of a
+tensor product of quasi-coherent modules are the tensor product of the sections
+(`AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor`), and those of `f^*G` over `f⁻¹V`
+are `B ⊗_A G(V)` (`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackTildeSections`). So the
+morphism on sections over `V` is `G(V) ⊗_A M(f⁻¹V) → (B ⊗_A G(V)) ⊗_B M(f⁻¹V)`,
+`g ⊗ m ↦ (1 ⊗ g) ⊗ m`, the inverse of the cancellation isomorphism
+`(B ⊗_A G(V)) ⊗_B M(f⁻¹V) ≅ G(V) ⊗_A M(f⁻¹V)`.
+
+Route for *finiteFlatDualizing*: `B = f_*O_X` is a finite locally free `O_Y`-algebra, and `f_*`
+identifies quasi-coherent `O_X`-modules with quasi-coherent `B`-modules (§0.2). As `B` is finite
+locally free, `Hom_{O_Y}(B, G) ≅ Hom_{O_Y}(B, O_Y) ⊗_{O_Y} G` compatibly with the `B`-actions, and
+the right side is `f_*ω_f ⊗_B (B ⊗_{O_Y} G)`, the direct image of `ω_f ⊗ f^*G`. Restriction of
+scalars from `B` to `O_Y` is left adjoint to `Hom_{O_Y}(B, −)`, so `Hom_{O_Y}(N, O_Y) ≅ Hom_B(N, f_*ω_f)`
+for `B`-modules `N` locally of finite presentation; for `N = f_*M` this is
+`f_*Hom_{O_X}(M, ω_f) = f_*(M^∨ ⊗ ω_f)`. The same adjunction for `g`, followed by the first formula
+with `G = ω_g`, gives `ω_{g∘f}`. Over a locally noetherian `Y`, `f_*ω_f` is finite locally free, so
+`ω_f` is coherent.
+
+*Needs:* §§0.2 and 0.4; Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`,
+`AlgebraicGeometry.IsAffineHom`; Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`,
+`AlgebraicGeometry.Scheme.Hom.eulerCharBelow_pushforward_of_isAffineHom`,
+`AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`,
+`AlgebraicGeometry.Scheme.Hom.tensorPushforwardHom`,
+`AlgebraicGeometry.Scheme.Hom.isIso_tensorPushforwardHom`,
+`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pullback`,
+`AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor`,
+`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackTildeSections`,
+`AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`,
+`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward`,
+`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pushforward_unit_apply`.
+
+**Checks.**
+- *The coefficient need not be locally free.* For `f : Spec ℤ[t] → Spec ℤ`, `M = O` and `G` the
+  module `ℤ/2`, both sides of *affineProjectionFormula* are `𝔽₂[t]` and the morphism is
+  `1 ⊗ t^i ↦ (1 ⊗ 1) ⊗ t^i`; `G` is torsion, so it is not finite locally free and the Tau Ceti
+  formula does not apply.
+- *Affineness is needed.* For the open immersion `j : U = 𝔸² ∖ {0} → 𝔸² = Spec k[x, y]` over a
+  field (quasi-compact and separated, not affine), `M = O_U` and `G = O/(x)`: `j_*O_U = O` (Hartogs),
+  so `G ⊗ j_*O_U` has global sections `k[y]`, while `j^*G` is the structure sheaf of the punctured
+  line `{x = 0, y ≠ 0}`, so `j_*(j^*G)` has global sections `k[y, y⁻¹]`. The projection morphism is
+  the inclusion `k[y] → k[y, y⁻¹]`, which misses `y⁻¹`.
+- For `f : Spec k[s, t]/(s, t)² → Spec k` (rank 3), `ω_f` is the `k`-dual of `A = k[s, t]/(s, t)²`,
+  which needs two generators over `A` (the duals of `s` and `t`). So `ω_f ≇ O_X`, and
+  `(f_*O_X)^∨ ≇ f_*(O_X^∨)` as `f_*O_X`-modules: the rule "the dual of a direct image is the direct
+  image of the dual" fails. For the Gorenstein algebra `k[t]/(t²)`, `ω_f ≅ O_X`.
+- For `t ↦ t^p` on `𝔸¹` over a field of characteristic `p`, the rank is `p`, and the direct image
+  of a rank-2 bundle has rank `2p`.
+
+### 0.33 The diagonal of a universally injective morphism
+
+Let `f : X → Y` be separated, locally of finite type and universally injective. Prove
+*diagonal_isThickening_of_universallyInjective*: the diagonal `X → X ×_Y X` is a closed immersion
+that is surjective (Mathlib `AlgebraicGeometry.universallyInjective_eq_diagonal`), its ideal is of
+finite type and therefore locally nilpotent, and it is nilpotent when `X ×_Y X` is noetherian. Prove
+the two consequences:
+
+- for `f` finite and universally injective and `M` quasi-coherent on `X`, `f^*f_*M` is the direct
+  image along the first projection `X ×_Y X → X` of the pull-back of `M` along the second (base
+  change for the affine `f`, §0.32), a module on a thickening of the diagonal;
+- a section `j : S → P` of a separated, locally of finite type, universally injective morphism
+  `P → S` is a surjective closed immersion with locally nilpotent ideal.
+
+Route: the diagonal of a separated morphism is a closed immersion; it is surjective by Mathlib's
+criterion; it is a section of a projection that is locally of finite type, so its ideal is of finite
+type; and a finitely generated ideal contained in the nilradical is locally nilpotent. The section
+`j` is the base change of the diagonal of `P → S` along `(j ∘ p, id)`.
+
+*Needs:* §§0.23 and 0.32; Mathlib `AlgebraicGeometry.universallyInjective_eq_diagonal`.
+
+**Checks.**
+- For `t ↦ t^p` on `𝔸¹` over a field of characteristic `p`, `X ×_Y X = Spec k[t, u]/((u − t)^p)`,
+  and the diagonal ideal `(u − t)` has nilpotency order exactly `p`.
+- For `Spec k ⊔ Spec k → Spec k`, which is not universally injective, the diagonal is open and
+  closed but not surjective.
+- The section `Spec k → Spec k[ε]/(ε²)` of the structure morphism `Spec k[ε]/(ε²) → Spec k` has
+  ideal `(ε)`, of square zero; it is not an isomorphism (lengths `1` and `2`).
+
+### 0.34 Frobenius on line bundles, thickenings and fibres
+
+Let `X` be a scheme of characteristic `p` and `F = F_X^e` the `e`-th iterate of the absolute
+Frobenius of §0.29. Prove:
+
+- (a) *frobenius_pullback_lineBundle*: for a line bundle `L` there is a canonical isomorphism
+  `F^*L ≅ L^{⊗p^e}` sending the pull-back of a local section `s` to `s^{⊗p^e}`.
+- (b) *frobenius_preimage_zeroScheme*: for a section `x` of a line bundle and `m ≥ 1`,
+  `F^{−1}(V(x^m)) = V(x^{m p^e})` as closed subschemes, so the square formed by
+  `V(x^{m p^e}) → V(x^m)` over `F` is cartesian.
+- (c) *frobenius_pushforward_fibre*: for `M` quasi-coherent and a point `x`, the fibre
+  `(F_*M)_x ⊗ κ(x)` is `M_x/𝔪_x^{[p^e]}M_x`, where `𝔪_x^{[p^e]}` is the ideal generated by the
+  `p^e`-th powers of the elements of `𝔪_x` and `κ(x)` acts through its `p^e`-th power map. This is
+  the fibre formula of §0.32 for the affine morphism `F`.
+- (d) *frobenius_maximalIdeal*: `F` sends `𝔪_{F(x)}` into `𝔪_x^{p^e}`, hence into `𝔪_x²` when
+  `p^e ≥ 2`.
+- (e) *finrank_frobenius_of_smooth*: if `X` is smooth of pure relative dimension `n` over a perfect
+  field `k`, then `F` is finite, flat and of rank `p^{ne}` at every point. It is the relative
+  Frobenius (`finrank_relativeFrobenius_of_smoothOfRelativeDimension`, rank `p^{ne}` for the
+  iterate) followed by the isomorphism from the Frobenius twist to `X`, which exists because `k` is
+  perfect.
+
+Route: (a) and (b) are local on `X` and reduce to `a ↦ a^{p^e}` on sections
+(`iterateFrobenius_appTop_apply`); (c) is base change along `Spec κ(x) → X` (§0.32); (d) is the
+formula on sections; (e) composes the relative Frobenius with the base change of `F_k^e`, an
+isomorphism for perfect `k`.
+
+*Needs:* §§0.29 and 0.32; Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`.
+
+**Checks.**
+- On `𝔸¹ = Spec k[t]`, `F^{−1}(V(t)) = V(t^p)`, not `V(t)`. For `k` perfect the fibre of `F_*O` at
+  the origin is `k[t]/(t^p)`, with `k` acting through its `p`-th power map, of dimension `p`, the
+  rank of `F`. For `k = 𝔽₂(s)` it has dimension 4, with basis `1, s, t, st`, which is why (e) asks
+  for `k` perfect.
+- Over a perfect field the rank of `F^e` is `p^{2e}` on a smooth surface and `p^e` on a smooth
+  curve.
+- On `ℙ¹` over a perfect field of characteristic `2`, `F^*O(1) ≅ O(2)` by (a), not `O(1)`, although
+  `F` is a homeomorphism.
+
 ### Examples
 
 The acceptance instances of Layer 0: the henselization of `ℤ_{(p)}` is the algebraic `p`-adic
@@ -6692,6 +6850,182 @@ statement rests on these sources and is not derived here.
   `𝔾_m`. A splitting over `T` sends `1` to some `(c, 1)` with `c² a = 1`, so `E` does not split
   over `ℚ` and splits over `ℚ(√a)`: the global `Ext¹` is nonzero, and only its sheafification
   vanishes.
+
+### 2.26 Étale direct images along integral morphisms: exactness, geometric lifts and stalks
+
+Let `f : X → Y` be a morphism of schemes and `F` a sheaf on `X_ét`. A geometric point here has an
+algebraically closed field. §2.11's `finite_pushforward_exact` treats finite `f`. Prove:
+
+- *integral_pushforward_exact*: if `f` is integral, `f_*` sends surjections of sheaves of sets or
+  of abelian sheaves to surjections and is exact on abelian sheaves, so `R^q f_*F = 0` for `q > 0`
+  and `H^q(Y, f_*F) ≅ H^q(X, F)` for every `q`, by the Leray spectral sequence of §2.2 (Stacks,
+  Lemma 59.43.5 (04C2)).
+- *integral_geometricLifts*: if `f` is integral and `ȳ : Spec Ω → Y` is a geometric point, the
+  geometric points `x̄ : Spec Ω → X` with `f ∘ x̄ = ȳ` correspond one to one to the points of the
+  fibre `X ×_Y Spec Ω`, all of whose residue fields are `Ω`, since that fibre is integral over `Ω`.
+  If `f` is also universally injective there is at most one such `x̄`, and exactly one when `ȳ`
+  lies over a point of `f(X)`.
+- *finite_pushforward_stalk*: if `f` is finite, the stalk `(f_*F)_ȳ` at a geometric point `ȳ` is
+  the product (for abelian sheaves, the direct sum) of the stalks `F_x̄` over the geometric points
+  `x̄` with `f ∘ x̄ = ȳ` and the same field (Stacks, Proposition 59.55.2 (03QP), whose proof
+  describes the strict henselisation of a finite algebra over a strictly henselian local ring).
+- *integral_pushforward_offImage*: if `f` is integral, the restriction of `f_*F` to `Y ∖ f(X)` is
+  the final sheaf (zero for abelian sheaves); `f(X)` is closed, `f` being universally closed.
+- *integral_universallyInjective_pushforward*: if `f` is integral and universally injective, the
+  counit `f^{−1}f_*F → F` is an isomorphism, `f_*` is fully faithful, and its essential image is the
+  sheaves whose restriction to `Y ∖ f(X)` is final (for abelian sheaves, those supported in `f(X)`)
+  (Stacks, Proposition 59.47.1 (04FZ)).
+
+*Needs:* §§2.1, 2.2 and 2.11; Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`; Tau Ceti
+`TauCeti.IsStrictlyHenselianLocalRing`.
+
+**Checks.**
+- For `f : Spec ℂ → Spec ℝ` and the constant sheaf `ℤ`, the stalk of `f_*ℤ` at the geometric point
+  `Spec ℂ → Spec ℝ` is `ℤ²`, one summand for each of the two lifts (the identity and complex
+  conjugation). Counting points of `X` instead of geometric lifts would give `ℤ`.
+- For the finite map `Spec k ⊔ Spec k → Spec k`, which is not universally injective, the counit is
+  not an isomorphism: on each copy `f^{−1}f_*F` is the sum of the stalks of both copies.
+- *The field of the geometric point must be algebraically closed.* Let `k = 𝔽₃(t)^sep`, separably
+  closed and not perfect, and `f : Spec k(t^{1/3}) → Spec k`, finite, flat and radicial of degree 3.
+  The point `id : Spec k → Spec k` has no lift to `Spec k(t^{1/3})` with the field `k`, since `t` has
+  no cube root in `k`, so the product over such lifts is `0` for the constant sheaf `ℤ`, while the
+  stalk of `f_*ℤ` there is `ℤ`. With the field `k̄` the fibre is one point and the formula gives `ℤ`.
+
+### 2.27 Godement cochains on the small étale site
+
+§2.5 has the Godement resolution of a sheaf on a topological space; this subsection gives its form
+on the small étale site, built from all geometric points. For a scheme `X`, let `P(X)` be the set of
+geometric points `p : Spec Ω_p → X` with `Ω_p` an algebraically closed field in the universe of `X`
+(Stacks, Definition 59.29.1 (03PO)); it is a set one universe higher, and so are the products below.
+Each `p` is a point of the small étale site (Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`,
+which needs only a separably closed field), with stalk functor `p^{−1}` left adjoint to the
+skyscraper functor `p_*` (Mathlib
+`CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction`). For an abelian sheaf `F` on
+`X_ét` define *etaleGodement* `G(F) = ∏_{p ∈ P(X)} p_*p^{−1}F` with unit `η : F → G(F)`. The
+augmented cosimplicial object `F → G(F) ⇉ G²(F) ⋯` has coface maps built from `η`, and its
+differential is the alternating sum of the cofaces. Prove:
+
+- *etaleGodement_resolution*: `η` is a monomorphism and the augmented cosimplicial object is exact.
+- *etaleGodement_acyclic*: for `n ≥ 1`, `G^n(F)` is acyclic for `Γ(U, −)` on every étale `U → X`.
+- *etaleGodement_cohomology*: `H^q(X, F)` is the `q`-th cohomology of `Γ(X, G^{•+1}(F))`, by the
+  isomorphism of δ-functors that is the identity in degree 0; the same holds for the
+  iterated-cokernel form of the resolution, Tau Ceti's `CategoryTheory.NatTrans.resolution` of `η`
+  (`CategoryTheory.NatTrans.quasiIso_toResolution_app`).
+- *etaleGodement_groups*: for a sheaf of groups `𝒢` (for instance `GL_I(O_X)` or `𝔾_m`), a
+  1-cocycle of the Godement object of `𝒢` is étale-locally a coboundary.
+- *etaleGodement_functorial*: for `f : Y → X`, the map `f^{−1}G_X(F) → G_Y(f^{−1}F)` given by
+  projection onto the factors indexed by `f ∘ q`, `q ∈ P(Y)`, makes the construction strictly
+  functorial: `(g ∘ f)^* = f^* ∘ g^*` on the Godement complexes.
+- *etaleGodement_pointSystem*: let `P′` be a set of morphisms `Spec Ω → X` with `Ω` separably closed
+  meeting every point of `X` (for instance one over a separable closure of each residue field, Tau
+  Ceti's `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`). The four statements above hold
+  for `G′ = ∏_{p ∈ P′}`. For `P″ ⊆ P′`, both meeting every point, the projection `G_{P′} → G_{P″}`
+  induces the identity on cohomology; this applies to `P(X) ⊆ P(X) ∪ P′` and to
+  `P′ ⊆ P(X) ∪ P′`.
+- *etaleGodement_structureSheaf*: `Γ(X, G(O_X)) = ∏_p O^sh_{X,p}`, the product of the strict
+  henselisations at the geometric points (§0.12's *Scheme.isHenselization_strictLocalRing*; Stacks,
+  Lemma 59.33.1 (04HX)).
+
+Route: the stalk functors at a family of separably closed points meeting every point of `X` are
+jointly conservative (Mathlib `AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`), and
+`P(X)` is such a family. After applying `p^{−1}`, the augmented cosimplicial object has an extra
+codegeneracy given by the counit of `p^{−1} ⊣ p_*`, so it is contractible; this gives exactness and
+the local triviality of 1-cocycles of sheaves of groups. For `n ≥ 1`, `G^n(F)` is `G` of a sheaf,
+so it is a product `∏_p p_*A_p` of skyscraper sheaves. For étale `U → X`, `U ×_X Spec Ω_p` is a
+disjoint union of copies of `Spec Ω_p`, one for each lift of `p` to `U`, so the sections of `p_*A_p`
+over `U` are a product of copies of `A_p`; abelian sheaves on `Spec Ω_p` are abelian groups, through
+global sections, since `Ω_p` is separably closed (§2.15). So `p_*` is exact, and it preserves
+injectives, having the exact left adjoint `p^{−1}`. The product over `p` of the direct images of
+injective resolutions of the `A_p` is then a resolution of `∏_p p_*A_p` by injective sheaves, whose
+sections over every étale `U` are a product of exact complexes of abelian groups, exact in positive
+degrees; so `G^n(F)` is acyclic. The route forms no disjoint union of the `Spec Ω_p`, which would
+lie one universe higher. Acyclic resolutions compute cohomology as in §2.5.
+
+*Needs:* §§0.12, 2.1, 2.5, 2.15 and 2.26; Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`,
+`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`,
+`CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction`; Tau Ceti
+`CategoryTheory.NatTrans.resolution`, `CategoryTheory.NatTrans.quasiIso_toResolution_app`,
+`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`.
+
+**Checks.**
+- The equaliser of the two cofaces `Γ(X, G(O_X)) ⇉ Γ(X, G²(O_X))` is `Γ(X, O_X)`.
+- For a separably closed field `k` and `X = Spec k`, with the one-point system `{id}`, the
+  differentials of the Godement complex of `ℤ` alternate `0, id, 0, id, …`, so `H⁰ = ℤ` and the
+  higher groups vanish.
+- A point system that misses a point `x` fails: for the skyscraper sheaf `i_{x*}ℤ` at a closed
+  point, `η` into `G′` is not injective.
+- *Why `P(X)` uses algebraically closed fields.* With all separably closed fields instead, let
+  `k = 𝔽₃(t)^sep` and `f : Spec k(t^{1/3}) → Spec k`, a universal homeomorphism. The point
+  `id : Spec k → Spec k` is not `f ∘ q` for any such `q`, so the functoriality map of `G(O)` along
+  `f` forgets its factor: the unit of `Γ(Spec k, G(O))` equal to `−1` at `id` and to `1` elsewhere is
+  not `1` but pulls back to `1`, and pull-back along a universal homeomorphism is not injective on
+  Godement cochains. With algebraically closed fields `q ↦ f ∘ q` is a bijection
+  `P(Spec k(t^{1/3})) → P(Spec k)` (`integral_geometricLifts`, §2.26).
+
+### 2.28 Divisor sequences and Euler characteristics along nilpotent ideals
+
+Tau Ceti has the sequence `0 → J ⊗ O_{V(I)} → O_{V(IJ)} → O_{V(J)} → 0`
+(`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence`) and the additivity of Euler
+characteristics on `V(IJ)` for vector bundles on `X` when `J` is the ideal of an effective Cartier
+divisor (`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul`).
+Prove:
+
+- *thickDivisor_filtration*: let `D` be an effective Cartier divisor on `X`, with ideal `O(−D)`,
+  and `nD` the closed subscheme with ideal `O(−nD)`. For a vector bundle `M` on `X` the sequence
+  `0 → M(−nD) → M → M|_{nD} → 0` is exact. For a vector bundle `M` on `(a + b)D`, restricted from
+  `X` or not, the sequence `0 → M|_{bD} ⊗ O(−aD) → M → M|_{aD} → 0` is exact. So a vector bundle
+  `M` on `nD` is filtered with graded pieces `M|_D ⊗ O(−jD)`, `0 ≤ j < n`, and when `nD` is proper
+  over a field, `χ(M) = Σ_{j<n} χ(D, M|_D ⊗ O(−jD))`.
+- *eulerChar_nilpotentIdeal*: let `X` be proper over a field, `Z ⊆ X` a closed subscheme whose ideal
+  `I` is nilpotent, and `M` a vector bundle on `X`. Then
+  `χ(X, M) = Σ_{k≥0} χ(Z, M|_Z ⊗ I^k/I^{k+1})`; in particular `χ(X, M)` depends only on `M|_Z`,
+  given `X` and `Z`.
+
+Route: locally `O(−D) = (s)` with `s` a nonzerodivisor, and multiplication by `s^a` identifies
+`O/s^b` with `s^aO/s^{a+b}O`. Filter `M` by `I^kM`; as `M` is locally free its graded pieces are
+`M|_Z ⊗ I^k/I^{k+1}`. Cohomology is finite-dimensional and vanishes above the dimension (§§2.5 and
+2.6), and Euler characteristics are additive on short exact sequences.
+
+*Needs:* §§2.5 and 2.6; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence`,
+`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul`.
+
+**Checks.**
+- On `ℙ²` with `D` a line, `χ(O_{2D}) = χ(O_D) + χ(O_D(−1)) = 1 + 0 = 1`, as the sequence
+  `0 → O(−2) → O → O_{2D} → 0` confirms (`1 − 0`). With the twist `O(+jD)`, the plausible sign
+  error, one would get `1 + 2 = 3`.
+- For the dual numbers `X = Spec k[ε]/(ε²)` with `Z = Spec k` and `M = O`, the graded pieces are
+  `k` and `(ε) ≅ k`, and `χ(X, O) = 2 = 1 + 1`.
+
+### 2.29 Top cohomology, Euler characteristics under injections and generically bijective maps
+
+Prove:
+
+- (a) *topCohomology_rightExact*: on a noetherian topological space of dimension at most `e`,
+  `H^e(X, −)` is right exact on abelian sheaves, and a morphism of abelian sheaves whose cokernel is
+  supported on a closed subset of dimension less than `e` is surjective on `H^e`.
+- (b) *eulerChar_sub_of_finiteSupport*: on `X` proper over a field `k` with `dim X ≤ 1`, an injective
+  morphism `A → B` of coherent modules whose cokernel has finite support satisfies
+  `χ(B) − χ(A) = dim_k H⁰(B/A) ≥ 0`.
+- (c) *generically_bijective_cohomology*: let `X` be irreducible and proper over a field, `A`, `B`
+  coherent, `r ≥ 0` and `φ : A → B^{⊕r}` bijective at the generic point. Then the cokernel of `φ` is
+  supported on a proper closed subset, so `r·h^e(B) ≤ h^e(A)` for `e = dim X`. If `X` is integral
+  and `A` is a vector bundle, `φ` is injective, so `h⁰(A) ≤ r·h⁰(B)`, and `χ(A) ≤ r·χ(B)` when
+  `dim X ≤ 1`.
+
+Route: (a) splits a morphism into an epimorphism onto its image and a monomorphism, and uses
+`H^{e+1} = 0` and the vanishing of `H^e` of a sheaf supported in dimension less than `e`
+(`noetherianSpace_vanishing`, §2.5). (b) is additivity of `χ` with `χ(B/A) = h⁰(B/A)`, a sheaf of
+finite support having no higher cohomology. (c) applies (a) and (b): a proper closed subset of an
+irreducible space of dimension `e` has dimension less than `e`, and the kernel of `φ` is torsion,
+hence zero in a vector bundle on an integral scheme.
+
+*Needs:* §§2.5 and 2.6; Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`.
+
+**Checks.**
+- On `ℙ¹`, a section of `O(2)` gives `O(−2) → O`, bijective at the generic point with cokernel of
+  length `2`: `h¹(O(−2)) = 1 ≥ h¹(O) = 0`, so top cohomology grows from `B` to `A` and the reverse
+  inequality `1 ≤ 0` fails; `χ(O) − χ(O(−2)) = 1 − (−1) = 2 = h⁰` of the cokernel.
+- On `ℙ¹`, `O → O(1)` given by a linear form and `r = 1` gives `h⁰(O) = 1 ≤ h⁰(O(1)) = 2`.
 
 ### Examples
 
