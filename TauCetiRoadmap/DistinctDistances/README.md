@@ -576,9 +576,10 @@ Left to other roadmaps:
 
 Not treated here: distinct distances in dimension three and higher; distinct distances between
 two sets or on curves; the structure of sets with few distances; the lower bound without the
-logarithm, which is not known; incidences of points and lines in `ℝ³` in the form of a bound for
-the number of incidences rather than of rich points; lines in `ℝ³` with a bound on the number of
-lines in a quadric replaced by other conditions; the bounds over `ℂ` and over finite fields.
+logarithm, which is not known; the bound of §3.4 above, for lines in `ℝ³` with at most `B` in any
+plane, in the form of a bound for the number of incidences rather than of rich points; lines in
+`ℝ³` with a bound on the number of lines in a quadric replaced by other conditions; the bounds
+over `ℂ` and over finite fields.
 
 ## Exact supplier contracts
 
@@ -608,8 +609,11 @@ lines in a quadric replaced by other conditions; the bounds over `ℂ` and over 
 ### From Tau Ceti
 
 - `TauCeti/RingTheory/MvPolynomial/Finrank.lean`: `TauCeti.finrank_restrictTotalDegree`.
+- `TauCeti/RingTheory/MvPolynomial/VanishingOnFinset.lean`:
+  `Finset.exists_ne_zero_totalDegree_le_eval_eq_zero`.
 - `TauCeti/RingTheory/MvPolynomial/LineRestriction.lean`:
-  `MvPolynomial.aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero`.
+  `MvPolynomial.aeval_C_add_C_mul_X_eq_zero_of_eval_eq_zero`,
+  `MvPolynomial.eval_eq_zero_of_eval_eq_zero_on_line`.
 
 ### From PolynomialPartitioningAndIncidences
 
@@ -630,7 +634,9 @@ lines in a quadric replaced by other conditions; the bounds over `ℂ` and over 
 ### From PolynomialMethodInCombinatorics
 
 - 3.1, a nonzero polynomial of degree at most `b` vanishing on fewer than `(b + n choose n)`
-  points, and 3.3, vanishing along a line, both implemented by the Tau Ceti declarations above.
+  points, and 3.3, vanishing along a line, which Tau Ceti has as
+  `Finset.exists_ne_zero_totalDegree_le_eval_eq_zero` and
+  `MvPolynomial.eval_eq_zero_of_eval_eq_zero_on_line`.
 
 ### From AnalyticNumberTheoryPartI
 
