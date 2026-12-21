@@ -28,8 +28,9 @@ restated here: the Lie-algebra comparison of the closed-subgroup theorem
 (`TauCeti.Lie.EmbeddedLieSubgroupData.range_lieMapSubtypeVal_eq`), the finiteness of the Weyl group
 of a maximal torus of a compact group (`TauCeti.Lie.IsMaximalTorus.finite_normalizerQuotient`),
 `ker Ad = Z(G)` for connected `G` (`TauCeti.Lie.mem_centralizer_iff_forall_Ad_apply_eq_self` for
-the whole group), and `Ad (lieExp X) = exp (ad X)` on left-invariant derivations
-(`LeftInvariantDerivation.Ad_lieExp`).
+the whole group), `Ad (lieExp X) = exp (ad X)` on left-invariant derivations
+(`LeftInvariantDerivation.Ad_lieExp`), and the simple connectedness of `SU(2)`
+(`Matrix.instSimplyConnectedSpaceSpecialUnitaryGroupFinTwoComplex`).
 
 Headline theorems of the README that are not statable at the pins, and what each lacks:
 * Layer 3, the global Baker–Campbell–Hausdorff series and its convergence, remainder and
@@ -116,12 +117,6 @@ theorem mem_lieSubalgebraOfSubgroup_iff (K : Subgroup G) (X : LeftInvariantDeriv
       ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K := sorry
 
 end LieFunctor
-
-/-- **`SU(2)` is simply connected**, with its subspace topology from the matrices, through the
-identification `SU(2) ≃ S³` by the first column. This is the simply connected rank-one source that
-Layer 6 integrates Lie-algebra homomorphisms out of. README, §2.4. -/
-theorem simplyConnectedSpace_SU2 :
-    SimplyConnectedSpace (Matrix.specialUnitaryGroup (Fin 2) ℂ) := sorry
 
 /-! ## Layer 4: Frobenius, Lie's third theorem, and the equivalence of categories -/
 
