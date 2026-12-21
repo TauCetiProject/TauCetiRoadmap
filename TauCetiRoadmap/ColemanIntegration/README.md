@@ -172,7 +172,7 @@ Standing hypotheses of this target: `|p| < 1` in `K`.
 
 ### L0.7 Analytic functions on an open disc
 
-**Definition.** For complete nontrivially normed ultrametric `K` and `0<r≤∞, O_K(D⁻(a,r))` is the `K`-subalgebra of functions on `Metric.eball` `a r` represented by one `HasFPowerSeriesOnBall` series: `f(z)=Σ c_n(z−a)^n`, with `‖c_n‖ρ^n→0` for `ρ<r`. For `K=ℂ_p, a=0, r=1` and coefficients in `L`, this is `R⁺`, the open-disc algebra of LocallyAnalyticDistributions §1.2, which is the target of the Amice transform in §1.1. Prove invariance under every centre `a′∈D⁻(a,r)`, and the identity principle for vanishing on a nonempty open subset. (RJW Rem. 3.39, p. 24; BH §1.3.1, pp. 4-5; BT §5, p. 18.)
+**Definition.** For complete nontrivially normed ultrametric `K` and `0<r≤∞, O_K(D⁻(a,r))` is the `K`-subalgebra of functions on `Metric.eball` `a r` represented by one `HasFPowerSeriesOnBall` series: `f(z)=Σ c_n(z−a)^n`, with `‖c_n‖ρ^n→0` for `ρ<r`. For `K=ℂ_p, a=0, r=1` and coefficients in `L`, this is `R⁺`, the open-disc algebra of LocallyAnalyticDistributions §1.2, which is the target of the Amice transform in LocallyAnalyticDistributions §1.1. Prove invariance under every centre `a′∈D⁻(a,r)`, and the identity principle for vanishing on a nonempty open subset. (RJW Rem. 3.39, p. 24; BH §1.3.1, pp. 4-5; BT §5, p. 18.)
 
 Standing hypotheses of this target: `K` complete, nontrivially normed, ultrametric; characteristic zero where primitives are used. `r` in `(0, ∞]` (ENNReal); `r = ∞` gives entire functions.
 
