@@ -2658,6 +2658,28 @@ G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements app
   and the target of the map is `ℤ[[t]]`; a statement for local G-rings alone does not reach this
   case.
 
+### 0.32 Flat monomorphisms induce isomorphisms of local rings
+
+Let `j : X → Z` be a flat monomorphism of schemes. Prove that for every `x ∈ X`, with `z = j(x)`, the
+local homomorphism `𝒪_{Z,z} → 𝒪_{X,x}` is an isomorphism. Route: `Spec 𝒪_{X,x} → X` is a monomorphism,
+since it factors through an affine open `V ∋ x` as the spectrum of a localization, a ring epimorphism,
+followed by an open immersion. So `Spec 𝒪_{X,x} → Z` is a monomorphism; it factors through
+`Spec 𝒪_{Z,z}`, so `Spec 𝒪_{X,x} → Spec 𝒪_{Z,z}` is a monomorphism. It is flat, surjective because a
+flat local homomorphism of local rings is faithfully flat, and quasi-compact because its source is
+affine, so it is an isomorphism (Mathlib's `AlgebraicGeometry.Flat.isIso_of_surjective_of_mono`).
+
+*Needs:* Mathlib `AlgebraicGeometry.Flat`, `AlgebraicGeometry.Flat.isIso_of_surjective_of_mono`,
+`AlgebraicGeometry.Scheme.Hom.stalkMap`.
+
+**Checks.**
+- The squaring map `𝔸¹_k → 𝔸¹_k`, `x ↦ x²`, is flat (free of rank two) and not a monomorphism; at the
+  origin it gives `k[x]_{(x)} → k[x]_{(x)}`, `x ↦ x²`, which is not onto: `x = f(x²)/g(x²)` with
+  `g ≠ 0` would give `x·g(x²) = f(x²)`, whose two sides have only odd and only even degrees.
+- Open immersions and the spectrum of a localization of a ring are flat monomorphisms, with the
+  identity on local rings.
+- Flatness is needed: the closed point `Spec k → 𝔸¹_k` at the origin is a monomorphism, and
+  `k[x]_{(x)} → k` is not injective.
+
 ### Examples
 
 The acceptance instances of Layer 0: the henselization of `ℤ_{(p)}` is the algebraic `p`-adic
@@ -9103,6 +9125,97 @@ p.77). The statement rests on these sources and is not derived here.
   `U = Spec ℚ` and `G = μ_3`, the map is `H²(ℚ, μ_3) = Br(ℚ)[3] → H²(ℚ_3, μ_3) = Br(ℚ_3)[3]`
   (§2.11's `fppf_kummer_sequence`, the Picard group of a field being zero), and it kills the
   nonzero class with invariants `1/3` at `2`, `−1/3` at `5` and `0` at every other place.
+
+### 4.26 Ideal sheaves monomial along a strict normal crossings support
+
+Let `R` be a local ring with maximal ideal `m`. Elements `x₁, …, xₙ ∈ m` are *part of a regular system of
+parameters* when their classes in `m/m²` are linearly independent over `R/m` (Mathlib's
+`Ideal.toCotangent`). An ideal `𝔞 ⊆ R` is *monomial* when `𝔞 = (x₁^{e₁} ⋯ xₙ^{eₙ})` for some `n ≥ 0`, some
+part `x₁, …, xₙ` of a regular system of parameters and exponents `eᵢ ≥ 1`; for `n = 0` this is `𝔞 = R`.
+For a scheme `Y`, a closed set `D ⊆ Y` and a set `M` of ideal sheaves on `Y`, *`SNC(D, M)`* holds when
+(i) `Y` is regular, (ii) every irreducible component `C` of `D` is regular in its reduced structure, and
+(iii) every `y ∈ Y` has an affine open `V ∋ y` and `t₁, …, t_r ∈ Γ(V)`, `r ≥ 0`, such that `C₁, …, C_r`
+are the distinct irreducible components of `D` through `y` with `I(Cᵢ)(V) = (tᵢ)`, the germs of the `tᵢ`
+at `y` are part of a regular system of parameters of `𝒪_{Y,y}`, `t₁ ⋯ t_r` is a nonzerodivisor of `Γ(V)`
+generating `I(D)(V)`, and every `J ∈ M` has `J(V) = (t₁^{e₁} ⋯ t_r^{e_r})` for some `eᵢ ≥ 0`. Prove:
+
+- (a) for `R` regular local, each `xᵢ` of a part of a regular system of parameters generates a prime
+  ideal, the `xᵢ` are pairwise non-associate, for `n ≥ 1` the minimal primes of `(x₁^{e₁} ⋯ xₙ^{eₙ})` are
+  exactly the `(xᵢ)` and its radical is `(x₁ ⋯ xₙ)`; and if `𝔟·𝔠 = (x₁^{e₁} ⋯ xₙ^{eₙ})` for ideals `𝔟`
+  and `𝔠`, then `𝔟 = (x₁^{f₁} ⋯ xₙ^{fₙ})` with `0 ≤ fᵢ ≤ eᵢ`;
+- (b) `SNC(∅, M)` holds exactly when `Y` is regular and every member of `M` is the unit ideal sheaf; for
+  `Y` regular and Noetherian, `SNC(D, ∅)` holds exactly when `D` is a strict normal crossings support
+  (Tau Ceti's `AlgebraicGeometry.Scheme.IsSNCSupport`), the support of a strict normal crossings divisor
+  of §4.17;
+- (c) if `Y` is integral and regular, `I` is an ideal sheaf whose stalk `I_y` is monomial at every `y`,
+  and `M` is a finite set of ideal sheaves with `I_y = J_y·𝔠` for an ideal `𝔠` of `𝒪_{Y,y}`, for every
+  `y` and every `J ∈ M`, then `SNC(V(I), M)` holds;
+- (d) for `Y` regular and Noetherian, `SNC(D, M)` holds exactly when there is a transverse datum of
+  §4.17 (Tau Ceti's `AlgebraicGeometry.Scheme.SNCData` with
+  `AlgebraicGeometry.Scheme.SNCData.IsTransverse`), with components `E₁, …, E_m`, whose divisor
+  `E₁ ⋯ E_m` has support `D`, such that every `J ∈ M` is a product `E₁^{e₁} ⋯ E_m^{e_m}` with `eᵢ ≥ 0`.
+  For `M = ∅` this is the comparison of (b).
+
+Route. (a): `x₁` generates a prime and `R/(x₁)` is regular (Tau Ceti's
+`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq` and
+`TauCeti.IsRegularLocalRing.quotient_span_singleton`); the cotangent space of `R/(x₁)` is
+`m/(m² + (x₁))`, so the images of `x₂, …, xₙ` stay independent, and induction makes each `xᵢ` prime;
+`xᵢ = u·xⱼ` with `i ≠ j` would make the classes dependent. `R` is factorial (Tau Ceti's
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), so a prime containing the product contains some
+`xᵢ`, and the `(xᵢ)` are pairwise incomparable with intersection `(x₁ ⋯ xₙ)`. For the divisors: if
+`n = 0` then `𝔟 = R`; otherwise `𝔟` is invertible, hence principal in the local domain `R`, generated by
+a divisor of `∏xᵢ^{eᵢ}`, which by unique factorization is a unit times `∏xᵢ^{fᵢ}` with `fᵢ ≤ eᵢ`. (b):
+with `D = ∅`, `r = 0` at every point and the conditions say `J(V) = Γ(V)`. For the comparison, forward:
+the vanishing ideals of the finitely many components of `D` form a datum of Tau Ceti's
+`AlgebraicGeometry.Scheme.SNCData` whose divisor has stalk `(∏tᵢ) = I(D)_y` at `y`, so its support is
+`D`; it is transverse, because a stratum through `y` is cut out by the `tᵢ` of a nonempty subset, and
+iterating `TauCeti.IsRegularLocalRing.quotient_span_singleton` makes the quotient regular of the right
+dimension. Converse: at `y`, Tau Ceti's `AlgebraicGeometry.Scheme.SNCData.IsTransverse.exists_stalkIdeal_eq_span`
+gives local equations `fᵢ` of the components through `y`, part of a regular system of parameters, whose
+product generates the stalk of the divisor; by (a) the `(fᵢ)` are the distinct minimal primes of the
+stalk of `I(D)`, one for each component through `y`; a component `C` is regular, since `I(C)_z = (f)`
+with `f` a parameter at `z ∈ C`; the finitely many equalities of stalks at `y` hold on an affine `V`,
+which can be shrunk into the one irreducible component of `Y` through `y`, so that `t₁ ⋯ t_r ≠ 0` in the
+domain `Γ(V)`. (c): at `y` write `I_y = (t₁^{e₁} ⋯ t_r^{e_r})`. The irreducible closed subsets of `V(I)`
+through `y` correspond to the primes of `𝒪_{Y,y}` containing `I_y`, and the components to the minimal
+ones, which are the `(tᵢ)` by (a). So the components through `y` are distinct, `I(Cᵢ)_y = (tᵢ)` and
+`I(V(I))_y = (t₁ ⋯ t_r)`. Each `J_y` is a monomial in the `tᵢ` by (a). Each component `C` is regular,
+since at `z ∈ C`, `I(C)_z` is a minimal prime of the monomial `I_z`, generated by a parameter `t` by (a),
+and `𝒪_{Y,z}/(t)` is regular. The equalities spread to an affine `V ∋ y` with `t₁ ⋯ t_r ≠ 0` in the
+domain `Γ(V)`. (d): forward, take the datum of (b) with one component `Eᵢ = I(Dᵢ)` for each irreducible
+component `Dᵢ` of `D`. For `J ∈ M`, the exponent of `tᵢ` in (iii) is the same at every point of `Dᵢ`: it
+is the order of `J` at the generic point of `Dᵢ`, whose local ring is a discrete valuation ring with
+uniformizer `tᵢ` in which the other `tⱼ` are units. So `J` and `∏ Eᵢ^{eᵢ}` have the same stalks at every
+point and are equal (Tau Ceti's `AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`).
+Converse: at `y`, the local equations `fᵢ` of the converse of (b) have `(Eᵢ)_y = (fᵢ)` for the
+components through `y`, the others having unit stalk, so `J_y = (∏ fᵢ^{eᵢ})`; with (i), (ii) and the
+components as in (b), these equalities spread to an affine `V ∋ y`.
+
+*Needs:* §4.17; Tau Ceti `AlgebraicGeometry.Scheme.SNCData`,
+`AlgebraicGeometry.Scheme.SNCData.IsTransverse`,
+`AlgebraicGeometry.Scheme.SNCData.IsTransverse.exists_stalkIdeal_eq_span`,
+`AlgebraicGeometry.Scheme.IsSNCSupport`, `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal`,
+`AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`,
+`TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`,
+`TauCeti.IsRegularLocalRing.quotient_span_singleton`,
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`; Mathlib `IsRegularLocalRing`, `Ideal.toCotangent`,
+`AlgebraicGeometry.Scheme.IdealSheafData`.
+
+**Checks.**
+- `R` is monomial with `n = 0`, while the zero ideal of the domain `R` is not monomial.
+- In `R = k[x, y]_{(x, y)}`, `(y² − x³)` is not monomial, as its irreducible generator lies in `m²`, and
+  `(xy(x + y))` is not monomial, as it has three pairwise non-associate prime factors while a part of a
+  regular system of parameters of the two-dimensional `R` has at most two elements.
+- On `𝔸²_k`, `SNC(V(xy), {(x²y)})` holds, with `t = (x, y)` at the origin and `(x²y) = t₁²t₂`;
+  `SNC(V(xy(x − y)), ∅)` fails at the origin; `SNC(V(x), {(x, y)})` fails at the origin, because `(x, y)`
+  is not principal there; and for `char k ≠ 2`, `SNC(V(y² − x²(x + 1)), ∅)` fails, the node being
+  irreducible and not regular at the origin.
+- In (c) divisibility is needed: with `I = (x)` and `M = {(x, y)}` on `𝔸²`, `(x, y)·𝔠 = (x)` at the
+  origin would make `(x, y)` invertible, hence principal, and `SNC(V(x), {(x, y)})` fails.
+- In (d) the datum needs one component for each irreducible component of `D`: on `𝔸¹_k`, with
+  `D = {0, 1}` and `M = {(x²(x − 1))}`, `SNC(D, M)` holds; the datum with the single component
+  `(x(x − 1))` is transverse with divisor supported on `D`, but `(x²(x − 1))` is no power of
+  `(x(x − 1))`, while the datum with components `(x)` and `(x − 1)` gives `(x)²·(x − 1)`.
 
 ### Examples
 
