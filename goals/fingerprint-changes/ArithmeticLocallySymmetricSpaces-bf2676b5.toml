@@ -18,16 +18,16 @@ note = "its text now carries the new finite-type cohomological form with coeffic
 roadmap = "ArithmeticLocallySymmetricSpaces"
 kind = "editorial"
 fp_rule = 1
-sections = 24
-digest = "7129e2e66f703c7b32bfb5ad4e65ecc204b81246cbf86133e6dbda7e5fd9967b"
-note = "ALS.4.5 keeps its statement and now derives it from CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 and ReductiveGroups §7.6 instead of owning Kostant's theorem; ALS.4.14's route follows; Tau Ceti pointers and dependency lists updated"
+sections = 81
+digest = "db4a1c9f58a24475d52566957b6a19a6cc9e66407e6bef6d98c57ec1227acdeb"
+note = "ALS.4.5 keeps its statement and now derives it from CohomologyOfGroupSchemesAndCurrentAlgebras §4.4 and ReductiveGroups §7.6 instead of owning Kostant's theorem; ALS.4.14's route follows; Tau Ceti pointers and dependency lists updated; each supplier section cited with its own sign; ALS.F.5 names the smooth quotient and exterior derivative it uses"
 
 [[roadmap]]
 roadmap = "CohomologyOfGroupSchemesAndCurrentAlgebras"
 kind = "editorial"
 fp_rule = 1
 sections = 45
-digest = "cd0d8f4c6e539b240b4af04460e68e7d6b3cc38545e97fea6580a2f3f1918b5b"
+digest = "63c4aad8cb015d214ab8c9a0f47bce4d0037eded8c4f45ff4e4213219c901b5d"
 note = "Chevalley–Eilenberg citations move from ALS.F.5 to Tau Ceti, the pinned-revision caveats are dropped, the Gabber–Kac identification is made explicit in §4.4's route, and Suggested.lean statements of existing claims are named"
 
 [[roadmap]]
