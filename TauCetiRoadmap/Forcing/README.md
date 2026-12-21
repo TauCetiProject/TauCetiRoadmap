@@ -236,6 +236,7 @@ require that it be a forcing completion.
    fragment by quantifiers restricted to membership in a set, and prove its closure rules. Mathlib's
    type `BoundedFormula` records the number of bound variables; its name does not imply
    membership-bounded quantification.
+   *In Tau Ceti:* `PSet.toBName`, `TauCeti.Forcing.BName.eqVal_toBName_eq_top_iff`, `TauCeti.Forcing.BName.memVal_toBName_eq_top_iff`, `TauCeti.Forcing.BName.eqVal_iff_val_equiv`, `TauCeti.Forcing.BName.memVal_iff_val_mem`, `FirstOrder.Language.BoundedFormula.IsDeltaZero`, `TauCeti.Forcing.BName.truth_eq_ite_of_isDeltaZero`.
 
 ### 3.4 Mixing and the maximum principle
 4. Prove mixing along disjoint coefficient families and partitions of unity. Prove refinement and
@@ -276,6 +277,7 @@ syntax/semantics. Layers 2–3 are not prerequisites.
    Empty Set, Pairing, Union, Power Set, Infinity, Separation, Replacement, Foundation, and Choice.
    Relate equivalent formulations of the schema presentation where used. Supply finite tuple,
    function, and formula coding with proved interpretation lemmas.
+   *In Tau Ceti:* `FirstOrder.Language.set`, `ZFSet.instStructureCoe`, `FirstOrder.Language.set.extensionality`, `FirstOrder.Language.set.emptySet`, `FirstOrder.Language.set.pairing`, `FirstOrder.Language.set.union`, `FirstOrder.Language.set.powerSet`, `FirstOrder.Language.set.infinity`, `FirstOrder.Language.set.separation`, `FirstOrder.Language.set.replacement`, `FirstOrder.Language.set.foundation`, `FirstOrder.Language.set.choice`, `FirstOrder.Language.Theory.zfc`.
 
 ### 4.2 Posets coded in a ground
 2. For a poset coded in a ground, construct its external condition type and prove faithful
