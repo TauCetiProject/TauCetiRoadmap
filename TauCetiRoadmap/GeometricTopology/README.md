@@ -1138,6 +1138,31 @@ composition with open embeddings and products, prove:
   (`TauCeti.brownBicollaring 0`, through `LocallyFlat/Finite.lean`), so the sphere case has no
   connectedness hypothesis on the sphere.
 
+### 2.1a PL link pairs and PL local flatness
+
+For a finite triangulated pair `(K, L)`, `L` a subcomplex of `K`, and a point `x ∈ |L|`, the *link
+pair* at `x` is `(Lk_K v, Lk_L v)` for `x` a vertex `v` of a subdivision of the pair. Prove its
+invariance: two triangulations of the same polyhedral pair give PL homeomorphic link pairs at
+`x`, and a PL homeomorphism of pairs defined near `x` carries the link pair at `x` to the link
+pair at its image (Rourke–Sanderson, Chapter 2, Lemma 2.19 and Corollary 2.21, by common
+subdivision and comparison of small simplicial neighbourhoods). Call `|L| ⊆ |K|` *PL locally
+flat* at `x` if a neighbourhood pair of `x` is PL homeomorphic to a neighbourhood of `0` in
+`(ℝ^m, ℝ^n × {0})`, and prove: `|L|` is PL locally flat at an interior point `x` iff the link
+pair at `x` is PL homeomorphic to the standard pair `(∂Δ^m, ∂τ)` for an `n`-face `τ` of `Δ^m`;
+at a point of the boundary, with the half pair `(Δ^(m−1), Δ^(n−1))` of a face of the boundary of
+a simplex. PL local flatness at every point implies the topological local flatness of §2.1. The
+topological converse is not a target.
+
+*Needs:* §§1.6, 2.1, 11.1, 11.1a; Tau Ceti `PreAbstractSimplicialComplex.link`,
+`TauCeti.IsLocallyFlat`.
+
+**Checks.**
+
+- A straight edge through the interior of a triangulated `2`-disc: the link pair at an interior
+  point of the edge is a circle with two points, the standard pair.
+- The cone on a polygonal trefoil in `∂Δ⁴`: the link pair at the cone point is the trefoil pair
+  `(S³, K)`, which is not standard, its complement having non-abelian fundamental group.
+
 ### 2.2 The generalized Schoenflies theorem
 
 Prove Brown's theorem: for `n ≥ 1` and a bicollared embedding of `Sⁿ⁻¹` in `Sⁿ`, each of the
