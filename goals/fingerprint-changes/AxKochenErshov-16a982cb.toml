@@ -12,4 +12,4 @@ kind = "editorial"
 fp_rule = 1
 sections = 23
 digest = "3cfc9505e3f58a8953ee2e674e10aa6cc7993175c1919c93ea6f30bf62463b94"
-note = "The overview and the Downstream consumers name CiFieldsAndArtinsConjecture as an existing roadmap and say which section it uses. 1.3 says the Eisenstein polynomial of Lem. 3.5 is over K for the valuation of K, the statement of the source; the second Check of 1.5 is replaced by a counterexample showing the p-rank hypothesis is needed; the remark after Thm. 4.1 is reworded. Nothing to prove changes."
+note = "The overview and the Downstream consumers name CiFieldsAndArtinsConjecture as an existing roadmap and say which section it uses. 1.3 says the Eisenstein polynomial of Lem. 3.5 is over K for the valuation of K, the only true reading (for the valuation of L it fails for K = Q_p, L = Q_p(sqrt p)); the second Check of 1.5 is replaced by a counterexample showing the p-rank hypothesis is needed; the remark after Thm. 4.1 is reworded. Nothing to prove changes."
