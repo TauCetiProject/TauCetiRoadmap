@@ -361,19 +361,27 @@ enough open subgroup.
 
 ### 2.2 The local `H²` at finite level
 
-Let `κ` be a `p`-adic field.
+Let `κ` be a `p`-adic field. This section is a summary of the inputs from ClassFieldTheory §5.1, in
+the finite-level form that Layer 3 uses; each formula below is a specialization of a result there.
 
-- `H²(G_κ, μ_ℓ) ≅ ℤ/ℓ`, the isomorphism being the local invariant on `Br(κ)[ℓ]` through Kummer
-  theory (ClassFieldTheory §5.1, `invMap`; Tau Ceti `TauCeti.h2KummerToUnits_range`,
-  `TauCeti.ClassFieldTheory.nontrivial_h2_kummerCoeff`).
-- For an open subgroup `U = G_{κ'}`, restriction `H²(G_κ, μ_ℓ) → H²(U, μ_ℓ)` is multiplication by
-  `[κ' : κ] = (G_κ : U)` under these identifications, because restriction on Brauer groups
-  multiplies the invariant by the degree (ClassFieldTheory §5.1,
-  `TauCeti.ClassFieldTheory.invMap_brRes`).
-- `dim H¹(G_κ, 𝔽_ℓ) = 1 + δ + [κ : ℚ_p]·[ℓ = p]`, with `δ = 1` if `μ_ℓ ⊆ κ` and `0` otherwise, and
-  `χ_ℓ(G_κ) = −[κ : ℚ_p]·[ℓ = p]` (Tau Ceti
-  `TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm` and local duality
-  `TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`).
+- **`H²` (Kummer theory and the invariant).** `H²(G_κ, μ_ℓ) ≅ ℤ/ℓ`. Kummer theory identifies
+  `H²(G_κ, μ_ℓ)` with `Br(κ)[ℓ]` (Tau Ceti `TauCeti.h2KummerToUnits_injective`,
+  `TauCeti.h2KummerToUnits_range`), and the local invariant `invMap` carries `Br(κ)[ℓ]` onto
+  `ℓ⁻¹ℤ/ℤ`; ClassFieldTheory §5.1 records the composite as
+  `TauCeti.ClassFieldTheory.h2MuEquivZMod_mixed`.
+- **Restriction (the invariant and the degree).** For an open subgroup `U = G_{κ'}`, restriction
+  `H²(G_κ, μ_ℓ) → H²(U, μ_ℓ)` is multiplication by `[κ' : κ] = (G_κ : U)` under these
+  identifications, because restriction commutes with the Kummer maps and multiplies the invariant
+  on Brauer groups by the degree (`TauCeti.ClassFieldTheory.invMap_brRes`).
+- **`H¹` (local duality and the Euler characteristic, constant coefficients).**
+  `dim H¹(G_κ, 𝔽_ℓ) = 1 + δ + [κ : ℚ_p]·[ℓ = p]`, with `δ = 1` if `μ_ℓ ⊆ κ` and `0` otherwise, and
+  `χ_ℓ(G_κ) = −[κ : ℚ_p]·[ℓ = p]`. This is the specialization of the two results of §5.1 to the
+  trivial module `𝔽_ℓ`: `H⁰(G_κ, 𝔽_ℓ) = 𝔽_ℓ`; local duality
+  (`TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`) makes `H²(G_κ, 𝔽_ℓ)` dual to
+  `H⁰(G_κ, μ_ℓ) = μ_ℓ(κ)`, of dimension `δ`; and the Euler characteristic formula
+  (`TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm`, in the form
+  `TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`) gives
+  `#H¹ = ℓ · ℓ^δ · p^{[κ : ℚ_p]·[ℓ = p]}`.
 
 **Checks.**
 
@@ -382,10 +390,11 @@ Let `κ` be a `p`-adic field.
   sides are `ℤ/ℓ`.
 
 *Needs:* ClassFieldTheory §5.1; Tau Ceti `TauCeti.h2KummerToUnits_injective`,
-`TauCeti.h2KummerToUnits_range`, `TauCeti.ClassFieldTheory.nontrivial_h2_kummerCoeff`,
+`TauCeti.h2KummerToUnits_range`, `TauCeti.ClassFieldTheory.h2MuEquivZMod_mixed`,
 `TauCeti.ClassFieldTheory.invMap_brRes`,
+`TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`,
 `TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm`,
-`TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`.
+`TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`.
 
 ### 2.3 Closed subgroups of local Galois groups
 
@@ -500,8 +509,8 @@ Proof, as in NSW with the inputs of this roadmap:
 3. `P` lies over `p`. Otherwise `G_P(Ω/k) ≅ G_{k_v}` (§0.5) has residue characteristic `ℓ' ≠ p`. `H`
    has an open subgroup `U ≃ₜ* G_{κ'}` with `μ_p ⊆ κ'`, so `dim H¹(U, 𝔽_p) ≥ 3` (§2.2). The
    restriction to a `p`-Sylow subgroup of `U` is injective (§2.3), contradicting §3.1.
-4. Finite index. `cd_p H = 2`
-   (`TauCeti.ClassFieldTheory.cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`), so
+4. Finite index. `cd_p H = 2` (ClassFieldTheory §6.1,
+   `TauCeti.ClassFieldTheory.cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`), so
    `p^∞ ∤ (G_P : H)` by §2.3. Choose `V ⊇ H` open in `G_P` with `(V : H)` prime to `p`. For open
    `H ≤ W ≤ V`, `W` is the absolute Galois group of an extension of `k_v` of degree `(G_P : W)`,
    hence of degree `(G_P : W) · n_P(k)` over `ℚ_p` (§0.5), so
@@ -520,8 +529,8 @@ Proof, as in NSW with the inputs of this roadmap:
 - `H = G_P(Ω/K)` for `K = Ω ∩ ℚ_p(√p)` (`p` odd, `P` fixed by the embedding) is isomorphic to an
   index-two subgroup of `G_{ℚ_p}` and has index two in `G_P(Ω/ℚ)`: local degree `2`.
 
-*Needs:* §§0.3, 0.5, 1.2, 1.4, 2.2, 2.3, 2.5, 3.1; LocalAnabelianGeometry §2.1; Tau Ceti
-`TauCeti.ClassFieldTheory.cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`.
+*Needs:* §§0.3, 0.5, 1.2, 1.4, 2.2, 2.3, 2.5, 3.1; ClassFieldTheory §6.1; LocalAnabelianGeometry
+§2.1; Tau Ceti `TauCeti.ClassFieldTheory.cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`.
 
 *Remark, not a target.* Characteristic `0` is needed for the finite index. Wintenberger's field of
 norms (FieldOfNorms) gives `G_{κ_∞} ≅ G_{κ'}` with `κ'` of characteristic `p` for a ramified
@@ -579,11 +588,11 @@ cyclotomic characters for every prime `ℓ`, and the set of Frobenius lifts.
 - Everything but the Frobenius lifts is LocalAnabelianGeometry §§2.1–2.3
   (`eq_of_continuousMulEquiv_abelianization`, `localCyclotomicCharacter_comp_continuousMulEquiv`,
   `map_inertiaSubgroup`, `map_wildInertiaSubgroup`).
-- **Frobenius lifts.** An element `g ∈ G_κ` is a Frobenius lift if and only if its `ℓ`-adic
-  cyclotomic character (`TauCeti.localCyclotomicCharacter`) is `q_κ` for every prime `ℓ ≠ p`. This
-  holds because the maximal unramified extension of `κ` is generated by the roots of unity of order
-  prime to `p`, and `Ẑ → ∏_{ℓ ≠ p} ℤ_ℓ^×`, `1 ↦ q_κ`, is injective. So `α` preserves Frobenius
-  lifts, and their images in every quotient of `G_κ / I_κ`.
+- **Frobenius lifts.** By LocalAnabelianGeometry §2.2
+  (`isArithFrobeniusLift_iff_forall_localCyclotomicCharacter`), `g ∈ G_κ` is a Frobenius lift if
+  and only if its `ℓ`-adic cyclotomic character (`TauCeti.localCyclotomicCharacter`) is `q_κ` for
+  every prime `ℓ ≠ p`. Since `α` preserves `p`, `q_κ` and every `χ_ℓ` (LocalAnabelianGeometry
+  §§2.1–2.2), it preserves Frobenius lifts, and their images in every quotient of `G_κ / I_κ`.
 - Applied to `G_{κ_v} ≃ₜ* G_P(Ω₁/K₁) ≃ₜ* G_{σ_*P}(Ω₂/K₂) ≃ₜ* G_{κ'_{v'}}` for number fields `K_i`
   (§§0.5, 4.1): `σ_*` preserves the residue characteristic, the local degree, `e`, `f`, inertia and
   Frobenius lifts. The identification of local and global Frobenius lifts is
@@ -686,10 +695,13 @@ It does not own:
 
 [ClassFieldTheory](../ClassFieldTheory/README.md), implemented in Tau Ceti:
 
-- §5.1: `Br F`, `TauCeti.ClassFieldTheory.invMap`, `TauCeti.ClassFieldTheory.invMap_brRes`
-  (`inv_L(res x) = [L : K] · inv_K(x)`), `TauCeti.ClassFieldTheory.nontrivial_h2_kummerCoeff`,
+- §5.1, the Brauer invariant, local duality and the Euler characteristic: `Br F`,
+  `TauCeti.ClassFieldTheory.invMap`, `TauCeti.ClassFieldTheory.invMap_brRes`
+  (`inv_L(res x) = [L : K] · inv_K(x)`), `TauCeti.ClassFieldTheory.h2MuEquivZMod_mixed`,
   `TauCeti.ClassFieldTheory.dualityMap2_kummerCoeff_bijective`,
   `TauCeti.ClassFieldTheory.localEulerCharacteristic_eq_localCardNorm`,
+  `TauCeti.ClassFieldTheory.eulerCharacteristic_mixed`.
+- §6.1, the cohomological dimension:
   `TauCeti.ClassFieldTheory.cohomologicalDimensionAt_absoluteGaloisGroup_eq_two`.
 - §10.1, for number fields with their infinite places:
   `TauCeti.ClassFieldTheory.brLocalization_injective`,
@@ -718,8 +730,10 @@ used in §2.5 with `n = 3`.
 [LocalAnabelianGeometry](../LocalAnabelianGeometry/README.md) §§2.1–2.3, the unfiltered comparisons,
 README targets: `eq_of_continuousMulEquiv_abelianization` (a continuous isomorphism of absolute
 Galois groups of `p`-adic fields preserves `p`, the degree, `q`, `e` and `#μ_{p^∞}`),
-`localCyclotomicCharacter_comp_continuousMulEquiv`, `map_inertiaSubgroup`,
-`map_wildInertiaSubgroup`. The filtered theorems are not used.
+`localCyclotomicCharacter_comp_continuousMulEquiv`,
+`isArithFrobeniusLift_iff_forall_localCyclotomicCharacter` (`g` is a Frobenius lift if and only if
+`χ_ℓ(g) = q` for every prime `ℓ ≠ p`), `map_inertiaSubgroup`, `map_wildInertiaSubgroup`. The
+filtered theorems are not used.
 
 ### From FiniteGroupInvariants
 
@@ -755,7 +769,8 @@ through the global isomorphism. This roadmap follows Neukirch's cohomological ro
 instead, because ClassFieldTheory already supplies the Brauer groups it needs and the recognition
 theorem then holds for any solvably closed `Ω`. The overlap is in §1.2 (distinctness through F. K.
 Schmidt's theorem), §§2.2 and 3.2 (the local degree from `dim H¹(−, 𝔽_p)`), §4.2 (Frobenius lifts
-through cyclotomic characters) and §0.3 (passage from finite levels to the limit).
+through cyclotomic characters, here LocalAnabelianGeometry §2.2) and §0.3 (passage from finite
+levels to the limit).
 
 Its author has agreed to its use here (**Coordinate first**), and the licence permits adaptation
 with attribution.

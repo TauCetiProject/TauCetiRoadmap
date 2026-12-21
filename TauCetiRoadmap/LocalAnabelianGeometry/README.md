@@ -424,6 +424,21 @@ character [Hyeon 2025, Prop. 3.2]. Kummer sequences exist: for `ℓ = p` the ima
 `G^2`. Mochizuki recovers the cyclotomic character of `G_K` by local duality instead
 [Mochizuki 1997, Prop. 1.1].
 
+**Frobenius lifts.** Let `q` be the cardinality of the residue field of `K`. An element `σ ∈ G_K`
+is an arithmetic Frobenius lift (Tau Ceti's `IsArithFrobeniusLift`) if and only if
+`χ^{(ℓ)}(σ) = q` for every prime `ℓ ≠ p`
+(`isArithFrobeniusLift_iff_forall_localCyclotomicCharacter`). The forward implication is Tau
+Ceti's `IsArithFrobeniusLift.coe_localCyclotomicCharacter`. Conversely, if `χ^{(ℓ)}(σ) = q` for
+every `ℓ ≠ p`, then `σ` raises every root of unity of order prime to `p` to its `q`-th power, and
+these generate the maximal unramified extension of `K`: every root of `X^{q^f} − X` is `0` or such
+a root of unity, so `σ` is a Frobenius lift by Tau Ceti's `isArithFrobeniusLift_iff`. Both sides
+depend only on the image of `σ` in `G_K/I_K ≅ Ẑ`, and the criterion amounts to the injectivity of
+`Ẑ → ∏_{ℓ ≠ p} ℤ_ℓ^×`, `1 ↦ q`. All `ℓ ≠ p` are needed, in that no finite set `S` of them
+suffices: for a prime `r ∉ S ∪ {p}`, the closure of `q^ℤ` in `∏_{ℓ ∈ S} ℤ_ℓ^×` has finite `r`-part,
+so the `χ^{(ℓ)}`, `ℓ ∈ S`, are trivial on an open subgroup of the factor `ℤ_r` of `Ẑ`. With the
+Recovery above and `q` from 2.1, every continuous isomorphism `G_K ≃ₜ* G_{K'}` carries Frobenius
+lifts to Frobenius lifts.
+
 **Checks.**
 
 - For `K = ℚ_p` and `ℓ = p`, `χ^{(p)}(Art(u)) = u⁻¹` for `u ∈ ℤ_p^×` and `χ^{(p)}(Art(p)) = 1`
@@ -431,11 +446,15 @@ character [Hyeon 2025, Prop. 3.2]. Kummer sequences exist: for `ℓ = p` the ima
   `localCyclotomicCharacter_artinMap_padic_uniformizer`), not `u`: the group-theoretic character
   agrees with the library's arithmetic normalization.
 - For `ℓ ≠ p`, `χ^{(ℓ)}` is unramified, and sends an arithmetic Frobenius to `q`.
+- One `ℓ` does not suffice: for `K = ℚ_5` and `ℓ = 2`, the closure of `5^ℤ` in `ℤ_2^×` is pro-`2`,
+  so an element acting on the maximal unramified extension as Frobenius times a nontrivial element
+  of the factor `ℤ_3` of `Ẑ` has `χ^{(2)} = 5` without being a Frobenius lift.
 - The constant sequence `H_ν = G_{ℚ_p}^2` is not Kummer: `G_{ℚ_p}^ab[ℓ^ν] = Art(μ(ℚ_p)[ℓ^ν])` is
   bounded in `ν` (the first Check of 1.2).
 
-*Needs:* 1.2; 0.3–0.4; ClassFieldTheory Layer 7 (`artinMap_congr`); FilteredLocalGaloisGroups
-Layer 0.
+*Needs:* 1.2; 0.3–0.4; 2.1; ClassFieldTheory Layer 7 (`artinMap_congr`); FilteredLocalGaloisGroups
+Layer 0; Tau Ceti `IsArithFrobeniusLift`, `isArithFrobeniusLift_iff`,
+`IsArithFrobeniusLift.coe_localCyclotomicCharacter`.
 
 ### 2.3 Inertia and wild inertia
 
@@ -871,9 +890,9 @@ This roadmap owns:
   law is ColemanIntegration L0.13), and the spanning lemma for open subgroups of
   units (Layer 0);
 - the group-theoretic constructions on abstract (filtered) profinite groups (Layer 1), and their
-  comparison with the numerical invariants, the cyclotomic character, inertia, the additive module
-  `K^m`, and the ring of integers and completion of `K^m` of a finite extension of `ℚ_p`, stated as
-  invariance under isomorphisms (Layers 2–3);
+  comparison with the numerical invariants, the cyclotomic character and the Frobenius lifts it
+  characterizes, inertia, the additive module `K^m`, and the ring of integers and completion of
+  `K^m` of a finite extension of `ℚ_p`, stated as invariance under isomorphisms (Layers 2–3);
 - the Hodge–Tate numbers `d^i_K` and the uniformizing characters of a finite extension of `ℚ_p`
   (Layer 4);
 - isomorphisms of Hodge–Tate type between solvable quotients and between absolute Galois groups,
@@ -988,6 +1007,9 @@ Ceti:
   wild inertia is the unique Sylow pro-`p` subgroup of inertia, the `G_K` case of 2.3.
 - `TauCeti.localCyclotomicCharacter`, agreeing with Mathlib's `cyclotomicCharacter` (LocalGaloisGroups
   Layer 5).
+- `TauCeti.IsArithFrobeniusLift`, `isArithFrobeniusLift_iff` (Frobenius lifts through the roots of
+  `X^{q^f} − X`) and `IsArithFrobeniusLift.coe_localCyclotomicCharacter` (`χ^{(ℓ)} = q` on them for
+  `ℓ ≠ p`), the inputs of the Frobenius criterion in 2.2.
 
 ### From the rest of Tau Ceti
 
