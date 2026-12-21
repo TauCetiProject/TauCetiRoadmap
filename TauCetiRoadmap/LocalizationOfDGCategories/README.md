@@ -248,8 +248,8 @@ construct its graded cohomology category `H*(C)`: the objects of `C`, the `k`-mo
 `H^n Hom_C(X, Y)` in degree `n`, and the composition induced by that of `C`, well defined on
 classes by the Leibniz rule, whose degree-zero part is `H⁰(C)` (`TauCeti.DGHomotopyCategory`). For
 `C` and the homotopy category `H⁰(pretr C)` of its pretriangulated envelope (DGAInfinity §5.4),
-construct the restriction from `Z*(H⁰(pretr C))` to `Z*(H*(C))`; it is not surjective in general,
-and Layer 5 takes its denominators in `Z*(H⁰(pretr C))`. Give the `Γ`-graded versions of
+construct the restriction from `Z*(H⁰(pretr C))` to `Z*(H*(C))`. Layer 5 takes its denominators
+in `Z*(H⁰(pretr C))`, where they act on every object of the hull, not only on those of `C`. Give the `Γ`-graded versions of
 Convention 7.
 *Needs:* §0.2; Mathlib `CategoryTheory.CatCenter`; DGAInfinity §§1.2, 5.4; Tau Ceti
 `TauCeti.DGHomotopyCategory`.
