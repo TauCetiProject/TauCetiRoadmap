@@ -6,6 +6,7 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Representation
 public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialF2.Basic
 public import TauCeti.AlgebraicGeometry.AdicSpace.PatchPresentation
+public import TauCeti.RingTheory.MilnorK.Basic
 
 /-!
 # Quadratic forms and cohomological invariants, Part II: target signatures
@@ -23,7 +24,8 @@ Stated here:
 * the Cassels–Pfister theorem, the representation theorem, Springer's odd-degree theorem, the
   similarity norm principle, the quadratic similarity theorem and the subform theorem in every
   characteristic, and the Arason–Pfister Hauptsatz when `2` is invertible (Layer 2);
-* the Milnor conjecture for the Witt ring in cohomological form, `Iⁿ/Iⁿ⁺¹ ≅ Hⁿ(G_K, 𝔽₂)` with
+* the Milnor conjecture for the Witt ring in Milnor's original form, `Kₙᴹ(K)/2 ≅ Iⁿ/Iⁿ⁺¹` with
+  symbols going to Pfister classes, and in cohomological form, `Iⁿ/Iⁿ⁺¹ ≅ Hⁿ(G_K, 𝔽₂)` with
   Pfister classes going to cup products of Kummer classes, and the invariant-zero criterion for
   Pfister forms, when `2` is invertible (Layer 3);
 * Dittmann–Pop's principal-unit criterion and independent-value criterion over a henselian valued
@@ -44,9 +46,6 @@ Headline theorems of the roadmap that are not statable at the pins, with what ea
   the bilinear Witt ring that defines its filtration;
 * Kato's theorem `I_qⁿ/I_qⁿ⁺¹ ≅ H₂ⁿ(F)` in characteristic two: there is no inverse Cartier
   operator on the Kähler forms of an imperfect field, hence no Kato group `H₂ⁿ(F)`;
-* the Milnor conjecture for the Witt ring in Milnor's original form `Kₙᴹ(F)/2 ≅ Iⁿ/Iⁿ⁺¹`: Milnor
-  K-theory of a field is not at the pins (its composite with the norm-residue isomorphism is the
-  cohomological statement below);
 * Jannsen's Hasse principle `H^{d+2}(F, ℤ/2) ↪ ⊕_v H^{d+2}(F_v, ℤ/2)`: Tau Ceti's restriction
   `TauCeti.galoisRes` covers finite extensions only, and there is no restriction of Galois
   cohomology along the infinite extensions `F → F_v` to the function fields over the completions
@@ -217,6 +216,26 @@ noncomputable def kummerSymbol {K : Type u} [Field K] [Invertible (2 : K)] :
   | 0, a => TauCeti.kummerClass (a 0)
   | n + 1, a => (TauCeti.trivialF2TopPairing (TauCeti.AbsoluteGaloisGroup K)).cup (n + 1) 1
       (kummerSymbol n (Fin.init a)) (TauCeti.kummerClass (a (Fin.last (n + 1))))
+
+/-- **The Milnor conjecture for the Witt ring, in Milnor's original form** (Morel, Theorem 1.1,
+p. 65; Orlov–Vishik–Voevodsky, Theorem 4.1, p. 11, in characteristic zero; EKM, Fact 5.15, p. 31):
+for a field in which `2` is invertible and every `n ≥ 0`, there is an isomorphism
+`Kₙᴹ(K)/2 ≅ Iⁿ/Iⁿ⁺¹`, from Tau Ceti's degree-`n` Milnor K-group modulo two, sending the class of
+each symbol `{a₁, …, aₙ}` to the class of the Pfister form `⟨⟨a₁, …, aₙ⟩⟩ = ⟨1, −a₁⟩ ⊗ ⋯ ⊗ ⟨1, −aₙ⟩`.
+Since symbols generate `Kₙᴹ(K)`, it is unique: it is Milnor's homomorphism `sₙ`. In degree zero it
+is `ℤ/2 ≅ W/I`, `1 ↦ ⟨1⟩`. -/
+theorem exists_milnorK_addEquiv_quotient_fundamentalIdeal_pow (K : Type u) [Field K]
+    [Invertible (2 : K)] (n : ℕ) :
+    ∃ e : ModN (TauCeti.MilnorK.degree K n) 2 ≃+
+        ((TauCeti.fundamentalIdeal K ^ n).toAddSubgroup ⧸
+          ((TauCeti.fundamentalIdeal K ^ (n + 1)).toAddSubgroup.addSubgroupOf
+            (TauCeti.fundamentalIdeal K ^ n).toAddSubgroup)),
+      ∀ a : Fin n → Kˣ,
+        e (ModN.mkQ 2 ⟨TauCeti.MilnorK.symbol (List.ofFn a),
+            TauCeti.MilnorK.symbol_ofFn_mem_degree a⟩) =
+          QuotientAddGroup.mk
+            ⟨TauCeti.pfisterClass a, TauCeti.pfisterClass_mem_fundamentalIdeal_pow a⟩ := by
+  sorry
 
 /-- **The Milnor conjecture for the Witt ring, in cohomological form** (EKM, Fact 16.2, p. 68;
 Morel, Theorem 1.1, p. 65, composed with the norm-residue isomorphism): for a field in which `2` is

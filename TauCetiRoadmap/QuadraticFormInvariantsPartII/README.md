@@ -997,6 +997,9 @@ cohomological degrees at most the weight.
 Prove: for every field `F` of characteristic different from two and every `n ≥ 0`, the Milnor
 homomorphism `sₙ : Kₙᴹ(F)/2 → I(F)ⁿ/I(F)ⁿ⁺¹` is an isomorphism, naturally in `F` (Morel, Theorem 1.1,
 p. 65; Orlov–Vishik–Voevodsky, Theorem 4.1, p. 11, in characteristic zero; EKM, Fact 5.15, p. 31).
+`exists_milnorK_addEquiv_quotient_fundamentalIdeal_pow` states it on Tau Ceti's degree-`n` Milnor
+K-group `TauCeti.MilnorK.degree` modulo two: an additive isomorphism onto `I(F)ⁿ/I(F)ⁿ⁺¹` sending the
+class of the symbol `TauCeti.MilnorK.symbol` of `a₁, …, aₙ` to the class of `⟨⟨a₁, …, aₙ⟩⟩`.
 Compose `sₙ⁻¹` with the norm-residue isomorphism `Kₙᴹ(F)/2 ≅ Hⁿ(G_F, 𝔽₂)` of
 `NormResidueIsomorphism` §7.5 to obtain `exists_addEquiv_quotient_fundamentalIdeal_pow`: for
 `n ≥ 0` there is an additive isomorphism `I(F)ⁿ⁺¹/I(F)ⁿ⁺² ≅ Hⁿ⁺¹(G_F, 𝔽₂)` sending the class of
@@ -1011,7 +1014,7 @@ comparison provides the `τ`-surjectivity used in Morel's induction; after the W
 proved, the same comparison gives its Galois-cohomological form. The characteristic-zero route of
 Orlov–Vishik–Voevodsky is not extended to positive characteristic. *Needs:* 3.2, 3.2a, 3.3, 3.4; `NormResidueIsomorphism` §§7.3–7.5; `KTheoryFiniteLocalFields` §3.0a;
 Tau Ceti `TauCeti.pfisterClass`, `TauCeti.pfisterClass_mem_fundamentalIdeal_pow`, `TauCeti.kummerClass`,
-`TauCeti.trivialF2TopPairing`.
+`TauCeti.trivialF2TopPairing`, `TauCeti.MilnorK.degree`, `TauCeti.MilnorK.symbol`; Mathlib `ModN`.
 
 **Checks.**
 
@@ -1021,7 +1024,7 @@ Tau Ceti `TauCeti.pfisterClass`, `TauCeti.pfisterClass_mem_fundamentalIdeal_pow`
   `Br(F)[2]`; over `ℝ`, `⟨⟨−1, −1⟩⟩ = ⟨1, 1, 1, 1⟩` maps to the nonzero class of Hamilton's quaternions.
 - Degree zero also holds, `W/I ≅ ℤ/2 = H⁰(G_F, 𝔽₂)` through `TauCeti.WittRing.dimMod2`, but there
   Pfister classes do not generate (`⟨2⟩` over `ℚ` is not a multiple of `⟨1⟩` in `W(ℚ)`), which is why the
-  recorded statement starts in degree `n + 1 ≥ 1`, where uniqueness follows from generation.
+  recorded cohomological statement starts in degree `n + 1 ≥ 1`, where uniqueness follows from generation.
 
 ### 3.6 Kato's comparison in characteristic two
 
@@ -1898,6 +1901,7 @@ valuative relation `x ≤ y ↔ v(x) ≤ v(y)` of a valuation, `RingTheory/Valua
 prime is standard étale on a neighbourhood of it, `RingTheory/Unramified/LocalStructure.lean`) and
 `StandardEtalePair` (a monic `f` and a `g` with `f′` invertible in `R[X][1/g]/(f)`,
 `RingTheory/Etale/StandardEtale.lean`). Cohomology: `continuousCohomology`.
+Quotients modulo `n`: `ModN` (`LinearAlgebra/FreeModule/ModN.lean`, the quotient `G/nG` of an abelian group).
 Inverse limits: `nonempty_sections_of_finite_inverse_system` (`CategoryTheory/CofilteredSystem.lean`:
 an inverse system of nonempty finite sets over a directed preorder has a compatible section; the
 transition maps need not be surjective).
@@ -1912,6 +1916,10 @@ with the same scope. All Witt-ring declarations assume `Invertible (2 : K)`.
   `TauCeti.pfisterClass`,
   `TauCeti.pfisterClass_mem_fundamentalIdeal_pow` and `TauCeti.fundamentalIdeal_pow_eq_addClosure`
   (additive generation of `Iⁿ` by `n`-fold Pfister classes for `n ≥ 1`).
+- `TauCeti/RingTheory/MilnorK/Basic.lean`: `TauCeti.MilnorK` (Milnor's graded ring `K_*ᴹ(F)`, the
+  tensor algebra over `ℤ` on `Fˣ` modulo the Steinberg relations), `TauCeti.MilnorK.symbol`,
+  `TauCeti.MilnorK.degree` (spanned by the symbols of length `n`) and
+  `TauCeti.MilnorK.symbol_ofFn_mem_degree`.
 - `Witt/Ring.lean`, `Witt/FundamentalIdeal.lean`, `Witt/Discriminant.lean`: `TauCeti.WittRing`,
   `TauCeti.wittClass`, `TauCeti.WittRing.dimMod2`, `TauCeti.fundamentalIdeal`,
   `TauCeti.oneFoldPfisterClass`, `TauCeti.fundamentalIdeal_toAddSubgroup_eq_closure_oneFoldPfisterClass`
