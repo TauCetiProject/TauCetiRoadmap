@@ -334,6 +334,21 @@ One proof route is as follows. An alteration Y → S is proper, so Y is separate
 
 *Needs:* §0.3; §0.8; §0.9; §0.11; TauCetiRoadmap.SchemeAndStackFoundations §§0.9, 0.16–0.21; TauCetiRoadmap.SchemeAndStackFoundations §§4.11–4.20; TauCetiRoadmap.StableReduction Layer 2.
 
+### 0.13 Embedded resolution of closed subschemes of dimension at most two
+
+Let Z be a regular excellent scheme and X ⊂ Z a reduced nowhere dense closed subscheme of dimension at most two. Prove that there is a projective surjective morphism π : Z′ → Z, an isomorphism over Z ∖ X, with Z′ regular and the reduced inverse image of X a strict normal crossings divisor. The ambient dimension is unrestricted, and the empty divisor is allowed.
+
+One proof route applies embedded resolution with empty boundary, then blows up the regular strict transform of X, which meets the exceptional boundary transversally. The nowhere dense hypothesis ensures that this final blow-up remains surjective.
+
+(cjs, Corollary 0.4 and its proof using Theorem 0.3, arXiv v2 p. 5.)
+
+**Checks.**
+
+- For Z = A²_k and X the origin, blowing up gives two regular charts k[x,t] and k[s,y], with y = xt and x = sy. The reduced inverse image has local equations x = 0 and y = 0 and is P¹_k; the identity would leave a codimension-two point, not a divisor.
+- If X = Z = Spec k, a surjective inverse image is all of Z′ and has codimension zero, so it cannot be a divisor. This is excluded by nowhere denseness.
+
+*Needs:* §0.8; TauCetiRoadmap.SchemeAndStackFoundations §§0.21, 4.13, 4.17; TauCetiRoadmap.StableReduction §4.1.
+
 ### Examples
 
 For the cusp Spec k[t²,t³], normalization has degree 1. Frobenius on A¹ over F₂ has degree 2 and over F₃ degree 3; each is a singleton-prime alteration and neither is separable. The origin in A² has codimension 2, whereas V(xy) has two codimension-one branches (temkin17 §1.2.1, p. 98; ilo14 X §3.3.3, p. 159).

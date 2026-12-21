@@ -2623,6 +2623,21 @@ normalized blow-ups); Mathlib `Algebra.trdeg`, `AlgebraicGeometry.Scheme.Hom.nor
   integral surface in `P^3` over `𝔽_q` whose intersection with every hypersurface over `𝔽_q` of degree at most `e`
   fails to be a smooth curve (Poonen 2004, Theorem 3.1, p. 9).
 
+### 3.11 Ample divisors compatible with a normal crossings boundary
+
+Let S be the spectrum of a finite field or of an excellent henselian discrete valuation ring with finite
+residue field. Let X be irreducible, regular and projective over S, with positive relative dimension over
+its image T in S. When S is a trait and X is flat over S, assume its reduced special fibre is a simple normal crossings divisor.
+Call a simple normal crossings divisor Y on X admissible if, in that flat trait case, the union of its horizontal
+components and the reduced special fibre is again a simple normal crossings divisor; in the other cases
+there is no extra condition. Given such a Y and an invertible sheaf L ample over T, prove that for every
+sufficiently large N there is a global section of L^{⊗N} over S with zero support Z such that Y ∪ Z is
+admissible and contains a regular divisor ample over T. Thus (X, Y ∪ Z) is an ample log-pair. (Kerz–Saito, Definitions
+2.1–2.5 and 3.1, Theorem 3.2, arXiv v3 pp. 10–14.)
+
+*Needs:* SchemeAndStackFoundations §§0.21, 4.13, 4.17; StableReduction §2.5
+(projectivity and relative ampleness).
+
 ### Examples
 
 - A line in `P²` with an axis point off it: `S = ∅`, `f : X̃ = X → D` is an isomorphism.
@@ -2642,6 +2657,8 @@ ampleness); TauCetiRoadmap StableReduction Layer 4 (blow-ups); SchemeAndStackFou
 EtaleCohomologyFoundations §§F.1–F.4, F.6–F.7, F.10.1–F.10.2b;
 InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 (prime-to-residue-characteristic
 specialization after the finite initial cover); ArithmeticGaloisDuality R02.1.
+
+Section 3.11 uses SchemeAndStackFoundations §§0.21, 4.13, 4.17 and StableReduction §2.5.
 
 ## Layer LPV.4: Global vanishing cycles
 
@@ -4810,6 +4827,9 @@ It leaves to other roadmaps:
   model of a smooth curve over a discrete valuation ring by normalized blowups in closed points), in 3.10.
 - **TauCetiRoadmap StableReduction** §2.8 (effective étale descent of polarized schemes), in 0.13.
 
+- **SchemeAndStackFoundations** §§0.21, 4.13 and 4.17 (excellence, regularity and strict normal crossings),
+  and **StableReduction** §2.5 (projectivity and relative ampleness), in 3.11.
+
 ## References
 
 - [SGA 1] A. Grothendieck et al., *Revêtements étales et groupe fondamental*, Lecture Notes
@@ -4875,3 +4895,6 @@ It leaves to other roadmaps:
   https://arxiv.org/pdf/1110.5588v4
 - [Poonen 2004] B. Poonen, *Bertini theorems over finite fields*, Annals of Mathematics 160 (2004), 1099–1127;
   arXiv:math/0204002v1 (numbering and pages cited).
+
+- [Kerz–Saito] M. Kerz, S. Saito, *Cohomological Hasse principle and motivic cohomology for arithmetic schemes*,
+  Publ. Math. IHÉS 115 (2012), 123–183; arXiv:1010.5930v3, Definitions 2.1–2.5 and 3.1, Theorem 3.2, pp. 10–14.
