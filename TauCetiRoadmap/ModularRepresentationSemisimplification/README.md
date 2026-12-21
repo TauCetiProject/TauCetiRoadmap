@@ -583,7 +583,8 @@ two-factor restriction and quotient compatibility belong to §4.1 here.
 ## References
 
 - **[EO]** P. Etingof and V. Ostrik, *On Semisimplification of Tensor
-  Categories*, arXiv:1801.04409v4, §4, Proposition 4.1 through Theorem 4.14.
+  Categories*, arXiv:1801.04409v4, §3.3, Corollaries 3.22–3.23;
+  §4, Proposition 4.1 through Theorem 4.14.
 - **[EGNO]** Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
   *Tensor Categories*, Mathematical Surveys and Monographs 205,
   American Mathematical Society, 2015;
