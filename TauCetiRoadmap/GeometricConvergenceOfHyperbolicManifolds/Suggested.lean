@@ -1,48 +1,65 @@
 import Mathlib
+import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Kleinian.Basic
+import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Kleinian.Covolume
+import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.Distance
+import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Mobius.ProperAction
+import TauCeti.Topology.MetricSpace.Orbit.Quotient
 import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
-import TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested
-import TauCetiRoadmap.KleinianGroups.Suggested
 
 /-!
 # Geometric convergence of hyperbolic manifolds: target signatures
 
-**This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`, and
-these declarations are suggested forms, not a checklist. They pin the Chabauty topology on closed
-sets and closed subgroups, limits of discrete subgroups of `PSL(2, ℂ)`, the representation space
-`Hom(G, PSL(2, ℂ))` with `D(G)` and `AH(G)`, the quotient metric on `ℍ³/Γ`, the real length
-spectrum `σ` and its lexicographic order, the number of cusps, and state the
-headline theorems of Layers 1–3, 5 and 6 against KleinianGroups' carriers (`ℍ³`, the action of
-`PSL(2, ℂ)`, `IsTorsionFreeKleinian`, `IsCofinite`, `covolume`, `hyperbolicVolumes`), which are
-imported from `TauCetiRoadmap.KleinianGroups.Suggested`.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+few definitions they need, each with a real body. Hyperbolic space `ℍ³` is Tau Ceti's
+`TauCeti.UpperHalfSpace ℂ` with its metric, volume and Möbius action of `PSL(2, ℂ)`; Kleinian
+groups are Tau Ceti's `Subgroup.IsTorsionFreeKleinian` and `Subgroup.IsCofiniteKleinian`, with the
+covolume `MeasureTheory.covolume`; closed subgroups are Mathlib's `ClosedSubgroup`; the action on
+`Ĉ = OnePoint ℂ` and parabolic elements are Tau Ceti's.
 
-Every definition has a real body; the metric on the quotient `ℍ³/Γ` is a real definition whose
-axioms are `sorry`-proved obligations. The two definitions of pointed Gromov–Hausdorff convergence
-are copied verbatim from the LengthSpacesAndPointedLimitsDictionary roadmap (TauCetiRoadmap PR
-6314, its §1.1), and the trace, translation length, limit set and elementary groups from the
-GeometricallyFiniteKleinianGroups roadmap (an open TauCetiRoadmap PR), which own them.
+Some definitions are copied from the roadmaps that own them, each in a section marked with its
+owner: the Fell topology (RandomClosedSetsAndBooleanModels §1.1) and the Chabauty topology on closed
+subgroups (LatticesInLieGroups §2.2); pointed Gromov–Hausdorff convergence
+(LengthSpacesAndPointedLimitsDictionary §1.1); the trace, translation length, limit set and
+elementary groups (GeometricallyFiniteKleinianGroups §§1.3, 1.4, 2.1 and 2.3); and the set of
+volumes (KleinianGroups §5.1).
 
-Not represented here, because their carriers are not in Tau Ceti: the Dehn filling statements of
-Layer 4 (cusped manifolds with compact cores, slopes, the deformation space and its completions
-are the GeometricTopologyPartII roadmap's), hyperbolic manifolds with totally geodesic boundary
-(§5.3), and the topological form of Jørgensen's compactness theorem (§6.2). Their consequences for
-groups and volumes are stated below; §6.2 is stated in its group form.
+Headline theorems of the README that are not stated here, and what each lacks at the pins:
+
+- the convergence of Dehn fillings and their volumes (Layer 4): Tau Ceti has slopes and Dehn
+  fillings (`TauCeti.Slope`, `TauCeti.DehnFilling`), but not the holonomy group of the hyperbolic
+  structure on a filling, nor orbifold fillings with cone angle `2π/n`;
+- bi-Lipschitz convergence of balls (§3.3): a smooth structure on the regular part of the quotient
+  `ℍ³/Γ`, in which the comparison embeddings live;
+- manifolds with totally geodesic boundary, their doubles and orthogeodesics (§5.3): hyperbolic
+  manifolds with boundary;
+- convergence of length spectra (§5.4): closed geodesics of the quotient, carried by the
+  comparison embeddings of §3.3;
+- the topological form of Jørgensen's compactness theorem (§6.2): thick parts of the quotients as
+  submanifolds, and Dehn fillings of the limit as above. Its group form is stated.
 -/
 
 namespace TauCetiRoadmap.GeometricConvergenceOfHyperbolicManifolds
 
-open MeasureTheory Matrix MulAction Filter Topology Set Metric TauCetiRoadmap.KleinianGroups
+open MeasureTheory Matrix MulAction Filter Topology Set Metric TauCeti
 open TopologicalSpace (Closeds)
-open scoped MatrixGroups ENNReal
+open scoped MatrixGroups ENNReal NNReal Pointwise
 
 noncomputable section
 
 universe u v
 
-/-! ## Copied from LengthSpacesAndPointedLimitsDictionary (TauCetiRoadmap PR 6314), its §1.1
+/-- The Riemann sphere `Ĉ = ℂ ∪ {∞}`. -/
+scoped notation "Ĉ" => OnePoint ℂ
+
+/-- Hyperbolic `3`-space, Tau Ceti's upper half-space model over `ℂ`. -/
+scoped notation "ℍ³" => TauCeti.UpperHalfSpace ℂ
+
+/-! ## Copied from LengthSpacesAndPointedLimitsDictionary, its §1.1
 
 LengthSpacesAndPointedLimitsDictionary owns these two definitions; they are copied verbatim from
-its `Suggested.lean` until that roadmap is in Tau Ceti. -/
+its `Suggested.lean`. -/
 
 section PointedGH
 
@@ -66,26 +83,27 @@ def PointedGHConverges {ι : Type*} (l : Filter ι) (X : ι → Type u) [∀ i, 
 
 end PointedGH
 
-/-! ## Copied from GeometricallyFiniteKleinianGroups (an open TauCetiRoadmap PR), its §§1.3, 1.4,
-2.1 and 2.3
+/-! ## Copied from GeometricallyFiniteKleinianGroups, its §§1.3, 1.4, 2.1 and 2.3
 
 GeometricallyFiniteKleinianGroups owns these declarations; they are copied verbatim from its
-`Suggested.lean` until that roadmap is in Tau Ceti. Parabolic elements are Tau Ceti's
-`Matrix.ProjectiveSpecialLinearGroup.IsParabolic` and the action on `Ĉ` is Tau Ceti's
-`OnePoint.instMulActionPSL`, as there. Here `translationLength` elaborates over KleinianGroups'
-action on `ℍ³`, there over Tau Ceti's Möbius action on `TauCeti.UpperHalfSpace ℂ`; README §5.1
-proves that the two actions agree, so the two copies are the same function. -/
+`Suggested.lean`, over the same Tau Ceti carriers. -/
 
 section GeometricallyFinite
 
-/-- The Riemann sphere `Ĉ = ℂ ∪ {∞}`. -/
-scoped notation "Ĉ" => OnePoint ℂ
-
-/-- 1.3 The square of the trace is well defined on `PSL(2, ℂ)`. -/
+/-- 1.3 The square of the trace is well defined on `PSL(2, ℂ)`: the two lifts of an element differ
+by a central scalar `r` with `r² = 1`. -/
 def traceSq (g : PSL(2, ℂ)) : ℂ :=
   Quotient.liftOn' g (fun A : SL(2, ℂ) => (A : Matrix (Fin 2) (Fin 2) ℂ).trace ^ 2) (by
     rintro A B h
-    sorry)
+    obtain ⟨r, hr, hrA⟩ :=
+      Matrix.SpecialLinearGroup.mem_center_iff.mp (QuotientGroup.leftRel_apply.mp h)
+    have hB : (B : Matrix (Fin 2) (Fin 2) ℂ) =
+        (A : Matrix (Fin 2) (Fin 2) ℂ) * scalar (Fin 2) r := by
+      rw [show B = A * (A⁻¹ * B) by group, Matrix.SpecialLinearGroup.coe_mul, ← hrA]
+    simp only [Fintype.card_fin] at hr
+    simp only [hB, Matrix.trace_fin_two, scalar_apply, Matrix.mul_diagonal]
+    linear_combination
+      -((A : Matrix (Fin 2) (Fin 2) ℂ) 0 0 + (A : Matrix (Fin 2) (Fin 2) ℂ) 1 1) ^ 2 * hr)
 
 /-- 1.4 The translation length of `g`: `inf_{p ∈ ℍ³} d(p, g p)`. -/
 def translationLength (g : PSL(2, ℂ)) : ℝ :=
@@ -93,111 +111,61 @@ def translationLength (g : PSL(2, ℂ)) : ℝ :=
 
 variable (Γ : Subgroup PSL(2, ℂ))
 
-/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: CoarseGeometryOfGroupsDictionary's `limitSet`, the
-accumulation points in `Ĉ` of orbits in `Ĉ`, for the restricted action of `Γ`. -/
-def limitSet : Set Ĉ := CoarseGeometryOfGroupsDictionary.limitSet Γ Ĉ
+/-- 2.1 The limit set `Λ(Γ) ⊆ Ĉ`: the points of `Ĉ` that are accumulation points of some orbit
+of `Γ` in `Ĉ`. This is CoarseGeometryOfGroupsDictionary §5.1's limit set, for the restricted
+action of `Γ` on `Ĉ`. -/
+def limitSet : Set Ĉ := {x | ∃ y : Ĉ, AccPt x (𝓟 (MulAction.orbit Γ y))}
 
 /-- 2.3 A subgroup is *elementary* if its limit set has at most two points. -/
 def IsElementary : Prop := (limitSet Γ).encard ≤ 2
 
 end GeometricallyFinite
 
-/-! ## Layer 1: the Chabauty topology -/
+/-! ## Copied from RandomClosedSetsAndBooleanModels, its §1.1, and LatticesInLieGroups, its §2.2
+
+RandomClosedSetsAndBooleanModels owns the Fell topology and LatticesInLieGroups the Chabauty
+topology on closed subgroups. The first is copied verbatim; the second is copied with its Fell
+topology written as `fellTopology`. Mathlib gives `Closeds X` of a metric space the topology of the
+Hausdorff distance, so the Fell topology is passed explicitly; Mathlib's `ClosedSubgroup G` has no
+topology, and the Chabauty topology is made a local instance on it below. -/
 
 section Chabauty
 
-variable (X : Type*) [TopologicalSpace X]
+/-- RandomClosedSetsAndBooleanModels §1.1: the **Fell topology** (hit-and-miss topology) on the
+closed sets, generated by the sets of closed sets missing a compact set and by the sets of closed
+sets hitting an open set. -/
+@[instance_reducible]
+def fellTopology {E : Type*} [TopologicalSpace E] : TopologicalSpace (Closeds E) :=
+  TopologicalSpace.generateFrom
+    ({A | ∃ C : Set E, IsCompact C ∧ A = {F : Closeds E | (F : Set E) ∩ C = ∅}} ∪
+      {A | ∃ U : Set E, IsOpen U ∧ A = {F : Closeds E | ((F : Set E) ∩ U).Nonempty}})
 
-/-- 1.1: the map `F ↦ F ∪ {∞}` from closed subsets of `X` to subsets of the one-point
-compactification, along which the Chabauty topology is induced from the Vietoris topology. -/
-def chabautyEmbedding (F : Closeds X) : Set (OnePoint X) :=
-  insert OnePoint.infty ((↑) '' (F : Set X))
-
-/-- 1.1: the closed subsets of `X` with the Chabauty (Fell) topology. A type synonym, because
-Mathlib puts the Hausdorff-distance topology on `Closeds X` for (e)metric `X`. -/
-def ChabautySpace : Type _ := Closeds X
-
-/-- 1.1: the identification of `ChabautySpace X` with `Closeds X`. -/
-def ChabautySpace.equiv : ChabautySpace X ≃ Closeds X := Equiv.refl _
-
-instance : TopologicalSpace (ChabautySpace X) :=
-  TopologicalSpace.induced (fun F => chabautyEmbedding X ((ChabautySpace.equiv X) F))
-    (TopologicalSpace.vietoris (α := OnePoint X))
-
-variable {X}
-
-/-- 1.1: the sets of closed sets missing a compact set are open (`X` Hausdorff, so that `C` is
-closed and its complement in `OnePoint X` is open). -/
-theorem isOpen_setOf_disjoint [T2Space X] {C : Set X} (hC : IsCompact C) :
-    IsOpen {F : ChabautySpace X | Disjoint ((ChabautySpace.equiv X F : Closeds X) : Set X) C} := by
-  sorry
-
-/-- 1.1: the sets of closed sets meeting an open set are open. -/
-theorem isOpen_setOf_inter_nonempty {U : Set X} (hU : IsOpen U) :
-    IsOpen {F : ChabautySpace X |
-      (((ChabautySpace.equiv X F : Closeds X) : Set X) ∩ U).Nonempty} := by
-  sorry
-
-/-- 1.1: the Chabauty space of a locally compact Hausdorff space is compact. -/
-theorem compactSpace_chabautySpace [T2Space X] [LocallyCompactSpace X] :
-    CompactSpace (ChabautySpace X) := by
-  sorry
-
-/-- 1.1: the Chabauty space of a locally compact Hausdorff space is Hausdorff. -/
-theorem t2Space_chabautySpace [T2Space X] [LocallyCompactSpace X] :
-    T2Space (ChabautySpace X) := by
-  sorry
-
-/-- 1.1, the Kuratowski criterion on a proper metric space: `F n → E` iff every point of `E` is
-eventually approximated by points of `F n`, and every subsequential limit of points of the `F n`
-lies in `E`. -/
-theorem tendsto_chabauty_iff {Y : Type*} [MetricSpace Y] [ProperSpace Y]
-    {F : ℕ → ChabautySpace Y} {E : ChabautySpace Y} :
-    Tendsto F atTop (𝓝 E) ↔
-      (∀ x ∈ ((ChabautySpace.equiv Y E : Closeds Y) : Set Y), ∀ ε > 0, ∀ᶠ n in atTop,
-          ∃ y ∈ ((ChabautySpace.equiv Y (F n) : Closeds Y) : Set Y), dist x y < ε) ∧
-      (∀ φ : ℕ → ℕ, StrictMono φ → ∀ y : ℕ → Y,
-          (∀ n, y n ∈ ((ChabautySpace.equiv Y (F (φ n)) : Closeds Y) : Set Y)) →
-          ∀ z, Tendsto y atTop (𝓝 z) → z ∈ ((ChabautySpace.equiv Y E : Closeds Y) : Set Y)) := by
-  sorry
+/-- LatticesInLieGroups §2.2: the **Chabauty topology** on the closed subgroups of a topological
+group, induced from the Fell topology on closed subsets. -/
+@[reducible]
+def chabauty (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    TopologicalSpace (ClosedSubgroup G) :=
+  TopologicalSpace.induced (fun H : ClosedSubgroup G => (⟨H, H.isClosed'⟩ : Closeds G))
+    fellTopology
 
 end Chabauty
 
+attribute [local instance] chabauty
+
+/-! ## Layer 1: limits of discrete subgroups -/
+
 section ClosedSubgroups
 
-variable (G : Type*) [Group G] [TopologicalSpace G]
-
-/-- 1.2: the closed subgroups of a topological group. -/
-def ClosedSubgroups : Type _ := {H : Subgroup G // IsClosed (H : Set G)}
-
-variable {G}
-
-/-- 1.2: a closed subgroup as a point of the Chabauty space. -/
-def ClosedSubgroups.toChabauty (H : ClosedSubgroups G) : ChabautySpace G :=
-  (ChabautySpace.equiv G).symm ⟨(H.1 : Set G), H.2⟩
-
-instance : TopologicalSpace (ClosedSubgroups G) :=
-  TopologicalSpace.induced ClosedSubgroups.toChabauty inferInstance
-
-/-- 1.2: a discrete subgroup of a Hausdorff group, as a closed subgroup. -/
-def ClosedSubgroups.ofDiscrete [T2Space G] [IsTopologicalGroup G] (Γ : Subgroup G)
-    [DiscreteTopology Γ] : ClosedSubgroups G :=
-  ⟨Γ, Subgroup.isClosed_of_discreteTopology⟩
-
-/-- 1.2 (Thurston, Proposition 9.1.6): the space of closed subgroups of a locally compact
-Hausdorff group is compact. -/
-theorem compactSpace_closedSubgroups [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] :
-    CompactSpace (ClosedSubgroups G) := by
-  sorry
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- 1.2 (Thurston, Proposition 9.1.5): if representations converge pointwise and the closures of
 their images converge, the image of the limit lies in the limit. -/
-theorem range_le_of_tendsto [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
+theorem range_le_of_tendsto [LocallyCompactSpace G] [T2Space G]
     {Γ' : Type*} [Group Γ'] {ρ : ℕ → Γ' →* G} {ρ₀ : Γ' →* G}
     (hρ : ∀ g, Tendsto (fun n => ρ n g) atTop (𝓝 (ρ₀ g)))
-    {H : ℕ → ClosedSubgroups G} (hH : ∀ n, (H n).1 = (ρ n).range.topologicalClosure)
-    {L : ClosedSubgroups G} (hL : Tendsto H atTop (𝓝 L)) :
-    ρ₀.range ≤ L.1 := by
+    {H : ℕ → ClosedSubgroup G} (hH : ∀ n, (H n : Subgroup G) = (ρ n).range.topologicalClosure)
+    {L : ClosedSubgroup G} (hL : Tendsto H atTop (𝓝 L)) :
+    ρ₀.range ≤ (L : Subgroup G) := by
   sorry
 
 end ClosedSubgroups
@@ -207,18 +175,20 @@ section LimitsOfDiscrete
 /-- 1.3 item 2: a Chabauty limit of Kleinian groups with no invariant pair (a nonempty subset of
 `Ĉ` with at most two points that it preserves) is discrete. -/
 theorem discreteTopology_of_tendsto
-    {Γs : ℕ → ClosedSubgroups PSL(2, ℂ)} (hΓs : ∀ n, DiscreteTopology (Γs n).1)
-    {Γ : ClosedSubgroups PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ))
-    (hΓ : ¬ ∃ F : Set Ĉ, F.Nonempty ∧ F.encard ≤ 2 ∧ ∀ γ ∈ Γ.1, ∀ z ∈ F, γ • z ∈ F) :
-    DiscreteTopology Γ.1 := by
+    {Γs : ℕ → ClosedSubgroup PSL(2, ℂ)}
+    (hΓs : ∀ n, DiscreteTopology (Γs n : Subgroup PSL(2, ℂ)))
+    {Γ : ClosedSubgroup PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ))
+    (hΓ : ¬ ∃ F : Set Ĉ, F.Nonempty ∧ F.encard ≤ 2 ∧ ∀ γ ∈ Γ, ∀ z ∈ F, γ • z ∈ F) :
+    DiscreteTopology (Γ : Subgroup PSL(2, ℂ)) := by
   sorry
 
 /-- 1.3 item 4: a discrete Chabauty limit of torsion-free groups is torsion free. -/
 theorem torsionFree_of_tendsto
-    {Γs : ℕ → ClosedSubgroups PSL(2, ℂ)}
-    (htf : ∀ n, ∀ g ∈ (Γs n).1, IsOfFinOrder g → g = 1)
-    {Γ : ClosedSubgroups PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ)) [DiscreteTopology Γ.1] :
-    ∀ g ∈ Γ.1, IsOfFinOrder g → g = 1 := by
+    {Γs : ℕ → ClosedSubgroup PSL(2, ℂ)}
+    (htf : ∀ n, ∀ g ∈ Γs n, IsOfFinOrder g → g = 1)
+    {Γ : ClosedSubgroup PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ))
+    [DiscreteTopology (Γ : Subgroup PSL(2, ℂ))] :
+    ∀ g ∈ Γ, IsOfFinOrder g → g = 1 := by
   sorry
 
 end LimitsOfDiscrete
@@ -229,7 +199,8 @@ section Representations
 
 variable (G : Type*) [Group G]
 
-/-- 2.1: `Hom(G, PSL(2, ℂ))`, with the topology of pointwise convergence. -/
+/-- 2.1: `Hom(G, PSL(2, ℂ))`, with the topology of pointwise convergence of
+GeometricallyFiniteKleinianGroups' Conventions and §9.3. -/
 def RepSpace : Type _ := G →* PSL(2, ℂ)
 
 /-- 2.1: a point of the representation space as a homomorphism. -/
@@ -268,12 +239,6 @@ instance : TopologicalSpace (AH G) :=
 
 variable {G}
 
-/-- 2.1: for `G` generated by a finite tuple `s`, evaluation on `s` is a closed embedding. -/
-theorem isClosedEmbedding_eval {k : ℕ} (s : Fin k → G)
-    (hs : Subgroup.closure (Set.range s) = ⊤) :
-    Topology.IsClosedEmbedding (fun ρ : RepSpace G => fun i => (RepSpace.toHom ρ) (s i)) := by
-  sorry
-
 /-- 2.2 (Jørgensen; Chuckrow): for `G` finitely generated and not virtually abelian, `D(G)` is
 closed. -/
 theorem isClosed_discreteFaithful [Group.FG G]
@@ -296,9 +261,11 @@ the image of the algebraic limit. -/
 theorem discrete_and_range_le_of_tendsto [Group.FG G] (hG : ¬ IsVirtuallyAbelian G)
     {ρ : ℕ → RepSpace G} {ρ₀ : RepSpace G} (hρ : ∀ n, ρ n ∈ discreteFaithful G)
     (h : Tendsto ρ atTop (𝓝 ρ₀))
-    {H : ℕ → ClosedSubgroups PSL(2, ℂ)} (hH : ∀ n, (H n).1 = (RepSpace.toHom (ρ n)).range)
-    {L : ClosedSubgroups PSL(2, ℂ)} (hL : Tendsto H atTop (𝓝 L)) :
-    DiscreteTopology L.1 ∧ (RepSpace.toHom ρ₀).range ≤ L.1 := by
+    {H : ℕ → ClosedSubgroup PSL(2, ℂ)}
+    (hH : ∀ n, (H n : Subgroup PSL(2, ℂ)) = (RepSpace.toHom (ρ n)).range)
+    {L : ClosedSubgroup PSL(2, ℂ)} (hL : Tendsto H atTop (𝓝 L)) :
+    DiscreteTopology (L : Subgroup PSL(2, ℂ)) ∧
+      (RepSpace.toHom ρ₀).range ≤ (L : Subgroup PSL(2, ℂ)) := by
   sorry
 
 /-- 2.3: `AH(G)` is Hausdorff for `G` finitely generated and not virtually abelian. -/
@@ -312,54 +279,69 @@ end Representations
 
 section Quotients
 
-/-- The base point `o = (0, 1)` of `ℍ³`. -/
-def basePoint : ℍ³ := ofUpperHalfPlane UpperHalfPlane.I
-
-/-- 3.1: the quotient distance `min_{γ ∈ Γ} d(x, γ y)`. -/
-def orbitDist (Γ : Subgroup PSL(2, ℂ)) (x y : ℍ³) : ℝ :=
-  ⨅ γ : Γ, dist x ((γ : PSL(2, ℂ)) • y)
+/-- The Möbius action of a subgroup of `PSL(2, ℂ)` on `ℍ³` is isometric, as that of `PSL(2, ℂ)`
+is. -/
+instance (Γ : Subgroup PSL(2, ℂ)) : IsIsometricSMul Γ ℍ³ :=
+  ⟨fun g => isometry_smul ℍ³ (g : PSL(2, ℂ))⟩
 
 /-- 3.1: the quotient `ℍ³/Γ` of a closed subgroup, a type synonym for the orbit space. -/
-def KleinianQuotient (Γ : ClosedSubgroups PSL(2, ℂ)) : Type :=
-  orbitRel.Quotient Γ.1 ℍ³
+def KleinianQuotient (Γ : ClosedSubgroup PSL(2, ℂ)) : Type :=
+  orbitRel.Quotient (Γ : Subgroup PSL(2, ℂ)) ℍ³
 
 /-- 3.1: the quotient map. -/
-def KleinianQuotient.mk (Γ : ClosedSubgroups PSL(2, ℂ)) (x : ℍ³) :
+def KleinianQuotient.mk (Γ : ClosedSubgroup PSL(2, ℂ)) (x : ℍ³) :
     KleinianQuotient Γ :=
   Quotient.mk _ x
 
-/-- 3.1: the quotient metric on `ℍ³/Γ`; the axioms use that `Γ` is closed and acts properly. -/
-instance (Γ : ClosedSubgroups PSL(2, ℂ)) :
-    MetricSpace (KleinianQuotient Γ) where
-  dist := Quotient.lift₂ (orbitDist Γ.1) (by sorry)
-  dist_self := by sorry
-  dist_comm := by sorry
-  dist_triangle := by sorry
-  eq_of_dist_eq_zero := by sorry
+/-- 3.1: the orbits of a closed subgroup of `PSL(2, ℂ)` in `ℍ³` are closed, because the action of
+`PSL(2, ℂ)` on `ℍ³` is proper. -/
+theorem isClosed_orbit (Γ : ClosedSubgroup PSL(2, ℂ)) (y : ℍ³) :
+    IsClosed (MulAction.orbit (Γ : Subgroup PSL(2, ℂ)) y) := by
+  have h : MulAction.orbit (Γ : Subgroup PSL(2, ℂ)) y =
+      (Γ : Set PSL(2, ℂ)) • ({y} : Set ℍ³) := by
+    rw [Set.smul_singleton]
+    ext z
+    exact ⟨fun ⟨g, hg⟩ => ⟨g, g.2, hg⟩, fun ⟨g, hg, e⟩ => ⟨⟨g, hg⟩, e⟩⟩
+  rw [h]
+  exact IsClosed.smul_right_of_isCompact Γ.isClosed' isCompact_singleton
+
+/-- 3.1: the quotient metric `d([x], [y]) = inf_{γ ∈ Γ} d(x, γ y)` on `ℍ³/Γ`, Tau Ceti's
+orbit-space pseudometric of an isometric action, which is definite because the orbits are
+closed (`isClosed_orbit`). -/
+instance (Γ : ClosedSubgroup PSL(2, ℂ)) : MetricSpace (KleinianQuotient Γ) where
+  toPseudoMetricSpace := orbitRel.Quotient.instPseudoMetricSpace
+  eq_of_dist_eq_zero {p q} h := by
+    induction p using Quotient.inductionOn with | h x => ?_
+    induction q using Quotient.inductionOn with | h y => ?_
+    exact (orbitRel.Quotient.dist_mk_mk_eq_zero_iff (isClosed_orbit Γ y)).1 h
 
 /-- 3.2: Chabauty convergence of closed subgroups gives pointed Gromov–Hausdorff convergence of the
-quotients, pointed at the image of `o`. -/
+quotients, pointed at the image of the base point `o = (0, 1)`. -/
 theorem pointedGHConverges_of_tendsto
-    {Γs : ℕ → ClosedSubgroups PSL(2, ℂ)} {Γ : ClosedSubgroups PSL(2, ℂ)}
+    {Γs : ℕ → ClosedSubgroup PSL(2, ℂ)} {Γ : ClosedSubgroup PSL(2, ℂ)}
     (h : Tendsto Γs atTop (𝓝 Γ)) :
     PointedGHConverges atTop (fun n => KleinianQuotient (Γs n))
-      (fun n => KleinianQuotient.mk (Γs n) basePoint) (KleinianQuotient Γ)
-      (KleinianQuotient.mk Γ basePoint) := by
+      (fun n => KleinianQuotient.mk (Γs n) UpperHalfSpace.basePoint) (KleinianQuotient Γ)
+      (KleinianQuotient.mk Γ UpperHalfSpace.basePoint) := by
   sorry
 
 /-- 3.4 (Thurston, Corollary 9.1.7): torsion-free groups moving `o` by at least `ε` form a compact
 set of the Chabauty space, all of whose members are discrete. -/
 theorem isCompact_setOf_displacement {ε : ℝ} (hε : 0 < ε) :
-    IsCompact {Γ : ClosedSubgroups PSL(2, ℂ) |
-      (∀ γ ∈ Γ.1, γ ≠ 1 → ε ≤ dist basePoint (γ • basePoint)) ∧
-        ∀ γ ∈ Γ.1, IsOfFinOrder γ → γ = 1} := by
+    IsCompact {Γ : ClosedSubgroup PSL(2, ℂ) |
+      (∀ γ ∈ Γ, γ ≠ 1 →
+        ε ≤ dist (UpperHalfSpace.basePoint : ℍ³) (γ • UpperHalfSpace.basePoint)) ∧
+        ∀ γ ∈ Γ, IsOfFinOrder γ → γ = 1} := by
   sorry
 
 /-- 3.5: covolume is lower semicontinuous for geometric convergence to a discrete group. -/
 theorem covolume_le_liminf
-    {Γs : ℕ → ClosedSubgroups PSL(2, ℂ)} (hΓs : ∀ n, DiscreteTopology (Γs n).1)
-    {Γ : ClosedSubgroups PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ)) [DiscreteTopology Γ.1] :
-    covolume Γ.1 ℍ³ volume ≤ liminf (fun n => covolume (Γs n).1 ℍ³ volume) atTop := by
+    {Γs : ℕ → ClosedSubgroup PSL(2, ℂ)}
+    (hΓs : ∀ n, DiscreteTopology (Γs n : Subgroup PSL(2, ℂ)))
+    {Γ : ClosedSubgroup PSL(2, ℂ)} (h : Tendsto Γs atTop (𝓝 Γ))
+    [DiscreteTopology (Γ : Subgroup PSL(2, ℂ))] :
+    covolume (Γ : Subgroup PSL(2, ℂ)) ℍ³ ≤
+      liminf (fun n => covolume (Γs n : Subgroup PSL(2, ℂ)) ℍ³) atTop := by
   sorry
 
 end Quotients
@@ -397,13 +379,13 @@ def sigma (Γ : Subgroup PSL(2, ℂ)) : Lex (ℕ → (ℝ≥0∞)ᵒᵈ) :=
 /-- 5.1: a Kleinian group of finite covolume has finitely many conjugacy classes of loxodromic
 elements of translation length at most `L`, torsion allowed. -/
 theorem finite_loxodromicClasses {Γ : Subgroup PSL(2, ℂ)}
-    (hΓ : IsCofinite Γ) (L : ℝ) : (loxodromicClasses Γ L).Finite := by
+    (hΓ : Γ.IsCofiniteKleinian) (L : ℝ) : (loxodromicClasses Γ L).Finite := by
   sorry
 
-/-- 5.2: for a torsion-free cofinite group every `ℓ_n` that is finite is attained, so `σ` lists
-real lengths with multiplicity; in particular the count is finite. -/
+/-- 5.2: a Kleinian group of finite covolume has finitely many conjugacy classes of purely
+hyperbolic elements of length at most `L`. -/
 theorem realLengthCount_ne_top {Γ : Subgroup PSL(2, ℂ)}
-    (hΓ : IsCofinite Γ) (htf : IsTorsionFreeKleinian Γ) (L : ℝ) :
+    (hΓ : Γ.IsCofiniteKleinian) (L : ℝ) :
     realLengthCount Γ L ≠ ⊤ := by
   sorry
 
@@ -419,6 +401,21 @@ theorem translationLength_of_isPurelyHyperbolic {g : PSL(2, ℂ)} (hg : IsPurely
 
 end LengthSpectrum
 
+/-! ## Copied from KleinianGroups, its §5.1
+
+KleinianGroups owns the set of volumes; its definition is copied here, over Tau Ceti's
+torsion-free and cofinite Kleinian groups. -/
+
+section KleinianGroups
+
+/-- 5.1: the volumes of orientable finite-volume hyperbolic `3`-manifolds: `v` is one when some
+torsion-free cofinite Kleinian subgroup of `PSL(2, ℂ)` has real covolume `v`. -/
+def hyperbolicVolumes : Set ℝ :=
+  {v | ∃ Γ : Subgroup PSL(2, ℂ),
+    Γ.IsTorsionFreeKleinian ∧ Γ.IsCofiniteKleinian ∧ (covolume Γ ℍ³).toReal = v}
+
+end KleinianGroups
+
 /-! ## Layer 6: the Jørgensen–Thurston theory of volumes -/
 
 section Volumes
@@ -432,16 +429,21 @@ def cuspCount (Γ : Subgroup PSL(2, ℂ)) : ℕ∞ :=
   Set.encard ((Quotient.mk (orbitRel Γ Ĉ)) '' parabolicFixedPoints Γ)
 
 /-- 6.2 (Jørgensen; Thurston, Theorems 5.11.2 and 5.12.1), group form: torsion-free cofinite
-Kleinian groups of bounded covolume, framed at points of injectivity radius at least `ε/2`, have a
-Chabauty convergent subsequence whose limit is torsion-free cofinite Kleinian, with covolumes
-converging to its covolume. -/
-theorem exists_tendsto_covolume {ε : ℝ} (hε : 0 < ε) {V : ℝ≥0∞} {Γs : ℕ → ClosedSubgroups PSL(2, ℂ)}
-    (htf : ∀ n, IsTorsionFreeKleinian (Γs n).1) (hcof : ∀ n, IsCofinite (Γs n).1)
-    (hV : ∀ n, covolume (Γs n).1 ℍ³ volume ≤ V)
-    (hthick : ∀ n, ∀ γ ∈ (Γs n).1, γ ≠ 1 → ε ≤ dist basePoint (γ • basePoint)) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Γ : ClosedSubgroups PSL(2, ℂ),
-      Tendsto (Γs ∘ φ) atTop (𝓝 Γ) ∧ IsTorsionFreeKleinian Γ.1 ∧ IsCofinite Γ.1 ∧
-      Tendsto (fun n => covolume (Γs (φ n)).1 ℍ³ volume) atTop (𝓝 (covolume Γ.1 ℍ³ volume)) := by
+Kleinian groups of covolume at most a real number `V`, framed at points of injectivity radius at
+least `ε/2`, have a Chabauty convergent subsequence whose limit is torsion-free cofinite Kleinian,
+with covolumes converging to its covolume. -/
+theorem exists_tendsto_covolume {ε : ℝ} (hε : 0 < ε) {V : ℝ≥0}
+    {Γs : ℕ → ClosedSubgroup PSL(2, ℂ)}
+    (htf : ∀ n, (Γs n : Subgroup PSL(2, ℂ)).IsTorsionFreeKleinian)
+    (hcof : ∀ n, (Γs n : Subgroup PSL(2, ℂ)).IsCofiniteKleinian)
+    (hV : ∀ n, covolume (Γs n : Subgroup PSL(2, ℂ)) ℍ³ ≤ V)
+    (hthick : ∀ n, ∀ γ ∈ Γs n, γ ≠ 1 →
+      ε ≤ dist (UpperHalfSpace.basePoint : ℍ³) (γ • UpperHalfSpace.basePoint)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ Γ : ClosedSubgroup PSL(2, ℂ),
+      Tendsto (Γs ∘ φ) atTop (𝓝 Γ) ∧ (Γ : Subgroup PSL(2, ℂ)).IsTorsionFreeKleinian ∧
+      (Γ : Subgroup PSL(2, ℂ)).IsCofiniteKleinian ∧
+      Tendsto (fun n => covolume (Γs (φ n) : Subgroup PSL(2, ℂ)) ℍ³) atTop
+        (𝓝 (covolume (Γ : Subgroup PSL(2, ℂ)) ℍ³)) := by
   sorry
 
 /-- 6.3 item 3: the set of volumes is closed. -/
@@ -456,7 +458,7 @@ theorem wellFoundedOn_hyperbolicVolumes : hyperbolicVolumes.WellFoundedOn (· < 
 cofinite Kleinian groups have a given covolume. -/
 theorem finite_conjClasses_covolume_eq (v : ℝ) :
     ∃ s : Finset (Subgroup PSL(2, ℂ)), ∀ Γ : Subgroup PSL(2, ℂ),
-      IsTorsionFreeKleinian Γ → IsCofinite Γ → (covolume Γ ℍ³ volume).toReal = v →
+      Γ.IsTorsionFreeKleinian → Γ.IsCofiniteKleinian → (covolume Γ ℍ³).toReal = v →
         ∃ Γ' ∈ s, ∃ g : PSL(2, ℂ), Γ = Γ'.map (MulAut.conj g).toMonoidHom := by
   sorry
 
@@ -464,12 +466,12 @@ theorem finite_conjClasses_covolume_eq (v : ℝ) :
 at least `k` cusps. -/
 theorem derivedSet_iterate_hyperbolicVolumes (k : ℕ) :
     derivedSet^[k] hyperbolicVolumes =
-      {v | ∃ Γ : Subgroup PSL(2, ℂ), IsTorsionFreeKleinian Γ ∧ IsCofinite Γ ∧
-        (covolume Γ ℍ³ volume).toReal = v ∧ (k : ℕ∞) ≤ cuspCount Γ} := by
+      {v | ∃ Γ : Subgroup PSL(2, ℂ), Γ.IsTorsionFreeKleinian ∧ Γ.IsCofiniteKleinian ∧
+        (covolume Γ ℍ³).toReal = v ∧ (k : ℕ∞) ≤ cuspCount Γ} := by
   sorry
 
 /-- 6.3 item 7 (Thurston, §6.6): the set of volumes has order type `ω^ω`. -/
-theorem hyperbolicVolumes_orderIso :
+theorem nonempty_orderIso_hyperbolicVolumes :
     Nonempty (hyperbolicVolumes ≃o Set.Iio (Ordinal.omega0.{0} ^ Ordinal.omega0.{0})) := by
   sorry
 

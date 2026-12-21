@@ -44,21 +44,24 @@ set is the set of volumes of manifolds with at least `k` cusps.
 In Tau Ceti the roadmap builds on [KleinianGroups](../KleinianGroups/README.md), whose action of
 `PSL(2, ℂ)` on `ℍ³`, covolume and set of volumes it uses throughout; on
 [GeometricTopology](../GeometricTopology/README.md) for hyperbolic manifolds, Mostow–Prasad
-rigidity, the Margulis lemma and the thick–thin decomposition; on the GeometricTopologyPartII
+rigidity and cusp geometry; on the GeometricTopologyPartII
 roadmap for `(G, X)`-structures, the Ehresmann–Thurston principle and hyperbolic Dehn surgery; on
 the GeometricallyFiniteKleinianGroups roadmap for the classification of elements, complex length,
 elementary groups and Jørgensen's inequality; and on the LengthSpacesAndPointedLimitsDictionary
-roadmap for pointed Gromov–Hausdorff convergence. Its main consumers are the
-PositivityOfUniversalPairings roadmap (the real length spectrum and the geometric limits of
-orbifold fillings in Calegari–Freedman–Walker's §5) and the GeometricallyFiniteKleinianGroups and TamenessAndTheCoveringTheorem roadmaps (algebraic and
-geometric limits). It belongs to the family of roadmaps on the path to Agol's virtual Haken
-theorem and the Calegari–Freedman–Walker positivity theorem.
+roadmap for pointed Gromov–Hausdorff convergence. Its consumers are the
+PositivityOfUniversalPairings roadmap (the real length spectrum, and the doubles and orthogeodesics
+of manifolds with totally geodesic boundary, for Calegari–Freedman–Walker's Lemma 5.4), the
+TamenessAndTheCoveringTheorem roadmap (the thin part), the SurfaceSubgroupsOfHyperbolicThreeManifolds
+and VirtualPropertiesOfThreeManifoldGroups roadmaps (orbifold Dehn fillings) and the
+HyperbolizationOfHakenManifolds roadmap (algebraic convergence and `AH(G)`). It belongs to the
+family of roadmaps on the path to Agol's virtual Haken theorem and the Calegari–Freedman–Walker
+positivity theorem.
 
 ## How to read the build
 
-Layer 1 puts the Chabauty topology on closed subsets of a locally compact space and on closed
-subgroups of a locally compact group, proves compactness, and studies limits of discrete subgroups
-of `PSL(2, ℂ)`. Layer 2 is algebraic convergence: the representation space, the
+Layer 1 takes the Chabauty topology on closed subsets of a locally compact space and on closed
+subgroups of a locally compact group, with its compactness, from the roadmaps that own them, and
+studies limits of discrete subgroups of `PSL(2, ℂ)`. Layer 2 is algebraic convergence: the representation space, the
 Jørgensen–Chuckrow theorem, the character-free quotient `AH(G)` and the comparison of algebraic and
 geometric limits. Layer 3 is geometric convergence of quotients: the quotient metric, pointed
 Gromov–Hausdorff convergence, bi-Lipschitz convergence of balls, compactness under an injectivity
@@ -67,22 +70,23 @@ multiples of slopes as Kleinian quotients and proves that they converge to the c
 with their volumes. Layer 5 is the length spectrum: finiteness, the real length spectrum `σ`,
 manifolds with totally geodesic boundary, and convergence. Layer 6 is the thin part of a complete
 hyperbolic `3`-manifold and the Jørgensen–Thurston theory of volumes. Layers 1–3 are one
-development; Layer 4 needs Layers 1–3, Layer 5 needs Layers 1, 3 and 4, and Layer 6 needs Layers
-3–4.
+development; Layer 4 needs Layers 1–3, and Layers 5 and 6 need Layers 1, 3 and 4.
 
 ## Conventions
 
-- **Hyperbolic space and the group.** `ℍ³` is KleinianGroups' carrier `TauCeti.UpperHalfSpace ℂ`
-  with its metric, volume and action of `PSL(2, ℂ)` by orientation-preserving isometries
-  (KleinianGroups §§0.1–0.4); `PSL(2, ℂ)` is Mathlib's `Matrix.ProjectiveSpecialLinearGroup (Fin 2)
+- **Hyperbolic space and the group.** `ℍ³` is Tau Ceti's `TauCeti.UpperHalfSpace ℂ` with its
+  metric, volume and Möbius action of `PSL(2, ℂ)` by orientation-preserving isometries, the
+  carrier of KleinianGroups §§0.1–0.4; `PSL(2, ℂ)` is Mathlib's `Matrix.ProjectiveSpecialLinearGroup (Fin 2)
   ℂ` with the quotient topology from `SL(2, ℂ)`. The sphere at infinity `Ĉ` is `OnePoint ℂ` with
-  the Möbius action of GeometricallyFiniteKleinianGroups §1.1. The base point is `o = (0, 1)`, and its **base frame** is the image of the standard frame of
+  the Möbius action of GeometricallyFiniteKleinianGroups §1.1. The base point is Tau Ceti's
+  `TauCeti.UpperHalfSpace.basePoint`, `o = (0, 1)`, and its **base frame** is the image of the standard frame of
   `WithLp 2 (ℂ × ℝ)` at `o`; the stabilizer of `o` is the image `K` of `SU(2)`.
 - **Kleinian groups.** A *Kleinian group* is a discrete subgroup of `PSL(2, ℂ)`, torsion allowed
-  (KleinianGroups' convention); a torsion-free one is `IsTorsionFreeKleinian`. **Elementary** is
+  (KleinianGroups' convention); a torsion-free one is Tau Ceti's `Subgroup.IsTorsionFreeKleinian`,
+  and one of finite covolume `Subgroup.IsCofiniteKleinian`. **Elementary** is
   GeometricallyFiniteKleinianGroups §2.3's notion, limit set of at most two points, and is applied
   only to discrete groups, for which it means virtually abelian. For indiscrete groups it says
-  little (the circle group of rotations about an axis has limit set all of `Ĉ`), and the
+  little (the circle group of rotations about the axis over `0` has limit set `Ĉ ∖ {0, ∞}`), and the
   statements about them below name the property they use: an **invariant pair** is a nonempty
   subset of `Ĉ` with at most two points preserved by the group, and a group is
   **non-elementary in Jørgensen's sense** if it has no finite orbit in `ℍ³` or in `Ĉ`, the
@@ -108,8 +112,8 @@ development; Layer 4 needs Layers 1–3, Layer 5 needs Layers 1, 3 and 4, and La
   are therefore spaces of groups, and statements are made about groups.
 - **Pointed Gromov–Hausdorff convergence** is `PointedGHConverges` of the
   LengthSpacesAndPointedLimitsDictionary roadmap (its §1.1): for every `R > 0` and `ε > 0`,
-  eventually there is an `(R, ε)`-approximation `IsPointedApprox`. Until that roadmap is in Tau Ceti
-  the two definitions are copied verbatim into `Suggested.lean`, marked with their owner.
+  eventually there is an `(R, ε)`-approximation `IsPointedApprox`. The two definitions are copied
+  verbatim into `Suggested.lean`, marked with their owner.
 - **Cusped manifolds and fillings.** Cusped hyperbolic manifolds, compact cores `M̄` with boundary
   tori `T₁, …, T_k`, peripheral subgroups `P_i`, meridian–longitude bases, slopes, holonomy
   parameters `u_i, v_i` and generalized Dehn surgery coefficients `(p_i, q_i) ∈ ℝ² ∪ {∞}` with
@@ -131,51 +135,39 @@ development; Layer 4 needs Layers 1–3, Layer 5 needs Layers 1, 3 and 4, and La
 
 ### 1.1 The Chabauty topology on closed sets
 
-Let `X` be a locally compact Hausdorff space. The **Chabauty topology** (Fell topology) on the
-closed subsets `TopologicalSpace.Closeds X` is generated by the sets `{F : F ∩ C = ∅}` for compact
-`C` and `{F : F ∩ U ≠ ∅}` for open `U`. Define it as the topology induced by
-`F ↦ F ∪ {∞}` into the subsets of the one-point compactification `OnePoint X` with Mathlib's
-Vietoris topology `TopologicalSpace.vietoris`, and prove that this map is an embedding onto the
-closed subsets of `OnePoint X` containing `∞`, and that the induced topology has the subbasis
-above. Prove:
-
-- `Closeds X` with the Chabauty topology is compact and Hausdorff (compact for every `X`, Hausdorff
-  because `X` is locally compact Hausdorff), through compactness of the hyperspace of closed sets of
-  the compact Hausdorff space `OnePoint X` (Fell, *A Hausdorff topology for the closed subsets of a
-  locally compact non-Hausdorff space*, Proc. AMS 13 (1962)).
-- It is second countable, hence metrizable, when `X` is second countable.
-- **Kuratowski criterion.** For second countable `X`, a sequence `F_n` converges to `F` iff (i)
-  every `x ∈ F` is a limit of a sequence `x_n ∈ F_n`, and (ii) every limit of a subsequence
-  `x_{n_j} ∈ F_{n_j}` lies in `F` (Thurston, *The Geometry and Topology of Three-Manifolds*,
-  Definition 9.1.1, is this criterion for subgroups).
-- `F ↦ g(F)` is continuous for a homeomorphism `g`; union is continuous; intersection is not.
+The **Chabauty topology** on the closed subsets `TopologicalSpace.Closeds X` of a topological
+space `X` is the Fell topology of RandomClosedSetsAndBooleanModels §1.1 (`fellTopology`),
+generated by the sets `{F : F ∩ C = ∅}` for compact `C` and `{F : F ∩ U ≠ ∅}` for open `U`. That
+section proves what this roadmap uses of it: for `X` locally compact, second countable and
+Hausdorff, the topology is compact, Hausdorff and second countable, hence metrizable, and a
+sequence `F_n` converges to `F` iff (i) every `x ∈ F` is a limit of a sequence `x_n ∈ F_n`, and
+(ii) every limit of a subsequence `x_{n_j} ∈ F_{n_j}` lies in `F` (the **Kuratowski criterion**;
+Thurston, *The Geometry and Topology of Three-Manifolds*, Definition 9.1.1, is this criterion for
+subgroups). `Suggested.lean` copies `fellTopology`, marked with its owner, and passes it
+explicitly, since Mathlib gives `Closeds X` of a metric space the topology of the Hausdorff
+distance.
 
 **Checks.**
 - *Escaping points.* In `X = ℝ`, `{n}` converges to `∅`, and `{0, n}` converges to `{0}`: the
   topology sees only compact windows. The Hausdorff distance on closed sets would make neither
   converge.
-- *Intersection is not continuous.* `{1/n}` and `{0}` converge to `{0}` and `{0}`, while their
-  intersections are `∅` and do not converge to `{0}`.
-- *Local compactness matters.* For the non-locally-compact space `ℚ`, the space of closed subsets
-  with the Fell topology is not Hausdorff (Fell, 1962); the hypotheses of the first item are not
-  decoration.
 
-*Needs:* Mathlib `TopologicalSpace.Closeds`, `TopologicalSpace.vietoris`, `OnePoint`.
+*Needs:* RandomClosedSetsAndBooleanModels §1.1; Mathlib `TopologicalSpace.Closeds`.
 
 ### 1.2 The space of closed subgroups
 
-For a locally compact Hausdorff topological group `H`, the closed subgroups `ClosedSubgroups H`
-carry the subspace topology of §1.1. Prove:
+For a locally compact Hausdorff topological group `H`, Mathlib's `ClosedSubgroup H` carries the
+Chabauty topology induced from §1.1, LatticesInLieGroups §2.2's `chabauty`, which is compact and
+Hausdorff, with continuous conjugation action `(g, Γ) ↦ gΓg⁻¹` (LatticesInLieGroups §2.2; for Lie
+groups, Thurston, Proposition 9.1.6). Prove:
 
-- `ClosedSubgroups H` is closed in `Closeds H`, hence compact Hausdorff (Thurston, Proposition
-  9.1.6), and the conjugation action `(g, Γ) ↦ gΓg⁻¹` is continuous.
 - If `Γ_n → Γ` and `Δ_n → Δ` with `Δ_n ≤ Γ_n`, then `Δ ≤ Γ`. If `ρ_n : G → H` are homomorphisms
   converging pointwise to `ρ` and the closures of `ρ_n(G)` converge to `Γ`, then `ρ(G) ≤ Γ`
   (Thurston, Proposition 9.1.5).
 - `PSL(2, ℂ)` is a second countable, locally compact, Hausdorff topological group, the quotient of
   `SL(2, ℂ)` by its finite centre, acting continuously and properly on `ℍ³` with compact point
   stabilizers conjugate to `K`. A discrete subgroup is closed (Mathlib
-  `Subgroup.isClosed_of_discreteTopology`), so Kleinian groups are points of `ClosedSubgroups PSL(2, ℂ)`.
+  `Subgroup.isClosed_of_discreteTopology`), so Kleinian groups are points of `ClosedSubgroup PSL(2, ℂ)`.
 
 **Checks.**
 - *Finite-index subgroups shrink to the trivial group.* For a residually finite group, a
@@ -185,9 +177,9 @@ carry the subspace topology of §1.1. Prove:
 - *Dense limits.* The cyclic groups generated by the rotation by `2π/n` about a fixed axis converge
   to the circle group of all rotations about that axis, a closed subgroup that is not discrete.
 
-*Needs:* §1.1; Mathlib `Subgroup.isClosed_of_discreteTopology`,
-`Matrix.ProjectiveSpecialLinearGroup`, `QuotientGroup` topologies; KleinianGroups §§0.1–0.2,
-§1.1.
+*Needs:* §1.1; LatticesInLieGroups §2.2; Mathlib `ClosedSubgroup`,
+`Subgroup.isClosed_of_discreteTopology`, `Matrix.ProjectiveSpecialLinearGroup`, `QuotientGroup`
+topologies; KleinianGroups §§0.1–0.2, §1.1.
 
 ### 1.3 Limits of discrete subgroups of `PSL(2, ℂ)`
 
@@ -196,13 +188,19 @@ Chabauty topology:
 
 0. **Abelian neighbourhood.** There is a neighbourhood `U` of `1` in `PSL(2, ℂ)` such that any two
    elements of `Δ ∩ U` commute, for every discrete `Δ ≤ PSL(2, ℂ)`, and no element of `U ∖ {1}` has
-   order `2`. This is the Margulis lemma, consumed from GeometricTopology §7.3 in the form: *there
-   is `ε₃ > 0` such that for every discrete group `Δ` of isometries of `ℍ³` and every `x ∈ ℍ³`, the
-   group `Δ⁰_{ε₃}(x)` generated by the elements moving `x` by at most `ε₃` whose derivative at `x`,
-   parallel translated back to `x`, is within `ε₃` of the identity, is abelian, and the group
-   `Δ_{ε₃}(x)` generated by the elements moving `x` by at most `ε₃` has an abelian subgroup of finite
-   index* (Thurston, Lemma 5.10.1). Take for `U` the elements moving `o` by less than `ε₃` with
-   derivative at `o` within `ε₃` of the identity, shrunk to exclude the half-turns.
+   order `2` (Thurston, the proof of Lemma 5.10.1). Route: Zassenhaus' theorem for the closed
+   subgroup `SL(2, ℂ)` of `GL₂(ℂ)` (BallQuotientsAndComplexHyperbolicLattices §4.4) gives a
+   neighbourhood of `1` whose intersection with every discrete subgroup of `SL(2, ℂ)` generates a
+   nilpotent group. Take for `U` its image in `PSL(2, ℂ)` with the closed set of half-turns
+   (`tr² = 0`) removed; since the preimage of a discrete `Δ` is discrete and nilpotency passes to
+   images, `Δ ∩ U` generates a discrete nilpotent group `N`. Having no free subgroup of rank `2`,
+   `N` is elementary (GeometricallyFiniteKleinianGroups §2.3), and in each case of the
+   classification there its elements other than half-turns commute: a nilpotent finite group of
+   the list is cyclic or dihedral of order a power of `2`; a nilpotent group of motions
+   `z ↦ az + c` of `ℂ`, `|a| = 1`, is abelian, since it embeds in the circle by `a` when it has no
+   translation, and has no element with `a ≠ 1` when it has a translation by `b ≠ 0`, the iterated
+   commutators of the two being the translations by `(a − 1)^k b ≠ 0`; and the elements of a group
+   preserving a pair that exchange the pair are half-turns.
 1. **Small elements commute in the limit.** There is a smaller neighbourhood `U′ ⊆ U` of `1` such
    that any two elements of `Γ ∩ U′` commute: they are limits of elements of `Γ_n ∩ U`, which commute
    by item 0 (Thurston, Corollary 9.1.8).
@@ -227,8 +225,8 @@ Chabauty topology:
 - *Indiscrete limits.* The groups `⟨z ↦ z + 1/n⟩` are Kleinian and converge to the group of real
   translations, which is not discrete and fixes `∞`. The rotations by `2π/n` about the vertical axis
   over `0` converge to the circle group of all such rotations, which preserves `{0, ∞}` and whose
-  limit set is all of `Ĉ`: item 2 cannot be phrased with GeometricallyFiniteKleinianGroups §2.3's
-  notion of elementary.
+  limit set is `Ĉ ∖ {0, ∞}`, its orbits being the circles `|z| = r > 0` and the two fixed points:
+  item 2 cannot be phrased with GeometricallyFiniteKleinianGroups §2.3's notion of elementary.
 - *Non-elementary groups with a limit fixing a point.* Let `Γ` be KleinianGroups' torsion-free
   congruence group `Γ(2 + i)` and `h_n(z) = z/n`. The groups `h_n Γ h_n⁻¹` are non-elementary and
   Kleinian, and converge to the group of all translations `z ↦ z + b`, `b ∈ ℂ`: an element
@@ -241,21 +239,22 @@ Chabauty topology:
   `k/n` with `k` in a fixed class modulo `3` are dense in `ℝ`, they converge to the indiscrete group
   `{z ↦ e^s ω^j z}`, which contains the rotation `z ↦ ωz` of order `3`.
 
-*Needs:* §1.2; GeometricTopology §7.3; GeometricallyFiniteKleinianGroups §§1.1, 1.3, 1.5, 2.3;
-KleinianGroups §3.3.
+*Needs:* §1.2; BallQuotientsAndComplexHyperbolicLattices §4.4; GeometricallyFiniteKleinianGroups
+§§1.1, 1.3, 1.5, 2.3; KleinianGroups §3.3.
 
-**Dependencies.** §§1.1–1.2 use Mathlib only, with KleinianGroups Layers 0–1 for the action;
-§1.3 uses GeometricTopology §7.3 and GeometricallyFiniteKleinianGroups Layers 1–2.
+**Dependencies.** §1.1 uses RandomClosedSetsAndBooleanModels §1.1, and §1.2 LatticesInLieGroups
+§2.2, with KleinianGroups Layers 0–1 for the action; §1.3 uses
+BallQuotientsAndComplexHyperbolicLattices §4.4 and GeometricallyFiniteKleinianGroups Layers 1–2.
 
 ## Layer 2: representations and algebraic convergence
 
 ### 2.1 Representation spaces
 
 For a group `G`, `Hom(G, PSL(2, ℂ))` carries the topology of pointwise convergence, the subspace
-topology of the product `G → PSL(2, ℂ)`. Prove that for `G` generated by a finite tuple `S`, the
-restriction `ρ ↦ (ρ(s))_{s ∈ S}` is a homeomorphism onto a closed subset of `PSL(2, ℂ)^S` (cut out by
-the relations), so the topology does not depend on `S` and `Hom(G, PSL(2, ℂ))` is second
-countable, locally compact and Hausdorff. Define `D(G) ⊆ Hom(G, PSL(2, ℂ))`, the representations
+topology of the product `G → PSL(2, ℂ)`. For `G` generated by a finite tuple `S`, the restriction
+`ρ ↦ (ρ(s))_{s ∈ S}` is a homeomorphism onto a closed subset of `PSL(2, ℂ)^S`, cut out by the
+relations (GeometricallyFiniteKleinianGroups §9.3), so the topology does not depend on `S` and
+`Hom(G, PSL(2, ℂ))` is second countable, locally compact and Hausdorff. Define `D(G) ⊆ Hom(G, PSL(2, ℂ))`, the representations
 that are injective with discrete image, and `AH(G) = D(G)/PSL(2, ℂ)` with the quotient topology
 of the conjugation action. Prove that `PSL(2, ℂ)` acts continuously by conjugation, and that a
 homomorphism `G' → G` induces a continuous restriction map. GeometricTopologyPartII's Ehresmann–Thurston
@@ -267,7 +266,8 @@ principle (its §1.3) is stated for this topology.
   is determined by its values on `1/m!` for all `m`, and the topology is not that of any finite
   tuple; the theorem of this section assumes finite generation.
 
-*Needs:* §1.2; Mathlib `Pi.topologicalSpace`, `MonoidHom`, `Group.FG`.
+*Needs:* §1.2; GeometricallyFiniteKleinianGroups §9.3; Mathlib `Pi.topologicalSpace`, `MonoidHom`,
+`Group.FG`.
 
 ### 2.2 The Jørgensen–Chuckrow theorem
 
@@ -361,14 +361,18 @@ finitely generated and not virtually abelian:
 
 *Needs:* §§1.2–1.3, 2.1–2.2; KleinianGroups §1.3 (covolume and index).
 
-**Dependencies.** Layer 1; GeometricallyFiniteKleinianGroups Layers 1–2. Layer 2 supplies GeometricallyFiniteKleinianGroups' stability theory (through §§2.1–2.2).
+**Dependencies.** Layer 1; GeometricallyFiniteKleinianGroups Layers 1–2 and
+GeometricallyFiniteKleinianGroups §9.3.
 
 ## Layer 3: geometric convergence of quotients
 
 ### 3.1 Quotient orbifolds and the geometric topology
 
 For a closed subgroup `Γ ≤ PSL(2, ℂ)` define `Q_Γ = ℍ³/Γ` with the quotient metric of the
-Conventions, and prove that it is a proper metric space, that the quotient map is
+Conventions, Tau Ceti's orbit-space pseudometric `MulAction.orbitRel.Quotient.instPseudoMetricSpace`,
+which is a metric because the orbits of `Γ` are closed (`isClosed_orbit`: the action of
+`PSL(2, ℂ)` on `ℍ³` is proper and `Γ` is closed). Prove that it is a proper metric space, that the
+quotient map is
 `1`-Lipschitz and open, and that `Q_Γ` with base point `[o]` depends on `Γ` only up to conjugation
 by `K`. For a torsion-free Kleinian group `Γ`, `Q_Γ` is the complete hyperbolic manifold of
 KleinianGroups §5.2 with its Riemannian distance. Define the **geometric topology** on framed
@@ -384,7 +388,9 @@ two torsion-free Kleinian groups `Γ, Γ'` give pointed isometric `(Q_Γ, [o])`,
 - *Indiscrete groups give degenerate quotients.* For the group of all translations, `Q_Γ` is
   isometric to `(0, ∞)` with the metric `|log(t/s)|`, the height coordinate.
 
-*Needs:* §1.2; KleinianGroups §§0.4, 1.1, 5.2; GeometricTopology §7.1.
+*Needs:* §1.2; KleinianGroups §§0.4, 1.1, 5.2; GeometricTopology §7.1; Tau Ceti
+`MulAction.orbitRel.Quotient.instPseudoMetricSpace`, `MulAction.orbitRel.Quotient.dist_mk_mk_eq_zero_iff`;
+Mathlib `IsClosed.smul_right_of_isCompact`.
 
 ### 3.2 Chabauty convergence gives pointed Gromov–Hausdorff convergence
 
@@ -411,8 +417,10 @@ are realized by elements of `C_R` (for `x, y ∈ B̄(x₀, R)` a minimizing `h` 
   sequence `Γ_n = k_n Γ k_n⁻¹` with `k_n ∈ K` alternating between `1` and `k` both converge in the
   pointed Gromov–Hausdorff sense, but the second does not converge in the Chabauty topology unless
   `k` normalizes `Γ`.
-- *Collapse.* The groups `⟨z ↦ z + 1/n⟩` (§1.3) give quotients converging to the half-line of §3.1's
-  Check, a pointed limit that is no hyperbolic manifold.
+- *Collapse.* The groups `⟨z ↦ z + 1/n⟩` converge to the group of real translations (§1.3's
+  Check), so their quotients converge to `ℍ³/ℝ`, which is isometric to `ℍ²` in the coordinates
+  `(Im z, t)`, since `inf_b cosh d((z, t), (z′ + b, t′)) = 1 + ((Im z − Im z′)² + (t − t′)²)/(2tt′)`:
+  a pointed limit that is no `3`-manifold.
 
 *Needs:* §§1.1–1.2, 3.1; LengthSpacesAndPointedLimitsDictionary §§1.1, 1.3.
 
@@ -479,9 +487,11 @@ converges to some `γ ∈ Γ` (§1.1) with `d(y, γx) ≤ d(y, x)`, and `γ ≠ 
 estimate**: if moreover `Γ` is torsion free and `covol(Γ_n) → covol(Γ) < ∞`, then for every `ε > 0` there is `R` with `covol(Γ_n) − vol(φ_n(B̄([o], R))) < ε` for all large `n`.
 
 **Checks.**
-- *Strict inequality happens.* The Dehn fillings of Layer 4 have volumes strictly less than the
-  limit's, and finite-index subgroups `Γ(m!)` of `PSL(2, ℤ[i])` converge to `{1}` of infinite
-  covolume while their covolumes tend to infinity; the inequality is the only general relation.
+- *Only the liminf is bounded.* The Dehn fillings of Layer 4 have volumes strictly less than the
+  limit's and converging to it (§4.4), and finite-index subgroups `Γ(m!)` of `PSL(2, ℤ[i])`
+  converge to `{1}`, of infinite covolume, while their covolumes tend to infinity. In both the
+  liminf is an equality while every term lies below the limit's covolume, so `covol(Γ) ≤ covol(Γ_n)`
+  fails for every `n`: the statement bounds the liminf, not the terms.
 
 *Needs:* §§1.1, 1.3, 3.1, 3.3; KleinianGroups §§1.2–1.3, 2.1, 5.2; Mathlib
 `MeasureTheory.lintegral_liminf_le`.
@@ -614,7 +624,8 @@ manifold fillings converging to the Whitehead link complement).
   knot complement pointed in its thick part, and so do the manifold fillings `(p, q)` with
   `p² + q² → ∞`.
 - *All filled coefficients must grow.* For the Whitehead link complement `M`, filling cusp `1` with
-  a fixed coefficient `c₁` in the range of §4.2 and cusp `2` with coefficients tending to infinity
+  a fixed primitive coefficient `c₁` in the range of §4.2, so that `M(c₁)` is a manifold, and cusp
+  `2` with coefficients tending to infinity
   gives quotients converging to the one-cusped manifold `M(c₁)` (§4.3 applied to it), whose volume
   is less than `vol(M)` (§4.4), not to `M`: the filter of the Conventions asks every filled
   coefficient to tend to infinity.
@@ -643,6 +654,10 @@ Prove, for filling data with `J ≠ ∅` and `c_i ∉ ±E_i` for every `i ∈ J`
 - `covol(Γ_c) → vol(M)` as `c` tends to infinity.
 - The tail estimate of §3.5: for every `ε > 0` there are `t` and `R` with
   `covol(Γ_c) − vol(φ_c(M̄_t)) < ε` for all `c` with `‖c_i‖ ≥ R` for every `i ∈ J`.
+
+For manifold fillings, every `n_i = 1`, the strict inequality and the convergence of the second and
+third items are GeometricTopologyPartII §4.5; this section adds the orbifold fillings, and §4.3 the
+geometric convergence of the quotients.
 
 Route: by the first item `V` strictly increases along the path of coefficients `s c_i`, `s ≥ 1`,
 all cone angles decreasing together, and tends to `vol(M)` as `s → ∞`; this gives
@@ -681,12 +696,6 @@ of unity, by the eigenvalue form of the lemma, and then its image in `PSL(2, ℂ
 lies in `Γ'` with translation length at most `m!·L`, and an element has finitely many roots up to
 conjugacy, its centralizer being virtually cyclic.
 
-- *One action on `ℍ³`.* KleinianGroups' action of `PSL(2, ℂ)` on `ℍ³` (KleinianGroups §§0.1–0.2)
-  equals Tau Ceti's Möbius action on `TauCeti.UpperHalfSpace ℂ`, over which
-  GeometricallyFiniteKleinianGroups and TamenessAndTheCoveringTheorem state translation length:
-  both act by isometries and extend the Möbius action on `Ĉ`, and an isometry of `ℍ³` is
-  determined by its boundary values. So `τ` of the Conventions is GeometricallyFiniteKleinianGroups
-  §1.4's `translationLength`, whichever of the two actions it is computed with.
 - For `γ` loxodromic, `τ(γ) = ℓ(γ) = 2 Re arcosh(± tr γ / 2)` (GeometricallyFiniteKleinianGroups
   §1.4), and `γ` is purely hyperbolic iff `tr² γ ∈ (4, ∞)`; then `ℓ(γ) = 2 arcosh(|tr γ|/2)`.
 - The closed geodesics of a finite-volume hyperbolic manifold `M = Q_Γ` correspond bijectively to
@@ -803,7 +812,7 @@ length `ℓ` contains no cusp-crossing arc shorter than `δ(ℓ)`, where `2 log(
 - *Real complex length is forced only by doubling.* A closed geodesic in the interior of `A` can
   have any rotation; item 3 concerns doubled arcs only.
 
-*Needs:* §§3.1, 5.1–5.2; GeometricTopology §§1.1, 7.1, 7.3.1; RiemannianGeometry R4;
+*Needs:* §§3.1, 5.1–5.2; GeometricTopology §§1.1, 1.3, 7.1, 7.3.1; RiemannianGeometry R4;
 GeometricallyFiniteKleinianGroups §1.4.
 
 ### 5.4 The length spectrum under geometric convergence
@@ -837,31 +846,43 @@ either meets `φ_c(M̄_t)`, and then lies in `φ_c(M̄_{t+L})` where item 2 appl
 
 *Needs:* §§3.3, 4.2–4.3, 5.1–5.2; GeometricallyFiniteKleinianGroups §1.4.
 
-**Dependencies.** Layers 1, 3 and 4; KleinianGroups Layer 1; GeometricTopology §§1.1, 7.1, 7.3,
-7.3.1; GeometricallyFiniteKleinianGroups §§1.3–1.4; HomogeneousDynamicsOnHyperbolicManifolds §1.5;
+**Dependencies.** Layers 1, 3 and 4; KleinianGroups Layer 1; GeometricTopology §§1.1, 1.3, 7.1,
+7.3, 7.3.1; GeometricallyFiniteKleinianGroups §§1.3–1.4; HomogeneousDynamicsOnHyperbolicManifolds §1.5;
 BallQuotientsAndComplexHyperbolicLattices §6.3; RiemannianGeometry R4.
 
 ## Layer 6: the thin part and the Jørgensen–Thurston theorem
 
 ### 6.1 The thin part of a complete hyperbolic `3`-manifold
 
-Let `ε₃` be the Margulis constant of `ℍ³`, from the form of GeometricTopology §7.3 quoted in §1.3
-item 0. For a complete orientable hyperbolic `3`-manifold `M = Q_Γ` and `0 < ε ≤ ε₃`, the `ε`-thin
-part `M_{(0, ε]}` is the set of points through which some essential loop has length at most `ε`,
-and `M_{[ε, ∞)}` is the closure of its complement. The thick–thin decomposition is consumed from
-GeometricTopology §7.3 in the form: *if `M` has finite volume, then `M_{[ε, ∞)}` is compact, and
-`M_{(0, ε]}` has finitely many components, each either a horoball modulo a parabolic `ℤ²` (a cusp)
-or a closed `r`-neighbourhood, `r ≥ 0`, of a closed geodesic of length at most `ε` modulo the `ℤ`
-it generates (a **Margulis tube**)* (Thurston, Corollary 5.10.2 and Proposition 5.11.1). Prove the
-extension to all complete manifolds and the quantitative statements that the Jørgensen–Thurston
-theory adds:
+Fix a **Margulis constant** `ε₃ > 0`: any two elements of a torsion-free Kleinian group that move a
+common point of `ℍ³` by at most `ε₃` commute (first item). For a complete orientable hyperbolic
+`3`-manifold `M = Q_Γ` and `0 < ε ≤ ε₃`, the `ε`-thin part `M_{(0, ε]}` is the set of points
+through which some essential loop has length at most `ε`, and `M_{[ε, ∞)}` is the closure of its
+complement. Prove:
 
+- **the Margulis lemma for Kleinian groups.** Such an `ε₃` exists (Thurston, Lemma 5.10.1). Route:
+  the covering argument of BallQuotientsAndComplexHyperbolicLattices §4.4, run with the
+  neighbourhood `U` of §1.3 item 0 on the compact set of elements of `PSL(2, ℂ)` moving `o` by at
+  most `1`, gives `ε₃ > 0` and `m` such that for every Kleinian group `Δ` and every `x ∈ ℍ³` the
+  group generated by the elements of `Δ` moving `x` by at most `ε₃` has an abelian subgroup of
+  index at most `m`. For torsion-free `Δ` that group is elementary
+  (GeometricallyFiniteKleinianGroups §2.3) without elliptic elements (GeometricallyFiniteKleinianGroups
+  §1.3), hence abelian: it is trivial if finite, consists of translations if its limit set is one
+  point, and of elements fixing both points if its limit set is a pair, those exchanging the pair
+  being half-turns;
 - **thin components of complete manifolds.** For every complete orientable `M = Q_Γ`, of finite or
   infinite volume, each component of `M_{(0, ε]}` is a horoball modulo a parabolic `ℤ` or `ℤ²`, or
-  a Margulis tube, the closed `r`-neighbourhood, `r ≥ 0`, of a closed geodesic of length at most
-  `ε` modulo the `ℤ` it generates (Thurston, Corollary 5.10.2). Route: the Margulis lemma in the
-  form of §1.3 item 0 makes two deck transformations moving a common point by at most `ε` commute,
-  so the horoballs and solid cylinders of the lifted thin part that meet are concentric;
+  a **Margulis tube**, the closed `r`-neighbourhood, `r ≥ 0`, of a closed geodesic of length at most
+  `ε` modulo the `ℤ` it generates (Thurston, Corollary 5.10.2). Route: by the first item two deck
+  transformations moving a common point by at most `ε` commute, so the horoballs and solid
+  cylinders of the lifted thin part that meet are concentric;
+- **finite volume.** If `M` has finite volume, then `M_{[ε, ∞)}` is compact, and `M_{(0, ε]}` has
+  finitely many components, each a horoball modulo a parabolic `ℤ²` (a cusp) or a Margulis tube
+  (Thurston, Proposition 5.11.1). Route (Thurston's proof): points of `M_{[ε, ∞)}` pairwise at
+  distance at least `ε` are the centres of disjoint embedded balls of radius `ε/2`, so there are at
+  most `vol(M)/vol B(ε/2)` of them and `M_{[ε, ∞)}` is compact; the thin components are finitely
+  many because their frontiers lie in the compact boundary of `M_{[ε, ∞)}`; and a horoball modulo a
+  parabolic `ℤ` has infinite volume;
 - **tube radius.** There is a function `r_ε(ℓ) → ∞` as `ℓ → 0` such that a Margulis tube about a
   geodesic of length `ℓ` has radius at least `r_ε(ℓ)`: otherwise a short essential curve would lie on
   its boundary (Thurston, the proof of Theorem 5.12.1);
@@ -875,9 +896,10 @@ theory adds:
 - *The tube formula.* A tube of radius `r` about a geodesic of length `ℓ` has volume
   `πℓ sinh² r` and boundary area `2πℓ sinh r cosh r`, ratio `½ tanh r < ½` (Thurston, §5.11).
 - *Orientability.* In the Gieseking manifold (GeometricTopology §7.3) the cusp is a Klein-bottle
-  cusp, which is not on the list: the consumed form uses orientability.
+  cusp, which is not on the list: the second and third items use orientability.
 
-*Needs:* GeometricTopology §§7.3, 7.3.1; KleinianGroups §5.2.
+*Needs:* §1.3; BallQuotientsAndComplexHyperbolicLattices §4.4; GeometricallyFiniteKleinianGroups
+§§1.3, 2.3; GeometricTopology §§7.3, 7.3.1; KleinianGroups §5.2.
 
 ### 6.2 Jørgensen's compactness theorem
 
@@ -899,7 +921,7 @@ base point), so a Chabauty limit `Γ` is torsion-free Kleinian, and `N = Q_Γ` h
 by §3.5. For `ε` smaller than `ε₃` and than the shortest closed geodesic of `N`, the thick part
 `N_{[ε, ∞)}` is compact and its complement consists of cusps; by §3.3 it embeds into `M_n` nearly
 isometrically, and its image is the thick part of `M_n` up to collars, whose complementary thin
-components are Margulis tubes or cusps by the form of GeometricTopology §7.3 quoted in §6.1. Pass to
+components are Margulis tubes or cusps by §6.1. Pass to
 a subsequence along which the set `J` of tori of `∂N_{[ε, ∞)}` bounding tubes in `M_n` is constant;
 a tube is a solid torus filling its torus, and the other tori bound cusps of `M_n`. By Mostow–Prasad
 rigidity (GeometricTopology §7.3) the hyperbolic structure of `M_n` is that of §4.2. For `i ∈ J` the
@@ -969,7 +991,9 @@ groups (KleinianGroups §5.1):
 GeometricTopologyPartII §§4.3–4.5; Mathlib
 `derivedSet`, `Ordinal.omega0`, `OrderIso`.
 
-**Dependencies.** Layers 1, 3 and 4; GeometricTopology §§5.2, 7.3, 7.3.1; KleinianGroups §§5.1–5.2.
+**Dependencies.** Layers 1, 3 and 4; BallQuotientsAndComplexHyperbolicLattices §4.4;
+GeometricallyFiniteKleinianGroups §§1.3, 2.3; GeometricTopology §§5.2, 7.3, 7.3.1; KleinianGroups
+§§5.1–5.2.
 
 ## Downstream consumers
 
@@ -983,34 +1007,40 @@ GeometricTopologyPartII §§4.3–4.5; Mathlib
   arguments on `AH(G)` use.
 - **VirtualPropertiesOfThreeManifoldGroups** states as an input, from Layer 4, the orbifold Dehn
   fillings of §4.2 for long orbifold fillings of cusped manifolds.
-- **GeometricTopology** states in 7.3 that fillings converge to the cusped manifold in the geometric
-  topology, on which volume is continuous; §§4.3–4.4 and 6.3 prove it.
+- **GeometricTopology** states in its §7.3 that manifold fillings converge to the cusped manifold in
+  the geometric topology, with their volumes: the volumes are GeometricTopologyPartII §4.5's, and
+  the geometric convergence is §4.3 here.
 - **KleinianGroups** defines `hyperbolicVolumes` (§5.1); §6.3 proves its structure.
 
 ## Scope and ownership
 
-This roadmap owns: the Chabauty topology on closed sets and closed subgroups and its compactness;
-limits of discrete subgroups of `PSL(2, ℂ)`; the topology on `Hom(G, PSL(2, ℂ))`, `D(G)`, `AH(G)`,
-the Jørgensen–Chuckrow theorem and the comparison of algebraic and geometric limits; the quotient
-metric on `ℍ³/Γ`, geometric convergence of framed hyperbolic manifolds and orbifolds, its relation to
-pointed Gromov–Hausdorff convergence and to bi-Lipschitz convergence of balls, compactness under an
-injectivity radius bound and semicontinuity of volume; the realization of hyperbolic cone-manifolds
-with cone angles `2π/n` as Kleinian quotients, orbifold Dehn fillings, the geometric convergence of
-manifold and orbifold fillings and their volumes; the finiteness of the length spectrum of Kleinian
+This roadmap owns: limits of discrete subgroups of `PSL(2, ℂ)` in the Chabauty topology, with the
+abelian neighbourhood of `1` that controls them; `D(G)`, `AH(G)`, the Jørgensen–Chuckrow theorem and
+the comparison of algebraic and geometric limits; the quotient metric on `ℍ³/Γ`, geometric
+convergence of framed hyperbolic manifolds and orbifolds, its relation to pointed Gromov–Hausdorff
+convergence and to bi-Lipschitz convergence of balls, compactness under an injectivity radius bound
+and semicontinuity of volume; the realization of hyperbolic cone-manifolds with cone angles `2π/n`
+as Kleinian quotients, orbifold Dehn fillings, the geometric convergence of manifold and orbifold
+fillings and the volumes of orbifold fillings; the finiteness of the length spectrum of Kleinian
 groups of finite covolume, the real length spectrum `σ`, hyperbolic manifolds with totally geodesic
-boundary with their doubles and orthogeodesics, and the convergence of length spectra; the thin part
-of complete hyperbolic `3`-manifolds and the Jørgensen–Thurston theory of volumes.
+boundary with their doubles and orthogeodesics, and the convergence of length spectra; the Margulis
+lemma for Kleinian groups in the form of §6.1, the thin part of complete hyperbolic `3`-manifolds
+with its Margulis tubes, and the Jørgensen–Thurston theory of volumes.
 
-It does not own: the action of `PSL(2, ℂ)` on `ℍ³`, covolume and the set `hyperbolicVolumes`
+It does not own: the Fell topology on closed sets, its compactness and the Kuratowski criterion
+(RandomClosedSetsAndBooleanModels §1.1); the Chabauty topology on closed subgroups, its compactness
+and the continuity of conjugation (LatticesInLieGroups §2.2); the topology of pointwise convergence
+on `Hom(G, PSL(2, ℂ))` and its closed embedding into `PSL(2, ℂ)^S` (GeometricallyFiniteKleinianGroups
+§9.3); the action of `PSL(2, ℂ)` on `ℍ³`, covolume and the set `hyperbolicVolumes`
 (KleinianGroups); the classification of elements, complex length, Jørgensen's inequality, elementary
 groups, limit sets, geometric finiteness and stability of convex cocompact representations
 (GeometricallyFiniteKleinianGroups); `(G, X)`-structures, the Ehresmann–Thurston principle, character
 varieties, the deformation space, the Neumann–Zagier lemma, the hyperbolic Dehn surgery theorem, the
 Schläfli formula and the volumes of manifold fillings (GeometricTopologyPartII, Layers 1–4); hyperbolic
-manifolds, Mostow–Prasad rigidity, the Margulis lemma for `ℍⁿ`, the thick–thin decomposition of
-finite-volume manifolds and cusp geometry (GeometricTopology §§7.1–7.3.1); pointed Gromov–Hausdorff
-convergence (LengthSpacesAndPointedLimitsDictionary); Selberg's lemma
-(BallQuotientsAndComplexHyperbolicLattices §6.3); counting and equidistribution of closed geodesics
+manifolds, Mostow–Prasad rigidity, the Margulis lemma for `ℍⁿ`, the cusp ends of finite-volume
+manifolds and cusp geometry (GeometricTopology §§7.1–7.3.1); pointed Gromov–Hausdorff
+convergence (LengthSpacesAndPointedLimitsDictionary); Zassenhaus neighbourhoods and Selberg's lemma
+(BallQuotientsAndComplexHyperbolicLattices §§4.4 and 6.3); counting and equidistribution of closed geodesics
 (HomogeneousDynamicsOnHyperbolicManifolds Layer 7, whose asymptotic counts refine the finiteness of
 §5.1). Not in this roadmap: tameness, ending laminations and the density theorem, compactness of
 deformation spaces of acylindrical manifolds, and Gromov compactness of Riemannian manifolds in
@@ -1020,19 +1050,27 @@ general.
 
 ### From Mathlib
 
-- `TopologicalSpace.Closeds`, `TopologicalSpace.vietoris` and `TopologicalSpace.Compacts.topology`
-  (`Mathlib/Topology/Sets/VietorisTopology.lean`), `OnePoint`, `Metric.hausdorffDist`.
+- `TopologicalSpace.Closeds`, `ClosedSubgroup` (`Mathlib/Topology/Algebra/Group/ClosedSubgroup.lean`),
+  `OnePoint`, `Metric.hausdorffDist`.
 - `Subgroup.isClosed_of_discreteTopology`, `Matrix.ProjectiveSpecialLinearGroup` (`PSL(n, R)`), quotient
-  group topologies, `Group.FG`, `MonoidHom`, `ConjClasses`, `MulAction.orbitRel.Quotient`.
+  group topologies, `Group.FG`, `MonoidHom`, `ConjClasses`, `MulAction.orbitRel.Quotient`,
+  `IsClosed.smul_right_of_isCompact`.
 - `MeasureTheory.covolume`, `Real.arcosh`, `Pi.Lex`, `OrderDual`, `derivedSet`, `Ordinal.omega0`,
   `OrderIso`, `IsCoveringMap`.
 
 ### From Tau Ceti
 
-- `TauCeti.UpperHalfSpace` (the carrier `ℍ³`).
+- `TauCeti.UpperHalfSpace` (the carrier `ℍ³`) with its metric and volume, and
+  `TauCeti.UpperHalfSpace.basePoint`.
 - Tau Ceti's Möbius action of `PSL(2, ℂ)` on `TauCeti.UpperHalfSpace ℂ`
-  (`TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/UpperHalfSpace/Mobius/Basic.lean`), identified
-  with KleinianGroups' action in §5.1.
+  (`TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/UpperHalfSpace/Mobius/Basic.lean`), by isometries
+  (`Mobius/Distance.lean`), continuous and proper (`Mobius/ProperAction.lean`).
+- `Subgroup.IsTorsionFreeKleinian` and `Subgroup.IsCofiniteKleinian`
+  (`TauCeti/Geometry/Manifold/Riemannian/Hyperbolic/Kleinian/`), with the covolume
+  `MeasureTheory.covolume Γ (TauCeti.UpperHalfSpace ℂ)`.
+- `MulAction.orbitRel.Quotient.instPseudoMetricSpace` and
+  `MulAction.orbitRel.Quotient.dist_mk_mk_eq_zero_iff`
+  (`TauCeti/Topology/MetricSpace/Orbit/Quotient.lean`), the orbit-space pseudometric of §3.1.
 - `TauCeti.IsFiniteVolumeHyperbolic`, `TauCeti.HyperbolicMetric`, `TauCeti.riemannianVolume`.
 - `OnePoint.instMulActionPSL` (`TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean`),
   the action of `PSL(2, ℂ)` on `Ĉ`, and `Matrix.ProjectiveSpecialLinearGroup.IsParabolic`
@@ -1040,35 +1078,36 @@ general.
 
 ### From TauCetiRoadmap.KleinianGroups
 
-- §§0.1–0.4: `mobius`, the `MulAction PSL(2, ℂ) ℍ³` instance, `isometry_smul`, the `MetricSpace` and
-  `MeasureSpace` instances on `ℍ³`.
-- §§1.1–1.3: `properlyDiscontinuousSMul_of_discrete`, `IsTorsionFreeKleinian`,
-  `volume_fixedPoints_eq_zero`, `IsCofinite`, covolume and the index law.
+- §§0.1–0.4: the action of `PSL(2, ℂ)` on `ℍ³` by isometries, its metric and its volume.
+- §§1.1–1.3: proper discontinuity of discrete groups, torsion-free and cofinite Kleinian groups,
+  covolume and the index law.
 - §2.1: Dirichlet domains at a free point (for §3.5).
-- §3.3: `isTorsionFreeKleinian_bianchiGamma` (for §1.3's Check).
-- §§5.1–5.2: `hyperbolicVolumes`, `quotient_isFiniteVolumeHyperbolic`.
+- §3.3: the torsion-free congruence group `Γ(2 + i)` (for §1.3's Check).
+- §§5.1–5.2: the set `hyperbolicVolumes`, copied into `Suggested.lean` and marked with its owner,
+  and the quotient of a torsion-free cofinite Kleinian group as a finite-volume hyperbolic manifold.
 
-`Suggested.lean` imports `TauCetiRoadmap.KleinianGroups.Suggested`.
+### From TauCetiRoadmap.RandomClosedSetsAndBooleanModels
 
-### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
+- §1.1: `fellTopology`, copied into `Suggested.lean` and marked with its owner;
+  `compactSpace_t2Space_secondCountable_fell` and `tendsto_fell_iff`, with the sequential form of
+  Painlevé–Kuratowski convergence (for §1.1).
 
-- `limitSet`, on which GeometricallyFiniteKleinianGroups' `limitSet` and `IsElementary`, copied into
-  `Suggested.lean`, are built; `Suggested.lean` imports
-  `TauCetiRoadmap.CoarseGeometryOfGroupsDictionary.Suggested`.
+### From the LatticesInLieGroups roadmap
+
+§2.2: the Chabauty topology `chabauty` on Mathlib's `ClosedSubgroup`, copied into `Suggested.lean`
+over `fellTopology` and marked with its owner; `compactSpace_closedSubgroup`,
+`t2Space_closedSubgroup` and the continuity of conjugation (for §1.2).
 
 ### From TauCetiRoadmap.GeometricTopology
 
-- §1.1 (collars and doubles), §5.2 (Dehn filling), §7.1 (hyperbolic manifolds as `ℍⁿ/Γ`),
-  §§7.2–7.3 (Mostow–Prasad rigidity, the Margulis lemma for `ℍⁿ`, the thick–thin decomposition,
-  cusps), §7.3.1 (cusp lattices and horotori).
-- The Margulis lemma is used in the form quoted in §1.3 item 0 (Thurston, Lemma 5.10.1), and the
-  thick–thin decomposition in the form quoted in §6.1 (Thurston, Corollary 5.10.2 and Proposition
-  5.11.1). GeometricTopology §7.3 does not yet pin which form it proves; these are the forms this
-  roadmap needs.
+- §1.1 (collars), §1.3 (gluing along the boundary, for doubles), §5.2 (Dehn filling), §7.1
+  (hyperbolic manifolds as `ℍⁿ/Γ`), §§7.2–7.3 (Mostow–Prasad rigidity, cusp ends of finite-volume
+  manifolds, the figure-eight knot complement and the Gieseking manifold), §7.3.1 (cusp lattices and
+  horotori).
 
 ### From the GeometricTopologyPartII roadmap
 
-Kim Morrison's roadmap of that name (TauCetiRoadmap PR 3784): §1.1 (`(G, X)`-structures, developing
+§1.1 (`(G, X)`-structures, developing
 maps, holonomy, completeness), §1.3 (the Ehresmann–Thurston principle), §1.5 (completeness at
 parabolic boundary holonomy), §4.1 (the deformation
 space and holonomy parameters), §4.2 (generalized Dehn surgery coefficients and the completion
@@ -1080,23 +1119,26 @@ surgery), §4.5 (volumes of fillings, the cone-manifold structures with coeffici
 
 §1.1 (the action on `Ĉ`), §1.3 (classification of elements by trace), §1.4 (translation and complex
 length, loxodromic elements and closed geodesics), §1.5 (Jørgensen's inequality), §2.3 (elementary
-groups). Until that roadmap is in Tau Ceti, `Suggested.lean` copies verbatim, in a section marked
+groups), §9.3 (the topology of pointwise convergence on `Hom(G, PSL(2, ℂ))` and its closed
+embedding into `PSL(2, ℂ)^S`). `Suggested.lean` copies verbatim, in a section marked
 with its owner, the declarations it needs from that roadmap's `Suggested.lean`: `traceSq`,
 `translationLength`, `limitSet` and `IsElementary`. Parabolic elements are Tau Ceti's
 `Matrix.ProjectiveSpecialLinearGroup.IsParabolic` and the action on `Ĉ` is Tau Ceti's, as there.
 
 ### From the LengthSpacesAndPointedLimitsDictionary roadmap
 
-The roadmap of TauCetiRoadmap PR 6314: §1.1 (`IsPointedApprox`, `PointedGHConverges`, copied verbatim
-into `Suggested.lean` with their docstrings), §1.3 (uniqueness of proper pointed limits).
+§1.1 (`IsPointedApprox`, `PointedGHConverges`, copied verbatim into `Suggested.lean` with their
+docstrings), §1.3 (uniqueness of proper pointed limits).
 
 ### From TauCetiRoadmap.BallQuotientsAndComplexHyperbolicLattices
 
+- §4.4: Zassenhaus neighbourhoods in closed subgroups of `GL_N(ℂ)`, and the covering argument that
+  turns them into bounds on displacement (for §§1.3 and 6.1).
 - §6.3: `selberg_lemma`.
 
 ### From the HomogeneousDynamicsOnHyperbolicManifolds roadmap
 
-The roadmap of TauCetiRoadmap PR 7159: §1.5 (lattices of `PSL(2, ℂ)` are finitely generated).
+§1.5 (lattices of `PSL(2, ℂ)` are finitely generated).
 
 ### From TauCetiRoadmap.RiemannianGeometry
 
@@ -1122,9 +1164,6 @@ R4 (local isometries from complete manifolds are coverings; exponential maps).
   (1990).
 - Gromov, *Hyperbolic manifolds (according to Thurston and Jørgensen)*, Séminaire Bourbaki 546
   (1979/80).
-- Fell, *A Hausdorff topology for the closed subsets of a locally compact non-Hausdorff space*,
-  Proc. Amer. Math. Soc. 13 (1962).
-- Chabauty, *Limite d'ensembles et géométrie des nombres*, Bull. Soc. Math. France 78 (1950).
 - Kapovich, *Hyperbolic Manifolds and Discrete Groups*, Birkhäuser (2001), Chapter 8.
 - Cooper, Hodgson, Kerckhoff, *Three-dimensional Orbifolds and Cone-Manifolds*, MSJ Memoirs 5
   (2000), Theorem 3.20.
