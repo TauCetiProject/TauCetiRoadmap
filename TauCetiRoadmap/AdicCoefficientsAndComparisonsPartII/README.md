@@ -338,7 +338,7 @@ One proof route is as follows. An alteration Y → S is proper, so Y is separate
 
 Let Z be a regular excellent scheme and X ⊂ Z a reduced nowhere dense closed subscheme of dimension at most two. Prove that there is a projective surjective morphism π : Z′ → Z, an isomorphism over Z ∖ X, with Z′ regular and the reduced inverse image of X a strict normal crossings divisor. The ambient dimension is unrestricted, and the empty divisor is allowed.
 
-One proof route applies embedded resolution with empty boundary, then blows up the regular strict transform of X, which meets the exceptional boundary transversally. The nowhere dense hypothesis ensures that this final blow-up remains surjective.
+One proof route proves, as part of this section and as its main work, Cossart–Jannsen–Saito's canonical embedded resolution with boundary (Theorem 0.3) for the empty boundary. With X_sing the singular locus of X, it gives a projective surjective π₁ : Z₁ → Z, an isomorphism over Z ∖ X_sing, with Z₁ and the strict transform X₁ of X regular, the exceptional locus B₁ of π₁ a strict normal crossings divisor, the reduced inverse image of X equal to X₁ ∪ B₁, and X₁ meeting B₁ transversally. The route then blows up Z₁ along X₁ and takes π to be the composite; the reduced inverse image of X under π is a strict normal crossings divisor because X₁ is regular and transversal to B₁. The nowhere dense hypothesis ensures that this final blow-up remains surjective.
 
 (cjs, Corollary 0.4 and its proof using Theorem 0.3, arXiv v2 p. 5.)
 
