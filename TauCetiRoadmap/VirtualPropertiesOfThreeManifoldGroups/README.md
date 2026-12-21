@@ -247,7 +247,7 @@ Let `(G, P)` be relatively hyperbolic (0.2). Prove:
   A.36(1)); a finitely generated relatively quasiconvex `H`, with the peripheral structure of 0.2,
   has an `H`-equivariant Lipschitz map from its cusped space to that of `(G, P)` (AGM09, Lemma 3.1)
   with quasiconvex image, since AGM09's relative quasiconvexity, which asks for this, agrees with
-  that of 0.2 for finitely generated `H` (MMP, Theorem A.10);
+  that of 0.2 for finitely generated `H` (MMP, Corollary A.11);
 - *quasiconvex Dehn filling* (AGM16, Theorem 7.11, from AGM09, Propositions 4.3–4.5, for
   torsion-free `G` and MMP, Appendix B, with torsion): for `H` fully relatively quasiconvex and
   finite `F ⊆ G`, all sufficiently long `H`-fillings `φ` make `φ(H)` fully relatively quasiconvex in
@@ -401,7 +401,11 @@ CoarseGeometryOfGroupsDictionary §§5.1–5.4 for the action on `Ĉ` (Kapovich�
   the parabolic fixed points (Bowditch 1995, as stated in Kapovich–Liu, Theorem 1.4; Beardon–Maskit
   1974);
 - *lattices*: a Kleinian group `Γ` of finite covolume (`Subgroup.IsCofiniteKleinian`) is finitely
-  generated (DK18, §12.2), so the orders of its finite subgroups are bounded, each injecting into
+  generated, since it acts properly discontinuously and cocompactly on the complement in `ℍ³` of a
+  `Γ`-invariant family of open horoballs with disjoint closures, a contractible space (the
+  thick–thin decomposition, DK18, §12.6.3, Theorem 12.25, Lemma 12.26 and Corollary 12.27; for
+  compact `ℍ³/Γ` the family is empty and this is the Švarc–Milnor lemma, DK18, Theorem 8.37), so
+  the orders of its finite subgroups are bounded, each injecting into
   the quotient by a torsion-free normal subgroup of finite index (Selberg's lemma, 0.1); with the
   finite volume of `ℍ³/Γ` this makes `Γ` geometrically finite with `Λ(Γ) = Ĉ` (Kapovich–Liu,
   Theorem 1.4, (4)); a geometrically finite group has a convex fundamental polyhedron with finitely
