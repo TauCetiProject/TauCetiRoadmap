@@ -771,6 +771,9 @@ intertwine every such action. The category and dictionary are supplied by
 over any commutative base ring, with no flatness or finiteness assumption.
 ReductiveGroups Layer 1 consumes this equivalence and owns its further
 known-group comparisons; no second point-action category is constructed here.
+In `Suggested.lean`, `RationalRep` and `FiniteRationalRep` name the native
+`TauCeti.PointRepresentationCat k H` and `TauCeti.FGPointRepresentationCat k H`,
+respectively.
 
 Use the native convention `A⊗_k V`, whose coaction formula is
 `ρ_A(g)(a⊗v)=Σa g(v₁)⊗v₀` for `δ(v)=Σv₀⊗v₁`.
@@ -799,13 +802,14 @@ finite-dimensional restriction, between `TauCeti.FGPointRepresentationCat k H`
 and `TauCeti.FGComoduleCat k H`. The pinned neighbouring `Comodule/Monoidal.lean`
 supplies its symmetric monoidal equivalence and field rigidity;
 `Comodule/TensorProduct.lean` supplies
-`HopfAlgebra.PointRepresentation.ofComodule_tensor`, and `Comodule/Dual.lean`
+`TauCeti.HopfAlgebra.PointRepresentation.ofComodule_tensor`, and `Comodule/Dual.lean`
 supplies the contragredient action, evaluation and coevaluation comparisons.
-The action on the dual is the transpose of `ρ(g⁻¹)`. Consume these formulas
-and the native faithful exact forgetful functor, rather than restating them
-as new construction targets. The all/finite inclusion and filtered-union
-comparison use §1.1 and ReductiveGroups Layer 1. Neither this consumption
-nor finite rigidity supplies the missing all-object monoidal equivalence.
+The action on the dual is the transpose of `ρ(g⁻¹)`. These native formulas
+and the faithful exact forgetful functor fix the finite comparison conventions.
+The all/finite inclusion and filtered-union comparison use §1.1 and
+ReductiveGroups Layer 1. The all-object monoidal structure and monoidal
+equivalence require the separate construction described above; finite rigidity
+does not supply them.
 
 For `G_m`, compare with the integer-weight description in the Check of
 §1.1. For `G_a` in characteristic zero, prove that a finite-dimensional
@@ -815,7 +819,7 @@ but do not all integrate to rational `G_a` representations. Establish the
 tensor generator `N⊗id+id⊗N` and unit generator `0` in this comparison.
 (Milne, *Basic Theory of Affine Group Schemes*, VIII, Example 2.1, p.113.)
 
-*Needs:* §1.1; ReductiveGroups §1; Tau Ceti `PointRepresentationCat`,
+*Needs:* §1.1; ReductiveGroups Layer 1; Tau Ceti `PointRepresentationCat`,
 `pointRepresentationCategoryEquivalence`, `FGPointRepresentationCat`,
 `fgPointRepresentationCategoryEquivalence`, the right-comodule
 tensor and finite monoidal APIs, scalar extension and
@@ -852,8 +856,8 @@ choices at an eventual stage, using finite generation;
 `TauCeti.Comodule.Hom.exists_map_lTensor_comp_coact_eq` descends an
 intertwiner whose source is finitely generated, after both objects have
 been descended. Over a field finite dimension supplies these finiteness
-premises. Transition maps need not be injective. These are supplied
-coaction/equation theorems, not new construction targets here.
+premises. Transition maps need not be injective. These native identities
+supply the finite-stage coaction and intertwiner comparisons.
 
 Build the comparison category with objects `(i,V_i)` and Hom represented at common upper
 stages modulo eventual equality; define identity, composition, tensor
@@ -902,17 +906,20 @@ For a topological space `X` and a field `k`, use sheaves of `k`-modules
 on the open-cover site of `X`. A finite-dimensional local system is
 locally isomorphic to the sheafification of a constant presheaf with
 value a finite-dimensional vector space. Use native
-`Sheaf.IsLocallyConstantIn` with the property `Module.Finite k` and
+`CategoryTheory.Sheaf.IsLocallyConstantIn` with the property `Module.Finite k` and
 its actual full subcategory, retaining all sheaf morphisms. Finiteness
 is local: ranks may vary on disconnected components, with no uniform
 rank bound over infinitely many components. Do not use a discrete
 category of stalks or replace the constant sheaf by the raw constant
 presheaf.
+In `Suggested.lean`, `finiteLocalSystemProperty` is this property on native
+sheaves, and `FiniteLocalSystems` is its full subcategory; here the site is
+`Opens X` with `Opens.grothendieckTopology X`.
 
 Construct the strong symmetric monoidal full-subcategory inclusion
 with tensor the sheafification of the pointwise tensor over `k` and
 unit the constant sheaf `k`. Reuse `constantSheafTensorIso` and
-`Sheaf.IsLocallyConstantIn.tensor` for closure. Supply the native
+`CategoryTheory.Sheaf.IsLocallyConstantIn.tensor` for closure. Supply the native
 sheafification and restriction-to-slices instances for this open-cover
 site: the sheafification class is monoidal, equals locally bijective
 maps on the site and its slices, and the needed sheafification and
@@ -1042,10 +1049,11 @@ It does not own:
 For §6.3, the actual local-constancy predicate and its slice
 trivializations are in
 `TauCeti/CategoryTheory/Sites/LocallyConstant/Basic.lean`.
-`constantSheafTensorIso`, `Sheaf.overTensorIsoOfIso` and
-`Sheaf.IsLocallyConstantIn.tensor` are in `LocallyConstant/Tensor.lean`;
-`Sheaf.locallyConstantMapSieve` and the finite-type
-`Sheaf.IsLocallyConstantIn.kernel`/`cokernel` results are in
+`constantSheafTensorIso`, `CategoryTheory.Sheaf.overTensorIsoOfIso` and
+`CategoryTheory.Sheaf.IsLocallyConstantIn.tensor` are in `LocallyConstant/Tensor.lean`;
+`CategoryTheory.Sheaf.locallyConstantMapSieve` and the finite-type
+`CategoryTheory.Sheaf.IsLocallyConstantIn.kernel`/
+`CategoryTheory.Sheaf.IsLocallyConstantIn.cokernel` results are in
 `LocallyConstant/Module.lean`. The kernel uses a Noetherian coefficient
 ring and sheafification; the cokernel uses slice preservation of
 parallel-pair colimits. §6.3 discharges these native hypotheses over
@@ -1057,8 +1065,8 @@ For §6.1, consume `TauCeti.PointRepresentationCat`,
 and rigid structures in `Algebra/AlgebraicGroup/Representation/Comodule/`.
 The tensor and dual files provide the diagonal and contragredient formulas.
 The native `TauCeti.ComoduleCat` abelian/exact-forgetful structure is in
-`Algebra/Coalgebra/Comodule/Abelian.lean`. The all-object bundled monoidal
-structure and monoidal form of the all-object equivalence remain targets;
+`Algebra/Coalgebra/Comodule/Abelian.lean`. Section §6.1 constructs the all-object
+bundled monoidal structure and monoidal form of the all-object equivalence;
 finite monoidal instances do not imply them. ReductiveGroups Layer 1 owns
 further known-group dictionary comparisons.
 

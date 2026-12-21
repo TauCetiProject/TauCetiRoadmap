@@ -174,8 +174,8 @@ theorem tannakian_iff_dim_nat [CharZero k]
 end TensorCategory
 
 /-- README §6.1: native natural actions on every algebra-valued point.
-The point-action/comodule dictionary is supplied by Tau Ceti; the all-object
-monoidal extension and characteristic-zero additive-group exponential remain targets. -/
+The point-action/comodule dictionary is supplied by Tau Ceti; §6.1 develops the
+all-object monoidal extension and characteristic-zero additive-group exponential. -/
 abbrev RationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H] :=
   TauCeti.PointRepresentationCat.{u, u, u} k H
 
@@ -186,7 +186,7 @@ abbrev FiniteRationalRep (k H : Type u) [Field k] [CommRing H] [HopfAlgebra k H]
 
 /-- README 6.3: an actual finite-local-constancy property on native sheaves.
 For §6.3 the site is `Opens X` with `Opens.grothendieckTopology X`.
-The topological-site instances and tensor/stalk comparisons remain targets. -/
+Section §6.3 develops the topological-site instances and tensor/stalk comparisons. -/
 def finiteLocalSystemProperty (C : Type u) [Category.{v} C]
     (J : GrothendieckTopology C) (k : Type u) [Field k]
     [HasWeakSheafify J (ModuleCat.{u} k)] :
@@ -199,11 +199,11 @@ abbrev FiniteLocalSystems (C : Type u) [Category.{v} C]
     [HasWeakSheafify J (ModuleCat.{u} k)] :=
   (finiteLocalSystemProperty C J k).FullSubcategory
 
+open TopologicalSpace in
 /-- **Faithfulness of a stalk on a connected space** (README §6.3;
 EGNO Example 5.1.4, p.91). The point `x` supplies nonemptiness. This is the
 actual native-sheaf inclusion followed by the presheaf stalk functor;
 it assumes no monodromy classification or local path-connectedness. -/
-open TopologicalSpace in
 theorem stalk_faithful (X : TopCat.{u}) [ConnectedSpace X] (x : X)
     (k : Type u) [Field k] :
     ((finiteLocalSystemProperty (Opens X) (Opens.grothendieckTopology X) k).ι ⋙
