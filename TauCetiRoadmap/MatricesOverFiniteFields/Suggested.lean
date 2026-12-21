@@ -154,13 +154,19 @@ section FiniteGL
 variable (F : Type*) [Field F] [Finite F] (n : ℕ)
 
 /-- **The order of `GLₙ(𝔽_q)`** (§1.2), EC1 Proposition 1.10.1:
-`γ(n, q) = q ^ (n choose 2) (q - 1) ^ n [n]_q!`, counting ordered bases by their flags. -/
+`γ(n, q) = q ^ (n choose 2) (q - 1) ^ n [n]_q!`, counting ordered bases by their flags.
+A comparison with the library, in the form the later sections use: it follows from
+`natCard_upperTriangularGroup` and Tau Ceti's
+`TauCeti.index_upperTriangularGroup_eq_qFactorial`. -/
 theorem natCard_GL_eq_mul_qFactorial :
     Nat.card (GL (Fin n) F) =
       Nat.card F ^ n.choose 2 * (Nat.card F - 1) ^ n * TauCeti.qFactorial (Nat.card F) n := by
   sorry
 
-/-- `|B| = q ^ (n choose 2) (q - 1) ^ n` (§1.3). -/
+/-- `|B| = q ^ (n choose 2) (q - 1) ^ n` (§1.3). A comparison with the library, in the form the
+later sections use: it follows from Tau Ceti's
+`TauCeti.UpperTriangularGroup.relIndex_upperUnitriangularGroup` and
+`TauCeti.natCard_upperUnitriangularGroup`. -/
 theorem natCard_upperTriangularGroup :
     Nat.card (TauCeti.upperTriangularGroup (Fin n) F) =
       Nat.card F ^ n.choose 2 * (Nat.card F - 1) ^ n := by

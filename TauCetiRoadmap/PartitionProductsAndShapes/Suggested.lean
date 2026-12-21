@@ -17,22 +17,22 @@ import TauCeti.Algebra.Ring.QPochhammer.Basic
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
-Stated here, against the pinned Mathlib and Tau Ceti, the definitions and instances complete and
-each theorem with `sorry`: the multiplicities of the
-conjugate partition, conjugation as a bijection between bounded length and bounded parts, the size
-and length of a multiplicity vector, and the row-index sum `n(λ)` with Stanley's Proposition 1.8.3
-(§1.1); the product over part sizes in countably many variables and its one-variable form
+Stated here, against the pinned Mathlib and Tau Ceti, the definitions and instances complete and the
+theorems with `sorry`, except sanity checks that follow from one library lemma: the multiplicities
+of the conjugate partition, conjugation as a bijection between bounded length and bounded parts, the
+size and length of a multiplicity vector, and the row-index sum `n(λ)` with Stanley's Proposition
+1.8.3 (§1.1); the product over part sizes in countably many variables and its one-variable form
 (§1.2); the recurrence and the series of partitions with exactly `k` parts, and Euler's recurrence
 for `p(n)` (§2.1); the staircase shift for distinct parts (§2.2); the Durfee-square series at a
 fixed side with a length marker, its value at marker `1`, and the two-variable Durfee identity
 (§2.3); the bridge between the two rectangle carriers, transposition of a rectangle, and the
-boundary word with its inversion count (§3.1); the grading of Young's lattice, its covers, the
-count of covers and the cover-pair bijection with its count (§4.1); the unimodality predicates
-with the valley criterion, the zero-padding bridge, log-concavity, symmetric rank sequences and
-the rows of Pascal's triangle (§5.1); double partitions, V-partitions, the sieve formula and
-Proposition 2.5.1 (§5.2); Proposition 2.5.2 and Corollary 2.5.3 (§5.3).
+boundary word with its inversion count (§3.1); the grading of Young's lattice, its covers, the count
+of covers and the cover-pair bijection with its count (§4.1); the unimodality predicates with the
+valley criterion, the zero-padding bridge, log-concavity, symmetric rank sequences and the rows of
+Pascal's triangle (§5.1); double partitions, V-partitions, the sieve formula and Proposition 2.5.1
+(§5.2); Proposition 2.5.2 and Corollary 2.5.3 (§5.3).
 
-The type `BoxPartition k j` below is the order `L(k, j)` of PeckOrdersAndGaussianUnimodality 4.1,
+The type `BoxPartition k j` below is the order `L(k, j)` of PeckOrdersAndGaussianUnimodality §4.1,
 written out because a roadmap's file cannot import another roadmap's module. The maps `Γ_i` of
 §5.2 and the bijections of §§2.2, 5.3 are specified in `README.md` and stated here through their
 counts.
@@ -61,7 +61,8 @@ theorem count_conjugate_parts {n : ℕ} (μ : n.Partition) (i : ℕ) :
       (YoungDiagram.ofPartition μ).rowLen i - (YoungDiagram.ofPartition μ).rowLen (i + 1) := by
   sorry
 
-/-- §1.1: conjugation exchanges "at most `k` parts" and "every part at most `k`". -/
+/-- §1.1: conjugation exchanges "at most `k` parts" and "every part at most `k`". Complete: a check
+that the carriers fit together. -/
 def conjugateBoundedEquiv (n k : ℕ) :
     {μ : n.Partition // μ.parts.card ≤ k} ≃ {μ : n.Partition // ∀ i ∈ μ.parts, i ≤ k} where
   toFun μ := ⟨μ.1.conjugate,
@@ -71,7 +72,8 @@ def conjugateBoundedEquiv (n k : ℕ) :
   left_inv μ := Subtype.ext (Nat.Partition.conjugate_conjugate μ.1)
   right_inv μ := Subtype.ext (Nat.Partition.conjugate_conjugate μ.1)
 
-/-- §1.1: conjugation exchanges "exactly `k` parts" and "largest part `k`". -/
+/-- §1.1: conjugation exchanges "exactly `k` parts" and "largest part `k`". Complete: a check that
+the carriers fit together. -/
 def conjugateExactEquiv (n k : ℕ) :
     {μ : n.Partition // μ.parts.card = k} ≃ {μ : n.Partition // μ.parts.sup = k} where
   toFun μ := ⟨μ.1.conjugate, (Nat.Partition.sup_conjugate_parts μ.1).trans μ.2⟩
@@ -84,10 +86,12 @@ theorem fst_sigmaPartitionEquivFinsupp_symm (s : ℕ →₀ ℕ) :
     (TauCeti.sigmaPartitionEquivFinsupp.symm s).1 = s.sum fun r k ↦ (r + 1) * k := by
   sorry
 
-/-- §1.1: the partition with multiplicity vector `s` has `Σ_r s(r)` parts. -/
+/-- §1.1: the partition with multiplicity vector `s` has `Σ_r s(r)` parts. A sanity check of the
+dictionary, from Tau Ceti's `TauCeti.parts_sigmaPartitionEquivFinsupp_symm`. -/
 theorem card_parts_sigmaPartitionEquivFinsupp_symm (s : ℕ →₀ ℕ) :
     Multiset.card (TauCeti.sigmaPartitionEquivFinsupp.symm s).2.parts = s.sum fun _ k ↦ k := by
-  sorry
+  simp
+  rfl
 
 /-- §1.1: Stanley's `n(λ)`: the sum of the row indices (counted from `0`) of the cells. -/
 def rowIndexSum (μ : YoungDiagram) : ℕ :=
@@ -103,7 +107,9 @@ theorem rowIndexSum_eq_sum_choose (μ : YoungDiagram) :
     rowIndexSum μ = ∑ j ∈ range (μ.rowLen 0), (μ.colLen j).choose 2 := by
   sorry
 
-/-- §1.1: `Σ_j (λ'_j)² = |λ| + 2 n(λ)`. -/
+/-- §1.1: `Σ_j (λ'_j)² = |λ| + 2 n(λ)`. A comparison with the library: it is Tau Ceti's
+`Nat.Partition.sum_sq_conjugate_parts_eq_add_two_mul_sum_choose_two` read through
+`rowIndexSum_eq_sum_choose`. -/
 theorem sum_sq_colLen (μ : YoungDiagram) :
     ∑ j ∈ range (μ.rowLen 0), μ.colLen j ^ 2 = μ.card + 2 * rowIndexSum μ := by
   sorry
@@ -209,12 +215,12 @@ end Layer2
 
 section Layer3
 
-/-- The order `L(k, j)` of PeckOrdersAndGaussianUnimodality 4.1: antitone `Fin k → Fin (j + 1)`
+/-- The order `L(k, j)` of PeckOrdersAndGaussianUnimodality §4.1: antitone `Fin k → Fin (j + 1)`
 (at most `k` parts, each at most `j`), with the pointwise order. -/
 abbrev BoxPartition (k j : ℕ) := {f : Fin k → Fin (j + 1) // Antitone f}
 
 /-- §3.1: the two rectangle carriers agree: `L(k, j)` and Tau Ceti's diagrams below the
-rectangle with `k` rows and `j` columns. -/
+rectangle with `k` rows and `j` columns. Complete: a check that the carriers fit together. -/
 def boxPartitionOrderIso (k j : ℕ) :
     BoxPartition k j ≃o Set.Iic (YoungDiagram.rect k j) where
   toFun f := ⟨YoungDiagram.ofRowLensFin (fun i ↦ (f.1 i : ℕ)) fun _ _ h ↦ f.2 h, by
@@ -263,13 +269,14 @@ def boxPartitionOrderIso (k j : ℕ) :
           (fun _ _ h ↦ f.2 h) (not_lt.mp hi)
         omega
 
-/-- §3.1: the bridge preserves size. -/
+/-- §3.1: the bridge preserves size. A sanity check, from Tau Ceti's
+`YoungDiagram.card_ofRowLensFin`. -/
 theorem card_boxPartitionOrderIso {k j : ℕ} (f : BoxPartition k j) :
-    (boxPartitionOrderIso k j f).1.card = ∑ i, (f.1 i : ℕ) := by
-  sorry
+    (boxPartitionOrderIso k j f).1.card = ∑ i, (f.1 i : ℕ) :=
+  YoungDiagram.card_ofRowLensFin _ fun _ _ h ↦ f.2 h
 
 /-- §3.1: transposition maps the diagrams in a `d × m` rectangle onto those in an `m × d`
-rectangle. -/
+rectangle. Complete: a check that the carriers fit together. -/
 def rectTransposeOrderIso (d m : ℕ) :
     Set.Iic (YoungDiagram.rect d m) ≃o Set.Iic (YoungDiagram.rect m d) where
   toFun μ := ⟨μ.1.transpose, by
@@ -309,7 +316,8 @@ end Layer3
 
 section Layer4
 
-/-- §4.1: Young's lattice is graded by the number of cells. -/
+/-- §4.1: Young's lattice is graded by the number of cells. Complete, so that later statements can
+use `grade`. -/
 instance instGradeMinOrderYoungDiagram : GradeMinOrder ℕ YoungDiagram where
   grade μ := μ.card
   grade_strictMono _ _ h := card_lt_card (YoungDiagram.cells_ssubset_iff.mpr h)

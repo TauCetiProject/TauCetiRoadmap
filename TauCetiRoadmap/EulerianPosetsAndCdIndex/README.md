@@ -518,10 +518,11 @@ Layer 1 (1.2 for all sections, 1.1 for 3.4); Mathlib `FreeAlgebra`, `IncidenceAl
 - *Peck orders and Gaussian unimodality* works on finite orders graded by Mathlib's
   `GradeOrder ℕ` (here the stronger `GradeMinOrder ℕ`) but treats rank numbers, Sperner properties
   and sl₂ structures; it has no flag vectors, rank selection or Möbius functions. *Symmetric
-  functions* (Layer 5) owns quasisymmetric functions and LabelledPosetsAndRankSelection (Layers 1–2)
-  P-partitions; the quasisymmetric generating function of a graded poset and the cd-index of
-  Eulerian posets through quasisymmetric functions are not treated here. *Tutte polynomial and
-  arrangements* uses Mathlib's Möbius function of intersection posets.
+  functions* (Layer 5) owns quasisymmetric functions and P-partitions, and
+  LabelledPosetsAndRankSelection (Layer 2) the order polynomials of P-partitions; the quasisymmetric
+  generating function of a graded poset and the cd-index of Eulerian posets through quasisymmetric
+  functions are not treated here. *Tutte polynomial and arrangements* uses Mathlib's Möbius function
+  of intersection posets.
 - Not treated here: the face lattices of
   polytopes and the Euler relation (no face-lattice carrier is built); Gorenstein* posets and
   Alexander duality; nonnegativity of the cd-index of polytopes and Gorenstein* posets (Stanley,

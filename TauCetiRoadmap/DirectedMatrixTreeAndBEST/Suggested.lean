@@ -7,8 +7,9 @@ import TauCeti.Combinatorics.Network.Walk
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
 few definitions they need; every definition has a real body. Every headline theorem of the README
-is statable at the pins and is stated here. The README's remaining targets, API lists and Checks
-are not restated.
+is statable at the pins and is stated here, as are the characteristic-polynomial and eigenvalue
+forms of 2.4 and 5.3 and the count in 5.2 of de Bruijn sequences beginning with `0ⁿ`. The README's
+remaining targets, API lists and Checks are not restated.
 
 Weighted digraphs are weight functions `w : V → V → R` on a finite vertex type, `w u v` being the
 weight of the arcs from `u` to `v`; loops (`w v v`) are allowed. A spanning arborescence converging
@@ -135,13 +136,13 @@ theorem card_isEulerianCircuit_head_eq (hbal : ∀ v, inDegree Q v = outDegree Q
         ∏ v, (outDegree Q v - 1).factorial := by
   sorry
 
-/-- 5.3 **The eigenvalue form of the BEST theorem.** Under the hypotheses of 5.1, over a field of
-characteristic zero in which the characteristic polynomial of the out-degree Laplacian of the arrow
+/-- 5.3 **The eigenvalue form of the BEST theorem.** Under the hypotheses of 5.1, over a field
+in which the characteristic polynomial of the out-degree Laplacian of the arrow
 counts splits, the number of vertices times the number of Eulerian circuits with first arrow `e` is
 the product of the eigenvalues with one copy of `0` removed times the product of
 `(outdeg v − 1)!`. -/
-theorem card_mul_card_isEulerianCircuit_head_eq_prod_roots {F : Type*} [Field F] [CharZero F]
-    [DecidableEq F] (hbal : ∀ v, inDegree Q v = outDegree Q v) (hpos : ∀ v, 0 < outDegree Q v)
+theorem card_mul_card_isEulerianCircuit_head_eq_prod_roots {F : Type*} [Field F] [DecidableEq F]
+    (hbal : ∀ v, inDegree Q v = outDegree Q v) (hpos : ∀ v, 0 < outDegree Q v)
     (hsplit : (outLaplacian fun a b => (Fintype.card (Q a b) : F)).charpoly.Splits)
     {s t : V} (e : Q s t) :
     (Fintype.card V : F) * Nat.card {c : TauCeti.ArrowWalk Q s s //

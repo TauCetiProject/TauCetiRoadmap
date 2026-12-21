@@ -26,11 +26,12 @@ specifies (for §4.2 this file states the equality of cardinalities they induce)
 
 Copies: `PlaneTree.degrees`, `PlaneForest.degrees`, `lukasiewiczPath` and `IsForestCode` copy the
 definitions of BienaymeGaltonWatsonTrees §2.1 in the form Tau Ceti implements them
-(`TauCeti.PlaneTree.degrees`, `List.lukasiewiczPath`, `List.IsForestCode w r`), which the pinned
-Tau Ceti does not contain; `freeHull` and `IsVeryPure` copy TransferMatrixMethod §§4.1–4.2,
-without the finiteness of the alphabet that its file assumes for its series; `Polygon.IsDiagonal`,
-`Polygon.Crosses` and `Polygon.IsTriangulation` copy SymbolicMethodAndCombinatorialClasses §6.1;
-`fussCatalan` copies FormalLagrangeInversion §7.1. Definitions carry no `sorry`.
+(`TauCeti.PlaneTree.degrees`, `List.lukasiewiczPath`, `List.IsForestCode w r`), which the pinned Tau
+Ceti does not contain; `freeHull` and `IsVeryPure`, stated in the README's Conventions and §1.2,
+agree with TransferMatrixMethod §§4.1–4.2, without the finiteness of the alphabet that its file
+assumes for its series; `Polygon.IsDiagonal`, `Polygon.Crosses` and `Polygon.IsTriangulation` copy
+SymbolicMethodAndCombinatorialClasses §6.1; `fussCatalan` copies FormalLagrangeInversion §7.1.
+Definitions carry no `sorry`.
 -/
 
 noncomputable section
@@ -123,7 +124,7 @@ theorem isForestCode_iff {w : List ℕ} {k : ℕ} :
     IsForestCode w k ↔ w ∈ freeHull treeWords ∧ wordHeight w = -k := by
   sorry
 
-/-- 1.1: the prefix characterization (Stanley, EC2, p. 32). -/
+/-- 1.1: the prefix characterization (Stanley, EC2, 1st ed. p. 32). -/
 theorem mem_freeHull_treeWords_iff_lt {w : List ℕ} :
     w ∈ freeHull treeWords ↔ ∀ j < w.length, wordHeight w < wordHeight (w.take j) := by
   sorry
@@ -140,7 +141,7 @@ theorem firstVisit_flatten_take {L : List (List ℕ)} (hL : ∀ b ∈ L, b ∈ t
   sorry
 
 /-- 1.1: `j :: v` is a tree word exactly when `v` is a product of `j` tree words
-(Stanley, EC2, p. 34). -/
+(Stanley, EC2, 1st ed. p. 34). -/
 theorem cons_mem_treeWords_iff {j : ℕ} {v : List ℕ} : j :: v ∈ treeWords ↔ IsForestCode v j := by
   sorry
 

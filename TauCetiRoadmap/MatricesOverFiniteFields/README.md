@@ -71,13 +71,14 @@ centralizers of matrices over 𝔽_q, and proves the cycle index theorem and its
   the case `V = Fin n → K`; the similarity classes of all sizes are Tau Ceti's
   `TauCeti.SimilarityClass K`, with `TauCeti.SimilarityClass.ofEnd`.
 - **Monic irreducible polynomials.** `I(K)` is the subtype `{f : K[X] // f.Monic ∧ Irreducible f}`,
-  named `MonicIrreducible K`. Over F, `β(n, q)` is the cardinality `Set.ncard` of Tau Ceti's
-  `Polynomial.monicIrreduciblesOfDegree F n`, and `β*(n, q)` that of the same set minus `{X}`.
+  named `MonicIrreducible K`; its element X is `monicIrreducibleX K`. Over F, `β(n, q)` is the
+  cardinality `Set.ncard` of Tau Ceti's `Polynomial.monicIrreduciblesOfDegree F n`, and `β*(n, q)`
+  that of the same set minus `{X}`.
 - **Partitions.** A partition of any size is an element of `Σ m, Nat.Partition m`; ∅ is the
-  partition of 0, `|λ|` the size, `ℓ(λ)` the number of parts, `m_i(λ)` the multiplicity of the
-  part i, `λ′_i` the number of parts at least i (the parts of the conjugate partition), and
-  `h_i(λ) = λ′_1 + ⋯ + λ′_i = Σ_j min(λ_j, i)`. The partition `1ᵏ` with k parts equal to 1 is the
-  conjugate of `Nat.Partition.indiscrete k`.
+  partition of 0, `|λ|` the size, `ℓ(λ)` the number of parts, `m_i(λ)` the multiplicity of the part
+  i, `λ′_i` the number of parts at least i (the parts of the conjugate partition, `conjPart λ i`),
+  and `h_i(λ) = λ′_1 + ⋯ + λ′_i = Σ_j min(λ_j, i)`. The partition `1ᵏ` with k parts equal to 1 is
+  the conjugate of `Nat.Partition.indiscrete k`.
 - **q-analogues.** The Gaussian binomial coefficient `[n, k]_q` is Tau Ceti's
   `TauCeti.gaussianBinomial q n k`, the q-factorial `[n]_q!` is `TauCeti.qFactorial q n`, and the
   q-Pochhammer product is `TauCeti.qPochhammer x q n = ∏_(i < n) (1 − x qⁱ)`, so that
@@ -129,7 +130,7 @@ complement to W. Prove that the injective linear maps from `F^k` to V number
 linearly independent k-tuples counted by Mathlib's `card_linearIndependent`.
 
 *Source:* EC1 Prop 1.7.2 and its proof (p. 64); M. Aigner, *A Course in Enumeration*, Exercise 1.74
-(p. 43) <!-- UNVERIFIED -->; K. Morrison, *Integer sequences and matrices over finite fields*,
+(p. 43); K. Morrison, *Integer sequences and matrices over finite fields*,
 §1.3; Axiom `FiniteFieldMatrix/SubspaceCount.lean`.
 
 *Needs:* Tau Ceti `TauCeti.card_submodule_finrank_eq_gaussianBinomial`,
@@ -344,8 +345,8 @@ orbit type of `g ⊕ g′` (`LinearMap.prodMap`) having at each f the union of t
 and `Φ_(g′)(f)`.
 
 *Source:* EC1 §1.10, pp. 90–91, (1.101); J. Fulman, *Random matrix theory over finite fields*,
-§2.1; I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter IV, §2
-<!-- UNVERIFIED -->; Axiom `FiniteFieldMatrix/OrbitType.lean`.
+§2.1; I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter IV, §2;
+Axiom `FiniteFieldMatrix/OrbitType.lean`.
 
 *Needs:* Mathlib `Module.AEval'`, `Module.equiv_directSum_of_isTorsion`, `LinearMap.charpoly`,
 `minpoly`, `Module.End.IsSemisimple`, `Module.End.eigenspace`, `Nat.Partition`,
@@ -379,7 +380,7 @@ conjugate in `GL_n(K)` (Tau Ceti `TauCeti.SimilarityClass.isConj_of_ofEnd_toLin'
 parametrization and the count of the conjugacy classes of `GL_n(𝔽_q)` are DeligneLusztigTheory
 §2.1.
 
-*Source:* EC1 §1.10, pp. 90–91; Fulman, §2.1; Green, §1 <!-- UNVERIFIED -->; Axiom
+*Source:* EC1 §1.10, pp. 90–91; Fulman, §2.1; Green, §1; Axiom
 `FiniteFieldMatrix/OrbitType.lean`.
 
 *Needs:* §2.1; Tau Ceti `TauCeti.SimilarityClass.ofEnd`, `TauCeti.SimilarityClass.ofEnd_eq_iff`,
@@ -456,15 +457,16 @@ Taking `W = M_e`, prove
 
 `|Aut_R(M_e)| = ∏_(k ≥ 1) ∏_(j=1)^(m_k) (Q^(h_k) − Q^(h_k − j)) = Q^(Σ_k (λ′_k)²) ∏_k ∏_(s=1)^(m_k) (1 − Q^(−s))`,
 
-λ the partition formed by the nonzero `e_i`, the second form in ℚ. For `R = ℤ` and `f = p` these
-are the automorphism count of ArithmeticStatisticsPartIV §3.3, whose exact surjection count is
-proved there by the same largest-exponent-first choice of images; this section states both counts
-for every principal ideal domain with finite residue field. The f-primary torsion modules are
-modules over the localization `R_(f)`, a discrete valuation ring with the same residue field, which
-is the setting of Macdonald's treatment.
+λ the partition formed by the nonzero `e_i`, the second form in ℚ. For `R = ℤ` and `f = p` these are
+the automorphism count of ArithmeticStatisticsPartIV §3.3, whose exact surjection count is proved
+there by the same largest-exponent-first choice of images, and the injective-map count with
+`W = A_λ` a finite abelian p-group is the one in the route of HallAlgebraOfFiniteAbelianPGroups
+§2.1; this section states both counts for every principal ideal domain with finite residue field.
+The f-primary torsion modules are modules over the localization `R_(f)`, a discrete valuation ring
+with the same residue field, which is the setting of Macdonald's treatment.
 
-*Source:* EC1 Thm 1.10.7 and its proof (pp. 95–97); Macdonald, Chapter II, §1, (1.6)
-<!-- UNVERIFIED -->; C. Hillar, D. Rhea, *Automorphisms of finite abelian groups*, Theorem 4.1
+*Source:* EC1 Thm 1.10.7 and its proof (pp. 95–97); Macdonald, Chapter II, §1, (1.6);
+C. Hillar, D. Rhea, *Automorphisms of finite abelian groups*, Theorem 4.1
 (the case R = ℤ); Axiom `FiniteFieldMatrix/InjectiveLinearMapCount.lean`,
 `CentralizerCount.lean`.
 
@@ -527,7 +529,7 @@ expanded in x.
 
 *Source:* EC1 (1.111) and the proof of Lemma 1.10.9 (pp. 97–98), and Prop 1.8.6(a) (p. 72);
 P. Hall, *A partition formula connected with Abelian groups*; Macdonald, Chapter III, §3,
-Example 1 <!-- UNVERIFIED -->; Axiom `FiniteFieldMatrix/CentralizerCount.lean`.
+Example 1; Axiom `FiniteFieldMatrix/CentralizerCount.lean`.
 
 *Needs:* §3.1; ArithmeticStatisticsPartIV §3.3; Tau Ceti `TauCeti.qPochhammer`,
 `TauCeti.gaussianBinomial_mul_qPochhammer_mul_qPochhammer`, `TauCeti.qPochhammerInvSeries`,
@@ -562,8 +564,8 @@ theorem. Prove `c_(X − a)(1ᵏ) = |GL_k(𝔽_q)|` (EC1 Lemma 1.10.5), and more
 `c_f(1ᵏ) = |GL_k(𝔽_(q^d))|`.
 
 *Source:* EC1 Thm 1.10.7, Lemma 1.10.5, (1.107) (pp. 94–95); Fulman, §2.1 (the centralizer order
-in the form `q^(d Σ_i (λ′_i)²) ∏_i ∏_(s=1)^(m_i) (1 − q^(−ds))`); Macdonald, Chapter IV, §2
-<!-- UNVERIFIED -->; Axiom `FiniteFieldMatrix/CentralizerCount.lean`.
+in the form `q^(d Σ_i (λ′_i)²) ∏_i ∏_(s=1)^(m_i) (1 − q^(−ds))`); Macdonald, Chapter IV, §2;
+Axiom `FiniteFieldMatrix/CentralizerCount.lean`.
 
 *Needs:* §§2.1–2.2, 3.1; Tau Ceti `Module.AEval'.stabilizerMulEquiv`, `TauCeti.natCard_GL`;
 Mathlib `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `ConjAct`.
@@ -598,7 +600,8 @@ the product converging. Define the universal cycle index as the case of the poly
 over a finite field*; R. Stong, *Some asymptotic results on finite vector spaces*; Fulman, §2.1;
 Morrison, §2.1; Axiom `FiniteFieldMatrix/CycleIndicator.lean`.
 
-*Needs:* §§2.3, 3.3; Mathlib `PowerSeries.WithPiTopology`, `HasProd`, `finprod`, `MvPolynomial`.
+*Needs:* §§2.1, 2.3, 3.3; Mathlib `PowerSeries.WithPiTopology`, `HasProd`, `finprod`,
+`MvPolynomial`.
 
 *Suggested form:* `cycleMonomial`, `cycleIndex`, `hasProd_cycleIndex`.
 
@@ -627,7 +630,7 @@ weights 0, together with `c_(X−a)(1ᵏ) = |GL_k(𝔽_q)|` of §3.3.
 *Source:* EC1 Cor 1.10.6 (p. 94); Morrison, §1.9 and Theorem 2.3; Axiom
 `FiniteFieldMatrix/Diagonalizable.lean`.
 
-*Needs:* §§3.3–3.4; Mathlib `Module.End.eigenspace`.
+*Needs:* §§2.1, 3.3–3.4; Mathlib `Module.End.eigenspace`.
 
 *Suggested form:* `diagonalizable_genFun`.
 
@@ -726,6 +729,9 @@ and generating function and the semisimple classes belong to DeligneLusztigTheor
 automorphism count of finite abelian p-groups, the exact surjection count and Hall's identity at
 `q = 1/p` with its proof by successive Durfee squares belong to ArithmeticStatisticsPartIV §3.3;
 §3.2 here uses that identity and extends it to every value of the variable and every residue field.
+The number of subgroups of a given type of a finite abelian p-group, with the count of embeddings
+between such groups in its route, belongs to HallAlgebraOfFiniteAbelianPGroups §2.1; the
+injective-map count of §3.1 is its form over any principal ideal domain with finite residue field.
 The invariant factors, the rational canonical form and the classification of similarity by
 invariant factors belong to ClassicalArithmeticCompletion §§3.49, 3.56 and 3.59; the orbit type
 here is the elementary-divisor form. The q-series E_q and U_q belong to HabiroCyclotomicCompletions
@@ -836,6 +842,9 @@ flags, and its definitions are not prescriptive.
 
 ## References
 
+The locators into Aigner, Green and Macdonald are unconfirmed: they have not been compared with the
+text of those works.
+
 - R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012.
   §1.7, Prop 1.7.2; §1.8, Prop 1.8.6; §1.10 (Props 1.10.1, 1.10.2, 1.10.12, 1.10.15; Thms 1.10.4,
   1.10.7; Lemmas 1.10.5, 1.10.9, 1.10.14; Cors 1.10.6, 1.10.10, 1.10.11; equations
@@ -843,22 +852,22 @@ flags, and its definitions are not prescriptive.
   (https://math.mit.edu/~rstan/ec/), whose theorem and equation numbers agree with the printed
   second edition.
 - M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007. Exercise 1.74 (p. 43, the number of subspaces) and Exercise 5.37 (p. 201, the Möbius
-  function of the subspace lattice). <!-- UNVERIFIED: exercise and page numbers. -->
+  function of the subspace lattice).
 - F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in M. Bóna (ed.),
   *Handbook of Enumerative Combinatorics*, CRC Press, 2015, Chapter 1; the subspace lattice
-  `L(𝔽_qⁿ)` among its examples of posets, with its Möbius function by Weisner's theorem (p. 73
-  <!-- UNVERIFIED: page -->); arXiv:1409.2562.
+  `L(𝔽_qⁿ)` among its examples of posets, with its Möbius function by Weisner's theorem (§4.5.4,
+  item 8, after Proposition 4.5.5); arXiv:1409.2562.
 - K. E. Morrison, *Integer sequences and matrices over finite fields*, J. Integer Seq. 9 (2006),
   Article 06.2.1. §§1.2, 1.3, 1.5 (invertible matrices, subspaces, flags), §1.9 and Theorem 2.3
   (diagonalizable matrices), §1.12 (nilpotent matrices), §1.16 and Theorem 2.10 (conjugacy
-  classes), §2.1 (the cycle index).
+  classes), §2.1 (the cycle index). Theorem numbers are those of the journal's version; in
+  arXiv:math/0606056v1 the two theorems are Theorem 13 of §2.3 and Theorem 20 of §2.9.
 - J. Fulman, *Random matrix theory over finite fields*, Bull. Amer. Math. Soc. 39 (2002), 51–85;
   arXiv:math/0003195. §2.1: the conjugacy class data of a matrix, its centralizer order and the
   cycle indices of `GL(n, q)` and `Mat(n, q)` (section number of the arXiv version).
 - I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press,
   1995. Chapter II, §1 (finite modules over a discrete valuation ring and their automorphisms),
   Chapter III, §3 and Chapter IV, §2 (conjugacy classes of `GL_n(𝔽_q)`).
-  <!-- UNVERIFIED: section, equation and example numbers. -->
 - J. P. S. Kung, *The cycle structure of a linear transformation over a finite field*, Linear
   Algebra Appl. 36 (1981), 141–155.
 - R. Stong, *Some asymptotic results on finite vector spaces*, Adv. in Appl. Math. 9 (1988),

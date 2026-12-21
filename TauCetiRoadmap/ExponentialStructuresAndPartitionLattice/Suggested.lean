@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Order.Pi
 import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 
 /-!
@@ -19,8 +20,8 @@ with its coefficient form through partial Bell polynomials and the values at `δ
 the compositional formula (§3.2); r-partitions (§3.3); components of line-sum matrices and their
 2-partition (§4.1); the exponential formula for line-sum matrices (§4.2); line sum two (§4.3).
 
-The monoid laws of `FormalSubstitution`, the closure of `multiplicativeSubmonoid` and
-`isMultiplicativeWith_zeta` (a sanity check of `IsMultiplicativeWith`) carry real proofs.
+The monoid laws of `FormalSubstitution`, the closure of `multiplicativeSubmonoid`, `Pi.isMin_iff`
+and `isMultiplicativeWith_zeta` (the last two are sanity checks) carry real proofs.
 
 Local copies, to be replaced by the supplier's declaration: `egf` is a verbatim copy of the
 definition of ExponentialFormulaAndLabelledStructures §1.1; `partialBell` of
@@ -34,10 +35,12 @@ a finite partial order, `Fintype.toLocallyFiniteOrder`.
 
 Owned by other roadmaps and not restated here: the count of set partitions by block type
 (BellPolynomialsAndRiordanArrays §4.2, used in §3.2); the upper and lower intervals
-`Finpartition.orderIsoIci`, `Finpartition.orderIsoIic` (GradedPosetsAndGeometricLattices §1.2,
-on which §1.1 builds). Not statable at the pins, and therefore not stated: the compatibility of the
-`Setoid` form of §1.1 with the `Finpartition` form, which needs the isomorphism
-`Finpartition.orderIsoSetoid` of GradedPosetsAndGeometricLattices §1.2.
+`Finpartition.exists_orderIso_Ici`, `Finpartition.exists_orderIso_Iic`
+(GradedPosetsAndGeometricLattices §1.2, on which §1.1 builds); the unit criterion of an incidence
+algebra (IncidenceAlgebrasAndBinomialPosets §1.2, used in §2.1). Not statable at the pins, and
+therefore not stated: the compatibility of the `Setoid` form of §1.1 with the `Finpartition` form,
+which needs the isomorphism `Finpartition.exists_orderIso_setoid` of
+GradedPosetsAndGeometricLattices §1.2.
 -/
 
 noncomputable section
@@ -83,24 +86,31 @@ variable {α : Type*} [DecidableEq α]
 
 /-- **The interval decomposition (5.11)** (§1.1): for `σ ≤ π`, the interval `[σ, π]` is the
 product, over the blocks `B` of `π`, of the partition lattices of the set of blocks of `σ`
-contained in `B`. -/
-theorem Finpartition.nonempty_orderIso_Icc {s : Finset α} {σ π : Finpartition s} (h : σ ≤ π) :
-    Nonempty (Set.Icc σ π ≃o
-      ((B : π.parts) → Finpartition (σ.parts.filter (· ⊆ (B : Finset α))))) := by
+contained in `B`. The blocks of the `B`-component of `τ` are the sets of blocks of `σ` contained in
+one block of `τ` inside `B`. -/
+theorem Finpartition.exists_orderIso_Icc {s : Finset α} {σ π : Finpartition s} (h : σ ≤ π) :
+    ∃ e : Set.Icc σ π ≃o ((B : π.parts) → Finpartition (σ.parts.filter (· ⊆ (B : Finset α)))),
+      ∀ (τ : Set.Icc σ π) (B : π.parts),
+        (e τ B).parts = ((τ : Finpartition s).parts.filter (· ⊆ (B : Finset α))).image
+          fun D => σ.parts.filter (· ⊆ D) := by
   sorry
 
-/-- Relabelling (§1.1): an equivalence of finite types gives an order isomorphism of their
-partition lattices. -/
-theorem Finpartition.nonempty_orderIso_of_equiv {β : Type*} [DecidableEq β] [Fintype α]
-    [Fintype β] (e : α ≃ β) :
-    Nonempty (Finpartition (univ : Finset α) ≃o Finpartition (univ : Finset β)) := by
+/-- Relabelling (§1.1): an equivalence carries the partitions of `s` onto the partitions of its
+image, block by block, as an order isomorphism. -/
+theorem Finpartition.exists_orderIso_map_equiv {β : Type*} [DecidableEq β] (e : α ≃ β)
+    (s : Finset α) :
+    ∃ E : Finpartition s ≃o Finpartition (s.map e.toEmbedding),
+      ∀ P : Finpartition s, (E P).parts = P.parts.image (·.map e.toEmbedding) := by
   sorry
 
-/-- **The interval decomposition on `Setoid`** (§1.1), the form in which
-MobiusFunctionsOfLattices §4.1 proves the same decomposition on `Setoid` for its own use. -/
-theorem Setoid.nonempty_orderIso_Icc [Finite α] {σ π : Setoid α} (h : σ ≤ π) :
-    Nonempty (Set.Icc σ π ≃o
-      ((c : π.classes) → Setoid {x : Set α // x ∈ σ.classes ∧ x ⊆ (c : Set α)})) := by
+/-- **The interval decomposition on `Setoid`** (§1.1), the form in which MobiusFunctionsOfLattices
+§4.1 proves the same decomposition on `Setoid` for its own use. Two classes of `σ` are related by
+the `c`-component of `τ` when they lie in one class of `τ`. -/
+theorem Setoid.exists_orderIso_Icc [Finite α] {σ π : Setoid α} (h : σ ≤ π) :
+    ∃ e : Set.Icc σ π ≃o
+        ((c : π.classes) → Setoid {x : Set α // x ∈ σ.classes ∧ x ⊆ (c : Set α)}),
+      ∀ (τ : Set.Icc σ π) (c : π.classes) (x y : {x : Set α // x ∈ σ.classes ∧ x ⊆ (c : Set α)}),
+        (e τ c) x y ↔ ∃ d ∈ (τ : Setoid α).classes, (x : Set α) ⊆ d ∧ (y : Set α) ⊆ d := by
   sorry
 
 /-- Intervals of a product (§1.2). -/
@@ -115,10 +125,11 @@ theorem Pi.nonempty_orderIso_Iic {ι : Type*} {P : ι → Type*} [∀ i, Partial
     Nonempty (Set.Iic x ≃o ∀ i, Set.Iic (x i)) := by
   sorry
 
-/-- Minimal elements of a product (§1.2). -/
+/-- Minimal elements of a product (§1.2): a sanity check, one direction being Tau Ceti's
+`IsMin.apply`. The count `Pi.card_isMin` is the target. -/
 theorem Pi.isMin_iff {ι : Type*} {P : ι → Type*} [∀ i, PartialOrder (P i)] (x : ∀ i, P i) :
-    IsMin x ↔ ∀ i, IsMin (x i) := by
-  sorry
+    IsMin x ↔ ∀ i, IsMin (x i) :=
+  ⟨fun h i => h.apply i, fun h _ hy i => h i (hy i)⟩
 
 /-- The number of minimal elements of a finite product of finite posets is the product of the
 numbers of minimal elements (§1.2). -/

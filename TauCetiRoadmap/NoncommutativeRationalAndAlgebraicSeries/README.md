@@ -11,11 +11,12 @@ The headline theorems are these.
 
 - **Schützenberger's theorem.** Over a commutative ring `R` and a finite alphabet, a series is
   rational, that is, lies in the smallest subalgebra containing the polynomials and closed under
-  inverses, exactly when it is recognizable, `⟨f, w⟩ = λ μ(w) γ` for a monoid homomorphism `μ`
-  from words to `d × d` matrices over `R`. Rational series are recognizable over every alphabet,
-  and over every infinite alphabet the series of all one-letter words is recognizable and not
-  rational. A series is a unit exactly when its constant term is a unit, and a linear system whose
-  matrix of constant terms is invertible over `R` has rational solutions when its data are rational.
+  inverses, exactly when it is recognizable, `⟨f, w⟩ = λ μ(w) γ` for a monoid homomorphism `μ` from
+  words to `d × d` matrices over `R`. Rational series are recognizable over every alphabet, and over
+  every infinite alphabet and nontrivial `R` the series of all one-letter words is recognizable and
+  not rational. A series is a unit exactly when its constant term is a unit, and a linear system
+  whose matrix of constant terms is invertible over `R` has rational solutions when its data are
+  rational.
 - **Algebraic series and languages.** Every proper algebraic system `zᵢ = pᵢ(x, z)` has exactly one
   solution without constant terms, over every commutative semiring. The language of a context-free
   grammar without empty or unit rules is the support of the solution over `ℕ`; when that solution
@@ -73,7 +74,8 @@ monomials and proves the theorem on noncommutative diagonals with its corollarie
   `0`. The inverse is Mathlib's `Ring.inverse`, which is `0` on non-units; every statement about
   inverses holds with this value.
 - **Polynomials.** Noncommutative polynomials are Mathlib's free algebra `FreeAlgebra R ι`. The
-  coefficient of a word `w` in a polynomial `p` is `(FreeAlgebra.basisFreeMonoid R ι).repr p w`.
+  coefficient of a word `w` in a polynomial `p` is `(FreeAlgebra.basisFreeMonoid R ι).repr p w`
+  (`polyCoeff p w`).
   Polynomials are read as word series through the algebra map `ofFreeAlgebra` of §1.2.
 - **Languages and automata.** A language is Mathlib's `Language ι`, a set of `List ι`; words of
   `FreeMonoid ι` and lists are identified by `FreeMonoid.toList` and `FreeMonoid.ofList`. Automata
@@ -82,11 +84,11 @@ monomials and proves the theorem on noncommutative diagonals with its corollarie
   accepting runs, which may be several for one word (§1.5, Checks). For the same reason a grammar
   defines a characteristic series only when it is unambiguous (§2.3). The support of a rational or
   algebraic series is named `Language.IsRationalSupport R L` (§1.7) or
-  `Language.IsAlgebraicSupport R L` (§2.2); these are Stanley's "rational" and "algebraic"
-  languages over `R`, and are never called "regular" or "context-free": in this roadmap those
-  words mean only Mathlib's `Language.IsRegular` and `Language.IsContextFree`. Over a finite ring
-  the rational supports over a finite alphabet are exactly the regular languages, and over `ℚ`
-  they are not (§1.7).
+  `Language.IsAlgebraicSupport R L` (§2.2); these are Stanley's "rational" and "algebraic" languages
+  over `R`, and are never called "regular" or "context-free": in this roadmap those words mean only
+  Mathlib's `Language.IsRegular` and `Language.IsContextFree`. Over a finite nontrivial ring the
+  rational supports over a finite alphabet are exactly the regular languages, and over `ℚ` they are
+  not (§1.7).
 - **Series in several variables.** `MvPowerSeries σ R`; rationality of series in several
   variables is `MvPowerSeries.IsRational` of HadamardProductsAndDFiniteSeries §2.3 (over a field,
   `Q F = P` with `Q ≠ 0`), and the diagonal is `MvPowerSeries.diagonal` of its §1.2.
@@ -168,7 +170,7 @@ pp. 3–28 (2006 version: §I.4 and Exercise I.4.5); Axiom
 - Over `ℤ`, `support (2 • ofLanguage ℤ L) = L`; over `ZMod 2` the series `2 • ofLanguage L` is
   `0` and its support is empty: the support depends on the coefficient ring.
 - Over the zero ring, `ofLanguage R L = 0` and its support is empty for every `L`: the
-  hypothesis `[Nontrivial R]` of `support_ofLanguage` is needed.
+  hypothesis that `R` is nontrivial in the second item is needed.
 - Over a one-letter alphabet, the Hadamard product corresponds under Tau Ceti's
   `TauCeti.WordSeries.powerSeriesEquiv` to the Hadamard product of power series of
   HadamardProductsAndDFiniteSeries §1.1.
@@ -182,7 +184,8 @@ monoid homomorphism `FreeMonoid ι →* Multiplicative (ι →₀ ℕ)` (`WordSe
   content `n` form a finite set with `Finsupp.multinomial n` elements;
 - the abelianization (`WordSeries.abelianize`), whose coefficient at `xⁿ` is the sum of `⟨f, w⟩`
   over the words `w` of content `n`, is an `R`-algebra homomorphism
-  `WordSeries ι R →ₐ[R] MvPowerSeries ι R` sending `x_i` to the variable `X i`;
+  `WordSeries ι R →ₐ[R] MvPowerSeries ι R` sending `x_i` to the variable `X i`
+  (`exists_algHom_abelianize`);
 - on polynomials it is the map `FreeAlgebra R ι → MvPolynomial ι R` sending each generator to its
   variable, followed by the inclusion into power series (`WordSeries.abelianize_ofFreeAlgebra`);
 - it preserves constant coefficients, sends series vanishing on the words of length `< n`
@@ -254,12 +257,12 @@ series of some linear representation with `σ : Type` (`WordSeries.IsRecognizabl
   are a linear representation of `ofLanguage R L`, over every alphabet;
 - the Hankel criterion, over a field `K` (`WordSeries.isRecognizable_iff_finiteDimensional`,
   `WordSeries.exists_linearRepresentation_card_eq_finrank`): with the left quotients
-  `⟨u⁻¹ f, v⟩ = ⟨f, u v⟩`, `f` is recognizable exactly when the `K`-span of its left quotients is
-  finite-dimensional, and then `f` has a representation whose number of states is that dimension.
+  `⟨u⁻¹ f, v⟩ = ⟨f, u v⟩` (`leftQuotient u f`), `f` is recognizable exactly when the `K`-span of its
+  left quotients is finite-dimensional, and then `f` has a representation whose number of states is
+  that dimension.
 
 *Source:* EC2 Definition 6.5.3 and the proof of Theorem 6.5.7; Berstel–Reutenauer 2011, Ch. 2, pp.
-29–46 (2006 version: Theorem II.1.5); Fliess 1974, Theorem 2.1.1
-<!-- UNVERIFIED: theorem number taken from a citing paper -->; Flajolet–Sedgewick, Proposition I.3,
+29–46 (2006 version: Theorem II.1.5); Fliess 1974; Flajolet–Sedgewick, Proposition I.3,
 p. 57 (deterministic automata); Axiom
 `EnumerativeCombinatorics/NoncommutativeSeries/Recognizable.lean`.
 
@@ -347,7 +350,12 @@ elimination step is a series with constant coefficient `1`, so no step divides b
   supports are exactly the regular languages (`Language.isRationalSupport_iff_isRegular`). Route
   for the converse: for a representation on `σ`, the row vectors `λ μ(w)` lie in the finite set
   `R^σ`, so the automaton with states `R^σ`, start `λ`, transitions `v ↦ v μ(x)` and accepting
-  states `{v : v γ ≠ 0}` is a `DFA` accepting the support.
+  states `{v : v γ ≠ 0}` is a `DFA` accepting the support;
+- finiteness of `R` is needed (`isRationalSupport_and_not_isRegular`): over `ℚ` and the two letters
+  `a, b`, the language `{w : |w|_a ≠ |w|_b}` (`unequalCounts`) is a rational support and is not
+  regular. Route: it is the support of `∑_w (|w|_a − |w|_b) w`, which is recognizable by
+  `μ(a) = [[1, 1], [0, 1]]`, `μ(b) = [[1, −1], [0, 1]]`, `λ = (1, 0)`, `γ = (0, 1)`, and its
+  complement is not regular.
 
 *Source:* EC2 Theorem 6.5.7 (2nd ed. p. 217) and its proof, Definition 6.6.4(b); Schützenberger
 1961; Berstel–Reutenauer 2011, Theorem 1.7.1 and Ch. 3, pp. 47–64, Theorem 3.2.10 (2006 version:
@@ -362,17 +370,13 @@ Theorem I.6.1, Proposition III.2.4, Example III.3.1); Salomaa–Soittola, Ch. II
 - Over an infinite alphabet the statement "recognizable implies rational" without `[Finite ι]` is
   false (third item); over the same alphabet the language of the words of length `1` is regular
   (a `DFA` with three states) and its characteristic series is `∑_i x_i`: the corollary
-  `isRational_ofLanguage_of_isRegular` needs `[Finite ι]`.
-- Over `ℚ` and the letters `a, b`, `∑_w (|w|_a − |w|_b) w` is rational (representation
-  `μ(a) = [[1, 1], [0, 1]]`, `μ(b) = [[1, −1], [0, 1]]`, `λ = (1, 0)`, `γ = (0, 1)`), so its
-  support `{w : |w|_a ≠ |w|_b}` is a rational support over `ℚ`; it is not regular, since its
-  complement `{w : |w|_a = |w|_b}` is not. So over `ℚ` the rational supports are not the regular
-  languages.
-- Over `𝔽_p` the same representation gives the support `{w : |w|_a ≢ |w|_b mod p}`, which is
-  regular, as the finite-ring item requires. Over the infinite field `𝔽_p(s)` of characteristic `p`,
-  `∑_w (s^{|w|_a} − s^{|w|_b}) w` is rational (diagonal representation `μ(a) = diag(s, 1)`,
-  `μ(b) = diag(1, s)`, `λ = (1, −1)`, `γ = (1, 1)`) with the non-regular support
-  `{w : |w|_a ≠ |w|_b}`: the finiteness of `R`, not its characteristic, is what the item uses.
+  on regular languages needs a finite alphabet.
+- Over `𝔽_p` the representation of the last item gives the support `{w : |w|_a ≢ |w|_b mod p}`,
+  which is regular, as the finite-ring item requires. Over the infinite field `𝔽_p(s)` of
+  characteristic `p`, `∑_w (s^{|w|_a} − s^{|w|_b}) w` is rational (diagonal representation
+  `μ(a) = diag(s, 1)`, `μ(b) = diag(1, s)`, `λ = (1, −1)`, `γ = (1, 1)`) with the non-regular
+  support `{w : |w|_a ≠ |w|_b}`: the finiteness of `R`, not its characteristic, is what the item
+  uses.
 - `ofLanguage R {a}* {b}* = (1 − x_a)⁻¹ (1 − x_b)⁻¹`.
 - Over a field, `ofLanguage K {aⁿbⁿ : n ≥ 0}` is not recognizable (§1.5, Checks), hence not
   rational, although its abelianization `∑ (X a X b)ⁿ = (1 − X a X b)⁻¹` is rational: rationality
@@ -393,8 +397,8 @@ every proper system has exactly one solution. Route: the coefficient of `w` in
 define the solution by induction on `|w|`. No subtraction is used, so the statement holds over
 semirings such as `ℕ`.
 
-*Source:* EC2 Definition 6.6.1 (2nd ed. p. 219), Proposition 6.6.3; Salomaa–Soittola, §IV.1
-<!-- UNVERIFIED: section number in the printed book -->; Axiom
+*Source:* EC2 Definition 6.6.1 (2nd ed. p. 219), Proposition 6.6.3; Salomaa–Soittola, Ch. IV,
+pp. 118–162; Axiom
 `EnumerativeCombinatorics/NoncommutativeSeries/ProperSystem.lean`.
 
 *Needs:* Tau Ceti `TauCeti.WordSeries`, `TauCeti.WordSeries.filtration`; Mathlib
@@ -419,7 +423,7 @@ many unknowns (`κ : Type`, `[Finite κ]`). Prove:
 - sums (`WordSeries.IsAlgebraicSeries.add`) and products (`WordSeries.IsAlgebraicSeries.mul`) of
   algebraic series are algebraic; over a commutative ring, so are inverses
   (`WordSeries.IsAlgebraicSeries.inverse`), so that the algebraic series form a subalgebra
-  `WordSeries.algebraicSubalgebra R ι` closed under `Ring.inverse`. Route: for `f = a + z_f` and
+  of `WordSeries ι R` closed under `Ring.inverse`. Route: for `f = a + z_f` and
   `g = b + z_g`, adjoin an unknown `z` with the equation `z = p_f + p_g` for the sum,
   `z = a p_g + b p_f + z_f z_g` for the product and `z = p_h + p_h z` for `(1 − h)⁻¹ − 1` with `h`
   proper, where `p_f`, `p_g`, `p_h` are the right sides of `z_f`, `z_g`, `z_h`, so that the new
@@ -469,9 +473,8 @@ When every coefficient of `p` is `0` or `1`, `⟨rᵢ, w⟩` is the number of de
 from `z_i`, and unambiguity is the classical notion; this roadmap uses the coefficient form, which
 needs no derivation trees.
 
-*Source:* Chomsky–Schützenberger 1963; Salomaa–Soittola, §IV.4
-<!-- UNVERIFIED: section number in the printed book -->; Flajolet–Sedgewick, §I.5.4, Proposition
-I.7, p. 80.
+*Source:* Chomsky–Schützenberger 1963; Salomaa–Soittola, Ch. IV, pp. 118–162; Flajolet–Sedgewick,
+§I.5.4, Proposition I.7, p. 80.
 
 *Needs:* §§1.2, 2.1, 2.2; Mathlib `ContextFreeGrammar`, `ContextFreeGrammar.language`,
 `ContextFreeRule`, `Symbol`.
@@ -517,8 +520,8 @@ family of characteristic series of these languages, so it is unambiguous and §2
 - Two generators: the numbers of words of `Δ` of lengths `0, 2, 4, 6, 8` are `1, 4, 28, 232, 2092`
   (closed walks on the `4`-regular tree), and the solution of the system above has these
   coefficient sums at lengths `2, …, 8`, every coefficient being `0` or `1`.
-- For infinite `A`, `ofLanguage R Δ_A` uses infinitely many letters, so it is not algebraic by
-  §2.2: the finiteness of `A` is needed.
+- For infinite `A` and nontrivial `R`, `ofLanguage R Δ_A` uses infinitely many letters, so it is not
+  algebraic by §2.2: the finiteness of `A` is needed.
 
 ### 2.5 The Jacobian criterion
 
@@ -571,8 +574,7 @@ equations `zᵢ = p̄ᵢ(x, z)` with solution `abelianize ∘ r`; because the sy
 apply §2.5 with `F` the fraction field of `MvPolynomial ι K`, `L` that of `MvPowerSeries ι K` and
 `fᵢ = zᵢ − p̄ᵢ`.
 
-*Source:* EC2 Theorem 6.6.10; Salomaa–Soittola, §IV.5
-<!-- UNVERIFIED: section number in the printed book -->; Axiom
+*Source:* EC2 Theorem 6.6.10; Salomaa–Soittola, Ch. IV, pp. 118–162; Axiom
 `EnumerativeCombinatorics/NoncommutativeSeries/Jacobian.lean`.
 
 *Needs:* §§1.3, 2.2, 2.5; Mathlib `IsFractionRing.isAlgebraic_iff`, `FractionRing`.
@@ -596,7 +598,7 @@ field and a finite alphabet.)
 *Source:* EC2 Proposition 6.6.12; Salomaa–Soittola, Ch. IV, pp. 118–162; Axiom
 `EnumerativeCombinatorics/NoncommutativeSeries/Hadamard.lean`.
 
-*Needs:* §§1.5, 1.7, 2.2; Mathlib `Matrix`.
+*Needs:* §§1.2, 1.5, 1.7, 2.2; Mathlib `Matrix`.
 
 **Checks.**
 
@@ -618,9 +620,8 @@ induction on the number of variables, setting one variable to `1` at a time; for
 statement is generalized to coefficients in `K((t))` with the algebraic relation still over
 `K(t)[x]`. In one variable `x₁`, the series with summable coefficient family form a subring on
 which `x₁ ↦ 1` is a ring homomorphism, and it is a domain; dividing a relation `∑ Pᵢ yⁱ = 0` by the
-largest power of `x₁ − 1` dividing all `Pᵢ` leaves one in which some `Pᵢ(1) ≠ 0`. Stanley states
-the proposition under the standing hypothesis of his §6.1 that `K` is algebraically closed of
-characteristic `0`; the proof uses neither.
+largest power of `x₁ − 1` dividing all `Pᵢ` leaves one in which some `Pᵢ(1) ≠ 0`. The
+proof uses neither algebraic closure of `K` nor characteristic `0`.
 
 *Source:* EC2 Proposition 6.1.12, p. 168; Axiom
 `EnumerativeCombinatorics/AlgebraicSeries/EvalOne.lean`.
@@ -669,7 +670,7 @@ coefficients; §3.1 concludes.
 *Source:* EC2 Theorem 6.7.1 (2nd ed. p. 226); Haiman 1993; Axiom
 `EnumerativeCombinatorics/NoncommutativeSeries/Diagonal.lean`.
 
-*Needs:* §§1.4, 2.4, 2.6, 2.7, 3.1, 3.2.
+*Needs:* §§1.3, 1.4, 2.4, 2.6, 2.7, 3.1, 3.2.
 
 **Checks.**
 
@@ -688,10 +689,11 @@ Let `A` be finite and `K` a field.
   `isAlgebraic_algHom_iff` for the injective `K[t]`-algebra map `K⟦t⟧ → K((t))`.
 - Diagonals as noncommutative diagonals (`hasLaurentCoeff_one_diagonal`): let `F ∈ K⟦s, t⟧` with
   `Q F = P` for polynomials with `Q(0, 0) ≠ 0`, let `P̃`, `Q̃` be noncommutative polynomials in two
-  letters `s̃, t̃` over `K` whose abelianizations are `P` and `Q`, and let `ψ` send `s̃` to the letter
-  `x` and `t̃` to `X · y`, with `X` the variable of `K(X)`, as series over `K(X)` with
-  `A = Unit`. Then `F̃ = ψ(P̃) ψ(Q̃)⁻¹` is rational and `[1] F̃(x, x⁻¹)` is defined and equals the
-  diagonal `MvPowerSeries.diagonal F` of HadamardProductsAndDFiniteSeries §1.2.
+  letters `s̃, t̃` over `K` whose abelianizations are `P` and `Q`, and let `ψ` send `s̃` to the
+  letter `x` and `t̃` to `X · y`, with `X` the variable of `K(X)`, as series over `K(X)` with
+  `A = Unit` (`diagonalLift K` on polynomials). Then `F̃ = ψ(P̃) ψ(Q̃)⁻¹` is rational and
+  `[1] F̃(x, x⁻¹)` is defined and equals the diagonal `MvPowerSeries.diagonal F` of
+  HadamardProductsAndDFiniteSeries §1.2 (`diagonalTwo F` in `Suggested.lean`).
 
 With §3.3 the second item gives a proof through words of the algebraicity of the diagonal of a
 bivariate rational series. That theorem is HadamardProductsAndDFiniteSeries §4.2, which proves it
@@ -702,7 +704,7 @@ over `ℚ`, by residues); Axiom
 `EnumerativeCombinatorics/NoncommutativeSeries/LaurentPolynomialPowers.lean`,
 `NoncommutativeSeries/DiagonalSpecialization.lean`.
 
-*Needs:* §§1.3, 3.3; HadamardProductsAndDFiniteSeries §1.2; Mathlib `MonoidAlgebra`,
+*Needs:* §§1.2, 1.3, 1.4, 3.2, 3.3; HadamardProductsAndDFiniteSeries §1.2; Mathlib `MonoidAlgebra`,
 `FreeGroup`, `IsFractionRing.isAlgebraic_iff`, `isAlgebraic_algHom_iff`.
 
 **Checks.**
@@ -836,7 +838,8 @@ finite-ring statements).
   Lemma 6.5.6, Theorem 6.5.7, Definitions 6.6.1, 6.6.4, Proposition 6.6.3, Example 6.6.8,
   Lemma 6.6.9, Theorem 6.6.10, Proposition 6.6.12, Theorem 6.7.1, Corollary 6.7.2; section pages
   are those of the author's online table of contents, and theorem numbers and pages of individual
-  results are those of the Axiom formalization's labels. Second-edition pages, marked "2nd ed.",
+  results are those of the Axiom formalization's labels, as are the remarks on what the book assumes
+  in §§2.7 and 3.3. Second-edition pages, marked "2nd ed.",
   are given for Definition 6.5.1, Theorem 6.5.7, Definition 6.6.1 and Theorem 6.7.1. The
   author's errata lists for both editions contain no correction to §§6.5–6.7 or to
   Proposition 6.1.12.

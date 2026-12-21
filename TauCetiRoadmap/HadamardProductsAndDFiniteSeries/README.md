@@ -872,8 +872,7 @@ Boundaries with neighbouring roadmaps:
   scope; this roadmap's Hadamard products are formal.
 - The roadmap TransferMatrixMethod owns the rational generating functions of transfer
   matrices; 2.2 is a closure theorem for rational series and does not use them.
-- PlaneTreesAndDissections owns plane `S`-trees and their encodings; walks with a set of steps are
-  a subject of TransferMatrixMethod.
+- PlaneTreesAndDissections owns plane `S`-trees and their encodings.
 - NoncommutativeRationalAndAlgebraicSeries owns series in noncommuting variables and the
   specialization of multivariate algebraic series at `1` (EC2 Proposition 6.1.12); it reproves the
   diagonal theorem of 4.2 through noncommutative diagonals and states it nowhere as a target.

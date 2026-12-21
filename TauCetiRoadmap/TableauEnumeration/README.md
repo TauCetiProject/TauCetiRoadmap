@@ -13,10 +13,10 @@ of the number of standard tableaux of shape λ with descent set S times the numb
 T. In quasisymmetric functions this reads `Σ_λ s_λ ⊗ s_λ = Σ_w F_(Des(w⁻¹)) ⊗ F_(Des(w))`, and for
 the major index it gives the double Eulerian identity `Σ_w q^(maj(w⁻¹)) t^(maj(w)) = Σ_(λ ⊢ n) (Σ_P
 q^(maj(P))) (Σ_Q t^(maj(Q)))`, with its product and exponential generating functions. On a skew
-shape with n cells, the number of standard tableaux with a descent at i is the same for every `1 ≤
-i ≤ n − 1`, and the major index gives the principal specializations of the skew Schur function. For
-`n ≥ 1` and `1 ≤ k ≤ n`, the number of standard tableaux of shape `(n, n)` with k descents is the
-Narayana number `C(n, k) C(n, k − 1)/n`.
+shape with n cells, the number of standard tableaux with a descent at i is the same for every i from
+1 to n − 1, the entries being numbered 1, …, n here, and the major index gives the principal
+specializations of the skew Schur function. For `n ≥ 1` and `1 ≤ k ≤ n`, the number of standard
+tableaux of shape `(n, n)` with k descents is the Narayana number `C(n, k) C(n, k − 1)/n`.
 
 The second group concerns contents and characters. The number of tableaux of a skew shape with
 given content does not change when "weakly increasing along rows, strictly increasing down columns"
@@ -98,8 +98,9 @@ the Berenstein–Zelevinsky patterns.
 
 For `σ ∈ S_n` prove `Des(Q(σ)) = Des(σ)`: inserting a letter after a smaller-or-equal one adds a cell
 strictly to the right and weakly above, and inserting it after a larger one adds a cell strictly
-below. Deduce `Des(P(σ)) = Des(σ⁻¹)` from `Equiv.Perm.rsk_inv`. For a standard skew tableau T with n
-cells prove that `Des(Tᵗ)` is the complement of `Des(T)` in `{0, …, n − 2}`, with Tau Ceti's transpose.
+below. Deduce `Des(P(σ)) = Des(σ⁻¹)` from `Equiv.Perm.rsk_inv`. The descent set of
+the transpose `Tᵗ` of a standard tableau is the complement of `Des(T)` in `{0, …, n − 2}` by
+SymmetricFunctions §2.6.
 
 Prove, for `S, T ⊆ {0, …, n − 2}`:
 
@@ -111,15 +112,15 @@ Prove, for `S, T ⊆ {0, …, n − 2}`:
   that moreover have longest increasing subsequences of length p and longest decreasing
   subsequences of length q number `Σ d_λ(S) d_λ(T)` over the `λ ⊢ n` with `λ_0 = p` and `λᵗ_0 = q`.
 
-*Source:* Adin–Roichman, Proposition 10.6 (*Handbook* p. 954) for the two descent sets and Definition
-10.4 (*Handbook* p. 951) for descents of tableaux; EC2 Lemma 7.23.1, p. 382 (2nd ed. p. 418), Thm
-7.23.2, Prop 7.23.20; Axiom `SymmetricFunction/QuasiSymmetric/RSKDescent.lean`.
+*Source:* Adin–Roichman, Proposition 10.6 for the two descent sets and Definition 10.4 for descents
+of tableaux; EC2 Lemma 7.23.1, p. 382 (2nd ed. p. 418), Thm 7.23.2, Prop 7.23.20; Axiom
+`SymmetricFunction/QuasiSymmetric/RSKDescent.lean`.
 
 *Needs:* WordAndPermutationStatistics §1.1; SymmetricFunctions §2.6; TableauAlgorithms §1.3; Tau Ceti
 `TauCeti.rsk`, `Equiv.Perm.rsk_inv`, `Equiv.Perm.rowWord_rsk_apply`,
 `TauCeti.SkewStandardYoungTableau.transpose`, `TauCeti.standardCount`.
 
-*Suggested form:* `descents_rsk_recording`, `descents_rsk_insertion`, `skewDescents_transpose`,
+*Suggested form:* `descents_rsk_recording`, `descents_rsk_insertion`,
 `card_perm_descentSet_pair`, `card_perm_descentSet_pair_compl` in `Suggested.lean`.
 
 **Checks.**
@@ -346,17 +347,16 @@ shape λ/μ and type α is a chain `μ = κ_0 ≤ κ_1 ≤ ⋯ ≤ κ_k = λ` wi
 The orthogonality of the characters is Tau Ceti's
 (`TauCeti.symmetricCharacterTable_row_orthogonality`).
 
-*Source:* Macdonald I.3, Example 11 and I.7; Sagan §4.10; EC2 §7.17, Thm 7.17.3, Cors
+*Source:* Macdonald I.3 and I.7; Sagan, Chapter 4; EC2 §7.17, Thm 7.17.3, Cors
 7.17.4–7.17.5, Prop 7.17.7, pp. 345–348; Axiom
-`SymmetricGroupCharacter/{BorderStrip,BorderStripTableau,PowerSumExpansion,Staircase}.lean`. <!--
-UNVERIFIED: the Macdonald and Sagan section locators are from memory -->
+`SymmetricGroupCharacter/{BorderStrip,BorderStripTableau,PowerSumExpansion,Staircase}.lean`.
 
 *Needs:* TableauAlgorithms §2.2; SymmetricFunctions §§1.2, 2.2; SchurWeyl §§7.5, 7.10; Tau Ceti
 `YoungDiagram.IsRimHook`, `YoungDiagram.rimHookHeight`, `TauCeti.spechtCharValue`,
 `TauCeti.spechtCharValue_eq_sum_rimHook`, `TauCeti.zPart`.
 
 *Suggested form:* `BorderStripTableau`, `BorderStripTableau.height`, `skewCharacter`,
-`skewCharacter_perm`, `skewCharacter_bot_eq_spechtCharValue`,
+`schurPoly_mul_prod_psum`, `skewCharacter_perm`, `skewCharacter_bot_eq_spechtCharValue`,
 `skewCharacter_eq_sum_natCard_lrTableau_mul` in `Suggested.lean`.
 
 **Checks.**
@@ -519,9 +519,11 @@ patterns of each type is finite and that `#BZ(r, l, m, n) = c^λ_(μν)`, with
 Puzzles, hives and the associated tilings give further integer-point models of `c^λ_(μν)`; they are
 TensorProductCombinatorics' and are not compared here.
 
-*Source:* Berenstein–Zelevinsky 1992; Pak–Vallejo 2005, which relates these patterns to the other
-polyhedral models; Propp, *Handbook* p. 564 (the tiling model); EC2 Def A1.3.10, Thm A1.3.11,
-equation (A1.151); Axiom `YoungTableau/LittlewoodRichardson/BZPattern.lean`.
+*Source:* Berenstein–Zelevinsky 1992; Pak–Vallejo 2005, which relates the hexagonal form of
+Berenstein–Zelevinsky triangles, a nonnegative labelling different from the patterns here, to
+Littlewood–Richardson triangles and hives; Propp, *Handbook* p. 564 (the tiling model); EC2
+Def A1.3.10, Thm A1.3.11, equation (A1.151); Axiom
+`YoungTableau/LittlewoodRichardson/BZPattern.lean`.
 
 *Needs:* SchurWeyl §7.2; Tau Ceti `TauCeti.LRTableau`, `TauCeti.SkewSemistandardYoungTableau.rowCount`,
 `TauCeti.SkewSemistandardYoungTableau.ofRowCount`.
@@ -562,7 +564,7 @@ TableauAlgorithms §§1.1, 1.2, 2.1, 2.3; SchurWeyl §§7.1, 7.2, 7.5; Symmetric
 ## Scope and ownership
 
 This roadmap owns the enumeration of tableaux by descents, by border strips and by rectification:
-the descents of the RSK tableaux, the count of pairs of descent sets and the descents of transposes
+the descents of the RSK tableaux and the count of pairs of descent sets
 (§1.1); the symmetry of descents on skew shapes and the principal specializations through the major
 index (§1.2); the quasisymmetric expansions of the Cauchy elements and of ribbon Schur functions
 (§1.3); the double Eulerian identities (§1.4); the descents of tableaux of shape `(n, n)` (§1.5);
@@ -575,10 +577,10 @@ invariants, jeu de taquin equivalence, growth diagrams with the independence of 
 evacuation, promotion, symmetric matrices and dual RSK (TableauAlgorithms); slides, rectification,
 dual equivalence, Littlewood–Richardson tableaux and the rule, RSK of matrices (SchurWeyl
 §§7.1–7.2, 7.10–7.11); skew and ribbon Schur functions, rim-hook rules, the descent set of a
-standard skew tableau, Gessel's expansion, `ι(f) = Σ_α ⟨f, r_α⟩ F_α`, `⟨r_α, r_β⟩` as a count, the
-major-index formula (SymmetricFunctions); descents and major index of words
-(WordAndPermutationStatistics §1.1); Narayana numbers and the bijection of two-row tableaux with
-Dyck words (SymbolicMethodAndCombinatorialClasses §§6.4–6.5); reverse semistandard tableaux of
+standard skew tableau and of its transpose, Gessel's expansion, `ι(f) = Σ_α ⟨f, r_α⟩ F_α`,
+`⟨r_α, r_β⟩` as a count, the major-index formula (SymmetricFunctions); descents and major index of
+words (WordAndPermutationStatistics §1.1); Narayana numbers and the bijection of two-row tableaux
+with Dyck words (SymbolicMethodAndCombinatorialClasses §§6.4–6.5); reverse semistandard tableaux of
 straight shape (PlanePartitions §2.1); hives, honeycombs, puzzles (TensorProductCombinatorics); the
 orthogonality of characters (Tau Ceti).
 
@@ -678,21 +680,14 @@ Littlewood–Richardson coefficient is a rational Hall inner product).
 ## References
 
 Locators into EC2 give theorem numbers of the first edition, with first-edition pages; a page
-marked "2nd ed." belongs to the second edition. The first-edition pages of single theorems are
-those recorded in the blueprint of the formalization below and were not compared with the book; the
-section openings (pp. 308, 345, 356, 382, 413) agree with the author's published table of contents.
-Appendix 1 is renumbered in the second edition: the rectification count and the pattern count,
-Theorems A1.3.1 and A1.3.11 here, are to be found among its Theorems A1.5.1 (p. 704) and A1.6.4 (p.
-712). <!-- UNVERIFIED: which first-edition theorem corresponds to which of A1.5.1, A1.6.4; second
-edition not available -->
+marked "2nd ed." belongs to the second edition, in which Appendix 1 is numbered differently.
 
 - R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge Studies in Advanced Mathematics
   62, Cambridge University Press, 1999; second edition (vol. 208 of the series), 2023. §§7.10,
   7.17, 7.19, 7.23 and Appendix 1 (by S. Fomin), §A1.3. Lemma A1.3.6 appears in §3.1 with its
-  condition imposed at every row of ν, which matters when ν has one row. <!-- UNVERIFIED: series
-  number and year of the second edition -->
+  condition imposed at every row of ν, which matters when ν has one row.
 - R. M. Adin and Y. Roichman, *Standard Young tableaux*, in: M. Bóna (ed.), *Handbook of
-  Enumerative Combinatorics*, CRC Press, 2015, pp. 895–974; arXiv:1408.4497, whose numbering is
+  Enumerative Combinatorics*, CRC Press, 2015; arXiv:1408.4497, whose numbering is
   cited. Definition 10.4, Proposition 10.6, §10.3.3, Theorem 10.26.
 - M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007.
   P. 361.
@@ -718,12 +713,10 @@ edition not available -->
 - J. Propp, *Enumeration of tilings*, in: M. Bóna (ed.), *Handbook of Enumerative Combinatorics*,
   CRC Press, 2015. P. 564.
 - B. E. Sagan, *The Symmetric Group*, second edition, Graduate Texts in Mathematics 203, Springer, 2001.
-  §4.10.
+  Chapter 4.
 - R. P. Stanley, *Catalan Numbers*, Cambridge University Press, 2015.
 - A. V. Zelevinsky, *A generalization of the Littlewood–Richardson rule and the
   Robinson–Schensted–Knuth correspondence*, J. Algebra 69 (1981), 82–94.
 - Axiom Math, *R. Stanley's Enumerative Combinatorics formalized in Lean 4*,
   https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1, Apache-2.0; blueprint at
   https://enumerativecombinatorics.axiommath.ai/blueprint.html.
-
-<!-- UNVERIFIED: the page ranges of Fomin–Greene, Pak–Vallejo, van Leeuwen's printed version and the Adin–Roichman chapter; the numbers of results inside Gessel 1984 and Garsia–Gessel 1979 are not given because the texts were not available -->

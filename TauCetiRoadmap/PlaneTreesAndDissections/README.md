@@ -31,7 +31,7 @@ The headline theorems are these.
 Plane trees, their depth-first words and the cycle lemma come from BienaymeGaltonWatsonTrees. The
 solution of `f = x φ(f)`, its expansion over plane trees and Lagrange inversion come from
 FormalLagrangeInversion. Unique circular factorization of forest words is the hypothesis under which
-the open roadmap TransferMatrixMethod counts the rotations of a free submonoid of words.
+TransferMatrixMethod counts the rotations of a free submonoid of words.
 Diagonals, crossings and triangulations of a polygon come from
 SymbolicMethodAndCombinatorialClasses.
 
@@ -50,8 +50,8 @@ trees to dissections.
 - **Words.** A word of outdegrees is a `List ℕ`. The depth-first word of a tree or forest
   (`PlaneTree.degrees`, `PlaneForest.degrees`), the path `lukasiewiczPath w j`, which is the height
   of the prefix of length `j`, and the predicate `IsForestCode` are those of
-  BienaymeGaltonWatsonTrees §2.1. Here `IsForestCode w r` takes the word first, as Tau Ceti's
-  implementation does.
+  BienaymeGaltonWatsonTrees §2.1. Here `IsForestCode w r` takes the word first, the argument
+  order of Tau Ceti's `List.IsForestCode`, which is later than the pin.
 - **The alphabet.** The letters are all natural numbers, an infinite alphabet. Definitions and
   statements about single words hold over it. A finite alphabet is assumed only where words of a
   given length are summed or counted without any other condition.
@@ -109,7 +109,8 @@ the definition of `IsForestCode` for `k = −h(w)`; a path with steps `≥ −1`
 alphabet occurs.
 
 *Source:* EC2 §5.3, (5.50), Lemma 5.3.9 (1st ed. pp. 31–34); Flajolet–Sedgewick, §I.5.3, pp. 74–76;
-Gessel, §4.5, Lemma 4.5.1; Axiom `Tree/PlaneForestWord.lean`.
+Gessel, §4.5, Lemma 4.5.1 (in the reversed, children-first convention); Axiom
+`Tree/PlaneForestWord.lean`.
 
 *Needs:* BienaymeGaltonWatsonTrees §§1.1, 1.2, 2.1; Mathlib
 `InformationTheory.IsUniquelyDecodable`, `List.rotate`, `List.take`, `List.flatten`.
@@ -182,9 +183,9 @@ with `r_i` letters `i` and `f` the number of forests of `k` trees with `r_i` ver
 Theorem 5.3.10 (2nd ed. p. 36). The count is the one of BienaymeGaltonWatsonTrees §2.6 and is not a
 target here.
 
-*Source:* EC2 Lemma 5.3.7, with Example 5.3.8 (2nd ed. p. 33); Graham–Knuth–Patashnik, §7.5,
-pp. 360–363; Gessel, §4.5, Lemma 4.5.2; Flajolet–Sedgewick, Note I.47, pp. 75–76; Axiom
-`Tree/CycleLemma.lean`.
+*Source:* EC2 Lemma 5.3.7, with Example 5.3.8 (2nd ed. p. 33); Graham–Knuth–Patashnik, §7.5, pp.
+360–363; Gessel, §4.5, Lemma 4.5.2 (in the reversed, children-first convention); Flajolet–Sedgewick,
+Note I.47, pp. 75–76; Axiom `Tree/CycleLemma.lean`.
 
 *Needs:* §1.1; BienaymeGaltonWatsonTrees §2.4; Mathlib `List.rotate`.
 
@@ -553,21 +554,23 @@ pp. 73–74; EC2 Corollary 6.2.3 (1st ed. p. 173); Axiom `Tree/Dissection/Biject
 Prove (`card_dissections`): for `N ≥ 3`, the convex `N`-gon has `Nat.smallSchroder (N − 1)`
 dissections, that is, sets of pairwise noncrossing diagonals.
 
-Route. Every region has at least three sides, so the dissections are the `{2, 3, …}`-dissections with
-`μ = 0`. By §4.2, summed over the number of regions, their number is the number of plane
+Route. Every region has at least three sides, so the dissections are the `{2, 3, …}`-dissections
+with `μ = 0`. By §4.2, summed over the number of regions, their number is the number of plane
 `{2, 3, …}`-trees with `N − 1` leaves, the coefficient of `t^(N−1)` in the series `v` of §3.2. There
 `P_S(v) = v²/(1 − v)`, so `w = 2v` satisfies `w² − (1 + t) w + 2t = 0` and is its only solution
 without constant term: the coefficients obey `w₁ = 2` and
 `w_n = ∑_{0 < i < n} w_i w_(n−i) − w_(n−1)` for `n ≥ 2`. For `L = ∑ L_n tⁿ`, with Mathlib's large
-Schröder numbers `L_n`, the recurrence `Nat.largeSchroder_succ` says `L = 1 + t L + t L²`, and then
-`t (1 + L)` solves the same equation. So `2 v_m = L_(m−1) = 2 smallSchroder m` for `m ≥ 2`, by
-`Nat.two_mul_smallSchroder_succ`.
+Schröder numbers `L_n`, Mathlib's
+`largeSchroderSeries_eq_one_add_X_mul_largeSchroderSeries_add_X_mul_largeSchroderSeries_sq` (in the
+namespace `PowerSeries`) is `L = 1 + t L + t L²`, and then `t (1 + L)` solves the same equation. So
+`2 v_m = L_(m−1) = 2 smallSchroder m` for `m ≥ 2`, by `Nat.two_mul_smallSchroder_succ`.
 
 *Source:* EC2 §6.2 for the bijection; Flajolet–Sedgewick, Example I.15, pp. 69–70, for the series of
 bracketings and its numbers.
 
-*Needs:* §§3.2, 4.2; Mathlib `Nat.smallSchroder`, `Nat.largeSchroder`, `Nat.largeSchroder_succ`,
-`Nat.two_mul_smallSchroder_succ`.
+*Needs:* §§3.2, 4.2; Mathlib `Nat.smallSchroder`, `Nat.largeSchroder`,
+`Nat.two_mul_smallSchroder_succ`, `PowerSeries.largeSchroderSeries` and, in the same namespace,
+`largeSchroderSeries_eq_one_add_X_mul_largeSchroderSeries_add_X_mul_largeSchroderSeries_sq`.
 
 **Checks.**
 
@@ -597,11 +600,11 @@ binary trees, and dissections of a convex polygon with their trees and their num
 - FormalLagrangeInversion owns the solution of `f = x φ(f)`, Lagrange inversion, the expansions over
   plane trees and forests, the weighted cycle lemma and the Fuss–Catalan numbers and series. §3.1
   takes them at the weights `0` and `1`.
-- The open roadmap TransferMatrixMethod owns the criterion for very purity of an arbitrary uniquely
-  decodable set of words, the generating functions of free and very pure submonoids (its §§4.1–4.4),
-  and the transfer-matrix method. The definitions `freeHull` and `IsVeryPure` here are those of its
-  §§4.1–4.2 over an arbitrary alphabet; this roadmap proves only that tree words satisfy them, and
-  none of its targets needs the general theorems.
+- TransferMatrixMethod owns the criterion for very purity of an arbitrary uniquely decodable set of
+  words, the generating functions of free and very pure submonoids (its §§4.1–4.4), and the
+  transfer-matrix method. The two notions `freeHull` and `IsVeryPure` are stated in full here, in
+  the Conventions and in §1.2, over an arbitrary alphabet, and agree with those of its §§4.1–4.2;
+  this roadmap proves only that tree words satisfy them, and none of its targets needs that roadmap.
 - SymbolicMethodAndCombinatorialClasses owns diagonals, crossings and triangulations of a polygon
   with the count of triangulations (§6.1), and the Narayana numbers (§6.4).
 - Mathlib owns binary trees, Dyck words, Catalan and Schröder numbers and unique decodability.
@@ -627,9 +630,10 @@ statement about arbitrary weights, labels or random trees is not.
   `BinaryTree.numLeaves_eq_numNodes_succ`, `BinaryTree.treesOfNumNodesEq_card_eq_catalan`. Used in
   §§4.1, 4.3.
 - Numbers: `catalan`, `DyckWord.card_dyckWord_semilength_eq_catalan`, `Nat.smallSchroder`,
-  `Nat.largeSchroder`, `Nat.largeSchroder_succ`, `Nat.two_mul_smallSchroder_succ`, `Nat.card`. Used
-  in §4.4 and in Checks.
-- Series: `PowerSeries`, `PowerSeries.subst`, `Polynomial`. Used in Layer 3 and §4.4.
+  `Nat.largeSchroder`, `Nat.two_mul_smallSchroder_succ`, `Nat.card`. Used in §4.4 and in Checks.
+- Series: `PowerSeries`, `PowerSeries.subst`, `Polynomial`; `PowerSeries.largeSchroderSeries` and
+  its functional equation (`Mathlib/RingTheory/PowerSeries/Schroder.lean`). Used in Layer 3 and
+  §4.4.
 
 ### From Tau Ceti
 

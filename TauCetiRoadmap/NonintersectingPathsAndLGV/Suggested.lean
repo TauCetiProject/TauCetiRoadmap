@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Combinatorics.LatticePath.Crossing
+import TauCeti.Combinatorics.NonintersectingPaths.Basic
 import TauCeti.Combinatorics.Young.SkewTableau
 
 /-!
@@ -9,7 +10,10 @@ The roadmap is `README.md`; this file is not the roadmap. It states the headline
 roadmap against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the few
 definitions those statements need: the path matrix of a weighted quiver, vertex-disjoint path
 systems and their total weight, the number of lattice paths with given step counts, the grid of
-right and down steps with its weights, and a verbatim copy of the Hankel determinant of SpecialFunctionsOrthogonalPolynomialsGeneral §2.4.
+right and down steps with its weights, and a verbatim copy of the Hankel determinant of
+SpecialFunctionsOrthogonalPolynomialsGeneral §2.4. The theorems of 2.4 and 2.5 on vertex-disjoint
+families are stated on Tau Ceti's `TauCeti.Quiver.IsVertexDisjoint` and
+`TauCeti.Quiver.disjointWeight`, which agree with the definitions of 1.1.
 
 Every headline theorem of the README is stated here.
 -/
@@ -66,8 +70,8 @@ theorem det_choose_pos_iff {n : ℕ} {a b : Fin n → ℕ} (ha : StrictMono a) (
     0 < (Matrix.of fun i j => ((a i).choose (b j) : ℤ)).det ↔ ∀ i, b i ≤ a i := by
   sorry
 
-/-- 4.1 The number of lattice paths with `h` east and `v` north unit steps: `C(h + v, h)` when
-`h ≥ 0` and `v ≥ 0`, and `0` otherwise. -/
+/-- 4.1, used from 2.3 on. The number of lattice paths with `h` east and `v` north unit steps:
+`C(h + v, h)` when `h ≥ 0` and `v ≥ 0`, and `0` otherwise. -/
 def latticePathCount (h v : ℤ) : ℕ :=
   if 0 ≤ h ∧ 0 ≤ v then (h + v).toNat.choose h.toNat else 0
 
@@ -143,15 +147,17 @@ vertex-disjoint. -/
 theorem not_isVertexDisjoint_of_monotone {n : ℕ} {α β γ δ : Fin n → ℕ} (hα : Monotone α)
     (hβ : Monotone β) (hγ : Monotone γ) (hδ : Monotone δ) {σ : Equiv.Perm (Fin n)} (hσ : σ ≠ 1)
     (P : ∀ i, Path (⟨β (σ i), γ (σ i)⟩ : RightDownGrid) ⟨α i, δ i⟩) :
-    ¬ IsVertexDisjoint P := by
+    ¬ TauCeti.Quiver.IsVertexDisjoint P := by
   sorry
 
 /-- 2.5 **Stanley's determinant** (EC1, Theorem 2.7.1), under the hypothesis that only the identity
 type admits vertex-disjoint families. -/
 theorem disjointWeight_eq_det (R : Type*) [CommRing R] {n : ℕ} (α β γ δ : Fin n → ℕ)
     (h : ∀ σ : Equiv.Perm (Fin n), σ ≠ 1 →
-      ∀ P : ∀ i, Path (⟨β (σ i), γ (σ i)⟩ : RightDownGrid) ⟨α i, δ i⟩, ¬ IsVertexDisjoint P) :
-    disjointWeight (stepWeight R) (fun i => (⟨β i, γ i⟩ : RightDownGrid)) (fun i => ⟨α i, δ i⟩) =
+      ∀ P : ∀ i, Path (⟨β (σ i), γ (σ i)⟩ : RightDownGrid) ⟨α i, δ i⟩,
+        ¬ TauCeti.Quiver.IsVertexDisjoint P) :
+    TauCeti.Quiver.disjointWeight (stepWeight R) (fun i => (⟨β i, γ i⟩ : RightDownGrid))
+        (fun i => ⟨α i, δ i⟩) =
       (Matrix.of fun i j => intervalHsymm R ((α j : ℤ) - β i) (γ i) (δ j)).det := by
   sorry
 

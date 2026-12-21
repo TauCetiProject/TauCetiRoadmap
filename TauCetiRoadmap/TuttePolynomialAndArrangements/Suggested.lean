@@ -287,8 +287,8 @@ def toRat {ι d : Type*} (A : Arrangement ℤ ι d) : Arrangement ℚ ι d :=
   A.map (Int.castRingHom ℚ) (map_intCast_ne_zero ℚ A)
 
 /-- 3.6 Over a field of characteristic zero the intersection poset is that over `ℚ`. -/
-theorem orderIso_toRat {ι d : Type*} [Fintype ι] [Fintype d] (K : Type*) [Field K] [CharZero K]
-    (A : Arrangement ℤ ι d) :
+theorem nonempty_orderIso_toRat {ι d : Type*} [Fintype ι] [Fintype d] (K : Type*) [Field K]
+    [CharZero K] (A : Arrangement ℤ ι d) :
     Nonempty ((A.map (Int.castRingHom K) (map_intCast_ne_zero K A)).IntersectionPoset ≃o
       A.toRat.IntersectionPoset) := by
   sorry

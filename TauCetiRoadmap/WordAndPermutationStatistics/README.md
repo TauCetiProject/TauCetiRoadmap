@@ -103,9 +103,8 @@ the exponential generating function of periodic descent classes. Layer 3 treats 
 - **q-analogues.** For q in a commutative semiring, `[m]_q = 1 + q + ⋯ + q^(m−1)` (so `[0]_q = 0`),
   `[n]_q!` is Tau Ceti's `TauCeti.qFactorial q n`, and the Gaussian binomial coefficient
   `[n k]_q` is Tau Ceti's `TauCeti.gaussianBinomial q n k`, with
-  `[n+1 k+1]_q = [n k]_q + q^(k+1) [n k+1]_q`. A q-binomial coefficient proposed for Mathlib
-  (`qBinomial`, with `qNat` and `qFactorial`) has the same recursion; the q-multinomial coefficient
-  of §1.3 is named and shaped to sit beside it and beside Mathlib's multinomials (`qMultinomial`
+  `[n+1 k+1]_q = [n k]_q + q^(k+1) [n k+1]_q`. The q-multinomial coefficient of §1.3 is named and
+  shaped to sit beside Mathlib's multinomials (`qMultinomial`
   on `List ℕ`, on `Multiset ℕ` and on `α →₀ ℕ`, as `List.multinomial`, `Multiset.multinomial`
   and `Finsupp.multinomial`).
 - **Power series.** Formal power series are Mathlib's `PowerSeries`. Every generating-function
@@ -184,8 +183,7 @@ weight 1), `inv(⇑σ) = (TauCeti.permCoxeterSystem n).length σ` and
 `TauCeti.qFactorial_eq_prod_Icc`) are Tau Ceti's and are used, not restated.
 
 *Source:* EC1 §1.3 pp. 36–37, Prop 1.3.12, Prop 1.3.14; Knuth, TAOCP vol. 3, §5.1.1 (inversion
-tables) <!-- UNVERIFIED: page numbers in the 2nd edition -->; Aigner pp. 27–29
-<!-- UNVERIFIED: locator not checked against the text -->; Axiom
+tables); Aigner, *A Course in Enumeration*; Axiom
 `EnumerativeCombinatorics/Permutation/Inversion.lean`.
 
 *Needs:* §1.1; Tau Ceti `Finset.inversions`, `Finset.inversions_univ`,
@@ -238,9 +236,8 @@ the sorted word (Tau Ceti `TauCeti.isMinimalCosetRep_levelParabolicSet_iff`), wi
 becoming Coxeter lengths, so `CoxeterSystem.sum_pow_length_eq_mul` (Tau Ceti) gives the factorial
 form, which determines the sum because `ℕ[q]` is cancellative.
 
-*Source:* EC1 §1.7 pp. 62–64, (1.66)–(1.70), Prop 1.7.1; MacMahon 1916, §1; Aigner p. 40
-<!-- UNVERIFIED: locator not checked against the text -->; Axiom
-`EnumerativeCombinatorics/Partition/QBinomial.lean`,
+*Source:* EC1 §1.7 pp. 62–64, (1.66)–(1.70), Prop 1.7.1; MacMahon 1916, §1; Aigner, *A Course in
+Enumeration*; Axiom `EnumerativeCombinatorics/Partition/QBinomial.lean`,
 `EnumerativeCombinatorics/Permutation/MultisetStatistics.lean`.
 
 *Needs:* §§1.1–1.2; StirlingLahAndBellNumbers §3.3; Tau Ceti `TauCeti.gaussianBinomial`,
@@ -269,8 +266,7 @@ that row i has `lehmerCode ⇑σ i` cells and column c has `inversionTable σ c`
 transpose of the diagram of σ is the diagram of `σ⁻¹`; that `#(rotheDiagram σ) = inv(⇑σ)`; and that
 `σ ↦ rotheDiagram σ` is injective.
 
-*Source:* EC1 §1.5 pp. 49–50; Macdonald 1991, Ch. I (the diagram of a permutation)
-<!-- UNVERIFIED: chapter and equation numbers -->; Axiom
+*Source:* EC1 §1.5 pp. 49–50; Macdonald 1991, Ch. I (the diagram of a permutation); Axiom
 `EnumerativeCombinatorics/Permutation/RotheDiagram.lean`.
 
 *Needs:* §1.2.
@@ -303,8 +299,9 @@ permutation. Prove:
 - a letter of `⇑σ` sits at a record exactly when its inversion-table entry is 0, so the
   permutations with exactly k records number `c(n, k)`.
 
-*Source:* EC1 Props 1.3.1, 1.3.10, Cor 1.3.11, and p. 40; Foata–Schützenberger 1970, Ch. I §3,
-Déf. 1.8 and Lemme 1.9, p. 7; Axiom `EnumerativeCombinatorics/Permutation/FundamentalWord.lean`,
+*Source:* EC1 Props 1.3.1, 1.3.10, Cor 1.3.11, and p. 40; Foata–Schützenberger 1970, Ch. I §3, Déf.
+1.8 and Lemme 1.9, p. 7 (their `σ̂` is the map above applied to `σ⁻¹`); Axiom
+`EnumerativeCombinatorics/Permutation/FundamentalWord.lean`,
 `EnumerativeCombinatorics/Permutation/StirlingFirst.lean`.
 
 *Needs:* §§1.1–1.2; Tau Ceti `TauCeti.orbitCount`, `Equiv.Perm.orbitCount_eq_card_parts_partition`;
@@ -392,10 +389,9 @@ Route for the third: multiplied by `N!`, the coefficient of `t^N` for `N ≥ 1` 
 `ℤ⟦x⟧`; substituting this for every `G_j`, the binomial theorem turns both sides into
 `(1 − x)^(N+1) Σ_(m ≥ 0) m^N x^m`, up to the factor `x` moved from the term `j = N`.
 
-*Source:* EC1 Props 1.4.3, 1.4.5; Foata–Schützenberger 1970, Ch. I §4 (excedances and rises) and
-Ch. IV §1, Théorème 4.2, formula (5) <!-- UNVERIFIED: page (p. 32 or 33) -->; Graham–Knuth–
-Patashnik §6.2, pp. 267–269 (ascents, turned into descents by complementing the values)
-<!-- UNVERIFIED: locator not checked against the text -->; Axiom
+*Source:* EC1 Props 1.4.3, 1.4.5; Foata–Schützenberger 1970, Ch. I §4 (excedances and descents) and
+Ch. IV §1, Théorème 4.2, formula (5), pp. 32–33; Graham–Knuth–Patashnik §6.2 (ascents, turned into
+descents by complementing the values); Axiom
 `EnumerativeCombinatorics/Permutation/EulerianNumber.lean`.
 
 *Needs:* §1.5; Tau Ceti `TauCeti.eulerianNumber`, `TauCeti.eulerianNumber_symm`,
@@ -464,7 +460,7 @@ For `σ ∈ S_n` and a linearly ordered type T, a function `f : Fin n → T` is 
 `f (σ j) ≥ f (σ (j + 1))` for every `j + 1 < n`, with strict inequality whenever j is a descent of
 `⇑σ`. Prove:
 
-- f is σ-compatible exactly when `σ = Tuple.sort (OrderDual.toDual ∘ f)`, that is,
+- f is σ-compatible exactly when `σ = Tuple.sortDesc f`, Mathlib's descending stable sort, that is,
   `σ = (standardize (OrderDual.toDual ∘ f))⁻¹`; in particular every f is σ-compatible for exactly
   one σ, and `(Σ σ ∈ S_n, {f // f is σ-compatible}) ≃ (Fin n → T)` by forgetting σ;
 - for `σ ∈ S_d` and `m : ℕ`, the σ-compatible `f : Fin d → Fin m` number
@@ -476,11 +472,11 @@ For `σ ∈ S_n` and a linearly ordered type T, a function `f : Fin n → T` is 
 A σ-compatible function is a P-partition of the chain `σ(0) < ⋯ < σ(n − 1)` in the reversed order;
 LabelledPosetsAndRankSelection and SymmetricFunctions §5.2 treat general P.
 
-*Source:* EC1 Def 1.4.10, Lemma 1.4.11, (1.45)–(1.47), (1.50)–(1.51); Gessel 1984, §1 (P-partitions
-of a chain with descents) <!-- UNVERIFIED: section number -->; Axiom
+*Source:* EC1 Def 1.4.10, Lemma 1.4.11, Lemma 1.4.12 with (1.45)–(1.47), (1.50)–(1.51); Gessel 1984,
+§1 (P-partitions of a chain with descents); Axiom
 `EnumerativeCombinatorics/Permutation/CompatibleFunction.lean`.
 
-*Needs:* §1.1; Mathlib `Tuple.sort`, `Tuple.eq_sort_iff`, `Nat.multichoose`,
+*Needs:* §1.1; Mathlib `Tuple.sort`, `Tuple.sortDesc`, `Tuple.eq_sortDesc_iff`, `Nat.multichoose`,
 `Sym.card_sym_eq_multichoose`, `PowerSeries.invOneSubPow`.
 
 **Checks.**
@@ -545,7 +541,7 @@ antitone `λ : Fin n → ℕ` with `λ i ≤ n − 1 − i`, and `|λ| = Σ_i λ
 - `Σ q^inv(⇑σ)` over the `0 2 1`-avoiding `σ ∈ S_n` equals `Σ_(λ ∈ Λ_n) q^|λ|` in `ℤ[q]`.
 
 *Source:* EC1 §1.5 pp. 48–51, (1.52), Prop 1.5.1; Bóna 2012, Ch. 4 (pattern avoidance, patterns of
-length three) <!-- UNVERIFIED: chapter number in the 2nd edition -->; Axiom
+length three); Axiom
 `EnumerativeCombinatorics/Permutation/PatternAvoidance.lean`.
 
 *Needs:* §§1.2, 1.4; SymbolicMethodAndCombinatorialClasses §6.2; Mathlib `DyckWord`,
@@ -616,8 +612,8 @@ there is no such l. Prove:
 - for `n ≥ 1` the endpoints of `T′(σ)` are the vertices `σ j + 1` for the descents j and for
   `j = n − 1`, so the trees in `P_n` with `k + 1` endpoints number `A(n, k)`.
 
-*Source:* EC1 §1.5 p. 53, Prop 1.5.5; Bergeron–Flajolet–Salvy 1992, §1 (recursive trees)
-<!-- UNVERIFIED: section number -->; Axiom `EnumerativeCombinatorics/Permutation/IncreasingTree.lean`.
+*Source:* EC1 §1.5 p. 53, Prop 1.5.5; Bergeron–Flajolet–Salvy 1992, §1 (recursive trees); Axiom
+`EnumerativeCombinatorics/Permutation/IncreasingTree.lean`.
 
 *Needs:* §§1.1, 1.5; Tau Ceti `TauCeti.eulerianNumber`; Mathlib `Nat.stirlingFirst`.
 
@@ -762,8 +758,8 @@ Neighbouring roadmaps: SieveMethodsAndRookTheory owns the determinant formulas f
 their q-analogues and the identity `Σ_(descentSubset ⇑σ ⊆ S) q^inv(⇑σ) = [n; s_1 − s_0, …]_q`;
 PartitionProductsAndShapes owns partitions in a box and the partition generating functions;
 MatricesOverFiniteFields owns subspaces, flags and matrices over finite fields;
-LabelledPosetsAndRankSelection owns the flag h-vector of the boolean algebra and P-partitions of
-labelled posets; TableauEnumeration owns descents of tableaux. Not treated: Schubert polynomials
+LabelledPosetsAndRankSelection owns the flag h-vector of the boolean algebra; SymmetricFunctions
+§5.2 owns P-partitions of labelled posets; TableauEnumeration owns descents of tableaux. Not treated: Schubert polynomials
 built on the code.
 
 ## Exact supplier contracts
@@ -777,8 +773,9 @@ built on the code.
   `Sym.card_sym_eq_multichoose`; `Nat.stirlingFirst`, `Nat.stirlingFirst_succ_succ`
   (`Combinatorics/Enumerative/Stirling.lean`); `catalan`, `DyckWord`, `DyckWord.semilength`.
 - **Permutations and words.** `Equiv.Perm`, `Fin.revPerm`, `Tuple.sort`, `Tuple.eq_sort_iff`,
-  `IsStable` (`Data/Fin/Tuple/Sort.lean`); `Multiset.sort`; `Equiv.Perm.cycleOf`;
-  `BinaryTree` (`Data/Tree/Basic.lean`); `List.ofFn`, `List.Perm`.
+  `Tuple.sortDesc`, `Tuple.eq_sortDesc_iff`, `IsStable` (`Data/Fin/Tuple/Sort.lean`);
+  `Multiset.sort`; `Equiv.Perm.cycleOf`; `BinaryTree` (`Data/Tree/Basic.lean`); `List.ofFn`,
+  `List.Perm`.
 - **Series and algebras.** `PowerSeries`, `PowerSeries.exp`, `PowerSeries.rescale`,
   `PowerSeries.invOneSubPow`; `FreeAlgebra`, `FreeAlgebra.lift`, `FreeAlgebra.basisFreeMonoid`.
 
@@ -852,16 +849,17 @@ defined as a count, matrices instead of permutations of `Fin n`).
 
 Locators into EC1 refer to the second edition; its page numbers are those of the author's version
 of 15 July 2011 (https://math.mit.edu/~rstan/ec/), whose theorem and equation numbers agree with
-the printed edition.
+the printed edition. The locators into Bóna, Gessel, Graham–Knuth–Patashnik, Knuth and Macdonald are
+unconfirmed: they have not been compared with the text of those works.
 
 - R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge Studies in
   Advanced Mathematics 49, Cambridge University Press, 2012. Chapter 1, §§1.3–1.7: Propositions
   1.3.1, 1.3.10, 1.3.12, 1.3.14, 1.4.1, 1.4.3, 1.4.5, 1.4.6, 1.5.1, 1.5.3, 1.5.5, 1.6.2, 1.6.4,
-  1.7.1; Theorems 1.4.8, 1.6.3; Corollaries 1.3.11, 1.4.9, 1.6.5; Definition 1.4.10; Lemma 1.4.11;
-  equations (1.31)–(1.34), (1.45)–(1.47), (1.50)–(1.52), (1.59), (1.66)–(1.70).
+  1.7.1; Theorems 1.4.8, 1.6.3; Corollaries 1.3.11, 1.4.9, 1.6.5; Definition 1.4.10; Lemmas 1.4.11,
+  1.4.12; equations (1.31)–(1.34), (1.45)–(1.47), (1.50)–(1.52), (1.59), (1.66)–(1.70).
 - R. P. Stanley, *A survey of alternating permutations*, in: R. A. Brualdi et al. (eds.),
   *Combinatorics and Graphs*, Contemporary Mathematics 531, American Mathematical Society, 2010,
-  pp. 165–196; arXiv:0912.4240. <!-- UNVERIFIED: volume pages; the arXiv text was read --> Cited
+  pp. 165–196; arXiv:0912.4240. Cited
   as Stanley 2010: §1 equation (1.6); §3, Theorems 3.1, 3.2; §6, Theorems 6.1, 6.2, Proposition 6.4.
 - D. Foata and M.-P. Schützenberger, *Théorie géométrique des polynômes eulériens*, Lecture Notes
   in Mathematics 138, Springer, Berlin, 1970; re-edited as arXiv:math/0508232. Ch. I §3,

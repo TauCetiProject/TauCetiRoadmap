@@ -110,30 +110,31 @@ same block of `τ` (Mathlib's `Finpartition.ofSetoid` of the kernel of "the bloc
 containing it").
 
 The upper and lower intervals, `Set.Ici σ ≃o Finpartition (univ : Finset σ.parts)` and
-`Set.Iic π ≃o ((B : π.parts) → Finpartition B)` (`Finpartition.orderIsoIci`,
-`Finpartition.orderIsoIic`), are GradedPosetsAndGeometricLattices §1.2. This section owns the
-decomposition of a general interval, with the correspondence of blocks that Layers 2 and 3 count
+`Set.Iic π ≃o ((B : π.parts) → Finpartition B)` (`Finpartition.exists_orderIso_Ici`,
+`Finpartition.exists_orderIso_Iic`), are GradedPosetsAndGeometricLattices §1.2. This section owns
+the decomposition of a general interval, with the correspondence of blocks that Layers 2 and 3 count
 with, and states its relabelling and `Setoid` forms.
 
-- **The interval decomposition (5.11)** (`Finpartition.nonempty_orderIso_Icc`). For `σ ≤ π`, the map
+- **The interval decomposition (5.11)** (`Finpartition.exists_orderIso_Icc`). For `σ ≤ π`, the map
   `τ ↦ (τ|_{σ,B})_{B ∈ π.parts}` is an order isomorphism from `Set.Icc σ π` onto
   `(B : π.parts) → Finpartition (σ.parts.filter (· ⊆ B))`. For `τ` in the interval and `B ∈ π`,
   `D ↦ σ.parts.filter (· ⊆ D)` is a bijection from the blocks of `τ` inside `B` onto the blocks
   of `τ|_{σ,B}`; in particular `#τ = ∑_B #(τ|_{σ,B})`.
-- **Relabelling** (`Finpartition.nonempty_orderIso_of_equiv`). An equivalence `e : α ≃ β` gives an
-  order isomorphism `Finpartition s ≃o Finpartition (s.map e)` preserving block types, the
-  transport of blocks along `e` (Mathlib's `Finpartition.map` along the order isomorphism of
-  finsets induced by `e`); the bundled isomorphism takes the name `Finpartition.congr` and the
-  shape of the open Mathlib pull request that adds `Finpartition.congr` and
-  `Finset.congrOrderIso`. For finite types, `Π(univ α) ≃o Π(univ β)`; hence `Π(s) ≃o Π_{#s}` for
-  every finset `s`.
-- **The decomposition on `Setoid`** (`Setoid.nonempty_orderIso_Icc`). For a finite type `α` and
+- **Relabelling** (`Finpartition.exists_orderIso_map_equiv`). An equivalence `e : α ≃ β` gives an
+  order isomorphism `Finpartition s ≃o Finpartition (s.map e)` preserving block types, the transport
+  of blocks along `e` (Mathlib's `Finpartition.map` along the order isomorphism of finsets induced
+  by `e`); the bundled isomorphism, which Mathlib does not have at the pin, takes the name
+  `Finpartition.congr`. For finite types, `Π(univ α) ≃o Π(univ β)`; hence `Π(s) ≃o Π_{#s}` for every
+  finset `s`.
+- **The decomposition on `Setoid`** (`Setoid.exists_orderIso_Icc`). For a finite type `α` and
   `σ ≤ π` in `Setoid α`, `Set.Icc σ π` is order-isomorphic to
-  `(c : π.classes) → Setoid {x // x ∈ σ.classes ∧ x ⊆ c}`, compatibly with the `Finpartition`
-  form along the isomorphism `Finpartition univ ≃o Setoid α` of GradedPosetsAndGeometricLattices
-  §1.2.
+  `(c : π.classes) → Setoid {x // x ∈ σ.classes ∧ x ⊆ c}`: `τ` goes to the family of relations "in
+  the same class of `τ`" on the classes of `σ`. This is compatible with the `Finpartition` form
+  along the isomorphism `Finpartition univ ≃o Setoid α`, which is
+  `Finpartition.exists_orderIso_setoid` of GradedPosetsAndGeometricLattices §1.2
+  (`Finpartition s ≃o Setoid s`) at `s = univ`, carried along `univ ≃ α`.
 
-*Source:* EC2 (5.11); EC1 Example 3.10.4; Doubilet–Rota–Stanley, §5 <!-- UNVERIFIED -->; Axiom
+*Source:* EC2 (5.11); EC1 Example 3.10.4; Doubilet–Rota–Stanley, §5.2; Axiom
 `EnumerativeCombinatorics/ExponentialFormula/PartitionLatticeInterval.lean`.
 
 *Needs:* GradedPosetsAndGeometricLattices §1.2; Mathlib `Finpartition`, `Finpartition.ofSetoid`,
@@ -155,16 +156,18 @@ For a family of partial orders `P i`:
   `Set.Icc x y ≃o ∀ i, Set.Icc (x i) (y i)` and `Set.Iic x ≃o ∀ i, Set.Iic (x i)`, by restriction
   of coordinates; Mathlib's `Set.pi_univ_Icc` is the equality of underlying sets.
 - **Minimal elements** (`Pi.isMin_iff`, `Pi.card_isMin`). `x` is minimal exactly when every `x i`
-  is, and, for a finite index type and finite `P i`, the number of minimal elements of `∀ i, P i`
-  is the product of the numbers of minimal elements of the factors.
+  is (one direction is Tau Ceti's `IsMin.apply`), and, for a finite index type and finite `P i`,
+  the number of minimal elements of `∀ i, P i` is the product of the numbers of minimal elements of
+  the factors.
 - **Maximal chains of products of partition lattices** (`ncard_of_isMaxChain_pi`). For
   `b : Fin m → ℕ` with every `b j ≥ 1`, every maximal chain of `(j : Fin m) → Π_{b j}` has
   `1 + ∑_j (b j − 1)` elements.
 
 *Source:* EC2 §5.5, the properties of types following Definition 5.5.1; Stanley, *Exponential
-structures*, 1978.
+structures*, 1978, §2, p. 74.
 
-*Needs:* GradedPosetsAndGeometricLattices §§1.1–1.2; Tau Ceti `Pi.gradeMinOrder`; Mathlib
+*Needs:* GradedPosetsAndGeometricLattices §§1.1–1.2; Tau Ceti `Pi.gradeMinOrder`, `IsMin.apply`;
+Mathlib
 `Set.pi_univ_Icc`, `IsMin`, `IsMaxChain`.
 
 **Checks.**
@@ -190,7 +193,7 @@ integers is determined by its sum and the numbers `∑_j C(b_j, k)` for `k ≥ 2
 induction on the largest part.
 
 *Source:* EC2 §5.5, the uniqueness of the exponents in the product decomposition following
-Definition 5.5.1; Stanley, *Exponential structures*, 1978; Axiom
+Definition 5.5.1; Stanley, *Exponential structures*, 1978, §2, p. 74; Axiom
 `EnumerativeCombinatorics/ExponentialFormula/PartitionLatticeRank.lean`,
 `ExponentialStructureType.lean`.
 
@@ -206,8 +209,8 @@ Definition 5.5.1; Stanley, *Exponential structures*, 1978; Axiom
 
 ### Dependencies
 
-GradedPosetsAndGeometricLattices §§1.1–1.2; Tau Ceti `Pi.gradeMinOrder`; Mathlib `Finpartition`,
-`Setoid`, `OrderIso`, `IsMaxChain`.
+GradedPosetsAndGeometricLattices §§1.1–1.2; Tau Ceti `Pi.gradeMinOrder`, `IsMin.apply`; Mathlib
+`Finpartition`, `Setoid`, `OrderIso`, `IsMaxChain`.
 
 ## Layer 2: multiplicative functions on the partition lattices
 
@@ -237,15 +240,17 @@ never enters, and `F_0(⊥, ⊥) = 1`.
 *Route.* Multiplicativity of `FG` evaluates `(FG)_n(σ, π) = ∑_{σ ≤ τ ≤ π} F(σ, τ) G(τ, π)` through
 §1.1: the sum factors over the blocks of `π`, and each factor is the value at `(⊥, ⊤)` of the
 partition lattice of the blocks of `σ` in `B`, which by relabelling is `h(#…)`. Units: the
-diagonal entries are `F_n(π, π) = f(1)^{#π}`, and an element of an incidence algebra of a finite
-poset is a unit exactly when its diagonal entries are. Inverses: for `f(1)` a unit, define `g` by
+diagonal entries are `F_n(π, π) = f(1)^{#π}`, and by IncidenceAlgebrasAndBinomialPosets §1.2 an
+element of an incidence algebra over a ring is a unit exactly when its diagonal entries are.
+Inverses: for `f(1)` a unit, define `g` by
 the recursion that makes `h = [n = 1]` (it solves for `g(n)` with coefficient `f(1)^n`), take `G'`
-multiplicative with `g`; then `F G' = δ` by the composition law, so `G = G'`.
+multiplicative with `g`; then `F G' = δ` by the composition law, so `G = G'`, `F` being a unit.
 
-*Source:* EC2 §5.1, Lemma 5.1.10, Proposition 5.1.12; Doubilet–Rota–Stanley, §5
-<!-- UNVERIFIED -->; Axiom `EnumerativeCombinatorics/ExponentialFormula/MultiplicativeFunction.lean`.
+*Source:* EC2 §5.1, Lemma 5.1.10, Proposition 5.1.12; Doubilet–Rota–Stanley, §5.2; Axiom
+ `EnumerativeCombinatorics/ExponentialFormula/MultiplicativeFunction.lean`.
 
-*Needs:* §1.1; Mathlib `IncidenceAlgebra`, `IncidenceAlgebra.zeta`, `Fintype.toLocallyFiniteOrder`.
+*Needs:* §1.1; IncidenceAlgebrasAndBinomialPosets §1.2; Mathlib `IncidenceAlgebra`,
+`IncidenceAlgebra.zeta`, `Fintype.toLocallyFiniteOrder`.
 
 **Checks.**
 - `F = G = ζ`: `(ζζ)_n(⊥, ⊤)` is the number of partitions of `Fin n`, the Bell numbers
@@ -314,9 +319,9 @@ the existence and determination statement of §2.1. `E_μ` is the compositional 
 `E_ζ = exp − 1` by Proposition 5.1.12 and the second part, and Mathlib's
 `PowerSeries.subst_log_exp_sub_one` identifies it with `log`.
 
-*Source:* EC2 Theorem 5.1.11 (2nd ed. p. 8); Doubilet–Rota–Stanley, §5 <!-- UNVERIFIED -->;
+*Source:* EC2 Theorem 5.1.11 (2nd ed. p. 8); Doubilet–Rota–Stanley, §5.2;
 Comtet, Theorem 3.4A, [4c], p. 137 and Pitman, (1.11), p. 17, for the Bell form;
-Bergeron–Labelle–Leroux, pp. 40–46 <!-- UNVERIFIED -->, for composition as substitution; Axiom
+Bergeron–Labelle–Leroux, substitution of species, for composition as substitution; Axiom
 `EnumerativeCombinatorics/ExponentialFormula/MultiplicativeFunction.lean`.
 
 *Needs:* §§2.1–2.2; BellPolynomialsAndRiordanArrays §§4.1, 5.1; ExponentialFormulaAndLabelledStructures
@@ -385,8 +390,9 @@ Exercise 1.2.4, p. 19; EC2 §5.1.
 ### Dependencies
 
 Layer 1; GradedPosetsAndGeometricLattices §1.2; BellPolynomialsAndRiordanArrays §§4.1, 5.1, 5.2,
-6.4; ExponentialFormulaAndLabelledStructures §1.1; Tau Ceti `TauCeti.FormalCoordinate`; Mathlib
-`IncidenceAlgebra`, `PowerSeries.subst`, `PowerSeries.exp`, `PowerSeries.log`.
+6.4; IncidenceAlgebrasAndBinomialPosets §1.2; ExponentialFormulaAndLabelledStructures §1.1; Tau Ceti
+`TauCeti.FormalCoordinate`; Mathlib `IncidenceAlgebra`, `PowerSeries.subst`, `PowerSeries.exp`,
+`PowerSeries.log`.
 
 ## Layer 3: exponential structures
 
@@ -433,7 +439,8 @@ Independence: `e` restricts to `[ρ, π] ≃o [⊥, e(π)]`, which is `∏_{B �
 §1.3 identifies every `b` with the block type of `e(π)`; for a second minimal `ρ' ≤ π` the lower
 set `Λ_π` is the same.
 
-*Source:* EC2 Definition 5.5.1 (2nd ed. p. 45); Stanley, *Exponential structures*, 1978; Axiom
+*Source:* EC2 Definition 5.5.1 (2nd ed. p. 45); Stanley, *Exponential structures*, 1978, §2,
+p. 74; Axiom
 `EnumerativeCombinatorics/ExponentialFormula/ExponentialStructure.lean`,
 `ExponentialStructureType.lean`.
 
@@ -469,8 +476,9 @@ Lemma 5.5.3, `h(n)/(n! M(n))` is a sum over `λ ⊢ n` that equals `1/n!` times 
 for `Π_n` with weights `f(i)/M(i)`, which is SymbolicMethodAndCombinatorialClasses §4.5.
 
 *Source:* EC2 Lemma 5.5.3, Theorem 5.5.4 (2nd ed. p. 48), Corollary 5.5.5; Stanley, *Exponential
-structures*, 1978; for `Q = Π`, Bergeron–Labelle–Leroux, p. 96 <!-- UNVERIFIED --> (weighted
-substitution); Axiom `EnumerativeCombinatorics/ExponentialFormula/ExponentialStructureFormula.lean`.
+structures*, 1978, Lemma 3.1, p. 76, Theorem 3.2, p. 77, and Corollary 3.3, p. 78; for `Q = Π`,
+Bergeron–Labelle–Leroux, weighted species; Axiom
+`EnumerativeCombinatorics/ExponentialFormula/ExponentialStructureFormula.lean`.
 
 *Needs:* §3.1; BellPolynomialsAndRiordanArrays §4.2; SymbolicMethodAndCombinatorialClasses §4.5;
 ExponentialFormulaAndLabelledStructures §1.1; Mathlib `PowerSeries.subst`, `PowerSeries.exp`.
@@ -513,7 +521,8 @@ is `Π(π.parts)` by GradedPosetsAndGeometricLattices §1.2. Lower sets: an r-pa
 r-partition of a `b`-element set after relabelling each slice. Maximal chains: a maximal chain runs
 from a minimal element to the top, and `Set.Ici ρ ≅ Π_n` for minimal `ρ`.
 
-*Source:* EC2 Example 5.5.2(d) (2nd ed. p. 47); Stanley, *Exponential structures*, 1978; Axiom
+*Source:* EC2 Example 5.5.2(d) (2nd ed. p. 47); Stanley, *Exponential structures*, 1978,
+Example 2.5, p. 76; Axiom
 `EnumerativeCombinatorics/ExponentialFormula/RPartition.lean`, `RPartitionBasic.lean`.
 
 *Needs:* §§1.1, 1.2, 3.1; GradedPosetsAndGeometricLattices §§1.1–1.2; Mathlib `Finpartition`,
@@ -558,8 +567,8 @@ matrix with line sum `r ≥ 1`.
   on `S × T`, reindexed by any bijections `Fin #S ≃ S`, `Fin #T ≃ T`, is an irreducible line-sum
   matrix.
 
-*Source:* EC2 §5.5, the discussion preceding Proposition 5.5.8; Anand–Dumir–Gupta
-<!-- UNVERIFIED -->; Axiom `EnumerativeCombinatorics/ExponentialFormula/LineSumComponent.lean`.
+*Source:* EC2 §5.5, the discussion preceding Proposition 5.5.8; Anand–Dumir–Gupta; Axiom
+ `EnumerativeCombinatorics/ExponentialFormula/LineSumComponent.lean`.
 
 *Needs:* §3.3; LatticePointEnumeration §6.1.
 
@@ -630,7 +639,7 @@ each irreducible matrix arises from two of them. Proposition 5.5.10 is §4.2 wit
 (`(1 − X) · (exp ∑_{n ≥ 1} Xⁿ/n) = 1` and `binomialSeries_add`), and a series with constant
 coefficient `1` is determined by its square when `2` is invertible.
 
-*Source:* EC2 Proposition 5.5.10, Corollary 5.5.11; Anand–Dumir–Gupta <!-- UNVERIFIED --> for
+*Source:* EC2 Proposition 5.5.10, Corollary 5.5.11; Anand–Dumir–Gupta for
 `∑ H_n(2) Xⁿ/n!²`; Axiom `EnumerativeCombinatorics/ExponentialFormula/LineSumTwo.lean`,
 `PowerSeries/ExpSubst.lean`.
 
@@ -735,25 +744,30 @@ lattices and the r-partitions; q-analogues of the partition lattice; the book's 
 - `Equiv.Perm.permMatrix`, `Equiv.Perm.card_of_cycleType_singleton`, `doublyStochastic`,
   `exists_eq_sum_perm_of_mem_doublyStochastic` (`Mathlib/Analysis/Convex/Birkhoff.lean`).
 
-Mathlib's `Finpartition` is a `SemilatticeInf` with `⊥` and `⊤` but not a lattice; an open Mathlib
-pull request makes it one, and GradedPosetsAndGeometricLattices §1.2 builds that instance in its
-shape. Mathlib has no bundled monoid of substitutions, no multiplicative functions on partition
-lattices and no exponential structures.
+Mathlib's `Finpartition` is a `SemilatticeInf` with `⊥` and `⊤` but not a lattice;
+GradedPosetsAndGeometricLattices §1.2 builds the lattice instance. Mathlib has no bundled monoid of
+substitutions, no multiplicative functions on partition lattices and no exponential structures.
 
 ### From Tau Ceti
 
 - `TauCeti/RingTheory/PowerSeries/Coordinate/Basic.lean`: `TauCeti.FormalCoordinate R` with
   `φ * ψ = φ(ψ)`, `TauCeti.FormalCoordinate.toPowerSeries_mul`.
-- `TauCeti/Order/Grade.lean`: `Pi.gradeMinOrder`.
+- `TauCeti/Order/Grade.lean`: `Pi.gradeMinOrder`; `TauCeti/Order/Pi.lean`: `IsMin.apply`.
 
 ### From GradedPosetsAndGeometricLattices
 
 Section 1.1 supplies gradings of finite posets by `GradeMinOrder ℕ` and the count of the elements
 of maximal chains of intervals by grades. Section 1.2 supplies `Lattice (Finpartition s)`, the
-order isomorphism `Finpartition (univ : Finset α) ≃o Setoid α` for finite `α`
-(`Finpartition.orderIsoSetoid`), the grading of `Π(s)` with `grade σ = #s − #σ`, and the intervals
-`Finpartition.orderIsoIci` (`Set.Ici P ≃o Finpartition (univ : Finset P.parts)`) and
-`Finpartition.orderIsoIic` (`Set.Iic P ≃o ((B : P.parts) → Finpartition B)`).
+order isomorphism `Finpartition s ≃o Setoid s` sending `P` to "in the same part of `P`"
+(`Finpartition.exists_orderIso_setoid`), the grading of `Π(s)` with `grade σ = #s − #σ`, and the
+intervals `Finpartition.exists_orderIso_Ici` (`Set.Ici P ≃o Finpartition (univ : Finset P.parts)`)
+and `Finpartition.exists_orderIso_Iic` (`Set.Iic P ≃o ((B : P.parts) → Finpartition B)`).
+
+### From IncidenceAlgebrasAndBinomialPosets
+
+Section 1.2 supplies the unit criterion `isUnit_iff_forall_isUnit_apply_self`: over a ring, an
+element `f` of the incidence algebra of a locally finite poset is a unit exactly when `f(t, t)` is
+a unit for every `t`.
 
 ### From BellPolynomialsAndRiordanArrays
 
@@ -816,20 +830,23 @@ edition (2023). Page numbers of EC1 are those of the author's version of 15 July
   Corollary 5.5.11).
 - R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012.
   Example 3.10.4.
-- R. P. Stanley, Exponential structures, *Studies in Applied Mathematics* 59 (1978), 73–82.
+- R. P. Stanley, Exponential structures, *Studies in Applied Mathematics* 59 (1978), 73–82. Used:
+  §2, p. 74 (the axioms and the type); Example 2.5, p. 76; Lemma 3.1, p. 76; Theorem 3.2, p. 77;
+  Corollary 3.3, p. 78.
 - P. Doubilet, G.-C. Rota and R. Stanley, On the foundations of combinatorial theory VI. The idea
   of generating function, in *Proceedings of the Sixth Berkeley Symposium on Mathematical
-  Statistics and Probability*, vol. 2, University of California Press, 1972, 267–318. Used: §5,
-  the lattice of partitions and its multiplicative functions <!-- UNVERIFIED -->.
+  Statistics and Probability*, vol. 2, University of California Press, 1972, 267–318. Used: §5.2,
+  multiplicative functions on the lattice of partitions, the section cited for them in Stanley,
+  *Exponential structures*, p. 74.
 - L. Comtet, *Advanced Combinatorics*, revised and enlarged edition, Reidel, 1974. Used: [3a'],
   p. 133; Theorem 3.3A, p. 134; Theorem 3.4A, [4c], p. 137.
 - F. Bergeron, G. Labelle and P. Leroux, *Combinatorial Species and Tree-like Structures*,
   Encyclopedia of Mathematics and its Applications 67, Cambridge University Press, 1998. Used:
-  substitution of species, pp. 40–46, and weighted species, p. 96 <!-- UNVERIFIED -->.
+  substitution of species, and weighted species.
 - J. Pitman, *Combinatorial Stochastic Processes*, Lecture Notes in Mathematics 1875, Springer,
   2006. Used: (1.7), p. 16; (1.11), p. 17; Exercise 1.2.4, p. 19.
 - H. Anand, V. C. Dumir and H. Gupta, A combinatorial distribution problem, *Duke Mathematical
-  Journal* 33 (1966), 757–769 <!-- UNVERIFIED -->.
+  Journal* 33 (1966), 757–769.
 - R. P. Stanley's *Enumerative Combinatorics* formalized in Lean 4 by Axiom Math,
   https://github.com/AxiomMath/EnumerativeCombinatorics, commit `21382f1`, Apache-2.0; blueprint at
   https://enumerativecombinatorics.axiommath.ai/blueprint.html.

@@ -42,7 +42,7 @@ The roadmap builds on SymbolicMethodAndCombinatorialClasses, whose subset and bi
 formulas it applies to property counts; on MatchingPolynomial, whose matching numbers are the rook
 numbers of bipartite boards; on WordAndPermutationStatistics, which provides descent sets,
 inversions, the descent classes `α_n(S)`, `β_n(S)` and q-multinomial coefficients; and on Tau
-Ceti's Gaussian binomial coefficients. It feeds IncidenceAlgebrasAndBinomialPosets, which takes
+Ceti's Gaussian binomial coefficients. It feeds LabelledPosetsAndRankSelection, which takes
 the inversion-weighted descent-class formulas, and the falling-factorial factorization of Ferrers
 boards is the form in which normal ordering in the Weyl algebra uses rook numbers. Ferrers boards
 are Mathlib's Young diagrams.
@@ -130,8 +130,7 @@ formulas are SymbolicMethodAndCombinatorialClasses §1.1 (`Finset.sum_superset_e
 `Σ_{Y ⊆ X} y^{#Y}` and regroup; (2.24) is its image under `y ↦ x − 1`. (2.7) is Mathlib's
 `Finset.inclusion_exclusion_sum_inf_compl` grouped by `#T`.
 
-*Source:* EC1 §2.1, (2.1)–(2.8), pp. 223–226, and (2.24)–(2.25), p. 232; Riordan, Ch. 3
-<!-- UNVERIFIED: Riordan chapter number for inclusion–exclusion -->; Axiom
+*Source:* EC1 §2.1, (2.1)–(2.8), pp. 223–226, and (2.24)–(2.25), p. 232; Riordan, Ch. 3; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/Basic.lean`.
 
 *Needs:* SymbolicMethodAndCombinatorialClasses §1.1; Mathlib
@@ -175,7 +174,7 @@ the properties in a set of size `n − i` is `g(i)`, so the second statement at 
 `Σ_i (−1)^{n−i} C(n, i) g(i)`, which is `Δⁿ g (0)` by Mathlib's `fwdDiff_iter_eq_sum_shift`.
 
 *Source:* EC1 §2.1 (symmetric case, (2.9)–(2.10)), Proposition 2.2.2, Examples 2.2.1 and 2.2.3,
-pp. 226–228; Riordan, Ch. 3 <!-- UNVERIFIED: Riordan locator for the symmetric case -->; Axiom
+pp. 226–228; Riordan, Ch. 3; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/Basic.lean`.
 
 *Needs:* §1.1; SymbolicMethodAndCombinatorialClasses §1.2; Mathlib `fwdDiff`,
@@ -439,8 +438,7 @@ columns, then the rook polynomial of `B₁ ∪ B₂` is the product of theirs; t
 Route: a nonattacking set is a matching of `boardGraph B`, its rows and columns being the matched
 vertices; the cell recurrence splits on whether c is used.
 
-*Source:* EC1 §2.3, p. 231; I. Kaplansky and J. Riordan (1946); Riordan, Ch. 7, pp. 163–168
-<!-- UNVERIFIED: locator not checked against the text -->; Axiom
+*Source:* EC1 §2.3, p. 231; I. Kaplansky and J. Riordan (1946); Riordan, Chs. 7–8; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
 
 *Needs:* MatchingPolynomial §1.1; Tau Ceti `SimpleGraph.matchingCount`; Mathlib
@@ -476,9 +474,9 @@ ways, and then a permutation through it, in `(n − k)!` ways, gives `r_k (n −
 identity is (2.24) of §1.1 with `A = Equiv.Perm α`, properties the cells of B,
 `P w = B ∩ graph(w)` and weight `1`.
 
-*Source:* EC1 Theorem 2.3.1, first proof, and Example 2.3.2, pp. 231–232; Riordan, Ch. 7–8,
-p. 180 <!-- UNVERIFIED: locator not checked against the text -->; I. Kaplansky and
-J. Riordan (1946); Axiom `EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
+*Source:* EC1 Theorem 2.3.1, first proof, and Example 2.3.2, pp. 231–232; Riordan, Chs. 7–8; I.
+Kaplansky and J. Riordan (1946); Axiom
+`EnumerativeCombinatorics/InclusionExclusion/RookPolynomial.lean`.
 
 *Needs:* §3.1; Mathlib `Equiv.Perm`, `Fintype.card_perm`, `Finset.sum_comm`, `add_pow`.
 
@@ -495,14 +493,14 @@ J. Riordan (1946); Axiom `EnumerativeCombinatorics/InclusionExclusion/RookPolyno
 
 ### 3.3 Consecutive-free subsets and the ménage problem
 
-Define `linearNonconsecutive m k`, the k-subsets of `{0, …, m − 1}` containing no `i` and `i + 1`,
-`circularNonconsecutive m k` (`K(m, k)`), the k-subsets T of `Fin m` disjoint from their image
-under `finRotate m`, and `menageBoard n`, the cells `(i, j)` of `Fin n × Fin n` with `j = i` or
-`j = finRotate n i`.
+Let `L(m, k)` be the set of k-subsets of `{0, …, m − 1}` with no two consecutive elements `i`,
+`i + 1`. Define `circularNonconsecutive m k` (`K(m, k)`), the k-subsets T of `Fin m` disjoint from
+their image under `finRotate m`, and `menageBoard n`, the cells `(i, j)` of `Fin n × Fin n` with
+`j = i` or `j = finRotate n i`.
 
 Prove:
 
-- the linear count `#linearNonconsecutive m k = C(m + 1 − k, k)`, with natural-number subtraction,
+- the linear count `#L(m, k) = C(m + 1 − k, k)`, with natural-number subtraction,
   for all m and k;
 - Lemma 2.3.4 in the form `(m − k) · #K(m, k) = m · C(m − k, k)`, with natural-number subtraction,
   for all m and k, and `#K(m, k) = C(m − k, k) + C(m − k − 1, k − 1)` for `m ≥ 2` and `k ≥ 1`;
@@ -518,7 +516,7 @@ is chosen. For Example 2.3.3, list the cells of the ménage board around a cycle
 consecutive. Corollary 2.3.5 is §3.2.
 
 *Source:* EC1 Example 2.3.3, Lemma 2.3.4, Corollary 2.3.5, p. 233; J. Touchard (1934); Riordan,
-Ch. 7 <!-- UNVERIFIED: Riordan locator for the ménage problem -->; Axiom
+Chs. 7–8; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/Menage.lean`.
 
 *Needs:* §§3.1–3.2; Mathlib `finRotate`, `Nat.choose`.
@@ -571,8 +569,8 @@ columns of Conventions. Corollary 2.4.2 compares the theorem (all factors `x`) w
 the same basis property.
 
 *Source:* EC1 §2.4, Theorem 2.4.1, Corollaries 2.4.2 and 2.4.3, pp. 235–236; J. R. Goldman,
-J. T. Joichi and D. E. White (1975); T. Mansour and M. Schork, p. 39, the rook interpretation of
-normal ordering <!-- UNVERIFIED: locator not checked against the text -->; Axiom
+J. T. Joichi and D. E. White (1975); T. Mansour and M. Schork, the rook interpretation of
+normal ordering; Axiom
 `EnumerativeCombinatorics/InclusionExclusion/FerrersBoard.lean`.
 
 *Needs:* §3.1; Tau Ceti `TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval`; Mathlib
@@ -616,10 +614,12 @@ The condition on m is Stanley's choice of enough empty columns: it makes `s = 0`
 index `j = m − 1` and `s < 0` at all other indices, and `a_i` counts the indices with `s = −i`.
 
 Route: by Corollary 2.4.3, ν is determined by the sequence `d_j = ν.rowLen j + j` (`j < m`), which
-must be an arrangement of the fixed multiset with `d_{j+1} ≤ d_j + 1` and with the value at
-`j = m − 1` forced; the count places the values level by level, each value i in one of the
-gaps after the values `i − 1`. Distinct row lengths force the arrangement to rise in unit steps to
-its maximum and then weakly decrease, which happens in exactly one way.
+must be an arrangement of the fixed multiset with `d_{j+1} ≤ d_j + 1` and with the value `m − 1` at
+`j = m − 1` forced. Read it from the empty columns outward: `e_i = m − 1 − d_{m−1−i}` has `e_0 = 0`,
+`e_{i+1} ≤ e_i + 1`, and `a_v` entries equal to `v`. The count places the values of `e` level by
+level, each value `v` in one of the gaps after the values `v − 1`. Distinct nonzero row lengths
+force `e` to rise in unit steps to its maximum and then weakly decrease (`d` weakly decreases to its
+minimum and then rises in unit steps to `m − 1`), which happens in exactly one way.
 
 *Source:* EC1 Theorem 2.4.4 and Corollary 2.4.5, pp. 236–237; J. R. Goldman, J. T. Joichi and
 D. E. White (1975); Axiom `EnumerativeCombinatorics/InclusionExclusion/FerrersBoard.lean`,
@@ -637,6 +637,7 @@ D. E. White (1975); Axiom `EnumerativeCombinatorics/InclusionExclusion/FerrersBo
 - The `n × n` square has `3^{n−1}` rook-equivalent diagrams, the one with distinct rows having rows
   `2n − 1, …, 3, 1`: for `n = 3` the 9 diagrams of size 9 with the rook numbers of the square
   include `(5, 3, 1)`.
+- The rows `3, 1` with `m = 5` have `d = (3, 2, 2, 3, 4)` and `e = (0, 1, 2, 2, 1)`.
 - The staircase is the only diagram with its rook numbers.
 - Theorem 2.4.4, for the three smallest admissible m, and Corollary 2.4.5 hold for every Young
   diagram with at most 8 cells.
@@ -774,12 +775,11 @@ printed second edition.
 - J. Riordan, *An Introduction to Combinatorial Analysis*, Wiley, New York, 1958 (reprinted by
   Princeton University Press, 1980, and Dover, 2002). Chapter 3 (inclusion and exclusion),
   Chapters 7–8 (permutations with restricted position: boards, rook and hit polynomials, the
-  ménage problem), pp. 163–168 and 180. <!-- UNVERIFIED: chapter 3 and page numbers; chapters 7–8
-  as cited in EC1's Notes -->
+  ménage problem), the chapters cited for rook theory in EC1's Notes to Chapter 2.
 - J. R. Goldman, J. T. Joichi and D. E. White, *Rook theory I: Rook equivalence of Ferrers boards*,
   Proc. Amer. Math. Soc. 52 (1975), 485–492.
 - T. Mansour and M. Schork, *Commutation Relations, Normal Ordering, and Stirling Numbers*, CRC
-  Press, Boca Raton, 2016, p. 39. <!-- UNVERIFIED: page -->
+  Press, Boca Raton, 2016.
 - I. Kaplansky and J. Riordan, *The problem of the rooks and its applications*, Duke Math. J. 13
   (1946), 259–268.
 - J. Touchard, *Sur un problème de permutations*, C. R. Acad. Sci. Paris 198 (1934), 631–633.
@@ -789,9 +789,9 @@ printed second edition.
 - A. M. Garsia and S. C. Milne, *Method for constructing bijections for classical partition
   identities*, Proc. Nat. Acad. Sci. USA 78 (1981), 2026–2028.
 - B. Gordon, *Sieve-equivalence and explicit bijections*, J. Combin. Theory Ser. A 34 (1983),
-  90–93. <!-- UNVERIFIED: volume and pages -->
+  90–93.
 - D. Zeilberger, *Garsia and Milne's bijective proof of the inclusion-exclusion principle*,
-  Discrete Math. 51 (1984), 109–110. <!-- UNVERIFIED: volume and pages -->
+  Discrete Math. 51 (1984), 109–110.
 - Axiom Math, *R. Stanley's Enumerative Combinatorics formalized in Lean 4*,
   https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1, Apache-2.0; blueprint at
   https://enumerativecombinatorics.axiommath.ai/blueprint.html.

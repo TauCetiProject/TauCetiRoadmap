@@ -40,10 +40,10 @@ together with the definitions their statements need. The headline theorems are:
   `card_dyckWord_numPeaks`, `narayana_genFun`, `exists_equiv_twoRowSteps`,
   `numPeaks_eq_card_top_to_bottom`.
 
-The proved declarations are the helpers `TauCeti.RamificationIndex.mem_divisors` and
-`injective_aeval_inv_X`, which the definition of `invVars` uses. The README's
-other headlines are targets of the same standing, stated there in prose with their locators or
-proof routes:
+The proved declarations are the helpers `TauCeti.RamificationIndex.mem_divisors`,
+`injective_aeval_inv_X`, which the definition of `invVars` uses, and `fwdDiff_ringChoose`. The
+README's other headlines are targets of the same standing, stated there in prose with their locators
+or proof routes:
 - the exponential form `B(x) = eˣ A(x)` of binomial inversion (1.2), one instance of
   `egf_mul_egf` with `a = 1`;
 - the classification by fixed points `n! = ∑ C(n, k) D_k` (1.3), from the count of permutations
@@ -549,7 +549,7 @@ theorem exists_degree_lt_iff_eq_exceptionalCorrection {K : Type*} [Field K] {P Q
       f₁ = exceptionalCorrection P Q := by
   sorry
 
-/-- 2.6 A nonzero rational series has exactly one presentation in lowest terms whose denominator
+/-- 2.6 A rational series has exactly one presentation in lowest terms whose denominator
 is normalized at zero. -/
 theorem Sequences.IsRational.existsUnique_reduced {K : Type*} [Field K] {f : K⟦X⟧}
     (hf : Sequences.IsRational f) :
@@ -669,7 +669,7 @@ theorem exists_quasipolynomial_of_mul_prod {K ι : Type*} [Field K] [CharZero K]
 for `n + ∑ N j > deg P`, and when `∑ N j ≤ deg P` it fails at `n = deg P - ∑ N j`. -/
 theorem exists_quasipolynomial_eventually_of_mul_prod {K ι : Type*} [Field K] [CharZero K]
     {J : Finset ι} (hJ : J.Nonempty) {N : ι → ℕ} (hN : ∀ j ∈ J, 1 ≤ N j) [NeZero (J.lcm N)]
-    {f : ℕ → K} {P : K[X]} (hP : P ≠ 0)
+    {f : ℕ → K} {P : K[X]}
     (hf : PowerSeries.mk f * ∏ j ∈ J, (1 - PowerSeries.X ^ N j) = (P : K⟦X⟧)) :
     ∃ c : ZMod (J.lcm N) → K[X], (∀ a, (c a).natDegree ≤ J.card - 1) ∧
       (∀ n : ℕ, P.natDegree < n + ∑ j ∈ J, N j → f n = (c n).eval (n : K)) ∧
@@ -723,10 +723,12 @@ section FiniteDifferences
 
 open Polynomial
 
-/-- 2.10 `Δ binom(n, k+1) = binom(n, k)` for all integers `n`. -/
+/-- 2.10 `Δ binom(n, k+1) = binom(n, k)` for all integers `n`: a helper for Newton's expansion,
+proved here. -/
 theorem fwdDiff_ringChoose (k : ℕ) :
     fwdDiff (1 : ℤ) (fun n : ℤ => Ring.choose n (k + 1)) = fun n => Ring.choose n k := by
-  sorry
+  ext n
+  simp [fwdDiff, Ring.choose_succ_succ]
 
 /-- 2.10 The Newton expansion on all of `ℤ`, with values in any abelian group (Stanley EC1,
 Proposition 1.9.2 (b), over a field of characteristic `0`). -/

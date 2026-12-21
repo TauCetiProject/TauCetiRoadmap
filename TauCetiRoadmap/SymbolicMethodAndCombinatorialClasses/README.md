@@ -96,7 +96,7 @@ words of two-row tableaux. Layers 0, 1, 2 and 6 use no other layer; Layer 4 uses
 - **Sequences on `ℕ` and `ℤ`.** The shift is `(S f)(n) = f(n + 1)`, as a linear map
   `LinearMap.funLeft R R (· + 1)` (`shiftInt` on `ℤ`), and a polynomial `p` annihilates `f` when
   `Polynomial.aeval S p f = 0`. For `d = natDegree Q` the recurrence `∑_i Q_i f(n + d − i) = 0` for
-  all `n` is annihilation by `Polynomial.reflect d Q`, which is `Q.reverse` when `Q(0) ≠ 0`. For
+  all `n` is annihilation by `Polynomial.reflect d Q = Q.reverse`, of degree `d` if `Q(0) ≠ 0`. For
   `f : ℤ → R`, `negSeries f = ∑_{n ≥ 1} f(−n)xⁿ`, with constant coefficient `0`.
 - **Rational functions.** `K(x)` is Mathlib's `RatFunc K`, and the rational functions in the
   variables `σ` are `FractionRing (MvPolynomial σ K)`. Rationality of a series is
@@ -661,8 +661,8 @@ Over a field `K` of characteristic `0`, for `f : ℕ → K` with `F = ∑ f(n)x�
   `n ≥ 0`, the value at `0` included, with a quasipolynomial of quasiperiod `lcm_j N_j` and degree at
   most `#J − 1`.
 - **Products, eventual form** (`exists_quasipolynomial_eventually_of_mul_prod`). Without a
-  bound on `deg P`, for `P ≠ 0`, there is exactly one quasipolynomial `q` that agrees with `f` at all
-  large `n`. It has quasiperiod `lcm_j N_j` and degree at most `#J − 1`, `f(n) = q(n)` for every
+  bound on `deg P`, there is exactly one quasipolynomial `q` that agrees with `f` at all large
+  `n`. It has quasiperiod `lcm_j N_j` and degree at most `#J − 1`, `f(n) = q(n)` for every
   `n ≥ 0` with `n > deg P − ∑ N_j`, and if `deg P ≥ ∑ N_j` then `f(n) ≠ q(n)` at `n = deg P − ∑ N_j`.
 - **Roots of unity as poles** (`exists_quasipolynomial_iff_dvd`). Let `F = P/Q` with `P`, `Q` coprime and
   `Q(0) ≠ 0`. Then `f` agrees at every `n ≥ 0` with a quasipolynomial of quasiperiod `N` and degree at
@@ -725,7 +725,8 @@ Mathlib `Polynomial.nthRootsFinset`, `Polynomial.rootMultiplicity`, `IsCoprime`,
 With `Δ_N` the forward difference `fwdDiff N` on functions on `ℤ`, and `Δ = Δ_1`:
 
 - **Differences of binomials** (`fwdDiff_ringChoose`). `Δ` carries `n ↦ C(n, k + 1)` to `n ↦ C(n, k)` on
-  all of `ℤ`, with `C(n, k)` Mathlib's `Ring.choose n k ∈ ℤ`.
+  all of `ℤ`, with `C(n, k)` Mathlib's `Ring.choose n k ∈ ℤ`. This is a step of the route below, one
+  application of `Ring.choose_succ_succ`, proved in `Suggested.lean`.
 - **Newton's expansion on `ℤ`** (`fwdDiff_iter_eq_zero_iff_newton`). For every abelian group `G`,
   `f : ℤ → G` and `d ≥ 0`, the following are equivalent: `Δ^{d+1} f = 0`; `Δ^d f` is constant; and
   `f(n) = ∑_{j ≤ d} C(n, j) · Δʲ f(0)` for all `n ∈ ℤ`.
@@ -764,7 +765,7 @@ Beck–Sanyal, Proposition 4.1.3, p. 107, for sequences on `ℕ`; AxiomMath
 ### Dependencies
 
 §§2.1–2.3 need Mathlib, Tau Ceti's closed form for linear recurrences (2.2 only) and
-ClassicalArithmeticCompletion 2.27. §§2.4–2.10 also need ClassicalArithmeticCompletion §§2.1, 2.26,
+ClassicalArithmeticCompletion §2.27. §§2.4–2.10 also need ClassicalArithmeticCompletion §§2.1, 2.26,
 HadamardProductsAndDFiniteSeries §2.3 (2.4 only), and Tau Ceti's automorphisms of `K(x)`, its
 shift form of linear recurrences and its uniqueness of exponential polynomials.
 
@@ -1448,9 +1449,11 @@ Nearby owners, not used by any route:
 - [LatticePointEnumeration](../LatticePointEnumeration/README.md) owns the generating functions of
   integer points of cones and polytopes, Ehrhart's theorems and magic squares;
   [LabelledPosetsAndRankSelection](../LabelledPosetsAndRankSelection/README.md) owns
-  `(P, γ)`-partitions and order polynomials; and
+  order polynomials and rank selection, on the `(P, γ)`-partitions of SymmetricFunctions §5.2; and
   [TableauEnumeration](../TableauEnumeration/README.md) owns the enumeration of tableaux by
   descents, its case of shape `(n, n)` included.
+- ClassicalArithmeticCompletion 3.38 owns the Gregory–Newton expansion of a polynomial in `K[X]`;
+  2.10 is the form for functions on `ℤ` with values in an abelian group, with its converse.
 - BellPolynomialsAndRiordanArrays 5.1 owns the Faà di Bruno formula
   `n! [tⁿ] f(g) = ∑_k k! [tᵏ] f · B_{n,k}(g)` over every commutative ring, for `g(0) = 0`, with the
   partial Bell polynomial `B_{n,k}` of its 4.1, the sum over the partitions of `Fin n` into `k`

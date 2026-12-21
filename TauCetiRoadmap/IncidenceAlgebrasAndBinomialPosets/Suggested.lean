@@ -4,7 +4,6 @@ import TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex
 import TauCeti.Algebra.Ring.QPochhammer.Basic
 import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 import TauCeti.Data.Finset.Inversions
-import TauCetiRoadmap.EulerianPosetsAndCdIndex.Suggested
 
 /-!
 # Incidence algebras and binomial posets: target signatures
@@ -29,8 +28,9 @@ would carry a proof obligation that is itself a target (the subalgebra of reduce
 isomorphism of the Möbius algebra with a product of copies of the ring), its existence is stated
 as a theorem.
 
-Suppliers. The chain counts `numChains`, `numMultichains` and the pair zeta polynomial `zetaPoly`
-of EulerianPosetsAndCdIndex §1.1 are imported from that roadmap's `Suggested.lean`. The order
+Suppliers. This file imports Mathlib and Tau Ceti modules only, so the chain count `numChains` and
+the pair zeta polynomial `zetaPoly` of EulerianPosetsAndCdIndex §1.1 are written out below under the
+names they have there; they are not targets of this roadmap. The order
 complex is Tau Ceti's `TauCeti.AbstractSimplicialComplex.orderComplex`; Gaussian binomial
 coefficients and `q`-factorials are Tau Ceti's; inversions are Tau Ceti's `Finset.inversions`.
 
@@ -49,7 +49,23 @@ open scoped Classical
 
 namespace TauCetiRoadmap.IncidenceAlgebrasAndBinomialPosets
 
-open TauCetiRoadmap.EulerianPosetsAndCdIndex (numChains numMultichains zetaPoly)
+/-! ## Objects of EulerianPosetsAndCdIndex §1.1 (not targets here) -/
+
+section Suppliers
+
+variable (P : Type*) [PartialOrder P] [Fintype P] [LocallyFiniteOrder P]
+
+/-- EulerianPosetsAndCdIndex §1.1: the number `c_k(a, b)` of chains of length `k` from `a` to `b`,
+counted as sets. -/
+def numChains (k : ℕ) (a b : P) : ℕ :=
+  Nat.card {C : Finset P //
+    IsChain (· ≤ ·) (C : Set P) ∧ a ∈ C ∧ b ∈ C ∧ C ⊆ Finset.Icc a b ∧ C.card = k + 1}
+
+/-- EulerianPosetsAndCdIndex §1.1: the zeta polynomial of the pair `a, b`. -/
+def zetaPoly (a b : P) : ℚ[X] :=
+  ∑ k ∈ range (Fintype.card P), (numChains P k a b : ℚ[X]) * Ring.choose (X : ℚ[X]) k
+
+end Suppliers
 
 /-! ## Layer 1: the incidence algebra -/
 
@@ -68,10 +84,12 @@ theorem restrict_mul [Semiring R] {S : Set P} (hS : S.OrdConnected)
     (f g : IncidenceAlgebra R P) : restrict S (f * g) = restrict S f * restrict S g := by
   sorry
 
+/-- §1.1 Part of the interface of `restrict`: it sends `1` to `1`, by unfolding. -/
 theorem restrict_one [Semiring R] (S : Set P) :
     restrict S (1 : IncidenceAlgebra R P) = 1 := by
   sorry
 
+/-- §1.1 Part of the interface of `restrict`: it sends `ζ` to `ζ`, by unfolding. -/
 theorem restrict_zeta [Semiring R] (S : Set P) :
     restrict S (zeta R : IncidenceAlgebra R P) = zeta R := by
   sorry
@@ -86,24 +104,27 @@ def transport [Zero R] (e : P ≃o Q) (f : IncidenceAlgebra R P) : IncidenceAlge
   ⟨fun x y => f (e.symm x) (e.symm y), fun x y h =>
     apply_eq_zero_of_not_le (by simpa using h) f⟩
 
+/-- §1.1 Transport is multiplicative. -/
 theorem transport_mul [Semiring R] (e : P ≃o Q) (f g : IncidenceAlgebra R P) :
     transport e (f * g) = transport e f * transport e g := by
   sorry
 
+/-- §1.1 Part of the interface of `transport`: it sends `ζ` to `ζ`, by unfolding. -/
 theorem transport_zeta [Semiring R] (e : P ≃o Q) :
     transport e (zeta R : IncidenceAlgebra R P) = zeta R := by
   sorry
 
-/-- §1.1 Locality of inverses: the value of an inverse at `(s, u)` depends only on the values on
-pairs inside `[s, u]`. -/
+/-- §1.1 Locality of inverses: the value of a two-sided inverse at `(s, u)` depends only on the
+values on pairs inside `[s, u]`. -/
 theorem inv_apply_eq_of_eqOn_Icc [Ring R] {f g f' g' : IncidenceAlgebra R P}
-    (hf : f * f' = 1) (hg : g * g' = 1) {s u : P}
+    (hf : f * f' = 1) (hf' : f' * f = 1) (hg : g * g' = 1) (hg' : g' * g = 1) {s u : P}
     (h : ∀ x y, s ≤ x → x ≤ y → y ≤ u → f x y = g x y) : f' s u = g' s u := by
   sorry
 
-/-- §1.1 Transport of inverses along an isomorphism of intervals. -/
+/-- §1.1 Transport of two-sided inverses along an isomorphism of intervals. -/
 theorem inv_apply_eq_of_orderIso_Icc [Ring R] {f f' : IncidenceAlgebra R P}
-    {g g' : IncidenceAlgebra R Q} (hf : f * f' = 1) (hg : g * g' = 1) {s u : P} {s' u' : Q}
+    {g g' : IncidenceAlgebra R Q} (hf : f * f' = 1) (hf' : f' * f = 1) (hg : g * g' = 1)
+    (hg' : g' * g = 1) {s u : P} {s' u' : Q}
     (e : Set.Icc s u ≃o Set.Icc s' u') (h : ∀ x y : Set.Icc s u, f x y = g (e x) (e y))
     (hs : s ≤ u) : f' s u = g' s' u' := by
   sorry
@@ -308,7 +329,8 @@ theorem single_eq_sum_moebiusDelta (s : L) :
 indicator of `{t | t ≤ s}` and `δ_t` to the indicator of `t`. -/
 theorem exists_algEquiv_moebiusAlgebra :
     ∃ θ : MoebiusAlgebra K L ≃ₐ[K] (L → K),
-      (∀ s, θ (MonoidAlgebra.single (show MeetMonoid L from s) 1) = fun t : L => if t ≤ (show L from s) then 1 else 0) ∧
+      (∀ s, θ (MonoidAlgebra.single (show MeetMonoid L from s) 1) =
+        fun t : L => if t ≤ (show L from s) then 1 else 0) ∧
       ∀ t, θ (moebiusDelta K t) = Pi.single t 1 := by
   sorry
 
@@ -374,9 +396,10 @@ theorem charPoly_finset (n : ℕ) [LocallyFiniteOrder (Finset (Fin n))] :
   sorry
 
 /-- §3.4 `χ` of the subspace lattice of `F^n` for a finite field with `q` elements. -/
-theorem charPoly_submodule (F : Type*) [Field F] [Fintype F] (n : ℕ)
+theorem charPoly_submodule (F : Type*) [Field F] [Finite F] (n : ℕ)
+    [Fintype (Submodule F (Fin n → F))]
     [LocallyFiniteOrder (Submodule F (Fin n → F))] [GradeMinOrder ℕ (Submodule F (Fin n → F))] :
-    charPoly (Submodule F (Fin n → F)) = ∏ i ∈ range n, (X - C ((Fintype.card F : ℤ) ^ i)) := by
+    charPoly (Submodule F (Fin n → F)) = ∏ i ∈ range n, (X - C ((Nat.card F : ℤ) ^ i)) := by
   sorry
 
 /-- §3.4 `X · χ(Π_n)` is the falling factorial, for any grading of the partition lattice. -/
@@ -390,14 +413,14 @@ theorem X_mul_charPoly_setoid (n : ℕ) (hn : 1 ≤ n) [Fintype (Setoid (Fin n))
 
 section Binomial
 
-variable (P : Type*) [PartialOrder P] [OrderBot P] [LocallyFiniteOrder P] [GradeMinOrder ℕ P]
-
-/-- §4.1 A binomial poset with factorial function `B`. -/
-structure IsBinomialPoset (B : ℕ → ℕ) : Prop where
+/-- §4.1 A binomial poset with factorial function `B`: a locally finite graded poset with a least
+element, an infinite chain, and `B n` maximal chains in every `n`-interval. -/
+structure IsBinomialPoset (P : Type*) [PartialOrder P] [OrderBot P] [LocallyFiniteOrder P]
+    [GradeMinOrder ℕ P] (B : ℕ → ℕ) : Prop where
   infinite_chain : Nonempty (ℕ ↪o P)
   card_flag : ∀ s t : P, s ≤ t → Nat.card (Flag (Set.Icc s t)) = B (grade ℕ t - grade ℕ s)
 
-variable {P}
+variable {P : Type*} [PartialOrder P] [OrderBot P] [LocallyFiniteOrder P] [GradeMinOrder ℕ P]
 
 /-- §4.1 `B(0) = B(1) = 1`. -/
 theorem IsBinomialPoset.factorial_zero_one {B : ℕ → ℕ} (h : IsBinomialPoset P B) :
@@ -443,19 +466,25 @@ def phi {K : Type*} [CommRing K] [Algebra ℚ K] (B : ℕ → ℕ) (t : ℕ → 
     (f : IncidenceAlgebra K P) : PowerSeries K :=
   PowerSeries.mk fun n => algebraMap ℚ K (B n : ℚ)⁻¹ * f ⊥ (t n)
 
-/-- §4.3 Thm. 3.18.4(b): `φ` is multiplicative on reduced functions and a bijection from them
-onto `K⟦x⟧`. -/
+/-- §4.3 Thm. 3.18.4(b), first half: `φ` is multiplicative on reduced functions. -/
 theorem IsBinomialPoset.phi_mul {B : ℕ → ℕ} (h : IsBinomialPoset P B) {K : Type*} [CommRing K]
     [Algebra ℚ K] {t : ℕ → P} (ht : ∀ n, grade ℕ (t n) = n) {f g : IncidenceAlgebra K P}
     (hf : IsReducedFun f) (hg : IsReducedFun g) : phi B t (f * g) = phi B t f * phi B t g := by
   sorry
 
+/-- §4.3 Thm. 3.18.4(b), second half: `φ` is a bijection from the reduced functions onto `K⟦x⟧`. -/
 theorem IsBinomialPoset.bijOn_phi {B : ℕ → ℕ} (h : IsBinomialPoset P B) {K : Type*} [CommRing K]
     [Algebra ℚ K] {t : ℕ → P} (ht : ∀ n, grade ℕ (t n) = n) :
     Set.BijOn (phi B t) {f : IncidenceAlgebra K P | IsReducedFun f} Set.univ := by
   sorry
 
-/-- §4.3 Prop. 3.18.5: inverses of reduced units are reduced; in particular `μ`. -/
+/-- §4.3 Prop. 3.18.5: the inverse of an invertible reduced function is reduced. -/
+theorem IsBinomialPoset.isReducedFun_of_mul_eq_one {B : ℕ → ℕ} (h : IsBinomialPoset P B)
+    {K : Type*} [CommRing K] {f g : IncidenceAlgebra K P} (hf : IsReducedFun f) (hfg : f * g = 1)
+    (hgf : g * f = 1) : IsReducedFun g := by
+  sorry
+
+/-- §4.3 The Möbius function of a binomial poset is reduced, by Prop. 3.18.5. -/
 theorem IsBinomialPoset.isReducedFun_mu {B : ℕ → ℕ} (h : IsBinomialPoset P B) (K : Type*)
     [CommRing K] : IsReducedFun (mu K : IncidenceAlgebra K P) := by
   sorry

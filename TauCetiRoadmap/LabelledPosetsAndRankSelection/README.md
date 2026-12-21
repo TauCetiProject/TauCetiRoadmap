@@ -2,11 +2,12 @@
 
 **Summary.** A labelled poset is a finite poset `P` with `p` elements and an injective labelling
 `γ : P → ℕ`. A `(P, γ)`-partition is a map `f : P → ℕ` with `f(s) ≤ f(t)` whenever `s < t`, and
-`f(s) < f(t)` when moreover `γ(s) > γ(t)`. This roadmap builds the enumerative theory of these
-maps and the companion theory of flag vectors of graded posets, in which permutations counted by
-their descent sets play the same role.
+`f(s) < f(t)` when moreover `γ(s) > γ(t)`. SymmetricFunctions defines these notions and decomposes
+the set of `(P, γ)`-partitions by linear extensions; this roadmap builds the enumerative theory of
+these maps and the companion theory of flag vectors of graded posets, in which permutations counted
+by their descent sets play the same role.
 
-The first main theorem is the decomposition by linear extensions. A linear extension lists the
+The first main theorem counts with that decomposition. A linear extension lists the
 elements of `P` as `w(0), …, w(p − 1)` with smaller elements first. Every `(P, γ)`-partition lies
 in exactly one cone: there is a unique linear extension `w` along which `f` weakly increases,
 strictly at the positions where the label word `γ(w(0)) ⋯ γ(w(p − 1))` descends, and each cone is
@@ -36,13 +37,13 @@ The roadmap builds on WordAndPermutationStatistics, which supplies descents and 
 words and permutations; on EulerianPosetsAndCdIndex, which supplies the flag vectors and Hall's
 theorem; on MatricesOverFiniteFields, which counts partial flags of subspaces; and on
 SymbolicMethodAndCombinatorialClasses, which supplies the substitution `x ↦ 1/x` and the
-reciprocity of polynomial generating functions. It feeds SymmetricFunctions, whose quasisymmetric
-expansion of a labelled poset rests on the decomposition of Layer 1, and
+reciprocity of polynomial generating functions. It feeds
 IncidenceAlgebrasAndBinomialPosets, whose permutation enumeration in the Boolean and q-analogue
 binomial posets rests on Layer 3.
 
-Layer 1 defines labelled posets, linear extensions and `(P, γ)`-partitions, pins the translation
-from the order-reversing convention, and proves the decomposition into cones. Layer 2 builds the
+Layer 1 takes labelled posets, linear extensions and `(P, γ)`-partitions from SymmetricFunctions,
+pins the translation from the order-reversing convention, and parametrizes the cone of a linear
+extension. Layer 2 builds the
 generating functions, their specializations, reciprocity and the chain criteria for natural
 labellings. Layer 3 builds rank-selected subposets and the flag vectors of the Boolean and
 subspace lattices.
@@ -54,9 +55,9 @@ subspace lattices.
   strictly monotone and *dual natural* when it is strictly antitone. The *complementary labelling*
   is `γ̄(t) = #{s : γ(s) > γ(t)}`; it takes the values `0, …, p − 1` in the reverse of the order of
   `γ`. Every statement depends on `γ` only through its relative order unless it says otherwise.
-- *`(P, γ)`-partitions* are order-preserving: `f : P → ℕ` with `f(s) ≤ f(t)` for `s < t`, and
-  `f(s) < f(t)` if moreover `γ(s) > γ(t)`. Natural numbers start at `0`, and "values below `m`"
-  means values in `{0, …, m − 1}`, the chain `Fin m` of `m` elements.
+- *`(P, γ)`-partitions* are those of SymmetricFunctions §5.2, order-preserving: `f : P → ℕ` with
+  `f(s) ≤ f(t)` for `s < t`, and `f(s) < f(t)` if moreover `γ(s) > γ(t)`. Natural numbers start at
+  `0`, and "values below `m`" means values in `{0, …, m − 1}`, the chain `Fin m` of `m` elements.
 - *Translation from the order-reversing convention.* [EC1, §3.15], [Stanley 1972] and
   [Gessel 2016] use a bijective labelling `ω : P → [p]` and order-reversing maps, strict on
   `s < t` with `ω(s) > ω(t)`. To translate, replace the labels by their ranks, pass to the opposite
@@ -69,9 +70,10 @@ subspace lattices.
   `comaj` here; his `δ(t)`, the longest chain upward from `t`, is `Order.height t` here; his maps
   into `[m] = {1, …, m}` are maps into `Fin m` here. [Gessel 1984] uses the order-preserving
   convention of this roadmap.
-- *Linear extensions.* A linear extension is a bijection `w : Fin p ≃ P` with `w(i) < w(j)` only
-  if `i < j`; `LinExt P` is the finite type of them and `e(P)` its cardinality. The bijections
-  `P ≃ Fin p` that are monotone are their inverses. The *label word* of `w` is `γ ∘ w`.
+- *Linear extensions.* As in SymmetricFunctions §5.2, a linear extension is a bijection
+  `w : Fin p ≃ P` with `w(i) < w(j)` only if `i < j`; `LinExt P` is the finite type of them and
+  `e(P)` its cardinality. The bijections `P ≃ Fin p` that are monotone are their inverses. The
+  *label word* of `w` is `γ ∘ w`.
 - *Words and descents.* A word of length `n` is `u : Fin n → α` over a linear order. `Des(u)`,
   `des(u)` and the inversions are those of WordAndPermutationStatistics §§1.1–1.2: zero-indexed,
   `j` is a descent when `j + 1 < n` and `u(j + 1) < u(j)`. The *Stanley descent set*
@@ -96,8 +98,9 @@ subspace lattices.
 
 ### 1.1 Labelled posets, linear extensions and `(P, γ)`-partitions
 
-Define `LinExt P`, the predicate "`f` is a `(P, γ)`-partition" and the complementary labelling
-`γ̄`. Prove:
+Labelled posets, linear extensions and `(P, γ)`-partitions are those of SymmetricFunctions §5.2;
+`LinExt P` is the finite type of linear extensions of `P`. Define the complementary labelling `γ̄`.
+Prove:
 
 - *Translation.* For an injective `ω : P → ℕ` and `f : P → ℕ`, `f` is order-reversing with
   `f(s) > f(t)` whenever `s < t` and `ω(s) > ω(t)` if and only if `f`, read on `Pᵒᵈ`, is a
@@ -118,8 +121,8 @@ Define `LinExt P`, the predicate "`f` is a `(P, γ)`-partition" and the compleme
 (equivalent labellings); Gessel 1984 (order-preserving convention); Axiom `IsPOmegaPartition`
 (`Definitions.lean`), `isPOmegaPartition_iff` (`Characterizations.lean`).
 
-*Needs:* WordAndPermutationStatistics §1.1; Mathlib `OrderDual`, `CovBy`, `StrictMono`,
-`StrictAnti`, `Fintype`.
+*Needs:* SymmetricFunctions §5.2; WordAndPermutationStatistics §1.1; Mathlib `OrderDual`, `CovBy`,
+`StrictMono`, `StrictAnti`, `Fintype`.
 
 **Checks.**
 
@@ -137,42 +140,41 @@ Define `LinExt P`, the predicate "`f` is a `(P, γ)`-partition" and the compleme
 
 ### 1.2 Cones indexed by linear extensions
 
-For `w ∈ LinExt P`, a *`(w, γ)`-partition* is a `(P, γ)`-partition of the chain
-`w(0) < ⋯ < w(p − 1)` carrying the labelling `γ`: an `f : P → ℕ` with `f(w(i)) ≤ f(w(i + 1))` for
-`i + 1 < p`, strictly when `i ∈ Des(γ ∘ w)`. Prove, for injective `γ`:
+For `w ∈ LinExt P`, the `(w, γ)`-partitions are the `(P, γ)`-partitions of the chain
+`w(0) < ⋯ < w(p − 1)` carrying the labelling `γ`, and the set of `(P, γ)`-partitions is their
+disjoint union over `LinExt P`: the fundamental theorem of P-partitions, SymmetricFunctions §5.2.
+The set of `(w, γ)`-partitions is the *cone of `w`*. Prove, for every labelling `γ`:
 
-- *the fundamental lemma:* `f` is a `(P, γ)`-partition if and only if it is a `(w, γ)`-partition
-  for exactly one `w ∈ LinExt P`; so the set of `(P, γ)`-partitions is the disjoint union over
-  `LinExt P` of the sets of `(w, γ)`-partitions;
-- *the cone of `w`:* `a ↦ f` with `f(w(k)) = #{j ∈ Des(γ ∘ w) : j < k} + Σ_(i ≤ k) a_i` is a
-  bijection from `Fin p → ℕ` onto the `(w, γ)`-partitions (for every labelling `γ`); under it
-  `Σ_t f(t) = comaj(γ ∘ w) + Σ_i (p − i) a_i`, and `f` has values below `m` exactly when
-  `Σ_i a_i ≤ m − 1 − des(γ ∘ w)`.
+- *consecutive positions:* `f : P → ℕ` is a `(w, γ)`-partition if and only if
+  `f(w(i)) ≤ f(w(i + 1))` for `i + 1 < p`, strictly when `i ∈ Des(γ ∘ w)`;
+- *parametrization:* `a ↦ f` with `f(w(k)) = #{j ∈ Des(γ ∘ w) : j < k} + Σ_(i ≤ k) a_i` is a
+  bijection from `Fin p → ℕ` onto the `(w, γ)`-partitions; under it
+  `Σ_t f(t) = comaj(γ ∘ w) + Σ_i (p − i) a_i`, and, if `p ≥ 1` or `m ≥ 1`, `f` has values below `m`
+  exactly when `Σ_i a_i + des(γ ∘ w) + 1 ≤ m`.
 
 The quasisymmetric generating function of a labelled poset and its expansion in fundamental
-quasisymmetric functions are SymmetricFunctions §5.2, which applies this decomposition.
+quasisymmetric functions are SymmetricFunctions §5.2.
 
-*Route.* Given `f`, list `P` by increasing value of `f`, breaking ties by increasing `γ`; the list
-is a linear extension, because `s < t` forces `f(s) ≤ f(t)` and, when `f(s) = f(t)`, `γ(s) < γ(t)`;
-and `f` is a `(w, γ)`-partition for it. Any `w` for which `f` is a `(w, γ)`-partition lists the
-elements of each level set of `f` consecutively with increasing labels, so it is this one.
-Conversely, for `s < t` with `γ(s) > γ(t)`, `s` comes before `t` in `w` and the label word
-descends somewhere between them, where `f` increases strictly.
+*Route.* For `i < k` with `γ(w(i)) > γ(w(k))` the label word descends somewhere between `i` and `k`,
+where `f ∘ w` increases strictly; this gives the first statement. For the second, `a_0 = f(w(0))`
+and `a_k = f(w(k)) − f(w(k − 1)) − [k − 1 ∈ Des(γ ∘ w)]`; the largest value of `f` is
+`f(w(p − 1)) = des(γ ∘ w) + Σ_i a_i`.
 
 *Source:* EC1 Lemma 3.15.3 (p. 342) and Lemma 3.15.4 (p. 343); Stanley 1972, Lemma 6.1; Gessel
-2016, §2 (p. 2); Gessel 1984 <!-- UNVERIFIED: locator of the fundamental lemma in Gessel 1984 -->;
-Axiom `isPOmegaPartition_iff_existsUnique_mem_compatSet` (`PPartition/GeneratingFunction.lean`).
+2016, §2 (p. 2); Axiom `PPartition/GeneratingFunction.lean`.
 
-*Needs:* §1.1; WordAndPermutationStatistics §1.1.
+*Needs:* §1.1; SymmetricFunctions §5.2; WordAndPermutationStatistics §1.1.
 
 **Checks.**
 
 - `P = {r < s, r < t}` with `γ(r) = 1`, `γ(s) = 0`, `γ(t) = 2`: the linear extensions `r s t` and
-  `r t s` have label words `1 0 2` and `1 2 0`, and the `(P, γ)`-partitions split into `f(r) < f(s) ≤ f(t)` and `f(r) ≤ f(t) < f(s)`.
-- Ties are broken by labels: on the antichain `{s, t}` with `γ(s) < γ(t)`, the constant map lies
-  in the cone of `s t` (word without descent) and not in that of `t s` (whose word descends).
+  `r t s` have label words `1 0 2` and `1 2 0`, and their cones are `f(r) < f(s) ≤ f(t)` and
+  `f(r) ≤ f(t) < f(s)`; in the first, `a` goes to
+  `(f(r), f(s), f(t)) = (a_0, a_0 + a_1 + 1, a_0 + a_1 + a_2 + 1)`.
 - The cone of the identity extension of the chain `0 < 1 < 2` with labels `2, 1, 0` (all
   descents): `a = 0` gives `f = (0, 1, 2)`, of size `3 = comaj(2 1 0) = 2 + 1`.
+- `p = 0`: the one cone consists of the empty map, which has values below `0`, while
+  `Σ_i a_i + des + 1 = 1 > 0`; hence the condition on `p` and `m`.
 
 ## Layer 2: generating functions
 
@@ -196,14 +198,14 @@ ring `R`:
   descends (§1.1).
 
 *Route.* The cone parametrization of §1.2 gives `x^f = N_w ∏_i s_i^(a_i)`; sum over `a` and over
-`w` with the fundamental lemma.
+`w` with the decomposition of SymmetricFunctions §5.2.
 
 *Source:* EC1 Lemma 3.15.4, Thm. 3.15.5 (p. 343); Gessel 2016, §8.5 (p. 15; the series is
 Stanley's `F(P, ω)`); Stanley 1972; Axiom `compatGF_mul_compatDen`
 (`PPartition/GeneratingFunction.lean`).
 
-*Needs:* §§1.1–1.2; WordAndPermutationStatistics §1.1; Mathlib `MvPowerSeries`,
-`MvPowerSeries.invOfUnit`, `MvPolynomial`.
+*Needs:* §§1.1–1.2; SymmetricFunctions §5.2; WordAndPermutationStatistics §1.1; Mathlib
+`MvPowerSeries`, `MvPowerSeries.invOfUnit`, `MvPolynomial`.
 
 **Checks.**
 
@@ -226,8 +228,8 @@ number with image exactly `{0, …, s − 1}`, and define the order polynomial
 
 - `Ω_(P,γ)(m)` is the value of the polynomial at every natural `m`; it has degree `p` and
   leading coefficient `e(P)/p!`, and `e_(P,γ)(p) = e(P)`;
-- `Ω_(P,γ)(m) = Σ_w ((m − 1 − des(γ ∘ w) + p) choose p)` for every natural `m`, the binomial
-  coefficient read as `0` when `m ≤ des(γ ∘ w)`;
+- `Ω_(P,γ)(m) = Σ_w ((m − 1 − des(γ ∘ w) + p) choose p)` for every natural `m`, provided `p ≥ 1`
+  or `m ≥ 1`, the binomial coefficient read as `0` when `m ≤ des(γ ∘ w)`;
 - for natural `γ`, `Ω_(P,γ)(m)` is the number of order-preserving maps `P → Fin m`, Mathlib
   `Nat.card (P →o Fin m)`; this is the order polynomial `Ω_P` of the poset, independent of the
   natural labelling;
@@ -253,7 +255,8 @@ number with image exactly `{0, …, s − 1}`, and define the order polynomial
 - `maj` against `comaj`: the chain `a < b < c` with `γ = (1, 2, 0)` has the single word `1 2 0`
   with descent set `{1}`, `maj = 2`, `comaj = 1`. Its partitions satisfy `f(a) ≤ f(b) < f(c)`, so
   the least size is `1` and `W = x`, not `x²`.
-- `p = 0`: `Ω(m) = 1` for every `m`, `A = x`, and `(1 − x) Σ_m x^m = 1 ≠ x`: Thm. 3.15.8 needs
+- `p = 0`: `Ω(m) = 1` for every `m`, also at `m = 0`, where the sum of binomial
+  coefficients above reads `0`; `A = x`, and `(1 − x) Σ_m x^m = 1 ≠ x`: Thm. 3.15.8 needs
   `p ≥ 1`.
 
 ### 2.3 Reciprocity
@@ -329,8 +332,8 @@ In the remaining statements `P` is nonempty and `ℓ = ℓ(P)`.
   `Ω_P(−ℓ − 1) = (−1)^p` and `Ω_P(−ℓ − 2) = (−1)^p Ω_P(2)`; `Ω_P(−ℓ − m) = (−1)^p Ω_P(m)` for
   every integer `m`.
 
-The polytope interpretation of `Ω_P` (order and chain polytopes) is OrderAndChainPolytopes
-Layer 2, which uses §§1.2 and 2.2.
+The polytope interpretation of `Ω_P` (order and chain polytopes), with the descent series of
+`Ω_P(m + 1)` as a lattice-point series, is OrderAndChainPolytopes Layer 2.
 
 *Source:* EC1 §3.15.4, Cor. 3.15.13–Cor. 3.15.18 (pp. 348–351); Stanley 1972, §§18–19 and
 Prop. 19.3; Gessel 2016, §7.1 (p. 10, the uniformly graded case); Axiom
@@ -352,8 +355,9 @@ Prop. 19.3; Gessel 2016, §7.1 (p. 10, the uniformly graded case); Axiom
 
 ### Dependencies
 
-Layer 1; WordAndPermutationStatistics §1.1; SymbolicMethodAndCombinatorialClasses §2.4 and
-HadamardProductsAndDFiniteSeries §2.3 for §2.3; GradedPosetsAndGeometricLattices §1.1 for §2.4.
+Layer 1; SymmetricFunctions §5.2; WordAndPermutationStatistics §1.1;
+SymbolicMethodAndCombinatorialClasses §2.4 and HadamardProductsAndDFiniteSeries §2.3 for §2.3;
+GradedPosetsAndGeometricLattices §1.1 for §2.4.
 
 ## Layer 3: rank selection
 
@@ -370,20 +374,20 @@ For a finite set `S` of naturals, the rank-selected subposet `P_S` is the subtyp
   function on finite sets with `α(T) = Σ_(U ⊆ T) g(U)` for every `T ⊆ S`, then `g(S) = β(S)`;
 - for `S ⊆ {0, …, n}`, `α(S) = α(S ∩ [n − 1])`, and `β(S) = 0` unless `S ⊆ [n − 1]`;
 - (3.54), for every finite `S`: `β(S) = −(−1)^(#S) μ(0̂, 1̂)`, the Möbius function computed in
-  `\widehat{P_S}`.
+  `P̂_S`, that is `P_S` with a new `0̂` and a new `1̂`.
 
 *Route.* A maximal chain of `P_S` meets every rank in `S ∩ {0, …, n}`: between two consecutive
 elements, or below the least or above the largest, a saturated chain of `P` passes through every
 intermediate rank (GradedPosetsAndGeometricLattices §1.1). (3.53) and uniqueness are Möbius
 inversion on the boolean lattice of subsets of `S` (`Finset.sum_powerset_neg_one_pow_card`). `⊥`
-and `⊤` are the only elements of grades `0` and `n`. For (3.54), the chains of `\widehat{P_S}`
+and `⊤` are the only elements of grades `0` and `n`. For (3.54), the chains of `P̂_S`
 from `0̂` to `1̂` are the chains of `P` with grade set inside `S` with `0̂` and `1̂` added, and
 Hall's theorem (EulerianPosetsAndCdIndex §1.1 at `m = 1`) gives
 `μ(0̂, 1̂) = Σ_(T ⊆ S) (−1)^(#T + 1) α(T)`; no condition on `S` is used, since `α(T) = 0` when `T`
 has an element above `n`.
 
 *Source:* EC1 §3.13, (3.52)–(3.54) (p. 335); Wachs, §3.4 (p. 63; the rank-selected Möbius
-invariant); Gessel 2016, §8.1 (p. 11); Axiom `IncidenceAlgebra/RankSelection.lean`.
+invariant); Gessel 2016, §7.3 (p. 11) and §8.1 (p. 12); Axiom `IncidenceAlgebra/RankSelection.lean`.
 
 *Needs:* EulerianPosetsAndCdIndex §§1.1–1.2; GradedPosetsAndGeometricLattices §1.1; Mathlib
 `Flag`, `GradeMinOrder`, `Finset.sum_powerset_neg_one_pow_card`, `IncidenceAlgebra.mu`,
@@ -392,11 +396,11 @@ invariant); Gessel 2016, §8.1 (p. 11); Axiom `IncidenceAlgebra/RankSelection.le
 **Checks.**
 
 - `B_3`: `β({1}) = 2`, `β({1, 2}) = 1`. At `S = {1, 2}`, `P_S` consists of the three atoms and the
-  three coatoms, and `\widehat{P_S}` is `B_3` again: Hall's theorem gives
+  three coatoms, and `P̂_S` is `B_3` again: Hall's theorem gives
   `μ(0̂, 1̂) = −1 + 6 − 6 = −1`, and `−(−1)² · (−1) = 1`.
 - The three-element chain (rank `2`): `β({1}) = 0`, and `P_({1})` has one maximal chain, `α = 1`.
 - Outside `[n − 1]`, on the two-element chain (rank `1`): `S = {0}` gives `β = 1 − 1 = 0` and
-  `\widehat{P_S}` is a three-element chain with `μ(0̂, 1̂) = 0`; `S = {2}` gives `α(S) = 0`,
+  `P̂_S` is a three-element chain with `μ(0̂, 1̂) = 0`; `S = {2}` gives `α(S) = 0`,
   `β(S) = −1`, `P_S = ∅` and `μ(0̂, 1̂) = −1`, with `−(−1)¹ · (−1) = −1`.
 
 ### 3.2 The Boolean lattice
@@ -404,7 +408,7 @@ invariant); Gessel 2016, §8.1 (p. 11); Axiom `IncidenceAlgebra/RankSelection.le
 Let `B_n = Finset (Fin n)`, graded by cardinality (Mathlib `Finset.instGradeMinOrder_nat`).
 Prove [EC1, Cor. 3.13.2]: for `S ⊆ [n − 1]`, `β(S)` is the number `β_n(S)` of permutations of
 `Fin n` with Stanley descent set `S` (WordAndPermutationStatistics §2.1); and, with §3.1, the
-Möbius function of `\widehat{(B_n)_S}` is `−(−1)^(#S) β_n(S)`.
+value `μ(0̂, 1̂)` in `(B_n)_S` with a new `0̂` and a new `1̂` is `−(−1)^(#S) β_n(S)`.
 
 *Route.* MobiusFunctionsOfLattices §6.3 for the antichain on `Fin n`, whose lower sets are all
 subsets: the order isomorphism of its lower sets with `B_n` preserves grades, hence flag vectors,
@@ -469,42 +473,38 @@ SieveMethodsAndRookTheory §1.4.
   `1 0` (§3.2).
 - **Standard Young tableaux.** For a Young diagram `λ` with cells ordered componentwise, the
   standard Young tableaux are the inverses of the linear extensions of the cell poset (Adin and
-  Roichman, Handbook, pp. 903–904 <!-- UNVERIFIED: page numbers of the printed Handbook -->); for
+  Roichman); for
   `λ = (2, 1)` there are two.
 
 ## Downstream consumers
 
-- SymmetricFunctions §5.2 applies the decomposition of §1.2 to obtain the expansion of the
-  quasisymmetric generating function of a labelled poset in fundamental quasisymmetric functions;
-  §5.3 applies it to the poset of cells of a skew shape.
-- OrderAndChainPolytopes Layer 2 identifies `Ω_P(m + 1)` with lattice-point counts of the order
-  and chain polytopes.
 - IncidenceAlgebrasAndBinomialPosets uses §§3.1–3.3 for the rank-selected Möbius functions of its
   Boolean and q-analogue binomial posets.
-- TableauAlgorithms uses the linear extensions of §1.1 for promotion and evacuation.
 
 ## Scope and ownership
 
-This roadmap owns: finite labelled posets, linear extensions as a finite type, `(P, γ)`-partitions
-in the order-preserving convention with the translation from the order-reversing one, and their
-decomposition into cones indexed by linear extensions (Layer 1); the series of `(P, γ)`-partitions
+This roadmap owns: the translation of `(P, γ)`-partitions from the order-reversing convention, the
+complementary labelling, the dependence of the set of `(P, γ)`-partitions on the labelling, and the
+parametrization of the cone of a linear extension (Layer 1); the series of `(P, γ)`-partitions
 in variables indexed by the elements, its principal specialization, the order polynomial with
 values bounded by a chain for every labelling, the Eulerian polynomial, reciprocity and the chain
 criteria for natural labellings (Layer 2); rank-selected subposets, the subset transform of the
 flag vectors with (3.54), and the flag vectors of the Boolean and subspace lattices (Layer 3).
 
-Left to named roadmaps: the quasisymmetric generating function and its fundamental expansion to
-SymmetricFunctions §§5.2–5.3; the order and chain polytopes and the lattice-point form of the
-order polynomial to OrderAndChainPolytopes; Stanley's zeta polynomial, binomial posets and
-rank-selected Möbius functions of binomial posets to IncidenceAlgebrasAndBinomialPosets; promotion
-and evacuation of linear extensions to TableauAlgorithms; chain counts, Hall's theorem and the
-definitions of the flag vectors to EulerianPosetsAndCdIndex §§1.1–1.2; R-labellings and the flag
-h-vector of a distributive lattice to MobiusFunctionsOfLattices Layer 6; gradings and the
-dimension grading of subspace lattices to GradedPosetsAndGeometricLattices §§1.1, 1.4; counts of
-flags of subspaces to MatricesOverFiniteFields §§1.1–1.2; EC1 (2.20) and `β_n(S, q)` to
-SieveMethodsAndRookTheory §1.4; descents, inversions, `β_n(S)` and q-multinomial coefficients to
-WordAndPermutationStatistics; the involution `x ↦ 1/x` and the reciprocity of polynomial
-generating functions to SymbolicMethodAndCombinatorialClasses §2.4.
+Left to named roadmaps: labelled posets, linear extensions, `(P, γ)`-partitions, their
+decomposition by linear extensions, the quasisymmetric generating function and its fundamental
+expansion to SymmetricFunctions §§5.2–5.3; the order and chain polytopes and the lattice-point form
+of the order polynomial, with its descent series, to OrderAndChainPolytopes; Stanley's zeta
+polynomial, binomial posets and rank-selected Möbius functions of binomial posets to
+IncidenceAlgebrasAndBinomialPosets; promotion and evacuation of linear extensions to
+TableauAlgorithms; chain counts, Hall's theorem and the definitions of the flag vectors to
+EulerianPosetsAndCdIndex §§1.1–1.2; R-labellings and the flag h-vector of a distributive lattice to
+MobiusFunctionsOfLattices Layer 6; gradings and the dimension grading of subspace lattices to
+GradedPosetsAndGeometricLattices §§1.1, 1.4; counts of flags of subspaces to
+MatricesOverFiniteFields §§1.1–1.2; EC1 (2.20) and `β_n(S, q)` to SieveMethodsAndRookTheory §1.4;
+descents, inversions, `β_n(S)` and q-multinomial coefficients to WordAndPermutationStatistics; the
+involution `x ↦ 1/x` and the reciprocity of polynomial generating functions to
+SymbolicMethodAndCombinatorialClasses §2.4.
 
 ## Exact supplier contracts
 
@@ -523,6 +523,13 @@ generating functions to SymbolicMethodAndCombinatorialClasses §2.4.
 ### From Tau Ceti
 
 - `Finset.inversions` (`TauCeti/Data/Finset/Inversions.lean`): 3.3, in the suggested statement.
+
+### From TauCetiRoadmap.SymmetricFunctions
+
+Section 5.2 supplies labelled posets, `(P, γ)`-partitions in the order-preserving convention, linear
+extensions as bijections `w : Fin p → P`, the `(w, γ)`-partitions and the fundamental theorem of
+P-partitions, that the `(P, γ)`-partitions are the disjoint union of the sets of `(w, γ)`-partitions
+over the linear extensions: Layers 1–2.
 
 ### From TauCetiRoadmap.WordAndPermutationStatistics
 
@@ -596,14 +603,13 @@ labels).
   functions*, in *Combinatorics and Algebra* (Boulder, 1983), Contemp. Math. 34, Amer. Math. Soc.,
   1984, 289–317.
 - [Gessel 2016] I. M. Gessel, *A historical survey of P-partitions*, in *The Mathematical Legacy
-  of Richard P. Stanley*, Amer. Math. Soc., 2016, 169–188 <!-- UNVERIFIED: page range -->;
+  of Richard P. Stanley*, Amer. Math. Soc., 2016, 169–188;
   arXiv:1506.03508 (page numbers above refer to the arXiv version).
 - [Ardila] F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in
-  M. Bóna (ed.), *Handbook of Enumerative Combinatorics*, CRC Press, 2015, 3–172
-  <!-- UNVERIFIED: page range -->; arXiv:1409.2562v2: §4.3.
+  M. Bóna (ed.), *Handbook of Enumerative Combinatorics*, CRC Press, 2015, 3–172; arXiv:1409.2562v2:
+  §4.3.
 - [Adin–Roichman] R. M. Adin and Y. Roichman, *Standard Young tableaux*, in M. Bóna (ed.),
-  *Handbook of Enumerative Combinatorics*, CRC Press, 2015, 895–974
-  <!-- UNVERIFIED: page range -->.
+  *Handbook of Enumerative Combinatorics*, CRC Press, 2015; arXiv:1408.4497.
 - [Wachs] M. L. Wachs, *Poset topology: tools and applications*, in *Geometric Combinatorics*,
   IAS/Park City Math. Ser. 13, Amer. Math. Soc., 2007, 497–615; arXiv:math/0602226v2 (page
   numbers above refer to the arXiv version): §3.4, Example 3.4.3, Exercise 3.4.7.

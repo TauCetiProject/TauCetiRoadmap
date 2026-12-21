@@ -10,15 +10,15 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti, each target with `sorry`: the standard
-lattice, triangulations as simplicial fans and EC1 Lemma 4.5.1, and the Möbius function of the
-face poset of a triangulation, EC1 Lemma 4.5.2 (b)–(d) (§§1.1–1.3); the solution monoid and cone
-and the decomposition (4.17) (§§2.1–2.2); simplicial monoids, Cor 4.5.8 and Lemma 4.5.12 (§3.1);
-completely fundamental elements and both halves of Theorem 4.5.11, the leastness included (§3.2);
-Lemma 4.5.13, Theorem 4.5.14 and Cor 4.5.16 (§4.1); finiteness of level sets, the specialized
-denominator and the pole order (§4.2); rational and lattice polytopes, their counts, Theorem
-4.6.8 (a)–(c) with the period, the degree and the agreement at `0`, Theorem 4.6.9, Cor 4.6.11 and
-the leading coefficient of a full-dimensional lattice polytope (§§5.1–5.4); magic squares, their
-monoids, Lemma 4.6.1 and Props 4.6.2 and 4.6.4 (§§6.1–6.2).
+lattice, triangulations as simplicial fans and EC1 Lemma 4.5.1, and the Möbius function of the face
+poset of a triangulation, EC1 Lemma 4.5.2 in the parts (b)–(d) of §1.3 (§§1.1–1.3); the solution
+monoid and cone and the decomposition (4.17) (§§2.1–2.2); simplicial monoids, Cor 4.5.8 and Lemma
+4.5.12 (§3.1); completely fundamental elements and both halves of Theorem 4.5.11, the leastness
+included (§3.2); Lemma 4.5.13, Theorem 4.5.14 and Cor 4.5.16 (§4.1); finiteness of level sets, the
+specialized denominator and the pole order (§4.2); rational and lattice polytopes, their counts,
+Theorem 4.6.8 in the parts (a)–(c) of §5.3 with the period, the degree and the agreement at `0`,
+Theorem 4.6.9, Cor 4.6.11 and the leading coefficient of a full-dimensional lattice polytope
+(§§5.1–5.4); magic squares, their monoids, Lemma 4.6.1 and Props 4.6.2 and 4.6.4 (§§6.1–6.2).
 
 Stated only in the README: the relative volume of a polytope of lower dimension (its definition
 goes through a `ℤ`-basis of the lattice of the affine span, chosen and then shown irrelevant), and
@@ -191,14 +191,14 @@ theorem exists_isTriangulation {i : N →+ V} (hi : IsIntegralLattice i) {C : Po
 variable {i : N →+ V} {Φ : Fan i} {C : PointedCone ℝ V}
   [LocallyFiniteOrder (WithTop Φ.cones)] [DecidableEq (WithTop Φ.cones)]
 
-/-- §1.3, EC1 Lemma 4.5.2 (b): in the face poset of a triangulation with a top adjoined,
+/-- §1.3 (b), from EC1 Lemma 4.5.2: in the face poset of a triangulation with a top adjoined,
 `μ(σ, τ) = (−1)^(dim τ − dim σ)`. -/
 theorem mu_coe_coe (hΦ : Fan.IsTriangulation Φ C) {σ τ : Φ.cones} (h : σ ≤ τ) :
     IncidenceAlgebra.mu ℤ (σ : WithTop Φ.cones) (τ : WithTop Φ.cones) =
       (-1) ^ (coneDim (τ : PointedCone ℝ V) - coneDim (σ : PointedCone ℝ V)) := by
   sorry
 
-/-- §1.3, EC1 Lemma 4.5.2 (c): `μ(σ, 1̂) = (−1)^(d − dim σ + 1)` for an interior cone `σ`. -/
+/-- §1.3 (c), from EC1 Lemma 4.5.2: `μ(σ, 1̂) = (−1)^(d − dim σ + 1)` for an interior cone `σ`. -/
 theorem mu_coe_top_of_interior (hi : IsIntegralLattice i) (hC : IsToricCone i C)
     (hΦ : Fan.IsTriangulation Φ C) {σ : Φ.cones}
     (hσ : ¬ ((σ : PointedCone ℝ V) : Set V) ⊆ coneBoundary C) :
@@ -206,7 +206,7 @@ theorem mu_coe_top_of_interior (hi : IsIntegralLattice i) (hC : IsToricCone i C)
       (-1) ^ (coneDim C - coneDim (σ : PointedCone ℝ V) + 1) := by
   sorry
 
-/-- §1.3, EC1 Lemma 4.5.2 (d): `μ(σ, 1̂) = 0` for a boundary cone `σ`. -/
+/-- §1.3 (d), from EC1 Lemma 4.5.2: `μ(σ, 1̂) = 0` for a boundary cone `σ`. -/
 theorem mu_coe_top_of_boundary (hi : IsIntegralLattice i) (hC : IsToricCone i C)
     (hΦ : Fan.IsTriangulation Φ C) {σ : Φ.cones}
     (hσ : ((σ : PointedCone ℝ V) : Set V) ⊆ coneBoundary C) :
@@ -436,7 +436,7 @@ theorem exists_levelSeries_mul_prod (R : Type*) [CommRing R] (Φ : Matrix κ' ι
 /-- §4.2: the reduced denominator of the level series has the root `1` with multiplicity
 exactly `dim C_Φ`. -/
 theorem rootMultiplicity_one_levelSeries (Φ : Matrix κ' ι ℤ) (a : ι → ℤ)
-    (ha : ∀ α ∈ solutionMonoid Φ, α ≠ 0 → 0 < level a α) (hne : solutionMonoid Φ ≠ ⊥)
+    (ha : ∀ α ∈ solutionMonoid Φ, α ≠ 0 → 0 < level a α)
     {N D : ℚ[X]} (hND : IsCoprime N D) (hD : D.coeff 0 ≠ 0)
     (h : PowerSeries.mk (fun r => (levelCount a (solutionMonoid Φ) r : ℚ)) * (D : ℚ⟦X⟧) = N) :
     D.rootMultiplicity 1 = coneDim (solutionCone Φ) := by
@@ -477,12 +477,16 @@ def latticeCount (P : Set (ι → ℝ)) (m : ℕ) : ℕ :=
 def relintLatticeCount (P : Set (ι → ℝ)) (m : ℕ) : ℕ :=
   Nat.card {z : ι → ℤ // (fun i => (z i : ℝ)) ∈ (m : ℝ) • intrinsicInterior ℝ P}
 
-/-- §5.2: a nonempty polytope has one integer point in its `0`-th dilate. -/
-theorem latticeCount_zero {P : Set (ι → ℝ)} (hP : IsRationalPolytope P) (hne : P.Nonempty) :
+/-- §5.2, a sanity check of `latticeCount` at `m = 0`: the `0`-th dilate of a nonempty set is
+`{0}`, with one integer point. -/
+theorem latticeCount_zero {P : Set (ι → ℝ)} (hne : P.Nonempty) :
     latticeCount P 0 = 1 := by
-  sorry
+  have h : ∀ z : ι → ℤ, (fun i => (z i : ℝ)) ∈ ((0 : ℕ) : ℝ) • P ↔ z = 0 := fun z => by
+    simp [Set.zero_smul_set hne, funext_iff]
+  simp only [latticeCount, h]
+  simp
 
-/-- §5.3, EC1 Theorem 4.6.8 (a): for `s` the vertex set of `P`, the Ehrhart series times
+/-- §5.3 (a), from EC1 Theorem 4.6.8: for `s` the vertex set of `P`, the Ehrhart series times
 `∏_{α ∈ s} (1 − λ^(den α))` is a polynomial of degree `< ∑ den α`. -/
 theorem exists_ehrhartSeries_mul_prod (s : Finset (ι → ℚ)) (hs : s.Nonempty)
     (hV : ∀ q ∈ s, ratVec q ∈ Set.extremePoints ℝ (convexHull ℝ (ratVec '' (s : Set (ι → ℚ))))) :
@@ -491,10 +495,11 @@ theorem exists_ehrhartSeries_mul_prod (s : Finset (ι → ℚ)) (hs : s.Nonempty
         ∏ q ∈ s, ((1 - X ^ den q : ℤ[X]) : ℤ⟦X⟧) = (N : ℤ⟦X⟧) := by
   sorry
 
-/-- §5.3, EC1 Theorem 4.6.8 (b): `L_P` agrees at every `m ≥ 0` with a quasipolynomial whose
-period divides the denominator of `P` and whose constituents have degree at most `dim P`, one of
-them exactly `dim P`. -/
-theorem exists_quasipolynomial_latticeCount (s : Finset (ι → ℚ)) (hs : s.Nonempty) :
+/-- §5.3 (b), from EC1 Theorem 4.6.8: for `s` the vertex set of `P`, `L_P` agrees at every `m ≥ 0`
+with a quasipolynomial whose period divides the denominator of `P` and whose constituents have
+degree at most `dim P`, one of them exactly `dim P`. -/
+theorem exists_quasipolynomial_latticeCount (s : Finset (ι → ℚ)) (hs : s.Nonempty)
+    (hV : ∀ q ∈ s, ratVec q ∈ Set.extremePoints ℝ (convexHull ℝ (ratVec '' (s : Set (ι → ℚ))))) :
     ∃ (N : ℕ) (_ : NeZero N), N ∣ s.lcm den ∧ ∃ c : ZMod N → ℚ[X],
       (∀ a, (c a).natDegree ≤ polytopeDim (convexHull ℝ (ratVec '' (s : Set (ι → ℚ))))) ∧
       (∃ a, (c a).natDegree = polytopeDim (convexHull ℝ (ratVec '' (s : Set (ι → ℚ))))) ∧
@@ -502,7 +507,7 @@ theorem exists_quasipolynomial_latticeCount (s : Finset (ι → ℚ)) (hs : s.No
         latticeCount (convexHull ℝ (ratVec '' (s : Set (ι → ℚ)))) m := by
   sorry
 
-/-- §5.3, EC1 Theorem 4.6.8 (c): the reduced denominator of the Ehrhart series has the root `1`
+/-- §5.3 (c), from EC1 Theorem 4.6.8: the reduced denominator of the Ehrhart series has the root `1`
 with multiplicity exactly `dim P + 1`. -/
 theorem rootMultiplicity_one_ehrhart {P : Set (ι → ℝ)} (hP : IsRationalPolytope P)
     (hne : P.Nonempty) {N D : ℚ[X]} (hND : IsCoprime N D) (hD : D.coeff 0 ≠ 0)

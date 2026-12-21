@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.LinearAlgebra.Submodule.CardFinrank
 import TauCeti.Order.Grade
 
 /-!
@@ -21,20 +22,20 @@ distributive lattices and Young's lattice (§3.1); order-preserving maps and lin
 counted by chains of lower sets (§3.2).
 
 Definitions carry honest bodies, with every proof field proved. Where a structure's proof fields
-would themselves be targets (the gradings of §§1.2 and 1.4, the order isomorphism of §1.2, the
-linear matroid of §2.4), the existence is stated as a theorem with the data pinned inside it, and
+would themselves be targets (the gradings of §§1.2 and 1.4, the order isomorphisms of §§1.2 and
+3.1, the linear matroid of §2.4), the existence is stated as a theorem with the data pinned inside
+it, and
 later statements quantify over the structure: by the uniqueness of §1.1 any two gradings agree.
 The join of `Finpartition s` is built from the order (the meet of the common upper bounds in a
-finite meet-semilattice with a top element), with its proof fields proved.
+finite meet-semilattice with a top element), with its proof fields proved. The constructions
+`latticeOfSemilatticeInfOrderTop` (§2.1) and `Prod.gradeMinOrder` (§1.5) are complete as written.
 
-Local copies, to be replaced by the supplier's declaration: `numChains` and `numMultichains` are
-verbatim copies of the definitions of EulerianPosetsAndCdIndex §1.1. The lattice of flats of a
+Objects of another roadmap: `numChains` and `numMultichains` are the definitions of
+EulerianPosetsAndCdIndex §1.1, written out here because the file imports Mathlib and Tau Ceti
+modules only. The lattice of flats of a
 matroid (MatroidKazhdanLusztigPolynomials §0.1) is not in the libraries at the pins; statements
 about flats use the subtype `{F // M.IsFlat F}` with its inclusion order, which is the order of
-that lattice.
-
-Not statable at the pins, and therefore not stated: the Gaussian-binomial value of §1.4 (no
-Gaussian binomial coefficient exists at the pins; ArithmeticStatisticsPartIV §3.2 supplies it).
+that lattice. Linear extensions (§3.2) are written out as a subtype of `Fin n ≃ P`.
 -/
 
 noncomputable section
@@ -43,19 +44,19 @@ open Finset Polynomial IncidenceAlgebra
 
 namespace TauCetiRoadmap.GradedPosetsAndGeometricLattices
 
-/-! ## Local copies of EulerianPosetsAndCdIndex §1.1 -/
+/-! ## Chain counts of EulerianPosetsAndCdIndex §1.1 -/
 
 section Chains
 
 variable (P : Type*) [PartialOrder P] [Fintype P] [DecidableEq P] [LocallyFiniteOrder P]
 
-/-- Copied from EulerianPosetsAndCdIndex §1.1: the number `c_k(a, b)` of chains of length `k`
+/-- EulerianPosetsAndCdIndex §1.1: the number `c_k(a, b)` of chains of length `k`
 from `a` to `b`, counted as sets. -/
 def numChains (k : ℕ) (a b : P) : ℕ :=
   Nat.card {C : Finset P //
     IsChain (· ≤ ·) (C : Set P) ∧ a ∈ C ∧ b ∈ C ∧ C ⊆ Icc a b ∧ C.card = k + 1}
 
-/-- Copied from EulerianPosetsAndCdIndex §1.1: the number of `m`-step multichains. -/
+/-- EulerianPosetsAndCdIndex §1.1: the number of `m`-step multichains. -/
 def numMultichains (m : ℕ) (a b : P) : ℕ :=
   Nat.card {f : Fin (m + 1) → P // Monotone f ∧ f 0 = a ∧ f (Fin.last m) = b}
 
@@ -83,9 +84,6 @@ theorem grade_eq_height [LocallyFiniteOrderBot P] [GradeMinOrder ℕ P] (a : P) 
 theorem grade_eq_grade [LocallyFiniteOrderBot P] (g g' : GradeMinOrder ℕ P) (a : P) :
     @grade ℕ P _ _ g.toGradeOrder a = @grade ℕ P _ _ g'.toGradeOrder a := by
   sorry
-
-/-- 1.1 The setting of §1.1 contains every locally finite poset with a least element. -/
-example [LocallyFiniteOrder P] [OrderBot P] : LocallyFiniteOrderBot P := inferInstance
 
 /-- 1.1 Every maximal chain of `[a, b]` has `ρ(b) - ρ(a) + 1` elements (no finiteness is
 needed: the grade embeds a chain of `[a, b]` into `[ρ(a), ρ(b)]`). -/
@@ -198,14 +196,19 @@ theorem Setoid.exists_gradeMinOrder (β : Type*) [Finite β] :
       ∀ r, @grade ℕ _ _ _ g.toGradeOrder r = Nat.card β - Nat.card (Quotient r) := by
   sorry
 
-/-- 1.2 Upper intervals of `Π_n` are partition lattices of the set of parts. -/
-theorem Finpartition.nonempty_orderIso_Ici {s : Finset α} (P : Finpartition s) :
-    Nonempty (Set.Ici P ≃o Finpartition (Finset.univ : Finset P.parts)) := by
+/-- 1.2 Upper intervals of `Π_n` are partition lattices of the set of parts: `Q ≥ P` goes to the
+partition of the parts of `P` in which two parts are together when one part of `Q` contains both. -/
+theorem Finpartition.exists_orderIso_Ici {s : Finset α} (P : Finpartition s) :
+    ∃ e : Set.Ici P ≃o Finpartition (Finset.univ : Finset P.parts),
+      ∀ Q, ∀ B C : P.parts, (e Q).part B = (e Q).part C ↔
+        ∃ D ∈ Q.1.parts, (B : Finset α) ⊆ D ∧ (C : Finset α) ⊆ D := by
   sorry
 
-/-- 1.2 Lower intervals of `Π_n` are products of partition lattices of the parts. -/
-theorem Finpartition.nonempty_orderIso_Iic {s : Finset α} (P : Finpartition s) :
-    Nonempty (Set.Iic P ≃o ((B : P.parts) → Finpartition (B : Finset α))) := by
+/-- 1.2 Lower intervals of `Π_n` are products of partition lattices of the parts: `Q ≤ P` goes to
+the family of its restrictions, the parts of `Q` inside each part `B` of `P`. -/
+theorem Finpartition.exists_orderIso_Iic {s : Finset α} (P : Finpartition s) :
+    ∃ e : Set.Iic P ≃o ((B : P.parts) → Finpartition (B : Finset α)),
+      ∀ Q B, (e Q B).parts = {C ∈ Q.1.parts | C ⊆ (B : Finset α)} := by
   sorry
 
 end Partitions
@@ -246,6 +249,14 @@ theorem rankGenFun_finpartition (n : ℕ)
       ∑ k ∈ range (n + 1), C (Nat.stirlingSecond n (n - k) : R) * X ^ k := by
   sorry
 
+/-- 1.4 The subspace lattice of `F^n` over a finite field with `q` elements: `Σ_k [n k]_q X^k`,
+for every grading. -/
+theorem rankGenFun_submodule (F : Type*) [Field F] [Finite F] (n : ℕ)
+    [Fintype (Submodule F (Fin n → F))] (g : GradeMinOrder ℕ (Submodule F (Fin n → F))) :
+    @rankGenFun R _ _ _ _ g.toGradeOrder =
+      ∑ k ∈ range (n + 1), C (TauCeti.gaussianBinomial (Nat.card F : R) n k) * X ^ k := by
+  sorry
+
 end RankGenFun
 
 /-- 1.4 Subspaces of a finite-dimensional vector space are graded by dimension. -/
@@ -280,9 +291,11 @@ instance Prod.gradeMinOrder {P Q : Type*} [PartialOrder P] [PartialOrder Q] [Gra
     rw [e1, e2]
     exact isMin_bot
 
-/-- 1.5 The ordinal sum `P ⊕ₗ Q` of a finite poset graded of rank `m` and a graded poset. -/
+/-- 1.5 The ordinal sum `P ⊕ₗ Q` of a finite nonempty poset graded of rank `m` and a graded
+poset. -/
 theorem Sum.Lex.exists_gradeMinOrder {P Q : Type*} [PartialOrder P] [PartialOrder Q] [Finite P]
-    [GradeMinOrder ℕ P] [GradeMinOrder ℕ Q] (m : ℕ) (hm : ∀ p : P, IsMax p → grade ℕ p = m) :
+    [Nonempty P] [GradeMinOrder ℕ P]
+    [GradeMinOrder ℕ Q] (m : ℕ) (hm : ∀ p : P, IsMax p → grade ℕ p = m) :
     ∃ g : GradeMinOrder ℕ (P ⊕ₗ Q), (∀ p, @grade ℕ _ _ _ g.toGradeOrder (toLex (.inl p)) =
       grade ℕ p) ∧ ∀ q, @grade ℕ _ _ _ g.toGradeOrder (toLex (.inr q)) = m + 1 + grade ℕ q := by
   sorry
@@ -454,21 +467,27 @@ theorem finiteLowerSets.finite_Iic (P : Type*) [Preorder P] (I : finiteLowerSets
 
 /-- 3.1 Prop. 3.4.3, first half: if every principal ideal of `P` is finite, `P` is the poset of
 join-irreducibles of `J_f(P)`, by `p ↦ Iic p`. -/
-theorem nonempty_orderIso_supIrred_finiteLowerSets (P : Type*) [PartialOrder P]
+theorem exists_orderIso_supIrred_finiteLowerSets (P : Type*) [PartialOrder P]
     (hP : ∀ p : P, (Set.Iic p).Finite) :
-    Nonempty (P ≃o {I : finiteLowerSets P // SupIrred I}) := by
+    ∃ e : P ≃o {I : finiteLowerSets P // SupIrred I},
+      ∀ p, ((e p).1 : LowerSet P) = LowerSet.Iic p := by
   sorry
 
 /-- 3.1 Prop. 3.4.3, second half: a distributive lattice with a bottom element and finite
-principal ideals has join-irreducibles with finite principal ideals, and is `J_f` of them. -/
-theorem nonempty_orderIso_finiteLowerSets (L : Type*) [DistribLattice L] [OrderBot L]
+principal ideals has join-irreducibles with finite principal ideals, and is `J_f` of them, by
+`x ↦ {a | a ≤ x}`. -/
+theorem exists_orderIso_finiteLowerSets (L : Type*) [DistribLattice L] [OrderBot L]
     (hL : ∀ x : L, (Set.Iic x).Finite) :
     (∀ p : {a : L // SupIrred a}, (Set.Iic p).Finite) ∧
-      Nonempty (L ≃o finiteLowerSets {a : L // SupIrred a}) := by
+      ∃ e : L ≃o finiteLowerSets {a : L // SupIrred a},
+        ∀ x, ((e x : LowerSet {a : L // SupIrred a}) : Set {a : L // SupIrred a}) =
+          {a : {a : L // SupIrred a} | (a : L) ≤ x} := by
   sorry
 
-/-- 3.1 Young's lattice is `J_f(ℕ × ℕ)`. -/
-theorem nonempty_orderIso_youngDiagram : Nonempty (YoungDiagram ≃o finiteLowerSets (ℕ × ℕ)) := by
+/-- 3.1 Young's lattice is `J_f(ℕ × ℕ)`, a diagram going to its set of cells. -/
+theorem exists_orderIso_youngDiagram :
+    ∃ e : YoungDiagram ≃o finiteLowerSets (ℕ × ℕ),
+      ∀ μ, ((e μ : LowerSet (ℕ × ℕ)) : Set (ℕ × ℕ)) = (μ.cells : Set (ℕ × ℕ)) := by
   sorry
 
 section ChainsOfJ

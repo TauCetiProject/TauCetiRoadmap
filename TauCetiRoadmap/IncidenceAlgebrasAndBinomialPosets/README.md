@@ -44,17 +44,17 @@ binomial coefficients and the invariance of `μ` under order isomorphisms, on th
 the zeta polynomial of a pair of elements of EulerianPosetsAndCdIndex, on the Möbius values of
 MobiusFunctionsOfLattices, and on the gradings and the lattice of set partitions of
 GradedPosetsAndGeometricLattices. It feeds FiniteGroupInvariants (the crosscut theorem for
-subgroup lattices). TuttePolynomialAndArrangements and ExponentialStructuresAndPartitionLattice
-border it and do not depend on it.
+subgroup lattices) and ExponentialStructuresAndPartitionLattice (the criterion for a unit of the
+incidence algebra). TuttePolynomialAndArrangements borders it and does not depend on it.
 
 Layer 1 treats the incidence algebra itself: restriction and transport, units, powers of `ζ − 1`
 and chains, and the Möbius functions of chains and boolean algebras. Layer 2 treats order complexes
 and Stanley's zeta polynomial. Layer 3 builds the Möbius algebra, the crosscut theorem, the Möbius
 calculus on set partitions and characteristic polynomials. Layer 4 builds binomial posets, their
 examples, the reduced incidence algebra, chain enumeration, and rank-selected Möbius functions
-with the permutation counts they give. Layer 4 uses Layers 1 and 2 throughout: reduced functions
+with the permutation counts they give. Layer 4 uses Layer 1 throughout: reduced functions
 are closed under inverses by §1.2, chains are counted by §1.3, and the zeta polynomial of an
-interval is that of §2.2.
+interval is the pair polynomial of §1.3.
 
 ## Conventions
 
@@ -110,16 +110,17 @@ Let `R` be a semiring and `P`, `Q` locally finite posets.
   `IncidenceAlgebra R P` onto `IncidenceAlgebra R Q`, sending `ζ` to `ζ` and, over a ring, `μ` to
   `μ`; the last is Tau Ceti's `OrderIso.mu_map`.
 - **Locality of inverses** (`inv_apply_eq_of_eqOn_Icc`, `inv_apply_eq_of_orderIso_Icc`). Over a
-  ring, if `f f' = 1` and `g g' = 1` and `f(x, y) = g(x, y)` whenever `s ≤ x ≤ y ≤ u`, then
-  `f'(s, u) = g'(s, u)`. If `e : [s, u] ≃o [s', u']` is an order isomorphism of intervals of `P` and
-  `Q`, `s ≤ u`, and `f(x, y) = g(e x, e y)` on `[s, u]`, then `f'(s, u) = g'(s', u')`, and likewise
-  `f^k(s, u) = g^k(s', u')` for every `k`. The case `f = ζ_P`, `g = ζ_Q` is the invariance of `μ`
-  under isomorphisms of intervals, MobiusFunctionsOfLattices §1.1, which is cited and not restated.
+  ring, let `f'` and `g'` be two-sided inverses of `f` and `g`. If `f(x, y) = g(x, y)` whenever
+  `s ≤ x ≤ y ≤ u`, then `f'(s, u) = g'(s, u)`. If `e : [s, u] ≃o [s', u']` is an order isomorphism
+  of intervals of `P` and `Q`, `s ≤ u`, and `f(x, y) = g(e x, e y)` on `[s, u]`, then
+  `f'(s, u) = g'(s', u')`, and likewise `f^k(s, u) = g^k(s', u')` for every `k`. The case `f = ζ_P`,
+  `g = ζ_Q` is the invariance of `μ` under isomorphisms of intervals, MobiusFunctionsOfLattices
+  §1.1, which is cited and not restated.
 
 *Route.* For convex `S` and `x ≤ y` in `S`, every `u` with `x ≤ u ≤ y` lies in `S`, so the sums
-defining `(f g)(x, y)` in `P` and in `S` have the same terms. Restriction of a right inverse is a
-right inverse; inverses are two-sided by §1.2. Transport is restriction composed with the
-relabelling of intervals.
+defining `(f g)(x, y)` in `P` and in `S` have the same terms. So the restrictions of `f'` and `g'`
+to `[s, u]` are two-sided inverses of one function there, hence equal. Transport is restriction
+composed with the relabelling of intervals.
 
 *Source:* EC1 Prop. 3.6.2 (the last sentence, p. 300); Rota 1964, §3, Prop. 4 (p. 345);
 Ardila, §4.5.3; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
@@ -131,6 +132,9 @@ Ardila, §4.5.3; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
 
 - Convexity is needed: in the chain `0 < 1 < 2` with `S = {0, 2}`, `ζ²(0, 2) = 3` in `P` and `2`
   in `S`.
+- Two-sided inverses are needed for locality: on a one-point poset the algebra is `R`, and for
+  `R = End_ℤ(ℤ[X])` the map `a(p) = (p − p(0))/X` has the two right inverses `p ↦ X p` and
+  `p ↦ X p + p(0)`.
 - The two intervals `[∅, {1, 2}]` and `[{3}, {1, 2, 3}]` of `Finset (Fin 4)` are isomorphic, and
   `(ζ − 1)²` takes the value `2` on both.
 
@@ -151,8 +155,8 @@ Let `P` be locally finite.
 mirror recursion gives a left inverse, and a left and a right inverse agree.
 
 *Source:* EC1 Prop. 3.6.2, (3.12)–(3.13) (pp. 299–300); Rota 1964, §3, Prop. 1 (p. 344, for `ζ`);
-Ardila, §4.5.3 ("The unit and inverses"); Aigner, Chapter IV <!-- UNVERIFIED: locator in Aigner
-not checked -->; Axiom `EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
+Ardila, §4.5.3 ("The unit and inverses"); Aigner, *Combinatorial Theory*; Axiom
+`EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
 
 *Needs:* §1.1; Mathlib `IncidenceAlgebra`, `IncidenceAlgebra.mul_apply`, `List.TFAE`.
 
@@ -192,7 +196,7 @@ is a chain of `k + 1` elements, so `κ_r^k(s, t) = 0` for `k ≥ #[s, t]`; then
 `N ≥ #[s, t]`, and the inverse value at `(s, t)` is read off by the locality of §1.1.
 
 *Source:* EC1 §3.6, pp. 300–301; Ardila, §4.5.3 ("The zeta function and counting chains");
-Kung–Rota–Yan, pp. 106–107 and 121 <!-- UNVERIFIED -->; Axiom
+Kung–Rota–Yan; Axiom
 `EnumerativeCombinatorics/IncidenceAlgebra/Basic.lean`.
 
 *Needs:* §§1.1–1.2; EulerianPosetsAndCdIndex §1.1; GradedPosetsAndGeometricLattices §1.1; Mathlib
@@ -215,8 +219,9 @@ Kung–Rota–Yan, pp. 106–107 and 121 <!-- UNVERIFIED -->; Axiom
   `μ(s, t) = (−1)^k` (EC1 (3.18)).
 - **Spanning sets.** For a finite field `F` with `q` elements, the number of subsets of `F^n` whose
   span is `F^n` is `Σ_(k ≤ n) [n k]_q (−1)^(n−k) q^((n−k) choose 2) (2^(q^k) − 1)` (EC1
-  Example 3.10.3), with the convention that `∅` spans `0`: Möbius inversion in
-  `Submodule F (Fin n → F)` of the count `2^(q^k)` of subsets of a `k`-dimensional subspace.
+  Example 3.10.3), with the convention that `∅` spans no subspace while `{0}` spans `0`: Möbius
+  inversion in `Submodule F (Fin n → F)` of the count `2^(q^k) − 1` of nonempty subsets of a
+  `k`-dimensional subspace.
 
 *Route.* For finite subsets, `[A, B]` is isomorphic to the subsets of `B \ A`, a product of
 two-element chains (MobiusFunctionsOfLattices §§1.1–1.2). For spanning sets, the subsets spanning
@@ -238,7 +243,8 @@ Prop. 5 (pp. 345–346); Ardila, Theorem 4.5.1, items 1–2; Wachs, Exercise 1.2
   `μ({1}, {2}) = 0`.
 - Spanning subsets of `F_2^1`: `{1}`, `{0, 1}`, and the formula gives `−1 + 3 = 2`. Of `F_2^2`: the
   formula gives `2 − 9 + 15 = 8`, the subsets of the three nonzero vectors with at least two
-  elements, with or without `0`.
+  elements, with or without `0`. Of `F^0`: the formula gives `2 − 1 = 1`, the set `{0}`; if `∅` were
+  counted as spanning `0`, there would be two.
 
 ### Dependencies
 
@@ -318,8 +324,7 @@ value `ζⁿ(⊥, ⊤)` at every natural `n ≥ 2` (EulerianPosetsAndCdIndex §1
 EulerianPosetsAndCdIndex §2.6 at every natural `m` with `Z(P, m + 1)`.
 
 *Source:* EC1 §3.12, Prop. 3.12.1 and Example 3.12.2 (pp. 333–334), Prop. 3.16.2 (p. 353); Ardila,
-§4.3, (17)–(18), Example 4.3.1, and §4.5.3, (21); Stanley 1974, §3 <!-- UNVERIFIED: section of
-Stanley 1974 where the zeta polynomial is introduced -->; Axiom
+§4.3, (17)–(18), Example 4.3.1, and §4.5.3, (21); Stanley 1974, §3; Axiom
 `EnumerativeCombinatorics/IncidenceAlgebra/ZetaPolynomial.lean`.
 
 *Needs:* §2.1; EulerianPosetsAndCdIndex §§1.1, 2.6; Mathlib `Ring.choose`, `fwdDiff`, `WithBot`,
@@ -363,7 +368,7 @@ Let `L` be a finite meet-semilattice with a top element and `K` a commutative ri
 `t ≤ s` and `t ≤ s'`, and it is bijective because the matrix `ζ` is unitriangular; Möbius
 inversion (`IncidenceAlgebra.moebius_inversion_bot` on the finite `L`) gives the image of `δ_t`.
 
-*Source:* EC1 Def. 3.9.1, Thm. 3.9.2, (3.29) (p. 314); Greene 1973, §1 <!-- UNVERIFIED -->; Axiom
+*Source:* EC1 Def. 3.9.1, Thm. 3.9.2, (3.29) (p. 314); Greene 1973; Axiom
 `EnumerativeCombinatorics/IncidenceAlgebra/MoebiusAlgebra.lean`.
 
 *Needs:* Mathlib `MonoidAlgebra`, `IncidenceAlgebra.mu`, `IncidenceAlgebra.moebius_inversion_bot`,
@@ -520,8 +525,8 @@ Prove:
 bijection of flags of intervals.
 
 *Source:* EC1 Def. 3.18.2, (3.89) and the remark after it (pp. 365–367); Doubilet–Rota–Stanley
-1972, §8 <!-- UNVERIFIED: section of DRS 1972 on binomial posets -->; Ehrenborg–Readdy 2007, §1,
-(1.1) and §2; Stanley 1976, §2 <!-- UNVERIFIED -->; Axiom
+1972; Ehrenborg–Readdy 2007, §1,
+(1.1) and §2; Stanley 1976; Axiom
 `EnumerativeCombinatorics/IncidenceAlgebra/BinomialPoset.lean`.
 
 *Needs:* GradedPosetsAndGeometricLattices §1.1; Mathlib `Flag`, `GradeMinOrder`,
@@ -554,8 +559,8 @@ Prove that the following are binomial posets:
 - (e) the *Veronese subposet* `P^(k) = {t : k ∣ ρ(t)}`, `k ≥ 1`, graded by `ρ / k`, with
   `B_k(n) = B(kn) / B(k)^n`; in `P^(k)`, `ℓ_P(s, t) = k ℓ_(P^(k))(s, t)`.
 
-*Source:* EC1 Example 3.18.3 (a)–(d), (f) (pp. 366–367); Doubilet–Rota–Stanley 1972
-<!-- UNVERIFIED: locator -->; Ehrenborg–Readdy 2007, §2 (the Boolean and butterfly examples); Axiom
+*Source:* EC1 Example 3.18.3 (a)–(d), (f) (pp. 366–367); Doubilet–Rota–Stanley 1972;
+Ehrenborg–Readdy 2007, §2 (the Boolean and butterfly examples); Axiom
 `EnumerativeCombinatorics/IncidenceAlgebra/BinomialPoset.lean` ((c) and (e)).
 
 *Needs:* §4.1; GradedPosetsAndGeometricLattices §§1.1, 1.4; MatricesOverFiniteFields §§1.1–1.2;
@@ -587,8 +592,8 @@ on `n`-intervals. Prove for binomial `P`:
 - Thm. 3.18.4(b) (`phi`, `phi_mul`, `bijOn_phi`): over a commutative `ℚ`-algebra `K`, the explicit
   map `φ(f) = Σ_n f(n) xⁿ / B(n)` is a `K`-algebra isomorphism `R(P, K) ≃ₐ[K] K⟦x⟧`: convolution
   becomes multiplication of power series;
-- Prop. 3.18.5 (`isReducedFun_mu`): over a commutative ring, the inverse of an invertible reduced
-  function is reduced; in particular `μ` is reduced;
+- Prop. 3.18.5 (`isReducedFun_of_mul_eq_one`): over a commutative ring, the inverse of an
+  invertible reduced function is reduced; in particular `μ` is reduced (`isReducedFun_mu`);
 - Example 3.18.7: `Σ_(k ≤ n) C_B(n, k) μ(k) = [n = 0]` in `ℤ`, and over a `ℚ`-algebra
   `Σ_n μ(n) xⁿ / B(n) = (Σ_n xⁿ / B(n))⁻¹`.
 
@@ -597,8 +602,9 @@ Prop. 3.18.5 the inverse is given by the recursion of §1.2, whose right side de
 lengths by (3.90).
 
 *Source:* EC1 §3.18, (3.90), Thm. 3.18.4, Prop. 3.18.5, Example 3.18.7 (pp. 367–369);
-Doubilet–Rota–Stanley 1972 <!-- UNVERIFIED: locator -->; Ehrenborg–Readdy 2007, (1.1) and (2.1);
-Aigner, *A Course in Enumeration*, Thm. 5.5, p. 194 <!-- UNVERIFIED: content of Aigner Thm. 5.5 not checked -->; Axiom
+Doubilet–Rota–Stanley 1972; Ehrenborg–Readdy 2007, (1.1) and Definition 2.1 with the paragraph after
+it (the count (3.89)), and (2.1), the case `μ(k) = (−1)^k` of Example 3.18.7;
+Aigner, *A Course in Enumeration*; Axiom
 `EnumerativeCombinatorics/IncidenceAlgebra/BinomialPoset.lean`.
 
 *Needs:* §§1.2, 4.1; Mathlib `IncidenceAlgebra`, `IncidenceAlgebra.zeta`, `IncidenceAlgebra.mu`,
@@ -629,8 +635,8 @@ from `s` to `t` all of whose steps have length at least `2`. Prove:
 `d(n)` of `(1 − κ_r)⁻¹` for the relation `ℓ(x, y) ≥ 2` (§1.3); all are reduced (§4.3), and `φ`
 turns them into the stated series.
 
-*Source:* EC1 Examples 3.18.6, 3.18.8–3.18.11 (pp. 368–370); Stanley 1976 <!-- UNVERIFIED: locator
--->; Ehrenborg–Readdy 2007, (1.1).
+*Source:* EC1 Examples 3.18.6, 3.18.8–3.18.11 (pp. 368–370); Stanley 1976; Ehrenborg–Readdy 2007,
+(1.1).
 
 *Needs:* §§1.3, 4.3; Mathlib `Nat.stirlingSecond`, `PowerSeries`, `Ring.choose`.
 
@@ -644,9 +650,9 @@ turns them into the stated series.
 
 ### 4.5 Rank-selected Möbius functions and permutation enumeration
 
-For `S ⊆ ℕ` and `s ≤ t` let `[s, t]_S = {u ∈ [s, t] : u = s, u = t, or ℓ(s, u) ∈ S}` with the
-induced order, and `μ_S(s, t)` its Möbius function at `(s, t)`. Prove, for binomial `P` and a
-commutative `ℚ`-algebra `K`:
+For `S ⊆ ℕ` with `0 ∉ S` and `s ≤ t` let `[s, t]_S = {u ∈ [s, t] : u = s, u = t, or ℓ(s, u) ∈ S}`
+with the induced order, and `μ_S(s, t)` its Möbius function at `(s, t)`. Prove, for binomial `P` and
+a commutative `ℚ`-algebra `K`:
 
 - `μ_S(s, t)` depends only on `ℓ(s, t)`; write `μ_S(n)`;
 - Lemma 3.19.1, (3.94):
@@ -668,13 +674,14 @@ commutative `ℚ`-algebra `K`:
 
 *Route.* The recursion `μ_S(s, t) = −Σ_(u ∈ [s, t]_S, u ≠ t) μ_S(s, u)` has length-dependent terms
 by (3.89) and becomes (3.94) under `φ` (§4.3). For `𝔹` and `𝔹(q)`, `[s, t]_S` is
-`\widehat{(B_n)_T}`, respectively the rank selection of `Submodule F (Fin n → F)`, by the interval
-isomorphisms of §4.2, and LabelledPosetsAndRankSelection §§3.1–3.3 compute its Möbius function. For
-each prime power `q`, Corollary 3.19.3 in `𝔹(q)` over `GaloisField p e` gives the `ℤ[q]` identity
-evaluated at `q`; both sides are polynomials, equal at infinitely many `q`.
+`(B_n)_T` with a new `0̂` and a new `1̂`, respectively the rank selection of
+`Submodule F (Fin n → F)`, by the interval isomorphisms of §4.2, and LabelledPosetsAndRankSelection
+§§3.1–3.3 compute its Möbius function. For each prime power `q`, Corollary 3.19.3 in `𝔹(q)` over
+`GaloisField p e` gives the `ℤ[q]` identity evaluated at `q`; both sides are polynomials, equal at
+infinitely many `q`.
 
-*Source:* EC1 §3.19, Lemmas 3.19.1–3.19.2, Cor. 3.19.3, Prop. 3.19.4 (pp. 371–372); Stanley 1976
-<!-- UNVERIFIED: locator -->; Wachs, §3.4 (the rank-selected Möbius invariants of the Boolean and
+*Source:* EC1 §3.19, Lemmas 3.19.1–3.19.2, Cor. 3.19.3, Prop. 3.19.4 (pp. 371–372); Stanley 1976;
+Wachs, §3.4 (the rank-selected Möbius invariants of the Boolean and
 subspace lattices); Axiom `EnumerativeCombinatorics/IncidenceAlgebra/RankSelectedMoebius.lean`.
 
 *Needs:* §§1.1, 4.2–4.3; LabelledPosetsAndRankSelection §§3.1–3.3; WordAndPermutationStatistics
@@ -684,6 +691,8 @@ subspace lattices); Axiom `EnumerativeCombinatorics/IncidenceAlgebra/RankSelecte
 
 **Checks.**
 
+- `0 ∉ S` is needed in (3.94): in `ℕ` with `S = {0}` one would have `μ_S(0) = 1`, `μ_S(n) = −1` for
+  `n ≥ 1`, the left side `x/(1 − x)` and the right side `2x/(1 − x)`.
 - `k = 1`: `f_(m,1) = q^(m choose 2)` and the identity is
   `Σ_(i=1)^n (−1)^(i−1) q^(i choose 2) [n i]_q = 1`, Gauss's alternating sum.
 - `k = 2`, `n = 3`: `f_(1,2) = f_(2,2) = 1`, `f_(3,2) = q + q²` (`1 3 2`, `2 3 1` in one-line
@@ -699,9 +708,10 @@ its *Needs:* line.
 ## Downstream consumers
 
 FiniteGroupInvariants §5.1 uses the interval form of the crosscut theorem of §3.2 for subgroup
-lattices. TuttePolynomialAndArrangements does not use this roadmap: it finds the characteristic
-polynomial of the braid arrangement by counting points, and the result agrees with the partition
-identity of §3.3.
+lattices. ExponentialStructuresAndPartitionLattice §2.1 uses the unit criterion of §1.2 for the
+multiplicative functions on partition lattices. TuttePolynomialAndArrangements does not use this
+roadmap: it finds the characteristic polynomial of the braid arrangement by counting points, and the
+result agrees with the partition identity of §3.3.
 
 ## Scope and ownership
 
@@ -727,12 +737,12 @@ not a join of atoms (MobiusFunctionsOfLattices Layers 1–5); gradings, the latt
 partitions, rank-generating functions, geometric lattices and Rota's strict sign theorem for them
 (GradedPosetsAndGeometricLattices); Möbius inversion with finite principal ideals and its converse
 (SymbolicMethodAndCombinatorialClasses §1.4); rank-selected subposets of finite graded posets,
-their flag vectors and (3.54), labelled posets, `(P, γ)`-partitions and the order polynomial
-(LabelledPosetsAndRankSelection); the periodic descent classes at `q = 1` for `k ∣ n`
-(WordAndPermutationStatistics §2.5); subspace and flag counts over `F_q`
-(MatricesOverFiniteFields §§1.1–1.2); exponential structures and multiplicative functions on the
-partition lattice (ExponentialStructuresAndPartitionLattice); hyperplane arrangements
-(TuttePolynomialAndArrangements); differential posets (DifferentialPosets).
+their flag vectors and (3.54), and the order polynomials of `(P, γ)`-partitions
+(LabelledPosetsAndRankSelection); labelled posets and `(P, γ)`-partitions (SymmetricFunctions §5.2);
+the periodic descent classes at `q = 1` for `k ∣ n` (WordAndPermutationStatistics §2.5); subspace
+and flag counts over `F_q` (MatricesOverFiniteFields §§1.1–1.2); exponential structures and
+multiplicative functions on the partition lattice (ExponentialStructuresAndPartitionLattice);
+hyperplane arrangements (TuttePolynomialAndArrangements); differential posets (DifferentialPosets).
 
 Outside this roadmap: the graph poset of EC1 Example 3.18.3(e); homotopy and homology of order
 complexes and crosscut complexes, shellability and Cohen–Macaulay posets.
@@ -802,7 +812,7 @@ complexes and crosscut complexes, shellability and Cohen–Macaulay posets.
 
 ### From TauCetiRoadmap.LabelledPosetsAndRankSelection
 
-- §3.1: rank-selected subposets `P_S` and (3.54), `β(S) = −(−1)^#S μ(0̂, 1̂)` in `\widehat{P_S}`;
+- §3.1: rank-selected subposets `P_S` and (3.54), `β(S) = −(−1)^#S μ(0̂, 1̂)` in `P̂_S`;
   §3.2: `β(S) = β_n(S)` for the Boolean lattice; §3.3: `β(S) = Σ_(D(w) = S) Q^(inv w)` for the
   subspace lattice over a field with `Q` elements: §4.5.
 
@@ -855,8 +865,8 @@ it is not a dependency of Tau Ceti, so §3.2 remains a target.
 - [Stanley 1976] R. P. Stanley, *Binomial posets, Möbius inversion, and permutation enumeration*,
   J. Combin. Theory Ser. A 20 (1976), 336–356.
 - [Ehrenborg–Readdy 2007] R. Ehrenborg and M. A. Readdy, *Classification of the factorial
-  functions of Eulerian binomial and Sheffer posets*, J. Combin. Theory Ser. A 114 (2007), 339–359
-  <!-- UNVERIFIED: journal pages -->; arXiv:math/0503303: (1.1), (2.1), §2 (binomial posets, the
+  functions of Eulerian binomial and Sheffer posets*, J. Combin. Theory Ser. A 114 (2007), 339–359;
+  arXiv:math/0503303: (1.1), Definition 2.1, (2.1), §2 (binomial posets, the
   butterfly poset).
 - [Ardila] F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in
   M. Bóna (ed.), *Handbook of Enumerative Combinatorics*, CRC Press, 2015, 3–172;
@@ -866,11 +876,10 @@ it is not a dependency of Tau Ceti, so §3.2 remains a target.
   IAS/Park City Math. Ser. 13, Amer. Math. Soc., 2007, 497–615; arXiv:math/0602226:
   Prop. 1.2.1, Exercise 1.2.3, Prop. 1.2.6 (Philip Hall's theorem), §3.4.
 - [Kung–Rota–Yan] J. P. S. Kung, G.-C. Rota and C. H. Yan, *Combinatorics: The Rota Way*, Cambridge
-  University Press, 2009, pp. 106–107 and 121 <!-- UNVERIFIED -->.
+  University Press, 2009.
 - [Aigner] M. Aigner, *Combinatorial Theory*, Grundlehren der mathematischen Wissenschaften 234,
-  Springer, 1979, Chapter IV (incidence functions).
-- M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007, Thm.
-  5.5, p. 194 <!-- UNVERIFIED: content of the theorem -->.
+  Springer, 1979 (incidence functions).
+- M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007.
 - [Greene 1973] C. Greene, *On the Möbius algebra of a partially ordered set*, Advances in Math. 10
   (1973), 177–187.
 - R. P. Stanley's EC formalized in Lean 4 by Axiom Math,

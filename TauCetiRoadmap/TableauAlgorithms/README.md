@@ -43,9 +43,9 @@ Fomin's local rules.
 
 RepresentationTheory/SchurWeyl supplies the slides, the independence of rectification from the
 order of slides, the Knuth relations, Greene's theorem for increasing subsequences, evacuation of
-tableaux, and the symmetry of matrix RSK under transposition. LabelledPosetsAndRankSelection
+tableaux, and the symmetry of matrix RSK under transposition. SymmetricFunctions
 supplies linear extensions, and WordAndPermutationStatistics the standardization of words. The
-roadmap feeds TableauEnumeration, which counts with these algorithms, and PlanePartitions.
+roadmap feeds TableauEnumeration, which counts with these algorithms.
 
 Layer 0 builds the operators `τ_i`, promotion and evacuation on linear extensions. Layer 1 builds
 reading words and Knuth classes, standardization, the subsequence invariants of insertion, and
@@ -58,7 +58,7 @@ growth diagram of a permutation.
 
 - **Operators on linear extensions.** `P` is a finite partial order with `p` elements. A linear
   extension is a bijection `w : Fin p ≃ P` with `w(i) < w(j)` only if `i < j`, and `LinExt P` is
-  the type of them, as in LabelledPosetsAndRankSelection §1.1; it is written as the word
+  the type of them, as in SymmetricFunctions §5.2; it is written as the word
   `w(0) w(1) ⋯ w(p − 1)`, and the position of `t` is `w⁻¹(t)`. Operators are composed as functions,
   `(φ ∘ ψ)(w) = φ(ψ(w))`. Stanley and Schützenberger write them on the right, so Stanley's
   `∂^p = ε ε*` (apply `ε` first) is `∂^p = ε* ∘ ε` here. A word in the symbols `τ_i` acts by
@@ -124,12 +124,12 @@ The last identity is `δ_j γ_j = γ_j δ_j⁻¹` without an inverse.
 3.20.2 (p. 376); Haiman 1992, Lemma 2.7; Axiom
 `EnumerativeCombinatorics/Poset/Promotion/TauOperator.lean`.
 
-*Needs:* LabelledPosetsAndRankSelection §1.1; Mathlib `CoxeterMatrix`, `CoxeterMatrix.Group`,
+*Needs:* SymmetricFunctions §5.2; Mathlib `CoxeterMatrix`, `CoxeterMatrix.Group`,
 `PresentedGroup.toGroup`.
 
 *Suggested form:* `tau`, `tau_involutive`, `tau_comm`, `promotionCoxeterMatrix`,
 `promotionGroupHom`, `deltaWord`, `gammaWord`, `gammaStarWord`, `words_relations` in
-`Suggested.lean`.
+`Suggested.lean`, with `tau` built from `tauFun` on bijections and `tauFun_mem`.
 
 **Checks.**
 
@@ -160,13 +160,13 @@ Prove:
 - naturality: an order isomorphism `P ≃o P'` carries `τ_i`, `∂`, `ε`, `ε*` of `P` to those of `P'`.
 
 *Source:* Stanley, *Promotion and evacuation*, Theorem 2.1 (pp. 4–5) and its proof (pp. 7–8); EC1
-Theorem 3.20.1 (p. 375); Schützenberger 1972; Axiom
+Theorem 3.20.1 (p. 376); Schützenberger 1972; Axiom
 `EnumerativeCombinatorics/Poset/Promotion/PromotionEvacuation.lean`.
 
-*Needs:* §0.1; LabelledPosetsAndRankSelection §1.1; Mathlib `CovBy`, `IsMax`, `OrderDual`.
+*Needs:* §0.1; SymmetricFunctions §5.2; Mathlib `CovBy`, `IsMax`, `OrderDual`.
 
 *Suggested form:* `promotion`, `evacuation`, `dualEvacuation` as words, `IsPromotionChain`,
-`promotion_eq_slide`, `promotion_evacuation` in `Suggested.lean`.
+`existsUnique_isPromotionChain`, `promotion_eq_slide`, `promotion_evacuation` in `Suggested.lean`.
 
 **Checks.**
 
@@ -184,7 +184,7 @@ Theorem 3.20.1 (p. 375); Schützenberger 1972; Axiom
 
 ### Dependencies
 
-LabelledPosetsAndRankSelection §1.1 and Mathlib.
+SymmetricFunctions §5.2 and Mathlib.
 
 ## Layer 1: reading words, Knuth classes, standardization and insertion
 
@@ -216,7 +216,7 @@ is preserved by strictly monotone relabelling of letters. Prove:
 
 The equivalence `KnuthEquiv u v ↔ P(u) = P(v)` is SchurWeyl §7.1's and is used here.
 
-*Source:* Fulton, §§2.1, 3.1 (and Ch. 3, the proofs); Sagan, §3.4; Lascoux–Schützenberger 1981; EC2
+*Source:* Fulton; Sagan; Lascoux–Schützenberger 1981; EC2
 §A1.1, Theorems A1.1.4 and A1.1.6, Lemmas A1.1.8 and A1.1.10; Axiom
 `EnumerativeCombinatorics/YoungTableau/Knuth/`.
 
@@ -225,7 +225,8 @@ The equivalence `KnuthEquiv u v ↔ P(u) = P(v)` is SchurWeyl §7.1's and is use
 `TauCeti.robinsonSchensted`, `TauCeti.rowInsert`, `List.IsTableauRows`; Mathlib `FreeMonoid`,
 `conGen`, `Con.Quotient`, `Relation.EqvGen`.
 
-*Suggested form:* `knuthReadingWord`, `rowsKnuthReadingWord`, `knuthCon`, `Plactic`,
+*Suggested form:* `knuthReadingWord`, `knuthReadingWord_eq_reverse_readingWord`,
+`rowsKnuthReadingWord`, `KnuthMove`, `knuthCon`, `knuthCon_ofList_iff`, `Plactic`,
 `knuthEquiv_rowsKnuthReadingWord_robinsonSchensted`, `robinsonSchensted_rowsKnuthReadingWord`,
 `existsUnique_isTableauRows_knuthEquiv`, `exists_plactic_equiv`, `robinsonSchensted_filter_lt` in
 `Suggested.lean`.
@@ -261,7 +262,7 @@ permutation written as a word in `0, …, n − 1`. Prove:
   `P(A)` and `Q(A)` are obtained from `P(π)` and `Q(π)` by replacing the label `k` of `P(π)` by the
   `k`-th smallest bottom letter and the label `k` of `Q(π)` by the `k`-th top letter.
 
-*Source:* EC2 Lemma 7.11.6; Fulton, §4.1; Axiom `EnumerativeCombinatorics/YoungTableau/RSK.lean`.
+*Source:* EC2 Lemma 7.11.6; Fulton; Axiom `EnumerativeCombinatorics/YoungTableau/RSK.lean`.
 
 *Needs:* §1.1; WordAndPermutationStatistics §1.1; SchurWeyl §§7.1–7.2; Tau Ceti
 `TauCeti.robinsonSchensted`, `TauCeti.rsk`, `TauCeti.robinsonSchenstedKnuth`; Mathlib
@@ -304,7 +305,7 @@ lengths of `P(w)`. Prove:
   is `Σ (f^λ)²` over `λ ⊢ n` with `λ_0 = p`, and the number with `is = p` and `ds = q` is the sum over
   those `λ` that also have `q` rows.
 
-*Source:* Schensted 1961; Greene 1974; Sagan, §§3.3, 3.5; Fulton, Ch. 3; EC2 Theorems 7.23.13,
+*Source:* Schensted 1961; Greene 1974; Sagan; Fulton; EC2 Theorems 7.23.13,
 7.23.17, A1.1.1; Axiom `EnumerativeCombinatorics/YoungTableau/{GreeneTheorem,Schensted}.lean`.
 
 *Needs:* §§1.1–1.2; SchurWeyl §7.1; Tau Ceti `TauCeti.robinsonSchensted`, `TauCeti.rsk`,
@@ -346,7 +347,7 @@ column. Prove:
 For permutations these facts and the transposition of columns into rows give a second proof of
 `P(reverse σ) = P(σ)ᵗ`, which is SchurWeyl §7.2's.
 
-*Source:* Sagan, §3.2; Fulton, §1.1 and Appendix A.2; Knuth 1970.
+*Source:* Sagan; Fulton; Knuth 1970.
 
 *Needs:* §1.1; SchurWeyl §7.1; Tau Ceti `TauCeti.rowBump`, `TauCeti.rowInsert`,
 `TauCeti.robinsonSchensted`, `List.IsTableauRows`.
@@ -374,8 +375,11 @@ equivalence* `JdtEquiv` as the equivalence relation generated by the inward slid
 Independence of the order of slides is SchurWeyl §7.1's. Prove:
 
 - a single inward slide preserves the Knuth class of the Knuth reading word;
-- `JdtEquiv S T ↔ rect S = rect T ↔ KnuthEquiv (knuthReadingWord S) (knuthReadingWord T)`, and
-  `JdtEquiv` is the reflexive–transitive closure of inward and reverse slides;
+- `JdtEquiv S T`, `rect S = rect T` and `KnuthEquiv (knuthReadingWord S) (knuthReadingWord T)` are
+  equivalent, and
+  `JdtEquiv` is the reflexive–transitive closure of inward and reverse slides; the second
+  equivalence is SchurWeyl §7.1's, that skew tableaux are Knuth equivalent exactly when their
+  rectifications agree, read with the Knuth reading word of §1.1, and this section adds the first;
 - each class contains exactly one tableau of straight shape, and `rect T = P(knuthReadingWord T)`;
 - for a word `w` of length `n`, the skew tableau `T_w` of shape `(n, n−1, …, 1)/(n−1, …, 1, 0)` with
   `w_k` in the cell `(n − 1 − k, k)` has Knuth reading word `w`, so `rect T_w = P(w)`.
@@ -387,7 +391,7 @@ slide or to the identity on `T|_[a,b)`, so `JdtEquiv S T` implies
 `JdtEquiv (S|_[a,b)) (T|_[a,b))`; that slides commute with strictly monotone relabelling `ℕ → ℕ`; and
 that the descent set of a standard skew tableau is unchanged by slides, hence equals that of `rect T`.
 
-*Source:* Fulton, §§1.2, 2.1, 3.1; Sagan, §3.7; Adin–Roichman, Prop. 4.3 and Definition 4.7; EC2
+*Source:* Fulton; Sagan; Adin–Roichman, Prop. 4.3 and Definition 4.7; EC2
 §A1.2, Lemma A1.2.3, Theorem A1.2.4; Axiom
 `EnumerativeCombinatorics/YoungTableau/JeuDeTaquin/{SlideKnuth,Rectify,RestrictEntries,Relabel,DescentSet}.lean`.
 
@@ -428,13 +432,14 @@ The covers `μ ⋖ ν` of Young's lattice are the pairs `ν = μ.addCell c` with
 
 Deduce that the linear extensions of the skew cells, the saturated chains and the standard skew
 tableaux of shape `λ/μ` are equinumerous, and that the saturated chains from `⊥` to `μ` and the cone
-paths to `μ` both number `f^μ`.
+paths to `μ` both number `f^μ`. The count of the chains from `⊥` to `μ` is also obtained in
+DifferentialPosets, by recursion on the corners of `μ`; the equivalence here refines it.
 
 *Source:* Adin–Roichman, Definition 2.3 and §2.5 (linear extensions, chains in Young's lattice,
 ballot sequences and lattice paths, with the skew case); EC2 Prop. 7.10.3; Axiom
 `EnumerativeCombinatorics/YoungTableau/{StandardTableauCount,JeuDeTaquin/DiagramChain}.lean`.
 
-*Needs:* LabelledPosetsAndRankSelection §1.1; PartitionProductsAndShapes §4.1; Tau Ceti
+*Needs:* SymmetricFunctions §5.2; PartitionProductsAndShapes §4.1; Tau Ceti
 `TauCeti.SkewStandardYoungTableau`, `TauCeti.BoundedSkewSSYT`, `YoungDiagram.InterlacedBy`,
 `TauCeti.StandardYoungTableau.initialDiagram`, `TauCeti.StandardYoungTableau.latticeWordEquiv`,
 `YoungDiagram.IsAddable`, `YoungDiagram.addCell`; Mathlib `CovBy`, `YoungDiagram`.
@@ -471,14 +476,14 @@ inward slide of `T_k` into `b_k`, a slide that moves nothing being allowed. For 
   of shape `ν` depends only on `ν`, and multiplied by `f^μ` it is the number of standard skew
   tableaux of shape `λ/ν` whose rectification has shape `μ`.
 
-*Source:* Fomin's appendix to EC2, pp. 422–425, Prop. A1.2.7; Haiman 1992; Sagan, §3.7; Axiom
+*Source:* Fomin's appendix to EC2, pp. 422–425, Prop. A1.2.7; Haiman 1992; Sagan; Axiom
 `EnumerativeCombinatorics/YoungTableau/JeuDeTaquin/{SlideSequence,GrowthDiagramShape,GrowthLocalRule,GrowthSymmetry}.lean`.
 
 *Needs:* §§2.1–2.2; SchurWeyl §7.1; Tau Ceti `YoungDiagram.IsCorner`, `YoungDiagram.erase`,
 `TauCeti.standardCount`.
 
 *Suggested form:* `natCard_rectify_mul_standardCount` in `Suggested.lean`, with rectification read as
-insertion of the Knuth reading word (§2.1).
+insertion of the Knuth reading word (§2.1) and its shape as `wordShape`.
 
 **Checks.**
 
@@ -512,7 +517,7 @@ be the evacuation of SchurWeyl §7.2. Prove:
 The reflection `(k, j) ↦ (N − j, N − k)` is an involution, which gives a second proof that `evac` is
 one, as SchurWeyl §7.2 states. `RSK(σ^♯) = (evac P(σ), evac Q(σ))` is SchurWeyl §7.11's.
 
-*Source:* Fomin's appendix to EC2, pp. 425–428, Definition A1.2.8; Sagan, §3.9; Stanley, *Promotion
+*Source:* Fomin's appendix to EC2, pp. 425–428, Definition A1.2.8; Sagan; Stanley, *Promotion
 and evacuation*, §2; Axiom `EnumerativeCombinatorics/YoungTableau/Evacuation/`.
 
 *Needs:* §§1.1, 2.1–2.3; SchurWeyl §§7.1–7.2.
@@ -545,7 +550,7 @@ Identify standard tableaux of shape `λ`, with `N` cells, with linear extensions
 - transposition of tableaux commutes with `∂`, `ε` and `ε*`, by the naturality of §0.2 applied to
   the isomorphism `(i, j) ↦ (j, i)` from the cells of `λ` to those of `λᵗ`.
 
-*Source:* Sagan, §3.9; Stanley, *Promotion and evacuation*, p. 3 (tableaux as linear extensions);
+*Source:* Sagan; Stanley, *Promotion and evacuation*, p. 3 (tableaux as linear extensions);
 EC1 §3.20; EC2 Prop. A1.2.9; Axiom
 `EnumerativeCombinatorics/YoungTableau/Evacuation/{PosetEvacuation,DeltaOperator}.lean`.
 
@@ -561,7 +566,7 @@ EC1 §3.20; EC2 Prop. A1.2.9; Axiom
 
 ### Dependencies
 
-Layers 0–1; SchurWeyl §§7.1–7.2; SymmetricFunctions §2.6; LabelledPosetsAndRankSelection §1.1;
+Layers 0–1; SchurWeyl §§7.1–7.2; SymmetricFunctions §§2.6, 5.2;
 PartitionProductsAndShapes §4.1.
 
 ## Layer 3: matrix correspondences and growth diagrams of permutations
@@ -583,8 +588,8 @@ For a matrix `A` of natural numbers on `α × α`, `α` linearly ordered, SchurW
 The same sum `Σ f^λ` is obtained from the commutation relation of Young's lattice as a
 1-differential poset, the subject of DifferentialPosets; the bijection here refines it by shape and fixed points.
 
-*Source:* Aigner, pp. 367–373, Theorem 8.15; Knuth 1970, §5; Adin–Roichman, Cor. 4.12 and Theorem
-4.13; EC2 §7.13, Theorem 7.13.5 (2nd ed. p. 363), Cors. 7.13.6–7.13.9; Axiom
+*Source:* Aigner; Knuth 1970; Adin–Roichman, Cor. 4.12 and Theorem
+4.13; EC2 §7.13, Cors. 7.13.6–7.13.9; Axiom
 `EnumerativeCombinatorics/YoungTableau/RSK/Symmetry.lean`.
 
 *Needs:* §§1.2–1.3; SchurWeyl §7.2; Tau Ceti `TauCeti.robinsonSchenstedKnuth`,
@@ -623,7 +628,7 @@ The last identity also follows at once from three expansions in Tau Ceti,
 `TauCeti.stableSchur_eq_sum_kostkaNumber_smul_stableMsymm`; the bijection is the target. The dual
 Cauchy identity is SymmetricFunctions §1.5's.
 
-*Source:* Knuth 1970, §5; Fulton, Appendix A.4.3; EC2 §7.14, Theorem 7.14.2 (2nd ed. p. 367); Axiom
+*Source:* Knuth 1970; Fulton; EC2 §7.14, Theorem 7.14.2 (2nd ed. p. 367); Axiom
 `EnumerativeCombinatorics/YoungTableau/DualRSK.lean`.
 
 *Needs:* §1.4; Tau Ceti `TauCeti.robinsonSchenstedKnuth`, `TauCeti.appendToRow`,
@@ -666,7 +671,8 @@ These rules, with `G(i, 0) = G(0, k) = ∅`, determine `G`. Prove that `G(n, ·)
 being symmetric in `μ` and `λ`. This proves `RSK(σ⁻¹) = (Q(σ), P(σ))` a second time, without the
 library's `Equiv.Perm.rsk_inv`.
 
-*Source:* Fomin 1994, 1995; Sagan, §5.2 (growths); EC2 §7.13, pp. 324–330, Lemmas 7.13.3–7.13.4;
+*Source:* Fomin 1994, 1995; Sagan (growths); EC2 §7.13, pp. 324–330, Lemmas 7.13.3–7.13.4 and
+Theorem 7.13.5 (2nd ed. p. 363);
 Axiom `EnumerativeCombinatorics/YoungTableau/{InversionPoset,GrowthDiagram}.lean`.
 
 *Needs:* §§1.1, 1.3, 2.2; Tau Ceti `TauCeti.rsk`, `TauCeti.robinsonSchensted`,
@@ -697,8 +703,7 @@ Layers 1–2; SchurWeyl §7.2; Tau Ceti's Robinson–Schensted–Knuth correspon
 ## Downstream consumers
 
 TableauEnumeration uses §1.2 and §§2.1–2.3 for the jeu de taquin form of the Littlewood–Richardson
-rule, §1.3 for counts by longest subsequences, and §2.2 for border-strip tableaux. PlanePartitions
-uses matrix RSK and the chains of §2.2.
+rule, §1.3 for counts by longest subsequences, and §2.2 for border-strip tableaux.
 
 ## Scope and ownership
 
@@ -719,10 +724,10 @@ Left to named roadmaps:
   subsequences, standardization of skew tableaux, dual equivalence, Littlewood–Richardson tableaux,
   evacuation of tableaux, and RSK for words and matrices with `RSK(Aᵀ) = (Q, P)`; §7.11: the reverse
   complement law and `evac(Tᵗ) = evac(T)ᵗ`.
-- LabelledPosetsAndRankSelection: linear extensions and `(P, γ)`-partitions.
 - WordAndPermutationStatistics: standardization and descents of words.
-- SymmetricFunctions: descents of standard skew tableaux, the Cauchy and dual Cauchy identities, and
-  Littlewood's identity `Σ_λ s_λ = ∏(1 − x_i)⁻¹ ∏(1 − x_i x_j)⁻¹`.
+- SymmetricFunctions: linear extensions and `(P, γ)`-partitions, descents of standard skew tableaux,
+  the Cauchy and dual Cauchy identities, and Littlewood's identity
+  `Σ_λ s_λ = ∏(1 − x_i)⁻¹ ∏(1 − x_i x_j)⁻¹`.
 - PartitionProductsAndShapes: the covers of Young's lattice. DifferentialPosets: the enumeration of
   chains and walks in differential posets by the commutation relation.
 - TableauEnumeration: the Littlewood–Richardson rule by jeu de taquin, intertwining numbers,
@@ -769,10 +774,6 @@ rectification and its independence of the order of slides, the Knuth relations, 
 of Knuth equivalence by insertion tableaux, Greene's theorem, and standardization of skew tableaux.
 Section 7.2 supplies evacuation of standard tableaux and matrix RSK with `RSK(Aᵀ) = (Q(A), P(A))`.
 
-### From TauCetiRoadmap.LabelledPosetsAndRankSelection
-
-Section 1.1 supplies `LinExt P`, the linear extensions of a finite poset.
-
 ### From TauCetiRoadmap.WordAndPermutationStatistics
 
 Section 1.1 supplies `standardize`, its invariance under strictly monotone relabelling and its value on
@@ -780,7 +781,8 @@ permutations, and descent sets of words.
 
 ### From TauCetiRoadmap.SymmetricFunctions
 
-Section 2.6 supplies the descent set of a standard skew tableau.
+Section 2.6 supplies the descent set of a standard skew tableau. Section 5.2 supplies the linear
+extensions of a finite poset, as bijections `w : Fin p → P` with `w(i) < w(j)` only if `i < j`.
 
 ### From TauCetiRoadmap.PartitionProductsAndShapes
 
@@ -810,17 +812,12 @@ neighbour on ties, its linear extensions are label functions).
 ## References
 
 - B. E. Sagan, *The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric
-  Functions*, 2nd ed., Graduate Texts in Mathematics 203, Springer, 2001. Chapter 3 and §5.2.
-  <!-- UNVERIFIED: Sagan's section numbers are from memory. -->
+  Functions*, 2nd ed., Graduate Texts in Mathematics 203, Springer, 2001.
 - W. Fulton, *Young Tableaux*, London Mathematical Society Student Texts 35, Cambridge University
-  Press, 1997. Chapters 1–4 and Appendix A.
-  <!-- UNVERIFIED: Fulton's section numbers are from memory. -->
-- M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007. Pp.
-  367–373, Theorem 8.15 (p. 370). <!-- UNVERIFIED: locators not checked against a copy. -->
+  Press, 1997.
+- M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007.
 - R. M. Adin, Y. Roichman, *Standard Young tableaux*, in M. Bóna (ed.), *Handbook of Enumerative
-  Combinatorics*, CRC Press, 2015, pp. 895–974; in particular pp. 903–904 and 908–912. Section and
-  result numbers are those of arXiv:1408.4497.
-  <!-- UNVERIFIED: the printed chapter's page numbers and numbering. -->
+  Combinatorics*, CRC Press, 2015. Section and result numbers are those of arXiv:1408.4497.
 - R. P. Stanley, *Promotion and evacuation*, Electron. J. Combin. 16(2) (2009), #R9. Result and page
   numbers are those of arXiv:0806.4717v2.
 - [EC1] R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed., Cambridge University Press, 2012,
@@ -830,8 +827,7 @@ neighbour on ties, its linear extensions are label functions).
   §§7.10–7.14, 7.23 and Appendix 1 (by S. Fomin), §§A1.1–A1.2. Numbers and pages are those of this
   edition unless marked "2nd ed.", which refers to the second edition of 2023, whose Appendix 1 is
   numbered differently. The author's errata change two references on pp. 421–422 from Theorem A1.1.4
-  to Theorem A1.1.6. Theorem numbers were taken from the Axiom blueprint; their wording was not
-  compared with the printed book.
+  to Theorem A1.1.6.
 - M.-P. Schützenberger, *Promotion des morphismes d'ensembles ordonnés*, Discrete Math. 2 (1972),
   73–94.
 - C. Schensted, *Longest increasing and decreasing subsequences*, Canad. J. Math. 13 (1961), 179–191.

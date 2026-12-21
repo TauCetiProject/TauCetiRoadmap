@@ -352,6 +352,8 @@ Layer 1; Tau Ceti Weisner theorem; Mathlib `Setoid`.
 Let `L` be a locally finite lattice and `s ≤ u < t` such that every atom of `[s, t]` is below
 `u`. Then `μ(s, t) = 0`.
 
+Tau Ceti's `TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero` gives the case `s = ⊥`.
+
 *Route.* (Proved here; [EC1, Cor. 3.9.5], second sentence, and [Ardila, §4.5.4, (22)], there
 derived from the crosscut theorem.) Induction on the number of elements of `[s, t]`, for all `s`,
 `u`, `t`. First `u ≠ s`: `[s, t]` is finite with `s < t`, so it has an atom (a minimal element of
@@ -457,7 +459,7 @@ labels.
 
 *Route.* (Proved here, after [EC1, (3.54)]; the case `S = [n − 1]` of [Wachs, §3.4].) For `n = 0`,
 `0̂ = 1̂`, both sides are `1`: the one maximal chain has the empty word, with empty descent set
-`[n − 1] = ∅`. Let `n ≥ 1`. EulerianPosetsAndCdIndex 1.1 (`eval_zetaPoly`) at `m = 1` gives
+`[n − 1] = ∅`. Let `n ≥ 1`. EulerianPosetsAndCdIndex §1.1 (`eval_zetaPoly`) at `m = 1` gives
 `μ_ℚ(0̂, 1̂) = Z(0̂, 1̂; −1) = ∑_k c_k(0̂, 1̂) ((−1) choose k)`, where `c_k` counts chains of length
 `k` from `0̂` to `1̂`; here `μ_ℚ` is the rational Möbius function, and `μ_ℚ = μ` because the integer
 values satisfy Mathlib's defining recurrence (`IncidenceAlgebra.mu_apply`) in `ℚ` too. Evaluating
@@ -468,7 +470,7 @@ values satisfy Mathlib's defining recurrence (`IncidenceAlgebra.mu_apply`) in `�
 `μ(0̂, 1̂) = ∑_{T ⊆ [n−1]} (−1)^(#T + 1) α(T)`, and
 `(−1)^n μ(0̂, 1̂) = ∑_T (−1)^(n − 1 − #T) α(T) = β([n − 1])`. Now apply 6.1 with `S = [n − 1]`.
 
-*Needs:* 6.1; EulerianPosetsAndCdIndex 1.1 (`eval_zetaPoly`, `zetaPoly`, `numChains`);
+*Needs:* 6.1; EulerianPosetsAndCdIndex §1.1 (`eval_zetaPoly`, `zetaPoly`, `numChains`);
 Mathlib `IncidenceAlgebra.mu_apply`, `Ring.descPochhammer_eq_factorial_smul_choose`.
 
 **Checks.**
@@ -529,7 +531,7 @@ gives the claim.
 
 ### Dependencies
 
-EulerianPosetsAndCdIndex (1.1, 1.2); Mathlib `LowerSet`, `Set.ncard`,
+EulerianPosetsAndCdIndex §§1.1 and 1.2; Mathlib `LowerSet`, `Set.ncard`,
 `Finset.sum_powerset_neg_one_pow_card`, `Ring.descPochhammer_eq_factorial_smul_choose`.
 
 ## Scope and ownership
@@ -541,8 +543,11 @@ EulerianPosetsAndCdIndex (1.1, 1.2); Mathlib `LowerSet`, `Set.ncard`,
   isomorphic intervals, of semimodular, subspace, partition or distributive lattices, and no
   R-labelings.
 - Tau Ceti owns Weisner's theorem (`IncidenceAlgebra.sum_filter_sup_eq_mu_eq_zero`),
-  used here, and the Möbius function of the lattice of noncrossing partitions
-  (`TauCeti.NoncrossingPartition.mu_bot_top`), a different lattice from that of Layer 4.
+  used here; P. Hall's theorem (`TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero`), that
+  `μ(⊥, x) ≠ 0` in a locally finite join-semilattice with `⊥` only if `x` is the supremum of a
+  finite set of atoms, which is 5.1 for `s = ⊥`; and the Möbius function of the lattice of
+  noncrossing partitions (`TauCeti.NoncrossingPartition.mu_bot_top`), a different lattice from that
+  of Layer 4.
 - EulerianPosetsAndCdIndex owns the zeta polynomial and Hall's theorem (its 1.1) and the
   flag f- and h-vectors (its 1.2), which Layer 6 uses; it lists R-labelings and rank-selected
   Möbius invariants of distributive lattices [EC1, §3.13–3.14] as not treated there, and Layer 6
@@ -559,8 +564,8 @@ EulerianPosetsAndCdIndex (1.1, 1.2); Mathlib `LowerSet`, `Set.ncard`,
 - The grading of the lower sets of a finite poset by cardinality and the decomposition of an
   interval of partitions on `Setoid` are proved here, in 6.3 and in the route of 4.1. The lattice
   structure on `Finpartition` and its grading belong to GradedPosetsAndGeometricLattices (its 1.2),
-  and the interval decomposition on `Finpartition` to ExponentialStructuresAndPartitionLattice (its
-  1.1).
+  and the interval decomposition on `Finpartition`, with a `Setoid` form stated as a target of its
+  own, to ExponentialStructuresAndPartitionLattice (its 1.1).
 - IncidenceAlgebrasAndBinomialPosets owns the Möbius algebra and the crosscut theorem [EC1,
   Thm. 3.9.2, Cor. 3.9.4] (its 3.1–3.2), the identity
   `∑_π μ(0̂, π) x^(#π) = x (x − 1) ⋯ (x − n + 1)` for partitions [EC1, (3.38)] (its 3.3), and the

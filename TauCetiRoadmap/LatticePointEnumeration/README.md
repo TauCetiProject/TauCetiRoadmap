@@ -83,13 +83,12 @@ and the Birkhoff polytope.
 - **Triangulations.** A triangulation of a cone `C` is a Tau Ceti fan `Φ : TauCeti.Toric.Fan i`
   all of whose cones are simplicial (`PointedCone.IsSimplicial`) and whose support
   `TauCeti.Toric.Fan.support` is `C` (§1.2). No separate triangulation structure is introduced.
-- **Polytopes.** Polytopes live in `ι → ℝ`. A polytope is the convex hull of a finite set, the
-  shape of Mathlib's `IsPolytope` (Mathlib PR #42647); a rational polytope is the convex hull of a
-  finite set of rational points, and a lattice polytope that of a finite set of integer points.
-  The vertices of `P` are `Set.extremePoints ℝ P`, its relative interior is
-  `intrinsicInterior ℝ P`, and its dimension is `Module.finrank ℝ (affineSpan ℝ P).direction`,
-  used only for `P ≠ ∅`. For `m ∈ ℕ`, `mP` is the pointwise scaling `(m : ℝ) • P`, so `0P = {0}`
-  for nonempty `P`.
+- **Polytopes.** Polytopes live in `ι → ℝ`. A polytope is the convex hull of a finite set; a
+  rational polytope is the convex hull of a finite set of rational points, and a lattice polytope
+  that of a finite set of integer points. The vertices of `P` are `Set.extremePoints ℝ P`, its
+  relative interior is `intrinsicInterior ℝ P`, and its dimension is
+  `Module.finrank ℝ (affineSpan ℝ P).direction`, used only for `P ≠ ∅`. For `m ∈ ℕ`, `mP` is the
+  pointwise scaling `(m : ℝ) • P`, so `0P = {0}` for nonempty `P`.
 - **Counts.** Counts are `Nat.card` of subtypes, with finiteness proved, not assumed. The counts
   `L_P(m)`, `L_(relint P)(m)` and `H_n(r)` are defined for every `m, r ≥ 0`.
 - **Möbius functions and gradings.** Möbius functions are Mathlib's `IncidenceAlgebra.mu ℤ`.
@@ -165,8 +164,7 @@ at the primitive generators of all rays, applied to the complex of the fan of fa
 its support is `C` by `TauCeti.Toric.Fan.support_ofCone`.
 
 *Source:* EC1 §4.5, pp. 550–551, Lemma 4.5.1; Beck–Robins Thm 3.1, p. 60 (for polytopes, no
-new vertices); Barvinok Ch. 16, pp. 137–148 <!-- UNVERIFIED: Barvinok's treatment of
-triangulations without new rays inside Ch. 16 -->.
+new vertices).
 
 *Needs:* §1.1; ConeComplexesAndSubdivisions §§1.4, 2.1, 8.1; Tau Ceti `TauCeti.Toric.Fan`,
 `TauCeti.Toric.Fan.support`, `TauCeti.Toric.Fan.support_ofCone`, `TauCeti.Toric.Fan.ofCone`,
@@ -186,7 +184,8 @@ triangulations without new rays inside Ch. 16 -->.
 
 For a triangulation `Φ` of a toric cone `C` of dimension `d`, let `Γ̂ = WithTop Φ.cones`, ordered
 by inclusion with a top `1̂` adjoined; it is finite, hence locally finite. A cone `σ` of `Φ` is a
-boundary cone if `σ ⊆ ∂C`, and an interior cone otherwise. Prove (EC1 Lemma 4.5.2):
+boundary cone if `σ ⊆ ∂C`, and an interior cone otherwise. Prove (EC1 Lemma 4.5.2,
+which has no lettered parts; the letters are those of this section):
 - (a) `Γ̂` is graded of rank `d + 1`: the grade `dim σ` on `Φ` and `d + 1` at `1̂` is a
   `GradeMinOrder ℕ Γ̂` instance whose only maximal element `1̂` has grade `d + 1`; every maximal
   chain has `d + 2` elements;
@@ -249,7 +248,7 @@ an `AddSubmonoid (ι → ℕ)` (`solutionMonoid`), the positive solutions
 Write `E(x)`, `Ē(x)` for `genFun R E_Φ` and `genFun R Ē_Φ`.
 
 *Source:* EC1 §4.5, pp. 548–551; Beck–Robins §§3.2–3.3, pp. 62–67 (rational cones and their integer points);
-Barvinok Ch. 4, pp. 27–39 <!-- UNVERIFIED: statement-level locator in Barvinok Ch. 4 -->.
+Barvinok Ch. 4, pp. 27–39.
 
 *Needs:* §1.1; Mathlib `Matrix.mulVec`, `Matrix.rank`, `Matrix.fromBlocks`,
 `AddSubmonoid.NSMulSaturated`, `Finsupp.equivFunOnFinite`, `MvPowerSeries`.
@@ -326,8 +325,7 @@ family `D(α) = {0}`.
 
 *Source:* EC1 Lemmas 4.5.6, 4.5.7, Cor 4.5.8, Lemma 4.5.12, pp. 553–557; Beck–Robins §3.3,
 Thm 3.5, pp. 66–67 (integer-point transform of a simplicial cone through its half-open
-parallelepiped); Barvinok Ch. 13, pp. 107–120 <!-- UNVERIFIED: statement-level locator in
-Barvinok Ch. 13 -->.
+parallelepiped); Barvinok Ch. 13, pp. 107–120.
 
 *Needs:* §§2.1–2.2; Mathlib `LinearIndependent`, `MvPowerSeries`.
 
@@ -370,7 +368,7 @@ The leastness for `Ē` needs positivity: for `Φ = (0, 0, 1)` the positive solut
 
 *Source:* EC1 Prop 4.5.10, Theorem 4.5.11, pp. 555–557; Beck–Robins Thm 3.5, p. 66 with the
 triangulation of Thm 3.1 (rationality with the ray generators as denominator); Barvinok Ch. 13,
-pp. 107–120 <!-- UNVERIFIED: statement-level locator in Barvinok Ch. 13 -->.
+pp. 107–120.
 
 *Needs:* §§1.2, 2.1–2.2, 3.1; HadamardProductsAndDFiniteSeries §2.3; Tau Ceti
 `TauCeti.Toric.primitiveGenerator`; Mathlib `Irreducible`, `UniqueFactorizationMonoid`.
@@ -409,11 +407,11 @@ Over a field `K`, with the values and the involution `invVars` of SymbolicMethod
   identity `(1 − x^β)(1/x) = −x^(−β)(1 − x^β)` of SymbolicMethodAndCombinatorialClasses §2.4;
 - **EC1 Theorem 4.5.14:** if `E_Φ` is positive and `d = dim C_Φ`, then `Ē(x) = (−1)^d E(1/x)`, that
   is, the value of `Ē` is `(−1)^d` times `invVars` of the value of `E`; route: (4.17), (4.18),
-  Lemma 4.5.13 on each `E_σ`, and Lemma 4.5.2 (c)–(d);
+  Lemma 4.5.13 on each `E_σ`, and §1.3 (c)–(d);
 - **EC1 Cor 4.5.16:** for `E_Φ` positive and `γ : ι → ℤ`, `E(1/x) = (−1)^d x^γ E(x)` iff
   `Ē_Φ = γ + E_Φ` as subsets of `ι → ℤ`.
 
-*Source:* EC1 Lemma 4.5.13, Theorem 4.5.14, Cor 4.5.16, pp. 557–558; Beck–Robins Thm 4.2,
+*Source:* EC1 Lemma 4.5.13, Theorem 4.5.14, Cor 4.5.16, pp. 557–559; Beck–Robins Thm 4.2,
 pp. 90–91 (simplicial cones) and Thm 4.3, p. 92 (rational cones); Stanley, *Combinatorial reciprocity
 theorems* (1974).
 
@@ -444,17 +442,18 @@ For `a : ι → ℤ` let the level of `α` be `L(α) = ∑ aᵢαᵢ`. The gradi
   degree `< ∑ L(β)` when `E_Φ ≠ 0`; and `Ḡ(λ) · ∏_(β ∈ CF)(1 − λ^(L(β)))` is a polynomial of
   degree `≤ ∑ L(β)`; hence `G` and `Ḡ` are rational, with values `sp_a(N)/sp_a(D)` for any
   presentation `N/D` of `E(x)` with `sp_a(D) ≠ 0`;
-- **pole order:** for `E_Φ ≠ 0` and coprime `N, D ∈ ℚ[λ]` with `D(0) ≠ 0` and `G · D = N`,
+- **pole order:** for coprime `N, D ∈ ℚ[λ]` with `D(0) ≠ 0` and `G · D = N`,
   `λ = 1` is a root of `D` of multiplicity exactly `dim C_Φ`, and every root of `D` in `ℂ` has
   multiplicity at most `dim C_Φ`. Route: by §2.2 `G = ∑_σ Ḡ_σ` over the cones of a triangulation;
   by (4.25) `Ḡ_σ(λ) = (∑_(β ∈ D̄_σ) λ^(L(β)))/∏_k (1 − λ^(L(α_k)))` with `dim σ` factors, so
   `(1 − λ)^(dim σ) Ḡ_σ(λ)` tends at `λ = 1` to `#D̄_σ / ∏_k L(α_k) > 0`; the terms of maximal
-  dimension add without cancellation;
+  dimension add without cancellation. For `E_Φ = 0` the series is `1` and `D` is constant;
 - `sp_a(r)(1/λ) = sp_(−a)(r)` for every polynomial `r`;
 - for `E_Φ` positive and `d = dim C_Φ`, `Ḡ(λ) = (−1)^d G(1/λ)` as rational functions (from §4.1),
   and if `Ē_Φ = γ + E_Φ` then `G(1/λ) = (−1)^d λ^(L(γ)) G(λ)`.
 
-*Source:* EC1 Lemma 4.5.17, p. 559, and Theorem 4.6.8 (c)–(d), p. 567, for the pole order;
+*Source:* EC1 Lemma 4.5.17, p. 559, and Theorem 4.6.8, p. 567 (the clauses (c)–(d) of §5.3), for
+the pole order;
 Beck–Robins Lemma 3.10, p. 70 and Thm 4.4, p. 93 (the specialization `z ↦ (1, …, 1, z)` of the
 cone over a polytope).
 
@@ -507,8 +506,7 @@ hull of a finite set of integer points; the empty set is both. Prove:
 - `den α` for `α : ι → ℚ`, the lcm of the denominators `Rat.den` of the coordinates, is the least
   `q ≥ 1` with `q α ∈ ℤ^ι`; the *denominator* of `P` is the lcm of `den` over its vertices.
 
-*Source:* EC1 §4.6, pp. 566–567; Beck–Robins §3.8, p. 80; Barvinok Ch. 4, pp. 27–39
-<!-- UNVERIFIED: statement-level locator in Barvinok Ch. 4 -->.
+*Source:* EC1 §4.6, pp. 566–567; Beck–Robins §3.8, p. 80; Barvinok Ch. 4, pp. 27–39.
 
 *Needs:* Tau Ceti `TauCeti.isConvexPolyhedron_and_isBounded_iff_convexHull`,
 `PointedCone.fg_iff_dualFG`; Mathlib `convexHull`, `Set.extremePoints`,
@@ -560,7 +558,7 @@ Theorem 4.6.9 needs.
 pp. 68–70 (the cone over a polytope) and §4.3, p. 93; Ardila §5.4, proof of Thm 5.4.1 (polytopes of
 any dimension).
 
-*Needs:* §§2.1, 3.2, 5.1; Mathlib `intrinsicInterior`, `affineSpan`, `Nat.card`.
+*Needs:* §§2.1, 3.2, 4.2, 5.1; Mathlib `intrinsicInterior`, `affineSpan`, `Nat.card`.
 
 *Suggested form:* `latticeCount`, `relintLatticeCount`, `latticeCount_zero` in `Suggested.lean`.
 
@@ -568,7 +566,7 @@ any dimension).
 
 - Non-example for `P ≠ ∅` in Lemmas 4.6.6 and 4.6.7: for the empty polytope
   `{x ∈ ℝ² | x₁ ≤ −1, −x₁ ≤ 0}` the monoid `{(γ, t) | ⟨δ_k, γ⟩ ≤ a_k t}` is
-  `{((0, c), 0) | c ∈ ℕ}`, which is not `{(γ, t) | γ ∈ t∅} = {(0, 0)}`, and it has the
+  `{((0, c), 0) | c ∈ ℕ}`, which is not `{(γ, t) | γ ∈ t∅} = ∅`, and it has the
   completely fundamental element `((0, 1), 0)`, while the empty set has no vertex.
 - The segment `[0, 1] × {0} ⊆ ℝ²`, described by `x₂ ≤ 0, −x₂ ≤ 0, 0 ≤ x₁ ≤ 1`: in the monoid of
   this description both slacks of `x₂` vanish identically, so its positive part is empty, while
@@ -580,7 +578,8 @@ any dimension).
 ### 5.3 Ehrhart quasipolynomials and reciprocity
 
 For a nonempty rational polytope `P` of dimension `d` with vertex set `V`, and its Ehrhart series
-`Ehr_P(λ) = ∑_(m ≥ 0) L_P(m)λᵐ` (constant term `1`), prove (EC1 Theorem 4.6.8):
+`Ehr_P(λ) = ∑_(m ≥ 0) L_P(m)λᵐ` (constant term `1`), prove (EC1 Theorem 4.6.8,
+lettered here):
 - (a) over `ℤ`, `Ehr_P(λ) · ∏_(α ∈ V)(1 − λ^(den α)) = N(λ)` with `deg N < ∑_(α ∈ V) den α`;
 - (b) `L_P` agrees with a quasipolynomial of degree exactly `d` whose period divides the
   denominator `lcm_(α ∈ V) den α` of `P`; the agreement holds at every `m ≥ 0`, including `m = 0`;
@@ -599,9 +598,9 @@ Route: the integer system of §5.2 with the grading `α ↦ α_(t₀)`, whose le
 SymbolicMethodAndCombinatorialClasses §2.9, and reciprocity from the identity
 `∑_(m ≥ 1) q(−m)λᵐ = −Ehr_P(1/λ)` of SymbolicMethodAndCombinatorialClasses §2.9.
 
-*Source:* EC1 Theorems 4.6.8 and 4.6.9, pp. 567–568; Beck–Robins Thm 3.23, p. 80 and Thm 4.1,
-p. 90; Ardila §5.4, Thm 5.4.1 and the note after it; Barvinok Ch. 18, pp. 155–165
-<!-- UNVERIFIED: statement-level locator in Barvinok Ch. 18 -->; Ehrhart (1962); Macdonald (1971).
+*Source:* EC1 Theorems 4.6.8 and 4.6.9, pp. 567–568; Beck–Robins Thm 3.23, p. 80 and Thm 4.1, p. 90;
+Ardila §5.4, Thm 5.4.1 and the note after it; Barvinok Ch. 18, pp. 155–165; Ehrhart (1962);
+Macdonald (1971).
 
 *Needs:* §§4.2, 5.1–5.2; SymbolicMethodAndCombinatorialClasses §§2.8–2.9; Mathlib
 `Polynomial.rootMultiplicity`, `IsCoprime`, `Polynomial.map`.
@@ -623,7 +622,8 @@ p. 90; Ardila §5.4, Thm 5.4.1 and the note after it; Barvinok Ch. 18, pp. 155�
 
 ### 5.4 Lattice polytopes and relative volume
 
-For a nonempty lattice polytope `P` of dimension `d`, prove (EC1 Cor 4.6.11, in its correct form):
+For a nonempty lattice polytope `P` of dimension `d`, prove (EC1 Cor 4.6.11, in its correct form and
+lettered here):
 - (a) there is a polynomial `p ∈ ℚ[m]` of degree exactly `d` with `p(m) = L_P(m)` for all `m ≥ 0`;
 - (b) `L_(relint P)(m)` agrees for `m ≥ 1` with a polynomial of degree `d`;
 - (c) `L_(relint P)(m) = (−1)^d p(−m)` for `m ≥ 1`, that is `L_P(−m) = (−1)^d L_(relint P)(m)`.
@@ -937,12 +937,12 @@ by `ZMod N`).
   Chapter 6 (Thms 6.2, 6.3, Cor 6.4). Page numbers refer to the authors' electronic version
   (https://matthbeck.github.io/ccd.html).
 - A. Barvinok, *Integer Points in Polyhedra*, Zurich Lectures in Advanced Mathematics, European
-  Mathematical Society, Zürich, 2008. Chapters 4, 13, 16 and 18, with the page ranges of the
-  publisher's table of contents.
+  Mathematical Society, Zürich, 2008. Chapters 4, 13 and 18, cited as whole chapters with the
+  page ranges of the publisher's table of contents, for the general theory; no statement here is
+  taken from the text of these chapters.
 - F. Ardila, *Algebraic and geometric methods in enumerative combinatorics*, in M. Bóna (ed.),
   *Handbook of Enumerative Combinatorics*, CRC Press, Boca Raton, 2015, pp. 3–172; arXiv:1409.2562.
-  §5.4, Theorem 5.4.1 and Proposition 5.4.2 (numbering of the arXiv version; Handbook pp. 102–105
-  <!-- UNVERIFIED: Handbook page range, taken from secondary information -->).
+  §5.4, Theorem 5.4.1 and Proposition 5.4.2 (numbering of the arXiv version).
 - E. Ehrhart, *Sur les polyèdres rationnels homothétiques à n dimensions*, C. R. Acad. Sci. Paris
   254 (1962), 616–618.
 - I. G. Macdonald, *Polynomials associated with finite cell-complexes*, J. London Math. Soc. (2) 4

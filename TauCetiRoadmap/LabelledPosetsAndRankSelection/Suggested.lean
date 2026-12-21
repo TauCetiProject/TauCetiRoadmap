@@ -1,6 +1,5 @@
 import Mathlib
 import TauCeti.Data.Finset.Inversions
-import TauCetiRoadmap.EulerianPosetsAndCdIndex.Suggested
 
 /-!
 # Labelled posets, P-partitions and rank selection: target signatures
@@ -8,22 +7,24 @@ import TauCetiRoadmap.EulerianPosetsAndCdIndex.Suggested
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
-Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: linear extensions and
-`(P, γ)`-partitions with the translation from order-reversing `(P, ω)`-partitions, the
-complementary labelling and its descent sets, and the dependence on cover pairs only (§1.1); the
-decomposition into cones indexed by linear extensions and the parametrization of a cone (§1.2);
+Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: the translation of
+`(P, γ)`-partitions from order-reversing `(P, ω)`-partitions, the complementary labelling and its
+descent sets, and the dependence on cover pairs only (§1.1); the cone of a linear extension by
+consecutive positions and its parametrization (§1.2);
 the series in variables indexed by `P` with its expansion (§2.1); the principal specialization,
 the bounded order polynomial and the Eulerian polynomial (§2.2); reciprocity, including the
 order-polynomial reciprocity with the same target chain on both sides (§2.3); the natural-labelling
 chain criteria (§2.4); rank-selected subposets and the subset transform of the flag vectors
 (§3.1); the Boolean and subspace lattices (§§3.2–3.3).
 
-Suppliers. The flag vectors `flagF`, `flagH` of EulerianPosetsAndCdIndex §1.2 are imported from
-that roadmap's `Suggested.lean`; inversions are Tau Ceti's `Finset.inversions`. Two supplier
-objects have no Lean form in a file this one can import, and are restated in a marked section with
-their owners named; they are not targets of this roadmap: the descent set of a word
-(WordAndPermutationStatistics §1.1) and the involution `x_t ↦ x_t⁻¹` of the field of rational
-functions (SymbolicMethodAndCombinatorialClasses §2.4). The grading of the subspace lattice
+Suppliers. Inversions are Tau Ceti's `Finset.inversions`. This file imports Mathlib and Tau Ceti
+modules only, so the objects of other roadmaps are written out in a marked section with their owners
+named; they are not targets of this roadmap: linear extensions, `(P, γ)`-partitions and
+`(w, γ)`-partitions (SymmetricFunctions §5.2); the descent set of a word
+(WordAndPermutationStatistics §1.1, `descentSet` in its `Suggested.lean`); the flag vectors
+`flagF`, `flagH` (EulerianPosetsAndCdIndex §1.2, under the same names there); and the involution
+`x_t ↦ x_t⁻¹` of the field of rational functions (SymbolicMethodAndCombinatorialClasses §2.4,
+`invVars` with `injective_aeval_inv_X` there). The grading of the subspace lattice
 (GradedPosetsAndGeometricLattices §1.4) enters §3.3 as an instance argument with the hypothesis
 that the grade is the dimension.
 -/
@@ -35,8 +36,6 @@ open scoped Classical
 
 namespace TauCetiRoadmap.LabelledPosetsAndRankSelection
 
-open TauCetiRoadmap.EulerianPosetsAndCdIndex (flagF flagH)
-
 /-! ## Supplier stand-ins (owned by other roadmaps; not targets here) -/
 
 section Suppliers
@@ -45,6 +44,45 @@ section Suppliers
 with `j + 1 < n` and `u (j + 1) < u j`. -/
 def descents {α : Type*} [LinearOrder α] {n : ℕ} (u : Fin n → α) : Finset ℕ :=
   (range (n - 1)).filter fun j => ∃ h : j + 1 < n, u ⟨j + 1, h⟩ < u ⟨j, by omega⟩
+
+section FlagVectors
+
+variable (P : Type*) [PartialOrder P] [GradeMinOrder ℕ P]
+
+/-- EulerianPosetsAndCdIndex §1.2: the flag f-vector, the number of chains of `P` whose set of
+grades is `S`. -/
+def flagF (S : Finset ℕ) : ℕ :=
+  Nat.card {C : Finset P // IsChain (· ≤ ·) (C : Set P) ∧ C.image (grade ℕ) = S}
+
+/-- EulerianPosetsAndCdIndex §1.2: the flag h-vector `β(S) = ∑_(T ⊆ S) (-1)^(#(S \ T)) α(T)`. -/
+def flagH (S : Finset ℕ) : ℤ :=
+  ∑ T ∈ S.powerset, (-1) ^ (S \ T).card * (flagF P T : ℤ)
+
+end FlagVectors
+
+section LabelledPosets
+
+variable (P : Type*) [PartialOrder P] [Fintype P]
+
+/-- SymmetricFunctions §5.2: the linear extensions of `P`, bijections `w : Fin p ≃ P` with
+`w i < w j` only if `i < j`. -/
+def LinExt : Type _ := {w : Fin (Fintype.card P) ≃ P // ∀ i j, w i < w j → i < j}
+
+instance : Fintype (LinExt P) := by unfold LinExt; infer_instance
+
+variable {P}
+
+/-- SymmetricFunctions §5.2: a `(P, γ)`-partition is order-preserving, and strict across the pairs
+`s < t` with `γ t < γ s`. -/
+def IsPPartition (γ : P → ℕ) (f : P → ℕ) : Prop :=
+  ∀ s t, s < t → f s ≤ f t ∧ (γ t < γ s → f s < f t)
+
+/-- SymmetricFunctions §5.2: a `(w, γ)`-partition is a `(P, γ)`-partition for the chain
+`w 0 < ⋯ < w (p - 1)`. -/
+def IsCompatible (γ : P → ℕ) (w : LinExt P) (f : P → ℕ) : Prop :=
+  IsPPartition (γ ∘ ⇑w.1) (f ∘ ⇑w.1)
+
+end LabelledPosets
 
 variable (σ K : Type*) [Field K]
 
@@ -65,24 +103,11 @@ def invVars : FractionRing (MvPolynomial σ K) →ₐ[K] FractionRing (MvPolynom
 
 end Suppliers
 
-/-! ## Layer 1: labelled posets and the decomposition by linear extensions -/
+/-! ## Layer 1: labelled posets and the cones of linear extensions -/
 
 section Labelled
 
-variable (P : Type*) [PartialOrder P] [Fintype P]
-
-/-- §1.1 The linear extensions of `P`: bijections `w : Fin p ≃ P` with `w i < w j` only if
-`i < j`. -/
-def LinExt : Type _ := {w : Fin (Fintype.card P) ≃ P // ∀ i j, w i < w j → i < j}
-
-instance : Fintype (LinExt P) := by unfold LinExt; infer_instance
-
-variable {P}
-
-/-- §1.1 A `(P, γ)`-partition: order-preserving, and strict across the pairs `s < t` with
-`γ t < γ s`. -/
-def IsPPartition (γ : P → ℕ) (f : P → ℕ) : Prop :=
-  ∀ s t, s < t → f s ≤ f t ∧ (γ t < γ s → f s < f t)
+variable {P : Type*} [PartialOrder P] [Fintype P]
 
 /-- §1.1 The complementary labelling: `γ̄ t` is the number of `s` with `γ s > γ t`. -/
 def complLabel (γ : P → ℕ) (t : P) : ℕ := #{s | γ t < γ s}
@@ -121,16 +146,13 @@ theorem isPPartition_iff_strictMono {γ : P → ℕ} (hγ : StrictAnti γ) (f : 
     IsPPartition γ f ↔ StrictMono f := by
   sorry
 
-/-- §1.2 `f` is a `(w, γ)`-partition of the chain `w 0 < ⋯ < w (p - 1)`: weakly increasing
-along `w`, strictly at the descents of the label word. -/
-def IsCompatible (γ : P → ℕ) (w : LinExt P) (f : P → ℕ) : Prop :=
-  ∀ (i : ℕ) (h : i + 1 < Fintype.card P),
-    f (w.1 ⟨i, by omega⟩) ≤ f (w.1 ⟨i + 1, h⟩) ∧
-      (γ (w.1 ⟨i + 1, h⟩) < γ (w.1 ⟨i, by omega⟩) → f (w.1 ⟨i, by omega⟩) < f (w.1 ⟨i + 1, h⟩))
-
-/-- §1.2 The fundamental lemma: every `(P, γ)`-partition lies in exactly one cone. -/
-theorem isPPartition_iff_existsUnique {γ : P → ℕ} (hγ : Function.Injective γ) (f : P → ℕ) :
-    IsPPartition γ f ↔ ∃! w : LinExt P, IsCompatible γ w f := by
+/-- §1.2 `f` is a `(w, γ)`-partition exactly when it is weakly increasing along `w`, strictly at
+the descents of the label word. -/
+theorem isCompatible_iff_succ (γ : P → ℕ) (w : LinExt P) (f : P → ℕ) :
+    IsCompatible γ w f ↔ ∀ (i : ℕ) (h : i + 1 < Fintype.card P),
+      f (w.1 ⟨i, by omega⟩) ≤ f (w.1 ⟨i + 1, h⟩) ∧
+        (γ (w.1 ⟨i + 1, h⟩) < γ (w.1 ⟨i, by omega⟩) →
+          f (w.1 ⟨i, by omega⟩) < f (w.1 ⟨i + 1, h⟩)) := by
   sorry
 
 /-- §1.2 The parametrization of a cone by `ℕ^p`. -/
@@ -346,7 +368,7 @@ theorem flagH_finset (n : ℕ) {S : Finset ℕ} (hS : S ⊆ Ioo 0 n) :
 dimensions exactly `S` are partial flags; their number is `[n]_Q! / ∏ [a_j]_Q!` with `(a_j)` the
 composition `c(n, S)`, stated with the `Q`-factorials cleared. -/
 theorem flagF_submodule_mul_prod (F : Type*) [Field F] [Finite F] (n : ℕ)
-    [Fintype (Submodule F (Fin n → F))] [GradeMinOrder ℕ (Submodule F (Fin n → F))]
+    [GradeMinOrder ℕ (Submodule F (Fin n → F))]
     (hgr : ∀ W : Submodule F (Fin n → F), grade ℕ W = Module.finrank F W)
     {S : Finset ℕ} (hS : S ⊆ Ioo 0 n) :
     (flagF (Submodule F (Fin n → F)) S : ℤ) *
@@ -358,7 +380,7 @@ theorem flagF_submodule_mul_prod (F : Type*) [Field F] [Finite F] (n : ℕ)
 /-- §3.3, [EC1, Thm. 3.13.3]: `β(S) = ∑ Q^inv(w)` over the permutations with Stanley descent set
 `S`. -/
 theorem flagH_submodule (F : Type*) [Field F] [Finite F] (n : ℕ)
-    [Fintype (Submodule F (Fin n → F))] [GradeMinOrder ℕ (Submodule F (Fin n → F))]
+    [GradeMinOrder ℕ (Submodule F (Fin n → F))]
     (hgr : ∀ W : Submodule F (Fin n → F), grade ℕ W = Module.finrank F W)
     {S : Finset ℕ} (hS : S ⊆ Ioo 0 n) :
     flagH (Submodule F (Fin n → F)) S =

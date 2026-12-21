@@ -290,6 +290,8 @@ Layer 2 uses Layer 1, Mathlib and Tau Ceti.
 
 ## Layer 3: permutations by cycles and maps between finite sets
 
+<a id="layer-3-permutations-by-cycles-and-surjections"></a>
+
 The number of cycles of a permutation is Tau Ceti's `TauCeti.orbitCount` (Conventions); it is not
 defined here. The definitions of this layer are `wordsOfContent` and `unitStepPaths` (3.3), and
 `fibrePartition`, `fibreSizes`, `relabelAction` and `orbitsMeeting` (3.5).
@@ -386,11 +388,10 @@ recurrence times `(k + 1)!`.
   `Suggested.lean`.
 - **Count of words** (`card_wordsOfContent`). If `M` has `n` elements, there are
   `Multiset.countPerms M` words of length `n` with content `M`
-  [StA, (1.22), p. 27; Ai, p. 34 <!-- UNVERIFIED -->].
+  [StA, (1.22), p. 27].
 - **Maps with prescribed fibre sizes** (`card_fibres_eq_multinomial`). Let `N` have `n` elements
   and let `v : X → ℕ` have sum `n`. The maps `f : N → X` with `#f⁻¹(b) = v(b)` for every `b` number
-  the multinomial coefficient `n!/∏_b v(b)!` [StA, §1.2, (1.23), p. 27; Ch, pp. 340–343
-  <!-- UNVERIFIED -->].
+  the multinomial coefficient `n!/∏_b v(b)!` [StA, §1.2, (1.23), p. 27].
 - **Unit-step paths** (`unitStepPaths`, `exists_equiv_unitStepPaths`, `card_unitStepPaths`). A
   unit-step path of length `L` from `0` to `v ∈ ℕᵈ` is a sequence `p₀ = 0, p₁, …, p_L = v` in `ℤᵈ`
   whose steps `p_{i+1} - pᵢ` are coordinate vectors. Sending a path to the directions of its steps
@@ -426,8 +427,7 @@ direction of a step is determined because the coordinate vectors are distinct.
 
 - **Separators** (`exists_equiv_composition_powersetCard`). For `n, k ≥ 1`, sending a composition
   `n = a₁ + ⋯ + aₖ` into positive parts to its partial sums `{a₁, a₁ + a₂, …, a₁ + ⋯ + aₖ₋₁}` is a
-  bijection onto the `(k - 1)`-element subsets of `{1, …, n - 1}` [StA, §1.2, p. 25; Ai,
-  Exercise 3.64, p. 132 <!-- UNVERIFIED -->].
+  bijection onto the `(k - 1)`-element subsets of `{1, …, n - 1}` [StA, §1.2, p. 25].
 - **Count** (`card_composition_length`). For `n, k ≥ 1` there are `C(n - 1, k - 1)` compositions of
   `n` with `k` parts [StA, §1.2, p. 25].
 
@@ -481,8 +481,8 @@ injective and being surjective are constant on the orbits of all three.
   injections correspond to `1 + ⋯ + 1`, and the surjections to the partitions with exactly `m`
   parts.
 - **The twelvefold way** (`orbitsMeeting_source`, `orbitsMeeting_target`, `orbitsMeeting_both`). The
-  numbers of maps up to relabelling are the following [StA, §1.9, pp. 79–88, table p. 81; Ai, p. 34
-  <!-- UNVERIFIED -->], with `p_k(n)` the number of partitions of `n` with `k` parts and `[n ≤ m]`
+  numbers of maps up to relabelling are the following [StA, §1.9, pp. 79–88, table p. 81],
+  with `p_k(n)` the number of partitions of `n` with `k` parts and `[n ≤ m]`
   equal to `1` if `n ≤ m` and to `0` otherwise.
 
 | Relabelled | All maps | Injections | Surjections |
@@ -536,7 +536,7 @@ so `∑_j j a_j = n`, and `k = ∑_j a_j` is the number of values of `f`.
   the map `f` goes to its fibre partition with the injection `B ↦` the value of `f` on `B`.
 - **Profile refinement** (`exists_equiv_fibreSizes`). For every multiset `μ`, this restricts to a
   bijection from the maps with fibre sizes `μ` onto the pairs `(P, ι)` in which `P` has block sizes
-  `μ` [StA, §1.9, pp. 83, 87–88; Ch, pp. 340–343 <!-- UNVERIFIED -->].
+  `μ` [StA, §1.9, pp. 83, 87–88].
 - **Maps by number of values** (`card_ncard_range_eq_descFactorial_mul_stirlingSecond`). The maps
   `N → X` with exactly `k` values number `m(m - 1)⋯(m - k + 1) S(n, k)` [StA, (1.96), p. 83].
 
@@ -575,7 +575,7 @@ factor a map through its image: there are `C(m, k)` images with `k` elements
 Sections 3.1 and 3.2 use Mathlib and Tau Ceti's number of cycles of a permutation (BelyiMaps 0.5);
 their prose corollaries use Layer 1 (1.1 and 1.2 in the counting forms) and
 ExponentialFormulaAndLabelledStructures 2.1. Sections 3.3 and 3.4 use Mathlib only. Section 3.5 uses
-§§3.2 and 3.4 and ExponentialFormulaAndLabelledStructures 2.1, and §3.6 uses §§3.2 and 3.5.
+§§3.2 and 3.4 and ExponentialFormulaAndLabelledStructures §2.1, and §3.6 uses §§3.2 and 3.5.
 
 ## Layer 4: generating functions
 
@@ -1199,12 +1199,10 @@ falling factorials and conversely over `ℂ` with these coefficients; used in 6.
 ## References
 
 - [Ai] M. Aigner, *A Course in Enumeration*, Graduate Texts in Mathematics 238, Springer, 2007:
-  Exercises 2.41, 2.46, pp. 76–77; p. 34 and Exercise 3.64, p. 132 <!-- UNVERIFIED: the last
-  two -->.
+  Exercises 2.41, 2.46, pp. 76–77.
 - [Ch] Ch. A. Charalambides, *Enumerative Combinatorics*, Chapman & Hall/CRC, 2002: Theorems 8.1,
   8.3, Corollary 8.1, pp. 280–283; Theorem 8.7, (8.26), p. 293; Theorem 8.11, p. 298;
-  Definition 8.2, (8.39), p. 302; (8.44), Remark 8.6, Theorems 8.14, 8.18, 8.19, pp. 302–309;
-  pp. 340–343 (occupancy) <!-- UNVERIFIED -->.
+  Definition 8.2, (8.39), p. 302; (8.44), Remark 8.6, Theorems 8.14, 8.18, 8.19, pp. 302–309.
 - [Co] L. Comtet, *Advanced Combinatorics*, revised and enlarged ed., Reidel, 1974: Theorem 3.3B,
   [3j], p. 135; Chapter III, Exercise 2, p. 156; Theorems 5.2C–D, [2d]–[2e], pp. 207–208;
   §5.4, [4a], and Theorem 5.4A, [4d], p. 210; Chapter V, Exercise 11, p. 225.

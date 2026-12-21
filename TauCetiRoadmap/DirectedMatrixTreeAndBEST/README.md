@@ -525,12 +525,11 @@ cited.)
 ### 5.3 The eigenvalue form of the BEST theorem
 
 Prove `card_mul_card_isEulerianCircuit_head_eq_prod_roots`: under the hypotheses of 5.1, over a
-field `F` of characteristic `0` in which the characteristic polynomial of the out-degree Laplacian
-`L` of the arrow counts `m` splits, `#V` times the number of Eulerian circuits at `s` beginning
-with a given arrow equals `(L.charpoly.roots.erase 0).prod · ∏ v, (outDegree Q v − 1)!` in `F`
-(Stanley, Corollary 10.5, p. 194, second formula, for connected balanced digraphs; Stanley EC2,
-Corollary 5.6.7(b)). Route: 5.1 and 2.4, since the hypotheses of 5.1 make `m`
-balanced.
+field `F` in which the characteristic polynomial of the out-degree Laplacian `L` of the arrow counts
+`m` splits, `#V` times the number of Eulerian circuits at `s` beginning with a given arrow equals
+`(L.charpoly.roots.erase 0).prod · ∏ v, (outDegree Q v − 1)!` in `F` (Stanley, Corollary 10.5,
+p. 194, second formula, for connected balanced digraphs; Stanley EC2, Corollary 5.6.7(b)). Route: 5.1
+and 2.4, since the hypotheses of 5.1 make `m` balanced.
 
 **Checks.**
 - One vertex with three loops: `L = [0]`, the product over `roots.erase 0` is empty, and

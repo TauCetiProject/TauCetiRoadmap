@@ -767,11 +767,10 @@ theorem IsRootedForest.existsUnique_root {p : V → Option V} (hp : IsRootedFore
   sorry
 
 /-- 7.4: **parent functions and edge sets**: the rooted forests with root set `R` are the forests
-rooted at `R` of 7.3. -/
+rooted at `R` of 7.3, here as Tau Ceti's `SimpleGraph.rootedForests`. -/
 theorem bijOn_forestEdges (R : Finset V) :
     Set.BijOn forestEdges {p : V → Option V | IsRootedForest p ∧ rootSet p = R}
-      (LaplacianSpectraAndSpanningTrees.SimpleGraph.rootedForests (⊤ : SimpleGraph V) R :
-        Set (Finset (Sym2 V))) := by
+      ((⊤ : SimpleGraph V).rootedForests R : Set (Finset (Sym2 V))) := by
   sorry
 
 /-- 7.4: **adjoining a vertex above the roots**: the rooted forests with root set `R` are the trees

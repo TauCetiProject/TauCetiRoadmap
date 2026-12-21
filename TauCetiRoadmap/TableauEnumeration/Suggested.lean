@@ -9,6 +9,7 @@ import TauCeti.Combinatorics.Young.Schensted.Symmetry
 import TauCeti.Combinatorics.Young.RimHook
 import TauCeti.Combinatorics.Young.Rect.Basic
 import TauCeti.RepresentationTheory.Symmetric.Specht.Character
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.MurnaghanNakayama
 import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 
 /-!
@@ -18,18 +19,19 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
 Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: descents of the RSK
-tableaux, of transposes, and the counts of pairs of descent sets (§1.1); the symmetry of descents
+tableaux and the counts of pairs of descent sets (§1.1); the symmetry of descents
 and the finite principal specialization on skew shapes (§1.2); the double Eulerian identity in
 `ℤ[q][t]` (§1.4); descents of two-row tableaux and the Narayana count (§1.5); reverse skew
-tableaux (§2.1); border-strip tableaux, the order independence of the skew characters, their
-expansion in Littlewood–Richardson coefficients and the comparison with the Specht characters
+tableaux (§2.1); border-strip tableaux, the expansion of `s_μ p_α` in finitely many variables with
+the skew characters as coefficients, their order independence, their expansion in
+Littlewood–Richardson coefficients and the comparison with the Specht characters
 (§2.2); the rectification count, with rectification read as insertion of the Knuth reading word
 (§3.1); the intertwining numbers in Littlewood–Richardson form (§3.2); Berenstein–Zelevinsky
 patterns (§3.3).
 
 Not stated, with the object each statement lacks at the pins: §1.3 and the formula for one
 fundamental function in §1.2 need the ring `QSym`; the stable form of §1.2 needs skew Schur functions
-in `Λ_R` and their stable principal specialization; items 1, 2 and 4 of §2.2 need skew Schur
+in `Λ_R` and their stable principal specialization; items 2 and 4 of §2.2 need skew Schur
 functions in `Λ_R` (item 2 is stated in its Littlewood–Richardson form); the window lemma, the
 recognition of standardizations and the bijection behind §3.1 need slides and the standardization of
 skew tableaux; the bijection of two-row tableaux with Dyck words is
@@ -63,7 +65,7 @@ def skewDescents {inner outer : YoungDiagram} (T : SkewStandardYoungTableau inne
   (range (outer.card - inner.card)).filter fun i ↦
     ∃ c c' : ↥(outer.cells \ inner.cells), (T c : ℕ) = i ∧ (T c' : ℕ) = i + 1 ∧ c.1.1 < c'.1.1
 
-/-- The descent set of a standard tableau of straight shape (SymmetricFunctions §5.3), the case
+/-- The descent set of a standard tableau of straight shape (SymmetricFunctions §2.6), the case
 `inner = ⊥` of `skewDescents`. -/
 def descents {μ : YoungDiagram} (T : StandardYoungTableau μ) : Finset ℕ :=
   open Classical in
@@ -92,12 +94,6 @@ theorem descents_rsk_recording {n : ℕ} (σ : Equiv.Perm (Fin n)) :
 /-- The insertion tableau of a permutation has the descents of the inverse (§1.1). -/
 theorem descents_rsk_insertion {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     descents (rsk n σ).2.1 = descentSet ⇑σ⁻¹ := by
-  sorry
-
-/-- Transposition complements the descent set of a standard skew tableau (§1.1). -/
-theorem skewDescents_transpose {inner outer : YoungDiagram}
-    (T : SkewStandardYoungTableau inner outer) :
-    skewDescents T.transpose = range (outer.card - inner.card - 1) \ skewDescents T := by
   sorry
 
 /-- The number `d_λ(S)` of standard tableaux with a given descent set (§1.1). -/
@@ -221,6 +217,17 @@ def BorderStripTableau.height {μ lam : YoungDiagram} {a : List ℕ}
 /-- **The skew character** `χ^(λ/μ)(a)`, the signed count of border-strip tableaux (§2.2). -/
 def skewCharacter (μ lam : YoungDiagram) (a : List ℕ) : ℤ :=
   ∑ᶠ T : BorderStripTableau μ lam a, (-1) ^ T.height
+
+/-- **The skew characters as coefficients** (§2.2, item 1), in finitely many variables:
+`s_μ p_a = Σ_λ χ^(λ/μ)(a) s_λ` for a list `a` of positive integers. A zero in `a` is excluded: `p_0`
+is the number of variables, and no rim hook is empty. -/
+theorem schurPoly_mul_prod_psum (R : Type*) [CommRing R] (σ : Type*) [Fintype σ] {n : ℕ}
+    (μ : n.Partition) (a : List ℕ) (ha : ∀ x ∈ a, 0 < x) :
+    schurPoly σ R μ * (a.map (MvPolynomial.psum σ R)).prod =
+      ∑ lam : (n + a.sum).Partition,
+        (skewCharacter (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition lam) a : R) •
+          schurPoly σ R lam := by
+  sorry
 
 /-- The skew character does not depend on the order of the type (§2.2, item 2). -/
 theorem skewCharacter_perm (μ lam : YoungDiagram) {a b : List ℕ} (h : a.Perm b) :

@@ -4,15 +4,15 @@ import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 /-!
 # The exponential formula and labelled structures: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It gives suggested forms of the
-roadmap's theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, and is not an
-exhaustive checklist. It has the five definitions they need: the exponential generating function
-of a sequence (`egf`), the sum over the set partitions of `Fin n` of the product of weights of the
-block sizes (`blockProductSum`), the sum over the permutations of a finite type of the product of
-weights of their cycle lengths and number of cycles (`permSum`), the series `∑_{m ≥ 1} f(m) Xᵐ/m`
-(`cycleSeries`), and classes of labelled graphs that are closed under isomorphism and determined by
-their connected components (`ComponentClosedGraphClass`). Every headline theorem of the README is
-stated here.
+The roadmap is `README.md`; this file is not the roadmap. It gives suggested forms of the roadmap's
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry` except the sanity check
+`egf_add`, and is not an exhaustive checklist. It has the five definitions they need: the
+exponential generating function of a sequence (`egf`), the sum over the set partitions of `Fin n` of
+the product of weights of the block sizes (`blockProductSum`), the sum over the permutations of a
+finite type of the product of weights of their cycle lengths and number of cycles (`permSum`), the
+series `∑_{m ≥ 1} f(m) Xᵐ/m` (`cycleSeries`), and classes of labelled graphs that are closed under
+isomorphism and determined by their connected components (`ComponentClosedGraphClass`). Every
+headline theorem of the README is stated here.
 
 Formal power series are Mathlib's `PowerSeries`; the exponential of a series `C` with constant
 coefficient zero is the substitution `(PowerSeries.exp R).subst C`, and its logarithm the series
@@ -71,9 +71,10 @@ section Operations
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- 1.3 `egf (a + b) = egf a + egf b`. -/
+/-- 1.3 `egf (a + b) = egf a + egf b`: a sanity check of the definition, proved here. -/
 theorem egf_add (a b : ℕ → R) : egf (a + b) = egf a + egf b := by
-  sorry
+  ext n
+  simp [egf, mul_add]
 
 /-- 1.3 Multiplication by `X`: the sequence becomes `n ↦ n · a (n - 1)`. At `n = 0` the factor `n`
 makes the value `0`. -/

@@ -391,6 +391,8 @@ fibres of size `j`. -/
 def fibreSizes (f : N → X) : Multiset ℕ :=
   (univ.val.map fun b ↦ #{a | f a = b}).filter (· ≠ 0)
 
+variable (N X)
+
 /-- 3.5, source relabelled: orbits are multisets of `n` elements of the target, by the multiset of
 values. -/
 theorem exists_equiv_orbits_source :
@@ -413,8 +415,6 @@ theorem exists_equiv_orbits_both :
         {p : Nat.Partition (Fintype.card N) // Multiset.card p.parts ≤ Fintype.card X},
       ∀ f : N → X, (e (Quotient.mk _ f)).1.parts = fibreSizes f := by
   sorry
-
-variable (N X)
 
 /-- 3.5, source relabelled (entries 4, 5, 6): all maps, injections, surjections. -/
 theorem orbitsMeeting_source :

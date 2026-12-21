@@ -71,8 +71,8 @@ generating functions.
   with denominators cleared, in `R⟦x⟧` or `R[q]⟦x⟧` for every commutative ring R, with q a
   polynomial variable (the trace never exceeds the size, so a coefficient of `x^n` is a polynomial
   in q). An identity with an infinite product is stated degree by degree: the truncation below
-  degree `N + 1` (Mathlib `PowerSeries.trunc`) of the series times the finite product of the
-  factors of degree at most N is 1. No topology and no division is used.
+  degree `N + 1` (Mathlib `PowerSeries.trunc`) of the series times the a finite
+  product containing every factor of degree at most N is 1. No topology and no division is used.
 - **Names.** Lean names are those of `Suggested.lean`, where they live in the namespace
   `TauCetiRoadmap.PlanePartitions`.
 
@@ -338,16 +338,19 @@ Axiom `PlanePartition/HookContent.lean` (`coeff_principalSpecializationFin_schur
 
 ### 2.2 Frobenius coordinates and the merge bijection
 
-Construct the diagram with prescribed Frobenius coordinates: for a list
+That every pair of finite sets of naturals of equal cardinality is the arms and legs of a unique
+diagram, and the resulting equivalence, are PartitionFunctionAsymptotics §2.2
+(`YoungDiagram.exists_frobenius_eq`). The merge uses its variant for sorted lists, in the form of
+Tau Ceti's `YoungDiagram.frobeniusCoordinates`, with the diagram explicit: for a list
 `l = [(a₀, b₀), …, (a_(r−1), b_(r−1))]` whose first coordinates and whose second coordinates are
 each strictly decreasing (`List.SortedGT`), `ofFrobeniusCoordinates l` is the diagram whose cells
 `(i, j)` with `i ≤ j` are those with `i < r` and `j ≤ i + a_i`, and whose cells with `j ≤ i` are
-those with `j < r` and `i ≤ j + b_j`. Prove that it is a Young diagram and that its Frobenius
-coordinates (Tau Ceti `YoungDiagram.frobeniusCoordinates`) are l. With
-`YoungDiagram.frobeniusCoordinates_injective` this makes the Frobenius coordinates an equivalence
-between `YoungDiagram` and these lists; it is Stanley's merged partition, `ρ(λ, μ)` being the
-diagram with coordinates `(λ_i − 1 | μ_i − 1)`, and the lemma of EC2 p. 367 (merging is a
-bijection onto the partitions of rank k) is its restriction to diagrams of Durfee size k.
+those with `j < r` and `i ≤ j + b_j`. Its arms and legs are the sets of first and of second
+coordinates of l, and l lists both decreasingly, so its Frobenius coordinates are l
+(`frobeniusCoordinates_ofFrobeniusCoordinates`). It is Stanley's merged partition, `ρ(λ, μ)` being
+the diagram with coordinates `(λ_i − 1 | μ_i − 1)`, and the lemma of EC2 p. 367 (merging is a
+bijection onto the partitions of rank k) is the equivalence of PartitionFunctionAsymptotics §2.2
+restricted to diagrams of Durfee size k.
 
 For a Young diagram ν and reverse tableaux P, Q of shape ν define the merge
 `merge ν P Q : PlanePartition` by
@@ -376,9 +379,10 @@ by r onto the plane partitions with at most r rows and at most c columns.
 merged by Frobenius coordinates; Macdonald I.1 (Frobenius notation); Axiom
 `PlanePartition/ReverseTableauPair.lean`.
 
-*Needs:* §§1.1–1.2, §2.1; Tau Ceti `YoungDiagram.frobeniusCoordinates`,
-`YoungDiagram.frobeniusCoordinates_injective`, `YoungDiagram.mk_mem_iff_of_le`,
-`YoungDiagram.mk_mem_iff_of_ge`, `YoungDiagram.durfeeSize`; Mathlib `List.SortedGT`.
+*Needs:* §§1.1–1.2, §2.1; PartitionFunctionAsymptotics §2.2; Tau Ceti
+`YoungDiagram.frobeniusCoordinates`, `YoungDiagram.frobeniusCoordinates_injective`,
+`YoungDiagram.mk_mem_iff_of_le`, `YoungDiagram.mk_mem_iff_of_ge`, `YoungDiagram.durfeeSize`; Mathlib
+`List.SortedGT`.
 
 **Checks.**
 
@@ -496,8 +500,8 @@ column 0, where `P(0, 0) = 1 ≥ 1`) and 0 at `(1, 1)`; it has `P(0, 0) + 1 = 2`
 
 ### Dependencies
 
-§2.1 uses Mathlib and Tau Ceti only; §2.2 uses §§1.1–1.2 and 2.1; §§2.3–2.4 use RSK from
-SchurWeyl §7.2.
+§2.1 uses Mathlib and Tau Ceti only; §2.2 uses §§1.1–1.2 and 2.1 and PartitionFunctionAsymptotics
+§2.2; §§2.3–2.4 use RSK from SchurWeyl §7.2.
 
 ## Layer 3: reverse plane partitions and the Hillman–Grassl correspondence
 
@@ -515,7 +519,7 @@ equivalence from `SemistandardYoungTableau μ` onto the reverse plane partitions
 `T(i, j) = π(i, j) + i` on the cells and `|T| = |π| + n(μ)`, and deduce that for every n the
 semistandard tableaux of shape μ and size n form a finite type.
 
-*Source:* EC2 §7.22, pp. 379–380; Morales–Pak–Panova (2018), §1; Axiom
+*Source:* EC2 §7.22, pp. 379–380; Morales–Pak–Panova (2018), §§1.4 and 2.2; Axiom
 `PlanePartition/ReversePlanePartition.lean`.
 
 *Needs:* Mathlib `YoungDiagram`, `SemistandardYoungTableau`, `Nat.card`.
@@ -662,16 +666,15 @@ TableauEnumeration compares its reverse skew tableaux with the reverse semistand
 ## Scope and ownership
 
 This roadmap owns: the plane partition carrier with its statistics, transpose, symmetric plane
-partitions and finiteness (§1.1); solid diagrams, the lattice of plane partitions, the action of
-the permutations of the three coordinates and row conjugation (§1.2); plane partitions in a box,
-their comparison with antitone maps on a finite rectangle, the complement and the symmetries of the
-box polynomial (§1.3); MacMahon's formula on these arrays (§1.4); the correspondence with the
-lozenge tilings of a hexagon and their number (§1.5); reverse semistandard tableaux with
-complementation (§2.1); diagrams with prescribed Frobenius coordinates and the merge bijection
-(§2.2); the trace generating functions of plane partitions with bounded rows and columns, the
-generating functions with bounded rows and of all plane partitions (§2.3) and of symmetric plane
-partitions (§2.4); reverse plane partitions (§3.1); the Hillman–Grassl correspondence (§3.2); the
-hook generating functions of reverse plane partitions (§3.3).
+partitions and finiteness (§1.1); solid diagrams, the lattice of plane partitions, the action of the
+permutations of the three coordinates and row conjugation (§1.2); plane partitions in a box, their
+comparison with antitone maps on a finite rectangle, the complement and the symmetries of the box
+polynomial (§1.3); MacMahon's formula on these arrays (§1.4); the correspondence with the lozenge
+tilings of a hexagon and their number (§1.5); reverse semistandard tableaux with complementation
+(§2.1); the merge bijection (§2.2); the trace generating functions of plane partitions with bounded
+rows and columns, the generating functions with bounded rows and of all plane partitions (§2.3) and
+of symmetric plane partitions (§2.4); reverse plane partitions (§3.1); the Hillman–Grassl
+correspondence (§3.2); the hook generating functions of reverse plane partitions (§3.3).
 
 Left to named roadmaps: MacMahon's formula for antitone maps `Fin a × Fin b → Fin (c + 1)` and their
 bijection with the tableaux of a rectangle belong to SymmetricFunctions §3.5, the hook-content
@@ -680,8 +683,11 @@ function of semistandard tableaux of a given shape, to its §3.3, the content po
 and the major index of standard tableaux to its §5.3; the hook-length formula is Tau Ceti's
 `TauCeti.standardCount_mul_prod_hookLength`; reverse semistandard skew tableaux belong to
 TableauEnumeration; Schur functions, skew tableaux and RSK belong to RepresentationTheory/SchurWeyl
-Layer 7 and Tau Ceti; `(P, γ)`-partitions, of which reverse plane partitions are the case of the
-cell poset of a diagram, belong to LabelledPosetsAndRankSelection; the triangular lattice, tilings
+Layer 7 and Tau Ceti; the diagram with prescribed Frobenius coordinates and the equivalence between
+diagrams and pairs of finite sets of naturals of equal cardinality belong to
+PartitionFunctionAsymptotics §2.2, of which §2.2 here states only the form for sorted lists;
+`(P, γ)`-partitions, of which reverse plane partitions are the case of the
+cell poset of a diagram, belong to SymmetricFunctions §5.2; the triangular lattice, tilings
 of general regions, height functions, Kasteleyn determinants and random tilings belong to
 DimerModelsAndLozengeTilings.
 
@@ -722,6 +728,13 @@ Mathlib has no plane partitions, reverse plane partitions or reverse tableaux.
   (`Combinatorics/Tiling/Lozenge/Lattice.lean`), `TauCeti.facesOf`
   (`Combinatorics/Tiling/Lozenge/Region/Basic.lean`), `TauCeti.IsTiling`
   (`Combinatorics/Tiling/Lozenge/Tiling.lean`).
+
+### From TauCetiRoadmap.PartitionFunctionAsymptotics
+
+Section 2.2 supplies, for every pair `(A, B)` of finite sets of naturals with `#A = #B`, the diagram
+with arms A and legs B (`YoungDiagram.exists_frobenius_eq`), the equivalence between diagrams and
+such pairs, and the bridge from the two sets to the decreasing sequences of arm and leg lengths of
+the diagonal cells.
 
 ### From TauCetiRoadmap.SymmetricFunctions
 
@@ -791,9 +804,10 @@ edition of 1999; a page of the second edition of 2023 is added where it is marke
   1995, Chapter I, §1 (Frobenius notation) and §5, Examples (plane partitions).
 - P. A. MacMahon, *Combinatory Analysis*, vol. 2, Cambridge University Press, 1916.
 - A. H. Morales, I. Pak and G. Panova, *Hook formulas for skew shapes I. q-analogues and
-  bijections*, J. Combin. Theory Ser. A 154 (2018), 350–405, arXiv:1512.08348. §§1 and 5.1.
+  bijections*, J. Combin. Theory Ser. A 154 (2018), 350–405, arXiv:1512.08348. §§1.4, 2.2 and 5.1.
 - J. Propp, *Enumeration of tilings*, in: M. Bóna (ed.), *Handbook of Enumerative Combinatorics*,
-  CRC Press, 2015. P. 545 (p. 4 of the author's version of 11 August 2014).
+  CRC Press, 2015. P. 545 (in the author's version of 11 August 2014, the count is displayed on
+  p. 3 and the bijection is on p. 4).
 - B. E. Sagan, *The Symmetric Group*, 2nd ed., Graduate Texts in Mathematics 203, Springer, 2001.
   §4.2.
 - R. P. Stanley's *Enumerative Combinatorics* formalized in Lean 4 by Axiom Math,

@@ -1,7 +1,7 @@
 [[section]]
 key = "BellPolynomialsAndRiordanArrays.Layer4"
 from_fp = "11dc8299400e"
-to_fp = "dd2098904e67"
+to_fp = "eb7621d271c2"
 fp_rule = 1
 kind = "strengthened"
 note = "4.2 requires more"
@@ -9,7 +9,7 @@ note = "4.2 requires more"
 [[section]]
 key = "BellPolynomialsAndRiordanArrays.4.2"
 from_fp = "ddac6bba63ef"
-to_fp = "dc481798b86d"
+to_fp = "336f1c920a9c"
 fp_rule = 1
 kind = "strengthened"
 note = "adds the count of maps with given fibre sizes"
@@ -19,7 +19,7 @@ roadmap = "BellPolynomialsAndRiordanArrays"
 kind = "editorial"
 fp_rule = 1
 sections = 29
-digest = "ef72a60ba25adfb594f9c2645cddada8fbce3a600c59701ad0306ae5bf7a57fd"
+digest = "191fa85b17eef8f4585501f5575282e02918c502b0e544486609b05a4baa2ac5"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
 
 [[section]]
@@ -171,7 +171,7 @@ roadmap = "FormalLagrangeInversion"
 kind = "editorial"
 fp_rule = 1
 sections = 35
-digest = "545553a0cb518efc4ff67eb2efcd4773ec2ceb869c030646cbece782eb5fc2fb"
+digest = "350e76c36de8b6eddd64814704ebadff9bc425da439326263e1187ac5cd29a33"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
 
 [[section]]
@@ -209,7 +209,7 @@ note = "opening material, citations, sources and layer text; what these sections
 [[section]]
 key = "MobiusFunctionsOfLattices.Layer6"
 from_fp = "38c6d0a2571b"
-to_fp = "112ea9efe7ce"
+to_fp = "dfd8491b7e12"
 fp_rule = 1
 kind = "strengthened"
 note = "6.3 requires more"
@@ -217,7 +217,7 @@ note = "6.3 requires more"
 [[section]]
 key = "MobiusFunctionsOfLattices.6.3"
 from_fp = "2799bc6fca7e"
-to_fp = "3d0369263e21"
+to_fp = "518b315f0ea5"
 fp_rule = 1
 kind = "strengthened"
 note = "the grading of lower sets by cardinality is now constructed here"
@@ -227,13 +227,13 @@ roadmap = "MobiusFunctionsOfLattices"
 kind = "editorial"
 fp_rule = 1
 sections = 16
-digest = "f521f9a74b45cef99537c761b1c07ab7fa03523022e89612abb58960a04dd1c0"
+digest = "28abdb6fc850e3dd57f34e198e4014e5c897f21f4179e20f179b1f760c52ba0c"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
 
 [[section]]
 key = "NonintersectingPathsAndLGV.Layer2"
 from_fp = "82dab0ab6618"
-to_fp = "fa75595cbfad"
+to_fp = "80df8d91e8da"
 fp_rule = 1
 kind = "strengthened"
 note = "the layer gains 2.3-2.5"
@@ -243,16 +243,8 @@ roadmap = "NonintersectingPathsAndLGV"
 kind = "editorial"
 fp_rule = 1
 sections = 18
-digest = "672c2d08ff59962e0cbfdaffb01d796ce48c07e6334af0d237cc0e0cbcdf3403"
+digest = "6c931aefc64277e485cd1cfb38b43d3c3b116f2fe1b014ddef3f4382302792a0"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
-
-[[roadmap]]
-roadmap = "OrderAndChainPolytopes"
-kind = "editorial"
-fp_rule = 1
-sections = 8
-digest = "7953377dc43d43049f08b1d81519dcda13f44f9eaa63fb5a65ff18c94f7e3c6f"
-note = "P-partitions are taken from another supplier"
 
 [[roadmap]]
 roadmap = "RiffleShufflesAndFiniteFieldPolynomials"
@@ -265,7 +257,7 @@ note = "standardize and descentSet are taken from a supplier, unchanged"
 [[section]]
 key = "StirlingLahAndBellNumbers.Layer3"
 from_fp = "62efb8d1bb78"
-to_fp = "9fe59ba167f2"
+to_fp = "1b7707df634d"
 fp_rule = 1
 kind = "strengthened"
 note = "the layer gains 3.3-3.6"
@@ -275,13 +267,13 @@ roadmap = "StirlingLahAndBellNumbers"
 kind = "editorial"
 fp_rule = 1
 sections = 30
-digest = "926941a2859eddbb2265b89ec79ca101d6e4bad25e3fb72d05fd4a8effc45d59"
+digest = "a18bc578e26cf45f34cec34a58f8363b0f355dd35f44b70465aa034abe00d3b5"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
 
 [[section]]
 key = "SymbolicMethodAndCombinatorialClasses.Layer2"
 from_fp = "2972c2c64e44"
-to_fp = "8170ff1f0f04"
+to_fp = "b1b076c5924f"
 fp_rule = 1
 kind = "strengthened"
 note = "the layer gains 2.4-2.10"
@@ -289,7 +281,7 @@ note = "the layer gains 2.4-2.10"
 [[section]]
 key = "SymbolicMethodAndCombinatorialClasses.2.1"
 from_fp = "82f011f26102"
-to_fp = "06313fe573f6"
+to_fp = "472cfec35601"
 fp_rule = 1
 kind = "strengthened"
 note = "adds the recurrence criterion for an arbitrary Q"
@@ -297,7 +289,7 @@ note = "adds the recurrence criterion for an arbitrary Q"
 [[section]]
 key = "SymbolicMethodAndCombinatorialClasses.Layer6"
 from_fp = "91bf4d82a22b"
-to_fp = "866e877c19ec"
+to_fp = "114ef2d4b6f7"
 fp_rule = 1
 kind = "strengthened"
 note = "the layer gains 6.5"
@@ -307,13 +299,13 @@ roadmap = "SymbolicMethodAndCombinatorialClasses"
 kind = "editorial"
 fp_rule = 1
 sections = 32
-digest = "22b75090db06489367a8b44311a4f3aac811f39230f283431fa9d17a2e4670d1"
+digest = "634a41796778f51cd3f300781ea31fd75c9397f5bd28756533ab04ce62e66dab"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
 
 [[section]]
 key = "SymmetricFunctions.2.2"
 from_fp = "3738bc790ac0"
-to_fp = "227ab21014ce"
+to_fp = "931c38cd54e7"
 fp_rule = 1
 kind = "strengthened"
 note = "adds the multiplication form of the rim-hook rule"
@@ -321,7 +313,7 @@ note = "adds the multiplication form of the rim-hook rule"
 [[section]]
 key = "SymmetricFunctions.3.5"
 from_fp = "088cbff1ba2c"
-to_fp = "b948f94817b2"
+to_fp = "89569d708838"
 fp_rule = 1
 kind = "strengthened"
 note = "adds the size shift of the equivalence with rectangular tableaux"
@@ -329,7 +321,7 @@ note = "adds the size shift of the equivalence with rectangular tableaux"
 [[section]]
 key = "SymmetricFunctions.Layer5"
 from_fp = "02ee1dd8613e"
-to_fp = "32445cfed8d2"
+to_fp = "221c0075dd8a"
 fp_rule = 1
 kind = "strengthened"
 note = "the layer gains 5.6"
@@ -337,17 +329,17 @@ note = "the layer gains 5.6"
 [[section]]
 key = "SymmetricFunctions.5.2"
 from_fp = "3dfc06a47a02"
-to_fp = "3fa832346d66"
+to_fp = "cb65642c6741"
 fp_rule = 1
 kind = "strengthened"
-note = "adds the quasisymmetry and compatibility of the components; the decomposition by linear extensions moves to a supplier"
+note = "adds the sum over one word and the quasisymmetry and compatibility of the components"
 
 [[roadmap]]
 roadmap = "SymmetricFunctions"
 kind = "editorial"
 fp_rule = 1
 sections = 30
-digest = "6dca5cb834e4cfe62986c3183b719d47f90cfc725bcc4f994fcb0ba03d2098ad"
+digest = "2acc91834ce2f932f2f0bf5a5a18a37c77cc3c7596989fdf446153bf07043465"
 note = "opening material, citations, sources and layer text; what these sections require is unchanged"
 
 [[roadmap]]
@@ -355,7 +347,7 @@ roadmap = "TensorProductCombinatorics"
 kind = "editorial"
 fp_rule = 1
 sections = 7
-digest = "426976143ee5c06b10c45f1bae110e044f90796363f6b76eec68d0cd0e9b3fbb"
+digest = "b9667d9983761257936b3aae3001a2461de1ab033a537b93b38a8055ebf7c0b3"
 note = "the parallelepiped enumeration is taken from a supplier"
 
 [[section]]

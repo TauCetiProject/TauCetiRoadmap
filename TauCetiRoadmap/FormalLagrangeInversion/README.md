@@ -885,7 +885,7 @@ Deleting `none` and its edges turns the trees with neighbour set `R` into the ed
 every vertex is joined to exactly one vertex of `R`.
 
 *Source:* Stanley EC2, §5.3, where a rooted forest is a *planted forest*, with Proposition 5.3.2
-(2nd ed., p. 26); Drmota, pp. 311–312 <!-- UNVERIFIED -->.
+(2nd ed., p. 26).
 
 **Checks.**
 - `#V = 2`: three rooted forests, both vertices roots or one the parent of the other.
@@ -953,8 +953,7 @@ of `∏ x_v^(δ_v)`, by the multinomial theorem: in the product for `R`, the sum
 `n!/∏_i (multiplicity of i)!` functions `δ`.
 
 *Source:* Stanley EC2, Theorem 5.3.4 (2nd ed., p. 30), with (5.46), (5.47) and Corollary 5.3.5 in the
-numbering of the 1999 edition; Pitman, p. 208, the forest volume formula <!-- UNVERIFIED -->;
-Drmota, pp. 311–312 <!-- UNVERIFIED -->. Axiom
+numbering of the 1999 edition; Pitman, (10.1) and (10.3), the forest volume formula. Axiom
 `EnumerativeCombinatorics/Tree/PlantedForestDegree.lean`, `DegreeSequence.lean`.
 
 **Checks.**
@@ -970,8 +969,7 @@ Drmota, pp. 311–312 <!-- UNVERIFIED -->. Axiom
   `u(u + n)ⁿ⁻¹` for `n ≥ 1`; at `u = 1` the numbers for `n = 0, …, 5` are `1, 1, 3, 16, 125, 1296`.
 - Colouring the components of each forest with two colours of weights `u` and `v` gives Abel's
   identity `∑_j C(n, j) a_j(u) a_{n−j}(v) = a_n(u + v)`, where `a_0 = 1` and
-  `a_j(u) = u(u + j)ʲ⁻¹` for `j ≥ 1` (Comtet, pp. 128–130 <!-- UNVERIFIED -->). With `a_0 = 0` it
-  fails at `n = 1`.
+  `a_j(u) = u(u + j)ʲ⁻¹` for `j ≥ 1`. With `a_0 = 0` it fails at `n = 1`.
 - By enumeration, for all `n ≤ 5`: the polynomial for every `R`, the sums over the root sets of
   each size, and the counts by `δ` and by type.
 
@@ -1181,7 +1179,8 @@ polynomial with the counts by numbers of children, and the generating functions 
   principal minor at `r` of the out-degree Laplacian is the arborescence sum at `r` (7.5).
 - `SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests`
   (`TauCeti/Combinatorics/SimpleGraph/RootedForest.lean`): trees and rooted forests as edge sets; the
-  second is [LaplacianSpectraAndSpanningTrees] 2.1 as implemented (7.4).
+  second is [LaplacianSpectraAndSpanningTrees] 2.1 as implemented, with the body of the copy on
+  which 7.3 is stated; the two bijections of 7.4 are stated on these declarations.
 
 ### From [FormalLaurentPuiseux]
 
@@ -1208,7 +1207,7 @@ polynomial with the counts by numbers of children, and the generating functions 
 
 ### From [LaplacianSpectraAndSpanningTrees]
 
-- 2.1: `rootedForests` (verbatim copy) (7.3, 7.4).
+- 2.1: `rootedForests` (verbatim copy) (7.3); 7.4 uses Tau Ceti's `SimpleGraph.rootedForests`.
 - 2.2: the rooted-forest theorem, the minor of the weighted Laplacian off `R` is the total weight
   of the forests rooted at `R`, for every `R` (7.3).
 
@@ -1283,9 +1282,6 @@ polynomial with the counts by numbers of children, and the generating functions 
 
 ## References
 
-- L. Comtet, *Advanced Combinatorics*, Reidel, 1974. Used: Abel's identity, pp. 128–130.
-- M. Drmota, Trees, in M. Bóna (ed.), *Handbook of Enumerative Combinatorics*, CRC Press, 2015.
-  Used: degree sequences of trees, pp. 311–312.
 - I. M. Gessel, Lagrange inversion, *J. Combin. Theory Ser. A* 144 (2016), 212–249. Numbers and
   pages are those of the journal version. Used: Theorem 2.1.1, (2.1.1)–(2.1.5), p. 214;
   (2.1.7)–(2.1.9), p. 215; the residue proof, pp. 238–239; §4.5, pp. 243–244, with Lemma 4.5.1,
@@ -1302,7 +1298,8 @@ polynomial with the counts by numbers of children, and the generating functions 
 - M. Kauers and P. Paule, *The Concrete Tetrahedron*, Springer, 2011. Used: Theorem 2.9, p. 33.
 - S. K. Lando, *Lectures on Generating Functions*, AMS, 2003. Used: Theorem 5.10, p. 82.
 - J. Pitman, *Combinatorial Stochastic Processes*, Lecture Notes in Mathematics 1875, Springer, 2006.
-  Used: (1.56), p. 29; the forest volume formula, p. 208.
+  Used: (1.56), p. 29; the forest volume formula, (10.1) and (10.3), p. 209 of the author's online
+  version (http://bibserver.berkeley.edu/csp/april05/bookcsp.pdf).
 - B. Sambale, An invitation to formal power series, *Jahresber. Dtsch. Math.-Ver.* 125 (2023),
   3–69. Numbers and pages are those of the journal version. Used: Definition 3.14, p. 16;
   Theorem 4.1, p. 17; Theorem 9.7, p. 60; Theorem 9.8, p. 61.

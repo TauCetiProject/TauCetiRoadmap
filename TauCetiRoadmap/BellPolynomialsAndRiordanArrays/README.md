@@ -433,14 +433,14 @@ nonempty blocks, so `m ≤ n − k + 1`.
   multiset of `k` positive integers with sum `|N|`. The maps `N → X` whose nonempty fibres have the
   sizes `μ` number `m(m − 1)⋯(m − k + 1) · Multiset.bell μ`, where `m = |X|`. By `Multiset.bell_eq`
   this is `m(m − 1)⋯(m − k + 1) n!/∏ⱼ ((j!)^{aⱼ} aⱼ!)` for `n = |N|` and `aⱼ` the multiplicity of
-  `j` in `μ` (Charalambides, pp. 340–343 <!-- UNVERIFIED -->).
+  `j` in `μ`.
 
 *Proof route.* Counting: strong induction on `|s|`. The block containing a fixed element `b` has a
 size `j ∈ m` and is chosen in `(|s| − 1 choose j − 1)` ways, and the rest is a partition of the
 complement with sizes `m − {j}`. `Multiset.bell` satisfies the same recursion by its closed form
 `Multiset.bell_eq`. Multinomial formula: group the partitions of `Fin n` by their multiset of
 block sizes, a partition of `n`. Maps: by the profile refinement of [StirlingLahAndBellNumbers]
-3.6 the maps correspond to the pairs of a partition of `N` with block sizes `μ` and an injection of
+§3.6 the maps correspond to the pairs of a partition of `N` with block sizes `μ` and an injection of
 its `k` blocks into `X`. There are `Multiset.bell μ` partitions by the first target, and
 `m(m − 1)⋯(m − k + 1)` injections for each (`Fintype.card_embedding_eq`).
 
@@ -549,7 +549,7 @@ sum, with `(n choose k)` sets `S` of size `k`.
 
 ### Dependencies
 
-Mathlib; [ExponentialFormulaAndLabelledStructures] 1.1; [StirlingLahAndBellNumbers] 3.6 for 4.2.
+Mathlib; [ExponentialFormulaAndLabelledStructures] 1.1; [StirlingLahAndBellNumbers] §3.6 for 4.2.
 
 ## Layer 5: Faà di Bruno, Bell matrices and cumulants
 

@@ -2,9 +2,8 @@
 
 For a finite poset, construct its two integral polytopes, Stanley's transfer
 map, their lattice-point generating functions and their linear-extension
-volume formula. P-partitions, their decomposition over the linear extensions
-and the order polynomial are those of LabelledPosetsAndRankSelection §§1.1–1.2
-and 2.2; those statements are inputs here.
+volume formula. SymmetricFunctions §5.2 already owns P-partitions and
+their fundamental theorem; those statements are inputs here.
 
 ## Conventions
 
@@ -18,7 +17,7 @@ use the full coordinate lattice `ℤ^P`, including the dimension-zero case.
 Write `Ω(P,m)` for the number of weakly increasing maps to `[m]`, and
 `e(P)` for the number of linear extensions. A natural labeling is an
 order-preserving bijection to `[n]`; descents refer to the label word of a
-linear extension. The convention of LabelledPosetsAndRankSelection §1.1 is weakly increasing;
+linear extension. The convention of SymmetricFunctions §5.2 is weakly increasing;
 Gessel's historical survey instead uses weakly decreasing maps, so its
 formulas are consumed through the opposite-poset adapter.
 
@@ -73,16 +72,15 @@ The empty poset has one point in each polytope.
 
 Construct the lattice-point bijection and prove for every `m≥0`
 `L_O(P)(m)=L_C(P)(m)=Ω(P,m+1)`. Identify the right-hand count with the
-following finite set of LabelledPosetsAndRankSelection §§1.1–1.2: for a natural
-labeling γ, `Ω(P,m)` counts `(P,γ)`-partitions with values below m, and the
-decomposition of §1.2 there splits that set over the linear extensions. Derive,
-for any natural labeling, from the generating function of the order polynomial
-in §2.2 there when `n≥1`, and directly when `n=0`, the formal identity
+following finite set in SymmetricFunctions §5.2: for a natural labeling γ,
+`Ω(P,m)` counts `(P,γ)`-partitions with values below m. Its fundamental
+theorem splits that set over the linear extensions. Derive, for any
+natural labeling, the formal identity
 `Σ_(m≥0) L_O(P)(m) z^m = (Σ_(w∈LE(P)) z^des(w))/(1-z)^(n+1)`.
 The same numerator holds for the chain polytope; prove independence from
 the chosen natural labeling through the lattice count.
 
-*Needs:* 1.3, LabelledPosetsAndRankSelection §§1.1–1.2, 2.2 and formal power series.
+*Needs:* 1.3, SymmetricFunctions §5.2 and formal power series.
 Sources: Stanley, Theorem 4.1, p. 15; Gessel's survey, §2 equations
 (2.1)–(2.3), with the opposite-poset/endpoint conventions above.
 
@@ -126,17 +124,16 @@ Source: Stanley, Example 4.3 and Corollaries 4.4–4.5, pp. 15–16.
 
 ## Ownership and native boundaries
 
-LabelledPosetsAndRankSelection §§1.1–1.2 and 2.2 owns linear extensions,
-`(P,γ)`-partitions, their decomposition over the linear extensions and the order
-polynomial. SymmetricFunctions §§5.1–5.3 owns QSym and the expansion of the
-quasisymmetric generating function of a labelled poset; it is not used here.
-SymbolicMethodAndCombinatorialClasses owns general generating-function constructions.
-TopologicalCombinatorics owns the simplex-grid Kuhn subdivision; §2.2 owns its real unit-cube
-adapter. ClassicalArithmeticCompletion §§2.4,2.29–2.30,2.49 owns Euler-number recurrence,
-alternating-permutation enumeration and the formal/analytic sec+tan identities.
-EulerianPosetsAndCdIndex and MobiusFunctionsOfLattices own incidence zeta polynomials and Möbius
-invariants; their chain counts are different from the maps counted by `Ω(P,m)`. General lattice
-triangulation/index reduction remains with UnimodularTriangulationsAndKnudsenMumfordWaterman.
+SymmetricFunctions §§5.1–5.3 owns QSym, P-partitions and their
+linear-extension expansion. SymbolicMethodAndCombinatorialClasses owns
+general generating-function constructions. TopologicalCombinatorics
+owns the simplex-grid Kuhn subdivision; §2.2 owns its real unit-cube adapter.
+ClassicalArithmeticCompletion §§2.4,2.29–2.30,2.49 owns Euler-number recurrence,
+alternating-permutation enumeration and the formal/analytic sec+tan identities. EulerianPosetsAndCdIndex and
+MobiusFunctionsOfLattices own incidence zeta polynomials and Möbius
+invariants; their chain counts are different from the maps counted by
+`Ω(P,m)`. General lattice triangulation/index reduction remains with
+UnimodularTriangulationsAndKnudsenMumfordWaterman.
 
 The target signatures state both lattice counts, the order-polytope volume
 and equality of the two volumes, as well as the transfer identities on

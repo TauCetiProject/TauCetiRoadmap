@@ -21,8 +21,8 @@ The main results are these.
   step at height `j` the weight `x_j`. If the coordinates of the sources `(βᵢ, γᵢ)` and of the sinks
   `(αᵢ, δᵢ)` increase weakly with `i`, the vertex-disjoint families joining each source to the sink
   of the same index have total weight `det (h_{αⱼ − βᵢ}(x_{δⱼ}, …, x_{γᵢ}))`, in complete homogeneous
-  polynomials (Stanley). With unit weights, the number of paths between two points that avoid a
-  finite set is a determinant of numbers of paths.
+  polynomials (Stanley). With unit weights, the number of paths from `(0, r)` to `(s, 0)` that
+  avoid a finite set is a determinant of numbers of paths.
 - *Catalan determinants.* For natural numbers `α₀, …, α_{n−1}`, the determinant of the Catalan
   numbers `C_{αᵢ+j}` is an explicit product (Gessel and Viennot); in particular the Hankel
   determinants `det (C_{i+j})`, `det (C_{i+j+1})` and `det (C_{i+j+2})` of size `n` are `1`, `1`
@@ -40,8 +40,8 @@ amounts to.
 
 Layer 1 defines the path matrix and the vertex-disjoint path systems and proves the lemma with a
 sign-reversing involution. Layer 2 proves a crossing property of lattice paths in the plane and
-uses it, with the lemma, for binomial determinants and for weighted paths with right and down steps. Layer 3 evaluates the Catalan determinants.
-Layer 4 counts flagged skew tableaux.
+uses it, with the lemma, for binomial determinants and for weighted paths with right and down steps.
+Layer 3 evaluates the Catalan determinants. Layer 4 counts flagged skew tableaux.
 
 ## Conventions
 
@@ -272,7 +272,7 @@ degree `m` in the variables `x_d, …, x_c` when `m ≥ 0` and `d ≤ c`, and `0
   vertices are indexed by their level) that start at `reflect u` and finish at `reflect v`; the
   vertices of the image are the reflected vertices.
 - **Number of paths** (`finite_path_and_card`). There are finitely many paths from `(b, c)` to
-  `(a, d)`, and their number is `latticePathCount (a − b) (c − d)`.
+  `(a, d)`, and their number is `latticePathCount (a − b) (c − d)` (Conventions).
 - **Path generating function** (`finsum_path_weight`). The paths from `(b, c)` to `(a, d)` have total
   weight `h(a − b; c, d)`.
 
@@ -335,7 +335,8 @@ implicit in Krattenthaler, *Lattice path enumeration*, Theorem 10.13.3, p. 53. A
 - The second statement was checked by enumeration for all weakly increasing data with `n = 2` and
   values at most `3`, and with `n = 3` and values at most `2`.
 
-*Needs:* 1.1, 2.3; Tau Ceti `TauCeti.LatticePath.exists_common_vertex_of_crossing`.
+*Needs:* 1.1, 2.3; Tau Ceti `TauCeti.LatticePath.exists_common_vertex_of_crossing`,
+`TauCeti.Quiver.IsVertexDisjoint`.
 
 ### 2.5 Stanley's determinant
 
@@ -383,10 +384,12 @@ vertex-disjoint families; Gessel and Viennot 1985, attributed in prose. Axiom
   square.
 - `S = ∅`: the determinant is `C(r + s, r)`. If `(0, r) ∈ S`, two rows are equal, the determinant is
   `0`, and no path avoids `S`. Points of `S` outside `[0, s] × [0, r]` change nothing.
-- Both statements were checked by enumeration: the first for the monotone data of 2.4 at random
-  weights, the second for 1500 random sets `S` of at most four points with `r, s ≤ 4`.
+- Both statements were checked by enumeration: the first, as an identity of polynomials, for the
+  monotone data of 2.4's Check, the second for all sets `S` of at most three points of `[0, 3]²` and
+  `r, s ≤ 2`.
 
-*Needs:* 1.1, 1.2, 2.3, 2.4; Mathlib `Matrix.det`, `MvPolynomial`.
+*Needs:* 1.1, 1.2, 2.3, 2.4; Tau Ceti `TauCeti.Quiver.IsVertexDisjoint`,
+`TauCeti.Quiver.disjointWeight`; Mathlib `Matrix.det`, `MvPolynomial`.
 
 ### Examples
 
@@ -656,6 +659,9 @@ weighted paths are only an Example of Layer 4; symmetry classes of plane partiti
 - `TauCeti/Combinatorics/LatticePath/Crossing.lean`:
   `TauCeti.LatticePath.exists_common_vertex_of_crossing`, the crossing step: a path that starts weakly
   south-east of another and finishes weakly north-west of it shares a vertex with it (2.4).
+- `TauCeti/Combinatorics/NonintersectingPaths/Basic.lean`: `TauCeti.Quiver.IsVertexDisjoint` and
+  `TauCeti.Quiver.disjointWeight`, the vertex-disjoint families of 1.1 and their total weight, on
+  which 2.4 and 2.5 are stated.
 - `TauCeti/LinearAlgebra/ExteriorPower/Plucker.lean`: `TauCeti.det_mul_transpose_eq_sum_plucker_mul`
   (Cauchy–Binet), in an Example of Layer 1.
 - `TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/JacobiTrudi.lean`:

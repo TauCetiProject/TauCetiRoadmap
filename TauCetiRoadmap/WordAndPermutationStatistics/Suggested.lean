@@ -371,7 +371,7 @@ def IsCompatible {n : ℕ} {T : Type*} [LinearOrder T] (σ : Equiv.Perm (Fin n))
 
 /-- **Stanley's Lemma 1.4.11** (§2.4), through the stable sort. -/
 theorem isCompatible_iff {n : ℕ} {T : Type*} [LinearOrder T] (σ : Equiv.Perm (Fin n))
-    (f : Fin n → T) : IsCompatible σ f ↔ σ = Tuple.sort (OrderDual.toDual ∘ f) := by
+    (f : Fin n → T) : IsCompatible σ f ↔ σ = Tuple.sortDesc f := by
   sorry
 
 open Classical in

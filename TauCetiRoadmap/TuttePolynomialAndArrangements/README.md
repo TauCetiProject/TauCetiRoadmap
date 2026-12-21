@@ -533,13 +533,14 @@ always holds in characteristic `0` (`Arrangement.map_intCast_ne_zero`); `A_ℚ` 
   (`Finset.inclusion_exclusion_card_inf_compl`) the number is `∑_(B ⊆ ι) (−1)^|B| #(∩B)`. A nonempty
   `∩B` has `q^(dim ∩B)` points (`Module.card_eq_pow_finrank` for its direction) and an empty one
   none, so the sum is the formula of 3.2 at `q`.
-- *Good reduction* (`Arrangement.eventually_hasGoodReduction`, `Arrangement.orderIso_toRat`). For an
-  arrangement over `ℤ` there is `N` such that, for every field `F` of characteristic `p > N`, the
-  images of the normals in `F` are nonzero and `L(A_F) ≃o L(A_ℚ)`; for every field `K` of
-  characteristic `0`, `L(A_K) ≃o L(A_ℚ)` (EC1, Prop. 3.11.9). Route: a set of equations has a common
-  solution exactly when its coefficient and augmented matrices have the same rank, and the solution
-  set then has dimension `n` minus that rank; ranks are read off from minors, of which there are
-  finitely many, each a nonzero integer divisible by finitely many primes.
+- *Good reduction* (`Arrangement.eventually_hasGoodReduction`,
+  `Arrangement.nonempty_orderIso_toRat`). For an arrangement over `ℤ` there is `N` such that, for
+  every field `F` of characteristic `p > N`, the images of the normals in `F` are nonzero and
+  `L(A_F) ≃o L(A_ℚ)`; for every field `K` of characteristic `0`, `L(A_K) ≃o L(A_ℚ)` (EC1,
+  Prop. 3.11.9). Route: a set of equations has a common solution exactly when its coefficient and
+  augmented matrices have the same rank, and the solution set then has dimension `n` minus that
+  rank; ranks are read off from minors, of which there are finitely many, each a nonzero integer
+  divisible by finitely many primes.
 - *The finite field method* (`Arrangement.eventually_card_complement_zmod`). If `F` is a finite
   field with `q` elements, the normals stay nonzero in `F` and `L(A_F) ≃o L(A_ℚ)`, then `χ_(A_ℚ)(q)`
   is the number of points of `F^n` on no hyperplane of `A_F` (EC1, Thm. 3.11.10, with 3.5; Ardila,

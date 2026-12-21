@@ -19,12 +19,17 @@ diagrams, their identification with the finite lower sets of `ℕ³`, and row co
 box model by antitone maps `Fin a × Fin b → Fin (c + 1)`, the box complement and the symmetries of
 the box polynomial (§1.3); MacMahon's box formula on these arrays (§1.4); the lozenge tilings of a
 hexagon (§1.5); reverse semistandard tableaux with complementation and their principal
-specialization (§2.1); diagrams with prescribed Frobenius coordinates, the merge of two reverse
-tableaux and its statistics (§2.2); the matrix encodings and the generating functions of plane
-partitions with bounded rows and columns, with bounded rows, of all plane partitions, and of
+specialization (§2.1); the diagram of a sorted list of Frobenius coordinates, the merge of two
+reverse tableaux and its statistics (§2.2); the matrix encodings and the generating functions of
+plane partitions with bounded rows and columns, with bounded rows, of all plane partitions, and of
 symmetric plane partitions (§§2.3–2.4); reverse plane partitions with the shift and the tableau
 bijection (§3.1); the Hillman–Grassl map, given by its paths, with its bijectivity, the size
 identity and the inverse (§3.2); the hook generating functions (§3.3).
+
+Owned by PartitionFunctionAsymptotics §2.2 and not restated here: every pair of finite sets of
+naturals of equal cardinality is the arms and legs of a diagram. `ofFrobeniusCoordinates` is its
+form for sorted lists, with explicit cells, in which Tau Ceti states
+`YoungDiagram.frobeniusCoordinates`.
 
 Not stated: the elementary lemmas of §§1.1–1.3 on entries, transposes and bounds, which the README
 lists; the action of `Equiv.Perm (Fin 3)` on plane partitions of §1.2, which is the transport along
@@ -74,6 +79,7 @@ structure PlanePartition where
 
 namespace PlanePartition
 
+/-- A plane partition is used as the function of its entries (§1.1). -/
 instance : FunLike PlanePartition (ℕ × ℕ) ℕ where
   coe π := π.entries
   coe_injective π π' h := by
@@ -82,10 +88,12 @@ instance : FunLike PlanePartition (ℕ × ℕ) ℕ where
     congr
     exact DFunLike.coe_injective h
 
+/-- Two plane partitions with the same entries are equal (§1.1). -/
 @[ext]
 theorem ext {π π' : PlanePartition} (h : ∀ c, π c = π' c) : π = π' :=
   DFunLike.ext _ _ h
 
+/-- The entries weakly decrease along rows and down columns (§1.1). -/
 theorem antitone (π : PlanePartition) : Antitone π := π.antitone_entries
 
 /-- The empty plane partition. -/
@@ -134,6 +142,7 @@ private theorem numCols_le {π : PlanePartition} {b : ℕ} (h : ∀ i j, b ≤ j
 /-- The largest part `π (0, 0)` (zero for the empty plane partition). -/
 def maxPart (π : PlanePartition) : ℕ := π (0, 0)
 
+/-- Only the zero plane partition has size `0` (§1.1). -/
 theorem size_eq_zero_iff (π : PlanePartition) : π.size = 0 ↔ π = 0 := by
   sorry
 
@@ -154,6 +163,7 @@ theorem shape_bijective_of_maxPart_le_one :
     Function.Bijective fun π : {π : PlanePartition // π.maxPart ≤ 1} => π.1.shape := by
   sorry
 
+/-- For entries at most `1` the size is the number of cells of the shape (§1.1). -/
 theorem size_eq_card_shape {π : PlanePartition} (h : π.maxPart ≤ 1) : π.size = π.shape.card := by
   sorry
 
@@ -171,9 +181,11 @@ theorem exists_equiv_partition :
 def solid (π : PlanePartition) : Finset (ℕ × ℕ × ℕ) :=
   π.entries.support.biUnion fun c => (range (π c)).image fun k => (c.1, c.2, k)
 
+/-- `(i, j, k)` is a cube of the solid diagram exactly when `k < π (i, j)` (§1.2). -/
 theorem mem_solid {π : PlanePartition} {i j k : ℕ} : (i, j, k) ∈ π.solid ↔ k < π (i, j) := by
   sorry
 
+/-- The solid diagram has as many cubes as the size (§1.2). -/
 theorem card_solid (π : PlanePartition) : π.solid.card = π.size := by
   sorry
 
@@ -186,10 +198,12 @@ are the finite lower sets, and it carries the pointwise order to inclusion. -/
 theorem solid_injective : Function.Injective solid := by
   sorry
 
+/-- The solid diagrams are exactly the finite lower sets of `ℕ³` (§1.2). -/
 theorem range_solid :
     Set.range solid = {s : Finset (ℕ × ℕ × ℕ) | IsLowerSet (s : Set (ℕ × ℕ × ℕ))} := by
   sorry
 
+/-- The entrywise order is the inclusion of solid diagrams (§1.2). -/
 theorem le_iff_solid_subset (π π' : PlanePartition) : π ≤ π' ↔ π.solid ⊆ π'.solid := by
   sorry
 
@@ -214,10 +228,12 @@ def rowConj (π : PlanePartition) : PlanePartition where
     have hle : π (y.1, j) ≤ π (x.1, j) := π.antitone (Prod.mk_le_mk.2 ⟨hxy.1, le_rfl⟩)
     exact Finset.mem_filter.2 ⟨hj, (hxy.2.trans_lt hlt).trans_le hle⟩
 
+/-- Row conjugation exchanges the last two coordinates of the solid diagram (§1.2). -/
 theorem solid_rowConj (π : PlanePartition) :
     π.rowConj.solid = π.solid.map ⟨fun x => (x.1, x.2.2, x.2.1), fun x y h => by aesop⟩ := by
   sorry
 
+/-- Row conjugation is an involution (§1.2). -/
 theorem rowConj_rowConj (π : PlanePartition) : π.rowConj.rowConj = π := by
   sorry
 
@@ -322,13 +338,16 @@ def boxCompl (a b c : ℕ) (π : PlanePartition) : PlanePartition where
     · rw [ite_eq_right hy]
       exact Nat.zero_le _
 
+/-- The box complement lies in the box (§1.3). -/
 theorem isInBox_boxCompl (a b c : ℕ) (π : PlanePartition) : (boxCompl a b c π).IsInBox a b c := by
   sorry
 
+/-- The box complement is an involution on the plane partitions in the box (§1.3). -/
 theorem boxCompl_boxCompl {a b c : ℕ} {π : PlanePartition} (h : π.IsInBox a b c) :
     boxCompl a b c (boxCompl a b c π) = π := by
   sorry
 
+/-- A plane partition in the box and its complement have sizes adding up to `a b c` (§1.3). -/
 theorem size_add_size_boxCompl {a b c : ℕ} {π : PlanePartition} (h : π.IsInBox a b c) :
     π.size + (boxCompl a b c π).size = a * b * c := by
   sorry
@@ -345,9 +364,11 @@ theorem boxPoly_eq_sum_antitone (a b c : ℕ) :
       (Polynomial.X : ℤ[X]) ^ (∑ p, (f p : ℕ)) := by
   sorry
 
+/-- The box polynomial is symmetric in the first two sides (§1.3). -/
 theorem boxPoly_swap₁₂ (a b c : ℕ) : boxPoly b a c = boxPoly a b c := by
   sorry
 
+/-- The box polynomial is symmetric in the last two sides (§1.3). -/
 theorem boxPoly_swap₂₃ (a b c : ℕ) : boxPoly a c b = boxPoly a b c := by
   sorry
 
@@ -512,6 +533,7 @@ def complEquiv (N : ℕ) (μ : YoungDiagram) : BoundedReverseSSYT N μ ≃ TauCe
 instance (N : ℕ) (μ : YoungDiagram) : Fintype (BoundedReverseSSYT N μ) :=
   Fintype.ofEquiv _ (complEquiv N μ).symm
 
+/-- Complementation in the alphabet of size `N` sends size `s` to `(N − 1) |μ| − s` (§2.1). -/
 theorem size_add_ssytSize_complEquiv (N : ℕ) (μ : YoungDiagram) (T : BoundedReverseSSYT N μ) :
     T.1.size + ssytSize (complEquiv N μ T).1 = (N - 1) * μ.card := by
   sorry
@@ -538,7 +560,8 @@ private theorem getD_add_sub_le {f : ℕ × ℕ → ℕ} {l : List (ℕ × ℕ)}
   rw [List.getD_eq_getElem _ _ h₁, List.getD_eq_getElem _ _ h₂]
   exact this
 
-/-- **The diagram with prescribed Frobenius coordinates** (§2.2): for strictly decreasing
+/-- **The diagram of a sorted list of Frobenius coordinates** (§2.2), the list form of
+PartitionFunctionAsymptotics §2.2: for strictly decreasing
 sequences `a`, `b` of a common length `r`, the cells `(i, j)` with `i ≤ j`, `i < r`,
 `j ≤ i + aᵢ`, or `j ≤ i`, `j < r`, `i ≤ j + bⱼ`. -/
 def ofFrobeniusCoordinates (l : List (ℕ × ℕ)) (h₁ : (l.map Prod.fst).SortedGT)
@@ -568,6 +591,7 @@ def ofFrobeniusCoordinates (l : List (ℕ × ℕ)) (h₁ : (l.map Prod.fst).Sort
       · have := getD_add_sub_le h₂ hs h₄
         omega
 
+/-- The Frobenius coordinates of the diagram of a sorted list are that list (§2.2). -/
 theorem frobeniusCoordinates_ofFrobeniusCoordinates (l : List (ℕ × ℕ))
     (h₁ : (l.map Prod.fst).SortedGT) (h₂ : (l.map Prod.snd).SortedGT) :
     (ofFrobeniusCoordinates l h₁ h₂).frobeniusCoordinates = l := by
@@ -623,26 +647,32 @@ theorem merge_bijective :
       merge x.1 x.2.1 x.2.2 := by
   sorry
 
+/-- The diagonal entries of the merge are the row lengths of `ν` (§2.2). -/
 theorem merge_apply_diag (ν : YoungDiagram) (P Q : ReverseSSYT ν) (i : ℕ) :
     merge ν P Q (i, i) = ν.rowLen i := by
   sorry
 
+/-- The trace of the merge is the number of cells of `ν` (§2.2). -/
 theorem trace_merge (ν : YoungDiagram) (P Q : ReverseSSYT ν) :
     (merge ν P Q).trace = ν.card := by
   sorry
 
+/-- The size of the merge is `|P| + |Q| + |ν|` (§2.2). -/
 theorem size_merge (ν : YoungDiagram) (P Q : ReverseSSYT ν) :
     (merge ν P Q).size = P.size + Q.size + ν.card := by
   sorry
 
+/-- The merge has `Q(0, 0) + 1` rows (§2.2). -/
 theorem numRows_merge (ν : YoungDiagram) (P Q : ReverseSSYT ν) (hν : ν ≠ ⊥) :
     (merge ν P Q).numRows = Q.entry 0 0 + 1 := by
   sorry
 
+/-- The merge has `P(0, 0) + 1` columns (§2.2). -/
 theorem numCols_merge (ν : YoungDiagram) (P Q : ReverseSSYT ν) (hν : ν ≠ ⊥) :
     (merge ν P Q).numCols = P.entry 0 0 + 1 := by
   sorry
 
+/-- Transposing the merge exchanges the two tableaux (§2.2). -/
 theorem transpose_merge (ν : YoungDiagram) (P Q : ReverseSSYT ν) :
     (merge ν P Q).transpose = merge ν Q P := by
   sorry
@@ -782,6 +812,7 @@ def shiftEquiv : ReversePlanePartition μ ≃ {π : ReversePlanePartition μ // 
       omega
     · rw [ite_eq_right h, h₃ h]
 
+/-- The shift adds `|μ|` to the size (§3.1). -/
 theorem size_shiftEquiv (π : ReversePlanePartition μ) :
     (shiftEquiv π).1.size = π.size + μ.card := by
   sorry
@@ -826,6 +857,7 @@ def ssytEquiv (μ : YoungDiagram) : SemistandardYoungTableau μ ≃ ReversePlane
     · rw [ite_eq_left h, Nat.add_sub_cancel]
     · rw [ite_eq_right h, h₃ h, Nat.zero_sub]
 
+/-- Subtracting the row index lowers the size by `n(μ)` (§3.1). -/
 theorem ssytSize_eq (T : SemistandardYoungTableau μ) :
     ssytSize T = (ssytEquiv μ T).size + ∑ c ∈ μ.cells, c.1 := by
   sorry
@@ -863,6 +895,7 @@ def hgRecord (μ : YoungDiagram) : ℕ → (ℕ → ℕ → ℕ) → List (ℕ �
 def hillmanGrassl (π : ReversePlanePartition μ) : μ.cells → ℕ :=
   fun u => (hgRecord μ π.size π.entry).count u.1
 
+/-- **The Hillman–Grassl map is a bijection** (§3.2). -/
 theorem hillmanGrassl_bijective : Function.Bijective (hillmanGrassl (μ := μ)) := by
   sorry
 

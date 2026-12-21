@@ -9,22 +9,22 @@ import TauCeti.RingTheory.WordSeries.PowerSeries
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
-Stated here, against the pinned Mathlib and Tau Ceti, each with `sorry`: units and the geometric
-series of word series (§1.1); polynomials, support, characteristic series and the Hadamard product
-(§1.2); the finite fibres of the content map and the abelianization (§1.3); rational series
-(§1.4); linear representations, recognizable series, deterministic automata and the Hankel
-criterion (§1.5); matrices of word series with a unit constant matrix and the rationality of the
-solutions of their linear systems (§1.6); Schützenberger's theorem with its finite-alphabet
-hypothesis, the infinite-alphabet counterexample, the characteristic series of regular languages
-and rational supports over finite rings (§1.7); proper algebraic systems and algebraic series
+Stated here, against the pinned Mathlib and Tau Ceti, each target with `sorry`: units and the
+geometric series of word series (§1.1); polynomials, support, characteristic series and the Hadamard
+product (§1.2); the finite fibres of the content map and the abelianization (§1.3); rational series
+(§1.4); linear representations, recognizable series, deterministic automata and the Hankel criterion
+(§1.5); matrices of word series with a unit constant matrix and the rationality of the solutions of
+their linear systems (§1.6); Schützenberger's theorem with its finite-alphabet hypothesis, the
+infinite-alphabet counterexample, the characteristic series of regular languages and rational
+supports over finite rings and over `ℚ` (§1.7); proper algebraic systems and algebraic series
 (§§2.1–2.2); the grammar of a system over `ℕ`, change of coefficients and unambiguous languages
-(§2.3); the free-group identity language (§2.4); the Jacobian criterion (§2.5); the
-abelianization of algebraic series (§2.6) and rational ⊙ algebraic (§2.7); the specialization at
-`1` of an algebraic series (§3.1), Laurent specialization (§3.2), noncommutative diagonals
-(§3.3), constant terms of powers and the diagonal as a noncommutative diagonal (§3.4).
+(§2.3); the free-group identity language (§2.4); the Jacobian criterion (§2.5); the abelianization
+of algebraic series (§2.6) and rational ⊙ algebraic (§2.7); the specialization at `1` of an
+algebraic series (§3.1), Laurent specialization (§3.2), noncommutative diagonals (§3.3), constant
+terms of powers and the diagonal as a noncommutative diagonal (§3.4).
 
-Not stated here: the subalgebra `WordSeries.algebraicSubalgebra` of §2.2 (its closure properties
-are stated); the explicit system of §2.4 (its consequence is stated).
+Not stated here: the subalgebra of algebraic series of §2.2 (its closure properties are stated); the
+explicit system of §2.4 (its consequence is stated).
 
 Copies: `MvIsRational` and `SequencesIsRational` are verbatim copies of
 HadamardProductsAndDFiniteSeries §2.3 (`MvPowerSeries.IsRational`) and
@@ -93,10 +93,12 @@ def hadamard [Mul R] (f g : TauCeti.WordSeries ι R) : TauCeti.WordSeries ι R :
   mk fun w => coeff w f * coeff w g
 
 /-- 1.2: the Hadamard product of characteristic series is the characteristic series of the
-intersection. -/
+intersection: a sanity check of the two definitions. -/
 theorem hadamard_ofLanguage [Semiring R] (L M : Language ι) :
     hadamard (ofLanguage R L) (ofLanguage R M) = ofLanguage R (L ⊓ M) := by
-  sorry
+  ext x
+  simp only [hadamard, ofLanguage, Language.mem_inf, coeff_mk]
+  split_ifs <;> simp_all
 
 /-- 1.3: the content of a word: the number of occurrences of each letter. -/
 def content (ι : Type*) : FreeMonoid ι →* Multiplicative (ι →₀ ℕ) :=
@@ -400,11 +402,12 @@ def Language.IsAlgebraicSupport (R : Type*) [CommSemiring R] {ι : Type*} (L : L
     Prop :=
   ∃ f : TauCeti.WordSeries ι R, WordSeries.IsAlgebraicSeries f ∧ WordSeries.support f = L
 
-/-- 1.7, Checks: the words in `true`, `false` with unequal numbers of the two letters. -/
+/-- 1.7: the words in `true`, `false` with unequal numbers of the two letters. -/
 def unequalCounts : Language Bool :=
   ({l | l.count true ≠ l.count false} : Set (List Bool))
 
-/-- 1.7, Checks: over `ℚ`, `{w : |w|ₐ ≠ |w|_b}` is a rational support but is not regular. -/
+/-- 1.7: over `ℚ`, `{w : |w|ₐ ≠ |w|_b}` is a rational support but is not regular: the finiteness of
+the ring in `Language.isRationalSupport_iff_isRegular` is needed. -/
 theorem isRationalSupport_and_not_isRegular :
     Language.IsRationalSupport ℚ unequalCounts ∧ ¬unequalCounts.IsRegular := by
   sorry

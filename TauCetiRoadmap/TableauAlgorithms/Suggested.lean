@@ -5,8 +5,6 @@ import TauCeti.Combinatorics.Young.KnuthCorrespondence
 import TauCeti.Combinatorics.Young.RSK
 import TauCeti.Combinatorics.Young.SkewTableau
 import TauCeti.Combinatorics.Young.StandardTableau.Skew
-import TauCetiRoadmap.LabelledPosetsAndRankSelection.Suggested
-import TauCetiRoadmap.WordAndPermutationStatistics.Suggested
 
 /-!
 # Promotion, insertion and jeu de taquin: target signatures
@@ -34,18 +32,30 @@ slides (§2.3), the operator `Δ` (§2.4) and the sliding form of tableau promot
 of linear extensions by freezing (§0.2), which runs over a shrinking family of subposets, and the
 layers of the inversion poset (§3.3) are also in the README only.
 
-Linear extensions are `LinExt` of LabelledPosetsAndRankSelection §1.1 and the standardization of a
-word is `standardize` of WordAndPermutationStatistics §1.1, both imported.
+This file imports Mathlib and Tau Ceti modules only, so three objects of other roadmaps are written
+out: the linear extensions of SymmetricFunctions §5.2 (`LinExt`), the standardization of a word of
+WordAndPermutationStatistics §1.1 (`standardize`) and the Knuth relations of SchurWeyl §7.1
+(`KnuthMove`).
 -/
 
 noncomputable section
 
 open Finset TauCeti
 open scoped Classical
-open TauCetiRoadmap.LabelledPosetsAndRankSelection (LinExt)
-open TauCetiRoadmap.WordAndPermutationStatistics (standardize)
 
 namespace TauCetiRoadmap.TableauAlgorithms
+
+/-! ## Objects of other roadmaps (not targets here) -/
+
+/-- SymmetricFunctions §5.2: the linear extensions of a finite poset `P` with `p` elements, the
+bijections `w : Fin p ≃ P` with `w i < w j` only if `i < j`. -/
+def LinExt (P : Type*) [PartialOrder P] [Fintype P] : Type _ :=
+  {w : Fin (Fintype.card P) ≃ P // ∀ i j, w i < w j → i < j}
+
+/-- WordAndPermutationStatistics §1.1: the standardization of a word, position `j` going to the rank
+of `(w j, j)` in the lexicographic order; equal letters are ranked from left to right. -/
+def standardize {n : ℕ} {α : Type*} [LinearOrder α] (w : Fin n → α) : Equiv.Perm (Fin n) :=
+  (Tuple.sort w)⁻¹
 
 /-! ## Layer 0: adjacent swaps, promotion and evacuation of linear extensions -/
 
@@ -215,6 +225,7 @@ structure IsPromotionChain (w : LinExt P) (c : List P) : Prop where
   step : c.IsChain fun s t => s ⋖ t ∧ ∀ u, s ⋖ u → w.1.symm t ≤ w.1.symm u
   last : ∀ t ∈ c.getLast?, IsMax t
 
+/-- §0.2 Every linear extension of a nonempty poset has exactly one sliding chain. -/
 theorem existsUnique_isPromotionChain [Nonempty P] (w : LinExt P) :
     ∃! c, IsPromotionChain w c := by
   sorry
@@ -434,6 +445,7 @@ def transposeRows (rows : List (List α)) : List (List α) :=
 def colInsert (x : α) (rows : List (List α)) : List (List α) :=
   transposeRows (dualRowInsert x (transposeRows rows))
 
+/-- §1.4 Column insertion into a tableau gives a tableau. -/
 theorem isTableauRows_colInsert (x : α) {rows : List (List α)} (h : rows.IsTableauRows) :
     (colInsert x rows).IsTableauRows := by
   sorry

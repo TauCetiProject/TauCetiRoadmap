@@ -901,7 +901,8 @@ to n variables of the plethysm `G[F]`. (Stanley, (A2.159) and the proof of Theor
 *Needs:* §§1.1–1.2, 3.1, 4.2; SymmetricFunctions §4.4 for plethysm by an alphabet of monomials;
 `TauCeti.IsRationalRep`, `TauCeti.IsPolynomialRep`, `TauCeti.weightSpace`,
 `TauCeti.IsRationalRep.isInternal_weightSpace`, `Representation.symmetricPower`,
-`Representation.exteriorPower`; Mathlib `Representation.asGroupHom`,
+`Representation.exteriorPower`, `Representation.tensorPower`, `TauCeti.symPowerRep`,
+`TauCeti.extPowerRep`, `TauCeti.tensorPowerRep`; Mathlib `Representation.asGroupHom`,
 `LinearMap.GeneralLinearGroup.congrLinearEquiv`, `Matrix.GeneralLinearGroup.toLin`.
 
 **Checks.**

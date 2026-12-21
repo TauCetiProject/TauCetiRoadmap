@@ -40,8 +40,8 @@ The ring `Λ_R` of SchurWeyl §7.5 is Tau Ceti's `TauCeti.SymmetricFunction R`, 
 specializations, `ω`, Hall form, Cauchy elements, power series and stable Frobenius
 characteristic; the statements of §§1.6–1.7 and Layer 6 use it. Plethysm (§4.3) is not built at
 the pins, so Layer 6 is stated for every operation with the three properties that characterize
-plethysm in §4.3 (`IsPlethysm`). The expansion of §5.2 is about the labelled posets and linear
-extensions of LabelledPosetsAndRankSelection §1.1, which are not defined a second time here. Not
+plethysm in §4.3 (`IsPlethysm`). The labelled posets and linear extensions of §5.2, with the
+fundamental theorem of P-partitions, are specified in `README.md` and have no form here. Not
 stated here either: the other statements of Layers 1–5, which
 `README.md` specifies against the Tau Ceti declarations it names; those about the stable ring
 `QSym`, the noncommutative symmetric functions and the λ-ring structure on `Λ_R` need carriers

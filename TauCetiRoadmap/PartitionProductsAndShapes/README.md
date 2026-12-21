@@ -36,8 +36,10 @@ diagrams in a rectangle with their beta-number subsets and complements. PeckOrde
 owns Young's lattice in a box and the identification of its rank numbers with Gaussian
 coefficients; QSeriesPartitionsAndMockModularForms owns the Euler identities, the rectangle
 polynomial and the rank series; PartitionFunctionAsymptotics owns the Durfee size, Frobenius
-coordinates and self-conjugate partitions. The unimodality predicate of Layer 5 is the one other
-roadmaps use for sequences.
+coordinates and self-conjugate partitions. The unimodality predicate of Layer 5 holds for every
+sequence that is symmetric and monotone on its lower half, the form in which
+PeckOrdersAndGaussianUnimodality states the unimodality of Gaussian coefficients. TableauAlgorithms
+uses the covers of Young's lattice of Layer 4.
 
 Layer 1 builds the three readings of a partition and the products over part sizes. Layer 2 builds
 the generating functions by number of parts and by Durfee square, and Euler's recurrence for
@@ -76,7 +78,8 @@ sequences, double partitions and V-partitions.
   it is the rank of Stanley's EC1 §1.8, not Dyson's rank.
 - **Rectangles.** The diagrams inside the rectangle with d rows and m columns are Tau Ceti's
   `Set.Iic (YoungDiagram.rect d m)`. PeckOrdersAndGaussianUnimodality's `L(k, j)` is the type of
-  antitone maps `Fin k → Fin (j + 1)` (`BoxPartition k j`); §3.1 identifies the two.
+  antitone maps `Fin k → Fin (j + 1)`, written `BoxPartition k j` in this roadmap's
+  `Suggested.lean`; §3.1 identifies the two.
 - **Young's lattice.** Mathlib's `YoungDiagram` with its `DistribLattice` order (containment of
   cells), graded by the number of cells (§4.1). Covers are Mathlib's `CovBy`; addable cells and
   corners are Tau Ceti's `YoungDiagram.IsAddable`, `YoungDiagram.addables`,
@@ -107,9 +110,9 @@ Prove, for every Young diagram μ and every partition of n:
   Ceti's `Nat.Partition.sum_sq_conjugate_parts_eq_add_two_mul_sum_choose_two` read through the
   first identity.
 
-*Source:* EC1 §1.8, pp. 68–69, Proposition 1.8.3; Pak, *Partition bijections, a survey*, §2.1.1
+*Source:* EC1 §1.8, Proposition 1.8.3, p. 69; Pak, *Partition bijections, a survey*, §2.1.1
 (conjugation and `λ'_i = m_i + m_{i+1} + ⋯`) and §2.2.1; Macdonald, *Symmetric Functions and Hall
-Polynomials*, Ch. I, §1, (1.5) and (1.6) <!-- UNVERIFIED -->; Axiom `Partition/Basic.lean`,
+Polynomials*, Ch. I, §1, (1.5) and (1.6); Axiom `Partition/Basic.lean`,
 `Partition/Restricted.lean`.
 
 *Needs:* Tau Ceti `YoungDiagram.ofPartition_conjugate`, `Nat.Partition.conjugate_parts`,
@@ -157,8 +160,8 @@ parts in a set and to multiplicities below m are Mathlib's
 `Nat.Partition.hasProd_powerSeriesMk_card_countRestricted`, and to distinct versus odd parts
 Mathlib's `Nat.Partition.card_odds_eq_card_distincts`.
 
-*Source:* EC1 §1.8, p. 68, Proposition 1.8.1 and Corollary 1.8.2; Pak, *Partition bijections*,
-§2.2.1; Andrews, *The Theory of Partitions*, Ch. 1, Theorem 1.1 <!-- UNVERIFIED -->; Axiom
+*Source:* EC1 §1.8, Proposition 1.8.1, pp. 68–69, and Corollary 1.8.2, p. 69; Pak, *Partition
+bijections*, §2.2.1; Andrews, *The Theory of Partitions*, Ch. 1, Theorem 1.1; Axiom
 `Partition/Restricted.lean`.
 
 *Needs:* §1.1; Tau Ceti `TauCeti.sigmaPartitionEquivFinsupp`,
@@ -196,11 +199,10 @@ Tau Ceti's `Nat.Partition.partCountGenFun_eq_invOfUnit_formalQPochhammerTail` wi
 identity of QSeriesPartitionsAndMockModularForms §2.4, and is not restated here.
 QSeriesPartitionsAndMockModularForms §3.5 states `P(q) · Π (1 − q^i) = 1` on its own carrier.
 
-*Source:* EC1 §1.7, pp. 65–66 (the recurrence for `p_k(n)`), §1.8, (1.76), p. 68, and (1.91),
-p. 77; Pak, *Partition bijections*, §2.2.1, §2.2.3 (Euler's first row decomposition) and §5.4
-(Euler's recurrence, bijectively); Andrews, *The Theory of Partitions*, Corollary 1.7
-<!-- UNVERIFIED -->; Axiom `Partition/Basic.lean`, `Partition/Restricted.lean`,
-`Partition/Pentagonal.lean`.
+*Source:* EC1 §1.7, pp. 65–66 (the recurrence for `p_k(n)`), §1.8, (1.76), p. 68, and (1.91), p. 77;
+Pak, *Partition bijections*, §2.2.1, §2.2.3 (Euler's first row decomposition) and §5.4 (Euler's
+recurrence, bijectively); Andrews, *The Theory of Partitions*, Corollary 1.7; Axiom
+`Partition/Basic.lean`, `Partition/Restricted.lean`, `Partition/Pentagonal.lean`.
 
 *Needs:* §1.1; Tau Ceti `Nat.Partition.boundedPartGenFun`,
 `Nat.Partition.boundedPartGenFun_mul_qPochhammer`, `Nat.Partition.partCountGenFun`,
@@ -264,10 +266,9 @@ QSeriesPartitionsAndMockModularForms §4.3 (Tau Ceti's `Nat.Partition.rankGenFun
 different two-variable refinement: it marks `λ_1 − ℓ(λ)`, this section marks `ℓ(λ)`.
 
 *Source:* EC1 Proposition 1.8.6(b) and Figure 1.18, p. 72; EC2, second edition, supplementary
-problems for Chapter 7 (fixed Durfee square) <!-- UNVERIFIED: problem 2, p. 575, solution p. 626
--->; Pak, *Partition bijections*, §2.3.1 (the Durfee bijection, Euler's and Cauchy's identities);
-Andrews, *The Theory of Partitions*, (2.2.9) <!-- UNVERIFIED -->; Axiom
-`Partition/DurfeeSquare.lean`.
+problem 2 for Chapter 7, p. 575, solution p. 626 (fixed Durfee square); Pak, *Partition bijections*,
+§2.3.1 (the Durfee bijection, Euler's and Cauchy's identities); Andrews, *The Theory of Partitions*,
+(2.2.9); Axiom `Partition/DurfeeSquare.lean`.
 
 *Needs:* §1.1; PartitionFunctionAsymptotics §2.1; Tau Ceti `YoungDiagram.durfeeSize`,
 `YoungDiagram.durfeeDissection`, `YoungDiagram.durfeeDissection_fst`,
@@ -312,15 +313,16 @@ Prove:
 
 Consequently the number of diagrams of size m in the rectangle is the number of such words with m
 inversions. That both are the coefficient of `q^m` in the Gaussian polynomial `[j + k  k]_q` is
-PeckOrdersAndGaussianUnimodality 4.2 (on `L(k, j)`, by the recursion that is Stanley's
-`p(j + 1, k + 1, n) = p(j + 1, k, n) + p(j, k + 1, n − k − 1)`), QSeriesPartitionsAndMockModularForms
-3.1 (through the beta-number subsets), and, for words, WordAndPermutationStatistics §1.3; the
-complement of a diagram in the rectangle, which reverses the order and sends size m to `jk − m`, is
-Tau Ceti's `YoungDiagram.rectComplementOrderIso`. None of these is restated here.
+PeckOrdersAndGaussianUnimodality §4.2 (on `L(k, j)`, by a recursion that reads, in Stanley's
+notation `p(j, k, n)`, `p(j + 1, k + 1, n) = p(j + 1, k, n) + p(j, k + 1, n − k − 1)`),
+QSeriesPartitionsAndMockModularForms §3.1 (through the beta-number subsets), and, for words,
+WordAndPermutationStatistics §1.3; the complement of a diagram in the rectangle, which reverses the
+order and sends size m to `jk − m`, is Tau Ceti's `YoungDiagram.rectComplementOrderIso`. None of
+these is restated here.
 
 *Source:* EC1 §1.7, Proposition 1.7.3 and the paragraph after it, pp. 65–67; Aigner,
-*A Course in Enumeration*, pp. 38 and 126 <!-- UNVERIFIED -->; Pak, *Partition bijections*, §2.2.5;
-Andrews, *The Theory of Partitions*, Theorem 3.1 <!-- UNVERIFIED -->; Axiom `Partition/Basic.lean`.
+*A Course in Enumeration*, pp. 38 and 126; Pak, *Partition bijections*, §2.2.5;
+Andrews, *The Theory of Partitions*, Theorem 3.1; Axiom `Partition/Basic.lean`.
 
 *Needs:* PeckOrdersAndGaussianUnimodality §4.1; Tau Ceti `YoungDiagram.rect`,
 `YoungDiagram.le_rect_iff`, `YoungDiagram.transpose_rect`, `YoungDiagram.ofRowLensFin`,
@@ -363,15 +365,17 @@ Prove:
   `n − j` (nothing when `j = n`) and adds the cell at the end of the first row of that length;
 - hence the number of cover pairs `μ ⋖ ν` with `|μ| = n` is `p(0) + p(1) + ⋯ + p(n)`.
 
-The second and third statements give `#(covers above μ) = #(covers below μ) + 1`, the condition
-that makes Young's lattice 1-differential; that condition and its consequences for the rank
-numbers belong to DifferentialPosets, of which the count here is an independent check.
+The second and third statements give `#(covers above μ) = #(covers below μ) + 1`. The grading, the
+cover description and the two counts are targets of this section, and TableauAlgorithms §2.2 uses
+the cover description. That Young's lattice is a 1-differential poset, and what follows from that
+for its rank numbers, belong to DifferentialPosets; the count of cover pairs here is proved without
+it.
 
-*Source:* EC2, second edition, supplementary problems for Chapter 7 (cover pairs of Young's
-lattice) <!-- UNVERIFIED: problem 1, p. 575, solution p. 626 -->; EC1 §3.21, Example 3.21.2(2),
+*Source:* EC2, second edition, supplementary problem 1 for Chapter 7, p. 575, solution p. 626
+(cover pairs of Young's lattice); EC1 §3.21, Example 3.21.2(2),
 p. 379, and Proposition 3.21.4, p. 382; R. P. Stanley, *Differential posets*, J. Amer. Math. Soc.
-1 (1988), §1 <!-- UNVERIFIED -->; S. Fomin, *Duality of graded graphs*, J. Algebraic Combin. 3
-(1994) <!-- UNVERIFIED: locator -->.
+1 (1988), §1; S. Fomin, *Duality of graded graphs*, J. Algebraic Combin. 3
+(1994).
 
 *Needs:* §1.1; Tau Ceti `YoungDiagram.IsAddable`, `YoungDiagram.addables`,
 `YoungDiagram.mem_addables`, `YoungDiagram.addCell`, `YoungDiagram.card_addCell`,
@@ -416,7 +420,7 @@ positive elements of a linearly ordered commutative semiring with strict order
 `f 0, …, f R` with `f (R − i) = f i` for `i ≤ R` and f monotone on `[0, R/2]` is unimodal, which is
 how the rank numbers of a Peck order (Tau Ceti's `TauCeti.IsPeck`, fields `rank_symmetric` and
 `rank_unimodal`) and the coefficients of a Gaussian polynomial (PeckOrdersAndGaussianUnimodality
-4.5) are unimodal sequences in this sense; and the rows of Pascal's triangle are unimodal.
+§4.5) are unimodal sequences in this sense; and the rows of Pascal's triangle are unimodal.
 
 Route: a valley-free list rises to its first maximum and cannot rise again after it. For
 log-concavity, `l[i+1] ≤ l[i]` gives `l[i] · l[i+2] ≤ l[i+1]² ≤ l[i] · l[i+1]`, hence
@@ -426,8 +430,8 @@ log-concavity, `l[i+1] ≤ l[i]` gives `l[i] · l[i+2] ≤ l[i+1]² ≤ l[i] · 
 halves.
 
 *Source:* EC1 §2.5, p. 238 (definition of unimodal sequences); Stanley, *Log-concave and unimodal
-sequences in algebra, combinatorics, and geometry*, Ann. New York Acad. Sci. 576 (1989), §1
-<!-- UNVERIFIED -->; Axiom `Partition/UnimodalSequence.lean`.
+sequences in algebra, combinatorics, and geometry*, Ann. New York Acad. Sci. 576 (1989),
+Introduction, p. 500; Axiom `Partition/UnimodalSequence.lean`.
 
 *Needs:* Tau Ceti `Nat.choose_succ_le_of_half_le`, `TauCeti.IsPeck`; Mathlib `List.SortedLE`,
 `List.SortedGE`, `MonotoneOn`, `AntitoneOn`, `IsStrictOrderedRing`, `Nat.choose`,
@@ -445,7 +449,7 @@ sequences in algebra, combinatorics, and geometry*, Ann. New York Acad. Sci. 576
 - Positivity is needed for log-concavity to imply unimodality: `[1, 0, 0, 1]` is log-concave
   (`1 · 0 ≤ 0²` and `0 · 1 ≤ 0²`) and not unimodal.
 - `[1, 4, 6, 4, 1]` (Pascal's row 4) is unimodal and symmetric; the rank numbers `2, 1, 2` of the
-  order in PeckOrdersAndGaussianUnimodality 1.2's Check are symmetric but not monotone on the
+  order in the Check of PeckOrdersAndGaussianUnimodality §1.2 are symmetric but not monotone on the
   lower half, and not unimodal.
 
 ### 5.2 Double partitions, V-partitions and the sieve
@@ -484,8 +488,8 @@ first k, then a partition into parts at most k. The identity
 
 *Source:* EC1 §2.5, pp. 238–240, (2.26)–(2.29) and Proposition 2.5.1; F. C. Auluck, *On some new
 types of partitions associated with generalized Ferrers graphs*, Proc. Cambridge Philos. Soc. 47
-(1951), 679–686 <!-- UNVERIFIED: locator of the stack generating function -->; E. M. Wright,
-*Stacks*, Quart. J. Math. Oxford Ser. (2) 19 (1968), 313–320 <!-- UNVERIFIED -->; Axiom
+(1951), 679–686; E. M. Wright,
+*Stacks*, Quart. J. Math. Oxford Ser. (2) 19 (1968), 313–320; Axiom
 `Partition/DoublePartition.lean`, `Partition/GammaFiber.lean`, `Partition/UnimodalSequence.lean`.
 
 *Needs:* §5.1; Tau Ceti `Nat.Partition.boundedPartGenFun`,
@@ -522,8 +526,8 @@ Route: the inverse cuts a nonempty unimodal composition just before its first ma
 part before it is weakly increasing with entries below the maximum, so in the second case
 `ν.rowLen 0 > μ.rowLen 0`.
 
-*Source:* EC1 Proposition 2.5.2 and Corollary 2.5.3, pp. 240–241; Wright, *Stacks* (1968)
-<!-- UNVERIFIED -->; Axiom `Partition/DoublePartitionBijection.lean`.
+*Source:* EC1 Proposition 2.5.2 and Corollary 2.5.3, pp. 240–241; Wright, *Stacks* (1968); Axiom
+`Partition/DoublePartitionBijection.lean`.
 
 *Needs:* §§5.1–5.2.
 
@@ -541,8 +545,10 @@ part before it is weakly increasing with entries below the maximum, so in the se
 - TableauAlgorithms §2.2 takes the covers of Young's lattice from §4.1, to read standard skew
   tableaux as saturated chains. The count of cover pairs is also an independent check of the rank
   sums of Young's lattice as a 1-differential poset.
-- Any roadmap that states the unimodality of a finite sequence (Eulerian rows,
-  Gaussian coefficients, rank numbers) states it with the predicates of §5.1.
+- §5.1 offers one predicate for the unimodality of a finite sequence, into which the form
+  "symmetric and monotone on the lower half", used by PeckOrdersAndGaussianUnimodality §4.5 and by
+  Tau Ceti's `TauCeti.IsPeck`, translates by `listIsUnimodal_ofFn_of_symm`. The unimodal
+  compositions of §§5.2–5.3 are stated with it.
 
 ## Scope and ownership
 
@@ -551,8 +557,9 @@ parts, multiplicity vectors and `n(λ)` (§1.1); products over part sizes in one
 many variables (§1.2); partitions by number of parts and Euler's recurrence (§2.1); the staircase
 shift for distinct parts (§2.2); the Durfee-square series at fixed side with a length marker and
 the two-variable Durfee identity (§2.3); the bridge between the rectangle carriers, transposition
-of a rectangle and boundary words (§3.1); the grading and the covers of Young's lattice and the
-cover-pair bijection (§4.1); the unimodality predicates (§5.1); double partitions, V-partitions
+of a rectangle and boundary words (§3.1); the grading of Young's lattice, the description
+of its covers by addable cells, the counts of addable cells and of corners, and the cover-pair
+bijection (§4.1); the unimodality predicates (§5.1); double partitions, V-partitions
 and unimodal sequences of weight n (§§5.2–5.3).
 
 Taken from elsewhere, not restated:
@@ -564,20 +571,24 @@ Taken from elsewhere, not restated:
   partition series with their product formulas, the Durfee dissection, Dyson's rank series in
   Durfee form, addable cells and corners, the diagrams in a rectangle with their beta-number
   subsets and complements.
-- PartitionFunctionAsymptotics: the Durfee size and its API (2.1), Frobenius coordinates (2.2),
-  self-conjugate partitions with Stanley's Proposition 1.8.4 (2.3) and their Durfee decomposition
-  (2.4).
+- PartitionFunctionAsymptotics: the Durfee size and its API (§2.1), Frobenius coordinates (§2.2),
+  self-conjugate partitions with Stanley's Proposition 1.8.4 (§2.3) and their Durfee decomposition
+  (§2.4).
 - QSeriesPartitionsAndMockModularForms: the Euler identities that expand `1/(aq; q)_∞` and
-  `(−aq; q)_∞` (2.4, Stanley's (1.82) and (1.83) as series), the rectangle polynomial and its
-  identification with the Gaussian polynomial (3.1), `P(q)` and `P(q)·Π(1 − q^i) = 1` on its
-  carrier (3.5), the rank series (4.3).
+  `(−aq; q)_∞` (§2.4, Stanley's (1.82) and (1.83) as series), the rectangle polynomial and its
+  identification with the Gaussian polynomial (§3.1), `P(q)` and `P(q)·Π(1 − q^i) = 1` on its
+  carrier (§3.5), the rank series (§4.3).
 - PeckOrdersAndGaussianUnimodality: Young's lattice in a box `L(m, n)`, its rank numbers as
   Gaussian coefficients (Stanley's Proposition 1.7.3), and the symmetry and unimodality of those
   coefficients.
 - WordAndPermutationStatistics §1.3: inversions of words of given content and q-multinomial
   coefficients, in particular the inversion distribution of words with j letters 0 and k
   letters 1.
-- DifferentialPosets: differential posets and the 1-differential structure of Young's lattice.
+- DifferentialPosets: differential posets, the 1-differential structure of Young's lattice and its
+  consequences. The order-theoretic facts about Young's lattice itself (its grading by the number
+  of cells, the description of its covers, and that a diagram has one more addable cell than
+  corners) are owned here, in §4.1; TableauAlgorithms §2.2 uses the
+  covers.
 
 Outside this roadmap: plane partitions (PlanePartitions); tableaux and their enumeration
 (TableauAlgorithms, TableauEnumeration); the asymptotics of `p(n)` (PartitionFunctionAsymptotics);
@@ -648,7 +659,7 @@ Section 2.1 supplies the Durfee size `YoungDiagram.durfeeSize` with
 ### From PeckOrdersAndGaussianUnimodality
 
 Section 4.1 supplies `L(m, n)`, the antitone maps `Fin m → Fin (n + 1)` with the pointwise order
-and grade `Σ_r λ_r`; 4.2 identifies its rank numbers with the Gaussian coefficients and 4.5 proves
+and grade `Σ_r λ_r`; §4.2 identifies its rank numbers with the Gaussian coefficients and §4.5 proves
 their symmetry and unimodality.
 
 ## Provenance
@@ -671,6 +682,9 @@ pairs of multisets).
 
 ## References
 
+The locators into Andrews, Aigner, Macdonald and Stanley's *Differential posets* are
+unconfirmed: they have not been compared with the text of those works.
+
 - R. P. Stanley, *Enumerative Combinatorics, Volume 1*, second edition, Cambridge University
   Press, 2012: §1.7 (Proposition 1.7.3), §1.8 (Propositions 1.8.1, 1.8.3, 1.8.6, Corollary 1.8.2,
   (1.76), (1.91), Figure 1.18), §2.5 ((2.26)–(2.29), Propositions 2.5.1–2.5.2, Corollary 2.5.3),
@@ -678,8 +692,8 @@ pairs of multisets).
   15 July 2011 (https://math.mit.edu/~rstan/ec/), whose theorem and equation numbers agree with the
   printed edition.
 - R. P. Stanley, *Enumerative Combinatorics, Volume 2*, second edition, Cambridge University
-  Press, 2023: supplementary problems to Chapter 7 (cover pairs of Young's lattice; partitions
-  with a fixed Durfee square). <!-- UNVERIFIED: problem numbers and pages -->
+  Press, 2023: supplementary problems 1 (cover pairs of Young's lattice) and 2 (partitions with a
+  fixed Durfee square) to Chapter 7.
 - I. Pak, *Partition bijections, a survey*, Ramanujan J. 12 (2006), 5–75; section numbers as in
   the author's preprint of 18 September 2002 (https://www.math.ucla.edu/~pak/papers/psurvey.pdf):
   §§2.1.1, 2.2.1, 2.2.3, 2.2.5, 2.3.1, 2.3.4, 5.4.
@@ -691,7 +705,7 @@ pairs of multisets).
 - R. P. Stanley, *Differential posets*, J. Amer. Math. Soc. 1 (1988), 919–961.
 - S. Fomin, *Duality of graded graphs*, J. Algebraic Combin. 3 (1994), 357–404.
 - R. P. Stanley, *Log-concave and unimodal sequences in algebra, combinatorics, and geometry*,
-  Ann. New York Acad. Sci. 576 (1989), 500–535.
+  Ann. New York Acad. Sci. 576 (1989), 500–535. Used: the Introduction, p. 500.
 - F. C. Auluck, *On some new types of partitions associated with generalized Ferrers graphs*,
   Proc. Cambridge Philos. Soc. 47 (1951), 679–686.
 - E. M. Wright, *Stacks*, Quart. J. Math. Oxford Ser. (2) 19 (1968), 313–320.
