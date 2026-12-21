@@ -192,11 +192,17 @@ CoarseGeometryOfGroupsDictionary §§4.1 and 4.2. Prove, or take from the source
   `g`, so maximal cyclic subgroups are malnormal;
 - *torsion* (BH III.Γ.3.2; DK18, Theorem 11.212; Ghys–de la Harpe 1990, Chapitre 8, Corollaire
   36): a hyperbolic group has finitely many conjugacy classes of finite subgroups, and every
-  torsion subgroup of it is finite.
+  torsion subgroup of it is finite;
+- *free subgroups* (BH III.Γ.3.20): every hyperbolic group that is not virtually cyclic contains
+  a quasiconvex free subgroup of rank two. Route: the torsion and infinite-order items above
+  give an element `g` of infinite order and an element `h ∉ E(g)`. Apply the local-to-global
+  principle and the Morse lemma (0.2) to prove that, for sufficiently large `N ≥ 1`, reduced
+  words in `g^N` and `h g^N h⁻¹` trace uniform quasi-geodesics. This gives freeness and
+  undistortion, hence quasiconvexity. This item belongs to GromovHyperbolicGroups, Layer 6.
 
 This section belongs to GromovHyperbolicGroups, Layers 1, 3 and 5 to 8.
 
-*Needs:* CoarseGeometryOfGroupsDictionary §§1.4, 2.2, 4.1, 4.2; Mathlib `Group.FG`,
+*Needs:* 0.2; CoarseGeometryOfGroupsDictionary §§1.4, 2.2, 4.1, 4.2; Mathlib `Group.FG`,
 `Group.Generators.wordLength`.
 
 ### 0.2 Triangles, the Morse lemma and local geodesics
@@ -478,9 +484,9 @@ Prove, or take from the sources cited:
   that is, has a finite-index subgroup mapping onto a free group of rank two (Agol 2013, Corollary
   1.2, states it for groups acting properly and cocompactly on CAT(0) cube complexes, where it
   rests on his Theorem 1.1). Route (that of RightAngledArtinGroupsAndSpecialCubeComplexes §6.4):
-  canonical completion and retraction make a finite-index subgroup of a quasiconvex free subgroup
-  of rank two a retract of a finite-index subgroup, which therefore maps onto a free group of rank
-  at least two;
+  take the quasiconvex free subgroup of rank two supplied by 0.1. Canonical completion and
+  retraction make a finite-index subgroup of it a retract of a finite-index subgroup of the
+  ambient group, which therefore maps onto a free group of rank at least two;
 - *the Haglund–Wise criterion* (Haglund–Wise 2008, Theorem 1.4; AGM, Remark 2.2): a compact NPC cube
   complex with hyperbolic fundamental group all of whose quasiconvex subgroups are separable is
   virtually special; so a hyperbolic group acting properly and cocompactly on a CAT(0) cube complex
@@ -530,7 +536,7 @@ their walls.
 
 ### Dependencies
 
-0.1 needs CoarseGeometryOfGroupsDictionary Layers 1, 2 and 4; 0.2 needs
+0.1 needs 0.2 and CoarseGeometryOfGroupsDictionary Layers 1, 2 and 4; 0.2 needs
 CoarseGeometryOfGroupsDictionary Layers 1 and 3; 0.3 needs 0.1, 0.2 and
 FreeGroupsAndLimitGroups Layer 4; 0.4 needs FreeGroupsAndLimitGroups Layer 4; 0.5 needs 0.1, 0.3
 and CoarseGeometryOfGroupsDictionary Layers 4 and 6; 0.6 needs the libraries only; 0.7 needs 0.1
@@ -2513,7 +2519,7 @@ hierarchy theorem.
 - M. R. Bridson and A. Haefliger, *Metric spaces of non-positive curvature*, Grundlehren der
   mathematischen Wissenschaften 319, Springer (1999). Cited as BH, by part, chapter and item
   (I.1.9, I.1.12, I.8.19, II.1.2, II.4.1, II.5.20, II.11.6, II.11.13, III.H.1.7, III.H.1.9,
-  III.H.1.13, III.H.1.17, III.Γ.3.2, III.Γ.3.10).
+  III.H.1.13, III.H.1.17, III.Γ.3.2, III.Γ.3.10, III.Γ.3.20).
 - C. Druțu and M. Kapovich, *Geometric group theory*, AMS Colloquium Publications 63 (2018).
   Cited as DK18 (Theorem 8.37, Lemmas 11.3, 11.4, 11.6 and 11.57, Theorem 11.40, Corollary 11.43,
   Theorems 11.49 and 11.50, Proposition 11.58, Remark 11.128, Theorem 11.212).
