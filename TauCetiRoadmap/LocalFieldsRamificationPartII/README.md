@@ -53,7 +53,8 @@ Layer 0 is field theory without valuations. Layer 1 builds the henselization of 
 proves that a flat algebra of finite type over a domain is finitely presented. Layer 2 builds the
 tower and six classes of extensions. Above it the build has two independent branches. Layer 3 proves
 the splitting over henselian fields. Layer 4 proves Krasner's lemma over a henselian, possibly
-incomplete, base and uses approximation to extend the splitting to height one. Layer 5 composes
+incomplete, base, identifies the absolute Galois group of a henselian field of height one with that
+of its completion, and uses approximation to extend the splitting to height one. Layer 5 composes
 valuations and proves the Abhyankar inequality. Layer 6 joins the branches, proving the tameness
 theorem by induction on the height and by descent to subfields of finite transcendence degree.
 
@@ -1069,13 +1070,15 @@ ProfiniteProPGroups, Layers 2, 5 and 6; ProfiniteCohomology, Layer 11 and the bo
 ## Layer 4: height one
 
 Rank one is used exactly where approximation is needed: the completion supplies density and root
-control, while the object descended is an extension of the henselization.
+control, while the object descended is an extension of the henselization. §4.6 compares the absolute
+Galois groups of a henselian field of height one and of its completion.
 
 ### 4.1 Krasner's lemma, continuity of roots and decompletion
 
 Krasner's lemma over a henselian base, continuity of roots over any valued field, the descent of
 separable algebraic extensions of `Kʰ` to henselian extensions of `K` in height one, and the
-resulting description of maximal separable purely wild extensions. §4.4 uses the last.
+resulting description of maximal separable purely wild extensions. §4.4 uses the last, and §4.6 uses
+Krasner's lemma and continuity of roots.
 
 Let `K` have height one. Choose an order embedding of `Γ_K` into the positive reals
 (`Valuation.RankOne`) and the associated ultrametric norm. Prove: the completion `K̂` is henselian and
@@ -1207,18 +1210,72 @@ maximal purely wild extension is a `{p}`-extension (§2.6), hence trivial; §4.4
 - `ℂ_p`, the completion of an algebraic closure of `ℚ_p`, is algebraically closed of height one: it
   satisfies the hypothesis and is tame.
 
+### 4.6 The absolute Galois group of the completion
+
+For a henselian field of height one, restriction identifies the absolute Galois group of the
+completion with that of the field. PadicallyClosedFields Layer 7 and
+GaloisCharacterizationOfPadicallyClosedFields Layer 5 use it.
+
+Let `K` be henselian of height one, with the norm of §4.1, and let `K̂` be its completion, Mathlib's
+`UniformSpace.Completion K` with its normed field structure; `K̂` is henselian (§4.1). Fix a
+`K`-embedding of `Kᵃ` into `K̂ᵃ`. Prove:
+
+- `K` is separably closed in `K̂`: every element of `K̂` that is separable algebraic over `K` lies
+  in `K`. The extension `K̂/K` is in general neither algebraic nor separable, and nothing is claimed
+  about the elements of `K̂` that are purely inseparable over `K`.
+- `E ↦ E·K̂` is a bijection from the finite Galois extensions of `K` in `Kˢ` onto the finite Galois
+  extensions of `K̂` in `K̂ˢ`, and restriction `Gal(E·K̂/K̂) → Gal(E/K)` is an isomorphism for each
+  `E`. Hence `Kˢ·K̂ = K̂ˢ` and restriction `G_K̂ → G_K` is an isomorphism of profinite groups.
+
+(Gitin–Koenigsmann–Stock 2026, Proposition 2.34, pp. 18–19.) Route: give `K̂ᵃ` the unique extension
+of the norm of the complete field `K̂` (Mathlib `spectralNorm`) and `Kᵃ` its restriction. For
+`x ∈ K̂` separable over `K`, density of `K` gives `y ∈ K` closer to `x` than every other conjugate
+of `x` in `Kᵃ`, and Krasner's lemma over the henselian base `K` (§4.1) gives `x ∈ K(y) = K`. So
+`E ∩ K̂ = K` for every finite Galois `E/K`, and by the theorem of natural irrationalities
+restriction `Gal(E·K̂/K̂) → Gal(E/K)`, injective with image the subgroup fixing `E ∩ K̂`, is an
+isomorphism; then `E = E·K̂ ∩ Kˢ`, so `E ↦ E·K̂` is injective. For surjectivity let `F = K̂(α)` be
+finite Galois over `K̂`, with `f` the minimal polynomial of `α` over `K̂`, of degree `n`.
+Approximate `f` by a monic `g ∈ K[X]` of degree `n` so closely that, by continuity of roots (§4.1,
+uniqueness clause), `g` is separable and has a root `β` closer to `α` than every other root of `f`;
+Krasner's lemma over `K̂` (Mathlib `IsKrasner.of_completeSpace`) gives `α ∈ K̂(β)`, so `F = K̂(β)`
+and `g` is the minimal polynomial of `β` over `K̂`. As `F/K̂` is normal, every root of `g` lies in
+`F`, and the splitting field `E` of `g` over `K` in `Kˢ` is finite Galois with `E·K̂ = F`. Passing
+to the inverse limit over the finite Galois `E/K`, restriction `G_K̂ → G_K` is a continuous
+bijection of profinite groups, hence an isomorphism.
+
+*Needs:* §4.1; Mathlib `UniformSpace.Completion`, `spectralNorm`, `IsKrasner.of_completeSpace`,
+`IsGalois`, `AlgEquiv.restrictNormalHom`, `Field.absoluteGaloisGroup`, `ContinuousMulEquiv`.
+
+**Checks.**
+- For `K` complete, `K̂ = K` and the statement is the identity.
+- The henselian hypothesis cannot be dropped: for `ℚ` with the `7`-adic valuation, `K̂ = ℚ_7`
+  contains `√2` (since `2 ≡ 3²` modulo `7`), which is separable over `ℚ` and not in `ℚ`; and
+  `G_ℚ ≇ G_{ℚ_7}`, since `ℚ` has infinitely many quadratic extensions (`ℚ(√q)` for the primes `q`)
+  and `ℚ_7` has three, so `G_ℚ` has infinitely many open subgroups of index `2` and `G_{ℚ_7}` three.
+- Completeness is not needed: for `K = H_p`, henselian and not complete, `G_{H_p} ≅ G_{ℚ_p}`,
+  although `ℚ_p` is transcendental over `H_p`.
+- Separable closedness is all that holds in general. Let `s ∈ 𝔽_p[[t]]` be transcendental over
+  `𝔽_p(t)` and `K` the separable algebraic closure of `𝔽_p(t, s^p)` in `𝔽_p((t))`, with the `t`-adic
+  valuation. A root that Hensel's lemma in `𝔽_p((t))` gives to a monic polynomial over the valuation
+  ring of `K` with a simple residual root is a simple root, hence separable over `K` and in `K`; so
+  `K` is henselian. `K` contains `𝔽_p(t)`, so `K̂ = 𝔽_p((t))`. Then `s ∈ K̂` and `s^p ∈ K`, but
+  `s ∉ K`: `s` has degree `p` over `𝔽_p(t, s^p)` and is purely inseparable over it, while `K` is
+  separable over it. So `K̂/K` is not separable, and the first statement cannot be strengthened to
+  "`K` is algebraically closed in `K̂`".
+
 ### Examples
 
 `ℚ` with the `p`-adic valuation: `ℚ` is dense in `H_p` and every finite separable extension of
 `H_p` descends to a henselian extension of `ℚ` of the same degree (§4.2). `f = (X − 1)(X + 1)` over
 `ℚ` at `2` shows why uniqueness of the root pairing needs a tolerance strictly above `kras(f)`
-(§4.1).
+(§4.1). `H_p` is henselian and not complete, and restriction `G_{ℚ_p} → G_{H_p}` is an isomorphism
+(§4.6), while `G_{ℚ_p} → G_ℚ` is not.
 
 ### Dependencies
 
 Layers 0–3; Mathlib `Valuation.RankOne`, `NormedField.valuation`, `IsKrasner` and the root
-continuity of `Mathlib/Analysis/Normed/Field/Approximation.lean`; Tau Ceti
-`TauCeti.Henselization.directLimitEquiv`.
+continuity of `Mathlib/Analysis/Normed/Field/Approximation.lean`, `UniformSpace.Completion`,
+`spectralNorm`, `Field.absoluteGaloisGroup`; Tau Ceti `TauCeti.Henselization.directLimitEquiv`.
 Layer 5 is not used.
 
 ## Layer 5: composition and finite height
@@ -1536,6 +1593,8 @@ Layer 0, Layer 2, Layer 4 (§4.5) and Layer 5 (§§5.1–5.3, 5.6); Layers 1 and
 - QuadraticFormInvariantsPartII consumes the valued henselization (§§1.2–1.3), Krasner's lemma
   over a henselian base and decompletion (§§4.1–4.2), and the composed valuations and height bound
   of Layer 5.
+- PadicallyClosedFields (Layer 7) and GaloisCharacterizationOfPadicallyClosedFields (Layer 5)
+  consume the comparison `G_K ≅ G_K̂` of §4.6.
 
 ## Worked examples
 
@@ -1579,9 +1638,10 @@ fields, their tower laws and the comparison with perfection, with local fields a
 discretely valued fields (Layer 2); the section theorem for pro-`p` kernels, maximal extensions
 with prescribed ramification, the elementary complements, the splitting equivalences and the
 Kuhlmann–Pank–Roquette theorem (Layer 3); the rank-one Krasner and root-continuity bridge,
-decompletion and the height-one splitting and tameness theorems (Layer 4); composed valuations,
-finite-height coarsening chains, the Abhyankar inequality and the height bound, and the composition
-criteria (Layer 5); and the general tameness theorem with its separable export (Layer 6).
+decompletion, the height-one splitting and tameness theorems, and the comparison `G_K ≅ G_K̂` for a
+henselian field of height one and its completion (Layer 4); composed valuations, finite-height
+coarsening chains, the Abhyankar inequality and the height bound, and the composition criteria
+(Layer 5); and the general tameness theorem with its separable export (Layer 6).
 
 **Left to other roadmaps and the libraries.**
 - The henselization of a pair, its universal property, the local case, functoriality, ind-étaleness
@@ -1707,6 +1767,12 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
   `Mathlib/RingTheory/AlgebraicIndependent/Basic.lean`; `ringExpChar`,
   `Mathlib/Algebra/CharP/Defs.lean`; `PerfectField`; `Field.absoluteGaloisGroup`,
   `Mathlib/FieldTheory/AbsoluteGaloisGroup.lean` (with its derived `IsTopologicalGroup` instance).
+- `UniformSpace.Completion` with its `NormedField` instance,
+  `Mathlib/Analysis/Normed/Module/Completion.lean`, and `spectralNorm`,
+  `Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean`: the completion of a normed field and the
+  unique extension of the norm of a complete ultrametric field to an algebraic extension;
+  `AlgEquiv.restrictNormalHom`, `Mathlib/FieldTheory/Normal/Defs.lean`: restriction of automorphisms
+  to a normal subextension. Used in §4.6.
 - `Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat`, `Mathlib/RingTheory/Etale/Descent.lean`,
   and `Algebra.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat`,
   `Mathlib/RingTheory/Finiteness/Descent.lean`: descent of étaleness and finite presentation along a
@@ -1933,6 +1999,9 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
 - **stacks-more-flatness**: The Stacks Project Authors, *More on Flatness*: Lemma 38.10.9
   (tag 05I7), Theorem 38.13.6 (tag 05IK), Lemma 38.13.7 (tag 05IL), and Proposition 38.13.10
   (tag 053G).
+- **gks26**: L. Gitin, J. Koenigsmann, B. Stock, *The Galois characterisation of p-adically closed
+  fields — a modern perspective*, arXiv:2602.08095v2: Lemma 2.33, p. 18; Proposition 2.34,
+  pp. 18–19.
 - **rg71**: M. Raynaud, L. Gruson, *Critères de platitude et de projectivité. Techniques de
   « platification » d'un module*, Inventiones Mathematicae 13 (1971), 1–89: Corollaire 3.4.7.
 
@@ -1954,3 +2023,7 @@ criteria (Layer 5); and the general tameness theorem with its separable export (
   p. 110, has a single assertion.
 - Ćmiel–Kuhlmann–Szewczyk 2023, proof of Theorem 16(c), p. 14: the argument proves the non-strict
   bound of the statement on p. 13, which is attained for `f = X`, `g = X − 2` over `ℚ_2` (§4.1).
+- Gitin–Koenigsmann–Stock 2026, proof of Proposition 2.34, p. 19, maps `K(β)` to `F = K̂(β)`;
+  `K(β)/K` need not be Galois. The Galois extension of `K` corresponding to `F` is the splitting
+  field of `g`, whose roots all lie in `F` because `g` is the minimal polynomial of `β` over `K̂`
+  (§4.6).

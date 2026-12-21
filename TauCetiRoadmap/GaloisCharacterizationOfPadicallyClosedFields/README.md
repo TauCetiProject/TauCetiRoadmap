@@ -36,7 +36,8 @@ first-order property.
 The roadmap builds on PadicallyClosedFields (the easy direction, Layer 7), AxKochenErshov (the
 axioms of `Th(ℚ_p)` and the definability of `ℤ_p`), SaturationAndQuantifierElimination
 (saturated extensions and `ℤ`-groups), LocalFieldsRamificationPartII (henselization, the
-ramification tower, decompletion and coarsening), DefectOfValuedFields (henselianity of composed
+ramification tower, decompletion, coarsening and the absolute Galois group of the completion of a
+henselian field of height one), DefectOfValuedFields (henselianity of composed
 valuations), PerfectoidSpaces (perfectoid fields and the Fontaine–Wintenberger theorem),
 EtaleDualityAndPerverseSheavesPartII (the Artin–Schreier theorem on torsion in absolute Galois
 groups) and Completed/LocalGaloisGroups (finite generation of `G_F` for `F/ℚ_p` finite).
@@ -676,13 +677,6 @@ SaturationAndQuantifierElimination §3.3; Completed/LocalGaloisGroups; Mathlib `
 
 ## Layer 5: the Transfer Lemma
 
-- *Completion in height one* (Gitin–Koenigsmann–Stock Prop. 2.34): for `(K, v)` henselian of
-  height one, `E ↦ E·K̂` is a bijection between the finite Galois extensions of `K` and of `K̂`,
-  with `Gal(E/K) ≅ Gal(E·K̂/K̂)`, and so induces `G_K ≅ G_K̂`. Route: `K̂` is henselian and `K` is
-  dense in it (LocalFieldsRamificationPartII §4.1); by Krasner's lemma `K̂ ∩ Kˢ = K`, so `Kˢ` and
-  `K̂` are linearly disjoint and the map is injective; for surjectivity, approximate the minimal
-  polynomial of a primitive element of a finite Galois `F/K̂` by a separable polynomial over `K`
-  and apply continuity of roots and Krasner's lemma again.
 - (Gitin–Koenigsmann–Stock Lem. 4.9) Let `(K, v)` have mixed characteristic `(0, p)` with
   `K^×/K^{×p}` finite, `vK` `p`-divisible of height one and `Kv` perfect. Then Frobenius is
   surjective on `O/pO`, and the completion of `K` is a perfectoid field in the sense of
@@ -693,9 +687,10 @@ SaturationAndQuantifierElimination §3.3; Completed/LocalGaloisGroups; Mathlib `
   small (0.3), and `vK` is the convex hull of `ℤ·v(p)` and `p`-divisible, then `G_K ≅ G_F` for a
   field `F` of characteristic `p`. Route: `K^×/K^{×p}` is finite by 0.3; the coarsening `v_p` of
   4.4 has `p`-divisible value group of height one and perfect residue field by Pop's lemma (4.3);
-  by Lem. 4.9 the completion `K̂` is perfectoid; `G_K ≅ G_{K̂}` by the completion statement above,
-  and `G_{K̂} ≅ G_{K̂♭}` by PerfectoidSpaces §P3.8
-  (`Perfectoid.fontaineWintenberger_nonempty`). Take `F = K̂♭`.
+  by Lem. 4.9 the completion `K̂` is perfectoid; `G_K ≅ G_{K̂}` for the henselian field `(K, v_p)`
+  of height one by LocalFieldsRamificationPartII §4.6 (Gitin–Koenigsmann–Stock Prop. 2.34), and
+  `G_{K̂} ≅ G_{K̂♭}` by PerfectoidSpaces §P3.8 (`Perfectoid.fontaineWintenberger_nonempty`). Take
+  `F = K̂♭`.
 
 The saturation–decomposition proof of the Transfer Lemma (Gitin–Koenigsmann–Stock §4.3) and its
 Taming Theorem are not built here.
@@ -710,7 +705,7 @@ Taming Theorem are not built here.
 
 ### Dependencies
 
-PerfectoidSpaces §P1.11 and §P3.8; LocalFieldsRamificationPartII §4.1; Mathlib
+PerfectoidSpaces §P1.11 and §P3.8; LocalFieldsRamificationPartII §4.6; Mathlib
 `UniformSpace.Completion`, `PerfectRing`, `frobenius`; Layers 0 and 4.
 
 ## Layer 6: the Main Theorem
@@ -822,8 +817,7 @@ strongly `p`-rigid elements and the creation of valuations from them, including 
 theorem; the approximation theorem for independent Krull valuations, F. K. Schmidt's theorem, the
 canonical henselian valuation and Henseling Down; tamely branching valuations and the Galois
 characterization of henselianity; the arithmetic of `ℚ_p` listed in Layer 4, Pop's lemma and the
-standard decomposition; the comparison `G_K ≅ G_K̂` for henselian fields of height one and the
-Transfer Lemma; and the Main Theorem with Pop's corollary.
+standard decomposition; the Transfer Lemma; and the Main Theorem with Pop's corollary.
 
 Boundaries:
 
@@ -833,7 +827,8 @@ Boundaries:
   coarsening of a mixed-characteristic valuation.
 - **SaturationAndQuantifierElimination** owns saturated extensions and `ℤ`-groups.
 - **LocalFieldsRamificationPartII** owns henselization, the ramification tower, the tame
-  complement, Krasner's lemma, decompletion and composition of valuations.
+  complement, Krasner's lemma, decompletion, the comparison `G_K ≅ G_K̂` for a henselian field of
+  height one and its completion, and composition of valuations.
 - **DefectOfValuedFields** owns the henselianity of composite valuations.
 - **PerfectoidSpaces** owns perfectoid fields, tilting and the Fontaine–Wintenberger theorem.
   FieldOfNorms is not used: the Transfer Lemma goes through tilting.
@@ -875,7 +870,8 @@ its relative algebraic closure of `ℚ` being the henselization of a number fiel
 §1.3: henselization and its universal property. §2.2: the tower `D ⊇ I ⊇ W` with `D/I ≅ G_{Kv}` and
 `Gal(Kᵗ/Kᵘ)` the character group of `Γ ⊗ ℤ_(p')/Γ`. §3.3: the tame complement
 `Kᵘ ⊗_K K_rt ≅ Kᵗ`. §4.1: henselianity of the completion in height one, Krasner's lemma and
-continuity of roots. §5.1: composition and coarsening.
+continuity of roots. §4.6: for `K` henselian of height one, restriction `G_K̂ → G_K` is an
+isomorphism. §5.1: composition and coarsening.
 
 ### From DefectOfValuedFields
 

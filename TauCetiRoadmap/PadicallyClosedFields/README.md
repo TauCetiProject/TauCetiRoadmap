@@ -482,8 +482,8 @@ absolute Galois groups of p-adically closed fields are exactly those of the fini
   has finitely many extensions `K₀(θ₁), …, K₀(θ_m)` of degree at most `n`, and the sentence
   "every monic polynomial of degree `n` has a root in some `K(θ_i)`" holds in `K₀`, hence in `K`
   since `K₀ ≼ K`; so `K̄ = K·ℚᵃˡᵍ`.
-- `G_{K₀} ≅ G_F` is the decompletion of LocalFieldsRamificationPartII §4.1 for the henselian
-  field `K₀` of height one.
+- `G_{K₀} ≅ G_F` is LocalFieldsRamificationPartII §4.6 for the henselian field `K₀` of height
+  one, whose completion is `F`: restriction `G_F → G_{K₀}` is an isomorphism.
 
 **Checks.**
 
@@ -494,8 +494,8 @@ absolute Galois groups of p-adically closed fields are exactly those of the fini
 
 ### Dependencies
 
-Mathlib `Field.absoluteGaloisGroup`; LocalFieldsRamificationPartII §4.1; Completed/LocalGaloisGroups;
-Layer 3.
+Mathlib `Field.absoluteGaloisGroup`; LocalFieldsRamificationPartII §4.6;
+Completed/LocalGaloisGroups; Layer 3.
 
 ## Downstream consumers
 
@@ -534,7 +534,8 @@ Boundaries:
 - **SaturationAndQuantifierElimination** owns saturation, back-and-forth, quantifier elimination
   and model completeness tests, the theory of `ℤ`-groups and decidability.
 - **LocalFieldsRamificationPartII** owns henselization, composition and coarsening of valuations,
-  and Krasner's lemma with decompletion.
+  Krasner's lemma with decompletion, and the comparison `G_K ≅ G_K̂` for a henselian field of height
+  one and its completion.
 - **LogicAndDefinabilityInNumberTheory** owns Macintyre's elimination, cell decomposition and
   dimension theory over a fixed finite extension of `ℚ_p` in its language with coefficients from
   `F`, and the Denef–Pas language.
@@ -564,7 +565,8 @@ enumerable theories (4.3).
 ### From LocalFieldsRamificationPartII
 
 §1.3: the henselization of a valued field, immediate, with its universal property. §4.1: Krasner's
-lemma over a henselian base and decompletion in height one. §5.1: composition and coarsening of
+lemma over a henselian base and decompletion in height one. §4.6: for `K` henselian of height one,
+restriction `G_K̂ → G_K` is an isomorphism (Layer 7). §5.1: composition and coarsening of
 valuation subrings.
 
 ### From MassFormula and Completed/LocalFieldsRamification
