@@ -59,15 +59,22 @@ transport of witnesses under field isomorphism within the stated scope.
 Record the comparison hierarchy:
 
 1. a symmetric monoidal equivalence determines a group isomorphism by
-   Tannakian reconstruction;
+   Tannakian reconstruction, after identifying the two neutral fibre
+   functors by a tensor isomorphism;
 2. a monoidal equivalence gives an isomorphism of based Grothendieck rings;
 3. the converse in (2) fails, for example for the dihedral and quaternion
    groups of order eight;
 4. those two groups are not isocategorical.
 
 The last statement is eventually reproved from §2.1, not inferred from their
-character tables. *Needs:* Mathlib `FDRep`, monoidal equivalences and
-`NonsymmetricTannakaReconstruction` §4.1. Source: [EG] Definition 1.1 and
+character tables. For the symmetric equivalence, apply the tensor-isomorphism
+torsor to the forgetful fibre and the fibre pulled back along the equivalence.
+A torsor under a finite group over algebraically closed `k` has a `k`-point,
+so the two fibres are tensor-isomorphic; no canonical point is required.
+
+*Needs:* Mathlib `FDRep`, monoidal equivalences;
+`NonsymmetricTannakaReconstruction` §4.1; `MotivesAndAlgebraicCycles` §6.8
+for the tensor-isomorphism torsor. Source: [EG2] Lemma 3.2; [EG] Definition 1.1 and
 Remark 1.5; [EGNO] §9.18.1.
 
 ### 0.2 The Hopf-twist criterion
@@ -103,21 +110,32 @@ semisimple, algebraically closed characteristic-zero setting:
 1. For the minimal triangular subalgebra `(H_J,R^J)`, the R-matrix induces
    a Hopf isomorphism to its dual with opposite coproduct. Together with
    cocommutativity this proves commutativity. Source: [EG] Proposition 3.3
-   and its proof; its attribution to [R] is indirect, not a separately
-   verified theorem number in [R].
+   and its proof, with the R-pairing attributed there to [R].
 2. For this minimal triangular algebra with Drinfeld element `u=1`, construct
-   a twist `J′∈H_J⊗H_J` with `R^{J′}=R^J`, with the coproduct and twist
-   convention explicitly recorded. Source: [EG] proof of Proposition 3.4;
-   the cited special case of [EG1] Theorem 2.1 is an indirect attribution.
+   a normalized twist `J′∈H_J⊗H_J` for `(H_J,Δ^J)`. In the commutative,
+   cocommutative group-algebra model of this Hopf algebra, `J′` is a
+   2-cocycle on the dual of the abstract abelian group, with
+   `(J′)₂₁⁻¹J′=R^J`. Its inverse is also a twist in this commutative
+   model; applying that inverse after `J` gives the original-group-algebra
+   twist `J(J′)⁻¹` used below. Source: [EG] proof of Proposition 3.4;
+   [EG1] arXiv:q-alg/9712033v1, Theorem 2.2, supplies the general
+   semisimple triangular classification of which this is a special case.
 3. Every normalized symmetric twist of `k[G]` is gauge equivalent to `1`:
    there is a unit `x` with `ε(x)=1` trivializing it. Apply this to the
    residual twist `J(J′)⁻¹` in the successive-twist construction, and
    transport `J′` along the resulting triangular Hopf isomorphism to obtain
    `Ĵ`. Source: [EG] proof of Proposition 3.4 and the gauge convention in §2;
-   [EG2] Corollary 3.3 is cited there but not independently verified here.
+   [EG2] arXiv:math/9905168v2, Corollary 3.3. Its proof uses Lemma 3.2
+   to identify the two symmetric fibre functors and produce the invertible
+   gauge element; counit normalization follows from the normalized twist.
 
-These are targets owned here, not consequences supplied by an ordinary
-R-matrix API. A proof via neutral fibre functors must additionally exhibit
+The general minimal R-pairing and symmetric-twist coboundary theorem are
+also specified in `TriangularHopfClassification` §§2.1 and 2.3. Coordinate
+these two prerequisite lemmas with that supplier: once either contribution
+integrates them, the other consumes that implementation rather than keeping
+a second owner. The local application is the cocommutative support reduction;
+an ordinary R-matrix API alone does not supply these lemmas.
+A proof via neutral fibre functors must additionally exhibit
 the isomorphism of the two fibres over the algebraically closed field.
 
 This section consumes the general R-matrix and gauge formulas; it owns the
@@ -266,6 +284,19 @@ representation categories are over the characteristic-zero coefficient field
 `k`. *Needs:* 1.3–1.4, finite symplectic spaces and semidirect products.
 Source: [EG] §4; the displayed twist is in the proof of Lemma 4.2.
 
+For the native explicit-family headline, construct the standard matrix action
+`φ_n : TauCeti.GLSymplecticFin n (ZMod 2) →*
+  MulAut (Multiplicative (Fin (n+n) → ZMod 2))` by transporting each
+invertible matrix's additive linear action to `Multiplicative`. Form the
+semidirect product with this specified action and prove its comparison with
+`ASp(V)` after a symplectic basis choice. The resulting headline for `n≥3`
+is `¬ CategoricallyRigid ℂ (SemidirectProduct V_n H_n φ_n)`, where
+`V_n=Multiplicative (Fin (n+n) → ZMod 2)` and
+`H_n=TauCeti.GLSymplecticFin n (ZMod 2)`. The action and comparison are
+construction targets of this section; a statement quantified over an
+arbitrary action would not express Theorem 1.2.
+
+
 ### 3.2 Nontriviality of the extension
 
 For `n≥3`, prove `b≠0`. Restrict to the parabolic
@@ -292,31 +323,50 @@ Source: [EG] Theorem 4.1 and Lemmas 4.2–4.5.
 ### 3.3 Nonisomorphic isocategorical groups
 
 For `n≥3`, prove that `ASp(V)` and `APs(V)` are isocategorical but not
-isomorphic. The tensor equivalence follows from 1.5. For nonisomorphism, this section owns the finite classical-group lemma
-that `Sp_{2n}(𝔽₂)` is nonabelian simple for `n≥3`, and the consequent
-unique-normal-subgroup argument. Source: [EG] §4, the paragraph immediately
-after Theorem 4.1, which cites [Go]; the classical-group lemma is a target,
-not an existing pinned declaration certified here. In both extensions a
-normal subgroup of order `|V|=2^{2n}` has image in the simple quotient.
-The image cannot be the whole quotient because `|Sp_{2n}(𝔽₂)|>|V|`, so
-the subgroup is `V`. Prove the order inequality as part of this argument.
-An abstract isomorphism therefore preserves `V` and induces compatible
-automorphisms on the kernel and quotient. Track their induced transport of
-extension classes: transport preserves the zero class, contradicting the
-nonzero class from §3.2. Do not infer equality of fixed-coordinate classes
-without recording these automorphisms.
+isomorphic. The tensor equivalence follows from 1.5. Consume
+`TauCeti.GLSymplecticFin.isSimpleGroup_quotient_center_of_two_le`
+(`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Symplectic/Simple.lean`)
+for the simplicity of the central quotient: its hypotheses are `2 ≤ n` and
+either `3 ≤ n` or an element of the field distinct from zero and one. Consume
+`TauCeti.GLSymplecticFin.mem_center_iff`
+(`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Symplectic/Center.lean`)
+for the scalar description of the centre, and
+`Matrix.card_symplecticGroup_field`
+(`TauCeti/LinearAlgebra/SymplecticGroup/Card.lean`) for the finite order.
+
+The local targets are to identify `Sp(Y⊕Y*)` with
+`TauCeti.GLSymplecticFin n (ZMod 2)`, deduce that its centre is trivial
+because `c²=1` over `𝔽₂` forces `c=1`, and construct its group comparison with
+`Matrix.symplecticGroup (Fin n) (ZMod 2)` to transport the order formula.
+Transport simplicity and the order formula to the chosen geometric model. Derive `|Sp_{2n}(𝔽₂)|>|V|=2^{2n}` from
+`2^{n²} ∏_{i=1}^{n}(2^{2i}−1)`; this uses the existing order theorem,
+not a second construction of that theorem. For `n=3` the two orders are
+`1451520` and `64`.
+
+In both extensions, a normal subgroup of order `|V|` has normal image in
+the simple quotient. That image cannot be the whole quotient by the order
+inequality, so the subgroup is `V`. Prove this unique-normal-subgroup
+argument. An abstract isomorphism therefore preserves `V` and induces
+compatible automorphisms on the kernel and quotient. Track their induced
+transport of extension classes: transport preserves the zero class,
+contradicting the nonzero class from §3.2. Do not infer equality of
+fixed-coordinate classes without recording these automorphisms.
+Source: [EG] §4, the paragraph immediately after Theorem 4.1.
 
 Construct the irreducible projective Weil representation of `APs(V)` of
 degree `2^n`. Outside the formal targets, record the independent
 Landazuri–Seitz comparison for `n≥4`, as reported by [EG] §6 item 2:
 `ASp(V)` has no irreducible nontrivial projective representation of degree
-`2^n` or smaller. [LS] is an indirect reference here; its original lower
-bound and the passage from `Sp(V)` to `ASp(V)` require direct verification
-before being made additional proof targets. State
+`2^n` or smaller. [LS] is cited through [EG]; the passage from `Sp(V)` to `ASp(V)`
+requires a restriction argument controlling projective representations on
+`V`. That comparison is outside the proof targets of this section. State
 explicitly that the tensor equivalence does not extend to an equivalence of
 projective representations. The latter is a distinction check, not an extra
-input to Theorem 1.2. *Needs:* 3.1–3.2; the simplicity, order inequality, unique-normal-subgroup
-and extension-transport targets above; `InductionRestriction` §7.2. Source: [EG] Theorem 1.2, Proposition 6.1 and the
+input to Theorem 1.2. *Needs:* 3.1–3.2; `TauCeti.GLSymplecticFin.isSimpleGroup_quotient_center_of_two_le`,
+`TauCeti.GLSymplecticFin.mem_center_iff`, `Matrix.card_symplecticGroup_field`;
+the local model/centre,
+unique-normal-subgroup and extension-transport targets above;
+`InductionRestriction` §7.2. Source: [EG] Theorem 1.2, Proposition 6.1 and the
 discussion following Remark 6.2.
 
 ### 3.4 Intrinsic model and pseudosymplectic subgroup
@@ -329,7 +379,7 @@ the Weil representation. Construct `Ps(V)` as the subgroup of pairs `(g,Q)`
 and identify it with the preimage of the appropriate orthogonal group under
 `APs(V)→Sp(V)`. This section is downstream structure and is not needed for the
 classification proof. *Needs:* 3.3, extraspecial groups and quadratic forms in
-characteristic two. Source: [EG] Proposition 6.3 and §6 item 4 (not Remark 6.4).
+characteristic two. Source: [EG] Proposition 6.3 and §6 item 4.
 
 ## Layer 4: ordinary Hopf isomorphisms of triangular twists
 
@@ -414,8 +464,8 @@ D₈ relations and give a bijective homomorphism to the modified group.
 Thus this order-four support and the trivial support have the same output
 isomorphism class. Their different support orders prevent identification
 by group automorphisms, gauge transformations or extension coboundaries.
-This explicit finite calculation is a derived check, not an example quoted
-from [EG]. An admissible datum alone does not imply nonrigidity.
+This finite calculation distinguishes admissible support data from
+nonrigidity: an admissible datum alone does not imply nonrigidity.
 
 **Check: scalar convention.** The definition of `Isocategorical` does not
 ask for a `k`-linear functor. Prove that a strong-monoidal equivalence of
@@ -428,8 +478,8 @@ from a bare monoidal structure without proof.
 `Suggested.lean` contains proved closure sanity checks and six explicitly
 unproved headline contracts: odd-order rigidity, twice-odd-order rigidity,
 simple-group rigidity, the `D₈/Q₈` distinction, existence of a nonrigid
-group over `ℂ`, and the prime-to-characteristic comparison. Their `sorry`
-bodies are roadmap obligations, not validated proofs. Full completion also
+group over `ℂ`, and the prime-to-characteristic comparison. These contracts
+are roadmap proof obligations. Full completion also
 requires the actual support, transgression, modified group and quotient
 classification in §§1.1–1.5, the §3.2 nonvanishing proof and §3.3 extension
 comparison, and the §4.2 quantified factorization theorem. None of these
@@ -441,7 +491,7 @@ goals is discharged by the simpler consequence signatures.
   Mathematics Research Notices 2001, no. 2, 59–76,
   arXiv:[math/0007196v1](https://arxiv.org/abs/math/0007196v1). All numbered
   locators here use arXiv v1; the journal citation is bibliographic and its
-  numbering has not been checked. Definition 1.1,
+  numbering is not used for the locators. Definition 1.1,
   Theorems 1.2–1.3, Corollary 1.4, Lemma 3.1, Theorems 3.10, 4.1 and 5.2,
   Corollary 5.3, and §6.
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor
@@ -452,13 +502,14 @@ goals is discharged by the simpler consequence signatures.
   Algebra 157 (1993), 285–315. Indirect attribution through [EG] Proposition 3.3.
 - [EG1] P. Etingof and S. Gelaki, *Some Properties of Finite Dimensional
   Semisimple Hopf Algebras*, Mathematical Research Letters 5 (1998), 191–197.
-  Theorem 2.1 is cited indirectly through [EG] Proposition 3.4.
+  arXiv:[q-alg/9712033v1](https://arxiv.org/abs/q-alg/9712033v1),
+  Theorem 2.2. [EG] Proposition 3.4 cites this result as Theorem 2.1;
+  the theorem number used here is that of arXiv v1.
 - [EG2] P. Etingof and S. Gelaki, *The Classification of Triangular Semisimple
   and Cosemisimple Hopf Algebras Over an Algebraically Closed Field*, IMRN
-  2000, no. 5, 223–234. Corollary 3.3 is cited indirectly through [EG].
-- [Go] D. Gorenstein, *Finite simple groups. An introduction to their
-  classification*, Plenum, 1982. Indirect source for the symplectic-group
-  simplicity used in [EG] §4; no book theorem number is certified here.
+  2000, no. 5, 223–234.
+  arXiv:[math/9905168v2](https://arxiv.org/abs/math/9905168v2), Lemma 3.2
+  and Corollary 3.3.
 - [LS] V. Landazuri and G. Seitz, *On the minimal degrees of projective
   representations of the finite Chevalley groups*, Journal of Algebra 32
   (1974), 418–443. Indirect comparison through [EG] §6 item 2.
