@@ -7535,8 +7535,9 @@ only finitely many primes of `L`; for the decomposition groups the same set is a
 for sets `S` and `T` of places of `F` (archimedean places always allowed to ramify), if it has no
 nontrivial Galois `p`-extension unramified outside `S` and completely split at `T`, and
 `p`-`S`-closed when `T = ∅` [NSW, Def. 10.4.1]. Let `𝓜/𝓛` be a Galois extension of algebraic
-extensions of `ℚ`, `S ⊇ S_p` a set of places of `𝓛`, and suppose that `𝓜 ⊆ 𝓛_S`, that is, `𝓜/𝓛`
-is unramified outside `S`. If `𝓜` is `p`-`S`-closed and `𝓛` is `p`-`S_p`-closed, then
+extensions of `ℚ` and `S ⊇ S_p` the set of places of `𝓛` above a set of places of some number field
+contained in `𝓛` (the standing convention of [NSW, §10.4]), and suppose that `𝓜 ⊆ 𝓛_S`, that is,
+`𝓜/𝓛` is unramified outside `S`. If `𝓜` is `p`-`S`-closed and `𝓛` is `p`-`S_p`-closed, then
 `Hⁱ(Gal(𝓜/𝓛), ℤ/p) = 0` for all `i ≥ 2`; in particular `cd_p Gal(𝓜/𝓛) ≤ 1` when `𝓜/𝓛` is a
 pro-`p` extension [NSW, Thm. 10.4.2]. Both consequences below satisfy `𝓜 ⊆ 𝓛_S`:
 `k_S(p) ⊆ (k_T(p))_S` and `k_S ⊆ (k_S(c))_S`. Consequences, for a number field `k`:
@@ -7546,17 +7547,44 @@ pro-`p` extension [NSW, Thm. 10.4.2]. Both consequences below satisfy `𝓜 ⊆ 
   `Hⁱ(G_{k,S}(c), M)(p) → Hⁱ(G_{k,S}, M)(p)` is an isomorphism for every `i` and every discrete
   `G_{k,S}(c)`-module `M` [NSW, Cor. 10.4.8].
 
-*Proof sketch.* [NSW, §10.4.] For `S ⊇ S_p`, the inflation of the `p`-parts of the cohomology of the
-`S`-units from `Gal(𝓛_S/𝓛)` to `Gal(𝓜_S/𝓛)` is an isomorphism [NSW, Lemma 10.4.6]: in the limit the
-`S`-class groups of `𝓛_S` vanish, and the Galois cohomology of `𝓛̄/𝓛_S` with values in the `S`-units
-has trivial `p`-part in degrees `≥ 1` by Hilbert 90, the vanishing of the `p`-part of local Brauer
-groups of local fields of degree divisible by `p^∞`, and `scd_p ≤ 2`. Then, over
-`𝓛' = 𝓛(μ_p)`, the Kummer sequence identifies `H²(𝓜/𝓛')` with `H¹` of the `S`-units mod `p`, the
-principal ideal theorem kills the `S`-class groups along the `p`-`S_p`-closed tower, and taking
-`Gal(𝓛'/𝓛)`-invariants of the twist, of order prime to `p`, gives `H²(𝓜/𝓛) = 0`. For the
-consequences, `k_S(p)` is `p`-`S`-closed and `k_T(p)` is `p`-`S_p`-closed, and the
-Hochschild–Serre spectral sequence reduces Cor. 10.4.8 to `M = ℤ/p`. *Needs:* §R02.4.4;
-§R02.3.3; §R02.2.1; ClassFieldTheory Layers 5 and 11; ClassFieldTheory §13.1; ProfiniteCohomology
+*Proof sketch.* This is the proof of [NSW, Thm. 10.4.2] in case (ii), run for NSW's `L = K_S`,
+here `𝓛_S`: since `𝓜 ⊆ 𝓛_S`, `𝓜_S = 𝓛_S`, and NSW's comparison of `L_S` with `K_S` [NSW,
+Lemma 10.4.6] is not needed. Write `Hⁱ(·)` for `Hⁱ(·, ℤ/p)` and `G_S(F) = Gal(𝓛_S/F)` for
+`𝓛 ⊆ F ⊆ 𝓛_S`, so `F_S = 𝓛_S`.
+
+- *`H²(G_S(F)) = 0` for every `p`-`S_p`-closed `F` with `𝓛 ⊆ F ⊆ 𝓛_S`.* Such an `F` contains
+  `ℚ_{S_p}(p)`, hence the cyclotomic `ℤ_p`-extension of `ℚ`, and `ℚ(μ_{2^∞})` if `p = 2`: every
+  finite place of `F` has local degree divisible by `p^∞`, and `F` has no real place if `p = 2`. Let
+  `F' = F(μ_p)` and `Δ = Gal(F'/F)`, of order dividing `p − 1`. Since `S ⊇ S_p`, `F' ⊆ 𝓛_S`; it
+  need not lie in `𝓜`, so the computation takes place over `F'` inside `𝓛_S`, which contains the
+  compositum `𝓜F'`. As `p ∤ #Δ`, restriction identifies `H²(G_S(F))` with `H²(G_S(F'))^Δ`
+  (§R02.2.1), and `ℤ/p ≅ μ_p ⊗ μ_p^{⊗−1}` over `F'` gives the `Δ`-equivariant twist
+  `H²(G_S(F')) ≅ H²(G_S(F'), μ_p)(−1)`. The `S`-units `E_S` of `𝓛_S` are `p`-divisible, so the
+  Kummer sequence of §R02.3.3, passed to the limit over the finite subextensions of `F'`, gives
+  `0 → Cl_S(F')/p → H²(G_S(F'), μ_p) → H²(G_S(F'), E_S)[p] → 0` with `Cl_S(F') = H¹(G_S(F'), E_S)`
+  the limit of the `S`-class groups. The `p`-part of `H²(G_S(F'), E_S)` embeds into the sum of the
+  `p`-parts of the Brauer groups of the completions of `F'` at `S` (§R02.3.3; [NSW, Prop. 8.3.11
+  (iii)]), and these vanish because the local degrees are divisible by `p^∞` [NSW, Thm. 7.1.8 (i)].
+  Hence `H²(G_S(F)) ≅ ((Cl_S(F')/p)(−1))^Δ`, which is `0` as soon as the `p`-primary group
+  `Cl_S(F')(p)` has no `ω`-component, `ω : Δ → (ℤ/p)^×` being the cyclotomic character. As
+  `Cl_S(F')` is a `Δ`-equivariant quotient of `Cl_{S_p}(F')`, it suffices to treat `S_p`. There
+  the Kummer sequence over `F_{S_p}` maps `H¹(Gal(F_{S_p}/F'), μ_p)` onto `Cl_{S_p}(F')[p]`, and
+  the twisted `Δ`-invariants of the source are `H¹(Gal(F_{S_p}/F)) = 0`, as `F` is
+  `p`-`S_p`-closed; so `Cl_{S_p}(F')[p]`, and with it `Cl_{S_p}(F')(p)`, has no `ω`-component
+  [NSW, Cor. 10.4.7, `j = −1`].
+- *Return to `𝓜/𝓛`.* `𝓛` is `p`-`S_p`-closed, and so is `𝓜`, being `p`-`S`-closed with
+  `S ⊇ S_p`; so `H²(G_S(𝓛)) = H²(G_S(𝓜)) = 0`. `H¹(G_S(𝓜)) = 0` because `G_S(𝓜) = Gal(𝓜_S/𝓜)`
+  and `𝓜` is `p`-`S`-closed, and `Hⁱ(G_S(𝓜)) = Hⁱ(G_S(𝓛)) = 0` for `i ≥ 3` because
+  `cd_p G_S(𝓛) ≤ 2` (§R02.4.4, in the limit over finite subextensions, taken totally imaginary when
+  `p = 2`). The Hochschild–Serre spectral sequence of `𝓛 ⊆ 𝓜 ⊆ 𝓛_S` then makes inflation
+  `Hⁱ(Gal(𝓜/𝓛)) → Hⁱ(G_S(𝓛))` an isomorphism for every `i`, and the right side is `0` for `i ≥ 2`.
+
+For Cor. 10.4.4 take `𝓜 = k_S(p)`, which is `p`-`S`-closed, and `𝓛 = k_T(p)`, which is
+`p`-`T`-closed and hence `p`-`S_p`-closed; a pro-`p` group with `H² = 0` has `cd_p ≤ 1`. For
+Cor. 10.4.8 take `𝓜 = k_S` and `𝓛 = k_S(c)`, both `p`-`S`-closed because `c` contains `ℤ/p` and is
+closed under extensions; so `Gal(k_S/k_S(c))` has no mod-`p` cohomology in positive degrees [NSW,
+Cor. 10.4.3], and the Hochschild–Serre spectral sequence reduces Cor. 10.4.8 to `M = ℤ/p`.
+*Needs:* §R02.4.4; §R02.3.3; §R02.2.1; ClassFieldTheory Layers 5 and 11; ProfiniteCohomology
 Layers 9 and 11.
 
 **Checks.**
@@ -7610,7 +7638,7 @@ place of `Γ_K`. *Needs:* §R02.4.2; §R02.4.3.
 - TauCetiRoadmap ProfiniteCohomology: §0.3; Layers 9 and 11; §14.1 (continuous families of
   subgroups indexed by a profinite space).
 - ArithmeticGaloisRepresentations: Layer 2, §2.1 (decomposition and inertia groups).
-- TauCetiRoadmap ClassFieldTheory: Layers 5 and 11; §13.1.
+- TauCetiRoadmap ClassFieldTheory: Layers 5 and 11.
 
 ## Worked examples
 
