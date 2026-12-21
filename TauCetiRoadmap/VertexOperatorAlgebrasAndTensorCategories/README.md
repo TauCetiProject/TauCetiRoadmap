@@ -3410,7 +3410,7 @@ The first shared boundary is the coefficient/mode dictionary. At Tau Ceti
 commit `234714a1a489a8e5fb9e014c0882eb7973da31ee`,
 [`TauCeti/Algebra/Vertex/Comparison/Fields.lean`](https://github.com/TauCetiProject/TauCeti/blob/234714a1a489a8e5fb9e014c0882eb7973da31ee/TauCeti/Algebra/Vertex/Comparison/Fields.lean)
 provides `TauCeti.VertexCoefficientComparison.toNativeFields` and
-`regularCoefficientsEquivNativeFields` preserve each exponent coefficient and
+`regularCoefficientsEquivNativeFields`, which preserve each exponent coefficient and
 read mode n at exponent −n−1. Their regularity bound depends on both the state
 and the action vector. Reuse these inverses and mode lemmas; do not replace
 pointwise regularity with one bound for all vectors. The coefficient predicate
