@@ -228,7 +228,9 @@ stronger than 2 (their Remark 1.220).
 A finite simplicial complex `K` pure of dimension `d` is **shellable** if its facets admit a linear
 order `F₁, …, F_t` such that for each `j ≥ 2` the intersection of the closed simplex of `F_j` with
 the union of the closed simplices of `F₁, …, F_(j−1)` is pure of dimension `d − 1`, that is, a
-nonempty union of facets of the boundary of `F_j` (`IsShellable`). Prove:
+nonempty union of facets of the boundary of `F_j` (`IsShellable`). For `d = 0`, counting the empty
+face (of dimension `−1`), the boundary of a vertex has the empty face as its only facet and the
+intersection is that face, so every order of the vertices is a shelling. Prove:
 
 - a linear order `F₁, …, F_t` of the facets is a shelling exactly when for all `i < j` there is
   `k < j` with `F_i ∩ F_j ⊆ F_k ∩ F_j` and `|F_k ∩ F_j| = d`, the form `IsShelling` takes: the

@@ -143,7 +143,9 @@ theorem nonempty_orderIso_cells_iff (P : Type) [PartialOrder P] [Finite P] :
 poset `P` is a combinatorial sphere (for a minimal element it is void), then the realization
 `|Δ(P)|` carries a regular CW structure whose characteristic maps are piecewise linear on the closed
 ball, read in the barycentric coordinates of `|Δ(P)|`, and whose closed cells are the subpolyhedra
-`|Δ(P_≤x)|`, so that its face poset is `P`. -/
+`|Δ(P_≤x)|`, so that its face poset is `P`. The inverse of each characteristic map on its closed
+cell is then piecewise linear too, since the map is injective on the compact ball (the compact
+comparison and the inverse criterion of GeometricTopology §1.6). -/
 theorem exists_isRegular_isPLOn_of_isCombinatorialSphere (P : Type) [PartialOrder P] [Finite P]
     [DecidableEq P]
     (h : ∀ x : P, IsMin x ∨ ∃ d : ℕ, IsCombinatorialSphere (orderComplex ↥(Iio x)).1 d) :
