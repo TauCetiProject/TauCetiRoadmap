@@ -726,7 +726,9 @@ realization of the boundary subcomplex (§11.3), a PL `(n − 1)`-manifold
 (`TauCeti.hasGroupoid_PLGroupoid_prod`). Prove that the boundary has a PL collar: a PL embedding
 `c : ∂|K| × [0, 1] → |K|` with `c (x, 0) = x` whose image is a neighbourhood of `∂|K|`,
 constructed in the second derived subdivision as the simplicial neighbourhood of the boundary
-(Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3, Corollary 3.17).
+(Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3, Corollary 3.17). The section
+constructs collars only for these realizations, as simplicial neighbourhoods; it states no collar
+theorem for other PL manifolds and none for smooth manifolds.
 
 For a subcomplex `L` that is a combinatorial `k`-manifold, `k ≤ n`, whose realization is a neat PL
 submanifold, meaning `|L| ∩ ∂|K| = ∂|L|` and the link pair in `(|K|, |L|)` of every point of
@@ -742,14 +744,13 @@ is a neighbourhood of the point in `(|K|, |L|)`, PL homeomorphic to a neighbourh
 collar lines that prove the pinned `TauCeti.IsLocallyCollared.isCollared`, with a PL partition of
 unity, every push keeping `|L|` together with its external collar `∂|L| × (−∞, 0]` invariant.
 
-*Gluing with supplied collars.* Given compact PL manifolds `M₁`, `M₂` of the same dimension `n`,
-a PL homeomorphism `φ : B₁ → B₂` between unions of boundary components and PL collars of `B₁` and
-`B₂`, prove that the pushout `M₁ ∪_φ M₂` is a PL manifold whose atlas restricts to the given
-atlases on `M₁` and `M₂`, and that the two inclusions are PL embeddings meeting in the image of
-`B₁`. This is the gluing target of §1.6, stated in full; near the seam the atlas is read through
-the signed cylinder `B₁ × (−1, 1)` of the two collars (`TauCeti.IsCollar.glueHomeomorph`). Gluing
-takes the collars as data; their existence is the first paragraph, transported along the
-triangulation of compact PL manifolds of §11.3 and restricted to `B₁` and `B₂`.
+*Seam data for the gluing of §1.6.* The gluing target of §1.6 takes the PL collars as data and is
+not restated here. For it, with compact PL manifolds `M₁`, `M₂` of the same dimension, a PL
+homeomorphism `φ : B₁ → B₂` between unions of boundary components and supplied PL collars of `B₁`
+and `B₂`, also prove that the atlas of `M₁ ∪_φ M₂` restricts to the given atlases on `M₁` and
+`M₂` and that the two inclusions are PL embeddings meeting in the image of `B₁`, the seam being
+read through the signed cylinder `B₁ × (−1, 1)` of the two collars
+(`TauCeti.IsCollar.glueHomeomorph`).
 
 *Needs:* §§1.6, 11.1, 11.1a and 11.3; Tau Ceti `TauCeti.hasGroupoid_PLGroupoid_boundary`,
 `TauCeti.isPLMap_subtypeVal_boundary`, `TauCeti.hasGroupoid_PLGroupoid_prod`,
@@ -774,8 +775,9 @@ triangulation of compact PL manifolds of §11.3 and restricted to `B₁` and `B�
 - *The half pair is not a face pair.* For `n = 2` and `k = 1` the standard half pair is an arc
   `D` with an interior point `E`, so `E ∩ ∂D = ∅ = ∂E`; an edge with one of its vertices, the
   link pair at the end of an arc running along the boundary, has `E ∩ ∂D = E ≠ ∂E`.
-- Gluing two copies of `[0, 1]` along `{1}` with the identity gives `[0, 2]` with its standard PL
-  structure, each inclusion an embedding onto `[0, 1]` or `[1, 2]`.
+- *Seam data.* Gluing two copies of `[0, 1]` along `{1}` with the identity, with the collar
+  `t ↦ 1 − t` of `{1}` in each copy, gives `[0, 2]` with its standard PL structure, each inclusion
+  a PL embedding onto `[0, 1]` or `[1, 2]`, the two meeting in `{1}`.
 
 ### 1.7 Compact smooth surfaces
 
@@ -10803,9 +10805,9 @@ This roadmap owns the following, by layer.
   pinned forgetful map from PL to topological manifolds with the smooth-to-PL passage of Layer
   11.3, and, with Layer 11.3, the comparison of the pinned PL groupoid with the PL structures of
   combinatorial manifolds.
-- **Layer 1.6a.** PL collars of the boundary of a finite combinatorial manifold, their marked
-  form for a neat PL submanifold, and gluing of compact PL manifolds along boundary components
-  with supplied PL collars.
+- **Layer 1.6a.** PL collars of the boundary of a finite combinatorial manifold, as simplicial
+  neighbourhoods, their marked form for a neat PL submanifold, and the restriction and inclusion
+  statements for the gluing of Layer 1.6 with supplied PL collars.
 - **Layer 2.** The structural theory of locally flat embeddings beyond what Tau Ceti has at
   the pins (composition and codimension-one collaring), Brown's generalized Schoenflies
   theorem, and the statement of the annulus theorem in every dimension.
