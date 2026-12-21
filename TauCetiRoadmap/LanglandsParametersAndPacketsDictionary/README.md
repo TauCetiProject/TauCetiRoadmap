@@ -693,6 +693,147 @@ Borel, §8.2).
   `φ(Fr) = [[1,1],[0,1]]`, which is not an L-parameter; over `ℝ`, Tau Ceti's
   `TauCeti.ClassFieldTheory.WeilGroupReal.logNormUnipotent` is likewise excluded.
 
+### 3.1a Exponents and algebraicity of archimedean parameters
+
+Let F be `ℝ` or `ℂ` and φ an L-parameter of G. The subgroup `ℂˣ` of `W_F` (all of `W_ℂ`, and the
+identity component of `W_ℝ = ℂˣ ∪ jℂˣ`) acts trivially on Ĝ, so `φ(z) = (φ̂(z), z)` for `z ∈ ℂˣ`,
+with `φ̂ : ℂˣ → Ĝ(ℂ)` a continuous homomorphism with semisimple values. For `λ, λ' ∈ X_*(T̂) ⊗ ℂ`
+with `λ − λ' ∈ X_*(T̂)`, write `z^λ z̄^{λ'}` for the point of `T̂(ℂ) = Hom(X^*(T̂), ℂˣ)` whose value
+at each character χ is `z^{⟨χ,λ⟩} z̄^{⟨χ,λ'⟩}`, a character `z^p z̄^q` with `p − q ∈ ℤ` read in polar
+coordinates as in AutomorphicFormsOnReductiveGroups §2.5 (`r^{p+q} e^{i(p−q)t}` at `z = r e^{it}`).
+Prove that `φ̂(ℂˣ)` lies in a maximal torus of Ĝ, so that `g φ̂(z) g⁻¹ = z^{λ_σ} z̄^{λ_τ}` for all z,
+for some `g ∈ Ĝ(ℂ)` and a unique pair `(λ_σ, λ_τ)`, and that the orbit of this pair under the
+diagonal action of the Weyl group `W = N_Ĝ(T̂)/T̂` on `(X_*(T̂) ⊗ ℂ)²` depends only on the class of φ
+in `Φ(ᴸG)`. This orbit is the pair of exponents of φ. Its labels are the two continuous embeddings
+into `ℂ` of the field whose multiplicative group is the subgroup `ℂˣ` (F itself for `F = ℂ`, the
+algebraic closure `ℂ` of `ℝ` for `F = ℝ`): σ the identity and τ complex conjugation, so that `φ̂(z)`
+is conjugate to `σ(z)^{λ_σ} τ(z)^{λ_τ}`. Let δ be half the sum of the positive roots of `Ψ₀(G)`, an
+element of `½X_*(T̂)` through `X^*(T) = X_*(T̂)`. Define φ to be L-algebraic if `λ_σ ∈ X_*(T̂)` and
+C-algebraic if `λ_σ − δ ∈ X_*(T̂)` (Buzzard–Gee, §2.3, p. 11, and Definitions 2.3.1 and 2.3.3,
+pp. 12–13).
+
+- Proof route: in a faithful representation the elements of `φ̂(ℂˣ)` are commuting diagonalizable
+  matrices, so its Zariski closure is diagonalizable; it is connected because `ℂˣ` is, hence a torus,
+  contained in a maximal torus, which is conjugate to T̂. A continuous character of `ℂˣ` is
+  `z^p z̄^q` for a unique `(p, q)`, which gives the unique pair. If `g` and `g'` both conjugate
+  `φ̂(ℂˣ)` into T̂, then `h = g'g⁻¹` carries the closure S of `g φ̂(ℂˣ) g⁻¹` into T̂, so T̂ and
+  `h⁻¹T̂h` are maximal tori of the centralizer of S, conjugate by some m in it; `hm` normalizes T̂
+  and acts on the pair as h does.
+- Both conditions are well defined: W preserves `X_*(T̂)`, and `wδ − δ` lies in the lattice spanned
+  by the roots of `Ψ₀(G)`, so neither depends on the representative of the orbit nor on the base,
+  another base giving `wδ` for some `w ∈ W`; and since `λ_σ − λ_τ ∈ X_*(T̂)`, each holds for `λ_σ`
+  exactly when it holds for `λ_τ`, so neither depends on the labels. They depend only on `φ̂`. If
+  `δ ∈ X_*(T̂)` they coincide; otherwise no parameter satisfies both.
+- For `F = ℝ`, let c be the nontrivial element of `Gal(ℂ/ℝ)` and `θ = μ̂_G(c)`, through which j acts
+  on Ĝ. Writing `φ(j) = (a, j)`, the relation `j z j⁻¹ = z̄` gives `Ad(a) ∘ θ ∘ φ̂ = φ̂ ∘ c`, so
+  `(θλ_σ, θλ_τ)` lies in the W-orbit of `(λ_τ, λ_σ)`. For `F = ℂ` the exponents are subject only to
+  `λ_σ − λ_τ ∈ X_*(T̂)`, and composing φ with the automorphism `z ↦ z̄` of `W_ℂ`, that is, reading
+  the parameter through the other identification of F with `ℂ`, exchanges them.
+- φ is L-algebraic exactly when `φ̂(z) = Λ(z, z̄)` for a morphism of algebraic groups
+  `Λ : G_m × G_m → Ĝ` over `ℂ`. Such a Λ is unique, because the points `(z, z̄)` are Zariski dense
+  in `G_m × G_m` (in the coordinates `z = x + iy` a Laurent polynomial vanishing on them vanishes on
+  `ℝ² ∖ {0}`), and its restrictions to the two factors, conjugated into T̂, represent
+  `(λ_σ, λ_τ)`.
+- Functoriality. Let H be connected reductive over F and `η̂ : Ĝ → Ĥ` a morphism of algebraic groups
+  over `ℂ` commuting with the actions of `W_F`, so that `η(g, w) = (η̂(g), w)` is a continuous
+  homomorphism `ᴸG → ᴸH` over `W_F`. Then `η ∘ φ` is an L-parameter of H, whose exponents are the
+  images of those of φ under the map that `Ad(h) ∘ η̂` induces on cocharacters, for any `h ∈ Ĥ(ℂ)`
+  with `h η̂(T̂) h⁻¹ ⊂ T̂_H`. L-algebraicity passes from φ to `η ∘ φ`; C-algebraicity need not
+  (Checks).
+- Prove, for the correspondence of `GLₙ`: for F `ℝ` or `ℂ`, `n ≥ 1` and π in `IrrAdmissible(GLₙ(F))`
+  (AutomorphicFormsOnReductiveGroups §2.4), `w ↦ (recGL(π)(w), w)` is an L-parameter of `GLₙ`
+  (`ᴸGLₙ = GLₙ(ℂ) × W_F`); writing the restriction of `recGL(π)` to `ℂˣ` as `⊕_i z^{p_i} z̄^{q_i}`
+  (AutomorphicFormsOnReductiveGroups §2.5), its exponents are `((p_i)_i, (q_i)_i)` in
+  `ℂⁿ = X_*(T̂) ⊗ ℂ`; and it is L-algebraic, resp. C-algebraic, exactly when π satisfies
+  `IsLAlgebraic`, resp. `IsCAlgebraic`, of AutomorphicFormsOnReductiveGroups §5.1, whose ρ is the
+  present δ, `((n+1)/2 − i)_i`. Route: a semisimple continuous representation of `W_F` has
+  semisimple values, on `jℂˣ` because `w²` lies in `ℂˣ` and an element with semisimple square is
+  semisimple in characteristic 0; `(p_i)` is the infinitesimal character of π, and §5.1 there
+  imposes its conditions on `(p_i)`, for `F = ℂ` also on `(q_i)`, which differs from it entrywise by
+  integers.
+
+*Needs:* §3.1; §0.3; §0.4; AutomorphicFormsOnReductiveGroups §§2.4, 2.5 and 5.1 (`IrrAdmissible`,
+the characters `z^p z̄^q`, `recGL` with its multisets `(p_i)`, `(q_i)`, and `IsLAlgebraic`,
+`IsCAlgebraic`); ReductiveGroupsPartII §RG2.5.1 (*dual-based-root-datum*, *langlands-dual-group*,
+*galois-action-on-dual-group*); ReductiveGroups §§4.1, 4.2, 4.3, 7.1 and 7.2 (Jordan decomposition,
+diagonalizable groups, tori, conjugacy of maximal tori, the Weyl group); Tau Ceti
+`TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j`.
+
+**Checks.**
+
+- `GL₁`: over `ℝ` the parameter of `|·|^s sgn^ε` is `z ↦ (z z̄)^s`, `j ↦ (−1)^ε`, with exponents
+  `(s, s)`; it is L-algebraic exactly when `s ∈ ℤ`, and C-algebraic likewise, δ being 0. Over `ℂ`
+  the character `z^p z̄^q` has exponents `(p, q)`, and its composite with `z ↦ z̄` has `(q, p)`.
+- `GL₂` over `ℝ`: the parameter `Ind((z/|z|)^{k−1})` of `D_k(0)`, `k ≥ 2`, is
+  `diag((z/|z|)^{k−1}, (z̄/|z|)^{k−1})` on `ℂˣ`, with exponents `(m, −m)` and `(−m, m)`,
+  `m = (k−1)/2`, exchanged by the Weyl group as the third bullet requires with θ trivial. It is
+  L-algebraic exactly for odd k and C-algebraic exactly for even k, as AutomorphicFormsOnReductiveGroups
+  §5.1 finds for `D_k(0)` from its infinitesimal character. The trivial representation, with parameter
+  `|·|^{1/2} ⊕ |·|^{−1/2}` and both exponents `δ = (1/2, −1/2)`, is C-algebraic and not L-algebraic;
+  `|·| ⊕ 1`, the parameter of `|det|^{1/2}`, with both exponents `(1, 0)`, is L-algebraic and not
+  C-algebraic.
+- C-algebraicity is not functorial: composing `|·|^{1/2} ⊕ |·|^{−1/2}` with `GL₂(ℂ) → GL₃(ℂ)`,
+  `g ↦ diag(g, 1)`, gives the exponent `(1/2, −1/2, 0)`, while `δ = (1, 0, −1)` for `GL₃`, so the
+  composite is neither L- nor C-algebraic.
+- For the norm-one torus `U(1)` of `ℂ/ℝ`, `θ = −1` on `X_*(T̂) = ℤ` and W is trivial, so the third
+  bullet forces `λ_τ = −λ_σ`; and `φ(j) = (a, j)` needs `a θ(a) = 1 = φ̂(−1) = (−1)^{2λ_σ}`, so
+  `λ_σ ∈ ℤ`: the L-parameters of `U(1)` restrict to `ℂˣ` as `φ_n(z) = (z/z̄)^n`, `n ∈ ℤ`, all
+  L-algebraic. The character `z/|z|`, with exponents `(1/2, −1/2)`, satisfies the relation of the
+  third bullet and extends to no L-parameter; dropping θ from the relation would force
+  `λ_σ = λ_τ` and exclude every `φ_n` with `n ≠ 0`.
+
+### 3.1b The complex-conjugation class of a real L-algebraic parameter
+
+Let `F = ℝ`, φ an L-algebraic L-parameter of G and c the nontrivial element of `Gal(ℂ/ℝ)`. Define
+the exponent cocharacters `λ_σ^φ, λ_τ^φ : G_m → Ĝ` of φ as the restrictions to the two factors of
+the morphism Λ of §3.1a, so that `φ̂(z) = λ_σ^φ(z) λ_τ^φ(z̄)`; they commute and are determined by φ
+itself, with no choice of torus. Write `φ̄` for the composite of φ with the map `ᴸG → ᴸG_ℂ(ℂ)` of §0.3
+to the finite form `ᴸG_ℂ = Ĝ ⋊ Gal(ℂ/ℝ)`, and define
+`α_φ = λ_σ^φ(i) λ_τ^φ(i) φ̄(j) ∈ ᴸG_ℂ(ℂ)`. Prove: `α_φ` lies over c and `α_φ² = 1`; its
+`Ĝ(ℂ)`-conjugacy class does not change when i is replaced by `−i`, when j is replaced by any
+`j' ∈ W_ℝ ∖ ℂˣ` with `j'² = −1`, or when φ is replaced by a `Ĝ(ℂ)`-conjugate; and `α_φ` is
+`Ĝ(ℂ)`-conjugate to `λ_σ^φ(−1) φ̄(j)` and to `λ_τ^φ(−1) φ̄(j)`. This class, which depends only on
+the class of φ in `Φ(ᴸG)`, is the complex-conjugation class of φ (Buzzard–Gee, Lemma 2.3.2 and its
+proof, pp. 12–13, where the parameter is first conjugated so that `φ̂(ℂˣ) ⊂ T̂`).
+
+- Proof route. Write `φ̄(j) = (a, c)` and `θ = μ̂_G(c)`. From `j² = −1`,
+  `a θ(a) = φ̂(−1) = λ_σ^φ(−1) λ_τ^φ(−1)`. From `j z j⁻¹ = z̄`, `Ad(a) ∘ θ ∘ φ̂ = φ̂ ∘ c`; the morphisms
+  `(x, y) ↦ Ad(a)θ(λ_σ^φ(x) λ_τ^φ(y))` and `(x, y) ↦ λ_σ^φ(y) λ_τ^φ(x)` agree on the dense set of
+  points `(z, z̄)`, so `Ad(a) ∘ θ` exchanges `λ_σ^φ` and `λ_τ^φ`. With `b = λ_σ^φ(i) λ_τ^φ(i)`, all
+  factors below commuting, `α_φ² = (b · Ad(a)θ(b) · a θ(a), 1)` and
+  `b · Ad(a)θ(b) · aθ(a) = λ_σ^φ(i)² λ_τ^φ(i)² λ_σ^φ(−1) λ_τ^φ(−1) = 1`.
+- For `t = λ_σ^φ(s) λ_τ^φ(r)`, `t α_φ t⁻¹ = λ_σ^φ(s i r⁻¹) λ_τ^φ(r i s⁻¹) φ̄(j)`: `(s, r) = (−1, 1)`
+  replaces i by `−i`, `(i, 1)` gives `λ_σ^φ(−1) φ̄(j)` and `(1, i)` gives `λ_τ^φ(−1) φ̄(j)`. The
+  elements of `W_ℝ ∖ ℂˣ` with square `−1` are the `uj` with `|u| = 1`, since `(uj)² = −|u|²`;
+  writing `u = w/w̄`, `uj = w j w⁻¹`, and `φ̂(w)` commutes with `λ_σ^φ(i) λ_τ^φ(i)`, so `uj` gives
+  `φ̂(w) α_φ φ̂(w)⁻¹`. Conjugating φ by g conjugates both cocharacters by g and replaces a by
+  `g a θ(g)⁻¹`, hence `α_φ` by `g α_φ g⁻¹`.
+
+*Needs:* §3.1a; §0.3; Tau Ceti `TauCeti.ClassFieldTheory.WeilGroupReal.j_sq`,
+`TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j`.
+
+**Checks.**
+
+- `GL₁`: for `|·|^s sgn^ε` with `s ∈ ℤ`, both exponent cocharacters are `z ↦ z^s` and
+  `α_φ = i^{2s}(−1)^ε = (−1)^{s+ε}`. For the norm `|·|` (`s = 1`, `ε = 0`) `φ̄(j) = 1` while
+  `α_φ = −1`, so `φ̄(j)` alone is not the invariant. For `s = 1/2` the parameter is not L-algebraic:
+  reading `z^{1/2}` at i through square roots of i gives `±i` in place of `λ_σ^φ(i) λ_τ^φ(i)`, and an
+  element `±i` of order 4. In `ᴸG` itself `(1, j)` has square `(1, −1) ≠ 1`, `j² = −1` in `W_ℝ`: the
+  class lives in the finite form.
+- `GL₂`, weight k: in the basis `1 ⊗ v`, `j ⊗ v` the parameter `Ind((z/|z|)^{k−1})` has
+  `φ(j) = [[0, (−1)^{k−1}], [1, 0]]`. For odd k, `λ_σ^φ = diag(z^m, z^{−m})` and
+  `λ_τ^φ = diag(z^{−m}, z^m)`, `m = (k−1)/2`, have product 1 at i, and `α_φ = [[0, 1], [1, 0]]`, with
+  eigenvalues 1 and −1. For even k the twist by `|·|^{1/2}` (`z ↦ |z|` on `ℂˣ`, `j ↦ 1`) is
+  L-algebraic with exponents `(k/2, 1 − k/2)` and `(1 − k/2, k/2)`, whose product at i is `iI`; here
+  `φ(j) = [[0, −1], [1, 0]]` has square `−I = φ(−1)`, and `α_φ = [[0, −i], [i, 0]]` has square I and
+  eigenvalues 1 and −1.
+- For `|·|^{s₁} sgn^{ε₁} ⊕ |·|^{s₂} sgn^{ε₂}` with `s₁, s₂ ∈ ℤ`,
+  `α_φ = diag((−1)^{s₁+ε₁}, (−1)^{s₂+ε₂})`, central exactly when `s₁ + ε₁ ≡ s₂ + ε₂ (mod 2)`.
+- For `U(1)` and `φ_n` of §3.1a, `λ_σ^φ(z) = z^n` and `λ_τ^φ(z) = z^{−n}` have product 1 at i, so
+  `α_φ = φ̄(j) = (a, c)`. Every `(a, c)` has square `(a θ(a), 1) = 1`, and conjugation by t sends it
+  to `(t² a, c)`, so all of them form one class, that of `(1, c)`, the complex-conjugation class of
+  every `φ_n`.
+
 ### 3.2 The Weil–Deligne form
 
 Let F be nonarchimedean. Define a Weil–Deligne parameter of G as a pair `(ρ, N)` with
@@ -764,6 +905,58 @@ LanglandsParameterStacks §0.1; Tau Ceti `TauCeti.PointTopology.isTopologicalGro
   lies in, and is continuous for, a finitely generated `ℤ_ℓ`-submodule, so Weil parameters over Λ
   are the L-parameters of LanglandsParameterStacks §0.2.
 
+### 3.3a Elements prescribed by a real L-algebraic parameter
+
+Let G be connected reductive over `ℝ`, φ an L-algebraic L-parameter of G, Λ a commutative ring and
+`ι : ℂ → Λ` a ring homomorphism (for instance a field isomorphism `ℂ ≅ ℚ̄_ℓ`). Coefficient change
+along ι maps `ᴸG_ℂ(ℂ)` to `ᴸG_ℂ(Λ) = Ĝ(Λ) ⋊ Gal(ℂ/ℝ)` over `Gal(ℂ/ℝ)` (ReductiveGroupsPartII
+§RG2.5.2, *l-group*, finite form). Define an element x of `ᴸG_ℂ(Λ)` lying over complex conjugation
+c to be prescribed by φ through ι if it is `Ĝ(Λ)`-conjugate to `ι(α_φ)`, with `α_φ` as in §3.1b.
+For a group Γ with a
+homomorphism `q : Γ → Gal(ℂ/ℝ)`, a homomorphism `ρ : Γ → ᴸG_ℂ(Λ)` with `pr ∘ ρ = q` and an element
+`γ ∈ Γ` with `q(γ) = c`, say that `ρ(γ)` is prescribed by φ through ι when that element is
+(Buzzard–Gee, Lemma 2.3.2, pp. 12–13, for the element `α_φ` that ι transports).
+
+- The predicate depends on φ only through its class in `Φ(ᴸG)`, is invariant under
+  `Ĝ(Λ)`-conjugation of x (of ρ), and is preserved by coefficient change along a ring homomorphism
+  `f : Λ → Λ'`, with `f ∘ ι` in place of ι. An element prescribed by φ has square 1 (§3.1b).
+- At a real place. Let K be a number field, G connected reductive over K, `ε : K^sep → ℂ` a field
+  embedding with `ε(K) ⊂ ℝ`, v the real place of K it defines and
+  `G_v = G ⊗_{K,v} ℝ`. Since `ε(K^sep)` is the algebraic closure of `ℚ` in `ℂ` and complex
+  conjugation fixes `ε(K)`, there is a unique `c_ε ∈ Γ_K` with `ε ∘ c_ε = c ∘ ε`, the complex
+  conjugation of ε, of order 2. Prove that ε identifies `Ψ₀(G_v)` with `Ψ₀(G)`, carrying the action
+  of c to `μ_G(c_ε)`, and hence, through the unique pinned isomorphism of dual groups, gives an
+  isomorphism `loc_ε : Ĝ(Λ) ⋊ ⟨c_ε⟩ → ᴸ(G_v)_ℂ(Λ)` sending `c_ε` to c, the source being a subgroup of
+  the Galois form `Ĝ(Λ) ⋊ Γ_K`. For a Galois parameter ρ of G over Λ (§3.3) and an L-algebraic
+  L-parameter φ of `G_v`, say that `ρ(c_ε)` is prescribed by φ through ι when `loc_ε(ρ(c_ε))` is.
+- Prove that this depends on v and not on ε. The embeddings defining v are the `ε ∘ γ`, `γ ∈ Γ_K`;
+  `c_{ε∘γ} = γ⁻¹ c_ε γ`, and `loc_{ε∘γ} = loc_ε ∘ Ad((1, γ))`, both sides being pinned and
+  Galois-equivariant with the same effect on root data. With `ρ(γ) = (h, γ)`,
+  `(1, γ) ρ(c_{ε∘γ}) (1, γ)⁻¹ = (h⁻¹, 1) ρ(c_ε) (h, 1)`, so `loc_{ε∘γ}(ρ(c_{ε∘γ}))` and
+  `loc_ε(ρ(c_ε))` are conjugate: the complex conjugation and the identification of the L-group of
+  `G_v` are taken from the same ε, and changing ε conjugates both.
+
+*Needs:* §3.1b; §3.3; ReductiveGroupsPartII §RG2.5.2 (*l-group* in its finite and Galois forms with
+its coefficient maps, *l-group-change-of-pinning*); ReductiveGroups §7.2 (the absolute root datum
+with its Galois action, compatibly with field extension).
+
+**Checks.**
+
+- For `GL₂`, a field Λ and the parameters of §3.1b of weight k (`Ind((z/|z|)^{k−1})` for odd k, its
+  twist by `|·|^{1/2}` for even k), an element `(b, c)` of `GL₂(Λ) × Gal(ℂ/ℝ)` is prescribed exactly
+  when b is conjugate to `diag(1, −1)`, whatever ι: `ι(α_φ)` is `[[0, 1], [1, 0]]`, or
+  `[[0, −u], [u, 0]]` with `u = ι(i)`, which has eigenvectors `(1, u)` and `(1, −u)` for 1 and −1.
+  The elements `(±1, c)` are prescribed by the sums of two characters of §3.1b with equal parities,
+  not by these.
+- Norm-one tori over `ℚ`, Λ an algebraically closed field: for a quadratic field `K'` and G the
+  norm-one torus of `K'/ℚ`, `Ĝ = G_m` and `μ̂_G(c_ε)` is inversion if `K'` is imaginary and trivial
+  if `K'` is real, for every ε, because `c_ε` restricts to the nontrivial automorphism of `K'`
+  exactly when `ε(K') ⊄ ℝ`. In the first case `G_v = U(1)` and every `(a, c_ε)` is prescribed by
+  every L-parameter of `G_v` (one class, §3.1b); in the second `G_v ≅ GL₁`, `ρ(c_ε) = (a, c_ε)` has
+  `a = ±1`, and it is prescribed by the parameter of `|·|^s sgn^η`, `s ∈ ℤ`, exactly when
+  `a = (−1)^{s+η}`. The action of `c_ε` decides which elements are involutions:
+  `(a, c_ε)² = (a a⁻¹, 1) = 1` for every a in the first case, `(a, c_ε)² = (a², 1)` in the second.
+
 ### Examples
 
 `GL₁` (characters), `GL₂` (the special and the unramified principal series parameters) and the
@@ -772,7 +965,8 @@ principal parameter of `GLₙ` run through the layer.
 ### Dependencies
 
 Layers 0 and 2; LanglandsParameterStacks §0.1; NilpotentOrbits Layer 2; ReductiveGroupsPartII
-§RG2.5.2.
+§§RG2.5.1–RG2.5.2; ReductiveGroups §§4.1, 4.2, 4.3, 7.1 and 7.2; AutomorphicFormsOnReductiveGroups
+§§2.4, 2.5 and 5.1.
 
 ## Layer 4: centralizers, component groups and temperedness
 
@@ -1353,7 +1547,9 @@ This roadmap owns: the Weil datum and complex L-group interface (Layer 0); the i
 L-groups along inner twists, pure, extended pure and rigid inner twists over local fields, the
 archimedean Kottwitz set, Kaletha's group u with its canonical class, and the duality for rigid
 inner twists (Layer 1); parabolic subgroups of the L-group and relevance (Layer 2); L-parameters,
-their Weil–Deligne form and coefficient-general Weil and Galois parameters (Layer 3); centralizers,
+their Weil–Deligne form, the exponents and L- and C-algebraicity of archimedean parameters, the
+complex-conjugation class of a real L-algebraic parameter and the elements it prescribes, and
+coefficient-general Weil and Galois parameters (Layer 3); centralizers,
 the four component groups, discrete and supercuspidal parameters and temperedness (Layer 4);
 Whittaker data as conjugacy classes over every local field, with genericity over archimedean
 fields, assignments, also modulo pinned outer automorphisms, L-packets and enhancements (Layer 5);
@@ -1386,6 +1582,9 @@ It leaves to named roadmaps:
   3.17, 5.3, LocalLanglandsCorrespondenceForG2;
 - the `GLₙ` correspondences: SmoothRepresentationsOfLocalGroups SR.5.2 (`rec`) and
   AutomorphicFormsOnReductiveGroups §2.5 (`recGL`);
+- L- and C-algebraicity of irreducible admissible representations through their infinitesimal
+  character: AutomorphicFormsOnReductiveGroups §5.1; §3.1a states the two conditions on parameters
+  and compares them for `GLₙ`;
 - the type of a self-dual cuspidal representation: ModularityAndLanglandsExtensions §3.4; the Asai
   factors and the factorization of `L^S(s, μ × μ^c)`: AutomorphicLFunctionsAndLocalFactors
   §AL.4.1.3; Eisenstein series and intertwining operators: AutomorphicSpectralTheory.
@@ -1395,8 +1594,8 @@ groups, p-adic fields of characteristic 0; §§3.1, 3.2, 4.1, 4.2, 5.3);
 ModularityAndLanglandsExtensions §3.8 (discrete parameters; §7.2) and §3.13 (§§4.1, 5.3);
 EndoscopicTransferAndUnitaryTraceComparison §11.0e (§7.2); GanGrossPrasadUnitaryGroups §3.1
 (tempered parameters of unitary groups over local fields of characteristic 0; §6.2);
-AutomorphicFormsOnReductiveGroups §2.5 (`IsBoundedParameter`, §4.2); Tau Ceti's Weil–Deligne
-parameters (§3.2).
+AutomorphicFormsOnReductiveGroups §2.5 (`IsBoundedParameter`, §4.2) and §5.1 (`IsLAlgebraicGL`,
+`IsCAlgebraicGL` on parameter tuples of `GLₙ(ℝ)`; §3.1a); Tau Ceti's Weil–Deligne parameters (§3.2).
 
 Rigid inner twists over local fields of positive characteristic, which need Dillery's gerbes for
 the non-smooth profinite group scheme u (Dillery, *Rigid inner forms over local function fields*,
@@ -1422,7 +1621,10 @@ assumed as at the pin.
   `TauCeti.ClassFieldTheory.WeilGroupReal`, `TauCeti.ClassFieldTheory.WeilGroupReal.j`,
   `TauCeti.ClassFieldTheory.WeilGroupReal.includeComplex`, `TauCeti.ClassFieldTheory.WeilGroupReal.normHom`,
   `TauCeti.ClassFieldTheory.WeilGroupReal.logNormUnipotent`, `TauCeti.ClassFieldTheory.WeilGroupComplex`,
-  `TauCeti.ClassFieldTheory.IsBoundedParameter` (relatively compact image in `GLₙ(ℂ)`).
+  `TauCeti.ClassFieldTheory.IsBoundedParameter` (relatively compact image in `GLₙ(ℂ)`);
+  `TauCeti.ClassFieldTheory.WeilGroupReal.j_sq` (`j² = −1`) and
+  `TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j` (`j z j⁻¹ = z̄`), for
+  §§3.1a–3.1b.
 - Weil–Deligne parameters: `TauCeti.WeilDeligneParameter` (with `r(w) N r(w)⁻¹ = q^{deg w} N`),
   `TauCeti.LocalWeilDeligneParameter`, `TauCeti.WeilDeligneParameter.IsFrobeniusSemisimple`,
   `TauCeti.WeilDeligneParameter.special` (weights `ω^i`, `ω = q^{deg}`).
@@ -1439,15 +1641,18 @@ assumed as at the pin.
 `ℤ` with pinned Galois action of finite image, with its unitary check *galoisAction_unitary* in
 §6.2; *pinned-automorphisms*, with *dual-based-root-datum*, for the dual θ̂ of a pinned
 automorphism in §5.2), §RG2.5.2 (*l-group* in its Galois, finite and Weil
-forms, *l-group-change-of-pinning*, *dual-centre-and-fundamental-group*, *l-group-levi-subgroup*,
+forms with its coefficient maps, used over a ring Λ in §3.3a, *l-group-change-of-pinning*,
+*dual-centre-and-fundamental-group*, *l-group-levi-subgroup*,
 *dual-isogenies-and-products*), §RG2.1.1 (*steinberg-quasi-split*), §RG2.1.2 (root subgroups),
 §RG2.1.5 (`π₁(G)`). The construction of RG2.5 uses only the Galois group of the base field and is
 applied here over every local field and number field.
 
 ### From TauCetiRoadmap.ReductiveGroups
 
-§4.1 (Jordan decomposition), §4.3 (tori), §§3.1, 3.3, 3.5 (closed subgroups, quotients, component
-groups), §7.1 (Borel subgroups over a field and over `F̄`), §7.2 (root datum), §7.3 (parabolic
+§4.1 (Jordan decomposition), §4.2 (diagonalizable groups), §4.3 (tori), §§3.1, 3.3, 3.5 (closed
+subgroups, quotients, component groups), §7.1 (Borel subgroups over a field and over `F̄`, and
+conjugacy of maximal tori), §7.2 (root datum, Weyl group, and the absolute root datum with Galois
+action, compatible with field extension), §7.3 (parabolic
 subgroup schemes over a field, conjugacy over `ℂ`, Levi complements, parabolics as `P_G(λ)`), §9B.6
 (orthogonal groups), §9D.1 (groups of multiplicative type), and §9D.10 (*inner twists over an
 arbitrary field*): inner twists of a connected reductive group over any field via `F^sep`, their
@@ -1528,9 +1733,11 @@ Whittaker data and Whittaker functionals over nonarchimedean fields), SR.5.2 (*w
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 
 §2.4 (`IrrAdmissible`), §2.5 (`recGL`, commuting with contragredients and character twists and
-constructed through normalized induction and Langlands quotients), §§2.6–2.7
-(`HasWhittakerModel`, Casselman–Wallach globalization), §§3.2, 4.2 (automorphic and cuspidal
-representations).
+constructed through normalized induction and Langlands quotients; the characters `z^p z̄^q` of `ℂˣ`
+and the multisets `(p_i)`, `(q_i)` of a parameter, for §3.1a), §§2.6–2.7 (`HasWhittakerModel`,
+Casselman–Wallach globalization), §§3.2, 4.2 (automorphic and cuspidal representations), §5.1
+(`IsLAlgebraic`, `IsCAlgebraic`, `IsLAlgebraicGL`, `IsCAlgebraicGL`: algebraicity through the
+infinitesimal character, compared in §3.1a).
 
 ### From TauCetiRoadmap.LanglandsParameterStacks
 
@@ -1583,6 +1790,8 @@ component group and the central element `[−Id]`), agreement Check of §6.2.
   other locators are those of the author's outline of the same title.
 - A. Borel, *Automorphic L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), cited by section.
 - L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, arXiv 2102.13459v4.
+- K. Buzzard, T. Gee, *The conjectural connections between automorphic representations and Galois
+  representations*, arXiv 1009.0785v3.
 - D. Hansen, T. Kaletha, J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*, Forum
   Math. Pi (2022); arXiv 1709.06651v4; the page numbers cited are those of the arXiv version.
 - P. Dillery, *Rigid inner forms over local function fields*, Adv. Math. 430 (2023); arXiv

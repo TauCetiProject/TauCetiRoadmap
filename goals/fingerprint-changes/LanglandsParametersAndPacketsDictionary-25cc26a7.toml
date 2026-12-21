@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "LanglandsParametersAndPacketsDictionary"
+kind = "editorial"
+fp_rule = 1
+sections = 5
+digest = "25cc26a7d8d481134bcf1756d3f8f1c200b6d17f14ae67f648f3f3e233cbb0a6"
+note = "Layer 3 Dependencies names the suppliers of the new sections 3.1a, 3.1b and 3.3a, which have their own Needs lines"
