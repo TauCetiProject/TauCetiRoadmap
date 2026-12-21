@@ -2243,7 +2243,7 @@ holomorphic local sections by the analytic inverse theorem, and prove the induce
 homogeneous-space identification `G(ℂ)/H(ℂ) ≃ O_x(ℂ)`. It does not assume an algebraic quotient
 `G/H` was already represented.
 *Needs:* 3A.5a and 3A.5c–3A.5e; the pinned orbit geometry; LieGroups Layer 2;
-SmoothBundlesConnections B1.0, B1.1 and B1.4; the native analytic inverse theorem;
+SmoothBundlesConnections §§B1.0, B1.1 and B1.4; the native analytic inverse theorem;
 SchemeAndStackFoundations §0.3 for projective `X`.
 
 **Checks.**
@@ -2344,7 +2344,7 @@ earlier phase without becoming its prerequisites.
 
 Layers 0–2 and Layer 3's group-object vocabulary; the pinned orbit geometry of the supplier
 contracts; SchemeAndStackFoundations §§0.3, 0.7, 0.8, 2.6, 4.12 and AlgebraicVectorBundles;
-SmoothBundlesConnections B1.0, B1.1, B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
+SmoothBundlesConnections §§B1.0, B1.1 and B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
 topological gluing, submersion normal form, base change of schemes along field extensions and
 universal openness of schemes over a field, and the native analytic inverse function theorem.
 
