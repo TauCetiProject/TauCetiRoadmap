@@ -742,10 +742,14 @@ Let `Kar(𝒟)` be the Karoubi envelope of the additive envelope of the category
   `k` be a local ring, and let `𝒟^{≥w}` be the quotient of `𝒟` by the ideal of morphisms factoring
   through objects `B_{y̲}` with `y` not `≥ w` in the Bruhat order. For an object `B` of `Kar(𝒟)`,
   `Hom_{Kar(𝒟^{≥w})}(B, B_{w̲})` is a summand of a free graded `R`-module of finite rank, hence
-  graded free by graded Nakayama, and `ch(B) = Σ_w grk Hom_{Kar(𝒟^{≥w})}(B, B_{w̲}) · H_w ∈ H`.
-  Prove that `ch` is a homomorphism of `𝒜`-modules with `ch(B(1)) = v · ch(B)`, and that
-  `ch(B_{x̲}) = b_{s_1} ⋯ b_{s_n}` for `x̲ = (s_1, …, s_n)`, so that
-  `ch(B_{x̲} ⊗ B_{y̲}) = ch(B_{x̲}) · ch(B_{y̲})`.
+  graded free by graded Nakayama, and `ch(B) = Σ_w ḡ_w(B) · H_w ∈ H`, where `ḡ_w(B)` is
+  `grk Hom_{Kar(𝒟^{≥w})}(B, B_{w̲})` (Conventions 4) with `v` replaced by `v⁻¹`: a morphism of
+  degree `i` out of `B` contributes `v^i`. Prove that `ch` is a homomorphism of `𝒜`-modules with
+  `ch(B(1)) = v · ch(B)`, and that `ch(B_{x̲}) = b_{s_1} ⋯ b_{s_n}` for `x̲ = (s_1, …, s_n)`, so
+  that `ch(B_{x̲} ⊗ B_{y̲}) = ch(B_{x̲}) · ch(B_{y̲})`. Checks: `ch(R(1)) = v`, since
+  `Hom(R(1), R)` is free on a generator of degree `1`; and `ch(B_s) = H_s + v = b_s`, the identity
+  of `B_s` contributing `H_s` and the dot `B_s → R`, of degree `1` (§3.4), contributing `v` at
+  `w = e`.
 - **Categorification** (Elias–Williamson, Soergel calculus, Corollaries 6.26 and 6.27). Over a
   complete local ring, `b_s ↦ [B_s]` defines an `𝒜`-algebra homomorphism `H → [Kar(𝒟)]`, and
   `ch : [Kar(𝒟)] → H` is an isomorphism of `𝒜`-algebras inverse to it.
