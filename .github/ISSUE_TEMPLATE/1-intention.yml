@@ -1067,6 +1067,7 @@ body:
         - ShalikaModelsAndPadicLFunctions
         - SheafConvolutionOnAbelianVarieties
         - SheafTheoreticSmithTheory
+        - SherringtonKirkpatrickModel
         - ShimuraCompactifications
         - ShimuraData
         - ShimuraVarieties
@@ -1088,6 +1089,7 @@ body:
         - SobolevDifferentialForms
         - SobolevMapsBetweenManifolds
         - SobolevPolynomialApproximation
+        - SoergelBimodules
         - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp

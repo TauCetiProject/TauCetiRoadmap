@@ -34,7 +34,8 @@ The headline theorems are these.
   any dominant integral weight `λ`. Then
   `H_p(𝔲_J⁻, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ)` as `𝔤_J`-modules, `ᴶW` the minimal representatives of `W_J \ W` and `L_J(μ)` the simple integrable
   `𝔤_J`-modules (4.4). The proof is Kostant's Laplacian, which acts on the `L_J(ξ)`-isotypic
-  part of the chain complex by `½(|λ + ρ|² − |ξ + ρ|²)`. Finite type is Kostant's theorem.
+  part of the chain complex by `½(|λ + ρ|² − |ξ + ρ|²)`. Finite type is Kostant's theorem, in
+  homological and in cohomological form `H^p(𝔲_J, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ)`.
 - *Currents.* For a split simple Lie algebra `𝔤` over a field of characteristic zero, the
   affine case with `J` the finite nodes and `λ = 0` is Garland's theorem
   `Hⁿ(t𝔤[t], k) ≅ ⊕_{w ∈ W^aff_0, ℓ(w) = n} L(w·0)` as graded `𝔤`-modules, `W^aff_0` the
@@ -58,15 +59,16 @@ The construction of rational cohomology, the cofree resolution, enough injective
 sequence and algebraic induction are ReductiveGroups Layer 1.1; the vanishing of positive-degree
 cohomology for linearly reductive groups is ReductiveGroups Layer 6A. The hypercohomology and
 composite-functor spectral sequences are SpectralSequencesAndConvergencePartII Layers 2 and 3.
-The Chevalley–Eilenberg complex is ArithmeticLocallySymmetricSpaces ALS.F.5. Symmetrizable
+The Chevalley–Eilenberg complex is Tau Ceti's (Convention 3). Symmetrizable
 Kac–Moody algebras, their Levi data, Weyl groups and minimal coset representatives, integrable
 highest-weight modules, complete reducibility and the generalized Casimir are KacMoody Layers 0–3;
-Kostant's theorem for split reductive groups, the finite-type case of Garland–Lepowsky, is
-ArithmeticLocallySymmetricSpaces ALS.4.5. Jet groups, the positive loop group and its congruence
-subgroups come from FormalConnectionsOpers F3.1 and from Tau Ceti's jet and positive-loop Hopf
-algebras, which are later than its pinned revision (Convention 10). AffineLieAlgebras A1 owns the
-continuous cochains of currents and the continuous degree-two cohomology of `𝔤((t))`; Layer 4 here
-computes the continuous cohomology of the positive part `𝔤⟦t⟧` in all degrees.
+Kostant's theorem, the finite-type case of Garland–Lepowsky, is owned here (4.4), with its
+cohomological form; ArithmeticLocallySymmetricSpaces ALS.4.5 derives from it the form for the
+nilradicals of parabolics of split reductive groups. Jet groups, the positive loop group and its
+congruence subgroups come from FormalConnectionsOpers F3.1 and from Tau Ceti's jet and
+positive-loop Hopf algebras. AffineLieAlgebras A1 owns the continuous cochains of currents and the
+continuous degree-two cohomology of `𝔤((t))`; Layer 4 here computes the continuous cohomology of
+the positive part `𝔤⟦t⟧` in all degrees.
 
 Layer 1 adds functoriality in the group, the colimit theorem for pro-algebraic groups, and
 rational hypercohomology of bounded-below complexes with its spectral sequence. Layer 2
@@ -95,19 +97,18 @@ the cohomology of arc groups over fields of odd characteristic, is excluded (Sco
 2. **Rational cohomology.** `Hⁿ(G, M)` is the cohomology of ReductiveGroups Layer 1.1's
    Hochschild complex `Cⁿ(G, M) = M ⊗ O(G)^{⊗n}`, coefficient first, Hopf factors bracketed to
    the left, cofaces in the order `ρ_M, Δ₁, …, Δₙ, (− ⊗ 1)`, differential the alternating sum in
-   that order. Tau Ceti has this complex later than its pinned revision (Convention 10), as
-   `TauCeti.Comodule.hochschildComplex k O(G) M` with cohomology
-   `TauCeti.Comodule.Cohomology.cohomology`. Layer 1.1 identifies it with the right derived
-   functors of `M ↦ M^G` on `ComoduleCat k O(G)`; every statement here may use either model, and
-   identifications are always through that comparison.
+   that order. Tau Ceti has this complex as `TauCeti.Comodule.hochschildComplex k O(G) M` with
+   cohomology `TauCeti.Comodule.Cohomology.cohomology`. Layer 1.1 identifies it with the right
+   derived functors of `M ↦ M^G` on `ComoduleCat k O(G)`; every statement here may use either
+   model, and identifications are always through that comparison.
 3. **Lie algebra cohomology.** `Hⁿ(𝔤, M)` is the cohomology of the Chevalley–Eilenberg complex
    with cochains all alternating maps `𝔤 [⋀^Fin n]→ₗ[k] M` and the differential
    `(dω)(x₀, …, xₙ) = Σᵢ (−1)ⁱ xᵢ·ω(…, x̂ᵢ, …) + Σ_{i<j} (−1)^{i+j} ω([xᵢ, xⱼ], …, x̂ᵢ, …, x̂ⱼ, …)`,
-   Tau Ceti's `TauCeti.LieModule.Cohomology.d`, which is later than its pinned revision
-   (Convention 10). For a Lie subalgebra `𝔰 ⊆ 𝔤`, relative cochains are those vanishing when one
-   argument lies in `𝔰` and annihilated by the Lie derivative of every element of `𝔰`;
+   Tau Ceti's `TauCeti.LieModule.Cohomology.d`. For a Lie subalgebra `𝔰 ⊆ 𝔤`, relative cochains
+   are those vanishing when one argument lies in `𝔰` and annihilated by the Lie derivative of
+   every element of `𝔰`;
    `Hⁿ(𝔤, 𝔰; M)` is their cohomology (Tau Ceti's `TauCeti.LieModule.Cohomology.relativeCochains`
-   and `relativeCohomology`, also later than the pinned revision). The Lie algebra of `G` is the
+   and `relativeCohomology`). The Lie algebra of `G` is the
    counit-derivation Lie algebra `Derivation k O(G) (TauCeti.Bialgebra.CounitAlgebra k O(G) k)`,
    acting on a rational module by `TauCeti.Comodule.differential`; its bracket convention is ReductiveGroups Layer 2's
    (`XY − YX` in `𝔤𝔩ₙ`).
@@ -140,12 +141,7 @@ the cohomology of arc groups over fields of odd characteristic, is excluded (Sco
 9. **Spectral sequences.** Indexing is classical: `E₂^{p,q} = Hᵖ(G/N, H^q(N, M))`, `d_r` of
    bidegree `(r, 1 − r)`, as in SpectralSequencesAndConvergencePartII.
 10. **Tau Ceti declarations.** A Tau Ceti declaration named in this README is in the pinned
-    revision unless the supplier contracts below list it under "From Tau Ceti (later than the
-    pinned revision)". Those are absent from the pinned revision: the cohomology of comodules (the
-    Hochschild complex, its long exact sequence, the averaging files and the vanishing for
-    linearly reductive and reductive groups), Chevalley–Eilenberg cochains of every degree with
-    their relative and continuous versions, the jet and positive-loop Hopf algebras, Hopf algebra
-    direct limits and the faithful-flatness theorems of 2.1.
+    revision.
 
 ## Layer 1: functoriality and pro-algebraic groups
 
@@ -318,8 +314,9 @@ cofree acyclicity, derived-functor comparison); SpectralSequencesAndConvergenceP
 ### Examples
 
 For `G = 𝔾_a` over `ℚ`, the class of `x ∈ k ⊗ k[x]` generates `H¹(𝔾_a, ℚ)`; Layer 3 shows
-`Hⁿ(𝔾_a, ℚ) = 0` for `n ≥ 2`. Over `𝔽_p` the same group has `H²(𝔾_a, 𝔽_p) ≠ 0` (Jantzen I.4.27),
-so nothing in Layer 1 sees the characteristic.
+`Hⁿ(𝔾_a, ℚ) = 0` for `n ≥ 2`. Over `𝔽_p` the same group has `H²(𝔾_a, 𝔽_p) ≠ 0` (Jantzen I.4.27):
+the statements of Layer 1 hold in every characteristic, while the cohomology groups they are
+about depend on it.
 
 ### Dependencies
 
@@ -522,8 +519,7 @@ only 1.2, ReductiveGroups 1.1 and the Tau Ceti semidirect-product and linearly-r
 
 ### 3.1 Supplements to Chevalley–Eilenberg cohomology
 
-On Tau Ceti's Chevalley–Eilenberg complex (ArithmeticLocallySymmetricSpaces ALS.F.5), for a Lie
-algebra `𝔤` over a field:
+On Tau Ceti's Chevalley–Eilenberg complex (Convention 3), for a Lie algebra `𝔤` over a field:
 
 - *Long exact sequence.* A short exact sequence of `𝔤`-modules gives a short exact sequence of
   Chevalley–Eilenberg complexes (the cochain functor `Hom(Λⁿ𝔤, −)` is exact over a field) and so
@@ -544,12 +540,12 @@ algebra `𝔤` over a field:
   the map being induced by restriction to `𝔯`, the projection `𝔤 → 𝔤/𝔯` and the product
   of cochains.
 
-*Needs:* ALS.F.5 and Tau Ceti `TauCeti.LieModule.Cohomology.cochainComplex`, `relativeCochains`,
+*Needs:* Tau Ceti `TauCeti.LieModule.Cohomology.cochainComplex`, `relativeCochains`,
 `relativeCohomology`, `cochainMap`; Tau Ceti complete reducibility.
 
 **Checks.**
 
-- For the one-dimensional abelian `𝔤 = k`, `H⁰ = H¹ = k`, `H^{≥2} = 0` (ALS.F.5's Check).
+- For the one-dimensional abelian `𝔤 = k`, `H⁰ = H¹ = k`, `H^{≥2} = 0`.
 - `H^*(𝔰𝔩₂, k) = k ⊕ k[−3]`, the degree-three class being the Cartan form
   `κ([x, y], z)`; the product theorem with `𝔯 = 𝔤` reads `H^*(𝔤, 𝔤; k) = k`.
 - For the Borel `𝔟 = kh ⋉ ke ⊆ 𝔰𝔩₂` and `𝔯 = kh`, the semidirect-product identification gives
@@ -663,7 +659,7 @@ that of `x`) and `0` otherwise.
 
 ### Dependencies
 
-Layers 1–2; ArithmeticLocallySymmetricSpaces ALS.F.5; ReductiveGroups Layers 1.1, 2, 5, 5P, 6A;
+Layers 1–2; Tau Ceti's Chevalley–Eilenberg cochains; ReductiveGroups Layers 1.1, 2, 5, 5P, 6A;
 FormalConnectionsOpers F4.3; RationalHomotopyModels 4.2.
 
 ## Layer 4: current algebras
@@ -746,7 +742,17 @@ a quotient. Compute directly, for semisimple `𝔤` and trivial coefficients:
 indexed by `I` with a rational realization `H_Q` (KacMoody Layer 0), and `𝔤 = 𝔤(A)` the Kac–Moody
 algebra over `k` on the full realization `H = H_k` (KacMoody 1.1), with root spaces `𝔤_α`, positive
 roots `Δ⁺`, invariant form `( , )` normalized as in KacMoody 1.3, Weyl group `W` with length `ℓ`,
-`ρ` with `ρ(h_i) = 1`, and dot action `w·λ = w(λ + ρ) − ρ` (KacMoody Conventions). For `J ⊆ I` put
+`ρ` with `ρ(h_i) = 1`, and dot action `w·λ = w(λ + ρ) − ρ` (KacMoody Conventions). KacMoody 1.1
+presents `𝔤` by the Chevalley and Serre relations; Kac defines `𝔤(A)` as the quotient of the
+auxiliary algebra by its largest ideal meeting `H` trivially. For symmetrizable `A` the two agree:
+the Serre presentation has no nonzero ideal meeting `H` trivially, by the **Gabber–Kac theorem**
+(Gabber and Kac 1981; Kac, Proposition 1.7 and Theorem 9.11), which KacMoody 1.3 uses to transport
+the invariant form to the Serre presentation, with nondegenerate pairings `𝔤_α × 𝔤_{−α} → k`. The
+positivity of step 2 and the Casimir computation of step 3 below are statements about Kac's
+`𝔤(A)` and hold on `𝔤` through this identification; the symmetrizability hypothesis is used
+exactly here and in the invariant form. For the Serre presentation of a given split semisimple
+Lie algebra, the case ArithmeticLocallySymmetricSpaces ALS.4.5 uses, the identification is Serre's
+theorem (`TauCeti.serreLiftEquiv`), and Gabber–Kac is not needed. For `J ⊆ I` put
 `Q_J = ⊕_{j ∈ J} ℤα_j`, `Δ_J = Δ ∩ Q_J`, and define:
 
 - the *Levi subalgebra* `𝔤_J`, generated by `H` and the `e_j`, `f_j` for `j ∈ J`; it is
@@ -795,14 +801,15 @@ Route (Kostant's Laplacian, in Kumar's form):
    `𝔤_J`-module in category `O` for the Levi datum, hence a direct sum of modules `L_J(ξ)`
    (KacMoody 3.3). The boundary preserves `H`-weights, so the homology is computed weight by
    weight on finite-dimensional complexes.
-2. *Positive forms.* Work first over `ℚ`, where `𝔤`, `L(λ)` and the complex are defined
-   (KacMoody 1.1, 3.1). Prove that the form `(x, y)₀ = −(ω₀x, y)`, `ω₀` the Chevalley involution
-   of KacMoody 1.4, is positive definite on `𝔫⁻`, and that the contravariant form of KacMoody 3.4
-   is positive definite on `L(λ)` (Kac, Theorem 11.7, whose Hermitian forms restrict to these
-   symmetric forms on the `ℚ`-forms). Their product is a positive-definite form on every weight space of
-   `C_•(𝔲_J⁻, L(λ))`; let `∂*` be the adjoint of `∂` and `□ = ∂∂* + ∂*∂` the Laplacian. By
-   finite-dimensional Hodge theory on each weight space, `H_p ≅ ker □ ∩ C_p`, compatibly with
-   `𝔤_J`.
+2. *Positive forms.* Work first over `ℚ`, where `𝔤`, `L(λ)` and the complex are defined (KacMoody
+   1.1, 3.1). Prove that the form `(x, y)₀ = −(ω₀x, y)`, `ω₀` the Chevalley involution of KacMoody
+   1.4, is positive definite on `𝔫⁻` (on Kac's `𝔤(A)`, hence on `𝔫⁻` of `𝔤` by the Gabber–Kac
+   identification above; without it the form would vanish on the radical), and that the
+   contravariant form of KacMoody 3.4 is positive definite on `L(λ)` (Kac, Theorem 11.7, whose
+   Hermitian forms restrict to these symmetric forms on the `ℚ`-forms). Their product is a
+   positive-definite form on every weight space of `C_•(𝔲_J⁻, L(λ))`; let `∂*` be the adjoint of `∂`
+   and `□ = ∂∂* + ∂*∂` the Laplacian. By finite-dimensional Hodge theory on each weight space,
+   `H_p ≅ ker □ ∩ C_p`, compatibly with `𝔤_J`.
 3. *Kumar's formula.* On the `L_J(ξ)`-isotypic part of `C_•(𝔲_J⁻, L(λ))`,
    `□ = ½((λ + ρ, λ + ρ) − (ξ + ρ, ξ + ρ))` (Kumar 2002, §3.4; Kumar 1984, Theorem 2.1; the
    finite-dimensional case is Kostant's Laplacian computation in the proof of Kostant 1961,
@@ -829,16 +836,35 @@ involution `ω` of KacMoody 1.4 exchanges `𝔲_J` and `𝔲_J⁻` and twists `H
 `H_p(𝔲_J, k)`; and the restricted dual of the `ω`-twist of `L_J(μ)` is again `L_J(μ)` (KacMoody
 3.4). When `𝔲_J` is finite-dimensional all cochains are `H`-finite.
 
-*Finite type.* When `A` is of finite type, `𝔤` is split semisimple, `𝔭_J` runs over the standard
-parabolics, and the statement is Kostant's theorem. Its cohomological form
-`H^q(𝔫, V_λ) ≅ ⊕_{w ∈ W^P, ℓ(w) = q} V^M_{w·λ}` over a splitting field is ArithmeticLocallySymmetricSpaces
-ALS.4.5, owned there; it has the same summands (`W^P` there is `ᴶW` here), and nothing here
-reproves it.
+*Cohomological form with coefficients, finite type.* When `A` is of finite type, `𝔤`, `𝔲_J` and
+`L(λ)` are finite-dimensional. Prove, for every `J ⊆ I`, `λ ∈ P⁺` and `p ≥ 0`,
 
-*Needs:* 3.1; KacMoody 0.1–0.2 (Levi datum, enlargements), 1.1–1.4 (algebra, Levi embeddings, root
-spaces, invariant form, Chevalley involution), 2.1–2.3 (Weyl group, inversion sets, minimal coset
-representatives), 3.1–3.4 (`L(λ)`, integrability, complete reducibility and the Casimir in `O`,
-contravariant forms).
+    H^p(𝔲_J, L(λ)) ≅ ⊕_{w ∈ ᴶW, ℓ(w) = p} L_J(w·λ)
+
+as `𝔤_J`-modules, multiplicity free, for the Chevalley–Eilenberg complex of Convention 3 with `𝔤_J`
+acting on `Hom(Λ^p 𝔲_J, L(λ))` through the coefficients and the adjoint action on `Λ^p 𝔲_J`.
+Route, as for trivial coefficients: (i) for a finite-dimensional `𝔭_J`-module `V`, the pairing
+`⟨c, x ⊗ φ⟩ = φ(c(x))` identifies `C^p(𝔲_J, V)` with the dual of `C_p(𝔲_J, V^*)`, carries the
+coboundary to the transpose of `∂` up to the global sign `−1`, and is `𝔤_J`-equivariant for the
+contragredient actions, so `H^p(𝔲_J, V) ≅ H_p(𝔲_J, V^*)^*`; (ii) `x ⊗ v ↦ ω(x) ⊗ v` is an
+isomorphism of complexes `C_•(𝔲_J, V^*) ≅ C_•(𝔲_J⁻, (V^*)^ω)` intertwining the `𝔤_J`-actions up to
+the twist by `ω`, where `M^ω` is `M` with `y` acting as `ω(y)`; (iii) `(L(λ)^*)^ω` is the
+contravariant dual of `L(λ)`, isomorphic to `L(λ)` because the contravariant form is nondegenerate
+on `L(λ)` (KacMoody 3.4), and likewise `(L_J(μ)^ω)^* ≅ L_J(μ)` for the Levi datum. With the
+Garland–Lepowsky theorem, `H^p(𝔲_J, L(λ)) ≅ (⊕_w L_J(w·λ)^ω)^* ≅ ⊕_w L_J(w·λ)`.
+
+*Finite type.* When `A` is of finite type, `𝔤` is split semisimple, or reductive on an enlarged
+realization (KacMoody 0.2 and the central splitting of 1.1), `𝔭_J` runs over the standard
+parabolics, and the theorem and its cohomological form with coefficients are Kostant's theorem
+(Kostant 1961, Theorem 5.14), owned here over every field of characteristic zero.
+ArithmeticLocallySymmetricSpaces ALS.4.5 derives from it the statement for the nilradical of a
+standard parabolic of a split connected reductive group, as algebraic representations of the Levi
+factor (its `W^P` is `ᴶW` here).
+
+*Needs:* 3.1; KacMoody §§0.1–0.2 (Levi datum, enlargements), KacMoody §§1.1–1.4 (algebra, Levi
+embeddings, root spaces, invariant form with its Gabber–Kac transport, Chevalley involution),
+KacMoody §§2.1–2.3 (Weyl group, inversion sets, minimal coset representatives), KacMoody §§3.1–3.4
+(`L(λ)`, integrability, complete reducibility and the Casimir in `O`, contravariant forms).
 
 **Checks.**
 
@@ -850,6 +876,9 @@ contravariant forms).
   the alternating sum of characters reads
   `ch L(λ) · ∏_{α > 0}(1 − e^{−α})^{mult α} = Σ_{w ∈ W} (−1)^{ℓ(w)} e^{w·λ}`, the Weyl–Kac
   formula of KacMoody 4.4 (which KacMoody proves independently; the agreement is a check).
+- *Finite type with coefficients.* `A = (2)`, `J = ∅`, `λ = nω`: `𝔲_∅ = ke`, `H⁰(ke, L(n)) = ker e`
+  is the highest weight line `nω`, and `H¹(ke, L(n)) = Hom(ke, L(n)/eL(n))` has weight
+  `−nω − 2ω = s·nω`, matching `L_∅(1·λ) ⊕ L_∅(s·λ)` in degrees `0` and `1`.
 - *Dominance is needed.* `A = (2)`, `J = ∅`, `λ = −ω`: `L(λ) = M(λ)` is free over `U(𝔫⁻)`, so
   `H₀ = k_{−ω}` and `H₁ = 0`, while `1·λ = s·λ = −ω` and the formula would put a summand in
   degree one.
@@ -904,7 +933,10 @@ zero:
 `Hⁿ(t𝔰𝔩₂[t], k)` as `finrank_lieCohomology_positiveCurrents_sl₂`. There `lieCohomology` is
 `Extⁿ_{U(𝔤)}(k, k)`, with `k` the module `trivialEnvelopingModule` over the enveloping algebra
 through the augmentation, which the Chevalley–Eilenberg resolution identifies with the cohomology
-of Convention 3; `currentAlgebra` is `𝔤[t]` and `positiveCurrents` is `t𝔤[t]`.
+of Convention 3; `currentAlgebra` is `𝔤[t]` and `positiveCurrents` is `t𝔤[t]`. It states the
+vanishing of `Hⁿ(𝔤[t], 𝔤; k)` for `n > 0`, in the model with all cochains, as
+`subsingleton_relativeCohomology_currentAlgebra`, on the relative complex of Convention 3, with
+`constantCurrents` the constant currents `1 ⊗ 𝔤`.
 
 **Checks.**
 
@@ -934,7 +966,7 @@ and `J = ∅` it computes the homology of the full nilpotent subalgebra `𝔫⁻
 ### Dependencies
 
 Layer 3; Mathlib Lie algebras and scalar extension; Tau Ceti currents and continuous cochains;
-AffineLieAlgebras A1.1–A1.2; KacMoody Layers 0–3; ALS.F.5.
+AffineLieAlgebras A1.1–A1.2; KacMoody Layers 0–3; Tau Ceti's Chevalley–Eilenberg cochains.
 
 ## Layer 5: jet groups and arc groups in characteristic zero
 
@@ -999,7 +1031,9 @@ cohomology: `H^d(J_N G, k) ≅ k` in the top degree `d = (N − 1) dim 𝔤`. Ro
 `tr(ad x) = 0` for every `x ∈ 𝔫`, and therefore the differential `C^{d−1}(𝔫, k) → C^d(𝔫, k)`
 vanishes; hence `H^d(𝔫, k) = (Λ^d 𝔫)^*` is one-dimensional. The constant `𝔤` acts on it by
 `−tr(ad z|_𝔫)`, which is `0` because `𝔤` is perfect, so `G` (connected) acts trivially (3.2).
-`Suggested.lean` states the case `G = SL₂` as `exists_nontrivial_rationalCohomology_jetSL₂`.
+`Suggested.lean` states the case `G = SL₂`, with trivial coefficients, of the comparison as
+`nonempty_rationalCohomology_jetSL₂_linearEquiv_relativeCohomology` and of the nonvanishing as
+`exists_nontrivial_rationalCohomology_jetSL₂`.
 
 **Checks.**
 
@@ -1040,6 +1074,9 @@ of the abstract group `G(k⟦t⟧)`. By 5.3, `Hⁿ(L⁺G, k) ≅ Hⁿ_gr(𝔤[t]
 `Hⁿ(K₁/K_N, k) ≅ Hⁿ(t𝔤[t]/t^N, k)`, `G`- and `𝔾_m`-equivariantly (3.3 with its equivariance
 clause); the weight-`w` cochains of `t𝔤[t]/t^N` and `t𝔤[t]` agree for `N > w`; the colimit over
 `N` (1.3); and `G`-invariants equal `𝔤`-invariants for connected `G` (FormalConnectionsOpers F4.3).
+`Suggested.lean` states the theorem as `subsingleton_rationalCohomology_positiveLoop`, with
+`O(L⁺G)` Tau Ceti's `positiveLoopHopfAlgebra k O(G)` (5.1) and "connected semisimple" Tau Ceti's
+`TauCeti.semisimpleCommHopfAlgProperty`.
 
 *Rank one.* For `G = SL₂` and `G = PGL₂`, with `O(SL₂)` and `O(PGL₂)` Tau Ceti's
 `TauCeti.SpecialLinear.coordinateHopfAlgebra k 2` and
@@ -1055,7 +1092,7 @@ gives `H¹(K, k)^Q ≅ H²(Q, k)` through the transgression; hence if `Q` acts t
 `H¹(K, k)` and `H²(Q, k) = 0`, then `H¹(K, k) = 0` and `K = 1` by 1.4.
 
 *Needs:* 5.1–5.3, 2.6, 3.3, 4.5, 2.5 and 1.4 (kernels of quotients); FormalConnectionsOpers
-F3.1 and F4.3; Tau Ceti `SpecialLinear.coordinateHopfAlgebra`,
+§§F3.1 and F4.3; Tau Ceti `semisimpleCommHopfAlgProperty`, `SpecialLinear.coordinateHopfAlgebra`,
 `ProjectiveGeneralLinear.coordinateHopfAlgebra`.
 
 **Checks.**
@@ -1119,8 +1156,9 @@ This roadmap owns:
   the parabolic subalgebras, Levi subalgebras and nilradicals of symmetrizable Kac–Moody algebras
   and the Garland–Lepowsky theorem for `H_•(𝔲_J⁻, L(λ))` for every `J` with `A_J` of finite type
   and every dominant integral `λ`, with Kostant's Laplacian, Kumar's eigenvalue formula and the
-  cohomological form with trivial coefficients; Garland's theorem for currents and its corollaries, including the `𝔰𝔩₂`
-  case and its Laplacian identity (Layer 4);
+  cohomological form with trivial coefficients; its finite-type case, Kostant's theorem, with the
+  cohomological form `H^p(𝔲_J, L(λ))` with coefficients; Garland's theorem for currents and its
+  corollaries, including the `𝔰𝔩₂` case and its Laplacian identity (Layer 4);
 - Lie algebras of Weil restrictions and jet groups; for an affine group over a field of
   characteristic zero, the splittings `J_N G = G ⋉ (K₁/K_N)` and `L⁺G = G ⋉ K₁`, the unipotence of
   `K₁/K_N` and the Levi complements of jet groups; and the cohomology of jet groups and arc groups
@@ -1137,8 +1175,8 @@ It leaves to their owners:
   sequences of a left exact functor: SpectralSequencesAndConvergencePartII Layer 2;
   composite-functor spectral sequences: SpectralSequencesAndConvergencePartII Layer 3; the
   Hochschild–Serre spectral sequence of abstract groups: CohomologyOfGroups 6.2;
-- the Chevalley–Eilenberg complex, its relative version for `(𝔤, K)` and its base change:
-  ArithmeticLocallySymmetricSpaces ALS.F.5; Whitehead's lemmas and the continuous `H²` of
+- the Chevalley–Eilenberg complex, its relative and continuous versions and its base change: Tau
+  Ceti (Convention 3); Whitehead's lemmas and the continuous `H²` of
   `𝔤((t))`: AffineLieAlgebras A1;
 - formal loop groups, congruence subgroups and the BCH exponential: FormalConnectionsOpers F3.1;
   group versus Lie algebra invariants: FormalConnectionsOpers F4.3;
@@ -1151,10 +1189,11 @@ It leaves to their owners:
   scheme-theoretic and do not use it;
 - Kac–Moody algebras, Levi data, Weyl groups, minimal coset representatives, integrable
   highest-weight modules, category `O` with its complete reducibility, contravariant forms and the
-  Casimir operator: KacMoody (the quantum theory of KacMoodyPartII is not used); Kostant's theorem
-  for split reductive groups over a field of characteristic zero, the finite-type case of 4.4:
-  ArithmeticLocallySymmetricSpaces ALS.4.5; Tannakian presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the
-  polynomial Poincaré lemma: RationalHomotopyModels 4.2.
+  Casimir operator: KacMoody (the quantum theory of KacMoodyPartII is not used); the passage from
+  Kostant's theorem (4.4) to algebraic representations of the Levi factor of a parabolic of a split
+  reductive group: ArithmeticLocallySymmetricSpaces ALS.4.5, which consumes 4.4; Tannakian
+  presentations of pro-algebraic groups: MotivesAndAlgebraicCycles 6.3; the polynomial Poincaré
+  lemma: RationalHomotopyModels 4.2.
 
 The roadmap is a characteristic-zero theory: Layers 1 and 2 are characteristic-free, and all
 computations are in characteristic zero. Positive characteristic is excluded, and no existing
@@ -1185,13 +1224,17 @@ colimit over `N` (5.3).
   `ModuleCat` (`Mathlib/Algebra/Category/ModuleCat/Ext/HasExt.lean`) and its `k`-module structure
   through `ModuleCat.linearOverField`: the trivial-coefficient Lie algebra cohomology of
   `Suggested.lean`; `CategoryTheory.HasExt`, the hypothesis under which `Suggested.lean` takes
-  `Ext` in the category of comodules for rational cohomology, with `HasExt.standard` supplying it.
+  `Ext` in the category of comodules for rational cohomology, with `HasExt.standard` supplying it;
+  the module structure on `Ext` in a linear abelian category
+  (`Mathlib/Algebra/Homology/DerivedCategory/Ext/Linear.lean`): rational cohomology as a `k`-module.
 - `DerivedCategory.Plus`, `CochainComplex.IsStrictlyGE`, `HasDerivedCategory.standard`,
   `DerivedCategory.singleFunctor`, `DerivedCategory.Q`, `CategoryTheory.ShiftedHom`,
   `HomologicalComplex.homology`: rational hypercohomology (1.5).
 - `AdjoinRoot.powerBasis'`, `PowerBasis.finite`, `Algebra.FinitePresentation.of_finiteType` and the
   base-change instance `Algebra.FinitePresentation.baseChange`: the truncated polynomial ring
   `k[t]/(t^N)` and the jet group `J_N SL₂` of `Suggested.lean`.
+- `Module.Free.of_divisionRing`, `Module.Flat.of_free`: the flatness over `k` of `O(L⁺G)` in
+  `Suggested.lean`'s arc-group theorem.
 - `LieModule.Cohomology.d₁₂`, `twoCocycle` (`Mathlib/Algebra/Lie/Cochain.lean`): low-degree
   cochains, agreeing with Tau Ceti's complex in degrees `≤ 2`.
 - `Polynomial`, `PowerSeries`, `Ideal.Quotient`; filtered colimits in `ModuleCat` and their
@@ -1199,8 +1242,9 @@ colimit over `N` (5.3).
 
 ### From Tau Ceti (pinned revision)
 
-- `TauCeti.Comodule`, `TauCeti.ComoduleCat` and its `Abelian` instance
-  (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`); `TauCeti.Comodule.fixedSubcomodule`,
+- `TauCeti.Comodule`, `TauCeti.ComoduleCat`, its `Abelian` instance and its linear structure
+  `TauCeti.ComoduleCat.linear` (`Algebra/Coalgebra/Comodule/Basic`, `Cat`, `Abelian`,
+  `Preadditive`); `TauCeti.Comodule.fixedSubcomodule`,
   `Hom.fixedMap` (`Fixed`); `Comodule.cofree`, `cofreeEquiv` (`Cofree`); `Comodule.induced`,
   `inducedEquiv`, `inducedMap` (`Induced`); `Corestrict`, `TauCeti.ComoduleCat.corestrict`
   (`Corestrict`); `iUnion_finiteSubcomodules_eq_univ`; `TauCeti.Comodule.trivial` and its bundled
@@ -1211,7 +1255,8 @@ colimit over `N` (5.3).
   `Derivation k H (TauCeti.Bialgebra.CounitAlgebra k H k)` with
   `Derivation.instLieAlgebraCounitAlgebra` (`Tangent/Lie/Basic`).
 - `TauCeti.reductiveCommHopfAlgProperty`, `TauCeti.FiniteTypeCommHopfAlgCat`,
-  `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.SmoothUnipotentCommHopfAlgCat`.
+  `TauCeti.smoothUnipotentCommHopfAlgProperty`, `TauCeti.SmoothUnipotentCommHopfAlgCat`,
+  `TauCeti.semisimpleCommHopfAlgProperty` (`Algebra/AlgebraicGroup/Semisimple/Basic`).
 - `CommHopfAlgCat.exists_finiteType_injective_range_contains`
   (`Algebra/AlgebraicGroup/CommHopfAlgCat/FiniteType`).
 - `TauCeti.SpecialLinear.coordinateHopfAlgebra`, `TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebra`,
@@ -1228,9 +1273,11 @@ colimit over `N` (5.3).
 - `TauCeti.SpecialLinear.instHasTrivialRadicalSl` (`Algebra/Lie/GeneralLinear/Radical`) and the
   `Module.Finite` instance on `sl n` (`Algebra/Lie/GeneralLinear/Finrank`): `𝔰𝔩₂` as an instance of
   `Suggested.lean`'s general current-algebra statement.
-
-### From Tau Ceti (later than the pinned revision)
-
+- `TauCeti.LieModule.Cohomology.d`, `cochainComplex`, `cohomology`, `cochainMap`,
+  `cohomologyMap` (`Algebra/Lie/Cohomology/ChevalleyEilenberg`, `Map`); `relativeCochains`,
+  `relativeCochainComplex`, `relativeCohomology`, `relativeCohomologyZeroEquiv`
+  (`Relative/Basic`); `cochainComplexBaseChangeIso` (`BaseChange`); `continuousCochain`,
+  `continuousCochainComplex` (`Continuous/Cochain`, `Continuous/Complex`).
 - `TauCeti.Comodule.hochschildComplex` (`Algebra/Coalgebra/Comodule/Hochschild/Complex`);
   `TauCeti.Comodule.Cohomology.cohomology`, `cohomologyZeroIso`, `cochainsMap`,
   `cochainComplexFunctor`, `cohomologyFunctor`, `δ`, `δ_zero_apply`
@@ -1239,11 +1286,6 @@ colimit over `N` (5.3).
   (`Cohomology/Averaging`); `TauCeti.reductiveCommHopfAlgProperty.isZero_cohomology_succ`
   (`Algebra/AlgebraicGroup/Reductive/Cohomology`); `TauCeti.Comodule.exactAt_hochschildComplex_cofree`,
   `hochschildComplexCofreeHomotopyEquiv` (`Comodule/Hochschild/Cofree`).
-- `TauCeti.LieModule.Cohomology.d`, `cochainComplex`, `cohomology`, `cochainMap`,
-  `cohomologyMap` (`Algebra/Lie/Cohomology/ChevalleyEilenberg`, `Map`); `relativeCochains`,
-  `relativeCochainComplex`, `relativeCohomology`, `relativeCohomologyZeroEquiv`
-  (`Relative/Basic`); `cochainComplexBaseChangeIso` (`BaseChange`); `continuousCochain`,
-  `continuousCochainComplex` (`Continuous/Cochain`, `Continuous/Complex`).
 - `TauCeti.HopfAlgebra.jetHopfAlgebra`, `jetPointsMulEquiv`, `jetTruncation`, `jetProjection`,
   `positiveLoopHopfAlgebra`, `positiveLoopPointsMulEquiv`, `positiveLoopJetLimitMulEquiv`,
   `positiveLoopEvalZero`, `constantPositiveLoop`, `ker_positiveLoopEvalZero`
@@ -1271,13 +1313,6 @@ hypercohomology spectral sequences, convergence, naturality): 1.5. Layer 3: §3.
 composite-functor spectral sequence of an object), §3.3 (five-term and extended sequences,
 naturality in the functors).
 
-### From ArithmeticLocallySymmetricSpaces
-
-§ALS.F.5: the Chevalley–Eilenberg complex over a field of characteristic zero, agreeing with
-Mathlib in degrees `≤ 2` (Convention 3, 3.1). §ALS.4.5 (Kostant's theorem over a splitting
-field): cited in 4.4 as the finite-type case, in its cohomological form; nothing here depends on
-it.
-
 ### From AffineLieAlgebras
 
 §A1.1 (completed currents and their topology), §A1.2 (continuous cochains with discrete trivial
@@ -1293,8 +1328,9 @@ Lie algebra invariants for connected groups).
 
 §0.1 (symmetrizable data and the Levi datum `A_J`), §0.2 (rational realizations and central
 enlargements), §1.1 (the presented algebra on the full realization, Levi embeddings, change of
-realization), §1.2 (root spaces, finite multiplicities, real roots), §1.3 (invariant form, `ν`,
-the form on `H*`), §1.4 (Chevalley involution and anti-involution), §1.5 (the untwisted affine
+realization), §1.2 (root spaces, finite multiplicities, real roots), §1.3 (invariant form,
+transported to the Serre presentation by the Gabber–Kac theorem, `ν`, the form on `H*`), §1.4
+(Chevalley involution and anti-involution), §1.5 (the untwisted affine
 algebra as loops plus a degree derivation), §§2.1–2.3 (Weyl group, inversion sets
 `|Φ_w| = ℓ(w)`, minimal coset representatives `W^J`), §3.1 (Verma and simple highest-weight
 modules, for `A` and for each Levi datum), §3.2 (integrability of `L(λ)` for dominant integral `λ`,
@@ -1324,10 +1360,16 @@ transition maps, coordinate algebra the union of finitely generated Hopf subalge
   (§1): the cohomology of `𝔤[z]/z^n`.
 - H. Garland, *Dedekind's η-function and the cohomology of infinite dimensional Lie algebras*,
   Proc. Nat. Acad. Sci. USA 72 (1975), 2493–2495; Theorem 3.2 (the homology of `t⁻¹𝔤[t⁻¹]`).
+- O. Gabber and V. G. Kac, *On defining relations of certain infinite-dimensional Lie algebras*,
+  Bull. Amer. Math. Soc. (N.S.) 5 (1981), 185–189 (the Serre relations define `𝔤(A)` for
+  symmetrizable `A`).
 - H. Garland and J. Lepowsky, *Lie algebra homology and the Macdonald–Kac formulas*, Invent. Math.
   34 (1976), 37–76; Theorem 8.5 (the weights `w·λ` of the chain complex and their multiplicity one)
   and Theorem 8.6 (the homology of `𝔲_J⁻` with coefficients in `L(λ)`).
-- V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge (1990); Theorem 11.7
+- V. G. Kac, *Infinite-dimensional Lie algebras*, third edition, Cambridge (1990); Proposition 1.7
+  and Theorem 9.11 (the Gabber–Kac theorem: for symmetrizable `A` the Serre presentation has no
+  nonzero ideal meeting `𝔥` trivially; restated with this locator by T. Marquis, arXiv:1509.01976,
+  and with Theorem 9.11 alone in arXiv:2312.02584); Theorem 11.7
   (positive definiteness of the Hermitian forms on `𝔫₊ ⊕ 𝔫₋` and on `L(λ)`; restated by V. G. Kac,
   P. Möseneder Frajria and P. Papi, arXiv:0704.3342, as unitarizability of `L(λ)`, and in
   arXiv:2301.00522, proof of Lemma 4.1, for `𝔫₊ ⊕ 𝔫₋`).
