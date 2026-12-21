@@ -8,384 +8,376 @@ note = "Raw-function qExpansion_coeff_unique now cited from Mathlib instead of T
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.1"
-from_fp = "4de4a2cb4f03"
-to_fp = "d1d40f33d86f"
+from_fp = "6b184eeb75ea"
+to_fp = "0fca5a3694de"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.2"
-from_fp = "caeb19f9f0de"
-to_fp = "059598a9389b"
+from_fp = "ad098d017ca0"
+to_fp = "4ed0484c9f4d"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.3"
-from_fp = "421466b19046"
-to_fp = "76dbdc93e24d"
+from_fp = "4f84f2d59c54"
+to_fp = "5c71ceb3dcfb"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.4"
-from_fp = "954ec31d7401"
-to_fp = "067d4b66fe67"
+from_fp = "4a7db86348f0"
+to_fp = "e90781a22ddd"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.1.5"
-from_fp = "ca633d49de3c"
-to_fp = "76d8c1022765"
+from_fp = "d6795c563439"
+to_fp = "dba705ba5fa8"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.1"
-from_fp = "bbd6a6614bb0"
-to_fp = "81b93fbc6101"
+from_fp = "2f74759c44fc"
+to_fp = "7a1d5ae731d8"
 fp_rule = 1
 kind = "strengthened"
 note = "Text and Needs replace the char-0 supplier faithfullyFlat_of_injective_of_charZero by CommHopfAlgCat.Hom.faithfullyFlat_of_injective, a different any-field result."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.2"
-from_fp = "03169808ce0a"
-to_fp = "28f12fe24c9e"
+from_fp = "a58a5b37df5b"
+to_fp = "42e077bdf2fa"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.3"
-from_fp = "722e52351709"
-to_fp = "953322cf5276"
+from_fp = "b72264e0e0c6"
+to_fp = "687de78572a4"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.4"
-from_fp = "526bc2091745"
-to_fp = "a364e48e7cf2"
+from_fp = "8c87b9b48813"
+to_fp = "fffc281d2ed0"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.5"
-from_fp = "527e6a4046f3"
-to_fp = "042c07a9ca10"
+from_fp = "cb2748267f93"
+to_fp = "4c5917817fc4"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.2.6"
-from_fp = "6031c1ff9667"
-to_fp = "4322b0364619"
+from_fp = "f9300b4b53b5"
+to_fp = "8fad3d21c432"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.1"
-from_fp = "5b831184fefa"
-to_fp = "56aee6bc053a"
+from_fp = "e2a210e739ad"
+to_fp = "9fb77776458a"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.2"
-from_fp = "b1b2523474c5"
-to_fp = "c63cd0e71e13"
+from_fp = "9b6b74fad4df"
+to_fp = "1851fcb9319a"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.3"
-from_fp = "252469e74428"
-to_fp = "825b1cec43b4"
+from_fp = "a34d8144e12e"
+to_fp = "85808ace092e"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.3.1"
-from_fp = "43ff2d45b28e"
-to_fp = "45d49b44d55d"
+from_fp = "b80280b69cb8"
+to_fp = "d9e5cafb1721"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.3.2"
-from_fp = "77128e9ad3cb"
-to_fp = "9cd139e40399"
+from_fp = "cf104bebf95f"
+to_fp = "e3dcc235f1e4"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.3.4"
-from_fp = "866e0bb1bb8a"
-to_fp = "2951cbbfcbd4"
+from_fp = "c40c10ee88dc"
+to_fp = "be639422760c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.1"
-from_fp = "584fd03c23e2"
-to_fp = "41a79d266472"
+from_fp = "5b5ed4c28394"
+to_fp = "5a3043a1ec1c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.2"
-from_fp = "2e5e70cdee54"
-to_fp = "c433b4ceb18a"
+from_fp = "275fabfb2d0a"
+to_fp = "c537f32edcee"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.3"
-from_fp = "cabc213665b0"
-to_fp = "4e58b70ed779"
+from_fp = "8c54802df2d3"
+to_fp = "86cb30daa3ef"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4"
-from_fp = "9ba28044fcd6"
-to_fp = "28163b5d7624"
+from_fp = "e374f93572d4"
+to_fp = "ab3ef1d7b31d"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.1"
-from_fp = "11ba76ad8d55"
-to_fp = "05ff3ba47676"
+from_fp = "e4fb6a0f3dda"
+to_fp = "775d7109d259"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.2"
-from_fp = "37b278524c5f"
-to_fp = "3e010d8e80a0"
+from_fp = "baea4f48d7db"
+to_fp = "7b8b1898aa84"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.3"
-from_fp = "fe3a85b76efe"
-to_fp = "1f583e0d0d48"
+from_fp = "5bc88be83bc0"
+to_fp = "fbb334c62145"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.4"
-from_fp = "84bf2ca866fc"
-to_fp = "c2bd70536ccb"
+from_fp = "c3196b478f4e"
+to_fp = "b96f473c0b3c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.4.5"
-from_fp = "26c97527bb51"
-to_fp = "ac77aa5e7e6f"
+from_fp = "89f02ef01eab"
+to_fp = "a3a586700c90"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.4.5"
-from_fp = "a95b01683281"
-to_fp = "2d73f3f09cb1"
+from_fp = "de301e8aee48"
+to_fp = "f3ea071ea9f2"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.1"
-from_fp = "426bea007f1b"
-to_fp = "df48589023aa"
+from_fp = "458d4637510f"
+to_fp = "d624c3553f89"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.2"
-from_fp = "bb584b21a5e2"
-to_fp = "d78bdd1b1c9b"
+from_fp = "b8bddcf5f739"
+to_fp = "fcd0807f95a3"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.3"
-from_fp = "fe6562ee9042"
-to_fp = "1dc7f1118479"
+from_fp = "f87ecd3e326c"
+to_fp = "08c84033ae3c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.4"
-from_fp = "10fa7c881736"
-to_fp = "ed33bf97d8a8"
+from_fp = "31e155a89094"
+to_fp = "c96a2af8fadd"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.5.5"
-from_fp = "810c3c1bc2be"
-to_fp = "67c082024ff0"
+from_fp = "149bbe0587dd"
+to_fp = "dcccfee4a105"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.6.3"
-from_fp = "c055cfb787ae"
-to_fp = "af1c24213c83"
-fp_rule = 1
-kind = "editorial"
-note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
-
-[[section]]
-key = "CohomologyOfGroupSchemesAndCurrentAlgebras.ALS.F.5"
-from_fp = "c7f6ffe07726"
-to_fp = "cb49075f514f"
+from_fp = "0ce5fd21e9a6"
+to_fp = "6e094ebb6f8c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Affine"
-from_fp = "98216ca35547"
-to_fp = "4d14c712b673"
+from_fp = "e0b1195b32dc"
+to_fp = "e52cc2acd9c0"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Characteristic"
-from_fp = "0258fd3e22f1"
-to_fp = "e2298457af9e"
+from_fp = "787cec081718"
+to_fp = "701cc79e78fb"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Currents"
-from_fp = "b0f7060d09e3"
-to_fp = "6eba4c8beec8"
+from_fp = "e39851b66070"
+to_fp = "e8dd891e9649"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Groups"
-from_fp = "c22adcb0a5a0"
-to_fp = "814fd6087eb3"
+from_fp = "8f19a3376bed"
+to_fp = "329a800f59cd"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer1"
-from_fp = "73f0cff549da"
-to_fp = "a022b79a925b"
+from_fp = "ea2a2b579dad"
+to_fp = "557e7792697b"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer2"
-from_fp = "797a6ebcfd81"
-to_fp = "5080524cc354"
+from_fp = "770fc1daca7d"
+to_fp = "9bc85baf474c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer3"
-from_fp = "25c9c19c617b"
-to_fp = "aca6787896f1"
+from_fp = "965ba035be7e"
+to_fp = "3f3ab7de902c"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer4"
-from_fp = "953e4ec1733d"
-to_fp = "c67a982f50ac"
+from_fp = "a07bd6ddf24c"
+to_fp = "5978d3576f25"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Layer5"
-from_fp = "c6b9752853cb"
-to_fp = "0458485de2e4"
+from_fp = "1ad92fd6158e"
+to_fp = "3273174db719"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Lie"
-from_fp = "a048294ac689"
-to_fp = "affebc60784b"
+from_fp = "c1bb0583c82a"
+to_fp = "9487260892fd"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Rational"
-from_fp = "eda38738142d"
-to_fp = "7f2840f9985b"
+from_fp = "cac33833c0d4"
+to_fp = "68db700bf927"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Spectral"
-from_fp = "6accae95e054"
-to_fp = "c58a5e7cf5f6"
+from_fp = "190321dcd275"
+to_fp = "7f7c4e84cd20"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Tau"
-from_fp = "fdb2c88ffa98"
-to_fp = "1a41cc71dd43"
+from_fp = "5913771044e2"
+to_fp = "887ae29aa485"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
 
 [[section]]
 key = "CohomologyOfGroupSchemesAndCurrentAlgebras.Weights"
-from_fp = "e20cb94a629b"
-to_fp = "5153bff52e06"
+from_fp = "ae5b0d6e4a6f"
+to_fp = "a3d28d8036e7"
 fp_rule = 1
 kind = "editorial"
 note = "Convention 2 cites the Hochschild complex as TauCeti.Comodule.hochschildComplex (was Cohomology.cochainComplex): same complex, convention text unchanged."
@@ -1544,1144 +1536,1184 @@ note = "File locator of HasExtensionProperty.exists_adj_iff moved to ExtensionPr
 
 [[section]]
 key = "ReductiveGroups.1.1"
-from_fp = "16f1182d041a"
-to_fp = "49e910847e22"
+from_fp = "038ad99ee7a7"
+to_fp = "b62ef3d27e9a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10A"
-from_fp = "3adf1152de39"
-to_fp = "409e3869b394"
+from_fp = "49651646c873"
+to_fp = "7f02b6012909"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10A.1"
-from_fp = "e89d20233ad3"
-to_fp = "0878465687d7"
+from_fp = "d1d42605e2e6"
+to_fp = "03ff3eca436f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10A.2"
-from_fp = "0b382ff45c4f"
-to_fp = "2b93669ff32c"
+from_fp = "ef93349ef7ab"
+to_fp = "378458aab569"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10A.2.1"
-from_fp = "8f866dbe6ff3"
-to_fp = "ba3749387df9"
+from_fp = "699e4dde68e0"
+to_fp = "61f26156d21e"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10A.2.2"
-from_fp = "8c9afdea3dd1"
-to_fp = "a22ed0dbde7a"
+from_fp = "c29453cf6696"
+to_fp = "19df04a35e29"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10A.2.3"
-from_fp = "78b9f732fa00"
-to_fp = "769801d18d89"
+from_fp = "64698463c811"
+to_fp = "d92964d2b710"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10B"
-from_fp = "37b2d56c7e11"
-to_fp = "e1dd0711ec68"
+from_fp = "da845744eef9"
+to_fp = "9f34202d588f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10C"
-from_fp = "13d997d95358"
-to_fp = "bec268010be2"
+from_fp = "c0420237b0c8"
+to_fp = "77854b3fad5e"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.10D"
-from_fp = "c15733b2f7da"
-to_fp = "94555f8c13e0"
+from_fp = "aff623e225c5"
+to_fp = "e1cdfaae41f9"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11A"
-from_fp = "f477ca9d93fa"
-to_fp = "5eaea7b023df"
+from_fp = "97d47d627cef"
+to_fp = "29bcacdc8ec3"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11B"
-from_fp = "edd800c1a15a"
-to_fp = "60f74e559d2b"
+from_fp = "d486f58589ee"
+to_fp = "eed23f1083d8"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11C"
-from_fp = "a8d6fc506198"
-to_fp = "42550e695834"
+from_fp = "7ed0dbd27331"
+to_fp = "333b402b0af8"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11D"
-from_fp = "87ea32b63538"
-to_fp = "f03f2c4a771f"
+from_fp = "5f6b366b8002"
+to_fp = "387c81e58440"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11E"
-from_fp = "ed1b4775f60d"
-to_fp = "c7eac44b712b"
+from_fp = "0804353dcad6"
+to_fp = "c3e3147a84ec"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11F"
-from_fp = "4e7cffc3074e"
-to_fp = "aeb45dfd7378"
+from_fp = "bca8460f0db4"
+to_fp = "5888f8f493fa"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.11G"
-from_fp = "70341e980c31"
-to_fp = "d19904181386"
+from_fp = "36f2e3d18bd1"
+to_fp = "9ce1f6de189d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.12I212I2"
-from_fp = "67b9b38a8d3d"
-to_fp = "7de19ad552f9"
+from_fp = "6b634664fcfa"
+to_fp = "6266152b717d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.1979"
-from_fp = "a25fce8cf2e2"
-to_fp = "54a29c687f6f"
+from_fp = "0be389381750"
+to_fp = "cc1b83f4b1e7"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3.1"
-from_fp = "31636843416d"
-to_fp = "a37732006f3e"
+from_fp = "630698cfc015"
+to_fp = "873d809be021"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3.2"
-from_fp = "b9524daa8e4b"
-to_fp = "44ca313f09c1"
+from_fp = "b3c66bd29119"
+to_fp = "7b0a7251d70d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3.3"
-from_fp = "2a2c65a20e4e"
-to_fp = "2d187aa9427e"
+from_fp = "d1d326066b18"
+to_fp = "7ad5d5d1d1f8"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3.4"
-from_fp = "a586fd5f1ed6"
-to_fp = "a9d05b197243"
+from_fp = "8106c53ed4dd"
+to_fp = "7a886d75cf2a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3.5"
-from_fp = "03769622bef0"
-to_fp = "bf95478f6bff"
+from_fp = "fb23f43ba24d"
+to_fp = "000e8d20808a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.1"
-from_fp = "b57d53d94a6f"
-to_fp = "de627e35e46a"
+from_fp = "c228e5de87ab"
+to_fp = "f97ab1063b3a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.2"
-from_fp = "4663e61b4f1b"
-to_fp = "968525dd1e20"
+from_fp = "66ca48b22134"
+to_fp = "f8a62880b8b9"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.3"
-from_fp = "f13bac14ca90"
-to_fp = "b1d1cba84ef6"
+from_fp = "7e90aad3af24"
+to_fp = "2dad4f49f73f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.4"
-from_fp = "9e12241ca64e"
-to_fp = "a395240b020b"
+from_fp = "6308a949dd3f"
+to_fp = "f8be137b2a38"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5"
-from_fp = "40830a542d58"
-to_fp = "53061222a8b8"
+from_fp = "88e6b9ea4ee8"
+to_fp = "e0585b6c97a0"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5a"
-from_fp = "7082d69d9587"
-to_fp = "94fd108e0ca1"
+from_fp = "84417c9656ce"
+to_fp = "c40d1583b34f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5b"
-from_fp = "11adcc315c02"
-to_fp = "dfc919643634"
+from_fp = "cd32bd6a8d12"
+to_fp = "1e6ef18e20cb"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5c"
-from_fp = "6e7c7dd0fd71"
-to_fp = "c2fa11f2ae23"
+from_fp = "40f3a14d92d8"
+to_fp = "518ead9cbe6b"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5d"
-from_fp = "8fbc2c88497e"
-to_fp = "37fa58436d95"
+from_fp = "10d9a7f66126"
+to_fp = "1efc520381cf"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5e"
-from_fp = "fde01f8b2743"
-to_fp = "99c1154395ee"
+from_fp = "98b80d4a99a5"
+to_fp = "537f223d56a0"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.5f"
-from_fp = "3aca5025c810"
-to_fp = "6783faf82ffa"
+from_fp = "416001e46ae2"
+to_fp = "f7622218c11d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.6"
-from_fp = "717f2f23aa65"
-to_fp = "da38903c7dd0"
+from_fp = "b2dfc56052f5"
+to_fp = "5af4e7b320a8"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.3A.7"
-from_fp = "d40a39298acb"
-to_fp = "36ba404b3a75"
+from_fp = "b153c145c11a"
+to_fp = "f3d87e6f33d7"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.4.1"
-from_fp = "22f3a92f2f40"
-to_fp = "b2a8ac100ff1"
+from_fp = "00aa417e0d97"
+to_fp = "1022103074d9"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.4.2"
-from_fp = "843290d4f024"
-to_fp = "52685aa348f7"
+from_fp = "f1b2e9690197"
+to_fp = "c1ea69ef5a3d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.4.3"
-from_fp = "323dd5d5f30e"
-to_fp = "26001f7fcd6b"
+from_fp = "5885668e6483"
+to_fp = "23636ff127ca"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6.1"
-from_fp = "72c53d7e6791"
-to_fp = "aa599be2ba04"
+from_fp = "d166c956f2f7"
+to_fp = "9abc2a3cc41c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6.2"
-from_fp = "02a64202bbbb"
-to_fp = "a2275b99fc2e"
+from_fp = "0ba1224a8ba0"
+to_fp = "880bb8bc187b"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6.3"
-from_fp = "dd28f2969b26"
-to_fp = "2c9361208a4a"
+from_fp = "a73d5ba635c5"
+to_fp = "ebe4782313d3"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6A.1"
-from_fp = "39a4b38a6a30"
-to_fp = "87d4269f1444"
+from_fp = "0549241ba7eb"
+to_fp = "bdd81da301cf"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6A.2"
-from_fp = "de7877330c2a"
-to_fp = "99df1d3a7781"
+from_fp = "99776b54ab4f"
+to_fp = "4f34fb0c2911"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6A.3"
-from_fp = "1da339e359f5"
-to_fp = "380a2e58517d"
+from_fp = "90d128a8b73c"
+to_fp = "0a33cacef152"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.6A.4"
-from_fp = "10fbec6ccd2c"
-to_fp = "6af53f666641"
+from_fp = "dad06cc96380"
+to_fp = "19466a14e305"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7.1"
-from_fp = "c1105478d74e"
-to_fp = "32787358ca42"
+from_fp = "ab7c359c7f72"
+to_fp = "8496ca632009"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7.2"
-from_fp = "9980682c18b7"
-to_fp = "fd915012dfd5"
+from_fp = "69d2512365e5"
+to_fp = "f51b4b2e19d2"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7.3"
-from_fp = "ad9dc5078246"
-to_fp = "49bef8532721"
+from_fp = "520199ccc374"
+to_fp = "aad29c7bfa0c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7.4"
-from_fp = "f7cba522bfba"
-to_fp = "352adc5fcc64"
+from_fp = "73aafa76d014"
+to_fp = "757bbc2010c9"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7.5"
-from_fp = "812610230bfa"
-to_fp = "b589e3c61ee4"
+from_fp = "0913aae3491b"
+to_fp = "8b065ab87a17"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.6"
+from_fp = "8b350a0c5fc1"
+to_fp = "0e56a8ccf2b0"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.6.1"
+from_fp = "c3a12eea9109"
+to_fp = "66389a35cd01"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.6.2"
+from_fp = "b36bc9af5ba0"
+to_fp = "67b08e61af98"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.6.3"
+from_fp = "910098395bd9"
+to_fp = "78fb8a5721ee"
+fp_rule = 1
+kind = "editorial"
+note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
+
+[[section]]
+key = "ReductiveGroups.7.6.4"
+from_fp = "06e74127828b"
+to_fp = "748d162fe737"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7C.1"
-from_fp = "6b2db466261a"
-to_fp = "84dfb3db9db5"
+from_fp = "ce494eeda180"
+to_fp = "3bb67efbf79c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7C.2"
-from_fp = "21490731581e"
-to_fp = "fd8336d3f67e"
+from_fp = "13b7d28647c0"
+to_fp = "fb417acd96bf"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7C.3"
-from_fp = "9fdf5f04190d"
-to_fp = "1e5beb659195"
+from_fp = "4e0b503eff2c"
+to_fp = "fce09c352d29"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7C.4"
-from_fp = "122aa04aa1f1"
-to_fp = "de7bae22fa71"
+from_fp = "49446f57dcf1"
+to_fp = "dee75286aeb0"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7C.5"
-from_fp = "1d09db423d43"
-to_fp = "2594b7a60da6"
+from_fp = "3ff1670c75d6"
+to_fp = "e0e50cdb142c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7C.6"
-from_fp = "44fa461aa937"
-to_fp = "9fe3cd57a90c"
+from_fp = "3db4ef32e50c"
+to_fp = "4ae70b5d0683"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7a.1"
-from_fp = "5343fb736bce"
-to_fp = "ae46b767288a"
+from_fp = "ff7597af89a2"
+to_fp = "98218c8979fe"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7a.2"
-from_fp = "22e318a22773"
-to_fp = "f75f051c1fcb"
+from_fp = "bf321efb45a3"
+to_fp = "1dc504a0d1c9"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7a.3"
-from_fp = "ac255b5fb318"
-to_fp = "708a58278c17"
+from_fp = "d185f592d8a9"
+to_fp = "9a0280c62c67"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7a.4"
-from_fp = "41164d6989b5"
-to_fp = "c97ede2fe1dd"
+from_fp = "290e9bee6afb"
+to_fp = "ac6076611869"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7a.5"
-from_fp = "d22eb6a59f02"
-to_fp = "237279eaa4e5"
+from_fp = "f140f294dd6f"
+to_fp = "77af6957c58a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7a.6"
-from_fp = "be9caaea9ed0"
-to_fp = "3aed610efc1f"
+from_fp = "850fb4544e0f"
+to_fp = "3427245e6152"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7b.1"
-from_fp = "453bd8050ced"
-to_fp = "888a4a448e19"
+from_fp = "ae56ad86766a"
+to_fp = "36269ae48896"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7c.1"
-from_fp = "cc0a74ddbcf1"
-to_fp = "26e412a935e6"
+from_fp = "efdba6a8540f"
+to_fp = "fdad304fadd4"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7h.1"
-from_fp = "3557e5c8c7a1"
-to_fp = "b796cdd7a43e"
+from_fp = "60414b0a6323"
+to_fp = "922f53b88271"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7h.2"
-from_fp = "eb9aaae34fbc"
-to_fp = "b5810a17be85"
+from_fp = "34f825371e60"
+to_fp = "c710b7ee7468"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7h.3"
-from_fp = "790456305214"
-to_fp = "ee2dffca0ce5"
+from_fp = "e2765eaf8f29"
+to_fp = "8885775659d3"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7i.1"
-from_fp = "4a572c62cb27"
-to_fp = "9ae2f73569b9"
+from_fp = "a8d9459dbb0f"
+to_fp = "0cb0dc0640a7"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7i.2"
-from_fp = "614e333ef5fe"
-to_fp = "efed641d09c9"
+from_fp = "470525898531"
+to_fp = "09e67b823951"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.7i.3"
-from_fp = "662436f8b3ca"
-to_fp = "5128814adabd"
+from_fp = "37e740b0b7ae"
+to_fp = "806b294d5488"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.8.1"
-from_fp = "947e54fa87fb"
-to_fp = "f5005a9d6de4"
+from_fp = "8e8eef39287b"
+to_fp = "43ca2540227c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.8.2"
-from_fp = "b062497a807b"
-to_fp = "e4f890313810"
+from_fp = "ff797431bf00"
+to_fp = "6c9d44b5881b"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A"
-from_fp = "52b95fde01bf"
-to_fp = "a5c2ca190beb"
+from_fp = "27ec26932640"
+to_fp = "e426855f2e5e"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.1"
-from_fp = "3ca7ab69ccb2"
-to_fp = "c2727fbaf055"
+from_fp = "1adcf07fb14d"
+to_fp = "be0d852ad0df"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.1a"
-from_fp = "1f05daa5023f"
-to_fp = "da3faad35818"
+from_fp = "2bd151261960"
+to_fp = "02e78f076a2c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.1a-L"
-from_fp = "fc62b85f8775"
-to_fp = "96d15509c60b"
+from_fp = "49d223dfa959"
+to_fp = "f835ea99d28f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.1b"
-from_fp = "900dc94d8bc4"
-to_fp = "6b384a7acda2"
+from_fp = "0c9462cc55af"
+to_fp = "75e02223ddf3"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.1c"
-from_fp = "716c4dbdb683"
-to_fp = "38a5594a212b"
+from_fp = "2e6da99cee6f"
+to_fp = "fa5a16b28c53"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.2"
-from_fp = "a05633124742"
-to_fp = "13ad6d7838eb"
+from_fp = "9b8159a96334"
+to_fp = "7fdc262ce1dc"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.3"
-from_fp = "a75d8eb0c166"
-to_fp = "cdbf265fee31"
+from_fp = "799e61bba1b6"
+to_fp = "003126ca30dc"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.4"
-from_fp = "d1f0c5ca9d81"
-to_fp = "cc7c7763a0ad"
+from_fp = "5379ae0c00b1"
+to_fp = "8ce6dfdc6561"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9A.5"
-from_fp = "e3100a6503e2"
-to_fp = "56cd3f91f8ae"
+from_fp = "1b10cfe56321"
+to_fp = "60b590926607"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B"
-from_fp = "a8f6d40e10d3"
-to_fp = "73281666d02f"
+from_fp = "d8fdbef62111"
+to_fp = "271f26a5972c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.0"
-from_fp = "ba7bf2ba4f66"
-to_fp = "e6da015f0938"
+from_fp = "35de458635c0"
+to_fp = "cc76a9ef31b6"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.1"
-from_fp = "5078d6da2b92"
-to_fp = "e5c8da27c1da"
+from_fp = "6227661755a5"
+to_fp = "1b0e2d66b073"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.2"
-from_fp = "9a2cc638ecca"
-to_fp = "8b6ff67821a3"
+from_fp = "d747fbb93d2b"
+to_fp = "d9c236c1329a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.3"
-from_fp = "7dfef0b0e73b"
-to_fp = "3f1ac8076a00"
+from_fp = "f46d5b8cb867"
+to_fp = "c9060cbdd0c5"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.4"
-from_fp = "a8f63e034cde"
-to_fp = "b3999bbe50ab"
+from_fp = "349572aa7198"
+to_fp = "a5de129dfc8a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.5"
-from_fp = "9349820841ee"
-to_fp = "2be6ad751a3a"
+from_fp = "a8b0c74bff1a"
+to_fp = "1f2da3c0f06c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.59B.8"
-from_fp = "abfdab4efdb2"
-to_fp = "50bbaedda825"
+from_fp = "bb9642240734"
+to_fp = "8fe0f88cfc6e"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.6"
-from_fp = "b35ec2756167"
-to_fp = "06777c82ad27"
+from_fp = "7359c898d903"
+to_fp = "264a00cf26a2"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.7"
-from_fp = "641b4b8d8e75"
-to_fp = "8292fedea6b0"
+from_fp = "e3865b01672d"
+to_fp = "4b67c17a2454"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.8"
-from_fp = "ea299de11a6e"
-to_fp = "d73839bbdb3c"
+from_fp = "3b2f918acf02"
+to_fp = "93455370f7a0"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.9"
-from_fp = "41674b02b57c"
-to_fp = "bd31dc590c2b"
+from_fp = "dec51a31c0e4"
+to_fp = "3b366a5544df"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.9.1"
-from_fp = "a0b1f0b19cbe"
-to_fp = "ace236304df9"
+from_fp = "72374786d8cc"
+to_fp = "b3596bba2b2c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.9.2"
-from_fp = "a4928010f4fb"
-to_fp = "04460723849e"
+from_fp = "0f287a23ca5a"
+to_fp = "be49462d9525"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9B.9.3"
-from_fp = "b2741121179b"
-to_fp = "ec438a4d38a4"
+from_fp = "c6bc2f0f368b"
+to_fp = "c467db360a52"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9C"
-from_fp = "1b7b2b100ed1"
-to_fp = "1e183c55d022"
+from_fp = "e84022fd133d"
+to_fp = "c126a1e76083"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.1"
-from_fp = "c56985b5bb46"
-to_fp = "25d7266ae928"
+from_fp = "c7d3326e55cf"
+to_fp = "28d78c43a652"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.10"
-from_fp = "f337dadbd386"
-to_fp = "ab26d7c45fed"
+from_fp = "051df2d1f2f2"
+to_fp = "a4b5d9072078"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.11"
-from_fp = "65dea0d11c28"
-to_fp = "71a59fac8caa"
+from_fp = "fc3812fbc94c"
+to_fp = "cedc9a2cf6be"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.2"
-from_fp = "3058e217e28f"
-to_fp = "131acde8e7b7"
+from_fp = "ec2d8c4c06d6"
+to_fp = "4d266378e4e9"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.3"
-from_fp = "4bb130dd7b06"
-to_fp = "39ea90354d96"
+from_fp = "13ce7885c7e7"
+to_fp = "e391a58f37fa"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.4"
-from_fp = "f135c59633a4"
-to_fp = "50da92006ce3"
+from_fp = "506c6454a107"
+to_fp = "97c4ea3a73c6"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.5"
-from_fp = "406539636546"
-to_fp = "9d1a7f455174"
+from_fp = "a27639564c99"
+to_fp = "668634b8b711"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.6"
-from_fp = "401f2bb98b0b"
-to_fp = "6e52467f48bb"
+from_fp = "94cdf2b6fa1a"
+to_fp = "b5f8866c7623"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.7"
-from_fp = "8a5733591de5"
-to_fp = "034a8d326151"
+from_fp = "a22641a482bb"
+to_fp = "7dfa68116b54"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.8"
-from_fp = "2abb5a055497"
-to_fp = "204b0a6cf586"
+from_fp = "ed1b2f9428be"
+to_fp = "089c76b77e0a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.9D.9"
-from_fp = "70888fe05917"
-to_fp = "4ee75a1b434c"
+from_fp = "61820f544198"
+to_fp = "db81a41f52bc"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.API"
-from_fp = "17581dcbb8cc"
-to_fp = "bf731a1dba30"
+from_fp = "a279917b79b6"
+to_fp = "46cfd5308c9d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Commutative"
-from_fp = "7bb61d9bdcb7"
-to_fp = "044c4d813e04"
+from_fp = "2c8f3bb9de12"
+to_fp = "316bdb4276ae"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Group"
-from_fp = "5e4d9e45ba1a"
-to_fp = "b15121790b62"
+from_fp = "fe20969abd92"
+to_fp = "c18f04c67f19"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer0"
-from_fp = "81dcaab9d9b9"
-to_fp = "7d4a12efcd24"
+from_fp = "2d9ee9e18d9f"
+to_fp = "37e971da108c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer1"
-from_fp = "93f15d0a3f22"
-to_fp = "3cbe1a180f38"
+from_fp = "c6ce4794a88a"
+to_fp = "290a61a3223d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer10"
-from_fp = "f5eb0f2ad78e"
-to_fp = "b940b6b4bd96"
+from_fp = "c30dce7b8195"
+to_fp = "151cfec69d46"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer11"
-from_fp = "fa3b078afd72"
-to_fp = "e6bed84c30b8"
+from_fp = "777e9425eed2"
+to_fp = "38abd8e0fc95"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer2"
-from_fp = "02aac260cf51"
-to_fp = "ecc2513df012"
+from_fp = "60622de2d1ef"
+to_fp = "3642d5114c66"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer3"
-from_fp = "8514b2b0c2f7"
-to_fp = "08c66600720e"
+from_fp = "0bdb2dcb141b"
+to_fp = "c673b1230d00"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer3A"
-from_fp = "4993ec152ca8"
-to_fp = "c6ba076192b8"
+from_fp = "41cd60db2ffb"
+to_fp = "8963ce0a4d17"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer4"
-from_fp = "a818c8bc4911"
-to_fp = "72dae8746cf4"
+from_fp = "3a4a5643cd98"
+to_fp = "4ec7d9db98a7"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer5"
-from_fp = "d16a5e50276f"
-to_fp = "673892044f79"
+from_fp = "68d4a4dba4ad"
+to_fp = "279ed94da495"
 fp_rule = 1
 kind = "strengthened"
 note = "Supplier derived-series criterion now for geometrically reduced G over any field (was reduced, alg. closed), covering a target here; a perfect-field supplier widened."
 
 [[section]]
 key = "ReductiveGroups.Layer5P"
-from_fp = "07d8e1c1f156"
-to_fp = "ce12c31efaf0"
+from_fp = "6840946bb106"
+to_fp = "432f77ef9c5c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer6"
-from_fp = "85dd391b0a37"
-to_fp = "ba19a23150ac"
+from_fp = "0ccde94e923f"
+to_fp = "fda78639662a"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer6A"
-from_fp = "7abafc8647db"
-to_fp = "75206f715408"
+from_fp = "acf5c702ecaf"
+to_fp = "776b59a8afeb"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer6B"
-from_fp = "8c6d739862f9"
-to_fp = "72b0cbfb0fee"
+from_fp = "5ee786a902be"
+to_fp = "39c3d5c1054f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7"
-from_fp = "3c1d131dbe96"
-to_fp = "b2faff650d7a"
+from_fp = "4390e91864cc"
+to_fp = "b3faaeb1ec3f"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7C"
-from_fp = "6b7c88b51d5e"
-to_fp = "26275036382d"
+from_fp = "a17d9f9e1b59"
+to_fp = "a0dd369600ed"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7a"
-from_fp = "17ee99c42b90"
-to_fp = "6040d5f81cc3"
+from_fp = "ea326a723a77"
+to_fp = "d6d13275c8bb"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7b"
-from_fp = "cf235d21e272"
-to_fp = "9506d81b6e4a"
+from_fp = "cfb2e52680cc"
+to_fp = "3970e6fdce9c"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7c"
-from_fp = "bd378315b957"
-to_fp = "080f51f3f5ed"
+from_fp = "441f7bed4a30"
+to_fp = "abe53a42a596"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7d"
-from_fp = "8532dfcd5ac6"
-to_fp = "6a25d8a7b49b"
+from_fp = "c5b061347678"
+to_fp = "3931c88367be"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7e"
-from_fp = "bd0f2d9289cc"
-to_fp = "17b73459b2ba"
+from_fp = "2dce8cb43078"
+to_fp = "622d27e0cab6"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7f"
-from_fp = "47ed5d943fc9"
-to_fp = "1be80fd50247"
+from_fp = "9402370cc085"
+to_fp = "fbdbf7ecef99"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7h"
-from_fp = "86cef56ac517"
-to_fp = "f814b109ebf6"
+from_fp = "94662894b879"
+to_fp = "46f8df0d89e3"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer7i"
-from_fp = "becc3a9a7348"
-to_fp = "b92615ca4fec"
+from_fp = "635791af3349"
+to_fp = "9592b5695652"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer8"
-from_fp = "a15fb04488a2"
-to_fp = "d06f9a933a76"
+from_fp = "623d9c57e67b"
+to_fp = "50e3041edf01"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer9"
-from_fp = "0a40a0935e57"
-to_fp = "42fb3ab0e35a"
+from_fp = "95e93debb189"
+to_fp = "62f440a61ffe"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer9D"
-from_fp = "386f23bd5b1a"
-to_fp = "45ed88b29000"
+from_fp = "528421723c24"
+to_fp = "c3c584e01d24"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.Layer9E"
-from_fp = "be2954f668e4"
-to_fp = "6b271e86147d"
+from_fp = "32c28181f92d"
+to_fp = "34e9d9bbaece"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.The"
-from_fp = "817db9fad67b"
-to_fp = "9d3f702ee9ee"
+from_fp = "9c7101e892f5"
+to_fp = "1541fea91f97"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
 
 [[section]]
 key = "ReductiveGroups.l2"
-from_fp = "893bce0712cc"
-to_fp = "730a60b4bb2d"
+from_fp = "b9086918ce2e"
+to_fp = "44132039b23d"
 fp_rule = 1
 kind = "editorial"
 note = "Opening From Tau Ceti list moves the GeneralLinear/Polynomial.lean locator to Polynomial/Basic.lean; nothing this unit states or uses changed."
