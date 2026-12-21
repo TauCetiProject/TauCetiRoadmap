@@ -222,7 +222,7 @@ section GromovHyperbolicGroups
 variable {X : Type*} [PseudoMetricSpace X]
 
 /-- CoarseGeometryOfGroupsDictionary §3.1 (copied): Gromov's inequality with constant `δ`, with
-Mathlib's Gromov product, base point first. The name follows mathlib4#43723. -/
+Mathlib's Gromov product, base point first. -/
 def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ x y z w : X, min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z
 
@@ -264,8 +264,8 @@ instance {G ι : Type*} [Group G] (P : Group.Generators G ι) : NormedGroup (Wor
 def WordMetric.ofGroup {G ι : Type*} [Group G] (P : Group.Generators G ι) : G ≃* WordMetric P :=
   MulEquiv.refl G
 
-/-- README Conventions: the word metric hyperbolicity of a generating family, the body of
-`Group.Generators.IsHyperbolicWith` in mathlib4#44339. -/
+/-- README Conventions and CoarseGeometryOfGroupsDictionary §4.1: Gromov hyperbolicity of the
+word metric of a generating family. -/
 def IsHyperbolicWithGenerators {G ι : Type*} [Group G] (P : Group.Generators G ι) (δ : ℝ) :
     Prop :=
   IsHyperbolicWith (WordMetric P) δ

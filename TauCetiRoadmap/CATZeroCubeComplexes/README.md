@@ -44,17 +44,17 @@ The headline theorems are these.
 
 The definitions of cube complexes, links, combinatorial maps, local isometries, nonpositive
 curvature, CAT(0) cube complexes, the cubical metrics and hyperplanes are those
-of PolyhedralAndCubicalComplexesDictionary; Layer 0 below states the parts this roadmap uses.
+of PolyhedralAndCubicalComplexesDictionary; Layer 0 below records the vocabulary and prerequisites.
 CATZeroSpacesPartII proves that the Euclidean metric of a CAT(0) cube complex is CAT(0),
 which is the metric side of the theory. This roadmap does the combinatorial side and needs that
 result only to compare the two. CoarseGeometryOfGroupsDictionary supplies hyperbolic groups, their
-boundaries and quasiconvex subgroups, and Layer 0 states the results on them that this roadmap
-uses, whose home is GromovHyperbolicGroups. FreeGroupsAndLimitGroups supplies the trees of
+boundaries and quasiconvex subgroups; GromovHyperbolicGroups supplies their geometric theory.
+FreeGroupsAndLimitGroups supplies the trees of
 Bass–Serre theory as the one-dimensional examples. The roadmaps on special cube complexes, cubical
 hierarchies, relative cubulation and the virtual specialness of hyperbolic groups build on this one.
 
-Layer 0 states the basic theory of cube complexes and of hyperbolic groups that the later layers
-use. Layer 1 develops median graphs. Layer 2 builds disc diagrams over cube complexes, the tool of
+Layer 0 fixes the vocabulary and supplier inputs for cube complexes and hyperbolic groups. Layer 1
+develops median graphs. Layer 2 builds disc diagrams over cube complexes, the tool of
 Sageev's proofs. Layer 3 proves the hyperplane theorems and that 1-skeleta of CAT(0) cube complexes
 are median, and Layer 4 the converse, through cube completions. Layer 5 treats convex subcomplexes,
 local isometries, convex hulls and the cubical barycentric subdivision. Layer 6 builds wallspaces
@@ -74,7 +74,7 @@ examples.
   `CubeComplex.IsNonpositivelyCurved`, `CubeComplex.IsCAT0`). Cubes are unit cubes `[0,1]^k`. No
   finiteness, local finiteness or dimension bound is assumed unless a statement says so. The
   dimension of a cube complex is `CubeComplex.dimension`, valued in `ℕ∞`. "Local isometry" of cube
-  complexes always means the combinatorial notion of that §6.3; the metric notion is that
+  complexes always means the combinatorial notion of §0.2; the metric notion is that
   of CATZeroSpacesPartII §9.4.
 - **The vertex graph and its metric.** For a cube complex X, `X⁰` is its set of vertices and the
   *vertex graph* `Γ(X)` is the simple graph on `X⁰` whose edges join the two ends of an edge of X
@@ -131,10 +131,9 @@ examples.
 
 ## Layer 0: cube complexes and hyperbolic groups
 
-The later layers use the basic theory of cube complexes, whose home is
-PolyhedralAndCubicalComplexesDictionary, and results on hyperbolic groups and their quasiconvex
-subgroups, whose home is GromovHyperbolicGroups. This layer states the parts used, each section in
-the generality of its subject and naming the roadmap and the layers whose subject it is.
+The later layers use the cube-complex theory of PolyhedralAndCubicalComplexesDictionary and the
+geometric group theory of GromovHyperbolicGroups. This layer fixes the vocabulary and records the
+numbered supplier inputs used below.
 `Suggested.lean` copies the definitions of §§0.1–0.3 from the `Suggested.lean` of
 PolyhedralAndCubicalComplexesDictionary, and `IsHyperbolicWith`, `ConvergesAtInfinity`,
 `BoundaryRel`, `GromovBoundary`, `GromovBoundary.mk`, `IsQuasiconvex`, `WordMetric` with its
@@ -159,27 +158,10 @@ and *squares* are the images of the cubes of dimension 0, 1 and 2; its *1-skelet
 if every cube embeds and two cubes meet, if at all, in a face of each. A subcomplex L′ of a
 simplicial complex L is *full* if every simplex of L whose vertices lie in L′ lies in L′, and L is
 *flag* if every finite nonempty set of pairwise adjacent vertices spans a simplex (HW08, Definitions
-2.1 and 2.9). Prove, or take from the sources cited:
-
-- the images of the relative interiors of the faces of the cubes are the open cells of a CW
-  structure on `X.Space` (Mathlib `Topology.CWComplex`) whose n-skeleton is the union of the cubes
-  of dimension at most n (HW08, Definition 2.1, builds cube complexes as CW complexes); so the space
-  is Hausdorff, every compact subset meets finitely many open cells (Tau Ceti
-  `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`), and the inclusion of `X²` induces
-  an isomorphism of fundamental groups at every vertex, paths compressing into the 1-skeleton and
-  homotopies of paths into the 2-skeleton (Tau Ceti `TauCeti.exists_path_homotopic_skeletonLT`,
-  `TauCeti.exists_homotopicRel_skeletonLT_finrank`);
-- *attaching 2-cells*: if Y is obtained from a path-connected space X by attaching 2-cells along
-  loops at a point x (Tau Ceti `TauCeti.TwoCellAttachment`), the inclusion induces a surjection
-  `π₁(X, x) → π₁(Y, x)` (Tau Ceti `TauCeti.TwoCellAttachment.surjective_map_incl`) whose kernel is
-  the normal closure of the classes of the loops: the relations half of van Kampen's theorem (Tau
-  Ceti `TauCeti.ker_vanKampenLift`, `TauCeti.ker_vanKampenWideLift`), applied to a neighbourhood
-  of X that retracts onto it and to neighbourhoods of the cells, whose open parts are simply
-  connected (`TauCeti.TwoCellAttachment.isSimplyConnected_image_cell`);
-- up to the choice of the index family, the cube complexes of dimension at most 2 are the Tau Ceti
-  `TauCeti.PolygonalComplex`es all of whose faces have four sides, the 1-skeleton being a Tau Ceti
-  `TauCeti.SerreGraph`; full subcomplexes of flag complexes are flag, and so are joins of flag
-  complexes.
+2.1 and 2.9). Use
+PolyhedralAndCubicalComplexesDictionary §§3.3–3.4 and 4.1 for the CW structure, skeletal
+compression, flag and full subcomplexes, and the comparison with polygonal complexes. For 2-cell
+attachments use the pinned van Kampen declarations in the Tau Ceti supplier contract below.
 
 **Checks.**
 
@@ -190,10 +172,8 @@ simplicial complex L is *full* if every simplex of L whose vertices lie in L′ 
 - The 4-cycle is a flag complex, and the boundary of a 2-simplex, three pairwise joined vertices
   spanning no 2-simplex, is not.
 
-This section belongs to PolyhedralAndCubicalComplexesDictionary, Layers 3 and 4, and its statement
-on attaching 2-cells to AlgebraicTopology, Layer 1.
-
-*Needs:* Mathlib `EuclideanSpace`, `IsometryEquiv`, `Topology.CWComplex`, `FundamentalGroup`,
+*Needs:* PolyhedralAndCubicalComplexesDictionary §§3.3–3.4, 4.1; Mathlib `EuclideanSpace`,
+`IsometryEquiv`, `Topology.CWComplex`, `FundamentalGroup`,
 `Subgroup.normalClosure`; Tau Ceti `TauCeti.TwoCellAttachment`,
 `TauCeti.TwoCellAttachment.surjective_map_incl`,
 `TauCeti.TwoCellAttachment.isSimplyConnected_image_cell`, `TauCeti.ker_vanKampenLift`,
@@ -218,16 +198,9 @@ and Y, a *local isometry* if it is an immersion and the image of every vertex li
 subcomplex (§0.1). A subcomplex is *locally convex* if its inclusion is a local isometry, and an
 *automorphism* is a combinatorial map with a combinatorial inverse (HW08, Definitions 2.1 and 2.9).
 A *cubical action* of a group G on X is a homomorphism `G →* Equiv.Perm X.Space` whose values are
-combinatorial maps, hence automorphisms. Prove, or take from the sources cited:
-
-- the vertices of `Link(x)` are the oriented edges starting at x;
-- composites of combinatorial maps, immersions, coverings and local isometries are maps of the same
-  kind, and coverings between simple cube complexes are local isometries;
-- *covering spaces*: if `q : Y → X.Space` is a covering map (Mathlib `IsCoveringMap`), each cube of
-  X, being convex, has exactly one lift through each point of Y over one of its points (Tau Ceti
-  `IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`); with these lifts as cubes Y is a cube
-  complex, q is a covering in the sense above, and every homeomorphism g of Y with `q ∘ g = q` is an
-  automorphism.
+combinatorial maps, hence automorphisms. Use
+PolyhedralAndCubicalComplexesDictionary §§5.2, 6.3 and 7.4 for vertex links, composition, lifted
+cubical structures on covering spaces, deck transformations and cubical actions.
 
 **Checks.**
 
@@ -239,10 +212,8 @@ combinatorial maps, hence automorphisms. Prove, or take from the sources cited:
   immersion, and not a local isometry: at a corner the two germs of the 4-cycle span an edge of the
   link of the square and none of the link of the 4-cycle, so the image is not full.
 
-This section belongs to PolyhedralAndCubicalComplexesDictionary, Layers 5 and 6, and its
-definition of cubical actions to its Layer 7.
-
-*Needs:* §0.1; Mathlib `IsCoveringMap`, `Equiv.Perm`, `MonoidHom`; Tau Ceti
+*Needs:* §0.1; PolyhedralAndCubicalComplexesDictionary §§5.2, 6.3, 7.4;
+Mathlib `IsCoveringMap`, `Equiv.Perm`, `MonoidHom`; Tau Ceti
 `IsCoveringMap.existsUnique_continuousMap_lifts_of_convex`.
 
 ### 0.3 Nonpositively curved and CAT(0) cube complexes
@@ -253,20 +224,9 @@ and its space is simply connected (Mathlib `SimplyConnectedSpace`, which include
 so nonemptiness) (HW08, Definition 2.1). No local finiteness or dimension bound is assumed. Read
 through corners, NPC says that the germs of a corner in two distinct directions are distinct, that
 two corners with the same germs give the same simplex, and that a finite nonempty set of germs any
-two of which are germs of one corner is the set of germs of one corner. Prove, or take from the
-sources cited:
-
-- NPC cube complexes are simple; a simple cube complex with a local isometry to an NPC one is NPC,
-  its vertex links being isomorphic to full subcomplexes of flag complexes (HW08, Lemma 2.11 (1));
-- *products*: the vertex link of `(x, y)` in `X × Y` is the join of those of x and y, so products of
-  NPC cube complexes are NPC, and products of CAT(0) cube complexes are CAT(0), a path or a homotopy
-  of paths in the product lying in the product of two finite subcomplexes (§0.1);
-- *universal covers*: a connected NPC cube complex X is locally path connected and semilocally
-  simply connected, being a CW complex (§0.1), so it has a universal cover (Tau Ceti
-  `TauCeti.UniversalCover`, a covering by `TauCeti.UniversalCover.isCoveringMap` and simply
-  connected by `TauCeti.UniversalCover.simplyConnectedSpace`); with the lifted cubes of §0.2 it is a
-  CAT(0) cube complex whose vertex links are those of X, on which `π₁(X, x)` acts freely by
-  automorphisms.
+two of which are germs of one corner is the set of germs of one corner. Use
+PolyhedralAndCubicalComplexesDictionary §§7.1–7.2 for simplicity, products, preservation of NPC
+under combinatorial local isometries, and the CAT(0) universal cover with its deck action.
 
 **Checks.**
 
@@ -276,9 +236,8 @@ sources cited:
 - Every 1-dimensional cube complex is NPC, its links being discrete; the infinite-valence star is a
   CAT(0) cube complex, and the one-edge loop is NPC and not CAT(0).
 
-This section belongs to PolyhedralAndCubicalComplexesDictionary, Layer 7.
-
-*Needs:* §§0.1, 0.2; Mathlib `SimplyConnectedSpace`, `IsCoveringMap`; Tau Ceti
+*Needs:* §§0.1, 0.2; PolyhedralAndCubicalComplexesDictionary §§7.1–7.2;
+Mathlib `SimplyConnectedSpace`, `IsCoveringMap`; Tau Ceti
 `TauCeti.UniversalCover`, `TauCeti.UniversalCover.isCoveringMap`,
 `TauCeti.UniversalCover.simplyConnectedSpace`.
 
@@ -304,9 +263,8 @@ equivalent for two-sided hyperplanes, used here for every hyperplane):
   reverse of e₂ do;
 - H₁ ≠ H₂ *inter-osculate* if they cross, containing two midcubes of one cube, and osculate.
 
-Prove: every midcube lies in exactly one hyperplane; osculation at `(v; e₁, e₂)` says that e₁ and e₂
-are distinct vertices of `Link(v)` not joined by an edge (§0.2); a self-osculation of a two-sided
-hyperplane is direct or indirect and not both.
+Use PolyhedralAndCubicalComplexesDictionary §§8.1–8.2 for the midcube complex, the
+hyperplane–wall correspondence and the link description of osculation.
 
 **Checks.**
 
@@ -319,9 +277,8 @@ hyperplane is direct or indirect and not both.
   make a parallel to ā, so the hyperplane dual to a is one-sided and directly self-osculates at
   `(v; a, ā)`.
 
-This section belongs to PolyhedralAndCubicalComplexesDictionary, Layer 8.
-
-*Needs:* §§0.1, 0.2; Mathlib `connectedComponent`.
+*Needs:* §§0.1, 0.2; PolyhedralAndCubicalComplexesDictionary §§8.1–8.2;
+Mathlib `connectedComponent`.
 
 ### 0.5 Salvetti complexes and special cube complexes
 
@@ -330,20 +287,9 @@ The *Salvetti complex* `S_Γ` of a simple graph Γ has one cube `[0,1]^σ` for e
 glued to `[0,1]^(σ ∖ {s})` by forgetting `x_s`; it has one vertex v and one loop for each vertex of
 Γ (HW08, §2.3, where it is `ART(Γ)`). A cube complex is *special* if it is NPC, every hyperplane is
 embedded and two-sided, no hyperplane directly self-osculates and no two hyperplanes inter-osculate
-(§0.4); for NPC complexes these are the conditions HW08, Definition 3.2, calls A-special. Prove, or
-take from the sources cited:
-
-- the vertices of the link of v are `s⁺` and `s⁻` for the vertices s of Γ, a set of them spanning a
-  simplex exactly when their underlying vertices are distinct and form a clique; it is flag, so
-  `S_Γ` is NPC (§0.3);
-- the 2-skeleton of `S_Γ` is a wedge of circles indexed by the vertices of Γ with one square
-  attached along a commutator of s and t for each edge `{s, t}`, so `π₁(S_Γ, v)` is the
-  right-angled Artin group `A_Γ`, presented by the vertices of Γ with the commutators of adjacent
-  ones as relators (§0.1), and its universal cover is a CAT(0) cube complex on which `A_Γ` acts
-  freely by automorphisms (§0.3);
-- `S_Γ` is special (HW08, Example 3.3 (2)): the edges of a cube carry distinct labels, the oriented
-  wall of an oriented loop is that loop alone, and the hyperplanes of s and t cross exactly when s
-  and t are adjacent, and osculate exactly when they are not.
+(§0.4); for NPC complexes these are the conditions HW08, Definition 3.2, calls A-special. Use
+PolyhedralAndCubicalComplexesDictionary §§9.2–9.3 for the Salvetti link, fundamental group and
+specialness, and its §7.2 for the universal cover and deck action.
 
 **Checks.**
 
@@ -352,91 +298,38 @@ take from the sources cited:
   group of rank n.
 - The Klein-bottle square is NPC and not special: the hyperplane dual to a is one-sided (§0.4).
 
-This section belongs to PolyhedralAndCubicalComplexesDictionary, Layer 9.
-
-*Needs:* §§0.1, 0.3, 0.4; Mathlib `PresentedGroup`, `FundamentalGroup`.
+*Needs:* §§0.1, 0.3, 0.4; PolyhedralAndCubicalComplexesDictionary §§7.2, 9.2–9.3;
+Mathlib `PresentedGroup`, `FundamentalGroup`.
 
 ### 0.6 Geometric actions, Cayley realizations and the Morse lemma
 
-Let G be a group with a finite generating family P and word metric `d_P`
-(CoarseGeometryOfGroupsDictionary §1.4). The *Cayley realization* `X_P` is the realization with
-unit edges of the Cayley graph of P: vertices the elements of G, and one edge of length 1 joining g
-and `g·(P i)` for each `g ∈ G` and each index i, the distance being the length of a shortest path.
-Prove, or take from the sources cited:
+For a finite generating family P of G, use the Cayley realization `X_P` of
+GromovHyperbolicGroups §1.3, the Švarc–Milnor lemma of its §1.2, and the segment, ray and line
+forms of the Morse lemma of its §3.2. Quasiconvexity in the word metric is compared with
+quasiconvexity in `X_P` by GromovHyperbolicGroups §8.1.
 
-- `X_P` is a proper geodesic metric space; its vertex set, with `d_P`, is isometrically embedded and
-  `1/2`-dense, and G acts on `X_P` by left multiplication geometrically
-  (CoarseGeometryOfGroupsDictionary §2.2); geodesics of `X_P` between vertices are edge paths
-  reading geodesic words;
-- *the Švarc–Milnor lemma* (DK18, Theorem 8.37): if G acts geometrically on a proper geodesic metric
-  space X, then G is finitely generated, and for every finite generating family and every `x ∈ X`
-  the orbit map `g ↦ g x` is a quasi-isometry (CoarseGeometryOfGroupsDictionary §1.2);
-- *the Morse lemma* (DK18, Theorem 11.40): there is `D(L, A, δ)` such that in every δ-hyperbolic
-  geodesic space each `(L, A)`-quasi-geodesic segment is at Hausdorff distance at most D from every
-  geodesic with the same endpoints; in a proper δ-hyperbolic geodesic space every quasi-geodesic ray
-  or bi-infinite quasi-geodesic is at Hausdorff distance at most D from a geodesic ray or a
-  bi-infinite geodesic (DK18, Lemma 11.105);
-- a subset Y of a geodesic space is *R-quasiconvex* if every geodesic between points of Y lies in
-  the closed R-neighbourhood of Y (DK18, Definition 11.47); a subgroup H is quasiconvex in the sense
-  of CoarseGeometryOfGroupsDictionary §4.2 iff it is a quasiconvex subset of `X_P` (DK18, Remark
-  11.128), by the first item.
-
-**Checks.**
-
-- For `ℤ` with the family `(1)`, `X_P` is the line `ℝ`; for `ℤ²` with the standard basis, the orbit
-  map of the translation action on `ℝ²` is `√2`-bi-Lipschitz from `d_P`, the `ℓ¹` metric.
-- An infinite group acting trivially on a point acts isometrically and coboundedly, not properly,
-  and its orbit map is no quasi-isometry: properness is needed in the Švarc–Milnor lemma.
-
-This section belongs to GromovHyperbolicGroups, Layers 1 to 3.
-
-*Needs:* CoarseGeometryOfGroupsDictionary §§1.2, 1.3, 1.4, 2.2, 3.1, 4.2; Mathlib `Group.FG`,
-`ProperSpace`; Tau Ceti `TauCeti.SerreGraph`.
+*Needs:* GromovHyperbolicGroups §§1.2–1.3, 3.2, 8.1;
+CoarseGeometryOfGroupsDictionary §§1.2–1.4, 2.2, 3.1, 4.2.
 
 ### 0.7 Boundaries and quasiconvex subgroups of hyperbolic groups
 
-Let G be a hyperbolic group with a finite generating family P, `∂G` the Gromov boundary of
-`(G, d_P)` with the topology of the bordification `G ⊔ ∂G` (CoarseGeometryOfGroupsDictionary §§3.2,
-4.3), and, for `S ⊆ G`, `ΛS` the set of points of `∂G` that are limits of sequences in S
-(Conventions). The *height* of a subgroup H is the largest n such that some n distinct left cosets
-`g₁H, …, gₙH` have `g₁Hg₁⁻¹ ∩ ⋯ ∩ gₙHgₙ⁻¹` infinite, and 0 when H is finite (HW09, Definition
-4.1). Prove, or take from the sources cited:
+Use GromovHyperbolicGroups §§4.1, 4.3–4.4 for geodesic representatives, boundary extensions and
+boundary cardinality; §6.1 for infinite-order elements; §§7.1–7.3 for convergence actions,
+infinite subgroups and their limit sets; and §§8.1–8.2, 9.1–9.2 for quasiconvex subgroups,
+intersections, geodesics with endpoints in their limit sets, and finite height. The boundary,
+bordification and convergence-action vocabulary use CoarseGeometryOfGroupsDictionary §§3.2,
+4.3 and 5.1.
 
-- *the boundary*: `∂G` is empty iff G is finite, and has otherwise two points or infinitely many
-  (DK18, Lemma 11.130); two distinct points of `∂G` are the ends of a bi-infinite geodesic of `X_P`
-  (DK18, Lemma 11.83); a quasi-isometry of proper geodesic hyperbolic spaces extends to a
-  homeomorphism of their boundaries (DK18, Theorem 11.108), so an orbit map of a geometric action
-  of G on a proper geodesic hyperbolic space Y identifies `∂G` with `∂Y`, G-equivariantly (§0.6);
-- *limit sets*: `ΛS` is closed in `∂G`, the bordification being first countable, `Λ(gS) = gΛS`, and
-  `ΛS` is empty when S is finite; for subgroups `H ≤ K`, `ΛH ⊆ ΛK` and ΛH is H-invariant;
-- *elements of infinite order*: for g of infinite order, `n ↦ gⁿ` is a quasi-isometric embedding of
-  `ℤ` in `(G, d_P)` (DK18, Remark 11.128), so by the Morse lemma (§0.6) `gⁿ` converges, as n tends
-  to `+∞` and to `−∞`, to two distinct points `g^{+∞}` and `g^{−∞}` of `∂G`, which g fixes, and
-  `Λ⟨g⟩ = {g^{+∞}, g^{−∞}}`;
-- every subgroup of G is finite, virtually infinite cyclic or contains a nonabelian free subgroup
-  (DK18, item 4 of the list after Problem 11.127); so every infinite subgroup contains an
-  element of infinite order, and every torsion subgroup is finite;
-- *convergence* (DK18, Theorem 11.132): if `∂G` has at least three points, G acts on
-  the space of triples of distinct points of `∂G` properly discontinuously and with compact
-  quotient, a uniform convergence action (CoarseGeometryOfGroupsDictionary §5.1);
-- *quasiconvex subgroups*: a quasiconvex H is finitely generated and undistorted
-  (CoarseGeometryOfGroupsDictionary §4.2); the intersections `H ∩ g₂Hg₂⁻¹ ∩ ⋯ ∩ gⱼHgⱼ⁻¹` are
-  quasiconvex (Agol, Remark A.6); H has finite height (HW09, Lemma 4.4;
-  Agol, Corollary A.33); and every bi-infinite geodesic of `X_P` with both ends in ΛH lies within a
-  bounded distance of H (AGM, proof of Lemma 5.13).
+For wall halfspaces one also needs limit sets of arbitrary subsets, extending the subgroup
+statements of GromovHyperbolicGroups §7.3. Let G be a hyperbolic group with a finite generating
+family P. For `S ⊆ G`, prove that its sequential limit set ΛS
+(Conventions) is `closure(S) ∩ ∂G` in the bordification; hence it is closed in `∂G`, satisfies
+`Λ(gS) = gΛS`, is empty for finite S, and is monotone in S. Route: the boundary neighbourhoods
+of CoarseGeometryOfGroupsDictionary §3.2 have a countable base, and left translations extend to
+homeomorphisms of the bordification. In particular ΛH is H-invariant for every subgroup H.
 
-**Checks.**
-
-- For `ℤ`, `∂ℤ = {+∞, −∞}`, and `2ℤ` has the same limit set; for `D∞`, the reflections exchange the
-  two boundary points while the translations, of infinite order, fix both.
-- In `FreeGroup (Fin 2)`, `⟨a⟩` is quasiconvex with `Λ⟨a⟩ = {a^{+∞}, a^{−∞}}` and height 1, since
-  `⟨a⟩ ∩ g⟨a⟩g⁻¹` is trivial for `g ∉ ⟨a⟩`; the normal closure N of a is not finitely generated,
-  hence not quasiconvex, and has infinite height, being an infinite normal subgroup of infinite
-  index: any number of distinct cosets `gN` have the intersection N of their conjugates.
-
-This section belongs to GromovHyperbolicGroups, Layers 4 and 6 to 9.
-
-*Needs:* §0.6; CoarseGeometryOfGroupsDictionary §§3.2, 4.1, 4.2, 4.3, 5.1; Mathlib `Subgroup`.
+*Needs:* §0.6; GromovHyperbolicGroups §§4.1, 4.3–4.4, 6.1, 7.1–7.3, 8.1–8.2, 9.1–9.2;
+CoarseGeometryOfGroupsDictionary §§3.2, 4.1–4.3, 5.1.
 
 ## Layer 1: median graphs
 
@@ -798,8 +691,10 @@ Let X be a CAT(0) cube complex. Prove (proved here):
   isomorphic to the product of H with an edge (§3.1);
 - the *combinatorial convex hull* of a set of vertices is the full subcomplex on its hull (§1.3);
 - *comparison with the metric*: in finite dimension, a convex subcomplex is convex for `d₂`
-  (by CATZeroSpacesPartII §9.4, its inclusion is a metric local isometry, and a connected subset
-  whose inclusion is a local isometry into a CAT(0) space is convex, CATZeroSpacesPartII §7.1).
+  (for a nonempty subcomplex, CATZeroSpacesPartII §9.4 gives completeness of its intrinsic
+  length metric and makes its inclusion a metric local isometry; CATZeroSpacesPartII §7.1
+  applies to these complete connected NPC length spaces and gives convex image, since both
+  spaces are simply connected).
 
 Route: a convex vertex set S spans an induced subgraph of `Γ(X)` with the distances of `Γ(X)` (the
 geodesics between points of S stay in S), which is therefore median; every subgraph of it
@@ -990,8 +885,8 @@ exactly one wall (`Wallspace.dualGraph`). Prove:
 - the hyperplanes of `C(X)` correspond to the nonvacuous walls of X (a 0-cube orients a vacuous wall
   towards X, HW, after Proposition 3.8), and two hyperplanes cross iff the walls are transverse; so
   the dimension of `C(X)` is the supremum of the sizes of finite families of pairwise transverse
-  walls (HW, Corollary 3.13), and maximal cubes correspond to finite maximal families of pairwise
-  transverse walls (HW, Proposition 3.14);
+  nonvacuous walls (HW, §3.3, independent walls and Remark 3.12), and maximal cubes correspond to
+  finite maximal families of pairwise transverse nonvacuous walls (HW, Proposition 3.14);
 - *canonical cubes*: each `x ∈ X` determines the cube `c_x` of the walls it betwixts (HW, Definition
   3.6), a 0-cube `σ_x` when every wall is a partition, and the hyperplanes separating `c_x` from
   `c_y` are the walls separating x from y, so their number is `#(x, y)` (HW, proof of Theorem 5.2);
@@ -1002,6 +897,9 @@ exactly one wall (`Wallspace.dualGraph`). Prove:
 
 **Checks.**
 
+- On `X = {x}` with the single vacuous wall `{∅, X}`, the only coherent orientation chooses X.
+  The dual is a point, of dimension 0; the only family of nonvacuous walls is empty, of size 0,
+  and it corresponds to the unique maximal cube, a vertex.
 - The wallspace of `ℝ²` in §6.1 has dual cube complex the square tiling.
 - HW, Proposition 3.8, remark: two copies of the partition `({u}, {v})` of `{u, v}` violate (3), and
   the 0-cubes would form two components.
@@ -1698,23 +1596,25 @@ finite dimension (Layer 8); the cubulation of hyperbolic groups by quasiconvex w
 packing of quasiconvex subgroups, the Bergeron–Wise criterion and convex cores (Layer 9); and the
 examples of Layer 10, including the Davis complex of a right-angled Coxeter group.
 
-Layer 0 states, in their own generality, the parts of the theories of cube complexes and of
-hyperbolic groups that the later layers use, and this roadmap does not own them: §§0.1–0.5 belong
-to PolyhedralAndCubicalComplexesDictionary, the statement of §0.1 on attaching 2-cells to
-AlgebraicTopology, and §§0.6–0.7 to GromovHyperbolicGroups, which carry the full theories.
+Layer 0 records vocabulary and prerequisites. Its cube-complex theory is supplied by
+PolyhedralAndCubicalComplexesDictionary §§3.3–3.4, 4.1, 5.2, 6.3, 7.1–7.4, 8.1–8.2 and 9.2–9.3;
+its hyperbolic-group results by the sections of GromovHyperbolicGroups listed in §§0.6–0.7 above.
+These are supplier results, not targets of this roadmap; §0.7 adds the limit-set facts for
+arbitrary subsets needed for wall halfspaces. The 2-cell attachment input uses Tau Ceti's van
+Kampen API.
 
 Stated elsewhere and used here, not restated:
 
-- the ℓ¹ and ℓ² metrics of cube complexes, property FW, and the theory of cube complexes beyond
-  §§0.1–0.5: PolyhedralAndCubicalComplexesDictionary;
+- the ℓ¹ and ℓ² metrics of cube complexes and property FW:
+  PolyhedralAndCubicalComplexesDictionary §§7.3–7.4;
 - that the ℓ² metric of a CAT(0) cube complex is CAT(0), the link condition and the metric
   comparison of local isometries: CATZeroSpacesPartII §9.4;
 - hyperbolic isometries of CAT(0) spaces, their axes and the visual boundary: CATZeroSpacesPartII
   §§10.1, 10.2 and 12.1; nearest-point projections onto convex sets: CATZeroSpaces §3.3;
 - quasi-isometries, word metrics, geometric actions, hyperbolic groups, quasiconvex subgroups, the
   boundary and convergence actions as definitions: CoarseGeometryOfGroupsDictionary;
-- the theory of hyperbolic groups and their quasiconvex subgroups beyond §§0.6–0.7:
-  GromovHyperbolicGroups;
+- geometric actions, stability of quasi-geodesics, the boundary theory and quasiconvex subgroups:
+  GromovHyperbolicGroups §§1.2–1.3, 3.2, 4.1, 4.3–4.4, 6.1, 7.1–7.3, 8.1–8.2 and 9.1–9.2;
 - trees and Bass–Serre theory: FreeGroupsAndLimitGroups Layer 4;
 - geometric and cohomological dimension of groups, and `cd_R G ≤ gd G`: FinitenessAndDualityOfGroups
   §§5.1–5.2;
@@ -1775,7 +1675,10 @@ groups, which this roadmap does not touch.
   `TauCeti/Combinatorics/PolygonalComplex/SurfaceModel.lean`; §§2.1, 2.2, 10.4.
 - `TauCeti.finite_setOf_nonempty_inter_openCell_of_isCompact`,
   `ContinuousMap.IsWeakHomotopyEquivalence.homotopyEquiv`, `TauCeti.IsAspherical`; §§4.3, 7.2.
-- `TauCeti.TwoCellAttachment`, `TauCeti.TwoCellAttachment.surjective_map_incl`,
+- For a path-connected space with 2-cells attached along based loops, the induced map of
+  fundamental groups is surjective with kernel the normal closure of the loop classes, by
+  van Kampen applied to a neighbourhood retracting onto the original space and neighbourhoods
+  of the cells with simply connected interiors. Use `TauCeti.TwoCellAttachment`, `TauCeti.TwoCellAttachment.surjective_map_incl`,
   `TauCeti.TwoCellAttachment.isSimplyConnected_image_cell`, `TauCeti.ker_vanKampenLift`,
   `TauCeti.ker_vanKampenWideLift`, `TauCeti.exists_path_homotopic_skeletonLT`,
   `TauCeti.exists_homotopicRel_skeletonLT_finrank`,
@@ -1785,6 +1688,25 @@ groups, which this roadmap does not touch.
 - `TauCeti.HasHaagerupProperty`, `Matrix.condNegSemidef_sq_norm_sub`,
   `Matrix.CondNegSemidef.posSemidef_cexp_neg_mul`,
   `not_hasHaagerupProperty_semidirectProduct_slTwo`; §7.3.
+
+### From TauCetiRoadmap.PolyhedralAndCubicalComplexesDictionary
+
+- §§3.3–3.4 and 4.1: CW structures, skeletal compression, flag and full subcomplexes, cube
+  complexes and their comparison with polygonal complexes; §0.1.
+- §§5.2, 6.3 and 7.4: vertex links, combinatorial maps, coverings and cubical actions; §0.2.
+- §§7.1–7.2: NPC and CAT(0) cube complexes, products, local isometries and universal covers; §0.3.
+- §§8.1–8.2: hyperplanes, walls, carriers and their pathologies; §0.4.
+- §§7.2 and 9.2–9.3: Salvetti complexes, their fundamental groups, universal covers and
+  specialness; §0.5.
+- §7.3: the cubical metrics and agreement of the vertex metric with graph distance; Conventions.
+
+### From TauCetiRoadmap.GromovHyperbolicGroups
+
+- §§1.2–1.3, 3.2 and 8.1: Švarc–Milnor, Cayley realizations, the Morse lemma and the comparison
+  of word-metric and geodesic quasiconvexity; §0.6.
+- §§4.1, 4.3–4.4 and 6.1: the boundary, its functoriality and infinite-order elements; §0.7.
+- §§7.1–7.3, 8.1–8.2 and 9.1–9.2: convergence actions, infinite subgroups, limit sets,
+  quasiconvex intersections, geodesics between limit points and finite height; §0.7.
 
 ### From TauCetiRoadmap.CATZeroSpacesPartII
 
