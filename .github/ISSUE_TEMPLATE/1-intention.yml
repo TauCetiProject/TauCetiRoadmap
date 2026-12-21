@@ -262,6 +262,7 @@ body:
         - CurvesOverFiniteFields
         - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
+        - CyclotomicHeckeAlgebras
         - CyclotomicPolynomialsAndMahlerMeasure
         - DAHAQuantumInvariants
         - DGAInfinity
@@ -269,6 +270,7 @@ body:
         - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
+        - DecoratedRadoGroups
         - DefectOfValuedFields
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
@@ -449,6 +451,7 @@ body:
         - GSp4NonregularModularityLifting
         - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
+        - GaloisCharacterizationOfPadicallyClosedFields
         - GaloisSectionsPadicPeriodMaps
         - GammaBetaAndLaplaceIntegralsOnMatrixCones
         - GanGrossPrasadUnitaryGroups
@@ -713,6 +716,7 @@ body:
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
         - MarkovDiffusionOperators
+        - MarkovProcesses
         - MarkovRandomFieldsAndAutoModels
         - MartingaleCentralLimitTheorem
         - MassFormula
@@ -1178,6 +1182,7 @@ body:
         - SurfaceBundlesAndMappingClassGroupsOfSpheres
         - SurfaceGroupCharacterVarieties
         - SurfacesInFourManifolds
+        - SurgeryTheory
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
