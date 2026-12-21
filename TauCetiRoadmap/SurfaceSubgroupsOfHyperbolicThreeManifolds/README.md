@@ -245,8 +245,9 @@ least two points, the *convex hull* `CH(A) ⊆ ℍ³` is the intersection of the
 - `CH(A)` is closed and convex, contains every geodesic with both ends in `A`, and its closure in
   `ℍ³ ∪ Ĉ` meets `Ĉ` exactly in `A`; `CH(gA) = g CH(A)` for `g ∈ PSL(2, ℂ)`; for a closed round disc
   `N ⊆ Ĉ ∖ A`, `CH(A)` lies in the closed half-space complementary to the open half-space over `N`;
-- *boundary*: `∂CH(A)` is a complete hyperbolic surface in its path metric (Thurston's notes, §8.5,
-  the paragraph before Proposition 8.5.1); when `A` is a Jordan curve that is not a round circle,
+- *boundary*: when `A` is not contained in a round circle, `∂CH(A)` is a complete hyperbolic
+  surface in its path metric (Thurston's notes, §8.5, the paragraph before Proposition 8.5.1, which
+  says it for every closed `A`); when `A` is a Jordan curve that is not a round circle,
   `CH(A)` has nonempty interior, and its boundary in `ℍ³` is the boundary sphere of the convex body
   it spans in the projective model minus `A`, so it has two components, one facing each component
   of `Ĉ ∖ A`;
@@ -271,7 +272,9 @@ least two points, the *convex hull* `CH(A) ⊆ ℍ³` is the intersection of the
   for `A = {0, ∞}`, it is the vertical axis over `0` and `r(w, t) = (0, √(|w|² + t²))`, the value
   of `s > 0` minimizing `cosh d((w, t), (0, s)) = 1 + (|w|² + (t − s)²)/(2ts)`.
 - `CH(A)` of three points is the ideal triangle they span, with empty interior, as is `CH(A)` for
-  every `A` contained in a round circle.
+  every `A` contained in a round circle. So the boundary item needs its hypothesis: for
+  `A = {0, ∞}` the boundary of `CH(A)` in `ℍ³` is the axis itself, a line, and for three points it
+  is an ideal triangle, a surface with geodesic boundary.
 
 ### 0.4 Cusps, finite generation and geometric finiteness
 
@@ -303,13 +306,13 @@ HomogeneousDynamicsOnHyperbolicManifolds Layers 1 and 4. Prove:
   stabilizers of the bounded parabolic points, are the maximal parabolic subgroups of `Γ`; so
   geometric finiteness is preserved by every homeomorphism of `Ĉ` conjugating `Γ` to a Kleinian
   group. For non-elementary `Γ` it is equivalent to each of the following (Kapovich–Liu, Theorem
-  1.4, Bowditch's characterizations): (2) the part of `CH(Λ(Γ))` outside a `Γ`-invariant family of
+  1.4, Bowditch's characterizations): (3) the part of `CH(Λ(Γ))` outside a `Γ`-invariant family of
   disjoint open horoballs at the parabolic fixed points is compact modulo `Γ`; (4) for some `η > 0`
   the `η`-neighbourhood of `CH(Λ(Γ))` has finite volume modulo `Γ`, and the orders of the finite
   subgroups of `Γ` are bounded;
 - consequences: a torsion-free lattice is geometrically finite, by (4); a geometrically finite `Γ`
   with `Λ(Γ) ≠ Ĉ` has infinite covolume (§0.2); a finitely generated non-elementary Fuchsian group
-  is geometrically finite by (2), its convex hull in `ℍ³` being its Nielsen core in the vertical
+  is geometrically finite by (3), its convex hull in `ℍ³` being its Nielsen core in the vertical
   plane `ℍ²`, compact modulo the group after removing finitely many cusp horodiscs
   (FuchsianOrbifoldsPartII §0.3), and so is every torsion-free quasi-Fuchsian group, a
   quasiconformal conjugate of a finitely generated Fuchsian group of the first kind (§0.2); and a
@@ -370,13 +373,13 @@ These statements belong in GeometricallyFiniteKleinianGroups Layer 5, GromovHype
 
 - *convex cocompactness*: for a Kleinian group `Γ` consider (1) every point of `Λ(Γ)` is conical;
   (2) `Γ` is geometrically finite without parabolic elements; (3) `Γ` is finite or acts cocompactly
-  on `CH(Λ(Γ))`; (5) `Γ` is finitely generated and its orbit maps `(Γ, d_P) → ℍ³` for finite
+  on `CH(Λ(Γ))`; (4) `Γ` is finitely generated and its orbit maps `(Γ, d_P) → ℍ³` for finite
   generating families `P` are quasi-isometric embeddings (CoarseGeometryOfGroupsDictionary §§1.2,
-  1.4). Then (2) ⇒ (3) ⇒ (5) ⇒ (1), and for subgroups of a torsion-free lattice (1) ⇒ (2), their
+  1.4). Then (2) ⇒ (3) ⇒ (4) ⇒ (1), and for subgroups of a torsion-free lattice (1) ⇒ (2), their
   parabolic fixed points not being conical (§0.2); `Γ` is *convex cocompact* when (1) holds. Route:
-  (2) ⇒ (3) by §0.4, (2); (3) ⇒ (5) by the Švarc–Milnor lemma (§0.5), the hull being convex, hence
-  isometrically embedded; (5) ⇒ (1) by the Morse lemma (§0.5), the images of geodesics of a Cayley
-  graph staying near the geodesic rays they define. Under (5), `Γ` is hyperbolic and the extension
+  (2) ⇒ (3) by §0.4, (3); (3) ⇒ (4) by the Švarc–Milnor lemma (§0.5), the hull being convex, hence
+  isometrically embedded; (4) ⇒ (1) by the Morse lemma (§0.5), the images of geodesics of a Cayley
+  graph staying near the geodesic rays they define. Under (4), `Γ` is hyperbolic and the extension
   of an orbit map is a `Γ`-equivariant homeomorphism `∂Γ ≃ Λ(Γ)` (§0.5);
 - *cocompact groups*: a torsion-free cocompact Kleinian group `Γ` is hyperbolic with `∂Γ ≃ Ĉ`, the
   limit set of a subgroup in `∂Γ` corresponding to its limit set in `Ĉ`; for a finitely generated
@@ -437,15 +440,15 @@ general; quasiconformal maps are those of TeichmullerGeometry §7.4. Prove:
 
 These statements belong in GeometricallyFiniteKleinianGroups Layers 9 and 10. Prove:
 
-- *holomorphic families* (Bers–Royden; Mañé–Sad–Sullivan, the λ-lemma; Slodkowski): let
-  `Γ` be a non-elementary Kleinian group and `t ↦ ρ_t`, `t ∈ 𝔻`, a family of faithful homomorphisms
-  `Γ → PSL(2, ℂ)` with discrete images, holomorphic in `t`, with `ρ_0` the inclusion. Then
-  `ρ_t(γ) = f_t ∘ γ ∘ f_t⁻¹` for a `K`-quasiconformal homeomorphism `f_t` of `Ĉ` with
-  `K ≤ (1 + |t|)/(1 − |t|)`. Route: `ρ_t` preserves the type of every element, the fixed points of
-  the parabolic and loxodromic elements move holomorphically and injectively, giving an equivariant
-  holomorphic motion of a dense subset of `Λ(Γ)`, which extends to a holomorphic motion of `Ĉ` with
-  the stated dilatation (λ-lemma and Slodkowski's theorem), made equivariant on `Ω(Γ)` by the
-  conformally natural extension of TeichmullerGeometry §5.2 (Earle–Kra–Krushkal);
+- *holomorphic families* (Bers–Royden; Mañé–Sad–Sullivan, the λ-lemma, §I.2, p. 193, proved in
+  §II; Slodkowski): let `Γ` be a non-elementary Kleinian group and `t ↦ ρ_t`, `t ∈ 𝔻`, a family
+  of faithful homomorphisms `Γ → PSL(2, ℂ)` with discrete images, holomorphic in `t`, with `ρ_0`
+  the inclusion. Then `ρ_t(γ) = f_t ∘ γ ∘ f_t⁻¹` for a `K`-quasiconformal homeomorphism `f_t` of
+  `Ĉ` with `K ≤ (1 + |t|)/(1 − |t|)`. Route: `ρ_t` preserves the type of every element, the fixed
+  points of the parabolic and loxodromic elements move holomorphically and injectively, giving an
+  equivariant holomorphic motion of a dense subset of `Λ(Γ)`, which extends to a holomorphic motion
+  of `Ĉ` with the stated dilatation (λ-lemma and Slodkowski's theorem), made equivariant on `Ω(Γ)`
+  by the conformally natural extension of TeichmullerGeometry §5.2 (Earle–Kra–Krushkal);
 - *boundary values* (Ahlfors, Chapter IV): a `K`-quasiconformal self-map of the
   upper half-plane extends to an `M(K)`-quasisymmetric homeomorphism of `ℝ̂`, with `M(K) → 1` as
   `K → 1`;
@@ -460,8 +463,9 @@ These statements belong in GeometricallyFiniteKleinianGroups Layers 9 and 10. Pr
 
 **Checks.**
 
-- For `Γ = ⟨z ↦ 2z⟩` and `ρ_t(z ↦ 2z) = (z ↦ 2^{1+t} z)`, loxodromic since `|2^{1+t}| > 1`, the
-  conjugacy `f_t(z) = z exp(t log |z|)` has Beltrami coefficient of modulus `|t|/|2 + t| ≤ |t|`, so
+- The bound on an elementary group, outside the item's hypothesis: for `Γ = ⟨z ↦ 2z⟩` and
+  `ρ_t(z ↦ 2z) = (z ↦ 2^{1+t} z)`, loxodromic since `|2^{1+t}| > 1`, the conjugacy
+  `f_t(z) = z exp(t log |z|)` has Beltrami coefficient of modulus `|t|/|2 + t| ≤ |t|`, so
   dilatation at most `(1 + |t|)/(1 − |t|)`.
 - A family with `tr² ρ_t(γ) = 4 + t` for a parabolic `γ` makes `ρ_t(γ)` elliptic for `t ∈ (−1, 0)`:
   such a family is not faithful and discrete throughout `𝔻`, which is why the hypothesis is needed.
@@ -1105,7 +1109,7 @@ as in §3.5. Prove:
 - `ρ` is faithful: if `ρ(g) = 1` then `f ∘ g = f`, so `g` fixes `ℝ̂` pointwise and `g = 1`;
 - `ρ(G)` is discrete and convex cocompact with `Λ(ρG) = f(ℝ̂)`: the orbit map of `ρ(G)` is at
   bounded distance from `e` on an orbit of `G` in `U`, so it is a quasi-isometric embedding, and
-  §0.6, (5) ⇒ (1), applies (discreteness: elements `ρ(g_n) → 1` with `g_n → ∞` would move a base
+  §0.6, (4) ⇒ (1), applies (discreteness: elements `ρ(g_n) → 1` with `g_n → ∞` would move a base
   point boundedly, contradicting the quasi-isometric embedding); the boundary extension of the orbit
   map is `f` (§0.6);
 - `ρ(G)` is quasi-Fuchsian: it is finitely generated and `Λ(ρG) = f(ℝ̂)` is a Jordan curve; each
@@ -1619,14 +1623,14 @@ retraction onto `Z`, define `ψ : ℍ³ ∖ Z → Ĉ` sending `x` to the endpoin
 - `O₊` and `O₋` are disjoint open sets with `ℍ³ ∖ Z = O₊ ⊔ O₋`, each `H`-invariant (each element of
   `H` preserves `Δ₊` and `Δ₋`); by the first item a point of `Δ_±` has a neighbourhood in `ℍ³ ∪ Ĉ`
   whose points in `ℍ³` lie in `O_±`;
-- for closed `H`, `H` is undistorted in `Γ`: it is convex cocompact (§0.6, (2) ⇒ (5): `H` is
+- for closed `H`, `H` is undistorted in `Γ`: it is convex cocompact (§0.6, (2) ⇒ (4): `H` is
   geometrically finite (§0.4) and a closed-surface quasi-Fuchsian group has no parabolic element
   (§0.2)), so its orbit map is a quasi-isometric embedding, while the orbit map of `Γ` is Lipschitz
   for a word metric;
 - `{U, V}` is an `H`-wall of `Γ` (CATZeroCubeComplexes §8.1). `U ∪ V = Γ` and the pair is
   `H`-invariant. `U ∩ V = {g | g o ∈ Z}` is `H`-finite: `g o ∈ Z` lies outside the open horoballs,
   and the part of `Z` outside the horoballs at the parabolic points of `H` is `H`-cocompact (§0.4,
-  (2)), so `g o` is within a constant `D` of `H o` and `h⁻¹ g` lies in the finite set
+  (3)), so `g o` is within a constant `D` of `H o` and `h⁻¹ g` lies in the finite set
   `{γ | d(o, γ o) ≤ D}` (proper discontinuity). The frontier of `U` is `H`-finite likewise: a
   geodesic segment of length at most `max_s d(o, s o)` from `g o ∈ O₊ ∪ Z` to `g s o ∈ O₋ ∪ Z` meets
   `Z`, at a point outside the horoballs shrunk by that length;
@@ -1752,7 +1756,8 @@ boundary in Lemma 3.3, from which Theorem 3.3 follows.
 
 ### 8.4 Maximal surface subgroups
 
-Prove Kahn–Markovic, *Counting essential surfaces*, Lemma 4.1 (rejoinings lift through covers) and
+Prove Kahn–Markovic, *Counting essential surfaces*, Lemma 4.1 (a rejoining of a covering surface
+descends to a rejoining of the covered one, the rejoined surfaces still covering) and
 Theorems 4.1 and 4.2: the surface subgroup `G_n = ρ_n(π₁S_n)` obtained by amalgamating two primitive
 degree-`n` covers of two good surfaces along degree-`k` lifts of a common good curve and bending by
 `π/2` there is a maximal surface subgroup of `Γ`. Also prove, from §0.6 (quasi-Fuchsian surface
@@ -2229,14 +2234,18 @@ Prove (proved here):
   non-elementary as it is not virtually abelian), which are equivariantly homeomorphic (§0.6,
   uniqueness of the boundary); the orientation argument of §3.6 then shows that each element
   preserves the two complementary discs;
-- Cooper–Futer, Theorem 2.2: let `Y` be a convex hyperbolic 3-manifold of finite volume with compact
-  nonempty boundary, and `f : S → Y` an immersion of a finite-area hyperbolic surface with `f_*`
-  injective and type-preserving. Then `f_*(π₁S)` is quasi-Fuchsian. Route: `Γ_Y = π₁Y` with
-  `Y ⊆ ℍ³/Γ_Y` (§11.1); `Λ(Γ_Y) ≠ Ĉ`, for otherwise the convex core would be all of `ℍ³/Γ_Y` and lie
-  in `Y`, which has boundary; `Γ_Y` is geometrically finite since `Th₁(Y)` contains the
-  `1`-neighbourhood of the convex core and has finite volume (§0.4, (4)), and of infinite covolume
-  (§0.4); so `f_*(π₁S)` is geometrically finite (§0.11, `Γ_Y ≤ Γ` being torsion-free), and the first
-  item applies.
+- Cooper–Futer, Theorem 2.2, with the hypothesis its route here uses: let `Y` be a convex hyperbolic
+  3-manifold of finite volume with nonempty boundary such that `Th₁(Y)` has finite volume, and
+  `f : S → Y` an immersion of a finite-area hyperbolic surface with `f_*` injective and
+  type-preserving. Then `f_*(π₁S)` is quasi-Fuchsian. The volume hypothesis holds when `∂Y` is
+  compact, since `Th₁(Y) ∖ Y` then lies in the closed `1`-neighbourhood of `∂Y` in `ℍ³/π₁Y`, which
+  is compact. Cooper–Futer assume only `∂Y ≠ ∅`; their proof goes through Thurston's covering
+  theorem and tameness instead. Route: `Γ_Y = π₁Y` with `Y ⊆ ℍ³/Γ_Y` (§11.1); `Λ(Γ_Y) ≠ Ĉ`, for
+  otherwise the convex core would be all of `ℍ³/Γ_Y` and lie in `Y`, which has boundary; `Γ_Y` is
+  geometrically finite since `Th₁(Y)` contains the `1`-neighbourhood of the convex core and has
+  finite volume (§0.4, (4)), and of infinite covolume (§0.4); so `f_*(π₁S)` is geometrically finite
+  (§0.11, `Γ_Y` being torsion free as the fundamental group of the aspherical 3-manifold `Y`, whose
+  universal cover is convex in `ℍ³`), and the first item applies.
 
 *Needs:* §§0.2, 0.4, 0.6, 0.11, 3.6, 11.1.
 
@@ -2561,8 +2570,9 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
    for every other cusp `C` meeting `Q`, the `3`-fold cyclic cover for `⟨3α₁(C), α₂(C)⟩`. The result
    `Z′ = C′ ∪ Q₁′ ∪ Q₂` satisfies (M1)–(M4): the conditions (P1)–(P4) except that the *special
    cusps* `Ŵ′, Ŵ″` of the *special component* `Q̂` lie in no rank-two cusp. It has a convex
-   thickening, obtained by the same modifications of the thickened pieces, and a local isometry to
-   `M` under which `Ŵ′` and `Ŵ″` are carried to `mα`.
+   thickening, obtained by the same modifications of the thickened pieces, which from now on is
+   called `Z′`, as Cooper–Futer do, and a local isometry to `M` under which `Ŵ′` and `Ŵ″` are
+   carried to `mα`.
 7. *Cooper–Futer, Proposition 7.2*. A modified prefabricated `Z′` with a convex thickening has
    `∂Z′ ≠ ∅`, every component of `∂Z′` incompressible, and every loop of `∂Z′` with parabolic
    holonomy homotopic into a special cusp. Route (BC, Proposition 1.6, modified).
@@ -2591,11 +2601,15 @@ not have property (b): their longitudinal tubes give cusps at other slopes. Rout
    finitely many steps this gives `E` with at least one cusp and no accidental parabolic, all of
    whose cusps lie in special cusps and so are carried to `mα` (Cooper–Futer, the end of the proof
    of Theorem 7.3, where Jaco's annulus theorem is cited).
-9. *Quasi-Fuchsian.* `Z′` is convex of finite volume with `∂Z′ ≠ ∅`, and `π₁E → π₁Z′ ≤ Γ` is
-   injective (seventh step) and type-preserving (eighth step), so `H = π₁E` is quasi-Fuchsian
-   by §11.4, second item. Its parabolic elements are peripheral in `E`, so conjugate into the
-   holonomy of a special cusp, a subgroup of a conjugate of `P_α`, which gives (a) after conjugating
-   `H`, and (b).
+9. *Quasi-Fuchsian.* `Z′` is convex of finite volume with `∂Z′ ≠ ∅`, and `Th₁(Z′)` has finite
+   volume: outside a compact set `∂Z′` lies in the two special cusps (the rank-two cusps lie in its
+   interior), and a special cusp is an excellent rank-one cusp (BC §3), after conjugation the slab
+   `{|Im z| ≤ c, t ≥ h}` modulo `z ↦ z + a`, whose `1`-neighbourhood lies in
+   `{|Im z| ≤ c + t sinh 1, t ≥ h/e}`, of volume `a(e²c/h² + 2e sinh 1/h)` modulo `z ↦ z + a`. And
+   `π₁E → π₁Z′ ≤ Γ` is injective (seventh step) and type-preserving (eighth step), so `H = π₁E` is
+   quasi-Fuchsian by §11.4, second item. Its parabolic elements are peripheral in `E`, so conjugate
+   into the holonomy of a special cusp, a subgroup of a conjugate of `P_α`, which gives (a) after
+   conjugating `H`, and (b).
 
 *Restrictions of the walls* (proved here). For this `H` the wall `{U, V}` of §7.3 and its
 `Γ`-translates restrict to cusp groups as follows. If `γP′γ⁻¹ ∩ H` is trivial, the restriction of
