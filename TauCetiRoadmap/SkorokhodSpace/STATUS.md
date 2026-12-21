@@ -1,47 +1,49 @@
-<!--tauceti-status:v1 {"roadmap":"SkorokhodSpace","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696","ts":"2026-12-13T16:46:42Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"completeness, separability and Polishness (1.2); continuous paths (1.2); the unit interval (1.3); evaluations and Borel generation (1.4); shift, stop, concat (1.5)","state":"partial"},{"id":"Layer 2","remaining":"Skorokhod coupling (2.2); semicontinuity and measurability of w' (2.3); compactness, tightness, fdd convergence, Aldous (2.4-2.7)","state":"partial"},{"id":"Layer 3","remaining":"every continuity statement; only the running supremum is defined, with no continuity; max jump, first passage, composition, Vervaat","state":"partial"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"ba249b7c1c16c68de9e3677b7c142a9283390aa98b694a9f19e294eba0e450c5","roadmap":"SkorokhodSpace","to_sha":"2e5ce2b8d1db4312b184b42c5ee179ba0461e696"}-->
+<!--tauceti-status:v1 {"roadmap":"SkorokhodSpace","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a","ts":"2026-12-17T03:03:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"continuous paths and the sup|λt−t| criterion (1.2); unit interval (1.3); measurable evaluations and Borel generation (1.4); shift, stop, concat (1.5)","state":"partial"},{"id":"Layer 2","remaining":"Borel measurability of w' (2.3); relative compactness, tightness, fdd convergence and Aldous's criterion (2.4–2.7)","state":"partial"},{"id":"Layer 3","remaining":"measurability of the largest jump and the [0,1] extrema (3.1); first passage, composition, Vervaat transform (3.2–3.4)","state":"partial"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"ba249b7c1c16c68de9e3677b7c142a9283390aa98b694a9f19e294eba0e450c5","roadmap":"SkorokhodSpace","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
 # Status: SkorokhodSpace
 
-This file documents the status of the SkorokhodSpace roadmap up until `2e5ce2b` (2026-12-13T16:46:42Z). There may have been subsequent updates.
+This file documents the status of the SkorokhodSpace roadmap up until `c30a3a6` (2026-12-17T03:03:35Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The carrier `D([0,∞);E)` exists, and so do its J1 metric, its J1 topology and its Borel σ-algebra. Completeness, separability and Polishness of the space are not yet proved. Layer 2 has its mapping theorem and most of the modulus `w'`, but none of compactness, tightness or Aldous's criterion. Layer 3 has only the running supremum as a path, and Layer 4 has not begun.
+**At a glance.** `D([0,∞);E)` with the J1 metric is now Polish, and Skorokhod's representation theorem is proved. The rest of the space is partial: there are no continuous paths, no unit-interval space, no Borel generation by evaluations, and no shift, stop or concatenation. Layer 2 has its mapping and representation theorems and the modulus `w'`, but no compactness, tightness or Aldous criterion. Layer 3 has the running supremum and the largest jump. Layer 4 has not begun.
 
 ### Named results
 
-- **The Ethier–Kurtz J1 metric** — the infimum over time changes of the larger of the time change's log-slope and a discounted integral of the truncated distance between the stopped paths. It is a metric with values in `[0,1]` that separates paths ([`Cadlag.j1EDist_eq_zero_iff`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/J1EDist.html#TauCeti.Cadlag.j1EDist_eq_zero_iff)). The topology of its balls is [metrizable](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Topology.html#TauCeti.Cadlag.metrizableSpace) for every extended metric space of values.
-- **The time-change characterisation of J1 convergence** — paths converge exactly when time changes of vanishing log-slope make them uniformly close on every bounded horizon ([`Cadlag.tendsto_iff_exists_logSlope`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/LogConvergence.html#TauCeti.Cadlag.tendsto_iff_exists_logSlope)).
-- **The mapping theorem** — if laws converge weakly and a map is continuous at almost every point of the limit law, then the image laws converge weakly ([`ProbabilityMeasure.tendsto_map_of_ae_continuousAt`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Map.html#MeasureTheory.ProbabilityMeasure.tendsto_map_of_ae_continuousAt)). The same holds for convergence in distribution.
-- **Càdlàg functions are characterised by their modulus** — for complete `E`, a function on the half-line is càdlàg iff `w'(f, δ, T) → 0` as `δ ↓ 0` for every `T > 0` ([`isCadlag_iff_forall_tendsto_cadlagModulus`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Modulus.html#TauCeti.isCadlag_iff_forall_tendsto_cadlagModulus)).
-- **Billingsley's partition lemma** — for every `ε > 0` and horizon `T`, a càdlàg path has a finite partition of `[0,T]` on whose half-open cells it varies by less than `ε` ([`IsCadlag.exists_partition_dist_lt`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.exists_partition_dist_lt)).
+- **Polishness of the Skorokhod space**: for complete separable `E` the half-line J1 space is [Polish](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Complete.html#TauCeti.Cadlag.polishSpace) (Ethier–Kurtz, Theorem 5.6). It combines [completeness of `j1EDist`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Complete.html#TauCeti.Cadlag.exists_tendsto_j1EDist_of_cauchy) for complete `E` with [separability](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Separable.html#TauCeti.Cadlag.exists_countable_forall_exists_j1EDist_lt) for separable `E`.
+- **Skorokhod's representation theorem**: on a metrizable second-countable standard Borel space, which includes every Polish space, weakly convergent laws are realised by random elements on `[0,1]` that [converge almost surely](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Skorokhod/Representation.html#MeasureTheory.ProbabilityMeasure.exists_tendsto_ae_of_tendsto).
+- **The time-change characterisation of J1 convergence**: paths converge exactly when time changes of vanishing log-slope make them uniformly close on every bounded horizon ([`Cadlag.tendsto_iff_exists_logSlope`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/LogConvergence.html#TauCeti.Cadlag.tendsto_iff_exists_logSlope)).
+- **The mapping theorem**: weak convergence survives every map that is continuous at almost every point of the limit law ([`ProbabilityMeasure.tendsto_map_of_ae_continuousAt`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Map.html#MeasureTheory.ProbabilityMeasure.tendsto_map_of_ae_continuousAt)).
+- **Continuity of the running supremum**: the running supremum is [continuous on the J1 space](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Extrema.html#TauCeti.Cadlag.continuous_runningSup), and the largest jump up to `t` is [continuous at paths continuous at `t`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Extrema.html#TauCeti.Cadlag.continuousAt_maxJump_apply).
 
 ### Notable definitions and infrastructure
 
-- **Càdlàg paths** — [`Cadlag`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag) bundles a map `ℝ≥0 → E` with Mathlib's `IsCadlag`. The roadmap's maps between path spaces are to be defined through its junk-value constructor.
-- **The log-slope of a time change** — [`OrderIso.logSlope`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/LogSlope.html#OrderIso.logSlope) is `sup_{t<s} |log((λs − λt)/(s − t))|`. It is symmetric under inversion and subadditive under composition, and it controls how far a time change moves each time.
-- **The running supremum** — [`Cadlag.runningSup`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/RunningSup.html#TauCeti.Cadlag.runningSup) is again a càdlàg path. It is the object of 3.1, although its continuity is not yet proved.
+- **The Ethier–Kurtz J1 metric**: [`Cadlag.j1EDist`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/J1EDist.html#TauCeti.Cadlag.j1EDist) is defined for every metric `E`, takes values in `[0,1]` and separates paths. Since it is itself complete, nothing above needs a second metric.
+- **Time changes and their log-slope**: [`OrderIso.logSlope`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/LogSlope.html#OrderIso.logSlope) is used for convergence, completeness, separability and the functionals. It comes with limits of time changes and with a [time-change operation on paths](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/TimeChange.html#TauCeti.Cadlag.timeChange) that commutes with the running supremum and the largest jump.
+- **The càdlàg modulus `w'`**: [`cadlagModulus`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Modulus.html#TauCeti.cadlagModulus) characterises càdlàg functions for complete `E`. It is [upper semicontinuous along J1 convergence](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Modulus.html#Filter.Tendsto.limsup_cadlagModulus_le) with the horizon enlarged, which is the input relative compactness needs.
 
 ### Roadmap coverage
 
-- **Layer 1 is partial.** Item 1.1 is done.
-  - In 1.2, the log-slope, `j1EDist`, its metric axioms, the ball topology, the Borel σ-algebra, metrizability and the log-slope form of the convergence criterion are done. Separability, completeness, Polishness, `Cadlag.ofContinuous` and the closed embedding of continuous paths remain. So does the convergence criterion in the README's form with `sup_t |λ_n t − t|`.
-  - Items 1.3, 1.4 and 1.5 are untouched, apart from the Borel σ-algebra itself and the density of continuity times.
+- **Layer 1 is partial.**
+  - Item 1.1 is done.
+  - In 1.2, everything is done except `Cadlag.ofContinuous` with the closed embedding of continuous paths, and the convergence criterion in its `sup_t |λ_n t − t|` form.
+  - Item 1.3 is untouched: the tree has no unit-interval space.
+  - In 1.4, only the continuity of evaluations is proved. Their Borel measurability, the generation of the Borel σ-algebra, uniqueness from finite-dimensional laws and the countability of fixed jump times remain.
+  - Item 1.5 is untouched.
 - **Layer 2 is partial.**
-  - Item 2.1 is done.
-  - In 2.2, only the realisation on `[0,1]` is in place. The coupling and the theorem itself are missing.
-  - In 2.3, everything is done except `Cadlag.limsup_modulus_le` and Borel measurability of `w'`.
+  - Items 2.1 and 2.2 are done.
+  - Item 2.3 is done except for Borel measurability of `w'`.
   - Items 2.4–2.7 are untouched.
-- **Layer 3 is partial only in a minimal sense.** The running supremum exists as a path, but none of its continuity statements do. The largest jump, first-passage times, composition and the Vervaat transform are untouched.
+- **Layer 3 is partial.** Item 3.1 is done on the half-line, apart from Borel measurability of the largest jump and the `[0,1]` statements. Items 3.2–3.4 are untouched.
 - **Layer 4 is untouched.**
 
 ## The frontier
 
-- **Completeness, separability and Polishness of `j1EDist` (1.2)** — Ethier and Kurtz's Theorem 5.6, by composing the time changes of a fundamental subsequence and using step paths with rational jump times. The closed embedding of `C(ℝ≥0, E)` also remains. Everything in Layer 2 past 2.3 waits on Polishness.
-- **The coupling step of Skorokhod's representation (2.2)** — this is the partition into cells with null boundaries and the Borel–Cantelli argument. The realisation on the unit interval it feeds into is already proved.
-- **Semicontinuity and measurability of `w'` (2.3)** — what remains is `limsup_n w'(x_n, δ, T) ≤ w'(x, δ, T + ε)` along J1-convergent paths, which uses the now-available time changes. Borel measurability follows from it but needs the Borel results of 1.4.
-- **Evaluations and the Borel σ-algebra (1.4)** — this needs continuity of evaluation at continuity times and generation of the Borel σ-algebra by evaluations at a dense set. It also needs the unit-interval space of 1.3, which depends on OptimalTransport §8.5.
-- **Continuity of the running supremum (3.1)** — the path is defined. Its continuity on `D([0,∞);ℝ)` and the largest-jump functional remain, and both go through the J1 time changes now in place.
+- **Relative compactness and tightness (2.4–2.5)**: the inputs are now in place: Polishness, the modulus and its semicontinuity, and compact closure of a path's range. What remains is Ethier and Kurtz's compactness characterisation and its transfer to laws through Prokhorov's theorem.
+- **Borel measurability of `w'` (2.3)**: by Ethier and Kurtz's route this follows from the semicontinuity now proved together with monotonicity in the horizon.
+- **Evaluations and the Borel σ-algebra (1.4)**: what remains is measurability of evaluations and of `(x, t) ↦ x(t)`, generation by the evaluations at a dense set, and uniqueness from finite-dimensional laws. The `[0,1]` part and the measurability of the largest jump go through the unit-interval space of 1.3, which depends on OptimalTransport §8.5.
+- **Continuous paths (1.2)**: `Cadlag.ofContinuous` and the closed embedding of `C(ℝ≥0, E)` are needed to state Donsker's theorem in Layer 4 with a Brownian limit.
+- **First-passage times (3.2)**: the theorem it uses, continuity of the supremum at continuity times, is proved. What remains is the definition, its continuity under the strict sub-level hypothesis, and measurability through rational times.

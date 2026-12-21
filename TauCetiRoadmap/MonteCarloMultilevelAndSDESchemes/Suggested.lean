@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Convex.FiniteMean
 public import TauCeti.Probability.Moments.Sample.Mean
+public import TauCeti.Probability.Finance.SimpleStrategy.Basic
 
 /-!
 # Monte Carlo, multilevel Monte Carlo and time stepping for SDEs: target signatures
@@ -24,10 +25,10 @@ the drift integral of a continuous path is a genuine Lebesgue integral and not t
 nonintegrable function. Time-dependent coefficients are functions `ℝ → ℝ → ℝ` evaluated at `(t :
 ℝ)`, so that time derivatives are ordinary derivatives.
 
-Local copies. `nnvolume`, `timeMeasure`, `ElementaryIntegrand` (with `toProcess` and
-`integral`), `IsItoIntegral`, `IsFilteredBrownian` and `IsBrownianVector` are verbatim copies of
-the definitions of the same short names in the StochasticCalculus roadmap's `Suggested.lean`
-(Conventions, §§1.3, 3.2 and 6.4); each docstring names its section.
+Local copies. `nnvolume`, `timeMeasure`, `IsItoIntegral`, `IsFilteredBrownian` and
+`IsBrownianVector` are verbatim copies of the definitions of the same short names in the
+StochasticCalculus roadmap's `Suggested.lean` (Conventions, §§1.3, 3.2 and 6.4); each docstring
+names its section.
 -/
 
 @[expose] public section
@@ -61,46 +62,29 @@ def IsFilteredBrownian (F : Filtration ℝ≥0 mΩ)
     ∀ s t, s ≤ t → Indep (MeasurableSpace.comap (fun ω => B t ω - B s ω)
       (borel ℝ)) (F s) P
 
-/-- Local copy of StochasticCalculus §3.2: an elementary predictable integrand: on each interval
-`(s i, s (i+1)]`, `i < n`, it is a bounded `F (s i)`-measurable random height `ξ i`. -/
-structure ElementaryIntegrand (F : Filtration ℝ≥0 mΩ) where
-  /-- The number of steps. -/
-  n : ℕ
-  /-- The nondecreasing grid of step times. -/
-  s : ℕ → ℝ≥0
-  mono : Monotone s
-  /-- The random height on `(s i, s (i+1)]`. -/
-  ξ : ℕ → Ω → ℝ
-  measurable : ∀ i, StronglyMeasurable[F (s i)] (ξ i)
-  bounded : ∀ i, ∃ C : ℝ, ∀ ω, |ξ i ω| ≤ C
-
-namespace ElementaryIntegrand
-
-variable {F : Filtration ℝ≥0 mΩ}
-
-/-- Local copy of StochasticCalculus §3.2: the process `t ↦ Σ_{i<n} ξ i · 1_(s i, s (i+1)](t)`. -/
-def toProcess (K : ElementaryIntegrand F) : ℝ≥0 → Ω → ℝ :=
-  fun t ω => ∑ i ∈ Finset.range K.n, (Set.Ioc (K.s i) (K.s (i + 1))).indicator (fun _ => K.ξ i ω) t
-
-/-- Local copy of StochasticCalculus §3.2: the elementary stochastic integral
-`t ↦ Σ_{i<n} ξ i (B (t ∧ s (i+1)) − B (t ∧ s i))`. -/
-def integral (K : ElementaryIntegrand F) (B : ℝ≥0 → Ω → ℝ) : ℝ≥0 → Ω → ℝ :=
-  fun t ω => ∑ i ∈ Finset.range K.n, K.ξ i ω * (B (min t (K.s (i + 1))) ω - B (min t (K.s i)) ω)
-
-end ElementaryIntegrand
-
-/-- Local copy of StochasticCalculus §3.2: `I` is an Itô integral of `H` against `B`: its paths
-are almost surely continuous and, for every time `t`, some elementary integrands approximate `H`
-on `(0, t]` in the sense that `∫_(0,t] |Kₙ − H|² ds → 0` in probability, while their elementary
-integrals at `t` converge in probability to `I t`. The integrand is strongly predictable. -/
+/-- Local copy of StochasticCalculus §3.2: `I` is an Itô integral of `H` against `B`: its paths are
+almost surely continuous and, for every time `t`, some grid processes approximate `H` on
+`(0, t]` in the sense that `∫_(0,t] |Kₖ − H|² ds → 0` in probability, while their elementary
+integrals at `t` converge in probability to `I t`. A grid process holds the bounded
+`F (s k i)`-measurable height `ξ k i` on `(s k i, s k (i+1)]`, `i < n k`: it is the simple
+process `SimpleProcess.ofGridSeq` of GeneralTheoryOfProcesses §1.12, whose process and
+elementary integral are Tau Ceti's `Finance.simpleHolding` and `Finance.simpleGains`. The
+integrand is strongly predictable, so its time sections and the square errors are measurable. A
+non-integrable square error has infinite lower Lebesgue integral rather than the Bochner junk
+value zero. -/
 def IsItoIntegral (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (B H I : ℝ≥0 → Ω → ℝ) : Prop :=
   IsStronglyPredictable F H ∧
   (∀ᵐ ω ∂P, Continuous fun t => I t ω) ∧
-    ∀ t, ∃ K : ℕ → ElementaryIntegrand F,
-      (∀ ε : ℝ≥0∞, 0 < ε → Filter.Tendsto (fun n => P {ω | ε ≤
-        ∫⁻ s, ‖(K n).toProcess s ω - H s ω‖ₑ ^ 2 ∂timeMeasure t}) Filter.atTop (nhds 0)) ∧
-      TendstoInMeasure P (fun n => (K n).integral B t) Filter.atTop (I t)
+    ∀ t, ∃ (n : ℕ → ℕ) (s : ℕ → ℕ → ℝ≥0) (ξ : ℕ → ℕ → Ω → ℝ),
+      (∀ k, Monotone (s k)) ∧
+      (∀ k i, StronglyMeasurable[F (s k i)] (ξ k i)) ∧
+      (∀ k i, ∃ C : ℝ, ∀ ω, |ξ k i ω| ≤ C) ∧
+      (∀ ε : ℝ≥0∞, 0 < ε → Filter.Tendsto (fun k => P {ω | ε ≤
+        ∫⁻ u, ‖TauCeti.Finance.simpleHolding (s k) (n k) (ξ k) u ω - H u ω‖ₑ ^ 2
+          ∂timeMeasure t}) Filter.atTop (nhds 0)) ∧
+      TendstoInMeasure P (fun k => TauCeti.Finance.simpleGains (s k) (n k) (ξ k) B t)
+        Filter.atTop (I t)
 
 /-- Local copy of StochasticCalculus §6.4: a `d`-dimensional standard Brownian motion given by
 its coordinates in the standard basis: each coordinate is a native scalar Brownian motion and the

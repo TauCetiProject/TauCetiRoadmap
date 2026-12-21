@@ -7,9 +7,9 @@ import Mathlib
 `README.md`. This file states the roadmap’s headline theorems against the pinned APIs;
 none of them is statable at the pins, so it declares nothing.
 
-The spectrum-level headline results are not statable because Mathlib `6b7abb3`
-and Tau Ceti `a91d3aa` do not supply the stable perfect-derived enhancement,
-invertible coefficients with involution, Poincaré categories, or GW and L spectra.
+The spectrum-level headline results are not statable because Mathlib `9a422c5`
+and Tau Ceti `f98bd9c` do not supply the stable perfect-derived enhancement,
+Poincaré categories, or GW and L spectra.
 These missing carriers prevent statements of the Tate-collapse and shifted
 classical comparisons (Layer 0), Bott–Genauer and Karoubi periodicity (Layer 1),
 relative Lagrangian surgery (Layer 3), quadratic surgery and Ranicki's short-complex
@@ -27,7 +27,7 @@ enhancement. Ordinary chain-complex and resolution infrastructure is specified i
 the README.
 
 The finite-dimensional quadratic Arf algebra over `𝔽₂` used in §7.9 is
-GeometricTopology's (its declared gap `gap:finite-quadratic-arf`), so it is not
+Tau Ceti's (`QuadraticMap.arf` and the declarations listed in the README), so it is not
 stated here. What §7.9 owns, the identification of the degree-zero quadratic Witt
 quotient of `(D^p(𝔽₂),Q^q)` with the classical quadratic Witt group and the
 computation `W^q(𝔽₂) ≃ ℤ/2`, needs the Poincaré-category carrier, which the pins
