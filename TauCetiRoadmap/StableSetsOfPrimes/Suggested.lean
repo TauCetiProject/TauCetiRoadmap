@@ -21,7 +21,8 @@ Layer 1 for an algebraic extension `𝓛/K` inside a fixed field `Ω` (stabilizi
 fields, stable, persistent and sharply `p`-stable sets), Proposition 2.8 and Corollary 3.4 of
 Ivanov (1.4, 1.5), Ivanov's Lemma 4.4 on cyclic `p`-subgroups of a finite Galois group (2.2), the
 field `K_S^R` (3.1), the realization of local extensions, Ivanov's Theorem 5.1(A) (3.7), the full
-local Galois groups of `K_S^R` for `S` almost containing `cs(M/K)` (3.8), and `cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`, Ivanov's Theorem 5.1(C) (4.2). `K_S^R` lives in
+local Galois groups of `K_S^R` for `S` almost containing `cs(M/K)` (3.8), and
+`cd_p G_{K,S}^R = scd_p G_{K,S}^R = 2`, Ivanov's Theorem 5.1(C) (4.2). `K_S^R` lives in
 `AlgebraicClosure K`, where ArithmeticGaloisRepresentations §2.1's decomposition groups live.
 
 A finite subextension `L` of `𝓛/K` is an intermediate field of `Ω/K` with `L ≤ 𝓛` and
