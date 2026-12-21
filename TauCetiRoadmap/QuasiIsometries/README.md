@@ -39,8 +39,8 @@ Neighbours:
 - **GraphSymmetryAndCayleyGraphs** owns the Cayley graph as an object of algebraic graph theory:
   its connectivity criterion and the action of the group on it by left multiplication (§§3.1–3.2).
   This roadmap owns its metric: walks, words and the graph distance.
-- **OptimalTransport** plans length spaces and geodesic spaces, which Tau Ceti has; they supply
-  the classical hypotheses of the Milnor–Schwarz lemma.
+- **HopfRinow**, a completed roadmap, defines length spaces and geodesic spaces in its Layer 4;
+  Tau Ceti has them, and they supply the classical hypotheses of the Milnor–Schwarz lemma.
 - **FreeGroupsAndLimitGroups** owns subgroups of free groups; its Schreier index formula, which
   Tau Ceti has, gives the quasi-isometries between free groups.
 - **DehnFunctions**, **HyperbolicGroups**, **EndsOfGroups**, **GrowthOfGroups** and
@@ -101,6 +101,9 @@ For `L C : ℝ≥0` and `f : X → Y` define
 - `Metric.CoarseLipschitzWith L C f`: `dist (f x) (f x') ≤ L * dist x x' + C` for all `x, x'`;
 - `Metric.CoarseAntilipschitzWith L C f`: `dist x x' ≤ L * dist (f x) (f x') + C` for all `x, x'`.
 
+In cornulierHarpe16, Definition 3.A.8, maps of these two kinds are called *large-scale
+Lipschitz* and *large-scale expansive*.
+
 Prove for each: monotonicity in both constants; the identity map with constants `(1, 0)`;
 composition, with constants `(L₂ L₁, L₂ C₁ + C₂)` for coarse Lipschitz maps `g ∘ f` and
 `(L₁ L₂, L₁ C₂ + C₁)` for coarse anti-Lipschitz ones; that Mathlib's `LipschitzWith L f` gives
@@ -125,7 +128,8 @@ Prove (proposed name `coarseAntilipschitzWith_iff_inv_mul_sub_le`): for `L ≠ 0
 ### 1.2 Maps at finite distance
 
 Define `Metric.HasFiniteDist f g` for `f g : ι → Y`: there is `C : ℝ≥0` with
-`dist (f i) (g i) ≤ C` for all `i`. Prove that it is an equivalence relation, that it is preserved
+`dist (f i) (g i) ≤ C` for all `i`; such maps are *close* in cornulierHarpe16, Definition
+3.A.3. Prove that it is an equivalence relation, that it is preserved
 by composition on the right with any map, and by composition on the left with a coarse Lipschitz
 map. Prove that if `f` is coarse Lipschitz (respectively coarse anti-Lipschitz) and
 `HasFiniteDist f g`, then so is `g`, with the same multiplicative constant.
@@ -277,9 +281,11 @@ in `ripsGraph X r` from `x₀` to `xₙ` (consecutive points may coincide); and 
 
 Prove the **coarse Lipschitz criterion** (`IsCoarselyGeodesicSpaceWith.coarseLipschitzWith`): if
 `X` is `(r, L, C)`-coarsely geodesic and `f : X → Y` has `dist (f x) (f x') ≤ K` whenever
-`dist x x' ≤ r`, then `CoarseLipschitzWith (K * L) (K * C) f`.
+`dist x x' ≤ r`, then `CoarseLipschitzWith (K * L) (K * C) f` (cornulierHarpe16, Proposition
+3.B.9(1)).
 
-Prove **invariance**: if `f : X → Y` is a quasi-isometry and `X` is coarsely geodesic, so is `Y`.
+Prove **invariance**: if `f : X → Y` is a quasi-isometry and `X` is coarsely geodesic, so is `Y`
+(cornulierHarpe16, Proposition 3.B.7(5)).
 
 *Needs:* §§1.1–1.4; Mathlib `SimpleGraph.Walk`, `SimpleGraph.Connected`.
 
@@ -365,6 +371,9 @@ Define the structure `Group.Generators.WithWordMetric P` with one field `ofWordM
 - the `NormedGroup` structure with `‖g‖ = P.wordLength g.ofWordMetric`, built from Mathlib's
   `P.groupNorm`;
 - the action of `G` by left multiplication, with `IsIsometricSMul G P.WithWordMetric`.
+
+The distance is the word metric of cornulierHarpe16, Definition 4.B.2, for the set of values
+of `P`.
 
 Prove:
 - `dist g h = P.wordLength (g⁻¹ * h)` and `dist g h ∈ ℕ`, so distinct points are at distance at
@@ -478,6 +487,9 @@ For an action of `G` on a type `X` with a bornology define the classes
   finite;
 - `IsCoboundedSMul G X`: there is a bounded `s` with `⋃ g, g • s = Set.univ`.
 
+cornulierHarpe16, Definition 4.C.1, has both for a topological group, the first in the form of
+the first item below, with *relatively compact* in place of *finite*.
+
 For an action by isometries on a pseudometric space `X` and a point `x₀` prove:
 - the action is metrically proper iff `{g | dist (g • x₀) x₀ ≤ R}` is finite for every `R`;
 - the action is cobounded iff the orbit map `g ↦ g • x₀` has quasi-dense range, when `X` is
@@ -540,7 +552,8 @@ quasi-isometry.
 h • x₀` with `n ≤ L * dist (g • x₀) (h • x₀) + C` and elements `gᵢ` with `xᵢ' ∈ gᵢ • s`, `g₀ = g`,
 `gₙ = h`; by §4.2 each `gᵢ⁻¹ * gᵢ₊₁` lies in `S`. With metric properness `S` is finite, and §3.3
 passes from `P_S` to `P`. (svarc55; milnor68; clayMargalit17, Theorem 7.5; bridsonHaefliger99,
-Proposition I.8.19; loeh17, Proposition 5.4.1.)
+Proposition I.8.19; loeh17, Proposition 5.4.1; cornulierHarpe16, Theorem 4.C.5(1), for locally
+compact groups.)
 
 *Needs:* §§1.4, 2.1, 3.1, 3.3, 3.4, 4.1, 4.2; Mathlib `Group.Generators.ofSet`, `Metric.diam`.
 
@@ -602,7 +615,7 @@ finitely generated group is quasi-isometric to the trivial group iff it is finit
 **Checks.**
 
 - `Group.QuasiIsometric G H` implies that `G` and `H` are finitely generated; for a group that is
-  not finitely generated, such as `ℚ`, `Group.QuasiIsometric ℚ ℚ` is false.
+  not finitely generated, such as `Multiplicative ℚ`, it is false of the group and itself.
 - `ℤ` and the trivial group are not quasi-isometric.
 
 ### 5.2 Finite-index subgroups and finite kernels
@@ -790,8 +803,9 @@ from Mathlib's `Group.Generators` and cite no section of this roadmap.
   Definition 5.1.6, Proposition 5.1.10, Proposition 5.2.5, Proposition 5.4.1, Corollaries 5.4.2
   and 5.4.7.
 - **cornulierHarpe16.** Y. Cornulier and P. de la Harpe, *Metric Geometry of Locally Compact
-  Groups*, EMS (2016), Definitions 3.B.1 and 3.B.5 (coarsely connected and large-scale geodesic
-  spaces).
+  Groups*, EMS (2016). Cited in the numbering of arXiv:1403.3796v4: Definitions 3.A.3, 3.A.8,
+  3.B.1 and 3.B.5 (coarsely connected and large-scale geodesic spaces), 4.B.2 and 4.C.1,
+  Propositions 3.B.7 and 3.B.9, Theorem 4.C.5.
 - **milnor68.** J. Milnor, *A note on curvature and fundamental group*, J. Differential Geom. 2
   (1968), 1–7.
 - **svarc55.** A. S. Švarc, *A volume invariant of coverings*, Dokl. Akad. Nauk SSSR 105 (1955),
@@ -800,8 +814,6 @@ from Mathlib's `Group.Generators` and cite no section of this roadmap.
   (<https://github.com/dkaysin/lean-coarse-geometry>), with a blueprint: quasi-isometries,
   coarsely geodesic spaces, word metrics and the Švarc–Milnor lemma in the form of §4.3; it
   incorporates S. Ghobash, `GeometricGroupTheoryLean`
-  (<https://github.com/koly777/GeometricGroupTheoryLean>). Mathlib pull requests
-  [#44853](https://github.com/leanprover-community/mathlib4/pull/44853) (the Cayley graph of a
-  generating family and its distance) and
-  [#44958](https://github.com/leanprover-community/mathlib4/pull/44958) (connectedness of Cayley
-  graphs).
+  (<https://github.com/koly777/GeometricGroupTheoryLean>). Two Mathlib pull requests: one adds
+  the file `Mathlib/Geometry/Group/CayleySimpleGraph.lean`, with the Cayley graph of a
+  generating family and its distance; the other proves connectedness of Cayley graphs.
