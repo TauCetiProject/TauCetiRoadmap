@@ -838,8 +838,8 @@ knot cobordisms. Mathlib: the stereographic projection, Euclidean spaces and sph
   floor, the relative ambient extension and the labelled smooth projection and Reidemeister
   comparison of §§2.4–2.6, and the polygonal–smooth comparison of §2.1.
 - [EquivariantGlNLinkHomology](../EquivariantGlNLinkHomology/README.md) uses the open models and
-  local planar calculus of §§1.6 and 1.8, the planar move relation and its dictionary (§§1.9,
-  2.9) and the affine chart (§3.3).
+  local planar calculus of §§1.6 and 1.8, the generic presentations and comparison move words of
+  §2.6, the planar move relation and its dictionary (§§1.9, 2.9) and the affine chart (§3.3).
 - [SurfacesInFourManifolds](../SurfacesInFourManifolds/README.md) identifies its neat surfaces in
   `S³ × [0, 1]` with the link cobordisms of §3.1 and uses the collars, affine chart and movies of
   §§3.2–3.4.
