@@ -6937,6 +6937,222 @@ via `μ_{G'}` ([Springer], §3.3, p. 12); so `Ĥ = ∏_τ Ĝ'` and `^LH = Ĥ ⋊
 *weil-restriction-separable-splitting*.
 *Lean:* none (README-only).
 
+### RG2.5.3 twisting elements, the canonical G_m-extension and the C-group
+
+In this section `G` is connected reductive over a field `K`, with absolute based root datum
+`Ψ_0(G) = (X^*, Δ, X_*, Δ^∨)`, based Galois action `μ_G` and pinned dual `Ĝ ⊃ T̂` as in RG2.5.1,
+and `δ ∈ ½X^*` is half the sum of the positive roots, so that `2δ` is `TauCeti.twoWeylVector` of
+the base `Δ`. `G̃` denotes the canonical extension of *canonical-gm-extension*, not a z-extension,
+and `Ĝ̃` its pinned dual. The dual objects are group schemes over `ℤ`, with points in every
+commutative ring `R`.
+
+**Twisting elements.** (*twisting-element*) A twisting element of `G` is an element `θ ∈ X^*`
+fixed by `μ_G(γ)` for every `γ ∈ Γ_K` with `⟨θ, α^∨⟩ = 1` for every `α^∨ ∈ Δ^∨` ([Buzzard–Gee],
+Definition 5.2.1, p. 28). The Galois condition is on the based action `μ_G`, not on the actual
+action on the characters of a maximal `K`-torus, and the notion depends on no choice, because
+`Ψ_0(G)` and `μ_G` are canonical (*l-group-change-of-pinning* (1)). Prove: (1) `δ` is fixed by
+`μ_G`, since each `μ_G(γ)` preserves `Δ` and so permutes the positive roots, and `⟨δ, α^∨⟩ = 1`
+for `α^∨ ∈ Δ^∨` (`TauCeti.coroot'_twoWeylVector`); so `δ` is a twisting element iff `δ ∈ X^*`.
+(2) For twisting elements `θ` and `θ'`, `θ − δ ∈ ½X^*` and `θ − θ' ∈ X^*` are orthogonal to every
+coroot, each coroot being an integral combination of `Δ^∨`, and `2θ − 2δ` is fixed by the Weyl
+group (`TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`). (3) The `μ_G`-fixed
+elements of `X^*` orthogonal to every coroot are the characters `G → G_m` defined over `K`: for a
+maximal torus `T` of `G_{K^sep}`, the characters of `G_{K^sep}` are those of the torus `G/G_der`,
+the elements of `X^* = X^*(T)` that vanish on `X_*(T ∩ G_der)`, the saturation of the coroot
+lattice ([Springer], 2.15 (a), p. 11), and the
+based and the actual Galois actions agree on them, Weyl elements fixing them. Hence the twisting
+elements of `G`, if there is one, form a torsor under the group `X^*(G)_K` of characters of `G`
+defined over `K`. Whether one exists depends on `μ_G` and not only on the root datum
+(`twistingElement_unitary`). ([Buzzard–Gee], §5.2, pp. 28–29, for (1) and for `θ − δ` lying in
+`½X^*(S′)`, `S′` the maximal split torus quotient of `G`; (2) and (3) are derived from the
+definition.)
+
+*Needs:* RG2.5.1 (*dual-based-root-datum*); RG2.5.2 (*l-group-change-of-pinning*); ReductiveGroups
+§§4.2 and 7.2 (Galois descent for groups of multiplicative type; the absolute based root datum with
+its Galois action); Mathlib `RootPairing.Base`; Tau Ceti `TauCeti.twoWeylVector`,
+`TauCeti.coroot'_twoWeylVector`, `TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `twistingElement_gl_n` — for `GL_n` (`X^* = ℤ^n`, simple coroots `e_k − e_{k+1}`, trivial `μ_G`)
+  the twisting elements are `(n−1, n−2, …, 0) + c(1, …, 1)`, `c ∈ ℤ`, the vector `(1, …, 1)` being
+  `det`; `δ = ((n−1)/2, (n−3)/2, …, (1−n)/2)` is one of them iff `n` is odd.
+- `twistingElement_pgl_2` (non-example) — for `PGL_2`, `X^* = ℤα` and `⟨kα, α^∨⟩ = 2k ≠ 1`, so
+  there is no twisting element, although `δ = α/2 ∈ ½X^*` satisfies both conditions. For `SL_2`,
+  `X^* = ℤϖ` with `⟨ϖ, α^∨⟩ = 1`, and `δ = ϖ` is the only twisting element: a semisimple simply
+  connected group has `δ ∈ X^*` and no nontrivial character.
+- `twistingElement_torus` — for a torus `T`, `Δ` is empty and the twisting elements are the
+  elements of `X^*(T)^{Γ_K}`, `0` among them.
+- `twistingElement_unitary` — for a quasi-split unitary group, with the absolute datum of `GL_n`
+  and `γ ∈ Γ_K` acting on `X^* = ℤ^n` by `(a_k) ↦ (−a_{n+1−k})` (RG2.5.1, check
+  `galoisAction_unitary`), the elements pairing to `1` with every simple coroot are
+  `θ = (a, a−1, …, a−n+1)`, `a ∈ ℤ`, and `γθ = θ` iff `2a = n − 1`. So a twisting element exists
+  iff `n` is odd, and it is then `δ`; the split form `GL_n` has one for every `n`.
+
+**The canonical `G_m`-extension.** (*canonical-gm-extension*) Let `G^ad = G/Z(G)`,
+`π : G^sc → G^ad` its simply connected central cover and `Z^sc = ker π = Z(G^sc)`, a finite
+`K`-group of multiplicative type, not smooth when `char K` divides its order. For a maximal torus
+`T` of `G_{K^sep}` with image `T^ad` in `G^ad` and `T^sc = π⁻¹(T^ad)`, `X^*(T^ad) = Q` is the root
+lattice, `X^*(T^sc) = P = {λ ∈ Q ⊗ ℚ : ⟨λ, α^∨⟩ ∈ ℤ for every coroot}` and `X^*(Z^sc) = P/Q`
+([Springer], 2.15 (b) and (e), pp. 10–11). Since `δ ∈ P` and `2δ ∈ Q`, the class of `δ` is a
+homomorphism `γ_G : Z^sc → μ_2 ⊂ G_m`. It is defined over `K` and depends on no choice: `μ_G`
+fixes `δ`, the Weyl group acts trivially on `P/Q`, and the Galois action on `X^*(Z^sc)` is the one
+induced by `μ_G`, since the based and the actual actions on the characters of a maximal `K`-torus
+differ by Weyl elements. Let `G^1 = (G^sc × G_m)/{(z, γ_G(z)) : z ∈ Z^sc}`, the push-out of
+`1 → Z^sc → G^sc → G^ad → 1` along `γ_G`, mapping to `G^ad` by `[(h, λ)] ↦ π(h)`, and define
+`G̃ = G ×_{G^ad} G^1`, with `c : G̃ → G` the projection, `ι : G_m → G̃` the map
+`λ ↦ (1, [(1, λ)])` and `ξ : G̃ → G_m` the character induced by `(h, λ) ↦ λ²`, trivial on the
+embedded `Z^sc` because `γ_G² = 1`. All of this is defined over `K`. Prove:
+(1) `1 → G_m → G̃ → G → 1`, with the maps `ι` and `c`, is an exact sequence of `K`-groups with
+`ι` central, and `G̃` is connected reductive. An isomorphism `G ≅ G'` induces an isomorphism
+`G̃ ≅ G̃'` compatible with `ι` and `c`; a quotient map `G' → G` of connected reductive groups with
+central kernel identifies their adjoint groups, and then `G̃' = G' ×_G G̃`.
+(2) `(c, ξ) : G̃ → G × G_m` is a central isogeny with kernel `ι(μ_2)`. In the coordinates it
+gives, for `T̃ = c⁻¹(T)`, the cocharacters of `T̃` form
+`X_*(T̃) = {(μ, m) ∈ X_* ⊕ ℤ : m ≡ ⟨2δ, μ⟩ (mod 2)}` and the characters form
+`X^*(T̃) = (X^* ⊕ ℤ) + ℤ(δ, ½)` inside `(X^* ⊕ ℤ) ⊗ ℚ`, with
+the pairing `⟨(x, n), (μ, m)⟩ = ⟨x, μ⟩ + nm`; the roots of `G̃` are the `(α, 0)`, the coroots the
+`(α^∨, 0)`, the base is `Δ`, `ι = (0, 2)` and `ξ = (0, 1)`, and `μ_{G̃}` acts through `μ_G` on the
+first coordinate and trivially on the second.
+(3) `θ̃ = (δ, ½)`, the pull-back of the character `[(t, λ)] ↦ δ(t)λ` of `(T^sc × G_m)/Z^sc`, is a
+twisting element of `G̃`, its canonical twisting element, with `⟨θ̃, ι⟩ = 1` and
+`2θ̃ = 2δ ∘ c + ξ`.
+(4) The splittings of the extension, the homomorphisms `r : G̃ → G_m` defined over `K` with
+`r ∘ ι = id`, correspond bijectively to the twisting elements `t` of `G` by `r = θ̃ − (t, 0)`, and
+a splitting `r` gives the isomorphism `(c, r) : G̃ ≅ G × G_m`; so the extension splits over `K`
+iff `G` has a twisting element.
+([Buzzard–Gee], Proposition 5.3.1 and its proof, pp. 30–31, stated over a number field: the
+push-out along `γ_G`, the pull-back to `G`, `θ̃` and the bijection of (4); the argument uses only
+the root datum and Galois descent. The character `ξ` is the one of the proof of Proposition 5.3.3,
+p. 32; the coordinates of (2) are derived from the construction.)
+
+*Needs:* *twisting-element*; RG2.5.1 (*dual-based-root-datum*); ReductiveGroups §§3.3, 4.2, 6.1
+and 9D.5 (quotients by central subgroups; groups of multiplicative type and their Galois descent;
+the centre; the simply connected cover of the adjoint group and its kernel).
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `canonicalExtension_torus` — for a torus `T`, `G^ad = G^sc = 1`, `G̃ = T × G_m`, `ξ(t, λ) = λ²`
+  and `θ̃` is the projection to `G_m`; the splittings `θ̃ − (t, 0)`, `t ∈ X^*(T)^{Γ_K}`, are all
+  the characters of `T × G_m` defined over `K` that restrict to the identity on `G_m`.
+- `canonicalExtension_pgl_2` — for `PGL_2`, `Z^sc = μ_2 ⊂ SL_2` and `γ_G` is the identity of
+  `μ_2` (`δ` is the fundamental weight, with `δ(−1) = −1`); `[(h, λ)] ↦ λh` identifies
+  `G̃ = G^1` with `GL_2`, `ι` with the scalars and `ξ` with `det`. As there is no twisting element,
+  no character `r` of `GL_2` has `r(λ·1) = λ`: the characters are the powers of `det`, and
+  `det(λ·1) = λ²`.
+- `canonicalExtension_sl_2` — for `SL_2`, `G^1 = GL_2` as for `PGL_2`, and
+  `G̃ = {(g, h) ∈ SL_2 × GL_2 : h ∈ G_m·g}`; writing `h = λg` identifies `G̃` with `SL_2 × G_m`,
+  and `(g, λg) ↦ λ` is the splitting `θ̃ − (δ, 0)` given by the twisting element `δ = ϖ`.
+- `canonicalExtension_pgl_3` (non-example) — for `PGL_3`, `Z^sc = μ_3 ⊂ SL_3` and
+  `δ = α_1 + α_2 ∈ Q`, so `γ_G = 1`, `G̃ = PGL_3 × G_m` and `δ` is a twisting element. All of
+  `Z^sc` has to be divided out of `G^sc × G_m`: the quotient of `SL_3 × G_m` by a subgroup of order
+  at most `2`, such as the one generated by `(z, −1)` for a central `z` of order at most `2`,
+  maps onto `PGL_3` with kernel `μ_3 × G_m`, not `G_m`.
+
+**The dual of the canonical extension.** (*dual-of-canonical-extension*) Regard
+`2δ ∈ X^* = X_*(T̂)` as a cocharacter of `T̂`, `RootPairing.twoWeylCocharacter` of `Ψ_0(G)^∨` and
+`Δ^∨`, and let `ε_G : μ_2 → T̂` be its restriction to `μ_2 ⊂ G_m`; through
+`Hom(μ_2, T̂) = X^*/2X^*` it is the class of `2δ`, trivial iff `δ ∈ X^*`. Put
+`e_G = ε_G(−1) ∈ T̂(ℤ)`. Prove:
+(1) `ε_G` is central in `Ĝ`: each root `α^∨` of `Ĝ` composed with `2δ` is `u ↦ u^{2 ht(α^∨)}`
+(`RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter`), trivial on `μ_2`. It is fixed by
+the Galois action, which acts on the cocharacters of `T̂` through `μ_G`, and it does not change
+when `2δ` is replaced by `w(2δ)` for `w` in the Weyl group, as `w(2δ) − 2δ ∈ 2Q`
+(`TauCeti.smul_twoWeylVector_sub_twoWeylVector`). So `e_G` is a central element of order dividing
+`2`.
+(2) The pinned dual of the central isogeny `(c, ξ)` of *canonical-gm-extension*
+(*dual-isogenies-and-products* (1) and (2), the dual of `G_m` being `G_m` with trivial action) is a
+`Γ_K`-equivariant central isogeny `Ĝ × G_m → Ĝ̃` whose kernel is `μ_2`, embedded by
+`ζ ↦ (ε_G(ζ), ζ)`: the character lattice `X_*(T̃)` of `T̂̃` is the sublattice
+`{(μ, m) : m ≡ ⟨2δ, μ⟩ (mod 2)}` of `X_* ⊕ ℤ`, and the kernel `D((X_* ⊕ ℤ)/X_*(T̃))` of
+ReductiveGroups §9B.2 is the image of `μ_2` under the cocharacter `(2δ, 1)`. So
+`Ĝ̃ ≅ (Ĝ × G_m)/μ_2`, with `Γ_K` acting through the factor `Ĝ`.
+(3) `d : Ĝ̃ → G_m`, `[(g, z)] ↦ z²`, and `ĵ : Ĝ → Ĝ̃`, `g ↦ [(g, 1)]`, are `Γ_K`-equivariant
+homomorphisms of `ℤ`-group schemes. `d` is the character of `Ĝ̃` whose restriction to `T̂̃` is
+`ι ∈ X_*(T̃) = X^*(T̂̃)`, the dual of `ι`, and on `T̂` the cocharacter map of `ĵ` is `x ↦ (x, 0)`,
+the dual of `c`. The canonical twisting element `θ̃ ∈ X^*(T̃) = X_*(T̂̃)` is a `Γ_K`-fixed
+cocharacter of `T̂̃` with `d ∘ θ̃ = id`, since `⟨θ̃, ι⟩ = 1`.
+(4) `1 → Ĝ → Ĝ̃ → G_m → 1`, with the maps `ĵ` and `d`, is an exact sequence of `ℤ`-group schemes:
+`ĵ` identifies `Ĝ` with the kernel of `d`, not only up to identity components, and `θ̃` splits
+`d`. So for every commutative ring `R`, `ĵ` identifies `Ĝ(R)` with the kernel of `d` on `Ĝ̃(R)`,
+and `d` maps `Ĝ̃(R)` onto `R^×`.
+(5) For every commutative ring `R` the sequence
+`1 → μ_2(R) → Ĝ(R) × R^× → Ĝ̃(R) → R^×/R^{×2} → 1` is exact, the first map being
+`ζ ↦ (ε_G(ζ), ζ)` and the last `d` modulo squares. Over a field `k` of characteristic different
+from `2`, `μ_2(k) = {±1}` and the kernel is generated by `(e_G, −1)`; if moreover every element of
+`k^×` is a square, as for `k` algebraically closed, `Ĝ̃(k) = (Ĝ(k) × k^×)/⟨(e_G, −1)⟩`.
+([Buzzard–Gee], Proposition 5.3.3 and its proof, pp. 32–33, over `ℚ̄_p`: `e_G` is central and
+independent of the choices, and `Ĝ × G_m → Ĝ̃` is a Galois-equivariant surjection with kernel
+generated by `(e_G, −1)`. The form over `ℤ` with `μ_2`, which keeps the kernel in characteristic
+`2`, and (3)–(5) are derived here.)
+
+*Needs:* *canonical-gm-extension*; RG2.5.1 (*langlands-dual-group*, *galois-action-on-dual-group*);
+RG2.5.2 (*dual-isogenies-and-products*); ReductiveGroups §§9B.2 and 9D.1 (central quotients of
+pinned groups by diagonalizable subgroups of the torus; homomorphisms of diagonalizable groups over
+`ℤ`); Tau Ceti `RootPairing.twoWeylCocharacter`,
+`RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter`,
+`TauCeti.smul_twoWeylVector_sub_twoWeylVector`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `dualCanonical_gl_n` — for `GL_n`, `2δ = (n−1, n−3, …, 1−n)`, `ε_G(ζ) = ζ^{n−1}·1` and
+  `e_G = (−1)^{n−1}`; `[(g, z)] ↦ (z^{n−1}g, z²)` is an isomorphism `(GL_n × G_m)/μ_2 ≅ GL_n × G_m`
+  carrying `d` to the second projection.
+- `dualCanonical_pgl_2` — for `PGL_2`, `Ĝ = SL_2`, `2δ` is the coroot `t ↦ diag(t, t⁻¹)` of
+  `SL_2`, `ε_G(ζ) = ζ·1` and `e_G = −1`; `[(g, z)] ↦ zg` is an isomorphism
+  `(SL_2 × G_m)/μ_2 ≅ GL_2` carrying `d` to `det`, as it must be, `G̃ = GL_2` being self-dual.
+  `diag(2, 1) ∈ GL_2(ℚ)` has determinant `2 ∉ ℚ^{×2}`, so it is not the image of a point of
+  `SL_2(ℚ) × ℚ^×`: the quotient of the groups of points is a proper subgroup of `Ĝ̃(ℚ)`.
+- `dualCanonical_sl_2` — for `SL_2`, `Ĝ = PGL_2` and `2δ = 2ϖ ∈ 2X^*`, so `ε_G = 1`, and
+  `[(g, z)] ↦ (g, z²)` is an isomorphism `(PGL_2 × G_m)/μ_2 ≅ PGL_2 × G_m` carrying `d` to the
+  second projection.
+- `dualCanonical_product` — for `G = G_1 × G_2`, `ε_G = (ε_{G_1}, ε_{G_2})`, and
+  `[(g_1, g_2, z)] ↦ ([(g_1, z)], [(g_2, z)])` is a `Γ_K`-equivariant isomorphism of `Ĝ̃` onto the
+  fibre product of `Ĝ̃_1` and `Ĝ̃_2` over `d_1` and `d_2`, carrying `d` to their common value.
+
+**The C-group.** (*c-group*) The C-group of `G` is the L-group of `G̃`, `^CG := ^LG̃` of
+*l-group*, in each of its forms: `^CG(R) = Ĝ̃(R) ⋊ Γ` with `Γ = Γ_K` (Galois form),
+`Γ = Gal(K'/K)` for a finite Galois `K'/K` through which `μ_G` factors (finite form; `μ_{G̃}`
+factors through the same quotients, being `μ_G` on `X^*` and fixing `ξ` and `θ̃`) or a group `W`
+acting through a homomorphism `W → Γ_K` (Weil form), and, for finite `Γ`, the group scheme
+`Ĝ̃ ⋊ Γ_ℤ` ([Buzzard–Gee], Definition 5.3.2, p. 32). Since `d` is fixed by the Galois action,
+`d(g, γ) = d(g)` defines a homomorphism `d : ^CG(R) → R^×`, trivial on the Galois section and
+natural in `R` (on `Ĝ̃ ⋊ Γ_ℤ`, a character), and `(g, γ) ↦ (ĵ(g), γ)` is an injective homomorphism
+`^LG(R) → ^CG(R)` over `Γ`. Prove: (1) the image of `^LG(R)` is the kernel of `d`, and
+`(d, pr) : ^CG(R) → R^× × Γ` is onto with kernel `ĵ(Ĝ(R))`. (2) The coefficient maps `mapCoeff`
+of *l-group* for `G̃` commute with `d` and with the inclusion of `^LG`. (3) The change of pinning
+of *l-group-change-of-pinning* for `G̃`, conjugation by an element of `Ĝ̃(k)`, preserves `d` and
+`ĵ(Ĝ(k))`, and an isomorphism `G ≅ G'` induces an isomorphism `^CG ≅ ^CG'` over `Γ` compatible
+with `d`. (4) A central isogeny `G' → G` induces the central isogeny `G̃' = G' ×_G G̃ → G̃`, which
+carries `ι'` to `ι`; its pinned dual (*dual-isogenies-and-products* (1)) gives a homomorphism
+`^CG(R) → ^CG'(R)` over `Γ` whose composite with `d'` is `d`. (5) For `G = G_1 × G_2`, `^CG(R)` is
+the fibre product of `^CG_1(R)` and `^CG_2(R)` over the maps `(d_i, pr)` to `R^× × Γ`
+(`dualCanonical_product`). (6) For an algebraically closed field `k` of characteristic different
+from `2`, `(e_G, 1)` is central in `^LG(k)` and
+`^CG(k) = (^LG(k) × k^×)/⟨((e_G, 1), −1)⟩`, with `d` the square of the second coordinate, by (5)
+of *dual-of-canonical-extension*. SmoothRepresentationsOfLocalGroups SR.4.2
+(*c-group-formulation*) uses this description for unramified groups over local fields, with
+algebraically closed coefficient fields of characteristic different from `p` and `2`; its
+`Σ*(−1)` is `e_G`.
+
+*Needs:* *dual-of-canonical-extension*; RG2.5.2 (*l-group*, *l-group-change-of-pinning*,
+*dual-isogenies-and-products*); Mathlib `SemidirectProduct.map`, `SemidirectProduct.rightHom`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `cGroup_gl_n` — for `GL_n` the Galois action on `Ĝ̃ ≅ GL_n × G_m` (`dualCanonical_gl_n`) is
+  trivial, so `^CG(R) ≅ GL_n(R) × R^× × Γ` over `Γ`, with `d` the projection to `R^×`.
+- `cGroup_torus` — for a torus `T`, `[(t, z)] ↦ (t, z²)` identifies `Ĝ̃` with `T̂ × G_m`, `Γ`
+  acting on `T̂` alone, so `^CT(R) ≅ ^LT(R) × R^×` with `d` the projection to `R^×`.
+- `cGroup_pgl_2` — for split `PGL_2`, `^CG(R) ≅ GL_2(R) × Γ` with `d = det`, and `^LG(R)` is
+  `SL_2(R) × Γ`, the kernel of `d`. Through the isomorphism of `dualCanonical_pgl_2` the
+  cocharacter `θ̃` is `z ↦ diag(z, 1)`, a section of `det`, and `d` takes the value `2` on
+  `^CG(ℚ)` although no point of `SL_2(ℚ) × ℚ^×` has image of determinant `2`.
+
 ### Examples
 
 **Dual groups of tori and `GL_n`.** (*torus-and-gl-dual-groups*) (1) For a torus `T`, `T̂` is the split
@@ -7081,7 +7297,9 @@ The roadmap owns, layer by layer:
   representation-theoretic roadmaps that cite this one.
 - RG2.5: the dual group, its Galois action, the abstract L-group functors and the finite
   semidirect-product group scheme, with their pointwise comparisons and standard Levi subgroups
-  over coefficient fields. Spaces of Langlands parameters, Weil–Deligne parameters and the moduli of L-parameters are not part of this
+  over coefficient fields; twisting elements, the canonical `G_m`-extension `G̃` of a connected
+  reductive group with its canonical twisting element, the dual `Ĝ̃ = (Ĝ × G_m)/μ_2` with
+  `d : Ĝ̃ → G_m`, and the C-group `^CG = ^LG̃`. Spaces of Langlands parameters, Weil–Deligne parameters and the moduli of L-parameters are not part of this
   roadmap; neither is Shapiro's lemma comparing parameters of a Weil restriction with those of the
   original group, nor the dual embedding `Ĝ ↪ Ĝ̃` of a z-extension as a morphism of `ℤ`-group
   schemes.
@@ -7138,6 +7356,7 @@ and the regular-Haar linear image law used by the positive-characteristic analyt
 | Dual pairing and double flip | `RootPairing.flip`, `RootPairing.flip_flip` | `Mathlib/LinearAlgebra/RootSystem/Defs.lean` |
 | Dual base and support | `RootPairing.Base.flip`, `RootPairing.Base.flip_support` | `Mathlib/LinearAlgebra/RootSystem/Base.lean` |
 | Points of the dual torus | `TauCeti.DiagonalizableGroup.pointsMulEquiv` | `TauCeti/Algebra/AlgebraicGroup/DiagonalizableGroup/Basic.lean` |
+| Sum of the positive roots, its coroot pairings and Weyl translates; the cocharacter `2ρ^∨` | `TauCeti.twoWeylVector`, `TauCeti.coroot'_twoWeylVector`, `TauCeti.smul_twoWeylVector_sub_twoWeylVector`, `TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`, `RootPairing.twoWeylCocharacter`, `RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter` | `TauCeti/LinearAlgebra/RootSystem/Weyl/Vector.lean`, `TauCeti/Algebra/AlgebraicGroup/SplitTorus/RootDatum/TwoWeylCocharacter.lean` |
 | L-group projection, inclusion, section, multiplication | `SemidirectProduct.rightHom`, `SemidirectProduct.inl`, `SemidirectProduct.inr`, `SemidirectProduct.mul_left` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
 | Projection surjectivity and kernel | `SemidirectProduct.rightHom_surjective`, `SemidirectProduct.range_inl_eq_ker_rightHom` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
 | Section and split product | `SemidirectProduct.rightHom_comp_inr`, `SemidirectProduct.mulEquivProd` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
@@ -7300,6 +7519,9 @@ consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maxi
 relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
 uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
 layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
+For RG2.5.3, ReductiveGroups §9D.5 supplies the simply connected central cover of the adjoint
+group with its kernel, §9D.1 the homomorphisms between diagonalizable groups over `ℤ` and §9B.2
+the central quotients of pinned groups by diagonalizable subgroups of the torus.
 ReductiveGroups §1.1 supplies the comodule/action dictionary over a commutative ring with flat
 coordinate Hopf algebra, which RG2.3.10 (*fixer-stable-lattices*) applies over `O` to turn an
 `O(𝒢_x)`-subcomodule lattice `Λ` into a morphism `𝒢_x → GL(Λ)`.
