@@ -10032,7 +10032,8 @@ Ceti's at the pin (*Simplicial complexes* under *From Tau Ceti*). This layer joi
 1's PL manifolds, proves the two-dimensional, three-dimensional and smooth triangulation
 theorems, compares the topological, PL and smooth categories in dimensions two and three, and
 states Manolescu's theorem and Zeeman's conjecture. Layer 11.6 states, for FourManifolds, the
-stable tangent classifier and the Kirby–Siebenmann class of topological manifolds.
+stable tangent classifier and, under Kirby and Siebenmann's theorem `TOP/PL ≃ K(ℤ/2, 3)` as a
+hypothesis, the Kirby–Siebenmann class of topological manifolds.
 
 ### 11.1 The realization and its CW structure
 
@@ -10572,9 +10573,13 @@ Layer 11.1 (glued homotopies and ordered cylinders).
 ### 11.6 Topological microbundles, the stable tangent classifier and the Kirby–Siebenmann class
 
 This section belongs with the theory of topological manifolds, TopologicalManifolds Layers 1, 2
-and 5, where the proofs of its statements use classifying spaces and obstruction theory from
-roadmaps that consume this one. It is stated here for FourManifolds, which uses it in its §§3.5,
-3.6, 3.8 and 4.2; no other section of this roadmap needs it. Manifolds are Hausdorff and second
+and 5. It is stated here for FourManifolds, which uses it in its §§3.5, 3.6, 3.8 and 4.2; no
+other section of this roadmap needs it. Its proofs take the classification of principal bundles
+from GeneralizedCohomology §2.9, and CW approximation and obstruction theory from
+AlgebraicTopology §§4.10 and 8.9. Kirby and Siebenmann's theorem that `TOP/PL` is an
+Eilenberg–MacLane space `K(ℤ/2, 3)`, called (KS) below, is not proved in this roadmap
+(TopologicalManifolds proves it in its Layer 5): the class `ks` and every statement about it are
+made under (KS) as a hypothesis, which their consumers carry. Manifolds are Hausdorff and second
 countable, possibly with boundary. FNOP and Rudyak are the survey and the book so labelled under
 References.
 
@@ -10587,21 +10592,27 @@ microbundle** of an `n`-manifold `M` without boundary is `M → M × M → M`, t
 the first projection (FNOP, Definition 6.18). For `M` with boundary it is defined as the restriction
 of the tangent microbundle of `M ∪ (∂M × [0, 1))`, glued along `∂M = ∂M × 0`.
 
-`TOP(n)` is the group of homeomorphisms of `ℝⁿ` fixing `0`, with Tau Ceti's compact-open topology on
-homeomorphisms (`TauCeti.instTopologicalSpaceHomeomorph`), which makes it a topological group
+`TOP(n)` is the group of homeomorphisms of `ℝⁿ` fixing `0`, with Tau Ceti's topology on
+homeomorphisms (`TauCeti.instTopologicalSpaceHomeomorph`), the compact-open topology of the map and
+its inverse, induced by `h ↦ (h, h⁻¹)`, which makes it a topological group
 (`TauCeti.instIsTopologicalGroupHomeomorph`). It is stabilized by `h ↦ h × id_ℝ` (FNOP, Definition
-6.3). A topological `ℝⁿ`-bundle is a fibre bundle with fibre `ℝⁿ`, structure group `TOP(n)` and zero
-section. Prove Kister's theorem: an `n`-dimensional microbundle `(i, p)` over a topological
-manifold `B` has an open neighbourhood `F` of `i(B)` on which `p` is a topological `ℝⁿ`-bundle,
-with zero section `i` and underlying microbundle `(i, p)`. Two topological `ℝⁿ`-bundles over `B`
-with equivalent underlying microbundles are isomorphic (FNOP, Theorem 6.17).
+6.3, which uses the compact-open topology of maps alone; the two topologies agree exactly when
+inversion is continuous for the latter). A topological `ℝⁿ`-bundle is a fibre bundle with fibre
+`ℝⁿ`, structure group `TOP(n)` and zero section. Prove Kister's theorem: an `n`-dimensional
+microbundle `(i, p)` over a topological manifold `B` has an open neighbourhood `F` of `i(B)` on
+which `p` is a topological `ℝⁿ`-bundle, with zero section `i` and underlying microbundle `(i, p)`.
+Two topological `ℝⁿ`-bundles over `B` with equivalent underlying microbundles are isomorphic (FNOP,
+Theorem 6.17).
 
 Let `BTOP(n)` be Milnor's classifying space `TauCeti.MilnorClassifyingSpace` of `TOP(n)`, with its
 principal bundle `TauCeti.MilnorBundleFiber`, let `BTOP(n) → BTOP(n + 1)` be the map
 `ContinuousMonoidHom.milnorClassifyingSpaceMap` of the stabilization, and let `BTOP` be the mapping
 telescope of these maps. Pulling back the associated `ℝⁿ`-bundle identifies `[B, BTOP(n)]` with the
-isomorphism classes of topological `ℝⁿ`-bundles over a paracompact Hausdorff space `B` (FNOP,
-Proposition 6.2 and its proof, for numerable bundles). The **tangent classifier** `τ_M : M → BTOP(n)`
+isomorphism classes of topological `ℝⁿ`-bundles over a paracompact Hausdorff space `B`, over which
+every bundle is numerable: this is GeneralizedCohomology §2.9's classification of numerable
+principal bundles, for the group `TOP(n)`, carried along the passage from a principal
+`TOP(n)`-bundle to its associated `ℝⁿ`-bundle (FNOP, Proposition 6.2 and its proof, for numerable
+bundles). The **tangent classifier** `τ_M : M → BTOP(n)`
 of an `n`-manifold `M` classifies Kister's bundle in its tangent microbundle; `τ_M` and its
 stabilization `M → BTOP` are unique up to homotopy (FNOP, Definition 6.18). Prove that `τ_M` is
 natural for open embeddings, and that a homeomorphism `f : M → N` satisfies `τ_N ∘ f ≃ τ_M`.
@@ -10612,14 +10623,26 @@ Definition 6.9). `BPL(n)` is the classifying space of the realization of the sim
 `k`-simplices are the PL automorphisms of the bundle `ℝⁿ × Δᵏ → Δᵏ` fixing the zero section. It
 classifies PL `ℝⁿ`-bundles (FNOP, Definition 6.11 and Proposition 6.13). The
 classifying map of its universal bundle, regarded as a topological bundle, is `BPL(n) → BTOP(n)`.
-These maps are compatible with stabilization, and their colimit `α : BPL → BTOP` is, up to
-homotopy, a principal fibration with fibre `TOP/PL` (Rudyak, §2, diagram (2.6) and fibration (2.7)). State
-Kirby and Siebenmann's theorem that `TOP/PL` is an Eilenberg–MacLane space `K(ℤ/2, 3)` (Rudyak,
-Corollary 8.8). The characteristic class of `α` is the **universal Kirby–Siebenmann class**
-`ks ∈ H⁴(BTOP; ℤ/2)`, in singular cohomology (`TopCat.singularCohomology`). For a CW complex `X`, a
-map `f : X → BTOP` lifts through `α` exactly when `f*ks = 0`, and the lifts up to vertical
-homotopy then form a torsor under `H³(X; ℤ/2)` (Rudyak, §20, (20.1)). The **Kirby–Siebenmann
-class** of a topological manifold `M` is `ks(M) = τ_M*ks ∈ H⁴(M; ℤ/2)` for the stable `τ_M`
+These maps are compatible with stabilization, and `TOP/PL` is the homotopy fibre of their colimit
+`BPL → BTOP` (Rudyak, §2, diagram (2.6) and fibration (2.7)): the fibre `TauCeti.MappingPathFiber`
+of the endpoint map of its mapping-path replacement `TauCeti.MappingPathSpace`, which is a Hurewicz
+fibration (`TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`) and so a Serre fibration
+(`TauCeti.IsHurewiczFibration.mem_serreFibrations`). Write `α` for this replacement, a fibration
+over `BTOP` whose total space deformation retracts onto `BPL`.
+(KS) is the statement that `TOP/PL` is a `K(ℤ/2, 3)` (Rudyak, Corollary 8.8), and the rest of this
+paragraph assumes it. The fibre of `α` is then path-connected and simply connected with
+`π₃ = ℤ/2`, on which `π₁(BTOP)` acts trivially since `ℤ/2` has no other automorphism, so the
+obstruction theory of AlgebraicTopology §8.9 applies to lifts through `α` of maps from CW
+complexes, and its only nonzero obstruction and difference groups are those with coefficients in
+`π₃`. The **universal Kirby–Siebenmann class** `ks ∈ H⁴(BTOP; ℤ/2)`, in singular cohomology
+(`TopCat.singularCohomology`), is the first obstruction to lifting a CW approximation of `BTOP`
+through `α`, carried to `BTOP` along the approximation, on which singular cohomology is an
+isomorphism (AlgebraicTopology §4.10); Rudyak, (20.1), obtains it as the characteristic class of
+`α`. For a CW complex `X`, a map `f : X → BTOP` lifts through `α` exactly when `f*ks = 0`, and the
+lifts up to vertical homotopy then form a torsor under `H³(X; ℤ/2)`, by the extension and
+difference criteria of AlgebraicTopology §8.9 over `X` and over `X × [0, 1]` relative to
+`X × {0, 1}` (Rudyak, §20, its opening paragraph). The **Kirby–Siebenmann class** of a topological
+manifold `M` is `ks(M) = τ_M*ks ∈ H⁴(M; ℤ/2)` for the stable `τ_M`
 (Rudyak, (20.2)). It vanishes when `M` has a PL structure, since the PL tangent bundle then lifts
 `τ_M` to `BPL` (Rudyak, §4 and Theorem 20.1).
 
@@ -10650,12 +10673,20 @@ microbundles `ν`, `ν'` of embeddings into `ℝᵐ` and `ℝᵐ'` satisfy `ν �
   `ks = σ/8 = 1 mod 2` (FNOP, Theorem 9.2(4)). So its stable tangent microbundle has no PL
   reduction, which agrees with its having no PL structure (Layer 11.2). A class `ks = 0` would
   satisfy every vanishing statement above and is excluded by this case.
+- *With boundary.* For a compact connected `4`-manifold `M` with `∂M ≠ ∅`, Lefschetz duality with
+  `ℤ/2` coefficients gives `H⁴(M; ℤ/2) ≅ H₀(M, ∂M; ℤ/2) = 0` (Hatcher, *Algebraic Topology*,
+  Theorem 3.43), so `ks(M) = 0`. The Kirby–Siebenmann invariant of FNOP, §9.2, lies in
+  `H⁴(M, ∂M; ℤ/2) = ℤ/2` instead, and on the `E₈` manifold minus an open ball it is `1`: gluing
+  the ball back gives the `E₈` manifold, and the ball has invariant `0` (FNOP, Theorem 9.2(1), (4)
+  and (5)). So `ks(M)` is not that relative invariant.
 
 *Needs:* Tau Ceti `TauCeti.instTopologicalSpaceHomeomorph`,
 `TauCeti.instIsTopologicalGroupHomeomorph`, `TauCeti.MilnorClassifyingSpace`,
 `TauCeti.MilnorBundleFiber`, `ContinuousMonoidHom.milnorClassifyingSpaceMap`,
+`TauCeti.MappingPathSpace`, `TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`,
+`TauCeti.MappingPathFiber`, `TauCeti.IsHurewiczFibration.mem_serreFibrations`,
 `TopCat.singularCohomology`, `TauCeti.IsLocallyFlat`; Mathlib `FiberBundle`, `SimplicialObject`;
-§§1.6, 2.1 and 11.1.
+§§1.6, 2.1 and 11.1; GeneralizedCohomology §2.9; AlgebraicTopology §§4.10 and 8.9.
 
 ### Examples
 
@@ -10677,9 +10708,10 @@ for Layer 11.2.1; Mathlib CW complexes.
 Also Mathlib's simplicial-set realization and compactly generated spaces; the native realization,
 product, cellular-chain, finite-CW-type and connected-manifold declarations of the supplier
 contracts; Layer 1.6 (the PL groupoid and its forgetful
-map) for the PL form of Moise's theorem. Layer 11.6 needs Layers 1.6, 2.1 and 11.1 and the
-pinned homeomorphism groups, Milnor classifier and singular cohomology, and no other section of
-this layer needs it. The Kirby–Siebenmann classification of PL structures lies outside this
+map) for the PL form of Moise's theorem. Layer 11.6 needs Layers 1.6, 2.1 and 11.1,
+GeneralizedCohomology §2.9, AlgebraicTopology §§4.10 and 8.9 and the pinned homeomorphism groups,
+Milnor classifier, mapping-path fibrations and singular cohomology, and no other section of this
+layer needs it. The Kirby–Siebenmann classification of PL structures lies outside this
 roadmap and outside GeometricTopology, Part II, and is no input of this layer.
 
 ## Downstream consumers
@@ -10689,7 +10721,9 @@ roadmap and outside GeometricTopology, Part II, and is no input of this layer.
   constructions; the CW structure of a realization and its transport along homeomorphisms, which
   it also uses, are Tau Ceti's at the pin.
   It also uses Layer 11.1's polyhedra and, through the smooth triangulations of Layer 11.3, that
-  compact smooth manifolds have finite CW type. Nothing of AlgebraicTopology is consumed here.
+  compact smooth manifolds have finite CW type. In the other direction, Layer 11.6 consumes
+  AlgebraicTopology §§4.10 and 8.9 (CW approximation and relative obstruction theory); no section
+  of this roadmap needs Layer 11.6.
 - **ClassifyingSpaces** consumes Layer 11.1's polyhedra, their weak topology and the cellular
   chains of countable joins.
 - **CharacteristicClasses**, **GeneralizedCohomology**, **TopologicalKTheory**,
@@ -10734,7 +10768,8 @@ roadmap and outside GeometricTopology, Part II, and is no input of this layer.
   and Layer 6.2.1's vanishing of the knot Arf invariant on smoothly and topologically slice
   knots (item 5); it owns the four-dimensional theorems this roadmap states (the
   dimension-four annulus theorem and Freedman's theorem). Its §§3.5, 3.6, 3.8 and 4.2 use Layer
-  11.6's stable tangent microbundle, Kirby–Siebenmann class and stable normal bundle.
+  11.6's stable tangent microbundle, Kirby–Siebenmann class and stable normal bundle; the class is
+  stated there under Kirby and Siebenmann's theorem `TOP/PL ≃ K(ℤ/2, 3)` as a hypothesis.
 - **TemperleyLiebOperatorAlgebras** consumes Layer 4.5.3's finite algebraic
   Clifford map, scalar trace, radical quotient, coordinate inclusions and braid phases, and
   Layer 4's Jones polynomial of braid closures; its §1.7 adds the analytic adjoint, the
@@ -11090,7 +11125,9 @@ This roadmap leaves the following to other roadmaps.
   class `ks(M) ∈ H⁴(M; ℤ/2)` vanishes, the PL structures up to concordance then forming a torsor
   under `H³(M; ℤ/2)` (Kirby–Siebenmann, *Foundational Essays*, Essays IV and V). Its carriers, the
   stable tangent microbundle, `BTOP`, `BPL`, the class `ks` and its lifting criterion, and the stable
-  normal bundle are stated in Layer 11.6. That section is what FourManifolds asks of this roadmap
+  normal bundle are stated in Layer 11.6, the class `ks` and its lifting criterion under Kirby and
+  Siebenmann's theorem `TOP/PL ≃ K(ℤ/2, 3)` as a hypothesis, which this roadmap does not prove. That
+  section is what FourManifolds asks of this roadmap
   for the stable tangent microbundle; it belongs with TopologicalManifolds, and no other section of
   this roadmap needs it. The passage from lifts of the tangent classifier to PL structures is not
   stated here. This roadmap states the comparison of structures that needs
@@ -11311,14 +11348,22 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   (`Topology/PL/Compact.lean`)
   and the inverse criterion `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`
   (`Topology/PL/Inverse.lean`).
-- **Homeomorphism groups, Milnor's classifier and cohomology**, for Layer 11.6: the compact-open
-  topology `TauCeti.instTopologicalSpaceHomeomorph`, a group topology on `X ≃ₜ X` for locally
-  compact `X` (`TauCeti.instIsTopologicalGroupHomeomorph`, `Topology/Homeomorph/CompactOpen.lean`);
+- **Homeomorphism groups, Milnor's classifier and cohomology**, for Layer 11.6: the topology
+  `TauCeti.instTopologicalSpaceHomeomorph` on `X ≃ₜ Y`, the compact-open topology of the map and
+  its inverse (induced by `f ↦ (f, f⁻¹)` into `C(X, Y) × C(Y, X)`), a group topology on `X ≃ₜ X`
+  for locally compact `X` (`TauCeti.instIsTopologicalGroupHomeomorph`,
+  `Topology/Homeomorph/CompactOpen.lean`);
   Milnor's `TauCeti.MilnorClassifyingSpace G` of a topological group, its numerable principal
   bundle `TauCeti.MilnorBundleFiber G` with contractible total space, and the induced maps
   `ContinuousMonoidHom.milnorClassifyingSpaceMap` (`Topology/FiberBundle/Principal/MilnorJoin/`);
+  the mapping-path replacement `TauCeti.MappingPathSpace` of a map, whose endpoint map is a
+  Hurewicz fibration (`TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`), with fibre
+  `TauCeti.MappingPathFiber` (`Topology/Homotopy/MappingPath/`), and
+  `TauCeti.IsHurewiczFibration.mem_serreFibrations`
+  (`Topology/Homotopy/HurewiczFibration/Basic.lean`);
   singular cohomology `TopCat.singularCohomology` (`AlgebraicTopology/Cohomology/Basic.lean`).
-  The pin does not have the classification of bundles by maps into the classifier.
+  The pin does not have the classification of bundles by maps into the classifier, which
+  GeneralizedCohomology §2.9 states (*From TauCetiRoadmap.GeneralizedCohomology*, below).
 - **Locally flat embeddings** (`Geometry/Manifold/LocallyFlat/`): `TauCeti.IsSliceChart`,
   `TauCeti.IsSliceEmbedding`, `TauCeti.IsLocallyFlat F F' f` (slice charts with model `F × F'`)
   with restriction, composition with open embeddings and homeomorphisms on either side, and
@@ -11904,6 +11949,26 @@ characterization by independent lattice vectors, and target 1.5 `exists_successi
 (a real basis of lattice vectors `b_i` with gauge `λ_i`, every lattice vector of gauge `< λ_i`
 lying in the span of the earlier `b_j`). Layer 7.3.1 consumes them for `E = ℂ` and `K` the closed
 unit disc, where the gauge is the norm.
+
+### From TauCetiRoadmap.GeneralizedCohomology
+
+§2.9: for every topological group `G`, isomorphism classes of numerable principal `G`-bundles over
+a space `B` correspond to homotopy classes of maps from `B` to the join classifier, naturally in
+`B` and in `G`. Layer 11.6 consumes it for `G = TOP(n)`, with the classifier taken to be the
+strong-coordinate Milnor join that the pin has as `TauCeti.MilnorClassifyingSpace`, and over
+paracompact Hausdorff bases, on which every bundle is numerable.
+
+### From TauCetiRoadmap.AlgebraicTopology
+
+§4.10: every path-connected space has a CW approximation, and a weak homotopy equivalence induces
+isomorphisms in singular cohomology. §8.9: for a Serre fibration whose fibres are path-connected
+and `n`-simple and a relative CW complex, the obstruction cocycle of a partial lift on the
+relative `n`-skeleton, with coefficients in the local system of the fibres' `π_n`, vanishes
+exactly when the lift extends over the `(n + 1)`-skeleton; difference cochains of two lifts that
+agree on the `(n − 1)`-skeleton, their realization, and the two extension criteria; and, for an
+`(n − 1)`-connected fibre, the independence of the first obstruction class from the choices.
+Layer 11.6 consumes them for `n = 3` and its fibration `α` with fibre `TOP/PL`, under its hypothesis
+(KS), to define `ks` and prove its lifting criterion.
 
 ## References
 
