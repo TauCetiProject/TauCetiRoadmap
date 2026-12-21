@@ -110,10 +110,8 @@ Prove:
   `IsHyperbolicWith X (2 * δ)`;
 - a space of diameter at most `k` is `k`-hyperbolic; hence a bounded space is hyperbolic.
 
-For the first, third and last of these the Mathlib file of Conventions has the names
-`IsHyperbolicWith.mono`, `IsHyperbolicWith.nonneg`, `IsHyperbolicWith.of_isometry`,
-`IsHyperbolicWith.subtype` and `isHyperbolicWith_of_forall_dist_le`. They are proposed names:
-neither the pins nor `Suggested.lean` declare them.
+For the first, third and last of these the Mathlib file of Conventions has names of its own,
+which are the ones to use; neither the pins nor `Suggested.lean` declare them.
 
 *Needs:* CoarseGeometryOfGroupsDictionary §1.2; Mathlib `Metric.gromovProduct`,
 `Metric.gromovProduct_le_dist_left`, `Isometry`.
@@ -135,14 +133,20 @@ Prove:
   `T.dist x z + T.dist w y ≤ max (T.dist x y + T.dist w z) (T.dist y z + T.dist w x)`.
 - **Ultrametric spaces.** A pseudometric space with `IsUltrametricDist` is `0`-hyperbolic
   (clayMargalit17, Office Hour 9, Exercise 1).
-- **Free groups.** For `u v : FreeGroup α`, the number
-  `(FreeGroup.norm u + FreeGroup.norm v - FreeGroup.norm (u⁻¹ * v)) / 2` is the length of the
-  longest common prefix of the reduced words of `u` and `v`. Hence the word metric of the family
-  `FreeGroup.of` is `0`-hyperbolic.
+- **Free groups.** The word metric of the family `FreeGroup.of` is `0`-hyperbolic. Tau Ceti has
+  the inequality at the base point `1`. Its `FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`
+  says that `FreeGroup.norm u + FreeGroup.norm v - FreeGroup.norm (u⁻¹ * v)` is twice the length
+  of the longest common prefix of the reduced words of `u` and `v`, and
+  `TauCeti.LyndonLength.min_map_add_map_sub_map_le`, applied to
+  `TauCeti.LyndonLength.freeGroupNorm`, is the four-point inequality for these numbers. Left to
+  prove: the word length of this family is `FreeGroup.norm`, and left invariance carries the
+  inequality to every base point.
 - **Euclidean spaces.** `EuclideanSpace ℝ (Fin n)` is hyperbolic iff `n ≤ 1`.
 
 *Needs:* §1.1; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `SimpleGraph.IsTree`,
-`SimpleGraph.dist`, `IsUltrametricDist`, `FreeGroup.norm`, `FreeGroup.toWord`.
+`SimpleGraph.dist`, `IsUltrametricDist`, `FreeGroup.norm`; Tau Ceti
+`FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`, `TauCeti.LyndonLength.freeGroupNorm`,
+`TauCeti.LyndonLength.min_map_add_map_sub_map_le`.
 
 **Checks.**
 
@@ -154,7 +158,9 @@ Prove:
 
 ### Dependencies
 
-CoarseGeometryOfGroupsDictionary §§1.2, 1.4; Mathlib `Metric.gromovProduct`.
+CoarseGeometryOfGroupsDictionary §§1.2, 1.4; Mathlib `Metric.gromovProduct`; Tau Ceti
+`FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`,
+`TauCeti.LyndonLength.min_map_add_map_sub_map_le`.
 
 ## Layer 2: geodesic hyperbolic spaces
 
@@ -478,7 +484,7 @@ realization is `(δ + 3)`-hyperbolic by §§1.1 and 3.2, so its triangles are `3
 
 ### 5.3 Dehn presentations
 
-For `P : Group.Presentation G α` define `P.IsDehn` (a proposed name): for every `w ∈ P.lift.ker`
+For `P : Group.Presentation G α` define `P.IsDehn`: for every `w ∈ P.lift.ker`
 with `w ≠ 1` there are `x u v y : FreeGroup α` with `w = x * u * y`,
 `FreeGroup.norm w = FreeGroup.norm x + FreeGroup.norm u + FreeGroup.norm y`,
 `FreeGroup.norm v < FreeGroup.norm u` and `u * v⁻¹ ∈ Group.conjugatesOfSet P.symmRel`. Here
@@ -489,7 +495,9 @@ of DehnFunctions §1.2. Prove:
 - **Dehn presentations exist** (clayMargalit17, Theorem 9.2): for a hyperbolic group `G`, a
   generating family `P` with finite index type and `k` as in §5.2, the kernel of `P.lift` is the
   normal closure of its elements of norm at most `2 * k`, and the presentation
-  `P.presentationOfNormLE (2 * k)` of DehnFunctions §3.2 is a Dehn presentation;
+  `P.presentationOfNormLE (2 * k)` of DehnFunctions §3.2 is a Dehn presentation. Hence `G` has,
+  for some `n`, a Dehn presentation over `Fin n` with finitely many relators
+  (`Group.IsHyperbolic.exists_isDehn`);
 - **the linear bound on area** (`Group.IsHyperbolic.exists_presentation_area_le`): hence a
   hyperbolic group `G` has, for some `n`, a presentation `P : Group.Presentation G (Fin n)` with
   `P.rel` finite and `P.area w ≤ FreeGroup.norm w` for all `w ∈ P.lift.ker`;
@@ -499,9 +507,9 @@ of DehnFunctions §1.2. Prove:
   (`Group.IsHyperbolic.computablePred_wordProd_eq_one`, in the form
   `ComputablePred fun l ↦ P.wordProd l = 1` of that section).
 
-`Suggested.lean` states the linear bound with the area written out: every `w ∈ P.lift.ker` is the
-product of a list of at most `FreeGroup.norm w` elements of
-`Group.conjugatesOfSet (P.rel ∪ P.rel⁻¹)`.
+`Suggested.lean` declares `IsDehn` with `P.rel ∪ P.rel⁻¹` for `P.symmRel`, and states the linear
+bound with the area written out: every `w ∈ P.lift.ker` is the product of a list of at most
+`FreeGroup.norm w` elements of `Group.conjugatesOfSet (P.rel ∪ P.rel⁻¹)`.
 
 *Proof sketch.* A reduced word `w ≠ 1` in the kernel has a subword `u` of length at most `k` that
 is not geodesic; with `v` a geodesic word for the same element, `u * v⁻¹` is in the kernel and has
@@ -633,7 +641,7 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 - `UpperHalfPlane`, `UpperHalfPlane.cosh_dist`, its metric, properness and the isometric action
   of `SL(2, ℝ)` (`Mathlib/Analysis/Complex/UpperHalfPlane/Metric.lean`).
 - `Group.Generators`, `Group.Generators.IsGeodesic`, `Group.Generators.wordLength`
-  (`Mathlib/Geometry/Group/WordMetric.lean`); `FreeGroup.norm`, `FreeGroup.toWord`.
+  (`Mathlib/Geometry/Group/WordMetric.lean`); `FreeGroup.norm`.
 - `Group.Presentation` (`Mathlib/GroupTheory/Presentation.lean`), `Group.IsFinitelyPresented`
   (`Mathlib/GroupTheory/FinitelyPresentedGroup.lean`), `Group.conjugatesOfSet`; `ComputablePred`
   (`Mathlib/Computability/RE.lean`).
@@ -646,6 +654,14 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 
 - `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSpace`
   (`TauCeti/Topology/MetricSpace/Length.lean`).
+- `FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`
+  (`TauCeti/GroupTheory/FreeGroup/Reduce.lean`): the norm of `u⁻¹ * v` in terms of the longest
+  common prefix of the reduced words. Consumed in §1.2.
+- `TauCeti.LyndonLength.freeGroupNorm` (`TauCeti/GroupTheory/LyndonLength/FreeGroup.lean`) and
+  `TauCeti.LyndonLength.min_map_add_map_sub_map_le`
+  (`TauCeti/GroupTheory/LyndonLength/Basic.lean`): the four-point inequality for a Lyndon length
+  function at the base point `1`, and the norm of a free group as such a function. Consumed in
+  §1.2.
 
 ### From CoarseGeometryOfGroupsDictionary
 

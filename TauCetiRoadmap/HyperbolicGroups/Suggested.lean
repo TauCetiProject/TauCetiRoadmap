@@ -26,17 +26,19 @@ half-plane (§2.3); the stability of quasi-geodesics (§3.1) and invariance unde
 embeddings (§3.2); hyperbolic groups, independence of the generating family and finite groups
 (§4.1); quasi-isometry invariance for groups and geometric actions (§4.2); `ℤ`, free groups and
 `ℤⁿ` (§4.3); groups acting on the upper half-plane (§4.4); local geodesics (§5.1); locally
-geodesic words (§5.2); the linear bound on area, finite presentability and the word problem
-(§5.3); cyclic subgroups and centralizers (§§6.1–6.2).
+geodesic words (§5.2); Dehn presentations and the existence of a finite one, the linear bound on
+area, finite presentability and the word problem (§5.3); cyclic subgroups and centralizers
+(§§6.1–6.2).
 
 Not stated here, each because it needs an object that is neither in the pinned libraries nor
 defined in this file, and that a hypothesis cannot stand for:
 * the geometric realization of a graph (§2.1) and the comparison of a word metric with its Cayley
   graph (§3.2): the type `SimpleGraph.Realization` is the construction of §2.1 itself;
-* the existence of Dehn presentations and the linear Dehn function (§5.3): `dehn` is
-  DehnFunctions §1.2, `Group.IsDehnFunction` and `presentationOfNormLE` are DehnFunctions
-  §§3.1–3.2. The linear bound on area is stated with `area` and `symmRel` of DehnFunctions §1.1
-  written out.
+* that the presentation `presentationOfNormLE` is a Dehn presentation, and the linear Dehn
+  function (§5.3): `dehn` is DehnFunctions §1.2, `Group.IsDehnFunction` and
+  `presentationOfNormLE` are DehnFunctions §§3.1–3.2. The existence of a finite Dehn
+  presentation and the linear bound on area are stated with `area` and `symmRel` of
+  DehnFunctions §1.1 written out.
 
 The other targets of the README need none of these objects and are left to it.
 -/
@@ -232,6 +234,20 @@ theorem exists_forall_wordProd_ne_one [Group.IsHyperbolic G] [Finite ι]
     ∃ k : ℕ, ∀ l : List (ι × Bool), l ≠ [] →
       (∀ l' : List (ι × Bool), l' <:+: l → l'.length ≤ k → P.IsGeodesic l') →
       P.wordProd l ≠ 1 := by
+  sorry
+
+open scoped Pointwise in
+/-- A Dehn presentation (§5.3): every `w ≠ 1` representing the identity has a subword `u` that
+a shorter `v` replaces at the cost of one conjugate of a relator or of an inverse relator. -/
+def Group.Presentation.IsDehn {α : Type*} [DecidableEq α] (P : Group.Presentation G α) : Prop :=
+  ∀ w ∈ P.lift.ker, w ≠ 1 → ∃ x u v y : FreeGroup α, w = x * u * y ∧
+    FreeGroup.norm w = FreeGroup.norm x + FreeGroup.norm u + FreeGroup.norm y ∧
+    FreeGroup.norm v < FreeGroup.norm u ∧ u * v⁻¹ ∈ Group.conjugatesOfSet (P.rel ∪ P.rel⁻¹)
+
+/-- **Dehn presentations exist** (§5.3): a hyperbolic group has a finite Dehn presentation. -/
+theorem Group.IsHyperbolic.exists_isDehn [Group.IsHyperbolic G] :
+    ∃ (n : ℕ) (P : Group.Presentation G (Fin n)), P.rel.Finite ∧
+      Group.Presentation.IsDehn P := by
   sorry
 
 open scoped Pointwise in
