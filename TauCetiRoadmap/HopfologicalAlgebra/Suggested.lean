@@ -362,8 +362,10 @@ theorem taftBook_conjugation {k : Type u} [Field k] {H : Type v}
 
 /-- `S²x = qx` of §7.3a, again for a grouplike unit `K`, a `(K, 1)`-skew-primitive
 `d` and `Kd = QdK` in an arbitrary Hopf algebra over a field. With
-`S(d) = −K⁻¹d` this gives `S(x) = −d` and `S²(x) = K⁻¹d = Q⁻¹x`, so `S² ≠ id`
-exactly when `Q ≠ 1`. -/
+`S(d) = −K⁻¹d` this gives `S(x) = −d` and `S²(x) = K⁻¹d = Q⁻¹x`. Thus
+`S²(x) ≠ x` exactly when `Q ≠ 1` and `x ≠ 0`; in particular these two
+conditions imply `S² ≠ id`. The case `Q = 1` only fixes `x`, and does not
+assert that `S²` is the identity on the whole Hopf algebra. -/
 theorem taftBook_antipode_square {k : Type u} [Field k] {H : Type v}
     [Ring H] [HopfAlgebra k H] (K : Hˣ) (d : H) (Q : kˣ)
     (hK : Coalgebra.comul (R := k) (K : H) = (K : H) ⊗ₜ[k] (K : H))
