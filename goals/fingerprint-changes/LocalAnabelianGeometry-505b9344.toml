@@ -1,0 +1,7 @@
+[[section]]
+key = "LocalAnabelianGeometry.2.2"
+from_fp = "af2e35a38eb9"
+to_fp = "1f3cbb0f47a3"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the criterion that an element of G_K is an arithmetic Frobenius lift iff its l-adic cyclotomic character is q for every prime l != p (isArithFrobeniusLift_iff_forall_localCyclotomicCharacter), a new target"
