@@ -84,6 +84,7 @@ and needs Python 3.11 or later, for `tomllib`.
 
 from __future__ import annotations
 
+import bisect
 import collections
 import difflib
 import hashlib
@@ -111,6 +112,7 @@ ROOT_KEYS = {"roadmap", "sections"}
 EXCLUDE_KEYS = {"roadmap", "layer"}
 OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
+FINGERPRINT_CHANGES = "fingerprint-changes"    # a directory, read by check_fingerprint_changes.py
 DIAGNOSTICS = "DIAGNOSTICS.md"
 EXCEPTION_KEYS = {"unit", "needs"}
 CLAUSE_BREAK = re.compile(r"[();]")
@@ -268,17 +270,12 @@ class Closure(gu.Goal):
         return (None, None) if found is None else (found[0], (found[1], ident))
 
     def section(self, rm: Roadmap, ident: str) -> Unit:
-        """The unit of `rm` that a root's section id names: `Layer k` (or `Layerk`) a layer, else a section
-        or, failing that, a layer of that id. A lettered layer is the layer its heading defines."""
-        word = ident.strip()
-        tries = [("section", word)]
-        if word.startswith("Layer") and word[5:].strip():
-            tries.insert(0, ("layer", word[5:].strip()))
-        for kind, i in tries:
-            r = self.tree.resolve(rm, kind, i, bare=True)
-            if r is not None:
-                return lettered_layer(rm, r[0].line) or r[0]
-        raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md defines no section or layer {ident!r}")
+        """The unit of `rm` that a root's section id names (`root_target`). A lettered layer is the layer
+        its heading defines."""
+        found = root_target(rm, ident)
+        if found is None:
+            raise GoalError(f"root {self.tree.id_of[rm]}: {rm.rel}/README.md defines no section or layer {ident!r}")
+        return lettered_layer(rm, found[0].line) or found[0]
 
     def order(self, u: Unit) -> tuple:
         rm = u.roadmap
@@ -290,7 +287,9 @@ class Closure(gu.Goal):
 
     def name_units(self, all_keys) -> None:
         """As `gen_umbrella.Goal.name_units`: a slug starts with the roadmap's id, so an archived roadmap
-        and an active one of the same directory name never share a slug."""
+        and an active one of the same directory name never share a slug. A root at a line that names no id of
+        its own (`**(iii′) ...**`), which no citation of the closure names either, leaves the item no key, and
+        the goal does not resolve."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -298,6 +297,10 @@ class Closure(gu.Goal):
             key, how, aliases = u.roadmap.unit_name(u)
             if key is None:
                 pool = all_keys[u]
+                if not pool:
+                    raise GoalError(f"{u.roadmap.rel}/README.md:{u.line} names no id of its own and no citation the "
+                                    "goal reads names it, so its list has no key for it: reach it through a section "
+                                    "that cites it, or give the line a label of its own")
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
@@ -343,6 +346,20 @@ class Closure(gu.Goal):
         return line
 
 
+def root_target(rm: Roadmap, ident: str) -> tuple[Unit, str, str] | None:
+    """(unit, kind, id) that a goal root's section id names in `rm`: `Layer k` (or `Layerk`) a layer, else a
+    section or, failing that, a layer of that id (`Tree.resolve`); None when the README defines neither."""
+    word = ident.strip()
+    tries = [("section", word)]
+    if word.startswith("Layer") and word[5:].strip():
+        tries.insert(0, ("layer", word[5:].strip()))
+    for kind, i in tries:
+        r = Tree.resolve(rm, kind, i, bare=True)
+        if r is not None:
+            return r[0], r[1], i
+    return None
+
+
 def cycle_in(start: Unit, comp: set, edges: dict) -> list[Unit]:
     """A shortest cycle through `start` along `edges` inside `comp`, `start` at both ends."""
     back, frontier = {start: None}, [start]
@@ -379,6 +396,239 @@ def unit_titles(rm: Roadmap) -> dict[str, tuple[Unit, str]]:
         d = rm.readme.find_definition(key[1], key[0] == "layer")
         title = d[2] if d is not None and d[0] == u.line else rm.row(u.line)[1]
         out.setdefault(ident, (u, " ".join(title.split())))
+    return out
+
+
+def defined_lines(rm: Roadmap, named=frozenset()) -> dict[int, tuple]:
+    """line -> its definition (`gen_umbrella.Readme.find_definition`) for every line of `rm`'s README that
+    some id resolves to: the structural units' and those a citation or a goal's root can reach besides, an
+    item of a numbered list (`P.n`), a labelled paragraph, a heading or label that names its id only in a
+    parenthesis, a paragraph naming it before a colon. Two sets of ids are tried. Every id of the shape of
+    a section's (`section_id`) that the README could define, a lettered one (`**A. First result.**`, which
+    a root or `§A` names) and a lowercase label (`**a. First result.**`) as well as one with a digit,
+    whether or not anything names it. And the ids in `named`, (id, whether as a layer): those of no
+    section's shape by which a reference or a goal root names a unit of `rm` (`named_ids`), so that
+    `**aux. Auxiliary bound.**`, which `Alpha §aux` or a root `aux` publishes, is a line here once one of
+    them names it."""
+    return {line: ids[0][2] for line, ids in defining_ids(rm, named).items()}
+
+
+# a lowercase label of a list or a clause: a letter or a roman numeral (`**a. First result.**`, `### (ii) ...`)
+LOWER_LABEL = re.compile(r"[a-z]|[ivx]{1,5}")
+
+
+def section_id(word: str) -> bool:
+    """Whether a word a line could define is tried as a section's id before anything names it
+    (`defining_ids`): an id (`gen_umbrella.is_id`), or a lowercase label (`LOWER_LABEL`), which a goal's
+    root or `§a` names and publishes as it does `A`. Any other word a heading or label starts with
+    (`Checks`, `the`, `aux`) resolves to its line too, but nearly always as the line's title: it is tried
+    only once a reference or a goal root names it (`named_ids`). A layer's id keeps to `is_id`."""
+    return gu.is_id(word) or LOWER_LABEL.fullmatch(word) is not None
+
+
+# a section sign and the id after it, as a citation writes it (`gen_umbrella.CITE_TAIL`, `extra_patterns`)
+SIGNED_ID = re.compile(r"§§?\s?(" + gu.SIGNED_TOK + ")")
+PACKAGE_PREFIX = gu.ROADMAP_DIR + "."     # `TauCetiRoadmap.K3Surfaces`, as `gen_umbrella.PREFIXED_NAME` reads it
+
+
+def named_ids(tree: GoalTree, targets) -> dict[Roadmap, set[tuple[str, bool]]]:
+    """For each roadmap of `targets`, the ids (id, whether as a layer) of no section's shape (`section_id`)
+    by which the checkout names one of its units for a list to publish, which `defining_ids` does not
+    try by itself: the id of each citation that resolves to a unit of it in a statement of what a unit
+    needs, which is where a list follows one (`Tree.refs` in `Roadmap.statements`: on a `*Needs:*` line or
+    in a `Dependencies` subsection of any README; not in prose, nor one its clause sets aside), and each id
+    a goal file's root names in it (`root_target`), as far as the goal files resolve. A citation writes
+    such an id only as its first id after a section sign (`Alpha §aux`, `§aux of Alpha`): a bare id, an id
+    a list or range goes on with, an id of a README's own and a layer's id have a digit or are lettered
+    (`gen_umbrella.read_citations`, `clause_ids`). So a README is read for its references only when it
+    writes a section sign before a word of no section's shape (`SIGNED_ID`), or before one that holds a
+    name's package prefix (`§aux.TauCetiRoadmap.K3Surfaces`, which the reader reads as `§aux`), and holds
+    a target's name in a form a citation may write it in (`gen_umbrella.named_in_words`: `L-functions` for
+    `LFunctions`)."""
+    out: dict[Roadmap, set[tuple[str, bool]]] = {rm: set() for rm in targets}
+    names = {rm.name.lower() for rm in out}
+    for citer in sorted(tree.roadmaps.values(), key=lambda r: r.rel):
+        if citer.completed:                   # its references are never followed (`GoalTree.refs`)
+            continue
+        text = citer.readme.text
+        # the reader writes a name's package prefix as spaces (`gen_umbrella.plain_names`), which ends a word
+        # glued to it (`§aux.TauCetiRoadmap.K3Surfaces` reads as `§aux`): a word holding it has no shape here
+        if all(section_id(m.group(1).rstrip(".")) and PACKAGE_PREFIX not in m.group(1)
+               for m in SIGNED_ID.finditer(text)):
+            continue
+        letters = "".join(text.lower().split()).replace("-", "")
+        if not any(n in letters for n in names):
+            continue
+        refs = tree.refs(citer)
+        clauses = [c for cs in citer.statements.values() for c in cs]
+        aside = {pos for c in clauses for pos in c.aside}
+        spans = []                            # the clauses' spans, merged
+        for a, b in sorted((c.start, c.end) for c in clauses):
+            if spans and a <= spans[-1][1]:
+                spans[-1][1] = max(spans[-1][1], b)
+            else:
+                spans.append([a, b])
+        starts = [a for a, _b in spans]
+        for r in refs:
+            if r.target is None or r.target.roadmap not in out or r.pos in aside or section_id(r.key[1]):
+                continue
+            i = bisect.bisect_right(starts, r.pos) - 1
+            if i >= 0 and r.pos < spans[i][1]:
+                out[r.target.roadmap].add((r.key[1], r.key[0] == "layer"))
+    for path in goal_paths(tree.root):
+        try:
+            roots = load_goal(path)["root"]
+        except GoalError:
+            continue
+        for root in roots:
+            try:
+                rm = tree.roadmap(root["roadmap"])
+            except GoalError:
+                continue
+            for ident in (root.get("sections") or ()) if rm in out else ():
+                found = root_target(rm, ident)
+                if found is not None and not section_id(found[2]):
+                    out[rm].add((found[2], found[1] == "layer"))
+    return out
+
+
+def defining_ids(rm: Roadmap, named=frozenset()) -> dict[int, list[tuple[str, bool, tuple]]]:
+    """line -> (id, whether as a layer, definition) of each id that resolves to the line (`defined_lines`),
+    in the order of the ids."""
+    rd = rm.readme
+    idx = rd.index()
+    tries = {(c, False) for k in ("hplain", "hkey", "hparen", "bplain", "bkey", "bparen", "para", "lead")
+             for c in idx[k] if section_id(c)}
+    tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if section_id(c)}
+    tries |= set(named)
+    # `P.n` is looked for among the numbered lines after P's label and before the next line starting `#`
+    hashes = [no for no, line in enumerate(rd.lines, 1) if line.startswith("#")]
+
+    def segment(no: int) -> int:
+        i = bisect.bisect_right(hashes, no)
+        return hashes[i - 1] if i else 0
+
+    numbered = collections.defaultdict(set)
+    for no, line in enumerate(rd.lines, 1):
+        m = gu.NUMBERED.match(line)
+        if m:
+            numbered[segment(no)].add(m.group(1))
+    for k in ("hplain", "hkey", "bplain", "bkey"):
+        for parent, rows in idx[k].items():
+            for i in rows:
+                tries |= {(f"{parent}.{n}", False) for n in numbered.get(segment(rd.rows[i][0]), ())}
+    out = collections.defaultdict(list)
+    for ident, layer in sorted(tries):
+        d = rd.find_definition(ident, layer)
+        if d is not None and not layer and re.search(r"\s", ident):
+            # no citation writes an id with a space (`gen_umbrella.SIGNED_TOK` and the bare forms have none):
+            # only a goal's root names a line by it, as `root_target` reads it, and a root `Layer 9` is the
+            # layer, not the line `### Mod-ℓ representations (Layer 9)` that names itself so
+            r = root_target(rm, ident)
+            d = d if r is not None and r[0].line == d[0] else None
+        if d is not None:
+            out[d[0]].append((ident, layer, d))
+    return dict(out)
+
+
+def span_at(rm: Roadmap, line: int, how: str) -> Unit:
+    """The unit at `line` with the span that `how` (how an id's definition was found) gives it
+    (`Roadmap.unit_at`), whatever span a citation read earlier gave the line; the roadmap's spans are left as
+    they were. A line that names an id of its own has that id's span however it is reached (`1. **aux.** ...`,
+    as `§1.1.1` and as `§aux`, is item 1), and an item of a numbered list that names none is the item; `unit_at`
+    gives any other line that names none the span of the id read first, and this the span of the id `how` is
+    for."""
+    first = rm.extra.pop(line, None)
+    try:
+        return rm.unit_at(line, how)
+    finally:
+        if first is None:
+            rm.extra.pop(line, None)
+        else:
+            rm.extra[line] = first
+
+
+def line_name(rm: Roadmap, line: int, ident: str, layer: bool, d: tuple) -> tuple[str, tuple] | None:
+    """(key, definition) under which a list publishes the line `line` of `rm` that the id `ident` (as a
+    layer's when `layer`), defined by `d` (`Readme.find_definition`), reaches: the id as in a slug
+    (`gen_umbrella.make_slug` without the roadmap) that `Roadmap.unit_name` gives the line, with the
+    definition of that name, or, for a line that names no id of its own (`### (A) The bound`: a lettered
+    alias is not one), `ident`'s, as `gen_umbrella.Goal.name_units` names it; None when no list can publish
+    it under a key (`ℓ₁`, `αβ`, a citation `Layer A` of a lettered layer)."""
+    # `unit_name` reads only the line; `unit_at` would fix the unit's span before its id says which
+    key, _how, _aliases = rm.unit_name(Unit(rm, line, 8, None, "section", line, False, ""))
+    if key is not None:
+        own = rm.readme.find_definition(key[1], key[0] == "layer")
+        if own is not None and own[0] == line:      # an ordinal name (`GS4-2`) resolves to nothing
+            d = own
+    elif layer and not gu.has_digit(ident):         # `Tree.lettered_ref`
+        return None
+    else:
+        key = ("layer" if layer else "section", ident)
+    slug = gu.make_slug("X", *key)
+    return (slug[2:], d) if gu.valid_slug(slug) else None
+
+
+def assignable_titles(rm: Roadmap, named=frozenset()) -> dict[str, dict[int, tuple[Unit, str, frozenset]]]:
+    """id as in a slug -> {line: (unit, title, ids)} of each unit that a goal can publish as an item under
+    that id: the structural units, and each unit that `rm` does not make structural (`defined_lines`, the
+    ids `named` tried besides those of a section's shape), under the id that `line_name` gives it and with
+    the span of that id's definition (`span_at`). `ids` are the ids (id, whether as a layer) that reach
+    the line, its name among them for a structural unit.
+
+    A slug drops every character outside its alphabet, so two lines of a README can be given one key:
+    `**A.**` and `**Aα.**` are both `A`, the heading `### 1.1` and the line `- Bound (§1.1): ...` both
+    `1.1`. A list publishes whichever of them its goal reaches (and refuses a goal that reaches two), so
+    each is listed. Where a key is listed, every other id the README writes as it (`Roadmap.cited_ids`) is
+    tried too, as a goal's root reads it (`root_target`) and as `find_item` reads a key for `--material`,
+    so that a line that names itself by such an id (`**Aα.**`), and that a root at it publishes under the
+    key, is listed whether or not a goal names it; `--material` calls a key ambiguous only between lines
+    listed here."""
+    structural = rm.units()
+    found = defining_ids(rm, named)
+    out: dict[str, dict[int, tuple[Unit, str, frozenset]]] = {}
+
+    def add(key: str, line: int, d: tuple, ids, unit: Unit | None = None) -> None:
+        lines = out.setdefault(key, {})
+        if line in lines:
+            u, title, had = lines[line]
+            lines[line] = (u, title, had | frozenset(ids))
+        else:
+            lines[line] = (unit or span_at(rm, line, d[3]), " ".join(d[2].split()), frozenset(ids))
+
+    for u in sorted(structural.values(), key=lambda u: u.line):
+        key, _how, _aliases = rm.unit_name(u)
+        if key is None:
+            continue
+        d = rm.readme.find_definition(key[1], key[0] == "layer")
+        if d is None or d[0] != u.line:
+            d = (u.line, "", rm.row(u.line)[1], "")
+        add(gu.make_slug("X", *key)[2:], u.line, d,
+            {(key[1], key[0] == "layer")} | {(i, layer) for i, layer, _d in found.get(u.line, ())}, unit=u)
+    for line in sorted(found):
+        if line in structural:
+            continue
+        for ident, layer, d in found[line]:
+            name = line_name(rm, line, ident, layer, d)
+            if name is not None:
+                add(name[0], line, name[1], {(ident, layer)})
+    tried = {(i, layer) for ids in found.values() for i, layer, _d in ids}
+    for kind, ident in sorted(rm.cited_ids()):
+        key, layer = gu.make_slug("X", kind, ident)[2:], kind == "layer"
+        if key not in out or (ident, layer) in tried:
+            continue
+        r = root_target(rm, f"Layer {ident}" if layer else ident)
+        if r is None or r[0].line in structural or lettered_layer(rm, r[0].line):
+            continue
+        line = r[0].line
+        # a root alone gives a line only the name the line gives itself (`gen_umbrella.Goal.name_units` takes
+        # any other from a citation), and a line that names none (`**(iii′) ...**`) no list publishes by a root
+        if rm.unit_name(Unit(rm, line, 8, None, "section", line, False, ""))[0] is None:
+            continue
+        d = rm.readme.find_definition(r[2], r[1] == "layer") or rm.readme.find_definition(r[2], False)
+        name = line_name(rm, line, r[2], r[1] == "layer", d) if d is not None and d[0] == line else None
+        if name is not None and name[0] == key:
+            add(key, line, name[1], {(r[2], r[1] == "layer")})
     return out
 
 
@@ -423,16 +673,16 @@ def checkout_at(root: pathlib.Path, base: str, into: pathlib.Path, lists: bool =
         at = nl + 1 + size + 1
 
 
-def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
-    """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
-    with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
-    editing (`similar_titles`), reported as reassigned. A roadmap is matched by its id, which an archived
-    roadmap keeps, when each checkout has one roadmap of that id, or else by its path; only roadmaps whose
-    files differ are read."""
-    def files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
-        return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
-                for f in FP_FILES]
+def fp_files(tree: GoalTree, rm: Roadmap) -> list[bytes | None]:
+    """The roadmap's files that its fingerprints read (`FP_FILES`), None for one it lacks."""
+    return [(tree.root / rm.rel / f).read_bytes() if (tree.root / rm.rel / f).is_file() else None
+            for f in FP_FILES]
 
+
+def paired_roadmaps(old: GoalTree, new: GoalTree) -> tuple[dict[Roadmap, Roadmap], list[Roadmap]]:
+    """Each roadmap of `new` to the roadmap of `old` it continues, matched by its id, which an archived
+    roadmap keeps, when each checkout has one roadmap of that id, or else by its path; and the roadmaps
+    of `old` that nothing continues, by path."""
     old_all = sorted(list(old.roadmaps.values()) + list(old.shadowed.values()), key=lambda r: r.rel)
     new_all = sorted(list(new.roadmaps.values()) + list(new.shadowed.values()), key=lambda r: r.rel)
     old_by_id, new_by_id = (collections.defaultdict(list) for _ in range(2))
@@ -448,11 +698,19 @@ def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
         if rm not in paired and o is not None and o not in taken:
             paired[rm] = o
             taken.add(o)
-    out = [f"- {o.rel}: the roadmap is removed" for o in old_all if o not in taken]
+    return dict(sorted(paired.items(), key=lambda kv: kv[0].rel)), [o for o in old_all if o not in taken]
+
+
+def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
+    """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
+    with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
+    editing (`similar_titles`), reported as reassigned. A roadmap is matched as `paired_roadmaps`
+    matches it; only roadmaps whose files differ are read."""
+    paired, removed = paired_roadmaps(old, new)
+    out = [f"- {o.rel}: the roadmap is removed" for o in removed]
     labels = ("layer introduction or Dependencies", "own text", "Lean signatures")
-    for rm in new_all:
-        o = paired.get(rm)
-        if o is None or files(old, o) == files(new, rm):
+    for rm, o in paired.items():
+        if fp_files(old, o) == fp_files(new, rm):
             continue
         rid = new.id_of[rm]
         before, after = unit_titles(o), unit_titles(rm)
@@ -778,8 +1036,9 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
     names (`Closure.section`) when its own slug as a root is `key`, since an item of a numbered list or a
     bold label that no section cites is in neither graph. When a graph names the key, those roots are the
     ones the goal files name: an id of the README that is only written as the key publishes nothing until
-    a goal names it. When none does, they are every id written as the key, since only a root can then
-    give a unit the key and a slug need not be the id it was made from."""
+    a goal names it. When none does, they are those and every id written as the key, since only a root can
+    then give a unit the key and a slug need not be the id it was made from (`**Aα.**` is `A`), nor the
+    id the goal names (a root `Equifiers` publishes `- **Equifiers (Layer 1).**` as `Layer1`)."""
     rid, _dot, rest = key.partition(".")
     rms = [rm for rm, i in tree.id_of.items() if i == rid]
     if len(rms) != 1 or not rest:
@@ -819,11 +1078,13 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
     # A root counts only for itself, under its own slug: an alias names it by another key, and a layer that has
     # sections stands for them. A unit of the roadmap's structure has the slug a graph gives it, so only a root
     # outside it can give the key to another unit.
-    roots = goal_roots(tree, rm) if named else [f"Layer {i}" if kind == "layer" else i for kind, i in written]
+    roots = goal_roots(tree, rm) + ([] if named else [f"Layer {i}" if kind == "layer" else i for kind, i in written])
     for ident in dict.fromkeys(roots):
         try:
             u = seen[0].section(rm, ident)
-            if u.structural or u.line in named:
+            # a root alone names a line only by the name the line gives itself (`gen_umbrella.Goal.name_units`):
+            # one that names none (`**(iii′) ...**`) is no root's item, and only a citation names it
+            if u.structural or u.line in named or rm.unit_name(u)[0] is None:
                 continue
             rooted = Closure(tree, [(rm, [ident])])
         except GoalError:

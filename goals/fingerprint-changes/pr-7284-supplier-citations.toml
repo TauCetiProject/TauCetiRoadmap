@@ -24,8 +24,8 @@ digest = "acde0a3e994d44e5b06e5e86bad48ffe34bbd8410db427263d42bd0152fd9cf3"
 roadmap = "AutomorphicGaloisRepresentations"
 kind = "editorial"
 fp_rule = 1
-sections = 115
-digest = "5c97eadedad0fbed5ca4514e89976b5f622cb08c8cb822b2ce8d4adae6edb2db"
+sections = 2
+digest = "9f51265e22e604a211d13c0e878bada762304fe0f59f4c8194622aeefebf2547"
 
 [[roadmap]]
 roadmap = "AutomorphicLFunctionsAndLocalFactors"
@@ -165,7 +165,7 @@ roadmap = "ModularSymbolsPadicLFunctions"
 kind = "editorial"
 fp_rule = 1
 sections = 3
-digest = "e9693ff493a7b4290ffe2bcaef9d6fb508c241ecc30d3db695ef76685b18c45f"
+digest = "0a190773b75a14edb4ea619c39deeb9b581ee90224a79ea355494d28cf114ac2"
 
 [[roadmap]]
 roadmap = "ModularityAndLanglandsExtensions"

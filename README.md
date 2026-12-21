@@ -51,6 +51,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Algebraic topology of spaces and manifolds](TauCetiRoadmap/AlgebraicTopology/README.md)
 - [Algebraic topology, part II](TauCetiRoadmap/AlgebraicTopologyPartII/README.md)
 - [Algebraic vector bundles](TauCetiRoadmap/AlgebraicVectorBundles/README.md)
+- [Algebraic weak factorization systems and their cofibrant generation](TauCetiRoadmap/AlgebraicWeakFactorizationSystems/README.md)
 - [Almost periodicity, Bohr sets and the Bogolyubov–Ruzsa lemma](TauCetiRoadmap/AlmostPeriodicityAndBohrSets/README.md)
 - [Amenable groups](TauCetiRoadmap/AmenableGroups/README.md)
 - [Amenable traces on C*-algebras](TauCetiRoadmap/AmenableTracesOnCStarAlgebras/README.md)
@@ -268,10 +269,13 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Cyclic cohomology, spectral triples and noncommutative tori](TauCetiRoadmap/NoncommutativeGeometry/README.md)
 - [Cyclotomic class groups and Stickelberger theory](TauCetiRoadmap/CyclotomicClassGroupsAndStickelberger/README.md)
 - [Cyclotomic completions and classical Habiro rings](TauCetiRoadmap/HabiroCyclotomicCompletions/README.md)
+- [Cyclotomic Hecke algebras, the Brundan–Kleshchev isomorphism and graded decomposition numbers](TauCetiRoadmap/CyclotomicHeckeAlgebras/README.md)
 - [Cyclotomic polynomials and the Mahler measure](TauCetiRoadmap/CyclotomicPolynomialsAndMahlerMeasure/README.md)
 - [DAHA quantum invariants of torus knots and iterated cables](TauCetiRoadmap/DAHAQuantumInvariants/README.md)
 - [Decision tree complexity](TauCetiRoadmap/DecisionTreeComplexity/README.md)
+- [Decorated Rado graphs and two-step nilpotent pro-`ℓ` groups](TauCetiRoadmap/DecoratedRadoGroups/README.md)
 - [Degree of rational approximation: Newman's theorem, |x| and the exponential](TauCetiRoadmap/DegreeOfRationalApproximation/README.md)
+- [Deligne interpolation categories](TauCetiRoadmap/DeligneInterpolationCategories/README.md)
 - [Deligne weights and purity, part II — weight–monodromy by tilting](TauCetiRoadmap/DeligneWeightsAndPurityPartII/README.md)
 - [Deligne weights, purity and the Weil bounds](TauCetiRoadmap/DeligneWeightsAndPurity/README.md)
 - [Deligne–Lusztig induction and the characters of `GL_n(𝔽_q)`](TauCetiRoadmap/DeligneLusztigTheory/README.md)
@@ -290,6 +294,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Differential entropy and the entropy power inequality](TauCetiRoadmap/DifferentialEntropyAndEntropyPower/README.md)
 - [Differential geometry — forms, de Rham cohomology, flows, and degree](TauCetiRoadmap/DifferentialGeometry/README.md)
 - [Differential geometry, Part II — relative de Rham theory, fundamental classes and relative transversality](TauCetiRoadmap/DeRhamCohomologyAndDuality/README.md)
+- [Digital functions and primes](TauCetiRoadmap/DigitalFunctionsAndPrimes/README.md)
 - [Dimension of Brownian paths](TauCetiRoadmap/DimensionOfBrownianPaths/README.md)
 - [Dimer models and lozenge tilings](TauCetiRoadmap/DimerModelsAndLozengeTilings/README.md)
 - [Diophantine approximation and transcendence](TauCetiRoadmap/DiophantineApproximationAndTranscendence/README.md)
@@ -306,6 +311,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Dynamical degrees of rational maps](TauCetiRoadmap/DynamicalDegreesOfRationalMaps/README.md)
 - [Dyson Brownian motion](TauCetiRoadmap/DysonBrownianMotion/README.md)
 - [Effective arithmetic bounds and geometry of numbers, part ii](TauCetiRoadmap/EffectiveBoundsPartII/README.md)
+- [Effective counts of number fields and class-group torsion](TauCetiRoadmap/EffectiveCountsOfNumberFieldsAndClassGroupTorsion/README.md)
 - [Effective Diophantine methods and exact rational points](TauCetiRoadmap/EffectiveDiophantineMethods/README.md)
 - [Effective lower bounds for class numbers of imaginary quadratic fields](TauCetiRoadmap/EffectiveClassNumbers/README.md)
 - [Ehrenfeucht–Mostowski models and Hanf numbers for Lω₁ω](TauCetiRoadmap/HanfNumbers/README.md)
@@ -518,6 +524,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [High-dimensional differential topology and homotopy spheres](TauCetiRoadmap/HomotopySpheres/README.md)
 - [High-dimensional statistics](TauCetiRoadmap/MathematicalStatisticsHighDimensional/README.md)
 - [Higher Hida and Coleman theory](TauCetiRoadmap/HigherHidaAndColemanTheory/README.md)
+- [Higher recursion theory and effective descriptive set theory](TauCetiRoadmap/HigherRecursionTheory/README.md)
 - [Higher-order asymptotics and resampling](TauCetiRoadmap/MathematicalStatisticsHigherOrderAndResampling/README.md)
 - [Highest weight theory, part II — sl₂-triples, weight filtrations and weight patterns](TauCetiRoadmap/LieHighestWeightPartII/README.md)
 - [Hilbert C*-modules, Morita equivalence, and continuous trace](TauCetiRoadmap/HilbertModules/README.md)
@@ -581,7 +588,9 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Integral Transforms: The Laplace Transform, Conditional Convergence and Abscissae](TauCetiRoadmap/LaplaceTransformConditionalConvergenceAndAbscissae/README.md)
 - [Integral Transforms: The Mellin Transform on Weighted Spaces](TauCetiRoadmap/MellinTransformOnWeightedSpaces/README.md)
 - [Interior-point methods](TauCetiRoadmap/InteriorPointMethods/README.md)
+- [Intersection graphs in Dehn surgery, the Gordon–Luecke theorem and Property P](TauCetiRoadmap/DehnSurgeryIntersectionGraphs/README.md)
 - [Interval arithmetic and verified enclosures](TauCetiRoadmap/IntervalArithmeticAndVerifiedEnclosures/README.md)
+- [Invariant descriptive set theory](TauCetiRoadmap/InvariantDescriptiveSetTheory/README.md)
 - [Invariants of finite groups](TauCetiRoadmap/FiniteGroupInvariants/README.md)
 - [Inverse Galois theory and arithmetic fundamental groups](TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md)
 - [Inverse Galois theory and arithmetic fundamental groups, Part II: homological stability for Hurwitz spaces](TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroupsPartII/README.md)
@@ -651,6 +660,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Local limit theorems in stable domains of attraction](TauCetiRoadmap/StableLocalLimitTheorems/README.md)
 - [Local uniformization](TauCetiRoadmap/LocalUniformization/README.md)
 - [Local variational field theory](TauCetiRoadmap/LocalVariationalFieldTheory/README.md)
+- [Local weak convergence of graphs](TauCetiRoadmap/LocalWeakConvergenceOfGraphs/README.md)
 - [Locally analytic distributions, growth and character spaces](TauCetiRoadmap/LocallyAnalyticDistributions/README.md)
 - [Locally analytic distributions, part II: noncommutative distribution algebras and microlocalisation](TauCetiRoadmap/LocallyAnalyticDistributionsPartII/README.md)
 - [Locally analytic representations of p-adic reductive groups](TauCetiRoadmap/LocallyAnalyticRepresentationsOfLocalGroups/README.md)
@@ -666,6 +676,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Low-rank, randomized and tensor approximation](TauCetiRoadmap/LowRankRandomizedAndTensorApproximation/README.md)
 - [Lubin–tate formal modules and quasi-canonical lifts](TauCetiRoadmap/LubinTateFormalModulesAndQuasiCanonicalLifts/README.md)
 - [Lumpability and kemeny's constant](TauCetiRoadmap/LumpabilityAndKemenyConstant/README.md)
+- [Lusztig's perverse sheaves on quiver representation spaces and the geometric realization of KLR algebras](TauCetiRoadmap/GeometricKLRAlgebras/README.md)
 - [Lyapunov stability of ordinary differential equations](TauCetiRoadmap/LyapunovStabilityOfODEs/README.md)
 - [Lévy processes](TauCetiRoadmap/LevyProcesses/README.md)
 - [Maass forms — the hyperbolic Laplacian on `Γ₀(N)\ℍ`, Hecke–Maass newforms, and their invariants](TauCetiRoadmap/MaassForms/README.md)
@@ -681,6 +692,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Markov chains and renewal processes](TauCetiRoadmap/MarkovChainsAndRenewal/README.md)
 - [Markov decision processes, dynamic programming and Q-learning](TauCetiRoadmap/MarkovDecisionProcesses/README.md)
 - [Markov diffusion operators and the Bakry–Émery Γ-calculus](TauCetiRoadmap/MarkovDiffusionOperators/README.md)
+- [Markov processes](TauCetiRoadmap/MarkovProcesses/README.md)
 - [Markov random fields and auto-models](TauCetiRoadmap/MarkovRandomFieldsAndAutoModels/README.md)
 - [Martingale central limit theorems](TauCetiRoadmap/MartingaleCentralLimitTheorem/README.md)
 - [Matching theory](TauCetiRoadmap/MatchingTheory/README.md)
@@ -868,6 +880,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Prequantization and polarized geometric quantization](TauCetiRoadmap/GeometricQuantization/README.md)
 - [Presentations of monoidal categories](TauCetiRoadmap/PresentationsOfMonoidalCategories/README.md)
 - [Prime products in short intervals](TauCetiRoadmap/PrimeProductIntervals/README.md)
+- [Prime-detecting sieves](TauCetiRoadmap/PrimeDetectingSieves/README.md)
 - [Primitive prime divisors and the Bang–Zsigmondy theorem](TauCetiRoadmap/PrimitivePrimeDivisors/README.md)
 - [Principal parts of vector-valued modular forms](TauCetiRoadmap/PrincipalPartsOfVectorValuedModularForms/README.md)
 - [Prismatic cohomology, Part I — Delta rings, prisms and relative cohomology](TauCetiRoadmap/PrismaticCohomology/README.md)
@@ -916,6 +929,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Quaternionic modular forms](TauCetiRoadmap/QuaternionicModularForms/README.md)
 - [Queueing models](TauCetiRoadmap/QueueingModels/README.md)
 - [Quiver representations, path algebras, and Gabriel’s theorem, part II: multisegment duality](TauCetiRoadmap/QuiverRepresentationsPartII/README.md)
+- [R-boundedness of operator families](TauCetiRoadmap/RBoundedness/README.md)
 - [Ramanujan graphs](TauCetiRoadmap/RamanujanGraphs/README.md)
 - [Ramification of complete discretely valued fields](TauCetiRoadmap/RamificationOfCompleteDiscretelyValuedFields/README.md)
 - [Ramification polygons, slopes and families of p-adic field extensions](TauCetiRoadmap/PadicExtensionFamilies/README.md)
@@ -1010,6 +1024,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Sequent calculus and cut elimination](TauCetiRoadmap/SequentCalculusAndCutElimination/README.md)
 - [Series of independent random variables](TauCetiRoadmap/SeriesOfIndependentRandomVariables/README.md)
 - [Serre's modularity conjecture by compatible systems](TauCetiRoadmap/SerreModularityByCompatibleSystems/README.md)
+- [Shalika models and standard p-adic L-functions for GL₂ₙ](TauCetiRoadmap/ShalikaModelsAndPadicLFunctions/README.md)
 - [Sheaf convolution on abelian varieties](TauCetiRoadmap/SheafConvolutionOnAbelianVarieties/README.md)
 - [Sheaf-theoretic Smith theory, parity sheaves and Satake base change](TauCetiRoadmap/SheafTheoreticSmithTheory/README.md)
 - [Shimura data, Hermitian domains, and adelic level structures](TauCetiRoadmap/ShimuraData/README.md)
@@ -1037,6 +1052,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Sobolev maps between manifolds](TauCetiRoadmap/SobolevMapsBetweenManifolds/README.md)
 - [Sobolev spaces of differential forms and the L² de Rham complex](TauCetiRoadmap/SobolevDifferentialForms/README.md)
 - [Socles of primitive permutation groups and Burnside's theorem on 2-transitive groups](TauCetiRoadmap/PrimitiveGroupSocles/README.md)
+- [Soergel bimodules, the diagrammatic Hecke category and triply graded link homology](TauCetiRoadmap/SoergelBimodules/README.md)
 - [Softmax, cross-entropy and attention](TauCetiRoadmap/SoftmaxCrossEntropyAndAttention/README.md)
 - [Solid spectral analytic coefficients](TauCetiRoadmap/SolidAnalyticRings/README.md)
 - [Solitary waves and blow-up for the nonlinear Schrödinger equation](TauCetiRoadmap/SolitaryWavesAndBlowUp/README.md)
@@ -1098,6 +1114,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Support vector machines](TauCetiRoadmap/SupportVectorMachines/README.md)
 - [Surface bundles and mapping class groups of spheres, discs and the torus](TauCetiRoadmap/SurfaceBundlesAndMappingClassGroupsOfSpheres/README.md)
 - [Surface group character varieties](TauCetiRoadmap/SurfaceGroupCharacterVarieties/README.md)
+- [Surgery theory of smooth and PL manifolds](TauCetiRoadmap/SurgeryTheory/README.md)
 - [Symbolic Method and Combinatorial Classes](TauCetiRoadmap/SymbolicMethodAndCombinatorialClasses/README.md)
 - [Symmetric chain decompositions, Sperner properties and Dedekind numbers](TauCetiRoadmap/SymmetricChainDecompositions/README.md)
 - [Symmetric functions: bases and Cauchy kernels, skew functions, specializations, plethysm and quasisymmetric functions](TauCetiRoadmap/SymmetricFunctions/README.md)
@@ -1140,6 +1157,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [The Fourier–Deligne transform](TauCetiRoadmap/FourierDeligneTransform/README.md)
 - [The functor of points](TauCetiRoadmap/FunctorOfPoints/README.md)
 - [The Galois action on étale cohomology of geometric fibres](TauCetiRoadmap/GaloisActionOnEtaleCohomology/README.md)
+- [The Galois characterization of p-adically closed fields](TauCetiRoadmap/GaloisCharacterizationOfPadicallyClosedFields/README.md)
 - [The Gamma and Beta functions](TauCetiRoadmap/SpecialFunctionsGamma/README.md)
 - [The Gauss hypergeometric function](TauCetiRoadmap/SpecialFunctionsHypergeometric/README.md)
 - [The general theory of processes](TauCetiRoadmap/GeneralTheoryOfProcesses/README.md)
@@ -1176,6 +1194,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [The quasi-Riemann hypothesis — a zero-free half-plane `Re s > 11/12` for Dirichlet and Hecke L-functions](TauCetiRoadmap/QuasiRiemannHypothesis/README.md)
 - [The random graph process and connectivity](TauCetiRoadmap/RandomGraphConnectivity/README.md)
 - [The random telegraph process](TauCetiRoadmap/RandomTelegraphProcess/README.md)
+- [The Sherrington–Kirkpatrick model and the Parisi formula](TauCetiRoadmap/SherringtonKirkpatrickModel/README.md)
 - [The Skorokhod space and functional limit theorems](TauCetiRoadmap/SkorokhodSpace/README.md)
 - [The strong perfect graph theorem](TauCetiRoadmap/StrongPerfectGraphTheorem/README.md)
 - [The strong renewal theorem below one half](TauCetiRoadmap/StrongRenewalTheoremBelowOneHalf/README.md)
@@ -1204,6 +1223,7 @@ then read its guidance on [writing](CONTRIBUTING.md#the-roadmap-writing-process)
 - [Total nonnegativity and bidiagonal factorization](TauCetiRoadmap/TotalNonnegativityAndBidiagonalFactorization/README.md)
 - [Trace inequalities and quantum entropy](TauCetiRoadmap/TraceInequalitiesAndQuantumEntropy/README.md)
 - [Traces on C*-algebras and their trace ideals](TauCetiRoadmap/TracesOnCStarAlgebras/README.md)
+- [Transience of infinite networks and random walks on trees](TauCetiRoadmap/TransienceOfInfiniteNetworksAndTrees/README.md)
 - [Transitive models of set theory, absoluteness and elementary embeddings](TauCetiRoadmap/TransitiveModelsAndAbsoluteness/README.md)
 - [Turning points and uniform Airy expansions](TauCetiRoadmap/TurningPointsAndUniformAiryExpansions/README.md)
 - [Twisted automorphic descents and cuspidal automorphic modules](TauCetiRoadmap/TwistedAutomorphicDescents/README.md)
@@ -1531,6 +1551,33 @@ reviewers, can act on it without guessing.
 
   The `build` check fails when two roadmaps share an id.
 
+### Changing a section
+
+- **Say what kind of change it is.** Each section has a fingerprint, a hash of the text that defines
+  what it requires: its own text, the roadmap's opening material and conventions, its layer's
+  introduction and Dependencies, and the `Suggested.lean` signatures it names. A pull request that
+  changes the fingerprint of an existing section records which of two kinds the change is, in a
+  file of its own under
+  [`goals/fingerprint-changes/`](goals/README.md#changes-to-what-a-section-requires):
+  - **editorial**: what must be proved is unchanged, as when a citation is renumbered
+    (`[Serre, §3.2]` becomes `[Serre, §3.4]`), a statement is reworded, or a typo is fixed.
+    Completion recorded against the earlier text carries forward.
+  - **strengthened**: the section now requires more, or lost a result it rested on, as when it gains
+    a required statement, drops a hypothesis from a statement, or loses a section it cited.
+    The section is open for its new text, and what depends on it waits for evidence of that text.
+
+  A work item inside a section that a goal can assign on its own, such as item 1 of the numbered
+  list under §1.1 (`1.1.1`) or a paragraph labelled `2.2.3.`, has a fingerprint of its own, and its
+  text is also its section's: an edit to it changes both, and each needs an entry.
+
+  Run `python3 .github/scripts/check_fingerprint_changes.py --base main`: it lists the sections
+  whose fingerprint the change alters, prints the entries to add, one per section or one for a
+  whole roadmap, as for an edit of its conventions, and suggests a file name. Save them as
+  `goals/fingerprint-changes/NAME.toml`, with a short name no other file has, and replace each
+  entry's `kind = "editorial or strengthened"` with your choice: the check refuses that placeholder.
+  The goals workflow fails while a changed section is unclassified. A new section needs no entry, and
+  a file is never edited once it has landed.
+
 ## How changes are made
 
 Anyone can open a pull request against a roadmap. It merges automatically once it has an
@@ -1553,21 +1600,23 @@ To avoid two contributors (human or AI) building the same thing, register what y
 work on and claim it. This is powered by the
 [intentions bot](https://github.com/leanprover-community/intentions) and the project board.
 
-1. **Register an intention.** Open an issue with the **Intention** template: pick the roadmap
-   area and list the specific targets you mean to take (keep the scope as narrow as you can, so
-   the rest stays open for others). Filing it through the API works as well as the web form:
-   title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
-   repository permissions are needed.
-2. **Claim it.** Comment `claim` on the issue. The bot assigns it to you and moves it to
-   *Claimed* on the board. For a custom window, comment `claim 3 weeks` or `claim 2026-08-01`;
-   bare `claim` uses the project default.
-3. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
+1. **Register an intention, which claims it.** Open an issue with the **Intention** template:
+   pick the roadmap area and list the specific targets you mean to take (keep the scope as
+   narrow as you can, so the rest stays open for others). Opening the issue claims it: the bot
+   assigns it to you, moves it to *Claimed* on the board until the form's **Claim expiry** (a
+   date or a duration; 30 days if blank), and confirms with a comment. Wait for that
+   confirmation; if none appears, comment `claim`, or `claim <the same date or duration>` if you
+   chose a custom expiry. Filing it through the API works as well as the web
+   form: title the issue `[Intention]: ...` and the `intention` label is applied for you, so no
+   repository permissions are needed; a `### Claim expiry` section in the body sets the expiry.
+2. **It expires.** Claims carry a time-to-live (30 days by default, 90 days max) and are
    released automatically if they go stale, so nothing stays blocked forever. Comment `claim`
-   again to extend, or `disclaim` to release early. Opening a PR that says `Closes #<issue>`
-   advances the card and refreshes the claim; merging it completes the task.
+   again to extend (`claim 3 weeks`, `claim 2026-08-01`), or `disclaim` to release early.
+   Opening a PR that says `Closes #<issue>` advances the card and refreshes the claim; merging
+   it completes the task.
 
 Automated roadmap workers **respect these claims**: within an area they will not author a
-target that someone else has claimed. So before a substantial push, register and claim it. A
+target that someone else has claimed. So register an intention before a substantial push. A
 claim is cooperative, not a hard lock; it signals intent so others (people and workers) can
 steer around you.
 
@@ -1576,7 +1625,30 @@ Use the **Roadmap issue** template to report a problem with a roadmap's content,
 
 ## Building
 
+Mathlib's cache covers only Mathlib. The Tau Ceti modules that `Suggested.lean` files import come
+from Tau Ceti's own public cache, which Lake needs to be told about once per machine. Add this to
+`~/.lake/config.toml`:
+
+```toml
+[[cache.service]]
+name = "tauceti-public"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+```
+
+Then, in a checkout:
+
 ```bash
 lake exe cache get
-lake build
+lake cache get --package=TauCeti --service=tauceti-public --repo=TauCetiProject/TauCeti \
+  --mappings-only --max-revs=20
+lake build TauCetiRoadmap.BorelEquivalenceRelations.Suggested
 ```
+
+The second command fetches only Tau Ceti's cache index, about 1 MB; the build then downloads the
+outputs of just the Tau Ceti modules it imports. `--max-revs` lets the lookup fall back to the
+nearest earlier Tau Ceti commit with published outputs, since the pinned commit may have none.
+Rerun it whenever the Tau Ceti pin moves. A bare `lake build` builds every roadmap. Skipping the
+second command still gives a correct build, but one that compiles every imported Tau Ceti module
+from source, which can take hours. CI's `build` check fetches the cache the same way.
