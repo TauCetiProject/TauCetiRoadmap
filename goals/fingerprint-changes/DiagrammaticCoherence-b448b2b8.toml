@@ -23,8 +23,8 @@ roadmap = "Foams"
 kind = "editorial"
 fp_rule = 1
 sections = 66
-digest = "1d18b4801163444f190fa4b3f0dd3f6b18d31121906149bb6f09a831d87c94d9"
-note = "citations of KhovanovHomology's planar calculus and plane geometry retargeted to LinkDiagrams"
+digest = "7e0eb52a1825b04f3063d9cf7824da212cd9a256e0231d89e2f50aa3ecea8dcd"
+note = "citations of KhovanovHomology's planar calculus and plane geometry retargeted to LinkDiagrams, and the old K2 and K3 labels replaced by KhovanovHomology §§2.5–2.8 and §3.7"
 
 [[roadmap]]
 roadmap = "KhovanovHomology"
