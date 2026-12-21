@@ -1,6 +1,6 @@
 # Roadmap: local conditions on Galois parameters for L-algebraic representations
 
-**Summary.** Let G be a connected reductive group over a number field F, let π be an L-algebraic automorphic representation of G, and let p be a prime. Fix a field isomorphism ι from ℂ to ℚ̄_p. In [Conjecture 3.2.1 (arXiv:1009.0785)](https://arxiv.org/abs/1009.0785), Buzzard and Gee predict that there is a continuous Galois representation `ρ : Gal(F̄/F) → ᴸG(ℚ̄_p)` associated to π. Its composite with the projection to `Gal(F̄/F)` must be the identity. This roadmap defines the three local conditions that ρ must satisfy in terms of π. At almost every finite place v away from p, the restriction of ρ to the local Weil group must agree up to dual-group conjugacy with the unramified parameter of π_v transported by ι. At every place above p, ρ must be de Rham. With our sign convention, each labelled Hodge–Tate cocharacter of ρ is the negative of the corresponding infinitesimal character of π at infinity, under the identification given by the dual root datum. At each real place v, the Langlands parameter of π_v determines the conjugacy class of the image under ρ of complex conjugation at v.
+**Summary.** Let G be a connected reductive group over a number field F, let π be an L-algebraic automorphic representation of G, and let p be a prime. Fix a field isomorphism ι from ℂ to ℚ̄_p. In [Conjecture 3.2.1 (arXiv:1009.0785)](https://arxiv.org/abs/1009.0785), Buzzard and Gee predict that there is a continuous Galois representation `ρ : Gal(F̄/F) → ᴸG(ℚ̄_p)` associated to π. Its composite with the projection to `Gal(F̄/F)` must be the identity. This roadmap defines the three local conditions that ρ must satisfy in terms of π. At almost every finite place v away from p, the restriction of ρ to the local Weil group must agree up to dual-group conjugacy with the unramified parameter of π_v transported by ι. At every place above p, ρ must be de Rham. Each labelled Hodge–Tate cocharacter of ρ must agree with the corresponding infinitesimal character of π at infinity under the identification given by the dual root datum. At each real place v, the Langlands parameter of π_v determines the conjugacy class of the image under ρ of complex conjugation at v.
 
 We give tests for all three conditions. The finite test uses sums over cosets and one geometric Frobenius. The real test uses membership in an explicit real packet followed by evaluation on the diagonal of the complexified Deligne torus. The p-adic test compares a full grading under conjugation by the connected dual group. The later comparison targets prove the equivalences with the corresponding intrinsic descriptions and the invariance of these tests under changes of choices. The existence of a global parameter satisfying them is a conjecture outside this roadmap.
 
@@ -12,7 +12,9 @@ Layer 1 fixes the groups, local restrictions and labels. Layer 2 presents the in
 
 Write `Γ_K` for the absolute Galois group. For each number field `F` choose an algebraic closure `F̄`. Use actual connected reductive `G/F` without quasi-splitness at the bad places or infinity. Use the full real point groups with maximal compact subgroups including their component groups. All automorphic and Harish-Chandra modules are complex. Right translation is `R(g)f(x) = f(xg)`. Parabolic induction is normalized by the positive square root of the modulus. The Harish-Chandra isomorphism uses the linear Weyl action with the half-sum already incorporated in the infinitesimal parameter.
 
-Fix an embedding `a : ℚ̄ → ℂ`, a prime `p`, and an abstract field isomorphism `ι : ℂ ≃ ℚ̄_p`. Write `a_p = ι ∘ a`. Transport points of the dual group using this coefficient convention. No continuity of `ι` is assumed. Following [Shin, §1.4 and Remark 3.1.3], we send a uniformizer to geometric Frobenius and give the p-adic cyclotomic character Hodge–Tate weight −1. Thus the comparison in [BG, Remark 3.2.3] reads `μ_j = −λ_σ` after transport of the infinitesimal character `λ_σ` as in §1.3. We retain all three local conditions of [BG, Conjecture 3.2.1].
+Fix an embedding `a : ℚ̄ → ℂ`, a prime `p`, and an abstract field isomorphism `ι : ℂ ≃ ℚ̄_p`. Write `a_p = ι ∘ a`. Transport points of the dual group using this coefficient convention. No continuity of `ι` is assumed. Local reciprocity sends a uniformizer to geometric Frobenius.
+
+**Hodge–Tate weights.** We give the p-adic cyclotomic character `χ_cyc` weight **+1**, following [BG, §2.4] and Tau Ceti’s p-adic Hodge theory. Thus `ℚ_p(r)` has weight `r`, and the multiplicity of weight `m` in a de Rham representation is the dimension of `gr^(−m) D_dR`. The comparison in [BG, corrected Remark 3.2.3] reads `μ_j = λ_σ` after the transport of §1.3. To compare with [Shin, Remark 3.1.3], negate the weights, or equivalently precompose the cocharacter with inversion. This change of notation leaves the representation and Frobenius convention unchanged.
 
 ## Layer 1: L-groups, localizations and labels
 
@@ -159,27 +161,30 @@ For every integer `m`, form the subspace
 
 ```text
 D_m(i) = span over C_k of
-  {q_i(x) | x ∈ C_k ⊗_{ℚ_p} V,  γx = χ_cyc(γ)^(−m) x for every γ ∈ Γ_k}.
+  {q_i(x) | x ∈ C_k ⊗_{ℚ_p} V,  γx = χ_cyc(γ)^m x for every γ ∈ Γ_k}.
 ```
 
-The action is diagonal on `C_k ⊗_{ℚ_p} V`. The exponent is `−m` because a copy of `C_k(r)` has Hodge–Tate weight `−r`. Take the eigencondition **before** projection. The group need not preserve the factor defined by `i|E`.
+The action is diagonal on `C_k ⊗_{ℚ_p} V`. The exponent is `m` because `C_k(m)` has weight `m`. Equivalently, the vectors satisfying this eigencondition are the invariants after twisting by `−m`. Take the eigencondition **before** projection. The group need not preserve the factor defined by `i|E`.
 
-Use §2.2 with the complex embedding `σ` belonging to this label. Transport its integral class `λ_σ` through the absolute lattice as in §1.3. Choose a representative `λ` of the transported class and extend it to `C_k` via `i`. The predicted Hodge–Tate class is represented by `t ↦ λ(t⁻¹)`. Require a **single** `h ∈ Ĝ(C_k)` for which, simultaneously for all integers `m`,
+Use §2.2 with the complex embedding `σ` belonging to this label. Transport its integral class `λ_σ` through the absolute lattice as in §1.3. Choose a representative `λ` of the transported class and extend it to `C_k` via `i`. The predicted Hodge–Tate class is represented by `λ`. Require a **single** `h ∈ Ĝ(C_k)` for which, simultaneously for all integers `m`,
 
 ```text
 D_m(i) = {x ∈ C_k ⊗_{E,i} V |
-          s(h λ(t⁻¹) h⁻¹) x = t^m x for every t ∈ C_kˣ}.
+          s(h λ(t) h⁻¹) x = t^m x for every t ∈ C_kˣ}.
 ```
 
 All algebraic maps in this formula are base changed via `i`. Prove that the equalities imply a full grading and are unchanged by the choice of representative in the dual Weyl orbit, simultaneous transport of the diagrams, and change of basis. For fixed test data, two cocharacters inducing these very subspaces are equal by faithfulness. Replacing `j` by `j ∘ γ` replaces the class by the inverse Galois translate, as in [BG, Lemma 2.4.1].
 
-Define matching at `v | p` by requiring, for every label inducing this place, existence of compatible diagrams and test data satisfying both the de Rham test and all the displayed equalities. Prove that every such place admits labels. Include the full dependence of `ρ_v` on the chosen prolongation. Prove the equivalent formulation using any fixed compatible diagrams and transport of the labels. [BG, §2.4 and corrected Remark 3.2.3, with the sign of Shin, Remark 3.1.3.]
+Define matching at `v | p` by requiring, for every label inducing this place, existence of compatible diagrams and test data satisfying both the de Rham test and all the displayed equalities. Prove that every such place admits labels. Include the full dependence of `ρ_v` on the chosen prolongation. Prove the equivalent formulation using any fixed compatible diagrams and transport of the labels. [BG, §2.4 and corrected Remark 3.2.3.]
+
+In the Lean docstrings for the labelled subspaces and the matching predicate, state `HT(χ_cyc) = +1` and give both the eigencondition and the filtration index. Distinguish the weight `m` from the twist `−m` used to take invariants.
 
 *Needs:* §§1.3, 2.2, 5.1. PadicPeriodRings §2.1. ArithmeticGaloisRepresentations §1.2.
 
 **Checks.**
 
-- For the adelic norm on `GL₁`, the infinitesimal character is `1`. The cyclotomic character gives `q⁻¹` on geometric Frobenius away from p, as required by §3.2. At p its line has grade `−1`, so `μ_j(t) = t⁻¹`.
+- The Lean example in `Suggested.lean` proves that the eigencondition on `ℂ_p(r)` has a nonzero solution exactly when `m = r`.
+- For the adelic norm on `GL₁`, the infinitesimal character is `1`. The cyclotomic character gives `q⁻¹` on geometric Frobenius away from p, as required by §3.2. At p its line has weight `+1` and filtration jump `−1`, so `μ_j(t) = t`. The inverse norm has weight `−1` and cocharacter `t ↦ t⁻¹`.
 - In a split diagonal two-torus, the two cocharacters `(t,1)` and `(1,t)` have identical multisets of weights in the standard faithful representation. Only one gives a prescribed ordered pair of distinct weight lines. Conjugacy in the torus preserves those lines.
 - For a quadratic norm-one torus the nontrivial component exchanges a cocharacter with its negative. Check the effect on the two labels.
 
@@ -231,11 +236,11 @@ Compare the fixed-basis test with de Rham admissibility by the period comparison
 
 Prove the generation assertion for **each** closed immersion `s : H → GL_n` over the coefficient field. The pullback on coordinate rings is surjective. The entries of the standard representation and its dual generate the coordinate ring of `GL_n`, since the inverse determinant is the determinant of the inverse matrix. Thus the coefficients of tensor words in `s` and its dual span the coordinate ring of `H`. Use the matrix coefficient criterion to exhibit every finite-dimensional representation as a subquotient of a finite direct sum of these words. This strengthens the existence of some tensor generator for the purpose of comparing two choices of `s`.
 
-Apply PadicHodgeTheory §4.6 to the rational representation. Its cocharacter `μ_Sen(t) = t^Θ` takes values in the Zariski closure of the image inside the restriction of scalars of the descended finite form. Project `μ_Sen(t⁻¹)` to the `i|E` factor over `C_k` to obtain our cocharacter `μ_j` in the connected dual group. Prove that its weight-`m` space in the test representation is `D_m(i)` of §5.2. Deduce that the simultaneous subspace equalities there are equivalent to `μ_j = −λ_σ` as `Ĝ`-conjugacy classes after transport. Identify the class over `ℚ̄_p` via the absolute Weyl quotient. Prove independence of all test data and recover [BG, Lemma 2.4.1 and Remark 3.2.3] by reversing the sign convention.
+Apply PadicHodgeTheory §4.6 to the rational representation. Its cocharacter `μ_Sen(t) = t^Θ` takes values in the Zariski closure of the image inside the restriction of scalars of the descended finite form. Project `μ_Sen(t)` to the `i|E` factor over `C_k` to obtain `μ_j(t)` in the connected dual group. Prove that its weight-`m` space in the test representation is `D_m(i)` of §5.2. Deduce that the simultaneous subspace equalities there are equivalent to `μ_j = λ_σ` as `Ĝ`-conjugacy classes after transport. Identify the class over `ℚ̄_p` via the absolute Weyl quotient. Prove independence of all test data and recover [BG, Lemma 2.4.1 and corrected Remark 3.2.3]. Document in Lean that the cocharacter acts by `t^m` on the Sen eigenspace of eigenvalue `m`.
 
 *Needs:* §5.2. PadicPeriodRings §7.3. PadicHodgeTheory §§3.3, 4.6. Tau Ceti `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorObj` and `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi`.
 
-**Check.** For a finite-image representation the cocharacter is trivial. For `ℚ_p ⊕ ℚ_p(1)`, check that `μ_Sen(t) = diag(1,t)` gives `μ_j(t) = diag(1,t⁻¹)` in the same ordered basis.
+**Check.** For a finite-image representation the cocharacter is trivial. For `ℚ_p ⊕ ℚ_p(1)`, check that `μ_Sen(t) = diag(1,t)` gives `μ_j(t) = diag(1,t)` in the same ordered basis.
 
 ## Scope and ownership
 
@@ -247,7 +252,7 @@ Neither the L-arithmeticity predicate nor the conjectural existence of a paramet
 
 ### From Tau Ceti
 
-Use the crossed-cocycle description of sections in §1.1 and the closed embedding and fixed-basis theorems in §5.1. In §7.4 use the finite comodule matrix coefficient lemmas underlying `TauCeti.FGComoduleCat.exists_isTensorGenerator` to treat the specified faithful representation.
+Use the crossed-cocycle description of sections in §1.1 and the closed embedding and fixed-basis theorems in §5.1. The sign check in §5.2 uses `TauCeti.padicComplexTateTwistContinuousRep` and `PadicComplex.eq_zero_of_forall_cyclotomicCharacter_zpow_mul_smul_eq`. In §7.4 use the finite comodule matrix coefficient lemmas underlying `TauCeti.FGComoduleCat.exists_isTensorGenerator` to treat the specified faithful representation.
 
 ### From TauCetiRoadmap.ReductiveGroups
 
@@ -287,7 +292,7 @@ Use §§2.1 and 3.1 for the completed algebraic closure and the de Rham period f
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 
-Use §§3.3 and 4.6 in the comparison for Hodge–Tate descent, de Rham stability, and the cocharacter in the Zariski closure of a rational representation. In §7.4 precompose that cocharacter with inversion to obtain our sign convention.
+Use §§3.3 and 4.6 in the comparison for Hodge–Tate descent, de Rham stability, and the cocharacter in the Zariski closure of a rational representation. Use the supplied cocharacter `t^Θ` directly in §7.4, with `HT(χ_cyc) = +1`.
 
 ## References
 
