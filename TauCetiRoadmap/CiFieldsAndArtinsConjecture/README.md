@@ -214,8 +214,8 @@ the fraction field of Mathlib's `WittVector p k` is `C_1`, and so is every finit
 (QuadraticFormInvariantsPartII §5.5). The route is Greenberg's Note 1 (p.62), in two steps.
 
 - For a form `f` of degree `d` in `n > d` variables over `W(k)`, there is for every `ν` a zero of
-  `f` modulo `pᵛ` with a unit coordinate. This step is Lang 1952, p.384, cited by its locator alone:
-  Greenberg's Note 1 gives no more than the reference, and the page was not read for this roadmap.
+  `f` modulo `pᵛ` with a unit coordinate. This step is Lang 1952, p.384, cited by its locator
+  alone; Greenberg's Note 1 gives no more than the reference.
 - §1.1 lifts these approximate zeros to a zero over `W(k)` with a unit coordinate.
 
 The equal-characteristic analogue is §1.2 with `i = 0`.

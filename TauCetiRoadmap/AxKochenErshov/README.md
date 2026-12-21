@@ -247,10 +247,12 @@ For `f ∈ K[X]` and `a ∈ K`, write `f(a + X) = f(a) + f'(a)X + Σ_{i ≥ 2} f
 
 In a henselian field, `f` then has a unique root `b` with `|b − a| ≤ γ`, and `|b − a| = γ`
 (Lem. 4.20, p. 109); when `f(a) = 0` the root is `b = a`. The route: substituting
-`X = (f(a)/f'(a))·Y` and dividing by `f(a)` gives `g(Y) = 1 + Y + Σ_{i ≥ 2} cᵢYⁱ` with `|cᵢ| = |f_i(a)|γⁱ/|f(a)| < 1`,
-so `g ∈ V[Y]` reduces to `1 + Y`. Hensel's lemma lifts the simple residue root `−1` to the unique
-root of `g` in `V`, and that root is a unit. The roots of `g` in `V` are the `(b − a)f'(a)/f(a)`
-with `|b − a| ≤ γ`.
+`X = (f(a)/f'(a))·Y` and dividing by `f(a)` gives `g(Y) = 1 + Y + Σ_{2 ≤ i ≤ n} cᵢYⁱ`, `n = deg g`,
+with `|cᵢ| = |f_i(a)|γⁱ/|f(a)| < 1`, so `g ∈ V[Y]` reduces to `1 + Y`. Hensel's lemma, which
+`HenselianLocalRing` states for monic polynomials, applies to the reversed polynomial
+`Yⁿg(1/Y) = Yⁿ + Yⁿ⁻¹ + c₂Yⁿ⁻² + … + cₙ`, monic over `V` with simple residue root `−1`. The inverse
+of its lifted root is the unique root of `g` in `V`, and it is a unit. The roots of `g` in `V` are
+the `(b − a)f'(a)/f(a)` with `|b − a| ≤ γ`.
 
 **Checks.**
 
