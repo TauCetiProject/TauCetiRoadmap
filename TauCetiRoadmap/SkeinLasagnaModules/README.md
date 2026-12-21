@@ -252,8 +252,8 @@ likewise on abstract 3-balls. Prove:
 - `KhR_N(−; φ)` is a functorial link homology in 3-spheres in the sense of §1.2, with the
   evaluation isomorphisms of GlNLinkHomologyFunctoriality §8.3 and the monoidality of its §§6.2,
   8.3 (Morrison–Walker–Wedrich, Proposition 4.15) in the form of §1.2(4), computing `ι` and `μ`
-  through diffeomorphisms of the balls onto `ℝ³` that agree near the links (the disc theorem of
-  GeometricTopology §3.3); it is graded with `Γ = ℤ` and
+  through diffeomorphisms of the balls onto `ℝ³` that agree on closed 3-balls containing the links
+  (the disc theorem of GeometricTopology §3.3); it is graded with `Γ = ℤ` and
   `γ = 1 − N` when `φ` is homogeneous (by §1.1, `w` is constant along framed cobordisms), and
   strictly monoidal over every field, by the Künneth theorem for the complexes of free modules in
   the proof of Morrison–Walker–Wedrich, *Invariants of surfaces*, Theorem 2.2 (for the ordinary,
@@ -688,10 +688,15 @@ For `W'` obtained by attaching a three-handle along a sphere `S ⊂ ∂W` disjoi
 equator `J` and hemisphere cobordisms `Δ±` from `L ∪ J` to `L`, prove Manolescu–Walker–Wedrich,
 Theorem 3.7, whose proof uses only isotopy and gluing: `Ψ_{Z;A}` is surjective with kernel the
 image of `Ψ_{Δ+} − Ψ_{Δ−}`, summed over the classes `α ≡ α' mod [S]`; so `S₀^𝓗(W'; L', α')` is the
-coequalizer. Prove their Theorem 3.10, for every `𝓗`, from §§4.2, 5.2 and the above: for a handle
-decomposition `W₁ ⊆ W₂ ⊆ W₃ ⊆ W₄`, `W₁ = ♮ᵐ (S¹ × B³)` and each `Wⱼ₊₁` obtained from `Wⱼ` by
-attaching `(j + 1)`-handles, `S₀^𝓗(W₄; L)` is the quotient of the cabled module of `W₁` by the
-three-handle coequalizers.
+coequalizer. Prove their Theorem 3.10, for every `𝓗`, from §§4.2, 5.2 and the above. Let
+`W₁ ⊆ W₂ ⊆ W₃ ⊆ W₄` be a handle decomposition: `W₁ = ♮ᵐ (S¹ × B³)`, `W₂` is `W₁` with two-handles
+attached along a framed link `K ⊂ ∂W₁`, `W₃` is `W₂` with three-handles attached along spheres
+`S₁, …, S_p ⊂ ∂W₂`, and `W₄` is `W₃` with four-handles attached; let `L ⊂ ∂W₄` be a framed link,
+drawn in `∂W₁` disjoint from `K` and the `S_j`. For `α' ∈ H₂^L(W₄) ≅ H₂^L(W₂)/([S₁], …, [S_p])`,
+`S₀^𝓗(W₄; L, α')` is the quotient of `⨁_α S₀^{𝓗,α}(W₁; K, L)`, the sum of the cabled modules of
+§5.2 over the classes `α ∈ H₂^L(W₂)` reducing to `α'` (the component `η` of §5.2 is determined by
+`α` because `H₂(W₁) = 0`), by the coequalizer relations of the three-handles along the `S_j`,
+transported through the isomorphisms of §5.2.
 
 *Needs:* §§3.4–3.5, 4.2, 5.2.
 
