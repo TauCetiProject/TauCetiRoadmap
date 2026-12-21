@@ -13,8 +13,8 @@ provide finite-dimensional induction and restriction.  This file records the
 literal retract-of-an-induced-module definition of relative projectivity, its
 minimal-subgroup vertex predicate, and restriction to a Sylow normalizer.
 
-The Layer 0 vertex, Sylow-vertex and Green statements below are explicit
-theorem statements. Their field, indecomposability and vertex hypotheses
+The Layer 0 vertex, Sylow-vertex and Green theorems below are explicit
+statements. Their field, indecomposability and vertex hypotheses
 remain explicit. The existing `of_iso` proof is only a transport sanity check.
 
 Section 1.1 is stated below using the ordinary linear trace of FDRep morphisms.
@@ -22,14 +22,16 @@ Later headlines use additional category constructions:
 * 1.2: the ideal of trace-negligible FDRep morphisms, the quotient tensor
   functor and descended restriction with its commuting square. The trace
   predicate below alone does not construct the ideal or its tensor quotient.
-* 2.3: the Verlinde model, coherent action, factor set, central extension,
-  parity representation category and their symmetric tensor product.
+* 2.3: the Verlinde model, coherent action, comparison of the supplied
+  factor-set and central-extension APIs with parity representations, and
+  the symmetric tensor product.
 * 3.1: symmetric-group restriction and its index descent, with the product
   carriers of 2.3; for p=2,3 the subgroup is already the Sylow normalizer.
 * 4.1: the abelian Deligne envelope, generated ultraproduct model and trace
   quotient, the two-factor restriction, and products allowing infinitely
   many simple classes. The finite-category product does not cover this case.
-The corresponding README units own these constructions and their interfaces.
+The README units supply the missing categorical constructions and specify
+their interfaces; the generic factor-set and extension APIs come from Tau Ceti.
 -/
 
 namespace TauCetiRoadmap.ModularRepresentationSemisimplification
@@ -75,7 +77,8 @@ def IsNegligible {X Y : FDRep k G} (f : X ⟶ Y) : Prop :=
   ∀ g : Y ⟶ X, LinearMap.trace k X (g.hom.hom.hom ∘ₗ f.hom.hom.hom) = 0
 
 /-- Restriction to a Sylow normalizer preserves trace-negligible morphisms;
-README §1.1, EO Proposition 4.1 and Corollary 3.23. -/
+README §1.1, EO Proposition 4.1 and Corollary 3.23. The algebraically closed
+binder is a scope choice matching the later applications. -/
 theorem res_negligible [Finite G] (p : ℕ) [Fact p.Prime] [CharP k p]
     [IsAlgClosed k] (P : Sylow p G) {X Y : FDRep k G}
     (f : X ⟶ Y) (hf : IsNegligible f) :

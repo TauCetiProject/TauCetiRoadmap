@@ -159,6 +159,10 @@ with the two quotient functors.
 
 Restriction does not preserve negligibility for an arbitrary subgroup whose
 index vanishes in `k`; the Sylow-normalizer index is an essential hypothesis.
+The `IsAlgClosed k` binder in the Suggested `res_negligible` signature
+is an explicit scope choice matching the later semisimplification
+applications, not a claimed necessary condition of trace preservation.
+
 *Needs:* QuantumGroupsAtRootsOfUnity §9.1;
 TensorCategorySemisimplificationFunctoriality §4.3.
 
@@ -239,6 +243,18 @@ here is the Supervec factor of [O] Proposition 3.3(iii) and [EO] §4.3;
 [O] §1.1 introduces Supervec and the parity-representation category in
 Examples 1.1(i),(iii).
 
+For two symmetric finite split semisimple `k`-linear factors over the
+standing field, equip the monoidal product of PivotalSpherical §6.4 with
+componentwise symmetry: on pairs it is the tensor product of the two
+factor symmetries, extended to finite direct sums. Prove naturality, both
+hexagon identities, the unit compatibility and that the symmetry composed
+with its reverse is the identity. Prove independence of the chosen split
+presentation. This construction supplies the symmetric product used in
+§§2.1, 2.3 and 3.1 in characteristic `p`; it does not invoke a
+characteristic-zero braided-product theorem.
+The symmetry axioms are [EGNO] Definitions 8.1.1 and 8.1.12
+(pp.195,197); Example 8.2.2 gives the odd-characteristic Supervec symmetry.
+
 Identify `Rep̄_k(P)` with `Ver_p` and deduce
 `Rep̄_k(G)≃Ver_p^L`. For `p=2`, specialize `Ver_2=Vec` and recover
 `Rep̄_k(G)≃Rep_k(L)`. For odd `p`, use
@@ -249,7 +265,8 @@ automorphisms of the identity functor of `Ver_p⁺`, to isolate the action on
 
 *Needs:* §1.3; QuantumGroupsAtRootsOfUnity §§9.1–9.2;
 PivotalSpherical §6.4 for the finite split semisimple product;
-the odd-characteristic Supervec construction of this unit.
+the odd-characteristic Supervec and componentwise product-symmetry
+constructions of this unit.
 
 Source: [EO]
 Example 2.7(2), §4.3 and Corollary 4.9; [O].
@@ -267,21 +284,33 @@ class is pulled back through `L→Aut(ℤ/p)=ℤ/(p−1)` from a canonical class
 order-two subgroup and analyzing the semisimplification of the dihedral group
 `D_p=ℤ/2⋉ℤ/p` and its invertible object of dimension `p−1`.
 
-This unit constructs the normalized factor-set model of
-`H²(L,ℤ/2)` with trivial coefficient action and its comparison with
-`groupCohomology.H2`. For a cocycle c, define the central extension on
-ℤ/2×L by `(a,l)(b,m)=(a+b+c(l,m),lm)`, prove the group laws, and
-identify cohomologous cocycles by the change `(a,l)↦(a+d(l),l)`.
-Construct pullback along `L→ℤ/(p−1)` on cocycles and on extensions;
-the factor-set model alone does not classify coherent tensor actions.
+Use the pinned `TauCeti.FactorSet` and `TauCeti.FactorSet.Extension` with
+`M=Multiplicative (ZMod 2)` and trivial coefficient action. Their additive
+notation gives the central-extension law `(a,l)(b,m)=(a+b+c(l,m),lm)`.
+`TauCeti.FactorSet.cohomologyClass`, `TauCeti.FactorSet.cohomologyClass_eq_iff` and
+`TauCeti.FactorSet.cohomologyClassEquiv` provide the comparison with `groupCohomology.H2`
+and factor sets modulo coboundaries. Use `TauCeti.FactorSet.comap`,
+`TauCeti.FactorSet.comapExtension` and `TauCeti.FactorSet.cohomologyClass_comap` for pullback along
+`L→ℤ/(p−1)`, with the compatibility of the two trivial actions explicit;
+`TauCeti.GroupExtension.pullback` provides the extension pullback.
+For normalized sections inducing that action, consume
+`TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`
+for equivalence of extensions. These APIs supply the factor-set,
+central-extension and cohomological pullback constructions; the new targets
+here are their comparison with coherent symmetric tensor actions, the
+canonical class and its nontriviality.
 
 The coherence class cannot be discarded merely because `Ver_p` has no
 nontrivial symmetric tensor autoequivalences.
 
-*Needs:* §2.1; finite group
-cohomology as `groupCohomology.H2`; the normalized factor-set and
-central-extension construction of this unit; the action-classification
-target of this unit.
+*Needs:* §2.1; Mathlib `groupCohomology.H2`;
+Tau Ceti `TauCeti.FactorSet`, `TauCeti.FactorSet.Extension`,
+`TauCeti.FactorSet.cohomologyClass`, `TauCeti.FactorSet.cohomologyClass_eq_iff`,
+`TauCeti.FactorSet.cohomologyClassEquiv`, `TauCeti.FactorSet.comap`,
+`TauCeti.FactorSet.comapExtension`, `TauCeti.FactorSet.cohomologyClass_comap`,
+`TauCeti.GroupExtension.pullback`,
+`TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`;
+the action-classification and canonical-class targets of this unit.
 
 Source: [EO]
 §4.3, paragraph preceding Proposition 4.10 and Proposition 4.10.
@@ -312,9 +341,9 @@ as in [EO] Corollary 4.11.
 Track the chosen cocycle only up to cohomology and prove independence of the
 extension presentation.
 
-*Needs:* §§2.1--2.2; PivotalSpherical §6.4
-for finite split semisimple products; the odd-characteristic
-parity-representation construction of this unit.
+*Needs:* §§2.1--2.2, including the componentwise product symmetry of §2.1;
+PivotalSpherical §6.4 for finite split semisimple products;
+the odd-characteristic parity-representation construction of this unit.
 
 Source: [EO] Corollary 4.11.
 
@@ -334,7 +363,7 @@ applies directly. For p≥5 it is strictly larger than the Sylow normalizer:
 construct descent using
 `[S_(p+n):S_n×S_p]=C(p+n,n)≡1 (mod p)` for `n<p` and the index
 criterion of TensorCategorySemisimplificationFunctoriality §4.3
-([EO] Corollary 3.22). Then use the coincident Sylow normalizers to prove
+([EO] Corollary 3.23). Then use the coincident Sylow normalizers to prove
 the descended restriction is an equivalence.
 
 State the endpoints rather than hiding them: for `p=2` and `n=0,1`, prove
@@ -343,6 +372,7 @@ of invertible objects as `ℤ/2×ℤ/2(p−1)`.
 
 *Needs:* §§1.2 and 2.3; TensorCategorySemisimplificationFunctoriality §4.3;
 PivotalSpherical §6.4 for finite split semisimple products;
+§2.1 for componentwise product symmetry;
 §2.3 for odd-characteristic parity representations;
 finite symmetric-group Sylow theory.
 
@@ -351,15 +381,18 @@ Proposition 4.12.
 
 ### 3.2 Explicit generators for `Rep̄_k(S_p)`
 
-For odd `p`, this unit owns the specific `S_p` block inputs absent from
-the general block supplier: prove that the principal block is the unique
+For odd `p`, use the block partition, principal block and defect of
+RepresentationTheory/ModularCharactersAndBlocks §§4.2, 4.3 and 6.2.
+This unit owns the specific `S_p` block inputs: prove that the principal block is the unique
 nonsemisimple block, has defect one and has simple modules
 `Λ^i V_(p−2)` for `0≤i≤p−2`, where `V_(p−2)` is the middle
 composition factor of the permutation module. Prove that all other blocks
 have defect zero, all their indecomposable modules have dimension zero in
 `k`, and therefore become negligible under the standing split-field
 hypothesis. These are targets from [EO] §4.4 before Proposition 4.13; the
-general modular-block roadmap does not discharge these special facts. Also
+cited modular-block sections provide the notions and the split-field
+defect-zero matrix-algebra criterion, while the `S_p`-specific assertions
+remain targets here. Also
 prove that `Λ^i V_(p−1)` is indecomposable for `0≤i≤p−1`, and
 for `0<i<p−1` its vector-space dimension is greater than one,
 so it is isomorphic neither to the trivial nor to the sign representation.
@@ -382,7 +415,8 @@ natural inclusion `𝔽_pˣ↪kˣ`.
 
 Prove that these two objects generate and that the simple objects are
 `V̄_(p−1)^⊗m⊗Λ^i V̄_(p−2)` for `0≤m,i≤p−2`, giving exactly `(p−1)²` simples.
-*Needs:* §3.1; the specific block and exterior-power targets of this unit.
+*Needs:* §3.1; RepresentationTheory/ModularCharactersAndBlocks §§4.2, 4.3 and 6.2;
+the specific block and exterior-power targets of this unit.
 Source: [EO] Proposition 4.13.
 
 ## Layer 4: Deligne categories
@@ -391,8 +425,9 @@ Source: [EO] Proposition 4.13.
 
 Consume, rather than reprove, the Karoubian quotient
 `overline(Rep̲(S_n))≃Rep_k(S_n)` from
-`DeligneAbelianEnvelopesAndTensorIdeals` §0.3 and its abelian-envelope
-recognition from §4.4. First take `k=ℂ`, as in the cited ultraproduct proof.
+`DeligneInterpolationCategories` §4.1. Consume the surviving-label
+comparison and abelian-envelope recognition from
+`DeligneAbelianEnvelopesAndTensorIdeals` §§0.3 and 4.4. First take `k=ℂ`, as in the cited ultraproduct proof.
 For every integer `n≥0`, this unit owns the realization and restriction
 inputs in [Ha] Theorem 1.1(b), as used in [EO] §4.5, Theorem 4.14:
 choose a nonprincipal ultrafilter on sequences t_i=p_i+n and primes p_i
@@ -474,6 +509,10 @@ equivalence. The supplier chain runs through DeligneInterpolationCategories
 TensorCategorySemisimplificationFunctoriality §§3.2–3.3 and 4.3 as
 additional dependencies. Every locally owned supplier target in §§2.1,
 2.2, 3.2 and 4.1 must also be discharged; the local constructions and their stated compatibility theorems are part of completion.
+The factor-set, central-extension and cohomological pullback APIs are
+consumed from Tau Ceti. Section 2.2 owns their comparison with coherent
+actions, the canonical class and nontriviality; §2.1 owns the
+positive-characteristic componentwise product symmetry.
 
 ## Suggested theorem targets
 
@@ -505,14 +544,40 @@ Sylow-normalizer equivalence or the generated ultraproduct comparison here.
 PivotalSpherical §6.4 provides finite split semisimple products;
 FiniteTensorAndExactModuleCategories §0.4 provides finite abelian products.
 TannakianCategories §4.4 provides the characteristic-zero parity framework.
+PivotalSpherical supplies the monoidal product, while §2.1 here constructs
+its componentwise symmetry over the standing characteristic-p field.
 The odd-characteristic constructions and products allowing infinitely many
 simple classes belong to §§2.1–2.3 and 4.1 of this roadmap.
 
+### From Tau Ceti
+
+`TauCeti/GroupTheory/GroupExtension/Of/FactorSet.lean` supplies
+`TauCeti.FactorSet`, its `TauCeti.FactorSet.Extension`,
+`TauCeti.FactorSet.comap` and `TauCeti.FactorSet.comapExtension`.
+`TauCeti/GroupTheory/GroupExtension/Cohomology.lean` supplies
+`TauCeti.FactorSet.cohomologyClass`, `TauCeti.FactorSet.cohomologyClass_eq_iff`,
+`TauCeti.FactorSet.cohomologyClassEquiv` and
+`TauCeti.GroupExtension.nonempty_equiv_iff_cohomologyClass_factorSet_eq`.
+`TauCeti/GroupTheory/GroupExtension/Cohomology/Comap.lean` supplies
+`TauCeti.FactorSet.cohomologyClass_comap`;
+`TauCeti/GroupTheory/GroupExtension/Pullback.lean` supplies
+`TauCeti.GroupExtension.pullback`. Section 2.2 uses these with
+`Multiplicative (ZMod 2)`, trivial action, normalized sections and explicit
+action compatibility. They do not classify coherent tensor actions.
+
+### From RepresentationTheory/ModularCharactersAndBlocks
+
+Sections 4.2, 4.3 and 6.2 supply the block partition, principal block,
+defect groups and defect, including the split-field defect-zero
+matrix-algebra criterion. Section 3.2 here owns the specific symmetric-group
+block facts and the exterior-power comparison.
+
 ### From the Deligne roadmaps
 
-DeligneInterpolationCategories §4.1 provides the interpolation framework;
-DeligneAbelianEnvelopesAndTensorIdeals §§0.3 and 4.4 provide the Karoubian
-quotient and abelian-envelope recognition. The specific generated ultraproduct,
+DeligneInterpolationCategories §4.1 provides the negligible ideal and
+Karoubian quotient equivalence with ordinary symmetric-group representations;
+DeligneAbelianEnvelopesAndTensorIdeals §§0.3 and 4.4 provide the
+surviving-label comparison and abelian-envelope recognition. The specific generated ultraproduct,
 two-factor restriction and quotient compatibility belong to §4.1 here.
 
 ## References
@@ -523,7 +588,8 @@ two-factor restriction and quotient compatibility belong to §4.1 here.
   *Tensor Categories*, Mathematical Surveys and Monographs 205,
   American Mathematical Society, 2015;
   [author’s final version](https://math.mit.edu/~etingof/egnobookfinal.pdf),
-  §1.11, Definition 1.11.1 and Proposition 1.11.2, pp.15–16.
+  §1.11, Definition 1.11.1 and Proposition 1.11.2, pp.15–16;
+  Definitions 8.1.1 and 8.1.12 and Example 8.2.2, pp.195,197.
 - **[A]** J. L. Alperin, *Local Representation Theory*, Cambridge Studies in
   Advanced Mathematics 11, Chapter III.
 - **[G]** J. A. Green, *On the indecomposable representations of a finite
