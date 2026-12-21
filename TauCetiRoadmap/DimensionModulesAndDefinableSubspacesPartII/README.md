@@ -494,7 +494,7 @@ Let vol be a log-volume function. For a labelled formula w = (k, p) over R with 
 
 Route:
 
-- (a) θ = 0, θ + θ′ and cθ serve 0, t + t′ and ct; 1 serves 1; θ′θ serves st (RealisationOfMatrixRankFunctionals §1.1). Without equations, θ serves t exactly when θ = t.
+- (a) θ = 0, θ + θ′ and cθ serve 0, t + t′ and ct; 1 serves 1; θ′θ serves st (RealisationOfMatrixRankFunctionals §1.1). For box formulas, both output matrices are identities, so a label-increasing θ serves t exactly when θ = t.
 - (b) Let θ serve 1. The matrix Δ = [[k, 0], [p, p′], [0, k′]], with rows E ⊔ ι ⊔ E′ and columns V ⊔ V′, is block triangular with the surjective diagonal blocks [k; p] and k′. By 13.1(a) and (V2), vol([k; p]) + vol(k′) ≤ vol(Δ). Let D = diag(k, [k′; p′]) and Q = [[1, 0], [θ, 1]], which is invertible and label-increasing from (λ, λ′) to itself; so DQ is surjective (Mathlib `Matrix.mulVec_surjective_iff_isUnit`). If DQ(x, x′) = 0, then kx = 0, so k′θx = 0 and p′θx = px, whence k′x′ = 0 and px + p′x′ = 0, that is Δ(x, x′) = 0. Δ and D have equally many rows, so 13.1(b) and (V3) give vol(Δ) ≤ vol(D) = vol(k) + vol([k′; p′]).
 - (c) The stacked matrix of tw + w′ is the equation matrix of w ∩ t⁻¹w′ (DimensionModulesAndDefinableSubspaces §8.1), so these two terms cancel in the sum. The stacked matrix of w ∩ t⁻¹w′ kills (x, x′) exactly when kx = px = 0 and k′x′ = p′x′ = 0, as diag([k; p], [k′; p′]) does, with as many rows; by 13.1(c) and (V3) its vol is vol([k; p]) + vol([k′; p′]). The equation matrix of tw + w′ is diag(k, k′), of vol vol(k) + vol(k′) by (V3). What remains is vol(w) + vol(w′).
 - (d) vol(k) = 0 by 13.1(d), and [k; p] and p have the same columns, kernel and number of rows (13.1(c)).
