@@ -639,6 +639,57 @@ Bröcker-tom Dieck, Ch. II). *Needs:* §6.2, §2.3.
 - The defining representation of `SU(2)` has indicator `−1`: `χ₁(g²) = χ₂(g) − χ₀(g)` on the torus,
   whose average is `0 − 1`.
 
+### 6.6 External tensor products over `G × H`
+
+Let `H` be a second group as in the conventions, with `[BorelSpace (G × H)]`. For continuous
+representations `σ` of `G` on `V` and `τ` of `H` on `W`, finite-dimensional inner product spaces,
+`σ.externalTensor τ` (Tau Ceti `ContRepresentation.externalTensor`, written `σ ⊠ τ`) is the
+continuous representation `(g, h) ↦ σ g ⊗ τ h` of `G × H` on `V ⊗[ℂ] W`. By the uniqueness in
+§0.1 the Haar probability measure of `G × H` is the product of those of `G` and `H`, the character
+of `σ ⊠ τ` is `χ_σ(g) χ_τ(h)`, and Fubini factors the integrals of §§6.4-6.5; this is the
+computation in the proof of Bröcker-tom Dieck, Prop. II.4.14, p. 82. Every irreducible of `G × H`
+is an external tensor product of irreducibles of `G` and `H` (Bröcker-tom Dieck, Prop. II.4.14
+and (4.15), p. 82), which Tau Ceti already proves for monoids over an algebraically closed field
+(`Representation.isIrreducible_externalTensor`, `FDRep.externalTensor_classification`, with
+continuous factors by `FDRep.exists_isContinuous_iso_externalTensor`). This section computes the
+isotypic projectors and Frobenius-Schur indicators of external tensor products. Write `P_σ` for
+`ContRepresentation.isotypicProjector ρ hρ σ hσ`, with `ρ` of `G` and `η` of `H` finite-dimensional
+and continuous; the first two items assume no unitarity, and irreducibility only where stated.
+
+- Isotypic projectors factor on pure tensors: the projector of `ρ ⊠ η` for `σ ⊠ τ` sends `v ⊗ w`
+  to `P_σ v ⊗ P_τ w` (`ContRepresentation.isotypicProjector_externalTensor_tmul`). So it is
+  `TensorProduct.map P_σ P_τ`
+  (`ContRepresentation.toContinuousLinearMap_isotypicProjector_externalTensor`), and its range is
+  the `Submodule.map₂ (TensorProduct.mk ℂ V W)` of the ranges of `P_σ` and `P_τ`
+  (`ContRepresentation.range_isotypicProjector_externalTensor`). For irreducible `σ` and `τ` it
+  fixes `v ⊗ w` whenever `v` lies in the `σ`-isotypic component of `ρ` and `w` in the
+  `τ`-isotypic component of `η`
+  (`ContRepresentation.isotypicProjector_externalTensor_tmul_of_mem_isotypicComponent`).
+- The indicator multiplies: `ν(σ ⊠ τ) = ν(σ) ν(τ)`
+  (`ContRepresentation.frobeniusSchurIndicator_externalTensor`). So does the signed count
+  `dim Sym²(V)^G − dim Λ²(V)^G` of invariant symmetric and alternating tensors
+  (`ContRepresentation.sub_finrank_invariants_squares_externalTensor`), which Tau Ceti's
+  `ContRepresentation.frobeniusSchurIndicator_eq_sub_finrank_invariants` identifies with the
+  indicator, as in the proof of Bröcker-tom Dieck, Prop. II.6.8, p. 100.
+- For unitary irreducible `σ` and `τ`, `σ ⊠ τ` has a nondegenerate invariant symmetric bilinear
+  form exactly when `σ` and `τ` both have nondegenerate invariant symmetric forms or both have
+  nondegenerate invariant alternating forms
+  (`ContRepresentation.frobeniusSchurIndicator_externalTensor_eq_one_iff`), and a nondegenerate
+  invariant alternating form exactly when one of them has a symmetric form and the other an
+  alternating one (`ContRepresentation.frobeniusSchurIndicator_externalTensor_eq_neg_one_iff`).
+  This follows from the previous item, the criteria of §6.5 and the irreducibility of `σ ⊠ τ`.
+
+*Needs:* §0.1, §6.4, §6.5; Tau Ceti `ContRepresentation.externalTensor`,
+`Representation.isIrreducible_externalTensor`.
+
+**Checks.**
+- For `ρ = η` the swap representation of `ZMod 2` on `ℂ²` and `σ = τ` the sign character, the
+  projector of `ρ ⊠ η` for `σ ⊠ τ` is `(1 − swap)/2 ⊗ (1 − swap)/2`, of rank one, onto
+  `ℂ · (1, −1) ⊗ (1, −1)`.
+- The two defining representations of `SU(2)` give `ν = (−1)(−1) = 1` on `ℂ² ⊗ ℂ²`: this is the
+  complexification of the action `q ↦ a q b⁻¹` of `SU(2) × SU(2)` on `ℍ ≅ ℝ⁴`, of real type.
+- The circle character `z` against the trivial representation of any `H` gives `0 · 1 = 0`.
+
 ### Examples
 
 The character tables of `ZMod n` and `Equiv.Perm (Fin 3)` read as Hilbert bases of their class
@@ -789,15 +840,16 @@ This roadmap owns Layers 0-6 and the engine case above: the Haar probability mea
 group and averaging against it, unitarizability, complete reducibility, matrix coefficients and
 the representative ring, Schur orthogonality, convolution operators on `L²(G)`, the Peter-Weyl
 theorem with the isotypic decomposition of `L²(G)`, characters, class functions, isotypic
-projectors, the Frobenius-Schur indicator, and the representation theory of `SU(2)` (torus
-conjugacy, classification, Weyl character and integration formulas). Representations are
-finite-dimensional, except in §1.2 and §4.2, which hold for representations on complete inner
-product spaces, and the regular representations of `G` and `G × G` on `L²(G)` in Layer 5.
+projectors, the Frobenius-Schur indicator, their external tensor products over `G × H`, and the
+representation theory of `SU(2)` (torus conjugacy, classification, Weyl character and integration
+formulas). Representations are finite-dimensional, except in §1.2 and §4.2, which hold for
+representations on complete inner product spaces, and the regular representations of `G` and
+`G × G` on `L²(G)` in Layer 5.
 
-Already in the library: Tau Ceti at the pin proves every target of Layers 0-6 and of the engine
-case. The section "From Tau Ceti" below names the declaration that realizes each one, and
-`Suggested.lean` pins the headline theorems. The layers state the mathematics those declarations
-meet; other roadmaps cite them by layer.
+Already in the library: Tau Ceti at the pin proves every target of Layers 0-6 except §6.6, and
+of the engine case. The section "From Tau Ceti" below names the declaration that realizes each
+one, and `Suggested.lean` pins the headline theorems. The layers state the mathematics those
+declarations meet; other roadmaps cite them by layer.
 
 Left to other roadmaps:
 
@@ -927,5 +979,7 @@ compact, for the Hilbert-Schmidt route in §5.1. The Arzelà-Ascoli route of §5
   orthogonality (Ch. 2), compact operators (Ch. 3), the Peter-Weyl theorem (Ch. 4), tori and
   maximal tori (Chs. 15-16) and the Weyl integration formula (Ch. 17).
 - T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985):
-  elementary representation theory, including real and quaternionic representations (Ch. II),
+  elementary representation theory, including the irreducibles of a product `G × H`
+  (Prop. II.4.14 and (4.15), p. 82) and real and quaternionic representations with the
+  indicator `∫ χ(g²) dg` (Ch. II, §6, Prop. II.6.8, p. 100),
   representative functions and the Peter-Weyl theorem (Ch. III), and the maximal torus (Ch. IV).
