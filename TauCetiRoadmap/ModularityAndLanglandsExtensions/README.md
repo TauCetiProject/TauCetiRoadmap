@@ -10,7 +10,7 @@ Layer 0 below compares the L-functions and Hodge data of automorphic and Galois 
 
 ## How to read the build
 
-The layer numbers organize the targets; the following dependencies fix the construction order. Construct §1.10's all-place predicate before §4.15, then deduce §1.10's Galois equivalence. Prove §2.39 before §2.38. Prove §3.17 before §3.4's transfer characterization. Prove §5.1's forward generic transfer, then §5.4's descent, then §5.1's image/converse characterization. Prove §2.43 from the weaker comparisons before using any full coefficient-prime export of AG2.6–AG2.7, even in a target with an earlier section number. Other targets follow their stated prerequisites. `Suggested.lean` gives suggested forms over existing carriers; this README specifies every target and its prerequisites.
+The layer numbers organize the targets; the following dependencies fix the construction order. Construct §1.10's all-place predicate before §4.15, then deduce §1.10's Galois equivalence. Prove §2.39 before §2.38. Use §3.4 for the analytic pole dichotomy before §3.8 and the transfer characterization in §3.17a. Prove §5.1's forward generic transfer, then §5.4's descent, then §5.1's image/converse characterization. Prove §2.43 from the weaker comparisons before using any full coefficient-prime export of AG2.6–AG2.7, even in a target with an earlier section number. Other targets follow their stated prerequisites. `Suggested.lean` gives suggested forms over existing carriers; this README specifies every target and its prerequisites.
 
 API bullets state the mathematical properties to prove. The acceptance statement in `Suggested.lean` is the elliptic Sato–Tate theorem in §4.34; its module documentation identifies the missing carriers for the other headline statements.
 
@@ -1391,7 +1391,7 @@ Route: Belt5.2/6.2’s exterior integral/local nonzero choices (2.2),entire in o
 
 ### 3.4 Symplectic and orthogonal type of a self-dual cuspidal representation
 
-For unitary self-dual cuspidal `π` on `GL_N(𝔸_F)`, with finite admissible S as in §3.3, define symplectic/orthogonal type by a pole at 1 of `L^S(π,∧²)/L^S(π,Sym²)`. Exactly one occurs. Symplectic type forces even N and `ω_π=1`. Arthur 1.5.3 identifies the generic twisted-endoscopic source: split `SO_{N+1}` for symplectic type, `Sp_{N−1}` for odd orthogonal N, and quasi-split `SO_N` attached to `ω_π` for even orthogonal N.
+For unitary self-dual cuspidal `π` on `GL_N(𝔸_F)`, with finite admissible S as in §3.3, define symplectic and orthogonal type by a pole at 1 of `L^S(π,∧²)` and `L^S(π,Sym²)`, respectively. Exactly one occurs. Symplectic type forces even N and `ω_π=1`. The characterization by generic transfer is in §3.17a.
 
 The type is independent of the finite admissible S: the finitely many changed local factors are holomorphic and nonzero at 1.
 
@@ -1401,9 +1401,8 @@ The type is independent of the finite admissible S: the finitely many changed lo
 - A representation of symplectic type has even rank N.
 - A representation of symplectic type has trivial central character.
 - The pole condition is independent of the finite admissible set S.
-- Symplectic type is equivalent to being a simple generic transfer from split SO_(N+1) (Arthur 1.5.3), by the classification of ET §11.0h.
 
-Proof route: self-Rankin–Selberg’s simple pole, the square factorization and boundary nonvanishing; Arthur 1.5.3 identifies the source group.
+Proof route: use the simple pole of the self Rankin–Selberg product, the square factorization and boundary nonvanishing.
 
 **Checks.**
 
@@ -1417,7 +1416,7 @@ Quadratic `GL₁` characters are orthogonal; trivial-central-character cuspidal 
 
 ([Arthur], §1.5, Thm. 1.5.3 and the paragraph before it, pp. 47–48 (2011 manuscript).)
 
-*Needs:* For the pole dichotomy, §3.3 and AutomorphicLFunctionsAndLocalFactors §§AL.3.3.1, AL.3.6.1 and AL.4.1.1. For the equivalence with transfer, additionally EndoscopicTransferAndUnitaryTraceComparison §11.0h and §3.17.
+*Needs:* §3.3; AutomorphicLFunctionsAndLocalFactors §§AL.3.3.1, AL.3.6.1 and AL.4.1.1.
 
 ### 3.5 The local Langlands correspondence for `GSp₄` (Gan–Takeda)
 
@@ -1507,7 +1506,7 @@ For `SO₃≅PGL₂`, `1⊠ν₂` is discrete with trivial-representation packet
 
 ([Arthur], §1.4, (1.4.3)–(1.4.9), pp. 30–35; §1.5, (1.5.6)–(1.5.7), pp. 46–47 (2011 manuscript); [Mok15], §2.3, p. 15.)
 
-*Needs:* [§3.4]; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
+*Needs:* §3.4; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
 
 ### 3.9 Discrete automorphic representations of `GSp₄`: symplectic type, general type and transfer
 
@@ -1648,7 +1647,19 @@ Proof route: (a) normalized induction from the bounded packets of ET §11.0g; (b
 
 ([Arthur], §1.5, Thm. 1.5.2 and (1.5.3)–(1.5.7), pp. 45–48 (2011 manuscript).)
 
-*Needs:* ET §§11.0g–11.0h; [§3.8]; SR §SR.2, normalized parabolic induction.
+*Needs:* §3.8; EndoscopicTransferAndUnitaryTraceComparison §§11.0g and 11.0h; SmoothRepresentationsOfLocalGroups §SR.2.2 (normalized parabolic induction).
+
+### 3.17a Generic transfer and the analytic type
+
+Apply Arthur's Theorem 1.5.3 to the simple generic
+parameters, using the pole criterion of §3.4. For a unitary self-dual cuspidal `π` on
+`GL_N(𝔸_F)`, symplectic type is equivalent to being a simple generic transfer from split
+`SO_{N+1}`. The generic twisted-endoscopic source in the orthogonal case is `Sp_{N−1}` for odd
+N and the quasi-split form of `SO_N` attached to `ω_π` for even N.
+
+([Arthur], §1.5, Thm. 1.5.3 and the paragraph before it, pp. 47–48 (2011 manuscript).)
+
+*Needs:* §§3.4 and 3.17; EndoscopicTransferAndUnitaryTraceComparison §11.0h.
 
 ### 3.18 Vogan packets for odd special orthogonal groups of all quadratic spaces
 

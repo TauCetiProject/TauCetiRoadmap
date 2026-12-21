@@ -171,8 +171,8 @@ digest = "0a190773b75a14edb4ea619c39deeb9b581ee90224a79ea355494d28cf114ac2"
 roadmap = "ModularityAndLanglandsExtensions"
 kind = "editorial"
 fp_rule = 1
-sections = 20
-digest = "6b5e907e0527579d894d9e110d5f68b4bc2274116063585fca4c6a8f6894818f"
+sections = 154
+digest = "3234dca7f76be21c2456ac34af30a1fe511ff5ea84ed702759124e32fad5b808"
 
 [[roadmap]]
 roadmap = "NonordinaryCMSpecialValues"
