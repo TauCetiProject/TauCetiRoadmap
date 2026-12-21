@@ -422,10 +422,12 @@ torsion, giving a second proof that it is a diffeomorphism invariant.
 Milnor states these results for triads without vertical boundary. Hatcher–Wagoner use the complex
 and the effect of a slide, `e_q ↦ e_q ± g e_p`, for functions on `M × [0, 1]` equal to the
 projection on `∂M × [0, 1]`, a cornered triad when `∂M` is nonempty (*Pseudo-isotopies of
-compact manifolds*, Chapter II, §1, Lemma 1.2, p. 80, and §2, p. 98). On a general cornered triad
-the proofs are those of the absolute case: the handles, their cores, attaching and belt spheres
-and the bands of slides lie in the complement of the collar of `∂_vW`, where the Morse datum is
-the product (CerfTheory §1.2, uniform interior).
+compact manifolds*, Chapter I, §1, p. 17, for this space of functions; Chapter II, §1, Lemma 1.2,
+p. 80, and §2, p. 98, for the complex and the slide, set up there on a manifold with two boundary
+components and applied to `M × [0, 1]` from Important Remark 2.2, p. 99, on). On a general
+cornered triad the proofs are those of the absolute case: the handles, their cores, attaching and
+belt spheres and the bands of slides lie in the complement of the collar of `∂_vW`, where the
+Morse datum is the product (CerfTheory §1.2, uniform interior).
 
 *Needs:* §§2.1–2.2, 3.1–3.2; CerfTheory §§1.2–1.3, 3.1, 3.2, 3.2a, 3.5; GeometricTopology
 §§1.3, 1.3.1 and 11.3; AlgebraicTopology §§4.1–4.3; Milnor, *h-cobordism*, Theorems 3.14 and 4.8.
@@ -694,8 +696,8 @@ ANR), for §§4.1–4.2.
   and §§5–6 (Theorem 6, p. 78), for §1.3.
 - A. Hatcher and J. Wagoner, [*Pseudo-isotopies of compact
   manifolds*](http://www.numdam.org/item/AST_1973__6__1_0/), Astérisque 6 (1973), cited in its
-  own pagination: Chapter II, §1, Lemma 1.2, p. 80, and §2, p. 98 (§5.1); Chapter V, §1,
-  Proposition 1.2, pp. 175–176 (§5.2).
+  own pagination: Chapter I, §1, p. 17, Chapter II, §1, Lemma 1.2, p. 80, and §2, pp. 98–99
+  (§5.1); Chapter V, §1, Proposition 1.2, pp. 175–176 (§5.2).
 - M. Kervaire, *Le théorème de Barden–Mazur–Stallings*, Comment. Math. Helv. 40 (1965) 31–42:
   the smooth s-cobordism theorem of §5.4.
 - T. A. Chapman, *Topological invariance of Whitehead torsion*, Amer. J. Math. 96 (1974)
