@@ -3104,11 +3104,22 @@ A *finite cell decomposition* of a subset `X` of a finite-dimensional real vecto
 finite partition of `X` into relative interiors of bounded convex polytopes. Define
 `χ_c(X) = Σ_c (−1)^(dim c)` over the cells and prove that it does not depend on the
 decomposition, by a common refinement of two decompositions and the value `(−1)^d` on the relative
-interior of a `d`-polytope. Prove additivity, `χ_c(X ∪ Y) = χ_c X + χ_c Y − χ_c(X ∩ Y)` for
+interior of a `d`-polytope `P`. That value is `χ(P) − χ(∂P) = 1 − (1 − (−1)^d)`, the relative
+alternating cell count of the pair `(P, ∂P)` in a triangulation of `P` in which its relative
+boundary `∂P` is a subcomplex (§7.3): `P` is contractible (§7.2), and `∂P` is homeomorphic to the
+unit sphere of a `d`-dimensional space (Mathlib
+`exists_homeomorph_image_interior_closure_frontier_eq_unitBall`, applied in the affine span of
+`P`), whose Euler characteristic is `1 − (−1)^d` by §7.4 (Tau Ceti's
+`TauCeti.eulerChar_sphere_eq_one_sub`, which includes the empty sphere of `d = 0`). Prove that the
+decomposable subsets, those with a finite cell decomposition, are closed under union, intersection
+and difference: a joint triangulation of the closures of the cells of two decompositions
+(GeometricTopology §11.1a) makes every cell of both a union of open simplices, since a relatively
+open convex subset of a polytope that meets a proper face lies in that face. Prove additivity,
+`χ_c(X ∪ Y) = χ_c X + χ_c Y − χ_c(X ∩ Y)` for
 decomposable `X`, `Y`, and that `χ_c X` is the Euler characteristic of §7.1 when `X` is compact
 (van den Dries, *Tame topology and o-minimal structures*, Chapter 4, §2).
 
-*Needs:* §§7.1–7.3; GeometricTopology §11.1a.
+*Needs:* §§7.1–7.4; GeometricTopology §11.1a.
 
 **Checks.**
 
@@ -3132,7 +3143,7 @@ A point has χ=1, S¹ has χ=0, S² has χ=2 and S¹×S¹ has χ=0; the empty co
 
 ### Dependencies
 
-*Needs:* Native finite-CW Euler comparison; Layer 5 for product, cover and bundle multiplicativity; Layer 6 for duality examples.
+*Needs:* Native finite-CW Euler comparison; Layer 5 for product, cover and bundle multiplicativity; Layer 6 for duality examples; for §7.3a, GeometricTopology §11.1a's joint triangulation of finitely many polytopes.
 ## Layer 8: relative homotopy, Hurewicz, Whitehead, and ordinary representability
 
 This layer consumes Layers 2--4, the universal-covers roadmap's induced-map and basepoint API,
@@ -5195,7 +5206,7 @@ supplement or the categorical Lusternik–Schnirelmann supplement unless named e
 | supported-cellular comparison after ordinary 6.2 | ordinary 4 cellular data, ordinary 6.1–6.2; owns the compactly supported local-coefficient cochains, proves countability and the finite-support cellular/singular comparison | ordinary 6.3–6.5, Layer 7 and ordinary 8 proceed independently; proper 8.5 uses the needed support interfaces |
 | 6.5 linking/degree consequences | 2--4 and ordinary 6.1--6.4; DifferentialGeometry Layer 10's smooth mapping-degree comparison only after the independent Layer 6.3 classes | 1 |
 | 6.6 product-ball intersection | 2.5 reference classes and local generator, native excision, 5.1 relative cross products, the 6.3 determinant sign and the 6.5 degree normalization | 1, 7–8 |
-| 7 Euler characteristic | 2--6; Tau Ceti's Euler characteristic and standard values | 1 |
+| 7 Euler characteristic | 2--6; Tau Ceti's Euler characteristic and standard values; for 7.3a, GeometricTopology §11.1a's joint triangulation of finitely many polytopes | 1 |
 | 8.1–8.7 Hurewicz/Whitehead | 2--4, 4.10 for 8.3's connected-map comparison, and the cited external roadmaps; proper 8.5 additionally the supported-cellular supplement's compactly supported cochains, proper pullback, jointly proper homotopy invariance, cellular comparison and countability | 1, 5; ordinary Hurewicz/Whitehead also alongside ordinary 6–7 |
 | 8.8a raw bar/abelian input | 4, ordinary 6, native nerve/realization and universal-cover APIs; ClassifyingSpaces items 1.1 and 1.2 for the pointed classification of maps into Bπ | 8.8c's abelian K(A,1) specialization |
 | 8.8b normalized model comparison | Layer 8.8a bar model; Tau Ceti's Milnor model, uniqueness theorem and group-(co)homology identifications (supplier contracts) | 8.9 |
@@ -6170,7 +6181,10 @@ codimension-0 excision comparisons; Layer 1's tubular neighbourhood theorem, con
 8.13's smoothing and relative-transversality targets for the smooth retraction onto a
 compact embedded target; Layer 11's ordered-complex realization, cited by 4.7
 only as a consumer route. Every use keeps the smooth, Hausdorff and second-countable
-hypotheses of those items.
+hypotheses of those items. §11.1a, the triangulation of a finite family of bounded convex
+polytopes in a finite-dimensional real vector space by a finite simplicial complex in which each
+polytope is the carrier of a subcomplex, is consumed by 7.3a for the independence of the
+decomposition and the closure of decomposable sets under union, intersection and difference.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
