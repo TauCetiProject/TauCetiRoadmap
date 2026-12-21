@@ -1,7 +1,7 @@
 [[section]]
 key = "AutomorphicLFunctionsAndLocalFactorsPartII.7.1"
 from_fp = "e903cb40540b"
-to_fp = "8d2bc4ac068e"
+to_fp = "aa468ff2a749"
 fp_rule = 1
 kind = "strengthened"
 note = "The explicit matrix-block convolution identity and realization of the model vectors are now required as part of this section."
@@ -11,7 +11,7 @@ roadmap = "AbelianSurfacesModularity"
 kind = "editorial"
 fp_rule = 1
 sections = 3
-digest = "2c4dfe7c30ac4c6de0c452ac94703bf9da083b2df75ac7813c783e8e7362ada0"
+digest = "1528c7c43bce56e03df1ed75d44c4c539eed74b7815150430aa30722054168ca"
 
 [[roadmap]]
 roadmap = "AutomorphicCongruences"
@@ -24,22 +24,22 @@ digest = "acde0a3e994d44e5b06e5e86bad48ffe34bbd8410db427263d42bd0152fd9cf3"
 roadmap = "AutomorphicGaloisRepresentations"
 kind = "editorial"
 fp_rule = 1
-sections = 3
-digest = "39d39e2360941ab9844a73c4cb8a74dc8030a8b3cb4a870e19b669e2e1afa58e"
+sections = 115
+digest = "5c97eadedad0fbed5ca4514e89976b5f622cb08c8cb822b2ce8d4adae6edb2db"
 
 [[roadmap]]
 roadmap = "AutomorphicLFunctionsAndLocalFactors"
 kind = "editorial"
 fp_rule = 1
 sections = 158
-digest = "5fbc9919758237b554eeb7cb4bbbb60b9da75012d49d3e1ce6653b6555afb4a8"
+digest = "ad99d3f10099b7dc4b70781662624991ac84318e8795236602ed968ad6315358"
 
 [[roadmap]]
 roadmap = "AutomorphicLFunctionsAndLocalFactorsPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 82
-digest = "eafd9dac31569f32441e9fcea3381a0910ae4cea53ec2d71f694915733ac842c"
+digest = "c36ee6ecf67498e274ba520672e5bf18a9c8758752dc88202e2de44b522a9903"
 
 [[roadmap]]
 roadmap = "AutomorphicSpectralTheory"
@@ -60,28 +60,28 @@ roadmap = "CongruenceSpectralGap"
 kind = "editorial"
 fp_rule = 1
 sections = 14
-digest = "29bcd7babacf4b1e3c00275af470e572f5badd9f13a4534408c480b5b22b907f"
+digest = "c87cbc44711b56e4a91530cbdad5ad662d1d5cc585a48b61c15f0af72beef415"
 
 [[roadmap]]
 roadmap = "EffectiveClassNumbers"
 kind = "editorial"
 fp_rule = 1
 sections = 1
-digest = "4d3f841d6d9fceffd1fed4088cd880665b89bc39f70c75388184f41b920ebcf3"
+digest = "73012d125f2d655d6c58010d14124f6b11f137c40d354e83a87c6846ae077bf9"
 
 [[roadmap]]
 roadmap = "EndoscopicTransferAndUnitaryTraceComparison"
 kind = "editorial"
 fp_rule = 1
 sections = 86
-digest = "6ed52781511045c3d16c78e97c4f333618ffe26baa860fdfead0c8aec6612fad"
+digest = "6d1c679fd0ec4ac8f133e5c242388b2eda980da1ec23ce1a73d2a142bac5405c"
 
 [[roadmap]]
 roadmap = "ExceptionalThetaCorrespondencesForG2"
 kind = "editorial"
 fp_rule = 1
-sections = 11
-digest = "473ae78d41d2011556f85069e988ee4b1b11763089276984b85e80b7b16dc2b5"
+sections = 21
+digest = "6653f000a8b31211904269b09bb3bb196272dd40afa28828f04fbb4cc6695403"
 
 [[roadmap]]
 roadmap = "ExoticMonoidalStructuresAndAbstractAutomorphicity"
@@ -95,7 +95,7 @@ roadmap = "GL2AutomorphicRepresentationsAndTransfer"
 kind = "editorial"
 fp_rule = 1
 sections = 149
-digest = "06fac8f3d79cb3154510b59a5fe180c38497a1fbad1b5330f283c8978369fd66"
+digest = "ae84f31a0dd918e3efac8cad31e6c54c69340dbfbfaa4dd432b38af36fa0a6b0"
 
 [[roadmap]]
 roadmap = "GSp4NonregularModularityLifting"
@@ -123,14 +123,14 @@ roadmap = "GlobalShtukasAndFunctionFieldLanglands"
 kind = "editorial"
 fp_rule = 1
 sections = 128
-digest = "b46e13b7abcf00d1b44d396e8404a985bb00259d06c0b238d8f16fdfd60581ca"
+digest = "d4105ef3e018a73ca55879320dd6802e756b567059daf0a0106d6cd48b755282"
 
 [[roadmap]]
 roadmap = "GrossZagierAndArithmeticHeights"
 kind = "editorial"
 fp_rule = 1
 sections = 171
-digest = "a3d3165c6b04151290b865573ad784b9f90219dbf81b6cac629e07405437e719"
+digest = "2d116de84706e787673bd4eddfb6ada57c30d4677fb46e9bb0822ad320ae1caf"
 
 [[roadmap]]
 roadmap = "LocalFactorsOfTwistsAndTypes"
@@ -144,21 +144,21 @@ roadmap = "LocalLanglandsCorrespondenceForG2"
 kind = "editorial"
 fp_rule = 1
 sections = 53
-digest = "fc635250e439d47a2f1ab0fa904b0141b190d4da31eea11dcfa4c1e54a5a1c9a"
+digest = "18c63cac8053f0ec4e619f2975d4a1d6deac1294fc975851798f421dcb2374ff"
 
 [[roadmap]]
 roadmap = "MaassForms"
 kind = "editorial"
 fp_rule = 1
 sections = 6
-digest = "2489441c5fad20e4c68342397422f5357603b4ccf8a992b055668fe16f07264b"
+digest = "06743af3166968e6c8d5dbdbd4dab7a26cabdbf151849af91d268aca24bc20ff"
 
 [[roadmap]]
 roadmap = "MetaplecticAutomorphicForms"
 kind = "editorial"
 fp_rule = 1
 sections = 284
-digest = "127c9b2c045f99db652a545859f4384287ca673ab986789e80528ff9660d103b"
+digest = "7949a512c278098034f86c8b69ebb8c68c910c5d3ae1c03cfec29f7676e6f600"
 
 [[roadmap]]
 roadmap = "ModularSymbolsPadicLFunctions"
@@ -186,14 +186,14 @@ roadmap = "PeriodsAndSpecialValues"
 kind = "editorial"
 fp_rule = 1
 sections = 28
-digest = "cb85917f5ae4395510224fbabda82d6d8785c31e034f74a34b4b3d130099dce6"
+digest = "b3daf76a9fad896eb4b4b1cfb4c4a6031f5b9aae6b2037d7dcad4048e6b1d63d"
 
 [[roadmap]]
 roadmap = "PotentialAutomorphyInfrastructure"
 kind = "editorial"
 fp_rule = 1
 sections = 28
-digest = "2a3ad68fce9257a611860fa0494c15dc0c135d63cd04efd4cb81ee7f7f0f8cf6"
+digest = "5251fe06ddc8f7ff3e60ea7b1fbaf486d21d6e0797bc11bbedfec6887cac0dcd"
 
 [[roadmap]]
 roadmap = "RankOneConverse"
@@ -214,18 +214,18 @@ roadmap = "ThetaKernelsForUnitaryDualPairs"
 kind = "editorial"
 fp_rule = 1
 sections = 23
-digest = "4c0c842d2ae0c9d2d50346f981f03b22515def4fd8e07242abb9e0bae2c34594"
+digest = "590bc8d279cdad3b605f2775f122178257901aa6c1c955656b352c49636a6a2d"
 
 [[roadmap]]
 roadmap = "ThetaLiftsForDefiniteUnitaryGroups"
 kind = "editorial"
 fp_rule = 1
 sections = 18
-digest = "cc0dd2aab421230e5e032ce3c4c47474f02a650a74ecead762a88b1061d5fff6"
+digest = "8219e27ca4cd76f1e951ea3bc31489df4d3d60d1413aa441c6ca41cf5c91a384"
 
 [[roadmap]]
 roadmap = "TwistedAutomorphicDescents"
 kind = "editorial"
 fp_rule = 1
 sections = 25
-digest = "23294764cc10672d4fbc1429ce46219f12c8582e6417da97ea9e1ce77af68d57"
+digest = "9ab1d70b19d4642d6a8f4719dd27f315e1d24745cb712579e22a074edab63cdc"

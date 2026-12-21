@@ -672,9 +672,9 @@ quotients have the same Satake parameter by 3.21a(iii). In the ramified case: `U
 by `g ↦ ᵗg′⁻¹g`; the left law of `P` from `X₀ · ᵗp⁻¹ = ᵗA⁻¹X₀` and the substitution `g ↦ gᵗA` (factor `ν_w(det A)|det A|^{N/2}`,
 which turns `β_w(det p)|det p|^{−a/2}` into the law above), that of `P′` from `Y₀p = DY₀` and `g ↦ gD⁻¹` (factor
 `ν_w(det D)⁻¹|det D|^{−N/2}`, turning `α_w(det p)|det p|^{a′/2}` into the same law; `α/ν = β`); the shells of `P` are finite
-in number by Godement–Jacquet's theory for the ramified character `ν_w ∘ det` (Godement–Jacquet’s induced-representation factor formula gives
+in number by Godement–Jacquet's theory for the ramified character `ν_w ∘ det` (Godement–Jacquet's induced-representation factor formula gives
 `L(s,ν_w∘det)=∏_(i=0)^(a−1)L(s+(a−1)/2−i,ν_w)=1` by AutomorphicLFunctionsAndLocalFactors §AL.1.2.3.
-The generating-ideal result of AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2–AL.2.1.4 makes the zeta integral Laurent polynomial in `q^{−s}`); `P(Φ)(1) ≠ 0` and `P′(Φ′)(1) ≠ 0` for `Φ`,
+The generating-ideal result of AutomorphicLFunctionsAndLocalFactors §§AL.2.1.2–AL.2.1.4 makes the zeta integral a Laurent polynomial in `q^{−s}`); `P(Φ)(1) ≠ 0` and `P′(Φ′)(1) ≠ 0` for `Φ`,
 `Φ′` supported near `X₀`, `Y₀`. The dependence on the data: the substitutions `g ↦ gg₀⁻¹`, `g ↦ gg₁⁻¹`; a change of basis
 of `R` or `R′` is `ω(k₁⁻¹, 1)` or `ω′(k′⁻¹, 1)` up to the displayed factor, and `P`, `P′` are invariant; a change of basis of `Q`
 writes `h` as `k⁻¹hk` and the arguments as `X₀ᵗ(k⁻¹h)⁻¹`, `Y₀k⁻¹h`. Irreducibility: the stratum of matrices of
@@ -2159,7 +2159,7 @@ Not owned here. The targets 3.3b and 6.11 extend MetaplecticAutomorphicForms §�
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-§§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.1, AL.1.3.2, AL.1.4.2 and AL.1.6.1: Tate's local zeta integrals, their functional equation and the local `γ`-factors. §§AL.2.1.2–AL.2.1.4: Godement–Jacquet zeta integrals and the standard local `L`-factor.
+§§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.1, AL.1.3.2, AL.1.4.2 and AL.1.6.1: Tate's local zeta integrals, their functional equation, the local `γ`-factors, the canonical archimedean factors and the normalised-distribution `ε` comparison. §§AL.2.1.2–AL.2.1.4: Godement–Jacquet zeta integrals and the standard local `L`-factor.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactorsPartII
 

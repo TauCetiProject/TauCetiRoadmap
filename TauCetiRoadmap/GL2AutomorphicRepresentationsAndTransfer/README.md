@@ -2653,7 +2653,7 @@ For A=diag(2,3), residue degree two gives diag(4,9) with trace 13 and determinan
 
 ### Dependencies
 
-R16.1–R16.5; R17.2; GlobalNumberFields Layers 8–9; ArithmeticGaloisRepresentations §2.7 (Global inputs); ClassicalArithmeticCompletion §§7.12b–7.12c; ClassFieldTheory Layers 9 and 11; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2, AL.1.3.3, AL.1.4.4, AL.2.1.2, AL.2.1.4, AL.2.1.5, AL.2.4.1, AL.3.2.1, AL.3.2.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.3.8, AL.3.4.1, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.7.2, AL.3.9.5, AL.3.9.6, AL.4.1.1 and AL.4.2.1; AutomorphicSpectralTheory §§0.48–0.50; ArithmeticLocallySymmetricSpaces ALS.F.6; R16.0/local-langlands.
+R16.1–R16.5; R17.2; GlobalNumberFields Layers 8–9; ArithmeticGaloisRepresentations §2.7 (Global inputs); ClassicalArithmeticCompletion §§7.12b–7.12c; ClassFieldTheory Layers 9 and 11; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.1.3.2, AL.1.3.3, AL.1.4.2, AL.1.4.4, AL.2.1.2, AL.2.1.4, AL.2.1.5, AL.2.4.1, AL.3.2.1, AL.3.2.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.3.8, AL.3.4.1, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.7.2, AL.3.9.5, AL.3.9.6, AL.4.1.1 and AL.4.2.1; AutomorphicSpectralTheory §§0.48–0.50; ArithmeticLocallySymmetricSpaces ALS.F.6; R16.0/local-langlands.
 
 ## Layer R17.5: Automorphic induction and solvable Artin representations
 
@@ -2924,7 +2924,7 @@ The unramified quadratic character of Q₂× is trivial on units and torsion but
 
 ### Dependencies
 
-R16.1–R16.6; R17.4; ArithmeticGaloisRepresentations Layers 1–5; ClassicalArithmeticCompletion §§7.12b–7.12c; GlobalNumberFields Layers 7–10; ClassFieldTheory Layers 5–11; ArithmeticGaloisRepresentations §7.6; RepresentationTheory/InductionRestriction Layers 3–7; AlgebraicModularFormsAndSerreWeights R15.5–R15.6.
+R16.1–R16.6; R17.4; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.1, AL.2.1.5 and AL.2.4.1; ArithmeticGaloisRepresentations Layers 1–5; ClassicalArithmeticCompletion §§7.12b–7.12c; GlobalNumberFields Layers 7–10; ClassFieldTheory Layers 5–11; ArithmeticGaloisRepresentations §7.6; RepresentationTheory/InductionRestriction Layers 3–7; AlgebraicModularFormsAndSerreWeights R15.5–R15.6.
 
 ## Layer R17.6: Characteristic two and residual modularity
 
@@ -3435,7 +3435,7 @@ restrictions and descents from those data.
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartII
 
-Use §§5.3g and 5.3h for local and adelic Fourier analysis in the Rankin–Selberg comparisons.
+Use §5.3g (local characters, self-dual measures and Fourier inversion) and §5.3h (adelic Schwartz–Bruhat functions and Poisson summation) for the Weil representation and theta sum of R17.4.13a.
 
 ### From Mathlib
 

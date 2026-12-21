@@ -367,7 +367,7 @@ Apply AutomorphicLFunctionsAndLocalFactors §AL.3.9.7 to the twisted canonical p
 
 (lrs95, §2.1 pp.391–392 and Lemma 2.1 pp.392–394.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.3.9.7, AL.3.4.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.6.3 and AL.3.9.4; AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 Canonical archimedean factors; §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`; AutomorphicLFunctionsAndLocalFactors §AL.3.9.4 (vertical-strip bounds).
+*Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.3.9.7, AL.3.4.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.6.1, AL.3.6.2, AL.3.6.3 and AL.3.9.4 (vertical-strip bounds); AutomorphicLFunctionsAndLocalFactors §AL.1.4.2 (canonical archimedean factors); §2.0; AutomorphicFormsOnReductiveGroups §2.6; `TauCeti.LSeries.wienerIkehara`.
 
 ### 2.2 Archimedean trivial zero
 
@@ -393,7 +393,7 @@ For a spherical rank-two example with parameters r,−r, the self-pair gamma shi
 
 ### Dependencies
 
-AutomorphicFormsOnReductiveGroups §2.6; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.2, AL.2.4.1, AL.3.2.3, AL.3.3.2, AL.3.4.2, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.9.4 and AL.3.9.7 for the canonical local and global factors, continuation and functional equations; its AL.3.3.9, AL.3.3.10 and AL.3.6.4, applied in §2.0, and AL.3.9.7, applied in §2.1; SmoothRepresentationsOfLocalGroups SR.2–SR.3 and SR.5.2 and AutomorphicSpectralTheory §7.0b, finite-place unitary-classification prefix, for §2.0; Mathlib nonvanishing of Γ; ZerosOfLFunctions Layer 1; Tau Ceti Wiener–Ikehara. This layer does not use the final parameter bound.
+AutomorphicFormsOnReductiveGroups §2.6; AutomorphicLFunctionsAndLocalFactors §§AL.1.3.2, AL.1.3.5, AL.1.4.2, AL.3.2.3, AL.3.3.1, AL.3.3.2, AL.3.4.2, AL.3.6.1, AL.3.6.2, AL.3.6.3, AL.3.9.4 and AL.3.9.7 for the canonical local and global factors, continuation and functional equations; its AL.3.3.9, AL.3.3.10 and AL.3.6.4, applied in §2.0, and AL.3.9.7, applied in §2.1; SmoothRepresentationsOfLocalGroups SR.2–SR.3 and SR.5.2 and AutomorphicSpectralTheory §7.0b, finite-place unitary-classification prefix, for §2.0; Mathlib nonvanishing of Γ; ZerosOfLFunctions Layer 1; Tau Ceti Wiener–Ikehara. This layer does not use the final parameter bound.
 
 ## Layer 3: Mellin cutoffs and the exact two-kernel identity
 
@@ -903,7 +903,7 @@ R17.4.13, adjoint-lift, supplies Ad(π)=Sym²(π)⊗ωπ⁻¹, self-duality, tri
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Use §AL.3.4.2, for local genericity. The sections Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, Continuation and the Rankin–Selberg pole criterion, The global Rankin–Selberg functional equation, and Rankin–Selberg nonvanishing on the boundary supply the local product, global continuation, poles, equation and regular boundary factors. AL.1, Canonical archimedean factors, supplies the gamma parameters and normalization. §AL.3.9.4, supplies `rsDatum` and `IsNicePinned`: outside the norm-twist pole case, the entire completed pair function, bounded on finite vertical strips, with its functional equation, specified root number and conductor; §AL.3.9.1, supplies the underlying `LDatum` record, which carries no analytic assertion. These completed bounds are kept distinct from the polynomial strip bounds of the finite function, which come from ZerosOfLFunctions Layer 3.
+Use §AL.3.4.2 for local genericity. The sections Rankin–Selberg local L-factor, Nonarchimedean factors under normalized induction, Continuation and the Rankin–Selberg pole criterion, The global Rankin–Selberg functional equation, and Rankin–Selberg nonvanishing on the boundary supply the local product, global continuation, poles, equation and regular boundary factors. Section AL.1.4.2 supplies the canonical archimedean factors, gamma parameters and normalization. §AL.3.9.4 supplies `rsDatum` and `IsNicePinned`: outside the norm-twist pole case, the entire completed pair function, bounded on finite vertical strips, with its functional equation, specified root number and conductor; §AL.3.9.1 supplies the underlying `LDatum` record, which carries no analytic assertion. These completed bounds are kept distinct from the polynomial strip bounds of the finite function, which come from ZerosOfLFunctions Layer 3.
 
 AL.3.6.4, Nonnegative coefficients and positive residue of the finite self-pair function, supplies for unitary cuspidal GLₘ/ℚ the full finite self-pair coefficients b(n)≥0 and b(1)=1, including ramified primes, and the positive residue at 1 of the finite self-pair function. AL.3.3.9, Block factors and positivity of the self-pair factor, supplies the local input on every irreducible generic unitary GLₘ(ℚ_p), m≥1: nonnegativity of both the coefficients and the formal logarithmic coefficients of its canonical analytic self-pair factor, with constant coefficient one, and the block-factor and sum-of-squares descriptions used in §2.0 (rs96, Appendix §5.2, (5.4)–(5.14), Lemma 5.1, pp.52–55; rs96 line 3181 and line 3302).
 

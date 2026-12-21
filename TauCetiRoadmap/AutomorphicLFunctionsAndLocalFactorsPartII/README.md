@@ -1269,14 +1269,13 @@ subgroup of the block fixing the vector. At an archimedean place restrict
 the smooth representation to the additive matrix block and use
 Dixmier–Malliavin to write every vector as a finite sum of convolutions with
 compactly supported smooth functions. These kernels are Fourier transforms
-of Schwartz functions by inversion. See CFK, Appendix A, pp. 42–43, the
-paragraph preceding (A.1).
-
-**Checks.** For `k = 2, c = 1`, this is the usual Whittaker translation
-`W(diag(g,1)u(x)) = ψ(gx) W(diag(g,1))`. For `Φ = 0` the averaged vector
-is zero.
+of Schwartz functions by inversion. For the omission of the Schwartz function, see CFK, Appendix A, p. 43, first paragraph.
 
 **Checks.**
+
+- For `k = 2, c = 1`, this is the usual Whittaker translation
+  `W(diag(g,1)u(x)) = ψ(gx) W(diag(g,1))`.
+- For `Φ = 0` the averaged vector is zero.
 
 - At k=1 the exponent is s+(c−1)/2 and ρ_c(τ)=τ∘det, the GJ convention.
 
@@ -1344,7 +1343,7 @@ Additional normalization checks:
 
 A proof can proceed as follows: Use the continued families and their relation to reflected companion integrals to bound pole orders locally. Construct the maximal common pole divisor and use the convolution identity of §7.1 to realize its order at every point. Normalize the finite-place generator and prove the entire multiplicativity defect, additive-character independence and norm-shift property.
 
-*Needs:* §7.2; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.11 (Rankin–Selberg factors).
+*Needs:* §§7.1–7.2; AnalyticNumberTheoryPartII §5.3g (vector-space Fourier analysis); AutomorphicLFunctionsAndLocalFactors §§AL.3.2.3, AL.3.3.11 (Rankin–Selberg factors).
 
 ### 7.4 auxiliary attainment of Rankin–Selberg poles
 

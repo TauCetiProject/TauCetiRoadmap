@@ -2068,7 +2068,7 @@ places; here `e′₀Φ′` need not be regular at `v₁`, and the injectivity o
 `(V′, W₁)`, which converges because `V′` is anisotropic.
 
 *Needs:* 6.1, 6.2, 6.3, 6.3a, 6.4; MetaplecticAutomorphicForms §§0.15, 3.2a and ThetaKernelsForUnitaryDualPairs §§3.45, 3.47, 5.7b, 5.7c, 5.7d, 5.7e;
-AutomorphicLFunctionsAndLocalFactors §§AL.1.3.2 and AL.1.3.4.
+AutomorphicLFunctionsAndLocalFactors §§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.2 and AL.1.3.4.
 
 **Checks.**
 
@@ -2860,7 +2860,7 @@ Boundaries:
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-- §§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.2 and AL.1.3.4 supply Tate’s zeta integrals, local factors, functional equation and Gauss sums (6.5, 6.12). §AL.4.1.2 supplies convergence of partial Euler products under a uniform bound on
+- §§AL.1.1.2, AL.1.2.1, AL.1.2.3, AL.1.3.2 and AL.1.3.4 supply Tate’s zeta integrals, local factors, functional equation and Gauss sums (6.5, 6.11, 6.12). §AL.4.1.2 supplies convergence of partial Euler products under a uniform bound on
   Satake parameters (3.3).
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartI

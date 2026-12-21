@@ -87,8 +87,7 @@ independent of its coefficient-prime theorem. Layer 5 identifies ordinary
 lattices, crystalline/Wach factors and CM lines. Layer 6 constructs integral
 Hecke families and their deformation maps from the whole geometric determinant.
 Layer 7 assembles strict fixed-form systems and their large-image and
-ordinary-density consequences. The internal prerequisites of each subsection
-point backward in this build. Suggested.lean states the ordinary-prime density
+ordinary-density consequences. Prerequisites generally point to earlier sections. The tensor identification in §0.7 uses the Hilbert attachment of §3.10. Suggested.lean states the ordinary-prime density
 theorem of §7.7 on the pinned newform, coefficient-field and prime-density carriers.
 The analytic-form targets of §§0.2e–0.3 require the weight modules of §§0.2a–0.2b as
 modules over `Δ_P` and the Banach form spaces of §0.2c with their controlling operator,
@@ -1167,11 +1166,11 @@ intersection-cohomology case as cited in §4.2.)
 - A split multiplicative elliptic factor has `N≠0`. Its tensor contribution
   retains monodromy; the Frobenius polynomial alone does not specify it.
 
-*Needs:* ShimuraVarieties Layers 1–4 and §§8.18–8.23; PELModuli M0–M4;
+*Needs:* §3.10 (the tensor identification); ShimuraVarieties Layers 1–4 and §§8.18–8.23; PELModuli M0–M4;
 HilbertModularVarietiesAndShimuraCurves §R18.1.7, auxiliary PEL comparison;
 EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7, F.8; LefschetzPencilsAndVanishingCycles
 LPV.0–LPV.2; DeligneWeightsAndPurity §§4.3, 7.15;
-ArithmeticGaloisRepresentations §2.6; §3.10 for the tensor identification.
+ArithmeticGaloisRepresentations §2.6.
 
 ### Examples
 

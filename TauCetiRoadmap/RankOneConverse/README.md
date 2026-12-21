@@ -575,7 +575,7 @@ Section 6.0e, “Unconditional rank zero for modular abelian factors”, proves 
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-§§AL.1.3.2, AL.2.4.1, AL.3.2.3, AL.3.3.2 and AL.3.6.2 supply actual local factors, their ramified Rankin–Selberg comparisons, analytic continuations and global functional equations. The motivic shift is L(π,s−1/2)=L(f,s). The product contract concerns these actual functions, not independent analytic continuations chosen for different embeddings.
+§§AL.1.3.2, AL.2.4.1, AL.3.2.3, AL.3.3.2, AL.3.6.2 and AL.3.9.7 supply actual local factors, their ramified Rankin–Selberg comparisons, analytic continuations and global functional equations. The motivic shift is L(π,s−1/2)=L(f,s). The product contract concerns these actual functions, not independent analytic continuations chosen for different embeddings.
 
 What AutomorphicLFunctionsAndLocalFactors must provide (gap:gl2-analytic-products): Identify the actual finite L-functions of A_f, all conjugate newforms and quadratic base change by their products at every local factor, including ramified conductor primes, and supply nonzero analytic continuation and central-order additivity compatible with the Tate realization and primitive quadratic twisting.
 

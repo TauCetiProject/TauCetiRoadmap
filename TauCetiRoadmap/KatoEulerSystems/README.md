@@ -3458,7 +3458,7 @@ are targets 3.2 and 3.4 here.
 ### From AutomorphicLFunctionsAndLocalFactors and GL2AutomorphicRepresentationsAndTransfer
 
 From `AutomorphicLFunctionsAndLocalFactors` §AL.3.6.3, “Rankin–Selberg nonvanishing on the
-boundary”, in §AL.3.6.3, “Poles, functional equations and the closed boundary”: zero-freeness of finite
+boundary”: zero-freeness of finite
 partial Rankin–Selberg L-functions on `Re(s) ≥ 1` for unitary cuspidal inputs over a
 number field, with the stated pole exception and regular nonzero removed factors.
 From `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3, “Classical and unitary L-function normalization”: the unitary adelization of a weight-k newform and

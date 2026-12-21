@@ -2468,7 +2468,7 @@ The one-dimensional operators 2 and 3 give tensor polynomial `1−6T`; their dir
 
 The individual targets cite their local prerequisites within this roadmap. External suppliers include the following.
 
-§§AL.2.1.4, AL.3.2.3 and AL.3.3.2 for local factors and their functional equation; ReductiveGroupsPartII RG2.5.2 for the L-group, with its unramified Frobenius coset formed in The unramified L-group Euler factor (AL.4.1.1); SmoothRepresentationsOfLocalGroups SR.4; IntegralHeckeAndGaloisDeterminants §3a.1; ArithmeticGaloisRepresentations §§2.4–2.7; the archimedean representation/parameter and restricted tensor prerequisites here; completed ArithmeticDirichletSeries layer 3. ArithmeticGaloisRepresentations §7.1 supplies the tensor induction of AL.4.2.5.
+ReductiveGroupsPartII RG2.5.2 for the L-group, with its unramified Frobenius coset formed in The unramified L-group Euler factor (AL.4.1.1); SmoothRepresentationsOfLocalGroups SR.4; IntegralHeckeAndGaloisDeterminants §3a.1; ArithmeticGaloisRepresentations §§2.4–2.7; the archimedean representation/parameter and restricted tensor prerequisites here; completed ArithmeticDirichletSeries layer 3. ArithmeticGaloisRepresentations §7.1 supplies the tensor induction of AL.4.2.5.
 
 ## Layer AL.5: Values, signs and finite corrections
 
@@ -2548,7 +2548,9 @@ in the absolute-convergence half-plane and then meromorphically, and compatibili
 
 *Needs:* §AL.5.1.1 (finite Euler corrections at critical points); Mathlib `LSeries` and
 `LSeriesSummable`; Tau Ceti's modular-form coefficient and L-function APIs, `TauCeti.CuspForm.levelRaise` and
-`TauCeti.CuspForm.qExpansion_levelRaise`, the good-prime Hecke recurrence and the `U_p` coefficient criterion.
+`TauCeti.CuspForm.qExpansion_levelRaise`,
+`HeckeRing.GL2.qExpansion_coeff_prime_mul_of_heckeRingHomCharSpace_heckeTCompositeGamma0_eq_smul` (the good-prime recurrence)
+and `HeckeRing.GL2.heckeUNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul` (the `U_p` coefficient criterion).
 
 **Checks.** `a_α(1)=a(1)` for `p>1`; at a normalized eigenform and an actual root, `a_α(p)=α`; for the weight-two level-32 form of `y²=x³−x, a(3)=0` and `ε(3)=1`: `α=1,β=3` satisfies only the product condition and gives `a_α(3)=a(3)−β·a(1)=−3≠α`, so `f_α` is not a `U₃`-eigenform with eigenvalue 1; if `χ` has p-power conductor greater than one, its zero-extended value at p is zero and the twisted correction equals 1. Its normalization is fixed independently of any construction of a p-adic distribution. The ordinary interpretation additionally requires `α` to be a p-adic unit; the complex formula itself is defined for any nonzero refinement.
 
