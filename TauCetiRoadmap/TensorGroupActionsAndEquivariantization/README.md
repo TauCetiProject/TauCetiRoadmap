@@ -877,6 +877,9 @@ group Γ. A semilinear action of Γ on an L-linear category C is a coherent
 action of §0.1 of the group Γ on the underlying K-linear category of C, in
 which T_σ(a f)=σ(a) T_σ(f) for a ∈ L and every morphism f. The coherence data
 η, the unit comparison and, for monoidal C, the tensorators are those of §0.1.
+For an additive category without tensor product, the T_σ are additive equivalences
+and only the associativity and unit diagrams of η are required; exactness and tensorators
+are present only where C has the corresponding structure.
 The category C^Γ is the category of §1.1 for this action. This layer adds the
 condition on scalars and its consequences; it does not define a second notion of
 action or of equivariant object. An action by L-linear functors is not
@@ -896,7 +899,9 @@ monoidal and braided versions.
 
 For a K-linear additive category D, let D_L be the idempotent completion of the category
 with the objects of D and morphisms Hom_D(X,Y) ⊗_K L. Prove its universal
-property among K-linear functors to idempotent complete L-linear additive categories. A monoidal, braided or
+property: for every idempotent complete L-linear additive category E, restriction along D → D_L is an
+equivalence from the category of L-linear functors D_L → E to the category of K-linear functors D → E, with natural
+transformations as morphisms. The extension of F sends f ⊗ a to aF(f). A monoidal, braided or
 rigid structure on D with K-bilinear tensor product induces one on D_L.
 Letting Γ act on the second factor gives a semilinear action on D_L, with
 identity comparisons η before idempotent completion. If D is semisimple with finite-dimensional Hom spaces,
@@ -918,20 +923,24 @@ so is D_L, because L/K is separable; if D has finitely many simple classes, so h
 
 Let C have a semilinear action of Γ and let (X,u), (Y,v) be objects of C^Γ.
 Then σ·f=v_σ T_σ(f) u_σ⁻¹ is a semilinear action of Γ on the L-vector space
-Hom_C(X,Y), compatible with composition, and with the tensor product when the action is monoidal. Its invariants are
+Hom_C(X,Y), compatible with composition. When the action is monoidal it is compatible with the tensor product, where
+T_σ(X) ⊗ T_σ(Y) is identified with T_σ(X ⊗ Y) by the tensorator, as in §1.1. Its invariants are
 Hom in C^Γ, and Hom_{C^Γ}((X,u),(Y,v)) ⊗_K L → Hom_C(X,Y) is an isomorphism.
 Thus C^Γ is K-linear, and the forgetful functor extends to a fully faithful L-linear functor
 (C^Γ)_L → C for idempotent complete additive C.
 The Hom spaces may have infinite dimension.
 
 *Proof.* A vector space V over L with a semilinear action of Γ satisfies
-V^Γ ⊗_K L ≅ V. Injectivity is the usual argument on a shortest relation, and surjectivity follows from
-the linear independence of the elements of Γ over L.
+V^Γ ⊗_K L ≅ V. For injectivity take a shortest L-linear relation among K-independent invariant vectors, with one
+coefficient 1. Applying σ and subtracting gives a shorter relation, so all coefficients are invariant and lie in K.
+For surjectivity, the vectors Σ_σ σ(a)σ(v) are invariant for all a ∈ L. Let λ be an L-linear functional on V that vanishes on their span. Then
+Σ_σ σ(a)λ(σ(v))=0 for all a, and λ(σ(v))=0 by linear independence of the elements of Γ over L. So v lies in the span. This argument uses no
+dimension hypothesis and no statement of §5.3. Full faithfulness extends to the idempotent completion by 5.1.
 
 **Checks.**
 
-- For the category of finite-dimensional complex vector spaces with complex conjugation, C^Γ is the category of finite-dimensional
-  real vector spaces, and Hom(ℂ,ℂ)^Γ=ℝ.
+- For the category of finite-dimensional complex vector spaces with complex conjugation, C^Γ is equivalent to the category of finite-dimensional
+  real vector spaces, and Hom(ℂ,ℂ)^Γ=ℝ when both copies of ℂ have the standard conjugation as equivariant structure.
 - For the trivial L-linear action on the same category, C^Γ is Rep_ℂ(C₂), and the map
   Hom_{C^Γ} ⊗_ℝ ℂ → Hom_C is not injective: semilinearity is needed.
 
@@ -943,22 +952,24 @@ the linear independence of the elements of Γ over L.
 D → (D_L)^Γ, sending X to X with its canonical equivariant structure, is an
 equivalence. For an idempotent complete L-linear additive category C with a semilinear action,
 (C^Γ)_L → C is an equivalence, compatible with the actions of Γ.
-(b) These constructions are inverse equivalences of 2-categories between idempotent complete
-K-linear additive categories and idempotent complete L-linear additive categories with a semilinear action; 1-morphisms on the
-second side are the action-intertwining L-linear functors of §0.1.
-(c) The same holds for monoidal and braided categories with bilinear tensor product.
-Rigidity, semisimplicity with finite-dimensional Hom spaces, and finiteness of the set of simple
-classes hold on one side exactly when they hold on the other, and End(1)=K for D exactly when End(1)=L for D_L.
-The condition that every simple object is split passes from D to D_L but not from C to C^Γ.
+(b) These constructions are inverse biequivalences between two 2-categories. The first has idempotent complete
+K-linear additive categories, K-linear functors and natural transformations. The second has idempotent complete L-linear additive categories with a
+semilinear action, L-linear functors with the intertwining isomorphisms of §0.1, and the natural transformations compatible with these isomorphisms.
+(c) The same holds for monoidal and braided categories with bilinear tensor product, with monoidal or braided functors and monoidal
+transformations. Rigidity holds on one side exactly when it holds on the other, and End(1)=K for D exactly when End(1)=L for D_L.
+The property of being semisimple with finite-dimensional Hom spaces holds on one side exactly when it holds on the other. For such categories, the set of simple classes is finite
+on one side exactly when it is finite on the other, and the condition that every simple object is split passes from D to D_L but not from C to C^Γ.
 
 *Proof sketch.* Full faithfulness is 5.2. Put I(X)=⊕_σ T_σ(X), as in §1.1. Then X is a
 summand of the underlying object of I(X), so every object of C is a summand
 of an object from C^Γ. Let a ∈ L have trace 1 over K. For (X,u) in C^Γ the counit
 I(X) → X has the equivariant section with components T_σ(a) u_σ⁻¹, where a denotes multiplication by a on X; the composite is
 multiplication by Σ_σ σ(a)=1. If C=D_L and X is a summand of the image of X₀ in D, then (X,u)
-is a summand of I(X₀), which is the image of a sum of |Γ| copies of X₀ since the descent datum on
-L ⊗_K L is effective. Idempotents split in D. For (c), duals are unique up to
-unique isomorphism, and a finite-dimensional K-algebra A is semisimple exactly when A ⊗_K L is.
+is a summand of I(X₀). Let b_i be a K-basis of L. The vectors (σ(b_i))_σ are invariant in the semilinear permutation module ⊕_σ L, and
+they are an L-basis because the matrix (σ(b_i)) is invertible by linear independence of the elements of Γ. The same matrix gives an equivariant isomorphism of I(X₀) with
+the image of a sum of |Γ| copies of X₀. The idempotent of this sum with image (X,u) descends by 5.2 and splits in D. For (c), duals are unique up to
+unique isomorphism, and a finite-dimensional K-algebra A is semisimple exactly when A ⊗_K L is. An idempotent complete additive category with finite-dimensional Hom spaces
+is semisimple exactly when all its endomorphism algebras are. Each simple object of D has finite length in D_L, and each simple object S of C is a summand of the image of the object I(S) of C^Γ, which has finite length.
 
 **Checks.**
 
@@ -976,22 +987,24 @@ Let C be an L-linear monoidal category, idempotent complete and additive, with b
 product. Let E be the group of pairs (σ,[T]) with σ ∈ Γ and [T] the
 isomorphism class of a σ-semilinear monoidal autoequivalence T, let A be the subgroup of
 L-linear classes, and let M=Aut_⊗(Id_C), an abelian group. There is an exact
-sequence 1 → A → E → Γ. The group E acts on M by transport along T.
+sequence 1 → A → E → Γ. The group E acts on M by transport along T. For a section s:Γ → E, M is a
+Γ-module through s, and H^i(Γ,M) below is formed with this module.
 
 (a) A semilinear monoidal action determines a homomorphism s:Γ → E that is a section of
 E → Γ. The existence of such a section is a first condition; it can fail when E → Γ is not surjective or does not split.
-(b) Fix s and choose T_σ in s(σ) and monoidal isomorphisms η_{σ,τ}:T_σ T_τ → T_{στ}.
+(b) Fix s and choose T_σ in s(σ) with T_1=Id, and monoidal isomorphisms η_{σ,τ}:T_σ T_τ → T_{στ} that are identities when σ or τ is 1.
 The failure of associativity is a 3-cocycle, whose class in H³(Γ,M) is
 independent of the choices. It vanishes if and only if s comes from a semilinear action.
-(c) If it vanishes, the actions with section s, up to equivalences whose
+(c) If the class in (b) vanishes, the actions with section s, up to equivalences whose
 underlying monoidal functor is the identity of C, form a torsor under H²(Γ,M).
+The set of actions is empty for a section with nonzero class.
 In particular, for M=1 every section comes from exactly one action up to
 unique such equivalence. This does not say that the section is unique.
 (d) K-forms of C are pairs of an idempotent complete K-linear monoidal category D and an L-linear monoidal equivalence D_L ≃ C. The
 categories D that occur, up to K-linear monoidal equivalence, correspond to semilinear
 actions up to action-intertwining equivalence. Such an equivalence transports s by
 conjugation with an element α of A, and transports the class in the torsor of (c) from s to αsα⁻¹. So the classification
-is the set of pairs of a section and an element of its torsor, modulo A; for M=1 it is
+is the set of pairs of a section whose class in (b) vanishes and an element of its torsor, modulo A; for M=1 it is
 the set of sections modulo conjugation by A.
 
 The braided version replaces monoidal autoequivalences by braided ones.
@@ -1025,7 +1038,7 @@ with c_{g,h} ∈ D^×. Let B=⊕_{h ∈ H} D u_h with u_h d=σ_h(d) u_h and u_g 
 (a) B is an associative algebra, independent of the choices up to isomorphism. The group H acts faithfully on F, since it does on L,
 and B is a central simple algebra over F^H with B ⊗_{F^H} F ≅ M_{|H|}(D).
 (b) The simple objects of C^Γ correspond to the Γ-orbits of simple classes
-of C. The objects over the orbit of S form a category equivalent to finitely generated right
+of C. Say that an object of C^Γ lies over the orbit of S if all simple summands of its underlying object, a finite direct sum of simples, are in this orbit. These objects form a category equivalent to finitely generated right
 B-modules, by X ↦ Hom_C(S,X); D acts by composition and f·u_h is the f′ with
 w_h T_h(f′) v_h⁻¹=f, where w is the equivariant structure of X.
 (c) The simple object Ŝ over the orbit of S has End(Ŝ) ≅ Δ, the division algebra with
@@ -1038,7 +1051,10 @@ For linear actions §1.2 uses representations of a central extension of the
 stabilizer with scalars acting linearly; here scalars do not commute with u_h, and
 the crossed product replaces the twisted group algebra.
 
-*Proof sketch.* The construction of §1.1 induces from H to Γ, so one may assume H=Γ. An
+*Proof sketch.* First reduce to H=Γ by a relative induction; §1.1 induces only from the trivial subgroup. For (X,u) over the orbit of S, the
+S-isotypic summand X_S has the restricted action of H, and X=⊕ u_g(T_g(X_S)) over representatives g of the left cosets gH. Conversely, for an
+H-equivariant S-isotypic object Y, the sum ⊕ T_g(Y) over these representatives has a Γ-equivariant structure: for γg=g′h, the component
+T_γ T_g(Y) → T_{g′}(Y) is composed of η and T_{g′} applied to the H-structure of Y. These constructions are inverse equivalences. Now let H=Γ. An
 equivariant structure on an S-isotypic object is the same as an extension of the D-module Hom_C(S,X) to a
 B-module. An ideal of B is generated by its intersection with D, by the argument on a shortest element, as H acts
 faithfully on F. The dimension of B over F^H is |H|² dim_F D. If B ≅ M_r(Δ), the simple right module has endomorphism algebra Δ, and
@@ -1066,10 +1082,11 @@ autoequivalences of C.
 L/K. If C is semisimple, let Γ_C^lab be the subgroup of those σ for which the equivalence can be chosen to
 fix every isomorphism class of simple objects. Its fixed field is the field of moduli of C with
 labelled simple objects, and contains the field of moduli.
-(b) For K ⊆ K′ ⊆ L, C has a form over K′ if and only if Gal(L/K′) ⊆ Γ_C and there is a section over
-Gal(L/K′) whose class in H³(Gal(L/K′),M) vanishes. Hence every field of definition contains the field of moduli.
-A form is labelled if Gal(L/K′) fixes every simple class of C for the induced action. Every field over which
-there is a labelled form contains the field of moduli with labels.
+(b) For an intermediate field K ⊆ K′ ⊆ L, C has a form over K′ if and only if Gal(L/K′) ⊆ Γ_C and there is a section over
+Gal(L/K′) whose class in H³(Gal(L/K′),M) vanishes. Hence every intermediate field of L/K over which C has a form contains the field of moduli.
+Let C be semisimple. A form is labelled if Gal(L/K′) fixes every simple class of C for the induced action. Let E^lab be the subgroup of E of classes that
+fix every simple class. There is a labelled form over K′ if and only if there is a section Gal(L/K′) → E^lab over Gal(L/K′) whose class in H³(Gal(L/K′),M) vanishes, with M
+a module through this section. Hence every intermediate field with a labelled form over it contains the field of moduli with labels.
 (c) Let x be a function of L-linear monoidal categories with values in L, invariant under equivalence, with
 x(^σC)=σ(x(C)) for σ ∈ Γ. Then x(C) lies in the field of moduli. A function of categories with labelled simples with the same properties takes values in the field of moduli with labels.
 (d) A field of moduli need not be a field of definition: the remaining conditions are those of (b). They are
@@ -1089,6 +1106,8 @@ every σ. Conversely apply 5.4 (b) and 5.3. For (c), apply the invariance to ^σ
   fixes them. Its field of moduli with labels is ℚ, and one form over ℚ is labelled and the other is not.
 - Let ω generate H³(ℤ/5,ℚ(ζ₅)^×) ≅ ℤ/5 and C=Vec^ω over ℚ(ζ₅). The automorphism ζ₅ ↦ ζ₅^a sends [ω] to a[ω], and the
   automorphism b of ℤ/5 sends it to b²[ω]. So Γ_C consists of the squares {1,4}, and the field of moduli is ℚ(√5); with labels it is ℚ(ζ₅).
+  There is no form over ℚ(√5). An element of E over the automorphism with a=4 permutes the simple classes by b with b²=4, so b=2 or b=3, of order 4 in (ℤ/5)^×. A section over the group
+  {1,4} of order 2 would give b of order at most 2. So the field of moduli is not a field of definition, and the condition that fails is the existence of a section.
 
 *Needs:* 5.3, 5.4.
 
