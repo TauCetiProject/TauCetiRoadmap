@@ -7563,8 +7563,9 @@ Lemma 10.4.6] is not needed. Write `Hⁱ(·)` for `Hⁱ(·, ℤ/p)` and `G_S(F) 
   Kummer sequence of §R02.3.3, passed to the limit over the finite subextensions of `F'`, gives
   `0 → Cl_S(F')/p → H²(G_S(F'), μ_p) → H²(G_S(F'), E_S)[p] → 0` with `Cl_S(F') = H¹(G_S(F'), E_S)`
   the limit of the `S`-class groups. The `p`-part of `H²(G_S(F'), E_S)` embeds into the sum of the
-  `p`-parts of the Brauer groups of the completions of `F'` at `S` (§R02.3.3; [NSW, Prop. 8.3.11
-  (iii)]), and these vanish because the local degrees are divisible by `p^∞` [NSW, Thm. 7.1.8 (i)].
+  `p`-parts of the Brauer groups of the completions of `F'` at `S` (§§R02.3.3 and R02.4.4;
+  [NSW, Prop. 8.3.11 (iii)]), and these vanish because the local degrees are divisible by `p^∞`
+  [NSW, Thm. 7.1.8 (i)].
   Hence `H²(G_S(F)) ≅ ((Cl_S(F')/p)(−1))^Δ`, which is `0` as soon as the `p`-primary group
   `Cl_S(F')(p)` has no `ω`-component, `ω : Δ → (ℤ/p)^×` being the cyclotomic character. As
   `Cl_S(F')` is a `Δ`-equivariant quotient of `Cl_{S_p}(F')`, it suffices to treat `S_p`. There
