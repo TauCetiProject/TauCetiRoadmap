@@ -124,13 +124,17 @@ frames, letters and bounded exponent.
   with the definitions of Layer 10 that it uses; each declaration is named at its section. A
   roadmap file cannot import another, so the slots, detector tests, outputs and scores of
   RankTestsAndBlockApproximation §8.1 are restated there under their names (`Pos`, `Slot`, `Tag`,
-  `Slot.space`, `DetectorTest`, `DetectorTest.output` and `DetectorTest.score`). The other
-  headline theorems, the expansion law 8.3, the principal law 8.5, the geometric gap law 14.1, the
-  score gap 14.3, the push law 15.1 and bounded exponent 15.3, concern the Godement cochain rings
-  and twisted bundles of RankGapsOnThickCrosses Layer 2, its panels, boards and levels, or the
-  frames and letters of 15.2, which neither pinned library has and which the Lean file could only
-  restate as unproved data. They are statements of this README. The tiles of 8.2 and the test of
-  11.2 are steps towards the headline theorems and are not restated in the Lean file.
+  `Slot.space`, `DetectorTest`, `DetectorTest.output` and `DetectorTest.score`). There k, C, the
+  index sets ι₀ and ι, the twists and symbols of a stage, the set σ of a vacuum structure and the
+  rows, columns and terms of a detector test lie in `Type`, as in the declarations of
+  RankTestsAndBlockApproximation §8.1, while the statements of this README carry no universe
+  restriction. The other headline theorems, the expansion law 8.3, the principal law 8.5, the
+  geometric gap law 14.1, the score gap 14.3, the push law 15.1 and bounded exponent 15.3,
+  concern the Godement cochain rings and twisted bundles of RankGapsOnThickCrosses Layer 2, its
+  panels, boards and levels, or the frames and letters of 15.2, which neither pinned library has
+  and which the Lean file could only restate as unproved data. They are statements of this
+  README. The tiles of 8.2 and the test of 11.2 are steps towards the headline theorems and are
+  not restated in the Lean file.
 
 ## Layer 0: General input: factoring through free modules
 
