@@ -12,10 +12,11 @@ arbitrary tensor power, and their finite-dimensional image algebras,
 are semisimple.
 
 PivotalSpherical and BraidedFusionAndModularData supply finite monodromy
-levels. SchemeAndStackFoundations and StableReduction supply twisted
-stable-curve stacks and gluing maps. CanonicalTensorDeformationsOfLocalSystems
+levels. SchemeAndStackFoundations supplies root stacks and stable pointed
+curves; StableReduction supplies clutching and contraction maps. This
+roadmap constructs the twisted stacks and their gluing comparisons. CanonicalTensorDeformationsOfLocalSystems
 supplies the analytic deformation and its descent;
-OcneanuRigidity supplies rigidity of the resulting associator family.
+OcneanuRigidity supplies rigidity of fusion structures and finiteness of compatible braidings.
 The result feeds accessible braid towers and localization necessity.
 
 Layer 0 fixes the representation transfer and finite-level inputs.
@@ -60,22 +61,27 @@ braid image, property F, unitarizability or localization.
 
 ### 0.1 Semisimplicity transfer and faithful image algebras
 
-Reuse normal-subgroup restriction from RepresentationTheory/InductionRestriction
-§5.2 and finite-index transfer from its §5.4. Specialize to characteristic
-zero and Pₙ≤Bₙ of index n!: semisimplicity of a finite-dimensional
-Bₙ representation is equivalent to that of its Pₙ restriction.
-Neither group needs to be finite. The supplier's arbitrary-field
-ascent uses [G:H] invertible; its nonnormal restriction uses
-[H:core(H)] invertible. These are distinct assumptions.
+Use the native theorem
+`Representation.isSemisimpleRepresentation_comp_subtype_iff` in
+`TauCeti.RepresentationTheory.Semisimple.Restriction`: the subgroup is normal,
+its index is nonzero in the coefficient field, and the representation is
+finite-dimensional. Apply `TauCeti.BraidGroup.index_pureSubgroup` in
+`TauCeti.GroupTheory.SpecificGroups.Braid.Basic` to Pₙ≤Bₙ, of index n!.
+Over ℂ, semisimplicity of a finite-dimensional Bₙ representation is thus
+equivalent to semisimplicity of its Pₙ restriction. Neither group is finite.
+The nonnormal subgroup control below explains why normality cannot be dropped.
 
 If A⊂Endₖ(V) is the image algebra of a finite-dimensional semisimple
 representation, prove that its Jacobson radical annihilates all simple
-constituents of V, hence V, and is zero by faithful action. Use the
-finite-dimensional radical criterion and Artin–Wedderburn to construct
+constituents of V, hence V, and is zero by faithful action. The native Artinian faithful-module adapter
+`isSemisimpleRing_of_faithful_semisimple_module` proves the radical step.
+Use the finite-dimensional radical criterion and Artin–Wedderburn to construct
 the split matrix-block presentation over ℂ, its positive block sizes,
 central idempotents and invariant projections.
 
-*Needs:* RepresentationTheory/InductionRestriction §§5.2,5.4;
+Source: native normal-subgroup restriction and pure-braid index theorems cited above.
+
+*Needs:* Tau Ceti normal-subgroup restriction and pure-braid index theorems;
 RepresentationTheory/SemisimpleAlgebras
 §§0.1,2.1; native group-algebra, subgroup, finite-index and representation APIs.
 
@@ -90,17 +96,22 @@ semisimplicity of the ambient endomorphism algebra proves nothing about it.
 ### 0.2 One finite level without an initial pivotal structure
 
 Use PivotalSpherical §6.8's finite spherical pivotalization and its
-braided forgetful comparison in unmerged #6418. Apply Vafa's
+braided forgetful comparison. Apply BraidedFusionAndModularData §4.1's Vafa
 finite-order theorem there, and descend the
 monodromy identities faithfully to the original category. For unequal
 colors the double braiding is c_(Y,X)∘c_(X,Y). Produce one common
 positive exponent r working for all the simple-label twists in the
 sphericalization and for all the boundary-Dehn-twist relations needed
-in every tensor arity. Prove the passage from simple labels to composite
+in every tensor arity, using BraidImageFiniteness §0.1 for the colored
+braid actions and full-twist identities. Prove the passage from simple labels to composite
 tensor products by their finite simple decompositions; do not replace
 this by a separate unrelated exponent at each arity.
 
+Source: [God24] §2.3, p. 14, paragraph before Proposition 2.17;
+[EGNO] Corollary 8.18.2(i), pp. 233–234, through the named finite-level supplier.
+
 *Needs:* PivotalSpherical §6.8; BraidedFusionAndModularData §4.1;
+BraidImageFiniteness §0.1;
 native finite simple families, balanced/ribbon equations and faithful functors.
 
 ## Layer 1: twisted curves and geometric realization
@@ -114,6 +125,8 @@ into one input, forgetting a unit-labeled input, and permutation of
 inputs. Record their actual pullback comparisons, repeated-gluing
 identities and interaction with forgetting and permutation. For a
 multiple of r, construct the level-change map and all these comparisons.
+
+Source: [God25] §2.1, Notation 2.6 and Remarks 2.3,2.5,2.7, pp. 5–7.
 
 *Needs:* SchemeAndStackFoundations §§1.18,1.19,1.21,4.15;
 StableReduction §§3.3,3.6–3.10; native 2-fibre products and line-bundle roots.
@@ -143,21 +156,27 @@ groupoid with the punctured-disk mapping-class groupoid, retaining
 the boundary full twist. These constructions belong here; they are
 not supplied by the harmonic-metric theorem.
 
+Source: [God25] Remarks 2.3,2.5,2.7, pp. 5–7.
+
 *Needs:* §1.1; native fundamental groupoids and braid/pure-braid APIs;
-CanonicalTensorDeformationsOfLocalSystems §3.1's chart realization;
+CanonicalTensorDeformationsOfLocalSystems §3.1;
+MappingClassGroupsAndCanonicalRepresentations §§0.2–0.3;
 the orbifold van Kampen, root-chart and framed-groupoid constructions above.
 
 ### 1.3 Flat bundles from finite-level representations
 
-Construct the local-system/flat-bundle correspondence on these stacks,
-including finite stabilizer actions and the analytic/differentiable
-realization of the algebraic stacks. Apply §0.2 to extend the pure-braid
+Use CanonicalTensorDeformationsOfLocalSystems §3.1 for the
+analytic/differentiable realization and its §0.1 local-system/flat-bundle
+correspondence, retaining finite stabilizer actions. Apply §0.2 to extend the pure-braid
 multiplicity representations across the boundary. Prove pullback,
 tensor, sum and dual compatibility, and descent of equivariant bundles
 under the permutation action. This controls finite orders of boundary
 monodromies; it does not claim that the whole braid image is finite.
 
-*Needs:* §§0.2,1.1–1.2; CanonicalTensorDeformationsOfLocalSystems §§0.1,3.1–3.2.
+Source: [God25] §2.4, p. 11, construction of the quasi-inverse.
+
+*Needs:* §§0.2,1.1–1.2; BraidImageFiniteness §0.1;
+CanonicalTensorDeformationsOfLocalSystems §§0.1,3.1–3.2.
 
 ## Layer 2: geometric braided functors
 
@@ -183,6 +202,8 @@ N(μ;λ)=0 for μ≠λ from its idempotent nonnegative rank matrix
 and the chosen rank-one diagonal trivializations. Retain the actual
 isomorphisms, not only their rank equalities.
 
+Source: [God25] Definition 2.12, pp. 8–9.
+
 *Needs:* §§1.1–1.3; native direct sums, tensor products and flat-bundle isomorphisms.
 
 ### 2.2 Extraction, realization and full faithfulness
@@ -191,8 +212,9 @@ On the Λ-colored vector-space model define
 [λ]⊗[μ]=⊕ν N(ν;λ,μ)[ν], using the binary fibers and extending
 bilinearly. Extract the associator by gluing comparisons and parallel
 transport between the two three-input boundary decompositions. Prove
-the pentagon, unit triangles, rigidity and the braided hexagons through
-the corresponding configuration paths and structural identities.
+the pentagon, unit triangles and braided hexagons through configuration
+paths and structural identities. This gives braided weak fusion data,
+not rigidity. Apply §2.3 to obtain actual left and right duals.
 
 Fix the three-input comparison using ordered marked points
 (0,t,1;∞), with t increasing from 0 to 1 and the output tangent
@@ -202,7 +224,7 @@ two gluing maps. Construct the four-input path homotopies giving the
 pentagon and positive half-twist paths giving the hexagons as
 equations of transport maps. Derive the dual-label involution and
 its rank-one binary multiplicity from the extracted simple-family
-identity and rigidity; they are consequences, not substitutes for
+identity and the dual-label condition; they are consequences, not substitutes for
 the bundle-valued dual condition.
 
 Extract the braiding from the μ₂r action on the descent of the direct
@@ -222,9 +244,40 @@ a standard one. Two choices differ by a braid, so equivariance proves
 independence and naturality. Every gluing is conjugate to a standard
 one, proving compatibility. Retain all actual inverses and label maps.
 
-*Needs:* §§2.1,1.2–1.3; native simple-family reconstruction and braided coherence;
-Godfard 2406.07459v2 §5's braided-only construction, independently
-of its later Hodge-structure existence theorem.
+Source: [God25] Theorem 2.17 and Figure 2.1, pp. 10–11;
+[God24] §§5.1–5.3, Theorems 5.6,5.9, pp. 33–35.
+
+*Needs:* §§2.1,2.3,1.2–1.3; BraidImageFiniteness §0.1;
+Tau Ceti simple-family reconstruction; Mathlib braided coherence.
+
+### 2.3 Rigidity of braided weak fusion data
+
+Construct the weak dual functor of the extracted model category from
+(Dual): on a simple label λ its weak dual is
+N(0;λ,λ†)∨[λ†]. Prove representability of y↦Hom(1,x⊗y) and that
+weak duality is an equivalence, retaining the representing natural
+isomorphisms. Compare the arrow/monoidal-opposite convention with the
+r-category functor z↦Hom(z⊗x,1). For finite split semisimple categories,
+the equivalence of the two conventions is the fusion-multiplicity
+criterion in [EP], p. 2, footnote 3.
+
+Prove the extracted category is Cauchy complete, ℂ-linear, Hom-finite,
+semisimple with simple unit and finitely many simple classes. Establish
+moderate growth: for each indecomposable x there exists m with
+ dim End(xⁿ)≤a bⁿ for all n and a,b>0, hence dim End(xᵐ)<m!.
+Use finite fusion multiplicities to obtain the exponential bound; the
+factorial inequality is not an extra assumption on a chosen associator.
+Every simple x is non-negligible since 1 is a direct summand of its
+weak-dual tensor product. Apply [EP] Theorem 1.1 and Corollary 1.3,
+pp. 1–2, to construct actual duality maps satisfying the triangle laws.
+Do this for every extracted category C_h of §3.1, including h=0:
+weak fusion data alone does not justify entering the rigid fusion locus.
+
+Source: [God24] §5.1, p. 33, paragraph before Proposition 5.3;
+[God25] §2.4, p. 10, paragraph before Theorem 2.17; [EP], pp. 1–2.
+
+*Needs:* §2.1; Mathlib finite-dimensional linear algebra and braided
+monoidal categories; Tau Ceti finite semisimple decomposition and simple objects.
 
 ## Layer 3: deformation and colored semisimplicity
 
@@ -241,23 +294,35 @@ while their associators vary continuously through parallel transport.
 Polynomial connection coefficients give continuous holonomy, not
 polynomial holonomy.
 
+Source: [God25] Proposition 3.18, pp. 18–19, and §5, p. 21.
+
 *Needs:* §§2.1–2.2; CanonicalTensorDeformationsOfLocalSystems §§2.1–2.2,3.1–3.2,4.1;
 native Maschke and finite-stabilizer realization.
 
 ### 3.2 Constancy of the braided equivalence class
 
-Place the associators in the actual finite-dimensional fusion-data
-parameter scheme. Use characteristic-zero formal rigidity and the
+Apply §2.3 to every C_h before placing the family in the rigid
+fusion-data locus, a principal open subset of the finite-dimensional
+F-symbol parameter scheme. Use characteristic-zero formal rigidity and the
 orbit theorem to identify each gauge orbit with a component. On the
 complex-point topology prove these finitely many disjoint components
-are open and closed, so the continuous family over connected ℂ stays
-in one orbit. Retain compatibility with the fixed unit and braiding;
+are open and closed. OcneanuRigidity §8.2 gives finitely many braidings
+over each fixed associator, so there are finitely many gauge orbits of
+associator/braiding pairs with these dimensions. Each pair orbit has the dimension of the associator orbit; prove
+that each is open and closed in the complex topology, and the continuous family over connected ℂ
+stays in one braided orbit. Retain compatibility with the fixed unit and braiding;
 choose an equivalence between the h=1 and h=0 categories. No continuous
 choice of an equivalence for all h is required for this endpoint theorem.
 
-*Needs:* §3.1; OcneanuRigidity §§7.1–7.3,8.1,8.3,9.1;
+Source: [God25] Theorem 4.1 and Corollary 4.2, pp. 20–21.
+
+*Needs:* §§3.1,2.3; OcneanuRigidity §§7.1–7.3,8.1–8.3,9.1;
 PresentationsOfMonoidalCategories §§3.1,4.3; the finite-type complex-point
 topology and connected-family comparison, constructed in this section.
+
+**Checks.** For fusion rules ℤ/2, the four pairs
+(1,±1),(−1,±i) are isolated associator/braiding choices.
+Constancy of an associator orbit alone does not specify the braiding.
 
 ### 3.3 Every colored pure-braid multiplicity module is semisimple
 
@@ -269,7 +334,9 @@ Prove invariance under label choices and category equivalence. Extend
 to arbitrary colors and arbitrary output objects by finite simple
 decompositions and the resulting equivariant multiplicity formulas.
 
-*Needs:* §§3.1–3.2,2.2; §0.1; native finite-semisimple decomposition and Hom APIs.
+Source: [God25] Theorem 1.1, p. 3, and §5, p. 21.
+
+*Needs:* §§3.1–3.2,2.2; §0.1; BraidImageFiniteness §0.1; native finite-semisimple decomposition and Hom APIs.
 
 ## Layer 4: full braid and image algebras
 
@@ -282,11 +349,24 @@ for Aₙ=ρₙ(ℂ[Bₙ])⊂End(Xⁿ). Construct the matrix blocks and their
 central idempotents by §0.1, with explicit action/kernel comparisons
 and tensor juxtaposition maps. Include n=0,1 and zero multiplicity
 spaces without asserting every block has nonzero multiplicity there.
+Use the left-associated word `tpow X 0=𝟙` and
+`tpow X (n+1)=tpow X n⊗X`. The set `braidGens X n` contains
+all adjacent braidings and their inverses, transported with associators;
+prove by induction that it generates the supplier's full Artin image.
+Identify its complex generated subalgebra
+`Algebra.adjoin ℂ (End.of '' braidGens X n)` with Aₙ, including
+arities zero and one. The suggested headline is
+`braidImageAlgebra_semisimple`; its fusion hypotheses include finite
+simple classes separately from finite decomposition of each object.
 This is the algebraic supplier for accessible towers; maximal-block
 growth, transparent-projector accessibility and localization necessity
 are downstream targets and are not used to prove this theorem.
 
-*Needs:* §§3.3,0.1; native braid-group/image-algebra APIs and fusion endomorphism blocks.
+Source: deduction of §3.3 via the native normal finite-index theorem
+and the faithful image-algebra criterion of §0.1; no independent source theorem is asserted.
+
+*Needs:* §§3.3,0.1; BraidImageFiniteness §0.1;
+Tau Ceti finite semisimple decomposition; Mathlib subalgebras and endomorphism rings.
 
 ## Scope and ownership
 
@@ -294,25 +374,92 @@ CanonicalTensorDeformationsOfLocalSystems owns harmonic metrics, DD′ formality
 nilpotent extensions, canonical tensor deformation, projective hypercovers
 and connection descent. This consumer owns their simultaneous application
 to geometric braided functors and the resulting braid semisimplicity.
-Induction/restriction owns generic finite-index transfer; semisimple
+Tau Ceti supplies generic normal finite-index transfer; semisimple
 algebras owns radical and Wedderburn theory. No proof of property F,
 unitarizability or localization follows just from semisimplicity.
 
-## Exact finite-level supplier ownership
+## Exact supplier contracts
 
-PivotalSpherical §6.8 and BraidedFusionAndModularData §4.1 are supplied by unmerged #6418. That original PR owns the braided spherical cover, detailed Vafa determinant/exponent-matrix proof and one common level for all tensor arities. This consumer proves the root-stack and geometric functor comparisons; it does not duplicate those generic supplier files. The determinant signature retained here is an admitted algebraic control, not an independently proved Vafa theorem.
+### From PivotalSpherical
+
+§6.8 constructs the finite braided spherical cover and faithful braided
+forgetful functor; §10.1 supplies the ribbon twist upstairs. Neither
+puts pivotal data on the original category.
+
+### From BraidedFusionAndModularData
+
+§4.1 supplies Vafa finite order over an algebraically closed field of
+characteristic zero, without S invertibility or positive dimensions,
+and its common exponent, mixed-color double braiding and boundary-full-twist
+refinement. This consumer uses that target; an arbitrary exponent matrix
+is not its proof and there is no separate determinant signature here.
+
+### From BraidImageFiniteness
+
+§0.1 constructs the tensor-power Artin action, colored action between
+permuted tensor lists, associator comparisons, pure restriction and full-twist
+identities. It is used in §§0.2,1.3,2.2,3.3,4.1. Generic braid actions
+are constructed there, independently of this semisimplicity theorem.
+
+### From CanonicalTensorDeformationsOfLocalSystems
+
+§0.1 supplies flat bundles/local systems; §§2.1–2.2 supply normalized
+η_h and polynomial connection coefficients; §§3.1–3.2 supply stack
+realization, projective hypercovers, descent and semisimplicity descent;
+§4.1 supplies continuous holonomy and coherent finite fiber comparisons.
+This consumer applies them simultaneously to all structural maps.
+
+### From OcneanuRigidity
+
+§§7.1–7.3 supply the coordinate schemes and gauge orbit comparison;
+§§8.1–8.3 and §9.1 supply characteristic-zero fusion rigidity and finitely
+many compatible braidings. Section 2.3 here establishes rigidity of each
+C_h before these theorems are applied.
+
+### From PresentationsOfMonoidalCategories
+
+§§3.1,4.3 supply finite presentations and the comparison with finite
+coherence coordinates used for associator families.
+
+### From SchemeAndStackFoundations
+
+§§1.18–1.19 supply stackification and algebraic/DM stacks, §1.21 supplies
+root stacks, and §4.15 supplies stable pointed curves. The twisted
+output gerbe and its gluing comparisons are constructed in §1.1 here.
+
+### From StableReduction
+
+§§3.3,3.6–3.10 supply stable-curve clutching, forgetting and contraction
+comparisons; §1.1 here lifts them to the specified twisted stacks.
+
+### From MappingClassGroupsAndCanonicalRepresentations
+
+§§0.2–0.3 supply pure mapping-class actions, Dehn twists and boundary
+conventions. Section 1.2 here proves the root-chart orbifold quotient.
+
+### From Tau Ceti representation theory
+
+`Representation.isSemisimpleRepresentation_comp_subtype_iff` and
+`TauCeti.BraidGroup.index_pureSubgroup` supply normal finite-index transfer
+with its exact field/index and finite-dimensional hypotheses.
+
+### From RepresentationTheory/SemisimpleAlgebras
+
+§0.1 supplies the radical criterion and §2.1 supplies chosen split
+matrix-block presentations over ℂ. The Artinian faithful-module adapter
+is proved directly from the native Jacobson annihilator criterion.
 
 ## References
 
-- P. Godfard, *Semisimplicity of conformal blocks*, arXiv:2507.06318v2,
-  §§2–5, especially `braidedfunctor`, `fullfaithfulnesses`,
-  `deformationtosemisimplification` and `sectionproof` in the original TeX.
-- P. Godfard, *Hodge structures on conformal blocks*, arXiv:2406.07459v2,
-  §§2,5 and the independent rigidity construction in §7.
-- C. Simpson, *Higgs bundles and local systems*, IHÉS 75 (1992), §§1–3;
-  *Local systems on proper algebraic V-manifolds*, arXiv:1010.3363v1,
-  §§5,8–9, published PAMQ 7(4) (2011), 1675–1760.
-- P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*,
-  AMS 2015, §§7.21,8.18,9.1.
+- [God25] P. Godfard, *Semisimplicity of conformal blocks*,
+  arXiv:2507.06318v2, Theorem 1.1 (p. 3), §§2–5 (pp. 5–21).
+- [God24] P. Godfard, *Hodge structures on conformal blocks*,
+  arXiv:2406.07459v2, §2.3 (p. 14), §§5.1–5.3 (pp. 32–35).
+- [EP] P. Etingof and D. Penneys, *Rigidity of non-negligible objects
+  of moderate growth in braided categories*, arXiv:2412.17681v1,
+  Theorem 1.1 and Corollary 1.3 (pp. 1–2).
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik,
+  *Tensor Categories*, AMS 2015, §§7.21,8.18,9.1.
 
-Prepared aided by Muse Spark and Codex.
+The Godfard and Etingof–Penneys sources are the specified preprints;
+these references do not assert a completed Lean formalization.

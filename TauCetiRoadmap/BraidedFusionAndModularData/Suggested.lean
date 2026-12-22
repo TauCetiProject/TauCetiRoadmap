@@ -244,19 +244,3 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
-
-namespace TauCetiRoadmap.BraidedFusionAndModularData.Vafa
-
-open scoped BigOperators
-
-/-- README §4.1: the finite integer determinant step of the Vafa argument.
-The categorical proof supplies a full-rank minor of its exponent matrix and the multiplicative
-relations; neither the full-rank theorem nor fusion rules are replaced by arbitrary matrix data.
-This is a suggested algebraic interface, not the categorical finite-order theorem. -/
-theorem pow_natAbs_det_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (M : Matrix ι ι ℤ) (hdet : M.det ≠ 0)
-    (θ : ι → ℂˣ) (hM : ∀ i, ∏ j, θ j ^ (M i j) = 1) :
-    ∀ i, θ i ^ M.det.natAbs = 1 := by
-  sorry
-
-end TauCetiRoadmap.BraidedFusionAndModularData.Vafa
