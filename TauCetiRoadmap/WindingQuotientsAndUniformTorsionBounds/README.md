@@ -2,20 +2,25 @@
 
 **Summary.** For every integer `d ≥ 1` there is a number `B(d)` such that every elliptic curve over
 every number field of degree at most `d` has at most `B(d)` torsion points. This is Merel's
-theorem. The roadmap proves it by Mazur's method on symmetric powers of modular curves, in the
-form given to it by Kamienny, Merel, Oesterlé and Parent, and it proves the quantitative
-statements on which the theorem rests.
+theorem. The Lean proofs of Alpöge–Anonymous–Claude give it with a bound polynomial in `d`,
+`T₄(64³⁰⁰)·d¹⁰⁸⁰`, where `T₀(x) = x` and `T_{i+1}(x) = 2^{T_i(x)}`, together with torsion bounds
+for abelian varieties of every dimension and, for curves without complex multiplication, the
+inclusion of `SL₂(𝔽_p)` in the image of Galois on `E[p]` for `p > 2^{2^{2^{20}}}·d⁴`. This roadmap
+proves the explicit bounds of Mazur's method on symmetric powers of modular curves, in the form
+given to it by Kamienny, Merel, Oesterlé and Parent. In every degree of practical size they are
+far smaller, and they are sharp enough to decide which primes occur in low degree: Oesterlé's
+bound gives `p ≤ 37` over fields of degree at most three, while the polynomial bounds are at least
+`2^{2^{2^{20}}}` already over `ℚ`.
 
 A point of prime order `p` on an elliptic curve over a field of degree `d` gives a rational point
 of the `d`-th symmetric power of the modular curve `X₁(p)`. The first headline theorem is
 Oesterlé's bound: if `d ≥ 3` and `p > (3^{d/2} + 1)²`, every rational point of that symmetric power
 is a sum of rational cusps, so no elliptic curve over a number field of degree at most `d` has a
 point of order `p`. Merel's bound `p < d^{3d²}` for `d > 1` follows, and so does the bound
-`p ≤ 37` in degrees one and two. The second is the Kamienny–Mazur theorem: for each prime `p` and
-each `d`, the orders `pⁿ` of points of `p`-power order over fields of degree at most `d` are
-bounded. The third is Parent's explicit form of it: such a point has order at most
-`65(3^d − 1)(2d)⁶` if `p ≥ 5`, at most `65(5^d − 1)(2d)⁶` if `p = 3`, and at most
-`129(3^d − 1)(3d)⁶` if `p = 2`. Together they give `B(d)`, with an explicit value.
+`p ≤ 37` in degrees one and two. The second is Parent's bound for prime powers: a point of order
+`pⁿ` on an elliptic curve over a field of degree at most `d` has `pⁿ ≤ 65(3^d − 1)(2d)⁶` if
+`p ≥ 5`, `pⁿ ≤ 65(5^d − 1)(2d)⁶` if `p = 3`, and `pⁿ ≤ 129(3^d − 1)(3d)⁶` if `p = 2`. Together
+they give an explicit value of `B(d)`, and with it Merel's theorem.
 
 The proofs run through one object. The winding element `e` of `X₀(N)` is the rational homology
 class whose period against a cusp form `f` is `L(f, 1)`. Its annihilator in the Hecke algebra `𝕋`
@@ -34,9 +39,9 @@ The roadmap builds on ModularCurves and ModularCurvesPartII for the integral mod
 their cusps, Jacobians and Hecke operators; on RelativeJacobiansAndIntegralCurveModels for
 relative symmetric powers and for the reduction of torsion; on EllipticCurveModularityPartII and
 KatoEulerSystems for the finiteness of the rational points of modular abelian varieties with
-nonvanishing `L`-value; and on CanonicalModelsAndGonality for Abramovich's gonality bound and
-Frey's criterion. EisensteinIdealAndRationalTorsion treats the case `d = 1` at prime level, and
-AdelicImagesAndModularCurves states Mazur's theorem over `ℚ`; this roadmap treats every degree.
+nonvanishing `L`-value. EisensteinIdealAndRationalTorsion treats the case `d = 1` at prime
+level, and AdelicImagesAndModularCurves states Mazur's theorem over `ℚ`; this roadmap treats
+every degree.
 
 Layer 0 is the local geometry: formal immersions, and the symmetric powers of a smooth relative
 curve along sums of sections. Layer 1 relates torsion points to points of modular curves and
@@ -44,7 +49,7 @@ their reductions. Layer 2 defines winding elements and winding quotients and pro
 have finitely many rational points. Layer 3 proves Kamienny's criterion and its consequences for
 rational points of symmetric powers. Layer 4 is the calculus of Manin symbols and the
 independence theorems. Layer 5 proves Oesterlé's bound, and Layer 6 passes from prime orders to
-all torsion.
+all torsion with Parent's bounds.
 
 ## How to read the build
 
@@ -60,10 +65,9 @@ characteristic `ℓ ≠ p`; Layer 5 uses it at `ℓ = 2` for the two pairs `(d, 
 
 `Suggested.lean` states the theorems on elliptic curves, which need only Mathlib's Weierstrass
 curves and number fields: `oesterle_bound`, `merel_prime_bound` and `prime_le_thirtySeven`
-(§5.5), `primePower_torsion_bounded` (§6.2), `parent_bound` (§6.3), `torsion_card_le` (§6.4) and
-`merel_uniform_boundedness` (§6.5), together with `exists_mul_eq_neg_one_of_intervals` (§4.4) and
-the matrix of §4.6. The statements about modular curves and their Jacobians are specified in this
-README only.
+(§5.5), `parent_bound` (§6.1), `torsion_card_le` (§6.2) and `merel_uniform_boundedness`
+(§6.3), together with `exists_mul_eq_neg_one_of_intervals` (§4.4) and the matrix of §4.6. The
+statements about modular curves and their Jacobians are specified in this README only.
 
 ## Conventions
 
@@ -432,29 +436,6 @@ EisensteinIdealAndRationalTorsion §7.1, NeronModelsAndSemistableAbelianVarietie
   replaces `(E, C)` by `(E/⟨pP⟩, ⟨P′⟩)` at level `p`, which meets `0`.
 - If `p^{k−1}P` reduces into the identity component the conclusion fails: with `k = n = 1` and
   `P` reducing into `𝔾_m`, the pair `(E, ⟨P⟩)` meets `∞`.
-
-### 1.5 Torsion of one curve over extensions of bounded degree
-
-Let `E₀` be an elliptic curve over a number field `K₀`, `𝔮` a prime of `K₀` of good reduction with
-residue field of `Q` elements and residue characteristic `ℓ`, and `D ≥ 1`. Prove: for every
-extension `K′/K₀` of degree at most `D`, the subgroup of `E₀(K′)` of points of order prime to `ℓ`
-has at most `(1 + Q^{D/2})²` elements. In particular, for a prime `p ≠ ℓ`, the orders of the
-points of `p`-power order of `E₀` over all extensions of `K₀` of degree at most `D` are bounded.
-
-*Source:* Kamienny–Mazur 1995, §1, the lemma in the proof of the proposition (p. 84), which bounds
-the whole torsion subgroup and omits its proof. The bound here is derived from the sections the
-*Needs:* line cites: a prime of `K′` above `𝔮` has a residue field of `Q^f` elements with
-`f ≤ D`, `E₀` has good reduction there, the points of order prime to `ℓ` inject into the points
-of the reduction, and the Hasse bound counts at most `(1 + Q^{f/2})²` of them.
-
-*Needs:* EllipticCurves Layer 3, RelativeJacobiansAndIntegralCurveModels §4.2,
-NeronModelsAndSemistableAbelianVarieties §6.5.
-
-**Checks.**
-
-- Without the bound on the degree the statement is false: over `K₀(E₀[pⁿ])` there are `p^{2n}`
-  points.
-- `D = 1`, `K₀ = ℚ`, `ℓ = 3`: at most `7` points of order prime to `3`, the bound of §1.2.
 
 ## Layer 2: winding elements and winding quotients
 
@@ -1266,64 +1247,7 @@ follows: `37 < 2¹²`, and `(3^{d/2} + 1)² < d^{3d²}` for `d ≥ 3`.
 
 ## Layer 6: from prime orders to all torsion
 
-### 6.1 Points of low degree on `X₁(N)`
-
-Let `N ≥ 5` and let `X₁(N)` be the curve over `ℚ` whose noncuspidal points over a field `K` of
-characteristic zero are the isomorphism classes of pairs `(E, P)` with `P ∈ E(K)` of exact order
-`N`; it is smooth, projective and geometrically connected, and `X₁(N)(ℂ)` is the compactified
-quotient of the upper half-plane by `Γ₁(N)`. Prove:
-
-- the gonality of `X₁(N)` over `ℚ` is at least `(7/1600)·N² ∏_{p ∣ N} (1 − p⁻²)`;
-- if that number exceeds `2d`, then `X₁(N)` has finitely many closed points of degree at most
-  `d`;
-- a noncuspidal closed point `x` of `X₁(N)` with residue field `κ(x)` is represented by a pair
-  `(E_x, P_x)` over `κ(x)`, unique up to isomorphism, and every pair `(E, P)` over a field
-  `K ⊇ κ(x)` defining a `K`-point above `x` is isomorphic to `(E_x, P_x) ⊗ K`.
-
-The index of the image of `Γ₁(N)` in `PSL₂(ℤ)` is `(N²/2)∏(1 − p⁻²)` for `N ≥ 3`, because
-`−1 ∉ Γ₁(N)`; the first statement is Abramovich's bound with the constant `7/800`, transferred to
-the gonality over `ℚ`, and the second is Frey's criterion.
-
-*Source:* Abramovich 1996; Frey 1994, Proposition 2; Kamienny–Mazur 1995.
-
-*Needs:* CanonicalModelsAndGonality §§1.7, 7.4 and 8.6–8.7, ModularCurvesPartII §§5.2–5.3 and
-6.1, AdelicImagesAndModularCurves §6.3.
-
-**Checks.**
-
-- `N = 11`: the bound is `(7/1600)·120 = 0.525`, which says nothing; the gonality of `X₁(11)`,
-  an elliptic curve, is `2`. The bound is less than `2` for every `N ≤ 22`.
-- `N = pⁿ`: the bound is `(7/1600) p^{2n}(1 − p⁻²)`, which tends to infinity with `n`.
-- The third statement fails for `N = 2`, where `(E, P)` and its quadratic twists give the same
-  point, and for `N = 3` at `j = 0`, where an automorphism of order `3` fixes a point of order
-  `3`. For `N ≥ 4` an automorphism fixing a point of exact order `N` is the identity.
-
-### 6.2 The Kamienny–Mazur theorem
-
-Prove: for every prime `p` and every `d ≥ 1` there is an integer `n₀ = n₀(p, d)` such that no
-elliptic curve over a number field of degree at most `d` has a point of order `p^{n₀}`.
-
-Proof. Choose `n` with `pⁿ ≥ 5` and `(7/1600) p^{2n}(1 − p⁻²) > 2d`. By §6.1 the curve
-`X₁(pⁿ)` has finitely many noncuspidal closed points `x` of degree at most `d`. For each, §1.5
-with `D = d` gives a bound `p^{m_x}` for the orders of the points of `p`-power order of `E_x`
-over the extensions of `κ(x)` of degree at most `d`. If `P′ ∈ E′(K′)` has order `p^m` with
-`m ≥ n` and `[K′ : ℚ] ≤ d`, then `(E′, p^{m−n}P′)` lies above one of the points `x`,
-`E′ ≅ E_x ⊗ K′` and `[K′ : κ(x)] ≤ d`, so `m ≤ m_x`. Take `n₀` larger than `n` and than every
-`m_x`.
-
-*Source:* Kamienny–Mazur 1995, with Abramovich's bound and the theorems of Faltings and Frey;
-Rebolledo, Remark 2.
-
-*Needs:* §§1.5 and 6.1.
-
-**Checks.**
-
-- The statement gives no value of `n₀`: the finitely many points `x` are not determined.
-  Section 6.3 gives a value.
-- `d = 1`, `p = 2`: the true value is `n₀ = 4`, a rational point of order `8` existing and one
-  of order `16` not (AdelicImagesAndModularCurves §6.4).
-
-### 6.3 Parent's bound for prime powers
+### 6.1 Parent's bound for prime powers
 
 Prove: let `K` be a number field of degree at most `d`, `E` an elliptic curve over `K` and
 `P ∈ E(K)` a point of order `pⁿ`, `p` prime. Then
@@ -1357,11 +1281,13 @@ and `ℓ`; by §3.3, condition 3, and §4.5 this forces `p^{n′} < C²(sd)⁶`.
   the factor `C²(sd)⁶` bounds the part that maps injectively to the components.
 - The alternative bound `2(1 + ℓ^d)` is smaller than `C²(sd)⁶(ℓ^d − 1)` for every `d ≥ 1`:
   at `d = 1`, `ℓ = 3` it is `8` against `8320`.
+- For fixed `p` and `d` the statement bounds the orders `pⁿ`: it is an explicit form of the
+  theorem of Kamienny and Mazur that these orders are bounded.
 
-### 6.4 An explicit bound for the torsion subgroup
+### 6.2 An explicit bound for the torsion subgroup
 
 For `d ≥ 1` let `P(d) = (3^{d′/2} + 1)²` with `d′ = max(d, 3)` (`primeOrderBound`), and let
-`Q_p(d)` be the bound of §6.3 for the prime `p` (`parentBound`). Prove: for every number field
+`Q_p(d)` be the bound of §6.1 for the prime `p` (`parentBound`). Prove: for every number field
 `K` of degree at most `d` and every elliptic curve `E` over `K`, the torsion subgroup of `E(K)` is
 finite and
 
@@ -1370,40 +1296,40 @@ finite and
 the product over the primes `p ≤ P(d)`.
 
 The torsion subgroup is finite and is a product of two cyclic groups; by §5.5 its order is
-divisible only by primes `p ≤ P(d)`, and by §6.3 its `p`-primary part has exponent at most
+divisible only by primes `p ≤ P(d)`, and by §6.1 its `p`-primary part has exponent at most
 `Q_p(d)`, hence order at most `Q_p(d)²`.
 
 *Source:* Parent, Corollaire 1.8 and the remarks after it.
 
-*Needs:* §§5.5 and 6.3, EllipticCurves Layer 2, Tau Ceti
+*Needs:* §§5.5 and 6.1, EllipticCurves Layer 2, Tau Ceti
 `TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/FinitelyGenerated.lean`.
 
 **Checks.**
 
 - `d = 1`: the primes are those up to `37`, twelve of them, and the bound is
   `188082²·16640²·8320²⁰`, against the true maximum `16`.
+- The bound is less than `2^{2^{2d+7}}` for every `d ≥ 1`. For `d ≤ 2` its base-two logarithm is
+  about `324` and `517`. For `d ≥ 3`, `P(d) ≤ 4·3^d` bounds the number of primes, and
+  `Q_p(d) ≤ 129·5^d·(3d)⁶ ≤ 2^{12d}`, so the logarithm is at most `96d·3^d < 2^{2d+7}`.
 
-### 6.5 Merel's theorem
+### 6.3 Merel's theorem
 
 Prove: for every integer `d ≥ 1` there is a number `B(d)` such that for every number field `K` of
 degree at most `d` over `ℚ` and every elliptic curve `E` over `K`, the torsion subgroup of `E(K)`
 is finite of order at most `B(d)`.
 
-Proof. By §5.5 the primes dividing the order are at most `P(d)`, and by §6.2 the `p`-primary part
-has exponent less than `p^{n₀(p,d)}`. The torsion subgroup is a product of two cyclic groups, so
-`B(d) = ∏_{p ≤ P(d)} p^{2(n₀(p,d) − 1)}` is a bound.
+The explicit value of §6.2 is such a `B(d)`.
 
 In Mathlib's vocabulary the statement is: for every `d ≥ 1` there is `B : ℕ` such that for every
 field `K` with `[NumberField K]` and `Module.finrank ℚ K ≤ d` and every
 `E : WeierstrassCurve K` with `[E.IsElliptic]`, the type
 `{P : E.toAffine.Point // IsOfFinAddOrder P}` is finite and its cardinality `Nat.card` is at most
-`B`. This is `merel_uniform_boundedness` in `Suggested.lean`. The explicit value of §6.4 is
-another admissible `B(d)`; its proof replaces §6.2 by §6.3.
+`B`. This is `merel_uniform_boundedness` in `Suggested.lean`.
 
-*Source:* Merel 1996, for the theorem; Kamienny–Mazur 1995 for the passage from prime orders;
-Rebolledo, Theorems 1 and 2.
+*Source:* Merel 1996, for the theorem; Parent, Corollaire 1.8, for the explicit value; Rebolledo,
+Theorems 1 and 2.
 
-*Needs:* §§5.5 and 6.2, EllipticCurves Layer 2, Mathlib `WeierstrassCurve.Affine.Point`,
+*Needs:* §6.2, Mathlib `WeierstrassCurve.Affine.Point`,
 `WeierstrassCurve.IsElliptic`, `IsOfFinAddOrder`, `NumberField`, `Module.finrank`, `Nat.card`.
 
 **Checks.**
@@ -1418,6 +1344,9 @@ Rebolledo, Theorems 1 and 2.
   `(−1, 0)`, of order `2`, and over `ℚ(i)` the point `(−2, 2i)` has order `4`. The hypothesis is
   kept because the theorem is about elliptic curves.
 - The point at infinity is counted: `Nat.card` is at least `1`.
+- The bound of Alpöge–Anonymous–Claude, `T₄(64³⁰⁰)·d¹⁰⁸⁰` with `T₀(x) = x` and
+  `T_{i+1}(x) = 2^{T_i(x)}`, is another admissible `B(d)`. It is larger than the value of §6.2,
+  which is less than `2^{2^{2d+7}}`, for every `d < 2^{2^{2^{1800}} − 2}`.
 
 ## Scope and ownership
 
@@ -1435,8 +1364,8 @@ This roadmap owns:
   Kamienny's criterion on symmetric powers and its consequences for rational points (Layer 3);
 - Merel's formula for `T_r{0, ∞}`, the chord formula, Oesterlé's intersection formulas, the
   estimate for inverses in intervals and the independence theorems (Layer 4);
-- Oesterlé's bound, Merel's bound, the Kamienny–Mazur theorem, Parent's bounds and Merel's
-  theorem (Layers 5 and 6).
+- Oesterlé's bound, Merel's bound, Parent's bounds, the explicit bound for the torsion subgroup
+  and Merel's theorem as its consequence (Layers 5 and 6).
 
 The following belong elsewhere.
 
@@ -1451,16 +1380,28 @@ The following belong elsewhere.
   of the `A_f` of that section up to isogeny, and identifies the two at prime level (§2.2).
 - Mazur's classification of `E(ℚ)_tors` belongs to AdelicImagesAndModularCurves §6.4.
 - Symmetric powers of relative curves as schemes, relative Jacobians and torsion in reduction
-  kernels belong to RelativeJacobiansAndIntegralCurveModels; gonality, Abramovich's bound and
-  Frey's criterion to CanonicalModelsAndGonality; Kloosterman sums and Weil's bound to
-  CharacterSumsOverFiniteFields.
+  kernels belong to RelativeJacobiansAndIntegralCurveModels; Kloosterman sums and Weil's bound
+  to CharacterSumsOverFiniteFields.
 - The determination of the sets `S(d)` is not part of this roadmap: `S(2)` (Kamienny),
   `S(3)` (Parent) and `S(4), …, S(7)` (Derickx–Kamienny–Stein–Stoll) require, beyond §3.5,
   computations on `X₁(p)` for each small prime and the study of the curves `X₁(p)` of low
   gonality. Only the two cases of §5.4 are used here.
-- The classification of the torsion groups over quadratic and cubic fields, bounds for `B(d)`
-  that are polynomial in `d`, and the analogous statements for abelian varieties of higher
-  dimension are not part of this roadmap.
+- The classification of the torsion groups over quadratic and cubic fields is not part of this
+  roadmap.
+- Bounds polynomial in `d`, torsion bounds for abelian varieties of higher dimension and uniform
+  bounds for the image of Galois on `E[p]` are not part of this roadmap, and neither is the
+  method that proves them. The Lean proofs of Alpöge–Anonymous–Claude contain them:
+  `EllipticTorsionPolyBound` gives `#E(K)_tors ≤ T₄(64³⁰⁰)·d¹⁰⁸⁰`, `TorsionConjecture` bounds
+  the torsion of an abelian variety of dimension at most `g` over a field of degree at most `d`
+  by `(A·d)^A` with `A` the Ackermann value `ack 6 (g + 9)`, and
+  `SerreUniformityQuestion.LargeImageAbove` gives `SL₂(𝔽_p)` in the image of Galois for a curve
+  without complex multiplication and `p > 2^{2^{2^{20}}}·d⁴`. The first two imply Merel's theorem
+  (§6.3) and a bound for the primes of §5.5 polynomial in `d`, and the third gives such a bound
+  for curves without complex multiplication. The bounds here are smaller in every degree of
+  practical size: `P(d)` is less than `2^{2^{2^{20}}}` for every `d ≤ 2^{2^{20} − 1}`, and the
+  value of §6.2 is compared with `T₄(64³⁰⁰)·d¹⁰⁸⁰` in a Check of §6.3. The determination of the
+  primes in low degree, `p ≤ 37` for `d ≤ 3` and the cases of §5.4, does not follow from bounds
+  of that size.
 - The intermediate curves `X_H` are used at prime level only, where ModularCurves Layer 10
   supplies their integral models with the cusps; the winding quotient of `J₁(N)` at composite
   level is not part of this roadmap.
@@ -1473,7 +1414,7 @@ The following belong elsewhere.
   with its group structure; `Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean`:
   `WeierstrassCurve.IsElliptic`. `Mathlib/GroupTheory/OrderOfElement.lean`: `addOrderOf`,
   `IsOfFinAddOrder`. `Mathlib/NumberTheory/NumberField/Basic.lean`: `NumberField`.
-  The statements of §§5.5 and 6.2–6.5 use these and `Module.finrank ℚ K`.
+  The statements of §§5.5 and 6.1–6.3 use these and `Module.finrank ℚ K`.
 - `Mathlib/RingTheory/AdicCompletion/Basic.lean`: `AdicCompletion`;
   `Mathlib/RingTheory/Ideal/Cotangent.lean`: `IsLocalRing.CotangentSpace`;
   `Mathlib/RingTheory/Nakayama.lean`: `Submodule.eq_bot_of_le_smul_of_le_jacobson_bot`. Used in
@@ -1499,8 +1440,8 @@ The following belong elsewhere.
 - `TauCeti/NumberTheory/DedekindSum.lean`: `dedekindSum d c = Σ_{0<r<c} (r/c)((dr/c))`, which
   equals the sum `s(d, c)` of §4.3 because `Σ_r ((dr/c)) = 0`.
 - `TauCeti/NumberTheory/KloostermanSum/Basic.lean`: `TauCeti.kloostermanSum`.
-- `TauCeti/AlgebraicGeometry/EllipticCurve/HasseBound.lean`: `hasse_bound`, used in §§1.2, 1.3
-  and 1.5; `TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/FinitelyGenerated.lean` for the
+- `TauCeti/AlgebraicGeometry/EllipticCurve/HasseBound.lean`: `hasse_bound`, used in §§1.2 and
+  1.3; `TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/FinitelyGenerated.lean` for the
   finiteness of the torsion subgroup over a number field.
 
 ### From ModularCurves and ModularCurvesPartII
@@ -1568,13 +1509,8 @@ The following belong elsewhere.
   Drinfeld–Manin splitting; §1.1: periods; §1.2: the Mellin formula, whose case of the trivial
   character and `j = 0` is `2πi∫_{i∞}^0 f(z) dz = L(f, 1)` for a weight-two cusp form `f`.
 
-### From CanonicalModelsAndGonality, HeightsRationalPointsAndObstructions and AdelicImagesAndModularCurves
+### From HeightsRationalPointsAndObstructions and AdelicImagesAndModularCurves
 
-- CanonicalModelsAndGonality §1.7 (gonality under extension of constants), §7.4
-  (`gonality_le_two_mul_of_infinite_setOf_degree_le`, Frey's criterion), §8.6
-  (`le_analyticGonality_compactifiedQuotient`, Abramovich's bound with `7/800`) and §8.7 (the
-  transfer to a modular curve over `ℚ`, with the comparison of function fields as a hypothesis,
-  which ModularCurvesPartII §6.1 supplies).
 - HeightsRationalPointsAndObstructions §1.0 (quotients by abelian subvarieties) and §1.7
   (Mordell–Weil).
 - AdelicImagesAndModularCurves §6.3: a point of order `N` on `E/K` is a noncuspidal `K`-point of
@@ -1594,8 +1530,13 @@ The following belong elsewhere.
 
 ## References
 
-- D. Abramovich, *A linear lower bound on the gonality of modular curves*, Internat. Math. Res.
-  Notices 1996, no. 20, 1005–1011.
+- L. Alpöge (original release) and A. V. Sutherland (readable edition), *Alpöge–Anonymous–Claude
+  Lean proofs: readable edition*, GitHub repository
+  [AndrewVSutherland/alpoge-anon-claude](https://github.com/AndrewVSutherland/alpoge-anon-claude),
+  commit `d4095ece07abc1a29b3b774a14932f72dc158b13`, 2026, Apache License 2.0:
+  `further/statements/EllipticTorsionPolynomialBound.lean`, `statements/TorsionConjecture.lean`
+  and `statements/SerreUniformityQuestion.lean`. The statements were announced by L. Alpöge on
+  7 December 2026, <https://alpo.ge/statements_only.tar.gz>.
 - S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Ergebnisse der Mathematik (3) 21,
   Springer, 1990: §9.3.
 - P. Deligne, M. Rapoport, *Les schémas de modules de courbes elliptiques*, in Modular Functions
@@ -1606,8 +1547,6 @@ The following belong elsewhere.
   Definition 2.1, Theorem 2.2, Proposition 2.3, Definition 4.1, Lemma 4.2, Corollaries 4.3, 4.4,
   Propositions 5.1, 5.3, Corollary 5.2, Lemmas 5.5, 5.6, Theorem 6.1, Propositions 6.2, 6.3,
   Corollaries 6.4, 6.6, 6.8, Lemmas 6.7, 6.9, 6.10, Proposition 6.11 (numbering of version 2).
-- G. Frey, *Curves with infinitely many points of fixed degree*, Israel J. Math. 85 (1994),
-  79–83: Proposition 2.
 - S. Kamienny, *Torsion points on elliptic curves and q-coefficients of modular forms*, Invent.
   Math. 109 (1992), 221–229.
 - S. Kamienny, B. Mazur, *Rational torsion of prime order in elliptic curves over number

@@ -7,8 +7,8 @@ public import Mathlib
 
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's theorems on
 elliptic curves over number fields against the pinned Mathlib API: Oesterlé's bound for points
-of prime order, Merel's bound, the Kamienny–Mazur theorem, Parent's bounds for prime powers, the
-explicit bound for the torsion subgroup and Merel's theorem. It also states the estimate for
+of prime order, Merel's bound, Parent's bounds for prime powers, the explicit bound for the
+torsion subgroup and Merel's theorem. It also states the estimate for
 inverses in intervals modulo a prime power (§4.4) and Oesterlé's matrix with its table (§4.6).
 
 The following are not statable at the pins. Formal immersions and symmetric powers of relative
@@ -64,7 +64,7 @@ theorem oesterleMatrix_rank (d M : ℕ) [NeZero M] (h : (d, M) ∈ oesterleTable
 
 /-! ## Layer 5: points of prime order -/
 
-/-- The number `P(d) = (3^{d′/2} + 1)²` with `d′ = max(d, 3)` of §§5.5 and 6.4. -/
+/-- The number `P(d) = (3^{d′/2} + 1)²` with `d′ = max(d, 3)` of §§5.5 and 6.2. -/
 noncomputable def primeOrderBound (d : ℕ) : ℝ :=
   (3 ^ (((max d 3 : ℕ) : ℝ) / 2) + 1) ^ 2
 
@@ -93,21 +93,13 @@ theorem merel_prime_bound (d : ℕ) (hd : 1 < d) (K : Type) [Field K] [NumberFie
 
 /-! ## Layer 6: from prime orders to all torsion -/
 
-/-- The Kamienny–Mazur theorem (§6.2): for a prime `p` and a degree `d` there is `n₀` such that
-no elliptic curve over a number field of degree at most `d` has a point of order `p ^ n₀`. -/
-theorem primePower_torsion_bounded (p : ℕ) (hp : p.Prime) (d : ℕ) :
-    ∃ n₀ : ℕ, ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K ≤ d →
-      ∀ (E : WeierstrassCurve K) [E.IsElliptic] (P : E.toAffine.Point),
-        addOrderOf P ≠ p ^ n₀ := by
-  sorry
-
-/-- Parent's bound `Q_p(d)` of §6.3 for the order of a point of `p`-power order. -/
+/-- Parent's bound `Q_p(d)` of §6.1 for the order of a point of `p`-power order. -/
 def parentBound (p d : ℕ) : ℕ :=
   if p = 2 then 129 * (3 ^ d - 1) * (3 * d) ^ 6
   else if p = 3 then 65 * (5 ^ d - 1) * (2 * d) ^ 6
   else 65 * (3 ^ d - 1) * (2 * d) ^ 6
 
-/-- Parent's bound (§6.3): a point of order `p ^ n` on an elliptic curve over a number field of
+/-- Parent's bound (§6.1): a point of order `p ^ n` on an elliptic curve over a number field of
 degree at most `d` has `p ^ n ≤ Q_p(d)`. -/
 theorem parent_bound (d : ℕ) (K : Type) [Field K] [NumberField K]
     (hK : Module.finrank ℚ K ≤ d) (E : WeierstrassCurve K) [E.IsElliptic]
@@ -115,7 +107,7 @@ theorem parent_bound (d : ℕ) (K : Type) [Field K] [NumberField K]
     p ^ n ≤ parentBound p d := by
   sorry
 
-/-- The explicit bound of §6.4: the torsion subgroup has order at most the product of
+/-- The explicit bound of §6.2: the torsion subgroup has order at most the product of
 `Q_p(d)²` over the primes `p ≤ P(d)`. -/
 theorem torsion_card_le (d : ℕ) (K : Type) [Field K] [NumberField K]
     (hK : Module.finrank ℚ K ≤ d) (E : WeierstrassCurve K) [E.IsElliptic] :
@@ -124,10 +116,9 @@ theorem torsion_card_le (d : ℕ) (K : Type) [Field K] [NumberField K]
         ∏ p ∈ (Finset.range (⌊primeOrderBound d⌋₊ + 1)).filter Nat.Prime, parentBound p d ^ 2 := by
   sorry
 
-/-- Merel's theorem (§6.5): for every `d ≥ 1` there is a bound for the order of the torsion
+/-- Merel's theorem (§6.3): for every `d ≥ 1` there is a bound for the order of the torsion
 subgroup of every elliptic curve over every number field of degree at most `d`. It follows at
-once from `torsion_card_le`; §6.5 proves it without Parent's bounds of §6.3, from §5.5 and the
-Kamienny–Mazur theorem of §6.2. -/
+once from `torsion_card_le`. -/
 theorem merel_uniform_boundedness (d : ℕ) (hd : 1 ≤ d) :
     ∃ B : ℕ, ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K ≤ d →
       ∀ (E : WeierstrassCurve K) [E.IsElliptic],
