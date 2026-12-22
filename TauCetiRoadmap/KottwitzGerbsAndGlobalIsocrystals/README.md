@@ -245,6 +245,8 @@ isocrystal; BunGAndNewtonStrata §§0.6, 1.9 and 1.12; ReductiveGroupsPartII §R
   `End(D(−1,3))` has invariant `1/3` and `End(D(1,3))` has invariant `2/3`
   (VectorBundlesAndIsocrystals Layer 1, Slope-labelled cyclic algebra). A functor normalized with
   geometric Frobenius would exchange the two.
+  Tau Ceti pull request #65909 (open) proves this invariant for the coefficient field `K_r`, the
+  unramified extension of degree `r`; the case of the completed maximal unramified extension is open.
 
 ### 4.2 The real place
 
