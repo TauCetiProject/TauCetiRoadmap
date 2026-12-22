@@ -19,8 +19,9 @@ appear as explicit hypotheses below.
 Not stated here, because they are about the constructed category `FSymbols.Model P` with its
 monoidal structure, which is a construction rather than a signature: the Layer 1 main theorem
 (`MonoidalCategory (Model P)`), reconstruction and the round trip (Layer 2), the classification and
-autoequivalence theorems (Layer 3), and the braiding, rigidity, pivotal and spherical statements
-on `Model P` (Layers 4 to 6). Extraction of F- and R-symbols (2.2, 4.2) is stated.
+autoequivalence theorems (Layer 3), the braiding, rigidity, pivotal and spherical statements on
+`Model P` and the formulas for its twist and S-matrix (Layers 4 to 7), and the comparison of
+braided categories on generators (4.8). Extraction of F- and R-symbols (2.2, 4.2) is stated.
 -/
 
 namespace TauCetiRoadmap.PresentationsOfMonoidalCategories

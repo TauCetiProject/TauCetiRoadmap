@@ -55,9 +55,12 @@ and the gauge action.
 Layer 0 defines the data. Layer 1 builds the model, and reduces the pentagon equation to the
 pentagons with a generating object in one slot, so that F-symbols computed for a large category
 can be verified from a small part of the equations. Layer 2 proves extraction and
-reconstruction. Layer 3 proves the classification. Layers 4 to 6 treat braidings, with the same
-reduction for the hexagons, rigidity, and pivotal and spherical structures. Layer 7 expresses the
-twist and the S-matrix of a spherical braided model by its F- and R-symbols.
+reconstruction, and treats splitting bases and path bases. Layer 3 proves the classification.
+Layer 4 treats braidings, with the same reduction for the hexagons, and proves the comparison
+theorem: two braided categories with the same fusion rules are braided equivalent if their
+F-matrices with a generating object in the third slot and their R-matrices on pairs of generating
+objects agree. Layers 5 and 6 treat rigidity, and pivotal and spherical structures. Layer 7
+expresses the twist and the S-matrix of a spherical braided model by its F- and R-symbols.
 
 Suggested home: `TauCeti/CategoryTheory/Monoidal/FSymbols/`. Topic: `math.QA`.
 
@@ -319,9 +322,9 @@ The statements and proofs are this roadmap's own. Take `S(G)` as in 1.4, with `S
 let `P Q : FSymbols R N` have the same fusion rules.
 
 - **Third slot.** If `P.F a b v d = Q.F a b v d` for all `a b d` and all `v ∈ G`, then `P = Q`.
-  Lean: `FSymbols.ext_of_generators`, not stated in `Suggested.lean`.
+  Lean: an extensionality lemma for `FSymbols`, not stated in `Suggested.lean`.
 - **First slot.** If `P.F v b c d = Q.F v b c d` for all `b c d` and all `v ∈ G`, then `P = Q`.
-  Lean: `FSymbols.ext_of_generators_first`, not stated in `Suggested.lean`.
+  Lean: the first-slot analogue of that lemma, not stated in `Suggested.lean`.
 
 For the third slot, the matrices with third index `u` are identity matrices for `P` and for `Q` by
 1.3. For the others use induction on `c ∈ S(G)`. Let `N_{wv}^c ≠ 0` with `w ∈ S(G)` and `v ∈ G`. In
@@ -647,7 +650,8 @@ The analogue of 1.4. The statements and proofs are this roadmap's own.
 
 ### 4.5 The reversed braiding and splitting bases
 
-The statements are the index forms of standard facts about the reversed braiding ([EGNO] §8.1).
+The statements are the index forms of standard facts about the reversed braiding
+([EGNO] Definition 8.1.4, (8.3), p. 195).
 
 - **Reversal.** For `X : RSymbols P`, define `X.reverse : RSymbols P` with matrices
   `R^{rev,ab}_c = (R^{ba}_c)⁻¹` and inverses `R^{ba}_c`. Each hexagon of `X.reverse` is the inverse
@@ -690,8 +694,8 @@ The statements and proofs are this roadmap's own.
   `β_{X,Y} = β'_{X,Y}` for all retracts `X`, `Y` of tensor words in `𝒢`, the empty word included.
   For one object `V`, the hypothesis is `β_{V,V} = β'_{V,V}`.
 - **R-symbols.** Let `S(G) ∪ {u} = ι` and `X Y : RSymbols P`. If `X.R v w c = Y.R v w c` for all
-  `v, w ∈ G` and all `c`, then `X = Y`. Lean: `RSymbols.ext_of_generators`, not stated in
-  `Suggested.lean`. The proof solves `hexagon_forward` for `R^{af}_d`, `N_{bc}^f ≠ 0`, and
+  `v, w ∈ G` and all `c`, then `X = Y`. Lean: an extensionality lemma for `RSymbols`, not stated
+  in `Suggested.lean`. The proof solves `hexagon_forward` for `R^{af}_d`, `N_{bc}^f ≠ 0`, and
   `hexagon_reverse` for `R^{ec}_d`, `N_{ab}^e ≠ 0`, with the invertible F-matrices, and uses
   `R^{au}_a = R^{ua}_a = 1`.
 
@@ -709,7 +713,8 @@ The statements and proofs are this roadmap's own.
 
 An `R`-linear monoidal equivalence `E : C ≌ D` of braided categories is **braid-reversing** if it is
 braided for the braiding of `C` and the reversed braiding of `D`; equivalently, for the reversed
-braiding of `C` and the braiding of `D`.
+braiding of `C` and the braiding of `D`. The statements are this roadmap's own, deduced from 4.3
+and 4.5.
 
 - For nontrivial `R`, `X : RSymbols P` and `Y : RSymbols Q`, there is a braid-reversing `R`-linear
   equivalence `Model P ≌ Model Q` iff there are `σ` and `g` with
@@ -861,8 +866,9 @@ Take `P : FSymbols R N` and `X : RSymbols P` over a nontrivial `R`, with the inv
 5.2, and a spherical structure as in 6.3. Write `d_a = leftDim (simple a) = rightDim (simple a)`, a
 unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `θ` is that of
 `TauCeti.balancedOfBraidedPivotal`, so that `θ_{X⊗Y} = (θ_X ⊗ θ_Y) ≫ β_{X,Y} ≫ β_{Y,X}`; it acts on
-`simple a` by a unit `θ_a`. The formulas are standard over `ℂ` ([Kitaev] §E.3; [EGNO] §§8.10 and
-8.13). Over a ring they are deductions from 4.5 and additivity of the traces.
+`simple a` by a unit `θ_a`. The formulas are standard over `ℂ` ([Kitaev] (211), (213) and (216),
+pp. 82–83; [EGNO] Definition 8.10.1, (8.32), p. 216, and Proposition 8.13.8, (8.48), p. 225). Over
+a ring they are deductions from 4.5 and additivity of the traces.
 
 ### 7.1 The twist
 
@@ -871,11 +877,14 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
   Then the left and the right trace of `f` are both `Σ_c d_c tr M_c(f)`.
 - **Double braiding.** `(β_ a b).hom ≫ (β_ b a).hom` has `M_c = R̄^{ba}_c R̄^{ab}_c`, and
   `R̄^{ba}_c R̄^{ab}_c = θ_c θ_a⁻¹ θ_b⁻¹ • 1`.
-- **Partial traces of the braiding.** Define the right partial trace as the mirror of
-  `TauCeti.leftPartialTrace`, and prove that its right trace is the right trace of the original
-  morphism. For an object `X` of a braided pivotal category, of the two partial traces of `β_{X,X}`
-  one is `θ_X` and the other is the mate of `θ_{Xᘁ}` under the pivotal pairing. On `simple a` they
-  are `θ_a` and `θ_ā` times the identity.
+- **Partial traces of the braiding.** For `h : X ⊗ Y ⟶ X ⊗ Y`, `TauCeti.leftTrace_tensorObj`
+  writes `leftTrace h` as the left trace of an endomorphism of `Y`, the left partial trace of `h`,
+  and `TauCeti.rightTrace_tensorObj` writes `rightTrace h` as the right trace of an endomorphism of
+  `X`, the right partial trace of `h`. Let `X` be an object of a braided pivotal category, with
+  pivotal isomorphism `φ_X : X ≅ Xᘁᘁ`. The right partial trace of `β_{X,X}` is `θ_X`: unfold
+  `θ_X = φ_X ≫ u_X⁻¹` and move `φ_X` across the braiding by naturality. The left partial trace of
+  `β_{X,X}` is `φ_X ≫ (θ_{Xᘁ})ᘁ ≫ φ_X⁻¹`. On `simple a` they are `θ_a` and `θ_ā` times the
+  identity.
 - **Formula for the twist.** `θ_a d_a = Σ_c d_c tr(R̄^{aa}_c)`, the trace of `β_{a,a}`. Hence
   `θ_u = 1`, and `θ_a` is determined by the data.
 - **Ribbon.** `θ_ā = θ_a`, so the model is ribbon over `R`. The traces of the two partial traces of
@@ -883,7 +892,7 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
 - **Reversal.** Replacing `X` by `X.reverse` replaces `θ_a` by `θ_a⁻¹`.
 
 *Needs:* §§4.1, 4.5, 6.2, 6.3; Tau Ceti `TauCeti.balancedOfBraidedPivotal`,
-`TauCeti.leftPartialTrace`, `TauCeti.leftTrace_leftPartialTrace`.
+`TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`.
 
 **Checks.**
 
@@ -899,8 +908,9 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
 - **Formula.** Put `S_ab = Σ_c d_c tr(R̄^{ba}_c R̄^{ab}_c)`, the trace of the double braiding of
   `simple a` and `simple b`. Then `S_ab = θ_a⁻¹ θ_b⁻¹ Σ_c N_{ab}^c θ_c d_c`, `S_ab = S_ba`,
   `S_ua = d_a` and `S_āb = S_ab̄`.
-- **Comparison.** Over a field, under the identification of `SimpleClasses (Model P)` with `ι` of
-  2.4, this is `TauCeti.sMatrix`.
+- **Comparison.** Under `End(𝟙) ≅ R`, `S_ab` is
+  `TauCeti.leftTrace ((β_ (simple a) (simple b)).hom ≫ (β_ (simple b) (simple a)).hom)`, and equally
+  `TauCeti.rightTrace` of the same morphism.
 - **Transparency.** `simple a` has trivial double braiding with every object iff
   `R̄^{ba}_c R̄^{ab}_c = 1` for all `b` and `c`, and iff `θ_c = θ_a θ_b` for all `b` and `c` with
   `N_{ab}^c ≠ 0`. For `f : R →+* R'` injective, `a` is transparent for `X` iff it is for `X.map f`.
@@ -910,7 +920,7 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
 - **Gauge and relabeling.** `θ` and `S` are unchanged by gauges, and permuted by relabelings, when
   the spherical structure is transported along the equivalence of 3.1.
 
-*Needs:* §§0.2, 2.4, 3.1, 7.1; Tau Ceti `TauCeti.sMatrix`.
+*Needs:* §§0.2, 3.1, 7.1; Tau Ceti `TauCeti.leftTrace`, `TauCeti.rightTrace`.
 
 **Checks.**
 
@@ -923,7 +933,8 @@ unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `�
 
 ### Dependencies
 
-Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.sMatrix`.
+Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.leftTrace`,
+`TauCeti.rightTrace`, `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`.
 
 ## Downstream consumers
 
@@ -984,8 +995,8 @@ Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.sMatrix`.
   - pivotal structures and traces: `TauCeti.PivotalCategory`, `pivotalExactPairing`,
     `leftDim`, `rightDim`, `TauCeti.SphericalCategory`, `sphericalCategory_iff_leftDim_eq_rightDim`;
   - the torsor of pivotal structures over `Aut (LaxMonoidalFunctor.of (𝟭 C))`.
-- Twists, partial traces and the S-matrix, for Layer 7: `TauCeti.balancedOfBraidedPivotal`,
-  `TauCeti.leftPartialTrace`, `TauCeti.leftTrace_leftPartialTrace`, `TauCeti.sMatrix`.
+- Twists and traces, for Layer 7: `TauCeti.balancedOfBraidedPivotal`, `TauCeti.leftTrace`,
+  `TauCeti.rightTrace`, `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj`.
 - `TauCeti.ExactPairing.biproduct` (`TauCeti/CategoryTheory/Monoidal/Rigid/Biproduct.lean`):
   exact pairings of finite biproducts, in a monoidal preadditive category.
 
