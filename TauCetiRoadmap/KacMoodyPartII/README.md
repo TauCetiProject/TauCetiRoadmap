@@ -289,9 +289,9 @@ complete reducibility and simple classification over `ℂ` as the comparison cas
   `tᵢu₁ = u₁`.
 - In `V(1) ⊗ V(1)` for `U_q(sl₂)`, `u₊ ⊗ u₋ = a w + b f(u₊ ⊗ u₊)` with the highest vector
   `w = u₊ ⊗ u₋ − q u₋ ⊗ u₊`, `a = (1 + q²)⁻¹`, `b = q(1 + q²)⁻¹`; this is its string decomposition.
-- A non-example: for a nontrivial character `σ : Y → {±1}`, the module `k` with `Eᵢ, Fᵢ` acting by
-  `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) is integrable in Kashiwara's sense but
-  not of type 1, so it is not in `O_int`.
+- A non-example, in characteristic different from two: for a nontrivial character `σ : Y → {±1}`,
+  the module `k` with `Eᵢ, Fᵢ` acting by `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) is
+  integrable in Kashiwara's sense but not of type 1, so it is not in `O_int`.
 
 ### 1.2 The modules `V(λ)`
 

@@ -5,3 +5,11 @@ to_fp = "7fc9f00ac11d"
 fp_rule = 1
 kind = "editorial"
 note = "in characteristic two the sign of a signed module is not determined, so only the trivial sign is taken; the other cases are unchanged"
+
+[[section]]
+key = "KacMoodyPartII.1.1"
+from_fp = "7dbabbc734ba"
+to_fp = "340b09ada2d7"
+fp_rule = 1
+kind = "editorial"
+note = "the non-example with a nontrivial sign is stated for characteristic different from two; in characteristic two that module is the trivial one"
