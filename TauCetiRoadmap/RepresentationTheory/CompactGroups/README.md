@@ -677,7 +677,9 @@ and continuous; the first two items assume no unitarity, and irreducibility only
   (`ContRepresentation.frobeniusSchurIndicator_externalTensor_eq_one_iff`), and a nondegenerate
   invariant alternating form exactly when one of them has a symmetric form and the other an
   alternating one (`ContRepresentation.frobeniusSchurIndicator_externalTensor_eq_neg_one_iff`).
-  This follows from the previous item, the criteria of §6.5 and the irreducibility of `σ ⊠ τ`.
+  This follows from the previous item, the criteria of §6.5 and the irreducibility of `σ ⊠ τ`;
+  on forms it is the tensor product of the two invariant forms, the argument of Fulton-Harris,
+  Exercise 3.43(i), p. 42, which states the real and quaternionic cases for finite groups.
 
 *Needs:* §0.1, §6.4, §6.5; Tau Ceti `ContRepresentation.externalTensor`,
 `Representation.isIrreducible_externalTensor`.
@@ -978,6 +980,9 @@ compact, for the Hilbert-Schmidt route in §5.1. The Arzelà-Ascoli route of §5
 - D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013): Haar measure (Ch. 1), Schur
   orthogonality (Ch. 2), compact operators (Ch. 3), the Peter-Weyl theorem (Ch. 4), tori and
   maximal tori (Chs. 15-16) and the Weyl integration formula (Ch. 17).
+- W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991): the
+  tensor product of two real or two quaternionic representations is real (Exercise 3.43(i),
+  p. 42).
 - T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985):
   elementary representation theory, including the irreducibles of a product `G × H`
   (Prop. II.4.14 and (4.15), p. 82) and real and quaternionic representations with the
