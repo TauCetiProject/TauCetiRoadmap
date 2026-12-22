@@ -116,11 +116,20 @@ support; its docstring identifies each geometric headline that requires a constr
     (unique up to unique isomorphism); it is smooth, projective and connected, and it is
     **not** in general a minimal surface. `K² = K_X·K_X`, `e = c₂(X) = Σ(−1)^i b_i(X)`,
     `χ = χ(𝒪_X) = h^{0,0} − h^{0,1} + h^{0,2}`, `h^{p,q} = dim H^q(X, Ω^p)`, `p_g = h^{2,0}`,
-    `q = h^{1,0}`. The **arithmetic genus** is `p_a = χ − 1`; the LMFDB column chi is `χ`, and
-    the knowl `hmsurface.arithmetic_genus` calls `χ` itself the arithmetic genus. Both numbers
-    are defined and named here; chi means `χ(𝒪_X)`.
+    `q = h^{1,0}`, and `P_m = dim H⁰(X, ω_X^{⊗m})` is the `m`-th plurigenus. `P_m`, `p_g`,
+    `h^{1,0}` and `χ` are the invariants of EllipticSurfacesAndUniruledness Convention 4
+    (`plurigenus`, `geometricGenus`, `hodgeOneZero`, `eulerCharStructureSheaf`) for the smooth
+    projective surface `X(Γ)` over `ℂ`, and its `irregularity` `h¹(𝒪_X)` equals `h^{1,0}` by
+    its §0.3. On the complex surface `X(Γ)^an` of 4.1, `h^{p,q} = dim H^q(X(Γ)^an, Ω^p_hol)`
+    for the sheaf `Ω^p_hol` of holomorphic `p`-forms and `P_m` is the dimension of the
+    holomorphic sections of `(Ω²_hol)^{⊗m}`, by projective coherent GAGA
+    (ComplexComparisonPartII §C1.9) and the comparison `(Ω¹_{X/ℂ})^an ≅ Ω¹_hol`
+    (ComplexComparisonPartII §C5.5); these are the holomorphic forms that 4.6 and 4.8 count.
+    The **arithmetic genus** is `p_a = χ − 1`; the LMFDB column chi is `χ`, and the
+    knowl `hmsurface.arithmetic_genus` calls `χ` itself the arithmetic genus. Both numbers are
+    defined and named here; chi means `χ(𝒪_X)`.
 11. **Kodaira dimension.** `κ(X) ∈ {−1, 0, 1, 2}` is the Kodaira dimension of `X(Γ)`, equal to
-    that of its minimal model; `−1` is the value for `P_m = 0` for all `m`. Two finite sets are
+    that of its minimal model; `−1` is the value for `P_m = 0` for all `m ≥ 1`. Two finite sets are
     defined in Layer 5: kodairaPossibilitiesMinimal χ K² is the set of κ allowed by the coarse numerical rows for a **minimal**
     surface with q = 0 and invariants (χ,K²) in the Enriques–Kodaira table, and
     kodairaDims χ K² is the set of `κ` compatible with `χ` and the **lower bound** `K² ≤ K²_{min}`
@@ -954,7 +963,7 @@ of the imaginary quadratic order of discriminant `Δ` (ImaginaryQuadraticClassNu
 cardinality of `reducedForms |Δ|` restricted to primitive forms), and `a₄ = a₅ = a₆ = 0`. For
 `D ∈ {5, 8, 12}`: `D = 5`: `a₂ = a₃ = a₅ = 2`; `D = 8`: `a₂ = a₃ = a₄ = 2`; `D = 12`:
 `a₂ = 3`, `a₃ = 2`, `a₆ = 1`. (Prestel; van der Geer, Chapter I, §5. The worked examples check
-the `D ≡ 1 mod 4` row against 3.4 for every `D < 100`.) *Needs:* 3.4; ImaginaryQuadraticClassNumber H1.3–H1.4.
+the `D ≡ 1 mod 4` row against 3.4 for every `D < 100`.) *Needs:* 3.4; ImaginaryQuadraticClassNumber §§1.3–1.4.
 
 ### 3.7 Rotation factors
 
@@ -1127,7 +1136,7 @@ Cohen–Zagier manipulation of `B_{2,χ_D}` as a sum over representations `D = b
 `D = 5, 8, 12, 13, 17, 21, 24, 28, 29, 33, 37, 40, 41, 44`, by the displayed finite formulas on the finite sum.
 For a fundamental D > 1, the sum is positive and 60 times the sum is integral.
 The native predicate also admits D = 1; its sum is 0, so D > 1 is essential. *Needs:* Mathlib `DirichletCharacter.LFunction`,
-`hurwitzZeta_neg_nat`, `riemannZeta_neg_nat_eq_bernoulli`; ImaginaryQuadraticClassNumber H2.2.
+`hurwitzZeta_neg_nat`, `riemannZeta_neg_nat_eq_bernoulli`; ImaginaryQuadraticClassNumber §2.2.
 
 The Siegel-sum API includes rationality, the denominator bound 60, and strict positivity
 for fundamental D > 1 (Zagier 1976, §3, equation (17), formula for ζ_K(−1)).
@@ -1244,7 +1253,8 @@ Hodge symmetry gives `h^{0,1} = h^{1,0}` and `b₁ = 2h^{1,0}`, `X(Γ)` being K�
 submanifold of projective space (4.1). (Van der Geer, Chapter IV, §6; Assaf et al., §6.3.)
 *Needs:* 4.1; §0.5 and HilbertModularForms §§2.3, 2.5, 3.4 (the spaces `M_{(2,0)}`,
 `M_{(0,2)}`, the vanishing of their constant terms and the Petersson norm); ComplexKahlerGeometry
-K6.1, with K7.2 and K6.0 for the Kähler metric.
+K6.1, with K7.2 and K6.0 for the Kähler metric; ComplexComparisonPartII §§C1.9 and C5.5 (the
+comparison of convention 10 on `X(Γ)^an`).
 
 ### 4.7 Noether's formula and the Hodge diamond
 
@@ -1284,7 +1294,8 @@ components: for `D = 24, 28, 33` the component `[𝔡⁻¹]` has `χ = 2` for bo
 `dim S₂(Γ₀(1)) = dim S₂(Γ₀¹(1)) = 1`; for `D = 21` the `sl` sum is `h⁺ + 1`; for `D = 60`
 (`h⁺ = 4`) the sums are `8` (`gl`) and `12` (`sl`) (worked examples).
 *Needs:* 4.7; §0.5; HilbertModularForms §§2.3, 2.6 and 3.5 (`S_k(Γ)`, the component tuple and
-its finite dimension).
+its finite dimension); ComplexComparisonPartII §§C1.9 and C5.5 (`p_g` as the dimension of the
+holomorphic `2`-forms, convention 10).
 
 ### 4.9 The two Chern numbers as invariants of the record
 
@@ -1316,7 +1327,7 @@ The D = 5 record gives e = 14, K² = −2 and χ = 1. An incorrect order-five pa
 
 ### Dependencies
 
-Layers 1–3; SchemeAndStackFoundations §§5.9–5.10; ComplexKahlerGeometry K6.0–K6.1 and K7.2. Siegel’s value uses only the arithmetic suppliers in §4.2.
+Layers 1–3; SchemeAndStackFoundations §§5.9–5.10; ComplexKahlerGeometry §§K6.0–K6.1 and K7.2; ComplexComparisonPartII §§C1.9 and C5.5. Siegel’s value uses only the arithmetic suppliers in §4.2.
 
 ## Layer 5: surface-classification inputs
 
@@ -1332,11 +1343,19 @@ birational morphism `X → X′` contracting `E` to a point and an isomorphism e
 `K²(X′) = K²(X) + 1`, `e(X′) = e(X) − 1`, `χ(X′) = χ(X)` (Beauville, Theorem II.17; Hartshorne,
 V.3). A surface is **minimal** when it has no exceptional curve; every `X` dominates a minimal
 surface by finitely many contractions; for `κ(X) ≥ 0` the minimal model is unique, and
-`K²_{min} = K²(X) + (number of contractions)`. The plurigenera and `κ` are birational invariants.
-*Needs:* SchemeAndStackFoundations §§5.9–5.10.
+`K²_{min} = K²(X) + (number of contractions)`.
 
-The exceptional-curve and minimal-model API includes preservation of the function field,
-plurigenera and χ under contraction, and pullback and strict-transform intersection formulas.
+The plurigenera `P_m`, `p_g`, `q` and `χ` are birational invariants of smooth projective
+surfaces, in particular unchanged by each contraction and equal on `X` and its minimal model:
+this is the case `n = 2`, `k = ℂ` of EllipticSurfacesAndUniruledness §1.2
+(`plurigenus_eq_of_partialIso`, `hodgeOneZero_eq_of_partialIso`) and of its §1.4
+(`irregularity_eq_of_partialIso`, `eulerCharStructureSheaf_eq_of_partialIso`), and is cited, not proved again. Hence `κ`, which
+is read from the `P_m` (convention 11), is a birational invariant.
+
+*Needs:* SchemeAndStackFoundations §§5.9–5.10; EllipticSurfacesAndUniruledness §§1.2, 1.4.
+
+The exceptional-curve and minimal-model API includes preservation of the function field
+under contraction and pullback and strict-transform intersection formulas.
 
 **Checks.**
 
@@ -1352,7 +1371,8 @@ is rational (`ℙ²` or a Hirzebruch surface), and then `χ = 1`, `K² ∈ {8, 9
 Enriques surface (`χ = 1`, `K² = 0`) or a K3 surface (`χ = 2`, `K² = 0`); `κ = 1` iff it is an
 honestly elliptic surface, and then `K² = 0`, `χ ≥ 1`; `κ = 2` iff it is of general type, and
 then `K² ≥ 1`, `χ ≥ 1` (Beauville, Chapters V–VIII, summarised in Assaf et al., Table 1;
-apply the supplied Castelnuovo–Zariski criterion when q = P₂ = 0). The
+apply the supplied Castelnuovo–Zariski criterion when q = P₂ = 0; conversely a rational surface
+has `P_m = 0` for `m ≥ 1` and `q = 0` by EllipticSurfacesAndUniruledness §§1.3–1.4). The
 derived definitions, both computable: kodairaPossibilitiesMinimal (χ K² : ℤ) : Finset ℤ is
 `{−1, 2}` if `χ = 1`, `K² ∈ {8, 9}`; `{0, 1}` if `χ = 1`, `K² = 0`; `{0, 1}` if `χ = 2`,
 `K² = 0`; `{1}` if `χ ≥ 3`, `K² = 0`; `{2}` if `χ ≥ 1`, `K² ≥ 1`, `(χ, K²) ∉ {(1,8), (1,9)}`;
@@ -1365,7 +1385,8 @@ kodairaDims(1, −2) = {−1, 0, 1, 2}, kodairaDims(2, −4) = {0, 1, 2}, kodair
 kodairaDims(4, −4) = {1, 2}, kodairaDims(1, 8) = {−1, 2}, `kodairaPossibilitiesMinimal(2, 0) =
 {0, 1}`, by the displayed finite formulas. A negative `K²(X)` with `χ = 1` therefore leaves every `κ` open, and the
 rationality of the small-`D` surfaces (6.3) is a theorem about configurations, not about numbers.
-*Needs:* 5.1; SchemeAndStackFoundations §5.10 (Riemann–Roch, Hodge index).
+*Needs:* 5.1; SchemeAndStackFoundations §5.10 (Riemann–Roch, Hodge index);
+EllipticSurfacesAndUniruledness §§1.3–1.4; NeronModelsAndSemistableAbelianVarietiesPartII §6.1.
 
 The numerical possibility-set API includes inclusion under weakening the lower bound on
 K², membership of the actual geometric Kodaira dimension, and the empty value for impossible
@@ -1458,7 +1479,7 @@ A blow-up of ℙ² has (K²,e,χ) = (8,4,1). The blown-up genus-two K3 curves of
 
 ### Dependencies
 
-SchemeAndStackFoundations §§5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5 for geometric Kodaira types and §6.1 for rationality; no Hilbert surface is an input to these criteria.
+SchemeAndStackFoundations §§5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5 for geometric Kodaira types and §6.1 for rationality; EllipticSurfacesAndUniruledness §§1.2–1.4 for the birational invariants; no Hilbert surface is an input to these criteria.
 
 ## Layer 6: Kodaira dimension of the level-one surfaces
 
@@ -1910,19 +1931,21 @@ Dependency graph: `0 → {1, 3}`, `1 → 2`, `{2, 3} → 4`, `5 ∥ {0,…,4}`, 
 | Proper discontinuity and neat subgroups of the component groups, the normal complex analytic structure of `Γ\X⁺`, finite analytic quotients | [ShimuraVarieties](../ShimuraVarieties/README.md) 0.4, 1.2, P.6 (HilbertModularForms supplies the groups and the action, not the quotient space) |
 | The normal analytic Baily–Borel quotient `Γ\(ℍ²)*`, its algebraization as a normal projective surface, the Koecher principle and boundary codimension | [ShimuraVarieties](../ShimuraVarieties/README.md) 2.5, 2.7, 2.8 |
 | Arithmetic cone systems and characteristic-zero toroidal charts at arbitrary compact open level; the Hilbert moduli specialization only under its tame hypotheses | ShimuraCompactifications §0.13, §§2.1–2.8; §§8.14–8.15, 8.23–8.25, 8.32–8.38, 8.56 |
-| The narrow class group `Cl⁺(R)`, its finiteness, the surjection `Cl⁺ → Cl` and its kernel (the image of the principal ideals, `1 → {±1}²/sgn(R^×) → Cl⁺ → Cl → 1`) | Tau Ceti `NumberField.NarrowClassGroup`, `toClassGroup_surjective`, `toClassGroup_ker`, `instFinite`, `card_eq_card_classGroup_mul_card_ker`; its identification with [GlobalNumberFields](../GlobalNumberFields/README.md) Layer 2's `RayClassGroup (narrowModulus F)` is Tau Ceti's `narrowEquivNarrowClassGroup` |
-| Narrow ray class groups `Cl⁺(𝔪)`; orders `NumberFieldOrder`, `Pic O`, conductors | [GlobalNumberFields](../GlobalNumberFields/README.md) Layer 2, Layer 11 |
+| The narrow class group `Cl⁺(R)`, its finiteness, the surjection `Cl⁺ → Cl` and its kernel (the image of the principal ideals, `1 → {±1}²/sgn(R^×) → Cl⁺ → Cl → 1`) | Tau Ceti `NumberField.NarrowClassGroup`, `toClassGroup_surjective`, `toClassGroup_ker`, `instFinite`, `card_eq_card_classGroup_mul_card_ker`; its identification with [GlobalNumberFields](../../Completed/GlobalNumberFields/README.md) Layer 2's `RayClassGroup (narrowModulus F)` is Tau Ceti's `narrowEquivNarrowClassGroup` |
+| Narrow ray class groups `Cl⁺(𝔪)`; orders `NumberFieldOrder`, `Pic O`, conductors | [GlobalNumberFields](../../Completed/GlobalNumberFields/README.md) Layer 2, Layer 11 |
 | Class numbers of imaginary quadratic orders `h(𝒪_f) = h(K) f/[𝒪_K^×:𝒪_f^×] ∏_{p∣f}(1 − χ_D(p)/p)` (the case `F = ℚ` of 3.4); `ζ_K(s) = ζ(s)L(s, χ_D)` for quadratic `K` on `Re s > 1` | [ImaginaryQuadraticClassNumber](../ImaginaryQuadraticClassNumber/README.md) H1.3, H1.4, H2.2 |
 | Intersection numbers on a smooth projective surface, adjunction, Riemann–Roch, Noether's formula `12χ = K² + c₂`, numerical equivalence, Hodge index | [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §§5.9–5.10 |
 | Hodge decomposition, Hodge symmetry `h^{p,q} = h^{q,p}` and `b₁ = 2h^{1,0}` on compact Kähler manifolds; the Kähler metric of a complex submanifold of `ℂPⁿ` | [ComplexKahlerGeometry](../ComplexKahlerGeometry/README.md) K6.1; K7.2 (Fubini–Study) and K6.0 (restriction to complex submanifolds) |
 | Free properly discontinuous holomorphic quotients and descent of maps | [ComplexManifolds](../ComplexManifolds/README.md) Milestone 4 |
 | The one-variable elliptic chart and cusp datum; the compact modular curve `X(1)` | [FuchsianOrbifolds](../FuchsianOrbifolds/README.md) Layers 1 and 3; 6.1 |
-| Toric fans, regular cones, the fan scheme and subdivisions | Tau Ceti `TauCeti/Geometry/Toric/Algebraic` and [AnalyticToricGeometry](../AnalyticToricGeometry/README.md) Layers 0, 2, 3 |
+| Toric fans, regular cones, the fan scheme and subdivisions | Tau Ceti `TauCeti/Geometry/Toric/Algebraic` and [AnalyticToricGeometry](../../Completed/AnalyticToricGeometry/README.md) Layers 0, 2, 3 |
 | Plumbing graphs and their intersection matrices | Tau Ceti `TauCeti.PlumbingGraph` |
 | Total positivity and the unit-square index | Tau Ceti `NumberField.IsTotallyPositive`, `NumberField.units_sq_index_eq` in `TauCeti/NumberTheory/NumberField/Units/ElementaryTwoQuotient.lean` |
 | Reduced irrationals and periodic minus cycles of narrow ideal classes of a real quadratic maximal order, with transport under change of representative | AutomorphicSpectralTheory §4.17a |
 | Geometric Kodaira fibre types, including normalization genera, primitive multiplicities and incidence schemes | NeronModelsAndSemistableAbelianVarietiesPartII §§2.3, 2.5; §5.3 here applies these configurations to divisors without assuming a fibration |
 | Rationality iff q = P₂ = 0 for smooth projective surfaces over an algebraically closed field | NeronModelsAndSemistableAbelianVarietiesPartII §6.1 |
+| The plurigenera, `p_g`, `q = h^{1,0}`, `h¹(𝒪)` and `χ(𝒪)` of a smooth projective surface; their birational invariance; `P_m = 0` (`m ≥ 1`) and `q = 0` for rational surfaces; `h^{1,0} = h¹(𝒪)` in characteristic zero | EllipticSurfacesAndUniruledness Convention 4, §§0.3, 1.2–1.4 (the case `n = 2`, `k = ℂ`) |
+| Projective coherent GAGA, `H^q(X, F) ≅ H^q(X^an, F^an)` for a closed subscheme `X ⊆ ℙ^r_ℂ` and coherent `F`; the comparison `(Ω¹_{X/ℂ})^an ≅ Ω¹_hol(X^an)` of differentials | ComplexComparisonPartII §§C1.9, C5.5 |
 
 ### Not owned here
 
@@ -2045,6 +2068,14 @@ Kähler metrics, decomposition and symmetry; ComplexManifolds Milestone 4 for fr
 quotients; FuchsianOrbifolds Layers 1 and 3 and §6.1 for the one-dimensional charts and X(1).
 Consume NeronModelsAndSemistableAbelianVarietiesPartII §6.1 for the Castelnuovo–Zariski
 rationality criterion over an algebraically closed field. Consume
+EllipticSurfacesAndUniruledness Convention 4 and §0.3 for the plurigenera, `p_g`, `q = h^{1,0}`
+and `h¹(𝒪)` of a smooth projective surface, §1.2 for the birational invariance of the plurigenera
+and of `q = h^{1,0}`, §1.3 for `P_m = 0` (`m ≥ 1`) and `q = 0` on rational surfaces and §1.4
+for the birational invariance of `h¹(𝒪)`, `p_g` and `χ(𝒪)`, all in the case `n = 2`, `k = ℂ`.
+Consume
+ComplexComparisonPartII §§C1.9 and C5.5 for projective coherent GAGA and for the comparison
+`(Ω¹_{X/ℂ})^an ≅ Ω¹_hol(X^an)`, which make the invariants of convention 10 dimensions of
+holomorphic forms and of analytic coherent cohomology on `X(Γ)^an`. Consume
 HilbertModularVarietiesAndShimuraCurves §§H0.3, H1.1, H1.10 and H5.2 for polarization modules,
 complex moduli and the tame-level comparison. Generic toric charts come from
 AnalyticToricGeometry Layers 0, 2–3. These inputs retain their own hypotheses.

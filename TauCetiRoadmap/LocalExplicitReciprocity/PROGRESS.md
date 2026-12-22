@@ -1,0 +1,12 @@
+# Progress log: LocalExplicitReciprocity
+
+An append-only record of what landed on the LocalExplicitReciprocity roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ed52f79a35ece5fbf37c150f312687dcf643211a","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#16473"],"roadmap":"LocalExplicitReciprocity","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+## LocalExplicitReciprocity: 2026-12-18 to 2026-12-19 (`ed52f79` to `9c8134d`)
+
+The first piece of this roadmap is in place: the [Galois symbol](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/GaloisSymbol.html#TauCeti.galoisSymbol) `K_hᴹ(K) → Hʰ(G_K, μₙ^{⊗h})`, which sends a Milnor symbol `{a₀, …, a_{h-1}}` to the ordered cup product of the Kummer classes, parenthesised from the left (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/16473). It is the symbol map that §LER.2.1 cups with the frame coefficients. The key input is Tate's [Steinberg relation on continuous cohomology](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/Steinberg.html#TauCeti.cup_kummerMapCanonical_eq_zero_of_add_eq_one): `(a) ⌣ (b) = 0` whenever `a + b = 1`, for any equivariant pairing out of `μₙ × μₙ`. From it follows that the [ordered Kummer cup product](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/GaloisSymbol.html#TauCeti.kummerCupProduct) is additive in each entry and vanishes when two neighbouring entries sum to one. It is also `n`-torsion in positive degree, so the symbol factors through [`K_hᴹ(K)/n`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/GaloisSymbol.html#TauCeti.galoisSymbolMod).
+
+Underneath is coefficient infrastructure: the [diagonal tensor power](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Tensor/Power.html#TauCeti.DiagonalTensorPower) `M^{⊗h}` of a discrete `G`-module, its concatenation and append-a-factor pairings as coefficient pairings for continuous cohomology, and the associativity of appending two degree-one classes. The symbol is defined for a single field. Its compatibility with the Milnor transfer and Galois corestriction, the other half of §LER.2.1's symbol step, has not been proved, and nothing yet touches the period rings of Layer LER.1.

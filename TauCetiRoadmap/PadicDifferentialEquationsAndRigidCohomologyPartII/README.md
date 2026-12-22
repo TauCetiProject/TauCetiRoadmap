@@ -714,7 +714,7 @@ kernel induction with the pure-target slope detection of their Lemma 5.7, whose 
 comparison.
 
 *Needs:* MS.1.4; PadicDifferentialEquationsAndRigidCohomology §RD.5.4 and
-`gap:dejong-disc-robba-submodules`.
+§RD.5.118.
 
 **Checks.**
 
@@ -879,7 +879,7 @@ For the logarithmic module over `E†`: one PBQ step, bounded logarithmic soluti
 
 MS.0; PadicDifferentialEquationsAndRigidCohomology §§RD.0.1, RD.0.17, RD.0.35, RD.1.32, RD.1.41,
 RD.2.22, RD.2.28, RD.5.4, and `gap:extended-log-robba-growth` (MS.1.6, MS.1.7) and
-`gap:dejong-disc-robba-submodules` (MS.1.5).
+§RD.5.118 (MS.1.5).
 
 ## Layer MS.2: PBQ objects on curves
 
@@ -1094,19 +1094,35 @@ filtration identifies the isoclinic quotients globally.
 Let `p ≡ 1 mod 4`, `K = ℚ_p` with `σ = id` and `q = p`, `C = P¹_(𝔽_p) ∖ {0, 1, ∞}`, `L†` the rank-two
 overconvergent F-isocrystal `H¹` of the Legendre family `y² = x(x − 1)(x − z)`, `χ` the quadratic
 character of the double cover `w² = z(z − 1)`, and `π_p` the unit root of `y² = x³ − x` for a fixed
-embedding `ℚ̄ ⊂ ℚ̄_p`. Prove that
+embedding `ℚ̄ ⊂ ℚ̄_p`. Prove that `H⁰_rig(C, L†(χ)) = 0`, that `H¹_(c,rig)(C, L†(χ)) → H¹_rig(C, L†(χ))`
+is an isomorphism of two-dimensional spaces on which `det(1 − tF) = (1 − π_p² t)(1 − (p²/π_p²) t)`, so
+of Frobenius slopes 0 and 2, that `Ext¹(O(π_p²), L†(χ))` in F-`Isoc†(C)`, where `O(π_p²)` is the
+constant line with Frobenius `π_p²`, is isomorphic to the `π_p²`-eigenspace of Frobenius on
+`H¹_rig(C, L†(χ))`, which is one-dimensional, so that
 there is a nonsplit extension `0 → L†(χ) → M† → O(π_p²) → 0` of overconvergent F-isocrystals on `C`,
-where `O(π_p²)` is the constant line with Frobenius `π_p²`, and that its PBQ filtration is
-`L†(χ) ⊂ M†` with grades of generic maximal slopes 1 and 0 (Tsuzuki §3.9, pp. 21–22).
+and that its PBQ filtration is
+`L†(χ) ⊂ M†` with grades of generic maximal slopes 1 and 0 (Tsuzuki §3.9, p. 21).
 
-Proof route. The space `H¹_rig(C, L†(χ))` has Frobenius slopes 0 and 2 for `p ≡ 1 mod 4`, the slope-zero
-eigenvalue being `π_p²`, and the `π_p²`-eigenspace of Frobenius on it, the Frobenius-fixed part of
-`H¹_rig(C, L†(χ) ⊗ O(π_p²)^∨)`, is one-dimensional and classifies the extensions
-(`gap:legendre-kummer-extension`). `L†(χ)` is irreducible with generic maximal slope 1 and the
+Proof route. At `0` and `1` the Legendre object has unipotent local monodromy and `χ` has exponent
+`1/2`; at `∞` the Legendre object has `−1` times a unipotent monodromy and `χ` is unramified. So the
+local monodromy of `L†(χ)` (§RD.6.51) is tame with no nonzero invariants or coinvariants at `0`, `1`,
+`∞`, the exact sequence of §RD.5.46 gives `H⁰_rig = H²_(c,rig) = 0` and `H¹_(c,rig) ≅ H¹_rig`, and
+§RD.6.55, with no Swan term, gives the Euler characteristic `2·(1 − 2) = −2`. At `z ∈ C(𝔽_(p^n))` the
+trace of `F^n` on the fibre of `L†(χ)` is
+`φ(z(z − 1))·a_z`, with `φ` the quadratic character of `𝔽_(p^n)` (§RD.6.47 for `a = 1/2`, pulled back
+along `z ↦ z(z − 1)`) and `a_z = −Σ_x φ(x(x − 1)(x − z))` the trace on `H¹` of the Legendre curve; so the
+trace formula (§RD.6.23) gives `Tr(F^n | H¹_(c,rig)) = Σ_(x,z) φ(z(z − 1)x(x − 1)(x − z))`, which is
+`p^(2n)` less than the number of `𝔽_(p^n)`-points of the affine surface `y² = z(z − 1)x(x − 1)(x − z)`,
+whose minimal desingularised completion is a singular K3 surface with
+complex multiplication by `ℚ(√−1)`; its zeta function gives the stated determinant (Tsuzuki §3.9,
+p. 21). For `N = L†(χ) ⊗ O(π_p²)^∨`, the cone of `F − 1` on the de Rham complex of `N` over the dagger
+algebra of `C` (§§RD.3.29, RD.4.24) gives `0 → H⁰_rig(C, N)_F → Ext¹ → H¹_rig(C, N)^(F=1) → 0`; the
+first term vanishes, and `H¹_rig(C, N)^(F=1)` is the `π_p²`-eigenspace, a line because
+`π_p² ≠ p²/π_p²`. `L†(χ)` is irreducible with generic maximal slope 1 and the
 quotient has slope 0, so by MS.2.4–MS.2.5 the filtration has these two steps.
 
-*Needs:* MS.2.4; MS.2.5; PadicDifferentialEquationsAndRigidCohomology §RD.6.47 and
-`gap:legendre-kummer-extension`.
+*Needs:* MS.2.4; MS.2.5; PadicDifferentialEquationsAndRigidCohomology §§RD.3.29, RD.4.24, RD.5.46,
+RD.6.23, RD.6.47, RD.6.51, RD.6.55.
 
 **Checks.**
 
@@ -1117,6 +1133,11 @@ quotient has slope 0, so by MS.2.4–MS.2.5 the filtration has these two steps.
   `O(π_p²)^∨`; reading it in the fixed part of the untwisted `H¹` would give no extension at all.
 - For `p ≡ 3 mod 4` the slopes of `H¹_rig(C, L†(χ))` are 1 and 1, there is no unit-root eigenvalue, and
   the construction gives no extension of a constant unit-root line.
+- Sign of the trace: for `p = 5`, `y² = x³ − x` has 8 points over `𝔽_5`, so `π_5 = −1 ± 2√−1` and
+  `π_5² + 25/π_5² = −6`, and `Σ_(x,z∈𝔽_5) φ(z(z − 1)x(x − 1)(x − z)) = −6` as well; the trace formula read
+  without its sign on `H¹_c` would give `+6`. For `p = 3` the sum is 0 over `𝔽_3` and 18 over `𝔽_9`,
+  so the eigenvalues have sum 0 and sum of squares 18: they are `3` and `−3`, both of slope 1, and
+  `det(1 − tF) = 1 − 9t²`; eigenvalues `±3√−1` would give `−18` over `𝔽_9`.
 - The extension does not contradict MS.4.5: there the rank-two splitting statement concerns rank-two
   extensions with the larger slope in the subobject; here the total rank is three.
 
@@ -1209,8 +1230,8 @@ filtration of MS.2.9 and no overconvergent structure.
 
 MS.0, MS.1; PadicDifferentialEquationsAndRigidCohomology §§RD.0.17, RD.0.37, RD.0.38, RD.1.40,
 RD.1.44, RD.3.15, RD.3.22, RD.3.29, RD.3.32, RD.3.33, RD.3.34, RD.3.37–RD.3.41, RD.3.45, RD.5.4, RD.5.8,
-RD.5.8c, RD.5.112, RD.6.47 and `gap:unit-root-correspondence-perfect-base` (MS.2.3,
-MS.2.9) and `gap:legendre-kummer-extension` (MS.2.8); RigidAnalyticGeometry Layer 5; AlgebraicCurves
+RD.5.8c, RD.5.112, RD.6.47, and RD.4.24, RD.5.46, RD.6.23, RD.6.51, RD.6.55 (MS.2.8), and
+`gap:unit-root-correspondence-perfect-base` (MS.2.3, MS.2.9); RigidAnalyticGeometry Layer 5; AlgebraicCurves
 Layer 12; Mathlib `MaximalSpectrum.iInf_localization_eq_bot`.
 
 ## Layer MS.3: Saturation
@@ -2285,6 +2306,16 @@ MS.6.5, on a finite model over some `L ⊇ K_α`, has `|ι(·)| = q^(nw/2)` (Tsu
 characteristic polynomial of that fibre does not depend on `L`, so neither does the condition. Weights
 are real: integrality would exclude constant twists.
 
+(c) Let `X` be separated of finite type over `𝔽_q`, `w` real, and `E` an overconvergent `L`-`F_q`-isocrystal
+on `X` that is **`ι`-mixed of weight `≤ w`** (each eigenvalue above has `|ι(·)| = q^(n(w+j)/2)` for an
+integer `j ≤ 0`, the integral excess of §RD.6.28) and
+**`ι`-realizable**: a direct summand, among objects with `L`-structure, of one whose coefficient
+Frobenius fibres all have characteristic polynomials with coefficients sent into `ℝ` by `ι`. Prove that
+every eigenvalue of the `L`-linear Frobenius on `Hⁱ_(c,rig)(X, E)` (MS.6.6) has `|ι(·)| ≤ q^((w+i)/2)`,
+and that an `E` that is `ι`-pure of weight `w` is `ι`-realizable when `L` contains a `c` with
+`ι(c) = q^w`, through `E ⊕ (E^∨ ⊗_L L_c)`, with `E^∨` the `L`-dual and `L_c` the constant `L`-line with
+Frobenius `c` (Tsuzuki, proof of Proposition 7.15(1), p. 35, applies this bound).
+
 (a) Choose a finite model of `M†` over `L` that stays irreducible after every finite extension of `L`
 (MS.6.5) and apply `gap:irreducible-iota-purity` to it, with its `L`-structure. Its
 `L`-linear Frobenius `F_x` at a closed point `x` of degree `n` (§RD.6.2) has the eigenvalues of `F^n`
@@ -2297,8 +2328,24 @@ points. Its conclusion, that the restriction to the curve stays irreducible afte
 of `L`, is irreducibility of the restriction in the `Q̄_p`-category (MS.6.5), so the curve witnesses
 `LC_(Q̄_p)` at each of the points.
 
-*Needs:* MS.6.1; MS.6.5; PadicDifferentialEquationsAndRigidCohomology §§RD.6.2, RD.6.28, RD.6.59,
-RD.6.82 and
+(c) Let `f` be the residue degree of `L/K` and `K_f ⊆ L` the unramified extension of `K` of degree `f`.
+The pullback `π^*_f E` of MS.6.5 to `X_f`, with its `q^f`-Frobenius, is an overconvergent F-isocrystal
+over `K_f` with a `K_f`-linear `L`-structure. As `L` has the residue field `𝔽_(q^f)` of `K_f`, the
+idempotent of the multiplication `L ⊗_(K_f) L → L` cuts out of its scalar extension to `L` (§RD.4.31) an
+overconvergent F-isocrystal on `X_f/L` with `σ_L = id`: `π^*_f E` with its own `L`-action, whose rigid
+cohomology over `L` is that over `K_f` with its `L`-action. By §RD.6.21, cut down by the
+projector of MS.6.5, `Hⁱ_(c,rig)(X_f/L, π^*_f E)` is `Hⁱ_(c,rig)(X, E)` with the `L`-linear `F^f`. A
+closed point of `X_f` of degree `m` over a point `α` of `X` of degree `n` has the Frobenius eigenvalues
+`β^(fm/n)`, for `β` those of `F^n` on the coefficient fibre at `α` (§RD.6.2), and
+`|ι(β^(fm/n))| = (q^f)^(m(w+j)/2)` with the integer `j` of `β`; so `π^*_f E` is `ι`-mixed of
+weight `≤ w` for `q^f` (§RD.6.28) and `ι`-realizable (§RD.6.57), applying the same to the `ι`-real object
+containing `E`, since a multiset closed under complex conjugation through `ι` stays so under powers.
+§RD.6.85(a), over `𝔽_(q^f)` and `L`, gives `|ι(γ^f)| ≤ q^(f(w+i)/2)` for each eigenvalue `γ` of `F` on
+`Hⁱ_(c,rig)(X, E)`. In the pure case `E^∨ ⊗_L L_c` has the fibre eigenvalues `c^n/β` at a point of
+degree `n`, and `ι(c^n/β) = q^(nw)/ι(β)` is the complex conjugate of `ι(β)`, as in §RD.6.57.
+
+*Needs:* MS.6.1; MS.6.5; MS.6.6; PadicDifferentialEquationsAndRigidCohomology §§RD.4.31, RD.6.2,
+RD.6.21, RD.6.28, RD.6.57, RD.6.59, RD.6.82, RD.6.85 and
 `gap:irreducible-iota-purity` and `gap:lefschetz-curves-irreducibility`.
 
 API:
@@ -2344,7 +2391,7 @@ coefficient Frobenius fibres `M_(α,L)` and `N_(α,L)` of MS.6.5 are isomorphic 
 
 Proof route. The fibre hypothesis makes `N†^∨ ⊗ M†` pure of weight 0 and gives
 `L(U, M†^∨ ⊗ N†, t) = L(U, M†^∨ ⊗ M†, t)`. By duality (MS.6.6), `H^(2d)_c(U, M†^∨ ⊗ M†)` contains the
-eigenvalue `q^d` coming from the identity in `H⁰(U, End M†)`; coefficient-linear Weil II gives weights
+eigenvalue `q^d` coming from the identity in `H⁰(U, End M†)`; coefficient-linear Weil II (MS.6.9(c)) gives weights
 `≤ j < 2d` on `H^j_c` for `j < 2d`. It applies with `w = 0` to `M†^∨ ⊗ M†` and `M†^∨ ⊗ N†` on `U`: at a
 closed point of `U` their fibre eigenvalues are the quotients `a/b` of fibre eigenvalues of `M†`, with
 `|ι(a/b)| = 1` by the weight-zero purity, and they come with `b/a`, whose image under `ι` is the
@@ -2355,8 +2402,8 @@ a nonzero Frobenius-fixed vector: a nonzero morphism `N†|_U → M†|_U`, whic
 dense-open full faithfulness and is an isomorphism by irreducibility. This replaces a general
 Chebotarev theorem for `Q̄_p`-objects.
 
-*Needs:* MS.6.5; MS.6.6; PadicDifferentialEquationsAndRigidCohomology §§RD.5.112, RD.6.28, RD.6.57
-and `gap:coefficient-linear-weil-ii`.
+*Needs:* MS.6.5; MS.6.6; MS.6.9; PadicDifferentialEquationsAndRigidCohomology §§RD.5.112, RD.6.28,
+RD.6.57.
 
 **Checks.**
 
@@ -2365,7 +2412,7 @@ and `gap:coefficient-linear-weil-ii`.
   `L`-functions `(1 − a t)⁻¹`, `(1 − b t)⁻¹` differ; the hypothesis fails, consistently with `N† ≇ M†`.
 - Purity cannot be dropped from the method: without weights a factor of `H^j_c` with `j < 2d` could
   cancel the pole.
-- The realizability hypothesis of `gap:coefficient-linear-weil-ii` is not automatic, and the pure case meets it:
+- The realizability hypothesis of MS.6.9(c) is not automatic, and the pure case meets it:
   on `X = Spec 𝔽_q` the `L`-line `E` with Frobenius `a`, `ι(a) = 2i`, is pure of the weight `w` with
   `q^w = 4`, but its characteristic polynomial `1 − a·t` is not sent to a real polynomial; with
   `ι(c) = 4`, `E ⊕ (E^∨ ⊗_L L_c)` has eigenvalues `a` and `c/a`, `ι(c/a) = −2i`, and characteristic
@@ -2475,8 +2522,8 @@ total trace 2 while the unprojected unit gives 4.
 
 MS.2, MS.3, MS.4; PadicDifferentialEquationsAndRigidCohomology §§RD.0.17, RD.3.19, RD.3.25, RD.3.37,
 RD.3.47, RD.4.19, RD.5.8, RD.5.8c, RD.5.89, RD.5.112, RD.6.2, RD.6.4, RD.6.23, RD.6.28, RD.6.57, RD.6.59,
-RD.6.82 and `gap:irreducible-iota-purity`, `gap:lefschetz-curves-irreducibility` (MS.6.9) and
-`gap:coefficient-linear-weil-ii` (MS.6.10); Mathlib `Representation.averageMap`,
+RD.6.82, and RD.4.31, RD.6.21, RD.6.85 (MS.6.9(c)), and `gap:irreducible-iota-purity`,
+`gap:lefschetz-curves-irreducibility` (MS.6.9); Mathlib `Representation.averageMap`,
 `Representation.averageMap_invariant`, `Representation.averageMap_id`, `LinearMap.trace`,
 `LinearMap.trace_one`.
 
@@ -2625,7 +2672,7 @@ graded recovery, the specified-map theorem and its dual; dagger hulls, the minim
 reductions, the generic minimal slope property over D'Addezio's generic field, the étale affine-line
 reduction and the curve proof; the docile Lefschetz full-faithfulness theorem; the Lefschetz condition
 and its rank consequences; overconvergent `L`-`F_q`-isocrystals and the `Q̄_p`-coefficient category
-(Tsuzuki §§7.1–7.3 and Appendix B), their coefficient-linear trace formula, the projected trace
+(Tsuzuki §§7.1–7.3 and Appendix B), their coefficient-linear trace formula and Weil II, the projected trace
 average, the fibrewise isomorphism criterion and the finite-field theorems.
 
 **Imported from PadicDifferentialEquationsAndRigidCohomology, by section.** The Laurent, Robba, Amice
@@ -2645,10 +2692,14 @@ restriction functor, Dwork–Berthelot overconvergence, the affine dagger-algebr
 the dense-open slope filtration (§§RD.3.16, RD.3.22, RD.3.25, RD.3.29, RD.3.31, RD.3.32, RD.3.33,
 RD.3.34, RD.3.37, RD.3.40, RD.3.41, RD.3.43, RD.3.44, RD.3.45, RD.3.47); local and global full
 faithfulness, étale descent for overconvergent F-isocrystals on smooth `X`, and dense-open restriction
-(§§RD.5.4, RD.5.8, RD.5.8c, RD.5.112); Kedlaya's finite étale maps to affine space (§RD.5.7); docile
+(§§RD.5.4, RD.5.8, RD.5.8c, RD.5.112); de Jong's descent of saturated `(φ,∇)`-submodules from `E†`
+to `K[[t]]₀` (§RD.5.118); Kedlaya's finite étale maps to affine space (§RD.5.7); docile
 objects and logarithmic extension (§§RD.5.100, RD.5.103); Poincaré duality (§RD.5.89); closed-point
 Frobenius, `L`-functions, the trace formula, `ι`-weights and constant twists (§§RD.6.2, RD.6.4,
-RD.6.23, RD.6.28, RD.6.57, RD.6.59, RD.6.82). The nine further statements this roadmap needs from
+RD.6.23, RD.6.28, RD.6.57, RD.6.59, RD.6.82); the Monsky–Washnitzer comparison, Crew's duality on
+curves, local monodromy and the Euler characteristic formula, used in MS.2.8 (§§RD.4.24, RD.5.46,
+RD.6.51, RD.6.55); base change to `𝔽_(q^r)` and Kedlaya's Weil II, applied over the coefficient
+field in MS.6.9(c) (§§RD.4.31, RD.6.21, RD.6.85). The six further statements this roadmap needs from
 that roadmap are stated in full as supplier contracts in its supplier subsection below and cited by
 their names, such as `gap:extended-log-robba-growth`; none of them is rebuilt here.
 
@@ -2803,6 +2854,10 @@ The sections are consumed with their stated hypotheses:
 - §RD.5.4, §RD.5.8, §RD.5.112: full faithfulness of `F-Isoc†(k((t))) → F-Isoc(k((t)))`; Kedlaya's
   full faithfulness for smooth `X` over any field `k` of characteristic `p`; restriction to a dense
   open is fully faithful and, in the overconvergent case, closed under subquotients.
+- §RD.5.118: for a `(φ,∇)`-module `M` over `K[[t]]₀` with `k` perfect, every saturated
+  `(φ,∇)`-submodule of `E† ⊗ M` is `E† ⊗ N` for a unique saturated `(φ,∇)`-submodule `N ⊆ M` with
+  finite free quotient (de Jong 1998, Proposition 6.4, as used in Chiarellotto–Tsuzuki, proof of
+  Lemma 5.7, and Ohkubo, Theorem 12.7); used in MS.1.5.
 - §RD.5.8c: étale descent for overconvergent F-isocrystals with Frobenius structures on a smooth
   separated `k`-scheme `X` of finite type: pullback along an étale surjective `Y → X` is an
   equivalence onto objects on `Y` with descent data, and for `Y → X` étale, dominant and separated a
@@ -2825,28 +2880,29 @@ The sections are consumed with their stated hypotheses:
   structures, for overconvergent and for convergent objects (MS.2.9).
 - §RD.4.19: the excision sequence for compact-support rigid cohomology, used in MS.6.6.
 - §RD.6.42, §RD.6.47: the Dwork and Kummer F-isocrystals, used in the Checks of MS.5.8 and in MS.2.8.
-- §RD.0.34, §RD.2.25, §RD.2.26, §RD.3.48, §RD.6.61, §RD.6.77, §RD.6.85: the extended Robba ring,
+- §RD.4.24, §RD.5.46, §RD.6.51, §RD.6.55: the Monsky–Washnitzer comparison with coefficients, Crew's
+  finiteness and duality on curves with its exact sequence of local terms, local monodromy and Swan
+  conductors, and the Grothendieck–Ogg–Shafarevich formula, used in MS.2.8.
+- §RD.4.31, §RD.6.21, §RD.6.85: base change of rigid cohomology along a finite extension of the
+  coefficient field and to `𝔽_(q^r)`, and Kedlaya's Weil II for
+  `ι`-realizable objects over any `K` with residue field `𝔽_q` and `σ_K = id`, applied in MS.6.9(c) over
+  the coefficient field `L` and `𝔽_(q^f)`.
+- §RD.0.34, §RD.2.25, §RD.2.26, §RD.3.48, §RD.6.61, §RD.6.77: the extended Robba ring,
   the Fontaine–Katz equivalence over the residue field `k((t))` and its finite-local-monodromy form
   over `E†`, the Katz–Crew correspondence with
-  `ℚ_q`-coefficients, its finite-field form, purity of constituents of `ι`-real objects on curves, and
-  Weil II with `K`-linear Frobenius. They are the statements that the supplier contracts below extend;
+  `ℚ_q`-coefficients, its finite-field form, and purity of constituents of `ι`-real objects on curves.
+  They are the statements that the supplier contracts below extend;
   this roadmap uses only the extensions.
 
 What PadicDifferentialEquationsAndRigidCohomology must provide (gap:extended-log-robba-growth): the logarithmic extension `R̃_log = R̃[log u]` of the extended Robba ring of §RD.0.34 with a Frobenius-equivariant injective extension of the embedding `R_log → R̃_log` of §RD.2.28, injectivity of `R̃^bd ⊗_(R^bd) R_log → R̃_log`, log-growth filtrations on `R`, `R_log`, `R̃` and `R̃_log` compatible with this embedding, and the theorem that a nonzero Frobenius eigenvector of slope `λ` in `R̃_log` has slope `λ ≥ 0` and is exactly of log-growth `λ` (Ohkubo, Lemmas 1.12–1.15, 2.10–2.14).
 
-What PadicDifferentialEquationsAndRigidCohomology must provide (gap:dejong-disc-robba-submodules): for a `(φ,∇)`-module `M` over `K[[t]]₀` with `k` perfect, every saturated `(φ,∇)`-submodule of `E† ⊗ M` is `E† ⊗ N` for a unique saturated `(φ,∇)`-submodule `N ⊆ M` with finite free quotient (de Jong 1998, Proposition 6.4, as used in Chiarellotto–Tsuzuki, proof of Lemma 5.7, and Ohkubo, Theorem 12.7).
-
 What PadicDifferentialEquationsAndRigidCohomology must provide (gap:unit-root-correspondence-perfect-base): for a perfect field `k` containing `𝔽_q`, `K` with `K^σ ⊗_(W(𝔽_q)) W(k) ≅ K` and `σ = id ⊗ Frob_q`, and a smooth connected curve `C` over `k` with smooth completion `C̄`: (a) an equivalence between unit-root convergent F-isocrystals on `C/K` and continuous `K^σ`-representations of `π_1(C)`, under which overconvergence corresponds to finite local monodromy at the points of `C̄ ∖ C` (Tsuzuki 1998, Theorems 4.2.6 and 7.2.3), extending §RD.3.48 beyond `ℚ_q`-coefficients and §RD.6.61 beyond finite fields; (b) for affine `C` with a smooth lift `A_C` over `O_K`, a `q`-Frobenius lift on its weak completion and `E_η` the `p`-adic completion of the localisation of `A_C` at `πA_C` with `π` inverted (residue field `k(C)`), an equivalence between unit-root `(φ,∇)`-modules over `E_η` and continuous `K^σ`-representations of `Gal(k(C)^sep/k(C))` (Katz's correspondence at the generic point, as used in Tsuzuki 2019, proof of Lemma 3.32, p. 19), compatible at every closed point `α` of `C̄` with restriction to a decomposition group and with the equivalence of §RD.2.25 over the Amice field `E_α` in a local coordinate `x_α`; under it, for `α ∈ C` the module over `E_α` is realised by a `(φ,∇)`-module over `K_α[[x_α]]₀` exactly when the representation is unramified at `α`, for `α ∈ C̄ ∖ C` it descends to `E†_α` exactly when inertia at `α` acts through a finite quotient (§RD.2.26), and the generic module of a unit-root convergent F-isocrystal on `C` corresponds to the restriction to `Gal(k(C)^sep/k(C))` of its representation in (a); this extends §RD.2.25 from the residue field `k((t))` to the function field `k(C)`.
-
-What PadicDifferentialEquationsAndRigidCohomology must provide (gap:legendre-kummer-extension): for `p ≡ 1 mod 4`, `K = ℚ_p`, `σ = id`, `q = p`, `C = P¹_(𝔽_p) ∖ {0, 1, ∞}`, `L†` the rank-two `H¹` of the Legendre family and `χ` the quadratic character of `w² = z(z − 1)`, the space `H¹_rig(C, L†(χ))` is two-dimensional with Frobenius slopes 0 and 2, its unit-root eigenvalue is `π_p²` for the unit root `π_p` of `y² = x³ − x`, and extensions of the constant line `O(π_p²)` by `L†(χ)` in F-`Isoc†(C)` are classified by the `π_p²`-eigenspace of Frobenius on `H¹_rig(C, L†(χ))`, equivalently by `H¹_rig(C, L†(χ) ⊗ O(π_p²)^∨)^(F=1)` (the `H⁰` of this twist vanishes, `L†(χ)` being irreducible of rank two), which is one-dimensional (Tsuzuki §3.9, pp. 21–22).
 
 What PadicDifferentialEquationsAndRigidCohomology must provide (gap:irreducible-iota-purity): for every smooth connected `X` over `𝔽_q`, `K` with residue field `𝔽_q` and `σ_K = id`, every finite extension `L ⊂ K^alg` of `K`, every overconvergent F-isocrystal `M` on `X/K` with a `K`-algebra map `L → End(M)` whose scalar extension `M ⊗_L L′` is irreducible among objects with `L′`-structure for every finite extension `L′ ⊂ K^alg` of `L`, and every field embedding `ι : K^alg → ℂ`, there is a real `w` such that at every closed point `x` of `X`, of degree `d`, every eigenvalue in `K^alg` of the Frobenius `F_x` of §RD.6.2, taken as an `L`-linear endomorphism of the fibre `M_x`, has `|ι(·)| = q^(wd/2)` (Abe–Esnault, Theorem 2.7 and its proof, p. 13, in their `Q̄_p`-coefficient category of §1.1, p. 4: the theorem states that every object is `ι`-mixed, its proof shows that each irreducible object is `ι`-pure, and the proof of their Theorem 3.10, p. 17, uses it in that form; Tsuzuki, Definition 7.14, p. 34, and Theorem 7.18, p. 37, which states the purity); this is the purity predicate of §RD.6.28 for the `L`-linear Frobenius, the counterpart of §RD.6.77 on smooth `X` of any dimension for objects that stay irreducible after every coefficient extension, and it asserts nothing of the `K`-object obtained by forgetting `L`, which need not be `ι`-pure.
 
 What PadicDifferentialEquationsAndRigidCohomology must provide (gap:lefschetz-curves-irreducibility): for smooth connected `X` over `𝔽_q`, a finite extension `L ⊂ K^alg` of `K`, an overconvergent F-isocrystal `M` on `X/K` with a `K`-algebra map `L → End(M)` whose scalar extension `M ⊗_L L′` is irreducible among objects with `L′`-structure for every finite extension `L′ ⊂ K^alg` of `L`, and a finite set `S` of closed points of `X`, there is a smooth irreducible curve `C` over `𝔽_q` with a morphism `C → X` and a `k(α)`-rational point of `C` over each `α ∈ S` such that `M|_C ⊗_L L′` is irreducible among objects with `L′`-structure for every such `L′` (Abe–Esnault, Theorem 3.10, p. 17, in their `Q̄_p`-coefficient category of §1.1, p. 4).
 
-What PadicDifferentialEquationsAndRigidCohomology must provide (gap:docile-curve-restriction): for a smooth connected projective `X̄` of dimension at least 2 over a perfect field `k`, a strict normal crossings divisor `Z`, `X = X̄ ∖ Z` and a smooth curve `C̄` that is a complete intersection of ample divisors in good position with respect to `Z`, restriction `H⁰(X, E) → H⁰(C̄ ∩ X, E|)` is an isomorphism for every overconvergent isocrystal `E` on `X` with unipotent monodromy along `Z` (Abe–Esnault, Corollary 2.4 with Remark 2.5).
-
-What PadicDifferentialEquationsAndRigidCohomology must provide (gap:coefficient-linear-weil-ii): for a separated scheme `X` of finite type over `𝔽_q`, `K` with residue field `𝔽_q` and `σ_K = id`, a finite extension `L ⊂ K^alg` of `K`, a field isomorphism `ι : K^alg → ℂ`, a real `w`, and an overconvergent F-isocrystal `E` on `X/K` with a `K`-algebra map `L → End(E)` that is `ι`-realizable for the `L`-linear Frobenius (a direct summand, among objects with `L`-structure, of one whose `L`-linear Frobenius at every closed point has a characteristic polynomial with coefficients sent into `ℝ` by `ι`) and `ι`-mixed of weight `≤ w` for the `L`-linear Frobenius (at a closed point of degree `d` every eigenvalue has `|ι(·)| ≤ q^(wd/2)`), each `Hⁱ_(c,rig)(X, E)` with its `L`-linear Frobenius is `ι`-mixed of weight `≤ w + i` (the coefficient-linear form of §RD.6.85(a), with the realizability hypothesis of §RD.6.57 taken for the `L`-linear Frobenius); an `E` that is `ι`-pure of weight `w` for the `L`-linear Frobenius is so realizable when `L` contains a `c` with `ι(c) = q^w`, through `E ⊕ (E^∨ ⊗_L L_c)` with `E^∨` the `L`-dual and `L_c` the constant `L`-line with Frobenius `c`.
+What PadicDifferentialEquationsAndRigidCohomology must provide (gap:docile-curve-restriction): for a smooth connected projective `X̄` of dimension at least 2 over a perfect field `k`, a strict normal crossings divisor `Z`, `X = X̄ ∖ Z` and a smooth curve `C̄` that is a complete intersection of ample divisors in good position with respect to `Z`, restriction `H⁰(X, E) → H⁰(C̄ ∩ X, E|)` is an isomorphism for every overconvergent isocrystal `E` on `X` with unipotent monodromy along `Z` (Abe–Esnault, Corollary 2.4 with Remark 2.5). §RD.5.119 states this isomorphism for `E` each of whose constituents admits a Frobenius structure for some power of Frobenius, when `C̄ = D_1 ∩ ⋯ ∩ D_{d−1}` for effective ample divisors `D_j` such that every partial intersection `Y_j = D_1 ∩ ⋯ ∩ D_j` is smooth of pure dimension `d − j` with `Z ∩ Y_j` a strict normal crossings divisor of `Y_j`, `d = dim X̄`; this contract is for the rest: the same isomorphism for such `E` under the good-position hypothesis of MS.5.8 (transverse to every stratum of `Z`), without the conditions on the intermediate intersections `Y_j`, `1 ≤ j < d − 1` (there are none when `d = 2`), and for every `E` with a constituent that admits none; MS.5.8, stated for every docile isocrystal, rests on this contract alone and does not use §RD.5.119.
 
 What PadicDifferentialEquationsAndRigidCohomology must provide (gap:dejong-generic-affine-line-comparison): for a perfect field `k`, `K = W(k)[1/p]` and D'Addezio's generic pair of the affine line (`O_E` the `p`-adic completion of `W(k)[t]_(p)`, of residue field `k(t)`, with the Frobenius lift `t ↦ t^p` over the Witt-vector Frobenius; `E = O_E[1/p]`; `E† ⊆ E` the fraction field of the subring of elements converging on some annulus `ρ ≤ |t| < 1`) and the fields `E†_alg ⊆ E_alg` of §RD.1.72, Frobenius-equivariant injective field embeddings `E → E_alg` and `E† → E†_alg`, compatible with the inclusions `E† ⊆ E` and `E†_alg ⊆ E_alg` and inducing `k(t) ⊆ k(t)^alg` on residue fields, and injectivity of the multiplication map `E ⊗_(E†) E†_alg → E_alg` (D'Addezio, proof of Lemma 4.2.7, p. 15, citing Kedlaya, Full faithfulness, Proposition 4.1, which is stated for the complete residue field `k^alg((t))`); this extends §§RD.0.35 and RD.0.53 from a complete residue field to the residue field `k(t)`.
 

@@ -1520,7 +1520,7 @@ treats a torus at a regular value, whose level has finite stabilizers and an orb
 weighted circle actions on `ℂ²` with weights `(k, 1)` and coprime `(k, l)`.
 
 *Needs:* §R3.0; SmoothBundlesConnections §B1.0 and §B1.4; LieGroupoidsPoisson §§G0.0, G3.4, G3.5;
-Orbifolds O1.4, O2, O4.2; Tau Ceti `IsMomentMap.differential_surjective_iff`,
+Orbifolds §1.4, Layer 2, §4.2; Tau Ceti `IsMomentMap.differential_surjective_iff`,
 `TauCeti.regularLevelChartedSpace`.
 
 **Checks.**
@@ -1644,7 +1644,7 @@ p. 8). The locally free application with finite
 isotropy uses the Orbifolds interfaces of §R3.0e. The free proper reduction theorems of §R3.0a–§R3.0c
 and the Fréchet and Sobolev hypotheses of R5 keep their own scope.
 
-*Needs:* §R3.0, §R3.0b, §R3.0e, §R3.1; Orbifolds O1.4, O2.
+*Needs:* §R3.0, §R3.0b, §R3.0e, §R3.1; Orbifolds §1.4, Layer 2.
 
 **Checks.**
 - The circle acting on `ℂ²` by `e^(it)(z₁, z₂)` with `μ = −½(|z₁|² + |z₂|²)` at the singular value `0`: the

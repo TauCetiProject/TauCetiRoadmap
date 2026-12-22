@@ -1,0 +1,12 @@
+# Progress log: OrthogonalPolynomialsOnTheUnitCircle
+
+An append-only record of what landed on the OrthogonalPolynomialsOnTheUnitCircle roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"c638cebd2d4c16b5d3e1ed4cdcae921eab41f710","prs":[60050],"roadmap":"OrthogonalPolynomialsOnTheUnitCircle","to_sha":"a1cd4412025a85f6b77e5ab9b98e126f199a10c2"}-->
+## OrthogonalPolynomialsOnTheUnitCircle: 2026-12-14 to 2026-12-14 (`c638ceb` to `a1cd441`)
+
+The roadmap's first piece of work lays its foundation: the monic orthogonal polynomials of a measure on the unit circle, with their **orthogonality** and **extremal property** (TauCeti#60050). The polynomials [`monicOP`](https://taucetiproject.org/docs/TauCeti/Analysis/OrthogonalPolynomials/UnitCircle/Basic.html#TauCeti.monicOP) come from Gram–Schmidt applied to `1, X, X², …` under the inner product [`polyInner`](https://taucetiproject.org/docs/TauCeti/Analysis/OrthogonalPolynomials/UnitCircle/Basic.html#TauCeti.polyInner) `⟨p, q⟩ = ∫ conj(p z) q z dμ`, which is antilinear in its first argument. The polynomial `Φₙ` is [monic of degree `n` and orthogonal to every lower monomial](https://taucetiproject.org/docs/TauCeti/Analysis/OrthogonalPolynomials/UnitCircle/Basic.html#TauCeti.monicOP_monic_and_orthogonal), and among all monic polynomials of degree `n` it [has the least `L²(μ)` norm](https://taucetiproject.org/docs/TauCeti/Analysis/OrthogonalPolynomials/UnitCircle/Basic.html#TauCeti.polyInner_monicOP_le). As the README intends, no nontriviality is assumed: a `Φₖ` of norm zero vanishes almost everywhere, and a measure of infinite mass simply [gives `Φₙ = Xⁿ`](https://taucetiproject.org/docs/TauCeti/Analysis/OrthogonalPolynomials/UnitCircle/Basic.html#TauCeti.monicOP_eq_X_pow_of_not_isFiniteMeasure).
+
+Around these sit the inner product's sesquilinear API, the identification of `⟨Xʲ, Xᵏ⟩` with [a moment of `μ`](https://taucetiproject.org/docs/TauCeti/Analysis/OrthogonalPolynomials/UnitCircle/Basic.html#TauCeti.polyInner_X_pow_X_pow), pairwise orthogonality of the `Φₙ`, and the expansion of `Xⁿ` in terms of `Φ₀, …, Φₙ`. Section 1.1 also names the normalized arc-length measure and the nontriviality predicate, and neither is in the library yet. Nothing beyond 1.1 exists: the reversed polynomial, the Verblunsky coefficients and the Szegő recursion are still to come.

@@ -62,7 +62,7 @@ One proof route proceeds as follows. Read the two components, the effective PSL�
 
 - At p=5, −1=4=2², so conjugation preserves each component; at p=7, −1=6 is nonsquare, so it exchanges them. These compute the p≡1 and p≡3 mod 4 alternatives.
 
-*Needs:* ModularCurves §5B; `Matrix.ProjGenLinGroup`; `Matrix.ProjGenLinGroup.mk_eq_mk_iff`; ModularCurvesPartII §5.7; ModularCurvesPartII §4.7; ModularCurvesPartII §4.10; ModularCurvesPartII §8.4 (`complexConjugationComparison`); ModularCurvesPartII §§5.7, 5.13, 6.1, 8.5; ModularCurvesPartII §2.3.
+*Needs:* ModularCurves §5.2; `Matrix.ProjGenLinGroup`; `Matrix.ProjGenLinGroup.mk_eq_mk_iff`; ModularCurvesPartII §5.7; ModularCurvesPartII §4.7; ModularCurvesPartII §4.10; ModularCurvesPartII §8.4 (`complexConjugationComparison`); ModularCurvesPartII §§5.7, 5.13, 6.1, 8.5; ModularCurvesPartII §2.3.
 
 ### 0.2 The diagonal quotient surface
 
@@ -863,7 +863,7 @@ One proof route proceeds as follows. Use properness to extend across the finitel
 
 - A degree-q map onto a rational image still reduces to gonality 1; do not assume the original map has degree one.
 
-*Needs:* §0.2; AlgebraicCurves Layer 12; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization; SchemeAndStackFoundations §4.13 (finite normalization of integral curves); SchemeAndStackFoundations §3.5 (section norms and divisors).
+*Needs:* §0.2; AlgebraicCurves Layer 12; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AlgebraicCurves §12G; ResolutionOfSingularitiesCharacteristicZero §6.2 (smooth compactification); SchemeAndStackFoundations §4.13 (finite normalization of integral curves); SchemeAndStackFoundations §3.5 (section norms and divisors).
 
 ### 6.3 The gonality-pencil cycle map
 
@@ -927,7 +927,7 @@ One proof route proceeds as follows. Use finite base change, existence and finit
 
 - A pullback meeting a branch point is normalized; it is not declared étale by the fibre-product notation.
 
-*Needs:* §6.3; §0.2; §6.1; ComplexComparisonPartII C−1.3, gap:finite-group-quotient-analytification; AlgebraicCurves Layer 12; SchemeAndStackFoundations §1.17 and gap:free-locus-and-relative-cycle; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization; SchemeAndStackFoundations §4.13 (finite normalization of integral curves).
+*Needs:* §6.3; §0.2; §6.1; ComplexComparisonPartII C−1.3, gap:finite-group-quotient-analytification; AlgebraicCurves Layer 12; SchemeAndStackFoundations §1.17 and gap:free-locus-and-relative-cycle; AlgebraicCurves §12G; SchemeAndStackFoundations §4.13 (finite normalization of integral curves).
 
 ### 6.5 Weighted projection cycles and nondegeneracy
 
@@ -1055,7 +1055,7 @@ One proof route proceeds as follows. Let H be the actual image. The level-frame 
 
 - An index-two lift of full projective image is explicitly ruled out.
 
-*Needs:* CanonicalModelsAndGonality §§8.2 and 8.6–8.7; ModularCurvesPartII §6.1 (compact analytic–algebraic comparison); ComplexComparisonPartII §C1.9 (rational and meromorphic functions of a smooth proper complex curve); §8.2; §0.1; ModularCurves §5B; ModularCurves §5C; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AbelianSchemesAndArithmeticModuli A3.2; AbelianSchemesAndArithmeticModuli A3.5; AbelianSchemesAndArithmeticModuli A3.7; ModularCurvesPartII §3.9; ModularCurvesPartII §5.16.
+*Needs:* CanonicalModelsAndGonality §§8.2 and 8.6–8.7; ModularCurvesPartII §6.1 (compact analytic–algebraic comparison); ComplexComparisonPartII §C1.9 (rational and meromorphic functions of a smooth proper complex curve); §8.2; §0.1; ModularCurves §5.2; ModularCurves §5.3; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AbelianSchemesAndArithmeticModuli A3.2; AbelianSchemesAndArithmeticModuli A3.5; AbelianSchemesAndArithmeticModuli A3.7; ModularCurvesPartII §3.9; ModularCurvesPartII §5.16.
 
 ### 8.4 An actual full-image representation has no quadratic self-twist
 
@@ -1111,7 +1111,7 @@ One proof route proceeds as follows. Étale-locally choose a full level basis of
 
 - A nontrivial quadratic twist gives a projective torsion identification but need not supply the Ψ required by this constructor.
 
-*Needs:* §0.1; §0.2; ModularCurves §0D; ModularCurves §0E; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; AbelianSchemesAndArithmeticModuli A1.6; AbelianSchemesAndArithmeticModuli A3.2; AbelianSchemesAndArithmeticModuli A3.7; ModularCurvesPartII §5.7; ModularCurvesPartII §3.9; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization.
+*Needs:* §0.1; §0.2; ModularCurves §0.4; ModularCurves §0.5; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; AbelianSchemesAndArithmeticModuli A1.6; AbelianSchemesAndArithmeticModuli A3.2; AbelianSchemesAndArithmeticModuli A3.7; ModularCurvesPartII §5.7; ModularCurvesPartII §3.9; AlgebraicCurves §12G; ResolutionOfSingularitiesCharacteristicZero §6.2 (smooth compactification).
 
 ### 9.2 The rank-one geometric Hom lattice
 
@@ -1125,7 +1125,7 @@ One proof route proceeds as follows. Import finite generation and torsion-freene
 
 - A primitive generator is determined up to sign. If h=af is an isogeny then deg h=a²deg f; if h is cyclic, |a|>1 would put E[|a|]≅(ℤ/|a|)² in its kernel and is impossible, so h=±f.
 
-*Needs:* `WeierstrassCurve.HasGeometricCM`; AbelianSchemesAndArithmeticModuli A6.7; AbelianSchemesAndArithmeticModuli A6.1 and A6.6; AbelianSchemesAndArithmeticModuli A6.25; ModularCurves §0E; ComplexComparisonPartII §§C2.2, C4.1–C4.5; AbelianSchemesAndArithmeticModuli A3.1; AbelianSchemesAndArithmeticModuli A3.5; ModularCurvesPartII §1.2; ModularCurves §2C; SchemeAndStackFoundations §§0.8–0.9; `TauCeti.Isogeny.Hom.degree_zsmul`.
+*Needs:* `WeierstrassCurve.HasGeometricCM`; AbelianSchemesAndArithmeticModuli A6.7; AbelianSchemesAndArithmeticModuli A6.1 and A6.6; AbelianSchemesAndArithmeticModuli A6.25; ModularCurves §0.5; ComplexComparisonPartII §§C2.2, C4.1–C4.5; AbelianSchemesAndArithmeticModuli A3.1; AbelianSchemesAndArithmeticModuli A3.5; ModularCurvesPartII §1.2; ModularCurves §2.3; SchemeAndStackFoundations §§0.8–0.9; `TauCeti.Isogeny.Hom.degree_zsmul`.
 
 ### 9.3 Hecke containment gives a geometric prime-to-p isogeny
 
@@ -1153,7 +1153,7 @@ One proof route proceeds as follows. For σ∈G_K the conjugate isogeny satisfie
 
 - With E′=E, Ψ=[−1] and f=id one has f[p]=−Ψ, a scalar multiple, and f descends, as it must.
 
-*Needs:* §9.2; §9.3; ModularCurves §0E; AbelianSchemesAndArithmeticModuli A6.7; AbelianSchemesAndArithmeticModuli A6.1 and A6.6; AbelianSchemesAndArithmeticModuli A6.34; SchemeAndStackFoundations §0.11; AbelianSchemesAndArithmeticModuli A6.20; `TauCeti.Isogeny.existsUnique_map_eq_iff_galoisFixed`; `TauCeti.Isogeny.Hom.degree_zsmul`.
+*Needs:* §9.2; §9.3; ModularCurves §0.5; AbelianSchemesAndArithmeticModuli A6.7; AbelianSchemesAndArithmeticModuli A6.1 and A6.6; AbelianSchemesAndArithmeticModuli A6.34; SchemeAndStackFoundations §0.11; AbelianSchemesAndArithmeticModuli A6.20; `TauCeti.Isogeny.existsUnique_map_eq_iff_galoisFixed`; `TauCeti.Isogeny.Hom.degree_zsmul`.
 
 ### 9.5 Uniform rigidity over any characteristic-zero k
 
@@ -1167,7 +1167,7 @@ One proof route proceeds as follows. Descend the proper base, the open subset, t
 
 - For the pulled-back ideal I of a fixed H_m, extension to k′ sends I=0 to 0 and I=(1) to (1). Faithful flatness detects vanishing in both directions, so a nonzero ideal cannot become zero after extension; the fixed Hecke containment descends.
 
-*Needs:* §7.5; §9.1; ModularCurves §0E; ComplexComparisonPartII §§C2.2, C4.1–C4.5; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; ModularCurvesPartII §9.13 (projective cyclic boundary correspondence); ModularCurvesPartII §§5.7, 5.13, 6.1, 8.5; SchemeAndStackFoundations §§0.8–0.9.
+*Needs:* §7.5; §9.1; ModularCurves §0.5; ComplexComparisonPartII §§C2.2, C4.1–C4.5; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; ModularCurvesPartII §9.13 (projective cyclic boundary correspondence); ModularCurvesPartII §§5.7, 5.13, 6.1, 8.5; SchemeAndStackFoundations §§0.8–0.9.
 
 ### 9.6 Full linear monodromy over any characteristic-zero k
 
@@ -1183,7 +1183,7 @@ One proof route proceeds as follows. Descend U, a degree-n pencil with n<N, E an
 
 - At N=2 the prime p=229 satisfies 800N=1600<7p=1603, while p=227 gives 7p=1589 and fails that threshold. The determinant-one identity is induced by the identity field automorphism. For a constant elliptic curve over ℂ(t), the Galois image on p-torsion is {I}, which misses the determinant-one matrix [[1,1],[0,1]]; this is excluded by nonconstant j.
 
-*Needs:* §8.3; InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 (characteristic-zero base extension); InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; ModularCurves §0E; SchemeAndStackFoundations §§0.8–0.9; CanonicalModelsAndGonality §§1.1–1.7 and 9.1.
+*Needs:* §8.3; InverseGaloisAndArithmeticFundamentalGroups §IG.1.3 (characteristic-zero base extension); InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; ModularCurves §0.5; SchemeAndStackFoundations §§0.8–0.9; CanonicalModelsAndGonality §§1.1–1.7 and 9.1.
 
 ### 9.7 Geometric Frey–Mazur over the original base
 
@@ -1197,7 +1197,7 @@ One proof route proceeds as follows. Form the nonconstant classifying map, exten
 
 - The theorem assumes actual F_p-local systems and both families are nonisotrivial; it makes no assertion in positive characteristic or over Q at p>17.
 
-*Needs:* §9.1; §9.5; §9.3; §9.4; AbelianSchemesAndArithmeticModuli A1.8, A3.1–A3.5; NeronModelsAndSemistableAbelianVarieties §§1.3, 1.8.
+*Needs:* §9.1; §9.5; §9.3; §9.4; AbelianSchemesAndArithmeticModuli A1.8, A3.1–A3.5; NeronModelsAndSemistableAbelianVarieties §§1.3, 1.8; ResolutionOfSingularitiesCharacteristicZero §6.2 (smooth compactification).
 
 ### 9.8 Equivalent geometric function-field formulation
 
@@ -1215,7 +1215,7 @@ One proof route proceeds as follows. An elliptic curve and a morphism of finite 
 
 - For K=ℂ(t), N=2 and the Legendre curve y²=x(x−1)(x−t), j=256(1−t+t²)³/(t²(1−t)²) is nonconstant and gonality is 1<2. Taking E′=E and the identity torsion isomorphism gives the identity K-isogeny of degree 1; at the zero torsion point both equivariance sides are 0.
 
-*Needs:* §9.7; AbelianSchemesAndArithmeticModuli A1.8, A3.1–A3.5; NeronModelsAndSemistableAbelianVarieties §§1.3, 1.8; ModularCurves §0D; ModularCurves §0E; AlgebraicCurves Layer 12; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; AbelianSchemesAndArithmeticModuli A1.6; AbelianSchemesAndArithmeticModuli A3.1; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization.
+*Needs:* §9.7; AbelianSchemesAndArithmeticModuli A1.8, A3.1–A3.5; NeronModelsAndSemistableAbelianVarieties §§1.3, 1.8; ModularCurves §0.4; ModularCurves §0.5; AlgebraicCurves Layer 12; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; AbelianSchemesAndArithmeticModuli A1.6; AbelianSchemesAndArithmeticModuli A3.1; AlgebraicCurves §12G.
 
 ### Examples
 
@@ -1251,7 +1251,7 @@ One proof route proceeds as follows. Apply the imported genus-zero and genus-one
 
 - A constant map from an elliptic curve does not produce an integral elliptic image curve.
 
-*Needs:* §9.5; §7.5; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AlgebraicCurves Layer 12; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization; SchemeAndStackFoundations §4.13 (finite normalization of integral curves).
+*Needs:* §9.5; §7.5; CanonicalModelsAndGonality §§1.1–1.7 and 9.1; AlgebraicCurves Layer 12; AlgebraicCurves §12G; SchemeAndStackFoundations §4.13 (finite normalization of integral curves).
 
 ### 10.3 The resolution and its known curve set
 
@@ -1283,7 +1283,7 @@ One proof route proceeds as follows. Read the stabilizer characters from the exa
 
 - The strict transform of a singular Hecke curve has the same normalization genus even when its arithmetic genus changes.
 
-*Needs:* §0.5; §0.6; SchemeAndStackFoundations §§4.11–4.13 and gap:cyclic-surface-resolution-and-contraction; SchemeAndStackFoundations §§5.9–5.10 and gap:surface-contraction-intersections; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization.
+*Needs:* §0.5; §0.6; SchemeAndStackFoundations §§4.11–4.13 and gap:cyclic-surface-resolution-and-contraction; SchemeAndStackFoundations §§5.9–5.10 and gap:surface-contraction-intersections; AlgebraicCurves §12G.
 
 ### 10.4 Every rational curve on the resolution is known
 
@@ -1295,7 +1295,7 @@ One proof route proceeds as follows. If the curve is not exceptional, its image 
 
 - An exceptional component maps to a point of Z(p) and a strict transform maps birationally onto its Hecke curve; for p>M₃^geom no rational curve of a third kind exists.
 
-*Needs:* §10.3; §10.2; AlgebraicCurves Layer 12; SchemeAndStackFoundations §§4.11–4.13 and gap:cyclic-surface-resolution-and-contraction; AlgebraicCurves Layer 12, gap:curve-extension-and-normalization; SchemeAndStackFoundations §4.13 (finite normalization of integral curves).
+*Needs:* §10.3; §10.2; AlgebraicCurves Layer 12; SchemeAndStackFoundations §§4.11–4.13 and gap:cyclic-surface-resolution-and-contraction; AlgebraicCurves §12G; SchemeAndStackFoundations §4.13 (finite normalization of integral curves).
 
 ### 10.5 A minimal model obtained by contracting known curves
 
@@ -1588,7 +1588,11 @@ What SchemeAndStackFoundations must provide (gap:surface-contraction-intersectio
 
 Use Layers 3–5 for divisors, Riemann–Roch and pencils; Layer 7 for the different and the function-field Hurwitz formula; and Layer 12, especially 12B–12E, for finite normalization, smooth proper models, extension of finite field embeddings and comparison with scheme genus and Hurwitz. SchemeAndStackFoundations §3.2 gives the scheme formula, with ramification degree equal to Σ(e−1) in the characteristic-zero setting here. Its §3.5 supplies sectionNorm and lineBundleNorm_divisor for finite locally free maps; these give the norm/principal-divisor compatibility used in §6.2. A nonconstant finite map between smooth proper curves is finite locally free.
 
-What AlgebraicCurves must provide (gap:curve-extension-and-normalization): For a smooth connected curve over an algebraically closed characteristic-zero field and a proper separated finite-type target, extend a morphism uniquely to its smooth proper model, factor the resulting nonconstant map through the finite normalization of its reduced integral image supplied by SchemeAndStackFoundations §4.13, and prove that birational integral curves have equal normalization genus.
+Section 12G supplies, for a smooth connected curve over an algebraically closed characteristic-zero field and a proper separated finite-type target, the unique extension of a morphism to its smooth proper model, the factorization of the resulting nonconstant map through the finite normalization of its reduced integral image supplied by SchemeAndStackFoundations §4.13, and the equality of the normalization genera of birational integral proper curves.
+
+### From TauCetiRoadmap.ResolutionOfSingularitiesCharacteristicZero
+
+Section 6.2 supplies, for a smooth quasiprojective variety over a field of characteristic zero, a smooth projective variety containing it as a dense open subscheme; only this open embedding is used, not the strict-SNC boundary. For a curve of the Conventions this compactification is a smooth projective connected curve with the same function field, hence, by AlgebraicCurves 12C, its smooth proper model. It is the dense open embedding from which AlgebraicCurves §12G (i) extends the morphisms of §§6.2, 9.1 and 9.7.
 
 ### From TauCetiRoadmap.FuchsianOrbifolds
 

@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.NumberTheory.EffectiveBounds.Regulator
 import TauCetiRoadmap.DiophantineApproximationAndTranscendence.Suggested
 

@@ -7,7 +7,7 @@ import Mathlib.Analysis.Normed.Group.ZeroAtInfty
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Topology.Algebra.Module.Complement
-import TauCeti.Analysis.Normed.Operator.WeaklyCompact
+import TauCeti.Analysis.Normed.Operator.WeaklyCompact.Basic
 import TauCeti.MeasureTheory.Measure.Atom
 
 /-!

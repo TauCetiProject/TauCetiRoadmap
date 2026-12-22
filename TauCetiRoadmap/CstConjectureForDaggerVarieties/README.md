@@ -94,7 +94,7 @@ The defining data and their natural maps have the following API.
 - For the same M and L=tᵐB_dR⁺ the bundle is O(−m); m=1 has negative slope.
 - The zero pair gives the zero bundle and zero sections.
 
-*Needs:* §0.1; VectorBundlesAndIsocrystals VB1, Untilts and completed local rings; the period-lattice-gluing contract.
+*Needs:* §0.1; VectorBundlesAndIsocrystals Layer 2, Untilts and completed local rings; PhiGammaModulesAndIwasawaCohomology §1.0c, gluing of B-pairs to bundles compatibly with tensor, dual and cohomology.
 
 ### 0.3 weak admissibility and acyclicity over C
 
@@ -118,7 +118,7 @@ The defining data and their natural maps have the following API.
 - The trivial M with L=t⁻¹B_dR⁺ gives O(1): it is acyclic and is not weakly admissible.
 - The trivial M with L=tB_dR⁺ gives O(−1) and is not acyclic.
 
-*Needs:* §0.2; VectorBundlesAndIsocrystals VB1, Harder–Narasimhan filtration of geometric bundles; PadicHodgeTheory §5.2, the arithmetic sign dictionary.
+*Needs:* §0.2; VectorBundlesAndIsocrystals Layer 2, Harder–Narasimhan filtration of geometric bundles; PadicHodgeTheory §5.2, the arithmetic sign dictionary.
 
 ### 0.4 cohomological criteria for acyclicity
 
@@ -126,11 +126,11 @@ For a pair (M,L), acyclicity is equivalent to H¹(E(M,L))=0, to surjectivity of 
 
 The full fundamental sequence means 0→V_st→(M⊗B_st)^(N=0,φ=1)→(M⊗B_dR)/L→0, with the period embedding as its last map. For a weakly admissible pair the two evaluation maps have sources V_st⊗B_st and V_st⊗B_dR⁺ and targets M⊗B_st and L, respectively.
 
-For an acyclic pair (M,L) and r≥0, if the Newton slopes are in [0,r] and M⊗B_dR⁺⊆L⊆M⊗t⁻ʳB_dR⁺, prove the bounded refinement: the weakly admissible sublattice can be chosen with M⊗B_dR⁺⊆L′⊆L and the same bounds. Acyclicity is indispensable here, as the slope-one Check below shows. The arithmetic counterpart, for an acyclic filtered (φ,N,G_K)-module with φ-slopes in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, keeps both filtration bounds while shrinking only a positive nonzero filtration step; it is supplied by the bounded-arithmetic-subfiltration contract. This is the C-lattice refinement used in the proof of Proposition 5.23 (CN25 lines 1913–1919), alongside the arithmetic Lemma 5.4 (CN25 line 1670).
+For an acyclic pair (M,L) and r≥0, if the Newton slopes are in [0,r] and M⊗B_dR⁺⊆L⊆M⊗t⁻ʳB_dR⁺, prove the bounded refinement: the weakly admissible sublattice can be chosen with M⊗B_dR⁺⊆L′⊆L and the same bounds. Acyclicity is indispensable here, as the slope-one Check below shows. This is the C-lattice refinement used in the proof of Proposition 5.23 (CN25 lines 1913–1919). Prove also the arithmetic counterpart: an acyclic filtered (φ,N,G_K)-module (M,Fil) over K has a filtration Fil₁ with Filⁱ₁M_K⊆FilⁱM_K for every i such that (M,Fil₁) is weakly admissible, and when the φ-slopes lie in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, Fil₁ can be chosen with the same two bounds, shrinking only positive nonzero filtration steps (CN25 Lemmas 5.3–5.4, pp. 32–33).
 
 (CN25 Remark 5.14(ii)–(iii), p. 36; Lemma 5.3, pp. 32–33, CN25 line 1821.)
 
-A proof route uses the following steps. Apply classification and H⁰/H¹ of slope bundles. Compute H¹ as the cokernel of the period-to-lattice-quotient map using the two-chart complex. Shrink a lattice to a slope-zero modification using the argument of Lemma 5.3; classification identifies its sections and period evaluations. For the bounded refinement shrink by colength-one steps that stay above M⊗B_dR⁺ and keep acyclicity, adapting Lemma 5.4.
+A proof route uses the following steps. Apply classification and H⁰/H¹ of slope bundles. Compute H¹ as the cokernel of the period-to-lattice-quotient map using the two-chart complex. Shrink a lattice to a slope-zero modification using the argument of Lemma 5.3; classification identifies its sections and period evaluations. For the bounded refinement shrink by colength-one steps that stay above M⊗B_dR⁺ and keep acyclicity, adapting Lemma 5.4. The arithmetic counterpart follows the proofs of Lemmas 5.3–5.4: each step lowers by one dimension a positive nonzero filtration step on the part of positive slope and pulls it back, which lowers the degree and keeps acyclicity, until the degree is zero.
 
 **Checks.**
 
@@ -139,7 +139,7 @@ A proof route uses the following steps. Apply classification and H⁰/H¹ of slo
 - For the same M and L=t⁻¹B_dR⁺e the degree is 1−1=0, the pair is weakly admissible and L′=L. For the trivial M (φ(e)=e) with r=1 and L=t⁻¹B_dR⁺e the bundle is O(1), and L′=B_dR⁺e is the admissible choice inside the bounds.
 - When L=M⊗B_dR⁺, untwisting by exp(uN) identifies E(M,L) with the bundle of the underlying isocrystal, whose slopes are the negatives of the Newton slopes. Such a pair is acyclic exactly when every Newton slope is ≤0; under the slope bound [0,r] of the bounded refinement this forces every Newton slope to be 0, and then L′=L. Negative control outside that bound: M=Fⁿʳe with φ(e)=p⁻¹e, N=0 and L=B_dR⁺e has Newton slope −1 and bundle O(1), which is acyclic since H¹(O(1))=0; with φ(e)=pe the bundle is O(−1) and the pair is not acyclic.
 
-*Needs:* §0.3; VectorBundlesAndIsocrystals VB1, Slope-sensitive cohomology of standard bundles; VB2 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles; the bounded-arithmetic-subfiltration contract, for the arithmetic counterpart.
+*Needs:* §0.3; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 4 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles; PadicHodgeTheory §§3.4–3.5, Harder–Narasimhan filtration and weak admissibility of filtered (φ,N,G_K)-modules, for the arithmetic counterpart.
 
 ### 0.5 bounded eigenspaces and period kernels
 
@@ -149,7 +149,7 @@ The period quotient is a finite-length B_dR⁺ module; after multiplying by tʳ 
 
 (CN25 Remark 5.16, pp.36–37; Proposition 5.18, p.37; Proposition 5.20, p.38, CN25 line 1833.)
 
-A proof route uses the following steps. Form invariant subobjects of the imported period Vector Spaces and the indicated kernel. Use the VB1 gluing comparison to identify X_stʳ(M) with H⁰(E(M{−r},M⊗B_dR⁺)); its slopes are r minus the Newton slopes of M. Standard-bundle cohomology, the Le Bras equivalence and Euler height give finite BC, curvature ≤0 and height dim M. Use Remark 5.16 and the graded comparison of successive t-denominator levels to prove the criterion.
+A proof route uses the following steps. Form invariant subobjects of the imported period Vector Spaces and the indicated kernel. Use the B-pair gluing of PhiGammaModulesAndIwasawaCohomology §1.0c to identify X_stʳ(M) with H⁰(E(M{−r},M⊗B_dR⁺)); its slopes are r minus the Newton slopes of M. Standard-bundle cohomology, the Le Bras equivalence and Euler height give finite BC, curvature ≤0 and height dim M. Use Remark 5.16 and the graded comparison of successive t-denominator levels to prove the criterion.
 
 The defining data and their natural maps have the following API.
 
@@ -166,7 +166,7 @@ The defining data and their natural maps have the following API.
 - For r=0 and L=t⁻¹B_dR⁺ the upper bound fails, although the pair is acyclic; do not apply the bounded theorem.
 - Take φ(e₀)=e₀, φ(e₁)=pe₁, N(e₀)=0 and N(e₁)=e₀. With φ(u)=pu and N_B=−d/du, e₁+ue₀ belongs to X_st¹(M); e₁−ue₀ has diagonal monodromy 2e₀ and does not. This tests the imported monodromy sign.
 
-*Needs:* §§0.1–0.4; PadicHodgeTheory §§0.4–0.5, positive periods; the period-lattice-gluing contract; VectorBundlesAndIsocrystals VB1, Slope-sensitive cohomology of standard bundles, and VB3, Le Bras equivalence and Euler–Poincaré height formula.
+*Needs:* §§0.1–0.4; PadicHodgeTheory §§0.4–0.5, positive periods; PhiGammaModulesAndIwasawaCohomology §1.0c, B-pair gluing and its cohomology; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles, and VectorBundlesAndIsocrystals Layer 5, Le Bras equivalence and Euler–Poincaré height formula.
 
 ### 0.6 generation of the de Rham lattice
 
@@ -181,7 +181,7 @@ A proof route uses the following steps. Reduce modulo t by Nakayama. Use the imp
 - A slope-zero trivial rank-one block at r=0 already generates the whole lattice.
 - Negative control for the slope bound: for M=Fⁿʳe with φ(e)=pe (slope 1) and r=0, X_st⁰(M)=(B_cris⁺)^(φ=p⁻¹)e=0, which spans nothing; the hypothesis that the slopes lie in [0,r] cannot be dropped.
 
-*Needs:* §0.5; CrystallineCohomology §CR.4.7, Slope decomposition on the existing isocrystal carrier, applied to M⊗F̂ⁿʳ; VectorBundlesAndIsocrystals VB3, The fundamental untilt sequence and degree-one divisors; PadicHodgeTheory §0.5, polynomial semistable coordinate.
+*Needs:* §0.5; CrystallineCohomology §CR.4.7, Slope decomposition on the existing isocrystal carrier, applied to M⊗F̂ⁿʳ; VectorBundlesAndIsocrystals Layer 5, The fundamental untilt sequence and degree-one divisors; PadicHodgeTheory §0.5, polynomial semistable coordinate.
 
 ### 0.7 period-valued Hom from an eigenspace
 
@@ -212,7 +212,7 @@ A proof route uses the following steps. Apply Hom into B_dR to 0→V_stʳ→X_st
 - Trivial line, r=1, L=B_dR⁺e: the pair is acyclic (bundle O), V_st¹=ker((B_cris⁺)^(φ=p)→C)=Q_p·t, and Hom_VS(Q_p·t,B_dR)=B_dR has rank one, as M∨⊗B_dR does. With L=t⁻¹B_dR⁺e the bounds still hold, the period quotient is zero, V_st¹=(B_cris⁺)^(φ=p) and the rank is again one.
 - Negative control for acyclicity: M=Fⁿʳe with φ(e)=pe, r=1 and L=B_dR⁺e satisfy the bounds but give O(−1). Here φ(xe)=pxe forces φ(x)=x, so X_st¹(M)=Q_p·e, which injects into (M⊗B_dR⁺)/tL=C·e; hence V_st¹=0 and both Hom modules vanish instead of having rank one.
 
-*Needs:* §§0.4–0.5 and 0.7; VectorBundlesAndIsocrystals VB3, Curvature-zero finite-length modules and VS Hom vanishing from torsion period modules, for Hom from the finite-length quotient into B_dR; VectorBundlesAndIsocrystalsPartII §6.6, for natural VS Ext¹ from that finite-length quotient into B_dR.
+*Needs:* §§0.4–0.5 and 0.7; VectorBundlesAndIsocrystals Layer 5, Curvature-zero finite-length modules and VS Hom vanishing from torsion period modules, for Hom from the finite-length quotient into B_dR; VectorBundlesAndIsocrystalsPartII §6.6, for natural VS Ext¹ from that finite-length quotient into B_dR.
 
 ### 0.9 period reconstruction modulo a power of t
 
@@ -227,7 +227,21 @@ A proof route uses the following steps. Choose an admissible L′ between M⊗B_
 - For r=0 the asserted annihilators are 1, so the map is an isomorphism.
 - Trivial line, L=B_dR⁺e, r=1, k=2: V_st¹=Q_p·t, Hom_VS(Q_p·t,B_dR⁺/t²)=B_dR⁺/t² by evaluation at t, and the evaluation map is multiplication by t on B_dR⁺/t². Its kernel tB_dR⁺/t² is killed by t=tʳ and its cokernel B_dR⁺/t=C is killed by t, within the bound t²ʳ; the map is not an isomorphism, so no finite-k isomorphism is asserted.
 
-*Needs:* §§0.4–0.5 and 0.8; the bounded sublattice refinement in §0.4; VectorBundlesAndIsocrystals VB3, Curvature-zero finite-length modules, identifying natural VS maps between finite-length B_dR⁺-modules with B_dR⁺-linear maps, and VS Hom vanishing from torsion period modules.
+*Needs:* §§0.4–0.5 and 0.8; the bounded sublattice refinement in §0.4; VectorBundlesAndIsocrystals Layer 5, Curvature-zero finite-length modules, identifying natural VS maps between finite-length B_dR⁺-modules with B_dR⁺-linear maps, and VS Hom vanishing from torsion period modules.
+
+### 0.10 arithmetic period-valued Hom from an acyclic module
+
+Let (M,Fil) be an acyclic filtered (φ,N,G_K)-module over K and V=V_st(M,Fil) the kernel of (M⊗B_st)^(N=0,φ=1)→(M_K⊗B_dR)/Fil⁰(M_K⊗B_dR), with its natural topology and G_K action. Evaluation gives isomorphisms `Hom^sm_(G_K)`(V,B_st)≅M∨ of (φ,N,G_K)-modules over Fⁿʳ and `Hom_(G_K)`(V,B_dR)≅M_K∨ of filtered K-modules, where Filʲ(M_K∨)=(Fil¹⁻ʲM_K)⊥ and Filʲ of the Hom module consists of the maps with image in tʲB_dR⁺. The maps are continuous Q_p-linear and G_K-equivariant, and smooth Hom is the union of `Hom_(G_L)` over finite L/K. If moreover the φ-slopes lie in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, the bounded kernel V_stʳ(M,Fil)=ker((M⊗B_st⁺)^(N=0,φ=pʳ)→(M_K⊗B_dR⁺)/Filʳ(M_K⊗B_dR)) equals tʳV and gives the same isomorphisms with the twist {r}.
+
+(CN25 Theorem 5.8, Corollaries 5.9–5.10 and Remark 5.5(iv), pp. 33–35.)
+
+A proof route uses the following steps. Choose Fil₁ by the arithmetic counterpart in §0.4, so that V₁=V_st(M,Fil₁) is a finite-dimensional potentially semistable representation whose filtered (φ,N,G_K)-module is (M,Fil₁), by the Colmez–Fontaine theorem with descent data. The bundle of (M,Fil₁) has H¹=0, so 0→V₁→V→W→0 is exact with W=Fil⁰(M_K⊗B_dR)/Fil⁰₁(M_K⊗B_dR) a finite sum of quotients tᵃB_dR⁺/tᵇB_dR⁺, and B_dR⁺·V=Fil⁰(M_K⊗B_dR). Continuous G_K-maps from W to B_dR vanish, so evaluation embeds M_K∨ in Hom_(G_K)(V,B_dR) and restriction embeds that in Hom_(G_K)(V₁,B_dR), of K-dimension at most dim V₁=dim_K M_K; hence both are isomorphisms. A form μ maps V into tʲB_dR⁺ exactly when it maps Fil⁰(M_K⊗B_dR)=Σₙ FilⁿM_K⊗t⁻ⁿB_dR⁺ there, that is, when μ kills FilⁿM_K for n≥1−j. The injection of K⊗B_st into B_dR bounds the B_st-valued Hom by the B_dR-valued one; for smooth Hom pass to a finite L/K over which G_L acts unramifiedly on M. Under the bounds, V_stʳ=tʳV.
+
+**Checks.**
+
+- M=Fⁿʳe with φ(e)=e, N=0, Fil¹M_K=M_K and Fil²M_K=0 is acyclic, with bundle O(1), and not weakly admissible; V=t⁻¹(B_cris⁺)^(φ=p) is infinite dimensional, an extension of C(−1) by Q_p. Continuous G_K-maps from C(−1) to B_dR vanish, so Hom_(G_K)(V,B_dR) embeds in B_dR^(G_K)=K and is spanned by the inclusion. Its image lies in t⁻¹B_dR⁺ but not in B_dR⁺, since V contains t⁻¹x with θ(x)=1, so the Hom line has its jump at −1, as Fil⁻¹(M_K∨)=M_K∨ and Fil⁰(M_K∨)=(Fil¹M_K)⊥=0 require.
+
+*Needs:* §§0.3–0.4; PadicHodgeTheory §0.5, the injection of K⊗B_st into B_dR; PadicHodgeTheory §§3.3–3.5, Fontaine's functors and the Colmez–Fontaine theorem with descent data; VectorBundlesAndIsocrystalsPartII §0.9, continuous equivariant Hom from tʲB_dR⁺/tᵏB_dR⁺ into B_dR.
 
 ### Examples
 
@@ -235,7 +249,7 @@ For M=Fⁿʳ with φ=σ and N=0, the lattices tᵐB_dR⁺ for m=−1,0,1 give O(
 
 ### Dependencies
 
-Mathlib module and period carriers; PadicHodgeTheory §§0.2–0.5, 3.4–3.7 and 5.2; VectorBundlesAndIsocrystals VB1–VB3; CrystallineCohomology §CR.4.7; VectorBundlesAndIsocrystalsPartII §§6.6–6.7; period-lattice-gluing and bounded-arithmetic-subfiltration contracts.
+Mathlib module and period carriers; PadicHodgeTheory §§0.2–0.5, 3.3–3.7 and 5.2; VectorBundlesAndIsocrystals VB1–VB3; CrystallineCohomology §CR.4.7; VectorBundlesAndIsocrystalsPartII §§0.9 and 6.6–6.7; PhiGammaModulesAndIwasawaCohomology §1.0c.
 
 ## Layer 1: the analytic fundamental diagram
 
@@ -390,7 +404,7 @@ The defining data and their natural maps have the following API.
 - For a point at i=0,r=1, φ=p⁻¹ and lattice tB_dR⁺ cancel to give O again; twisting only the lattice would give O(−1).
 - A zero HK group with zero lattice gives h⁰=h¹=0; adjoining a constant Q_p summand to the construction would fail.
 
-*Needs:* §§0.2 and 1.1–1.2; §1.4, simultaneous twists; VectorBundlesAndIsocrystals VB3, finite BC realization of coherent cohomology.
+*Needs:* §§0.2 and 1.1–1.2; §1.4, simultaneous twists; VectorBundlesAndIsocrystals Layer 5, finite BC realization of coherent cohomology.
 
 **2.2 Kernel and cokernel descriptions.** For small X and i≤r, h⁰_i(r)≅ker(Xʳⁱ⊕Filʳⁱ→Bⁱ)≅ker(Xʳⁱ→Bⁱ/Filʳⁱ), and h¹_i(r) is the corresponding cokernel. Moreover ker(Hʳⁱ→Xʳⁱ⊕Fʳⁱ)≅h¹ᵢ₋₁(r). These identifications lift to the natural TVS objects, with the difference-map convention of Layer 1.
 
@@ -460,7 +474,7 @@ A proof route uses the following steps. The Pair piece has height zero and qBC h
 
 - Point, r=0: ht(H⁰⁰)=ht(Q_p)=1=dim HK⁰+0+0. Dagger disc, r=1: ht(H¹¹)=ht(O(D)/C)=0=dim HK¹+0+0, although O(D)/C has infinite Q_p-dimension; Q_p-dimension in place of height would put ∞ on the left.
 
-*Needs:* §2.3; §1.2, HK rank comparison; VectorBundlesAndIsocrystals VB3, Euler–Poincaré height formula, and VB1, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystalsPartII §5.1, height as the sum of the outer finite-BC heights and agreement with finite BC.
+*Needs:* §2.3; §1.2, HK rank comparison; VectorBundlesAndIsocrystals Layer 5, Euler–Poincaré height formula, and VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystalsPartII §5.1, height as the sum of the outer finite-BC heights and agreement with finite BC.
 
 **2.6 The degreewise equivalence of comparison criteria.** For a small smooth dagger X/C and r≥0 the following are equivalent: the fundamental square at degree i=r is bicartesian; h¹ᵣ₋₁(r)=h¹_r(r)=0; the two pairs (Hʲ_HK(X),F⁰Hʲ_dR(X/B_dR)) for j=r−1,r are acyclic; the TVS Hʳʳ and H_synʳ⁺¹(X,r) both have curvature ≤0; ht(Hʳʳ)=dim_C Hʳ_dR(X). The degree r+1 term here is syntomic, not Hʳ⁺¹_proét(X,Q_p(r)); it lies outside the comparison range. Negative-degree pairs vanish.
 
@@ -513,7 +527,7 @@ A proof route uses the following steps. Use the non-equivariant crystalline–HK
 
 (CN25 Proposition 7.15, pp. 49–50, CN25 line 2424.)
 
-A proof route uses the following steps. Replace the crystalline eigenspace complex by its split cohomology complex. Represent the syntomic fiber by the explicit three-term total complex and remove an acyclic differential-image complex. Choose a continuous B_dR⁺-linear complement of Hⁱ⁻¹_dR(X/B_dR⁺) in RΓ^(i−1)/im d mapping homeomorphically onto RΓ^(i−1)/ker d, as in the de-rham-quotient-splitting contract; the source's route uses finite free de Rham cohomology, compact-type reflexivity, extension of continuous forms and the open mapping theorem. The remaining kernel and cokernel are h⁰_i and h¹ᵢ₋₁; reduce the middle Pair modulo tʳ.
+A proof route uses the following steps. Replace the crystalline eigenspace complex by its split cohomology complex. Represent the syntomic fiber by the explicit three-term total complex and remove an acyclic differential-image complex. Choose a continuous B_dR⁺-linear complement of Hⁱ⁻¹_dR(X/B_dR⁺) in RΓ^(i−1)/im d mapping homeomorphically onto RΓ^(i−1)/ker d. That it exists is a target of this section: for every finite covering of X by smooth dagger affinoids and every integer q, with RΓ^q the degree-q term of the associated Čech–de Rham complex computing RΓ_dR(X/B_dR⁺) in its natural topology, E_q=RΓ^q/im(d^(q−1)), H_q=ker(d^q)/im(d^(q−1))=H^q_dR(X/B_dR⁺) and Q_q=RΓ^q/ker(d^q) with their quotient and subspace topologies, there is a continuous B_dR⁺-linear retraction E_q→H_q of the inclusion, for the finite-free topology on H_q, whose kernel maps homeomorphically onto Q_q (CN25 Proposition 7.15, proof, p. 49). The source's route uses finite free de Rham cohomology, compact-type reflexivity, extension of continuous forms and the open mapping theorem. The remaining kernel and cokernel are h⁰_i and h¹ᵢ₋₁; reduce the middle Pair modulo tʳ.
 
 **Checks.**
 
@@ -521,7 +535,7 @@ A proof route uses the following steps. Replace the crystalline eigenspace compl
 - Dagger disc D, i=r=1: h¹₀(1)=0 and h⁰₁(1)=0 since HK¹=0, so H_syn¹(D,1)≅H¹_proét(D,Q_p(1))≅O(D)/C is the Pair term P₁ alone, of height 0.
 - The splitting input in degree q=0 on the dagger disc: take the closed dagger disc D₀ over K, put D=D₀ base changed to C, and use the one-member covering, whose Čech–de Rham complex is the scalar extension RΓ_dR(D₀/K)⊗̂_K B_dR⁺ of §1.1 (K⊆B_dR⁺ canonically, whereas C is not). Then E₀=O(D₀)⊗̂_K B_dR⁺ (there is no image in degree 0), H₀=B_dR⁺ the constants and Q₀=E₀/B_dR⁺. Evaluation at T=0 on O(D₀), extended B_dR⁺-linearly, sends 1⊗b to b and T⊗b to 0; it is a continuous B_dR⁺-linear retraction onto H₀ whose kernel, the cochains with zero constant term, maps bijectively and homeomorphically onto Q₀. For a point, E₀=H₀=B_dR⁺ and Q₀=0.
 
-*Needs:* §2.3, only its constructed filtration and graded-piece identifications; §2.8; LocallyAnalyticDistributions §§0.0–0.2, compact-type duality and open mapping; the de-rham-quotient-splitting contract, for the continuous complement in degree i−1; VectorBundlesAndIsocrystalsPartII §§2.8 and 4.2–4.3, period Pairs and reasonable presentations.
+*Needs:* §2.3, only its constructed filtration and graded-piece identifications; §2.8; LocallyAnalyticDistributions §§0.0–0.2, compact-type duality and open mapping; §1.2, finite freeness of Hⁱ⁻¹_dR(X/B_dR⁺), and the B_dR⁺ de Rham complexes of the dagger-analytic-complexes contract with their topologies, for the continuous complement in degree i−1; VectorBundlesAndIsocrystalsPartII §§2.8 and 4.2–4.3, period Pairs and reasonable presentations.
 
 **2.10 Reasonableness and intrinsic uniqueness for quasi-compact spaces.** For a smooth quasi-compact dagger X/C and integers 0≤i≤r, the middle Pair Aʳⁱ of §2.3 is reasonable. Consequently its constructed filtration is intrinsic: the first step is the largest positive-curvature finite-BC subobject of Hʳⁱ, and the final quotient is its largest negative-curvature finite-BC quotient. The second step is the kernel of that quotient map. This uniqueness specifies subobjects and quotients, not complementary summands.
 
@@ -544,7 +558,7 @@ At a point, h⁰=Q_p, h¹=0 and A=0, so the qBC graded pieces are (0,0,Q_p) and 
 
 ### Dependencies
 
-Layers 0–1; finite BC and coherent bundle cohomology from VectorBundlesAndIsocrystals VB1–VB3; VectorBundlesAndIsocrystalsPartII §§2.3, 2.7–2.8, 4.2–4.3 and 5.1–5.3; dagger-analytic-complexes and stable-range-period-map contracts. Only §§2.8–2.10, the splitting branch and its reasonableness corollary, use de-rham-quotient-splitting or overconvergent-crystalline-complex; §§2.1–2.7 require only the constructed filtration.
+Layers 0–1; finite BC and coherent bundle cohomology from VectorBundlesAndIsocrystals VB1–VB3; VectorBundlesAndIsocrystalsPartII §§2.3, 2.7–2.8, 4.2–4.3 and 5.1–5.3; dagger-analytic-complexes and stable-range-period-map contracts. Only §§2.8–2.10, the splitting branch and its reasonableness corollary, use the continuous splitting of §2.9 or overconvergent-crystalline-complex; §§2.1–2.7 require only the constructed filtration.
 
 ## Layer 3: geometric classes with nonnegative de Rham slopes
 
@@ -614,7 +628,7 @@ A proof route uses the following steps. First discard the connected components o
 
 - For Z=∅ the result is the proper case. For Z=X the complement is empty and every cohomology group is 0. A singular or nonreduced boundary has the same complement as its reduced support, while the resolution input must still cover the proper rigid pair.
 
-*Needs:* §3.1; §1.4, surjectivity induction; §2.7, acyclicity from bicartesian squares; PadicHodgeTheory §2.7, Analytic log resolution, through the proper-pair-resolution-over-c contract; the exact logarithmic sequence of the proper-log-period-sequence contract and its identification of HK and unfiltered de Rham cohomology of U with those of the proper log pair, whose finiteness gives smallness.
+*Needs:* §3.1; §1.4, surjectivity induction; §2.7, acyclicity from bicartesian squares; PadicHodgeTheory §2.7, Analytic log resolution; the exact logarithmic sequence of the proper-log-period-sequence contract and its identification of HK and unfiltered de Rham cohomology of U with those of the proper log pair, whose finiteness gives smallness.
 
 **3.5 The logarithmic and naive filtration discrepancy.** With U=X′∖D a resolved almost proper pair and i≤r, the two-term complexes [Hⁱ_ét(U,Q_p(r))→H̃ⁱ_proét(U,Q_p(r))] and [Hⁱ(FʳRΓ_dR(X′ with log D/B_dR⁺))→H̃ⁱ(FʳRΓ_dR(U/B_dR⁺))] are naturally isomorphic in the derived/left-heart realization. These are complexes with maps; no equality of ordinary quotient vector spaces without strictness is inferred.
 
@@ -628,7 +642,7 @@ A proof route uses the following steps. Compare the logarithmic period and analy
 
 *Needs:* §3.4; §1.3; the compatible logarithmic and naive filtrations of the proper-log-period-sequence contract.
 
-**3.6 Comparison for semistable tube complements.** Let 𝔛/O_K be weak formal with local étale charts Spf(O_K{T₁,…,T_n}/(T₁⋯T_s−π)), 1≤s≤m≤n. Let 𝔝 be locally either ⋂_(j=s+1)^m V(T_j) or ⋃_(j=s+1)^m V(T_j), with the stated compatible charts, and assume 𝔛_K smooth proper. For U=]𝔛_k∖𝔝_k[_𝔛, the base change U_C has de Rham slopes ≥0 and hence bicartesian fundamental diagrams. The restriction RΓ_dR(𝔛_K∖𝔝_K)→RΓ_dR(U) is an unfiltered quasi-isomorphism, compatible with the natural filtration map; no filtered-complex quasi-isomorphism is claimed. The compatible HK comparison identifies the underlying coefficients, and naturality gives inclusion of the induced full B_dR⁺ lattices. That inclusion, rather than equality of the filtrations, suffices for acyclicity.
+**3.6 Comparison for semistable tube complements.** Let 𝔛/O_K be weak formal with local étale charts Spwf(O_K⟨T₁,…,T_n⟩†/(T₁⋯T_s−π)), 1≤s≤m≤n. Let 𝔝 be locally either ⋂_(j=s+1)^m V(T_j) or ⋃_(j=s+1)^m V(T_j), with the stated compatible charts, and assume 𝔛_K smooth proper. For U=]𝔛_k∖𝔝_k[_𝔛, the base change U_C has de Rham slopes ≥0 and hence bicartesian fundamental diagrams. The restriction RΓ_dR(𝔛_K∖𝔝_K)→RΓ_dR(U) is an unfiltered quasi-isomorphism, compatible with the natural filtration map; no filtered-complex quasi-isomorphism is claimed. The compatible HK comparison identifies the underlying coefficients, and naturality gives inclusion of the induced full B_dR⁺ lattices. That inclusion, rather than equality of the filtrations, suffices for acyclicity.
 
 For an empty intersection of coordinate zero loci (m=s) the intersection boundary is the entire model and its complement is empty. For the empty union the boundary is empty and the complement is the whole generic fibre. These conventions are kept distinct. Taking the reduced boundary leaves the complement unchanged; a square-zero thickening itself is not a smooth comparison input.
 
@@ -641,7 +655,7 @@ A proof route uses the following steps. Use Grosse-Klönne Corollary 3.8(a),(c) 
 - Empty intersection (m=s): the boundary is the whole model, so 𝔛_K∖𝔝_K and U are both empty and the restriction is the zero map of zero complexes. Empty union: U is the whole generic fibre and the restriction is the identity.
 - For the weak formal projective line and the infinity section, restriction from the affine line to the dagger closed unit disc is not a quasi-isomorphism on gr⁰ of the naive Hodge filtration: (1−πT)⁻¹ is overconvergent on the disc but has a pole on the affine line. This rules out the stronger filtered-complex claim without affecting unfiltered de Rham invariance or the lattice-inclusion argument.
 
-*Needs:* §3.4; §0.4, lattice enlargement; AdicSpacesPartIV F1.16, formal tubes; geometric-finiteness-tubes, the unfiltered de Rham quasi-isomorphism of the semistable tube restriction over K and over C; the natural Hyodo–Kato comparison of dagger-analytic-complexes and §1.1 pullback of filtered cohomology, for the HK identification and the full-lattice inclusion; dagger-de-rham-finiteness-over-c, smallness of the quasi-compact U_C.
+*Needs:* §3.4; §0.4, lattice enlargement; AdicSpacesPartIV F1.16, formal tubes; AdicSpacesPartIV F1.17–F1.18, weak formal schemes, their dagger generic fibres and tubes; geometric-finiteness-tubes, the unfiltered de Rham quasi-isomorphism of the semistable tube restriction over K and over C; the natural Hyodo–Kato comparison of dagger-analytic-complexes and §1.1 pullback of filtered cohomology, for the HK identification and the full-lattice inclusion; dagger-de-rham-finiteness-over-c, smallness of the quasi-compact U_C.
 
 **3.7 Small tubular neighbourhoods in projective space.** Let X=Pⁿ_K and let Z=Z₁×_X⋯×_XZ_c be a smooth scheme-theoretic complete intersection of c hypersurfaces in the codimension-c setting of Proposition 8.4. There is ε₀∈|K×| such that for positive ε∈|K×| with ε<ε₀, removing the specified tubular neighbourhood Z(ε) instead of Z induces compatible quasi-isomorphisms in de Rham and HK cohomology. The union version is the corresponding restriction for X∖⋃Z_j→X∖⋃Z_j(ε); its target includes a simultaneous comparison on the intersections of that cover, at one sufficiently small radius. Smoothness of the full complete intersection alone is not used as a claim that every partial intersection is smooth. The resulting dagger complement over C has de Rham slopes ≥0. The chosen tube definition and its radius inequalities are part of the geometric-finiteness-tubes contract. The restriction preserves the induced filtration, but equality of filtration lattices or a filtered-complex quasi-isomorphism is not required: lattice containment transfers acyclicity through a torsion quotient at ∞.
 
@@ -674,7 +688,7 @@ A point and a dagger disc have nonnegative de Rham slopes. The product of two an
 
 ### Dependencies
 
-Layers 0–2 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.11–F1.12 and F1.16; CohomologyComparisons §§4.8–4.11; PadicHodgeTheory §2.7; algebraic-comparison-over-c, analytic-hk-gaga, proper-log-period-sequence, dagger-analytic-complexes, dagger-de-rham-finiteness-over-c, dagger-kunneth-over-c, proper-pair-resolution-over-c and geometric-finiteness-tubes contracts.
+Layers 0–2 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.11–F1.12 and F1.16–F1.18; CohomologyComparisons §§4.8–4.11; PadicHodgeTheory §2.7; algebraic-comparison-over-c, analytic-hk-gaga, proper-log-period-sequence, dagger-analytic-complexes, dagger-de-rham-finiteness-over-c, dagger-kunneth-over-c and geometric-finiteness-tubes contracts.
 
 ## Layer 4: inverse limits and proper times Stein
 
@@ -702,7 +716,7 @@ The defining data and their natural maps have the following API.
 - For an exhaustion of the dagger open disc, `F_n^(1,1)` can have a nonzero torsion kernel although `Fbar_n^(1,1)`=0; replacing F by F̄ loses that kernel.
 - Unbounded amplitude: for X the disjoint union of the polyannuli Aᵐ, m≥0, with A a dagger annulus, and X_n the union of those with m≤n, each X_n is quasi-compact with nonnegative de Rham slopes and Hⁿ_dR(X_n) contains the nonzero class of dT₁/T₁∧⋯∧dT_n/T_n. No common upper bound exists, so the derived limits are formed in the bounded-below category; in each degree i the truncations τ_≤i RΓ_dR(X_n) have the common amplitude [0,i] and compute the same degree-i group.
 
-*Needs:* §§1.1 and 3.1; the strict-countable-derived-limits contract, Roos derived limits of towers of bounded-below complexes in the left heart and their truncation compatibility; the analytic-exhaustion-descent contract, exhaustion descent and period-limit vanishing; the bc-countable-inverse-limits contract, finite BC inverse-limit vanishing.
+*Needs:* §§1.1 and 3.1; the strict-countable-derived-limits contract, Roos derived limits of towers of bounded-below complexes in the left heart and their truncation compatibility; the analytic-exhaustion-descent contract, exhaustion descent and period-limit vanishing; VectorBundlesAndIsocrystals Layer 5, Countable inverse systems of BC objects, finite BC inverse-limit vanishing.
 
 **4.2 The inverse-limit obstruction sequence.** For the chosen exhaustion and a fixed r, in each integer degree 0≤i≤r the Milnor sequences are 0→R¹lim `F_n^(r,i-1)`→`F^(r,i)`→lim `F_n^(r,i)`→0 and 0→R¹lim `H_n^(r,i-1)`→`H^(r,i)`→lim `H_n^(r,i)`→0. The stagewise comparison sequences give 0→lim `H_n^(r,i)`→lim `X_n^(r,i)`⊕lim `F_n^(r,i)`→lim B_n^i→R¹lim `H_n^(r,i)`→R¹lim `F_n^(r,i)`→0. If R¹lim `H_n^(r,j)`=0 for every 0≤j≤r, with negative-degree terms zero, the global sequence 0→`H^(r,i)`→`X^(r,i)`⊕`F^(r,i)`→B^i→0 is exact and R¹lim `F_n^(r,i)`=0 in that range.
 
@@ -730,7 +744,7 @@ A proof route uses the following steps. The de Rham long exact sequence expresse
 - Constant exhaustion of a dagger disc at r=i=1: A_n¹¹=H_n¹¹=O(D)/C and the quotient H_n¹¹/A_n¹¹=0 is trivially finite BC, so its R¹lim vanishes with no hypothesis on DR.
 - The tower ⊕_(j≥n)Q_p of §4.2 has R¹lim≠0, so the criterion depends on the de Rham towers and their finite BC quotients, not on a property of all towers of Q_p-spaces.
 
-*Needs:* §§4.1–4.2; the filtered long exact sequence of §1.1; R²lim=0 and the six-term lim/R¹lim sequence from the strict-countable-derived-limits contract; the finite BC quotient realization of §2.3 and countable BC inverse-limit vanishing from the bc-countable-inverse-limits contract.
+*Needs:* §§4.1–4.2; the filtered long exact sequence of §1.1; R²lim=0 and the six-term lim/R¹lim sequence from the strict-countable-derived-limits contract; the finite BC quotient realization of §2.3 and countable BC inverse-limit vanishing from VectorBundlesAndIsocrystals Layer 5, Countable inverse systems of BC objects.
 
 ### 4.4 Künneth and R¹lim vanishing for proper times Stein
 
@@ -806,7 +820,7 @@ For a constant exhaustion, every derived inverse-limit error is 0. For Y=P¹ and
 
 ### Dependencies
 
-Layers 1–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.7–F1.8; AdicSpacesPartIII R3.4; LocallyAnalyticDistributions §§0.0 and 0.2; ClassicalAdicEtaleCohomology §§1.3–1.4, 8.4 and 9.7; strict-countable-derived-limits, analytic-exhaustion-descent, bc-countable-inverse-limits and proper-rigid-integral-etale contracts.
+Layers 1–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.7–F1.8; AdicSpacesPartIII R3.4; LocallyAnalyticDistributions §§0.0 and 0.2; ClassicalAdicEtaleCohomology §§1.3–1.4, 8.4 and 9.7; VectorBundlesAndIsocrystals Layer 5, Countable inverse systems of BC objects; strict-countable-derived-limits, analytic-exhaustion-descent and proper-rigid-integral-etale contracts.
 
 ## Layer 5: arithmetic and geometric period recovery
 
@@ -824,7 +838,7 @@ A proof route uses the following steps. Reduce smooth B_st maps to B_dR maps equ
 
 - i=0: Ω⁻¹=0 and both Hom groups vanish trivially. Dagger disc over K, i=1: the class of T in O(X)/K is nonzero, but for a continuous G_K-equivariant map ψ the map c↦ψ(T⊗c) is a continuous G_K-map C→B_dR, hence zero; density of algebraic tensors then gives ψ=0.
 
-*Needs:* AdicSpacesPartIV F1.9, strict differential quotients; LocallyAnalyticDistributions §0.0, completed tensors and density; VectorBundlesAndIsocrystalsPartII §§0.8–0.9, density and continuous equivariant period-Hom vanishing over every finite L/K; the smooth Galois Hom interface of acyclic-arithmetic-period-hom.
+*Needs:* AdicSpacesPartIV F1.9, strict differential quotients; LocallyAnalyticDistributions §0.0, completed tensors and density; VectorBundlesAndIsocrystalsPartII §0.9, continuous equivariant period-Hom vanishing over every finite L/K; the smooth Galois Hom of §0.10.
 
 **5.2 Vanishing on the arithmetic torsion kernel.** For a small smooth dagger X/K whose base change to C has nonnegative de Rham slopes, set `A^(r,i)`=ker(Hⁱ(FʳRΓ_dR(X_C/B_dR⁺))→Hⁱ_dR(X_C/B_dR⁺)), i≤r. Then `Hom^sm_(G_K)`(`A^(r,i)`,B_st)=`Hom_(G_K)`(`A^(r,i)`,B_dR)=0. The topology and G_K action are the natural ones. The quasi-compact proof extends to the other small cases through the finite-free cohomology and strict Čech presentations used in §9.1.3.
 
@@ -842,7 +856,7 @@ A proof route uses the following steps. Express A as a quotient of the preceding
 
 (CN25 Theorem 9.3; Remark 9.2; §§9.1.1–9.1.3, pp. 55–57, CN25 line 2735.)
 
-A proof route uses the following steps. Choose r≥i, use bicartesian comparison, and quotient `H^(r,i)` by `A^(r,i)`. Identify that quotient with the bounded V_st^r of the induced acyclic filtered HK module. Kill maps from A by arithmetic torsion vanishing and apply the imported arithmetic acyclic period reconstruction. Undo the Tate twist, check the φ,N,G_K and filtration conventions, and establish strictness using the Hausdorff weak Hom topology and finite-dimensional source of the comparison.
+A proof route uses the following steps. Choose r≥i, use bicartesian comparison, and quotient `H^(r,i)` by `A^(r,i)`. Identify that quotient with the bounded V_st^r of the induced acyclic filtered HK module. Kill maps from A by arithmetic torsion vanishing and apply the arithmetic acyclic period reconstruction of §0.10. Undo the Tate twist, check the φ,N,G_K and filtration conventions, and establish strictness using the Hausdorff weak Hom topology and finite-dimensional source of the comparison.
 
 **Checks.**
 
@@ -850,7 +864,7 @@ A proof route uses the following steps. Choose r≥i, use bicartesian comparison
 - P¹ over K, i=2: H²=Q_p(−1); its smooth Hom into B_st is Fⁿʳ·t⁻¹ with φ(t⁻¹)=p⁻¹t⁻¹, dual to φ=p on H²_HK, and its G_K-Hom into B_dR is K·t⁻¹ in filtration degree −1, dual to the Hodge jump 1. A covariant reading would give φ=p and jump 1.
 - Dagger disc over K, i=1: H¹_proét(X_C,Q_p)≠0, but both Hom groups vanish, matching H¹_HK=H¹_dR=0.
 
-*Needs:* §§5.1–5.2; §2.7; §0.8; the acyclic-arithmetic-period-hom contract, arithmetic acyclic period reconstruction including its bounded twist; PadicHodgeTheory §§3.4–3.7 and 5.2.
+*Needs:* §§5.1–5.2; §2.7; §0.8; §0.10, arithmetic acyclic period reconstruction including its bounded twist; PadicHodgeTheory §§3.4–3.7 and 5.2.
 
 ### 5.4 geometric recovery and its positive crystalline refinement
 
@@ -867,15 +881,15 @@ A proof route uses the following steps. Use the constructed functorial qBC filtr
 - Point: Hom_TVS(Q_p,B_st)=B_st=Hom_(Fⁿʳ)(Fⁿʳ,B_st) and Hom_TVS(Q_p,B_dR)=B_dR=Hom_(B_dR⁺)(B_dR⁺,B_dR).
 - Dagger disc in degree one: H=O(D)/C is a torsion Pair with no nonzero natural maps to B_st or B_dR, matching M=0 and B=0, although continuous Q_p-linear maps of its C-points to Q_p⊆B_dR exist by Hahn–Banach.
 
-*Needs:* §2.3; §2.7; §§0.8–0.9; VectorBundlesAndIsocrystalsPartII §§2.7–2.8, with its additional dense finite-torsion presentation contract qbc-pairs; VectorBundlesAndIsocrystals VB3, VS Hom vanishing from torsion period modules, for the finite torsion pieces; the VS/TVS comparison in the VectorBundlesAndIsocrystalsPartII natural-period-hom contract.
+*Needs:* §2.3; §2.7; §§0.8–0.9; VectorBundlesAndIsocrystalsPartII §§2.7–2.8; VectorBundlesAndIsocrystalsPartII §2.15, dense finite-torsion presentations and their vanishing test; VectorBundlesAndIsocrystals Layer 5, VS Hom vanishing from torsion period modules, for the finite torsion pieces; the VS/TVS comparison in the VectorBundlesAndIsocrystalsPartII natural-period-hom contract.
 
-**5.5 Positive crystalline recovery for affinoids.** For a smooth dagger affinoid X/C in degree i, put M=Hⁱ_HK(X), B=Hⁱ_dR(X/B_dR⁺) and r=i. Monodromy untwisting identifies X_st^i(M) with X_cris^i(M). The strengthened affinoid comparison target is Hom_TVS(Hⁱ_proét(X,Q_p(i)),B_cris⁺)≅Hom_TVS(X_cris^i(M),B_cris⁺)=M^∨⊗B_cris⁺. After the stated completed unramified scalar extension and duality it recovers φ on M⊗_(Fⁿʳ)F̂ⁿʳ. Also Filⁱ⁺ᵏB=t^kB for k≥0. The equality with positive crystalline coefficients is an exact target of Remark 9.9(ii), subject to the positive-crystalline-hom contract; the weaker sandwich M^∨⊗B_cris⁺⊆Hom_VS(X_cris^i(M),B_cris⁺)⊆M^∨⊗t⁻ⁱB_cris⁺ alone does not prove that equality. The contract asks that every λ∈M∨⊗t⁻ⁱB_cris⁺ pairing X_cris^i(M)(C) into B_cris⁺ lie in M∨⊗B_cris⁺.
+**5.5 Positive crystalline recovery for affinoids.** For a smooth dagger affinoid X/C in degree i, put M=Hⁱ_HK(X), B=Hⁱ_dR(X/B_dR⁺) and r=i. Monodromy untwisting identifies X_st^i(M) with X_cris^i(M). The strengthened affinoid comparison target is Hom_TVS(Hⁱ_proét(X,Q_p(i)),B_cris⁺)≅Hom_TVS(X_cris^i(M),B_cris⁺)=M^∨⊗B_cris⁺. After the stated completed unramified scalar extension and duality it recovers φ on M⊗_(Fⁿʳ)F̂ⁿʳ. Also Filⁱ⁺ᵏB=t^kB for k≥0. The equality with positive crystalline coefficients is an exact target of Remark 9.9(ii); the weaker sandwich M^∨⊗B_cris⁺⊆Hom_VS(X_cris^i(M),B_cris⁺)⊆M^∨⊗t⁻ⁱB_cris⁺ alone does not prove that equality. It rests on a positivity criterion, also a target of this section: for every integer r≥0 and every finite Frobenius module M over Fⁿʳ with slopes in [0,r], with X_crisʳ(M)=(M⊗B_cris⁺)^(φ=pʳ), every λ∈M∨⊗t⁻ʳB_cris⁺ whose evaluation pairing sends the C-points X_crisʳ(M)(C) into B_cris⁺ lies in M∨⊗B_cris⁺, compatibly with extension of scalars to F̂ⁿʳ and with Frobenius (the final equality of Remark 9.9(ii)).
 
-The exact equality is a proof target with the positivity criterion of the supplier contract. It cannot be inferred from the two inclusions: for i=1 the candidate t⁻¹ in the outer bound is absent from B_cris⁺. The source's route through the set of λ∈M∨⊗B_cris whose Frobenius iterates φⁿ(λ), n≥0, lie in M∨⊗B_dR⁺ is not used: PadicHodgeTheory §0.4 proves only φ(B′_cris)⊆B_cris⁺⊆B′_cris for B′_cris={x∈B_cris : φⁿ(x)∈B_dR⁺ for all n≥0} (with φ² at p=2), not B′_cris=B_cris⁺.
+The exact equality is a proof target, and so is the positivity criterion it rests on. It cannot be inferred from the two inclusions: for i=1 the candidate t⁻¹ in the outer bound is absent from B_cris⁺. The source's route through the set of λ∈M∨⊗B_cris whose Frobenius iterates φⁿ(λ), n≥0, lie in M∨⊗B_dR⁺ is not used: PadicHodgeTheory §0.4 proves only φ(B′_cris)⊆B_cris⁺⊆B′_cris for B′_cris={x∈B_cris : φⁿ(x)∈B_dR⁺ for all n≥0} (with φ² at p=2), not B′_cris=B_cris⁺.
 
 (CN25 Remarks 5.19 and 5.21, pp. 38–39; Remark 9.9(ii), p. 58, CN25 line 2859.)
 
-A proof route uses the following steps. Apply eigenspace generation and the weaker positive crystalline Hom sandwich. Use the affinoid exact sequence and torsion-Pair Hom vanishing to remove the differential term. By the sandwich every natural map is evaluation of some λ∈M∨⊗t⁻ⁱB_cris⁺, and its values on X_cris^i(M)(C) lie in B_cris⁺; the positive-crystalline-hom criterion then puts λ in M∨⊗B_cris⁺, which is not supplied by the sandwich. Then extend scalars to F̂ⁿʳ and dualize, respecting φ; use the affinoid filtered de Rham complex for the displayed filtration.
+A proof route uses the following steps. Apply eigenspace generation and the weaker positive crystalline Hom sandwich. Use the affinoid exact sequence and torsion-Pair Hom vanishing to remove the differential term. By the sandwich every natural map is evaluation of some λ∈M∨⊗t⁻ⁱB_cris⁺, and its values on X_cris^i(M)(C) lie in B_cris⁺; the positivity criterion then puts λ in M∨⊗B_cris⁺, which is not supplied by the sandwich. Then extend scalars to F̂ⁿʳ and dualize, respecting φ; use the affinoid filtered de Rham complex for the displayed filtration.
 
 **Checks.**
 
@@ -883,7 +897,7 @@ A proof route uses the following steps. Apply eigenspace generation and the weak
 - i=1: t⁻¹ lies in the outer bound t⁻¹B_cris⁺ but not in B_cris⁺, so the sandwich is strict on the right and does not decide the equality.
 - The positivity criterion for the trivial line at r=1: X_cris¹=(B_cris⁺)^(φ=p) contains t and an element x with θ(x)=1. The coefficient λ=t⁻¹ sends t to 1∈B_cris⁺ but x to x/t, which is not in B_dR⁺ since θ(x)≠0; so λ violates the hypothesis of the criterion, consistently with λ∉B_cris⁺. At r=0 the trivial line has X_cris⁰=Q_p and the criterion is the tautology λ∈B_cris⁺.
 
-*Needs:* §5.4; §§0.6–0.8, crystalline untwisting and the bounded Hom sandwich; §1.5, affinoid differential quotient; VectorBundlesAndIsocrystals VB3, VS Hom vanishing from torsion period modules, into B_dR⁺⊇B_cris⁺; the positive-crystalline-hom contract.
+*Needs:* §5.4; §§0.6–0.8, crystalline untwisting and the bounded Hom sandwich; §1.5, affinoid differential quotient; VectorBundlesAndIsocrystals Layer 5, VS Hom vanishing from torsion period modules, into B_dR⁺⊇B_cris⁺; PadicHodgeTheory §0.4, B_cris⁺ and its Frobenius, for the positivity criterion.
 
 ### 5.6 information and scope of the recovery theorems
 
@@ -907,7 +921,7 @@ For X a point over K the arithmetic Hom values are Fⁿʳ and K; over C the geom
 
 ### Dependencies
 
-Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.8–0.9, 2.3, 2.7–2.8, 5.1 and 6.6–6.7; its natural-period-hom and qbc-pairs presentation contracts; the acyclic-arithmetic-period-hom contract. Only the positive crystalline refinement uses positive-crystalline-hom.
+Layers 0–3 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; PadicHodgeTheory §§3.4–3.7 and 5.2; VectorBundlesAndIsocrystalsPartII §§0.9, 2.3, 2.7–2.8, 2.15, 5.1 and 6.6–6.7; its natural-period-hom contract. Only the positive crystalline refinement uses the positivity criterion of §5.5.
 
 ## Downstream consumers
 
@@ -930,14 +944,14 @@ This roadmap owns the C-lattice version of filtered Frobenius–monodromy module
 The following mathematical objects have one supplier and are not reconstructed here:
 
 - Mathlib supplies the algebraic period-ring carriers `BDeRhamPlus` and `BDeRham`, finite generation `Module.Finite`, freeness `Module.Free`, bundled modules `ModuleCat`, the Witt-fraction-field Frobenius carrier `WittVector.Isocrystal` with its one-dimensional classification `WittVector.isocrystal_classification`, and the categorical predicate `CategoryTheory.BicartesianSq`.
-- Tau Ceti supplies adic spaces and absolute Fargues–Fontaine period-domain and topological quotient geometry. The coherent geometric curve and its bundle theory are VectorBundlesAndIsocrystals VB1 and VB2 classification.
-- AdicSpacesPartII R0–R1 owns morphisms, completed tensors and analytification. Dagger spaces, their de Rham complex, strict differentials, the dagger–rigid comparison, logarithmic forms and formal tubes are AdicSpacesPartIV F1.7–F1.12 and F1.16. Its strict-differential, finiteness and Künneth theorems have discretely valued bases and its resolution lemma is affinoid; the C-valued extensions are exact contracts below. Resolution of proper rigid pairs is PadicHodgeTheory §2.7's analytic log resolution.
-- PadicHodgeTheory §§0.2–0.5, 3.4–3.7 and 5.2 owns generic rational period structures, arithmetic filtered modules, admissibility and arithmetic period functors; its §2.7 owns analytic log resolution of proper rigid spaces. CrystallineCohomology §CR.4.7 owns the slope decomposition of finite Witt isocrystals over perfect residue fields. VectorBundlesAndIsocrystals VB1–VB3 owns geometric bundle classification, slope cohomology and finite Banach–Colmez theory. VectorBundlesAndIsocrystalsPartII §0.9 owns continuous equivariant period Hom, §§2.3, 2.7–2.8 and 4.2–4.3 own TVS and reasonable period Pairs, §§5.1–5.3 own qBC and intrinsic reasonable filtrations, and §§6.6–6.7 own natural period Hom/Ext and the height–rank formula.
+- Tau Ceti supplies adic spaces and absolute Fargues–Fontaine period-domain and topological quotient geometry. The coherent geometric curve and its bundle theory are VectorBundlesAndIsocrystals VB1 and VB2 classification. Gluing a B_e-module to a B_dR⁺-lattice is PhiGammaModulesAndIwasawaCohomology §1.0c.
+- AdicSpacesPartII R0–R1 owns morphisms, completed tensors and analytification. Dagger spaces, their de Rham complex, strict differentials, the dagger–rigid comparison, logarithmic forms and formal tubes are AdicSpacesPartIV F1.7–F1.12 and F1.16, and weak formal schemes, their dagger generic fibres and dagger tubes are its F1.17–F1.18. Its strict-differential, finiteness and Künneth theorems have discretely valued bases and its resolution lemma is affinoid; the C-valued extensions are exact contracts below. Resolution of proper rigid pairs is PadicHodgeTheory §2.7's analytic log resolution.
+- PadicHodgeTheory §§0.2–0.5, 3.3–3.7 and 5.2 owns generic rational period structures, arithmetic filtered modules, admissibility and arithmetic period functors; its §2.7 owns analytic log resolution of proper rigid spaces. CrystallineCohomology §CR.4.7 owns the slope decomposition of finite Witt isocrystals over perfect residue fields. VectorBundlesAndIsocrystals VB1–VB3 owns geometric bundle classification, slope cohomology and finite Banach–Colmez theory. VectorBundlesAndIsocrystalsPartII §0.9 owns continuous equivariant period Hom, §§2.3, 2.7–2.8 and 4.2–4.3 own TVS and reasonable period Pairs, §§5.1–5.3 own qBC and intrinsic reasonable filtrations, and §§6.6–6.7 own natural period Hom/Ext and the height–rank formula.
 - LocallyAnalyticDistributions §§0.0–0.2 owns nonarchimedean locally convex categories, strict derived categories, their left hearts and compact-type duality. Its distribution-algebra extensions do not supply the additional derived-limit contract below.
 - CohomologyComparisons §§4.8–4.9 owns algebraic period comparison and dual descriptions. Its §4.9a owns analytic Hyodo–Kato realization, and the overconvergent crystalline complex of §2.8 is an exact contract below; §§4.10–4.11 state proper rigid comparison over K and C. Those two comparison targets are imported, including their induced filtration, and have no duplicate theorem section here. The proper fundamental square remains an application in Layer 1.
 - ClassicalAdicEtaleCohomology §§1.3–1.4, 8.4 and 9.7 owns the analytic coefficient, proper-base-change and trace framework. Its integral proper-factor contract below is stronger than a prime-to-p torsion statement.
 
-Dense period-Pair presentations, VS-to-TVS period-Hom compatibility and the model-free dagger extension of the comparison direction are exact supplier contracts. They are not replaced by generic propositions standing for their conclusions. The positive crystalline affinoid equality and the continuous splitting each retain a separate proof obligation. Neither is an input to the geometric comparison classes or to the two principal recovery theorems.
+VS-to-TVS period-Hom compatibility and the model-free dagger extension of the comparison direction are exact supplier contracts; the dense period-Pair presentations are VectorBundlesAndIsocrystalsPartII §2.15. They are not replaced by generic propositions standing for their conclusions. The positive crystalline affinoid equality and the continuous splitting each retain a separate proof obligation. Neither is an input to the geometric comparison classes or to the two principal recovery theorems.
 
 ## Exact supplier contracts
 
@@ -963,7 +977,7 @@ R3.4, quasi-Stein spaces, target Cohomology of a countable open exhaustion, supp
 
 ### From TauCetiRoadmap.AdicSpacesPartIV
 
-F1.7–F1.9 supplies dagger spaces, completion, strict neighbourhoods, continuous differentials and the overconvergent de Rham complex. F1.9 supplies strict differentials in its stated discretely valued range; F1.11 supplies its stated finiteness and discretely valued quasi-compact Künneth theorems. F1.8, Coherent cohomology of partially proper dagger spaces equals that of the associated rigid space, supplies vanishing of higher coherent cohomology on a dagger Stein space over any complete nontrivially valued K, in particular over C. F1.12 and F1.16 supplies logarithmic complexes and formal generic fibres and tubes; these contracts keep their own resolution and finiteness hypotheses. Only de Rham statements are requested below: finiteness of Hyodo–Kato and B_dR⁺-cohomology, the Hyodo–Kato side of each tube comparison and the induced lattice maps are derived here from them through the natural Hyodo–Kato comparisons of the dagger-analytic-complexes contract (CN25 Proposition 8.4 proof, line 2564).
+F1.7–F1.9 supplies dagger spaces, completion, strict neighbourhoods, continuous differentials and the overconvergent de Rham complex. F1.9 supplies strict differentials in its stated discretely valued range; F1.11 supplies its stated finiteness and discretely valued quasi-compact Künneth theorems. F1.8, Coherent cohomology of partially proper dagger spaces equals that of the associated rigid space, supplies vanishing of higher coherent cohomology on a dagger Stein space over any complete nontrivially valued K, in particular over C. F1.12 and F1.16 supplies logarithmic complexes and formal generic fibres and tubes; these contracts keep their own resolution and finiteness hypotheses. F1.17–F1.18 supplies weak formal schemes over a complete discrete valuation ring with their étale morphisms and closed immersions, their dagger generic fibres and the dagger tubes of locally closed subsets of the special fibre, which §3.6 uses. Only de Rham statements are requested below: finiteness of Hyodo–Kato and B_dR⁺-cohomology, the Hyodo–Kato side of each tube comparison and the induced lattice maps are derived here from them through the natural Hyodo–Kato comparisons of the dagger-analytic-complexes contract (CN25 Proposition 8.4 proof, line 2564).
 
 What AdicSpacesPartIV must provide (gap:dagger-de-rham-finiteness-over-c): Provide finite-dimensional de Rham cohomology over C in every degree for three classes of smooth dagger spaces over C: quasi-compact ones, naive interiors of smooth dagger affinoids (defined in §1.2), and dagger analytifications of smooth finite-type C-schemes.
 
@@ -971,41 +985,39 @@ What AdicSpacesPartIV must provide (gap:dagger-strictness-over-c): Provide over 
 
 What AdicSpacesPartIV must provide (gap:dagger-kunneth-over-c): Provide over C the cup-product Künneth isomorphism ⊕_(p+q=n) H^p_dR(X)⊗_C H^q_dR(Y)≅H^n_dR(X×Y), for every n≥0, for smooth dagger spaces X,Y over C whose de Rham cohomology is finite dimensional in every degree.
 
-What AdicSpacesPartIV must provide (gap:geometric-finiteness-tubes): Provide, for the two tube settings of §§3.6–3.7 (a weak formal model with local étale charts Spf(O_K{T₁,…,T_n}/(T₁⋯T_s−π)), 1≤s≤m≤n, smooth proper generic fibre and boundary the intersection or the union of the loci T_j=0 for s<j≤m; and a smooth scheme-theoretic complete intersection of c hypersurfaces of codimension c in Pⁿ_K with tubes |f_j|≤ε on integral trivializations), that restriction from the complement of the boundary to the complement of its tube is a quasi-isomorphism of unfiltered de Rham complexes over K and after base change to C, in the second setting for every ε∈|K×| below one bound ε₀ that serves every nonempty Čech intersection of the union case.
+What AdicSpacesPartIV must provide (gap:geometric-finiteness-tubes): Provide, for the two tube settings of §§3.6–3.7 (a weak formal model with local étale charts Spwf(O_K⟨T₁,…,T_n⟩†/(T₁⋯T_s−π)), 1≤s≤m≤n, smooth proper generic fibre and boundary the intersection or the union of the loci T_j=0 for s<j≤m; and a smooth scheme-theoretic complete intersection of c hypersurfaces of codimension c in Pⁿ_K with tubes |f_j|≤ε on integral trivializations), that restriction from the complement of the boundary to the complement of its tube is a quasi-isomorphism of unfiltered de Rham complexes over K and after base change to C, in the second setting for every ε∈|K×| below one bound ε₀ that serves every nonempty Čech intersection of the union case.
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 
-§§0.2–0.5 supplies the geometric rational periods, their embeddings, t, Frobenius and N(u)=−1; §§3.4–3.7 and 5.2 supplies finite (φ,N,G_K)-modules, weak admissibility, the semistable fundamental complex in its stated range. The acyclic smooth-Galois reconstruction and the bounded subfiltration are the two additional contracts below (CN25 Lemmas 5.3–5.4 and Theorem 5.8–Corollary 5.10, CN25 lines 1650–1677, 1730–1773). Smooth Galois Hom is the union of continuous Hom equivariant for G_L over finite extensions L/K, with its natural semilinear descent action. The Hodge filtration is the decreasing convolution filtration and its dual is annihilator in degree 1−j. Its finite-K results alone are not an assertion over every discretely valued K.
+§§0.2–0.5 supplies the geometric rational periods, their embeddings, t, Frobenius and N(u)=−1; §§3.3–3.7 and 5.2 supplies Fontaine's functors, finite (φ,N,G_K)-modules, weak admissibility, the semistable fundamental complex in its stated range. The acyclic smooth-Galois reconstruction and the shrinking of filtrations of acyclic modules are §0.10 and §0.4 above, built on these sections (CN25 Lemmas 5.3–5.4, Theorem 5.8 and Corollaries 5.9–5.10, pp. 32–35). Smooth Galois Hom is the union of continuous Hom equivariant for G_L over finite extensions L/K, with its natural semilinear descent action. The Hodge filtration is the decreasing convolution filtration and its dual is annihilator in degree 1−j. Its finite-K results alone are not an assertion over every discretely valued K.
 
-§2.7, Primitive comparison and integral finiteness, supplies its Analytic log resolution target: for a reduced proper rigid X/C and a dense smooth Zariski open U it constructs a proper morphism Y→X, isomorphic over U, with Y smooth proper and reduced boundary Y∖U a strict normal crossings divisor. Its standing C is the completion of an algebraic closure of a finite extension of Q_p; the contract below extends it to the present C.
-
-What PadicHodgeTheory must provide (gap:proper-pair-resolution-over-c): Provide the analytic log-resolution morphism of PadicHodgeTheory §2.7 over C, the completion of an algebraic closure of any complete discretely valued K of characteristic zero with perfect countable residue field, in particular for a smooth proper rigid X over C and the complement U of a nowhere dense closed analytic subspace Z, giving a proper surjective Y→X from a smooth proper rigid space, isomorphic over U, whose reduced inverse image of Z is a strict normal crossings divisor.
-
-What PadicHodgeTheory must provide (gap:acyclic-arithmetic-period-hom): Provide, for every acyclic arithmetic filtered (φ,N,G_K)-module (M,Fil) over a complete discretely valued K of characteristic zero with perfect countable residue field and V=V_st(M,Fil), continuous evaluation isomorphisms `Hom^sm_(G_K)`(V,B_st)≅M∨ of (φ,N,G_K)-modules over Fⁿʳ and `Hom_(G_K)`(V,B_dR)≅M_K∨ of filtered K-modules with Filʲ(M_K∨)=(Fil¹⁻ʲM_K)⊥, and, when the φ-slopes lie in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, the same isomorphisms for the bounded kernel V_stʳ=tʳV_st with the twist {r} (CN25 Theorem 5.8 and Corollaries 5.9–5.10, lines 1730–1770).
-
-What PadicHodgeTheory must provide (gap:bounded-arithmetic-subfiltration): Provide, for every acyclic arithmetic filtered (φ,N,G_K)-module over a complete discretely valued K of characteristic zero with perfect countable residue field, with φ-slopes in [0,r], Fil⁰M_K=M_K and Filʳ⁺¹M_K=0, a weakly admissible filtration Fil₁ with Filⁱ₁M_K⊆FilⁱM_K for every i and the same two filtration bounds (CN25 Lemma 5.4, line 1670).
-
-What PadicHodgeTheory must provide (gap:positive-crystalline-hom): Provide, for every integer r≥0 and every finite Frobenius module M over Fⁿʳ with slopes in [0,r], with X_crisʳ(M)=(M⊗B_cris⁺)^(φ=pʳ), that every λ∈M∨⊗t⁻ʳB_cris⁺ whose evaluation pairing sends the C-points X_crisʳ(M)(C) into B_cris⁺ lies in M∨⊗B_cris⁺, compatibly with extension of scalars to F̂ⁿʳ and with Frobenius (the final equality of CN25 Remark 9.9(ii), lines 2862–2865).
+§2.7, Primitive comparison and integral finiteness, supplies its Analytic log resolution target: for a reduced proper rigid X/C and a dense smooth Zariski open U it constructs a proper morphism Y→X, isomorphic over U, with Y smooth proper and reduced boundary Y∖U a strict normal crossings divisor. Its C is the completion of an algebraic closure of a complete discretely valued field of mixed characteristic with perfect residue field, which includes the present C. §3.4 applies it to a smooth proper X and the complement U of a nowhere dense closed analytic subspace Z: U is dense, smooth and Zariski open, the reduced inverse image of Z is the reduced boundary Y∖U, and Y→X is surjective, since its image is closed and contains U.
 
 ### From TauCetiRoadmap.VectorBundlesAndIsocrystals
 
 VB1, The exact tensor isocrystal-to-bundle functor, Slope-sensitive cohomology of standard bundles, Untilts and completed local rings, and Harder–Narasimhan filtration of geometric bundles, supplies the curve, its local period rings and slope cohomology. VB2 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles, identifies slope-zero bundles with sums of O. VB3, Sympathetic algebras and the classical category, Curvature, the tilted coherent heart and HN invariants, and Period modules and curvature calculus, supplies finite BC, its curvature filtration, Le Bras realization and the formula ht(H⁰E)−ht(H¹E)=rank E. Within VB3 Period modules and curvature calculus, Curvature-zero finite-length modules identifies finite-length B_dR⁺-modules with the curvature-zero BC objects, so that natural VS maps between them are exactly the B_dR⁺-linear maps (CN25 Proposition 3.17), and VS Hom vanishing from torsion period modules proves that every natural VS map from a BC object killed by a power of t to B_dR⁺ or to B_dR is zero, its bounded-image step included and without assuming the map period-linear (CN25 Corollary 3.18). In particular H¹(O(−1)) has height −1, whereas O has H⁰=Q_p of height 1. A torsion sheaf at a point other than ∞ has height 0 and positive curvature, so positive curvature alone gives no strict height inequality.
 
-What VectorBundlesAndIsocrystals must provide (gap:period-lattice-gluing): Provide effective gluing of a finite projective B_e-module to a full B_dR⁺ lattice over their identified B_dR realization, compatibly with tensor, dual and cohomology, and identify the bounded simultaneous period eigenspace for every finite (φ,N)-module of slopes in [0,r] with the sections of its nonnegative-slope modification.
-
 VB3, Curvature, the tilted coherent heart and HN invariants, target Artinian property of BC, supplies stationarity of every descending chain of BC subobjects of a BC object.
 
-What VectorBundlesAndIsocrystals must provide (gap:bc-countable-inverse-limits): Provide, from the Artinian property of BC (VB3, Curvature, the tilted coherent heart and HN invariants), that R¹lim vanishes for every countable inverse system of finite BC objects with BC transition maps, in the natural VS realization and in the left heart, compatibly with the realization functors (CN25 Remark 3.15, line 764).
+VB3, Countable limits and bounded period targets, target Countable inverse systems of BC objects, supplies, from the Artinian property of BC, that R¹lim vanishes for every countable inverse system of finite BC objects with BC transition maps, in the natural VS realization and, at every sympathetic algebra, in the left heart, where H̃⁰ of the Roos complex is the classical limit whose underlying Q_p-space is the VS limit, compatibly with the maps induced by algebra maps (CN25 Remark 3.15, line 764).
+
+### From TauCetiRoadmap.PhiGammaModulesAndIwasawaCohomology
+
+§1.0c, Period sheaves, curve charts and B-pairs, supplies at d=1, over the field C♭ with its untilt C, the classical B-pairs: a finite projective B_e-module and a full B_dR⁺-lattice in its B_dR-realization glue to a vector bundle on the curve, by an exact tensor equivalence compatible with duals, and H⁰ and H¹ of the bundle are those of the difference-map complex of the B-pair. §0.2 applies it to the B_e-module (M⊗B_st)^(N=0,φ=1) and the lattice L; the identification of the bounded eigenspace X_stʳ(M) with the sections of a nonnegative-slope modification is §0.5's own statement.
+
+### From TauCetiRoadmap.PadicPeriodRings
+
+Section 3.1 gives the density of the image of the canonical `G_K`-equivariant lift `K̄→B_dR⁺` for the inverse limit of the Banach quotient topologies, for every complete discretely valued `K` of characteristic zero with perfect residue field. This roadmap’s §5.1 uses this through VectorBundlesAndIsocrystalsPartII §0.9 (CN25, Proposition 2.13(ii), p. 11).
 
 ### From TauCetiRoadmap.VectorBundlesAndIsocrystalsPartII
 
-§0.9, Continuous equivariant Hom in de Rham periods, gives Hom_G_L(C,B_dR)=0 and Hom_G_L(tʲB_dR⁺/tᵏB_dR⁺,B_dR)=0 for integers j<k and every finite extension L/K, by applying its general-base statement to L. Maps are continuous Q_p-linear and G_L-equivariant, with the natural topologies and actions, and are not assumed period-linear; its density input is §0.8 (CN25 Proposition 2.14(iv), p.11, CN25 line 500).
+§0.9, Continuous equivariant Hom in de Rham periods, gives Hom_G_L(C,B_dR)=0 and Hom_G_L(tʲB_dR⁺/tᵏB_dR⁺,B_dR)=0 for integers j<k and every finite extension L/K, by applying its general-base statement to L. Maps are continuous Q_p-linear and G_L-equivariant, with the natural topologies and actions, and are not assumed period-linear; its density input is PadicPeriodRings §3.1 (CN25 Proposition 2.14(iv), p.11, CN25 line 500).
 
 §2.3, Topological Vector Spaces, and §§2.7–2.8, Completed balanced period Modules and Period Pairs in the left heart, supply the sympathetic functors, their pointwise exact structure, and torsion period Pairs. §§4.2–4.3 supply reasonable models and same-type presentations. §5.1, Filtered quasi–Banach–Colmez spaces, supplies qBC with its specified three-piece filtration, signed height and compatibility with finite BC; §§5.2–5.3 supply positive-BC orthogonality and intrinsic uniqueness when the middle Pair is reasonable. Height is the sum of the two finite-BC heights; no finite dimension is assigned to the middle Pair (CN25 Definitions 4.4–4.5, pp.21–22, CN25 lines 992–1025; Proposition 4.26, p.28, CN25 line 1432).
 
 §6.6, Vanishing and exactness in nonpositive curvature, supplies Ext¹_VS(W,B_dR)=0 for finite BC W of curvature ≤0, in particular for finite-length B_dR⁺-modules. §6.7, Height and period Hom/Ext ranks, supplies rank_B_dR Hom_VS(W,B_dR)=ht(W) in that range; for general finite BC W the right side is ht(W)+rank_B_dR Ext¹_VS(W,B_dR). These are natural VS maps, rather than arbitrary Q_p-linear maps of C-points (CN25 Lemma 3.26 and Proposition 3.27, pp.19–20, CN25 lines 921–955).
 
-What VectorBundlesAndIsocrystalsPartII must provide (gap:qbc-pairs): For every torsion period Pair represented by W₁→W₂, supply the dense finite-length period-Module presentations of its model terms after completed base change to sympathetic algebras, with continuous natural transition maps, so that vanishing on the finite-length pieces tests vanishing of continuous natural maps from the Pair to B_dR or B_st. No reasonableness assumption is imposed. This is the presentation input to geometric recovery (CN25 Theorem 9.8 proof, p.57, CN25 lines 2829–2835); the TVS, Pair and qBC constructions themselves are the sections specified above.
+§2.15, Finite-length exhaustion of period Pairs, supplies, for every torsion period Pair represented by W₁→W₂, the dense finite-length period-Module presentations of its model terms after completed base change to sympathetic algebras, with continuous natural transition maps, and the test that a natural map from the Pair to a functor valued in Hausdorff locally convex Q_p-spaces with continuous transition maps vanishes if and only if it vanishes on every finite-length piece; geometric recovery applies it to maps to B_dR and B_st. No reasonableness assumption is imposed. This is the presentation input to geometric recovery (CN25 Theorem 9.8 proof, p.57, CN25 lines 2829–2835); the TVS, Pair and qBC constructions themselves are the sections specified above.
 
 What VectorBundlesAndIsocrystalsPartII must provide (gap:natural-period-hom): For finite BC W with its natural TVS realization and P=B_dR or B_st, prove that forgetting topology induces Hom_TVS(W,P)≅Hom_VS(W,P), compatible with evaluation and period scalar multiplication. This includes the eigenspaces and bounded kernels of §§0.5–0.8 and the finite-length period Modules used in geometric recovery; the VS Ext vanishing and rank formula are §§6.6–6.7 (CN25 Proposition 5.20, p.38, CN25 line 1896; Theorem 9.8 proof, p.57, CN25 lines 2841–2853).
 
@@ -1032,8 +1044,6 @@ What CohomologyComparisons must provide (gap:stable-range-period-map): Provide, 
 What CohomologyComparisons must provide (gap:stein-affinoid-syntomic-diagram): Provide, for a smooth dagger Stein space or smooth dagger affinoid X over C and r≥0, the degree-r syntomic diagram of CN25 Theorem 6.14: its two strictly exact rows, strict vertical maps with closed image, and the Fréchet, respectively LB, topology on degree-r syntomic cohomology, compatibly with α_r (CN25 Theorem 6.14, line 2098).
 
 What CohomologyComparisons must provide (gap:analytic-exhaustion-descent): Provide, for a smooth dagger space X over C with a countable increasing admissible exhaustion by small quasi-compact open dagger subspaces X_n, the derived-limit descent RΓ(X)≃Rlim_n RΓ(X_n) for the Hyodo–Kato, filtered B_dR⁺-de Rham, syntomic and pro-étale complexes; the vanishing R¹lim_n X_n^(r,i)=0 and R¹lim_n Fbar_n^(r,i)=0; and, for a Stein exhaustion by affinoids, the identification of the derived inverse systems of the dagger pieces with those of their rigid completions after cofinal strict shrinkings (CN25 Remark 8.9(i), line 2601; Proposition 8.12 proof, line 2664).
-
-What CohomologyComparisons must provide (gap:de-rham-quotient-splitting): Provide, for a smooth quasi-compact dagger space X over C, every finite covering of X by smooth dagger affinoids and every integer q, with RΓ^q the degree-q term of the associated Čech–de Rham complex computing RΓ_dR(X/B_dR⁺) in its natural topology, E_q=RΓ^q/im(d^(q−1)), H_q=ker(d^q)/im(d^(q−1))=H^q_dR(X/B_dR⁺) and Q_q=RΓ^q/ker(d^q) with their quotient and subspace topologies, a continuous B_dR⁺-linear retraction E_q→H_q of the inclusion, for the finite-free topology on H_q, whose kernel maps homeomorphically onto Q_q (CN25 Proposition 7.15 proof, lines 2439–2444).
 
 What CohomologyComparisons must provide (gap:overconvergent-crystalline-complex): Provide, for a smooth quasi-compact dagger space X over C, a functorial overconvergent log-crystalline complex RΓ_cris(X) built from semistable weak formal hypercoverings, with its Frobenius, its completion map to the filtered complex RΓ_dR(X/B_dR⁺), and a Frobenius-compatible strict quasi-isomorphism RΓ_cris(X)≃RΓ_HK(X)⊗̂B_cris⁺, not Galois equivariant, with the Hyodo–Kato complex over the completion of Fⁿʳ and compatible with its Fⁿʳ version, distinct from ordinary completed log-crystalline cohomology of a nonproper model (CN25 §7.3, lines 2394–2402).
 

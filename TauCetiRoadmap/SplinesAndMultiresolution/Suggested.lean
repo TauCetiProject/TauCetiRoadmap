@@ -442,7 +442,7 @@ abbrev L2R : Type := Lp ℝ 2 (volume : Measure ℝ)
 /-- 5.1 The atom `g_{j,k} = 2^{j/2} g(2^j · − k)`: translation by `k`, then the normalized
 dilation by `2^{−j}`. -/
 def waveletAtom (j k : ℤ) (g : L2R) : L2R :=
-  (volume : Measure ℝ).dilateLp 2 ((2 : ℝ) ^ (-j)) (zpow_pos two_pos _)
+  (volume : Measure ℝ).dilateLp ℝ 2 ((2 : ℝ) ^ (-j)) (zpow_pos two_pos _)
     ((volume : Measure ℝ).translateLp 2 (-(k : ℝ)) g)
 
 /-- 5.1 An orthonormal multiresolution analysis of `L²(ℝ)` with scaling function `φ`. -/

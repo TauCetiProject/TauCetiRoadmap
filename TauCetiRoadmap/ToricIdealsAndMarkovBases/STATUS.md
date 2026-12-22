@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ToricIdealsAndMarkovBases","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a","ts":"2026-12-17T03:03:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"Graver basis finiteness (3.1), Graver binomials in reduced Gröbner bases (3.2), circuits (3.3), the unimodular case (3.4), least test sets (3.5)","state":"untouched"}],"readme_sha":"8ef0fa86e587fb362b169596e22d010e52d49d4e6aeb9adc65f3cdb5a9529afa","roadmap":"ToricIdealsAndMarkovBases","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+# Status: ToricIdealsAndMarkovBases
+
+This file documents the status of the ToricIdealsAndMarkovBases roadmap up until `c30a3a6` (2026-12-17T03:03:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 2 are done: the fundamental theorem of Markov bases, the fibre chain, fibre minima as standard monomials and the Conti–Traverso theorem are all proved. Layer 3 (Graver bases, circuits, the unimodular case and test sets) has not begun. The README's Layer 1 examples are also still open.
+
+### Named results
+
+- **The fundamental theorem of Markov bases** — over any nontrivial commutative ring, a set of moves (possibly infinite) connects every fibre exactly when the binomials of those moves generate the toric ideal. The direction from Markov basis to generation [holds over every ring](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/MarkovBasis.html#Matrix.IsMarkovBasis.span_moveBinomial_eq_toricIdeal). ([`Matrix.isMarkovBasis_iff_span_eq_toricIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/MarkovBasis.html#Matrix.isMarkovBasis_iff_span_eq_toricIdeal))
+- **The Conti–Traverso theorem** — if a monomial order refines a cost function on exponents, the normal form of `X^u` modulo the toric ideal is `X^w` with `w` a least-cost point of the fibre of `u`. The cost need not be linear. ([`MonomialOrder.IsGroebnerBasis.exists_normalForm_monomial_toricIdeal`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/IntegerProgramming.html#MonomialOrder.IsGroebnerBasis.exists_normalForm_monomial_toricIdeal))
+- **Standard monomials are fibre minima** — over any nontrivial commutative ring, an exponent is standard for the toric ideal exactly when it is least in its fibre. Every fibre therefore holds exactly one standard monomial ([existence](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/IntegerProgramming.html#MonomialOrder.exists_mem_standardMonomials_toricIdeal), [uniqueness](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/IntegerProgramming.html#MonomialOrder.eq_of_mem_standardMonomials_toricIdeal)). ([`MonomialOrder.mem_standardMonomials_toricIdeal_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/IntegerProgramming.html#MonomialOrder.mem_standardMonomials_toricIdeal_iff))
+- **Uniqueness of the stationary law of the fibre chain** — on a finite nonempty fibre whose points the moves connect, the Metropolis–Hastings fibre chain with positive finite weights has exactly one invariant probability. That probability is [the normalised weight measure](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.isProbabilityMeasure_and_invariant_fiberChain_iff). ([`Matrix.existsUnique_invariant_probability_fiberChain`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.existsUnique_invariant_probability_fiberChain))
+- **Irreducibility of the fibre chain** — with positive finite weights, the chain is irreducible for counting measure exactly when the moves connect the fibre. In particular it is irreducible for every [Markov basis](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.IsMarkovBasis.isIrreducible_fiberChain). It is [reversible](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.isReversible_fiberChain) for any weights, on any fibre. ([`Matrix.isIrreducible_fiberChain_iff`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.isIrreducible_fiberChain_iff))
+
+### Notable definitions and infrastructure
+
+- **Markov bases and move steps** — a [Markov basis](https://taucetiproject.org/docs/TauCeti/Combinatorics/VectorPartition/MarkovBasis.html#Matrix.IsMarkovBasis) is a set of moves whose steps [`Set.IsMoveStep`](https://taucetiproject.org/docs/TauCeti/Combinatorics/MoveStep.html#Set.IsMoveStep) join any two points of each fibre. Fibres are phrased as [vector partitions](https://taucetiproject.org/docs/TauCeti/Combinatorics/VectorPartition/Defs.html#Matrix.vectorPartitions) rather than the README's copied `Fibre` type. The same connectivity notion is the hypothesis of both the fundamental theorem and the fibre chain.
+- **The fibre chain** — [`Matrix.fiberChain`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.fiberChain) is the Metropolis–Hastings kernel whose [proposal](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/Fibre.html#Matrix.fiberProposal) picks a move and a sign uniformly and stays put when the step leaves the fibre. This is the sampler of Drton, Sturmfels and Sullivant.
+- **The fibrewise coefficient test** — a polynomial lies in the toric ideal exactly when [its coefficients on each fibre sum to zero](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/Basic.html#TauCeti.mem_toricIdeal_iff_sum_coeff_eq_zero). The README's route to 3.2 (reduced Gröbner basis elements are Graver binomials) relies on this test.
+
+### Roadmap coverage
+
+Layer 1 is done: the fundamental theorem (1.1) and the fibre chain (1.2) are proved. The latter is proved with an irreducibility criterion that is an equivalence and with reversibility for arbitrary weights. The README's two Layer 1 examples are not in the tree: that finite Markov bases exist, and that the `2 × 2` table move is a Markov basis. Layer 2 is done: 2.1 and the Conti–Traverso theorem 2.2 are proved over any nontrivial commutative ring. Layer 3 is untouched: searching the tree finds no conformal order, Graver basis, circuits or test sets.
+
+## The frontier
+
+- **Finiteness of the Graver basis (3.1)** — define the conformal order, the Graver basis and circuits, and prove finiteness by Dickson's lemma, orthant by orthant. This item is independent of the rest of the roadmap.
+- **Reduced Gröbner bases consist of Graver binomials (3.2)** — the at-most-one-standard-monomial-per-fibre result and the coefficient test it needs are now in place. Only the Graver definitions of 3.1 are missing.
+- **Finite Markov bases exist, and the `2 × 2` table move** — both are short corollaries of the fundamental theorem. The first combines it with [finite binomial generation of the toric ideal](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/ToricIdeal/Basic.html#TauCeti.exists_finset_toricIdeal_eq_span).
+- **Every circuit lies in some reduced Gröbner basis (3.3)** — the route uses a lexicographic order that puts the variables outside the circuit's support first. It depends on 3.2.
+- **The unimodular case and test sets (3.4, 3.5)** — under the minor condition the Graver basis equals the set of circuits, and the Graver basis is the least test set. The README routes 3.4 through the vertex-integrality theorem of IntegerPolyhedraAndTotalUnimodularity 2.1.

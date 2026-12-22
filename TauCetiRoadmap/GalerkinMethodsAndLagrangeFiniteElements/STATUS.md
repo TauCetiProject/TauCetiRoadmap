@@ -1,60 +1,39 @@
-<!--tauceti-status:v1 {"roadmap":"GalerkinMethodsAndLagrangeFiniteElements","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"unassessed"},{"id":"Layer 2","remaining":"not in the record: the inscribed-ball star-convexity statement (ball_subset_and_starConvex) and bijectivity of the cell map","state":"partial"},{"id":"Layer 3","remaining":"the Ciarlet-element lemmas of 3.1 (counting criterion, duality, projection) are not established in this record","state":"partial"},{"id":"Layer 4","remaining":"conformity stated for lagrangeSpace itself, the W1p and W1p0 submodules, the W1p0 converse via traces, additivity of integrals over cells","state":"partial"},{"id":"Layer 5","remaining":"nodal and global interpolation error, the Scott-Zhang operator, the discrete trace inequality and the global inverse estimate","state":"partial"},{"id":"Layer 6","remaining":"existence and Cea in 6.1 not shown here; convergence and energy rates of 6.2; the h-rate Aubin-Nitsche bound and the L2 rate","state":"partial"}],"readme_sha":"31ad6194d547067bd44b122f18f973a0fd112318bdef7c371aa07d89be099358","roadmap":"GalerkinMethodsAndLagrangeFiniteElements","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+<!--tauceti-status:v1 {"roadmap":"GalerkinMethodsAndLagrangeFiniteElements","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the Scott-Zhang approximation estimates summed over cells and its patch stability bound","state":"partial"},{"id":"Layer 6","remaining":"the h^s energy-norm rate, Aubin-Nitsche with the factor h, and the L2 rate","state":"partial"}],"readme_sha":"31ad6194d547067bd44b122f18f973a0fd112318bdef7c371aa07d89be099358","roadmap":"GalerkinMethodsAndLagrangeFiniteElements","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
 # Status: GalerkinMethodsAndLagrangeFiniteElements
 
-This file documents the status of the GalerkinMethodsAndLagrangeFiniteElements roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+This file documents the status of the GalerkinMethodsAndLagrangeFiniteElements roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The discrete side is largely built: the Lagrange element, the global Lagrange space with its unisolvence, and shape-regular mesh geometry. Approximation is only beginning. Affine scaling and a local inverse estimate are in place, but nodal interpolation error, the Scott–Zhang operator and the energy-norm rates have not begun. The record does not show the state of the abstract Galerkin theory of Layer 1.
+**At a glance.** The abstract Galerkin theory, the geometry of cells and meshes, Ciarlet and Lagrange elements, and the Lagrange spaces with their conformity are done. The Lagrange method for the Dirichlet problem is proved to converge. What remains is quantitative. The Scott–Zhang operator and the stability of its degrees of freedom exist, but its approximation estimates do not, so no convergence rate has been proved in either the energy norm or `L²`.
 
 ### Named results
 
-- **Unisolvence of the Lagrange element**: on a spanning simplex, a polynomial of degree at most `k` is determined by its values at the Lagrange nodes, and any values can be prescribed. As a consequence, [every function has exactly one Lagrange interpolant](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Element.html#Affine.Simplex.existsUnique_isLagrangeInterpolant). ([`isUnisolvent_lagrangeElement`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Element.html#Affine.Simplex.isUnisolvent_lagrangeElement))
-- **Global unisolvence**: at positive degree, evaluation at the global nodes is a bijection on the continuous piecewise polynomials of a mesh. Hence the [dimension of the space](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Space.html#TauCeti.SimplicialMesh.finrank_lagrangeSpace) is the number of distinct global nodes. ([`isUnisolvent_lagrangeGlobalElement`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Space.html#TauCeti.SimplicialMesh.isUnisolvent_lagrangeGlobalElement))
-- **Conformity in `W^{1,p}`**: a function Lipschitz on each closed cell of a mesh is a `W^{1,p}` function on the open mesh domain for every `1 ≤ p ≤ ∞`, and its weak gradient is its classical gradient. ([`exists_W1p_of_lipschitzOnWith`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Conformity.html#TauCeti.SimplicialMesh.exists_W1p_of_lipschitzOnWith))
-- **Neighbouring cells have comparable diameters**: in dimension at least two, on a shape-regular mesh with connected stars, two cells that meet have diameters within a factor depending only on `σ` and `d`. ([`cellDiam_le_pow_mul_cellDiam_of_inter_nonempty`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/ShapeRegularity.html#TauCeti.SimplicialMesh.cellDiam_le_pow_mul_cellDiam_of_inter_nonempty))
-- **The Aubin–Nitsche estimate for the Dirichlet problem**: under `H²` regularity of the adjoint problem, it bounds the `L²` error of a Galerkin solution in a general subspace. ([`norm_value_sub_le_of_hasAdjointH2Regularity`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/DirichletProblem.html#TauCeti.IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity))
+- **Convergence of the Lagrange finite element method** — for a uniformly elliptic operator in pure divergence form, conforming Galerkin solutions of positive degree on shape-regular meshes converge to the weak Dirichlet solution in the gradient `L²` norm as the mesh size tends to zero. ([`tendsto_galerkin`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/DirichletConvergence.html#TauCeti.tendsto_galerkin))
+- **The Banach–Nečas–Babuška theorem** — a bounded form from a Banach space to the dual of a reflexive space is bijective exactly when it satisfies the inf-sup condition and separates test functions. It anchors the discrete inf-sup theory, Fortin's criterion and its converse. ([`bijective_iff_infSup`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/WellPosedness.html#ContinuousLinearMap.bijective_iff_infSup))
+- **Céa's lemma for the Dirichlet problem** — in the gradient seminorm, the Galerkin error is at most `Λ/λ` times the error of any element of the trial space, and the Galerkin solution exists and is unique in every finite-dimensional subspace of `H¹₀`. ([`norm_gradient_sub_le_div_mul_norm_gradient_sub`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/DirichletProblem.html#TauCeti.norm_gradient_sub_le_div_mul_norm_gradient_sub))
+- **The Xu–Zikatanov bound** — on an inner product trial space, the quasi-optimality constant improves from Babuška's `1 + ‖A‖/α` to `‖A‖/α`. ([`norm_sub_le_of_infSup_of_hilbert`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/XuZikatanov.html#ContinuousLinearMap.norm_sub_le_of_infSup_of_hilbert))
+- **Lagrange interpolation error** — on shape-regular cells, the interpolation error in a `W^{m,p}` seminorm is bounded by `h_K^{r−m}` times the `W^{r,p}` seminorm, with one constant across a mesh. ([`exists_lagrangeInterpolation_error_le`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Interpolation.html#TauCeti.exists_lagrangeInterpolation_error_le))
 
 ### Notable definitions and infrastructure
 
-- **The Lagrange space** of a mesh holds the functions that vanish off the mesh and agree with a polynomial of degree at most `k` on each closed cell. It is the trial space for Layers 5 and 6. ([`lagrangeSpace`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Space.html#TauCeti.SimplicialMesh.lagrangeSpace))
-- **The cell Jacobian** is the linear part of the map from the reference simplex. It comes with bounds on its norm, its inverse and its determinant in terms of `h_K` and `ρ_K`, and with the `Lᵖ` change of variables. Interpolation estimates transfer through it. ([`cellJacobian`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/AffineScaling.html#Affine.Simplex.cellJacobian))
-- **Adjoint `H²` regularity** is a named hypothesis with an explicit constant. It isolates the elliptic regularity that no roadmap yet proves for polyhedral domains. ([`HasAdjointH2Regularity`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/DirichletProblem.html#TauCeti.HasAdjointH2Regularity))
+- **The Scott–Zhang projection** — a continuous linear projection from `W^{1,p}` of the mesh domain onto the conforming Lagrange subspace, at positive degree and finite exponent. It is assembled from nodal moment functionals, whose values are now bounded by scaled norms on shape-regular cells ([stability of the degrees of freedom](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/WeightBound.html#TauCeti.SimplicialMesh.exists_abs_le_of_isScottZhangNodeFunctional)). Its estimates would feed every rate in Layer 6. ([`exists_scottZhangProjection`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/ScottZhang.html#TauCeti.SimplicialMesh.exists_scottZhangProjection))
+- **Boundary facets and zero boundary values** — the frontier of a mesh region is the union of the facets that belong to only one cell. With the facet trace, this characterises the zero-boundary Lagrange functions as those vanishing on the frontier. ([`frontier_domain_eq_iUnion`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/BoundaryFacet.html#TauCeti.SimplicialMesh.frontier_domain_eq_iUnion), [`coe_lagrangeEquivW1p_mem_w1p0Submodule_iff`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/BoundaryValues.html#TauCeti.SimplicialMesh.coe_lagrangeEquivW1p_mem_w1p0Submodule_iff))
+- **The Sobolev Lagrange submodules** — the `W^{1,p}` and `W^{1,p}_0` functions whose value is a Lagrange function. They are the trial spaces of every Galerkin statement in Layer 6. ([`lagrangeSubmoduleW1p0`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/Conformity.html#TauCeti.SimplicialMesh.lagrangeSubmoduleW1p0))
 
 ### Roadmap coverage
 
-**Layer 2**
-- Proved: the cell map onto the reference simplex, `0 < h_K` and `ρ_K ≤ h_K`, the interior of the closed cell, bounded overlap and neighbouring cells.
-- Not in the record: inscribed-ball star-convexity and bijectivity of the cell map.
-
-**Layer 3**
-- 3.2 is complete: unisolvence, the unique interpolant, affine equivalence and face unisolvence.
-- 3.1: the Ciarlet framework is in use; its counting, duality and projection lemmas are not in this record.
-
-**Layer 4**
-- Finite dimension and global unisolvence are done.
-- Conformity is proved for piecewise-Lipschitz functions. It is not yet stated for the Lagrange space itself.
-- Missing: the `W^{1,p}` submodules, the `W^{1,p}_0` converse and additivity of integrals over cells.
-
-**Layer 5**
-- Partial: affine scaling and a local inverse estimate.
-- Missing: nodal and global interpolation error, Scott–Zhang, the discrete trace inequality and the global inverse estimate.
-
-**Layer 6**
-- Partial: Aubin–Nitsche in an abstract subspace; existence and Céa (6.1) are not in this record.
-- Untouched: energy-norm convergence and rates, the `h`-rate form of Aubin–Nitsche and the `L²` rate.
-
-**Layer 1**
-- Unassessed.
+- **Layers 1 to 4 are done.** Layer 1 has well-posedness, discrete inf-sup, Fortin and its converse, Céa, Babuška, Xu–Zikatanov, both Strang lemmas and abstract Aubin–Nitsche. Layer 2 has cells, meshes, shape regularity, bounded overlap and comparable neighbours. Layer 3 has Ciarlet elements and Lagrange unisolvence. Layer 4 now includes the [`W^{1,p}_0` converse](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Lagrange/BoundaryValues.html#TauCeti.SimplicialMesh.eqOn_zero_frontier_of_mem_w1p0Submodule), alongside finite dimension, global unisolvence, conformity and additivity over cells.
+- **Layer 5 is partial.** Nodal interpolation (5.1) and the inverse and discrete trace estimates (5.3) are done. For 5.2, the projection and the stability of its nodal functionals exist. The summed `h_K`-weighted approximation estimates and the patch stability bound `‖Iu‖_{W^{1,p}(K)} ≤ C‖u‖_{W^{1,p}(S_K)}` do not.
+- **Layer 6 is partial.** The discrete problem, Céa (6.1) and convergence without a rate (6.2) are done. The `h^s` energy rate, Aubin–Nitsche with an explicit factor `h`, and the `L²` rate are not. Only the [subspace form of Aubin–Nitsche](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Galerkin/DirichletProblem.html#TauCeti.IsGalerkinSolution.norm_value_sub_le_of_hasAdjointH2Regularity) under adjoint `H²` regularity exists.
 
 ## The frontier
 
-- **Nodal interpolation error (5.1)**: the local and global estimates `|f − q|_{m,p} ≤ C h_K^{r−m} |u|_{r,p}` on shape-regular cells. The affine scaling is ready. The step needs the Bramble–Hilbert lemma and Sobolev point evaluation from SobolevPolynomialApproximation §§4.1 and 5.1.
-- **Conformity of the Lagrange space (4.2)**: combine the piecewise-Lipschitz result with [the Lipschitz bound for piecewise-smooth functions](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/FiniteElement/Conformity.html#TauCeti.SimplicialMesh.exists_lipschitzOnWith_of_contDiffOn) to state membership in `W^{1,p}` and `W^{1,p}_0` for the Lagrange space itself. The `W^{1,p}_0` converse needs the trace of PDE §1.6.
-- **The Scott–Zhang operator (5.2)**: bounded overlap and comparable neighbouring diameters, the two mesh facts its summation needs, are now proved. It still needs face averages against Hausdorff measure and the estimates of 5.1.
-- **Rates for the Dirichlet problem (6.2, 6.3)**: energy-norm convergence and the `h^s` rate via Céa and Scott–Zhang. Feeding Scott–Zhang into the existing Aubin–Nitsche estimate then gives the `L²` rate `h^{s+1}`.
-- **Layer 1 and the rest of 5.3**: the abstract Galerkin theory (Banach–Nečas–Babuška, Fortin, Céa, the Strang lemmas) needs auditing against earlier work. The discrete trace inequality and the global inverse estimate are not started.
+- **Scott–Zhang approximation estimates (5.2)**: prove the `‖u − Iu‖` and `‖∇(u − Iu)‖` bounds summed over cells with powers of `h_K`. The nodal-functional stability, bounded overlap, comparable neighbouring diameters and Bramble–Hilbert on cells are in place, so what is missing is the local patch estimate and its summation.
+- **Scott–Zhang patch stability (5.2)**: the bound of `Iu` on a cell by `u` on its patch. The README notes that it needs a restriction to a union of cells, which is not an open cell.
+- **The energy-norm rate (6.2)**: `‖∇(u − u_h)‖ ≤ C h^s |w|_{s+1,2}` is Céa, which is proved, combined with the Scott–Zhang estimate at `p = 2`. It waits only on the first item.
+- **Aubin–Nitsche with the factor `h` and the `L²` rate (6.3)**: apply the Scott–Zhang estimate to the dual solution in the existing subspace Aubin–Nitsche bound, then use the 6.2 rate.

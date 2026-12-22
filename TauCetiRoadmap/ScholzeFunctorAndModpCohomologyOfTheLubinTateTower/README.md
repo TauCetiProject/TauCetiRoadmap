@@ -93,7 +93,7 @@ Under this comparison, the supplied component-label API takes the following form
 - For r=1, F=ℚ₃ and m=1, the height-zero level over F̆ is the spectrum of the totally ramified quadratic Lubin–Tate extension of F̆, one connected component; after base change to C it has |𝔽₃ˣ|=2 components. Counting (O_F/ϖᵐ)ˣ over F̆ instead of over C gives 2 where the answer is 1. At m=0 both counts are 1.
 - For F=ℚ₂ and m=1, (O_F/2)ˣ has one element. For m=2 it has two; the transition sends both to the one label at m=1.
 
-*Needs:* ProetaleCohomologyOfPAdicCurvesAndTowers §7.1; EndoscopicTransferAndUnitaryTraceComparison §§12.2–12.8, 12.11, 12.14; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2; ClassFieldTheory Layer 9; the supplied period torsor.
+*Needs:* ProetaleCohomologyOfPAdicCurvesAndTowers §7.1; EndoscopicTransferAndUnitaryTraceComparison §§12.2–12.8, 12.11, 12.14; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2; ClassFieldTheory Layer 9; the supplied period torsor.
 
 ### 0.3 Compact p-adic Lie groups and complete local coefficients
 
@@ -119,7 +119,7 @@ The admissibility API consists of the following facts.
 - The trivial module 𝔽_p for any compact p-adic Lie group has a one-dimensional fixed space, whereas a countably infinite trivial sum does not. These distinguish both directions of the finite-generation criterion.
 - For A=ℤ_p and V=ℚ_p/ℤ_p with trivial H=1, V[pⁱ] has pⁱ elements but H⁰=V is infinite. The bounded-exponent hypothesis in the cohomology finiteness statement is essential.
 
-*Needs:* the smooth and derived categories of SmoothRepresentationsOfLocalGroups SR.0/SR.0d; PadicLocalLanglandsForGL2Qp §§0.1, 0.3; ModpRepresentationsOfGL2OverLocalFields MP.0/torsion-admissibility; NoncommutativeAndEquivariantIwasawa Layer 0; DeformationAndDerivedPatchingAlgebra Layer 1; CompletedCohomologyPartII Layer 3; `continuousCohomology`.
+*Needs:* the smooth and derived categories of SmoothRepresentationsOfLocalGroups SR.0/SR.0d; PadicLocalLanglandsForGL2Qp §§0.1, 0.3; ModpRepresentationsOfGL2OverLocalFields §0.1; NoncommutativeAndEquivariantIwasawa Layer 0; DeformationAndDerivedPatchingAlgebra Layer 1; CompletedCohomologyPartII Layer 3; `continuousCohomology`.
 
 ### Examples
 
@@ -180,7 +180,7 @@ For a compact object M in the dual category of locally admissible smooth O-torsi
 
 Let C/ℚ_p be complete algebraically closed, V separated smooth and quasicompact over Spa(C,O_C), and U⊂V a quasicompact open strictly contained in V. Here strict containment means that for every maximal point Spa(K,O_K)→U and every open bounded valuation subring K⁺⊂K, the point extends to Spa(K,K⁺)→V. Prove that the image of Hⁱ(V_ét,O⁺/p)→Hⁱ(U_ét,O⁺/p) is almost finitely generated over O_C for every i≥0 (SCH18, Corollary 3.6, pp. 12–13; SCH18 line 511).
 
-A route uses Temkin’s good-germ criterion to find affinoid neighbourhoods of the full closures of maximal points, then good-coordinate charts and nested strict rational subsets, on which the local image estimate of gap:local-almost-finite-image applies. Maps of the resulting Čech spectral sequences propagate almost finite images (SCH18, Lemma 3.5 and proof of Corollary 3.6, pp. 12–13; SCH18 line 505, line 530). Both smoothness and separatedness enter that route; no global toric coordinates or properness hypothesis replaces the strict containment condition.
+A route uses Temkin’s good-germ criterion to find affinoid neighbourhoods of the full closures of maximal points, then good-coordinate charts and nested strict rational subsets, on which the local image estimate of AInfCohomology §AI.3.4 applies. Maps of the resulting Čech spectral sequences propagate almost finite images (SCH18, Lemma 3.5 and proof of Corollary 3.6, pp. 12–13; SCH18 line 505, line 530). Both smoothness and separatedness enter that route; no global toric coordinates or properness hypothesis replaces the strict containment condition.
 
 **Checks.**
 
@@ -189,7 +189,7 @@ A route uses Temkin’s good-germ criterion to find affinoid neighbourhoods of t
 - For concentric discs of radii |p| and 1, the smaller disc is strictly contained in the larger; its Gauss boundary has radius |p|<1. Reversing the radii gives no inclusion at all.
 - For U empty, the restriction image is zero in every degree; no nonempty-cover hypothesis is smuggled into the finite-image statement.
 
-*Needs:* AdicSpacesPartII R0.10–R0.18 and gap:temkin-good-germs; AInfCohomology gap:local-almost-finite-image; PerfectoidSpaces P0 and P3; the finite-image spectral-sequence argument on finite nested covers.
+*Needs:* AdicSpacesPartII R0.10–R0.18 and gap:temkin-good-germs; AInfCohomology §AI.3.4; PerfectoidSpaces P0 and P3; the finite-image spectral-sequence argument on finite nested covers.
 
 ### 1.4 Frobenius rigidity for almost finite module systems
 
@@ -368,7 +368,7 @@ For F=ℚ_p and irreducible π, prove that the middle comparison is an isomorphi
 - For π=δ∘det, SL₂ acts trivially and its H¹ is zero. Thus S¹ injects into the multiplicity space, and for odd p both vanish in the unquotiented infinite tower.
 - For p≥5 the exceptional irreducibles lie in twists of {χ,St⊗χ,I(χ,χε)}. At p=2 or 3 use the representation exclusions themselves; no assertion of three distinct objects is made.
 
-*Needs:* §§0.2, 1.6 and 2.1–2.4; ModpRepresentationsOfGL2OverLocalFields MP.0/scalar-extension; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2. The character vanishing Check additionally uses §2.2.
+*Needs:* §§0.2, 1.6 and 2.1–2.4; ModpRepresentationsOfGL2OverLocalFields §0.6; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2. The character vanishing Check additionally uses §2.2.
 
 ### Examples
 
@@ -540,7 +540,7 @@ The API includes the following statements.
 - Negative control for general F: for F the unramified cubic extension of ℚ_p, p>2, there is a smooth irreducible GL₂(F)-representation over the residue field, the field with p³ elements, that is not admissible, on which pI₂ acts trivially, so that it is a k[G′]-module, and whose endomorphism ring contains an algebraic closure of 𝔽_p (LE19, Theorems 1.1–1.2, pp. 1–2, the construction of §2, p. 4, and Theorems 3.2–3.4, pp. 5–6; LE19 line 30, line 49, line 169). Taking W=π, the cosocle has length 1 while `Hom(W,π)` is infinite-dimensional, and `π^{I₁}` is infinite-dimensional because a non-admissible representation has infinite-dimensional invariants under every pro-p open subgroup. This is why the Hom statements and the I₁ Check carry F=ℚ_p.
 - For the trivial group H=1, H⁰(H,V(π))=V(π) and Hⁱ=0 for i>0. For H=ℤ_p with one trivial k value, degrees 0 and 1 have that same one-point support and dimension 1.
 
-*Needs:* §0.3; ModpRepresentationsOfGL2OverLocalFields MP.0/scalar-extension and MP.1/central-ext; PadicLocalLanglandsForGL2Qp §2.6; ClassFieldTheory Layers 5 and 9; `FiniteDimensional`, `Set.Finite`.
+*Needs:* §0.3; ModpRepresentationsOfGL2OverLocalFields §0.6 and §1.4; PadicLocalLanglandsForGL2Qp §2.6; ClassFieldTheory Layers 5 and 9; `FiniteDimensional`, `Set.Finite`.
 
 **5.2 Ascent from arithmetic levels to the infinite tower.**
 Let F=ℚ_p, p>2, n≥0 and K/ℚ_p finite. Prove the following strictly exact sequences of prodiscrete G′-modules, with all maps the natural arithmetic pullback or level pullback:
@@ -583,7 +583,7 @@ The S¹-invariant spaces in §5.2 are finite-dimensional by admissibility. After
 - At level n, twists by characters δ of ℚ_pˣ/p²ℤ that are trivial on `N_{K/ℚ_p}Kˣ` and for which δ∘Nrd is trivial on Ǧ_n permute the relevant supports through the twist comparison. The first condition keeps the Gal_K-invariant condition, the second the Ǧ_n-invariant condition. The second is automatic for n≥1, since Nrd(Ǧ_n)⊂1+pℤ_p is pro-p and δ has values of order prime to p there; at n=0 it says that δ is unramified. Negative control: p=5, n=0, K=ℚ₅(ζ₅), δ trivial at 5 and equal to reduction modulo 5 on ℤ₅ˣ. Then δ is trivial on the norm group 5^ℤ(1+5ℤ₅) of K, but δ(Nrd(2))=δ(4)=4≠1 for the central 2∈Ǧ₀, so the twist changes the Ǧ₀-character and need not preserve the level-zero support.
 - For p=3, ℚ₃ˣ/3ℤ has prime-to-3 character quotient 𝔽₃ˣ of order 2, giving two possible absolute central characters. At p=2 the global theorem is outside its prime range even though that character quotient has order 1.
 
-*Needs:* §§1.5–1.6, 2.5, 4.4 and 5.1–5.2; ModpRepresentationsOfGL2OverLocalFields MP.0/scalar-extension, MP.1/central-ext; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2.
+*Needs:* §§1.5–1.6, 2.5, 4.4 and 5.1–5.2; ModpRepresentationsOfGL2OverLocalFields §0.6, §1.4; PadicLocalLanglandsForGL2Qp §§2.1–2.7, 5.1–5.2.
 
 ### 5.4 Finite length of arithmetic Drinfeld cohomology
 
@@ -602,7 +602,7 @@ As the geometric corollary, prove for every smooth admissible k[G′]-module π 
 - At exponent a=1 the coefficient theorem is the k result. For a=2 the sequence 0→ϖ_LO/ϖ_L²→O/ϖ_L²→k→0 has two k-graded pieces; their long exact cohomology sequence preserves finite length without dividing by p.
 - For F≠ℚ_p and n>0, arithmetic cohomology can have non-admissible dual at sufficiently large K. The general-F theorem of §6.1 is about multiplicities instead (CDN23, Theorem 2.13, p. 30; CDN23 line 1307).
 
-*Needs:* §§0.3 and 5.1–5.3; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 and gap:proetale-finite-presentation; ModpRepresentationsOfGL2OverLocalFields MP.0/finite-presentation and MP.1/cosocle-length; PadicLocalLanglandsForGL2Qp §§2.1–2.7; the central-character and coefficient dévissage specified here; EndoscopicTransferAndUnitaryTraceComparison §12.19.
+*Needs:* §§0.3 and 5.1–5.3; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7; ModpRepresentationsOfGL2OverLocalFields §0.3 and §1.5; PadicLocalLanglandsForGL2Qp §§2.1–2.7; the central-character and coefficient dévissage specified here; EndoscopicTransferAndUnitaryTraceComparison §12.19.
 
 ### Examples
 
@@ -654,7 +654,7 @@ To prove finite presentation, use arithmetic/Stein Hochschild–Serre to compare
 - For an identity level map the induced dual map is the identity. Composing levels m≥n≥j gives Π_m→Π_n→Π_j, in the reverse direction from cohomological pullback.
 - Continuous linear functionals on ∏ℕk use finitely many coordinates; its entire algebraic dual is larger. The finite quotient computation therefore uses the continuous dual throughout.
 
-*Needs:* §5.2’s topology and §5.4 for the ℚ_p refinement; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 and gap:proetale-finite-presentation directly for every F; ClassicalAdicEtaleCohomology gap:arithmetic-stein-hochschild-serre; EndoscopicTransferAndUnitaryTraceComparison §12.19; ModpRepresentationsOfGL2OverLocalFields MP.0/finite-presentation and MP.0/finiteness-calculus; ClassFieldTheory Layer 5; PadicLocalLanglandsForGL2Qp §0.3; `Representation`, `Field.absoluteGaloisGroup`.
+*Needs:* §5.2’s topology and §5.4 for the ℚ_p refinement; ProetaleCohomologyOfPAdicCurvesAndTowers §7.7 directly for every F; ClassicalAdicEtaleCohomology gap:arithmetic-stein-hochschild-serre; EndoscopicTransferAndUnitaryTraceComparison §12.19; ModpRepresentationsOfGL2OverLocalFields §0.3 and §0.4; ClassFieldTheory Layer 5; PadicLocalLanglandsForGL2Qp §0.3; `Representation`, `Field.absoluteGaloisGroup`.
 
 ### 6.3 Finite length, higher-dimensional vanishing and the supersingular block
 
@@ -677,7 +677,7 @@ A route first compares geometric Galois invariants with arithmetic cohomology up
 
 ### 6.4 Smooth vectors in Lubin–Tate cohomology
 
-For F=ℚ_p, p>2, n≥0 and finite K/ℚ_p, prove that the Dˣ-smooth vectors in `H¹_ét(LT⁽ᵖ⁾_{n,K},k)` form a finite-dimensional k-space. Here LT_n is level G₀=GL₂(ℤ_p) at n=0 and G_n=1+pⁿM₂(ℤ_p) for n≥1, the scalar quotient is taken in Z(Dˣ), and arithmetic descent is the Lubin–Tate quotient descent of gap:lubin-tate-arithmetic-descent, not the Drinfeld descent of EndoscopicTransferAndUnitaryTraceComparison §12.19 (CDN23, Theorem 4.26, p. 48; CDN23 line 2021).
+For F=ℚ_p, p>2, n≥0 and finite K/ℚ_p, prove that the Dˣ-smooth vectors in `H¹_ét(LT⁽ᵖ⁾_{n,K},k)` form a finite-dimensional k-space. Here LT_n is level G₀=GL₂(ℤ_p) at n=0 and G_n=1+pⁿM₂(ℤ_p) for n≥1, the scalar quotient is taken in Z(Dˣ), and arithmetic descent is the Lubin–Tate quotient descent of EndoscopicTransferAndUnitaryTraceComparison §12.23, not the Drinfeld descent of EndoscopicTransferAndUnitaryTraceComparison §12.19 (CDN23, Theorem 4.26, p. 48; CDN23 line 2021).
 
 Prove the two intermediate assertions: for every j≥0 the G-smooth vectors of `H¹_ét(M⁽ᵖ⁾_∞,k)^{Gal_K×Ǧ_j}` are finite-dimensional, and H¹_ét(M⁽ᵖ⁾_∞,k) has no nonzero finite-dimensional continuous G-submodule. In the first statement the inherited action is continuous and “smooth” means open stabilisers; the finite-dimensional submodules in the second carry their induced Hausdorff topology, hence are discrete over finite k. The first assertion follows from arithmetic finite length and finite-error descent. For the second, every nonzero finite-dimensional smooth G-module has a character submodule after finite scalar extension, since every map from an additive root group ℚ_p to a finite group is zero by divisibility, and those root groups generate SL₂(ℚ_p). Section 2.5 embeds any such character multiplicity between S¹ of a character and the degree-two group of §2.2, both zero. Thus the smooth subspace in the first assertion is actually zero. Pullback from finite Lubin–Tate level has only finite-dimensional descent errors, proving the headline result (CDN23, Lemmas 4.27–4.28, pp. 48–49; CDN23 line 2031, line 2041).
 
@@ -691,7 +691,7 @@ Prove also the equivalence of this smooth-vector finiteness theorem with the ari
 - For odd p the character multiplicity is bounded by 0→Hom_G(δ,H¹(M_∞,k))→H²(SL₂(ℚ_p),k)=0. At p=2 the right-hand group is k, so this proof does not establish the theorem there.
 - At an identity level map, the two induced pullback maps and their smooth-vector restrictions are identities. For zero coefficient the finite-dimensional smooth space has dimension 0.
 
-*Needs:* §§0.2, 1.6, 2.2, 2.5, 5.2 and 5.4; EndoscopicTransferAndUnitaryTraceComparison §§12.7, 12.11, 12.14, 12.19 and gap:lubin-tate-arithmetic-descent; ModpRepresentationsOfGL2OverLocalFields MP.1/smooth-dual-length; the compact-continuous dual topology and finite-dimensional descent error terms.
+*Needs:* §§0.2, 1.6, 2.2, 2.5, 5.2 and 5.4; EndoscopicTransferAndUnitaryTraceComparison §§12.7, 12.11, 12.14, 12.19 and 12.23; ModpRepresentationsOfGL2OverLocalFields §1.6; the compact-continuous dual topology and finite-dimensional descent error terms.
 
 ### Examples
 
@@ -719,7 +719,7 @@ For λ=O the correct coefficient-dual tensor is O⊗(L/O)=L/O. A torsion dual in
 
 This roadmap owns the equivariant-site limit and cohomology refinements in §0.1, the component-action convention comparison in §0.2, complete-local-coefficient cohomological finiteness in §0.3 and Layer 1, Fust’s full-group comparison for locally profinite groups and noncompact continuous induction in §2.1 (extending the compact-open derived-invariant comparison of SmoothRepresentationsOfLocalGroups §SR.0d.2), the continuous-cocycle consequence of Moore’s classification in §2.2, and the tower-specific comparisons and end theorems in Layers 2–6.
 
-The basic Gross–Hopkins torsor, equivariant site, associated sheaf, mod-p functor and admissible O-torsion extension are stated by CompletedCohomologyAndLocalGlobalCompatibility §0.6; they are imported once. Layer 1 differs by allowing every complete noetherian local coefficient ring with finite residue field, and by supplying the strict-image, Frobenius, central-character and twist refinements. The torsor construction itself is not a second target here. Analytic-topology cohomological dimension is stated by HodgeTateAndCanonicalSubgroups §6.36; the local image estimate behind the primitive comparison is the contract gap:local-almost-finite-image of AInfCohomology §AI.3.1; admissibility and compact-group injectivity of the localised definite quaternionic module are stated by CompletedCohomologyAndLocalGlobalCompatibility §1.7(c)–(d); the coefficient-prime local comparison for the characteristic-zero point of §4.2 is HilbertModularVarietiesAndShimuraCurves R18.3.29(c). EndoscopicTransferAndUnitaryTraceComparison §§12.2–12.8, 12.11, 12.14, 12.19 and 12.21 owns the finite towers, period maps, perfectoid limits, EL duality, central quotients, arithmetic descent of the Drinfeld quotient and Stein-cover Mittag–Leffler input; arithmetic descent of the Lubin–Tate quotient is the contract gap:lubin-tate-arithmetic-descent of the same roadmap, recorded below.
+The basic Gross–Hopkins torsor, equivariant site, associated sheaf, mod-p functor and admissible O-torsion extension are stated by CompletedCohomologyAndLocalGlobalCompatibility §0.6; they are imported once. Layer 1 differs by allowing every complete noetherian local coefficient ring with finite residue field, and by supplying the strict-image, Frobenius, central-character and twist refinements. The torsor construction itself is not a second target here. Analytic-topology cohomological dimension is stated by HodgeTateAndCanonicalSubgroups §6.36; the local image estimate behind the primitive comparison is stated by AInfCohomology §AI.3.4; admissibility and compact-group injectivity of the localised definite quaternionic module are stated by CompletedCohomologyAndLocalGlobalCompatibility §1.7(c)–(d); the coefficient-prime local comparison for the characteristic-zero point of §4.2 is HilbertModularVarietiesAndShimuraCurves R18.3.29(c). EndoscopicTransferAndUnitaryTraceComparison §§12.2–12.8, 12.11, 12.14, 12.19 and 12.21 owns the finite towers, period maps, perfectoid limits, EL duality, central quotients, arithmetic descent of the Drinfeld quotient and Stein-cover Mittag–Leffler input; arithmetic descent of the Lubin–Tate quotient is §12.23 of the same roadmap, recorded below.
 
 The coefficient-linear compact–discrete and Schikhof dualities belong to PadicLocalLanglandsForGL2Qp §§0.1, 0.3. Smoothness, smooth admissibility and the derived smooth category belong to SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4, SR.0d.1–SR.0d.2; bounded O-torsion admissibility and finite-presentation calculus belong to ModpRepresentationsOfGL2OverLocalFields MP.0–MP.1. The generic finite-presentation and finite-length criteria are imported, rather than reproved as part of the tower application. PadicLocalLanglandsForGL2Qp Layers 2–3 and §§5.1–5.4, 6.7–6.8 owns the mod-p classification, Montréal functor, blocks, centres and abstract occurrence theorem. Layer 4 adds the specified global quaternionic instance and its characteristic-zero point.
 
@@ -773,7 +773,7 @@ Sections 1.5–1.7 supply the Shimura-curve and definite quaternionic towers, th
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 
-Sections 12.2–12.8 supply the full formal O_F- and special O_D-module towers, their quasi-isogeny heights, period maps, infinite-level moduli, commuting actions, effective Weil descent and perfectoid limits. Section 12.11 supplies the marked EL duality with the group dictionary. Section 12.14 supplies the rank-two scalar quotient, and §12.19 its arithmetic descent to F for the Drinfeld tower only. What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:lubin-tate-arithmetic-descent): For every finite F/ℚ_p and rank-two level n≥0 (level GL₂(O_F) at n=0, 1+ϖⁿM₂(O_F) for n≥1), the full-height Lubin–Tate level modulo the subgroup ϖ^ℤ of the centre of Dˣ descends effectively from F̆ to F by its Weil cocycle with height translation, compatibly with level maps, the Dˣ/ϖ^ℤ- and GL₂(O_F)-actions and base change to finite K/F; this is the Lubin–Tate counterpart of §12.19, defining `LT⁽ϖ⁾_{n,K}` (CDN23, §4.3.3, p. 48; CDN23 line 2021). Its geometric base change at n=0 is two open discs, one per height class, not two copies of Ω_F; an infinite-level isomorphism does not identify the finite Lubin–Tate and Drinfeld levels. Section 12.21 supplies perfectoid Stein exhaustions, the dense restriction maps and Mittag–Leffler cohomology needed for the inverse-limit topology. The equality of scalar actions and height shift v(det(ϖI₂))=2 must be preserved when transporting these objects.
+Sections 12.2–12.8 supply the full formal O_F- and special O_D-module towers, their quasi-isogeny heights, period maps, infinite-level moduli, commuting actions, effective Weil descent and perfectoid limits. Section 12.11 supplies the marked EL duality with the group dictionary. Section 12.14 supplies the rank-two scalar quotient, and §12.19 its arithmetic descent to F for the Drinfeld tower only. Section 12.23 supplies the Lubin–Tate counterpart of §12.19: for every finite F/ℚ_p and rank-two level n≥0 (level GL₂(O_F) at n=0, 1+ϖⁿM₂(O_F) for n≥1), the full-height Lubin–Tate level modulo the subgroup ϖ^ℤ of the centre of Dˣ descends effectively from F̆ to F by its Weil cocycle with height translation, compatibly with level maps, the Dˣ/ϖ^ℤ- and GL₂(O_F)-actions and base change to finite K/F, defining `LT⁽ϖ⁾_{n,K}` (for F=ℚ_p and p>2, the case used in §6.4: CDN23, §4.3.3, p. 48; CDN23 line 2021). Its geometric base change at n=0 is two open discs, one per height class, not two copies of Ω_F; an infinite-level isomorphism does not identify the finite Lubin–Tate and Drinfeld levels. Section 12.21 supplies perfectoid Stein exhaustions, the dense restriction maps and Mittag–Leffler cohomology needed for the inverse-limit topology. The equality of scalar actions and height shift v(det(ϖI₂))=2 must be preserved when transporting these objects.
 
 ### From TauCetiRoadmap.SmoothRepresentationsOfLocalGroups
 
@@ -817,11 +817,11 @@ Section 4.1 supplies the equivariant site of a continuous locally profinite acti
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 
-Section 2.7 supplies the primitive mod-p comparison for proper smooth spaces over C, with finite-dimensional source and the bound by twice the dimension, as imported there from AInfCohomology §AI.3.1. It is applied to ℙᵣ⁻¹_C in §1.5, together with the analytic-topology bound of HodgeTateAndCanonicalSubgroups §6.36. It does not state the local image estimate for strictly contained rational subsets; that estimate is the contract gap:local-almost-finite-image below.
+Section 2.7 supplies the primitive mod-p comparison for proper smooth spaces over C, with finite-dimensional source and the bound by twice the dimension, as imported there from AInfCohomology §AI.3.1. It is applied to ℙᵣ⁻¹_C in §1.5, together with the analytic-topology bound of HodgeTateAndCanonicalSubgroups §6.36. It does not state the local image estimate for strictly contained rational subsets; that estimate is AInfCohomology §AI.3.4, recorded below.
 
 ### From TauCetiRoadmap.AInfCohomology
 
-Section AI.3.1 proves the primitive comparison through local image estimates on toric charts, used inside its proof route. What AInfCohomology must provide (gap:local-almost-finite-image): For a smooth affinoid V over Spa(C,O_C), C complete algebraically closed of characteristic zero, with good coordinates (an étale map to a torus factoring as finite étale maps and rational embeddings), an 𝔽_p-local system L on V and a rational subset U strictly contained in V in the valuative sense of §1.3, the image of `Hⁱ(V_ét,L⊗O⁺/p)→Hⁱ(U_ét,L⊗O⁺/p)` is almost finitely generated over O_C for every i≥0 (SCH13, Lemma 5.6(ii), p. 31; SCH13 line 1432; SCH18, Lemma 3.5, p. 12; SCH18 line 505). Section 1.3 consumes the case L=𝔽_p.
+Section AI.3.1 proves the primitive comparison through local image estimates on toric charts, used inside its proof route. Section AI.3.4 states the estimate itself: for a smooth affinoid V over Spa(C,O_C), C complete algebraically closed of characteristic zero, with good coordinates (an étale map to a torus factoring as finite étale maps and rational embeddings), an 𝔽_p-local system L on V and a rational subset U strictly contained in V in the valuative sense of §1.3, the image of `Hⁱ(V_ét,L⊗O⁺/p)→Hⁱ(U_ét,L⊗O⁺/p)` is almost finitely generated over O_C for every i≥0 (SCH13, Lemma 5.6(ii), p. 31; SCH13 line 1432; SCH18, Lemma 3.5, p. 12; SCH18 line 505). Section 1.3 consumes the case L=𝔽_p.
 
 **Checks for the local image estimate.**
 
@@ -895,7 +895,7 @@ Layer 10 supplies infinitely many places with prescribed Frobenius conjugacy cla
 
 ### From TauCetiRoadmap.ProetaleCohomologyOfPAdicCurvesAndTowers
 
-Section 7.1 supplies Strauch’s finite-level geometric component labels and the full-height infinite component torsor under Fˣ, together with its determinant, reduced-norm and reciprocity actions. Its finite-level convention is det(g)Nrd(b)⁻¹χ_LT(τ)⁻¹; §0.2 transports the labels and left/right actions to Conventions. Sections 7.2 and 7.6–7.7 supply the equivariant semistable models, nearby-cycle finite-copresentation argument and arithmetic finite-presentation theorem. What ProetaleCohomologyOfPAdicCurvesAndTowers must provide (gap:proetale-finite-presentation): For every finite F/ℚ_p, finite K/F, rank-two level n≥0, a≥1 and q≥0, `Hᑫ_ét(M⁽ϖ⁾_{n,K},O_L/pᵃ)` is profinite with continuous G′-action and its Pontryagin dual is a smooth finitely presented O_L[G′]-module. Arithmetic H⁰ retains the Galois permutation of geometric components; it need not have the same dimension as geometric H⁰. Sections 5.4 and 6.2 consume §7.7 directly; smooth finite presentation of the geometric Galois multiplicity is proved here by the finite-Galois and Stein-limit argument (CDN23, Theorem 2.1 and Corollary 2.12; CDN23 line 923, line 1280).
+Section 7.1 supplies Strauch’s finite-level geometric component labels and the full-height infinite component torsor under Fˣ, together with its determinant, reduced-norm and reciprocity actions. Its finite-level convention is det(g)Nrd(b)⁻¹χ_LT(τ)⁻¹; §0.2 transports the labels and left/right actions to Conventions. Sections 7.2 and 7.6–7.7 supply the equivariant semistable models, nearby-cycle finite-copresentation argument and arithmetic finite-presentation theorem. Section 7.7 states that theorem: for every finite F/ℚ_p, finite K/F, rank-two level n≥0, a≥1 and q≥0, `Hᑫ_ét(M⁽ϖ⁾_{n,K},O_L/pᵃ)` is the Pontryagin dual of a smooth finitely presented O_L[G′]-module, hence profinite with continuous G′-action. Arithmetic H⁰ retains the Galois permutation of geometric components; it need not have the same dimension as geometric H⁰. Sections 5.4 and 6.2 consume §7.7 directly; smooth finite presentation of the geometric Galois multiplicity is proved here by the finite-Galois and Stein-limit argument (CDN23, Theorem 2.1 and Corollary 2.12; CDN23 line 923, line 1280).
 
 ## References
 

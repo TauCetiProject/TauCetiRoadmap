@@ -218,7 +218,7 @@ bases and `LinearMap.isometryOfOrthonormal`. No other roadmap is used.
 Pairwise-orthogonal vectors support Pythagoras, summability and Parseval's identity at their
 natural norms, zero vectors included, as in singular expansions with vanishing coefficients. The
 lines `𝕜 ∙ v i` spanned by a pairwise-orthogonal family form an `OrthogonalFamily` in Mathlib's
-sense (Tau Ceti's `TauCeti.orthogonalFamily_span_singleton`, label OG-19), which makes Mathlib's
+sense (Tau Ceti's `TauCeti.orthogonalFamily_span_singleton_iff`, label OG-19), which makes Mathlib's
 orthogonal-family results apply to the vectors themselves; Pythagoras for finite sums,
 `‖∑ i ∈ s, v i‖ ^ 2 = ∑ i ∈ s, ‖v i‖ ^ 2`, is Tau Ceti's
 `TauCeti.norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero`.
@@ -236,12 +236,12 @@ arbitrary. Prove:
 The routes below are complete proofs from the declarations they name (for Parseval's identity,
 finite Pythagoras and continuity of the norm), so the section needs no source.
 *Route.* For the criterion, apply Mathlib's `OrthogonalFamily.summable_iff_norm_sq_summable` to
-the orthogonal family `TauCeti.orthogonalFamily_span_singleton hv` and the elements
+the orthogonal family `TauCeti.orthogonalFamily_span_singleton_iff.mpr hv` and the elements
 `⟨v i, Submodule.mem_span_singleton_self (v i)⟩` of the lines. For Parseval's identity, the finite
 partial sums `∑ i ∈ s, v i` tend to `x` along `Finset ι`, so their squared norms tend to `‖x‖ ^ 2`
 by continuity of the norm; by finite Pythagoras these squared norms are the partial sums of
 `‖v i‖ ^ 2`. The `tsum` form is the case `x = ∑' i, v i`.
-*Needs:* Tau Ceti `TauCeti.orthogonalFamily_span_singleton`,
+*Needs:* Tau Ceti `TauCeti.orthogonalFamily_span_singleton_iff`,
 `TauCeti.norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero`; Mathlib
 `OrthogonalFamily.summable_iff_norm_sq_summable`, `Submodule.mem_span_singleton_self`, `HasSum`,
 `Summable`, `tsum`.
@@ -314,7 +314,7 @@ pinned Tau Ceti, used above by these names; paths are under `TauCeti/Analysis/In
 | OG-11 | the standard-basis action | `Orthonormal.synthesisMapIsometry_single` (`Orthonormal/Family.lean`) |
 | OG-15 | reducing subspaces | `Submodule.IsReducing` (`InvariantSubspace.lean`) |
 | OG-18 | completeness of projected subspaces | `Submodule.isComplete_coe_of_hasOrthogonalProjection` (`Projection/Completeness.lean`) |
-| OG-19 | the orthogonal family of cyclic spans | `TauCeti.orthogonalFamily_span_singleton` (`OrthogonalFamily.lean`) |
+| OG-19 | the orthogonal family of cyclic spans | `TauCeti.orthogonalFamily_span_singleton_iff` (`OrthogonalFamily.lean`) |
 
 **Mathlib.** Invariant subspaces (`Module.End.invtSubmodule`), the invariance of the orthogonal
 complement of an invariant subspace of a symmetric operator
@@ -394,7 +394,7 @@ All the declarations below are proved at the pin; paths are under
   `Submodule.completeSpace_coe_of_hasOrthogonalProjection`, and, for complete `E`,
   `Submodule.hasOrthogonalProjection_iff_isClosed` and
   `Submodule.hasOrthogonalProjection_iff_completeSpace`.
-- *Orthogonal families of vectors* (`OrthogonalFamily.lean`): `TauCeti.orthogonalFamily_span_singleton`
+- *Orthogonal families of vectors* (`OrthogonalFamily.lean`): `TauCeti.orthogonalFamily_span_singleton_iff`
   (from `Pairwise fun i j ↦ ⟪v i, v j⟫_𝕜 = 0`, the lines `𝕜 ∙ v i` with their inclusions form an
   `OrthogonalFamily`; zero vectors give the zero subspace) and
   `TauCeti.norm_sum_sq_eq_sum_norm_sq_of_pairwise_inner_eq_zero` (finite Pythagoras for such a

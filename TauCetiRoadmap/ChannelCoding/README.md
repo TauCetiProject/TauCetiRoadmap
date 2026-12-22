@@ -565,7 +565,7 @@ their complexity; rate–distortion theory and channels with several users.
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Kernel/Matrix.lean`: `ProbabilityTheory.Kernel.toMatrix` (the matrix of
+- `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `ProbabilityTheory.Kernel.toMatrix` (the matrix of
   singleton masses of a kernel, in `ℝ≥0`). `TauCeti/Probability/Kernel/PMF.lean`:
   `ProbabilityTheory.Kernel.ofPMF` (the Markov kernel with given rows, on a countable source with
   measurable singletons). Both are used only in the kernel bullet of 1.1.
