@@ -1,34 +1,35 @@
-import Mathlib
-
 /-!
+# Principal diagonal Hopf liftings
+
 These are suggested forms, not an exhaustive checklist. README.md is definitive.
-This prototype records normalized scalar parameters in the finite-group case.
-Principal realizations, adapted strata and cleft objects are construction targets.
+
+The headline signatures need carriers constructed by the README and its suppliers:
+
+* Exhaustion (README §3.3): every finite-dimensional lifting is some `u(λ)`.
+  This needs the Nichols algebra `B(V)`, a principal object of the left-left
+  Yetter–Drinfeld category of `H`, its bosonization, the coradical filtration and
+  the actual lifting/parameter construction. Those interfaces are not available
+  together in the pinned Mathlib/Tau Ceti environment, so this signature is omitted.
+* Cocycle deformation (README §3.2 and §3.3): `u(λ)` is a Hopf cocycle deformation
+  of `B(V)#H`. This needs the Nichols/Yetter–Drinfeld/bosonization carriers, the
+  cleft and bicleft construction and its actual Schauenburg left Hopf algebra;
+  a scalar parameter predicate cannot supply them. The signature is omitted.
+* Isomorphism classification (README §§4.1–4.2): compatible Hopf maps on `H`,
+  permutations and repeated-weight linear changes classify the actual liftings.
+  This needs principal Yetter–Drinfeld weights, the normalized relation family,
+  its parameter action and the constructed lifting Hopf algebras. The signature
+  is omitted until these carriers exist.
+* Tensor equivalence (README §4.3): finite comodules of `u(λ)` and `B(V)#H` are
+  monoidally equivalent, with the finite-dimensional Yetter–Drinfeld comparison.
+  This needs the actual two Hopf algebras, their bicleft object, cotensor functors,
+  finite comodule categories and the braided Yetter–Drinfeld/center comparison.
+  The signature is omitted until these interfaces can be used together.
+
+The normalized-parameter sanity Check is stated in the README. Its three
+consequences by unfolding are not headline theorem targets. No substitute carrier
+or proposition-valued stand-in is declared here.
 -/
 
 namespace TauCetiRoadmap.PrincipalDiagonalHopfLiftings
-
-variable {ι G k : Type*} [Group G] [Field k]
-
-/-- The extra `g r = 1` condition removes redundant Hopf lifting parameters. -/
-def AdmissibleParameters (g : ι → G) (χ : ι → G →* kˣ) (param : ι → k) : Prop :=
-  ∀ r, (χ r ≠ 1 ∨ g r = 1) → param r = 0
-
-/-- A trivial relation degree normalizes its Hopf lifting scalar to zero. -/
-theorem parameter_eq_zero_of_degree_one (g : ι → G) (χ : ι → G →* kˣ)
-    (param : ι → k) (hparam : AdmissibleParameters g χ param) (r : ι) (hr : g r = 1) :
-    param r = 0 := by
-  sorry
-
-/-- Nontrivial relation weight also forces its scalar parameter to vanish. -/
-theorem parameter_eq_zero_of_nontrivial_weight (g : ι → G) (χ : ι → G →* kˣ)
-    (param : ι → k) (hparam : AdmissibleParameters g χ param) (r : ι) (hr : χ r ≠ 1) :
-    param r = 0 := by
-  sorry
-
-/-- The zero parameters encode the undeformed bosonization. -/
-theorem zero_parameters_admissible (g : ι → G) (χ : ι → G →* kˣ) :
-    AdmissibleParameters g χ (fun _ ↦ 0) := by
-  sorry
 
 end TauCetiRoadmap.PrincipalDiagonalHopfLiftings
