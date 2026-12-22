@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 
@@ -15,11 +15,14 @@ and worked examples of every section stay in the README.
 
 Stated here:
 
-* `realCyclotomic_isCMField` (README §1.1): over a totally real number field `k`, the cyclotomic
-  field `k(μ_n)`, `n > 2`, is a CM field whose maximal real subfield is `k(ζ + ζ⁻¹)`.
 * `three_five_switch` (README §2.3): for every elliptic curve over a number field there are
   infinitely many j-invariants of elliptic curves with the same symplectic Galois module of
   five-torsion and mod-three image containing `SL₂(𝔽₃)`.
+
+Proved at the pins, so not restated: the totally real case of README §1.1 (over a totally real
+number field `k`, the cyclotomic field `k(μ_n)`, `n > 2`, is a CM field whose maximal real
+subfield is `k(ζ + ζ⁻¹)`) is the conjunction of Tau Ceti's `IsCyclotomicExtension.isCMField` and
+`IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`.
 
 Not statable at the pins, with the missing carrier:
 
@@ -43,24 +46,7 @@ Not statable at the pins, with the missing carrier:
 
 namespace TauCetiRoadmap.EllipticCurveModularityTotallyReal
 
-open NumberField
 open scoped WeierstrassCurve
-
-/-! ## Layer 1: Reflection descent over the real cyclotomic subfield -/
-
-/-- **The real cyclotomic subfield over a totally real base** (README §1.1). Let `k` be a totally
-real number field, `n > 2`, `M` a cyclotomic extension `k(μ_n)` and `ζ ∈ M` a primitive `n`-th
-root of unity. Then `M` is a CM field, and its maximal real subfield is `L = k(ζ + ζ⁻¹)`; in
-particular `[M : L] = 2` and the character of `M/L` is `−1` at every complex conjugation.
-(Le Hung, *A geometric prime switch for elliptic curves over totally real and CM fields*, §3.2,
-p. 6, uses the case `n = 3p`; over `k = ℚ` the first half is
-`IsCyclotomicExtension.Rat.isCMField`.) -/
-theorem realCyclotomic_isCMField {k M : Type*} [Field k] [NumberField k] [IsTotallyReal k]
-    [Field M] [NumberField M] [Algebra k M] {n : ℕ} (hn : 2 < n)
-    [IsCyclotomicExtension {n} k M] {ζ : M} (hζ : IsPrimitiveRoot ζ n) :
-    IsCMField M ∧
-      (IntermediateField.adjoin k {ζ + ζ⁻¹}).toSubfield = maximalRealSubfield M := by
-  sorry
 
 /-! ## Layer 2: Totally real lifting and the elliptic seed -/
 

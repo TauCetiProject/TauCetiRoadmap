@@ -6,10 +6,10 @@ Authors: Bastiaan J Braams
 module
 
 public import Mathlib
-public import TauCeti.GroupTheory.SpecificGroups.Heisenberg
+public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis
-public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric
+public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 
 /-!
 # Special functions from affine, triangular and Heisenberg groups: target signatures

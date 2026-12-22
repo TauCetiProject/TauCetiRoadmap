@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"RationalHomotopyModels","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Hirsch and relative Sullivan extensions; the induced map Q(f) on indecomposables and its functoriality","state":"partial"},{"id":"Layer 2","remaining":"ρ a quasi-isomorphism, transitivity beyond closed generators, relative lifting and uniqueness of lifts, homotopy classes (2.4), model structure (2.5)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"the forms dtᵢ and differential on A_PL(Δ•), filtration, Poincaré lemma, A_PL(X), the polynomial de Rham theorem","state":"partial"},{"id":"Layer 5","remaining":"homology as a graded Lie algebra, free graded Lie algebras, Chevalley–Eilenberg cochains (5.2), homotopy Lie algebra (5.3), Quillen's functors (5.4)","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"converse transport for connected algebras, tensor products, the formality conclusion of 7.3, Kähler formality (7.4)","state":"partial"}],"readme_sha":"a65c1476269e7285f571f07fa22e30ef6877cc443565aabc5c0eaa431637ad40","roadmap":"RationalHomotopyModels","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+# Status: RationalHomotopyModels
+
+This file documents the status of the RationalHomotopyModels roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 has its three theorems, missing only Hirsch and relative extensions and the induced map on indecomposables. Layers 2, 4, 5 and 7 are partial: transitivity of homotopy is proved only for sources on closed generators, Layer 4 has only coordinates and the circle, Layer 5 has only the definitions, and Layer 7 now has the minimal-algebra criterion but not the `ddᶜ` conclusion. Minimal models (Layer 3) and spaces (Layer 6) have not begun.
+
+### Named results
+
+- **The universal property of `ΛV`** — when `2` is invertible, any choice of generator images in the right degrees extends to a unique algebra map from a free graded-commutative algebra into any graded-commutative algebra ([`IsFreeGradedCommutative.existsUnique_algHom`](https://taucetiproject.org/docs/TauCeti/RingTheory/GradedAlgebra/FreeGradedCommutative.html#TauCeti.IsFreeGradedCommutative.existsUnique_algHom)).
+- **The indecomposables criterion for minimality** — a Sullivan algebra is minimal exactly when the differential it induces on `A⁺ ⧸ A⁺ · A⁺` vanishes ([`IsSullivanAlgebra.isMinimal_iff_indecomposables_map_eq_zero`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/SullivanAlgebra.html#TauCeti.IsSullivanAlgebra.isMinimal_iff_indecomposables_map_eq_zero)).
+- **The lifting lemma** — DG maps out of a free graded-commutative algebra lift along surjective quasi-isomorphisms when each generator's differential involves only earlier generators ([`IsFreeGradedCommutative.exists_dgAlgHom_comp_eq`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/Lifting.html#TauCeti.IsFreeGradedCommutative.exists_dgAlgHom_comp_eq)).
+- **Homotopy invariance of cohomology** — in characteristic zero, maps joined by a polynomial homotopy `M → A ⊗ Λ(t, dt)` induce the same map on cohomology ([`DGAlgHom.Homotopic.cohomologyMap_eq`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/Polynomial/Homotopy.html#TauCeti.DGAlgHom.Homotopic.cohomologyMap_eq)). This fails in characteristic `p`.
+- **The Deligne–Griffiths–Morgan–Sullivan formality criterion** — a free graded-commutative DG algebra is formal when its generators split into closed parts and a complement whose ideal contains no closed element that is not exact ([`IsFreeGradedCommutative.isStrictCommFormal_of_complement`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/Formality.html#TauCeti.IsFreeGradedCommutative.isStrictCommFormal_of_complement)). This is the "if" half, stated for free algebras rather than only minimal ones.
+
+### Notable definitions and infrastructure
+
+- **Sullivan algebras and their constructions.** [`IsSullivanAlgebra`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/SullivanAlgebra.html#TauCeti.IsSullivanAlgebra) and its minimal variant are the objects the Layer 3 theorems will be about. Lower sets of generators [give Sullivan subalgebras](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/SullivanAlgebra.html#TauCeti.IsSullivanAlgebra.restrict), and [tensor products of Sullivan algebras are Sullivan](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/SullivanAlgebra/TensorProduct.html#TauCeti.IsSullivanAlgebra.gradedTensorProduct), minimal ones staying minimal.
+- **Polynomial homotopy and the path object.** [`DGAlgHom.Homotopic`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/Polynomial/Homotopy.html#TauCeti.DGAlgHom.Homotopic) is reflexive, symmetric and compatible with composition. `A ⊗ Λ(t, dt)` contracts onto `A`, and for a source on closed generators homotopy is [measured by boundaries between generator images](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/Polynomial/FreeSource.html#TauCeti.IsFreeGradedCommutative.homotopic_iff_generator_boundaries).
+- **Signed DG Lie algebras.** [`IsSignedDGLieAlgebra`](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/DG/Lie/Defs.html#TauCeti.IsSignedDGLieAlgebra) carries the Koszul-signed bracket of 5.1, with [morphisms](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/DG/Lie/Defs.html#TauCeti.SignedDGLieHom). This is the entry point for Quillen's side.
+
+### Roadmap coverage
+
+- **Layer 1 (partial):** 1.1, 1.2 and 1.3 are proved, with the full 1.1 API, Sullivan inclusions and the indecomposables basis. Missing: Hirsch and relative Sullivan extensions, and the map `Q(f)` with its functoriality.
+- **Layer 2 (partial):** the interval, its contraction and the square are in, but `ρ` is not yet shown to be a quasi-isomorphism. 2.2 is proved in the absolute case only. 2.3 is in except for transitivity, which is proved only for sources on closed generators. 2.4 and 2.5 have not started.
+- **Layer 4 (partial):** the degree-zero [simplicial algebra of polynomial coordinates](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/PolynomialSimplex/Simplicial.html#TauCeti.PolynomialSimplex.simplicialAlgebra) from 4.1 is in. So is the circle computation `H¹ = K`, done directly by [periods](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/RationalHomotopy/Polynomial/Circle.html#TauCeti.PolynomialCircle.cohomologyOneEquiv). The forms `dtᵢ`, the Poincaré lemma, `A_PL(X)` and the de Rham theorem are not.
+- **Layer 5 (partial):** the 5.1 definitions, morphisms and sign laws are in. Missing: the homology Lie algebra, the free graded Lie algebra `𝕃(V)`, and 5.2–5.4.
+- **Layer 7 (partial):** the [7.1 definition](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/DG/Algebra/Formal.html#TauCeti.IsDGAlgebra.IsStrictCommFormal), forward transport, 7.2 and the 7.3 hypothesis are in. Missing: the converse transport, tensor products, the formality conclusion of 7.3, and 7.4.
+- **Layers 3 and 6 (untouched).**
+
+## The frontier
+
+- **Transitivity of homotopy (2.1, 2.3)** — show that the edge restriction `ρ : I ⊗ I → I ×_K I` is a quasi-isomorphism, lift a pair of homotopies through `id_A ⊗ ρ`, and compose with the diagonal. The closed-generator case is done.
+- **Hirsch extensions (1.2)** — tensor products of Sullivan algebras cover only the case `d(W) = 0`. What remains is `B ⊗ ΛW` with `d(W) ⊆ B`, and relative Sullivan algebras. Minimal models (3.1) need them.
+- **The formality conclusion of the `ddᶜ`-lemma (7.3)** — the [hypothesis](https://taucetiproject.org/docs/TauCeti/Algebra/Homology/SquareZero/DDcLemma.html#LinearMap.HasDDcLemma) and its linear consequences are in. What remains is to make `(ker dᶜ, d)` a DG subalgebra and show that it maps by quasi-isomorphisms to `(A, d)` and to `(H_{dᶜ}(A), 0)`.
+- **The homology Lie algebra (5.1)** — the bracket of two cycles is already a cycle. What remains is to show that it descends to a graded Lie bracket on homology, functorially, and to build the free graded Lie algebra.
+- **Polynomial forms on simplices (4.1–4.2)** — extend the coordinate algebra to the DG algebra `A_PL(Δ•)` with the forms `dtᵢ`, then prove the Poincaré lemma and extendability.

@@ -1,6 +1,6 @@
 # Roadmap: arithmetic Iwasawa theory and the main conjecture
 
-**Summary.** Iwasawa theory follows class groups and units up a tower of number fields `K = K_0 ⊂ K_1 ⊂ ⋯`, in which `K_n` has degree pⁿ over K and the union `K_∞` has Galois group ℤ_p. Its objects are modules over the completed group ring of that Galois group, such as the inverse limit of the p-parts of the class groups of the `K_n`. This roadmap builds these modules and proves the integral main conjecture for totally real abelian extensions of totally real fields. A prime p is fixed throughout, and p = 2 is included in the main theorems.
+**Summary.** Iwasawa theory follows class groups and units up a tower of number fields `K = K_0 ⊂ K_1 ⊂ ⋯`, in which `K_n` has degree pⁿ over K and the union `K_∞` is Galois over K with Galois group topologically isomorphic to ℤ_p. Its objects are modules over the completed group ring of that Galois group, such as the inverse limit of the p-parts of the class groups of the `K_n`. This roadmap builds these modules and proves the integral main conjecture for totally real abelian extensions of totally real fields. A prime p is fixed throughout, and p = 2 is included in the main theorems.
 
 The first headline is Iwasawa's growth theorem, for every ℤ_p-extension `K_∞/K` of a number field. There are integers μ, λ ≥ 0 and ν such that, for all large n, the exact power of p dividing the class number of `K_n` is `p^(μpⁿ+λn+ν)`; ν may be negative. The second, due to Ferrero and Washington, holds for every finite abelian extension E of ℚ and every prime p: the invariant μ of the cyclotomic ℤ_p-extension of E is zero, so the p-adic valuation of the class number of its n-th layer is eventually λn + ν. It is proved without any main conjecture and does not say that λ vanishes.
 
@@ -10,11 +10,13 @@ The proof first establishes Fitting-ideal identities for finite abelian CM exten
 
 PadicMeasuresIwasawaAlgebras supplies the algebra of these modules: completed group algebras, characteristic ideals and determinant lattices. Artin reciprocity and ray class fields come from [ClassFieldTheory](../ClassFieldTheory/README.md). Downstream, [EulerSystemsCyclotomicMainConjecture](../EulerSystemsCyclotomicMainConjecture/README.md) uses the growth theorem and μ-vanishing, and gives a second, Euler-system proof of the rational cyclotomic main conjecture. [ArithmeticKTheory](../ArithmeticKTheory/README.md) combines the special-value results here with its own K-theory comparison to express `|ζ_F(1−2k)|`, for totally real F, through orders of K-groups.
 
-Layers 0–3 build the towers, circular units and arithmetic modules and prove the growth theorem. Layers 4–5 prove abelian Leopoldt and Ferrero–Washington, independently of the later Eisenstein arguments. Layers 6–7 fix the analytic normalizations and give conditional consequences of Vandiver's condition. Layers 8–9 prove the finite Fitting identities, Layers 10–11 pass to the limit, and Layer 12 draws the classical consequences. `Suggested.lean` states the growth theorem, Ferrero–Washington and the Baker–Brumer theorem, and three statements about the fields `ℚ(μ_{p^a})`. It omits the main conjecture: the libraries it is written against lack the Burns–Flach complex.
+Layers 0–3 build the towers, circular units and arithmetic modules and prove the growth theorem. The general tower API also covers products of copies of ℤ_p, including the two-variable towers needed for imaginary quadratic fields; the growth theorem here remains one-variable. Layers 4–5 prove abelian Leopoldt and Ferrero–Washington, independently of the later Eisenstein arguments. Layers 6–7 fix the analytic normalizations and give conditional consequences of Vandiver's condition. Layers 8–9 prove the finite Fitting identities, Layers 10–11 pass to the limit, and Layer 12 draws the classical consequences. `Suggested.lean` states the growth theorem, Ferrero–Washington and the Baker–Brumer theorem, and three statements about the fields `ℚ(μ_{p^a})`. It also prototypes the basic multivariate tower interfaces. It omits the main conjecture: the libraries it is written against lack the Burns–Flach complex.
 
 ## How to read the build
 
 Layers 0–3 construct and control arithmetic towers and prove the class-number growth theorem without a main conjecture. Layers 4–5 prove abelian Leopoldt and Ferrero–Washington independently of the later Eisenstein arguments. Layers 6–7 fix analytic normalization and give the conditional Vandiver identifications. Layers 8–9 prove the finite CM Fitting identities and the rational Eisenstein divisibility. Layers 10–11 handle derived descent, the bounded dyadic arithmetic model, and integral passage to the inverse limit. Layer 12 extracts the classical and special-value conclusions. Each use of a finite presentation is separated from injectivity of its matrix; the latter is asserted only after analytic nonvanishing at the infinite level.
+
+Within Layer 0, build the group-theoretic inputs of §0.2a before the general tower API of §0.2b; the maximal tower in §2.7a additionally needs global reciprocity (§2.7).
 
 Within Layer 1, build §§1.7–1.8 after §1.5 and before §1.6. The dyadic prime-power index is a specialization of the general conductor lattice theorem.
 
@@ -24,7 +26,7 @@ Within Layer 4, §§4.1a–4.1c are independent of one another except that the e
 
 Fix a prime `p`, a number field inside a fixed algebraic closure, and compatible embeddings of all finite extensions into that closure. Set `q=p` for odd p and `q=4` for `p=2`. Write `D_p=ℚ_p/ℤ_p`. Unless a coefficient extension is explicitly specified, modules are over `ℤ_p`. A coefficient ring `O` is the ring of integers of a finite extension of `ℚ_p`, with uniformizer `π`, ramification index `e=v_π(p)`, and residue degree `f`. Thus `#(O/aO)=p^{f v_π(a)}` for nonzero a. A formula using `[O:ℤ_p]v_p(a)` is restricted to unramified O or uses the extended valuation `v_p=v_π/e`. Equal-characteristic DVRs are not coefficient rings for these arithmetic statements.
 
-For a `ℤ_p`-extension, `Γ=Gal(K_∞/K)`, `Γ_n=Γ^{pⁿ}`, and `K_n=K_∞^{Γ_n}`; the index n means `[K_n:K]=pⁿ`. For `ℚ`, the cyclotomic exponent is `n+1` at odd p and `n+2` at 2. A source's `ℚ(μ_{p^a})` is denoted `F(a)` when its exponent a must be kept visible. Class groups are ordinary wide ideal class groups. Real ramification is permitted in an S-ramified extension exactly when the real place belongs to S; all global S used for the main conjecture contain the infinite places. Narrow class groups are never substituted silently.
+A `ℤ_p`-extension is a Galois extension whose Galois group is topologically isomorphic to `ℤ_p`. For a `ℤ_p`-extension, `Γ=Gal(K_∞/K)`, `Γ_n=Γ^{pⁿ}`, and `K_n=K_∞^{Γ_n}`; the index n means `[K_n:K]=pⁿ`. For `ℚ`, the cyclotomic exponent is `n+1` at odd p and `n+2` at 2. A source's `ℚ(μ_{p^a})` is denoted `F(a)` when its exponent a must be kept visible. Class groups are ordinary wide ideal class groups. Real ramification is permitted in an S-ramified extension exactly when the real place belongs to S; all global S used for the main conjecture contain the infinite places. Narrow class groups are never substituted silently.
 
 For a cyclotomic tower write κ for the **full** cyclotomic character on `Gal(K(μ_{p∞})/K)`. Its principal-unit projection kills Δ and induces `κ_Γ:Γ→1+qℤ_p`. Choose a topological generator γ of Γ and put `u=κ_Γ(γ)`. On an arbitrary `ℤ_p`-extension no cyclotomic character on Γ is assumed. At 2, even when Δ is trivial, κ can have a nontrivial sign; κ and κ_Γ are then different characters. The coordinate is `T=γ−1`, and `ω_n=(1+T)^{pⁿ}−1`. For `m≥n`, `ν_{m,n}=Σ_{i=0}^{p^{m−n}−1}γ^{i pⁿ}`, so `ω_m=ω_n ν_{m,n}`. Element and class norms go **down** the tower; extension of ideals goes up. On a compact arithmetic Galois module, γ acts by conjugation with a lift. On a dual it acts contragrediently: `(γφ)(x)=φ(γ⁻¹x)`. Kolster's covariant dual, explicitly identified when used, instead has `(γφ)(x)=φ(γx)`.
 
@@ -53,9 +55,9 @@ For odd p the full group splits canonically into its prime-to-p torsion and the 
 
 ### 0.2 General towers, layers, and the norm direction
 
-Define `ZpExtension K L` to consist of a Galois extension with a topological group isomorphism `Gal(L/K)≃ℤ_p`. Define `layer n` as the fixed field of `pⁿℤ_p` under that isomorphism, independently of the chosen generator. Prove `layer_zero`, `layer_mono`, `finrank_layer`, `iSup_layer`, and `layerGaloisEquiv`; the finite quotient and field inclusions must commute with restriction. Define `layerNorm m n` only for `n≤m`; its element, ideal, and class versions agree through principal ideals. Prove transitivity and the two identities `norm_extend = p^{m−n}` and `extend_norm = ν_{m,n}` on additive class groups. (Sharifi, Definition 3.1.1, p. 75; Definition 3.2.3 and Remark 2.4.3, pp. 78, 52; RJW, Definition A.1 and Example A.2, p. 199.)
+Define `ZpExtension p K L` to consist of a Galois extension with a topological group isomorphism `Gal(L/K)≃ℤ_p`. Define `layer n` as the fixed field of `pⁿℤ_p` under that isomorphism, independently of the chosen generator. Prove `layer_zero`, `layer_mono`, `finrank_layer`, `iSup_layer`, and `layerGaloisEquiv`; the finite quotient and field inclusions must commute with restriction. Define `layerNorm m n` only for `n≤m`; its element, ideal, and class versions agree through principal ideals. Prove transitivity and the two identities `norm_extend = p^{m−n}` and `extend_norm = ν_{m,n}` on additive class groups. (Sharifi, Definition 3.1.1, p. 75; Definition 3.2.3 and Remark 2.4.3, pp. 78, 52; RJW, Definition A.1 and Example A.2, p. 199.)
 
-The cyclotomic specialization proves `layer_rat_exponent`: `ℚ_n⊂ℚ(μ_{p^{n+1}})` at odd p and `ℚ_n⊂ℚ(μ_{2^{n+2}})` at 2. A finite composite tower is reindexed by its actual intersection with the base tower, not by a guessed conductor exponent. *Needs:* §0.1, infinite Galois correspondence, and `ClassGroup.relNorm_extendedHom`.
+The cyclotomic specialization compares the layer index with the root-of-unity exponent: `ℚ_n⊂ℚ(μ_{p^{n+1}})` at odd p and `ℚ_n⊂ℚ(μ_{2^{n+2}})` at 2. A finite composite tower is reindexed by its actual intersection with the base tower, not by a guessed conductor exponent. *Needs:* §0.1, infinite Galois correspondence, and `ClassGroup.relNorm_extendedHom`.
 
 **Checks.**
 
@@ -64,15 +66,79 @@ The cyclotomic specialization proves `layer_rat_exponent`: `ℚ_n⊂ℚ(μ_{p^{n
 - For a quadratic layer, extension after norm is `1+σ`; on a class with σ acting as −1 it is zero. Replacing this operator by scalar p on the upper class group fails this test.
 - For ℚ, p=5, the first `ℤ₅`-layer has degree 5 inside `ℚ(ζ₂₅)`, whereas `ℚ(ζ₅)` has degree 4. The layer/exponent API must distinguish them.
 
+### 0.2a Products of p-adic integers and their closed subgroups
+
+Use the product topology on `ι → ℤ_[p]`, not the direct-sum topology; no finiteness or nonemptiness assumption belongs in the definition of a product tower. Use the existing pro-p group and continuous homomorphism API, including the classification of finitely generated abelian pro-p groups in [ProfiniteProPGroups](../../Completed/ProfiniteProPGroups/README.md), Layer 4. The following are reusable group-theoretic targets (not field-specific copies of that API).
+
+- Prove that the coordinatewise multiplication-by-pⁿ map is injective with closed image, is a homeomorphism onto its image, and has quotient canonically isomorphic to the product of copies of ℤ/pⁿℤ; the group version uses the pⁿ-power map.
+- Prove that these images are characteristic, their intersection is zero, and they are open for finite index type; for arbitrary index type the basic open subgroups instead impose congruences at finitely many coordinates.
+- Prove that each finite continuous quotient of the product is a finite p-group and factors through a quotient imposing congruences at finitely many coordinates (hence also through a uniform pⁿ quotient).
+- Prove that every closed subgroup of a product of copies of ℤ_p is topologically isomorphic to such a product, indexed by a type of cardinality at most that of the original index type, and every open subgroup has the same cardinality of index type.
+- Prove that two such products are continuously isomorphic only if their index types have equal cardinality; a continuous surjection between them gives the opposite rank inequality to a continuous injection with closed image.
+- In finite rank, prove the closed-subgroup elementary-divisor description over ℤ_p, including saturation (the quotient is torsion-free), the free rank of the quotient, and a splitting when the quotient is torsion-free.
+
+For the arbitrary-rank classification, use Mathlib's `PontryaginDual` and the duality API of [LocallyCompactAbelianGroups](../LocallyCompactAbelianGroups/README.md) §§1.1, 1.4–1.7 and 3.2 (biduality, restriction to closed subgroups, compact/discrete duality, exactness, products and divisibility). For a compact abelian pro-p group G, its dual is discrete and p-primary torsion: a circle-valued character kills an open subgroup (choose one mapped into an arc containing no nontrivial subgroup), so it factors through a finite p-group. Prove that the Pontryagin dual of the discrete Prüfer p-group ℚ_p/ℤ_p is topologically isomorphic to ℤ_p: write the Prüfer group as the increasing union of `p⁻ⁿℤ_p/ℤ_p`, identify the dual of each cyclic subgroup of order pⁿ with ℤ/pⁿℤ using its characters into the circle, and check that restriction is reduction modulo pⁿ. Apply the directed-union duality of §1.7 and the inverse-limit description of ℤ_p. Biduality gives the converse identification, as illustrated by the Checks of §§1.7 and 3.2. For a closed subgroup H of the product, restriction onto its dual is surjective by §1.4; since H is torsion-free, its discrete dual is divisible by §3.2. Use the supplied duality rather than construct a second character-group theory.
+
+Prove the remaining algebraic classification: a divisible p-primary torsion abelian group is a direct sum of copies of ℚ_p/ℤ_p (construct summands from a basis of the p-torsion by choosing successive p-roots). Dualizing by §1.7 and biduality gives the asserted product (Kiehlmann, Corollary 1.2, preprint p. 4, also applies in arbitrary rank). The intrinsic index cardinality is the dimension over 𝔽_p of the space of continuous characters into 𝔽_p, since characters of a product into this finite discrete field have finite support. For an infinite index type ι, the dual of the product has cardinality #ι, so a quotient dual has p-torsion dimension at most #ι; in finite rank use the elementary-divisor theorem. An open subgroup contains a basic open subgroup supported on finitely many coordinates, so it is the product of a finite-coordinate open subgroup and the unrestricted remaining factors; this proves the equal-cardinality assertion even in infinite rank. For a continuous surjection use injection of duals. The finite-rank elementary-divisor theorem applies to closed subgroups since these are ℤ_p-submodules by continuity and density of ℤ in ℤ_p. The infinite-rank argument is needed specifically for the unrestricted index type of §0.2b.
+
+*Needs:* LocallyCompactAbelianGroups §§1.1, 1.4–1.7 and 3.2; compactness of products, the pro-p open-subgroup basis, and elementary facts about divisible abelian groups. The Prüfer-group duality identifications and the classification of divisible p-primary groups are targets here; the finitely generated pro-p classification is supplied by the completed ProfiniteProPGroups roadmap, not reproved.
+
+### 0.2b Multivariate ℤ_p-extensions
+
+Define `MvZpExtension p ι K L` as a structure with fields `isGalois : IsGalois K L` and `galEquiv : Gal(L/K) ≃ₜ* Multiplicative (ι → ℤ_[p])`. Use the existing `ZpExtension` structure in §0.2, not a second rank-one definition. The structure records coordinates, but its uniform layers do not depend on them. Compare the existing rank-one implementation and the multivariate implementation of Jz Pan linked in References; these are implementation guides, not additional assumptions. The finite-rank case is obtained with `[Finite ι]`; the rank-zero case is allowed. For the usual positive finite-rank notion, compare Rubin, Definition II.1.1(ii), p. 21 of the 1999 draft (the extra no-completely-split-prime hypothesis required there for Euler systems is not part of this structure).
+
+**Definitions and layers.**
+
+- Construct conversion in both directions between `ZpExtension p K L` and `MvZpExtension p ι K L` for `[Unique ι]`, using evaluation and the constant-function map, and prove the inverse and layer compatibility identities.
+- Provide reindexing along an equivalence of index types and transport along compatible algebra equivalences of towers, preserving the layers.
+- Prove that an empty index type is equivalent to a trivial extension (the algebra map is an isomorphism), and a nonempty index type gives an infinite extension.
+- Provide `isAbelianGalois` for the whole extension as a theorem using the structure, and instances for the layers over K; do not make the whole-extension theorem a global instance with an uninferable structure argument.
+- Define `layerSubgroup n` as the closed subgroup of Γ corresponding to pⁿ times the product; provide its normality instance, and for `[Finite ι]` define `layerOpenSubgroup n` as an open normal subgroup with equal underlying subgroup; expose `layerOpenSubgroup_toSubgroup` as a simplification lemma to pass from the finite-rank open-normal-subgroup API to the general closed-subgroup API without unfolding definitions.
+- Define `layer n` by the fixed field of `layerSubgroup n`; identify the subgroup with the range of the intrinsic pⁿ-power map and prove independence of coordinates, including reindexing.
+- Prove the zeroth-layer, monotonicity (strict monotone if `[Nonempty ι]`) and supremum results: K₀=K, K_n⊆K_m for n≤m, and ⨆ₙ K_n=L; mark `layer_zero` as a simplification lemma, as for the rank-one tower.
+- Identify Gal(L/K_n) with the pⁿ-power subgroup via restriction of scalars and Gal(K_n/K) with the product of copies of ℤ/pⁿℤ; prove that the latter identifications commute with restriction between layers and coordinatewise reduction.
+- For `[Finite ι]` and d=Nat.card ι, prove finiteness of K_n/K and `[K_n:K]=p^(nd)`, and `[K_m:K_n]=p^((m−n)d)` (LHS is `IntermediateField.relfinrank` in Mathlib) for n≤m; in infinite rank the positive uniform layers are not finite.
+- Prove that every finite intermediate field of a multivariate ℤ_p-tower is contained in a uniform layer, including for infinite ι; if its degree is p^a it lies in K_a, by the exponent bound on its finite Galois group.
+- For `ZpExtension`, prove that every finite intermediate field is a unique layer, characterized by its degree, and that every proper intermediate field is finite over the base.
+- The cardinality of `ι` in `MvZpExtension p ι K L` is unique, and if `[Nonempty ι]`, then so is `p`. In particular, `layer n` is independent of the realization `MvZpExtension`, even if a priori `p` and `ι` are not fixed: in the case that the index type is empty, the extension is trivial and every layer is the base field.
+
+**Towers and composita.**
+
+- Prove `nonempty_towerTop` for an abstract field tower K→M→L with `IsScalarTower K M L`: there exist a type ι′ in the universe of ι with #ι′≤#ι and `Nonempty (MvZpExtension p ι′ M L)`; the natural restriction-to-the-base inclusion Gal(L/M)→Gal(L/K) identifies its coordinates with a continuous injective homomorphism into the original product, with image the closed subgroup fixing M.
+- Prove `lift_cardinalMk_towerTop_le` for any two realizations of `MvZpExtension` in this tower (using cardinal lifts when their universes differ), independently of the choices made by the existence theorem.
+- Prove `nonempty_towerTop_of_finite` under `[FiniteDimensional K M]` with the same index type ι, as an existence theorem rather than a canonical coordinate choice; the inclusion has open image.
+- For `ZpExtension`, construct the top extension over a finite intermediate field (proposed name: ZpExtension.towerTopOfFinite) canonically by dividing the original coordinate of Gal(L/M) by p^n for `[M:K]=p^n` (the inclusion in the reverse coordinate diagram multiplies by p^n); specialize to M=K_n and prove that its m-th layer is the (n+m)-th original layer, via the scalar-tower identifications.
+- Characterize when M/K itself is a multivariate ℤ_p-tower inside a multivariate ℤ_p-tower: the closed subgroup fixing M is saturated, i.e. the quotient has no nontrivial torsion; the coordinates of the quotient need not be canonical.
+- For a family of multivariate towers inside a common overfield, prove that their compositum (the supremum of intermediate fields) is a multivariate tower by restriction into the product of their Galois groups, with closed image and rank bounded by the sum of the index cardinalities; include the empty family.
+- For inclusion of two multivariate ℤ_p-towers over the same base, prove that the index cardinality of the smaller is at most that of the larger using the surjective restriction map; equality of finite ranks implies equality of the fields in the common overfield, but equality of infinite ranks alone does not.
+- For two finite-rank multivariate ℤ_p-towers, prove the compositum rank formula with the rank of the maximal torsion-free quotient of the Galois group of their intersection subtracted, rather than assuming the intersection is itself a multivariate ℤ_p-tower.
+
+The above includes no choice of a canonical basis for a general closed subgroup. Use `IntermediateField` for fixed fields and composita in a common ambient field, and the natural maps of `IsScalarTower` for the abstract tower interface. The inclusion of Gal(L/M) into Gal(L/K) is obtained by restricting scalars, not by restricting the domain of automorphisms.
+
+*Needs:* §0.2a, the rank-one `ZpExtension` API and the infinite Galois correspondence, including continuous restriction and its quotient and closed-image theorems.
+
+**Checks.**
+
+- For ι empty, every layer equals the base; for a singleton, the entire API recovers the rank-one API.
+- In rank two the n-th layer has degree p^(2n), but many intermediate fields of degree p exist; none is a positive uniform layer.
+- With countably many coordinates, reduction modulo p at one coordinate gives a finite subextension contained in K₁, although K₁ itself is infinite over K.
+- In rank two, the subgroup pℤ_p × ℤ_p has index p; it is not the uniform first-layer subgroup, and a chosen identification of it with ℤ_p² is not forced by the original coordinates.
+- In ℤ_p², the quotients defined by x and x+py have common quotient ℤ/pℤ; the intersection of the corresponding rank-one fields need not be a multivariate ℤ_p-tower.
+- The shift dropping the first coordinate of a countable product is a surjection between products of equal rank with nonzero kernel; finite-rank equality-of-fields cannot be generalized this way.
+
 ### 0.3 Ramification and inertia in a procyclic tower
 
 Prove `zpExtension_unramified_away_p`, `zpExtension_infinite_split`, `zpExtension_exists_ramified`, and `zpExtension_eventually_totallyRamified` for an arbitrary number-field `ℤ_p`-extension. Away from p the tame local relation forces finite inertia, hence trivial inertia in the torsion-free group Γ. A real decomposition group has order at most two, hence is trivial, including at p=2. If every finite inertia group vanished, the abelian infinite tower would factor through the finite Hilbert class field. The finitely many nontrivial inertia groups above p are open subgroups of Γ; pass below their intersection to obtain eventual total ramification. (Sharifi, Proposition 3.1.9 and Lemma 3.1.10, pp. 76–77; RJW, Remark A.4(2), p. 200.)
+
+For the finite-rank multivariate case of §0.2b, prove that towers are unramified away from p and all real places split, by the same torsion-free inertia and decomposition argument (which also works for infinite rank). For a number-field base and a nonzero rank, some prime above p ramifies. The closed subgroup generated by the inertia groups above p has finite index, since its fixed field is everywhere unramified and abelian. In finite rank each inertia and decomposition group is itself a product of copies of ℤ_p; it need not be open. For a nonzero inertia group in rank d>1, do not infer eventual total ramification of that prime in the full tower unless its inertia has full rank (in which case sufficiently deep uniform layers give total ramification in the remaining tower).
 
 For the cyclotomic tower, strengthen this to `cyclotomic_every_pPrime_ramifies` and `cyclotomic_no_finite_prime_splits_completely`. The former follows by local cyclotomic base change. For a prime away from p, a trivial decomposition group would make its positive integral norm a p-adic root of unity, which is impossible. Prove the arithmetic-Frobenius description `κ_Γ(Frob_ℓ)=⟨ℓ⟩` over ℚ, and linear disjointness from every finite prime-to-p extension. These stronger conclusions are not asserted for a general `ℤ_p`-extension. (Sharifi, Proposition 3.1.11 and Corollary 3.1.12, p. 77.)
 
 ### 0.4 Arithmetic completed actions and finite-layer quotients
 
 For `E/K` Galois containing `K_∞` with `Gal(E/K_∞)` abelian pro-p, construct `arithmeticCompletedAction` by conjugation. Prove `conjugation_lift_independent`, continuity, and extension to the completed group algebra. Its API includes `arithmeticAction_artin`, `arithmeticAction_norm`, and linearity of continuous equivariant maps. For inverse systems of finite class modules, prove the action agrees with the inverse-limit action of finite group rings. This is the arithmetic identification with the supplied completed algebra, rather than a second construction of that algebra. (Sharifi, Definition 3.2.2 and Remark 3.2.5, pp. 78–79; Kolster 2009, Lecture 1 §1, p. 7.)
+
+For a finite-rank multivariate ℤ_p-tower, use the same norm, extension and conjugation constructions for the layers of §0.2b. If m≥n, norm after extension is multiplication by p^((m−n)d), and extension after norm is the sum of the automorphisms in Gal(K_m/K_n); prove transitivity and compatibility with restriction. For the inverse limit of the p-primary class groups in §2.1 the uniform layers are cofinal among finite intermediate fields, giving the same norm limit and the same completed action as the system over all finite intermediate fields. In selected coordinates the quotient to a uniform layer kills the ideal generated by the elements `γ_i^(p^n)−1`; the identification of the kernel with that ideal is outside the targets here (see the augmentation regular sequence in the downstream SelmerIwasawaCohomology §3.0). Do not extend the one-variable exact arithmetic control or growth formula from Layer 3 merely by replacing its degree by p^(nd).
 
 Prove `arithmeticLayerProjection_comparison`: the arithmetic projection to `ℤ_p[Gal(K_n/K)]` is the supplied completed-algebra projection. The existing kernel theorem then gives `(ω_n)` and the arithmetic module comparison `arithmeticCoinvariants_eq_quotient`. For a finite abelian extension `F/k`, use `γ_F^{pⁿ}−1` for the open subgroup `Gal(F_∞/F)`; a splitting of the entire group need not have γ_F as its generator. (Sharifi, Lemma 2.4.4, pp. 52–53; Kurihara, §4.1, pp. 22–24.)
 
@@ -107,7 +173,7 @@ In the first real quadratic layer of the dyadic cyclotomic tower, a rational ide
 
 ### Dependencies
 
-GlobalNumberFields §10, ClassFieldTheory §§8–11, Mathlib's infinite Galois correspondence, the Tau Ceti class norm and completed group algebra, and PadicMeasuresIwasawaAlgebras §§1, 4, 6. No class-number growth, Leopoldt theorem, or main conjecture is used.
+GlobalNumberFields §10, ClassFieldTheory §§8–11, completed ProfiniteProPGroups Layer 4, LocallyCompactAbelianGroups §§1.1, 1.4–1.7 and 3.2, the additional group targets of §0.2a, Mathlib's infinite Galois correspondence, the Tau Ceti class norm and completed group algebra, and PadicMeasuresIwasawaAlgebras §§1, 4, 6. No class-number growth, Leopoldt theorem, or main conjecture is used.
 
 ## Layer 1: circular units and integral index formulas
 
@@ -270,7 +336,7 @@ Define `arithmeticCompactSupport` as the mapping fiber of global continuous coch
 - For a complex place, the complete Tate complex is acyclic but the ordinary complex has A in degree zero. For zero coefficients both support models and the comparison cone are zero. Thus complex places also participate in the ordinary-to-Tate comparison.
 - For the dual of `ℤ/p` with trivial action, the coefficient is `μ_p` with its actual Galois action. Replacing it by a second trivially acted-on copy of `ℤ/p` loses the Tate twist.
 
-*Needs:* ClassFieldTheory Layer 5 and Layers 10–13; ProfiniteCohomology Layers 0–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.T.1, 1.1 and 1.1.1 for derived operations and limits.
+*Needs:* ClassFieldTheory Layer 5 and Layers 10–13; ProfiniteCohomology Layers 0–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1 and 1.1.1 with Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ComplexTower`) for derived operations and limits.
 
 ### 2.1 Norm limits and extension limits of class groups
 
@@ -384,6 +450,23 @@ Take compact inverse limits, using §2.6 to kill `lim D_n`, to obtain `infiniteG
 Prove `unitLimit_eq_limit_closures` for the images in U alone. At 2 the finite-layer kernel of localization into U can differ from D_n by sign conditions; twice that kernel lies in D_n, and `E_∞[2]=0`, since norms of −1 across a quadratic step are 1. Therefore the infinite map into U is injective as well. Compact limit exactness then gives the claimed comparison. It follows from §2.4 that `E_∞` is finitely generated. Prove `realSignLimit_equiv=(Λ/2)^{r₁(K)}` by splitting of the real places and the product norm over their lifts. This identifies the term in the sequence; it does not assert that its map to `𝔛_S` is injective. (NSW, Corollary 10.3.24, p. 640; Sharifi, Propositions 3.3.6, 3.3.9 and Corollaries 3.3.10, 3.3.14, pp. 86–89.)
 
 For `μ_{2p}⊂K`, prove the separate discrete Kummer sequence `0→O_{K∞}^×⊗D_p→H¹(G_S(K∞),μ_{p∞})→A_∞→0`. Its contragredient dual, with its Tate twist, is `0→A_∞^∨(1)→𝔛_S(K∞)→(O_{K∞}^×⊗D_p)^∨(1)→0`. The inverse unit limit is not substituted for this discrete tensor. *Needs:* §§2.1–2.6 and Kummer duality.
+
+### 2.7a The maximal multivariate ℤ_p-extension
+
+For a field K, in a fixed ambient field L, define the maximal multivariate extension of K in L (proposed name: maximalMvZpExtension p K L) as the compositum of all rank-one ℤ_p-extensions of K in L. Prove that it has a `MvZpExtension` realization. Usually we consider a number field K, in a fixed algebraic closure. Write r₂ for the number of conjugate pairs of complex embeddings, and δ for the Leopoldt defect of §2.2 (the rank lost in localization of global units).
+
+- Use §2.7 to obtain the finitely generated abelian pro-p group G of the maximal abelian pro-p extension unramified outside p (with real signs retained when applicable), with ℤ_p-rank r₂+1+δ: the semilocal principal-unit rank is [K:ℚ], the image of global units has rank r₁+r₂−1−δ, and the class and sign terms have rank zero (Sharifi, Theorem 1.5.7 and Corollary 1.5.8, pp. 31–32).
+- Prove that the torsion subgroup of G is finite and closed, and its fixed field is the maximal multivariate extension above: the quotient is free of rank r₂+1+δ, and all rank-one quotients kill the torsion and jointly separate points of the free quotient (Sharifi, Proposition 3.1.13, p. 78).
+- Prove that every multivariate extension of a number field, even with unrestricted index type in its definition, is contained in this maximal field and has finite rank at most r₂+1+δ; use §0.3 and the torsion-free quotient property.
+- Prove that inclusion with rank equal to r₂+1+δ is equality in the common algebraic closure (or an algebra isomorphism over K for abstract field types), and state Leopoldt's conjecture equivalently as maximal rank r₂+1.
+- For an imaginary quadratic field, deduce rank two from its unit rank zero; identify any compositum of two distinct ℤ_p-extensions as the maximal extension, without assuming their intersection is K.
+
+*Needs:* §§0.2a–0.3, §2.2, §2.7 and finite abelian pro-p classification. The rank calculation uses no Leopoldt conjecture, and includes p=2.
+
+**Checks.**
+
+- For ℚ the maximal rank is one; for an imaginary quadratic field it is two for every p, even though the Leopoldt defect is zero in both cases.
+- Two distinct rank-one extensions of an imaginary quadratic field can share finite layers; the rank-two conclusion uses their distinctness, not a direct product assertion for their chosen coordinate maps.
 
 ### 2.8 Minus classes and their limits
 
@@ -701,13 +784,38 @@ Choose all but one conjugate logarithm as a rationally independent family. A van
 
 Prove `abelianLeopoldt`: for any finite abelian `E/ℚ` and every p, δ(E,p)=0. For real E use the nonvanishing resolvents. For imaginary abelian E, pass to its maximal real subfield: `O_E^×/(μ(E)O_{E^+}^×)` is finite, so rational unit spaces agree. This reduction requires only finite Hasse unit index, not that the index always equals one. In the real cyclotomic tower deduce `principalGlobalUnitClosure_rank=[F(a)^+:ℚ]−1`. (Sharifi, Theorem 1.5.21 and proof, pp. 35–36; CM rank comparison, Lemma 1.4.12, p. 26.)
 
+### 4.6 Leopoldt for abelian extensions of imaginary quadratic fields
+
+Let k be an imaginary quadratic field, M/k a finite abelian extension and `G=Gal(M/k)`; M need not be Galois over ℚ. Prove `imagQuadAbelianLeopoldt`: for every prime p, δ(M,p)=0, that is, the localization of §2.2 is injective on `O_M^×⊗ℤ_p` (Brumer 1967, pp. 121–124; Sharifi, Theorem 1.5.21 and proof, pp. 35–36). The argument is that of §§4.3–4.4 with G in place of `Gal(E/ℚ)`.
+
+M is totally imaginary of degree `2#G`, so its unit rank is `r=#G−1`. The places of M above the complex place of k are permuted transitively by G, and their stabilizers are trivial because a complex place has trivial decomposition group; so G acts simply transitively on the `#G` complex places of M. Prove `imagQuadAbelian_unitRepresentation`: `(O_M^×/μ(M))⊗ℚ≃ℚ[G]/ℚ·N_G` (Sharifi, Proposition 1.5.20, p. 35). The logarithmic embedding at the complex places is G-equivariant and identifies the real extension with the coordinate-sum-zero hyperplane of `ℝ[G]`; descend the isomorphism to ℚ and choose an actual unit α whose conjugates `σα`, `σ∈G`, have just the product relation over ℚ, exactly as in §4.3. Since `N_{M/k}α` is a unit of k, hence a root of unity, `Σ_{σ∈G}log_p(ισα)=0` for every embedding `ι:M→ℂ_p`.
+
+Prove `imagQuadAbelian_resolvent_ne_zero`: for every embedding `ι:M→ℂ_p` and every nontrivial character `χ:G→ℂ_p^×`,
+
+```text
+Σ_{σ∈G} χ(σ)⁻¹ log_p(ισα) ≠ 0.
+```
+
+If integers `n_σ` give `Σ_{σ≠1}n_σlog_p(ισα)=0`, then `algebraicLog_kernel` of §4.2 makes `∏_{σ≠1}(σα)^{n_σ}`, a unit, a root of unity, so every `n_σ` is zero: the logarithms `log_p(ισα)`, `σ≠1`, are linearly independent over ℚ, and their only rational relation with `log_p(ια)` is the product relation. A vanishing resolvent, after substituting `log_p(ια)=−Σ_{σ≠1}log_p(ισα)`, is the relation `Σ_{σ≠1}(χ(σ)⁻¹−1)log_p(ισα)=0` with algebraic coefficients, not all zero since χ is nontrivial, contrary to `bakerBrumer_algebraicNumbers`.
+
+Then the `#G×#G` matrix `A=(log_p(ιτσα))_{τ,σ∈G}` sends the vector `(χ(σ))_σ` of a character χ to `(Σ_{g∈G}χ(g)log_p(ιgα))·(χ(τ)⁻¹)_τ`. The character vectors form a basis of `ℂ_p^G`, and the coefficient vanishes for the trivial character and for no other, so A has rank `#G−1`. Its rows are `#G` of the embeddings of M into `ℂ_p`, and its columns span over ℚ the logarithm vectors of a subgroup of finite index in the units, so the logarithm matrix of §4.1 has rank r, and `leopoldt_iff_logMatrix_fullRank` gives δ(M,p)=0. This includes p=2.
+
+*Needs:* §§2.2, 4.1–4.3; Mathlib `NumberField.Units.rank`; Tau Ceti `Set.jointEval_injective`.
+
+**Checks.**
+
+- For M=k the group G is trivial, the unit rank is zero and δ(k,p)=0 with the empty logarithm matrix of §4.1.
+- For `#G=2`, `G={1,σ}` and `x=log_p(ια)`, A is `[[x,−x],[−x,x]]`. Its rank is one exactly when the nontrivial resolvent `2x` is nonzero; the trivial resolvent `x+(−x)` is zero.
+- For `k=ℚ(√−23)`, of class number 3, and M its Hilbert class field, `Gal(M/ℚ)` is nonabelian of order 6, so §4.4 does not apply. M has three complex places, permuted simply transitively by `G≅ℤ/3`, and unit rank `2=#G−1`.
+- The finite unit group of k is used. Over a real quadratic base k′ the first step fails: for M=k′ the unit rank is one while `ℚ[G]/ℚ·N_G=0`.
+
 ### Examples
 
 In a real quadratic abelian field a fundamental unit ε has nonzero p-adic logarithm. Otherwise its algebraic-unit kernel condition would make it torsion, contradicting its infinite order. In a CM abelian field the unit rank is the real-subfield rank; extra roots of unity and a possible Hasse index 2 disappear after tensoring with `ℚ_p`, including at p=2. Neither argument gives an integral index-one assertion for the completed unit lattices.
 
 ### Dependencies
 
-Layer 2's single defect definition, Dirichlet units and local logarithms, finite character theory, and Tau Ceti's deep-unit exponential and logarithm; §§4.1a–4.1e use only the Mathlib and Tau Ceti inputs listed under *Exponential disc, algebraic sizes and ultrametric interpolation*. This layer proves strong Leopoldt only for abelian extensions of ℚ; weak Leopoldt in Layer 2 was established independently for all cyclotomic towers.
+Layer 2's single defect definition, Dirichlet units and local logarithms, finite character theory, and Tau Ceti's deep-unit exponential and logarithm; §§4.1a–4.1e use only the Mathlib and Tau Ceti inputs listed under *Exponential disc, algebraic sizes and ultrametric interpolation*. This layer proves strong Leopoldt for finite abelian extensions of ℚ and for finite abelian extensions of imaginary quadratic fields; weak Leopoldt in Layer 2 was established independently for all cyclotomic towers.
 
 ## Layer 5: Ferrero–Washington without a main conjecture
 
@@ -968,7 +1076,7 @@ For any prime p and finite unramified `E/ℚ_p`, put `O=𝒪_E`, `B=O[[T]]`, `Y=
 
 All p roots occur; translations converge in the complete integral coefficient extension. Prove multiplicativity, continuity, `NΦ(f)=f^p`, and norm specialization at the chosen roots. These compare the native operators with arithmetic norms, rather than define an integral operator by division by p. (Sharifi, Proposition 5.4.3, Definition 5.4.4 and Lemma 5.4.14, pp. 143–147; RJW, Lemmas 10.8–10.11, pp. 166–168.)
 
-Let σ be arithmetic p-Frobenius on O, Σ its coefficientwise action, and σ_a its extension fixing the chosen `ζ_{p^a}`. For `a≥1`, set `E_a=E(ζ_{p^a})`, `π_a=ζ_{p^a}−1`, and define `localUnitNormLimit E p=lim_a O_{E_a}^×` with the product/subgroup topology. Construct the integer-ring and integral-basis comparisons from LocalFieldsRamification Layers 0–3 and LocalGaloisGroups Layer 0: `O_{E_a}=O[ζ_{p^a}]`, and the relative basis from a+1 to a is `1,ζ_{p^{a+1}},…,ζ_{p^{a+1}}^{p−1}`. Polynomial-series units lift every finite-level unit. Define `colemanInterpolation` as the unique topological group isomorphism
+Let σ be arithmetic p-Frobenius on O, Σ its coefficientwise action, and σ_a its extension fixing the chosen `ζ_{p^a}`. For `a≥1`, set `E_a=E(ζ_{p^a})`, `π_a=ζ_{p^a}−1`, and define `localUnitNormLimit E p=lim_a O_{E_a}^×` with the product/subgroup topology. Construct the integer-ring and integral-basis comparisons using the Tau Ceti declarations listed below and LocalGaloisGroups Layer 0: `O_{E_a}=O[ζ_{p^a}]`, and the relative basis from a+1 to a is `1,ζ_{p^{a+1}},…,ζ_{p^{a+1}}^{p−1}`. Polynomial-series units lift every finite-level unit. Define `colemanInterpolation` as the unique topological group isomorphism
 
 ```text
 localUnitNormLimit E p ≃ {f∈B^× : Nf=Σf},
@@ -977,7 +1085,7 @@ f_u(π_a)=σ_a^{a−1}(u_a),    u_a=σ_a^{1−a}(f_u(π_a)).
 
 Its API includes multiplication, evaluation, uniqueness, norm compatibility and Galois equivariance, where b acts on series by `f(T)↦f(Y^b−1)`. Prove existence using `Nf≡Σf mod p`, `N(1+p^kB)⊂1+p^{k+1}B` for k≥1, and compactness; uniqueness uses Weierstrass preparation and the unbounded degrees of π_a, not convergence of π_a to zero. The corrected projector is `lim_n(Σ⁻¹N)^n`. For E=ℚ_p, Σ=id and this is norm-fixed interpolation. (Sharifi, Proposition 5.4.6, Corollaries 5.4.7–5.4.8, Theorem 5.4.9, Definition 5.4.12 and Corollary 5.4.13, pp. 144–147; the roots in that theorem are indexed here by a=n+1. RJW, Theorem 10.13 and proof, pp. 168–169.)
 
-*Needs:* PadicMeasuresIwasawaAlgebras §§2.2 and 2.4 (Frobenius, ψ, root translation and root averaging on integral power series); PadicMeasuresIwasawaAlgebras §4.3 (Weierstrass preparation); LocalFieldsRamification Layers 0–3 and LocalGaloisGroups Layer 0 for the native local tower; Mathlib `Algebra.norm`, `Algebra.trace` and `PowerSeries`.
+*Needs:* PadicMeasuresIwasawaAlgebras §§2.2 and 2.4 (Frobenius, ψ, root translation and root averaging on integral power series); PadicMeasuresIwasawaAlgebras §4.3 (Weierstrass preparation); Tau Ceti `TauCeti.normalizedValuation`, `TauCeti.IsUnramified`, `TauCeti.frobeniusAlgEquiv`, `TauCeti.IsTotallyRamified.isEisensteinAt_minpoly`, `TauCeti.isTotallyRamified_of_eisenstein_adjoin_eq_top` and `TauCeti.IsTotallyRamified.integralPowerBasis`; LocalGaloisGroups Layer 0 (the local tower); Mathlib `Algebra.norm`, `Algebra.trace` and `PowerSeries`.
 
 **Checks.**
 
@@ -1086,7 +1194,7 @@ In the trivial tame branch, the Coleman image is generated by `TZ₁`, equivalen
 
 ### Dependencies
 
-Layers 0–6; LocalFieldsRamification Layers 0–3 and LocalGaloisGroups Layer 0 for the native local tower; ProfiniteArithmetic §1.3 for principal p-adic powers; PadicMeasuresIwasawaAlgebras §§1–5 for integral operators, Weierstrass and compactness; and §2.7's rational odd-prime class/unit sequence. The Coleman map and its image are constructed in §§7.1–7.3 before their arithmetic use. Ferrero–Washington is not needed for Vandiver's propagation itself.
+Layers 0–6; Tau Ceti `TauCeti.normalizedValuation`, `TauCeti.IsUnramified`, `TauCeti.frobeniusAlgEquiv`, `TauCeti.IsTotallyRamified.isEisensteinAt_minpoly`, `TauCeti.isTotallyRamified_of_eisenstein_adjoin_eq_top` and `TauCeti.IsTotallyRamified.integralPowerBasis`; LocalGaloisGroups Layer 0 (the local tower); ProfiniteArithmetic §1.3 for principal p-adic powers; PadicMeasuresIwasawaAlgebras §§1–5 for integral operators, Weierstrass and compactness; and §2.7's rational odd-prime class/unit sequence. The Coleman map and its image are constructed in §§7.1–7.3 before their arithmetic use. Ferrero–Washington is not needed for Vandiver's propagation itself.
 
 ## Layer 8: finite CM modules and integral presentations
 
@@ -1228,6 +1336,20 @@ Layers 0, 2, 3, and 6; finite ray reciprocity; the supplied Fitting, transpose, 
 
 ### 9.0 Rational ordinary towers and their specialization maps
 
+The form modules use ModularForms §8.0's arithmetic rational structure
+on Y_μ(Np^r), with its canonical multiplicative Tate expansions. The
+étale realization in §§9.0–9.2 uses Sharifi’s point-model tower X₁(Np^r),
+with transition (E,P)↦(E,pP), trace maps, and the adjoint cohomological
+Hecke action of Sharifi, Remarks 3.2.1–3.2.2 and 3.5.2. In particular,
+§9.2's inverse diamonds, unramified U_p quotient and
+X_∞^(ω^(1−k))(1) refer to that source tower. Its modular-symbol
+comparison uses the discrete Γ₁ quotient. At each finite level W_(Np^r)
+carries the point adjoint operator to the multiplicative arithmetic
+operator, by ModularCurvesPartII §§9.1–9.2 and 17.2. Under W, the point
+forgetful transition becomes quotient by α(μ_p) on the multiplicative
+curve; it is distinct from restriction of the multiplicative marking.
+Keep these transition maps in every inverse-limit comparison.
+
 For `p≥5`, a tame integer `N≥1` prime to p and the integral coefficient ring O, form the ordinary projectors on the full and cuspidal finite-level modular-form lattices at `Γ₁(Np^r)`, using the limit of powers `U_p^{n!}`. Construct the full ordinary algebra H, its cuspidal quotient h, and the inverse limits of the full/cuspidal form modules and of relative/absolute modular-symbol modules. These are modules built from ModularForms Layers 0–8 and the actual modular curves of ModularCurves; their inverse diamonds and trace maps are part of the construction. Prove `rationalOrdinaryControl`: the ordinary modules are finite over the weight algebra, the ordinary relative/absolute homology limits are finite free, and quotient by the weight-and-level relation `ω_{k,r}` gives the finite-level ordinary weight-k module for every admissible integral arithmetic weight `k≥2`, with its finite character and parity retained. The API includes all specialization maps, control of full-to-cuspidal and boundary maps, trace/Hecke compatibility and q-expansion compatibility. (Sharifi AWS, Theorems 4.2.5, 4.2.7 and 4.2.13, pp. 43–45.)
 
 Construct the normalized full ordinary Eisenstein family on each even nonexceptional branch, with `a₁=1`, eigenvalues and constant term as in §9.1. Prove that the finite-weight specializations have those exact q-expansions and constant terms, using §5.0's canonical p-adic L-function. This supplies the actual family used by the full-form pairing; it does not identify the Eisenstein localization with a residually irreducible one. For the trace-limit étale realization, construct the Galois action on the same tower cohomology, compare its trace maps with the modular-symbol control maps, and then prove the ordinary filtration and rank assertions of §9.2. (Sharifi AWS, Theorems 4.2.9 and 4.2.13–4.2.15, pp. 44–46.)
@@ -1238,7 +1360,7 @@ Construct the normalized full ordinary Eisenstein family on each even nonexcepti
 - A unit analytic constant term gives a zero localized cuspidal Eisenstein quotient, while the full Eisenstein line retains first coefficient 1.
 - Trace goes from the higher modular-curve level to the lower one and commutes with Hecke operators away from Np. Pullback has the opposite direction and cannot replace the trace in the inverse limit.
 
-*Needs:* ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0–F.4 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
+*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§5.17, 9.1–9.2, 17.2;  ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
 
 ### 9.1 The rational ordinary Eisenstein quotient
 
@@ -1378,7 +1500,7 @@ For `S_loc=Σ∪P_loc`, where `P_loc` consists of the primes above p outside Σ,
 P_ρ = ∏_{v∈P_loc}(ξ_v(σ_v)−χ(σ_v))
 ```
 
-matches the exceptional Hecke operator U up to explicitly invertible factors. Its API includes Frobenius compatibility at unramified primes, the local ordinary quotient, congruence of determinants, and change of oldform basis. The repeated-root oldform algebra is kept until this comparison; passing to its reduced quotient beforehand can lose the relevant U-operator relation. *Needs:* the finite-weight Hilbert forms of §9.3, the independent classical attachment and ordinary-filtration construction in this subsection, EtaleCohomologyFoundations §§F.0–F.4 for their cohomological carriers, and §9.4 for the final assembly; the base-level representations precede the auxiliary-prime choice in §9.3.
+matches the exceptional Hecke operator U up to explicitly invertible factors. Its API includes Frobenius compatibility at unramified primes, the local ordinary quotient, congruence of determinants, and change of oldform basis. The repeated-root oldform algebra is kept until this comparison; passing to its reduced quotient beforehand can lose the relevant U-operator relation. *Needs:* the finite-weight Hilbert forms of §9.3, the independent classical attachment and ordinary-filtration construction in this subsection, EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 for their cohomological carriers, and §9.4 for the final assembly; the base-level representations precede the auxiliary-prime choice in §9.3.
 
 **Checks.**
 
@@ -1454,7 +1576,7 @@ Construct `arithmeticLocalMappingFiber` for a family of specified maps `U_v→R�
 - Specializing a perfect complex at ω_n can create `H^{j+1}[ω_n]` in degree j. Top-degree module control requires the explicit vanishing used in §11.2.
 - Real dyadic ordinary cochains have nonzero arbitrarily high cohomology. The boundedness conclusion applies to the compact-support model constructed in §10.1, not to every ordinary global complex.
 
-*Needs:* §2.0; ProfiniteCohomology Layers 5–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.T.1, 1.1, 1.1.1 and 1.E.0–1.E.1 for derived limits, perfect inverse systems and finite models; PadicMeasuresIwasawaAlgebras §§1 and 5 for completed coefficients, compact limits and determinant cones.
+*Needs:* §2.0; ProfiniteCohomology Layers 5–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1, 1.1.1 and 1.E.0–1.E.1 with Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ComplexTower`) for derived limits, perfect inverse systems and finite models; PadicMeasuresIwasawaAlgebras §§1 and 5 for completed coefficients, compact limits and determinant cones.
 
 ### 10.1 A bounded all-prime compact-support model
 
@@ -1541,6 +1663,33 @@ The quotient denotes the induced module from the actual decomposition subgroup; 
 - For `F=ℚ,n=2,S₀={∞,2}`, `v₂(w₂(ℚ)ζ(−1))=v₂(24·(−1/12))=1`, giving H² order 2. With `S=S₀∪{3}`, localization adds `H¹(𝔽₃,ℤ₂(1))=ℤ₂/(3−1)` of order 2. Since `H⁰(𝔽₃,ℤ₂(1))=0` and `H³_et(ℤ[1/2],ℤ₂(2))=0`, both `H²_et(ℤ[1/6],ℤ₂(2))` and the S-ramified twisted coinvariants have order 4. The factor `1−3=−2` cannot be omitted.
 - At the minimal dyadic set the ring is exactly `O_F[1/2]`; adjoining no new primes contributes the empty Euler product 1.
 - For even `n≥2` and an added prime v away from 2, `Nv^{n−1}≠1` in ℤ₂, so `H⁰(k_v,ℤ₂(n−1))=0` and the finite local H¹ term has order `|Nv^{n−1}−1|₂⁻¹`. These are the same extra factors on the Galois and étale sides.
+
+### 10.5a Twisted coinvariants of the split module and étale wild kernels
+
+Let p be odd, E a number field containing `μ_p`, `E_∞=E(μ_{p^∞})` its cyclotomic `ℤ_p`-extension, `Γ=Gal(E_∞/E)`, `Γ_m=Γ^{p^m}` and `E_m=E_∞^{Γ_m}`. Let `X'_{S_p}(E_∞)=X/D_∞` be the split module of §§2.3 and 3.5: the Galois group of the maximal unramified abelian pro-p extension of `E_∞` in which every place above p splits completely, with the arithmetic action of §0.4. Since `μ_p⊂E`, the full cyclotomic character factors through Γ, so the Tate twists `X'_{S_p}(E_∞)(r)` are Γ-modules (Conventions). For a number field K containing `μ_p` and an integer `i≠1` put
+
+```text
+Ш²(K,ℤ_p(i))       = ker(H²(O_K[1/p],ℤ_p(i)) → ⊕_{v|p} H²(K_v,ℤ_p(i))),
+Ш¹(K,ℚ_p/ℤ_p(1−i)) = ker(H¹(O_K[1/p],ℚ_p/ℤ_p(1−i)) → ⊕_{v|p} H¹(K_v,ℚ_p/ℤ_p(1−i))).
+```
+
+These are the kernels of localization of §2.0 for `S=S_p∪S_∞`; for `i≥2` the first is the étale wild kernel `WK^ét_{2i−2}(K)`. Prove `twistedSplit_coinvariants`: for every integer `i≠1` and every `m≥0`,
+
+```text
+Ш²(E_m,ℤ_p(i))             ≅ X'_{S_p}(E_∞)(i−1)_{Γ_m},
+Ш¹(E_m,ℚ_p/ℤ_p(1−i))^∨     ≅ X'_{S_p}(E_∞)(i−1)_{Γ_m}.
+```
+
+The statement extends to every number field K, with `Ш²` and `Ш¹` defined by the same formulas: for `E=K(μ_p)` the degree `[E:K]` divides `p−1`, so restriction identifies `Ш¹(K,ℚ_p/ℤ_p(1−i))` with the `Gal(E/K)`-invariants of `Ш¹(E,ℚ_p/ℤ_p(1−i))`, and the case `m=0`, which is `Gal(E/K)`-equivariant, together with the duality of §2.0 gives `Ш²(K,ℤ_p(i)) ≅ Ш¹(K,ℚ_p/ℤ_p(1−i))^∨ ≅ X'_{S_p}(K(μ_{p^∞}))(i−1)_G` for `G=Gal(K(μ_{p^∞})/K)` (Schneider, §6, Lemma 1, pp. 199–200).
+
+For the proof apply §10.5 (`twistedRamified_coinvariants`) to the layer `E_m`, which contains `μ_{2p}`, with `n=1−i` and `S=S_p∪S_∞`; the cyclotomic `ℤ_p`-extension of `E_m` is `E_∞`, with group `Γ_m`. It identifies `H¹(O_{E_m}[1/p],ℚ_p/ℤ_p(1−i))` with the dual of `𝔛_S(E_∞)(i−1)_{Γ_m}`, a class corresponding to a `Γ_m`-equivariant homomorphism on `𝔛_S(E_∞)`. A class is trivial at a place v above p exactly when its restriction over `E_∞` is trivial there: the decomposition groups of `Γ_m` at the places above p are open (§0.3), and the H¹ of an open subgroup of `Γ_m` with these coefficients vanishes, because its generator acts on the divisible coefficients through a scalar different from 1. So the classes trivial above p are those whose homomorphism kills the decomposition groups above p, that is, factors through the quotient of `𝔛_S(E_∞)` by the closed subgroup generated by the decomposition groups above p. These contain the inertia groups above p, which generate the kernel of `𝔛_S(E_∞)→X`, so the quotient is `X/D_∞=X'_{S_p}(E_∞)` (§§2.3, 3.5); this is the second isomorphism. The Poitou–Tate duality of §2.0, transported to the compact coefficients `ℤ_p(i)` and their discrete dual `ℚ_p/ℤ_p(1−i)` (`arithmeticCompactDuality`), makes the kernel of localization in degree 2 the Pontryagin dual of the kernel of localization in degree 1, so `Ш²(E_m,ℤ_p(i))` is the dual of `Ш¹(E_m,ℚ_p/ℤ_p(1−i))`; this gives the first. (Schneider, §2, Satz 5, p. 186, and §6, Lemma 1, pp. 199–200; Kolster–Movahhedi, §1, p. 41, and §3, p. 60.)
+
+*Needs:* §§0.1–0.4, 2.0, 2.3, 3.5, 10.5; ProfiniteCohomology Layers 5–12 for inflation–restriction.
+
+**Checks.**
+
+- For a regular odd prime p and `E=ℚ(μ_p)`, the tower is one-prime and `Cl(E)(p)=0`, so `X_∞=0` (§3.1) and hence `X'_{S_p}(E_∞)=0`; thus `Ш²(ℚ(μ_{p^{m+1}}),ℤ_p(i))=0` and `Ш¹(ℚ(μ_{p^{m+1}}),ℚ_p/ℤ_p(1−i))=0` for all `i≠1` and `m≥0`; for `i≥2` the first is the vanishing of the étale wild kernel.
+- At `i=1` the coefficients `ℚ_p/ℤ_p` are trivial and `H¹(Γ_m,ℚ_p/ℤ_p)=ℚ_p/ℤ_p≠0`, so the inflation term in the proof does not vanish; the statement is made for `i≠1`.
 
 ### 10.6 The real dyadic filtration
 
@@ -1772,6 +1921,27 @@ v₂(#X(−n)_Γ)=v₂(ζ_F(1−n))+v₂(w_n(F)).
 
 Here `w_n(F)₂=#H⁰(F,ℚ₂/ℤ₂(n))=#H¹_et(O_F[1/2],ℤ₂(n))`. The compact-support specialization has H² equal to `X(−n)_Γ` and H³ equal to `ℤ₂(−n)_Γ` of order `w_n(F)₂`; its Euler quotient is `#H²/#H³`. This order of numerator and denominator agrees with §10.4's determinant calculation. (Rognes–Weibel, Theorem A.1 and proof, pp. 45–47; Kolster 2009, §2, pp. 9–11.) The comparison to K₂ and the Birch–Tate formula is the downstream K-theory theorem; no K-theory identification is asserted merely from equality of characteristic ideals.
 
+### 12.3a Specialization for characters of order prime to p
+
+Let F be totally real, p odd, `n≥2`, S a finite set of places of F with `S⊇S_p∪S_∞`, and χ a one-dimensional Artin character of F of order prime to p with `χ(c)=(−1)^n` for every complex conjugation c. Let `d_χ=[O_χ:ℤ_p]`; O_χ is unramified. Let E/F be a finite abelian extension of degree prime to p containing the field of χ, and for a `ℤ_p[Gal(E/F)]`-module M write `M_{χ⁻¹}` for its `χ⁻¹`-part, as in §12.3. Prove `oddPrime_specialValueEuler_abelian`:
+
+```text
+v_p(#H²(O_{E,S},ℤ_p(n))_{χ⁻¹})
+  = d_χ v_p(L_S(1−n,χ))
+    + v_p(#H⁰(E,ℚ_p/ℤ_p(n))_{χ⁻¹}).
+```
+
+If moreover `μ_p⊂E`, then `ψ=χω^n` is an even character of `Gal(E/F)` of order prime to p, `X_ψ(−n)^Γ=0`, and `X_ψ(−n)_Γ` is finite and dual to `H²(O_{E,S},ℤ_p(n))_{χ⁻¹}`; here `X_ψ` is the character quotient of §12.1, as in §12.3. The valuation on L uses the fixed p-adic embedding with `v_p(p)=1`. For `E=F(μ_p)` and χ factoring through `Gal(E/F)` this is §12.3.
+
+When `μ_p⊂E`, argue as in §12.3 for the even character ψ of prime-to-p order: apply §12.1 to ψ as a character of `Gal(E⁺/F)`, where `E⁺` is the maximal totally real subfield of E (ψ is of type S because its order is prime to p, so the strong form of `wilesMainConjecture` holds for it), §10.4 for the Euler quotient, §2.6 for the absence of nonzero finite submodules, which passes from `𝔛_S(E⁺_∞)` to `X_ψ` because ψ has order prime to p, and §10.5 for the comparison with the finite étale H² eigenspace of the correct parity, whose character is inverted in duality. The duality is `twistedRamified_coinvariants` on the `χ⁻¹`-part followed by the boundary map from `H¹(O_{E,S},ℚ_p/ℤ_p(n))` to `H²(O_{E,S},ℤ_p(n))`, an isomorphism on that part (Kolster 2009, Corollary 2.2, p. 10, as used in Proposition 3.1, p. 14). For general E pass to `E(μ_p)`, again abelian over F of degree prime to p: as `[E(μ_p):E]` is prime to p, restriction identifies the `χ⁻¹`-parts of H² and H⁰ over E with those over `E(μ_p)`. (Kolster 2009, Propositions 3.1–3.2 and Theorem 3.3, pp. 13–15.)
+
+*Needs:* §§2.6, 10.4, 10.5, 12.1, 12.3; LFunctions Layer 5 for the finite-order Hecke L-functions.
+
+**Checks.**
+
+- For `E=F(μ_p)` and χ factoring through `Δ=Gal(E/F)` the statement is §12.3, with the same character `ψ=χω^n` and the same H⁰ term.
+- The part of H² is the `χ⁻¹`-part. For `E=ℚ(μ₇)`, p=7, n=2 and `χ=ω⁴`, adding the prime 2 to S adds the residue term `⊕_{w|2}H¹(k_w,ℤ₇(1))`, induced from `μ₇(𝔽₈)` and carrying the characters ω and ω⁴: the length of the χ-part of H² grows by one and the `χ⁻¹`-part does not change, while the Euler factor `1−2χ(2)≡4` is a unit and `1−2χ⁻¹(2)≡0` modulo 7.
+
 ### 12.4 Kolster's covariant module at 2
 
 Let A-minus be the norm-minus class direct limit in `F_∞(i)`, and give `N=Hom(A^−,ℚ₂/ℤ₂)` the **covariant** action `(γφ)(a)=φ(γa)`. Choose a generator f_F of its full characteristic ideal, including μ. Define `kolsterInvolution` by `ι_u(γ)=uγ⁻¹`, or `T↦u/(1+T)−1`. Its API is involutivity, compatibility with the contragredient dual via `ι(γ)=γ⁻¹`, and its evaluation at augmentation and at `γ=u²`. Prove `kolster_moduleDictionary`:
@@ -1846,15 +2016,39 @@ for every character χ. At degree `d≥2` construct the refined unit with Θ div
 
 Prove `rubinBrumerStark_awayTwo`: u_RBS lies in Rubin's lattice after inverting 2. The ray-class Fitting identity of §12.5, the lattice-dual sharp comparison, and the exterior-cokernel annihilator show that every integral r-tuple of functionals evaluates integrally. No dyadic higher-rank integrality statement is inferred. (Dasgupta–Kakde, Theorem 1.6, p. 9, §3.4, pp. 25–27.)
 
+### 12.7 The rational field and Bernoulli numerators
+
+Let p be odd and `n≥2` even. Prove `rational_specialValueEuler`: `H²_et(ℤ[1/p],ℤ_p(n))` is finite and
+
+```text
+v_p(#H²_et(ℤ[1/p],ℤ_p(n))) = v_p(ζ(1−n)) + v_p(#H⁰(ℚ,ℚ_p/ℤ_p(n))),
+#H⁰(ℚ,ℚ_p/ℤ_p(n)) = p^{1+v_p(n)} if (p−1)∣n,  and 1 otherwise.
+```
+
+This is `oddPrime_specialValueEuler` of §12.3 at `F=ℚ`, `E=ℚ(μ_p)`, `S={p,∞}` and `χ=1`, so that `ψ=ω^n`, `d_χ=1`, and `ℤ_p(n)` is the actual Tate twist by the full cyclotomic character κ (Kolster 2009, Theorem 3.3 and Corollary 3.4, p. 15). The Euler factor in `L_S(1−n,1)=(1−p^{n−1})ζ(1−n)` is a p-adic unit. The χ=1 component of `H⁰(E,ℚ_p/ℤ_p(n))` is its group of Δ-invariants `H⁰(ℚ,ℚ_p/ℤ_p(n))`. Since κ maps `G_ℚ` onto `ℤ_p^×`, this is the `p^a`-torsion of `ℚ_p/ℤ_p` with `a=min_{u∈ℤ_p^×}v_p(u^n−1)`: a primitive (p−1)-th root of unity gives `a=0` when `(p−1)∤n`, and otherwise `v_p(u^n−1)=v_p(n)+v_p(u^{p−1}−1)`, least at `u=1+p`, so `a=1+v_p(n)`. On the other side, §10.5 identifies `#X_ψ(−n)_Γ` with the order of the χ=1 eigenspace of `H²(ℤ[μ_p,1/p],ℤ_p(n))`, the inversion of the character in duality fixing χ=1. Restriction maps `H²_et(ℤ[1/p],ℤ_p(n))` isomorphically onto the Δ-invariants of that group, because corestriction after restriction is multiplication by `#Δ=p−1` and restriction after corestriction is the norm `Σ_{δ∈Δ}δ`, which is `p−1` on invariants, both invertible on these `ℤ_p`-modules.
+
+Prove `bernoulliNumerator_iff_H2_ne_zero`: for even n with `2≤n≤p−1`, that is `n=m+1` with m odd and `1≤m<p`, `H²_et(ℤ[1/p],ℤ_p(n))≠0` if and only if p divides the numerator of the Bernoulli number `B_n`, Mathlib's `bernoulli n`, which agrees with the other convention in even index. Mathlib's `riemannZeta_neg_nat_eq_bernoulli` at `n−1` gives `ζ(1−n)=−B_n/n`. For `n≤p−3`, `(p−1)∤n` and `p∤n`, so `v_p(#H²)=v_p(B_n)`; this is at least 0 because `#H²` is an integer, and it is positive exactly when p divides the numerator. For `n=p−1`, `v_p(#H²)=v_p(B_{p−1})+1=0`, because von Staudt–Clausen (Mathlib `Bernoulli.vonStaudt_clausen`: `B_{p−1}+1/p` plus a sum of `1/q` over primes `q≠p` is an integer) gives `v_p(B_{p−1})=−1`; so H² is zero, and p divides the denominator, not the numerator, of `B_{p−1}`.
+
+*Needs:* §§10.5, 12.3; ProfiniteCohomology Layer 6; Mathlib `riemannZeta_neg_nat_eq_bernoulli`, `Bernoulli.vonStaudt_clausen`.
+
+**Checks.**
+
+- At p=691 and n=12, `B₁₂=−691/2730` with `691∤2730=2·3·5·7·13`, while `690∤12` and `691∤12`; so `#H²_et(ℤ[1/691],ℤ_691(12))=691`, and `m=11<691` is odd.
+- At p=3 and n=2=p−1, `ζ(−1)=−1/12` has 3-adic valuation −1 and `H⁰(ℚ,ℚ_3/ℤ_3(2))` has order 3, since `2∣2`; so H² is zero, in accordance with the numerator 1 of `B₂=1/6`. Without the H⁰ term the order would have negative valuation.
+- The bound `n≤p−1` is needed. At p=5 and n=10, the numerator of `B₁₀=5/66` is divisible by 5, but `4∤10` and `v_5(10)=1`, so `v_5(#H²)=v_5(B₁₀)−v_5(10)=0` and H² is zero.
+- p must be odd. By `dyadic_specialValueEuler` of §12.3, `H²_et(ℤ[1/2],ℤ₂(2))` has order 2 (Examples below), while `B₂=1/6` has odd numerator.
+
 ### Examples
 
 At F=ℚ and p=2, `ζ_ℚ(−1)=−1/12` has valuation −2 and `w₂(ℚ)=24` has valuation 3. Thus the weight-two H² order is 2; forgetting H³ would give a negative valuation. For an odd p the same example has no p-primary H² unless p=2, with the p=3 denominator cancelled by w₂. The rank-one Rubin lattice over ℤ excludes `1/2` by a single integral functional, illustrating why a rational valuation identity does not by itself give an integral Stark element.
 
 ### Dependencies
 
-Layers 0–11; the supplied higher Fitting and exterior-annihilator algebra; finite S-unit and ray reciprocity; Artin formalism and interpolation uniqueness. The special-value statements stop at étale cohomology and the Iwasawa norm-minus class module; the K-theory interpretation of the Euler characteristics of §12.3 is given downstream by ArithmeticKTheory §7.5.
+Layers 0–11; the supplied higher Fitting and exterior-annihilator algebra; finite S-unit and ray reciprocity; Artin formalism and interpolation uniqueness. The special-value statements stop at étale cohomology and the Iwasawa norm-minus class module; the K-theory interpretation of the Euler characteristics of §12.3 is given downstream by ArithmeticKTheory §7.5. Section 12.7 also uses ProfiniteCohomology Layer 6 for restriction and corestriction.
 
 ## Downstream consumers and comparison boundaries
+
+The shared multivariate tower interface of §§0.2a–0.3 and 2.7a is a supplier for [ModularIwasawaMainConjecturesPartII](../ModularIwasawaMainConjecturesPartII/README.md), §0.1 (the two-variable extension of an imaginary quadratic field), and [EulerSystemsAndKolyvaginSystems](../EulerSystemsAndKolyvaginSystems/README.md), §8.1 (general finite-rank towers and their finite-layer quotients). The completed group algebra, its multivariate power-series description and quotient ideals remain algebra-side interfaces; see [SelmerIwasawaCohomology](../SelmerIwasawaCohomology/README.md), §3.0. The arithmetic norm-limit and conjugation constructions use the same tower and finite-layer maps in finite rank; no multivariate class-number growth theorem or new main conjecture is a target of this extension of the roadmap.
 
 **EulerSystemsCyclotomicMainConjecture** uses `classNumberGrowth`, the cyclotomic tower, characterwise unit lattice indices, inertia-control quotients, the S-class form of `uniformCapitulationBound` (§3.6), and independent μ-vanishing of Layers 0–5. Its Euler-system proof and the Eisenstein proof here have the same rational main-conjecture endpoint. Its general ramified-conductor unit comparison uses the exact norm-lattice correction in §1.8, rather than a prime-power formula transplanted to all abelian subfields.
 
@@ -1872,11 +2066,15 @@ The common domain with AutomorphicGaloisRepresentations §§3.10–3.11, 4.11's 
 
 The exported locator for the rationally split Eisenstein congruence module is §9.1. SerreWeightAndLevelOptimisation §1.3 concerns the finite-flat augmented-algebra congruence module. An identification requires the specialization, augmentation and pairing data specified in §9.1.
 
-**ArithmeticKTheory** consumes §§3.1, 6.0, 7.4, 7.7–7.8, 10.4–10.5 and 12.3. Its §7.5 combines the rationality of §6.0 and the odd and dyadic Euler characteristics of §12.3 in weight 2k with its own K-theory comparison to obtain `|ζ_F(1−2k)|` as `2^{r₁}` times the ratio of the orders of `K_{4k−2}(O_F)` and `K_{4k−1}(O_F)`, for every totally real F and k≥1. **EulerSystemsAndKolyvaginSystems** can consume the finite ray-class Fitting and Rubin–Stark consequence; its broader higher-rank system theory is not needed for the finite exterior-lattice argument above. More general automorphic main conjectures can use the exact Eisenstein and weighted local extension interfaces in Layer 9, retaining their finite-weight, ordinary, level and coefficient hypotheses.
+**ArithmeticKTheory** consumes §§3.1, 6.0, 7.4, 7.7–7.8, 10.4–10.5 and 12.3. Its §7.5 combines the rationality of §6.0 and the odd and dyadic Euler characteristics of §12.3 in weight 2k with its own K-theory comparison to obtain `|ζ_F(1−2k)|` as `2^{r₁}` times the ratio of the orders of `K_{4k−2}(O_F)` and `K_{4k−1}(O_F)`, for every totally real F and k≥1. The kernel of localization on `H²(O_K[1/p],ℤ_p(i))` of §10.5a, for `i≥2`, is its `cohomologicalWildKernel` (ArithmeticKTheory §6.9) at `ℓ=p` and in its degree `i−1`; §10.5a describes this kernel by Iwasawa modules and asserts no K-theory comparison. **EulerSystemsAndKolyvaginSystems** can consume the finite ray-class Fitting and Rubin–Stark consequence; its broader higher-rank system theory is not needed for the finite exterior-lattice argument above. More general automorphic main conjectures can use the exact Eisenstein and weighted local extension interfaces in Layer 9, retaining their finite-weight, ordinary, level and coefficient hypotheses.
+
+**ArithmeticKTheoryPartII** uses in its §§3.5 and 8.6 the Bernoulli-numerator criterion `bernoulliNumerator_iff_H2_ne_zero` of §12.7.
+
+**InertAnticyclotomicCMMainConjecture** uses in its §4.3 Leopoldt's conjecture for the finite extensions of an imaginary quadratic field that are abelian over it, `imagQuadAbelianLeopoldt` of §4.6.
 
 ## Scope and ownership
 
-The subject here is arithmetic over number fields. In particular, this roadmap owns the comparison between class groups and unramified Galois modules, the difference between field-level and weak Leopoldt, circular-unit index computations, the arithmetic proof of μ-vanishing, and the application of finite CM Fitting identities to the integral determinant main conjecture. The integral statement concerns the actual order `ℤ_p[[Gal(F_∞/k)]]`, including its nonregular components when the finite group has p-torsion. Replacing that order by the product of its character rings loses part of the assertion.
+The subject here is arithmetic over number fields. The field-theoretic API of §§0.2–0.3 is also formulated over arbitrary fields wherever the hypotheses allow; the group-theoretic prerequisites in §0.2a are reusable general results extending the completed ProfiniteProPGroups roadmap, not a new theory of completed group algebras. In particular, this roadmap owns the comparison between class groups and unramified Galois modules, the difference between field-level and weak Leopoldt, circular-unit index computations, the arithmetic proof of μ-vanishing, and the application of finite CM Fitting identities to the integral determinant main conjecture. The integral statement concerns the actual order `ℤ_p[[Gal(F_∞/k)]]`, including its nonregular components when the finite group has p-torsion. Replacing that order by the product of its character rings loses part of the assertion.
 
 Generic algebra and cohomology have other owners. Completed group algebras, coordinates, characteristic ideals, elementary-module structure, Weierstrass preparation, generic growth, determinant functors, compact Nakayama, lattice transposes, and quadratic-presentation algebra are consumed from **PadicMeasuresIwasawaAlgebras**, §§1–6. The Tau Ceti library already provides completed group algebras and their one-variable coordinate, all Fitting ideals and their arbitrary scalar-change theorem, character group rings with the injectivity of joint evaluation at all characters, quadratic presentations with their determinantal zeroth Fitting ideal, and the mutually inverse exponential and logarithm on deep units of every finite extension of `ℚ_p`. They are prerequisites, not new targets here. Tau Ceti also has the exponential's functional equation on the deep ideals `𝓂_K^i` of those fields, the norm-preserving exponential and logarithm on the deep closed discs of `ℚ_p`, and the factorial bound `p^{−n/(p−1)}≤‖n!‖` in `ℚ_p`; the exponential of §4.1a differs in working over every normed field over `ℚ_p`, including `ℂ_p`, on the open disc of radius `p^{−1/(p−1)}`, with the sharper factorial exponent `n−1`. The arithmetic norm on class groups is also already in Tau Ceti. Generic continuous cohomology and Kummer theory come from **ProfiniteCohomology**, Layers 0–12, and local finite-module duality from **ClassFieldTheory**, Layer 5. The global finite-coefficient duality needed here is a target of §2.0. Sections 10.0–10.3 construct the compact coefficient, mapping-fiber and derived tower comparisons used in the arithmetic proof. Section 2.7 proves the unit/class four-term sequence over arbitrary number fields, with the rational odd-prime tower as a specialization and with the real dyadic signs retained.
 
@@ -1894,6 +2092,8 @@ This roadmap does not prove Leopoldt or Greenberg for arbitrary number fields, d
 
 **From Tau Ceti.** `TauCeti.NumberTheory.NumberField.Cyclotomic.MaximalRealSubfield` supplies `TauCeti.IsCyclotomicExtension.Rat.galEquivZMod_symm_neg_one_apply_eq_self_iff`, `toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one`, and `toSubfield_intermediateFieldEquivSubgroupChar_symm_evenSubgroup`: inversion fixes precisely the maximal real subfield, which is also cut out by the even characters. The compatible family and its norm comparison in §1.1 add tower data to these existing finite-field identifications. `TauCeti.RingTheory.ClassGroup.RelNorm` supplies `ClassGroup.relNorm`, its principal-ideal compatibility `ClassGroup.relNorm_mk0`, and `ClassGroup.relNorm_extendedHom`: norm after extension raises a class to the extension degree. In additive p-primary notation that is multiplication by the degree. The modules `Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Basic` and `.Map` supply `completedGroupAlgebra`, `proj`, `of`, and functorial maps. `.PowerSeries` supplies `powerSeriesCoordinate` for an infinite commutative pro-p group topologically generated by γ, carrying `X` to `γ−1`. The existing `.Filtration` API includes `ker_proj_comp_aeval`, `powerSeriesLevelEquiv`, and `ker_proj_comp_powerSeriesCoordinate`. `.ProductCoordinate` supplies `prodPowerSeriesCoordinate` and its projection kernels; `.DyadicCoordinate` supplies `dyadicCoordinate`, `dyadicLevel`, and `ker_proj_comp_dyadicCoordinate`. The arithmetic targets above identify these existing maps with field-layer projections. `TauCeti.RingTheory.FittingIdeal.Basic`, `.Generators`, and `.BaseChange` supply `TauCeti.fittingIdeal R M k`, `fittingIdeal_eq_minorsIdeal_ker`, `fittingIdeal_quotient_zero`, `fittingIdeal_le_of_surjective`, and `fittingIdeal_baseChange`; the last identifies every indexed Fitting ideal after arbitrary commutative scalar change. It requires a finite module and the displayed module/algebra structures, not flatness of the scalar change. `TauCeti.Algebra.MonoidAlgebra.CharGroupRing` supplies the joint evaluation `Set.jointEval`, the character group ring `Set.charGroupRing` with its projection `Set.charGroupRing.proj`, and `Set.jointEval_injective`: for a domain O with enough roots of unity of the exponent of a finite abelian group G, evaluation at all characters `G→O^×` is injective on `O[G]`, so `Set.charGroupRing.proj_univ_bijective` identifies the character group ring of all characters with `O[G]`. `TauCeti.Algebra.Module.Presentation.Quadratic` supplies `TauCeti.QuadraticPresentation` (a square relation matrix of size m≥1 and a surjection from `R^m` whose kernel is the image of the matrix), `TauCeti.IsQuadraticallyPresented`, `TauCeti.QuadraticPresentation.fittingIdeal_eq` (the zeroth Fitting ideal is generated by the determinant of the relation matrix), `TauCeti.QuadraticPresentation.baseChange` with `baseChange_rel`, and `TauCeti.isQuadraticallyPresented_of_finite_maximalSpectrum`: over a ring with finitely many maximal ideals, an exact presentation `P₁→P₀→N→0` by finite flat modules whose ranks at every maximal ideal all equal one r is quadratic. Neither file asserts injectivity of a relation matrix. `TauCeti.NumberTheory.LocalField.Logarithm` and `.ExpLog` supply, for a finite extension K of `ℚ_p` with absolute ramification index e and a depth i with `e<(p−1)i`, that `NormedSpace.log` maps the unit filtration `U(K,i)` into `𝓂_K^i` preserving the valuation of `u−1` (`TauCeti.exists_mem_maximalIdeal_pow_eq_log`, `TauCeti.valuation_log`), and that `NormedSpace.exp` and `NormedSpace.log` are mutually inverse between `𝓂_K^i` and `U(K,i)` (`TauCeti.log_exp_of_mem_maximalIdeal_pow`, `TauCeti.exp_log_of_mem_unitFiltration`). The depth condition is needed: at p=2 the unit −1 of `ℚ_2` lies in `U(ℚ_2,1)` but `log(−1)=0`.
 
+**From LocallyCompactAbelianGroups.** §§1.1, 1.4–1.7 and 3.2 supply biduality, character extension from closed subgroups, compact/discrete duality, exactness, duality of products and direct sums and of directed unions and projective limits, and the relation between divisibility and torsion-freeness, all on Mathlib's `PontryaginDual`. Section 0.2a specializes these to abelian pro-p groups and proves the Prüfer-group duality identifications, the remaining product-rank classification and cardinal comparisons.
+
 **Existing ray-class arithmetic.** `TauCeti.NumberTheory.NumberField.Global.RayClass.Exact` supplies `TauCeti.GlobalNumberFields.unitsResidueSignHom`, `rayClassToClassGroup_surjective`, and the three exactness statements `mulExact_unitsCongruenceSubgroup_unitsResidueSignHom`, `mulExact_unitsResidueSignHom_residueSignRayClass`, and `mulExact_residueSignRayClass_rayClassToClassGroup`. Their modulus includes both finite congruences and real signs. Use the finite modulus above T for the ordinary smoothed ray group. Section 8.2 adds the S-depleted quotient and S-unit localization, rather than constructing the ordinary ray group or its unit exact sequence again.
 
 **From TauCetiRoadmap.GlobalNumberFields, ClassFieldTheory, and ProfiniteCohomology.** Consume cyclotomic ramification and the cyclotomic character from GlobalNumberFields §10; integral units, Dirichlet rank, and ideal arithmetic from its earlier layers; finite and infinite Artin reciprocity and Hilbert/ray class fields from ClassFieldTheory Layers 7–8 and 10–13; infinite Galois correspondence from Mathlib; continuous cochains `C•(G,M)`, exact sequences, Shapiro, cup products, Hilbert 90, Kummer, and all-degree cohomology from ProfiniteCohomology Layers 0–12; its five-term sequence stops at degree-two inflation. Section 2.4a constructs the procyclic degree-two extension comparison from these cochains and the first-quadrant double-complex spectral sequence of DerivedModuleAlgebra §S.1 on main. Reciprocity must commute with norm downstairs and restriction upstairs. LFunctions Layers 3–5 supply meromorphically extended Dedekind, Dirichlet and finite-order Hecke L-functions, their functional equations, primitive/presented Euler-factor comparisons, class-number formulas and Artin factorizations. Only those analytic functions and identities are used; no adelic zeta integral is a target here. RepresentationTheory/CharacterTheory Layers 0–3 supply finite abelian character orthogonality and the character basis; PadicMeasuresIwasawaAlgebras §6.1 supplies the associated character-ring lattice comparison.
@@ -1902,25 +2102,32 @@ This roadmap does not prove Leopoldt or Greenberg for arbitrary number fields, d
 
 **Arithmetic cochains and étale carriers.** ClassFieldTheory Layer 5 supplies finite local Tate duality, the local invariant and local Euler characteristic. ProfiniteCohomology Layers 5–12 supply the exact sequences, restriction/corestriction, Shapiro and Kummer used in §2.0. DerivedModuleAlgebra §S.1 supplies double-complex convergence and edge maps; §2.4a constructs the procyclic cohomology and compact-homology comparison needed in §2.5. DerivedModuleAlgebra §§0.I.1, 0.2, 1.T.1, 1.1 and 1.1.1 supplies complexes, derived tensor/Hom, derived limits and their comparison maps; the arithmetic specialization and its real-place comparison are targets of §§10.0–10.3. EtaleCohomologyFoundations §§F.0–F.4 and 0.11 supply finite and adic étale coefficient sheaves, continuous actions, base change, trace and curve duality. SchemeAndStackFoundations §2 supplies scheme and stack constructions, and §2.6 supplies coherent high-weight vanishing. These are the geometric carriers used for `RΓ_et` in Layer 9. The Hilbert compactifications and Hodge-bundle comparisons are targets of §9.3, and the primitive cohomological realization, ordinary local theorem and classical attachment are targets of §9.5. No finite-cohomological-dimension assertion is imported at a real place above 2.
 
-**Local tower and p-adic powers.** LocalFieldsRamification Layers 0–3 and LocalGaloisGroups Layer 0 supply the local integer rings, roots of unity and finite local cyclotomic extensions. Section 7.1 proves their integral-basis, series-evaluation and norm comparisons. ProfiniteArithmetic §1.3 supplies continuous `ℤ_p`-powers on pro-p groups; §7.2 applies them to the principal-unit norm limit and checks its completed action.
+**Local tower and p-adic powers.** The Tau Ceti declarations listed in §7.1 supply the valuation, unramified Frobenius and Eisenstein integral bases. LocalGaloisGroups Layer 0 supplies the local cyclotomic tower. Section 7.1 proves their integral-basis, series-evaluation and norm comparisons. ProfiniteArithmetic §1.3 supplies continuous `ℤ_p`-powers on pro-p groups; §7.2 applies them to the principal-unit norm limit and checks its completed action.
 
 **Exponential disc, algebraic sizes and ultrametric interpolation.** Sections 4.1a–4.1e use Mathlib's `NormedSpace.exp`, `NormedSpace.expSeries`, `NormedSpace.exp_add_of_mem_ball` and the logarithm series `NormedSpace.log`; `PadicComplex` with `PadicComplex.isAlgClosed`, and `IsUltrametricDist.of_normedAlgebra`; Legendre's formula `Nat.Prime.sub_one_mul_multiplicity_factorial`; `NumberField.house` with `house_mul_le`, `house_add_le`, `house_pow`, `house_sum_le_sum_house`, `house_intCast`, `house_nat_mul` and `one_le_house_of_isIntegral`; `exists_integral_multiples`, `IntermediateField.finiteDimensional_adjoin` and `NumberField.of_module_finite`; Siegel's lemma `NumberField.house.exists_ne_zero_int_vec_house_le`; `Algebra.norm_eq_prod_embeddings`; `algebraicClosure`; `PowerSeries.exp`, `PowerSeries.rescale` and `PowerSeries.derivative`; and `Polynomial.hasseDeriv` with `Polynomial.factorial_smul_hasseDeriv`. Tau Ceti supplies the value `PowerSeries.evalAt` of a power series with `PowerSeries.evalAt_at_zero` (`TauCeti.RingTheory.PowerSeries.EvalAt`); its Hasse derivatives `PowerSeries.hasseDeriv` with `PowerSeries.coeff_hasseDeriv` and `PowerSeries.factorial_smul_hasseDeriv` (`TauCeti.RingTheory.PowerSeries.HasseDeriv.Basic`); the factor theorem `PowerSeries.IsRestricted.evalAt_eq_zero_iff` and the Schwarz lemma `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod_pow` for series restricted at a radius (`TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz`); multiplicativity of Gauss norms on restricted series, `TauCeti.PowerSeries.gaussNorm_mul_of_isRestricted`; and `IsNonarchimedean.apply_le_one_of_isIntegral_int` (`TauCeti.Analysis.AbsoluteValue.Nonarchimedean`), which, applied to `NormedField.toAbsoluteValue`, bounds every element integral over ℤ by 1 in an ultrametric normed field. Tau Ceti already proves the case of `ℚ_p` on closed discs: `Padic.norm_exp_sub_one`, `Padic.norm_log`, `Padic.log_exp` and `Padic.exp_log` (`TauCeti.NumberTheory.Padics.ExpLog`) for `‖x‖≤p^{−i}` and `‖u−1‖≤p^{−i}` with `1<(p−1)i`, and `Padic.rpow_neg_div_le_norm_factorial`, `p^{−n/(p−1)}≤‖n!‖` (`TauCeti.NumberTheory.Padics.Factorial`). For a finite extension K of `ℚ_p` with absolute ramification index e it proves the functional equation `TauCeti.exp_add_of_mem_maximalIdeal_pow` (`TauCeti.NumberTheory.LocalField.Exponential`) and the isometry `TauCeti.valuation_exp_sub_one` (`TauCeti.NumberTheory.LocalField.ExpLog`) on `𝓂_K^i` with `e<(p−1)i`, besides the inverse laws named under *From Tau Ceti*. Section 4.1a does not use these: it works over every normed field over `ℚ_p`, including `ℂ_p`, which is not a finite extension of `ℚ_p`, on the open disc of radius `ρ_p`, and with the factorial exponent `n−1` in place of n. A Check of §4.1a compares the two on `ℚ_p`.
 
 **Hecke and matrix algebra.** ModularForms Layers 0–8 supply rational modular forms, q-expansions, Hecke operators, integral Hecke lattices and finite Hecke pairings. IntegralHeckeAndGaloisDeterminants Layer 6 supplies generalized matrix algebras, the global distinct-character Ribet mechanism, and `IntegralRibet.local_ribet`, its coincident-character weighted local variant, including the finite containing lattice and induced-adic-topology hypotheses. The distinct-character theorem there has global outputs; §9.6 adds its weighted local extension and verifies the arithmetic lattice input. Section 9.0 proves ordinary control and the normalized rational Eisenstein family; §§9.1–9.2 prove full-form duality and the trace-limit ordinary Tate module at the Eisenstein localization. Sections 9.3–9.5 construct the all-prime finite-weight Hilbert objects and Galois representations with their ordinary local compatibility. Their residual, degree, coefficient and level hypotheses are stated in those sections.
 
+### From TauCetiRoadmap.ModularCurvesPartII
+
+ModularCurvesPartII §§5.17, 9.1–9.2 and 17.2 supply the two compactified
+models and their finite-level W_N/Hecke/diamond comparison for §9.0. The
+étale trace limit uses the point-model forgetful tower specified there.
+
 ## References
 
 Page locators in the layers refer to the versions listed here; journal pages and preprint pages are distinguished.
 
-- Pierre Deligne and Kenneth A. Ribet, *Values of abelian L-functions at negative integers over totally real fields*, Invent. Math. **59** (1980), 227–286, especially §0, pp. 227–232. [Author-hosted article](https://math.berkeley.edu/~ribet/Articles/deligne-ribet.pdf).
 - Alan Baker, *Transcendental Number Theory*, Cambridge University Press (1975), Chapter 2, the proof of the theorem on linear forms in logarithms followed in §§4.1c–4.1e.
 - Armand Brumer, *On the units of algebraic number fields*, Mathematika **14** (1967), 121–124: Baker's method over `ℂ_p` and its consequence for the p-adic rank of units.
 - David Burns and Matthias Flach, *Motivic L-functions and Galois module structures*, Math. Ann. **305** (1996), 65–102, especially equation (1.9), Proposition 1.20 and p. 86. [Digitized journal volume](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0305).
 - David Burns, Masato Kurihara and Takamichi Sano, *On zeta elements for G_m*, Doc. Math. **21** (2016), 555–626, especially §2, pp. 569–574. [Published article](https://ems.press/content/serial-article-files/26320).
 - Henri Carayol, *Sur les représentations l-adiques associées aux formes modulaires de Hilbert*, Ann. Sci. École Norm. Sup. **19** (1986), 409–468, especially Theorem A and §§0.10–0.11, pp. 410–412. [Published article](https://www.numdam.org/article/ASENS_1986_4_19_3_409_0.pdf).
+- Tau Ceti, [`ZpExtension.lean`](https://github.com/TauCetiProject/TauCeti/blob/361a4daea5a01a67273ff123fe71259c58ad4eb4/TauCeti/FieldTheory/Galois/ZpExtension.lean), the existing rank-one structure and its layer API (§§0.2–0.2b).
 - Samit Dasgupta and Mahesh Kakde, *On the Brumer–Stark conjecture*, arXiv:2010.00657v3 (5 September 2022), published Ann. of Math. **197** (2023), 289–388. Layer locators use the author version's pages. [Author version](https://arxiv.org/pdf/2010.00657v3).
 - Samit Dasgupta, Mahesh Kakde, Jesse Silliman and Jiuya Wang, *The Brumer–Stark conjecture over ℤ*, arXiv:2310.16399v1 (25 October 2023). [Author version](https://arxiv.org/pdf/2310.16399v1).
 - The same authors, *The residually indistinguishable case of Ribet's method for GL₂*, arXiv:2310.16396v2. The weighted local interface uses Theorem 2.1, Remark 2.2 and its proof. [Bibliographic record](https://arxiv.org/abs/2310.16396).
+- Pierre Deligne and Kenneth A. Ribet, *Values of abelian L-functions at negative integers over totally real fields*, Invent. Math. **59** (1980), 227–286, especially §0, pp. 227–232. [Author-hosted article](https://math.berkeley.edu/~ribet/Articles/deligne-ribet.pdf).
 - Bruce Ferrero, *Iwasawa invariants of abelian number fields*, Math. Ann. **234** (1978), 9–24, especially §1 and the beginning of §2, pp. 9–13. [Digitized article](https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0234/LOG_0010.pdf).
 - Ralph Greenberg, *On p-adic Artin L-functions*, Nagoya Math. J. **89** (1983), 77–87, especially Propositions 1–3 and 5. [Published article](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/7553544640D5E8A25438318D20A35A09/S0027763000020250a.pdf/div-class-title-on-em-class-italic-p-em-adic-artin-em-class-italic-l-em-functions-div.pdf).
 - Cornelius Greither, *Class groups of abelian fields, and the main conjecture*, Ann. Inst. Fourier **42** (1992), 449–499. [Published article](https://www.numdam.org/article/AIF_1992__42_3_449_0.pdf).
@@ -1930,13 +2137,18 @@ Page locators in the layers refer to the versions listed here; journal pages and
 - Neal Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition, Graduate Texts in Mathematics **58**, Springer (1984), Chapter IV, §1 (the exponential and logarithm series and their discs of convergence).
 - Manfred Kolster, *Special values of L-functions at negative integers*, Maine–Québec Number Theory Conference lecture notes (2009), Lectures 1–2, pp. 5–15. [Author notes](https://maine-quebec.mat.ulaval.ca/09/Kolster09.pdf).
 - Manfred Kolster, *A relation between the 2-primary parts of the main conjecture and the Birch–Tate conjecture*, Canad. Math. Bull. **32** (1989), 248–251, especially Theorem 1 and Lemma 2. [Published article](https://doi.org/10.4153/CMB-1989-036-8).
+- Manfred Kolster and Abbas Movahhedi, *Galois co-descent for étale wild kernels and capitulation*, Ann. Inst. Fourier **50** (2000), 35–65, especially §1, p. 41, and §3, p. 60. [Published article](https://www.numdam.org/article/AIF_2000__50_1_35_0.pdf).
 - Masato Kurihara, *On class groups and Iwasawa modules of CM-fields*, author manuscript of the contribution to *Arithmetic of L-functions* (EMS, 2025), pp. 1–37, especially Theorem 2.12 and §4, pp. 14–15, 22–28. [Author manuscript](https://kurihara.math.keio.ac.jp/ClassGroupsIwasawaModules.pdf).
 - Jürgen Neukirch, Alexander Schmidt and Kay Wingberg, *Cohomology of Number Fields*, electronic edition 2.3 (May 2020), especially §§5.2–5.3, 5.6, 8.3, 8.6–8.7, 10.3 and 11.1–11.3. [Author-hosted edition](https://www.mathi.uni-heidelberg.de/~schmidt/NSW2e/NSW2.3.pdf?download=true).
+- Jz Pan, [`Iwasawalib/FieldTheory/ZpExtension/Basic.lean`](https://github.com/acmepjz/lean-iwasawa/blob/autoformalize.v1/Iwasawalib/FieldTheory/ZpExtension/Basic.lean), an implementation of multivariate towers used as an implementation guide for §0.2b.
+- Jonathan A. Kiehlmann, *Classifications of countably based abelian profinite groups*, arXiv:1101.3005v3 (20 November 2012), Corollary 1.2, p. 4 (the arbitrary-rank torsion-free pro-p statement). [Author preprint](https://arxiv.org/abs/1101.3005v3).
 - Luis Ribes and Pavel Zalesskii, *Profinite Groups*, second edition, Springer (2010), §6.3, pp. 208–212, and §7.2, pp. 256–260.
 - Joseph Oesterlé, *Travaux de Ferrero et Washington sur le nombre de classes d'idéaux des corps cyclotomiques*, Séminaire Bourbaki, exposé 535 (1978–1979), volume **21** (1980), 170–182. [Exposé 535](https://www.numdam.org/article/SB_1978-1979__21__170_0.pdf).
 - Joaquín Rodrigues Jacinto and Chris Williams, *An introduction to p-adic L-functions*, Essential Number Theory **4** (2025), 101–216. Locators marked “preprint” refer to arXiv:2309.15692v2 (19 December 2024); the other locators use journal pages. [Published article](https://msp.org/ent/2025/4-1/ent-v4-n1-p03-p.pdf), [preprint](https://arxiv.org/pdf/2309.15692v2).
 - John Rognes and Charles Weibel, *Two-primary algebraic K-theory of rings of integers in number fields*, J. Amer. Math. Soc. **13** (2000), 1–54; Appendix A by Manfred Kolster, pp. 45–49. [Author version](https://sites.math.rutgers.edu/~weibel/archive/papers-dir/RognesWeibel.pdf).
 - Bernard Rousseau, *Théorème de Baker–Brumer sur les unités d'un corps de nombres algébriques*, Séminaire de théorie des nombres de Bordeaux (1968–1969), exposé 11, pp. 11-01–11-08, especially the Théorème, p. 11-01, and Lemmes 1–3, pp. 11-03–11-07. [Public exposition](https://www.numdam.org/article/STNB_1968-1969____A11_0.pdf).
+- Karl Rubin, *Euler Systems*, 1999 draft, Chapter II, Definition 1.1(ii), p. 21. [Arizona Winter School course-note archive](https://swc-math.github.io/notes/NotesAll.html), listed as “General Euler systems”; published as Annals of Mathematics Studies **147**, Princeton University Press (2000).
+- Peter Schneider, *Über gewisse Galoiscohomologiegruppen*, Math. Z. **168** (1979), 181–205, especially §2, Satz 5, p. 186, and §6, Lemma 1, pp. 199–200. [Digitized article](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0168/LOG_0020.pdf).
 - Romyar Sharifi, *Iwasawa theory*, undated author lecture notes, revised without version numbers. Locators use the printed pages of the 189-page version in which Corollary 3.2.16 (p. 83) is the pseudo-isomorphism of `A_∞^∨` with `X_∞^ι` and §3.4 begins on p. 90; another 189-page version numbers that corollary 3.2.15 and begins §3.4 on p. 89. [Author notes](https://www.math.ucla.edu/~sharifi/iwasawa.pdf).
 - Romyar Sharifi, *Modular curves and cyclotomic fields*, Arizona Winter School notes, especially §§2.5 and 4.2–4.3. [Author notes](https://www.math.ucla.edu/~sharifi/aws-iwasawa.pdf).
 - Jesse Silliman, *Group Ring Valued Hilbert Modular Forms*, arXiv:2009.14353v2 (28 June 2023), §§4–8, especially Proposition 8.2 and Theorems 8.4, 8.10–8.13. [Author preprint](https://arxiv.org/abs/2009.14353v2). Numbering here is that of v2, rather than the version cited in Dasgupta–Kakde.

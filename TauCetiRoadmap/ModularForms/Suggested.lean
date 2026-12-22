@@ -144,7 +144,7 @@ index, with H(0) = −1/12 absorbing the scalar terms (Popa–Zagier, §2, equat
 The Dickson polynomial is the weight polynomial, including the repeated-root boundary. -/
 theorem eichlerSelbergTrace (k : ℕ) (hk : 4 ≤ k) (hkeven : Even k)
     (n : ℕ) [NeZero n] :
-    LinearMap.trace ℂ (cuspFormCharSpace (k : ℤ) (1 : (ZMod 1)ˣ →* ℂˣ))
+    LinearMap.trace ℂ (TauCeti.cuspFormCharSpace (k : ℤ) (1 : (ZMod 1)ˣ →* ℂˣ))
       (heckeRingHomCuspCharSpace (k : ℤ) (1 : (ZMod 1)ˣ →* ℂˣ)
         (heckeTCompositeGamma0 1 n)) =
       -(1 / 2 : ℂ) *

@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"LocalGaloisDeformationRingsPartII","to_sha":"3950d3e65adecfd7c8ff05aa7e8f406370c30566","ts":"2026-12-16T22:36:01Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the tame inertial type as an inertia representation (§0.1), genericity (§0.2), depth loss (§0.4), and the weights of a type (§0.5)","state":"partial"},{"id":"Layer 1","remaining":"normalized Frobenius matrices, shapes, and existence of gauge bases","state":"untouched"},{"id":"Layer 2","remaining":"monodromy derivation, monodromy condition, and explicit jet equations with remainders","state":"untouched"},{"id":"Layer 3","remaining":"§§3.3–3.10: monomial φ-modules, Kummer-tower tame quotients, classification, cyclotomic freeness, restriction to G_{K∞}","state":"partial"},{"id":"Layer 4","remaining":"admissible types, semisimple residual Kisin modules, and the weight–shape matching","state":"untouched"},{"id":"Layer 5","remaining":"small-Hodge quotient, chart matrices and I∞, unconditional crossing primality, the model-to-chart map, and §§5.6–5.8","state":"partial"},{"id":"Layer 6","remaining":"single-type presentation, Hodge-labelled components, and reduced special fibres","state":"untouched"},{"id":"Layer 7","remaining":"common charts, multiple-type presentation, and the integral membership of p","state":"untouched"}],"readme_sha":"a582b528be4af41c88a72e1217526ee124ba5ad4293e3988ef0b44753bf4b30f","roadmap":"LocalGaloisDeformationRingsPartII","to_sha":"3950d3e65adecfd7c8ff05aa7e8f406370c30566"}-->
+# Status: LocalGaloisDeformationRingsPartII
+
+This file documents the status of the LocalGaloisDeformationRingsPartII roadmap up until `3950d3e` (2026-12-16T22:36:01Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The algebraic half of Layer 5 is mostly in place: the crossing lemma, the polynomial chart model, its effective Jacobian bound and effective approximation. The combinatorics of tame presentations is in place too, namely goodness for Layer 3 and the orientation for Layer 0. Nothing has started on anything that needs tame inertial types as representations, Kisin modules or Galois deformation rings: Layers 1, 2 and 4, the actual chart of Layer 5, and the presentation theorems of Layers 6–7.
+
+### Named results
+
+- **The effective Jacobian bound** — when 2 is a unit and the starred coordinate dividing the last chart equation is inverted, p³ lies in the chart ideal plus the ideal of 5 × 5 Jacobian minors, in every chart. This is BHHMS23, Lemma 4.2.3 ([`TauCeti.GaugeChart.apply_C_pow_three_mem_map_ideal_sup_jacobianMinorsIdeal`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/GaugeChart/JacobianBound.html#TauCeti.GaugeChart.apply_C_pow_three_mem_map_ideal_sup_jacobianMinorsIdeal)).
+- **Effective approximation in the gauge charts** — an approximate zero of the chart equations modulo a high power of p, where the inverted coordinate is a unit, lifts to an exact zero. This is Elkik's lemma with h = 3 ([`TauCeti.GaugeChart.exists_aeval_equations_eq_zero`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/GaugeChart/Approximation.html#TauCeti.GaugeChart.exists_aeval_equations_eq_zero)).
+- **The crossing lemma** — `X i * X j + C (ϖ ^ d) * u` is irreducible over any domain, and prime once the power-series ring is factorial. Under that same hypothesis, a product of two such elements has exactly two minimal primes (BHHMS23, Lemma 3.3.1) ([`MvPowerSeries.prime_X_mul_X_add_C_pow_mul`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPowerSeries/Crossing.html#MvPowerSeries.prime_X_mul_X_add_C_pow_mul)).
+- **Alcove presentations are good** — every presentation in the lowest alcove passes the orbit-sum non-divisibility test (BHHMS23, Lemma 3.2.3) ([`TauCeti.TamePresentation.isGood_of_lowestAlcove`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Tame/GoodPresentation.html#TauCeti.TamePresentation.isGood_of_lowestAlcove)).
+- **The orientation sorts the exponents** — read through the orientation, each exponent vector of a tame presentation is strictly decreasing, and no other permutation orders it (BHHMS23, Remark 2.3.6) ([`TauCeti.TamePresentation.strictAnti_typeExponent_comp_orientation`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Tame/Orientation.html#TauCeti.TamePresentation.strictAnti_typeExponent_comp_orientation), [`TauCeti.TamePresentation.antitone_typeExponent_comp_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Tame/Orientation.html#TauCeti.TamePresentation.antitone_typeExponent_comp_iff)).
+
+### Notable definitions and infrastructure
+
+- **The polynomial gauge charts** — the five chart equations for each admissible shape, in eight parameters, with the chart ideal and the component ideals of Hodge weights (2,1) and (3,0). The bound and the approximation are stated for them ([`TauCeti.GaugeChart.equations`](https://taucetiproject.org/docs/TauCeti/NumberTheory/GaloisRepresentation/GaugeChart/Basic.html#TauCeti.GaugeChart.equations)).
+- **Good tame presentations** — the orbit-sum condition of §3.1, the hypothesis that the classification of §3.6 will consume ([`TauCeti.TamePresentation.IsGood`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Tame/GoodPresentation.html#TauCeti.TamePresentation.IsGood)).
+- **Exponent vectors and orientation** — the niveau, the exponent vectors `a′⁽ʲ⁾` and the orientation `s′_or`. They supply the exponents of the future tame type and the conjugation normalizing the Frobenius matrices of §1.1 ([`TauCeti.TamePresentation.typeExponent`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Tame/Orientation.html#TauCeti.TamePresentation.typeExponent), [`TauCeti.TamePresentation.orientation`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/Tame/Orientation.html#TauCeti.TamePresentation.orientation)).
+
+### Roadmap coverage
+
+Three layers are partial and the rest are untouched:
+
+- **Layer 0** has §0.3 in full: the orientation formula, its periodicity, uniqueness of the sorting permutation and equation (13). From §0.1 it has only the integer exponent vectors. The tame type itself, genericity (§0.2), depth loss (§0.4) and weights of a type (§0.5) are missing.
+- **Layer 3** has goodness (§3.1) and §3.2. §§3.3–3.10 are not started: monomial φ-modules, the Kummer-tower comparison, the classification, cyclotomic freeness, restriction and the framed ring of `G_{K∞}`.
+- **Layer 5** has from §5.2 the model equations and component ideals, from §5.3 the crossing lemma (with primality still conditional on factoriality), all of §5.4, and the approximation statement of §5.5. Still missing are §5.1, the chart matrices and the ideal I∞ of §5.2, the map onto the actual chart, and §§5.6–5.8.
+- **Layers 1, 2, 4, 6 and 7**: untouched.
+
+## The frontier
+
+- **Unconditional crossing primality** — the tree holds both inputs: [power series over a regular local ring are regular local](https://taucetiproject.org/docs/TauCeti/RingTheory/RegularLocalRing/MvPowerSeries.html#TauCeti.MvPowerSeries.isRegularLocalRing), and [regular local rings are factorial](https://taucetiproject.org/docs/TauCeti/RingTheory/RegularLocalRing/UniqueFactorization.html#TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid). What remains is the specialization to 𝒪⟦x₁, …, xₙ⟧ over a complete discrete valuation ring, the roadmap's `crossing_prime`, which no declaration states yet.
+- **Depth and depth loss (§§0.2, 0.4)** — `N`-depth of a presentation is a condition on root coordinates and can be stated beside the new orientation material. The one-unit loss of §0.4 needs the extended affine Weyl group stabilizing the lowest alcove. Genericity of a *type* waits on §0.1.
+- **Tame inertial types (§0.1)** — the exponents `a′⁽⁰⁾` now exist, and the tame and Kummer characters of inertia are in the tree. What is missing is the sum of Teichmüller lifts of fundamental characters as an inertia representation, with the Artin normalization the roadmap records as gap:fundamental-character-artin.
+- **Reduced flat two-component model charts** — the crossing-hypersurface results give this in power-series form. What remains: eliminating the four solved coordinates and passing from the polynomial chart ideal to the eight-variable power-series ring.
+- **Monomial étale φ-modules (§3.3)** — the next step towards the classification of §3.6, which consumes goodness. It needs the étale φ-module category and its realization functor from `FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.4.39.

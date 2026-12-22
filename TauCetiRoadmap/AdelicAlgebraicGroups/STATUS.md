@@ -1,42 +1,73 @@
-<!--tauceti-status:v1 {"roadmap":"AdelicAlgebraicGroups","to_sha":"d25d526e576659755e7a68a568facb24cb7cf97f","ts":"2026-11-24T20:52:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Fubini, factorizable integrals, functoriality, linear Haar change of variables, and the normalized Haar measures on adeles and ideles","state":"partial"},{"id":"Layer 1","remaining":"integral models, the restricted-product comparison, restriction of scalars, G_a/G_m/GL_n comparisons, reductive unimodularity, product levels","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"only neat linear automorphisms exist; neat levels, weak and strong approximation, double cosets and Hecke maps remain","state":"partial"},{"id":"Layer 5","remaining":"GL1 quotients, the GL2/Q component decomposition and principal levels, Riemann-surface structure, definite quaternion groups","state":"partial"}],"readme_sha":"9107d80e24bbd1bd34558ebb7e399c4b06a8cea6ce4d940c6c388e67d6202373","roadmap":"AdelicAlgebraicGroups","to_sha":"d25d526e576659755e7a68a568facb24cb7cf97f"}-->
+<!--tauceti-status:v1 {"roadmap":"AdelicAlgebraicGroups","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","remaining":"global integral points, model independence and uniqueness, reductive models, G_a/GL_n comparisons, reductive unimodularity, product levels for G(A_f)","state":"partial"},{"id":"Layer 2","remaining":"free character lattice, split centre A_G, parabolic modulus, rational quotient measures, gauge forms and Tamagawa normalization","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"neat levels and the one-prime criterion, weak and strong approximation, double cosets, Hecke maps","state":"partial"},{"id":"Layer 5","remaining":"GL1 quotient and logarithmic torus, GL2/Q component decomposition, definite quaternion groups","state":"partial"}],"readme_sha":"81e7c9f101cd440eb89c0c19a8e7d72236ef2bc27174294bac486f6fb1480c33","roadmap":"AdelicAlgebraicGroups","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
 # Status: AdelicAlgebraicGroups
 
-This file documents the status of the AdelicAlgebraicGroups roadmap up until `d25d526` (2026-11-24T20:52:12Z). There may have been subsequent updates.
+This file documents the status of the AdelicAlgebraicGroups roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The foundations have started. Layer 0, the measure theory of restricted products, is largely in place except for its integration theorems and the adelic and idelic normalizations. Layer 1 has adelic points and the discreteness of rational points but no integral models yet. Layer 5 has the first pieces of the `GL₂` example. Characters and Tamagawa measures, reduction theory, approximation and Hecke maps (Layers 2–4) have essentially not begun.
+**At a glance.** Layer 0 is done: the measure theory of restricted products, adeles and ideles. Adelic points (Layer 1) now have integral models, restriction of scalars and the restricted-product comparison. Their global integral points, model independence and reductive models are still missing. Layers 2, 4 and 5 are partial. Reduction theory (Layer 3), approximation, Hecke maps and the level-quotient decompositions have not begun.
 
 ### Named results
 
-**Discreteness of rational points** — for a finite-type commutative Hopf algebra over a number field, the rational points embed in the adelic points as a [discrete](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Discrete.html#TauCeti.AdelicPoints.isDiscrete_range_diagonal) and [closed](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Discrete.html#TauCeti.AdelicPoints.isClosed_range_diagonal) subset.
+**Adelic points as a restricted product** — for an integral model away from `S`, taking local components is an isomorphism of topological groups [`G(𝔸_{F,f}) ≃ Πʳ v, [G(F_v), B_v]`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/RestrictedProduct.html#TauCeti.IntegralModel.SIntegerModel.restrictedProductContinuousMulEquiv). Here `B_v` is the group of integral points outside `S` (Conrad, Theorem 3.6).
 
-**The finite-adelic discreteness criterion** — `G(K)` is discrete in `G(𝔸_{K,f})` [exactly when it meets a compact open subgroup in a finite set](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Discrete.html#TauCeti.AdelicPoints.discreteTopology_range_finiteDiagonal_iff); so `K` is [not discrete](https://taucetiproject.org/docs/TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/Discrete.html#TauCeti.FiniteAdelicDiscreteness.not_discreteTopology_range_algebraMap) in its finite adeles.
+**The covolume of a number field in its adeles** — for the normalized Haar measure, every fundamental domain of `K` in `𝔸_K` has [volume `|d_K|^{1/2}`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/SelfDualHaar.html#MeasureTheory.IsAddFundamentalDomain.adeleHaar_eq). For the self-dual measure the volume is [one](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Adeles/SelfDualHaar.html#MeasureTheory.IsAddFundamentalDomain.adeleSelfDualHaar_eq_one).
 
-**The Haar character of a local field** — multiplication by `x` scales additive Haar measure on a nonarchimedean local field by [`q^(-v(x))`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/HaarCharacter.html#MeasureTheory.distribHaarChar_eq_zpow), and the Haar measure giving the integers mass one is [unique](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/HaarCharacter.html#TauCeti.existsUnique_isAddHaarMeasure_measure_integer_eq_one).
+**The idele measure through convergence factors** — the normalized idele measure is [the archimedean measure times the restricted product of the local form measures `|dx/x|_v`, each corrected by `(1 − N v⁻¹)⁻¹`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Ideles/Haar.html#TauCeti.GlobalNumberFields.ideleHaar_eq_map_prod_restrictedHaar_unitsFormMeasure). These factors are [forced at almost every place](https://taucetiproject.org/docs/TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Units/Haar/FormMeasure.html#TauCeti.FiniteAdeleRing.eventually_smul_unitsFormMeasure_eq_one_iff).
 
-**Unimodularity of restricted products** — the modular character of a restricted product is the [finitary product of the local ones](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Haar/RestrictedProduct.html#RestrictedProduct.modularCharacter_eq_finprod), so a restricted product of unimodular groups [is unimodular](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Haar/RestrictedProduct.html#RestrictedProduct.modularCharacter_eq_one).
+**The kernel of the Harish-Chandra map** — the map `H_G : G(𝔸_K) → a_G`, built from the idele norms of rational characters, [has kernel the norm-one subgroup `G(𝔸)^1`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/HarishChandra.html#TauCeti.AdelicPoints.ker_harishChandra).
 
-**`GL₂` component groups** — for compact `U ⊂ GL₂(𝔸_f)`, [`GL₂(ℚ)⁺ ∩ gUg⁻¹ = SL₂(ℚ) ∩ gUg⁻¹`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/AdelicComponentGroup.html#TauCeti.AdelicExamples.GL2.componentGroup_eq_ker_det_inf). This holds because compact subgroups of the finite ideles lie in the [integral units](https://taucetiproject.org/docs/TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/Topology.html#TauCeti.le_integralUnits_of_isCompact).
+**Arithmeticity of the `GL₂` component groups** — for compact open `U`, the group `Γ_{g,U} = GL₂(ℚ)^+ ∩ gUg⁻¹` is [commensurable with `SL₂(ℤ)`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/AdelicComponentGroup/Arithmetic.html#TauCeti.AdelicExamples.GL2.commensurable_componentGroup).
 
 ### Notable definitions and infrastructure
 
-- The [adelic points](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Basic.html#TauCeti.AdelicPoints) of a Hopf algebra, with finite, infinite and local parts and a [splitting away from finitely many places](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Away.html#TauCeti.AdelicPoints.awayContinuousMulEquiv). Every later layer is stated on this carrier.
-- The congruence levels `K₀(N)`, `K₁(N)` and the [principal level](https://taucetiproject.org/docs/TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/CongruenceLevel.html#IsDedekindDomain.FiniteAdeleRing.principalLevel) `K(N)` in `GL₂(𝔸_f)` over a Dedekind domain. They are proved compact open through the [open embedding of `GL_n(Ô)`](https://taucetiproject.org/docs/TauCeti/RingTheory/DedekindDomain/FiniteAdeleRing/CongruenceLevel.html#IsDedekindDomain.FiniteAdeleRing.isOpenEmbedding_integralGL), and they are the levels the `GL₂` example needs.
-- The restricted and convergent products of local Haar measures, together with the Borel structure and second countability of restricted products. Changing finitely many local normalizations [rescales the convergent product accordingly](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/Haar/RestrictedProduct.html#TauCeti.convergentHaarProduct_eq_smul_of_eq_smul), which is what Tamagawa measures will need.
+- [Integral models over `S`-integers](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/IntegralModel.html#TauCeti.IntegralModel.SIntegerModel). They [exist for every finitely generated Hopf algebra](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/IntegralModel.html#TauCeti.IntegralModel.SIntegerModel.exists_finset_nonempty), and their local points are the restricting subgroups in the comparison above.
+- [Restriction of scalars on adelic points](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/WeilRestriction.html#TauCeti.Algebra.WeilRestriction.adelicPointsContinuousMulEquiv), `(Res_{E/F} G)(𝔸_F) ≃ G(𝔸_E)` as topological groups.
+- [Adelically neat points](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Neat.html#TauCeti.AdelicPoints.IsAdelicallyNeat), following Boxer–Calegari–Gee–Pilloni, on top of [neat points of an affine group](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Representation/NeatPoint.html#TauCeti.HopfAlgebra.IsNeatPoint). Adelic neatness [can be certified at one place](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Neat.html#TauCeti.AdelicPoints.IsAdelicallyNeat.of_isNeat), and for a rational point it [gives ordinary neatness](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/Neat.html#TauCeti.AdelicPoints.IsAdelicallyNeat.isNeat_of_finiteDiagonal).
 
 ### Roadmap coverage
 
-**Layer 0** is partial. Done: the Borel structure, the local Haar character, the restricted and convergent Haar products with changes of normalization and of integral subgroups, unimodularity, and the failure of products of form measures. Missing: Fubini, factorizable integrals, functoriality, linear change of variables, and the normalized Haar measures on the adeles and ideles. **Layer 1** is partial. Done: adelic points, discreteness and closedness of rational points, splitting off places, triviality of the modular character on compact and central elements. Missing: integral models, the restricted-product comparison, restriction of scalars, the concrete groups `G_a`, `G_m` and `GL_n`, reductive unimodularity, and general product levels. **Layers 2 and 3** are untouched. **Layer 4** is partial only in that the library already has neat linear automorphisms, with powers and the triviality of finite-order neat elements. Neatness for algebraic groups, approximation, double cosets and Hecke maps are not started. **Layer 5** is partial. Done: the `GL₂` congruence levels, the determinant computation for component groups, the raw Möbius action, and `GL₂(ℝ)/ℝ^× SO(2) ≃ ℂ ∖ ℝ`. Missing: `GL₁` and the quaternion examples.
+**Layer 0** is done. It covers the adelic and idelic measures, Fubini and the convergence factors.
+
+**Layer 1** is partial. Present:
+- adelic points and the discreteness of rational points
+- the centre `Z(𝔸)`
+- integral models and their existence
+- the finite adelic restricted-product comparison
+- splitting off finitely many places
+- restriction of scalars
+- triviality of the modular character on compact and central elements
+
+Not found in the tree:
+- global integral points `Γ(M,S)`
+- independence of the comparison from the model
+- uniqueness of models and reductive models
+- the `G_a` and `GL_n` adelic comparisons
+- reductive unimodularity
+- lattice stabilizers
+- product levels for `G(𝔸_f)`. The abstract statement for restricted products, [every compact open subgroup contains a product level](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/RestrictedProduct/ProductLevel.html#TauCeti.exists_compactOpen_product_le), is present.
+
+**Layer 2** is partial. It has rational characters with their Galois description, `a_G`, `H_G`, [`G(𝔸)^1`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/AdelicPoints/NormOne.html#TauCeti.AdelicPoints.normOne), unimodularity forced by finite covolume. It lacks the free character lattice, the split centre, the parabolic modulus, rational quotient measures, gauge forms and Tamagawa measures.
+
+**Layer 3** is untouched.
+
+**Layer 4** is partial. It has neat and adelically neat points and the torsion-free congruence ball. It lacks the README's neat levels, the one-prime criterion, approximation, double cosets and Hecke maps.
+
+**Layer 5** is partial. It has:
+- the `GL₂` congruence levels and component groups
+- `GL₂(ℝ)/ℝ^× SO(2) ≃ ℂ ∖ ℝ`
+- the [rank `r₁ + r₂ − 1` unit lattice at an open level](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Ideles/LevelUnits.html#TauCeti.finrank_unitLogLattice_levelUnits)
+
+It lacks the `GL₁` and `GL₂` level quotients and the quaternion examples.
 
 ## The frontier
 
-- **The restricted-product comparison** — identify `G(𝔸_{F,f})` with `Πʳ v, [G(F_v), 𝓗(𝒪_v)]` through an integral model. This is the next Layer 1 milestone, and the concrete groups `G_m`, `GL_n` and the product levels are stated through it.
-- **Adelic and idelic Haar measures** — the second countability and Borel structure of `𝔸_K`, the normalized measures on `𝔸_{K,f}`, `𝔸_K` and `𝔸_K^×`, and the idele norm as their Haar character. The local character and the convergent products these need are done.
-- **Fubini and factorizable integrals** — integration against restricted products of Haar measures, the remaining analytic piece of Layer 0.
-- **The `GL₂/ℚ` level quotient** — decompose `GL₂(ℚ)\GL₂(𝔸)/K_∞U` into copies of `Γ_c\ℍ`. This needs class-number and strong-approximation inputs from Layers 3 and 4, so it is not near.
-- **Rational characters and `G(𝔸)^1`** — the first milestones of Layer 2, which nothing yet addresses.
+- **Product levels and model independence** — move the abstract product-level theorem for restricted products to `G(𝔸_f)` through the new comparison. Also show that the topology on `Πʳ v, [G(F_v), 𝓗(𝒪_v)]` does not depend on the model or on `S`.
+- **Global integral points** — define `Γ(M,S)` and characterize it by integrality at every finite place outside `S`. The covolume criterion uses it.
+- **Neat levels** — state the README's neat-level predicate on all rational intersections `G(F) ∩ xUx⁻¹`. Then combine one-place certification of adelic neatness with the congruence ball to get the one-prime criterion and the existence of normal neat levels.
+- **The character lattice and the split centre** — prove that rational characters form a free group of finite rank, which `a_G` currently takes as a hypothesis. Then build `A_G` and the splitting `G(𝔸) = G(𝔸)^1 × A_G(ℝ)^0`.
+- **The `GL₂/ℚ` level quotient** — decompose `GL₂(ℚ)\GL₂(𝔸)/ℝ^× SO(2) U` into the quotients `Γ_{g,U}\ℍ`. The component groups are ready. Indexing by `ℚ_{>0}\𝔸_f^×/det U` needs class-number and approximation input from Layers 3 and 4.

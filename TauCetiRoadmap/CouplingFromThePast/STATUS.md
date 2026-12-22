@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"CouplingFromThePast","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93","ts":"2026-12-14T05:33:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"coalescence times, submultiplicativity of their tails, equality of their laws, the d̄ lower bound, and the exactness theorem of 2.2","state":"partial"},{"id":"Layer 3","remaining":"reduction to the extreme trajectories (3.1) and the bounds P(T \u003e t) ≤ ℓ d̄(t) and P(T \u003e jt) ≤ ℓ(2ε)^j (3.2)","state":"untouched"}],"readme_sha":"19fb8a2795174e80be698a01cda0b2fe845c9f2fbbb7831baf5a18dc5bb3b718","roadmap":"CouplingFromThePast","to_sha":"b38e00ea26b2f42e0e196c69c8d0c17898deef93"}-->
+# Status: CouplingFromThePast
+
+This file documents the status of the CouplingFromThePast roadmap up until `b38e00e` (2026-12-14T05:33:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done: the backward and forward compositions of a random mapping representation are defined, and their laws are computed. Layer 2 has only the abstract tail lemmas for a random time with submultiplicative tails. The coalescence times and Propp and Wilson's exactness theorem have not begun. Layer 3 is untouched as a layer, though its key total-variation estimate now exists in general form.
+
+### Named results
+
+- **Equality of the backward and forward laws** — for independent, identically distributed noise and a jointly measurable update, the backward composition `F_t` and the forward composition `G_t` have the same law as random self-maps of the state space ([`map_backwardMap_eq_map_forwardMap`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.map_backwardMap_eq_map_forwardMap)).
+- **Propp and Wilson's one-point law** — if the update represents `κ`, then `F_t(x)` has law `κ^t(x, ·)`, and the same holds for the forward composition ([`map_backwardMap_apply`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.map_backwardMap_apply), [`map_forwardMap_apply`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.map_forwardMap_apply)).
+- **The forward compositions are the grand coupling** — the chain from `x` driven by the noise is the forward composition of the shifted noise applied to `x` ([`randomizedChain_const_eq_forwardMap`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.randomizedChain_const_eq_forwardMap)).
+- **The geometric tail of a submultiplicative time** — if `P(T > s + t) ≤ P(T > s) P(T > t)`, then `P(T > m t) ≤ P(T > t)^m`, and `T` is almost surely finite exactly when it lies below some finite bound with positive probability ([`measureReal_natCast_mul_lt_le_pow_of_submultiplicative`](https://taucetiproject.org/docs/TauCeti/Probability/Process/HittingTime/GeometricTail.html#MeasureTheory.Measure.measureReal_natCast_mul_lt_le_pow_of_submultiplicative), [`ae_lt_top_iff_of_submultiplicative_tail`](https://taucetiproject.org/docs/TauCeti/Probability/Process/HittingTime/GeometricTail.html#MeasureTheory.Measure.ae_lt_top_iff_of_submultiplicative_tail)).
+
+### Notable definitions and infrastructure
+
+- **The backward and forward compositions** ([`backwardMap`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.backwardMap), [`forwardMap`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.forwardMap)) — these come with composition laws under shifted noise, the reversal identity between them, and measurability in the noise. The factorisation `F_{s+t} = F_s ∘ F'_t` that the Layer 2 submultiplicativity argument needs is the [composition law](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Composition.html#TauCeti.Probability.backwardMap_add).
+- **Reindexing i.i.d. noise** — an injective reindexing of an independent, identically distributed sequence has the law of the sequence itself ([`iIndepFun.map_fun_comp_eq_map_fun`](https://taucetiproject.org/docs/TauCeti/Probability/Independence/InfinitePi.html#ProbabilityTheory.iIndepFun.map_fun_comp_eq_map_fun)). This covers both the reversal of noise and the shift of noise used throughout Layer 2.
+- **Monotone couplings and total variation** — on a countable order of height `ℓ`, a coupling whose first coordinate lies below its second disagrees with probability at most `ℓ` times half the total variation distance ([`measureReal_ne_le_mul_tvDist_div_two_of_ae_le`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/TotalVariation/Coupling.html#TauCeti.IsCoupling.measureReal_ne_le_mul_tvDist_div_two_of_ae_le)). This is the core estimate of the route to `P(T > t) ≤ ℓ d̄(t)` in 3.2. The coupling characterization of total variation that the lower bound of 2.1 needs also exists ([`isLeast_measureReal_ne_of_isCoupling`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/TotalVariation/Coupling.html#TauCeti.isLeast_measureReal_ne_of_isCoupling)).
+
+### Roadmap coverage
+
+Layer 1 is done: every item of 1.1 and both statements of 1.2 are in place. Layer 2 is partial only in the abstract sense carried over from before. No coalescence time is defined, so the following remain: the monotonicity of coalescence, submultiplicativity for the actual coalescence time, the equality of the backward and forward coalescence laws, the lower bound `d̄(t) ≤ P(T > t)`, and all of 2.2. Layer 3 is untouched: the reduction to the extreme trajectories and both tail bounds of 3.2 are open, although the monotone-coupling estimate behind the first bound is in place.
+
+## The frontier
+
+- **Coalescence times (2.1)** — define the backward and forward coalescence times in `ℕ∞` and show that `{T ≤ t}` is the event that `F_t` is constant. Then prove submultiplicativity from the composition law and the independence of the two factors. Almost-sure finiteness and the geometric tail then follow from the existing abstract lemmas, and the equality of the two coalescence laws follows from the equality of the composition laws.
+- **Propp and Wilson's exactness theorem (2.2)** — for a countable state space and almost surely finite `T`, show that `F_T(x)` has every invariant law and that its law is invariant. It needs only the coalescence time on top of Layer 1.
+- **Extreme trajectories (3.1)** — for a monotone update on an order with bottom and top, show that coalescence is the meeting of the trajectories from `⊥` and `⊤`. This is order theory once the coalescence times exist.
+- **The bounds involving `d̄` (2.1, 3.2)** — `d̄(t) ≤ P(T > t)`, `P(T > t) ≤ ℓ d̄(t)` and the mixing-time bound `P(T > j t) ≤ ℓ (2ε)^j`. The coupling ingredients exist, but a search of the index finds no `tvBetweenStarts`, `tvToStationary` or `mixingTime`. These statements wait on MarkovChainMixing 1.2 and 1.3, or on the copies in `Suggested.lean`.

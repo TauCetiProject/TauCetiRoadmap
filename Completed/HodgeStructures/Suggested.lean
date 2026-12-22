@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.Geometry.Hodge.Abelian
 import TauCeti.Geometry.Hodge.Dimension
-import TauCeti.Geometry.Hodge.Dual
+import TauCeti.Geometry.Hodge.Dual.Basic
 import TauCeti.Geometry.Hodge.HodgeForm
 import TauCeti.Geometry.Hodge.InternalHom.Basic
 import TauCeti.Geometry.Hodge.Mixed.Abelian
@@ -18,8 +18,8 @@ import TauCeti.Geometry.Hodge.Tate.TensorProduct
 import TauCeti.Geometry.Hodge.Tate.Twist
 import TauCeti.Geometry.Hodge.TensorProduct.Basic
 import TauCeti.Geometry.Hodge.WeightOne.Basic
-import TauCeti.Geometry.Hodge.WeightOne.Lattice
-import TauCeti.Geometry.Hodge.WeightOne.RiemannForm
+import TauCeti.Geometry.Hodge.WeightOne.Lattice.Basic
+import TauCeti.Geometry.Hodge.WeightOne.RiemannForm.Basic
 import TauCeti.Geometry.Hodge.WeightOne.Standard
 import TauCeti.Geometry.Hodge.WeilOperator
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
@@ -50,7 +50,7 @@ directly rather than about a local copy. Three differences from the proposals ar
 * `MixedHodgeStructure.graded_pure` asks for a Hodge structure on each complexified graded piece
   whose filtration *is* the induced filtration `gradedF`. This is stronger than the README's
   `Nonempty (HodgeStructureOn …)`, which does not tie the Hodge structure to the given `F`.
-* The symmetry group `Aut(V, Qint)` is `TauCeti.BilinForm.isometryGroup Qint`, a `Subgroup`
+* The symmetry group `Aut(V, Qint)` is `LinearMap.isometryGroup Qint`, a `Subgroup`
   of `V ≃ₗ[ℤ] V`, rather than a separate `IsLatticeIsometry` predicate.
 
 The successor *Variations of Hodge structure* roadmap is outside this roadmap by its own text,
@@ -570,8 +570,8 @@ theorem PeriodDomain.Point.pol {n : ℤ} {Qint : LinearMap.BilinForm ℤ V} {hty
 omit [Module.Free ℤ V] [Module.Finite ℤ V] in
 /-- **The symmetry group** `Aut(V, Qint)`: the integral automorphisms preserving the form. -/
 theorem mem_isometryGroup_iff (Qint : LinearMap.BilinForm ℤ V) (e : V ≃ₗ[ℤ] V) :
-    e ∈ BilinForm.isometryGroup Qint ↔ ∀ x y, Qint (e x) (e y) = Qint x y :=
-  BilinForm.mem_isometryGroup_iff
+    e ∈ LinearMap.isometryGroup Qint ↔ ∀ x y, Qint (e x) (e y) = Qint x y :=
+  LinearMap.mem_isometryGroup_iff
 
 end L3
 
