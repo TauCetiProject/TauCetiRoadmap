@@ -797,21 +797,21 @@ Routes:
 
 ### 11.4 The adelic height inequality
 
-Let K be a number field, X a set of sites and H a flexible price for the trivial absolute value of K on X. Tensors are placed in X, and ‖·‖_w and arch are as in the Conventions. For a nonzero integral tensor T, H has the *adelic height inequality* at T if the following holds for every finite set s of places of K containing all infinite places, all reals a_v (v ∈ s) and every δ > 0. Suppose that for infinitely many n every v ∈ s has a tensor Z_v over K with H(Z_v) ≤ n(H(T) − δ) and ‖T^⊗n − Z_v‖_v ≤ 2^(n·a_v), where ‖·‖_v is ‖·‖_w at an infinite place w and the largest |·|_v of an entry at a finite place v. Then Σ_(v∈s) n_v·a_v ≥ 0. Z_v may depend on n. H has the adelic height inequality if it has it at every nonzero integral T.
+Let K be a number field, X a set of sites and H a flexible price for the trivial absolute value of K on X. Tensors are placed in X, and ‖·‖_w and arch are as in the Conventions. For a nonzero integral tensor T, H has the *adelic height inequality* at T if the following holds for every finite set s of places of K containing all infinite places, all reals a_v (v ∈ s) and every δ > 0. Suppose that for infinitely many n every v ∈ s has a tensor Z_v over K with H(Z_v) ≤ n(H(T) − δ) and ‖T^⊗n − Z_v‖_v ≤ 2^(n·a_v), where ‖·‖_v is ‖·‖_w at an infinite place w and the largest |·|_v of an entry at a finite place v. Then Σ_(v∈s) n_v·a_v ≥ 0. Z_v may depend on n. H has the adelic height inequality if it has it at every nonzero integral T. No published source is cited; OAI26lib (HeckeWeil/T/Exact/Anchor.lean, the height field of an anchor) states the predicate for exact prices, as context only.
 
 It implies both predicates of 11.1 at T:
 
 - *The height inequality.* Given a finite set s₀ of finite places, rates a_v (v ∈ s₀) and δ > 0 as in 11.1, put s = s₀ together with the infinite places, and at an infinite place w take Z_w = 0 and a_w = log₂‖T‖_w, which is allowed because ‖T^⊗n‖_w = ‖T‖_w^n. The conclusion Σ_(v∈s) n_v·a_v ≥ 0 is Σ_(v∈s₀) n_v·a_v + arch(T) ≥ 0.
 - *The archimedean obstruction at every rate.* If it failed at (α, γ), every power would be T^⊗n = E + Z with ‖E‖_w ≤ 2^(−αn) at every infinite w and H(Z) ≤ n(H(T) − γ). Take s the infinite places, Z_w = Z for every w, a_w = −α and δ = γ. The conclusion would give −α·Σ_w n_w = −α ≥ 0, since the weights of the infinite places sum to 1; but α > 0.
 
-So the adelic height inequality is stronger than the conjunction of the two predicates of 11.1: it allows approximations at the infinite places and at finite places together, with a separate rate at each. Lean: `AdelicHeightInequality`, with β_v = n_v·a_v and the bound at an infinite place w read as ‖·‖_w^(n_w) ≤ 2^(n·β_w) (Conventions, "Formal statements").
+So the adelic height inequality is stronger than the conjunction of the two predicates of 11.1: it allows approximations at the infinite places and at finite places together, with a separate rate at each. These two implications are proved here; the other implications among the predicates of 11.1 and 12.1 are those Scope and ownership leaves to ArithmeticTensorPricesPartII. Lean: `AdelicHeightInequality`, with β_v = n_v·a_v and the bound at an infinite place w read as ‖·‖_w^(n_w) ≤ 2^(n·β_w) (Conventions, "Formal statements"), stated in the Lean file for the roadmaps that consume 11.4, although no headline statement of this roadmap uses it.
 
 *Needs:* 2.1, 8.3, 11.1.
 
 **Checks.**
 
 - *Z_v = 0 is consistent.* For a_v = log₂‖T‖_v at every v ∈ s, Z_v = 0 works for every n. The conclusion Σ_(v∈s) n_v·log₂‖T‖_v ≥ 0 holds, since ‖T‖_v ≥ |T_x|_v for a nonzero entry T_x and Σ_(v∈s) n_v·log₂|T_x|_v ≥ 0 for a nonzero algebraic integer (2.1).
-- *The added infinite rate.* Over ℚ, T = (1, 1) on two sites has ‖T‖_∞ = √2, so the rate a_∞ = log₂ √2 = 1/2 added at the infinite place is arch(T).
+- *The added infinite rates.* Over ℚ(√2), T = (1, 1) on two sites has ‖T‖_w = √2 at both real places w, each of weight n_w = 1/2. The rates added at the infinite places are a_w = log₂ √2 = 1/2, and Σ_w n_w·a_w = 1/2 = arch(T). Rates already multiplied by the weights, a_w = 1/4, would give 1/4, which is not arch(T): a_w is the rate of ‖·‖_w, and the Lean rate is β_w = n_w·a_w = 1/4.
 
 ### Examples
 
@@ -819,7 +819,7 @@ Tensors at one site; diag(1, 3) and ((5, 2), (2, 1)); identity matrices; diagona
 
 ### Dependencies
 
-11.1 uses 2.1 and 8.3. 11.2 uses 2.1, 3.2(b)–(c), 9.1, 10.2(c), 11.1, the Tau Ceti ultrametric determinant bound and Mathlib's determinant of Kronecker products and multilinear expansion of determinants. 11.3 uses 2.1, 10.2(c), 11.1, 11.2 and SpectralPointsOfPlacedTensors 8.1.
+11.1 uses 2.1 and 8.3. 11.2 uses 2.1, 3.2(b)–(c), 9.1, 10.2(c), 11.1, the Tau Ceti ultrametric determinant bound and Mathlib's determinant of Kronecker products and multilinear expansion of determinants. 11.3 uses 2.1, 10.2(c), 11.1, 11.2 and SpectralPointsOfPlacedTensors 8.1. 11.4 uses 2.1, 8.3 and 11.1.
 
 ## Layer 12: Samples and the product formula
 
@@ -904,6 +904,8 @@ The scalar 30 over ℚ; diag(1, 3) at v = 3, with its cut sample; identity matri
 ## Downstream consumers
 
 ArithmeticTensorPricesPartII continues this roadmap: it uses every layer, geometric prices on ℝ² and the predicates of Layer 11 at their natural rates.
+
+ArithmeticTensorProductFormulaPartIII uses 2.1, 8.3, 9.2, 11.1 and 11.4.
 
 Existing roadmaps could cite results here:
 
