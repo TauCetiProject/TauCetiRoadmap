@@ -10,7 +10,7 @@ Headline theorems:
 - A function of tensors at any tariff that obeys every law of a price except the direct-sum law, with a crude bound for sums on a nonempty finite set s of sites, splits block families on s at its shared-bit rate ρ and folds sums at width ρ + |s|·c_C.
 - If p ≥ 0 on a commutative monoid has p(1) = 1 and p(xy) ≤ C_x·p(y), then for every x₀ some p-dominated monoid homomorphism q to ℝ has q(x₀) ≥ lim sup_n p(x₀^n)^(1/n).
 
-ArithmeticTensorProductFormula (Part I) supplies tariffs, layouts, prices and views; ArithmeticTensorPricesPartII dual-test prices, wire geometry, means and square devices in the plane; PlanarPricesInPositiveCharacteristic minimal dual-test prices with Euclidean wires; ArithmeticTensorPrices heights and local prices; LargeDeviations, ClassicalErgodicTheory and AmenableGroups the count of types, Radon probabilities and the Markov–Kakutani theorem.
+ArithmeticTensorProductFormula (Part I) supplies tariffs, layouts, prices and views; ArithmeticTensorPricesPartII dual-test prices, wire geometry, means and square devices in the plane; PlanarPricesInPositiveCharacteristic minimal dual-test prices with Euclidean wires; ArithmeticTensorPrices heights and local prices; ClassicalErgodicTheory and AmenableGroups Radon probabilities and the Markov–Kakutani theorem.
 
 Below, Layer 1 holds coefficient fields and thermal families, Layer 2 flats, Layer 3 the recognition of the direct-sum law, Layers 4–7 anchors from flats, Layers 8–14 thermal families from anchors, Layer 15 the arithmetic statements and Layer 16 the manuscripts.
 
@@ -239,7 +239,7 @@ Route (outline, the library's steps).
 
 The same route covers both values of the flag: with the flag off, c_C = 0 and local matrices with entries of absolute value at most 1 cost nothing; with the flag on, a local matrix costs the charge of its Euclidean operator norm and erasing tags pays |s|·c_C. For a nonarchimedean C, through the dictionary of ArithmeticTensorProductFormula §2.4, a book that obeys the rules at C and has a crude bound on s is a crude price on s in the sense of ArithmeticTensorProductFormulaPartII, with the flag of crude prices on (kernels with entries of absolute value at most 1, not the flag of a tariff), charge the scale of C and width ρ_p(s); (i) is then the folding and direct-sum law of such prices. This section states the recognition at every tariff, with one route for both flags.
 
-*Needs:* §3.1; ArithmeticTensorProductFormula §§2.3 and 3.2; LargeDeviations §6.1; Tau Ceti `TauCeti.softMaximum`.
+*Needs:* §3.1; ArithmeticTensorProductFormula §§2.3 and 3.2; Tau Ceti `TauCeti.softMaximum`.
 
 Locators: OAI26lib HeckeWeil/T/Core/Direct.lean (the type-class values, the lower and upper bounds and the limit), HeckeWeil/T/Core/Words.lean (the multinomial identity and the count of types), HeckeWeil/T/Core/Fold.lean (Split.tag, Split.crude); ArithmeticTensorPricesPartII §9.0(a), route step 2, has the argument for profiles on ℝ² over ℂ; PlanarPricesInPositiveCharacteristic §1.4 is the direct-sum law of dual-test prices; OAI26RHE Section 3.2.1.2 (p. 126), paragraph "Recognizing the direct sum rule" (p. 127), states the recognition for its tensor functionals, and ACT Section A8 (p. 22) for its admissible functionals.
 
@@ -280,7 +280,7 @@ The entry size and the ℓ² size at one site (3.1, 3.2); the wire (3.3).
 
 ### Dependencies
 
-3.1 needs ArithmeticTensorProductFormula §§2.2, 2.3, 3.1 and 3.2. 3.2 needs 3.1, ArithmeticTensorProductFormula §§2.3 and 3.2, and LargeDeviations §6.1. 3.3 needs 1.4, 3.1, 3.2, ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2.
+3.1 needs ArithmeticTensorProductFormula §§2.2, 2.3, 3.1 and 3.2. 3.2 needs 3.1 and ArithmeticTensorProductFormula §§2.3 and 3.2. 3.3 needs 1.4, 3.1, 3.2, ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2.
 
 ## Layer 4: the adelic height inequality and anchors
 
@@ -1057,7 +1057,7 @@ Sections owned here that belong beside a section of another roadmap:
 
 Owned elsewhere and not restated:
 - Part I: the Gaussian width (ArithmeticTensorProductFormula §§1.1 and 1.3), tariffs, layouts, prices, exact prices, the nonarchimedean and archimedean dictionaries (ArithmeticTensorProductFormula §§2.1–2.5), views and expansions (ArithmeticTensorProductFormula §§3.1 and 3.2);
-- ArithmeticTensorPricesPartII §§1.2, 4.1, 6.1, 6.2, 8.4, 9.0; PlanarPricesInPositiveCharacteristic §§1.2, 1.4, 5.1, 5.2, 5.3; ArithmeticTensorPrices §§2.1, 8.3, 9.2, 11.1; LargeDeviations §6.1; ClassicalErgodicTheory §0.6; AmenableGroups §9.2;
+- ArithmeticTensorPricesPartII §§1.2, 4.1, 6.1, 6.2, 8.4, 9.0; PlanarPricesInPositiveCharacteristic §§1.2, 1.4, 5.1, 5.2, 5.3; ArithmeticTensorPrices §§2.1, 8.3, 9.2, 11.1; ClassicalErgodicTheory §0.6; AmenableGroups §9.2;
 - three general statements the routes here use, each in the layer of its own roadmap: the adelic height inequality for flexible prices (ArithmeticTensorPrices §11.4), the descent of max-norm distances (PadicFunctionalAnalysis §1.5) and a tilt lemma for subadditive homogeneous functions (ConvexAnalysisAndDuality §3.9).
 
 Not here:
@@ -1096,10 +1096,6 @@ ArithmeticTensorProductFormula §1.1 (the Gaussian width w); ArithmeticTensorPro
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
 §1.2 (price systems of dual-test prices; pull-backs and multiples, 2.1); §1.4 (dual-test prices as local prices, 7.1); §5.1 (joint convexity, 7.1); §5.2 (the shared-bit price is V₁ on convex sets, 7.1); §5.3 (compactness, minimal elements and homogeneity of dual-test prices with Euclidean wires, 6.2).
-
-### From TauCetiRoadmap.LargeDeviations
-
-§6.1 (the count of types that the route of its method of types and Sanov's theorem uses: at most (n + 1)^|I| types of words of length n over I, by the injection into {0, …, n}^I; 3.2). Its stated bounds on a type class and Sanov's theorem are not used.
 
 ### From TauCetiRoadmap.ClassicalErgodicTheory
 
