@@ -394,12 +394,14 @@ type-1 weight modules to signed modules of sign `σ`, isomorphic to `k_σ ⊗ �
 finite-dimensional module on which every `K_y` acts diagonalizably with eigenvalues in `±q^ℤ` is
 the direct sum of its sign components, each signed, and is semisimple, its simple summands being the
 `k_σ ⊗ V(λ)`, `λ ∈ X⁺`, pairwise non-isomorphic (Banff Theorem 1.1 and Remark 2.2 in the rank-one
-and root-lattice cases); for `y` in the span of the `dᵢhᵢ` the eigenvalue condition is automatic.
+and root-lattice cases), where in characteristic two, since `−1 = 1` in `k`, only `σ = 1` is taken;
+for `y` in the span of the `dᵢhᵢ` the eigenvalue condition is automatic.
 Transport the quantum Casimir: `Ω^σ = Ω ∘ τ_σ` acts on `k_σ ⊗ V(λ)` by `q^(f_C(λ))`. *Needs:* 1.3;
 QuantumEnvelopingAlgebras 2.3; finite type for the classification.
 
-- The data `(λ, σ)` of a simultaneous eigencharacter `y ↦ σ(y)q^⟨λ,y⟩` are unique, since
-  `q^⟨μ,y⟩ = ±1` for all `y` forces `μ = 0`.
+- The weight `λ` of a simultaneous eigencharacter `y ↦ σ(y)q^⟨λ,y⟩` is unique, since
+  `q^⟨μ,y⟩ = ±1` for all `y` forces `μ = 0`. The sign `σ` is unique if the characteristic of `k` is
+  not two. In characteristic two every `σ` acts as `1`, so `k_σ = k_1`.
 
 **Checks.**
 

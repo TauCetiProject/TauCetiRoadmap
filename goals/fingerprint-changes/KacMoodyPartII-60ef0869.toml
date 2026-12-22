@@ -1,0 +1,7 @@
+[[section]]
+key = "KacMoodyPartII.1.5"
+from_fp = "7375c23deeae"
+to_fp = "7fc9f00ac11d"
+fp_rule = 1
+kind = "editorial"
+note = "in characteristic two the sign of a signed module is not determined, so only the trivial sign is taken; the other cases are unchanged"
