@@ -17,7 +17,7 @@ public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.Probability.Kernel.Randomization
 public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
-public import TauCeti.MeasureTheory.Integral.PrekopaLeindler
+public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 
 /-!
 # Asymptotic and robust statistics: target signatures
@@ -1658,7 +1658,7 @@ end Layer9
 #check @TauCeti.Probability.multinomialMeasure
 #check @MeasureTheory.Measure.quantile
 #check @ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
-#check @tendstoInDistribution_iff_tendstoInDistribution_inner
+#check @MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner
 #check @ProbabilityTheory.IsBrownianReal
 #check @Finset.card_shatterer_le_sum_vcDim
 #check @Metric.externalCoveringNumber

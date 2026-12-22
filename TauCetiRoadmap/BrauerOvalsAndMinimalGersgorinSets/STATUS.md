@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"BrauerOvalsAndMinimalGersgorinSets","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772","ts":"2026-12-13T22:06:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"3.2 beyond B = A (minimal set equals spectra of dominated matrices), 3.3 (boundary points are equimodular eigenvalues), 3.5 (spectral radius on the boundary)","state":"partial"}],"readme_sha":"0a2dda0d5fd3d243b7a769b3cf0c127420bd6b8af698f0385ff13f77db806ff1","roadmap":"BrauerOvalsAndMinimalGersgorinSets","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772"}-->
+# Status: BrauerOvalsAndMinimalGersgorinSets
+
+This file documents the status of the BrauerOvalsAndMinimalGersgorinSets roadmap up until `ef762a2` (2026-12-13T22:06:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Brauer's ovals (Layer 1) and Brualdi's lemniscates (Layer 2) are done: inclusion theorems, sharpness and the comparison between the two. Layer 3 is partial. The minimal Geršgorin set is defined, and Varga's Perron-root criterion and the inclusion in Brualdi's set are proved. What remains is to identify the set with the spectra of dominated matrices and to prove the two boundary theorems.
+
+### Named results
+
+- **Brualdi's theorem**: every eigenvalue of a weakly irreducible matrix lies in a lemniscate `Π_(i ∈ γ) |z − a_ii| ≤ Π_(i ∈ γ) r_i` over some circuit `γ` of its directed graph ([`Matrix.spectrum_subset_brualdiSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrualdiLemniscates.html#Matrix.spectrum_subset_brualdiSet)).
+- **Varga's Perron-root criterion**: if a shift `c` dominates every diagonal distance `|z − a_ii|`, then `z` lies in the minimal Geršgorin set exactly when the Perron root of the shifted comparison matrix is at least `c` ([`Matrix.mem_minimalGersgorinSet_iff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/MinimalGersgorin.html#Matrix.mem_minimalGersgorinSet_iff)).
+- **The minimal Geršgorin set lies in Brualdi's set** for weakly irreducible matrices. The proof works from a nonnegative weight vector rather than from the dominated-matrix description ([`Matrix.minimalGersgorinSet_subset_brualdiSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/MinimalGersgorin.html#Matrix.minimalGersgorinSet_subset_brualdiSet)).
+- **Sharpness of Brauer's ovals**: with at least two indices, the union of the ovals is exactly the set of eigenvalues of matrices with the same diagonal and row radii no larger. With at least three, the row radii can be kept equal (Varga–Krautstengl) ([`Matrix.setOf_mem_spectrum_rowRadius_le_eq_brauerSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrauerOvals.html#Matrix.setOf_mem_spectrum_rowRadius_le_eq_brauerSet), [`Matrix.setOf_mem_spectrum_rowRadius_eq_eq_brauerSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrauerOvals.html#Matrix.setOf_mem_spectrum_rowRadius_eq_eq_brauerSet)).
+- **Ostrowski's discs**: for `0 ≤ α ≤ 1`, every eigenvalue over a normed field lies in a disc `|z − a_ii| ≤ R_i^α C_i^(1−α)` ([`Matrix.exists_norm_sub_diag_le_rpow_mul_rpow`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/OstrowskiDiscs.html#Matrix.exists_norm_sub_diag_le_rpow_mul_rpow)). Brauer's own inclusion theorem ([`Matrix.spectrum_subset_brauerSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrauerOvals.html#Matrix.spectrum_subset_brauerSet)) completes the layer.
+
+### Notable definitions and infrastructure
+
+- **The minimal Geršgorin set** ([`Matrix.minimalGersgorinSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/MinimalGersgorin.html#Matrix.minimalGersgorinSet)) is the intersection, over positive weights, of the weighted unions of row discs. It is known to be closed and to contain every eigenvalue. Its characterisation by one nonzero nonnegative weight vector ([`Matrix.mem_minimalGersgorinSet_iff_exists_nonneg`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/MinimalGersgorin.html#Matrix.mem_minimalGersgorinSet_iff_exists_nonneg)) is the working tool for the remaining Layer 3 targets.
+- **The Collatz–Wielandt formula** for nonnegative matrices ([`Matrix.ofReal_le_spectralRadius_iff_forall_pos_exists_le_mulVec`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Nonnegative.html#Matrix.ofReal_le_spectralRadius_iff_forall_pos_exists_le_mulVec)) connects weighted row inequalities to the Perron root, and the criterion above rests on it.
+- **Weak irreducibility and the Brualdi set** ([`Matrix.IsWeaklyIrreducible`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrualdiLemniscates.html#Matrix.IsWeaklyIrreducible), [`Matrix.brualdiSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrualdiLemniscates.html#Matrix.brualdiSet)) encode circuits as cyclic permutations, as the README asks. A weighted-row criterion for membership ([`Matrix.mem_brualdiSet_of_le_sum`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/BrualdiLemniscates.html#Matrix.mem_brualdiSet_of_le_sum)) is shared by Brualdi's theorem and 3.4.
+
+### Roadmap coverage
+
+Layers 1 and 2 are done: 1.1–1.4, 2.1 and 2.2 are all in the tree. Layer 3 is partial. 3.1 (Varga's criterion) and 3.4 (minimal set inside Brualdi's set) are done. 3.2 is done only in its easy direction for `B = A`, that every eigenvalue lies in the minimal set ([`Matrix.spectrum_subset_minimalGersgorinSet`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/MinimalGersgorin.html#Matrix.spectrum_subset_minimalGersgorinSet)). The equality with the spectra of all dominated matrices is not stated. 3.3 (boundary points are eigenvalues of equimodular matrices) and 3.5 (the spectral radius of a nonnegative matrix lies on the boundary) have not landed.
+
+## The frontier
+
+- **The spectral radius is a boundary point (3.5)**: its route needs 3.2 only for `B = A`, which is now proved, plus the Perron vector for nonnegative matrices ([`Matrix.exists_mulVec_eq_smul_of_nonneg`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Nonnegative.html#Matrix.exists_mulVec_eq_smul_of_nonneg)) and the Neumann-series supplier ([`Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/NeumannSeries.html#Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg)). Both are in the tree, so it looks reachable now.
+- **The minimal set as the spectra of dominated matrices (3.2)**: the inclusion for general dominated `B`, and the converse construction from the nonnegative weight vector. The README writes out both steps.
+- **Boundary points are equimodular eigenvalues (3.3)**: the longest target. It needs the reduction to strongly connected classes, the irreducible Perron vector (present as [`Matrix.IsIrreducible.exists_mulVec_eq_smul`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Irreducible.html#Matrix.IsIrreducible.exists_mulVec_eq_smul)) and a block-triangular determinant argument.

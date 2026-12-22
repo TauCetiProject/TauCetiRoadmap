@@ -4,7 +4,7 @@ import TauCeti.Probability.MarkovChain.Period
 import TauCeti.Probability.Renewal.Measure
 import TauCeti.Probability.Renewal.Count
 import TauCeti.Probability.Renewal.Equation
-import TauCeti.Probability.Renewal.Excess
+import TauCeti.Probability.Renewal.Excess.Basic
 
 /-!
 # Markov chains and renewal processes: target signatures

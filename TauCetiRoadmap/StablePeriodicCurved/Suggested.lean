@@ -5,7 +5,7 @@ import TauCeti.RingTheory.GlobalDimension
 import TauCeti.Algebra.Homology.Periodic.Compression.Derived
 import TauCeti.Algebra.Homology.Periodic.ProjectiveReplacement
 import TauCeti.Algebra.Homology.Curved.Module.Right.SecondKind
-import TauCeti.Algebra.Homology.Curved.Module.Right.Graded
+import TauCeti.Algebra.Homology.Curved.Module.Right.Graded.Basic
 import TauCeti.Algebra.Category.GradedModuleCat.Coproducts.Basic
 import TauCeti.Algebra.Category.GradedModuleCat.Products
 import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.GorensteinProjective

@@ -1,0 +1,33 @@
+# aided by Muse Spark and Codex
+
+[[section]]
+key = "TensorGroupActionsAndEquivariantization.0.1"
+from_fp = "9d1b2e5e0c3c"
+to_fp = "d73a6d0bba5c"
+fp_rule = 1
+kind = "strengthened"
+note = "Construct the coherent action category for arbitrary discrete groups, dropping the finite-group assumption of main."
+
+[[section]]
+key = "TensorGroupActionsAndEquivariantization.1.1"
+from_fp = "ec97ffc38b07"
+to_fp = "1190294f0b41"
+fp_rule = 1
+kind = "strengthened"
+note = "Construct the tensor product, unit and strong monoidal forgetful functor for arbitrary discrete groups; finite-group induction, averaging and finiteness assumptions remain."
+
+[[section]]
+key = "TensorGroupActionsAndEquivariantization.1.1a"
+from_fp = "993955e5d5b6"
+to_fp = "31acc97add2c"
+fp_rule = 1
+kind = "strengthened"
+note = "Extend the Hopf-automorphism smash comparison to arbitrary discrete groups and all modules, and require uniqueness of the Hopf structure on the fixed smash algebra."
+
+[[roadmap]]
+roadmap = "TensorGroupActionsAndEquivariantization"
+kind = "editorial"
+fp_rule = 1
+sections = 15
+digest = "90ab07e9ceba075cffe36833a21686608edb3496c9db8e31a0a54802a770cf52"
+note = "The remaining units change only through the opening material; their finite-group scope and proof obligations are unchanged."

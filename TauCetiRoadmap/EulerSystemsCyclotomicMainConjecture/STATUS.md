@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"EulerSystemsCyclotomicMainConjecture","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"c̃⁺ and its relations, smoothing, Kummer classes and the Euler system (0.12-0.17), ξ unit, C_χ and c_ℚ (0.22-0.27), unsmoothed system and Stickelberger family (0.28-0.31)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"60dd23d61ad89ffe07597e60c9324cf175ad6e98ba478d24a87513b3ec1bbad9","roadmap":"EulerSystemsCyclotomicMainConjecture","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: EulerSystemsCyclotomicMainConjecture
+
+This file documents the status of the EulerSystemsCyclotomicMainConjecture roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 0 is partial. Its elementary half is done: the cyclotomic distribution relations, the `p`-extended cyclotomic numbers `c̃_m` with their tower and auxiliary-prime relations and their non-torsion property, and the basic theory of character eigensubmodules and character sums. The real cyclotomic numbers, Kummer classes, the Euler system itself, the `χ`-cyclotomic units, the twisted class `c_ℚ` and the Stickelberger family have not started. Nothing has landed in Layers 1 to 5.
+
+### Named results
+
+- **The Euler-system relations for `c̃`** — the norm of `c̃_{mp}` down to `K(ζ_m)` is `c̃_m`, and for an auxiliary prime `ℓ ∤ mp` the norm of `c̃_{mℓ}` is `c̃_m / σ_ℓ⁻¹(c̃_m)`, with `σ_ℓ` the arithmetic Frobenius ([`norm_extendedCyclotomicNumber_mul_self`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ExtendedCyclotomicNumber.html#TauCeti.CompatibleCyclotomicTower.norm_extendedCyclotomicNumber_mul_self), [`norm_extendedCyclotomicNumber_mul_eq_div_autEquivPow_symm_inv_apply`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ExtendedCyclotomicNumber.html#TauCeti.CompatibleCyclotomicTower.norm_extendedCyclotomicNumber_mul_eq_div_autEquivPow_symm_inv_apply)).
+- **The distribution relation with the arithmetic Frobenius** — for a prime `ℓ ∤ m`, `N(1 − ζ_{mℓ}) · σ_ℓ⁻¹(1 − ζ_m) = 1 − ζ_m` down to `F(μ_m)`. The relations for `c̃` rest on it ([`norm_one_sub_mul_autEquivPow_symm_inv_apply`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/DistributionRelation.html#IsPrimitiveRoot.norm_one_sub_mul_autEquivPow_symm_inv_apply)).
+- **The cyclotomic family is not torsion** — in characteristic zero no `c̃_{p^k}` is a root of unity, because its norm down to the base is `p` ([`not_isOfFinOrder_extendedCyclotomicNumber_pow`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ExtendedCyclotomicNumber.html#TauCeti.CompatibleCyclotomicTower.not_isOfFinOrder_extendedCyclotomicNumber_pow)).
+- **The character decomposition** — when the order of a finite abelian group is a unit in a domain with enough roots of unity, each of its representations is the internal direct sum of its `χ`-eigensubmodules ([`isInternal_charEigenspace`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/GroupAlgebra/CharIdempotent.html#Representation.isInternal_charEigenspace)).
+- **The Euler-factor identity for twisted sums** — `S_χ(u − φ⁻¹u) = (1 − χ(φ)⁻¹)S_χ(u)`, which turns the Frobenius factor in the norm relations into a scalar on `χ`-parts ([`charSum_sub_self_inv_apply`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.html#Representation.charSum_sub_self_inv_apply)).
+
+### Notable definitions and infrastructure
+
+- **The `p`-extended cyclotomic numbers** `c̃_m = N(1 − ζ_{mp})`, defined along a compatible cyclotomic tower with Rubin's sign normalization ([`extendedCyclotomicNumber`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/ExtendedCyclotomicNumber.html#TauCeti.CompatibleCyclotomicTower.extendedCyclotomicNumber)). They are the units whose Kummer classes will form the Euler system.
+- **Eigensubmodules and character sums** `V^χ` and `S_χ` for a linear character of any group ([`charEigenspace`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.html#Representation.charEigenspace), [`charSum`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/LinearCharacter/Eigenspace.html#Representation.charSum)). Every later `χ`-part is built from these.
+- **The character sum of a relative norm** `ξ_χ(z) = S_χ(1 ⊗ N_{M/L} z)`, the general shape of Rubin's generators `ξ_{n,χ}` ([`charSumNorm`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/NormCharSum.html#TauCeti.charSumNorm)). It is known to lie in the `χ`-eigensubmodule and to have Rubin's product description.
+
+### Roadmap coverage
+
+Layer 0 is partial. §§0.1–0.11 are done: the minimal polynomials, the distribution relations, the `ζ − 1` sign, the definition of `c̃_m`, its tower and auxiliary-prime relations, and its non-torsion property. §§0.18–0.21, the character-component machinery, are also done. All of it is stated over any base field on which the relevant cyclotomic polynomial is irreducible, and that covers `ℚ`. §0.22 is partial: `ξ_{n,χ}` exists only in the general form `ξ_χ(z)`. §§0.12–0.17 and §§0.23–0.31 are untouched. A search of the current tree finds nothing for Layers 1 to 5 (Kolyvagin's bound, Iwasawa divisibility, the main conjecture and its consequences), so they remain untouched.
+
+## The frontier
+
+- **Real cyclotomic numbers and their relations (§§0.12–0.13).** What remains is defining `c̃_m^+` and transferring the relations of §§0.9–0.10 through the real-subfield norm. Two key facts about that norm are already in the tree: it is `x · conj(x)` on a CM field ([`algebraMap_norm_eq_mul_complexConj`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ComplexConjugation/MaximalRealSubfield.html#NumberField.IsCMField.algebraMap_norm_eq_mul_complexConj)), and it is the identity at conductors 1 and 2 ([`algebraMap_norm_maximalRealSubfield_of_le_two`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.html#TauCeti.IsCyclotomicExtension.Rat.algebraMap_norm_maximalRealSubfield_of_le_two)).
+- **Smoothed units and the smoothing divisor (§0.14).** What remains is identifying `c_m(a)` with `c̃_m^{σ_a − 1}`, relating `σ_a − 1` to the divisor `δ_a − δ_1`, and transferring the relations to the smoothed family.
+- **Kummer classes and the Euler system of cyclotomic units (§§0.15–0.17).** The unit relations are now in place. This step needs the Foundation F adapters §§F.1 and F.3 and the Tau Ceti Kummer map, and none of them has been instantiated here.
+- **`ξ_{n,χ}` is a unit, the `χ`-cyclotomic units and `c_ℚ` (§§0.22–0.27).** What remains is specializing `ξ_χ(z)` to the conductor norms, proving that it comes from a global unit, and building the twisted class.
+- **Smoothed Stickelberger annihilation (§0.29).** Its unshifted input is in the tree: Stickelberger's theorem ([`stickelbergerIdeal_annihilates`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/Stickelberger.html#TauCeti.stickelbergerIdeal_annihilates)) and the annihilation of the class group by positive smoothings. Only the half-norm shift and the Euler factor `1 − Fr_p⁻¹` are new to this roadmap.

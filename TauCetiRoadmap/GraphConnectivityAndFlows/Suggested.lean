@@ -2,7 +2,7 @@ import Mathlib
 import TauCeti.Combinatorics.Graph.Connectivity.EdgeConnectivity
 import TauCeti.Combinatorics.Graph.Connectivity.Ear.Basic
 import TauCeti.Combinatorics.Graph.Connectivity.Walk.OfSimpleGraph
-import TauCeti.Combinatorics.Graph.Incidence
+import TauCeti.Combinatorics.Graph.Incidence.Basic
 import TauCeti.Combinatorics.Graph.Orientation.Basic
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Block
 import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation

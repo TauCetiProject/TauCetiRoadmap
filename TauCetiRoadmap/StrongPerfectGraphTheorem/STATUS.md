@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"StrongPerfectGraphTheorem","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a","ts":"2026-12-17T03:03:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.4: minimal and minimum imperfect graphs, their complement stability and the existence of a minimum imperfect graph","state":"partial"},{"id":"Layer 2","remaining":"§2.1–§2.3 (max-clique stable sets, blow-ups, star cutset lemma), perfection of line graphs of bipartite graphs, double split graphs, IsBasic","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"d538743a8550985796d32f5c74ae5c18bfcfb0656013aedfde61e0fe8b4f931a","roadmap":"StrongPerfectGraphTheorem","to_sha":"c30a3a6b07ddb65b179720eec14e38e17bef8f4a"}-->
+# Status: StrongPerfectGraphTheorem
+
+This file documents the status of the StrongPerfectGraphTheorem roadmap up until `c30a3a6` (2026-12-17T03:03:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done except §1.4. Berge graphs, induced paths and holes are in place, and perfect graphs are known to be Berge, but minimal and minimum imperfect graphs are not yet defined. Of Layer 2 only the perfection of bipartite graphs is present. Layers 3 to 10, and with them both headline theorems, have not begun.
+
+### Named results
+
+- **Perfect graphs are Berge** — a perfect graph has no induced odd cycle of length at least five and no induced complement of one. This is the easy direction of the strong perfect graph theorem, CRST p. 52 ([`SimpleGraph.IsPerfect.isBerge`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.IsPerfect.isBerge)).
+- **The hole characterisation of Berge graphs** — a graph is Berge exactly when every hole in it and in its complement has even length. This is the form in which Berge-ness is used throughout the decomposition argument ([`SimpleGraph.isBerge_iff_forall_isHole`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.isBerge_iff_forall_isHole)).
+- **The closing-up lemma** — two induced paths between distinct nonadjacent vertices, with disjoint interiors and no edges between those interiors, together form a hole whose length is the sum of theirs ([`SimpleGraph.Walk.IsInducedPath.isHole_append_reverse`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Walk/InducedPath.html#SimpleGraph.Walk.IsInducedPath.isHole_append_reverse)).
+- **Parity of paths in a Berge graph** — two such paths have lengths of the same parity. In the same way, a vertex adjacent to both ends of an odd induced path of length at least three sees an interior vertex ([`SimpleGraph.IsBerge.even_length_iff_of_isInducedPath`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.IsBerge.even_length_iff_of_isInducedPath), [`SimpleGraph.IsBerge.exists_mem_interior_adj`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.IsBerge.exists_mem_interior_adj)).
+- **Berge is a finitary property** — a graph is Berge exactly when all its finite induced subgraphs are, which lets the strong perfect graph theorem be stated without finiteness ([`SimpleGraph.isBerge_iff_forall_finite_induce`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.isBerge_iff_forall_finite_induce)).
+
+### Notable definitions and infrastructure
+
+- **Induced paths and holes** ([`SimpleGraph.Walk.IsInducedPath`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Walk/InducedPath.html#SimpleGraph.Walk.IsInducedPath), [`SimpleGraph.Walk.IsHole`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Walk/InducedPath.html#SimpleGraph.Walk.IsHole)) are stable under taking segments, reversal, embeddings and restriction to induced subgraphs. They come with the extension lemma and with closing up through a single vertex. Every "this gives an odd hole" step of Layers 3 to 10 will run through this API.
+- **Berge graphs** ([`SimpleGraph.IsBerge`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.IsBerge)) are closed under complement, induced containment and isomorphism, and [bipartite graphs are Berge](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Berge.html#SimpleGraph.IsBipartite.isBerge).
+- **Chordless paths inside a set** ([`SimpleGraph.Walk.exists_isPath_isChordless_of_forall_mem_support`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Walk/Chord.html#SimpleGraph.Walk.exists_isPath_isChordless_of_forall_mem_support)): two vertices joined by a walk inside a set are joined by a chordless path inside it. This is the existence statement of §1.1.
+
+### Roadmap coverage
+
+Layer 1 is partial. §1.1, §1.2 and §1.3 are done. No separate antihole notion was found, but antiholes enter through holes of the complement in the hole characterisation. §1.4 has not landed: there is no definition of minimal or minimum imperfect graphs, and so none of their facts, such as stability under complement or the existence of a minimum imperfect graph when some Berge graph is imperfect. Layer 2 is partial: only §2.4's first statement, [bipartite graphs are perfect](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Perfect/Basic.html#SimpleGraph.IsBipartite.isPerfect), is in the tree, and the complement case follows from Lovász's theorem. Stable sets meeting all maximum cliques, clique blow-ups and weighted covers, the star cutset lemma, the perfection of line graphs of bipartite graphs and of double split graphs, and basic graphs were all searched for and not found. Layers 3 to 10 are untouched: no 2-joins, homogeneous pairs, skew partitions or Roussel–Rubio lemma appear in the tree.
+
+## The frontier
+
+- **Minimal and minimum imperfect graphs (§1.4)** — the definitions and their basic facts. These are `χ > ω`, a maximum clique avoiding any stable set, stability under complement, minimum implies minimal, and existence of a minimum imperfect graph on some `Fin n` when a Berge graph is imperfect. This finishes Layer 1, and every theorem of Layer 3 assumes it.
+- **Stable sets meeting all maximum cliques (§2.1)** — the three-way equivalence with perfection. It is the input to the star cutset lemma.
+- **The star cutset lemma and its consequences (§2.3)** — Chvátal's lemma and Olariu's antitwin lemma for minimal imperfect graphs, together with connectivity and the absence of homogeneous sets and dominated vertices. This needs §1.4 and §2.1.
+- **Line graphs of bipartite graphs are perfect (§2.5)** — König's theorem in line-graph form. An edge-colouring count for line graphs of bipartite multigraphs is in the tree ([`Graph.IsBipartition.chromaticNumber_lineGraph_eq_sup_incidenceCount`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Graph/Matching/EdgeColoring.html#Graph.IsBipartition.chromaticNumber_lineGraph_eq_sup_incidenceCount)), but the perfection statement for simple graphs has not been found.
+- **Double split graphs and basic graphs (§2.6, §2.7)** — define `doubleSplitGraph` and `IsBasic` and prove both perfect. This closes the list of basic classes that the decomposition theorem refers to.

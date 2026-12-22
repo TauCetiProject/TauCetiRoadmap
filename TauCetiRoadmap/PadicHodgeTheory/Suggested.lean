@@ -31,7 +31,7 @@ cyclotomic analytic annuli. Layers 3–6 need arithmetic period functors, filter
 descent, ordinary semistability, Berger's equivalence and the localization
 presentation of the de Rham differential lattice.
 Section 5.3's completed-constants and normalization comparisons use
-NoncommutativeAndEquivariantIwasawa §F.6's generic period realization with native
+NoncommutativeAndEquivariantIwasawa §F.6.4's generic period realization with native
 absolute monodromy. Section 5.5's finite-type tensor-torsor specialization uses
 MotivesAndAlgebraicCycles §6.8's general torsor and its actions. The torsor's Galois
 class and the Kottwitz comparisons also need the algebraic fundamental group of a
