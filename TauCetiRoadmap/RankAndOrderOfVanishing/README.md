@@ -900,6 +900,12 @@ examples `389.a1` and `5077.a1` of EllipticCurvePeriodsAndModularParametrization
   Tunnell's criterion for congruent numbers) can be stated given `RI` (6.3). Tunnell83 proves one
   direction of the criterion and derives the other from the conjecture of Birch and Swinnerton-Dyer
   (Theorem 4 and the conjecture after it, p. 330).
+- Proofs of the arithmetic and the short-model joint statements (5.3, 5.4) give, through Layer 6, the
+  rank equality of 6.3 (b): `RI`, `HM` and the weak predicate for every elliptic curve over `ℚ`. That
+  equality is one of the three results in which the programme of ArithmeticTensorProductFormula ends,
+  given the inputs that programme names. The prime count `P(σ)` of 4.1, with its clause (b), is used by
+  PressureLawsAndTaggedPackets. Both roadmaps restate parts of the formal library OAI26lib, and this
+  roadmap relies on neither.
 
 ## Scope and ownership
 
