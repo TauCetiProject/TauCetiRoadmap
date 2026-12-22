@@ -1,44 +1,45 @@
-<!--tauceti-status:v1 {"roadmap":"CharacterizationsOfTheNormalLaw","to_sha":"12b68760e4bb6a1b77c50bfda4370eb41e9e4dc6","ts":"2026-12-14T14:53:56Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Cramér's decomposition theorem: X + Y normal with X, Y independent forces both normal","state":"untouched"},{"id":"Layer 2","remaining":"2.2 moments from C^(2k) characteristic functions, 2.3 exponential moments from analyticity, 2.4 Marcinkiewicz's theorem","state":"partial"},{"id":"Layer 3","remaining":"Pólya's theorem and the Herschel–Maxwell theorem","state":"untouched"},{"id":"Layer 4","remaining":"the Darmois–Skitovich theorem and the Kac–Bernstein theorem","state":"untouched"},{"id":"Layer 5","remaining":"independence of sample mean and sum of squared deviations; Lukacs' gamma characterization (forward direction)","state":"untouched"}],"readme_sha":"10c7a661831500912bddbc13b31a0dcbef7a92c76172d5397c7fbd509674eb03","roadmap":"CharacterizationsOfTheNormalLaw","to_sha":"12b68760e4bb6a1b77c50bfda4370eb41e9e4dc6"}-->
+<!--tauceti-status:v1 {"roadmap":"CharacterizationsOfTheNormalLaw","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"2.3 exponential moments from an analytic characteristic function; 2.4 Marcinkiewicz's theorem","state":"partial"},{"id":"Layer 3","remaining":"the Herschel–Maxwell theorem (3.2)","state":"partial"},{"id":"Layer 4","remaining":"the Darmois–Skitovich theorem and the Kac–Bernstein theorem","state":"untouched"},{"id":"Layer 5","state":"done"}],"readme_sha":"10c7a661831500912bddbc13b31a0dcbef7a92c76172d5397c7fbd509674eb03","roadmap":"CharacterizationsOfTheNormalLaw","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
 # Status: CharacterizationsOfTheNormalLaw
 
-This file documents the status of the CharacterizationsOfTheNormalLaw roadmap up until `12b6876` (2026-12-14T14:53:56Z). There may have been subsequent updates.
+This file documents the status of the CharacterizationsOfTheNormalLaw roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only one milestone is in: the tail-recursion moment criterion of §2.1, so Layer 2 is partial. None of the headline characterizations has been proved. Cramér's decomposition theorem, Marcinkiewicz's theorem, Pólya's and Herschel–Maxwell's theorems, the Darmois–Skitovich and Kac–Bernstein theorems, the sample-mean characterization and Lukacs' gamma characterization are all still open.
+**At a glance.** Layers 1 and 5 are done: Cramér's decomposition theorem, the sample-mean characterization and Lukacs' gamma characterization are all proved. Layers 2 and 3 are partial. Exponential moments from analyticity, Marcinkiewicz's theorem and the Herschel–Maxwell theorem are missing. Layer 4, independent linear forms, has not begun.
 
 ### Named results
 
-- **A tail recursion gives all moments**: if the tail `N(x) = P(|X| ≥ x)` satisfies `N(Cx) ≤ q N(x)` for all large `x`, for every `q ∈ (0, 1)`, then `X` lies in `Lᵖ` for every finite `p` ([`memLp_of_tail_le_mul`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/Tail/Recursion.html#TauCeti.memLp_of_tail_le_mul)). It is stated for a.e. measurable functions on any finite measure space, which is more general than the README's probability law on `ℝ`. The intermediate polynomial decay `N(x) = O(x^(-a))` for every `a` is also available ([`isBigO_measureReal_le_abs_of_tail_le_mul`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/Tail/Recursion.html#TauCeti.isBigO_measureReal_le_abs_of_tail_le_mul)).
+- **Cramér's decomposition theorem**: for independent real random variables, the sum is normal if and only if both summands are. There is no moment or nondegeneracy hypothesis ([`IndepFun.hasGaussianLaw_add_iff`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Decomposition.html#ProbabilityTheory.IndepFun.hasGaussianLaw_add_iff)).
+- **Pólya's theorem**: suppose the normalized sum `(X₁ + X₂)/√2` of two independent identically distributed variables has their common law. Then that law is centered normal ([`IndepFun.hasLaw_gaussianReal_of_identDistrib_add_div_sqrt_two`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Polya.html#ProbabilityTheory.IndepFun.hasLaw_gaussianReal_of_identDistrib_add_div_sqrt_two)).
+- **Independence of the sample mean and the sum of squared deviations**: for at least two i.i.d. observations, this independence forces the common law to be normal ([`hasGaussianLaw_of_indepFun_sampleMean_sumSq`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/SampleMeanIndependence.html#TauCeti.hasGaussianLaw_of_indepFun_sampleMean_sumSq)).
+- **Lukacs' characterization of the gamma law**: take independent, almost surely positive `X` and `Y`, with `X` not almost surely constant. Then `X/(X + Y)` is independent of `X + Y` exactly when `X` and `Y` are gamma laws with a common rate ([`indepFun_div_add_add_iff`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gamma/Lukacs.html#TauCeti.Probability.indepFun_div_add_add_iff)).
+- **Even moments from smooth characteristic functions**: a characteristic function that is `C^(2k)` at `0` gives a moment of order `2k` ([`ContDiffAt.memLp_id_of_charFun`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/CharacteristicFunction/Moments.html#ContDiffAt.memLp_id_of_charFun)).
 
 ### Notable definitions and infrastructure
 
-- **Holomorphic logarithms on convex domains.** Two results are already in place for step 3 of Cramér's route, writing a zero-free entire moment generating function as `exp` of an entire function. The first is that convex sets are simply connected ([`Convex.isSimplyConnected`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/SimplyConnected.html#Convex.isSimplyConnected)). The second is the holomorphic branch of `log ∘ g` on a simply connected domain ([`exists_differentiableOn_eqOn_exp_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/BranchLogRoot.html#TauCeti.exists_differentiableOn_eqOn_exp_comp)).
-- **Gamma laws.** The converse direction of Lukacs' theorem is already in place: for independent gamma variables with a common rate, the ratio and the sum are independent ([`indepFun_div_add_of_hasLaw_gammaMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gamma/Beta.html#TauCeti.Probability.indepFun_div_add_of_hasLaw_gammaMeasure)). The gamma moment generating function needed for the identification step is also there ([`mgf_id_gammaMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gamma/Basic.html#TauCeti.Probability.mgf_id_gammaMeasure)).
+- **Zero-free moment generating functions.** Suppose a variable has a square-exponential moment and its complex moment generating function has no zeros. Then that function is the exponential of a polynomial of degree at most two ([`exists_complexMGF_eq_cexp_eval_of_integrable_exp_mul_sq`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/ComplexMGF.html#TauCeti.exists_complexMGF_eq_cexp_eval_of_integrable_exp_mul_sq)). This is the analytic core of Cramér's theorem. It is the shape of argument that Marcinkiewicz's theorem will also need.
+- **The Gaussian characteristic-function equation.** Take a law with a second moment whose characteristic function satisfies `φ''φ − φ'² = cφ²` wherever `φ ≠ 0`. Then the law is normal ([`eq_gaussianReal_of_deriv_charFun`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/CharFun.html#TauCeti.Probability.eq_gaussianReal_of_deriv_charFun)). This reduces moment identities coming from independence to an ODE.
+- **Laplace determinacy on the half-line.** A finite measure on `[0, ∞)` is determined by its moment generating function on `(−∞, 0)` ([`Measure.ext_of_mgf_eqOn_Iio`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/LaplaceDeterminacy/Basic.html#TauCeti.Measure.ext_of_mgf_eqOn_Iio)). This identifies the gamma laws in Lukacs' theorem.
 
 ### Roadmap coverage
 
-Layer 2 is partial: §2.1 is done. The other three milestones have not been found in the tree:
+Two layers are done. Layer 1 consists of Cramér's theorem. Layer 5 consists of §5.1 and §5.2, and Lukacs is proved as the full equivalence.
 
-- §2.2, even derivatives of a characteristic function give even moments;
-- §2.3, analytic characteristic functions have exponential moments;
-- §2.4, Marcinkiewicz's theorem.
+Two layers are partial:
 
-Layers 1, 3, 4 and 5 are untouched. The tree has no declarations realising any of these:
+- Layer 2 has §2.1 ([`memLp_of_tail_le_mul`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/Tail/Recursion.html#TauCeti.memLp_of_tail_le_mul)) and §2.2. It lacks §2.3, exponential moments from an analytic characteristic function, and §2.4, Marcinkiewicz's theorem. The tree index has no declaration for either.
+- Layer 3 has Pólya's theorem. It lacks the Herschel–Maxwell theorem. The tree has isometry invariance of the standard Gaussian, but nothing characterizing isotropic laws with independent coordinates.
 
-- Layer 1: Cramér's theorem;
-- Layer 3: Pólya's theorem or the Herschel–Maxwell theorem;
-- Layer 4: the Darmois–Skitovich theorem or the Kac–Bernstein theorem;
-- Layer 5: the sample-mean–sum-of-squares characterization or Lukacs' theorem.
+Layer 4 is untouched. The tree index has no Darmois–Skitovich or Kac–Bernstein theorem.
 
 ## The frontier
 
-- **Cramér's decomposition theorem (§1.1).** The whole proof remains. That covers Gaussian tails passing to the summands, an entire zero-free moment generating function, a logarithm of degree at most two, and the identification. Its complex-analytic suppliers (the branch logarithm and simple connectivity of convex sets) are already in the tree. Pólya's theorem and the last step of Darmois–Skitovich both depend on it.
-- **Even derivatives give even moments (§2.2).** A Fatou argument on second differences of the characteristic function. It has no prerequisite inside the roadmap and unlocks §2.3.
-- **Exponential moments from analyticity, then Marcinkiewicz (§2.3–2.4).** Cauchy estimates turn holomorphy of the characteristic function on a disc into exponential moments. Then comes the ridge-inequality argument showing that `exp` of a polynomial of degree at least three is never a characteristic function. These depend on §2.2.
-- **Lukacs' gamma characterization (§5.2).** This one is independent of every other layer. The backward direction and the gamma Laplace transforms are already in the tree. What remains is the forward direction: the two differential equations for the Laplace transforms, the non-degeneracy argument, and the identification.
-- **Sample mean versus sum of squared deviations (§5.1).** §2.1 now supplies the moment step. What remains is the tail estimate for the maximum, the characteristic-function equation `(φ'/φ)' = −σ²`, and its solution on the whole line.
+- **The Herschel–Maxwell theorem (§3.2).** Pólya's theorem, its only prerequisite, is now in. The forward direction needs a transposition and the rotation by `π/4` to put `(X₁ + X₂)/√2` in Pólya's form. The backward direction is the isometry invariance of a scaled `stdGaussian` on a product of centered normals.
+- **Exponential moments from analyticity (§2.3).** §2.2 now supplies all even moments. What remains is the Cauchy-estimate bound `m₂ₖ ≤ (2k)! M / A^(2k)`, summing it to `E exp(a|X|) < ∞`, and the identity-theorem extension of `f`.
+- **Marcinkiewicz's theorem (§2.4).** This depends on §2.3. Then comes the ridge inequality `Re Q(x + iy) ≤ Re Q(iy)` and the polar-angle argument ruling out degree at least three.
+- **The Darmois–Skitovich theorem (§4.1).** Cramér's theorem and the tail recursion of §2.1 are in place, so the blocker is Marcinkiewicz's theorem. Also missing are the tail estimate for `maxᵢ |Xᵢ|` and the differential-operator argument that makes each log-characteristic function a polynomial.
+- **The Kac–Bernstein theorem (§4.2).** Once §4.1 lands, this is the case `ι = Fin 2` plus a covariance computation. The backward direction needs only Mathlib's jointly Gaussian independence criterion.

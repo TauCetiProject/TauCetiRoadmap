@@ -1,0 +1,12 @@
+# Progress log: HopfieldModelThermodynamics
+
+An append-only record of what landed on the HopfieldModelThermodynamics roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"2558871d10515703a413d9a8bbe8fb3effc8e611","prs":[64271],"roadmap":"HopfieldModelThermodynamics","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+## HopfieldModelThermodynamics: 2026-12-21 to 2026-12-21 (`2558871` to `02914fb`)
+
+The roadmap's first work proves the unnormalised half of the Hubbard–Stratonovich identity (TauCeti#64271). It sets up the Hopfield model's [overlaps](https://taucetiproject.org/docs/TauCeti/Probability/Hopfield/Basic.html#TauCeti.Hopfield.overlap) and [partition function](https://taucetiproject.org/docs/TauCeti/Probability/Hopfield/Basic.html#TauCeti.Hopfield.hopfieldPartition), with self-couplings included, alongside the [density](https://taucetiproject.org/docs/TauCeti/Probability/Hopfield/GaussianBinary.html#TauCeti.Hopfield.gaussBinaryWeight) of the Gaussian–binary machine. Integrating that density over both layers gives [the Hopfield partition function times the free Gaussian mass](https://taucetiproject.org/docs/TauCeti/Probability/Hopfield/GaussianBinary.html#TauCeti.Hopfield.integral_gaussBinaryWeight) `(2π)^{P/2}`. At the level of measures, the visible weights followed by the [hidden kernel](https://taucetiproject.org/docs/TauCeti/Probability/Hopfield/GaussianBinary.html#TauCeti.Hopfield.hiddenKernel), made of independent unit-variance Gaussians centred at `√(βN)` times the overlaps, [reproduce the full joint measure](https://taucetiproject.org/docs/TauCeti/Probability/Hopfield/GaussianBinary.html#TauCeti.Hopfield.withDensity_gaussBinaryWeight). The proof completes the square, through a general [Gaussian lemma](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Pi.html#TauCeti.Probability.exp_neg_sum_sq_div_two_add_sum_mul_eq) that shifts the standard Gaussian density on `ℝ^P` to any mean.
+
+The rest of milestone 1.1 has not landed. Still missing are the Hopfield law itself, the normalised joint law, and the visible kernel with its `tanh` probabilities. That means the reverse decomposition read from the hidden side, and the hidden marginal as a Gaussian smoothing of the overlap law, are both still open.
