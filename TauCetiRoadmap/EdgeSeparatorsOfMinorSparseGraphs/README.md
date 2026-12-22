@@ -1098,7 +1098,7 @@ Dyadic blocks for the laminar count; graphs of rotation genus 0 and degree at mo
 - *NoPatchRuleByDiagonalizationPartIII* takes merging rounds on labelled partitions with empty parts, their progress inequality and the iteration (8.1–8.3 and 9.1), with C = 1024, c = 100 and Δ = 4. It builds its certified separator on them.
 - *NoPatchRuleByDiagonalizationPartIX* uses this roadmap through Part III.
 
-All three take this roadmap as a supplier.
+Parts II and III take this roadmap as a supplier; Part IX reaches it through Part III.
 
 ## Scope and ownership
 
