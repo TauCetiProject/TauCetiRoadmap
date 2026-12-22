@@ -403,7 +403,7 @@ Route:
 
 **Checks.**
 
-- *One chart.* For ι = {0} with chart A and marking a, take V₀ generating A. Then D₀₀ = F₀₀ = A and J = {∗, 0, 0′}. The pair B = A[a·t_∗][t₀, t₀′], with b = B·t₀′·ε(a), is an envelope, with n = 0 in step 4: the Rees algebra of a with two further free variables.
+- *One chart.* For ι = {0} with chart A smooth off its marking a, take V₀ generating A. Then D₀₀ = F₀₀ = A and J = {∗, 0, 0′}. The pair B = A[a·t_∗][t₀, t₀′], with b = B·t₀′·ε(a), is an envelope, with n = 0 in step 4: the Rees algebra of a with two further free variables.
 - *Clearing.* For B′ = k[x], b′ = x²·k[x], d = x and the element 1: 1 ∈ S·b′ whenever x is a unit of S, and xⁿ·1 ∈ b′ exactly for n ≥ 2.
 
 ### 5.4 Total-coordinate centres
@@ -847,7 +847,7 @@ Stated elsewhere and used here, not restated:
 Not in this roadmap:
 
 - GAR_k itself, the subject of a Part II of this roadmap. No roadmap cited here proves GAR_k, so every statement here that uses it is an implication.
-- characteristic zero, which is ResolutionOfSingularitiesCharacteristicZero's and WeightedResolutionCharacteristicZero's;
+- unconditional resolution in characteristic zero, which is ResolutionOfSingularitiesCharacteristicZero's and WeightedResolutionCharacteristicZero's;
 - non-integral schemes, non-perfect fields, regular centres, sequences of blow-ups, functoriality and strict transforms.
 
 Where the characteristic enters. No section here uses the characteristic. Perfectness enters through 3.3 (regular and formally smooth local algebras) and through the smoothness of regular schemes in 7.2, 9.1 and 9.4. The factoriality used in 1.1, 5.2 and 5.6 is that of all regular local rings. The source states each link in prime characteristic only. It proves the factoriality it needs by flatness of Frobenius, and it hands the characteristic to GAR_k. So GAR_k over a perfect field of any characteristic gives (R)_k over that field. No section bounds the dimension.
