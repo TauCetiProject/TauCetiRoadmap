@@ -374,6 +374,14 @@ fp_rule = 1
 kind = "strengthened"
 note = "slope-dependent cohomology vanishing moves here from Layer 6"
 
+[[section]]
+key = "PadicHodgeTheory.4.4"
+from_fp = "e997fb01c699"
+to_fp = "083fb14aadd9"
+fp_rule = 1
+kind = "strengthened"
+note = "states Sen's theorem as a target, a route input before"
+
 [[roadmap]]
 roadmap = "AInfCohomology"
 kind = "editorial"
@@ -819,8 +827,8 @@ digest = "2b535c5c80f941f41c21c1a11f92eaed9b7730ea0ee9aba34828a858c07f3e34"
 roadmap = "PadicHodgeTheory"
 kind = "editorial"
 fp_rule = 1
-sections = 7
-digest = "9c26fa92c866d68cdc66969ada9ae0338bdaa8d4d9b8881d78a11fe7a1df1c46"
+sections = 6
+digest = "2503b88e72c1ac6db5608df5f8dc290e4827ef9bcd3b79ec3dcf1f30a78f0722"
 
 [[roadmap]]
 roadmap = "PeriodsAndSpecialValues"
