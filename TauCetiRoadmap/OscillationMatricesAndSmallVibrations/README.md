@@ -161,7 +161,8 @@ Route. By the necessity part of 1.1, `A` is nonsingular with positive adjacent e
 ### 1.3 The sign-reversed inverse
 
 Target (`isOscillatory_diagonal_mul_inv_mul_diagonal`): if `A` is oscillatory, so is `D A⁻¹ D`.
-(Proved here.)
+(Proved here. PaperLib proves that `D A⁻¹ D` is totally nonnegative for a nonsingular totally
+nonnegative `A` and totally positive for a totally positive `A`; Prior formalization.)
 
 Route. Write `B = D A⁻¹ D`. By Jacobi's complementary-minor theorem (Tau Ceti
 `Matrix.det_mul_det_submatrix_adjugate`) with `adj A = det A • A⁻¹`, for index sets `I`, `J` of
@@ -200,7 +201,8 @@ complementary minors.
 
 Target (`exists_charpoly_eq_prod_of_isOscillatory`): an oscillatory `A` has
 `charpoly A = ∏_k (X − e k)` with `e` strictly decreasing and positive (Gantmacher, Ch. XIII,
-§9, Theorem 13, part 1, p. 105, proof pp. 105–106; Pinkus 1996, Theorem 5.2).
+§9, Theorem 13, part 1, p. 105, proof pp. 105–106; Pinkus 1996, Theorem 5.2). This is proved in
+PaperLib (Prior formalization).
 
 Route (Gantmacher; Pinkus 1996). For `n = 0` both sides are `1`, and for `n = 1` the matrix is
 `[a]` with `a > 0` (1.1). Let `n ≥ 2`. By 1.2, `P = A ^ m` is totally positive for `m = n − 1`,
@@ -256,6 +258,8 @@ Target (`signChanges_sum_eigenvectors`): let `A` be oscillatory, `e` strictly de
 `[p, q]` and not identically zero, `x = Σ c_k u_k` satisfies `p ≤ S⁻(x)` and `S⁺(x) ≤ q`.
 In particular (`p = q = k`) `S⁻(u_k) = S⁺(u_k) = k`, and the first and last entries of `u_k`
 are nonzero (Gantmacher, Theorem 13, parts 2 and 3, pp. 105–110; Pinkus 1996, Theorem 5.2).
+The case `p = q = k` and the upper bound for `p = 0` are proved in PaperLib (Prior
+formalization).
 
 The hypotheses fix `e` as the decreasing list of the eigenvalues of 2.1: `n` distinct
 eigenvalues of an `n × n` matrix are all of them.
@@ -373,7 +377,8 @@ totally nonnegative and nonsingular, and 1.1 applies.
 Target (`signChanges_sum_eigenvectors_of_tridiagonal`): for a real tridiagonal `J` with positive
 adjacent entries, `e` strictly decreasing, `J u_k = e_k u_k`, `u_k ≠ 0`, and `c` as in 2.2,
 `x = Σ c_k u_k` satisfies `p ≤ S⁻(x)` and `S⁺(x) ≤ q`; in particular the eigenvector of the
-`(k + 1)`-th largest eigenvalue has exactly `k` sign changes. (Proved here.)
+`(k + 1)`-th largest eigenvalue has exactly `k` sign changes. (Proved here. The case
+`p = q = k` for symmetric `J` is proved in lean_dft; Prior formalization.)
 
 Route. The leading principal minors of `J + t·1` are monic polynomials in `t` of degrees
 `1, …, n`, hence all positive for `t` large; `J + t·1` is tridiagonal with the same adjacent
@@ -518,13 +523,54 @@ changes of eigenvectors, which none of these states.
 
 Not treated here: Fekete's criterion and the other tests for total positivity, density of totally
 positive matrices, determinantal inequalities and Pólya frequency sequences beyond what is cited
-above; strict interlacing for deletion of the first or last row and column (Pinkus 1998,
-Theorem A); nodes of the piecewise linear modes and their alternation; oscillation kernels and
+above; strict interlacing for deletion of the first or last row and column of an oscillatory
+matrix (Pinkus 1998, Theorem A; proved in PaperLib and in RealRooted, Prior formalization); nodes of the piecewise linear modes and their alternation; oscillation kernels and
 continuous strings; inverse spectral problems for Jacobi matrices and the Toda flow.
 
-**Prior formalization.** No public Lean development that we found states oscillatory matrices,
-the Gantmacher–Krein spectral theorem, sign changes of eigenvectors or the beaded string. Related
-definitions and results, which an implementer may reuse or adapt:
+**Prior formalization.** PaperLib proves the spectral theorem 2.1 and the exact sign changes of
+eigenvectors in 2.2; RealRooted and PaperLib prove strict interlacing for deletion of the first or
+last row and column; lean_dft proves the sign changes of eigenvectors of symmetric Jacobi
+matrices. New here: the oscillation criterion 1.1 in its entry form, the exponent bound 1.2, the
+oscillatory case of 1.3, the lower bound `p ≤ S⁻(x)` and the full range `[p, q]` in 2.2 and 3.2,
+interlacing under deletion of an interior row and column (2.3), the criterion 3.1, 3.2 for
+tridiagonal matrices that are not symmetric, single-pair matrices and the beaded string (Layer 4).
+
+- PaperLib (google-deepmind/formal-papers, Apache-2.0), directory
+  `PaperLib/Analysis/TotalPositivity/`, defines `Matrix.IsOscillatory` as this roadmap does
+  (totally nonnegative with a totally positive power of exponent at least `1`) and proves, without
+  `sorry`, in `OscillatorySpectral.lean`: `exists_strictAnti_pos_charpoly` (namespace
+  `Matrix.IsOscillatory`), which is 2.1, and `exists_oriented_spectral_decomposition`,
+  eigenvectors `u_0, …, u_{n−1}` normalized so that all maximal minors of `[u_0, …, u_k]` are
+  positive; in `OscillatorySignVariation.lean`: `eigenvector_signVar_and_endpoints` (same
+  namespace), `S⁻(u_k) = S⁺(u_k) = k` with nonzero end entries for these eigenvectors, which is
+  the case `p = q = k` of 2.2 (every eigenvector for `λ_k` is a nonzero multiple of `u_k`);
+  `Matrix.signVarMax_le_of_pluckerVec_pos`, which gives `S⁺(x) ≤ q` for nonzero combinations of
+  `u_0, …, u_q`; and `strict_interlacing_castSucc`, `strict_interlacing_succ` (same namespace),
+  strict interlacing for deletion of the last and of the first row and column of an oscillatory
+  matrix, which gives 2.3 for `k = m` and `k = 0` (a totally positive matrix is oscillatory). In
+  `BidiagonalOscillatory.lean` it proves a criterion for a totally nonnegative matrix to be
+  oscillatory by primitivity of its compound matrices, not the entry criterion of 1.1; in
+  `JacobiInverse.lean`, `Matrix.IsTotallyNonneg.altSign_inv` and
+  `Matrix.IsTotallyPositive.altSign_inv`, the totally nonnegative and totally positive cases of
+  1.3; in `JacobiTridiagonal.lean`,
+  `Matrix.IsTridiagonal.isTotallyNonneg_iff_hasNonnegContiguousPrincipalMinors`, total
+  nonnegativity of a tridiagonal matrix by its contiguous principal minors, a step of the route
+  of 3.1.
+- [RealRooted](https://github.com/PerAlexandersson/RealRooted) (Apache-2.0):
+  `RealRooted/OscillatoryInterlacing.lean`, `IsTotallyNonneg.leading_charpoly_strictInterlaces` and
+  `trailing_charpoly_strictInterlaces`: for a totally nonnegative nonsingular matrix with positive
+  entries next to the diagonal (the right side of 1.1), the eigenvalues are simple and positive and
+  strictly interlace those of the submatrix with the last, respectively first, row and column
+  deleted. The file and the files it imports contain no `sorry`.
+- [lean_dft](https://github.com/hyllios/lean_dft) by M. A. L. Marques (Apache-2.0):
+  `ForMathlib/LinearAlgebra/Matrix/Jacobi.lean`, `Matrix.IsJacobi.signVariations_eigenvector`: for
+  a real symmetric tridiagonal matrix with negative entries next to the diagonal, an eigenvector of
+  `μ` has as many sign changes (Mathlib's `List.signVariations`) as there are eigenvalues below `μ`,
+  with nonzero end entries (`eigenvector_first_ne_zero`, `eigenvector_last_ne_zero`) and simple
+  spectrum (`card_roots_charpoly`); no `sorry`. Applied to `−J`, this is the case `p = q = k` of
+  3.2 for symmetric `J`.
+
+Related definitions and results, which an implementer may reuse or adapt:
 
 - [solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) (MIT; read at commit
   f4dc8be): `lean/Conjectures/WangYangFussNarayanaMatrix.lean` defines `IsStrictlyTotallyPos`,
