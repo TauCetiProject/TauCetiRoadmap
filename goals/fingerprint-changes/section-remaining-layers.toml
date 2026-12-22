@@ -506,7 +506,7 @@ roadmap = "ClassicalGroups"
 kind = "editorial"
 fp_rule = 1
 sections = 1
-digest = "718c569292e4444c707c811380f154bb5ef5e72ca741a4289e91a9b2b583d442"
+digest = "a43fa51982c988de08bc8bb06f501fd29e03b5cb29e10eb0e81f789ff8972030"
 
 [[roadmap]]
 roadmap = "ClassicalSerreModularity"
