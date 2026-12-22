@@ -1049,8 +1049,8 @@ identification and the weight conversion R16.6.3–R16.6.4. Finally `H¹(E) ≅ 
 
 *Needs:* §§1.6, 3.1 and 3.3; PotentialAutomorphyInfrastructure §2.3
 `soluble_base_change_and_descent`; AutomorphicGaloisRepresentationsPartII §AG2.0.8 `IsAttached` and
-AG2.P; AutomorphicGaloisRepresentations §3.10; GL2AutomorphicRepresentationsAndTransfer
-R16.6.3–R16.6.4.
+AutomorphicGaloisRepresentationsPartII §AG2.P.5; AutomorphicGaloisRepresentations §3.10;
+GL2AutomorphicRepresentationsAndTransfer R16.6.3–R16.6.4.
 
 **Checks.**
 
