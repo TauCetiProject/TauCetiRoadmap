@@ -59,13 +59,13 @@ abbrev BandPoints (X K : Type*) [AddCommGroup X] [Field K] : Type _ :=
 `K`-space `V` (README §2.1): `E` acts semilinearly over its image in `Gal(K/F)`, and `D(K)` acts
 through a grading of `V` by characters `x ∈ X`. The structure is defined for any extension `S`:
 the gerb condition of README §1.2 (conjugation in `E` induces the Galois action on `D(K)`) is a
-hypothesis on `S`, not on `V`, and needs an action of `Gal(K/F)` on `X`; the theorems of §2.1
-assume it in the form of `hS` in Layer 1. -/
+hypothesis on `S`, not on `V`. It needs an action of `Gal(K/F)` on `X`, so it is stated in the
+README only, and the theorems of §2.1 assume it. -/
 structure GerbRep (F K X : Type*) [Field F] [Field K] [Algebra F K] [AddCommGroup X]
     [DecidableEq X] {E : Type*} [Group E] (S : GroupExtension (BandPoints X K) E (K ≃ₐ[F] K))
     (V : Type*) [AddCommGroup V] [Module K V] [FiniteDimensional K V] where
   /-- The action of the gerb by additive automorphisms. -/
-  act : E →* (V ≃+ V)
+  act : E →* AddAut V
   /-- An element over `σ` acts `σ`-semilinearly. -/
   semilinear : ∀ (e : E) (c : K) (v : V), act e (c • v) = S.rightHom e c • act e v
   /-- The weight spaces of the band. -/

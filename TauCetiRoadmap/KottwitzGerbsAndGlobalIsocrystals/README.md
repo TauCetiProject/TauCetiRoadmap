@@ -14,8 +14,8 @@ The headline theorems are the following. Over `ℝ` the gerb is the Weil group
 `W_ℝ = ℂ^× ∪ jℂ^×`, `j² = −1`; a representation of weight `n` is a real structure when `n` is even
 and a quaternionic structure when `n` is odd, so the simple object of slope `1/2` has rank two and
 endomorphism algebra the Hamilton quaternions. Over a number field `F` every object of `Isoc_F`
-localizes at each place `u` to an object of `Isoc_{F_u}`; the local slopes of a weight are
-nonzero at finitely many places and sum to zero. The rank-one objects are classified by
+localizes at each place `u` to an object of `Isoc_{F_u}`; the slopes of a weight `λ ∈ Br~(K)` at the places of `K`
+are nonzero at finitely many places and sum to zero, and so do the degrees `deg(loc_u M)`. The rank-one objects are classified by
 `ℤ[V_F]_0`, and more generally `B(F,T) ≅ (X_*(T) ⊗ X(K))_{Gal(K/F)}` for a torus `T` split by `K`.
 The endomorphism algebra of the simple object with weight `λ` is a central division algebra over
 the field of definition `F_λ` of `λ` whose local invariant at each place `w` is `−λ_w mod ℤ`.
@@ -132,14 +132,18 @@ induce isomorphic functors.
 
 ### 3.1 The canonical gerbs
 
-Put `X(K) = ℤ` (trivial action) for `F` local, and `X(K) = ℤ[V_K]_0` for `F` a number field
-(Kottwitz 2014, §1.2, p. 2). Let `α(K/F) ∈ H²(Gal(K/F), D_{X(K)}(K))` be the fundamental class
-for `F` local, and for `F` global Tate's class of the sequence `0 → ℤ[V_K]_0 → ℤ[V_K] → ℤ → 0`
-built from `S`-units, `S`-ideles and idele classes for finite sets `S` of places as in Kottwitz 2014, §6.1
-(p. 25), after Tate 1966 (§6.2, pp. 25–26). Prove that these classes are compatible when `S` grows
-and give the class for all places, with `X(K) = ℤ[V_K]_0` (Kottwitz 2014, §§6.5–6.7). Define `E(K/F)` as a gerb with class `α(K/F)` (§1.2). Prove
-`H¹(Gal(K/F), D_{X(K)}(K)) = 0`, so `E(K/F)` is unique up to isomorphism unique up to conjugation
-(§1.3; Kottwitz 2014, §1.2, p. 3, and Appendix A).
+Put `X(K) = ℤ` (trivial action) for `F` local, and `X(K) = ℤ[V_K]_0` for `F` a number field, with
+`S` the set of all places of `F` (Kottwitz 2014, §1.2, p. 2; §10.1, p. 46). For `F` local let
+`α(K/F) ∈ H²(Gal(K/F), K^×)` be the fundamental class (Kottwitz 2014, §5.1, p. 25). For `F` a
+number field construct Tate's three triples `(X_i, A_i, α_i)`, `i = 1, 2, 3`: `X₃ = ℤ[V_K]_0`,
+`X₂ = ℤ[V_K]`, `X₁ = ℤ`, `A₃ = K^×`, `A₂` the ideles, `A₁` the idele classes, `α₁` the global
+fundamental class and `α₂` assembled from the local fundamental classes, and construct the class
+`α₃(K/F) ∈ H²(Gal(K/F), Hom(ℤ[V_K]_0, K^×))` with Lemmas 6.2–6.3 of Kottwitz 2014 (§6.2,
+pp. 26–28, after Tate 1966). Prove that the three triples are Tate–Nakayama triples (Kottwitz 2014,
+§6.3). The construction of `α₃` is a target of this roadmap. Define `E(K/F)` as a gerb with class
+`α(K/F)`, resp. `α₃(K/F)` (§1.2). Prove `H¹(G', Hom(X_i, A_i)) = 0` for every subgroup `G'` of
+`Gal(K/F)` (Kottwitz 2014, Lemma 6.5, p. 28, by Lemma A.4, p. 84), so `E(K/F)` is unique up to
+isomorphism unique up to conjugation (§1.3).
 *Needs:* §1.3; ClassFieldTheory §C.3; ClassFieldTheory §C.4; ClassFieldTheory Layer 11;
 EndoscopicTransferAndUnitaryTraceComparison §1.2.
 
@@ -148,8 +152,10 @@ EndoscopicTransferAndUnitaryTraceComparison §1.2.
 For `K ⊆ L`, let `p : X(K) → X(L)` be Kottwitz's map (the identity on `ℤ` multiplied by `[L:K]`
 locally; `v ↦ Σ_{w|v} [L_w:K_v] w` globally) (Kottwitz 2014, §1.2, p. 3; §10.6, p. 48). Construct
 the inflation functor `Inf_{L/K} : Rep(E(K/F)) → Rep(E(L/F))`: change of field (§1.3) followed by
-change of band along `p`, using that the classes `α(K/F)` and `α(L/F)` correspond under inflation
-and `p` (ClassFieldTheory Layer 2; Kottwitz 2014, §8.5, Lemma 8.4, pp. 41–42). Prove that it is
+change of band along `p`, using `p_i(α_i(L/F)) = inf(α_i(K/F))` in `H²(Gal(L/F), Hom(X_i(K), A_i(L)))`
+(Kottwitz 2014, §8.4, (8.17), p. 38). For `F` local this is the inflation of fundamental classes
+(ClassFieldTheory Layer 2). For `F` global, (8.17) for `i = 3` is a target of this section, proved
+as in Kottwitz 2014, §8.4, from the cases `i = 1, 2`. Prove that it is
 an exact fully faithful tensor functor, that on isomorphism classes of rank `n` it is Kottwitz's
 inflation map on `H¹_alg(·, GL_n)` (Kottwitz 2014, §8.7, pp. 42–43), and that
 `Inf_{M/L} ∘ Inf_{L/K} ≅ Inf_{M/K}` by a unique isomorphism compatible with the choices of §3.1.
@@ -183,8 +189,9 @@ For `F` nonarchimedean, `E(K/F)` is a Weil group `W_{K/F}` (Kottwitz 2014, §5.1
 an exact tensor equivalence between `Isoc_F` and the category of `F`-isocrystals of
 VectorBundlesAndIsocrystals Layer 1 that sends the weight `λ ∈ ℚ = X*(D_F)` to the slope `λ`, and
 the objects of `Rep(E(K/F))` to the isocrystals with slopes in `[K:F]^{-1}ℤ`. Prove that it
-identifies `B(F,G)` with the Kottwitz set of BunGAndNewtonStrata §0.6 for connected reductive `G`.
-*Needs:* §3.3; VectorBundlesAndIsocrystals Layer 1, Finite isocrystals over the completed maximal
+identifies `B(F,G)` with the Kottwitz set of BunGAndNewtonStrata §0.6 for connected reductive `G`
+(Kottwitz 2014, §13.3, p. 65). The invariant convention of ClassFieldTheory §C.3 fixes the sign.
+*Needs:* §3.3; ClassFieldTheory §C.3; VectorBundlesAndIsocrystals Layer 1, Finite isocrystals over the completed maximal
 unramified coefficient field; VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification
 of finite isocrystals; BunGAndNewtonStrata §0.6.
 
@@ -248,8 +255,10 @@ for every object `M` of `Isoc_F` the local slopes of `loc_u M` are zero for all 
 Prove that the rank-one objects of `Isoc_F` are classified by `B(F,𝔾_m) ≅ X(F) = ℤ[V_F]_0`: a
 `Gal(F̄/F)`-fixed weight `λ` is the weight of a rank-one object if and only if all `λ_u` are
 integers, that is, `λ` maps to `0` in `Br(F)` (§3.3). For a torus `T` split by `K`, prove that
-`loc_u` on `B(F,T)` is the map `(X_*(T) ⊗ ℤ[V_K]_0)_{Gal(K/F)} → (X_*(T))_{Gal(K_v/F_u)}` induced by
-the band map of §5.1 (Kottwitz 2014, §§1.5, 7.7).
+`loc_u` on `B(F,T)` is the composite `(M ⊗ X₃)_G → (M ⊗ X₂)_G → (M ⊗ ℤ[V_u])_G → M_{G_v}`, with
+`M = X_*(T)`, `G = Gal(K/F)`, `G_v = Gal(K_v/F_u)`, `V_u` the places of `K` over `u`, the second
+map the projection to the summand `ℤ[V_u]`, and the last map
+`Σ m_w w ↦ Σ_{σ ∈ G_v\G} σ(m_{σ⁻¹v})` (Kottwitz 2014, §7.7, (7.13), p. 34).
 *Needs:* §5.1; §5.2.
 
 ### 5.4 Simple objects and their endomorphism algebras
@@ -287,8 +296,9 @@ of isomorphisms; representations of such gerbs and their tensor structure; Kottw
 gerbs `E(K/F)`, inflation, `Isoc_F` and `B(F,G)` as a colimit; the real place; localization, the
 product formula, rank-one objects, `B(F,T)` and the endomorphism algebras of simple objects for a
 number field. It does not own Galois gerbs with nonabelian linear algebraic kernel and pro-gerbs
-(SchemeAndStackFoundations §1.25), Tate's classes and Tate–Nakayama isomorphisms (ClassFieldTheory,
-EndoscopicTransferAndUnitaryTraceComparison §1.2), isocrystals and `B(G)` at a nonarchimedean
+(SchemeAndStackFoundations §1.25), fundamental classes and Tate–Nakayama isomorphisms (ClassFieldTheory,
+EndoscopicTransferAndUnitaryTraceComparison §1.2); it owns Tate's global class `α₃(K/F)` and its
+inflation (§§3.1–3.2), isocrystals and `B(G)` at a nonarchimedean
 place (VectorBundlesAndIsocrystals, BunGAndNewtonStrata), or the Kottwitz map and basic elements
 for reductive groups (EndoscopicTransferAndUnitaryTraceComparison §1.11). The description of
 `Rep(E)` as the representations of an affine gerbe over `F` belongs to TannakianCategories §3.3. `Isoc_F` is the colimit
@@ -302,7 +312,7 @@ and conjugacy.
 
 ### From ClassFieldTheory
 §C.3 fundamental classes; §C.4 Tate's theorem and its Tate–Nakayama generalization; Layer 2 the
-behavior of fundamental classes under inflation; §10.1 the Brauer sequence
+behavior of fundamental classes under inflation; Layer 10, §10.1 Mathematical interface: the Brauer sequence
 `0 → Br(K) → ⊕_v Br(K_v) → ℚ/ℤ → 0`; Layer 11 the global class formation.
 
 ### From EndoscopicTransferAndUnitaryTraceComparison
