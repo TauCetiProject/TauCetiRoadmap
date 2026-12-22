@@ -375,7 +375,9 @@ the positive square root. Since dim(C^γ) = γ(dim C) is again positive, define 
 For fusion categories C and D over a field, prove dim(C ⊠ D) = dim C · dim D for the Deligne
 product of PivotalSpherical §6.4: up to isomorphism its simple objects are the X ⊠ Y with X simple
 in C and Y simple in D, and |X ⊠ Y|² = |X|² · |Y|² for the squared norms of PivotalSpherical §6.1,
-computed with a_X ⊠ a_Y : X ⊠ Y ≅ X** ⊠ Y**. Prove that ε_γ(C) depends only on the ℂ-linear
+computed with a_X ⊠ a_Y : X ⊠ Y ≅ X** ⊠ Y**. This product formula belongs with
+PivotalSpherical Layer 6, which defines the global dimension and the Deligne product. Prove that
+ε_γ(C) depends only on the ℂ-linear
 monoidal equivalence class of C, that ε_(δγ)(C) = ε_δ(C^γ) ε_γ(C), and that
 ε_γ(C ⊠ D) = ε_γ(C) ε_γ(D). Prove ε_γ(Z(A)) = 1 for every fusion category A: here
 √(dim Z(A)) = dim A, and γ(dim A) = dim(A^γ) is positive. Deduce that a ℂ-linear braided
