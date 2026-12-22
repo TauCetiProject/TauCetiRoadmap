@@ -8,8 +8,8 @@ Serre-kernel quotient, the universal property on functors and natural
 transformations, and their compatible multilinear and tensor structures.
 No faithful finite-dimensional vector-space functor on C is assumed.
 
-If D is monoidal, C is monoidal with tensor product exact in each
-variable, and F is additive strong monoidal, A(F) is monoidal with
+If D is monoidal with tensor product additive in each variable, C is
+monoidal with tensor product exact in each variable, and F is additive strong monoidal, A(F) is monoidal with
 biexact tensor product. Compatible braidings lift, including their
 inverses and hexagons. Finite-support group gradings and compatible
 natural idempotents also lift. When the realized tensor unit is simple,
@@ -119,6 +119,8 @@ universal property, and prove the module and composition laws by
 uniqueness. Compare with R-linear presheaves. The scalar action must
 preserve all quotient relations.
 
+Source: [Terenzi] Theorem 1.2, which cites [Freyd] Theorem 4.1.
+
 *Needs:* §0.1; Mathlib abelian functor categories, kernels, cokernels,
 images and exactness; the weak-kernel and finite-presentation arguments
 constructed in this section.
@@ -144,7 +146,9 @@ natural isomorphisms. Express uniqueness as the equivalence of the
 appropriate marked functor groupoids, including transformations.
 Prove faithfulness of π when F is faithful, transport under equivalences
 of representations, and idempotence of the universal factorization.
-I is not assumed full.
+I is not assumed full. Source: [Terenzi] Definition 1.8, Proposition 1.10
+and Lemma 1.13 (idempotence); Terenzi credits the factorization to
+Barbieri-Viale and Prest [BVP18, §1.4].
 
 *Needs:* §0.2; Mathlib ObjectProperty.IsSerreClass,
 Abelian.SerreClass.Localization, its abelian quotient and exact-functor
@@ -159,11 +163,13 @@ natural transformations and prove uniqueness with the prescribed
 realizations, identity and composition. Do not assert the lift is
 faithful unless the input and realization hypotheses justify it.
 
-For compatible adjunctions on both levels, lift the units and counits
+For compatible adjunctions on both levels, with both functors C₁⇄C₂
+exact, lift the units and counits
 and prove their triangles; obtain equivalence transport as a special
 case. Construct families of lifts indexed by an additive category,
 including naturality in both the parameter and representation variables.
-This family result is used for multilinear extension.
+This family result is used for multilinear extension. Source: [Terenzi]
+Propositions 2.5 and 3.4, Corollaries 3.8–3.9 and Lemma 3.11.
 
 *Needs:* §§0.2, 1.1; Mathlib natural transformations, adjunctions,
 functor categories and equivalences.
@@ -184,13 +190,15 @@ using generation under kernels/cokernels to prove exactness. Give the
 argument for all finite arities. Do not assume that the category of
 exact functors is abelian, or that an arbitrary additive tensor product
 becomes biexact on its free hull without the realizing multi-exact data.
+Source: [Terenzi] Propositions 4.3 and 4.6.
 
 *Needs:* §§1.1–1.2; Mathlib finite products of categories and exactness
 of functors in one fixed variable.
 
 ### 2.2 Monoidal, braided and linear coherence
 
-Let D be additive monoidal, C abelian monoidal with biexact tensor,
+Let D be additive monoidal with tensor product additive in each variable
+(Mathlib's `MonoidalPreadditive`), C abelian monoidal with biexact tensor,
 and F additive strong monoidal. Apply §2.1 to the product and lift
 the unit, associator and unitors. Prove pentagon and triangle, make
 π and I strong monoidal, and prove the tensor product on A(F) is
@@ -198,10 +206,16 @@ biexact. Give transport under strong monoidal equivalences.
 
 For a compatible braiding on D and C lift both the braiding and its
 inverse using the transformation theorem. Prove naturality and both
-hexagons by faithful realization. Lift symmetry only when it is part
+hexagons by faithful realization, and make π and I braided monoidal
+functors. Lift symmetry only when it is part
 of the input. In the R-linear version, prove the tensor and all
 comparisons are R-linear. Specify which duality maps are supplied by
-an input and which are not; rigidity is not automatic.
+an input and which are not; rigidity is not automatic. Source: [Terenzi]
+Proposition 6.4 and Lemmas 6.8 and 6.10 lift the tensor product and its
+associativity and commutativity constraints, stated there for external
+tensor products; Terenzi does not treat unit constraints, so the unit and
+unitors here are derived from Propositions 3.4 and 4.6. [GRR] Proposition
+5.5 (§5.3) uses this braided lift for one ℤ-graded category.
 
 *Needs:* §§1.1–1.2, 2.1; Mathlib MonoidalCategory, strong monoidal
 functors, NatTrans.IsMonoidal and BraidedCategory.
@@ -210,16 +224,18 @@ functors, NatTrans.IsMonoidal and BraidedCategory.
 
 ### 3.1 Finite-support grading through the factorization
 
-For D=⊕_{g∈G}D_g with zero cross-degree Hom, prove
+For `D = ⊕ g ∈ G, D g` with zero cross-degree Hom, prove
 Ab(D)≃⊕_g Ab(D_g) through its exact universal property.
 Show S_F is componentwise: an object with finite homogeneous support
 is killed precisely when every homogeneous summand is killed.
-Construct A(F)≃⊕_g A(F|_{D_g}) with its finite-support decomposition,
+Construct `A(F) ≃ ⊕ g, A(F|D g)` with its finite-support decomposition,
 degree projections and functoriality. F need not give a grading of C.
 
 If tensor on D adds/multiplies degrees, use biexactness and generation
-to prove the same tensor rule on A(F). Give comparison under group
-homomorphisms and opposites. For G=ℤ retain all nonzero degrees; this
+to prove the same tensor rule on A(F). For a group homomorphism φ:G→H,
+the H-grading of D whose degree h is the finite-support sum of the D g
+with φ(g)=h gives the H-decomposition of A(F) whose degree h is the
+finite-support sum of the `A(F|D g)` with φ(g)=h. For G=ℤ retain all nonzero degrees; this
 construction does not turn an infinite graded category into a finite one.
 
 *Needs:* §§0.2, 1.1, 2.2; Mathlib discrete families, finite biproducts
@@ -227,8 +243,8 @@ and finitely supported functions.
 
 ### 3.2 Compatible natural idempotents
 
-For natural endomorphisms e of id_D and p of id_C with e²=e,
-p²=p and F(e_D)=p_{F(D)}, lift e to id_{A(F)} so that its
+For natural endomorphisms e of `𝟭 D` and p of `𝟭 C` with e²=e,
+p²=p and `F(e D) = p (F D)`, lift e to `𝟭 A(F)` so that its
 realization is p restricted to I. Prove idempotence, naturality,
 uniqueness, splitting, image/kernel decomposition and compatibility
 with the representation transformations of §1.2.
@@ -252,9 +268,13 @@ are determined by their restrictions and marked realization on these
 generators, retaining the hypotheses needed for existence of a lift.
 
 If the realized tensor unit is simple and nonzero, prove the tensor unit
-of A(F) is simple using the faithful exact I. Prove zero-object reflection,
-reflection of monomorphisms, epimorphisms and isomorphisms, and its use
-in checking triangles of actual lifted duality maps. Neither faithfulness
+of A(F) is simple: apply Mathlib's `CategoryTheory.Functor.simple_of_simple_obj`
+to the faithful exact I, with `I(𝟙) ≅ F(𝟙)`. Faithful exact I reflects
+zero objects, monomorphisms and epimorphisms
+(`CategoryTheory.Functor.reflectsMonomorphisms_of_faithful` and its dual)
+and isomorphisms (the balanced-category instance of
+`Mathlib/CategoryTheory/Functor/ReflectsIso/Balanced.lean`); use these in
+checking triangles of actual lifted duality maps. Neither faithfulness
 nor generation implies fullness, semisimplicity or a finite set of simples.
 
 *Needs:* §§0.2, 1.1, 2.2, 3.1–3.2; Mathlib Simple, exact functors
@@ -268,16 +288,19 @@ finite-support gradings and natural idempotents. It reuses the native
 RightFreyd and Serre localization APIs, rather than replacing them.
 
 MotivesAndAlgebraicCycles §5.2 retains its finite-dimensional diagram
-coalgebra realization. A comparison when a finite-vector-space fiber
-is present can use both constructions; the hypothesis is not imposed
-on the general theorem here. No coalgebra or fiber-functor reconstruction
+coalgebra realization. When C is finite-dimensional vector spaces, A(F)
+and that diagram category satisfy the same universal property; their
+comparison is a target of neither roadmap. The fiber-functor hypothesis
+is not imposed on the general theorem here. No coalgebra or fiber-functor reconstruction
 is needed to construct A(F).
 
-Relative braid-tower consumers construct their rectangular categories,
-transparent projectors and duality maps before invoking this library.
-They prove rigidity and identify finite cores afterward. This roadmap
-does not depend on localization necessity, compact reconstruction,
-Godfard semisimplicity, or a fusion classification theorem.
+Consumers such as [GRR] §5 construct their input categories (there, a
+category of rectangular morphisms between tensor powers), the compatible
+natural idempotents of §3.2 and the duality maps before invoking this
+library, and prove rigidity and identify finite cores afterward. This
+roadmap depends on none of their theorems: neither the localization
+conjecture, nor reconstruction of a fusion category from braid
+representations, nor any semisimplicity or fusion classification result.
 
 ## Exact supplier contracts
 
@@ -293,6 +316,10 @@ its abelian structure, calculus of fractions and fully faithful
 whiskering on exact functors. §1.1 supplies the particular kernel class,
 realization and universal marked factorization. Use native additive
 Yoneda, ModuleCat, abelian functor categories and categorical exactness.
+`CategoryTheory.Functor.simple_of_simple_obj`,
+`CategoryTheory.Functor.reflectsMonomorphisms_of_faithful` with its dual,
+and the balanced reflection of isomorphisms supply the reflection
+statements that §3.3 applies to I.
 
 ### Relation to MotivesAndAlgebraicCycles
 
@@ -302,20 +329,24 @@ general theorem here keeps its realizing abelian category arbitrary.
 
 ## References
 
-- Luca Terenzi, *On the functoriality of universal abelian factorizations*,
-  arXiv:2401.13583: Section 1, Theorem 1.2, Definition 1.8 and the
-  universal-factorization proposition; Sections 2–3 for functoriality;
-  Section 4 for multi-exact and tensor lifting. Source labels
-  `thm_A(D)`, `defn:A(beta)`, `prop:A(beta)`, `prop:lift-multiex`,
-  `prop:lift-multinat`, `prop:lift-ETS` and `lem:lift-ac` identify
-  the precise constructions.
-- Peter Freyd, *Representations in abelian categories*, Proceedings
+- [Terenzi] Luca Terenzi, *On the functoriality of universal abelian
+  factorizations*, arXiv:2401.13583v1: Theorem 1.2 (free hull),
+  Definition 1.8, Proposition 1.10 and Lemma 1.13 (Section 1);
+  Propositions 2.5 and 3.4, Corollaries 3.8–3.9 and Lemma 3.11
+  (Sections 2–3, functoriality); Propositions 4.3 and 4.6 (Section 4,
+  multi-exact functors and their transformations); Proposition 6.4 and
+  Lemmas 6.8 and 6.10 (Section 6, external tensor structures and their
+  associativity and commutativity constraints).
+- [BVP18] Luca Barbieri-Viale and Mike Prest, *Definable categories and
+  T-motives*, Rend. Sem. Mat. Univ. Padova 139 (2018), 205–224, §1.4,
+  as cited by Terenzi.
+- [Freyd] Peter Freyd, *Representations in abelian categories*, Proceedings
   of the 1965 La Jolla conference, published 1966, pp. 95–120,
   Theorem 4.1, the free abelian category construction used by Terenzi.
 - Sebastian Posur, *A constructive approach to Freyd categories*,
-  the reference for Mathlib's right-homotopy presentation model.
-- Galindo, Rowell and Ruan, *A proof of the localization conjecture
-  for braided fusion categories*, arXiv:2611.27972v2, Section 5,
+  arXiv:1712.03492, the reference for Mathlib's right-homotopy
+  presentation model.
+- [GRR] Galindo, Rowell and Ruan, *A proof of the localization conjecture
+  for braided fusion categories*, arXiv:2611.27972v2, §5.3, Proposition 5.5:
   rectangular morphisms and universal abelian factorization.
 
-Prepared aided by Muse Spark and Codex.
