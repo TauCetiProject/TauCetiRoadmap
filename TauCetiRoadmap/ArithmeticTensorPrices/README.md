@@ -616,7 +616,7 @@ Let K be a field, |·| an absolute value on K, which may be archimedean, λ > 0 
 - F(T₁ + ⋯ + T_m) = soft_(W(S)+λ/2)(F(T₁), …, F(T_m)) for every block family T₁, …, T_m on every nonempty finite S ⊆ X (8.2);
 - moving a leg of dimension q from a site a to a site b raises F by at most W({a, b})·log₂ q.
 
-The scale λ is kept apart from |·| because |·|^λ need not be an absolute value when |·| is archimedean and λ > 1. Even for a nonarchimedean |·| this is not the notion of a local price for |·|^λ (8.4): the Euclidean norms replace the maximum of the entries, and the width of the direct-sum law is raised by λ/2. In the last law the moved leg is not paid for through a wire, as in 9.2(c): contracting with the covector that equates two indices has operator norm at most √q for the Euclidean norms, by the triangle inequality and the Cauchy–Schwarz inequality (the identity matrix attains √q over ℝ or ℂ with the usual absolute value; for q ≥ 1 and a nonarchimedean |·| the norm is 1), and E_ab(q) has value (W({a, b}) + λ/2)·log₂ q here, so that route bounds the move only by (W({a, b}) + λ)·log₂ q. No published source is cited; OAI26lib (folder lean/OAI/NumberTheory/HeckeWeil/T, file Defs.lean) has the laws of prices with an archimedean flag, as context only.
+The scale λ is kept apart from |·| because |·|^λ need not be an absolute value when |·| is archimedean and λ > 1. Even for a nonarchimedean |·| this is not the notion of a local price for |·|^λ (8.4): the Euclidean norms replace the maximum of the entries, and the width of the direct-sum law is raised by λ/2. In the last law the moved leg is not paid for through a wire, as in 9.2(c): contracting with the covector that equates two indices has operator norm at most √q for the Euclidean norms, by the triangle inequality and the Cauchy–Schwarz inequality (the identity matrix attains √q over ℝ or ℂ with the usual absolute value; for q ≥ 1 and a nonarchimedean |·| the norm is 1), and E_ab(q) has value (W({a, b}) + λ/2)·log₂ q here, so that route bounds the move only by (W({a, b}) + λ)·log₂ q. Locator: ACT Theorem A.1 (2) (p. 6), the functionals at an infinite place of a number field, with W the mean-width diversity of the plane and natural logarithms; the form for every absolute value, set of sites and width function is stated here. OAI26lib (folder lean/OAI/NumberTheory/HeckeWeil/T, file Defs.lean) has the laws of prices with an archimedean flag, as context only.
 
 *Needs:* 8.1, 8.2, 8.4; SpectralPointsOfPlacedTensors §§1.1 and 1.3; Mathlib `AbsoluteValue`.
 
@@ -640,7 +640,7 @@ Routes: (a) put y_i = c_i(w)/w, which tends to 0. By convexity of t ↦ 2^t (Mat
 
 - *Large width.* For q = (1/2, 1/2) and constant c = (0, 2), the left side of (a) is ≈ 1.003466 at w = 100 and ≈ 1.000347 at w = 1000, tending to 1 = Σ_i q_i·c_i. Without the weights q, w·log₂(1 + 2^(2/w)) ≥ w, which tends to ∞.
 - *Countable.* For c_i = −i (i ≥ 0) and w = 1, v = 2 and w·log₂ v = 1. The subfamily {0, …, 9} gives log₂(2 − 2^(−9)) ≈ 0.998590.
-- *The empty family.* For I = ∅ and w = 1, v = 0 and the supremum is soft₁ of the empty family, −∞. The expression w·log₂ v is undefined there, and Mathlib's convention log₂ 0 = 0 would give 0; this is why I is nonempty.
+- *The empty family.* For I = ∅ and w = 1, v = 0 and the supremum is soft₁ of the empty family, −∞. The real expression w·log₂ v is undefined there, and Mathlib's convention log₂ 0 = 0 would give 0; this is why I is nonempty.
 
 ### Examples
 
@@ -648,7 +648,7 @@ soft_w on two entries; diagonal tensors and diagonal matrices as block families;
 
 ### Dependencies
 
-8.1 uses Mathlib's `WithBot` and real logarithms, and the Tau Ceti soft maximum with its two bounds and the shift identity. 8.2 uses SpectralPointsOfPlacedTensors 1.3. 8.3 uses 8.2 and the Tau Ceti valuation subring of a nonarchimedean absolute value. 8.4 uses 8.1–8.3 and AsymptoticSpectra 3.2. 8.5 uses 8.4 and SpectralPointsOfPlacedTensors 8.1.
+8.1 uses Mathlib's `WithBot` and real logarithms, and the Tau Ceti soft maximum with its two bounds and the shift identity. 8.2 uses SpectralPointsOfPlacedTensors 1.3. 8.3 uses 8.2 and the Tau Ceti valuation subring of a nonarchimedean absolute value. 8.4 uses 8.1–8.3 and AsymptoticSpectra 3.2. 8.5 uses 8.4 and SpectralPointsOfPlacedTensors 8.1. 8.6 uses 8.1, 8.2, 8.4, SpectralPointsOfPlacedTensors 1.1 and 1.3, and Mathlib's absolute values. 8.7 uses 8.1, and Mathlib's convexity of the exponential with Jensen's inequality, the bounds ln z ≤ z − 1 and |e^t − 1 − t| ≤ t² for |t| ≤ 1, and least upper bounds of sums.
 
 ## Layer 9: Laws of local prices
 
@@ -924,6 +924,8 @@ The scalar 30 over ℚ; diag(1, 3) at v = 3, with its cut sample; identity matri
 
 ArithmeticTensorPricesPartII continues this roadmap: it uses every layer, geometric prices on ℝ² and the predicates of Layer 11 at their natural rates.
 
+ArithmeticTensorProductFormula uses 8.1–8.7 and 9.1–9.2: its 2.5 reads the archimedean local prices of 8.6, and its 7.4 reads 8.7 in nats.
+
 Existing roadmaps could cite results here:
 
 - GeometryOfNumbersAndQuadraticArithmetic 4.4: 1.2 for subgroups that are not lattices, and 2.5;
@@ -976,6 +978,7 @@ Stated elsewhere and used here, not restated:
 - `LinearAlgebra/Matrix/Kronecker.lean`: `Matrix.det_kronecker`, used in 4.2 and 11.2.
 - `LinearAlgebra/Matrix/Determinant/Basic.lean`: `Matrix.detRowAlternating`; `LinearAlgebra/Alternating/Basic.lean`: `AlternatingMap.map_add_univ`; used in 3.2 and 11.2.
 - `RingTheory/DedekindDomain/AdicValuation/Completion.lean`: `IsDedekindDomain.HeightOneSpectrum.adicCompletion`, normed in `NumberTheory/NumberField/Completion/FinitePlace.lean` by the normalised absolute value (`NumberField.FinitePlace.norm_def`); `NumberTheory/NumberField/Completion/InfinitePlace.lean`: `NumberField.InfinitePlace.Completion`; `NumberTheory/NumberField/InfinitePlace/Basic.lean`: `NumberField.InfinitePlace.mult`; `NumberTheory/NumberField/Discriminant/Defs.lean`: `NumberField.discr`; used in the Lean form of 2.5.
+- `Analysis/Convex/SpecificFunctions/Basic.lean`: `convexOn_exp`; `Analysis/Convex/Jensen.lean`: `ConvexOn.map_sum_le`; `Analysis/SpecialFunctions/Log/Basic.lean`: `Real.log_le_sub_one_of_pos`; `Analysis/Complex/Exponential.lean`: `Real.abs_exp_sub_one_sub_id_le`; `Topology/Algebra/InfiniteSum/Order.lean`: `isLUB_hasSum`; used in 8.7.
 - `AbsoluteValue`, `AbsoluteValue.trivial`, `IsNonarchimedean`, `GaussianInt`, `WithBot`, `Real.logb`, `LinearMap.singularValues`, `npowRec`.
 
 ### From Tau Ceti
@@ -993,7 +996,7 @@ Stated elsewhere and used here, not restated:
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
 
-- 1.1: grouping along maps of party types, and flattenings and flattening ranks of grouped tensors, used in the Conventions, 3.4 and 12.1.
+- 1.1: grouping along maps of party types, and flattenings and flattening ranks of grouped tensors, used in the Conventions, 3.4 and 12.1. Also used in 8.6.
 - 1.2: labels Δ_S(q), wires E_ab(q), their flattening ranks, Δ_S(q) ≤ Δ_S′(q) and E_ac(q) ≤ E_ab(q) ⊗ E_bc(q), used in 3.4, 9.2 and 9.3.
 - 1.3: placed tensors, grouped tensors, products and powers, used in Layers 7–12.
 - 1.4: the restriction calculus, with moving a leg (b) and ordinary sums (c), used in 4.1 and 9.2.
@@ -1035,7 +1038,7 @@ Stated elsewhere and used here, not restated:
 
 - [ATG] OpenAI, *Arithmetic tensor geometry*, December 11, 2026 edition, in the authors' repository openai/math; not peer reviewed. Printed page numbers.
 - [ACT] OpenAI, *Adelic comparison for tensors and Hodge filtrations*, December 11, 2026 edition, in the same repository; not peer reviewed. Printed page numbers; natural logarithms.
-- [OAI26lib] OpenAI, the formal library of the same repository (folders lean/OAI/NumberTheory/Transcendence/Arith, …/Tensor/Robust, …/Tensor/Dual, …/Tensor/Diagonal, lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price and lean/OAI/NumberTheory/ABC/Cost); machine-written, context only.
+- [OAI26lib] OpenAI, the formal library of the same repository (folders lean/OAI/NumberTheory/Transcendence/Arith, …/Tensor/Robust, …/Tensor/Dual, …/Tensor/Diagonal, lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price and lean/OAI/NumberTheory/ABC/Cost); machine-written, context only. For 8.6 also its folder lean/OAI/NumberTheory/HeckeWeil.
 - [Ban93] W. Banaszczyk, *New bounds in some transference theorems in the geometry of numbers*, Math. Ann. 296 (1993), 625–635; background only.
 - [Weil1974] A. Weil, *Basic Number Theory*, third edition, Springer, 1974, Chapter IV, §2; background only.
 - [Cassels1967] J. W. S. Cassels, *Global fields*, Chapter II of J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Academic Press, 1967, §§13–15; background only.
