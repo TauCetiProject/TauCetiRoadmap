@@ -290,8 +290,9 @@ complete reducibility and simple classification over `ℂ` as the comparison cas
 - In `V(1) ⊗ V(1)` for `U_q(sl₂)`, `u₊ ⊗ u₋ = a w + b f(u₊ ⊗ u₊)` with the highest vector
   `w = u₊ ⊗ u₋ − q u₋ ⊗ u₊`, `a = (1 + q²)⁻¹`, `b = q(1 + q²)⁻¹`; this is its string decomposition.
 - A non-example, in characteristic different from two: for a nontrivial character `σ : Y → {±1}`,
-  the module `k` with `Eᵢ, Fᵢ` acting by `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) is
-  integrable in Kashiwara's sense but not of type 1, so it is not in `O_int`.
+  the module `k` with `Eᵢ, Fᵢ` acting by `0` and `K_y` by `σ(y)` (Banff §1.4, `V₋`, for `Y = ℤh`) has
+  `Eᵢ` and `Fᵢ` acting locally nilpotently but is not of type 1. So it is neither integrable nor in
+  `O_int`.
 
 ### 1.2 The modules `V(λ)`
 
@@ -407,9 +408,9 @@ QuantumEnvelopingAlgebras 2.3; finite type for the classification.
 
 - Simply connected `A₁` (`Y = ℤh`): `σ(h) = −1` gives `k_σ ⊗ V(l)`, Banff's `V(l) ⊗ V₋`, on which
   `K` acts with eigenvalues `−q^k` (Banff Remark 1.3).
-- Adjoint `A₁` (`Y = ℤϖ`, `h = 2ϖ`): `σ(ϖ) = −1` has `σ(h) = 1`, so `Kᵢ = K_h` acts on
-  `k_σ ⊗ V(λ)` exactly as on `V(λ)` and only `K_ϖ` sees the sign; a definition of signs on the
-  coroot lattice alone misses this module.
+- Adjoint `A₁` (`Y = ℤϖ`, `h = 2ϖ`), in characteristic different from two: `σ(ϖ) = −1` has
+  `σ(h) = 1`, so `Kᵢ = K_h` acts on `k_σ ⊗ V(λ)` exactly as on `V(λ)` and only `K_ϖ` sees the sign;
+  a definition of signs on the coroot lattice alone misses this module.
 - `τ_σ` respects the commutator relation for `σ(h) = −1` in `A₁`:
   `[−E, F] = −(K − K⁻¹)/(q − q⁻¹) = (τ(K) − τ(K)⁻¹)/(q − q⁻¹)`.
 

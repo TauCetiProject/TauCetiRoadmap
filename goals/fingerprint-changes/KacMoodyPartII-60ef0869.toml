@@ -1,7 +1,7 @@
 [[section]]
 key = "KacMoodyPartII.1.5"
 from_fp = "7375c23deeae"
-to_fp = "7fc9f00ac11d"
+to_fp = "b6808154d196"
 fp_rule = 1
 kind = "editorial"
 note = "in characteristic two the sign of a signed module is not determined, so only the trivial sign is taken; the other cases are unchanged"
@@ -9,7 +9,7 @@ note = "in characteristic two the sign of a signed module is not determined, so 
 [[section]]
 key = "KacMoodyPartII.1.1"
 from_fp = "7dbabbc734ba"
-to_fp = "340b09ada2d7"
+to_fp = "80093a0738c6"
 fp_rule = 1
 kind = "editorial"
-note = "the non-example with a nontrivial sign is stated for characteristic different from two; in characteristic two that module is the trivial one"
+note = "the non-example with a nontrivial sign is stated for characteristic different from two, where the module is not of type 1 and so not integrable; in characteristic two it is the trivial one"
