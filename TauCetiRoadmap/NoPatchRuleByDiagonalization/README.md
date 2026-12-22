@@ -272,13 +272,13 @@ Comparison. ArithmeticTensorPricesPartII §8.1 puts the bound on the weights, in
 
 Locator: OAI26lib, D/PatchLocal.lean (LocalRule, LocalRule.Small, Map.Matched, Map.partition) and D/PatchSpec.lean (Patch.Piece, Patch.Piece.Bounds, Patch.CanExpand, PatchRule). Lean: `LocalRule` with `LocalRule.Small`, `PortMap.partitionFunction`, `Piece` with `Piece.value`, and `PatchRule`.
 
-*Needs:* 1.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §§2.1 and 2.3; Mathlib `Filter.atTop`, `finsum`, `finprod`.
+*Needs:* 1.1, 2.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §§2.1 and 2.3; Mathlib `Filter.atTop`, `finsum`, `finprod`.
 
 Route detail: in full; the instances are the substitutions of 1.1.
 
 **Checks.**
 
-- *Every value of the legs.* Z(x) is defined at every x ∈ (ℕ²)^s, also where a number of some x_i is at least 2^w; there Z(x) = 0, as no state of a rule small at width w carries it, and the expansion is asked there too, of pieces whose rules may be wider. The masks of PlanarPricesInPositiveCharacteristic §2.3(f) are what make it hold.
+- *Every value of the legs.* Z(x) is defined at every x ∈ (ℕ²)^s, also where a number of some x_i is at least 2^w; there Z(x) = 0, as no state of a rule small at width w carries it, and the expansion is asked there too, of pieces whose rules may be wider. Where the rule is derived, in PlanarPricesInPositiveCharacteristic §3.2 from an exact resolution and in ArithmeticTensorPricesPartII §8.1(b) from the crossing rule, the pieces are masked along their legs at width w (PlanarPricesInPositiveCharacteristic §2.3(f)), so that their partition functions vanish at these values too and the expansion holds there.
 - *The window modulo m.* Modulo m every e_j is 0, and for w ≥ 1, (−L + M)w < 0 < Hw since L > 2M > M and H > 2M > 0: the pieces modulo m have rules small at width 1000w. At w = 0 the window is empty, but then both widths are 0.
 - *Why s > 0.* A patch of one vertex, four stubs and one state of weight −1 with the message (0, 0) at every port has closed partition function −1. Pieces for 0 legs have no vertex and partition function 1, so −1 = Σ_j 2^(e_j)·1 is impossible: in the dyadic reading the rule with s = 0 allowed would be false. Modulo m the clause s > 0 is inherited, not forced: the empty map (2.1(c)) with exponent 0 is a piece for 0 legs, and a closed partition function Z is congruent to the sum of r such pieces, r < m being the least nonnegative residue of Z, with r ≤ 2^(2w) for all large w; for this patch r = m − 1.
 - *A rule that is not small.* One vertex with four stubs and one state of weight 2, with the message (0, 0) at every port, is a patch of local rules here, with closed partition function 2. Its rule is small at no width, as 2 ∉ {−1, 0, 1}, and it is not a rule of ArithmeticTensorPricesPartII §8.1, whose rules have weights in {−1, 0, 1}; the patch rule does not see it.
@@ -367,7 +367,7 @@ Host values with pin counts (0, 1) in the two readings at modulus 2; the empty m
 
 ### Dependencies
 
-3.1 uses 1.1, 1.3, 1.4, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.1 and Mathlib. 3.2 uses 1.1, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §§2.1 and 2.3 and Mathlib. 3.3 uses 2.1, 3.2, ArithmeticTensorPricesPartII §8.1 and Mathlib. 3.4 uses 1.1, 1.2, 1.3, 2.1, 3.2, 3.3, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.1. 3.5 uses 1.1, 1.3, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib.
+3.1 uses 1.1, 1.3, 1.4, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.1 and Mathlib. 3.2 uses 1.1, 2.1, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §§2.1 and 2.3 and Mathlib. 3.3 uses 2.1, 3.2, ArithmeticTensorPricesPartII §8.1 and Mathlib. 3.4 uses 1.1, 1.2, 1.3, 2.1, 3.2, 3.3, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.1. 3.5 uses 1.1, 1.3, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib.
 
 ## Layer 4: The named statements
 
@@ -387,7 +387,7 @@ The seven classes are the statements (a)–(g) of PlanarPricesInPositiveCharacte
 
 Locator: OAI26lib, D/DiskSpec.lean (HasOpenLift, SparseGenus, PanelCert, HasPanelCert), D/SeparatorSpec.lean (Cut, SepScheme, HasSeparator, NameScheme, SumScheme, HasNames), D/SeparatorGraded.lean (budgets, grades, Numeric) and D/MesoSpec.lean (HasMeso); the library proves them in D/DiskRouting.lean, D/SeparatorTree.lean, D/DiskPanel.lean (taking (NS)), D/SeparatorConstruction.lean, D/SeparatorNumeric.lean and D/SeparatorMeso.lean (taking (GA)).
 
-*Needs:* 1.4, 2.3; PlanarPricesInPositiveCharacteristic §2.2; ArithmeticTensorPricesPartII §8.1.
+*Needs:* 1.4, 2.1, 2.3; PlanarPricesInPositiveCharacteristic §2.2; ArithmeticTensorPricesPartII §8.1.
 
 Route detail: named statements; their statements are those of the cited section.
 
@@ -454,7 +454,7 @@ The budget f(n) = B(10^24·32^n); the caps of types A and B; the classes taken b
 
 ### Dependencies
 
-4.1 uses 1.4, 2.3, PlanarPricesInPositiveCharacteristic §2.2 and ArithmeticTensorPricesPartII §8.1. 4.2 uses 1.2, 1.4, 3.1, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. 4.3 uses 3.2, 3.4, 4.1, 4.2, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §§2.2 and 2.4.
+4.1 uses 1.4, 2.1, 2.3, PlanarPricesInPositiveCharacteristic §2.2 and ArithmeticTensorPricesPartII §8.1. 4.2 uses 1.2, 1.4, 3.1, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. 4.3 uses 3.2, 3.4, 4.1, 4.2, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §§2.2 and 2.4.
 
 ## Layer 5: The failure of the patch rule
 
