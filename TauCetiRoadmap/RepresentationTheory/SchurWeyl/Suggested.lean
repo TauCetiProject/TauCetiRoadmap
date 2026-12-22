@@ -14,6 +14,12 @@ import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
 import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower
+import TauCeti.Algebra.BrauerAlgebra.Basic
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Action
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Action
+import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.ShapeSpace
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra
+import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
 
 /-!
 # Representations of the symmetric group, Specht modules, and Schur–Weyl duality: target signatures
@@ -23,17 +29,21 @@ theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together wi
 definitions those statements need.
 
 Stated here: the Specht sign-transpose isomorphism `S^λ ⊗ sgn ≅ S^{λᵗ}` with its character form and
-the Specht self-duality and the induced and Kronecker transpose comparisons (Layer 4); the Littlewood–Richardson rule with the coefficient defined by
-ballot tableaux, the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
+the Specht self-duality and the induced and Kronecker transpose comparisons (Layer 4); the Littlewood–Richardson rule in every finite alphabet with the
+coefficient counted by Tau Ceti's Littlewood–Richardson tableaux and its form in the stable ring `Λ_R` (§7.10), the finite Frobenius power-sum/Schur formulas in both directions and the cycle-type formula,
 the character-side Murnaghan–Nakayama rule, the Hall form on the finite-variable
 symmetric polynomials with its power-sum normalisation and the isometry property of the native
 Frobenius characteristic, the integral matrix Newton recurrence and the finite power-sum basis
 (Layer 7); the simultaneous `Sₙ × GLₔ` decomposition of the tensor power and the
 balanced-tensor presentation of each Schur functor
-(Layer 8); the orthogonal first fundamental theorem over infinite fields of characteristic different from
-two and the complex reverse centralizer, the harmonic
-tensors and the orthogonal shape spaces `E_λ` with their nonvanishing criterion, irreducibility and
-the harmonic decomposition (Layer 9); the multilinear trace functions as traces of permutations,
+(Layer 8); the coefficient change of the Brauer algebra and its scalar-extension isomorphism, the
+generation of the image of the orthogonal Brauer action by the permutations and all cup-caps,
+the orthogonal first fundamental theorem over infinite fields of characteristic different from
+two and the complex reverse centralizer, the symplectic first fundamental theorem over infinite
+fields, the semisimplicity of `B_k(δ)` for integers `|δ| ≥ 2k − 2` and the nonsemisimplicity of
+`B₃(−2)`, the nonvanishing
+criterion and irreducibility of Tau Ceti's orthogonal shape spaces `E_λ` and the decomposition of
+Tau Ceti's harmonic tensors (Layer 9); the multilinear trace functions as traces of permutations,
 the kernel of `K[S_N] → End((Kⁿ)^{⊗N})`, the vanishing of equivariant maps between different
 tensor powers, the first and second fundamental theorems for tuples of matrices in characteristic
 zero, the equality of the `SL_n` and `GL_n` invariants, the trace generation of the invariants of
@@ -47,17 +57,34 @@ action on `𝔰𝔩_n`, the invariants of quiver representations by traces (Le B
 characteristic coefficients (Donkin) of oriented cycles, the matrix semi-invariants as
 determinants, and the matrix invariants of the orthogonal and symplectic groups (Layer 10).
 
-Not statable at the pins, and therefore not stated: the stable ring `Λ_R` with its Hall form,
-`ω`, the free elementary generators and the stable Frobenius characteristic (no inverse-limit
-carrier of symmetric functions exists at the pins); the stable induction compatibility
-`ch(Ind(f ⊠ g)) = ch(f) ch(g)` (its target is that same missing stable ring); the RSK bijection as an equivalence and its compatibility with evacuation (no carrier
-links `TauCeti.rowInsert` on row lists to `TauCeti.StandardYoungTableau`); the Brauer algebra
-`B_k(δ)`, its loop rule, its semisimplicity for `|δ| ≥ 2k − 2`, the nonsemisimplicity of `B₃(−2)`,
-its cell modules and the trace filtration (no Brauer-algebra carrier exists; only the diagram
-combinatorics and the orthogonal and symplectic generator actions do); the symplectic first
-fundamental theorem, the symplectic harmonic classification `ℓ(λ) ≤ l` and the symplectic
-multiplicity spaces (only the two-strand `TauCeti.symplecticCupCap` exists, no cup-cap at an
-arbitrary pair of slots). Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
+The skew tableaux, their reading word, the ballot condition and the Littlewood–Richardson tableaux
+of §§7.1–7.2, and the rule on the diagram-indexed Schur polynomials in `d` variables, are not
+restated: the pinned Tau Ceti defines them (`TauCeti.SkewSemistandardYoungTableau`,
+`TauCeti.SkewSemistandardYoungTableau.readingWord`, `List.IsLatticeWord`, `TauCeti.LRTableau`) and
+proves the rule (`TauCeti.diagramSchurPoly_mul_diagramSchurPoly_eq_sum_natCard_lrTableau`).
+
+The stable ring `Λ_R` of §7.5 with its Hall form, `ω` and free elementary generators, the stable
+Frobenius characteristic of §7.6 and the RSK equivalence for permutations of §7.2 are not
+restated: the pinned Tau Ceti defines them (`TauCeti.SymmetricFunction`, with `hallInner`, `omega`
+and `esymmAlgEquiv` in its namespace, `TauCeti.stableFrobeniusCharacteristic` and `TauCeti.rsk`)
+and proves `ω(e_r) = h_r`, `ω(s_λ) = s_(λᵗ)`, the orthonormality of the Schur functions and
+`ch(χ^λ) = s_λ`. The stable induction compatibility `ch(Ind(f ⊠ g)) = ch(f) ch(g)` of §7.6 is not
+stated separately: it follows at once from the pinned finite form
+`TauCeti.frobeniusCharacteristic_inductionProduct` in `d ≥ n + m` variables, where projection in
+degree `n + m` is injective.
+
+Not statable at the pins, and therefore not stated: the compatibility of RSK with evacuation of
+§§7.2 and 7.11 (the pins have the transpose `TauCeti.StandardYoungTableau.transpose` but no
+evacuation of tableaux). The Brauer algebra `TauCeti.BrauerAlgebra`, its loop rule, generation,
+diagram ideals, discriminant and generic semisimplicity, its orthogonal and symplectic actions
+`TauCeti.brauerActionOrth` and `TauCeti.brauerActionSymp`, the orthogonal invariant-tensor bridge,
+the orthogonal trace filtration, the harmonic tensors (`TauCeti.harmonicTensors`,
+`TauCeti.harmonicTensorsSubrep`) with their stability under both actions, the orthogonal shape
+spaces `TauCeti.YoungTableau.orthShapeSpace` and the admissibility `TauCeti.OrthAdmissible` are not
+restated: the pinned Tau Ceti defines and proves them.
+The cell modules, cup expansions and multiplicity spaces of §§9.6–9.7, Rui's criterion and the
+symplectic harmonic classification `ℓ(λ) ≤ l` are specified in the README and not prototyped here.
+Of Layer 10, the invariants of `GL_n^g` (§10.6) are not stated: the
 conjugation action on the determinant localization has no carrier at the pins. Nor are Zubkov's
 relations (no carrier for the symbolic ring `N_σ`), the relations for `O_n` of §10.13 item 2 (no
 carrier for its symbolic ring `N_σ` or for Lopatin's elements `σ_(t,r)`), the determinantal
@@ -135,67 +162,17 @@ theorem nonempty_kronecker_single_transpose_iso {n : ℕ} (lam mu : n.Partition)
 
 /-! ## Layer 7: Littlewood–Richardson, Murnaghan–Nakayama and the Hall form -/
 
-/-- The cells of the skew shape `outer / inner`. -/
-def skewCells (inner outer : YoungDiagram) : Finset (ℕ × ℕ) := outer.cells \ inner.cells
-
-/-- The Littlewood–Richardson reading order of the skew cells: rows from the top down, each row from
-right to left. -/
-noncomputable def skewReadingCells (inner outer : YoungDiagram) : List (ℕ × ℕ) :=
-  (skewCells inner outer).toList.mergeSort fun p q =>
-    decide (p.1 < q.1 ∨ (p.1 = q.1 ∧ q.2 ≤ p.2))
-
-/-- **The ballot (lattice-word) condition** on a word in the letters `0, 1, 2, …`: every prefix
-contains at least as many letters `k` as letters `k + 1`. -/
-def IsBallotWord (w : List ℕ) : Prop :=
-  ∀ t k : ℕ, ((w.take t).count (k + 1)) ≤ ((w.take t).count k)
-
-/-- **A semistandard skew tableau** of shape `outer / inner`: an entry function on the cells of the
-plane that vanishes outside the skew cells, weakly increases along rows and strictly increases down
-columns of the skew shape. -/
-structure SkewSemistandardYoungTableau (inner outer : YoungDiagram) where
-  inner_le_outer : inner ≤ outer
-  entry : ℕ × ℕ → ℕ
-  zero_outside : ∀ p, p ∉ skewCells inner outer → entry p = 0
-  row_weak : ∀ p ∈ skewCells inner outer, ∀ q ∈ skewCells inner outer,
-    p.1 = q.1 → p.2 < q.2 → entry p ≤ entry q
-  col_strict : ∀ p ∈ skewCells inner outer, ∀ q ∈ skewCells inner outer,
-    p.2 = q.2 → p.1 < q.1 → entry p < entry q
-
-/-- The content of a skew tableau: the number of skew cells carrying each letter. -/
-noncomputable def skewContent {inner outer : YoungDiagram}
-    (T : SkewSemistandardYoungTableau inner outer) : ℕ →₀ ℕ :=
-  ((skewCells inner outer).val.map T.entry).toFinsupp
-
-/-- **Littlewood–Richardson tableaux** of shape `outer / inner` and content `content`: the skew
-semistandard tableaux whose letter `k` occurs `content.rowLen k` times and whose reading word is a
-ballot word. -/
-abbrev LRTableau (inner outer content : YoungDiagram) :=
-  {T : SkewSemistandardYoungTableau inner outer //
-    (∀ k, skewContent T k = content.rowLen k) ∧
-      IsBallotWord ((skewReadingCells inner outer).map T.entry)}
-
-/-- **The Littlewood–Richardson coefficient** `c^κ_{μ,ν}`, the number of Littlewood–Richardson
-tableaux of shape `κ / μ` and content `ν`. -/
-noncomputable def lrCoefficient (μ ν κ : YoungDiagram) : ℕ :=
-  Nat.card (LRTableau μ κ ν)
-
 /-- **The Littlewood–Richardson rule** `s_μ · s_ν = ∑_κ c^κ_{μ,ν} s_κ`, in every finite alphabet and
-over every commutative semiring (Macdonald I.9, (9.2); Fulton, *Young Tableaux*, §5.1,
+over every commutative semiring, where `c^κ_{μ,ν}` is the number of Tau Ceti's Littlewood–Richardson
+tableaux of shape `κ / μ` and content `ν` (Macdonald I.9, (9.2); Fulton, *Young Tableaux*, §5.1,
 Corollary 2). -/
 theorem littlewoodRichardson (σ R : Type*) [Fintype σ] [CommSemiring R]
     {n m : ℕ} (μ : n.Partition) (ν : m.Partition) :
     TauCeti.schurPoly σ R μ * TauCeti.schurPoly σ R ν =
       ∑ κ : (n + m).Partition,
-        (lrCoefficient (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (YoungDiagram.ofPartition κ) : R) •
+        Nat.card (TauCeti.LRTableau (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition κ)
+            (YoungDiagram.ofPartition ν)) •
           TauCeti.schurPoly σ R κ := by sorry
-
-/-- The Littlewood–Richardson rule on the diagram-indexed Schur polynomials. -/
-theorem diagramLittlewoodRichardson (d : ℕ) (R : Type*) [CommSemiring R]
-    (μ ν : YoungDiagram) :
-    TauCeti.diagramSchurPoly d R μ * TauCeti.diagramSchurPoly d R ν =
-      ∑ κ : (μ.card + ν.card).Partition,
-        (lrCoefficient μ ν (YoungDiagram.ofPartition κ) : R) •
-          TauCeti.diagramSchurPoly d R (YoungDiagram.ofPartition κ) := by sorry
 
 /-- The integral finite Frobenius formula: a power-sum product expands in Schur polynomials
 with the integer Specht character values as coefficients, over every commutative ring and
@@ -275,6 +252,21 @@ theorem finitePowerSumBasis (d r : ℕ) (h : r ≤ d) :
     LinearIndependent ℚ (fun mu : r.Partition => MvPolynomial.psumPart (Fin d) ℚ mu) ∧
       Submodule.span ℚ (Set.range fun mu : r.Partition => MvPolynomial.psumPart (Fin d) ℚ mu) =
         TauCeti.symmetricHomogeneousSubmodule (Fin d) ℚ r := sorry
+
+/-- **The Littlewood–Richardson rule in the stable ring** `Λ_R = TauCeti.SymmetricFunction R`:
+`s_μ s_ν = ∑_{κ ⊢ n+m} c^κ_{μ,ν} s_κ`, where `s_λ` is the stable Schur function and `c^κ_{μ,ν}` is
+the number of Tau Ceti's Littlewood–Richardson tableaux of shape `κ / μ` and content `ν`. -/
+theorem stableLittlewoodRichardson (R : Type*) [CommRing R] {n m : ℕ}
+    (μ : n.Partition) (ν : m.Partition) :
+    (DirectSum.of (fun k => TauCeti.stableSymmetricSubmodule R k) n (TauCeti.stableSchur R μ) *
+        DirectSum.of (fun k => TauCeti.stableSymmetricSubmodule R k) m (TauCeti.stableSchur R ν) :
+        TauCeti.SymmetricFunction R) =
+      ∑ κ : (n + m).Partition,
+        Nat.card (TauCeti.LRTableau (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition κ)
+            (YoungDiagram.ofPartition ν)) •
+          DirectSum.of (fun k => TauCeti.stableSymmetricSubmodule R k) (n + m)
+            (TauCeti.stableSchur R κ) := by
+  sorry
 
 /-! ## Layer 8: Schur–Weyl duality -/
 
@@ -359,86 +351,98 @@ theorem centralizer_adjoin_brauerGenerators_eq_adjoin_orthAction (n k : ℕ) :
       = Algebra.adjoin ℂ (Set.range fun g : Matrix.orthogonalGroup (Fin n) ℂ => orthAction ℂ n k g) :=
   sorry
 
-/-- **The harmonic (traceless) tensors** `H^k ⊆ V^{⊗k}`: the common kernel of the contractions of two
-distinct slots against the dot product. The cup is injective for `n ≥ 1`, so the kernel of the
-cup-cap `e_{ab}` is the kernel of the contraction at `(a, b)`; for `n = 0` every positive tensor power is zero, while the empty tensor power is `ℂ`.
-For `k ≤ 1` the intersection is empty and `H^k = V^{⊗k}`. -/
-noncomputable def harmonicTensors (n k : ℕ) : Submodule ℂ (⨂[ℂ] (_ : Fin k), (Fin n → ℂ)) :=
-  ⨅ (a : Fin k) (b : Fin k) (_ : a ≠ b), LinearMap.ker (TauCeti.orthogonalCupCapAt ℂ n k a b)
+/-- **Coefficient change of the Brauer algebra**: apply a ring homomorphism `f : R →+* S` to the
+coefficients in the diagram basis, landing in the Brauer algebra at the loop value `f δ`. -/
+noncomputable def BrauerAlgebra.mapCoeff {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (f : R →+* S) {δ : R} {k : ℕ} (x : TauCeti.BrauerAlgebra R δ k) :
+    TauCeti.BrauerAlgebra S (f δ) k :=
+  TauCeti.BrauerAlgebra.ofCoeff (x.coeff.mapRange f f.map_zero)
 
-/-- The harmonic tensors are stable under `O_n`. -/
-theorem harmonicTensors_orthAction_mem (n k : ℕ) (g : Matrix.orthogonalGroup (Fin n) ℂ)
-    {v : ⨂[ℂ] (_ : Fin k), (Fin n → ℂ)} (hv : v ∈ harmonicTensors n k) :
-    orthAction ℂ n k g v ∈ harmonicTensors n k := sorry
+/-- The coefficient change is multiplicative: the loop rule commutes with `f` because
+`f (δ ^ c) = (f δ) ^ c`. -/
+theorem BrauerAlgebra.mapCoeff_mul {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (f : R →+* S) {δ : R} {k : ℕ} (x y : TauCeti.BrauerAlgebra R δ k) :
+    BrauerAlgebra.mapCoeff f (x * y) = BrauerAlgebra.mapCoeff f x * BrauerAlgebra.mapCoeff f y :=
+  sorry
 
-/-- The harmonic tensors are stable under the permutation action of `S_k`. -/
-theorem harmonicTensors_permTensorAction_mem (n k : ℕ) (σ : Equiv.Perm (Fin k))
-    {v : ⨂[ℂ] (_ : Fin k), (Fin n → ℂ)} (hv : v ∈ harmonicTensors n k) :
-    TauCeti.permTensorAction ℂ n k σ v ∈ harmonicTensors n k := sorry
+/-- **Scalar extension of the Brauer algebra**: `S ⊗_R B_k(δ) ≅ B_k(algebraMap R S δ)` as
+`S`-algebras, sending `1 ⊗ D` to `D` (Doty–Hu, §1, p. 2). -/
+theorem exists_brauerAlgebra_baseChange_algEquiv (R S : Type*) [CommRing R] [CommRing S]
+    [Algebra R S] (δ : R) (k : ℕ) :
+    ∃ e : TensorProduct R S (TauCeti.BrauerAlgebra R δ k) ≃ₐ[S]
+        TauCeti.BrauerAlgebra S (algebraMap R S δ) k,
+      ∀ D : TauCeti.BrauerDiagram k,
+        e ((1 : S) ⊗ₜ[R] TauCeti.BrauerAlgebra.of D) = TauCeti.BrauerAlgebra.of D := sorry
 
-/-- **The orthogonal shape space** `E_λ ⊆ V^{⊗|λ|}` of a partition `λ` and a `λ`-tableau `t`: the
-image of the Young symmetrizer `c_t` acting through the permutation action, intersected with the
-harmonic tensors (Goodman–Wallach, §10.2.1). Another tableau gives an `O_n`-isomorphic space. -/
-noncomputable def orthShapeSpace (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
-    Submodule ℂ (⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)) :=
-  LinearMap.range ((TauCeti.permTensorAction ℂ n (YoungDiagram.ofPartition lam).card).asAlgebraHom
-      (TauCeti.YoungTableau.youngSymmetrizerOver ℂ t)) ⊓
-    harmonicTensors n (YoungDiagram.ofPartition lam).card
+/-- The algebra generated by the permutations and all cup-caps on distinct slots is the image of
+the orthogonal Brauer action (`TauCeti.range_brauerActionOrth_eq_adjoin` uses a single
+cup-cap). -/
+theorem adjoin_brauerGenerators_eq_range_brauerActionOrth (R : Type*) [CommRing R] (n k : ℕ) :
+    Algebra.adjoin R (brauerGenerators R n k) = (TauCeti.brauerActionOrth R n k).range := sorry
 
-/-- **The orthogonal admissibility condition**: the first two columns of `λ` together have at most
-`n` cells, `λᵗ₁ + λᵗ₂ ≤ n`. -/
-def OrthAdmissible {q : ℕ} (n : ℕ) (lam : q.Partition) : Prop :=
-  (YoungDiagram.ofPartition lam).colLen 0 + (YoungDiagram.ofPartition lam).colLen 1 ≤ n
+/-- **The symplectic tensor FFT**: over every infinite field, the commutant of the symplectic group
+on `((Fin l ⊕ Fin l) → K)^{⊗k}` is the image of the Brauer algebra `B_k(−2l)` (Dipper–Doty–Hu,
+Theorem 1.4). -/
+theorem symplectic_centralizer_eq_range_brauerActionSymp
+    (K : Type*) [Field K] [Infinite K] (l k : ℕ) :
+    Subalgebra.centralizer K (Set.range ((TauCeti.stdSymplecticRep K l).tensorPower k))
+      = (TauCeti.brauerActionSymp K l k).range := sorry
 
-/-- The shape space is stable under `O_n`. -/
-theorem orthShapeSpace_orthAction_mem (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) (g : Matrix.orthogonalGroup (Fin n) ℂ)
-    {v : ⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)}
-    (hv : v ∈ orthShapeSpace n lam t) :
-    orthAction ℂ n (YoungDiagram.ofPartition lam).card g v ∈ orthShapeSpace n lam t := sorry
+/-- **Semisimplicity of `B_k(δ)` at large integer loop values**: over `ℂ`, `B_k(δ)` is semisimple for
+every integer `δ` with `2k − 2 ≤ |δ|` (from Rui 2005, Theorem 1.2). -/
+theorem brauerAlgebra_isSemisimpleRing_of_two_mul_sub_two_le_natAbs (k : ℕ) (δ : ℤ)
+    (h : 2 * k - 2 ≤ δ.natAbs) : IsSemisimpleRing (TauCeti.BrauerAlgebra ℂ (δ : ℂ) k) := sorry
 
-/-- **Nonvanishing of `E_λ`**: the shape space is nonzero exactly when `λᵗ₁ + λᵗ₂ ≤ n`
-(Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
-theorem orthShapeSpace_ne_bot_iff (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
-    orthShapeSpace n lam t ≠ ⊥ ↔ OrthAdmissible n lam := sorry
+/-- **`B₃(−2)` is not semisimple**: its `j = 1` cell Gram matrix
+`[[−2, 1, 1], [1, −2, 1], [1, 1, −2]]` is singular. Its image on `(ℂ²)^{⊗3}` is semisimple. -/
+theorem not_isSemisimpleRing_brauerAlgebra_three_neg_two :
+    ¬ IsSemisimpleRing (TauCeti.BrauerAlgebra ℂ (-2 : ℂ) 3) := sorry
 
-/-- **Irreducibility of `E_λ`** for admissible `λ`: every `O_n`-stable subspace of `E_λ` is `0` or
-`E_λ` (Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
-theorem orthShapeSpace_irreducible (n : ℕ) {q : ℕ} (lam : q.Partition)
-    (t : TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) (hlam : OrthAdmissible n lam)
-    (W : Submodule ℂ (⨂[ℂ] (_ : Fin (YoungDiagram.ofPartition lam).card), (Fin n → ℂ)))
-    (hW : ∀ g : Matrix.orthogonalGroup (Fin n) ℂ, W.map (orthAction ℂ n (YoungDiagram.ofPartition lam).card g) ≤ W)
-    (hWE : W ≤ orthShapeSpace n lam t) :
-    W = ⊥ ∨ W = orthShapeSpace n lam t := sorry
+/-- **Nonvanishing of `E_λ`**: Tau Ceti's orthogonal shape space of a `μ`-tableau is nonzero
+exactly when `μ` is admissible, `λᵗ₁ + λᵗ₂ ≤ n` (Goodman–Wallach, §§10.2.4–10.2.5, pp. 442, 446;
+dimension zero is direct). Tau Ceti proves the one-row and one-column cases. -/
+theorem orthShapeSpace_ne_bot_iff (n : ℕ) {μ : YoungDiagram} (t : TauCeti.YoungTableau μ) :
+    TauCeti.YoungTableau.orthShapeSpace ℂ n t ≠ ⊥ ↔ TauCeti.OrthAdmissible n μ := sorry
+
+/-- **Irreducibility of `E_λ`** for admissible `μ`: every subrepresentation of `O_n` on
+`V^{⊗|μ|}` contained in Tau Ceti's shape space `E_t` is `0` or `E_t` (Goodman–Wallach,
+§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). -/
+theorem orthShapeSpace_irreducible (n : ℕ) {μ : YoungDiagram} (t : TauCeti.YoungTableau μ)
+    (hμ : TauCeti.OrthAdmissible n μ)
+    (W : Subrepresentation ((TauCeti.stdOrthogonalRep ℂ n).tensorPower μ.card))
+    (hWE : W ≤ TauCeti.YoungTableau.orthShapeSpace ℂ n t) :
+    W = ⊥ ∨ W = TauCeti.YoungTableau.orthShapeSpace ℂ n t := sorry
 
 /-- **The harmonic decomposition** `H^q ≅ ⊕_{λ ⊢ q admissible} E_λ ⊗ S^λ` as an
 `O_n × S_q`-representation, for any choice of a `λ`-tableau for each `λ` (Goodman–Wallach,
-§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). The `O_n`-action on `E_λ` and on `H^q` is the restriction of `orthAction`
-(stable by `orthShapeSpace_orthAction_mem` and `harmonicTensors_orthAction_mem`), the `S_q`-action on
-`H^q` the restriction of the permutation action, and on `S^λ` the complex Specht action. -/
+§§10.2.4–10.2.5, pp. 442, 446; dimension zero is direct). `H^q` is Tau Ceti's
+`TauCeti.harmonicTensorsSubrep`, the carrier of the trace-filtration quotient
+`TauCeti.quotientOrthogonalTraceFiltrationOneEquivHarmonicTensors` of §9.5, with its `O_n`-action;
+`E_λ` is Tau Ceti's shape space with `TauCeti.YoungTableau.orthShapeRep`. The `S_q`-action on
+`H^q` is the restriction of the permutation action (stable by
+`TauCeti.permTensorAction_mem_harmonicTensors`), and on `S^λ` the complex Specht action. -/
 theorem harmonicTensors_decomposition (n q : ℕ)
     (t : ∀ lam : q.Partition, TauCeti.YoungTableau (YoungDiagram.ofPartition lam)) :
-    ∃ e : harmonicTensors n q ≃ₗ[ℂ]
-        DirectSum {lam : q.Partition // OrthAdmissible n lam}
-          (fun lam => TensorProduct ℂ (orthShapeSpace n lam.1 (t lam.1)) (TauCeti.spechtModuleℂ lam.1)),
+    ∃ e : (TauCeti.harmonicTensorsSubrep ℂ n q).toSubmodule ≃ₗ[ℂ]
+        DirectSum {lam : q.Partition // TauCeti.OrthAdmissible n (YoungDiagram.ofPartition lam)}
+          (fun lam => TensorProduct ℂ
+            (TauCeti.YoungTableau.orthShapeSpace ℂ n (t lam.1)).toSubmodule
+            (TauCeti.spechtModuleℂ lam.1)),
       (∀ g : Matrix.orthogonalGroup (Fin n) ℂ,
-        e.toLinearMap ∘ₗ
-            (orthAction ℂ n q g).restrict (fun _ hv => harmonicTensors_orthAction_mem n q g hv)
+        e.toLinearMap ∘ₗ (TauCeti.harmonicTensorsSubrep ℂ n q).toRepresentation g
           = DirectSum.lmap
-              (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
-                TensorProduct.map
-                  ((orthAction ℂ n (YoungDiagram.ofPartition lam.1).card g).restrict
-                    (fun _ hv => orthShapeSpace_orthAction_mem n lam.1 (t lam.1) g hv))
+              (fun lam : {lam : q.Partition //
+                  TauCeti.OrthAdmissible n (YoungDiagram.ofPartition lam)} =>
+                TensorProduct.map (TauCeti.YoungTableau.orthShapeRep ℂ n (t lam.1) g)
                   LinearMap.id)
             ∘ₗ e.toLinearMap) ∧
       ∀ σ : Equiv.Perm (Fin q),
         e.toLinearMap ∘ₗ
             (TauCeti.permTensorAction ℂ n q σ).restrict
-              (fun _ hv => harmonicTensors_permTensorAction_mem n q σ hv)
+              (fun _ hv => TauCeti.permTensorAction_mem_harmonicTensors σ hv)
           = DirectSum.lmap
-              (fun lam : {lam : q.Partition // OrthAdmissible n lam} =>
+              (fun lam : {lam : q.Partition //
+                  TauCeti.OrthAdmissible n (YoungDiagram.ofPartition lam)} =>
                 TensorProduct.map LinearMap.id ((TauCeti.spechtModuleℂ lam.1).ρ σ))
             ∘ₗ e.toLinearMap := sorry
 

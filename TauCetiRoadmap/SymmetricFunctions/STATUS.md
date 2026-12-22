@@ -1,54 +1,46 @@
-<!--tauceti-status:v1 {"roadmap":"SymmetricFunctions","to_sha":"c3634970602cfda496efbee292a0eebe0784534c","ts":"2026-12-15T19:26:17Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"s_(λ/μ) as tableau sum and Δ s_λ (§2.2); Bernstein operators (§2.1); skew Jacobi–Trudi, Giambelli, ribbons (§2.3); skew Cauchy (§2.4)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"specialness and universal property of Λ (§4.2); plethysm associativity (§4.3); X(1−t), X/(1−q) (§4.4); plethystic exponential (§4.5); internal product (§4.6)","state":"partial"},{"id":"Layer 5","remaining":"stable QSym with Hopf structure (§5.1); Gessel's expansion (§5.3); NSym ribbons, antipode and duality (§5.4); §5.5","state":"partial"}],"readme_sha":"9872a8ec70845f6ea84e7bde657cc55d39a9e813f9a92798b1c5548ccbbf9ea0","roadmap":"SymmetricFunctions","to_sha":"c3634970602cfda496efbee292a0eebe0784534c"}-->
+<!--tauceti-status:v1 {"roadmap":"SymmetricFunctions","to_sha":"02914fb202af6e52004f565026b67287c163bdb3","ts":"2026-12-21T17:13:38Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"9872a8ec70845f6ea84e7bde657cc55d39a9e813f9a92798b1c5548ccbbf9ea0","roadmap":"SymmetricFunctions","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
 # Status: SymmetricFunctions
 
-This file documents the status of the SymmetricFunctions roadmap up until `c363497` (2026-12-15T19:26:17Z). There may have been subsequent updates.
+This file documents the status of the SymmetricFunctions roadmap up until `02914fb` (2026-12-21T17:13:38Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layers 1 and 3 are done. Two of the five main theorems are proved in full: the Cauchy identity and the hook-content formula. The fourth, plethysm, has its uniqueness theorem and its rule for ω, but not the statement that Λ is the free special λ-ring. The coproduct formula for Schur functions (the second theorem) and Gessel's expansion (the fifth) are still open. Layers 2, 4 and 5 are partial, and neither the internal product nor the stable ring QSym has begun.
+**At a glance.** All five layers are done. All five main theorems are proved, and Gessel's expansion is now stated in QSym for skew shapes. The last gaps have closed: the plethystic exponential, the remaining Hopf structure of QSym, and ω on ribbon functions. The tree index shows no README milestone still open.
 
 ### Named results
 
-- **The Cauchy identity** — the Cauchy element `Σ_(λ ⊢ n) s_λ ⊗ s_λ` equals `Σ_λ h_λ ⊗ m_λ` ([`stableCauchy_eq_sum_stableHsymmPart_tmul_stableMsymm`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Cauchy.html#TauCeti.stableCauchy_eq_sum_stableHsymmPart_tmul_stableMsymm)). Two families sum to it exactly when they are dual for the Hall form ([`sum_tmul_eq_stableCauchy_iff_stableHallInner`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Cauchy.html#TauCeti.sum_tmul_eq_stableCauchy_iff_stableHallInner)).
-- **The hook-content formula** — `s_λ(1, q, …, q^(n−1))`, multiplied by the q-integers of the hook lengths, is `q^(n(λ)) ∏ [n + j − i]_q` ([`aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/HookContent.html#TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength)).
-- **Uniqueness of plethysm** — over ℤ, plethysm is the only operation that is a ring homomorphism in f, a ring homomorphism in g on each `p_n`, and has `p_n[p_m] = p_(nm)` ([`eq_plethysm`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/PowerSum.html#TauCeti.SymmetricFunction.eq_plethysm)).
-- **ω and plethysm** — for g homogeneous of degree d, `ω(f[g])` is `f[ω g]` when d is even and `(ω f)[ω g]` when d is odd ([`omega_plethysm`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/Omega.html#TauCeti.SymmetricFunction.omega_plethysm)).
-- **Stanley's theorem on P-partitions** — the generating function of the `(P, γ)`-partitions of a labelled poset, times `∏_(k=1)^n (1 − qᵏ)`, is the sum of `q^comaj` over its linear extensions ([`pPartitionGenFun_mul_prod_one_sub_X_pow`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/PPartition/GeneratingFunction.html#TauCeti.pPartitionGenFun_mul_prod_one_sub_X_pow)).
+- **The coproduct formula for Schur functions**: `Δ s_λ = Σ_(μ ≤ λ) s_μ ⊗ s_(λ/μ)` ([`comul_of_stableSchur_shapePartition`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Skew/Schur.html#TauCeti.SymmetricFunction.comul_of_stableSchur_shapePartition)). Here `s_(λ/μ)` is the generating function of the semistandard skew tableaux, and the [skew Jacobi–Trudi identity](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Skew/JacobiTrudi.html#TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt) also holds.
+- **Gessel's expansion for skew shapes**: `ι(s_(λ/μ))` is the sum of `F_(Des T)` over the standard tableaux T of shape λ/μ ([`toQuasisymmetricFunction_skewSchur`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Stable/SkewSchur.html#TauCeti.SymmetricFunction.toQuasisymmetricFunction_skewSchur)).
+- **Λ is the free special λ-ring**: over ℤ, each element of a special λ-ring is the image of `e_1` under exactly one λ-ring morphism ([`symmetricFunctionHomEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/Universal.html#TauCeti.PreLambdaStructure.IsSpecial.symmetricFunctionHomEquiv)). As a consequence, plethysm is unique and associative.
+- **The hook-content formula**: `s_λ(1, q, …, q^(n−1))`, multiplied by the q-integers of the hook lengths, is `q^(n(λ)) ∏ [n + j − i]_q` ([`aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/HookContent.html#TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength)). The major-index formula for standard tableaux follows from it.
+- **Littlewood's identities as plethystic exponentials**: `Σ_λ s_λ = Ω[h_1 + e_2]` in the completion ([`plethysticExp_stableHsymm_one_add_stableEsymm_two`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Completion/Littlewood.html#TauCeti.CompletedSymmetricFunction.plethysticExp_stableHsymm_one_add_stableEsymm_two)). The companion identities `Ω[h_2]` and `Ω[e_2]` sum over the diagrams with even rows and even columns. In d variables each becomes the classical inverse product. All of these assume that 1 is a line element of the coefficients, as it is for the [binomial structure](https://taucetiproject.org/docs/TauCeti/RingTheory/LambdaRing/Binomial.html#TauCeti.PreLambdaStructure.isLine_binomial_one) on ℤ.
 
 ### Notable definitions and infrastructure
 
-- **The λ-structure on Λ** [`PreLambdaStructure.symmetricFunction`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/LambdaRing.html#TauCeti.PreLambdaStructure.symmetricFunction) is computed in every finite alphabet from the line-monomial structure on polynomials, and it is unique. Proving it special is what the free-λ-ring theorem needs.
-- **Plethysm** [`SymmetricFunction.plethysm`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/Basic.html#TauCeti.SymmetricFunction.plethysm) sends `e_n` to `λⁿ(g)`. A companion version takes integer combinations of monomials as the alphabet. Through it, `f[g]` is [computed in finite alphabets](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/Specialization.html#TauCeti.SymmetricFunction.specialization_plethysm), which yields monomial positivity and the standard substitutions.
-- **The fundamental quasisymmetric polynomial** [`fundamentalQuasisymmetric`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Fundamental.html#TauCeti.fundamentalQuasisymmetric) `F_α` is defined in finitely many variables. It has the signed expansion of `M_α`, ready to be stabilized into QSym.
+- **The plethystic exponential** ([`plethysticExp`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Completion/Plethysm.html#TauCeti.CompletedSymmetricFunction.plethysticExp)): plethysm by Ω on the degree-local λ-structure of the completion. It is a bijection from the series without constant term onto those with constant term 1, with the [plethystic logarithm](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Completion/PlethysticLog.html#TauCeti.CompletedSymmetricFunction.plethysticLog) as its inverse. Over ℚ it equals `exp(Σ p_k[g]/k)`.
+- **The Hopf algebra QSym and its universal property**: for a connected graded bialgebra with a character ζ, the map Ψ into QSym is the [unique graded bialgebra morphism](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Stable/GradedBialgebra.html#AlgHom.eq_toQuasisymmetricFunctionBialgHom) compatible with ζ. For Λ it recovers ι.
+- **The NSym–QSym Hopf pairing** ([`pairing_basisRibbon_fundamentalBasis`](https://taucetiproject.org/docs/TauCeti/RingTheory/NoncommSymmetricFunction/Pairing.html#TauCeti.NoncommSymmetricFunction.pairing_basisRibbon_fundamentalBasis)) is perfect in each degree and dualizes both products. This yields the descent count for [`⟨r_α, r_β⟩`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/InverseDescent.html#TauCeti.SymmetricFunction.hallInner_ribbonSchur_eq_natCard_perm_descentSet_eq_and_inv_eq).
 
 ### Roadmap coverage
 
-**Layers 1 and 3 are done**, Layer 3 including [MacMahon's box formula](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/PlanePartition.html#TauCeti.sum_planePartition_mul_prod).
+**All five layers are done.**
 
-**Layer 2 is partial.**
-- §2.1 lacks only the Bernstein operators.
-- §2.2 has the adjoint property, the Littlewood–Richardson expansion of `s_(λ/μ)`, ω, and the adjoint Pieri and Murnaghan–Nakayama rules. It lacks four things: the link from `s_(λ/μ)` to the tableau sums, the coproduct formulas, the monomial expansion in Λ, and the shape symmetries in Λ.
-- §2.3 lacks skew Jacobi–Trudi, Giambelli and ribbons.
-- §2.4 is untouched.
-
-**Layer 4 is partial.**
-- §4.1 and §4.7 are done, the latter now with the set-partition character stated as `h_n[h_m]`.
-- §4.2 has the line-monomial structure on `ℤ[M]`, which is special and has its universal property. It lacks specialness over a general special λ-ring, specialness of Λ, and the universal property of `ev_a`.
-- §4.3 lacks only associativity.
-- §4.4 lacks `f[X(1 − t)]` and `f[X/(1 − q)]`.
-- §4.5 has only `Ω = exp(Σ p_k/k)` and the Pieri step of Littlewood's identities.
-- §4.6 is untouched.
-
-**Layer 5 is partial.** In finitely many variables it has quasisymmetric polynomials with `M_α` and `F_α`, and §5.2's P-partition theory. It also has NSym as a graded cocommutative bialgebra. It lacks the stable ring QSym and its Hopf structure, Gessel's expansion, the NSym ribbons, antipode and duality, and §5.5.
+- **Layer 1** has the [Cauchy identity](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Cauchy.html#TauCeti.stableCauchy_eq_sum_stableHsymmPart_tmul_stableMsymm) and the dual-basis criterion.
+- **Layer 2** finished with [`ω r_α = r_(αᵗ)`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Skew/Ribbon.html#TauCeti.SymmetricFunction.omega_ribbonSchur) and the [monomial expansion of `s_(λ/μ)`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Symmetric/Stable/Skew/Monomial.html#TauCeti.SymmetricFunction.skewSchur_eq_sum_skewKostkaNumber_smul_stableMsymm) in skew Kostka numbers.
+- **Layer 3** was already done.
+- **Layer 4** finished §4.5: `Ω[g]`, its logarithm, the formulas for `Ω[tX]`, `(ωΩ)[tX]` and `Ω[X(1 − t)]`, the exponential formula, and Littlewood's identities in the form `Ω[·]`. The [uniqueness of the λ-structure on the completion](https://taucetiproject.org/docs/TauCeti/RingTheory/LambdaRing/Graded/Completion.html#TauCeti.PreLambdaStructure.IsDegreeLocal.eq_gradedCompletion) is also proved.
+- **Layer 5** finished with:
+  - the antipode formulas for `M_α` and `F_α`;
+  - the involutions [κ](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Stable/Complement.html#TauCeti.QuasisymmetricFunction.complement) and [ρ](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Quasisymmetric/Stable/Reverse.html#TauCeti.QuasisymmetricFunction.reverse);
+  - Gessel's expansion for skew shapes;
+  - both halves of the Hopf pairing;
+  - the comultiplicativity and uniqueness of Ψ.
 
 ## The frontier
 
-- **The coproduct of Schur functions (§2.2)** — prove that `s_(λ/μ)` specializes to the skew Schur polynomial, then prove `Δ s_λ = Σ_μ s_μ ⊗ s_(λ/μ)`. The link would also carry the shape symmetries into Λ.
-- **Λ as the free special λ-ring (§4.2)** — prove that the structure on Λ is special, then prove the universal property of `ev_a`. The [universal property of the line-monomial structure](https://taucetiproject.org/docs/TauCeti/RingTheory/LambdaRing/Special.html#TauCeti.PreLambdaStructure.IsSpecial.lineMonomialHomEquiv) on `ℤ[M]` is the model for it. This completes the fourth main theorem.
-- **Associativity and the remaining alphabets (§§4.3–4.4)** — prove `(f[g])[h] = f[g[h]]` and construct `f[X(1 − t)]` and `f[X/(1 − q)]`.
-- **QSym and Gessel's expansion (§§5.1, 5.3)** — stabilize `F_α` and `M_α` into QSym with its Hopf structure. Then apply the P-partition expansion to skew shapes. Stanley's theorem already gives the comaj side of the major-index formula in finitely many variables.
-- **The plethystic exponential and Littlewood's identities (§4.5)** — extend the λ-structure to the completion and define `Ω[g]`. The [count of symmetric matrices](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/SymmetricMatrix.html#TauCeti.mul_prod_one_sub_X_mul_prod_one_sub_X_mul_X_eq_one_iff_natCard_isSymm) is ready for the first identity, but the RSK symmetry step is not yet linked.
+- **No README milestone remains open.** Each item named as missing in the previous snapshot is now in the tree index.
+- **Littlewood's identities over ℤ as literally stated**: they are proved for coefficients in which 1 is a line element. The README's ℤ version follows by specializing to the binomial structure. A separate ℤ statement was not looked for here.
