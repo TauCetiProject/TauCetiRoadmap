@@ -35,8 +35,8 @@ complement.
   preserves the positive basis, unit and dual involution. Equality of
   fusion coefficients is not a tensor equivalence.
 - Put u = N + k and
-  P(N,k) = { (λ₁,…,λₙ₋₁) ∈ ℕⁿ⁻¹ : Σᵢ λᵢ ≤ k }.
-  These are dominant weights, with dual λᵢ ↦ λₙ₋ᵢ and degree
+  P(N,k) = { (λ₁,…,λ_(N−1)) ∈ ℕ^(N−1) : Σᵢ λᵢ ≤ k }.
+  These are dominant weights, with dual λᵢ ↦ λ_(N−i) and degree
   d(λ) = Σᵢ iλᵢ in ℤ/N. The fundamental object X has label ω₁
   when k > 0. Label 0 denotes the tensor unit.
 - A marking is a based-ring isomorphism from the Verlinde ring to
@@ -51,7 +51,7 @@ complement.
   u. Do not silently omit these models. Use integer powers of s to
   evaluate rational weight pairings.
 - The reference convention [CGY] uses
-  θλ(s) = s^{N(λ,λ+2ρ)}, dimension dλ(q) from the quantum Weyl
+  `θλ(s) = s^(N(λ,λ+2ρ))`, dimension dλ(q) from the quantum Weyl
   formula, and the inverse-oriented Weyl sum for categorical S.
   QuantumGroupModularData fixes its own Hopf-link and inverse-twist T
   conventions. Transport the coproduct, R-matrix, pivotal map and
@@ -61,14 +61,15 @@ complement.
   convention gives equivalent equality tests only after this comparison.
 - Normalized scalar cocycles have values in ℂ×. For representatives
   i,j,l in {0,…,N−1}, let
-  ωη(i,j,l) = η^{l floor((i+j)/N)}, with ηᴺ = 1.
+  `ωη(i,j,l) = η^(l·⌊(i+j)/N⌋)`, with ηᴺ = 1 (`cyclicAssociator` in
+  `Suggested.lean`).
   The twisted associator is αω = ωη α, with the original unitors.
   Tensorators comparing cohomologous cocycles must have a stated
   direction; verify their pentagon rather than importing an inverse
   convention by name.
 - A spherical structure and a braiding determine a ribbon twist through
   the Drinfeld isomorphism. For even N the nonstandard spherical
-  structure changes dimensions by (−1)^{d(λ)} and changes twists by
+  structure changes dimensions by `(−1)^d(λ)` and changes twists by
   the same sign. Changing the pivotal structure changes the category's
   ribbon data, even when the underlying monoidal category is fixed.
 - Handle k = 0 and k = 1 separately. At k = 0 the category is Vec.
@@ -102,8 +103,10 @@ proofs. A chosen skeleton is a presentation, not a replacement for the
 category or its Hom spaces.
 
 *Needs:* QuantumGroupsAtRootsOfUnity §§0.3–0.4, 2.2–2.3, 9.2–9.5;
-PivotalSpherical §§6.1–6.3; Mathlib monoidal functors, equivalences and
-finite families; Tau Ceti simple classes and fusion coefficients.
+PivotalSpherical §3.3 (split simple families); Tau Ceti `TauCeti.SplitK0.simpleBasis` and
+`TauCeti.fusionCoeff` (`TauCeti/CategoryTheory/Semisimple/GrothendieckRing.lean`) for the based
+ring, with the duality involution of `TauCeti/CategoryTheory/Semisimple/Rigid.lean`; Mathlib
+monoidal functors, equivalences and finite families.
 
 **Check.** For N = 2 the labels are 0,…,k and the generator fusion rule
 is X⊗Uⱼ ≅ Uⱼ₋₁ ⊕ Uⱼ₊₁, with terms outside 0,…,k omitted.
@@ -123,8 +126,9 @@ Reuse the pointed cochain carrier; the new construction acts on
 nonpointed type-A categories as well.
 
 For even N, the sign cocycle η = −1 admits the scalar hexagon correction
-r(i,j) = s₀^{ij}, where s₀ᴺ = −1. Prove both hexagons for (ω₋₁,r),
-normalization r(0,j) = r(i,0) = 1, and the resulting braided transport
+`r(i,j) = s₀^(ij)` (`cyclicCrossing` in `Suggested.lean`), where s₀ᴺ = −1. Prove both hexagons for (ω₋₁,r)
+(`sign_hexagons`), the pentagon for ωη (`cyclic_pentagon`), normalization
+r(0,j) = r(i,0) = 1, and the resulting braided transport
 on homogeneous objects. For η = 1 the corrections are bicharacters.
 When transporting a spherical structure, specify the changed duality
 scalars and pivotal comparison before stating a ribbon equivalence.
@@ -135,7 +139,7 @@ and finite biproducts.
 
 **Check.** For N = 2 take s₀ = i. The sign associator has
 ω₋₁(1,1,1) = −1 and r(1,1) = i. The incorrect correction
-s₀^{i+j} already fails r(0,1) = 1. This detects a misprinted exponent
+`s₀^(i+j)` already fails r(0,1) = 1. This detects a misprinted exponent
 in [FMR] §5.1 before relying on any classification statement.
 
 ## Layer 1: reconstruction and all braidings
@@ -167,9 +171,11 @@ Do not infer a unique tensor category from the fusion ring, or delete
 the cohomological parameter. At levels 0 and 1 identify this result
 with Vec and the pointed classification, respectively.
 
-*Needs:* §§0.1–0.2; QuantumGroupsAtRootsOfUnity §§4.3, 9.3–9.5;
-TemperleyLieb §7.1; ConcreteFusionCategories §§0.1–0.2;
-Mathlib idempotent completion, linear functors and algebra representations.
+*Needs:* §§0.1–0.2; TypeAHeckeAlgebras §§1.1, 1.4, 2.1–2.2 (the finite and infinite Hecke
+algebras and their tower, the semisimple quotient at a root of unity, the Markov trace and its
+finite radicals); QuantumGroupsAtRootsOfUnity §§4.3, 9.3–9.5; TemperleyLieb §7.1;
+ConcreteFusionCategories §§0.1–0.2; Mathlib idempotent completion, linear functors and algebra
+representations.
 
 ### 1.2 Braiding recognition and enumeration
 
@@ -181,12 +187,12 @@ marked category to an untwisted quantum model, but does not identify
 its chosen braiding with the preferred R-matrix braiding.
 
 Classify the braidings on that fixed marked monoidal category. For
-q and q⁻¹ and the N choices of sᴺ = q, construct the R-matrix
-braidings and their reverse counterparts, prove they are distinct in
-the fixed-label classification, and prove exhaustion: there are 2N
+the N roots s of q, construct the R-matrix braidings c(s) and their
+reverse braidings, prove that these 2N braidings are distinct in the
+fixed-label classification, and prove exhaustion: there are 2N
 braidings in this sense. Prove the fundamental-square identity
 
-g c_X,X g⁻¹ = s⁻¹(q id_{2ω₁} − q⁻¹ id_{ω₂}).
+`g c_X,X g⁻¹ = s⁻¹(q id_(2ω₁) − q⁻¹ id_(ω₂))`.
 
 Here g is the chosen decomposition X⊗X ≅ U₂ω₁ ⊕ Uω₂; for N = 2
 the second label denotes 0. Transport g and the labels under every
@@ -205,7 +211,7 @@ Extend from X to all tensor powers and summands. This is [FMR]
 Lemma 5.5 and makes the fixed-label enumeration compatible with
 equivalence, rather than just counting formulas on a presentation.
 
-*Needs:* §§0.1–0.2, 1.1; BraidedFusionAndModularData §0.2;
+*Needs:* §§0.1–0.2, 1.1; BraidedFusionAndModularData §§0.2, 1.2;
 QuantumGroupsAtRootsOfUnity §§2.2–2.3, 3.4;
 QuantumGroupModularData §§1.1–1.2; Mathlib braided functors.
 
@@ -219,8 +225,8 @@ does not apply; use the cyclic quadratic-form classification.
 ### 2.1 Spherical structures, twists and a complete invariant
 
 Classify spherical structures using the universal grading. For odd N
-there is one on each braided quantum model; for even N there are two,
-related by (−1)^d. Construct the resulting ribbon structures and
+there is one on each braided quantum model; for even N and k ≥ 1 there
+are two, related by `(−1)^d`. Construct the resulting ribbon structures and
 identify their dimensions and positive twist matrix, with the actual
 Drinfeld-isomorphism comparison. Prove the Weyl-product dimension and
 integer-exponent twist formulas in the conventions above.
@@ -228,9 +234,15 @@ integer-exponent twist formulas in the conventions above.
 For k ≥ 2 prove the marked ribbon recognition theorem: two ribbon
 categories of type R(N,k) with the same Tθ and the same dimension of
 X are ribbon equivalent. For odd N the dimension condition may be
-omitted. Recover the braiding parameter from the twists of ω₁, 2ω₁
-and ω₂ (with the rank-two specialization stated separately), then
-recover the spherical sign from dim(X). Prove the complete
+omitted. Recover the braiding parameter from the twists of ω₁, 2ω₁,
+ω₂ and, for N ≥ 3, ω₁+ω₂ (which lies in P(N,k) for k ≥ 2), with the
+case N = 2, where ω₂ denotes 0, stated separately. The exponents
+N(λ,λ+2ρ) at these weights are N²−1, 2N²+2N−4, 2N²−2N−4 and 3N²−9.
+For even N the twists determine s; for odd N they determine s², which
+fixes the class because v has period Nu there (§2.2). The first three
+weights alone do not suffice for odd N: their exponents are all
+divisible by 4, so s and i·s give the same three twists. Then recover
+the spherical sign from dim(X). Prove the complete
 classification by the quantum ribbon models with these data. This is
 a type-A theorem, not a general assertion that modular data classifies
 modular tensor categories.
@@ -240,7 +252,9 @@ quadratic forms on ℤ/N and their compatible spherical characters.
 Identify marked and unmarked equivalence separately through the cyclic
 group automorphism action; do not apply the nonpointed parameter count.
 
-*Needs:* §§0.1–0.2, 1.1–1.2; PivotalSpherical Layer 10;
+*Needs:* §§0.1–0.2, 1.1–1.2; PivotalSpherical Layers 9 and 10; Tau Ceti
+`TauCeti.PivotalCategory.characterEquiv`
+(`TauCeti/CategoryTheory/Monoidal/Pivotal/Grading.lean`);
 ConcreteFusionCategories §§2.1–2.2;
 QuantumGroupModularData §§1.1–1.2, 4.1.
 
@@ -248,7 +262,11 @@ QuantumGroupModularData §§1.1–1.2, 4.1.
 Replacing s by −s and changing the spherical sign preserves every
 twist but changes dim(X) from √2 to −√2. Thus Tθ alone does not
 discharge the even-N theorem. The rank-one twist exponents are 3 and
-8, so Tθ(X)³ / Tθ(U₂) = s.
+8, so Tθ(X)³ / Tθ(U₂) = s. At N = 3, k = 5 (u = 8) take
+s = exp(πi/24) and x = i·s = exp(13πi/24); both are admissible, since
+q² and −q² have order 8. The exponents at ω₁, 2ω₁, ω₂ are 8, 20, 8, so
+those twists agree, while at ω₁+ω₂ the exponent is 18 and the twists
+differ by −1; the classes v = 1 and v = 13 are distinct modulo Nu = 24.
 
 ### 2.2 Parameter identifications, modularity and Galois action
 
@@ -291,7 +309,7 @@ on the parameters of this section.
 
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.1;
 QuantumGroupModularData §§2.1–2.2, 4.1;
-BraidedFusionAndModularData §1.1; Mathlib cyclotomic fields,
+BraidedFusionAndModularData §§1.1–1.2; Mathlib cyclotomic fields,
 field automorphisms and finite group actions.
 
 ## Layer 3: the coprime pointed factor
@@ -302,10 +320,14 @@ For k > 0 let m be the largest divisor of N coprime to k, and n = N/m.
 Let g be the invertible simple of order N with degree k, let P be
 the pointed subcategory generated by g^n, and let M be the full
 subcategory with degrees in m(ℤ/N). Construct these actual full
-fusion subcategories and prove that the tensor functor M ⊠ P → C
-is a marked monoidal equivalence. For braided C prove that the
-factors centralize one another and the functor is braided, retaining
-the possibly degenerate braiding on P.
+fusion subcategories. For braided C prove that the tensor functor
+M ⊠ P → C, (Y,h) ↦ Y ⊗ h, is a marked monoidal equivalence, that the
+factors centralize one another and that the functor is braided,
+retaining the possibly degenerate braiding on P. For unbraided C,
+construct the marked monoidal equivalence from §1.1 instead: C is a
+cyclic twist of a quantum model, and since N = mn with gcd(m,n) = 1 a
+class in H³(ℤ/N, ℂ×) is a product of classes of the two factors; the
+monoidal structure of the functor comes from that decomposition.
 
 Use the Chinese remainder theorem with the degree of g, not just its
 label: for each simple of degree d solve
@@ -347,9 +369,15 @@ of finite complex type-A Verlinde fusion categories, their braidings,
 ribbon structures and the residual coprime factor. It consumes the
 existing quantum categories; it does not rebuild their enveloping
 algebras, tilting theory, Kac–Walton formula or generic trace identities.
-Its Hecke-tower/determinant reconstruction includes the operators needed
-on an arbitrary input category, not a second general Hecke-algebra
-library. Generic cellular algebras retain their canonical owners.
+The type-A Hecke algebras, their tower, their semisimple quotient at a
+root of unity and the Markov trace belong to TypeAHeckeAlgebras. What
+this roadmap owns is the homomorphism from Hₙ to End(X^⊗n) for an
+arbitrary input category and the identification of its kernel.
+Generic cellular algebras retain their canonical owners. The scalar
+cyclic cocycle ωη and its pentagon are also stated in the open
+SLTypeTensorReconstruction and SUTypeUnitaryReconstruction proposals;
+whichever of these roadmaps merges first holds them, and the others cite
+it.
 
 Generic categories with the infinite representation ring of SU(N),
 unitary C*-tensor reconstruction, other root systems, a general
@@ -366,7 +394,8 @@ the recent [CGY] results about them are not silently included here.
 
 Use §§0.3–0.4 for the alcove and quantum dimensions, §§2.2–2.3 for
 braiding and ribbon structure, §3.4 for double-braiding scalars,
-§4.3 for type-A tensor-generation/Weyl-filtration material, and
+§4.3 for type-A Weyl filtrations (tensor generation by X is §0.1's
+own target), and
 §§9.2–9.5 for the actual quotient, simple family, fusion hypotheses
 and Kac–Walton coefficients. These supply models, not reconstruction
 of every category with their fusion ring.
@@ -377,17 +406,20 @@ QuantumGroupModularData §§1.1–1.2 supply the actual Hopf-link/Weyl
 comparison, §§2.1–2.2 the full-weight-lattice modularity comparison,
 and §4.1 the cyclotomic phase/normalization dictionary. Prove the
 opposite-oriented [CGY] transport before using these as formulas.
-BraidedFusionAndModularData §0.2 supplies the centre-product theorem
-under nondegeneracy, and §1.1 the generic modular trace identities.
+BraidedFusionAndModularData §0.2 supplies the central functor
+`C ⊠ C^revBraided → Z(C)`, §1.2 its equivalence exactly when the
+transparent centre is trivial, and §1.1 the generic modular trace
+identities.
 Neither supplier asserts that arbitrary modular data classifies a
 category; the complete invariant here uses the type-A reconstruction.
 
 ### From PivotalSpherical and ConcreteFusionCategories
 
-PivotalSpherical §§6.1–6.3 supply split fusion categories and their
-based rings, §8.1 pointed graded carriers and gauge transport, and
-Layer 10 the pivotal/spherical/ribbon comparisons. Consume the native
-simple-class and fusion-coefficient APIs.
+PivotalSpherical §3.3 supplies split simple families, §8.1 pointed
+graded carriers and gauge transport, Layer 9 the universal grading and
+Layer 10 the pivotal/spherical/ribbon comparisons. The based ring is
+Tau Ceti's: `TauCeti.SplitK0.simpleBasis` and `TauCeti.fusionCoeff`,
+with the duality involution of `TauCeti/CategoryTheory/Semisimple/Rigid.lean`.
 ConcreteFusionCategories §§0.1–0.2 supply pointed cochain transport,
 and §§2.1–2.2 abelian cocycles, quadratic forms and pointed ribbon
 data. Their general pointed classification remains there; §0.2 here
@@ -419,11 +451,8 @@ transformations, equivalences, scalar powers and finite group actions.
   arXiv v2, 26 April 2022: Proposition 3.1 and Corollary 3.2;
   §3.6; Theorems 4.1, 5.1, 5.3–5.4, Lemma 5.5 and Theorem 5.6;
   §5.1's cyclic cocycles.
-  In the sign-twist braiding correction use s₀^{ij}, not the printed
-  s₀^{i+j}; normalization and both hexagons pin that correction.
+  In the sign-twist braiding correction use `s₀^(ij)`, not the printed
+  `s₀^(i+j)`; normalization and both hexagons pin that correction.
 - Kazhdan and Wenzl, *Reconstructing monoidal categories*, Advances in
   Soviet Mathematics 16, Part 2 (1993), 111–136. The reconstruction
-  interfaces above are the explicit statements in [CGY] and [FMR];
-  no claim is made that the original 1993 text has been inspected.
-
-Prepared aided by Muse Spark and Codex.
+  interfaces above are the explicit statements in [CGY] and [FMR].
