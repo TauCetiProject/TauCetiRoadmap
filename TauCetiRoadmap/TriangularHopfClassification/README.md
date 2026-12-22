@@ -291,8 +291,10 @@ HopfBraidingAndDoubles §0.1; QuasiHopfAlgebrasAndTwists §§2.1–2.3;
 NonsymmetricTannakaReconstruction §4.2.
 
 Prove that a finite-dimensional semisimple Hopf algebra over a field of
-characteristic zero is cosemisimple ([LR]; [AEG] proof of
-Proposition 5.3.6). FusionArithmeticAndLifting §4.1 then gives S² = id,
+characteristic zero is cosemisimple. [AEG], proof of Proposition 5.3.6,
+cites [LR] for the dual statement that a cosemisimple finite-dimensional
+Hopf algebra in characteristic zero is semisimple; apply it to H*.
+FusionArithmeticAndLifting §4.1 then gives S² = id,
 and DistinguishedObjectsAndQuasiHopfIntegrals §4.2 supplies the integral
 and Tr(S²) comparisons; apply these to semisimple quotients and finite
 duals in §3.3 ([AEG] Remark 5.5.2).
@@ -604,7 +606,9 @@ and `IsNilpotent.isUnit_exp` supply §2.4’s existing exponential API.
   Functional Analysis and Its Applications **27** (1994), 240–244,
   Proposition 5; the construction is also detailed in [EG-S] §4.
 - **[LR]** Larson, Radford, *Semisimple Cosemisimple Hopf Algebras*,
-  American Journal of Mathematics **110** (1988), 187–195.
+  American Journal of Mathematics **110** (1988), 187–195, cited as in
+  [AEG] (proof of Proposition 5.3.6), [EG-S] §2 and [EG-U] §4; no theorem
+  number is given because the paper itself was not read.
 - Deligne, *Catégories tensorielles*, Moscow Mathematical Journal **2**
   (2002), 227–248. Its abstract theorem is consumed through TannakianCategories.
 - **[EGNO]** Etingof, Gelaki, Nikshych, Ostrik, *Tensor Categories*,
