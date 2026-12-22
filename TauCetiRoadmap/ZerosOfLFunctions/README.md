@@ -2233,9 +2233,9 @@ derivative by a function regular at `s = 1`, and changes the prime-power sum by
 `O(log x)`. The main coefficient of the prime count is therefore `1/#Cl_𝔪`, not the ideal-counting
 constant `TauCeti.GlobalNumberFields.rayClassIdealMainTerm 𝔪`, which multiplies the Dedekind-zeta
 residue by that correction and governs the count of all ideals in a class. Each nontrivial
-character enters through 8.6 after 6.4b replaces it by its primitive source; the zeros agree on
-`Re s > 0`, and on `Re s > 1` the deleted factors move the logarithmic derivative by at most
-`log 𝔑𝔪`, the bound of 6.4b at the presentation modulus `𝔪`. The passage to
+character enters through 8.6 after (4b) of 6.4 replaces it by its primitive source; the zeros
+agree on `Re s > 0`, and on `Re s > 1` the deleted factors move the logarithmic derivative by at most
+`log 𝔑𝔪`, the bound of (4b) of 6.4 at the presentation modulus `𝔪`. The passage to
 the prime count first removes the higher prime powers, since Abel summation of *rayClassPsi*
 against `1/log t` would weight each `𝔭^k` in the class by `1/k`. *rayClassPsi* `𝔪 c x` is the
 summatory function of the standard weight `log 𝔑𝔭` at `𝔭^k`
@@ -2267,7 +2267,7 @@ is `TauCeti.primeCount ℚ` of the set of primes of `𝓞 ℚ` whose absolute no
 `gcd(a, q) = 1` is `IsUnit (a : ZMod q)` (`ZMod.isUnit_iff_coprime`); so discarding the error
 recovers `NumberField.Chebotarev.primeCount_primesCongruent_isEquivalent_logIntegral`.
 
-*Needs:* 8.5, 8.6, 6.3, 6.4 (`heckeLFunction_zeroFreeRegion`, for the width, and its
+*Needs:* 8.3, 8.5, 8.6, 6.3, 6.4 (`heckeLFunction_zeroFreeRegion`, for the width, and its
 target on imprimitive characters), 4.5;
 L-functions Layers 2, 5 `partialZeta_eq_sum_heckeLFunctionC`, `PrimitiveRayClassCharacter.of`;
 Global Number Fields Layers 2, 3E, 9 `RayClassGroup`,

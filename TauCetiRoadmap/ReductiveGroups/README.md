@@ -5132,9 +5132,9 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
    folded fixed-Lie constructions of 9A.1a–9A.1b remain separate constructions, with their actual
    comparison maps and characteristic restrictions.
 
-   *Needs:* 9A.1's full-Y integral Lie lattice; LieHighestWeight Layer 7's split-field Serre
-   presentation; Tau Ceti's Geck construction, numbered root data and `TauCeti.IsChevalleySystem`
-   (supplier contracts).
+   *Needs:* 9A.1's full-Y integral Lie lattice; LieHighestWeight §7.1's split-field Serre
+   presentation; Tau Ceti `TauCeti.DynkinType.lieAlgebra` (Geck's construction on the numbered
+   root data) with `TauCeti.DynkinType.chevalleyInvolution`, and `TauCeti.IsChevalleySystem`.
 
    **Checks.**
    - In A₁ the Geck frame is e, f, h with `[e,f]=h`, `[h,e]=2e`, `[h,f]=−2f`. The involution
@@ -5161,8 +5161,8 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
    is not the integral PBW theorem. Each toral binomial `binom(H_y,m)` acts on a weight space of
    weight λ∈X by the integer `binom(⟨λ,y⟩,m)`, central weights included.
 
-   *Needs:* 9A.1's rational Lie algebra and full Chevalley frame; Tau Ceti's Kostant form
-   (supplier contracts).
+   *Needs:* 9A.1's rational Lie algebra and full Chevalley frame; Tau Ceti
+   `TauCeti.UniversalEnvelopingAlgebra.kostantForm`.
 
 **9A.3. The integral divided-power basis and its straightening.** Fix orders on Φ⁻ and Φ⁺ and
    construct the actual ordered basis
@@ -5190,7 +5190,8 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
    `binom(−H_y,m)`. Use Layer 0's left-factor-first Hopf coproduct convention throughout.
 
    *Needs:* 9A.2's Kostant form; 9A.1's root-string constants; Layer 0's Hopf coproduct
-   convention; Tau Ceti's PBW basis and Kostant Hopf structure (supplier contracts).
+   convention; Tau Ceti `Module.Basis.pbwBasis` and
+   `TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebraKostantForm`.
 
 **9A.4. Change of basis, order and coefficients.** Prove invariance under a change of ℤ-basis
    of Y by the integral binomial
@@ -5252,7 +5253,11 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
    equations. Consume native closed-field finite-dimensionality only on the right, then descend
    finite generation of the left vector space by faithful field extension. Extend
    componentwise for a reducible derived algebra and by the specified character on the central
-   Lie directions. This producer precedes 9B and 10B; it consumes PBW, Verma quotients and native
+   Lie directions. The derived algebra of 9A.1's rational Lie algebra satisfies the hypothesis:
+   9A.1c's comparison identifies the ideal of each irreducible component of Φ over ℚ with
+   `TauCeti.DynkinType.lieAlgebra`, whose Killing form is nondegenerate
+   (`TauCeti.DynkinType.instIsKillingLieAlgebra`), and the toral eigenvalues `⟨α,y⟩` are
+   integers. This producer precedes 9B and 10B; it consumes PBW, Verma quotients and native
    finite-dimensionality, not algebraic-group highest-weight classification or the group being
    constructed.
 
@@ -5267,10 +5272,11 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
    the torus directly. This requires no integral splitting of Y into central and coroot
    summands. An empty root set with nonzero X gives `D(X)`, and `X=0` gives the trivial group.
 
-   *Needs:* 9A.1's rational Lie algebra; 9A.3's divided-power straightening; LieHighestWeight
-   Layers 3 and 7 (enveloping algebra and Verma modules; the split-field Serre presentation,
-   for the anti-involution); Tau Ceti's Verma quotients and highest-weight classification
-   (supplier contracts).
+   *Needs:* 9A.1's rational Lie algebra; 9A.1c's comparison; 9A.3's divided-power
+   straightening; LieHighestWeight §§3.1, 3.2 and 7.1 (PBW, Verma modules, and the split-field
+   Serre presentation, for the anti-involution); Tau Ceti `TauCeti.VermaModule`,
+   `TauCeti.irreducibleQuotient` and
+   `TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral`.
 
    **Checks.**
    - For SL₂ the lattice `U_ℤv⁺` of the standard module is `ℤv⁺⊕ℤFv⁺` with `F^(2)v⁺=0`; the
@@ -6117,7 +6123,8 @@ field: multiplicativity and the section equations descend from a faithfully
 flat algebraic-closure extension. Retain the relative Frobenius scalar twist
 and the specified pinned split form in this comparison.
 
-*Needs:* 9A's integral form and basis; 9B.1's big cell; Layer 0's Hopf maps.
+*Needs:* §§9A.2–9A.4 (the integral form, its basis and its base change); 9B.1's big cell;
+Layer 0's Hopf maps.
 The distribution algebra and Frobenius section precede rational integration.
 
 **Checks.**
