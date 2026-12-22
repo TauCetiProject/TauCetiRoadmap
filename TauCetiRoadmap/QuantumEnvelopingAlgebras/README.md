@@ -739,7 +739,8 @@ base-changed elements, never quotients by a vanishing factorial.
 
 - `U_A^± = U_A ∩ U^±` is free with the ordered root-vector monomials as basis.
 - `U_R` is a Hopf algebra over `R` for every `R`, functorially in `R`.
-- Transition matrices between reduced words are unitriangular over `A` for a suitable order.
+- For two reduced words of `w₀`, the transition matrix between the two root-vector bases of `U_A^+` is
+  invertible over `A` in each degree, and likewise for `U_A^−`. It is not unitriangular in general.
 
 **Checks.**
 
@@ -749,6 +750,10 @@ base-changed elements, never quotients by a vanishing factorial.
   `E²/[2]!` is impossible there.
 - The rank of `U_A^+` in degree `β` equals the Kostant partition function of `β` (`2` for
   `α₁ + α₂` in `A₂`).
+- `A₂`, degree `α₁ + α₂`: the word `121` gives the basis `E₁E₂`, `X = E₁E₂ − v⁻¹E₂E₁`, and `212` gives
+  `E₂E₁`, `X' = E₂E₁ − v⁻¹E₁E₂`. Then `E₂E₁ = vE₁E₂ − vX` and `X' = (v − v⁻¹)E₁E₂ − vX`: the
+  determinant is `−1`, and all four entries are nonzero, so no order of the two bases makes the matrix
+  triangular.
 
 ### 3.3 The comparison at `v = 1`
 
