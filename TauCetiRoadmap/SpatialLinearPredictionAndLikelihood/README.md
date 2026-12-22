@@ -1035,11 +1035,6 @@ The numbers are those of the layers above, and `k.n` names subsection `n` of Lay
   `N(𝐗β, V(θ))`, under its own name; that it agrees with theirs for this model is not used.
 - MathematicalStatisticsAsymptotic §5.3 owns maximum likelihood for i.i.d. samples; Layer 7 is its
   dependent, increasing-domain counterpart, with its own root-finding argument.
-- The roadmap StationaryTimeSeriesAndLinearPrediction (its 1.1) characterizes the best linear
-  predictor of a stationary series in an inner product space from its last `n` values by the
-  Yule–Walker equations. For a centred stationary series on `ℤ` in `L²(P)` that is the case of
-  1.1 here with sites `t − 1, …, t − n`; each is proved in its own generality, and neither
-  roadmap consumes the other.
 - The roadmap ScatteredDataKernelInterpolation treats deterministic interpolation with
   conditionally positive definite kernels: the power kernels (its 3.3), unique solvability with
   polynomial augmentation (3.4), the interpolant (4.1), the power function (4.2) and the

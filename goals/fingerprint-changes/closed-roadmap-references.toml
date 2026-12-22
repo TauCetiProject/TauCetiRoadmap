@@ -11,3 +11,10 @@ from_fp = "e84e1b4a25cf"
 to_fp = "dae7e3edd59b"
 fp_rule = 1
 kind = "editorial"
+
+[[section]]
+key = "EllipticSystemsAndElasticity.1.2"
+from_fp = "a291b0575f08"
+to_fp = "6ce64f6a4d24"
+fp_rule = 1
+kind = "editorial"

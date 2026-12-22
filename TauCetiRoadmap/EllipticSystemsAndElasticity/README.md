@@ -175,8 +175,8 @@ Let `F : ℝ^{N×d} → ℝ` be `C²` and `u ∈ C¹(Ω; ℝ^N)` with `∫_K F(�
 `D²F(∇u(x))(ζ⊗η, ζ⊗η) ≥ 0` (Giaquinta–Martinazzi, Chapter 3). Route: the second variation
 `∫ D²F(∇u)(∇φ, ∇φ) ≥ 0`, then the test maps `φ_ε(y) = ε χ(y) sin(η · y / ε) ζ` with
 `χ ∈ C_c^∞(Ω)`: `∇φ_ε = χ cos(η·y/ε) ζ⊗η + O(ε)`, and `cos²(η·y/ε) → 1/2` weakly, give
-`∫ χ² D²F(∇u)(ζ⊗η, ζ⊗η) ≥ 0` for every `χ`. The one-variable case `d = 1` is Legendre's condition of
-ClassicalCalculusOfVariations §2.2 (for curves in `ℝ^N`); the scalar case `N = 1` says that
+`∫ χ² D²F(∇u)(ζ⊗η, ζ⊗η) ≥ 0` for every `χ`. The one-variable case `d = 1` is Legendre's necessary
+condition for curves in `ℝ^N`; the scalar case `N = 1` says that
 `D²F(∇u(x))` is positive semidefinite.
 
 **Checks.**
@@ -1213,9 +1213,6 @@ in the plane; and the stationary Stokes system on bounded Lipschitz domains with
   only for the divergence of vector fields, the top degree of the de Rham complex.
 - **BanachSpaceTheory** owns the duality `(Lᵖ(μ))* ≅ L^q(μ)` (§5.6), which de Rham's theorem in
   §3.1 consumes.
-- **ClassicalCalculusOfVariations** owns, in its §2.2, Legendre's necessary condition for curves at
-  weak local minima; for a Lagrangian `F(y′)` it implies the case `d = 1` of §1.2, which §1.2 proves
-  with the other dimensions without consuming it.
 - **Prior formalization.** [PDEAtlas](https://github.com/lean-dojo/PDEAtlas) (Apache-2.0, read at
   commit `bf55108`) proves the Legendre–Hadamard condition at interior points for `C²` maps that
   minimize along every compactly supported smooth direction
