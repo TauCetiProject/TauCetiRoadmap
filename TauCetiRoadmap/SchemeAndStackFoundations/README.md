@@ -2658,20 +2658,32 @@ G-ring by *IsGRing.of_finiteType* (§0.21), and the two preceding statements app
   and the target of the map is `ℤ[[t]]`; a statement for local G-rings alone does not reach this
   case.
 
-### 0.32 Monomial bases over R-th powers
+### 0.32 Monomial bases over R-th powers of the variables
 
 Let `A` be a commutative ring and `R ≥ 1`. The polynomial case is Tau Ceti's:
 `TauCeti.MvPolynomial.basisExpand` is the basis of a polynomial ring in any set of variables over
 itself along `x_i ↦ x_i^R` given by the monomials with all exponents `< R`, and
-`TauCeti.Polynomial.expandBasis` is its one-variable form `1, x, …, x^{R−1}`. Prove:
+`TauCeti.Polynomial.expandBasis` is its one-variable form `1, x, …, x^{R−1}`. The one-variable
+Laurent decomposition is Tau Ceti's as well, over any commutative semiring: with
+`LaurentSeries.expand` the substitution `y ↦ x^R`, the component `LaurentSeries.contract` of a
+Laurent series `f` at a residue `e < R` has at `y^k` the coefficient of `f` at `x^{Rk+e}`;
+`LaurentSeries.sum_single_mul_expand_contract` writes `f` as `Σ_{e<R} x^e·expand(contract f e)`,
+`LaurentSeries.contract_eq_of_sum_eq` makes the components unique,
+`LaurentSeries.contract_expand_mul` makes them linear over the image of `LaurentSeries.expand`,
+and `LaurentSeries.order_expand` says that the substitution multiplies orders by `R`. Over a field
+`K`, `TauCeti.LaurentSeries.Level.basis` is the resulting basis of `K((x))` over `K((x^R))`, with
+vectors `1, x, …, x^{R−1}` (`TauCeti.LaurentSeries.Level.basis_apply`). Prove:
 
 - (i) `A[[x_1, …, x_m]]` is free over its subring `A[[x_1^R, …, x_m^R]]`, the image of the
   substitution `x_i ↦ x_i^R` (Mathlib `MvPowerSeries.expand`), on the monomials with all exponents
   `< R`;
-- (ii) `A((x))` is free over `A((x^R))` on `1, x, …, x^{R−1}`. For `n ≥ 1`, `A[x]/(x^{Rn})` is free
-  on the same elements over the image of `A[x^R]`, which is a copy of `A[y]/(y^n)`. A sum
+- (ii) `A((x))` is free over `A((x^R))` on `1, x, …, x^{R−1}`: with `A((x))` an `A((y))`-module
+  through `y ↦ x^R`, the map `A((y))^R → A((x))`, `(g_e) ↦ Σ_{e<R} x^e·g_e(x^R)`, is a linear
+  bijection, hence a basis, over any commutative ring `A`; its surjectivity, injectivity and
+  linearity are the Tau Ceti statements above. For `n ≥ 1`, `A[x]/(x^{Rn})` is free on the same
+  elements over the image of `A[x^R]`, which is a copy of `A[y]/(y^n)`. A sum
   `Σ_{e<R} x^e·g_e(x^R)` with `g_e ∈ A((y))` has `x`-order `≥ Rm`, for `m ∈ ℤ`, if and only if
-  every `g_e` has `y`-order `≥ m`;
+  every `g_e` has `y`-order `≥ m`, the order of `0` being `+∞`;
 - (iii) `A((t))[x]/(x^{Rn})` is free over the image of `A((t))[x]/(x^n)` under `x ↦ x^R`,
   `t ↦ t^R`, on the monomials `x^a t^b` with `0 ≤ a, b < R`;
 - (iv) let `k` be a perfect field of characteristic `p`, `R` a power of `p`, `X` a `k`-scheme that
@@ -2681,18 +2693,20 @@ itself along `x_i ↦ x_i^R` given by the monomials with all exponents `< R`, an
   `Ô_{X,x}` is `k[[u_1^R, …, u_d^R]]`, and `Ô_{X,x}` is free over it on the monomials `u^β` with
   all `β_i < R`, of rank `R^d`.
 
-Route. Every integer is uniquely `Rq + e` with `0 ≤ e < R`. For power series and Laurent series,
-group the coefficients by the residues of the exponents: a series is uniquely the sum over residue
-vectors `β` of `x^β·g_β(x^R)`, where `g_β` collects the coefficients at the exponents `≡ β`. This
-gives (i) and the first clause of (ii); the subrings are the images of Mathlib's
-`MvPowerSeries.expand` and Tau Ceti's `LaurentSeries.expand`, which multiply orders by `R` (Mathlib
-`MvPowerSeries.order_expand`, `PowerSeries.order_expand`). In (ii), `x^e·g_e(x^R)` has `x`-order
-`e + R·ord(g_e)`, and these orders lie in distinct residue classes mod `R`, so the order of the sum
-is the least of them; since `0 ≤ e < R`, `e + R·o ≥ Rm` holds exactly when `o ≥ m`. For the
-truncation, `TauCeti.Polynomial.expandBasis` writes `A[x] = ⊕_{e<R} x^e·A[x^R]`, and the ideal
-`(x^{Rn})` is `⊕_{e<R} x^e·(x^R)^n·A[x^R]`, so the quotient is `⊕_{e<R} x^e·A[x^R]/((x^R)^n)`. (iii)
-is (ii) over `A((t))` in `x`, followed by the first clause of (ii) in `t`, the two bases composed
-by Mathlib's `Module.Basis.smulTower`. For (iv), étale coordinates (§0.8) give an open `V ∋ x` and
+Route. Every integer is uniquely `Rq + e` with `0 ≤ e < R`. For power series, group the
+coefficients by the residues of the exponents: a series is uniquely the sum over residue vectors
+`β` of `x^β·g_β(x^R)`, where `g_β` collects the coefficients at the exponents `≡ β`. This gives
+(i); the subring is the image of Mathlib's `MvPowerSeries.expand`, which multiplies orders by `R`
+(Mathlib `MvPowerSeries.order_expand`, `PowerSeries.order_expand`). In the first clause of (ii),
+the components `f ↦ contract f e` invert the map `(g_e) ↦ Σ_e x^e·g_e(x^R)` by the Tau Ceti
+existence and uniqueness, and are `A((y))`-linear by `LaurentSeries.contract_expand_mul`. For the
+order clause, the coefficient of `Σ_e x^e·g_e(x^R)` at `x^{Rk+e}` is that of `g_e` at `y^k` (Tau
+Ceti's `LaurentSeries.coeff_sum_single_mul_expand`), and for `0 ≤ e < R`, `Rk + e < Rm` holds
+exactly when `k < m`. For the truncation, `TauCeti.Polynomial.expandBasis` writes
+`A[x] = ⊕_{e<R} x^e·A[x^R]`, and the ideal `(x^{Rn})` is `⊕_{e<R} x^e·(x^R)^n·A[x^R]`, so the
+quotient is `⊕_{e<R} x^e·A[x^R]/((x^R)^n)`. (iii) is (ii) over `A((t))` in `x`, followed by the
+first clause of (ii) in `t`, the two bases composed by Mathlib's `Module.Basis.smulTower`. For
+(iv), étale coordinates (§0.8) give an open `V ∋ x` and
 an étale `g : V → 𝔸^d_k`, with `g(x) = 0` after a translation, as `x` is `k`-rational. Put
 `B = O_{𝔸^d,0}` and `C = O_{X,x}`. The map `B → C` is flat and local, `𝔪_B C = 𝔪_C` (Mathlib
 `Algebra.IsUnramifiedAt.map_eq`), and both residue fields are `k`. So for every `n`, `C/𝔪_C^n` is a
@@ -2706,9 +2720,12 @@ continuous ring endomorphism of `k[[u]]` in characteristic `p`, sending `Σ a_α
 `k[[u^R]]`, and (i) with `A = k` gives the basis.
 
 *Needs:* §0.8; Tau Ceti `TauCeti.MvPolynomial.basisExpand`, `TauCeti.Polynomial.expandBasis`,
-`LaurentSeries.expand`; Mathlib `MvPowerSeries.expand`, `MvPowerSeries.order_expand`,
-`PowerSeries.order_expand`, `LaurentSeries`, `Module.Basis.smulTower`,
-`Algebra.IsUnramifiedAt.map_eq`, `Module.free_of_flat_of_isLocalRing`.
+`LaurentSeries.expand`, `LaurentSeries.contract`, `LaurentSeries.sum_single_mul_expand_contract`,
+`LaurentSeries.contract_eq_of_sum_eq`, `LaurentSeries.contract_expand_mul`,
+`LaurentSeries.coeff_sum_single_mul_expand`, `LaurentSeries.order_expand`,
+`TauCeti.LaurentSeries.Level.basis`, `TauCeti.LaurentSeries.Level.basis_apply`; Mathlib
+`MvPowerSeries.expand`, `MvPowerSeries.order_expand`, `PowerSeries.order_expand`, `LaurentSeries`,
+`Module.Basis.smulTower`, `Algebra.IsUnramifiedAt.map_eq`, `Module.free_of_flat_of_isLocalRing`.
 
 **Checks.**
 - `R = 1` is the identity. For `R = 2`, `A[x]/(x⁴)` is free over the image `A[y]/(y²)` of `A[x²]`
@@ -2718,10 +2735,11 @@ continuous ring endomorphism of `k[[u]]` in characteristic `p`, sending `Σ a_α
   and `5` is not.
 - *Orders.* With `R = 2`, `x·g(x²)` for `g = y^{−1}` is `x^{−1}`, of `x`-order `−1 ≥ 2·(−1)`, and
   `g` has `y`-order `−1 ≥ −1`. For `m = 0` both conditions fail together.
-- *Finitely many variables in (i).* With infinitely many variables `x_i`, the power series
-  `Σ_i x_i` has a nonzero component at each of the infinitely many monomials `x_i`, so it is not a
-  finite combination of the monomials over the subring. The polynomial case has no such
-  restriction.
+- *Finitely many variables in (i).* Let `R ≥ 2` and `A ≠ 0`. With infinitely many variables
+  `x_i`, the power series `Σ_i x_i` has a nonzero component at each of the infinitely many
+  monomials `x_i`, so it is not a finite combination of the monomials over the subring. The
+  polynomial case has no such restriction, and for `R = 1` the only monomial is `1` and (i) holds
+  in any set of variables.
 - *Two variables.* (iii) with `A = k`, `R = 2` and `n = 1`: `k((t))[x]/(x²)` has basis
   `1, t, x, xt` over the copy `k((t²))` of `k((t))`, of dimension `4 = 2·2`.
 - *A smooth point.* For the affine plane over a perfect field `k` of characteristic `2`, at the
@@ -2747,9 +2765,11 @@ projection isomorphism `f_*M ⊗ N ≅ f_*(M ⊗ f^*N)` (Tau Ceti's
 frame `n` over `V` it is the identity on coordinates. Prove *baseChange_frame*: for `g : Y′ → Y`,
 `X′ = X ×_Y Y′`, `f′ : X′ → Y′` and `g′ : X′ → X` the projections, the families `(g′^*b_d)` and
 `(g′^*e_i)` are frames of `f′_*O_{X′}` over `g^{−1}(V)` and of `g′^*M` over `f′^{−1}(g^{−1}(V))`,
-and the base change isomorphism `g^*f_*M ≅ f′_*g′^*M` (Tau Ceti's
-`AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`) sends
-`g^*(b_d·e_i)` to `g′^*b_d·g′^*e_i`, so it too is the identity on coordinates.
+and the base change isomorphism `g^*f_*M ≅ f′_*g′^*M` (Tau Ceti's base change morphism
+`AlgebraicGeometry.Scheme.Modules.pushforwardBaseChange`, invertible here by
+`AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`, as `f` is
+affine and `M` quasi-coherent) sends `g^*(b_d·e_i)` to `g′^*b_d·g′^*e_i`, so it too is the
+identity on coordinates.
 
 Route. Over `V`, the frame `e` identifies `M|_{f^{−1}(V)}` with `O^I`, so `f_*M|_V` with
 `(f_*O_X)^I|_V`, and the frame `b` identifies `f_*O_X|_V` with `O_V^D` as `O_V`-modules; the
@@ -2763,6 +2783,7 @@ stated values. That `f_*M` is finite locally free is Tau Ceti's
 
 *Needs:* §0.4; Tau Ceti `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward`,
 `AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`,
+`AlgebraicGeometry.Scheme.Modules.pushforwardBaseChange`,
 `AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`; Mathlib
 `IsFinite`, `Flat`, `LocallyOfFinitePresentation`.
 
