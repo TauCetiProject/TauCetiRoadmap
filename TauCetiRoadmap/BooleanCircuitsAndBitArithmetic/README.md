@@ -1344,7 +1344,12 @@ the trace is *consistent* if each read finds its value there (`IsConsistent`).
   (T − 1)(2w_a + 3w + 2) + w gates. The circuit compares addresses only for equality, so it serves
   every linear order on A.
 
-(Proved here.) Route for the count: at a position j ≥ 1 of the sorted trace the condition says
+(Proved here.) Route for the count: if w = 0, every value is the empty word, so the test is
+constant true and needs no gate. If w ≥ 1 and w_a = 0, all addresses agree, so at j ≥ 1 test
+that the operation is a write or v_j = v_(j−1), using 2w − 1 gates by 5.4 and one gate combining
+the equality with ρ_j. The first condition costs w gates and joining the T conditions costs
+T − 1 gates, giving (T − 1)(2w + 1) + w ≤ (T − 1)3w + w.
+For w ≥ 1 and w_a ≥ 1, at a position j ≥ 1 of the sorted trace the condition says
 that the operation is a write or that every bit of v_j is the conjunction of
 [α_(j−1) = α_j] with the same bit of v_(j−1). That takes 2w_a − 1 gates for the equality of
 addresses (5.4), 2w gates for the bits, w − 1 for the disjunction of the mismatches and one with
@@ -1355,6 +1360,9 @@ conjunctions join the T conditions.
 
 **Checks.**
 
+- For w = 0 every trace is consistent and the test is constant true with zero gates, including
+  when w_a = 0. For w_a = 0, w = 1 and T = 2, the route uses 1 + 2 + 1 = 4 gates, equal to the
+  bound: write(a, 1), read(a, 1) passes, while write(a, 1), read(a, 0) fails.
 - With μ₀ = 0, the trace write(a, 1), write(b, 2), read(a, 1) is consistent. The order that sorts
   the addresses but places read(a, 1) before write(a, 1) is not stable, and along it the read sees
   μ₀(a) = 0: stability is needed.
