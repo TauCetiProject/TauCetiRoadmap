@@ -25,8 +25,9 @@ quotient `L_k(𝔤)`, its regularity, and the modular tensor category of its mod
 data. VertexOperatorAlgebrasAndTensorCategories supplies ordinary modules, intertwining operators
 and their tensor products. TensorGroupActionsAndEquivariantization supplies local modules over a
 commutative algebra and the correspondence between vertex operator algebra extensions and
-commutative algebras. Its main application is the Lin–Zheng construction of a fusion category with no
-pivotal structure, which uses the algebras and multiplicities of Layer 5.
+commutative algebras. This roadmap's main application is the Lin–Zheng construction of a fusion
+category with no pivotal structure, which uses the extension algebras and restriction multiplicities
+of `L_4(sp₆) ⊂ L_1(so₂₁)` and `L_4(g₂) ⊂ L_1(so₁₄)`.
 
 Layer 1 treats tensor products of vertex operator algebras and their module categories. Layer 2
 passes from a Lie algebra inclusion to an injective map of simple affine vertex operator algebras.
@@ -56,7 +57,10 @@ branching matrix. Layer 5 works out the three embeddings above.
   VertexOperatorAlgebrasAndTensorCategories it carries that roadmap's modular tensor category
   structure, with twist `θ = exp(2πi L_0)`. For `V = L_k(𝔤)` it is the category `Õ_k` of
   AffineLieAlgebraTensorCategories, with simple objects `L(k,λ)` for `(λ,θ) ≤ k` and conformal
-  weights `h_λ = (λ, λ+2ρ)/2(k+h∨)`.
+  weights `h_λ = (λ, λ+2ρ)/2(k+h∨)`. Between two objects of one such category, `⊗` is its tensor
+  product; between a module of one vertex operator algebra and a module of another it is the tensor
+  product of vector spaces. `⊠` is reserved for the Deligne product of categories and of their
+  objects and maps.
 - **Algebras.** Modules over an algebra `A` in a braided category are right modules, and locality,
   the relative tensor product and the comparison with left modules are those of
   TensorGroupActionsAndEquivariantization §0.3. `C_A^loc` is the category of local modules.
@@ -78,8 +82,9 @@ For vertex operator algebras `V₁` and `V₂` give the tensor product vertex al
 that this is a vertex operator algebra with `L_n = L_n ⊗ 1 + 1 ⊗ L_n` and central charge `c₁ + c₂`,
 that the two factors embed with commuting fields, and that a pair of vertex algebra maps
 `V_i → W` whose images have commuting fields extends uniquely to a vertex algebra map
-`V₁ ⊗ V₂ → W`. Prove the unit, associativity and symmetry isomorphisms, so that finite tensor
-products are defined.
+`V₁ ⊗ V₂ → W`. Prove this universal property for formal vertex algebras over any commutative ring
+for which `V₁ ⊗ V₂` and `W` are torsion-free as abelian groups (`existsUnique_tensorProduct_lift`).
+Prove the unit, associativity and symmetry isomorphisms, so that finite tensor products are defined.
 
 Prove that the following properties pass from `V₁` and `V₂` to `V₁ ⊗ V₂`:
 
@@ -96,11 +101,21 @@ VertexOperatorAlgebrasAndTensorCategories.
 *Needs:* Tau Ceti `TauCeti.FormalVertexAxioms.tensorProduct`;
 VertexOperatorAlgebrasAndTensorCategories Layers 0–1, 4.
 
-Source: Dong–Li–Mason, arXiv:q-alg/9508018, Definition 3.1 and Proposition 3.3 (regularity);
-Frenkel–Huang–Lepowsky for the tensor product and its contragredient.
+Source: McRae, arXiv:2304.14023, Section 2.4 (the tensor product vertex operator algebra);
+Dong–Li–Mason, arXiv:q-alg/9508018, Definition 3.1 and Proposition 3.3 (regularity).
 
-**Check.** The conformal vector `ω₁ ⊗ 𝟙` alone does not give a vertex operator algebra structure on
-`V₁ ⊗ V₂` when `V₂ ≠ ℂ𝟙`: its `L_{−1}` is not the translation operator.
+**Checks.**
+
+- The conformal vector `ω₁ ⊗ 𝟙` alone does not give a vertex operator algebra structure on
+  `V₁ ⊗ V₂` when `V₂` is of CFT type and `V₂ ≠ ℂ𝟙`: its `L_{−1}` is `L_{−1} ⊗ 1`, while the
+  translation operator is `L_{−1} ⊗ 1 + 1 ⊗ L_{−1}`, and `L_{−1}` kills no nonzero homogeneous vector
+  of `V₂` of nonzero weight. For `V₂ = ℂ × ℂ` with `ω = 0`, concentrated in weight 0, the translation
+  of `V₂` is 0 and `ω₁ ⊗ 𝟙` does give one.
+- The universal property fails when only `V₁ ⊗ V₂` is torsion-free. Over `ℤ`, let `V₁ = ℤ[s]` and
+  `V₂ = ℤ[t]` with `T = 0` and `Y(a,z)b = ab`, and let `W = 𝔽_p[x,y]/(x², y²)` with `T = 0` and
+  `Y(c,z)d = cd + E(c) d z^p`, for the linear form `E` with `E(xy) = 1` and `E(1) = E(x) = E(y) = 0`.
+  The ring maps with `s ↦ x` and `t ↦ y` are vertex algebra maps whose images have commuting fields.
+  A lift would send `s ⊗ t` to `xy`, but `(s ⊗ t)_{(−p−1)}𝟙 = 0` while `(xy)_{(−p−1)}𝟙 = 1`.
 
 ### 1.2 Modules of a tensor product
 
@@ -124,7 +139,9 @@ factors, and conformal weights add.
 *Needs:* §1.1; VertexOperatorAlgebrasAndTensorCategories Layers 1, 4, 6, 9–10;
 FiniteTensorAndExactModuleCategories §0.4; PivotalSpherical §6.4; BraidedFusionAndModularData §0.2.
 
-Source: McRae, arXiv:2304.14023, Theorems 4.11 and 5.1.
+Source: McRae, arXiv:2304.14023, Proposition 2.10 (module maps), Proposition 3.5 (simple modules,
+from Frenkel–Huang–Lepowsky, Proposition 4.7.2 and Theorem 4.7.4, as cited there) and Theorems 4.11
+and 5.1.
 
 **Check.** `L_1(so₇) ⊗ L_1(so₇)` has nine simple modules. The pair (spin, spin) has conformal weight
 `7/8`, and the simple current (vector, vector) has weight `1` and trivial twist although neither
@@ -144,8 +161,10 @@ inclusions through a semisimple intermediate algebra `⊕_m 𝔪_m`, prove
 
 For an orthogonal representation `𝔥_i → so(W)` with `dim W ≥ 5`, prove `d_i = ¼ tr_W((θ_i∨)²)`.
 
-*Needs:* AffineLieAlgebras A2.2; LieHighestWeight Layer 3;
+*Needs:* AffineLieAlgebras §A2.2; LieHighestWeight Layer 3;
 Tau Ceti `RootPairing.Base.killingForm_coroot_highestRoot`.
+
+Source: Adamović–Perše, arXiv:1101.4484, Section 2 (the Dynkin multi-index).
 
 **Checks.**
 
@@ -162,9 +181,15 @@ deduce that there is a unique vertex algebra map
 `V^{k₁}(𝔥₁) ⊗ ⋯ ⊗ V^{k_r}(𝔥_r) → V^k(𝔤)`
 
 sending the current state of `x` to that of `j(x)`. It preserves the vacuum, translation and the
-grading by conformal weight. Prove functoriality for composable inclusions.
+grading by conformal weight. Prove functoriality for composable inclusions. For one factor, prove the
+map over any field of characteristic zero, for a Lie algebra map that multiplies chosen invariant
+symmetric forms by a scalar `d`, from level `d k` to level `k` (`existsUnique_vacuumHom`, with
+`currentState` the current state `x_{−1}𝟙`).
 
-*Needs:* §§1.1, 2.1; AffineLieAlgebras A2.1, A6.1–A6.2.
+*Needs:* §§1.1, 2.1; AffineLieAlgebras §§A2.1, A6.1–A6.2.
+
+Source: Adamović–Perše, arXiv:1101.4484, Section 2 (the subalgebra generated by `𝔥` in the universal
+affine vertex algebra).
 
 **Check.** If all the levels are noncritical and `j` is not surjective, the map does not send the
 Sugawara vector to the Sugawara vector: the leading symbol of the target vector has a nonzero
@@ -233,10 +258,12 @@ Equivalently, for every simple summand of `𝔭`, with highest weights `λ_i` fo
 - so the submodule generated by `δ` lies in weights at least 2. It is proper, and `L_k(𝔤)` is a
   simple module, so `δ = 0`.
 
-*Needs:* §§2.1, 2.4; AffineLieAlgebras A6.1–A6.2; AffineLieAlgebraTensorCategories §1.2.
+*Needs:* §§2.1, 2.4; AffineLieAlgebras §§A6.1–A6.2; AffineLieAlgebraTensorCategories §1.2.
 
-Source: Adamović–Kac–Möseneder Frajria–Papi–Perše, arXiv:1509.06512, Theorem 2.1 and
-Corollary 2.2; Adamović–Perše (2013), Theorem 1.
+Source: Adamović–Perše, arXiv:1101.4484, Theorem 1.1 (proved as Theorem 2.2), for any reductive
+subalgebra with an orthogonal complement. Adamović–Kac–Möseneder Frajria–Papi–Perše,
+arXiv:1509.06512, Corollary 2.2, give the numerical form for equal-rank subalgebras; their argument
+does not use that hypothesis, which fails for the inclusions of §§3.3 and 5.1.
 
 **Checks.**
 
@@ -257,6 +284,8 @@ multiplicities `dim Hom_V(N, Res M)`, that these multiplicities determine the gr
 *Needs:* §§1.1–1.2, 2.4, 3.1; VertexOperatorAlgebrasAndTensorCategories Layers 1, 4, 10;
 AffineLieAlgebraTensorCategories §1.3.
 
+Source: Adamović–Perše, arXiv:1101.4484, Remark 2.3 (equality of central charges).
+
 **Check.** Equality of central charges is a consequence, and it rules out one block `so₇ ⊂ so₂₁` at
 level 1, where the charges are `7/2` and `21/2`.
 
@@ -274,9 +303,13 @@ the kernel of the bracket `Λ²𝔥 → 𝔥`. On `Λ²𝔥` the Casimir operato
 `⟨Ω(x ∧ y), z ∧ w⟩ = ([x,z],[y,w]) − ([x,w],[y,z]) = ([x,y],[z,w])`
 
 for the determinant pairing. So `Ω` vanishes on `𝔭`, where the Casimir operator is `4h∨`, and the
-operator of §3.1 is `4h∨/(2(h∨ + h∨)) = 1`.
+operator of §3.1 is `4h∨/(2(h∨ + h∨)) = 1`. In the normalization of the Killing form, where the
+Casimir operator acts on `𝔥` by 1, this says that it acts by 2 on every endomorphism of `𝔥` that is
+skew for the Killing form and orthogonal to `ad(𝔥)` under the trace form. Prove this identity for
+every Lie algebra with nondegenerate Killing form over a field of characteristic zero
+(`sum_lie_ad_lie_ad_eq_two_smul`).
 
-*Needs:* §§2.1, 2.4, 3.1; AffineLieAlgebras A2.2.
+*Needs:* §§2.1, 2.4, 3.1; AffineLieAlgebras §A2.2.
 
 **Checks.**
 
@@ -304,21 +337,22 @@ and each vector factor contributes `(n_i − 1)/(2(1 + n_i − 2)) = ½`.
 Let `V ⊂ U` be a conformal embedding of vertex operator algebras satisfying the ordinary headline
 hypotheses of VertexOperatorAlgebrasAndTensorCategories, such that the conformal weights of every
 simple ordinary `V`-module are nonnegative real numbers and weight 0 occurs only in `V`. Put
-`A = Res U`, with multiplication the map `A ⊠ A → A` corresponding to the vertex operator of `U` and
-unit the inclusion of `V`. Prove that `A` is a commutative algebra in `Ord(V)` with
+`A = Res U`, with multiplication `μ : A ⊗ A → A` the map corresponding to the vertex operator of `U`
+and unit `ι` the inclusion of `V`. Prove that `A` is a commutative algebra in `Ord(V)` with
 `dim Hom(𝟙, A) = 1` and `θ_A = 1`. Prove that `A` has no proper nonzero ideal, by identifying
 ideals of `A` with ideals of `U`, and that for the projection `ε : A → 𝟙` normalized by `ε ∘ ι = 1`
-the pairing `ε ∘ μ : A ⊠ A → 𝟙` is nondegenerate, since its radical is a proper ideal.
+the pairing `ε ∘ μ : A ⊗ A → 𝟙` is nondegenerate, since its radical is a proper ideal.
 
 Prove that `dim A ≠ 0` implies that `A` satisfies the hypotheses of the rigid endpoint of
-TensorGroupActionsAndEquivariantization §0.3. In that case construct a section of `μ` as a map of
+TensorGroupActionsAndEquivariantization §0.3, which in that case gives a section of `μ` as a map of
 `A`-bimodules, so that `A` is separable.
 
 For `V` and `U` as in Conventions with `j_*` conformal, verify every hypothesis: the weights
 `Σ_i (λ_i, λ_i + 2ρ_i)_i/(2(k_i+h_i∨))` are nonnegative and vanish only for `λ = 0`, and `dim A` is a
 sum of positive categorical dimensions.
 
-*Needs:* §§1.1–1.2, 3.2; TensorGroupActionsAndEquivariantization §0.3, Layer 4;
+*Needs:* §§1.1–1.2, 3.2; TensorGroupActionsAndEquivariantization §0.3 and
+TensorGroupActionsAndEquivariantization Layer 4;
 AffineLieAlgebraTensorCategories §§1.2–1.3, 2.2, 3.4;
 VertexOperatorAlgebrasAndTensorCategories Layers 1, 6, 10.
 
@@ -348,7 +382,8 @@ Apply this to every conformal `j_*`, obtaining
 
 `Ord(L_k(𝔤)) ≃ (Ord(L_{k₁}(𝔥₁)) ⊠ ⋯ ⊠ Ord(L_{k_r}(𝔥_r)))_A^loc`.
 
-*Needs:* §§1.2, 3.2, 4.1; TensorGroupActionsAndEquivariantization §0.3, Layer 4;
+*Needs:* §§1.2, 3.2, 4.1; TensorGroupActionsAndEquivariantization §0.3 and
+TensorGroupActionsAndEquivariantization Layer 4;
 VertexOperatorAlgebrasAndTensorCategories Layers 1, 6, 8–10.
 
 Source: Huang–Kirillov–Lepowsky, arXiv:1406.3420, Theorem 3.4; Creutzig–Kanade–McRae,
@@ -370,7 +405,7 @@ For a conformal `j_*` let `b_{λμ} = dim Hom_V(N_λ, Res M_μ)`, for the simple
 *Needs:* §§3.2, 4.1–4.2; AffineLieAlgebraTensorCategories §3.4; BraidedFusionAndModularData §§1.1,
 2.1.
 
-Source: Kirillov–Ostrik, arXiv:math/0101219, Theorems 4.1 and 4.5.
+Source: Kirillov–Ostrik, arXiv:math/0101219, Theorems 1.18 (dimensions), 4.1 and 4.5.
 
 **Check.** For `U = V` the matrix `b` is the identity and `dim A = 1`.
 
@@ -397,8 +432,8 @@ conformal embedding of central charge `21/2` whose restrictions are
 Route: the lowest weight space of `σ` is the spin representation, which restricts to two copies of the
 simple module whose highest weight is the Weyl vector `321`, by Kostant's theorem. Only `321` has
 conformal weight in `21/16 + ℤ`. Since `bᵀb` commutes with `S^U` and the twists of `𝟙`, `v`, `σ` are
-distinct, `bᵀb` is scalar, equal to 4. The labels with integral conformal weight are the four in the
-first row, and `310` occurs once because `𝔭` is the simple module `310` of dimension 189. The labels
+distinct, `bᵀb` is scalar, equal to 4. The four labels of the first row are those whose conformal
+weight is an integer, and `310` occurs once because `𝔭` is the simple module `310` of dimension 189. The labels
 with weight in `1/2 + ℤ` are the four in the second row, and `200` occurs once because the lowest
 weight space of `v` is the adjoint representation. The remaining multiplicities follow from the sums
 of squares.
@@ -406,7 +441,8 @@ of squares.
 *Needs:* §§3.3, 4.3; AffineLieAlgebraTensorCategories §§0.3, 3.3–3.4; LieHighestWeight Layer 6;
 Tau Ceti `TauCeti.SpinPolarizationData.kostantSpinRep_multiplicity`.
 
-Source: Lin–Zheng, arXiv:2612.20629, Lemma 4.1.
+Source: Lin–Zheng, arXiv:2612.20629, proof of Lemma 4.1, for the rows of `𝟙` and `σ`; the row of `v`
+follows from the route above.
 
 **Check.** The conformal weights in the first row are `0, 1, 2, 3`, in the second `1/2, 3/2, 3/2, 5/2`,
 and in the third `21/16`. The dimensions `1024 = 2 · 512` match on the lowest weight space of `σ`.
@@ -425,17 +461,22 @@ whose restrictions are
 | `v` | `(0,1) ⊕ (4,0)` |
 | `s₊` and `s₋` | `(1,1)` |
 
-Route: `𝔭` is the simple module `(3,0)` of dimension 77, and `(0,0)` and `(3,0)` are the only labels
-with integral conformal weight. Each half-spin representation restricts to the 64-dimensional simple
+Route: `𝔭` is the simple module `(3,0)` of dimension 77, and no label other than `(0,0)` and `(3,0)`
+has an integer as conformal weight. Each half-spin representation restricts to the 64-dimensional simple
 module whose highest weight is the Weyl vector, and `(1,1)` is the only label with weight in
-`7/8 + ℤ`. The vacuum row of `S^U` is constant, so all column sums of `bᵀb` are equal, and the columns
-of `s₊` and `s₋` give 2. The only labels with weight in `1/2 + ℤ` are `(0,1)` and `(4,0)`, so each
-occurs once in `v`.
+`7/8 + ℤ`. Every entry of the vacuum row of `S^U` is `1/2`, and the twist of `𝟙` differs from the
+other three twists, so the support of the vacuum column of `b` meets that of no other column.
+Reading the vacuum row of both sides of `S^U bᵀb = bᵀb S^U` then gives every column of `bᵀb` the sum
+`(bᵀb)_{𝟙𝟙}`, and the column of `s₊` shows that this sum is 2, since `(1,1)` occurs once in `s₊` and
+once in `s₋`. The only labels with weight in `1/2 + ℤ` are `(0,1)` and `(4,0)`, so each occurs once
+in `v`.
 
 *Needs:* §§3.3, 4.3; AffineLieAlgebraTensorCategories §§0.3, 3.3–3.4; LieHighestWeight Layers 6 and 8;
 Tau Ceti `TauCeti.SpinPolarizationData.kostantSpinRep_multiplicity`.
 
-Source: Lin–Zheng, arXiv:2612.20629, Lemma 4.1.
+Source: Lin–Zheng, arXiv:2612.20629, Lemma 4.1 and its proof, for the row of `s₊` and `s₋` and for
+each of the other two rows being a sum of two distinct simple modules; their labels follow from the
+route above.
 
 **Check.** `s₊` and `s₋` are not isomorphic but have isomorphic restrictions, so `Res` is not full.
 The label `(0,2)` also has a 77-dimensional lowest weight space, but conformal weight `5/4`.
@@ -482,7 +523,8 @@ This roadmap owns:
   inclusion of Lie algebras;
 - the criterion for equality of conformal vectors, and the adjoint and block embeddings into
   orthogonal algebras;
-- for a conformal extension, the separability of the extension algebra, the braided tensor structure
+- for a conformal extension, the proof that the extension algebra satisfies the hypotheses under
+  which TensorGroupActionsAndEquivariantization §0.3 makes it separable, the braided tensor structure
   on the equivalence with local modules, and the branching matrix with its modular properties;
 - the restrictions in Layer 5.
 
@@ -527,7 +569,7 @@ Outside this roadmap:
 ### From TensorGroupActionsAndEquivariantization
 
 - 0.3: local modules, relative tensor products, the descended braiding and twist, and the rigid
-  endpoint.
+  endpoint with its `A`-bimodule section of the multiplication.
 - Layer 4: the correspondence between extensions and commutative algebras with trivial twist, and
   between modules of the extension and local modules.
 
@@ -558,7 +600,8 @@ Outside this roadmap:
 - D. Adamović, V. G. Kac, P. Möseneder Frajria, P. Papi, O. Perše, *Finite vs infinite decompositions
   in conformal embeddings*, [arXiv:1509.06512](https://arxiv.org/abs/1509.06512).
 - D. Adamović, O. Perše, *Some general results on conformal embeddings of affine vertex operator
-  algebras*, Algebr. Represent. Theory 16 (2013), 51–64.
+  algebras*, Algebr. Represent. Theory 16 (2013), 51–64,
+  [arXiv:1101.4484](https://arxiv.org/abs/1101.4484); theorem numbers as in arXiv version 2.
 - T. Creutzig, S. Kanade, R. McRae, *Tensor categories for vertex operator superalgebra extensions*,
   Mem. Amer. Math. Soc. 295 (2024), no. 1472, [arXiv:1705.05017](https://arxiv.org/abs/1705.05017).
 - C. Dong, H. Li, G. Mason, *Regularity of rational vertex operator algebras*, Adv. Math. 132 (1997),

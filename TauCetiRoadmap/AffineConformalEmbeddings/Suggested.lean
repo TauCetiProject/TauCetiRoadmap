@@ -11,7 +11,8 @@ targets that can be stated against the pinned Mathlib and Tau Ceti, and is not a
 checklist.
 
 * `existsUnique_tensorProduct_lift` is the universal property of the tensor product in §1.1, for
-  formal vertex algebras without a conformal vector.
+  formal vertex algebras without a conformal vector, over a commutative ring, with `V ⊗[R] W` and
+  the target torsion-free.
 * `existsUnique_vacuumHom` is the map of universal affine vertex algebras in §2.2 for one source
   factor. For several factors combine it with `existsUnique_tensorProduct_lift`.
 * `sum_lie_ad_lie_ad_eq_two_smul` is the Casimir calculation of §3.3 on the orthogonal complement
@@ -19,11 +20,12 @@ checklist.
 
 The remaining headline targets need objects that the pins do not have:
 
-* the embedding of simple quotients (§2.4) and the weight-one criterion (§3.1) need the simple
-  affine vertex operator algebra `L_k(𝔤)` with its conformal vector;
-* the equivalence with local modules (§4.2), the branching matrix (§4.3) and the restrictions of
-  Layer 5 need the braided tensor category of ordinary modules of a vertex operator algebra and its
-  local modules over a commutative algebra.
+* the embedding of simple quotients (§2.4), the weight-one criterion (§3.1) and the adjoint and
+  block conformal embeddings (§§3.3–3.4) need the simple affine vertex operator algebra `L_k(𝔤)`
+  with its conformal vector;
+* the extension algebra (§4.1), the equivalence with local modules (§4.2), the branching matrix
+  (§4.3) and the restrictions of Layer 5 need the braided tensor category of ordinary modules of a
+  vertex operator algebra and its local modules over a commutative algebra.
 -/
 
 noncomputable section
@@ -41,8 +43,10 @@ variable {R V W Z : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGr
   [AddCommGroup Z] [Module R Z] [HasUniqueDiv (V ⊗[R] W)]
   {A : FormalVertexAxioms R V} {B : FormalVertexAxioms R W} {C : FormalVertexAxioms R Z}
 
-/-- §1.1: two maps with commuting images extend uniquely to the tensor product. -/
-theorem existsUnique_tensorProduct_lift (f : A.Hom C) (g : B.Hom C)
+/-- §1.1: two maps with commuting images extend uniquely to the tensor product, when the target is
+torsion-free as an abelian group, as `V ⊗[R] W` is. Torsion-freeness of the target makes its
+creation series `c₍₋ₖ₋₁₎|0⟩` determined by its translation through `k! • c₍₋ₖ₋₁₎|0⟩ = Tᵏ c`. -/
+theorem existsUnique_tensorProduct_lift [HasUniqueDiv Z] (f : A.Hom C) (g : B.Hom C)
     (hfg : ∀ (a : V) (b : W) (m n : ℤ), Commute ((C.field (f a))[[m]]) ((C.field (g b))[[n]])) :
     ∃! h : (A.tensorProduct B).Hom C,
       (∀ a, h (a ⊗ₜ[R] B.vacuum) = f a) ∧ ∀ b, h (A.vacuum ⊗ₜ[R] b) = g b := by
