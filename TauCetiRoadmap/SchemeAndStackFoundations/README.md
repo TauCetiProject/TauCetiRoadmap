@@ -9170,8 +9170,9 @@ the vanishing ideals of the finitely many components of `D` form a datum of Tau 
 `AlgebraicGeometry.Scheme.SNCData` whose divisor has stalk `(∏tᵢ) = I(D)_y` at `y`, so its support is
 `D`; it is transverse, because a stratum through `y` is cut out by the `tᵢ` of a nonempty subset, and
 iterating `TauCeti.IsRegularLocalRing.quotient_span_singleton` makes the quotient regular of the right
-dimension. Converse: at `y`, Tau Ceti's `AlgebraicGeometry.Scheme.SNCData.IsTransverse.exists_stalkIdeal_eq_span`
-gives local equations `fᵢ` of the components through `y`, part of a regular system of parameters, whose
+dimension. Converse: at `y`, Tau Ceti's `exists_stalkIdeal_eq_span` (in the namespace
+`AlgebraicGeometry.Scheme.SNCData.IsTransverse`) gives local equations `fᵢ` of the components through
+`y`, part of a regular system of parameters, whose
 product generates the stalk of the divisor; by (a) the `(fᵢ)` are the distinct minimal primes of the
 stalk of `I(D)`, one for each component through `y`; a component `C` is regular, since `I(C)_z = (f)`
 with `f` a parameter at `z ∈ C`; the finitely many equalities of stalks at `y` hold on an affine `V`,
@@ -9192,8 +9193,7 @@ components through `y`, the others having unit stalk, so `J_y = (∏ fᵢ^{eᵢ}
 components as in (b), these equalities spread to an affine `V ∋ y`.
 
 *Needs:* §4.17; Tau Ceti `AlgebraicGeometry.Scheme.SNCData`,
-`AlgebraicGeometry.Scheme.SNCData.IsTransverse`,
-`AlgebraicGeometry.Scheme.SNCData.IsTransverse.exists_stalkIdeal_eq_span`,
+`AlgebraicGeometry.Scheme.SNCData.IsTransverse` (with `exists_stalkIdeal_eq_span` in its namespace),
 `AlgebraicGeometry.Scheme.IsSNCSupport`, `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal`,
 `AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le`,
 `TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq`,
