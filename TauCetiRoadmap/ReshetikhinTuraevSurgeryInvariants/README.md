@@ -7,6 +7,7 @@ surgery normalization, and prove independence of surgery presentation.
 Extend the invariant to embedded colored framed links and compare the
 two normalizations below. DiagrammaticCoherence supplies framed ribbon-link
 evaluation, GeometricTopology supplies Dehn filling and surgery presentations,
+FourManifolds supplies framed-link handlebodies and their Kirby moves,
 and BraidedFusionAndModularData supplies the categorical modular identities.
 Layer 0 connects evaluation with geometric surgery; Layer 1 proves sliding
 and presentation independence; Layer 2 compares normalizations and extends
@@ -41,11 +42,11 @@ Consume the typed framed ribbon-link category and evaluation functor of
 DiagrammaticCoherence §§7.1, 8.1–8.2. Read its closed-link evaluation through
 End(𝟙_C)≅k. Extend multilinearly to formal colors by finite sums, and prove
 independence of simple representatives and invariance under framed isotopy and permutation
-of components. Reuse §8.2’s closure/trace and orientation/dual comparisons.
+of components. Reuse DiagrammaticCoherence §8.2’s closure/trace and orientation/dual comparisons.
 Prove disjoint-union multiplicativity and the values of zero-, positive-
 and negative-one-framed unknots colored by Ω: Dim(C), Δ+ and Δ−.
 
-*Needs:* DiagrammaticCoherence §§7.1, 8.1–8.2; PivotalSpherical Layer 10;
+*Needs:* DiagrammaticCoherence §§7.1, 8.1–8.2; PivotalSpherical §§2.1, 6.9, 10.1;
 BraidedFusionAndModularData §§1.1, 3.3; native simple objects, categorical
 traces, finite sums and scalar endomorphisms.
 
@@ -53,35 +54,67 @@ traces, finite sums and scalar endomorphisms.
 For a semion category with d=(1,1), θ=(1,i), its n-framed unknot evaluates
 to 1+i^n. Formal coefficients d_i need not be nonnegative integers.
 
-### 0.2 Integral framed surgery and Kirby moves
+### 0.2 Framed surgery comparison and Kirby completeness
 
-Use GeometricTopology §5.2's link, solid-torus-neighborhood and filling
-carriers to associate an actual oriented smooth manifold M_L to an
-integer-framed link L in S³. Give the bridge from the framed ribbon model
-of §0.1 to those surgery data, including meridian/longitude and orientation
-conventions. Prove independence of collars and chosen tubular neighborhoods.
+Consume FourManifolds §1.4's actual oriented framed-link 0/2-handlebody
+W_L, full integral linking matrix B_L, framed handle slides with specified
+bands, and addition/removal of an unlinked ±1-framed unknot. Reuse its
+integral congruence B_L ↦ PᵀB_LP, orthogonal ±1 summand, and oriented
+boundary diffeomorphisms. These moves and their boundary invariance are
+not constructed a second time here.
 
-Construct the two Kirby moves on these presentations: adding/removing a
-disjoint ±1-framed unknot, and an oriented framed handle slide with its
-specified band. Prove that they preserve the oriented surgery manifold.
-Prove the converse Kirby theorem for this model, and combine it with
-GeometricTopology's Lickorish–Wallace theorem to represent every closed
-connected oriented smooth 3-manifold. The converse is proved for
-the actual geometric surgery model.
+Compare ∂W_L, with its outward-first orientation, to GeometricTopology
+§5.2's integer Dehn filling M_L. Construct the comparison from the
+geometric ribbon presentation of §0.1, retaining orientations, meridians,
+preferred longitudes, integer framings and the actual exterior inclusions.
+Prove that changes of collars, tubular neighborhoods and ribbon-to-filling
+choices give compatible oriented diffeomorphisms. This comparison is the
+new bridge; it is not a second definition of Dehn filling or a matrix
+assigned to an abstract manifold.
 
-For the integer symmetric linking matrix B_L, define e± as its real
-positive/negative inertia counts, excluding zero eigenvalues. Prove
-invariance under the integral congruence of a handle slide, the changes
-under ±1 stabilization, and b₁(M_L)=m−e+−e−. The homology comparison uses
-the actual filling presentation, not just a matrix assigned to a manifold.
+**Converse Kirby theorem.** For every two finite oriented integer-framed
+links L and L′ in S³, if there exists an orientation-preserving
+diffeomorphism M_L ≅ M_L′, there exists a finite sequence from L to L′
+of framed ambient isotopies, component reordering/orientation changes,
+framed handle slides and disjoint ±1 stabilizations or their inverses.
+Orientation changes here change the chosen orientation of a surgery
+component and preserve its integer framing. Conversely, every such
+sequence gives an orientation-preserving diffeomorphism of the fillings
+by FourManifolds §1.4 and the comparison above. The statement concerns
+existence of a diffeomorphism; it does not claim that the sequence realizes
+every prescribed diffeomorphism on the nose. Combine this result with
+GeometricTopology §5.2's Lickorish–Wallace theorem to obtain surgery
+presentations of all closed connected oriented smooth 3-manifolds.
 
-*Needs:* GeometricTopology §5.2, its smooth link/filling and neighborhood
-comparisons; DiagrammaticCoherence §7.1; native finite integer matrices,
-real symmetric matrices and first homology.
+Use Kirby's four-dimensional route. Glue W_L to −W_L′ along an oriented
+boundary identification, equalize the signatures using the ±CP²
+stabilizations of FourManifolds §1.4, and use the integral, geometric
+signature isomorphism σ:Ω₄^SO ≅ ℤ with [CP²] ↦ 1 from
+TangentialBordism §8.4 to obtain an oriented five-dimensional bordism.
+Carry its handle reductions back to framed diagrams, using CerfTheory
+§3.5's handle-move theorem and §§6.1–6.2's four-dimensional three-/four-handle
+comparisons. Prove the reduction to the displayed Kirby moves and the
+compatibility with the actual filling bridge here. A rational bordism
+calculation or a numerical equality of signatures alone is insufficient.
+TangentialBordism owns the bordism group and integral signature comparison;
+this roadmap consumes them and owns the completeness deduction.
+
+For Q_L(x)=xᵀ(B_L⊗ℝ)x on ℝ^m, set
+e+=sigPos Q_L and e−=sigNeg Q_L.
+Use Mathlib's equivalence invariance and weighted-sum-of-squares formulas
+for the handle-slide congruence and ±1 stabilization; zeros count in
+neither index. Transport FourManifolds §1.5's H₁(∂W_L;ℤ) ≅ coker(B_L)
+along the bridge, giving b₁(M_L)=m−rank(B_L⊗ℝ)=m−e+−e−.
+The matrix/filling comparison is required; the cokernel theorem and the
+inertia theory themselves remain with their suppliers.
 
 Source: Kirby, *A calculus for framed links in S³*, Inventiones
-Mathematicae 45 (1978), 35–56; Sözer–Virelizier §4.1 uses this surgery
-calculus.
+Mathematicae 45 (1978), 35–56; Sözer–Virelizier §4.1.
+
+*Needs:* §0.1; FourManifolds §§1.4–1.5; GeometricTopology §5.2;
+DiagrammaticCoherence §7.1; CerfTheory §3.5 and §§6.1–6.2;
+TangentialBordism §8.4; Mathlib quadratic-form signature, equivalence
+invariance, weighted sums of squares and finite-rank scalar extension.
 
 ## Layer 1: Kirby colors and the invariant
 
@@ -126,10 +159,17 @@ Prove WRT_C(S³)=1, WRT_C(S¹×S²)=Dim(C), and multiplicativity under connected
 sum. Prove transport under ribbon equivalences preserving the scalar and
 pivotal structures. For orientation reversal reuse DiagrammaticCoherence §8.2’s mirror ribbon
 category with inverse braiding and twist, not reversal of arrows or tensor
-order; do not assert complex conjugation without an additional compatible
-unitary structure.
+order. State and prove
 
-*Needs:* §§0.1–0.2, 1.1; scalar inverses and native modular Gauss identities.
+    WRT_C(−M)=WRT_(C^mirror)(M).
+
+Mirroring a surgery link changes B_L to −B_L, exchanges e+ and e−,
+and satisfies F_C(mirror L)=F_(C^mirror)(L) and
+Δ±(C^mirror)=Δ∓(C). Carry these identifications through the filling bridge.
+No complex conjugation is asserted without a compatible unitary structure.
+
+*Needs:* §§0.1–0.2, 1.1; DiagrammaticCoherence §8.2;
+BraidedFusionAndModularData §3.3; Mathlib scalar inverses and integer powers.
 
 Source: Sözer–Virelizier Theorem 4.1 and §4.2; the original construction is
 Reshetikhin–Turaev (1991).
@@ -143,7 +183,9 @@ invariant is not required to be nonzero.
 
 ### 2.1 Weight-zero normalization and links inside manifolds
 
-Choose D with D²=Dim(C) and set κ=Δ+/D, so κ⁻¹=Δ−/D. Define the
+Choose D with D²=Dim(C) and set κ=Δ+/D, so κ⁻¹=Δ−/D.
+D and κ are nonzero; all displayed exponents are integers, including
+the signed signature e+−e− and the negative Betti exponent. Define the
 weight-zero normalization
 
     τ_C(M)=D^(−b₁(M)−1) WRT_C(M).
@@ -151,30 +193,75 @@ weight-zero normalization
 Prove that its surgery formula is
 D^(−m−1)κ^(−(e+−e−))F_C(L(Ω)). Prove τ_C(S³)=D⁻¹,
 τ_C(S¹×S²)=1 and τ_C(M#N)=D τ_C(M)τ_C(N). Retain the choice of D.
-The two normalizations do not coincide even on S³.
+They differ on S³ exactly when D≠1. For D=1 the comparison factor is 1
+for every M, so the two normalizations coincide on all manifolds.
 
-For a fixed framed oriented C-colored link K in M, construct its surgery
-presentation in the complement of L and set
-WRT_C(M_L,K)=Δ+^(−e+)Δ−^(−e−)F_C(L(Ω)∪K).
-Prove independence using the relative presentation and sliding theorem,
-and compatibility with empty K, isotopy, disjoint union and ribbon
-equivalences. The relative surgery theorem for a decorated pair is part
-of this target, not inferred from the undecorated Kirby theorem alone.
+**Check.** For Vec with its standard ribbon structure and D=1,
+Dim(C)=Δ+=Δ−=1, WRT_C(M)=τ_C(M)=1 for every closed connected oriented M.
+In particular both values on S³ and S¹×S² are 1.
 
-*Needs:* §§0.1–0.2, 1.1–1.2; the first-Betti/inertia comparison and relative
-surgery bridge of §0.2, extended here to the fixed decorated pair.
+**Relative surgery theorem.** For every closed connected oriented smooth
+3-manifold M and every finite embedded oriented framed C-colored link K
+in M, there exist disjoint links L and K̃ in S³, with L integer-framed and
+K̃ carrying the orientations, framings and colors of K, and an
+orientation-preserving diffeomorphism (M_L,K̃) ≅ (M,K). For any two such
+presentations (L,K̃) and (L′,K̃′), if their filled decorated pairs are
+orientation-preserving diffeomorphic preserving the component colors,
+orientations and framings, there exists a finite sequence of framed
+ambient isotopies of the pair, reorderings respecting the labels, Kirby
+moves on L in the complement of K̃, and slides of a component of K̃ over
+a component of L, ending at (L′,K̃′). The decorated component retains its
+color; its orientation and framing are transported by the band slide.
+The inverse moves are included. A surgery component is not slid over a
+decorated component, and decorated components are not used as new surgery
+components. Conversely, each allowed move induces an oriented
+identification of the filled decorated pairs.
 
-Source: Sözer–Virelizier §§4.2–4.3; Turaev–Virelizier §13.2 for the
-anomaly-free categorical-center specialization.
+For existence, isotope K away from the surgery solid-torus cores and
+pull it back into the exterior of a Lickorish–Wallace presentation.
+For completeness, carry the §0.2 handle argument relative to collared
+tubular neighborhoods of the decorated link, using the frozen-region
+form of CerfTheory §3.5. Prove that the additional relative diagram move
+is precisely a decorated component sliding over a surgery component and
+that all comparisons preserve its framing and label. Construct this
+relative reduction here; the undecorated converse alone does not supply
+it. Sözer–Virelizier §4.3 supplies the colored invariant formula, not
+this relative completeness theorem.
+
+Define
+
+    WRT_C(M_L,K̃)=Δ+^(−e+)Δ−^(−e−)F_C(L(Ω)∪K̃).
+
+Prove independence using the relative theorem and the decorated sliding
+identity of §1.1, including slides of K̃ over Ω-colored surgery components.
+The unknot factor is unchanged by stabilization away from K̃. Prove
+compatibility with empty K, colored framed isotopy and ribbon equivalences;
+multilinearity and disjoint-union multiplicativity concern split link
+evaluation in S³, not arbitrary two sublinks in the same manifold.
+The normalized colored extension uses the same D^(−b₁(M)−1) factor.
+
+Source: Sözer–Virelizier §§4.2–4.3; Turaev–Virelizier §11.1 for the
+anomaly-free surgery formula and §13.2, Lemma 13.1, for the general TQFT
+surgery formula.
+
+*Needs:* §§0.1–0.2, 1.1–1.2; FourManifolds §§1.4–1.5;
+GeometricTopology §5.2; CerfTheory §3.5 and §§6.1–6.2;
+TangentialBordism §8.4; DiagrammaticCoherence §§7.1, 8.2;
+Mathlib scalar integer powers and finite sums.
 
 ## Scope and ownership
 
 This roadmap owns the finite formal-color construction, modular sliding,
-Kirby/surgery bridge, closed 3-manifold invariant, normalization and the
+cross-model surgery bridge, Kirby completeness deduction,
+closed 3-manifold invariant, normalization and the
 embedded colored-link extension. DiagrammaticCoherence owns framed ribbon
 isotopy/evaluation, GeometricTopology owns generic Dehn filling and
 Lickorish–Wallace, and BraidedFusionAndModularData owns the categorical
-S/Gauss identities. Their implementations and specified constructions
+S/Gauss identities. FourManifolds owns framed-link handlebodies, linking
+matrices, Kirby moves, oriented boundary diffeomorphisms and the boundary
+homology computation; TangentialBordism owns geometric oriented bordism
+and its integral degree-four signature classification; CerfTheory owns
+the handle-move and three-/four-handle comparisons. Their implementations and specified constructions
 are reused at their existing generality.
 
 General surface state spaces, mapping-class actions, gluing, Maslov/weight
@@ -198,13 +285,34 @@ with geometric surgery presentations.
 ### From GeometricTopology
 
 Use §5.2 for smooth links, solid-torus neighborhoods, Dehn filling and
-Lickorish–Wallace surgery presentations. Section 0.2 constructs Kirby moves,
-their converse, the linking-matrix homology comparison and the cross-model
-bridge. Section 2.1 proves the relative decorated-pair version.
+Lickorish–Wallace surgery presentations. Section 0.2 compares its actual
+fillings with FourManifolds' boundary model and deduces Kirby completeness;
+§2.1 constructs and proves the relative decorated-pair comparison.
+
+### From FourManifolds
+
+Use §1.4 for the actual 0/2-handlebody, full integral linking matrix,
+framed handle slides, ±1 stabilization, their congruence/direct-sum
+formulas and the oriented boundary diffeomorphisms. Use §1.5 for the
+boundary homology kernel/cokernel dictionary. Section 0.2 transports
+these supplied results through its filling bridge; it does not rebuild
+moves, boundary invariance or H₁.
+
+### From CerfTheory and TangentialBordism
+
+Use CerfTheory §3.5 for the absolute and frozen-region relative handle-move
+theorem and §§6.1–6.2 for handles of index three and four in dimension four.
+Use TangentialBordism §8.4 for the actual geometric oriented coefficient
+group Ω₄^SO≅ℤ with signature and CP² generator, including integral
+injectivity and geometric nullbordism witnesses. These inputs enter
+§0.2's Kirby reduction and §2.1's relative deduction; neither supplier is
+asked to implement another copy of the surgery invariant.
 
 ### From PivotalSpherical and BraidedFusionAndModularData
 
-Use PivotalSpherical Layer 10 for ribbon/pivotal dimensions and traces.
+Use PivotalSpherical §2.1 for scalar traces, §6.9 for characteristic-zero
+nonvanishing, and §10.1 for the spherical-to-ribbon comparison. Their
+hypotheses are retained separately; Layer 10 alone is not a trace supplier.
 Use BraidedFusionAndModularData §§1.1, 2.1–2.2, 3.3 for finite simple classes,
 nonzero simple dimensions, categorical S, twist and Gauss identities. In
 particular §3.3 supplies the general-field Δ+Δ− identity; positive or unitary
@@ -213,25 +321,26 @@ sliding identity from these categorical inputs.
 
 ### From the native algebra and topology libraries
 
-Reuse finite sums, scalar endomorphisms, integer matrices, real symmetric
-matrices and first homology. Section 0.2 constructs inertia counts and their
-congruence/stabilization properties together with the filling homology
-comparison; an abstract assigned matrix is not a surgery presentation.
+Reuse finite sums, scalar endomorphisms, integer matrices, real quadratic
+forms and first homology. In Mathlib.LinearAlgebra.QuadraticForm.Signature,
+use sigPos and sigNeg,
+QuadraticMap.Equivalent.sigPos_eq and sigNeg_eq,
+QuadraticForm.sigPos_weightedSumSquares and sigNeg_weightedSumSquares,
+and QuadraticForm.sigPos_add_sigNeg_add_radical. The latter states
+sigPos Q+sigNeg Q+finrank Q.radical=finrank V for finite-dimensional V
+over a linearly ordered field. Section 0.2 applies these APIs to the real
+quadratic form of the supplied symmetric B_L. It owns the comparison with
+the actual filling, and no second inertia or homology library.
 
 ## References
 
 - Sözer and Virelizier, [3d TQFTs and 3-manifold invariants](https://arxiv.org/html/2401.10587v1),
-  §§2.8, 4.1–4.3 and Theorem 4.1. These HTML passages supply the displayed
-  WRT normalization and the separate weight-zero τ normalization.
+  §§2.8, 4.1–4.3 and Theorem 4.1.
 - Reshetikhin and Turaev, *Invariants of 3-manifolds via link polynomials
   and quantum groups*, Inventiones Mathematicae 103 (1991), 547–597.
 - Kirby, *A calculus for framed links in S³*, Inventiones Mathematicae 45
   (1978), 35–56.
 - Turaev and Virelizier, [On two approaches to 3-dimensional TQFTs](https://arxiv.org/html/1006.3501v5),
-  §§10–11 and 13.2–13.3. Its anomaly-free center construction is a
-  specialization, not the definition of a general modular category.
+  §11.1 and §13.2, Lemma 13.1; §§10–11 and 13.3.
 - Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories*, AMS, 2015,
-  §8.27.9 motivates this contribution. It is a survey locator, not a
-  numbered-theorem completeness claim or a new transcription of the book.
-
-Contribution author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
+  §8.27.9 (survey).
