@@ -1,0 +1,103 @@
+[[section]]
+key = "ArithmeticTensorPrices.11.1"
+from_fp = "abc40ec1d5ae"
+to_fp = "c6720f92084d"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.2"
+from_fp = "3b41a4a7bbb9"
+to_fp = "df04ec32bac6"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.2.1"
+from_fp = "f35526e409b1"
+to_fp = "8ce3d5bbc460"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.2.2"
+from_fp = "f232f775680a"
+to_fp = "407c6de028a6"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.2.3"
+from_fp = "481aaf6c01f0"
+to_fp = "fc492a2bdf69"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.2.4"
+from_fp = "8441cb458e76"
+to_fp = "6c7888055af8"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.2.5"
+from_fp = "b009039cf252"
+to_fp = "4cb0902d5e48"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.3"
+from_fp = "30c3102b5e6e"
+to_fp = "e0fa5d83a8bf"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.3.1"
+from_fp = "e053383017ab"
+to_fp = "f18544f7e935"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.3.2"
+from_fp = "62df59f3ccac"
+to_fp = "ba1351e5a933"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.3.3"
+from_fp = "608cd71cd82d"
+to_fp = "c15106541053"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.11.3.4"
+from_fp = "6f3b00bf203c"
+to_fp = "8b3841038da9"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
+
+[[section]]
+key = "ArithmeticTensorPrices.Layer11"
+from_fp = "ac6fe32cfa86"
+to_fp = "ce38e75006e1"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 11 gains the section 11.4 (the adelic height inequality); 11.1, 11.2 and 11.3 with their numbered steps change only through the layer's Dependencies paragraph, which gains the sentence for 11.4."
