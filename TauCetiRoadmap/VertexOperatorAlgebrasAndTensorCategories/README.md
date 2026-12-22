@@ -108,8 +108,161 @@ translation covariance additionally need the full covariance/Jacobi comparison.
 Integer grading and finite pieces do not alone supply conformal data. Super
 or complex-weight analogues retain their own parity and grading hypotheses.
 
+For the finite-Laurent part of this field comparison, use the ordinary
+coefficient family f:ℤ→M and the existing scoped AddMonoidAlgebra action
+from `Mathlib.Algebra.MonoidAlgebra.PointwiseSMul`. Under Ring R,
+AddCommGroup M and Module R M, take g:LaurentPolynomial R and reuse Tau Ceti's
+existing scalar `LaurentPolynomial.derivative`. Prove, for every n:ℤ,
+
+`(n+1:ℤ) • (g • f)(n+1) = (LaurentPolynomial.derivative g • f)n
+  + (g • (fun i:ℤ => (i+1:ℤ) • f(i+1)))n`,
+
+and its residue consequence
+
+`(g • (fun i:ℤ => (i+1:ℤ) • f(i+1)))(−1)
+  = −(LaurentPolynomial.derivative g • f)(−1)`.
+
+Expand the existing finite coefficient formula and reindex its derivative
+sum on all integers. The derivative support is contained in the translated
+support of g; equality is unnecessary for constants or torsion-killed
+coefficients. Only canonical integer scalars commute with the coefficient
+action. No characteristic-zero, lower-bound, support condition on f, or
+polynomial-action Module instance is required. No unconditional
+R-linear-in-f bundle is asserted over noncommutative R.
+
+Over ℂ, identify each finite scalar family with its Laurent polynomial,
+and conversely recover the finite coefficient family of every Laurent
+polynomial. Use `Finsupp.ofSupportFinite_coe` and the finite-support finsum
+identity to identify original lpSMul with this action at every coefficient,
+original deriv with the coefficient expression above, and original res
+with evaluation at −1. Transport through the j=−n−1 field dictionary.
+The generic Ring R law needs its independent finite-sum proof, rather
+than a deduction from the complex specialization. This supplier proves
+neither operator translation nor all-state Jacobi; Layer 2.1a's infinite
+negative-binomial finite-contribution argument remains separate.
+
+Dependency direction: existing scalar Laurent derivative and scoped
+coefficient action → these two all-integer laws → the complete complex
+lpSMul/deriv/res dictionary → the formal-field comparison. Reuse existing
+carriers and scalar calculus.
+
+Keep state differentiation `Y(Tu)=∂Y(u)` separate from operator translation
+`[T,Y(u)]=∂Y(u)`. Vacuum, creation, regularity and all-state locality together
+with the first law do not supply the second. For example, on ℂ[X] put
+`D(p)=coeff(p,1)·X²` and let `Y(p,z)` multiply by `p+zD(p)`. Here D²=0 and D(1)=0,
+all fields commute, and state differentiation and creation hold at every
+coefficient. However `[D,Y(X)_(−1)]X=−X³`, while `(∂Y(X))_(−1)X=X³`.
+For a source without a conformal state, require operator translation explicitly
+or prove it from a specified stronger source contract before asserting the
+formal-VA comparison and full Jacobi. For conformal data, retain the actual
+zero-mode identity T=ω_(0), the state-derivative law `Y(ω_(0)u)=∂Y(u)`,
+creation and all-state locality when deriving
+operator translation; the weakened nonconformal contract is not substituted.
+
+For the formal forgetful comparison, reuse the existing
+`TauCeti.FormalVertexAxioms.Hom` from `TauCeti/Algebra/Vertex/Hom.lean`.
+Prove that source complex-linear maps preserving the vacuum and every
+exponent coefficient are in bijection with these native Hom objects:
+`f(coeff_j(Y_A(a)) b)=coeff_j(Y_B(f(a))) f(b)` for all states a,b and all j∈ℤ,
+with native mode n corresponding to j=−n−1. Both inverse maps keep the
+same linear map; prove identity and composition compatibility as actual
+Hom equalities. Reuse `Hom.map_translation` to preserve the intrinsic
+translation operator. For the full conformal/graded comparison restrict
+the maps to those preserving the specified conformal vector and grading;
+a formal-VA Hom alone does not supply those additional properties.
+
+For the two-variable formal-calculus comparison, reuse the canonical
+formal-distribution carrier with coefficient c(p,q) at z^(−p−1)w^(−q−1).
+For exponent-indexed families define, as comparison notation,
+T₁ a(q)=a(−q−1) and T₂ f(p,q)=f(−p−1,−q−1). Prove these full coefficient
+involutions conjugate multiplication by the difference of the two variables
+and all its natural powers, including zero, with no sign reversal.
+
+For every j∈ℕ and p,q∈ℤ, prove the ordinary/divided-power delta identity
+
+`T₂(deltaDeriv j a)(p,q) = (j!:ℤ) • deltaTerm j (T₁ a)(p,q)`,
+
+where the source ordinary derivative has coefficient
+`(∏ i<j, (−m−1−i:ℤ)) • a(m+n+1+j)` at exponents m,n, and the native
+term is `choose(p,j) • (T₁ a)(p+q−j)`. Preserve negative integer upper
+indices. Identify the raw source recovered coefficient, evaluation at
+first exponent −1 after j difference multiplications, by
+
+`T₁(cCoeff j f) = residue ((mulSub^j)(T₂ f))`.
+
+The raw cCoeff has no inverse factorial. Over a complex module, prove the
+complete normalized expansion for every N∈ℕ:
+
+`mulBySubPow N f = 0 →
+  f = Σ_(j<N) deltaDeriv j ((j!:ℂ)⁻¹ • cCoeff j f)`.
+
+For arbitrary coefficient families a,b and every N, prove equality of the
+two finite ordinary-delta expansions iff a(j)=b(j) for every j<N. Prove
+raw recovery of the j-th term as `(j!:ℤ) • a(j)` for j<N. Retain the
+nonzero factorial and integer/complex scalar-action hypotheses used to
+invert this factor; the native divided-power expansion and recovery
+use only additive-group coefficients. Transport the complete native
+expansion, residue-recovery and uniqueness APIs, including the empty N=0
+sum. A finite prefix of coefficient equalities does not replace these
+full-family statements.
+
+For native complex fields A,B, compare their exponent coefficient families
+by a(m)=A[[−m−1]] and b(n)=B[[−n−1]]. Retain pointwise lower truncation:
+for each input vector v there is J such that a(m)v=0 for every m<J;
+a cutoff uniform over all v is not required. Identify the reindexed source
+commutator with the native commutatorDistribution at every pair of integer
+modes. For every N∈ℕ, prove source difference-power annihilation iff native
+IsLocalOfOrder of the same N; taking the existential quantifier gives the
+complete mutual-locality comparison. Apply the normalized finite delta
+expansion above to these actual field commutators, with the same raw
+recovered coefficient and all integer mode identities, including N=0.
+
+For a fixed scalar ε∈ℂ, the same distribution comparison and expansion
+apply to A[[p]]B[[q]]−ε·B[[q]]A[[p]], with no ε≠0 or ε=±1 restriction.
+This algebraic parameter does not itself introduce parity or a super-VA
+structure. Compare the source two-variable normal-ordered family with
+`if p<0 then A[[p]]B[[q]] else B[[q]]A[[p]]` at every p,q∈ℤ; p=0 is in
+the reversed-product branch. The variables remain independent. Reuse the
+native normalOrder field producer, normalOrderCoeff_apply and ncoeff_normalOrder.
+For every n∈ℤ and every input vector v, prove its complete source dictionary:
+
+`(normalOrder A B)[[n]]v
+  = Σᶠ_(i∈ℕ) normalOrdered(a,b)(i,−n−i−1)v
+    + Σᶠ_(i∈ℕ) normalOrdered(a,b)(−i−1,i−n)v`.
+
+Prove finite support of both vector-valued summand families from the original
+pointwise field truncation; finite support as endomorphism families is not
+required. Use the existing native field construction and its lower-truncation
+and bilinearity APIs. An arbitrary two-variable family does not acquire a
+well-defined diagonal convolution without these finite-contribution proofs.
+
+Compare the source uniform lower truncation `∃B, ∀m n, n<B → f(m,n)=0`
+with the native condition that, for every m,n∈ℤ and N∈ℕ, there is K∈ℕ such
+that `c(m+N−j,n+j)=0` for every natural j with K≤j. A source bound B supplies
+the native tail bound −B on every antidiagonal after T₂.
+Prove this implication and transport the all-N cancellation conclusion
+under the original uniform source hypothesis and power annihilation.
+The bare antidiagonal-tail condition need not imply uniform truncation;
+this distinction concerns the support classes before imposing annihilation.
+
+On the same native carrier, define substitution z=x+w by the total
+coefficient formula `Σᶠ_(k∈ℕ) (−1)^k choose(p,k) • c(p−k,q+k)`.
+Prove the complete exponent/mode substitution dictionary for all integers
+p,q, identifying the source's integer-indexed binomial sum with the natural
+sum, including its zero branch at negative lower indices. Prove additivity
+under finite support of both weighted input families. Prove multiplication
+by (z−w)^N becomes the coefficient shift p↦p+N for every N∈ℕ, using only
+finite support of the final diagonal family c(p+N−k,q+k); derive this
+support from the relevant eventual-zero bound. A total finsum alone does
+not give unrestricted additivity. Reuse the existing canonical distribution,
+residue, binomial/Pascal and finite-support APIs.
+
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
-translation contracts; exact linear/field/grade comparison.
+translation contracts; exact linear/field/grade comparison; Tau Ceti canonical
+formal distributions, delta expansion, residue recovery, coefficientwise
+vertex-operator locality and normal-order field producers; Tau Ceti
+`LaurentPolynomial.derivative`; Mathlib's scoped convolution action of `R[ℤ]`
+on `ℤ → M`, generalized integer binomial coefficients and finite-support sums.
 
 ### 0.3
 
@@ -386,6 +539,53 @@ general weak/admissible module states its own hypotheses.
 ### 1.2a Pullback along conformal VOA isomorphisms
 
 Let f:V≃W be a complex-linear isomorphism of canonical conformal vertex algebras preserving the vacuum, translation, every integer state product, conformal vector and each specified grading submodule. Pull back a weak W-module by `Y_(f*M)(v,z)=Y_M(f(v),z)`, retaining the same underlying vector space. Construct the inverse pullback along f⁻¹ and prove an equivalence of the actual weak-module categories whose map on morphisms is the same all-mode-preserving linear map. Prove identities, composition and the two inverse structure formulas. The integer mode/field dictionary is `Y_M(v,z)=Σ_(n∈ℤ)v_(n)^M z^(−n−1)`; mode-linear and formal-field presentations must have inverse maps preserving truncation, vacuum and full all-state module Jacobi, not only homogeneous-state formulas.
+
+For a canonical formal vertex algebra A on V and a distinct module carrier M,
+define a coefficient presentation P_A(M) as a complex-linear map from V to
+ℤ-indexed families of endomorphisms of M. Write c_j(a) for its exponent-j
+coefficient and a_(n)^M=c_(−n−1)(a) for its modes. Require pointwise lower
+truncation: for each a,x there is J such that c_j(a)x=0 for every j<J.
+Require c_0(𝟙)=id and c_j(𝟙)=0 for j≠0, and the following full all-state
+module Jacobi identity for every a,b,x and ℓ,m,n∈ℤ:
+
+Σ_(i∈ℤ)(−1)^i b(ℓ,i)·(a_(ℓ+m−i)^M b_(n+i)^M x
+  −(−1)^ℓ b_(ℓ+n−i)^M a_(m+i)^M x)
+=Σ_(i∈ℤ)b(m,i)·(a_(ℓ+i)b)_(m+n−i)^M x.
+
+Here b(s,i)=0 for i<0; for i≥0 it is the generalized binomial
+s(s−1)…(s−i+1)/i! in ℂ, with b(s,0)=1. The state product a_(ℓ+i)b
+is that of A. Use the algebraic ℤ-indexed sum, and prove each summand
+family has finite support before distributing or mapping sums: use pointwise
+truncation on M for the commutator side and truncation of the state products
+a_(ℓ+i)b in A for the iterate side. Truncation on M alone does not bound
+the iterate family, whose state and mode both vary with i. No new imported source library is part of this definition.
+
+Prove the two-carrier field dictionary between this coefficient map and
+`V →ₗ[ℂ] VertexOperator ℂ M`, preserving every coefficient, pointwise
+truncation and the vacuum law. A dictionary only on V acting on itself
+does not establish this comparison. Prove the structure bijection between
+P_A(M) and the existing `TauCeti.FormalVertexAxioms.WeakModule A M`.
+Call its forward map Φ_A. The Jacobi parameters (ℓ,m,n) correspond to
+native (m,n,r)=(m,ℓ,n): the commutator sum is native's right side and
+the iterate sum its left side. Prove the binomial comparison with the
+integer `Ring.choose` coefficient embedded in ℂ, the exact integer-sign
+comparison and scalar-action compatibility, reindexing ℤ through ℕ by
+negative-index vanishing. Preserve full Jacobi rather than locality.
+Prove both complete structure inverse laws and all-mode morphism transport.
+This fixed-A structure bijection is distinct from category transport along
+an arbitrary canonical VOA isomorphism.
+
+For B in P_A(M), define its stable subspaces as those linear P≤M preserved
+by every coefficient c_j(a), equivalently by every mode a_(n)^M. Prove the
+carrier-preserving bijection with the existing native stable subspaces
+`{p : Submodule ℂ M // (Φ_A B).IsStable p}`. Use
+`TauCeti.FormalVertexAxioms.WeakModule.restrict` to construct the complete
+restricted weak module. Prove that forward transport recovers that entire
+record and that inclusion intertwines every state and integer mode with
+the original subspace inclusion linear map. Translate irreducibility and
+complemented-submodule predicates by quantifying over these same stable
+subspaces. This does not by itself transport an ordinary grading, prove
+complete reducibility, or construct generalized modules.
 
 The conformal-vector hypothesis makes the transported L(0) exactly the original operator. Prove preservation of its actual eigenspaces and maximal generalized eigenspaces. Restrict the equivalence to admissible modules only with their specified ℕ-level decompositions and level-preserving maps, and to ordinary or generalized modules only with the same stated finite-piece, support and lower-truncation conditions. Do not replace maximal generalized eigenspaces by arbitrary chosen summands, or a global real-part bound by mere per-coset truncation. Prove finite-support projection naturality for the matched decompositions.
 
@@ -3458,6 +3658,12 @@ For 0.2a, the maintained Foundations names GradedVertexOperatorAlgebra,
 VertexOperatorAlgebra, NearVOA, VertexAlgebra and PreVertexAlgebra indicate
 proof material for the respective finite-piece/lower-bound/CFT/covariance
 comparisons; the targets are the canonical structures described in 0.1–0.2a.
+The maintained Foundations/Foundations FormalCalculus, Locality,
+IteratedLaurent and Substitution files provide proof material for the ordinary
+and divided-power delta, raw residue, uniform truncation and substitution
+comparisons. In particular, Locality's cCoeff is raw recovery; its ordinary
+expansion multiplies that family by an inverse factorial. Their complex-module
+source declarations are not prescriptions for weaker native additive APIs.
 For 10.2b, ZhuRepRibbonPivotal and NgSchauenburgDualCoherence provide source
 proof material for pairing/coherence comparisons; the native generic producers
 retain pivotal tensor/unit and sphericality ownership.
@@ -3472,6 +3678,8 @@ charge and field-locality comparisons, with their respective hypotheses.
 #### Module comparison proof material
 
 The maintained fork jcguu95/Lean_VOA at immutable 72b113f is proof material related to the original Fedor-Popov repository, not an imported dependency or alternate target carrier. Keep exact names in the maintained-source subsection or source appendix only:
+
+- For 1.2a: at immutable 72b113f, `VOA/Maintained/Modules/Modules/WeakModule.lean` supplies the presentation instance `VOA.WeakModule W M`, and `VOA/Maintained/Foundations/Foundations/FormalSeries.lean` supplies `VOA.FormalDist`. Its field is `V →ₗ[ℂ] VOA.FormalDist (Module.End ℂ M)`; the source uses `cbz` and `gBinom` for the binomial extended by zero to negative lower indices. Its `VOA.VertexOperatorAlgebra` is CFT-type. Compare its formal forgetful image with A, identify its complete record with P_A(M), and specialise Φ_A to this instance. `VOA.WeakModule.Submodule' B` is its stable-subspace record. These external names describe source proof material only; they are not TauCeti target types or required imports. Retain the full general canonical targets and prove both record inverses and every-mode morphism/restriction comparison.
 
 - For 1.2a–c: external weak/OrdVModule morphisms, actual subtype/quotient and restriction implementations provide candidate proofs under their own grading/truncation bounds. A global real bound and a chosen generalized grading cannot replace per-coset/maximal-weight hypotheses. ZhuVermaAnArchVModQuot/Graded are formal quotient constructions; their path does not make Zhu correspondence a premise.
 - For 3.0a: voaPBWBottomInjective/voaPBWBottomProjection, BottomProjection, IndBar and Dong–Jiang comparison files suggest implementations. Their PBW parameter, all-vector versus bottom-generated defect ideals and bottom survival must be matched to the canonical statements. ProjCoverWeakRep weakRep_actMode/weakRep_gen/weakRep_moduleIterate use every weak target. ProjCoverFreeParabolic defines the actual free parabolic quotient; exists_freeParabolic_lift and indBarHom give a forward map. ZhuVermaAnArchDLM3Admissible indBarLift_unique supplies uniqueness for a fixed parabolic map with every-bottom formula and full VHat intertwining. The displayed exists_universal_omegaN_vector does not itself assert v∈Ω_n(G) or unique evaluation map. These source facts are not projective-cover hypotheses.
@@ -3676,6 +3884,49 @@ its NSGaloisTwistAll is a named unproved categorical contract. Do not infer
 it, projective congruence or lifting from the proved VOA model alone.
 
 #### Intertwiner and Zhu implementation pointers
+
+For 1.4, distinguish state-VOA generation from module finite generation. At
+maintained 72b113f, `VOA/Maintained/Modules/Modules/FiniteGenerationProof.lean` proves
+`iterProdSpan_eq_top` for a homogeneous state set S satisfying
+`span_ℂ(S) ⊔ O₂(W) = ⊤`; its finite-set specialization has the same spanning
+premise. This is not the module finite-generation-to-weight-cosets theorem.
+`VOA/Maintained/TensorCategories/Modules/LogTensorFinSpan.lean`, `exists_weight_cosets`,
+requires both C₂-cofiniteness and finite generation of the original logarithmic
+weak module. `VOA/Maintained/TensorCategories/Huang/LogHuangCosetBases.lean` retains those
+premises when choosing lowest coset bases. These are source proof materials,
+not canonical target types; do not add C₂-cofiniteness to 1.4 or treat the
+C₂-dependent normal-word supplier as the unrestricted theorem.
+
+The maintained `VOA/Maintained/Foundations/Dependencies/Classification/COne/PlusSplitCosets.lean`
+provides the C₂-free intermediate suppliers: `spectralSubmodule` makes every
+integer-translation-stable set of maximal generalized weights into a mode-algebra
+submodule, and `cyclic_le_cosetBlock` places a generalized-weight generator's
+cyclic submodule in its integer coset. These statements retain the source
+CFT-type weak module and common state/module universe; they do not require a
+global lower bound or C₂-cofiniteness. Compare their literal generalized-weight
+blocks with the canonical ones and retain independent carrier universes in the
+full adapter. They are source proof material, not destination target types.
+
+`VOA/Maintained/TensorCategories/Modules/LogTensorAnnihilator.lean` defines `ModeStable` and
+`Generates`: every mode-stable subspace containing the generators must be the
+whole module. `VOA/Maintained/TensorCategories/Modules/LogTensorTargets.lean` defines `FinGen` by a finite such family;
+this definition is not a finite-fusion theorem. The finite homogeneous-generator
+supplier at the beginning of
+`VOA/Maintained/TensorCategories/Modules/LogTensorFinSpan.lean` likewise has no C₂ premise.
+These interfaces give the direct finite-union route in 1.4. Do not substitute
+`VOA.Classification.COne.ABDWeakAdmissible.iSup_homogeneousDegreeSpan_eq_top`,
+in `VOA/Maintained/Modules/Classification/COne/ABDWeakAdmissibleEigenCyclic.lean`:
+that different degree-exhaustion supplier explicitly assumes C₂ and uses Buhl spanning.
+
+The C₂-free comparison in 1.4 must instead establish finite homogeneous module
+generators, integer weight shifts in their cyclic submodules, and finite-coset
+coverage. Once finite-coset support is proved, a global real-part lower bound is
+equivalent to lower truncation in every integer-translate coset. Together with
+finite cosets and finite-dimensional weight pieces, these bounds give finite
+weight windows below every specified real threshold. Per-coset truncation
+alone does not provide a global bound when infinitely many cosets are allowed.
+The maintained logarithmic record already assumes a global bound; it does not
+by itself implement the more general per-coset category.
 
 For 1.6a, the maintained 72b113f source Intertwining/Huang/Intertwining.lean gives complex modes, per-coset truncation and the full coefficient Jacobi family; FusionUnit.lean supplies pre/postcomposition and the vacuum-mode map. Its injectivity theorem is not by itself the complete canonical vacuum equivalence; prove the inverse using the actual module field. Source declaration names and body information are proof material, not external types required by the target.
 

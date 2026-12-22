@@ -1,0 +1,17 @@
+# GeometricTopology §1.6 and §2.1 name the pinned Tau Ceti declarations that prove items the
+# sections already required (compact PL comparison on normed spaces, PL boundaries, PL inverses,
+# composition of locally flat maps, the topological collar theorem). What must be proved is unchanged.
+
+[[section]]
+key = "GeometricTopology.1.6"
+from_fp = "1829d6bb536b"
+to_fp = "652155b7b9f9"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "GeometricTopology.2.1"
+from_fp = "f0797d4d56e8"
+to_fp = "2fcaf50bfff8"
+fp_rule = 1
+kind = "editorial"
