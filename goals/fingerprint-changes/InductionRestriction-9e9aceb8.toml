@@ -1,0 +1,12 @@
+# Layer 7 of InductionRestriction gains two sections, §§7.9–7.10, on invariant projective scalar
+# blocks. Its introduction and its Dependencies now describe them and name the supplier they use,
+# which changes the fingerprint of every section of the layer. No section of §§7.1–7.8 changes
+# what it requires, gains a required statement, loses a hypothesis or loses a section it cited.
+
+[[roadmap]]
+roadmap = "InductionRestriction"
+kind = "editorial"
+fp_rule = 1
+sections = 10
+digest = "9e9aceb8ce1310c5567325ac506bafd384c5f780ca7fd411f578dbc7805f099f"
+note = "Layer 7's introduction and Dependencies describe the new §§7.9–7.10 and their supplier; what §§7.1–7.8 must prove is unchanged."
