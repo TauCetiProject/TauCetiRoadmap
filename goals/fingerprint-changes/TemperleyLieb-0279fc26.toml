@@ -1,7 +1,39 @@
 [[section]]
+key = "TemperleyLieb.Layer8"
+from_fp = "91790ba8cb02"
+to_fp = "79d17831d0d3"
+fp_rule = 1
+kind = "editorial"
+note = "An example names its hypothesis: Γ(e₁) has rank one for R nontrivial."
+
+[[section]]
 key = "TemperleyLieb.8.3"
 from_fp = "6ec3151f0bdf"
-to_fp = "1332f675df04"
+to_fp = "81098826a687"
 fp_rule = 1
 kind = "strengthened"
 note = "State the double braiding of the twisted braiding, which decides when it is symmetric; the old text said it never is, which fails for z = 1."
+
+[[section]]
+key = "TemperleyLieb.8.4"
+from_fp = "20b7cddba275"
+to_fp = "a52d6f687a3d"
+fp_rule = 1
+kind = "editorial"
+note = "A check says when the sign −1 differs from 1; what must be proved is unchanged."
+
+[[section]]
+key = "TemperleyLieb.8.5"
+from_fp = "eb0c617dd0df"
+to_fp = "94acc8f833f6"
+fp_rule = 1
+kind = "strengthened"
+note = "State the double braiding −1; it shows that neither braiding is symmetric for R nontrivial. Over the zero ring both are."
+
+[[section]]
+key = "TemperleyLieb.8.6"
+from_fp = "2ef942553ed2"
+to_fp = "20e771d53b9b"
+fp_rule = 1
+kind = "strengthened"
+note = "The check on restriction to SL₂ says that the two modules are not isomorphic, for R nontrivial and a ≠ b; the zero object is excluded in the check on summands."
