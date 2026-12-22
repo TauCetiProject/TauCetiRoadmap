@@ -1924,6 +1924,8 @@ This is the Bombieri–Davenport reduction with the non-sharp Bombieri constant.
 
 Throughout this subsection, unless a statement says otherwise: U,V,N,L,M,n,m,ℓ are natural numbers. Divisors are the native positive divisor finsets; n=0 has no divisors. μ is the native integer Möbius function, Λ the native real von Mangoldt function, and log is the real logarithm with its native value at zero. Write λ_V for incompleteLog V. All cutoffs are inclusive below and strict above. Ioc(a,b) means a<k≤b and is empty when b≤a. No positivity of U or V is needed for the finite identities.
 
+Of the combinatorial identities for Λ, this subsection states Vaughan's. Heath-Brown's identity and Buchstab's identity for sifted sums are stated in PrimeDetectingSieves §0.3 and §0.2, and are not restated here.
+
 **Incomplete logarithm.** Construct λ_V:ArithmeticFunction ℝ by `λ_V(n)=Σ_{d|n,V<d}Λ(d).` This is a cutoff divisor sum, not log(n/V) and not a multiplicative function.
 
 ([KED-ANT-18](#references), §18.2, (18.2.1)–(18.2.2); Exercises 18.4.1–2.)

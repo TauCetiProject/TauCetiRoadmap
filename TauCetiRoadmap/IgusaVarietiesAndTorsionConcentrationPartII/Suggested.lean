@@ -6,7 +6,8 @@ import Mathlib
 # Igusa varieties and torsion concentration, Part II: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems that can be stated against the pinned Mathlib and Tau Ceti, each with `sorry`.
+headline theorems that can be stated against the pinned Mathlib and Tau Ceti and that the pins do
+not prove, each with `sorry`. There are none, so it declares nothing.
 
 The roadmap's end theorems are those of Caraiani–Scholze, *On the generic part of the cohomology
 of compact unitary Shimura varieties* (Ann. of Math. 186 (2017)), with a form of them for the
@@ -36,14 +37,16 @@ unitary groups `U(V)` due to Liu–Tian–Xiao–Zhang–Zhu. Most of them are n
 
 What is statable is the arithmetic input that turns the hypotheses of Theorem 1.1 into the
 auxiliary-prime hypothesis of Theorem 6.3.1(2): existence of infinitely many decomposed generic
-primes in the strong sense of CS17 Definition 1.9, in two theorems (README §8.8, CS17 Remarks
-6.3.2–6.3.3). A continuous representation `Gal(F̄/F) → GL_n(𝔽̄_ℓ)` has finite image in some
-`GL_n(k)` with `k` finite and factors through `Gal(L/F)` for a finite Galois extension `L/F`, so
-it suffices to state them for such finite Galois realizations. The pinned Tau Ceti proves both,
-for a realization `Gal(L/F) →* GL n k` over any field `k`:
+primes in the strong sense of CS17 Definition 1.9 (README §8.8, CS17 Remarks 6.3.2–6.3.3). The
+pinned Tau Ceti proves both theorems of §8.8 for a representation of the Galois group of a finite
+Galois extension `L/F` over any coefficient field, on its predicates
+`MonoidHom.IsCompletelySplitStronglyGenericPrime` and `MonoidHom.IsStronglyGenericPrime`, the two
+conditions of README §8.7. Part (a) is
 `MonoidHom.IsCompletelySplitStronglyGenericPrime.infinite_setOf_isCompletelySplitStronglyGenericPrime`
-and `MonoidHom.IsStronglyGenericPrime.infinite_setOf_isStronglyGenericPrime_degree_one`. This
-file therefore does not restate them, and it states no theorem.
+and part (b) is `MonoidHom.IsStronglyGenericPrime.infinite_setOf_isStronglyGenericPrime_degree_one`.
+A continuous representation `Gal(F̄/F) → GL_n(𝔽̄_ℓ)` has finite image in some `GL_n(k)` with `k`
+finite and factors through such a `Gal(L/F)`, so these statements lose no generality. They are not
+restated here.
 -/
 
 namespace TauCetiRoadmap.IgusaVarietiesAndTorsionConcentrationPartII

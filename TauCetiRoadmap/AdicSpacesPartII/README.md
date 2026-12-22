@@ -50,7 +50,8 @@ There are two layers. The first goes from rings to spaces. It develops sheafines
 tensor products, then treats the classes of morphisms one at a time, each with its criteria. Its
 last subsections collect supporting results on spectral spaces, pro-categories and topoi.
 The second layer constructs analytification and compares it with schemes and rigid-analytic
-spaces. It also turns group schemes, abelian varieties and isogenies into analytic groups. The next
+spaces. It also turns group schemes, abelian varieties and isogenies into analytic groups, and gives
+every analytic group its Lie algebra. The next
 section matches the text with the suggested Lean statements.
 
 ## How to read the build
@@ -8418,12 +8419,14 @@ ringed topoi, the comparison `r_K(X^an) ≅ X^ad`, and the
 agreement of the rigid and adic notions of separated, partially proper, proper, étale, unramified
 and smooth morphisms. Group schemes, finite locally free group schemes, abelian varieties and
 isogenies are analytified to analytic groups with their quotients and invariant differentials. The
-layer closes with the ring-level and point-level lemmas (weight families from open ideals, valuation
+layer then collects the ring-level and point-level lemmas (weight families from open ideals, valuation
 extension in the divisible hull, fibre products of locally ringed spaces, flatness of restricted
 power series over polynomials, and topological finite type of affinoid opens over a noetherian-type
 base) that the comparisons use; the dimension of affinoid domains, the identity principle, standard
 rational refinements, Conrad's `Γ`–`Spec` lemma, constructible density of classical points, and
 connectedness, reducedness and normality of the rigid analytification are RigidAnalyticGeometry's.
+It closes with the Lie algebra of an analytic group: the tangent space at the unit with its bracket,
+the derivatives of homomorphisms and the adjoint action.
 
 ### R1.1 affinoid subdomains and rigid-analytic spaces
 
@@ -10696,6 +10699,123 @@ analytic irreducible components of `X^an`, identifying each analytified reduced 
 corresponding reduced analytic component. Supplied by RigidAnalyticGeometry §8.1. The supplier states it on its rigid varieties, which this roadmap
 writes `RigidSpace K` (*rigid-analytic-space*).
 
+### R1.10 the Lie algebra of an analytic group
+
+**The Lie algebra of an analytic group: the tangent space at the unit, its bracket, derivatives of
+homomorphisms and the adjoint action.** (*analytic-group-lie-algebra*) Let `K` be as in Convention 4
+and `G` an analytic group, a group object of `Adic^{lft}_K` as in *analytification-group-objects* (an
+object of Mathlib's `CategoryTheory.Grp` on `AdicOver K`), with unit `e : Spa K → G`. For a finite
+local `K`-algebra `A` with residue field `K`, with the topology of a finite-dimensional `K`-vector
+space, for which it is a `K`-affinoid algebra (RigidAnalyticGeometry §1.1), put
+`Spa A = Spa(A, K° + m_A)`: an element `a + n` of `A`, with `a ∈ K` and `n` nilpotent, is
+power-bounded exactly when `|a| ≤ 1`, so `K° + m_A = A°`, and `Spa A` is a one-point affinoid adic
+space locally of finite type over `Spa K` (*tft-plus-ring-power-bounded*). The morphisms
+`G(A) = Hom_{Spa K}(Spa A, G)` form a group (Mathlib `CategoryTheory.Hom.group`), and a `K`-algebra
+map `f : A → A′` gives the homomorphism `f_* : G(A) → G(A′)` of composition with `Spa(f)`, the
+image along `f`. Write `K[ε] = K[t]/(t²)` (Mathlib `DualNumber K`) and `K[ε, ε′] = K[ε] ⊗_K K[ε′]`,
+and define
+
+```text
+Lie(G) = ker( G(K[ε]) → G(K) ),   the image along ε ↦ 0,
+```
+
+the morphisms `Spa K[ε] → G` over `Spa K` whose point is the unit. For `c ∈ K` put
+`c·x = (ε ↦ cε)_* x`, and write the group law of `Lie(G)` as addition. For `x, y ∈ Lie(G)` let `x̃` be
+the image of `x` along `ε ↦ ε` and `ỹ` that of `y` along `ε ↦ ε′`, both in `G(K[ε, ε′])`; the bracket
+`[x, y]` is the element of `Lie(G)` whose image along `ε ↦ εε′` is the commutator `x̃ ỹ x̃⁻¹ ỹ⁻¹`. A
+homomorphism `φ : G → H` of analytic groups has the derivative `dφ : Lie(G) → Lie(H)`, `x ↦ φ ∘ x`,
+and `g ∈ G(K)` acts by `Ad(g) = d(int_g)`, where `int_g : G → G` is the conjugation `h ↦ g h g⁻¹`.
+Huber's functor `r_K` preserves fibre products and `r_K(Sp K) = Spa K`
+(*rigid-adic-comparison-functor*), so a group object `G` of `Rig_K` gives the analytic group
+`r_K(G)`; the Lie algebra of `G` is `Lie(r_K(G))`.
+
+Prove: (i) `Lie(G)` is a commutative group and, with `c·x`, a `K`-vector space. For every open
+affinoid `U = Spa(B, B°) ⊆ G` containing the unit point (`B` is `K`-affinoid by
+*affinoid-over-noetherian-base-tft*), for every `A` as above every element of `G(A)` whose point is
+the unit factors through `U`, and the morphisms `Spa A → U` over `Spa K` are the `K`-algebra maps
+`B → A` (Tau Ceti `TauCeti.AdicSpace.ofPairHomEquiv`; such a map is continuous by
+*affinoid-homomorphism-continuous* and, being `K`-linear, carries `B°` into `A°`); with `m_e` the
+kernel of `e^* : B → K`, the formula `x^*(b) = e^*(b) + δ_x(b)ε` identifies `Lie(G)` `K`-linearly
+with the `K`-derivations `δ : B → K` at `e^*`, that is with `Hom_K(m_e/m_e², K)`, compatibly with
+shrinking `U`; so `Lie(G)` is finite-dimensional. In the same way the image along `ε ↦ εε′` maps
+`Lie(G)` bijectively onto the elements of `G(K[ε, ε′])` whose images in `G(K[ε′])` along `ε ↦ 0`
+and in `G(K[ε])` along `ε′ ↦ 0` are the unit; the commutator `x̃ ỹ x̃⁻¹ ỹ⁻¹` is one of them, so
+`[x, y]` exists and is unique. (ii) `[ , ]` makes `Lie(G)` a `K`-Lie algebra (Mathlib
+`LieAlgebra`), abelian when `G` is commutative. Route: with `U` as in (i) and `A_n = B/m_e^{n+1}`,
+for every `A` as above the elements of `G(A)` whose point is the unit
+are the `K`-algebra maps `B → A` killing a power of `m_e`, every such map being continuous
+(*affinoid-homomorphism-continuous*). Let `w_n ∈ G(A_n ⊗_K A_n)` be the product of the images of the
+canonical element of `G(A_n)` along `a ↦ a ⊗ 1` and along `a ↦ 1 ⊗ a`; then
+`(μν)(b) = (μ ⊗ ν)(w_n^*(b))` makes the distributions `Dist(G) = ⋃_n Hom_K(A_n, K)` an associative
+`K`-algebra with unit `e^*`, `x ↦ δ_x` identifies `Lie(G)` with the distributions vanishing on
+`K + m_e²` and `x̃` with `1 + εδ_x` in `Dist(G) ⊗_K K[ε, ε′]`, and `[x, y]` becomes
+`δ_x δ_y − δ_y δ_x` (Jantzen, Part I, 7.1, pp. 95–96, and 7.7, pp. 100–101, the same algebra for
+affine group schemes). (iii) `dφ` is a homomorphism of `K`-Lie algebras, `d(id) = id` and
+`d(ψ ∘ φ) = dψ ∘ dφ`, so `Lie` is a functor from analytic groups to finite-dimensional `K`-Lie
+algebras (Jantzen, Part I, 7.9, p. 102, for affine group schemes); a homomorphism that is an open
+immersion induces an isomorphism. `Ad` is a homomorphism from `G(K)` to the automorphisms of the
+Lie algebra `Lie(G)`, `Ad(g)x` is the conjugate of `x` by the image of `g` along `K → K[ε]`, and
+`dφ ∘ Ad(g) = Ad(φ(g)) ∘ dφ`. For a group object `G` of `Rig_K`, full faithfulness of `r_K`
+(*rigid-adic-quasi-separated-equivalence*) and `r_K(Sp K[ε]) = Spa K[ε]` identify `Lie(r_K(G))`
+with the kernel of `G(Sp K[ε]) → G(Sp K)` in `Rig_K`. (iv) For a group scheme `H` locally of finite
+type over `K`, `AdicSpace.analytificationGrp.pointsMulEquiv` at `K`, `K[ε]` and `K[ε, ε′]`
+identifies `Lie(H^ad)` with the Lie algebra `ker(H(K[ε]) → H(K))` of `H`, compatibly with `c·x`, the
+commutator bracket and the derivatives of homomorphisms; for affine `H` with coordinate Hopf algebra
+`O(H)`, Tau Ceti's natural isomorphism from the scheme points of `H` to the convolution points of
+`O(H)` (`TauCeti.AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor`) carries this
+kernel onto `TauCeti.tangentKer K O(H) K`, and through `TauCeti.derivationMulEquivTangentKer` the
+bracket is the convolution commutator of counit derivations
+(`Derivation.instLieAlgebraCounitAlgebra`), the Lie algebra of ReductiveGroups Layer 2. Moreover
+`Lie(H^ad)` is the `K`-dual of the unit fibre of *analytic-invariant-differentials*: with `R = O_{H,e}`
+and `m` its maximal ideal, `⟨x, d(q*(a))⟩ = δ_x(q*(a))` for `a ∈ m`, read through that target's
+equivalence `K ⊗_R (m/m²) ≃ continuousDifferentialFibre`, is a perfect pairing, `δ_x` being the
+`ε`-coefficient of the stalk map of `x` at the unit. (v) For a complete rank-one extension `L/K`,
+`G_L = G ×_{Spa K} Spa(L, L°)` exists and is locally of finite type over `Spa(L, L°)`
+(*fibre-products-existence*, *base-change-stability*); base change preserves finite products, so
+`G_L` is an analytic group over `L`, and `x ↦ x ×_{Spa K} Spa(L, L°)`, with
+`Spa K[ε] ×_{Spa K} Spa(L, L°) = Spa L[ε]` (*affinoid-fibre-product*), extends to an isomorphism of
+`L`-Lie algebras `Lie(G) ⊗_K L ≅ Lie(G_L)`, natural in `G`.
+`AdicSpace.lieAlgebra G`, for `G : Grp (AdicOver K)`, carries `Lie(G)` with Mathlib's `LieRing` and
+`LieAlgebra K` instances; `AdicSpace.lieAlgebra.map` is `dφ`, `AdicSpace.lieAlgebra.bracket_spec` the
+commutator description, `AdicSpace.lieAlgebra.derivationEquiv` the chart description of (i),
+`AdicSpace.lieAlgebra.adjoint` the action `Ad`, and `AdicSpace.lieAlgebra.analytificationEquiv` and
+`AdicSpace.lieAlgebra.baseChangeEquiv` the comparisons (iv) and (v).
+Lean: README target.
+
+*Needs:* §R1.8 (*analytification-group-objects*, *analytic-invariant-differentials*); §R1.7
+(*rigid-adic-comparison-functor*, *rigid-adic-quasi-separated-equivalence*); §R1.9
+(*affinoid-over-noetherian-base-tft*); §R1.1 (*tft-plus-ring-power-bounded*,
+*rigid-analytic-space*); §R0.7 (*fibre-products-existence*, *base-change-stability*,
+*affinoid-fibre-product*); §R0.9 (*affinoid-homomorphism-continuous*); RigidAnalyticGeometry §1.1;
+Mathlib `CategoryTheory.Grp`, `CategoryTheory.Hom.group`, `DualNumber`, `LieRing`, `LieAlgebra`;
+Tau Ceti `TauCeti.AdicSpace.ofPairHomEquiv`, `TauCeti.tangentKer`,
+`TauCeti.derivationMulEquivTangentKer`, `Derivation.instLieAlgebraCounitAlgebra`,
+`TauCeti.AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor`.
+
+**Checks.**
+
+- *Computation.* `Lie(GL_n^ad) = M_n(K)` through `X ↦ 1 + εX` (`1 + εX` has inverse `1 − εX`), and
+  the bracket is `XY − YX`: in `GL_n(K[ε, ε′])`, with `x̃ = 1 + εX` and `ỹ = 1 + ε′Y`,
+  `x̃ ỹ x̃⁻¹ ỹ⁻¹ = (1 + εX)(1 + ε′Y)(1 − εX)(1 − ε′Y) = 1 + εε′(XY − YX)`. For `n = 2`,
+  `[E₁₂, E₂₁] = diag(1, −1)`. The commutator `x̃⁻¹ ỹ⁻¹ x̃ ỹ` is also `1 + εε′(XY − YX)` (replace
+  `X, Y` by `−X, −Y`), while the inverses of these two, `ỹ x̃ ỹ⁻¹ x̃⁻¹` and `ỹ⁻¹ x̃⁻¹ ỹ x̃`, are
+  `1 − εε′(XY − YX)` and would give `diag(−1, 1)`. The derivative of `det : GL_n^ad → G_m^ad` is
+  the trace, since `det(1 + εX) = 1 + ε·tr X`, and `Ad(g)X = gXg⁻¹`, so conjugation by `diag(t, 1)`
+  sends `E₁₂` to `tE₁₂`.
+- *Degenerate.* The trivial analytic group has `Lie = 0`. `Lie(G_a^ad) = K` through `T ↦ aε` and
+  `Lie(G_m^ad) = K` through `T ↦ 1 + aε`, both with zero bracket; in `G_m^ad` the group law
+  `(1 + aε)(1 + bε) = 1 + (a + b)ε` is the addition, and the pairing of (iv) gives
+  `⟨1 + aε, dT/T⟩ = a`. The open subgroup `{|T| = 1} = Spa(K⟨T, T⁻¹⟩, K°⟨T, T⁻¹⟩)` of `G_m^ad`, which
+  is not the analytification of an algebraic subgroup of `G_m` (R1.8), has the same Lie algebra:
+  `T ↦ 1 + aε` defines an element of it for every `a ∈ K`, `1 + aε` and its inverse `1 − aε` being
+  power-bounded, and the inclusion induces the identity of `K`.
+- *Non-example.* In characteristic `p`, `μ_p^ad = Spa(K[T]/(T^p − 1), K° + (T − 1))` is a single
+  point, yet `Lie(μ_p^ad) = K`, since `(1 + aε)^p = 1 + a^p ε^p = 1` for every `a ∈ K`; for `n`
+  invertible in `K`, `(1 + aε)^n = 1 + naε` gives `Lie(μ_n^ad) = 0` for the finite étale group of
+  R1.8. Likewise `d[p] = 0` on `G_m^ad` in characteristic `p`, although `[p]` is finite locally free
+  of rank `p` and surjective. A Lie algebra read off the underlying space or its dimension would
+  vanish for `μ_p^ad`.
+
 ### Examples
 
 **Checks on the analytified projective line.** These apply the R0 properness and
@@ -10949,7 +11069,8 @@ quasi-separated objects. Mathlib supplies `AlgebraicGeometry.Scheme`, `LocallyRi
 `IsNoetherianRing`, `IsLocalRing.CotangentSpace`, `Ideal.height` and the going-down lemmas,
 `MaximalSpectrum`, `Valuation`, `LocalSubring.exists_le_valuationSubring`,
 `CategoryTheory.Limits.pullback`, `CategoryTheory.GrpObj`, `CategoryTheory.Functor.mapGrp`,
-`CategoryTheory.Functor.IsDenseSubsite`. Tau Ceti supplies `Huber.Pair`, `Huber.Pair.powerBounded`,
+`CategoryTheory.Functor.IsDenseSubsite`, `DualNumber`, `LieRing`, `LieAlgebra`. Tau Ceti supplies
+`Huber.Pair`, `Huber.Pair.powerBounded`,
 `Huber.Pair.quotient`, `Huber.powerBoundedSubring`, `Huber.IsTopologicallyFiniteType`,
 `Huber.IsStrictlyTopologicallyFiniteType`, `Huber.IsStronglyNoetherian`, `Huber.IsHuberRing`,
 `Huber.PairOfDefinition` with `completionLocalization` and
@@ -10964,7 +11085,12 @@ quasi-separated objects. Mathlib supplies `AlgebraicGeometry.Scheme`, `LocallyRi
 `AlgebraicGeometry.AbelianVariety` with its tangent space, smoothness and isogeny API,
 `AlgebraicGeometry.ZariskiCotangentSpace`, `Bialgebra.CotangentSpace`,
 `FiniteLocallyFreeBicommutativeHopfAlgCat`, `AdditiveGroup.groupScheme`,
-`WeierstrassCurve.Affine.invariantDifferential`.
+`WeierstrassCurve.Affine.invariantDifferential`, Huber's bijection `AdicSpace.ofPairHomEquiv`
+between morphisms of affinoid adic spaces and morphisms of Huber pairs, the comparison
+`AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor` of scheme points with
+convolution points, and the tangent Lie algebra of a Hopf algebra, `tangentKer`,
+`derivationMulEquivTangentKer` and the counit-derivation bracket
+`Derivation.instLieAlgebraCounitAlgebra`.
 
 ## Downstream consumers
 
@@ -11076,8 +11202,9 @@ The roadmap owns, layer by layer:
   R0 uses Mathlib's spectral and constructible topologies for its pro-constructible statements.
 - R1: Huber's fibre product of a scheme with an adic space, the analytification functor over `K`
   and its compatibilities, local rings, constructible sets and connectedness, separatedness and
-  properness of analytifications, the universal property of the rigid–adic comparison, and
-  analytic groups and invariant differentials.
+  properness of analytifications, the universal property of the rigid–adic comparison,
+  analytic groups and invariant differentials, and the Lie algebras of analytic groups with their
+  derivatives and adjoint actions.
 
 Classical rigid geometry (the theory of `K`-affinoid algebras, affinoid subdomains, Tate
 acyclicity, rigid-analytic spaces, the rigid analytification with its reducedness and normality,
@@ -11222,6 +11349,7 @@ The R1 comparison of differentials on analytification charts supplies
 | `CategoryTheory.Limits.PreservesPullback.iso` | `Mathlib/CategoryTheory/Limits/Preserves/Shapes/Pullbacks.lean` | The canonical pullback comparison isomorphism once preservation by rigid analytification is established. |
 | `TauCeti.Huber.IsWeightFamily.of_exists_isUnit` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | A unit in each weight set suffices. Apply to `ϖ^k ∈ {ϖ}^k`; the open-ideal case remains a distinct target. |
 | `TauCeti.Huber.restrictedMvPowerSeriesCompletionFinZeroEquiv` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean` | The completed zero-variable Tate algebra is isomorphic to `Completion A`, hence to `A` for a complete Hausdorff base. |
+| `DualNumber`, `LieRing`, `LieAlgebra`; `TauCeti.AdicSpace.ofPairHomEquiv`; `TauCeti.AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor`; `TauCeti.tangentKer`, `TauCeti.derivationMulEquivTangentKer`, `Derivation.instLieAlgebraCounitAlgebra` | `Mathlib/Algebra/DualNumber.lean:46`; `Mathlib/Algebra/Lie/Basic.lean:62,74`; `TauCeti/AlgebraicGeometry/AdicSpace/Affinoid/Basic.lean:690`; `TauCeti/AlgebraicGeometry/AffineGroupScheme/Points.lean:36`; `TauCeti/Algebra/AlgebraicGroup/Tangent/Basic.lean:502,565`; `TauCeti/Algebra/AlgebraicGroup/Tangent/Lie/Basic.lean:233` | R1.10 takes the dual numbers and the Lie algebra classes from Mathlib. Huber's bijection between morphisms `Spa(B, B⁺) ⟶ Spa(A, A⁺)` of complete sheafy affinoids and morphisms of Huber pairs `(A, A⁺) → (B, B⁺)` gives R1.10's chart description of points over the unit. For an affine group scheme, Tau Ceti supplies the natural isomorphism from its scheme points to the convolution points of its coordinate Hopf algebra `A`, and for that Hopf algebra the kernel of the dual-number points over the counit, its identification with the counit derivations, and their Lie algebra under the convolution commutator; R1.10 identifies the Lie algebra of the analytified group with it. |
 
 `instIsModuleTopology` in `Mathlib/Topology/Algebra/Module/ModuleTopology.lean:146`
 supplies `IsModuleTopology A C` for `moduleTopology A C`; R0's finite-algebra
@@ -11411,4 +11539,5 @@ targets using them keep their notation; these are carrier bridges to the named s
 - [HuKn] Roland Huber, Manfred Knebusch, *On valuation spectra*, Contemp. Math. 155 (1994) 167–206 (Huber96's reference [HK]; the key `[HK]` of this README is Hansen–Kedlaya).
 - [L1] Werner Lütkebohmert, *Formal-algebraic and rigid-analytic geometry*, Math. Ann. 286 (1990) 341–371 (cited through Conrad-MR and Huber96 as [L1]).
 - [Kedlaya-CM] Kiran S. Kedlaya, *Notes on condensed mathematics*, online notes, §11 *Huber rings and solid rings*. https://kskedlaya.org/condensed/sec_huber_rings.html
+- [Jantzen] J. C. Jantzen, *Representations of Algebraic Groups*, 2nd edition, Mathematical Surveys and Monographs 107, American Mathematical Society, 2003; Part I, Chapter 7.
 - [LOU17] João N. P. Lourenço, *The Riemannian Hebbarkeitssätze for pseudorigid spaces*, arXiv:1711.06903v1 (18 November 2017). https://arxiv.org/abs/1711.06903v1

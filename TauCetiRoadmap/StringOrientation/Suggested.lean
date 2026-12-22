@@ -46,7 +46,7 @@ namespace TauCetiRoadmap.StringOrientation
 /-- The third stable stem in its stable range (S2.3): for every `n ≥ 5`, the homotopy
 group `π_(n+3)` of the unit sphere `Sⁿ ⊂ ℝ^(n+1)`, based at the first standard basis
 vector, is cyclic of order 24. By Freudenthal, these groups identify with
-EllipticCohomology E4.S’s supplied stable stem `π₃S ≅ ℤ/24{ν}` and E5.3’s
+EllipticCohomology E4.S’s supplied stable stem `π₃S ≅ ℤ/24{ν}` and E5.6’s
 `π₁₂(S⁹)` instance; the range `n ≥ 5` is exactly `n + 3 ≤ 2n − 2`, and
 `π₇(S⁴) ≅ ℤ ⊕ ℤ/12` shows that `n = 4` must be excluded. -/
 theorem nonempty_homotopyGroup_sphere_three_stem (n : ℕ) (hn : 5 ≤ n) :

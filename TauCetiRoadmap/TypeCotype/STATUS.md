@@ -1,0 +1,34 @@
+<!--tauceti-status:v1 {"roadmap":"TypeCotype","to_sha":"b31dc62b2a489c8c1f7904e3002eea3556927c88","ts":"2026-12-17T16:45:35Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"typeAt/cotypeAt and τ, c at prescribed moment and law; finite tests, Bochner stability, block constants, symmetric-law comparisons","state":"untouched"},{"id":"Layer 2","remaining":"two-exponent summing norms and summing_of_cotype; Lorentz distribution formula, Pisier factorization on C(K), function coefficients, law comparison, lattices","state":"partial"},{"id":"Layer 3","remaining":"Gaussian synthesis bounds, the quadratic factorization criterion, Maurey and Kwapień theorems, one-sided Fourier estimates","state":"untouched"},{"id":"Layer 4","remaining":"only real type-two submultiplicativity exists; cotype side, dyadic bounds, finite_test, near extremizers, Maurey–Pisier, König–Tzafriri","state":"partial"},{"id":"Layer 5","remaining":"exact projection norm, norming subspaces, dual type, chaos duality, law and Gaussian projection bounds","state":"untouched"},{"id":"Layer 6","remaining":"projection gap, Walsh semigroup and resolvent, analytic extension and Pisier's K-convexity theorem","state":"untouched"},{"id":"Layer 7","remaining":"mask constants, higher products, Stein triangular bound, triangle obstruction, Gaussian products, lattice contraction","state":"untouched"},{"id":"Layer 8","remaining":"interpolation of type, projection and span spaces; Schatten type, cotype and mask constants","state":"untouched"}],"readme_sha":"bcba870a514b19a093d60e01961e8f98379324f601676533c410f430f5c19abe","roadmap":"TypeCotype","to_sha":"b31dc62b2a489c8c1f7904e3002eea3556927c88"}-->
+# Status: TypeCotype
+
+This file documents the status of the TypeCotype roadmap up until `b31dc62` (2026-12-17T16:45:35Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The roadmap has barely begun. Its only result so far is the weak ℓᵖ evaluation formula for spaces embedded in C(K), from §2.1. One real-sign case of the Layer 4 submultiplicativity estimate also exists, as earlier Tau Ceti infrastructure. No summit has been reached. The finite type and cotype constants of Layer 1, Pisier's factorization, Kwapień's theorem, Pisier's K-convexity theorem, double random sums and the interpolation and Schatten layers have not been started.
+
+### Named results
+
+- **The weak ℓᵖ evaluation formula on C(K)**: if X embeds isometrically in C(K, 𝕜), the weak ℓᵖ norm of a finite family is the supremum over t ∈ K of the ℓᵖ norm of (xᵢ(t)) ([`LinearIsometry.weakLpNorm_eq_iSup_norm_toLp`](https://taucetiproject.org/docs/TauCeti/Topology/ContinuousMap/WeakLpNorm.html#LinearIsometry.weakLpNorm_eq_iSup_norm_toLp)). For nonempty compact K some point attains it ([`LinearIsometry.exists_norm_toLp_apply_eq_weakLpNorm`](https://taucetiproject.org/docs/TauCeti/Topology/ContinuousMap/WeakLpNorm.html#LinearIsometry.exists_norm_toLp_apply_eq_weakLpNorm)). This is the roadmap's `weakLp_evaluation`.
+
+### Notable definitions and infrastructure
+
+- **Isometric invariance of weak norms**: linear isometric embeddings preserve the weak ℓᵖ norm of every finite family, including at p = ∞ ([`LinearIsometry.weakLpNorm_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Lp/Weak/Isometry.html#LinearIsometry.weakLpNorm_comp)). This lets estimates computed inside C(K) be transferred back to the embedded space.
+- **The weak ℓᵖ norm and the p-summing gauge**: the [weak norm](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Lp/Weak/Basic.html#TauCeti.weakLpNorm) and the [summing gauge](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/AbsolutelySumming/Basic.html#ContinuousLinearMap.summingENorm) are earlier Tau Ceti infrastructure. The roadmap's two-exponent summing norms π(q,p) will be built on them.
+- **Finite Rademacher type-two constants**: the finite constants t(N) for real signs are [submultiplicative in the length](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/RademacherSum/FiniteType.html#TauCeti.rademacherTypeConstant_mul_le). This is the real type case of the §4.1 block-product estimate. It sits alongside the existing second-moment predicates [`TauCeti.HasType`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/RademacherSum/TypeCotype.html#TauCeti.HasType) and [`TauCeti.HasCotype`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/RademacherSum/TypeCotype.html#TauCeti.HasCotype), which Layer 1 is to identify with its own constants.
+
+### Roadmap coverage
+
+Layer 2 is partial. In §2.1 only the evaluation formula is done. The two-exponent summing norm and its tests, and the summing bound from cotype, remain open. So do all of §§2.2–2.6: the Lorentz distribution formula, Pisier's domination and factorization on C(K), function coefficients, law comparison, and the lattice estimates. Layer 4 is partial only in the sense above: real-sign type-two submultiplicativity exists. The cotype side, the dyadic bounds, the finite test for nontrivial type and finite cotype, Maurey–Pisier and König–Tzafriri remain open. A search of the tree finds no roadmap constants `typeAt`/`cotypeAt`, no Hilbert-factorization or Kwapień statement, no K-convexity constant, no double-sum mask constants, and no interpolation or Schatten type results. Layers 1, 3, 5, 6, 7 and 8 are therefore untouched. Supplier material that the README cites (Lorentz gauges, Fourier bounds, the real Rademacher projection) is present, but none of it is a milestone of this roadmap.
+
+## The frontier
+
+- **Two-exponent summing norms (§2.1)**: define π(q,p) and prove the finite test, the composition bound and the diagonal identification with the existing p-summing gauge. None of these need Layer 1. The bound π(q,1;T) ≤ c(q,Y)‖T‖ needs the cotype constants of §1.1.
+- **Type and cotype at a prescribed moment and law (§1.1)**: define `typeAt`, `cotypeAt`, τ and c and prove their finite tests. Identify them at moment two with the existing real predicates. Every later layer depends on this.
+- **The Lorentz distribution formula and the tail gauge Dq (§2.2, first half)**: this builds directly on the existing Lorentz gauge and decreasing rearrangement. It is the next step toward the factorization.
+- **Pisier's factorization on C(K) (§2.2)**: domination of a (q,1)-summing operator by a probability measure, then factorization through L^(q,1)(μ). This needs the two items above and the evaluation formula now in place.
+- **The finite test for type and cotype (§4.1)**: the cotype analogue of the existing submultiplicativity, the dyadic bounds and the criterion that type is nontrivial exactly when t(N) < √N for some N. This needs §1.1.
