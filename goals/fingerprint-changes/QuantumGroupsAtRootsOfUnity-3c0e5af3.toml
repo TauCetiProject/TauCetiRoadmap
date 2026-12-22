@@ -3,7 +3,15 @@
 [[section]]
 key = "QuantumGroupsAtRootsOfUnity.3.5"
 from_fp = "051c82485213"
-to_fp = "2aaf94d651b6"
+to_fp = "b32d84d2f779"
 fp_rule = 1
 kind = "strengthened"
 note = "New section, the quasi-minuscule tensor rule. The earlier fingerprint belongs to a supplier-contract bullet about TemperleyLieb 3.5, which is unchanged."
+
+[[roadmap]]
+roadmap = "QuantumGroupsAtRootsOfUnity"
+kind = "editorial"
+fp_rule = 1
+sections = 25
+digest = "2e04bd23ba2744dbaffaff3f091dd2ee4c2e8d82dfee80b50a4990a3d3cff410"
+note = "only the Dependencies paragraphs of Layers 1, 3, 8 and 9 changed for these, to name the suppliers that the new sections use"
