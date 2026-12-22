@@ -38,8 +38,8 @@ reduction formulas of §3.6, use the absolute upper filtration of
 RamificationOfCompleteDiscretelyValuedFields §4a.1 over complete discretely valued fields with
 perfect residue field, as recorded in §3.0, and the break decomposition of §3.1; that absolute
 filtration over a general perfect residue field has no Mathlib or Tau Ceti carrier. The
-character-conductor comparison of §3.2 uses the unit-filtration reciprocity declared on
-ClassFieldTheory as gap:unit-filtration-reciprocity, which has no carrier either. The lower
+character-conductor comparison of §3.2 uses the unit-filtration reciprocity of
+ClassFieldTheory §7.1. The lower
 Artin and Swan conductors of a representation of a finite Galois group and their integrality are
 AnalyticNumberTheoryPartI §2.2a's `lowerArtinConductor`, `lowerSwanConductor` and
 `lowerConductors_integral`; that file is not imported here, so Serre's wild bound writes the lower

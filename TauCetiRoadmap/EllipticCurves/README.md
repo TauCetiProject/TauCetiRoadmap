@@ -265,8 +265,9 @@ Mathlib's `Affine.CoordinateRing`, `Affine.FunctionField`, `Point.toClass` and v
 AlgebraicCurves Layer 10's early Weierstrass local-ring milestone supplies the places, the
 Dedekind property and the dictionary; it starts after AlgebraicCurves Layer 0 and uses no genus,
 different, completion or later Kähler/Weil comparison. The fundamental identity of induced places
-is AlgebraicCurves Layer 6, which follows its Layers 0–3 independently of Riemann–Roch. The count of
-geometric fibres of isogenies also uses Layer 1's separable-⟹-unramified milestone.
+is AlgebraicCurves Layer 6, which follows its Layers 0–3 independently of Riemann–Roch. The identity
+is used by Layer 1, with its separable-⟹-unramified milestone, to count the geometric fibres of
+isogenies.
 
 ### Layer 0.5: base change, Galois actions, translations, and descent (cross-cutting)
 
@@ -316,10 +317,12 @@ being distributed as bookkeeping. Its milestones:
 
 Mathlib's base change of Weierstrass curves and points and its group law over the function field;
 Layer 0's places, which the translations transport. The translations are built from the native
-addition formulas, independently of AlgebraicCurves. The lane starts early because Layers 1, 2, 4
-and 5 all use it.
+addition formulas, independently of AlgebraicCurves. The lane starts early because it is used by
+Layers 1, 2, 4 and 5.
 
 ### Layer 1: isogenies, the dual, the invariant differential, and formal groups (AEC II.2, III.4–6, IV)
+
+#### 1.1 The isogeny type
 
 - **The isogeny type** (Tau Ceti's `TauCeti.Isogeny`, with `TauCeti.Isogeny.degree`; ⚠
   *mathlib-track* — this whole bullet is proven in the shared upstream development, consumed
@@ -339,6 +342,11 @@ and 5 all use it.
   - Nonexample: evaluation at an affine point, `f ↦ f(x₀, y₀)`, is a unital `K`-algebra map
     `R(W₂) → K(W₁)` that fails `MapsInfinity`: its image is `K`, over which `x ∈ R(W₁)` is
     transcendental.
+
+*Needs:* Mathlib `WeierstrassCurve.Affine.CoordinateRing`, `WeierstrassCurve.Affine.FunctionField`,
+`integralClosure`, separable and inseparable degrees of field extensions.
+
+#### 1.2 The intermediate ring and the induced map on points
 
 - **The intermediate ring and the induced map on points.** The integral closure of
   `W₂.CoordinateRing` in `W₁.FunctionField` — geometrically, the functions regular away from
@@ -367,6 +375,11 @@ and 5 all use it.
   - `toPointHom` of `[−1]` is `(x, y) ↦ (x, −y − a₁x − a₃)`; on `y² + y = x³ − x` it sends `(0, 0)` to
     `(0, −1)`, and a map read off the `x`-pullback alone could not tell it from the identity.
 
+*Needs:* §1.1; Layer 0; Mathlib `ClassGroup`, `integralClosure`,
+`WeierstrassCurve.Affine.Point.toClass`.
+
+#### 1.3 The standard isogenies, the hom-group, and the degree form
+
 - **The standard isogenies: `[n]`, fully specified.** `[n] : Hom(E, E)` is defined for every
   `n : ℤ`, with `[0]` the carrier's zero map and `[n]` an `Isogeny` for `n ≠ 0`. The `x`-coordinate
   alone does not determine the map (`[n]` and `[−n]` share it), so the definition fixes
@@ -380,8 +393,7 @@ and 5 all use it.
   `[m] ∘ [n] = [mn]`, additivity `[m + n] = [m] ∔ [n]`, compatibility with the point-group
   scalar multiplication, base-change compatibility, and **`deg [n] = n²`** (AEC III.6.2).
   The `q`-power **Frobenius** `π_q` over `𝔽_q` (`pullback = (· ^ q)`; Tau Ceti's
-  `TauCeti.Isogeny.frobeniusIsogeny` with `TauCeti.Isogeny.degree_frobeniusIsogeny`), purely inseparable of degree `q`;
-  `deg (1 − π_q) = #E(𝔽_q)` is the identity Layer 3 turns into the Hasse bound.
+  `TauCeti.Isogeny.frobeniusIsogeny` with `TauCeti.Isogeny.degree_frobeniusIsogeny`), purely inseparable of degree `q`.
 
   **Checks.**
 
@@ -389,26 +401,6 @@ and 5 all use it.
   - On `y² = x³ + 1`, `x ∘ [2] = (x⁴ − 8x)/(4x³ + 4)`; at `P = (2, 3)` it gives `0`, the abscissa of
     `2P = (0, 1)`.
   - `[0]` is the zero element of `Hom`, not an `Isogeny`, with `deg [0] = 0`.
-
-- **Relative Frobenius, a milestone and not a one-liner.** Over an imperfect field, `p`-th
-  powering is semilinear rather than a `K`-algebra map, so the target is not a single arrow:
-  the **Frobenius twist** `W^{(p)}` with its coefficient description and base-change API; the
-  **relative Frobenius** `F_{W/K} : W → W^{(p)}` with its function-field pullback and its
-  point-level formula; iterated twists `W^{(p^r)}` and iterated relative Frobenius;
-  compatibility with base change; the factorisation of every isogeny as
-  `φ = φ_sep ∘ F_{W/K}^r` with uniqueness and the degree/separability formulas
-  (AEC II.2.12); and **Verschiebung** `V` as the dual of relative Frobenius, with
-  `V ∘ F = [p]` and `F ∘ V = [p]`. The dual construction and the finite-field theory below
-  consume every one of these.
-
-  **Checks.**
-
-  - The Frobenius twist raises coefficients to the `p`-th power: `y² + xy = x³ + t` over `𝔽₂(t)` has
-    `W^{(2)} : y² + xy = x³ + t²`, and over a finite prime field `W^{(p)} = W`.
-  - `V ∘ F = [p]` forces `deg V = p`; `V` is purely inseparable on `y² = x³ − x` over `𝔽₃`
-    (supersingular) and separable on `y² = x³ + x` over `𝔽₅` (ordinary).
-  - Every isogeny factors as `φ_sep ∘ F^r`: for `[p]` on an ordinary curve `r = 1` and `deg φ_sep = p`,
-    on a supersingular one `r = 2` and `φ_sep` is an isomorphism.
 
 - **The hom-group and the degree form.** `Hom(W₁, W₂)`: **the carrier adjoins no `WithZero`** —
   the `F`-linear multiplicative maps `R(W₂) → K(W₁)` that are either the
@@ -435,12 +427,7 @@ and 5 all use it.
   isogenies is an isogeny or zero**: its pullback is
   manufactured from the same rational addition formulas Mathlib's group law is proved by — this
   is what makes `Hom` an additive group and `End(E)` a ring containing the subring
-  `ℤ[π_q] = ℤ + ℤπ_q` generated by the Frobenius. ⚠ That subring is additively generated by
-  `1` and `π_q`, so its rank is **at most** `2`; it has rank `2` exactly when `π_q` is not an
-  integer-scalar endomorphism, and the scalar case occurs — `y² = x³ − x` over `𝔽₃` has
-  `a₃ = 0`, so over `𝔽₉` the Frobenius is `π₉ = π₃² = [−3]` and `ℤ[π₉] = ℤ`. State the rank
-  dichotomy, not a blanket rank-`2` claim, and treat the ordinary and supersingular cases
-  separately where the distinction matters.
+  `ℤ[π_q]` generated by the Frobenius.
   **Rational versus geometric endomorphisms are different types**: Tau Ceti's
   `TauCeti.Isogeny.Hom W W` (defined over `K`) and `WeierstrassCurve.GeometricEnd W`, the same
   ring for the base change of `W` to `Kˢᵉᵖ` — Layer 5 quantifies
@@ -452,38 +439,49 @@ and 5 all use it.
   `GeometricEnd W ≃+* R` kept as a separately named, stronger predicate; each with its
   transport API. The assertion that the endomorphism ring of an ordinary curve over `𝔽_q` is
   an **order in `ℚ(π_q)`** is a substantial theorem, not bookkeeping; it is a named milestone
-  of its own below, and nothing in the CM vocabulary presumes it.
+  of its own, §1.12, and nothing in the CM vocabulary presumes it.
   **`Aut (E, O)` is built here too**, as the units of the endomorphism ring over the field at
   hand, together with its identification with the stabiliser of the (base-changed) curve in
   Mathlib's `VariableChange` group — the object Layer 5's descent classification quantifies
   over (in its geometric form), so Layer 5's dependency on this layer is real and discharged
-  here rather than assumed.
-  ⚠ `ℤ[π_q]` does **not** witness it: in the ordinary case it gives only the suborder
-  `ℤ[π_q] ⊆ End(E)`, and the inclusion is genuinely strict in general — for `y² = x³ + x`
-  over `𝔽₅` one has `#E(𝔽₅) = 4`, `a₅ = 2`, so `π = 1 ± 2i` and
-  `ℤ[π] = ℤ[2i] ⊊ ℤ[i] ≅ End(E)`, of index `2`. The correct ordinary-case target is therefore
-  **`End(E)` is an order in `ℚ(π_q)` containing `ℤ[π_q]`**, with the order `End(E)` itself — a
-  `CMAction` of that order — witnessed separately and explicitly (§Layer 1 Examples). The CM
-  **main theorem** is out
-  of scope. ⚠ The hard core of the layer — for *any* definition of isogeny — is the
-  **quadraticity of the degree**: `deg` extends to a positive-definite quadratic form on
-  `Hom(W₁, W₂)` (`deg [n] = n²`, the parallelogram law, bilinearity of
-  `(φ, ψ) ↦ deg (φ ∔ ψ) − deg φ − deg ψ`) — the Abel-grade content behind Hasse.
+  here rather than assumed. The CM **main theorem** is out of scope.
 
   **Checks.**
 
   - The sum is not pointwise: adding the identity pullback to itself pointwise sends `x` to `2x` and
     `x²` to `2x²`, not `(2x)²`, so it is not multiplicative; the group-law sum `id ∔ id` is `[2]`, of
     degree `4`.
-  - The degree form: `deg 0 = 0`, `deg [n] = n²`, and on `y² = x³ − x` over `𝔽₃`,
-    `deg(1 − π₃) = #E(𝔽₃) = 4 = deg(1 + π₃)`, so the trace of `π₃` is `0`.
-  - The rank dichotomy: on `y² = x³ − x` over `𝔽₉`, `π₉ = [−3]` and `ℤ[π₉] = ℤ`; on `y² = x³ + x`
-    over `𝔽₅`, `π₅² − 2π₅ + 5 = 0` and `ℤ[π₅]` has rank `2`.
   - Rational against geometric: on `y² = x³ + x`, `[i](x, y) = (−x, iy)` is defined over `ℚ(i)`
     and gives a `CMAction` of `ℤ[i]` there; over `ℚ` it is not defined, so the curve has
     `HasGeometricCM` over `ℚ` with no `CMAction` of `ℤ[i]` over `ℚ`.
   - `Aut (E, O)`: `{±1}` for `j ≠ 0, 1728`; `μ₄`, generated by `[i]`, for `y² = x³ + x` over `ℚ(i)`;
     `μ₆`, generated by `(x, y) ↦ (ζ₃x, −y)`, for `y² = x³ + 1` over `ℚ(ζ₃)`.
+
+*Needs:* §§1.1, 1.2; Layer 0.5; Mathlib `WeierstrassCurve.φ`, `WeierstrassCurve.ψ`,
+`WeierstrassCurve.VariableChange`.
+
+#### 1.4 Relative Frobenius
+
+- **Relative Frobenius, a milestone and not a one-liner.** Over an imperfect field, `p`-th
+  powering is semilinear rather than a `K`-algebra map, so the target is not a single arrow:
+  the **Frobenius twist** `W^{(p)}` with its coefficient description and base-change API; the
+  **relative Frobenius** `F_{W/K} : W → W^{(p)}` with its function-field pullback and its
+  point-level formula; iterated twists `W^{(p^r)}` and iterated relative Frobenius;
+  compatibility with base change; the factorisation of every isogeny as
+  `φ = φ_sep ∘ F_{W/K}^r` with uniqueness and the degree/separability formulas
+  (AEC II.2.12). The dual construction and the finite-field theory below
+  consume every one of these.
+
+  **Checks.**
+
+  - The Frobenius twist raises coefficients to the `p`-th power: `y² + xy = x³ + t` over `𝔽₂(t)` has
+    `W^{(2)} : y² + xy = x³ + t²`, and over a finite prime field `W^{(p)} = W`.
+  - Every isogeny factors as `φ_sep ∘ F^r`: for `[p]` on an ordinary curve `r = 1` and `deg φ_sep = p`,
+    on a supersingular one `r = 2` and `φ_sep` is an isomorphism.
+
+*Needs:* §§1.1, 1.5; Layer 0.5; Mathlib `frobenius`.
+
+#### 1.5 The factorisation theorem
 
 - **The factorisation theorem** — made a milestone in its own right, because it is what
   the dual is built from and it is easy to state wrongly. It is typed on **isogenies**, since
@@ -500,6 +498,11 @@ and 5 all use it.
   trivial geometric point kernel, yet `K(W) ⊄ π^*K(W) = K(W)^p`, so `id` does not factor
   through it. (Scheme-theoretically the criterion reads `ker φ ⊆ ker ψ` as finite `K`-group
   schemes — recorded as a remark only; group schemes are not this roadmap's language.)
+
+*Needs:* §1.1; Mathlib `IntermediateField`, `Module.finrank_mul_finrank`.
+
+#### 1.6 The quotient by a finite subgroup
+
 - **The quotient by a finite subgroup — Vélu's formulas, no Riemann–Roch.** For a finite
   Galois-stable subgroup `Φ` of points, the quotient curve `W/Φ` and the isogeny `W → W/Φ`
   are **defined by Vélu's explicit formulas**: the translate-averaged coordinates
@@ -526,6 +529,10 @@ and 5 all use it.
     sums `t = −1`, `w = 0` give the quotient `Y² = X³ + 4X`.
   - Nonexample: the kernel of relative Frobenius has no geometric points other than `O`, so Vélu
     returns the identity for it; that quotient is the twist `W^{(p)}`.
+
+*Needs:* §§1.1, 1.2, 1.4, 1.5; Layer 0.5.
+
+#### 1.7 The dual isogeny
 
 - **The dual isogeny.** `φ̂` with `φ̂ ∘ φ = [deg φ]` and `φ ∘ φ̂ = [deg φ]` (AEC III.6.1–2),
   constructed by factoring `[deg φ]` through `φ` via the milestone above: for the **separable**
@@ -560,10 +567,10 @@ and 5 all use it.
     separable extension of degree `4` with no nontrivial `ℚ`-automorphism, so the dual cannot be
     built by a Galois correspondence over `ℚ`.
 
-- **`[n]`-surjectivity.** `[n]`'s surjectivity on `Kˢᵉᵖ`-points, for `n` **invertible in `K`** —
-  the invertibility makes `[n]` separable, and over a merely separably closed (possibly
-  imperfect) field only separable isogenies are surjective on points — is the first concrete
-  milestone (Tau Ceti's `WeierstrassCurve.Affine.nsmul_surjective`), the counting input to Layer 2.
+*Needs:* §§1.3, 1.4, 1.5, 1.8; Layers 0 and 0.5.
+
+#### 1.8 The invariant differential
+
 - **The invariant differential.** `ω = dx / (2y + a₁x + a₃)` as an element of Mathlib's
   `Ω[W.FunctionField⁄K]` (for elliptic `W` the denominator is nonzero in every characteristic);
   the pullback `φ^*` is `KaehlerDifferential.map` along `pullback`.
@@ -617,9 +624,27 @@ and 5 all use it.
   - On `y² + xy = x³ + t` over `𝔽₂(t)` the denominator `2y + a₁x + a₃` is `x ≠ 0`, while `dx/(2y)`
     would divide by zero in characteristic `2`.
 
+*Needs:* §§1.1, 1.3; Layers 0 and 0.5; AlgebraicCurves §10.3; AlgebraicCurves Layer 0; Mathlib
+`KaehlerDifferential`, `Algebra.EssFiniteType.of_comp`.
+
+#### 1.9 `[n]`-surjectivity
+
+- **`[n]`-surjectivity.** `[n]`'s surjectivity on `Kˢᵉᵖ`-points, for `n` **invertible in `K`** —
+  the invertibility makes `[n]` separable, and over a merely separably closed (possibly
+  imperfect) field only separable isogenies are surjective on points — is the first concrete
+  milestone (Tau Ceti's `WeierstrassCurve.Affine.nsmul_surjective`), the counting input to Layer 2.
+
+*Needs:* §§1.2, 1.3, 1.8.
+
+#### 1.10 The formal group
+
 - **The formal group — four milestones with four different hypothesis sets, not one.**
   (i) The elliptic formal group *law* `Ê` over the coefficient ring, from expanding the group
-  law at `O` (AEC IV.1), as an instance of Mathlib's `RingTheory/FormalGroup`; `[m]` on `Ê`.
+  law at `O` (AEC IV.1), as an instance of Mathlib's `RingTheory/FormalGroup`; `[m]` on `Ê`; and,
+  for an isogeny `φ : W₁ → W₂` over a field, the homomorphism `Ê₁ → Ê₂` that `φ` induces, the
+  expansion at `O₁` of the pulled-back parameter `φ^*(−x/y)`: compatible with composition, equal
+  to `[m]` on `Ê` for the isogeny `[m]`, `T ↦ T^p` for relative Frobenius, and with nonzero linear
+  coefficient exactly when `φ` is separable.
   (ii) The formal logarithm and exponential, over a coefficient ring containing `ℚ`
   (characteristic-zero hypotheses only here). (iii) Convergence: over a complete valued
   field, `Ê(𝔪)` as an honest group of points. (iv) The identification `Ê(𝔪) ≅ E₁(K)` with
@@ -635,6 +660,55 @@ and 5 all use it.
     `[2](z) = 2z − a₁z² + O(z³)`.
   - The logarithm and exponential need `ℚ` in the coefficients: the coefficient of `z^m` in the
     logarithm carries the denominator `m`, so over `𝔽_p` there is no logarithm.
+
+*Needs:* §§1.1, 1.3, 1.4, 1.8; Mathlib `FormalGroup`, `PowerSeries`.
+
+#### 1.11 Verschiebung
+
+- **Verschiebung** `V` as the dual of relative Frobenius, with `V ∘ F = [p]` and `F ∘ V = [p]`.
+
+  **Checks.**
+
+  - `V ∘ F = [p]` forces `deg V = p`; `V` is purely inseparable on `y² = x³ − x` over `𝔽₃`
+    (supersingular) and separable on `y² = x³ + x` over `𝔽₅` (ordinary).
+
+*Needs:* §§1.3, 1.4, 1.7.
+
+#### 1.12 Quadraticity of the degree, and Frobenius in the endomorphism ring
+
+- **Quadraticity of the degree, and the point count over `𝔽_q`.** ⚠ The hard core of the layer —
+  for *any* definition of isogeny — is the **quadraticity of the degree**: `deg` extends to a
+  positive-definite quadratic form on `Hom(W₁, W₂)` (`deg [n] = n²`, the parallelogram law,
+  bilinearity of `(φ, ψ) ↦ deg (φ ∔ ψ) − deg φ − deg ψ`) — the Abel-grade content behind Hasse.
+  Over `𝔽_q`, `deg (1 − π_q) = #E(𝔽_q)` is the identity Layer 3 turns into the Hasse bound.
+
+  **Checks.**
+
+  - The degree form: `deg 0 = 0`, `deg [n] = n²`, and on `y² = x³ − x` over `𝔽₃`,
+    `deg(1 − π₃) = #E(𝔽₃) = 4 = deg(1 + π₃)`, so the trace of `π₃` is `0`.
+
+- **Frobenius in the endomorphism ring.** Every endomorphism `f` is a root of `X² − tX + deg f`,
+  where `t = deg (f ∔ 1) − deg f − 1`: bilinearity of `(φ, ψ) ↦ φ̂ ∘ ψ` gives `f̂ = [t] − f`, and
+  `f̂ ∘ f = [deg f]`. ⚠ So the subring `ℤ[π_q]` of `End(E)` generated by the Frobenius is
+  additively generated by `1` and `π_q`, and its rank is **at most** `2`; it has rank `2` exactly
+  when `π_q` is not an integer-scalar endomorphism, and the scalar case occurs — `y² = x³ − x`
+  over `𝔽₃` has `a₃ = 0`, so over `𝔽₉` the Frobenius is `π₉ = π₃² = [−3]` and `ℤ[π₉] = ℤ`. State
+  the rank dichotomy, not a blanket rank-`2` claim, and treat the ordinary and supersingular cases
+  separately where the distinction matters.
+  For an ordinary curve over `𝔽_q`, `End(E)` is an order in `ℚ(π_q)`, and
+  ⚠ `ℤ[π_q]` does **not** witness it: in the ordinary case it gives only the suborder
+  `ℤ[π_q] ⊆ End(E)`, and the inclusion is genuinely strict in general — for `y² = x³ + x`
+  over `𝔽₅` one has `#E(𝔽₅) = 4`, `a₅ = 2`, so `π = 1 ± 2i` and
+  `ℤ[π] = ℤ[2i] ⊊ ℤ[i] ≅ End(E)`, of index `2`. The correct ordinary-case target is therefore
+  **`End(E)` is an order in `ℚ(π_q)` containing `ℤ[π_q]`**, with the order `End(E)` itself — a
+  `CMAction` of that order — witnessed separately and explicitly (§Layer 1 Examples).
+
+  **Checks.**
+
+  - The rank dichotomy: on `y² = x³ − x` over `𝔽₉`, `π₉ = [−3]` and `ℤ[π₉] = ℤ`; on `y² = x³ + x`
+    over `𝔽₅`, `π₅² − 2π₅ + 5 = 0` and `ℤ[π₅]` has rank `2`.
+
+*Needs:* §§1.2, 1.3, 1.7, 1.8; Layer 0.5; Mathlib `QuadraticMap`.
 
 #### Examples
 
@@ -714,6 +788,34 @@ independently of that supplier.
     every `n`, so `T₃ E = 0`, not free of rank `2`.
   - Modulo `2`: on `y² = x³ − 2` over `ℚ`, `E[2]` is `O` and the three points `(x_Q, 0)` with
     `x_Q³ = 2`, and Galois acts through `S₃ ≅ GL₂(𝔽₂)`, so the reduction of `ρ₂` is surjective.
+
+- **The characters of a Galois-stable subgroup of prime order.** Let `K` be a field, `p` a prime
+  with `(p : K) ≠ 0`, `E` elliptic over `K`, `G_K = Gal(Kˢᵉᵖ/K)`, and `C` a `G_K`-stable subgroup
+  of `E[p]` (points over `Kˢᵉᵖ`) of order `p`. Its **kernel character** `φ_C : G_K → (ZMod p)ˣ` is
+  defined by `σ(P) = φ_C(σ) • P` for `P ∈ C`, and its **quotient character** `ψ_C` by the induced
+  action on `E[p]/C`, a group of order `p`. Write `ω_p : G_K → (ZMod p)ˣ` for the mod-`p`
+  cyclotomic character, `σ(ζ) = ζ^(ω_p(σ))` for `ζ ∈ μ_p(Kˢᵉᵖ)`. Both characters are continuous
+  homomorphisms, trivial on `Gal(Kˢᵉᵖ/K(E[p]))` and independent of the chosen generator, and
+  `φ_C · ψ_C = ω_p`: for `P` generating `C` and `Q ∉ C`, Galois equivariance of the Weil pairing
+  gives `e_p(P, Q)^(ω_p(σ)) = e_p(σP, σQ) = e_p(P, Q)^(φ_C(σ) ψ_C(σ))`, and `e_p(P, Q)` is a
+  primitive `p`-th root of unity by nondegeneracy over `Kˢᵉᵖ`. For an isogeny `ι : E → E′` over
+  `K` of degree `p`, the kernel `C = ker ι` on `Kˢᵉᵖ`-points is such a subgroup; `ι` maps
+  `E[p]/C` isomorphically onto `ι(E[p]) = ker ι̂`, so `ker ι̂ ⊆ E′[p]` has kernel character `ψ_C`
+  and quotient character `φ_C`. The characters are invariant under `K`-isomorphisms of the pair
+  `(E, C)`, and for a field extension `L/K` the characters of the base-changed pair are the
+  restrictions along `G_L → G_K`.
+
+  *Needs:* Layer 0.5 (Galois actions and base change); Layer 1 (the point map of an isogeny and
+  the dual isogeny); the structure of `E[N]` and the Weil pairing above.
+
+  **Checks.**
+
+  - On `11.a3`, with `E(ℚ)_tors ≅ ℤ/5ℤ`, the subgroup `C` generated by a rational point of order
+    `5` has `φ_C = 1`, hence `ψ_C = ω_5 ≠ 1`: the two characters of one subgroup differ, and the
+    dual isogeny exchanges them.
+  - For `E/ℚ`, `p = 3` and complex conjugation `c`, `ω_3(c) = −1`, so exactly one of `φ_C(c)` and
+    `ψ_C(c)` is `−1`; a product normalised to the trivial character would make them equal.
+  - For `p = 2` both characters are trivial, since `(ZMod 2)ˣ = 1`, in agreement with `ω_2 = 1`.
 
 #### Examples
 
@@ -884,6 +986,45 @@ representation.
     `(1 − aT + qT²)/((1 − T)(1 − qT))` by the same factor `1/(qT²)`, so the rational function is
     unchanged, while the power series has no such substitution.
 
+- **Supersingular invariants and the Frobenius over `𝔽_(p²)`.** Let `p` be a prime. (i) If `W` is
+  elliptic and supersingular over a field `K` of characteristic `p`, then `(j W)^(p²) = j W`: the
+  `j`-invariant lies in the subfield of `K̄` with `p²` elements. The Verschiebung is purely
+  inseparable of degree `p`, so by the factorisation theorem `[p]` is the `p²`-power relative
+  Frobenius followed by an isomorphism `W^(p²) ≅ W`. (ii) Let `F` be a finite field with `p²`
+  elements and `W` elliptic and supersingular over `F`. Then the Frobenius isogeny `π_F` equals
+  `[p] ∘ u` for a unique automorphism `u` of `(W_F̄, O)`; `u` commutes with `π_F`, so it is
+  defined over `F`, and `frobeniusTrace W = p · tr(u)`, where `u + û = [tr(u)]` and
+  `tr(u) ∈ {0, ±1, ±2}`. Hence
+  `frobeniusTrace W ∈ {0, ±p, ±2p}`, and `frobeniusTrace W = 2εp` with `ε ∈ {1, −1}` exactly when
+  `π_F = [εp]` (**scalar Frobenius**); a scalar Frobenius preserves every finite subgroup of
+  `W(F̄)`. (iii) For `p ≥ 5` let `s_p` be the number of supersingular `j`-invariants in `𝔽̄_p`, and
+  `d, e ∈ {0, 1}` with `d = 1` exactly when `j = 0` is supersingular and `e = 1` exactly when
+  `j = 1728` is. Then `d = 1 ↔ p ≡ 2 (mod 3)`, `e = 1 ↔ p ≡ 3 (mod 4)`, and
+  `p − 1 = 12(s_p − d − e) + 4d + 6e`; with Legendre symbols (`legendreSym`),
+  `s_p = (p + 6 − 4(−3/p) − 3(−1/p))/12`. A route for (iii) is the Legendre form: for odd `p`,
+  `y² = x(x − 1)(x − λ)` is supersingular exactly when the Hasse polynomial
+  `Σ_(i=0)^m C(m, i)² λ^i`, `m = (p − 1)/2`, vanishes at `λ`; this polynomial has `m` distinct
+  roots in `𝔽̄_p`, and `λ ↦ j` is six-to-one away from `j = 0, 1728`, two-to-one above `0` and
+  three-to-one above `1728`. Sources: BKO21, Lemma 5.1(i)–(ii), p.956 (scalar Frobenius); BKO21,
+  Proof of Lemma 5.2(ii)–(iii), p.957 (the supersingular invariants, their field of definition and
+  their number).
+
+  *Needs:* Layer 1 (the factorisation theorem, relative Frobenius and Verschiebung, automorphisms,
+  the dual and the degree form); the dichotomy, the trace criterion and the Frobenius identities
+  above; Mathlib `legendreSym`.
+
+  **Checks.**
+
+  - `(s_p, d, e)` is `(1, 1, 0)` at `p = 5`, `(1, 0, 1)` at `p = 7`, `(1, 0, 0)` at `p = 13` and
+    `(5, 1, 1)` at `p = 47`, where `46 = 12·3 + 4 + 6`; the Legendre formula gives
+    `(5 + 6 + 4 − 3)/12 = 1` at `p = 5` and `(47 + 6 + 4 + 3)/12 = 5` at `p = 47`.
+  - `y² = x³ − x` over `𝔽₇` has `8` points and trace `0`; over `𝔽₄₉` its trace is
+    `t₂ = 0·0 − 7·2 = −14`, so its Frobenius there is the scalar `[−7]`.
+  - Over `𝔽₄`, `y² + y = x³` has `9` points and trace `−4 = −2·2`: its Frobenius is `[−2]`, whose
+    fixed points are exactly `E[3]`, the nine points of Layer 2's Checks.
+  - A trace `±p` is not scalar: over `𝔽₂₅` a curve with `j = 0` and trace `5` has Frobenius
+    `[5] ∘ u` with `u` of order `6`, and one with trace `−5` has `u` of order `3`.
+
 #### Examples
 
 - **Hasse:** `a_q² ≤ 4q` for the Frobenius trace `a_q = q + 1 − #E(𝔽_q)`
@@ -902,7 +1043,9 @@ representation.
 
 Layer 1's Frobenius isogeny, degree form and dual; the zeta strand needs Layer 1's Frobenius
 identities. Layer 0.5's base change and Layer 2's torsion vocabulary for the geometric definition of
-supersingularity. Mathlib's `PowerSeries.exp` and `log` for the zeta function.
+supersingularity. Layer 1's factorisation theorem, relative Frobenius, Verschiebung and `Aut (E, O)`
+for the supersingular invariants over `𝔽_(p²)`. Mathlib's `PowerSeries.exp` and `log` for the zeta
+function, and its `legendreSym` for the number of supersingular invariants.
 
 ### Layer 4: elliptic curves over local fields — reduction, Tate's algorithm, the Tate curve (AEC VII, ATAEC IV–V)
 
@@ -913,7 +1056,10 @@ result. The **analytic** strand (the Tate curve) lives over a **complete rank-1 
 not necessarily discrete: `ℂ_p` belongs here. **Néron models are out of scope**: they are
 schemes over the valuation ring by nature, and everything below is stated and proved on a
 minimal Weierstrass equation, which is all AEC VII needs — the scheme packaging belongs to the
-future scheme-facing roadmap.
+future scheme-facing roadmap. No section is numbered 4.5, because Layers 4.5a and 4.5b carry that
+number.
+
+#### 4.1 The reduction predicates
 
 - **The reduction predicates, and what is not one (discrete strand).** Mathlib's
   good/multiplicative/split-multiplicative/additive classes over a DVR are used exactly as they
@@ -942,10 +1088,8 @@ future scheme-facing roadmap.
     `R` — is the **theorem** (AEC VII.5.5), not the definition, so that the predicate means what
     its name says instead of hiding a base change inside a criterion.
   - **`localMinimalDiscriminant`** — the ideal of `R` generated by `Δ` of a local minimal model,
-    with independence of the choice of minimal model, its valuation `v(Δ_min)`, and the
-    comparison `v(Δ) = v(Δ_min) + 12·fᵥ` against any integral model, `fᵥ` the obstruction
-    exponent of §Layer 4.5a. This is the `v(Δ)` Tate's algorithm reads and the local input to the
-    global minimal discriminant ideal.
+    with independence of the choice of minimal model and its valuation `v(Δ_min)`. This is the
+    `v(Δ)` Tate's algorithm reads and the local input to the global minimal discriminant ideal.
   - **Good ordinary and good supersingular reduction.** For `R` with **finite** residue field,
     `HasGoodOrdinaryReduction` and `HasGoodSupersingularReduction`: good reduction whose
     reduction is ordinary, respectively supersingular, in the sense of §Layer 3. Thin over their
@@ -965,6 +1109,12 @@ future scheme-facing roadmap.
     `aᵢ ↦ pⁱaᵢ` raises `v(Δ)` by `12`, the minimal ideal unchanged; `y² = x³ − x` has good supersingular
     reduction at `3` (trace `0`), good ordinary reduction at `5` (`8` points, trace `−2`), and at `2`
     additive reduction, where neither predicate holds.
+
+*Needs:* Layers 0.5 and 3; Mathlib `WeierstrassCurve.HasGoodReduction`,
+`WeierstrassCurve.HasMultiplicativeReduction`, `WeierstrassCurve.HasSplitMultiplicativeReduction`,
+`WeierstrassCurve.IsMinimal`, `WeierstrassCurve.minimal`.
+
+#### 4.2 The reduction filtration
 
 - **The reduction filtration (discrete strand).** Over a DVR `R` with fraction field `K` and
   residue field `k`, from a minimal Weierstrass equation (Mathlib's `WeierstrassCurve.minimal`):
@@ -986,6 +1136,10 @@ future scheme-facing roadmap.
   - `E₀` is proper at split `I₅`: on 11.a2 at `11` the reduction has a node at `(5, 5)`, with tangent
     slopes in `𝔽₁₁` (`3` is a square there), and `[E(ℚ₁₁) : E₀(ℚ₁₁)] = 5`.
 
+*Needs:* §1.10; Mathlib `WeierstrassCurve.minimal`.
+
+#### 4.3 Néron–Ogg–Shafarevich
+
 - **Néron–Ogg–Shafarevich (discrete strand), in three separate statements.** (i) Good
   reduction `↔` unramified `T_ℓ`-action, for **`ℓ ≠ char k`** — the *residue* characteristic:
   `ℓ ≠ char K` is vacuous in mixed characteristic, and `T_p E` need not be unramified even
@@ -997,6 +1151,11 @@ future scheme-facing roadmap.
   unramified there — so no bare "`E[N]`-criterion" is stated. Consumes the Tate module
   (Layer 2) and the filtration above; stated and proved on equations — precisely the part of
   the local theory that never needed the Néron model.
+
+*Needs:* §§4.1, 4.2; Layer 2.
+
+#### 4.4 Tate's algorithm
+
 - **Tate's algorithm (discrete strand) — an output type plus correctness theorems, not a
   bare datatype.** From a minimal Weierstrass equation over a Henselian (classically
   complete) DVR with **perfect** residue field: the enumerated output type — named
@@ -1028,6 +1187,10 @@ future scheme-facing roadmap.
   - The split test changes `c_p`: `Iₙ` split gives `n`, nonsplit gives `2` for even `n` and `1` for
     odd `n`, so a test that always answered "split" would give `c₁₁ = 5` for a nonsplit `I₅`, where
     the index is `1`.
+
+*Needs:* §§4.1, 4.2; Mathlib `WeierstrassCurve.minimal`.
+
+#### 4.6 The Tate curve
 
 - **The Tate curve (analytic strand).** For `K` a complete rank-1 valued field (nondiscrete
   allowed — `ℂ_p` qualifies) and `q : Kˣ` with `|q| < 1` — ⚠ type `q` as a **unit**, since
@@ -1064,6 +1227,66 @@ future scheme-facing roadmap.
     has split multiplicative reduction, and `j(q) = 1/q + 744 + ⋯` has a pole.
   - `q = 0` is excluded by typing `q` as a unit: it satisfies `|q| < 1` and makes `q^ℤ` meaningless.
 
+*Needs:* Layer 0.5; Mathlib `WeierstrassCurve.HasSplitMultiplicativeReduction`, `PowerSeries`.
+
+#### 4.7 A Galois-stable subgroup of order `p` at a good odd prime
+
+- **A Galois-stable subgroup of order `p` at a good odd prime (discrete strand).** Let `p` be an
+  odd prime, `W` elliptic over `ℚ_p` with `HasGoodReduction ℤ_p (W.minimal ℤ_p)`, `W̃` the reduction
+  of that minimal equation, `a_p = frobeniusTrace W̃`, and `C` a `G_(ℚ_p)`-stable subgroup of
+  `W[p](ℚ̄_p)` of order `p`, with kernel character `φ_C` and quotient character
+  `ψ_C = ω_p φ_C⁻¹` (Layer 2). (i) `W` has good **ordinary** reduction. If the reduction were
+  supersingular, every nonzero point of `W[p](ℚ̄_p)` would lie in the kernel of reduction, so its
+  formal parameter `z` would be a nonzero root, of positive valuation, of the series
+  `[p](T) ∈ ℤ_p⟦T⟧` of the formal group of the minimal equation (Layer 1). The coefficient of `T` in
+  `[p](T)` is `p`, and the reduction of `[p](T)` modulo `p`, the series of `[p]` on the formal group
+  of `W̃`, would be a power series in `T^(p²)` with nonzero coefficient of `T^(p²)`, because `[p]`
+  on a supersingular curve is the `p²`-power relative Frobenius followed by an isomorphism
+  (Layer 1's factorisation through relative Frobenius, by Layer 3's Verschiebung criterion), and on
+  formal groups these induce `T ↦ T^(p²)` and a series with nonzero linear coefficient (Layer 1).
+  Then `[p](T) = p·T·a(T) + T^(p²)·b(T)` with `a, b ∈ ℤ_p⟦T⟧` and `a(0)`, `b(0)` units, so
+  `1 + v(z) = p²·v(z)` for the valuation with `v(p) = 1`: each nonzero point would have
+  formal-parameter valuation `1/(p² − 1)`, and the product of the formal parameters of the `p − 1`
+  nonzero points of `C`, an element of `ℚ_p`, would have valuation `1/(p + 1) ∉ ℤ`. (ii) Let
+  `W[p]⁰` be the points of `W[p](ℚ̄_p)` in the kernel of reduction (over the finite extension of
+  `ℚ_p` they are defined over), and `α : G_(ℚ_p) → (ZMod p)ˣ` the unramified character by which
+  Galois acts on `W̃[p](𝔽̄_p) ≅ ℤ/pℤ`; then `α(Frob_p) ≡ a_p (mod p)` for the arithmetic Frobenius
+  `Frob_p`, which acts on `W̃[p](𝔽̄_p)` as the Frobenius endomorphism `π`, whose dual annihilates
+  that group, with `π ∔ π̂ = [a_p]` (Layer 3); `W[p]⁰` has order `p` (in the ordinary case
+  `[p] = V ∘ F` on `W̃` with `V` separable, being of degree `p` and, by Layer 3's Verschiebung
+  criterion, not purely inseparable; so the reduction of `[p](T)` has lowest term of degree `p`
+  (Layer 1), at most `p` points of `W[p](ℚ̄_p)` reduce to `O`, and at least `p` do since
+  `W̃[p](𝔽̄_p)` has order `p`) and character `ω_p α⁻¹`, and exactly one of two cases holds:
+  `C = W[p]⁰` (**connected**: `φ_C = ω_p α⁻¹`, `ψ_C = α`) or `C ∩ W[p]⁰ = 0` (**étale**:
+  `φ_C = α`, `ψ_C = ω_p α⁻¹`).
+  (iii) Since `ω_p` is ramified and `α` is not, `φ_C ∈ {1, ω_p}` exactly when `α = 1`, exactly
+  when `a_p ≡ 1 (mod p)`, exactly when `W̃(𝔽_p)[p] ≠ 0`. Hence if `φ_C ∉ {1, ω_p}`, then
+  `W̃(𝔽_p)[p] = 0` and `W(ℚ_p)[p] = 0`, the latter because the kernel of reduction `E₁(ℚ_p)` is
+  torsion-free for odd `p` (Tau Ceti's
+  `WeierstrassCurve.eq_zero_of_mem_kerReduction_of_nsmul_eq_zero_of_forall_prime_dvd`, over the
+  completion of `ℚ` at `p`), so `W(ℚ_p)[p]` injects into `W̃(𝔽_p)`. For `E/ℚ` with good reduction
+  at an odd prime `p` and an isogeny `ι : E → E′` over `ℚ` of degree `p`, this applies to `E` over
+  `ℚ_p` and `C = ker ι`, with `φ_C` the restriction of the global kernel character to a
+  decomposition group at `p`; the dual isogeny satisfies the same exclusion, since
+  `ψ_C ∉ {1, ω_p}` exactly when `φ_C ∉ {1, ω_p}`.
+
+  *Needs:* Layer 1 (the formal group and the homomorphisms of formal groups that isogenies induce,
+  the factorisation through relative Frobenius and the dual isogeny); Layer 2 (the characters of a
+  Galois-stable subgroup of prime order); Layer 3 (the dichotomy, the Verschiebung criterion, the
+  trace criterion and the Frobenius identities); §§4.1 and 4.2 (the reduction predicates and the
+  reduction filtration).
+
+  **Checks.**
+
+  - `11.a3` at `5`: good ordinary reduction with `a_5 = 1`, so `W̃(𝔽₅)` has `5` points; the
+    rational point of order `5` generates `C` with `φ_C = 1`, and `W(ℚ₅)[5] ≠ 0`. The character
+    `1` must be excluded for the vanishing statement.
+  - `y² = x³ − x` has good supersingular reduction at `3` (Checks above), so by (i) no subgroup of
+    order `3` of `W[3](ℚ̄₃)` is `G_(ℚ₃)`-stable, and the curve has no `3`-isogeny over `ℚ₃`. At
+    `p = 3` the valuations in (i) are `1/8` for each nonzero point and `1/4` for the product.
+  - The exclusion concerns the restriction to `G_(ℚ_p)`: a nontrivial global character can
+    restrict to `1` at `p`, and then `W(ℚ_p)[p]` may be nonzero.
+
 #### Examples
 
 - **Tate's algorithm, one certified entry per Kodaira type** (LMFDB label @ prime): the
@@ -1084,7 +1307,10 @@ future scheme-facing roadmap.
 
 Mathlib's reduction theory over a discrete valuation ring; Layer 1's formal group; Layer 2's Tate
 module for Néron–Ogg–Shafarevich; Layer 3's dichotomy for good ordinary and supersingular
-reduction.
+reduction. For a Galois-stable subgroup of order `p` at a good odd prime: Layer 1's homomorphisms of
+formal groups induced by isogenies, factorisation through relative Frobenius and dual isogeny;
+Layer 2's characters of a Galois-stable subgroup of prime order; Layer 3's Verschiebung
+criterion, trace criterion and Frobenius identities.
 
 ### Layer 4.5a: invariant theory over a Dedekind domain (AEC VIII.8)
 
@@ -1179,7 +1405,8 @@ The layer is about elliptic curves and says so in its hypotheses.
 - **The Weierstrass class.** The obstruction exponents
   `fᵥ = (v(Δ W) − v(Δ_min,ᵥ))/12` of an integral model — nonnegative integers, the
   divisibility by `12` being a theorem about admissible changes of variable rather than a
-  convention — the integral defect ideal `𝔍_W = ∏ᵥ 𝔭ᵥ ^ fᵥ`, and its class
+  convention, so that `v(Δ W) = v(Δ_min,ᵥ) + 12·fᵥ` compares the local minimal discriminant of
+  §Layer 4 with any integral model — the integral defect ideal `𝔍_W = ∏ᵥ 𝔭ᵥ ^ fᵥ`, and its class
   `[𝔍_W] ∈ ClassGroup O`, which is Tau Ceti's `WeierstrassCurve.weierstrassDefectClass O W`.
   ⚠ Three different objects share the word *defect* and are not
   interchangeable: the exponents `fᵥ` are natural numbers, `𝔍_W` is an ideal, and the invariant
@@ -1270,8 +1497,8 @@ The layer is about elliptic curves and says so in its hypotheses.
 #### Dependencies
 
 Layer 4's local minimality and `localMinimalDiscriminant`; Mathlib's
-`IsDedekindDomain.HeightOneSpectrum` and `ClassGroup`. Layers 1–3 are not inputs, and the converse
-construction of a global equation is §Layer 4.5b's.
+`IsDedekindDomain.HeightOneSpectrum` and `ClassGroup`. Layers 1–3 are not inputs, and this layer is
+used by §Layer 4.5b for the converse construction of a global equation.
 
 ### Layer 4.5b: global equation construction over a number field
 
@@ -1508,6 +1735,84 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
     `x ↦ −x` takes back to `y² = x³ − x` over `ℚ`; at `j = 1728` a nontrivial quadratic twist can be
     isomorphic to the curve.
 
+- **Supersingular twist classes over `𝔽_(p²)`.** Let `p ≥ 5`, `F` a finite field with `p²`
+  elements and, for `t ∈ ℤ`, `N(t)` the number of `F`-isomorphism classes of elliptic curves over
+  `F` with `frobeniusTrace = t`. Every supersingular `j`-invariant `j₀`, which lies in `F` by
+  Layer 3, is the `j`-invariant of exactly one class with Frobenius `[−p]` (trace `−2p`) and
+  exactly one with Frobenius `[p]` (trace `2p`). For `j₀ ∉ {0, 1728}` these are all its classes;
+  `j₀ = 0`, supersingular exactly when `p ≡ 2 (mod 3)`, has four more, two of trace `p` and two of
+  trace `−p`; `j₀ = 1728`, supersingular exactly when `p ≡ 3 (mod 4)`, has two more, both of trace
+  `0`. Hence, with `s_p` and the Legendre symbols of Layer 3,
+  `N(2p) = N(−2p) = s_p = (p + 6 − 4(−3/p) − 3(−1/p))/12`, `N(p) = N(−p) = 1 − (−3/p)`,
+  `N(0) = 1 − (−1/p)`, and `N(t) = 0` for every other multiple `t` of `p`; every class counted by
+  `N(±2p)` has the scalar Frobenius `[±p]`. A route: choose a model `W` of `j₀` over `F` and write
+  its Frobenius as `[p] ∘ u` (Layer 3). Every automorphism of `(W_F̄, O)` commutes with `[p] ∘ u`,
+  since `Aut (W_F̄, O)` is `{±1}`, `μ₄` or `μ₆` and is commutative, so it is defined over `F`;
+  Galois then acts trivially on it, and the pointed twists of `W` over `F` are in bijection with
+  `Aut (W_F̄, O)` itself, by the value `c` of the cocycle at the Frobenius of `F`. The twist
+  attached to `c` has Frobenius conjugate to `[p] ∘ w` with `w = u ∘ c⁻¹` (or `u ∘ c`, according to
+  the cocycle convention) and trace `p · tr(w)`; `c ↦ w` is a bijection of the group, so each `w`
+  occurs for exactly one class. Here `tr(w)` is `±2` for `w = ±1`, `0` for `w` of order `4`, `−1`
+  for order `3` and `1` for order `6`. Sources: BKO21, Lemma 5.1(i)–(ii), p.956; BKO21, Proof of
+  Lemma 5.2(ii)–(iii), p.957.
+
+  *Needs:* Layer 3 (supersingular invariants and the Frobenius over `𝔽_(p²)`); Layer 1
+  (`Aut (E, O)` and its identification with the stabiliser in `VariableChange`); the general
+  pointed twists above.
+
+  **Checks.**
+
+  - `p = 5`: only `j = 0` is supersingular, and `N(±10) = 1`, `N(±5) = 2`, `N(0) = 0`. `p = 7`:
+    only `j = 1728`, and `N(±14) = 1`, `N(±7) = 0`, `N(0) = 2`. `p = 11`: both, and
+    `N(±22) = N(±11) = N(0) = 2`. `p = 13`: `N(±26) = 1`, and no other multiple of `13` occurs.
+  - The counts are of `F`-isomorphism classes, not of `j`-invariants: at `p = 5` the single
+    supersingular invariant `j = 0` carries six classes, of traces `−10, 10, 5, 5, −5, −5`.
+  - Over `𝔽₄₉`, `y² = x³ − x` has Frobenius `[−7]` (Layer 3); its twist by an automorphism of order
+    `4` has trace `0` and is not `𝔽₄₉`-isomorphic to it, although the two have the same `j`.
+
+- **Quadratic twists of a subgroup of order `p` at a good odd prime, and the case `p = 3`.** Let `p`
+  be an odd prime, `W` elliptic over `ℚ_p` with good reduction, `C` a `G_(ℚ_p)`-stable subgroup of
+  `W[p](ℚ̄_p)` of order `p` with kernel character `φ_C` (Layer 2), `d ∈ ℚ_pˣ`, `χ_d` the
+  quadratic character of `ℚ_p(√d)/ℚ_p` (trivial when `d` is a square), `W^d` the quadratic twist
+  `quadraticTwistOf W 0 (−d)`, with discriminant parameter `4d`, and `C^d` the image of `C` in
+  `W^d[p]` under an isomorphism `θ : W(ℚ̄_p) ≅ W^d(ℚ̄_p)` given by a change of variables over
+  `ℚ_p(√d)` with `σ(θ(P)) = χ_d(σ) • θ(σ(P))` for `σ ∈ G_(ℚ_p)`: for nonsquare `d`, the inverse of
+  `quadraticTwistPointEquiv` for `ℚ_p(√d)` followed by the `ℚ_p`-isomorphism from
+  `quadraticTwist W (ℚ_p(√d))` to `W^d`; for square `d`, a `ℚ_p`-isomorphism from `W` to `W^d`. Two
+  such `θ` differ by an automorphism of `W` over `ℚ_p`, and (i)–(iv) hold for each. (i) `C^d` is
+  `G_(ℚ_p)`-stable of order `p`, with kernel character `φ_C χ_d` and quotient character `ψ_C χ_d`.
+  (ii) If `v_p(d)` is even, `W^d` has good reduction, ordinary exactly when that of `W` is, and
+  `C^d` is connected exactly when `C` is (in the sense of Layer 4's milestone on a Galois-stable
+  subgroup of order `p`): `W^d` depends up to `ℚ_p`-isomorphism only on the class of `d` modulo
+  squares, and for a unit `d` the twisted equation of a good minimal `W` is integral with unit
+  discriminant, obtained from `W` over the unramified field `ℚ_p(√d)` by an integral change of
+  variables with unit scaling factor. (iii) If
+  `v_p(d)` is odd, `W^d` has additive reduction: for `v_p(d) = 1` the twisted equation of a good
+  minimal `W` has `v(Δ) = 6` and `v(c₄) ≥ 2`, so it is minimal with bad additive reduction.
+  (iv) For `p = 3`: `(ZMod 3)ˣ = {±1}`; the classes of `1, 2, 3, 6` are the four elements of
+  `ℚ₃ˣ/(ℚ₃ˣ)²`; `η = χ_2` is the nontrivial unramified character and `ω_3 = χ_(−3)`. By Layer 4,
+  `φ_C ∈ {1, η}` in the étale case and `φ_C ∈ {ω_3, ω_3 η}` in the connected case. Hence exactly
+  one of the classes `1, 2` gives `φ_C χ_d ∉ {1, ω_3}` (the class `2` when `φ_C ∈ {1, ω_3}`, the
+  class `1` otherwise), and the classes `3, 6` give additive reduction. For `E/ℚ` with good
+  reduction at `3`, an isogeny `E → E′` over `ℚ` of degree `3` and `d ∈ ℚˣ`, good reduction of
+  `E^d` at `3` and the condition on `φ_C χ_d` restricted to a decomposition group at `3` depend
+  only on the class of `d` in `ℚ₃ˣ/(ℚ₃ˣ)²`.
+
+  *Needs:* Layer 2 (the characters of a Galois-stable subgroup of prime order); Layer 4 (a
+  Galois-stable subgroup of order `p` at a good odd prime, and the reduction predicates); the
+  quadratic twists above.
+
+  **Checks.**
+
+  - If `W` has a `ℚ₃`-rational point of order `3` generating `C`, then `φ_C = 1` and, of the classes
+    `1, 2, 3, 6`, only `2` gives good reduction with `φ_C χ_d ∉ {1, ω_3}`. If `φ_C = η`, the class
+    `1` is the admissible one and the class `2` gives `φ_C χ_2 = 1`; the admissible class is not
+    always `2`.
+  - `y² = x³ − x` twisted by `d = 3` is `3y² = x³ − x`, isomorphic to `y² = x³ − 9x`, with
+    `Δ = 2⁶·3⁶` and `c₄ = 2⁴·3³`: `v₃(Δ) = 6` and `v₃(c₄) = 3`, additive reduction at `3`.
+  - `χ_d` depends only on the class of `d`: `d = 2` and `d = −1` give the same character `η`,
+    since `−2 ≡ 1 (mod 3)` is a square in `ℚ₃`.
+
 #### Examples
 
 - **`j` is a twist invariant** but the curves differ: `j(E^L) = j(E)` while `E^L ≇ E` over `K` for
@@ -1517,9 +1822,13 @@ scheme-facing roadmap. This layer deliberately does not conflate the two.
 #### Dependencies
 
 §Layer 1's `Aut (E, O)` and its identification with the stabiliser in Mathlib's `VariableChange`
-group; §Layer 0.5's Galois descent; the continuous nonabelian `H¹` lane described in §Layer 7's
-dependency note, which this layer's classification uses; Mathlib's reduction predicates for the
-split-reduction headline.
+group; §Layer 0.5's Galois descent; the continuous nonabelian `H¹` lane, this layer's own
+prerequisite, which its classification uses (the dependency note of the Selmer-group layer spells
+out its contents); Mathlib's reduction predicates for the
+split-reduction headline. Layer 3's supersingular invariants and Frobenius over `𝔽_(p²)` for the
+supersingular twist classes; Layer 2's characters of a Galois-stable subgroup of prime order and
+Layer 4's Galois-stable subgroup of order `p` at a good odd prime for the quadratic twists of such a
+subgroup.
 
 ### Layer 6: the Mordell–Weil theorem (AEC VIII)
 
@@ -1628,6 +1937,8 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
 
 ### Layer 7: Selmer groups and Sha (AEC X.4)
 
+#### 7.1 Selmer structures, the Selmer group, and Sha
+
 - **Selmer structures, the Selmer group, and Sha.** Selmer theory is set up **for a general
   Galois module first**: a **Selmer structure** `𝓕` on a discrete
   `Gal(Kˢᵉᵖ/K)`-module `M` — local-condition subgroups `H¹_𝓕(K_v, M) ⊆ H¹(K_v, M)` for each
@@ -1667,6 +1978,47 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   - `Ш` sits in `H¹(K, E(Kˢᵉᵖ))` as the classes trivial at every place, so `Ш[m]` is the image of
     `Sel_m`; with the coefficients forced discrete, `K̄ˣ` over a `p`-adic `K` gets the discrete
     topology and not its valuation topology.
+
+- ⚠ **Dependency — what is actually missing.** Pinned Mathlib has the *abelian* group-
+  cohomology material: group cohomology with the explicit low-degree API, the long exact
+  sequence, Shapiro's lemma, and Hilbert 90 for **finite** extensions
+  (`Mathlib/RepresentationTheory/Homological/GroupCohomology/` — its own docstrings list
+  infinite Galois cohomology as future work), and continuous cohomology of topological
+  groups. It does **not** have the nonabelian `H¹` this roadmap needs: the file
+  `Mathlib/CategoryTheory/Sites/NonabelianCohomology/H1.lean` is degree-one cohomology of a
+  presheaf of groups in a Čech-like site setting, not continuous nonabelian cohomology of a
+  profinite group on a discrete group. That material is a prerequisite lane of its own,
+  needed by **Layer 5**, whose twist classification is the nonabelian statement: continuous
+  nonabelian `1`-cocycles, the coboundary equivalence, the pointed set `H¹_cts(G, A)`,
+  functoriality and restriction, and the reduction to finite quotients for profinite `G` and
+  discrete `A`. *This* layer's coefficient modules (`E[m]`, `E(Kˢᵉᵖ)`, and the
+  Cassels/local-duality material) are all abelian, so what it needs from below is instead
+  continuous cohomology with **forced-discrete coefficients**, as fixed at the head of this
+  layer. The finite-level comparison (`H¹` as the colimit over finite Galois quotients) and
+  inflation–restriction in that continuous setting are ProfiniteCohomology's (Layers 4 and
+  10, §9.4, §5.4). Beyond that, the **Galois-specific packaging**, none of it upstream yet:
+  profinite Galois groups acting continuously on discrete modules such as `E(Kˢᵉᵖ)`; the
+  Kummer/descent connecting map and exact sequence for `[m] : E → E`; and the **local–global
+  interface, made explicit**: the finite and infinite places with their completions; embeddings
+  `Kˢᵉᵖ → K_vˢᵉᵖ` (equivalently a decomposition-group construction) with independence of the
+  choice up to conjugacy; local Kummer maps and
+  the local-condition subgroups; unramified local cohomology; the finite set `S` of places
+  outside which the conditions are unramified; the global kernel defining `Sel_m`; and an
+  explicit finiteness route for `H¹(G_{K,S}, E[m])` — via finite extensions of bounded
+  degree and Hermite–Minkowski. The restriction maps on continuous cohomology are Mathlib's:
+  `ContinuousCohomology.map` along `Field.absoluteGaloisGroup.map` of `K → K_v`, and the joint
+  kernel of such maps over a family of extensions of `K` is `ContinuousCohomology.tateShafarevich`.
+  The discreteness of coefficient modules is carried by
+  `TauCeti.ForcedDiscrete` (a type synonym, so no reliance on one topology instance
+  "winning" against a pre-existing one). (***Proving*** BSD, which would relate `Ш` and the rank to
+  `L(E, s)`, is out of scope — it needs the analytic continuation of `L(E, s)` that Mathlib does
+  not have; the statement-only milestone of §7.3, with its analytic hypothesis, is what is in.)
+
+*Needs:* §1.3; Layers 0.5, 2 and 6; ProfiniteCohomology Layers 2, 3, 4 and 10; ProfiniteCohomology
+§§5.4, 9.4; Tau Ceti `TauCeti.ForcedDiscrete`, `TauCeti.ofDiscreteModule`; Mathlib
+`continuousCohomology`, `ContinuousCohomology.map`, `Field.absoluteGaloisGroup.map`.
+
+#### 7.2 The BSD quotient and Cassels' isogeny-invariance
 
 - **The BSD quotient and Cassels' isogeny-invariance.** The conjecture stays out, but
   **assuming `Ш(E/K)` finite** the *arithmetic* side of BSD is definable: the BSD quotient
@@ -1719,17 +2071,7 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   two-dimensional integral) and the unit group `{±1}` (with infinite units only the
   *product* of local periods is well-defined, via the product formula) — and by Dirichlet,
   unit rank `r₁ + r₂ − 1 = 0` with a real place forces `K = ℚ`; `h(ℚ) = 1` is the bonus,
-  not the reason. What *is* in scope beyond the arithmetic quotient is a **statement-only
-  milestone**: full BSD over `ℚ`, with its hypotheses pinned exactly. The
-  analytic hypothesis must identify a continuation of the **actual Dirichlet series**: an
-  analytic function on a connected open set containing both `s = 1` and a part of the
-  half-plane of convergence, agreeing with the series there — merely assuming "a function
-  analytic near `s = 1`" admits an unrelated germ and states nothing. With that: the order
-  of vanishing `r`, the leading coefficient `L^{(r)}(1)/r!`, the finite support of
-  `∏_p c_p`, the real-period convention (the distinguished differential on the reduced
-  equation, with sign erased by absolute value, as fixed above),
-  and `Ш(E/ℚ)` finiteness as hypothesis — the rank equality and the leading-coefficient
-  identity against the quotient above. **Proving** anything about it stays out of scope.
+  not the reason.
 
   **Checks.**
 
@@ -1741,37 +2083,25 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
     equation.
   - Rank `0` gives `Reg = 1`, the empty Gram determinant.
 
-- ⚠ **Dependency — what is actually missing.** Pinned Mathlib has the *abelian* group-
-  cohomology material: group cohomology with the explicit low-degree API, the long exact
-  sequence, Shapiro's lemma, and Hilbert 90 for **finite** extensions
-  (`Mathlib/RepresentationTheory/Homological/GroupCohomology/` — its own docstrings list
-  infinite Galois cohomology as future work), and continuous cohomology of topological
-  groups. It does **not** have the nonabelian `H¹` this roadmap needs: the file
-  `Mathlib/CategoryTheory/Sites/NonabelianCohomology/H1.lean` is degree-one cohomology of a
-  presheaf of groups in a Čech-like site setting, not continuous nonabelian cohomology of a
-  profinite group on a discrete group. That material is a prerequisite lane of its own,
-  needed by **Layer 5**, whose twist classification is the nonabelian statement: continuous
-  nonabelian `1`-cocycles, the coboundary equivalence, the pointed set `H¹_cts(G, A)`,
-  functoriality and restriction, and the reduction to finite quotients for profinite `G` and
-  discrete `A`. *This* layer's coefficient modules (`E[m]`, `E(Kˢᵉᵖ)`, and the
-  Cassels/local-duality material) are all abelian, so what it needs from below is instead
-  continuous cohomology with **forced-discrete coefficients**, as fixed at the head of this
-  layer. The finite-level comparison (`H¹` as the colimit over finite Galois quotients) and
-  inflation–restriction in that continuous setting are ProfiniteCohomology's (Layers 4 and
-  10, §9.4, §5.4). Beyond that, the **Galois-specific packaging**, none of it upstream yet:
-  profinite Galois groups acting continuously on discrete modules such as `E(Kˢᵉᵖ)`; the
-  Kummer/descent connecting map and exact sequence for `[m] : E → E`; and the **local–global
-  interface, made explicit**: the finite and infinite places with their completions; embeddings
-  `Kˢᵉᵖ → K_vˢᵉᵖ` (equivalently a decomposition-group construction) with independence of the
-  choice up to conjugacy; restriction maps on continuous cohomology; local Kummer maps and
-  the local-condition subgroups; unramified local cohomology; the finite set `S` of places
-  outside which the conditions are unramified; the global kernel defining `Sel_m`; and an
-  explicit finiteness route for `H¹(G_{K,S}, E[m])` — via finite extensions of bounded
-  degree and Hermite–Minkowski. The discreteness of coefficient modules is carried by
-  `TauCeti.ForcedDiscrete` (a type synonym, so no reliance on one topology instance
-  "winning" against a pre-existing one). (***Proving*** BSD, which would relate `Ш` and the rank to
-  `L(E, s)`, is out of scope — it needs the analytic continuation of `L(E, s)` that Mathlib does
-  not have; the statement-only milestone above, with its analytic hypothesis, is what is in.)
+*Needs:* §§1.7, 1.8, 4.1, 4.4, 7.1; Layers 4.5a, 4.5b, 5 and 6; Mathlib `WeierstrassCurve.LFunction`,
+`MeasureTheory.lintegral`, `ENNReal.toReal`; Tau Ceti `WeierstrassCurve.bsdQuotient`,
+`TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction`.
+
+#### 7.3 The statement of BSD over `ℚ`
+
+- What *is* in scope beyond the arithmetic quotient is a **statement-only
+  milestone**: full BSD over `ℚ`, with its hypotheses pinned exactly. The
+  analytic hypothesis must identify a continuation of the **actual Dirichlet series**: an
+  analytic function on a connected open set containing both `s = 1` and a part of the
+  half-plane of convergence, agreeing with the series there — merely assuming "a function
+  analytic near `s = 1`" admits an unrelated germ and states nothing. With that: the order
+  of vanishing `r`, the leading coefficient `L^{(r)}(1)/r!`, the finite support of
+  `∏_p c_p`, the real-period convention (the distinguished differential on the reduced
+  equation, with sign erased by absolute value, as fixed above),
+  and `Ш(E/ℚ)` finiteness as hypothesis — the rank equality and the leading-coefficient
+  identity against the quotient above. **Proving** anything about it stays out of scope.
+
+*Needs:* §7.2; Mathlib `WeierstrassCurve.LFunction`.
 
 #### Examples
 
@@ -2008,6 +2338,10 @@ Roadmaps on main that build on these layers, by the layer they cite:
   types); ArithmeticGaloisRepresentations (the reduction map); EllipticLegendreCharacterInterfaces.
 - Layer 5: EllipticLegendreCharacterInterfaces and FiniteFlatGroupsAndIntegralPadicHodgeTheory
   (quadratic twists).
+- Layers 1 and 3–5: AnticyclotomicLocalUnits (isogenies, reduction, and supersingular trace classes
+  over `𝔽_(p²)`).
+- Layers 1, 2, 4, 5 and 7: RankZeroOneBSDPartII (isogenies, the local dictionary of a cyclic
+  `p`-isogeny, and Selmer groups).
 - Layer 7: ArithmeticGaloisDuality, EulerSystemsAndKolyvaginSystems,
   NoncommutativeAndEquivariantIwasawa and SelmerIwasawaCohomology (Selmer structures, the Selmer
   group and Sha).
@@ -2123,7 +2457,7 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   (`Isogeny/Frobenius/Zeta.lean`).
 - Layer 4: Tate's algorithm and `TauCeti.ReductionSymbol` (`TateAlgorithm/`); the
   Néron–Ogg–Shafarevich criteria
-  `WeierstrassCurve.hasGoodReduction_iff_tateModuleGaloisRepresentation_eq_one`
+  `WeierstrassCurve.hasGoodReduction_iff_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`
   (`TateModule/GoodReduction.lean`) and
   `WeierstrassCurve.hasPotentialGoodReduction_iff_finite_image_tateModuleGaloisRepresentation`
   (`TateModule/PotentialGoodReduction.lean`); the Tate uniformisation map
@@ -2219,7 +2553,8 @@ This is the foundation the roadmap builds on; it is consumed, not rebuilt.
   Layer 0's places are built.
 - **Continuous cohomology.** Continuous cohomology of topological groups
   (`continuousCohomology`, in `Mathlib/RepresentationTheory/Homological/ContCohomology/`,
-  R. Hill, A. Yang and E. Xie),
+  R. Hill, A. Yang and E. Xie), and its maps `ContinuousCohomology.map` (restriction to a
+  completion `K_v` along `Field.absoluteGaloisGroup.map`),
   consumed by Layer 7 with the coefficient module forced discrete, as fixed at the head of that
   layer. (Mathlib's Weierstrass
   `℘`-function exists but is not consumed anywhere on this roadmap — complex uniformisation
@@ -2329,6 +2664,9 @@ listed in §Scope and ownership.
   structures (Layer 7).
 - H. Hasse, *Zur Theorie der abstrakten elliptischen Funktionenkörper*, J. reine angew. Math. 175
   (1936) — the Hasse bound.
+- **BKO21** — A. A. Burungale, S. Kobayashi and K. Ota, *Rubin’s conjecture on local units in the
+  anticyclotomic tower at inert primes*, Annals of Mathematics 194 (2021), 943–966.
+  [Institutional published copy](https://authors.library.caltech.edu/records/8svwt-jn031).
 
 ## Provenance (existing Lean work to migrate into Tau Ceti)
 

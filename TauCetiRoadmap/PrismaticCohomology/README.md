@@ -1888,7 +1888,7 @@ Consume the oriented affine-line comparison of PerfectoidSpaces §P4.15.3; desce
 
 (BS22, Proposition 6.2, the paragraph before it, and its proof; p. 51; BS22, Lemma 4.10 and the sentence after it; p. 39.)
 
-*Needs:* §1.12, §1.16, §1.17, §1.10, §1.7, §1.8, §0.81, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, §0.78.
+*Needs:* §1.12, §1.16, §1.17, §1.10, §1.7, §1.8, §§0.78 and 0.81; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23.
 
 **Proof route.** Reduce the affine line to the crystalline case by §1.17 and descend its square-zero generator identity (BS22 Lemma 4.10, p.39, and Proposition 6.2, pp.51–52).
 
@@ -1960,7 +1960,7 @@ For proper smooth formal `X/A/I`, `RΓ_Δ` is perfect, with Tor-amplitude [0,2di
 
 (BS22, Theorem 1.8, final sentence, p.5.)
 
-*Needs:* §1.0, EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`), DerivedDeRhamCohomology §5.23 (effectivity and perfectness for the proper smooth p-adic tower), §1.20, §1.21, §1.5, §0.81, DerivedDeRhamCohomology §§5.1–5.7, 5.17, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, SchemeAndStackFoundations §§4.7–4.8, SchemeAndStackFoundations §§2.1–2.6.
+*Needs:* §§0.81, 1.0, 1.5, 1.20 and 1.21; EnhancedDerivedSheaves §E1.9 (`perfect_proper_pushforward`); DerivedDeRhamCohomology §5.23 (effectivity and perfectness for the proper smooth p-adic tower); DerivedDeRhamCohomology §§5.1–5.7, 5.17, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, SchemeAndStackFoundations §§4.7–4.8, SchemeAndStackFoundations §§2.1–2.6.
 
 **Proof route.** Apply `perfect_proper_pushforward` to `Ω^i_(X_n/A_n)` at each finite level, then DerivedDeRhamCohomology §5.23’s compatible-perfect-system argument. The finite Hodge–Tate filtration is perfect; complete Nakayama lifts perfectness to `Δ` (BS22 Theorem 1.8, final sentence, p.5).
 
@@ -2511,7 +2511,7 @@ That the map in `(3)` is an equivalence is BS22 Proposition 8.5; `(3)` only cons
 
 (BS22, Example 8.3; p. 63; BS22, §8.1, before Proposition 8.5; p. 64; BS22, Remark 4.6; p. 38.)
 
-*Needs:* EnhancedDerivedSheaves §E5:animation.2 (`frobenius_zero_on_positive_homotopy`, `perfection_isDiscrete`), §2.22, §2.3, §2.10, §2.2, §0.84, §0.65, §1.20, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedDeRhamCohomology §§5.1–5.7, 5.17, PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25, §1.25, Mathlib `PerfectRing`.
+*Needs:* EnhancedDerivedSheaves §E5:animation.2 (`frobenius_zero_on_positive_homotopy`, `perfection_isDiscrete`); §2.22, §2.3, §2.10, §2.2, §0.84, §0.65, §1.20, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedDeRhamCohomology §§5.1–5.7, 5.17, PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25, PerfectoidSpaces §P4.15.2, Mathlib `PerfectRing`.
 
 **Proof route.** Use the localization universal property of the colimit. After the characteristic-p conjugate-filtration comparison, apply the supplied generic animated-perfection theorems to identify the colimit with the discrete perfection of `π₀S` (BS22 Example 8.3, p.63).
 
@@ -2523,7 +2523,7 @@ The operation `P⁰` below is a natural map of underlying spectra; it is not ass
 
 (BS22, Lemma 8.4 and its proof; p. 63; BS22, Proof of Lemma 8.4; p. 63.)
 
-*Needs:* AInfCohomology §AI.7.2 (`AInf.Trace.tateFinite`, `AInf.Trace.tateDiagonal`), EnhancedDerivedSheaves §E5:presentability.2 (`spectra`) and §E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`), §2.22, §2.12, §0.65, §0.61, §0.84, §1.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, EnhancedDerivedSheaves §E5:abstract.2, §0.67.
+*Needs:* AInfCohomology §AI.7.2 (`AInf.Trace.tateFinite`, `AInf.Trace.tateDiagonal`), EnhancedDerivedSheaves §E5:presentability.2 (`spectra`) and §E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); §2.22, §2.12, §0.65, §0.61, §0.84, §1.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, EnhancedDerivedSheaves §E5:abstract.2; §0.67.
 
 Prerequisite API: the natural underlying-spectrum `P⁰` operation on characteristic-p `E∞-algebras` kills `π_n` for `n>0`, is `x↦x^p` on discrete algebras, and is identified with termwise Frobenius on simplicial-cosimplicial ordinary algebras. It need not be an `E∞-ring` map or linear over an arbitrary coefficient ring (Lur11 Construction 2.2.6 and Warnings 2.2.8, 2.2.10, pp.34–35).
 

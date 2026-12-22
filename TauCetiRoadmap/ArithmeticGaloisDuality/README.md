@@ -196,10 +196,14 @@ Systems*, Appendix B, §2, Proposition 2.3,
 printed p. 152 (PDF p. 162)). On §F.3's domain both sequences are the Milnor sequence of the same
 tower `C^•(G, T_n)`, read through DerivedModuleAlgebra §1.T.1's integral-module adapter, so the
 identification is the naturality of that adapter. *Needs:* *Continuous cochains into an inverse limit*
-(PerfectoidTowers §P9.0); *The Milnor sequence for towers of complexes* (DerivedModuleAlgebra §1.T.1);
+(PerfectoidTowers §P9.0); *The Milnor sequence for towers of complexes* (Tau Ceti's module towers:
+`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`);
 NoncommutativeAndEquivariantIwasawa §F.3 (`arithmeticContinuousCochains` and its countable-tower
 Milnor sequence);
-*Mittag-Leffler towers have vanishing `lim¹`* (DerivedModuleAlgebra §1.T.1);
+*Mittag-Leffler towers have vanishing `lim¹`* (Tau Ceti's module towers:
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`);
 *Comparison with the canonical carrier for compact coefficients* (PerfectoidTowers §P9.0).
 
 **Checks.**
@@ -306,7 +310,9 @@ cohomology*](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf), §4, Proposi
 Corollary 4.9, p. 227, Remark 4.14(b), p. 228; Rubin, *Euler
 Systems*, Appendix B, §2, Proposition 2.4,
 printed p. 152 (PDF p. 162), which states the result after Tate). *Needs:* *Continuous cochains
-into `V` land in a lattice*; *Tate's inverse-limit theorem*; *The six-term sequence of `lim` and `lim¹`* (DerivedModuleAlgebra §1.T.1).
+into `V` land in a lattice*; *Tate's inverse-limit theorem*; *The six-term sequence of `lim` and `lim¹`* (Tau Ceti's
+module towers: `TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting` and
+`TauCeti.ModuleTower.exact_connecting_limOneMap`).
 
 **Checks.**
 
@@ -566,7 +572,8 @@ module and use completeness of `M` (Nekovář, *Selmer
 complexes*, §§2.1–2.3, pp. 51–53;
 §§3.1–3.2, pp. 75–78; §4.1, pp. 95–96; [Nakamura, *Zeta morphisms for rank two universal
 deformations*](https://arxiv.org/pdf/2006.13647), Appendix B, Lemmas B.29–B.31, author
-pp. 104–106; journal pp. 285–288). *Needs:* *`lim` and `lim¹` of a tower* (DerivedModuleAlgebra §1.T.1); Mathlib `AdicCompletion`.
+pp. 104–106; journal pp. 285–288). *Needs:* *`lim` and `lim¹` of a tower* (Tau Ceti's module towers:
+`TauCeti.ModuleTower.lim` and `TauCeti.ModuleTower.limOne`); Mathlib `AdicCompletion`.
 
 **Checks.**
 
@@ -1063,7 +1070,8 @@ Systems*, Appendix B, §2, Proposition 2.5,
 printed p. 152 (PDF p. 162)). *Needs:* PadicPeriodRings §0.2 (*Low-degree continuous descent*);
 Tau Ceti continuous inflation and restriction; *The five-term sequence and the transgression*; *Tate's
 inverse-limit theorem* (Layer R02.1); *Rationalisation of lattice cohomology* (Layer R02.1);
-*Mittag-Leffler towers have vanishing `lim¹`* (DerivedModuleAlgebra §1.T.1); ProfiniteCohomology Layer 5.
+*Mittag-Leffler towers have vanishing `lim¹`* (Tau Ceti's module towers:
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); ProfiniteCohomology Layer 5.
 
 **Checks.**
 
@@ -1778,7 +1786,7 @@ nonarchimedean local field. The finite perfect pairing in (3) specializes the im
 `TauCeti.InternalHom G_v M (TauCeti.KummerCoeff F_v m)`, compare explicit cohomology with
 Mathlib's `continuousCohomology` through ProfiniteCohomology Layer 3, and prove that these
 comparisons carry the evaluation cup products to each other. Transport the target invariant
-through `TauCeti.ClassFieldTheory.muNRepH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`,
+through `TauCeti.galRepOfModuleH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`,
 followed by `a mod m ↦ a/m mod ℤ`. This identifies the supplied bijections with the displayed
 pairing. The unramified-annihilator comparison and the equal-characteristic Euler formula are
 arithmetic targets here.
@@ -1907,7 +1915,7 @@ The API:
   The integral semilocal coinduction comparison replaces
   `L_w^×` by `Ô_w^×`. Use ArithmeticGaloisRepresentations §2.1's action on finite places,
   its finite-level stabilizer comparison with NumberFieldArithmetic §5.6, and Tau Ceti's
-  `TauCeti.semilocalEquiv` and completion
+  `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` and completion
   transport maps. Changing `w` to `σw` gives the conjugate stabilizer and the canonical
   conjugation isomorphism of coinduced modules; the comparison commutes with evaluation and
   satisfies the composition law for two changes of place.
@@ -1928,7 +1936,8 @@ exactness. A Dedekind domain with finitely many primes is a principal ideal doma
 Lemma 4.1, p. 49 (PDF p. 57).) *Needs:* *The Galois group `G_{K,S}` of the maximal extension
 unramified outside `S`*; GlobalNumberFields Layers 6 and 8; Mathlib `Set.integer`; Mathlib
 `Set.unit`; Mathlib `RestrictedProduct`; Mathlib `ClassGroup`; ArithmeticGaloisRepresentations
-§2.1 (the action on places and decomposition stabilizers); Tau Ceti `TauCeti.semilocalEquiv` and
+§2.1 (the action on places and decomposition stabilizers); Tau Ceti
+`IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalEquiv` and
 `IsDedekindDomain.FiniteAdeleRing.integralUnits`; ProfiniteCohomology Layer 7 (coinduction and
 Shapiro); NumberFieldArithmetic §5.6 (finite-level place action and completion transport).
 The local coinduction description is the one used in Milne, Chapter I, proof of
@@ -2735,7 +2744,7 @@ Tau Ceti `TauCeti.InternalHom.evalPairing`; Tau Ceti `TauCeti.KummerCoeff`.
 **The defined local Tate pairing.** Let `K_v` be a nonarchimedean local field, `n ≥ 1`
 invertible in `K_v`, and `M` a finite smooth discrete module killed by `n`. Define
 the local invariant on Tau Ceti's explicit `H²(G_v, μ_n)` as
-`TauCeti.ClassFieldTheory.muNRepH2Equiv` followed by
+`TauCeti.galRepOfModuleH2Equiv` followed by
 `TauCeti.ClassFieldTheory.h2MuEquivZMod`. Define the local Tate pairing by applying this
 invariant to `TauCeti.ContCohomology.explicitDualityPairing11`, with the dual argument first:
 `H¹(G_v, Hom(M, μ_n)) × H¹(G_v, M) → ℤ/n`. Its two curried maps to the additive duals are
@@ -2766,7 +2775,7 @@ Chapter I, Theorem 2.1, Corollary 2.3 and Theorem 2.13; Rubin, Chapter I, Theore
 *Needs:* ClassFieldTheory Layers 5 and 10; ProfiniteCohomology Layers 3 and 8; Tau Ceti
 `TauCeti.ContCohomology.explicitDualityPairing11`,
 `TauCeti.ContCohomology.explicitDualityPairing11_mk`,
-`TauCeti.ClassFieldTheory.muNRepH2Equiv`, `TauCeti.ClassFieldTheory.h2MuEquivZMod` and
+`TauCeti.galRepOfModuleH2Equiv`, `TauCeti.ClassFieldTheory.h2MuEquivZMod` and
 `TauCeti.ClassFieldTheory.dualityMap1_kummerCoeff_bijective`.
 
 **Checks.**
@@ -4244,7 +4253,10 @@ commutatifs*](https://www.imo.universite-paris-saclay.fr/~david.harari/articles/
 §2, proof of Theorem 2, author pp. 10–11, specialized to `[0 → T]`.)
 *Needs:* *Local torus evaluation and modified adelic points*; *All-place Sha duality and transfer
 adjunction*; *Tate's duality theorem for a class formation*; *Ext of discrete G-modules*;
-*The Milnor sequence for towers of complexes* (DerivedModuleAlgebra §1.T.1); ProfiniteCohomology Layers 7 and 9.
+*The Milnor sequence for towers of complexes* (Tau Ceti's module towers:
+`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`); ProfiniteCohomology Layers 7 and 9.
 
 **Checks.**
 
@@ -4408,6 +4420,61 @@ Layers 5, 11 and 12.
   `2` in the group `Gal(L/F)` of odd order `a`; hence `R = ∅` is required.
 - For `a = 1`, `L = F`.
 
+### R02.4.8 Cyclic maximal subfields of central division algebras
+
+**Cyclic maximal subfields of central division algebras.** Let `F` be a number field and `D` a
+finite-dimensional central division algebra over `F` of degree `n`, so that `dim_F D = n²`. Then `D`
+contains a maximal subfield `E` that is a cyclic extension of `F` of degree `n`, and for a generator
+`σ` of `Gal(E/F)` there is `u ∈ Dˣ` with `u x u⁻¹ = σ(x)` for every `x ∈ E`,
+`D = E ⊕ uE ⊕ ⋯ ⊕ u^{n−1}E` and `uⁿ = a` for some `a ∈ Fˣ`: `D` is the cyclic algebra
+`(E/F, σ, a)`. Every degree `n` is covered, odd or even.
+
+*Proof sketch.* Read the class of `D` in `Br F = H²(G_F, (F^s)ˣ)` through Tau Ceti's
+`TauCeti.brauerCohomologyEquiv`, under which scalar extension of algebras is restriction
+(`TauCeti.brauerCohomologyEquiv_baseChange`), and write `inv_v(D)` for its local invariants
+(ClassFieldTheory Layer 10). (1) `n · inv_v(D) = 0` at every place `v`: a separable subfield
+`E₀ ⊂ D` of degree `n` splits `D` (`TauCeti.Algebra.exists_isSplittingField_isSeparable_finrank_eq_deg`,
+RepresentationTheory/SemisimpleAlgebras §6.2), so for each place `w` of `E₀` over `v` the local class
+restricts to zero on `E₀,w` and `[E₀,w : F_v] · inv_v(D) = 0` by the restriction law `invMap_brRes`
+of ClassFieldTheory Layer 5 (at a real place restriction to `ℂ` is zero and to `ℝ` the identity);
+these local degrees sum to `n`. (2) Let `S` be the finite places and `R` the real places with
+`inv_v(D) ≠ 0`; by (1), `R` is empty when `n` is odd. *Cyclic extensions with full local degrees*
+(§R02.4.7) with `a = n` gives a cyclic `L/F` of degree `n` with `[L_w : F_v] = n` for `v ∈ S`, in
+which every place of `R` is complex. Every local invariant of `D ⊗_F L` is then
+`[L_w : F_v] · inv_v(D) = 0`, so `L` splits `D` by `brLocalization_injective` over `L` and
+`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`. (3) For a generator `σ` of
+`Gal(L/F)`, the class of `D` is that of the crossed product of a cocycle `c` of `Gal(L/F)`
+(`TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`). The class of `c` in
+`H²(Gal(L/F), Lˣ)` is that of the cyclic cocycle `TauCeti.TwoCocycle.cyclic` of some `a ∈ Fˣ`
+(`TauCeti.cyclicClass_surjective`, `TauCeti.TwoCocycle.cohomologyClass_cyclic`), so the two cocycles
+are cohomologous and their crossed products have the same class
+(`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`). The crossed product of the cyclic
+cocycle has dimension `n²` and is generated over `L` by `u = u_σ`, with `u x u⁻¹ = σ(x)` and
+`uⁿ = a`. A central simple algebra of dimension `n²` in the class of the division algebra `D` of
+degree `n` is isomorphic to `D`, by Wedderburn's theorem and the uniqueness of the division
+representative (RepresentationTheory/SemisimpleAlgebras §6.1); the image of `L` is `E`, maximal
+because `[E : F] = n`. *Needs:* §R02.4.7 *Cyclic extensions with full local degrees*;
+ClassFieldTheory Layers 5 and 10; RepresentationTheory/SemisimpleAlgebras §§6.1–6.2; Tau Ceti
+`TauCeti.brauerCohomologyEquiv`, `TauCeti.brauerCohomologyEquiv_baseChange`,
+`TauCeti.Algebra.exists_isSplittingField_isSeparable_finrank_eq_deg`,
+`TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`,
+`TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`,
+`TauCeti.cyclicClass_surjective`, `TauCeti.TwoCocycle.cyclic`,
+`TauCeti.TwoCocycle.cohomologyClass_cyclic` and
+`TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`.
+
+**Checks.**
+
+- The Hamilton quaternions `D = (−1, −1)_ℚ` have `n = 2` and invariants `½` at `2` and `∞`. The field
+  `ℚ(i)` has local degree `2` at `2` and is complex at `∞`, as (2) requires; with `σ` complex
+  conjugation and `u = j`, `j i j⁻¹ = −i` and `j² = −1`, so `D = (ℚ(i)/ℚ, σ, −1)`.
+- The division algebra of degree `3` over `ℚ` with invariants `1/3` at `2` and `−1/3` at `3` has `R`
+  empty. The cyclic cubic field `ℚ(ζ₉)⁺` has local degree `3` at `3` (totally ramified) and at `2`
+  (the class of `2` has order `3` in `(ℤ/9)ˣ/{±1}`, since `2³ ≡ −1 mod 9`), so it splits `D` and is a
+  cyclic maximal subfield. The field `ℚ(∛2)`, in which `2` and `3` are totally ramified, also splits
+  `D` and is a maximal subfield, but it is not Galois over `ℚ`: the theorem asserts that a cyclic
+  maximal subfield exists, not that every maximal subfield is cyclic.
+
 ### Examples
 
 - For `K = ℚ`, `S = {p, ∞}` with `p` odd and `M = μ_p`: `H⁰(G_S, μ_p) = 0`; by the `S`-unit Kummer
@@ -4450,6 +4517,8 @@ Layers 5, 11 and 12.
   `Rep.FiniteCyclicGroup.tateCohomologyIsoOdd`, Tau Ceti
   `TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite`, Mathlib `RestrictedProduct`, Mathlib
   `RestrictedProduct.topologicalSpace`, Mathlib `PontryaginDual`.
+- TauCetiRoadmap RepresentationTheory/SemisimpleAlgebras: §§6.1–6.2, and Tau Ceti's Brauer–cohomology
+  comparison and crossed-product declarations named in its *Needs:* line, for §R02.4.8.
 
 ## Layer D7: Derived continuous cohomology and compact arithmetic duality
 
@@ -4467,8 +4536,8 @@ spectral sequence, the local duality morphisms with their invariant trivialisati
 supported cochains with their cup products and Euler–Poincaré characteristic, and derived
 Poitou–Tate duality, including the case `p = 2` with real places, where compactly supported
 cohomology lives in negative degrees as well. It ends with the lattice and rational Poitou–Tate
-sequences and local duality for abelian varieties and isogenies, which use these derived
-statements.
+sequences, the duality of the `Ш` kernels of a lattice, and local duality for abelian varieties
+and isogenies, which use these derived statements.
 
 ### D7.1 The coefficient algebra
 
@@ -4572,7 +4641,7 @@ remaining identifications. Apply DerivedModuleAlgebra §1.1's native module Miln
 degreewise-surjective replacement; its natural long exact sequence identifies all the Milnor maps. ([Stacks
 Project](https://stacks.math.columbia.edu/tag/091D), More on Algebra, Lemmas 15.89.1, 15.89.3–15.89.4,
 tags 091D, 0CQD, 0CQE; Lemmas 15.88.1, 15.88.9–15.88.10, tags 07KW, 07KX, 07KY.) *Needs:*
-DerivedModuleAlgebra §1.T.1 *`lim` and `lim¹` of a tower*, *The six-term sequence of `lim` and `lim¹`*,
+Tau Ceti's module towers *`lim` and `lim¹` of a tower*, *The six-term sequence of `lim` and `lim¹`*,
 *The Milnor sequence for towers of complexes*, `ModuleTower.lim`, `ModuleTower.limOne`,
 `Tower.toModuleFunctor`, `Tower.limComparison` and `Tower.limOneComparison`; DerivedModuleAlgebra
 §1.1 `DerivedDeRham.derivedLimit`, `derivedLimit_surjective`, `derivedLimit_milnor`.
@@ -4972,7 +5041,9 @@ complexes*, §§3.3–3.6, pp. 79–93; §§4.1 and
 cohomology*](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf), §2, Theorem 2.2, pp. 215–216.)
 *Needs:* *Admissible compact and cofinite coefficients*; *Comparison with the canonical carrier for
 compact coefficients* (PerfectoidTowers §P9.0); *The Milnor sequence for towers of complexes*
-(DerivedModuleAlgebra §1.T.1);
+(Tau Ceti's module towers: `TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`);
 *Derived tensor, perfect amplitude and Tor*; *Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
 ProfiniteCohomology Layer 10; IntegralIwasawaTheory §§2.0, 10.0
 (`compactArithmeticShapiro`); NoncommutativeAndEquivariantIwasawa §F.3
@@ -5032,7 +5103,7 @@ complexes*, §§3.6.2–3.6.5, pp. 91–93;
 §§4.2.1–4.2.2, pp. 96–97; §§4.4.1–4.4.7, pp. 102–104; [Jannsen, *Continuous étale
 cohomology*](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf), §2, Theorem 2.2, pp. 215–216.)
 *Needs:* *The Hochschild–Serre spectral sequence* (Layer R02.2); *The Milnor sequence for towers of
-complexes* (DerivedModuleAlgebra §1.T.1); *Admissible compact and cofinite coefficients*; *Derived tensor, perfect
+complexes* (Tau Ceti's module towers); *Admissible compact and cofinite coefficients*; *Derived tensor, perfect
 amplitude and Tor*; *Derived composite spectral sequence*; *Continuous cochains in the derived
 category*; *Tate's inverse-limit theorem* (Layer R02.1); NoncommutativeAndEquivariantIwasawa §F.3
 (compact-coefficient `arithmeticHochschildSerre`).
@@ -5407,8 +5478,12 @@ Mittag-Leffler lemmas (Nekovář 4.1.2, 4.2.4); dually for `A` of cofinite type.
 sequence is 2.8.6 applied to the diagram. (Nekovář, *Selmer
 complexes*, §5.2.4–5.2.6 and 5.2.10,
 pp. 116–121 (PDF 125–130).) *Needs:* *The local duality morphisms `α_{J,X}`*; *The local invariant map
-as a quasi-isomorphism*; *The Milnor sequence for towers of complexes* (DerivedModuleAlgebra §1.T.1); *Mittag-Leffler
-towers have vanishing `lim¹`* (DerivedModuleAlgebra §1.T.1); *Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
+as a quasi-isomorphism*; *The Milnor sequence for towers of complexes* (Tau Ceti's module towers:
+`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`); *Mittag-Leffler towers have vanishing `lim¹`* (Tau Ceti's
+module towers: `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`);
+*Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
 *Cohomological finiteness and perfect amplitude*; *Derived tensor, perfect amplitude and Tor*;
 *Grothendieck local duality for a complete Noetherian local ring*; ClassFieldTheory Layer 5;
 NoncommutativeAndEquivariantIwasawa §F.3 (`arithmeticLocalDuality`).
@@ -5934,7 +6009,9 @@ Systems*, Appendix B, §2, Propositions
 2.3–2.5, pp. 151–152; §3, pp. 153–154; Nekovář, *Selmer
 complexes*, §§5.2, 5.4, 5.7, pp. 116–133.)
 *Needs:* *Poitou–Tate duality and the nine-term exact sequence* (Layer R02.4); *The Milnor sequence
-for towers of complexes* (DerivedModuleAlgebra §1.T.1); *Tate's inverse-limit theorem* (Layer R02.1);
+for towers of complexes* (Tau Ceti's module towers: `TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and
+`TauCeti.ComplexTower.homologyToLim_surjective`); *Tate's inverse-limit theorem* (Layer R02.1);
 *Rationalisation of lattice cohomology* (Layer R02.1); *The sequence `T → V → W` and the torsion of
 `H¹(T)`* (Layer R02.1); *Duality when `p = 2` and `K` has real places*; *Adic continuous-map flatness*;
 IntegralIwasawaTheory §2.0 (`arithmeticCompactDuality`);
@@ -6093,6 +6170,86 @@ ClassFieldTheory Layer 5.
   hypothesis is needed.
 - Local duality pairs `H⁰(F, ker φ)` with `H²(F, ker φ∨)`, not with `H¹`: for `φ = [2]` on `E` with
   `E[2] ⊆ E(F)`, `H⁰(F, E[2]) ≅ (ℤ/2)²` is dual to `H²(F, E[2]) ≅ (ℤ/2)²`.
+
+### D7.6a `Ш` kernels with lattice and divisible coefficients
+
+**Poitou–Tate duality for the `Ш` kernels of a lattice.** Let `F`, `p`, `S`, `T`, `V = T ⊗ ℚ_p`,
+`W = V/T` and `T^D = Hom(T, ℚ_p/ℤ_p)(1)` be as in *Poitou–Tate for lattices and rational
+coefficients* (§D7.6), with the continuous cohomology used there and the modified groups at the real
+places. For a finite discrete `p`-primary `G_{F,S}`-module `M`, and for `M = W` or `M = T^D` (the
+divisible module `V′/T′` of the lattice `T′ = Hom_{ℤ_p}(T, ℤ_p)(1)`), put
+
+```text
+Ш¹_S(F, M) = ker( H¹(G_{F,S}, M) → ∏_{v∈S} H¹(F_v, M) ),
+Ш²_S(F, T) = ker( H²(G_{F,S}, T) → ∏_{v∈S} Ĥ²(F_v, T) ).
+```
+
+For finite `M`, `Ш¹_S(F, M)` and `Ш²_S(F, M)` are the groups `Ш^r_S` of *Restricted products of
+local cohomology and `Ш^r_S`* (Layer R02.4), `S` being finite. Real places are included in both
+kernels. Then:
+
+(a) *Limits.* `Ш¹_S(F, W) = colim_n Ш¹_S(F, W[pⁿ])`, likewise for `T^D`, and
+`Ш²_S(F, T) = lim_n Ш²_S(F, T/pⁿT)`, compatibly with the transition maps.
+
+(b) *Duality.* The finite-level pairings of part (a) of *Poitou–Tate duality and the nine-term exact
+sequence* (§R02.4.3), for `M = T^D[pⁿ]` with `M^D = T/pⁿT`, pass to the limit and give a perfect
+pairing `Ш¹_S(F, T^D) × Ш²_S(F, T) → ℚ_p/ℤ_p`, so `Ш²_S(F, T) ≅ Ш¹_S(F, T^D)^*`.
+
+(c) *Structure.* `Ш²_S(F, T)` is a finitely generated `ℤ_p`-module and `Ш¹_S(F, W)` is cofinitely
+generated; `Ш²_S(F, T)` is finite exactly when `Ш¹_S(F, T^D)` is.
+
+(d) *The end of the lattice sequence.* The sequence
+
+```text
+0 → Ш²_S(F, T) → H²(G_{F,S}, T) → ⊕_{v∈S} Ĥ²(F_v, T) → H⁰(G_{F,S}, T^D)^* → 0
+```
+
+is exact.
+
+*Proof sketch.* (a) Filtered colimits are exact on discrete modules and
+`H¹(G_{F,S}, W) = colim_n H¹(G_{F,S}, W[pⁿ])`, and likewise locally; inverse limits of finite
+groups are exact, and the Milnor sequence of §D7.6, whose `lim¹` term vanishes because the finite
+levels are finite, gives `H²(G_{F,S}, T) = lim_n H²(G_{F,S}, T/pⁿT)`, and likewise locally.
+(b) Part (a) of *Poitou–Tate duality and the nine-term exact sequence* at each finite level, with
+the identification `Hom(T/pⁿT, μ_{pⁿ}) = T^D[pⁿ]` and the naturality of the pairing in the
+coefficients; Pontryagin duality turns the colimit into the limit,
+`Hom(colim_n Ш¹_S(F, T^D[pⁿ]), ℚ_p/ℤ_p) = lim_n Ш¹_S(F, T^D[pⁿ])^*`. The limit groups need not
+have bounded exponent: on `Ш²_S(F, T)`, finitely generated over `ℤ_p`, and `Ш¹_S(F, T^D)`,
+cofinitely generated by the argument for (c), the Pontryagin dual is the Matlis dual
+`Hom_{ℤ_p}(−, ℚ_p/ℤ_p)`, and biduality is *Matlis duality for arithmetic coefficients*
+(DerivedModuleAlgebra §1.M.1, `R = ℤ_p`). (c) `H²(G_{F,S}, T)` is finitely generated
+(*Finiteness of Galois cohomology with restricted ramification* at the finite levels, and the
+limit) and `H¹(G_{F,S}, W)` and `H¹(G_{F,S}, T^D)` are cofinitely generated; the finiteness
+statement is (b). (d) This is the last
+row of the lattice sequence of §D7.6, the inverse limit of the last rows
+`H²(G_{F,S}, M) → P²_S(F, M) → H⁰(G_{F,S}, M^D)^* → 0` of the finite sequences for `M = T/pⁿT`,
+whose dual module is `T^D[pⁿ]`; at finite level `P²_S(F, M) = ⊕_{v∈S} H²(F_v, M)`, and
+`Ш²_S(F, T)` is the kernel of the first map by definition. Equivalently, (b) is the exactness of
+the lattice sequence of §D7.6 at `H¹(G_{F,S}, T^D)^*` and at `H²(G_{F,S}, T)`, read with local
+duality, and (d) its exactness at `⊕_{v∈S} Ĥ²(F_v, T)` and at the end. (Finite coefficients:
+Milne, *Arithmetic Duality Theorems*, Chapter I, §4, Theorem 4.10 (a), p. 56. Lattices, where the
+duality is stated for the complexes with compact support and (b) is its statement on the kernels
+of localisation: Lim, *Poitou–Tate duality over extensions of global fields*, Theorem 4.2.6;
+Nekovář, *Selmer complexes*, Proposition 5.4.3 (i), as quoted in the introduction of Lim's paper.
+For (d) with `T = ℤ_p(i)`, `i ≥ 2`, and `p` odd or `√−1 ∈ F`: Kolster–Movahhedi, *Galois co-descent
+for étale wild kernels and capitulation*, §1, p. 41, the exact sequence with the étale wild kernel,
+`H²`, the local `H²` and the dual of the global `H⁰`.) *Needs:* *Poitou–Tate duality
+and the nine-term exact sequence* (Layer R02.4); *Restricted products of local cohomology and
+`Ш^r_S`* (Layer R02.4); *Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
+*Finiteness of Galois cohomology with restricted ramification* (Layer R02.4); *Poitou–Tate for
+lattices and rational coefficients* (§D7.6).
+
+**Checks.**
+
+- At `p = 2` the real-place condition is not vacuous: for an integer `e` and `T = ℤ₂(e+1)`,
+  `T^D = ℚ₂/ℤ₂(−e)`, on which complex conjugation acts by `(−1)^e`, so `H¹(ℝ, ℚ₂/ℤ₂(−e))` is `ℤ/2`
+  for even `e` and `0` for odd `e`. For odd `p` every real local group vanishes.
+- `F = ℚ`, `p = 3`, `S = {3, 61, ∞}` and `T = ℤ₃(1)`, so that `T^D = ℚ₃/ℤ₃`: a class of
+  `Ш¹_S(ℚ, ℚ₃/ℤ₃)` vanishes at every place of `S` and is unramified outside `S`, hence unramified
+  everywhere, so `Ш¹_S(ℚ, ℚ₃/ℤ₃) = 0` and, by (b), `Ш²_S(ℚ, ℤ₃(1)) = 0`. Vanishing at the place
+  above `3` alone does not suffice: a cubic character of conductor `61` is trivial on the
+  decomposition group at `3`, since `3²⁰ ≡ 1 mod 61` makes `3` a cube modulo `61`, but it is
+  ramified at `61` and is not in `Ш¹_S`.
 
 ### D7.7 Dual local conditions and mapping-fibre duality
 
@@ -6496,20 +6653,20 @@ cohomology* (Layer R02.1).
 - Earlier layers of this roadmap: R02.1, R02.2, R02.3, R02.4.
 - PerfectoidTowers: §P9.0 (continuous cochains and their comparison with the canonical carrier).
 - SchemeAndStackFoundations: Layer 2, §2.21 *Dualising complexes* (`DualizingComplex`,
-  `NormalizedDualizing`); §2.7 *Cohomology with supports and local cohomology*; §2.9 (`Gm`); §2.15
-  (`etale_galois_comparison`); §2.18 *Derived categories of quasi-coherent complexes*
+  `NormalizedDualizing`); SchemeAndStackFoundations §2.7 *Cohomology with supports and local cohomology*; SchemeAndStackFoundations §2.9 (`Gm`); SchemeAndStackFoundations §2.15
+  (`etale_galois_comparison`); SchemeAndStackFoundations §2.18 *Derived categories of quasi-coherent complexes*
   (`derivedTensor`, `derivedHom`; the affine case `⊗^L_A`).
 - DerivedModuleAlgebra: §0.2 *Derived tensor products on module derived categories*;
-  §1.1 *Derived limits of towers*; §1.3 *The derived completion reflector*; §1.5 *When ordinary
+  DerivedModuleAlgebra §1.1 *Derived limits of towers*; DerivedModuleAlgebra §1.3 *The derived completion reflector*; DerivedModuleAlgebra §1.5 *When ordinary
   quotient towers compute completion*; §1.T.1 (tower algebra, Milnor, `ModuleTower` and the
-  integral-module adapter); §1.M.1 (Matlis duality for arithmetic coefficients); §1.M.2 (Matlis
-  duality and completion inputs); §S.1 (the double-complex spectral sequence).
+  integral-module adapter); DerivedModuleAlgebra §1.M.1 (Matlis duality for arithmetic coefficients); §1.M.2 (Matlis
+  duality and completion inputs); DerivedModuleAlgebra §S.1 (the double-complex spectral sequence).
 - NoncommutativeAndEquivariantIwasawa: §F.3 (arithmetic cochains, compact Hochschild–Serre
-  comparison and duality); §F.4 (`arithmeticSelmerComplex`).
+  comparison and duality); NoncommutativeAndEquivariantIwasawa §F.4 (`arithmeticSelmerComplex`).
 - IntegralIwasawaTheory: §2.0 (`arithmeticCompactSupport`, `arithmeticCompactDuality` and the
   ordinary-to-Tate comparison, for finite p-primary and finite-free `ℤ_p` number-field
-  coefficients); §10.0 (the tower comparison, `compactArithmeticShapiro` on its abelian p-adic Lie
-  tower domain, `arithmeticLocalMappingFiber`); §10.1 (`burnsFlachFiniteComplex`,
+  coefficients); IntegralIwasawaTheory §10.0 (the tower comparison, `compactArithmeticShapiro` on its abelian p-adic Lie
+  tower domain, `arithmeticLocalMappingFiber`); IntegralIwasawaTheory §10.1 (`burnsFlachFiniteComplex`,
   `burnsFlachFinite_perfect`), the ordinary Burns–Flach complex, which is kept distinct from the
   modified-support comparison at real dyadic places.
 - EnhancedDerivedSheaves: §E1.8.DMA.1 (`derivedTensor_affine`).
@@ -7366,6 +7523,8 @@ Brauer obstructions* (Layer R02.4); ClassFieldTheory Layers 7 and 12; Chebotarev
   theorem for global function fields.
 - **CMRankZeroConverse**: §D7.8, the Euler characteristic and amplitude of lattice cohomology of
   `G_{F,S}` at every `p`, is the `G_{F,S}` part of what its §§1.2–1.3 need.
+- **FaltingsFinitenessAndIsogenyTheoremsPartII**: its §3.4 consumes §R02.4.8, the cyclic maximal
+  subfield and cyclic presentation of a central division algebra over a number field.
 
 ## Scope and ownership
 
@@ -7408,7 +7567,8 @@ derived category with finiteness and base change, the cochain tensor comparison 
 groups, compact Shapiro and Künneth statements, derived
 local duality, compactly supported cochains with their cup products and Euler characteristic,
 derived Poitou–Tate duality including the dyadic case with real places, lattice and rational
-Poitou–Tate sequences, `Ext` of abelian varieties by `G_m` on the big étale site of a field, local
+Poitou–Tate sequences, the `Ш` kernels with lattice and divisible coefficients and their duality,
+`Ext` of abelian varieties by `G_m` on the big étale site of a field, local
 duality for abelian varieties and isogenies. The Greenberg–Wiles
 formula for finite discrete coefficients and the rank-one numerics of Layer R02.5;
 perfect pairings, dual local conditions and parametric mapping-fibre duality in D7.7;
@@ -7695,7 +7855,7 @@ as inputs; and Galois representations attached to automorphic forms.
   `G_K`-module killed by `n`, and `IsUnit (n : K)`, including equal characteristic. These use
   explicit low-degree cohomology. Section R02.3.2 transports their coefficient dual, cup products
   and invariant to the canonical cohomology and `ℚ/ℤ` pairing, using
-  `TauCeti.ClassFieldTheory.muNRepH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`.
+  `TauCeti.galRepOfModuleH2Equiv` and `TauCeti.ClassFieldTheory.h2MuEquivZMod`.
 - `Rep.FiniteCyclicGroup.tateCohomologyIsoEven`, `tateCohomologyIsoOdd` and
   `TauCeti.TateCohomology.herbrandQuotient_eq_one_of_finite`: Tate cohomology of cyclic groups.
 - `TauCeti.traceBilinForm`, `TauCeti.traceBilinForm_nondegenerate`, `TauCeti.slIdeal`,
@@ -7707,6 +7867,14 @@ as inputs; and Galois representations attached to automorphic forms.
   `TauCeti.Place.Completion` and `TauCeti.Place.completionEmbedding`, from
   `TauCeti.FieldTheory.FunctionField.Place.Completion.Basic`: the completion `F_v` at a place `v`
   and the embedding `F → F_v`, which give the local fields of the function-field Sha kernels.
+- `TauCeti.brauerCohomologyEquiv` and `TauCeti.brauerCohomologyEquiv_baseChange` (the algebraic Brauer
+  group as continuous `H²`, with scalar extension as restriction),
+  `TauCeti.BrauerGroup.mk_mem_ker_baseChange_iff_isSplittingField`,
+  `TauCeti.Algebra.exists_isSplittingField_isSeparable_finrank_eq_deg`,
+  `TauCeti.BrauerGroup.exists_crossedProductClass_eq_of_isSplittingField`,
+  `TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`, `TauCeti.TwoCocycle.cyclic`,
+  `TauCeti.TwoCocycle.cohomologyClass_cyclic` and `TauCeti.cyclicClass_surjective`: splitting fields,
+  crossed products and cyclic classes. Section R02.4.8 consumes these.
 
 ### From TauCetiRoadmap roadmaps
 
@@ -7734,6 +7902,9 @@ as inputs; and Galois representations attached to automorphic forms.
 - `GlobalNumberFields` Layers 1 and 6–8, `NumberFieldArithmetic` Layers 1, 4 and 6, `Chebotarev`
   Layer 10, `AlgebraicCurves` Layer 12, and the tori of `ReductiveGroups`, as listed under *Scope and
   ownership*.
+- `RepresentationTheory/SemisimpleAlgebras` §§6.1–6.2: the division representative of a Brauer
+  class, its uniqueness, and the separable splitting subfield of degree `deg D` of a central division
+  algebra `D`. Section R02.4.8 consumes these.
 
 ### From further roadmaps
 
@@ -7855,3 +8026,7 @@ as inputs; and Galois representations attached to automorphic forms.
 - M. M. Wood, [*Nonabelian Cohen–Lenstra moments*](https://par.nsf.gov/servlets/purl/10152050), Duke Math. J. 168 (2019).
 - L. Qian, [*Potential automorphy for `GL_n`*](https://par.nsf.gov/servlets/purl/10388233).
 - J. Pottharst, [*Analytic families of finite-slope Selmer groups*](https://msp.org/ant/2013/7-7/ant-v7-n7-p02-p.pdf), Algebra Number Theory 7 (2013).
+- M. Kolster, A. Movahhedi, [*Galois co-descent for étale wild kernels and capitulation*](https://www.numdam.org/article/AIF_2000__50_1_35_0.pdf),
+  Ann. Inst. Fourier 50 (2000), no. 1, 35–65.
+- M. F. Lim, [*Poitou–Tate duality over extensions of global fields*](https://arxiv.org/abs/1104.1484v3),
+  J. Number Theory 132 (2012), 2636–2672.

@@ -80,7 +80,7 @@ variable {σ R : Type*} [CommRing R]
 in the polynomial ring on two copies of the variables: substituting `x_i + y_i` for `x_i` gives
 the sum of the two copies of `f` (README §1.1; Con15, Prop. 1.6). -/
 def IsAdditivePolynomial (f : MvPolynomial σ R) : Prop :=
-  MvPolynomial.bind₁
+  MvPolynomial.aeval
       (fun i : σ ↦ (MvPolynomial.X (Sum.inl i) + MvPolynomial.X (Sum.inr i) :
         MvPolynomial (σ ⊕ σ) R)) f =
     MvPolynomial.rename Sum.inl f + MvPolynomial.rename Sum.inr f

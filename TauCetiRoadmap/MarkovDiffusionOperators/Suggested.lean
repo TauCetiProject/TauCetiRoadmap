@@ -2,7 +2,9 @@ module
 
 import Mathlib
 import TauCeti.Analysis.Calculus.Morse.Linearization
-import TauCeti.Probability.Quantile
+import TauCeti.Analysis.Convex.LogConcave
+import TauCeti.Probability.Concentration.Poincare.LogSobolev
+import TauCeti.Probability.Distributions.Gaussian.IsoperimetricProfile
 
 /-!
 # Markov diffusion operators: target signatures
@@ -18,10 +20,14 @@ Stated here:
 * Layer 4: the iterated carré du champ, its integrated identity, the curvature-dimension condition
   `CD(ρ, n)` on the test algebra and its integrated form;
 * Layer 9: the Poincaré and logarithmic Sobolev inequalities with constant `1/ρ` of a Gibbs measure
-  with `∇²V ≥ ρ > 0`, on compactly supported smooth functions;
+  with `∇²V ≥ ρ > 0`, on compactly supported smooth functions (§9.1); the reduction of Tau Ceti's
+  `LogSobolevInequality` to compactly supported smooth functions, and the two inequalities with
+  constant `1/ρ` for a probability measure `h · N(0, ρ⁻¹ I)` with `h` log-concave (§9.2);
 * Layer 10: the Bobkov inequality of a triple implies its logarithmic Sobolev inequality, and the
   Bobkov inequality and the Gaussian isoperimetric inequalities of uniformly convex Gibbs measures;
-* Layer 11: the Brascamp–Lieb inequality for Gibbs measures with positive-definite Hessian.
+* Layer 11: the Brascamp–Lieb inequality for Gibbs measures with positive-definite Hessian, and
+  the quantitative Prékopa inequality that it implies. The Helffer–Sjöstrand representation is
+  not stated: it needs the Friedrichs extension `𝐀` (UnboundedOperators UO-D06), a construction.
 
 Not stated, because each needs the Markov semigroup of Layer 2 and the full triples of Layers 3–4,
 which are constructions of the roadmap: the gradient bounds and mass conservation (Layer 6), the
@@ -31,18 +37,10 @@ Bobkov inequalities and the Bobkov inequality of a full triple (Layer 10). Their
 are stated.
 -/
 open MeasureTheory Filter
+open TauCeti.Probability (gaussianIsoperimetricProfile)
 open scoped ENNReal NNReal Topology
 
 namespace TauCetiRoadmap.MarkovDiffusionOperators
-
-/-- The Gaussian isoperimetric profile `I = φ ∘ Φ⁻¹` on `(0, 1)`, and `0` elsewhere, owned by
-GaussianIsoperimetryAndClusters §1.1 and implemented in Tau Ceti, after the pinned commit, as
-`TauCeti.Probability.gaussianIsoperimetricProfile`, with the same formula. It is restated here
-so that this file imports only `TauCeti.Probability.Quantile` for it. -/
-noncomputable def gaussianIsoperimetricProfile (v : ℝ) : ℝ :=
-  if 0 < v ∧ v < 1 then
-    ProbabilityTheory.gaussianPDFReal 0 1 ((ProbabilityTheory.gaussianReal 0 1).quantile v)
-  else 0
 
 variable {E : Type*} [MeasurableSpace E]
 
@@ -168,7 +166,8 @@ def LogSobolevInequality (T : DiffusionTriple E) (C : ℝ) : Prop :=
         2 * C * ∫ x, T.Γ f f x ∂T.μ
 
 /-- Bobkov inequality on the test algebra (BGL (8.5.9)), with constant `ρ > 0` and `I` the
-Gaussian isoperimetric profile `gaussianIsoperimetricProfile`:
+Gaussian isoperimetric profile `TauCeti.Probability.gaussianIsoperimetricProfile`
+(GaussianIsoperimetryAndClusters §1.1):
 `√ρ I(∫ f dμ) ≤ ∫ √(ρ I(f)² + Γ(f)) dμ` for `f ∈ A₀` with values in `[0, 1]`. Under `CD ρ ⊤`
 with `ρ > 0`, a full triple with probability measure satisfies it (BGL Cor. 8.5.4; `README.md`,
 Layer 10). The condition `0 < ρ` is part of the predicate: for `ρ ≤ 0`, `Real.sqrt ρ = 0` would
@@ -229,6 +228,37 @@ theorem gibbs_logSobolev (V : EuclideanSpace ℝ (Fin d) → ℝ) (hV : ContDiff
       2 * (1 / ρ) * ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂gibbsMeasure V := by
   sorry
 
+/-- §9.2: for a probability measure, Tau Ceti's logarithmic Sobolev inequality follows from its
+restriction to compactly supported smooth functions, the analogue of
+`MeasureTheory.Measure.poincareInequality_iff_forall_hasCompactSupport`. -/
+theorem logSobolevInequality_iff_forall_hasCompactSupport
+    {μ : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ] {C : ℝ} :
+    μ.LogSobolevInequality C ↔
+      ∀ f : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f →
+        μ.entropy (fun x => f x ^ 2) ≤ 2 * C * ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂μ := by
+  sorry
+
+/-- §9.2: the Poincaré inequality with constant `1/ρ` for a probability measure `h · γ_ρ`, where
+`γ_ρ = N(0, ρ⁻¹ I)` is the image of `stdGaussian` under `x ↦ ρ^{-1/2} x` and `h` is log-concave,
+possibly vanishing or singular. -/
+theorem logConcave_mul_gaussian_poincare {ρ : ℝ} (hρ : 0 < ρ)
+    {h : EuclideanSpace ℝ (Fin d) → ℝ≥0∞} (hm : Measurable h) (hh : TauCeti.LogConcave h)
+    (hP : IsProbabilityMeasure
+      (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h)) :
+    (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h).PoincareInequality
+      (1 / ρ) := by
+  sorry
+
+/-- §9.2: the logarithmic Sobolev inequality with constant `1/ρ` for a probability measure
+`h · γ_ρ`, `h` log-concave, as in `logConcave_mul_gaussian_poincare`. -/
+theorem logConcave_mul_gaussian_logSobolev {ρ : ℝ} (hρ : 0 < ρ)
+    {h : EuclideanSpace ℝ (Fin d) → ℝ≥0∞} (hm : Measurable h) (hh : TauCeti.LogConcave h)
+    (hP : IsProbabilityMeasure
+      (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h)) :
+    (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h).LogSobolevInequality
+      (1 / ρ) := by
+  sorry
+
 /-- Functional Bobkov inequality for a uniformly convex Gibbs measure (BGL Cor. 8.5.4 on the
 Gibbs triple), for Lipschitz functions with values in `[0, 1]`, the class used in BGL §8.5. Such
 `f` are differentiable a.e. (Rademacher, `LipschitzWith.ae_differentiableAt`), the junk value of
@@ -287,6 +317,39 @@ theorem gibbs_brascampLieb (V : EuclideanSpace ℝ (Fin d) → ℝ) (hV : ContDi
     (hdf2 : MemLp (fun x => ‖fderiv ℝ f x‖) 2 (gibbsMeasure V)) :
     ENNReal.ofReal (ProbabilityTheory.variance f (gibbsMeasure V)) ≤
       ∫⁻ x, ENNReal.ofReal (fderiv ℝ f x (invHessian V x (gradient f x))) ∂gibbsMeasure V := by
+  sorry
+
+/-- Quantitative Prékopa inequality (Brascamp–Lieb 1976, Theorem 4.2; `README.md`, Layer 11).
+Let `W : ℝᵐ × ℝᵈ → ℝ` be smooth and jointly convex, with `∇²ₓW(t, x)` positive definite, and
+assume the local domination `hdom`, which justifies differentiation under the integral to
+second order (Brascamp–Lieb show by an example that it does not follow from log-concavity).
+Then `Λ(t) = −log ∫ e^{−W(t, x)} dx` is `C²` and, for every direction `s`,
+`∂²ₛΛ(t) ≥ E_t[∂²ₛW − ⟨(∇²ₓW)⁻¹ ∇ₓ∂ₛW, ∇ₓ∂ₛW⟩] ≥ 0`, with `E_t` the expectation under
+`gibbsMeasure (W t)`; in the statement, `Ws` is `∂ₛW(t, ·)`, a function of `x`, and `R` is the
+integrand. The integrand is nonnegative (Schur complement of `∇²_{(t,x)}W`) and
+bounded by `∂²ₛW`, hence integrable. Prékopa's theorem itself, the convexity of `Λ`, is in
+Tau Ceti (`TauCeti.LogConcave.lintegral_prod_right`); this is its second-order quantitative
+form. -/
+theorem prekopa_secondOrder {m : ℕ}
+    (W : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin d) → ℝ)
+    (hW : ContDiff ℝ (⊤ : ℕ∞)
+      (fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin d) => W p.1 p.2))
+    (hconv : ConvexOn ℝ Set.univ
+      (fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin d) => W p.1 p.2))
+    (hpos : ∀ t x v, v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ (W t)) x v v)
+    (hdom : ∀ K : Set (EuclideanSpace ℝ (Fin m)), IsCompact K →
+      ∃ g : EuclideanSpace ℝ (Fin d) → ℝ, Integrable g ∧ ∀ t ∈ K, ∀ x,
+        Real.exp (-W t x) *
+            (1 + ‖fderiv ℝ (fun τ => W τ x) t‖ ^ 2 +
+              ‖fderiv ℝ (fun y => fderiv ℝ (fun τ => W τ y) t) x‖ ^ 2 +
+              ‖fderiv ℝ (fderiv ℝ (fun τ => W τ x)) t‖) ≤ g x)
+    (t s : EuclideanSpace ℝ (Fin m)) :
+    let Λ := fun τ => -Real.log (∫ x, Real.exp (-W τ x))
+    let Ws := fun y => fderiv ℝ (fun τ => W τ y) t s
+    let R := fun x => fderiv ℝ (fderiv ℝ (fun τ => W τ x)) t s s -
+      fderiv ℝ Ws x (invHessian (W t) x (gradient Ws x))
+    ContDiff ℝ 2 Λ ∧ 0 ≤ ∫ x, R x ∂gibbsMeasure (W t) ∧
+      ∫ x, R x ∂gibbsMeasure (W t) ≤ fderiv ℝ (fderiv ℝ Λ) t s s := by
   sorry
 
 end Gibbs

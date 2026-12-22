@@ -76,7 +76,8 @@ needs IG.1 and IG.3 and builds Hurwitz spaces with their components and point co
 collects realizations. The layers are given in build order;
 within a layer, definitions precede the theorems that use them. In IG.1 the order is tame quotients and tangential fibres, Frobenius, henselian proper
 covers, proper descent, proper smooth specialization, relative-boundary specialization,
-characteristic-zero base-extension invariance, then IG.1.4. In IG.2.4, finite-extension permanence
+characteristic-zero base-extension invariance, then IG.1.4 and the tame specialization surjection
+of IG.1.5. In IG.2.4, finite-extension permanence
 of Hilbertianity precedes the number-field theorem; IG.2.8 consumes that permanence theorem.
 
 ## Conventions
@@ -178,7 +179,7 @@ use Noether normalization `U→𝔸ᵈ` followed by `𝔸ᵈ→𝔸^(d−1)`; pr
 induct on the base and establish the reusable `Rf!` Fubini identity for local terms.
 Include pushforward, coefficient maps, twists/tensor, products/Künneth, finite groups and
 finite-field extensions. (Stacks §§64.16–64.17, with §64.14 for curves; SGA 4½ [Sommes trig.].)
-*Needs:* EtaleCohomologyFoundations §§F.0–F.3, G.1–G.3, 0.7–0.8
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, G.1–G.3, 0.7–0.8
 (finite coefficients, compactifications and lower shriek), §§F.10.1–F.10.2
 (finite-level frobeniusFixedPoints and frobeniusCohomology); EtaleCohomologyFoundations §F.10.3 PerfectComplex trace/additivity;
 §IG.0.T1 / curveEndomorphismTrace; EtaleCohomologyFoundations §§F.10.4–F.10.5 /
@@ -229,8 +230,8 @@ formula and its Tate orientation, localization and compact Künneth, then compar
 traces to independently counted points. (SGA 4½ [Rapport] point-count corollary;
 SGA 5 VII projective-space computation.)
 *Needs:* EtaleCohomologyFoundations §F.10.1 / frobeniusFixedPoints;
-§§IG.0.T2–IG.0.T3 / etaleTraceFormulaFinite, etaleTraceFormula; EtaleCohomologyFoundations §F.0 twists,
-EtaleCohomologyFoundations §§F.2–F.3 compact cohomology/Künneth; EtaleCohomologyFoundations §0.9 / cycleClasses.
+§§IG.0.T2–IG.0.T3 / etaleTraceFormulaFinite, etaleTraceFormula; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 twists,
+EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 compact cohomology/Künneth; EtaleCohomologyFoundations §0.9 / cycleClasses.
 
 **Checks.**
 
@@ -276,7 +277,7 @@ orbit sets of `N`. Source: [Merkurjev–Scavia](https://arxiv.org/pdf/2410.12560
 and Lemma 3.2, pp. 8–9, where lifts of Galois representations are read as Galois algebras that need
 not be fields. *Needs:* Supplied by AdicEtaleGeometry §A4.2 / `Algebra.galoisTensorMap`,
 `Algebra.galoisTensorMap_restrictScalars`, `Algebra.IsFiniteEtaleTorsor`,
-`Algebra.IsFiniteEtaleTorsor.iff_field`; Supplied by EtaleCohomologyFoundations §F.0 /
+`Algebra.IsFiniteEtaleTorsor.iff_field`; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; Mathlib `CommAlgCat.FiniteEtale`;
 SchemeAndStackFoundations Layer 1 (descent).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -341,7 +342,7 @@ constant modules on an irreducible geometrically unibranch scheme (a connected n
 Noetherian scheme is integral). Finiteness of the image follows from the open-stabiliser argument
 above. [Schröer](https://arxiv.org/pdf/2004.07025v3), Proposition 5.5, PDF p. 15, is the rank-ten
 application.
-*Needs:* Supplied by EtaleCohomologyFoundations §F.0 /
+*Needs:* Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations §2.1 (*The small étale site*).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
@@ -382,9 +383,9 @@ denominator `p^N`, and the locus where `p^N` times the section is integral is op
 everything. Source: [Kedlaya–Liu,
 *Relative `p`-adic Hodge theory: foundations*](https://arxiv.org/pdf/1301.0792v5), Definition 1.4.1
 and Remarks 1.4.2–1.4.4 and 1.4.12, PDF pp. 20–23. *Needs:* Supplied by
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
 SchemeAndStackFoundations §§1.1, 1.18 and 2.1 (gluing, stackification, the small étale site). This differs from the constructible `ℤ_ℓ`-systems of
-Supplied by EtaleCohomologyFoundations §F.4 / `VanishingCycles.normalizedAdicSystems` in
+Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.normalizedAdicSystems` in
 that `p` is not assumed invertible and the objects are lisse sheaves
 of modules, not complexes.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -436,9 +437,9 @@ for the classical adic formalism; [Bhatt–Scholze, *The pro-étale topology for
 schemes*](https://arxiv.org/pdf/1309.1198v2), Lemma 6.8.13 and Proposition 6.8.14, for constructible
 integral models and the full rational constructible category.
 *Needs:* *Integral, isogeny and rational `ℤ_p`-local systems*;
-Supplied by EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
-Supplied by EtaleCohomologyFoundations §F.4 / `VanishingCycles.normalizedAdicSystems`.
-The rational category is supplied by its §F.4 / `VanishingCycles.rationalAdicRealization`.
+Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
+Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.normalizedAdicSystems`.
+The rational category is supplied by EtaleCohomologyFoundations §F.4.5 / `VanishingCycles.rationalAdicRealization`.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 The adic inputs require invertible `ℓ`, coherent derived reductions and uniform cohomological/Tor
@@ -490,7 +491,7 @@ stabilises locally and descends. Source: [Kedlaya–Liu, *Relative `p`-adic Hodg
 foundations*](https://arxiv.org/pdf/1301.0792v5), Remark 1.4.4, Examples 1.4.5–1.4.6, Remark 1.4.7,
 Lemma 1.4.8 and Remark 1.4.9, pp. 21–23; the localisation in their argument is of the base ring only, since a finite étale
 covering ring may be semilocal. *Needs:* *Integral, isogeny and rational `ℤ_p`-local systems*;
-Supplied by EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
+Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
 Supplied by EtaleCohomologyFoundations §F.4.0 / `ContinuousRep`,
 `ContinuousRep.exists_stable_lattice_iff`, `GaloisLattice.IntegralModel`.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -577,7 +578,7 @@ Lemmas 7.4.3 and 7.4.6 (profinite and discrete torsors), Lemma 7.4.7 and its pro
 form is the reduction above;
 [Caraiani–Scholze](https://annals.math.princeton.edu/wp-content/uploads/annals-v186-n3-p01-p.pdf),
 Proposition 1.13, Remarks 1.14 and 4.3.14, pp. 656–657 and 721. *Needs:* *Noohi groups and infinite
-Galois categories*; Supplied by EtaleCohomologyFoundations §F.0 /
+Galois categories*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations Layer 2 (pro-étale
 site, w-contractible covers); SchemeAndStackFoundations §2.17 / `Proetale.isReplete_proetale` (replete topoi).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -635,9 +636,12 @@ normalisation over finite fields, finite étale covers of proper schemes over a 
 proper descent of finite étale covers, invariance under extension
 of an algebraically closed base field in characteristic zero, and the specialization theorems of
 Grothendieck for proper smooth families and for smooth pairs with a relative normal crossings
-boundary. It ends with the notion of an arithmetic representation of
-a geometric fundamental group and with the fundamental groups of homogeneous spaces with finite
-stabilisers, which Layer IG.4 uses.
+boundary. It then gives the notion of an arithmetic representation of
+a geometric fundamental group and the fundamental groups of homogeneous spaces with finite
+stabilisers, which Layer IG.4 uses, and ends with the tame specialization surjection: for a smooth
+pair with a relative normal crossings boundary, the fundamental group of the complement of the
+boundary in the geometric generic fibre maps onto the tame fundamental group of the complement in
+the geometric special fibre.
 
 Conventions particular to this layer. All schemes are locally Noetherian.
 Supplied by EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`:
@@ -692,7 +696,7 @@ XIII, §§2.1–2.4, pp. 277–285, §§2.10–2.12, pp. 289–290, and Corollar
 (Kummer theory for invertible indices); [Wood, *An algebraic lifting
 invariant*](https://abel.math.harvard.edu/~mmwood/Publications/lifting.pdf), §5, pp. 8–11. In
 positive characteristic the free presentation on loops around the punctures describes only the
-prime-to-`p` quotient, not the full tame group. *Needs:* EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*; Supplied by EtaleCohomologyFoundations §F.0 /
+prime-to-`p` quotient, not the full tame group. *Needs:* EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; EtaleCohomologyFoundations §F.3a (henselian traits,
 inertia, wild inertia and the tame character with its Kummer, surjectivity and conjugation
 statements); BelyiMaps §12.9 (*Peripheral inertia, and the orientation of the comparison*), BelyiMaps Layer 13.
@@ -741,7 +745,7 @@ Sources: [SGA 1](https://arxiv.org/pdf/math/0206203v2), Exposé XIII, §§2.1–
 §§2.10–2.12, pp. 289–290; [Wood, *Nonabelian Cohen–Lenstra
 moments*](https://par.nsf.gov/servlets/purl/10152050), Definition 3.12 and Theorem 3.13, pp.
 394–398. *Needs:* EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*, *Tame and prime-to-`p` fundamental
-quotients*; Supplied by EtaleCohomologyFoundations §F.0 /
+quotients*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; BelyiMaps §12.9 (the Kummer-tower tame character), BelyiMaps Layer 13.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
@@ -819,8 +823,8 @@ G-rings, `X` descends with its properness to a finite stage, and finite étale c
 morphisms descend to a finite stage too. Sources: [Stacks](https://stacks.math.columbia.edu/tag/0A48),
 Lemma 58.9.1 (0A48), with its proof; [SGA 1](https://arxiv.org/pdf/math/0206203v2), Exposé IX,
 Theorem 1.10, p. 179 (complete base), and Exposé X, Theorem 2.1, p. 206 (the fundamental-group
-form). *Needs:* Supplied by EtaleCohomologyFoundations §F.0 /
-`VanishingCycles.finiteEtaleGaloisCategory`; Supplied by EtaleCohomologyFoundations §F.0 /
+form). *Needs:* Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
+`VanishingCycles.finiteEtaleGaloisCategory`; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.universalHomeomorphismEtaleEquivalence` (topological invariance of the
 small étale site); SchemeAndStackFoundations §0.9 (`finite_presentation_limits`), §0.12
 (henselization), §0.14 (`henselian_smooth_lifting`), §0.15 (`popescu_desingularization`), §0.21
@@ -877,7 +881,7 @@ reductions of Corollaries 4.2–4.3, Proposition 4.4 and Corollaries 4.5–4.6, 
 [Stacks](https://stacks.math.columbia.edu/tag/0BTM), Lemma 41.20.4 (0BTM), for the Zariski
 reduction, and [Stacks](https://stacks.math.columbia.edu/tag/0GF0), Lemma 59.104.3 (0GF0), the same
 descent for all étale sheaves. *Needs:* *Finite étale covers over a henselian local base*;
-Supplied by EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
+Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
 SchemeAndStackFoundations §0.9 (`finite_presentation_limits`) and §1.1
 (`qcoh_fpqc_descent`).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -913,7 +917,7 @@ over a henselian local base*; lift prime-to-`p` covers in the other direction us
 smoothness, and identify the fibre functors. Source: [SGA 1](https://arxiv.org/pdf/math/0206203v2),
 Exposé X, Theorem 3.8 and Corollary 3.9, p. 217, with the proof in §§3.6–3.7, pp. 214–216.
 *Needs:* *Finite étale covers over a henselian local base*; Supplied by
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -1005,7 +1009,7 @@ characteristic-zero statement); its proof is the reduction in the proof of Theor
 to the smooth affine case, relative normal crossings compactification);
 [Stacks](https://stacks.math.columbia.edu/tag/0363), Lemma 33.7.6 (0363), for the connected
 components. *Needs:* *Proper descent of finite étale covers*, *Tame specialization with a relative
-boundary*; Supplied by EtaleCohomologyFoundations §F.0 /
+boundary*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; ResolutionOfSingularitiesCharacteristicZero
 §5.5 / `localIsomorphismResolution` and §6.2 / `sncCompactification` (for smooth quasi-projective
 varieties), consumed through AlgebraicModuliForArithmeticGeometry §§9.4–9.5;
@@ -1130,7 +1134,7 @@ spaces*](https://arxiv.org/html/1109.2802v4), Proposition 1.1(a) and its proof i
 characteristic zero there is no restriction on the degree.
 *Needs:* *Invariance under algebraically closed base extension in characteristic zero*;
 Supplied by ComplexComparisonPartII §C6.2 / `riemannExistence` and §C6.0 / `complexAlgebraicTopology`;
-Supplied by EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
+Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
 ReductiveGroups Layer 6 (radicals, semisimple groups and central isogenies);
 Mathlib `IsCoveringMap.existsUnique_continuousMap_lifts_of_range_le`;
 Tau Ceti `TauCeti.FundamentalGroup.prodMulEquiv`, `FundamentalGroup.cast_map_prod_mul` and
@@ -1160,8 +1164,8 @@ fibre/deck convention. Apply the arithmetic sequence. Source: [Harpaz–Wittenbe
 *Zéro-cycles sur les espaces homogènes*](https://arxiv.org/pdf/1802.09605v2), §5.1 and the proof of
 Proposition 5.1, pp. 18–19. *Needs:* EtaleCohomologyFoundations §F.0.A2 *The arithmetic fundamental-group sequence*,
 *Pointed finite étale covers of semisimple groups*; Supplied by
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
-ReductiveGroups Layer 6; ModularCurves Layer 0c (finite quotients and
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
+ReductiveGroups Layer 6; ModularCurves Layer 0.3 (finite quotients and
 torsors).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
@@ -1173,6 +1177,49 @@ The quotient calculation retains the shared fibre/deck convention.
 - For `G = SL₂` and `H = {±1}`, `V = PGL₂` and its geometric fundamental group is `C₂`.
 - `𝔾_m` is not semisimple and has geometric fundamental group `ẑ(1)`, so the semisimplicity
   hypothesis cannot be dropped.
+
+### IG.1.5 The tame specialization surjection
+
+**Tame specialization onto the tame group.** Let `R`, its residue characteristic exponent `p`,
+`X → Spec R`, `D = D₁ + ⋯ + D_m` (possibly empty) and `U = X ∖ D` be as in *Tame specialization
+with a relative boundary*, with geometric points `η̄` and `s̄` over the generic and closed points.
+In every relative dimension let `π₁^t(U_{s̄})` be the quotient of `π₁^ét(U_{s̄})` classifying the
+finite étale covers of `U_{s̄}` tamely ramified along `D_{s̄}`: at the generic point of each
+irreducible component of `D_{s̄}`, a discrete valuation of the function field of `X_{s̄}`, every
+point above it in the normalization of `X_{s̄}` in the cover has ramification index prime to `p`
+and separable residue field extension. These covers form a Galois subcategory, closed under
+fibre products, quotients and connected components, so the quotient exists; for a relative curve
+it is the tame group of §IG.1.2. Every such cover extends, uniquely up to unique isomorphism, to
+a finite étale cover of `U` tamely ramified along `D`, and restricting that extension to `U_{η̄}`
+defines the specialization homomorphism `sp^t : π₁^ét(U_{η̄}) → π₁^t(U_{s̄})`, well defined after
+a choice of transport between the two geometric points and up to the resulting inner
+automorphisms. Prove that `sp^t` is continuous and surjective; that its composite with
+`π₁^t(U_{s̄}) → π₁^{(p′)}(U_{s̄})` is the composite of `π₁^ét(U_{η̄}) → π₁^{(p′)}(U_{η̄})` with the
+prime-to-`p` identification of *Tame specialization with a relative boundary*; and that in residue
+characteristic zero (`p = 1`) it is that identification of the full groups. No injectivity is
+asserted when `p > 1`. *Proof sketch.* The extension of tame covers is the tame lifting theorem
+used in *Tame specialization with a relative boundary*; surjectivity amounts to the
+connectedness of the geometric generic fibre of the extension of every connected tame cover of
+`U_{s̄}`; on prime-to-`p` covers the construction is the identification of that unit. Sources:
+[SGA 1](https://arxiv.org/pdf/math/0206203v2), Exposé XIII, Theorem 2.4, pp. 282–285, Corollaries
+2.8 and 2.9, pp. 288–289, and §§2.10–2.12, pp. 289–292 (surjectivity in the proof of Corollary
+2.12, p. 291). *Needs:* *Tame and prime-to-`p`
+fundamental quotients*, *Finite étale covers over a henselian local base*, *Tame specialization
+with a relative boundary*; Supplied by EtaleCohomologyFoundations §F.0 /
+`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations Layer 3.
+Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
+locally Noetherian schemes or the componentwise groupoid.
+
+**Checks.**
+
+- In residue characteristic zero every finite cover is tame, so `π₁^t(U_{s̄}) = π₁^ét(U_{s̄})` and
+  `sp^t` is the isomorphism of *Tame specialization with a relative boundary*.
+- For an ordinary elliptic curve over the completion of `ℤ_p^{ur}` with `U = X`, the tame group of
+  the special fibre is its full fundamental group, and on maximal pro-`p` quotients `sp^t` is a
+  surjection `ℤ_p² → ℤ_p`, surjective but not injective.
+- The tame group can be larger than the prime-to-`p` quotient: the étale cyclic cover of degree
+  `p` of that ordinary special fibre is tame, lifts, and is detected by `sp^t` although the
+  prime-to-`p` identification does not see it.
 
 ### Examples
 
@@ -1627,7 +1674,7 @@ droite*](https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/pierre_debes
 (Hilbertian fields), for polynomial Hilbert subsets with regular coefficients and preserved
 degrees; [Harpaz–Wittenberg, *Zéro-cycles sur les espaces homogènes*](https://arxiv.org/pdf/1802.09605v2),
 §1.1 p.6, for Hilbert subsets at all scheme points. *Needs:* *A polynomial guard for regular
-specialization*; Supplied by EtaleCohomologyFoundations §F.0 /
+specialization*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory` (finite étale covers and their fibres);
 Mathlib `AlgebraicGeometry.Scheme.residueField`, `Scheme.fromSpecResidueField`, `CategoryTheory.Limits.pullback` (scheme points, residue fields, fibre products).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -1883,7 +1930,7 @@ infinitude and finite avoidance for this integral cover. Source:
 [Masser–Zannier](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n2-p07-s.pdf),
 Proof of Lemma 5.1, published p.659 (specialization through a finite Frattini quotient).
 *Needs:* *Hilbert subsets and Hilbertian fields*, *Hilbert irreducibility over number fields*;
-Layer IG.0 *Finite Galois algebras and torsors*; EtaleCohomologyFoundations §§F.0, F.0.A2
+Layer IG.0 *Finite Galois algebras and torsors*; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2
 (finite-cover classification and rational-point sections); ArithmeticGaloisRepresentations
 §6.4a, *Frattini detection of full profinite image*.
 
@@ -5033,8 +5080,10 @@ explicit hypothesis), the dictionary between rational points of marked Hurwitz s
 extensions of `𝔽_q(t)`, the lifting invariant of components with the Frobenius-fixed component
 formulas of Liu–Wood–Zureick-Brown, and Seguin's component monoid with its bounded cores. It closes
 with the labelled hyperelliptic family of Ellenberg–Venkatesh–Westerland §8.8, field patching over a
-complete discrete valuation ring with the patching of Galois algebras, and Abhyankar's conjecture for
-affine curves through the theorems of Serre, Raynaud and Harbater.
+complete discrete valuation ring with the patching of Galois algebras, Abhyankar's conjecture for
+affine curves through the theorems of Serre, Raynaud and Harbater, and the configuration spaces of
+an arbitrary topological space with the points of the configuration schemes of the affine line over
+every commutative ring.
 
 Conventions particular to this layer. Tuples are raw functions `Fin n → G`: product one, generation
 and membership in a class set `c` are separate conditions, and the exact subgroup `H` generated by a
@@ -5263,7 +5312,7 @@ unramified-infinity variants);
 PDF pp. 42–43 (the tangential construction only; no counting result of this withdrawn paper is
 used). *Needs:* Layer IG.1 *Tame and prime-to-`p` fundamental quotients*,
 Layer IG.1 *Tame tangential fibres at a boundary point*; Supplied by
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`,
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`,
 SchemeAndStackFoundations Layer 3, BelyiMaps Layer 12, BelyiMaps Layer 13.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
@@ -5616,13 +5665,13 @@ characteristic-zero fraction field, proper smooth `X`, relative normal-crossings
 replaced by an arbitrary degenerating family.
 *Needs:* *A normal-crossings configuration compactification*,
 Layer IG.1 *Tame and prime-to-`p` fundamental quotients*; Supplied by
-EtaleCohomologyFoundations §F.2 / `VanishingCycles.properBaseChange`,
-Supplied by EtaleCohomologyFoundations §F.2 / `VanishingCycles.localAcyclicity`, Supplied by
+EtaleCohomologyFoundations §§F.2.1–F.2.7 / `VanishingCycles.properBaseChange`,
+Supplied by EtaleCohomologyFoundations §§F.2.1–F.2.7 / `VanishingCycles.localAcyclicity`, Supplied by
 EtaleCohomologyFoundations §F.3 / `VanishingCycles.lisseDirectImageTransport`, Supplied by
 EtaleCohomologyFoundations §0.8 / `ClassicalAlgebraic.properSupports`; Supplied by
-EtaleCohomologyFoundations §F.2 / `VanishingCycles.etaleCompactSupports`, Supplied by
+EtaleCohomologyFoundations §§F.2.1–F.2.7 / `VanishingCycles.etaleCompactSupports`, Supplied by
 EtaleCohomologyFoundations §0.7 / `ClassicalAlgebraic.supportLocalization`,
-Supplied by EtaleCohomologyFoundations §F.2 / `VanishingCycles.compactSupportCohomology`;
+Supplied by EtaleCohomologyFoundations §§F.2.1–F.2.7 / `VanishingCycles.compactSupportCohomology`;
 Supplied by EtaleCohomologyFoundations §F.3 / `VanishingCycles.compactSupportFiniteness`,
 EtaleCohomologyFoundations §§F.5–F.6 /
 `VanishingCycles.etaleVerdierDuality`, `VanishingCycles.smoothPurity`, SchemeAndStackFoundations Layer 2.
@@ -5670,7 +5719,7 @@ under extension of algebraically closed fields, and applies the Artin comparison
 fibre; and, since `ℓ ∤ n!`, takes `S_n`-invariants, which is exact and computes the cohomology of
 the unordered space by transfer. *Needs:* *Tame cohomological specialization with symmetry*,
 *A normal-crossings configuration compactification*, *Analytic and topological Hurwitz comparison*,
-*Arithmetic Hurwitz stacks and schemes*; Supplied by EtaleCohomologyFoundations §F.2 /
+*Arithmetic Hurwitz stacks and schemes*; Supplied by EtaleCohomologyFoundations §§F.2.1–F.2.7 /
 `VanishingCycles.smoothBaseChange`, Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.lisseDirectImageTransport`,
 Supplied by ComplexComparisonPartII §C6.3 / `artinComparison`, SchemeAndStackFoundations Layer 2.
@@ -5718,12 +5767,12 @@ end of the proof of Proposition 7.8, published p. 770 (rational rank against the
 [Liu–Wood–Zureick-Brown](https://arxiv.org/pdf/1907.05002v2), proof of Lemma 10.3, PDF p. 46
 (compactly supported dimensions of components). *Needs:* *Fixed-degree Hurwitz mod-`ℓ` comparison*,
 *Tame cohomological specialization with symmetry*; Supplied by EtaleCohomologyFoundations
-§F.4 / `VanishingCycles.normalizedAdicSystems`,
-Supplied by EtaleCohomologyFoundations §F.4 / `VanishingCycles.classicalAdicRealization`,
-Supplied by EtaleCohomologyFoundations §F.4 / `VanishingCycles.adicFiniteness`, Supplied by
-EtaleCohomologyFoundations §F.4 / `VanishingCycles.rationalAdicRealization`,
+§§F.4.0–F.4.6 / `VanishingCycles.normalizedAdicSystems`,
+Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.classicalAdicRealization`,
+Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.adicFiniteness`, Supplied by
+EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.rationalAdicRealization`,
 EnhancedDerivedSheaves §§0.1–0.3 /
-`ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements`, `ClassicalDerived.inverseLimits`, Supplied by EtaleCohomologyFoundations §F.2 /
+`ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements`, `ClassicalDerived.inverseLimits`, Supplied by EtaleCohomologyFoundations §§F.2.1–F.2.7 /
 `VanishingCycles.compactSupportCohomology`; Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.compactSupportFiniteness`, Supplied by ComplexComparisonPartII §C6.3 /
 `artinComparison`,
@@ -5782,7 +5831,7 @@ this roadmap as an explicit hypothesis of *Fixed-degree uniform Hurwitz point es
 Source for that hypothesis: [Deligne, *La conjecture de Weil.
 II*](http://www.numdam.org/item/PMIHES_1980__52__137_0/), Corollaire (3.3.4), p. 206.
 *Needs:* *Arithmetic Hurwitz stacks and schemes*, *Coefficient towers and rational Betti dimensions*;
-Supplied by EtaleCohomologyFoundations §F.2 / `VanishingCycles.compactSupportCohomology`;
+Supplied by EtaleCohomologyFoundations §§F.2.1–F.2.7 / `VanishingCycles.compactSupportCohomology`;
 Supplied by EtaleCohomologyFoundations §F.3 / `VanishingCycles.compactSupportFiniteness`,
 Supplied by EtaleCohomologyFoundations §F.10.1 / `VanishingCycles.frobeniusFixedPoints`,
 `VanishingCycles.frobeniusCohomology`, EtaleCohomologyFoundations §§F.5–F.6 /
@@ -5833,7 +5882,7 @@ and of the chosen component
 and its proof, published pp. 404–406). *Needs:*
 *Finite Hurwitz cohomology and the trace formula*,
 *Coefficient towers and rational Betti dimensions*, *Arithmetic Hurwitz stacks and schemes*,
-*Component bound from finite étale degree*; Supplied by EtaleCohomologyFoundations §F.4 /
+*Component bound from finite étale degree*; Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 /
 `VanishingCycles.rationalAdicRealization`, Supplied by EtaleCohomologyFoundations §F.10.1 /
 `VanishingCycles.frobeniusFixedPoints`;
 §IG.0.T4 *Constant-sheaf point count for every finite extension*; the stated weight bound as a hypothesis.
@@ -6218,7 +6267,7 @@ irreducibility of connected normal covers, checked on an atlas. These facts are 
 [Ellenberg–Venkatesh–Westerland](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p01-p.pdf),
 §8.8, published pp. 778–779; the finite-cover proofs are given here, independently of any statement
 about Jacobians of nodal curves. *Needs:* *The lifted affine coordinate group*,
-*The labelled hyperelliptic quotient family*; Supplied by EtaleCohomologyFoundations §F.0 /
+*The labelled hyperelliptic quotient family*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`,
 SchemeAndStackFoundations §§1.14 and 1.19–1.21 (stabilizers, Deligne–Mumford stacks and their atlases, quotient stacks), SchemeAndStackFoundations §4.15 (the compact-type locus).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -6421,7 +6470,7 @@ fibre is constructible and contains the generic point, so it contains a dense op
 and 3.13, PDF pp. 11–13 (specialization of `t`); [EGA IV₃](https://www.numdam.org/item/PMIHES_1966__28__5_0/),
 Théorème (8.8.2) (descent of finitely presented objects to a finitely generated subalgebra) and
 Théorème (9.7.7) (constructibility of geometric connectedness of fibres). *Needs:* Layer IG.0 *Finite
-Galois algebras and torsors*; Supplied by EtaleCohomologyFoundations §F.0 /
+Galois algebras and torsors*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations §§0.8 and 0.9 (limits,
 spreading out and constructibility of geometric connectedness).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
@@ -6481,12 +6530,12 @@ Séminaire Bourbaki exp. 286, n° 1 with Proposition 1 (the Swan module), pp. 13
 perfect residue field covers the algebraically closed `k`); AlgebraicCurves §§8.6, 8.7 and 8.9 (*Galois II*:
 lower ramification groups `G_i(P′∣P)` of places and Hilbert's different formula, with no
 finiteness or perfectness of the residue field, and the completion bridge to the local lower
-groups); Supplied by EtaleCohomologyFoundations §F.0 /
+groups); Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.affineArtinVanishing` (affine geometric prime-to-characteristic torsion); Supplied
 by EtaleCohomologyFoundations §0.8 / `ClassicalAlgebraic.properSupports`; Supplied by
 EtaleCohomologyFoundations §0.7 / `ClassicalAlgebraic.supportLocalization`; Supplied by
-EtaleCohomologyFoundations §F.2 / `VanishingCycles.etaleCompactSupports`,
+EtaleCohomologyFoundations §§F.2.1–F.2.7 / `VanishingCycles.etaleCompactSupports`,
 `VanishingCycles.compactSupportCohomology`; Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.compactSupportFiniteness`; §IG.0.T1 / `VanishingCycles.curveEndomorphismTrace` (fixed points of curve endomorphisms);
 SchemeAndStackFoundations Layer 3 (curves and the Hurwitz formula).
@@ -6550,7 +6599,7 @@ sketch and Corollary 3.7, PDF pp. 10–11 (Serre's theorem), whose sketch prints
 [Stacks, Lemma 59.63.1 (0A3K)](https://stacks.math.columbia.edu/tag/0A3K) and
 [Lemma 59.69.3 (03RR)](https://stacks.math.columbia.edu/tag/03RR) (degree-two vanishing on affine
 curves). *Needs:* *Euler characteristic of `ℓ`-torsion local systems on affine curves*; Layer IG.1
-*Tame and prime-to-`p` fundamental quotients*; Supplied by EtaleCohomologyFoundations §F.0 /
+*Tame and prime-to-`p` fundamental quotients*; Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 /
 `VanishingCycles.finiteEtaleGaloisCategory`; ArithmeticGaloisRepresentations
 §3.4 (Swan conductors under tame base change, over the perfect residue field `k`);
 ProfiniteCohomology Layers 1, 5 and 10
@@ -6682,7 +6731,7 @@ Exposé XIII, Corollary 2.12, p. 290. *Needs:* *Harbater's theorem for the punct
 theorem for the affine line*, *Patching covers with a fixed branch divisor*,
 *Specialization of covers from `k((t))` to `k`*, *Field patching for curves over a complete DVR*,
 Layer IG.1 *Tame and prime-to-`p` fundamental quotients*; Supplied by
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -6702,6 +6751,62 @@ prime-power order for the characteristic prime.
 - For a curve of genus `g` minus `r ≥ 1` points, `G/p(G)` needs at most `2g + r − 1` generators.
 - `r ≥ 1` cannot be dropped: `P¹` has no nontrivial connected finite étale cover, although `ℤ/p` is
   quasi-`p`.
+
+### IG.5.9 Configuration carriers over arbitrary spaces and rings
+
+**Configurations in an arbitrary space.** For every topological space `T`, with no separation
+hypothesis, and every `n ≥ 0`, let `PConf_n(T)` be the subspace of `T^n` of injective maps
+`Fin n → T`, let `S_n` act on it on the left by `(σ · x)(i) = x(σ⁻¹(i))`, and let
+`Conf_n(T) = PConf_n(T)/S_n` with the quotient topology. For Hausdorff `T` these are the spaces of
+§IG.5.1 with the same topologies and action. Prove that the action is free and by homeomorphisms;
+that the projection `PConf_n(T) → Conf_n(T)` is continuous and open and identifies exactly the
+`S_n`-orbits; that two ordered configurations are equal iff their coordinates are, and two
+unordered ones iff their tuples differ by a permutation; and embedding functoriality: a
+continuous injective map `f : T → T′` induces the continuous `S_n`-equivariant map
+`PConf_n(f) : x ↦ f ∘ x` and a continuous map `Conf_n(f)` commuting with the projections, with
+identity and composition laws; if `f` is a topological embedding so is `PConf_n(f)`, and if `f`
+is an open embedding so are `PConf_n(f)` and `Conf_n(f)`. The covering theorem of §IG.5.1 keeps
+its Hausdorff hypothesis. *Proof sketch.* The carriers are Mathlib's subtype, product and orbit
+quotient topologies; a quotient map by a group action is open; an open embedding carries
+saturated open sets to saturated open sets. *Needs:* §IG.5.1; Mathlib `MulAction.orbitRel`,
+`Topology.IsEmbedding`, `Topology.IsOpenEmbedding`.
+
+**Checks.**
+
+- `PConf_0(T)` and `Conf_0(T)` are one point for every `T`, including `T = ∅`; `PConf_1(T)` and
+  `Conf_1(T)` are homeomorphic to `T`; for a one-point `T`, `PConf_2(T)` and `Conf_2(T)` are empty.
+- Hausdorffness is needed for the covering theorem only: for the indiscrete two-point space `T`,
+  `PConf_2(T)` is an indiscrete two-point space and `Conf_2(T)` a point; the action is free, but
+  the projection is not a covering map, since its fibre is not discrete.
+- `(σ · (τ · x))(i) = x(τ⁻¹(σ⁻¹(i))) = ((στ) · x)(i)`, so the action is a left action; the
+  formula `x(σ(i))` defines a right action.
+
+**Monic polynomials over every ring.** For every commutative ring `R`, including the zero ring,
+and every `n ≥ 0`, a monic polynomial of formal degree `n` is its coefficient tuple
+`c = (c_0, …, c_{n−1}) ∈ R^n`, standing for `X^n + c_{n−1}X^{n−1} + ⋯ + c_0`; the formal degree is
+carried by the tuple and not read off the polynomial, so the description is natural in `R` and
+remains valid over the zero ring, where `R^n` is one point. Let `disc_n ∈ ℤ[c_0, …, c_{n−1}]` be
+the discriminant (Mathlib `Polynomial.discr`) of the universal monic polynomial of degree `n`
+over `ℤ[c_0, …, c_{n−1}]`, and let `e : R^n → R^n` send `x` to the coefficient tuple of
+`∏_i (X − x_i)`, so `c_{n−k} = (−1)^k e_k(x)`. Then `PConf_n(A¹)(R)` is the set of `x ∈ R^n` with
+`x_i − x_j ∈ Rˣ` for all `i ≠ j`, with the left action `(σ · x)(i) = x(σ⁻¹(i))`;
+`Conf_n(A¹)(R)` is the set of `c ∈ R^n` with `disc_n(c) ∈ Rˣ`; and `e` is `S_n`-invariant,
+natural in `R`, and maps `PConf_n(A¹)(R)` into `Conf_n(A¹)(R)` because
+`disc_n(e(x)) = ∏_(i<j) (x_i − x_j)²` in `ℤ[x_1, …, x_n]`. These are the functors of points of the
+schemes of §IG.5.1, whose torsor and complex comparison theorems are unchanged. *Proof sketch.*
+Evaluate the universal identities over `ℤ[x_1, …, x_n]` along every ring map. *Needs:* §IG.5.1;
+Mathlib `Polynomial.discr`, `MvPolynomial.esymm`.
+
+**Checks.**
+
+- Over `ℤ`, `(0, 2)` is not a point of `PConf_2(A¹)`, and `e(0, 2)` is the tuple of `X² − 2X`, with
+  discriminant `4`, not a unit.
+- Over `𝔽₂`, `X² + X` has discriminant `1` and roots `0, 1` with unit difference, although
+  `2! = 0`.
+- Over the zero ring every element is a unit, so `PConf_n(A¹)` and `Conf_n(A¹)` each have one
+  point for every `n`, the tuple keeping the formal degree `n`; the polynomial itself is `0`, of
+  natural degree `0`, so reading the degree off the polynomial would lose `n`.
+- `disc_0 = disc_1 = 1`: `Conf_0(A¹)(R)` is a point and `Conf_1(A¹)(R) = R` for every `R`.
 
 ### Examples
 
@@ -7006,7 +7111,7 @@ Theory*,
 of Theorem 8.1.1). *Needs:*
 Layer IG.1 *Tame tangential fibres at a boundary point*,
 Layer IG.3 *Tate-twisted arithmetic lifting invariants*; Supplied by
-EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`,
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`,
 BelyiMaps milestones 2.4, 6.3, 8.6 and 9.8, BelyiMaps Layer 12, BelyiMaps Layer 13.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
@@ -7166,6 +7271,8 @@ irreducibility (Layer IG.2) is used by arithmetic dynamics (ArithmeticDynamics),
 integral thin-set count of Layer IG.2 by the sieve roadmaps; the finite Hurwitz cohomology and trace
 statements of Layers IG.0 and IG.5 by the roadmap on weights; and the lifting invariants and Hurwitz component counts of Layers
 IG.3–IG.5 by arithmetic statistics (Cohen–Lenstra and nonabelian Cohen–Lenstra heuristics).
+AlgebraicTopologyPartII uses the configuration carriers of §IG.5.9, and
+MappingClassGroupsAndCanonicalRepresentations the tame specialization surjection of §IG.1.5.
 
 ## Existing formalizations outside Tau Ceti
 

@@ -60,8 +60,9 @@ def weightVector (p : StdSimplex ℝ≥0 ι) : EuclideanSpace ℝ ι :=
   (EuclideanSpace.equiv ι ℝ).symm fun c => (p.weights c : ℝ)
 
 /-- Conventions. The Dirichlet mixture of i.i.d. categorical draws: draw `x` from
-`dirichletMeasure a`, then draw i.i.d. colours with law `categoricalMeasure x`. Off the simplex,
-a null set for `dirichletMeasure a`, the cell weights are those of the point `p₀`. -/
+`dirichletMeasure a`, then draw i.i.d. colours with law `categoricalMeasure x`. Where the weights
+`(x c).toNNReal` do not sum to `1` (only off the simplex, a null set for `dirichletMeasure a`), the
+cell weights are those of the point `p₀`. -/
 def polyaUrnLaw (p₀ : StdSimplex ℝ≥0 ι) (a : ι → ℝ) : Measure (ℕ → ι) :=
   (dirichletMeasure a).bind fun x =>
     Measure.infinitePi fun _ : ℕ => categoricalMeasure

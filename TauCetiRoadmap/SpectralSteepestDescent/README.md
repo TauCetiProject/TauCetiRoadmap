@@ -61,7 +61,7 @@ under `A, B ↦ W ∘ A ∘ V` for linear isometric equivalences `W`, `V`, and
 - Over `ℂ`, `⟪A, i • A⟫ = 0`; a pairing without `re` would give `i ‖A‖_F²`.
 - On `ℝ²`, for `D = e₁e₂ᵀ` and `A = 2e₁e₂ᵀ`, `⟪D, A⟫ = 2`, while `⟪Dᵀ, A⟫ = 0`.
 
-*Needs:* MAJ-B30 to MAJ-B37 (`frobenius`).
+*Needs:* Majorization §2.5 (`frobenius`).
 
 ### 1.2 Operator–nuclear duality
 
@@ -93,7 +93,7 @@ maximizer; the description of all maximizers is proved here.)
 - `A = [[0, 2], [0, 0]]`: the maximizers are exactly `U_A + t e₂e₁ᵀ` with `|t| ≤ 1`, where
   `U_A = [[0, 1], [0, 0]]`.
 
-*Needs:* 1.1, PD-B11 to PD-B16, MAJ-A28, MAJ-B37.
+*Needs:* 1.1, PD-B11 to PD-B16, Majorization §1.4, Majorization §2.5.
 
 ### 1.3 Polar factor API
 
@@ -123,7 +123,7 @@ maximizer; the description of all maximizers is proved here.)
 - `A = 0`: `U_A = 0`, which is not an isometric embedding; every isometry `W : E →ₗᵢ[𝕜] F`
   agrees with it on `(ker A)ᗮ = ⊥`.
 
-*Needs:* PD-B11 to PD-B16, PD-C28, MAJ-B37.
+*Needs:* PD-B11 to PD-B16, PD-C28, Majorization §2.5.
 
 ### 1.4 The Shampoo identity
 
@@ -186,7 +186,7 @@ eigenvalue is `σᵢ(A)` and its `i`-th smallest `−σᵢ(A)` for `i < min(finr
 - Lidskii with `S = diag(2, 0)`, `T = diag(0, 1)` and `J = {1}, {2}, {1, 2}`: `1 ≤ 2`,
   `0 ≤ 2`, `1 ≤ 1`.
 
-*Needs:* PD-A52, `LinearMap.hermitianDilation`, MAJ-A26, MAJ-B21.
+*Needs:* PD-A52, `LinearMap.hermitianDilation`, Majorization §1.4, Majorization §2.2.
 
 ### 2.2 The Fan–Hoffman theorem
 
@@ -211,7 +211,7 @@ is proved here by the same argument.)
   `‖A − U_A‖_op = 1 ≤ √(5 − 4 cos θ) = ‖A − Q‖_op ≤ 3 = ‖A + U_A‖_op`.
 - `A = 0`: every isometry `W` qualifies, and all three terms equal `N` of an isometry.
 
-*Needs:* 1.3, 2.1, MAJ-A31, MAJ-B21.
+*Needs:* 1.3, 2.1, Majorization §1.4, Majorization §2.2.
 
 ### 2.3 The nearest isometric embedding in Frobenius norm
 
@@ -262,7 +262,7 @@ coefficients. The cubic, quintic and Muon steps are instances. Give the three-te
 - `oddScalar cubicCoeffs (1/2) = 11/16`.
 - `muonDirection k 0 = 0`, and `muonDirection k (t • A) = muonDirection k A` for real `t > 0`.
 
-*Needs:* Mathlib `LinearMap.adjoint`; MAJ-B30 to MAJ-B37 (`frobenius`) for `muonDirection`.
+*Needs:* Mathlib `LinearMap.adjoint`; Majorization §2.5 (`frobenius`) for `muonDirection`.
 
 ### 3.2 Spectral form
 
