@@ -77,7 +77,7 @@ section), and a single labeled statement, cited as `§3.2.2`, is one target.
   endofunctors `Lfun`, `Rfun` of `Arrow C`, the copoint `ε : Lfun ⟶ 𝟭` and the point `η : 𝟭 ⟶ Rfun`
   are those of WeakFactorizationSystems §3.1.1: `Lfun f = i_f`, `Rfun f = p_f`, `ε_f = (𝟙, p_f)`,
   `η_f = (i_f, 𝟙)`. Bourke–Garner write `Ef` for `Z f`.
-- **Algebraic weak factorization systems.** An AWFS on `C` (§2.1.1) is a functorial factorization,
+- **Algebraic weak factorization systems.** An AWFS on `C` (§2.1.2) is a functorial factorization,
   a comonad `L` whose underlying copointed endofunctor is `(Lfun, ε)` and a monad `R` whose
   underlying pointed endofunctor is `(Rfun, η)`, such that the canonical transformation
   `Rfun ⋙ Lfun ⟶ Lfun ⋙ Rfun` is a distributive law. The middle components of its comultiplication
@@ -213,9 +213,11 @@ Mathlib.
 
 ## Layer 2: Coalgebras, algebras and lifting operations
 
+<a id="21-the-data-of-an-algebraic-weak-factorization-system"></a>
+
 ### 2.1 Algebraic weak factorization systems
 
-**2.1.1.** Define an algebraic weak factorization system on `C`: a functorial factorization, a
+**2.1.2.** Define an algebraic weak factorization system on `C`: a functorial factorization, a
 comonad structure on `(Lfun, ε)` and a monad structure on `(Rfun, η)` such that the canonical
 natural transformation `Rfun ⋙ Lfun ⟶ Lfun ⋙ Rfun`, whose component `Lfun (Rfun f) ⟶ Rfun (Lfun f)`
 is the square formed by the middle maps `δ'_f : Z f ⟶ Z (i_f)` of the comultiplication and `μ'_f : Z
@@ -226,29 +228,29 @@ is the square formed by the middle maps `δ'_f : Z f ⟶ Z (i_f)` of the comulti
 
 *Needs:* WeakFactorizationSystems §3.1.1.
 
-**2.1.2.** Prove: for an AWFS, the comonad `L` is over the domain and the monad `R` is over the
+**2.1.1.** Prove: for an AWFS, the comonad `L` is over the domain and the monad `R` is over the
 codomain (§1.2.1): the comultiplication has identity domain components and the multiplication
 identity codomain components, so that the data beyond the functorial factorization are the middle
 components `δ'_f : Z f ⟶ Z (i_f)` and `μ'_f : Z (p_f) ⟶ Z f`; and an AWFS is determined by its
 functorial factorization together with these two families. (BG, §2.2, (2.2).)
 
-*Needs:* §1.2.1, §2.1.1.
+*Needs:* §1.2.1, §2.1.2.
 
 **2.1.3.** Prove: for an AWFS, the class of retracts of maps admitting a coalgebra structure for the
 comonad `L` and the class of retracts of maps admitting an algebra structure for the monad `R` form
 a weak factorization system, realized by the given factorization: the *underlying weak factorization
-system*. (BG, §2.4; GKR, Lemma 3.3, p. 11.)
+system*. (BG, §2.6; GKR, Lemma 3.3, p. 11.)
 
 *Proof route.* A coalgebra for the comonad is in particular one for the copointed endofunctor, and
 `Lfun f` carries the cofree coalgebra structure; dually for `Rfun f`. Apply WeakFactorizationSystems
 §3.1.2.
 
-*Needs:* §2.1.1; WeakFactorizationSystems §3.1.2.
+*Needs:* §2.1.2; WeakFactorizationSystems §3.1.2.
 
 **2.1.4.** Define an *accessible* AWFS: `C` is locally presentable and the middle-object functor `Z`
 is accessible (in `Suggested.lean`, `AlgebraicWFS.IsAccessible`). (BG, §4.5; GKR, p. 11.)
 
-*Needs:* §2.1.1.
+*Needs:* §2.1.2.
 
 ### 2.2 Coalgebras, algebras and the canonical lifting
 
@@ -258,7 +260,7 @@ and `Monad.Algebra R`, with their forgetful functors to `Arrow C`. An `R`-algebr
 object `X` *algebraically fibrant* when it carries an `R`-algebra structure on `X ⟶ ⊤_ C` and
 *algebraically cofibrant* when `⊥_ C ⟶ X` carries an `L`-coalgebra structure. (BG, §2.3.)
 
-*Needs:* §2.1.1.
+*Needs:* §2.1.2.
 
 **2.2.2.** Define the canonical lifting `Φ`: for an `L`-coalgebra `(f, s)` and an `R`-algebra `(g, p)`
 with `s : f.right ⟶ Z f` and `p : Z g ⟶ g.left`, and a square `(u, v) : f ⟶ g`, the filler
@@ -355,7 +357,7 @@ algebra structures on identities. Dually for `L-ℂoalg`. (BG, §2.8, (2.10); GK
 unique algebra; associativity and units hold because the comparison functor of §2.3.2 is injective on
 objects.
 
-*Needs:* §1.2.2, §2.1.2, §2.3.2, §3.1.1.
+*Needs:* §1.2.2, §2.1.1, §2.3.2, §3.1.1.
 
 **3.1.3.** Prove: `R-𝔸lg` is right-connected and `L-ℂoalg` is left-connected; and
 `(𝟙, μ'_f) : L(R f) ∘ L f ⟶ L f` is a cell of `L-ℂoalg` and `(δ'_f, 𝟙) : R f ⟶ R f ∘ R(L f)` is a
@@ -441,7 +443,7 @@ with a natural family `α_f : Z' (F f) ⟶ F (Z f)` such that `i'_{F f} ≫ α_f
 lax morphisms `(F, α)` and `(G, β)`, satisfying `α_f ≫ γ_{Z f} = Z'(γ_A, γ_B) ≫ β_f` for
 `f : A ⟶ B`. Define *oplax morphisms* dually, with `α_f : F (Z f) ⟶ Z' (F f)`. (BG, §2.9.)
 
-*Needs:* §2.1.1, §4.1.1.
+*Needs:* §2.1.2, §4.1.1.
 
 **4.2.2.** Construct the strict 2-categories `AWFS_lax` and `AWFS_oplax`, as Mathlib `Bicategory`
 instances with `Bicategory.Strict`, whose objects bundle a category and an AWFS on it. (BG, §2.9.)
@@ -734,6 +736,8 @@ comonad `L` is an accessible functor of `Arrow C`; the monad `R` is an accessibl
 
 *Needs:* §7.1.1; AccessibleLimits §5.1.3, §6.1.1, §7.1.3.
 
+<a id="72-projective-and-injective-liftings"></a>
+
 ### 7.2 Projective and injective liftings along adjoints
 
 **7.2.1.** Define, for `F : C ⥤ D` and an AWFS on `D`, the *projective lifting* along `F` as the AWFS
@@ -746,10 +750,10 @@ right adjoint and `AWFS_oplax`. (BG, §4.5, (4.5), (4.6); GKR, Def. 3.7, p. 12.)
 
 *Needs:* §1.1.3, §3.2.2, §4.4.2; Tau Ceti `StrictDoubleCategory.comap`.
 
-**7.2.2.** Prove: for an accessible AWFS on a locally presentable category `D` and a locally
+**7.2.3.** Prove: for an accessible AWFS on a locally presentable category `D` and a locally
 presentable category `C`, the projective lifting along every right adjoint `C ⥤ D` exists and is
 accessible, and the injective lifting along every left adjoint `C ⥤ D` exists and is accessible.
-(BG, Prop 13; GKR, Prop. 3.9, pp. 12–13.)
+(BG, Prop 13; GKR, Prop. 3.9, p. 13.)
 
 *Proof route.* BG's. For a right adjoint `F`, the vertical functor of the pullback is the projection
 to `Arrow C` of the strict pullback of the forgetful functor `R-Alg ⥤ Arrow D` along `F.mapArrow`.
@@ -763,9 +767,9 @@ accessible functors, and so is its middle-object functor. For a left adjoint `F`
 with `L-Coalg`, whose forgetful functor creates colimits: the pullback is accessible and cocomplete,
 and its projection preserves colimits, so it has a right adjoint.
 
-*Needs:* §7.1.2, §7.2.1; AccessibleLimits §3.2.2, §6.1.1, §7.1.2, §7.1.3.
+*Needs:* §7.1.2, §7.2.1; AccessibleLimits §3.2.2, §5.1.3, §6.1.1, §7.1.2, §7.1.3.
 
-**7.2.3.** Prove: for `D` locally presentable, an accessible monad `T` on `D` and an accessible AWFS
+**7.2.2.** Prove: for `D` locally presentable, an accessible monad `T` on `D` and an accessible AWFS
 on `D`, the projective lifting along the forgetful functor `T-Alg ⥤ D` exists and is accessible.
 Construct the pointwise AWFS on `S ⥤ C` for a discrete category `S`, and prove that it is accessible
 when `S` is small, `C` is locally presentable and the given AWFS is accessible. Deduce, for an
@@ -775,13 +779,13 @@ objects of `I`. Prove that the projective lifting along `Over.forget X` exists f
 slice AWFS). (BG, Prop 14 and §4.5. Bourke–Garner prove the projective statements over cocomplete
 bases, using Kelly's coproducts of accessible monads; their injective diagram construction already
 assumes local presentability. Here the statements over locally presentable bases follow from
-§7.2.2.)
+§7.2.3.)
 
 *Proof route.* `T-Alg` is locally presentable and its forgetful functor is a right adjoint, and
 restriction to the objects of `I` is both a left and a right adjoint between locally presentable
-categories, so §7.2.2 applies. For the slice, the left adjoint required by §7.2.1 is explicit.
+categories, so §7.2.3 applies. For the slice, the left adjoint required by §7.2.1 is explicit.
 
-*Needs:* §7.1.1, §7.2.1, §7.2.2; AccessibleLimits §5.1.3, §6.1.1, §7.1.3, §7.1.4.
+*Needs:* §7.1.1, §7.2.1, §7.2.3; AccessibleLimits §5.1.3, §6.1.1, §7.1.3, §7.1.4.
 
 ### 7.3 The characterization
 
@@ -848,11 +852,16 @@ its underlying weak factorization system (§2.1.3).
 factorization system whose double category of coalgebras is that of cloven left maps
 (WeakFactorizationSystems §3.3.1), respectively whose double category of algebras is that of cloven
 right maps. For the first, the underlying weak factorization system of its injective lifting along
-a left adjoint (§7.2.2) is the left-lifted weak factorization system; for the second, the underlying
+a left adjoint (§7.2.3) is the left-lifted weak factorization system; for the second, the underlying
 weak factorization system of its projective lifting along a right adjoint is the right-lifted weak
-factorization system (WeakFactorizationSystems §4.2.3). (GKR, Props 4.1, 4.2, 4.5, pp. 16–18.)
+factorization system (WeakFactorizationSystems §4.2.3). Here the vertical composition of cloven left
+maps is defined from the given AWFS: a cloven left structure on `f` is the same as a lifting
+operation of `f` against the `R`-algebras, natural in maps of algebras, and two such operations
+compose by lifting first against `f` and then against `g`, as in the composite of §3.1.2; dually for
+cloven right maps and the `L`-coalgebras. (GKR, Props 4.1, 4.2, 4.5, pp. 16–18; the composition law
+is Prop. 4.2, p. 16.)
 
-*Needs:* §3.2.2, §7.2.2; WeakFactorizationSystems §3.3.2, §4.2.3.
+*Needs:* §2.1.3, §3.1.2, §3.2.2, §7.2.3; WeakFactorizationSystems §3.3.1, §3.3.2, §4.2.3.
 
 **Checks.**
 
@@ -867,7 +876,7 @@ factorization system (WeakFactorizationSystems §4.2.3). (GKR, Props 4.1, 4.2, 4
   ⟶ M` admits a coalgebra structure exactly when `M` is free, and `V M` is free only when it is
   zero. So `0 ⟶ ℤ/6` is not a retract of a map sent by `V` to a coalgebra, while `V(ℤ/6) = ℤ/2` is
   projective, so `0 ⟶ ℤ/6` is in the left-lifted left class. The underlying weak factorization
-  system of the injective lifting of §7.2.2 is therefore in general smaller than the left-lifted
+  system of the injective lifting of §7.2.3 is therefore in general smaller than the left-lifted
   weak factorization system, which is why §7.4.2 passes to cloven maps. (GKR, Ex. 3.14, pp. 14–15.)
 - Sets with an action of the monoid `{1, e}`, `e² = e`, with the weak factorization system generated
   by `∅ ⟶ M`, and `V` the trivial-action functor from sets: every `∅ ⟶ X` is in the left-lifted left
