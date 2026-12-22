@@ -760,8 +760,10 @@ A nonzero `α` has nonzero norm, which gives (a). For (b), the `d` kernels are d
 `p`, there are no others and each has `e = f = 1`, so `p𝓞_K` is their product. For distinct `p` these ideals are coprime, so
 `α ∈ P𝓞_K`. Write `α = Pγ` with `γ ∈ 𝓞_K`. If `γ ≠ 0` some conjugate of `γ` has absolute value at least 1, so some conjugate of `α` has
 absolute value at least `P > B`. Apply (b) to `α − β` for (c) and to `Dx` for (d). For (e), the reduction of `f` is separable, so `p` does not
-divide the discriminant of `f`, nor the index of `ℤ[θ]` in `𝓞_K`; hence `ℤ[θ]` and `𝓞_K` have the same localization at `p`, and homomorphisms from
-`ℤ[θ]` to `𝔽_p` are roots of `f`. A polynomial of degree less than `d` over `𝔽_p` with `d` distinct roots is zero. Finally `f(a) ≡ 0` and
+divide the discriminant `Δ` of `f`. As `Δ` is the discriminant of the basis `1, θ, …, θ^{d−1}`, one has `Δ𝓞_K ⊆ ℤ[θ]`. So `Δ` lies in the conductor of
+`ℤ[θ]`, and the exponent of `θ`, the positive generator of the intersection of the conductor with `ℤ`, divides `Δ`. Hence `p` does not divide the exponent, which is
+the hypothesis of Mathlib's Kummer–Dedekind results. So `ℤ[θ]` and `𝓞_K` have the same localization at `p`, and homomorphisms from `ℤ[θ]` to `𝔽_p` are
+roots of `f`. A polynomial of degree less than `d` over `𝔽_p` with `d` distinct roots is zero. Finally `f(a) ≡ 0` and
 `f′(a) ≢ 0` modulo `p`, and `σ_a(θ) ≡ a`.
 
 **Checks.**
@@ -774,16 +776,19 @@ divide the discriminant of `f`, nor the index of `ℤ[θ]` in `𝓞_K`; hence `�
 - For `K = ℚ`, (c) says that an integer of absolute value at most `B` is determined by its residue modulo `P > 2B`.
 - In `ℚ(√3)` the prime 3 has one homomorphism to `𝔽_3`. It kills `√3`, which is not in `3𝓞_K`. A prime with fewer than `d` homomorphisms is not allowed in `S`.
 
-*Needs:* §0.6; Mathlib `NumberField.house`; Mathlib `NumberField.Embeddings`; Mathlib `Ideal.absNorm_dvd_norm_of_mem`; Mathlib `Algebra.norm_eq_prod_embeddings`; Mathlib `Polynomial.discr`; Mathlib `Ideal.primesOver`.
+([J. S. Milne](https://www.jmilne.org/math/CourseNotes/ANT.pdf), Proposition 4.1(c) and Proposition 4.2(a), p. 69, for the norm of a principal ideal;
+Theorem 3.34, p. 59, for `Σ e f = d`; Theorem 3.41, p. 62, with Remark 3.43, p. 63, for the primes above `p` from the factorization of `f` modulo `p`.)
+
+*Needs:* §0.6; Mathlib `NumberField.house`; Mathlib `NumberField.exists_conjugate_one_le_norm`; Mathlib `NumberField.Embeddings`; Mathlib `Ideal.absNorm_dvd_norm_of_mem`; Mathlib `Algebra.norm_eq_prod_embeddings`; Mathlib `Polynomial.discr`; Mathlib `Algebra.discr_mul_isIntegral_mem_adjoin`; Mathlib `Ideal.primesOver`; Mathlib `Ideal.sum_ramification_inertia_eq_finrank`; Mathlib `NumberField.RingOfIntegers.exponent`; Mathlib `NumberField.RingOfIntegers.ZModXQuotSpanEquivQuotSpan`; Mathlib `NumberField.Ideal.span_sub_intCast_mem_primesOver`; Mathlib `NumberField.Ideal.inertiaDeg_span_sub_intCast`.
 
 ### 0.13 Growth bounds and verification of identities by reduction
 
 Let `K` be a number field. For a finite family `x = (x_i)` in `K`, a common denominator is an integer `D ≥ 1` with every `Dx_i ∈ 𝓞_K`,
 and a conjugate bound is a real `B ≥ 0` with `|σ(x_i)| ≤ B` for all `i` and all `σ : K →+* ℂ`. Write `(D, B)` for such a pair.
 
-(a) Matrices and contractions. If `(D, B)` and `(D′, B′)` are pairs for matrices `X` and `Y` over `K` of sizes `l × m` and `m × n`, then
-`(lcm(D, D′), B + B′)` is a pair for a sum of two matrices of equal size, `(DD′, mBB′)` for `XY`, and `(DD′, BB′)` for the Kronecker product. If, for every
-pair of outer indices, at most `t` of the `m` products `X_{ij}Y_{jk}` are nonzero, then `(DD′, tBB′)` is a pair for `XY`. For a contraction of
+(a) Matrices and contractions. Let `(D, B)` and `(D′, B′)` be pairs for matrices `X` and `Y` over `K`. If `X` and `Y` have the same size, then
+`(lcm(D, D′), B + B′)` is a pair for `X + Y`. For all sizes, `(DD′, BB′)` is a pair for the Kronecker product. If `X` is `l × m` and `Y` is `m × n`, then
+`(DD′, mBB′)` is a pair for `XY`; if, for every pair of outer indices, at most `t` of the `m` products `X_{ij}Y_{jk}` are nonzero, then `(DD′, tBB′)` is one. For a contraction of
 finitely many tensors `X^{(1)}, …, X^{(k)}` with pairs `(D_i, B_i)`, a pair is `(∏D_i, t∏B_i)`, where `t` bounds the number of nonzero terms in the sum
 for each value of the outer indices. For a block-diagonal matrix take the least common multiple of the denominators and the maximum of the bounds of the blocks.
 
@@ -823,7 +828,7 @@ minor with nonzero residue is nonzero, and a factorization through dimension `r`
 - The matrix `(7)` over `ℤ` is invertible modulo 2 and not over `ℤ`: one good reduction gives invertibility over the local ring at 2 and over `ℚ` only.
 - The matrix `(2)` has rank 0 modulo 2 and rank 1 over `ℚ`, so one reduction does not bound the rank above.
 
-*Needs:* §0.1; §0.4; §0.12; Mathlib `Matrix.isUnit_iff_isUnit_det`; Mathlib `MvPolynomial`; Mathlib `Matrix.rank`; Mathlib `IsLocalRing`.
+*Needs:* §0.1; §0.4; §0.12; Mathlib `NumberField.house_add_le`; Mathlib `NumberField.house_mul_le`; Mathlib `NumberField.norm_embedding_le_house`; Mathlib `Matrix.isUnit_iff_isUnit_det`; Mathlib `MvPolynomial`; Mathlib `Matrix.rank`; Mathlib `IsLocalRing`.
 
 ### Examples
 
@@ -7922,9 +7927,12 @@ degree `d` this is `log(Height.mulHeight₁ x)/d`, whereas §§0.10–0.11 enclo
   multiplicative, whose case over ℚ is the Gauss lemma behind §0.10's `P_x = F_x^k`. `Weil/Northcott`
   and `Weil/NorthcottRat` prove that the points of bounded height and degree form a finite set; §0.11
   replaces that finiteness, read here from Mathlib's `NumberField.finite_setOfPred_mulHeight₁_le`, by
-  an explicit candidate set with completeness and soundness, which has no counterpart there. Its Weil
-  machine (`Machine`, `Class`), affine coefficient heights (`Affine`), Siegel lemma (`Siegel`) and
-  large-coordinate estimate (`LargeAffineCoordinate`) have no counterpart here.
+  an explicit candidate set with completeness and soundness, which has no counterpart there.
+  `Affine/LocalSize/Eval` bounds the normalized absolute value of a polynomial value at every place by
+  the number of monomials, the largest coefficient and the sizes of the coordinates. At the infinite
+  places this is a bound of the same kind as the conjugate bound of §0.13(b), without the common
+  denominators. Its Weil machine (`Machine`, `Class`), affine coefficient heights (the rest of
+  `Affine`), Siegel lemma (`Siegel`) and large-coordinate estimate (`LargeAffineCoordinate`) have no counterpart here.
 - Its [`Roth`](https://github.com/AxiomMath/Mordell/tree/82a30cb7857f6e3cfdb1be91f5533c0ccb57d493/Mordell/Roth)
   directory (16 files) proves Roth's lemma in Bombieri's form
   (`Faltings.exists_eval_dividedDeriv_ne_zero_of_roth`): an upper bound for the index of a nonzero
@@ -7933,8 +7941,9 @@ degree `d` this is `log(Height.mulHeight₁ x)/d`, whereas §§0.10–0.11 enclo
   no section here bounds the index of an auxiliary polynomial, so this directory has no counterpart in
   this roadmap.
 
-Sections 0.1–0.9 and Layers 1–6 have no counterpart in these two directories: they contain no real,
-complex or p-adic enclosures, lattice reduction, linear forms in logarithms, descent, elliptic heights,
+Sections 0.1–0.9 and 0.12, the parts of §0.13 other than that bound, and Layers 1–6 have no counterpart
+in these two directories: they contain no real, complex or p-adic enclosures, reductions of algebraic
+numbers modulo split primes, lattice reduction, linear forms in logarithms, descent, elliptic heights,
 Chabauty or sieve data, or p-adic heights. The repository's `NeronTate` directory is prior art for the
 Néron–Tate height that HeightsRationalPointsAndObstructions Layer 0 supplies to §§5.18–5.19, not for a
 target here.
@@ -8400,6 +8409,7 @@ source citation is not an endorsement of an uncorrected numerical or sign conven
 - Qing Liu. *Algebraic Geometry and Arithmetic Curves*. Oxford Graduate Texts in Mathematics 6, Oxford University Press, 2002.
 - E. M. Matveev. [An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II](https://www.mathnet.ru/php/getFT.phtml?jrnid=im&paperid=314&what=fullteng&option_lang=eng). Izvestiya: Mathematics 64:6 (2000) 1217–1269 (English translation, version of record from `mathnet.ru`; the cited corollary is in §2).
 - William McCallum and Bjorn Poonen. [The method of Chabauty and Coleman](https://math.mit.edu/~poonen/papers/chabauty.pdf). Author copy dated June 14, 2010 (pp. 1–17); published in Explicit methods in number theory, Panoramas et Synthèses 36 (2012), 99–117. Page numbers cited are those of the author copy.
+- J. S. Milne. [Algebraic Number Theory](https://www.jmilne.org/math/CourseNotes/ANT.pdf). Course notes, version 3.08 (19 July 2020), on the author's page; page numbers are the printed ones.
 - Patrick Morton. [Arithmetic properties of periodic points of quadratic maps](https://matwbn.icm.edu.pl/ksiazki/aa/aa62/aa6243.pdf). Acta Arith. 62 (1992), 343–372; published article in the ICM digital library.
 - Patrick Morton. [Arithmetic properties of periodic points of quadratic maps, II](http://matwbn.icm.edu.pl/ksiazki/aa/aa87/aa8721.pdf). Acta Arith. 87 (1998) 89–102; PDF served by the ICM (matwbn) digital library.
 - Bjorn Poonen. [The complete classification of rational preperiodic points of quadratic polynomials over Q: a refined conjecture](https://arxiv.org/abs/math/9512217v1). arXiv:math/9512217v1 (1995 preprint, 19 pp.); published Math. Z. 228 (1998), 11–29. The [author's errata](https://math.mit.edu/~poonen/papers/errata.pdf), dated 14 August 2025, correct the point used in the descent.
