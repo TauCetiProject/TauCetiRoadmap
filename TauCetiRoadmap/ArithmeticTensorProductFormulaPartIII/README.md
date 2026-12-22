@@ -119,7 +119,7 @@ Locators: OAI26lib HeckeWeil/T/Defs.lean (Thermal, ArithmeticPrices, BigArithmet
 
 **Checks.**
 
-- *One element.* For L the layout of a one-element set and T = x ∈ K^×, laws (1)–(4) of ArithmeticTensorProductFormula §2.3 give H(x) = 0 at the cold tariff and P(ι(x)) = t·ln|x|_v for every price P at C_t. The upper bound is an equality, and the family in (6) has sum t·Σ_v n_v·ln|x|_v = 0, the product formula. For K = ℚ(i) and x = 1 + i the terms are t·ln √2 at the complex place and t·(−ln √2) at the place above 2, with sum 0.
+- *One element.* For L the layout of a one-element set and T = x ∈ K^×, laws (1)–(4) of ArithmeticTensorProductFormula §2.3 give H(x) = 0 at the cold tariff and P(ι(x)) = t·ln|x|_v for every price P at C_t. The upper bound is an equality, and the family in (6) has sum t·Σ_v n_v·ln|x|_v = 0, the product formula. For K = ℚ(i) and x = 2 + i the nonzero terms are t·ln √5 at the complex place (weight 1) and (1/2)·t·ln(1/5) = −t·ln √5 at the place 2 + i above the split prime 5 (weight 1/2), with sum 0; without the weights the sum would be −t·ln √5 ≈ −0.804719·t.
 - *Stationarity is consistent.* τ_e keeps laws (5) and (6) because w(u + e) = w(u) and w({a + e, b + e}) = ‖a − b‖ (ArithmeticTensorProductFormula §1.3), and τ_e τ_(e′) = τ_(e+e′).
 
 ### 1.4 The space of prices is compact
@@ -783,7 +783,7 @@ Locators: OAI26lib HeckeWeil/T/Cloud/Arithmetic.lean.
 
 **Checks.**
 
-- *One element.* For T = x ∈ K^×, gain_v = t·ln|x|_v and the sum is t·Σ_v n_v·ln|x|_v = 0. For K = ℚ(i) and x = (1 + i)/3 the nonzero terms are t·ln(√2/3) ≈ −0.752039·t at the complex place, −t·ln √2 ≈ −0.346574·t at 1 + i, and t·ln 3 ≈ 1.098612·t at the inert prime 3 (weight 1, |x|_3 = 3), with sum 0.
+- *One element.* For T = x ∈ K^×, gain_v = t·ln|x|_v and the sum is t·Σ_v n_v·ln|x|_v = 0. For K = ℚ(i) and x = (2 + i)/3 the nonzero terms are t·ln(√5/3) ≈ −0.293893·t at the complex place (weight 1), (1/2)·t·ln(1/5) ≈ −0.804719·t at the place 2 + i above the split prime 5 (weight 1/2, |x| = 1/5), and t·ln 3 ≈ 1.098612·t at the inert prime 3 (weight 1, |x|_3 = 3), with sum 0; without the weights the sum would be ≈ −0.804719·t.
 - *Non-integral T.* T = (1/2) over ℚ has gain −t·ln 2 at ∞ and +t·ln 2 at 2.
 
 ### Examples
