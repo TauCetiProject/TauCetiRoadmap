@@ -988,8 +988,7 @@ For the proof:
   `H^i(F(r)) = 0` for `r ≥ m − i`. Conversely, regularity at `b` gives the vanishing of
   `H^i(F(b + N − i))` for `1 ≤ i ≤ N`, and `H^i = 0` for `i > N`.
 
-*Needs:* §1.5 (`cmRegularity`); SchemeAndStackFoundations §2.6; SchemeAndStackFoundations Layer 0
-(its section on direct images along finite locally free morphisms); Mathlib
+*Needs:* §1.5 (`cmRegularity`); SchemeAndStackFoundations §§0.32 and 2.6; Mathlib
 `SheafOfModules.GeneratingSections`, `AlgebraicGeometry.Scheme.Modules.pullback`,
 `AlgebraicGeometry.Scheme.Modules.pushforward`; Tau Ceti
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
@@ -1099,8 +1098,7 @@ For the proof:
   `g_m` is affine (SchemeAndStackFoundations §0.32). Through these identifications multiplication by
   `1` is pull-back.
 
-*Needs:* §§1.8 and 1.9; SchemeAndStackFoundations Layer 0 (its section on direct images along finite
-locally free morphisms); SchemeAndStackFoundations Layer 2 (its section on divisor sequences).
+*Needs:* §§1.8 and 1.9; SchemeAndStackFoundations §§0.32 and 2.28.
 
 **Checks.**
 
@@ -10627,6 +10625,7 @@ of §§9.10–9.11, and the division theorem of §9.12, remain exports of this r
 (Joyal–Tierney) form of module descent and reads its descent data through the dictionary of
 §§3.2–3.3; §3.1 is its faithfully flat case. EnriquesSurfacesAndIntegralNonexistence uses §7.10.3 in its §§2.3 and 8.2 for flatness of the Picard space of a family of Enriques surfaces and for its étale numerical quotient.
 ShimuraVarietiesPartII uses the smooth charts through rational points of §7.10.5 for its curves over the original residue field.
+RankGapsOnThickCrosses uses regularity for an ample line bundle with uniform constants, negative vanishing and detection of cohomology on thickenings (§§1.8–1.10), and gerbes, bandings, neutralizations and the classification of banded gerbes by `H²` (§§4.1–4.3 and 4.20).
 
 ## Scope and ownership
 
@@ -10825,6 +10824,8 @@ here needs one of their carriers, the README states it and the Lean does not. §
 | Compatible perfect ring-complex systems | DerivedModuleAlgebra §1.E.1 / `perfectInverseSystemEffectivity` | Derived-limit effectivity for surjective inverse ring systems with locally nilpotent transition kernels |
 | Characteristic-zero resolution and boundary geometry | ResolutionOfSingularitiesCharacteristicZero Layers 1–6 and §7.8 / `exists_resolution` (§7.8) and the statements of §§5.6, 6.2 and 6.3 | Common scheme, blowup and labelled SNC carriers; §§9.1–9.7 consume the supplier statements by section, and §§9.10, 9.11 and 9.12 construct their vanishing, numerical and division applications |
 | Matlis duality and completion | DerivedModuleAlgebra §1.M.2 / *Matlis duality and completion inputs* | §7.5 uses the arbitrary-residue-field duality in `ArithmeticCoefficients.dvrTorsionCofiniteCriterion` and `ko_cohomology_cofinite` |
+
+§§1.8–1.10 use SchemeAndStackFoundations §0.32 (cohomology and base change of affine direct images, the projection formula, and direct images of vector bundles along morphisms that are finite, flat and locally of finite presentation, with their duals `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)`), SchemeAndStackFoundations §2.20 (Serre duality on a scheme proper over a field and Cohen–Macaulay of pure dimension) and SchemeAndStackFoundations §2.28 (the exact sequence `0 → M(−nD) → M → M|_{nD} → 0` of a vector bundle `M` and an effective Cartier divisor `D`). §1.8 also uses, from Tau Ceti at the commit `f98bd9c` that `lake-manifest.json` pins, `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullback`, `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual`, Serre vanishing `TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple` and the vanishing of quasi-coherent cohomology in degrees at least the number of affine opens of a cover of a scheme with affine diagonal, `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`, and from Mathlib `SheafOfModules.GeneratingSections`.
 
 ## References
 
