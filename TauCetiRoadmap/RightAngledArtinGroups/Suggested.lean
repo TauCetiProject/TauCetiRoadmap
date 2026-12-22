@@ -15,20 +15,22 @@ The element of a word `l : List (V × Bool)` is written `wordElt Γ l`, the imag
 standard family is given as a hypothesis `P.val = of Γ`, so that no generating family has to be
 constructed here.
 
-Stated here: the group, its universal property and the graphs with no edges and with all edges
-(§1.1); induced subgraphs, their retractions, pairs of vertices and commutativity (§1.2); joins
-and disjoint sums (§1.3); pilings (§2.1); reduced words and the normal form theorem (§2.2);
+Stated here: the group and the graphs with no edges and with all edges (§1.1); induced
+subgraphs, their retractions, pairs of vertices and commutativity (§1.2); joins and disjoint
+sums (§1.3); pilings (§2.1); reduced words and the normal form theorem (§2.2);
 torsion and powers (§2.3); the embedding into a right-angled Coxeter group and its index
 (§3.1); squares in the braid group on three strands (§3.2); the kernel of the map to the
 integers (§3.3); the growth series (§4.1); the hyperbolicity criterion (§4.2).
 
-Copied from other roadmaps, the originals not being in the pinned libraries: `growthSeries`
+Copied from other roadmaps, the originals not being in the pinned libraries: `relators`,
+`RightAngledArtinGroup`, `of` and `coxeterMatrix` (PolyhedralAndCubicalComplexesDictionary §9.1,
+which also owns the universal property and the comparison with Artin groups); `growthSeries`
 (GrowthOfGroups §2.1), with the number of elements of each word length written out;
 `Group.Generators.IsHyperbolicWith` and `Group.IsHyperbolic` (HyperbolicGroups §4.1), the
 four-point condition being written for the distances `P.wordLength (g⁻¹ * h)`.
 
-`commute_of`, `nonempty_mulEquiv_freeGroup` and `nonempty_mulEquiv_finsupp` are sanity checks of
-the definition of §1.1.
+`nonempty_mulEquiv_freeGroup` and `nonempty_mulEquiv_finsupp` are sanity checks of the definition
+recalled in §1.1.
 
 Not stated here: the decidability of equality (§2.1), since an instance is data and `sorry`
 stands only in theorems, and `piling_eq_iff` is the statement behind it; the bound for the
@@ -43,28 +45,19 @@ variable {V W : Type*}
 
 /-! ## Layer 1: the groups -/
 
-/-- The relators: the commutators of adjacent generators. -/
+/-- The relators: the commutators of adjacent generators (copy of
+PolyhedralAndCubicalComplexesDictionary §9.1). -/
 def relators (Γ : SimpleGraph V) : Set (FreeGroup V) :=
   {r | ∃ v w, Γ.Adj v w ∧ r = ⁅FreeGroup.of v, FreeGroup.of w⁆}
 
-/-- The right-angled Artin group of a graph (§1.1). -/
+/-- The right-angled Artin group of a graph (§1.1; copy of
+PolyhedralAndCubicalComplexesDictionary §9.1). -/
 abbrev RightAngledArtinGroup (Γ : SimpleGraph V) : Type _ :=
   PresentedGroup (relators Γ)
 
-/-- The generator of a vertex (§1.1). -/
+/-- The generator of a vertex (§1.1; copy of PolyhedralAndCubicalComplexesDictionary §9.1). -/
 def of (Γ : SimpleGraph V) (v : V) : RightAngledArtinGroup Γ :=
   PresentedGroup.of v
-
-/-- The generators of adjacent vertices commute (§1.1). -/
-theorem commute_of {Γ : SimpleGraph V} {v w : V} (h : Γ.Adj v w) :
-    Commute (of Γ v) (of Γ w) := by
-  sorry
-
-/-- The universal property (§1.1). -/
-theorem existsUnique_hom (Γ : SimpleGraph V) {H : Type*} [Group H] (f : V → H)
-    (hf : ∀ v w, Γ.Adj v w → Commute (f v) (f w)) :
-    ∃! φ : RightAngledArtinGroup Γ →* H, ∀ v, φ (of Γ v) = f v := by
-  sorry
 
 /-- A graph with no edges gives a free group (§1.1). -/
 theorem nonempty_mulEquiv_freeGroup (V : Type*) :
@@ -189,7 +182,8 @@ theorem exists_injective_hom_pow (Γ : SimpleGraph V) {N : ℕ} (hN : N ≠ 0) :
 
 /-! ## Layer 3: Coxeter groups, braid groups and kernels -/
 
-/-- The Coxeter matrix of a graph: `2` at adjacent pairs and `0` at other distinct pairs. -/
+/-- The Coxeter matrix of a graph: `2` at adjacent pairs and `0` at other distinct pairs (copy of
+`M_Γ` in PolyhedralAndCubicalComplexesDictionary §9.1). -/
 def coxeterMatrix (Γ : SimpleGraph V) [DecidableEq V] [DecidableRel Γ.Adj] :
     CoxeterMatrix V where
   M := Matrix.of fun v w ↦ if v = w then 1 else if Γ.Adj v w then 2 else 0
