@@ -14,8 +14,9 @@ modular invariants, retaining distinctions invisible to a character.
 QuasiHopfAlgebrasAndTwists supplies the finite-group double and its
 representation category; ConcreteFusionCategories supplies Vec_G and
 pointed module categories; TensorGroupActionsAndEquivariantization
-supplies abstract commutative algebras and local modules. CohomologyOfGroups
-supplies normalized cocycles, gauge changes and conjugation on cohomology.
+supplies abstract commutative algebras and local modules over ℂ. Mathlib
+supplies multiplicative cocycles and coboundaries; CohomologyOfGroups supplies
+conjugation after the explicit additive coefficient comparison.
 The new work is the central-algebra classification and its explicit trace
 formulas, rather than another construction of those tensor categories.
 
@@ -27,7 +28,9 @@ group examples which test the coordinate conventions.
 ## Conventions
 
 - G is finite and k is algebraically closed of characteristic zero.
-  Characters and the S₃ modular example use k = ℂ. This is the
+  Characters, product-category comparisons, the S₃ modular example, and all
+  statements about local modules (including §§0.2 and 1.2) use k = ℂ.
+  The algebra-coordinate and parameter classification remains over k. This is the
   untwisted double: no formula here implicitly treats a nontrivial
   associator as trivial.
 - C_G = Z(Vec_G) uses the existing centre and finite-double comparison.
@@ -45,7 +48,7 @@ group examples which test the coordinate conventions.
   nondegenerate Frobenius pairing is not the definition of separability.
 - Use right modules and the native local-module condition that the
   action is unchanged by double braiding. “Trivializing” means that
-  the category of local modules is tensor equivalent to Vec_k.
+  the category of local modules over ℂ is tensor equivalent to Vec_ℂ.
 - A normalized cocycle γ : F × F → kˣ obeys
   γ(f,g) γ(fg,h) = γ(g,h) γ(f,gh), with unit values 1.
   All conjugation actions and gauge maps are specified on actual
@@ -62,24 +65,24 @@ group examples which test the coordinate conventions.
 
 ### 0.1 The coordinate model and characters
 
-Supply the equivalence of the graded-action model above with C_G and
-with finite-dimensional representations of the untwisted double.
-Prove the tensor, unit, braiding and dual comparisons. Use existing
-native categories and maps throughout. The grade of a tensor is the
-product of grades in their given order.
+Consume QuasiHopfAlgebrasAndTwists §§4.2–4.3 at ω = 1: its native
+graded-action/double/centre dictionary, tensor, unit, braiding and dual
+comparisons, and centralizer simple labels. Use these same categories and
+maps for algebra coordinates and arbitrary-object characters. The grade of
+a tensor is the product of grades in their given order.
 
 Develop the character API: additivity, invariance under conjugation of
 commuting pairs, tensor multiplication with the correct grading sum,
 duality and invariance under object isomorphism. For ℂ prove the
 commuting-pair inner-product identity
 
-dim Hom_C_G(V,W) = (1/|G|) Σ_xy=yx conjugate(χ_V(x,y)) χ_W(x,y).
+    dim Hom_C_G(V,W) = (1/|G|) Σ (x,y ∈ G; xy=yx) conjugate(χ_V(x,y)) χ_W(x,y).
 
-Relate it to the supplier's simple labels (conjugacy class and irreducible
-centralizer representation), prove orthogonality and completeness, and
-recover each simple multiplicity from this pairing. A sum over all pairs
+Consume the supplier's orthogonality and completeness for its simple labels
+(conjugacy class and irreducible centralizer representation) and recover each
+simple multiplicity from this arbitrary-object pairing. A sum over all pairs
 is allowed only after extending the character by zero on noncommuting
-pairs. Provide the conjugacy transport of the centralizer representation,
+pairs. Consume its conjugacy transport of the centralizer representation,
 not just a list of pairs with duplicate simple labels.
 
 *Needs:* ConcreteFusionCategories §0.1; QuasiHopfAlgebrasAndTwists
@@ -101,18 +104,18 @@ braided-commutativity identities. Give the equivalence with the coset
 direct-sum model, unit, dimension [G:H]dim(B), and independence from
 coset representatives.
 
-Construct the degree-e central algebra k^(G/H), its distinguished
-idempotents, and the braided equivalence between its local modules
-in C_G and C_H. Identify induced B as the algebra transported along
+Construct the degree-e central algebra k^(G/H) and its distinguished
+idempotents. For k = ℂ construct the braided equivalence between its local
+modules in C_G and C_H. Identify induced B as the algebra transported along
 this equivalence and forgotten to C_G. Prove preservation of
 separability and connectedness, and the corresponding equivalence of
-local module categories. Establish the construction by algebra and
-module maps, including the balanced tensor comparisons.
+local module categories over ℂ. Establish the construction by algebra and
+module maps, including the balanced tensor comparisons over ℂ.
 
 For coordinates [g,e_f] with [gh,e_f] = [g,h·e_f], give the product
 for g' = gh:
 
-[g,e_f] [gh,e_f'] = [g, e_f (h·e_f')].
+    [g,e_f] [gh,e_f'] = [g, e_f (h·e_f')].
 
 Products in different cosets are zero. Prove that this formula descends
 through the relations. A Kronecker delta on arbitrary representatives
@@ -140,26 +143,26 @@ e_f e_g = γ(f,g)e_fg and h·e_f = ε_h(f)e_hfh⁻¹.
 Prove that γ is a normalized two-cocycle and that the following are
 exactly the action, algebra and braided-commutativity conditions:
 
-ε_gh(f) = ε_g(hfh⁻¹) ε_h(f),
+    ε_gh(f) = ε_g(hfh⁻¹) ε_h(f),
 
-γ(f,g) ε_h(fg) = ε_h(f) ε_h(g) γ(hfh⁻¹,hgh⁻¹),
+    γ(f,g) ε_h(fg) = ε_h(f) ε_h(g) γ(hfh⁻¹,hgh⁻¹),
 
-γ(f,g) = ε_f(g) γ(fgf⁻¹,f).
+    γ(f,g) = ε_f(g) γ(fgf⁻¹,f).
 
 Give unit normalizations and prove the converse construction, including
 separability by an explicit bimodule splitting. Construct and classify
 algebra morphisms. For isomorphisms with the same H the supports must
 be equal; for the diagonal map e_f ↦ c(f)e'_f derive both conditions
 
-γ(f,g)c(fg) = c(f)c(g)γ'(f,g),
+    γ(f,g)c(fg) = c(f)c(g)γ'(f,g),
 
-ε_h(f)c(hfh⁻¹) = c(f)ε'_h(f).
+    ε_h(f)c(hfh⁻¹) = c(f)ε'_h(f).
 
 Prove identity/composition and equivalence with the native algebra
 isomorphism. Retain the support equality in the theorem. When F = H,
 prove ε_h(f) = γ(h,f)/γ(hfh⁻¹,h), so the action is determined by γ.
 
-*Needs:* §§0.1–0.2; CohomologyOfGroups §6.1; Mathlib finite groups,
+*Needs:* §§0.1–0.2; Mathlib multiplicative cocycles and coboundaries with trivial coefficient action; Mathlib finite groups,
 graded algebra components and finite-dimensional linear algebra.
 
 **Check.** For H = C₃ × C₃, take γ(x,y) = ω^(x₁y₂) for a primitive
@@ -178,23 +181,36 @@ in C_G. Apply §1.1 to obtain the complete parameters (H,F,γ,ε).
 
 Prove the equivalence relation on parameters: conjugate H,F in G,
 transport γ,ε along conjugation, and then apply the generator gauge
-isomorphism of §1.1. Prove both directions, including recovery of
+isomorphism of §1.1. For t ∈ G write H′ = tHt⁻¹ and F′ = tFt⁻¹.
+Construct the transport on actual subgroup elements by
+
+    γᵗ(tft⁻¹,tgt⁻¹) = γ(f,g),
+    εᵗ_tht⁻¹(tft⁻¹) = ε_h(f).
+
+Prove well-definedness, normalization, all three compatibility equations of
+§1.1, identity/composition/inverse transport, and compatibility with generator
+gauge maps. This pair-level algebra transport is a target here; a map on H²
+alone does not supply it. Use CohomologyOfGroups §1.1 with the trivial
+ℤ-representation on Additive(kˣ), formed by `Rep.ofMulDistribMulAction`,
+and compare the transported γ class through Mathlib
+`groupCohomology.IsMulCocycle₂` and `groupCohomology.IsMulCoboundary₂`. Prove both directions, including recovery of
 conjugacy from an isomorphism on A_e. This classifies algebra objects,
 not only their graded dimensions or characters.
 
-Prove that B(F,γ,ε) in C_H has trivial category of local modules
+For k = ℂ prove that B(F,γ,ε) in C_H has trivial category of local modules
 exactly when F = H. In the forward direction for F = H, show that
 the action map M_e ⊗ B → M is an isomorphism for every local module,
 with the tensor and unit comparisons. For F ≠ H use a nontrivial
 H/F representation to construct a local module outside the trivial
 category. Transport this criterion through induction: A(H,F,γ,ε)
 is trivializing exactly when F = H. Thus the trivializing algebra
-classes are the conjugacy/gauge classes of pairs (H,[γ]), H ≤ G,
-[γ] ∈ H²(H,kˣ). Their underlying dimension is |G| and their twist
+classes over ℂ are the conjugacy/gauge classes of pairs (H,[γ]), H ≤ G,
+[γ] ∈ H²(H,ℂˣ). Their underlying dimension is |G| and their twist
 is trivial. Prove both assertions from the coordinates.
 
 *Needs:* §§0.2, 1.1; TensorGroupActionsAndEquivariantization §0.3;
-CohomologyOfGroups §6.1; Mathlib finite commutative semisimple
+CohomologyOfGroups §1.1; Mathlib multiplicative cocycles and coboundaries
+with trivial coefficient action; Mathlib finite commutative semisimple
 algebras, primitive idempotents and quotient-group representations.
 
 **Check.** For H = {e}, F = H the algebra is k^G and is trivializing.
@@ -210,15 +226,15 @@ For any B in C_H derive the trace of y on the x-graded component of
 Ind_H^G(B) from its permutation of coset fibres. Only fibres fixed by
 y contribute. Prove
 
-χ_Ind(B)(x,y) = (1/|H|) Σ_t∈G, txt⁻¹,tyt⁻¹∈H
-χ_B(txt⁻¹,tyt⁻¹).
+    χ_Ind(B)(x,y) =
+      (1/|H|) Σ (t ∈ G; txt⁻¹, tyt⁻¹ ∈ H) χ_B(txt⁻¹,tyt⁻¹).
 
 For B(F,γ,ε), extend χ_B by zero off F in the first argument and
 give the equivalent sum with txt⁻¹ ∈ F and tyt⁻¹ ∈ H, whose summand
 is ε_tyt⁻¹(txt⁻¹). For the trivializing case F = H substitute
 the ratio
 
-γ(tyt⁻¹,txt⁻¹)/γ(txt⁻¹,tyt⁻¹).
+    γ(tyt⁻¹,txt⁻¹)/γ(txt⁻¹,tyt⁻¹).
 
 Prove independence from conjugation and generator gauge, and compute
 the full simple decomposition using §0.1's inner-product formula.
@@ -229,7 +245,7 @@ trivial class, while §1.2 distinguishes their algebras. State the
 conditional theorem with an actual such class as its input; do not
 assert existence for every G.
 
-*Needs:* §§0.1, 1.1–1.2; CohomologyOfGroups §6.1; Mathlib traces of
+*Needs:* §§0.1, 1.1–1.2; Mathlib multiplicative cocycles and coboundaries with trivial coefficient action; Mathlib traces of
 permuted finite direct sums and finite character sums.
 
 **Check.** χ_A(e,e) = [G:H]|F|, and equals |G| in the trivializing
@@ -238,11 +254,11 @@ induction formula a single-fibre trace, detecting the ratio direction.
 
 ### 2.2 Product groups and the S₃ example
 
-Prove the braided equivalence C_G ×Deligne C_Q ≃ C_G×Q using the
+For k = ℂ prove the braided equivalence C_G ⊠ C_Q ≃ C_(G×Q) using the
 native Deligne product and centre comparison, and give its effect on
 simple labels and commuting-pair characters. Apply the classification
 to G × Q. It gives all trivializing commutative algebra objects in
-this product from subgroups U ≤ G × Q and classes in H²(U,kˣ),
+this product from subgroups U ≤ G × Q and classes in H²(U,ℂˣ),
 modulo the explicit conjugation relation. Produce their coefficient
 arrays by pairing with product simple characters. These arrays retain
 the chosen factor labels; compare to dual-index matrix conventions
@@ -257,7 +273,7 @@ at e; χ₃,χ₄,χ₅ from the three distinct C₃ characters at a 3-cycle;
 and χ₆,χ₇ from the two C₂ characters at a transposition. Prove the
 four trivializing-algebra characters are respectively
 
-χ₀+χ₃+χ₆; χ₀+χ₁+2χ₃; χ₀+χ₂+χ₆; χ₀+χ₁+2χ₂.
+    χ₀+χ₃+χ₆; χ₀+χ₁+2χ₃; χ₀+χ₂+χ₆; χ₀+χ₁+2χ₂.
 
 Compute the local-module simple families for the remaining four classes
 through the equivalences and locality equations of Layer 1, with their
@@ -270,7 +286,7 @@ an exhaustion theorem.
 
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.1; PivotalSpherical §6.4;
 QuasiHopfAlgebrasAndTwists §§4.2–4.3; Mathlib finite-group subgroup
-and character theory; CohomologyOfGroups §6.1.
+and character theory; Mathlib multiplicative cocycles and coboundaries with trivial coefficient action.
 
 **Check.** The S₃ dimensions are (1,1,2,2,2,2,3,3), so each of the
 four displayed characters has dimension 6. The three C₃ labels must
@@ -297,8 +313,10 @@ FullCentresAndModularInvariants owns the general full-centre terminal
 property and its Morita reflection theorem. This roadmap needs neither
 of them: it constructs and classifies central commutative algebras
 directly. Their categorical realization as full centres is a downstream
-comparison. Numerical modular-invariant enumeration belongs to
-ModularDataClassificationCertificates. Twisted associators,
+comparison. Enumeration of numerical modular-invariant matrices is outside
+this roadmap; no roadmap on main states that enumeration target.
+ModularDataClassificationCertificates classifies modular data (S,T), not
+matrices commuting with S and T. Twisted associators,
 group-theoretical ribbon-equivalence classification and analytic
 conformal field theory are outside this specification.
 
@@ -315,23 +333,41 @@ pointed module categories in its Layer 1.
 
 §§4.2–4.3 supply the untwisted specialization of the finite-group
 double, its centre equivalence, centralizer simple labels, trace and
-S/T formulas. Use those native representations and derive all
-algebra coordinate and character comparisons here.
+S/T formulas, and orthogonality and completeness of simple characters.
+Consume these at ω = 1; derive here the algebra-coordinate comparisons,
+arbitrary-object character rules, Hom pairing and induced-character formula.
 
 ### From TensorGroupActionsAndEquivariantization and TensorMoritaAndCentres
 
-TensorGroupActionsAndEquivariantization §0.3 supplies separable
-commutative algebra and local-module tensor APIs.
+TensorGroupActionsAndEquivariantization §0.3 constructs commutative
+algebras, right modules, locality, relative tensor products and descended
+braiding in ℂ-linear semisimple abelian braided categories with simple unit.
+Use precisely its ℂ-linear hypotheses for every local-module statement here.
+Separability and connectedness are additional algebra hypotheses; its local
+module construction does not by itself provide their classification.
 TensorMoritaAndCentres §0.1 supplies balanced products. The
 k^(G/H) local equivalence and induced algebra comparison are
 specific targets of §0.2 here.
 
 ### From CohomologyOfGroups
 
-§6.1 supplies normalized unit-valued cochains, cocycles, coboundaries,
-coefficient comparisons and the actions of subgroup conjugation on
-cohomology. This roadmap derives the additional ε identities from
-actual algebra and action laws.
+Use Mathlib `groupCohomology.IsMulCocycle₂` and
+`groupCohomology.IsMulCoboundary₂` in
+`Mathlib/RepresentationTheory/Homological/GroupCohomology/LowDegree.lean`,
+with the trivial multiplicative action on kˣ. Normalization is an additional
+condition: γ(1,f) = γ(f,1) = 1. For the diagonal isomorphism e_f ↦ c(f)e′_f,
+the gauge equation says γ/γ′ is the coboundary
+c(f)c(g)/c(fg); the ε gauge equation must also hold.
+
+CohomologyOfGroups §1.1 supplies conjugation of cohomology for `Rep k G`.
+Apply it with coefficient ring ℤ and coefficient representation
+`Rep.ofMulDistribMulAction G kˣ`, whose additive carrier is Additive(kˣ)
+and whose action is trivial. It need not be finite dimensional. Explicitly
+compare the additive and multiplicative low-degree cocycles and coboundaries.
+Section §1.2 here constructs transport of the full pair (γ,ε) and its
+algebra/gauge comparisons; the supplier does not state those pair-level facts.
+CohomologyOfGroups §6.1's normalized linear cochains and extension filtration
+are not the supplier of multiplicative unit-valued cocycles or gauge maps.
 
 ### From PivotalSpherical, Mathlib and Tau Ceti
 
@@ -358,5 +394,3 @@ not surrogate implementations of these structures.
 - [EGNO] Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
   [Tensor Categories](https://bookstore.ams.org/surv-205), AMS 2015,
   §§7.12–7.16, §§8.20–8.21 and §8.27.11.
-
-Prepared aided by Muse Spark and Codex.
