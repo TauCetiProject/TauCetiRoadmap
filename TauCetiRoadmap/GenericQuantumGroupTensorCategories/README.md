@@ -273,7 +273,10 @@ This is an adapter for the supplied quasi-R construction and hexagons,
 not a new PBW, completion or existence theorem. In particular, the
 canonical operator R is not asserted to lie in the algebraic `U_q⊗U_q`.
 Its normalization on highest vectors is `b(λ,μ)`.
-*Needs:* Layer 0, QuantumGroupsAtRootsOfUnity §§2.1–2.2,
+The model and weight-action adapters in §§0.1–0.2 suffice for this
+transport. Section 0.3's commutant and determinant comparison is not
+an input to the R action, which DAHAQuantumInvariants §2.3 consumes.
+*Needs:* §§0.1–0.2, QuantumGroupsAtRootsOfUnity §§2.1–2.2,
 QuantumEnvelopingAlgebras §§1.4–1.5. Convention comparison:
 HopfBraidingAndDoubles §§1.1–1.3. Source for the coefficient-level dictionary: [EGNO]
 Definition 8.3.19 and §5.4. General R existence and normalization remain
