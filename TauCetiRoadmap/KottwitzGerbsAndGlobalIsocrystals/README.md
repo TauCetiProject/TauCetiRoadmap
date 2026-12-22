@@ -21,11 +21,16 @@ many `u`, and the degrees `deg(loc_u M)` sum to zero. The rank-one objects are c
 central division algebra over the field of definition `F_λ` of `λ` whose local invariant at each
 place `w` is `−λ_w mod ℤ`.
 
-The roadmap builds on SchemeAndStackFoundations §§1.24–1.25 (Galois descent and Galois gerbs with
-a linear algebraic kernel), on ClassFieldTheory and EndoscopicTransferAndUnitaryTraceComparison
-§1.2 (fundamental classes and Tate–Nakayama isomorphisms), and on VectorBundlesAndIsocrystals
-Layer 1 and BunGAndNewtonStrata §0.6 (isocrystals and `B(G)` at a nonarchimedean place). It
-supplies Tate's global class and the real and the global places, which no other roadmap treats.
+The roadmap builds on SchemeAndStackFoundations (Galois descent and Galois gerbs with a linear
+algebraic kernel), on ClassFieldTheory and EndoscopicTransferAndUnitaryTraceComparison (fundamental
+classes and Tate–Nakayama isomorphisms), and on VectorBundlesAndIsocrystals and
+BunGAndNewtonStrata (isocrystals and `B(G)` at a nonarchimedean place). It supplies Tate's global
+class and the real and the global places.
+
+Layer 1 constructs the gerbs and classifies their isomorphisms, and Layer 2 treats their
+representations and algebraic cocycles. Layer 3 constructs the canonical gerbs, `Isoc_F` and
+`B(F,G)`. Layer 4 identifies `Isoc_F` at the local places, and Layer 5 treats localization, the
+product formula and the simple objects over a number field.
 
 ## Conventions
 
@@ -78,7 +83,7 @@ A morphism of gerbs over `K/F` is a pair of a module map `f : X₂ → X₁` and
   if their classes agree (Kottwitz 2014, §2.9, p. 10); for factor sets, iff `α/β` is a coboundary
   (`nonempty_equiv_gerbOfFactorSet_iff`);
 - (automorphisms) the automorphisms of `E` over the band and `Gal(K/F)` are the 1-cocycles
-  `Z¹(Gal(K/F), D_X(K))` (`nonempty_equiv_self_equiv_cocycles`); the inner ones, by elements of
+  `Z¹(Gal(K/F), D_X(K))` (`exists_equiv_self_equiv_cocycles`); the inner ones, by elements of
   `D_X(K)`, are the coboundaries; so the set of isomorphisms `E → E'` up to conjugation by `D_X(K)`
   is empty or a torsor under `H¹(Gal(K/F), D_X(K))`;
 - (change of field) for finite Galois extensions `K/F` and `K'/F'` with compatible embeddings
@@ -160,8 +165,12 @@ p. 27). The class `α₃(K/F)` is the image of the unique class `α̃ ∈ H²(G,
 `(α₂, α₁)`, where `Hom((X), (A))` is the group of triples of homomorphisms `X_i → A_i` compatible
 with the two sequences (Kottwitz 2014, §6.2 and Lemma 6.3, pp. 27–28, after Tate 1966). Its
 existence uses that `α₁` restricted to `G_v` is the image of `α(K_v/F_u)` under
-`K_v^× → A₂ → A₁`; prove this. Prove that the three triples are Tate–Nakayama triples (Kottwitz
-2014, §6.3, p. 28; the vanishing of `H¹` is Lemma 6.5, p. 28, by Lemma A.4, p. 85), and that
+`K_v^× → A₂ → A₁`; prove this from ClassFieldTheory §C.3 and §10.1, since both classes have the
+invariant `1/[K_v:F_u]`. Prove that the three triples are Tate–Nakayama triples (Kottwitz
+2014, §6.3, p. 28; the vanishing of `H¹` is Lemma 6.5, p. 28, by Lemma A.4, p. 85). Prove
+Nakayama's form: for a Tate–Nakayama triple `(X, A, α)` and every `G`-module `M` that is
+torsion-free as an abelian group, cup product with `α` is an isomorphism
+`Ĥ^r(G, M ⊗ X) → Ĥ^{r+2}(G, M ⊗ A)` for all `r` (Kottwitz 2014, (4.1), p. 20). Prove also that
 `α_i(K/F)` restricts to `α_i(K/F')` for each intermediate field `F'` (Kottwitz 2014, Lemma 6.4,
 p. 28). Define `E(K/F)` as a gerb with class `α(K/F)`, resp. `α₃(K/F)` (§1.2); it is unique up to
 an isomorphism that is unique up to conjugation by `D_{X(K)}(K)` (§1.3).
@@ -177,7 +186,7 @@ local this is `inf(α(K/F)) = [L:K]·α(L/F)` (ClassFieldTheory §C.3), and for 
 case `i = 3` of `p_i(α_i(L/F)) = inf(α_i(K/F))`, which follows from the cases `i = 1, 2`
 (Kottwitz 2014, §8.4, (8.17), pp. 38–39). Prove that there is a morphism
 `E(L/F) → E(K/F)^{L/F}` over `p`, unique up to conjugation by `Hom(X(K), L^×)` (Kottwitz 2014,
-Lemma 8.3, p. 38). Define the inflation functor `Inf_{L/K} : Rep(E(K/F)) → Rep(E(L/F))` as
+§8.1, (8.6), p. 35, for `F` local; Lemma 8.3, p. 38, for `F` global). Define the inflation functor `Inf_{L/K} : Rep(E(K/F)) → Rep(E(L/F))` as
 `V ↦ L ⊗_K V` (§2.2) followed by the pullback along this morphism, and in the same way the
 inflation map `H¹_alg(E(K/F), G(K)) → H¹_alg(E(L/F), G(L))` for a linear algebraic group `G` over
 `F` (Kottwitz 2014, §8.1, p. 35; §8.7, pp. 42–43). Prove that `Inf_{L/K}` is an exact fully
@@ -191,8 +200,9 @@ isomorphism is not unique, since `D_{X(K)}(F)` acts on the identity functor of `
 Choose a tower `K_1 ⊆ K_2 ⊆ …` of finite Galois extensions of `F` with union `F̄`. Define
 `Isoc_F` as the colimit of the categories `Rep(E(K_n/F))` along the inflation functors, a rigid
 symmetric monoidal abelian `F`-linear category, and prove that another tower, or other choices in
-§§3.1–3.2, give a tensor equivalent category. Its weights form `X*(D_F) = colim_K X(K)` along `p`
-(Kottwitz 2014, §10.4, p. 47). Prove `X*(D_F) ≅ Br~(F)` for `F` local (Kottwitz 2014, §10.5,
+§§3.1–3.2, give a tensor equivalent category. Let `D_F` be the pro-torus over `F` with character
+group `X*(D_F) = colim_K X(K)` along `p` (Kottwitz 2014, §10.4, p. 47); the weights of the objects
+of `Isoc_F` are elements of `X*(D_F)`. Prove `X*(D_F) ≅ Br~(F)` for `F` local (Kottwitz 2014, §10.5,
 p. 47). For `F` a number field prove that, for every finite extension `K` of `F` in `F̄`, the
 elements of `X*(D_F)` fixed by `Gal(F̄/K)` form the group `Br~(K)`, with the exact sequence
 `0 → X(K) → Br~(K) → Br(K) → 0` (Kottwitz 2014, §10.6, pp. 47–48). For a linear algebraic group
@@ -203,7 +213,7 @@ elements of `X*(D_F)` fixed by `Gal(F̄/K)` form the group `Br~(K)`, with the ex
 `H¹(Gal(K/F), T(K)) ≅ Ĥ⁻¹(Gal(K/F), X_*(T) ⊗ X(K))` (Kottwitz 2014, (1.2)–(1.3), pp. 1–2; §4.3,
 p. 21), and that the inflation maps are bijective for `T` (Kottwitz 2014, Lemma 8.1, p. 36;
 Lemma 8.4, p. 41). Hence `B(F,T) ≅ (X_*(T) ⊗ X(K))_{Gal(K/F)}`.
-*Needs:* §3.2; ClassFieldTheory §10.1; EndoscopicTransferAndUnitaryTraceComparison §1.2.
+*Needs:* §§3.1–3.2; ClassFieldTheory §10.1; EndoscopicTransferAndUnitaryTraceComparison §1.2.
 
 **Checks.**
 - For `T = 𝔾_m` and `F` local, `B(F,𝔾_m) ≅ ℤ` and `H¹(F,𝔾_m) = 0` (Hilbert 90).
@@ -217,15 +227,18 @@ Lemma 8.4, p. 41). Hence `B(F,T) ≅ (X_*(T) ⊗ X(K))_{Gal(K/F)}`.
 For `F` nonarchimedean, construct an exact tensor equivalence between `Isoc_F` and the category of
 `F`-isocrystals of VectorBundlesAndIsocrystals Layer 1 that sends the weight `λ ∈ ℚ = X*(D_F)` to
 the slope `λ`, and the objects of `Rep(E(K/F))` to the isocrystals with slopes in `[K:F]^{-1}ℤ`
-(Kottwitz 2014, §1.2, p. 3). The invariant convention of ClassFieldTheory §C.3 fixes the sign.
+(Kottwitz 2014, §1.2, p. 3, for `F = ℚ_p`). The invariant convention of ClassFieldTheory §C.3 fixes the sign.
 Prove that it identifies `B(F,GL_n)` with the Kottwitz set of `GL_n` of BunGAndNewtonStrata §0.6,
 and construct for connected reductive `G` the bijection of `B(F,G)` with the Kottwitz set of `G`
 (Kottwitz 2014, §13.3, p. 65). Route: for `K` unramified an algebraic cocycle of `E(K/F)` is a
-decent representative, and Steinberg's theorem reduces the other `K` to this case.
+decent representative, and every class of the Kottwitz set has one (BunGAndNewtonStrata §1.12).
+For general `K`, the gerb restricted to inertia splits, because the completed maximal unramified
+extension of `F` has trivial Brauer group; Steinberg's theorem then makes the cocycle trivial on
+inertia.
 *Needs:* §3.3; ClassFieldTheory §C.3; VectorBundlesAndIsocrystals Layer 1, Finite isocrystals over
 the completed maximal unramified coefficient field, Dieudonné–Manin classification of finite
 isocrystals, Tensor and dual calculus for isocrystals, Division endomorphisms of a simple
-isocrystal; BunGAndNewtonStrata §0.6 and §1.9; ReductiveGroupsPartII §RG2.1.1.
+isocrystal; BunGAndNewtonStrata §§0.6, 1.9 and 1.12; ReductiveGroupsPartII §RG2.1.1.
 
 **Checks.**
 - (sign) The simple isocrystal `D(s,r)` of slope `s/r` has endomorphism invariant `−s/r`:
@@ -306,8 +319,8 @@ invariant at each place `w` of `F_λ` is `−λ_w mod ℤ`, with `λ_w` relative
 is the degree of `End(S_λ)`, and that `d` is the order of its class. Route: for `λ ∈ X(K)`,
 `V ↦ V_λ` is an equivalence from the representations of `E(K/F)` with weights in the orbit of `λ`
 to the modules over the crossed product algebra of `K/F_λ` with factor set `λ(α(K/F))`. Its class
-is `λ_*α₃(K/F_λ)` (Lemma 6.4 of §3.1), with local invariants `λ_w` by the construction of `α₃`
-from `α₂`; `End(S_λ)` is the opposite of its division algebra, and a cyclic extension of `F_λ`
+is `λ_*α₃(K/F_λ)` (Lemma 6.4 of §3.1), with local invariants `λ_w` by §5.1 (Kottwitz 2014,
+(7.6), p. 32); `End(S_λ)` is the opposite of its division algebra, and a cyclic extension of `F_λ`
 with prescribed local degrees splits it.
 *Needs:* §3.1; §5.1; §5.3; ClassFieldTheory §10.1; ArithmeticGaloisDuality §R02.4.7;
 VectorBundlesAndIsocrystals Layer 1, Arithmetic Brauer invariant and slope normalization; Tau Ceti
@@ -348,29 +361,55 @@ roadmap.
 
 ## Exact supplier contracts
 
-- SchemeAndStackFoundations: §1.24 `galois_descent_affine`, semilinear actions and linear
-  algebraic groups; §1.25 `GaloisGerb`, its morphisms and conjugacy.
-- ClassFieldTheory: §C.3 fundamental classes, their restriction and the scaled inflation formula;
-  §C.4 Tate's theorem and its Tate–Nakayama generalization; Layer 6 the local class formation;
-  Layer 10, §10.1 Mathematical interface: the Brauer sequence
-  `0 → Br(K) → ⊕_v Br(K_v) → ℚ/ℤ → 0` and the sum of local invariants; Layer 11 the global class
-  formation.
-- EndoscopicTransferAndUnitaryTraceComparison: §1.2 local and global Tate–Nakayama isomorphisms
-  for tori.
-- VectorBundlesAndIsocrystals, Layer 1: finite isocrystals over `Ĕ`, the Dieudonné–Manin
-  classification, the tensor and dual calculus, the division endomorphisms of a simple
-  isocrystal, the slope-labelled cyclic algebra and the arithmetic Brauer invariant
-  `inv_E[D_λ] = λ`, with `D_λ ≅ End_Φ(D(−d,h))` for `λ = d/h`.
-- BunGAndNewtonStrata: §0.6 the Kottwitz set `B(G)` of a nonarchimedean local field; §1.9 decent
-  representatives.
-- ReductiveGroupsPartII: §RG2.1.1 Steinberg's theorem `H¹(L, H) = 1` for connected reductive `H`
-  over `L = Ĕ`.
-- ArithmeticGaloisDuality: §R02.4.7 cyclic extensions with prescribed local degrees.
-- Tau Ceti: `TauCeti.FactorSet`, `TauCeti.FactorSet.groupExtension`, `TauCeti.CrossedProduct`,
-  `TauCeti.BrauerGroup.crossedProductClass`.
-- Mathlib: `GroupExtension`, `GroupExtension.Equiv`, `groupCohomology.IsMulCocycle₁`,
-  `groupCohomology.IsMulCocycle₂`, `AddMonoidAlgebra`, `DirectSum.IsInternal`, `Quaternion`,
-  `NumberField.InfinitePlace`, `Rat.infinitePlace`, `IsDedekindDomain.HeightOneSpectrum`.
+### From SchemeAndStackFoundations
+
+§1.24 `galois_descent_affine`, semilinear actions and linear
+algebraic groups; §1.25 `GaloisGerb`, its morphisms and conjugacy.
+
+### From ClassFieldTheory
+
+§C.3 fundamental classes, their restriction and the scaled inflation formula;
+§C.4 Tate's theorem and its Tate–Nakayama generalization; Layer 6 the local class formation;
+Layer 10, §10.1 Mathematical interface: the Brauer sequence
+`0 → Br(K) → ⊕_v Br(K_v) → ℚ/ℤ → 0` and the sum of local invariants; Layer 11 the global class
+formation.
+
+### From EndoscopicTransferAndUnitaryTraceComparison
+
+§1.2 local and global Tate–Nakayama isomorphisms
+for tori.
+
+### From VectorBundlesAndIsocrystals
+
+Layer 1: finite isocrystals over `Ĕ`, the Dieudonné–Manin
+classification, the tensor and dual calculus, the division endomorphisms of a simple
+isocrystal, the slope-labelled cyclic algebra and the arithmetic Brauer invariant
+`inv_E[D_λ] = λ`, with `D_λ ≅ End_Φ(D(−d,h))` for `λ = d/h`.
+
+### From BunGAndNewtonStrata
+
+§0.6 the Kottwitz set `B(G)` of a nonarchimedean local field; §1.9 decent
+representatives; §1.12 existence of decent representatives.
+
+### From ReductiveGroupsPartII
+
+§RG2.1.1 Steinberg's theorem `H¹(L, H) = 1` for connected reductive `H`
+over `L = Ĕ`.
+
+### From ArithmeticGaloisDuality
+
+§R02.4.7 cyclic extensions with prescribed local degrees.
+
+### From Tau Ceti
+
+`TauCeti.FactorSet`, `TauCeti.FactorSet.groupExtension`, `TauCeti.CrossedProduct`,
+`TauCeti.BrauerGroup.crossedProductClass`.
+
+### From Mathlib
+
+`GroupExtension`, `GroupExtension.Equiv`, `groupCohomology.IsMulCocycle₁`,
+`groupCohomology.IsMulCocycle₂`, `AddMonoidAlgebra`, `DirectSum.IsInternal`, `Quaternion`,
+`NumberField.InfinitePlace`, `Rat.infinitePlace`, `IsDedekindDomain.HeightOneSpectrum`.
 
 ## References
 

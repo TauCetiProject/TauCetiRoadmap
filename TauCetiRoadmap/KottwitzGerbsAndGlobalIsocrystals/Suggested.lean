@@ -38,10 +38,12 @@ theorem nonempty_equiv_gerbOfFactorSet_iff (α β : TauCeti.FactorSet Γ A) :
   sorry
 
 /-- The automorphisms of a gerb with commutative band over `A` and `Γ` are the `1`-cocycles of
-`Γ` in `A` (README §1.3). The hypothesis says that conjugation in `E` induces the given action. -/
-theorem nonempty_equiv_self_equiv_cocycles {E : Type*} [Group E] (S : GroupExtension A E Γ)
+`Γ` in `A`: the cocycle `u` gives the automorphism `e ↦ u(g) e` for `e` over `g` (README §1.3). The
+hypothesis says that conjugation in `E` induces the given action. -/
+theorem exists_equiv_self_equiv_cocycles {E : Type*} [Group E] (S : GroupExtension A E Γ)
     (hS : ∀ (e : E) (a : A), S.inl (S.rightHom e • a) = e * S.inl a * e⁻¹) :
-    Nonempty (S.Equiv S ≃ {u : Γ → A // IsMulCocycle₁ u}) := by
+    ∃ Φ : S.Equiv S ≃ {u : Γ → A // IsMulCocycle₁ u}, ∀ (φ : S.Equiv S) (e : E),
+      φ.toMulEquiv e = S.inl ((Φ φ).1 (S.rightHom e)) * e := by
   sorry
 
 end Layer1
