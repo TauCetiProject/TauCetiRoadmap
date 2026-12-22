@@ -262,7 +262,7 @@ On Site, with B_q, F_(q,s), β and β* of ArithmeticTensorProductFormula §9.1, 
 
 (c) Λ = F_(0,0), which is Lebesgue measure with density 1/(π‖x‖⁴).
 
-(d) For integers q ≥ 1, B_q + ν_(1/q) = ν_1. For s > 0, F_(q,s) + ν_(1/(qs)) = ν_(1/s).
+(d) For integers q ≥ 1, B_q + ν_(1/q) = ν_1. For integers q ≥ 1 and s > 0, F_(q,s) + ν_(1/(qs)) = ν_(1/s).
 
 (e) For every three-dimensional real inner product space E and linear isometry j of Site onto E, ν_t and Λ of E are the images under j of ν_t and Λ of Site.
 
@@ -1384,7 +1384,7 @@ It cites, and does not restate:
 
 *Relations to ArithmeticTensorProductFormula.*
 - Prices here are its prices at the tariff (v, flag off, 1) (3.2), and its §2.3 and §11.5 are cited, not restated.
-- Its sector prices and devices restate a second development of the library that parallels its Layers 3, 4, 10 and 11 (5.1, 6.2).
+- The sector prices and devices here (5.1, 6.2) restate a second development of the library that parallels its Layers 3, 4, 10 and 11.
 - 7.4(d) on Site at T = 1 is the integral ∫ gain dB_0 of its §11.7(5) (7.4).
 - These relations are remarks; no statement of either roadmap is derived from the other's parallel objects.
 
