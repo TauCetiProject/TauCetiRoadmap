@@ -34,8 +34,10 @@ Headline theorems stated here:
   (`hypocycloid_isJordanCurve`), and the complement of `Φ_n(|z| > 1)` is its filled hull
   (`hypocycloidRegion_eq_filledHull`).
 * *Descartes configurations and the Apollonian group* (README 5.3, 5.5): the bend quadruple of a
-  Descartes configuration is a Descartes quadruple (`isDescartesQuadruple_bendQuadruple`); every
-  element of the Apollonian group preserves the Descartes form and Descartes quadruples
+  Descartes configuration is a Descartes quadruple (`isDescartesQuadruple_bendQuadruple`), and
+  every Descartes quadruple is the bend quadruple of a Descartes configuration
+  (`exists_isDescartesConfiguration_bendQuadruple`); every element of the Apollonian group
+  preserves the Descartes form and Descartes quadruples
   (`descartesForm_mulVec_of_mem_apollonianGroup`,
   `isDescartesQuadruple_mulVec_of_mem_apollonianGroup`); and the bend quadruples of the
   configurations reached by swaps form exactly the orbit of the Apollonian group
@@ -162,6 +164,15 @@ The positivity of the sum comes from the disjoint interiors: at most one circle 
 the other circles then lie inside it, and no three open half-planes are pairwise disjoint. -/
 theorem isDescartesQuadruple_bendQuadruple {D : Fin 4 → OrientedCircle}
     (hD : IsDescartesConfiguration D) : IsDescartesQuadruple (bendQuadruple D) := by
+  sorry
+
+/-- **Converse of Descartes' circle theorem.** Every Descartes quadruple is the bend quadruple of a
+Descartes configuration (README 5.3, *Existence*; Lagarias–Mallows–Wilks, *Beyond the Descartes
+circle theorem*, Theorem 3.1, which gives four circles whose interiors are disjoint with the given
+orientations or with all four reversed, the positive sum excluding the second case). -/
+theorem exists_isDescartesConfiguration_bendQuadruple {q : Fin 4 → ℝ}
+    (hq : IsDescartesQuadruple q) :
+    ∃ D : Fin 4 → OrientedCircle, IsDescartesConfiguration D ∧ bendQuadruple D = q := by
   sorry
 
 /-- `D'` is obtained from `D` by a swap: it is a Descartes configuration that differs from `D` at
