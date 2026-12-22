@@ -10,25 +10,26 @@ import TauCeti.Topology.MetricSpace.Length
 It states the roadmap's main definitions and headline theorems against the pinned Mathlib and
 Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 
-`IsHyperbolicWith` and `IsHyperbolic` are the definitions of a Mathlib pull request adding the
-file `Mathlib/Topology/MetricSpace/Hyperbolic.lean`, where they live in the namespace `Metric`.
-The definitions for groups follow a second one (README, References); here the four-point
-condition for a word metric is written out in its distance form, because the type synonym
-carrying the word metric (CoarseGeometryOfGroupsDictionary §1.4) is not in the pinned libraries.
-`IsQuasiGeodesicWith` restates CoarseGeometryOfGroupsDictionary §1.3, the quasi-isometric
-embeddings of §§3.2 and 4.2 are given by the two inequalities of
+The four-point condition, its comparison with slim triangles and the notion of a hyperbolic group
+belong to CoarseGeometryOfGroupsDictionary §§3.1, 3.3 and 4.1. This file repeats only the
+definitions its statements need. `IsHyperbolicWith` and `IsHyperbolic` have the form of a Mathlib
+pull request adding the file `Mathlib/Topology/MetricSpace/Hyperbolic.lean`, where they live in
+the namespace `Metric`. The definitions for groups follow a second one (README, References); here
+the four-point condition for a word metric is written out in its distance form, because the type
+synonym carrying the word metric (CoarseGeometryOfGroupsDictionary §1.4) is not in the pinned
+libraries. `IsQuasiGeodesicWith` restates CoarseGeometryOfGroupsDictionary §1.3, the
+quasi-isometric embeddings of §§3.2 and 4.2 are given by the two inequalities of
 CoarseGeometryOfGroupsDictionary §1.2, and the metrically proper and cobounded action of §4.2 by
 the two conditions of CoarseGeometryOfGroupsDictionary §§2.1–2.2. The constants of these
 inequalities are written as in the Conventions of the README.
 
-Stated here: the four-point condition (§1.1); slim triangles and the comparison (§2.2); the upper
-half-plane (§2.3); the stability of quasi-geodesics (§3.1) and invariance under quasi-isometric
-embeddings (§3.2); hyperbolic groups, independence of the generating family and finite groups
-(§4.1); quasi-isometry invariance for groups and geometric actions (§4.2); `ℤ`, free groups and
-`ℤⁿ` (§4.3); groups acting on the upper half-plane (§4.4); local geodesics (§5.1); locally
-geodesic words (§5.2); Dehn presentations and the existence of a finite one, the linear bound on
-area, finite presentability and the word problem (§5.3); cyclic subgroups and centralizers
-(§§6.1–6.2).
+Stated here: the four-point condition from a quasi-dense subspace (§1.1); the upper half-plane
+(§2.3); the stability of quasi-geodesics (§3.1) and invariance under quasi-isometric embeddings
+(§3.2); independence of the generating family (§4.1); quasi-isometry invariance for groups and
+geometric actions (§4.2); `ℤ`, free groups and `ℤⁿ` (§4.3); groups acting on the upper half-plane
+(§4.4); local geodesics (§5.1); locally geodesic words (§5.2); Dehn presentations and the
+existence of a finite one, the linear bound on area, finite presentability and the word problem
+(§5.3); cyclic subgroups and centralizers (§§6.1–6.2).
 
 Not stated here, each because it needs an object that is neither in the pinned libraries nor
 defined in this file, and that a hypothesis cannot stand for:
@@ -51,20 +52,15 @@ variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
 /-! ## Layer 1: the four-point condition -/
 
-/-- The four-point condition with constant `δ` (§1.1). -/
+/-- The four-point condition with constant `δ` (CoarseGeometryOfGroupsDictionary §3.1). -/
 def IsHyperbolicWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ w x y z : X,
     min (Metric.gromovProduct w x y) (Metric.gromovProduct w y z) - δ ≤ Metric.gromovProduct w x z
 
-/-- A pseudometric space satisfying the four-point condition for some constant (§1.1). -/
+/-- A pseudometric space satisfying the four-point condition for some constant
+(CoarseGeometryOfGroupsDictionary §3.1). -/
 class IsHyperbolic (X : Type*) [PseudoMetricSpace X] : Prop where
   exists_isHyperbolicWith : ∃ δ, IsHyperbolicWith X δ
-
-/-- The four-point condition in terms of distances (§1.1). -/
-theorem isHyperbolicWith_iff_dist {δ : ℝ} :
-    IsHyperbolicWith X δ ↔ ∀ w x y z : X,
-      dist x z + dist w y ≤ max (dist x y + dist w z) (dist y z + dist w x) + 2 * δ := by
-  sorry
 
 /-- The four-point condition passes from a quasi-dense subspace to the whole space (§1.1). -/
 theorem IsHyperbolicWith.of_isometry_of_quasiDenseRange {δ C : ℝ} {f : X → Y}
@@ -72,39 +68,16 @@ theorem IsHyperbolicWith.of_isometry_of_quasiDenseRange {δ C : ℝ} {f : X → 
     IsHyperbolicWith Y (δ + 6 * C) := by
   sorry
 
-/-- The four-point condition at one base point gives it at all, with twice the constant
-(§1.1). -/
-theorem isHyperbolicWith_two_mul_of_basepoint {δ : ℝ} (w : X)
-    (h : ∀ x y z : X,
-      min (Metric.gromovProduct w x y) (Metric.gromovProduct w y z) - δ ≤
-        Metric.gromovProduct w x z) :
-    IsHyperbolicWith X (2 * δ) := by
-  sorry
-
 /-! ## Layer 2: geodesic hyperbolic spaces -/
 
-/-- Geodesic triangles are `δ`-slim: each side is within `δ` of the union of the other two
+/-- Geodesic triangles are `δ`-slim: each side is within `δ` of the union of the other two. For
+`δ ≥ 0` this is equivalent to the thickening form of CoarseGeometryOfGroupsDictionary §3.1
 (§2.2). -/
 def HasSlimTrianglesWith (X : Type*) [PseudoMetricSpace X] (δ : ℝ) : Prop :=
   ∀ (x y z : X) (γ₁ γ₂ γ₃ : ℝ → X), TauCeti.IsGeodesicSegment γ₁ x y →
     TauCeti.IsGeodesicSegment γ₂ y z → TauCeti.IsGeodesicSegment γ₃ x z →
     ∀ p ∈ γ₃ '' Set.Icc (0 : ℝ) 1,
       ∃ q ∈ γ₁ '' Set.Icc (0 : ℝ) 1 ∪ γ₂ '' Set.Icc (0 : ℝ) 1, dist p q ≤ δ
-
-/-- Slim triangles give the four-point condition (§2.2). -/
-theorem HasSlimTrianglesWith.isHyperbolicWith [TauCeti.IsGeodesicSpace X] {δ : ℝ}
-    (h : HasSlimTrianglesWith X δ) : IsHyperbolicWith X (3 * δ) := by
-  sorry
-
-/-- The four-point condition gives slim triangles (§2.2). -/
-theorem IsHyperbolicWith.hasSlimTrianglesWith {δ : ℝ} (h : IsHyperbolicWith X δ) :
-    HasSlimTrianglesWith X (3 * δ) := by
-  sorry
-
-/-- A geodesic space is hyperbolic exactly when its geodesic triangles are slim (§2.2). -/
-theorem isHyperbolic_iff_exists_hasSlimTrianglesWith [TauCeti.IsGeodesicSpace X] :
-    IsHyperbolic X ↔ ∃ δ, HasSlimTrianglesWith X δ := by
-  sorry
 
 /-- The upper half-plane is a geodesic space (§2.3). -/
 theorem isGeodesicSpace_upperHalfPlane : TauCeti.IsGeodesicSpace UpperHalfPlane := by
@@ -143,14 +116,16 @@ theorem IsQuasiIsometricEmbedding.exists_hasSlimTrianglesWith [TauCeti.IsGeodesi
 
 variable {G ι : Type*} [Group G]
 
-/-- The four-point condition for the word metric of `P`, in distance form (§4.1). -/
+/-- The four-point condition for the word metric of `P`, in the distance form of
+CoarseGeometryOfGroupsDictionary §3.1 (§4.1). -/
 def Group.Generators.IsHyperbolicWith (P : Group.Generators G ι) (δ : ℝ) : Prop :=
   ∀ w x y z : G,
     (P.wordLength (x⁻¹ * z) + P.wordLength (w⁻¹ * y) : ℝ) ≤
       max (P.wordLength (x⁻¹ * y) + P.wordLength (w⁻¹ * z) : ℝ)
         (P.wordLength (y⁻¹ * z) + P.wordLength (w⁻¹ * x) : ℝ) + 2 * δ
 
-/-- A hyperbolic group: some finite generating family has a hyperbolic word metric (§4.1). -/
+/-- A hyperbolic group: some finite generating family has a hyperbolic word metric
+(CoarseGeometryOfGroupsDictionary §4.1, with a family in place of a set). -/
 class Group.IsHyperbolic (G : Type*) [Group G] : Prop where
   exists_isHyperbolicWith :
     ∃ (n : ℕ) (P : Group.Generators G (Fin n)) (δ : ℝ), Group.Generators.IsHyperbolicWith P δ
@@ -158,10 +133,6 @@ class Group.IsHyperbolic (G : Type*) [Group G] : Prop where
 /-- Hyperbolicity does not depend on the finite generating family (§4.1). -/
 theorem Group.isHyperbolic_iff [Finite ι] (P : Group.Generators G ι) :
     Group.IsHyperbolic G ↔ ∃ δ, Group.Generators.IsHyperbolicWith P δ := by
-  sorry
-
-/-- A finite group is hyperbolic (§4.1). -/
-theorem Group.IsHyperbolic.of_finite [Finite G] : Group.IsHyperbolic G := by
   sorry
 
 /-- **Quasi-isometry invariance** (§4.2): hyperbolicity passes along a quasi-isometric embedding

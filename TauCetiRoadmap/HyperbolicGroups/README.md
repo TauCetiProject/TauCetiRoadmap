@@ -3,16 +3,14 @@
 **Summary.** A metric space is hyperbolic, in Gromov's sense, when every four of its points are
 arranged as four points of a tree would be, up to a fixed error `δ`. In a geodesic space this
 says that every geodesic triangle is slim: each side lies within a fixed distance of the union of
-the other two. A finitely generated group is hyperbolic when its word metric is. This roadmap
-builds hyperbolic spaces in both forms, the stability of quasi-geodesics, hyperbolic groups with
-their invariance under quasi-isometry, Dehn's algorithm, and the structure of centralizers. Its
-main source is Office Hour 9 of *Office Hours with a Geometric Group Theorist*.
+the other two. A finitely generated group is hyperbolic when its word metric is. These notions and
+the agreement of the two forms belong to CoarseGeometryOfGroupsDictionary. On them this roadmap
+builds the geometric realization of a graph, the stability of quasi-geodesics, the invariance of
+hyperbolic groups under quasi-isometry and their examples, Dehn's algorithm, and the structure of
+centralizers. Its main source is Office Hour 9 of *Office Hours with a Geometric Group Theorist*.
 
 The headline theorems are these.
 
-- *Two definitions agree.* A geodesic space satisfies the four-point condition with some constant
-  if and only if its geodesic triangles are `δ`-slim for some `δ`; each constant can be taken to
-  be three times the other.
 - *Stability of quasi-geodesics.* In a geodesic space with `δ`-slim triangles, a
   `(c, b)`-quasi-geodesic and a geodesic with the same endpoints are at Hausdorff distance at most
   `R`, where `R` depends only on `δ`, `c` and `b`. Hence if `X` and `Y` are geodesic spaces, `Y`
@@ -20,9 +18,9 @@ The headline theorems are these.
 - *Hyperbolic groups.* Whether the word metric of a finite generating family satisfies the
   four-point condition does not depend on the family, and is invariant under quasi-isometry of
   groups. A group acting by isometries, metrically properly and coboundedly on a nonempty geodesic
-  space is hyperbolic if and only if the space is. Finite groups, `ℤ` and free groups of finite
-  rank are hyperbolic; so is every group acting properly discontinuously with compact quotient on
-  the hyperbolic plane. The group `ℤ²` is not hyperbolic.
+  space is hyperbolic if and only if the space is. The group `ℤ` and free groups of finite rank
+  are hyperbolic; so is every group acting properly discontinuously with compact quotient on the
+  hyperbolic plane. The group `ℤ²` is not hyperbolic.
 - *Dehn's algorithm.* For a hyperbolic group and a finite generating family there is `k` such
   that every nonempty word representing the identity contains a subword of length at most `k`
   that is not geodesic. Hence the group is finitely presented, with a Dehn presentation, a word
@@ -33,10 +31,9 @@ The headline theorems are these.
   no subgroup is isomorphic to `ℤ²`.
 
 Neighbours:
-- **Mathlib** supplies the Gromov product. The definitions of hyperbolic spaces and of
-  hyperbolic groups are the ones proposed for Mathlib, which this roadmap follows.
-- **CoarseGeometryOfGroupsDictionary** supplies quasi-isometries, quasi-geodesics, word metrics
-  with their Cayley-graph distance, and metrically proper and cobounded actions;
+- **CoarseGeometryOfGroupsDictionary** supplies the four-point condition, slim triangles and
+  their comparison, the notion of a hyperbolic group, quasi-isometries, quasi-geodesics, word
+  metrics with their Cayley-graph distance, and metrically proper and cobounded actions;
   **QuasiIsometries** supplies the Milnor–Schwarz lemma.
 - **OptimalTransport** plans the geodesic segments and geodesic spaces that Tau Ceti has; slim
   triangles are stated with them.
@@ -45,10 +42,10 @@ Neighbours:
 - **FuchsianOrbifolds** owns discrete groups acting on the upper half-plane and Poincaré's polygon
   theorem; §4.4 makes its cocompact groups hyperbolic.
 
-How to read the build: Layer 1 is the four-point condition. Layer 2 is geodesic spaces: the
-realization of a graph, slim triangles and the hyperbolic plane. Layer 3 is the stability of
-quasi-geodesics. Layer 4 is hyperbolic groups. Layer 5 is local geodesics and Dehn's algorithm.
-Layer 6 is cyclic subgroups and centralizers.
+How to read the build: Layer 1 is the passage from a quasi-dense subspace to the whole space, and
+the first examples. Layer 2 is geodesic spaces: the realization of a graph, slim polygons and the
+hyperbolic plane. Layer 3 is the stability of quasi-geodesics. Layer 4 is hyperbolic groups. Layer
+5 is local geodesics and Dehn's algorithm. Layer 6 is cyclic subgroups and centralizers.
 
 ## Conventions
 
@@ -56,12 +53,13 @@ Layer 6 is cyclic subgroups and centralizers.
   Mathlib, written `(x | y)_w`.
 - **Hyperbolic** always means the four-point condition: `Metric.IsHyperbolicWith X δ` says
   `min (x | y)_w (y | z)_w - δ ≤ (x | z)_w` for all `w, x, y, z`. The constant `δ` is a real
-  number. This is Gromov's definition (gromov87), and `(δ)`-hyperbolicity in the sense of
-  Bridson–Haefliger, Definition III.H.1.20.
+  number. This is the predicate of CoarseGeometryOfGroupsDictionary §3.1, Gromov's definition
+  (gromov87), and `(δ)`-hyperbolicity in the sense of Bridson–Haefliger, Definition III.H.1.20.
 - **Slim triangles** are a separate predicate, `Metric.HasSlimTrianglesWith X δ`, stated for
   geodesic triangles. Several textbooks, the Office Hours among them, call a geodesic space with
-  `δ`-slim triangles `δ`-hyperbolic; here the two constants are kept apart, and §2.2 relates
-  them.
+  `δ`-slim triangles `δ`-hyperbolic; here the two constants are kept apart, and are related by
+  CoarseGeometryOfGroupsDictionary §3.3. For `δ ≥ 0` the predicate is equivalent to the
+  `IsRipsHyperbolicWith X δ` of CoarseGeometryOfGroupsDictionary §3.1 (§2.2).
 - **Geodesics** are Tau Ceti's: `TauCeti.IsGeodesicSegment γ x y` for `γ : ℝ → X` read on
   `[0, 1]`, with `dist (γ s) (γ t) = |s - t| * dist x y`; a geodesic space is
   `TauCeti.IsGeodesicSpace`. The *side* of a geodesic segment is the set `γ '' Set.Icc 0 1`.
@@ -90,36 +88,30 @@ Layer 6 is cyclic subgroups and centralizers.
 
 ### 1.1 Hyperbolic pseudometric spaces
 
-Define
-- `Metric.IsHyperbolicWith X δ`, for a pseudometric space `X` and `δ : ℝ`:
-  `min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z` for all `w x y z`;
-- the class `Metric.IsHyperbolic X`: this holds for some `δ`.
-
-Prove:
-- monotonicity in `δ`, and `0 ≤ δ` for nonempty `X`;
-- the distance form (`isHyperbolicWith_iff_dist`): `IsHyperbolicWith X δ` iff
+The four-point condition is CoarseGeometryOfGroupsDictionary §3.1. For a pseudometric space `X` and
+`δ : ℝ`, `Metric.IsHyperbolicWith X δ` is its predicate:
+`min (gromovProduct w x y) (gromovProduct w y z) - δ ≤ gromovProduct w x z` for all `w x y z`. The
+class `Metric.IsHyperbolic X` says that this holds for some `δ`; it is the "Gromov hyperbolic" of
+that section. From the same section come:
+- the distance form: `IsHyperbolicWith X δ` iff
   `dist x z + dist w y ≤ max (dist x y + dist w z) (dist y z + dist w x) + 2 * δ` for all
   `w x y z`;
-- the condition passes to a space that maps isometrically into `X`, in particular to a subtype
-  of `X`, with the same constant;
-- from a quasi-dense subspace (`IsHyperbolicWith.of_isometry_of_quasiDenseRange`): if `f : X → Y`
-  is an isometry, every point of `Y` is within `C` of its range and `X` is `δ`-hyperbolic, then
-  `Y` is `(δ + 6 * C)`-hyperbolic;
-- one base point is enough (`isHyperbolicWith_two_mul_of_basepoint`): if
-  `min (x | y)_w (y | z)_w - δ ≤ (x | z)_w` for one `w` and all `x y z`, then
-  `IsHyperbolicWith X (2 * δ)`;
-- a space of diameter at most `k` is `k`-hyperbolic; hence a bounded space is hyperbolic.
+- monotonicity in `δ`, and `0 ≤ δ` for nonempty `X`;
+- invariance under isometries and passage to subspaces, hence to every space with an isometry
+  into `X`, with the same constant;
+- the passage from one base point, with constant `δ`, to all, with constant `2 * δ`;
+- the hyperbolicity of bounded spaces, with the diameter as constant.
 
-For the first, third and last of these the Mathlib file of Conventions has names of its own,
-which are the ones to use; neither the pins nor `Suggested.lean` declare them.
+Prove, from a quasi-dense subspace to the whole space
+(`IsHyperbolicWith.of_isometry_of_quasiDenseRange`): if `f : X → Y` is an isometry, every point of
+`Y` is within `C` of its range and `X` is `δ`-hyperbolic, then `Y` is `(δ + 6 * C)`-hyperbolic.
+CoarseGeometryOfGroupsDictionary §4.1 has the case of a group in the realization of its Cayley
+graph, with `C = 1/2`, as a remark.
 
-*Needs:* CoarseGeometryOfGroupsDictionary §1.2; Mathlib `Metric.gromovProduct`,
-`Metric.gromovProduct_le_dist_left`, `Isometry`.
+*Needs:* CoarseGeometryOfGroupsDictionary §§1.2, 3.1; Mathlib `Metric.gromovProduct`, `Isometry`.
 
 **Checks.**
 
-- `ℝ` is `0`-hyperbolic.
-- `IsHyperbolicWith X δ` for a nonempty `X` and `δ < 0` is false: take `w = x = y = z`.
 - The empty space is `δ`-hyperbolic for every real `δ`, negative ones included.
 - The graph of `x ↦ |x|` in the Euclidean plane, with the restricted metric, is not hyperbolic,
   although `x ↦ (x, |x|)` is a surjective bilipschitz map from `ℝ`. The four-point condition is
@@ -143,7 +135,7 @@ Prove:
   inequality to every base point.
 - **Euclidean spaces.** `EuclideanSpace ℝ (Fin n)` is hyperbolic iff `n ≤ 1`.
 
-*Needs:* §1.1; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `SimpleGraph.IsTree`,
+*Needs:* CoarseGeometryOfGroupsDictionary §§1.4, 3.1; Mathlib `SimpleGraph.IsTree`,
 `SimpleGraph.dist`, `IsUltrametricDist`, `FreeGroup.norm`; Tau Ceti
 `FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`, `TauCeti.LyndonLength.freeGroupNorm`,
 `TauCeti.LyndonLength.min_map_add_map_sub_map_le`.
@@ -158,7 +150,7 @@ Prove:
 
 ### Dependencies
 
-CoarseGeometryOfGroupsDictionary §§1.2, 1.4; Mathlib `Metric.gromovProduct`; Tau Ceti
+CoarseGeometryOfGroupsDictionary §§1.2, 1.4, 3.1; Mathlib `Metric.gromovProduct`; Tau Ceti
 `FreeGroup.norm_inv_mul_add_two_mul_commonPrefixLength`,
 `TauCeti.LyndonLength.min_map_add_map_sub_map_le`.
 
@@ -206,34 +198,43 @@ Define the vertex map `SimpleGraph.Realization.vertex : V → Γ.Realization`. P
 
 Define `Metric.HasSlimTrianglesWith X δ`: for all `x y z` and all geodesic segments `γ₁` from `x`
 to `y`, `γ₂` from `y` to `z` and `γ₃` from `x` to `z`, every point of the side of `γ₃` is within
-`δ` of a point of the side of `γ₁` or of `γ₂`. Prove, for a geodesic space `X`:
-- for a geodesic segment `γ` from `x` to `y` with side `s`, and every `p`:
+`δ` of a point of the side of `γ₁` or of `γ₂`. The predicate `IsRipsHyperbolicWith X δ` of
+CoarseGeometryOfGroupsDictionary §3.1 asks instead that the side lie in the closed thickening
+`Metric.cthickening δ` of the union of the other two. Prove, for every pseudometric space `X`:
+- for `δ ≥ 0`, `HasSlimTrianglesWith X δ` iff `IsRipsHyperbolicWith X δ`. A point of the closed
+  thickening is one whose distance to the set, an infimum, is at most `δ`. The sides are compact,
+  being images of `[0, 1]` under Lipschitz maps, so the infimum is attained, also when it equals
+  `δ`;
+- for `δ < 0`, `HasSlimTrianglesWith X δ` holds only for empty `X`, by the constant triangles,
+  whereas `IsRipsHyperbolicWith X δ` is `IsRipsHyperbolicWith X 0`, the thickening being the
+  closure;
+- **polygons**: with `δ`-slim triangles in a geodesic space, every point of one side of a geodesic
+  `n`-gon, `n ≥ 3`, is within `(n - 2) * δ` of the union of the other sides.
+
+By the first two, the results of CoarseGeometryOfGroupsDictionary §3.3 hold for
+`HasSlimTrianglesWith`, for every real `δ`:
+- in a geodesic space, `δ`-slim triangles imply `IsHyperbolicWith X (3 * δ)`;
+- in every pseudometric space, `IsHyperbolicWith X δ` implies `(3 * δ)`-slim triangles;
+- hence a geodesic space is hyperbolic iff its triangles are `δ`-slim for some `δ`;
+- for a geodesic segment from `x` to `y` with side `s`, and every `p`,
   `gromovProduct p x y ≤ Metric.infDist p s` in every pseudometric space, and
-  `Metric.infDist p s ≤ gromovProduct p x y + 2 * δ` when triangles are `δ`-slim;
-- `HasSlimTrianglesWith.isHyperbolicWith`: `δ`-slim triangles imply `IsHyperbolicWith X (3 * δ)`;
-- `IsHyperbolicWith.hasSlimTrianglesWith`: `IsHyperbolicWith X δ` implies `(3 * δ)`-slim
-  triangles, and this direction holds in every pseudometric space;
-- hence `isHyperbolic_iff_exists_hasSlimTrianglesWith`;
-- **polygons**: with `δ`-slim triangles, every point of one side of a geodesic `n`-gon, `n ≥ 3`,
-  is within `(n - 2) * δ` of the union of the other sides.
+  `Metric.infDist p s ≤ gromovProduct p x y + 2 * δ` in a geodesic space with `δ`-slim triangles
+  (the route of that section).
 
-(bridsonHaefliger99, Definition III.H.1.1 and Proposition III.H.1.22; druțuKapovich18, Lemma
-11.22, for the comparison of the Gromov product with the distance to a geodesic.)
+(bridsonHaefliger99, Definition III.H.1.1 and Proposition III.H.1.22.)
 
-*Needs:* §1.1; Mathlib `Metric.infDist`; Tau Ceti `TauCeti.IsGeodesicSegment`,
-`TauCeti.IsGeodesicSpace`.
+*Needs:* CoarseGeometryOfGroupsDictionary §§3.1, 3.3; Mathlib `Metric.infDist`,
+`Metric.cthickening`, `IsCompact.cthickening_eq_biUnion_closedBall`,
+`Metric.cthickening_of_nonpos`; Tau Ceti `TauCeti.IsGeodesicSegment`, `TauCeti.IsGeodesicSpace`.
 
 **Checks.**
 
-- In `ℝ` every geodesic triangle is `0`-slim: one side is the union of the other two, or lies in
-  it.
-- In the Euclidean plane the midpoint of the hypotenuse of the triangle with vertices `0`,
-  `(t, 0)`, `(0, t)` is at distance `t / 2` from each of the other two sides, so triangles are
-  not `δ`-slim for any `δ`.
-- The equivalence needs a geodesic space. The points of the Euclidean plane with rational
-  coordinates, with the restricted metric, have no geodesic segment between two distinct points,
-  so all their geodesic triangles are `0`-slim; the space is not hyperbolic, being dense in the
-  plane (§1.1).
+- On a one-point space `IsRipsHyperbolicWith X (-1)` holds and `HasSlimTrianglesWith X (-1)` does
+  not.
+- Slim triangles give hyperbolicity only in a geodesic space. The points of the Euclidean plane
+  with rational coordinates, with the restricted metric, have no geodesic segment between two
+  distinct points, so all their geodesic triangles are `0`-slim; the space is not hyperbolic,
+  being dense in the plane (§1.1).
 
 ### 2.3 The hyperbolic plane
 
@@ -248,11 +249,12 @@ between `M p q ^ 2 / (2 * p.im * q.im)` and `3 * M p q ^ 2 / (2 * p.im * q.im)`;
 `exp d / 2 ≤ cosh d ≤ exp d` this gives `D p q - log 2 ≤ dist p q ≤ D p q + log 3`. The function
 `M` satisfies `M p r ≤ 2 * max (M p q) (M q r)`, and any such function satisfies
 `M x w * M y z ≤ 4 * max (M x y * M z w) (M x z * M y w)`. Taking logarithms, the terms
-`log p.im` cancel between the two sides, and the distance form of §1.1 holds with
-`2 * δ = 2 * log 4 + 2 * log 3 + 2 * log 2`. The constant is not optimal.
+`log p.im` cancel between the two sides, and the distance form of
+CoarseGeometryOfGroupsDictionary §3.1 holds with `2 * δ = 2 * log 4 + 2 * log 3 + 2 * log 2`. The
+constant is not optimal.
 
-*Needs:* §1.1; Mathlib `UpperHalfPlane.cosh_dist`, the metric on `UpperHalfPlane`; Tau Ceti
-`TauCeti.IsGeodesicSpace`.
+*Needs:* CoarseGeometryOfGroupsDictionary §3.1; Mathlib `UpperHalfPlane.cosh_dist`, the metric on
+`UpperHalfPlane`; Tau Ceti `TauCeti.IsGeodesicSpace`.
 
 **Checks.**
 
@@ -263,8 +265,8 @@ between `M p q ^ 2 / (2 * p.im * q.im)` and `3 * M p q ^ 2 / (2 * p.im * q.im)`;
 
 ### Dependencies
 
-Layer 1; CoarseGeometryOfGroupsDictionary §1.2; Mathlib `SimpleGraph.dist`,
-`UpperHalfPlane.cosh_dist`; Tau Ceti `TauCeti.IsGeodesicSpace`.
+CoarseGeometryOfGroupsDictionary §§1.2, 3.1, 3.3; Mathlib `SimpleGraph.dist`,
+`Metric.cthickening`, `UpperHalfPlane.cosh_dist`; Tau Ceti `TauCeti.IsGeodesicSpace`.
 
 ## Layer 3: stability of quasi-geodesics
 
@@ -314,7 +316,7 @@ Prove:
 `Suggested.lean` states the first of these with the two inequalities of a `(c, b)`-quasi-isometric
 embedding (CoarseGeometryOfGroupsDictionary §1.2, in the form of Conventions) as its hypothesis.
 
-*Needs:* §§1.1, 2.1, 2.2, 3.1; CoarseGeometryOfGroupsDictionary §§1.2, 1.3, 1.4.
+*Needs:* §§1.1, 2.1, 2.2, 3.1; CoarseGeometryOfGroupsDictionary §§1.2, 1.3, 1.4, 3.1, 3.3.
 
 **Checks.**
 
@@ -324,36 +326,40 @@ embedding (CoarseGeometryOfGroupsDictionary §1.2, in the form of Conventions) a
 
 ### Dependencies
 
-Layers 1–2; CoarseGeometryOfGroupsDictionary §§1.2, 1.3, 1.4.
+Layers 1–2; CoarseGeometryOfGroupsDictionary §§1.2, 1.3, 1.4, 3.1, 3.3.
 
 ## Layer 4: hyperbolic groups
 
 ### 4.1 The definition
 
-For `P : Group.Generators G ι` define `P.IsHyperbolicWith δ` as
+Hyperbolic groups are those of CoarseGeometryOfGroupsDictionary §4.1: for some finite set
+generating `G`, the word metric is Gromov hyperbolic. The definition includes finite generation,
+and that section shows that finite groups are hyperbolic. The statements here use generating
+families in place of sets. For `P : Group.Generators G ι` define `P.IsHyperbolicWith δ` as
 `Metric.IsHyperbolicWith P.WithWordMetric δ`, and the class `Group.IsHyperbolic G`: there are `n`,
 a generating family `P : Group.Generators G (Fin n)` and `δ` with `P.IsHyperbolicWith δ`. Prove:
-- `P.IsHyperbolicWith δ` unfolds to the four-point inequality for the distances
-  `P.wordLength (g⁻¹ * h)`, and holds with `2 * δ` as soon as it holds at the base point `1`;
-- a hyperbolic group is finitely generated, and a finite group is hyperbolic
-  (`Group.IsHyperbolic.of_finite`);
+- **agreement**: `Group.IsHyperbolic G` iff `G` is hyperbolic in the sense of
+  CoarseGeometryOfGroupsDictionary §4.1, since the word length of a family is that of the set of
+  its values;
 - **independence of the generating family** (`Group.isHyperbolic_iff`): for a generating family
   `P` with finite index type, `Group.IsHyperbolic G` iff `P.IsHyperbolicWith δ` for some `δ`.
+  CoarseGeometryOfGroupsDictionary §4.1 cites this (druțuKapovich18, Corollary 11.43) and does not
+  prove it.
 
-`Suggested.lean` takes the unfolded inequality, in the distance form of §1.1, as its definition
-of `P.IsHyperbolicWith δ`.
+`Suggested.lean` takes as its definition of `P.IsHyperbolicWith δ` the distance form of
+CoarseGeometryOfGroupsDictionary §3.1, written for the distances `P.wordLength (g⁻¹ * h)`.
 
 *Proof sketch of independence.* By §3.2 the question is whether the realization of the Cayley
 graph is hyperbolic; the realizations for two finite families are geodesic spaces, quasi-isometric
 by the change of generators of CoarseGeometryOfGroupsDictionary §1.4 and by §2.1 here.
 
-*Needs:* §§1.1, 2.1, 3.2; CoarseGeometryOfGroupsDictionary §1.4; Mathlib `Group.Generators`,
-`Group.FG`.
+*Needs:* §§2.1, 3.2; CoarseGeometryOfGroupsDictionary §§1.4, 3.1, 4.1; Mathlib
+`Group.Generators`, `Group.Generators.ofSet`.
 
 **Checks.**
 
-- For `ℤ` with the family `(1)`, `IsHyperbolicWith 0`. With the family `(2, 3)` the points
-  `0, 1, 2, 3` have word distances `d(0,1) = d(1,2) = d(2,3) = 2` and
+- `ℤ` with the family `(1)` is `0`-hyperbolic (CoarseGeometryOfGroupsDictionary §4.1). With the
+  family `(2, 3)` the points `0, 1, 2, 3` have word distances `d(0,1) = d(1,2) = d(2,3) = 2` and
   `d(0,2) = d(1,3) = d(0,3) = 1`. The three sums of opposite pairs are `4`, `3` and `2`, so
   `IsHyperbolicWith δ` forces `δ ≥ 1/2`. The constant changes with the generators; that some
   constant exists does not.
@@ -399,10 +405,10 @@ Prove:
 
 *Proof sketch of the last.* Otherwise, for word metrics with the product family,
 `dist (g, 1) (1, h) = |g| + |h|`, and the four points `(1, 1)`, `(g, 1)`, `(g, h)`, `(1, h)` with
-`|g| = |h| = m` violate the distance form of §1.1 for large `m`; infinite finitely generated
-groups have elements of every word length.
+`|g| = |h| = m` violate the distance form of CoarseGeometryOfGroupsDictionary §3.1 for large `m`;
+infinite finitely generated groups have elements of every word length.
 
-*Needs:* §§1.1, 1.2, 4.1, 4.2; CoarseGeometryOfGroupsDictionary §1.4; QuasiIsometries §5.3.
+*Needs:* §§1.2, 4.1, 4.2; CoarseGeometryOfGroupsDictionary §§1.4, 3.1; QuasiIsometries §5.3.
 
 **Checks.**
 
@@ -430,7 +436,7 @@ FuchsianOrbifolds §2.3, and is not a target here.
 
 ### Dependencies
 
-Layers 1–3; CoarseGeometryOfGroupsDictionary §§1.2, 1.4, 2.1, 2.2;
+Layers 1–3; CoarseGeometryOfGroupsDictionary §§1.2, 1.4, 2.1, 2.2, 3.1, 4.1;
 QuasiIsometries §§4.3, 5.2, 5.3.
 
 ## Layer 5: local geodesics and Dehn's algorithm
@@ -598,19 +604,26 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 
 ## Scope and ownership
 
-- **Owned here.** The four-point condition and its first examples (Layer 1); the geometric
-  realization of a connected graph, slim triangles, the hyperbolicity of the upper half-plane
-  (Layer 2); stability of quasi-geodesics and invariance of hyperbolicity for geodesic spaces
-  (Layer 3); hyperbolic groups, their invariance and first examples (Layer 4); local geodesics,
-  Dehn presentations, the linear bound on area and the word problem (Layer 5);
-  quasi-isometrically embedded cyclic subgroups, centralizers and the absence of `ℤ²` (Layer 6).
+- **Owned here.** Hyperbolicity from a quasi-dense subspace, and the first examples of hyperbolic
+  spaces (Layer 1); the geometric realization of a connected graph, the form of slim triangles
+  with an attained distance and its agreement with the thickening form, slim polygons, the
+  hyperbolicity of the upper half-plane (Layer 2); stability of quasi-geodesics and invariance of
+  hyperbolicity for geodesic spaces (Layer 3); independence of hyperbolicity of a group from the
+  generating family, its invariance under quasi-isometry and geometric actions, and examples
+  (Layer 4); local geodesics, Dehn presentations, the linear bound on area and the word problem
+  (Layer 5); quasi-isometrically embedded cyclic subgroups, centralizers and the absence of `ℤ²`
+  (Layer 6).
 - **Supplied by Mathlib at the pin.** The Gromov product, graph distance and trees, ultrametric
   distances, the upper half-plane with its metric and its `SL(2, ℝ)`-action, Hausdorff distance,
   virtually cyclic groups.
 - **Supplied by Tau Ceti.** Geodesic segments and geodesic spaces.
-- **Left to CoarseGeometryOfGroupsDictionary.** Quasi-isometric embeddings and quasi-isometries,
-  quasi-geodesics, word metrics with their Cayley-graph distance and change of generators,
-  quasi-isometry of finitely generated groups, metrically proper and cobounded actions.
+- **Left to CoarseGeometryOfGroupsDictionary.** The four-point condition with its distance form
+  and the change of base point, slim triangles and their comparison with the four-point
+  condition, the bounds between Gromov products and distances to geodesics, the definition of a
+  hyperbolic group and the hyperbolicity of finite groups (its §§3.1, 3.3, 4.1). Quasi-isometric
+  embeddings and quasi-isometries, quasi-geodesics, word metrics with their Cayley-graph distance
+  and change of generators, quasi-isometry of finitely generated groups, metrically proper and
+  cobounded actions.
 - **Left to QuasiIsometries.** The Milnor–Schwarz lemma, the quasi-isometries given by subgroups
   of finite index and by finite kernels, and the quasi-isometry of `ℤⁿ` with Euclidean space.
 - **Left to DehnFunctions.** Area, Dehn functions, their invariance, and the equivalence between
@@ -630,8 +643,9 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 
 ### From Mathlib
 
-- `Metric.gromovProduct`, `Metric.gromovProduct_eq`, `Metric.gromovProduct_le_dist_left`,
-  `Metric.gromovProduct_nonneg` (`Mathlib/Topology/MetricSpace/GromovProduct.lean`).
+- `Metric.gromovProduct` (`Mathlib/Topology/MetricSpace/GromovProduct.lean`).
+- `Metric.cthickening`, `Metric.cthickening_of_nonpos`,
+  `IsCompact.cthickening_eq_biUnion_closedBall` (`Mathlib/Topology/MetricSpace/Thickening.lean`).
 - `Metric.infDist`, `Metric.hausdorffDist`
   (`Mathlib/Topology/MetricSpace/HausdorffDistance.lean`); `IsUltrametricDist`
   (`Mathlib/Topology/MetricSpace/Ultra/Basic.lean`); `Isometry`, `ProperSpace`.
@@ -640,7 +654,8 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
   `SimpleGraph.LocallyFinite`.
 - `UpperHalfPlane`, `UpperHalfPlane.cosh_dist`, its metric, properness and the isometric action
   of `SL(2, ℝ)` (`Mathlib/Analysis/Complex/UpperHalfPlane/Metric.lean`).
-- `Group.Generators`, `Group.Generators.IsGeodesic`, `Group.Generators.wordLength`
+- `Group.Generators`, `Group.Generators.ofSet` (`Mathlib/GroupTheory/Generators.lean`);
+  `Group.Generators.IsGeodesic`, `Group.Generators.wordLength`
   (`Mathlib/Geometry/Group/WordMetric.lean`); `FreeGroup.norm`.
 - `Group.Presentation` (`Mathlib/GroupTheory/Presentation.lean`), `Group.IsFinitelyPresented`
   (`Mathlib/GroupTheory/FinitelyPresentedGroup.lean`), `Group.conjugatesOfSet`; `ComputablePred`
@@ -675,6 +690,15 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
   proper space.
 - §2.2: metrically proper actions, and their agreement with properly discontinuous actions on a
   proper space.
+- §3.1: `IsHyperbolicWith` and Gromov hyperbolic spaces; the four-point form in distances; one base
+  point (`isHyperbolicWith_two_mul_of_basepoint` there); monotonicity in `δ`, `0 ≤ δ` for nonempty
+  spaces, subspaces and isometries, bounded spaces; `IsRipsHyperbolicWith`, slim triangles with
+  the closed thickening.
+- §3.3: `isHyperbolicWith_three_mul`, for `δ ≥ 0`, and `isRipsHyperbolicWith_three_mul`, the
+  comparison of the two with the constant `3δ` in each direction; the bounds between the Gromov
+  product and the distance to a geodesic, in its route. §2.2 here carries them to
+  `HasSlimTrianglesWith`.
+- §4.1: hyperbolic groups, through a finite generating set; finite groups are hyperbolic.
 
 ### From other roadmaps
 
@@ -699,7 +723,7 @@ Layers 1–5; CoarseGeometryOfGroupsDictionary §§1.2, 1.4.
 - **Existing formalizations.** Mathlib pull requests
   [#43723](https://github.com/leanprover-community/mathlib4/pull/43723) and
   [#44339](https://github.com/leanprover-community/mathlib4/pull/44339) (H. L. Su, K. Hristova):
-  the definitions of §1.1 and §4.1. D. Kaysin, `lean-coarse-geometry`
+  the forms of the definitions used in §1.1 and §4.1. D. Kaysin, `lean-coarse-geometry`
   (<https://github.com/dkaysin/lean-coarse-geometry>): slim triangles and the four-point
   condition with the constants of §2.2, and the stability of quasi-geodesics of §3.1.
   S. Gouëzel, *Gromov hyperbolicity*, Archive of Formal Proofs (2018), in Isabelle/HOL, and
