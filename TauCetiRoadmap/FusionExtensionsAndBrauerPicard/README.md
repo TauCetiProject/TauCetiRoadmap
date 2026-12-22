@@ -38,12 +38,13 @@ factorization theorem of BraidedFusionAndModularData.
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
 **sol 6.1**, using **the textbooks and papers cited in References** as
-mathematical sources.
+mathematical sources. The finite Picard and centre additions were aided by
+**Muse Spark and Codex**.
 
 ## Conventions
 
 k is algebraically closed of characteristic zero, C is a fusion category,
-and G is finite. A G-extension `E=⊕_{g∈G}E_g` has faithful grading and
+and G is finite. A G-extension `E=⊕ E_g` (g∈G) has faithful grading and
 an identified neutral tensor category E_e≃C. Equivalences preserve the
 G labels and this neutral identification up to the specified comparison.
 For fixed component bimodules and product systems the finer gauge
@@ -155,9 +156,9 @@ Construct C_A⊠_C C_B≃C_(A⊗B), where the tensor-product multiplication
 crosses B past A by c_(B,A), and prove exactness of this algebra model
 under the stated exactness hypotheses.
 
-Source: [DN] §§2.7–2.9 and 3.1–3.3, equations `right associativity`,
-`middle associativity`, `az`, Proposition `AB`, and the Azumaya criterion
-citing [OZ] Theorem 3.1.
+Source: [DN] §§2.7–2.9 and 3.1–3.2: equations (16)–(17),
+Proposition 3.4, equation (27), Definition 3.5, and the paragraph after
+Definition 3.5 reporting the Azumaya criterion of [OZ] Theorem 3.1.
 *Needs:* TensorMoritaAndCentres §§0.1–0.2, 1.1–1.3, 2.1–2.2;
 FiniteTensorAndExactModuleCategories §§1.1–1.2, 2.1–2.2, 3.2;
 Mathlib braided monoidal categories, monoid objects and duality.
@@ -185,8 +186,8 @@ the associated equivalence of algebra-module categories. These targets
 construct the tensor boundary and the identities used for Peiffer;
 the braided homomorphism and crossed-module structure are targets of §1.5.
 
-Source: [DN] §§3.3–3.4, equations `phi is bim`, `tensoriality of phi+`,
-`tensoriality of phi`, Proposition `AB=BA`, Theorem `crmodthm`.
+Source: [DN] §§3.2–3.3: equations (28)–(29), Lemma 3.6 and (30),
+Proposition 3.7, Definition 3.8 and Theorem 3.10, including (36).
 *Needs:* §0.4; Mathlib quotient groups and group actions.
 
 ## Layer 1: centres and pointed computations
@@ -202,7 +203,7 @@ and establish both inverse comparisons. The group statement requires
 full faithfulness of the categorical transport on equivalences, not
 merely the assertion that equal centres imply existence of some Morita
 witness. Prove the equivalence of the associated categorical 1-group
-truncations and its identification of the Z_inv coefficient action. *Needs:* Layer 0 and
+truncations and its identification of the Z_inv coefficient action. *Needs:* §§0.1–0.2 and
 TensorMoritaAndCentres Layer 3; [ENO] Theorems 1.1 and 5.2.
 
 ### 1.2 Pointed metric coordinates and Lagrangian correspondences
@@ -229,9 +230,9 @@ Proposition 10.3, Theorem 10.4 and Corollary 10.5 in §§10.1–10.3.
 
 ### 1.3 The finite BrPic–centre comparison with its inverse
 
-Extend the invertible-bimodule group and centre comparison of §§0.2 and
-1.1 to finite tensor C using the generic constructions of §0.4. For an
-invertible C-bimodule M construct the braided equivalences
+Use the invertible-bimodule constructions of §§0.1–0.2 at the finite
+tensor generality fixed in Conventions. For an invertible C-bimodule M
+construct the braided equivalences
 a_M,b_M:Z(C)→Fun_(C⊠C^rev)(M,M) from left and right central actions,
 and Φ(M)=b_M⁻¹∘a_M. Keep the opposite-tensor adapters and actual
 half-braidings. Construct Φ(M⊠_C N)≅Φ(M)∘Φ(N) and its coherent unit
@@ -252,10 +253,10 @@ autoequivalence. Conclude BrPic(C)≅Aut_br(Z(C)), natural under Morita
 transport. This finite target is the group comparison, rather than an
 assertion of equivalence of higher categorical groups.
 
-Source: [DN] §4.1, Theorem `BrPic=Autbr theorem`, equations `big thing`
-and `Psi`; the exact-algebra reconstruction uses the [CSZ]/[OU] route
+Source: [DN] §4.1, Theorem 4.1 with equations (37)–(44), and
+(46)–(48); the exact-algebra reconstruction uses the [CSZ]/[OU] route
 specified in TensorMoritaAndCentres §3.3.
-*Needs:* §0.4; TensorMoritaAndCentres §§2.2, 3.1–3.3;
+*Needs:* §§0.1–0.2; TensorMoritaAndCentres §§2.2, 3.1–3.3;
 FiniteTensorAndExactModuleCategories §§0.5, 3.1–3.2.
 
 ### 1.4 Tensor-trivializable centre autoequivalences and the Picard image
@@ -264,7 +265,8 @@ Construct the canonical braided embeddings i₊:C→Z(C) and
 i₋:C̄→Z(C), where C̄ has inverse braiding, with the explicit conversion
 from the tensor-opposite convention. Define F to be tensor-trivializable
 on an embedding i when there exists a natural isomorphism i⋙F≅i whose
-hom is monoidal. Form the subgroup Aut_br(Z(C);C₊) of classes admitting
+hom is monoidal (`TrivializableOn` in `Suggested.lean`). Form the subgroup
+Aut_br(Z(C);C₊) of classes admitting
 such a trivialization, proving identity, product, inverse and independence
 of representatives. A chosen trivialization is not part of a group element.
 Prove that i₋'s image centralizes i₊'s image and is its full centralizer.
@@ -277,9 +279,8 @@ comparison descends to the exact simple-quotient model and is independent
 of its choices. Obtain Pic(C)≅Aut_br(Z(C);C₊), with the balanced product
 comparison and inverse, rather than merely membership of its image.
 
-Source: [DN] Definition `trivializable def`, §4.2, equations
-`aM computation`, `bM computation`, `M*X`, `X*M`, and Theorem
-`Drinfeld's Theorem`.
+Source: [DN] Definition 2.1 and §4.2, equations (50)–(54), (56),
+and Theorem 4.3.
 *Needs:* §1.3; BraidedFusionAndModularData §§5.1, 5.4–5.5;
 Mathlib monoidal natural transformations and full subcategories.
 
@@ -287,7 +288,10 @@ Mathlib monoidal natural transformations and full subcategories.
 compatibility do not define this subgroup. Ordinary natural isomorphisms
 are likewise insufficient. The identity and composites admit actual
 monoidal trivializations; the inverse uses a monoidal equivalence with
-monoidal unit and counit, not two unrelated monoidal functors.
+monoidal unit and counit, not two unrelated monoidal functors. The four
+basic API signatures in `Suggested.lean` are sanity checks of
+`TrivializableOn` using Mathlib's monoidal natural-transformation instances;
+they do not express the Picard–centre comparison theorem.
 
 ### 1.5 Boundary restriction, crossed-module comparison and factorization
 
@@ -296,8 +300,9 @@ F to C₋ and convert the reverse-braiding/tensor convention explicitly to
 define the homomorphism Σ:Aut_br(Z(C);C₊)→Aut_br(C). Prove ΣΦ=∂
 by identifying the two restrictions of a_M,b_M with α⁺_M,α⁻_M.
 This proves braidedness and the product law of the tensor boundary from
-§0.5. Prove _{∂_M}N≃M⊠_C N⊠_C M⁻¹ using §0.5's algebra
-isomorphism and §0.4's balanced-product comparison. Lift g to its
+§0.5. Prove `(∂_M)·N≃M⊠_C N⊠_C M⁻¹`, where `(∂_M)·N` is N
+twisted by ∂_M, using §0.5's algebra isomorphism and §0.4's
+balanced-product comparison. Lift g to its
 canonical braided centre autoequivalence g̃ and construct the conjugation
 action F↦g̃Fg̃⁻¹. Prove Φ(_g M)=g̃Φ(M)g̃⁻¹, hence complete the
 crossed-module packaging and the isomorphism
@@ -310,9 +315,8 @@ C'≃Vect_fd(k) from the finite factorization theorem of
 BraidedFusionAndModularData §5.4; a fusion S-matrix criterion does not
 supply this nonsemisimple statement.
 
-Source: [DN] §4.2, Lemma `two inductions`, Lemma `eqphi`, Corollaries
-`Aut crossed module`, `P iso A`, Remark `imp` (braidedness), and the
-following factorizability corollary (Corollary 4.6).
+Source: [DN] §4.3, Lemmas 4.4 and 4.7, Corollaries 4.8–4.9,
+Remark 4.5 (braidedness), and Corollary 4.6 (factorizability).
 *Needs:* §§0.5, 1.4; BraidedFusionAndModularData §5.4;
 Tau Ceti `TauCeti.Algebra.Category.CrossedModuleCat.Basic`.
 
@@ -326,8 +330,12 @@ tensor and unit comparisons, so j lands in ker ∂. For any invertible
 C-module prove that the restrictions of α⁺ and α⁻ to C' agree as tensor
 functors. Conclude that ∂_M is tensor-trivializable on C'. Construct
 restriction Aut_br(C)→Aut_br(C'), prove image ∂ is killed, and use its
-normality from the Peiffer identity to obtain
-coker ∂→Aut_br(C'). Prove naturality under braided equivalences.
+normality, which follows from the equivariance law
+`∂(_g M)=g∂_M g⁻¹` of §0.5, to obtain coker ∂→Aut_br(C').
+Indeed, conjugation by g sends ∂_M to the boundary of the twisted module
+_g M. The Peiffer identity of §1.5 instead identifies the action of a
+boundary with conjugation in Pic(C). Prove naturality under braided
+equivalences.
 
 Identify ker ∂ via §1.5 with the subgroup of Aut_br(Z(C)) admitting
 tensor trivializations separately on C₊ and C₋. Supply the induced
@@ -338,34 +346,40 @@ two subcategories are not silently identified with a trivialization on
 their join: such a strengthening needs a compatible descent construction
 over their common symmetric centre.
 
-Source: [DN] §4.3, equation `ker`, equation `coc`, and the first
-restriction characterization in the proof of Proposition `ke`.
+Source: [DN] §4.4, equations (61)–(62), and the first restriction
+characterization in the proof of Proposition 4.10; normality uses
+Definition 3.8, equation (33), and Remark 3.9 in §3.3.
 *Needs:* §§0.4–0.5, 1.4–1.5; BraidedFusionAndModularData §5.1;
 TensorMoritaAndCentres §2.1; Mathlib quotient groups.
 
 **Checks.** For symmetric C, α⁺=α⁻ for every invertible module and
-∂ is trivial, so coker ∂=Aut_br(C). Thus factorizability is essential
-for the isomorphism in §1.5. For C=Vec_k the two groups and kernel are
-trivial.
+∂ is trivial, so coker ∂=Aut_br(C). For the symmetric pointed category
+C(ℤ/3,q=1), Pic(C) is trivial whereas Aut_br(C)=Aut(ℤ/3) has order 2,
+so ∂ is not surjective. The Picard computation uses [DN] Corollary 5.14
+and Example 5.16(ii): alternating bicharacters on the cyclic dual group
+are trivial; the autoequivalence computation uses Example 2.2. This
+witness shows that the factorizability hypothesis in §1.5 cannot be
+dropped. For C=Vec_k, which is symmetric and factorizable, the two groups
+and kernel are trivial.
 
 ## Layer 2: product systems and the first obstruction
 
 ### 2.1 Components of a faithful grading
 
 For a G-extension E, prove each E_g is an invertible C-bimodule and
-`E_g⊠_C E_h→E_{gh}` is an equivalence, not merely a tensor functor.
+`E_g⊠_C E_h→E_(gh)` is an equivalence, not merely a tensor functor.
 Identify the component map c:G→BrPic(C) and its neutral component.
 Conversely choose representatives M_g of a homomorphism c, M_e=C,
-and bimodule equivalences `m_{g,h}:M_g⊠_C M_h→M_{gh}`, normalized
+and bimodule equivalences `m_(g,h):M_g⊠_C M_h→M_(gh)`, normalized
 at e. Construct the direct-sum finite semisimple category and the
-bilinear homogeneous tensor products. *Needs:* Layer 0 and balanced
+bilinear homogeneous tensor products. *Needs:* §§0.1–0.2 and balanced
 products; [ENO] Theorem 6.1 and §8.3.
 
 ### 2.2 O₃ and systems of products
 
-Compare `m_{gh,l}(m_{g,h}⊠id)` and `m_{g,hl}(id⊠m_{h,l})` with the
+Compare `m_(gh,l)(m_(g,h)⊠id)` and `m_(g,hl)(id⊠m_(h,l))` with the
 balanced associator. Their defect is a bimodule autoequivalence of
-`M_{ghl}`; transport it to Z_inv through 0.2. Use that conjugation
+`M_(ghl)`; transport it to Z_inv through 0.2. Use that conjugation
 coefficient action to prove the normalized 3-cocycle identity. Its
 comparison with centre transport, including composition order, is
 proved in 1.1; it is not needed to construct O₃ here. Define
@@ -376,7 +390,7 @@ O₃(c)=1 iff one can choose products with natural associativity
 isomorphisms, without yet imposing the pentagon. Given one such product
 system, classify all product systems up to the fixed-component gauge
 relation as a torsor over H²(G,Z_inv). Construct the action by twisting
-`m_{g,h}` with central invertible objects, prove freeness and transitivity,
+`m_(g,h)` with central invertible objects, prove freeness and transitivity,
 and show why no preferred origin exists before choosing a product
 system. *Needs:* 2.1, 0.2 and cohomology; [ENO] 8.3–8.5.
 
@@ -385,7 +399,7 @@ system. *Needs:* 2.1, 0.2 and cohomology; [ENO] 8.3–8.5.
 ### 3.1 O₄ and coherence
 
 Fix a product system M after O₃ has vanished. Choose normalized
-associativity isomorphisms `α_{g,h,l}`; compute the scalar defect of the
+associativity isomorphisms `α_(g,h,l)`; compute the scalar defect of the
 pentagon on four homogeneous components using the two paths in the
 pentagon, with the orientation of [ENO] equation (58). Prove it is a
 4-cocycle in k×, and that changing α by a 3-cochain changes it by the
@@ -429,7 +443,7 @@ a map determined merely by the G-action on isomorphism classes. Prove its
 well-definedness and quadratic polarization formula, with the bicharacter
 induced by double braiding. Relate it, with the induced action coherence
 retained, to changing the product system in O₄. This map need not be a
-group homomorphism. *Needs:* Layers 1–3 and braided pointed/scalar
+group homomorphism. *Needs:* §§1.1–1.2, 2.1–2.2, 3.1–3.2 and braided pointed/scalar
 cohomology APIs; [ENO] Propositions 8.10, 8.12 and 8.15, including
 O₄(c,LM)/O₄(c,M)=PW_M(L).
 
@@ -529,9 +543,9 @@ For the finite sections use §1.3's α⁺/α⁻ formulas and one-sided action,
 §2.1's coherent balanced products, and §3.3's exact simple quotient of
 the forgotten central algebra. Sections 1.3–1.4 here prove preservation of
 the specified centre equivalence and descent of the one-sided comparison.
-The general α-induction section §1.3 is specified in PR #6631 at commit
-`2727390f38b643a25edf4e0fc4d0bff9c7a2aa13`; this supplier is a roadmap
-target, not a claim that its proof is already in the library.
+The general α-induction formulas are the targets of
+TensorMoritaAndCentres §1.3; citing this supplier does not claim that
+its proof is already in the library.
 
 ### From FiniteTensorAndExactModuleCategories
 
@@ -578,9 +592,7 @@ no placeholder Prop field replaces their pentagon laws.
 Use BraidedFusionAndModularData §§5.1, 5.4–5.5 for finite transparent
 subcategories, the two canonical images in Z(C), their centralizers and
 factorization, including the explicit reverse-braiding adapter. These
-sections are specified by PR #6845 at commit
-`6603bb812e141d54c798f82ff78d79939ccdbb09`; they are real supplier targets,
-not claims of completed library proofs. Use Mathlib
+sections are real supplier targets, not claims of completed library proofs. Use Mathlib
 `CategoryTheory.NatTrans.IsMonoidal` and `CategoryTheory.Equivalence.IsMonoidal`
 for the unit/tensor compatibility of trivializations and inverses.
 
@@ -594,13 +606,14 @@ for the unit/tensor compatibility of trivializations and inverses.
 
 - [DN] A. Davydov, D. Nikshych, *The Picard crossed module of a braided
   tensor category*, [arXiv:1202.0061v1](https://arxiv.org/abs/1202.0061v1),
-  §§2.7–2.9, 3.1–3.4 and 4.1–4.3. In the original TeX, source labels
-  alongside the finite targets identify the precise equations and results;
-  the published numbering includes Theorem 4.3, Lemma 4.4 and
-  Corollary 4.6. Work over the stated algebraically closed
-  characteristic-zero field; no semisimplicity is assumed in these sections.
+  §§2.7–2.9, 3.1–3.3 and 4.1–4.4. The finite targets cite the numbered
+  equations and results in this arXiv v1 PDF; these locators are not
+  claims about the numbering of another edition. Work over the stated
+  algebraically closed characteristic-zero field; no semisimplicity is assumed in these sections.
 
 - [OZ] F. Van Oystaeyen, Y. H. Zhang, *The Brauer group of a braided
-  tensor category*, Journal of Algebra 202 (1998), 96–128, Theorem 3.1,
-  as cited in [DN] §3.3. The construction and proof of the Azumaya
-  characterization are targets of §0.4, not an assumed library instance.
+  monoidal category*, Journal of Algebra 202 (1998), 96–128,
+  DOI: [10.1006/jabr.1997.7295](https://doi.org/10.1006/jabr.1997.7295),
+  Theorem 3.1, as reported in [DN] §3.2. This citation uses [DN]'s
+  statement of the criterion, rather than a separate proof from [OZ].
+  The construction and proof of the Azumaya characterization are targets of §0.4, not an assumed library instance.
