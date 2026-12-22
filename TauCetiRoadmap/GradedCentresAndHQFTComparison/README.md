@@ -14,7 +14,11 @@ convention; TensorMoritaAndCentres and PivotalSpherical supply ordinary
 centres, duality and trace interfaces. DiagrammaticCoherence supplies
 ordinary ribbon evaluation, GeometricTopology supplies collars, fillings
 and triangulations, and TuraevViroStateSum supplies the ungraded skeleton
-and cylinder constructions. The layers build the new relative and graded
+and cylinder constructions. CrossedModuleHomotopyStateSums supplies the
+χ-graded closed state sum and cylinder-image HQFT over a field; this
+roadmap owns their specialization and comparison with the pointed
+K(G,1) presentation, together with the arbitrary-G/ring and colored-graph
+extensions. The layers build the new relative and graded
 carriers, crossing and coends, modularity and examples, then graded graph
 evaluation, HQFTs and the torus-vector comparison. Graded carriers and
 arbitrary-G extensions are targets here, not presumed supplier results.
@@ -499,15 +503,29 @@ anomaly-free gluing have different conclusions.
 
 ### 3.3 Graded graph state sums and cylinder-image spaces
 
-For finite G over a field, consume
-CrossedModuleHomotopyStateSums §§1.2, 2.2, 3.1 at χ=(1→G)
-for the closed state sum, relative normalization and cylinder-image HQFT.
-This section owns the comparison with the K(G,1) presentation: identify
-region labels, vertex tensors, boundary-color words and outgoing factors,
-and construct the induced monoidal isomorphism on cylinder images.
-Use this identification instead of constructing the finite-field theory
-a second time.
+Over a field, consume only the χ-core closed contraction, outgoing
+normalization and cylinder-image HQFT of CrossedModuleHomotopyStateSums
+§§1.2, 2.2, specialized to χ=(1→G) for an arbitrary discrete group G.
+The finite color sets in each fixed component and invertible neutral D
+remain hypotheses; no finiteness of G or sum over all G is introduced.
 
+This section owns the entire χ-specialization/K(G,1) comparison.
+Use the supplied classifying-space model B(1→G)=BG and compare the
+filtered χ-homotopy relation with pointed homotopy: for a pointed surface
+Σ and a dual graph σ whose vertices are its basepoints, construct
+[Σ,B(1→G)]_σ≅[Σ,BG]_* and the compatible bordism-category equivalence.
+Identify the χ-fusion input with the spherical G-fusion input, preserving
+the neutral component and D. Match region G-labels, degree-one vertex
+Hom tensors, boundary-color words, flags and outgoing normalization.
+The induced raw boundary-space isomorphisms intertwine the cylinder
+projectors and bordism block maps; restrict them to the projector images
+and prove naturality, identity, composition, unit and tensor diagrams.
+Thus the χ-core HQFT pulled back along the bordism equivalence is
+symmetrically monoidally isomorphic to its K(G,1)-presentation theory,
+with equal closed scalars. Use this identification rather than building
+a second χ-core state sum. This comparison takes its inputs directly
+from §§1.2 and 2.2 of the χ-core; it does not use that roadmap's
+aspherical-comparison section.
 For arbitrary discrete G over the stated coefficient ring, extend these
 interfaces using finite color sets in each fixed component. Construct G-skeletons,
 region labels, branch order/signs, finite colorings in each fixed C_g,
@@ -537,7 +555,8 @@ G-state-sum HQFT; G={e} recovers the supplier comparison.
 
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.1 and 3.1;
 TuraevViroStateSum §§0.1–0.2, 1.1–1.2, 2.1–2.3;
-CrossedModuleHomotopyStateSums §§1.2, 2.2, 3.1;
+CrossedModuleHomotopyStateSums §§1.2, 2.2;
+ClassifyingSpaces §§1.1–1.3, 2.2;
 Mathlib finite biproducts, `ModuleCat`, linear maps and projective modules.
 
 Sources: [I] Theorems 7.1/8.4 and §§7–8;
@@ -545,11 +564,11 @@ Sources: [I] Theorems 7.1/8.4 and §§7–8;
 For χ=(1→G), [SV] Remark 4.11 and the remark after Theorem 7.1
 identify the categorical input and closed state sum; §8.8 identifies
 the pointed bordism categories, and §9.7 constructs the HQFT.
-CrossedModuleHomotopyStateSums §3.1 owns that finite-G field comparison
-on its crossed-module side. This section supplies its K(G,1) side and
-the coherent cylinder-image identification, then the arbitrary-G/ring
-extension and the Z_G(C)-colored graph enhancement. A general crossed
-module is not a specialization of this extension.
+The χ-core supplier owns the construction for arbitrary E and H over
+a field. This section alone owns its χ=(1→G)/K(G,1) comparison,
+including the coherent cylinder-image identification, then the
+arbitrary-G/ring extension and the Z_G(C)-colored graph enhancement.
+The general crossed-module construction retains its supplier owner.
 
 ## Layer 4: surface spaces and natural graph-HQFT comparison
 
@@ -652,11 +671,12 @@ projective gluing defect. General Lagrangian/Maslov-enriched modular
 functors, fully extended theories, infinite-component state sums and
 classification of all HQFTs are outside this scope.
 
-For finite G over a field, CrossedModuleHomotopyStateSums owns the
-empty-graph state-sum construction and its χ=(1→G) specialization.
-Section 3.3 consumes that theory and owns the K(G,1) presentation
-comparison, arbitrary-G/ring extension and relative-centre-colored graph
-enhancement. No second finite-field closed or cylinder theory is built here.
+CrossedModuleHomotopyStateSums owns the χ-core state-sum/HQFT for
+arbitrary E and H over a field, with its lower algebraic layer over a
+ring. Section 3.3 here consumes only that core at χ=(1→G) and owns the
+full specialization/K(G,1)-presentation comparison, arbitrary-G/ring
+extension and relative-centre-colored graph enhancement. No second
+χ-core closed contraction or cylinder theory is built here.
 
 The existing finite-group equivariantization, ordinary centres, ungraded
 RT surgery and TV skeleton/cylinder theory retain their owners. No
@@ -703,13 +723,17 @@ in 4.2, not the graded theorem.
 
 ### From CrossedModuleHomotopyStateSums
 
-Sections 1.2 and 2.2 supply the finite crossed-module closed contraction,
-outgoing boundary normalization and cylinder-image HQFT. Section 3.1
-supplies its χ=(1→G) comparison with ordinary spherical G-fusion
-categories and pointed K(G,1) bordisms. Section 3.3 here identifies the
-same finite-field theory on its K(G,1) side, before constructing the
-arbitrary-G/ring extension and relative-centre-colored graph enhancement.
-The general finite crossed-module theory retains that supplier owner.
+Sections 1.2 and 2.2 supply the χ-core closed contraction, outgoing
+boundary normalization and cylinder-image HQFT for arbitrary E and H
+over a field, using finite simple sets per fixed H-component and
+invertible neutral dimension. Section 3.3 here specializes that core to
+χ=(1→G) and owns the complete comparison with spherical G-fusion input,
+pointed K(G,1) surfaces/bordisms, closed scalars and cylinder-image
+HQFTs. Only the core §§1.2, 2.2 is an input: its aspherical-comparison
+section consumes this result and is not a prerequisite. The core theory,
+shared surgery and classifying-space nerve retain their respective
+supplier owners; this roadmap adds the arbitrary-G/ring extension and
+relative-centre-colored graph enhancement.
 
 ## References
 
