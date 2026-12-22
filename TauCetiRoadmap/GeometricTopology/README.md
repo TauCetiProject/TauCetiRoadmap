@@ -641,20 +641,19 @@ A PL manifold is a charted space `M` with `HasGroupoid M (TauCeti.PLGroupoid I)`
 Euclidean or half-space model; a PL map is the pinned `TauCeti.IsPLMap`, piecewise affine in
 charts of the maximal PL atlases. The pin has the compact comparison on coordinate spaces
 (`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`: a map PL on a compact subset of `ι → ℝ` is
-piecewise affine there with finitely many cells), products of PL manifolds
-(`TauCeti.hasGroupoid_PLGroupoid_prod`), open subsets (Mathlib's
+piecewise affine there with finitely many cells) and on finite-dimensional real normed spaces
+(`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional`: for `f : E → F` and a
+compact `K ⊆ E`, `TauCeti.IsPLOn f K` implies `TauCeti.IsPiecewiseAffineOn f K`), products of PL
+manifolds (`TauCeti.hasGroupoid_PLGroupoid_prod`), open subsets (Mathlib's
 `TopologicalSpace.Opens.instHasGroupoid` with the pinned closure of `TauCeti.PLGroupoid I` under
-restriction), composition of PL maps (`TauCeti.IsPLMap.comp`) and the inverse criterion for maps
-affine on the simplices of a finite cover
-(`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`). Prove what it lacks: the compact
-comparison for finite-dimensional real normed spaces `E, F`, a map `f : E → F` and a compact
-`K ⊆ E`, that `TauCeti.IsPLOn f K` implies `TauCeti.IsPiecewiseAffineOn f K`, by transport along
-continuous linear equivalences with coordinate spaces, which carry convex polyhedra to convex
-polyhedra and affine maps to affine maps (Rourke–Sanderson, Chapter 2, local and finite
-polyhedral descriptions); that boundaries of PL manifolds are PL; that a PL homeomorphism between
-PL manifolds has a PL inverse (finite polyhedral neighbourhoods in charts, inversion on their
-image cells by the pinned criterion); and that gluing along a PL homeomorphism of boundaries with
-PL collars produces a PL manifold, parallel to Layer 1.3.
+restriction), the PL structure on the boundary of a PL manifold with boundary
+(`TauCeti.hasGroupoid_PLGroupoid_boundary`), composition of PL maps (`TauCeti.IsPLMap.comp`), PL
+inverses of PL homeomorphisms between PL manifolds whose model has convex polyhedral range
+(`TauCeti.IsPLMap.symm`, which covers the Euclidean and half-space models) and the inverse
+criterion for maps affine on the simplices of a finite cover
+(`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`). Prove what it lacks: that gluing
+along a PL homeomorphism of boundaries with PL collars produces a PL manifold, parallel to Layer
+1.3.
 
 - The forgetful map from PL to topological manifolds is
   `TauCeti.PLGroupoid_le_continuousGroupoid`.
@@ -710,6 +709,8 @@ PL collars produces a PL manifold, parallel to Layer 1.3.
 
 *Needs:* Tau Ceti `TauCeti.PLGroupoid`, `TauCeti.IsPLOn`, `TauCeti.IsPiecewiseAffineOn`,
 `TauCeti.IsPLMap`, `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`,
+`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional`,
+`TauCeti.hasGroupoid_PLGroupoid_boundary`, `TauCeti.IsPLMap.symm`,
 `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`; Mathlib `HasGroupoid`,
 `ContinuousLinearEquiv`, finite-dimensional compactness.
 
@@ -990,12 +991,9 @@ composition with open embeddings and products, prove:
 
 - **Composition.** If `f : N → M` is locally flat with model `F × F'` and `g : M → P` is
   locally flat with model `(F × F') × G'`, then `g ∘ f` is locally flat with model
-  `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. Route: a slice chart `ψ` of
-  `P` for `g` at `g(f(x))`, shrunk so that its target is `V × B` with `0 ∈ B`, restricts along
-  `V × {0}` to a chart `θ` of `M` with source `g⁻¹(ψ⁻¹(V × B))`; for any slice chart `φ` of `M`
-  for `f` at `f(x)`, `((φ ∘ θ⁻¹) × id_B) ∘ ψ`, on the points whose first coordinate lies in
-  `θ(θ.source ∩ φ.source)`, is a slice chart of `P` for `g ∘ f`; so the chart-compatibility
-  hypothesis of the pinned `TauCeti.IsLocallyFlat.comp` is derivable.
+  `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. This is the pinned
+  `TauCeti.IsLocallyFlat.comp`, which assumes no compatibility between the flattening charts of
+  `f` and `g`.
 - **Codimension-one collaring.** A locally flat embedding of an `(n−1)`-manifold into an
   `n`-manifold is locally bicollared (`TauCeti.IsLocallyBicollared`), and a two-sided locally
   flat closed hypersurface is globally bicollared (Brown, *Locally flat imbeddings of
@@ -1076,13 +1074,15 @@ composition with open embeddings and products, prove:
   `TauCeti.BrownBicollaring n`, proved as `TauCeti.brownBicollaring` for every `n` through
   Jordan–Brouwer separation, so that a locally flat `n`-sphere in `Sⁿ⁺¹` is bicollared in every
   dimension, `n = 0` included; and the collar theorem for compact boundaries
-  `TauCeti.IsLocallyCollared.isCollared`. Prove the remaining general statements of Brown,
-  *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorems 1 and 2:
-  a locally flat embedding of a closed connected `(n−1)`-manifold `N` into a connected
-  `n`-manifold `M` whose image separates `M` is bicollared, with the two sides of the bicollar in
-  the two complementary components; and the boundary of every topological manifold with compact
-  boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem). *Needs:* Mathlib
-  `Topology.IsEmbedding`, `IsPreconnected`.
+  `TauCeti.IsLocallyCollared.isCollared`, with its manifold form
+  `TauCeti.isCollared_subtypeVal_boundary`: the boundary of a Hausdorff manifold with compact
+  boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem, Brown, *Locally flat
+  imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorem 2). Prove Brown's
+  Theorem 1 in the language of local flatness: a locally flat embedding of a closed connected
+  `(n−1)`-manifold `N` into a connected `n`-manifold `M` whose image separates `M` is bicollared,
+  with the two sides of the bicollar in the two complementary components, by the pinned
+  equivalence with local bicollaring and `TauCeti.IsLocallyBicollared.exists_isBicollar`.
+  *Needs:* Mathlib `Topology.IsEmbedding`, `IsPreconnected`.
 
 **Checks.**
 - *Composite of axes.* For the `90°` rotation of the axis `ℝ × {0} ⊂ ℝ²` and `ℝ² × {0} ⊂ ℝ³`, the
@@ -10167,6 +10167,158 @@ restriction, cone and glued-homotopy facts of `Realization/`,
 `PreAbstractSimplicialComplex`, `Topology.IsClosedEmbedding`, `CompactSpace`,
 `CompactlyGeneratedSpace`, `Topology.CWComplex`, `Topology.RelCWComplex`, `LinearOrder`.
 
+### 11.1a Finite polyhedra, projections and general position
+
+A *finite polyhedral family* in a finite-dimensional real vector space `E` is a finite family of
+bounded convex polytopes `P i ⊆ E`. Prove that the union `⋃ i, P i` is the carrier of a finite
+geometric simplicial complex `K` such that every `P i` is the carrier of a subcomplex of `K`
+(Rourke–Sanderson, Chapter 2, Theorem 2.11 and Addendum 2.12). For a linear map `π : E → F` to a
+finite-dimensional space, prove the projection form: there are finite complexes `K` on
+`⋃ i, P i` and `L` on `π (⋃ i, P i)`, each `P i` and each `π (P i)` the carrier of a subcomplex,
+with `π` simplexwise linear from `K` to `L`: every simplex of `K` maps linearly onto a simplex of
+`L`. Construct them in four steps (Rourke–Sanderson, Chapter 2, Theorem 2.14). Triangulate the
+`P i` by a finite complex `K₁` (the first statement). Triangulate the finite polyhedral family of
+the images `π σ`, for `σ ∈ K₁`, by a finite complex `L₁`. The cells `σ ∩ π⁻¹(ρ)`, for `σ ∈ K₁` and
+`ρ ∈ L₁` with `ρ ⊆ π σ`, form a cell complex subdividing `K₁`, and `π` maps each of them linearly
+onto the simplex `ρ`. Let `L` be the derived subdivision of `L₁` from a point `b ρ` of the open
+simplex of each `ρ ∈ L₁`, and `K` the derived subdivision of this cell complex whose point in each
+cell `C` lies over `b (π C)`, built by coning each cell from its point in order of dimension, as
+`Geometry.SimplicialComplex.exists_subdivision` does with prescribed points. The third step pulls
+`L₁` back along `π`; as the dimension of a simplex may drop under `π`, it is not the injective
+pullback of `Analysis/Convex/SimplicialComplex/Subdivision/Map.lean`.
+
+*General position.* A finite abstract simplicial complex of dimension `d` has a geometric
+realization in `ℝ^(2d+1)` that is a PL embedding, by placing its vertices on the moment curve
+`t ↦ (t, t², …, t^(2d+1))` at distinct parameters: any `2d + 2` such points are affinely
+independent (Matoušek, *Using the Borsuk–Ulam theorem*, Section 1.6). For a finite geometric
+complex `K` in `ℝ^m` and finitely many polynomials in the vertex coordinates that do not vanish
+identically, prove that the vertex positions at which none of them vanishes are dense: their
+product is a nonzero polynomial, and a nonzero real polynomial vanishes on no nonempty open set,
+since such a set contains a box with infinite sides (Mathlib `MvPolynomial.funext_set`). So
+arbitrarily small vertex perturbations keep every simplex affinely independent and avoid the
+conditions. Prove the relative version fixing the vertices of a subcomplex `K₀`, for polynomials
+that do not vanish identically on the positions extending the fixed ones, by the same argument in
+the coordinates of the other vertices.
+
+*Needs:* §11.1; Tau Ceti `Geometry.SimplicialComplex.IsSubdivision`,
+`Geometry.SimplicialComplex.exists_subdivision`,
+`Geometry.SimplicialComplex.exists_space_eq_union`,
+`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`,
+`Geometry.SimplicialComplex.exists_finite_isSubdivision_isSubdivision`,
+`Geometry.SimplicialComplex.IsSubdivision.exists_finite_extension`; Mathlib
+`Geometry.SimplicialComplex`, `AffineIndependent`, `Convex`, `MvPolynomial`,
+`MvPolynomial.funext_set`, `Matrix.det_vandermonde_ne_zero_iff`.
+
+**Checks.**
+
+- Two triangles in `ℝ²` meeting in a segment contained in an edge of each: every triangulation
+  respecting both has the segment's endpoints as vertices.
+- *A tetrahedron onto a square.* Let `π(x, y, z) = (y, z)` and take the tetrahedron with
+  vertices `A = (1, 1, 1)`, `B = (1, −1, −1)`, `C = (−1, 1, −1)`, `D = (−1, −1, 1)`. Its image is
+  the square with corners `(±1, ±1)`, and the edges `AB` and `CD` project onto its two diagonals,
+  which cross at the origin. In every pair `K`, `L` of the projection form, `L` has the four
+  corners and the origin among its vertices, so the triangulation of the square by one diagonal
+  admits no `K`, and both `AB` and `CD` are subdivided in `K`, at `(1, 0, 0)` and `(−1, 0, 0)`.
+- *A dimension drop.* The projection of a triangle onto a line through one of its edges sends the
+  triangle onto a segment; `K` subdivides the triangle so that each simplex maps linearly onto a
+  vertex or an edge of `L`.
+- The complete graph `K₅` and the complete bipartite graph `K₃,₃` (dimension `1`) embed in `ℝ³` by
+  the moment curve.
+
+### 11.1b Order complexes of finite posets
+
+For a partial order `P`, the pin has the order complex `AbstractSimplicialComplex.orderComplex P`,
+whose faces are the finite nonempty chains of `P`, and for a monotone map `f : P →o Q` the
+simplicial map `AbstractSimplicialComplex.orderComplexMap f`. Write `|Δ P|` for the realization of
+the order complex. This section builds the cell structure of `|Δ P|` indexed by `P` and the
+piecewise-linear comparisons of these realizations that respect it.
+
+*Dual cells.* The support of a point `x ∈ |Δ P|` is a finite nonempty chain, so it has a least
+element, the *least vertex* of `x`. The *dual cell* of `p ∈ P` is the set of points whose least
+vertex is `p`, the union of the open simplices of the chains with least element `p`. Prove that the
+dual cells partition `|Δ P|` and that the dual cell of `p` contains the vertex `p`, so that a set
+`A ⊆ P` is recovered from the union of the dual cells of its elements. For an upper set `A`, prove
+that this union is the realization of the full subcomplex on `A`, the points whose support lies in
+`A`, hence closed, and compact when `P` is finite; for a lower set `A` it is open. Prove that the
+closure of the dual cell of `p` is the realization of the full subcomplex on `Ici p`. For the face
+poset of a simplicial complex ordered by inclusion, `|Δ P|` is the barycentric subdivision and the
+dual cell of a face `σ` is its dual cell in the classical sense, the union of the open simplices of
+the barycentric subdivision whose least face is `σ` (Rourke–Sanderson, *Introduction to
+Piecewise-Linear Topology*, Chapter 2, derived subdivisions); ordered by reverse inclusion, it is
+the open simplex of `σ`.
+
+*Monotone maps.* For `f : P →o Q`, the realization of `orderComplexMap f` pushes barycentric weights
+forward along `f`, adding the weights of vertices with one image. Prove that it sends the least
+vertex of `x` to `f` of the least vertex, so it carries the dual cell of `p` into that of `f p`
+and the dual cells of `f⁻¹ A` into those of `A`. For finite `P` and `Q` it is the restriction of a
+continuous linear map `(P → ℝ) → (Q → ℝ)`, hence PL in ambient barycentric coordinates
+(`TauCeti.IsPLOn`, as in the pinned `PreAbstractSimplicialComplex.PLHomeomorphic`); an order
+isomorphism realizes to a homeomorphism that is PL in both directions and carries cells along it.
+
+*PL comparisons.* For finite posets `P` and `Q`, call a homeomorphism `H : |Δ P| ≃ₜ |Δ Q|`
+*bi-PL* when `H` and `H.symm` agree on the realizations with ambient maps that are PL on the
+coordinate images, the relation of `PLHomeomorphic`, and say that `H` *carries cells along*
+`f : P → Q` when the least vertex of `H x` is `f` of the least vertex of `x`. Prove that both
+notions are closed under identity, inverse (for a bijective `f`, along `f⁻¹`) and composition,
+and that for finite posets a homeomorphism whose forward map is PL is bi-PL, by the pinned inverse
+criterion for maps affine on the simplices of a finite cover.
+
+*Common subdivisions.* Let `B` and `C` be finite posets and `H : |Δ B| ≃ₜ |Δ C|` a bi-PL
+homeomorphism carrying cells along `f : B → C`. Prove that there are a finite poset `R`, a monotone
+`r : R →o B`, a bi-PL homeomorphism `A : |Δ R| ≃ₜ |Δ B|` carrying cells along `r`, and continuous
+linear maps `a : (R → ℝ) → (B → ℝ)` and `d : (R → ℝ) → (C → ℝ)` with `A` the restriction of `a` and
+`H ∘ A` the restriction of `d`; then `H ∘ A` carries cells along `f ∘ r`. Construct `R` from a
+finite subdivision `J` of the coordinate complex of `Δ B` on whose simplices `H` is affine
+(`TauCeti.IsPLOn.exists_isSubdivision_eqOn`): `R` is the face poset of `J` ordered by reverse
+inclusion, `|Δ R|` is the realization of the barycentric subdivision of `J`
+(`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`), and `r` sends a face to
+the least vertex of the carrier of its barycentre. This replaces a PL comparison by two maps linear
+in barycentric coordinates, the base case of the invariance of realizations of truss bundles under
+coarsening (Y. Wei, *Framed combinatorial constructions of embedded manifolds*, transfer thesis,
+Lemma 3.10).
+
+*Linear embeddings with one image.* For finite posets `P` and `Q`, a finite-dimensional real normed
+space `V` and continuous linear maps `φ : (P → ℝ) → V` and `ψ : (Q → ℝ) → V`, injective on the
+coordinates of `|Δ P|` and of `|Δ Q|` and with the same image there, prove that `ψ⁻¹ ∘ φ` is a
+bi-PL homeomorphism `|Δ P| ≃ₜ |Δ Q|`: `ψ` is a closed embedding of the compact realization, and
+the inverse of an injective PL map of a compact polyhedron is PL. It carries cells along `f` when
+any two points with one image have least vertices related by `f`. The statement holds for any two
+precomplexes with finitely many faces on finite vertex types, as `PLHomeomorphic`; it is the
+comparison step of the PL lift through a closed `1`-truss layer (Wei, *loc. cit.*).
+
+**Checks.**
+- *An edge.* For `P = {0 < 1}`, `|Δ P|` is an edge; the dual cell of `1` is the vertex `1` and that
+  of `0` is the edge without the vertex `1`, whose closure is the whole edge, the full subcomplex
+  on `Ici 0 = P`. The lower set `{0}` has open cells and the upper set `{1}` closed ones.
+- *A triangle.* For the face poset of a triangle `t` ordered by inclusion, the dual cell of `t` is
+  its barycentre, the dual cell of an edge `e` is the segment from the barycentre of `e` to that of
+  `t` without its endpoint at `t`, and the dual cell of a vertex `v` is its open star in the
+  barycentric subdivision, the quadrilateral with vertices `v`, the barycentres of the two edges at
+  `v` and that of `t`, without its two sides through the barycentre of `t`; ordered by reverse
+  inclusion, the dual cell of `t` is the open triangle.
+- *Monotonicity is needed.* For `P = {0 < 1}` and the two-element antichain `{a, b}`, the map
+  `0 ↦ a`, `1 ↦ b` sends the chain `{0, 1}` to `{a, b}`, which is not a chain, so it induces no
+  map of order complexes. Collapsing `P` to a point is monotone and sends both dual cells into the
+  one dual cell of the point.
+- *Bi-PL without carrying cells.* For `P = Q = {0 < 1}`, `ψ` the identity of `ℝ²` and `φ` the swap
+  of coordinates, the images agree and `ψ⁻¹ ∘ φ` is the flip of the edge. It is bi-PL but carries
+  cells along no map `f`: the vertices force `f 0 = 1` and `f 1 = 0`, the midpoint `f 0 = 0`.
+- *A non-linear comparison.* The PL homeomorphism `H` of the edge `|Δ {0 < 1}|` that fixes its
+  vertices and sends the midpoint to the point of weight `1/3` on `0` carries cells along the
+  identity but is not linear in barycentric coordinates. Subdividing at the midpoint `m`, `R` has
+  five elements, the vertices `0`, `m`, `1` and the edges `[0, m]`, `[m, 1]` of the subdivided edge,
+  each edge below its vertices, and `r` sends the vertex `1` to `1` and every other element to `0`.
+
+*Needs:* §1.6, §11.1; Tau Ceti `AbstractSimplicialComplex.orderComplex`,
+`AbstractSimplicialComplex.orderComplexMap`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
+`PreAbstractSimplicialComplex.PLHomeomorphic`, `TauCeti.IsPLOn`,
+`TauCeti.IsPLOn.exists_isSubdivision_eqOn`,
+`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`,
+`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`,
+`AbstractSimplicialComplex.isClosedEmbedding_restrictInclusion_realizationMap`; Mathlib
+`IsChain`, `IsUpperSet`, `IsLowerSet`, `closure`, `ContinuousLinearMap`.
+
 ### 11.2 Triangulations and PL structures in dimension three
 
 Prove Moise's theorems: every topological `3`-manifold is triangulable, `TauCeti.IsTriangulable`,
@@ -11211,6 +11363,10 @@ This roadmap leaves the following to other roadmaps.
   (`Mathlib/Algebra/Quandle.lean`), `PresentedGroup`, `Group.rank` for finitely generated groups
   (`Mathlib/GroupTheory/Rank.lean`), `Group.IsPerfect`, `commutator`, `ZMod`.
   `Group.rank` needs `[Group.FG G]`; also `Matrix.det` and `PresentedMonoid`.
+  For Layer 11.1a: `AffineIndependent`, `Convex`, `MvPolynomial` with `MvPolynomial.funext_set`
+  (a multivariate polynomial over a domain that vanishes on a box with infinite sides is zero) and
+  `Matrix.det_vandermonde_ne_zero_iff` (a Vandermonde determinant over a domain is nonzero exactly
+  when the nodes are distinct).
 - Graphs: `SimpleGraph` and `SimpleGraph.Connected`, for the curve graph and the pants graph of
   Layer 9.3.
 
@@ -12020,6 +12176,9 @@ Layer 11.6 consumes them for `n = 3` and its fibration `α` with fibre `TOP/PL`,
   combinatorial manifolds, collapse). Hatcher, *Algebraic Topology*, also: Section 2.2 and Theorem
   2.35 (cellular chains), Corollary 3.45 (Alexander duality, from the relative form Theorem 3.44),
   Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6).
+- J. Matoušek, *Using the Borsuk–Ulam Theorem*, Universitext, Springer (2003; corrected printing
+  2008), Section 1.6 (geometric realization of a `d`-dimensional complex in `ℝ^(2d+1)` by the
+  moment curve, for Layer 11.1a).
 - M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
   74–76; *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), 331–341.
   R. Kirby, *Stable homeomorphisms and the annulus conjecture*, Ann. of Math. 89 (1969),
