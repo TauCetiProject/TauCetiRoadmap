@@ -1,19 +1,29 @@
 # Roadmap: higher-groupoid classifying spaces
 
 **Summary.** Construct the geometric nerve and classifying space of a
-monoidal bigroupoid in which all objects are tensor-invertible. Prove that
-this is a connected homotopy 3-type and calculate its three homotopy
-groups from objects, equivalences of the unit, and automorphisms of the
-identity equivalence. Develop based maps, local coefficient actions,
-finite Postnikov stages and the Whitehead quadratic operation needed to
-classify fusion-category extensions.
+bicategorical group, a monoidal bigroupoid in which every object is
+tensor-invertible. The headline theorems: the nerve is a 4-coskeletal
+Kan complex with one vertex, and its realization BB is a connected
+homotopy 3-type with π₁BB the group of equivalence classes of objects,
+π₂BB the group of isomorphism classes of autoequivalences of the unit
+object and π₃BB the group of automorphisms of the identity 1-cell of the
+unit; for a discrete group G, based homotopy classes of maps BG→BB
+correspond to coherent G-labelled data in B; the Postnikov stages of BB
+have k-invariants in H³(Bπ₁;π₂) and H⁴(P₂BB;π₃) with local
+coefficients, and lifts along a stage over a fixed lower map are either
+absent or a torsor under the corresponding twisted cohomology group; and
+precomposition with the Hopf map is a quadratic operation π₂BB→π₃BB
+whose polarization is the Whitehead bracket and which equals the
+self-braiding of autoequivalences of the unit.
 
-AlgebraicTopology supplies actual simplicial realization, homotopy groups,
+AlgebraicTopology supplies simplicial realization, homotopy groups,
 Eilenberg–Mac Lane spaces and twisted cellular obstruction theory.
-StableHomotopyKTheory supplies the ordinary groupoid nerve and its bar
-comparison; ClassifyingSpaces supplies native group classifying spaces
-and group-cohomology comparisons. The Brauer–Picard homotopy roadmap uses
-these constructions with its concrete bimodule bigroupoids.
+StableHomotopyKTheory supplies the ordinary groupoid nerve, its bar
+comparison and Postnikov sections; ClassifyingSpaces supplies native
+group classifying spaces and group-cohomology comparisons. FourManifolds
+supplies the Hopf invariant, the Hopf class η and the Whitehead product
+on π₂. The Brauer–Picard homotopy roadmap applies these constructions to
+its concrete bimodule bigroupoids.
 
 Layers 0 and 1 construct coherence, the nerve, its Kan fillers and actual
 homotopy groups. Layer 2 develops maps, finite Postnikov stages and the
@@ -29,8 +39,9 @@ right tensor quasi-inverse. In ENO terminology this is a categorical
 categorical group only yields a 2-type. Do not identify either with a
 strict 3-group whose associativity/interchange would erase genuine data.
 
-Use Mathlib Bicategory, functors, natural isomorphisms, SSet and
-SSet.toTop for the corresponding existing notions. Build the missing
+Use Mathlib's `CategoryTheory.Bicategory`, `CategoryTheory.Pseudofunctor`,
+natural isomorphisms, `SSet` and `SSet.toTop` for the corresponding
+existing notions. Build the missing
 monoidal-bicategory structure as actual data and equations on a native
 bicategory. Objects and all cell levels are small in specified universes;
 ULift transports are coherent. No arbitrary collection of all large
@@ -61,12 +72,15 @@ Use the one-object suspension tricategory to pin this complete data:
 its hom-bicategory is the input, horizontal composition is tensor and
 its associativity/unit coherence is exactly the stated modifications.
 Construct the suspension and inverse extraction with comparisons.
-Sources: Cegarra–Heredia Sections 1 and 3.6, monoidal suspension and
-tricategory conventions; ENO Section 2.2. This is an explicit definition target, not
-permission to omit pentagonator axioms behind an empty Prop field.
+Sources: Cegarra–Heredia §4.6, the monoidal bicategory
+(B,⊗,I,a,l,r,π,μ,λ,ρ) as the one-object tricategory Σ(B,⊗), with §4.7
+for the suspension of a braided monoidal category; ENO §2.2. This is an
+explicit definition target, not permission to omit pentagonator axioms
+behind an empty Prop field.
 
-*Needs:* Mathlib CategoryTheory.Bicategory, pseudofunctors, groupoids and
-natural isomorphisms; Tau Ceti native bicategorical composition APIs.
+*Needs:* Mathlib `CategoryTheory.Bicategory`,
+`CategoryTheory.Pseudofunctor`, groupoids and natural isomorphisms; Tau
+Ceti native bicategorical composition APIs.
 
 ### 0.2 Invertibility, transport and normalization
 
@@ -77,24 +91,42 @@ bigroupoid prove both tensor translations are biequivalences. Normalize
 unit data by a monoidal biequivalence, retaining its tensor comparison,
 unit comparison and modifications, and prove independence of chosen
 quasi-inverses up to the specified invertible higher comparisons.
-Produce the ordinary group case with discrete hom-categories and the
-one-object/one-1-cell case from an abelian group of 2-automorphisms.
+Prove that every monoidal homomorphism between bicategorical groups is
+connected by a specified invertible monoidal transformation to a
+normalized one, whose unit comparison is an identity, and that this
+replacement is unique up to a specified invertible modification.
 
-*Needs:* §0.1; Mathlib equivalences, groupoids and group inverses.
+Construct the specializations used as inputs elsewhere. A discrete group
+gives the bicategorical group with discrete hom-categories. An abelian
+group A of 2-automorphisms gives the one-object, one-1-cell case.
+A categorical group, a Mathlib monoidal groupoid in which every object
+has a tensor inverse, gives the bicategorical group whose only 2-cells
+are identities (ENO §2.2: a categorical (n−1)-group is a categorical
+n-group with identity n-morphisms; Cegarra–Heredia §4.6, a monoidal
+category regarded as a bicategory with identity 2-cells). A braided
+categorical group gives the one-object bicategorical group whose
+1-cells are its objects, with tensor of 1-cells induced by the braiding
+(Cegarra–Heredia §4.7). Prove that these constructions are functorial
+in monoidal, respectively braided monoidal, functors.
+
+*Needs:* §0.1; Mathlib equivalences, groupoids, group inverses,
+`CategoryTheory.MonoidalCategory` and `CategoryTheory.BraidedCategory`.
 
 ### 0.3 Unitary representations of finite ordinals
 
 For each [n], define the unitary representations into the suspension,
-with vertices, edges, triangles and tetrahedra and Cegarra–Heredia
-Section 1.1 CR1/CR2 coherence. Normalization makes identity arrows go to
-identity cells and forces their comparison cells to be the stated unit
-comparisons; it does not make general associators identities. Define
-restriction along every monotone map, including repeated indices, and
-prove functoriality. Export complete degree 0–4 descriptions. In degree
-4 two pastings of the five tetrahedral 2-cells agree, with the input
-pentagonator; it is a constraint, not a free new 3-cell.
+with vertices, edges, triangles and tetrahedra and the coherence
+conditions (CR1) and (CR2) of Cegarra–Heredia Definition 2.1.1 (§2.1);
+their (CR3)–(CR5) for transformations are in §2.3. Normalization makes
+identity arrows go to identity cells and forces their comparison cells
+to be the stated unit comparisons; it does not make general associators
+identities. Define restriction along every monotone map, including
+repeated indices, and prove functoriality. Export complete degree 0–4
+descriptions. In degree 4 two pastings of the five tetrahedral 2-cells
+agree, with the input pentagonator; it is a constraint, not a free new
+3-cell.
 
-*Needs:* §§0.1–0.2; Mathlib SimplexCategory and finite ordered sets.
+*Needs:* §§0.1–0.2; Mathlib `SimplexCategory` and finite ordered sets.
 
 ## Layer 1: geometric nerve and homotopy groups
 
@@ -102,15 +134,19 @@ pentagonator; it is a constraint, not a free new 3-cell.
 
 Define N(B) as the native simplicial set of §0.3 representations.
 Prove all face/degeneracy identities and functoriality for normalized
-monoidal homomorphisms. Prove its reduced one-vertex property and
-4-coskeletality: a compatible boundary in degree 4 has at most one filler,
-and every compatible full boundary in degree at least 5 has a unique
-filler. Degree-4 existence is the coherence constraint. Compare with
-Cegarra–Heredia geometric nerve and ENO Section 7.1's representative
-model using explicit coherent representative choices and maps, not by
-quotienting every cell level independently.
+monoidal homomorphisms. Prove that an invertible monoidal transformation
+between normalized homomorphisms induces a simplicial homotopy between
+the induced maps of nerves, relative to the single vertex. Prove its
+reduced one-vertex property and 4-coskeletality: a compatible boundary
+in degree 4 has at most one filler, and every compatible full boundary
+in degree at least 5 has a unique filler. Degree-4 existence is the
+coherence constraint. Compare with the Cegarra–Heredia geometric nerve
+(Definition 5.1.1, with the coskeletality statement after it, and §5.6
+for monoidal bicategories) and ENO §7.1's representative model using
+explicit coherent representative choices and maps, not by quotienting
+every cell level independently.
 
-*Needs:* §0.3; Mathlib SSet, boundaries, skeleton and coskeleton.
+*Needs:* §0.3; Mathlib `SSet`, boundaries, skeleton and coskeleton.
 
 ### 1.2 Kan fillers and the 3-type property
 
@@ -122,10 +158,11 @@ instance and πₙ(N(B),*)=0 for n≥4. Do not deduce this merely from the
 word 4-coskeletal: the low-dimensional uniqueness and coherence are
 part of the truncation proof. For the ordinary discrete group example,
 compare N(B) with the group bar nerve, preserving its ordered edge.
-Source: Cegarra–Heredia Section 4, bicategorical groups and homotopy
-3-types; ENO Section 7.1.
+Source: Cegarra–Heredia §5.7, where the geometric nerve of a monoidal
+bicategory is a 4-coskeletal reduced Kan complex exactly for
+bicategorical groups; ENO §7.1.
 
-*Needs:* §§0.2, 1.1; Tau Ceti SSet.KanComplex.π and horn APIs;
+*Needs:* §§0.2, 1.1; Tau Ceti `SSet.KanComplex.π` and horn APIs;
 TauCetiRoadmap.StableHomotopyKTheory §§1.32–1.33.
 
 ### 1.3 Geometric realization and normalized π₁–π₃
@@ -139,11 +176,18 @@ composition, and the third is vertical composition. Prove the last two
 groups abelian by coherent Eckmann–Hilton. Prove connectedness and
 vanishing of realized πₙ for n≥4. Record the ordered-edge/opposite-group
 adapter on π₁. Transport all maps and comparisons along monoidal
-biequivalences, which induce based homotopy equivalences.
+biequivalences: a monoidal homomorphism induces a based map of
+realizations through its normalized replacement of §0.2, independent
+of the replacement up to based homotopy by §1.1, and a monoidal
+biequivalence induces a based homotopy equivalence. Source:
+Cegarra–Heredia §5.7 for the three groups and their operations, and
+Theorems 4.2.2–4.2.4 with Theorems 5.3.1 and 5.6.1 for the functoriality
+and homotopy invariance of the classifying space; ENO §7.1 for the
+general pattern of the homotopy groups.
 
-*Needs:* §§1.1–1.2; TauCetiRoadmap.AlgebraicTopology §§4.7, 8.2, 8.5;
+*Needs:* §§0.2, 1.1–1.2; TauCetiRoadmap.AlgebraicTopology §§4.7, 8.2, 8.5;
 TauCetiRoadmap.AlgebraicTopology §8.8c;
-Mathlib FundamentalGroup and HomotopyGroup.
+Mathlib `FundamentalGroup` and `HomotopyGroup`.
 
 **Checks.** A discrete group has π₁=G and π₂=π₃=0. For one object,
 only its identity 1-cell and abelian 2-automorphisms A, the realization
@@ -160,10 +204,20 @@ categorical-group and ordinary-group truncations. Their realized maps
 induce the identity on the retained π-groups and erase only higher
 groups. Identify the ordinary truncation with Bπ₁ and prove naturality.
 Define the resulting local coefficient systems on BB as native
-LocalCoefficientSystem ℤ, with the coefficient group written additively.
+`TauCeti.LocalCoefficientSystem ℤ`, with the coefficient group written
+additively.
+
+For a categorical group C, regarded as a bicategorical group by §0.2,
+prove that π₃ of its realization vanishes, so that it is a 2-type with
+π₁ the group of isomorphism classes of objects of C, π₂ the group of
+automorphisms of the unit object and π₁ acting on π₂ by conjugation,
+and that its categorical-group truncation is equivalent to C by a
+specified monoidal equivalence. Prove naturality in monoidal functors.
+Source: ENO §2.2 and §7.1.
 
 *Needs:* §§0.2, 1.3; TauCetiRoadmap.ClassifyingSpaces §§1.1–1.3, 2.3;
-Tau Ceti homotopyGroupMulAction, basepoint transport and local systems.
+Tau Ceti `TauCeti.homotopyGroupMulAction`, basepoint transport and
+local systems.
 
 ## Layer 2: based mapping, Postnikov and the Whitehead operation
 
@@ -180,72 +234,112 @@ homotopy classes |BG|→BB. Prove naturality in group homomorphisms and
 normalized monoidal homomorphisms. A continuous map is not literally a
 simplicial map: use the Kan/realization comparison on mapping classes
 from the realized cofibrant simplicial source, and transport the bar
-source to the supplied native BG.
+source to the supplied native BG. Source: ENO Theorem 7.7 and Steps 1–5
+of its proof in §7.4, where simplicial maps from BG into the Kan model of
+§7.1 are read off skeleton by skeleton.
 
 *Needs:* §§0.3, 1.2–1.4; TauCetiRoadmap.StableHomotopyKTheory §§1.3,
 1.10, 1.30, 1.32; TauCetiRoadmap.AlgebraicTopology §§4.7, 8.2;
-Mathlib simplicial homotopies and ContinuousMap.Homotopy.
+Mathlib simplicial homotopies and `ContinuousMap.Homotopy`.
 
 ### 2.2 Finite Postnikov stages with local systems
 
 For BB construct actual two-stage and three-stage Postnikov maps
 BB→P₂BB→P₁BB=Bπ₁BB, as Kan simplicial truncations and their realized
-Serre-fibration replacements. Prove the retained homotopy groups and
-fibres K(π₂,2), K(π₃,3). The first k-invariant is a class of
-H³(Bπ₁;π₂) with its π₁-action; the second is a class of H⁴(P₂;π₃)
+Serre-fibration replacements. Prove that BB→P₂BB→P₁BB are Postnikov
+sections in the sense of StableHomotopyKTheory §3.18 (isomorphisms on πᵢ
+for i at most the stage and vanishing above it, with compatible bonding
+maps); what this section adds is the explicit simplicial model and the
+k-invariants with local coefficients. Prove the retained homotopy groups
+and fibres K(π₂,2), K(π₃,3). The first k-invariant k₃ is a class of
+H³(Bπ₁;π₂) with its π₁-action; the second k₄ is a class of H⁴(P₂;π₃)
 with its transported action, not generally a class on Bπ₁ alone.
 Construct their cellular representatives, and compare pullback lifting
-obstructions and difference cochains with AlgebraicTopology's existing
-twisted obstruction target. For a fixed lower lift, identify relative
-lift classes as torsors over the corresponding relative H² and H³,
-with normalized coboundary equivalences. Keep the chosen lower lift
-and its homotopies fixed when asserting a torsor; quotienting by all
-self-homotopies of that lift can produce an orbit set instead.
+obstructions and difference cochains with AlgebraicTopology §8.9's
+twisted obstruction target.
+
+State the lifting classification with its data. Let (X,x₀) be a pointed
+CW complex, n∈{2,3} with P₃BB=BB, and f:X→Pₙ₋₁BB a based map. Write f*πₙ for the local system of §1.4 pulled back along f. The
+set of lifts of f to PₙBB, up to homotopy over f and relative to x₀, is
+empty when f*kₙ₊₁≠0 in Hⁿ⁺¹(X,x₀;f*πₙ), and otherwise is a torsor
+under Hⁿ(X,x₀;f*πₙ), acting by the normalized difference-cochain
+construction. Keep f and its homotopies fixed when asserting a torsor;
+quotienting by all self-homotopies of f can produce an orbit set
+instead. This classification is this roadmap's target, derived from
+AlgebraicTopology §8.9 applied to the fibration PₙBB→Pₙ₋₁BB, whose fibre
+K(πₙ,n) has a single nonzero homotopy group: the obstruction cocycle of
+§8.9 is identified with the cellular representative of f*kₙ₊₁, and the
+difference cochains of §8.9 on X and on X×[0,1] relative to
+X×{0,1}∪{x₀}×[0,1] give transitivity and freeness. Source for the shape of
+the k-invariants: Cegarra–Heredia §5.7, the minimal complex
+K(π₃,3)×_t(K(π₂,2)×_h K(π₁,1)) with h∈Z³(π₁,π₂) and
+t∈Z⁴(K(π₂,2)×_h K(π₁,1),π₃).
 
 *Needs:* §§1.3–1.4, 2.1; TauCetiRoadmap.AlgebraicTopology §§5.5,
-8.8c, 8.9, 8.10; TauCetiRoadmap.StableHomotopyKTheory §§2.3–2.5;
+8.8c, 8.9, 8.10; TauCetiRoadmap.StableHomotopyKTheory §§2.3–2.5, 3.18;
 TauCetiRoadmap.ClassifyingSpaces §2.3.
+
+**Checks.** Take π₁=π₂=ℤ/m with m≥2, trivial action and k₃ a generator
+of H³(Bℤ/m;ℤ/m)=ℤ/m. The identity of Bπ₁=P₁ has no lift to P₂, and the
+empty set is not a torsor under H²(Bℤ/m;ℤ/m)=ℤ/m; with k₃=0 the lifts
+of the identity form a torsor under ℤ/m.
 
 ### 2.3 Double loops, braiding and the Hopf quadratic operation
 
 Construct the fundamental groupoid of Ω²BB with its braided monoidal
 structure by explicit interchange paths and their hexagon homotopies.
 Compare it with the groupoid of autoequivalences of the unit in B;
-composition and interchange supply its braiding. Fix an oriented Hopf
-map η:S³→S² of Hopf invariant +1, and prove that precomposition with
-η gives W:π₂BB→π₃BB, satisfying W(nx)=n²W(x) and
-W(x+y)−W(x)−W(y)=[x,y]. Normalize the Whitehead bracket by the
-oriented attaching map of the top cell of S²×S². Prove that W is the
-self-braiding automorphism under the unit-endomorphism comparison. Source:
-ENO Section 7.3, Proposition 7.6 and its double-loop argument. This
-comparison includes the actual Hopf orientation, not a choice of an
-unspecified generator of π₃S².
+composition and interchange supply its braiding. Take the Hopf
+invariant `TauCeti.hopfInvariant`, the class η∈π₃(S²) with H(η)=+1 and
+the Whitehead product [α,β] of α,β∈π₂, normalized by the top-cell
+attaching map of the product-oriented S²×S², from FourManifolds §2.2,
+with η the class of AlgebraicTopology §8.16's Hopf projection. For an
+arbitrary pointed space X define W:π₂X→π₃X as precomposition with η,
+and prove W(nx)=n²W(x) and W(x+y)−W(x)−W(y)=[x,y]. For X=BB prove that
+W is the self-braiding automorphism under the unit-endomorphism
+comparison. For the bicategorical group of a braided categorical group
+(§0.2), prove that π₁=0, that π₂ and π₃ are the groups of isomorphism
+classes of objects and of automorphisms of the unit, and that W is its
+self-braiding c_x,x, retained even when the polarization is trivial.
+Source: ENO §7.3, Proposition 7.6 and its double-loop argument.
 
-*Needs:* §§1.3–1.4; TauCetiRoadmap.AlgebraicTopology §§4.9, 8.1,
-8.2, 8.6; Mathlib path homotopies and products.
+*Needs:* §§0.2, 1.3–1.4; FourManifolds §2.2;
+TauCetiRoadmap.AlgebraicTopology §§4.9, 8.1, 8.2, 8.6, 8.16; Mathlib path
+homotopies and products.
 
 **Checks.** W(−x)=W(x), whereas an additive replacement generally
 fails. Its polarization is bilinear and symmetric in degree two.
-For the normalized Hopf generator on S², W(n)=n² and [1,1]=2;
-S² itself is not asserted a 3-type.
+For the Hopf generator on S², W(n)=n²η and [ι,ι]=2η;
+S² itself is not asserted a 3-type. For the braided categorical group
+with objects ℤ/2, unit automorphisms {±1} and c_1,1=−1, W(1)=−1 while
+[1,1]=c_1,1·c_1,1=1, so the quadratic operation is detected where its
+polarization vanishes.
 
 ## Worked examples
 
-The discrete group, K(A,3) and ordinary categorical-group cases are
-constructed in the layers, with actual realization maps. A braided
-categorical group gives a simply connected 3-type by double suspension;
-its quadratic self-braiding is retained even when its polarization is
-trivial. Prove this specialization using the same nerve and unit
-endomorphism comparison, not a separate declaration of homotopy groups.
+The discrete group and K(A,3) cases are the Checks of §1.3. The ordinary
+categorical-group case is the bicategorical group with identity 2-cells
+of §0.2, and §1.4 proves its realization is a 2-type with the expected
+π₁, π₂ and action. A braided categorical group gives a simply connected
+3-type through the one-object bicategorical group of §0.2; §2.3 computes
+its homotopy groups and identifies its quadratic operation with the
+self-braiding, using the same nerve and unit-endomorphism comparison,
+not a separate declaration of homotopy groups.
 
 ## Scope and ownership
 
-This roadmap owns monoidal bigroupoid coherence, its geometric nerve,
+This roadmap owns weak monoidal bicategory and monoidal bigroupoid
+coherence on an arbitrary native bicategory, the geometric nerve, the
 3-type and mapping comparisons, the finite non-simple Postnikov bridge
 and its Whitehead comparison. It consumes, rather than respecifies,
-ordinary group nerves, the categorical-group invariants and crossed-module
-classification of GrCategoriesAndCrossedModules, CW realization, Eilenberg–Mac Lane spaces and
-cellular twisted obstruction theory. It does not classify all higher
+ordinary group nerves, CW realization, Eilenberg–Mac Lane spaces,
+Postnikov sections, cellular twisted obstruction theory, and the Hopf
+invariant and Whitehead product on π₂ of FourManifolds §2.2. Categorical
+groups enter as Mathlib monoidal groupoids through §0.2; no Gr-category
+cohomological classification is used. Foams Layer 3 owns semistrict
+monoidal 2-categories, Gray monoids on a `Bicategory.Strict`; the weak
+monoidal bicategories of §0.1, on an arbitrary bicategory, are a
+different object owned here. It does not classify all higher
 n-groupoids, construct arbitrary spectra or a general field theory.
 Fusion-specific coefficient identifications and extension assembly
 belong to BrauerPicardHomotopyAndExtensionClassification.
@@ -254,12 +348,15 @@ belong to BrauerPicardHomotopyAndExtensionClassification.
 
 ### From Mathlib and Tau Ceti
 
-Consume native Bicategory/hom-category structure, groupoids, functors,
-SimplexCategory, SSet, horn/boundary and simplicial mapping APIs. Consume
-native Kan π, realization unit and Kan/cubical comparison, fundamental
-and cubical homotopy groups, relative homotopy, basepoint transport,
-homotopyGroupMulAction and LocalCoefficientSystem ℤ. Missing monoidal
-bicategory and nerve coherence is constructed in Layer 0, not assumed.
+Consume native `CategoryTheory.Bicategory`, `CategoryTheory.Pseudofunctor`,
+hom-category structure, groupoids, functors, `SimplexCategory`, `SSet`,
+horn/boundary and simplicial mapping APIs. Consume native Kan
+`SSet.KanComplex.π`, realization unit and Kan/cubical comparison,
+fundamental and cubical homotopy groups, relative homotopy, basepoint
+transport, `TauCeti.homotopyGroupMulAction`,
+`TauCeti.LocalCoefficientSystem ℤ` and the Hopf invariant
+`TauCeti.hopfInvariant`. Missing monoidal bicategory and nerve
+coherence is constructed in Layer 0, not assumed.
 
 ### From TauCetiRoadmap.AlgebraicTopology
 
@@ -267,15 +364,17 @@ Sections 4.7 and 4.9 provide realization CW structure and compactly
 generated products; 5.5 provides relative-CW Serre homotopy lifting;
 8.1–8.2, 8.5–8.6 supply homotopy and orientation comparisons;
 8.8c supplies functorial abelian K(A,n), 8.9 twisted obstruction,
-difference and realization cochains, and 8.10 representability.
+difference and realization cochains, 8.10 representability, and 8.16
+the Hopf projection S³→S².
 
 ### From TauCetiRoadmap.StableHomotopyKTheory
 
 Sections 1.3, 1.10, 1.30, 1.32–1.33 supply ordinary bar nerves,
 realization, transformation homotopies and comparison with native BG.
 Sections 2.3–2.5 supply realized fibration replacements, homotopy fibres
-and their long exact sequences. Its principal/abelian Postnikov target
-is not substituted for the nontrivial-action target here.
+and their long exact sequences. Section 3.18 supplies Postnikov sections
+of a connected CW complex and their bonding maps; its principal/abelian
+setting is not substituted for the nontrivial-action k-invariants here.
 
 ### From TauCetiRoadmap.ClassifyingSpaces
 
@@ -283,10 +382,23 @@ Sections 1.1–1.3 and 2.3 supply actual native group classifying spaces,
 pointed comparisons, monodromy systems and group/twisted-cohomology
 comparisons, including the coefficient transport maps.
 
+### From FourManifolds
+
+Section 2.2 supplies the Hopf invariant H(f) of a map S³→S² by the cup
+square in its mapping cone, the class η of AlgebraicTopology §8.16's
+Hopf projection with H(η)=+1, the Whitehead product on π₂ normalized by
+the top-cell attaching map of the product-oriented S²×S², and the
+relation [ι,ι]=2η.
+
 ## References
 
 - A. M. Cegarra and B. A. Heredia, *Geometric Realizations of Tricategories*,
-  arXiv:1203.3664v2, Sections 1, 3.6–3.7 and 4: unitary representations CR1–CR5,
-  the geometric nerve, monoidal suspensions and bicategorical groups.
+  arXiv:1203.3664v2, Sections 2, 4.6–4.7 and 5: unitary representations
+  with (CR1)–(CR5) (Definition 2.1.1, §2.3), functoriality and homotopy
+  invariance of the classifying space (Theorems 4.2.2–4.2.4), monoidal
+  and braided suspensions (§§4.6–4.7), the geometric nerve (Definition
+  5.1.1, Theorems 5.3.1 and 5.6.1) and bicategorical groups (§5.7).
 - P. Etingof, D. Nikshych and V. Ostrik, *Fusion categories and homotopy
-  theory*, arXiv:0909.3140v2, Sections 2.2 and 7.1–7.3.
+  theory*, Quantum Topol. 1 (2010), 209–273; numbered as in
+  arXiv:0909.3140v2, Sections 2.2 and 7.1–7.4 (Theorem 7.7 and
+  Proposition 7.6).

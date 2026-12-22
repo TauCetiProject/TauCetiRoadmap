@@ -3,39 +3,30 @@ module
 import Mathlib
 
 /-!
-These signatures are suggested forms, not an exhaustive checklist. The README is
- the definitive specification. Proofs may be admitted here. The native monoidal
- category control below is the 2-type specialization of §§0.3 and 2.1, not a
- substitute for monoidal bigroupoid coherence or the classifying 3-type.
+# HigherGroupoidClassifyingSpaces: target signatures
+
+These signatures are suggested forms, not an exhaustive checklist. The README is the definitive
+specification.
+
+The headline theorems are not statable at the pinned Mathlib and Tau Ceti, so this file declares
+nothing:
+
+* the geometric nerve of a bicategorical group is a 4-coskeletal one-vertex Kan complex whose
+  realization has π₁, π₂, π₃ as in §1.3 and no higher homotopy groups (§§1.1–1.3);
+* based homotopy classes of maps from the classifying space of a discrete group into it correspond
+  to coherent group-labelled data (§2.1);
+* lifts along its Postnikov stages over a fixed lower map are absent or a torsor under twisted
+  cohomology (§2.2);
+* precomposition with the Hopf class is quadratic with polarization the Whitehead bracket, and equals
+  the self-braiding of autoequivalences of the unit (§2.3).
+
+The missing carriers are a weak monoidal structure on a `CategoryTheory.Bicategory` (pseudonatural
+associator and unitors with pentagonator and unit modifications) and the geometric nerve of a
+monoidal bicategory; Layer 0 and §1.1 construct them. The ordinary categorical-group case is already
+expressible with Mathlib's `CategoryTheory.MonoidalCategory` on a groupoid, but it states none of the
+headlines above.
 -/
 
-open CategoryTheory MonoidalCategory
-
 namespace TauCetiRoadmap.HigherGroupoidClassifyingSpaces
-
-variable (G C : Type*) [Group G] [Category C] [MonoidalCategory C]
-
-/-- Actual coherent group-labelled objects in a native monoidal category.
-    The transport maps retain group associativity and unit equalities. -/
-structure MonoidalGroupData where
-  obj : G → C
-  unit : obj 1 ≅ 𝟙_ C
-  product : ∀ g h, obj g ⊗ obj h ≅ obj (g * h)
-  associativity : ∀ g h l,
-    ((product g h).hom ⊗ₘ 𝟙 (obj l)) ≫ (product (g * h) l).hom ≫
-        eqToHom (congrArg obj (mul_assoc g h l)) =
-      (α_ (obj g) (obj h) (obj l)).hom ≫
-        (𝟙 (obj g) ⊗ₘ (product h l).hom) ≫ (product g (h * l)).hom
-  unit_left : ∀ g,
-    (unit.hom ⊗ₘ 𝟙 (obj g)) ≫ (λ_ (obj g)).hom =
-      (product 1 g).hom ≫ eqToHom (congrArg obj (one_mul g))
-  unit_right : ∀ g,
-    (𝟙 (obj g) ⊗ₘ unit.hom) ≫ (ρ_ (obj g)).hom =
-      (product g 1).hom ≫ eqToHom (congrArg obj (mul_one g))
-
-/-- The degree-two triangle's actual map, rather than an existential predicate. -/
-def triangleMap (d : MonoidalGroupData G C) (g h : G) :
-    d.obj g ⊗ d.obj h ⟶ d.obj (g * h) :=
-  (d.product g h).hom
 
 end TauCetiRoadmap.HigherGroupoidClassifyingSpaces
