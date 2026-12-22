@@ -1061,8 +1061,8 @@ Dirichlet series with their Laplace transform and the zero criterion (Layer 3), 
 hypothesis and the deductions of Layer 4, Euler sums of records, the explicit formula for tent sums of
 a record, the equivalence of the Riemann hypothesis of a record with bounded tent sums, the elliptic
 record, the ramp sum of a record and the weighted count (Layer 5), and the unitary data, continuation
-hypothesis and critical-line statement for symmetric powers (Layer 6). No other roadmap states these:
-the nearest are
+hypothesis and critical-line statement for symmetric powers (Layer 6). Nearby statements in other
+roadmaps:
 PositivityOfDirichletSeriesWithKernels Layer 6 (one-sided Landau arguments for Laplace transforms),
 GeneralizedRiemannHypothesisFromWindowBounds Layers 1–3 (one-sided window bounds for Riesz remainders of
 characters), RiemannHypothesisStatementsAndConsequences §8.4a (the explicit formula for Riesz remainders
@@ -1113,21 +1113,21 @@ Stated by other roadmaps or already in the library, and used above:
   functional-equation pair, on which 2.3 rests: already in Tau Ceti. Chebyshev's bound
   `θ(y) ≤ (log 4) y`, and cusp forms as strong functional-equation pairs: already in Mathlib.
 - `RiemannHypothesis`: GeneralizedRiemannHypothesisFromWindowBounds §5.2.
-- The completed symmetric power L-function: ModularityAndLanglandsExtensions §4.17. Its continuation
-  and functional equation, the hypothesis `(CFE_m)` of 6.2, is stated as a hypothesis because no
-  roadmap states it in every case: for `m = 1` it is EllipticCurveModularity Layer R29.6 (2.1); for
-  `m ≥ 2` and `E` without complex multiplication, entireness is
-  ModularityAndLanglandsExtensionsPartII §14.6 and the functional equation is
-  ModularityAndLanglandsExtensionsPartII §13.13 at `F = ℚ`, through the comparison of
-  ModularityAndLanglandsExtensions §4.17 with the automorphic completion; for `E` with complex
-  multiplication, ModularityAndLanglandsExtensions §4.13 decomposes `Sym^m` into induced Hecke characters, and the
-  continuation of the quotient by `Λ_0^(e_m)` is assembled by no roadmap.
+- The completed symmetric power L-function: ModularityAndLanglandsExtensions §4.17. For every
+  `m ≥ 1` and every `E`, this roadmap takes the continuation and functional equation of the quotient
+  `Q_m(u) = Λ(Sym^m E, u + m/2) / Λ_0(u)^(e_m)` as a hypothesis, `(CFE_m)` of 6.2. The cited roadmaps
+  supply it in these cases: for `m = 1` it is EllipticCurveModularity Layer R29.6 (2.1); for `m ≥ 2`
+  and `E` without complex multiplication, entireness is ModularityAndLanglandsExtensionsPartII §14.6
+  and the functional equation is ModularityAndLanglandsExtensionsPartII §13.13 at `F = ℚ`, through the
+  comparison of ModularityAndLanglandsExtensions §4.17 with the automorphic completion. For `E` with
+  complex multiplication, ModularityAndLanglandsExtensions §4.13 decomposes `Sym^m` into induced Hecke
+  characters; this roadmap does not derive from that decomposition the continuation of `Q_m`.
 
 Stated by RankAndOrderOfVanishing and not used above: the Euler product of `L(E, s)` over the
 rational primes with the `ℚ_p` polynomials, in the sense of Mathlib's `HasProd`
 (RankAndOrderOfVanishing §2.1).
 
-Not planned in any roadmap: the derivation of the tent hypothesis. The manuscript OAI26RHE asserts the
+Not proved here: the derivation of the tent hypothesis. The manuscript OAI26RHE asserts the
 tent hypothesis for every `E` and for every symmetric power (display (1.2), p. 4; the proof of
 Theorem 11.17 with display (11.12), pp. 976–977), from the extended Riemann hypothesis for number fields
 (RiemannHypothesisStatementsAndConsequences §9.5, entering at Lemma 3.20 of OAI26RHE, p. 121),
