@@ -5,9 +5,10 @@ that remain. The largest such count, over all finite sets, is the number of ends
 the line has two, the planar grid has one, and the regular tree of degree three has infinitely
 many. For a finitely generated group the number of ends of a Cayley graph does not depend on the
 finite generating family, and it is one of the first invariants that tell groups apart up to
-quasi-isometry. This roadmap builds the number of ends of a locally finite graph and of a
-finitely generated group, and proves the classical theorems about it. Its main source is Office
-Hour 10 of *Office Hours with a Geometric Group Theorist*.
+quasi-isometry. This roadmap defines the number of ends of a graph and of a finitely generated
+group, starting from the count of the ends of a locally finite connected graph by infinite
+components in CoarseGeometryOfGroupsDictionary, and proves the classical theorems about it. Its
+main source is Office Hour 10 of *Office Hours with a Geometric Group Theorist*.
 
 The headline theorems are these.
 
@@ -15,8 +16,8 @@ The headline theorems are these.
   The number of ends of a finitely generated group does not depend on the finite generating
   family, and quasi-isometric finitely generated groups have the same number of ends. In
   particular a subgroup of finite index has as many ends as the group.
-- *Freudenthal–Hopf.* A finitely generated group has zero, one, two or infinitely many ends, and
-  it has none if and only if it is finite.
+- *Freudenthal–Hopf.* A finitely generated group has zero, one, two or infinitely many ends. It
+  has none if and only if it is finite, which is supplied by CoarseGeometryOfGroupsDictionary.
 - *Computations.* `ℤ` has two ends, `ℤⁿ` has one for `n ≥ 2`, and a free group of rank at least
   two has infinitely many. A semidirect product of two infinite finitely generated groups has one
   end.
@@ -28,7 +29,9 @@ Neighbours:
 - **Mathlib** supplies the ends of a graph as a type (`SimpleGraph.end`), the components of the
   complement of a set of vertices, and virtually cyclic groups.
 - **CoarseGeometryOfGroupsDictionary** supplies quasi-isometries, the distance of the Cayley
-  graph of a generating family, change of generators and quasi-isometry of groups.
+  graph of a generating family, change of generators and quasi-isometry of groups. It also
+  supplies the count of the ends of a locally finite connected graph by infinite components, and
+  the fact that a finitely generated group has no ends if and only if it is finite.
 - **QuasiIsometries** supplies the quasi-isometry of a group with a subgroup of finite index and
   with a quotient by a finite normal subgroup; it cites this roadmap for the fact that `ℝ` is
   not quasi-isometric to a half-line and for groups quasi-isometric to `ℤ`.
@@ -78,23 +81,36 @@ Layer 4 is two-ended groups.
 
 ### 1.1 The number of ends
 
-Define `SimpleGraph.numEnds G : ℕ∞` as the supremum, over finite sets `K : Finset V`, of the
-number `ENat.card {C : G.ComponentCompl K // C.supp.Infinite}` of infinite components of the
-complement of `K`. Prove, for a locally finite connected graph `G`:
-- every `G.ComponentCompl K`, for finite `K`, is finite, and for `K ⊆ L` every infinite component
-  of the complement of `K` contains an infinite component of the complement of `L`; hence the
-  number of infinite components is monotone in `K`;
-- the supremum may be taken over any family of finite sets such that every finite set is
-  contained in one of them, for example the balls `{v | G.dist v₀ v ≤ n}` about a vertex;
-- `numEnds_eq_card_end`: `G.numEnds = ENat.card G.end`, for Mathlib's `SimpleGraph.end`; that
-  the right-hand side is not `0` for infinite `V` is Mathlib's
-  `SimpleGraph.nonempty_ends_of_infinite`, which is stated for a vertex type in `Type`;
-- `G.numEnds = 0` iff `V` is finite;
-- a graph isomorphism preserves `numEnds`.
+Define `SimpleGraph.numEnds G : ℕ∞`, for every graph `G`, as the supremum, over finite sets
+`K : Finset V`, of the number `ENat.card {C : G.ComponentCompl K // C.supp.Infinite}` of infinite
+components of the complement of `K`. For a locally finite connected graph the complement of a
+finite set has finitely many components, by Mathlib (`Ends/Defs.lean`), in any universe.
 
-*Needs:* Mathlib `SimpleGraph.ComponentCompl`, `SimpleGraph.ComponentCompl.supp`,
-`SimpleGraph.end`, `SimpleGraph.nonempty_ends_of_infinite`, `SimpleGraph.LocallyFinite`,
-`SimpleGraph.dist`, `ENat.card`.
+For a locally finite connected graph `G` on a vertex type in `Type`, three facts are cited from
+CoarseGeometryOfGroupsDictionary §1.5, *Counting ends by components*:
+- the number of infinite components of the complement of `K` is monotone in `K`;
+- the supremum over all finite `K`, which is `G.numEnds`, equals `ENat.card G.end`, for Mathlib's
+  `SimpleGraph.end`;
+- the supremum may be taken over any family of finite sets such that every finite set is
+  contained in one of them.
+
+That section does not define the supremum for a graph that is not locally finite or not
+connected, and it does not treat vertex types in other universes. Prove here:
+- a graph isomorphism, between graphs on vertex types in any two universes, preserves `numEnds`;
+- the three facts hold for a locally finite connected graph on a vertex type in any universe; the
+  second is `numEnds_eq_card_end`;
+- for such a graph, `G.numEnds = 0` iff `V` is finite; the cited section states this for Cayley
+  graphs of groups only.
+
+*Proof sketch.* A locally finite connected graph has countably many vertices, so it is isomorphic
+to a graph on a type in `Type`, and an isomorphism carries infinite components to infinite
+components and ends to ends. For the last item, a finite `V` leaves no infinite component, and
+for infinite `V` in `Type` the type of ends is nonempty by Mathlib's
+`SimpleGraph.nonempty_ends_of_infinite`.
+
+*Needs:* CoarseGeometryOfGroupsDictionary §1.5; Mathlib `SimpleGraph.ComponentCompl`,
+`SimpleGraph.ComponentCompl.supp`, `SimpleGraph.end`, `SimpleGraph.nonempty_ends_of_infinite`,
+`SimpleGraph.LocallyFinite`, `ENat.card`.
 
 **Checks.**
 
@@ -157,7 +173,8 @@ is `c`-dense and the finite components for `K'` have finitely many vertices in a
 
 ### Dependencies
 
-CoarseGeometryOfGroupsDictionary §1.2; Mathlib `SimpleGraph.end`, `SimpleGraph.ComponentCompl`.
+CoarseGeometryOfGroupsDictionary §§1.2, 1.5; Mathlib `SimpleGraph.end`,
+`SimpleGraph.ComponentCompl`.
 
 ## Layer 2: ends of groups
 
@@ -170,14 +187,21 @@ clayMargalit17, Theorem 10.2). Define `Group.numEnds G : ℕ∞`, for a group wi
 this common value, and prove `Group.numEnds G = P.numEnds` for every generating family `P` with
 finite index type.
 
+CoarseGeometryOfGroupsDictionary §1.5 defines the number of ends of `G` for a finite generating
+set `S` as `e_S(G) = ENat.card ((SimpleGraph.mulCayley S).end)`. Prove that
+`Group.numEnds G = e_S(G)` for `S = Set.range P.val` and every generating family `P` with finite
+index type; this is `numEnds_eq_card_end` (§1.1) for the Cayley graph of `P`. That section cites
+the independence of `e_S(G)` from `S` and does not prove it; the proof is
+`numEnds_mulCayley_eq`, from the change of generators and §1.3.
+
 `Suggested.lean` declares neither definition. It writes `P.numEnds` as
 `numEnds (SimpleGraph.mulCayley (Set.range P.val))`, and it states a theorem about
 `Group.numEnds G`, in this layer and in Layers 3 and 4, for every generating family `P` of `G`
 with finite index type.
 
-*Needs:* §§1.1, 1.3; CoarseGeometryOfGroupsDictionary §1.4; GraphSymmetryAndCayleyGraphs §3.1;
-Mathlib `Group.Generators`, `Group.fg_iff_nonempty_finite_generators`, `SimpleGraph.mulCayley`;
-Tau Ceti `TauCeti.fintypeNeighborSetMulCayley`.
+*Needs:* §§1.1, 1.3; CoarseGeometryOfGroupsDictionary §§1.4, 1.5; GraphSymmetryAndCayleyGraphs
+§3.1; Mathlib `Group.Generators`, `Group.fg_iff_nonempty_finite_generators`,
+`SimpleGraph.mulCayley`; Tau Ceti `TauCeti.fintypeNeighborSetMulCayley`.
 
 **Checks.**
 
@@ -206,10 +230,13 @@ Prove:
 
 ### 2.3 The Freudenthal–Hopf theorem
 
-Prove:
-- `Group.numEnds G = 0` iff `G` is finite (`numEnds_mulCayley_eq_zero_iff`);
-- `Group.numEnds G ∈ ({0, 1, 2, ⊤} : Set ℕ∞)` (`numEnds_mulCayley_mem`; clayMargalit17, Theorem
-  10.4; hopf44; freudenthal45).
+Prove that `Group.numEnds G ∈ ({0, 1, 2, ⊤} : Set ℕ∞)` (`numEnds_mulCayley_mem`; clayMargalit17,
+Theorem 10.4; hopf44; freudenthal45).
+
+That `e_S(G) = 0` iff `G` is finite is cited from CoarseGeometryOfGroupsDictionary §1.5, whose
+proof is for groups in `Type`. By §2.1 it says that `Group.numEnds G = 0` iff `G` is finite, and
+§1.1 gives this for a group in any universe. `numEnds_mulCayley_eq_zero_iff` states it for
+`numEnds`.
 
 *Proof sketch.* Suppose a finite set `K` of vertices of a Cayley graph has `m ≥ 3` infinite
 components in its complement; enlarging `K`, it is connected. The group is infinite and the graph
@@ -219,7 +246,8 @@ locally finite, so some `g` has `g K` disjoint from `K` and contained in an infi
 others lie inside `C` and are components of the complement of `K ∪ g K`. That complement has at
 least `(m - 1) + (m - 1) > m` infinite components.
 
-*Needs:* §§1.1, 2.1; CoarseGeometryOfGroupsDictionary §1.4; GraphSymmetryAndCayleyGraphs §3.2.
+*Needs:* §§1.1, 2.1; CoarseGeometryOfGroupsDictionary §§1.4, 1.5; GraphSymmetryAndCayleyGraphs
+§3.2.
 
 **Checks.**
 
@@ -228,7 +256,7 @@ least `(m - 1) + (m - 1) > m` infinite components.
 
 ### Dependencies
 
-Layer 1; CoarseGeometryOfGroupsDictionary §1.4; QuasiIsometries §5.2;
+Layer 1; CoarseGeometryOfGroupsDictionary §§1.4, 1.5; QuasiIsometries §5.2;
 GraphSymmetryAndCayleyGraphs §§3.1, 3.2; Tau Ceti `TauCeti.fintypeNeighborSetMulCayley`.
 
 ## Layer 3: computations
@@ -336,16 +364,21 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
 
 ## Scope and ownership
 
-- **Owned here.** The number of ends of a graph, its description by Mathlib's ends and its
-  invariance under quasi-isometry (Layer 1); the number of ends of a finitely generated group,
-  its invariance and the Freudenthal–Hopf theorem (Layer 2); the ends of `ℤⁿ`, of free groups and
-  of semidirect products (Layer 3); the characterization of two-ended groups and of groups
-  quasi-isometric to `ℤ` (Layer 4).
+- **Owned here.** The supremum `numEnds` for every graph, the extension of its comparison with
+  Mathlib's ends to vertex types in any universe, and its invariance under quasi-isometry
+  (Layer 1); for a finitely generated group, `Group.numEnds` as a number that does not depend on
+  the generating family, its identification with `e_S(G)`, its invariance and the
+  Freudenthal–Hopf theorem (Layer 2); the ends of `ℤⁿ`, of free groups and of semidirect products
+  (Layer 3); the characterization of two-ended groups and of groups quasi-isometric to `ℤ`
+  (Layer 4).
 - **Supplied by Mathlib at the pin.** Components of complements, the type of ends of a graph and
   its nonemptiness for infinite locally finite connected graphs, Hasse diagrams and box products
   of graphs, Cayley graphs, semidirect products, virtually cyclic groups.
 - **Left to CoarseGeometryOfGroupsDictionary.** Quasi-isometries of metric spaces, the distance
-  of a Cayley graph, change of generators, quasi-isometry of finitely generated groups.
+  of a Cayley graph, change of generators, quasi-isometry of finitely generated groups; the
+  number of ends `e_S(G)` for a finite generating set `S`, and that it is `0` iff `G` is finite;
+  for a locally finite connected graph on a vertex type in `Type`, the count of its ends by
+  infinite components, with its monotonicity and its computation over a cofinal family.
 - **Left to QuasiIsometries.** The quasi-isometry of a group with a subgroup of finite index and
   with a quotient by a finite normal subgroup.
 - **Left to GraphSymmetryAndCayleyGraphs.** The action of a group on its Cayley graphs.
@@ -365,7 +398,8 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
 ### From Mathlib
 
 - `SimpleGraph.ComponentCompl`, `SimpleGraph.ComponentCompl.supp`,
-  `SimpleGraph.ComponentCompl.hom`, `SimpleGraph.end`
+  `SimpleGraph.ComponentCompl.hom`, `SimpleGraph.end`, and the finiteness of the set of
+  components of the complement of a finite set in a locally finite connected graph
   (`Mathlib/Combinatorics/SimpleGraph/Ends/Defs.lean`); `SimpleGraph.nonempty_ends_of_infinite`
   (`Mathlib/Combinatorics/SimpleGraph/Ends/Properties.lean`).
 - `SimpleGraph.LocallyFinite`, `SimpleGraph.degree`
@@ -394,7 +428,8 @@ QuasiIsometries §§1.4, 5.4 point to §1.3 and §3.1 here, and its scope statem
 - **CoarseGeometryOfGroupsDictionary**: §1.2 (quasi-isometries with coarse inverses, their form
   as quasi-isometric embeddings of dense image, quasi-isometric spaces), §1.4
   (`dist_cayleySimpleGraph`, the change of generators `wordLength_le_iSup_mul_wordLength`,
-  quasi-isometric finitely generated groups).
+  quasi-isometric finitely generated groups), §1.5 (the number of ends `e_S(G)`, that it is `0`
+  iff `G` is finite, and *Counting ends by components*).
 - **QuasiIsometries**: §5.2 (finite index and finite kernels).
 - **GraphSymmetryAndCayleyGraphs**: §3.1 (`connected_mulCayley_iff`), §3.2 (`mulLeftIso`).
 

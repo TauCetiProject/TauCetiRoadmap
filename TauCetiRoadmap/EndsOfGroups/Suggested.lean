@@ -14,7 +14,12 @@ the graph whose distance CoarseGeometryOfGroupsDictionary §1.4 computes. The th
 groups are stated for the Cayley graph of an arbitrary generating family with finite index type,
 which is what `Group.numEnds` of §2.1 unfolds to.
 
-Stated here: the number of ends of a graph and its description by Mathlib's ends (§1.1); the
+CoarseGeometryOfGroupsDictionary §1.5 counts the ends of a locally finite connected graph on a
+vertex type in `Type` by infinite components, and proves that a finitely generated group has no
+ends iff it is finite. `numEnds_eq_card_end` and `numEnds_mulCayley_eq_zero_iff` compare `numEnds`
+with that count, for types in any universe.
+
+Stated here: the number of ends of a graph and its comparison with Mathlib's ends (§1.1); the
 ray, the line, the grid and trees (§1.2); invariance under quasi-isometry of graphs (§1.3);
 independence of the generating family (§2.1); subgroups of finite index and quotients by finite
 normal subgroups (§2.2); the Freudenthal–Hopf theorem (§2.3); free abelian and free groups
@@ -37,8 +42,8 @@ of infinite components of the complement of `K` (§1.1). -/
 noncomputable def numEnds {V : Type*} (G : SimpleGraph V) : ℕ∞ :=
   ⨆ K : Finset V, ENat.card {C : G.ComponentCompl (K : Set V) // C.supp.Infinite}
 
-/-- For a locally finite connected graph, the number of ends is the cardinality of Mathlib's
-type of ends (§1.1). -/
+/-- For a locally finite connected graph, `numEnds` is the cardinality of Mathlib's type of ends
+(§1.1). For `V` in `Type` this is the count of CoarseGeometryOfGroupsDictionary §1.5. -/
 theorem numEnds_eq_card_end {V : Type*} (G : SimpleGraph V) [G.LocallyFinite]
     (hG : G.Connected) : numEnds G = ENat.card G.end := by
   sorry
@@ -102,7 +107,8 @@ theorem numEnds_mulCayley_mem [Finite ι] (P : Group.Generators G ι) :
     numEnds (SimpleGraph.mulCayley (Set.range P.val)) ∈ ({0, 1, 2, ⊤} : Set ℕ∞) := by
   sorry
 
-/-- A finitely generated group has no ends iff it is finite (§2.3). -/
+/-- A finitely generated group has no ends iff it is finite (§2.3). For `G` in `Type` this is the
+criterion of CoarseGeometryOfGroupsDictionary §1.5, stated for `numEnds`. -/
 theorem numEnds_mulCayley_eq_zero_iff [Finite ι] (P : Group.Generators G ι) :
     numEnds (SimpleGraph.mulCayley (Set.range P.val)) = 0 ↔ Finite G := by
   sorry
