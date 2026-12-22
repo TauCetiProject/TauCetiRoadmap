@@ -56,7 +56,8 @@ Layer 0 defines the data. Layer 1 builds the model, and reduces the pentagon equ
 pentagons with a generating object in one slot, so that F-symbols computed for a large category
 can be verified from a small part of the equations. Layer 2 proves extraction and
 reconstruction. Layer 3 proves the classification. Layers 4 to 6 treat braidings, with the same
-reduction for the hexagons, rigidity, and pivotal and spherical structures.
+reduction for the hexagons, rigidity, and pivotal and spherical structures. Layer 7 expresses the
+twist and the S-matrix of a spherical braided model by its F- and R-symbols.
 
 Suggested home: `TauCeti/CategoryTheory/Monoidal/FSymbols/`. Topic: `math.QA`.
 
@@ -312,6 +313,38 @@ this roadmap's own. Mathlib derives no pentagon from other pentagons: its cohere
   tried are a changed entry, a scaled or random block, and the gauge formula applied to the
   blocks with one first leg only.
 
+### 1.5 F-symbols are determined by a generating third slot
+
+The statements and proofs are this roadmap's own. Take `S(G)` as in 1.4, with `S(G) ∪ {u} = ι`, and
+let `P Q : FSymbols R N` have the same fusion rules.
+
+- **Third slot.** If `P.F a b v d = Q.F a b v d` for all `a b d` and all `v ∈ G`, then `P = Q`.
+  Lean: `FSymbols.ext_of_generators`.
+- **First slot.** If `P.F v b c d = Q.F v b c d` for all `b c d` and all `v ∈ G`, then `P = Q`.
+  Lean: `FSymbols.ext_of_generators_first`.
+
+For the third slot, the matrices with third index `u` are identity matrices for `P` and for `Q` by
+1.3. For the others use induction on `c ∈ S(G)`. Let `N_{wv}^c ≠ 0` with `w ∈ S(G)` and `v ∈ G`. In
+the pentagon at `(A, B, w, v, E)` the matrices `F^{pwv}_E`, `F^{ABw}_q`, `F^{Atv}_E` and `F^{Bwv}_s`
+have third index `w` or `v`, so they agree for `P` and `Q`. Multiplying by the inverse of the
+block-diagonal matrix with blocks `F^{pwv}_E` determines `F^{ABr}_E[(p,i₁,l),(s,m,n)]` for every `r`
+with `N_{wv}^r ≠ 0`, in particular for `r = c`. The first slot uses the pentagon at
+`(w, v, C, D, E)` with `w ∈ S(G)` and `v ∈ G`: it expresses `F^{pCD}_E`, for `N_{wv}^p ≠ 0`, through
+matrices with first index `w` or `v`.
+
+This compares two solutions of the pentagon. It does not say that matrices given for `v ∈ G` extend
+to F-symbols; 1.4 verifies a complete family. No nontriviality of `R` is needed.
+
+*Needs:* §§1.3–1.4.
+
+**Checks.**
+
+- For `ι = ℤ/2` and `G = {1}`, the entry `F^{111}_1` determines the F-symbols. Over `ℚ` the value
+  `F^{111}_1 = 2` extends to none.
+- The hypothesis `S(G) ∪ {u} = ι` is needed. For `ι = ℤ/2 × ℤ/2` and `G = {(1,0)}`, the data `F = 1`
+  and `F^{abc}_{a+b+c} = (−1)^{a₂b₂c₂}` over `ℤ` agree whenever `c ∈ G` and differ at
+  `a = b = c = (0,1)`.
+
 ### Examples
 
 - `End (Model.simple a) = R` and `Hom (Model.simple a) (Model.simple b) = 0` for `a ≠ b`.
@@ -364,6 +397,100 @@ isomorphism).
 
 *Needs:* 2.1, 2.2; Tau Ceti `TauCeti.IsFiniteSemisimpleCategory`, `TauCeti.SimpleClasses`,
 `TauCeti.fusionCoeff`.
+
+### 2.5 Splitting bases
+
+Many sources present the data by bases of `Hom(S_c, S_a ⊗ S_b)`. The comparison below is this
+roadmap's own. Take `C`, `S` and a normalized fusion basis `φ` as in 2.2, with dual splitting basis
+`ψ`. Put `Lˢ_{(e,i,j)} = ψ^{ec→d}_j ≫ (ψ^{ab→e}_i ▷ c)` and
+`Rˢ_{(f,k,l)} = ψ^{af→d}_l ≫ (a ◁ ψ^{bc→f}_k)`.
+
+- **Dual composites.** `Lˢ_x ≫ L_{x'} = δ_{xx'} • 𝟙` and `Rˢ_y ≫ R_{y'} = δ_{yy'} • 𝟙`; and `Lˢ`,
+  `Rˢ` are bases.
+- **The splitting matrix.** There is exactly one matrix `G^{abc}_d` with
+  `Lˢ_x ≫ (α_ a b c).hom = Σ_y G^{abc}_d[x,y] • Rˢ_y`, and `G^{abc}_d = (F̄^{abc}_d)ᵀ`. Equivalently
+  `F^{abc}_d = ((G^{abc}_d)⁻¹)ᵀ`.
+- **The contragredient.** For `P : FSymbols R N`, define `P.contragredient : FSymbols R N` with
+  matrices `(F̄^{abc}_d)ᵀ` and inverses `(F^{abc}_d)ᵀ`, and prove its pentagon and triangle. It is
+  an involution and commutes with `map` and `reindex`. For the extracted `P`, it is the F-symbol
+  system of `Cᵒᵖ` with the fusion basis `ψ.op`.
+
+So a table given in splitting bases defines F-symbols through the inverse transpose, and satisfies
+the pentagon in the index form of the Conventions exactly when those do.
+
+*Needs:* §§0.2, 2.2; PivotalSpherical §3.3; Mathlib `CategoryTheory.monoidalCategoryOp`,
+`Matrix.transpose_mul`.
+
+**Checks.**
+
+- For the Fibonacci matrix `F^{τττ}_τ = [[a, a], [1, −a]]` of the Conventions, which is its own
+  inverse, the contragredient matrix is `[[a, 1], [a, −a]]`. Using a splitting table without the
+  inverse transpose therefore gives different data.
+- For a one-by-one block the contragredient entry is the inverse, so data with all entries `±1` do
+  not distinguish the two conventions.
+
+### 2.6 Path bases
+
+Take `S : ι → C` with `IsSplitSimpleFamily R S`, `ι` finite and `R` nontrivial, and `R`-linear
+additive functors `T₁, …, T_n : C ⥤ C`. For `T_k = − ⊗ S_{v_k}` and `C` as in 2.2 these are the
+iterated products `((S_a ⊗ S_{v₁}) ⊗ ⋯) ⊗ S_{v_n}`. An **edge basis** of `T_k` is a choice of bases
+`φ^k_{bc,i} : T_k S_b ⟶ S_c`. A **path** from `a` to `c` is a sequence
+`a = c₀, i₁, c₁, …, i_n, c_n = c`, with `i_k` an index of the basis for `(c_{k−1}, c_k)`. Its
+morphism `T_n ⋯ T₁ S_a ⟶ S_c` is the composite of the images of the edges under the later functors.
+
+- **Basis.** The path morphisms form a basis of `Hom(T_n ⋯ T₁ S_a, S_c)`, by induction on `n` from
+  the isomorphism `⨁_b (S_b ⟶ B) ⊗ (T ⟶ F.obj S_b) ≅ (T ⟶ F.obj B)` of PivotalSpherical §3.3 and its
+  dual form. The number of paths is the entry of the product of the multiplicity matrices. The dual
+  path basis is the family of composites of the dual edges.
+- **Last edges.** For an endomorphism `f` of `T_{n−1} ⋯ T₁ S_a`, the matrix of `T_n(f)` is the
+  matrix of `f` on the first `n − 1` edges and the identity on the last edge.
+- **First edges.** For a natural endomorphism `η` of the composite of `T₂, …, T_n`, the matrix of
+  the component `η_{T₁ S_a}` is the identity on the first edge, and for a first edge ending at `b`
+  it is the matrix of `η_{S_b}`.
+- **Change of edges.** If the edge bases change by invertible matrices `h^k_{bc}`, the path basis
+  changes by the products of their entries along paths, with fixed vertices.
+- **Two edges.** For `T₁ = − ⊗ S_v` and `T₂ = − ⊗ S_w`, a path from `a` to `d` is an element of
+  `Left a v w d`. In this basis, precomposition with
+  `α ≫ (S_a ◁ (φ^{vw→f}_k ≫ ψ^{vw→f}_{k'})) ≫ α⁻¹`, `α = (α_ S_a S_v S_w).hom`, has the entry
+  `Σ_l F^{avw}_d[x,(f,k',l)] F̄^{avw}_d[(f,k,l),x']` in row `x` and column `x'`.
+- **Comparison of towers.** Let `R` be a field. Take a second such system, with the same
+  multiplicities, and put `A_m = End(T_m ⋯ T₁ S_a)` and `A'_m` for the second system. Let
+  `θ_m : A_m ≃ₐ[R] A'_m`, `m ≤ n`, satisfy `θ_m(T_m(f)) = T'_m(θ_{m−1}(f))` and send the central
+  idempotent of `S_c` to that of `S'_c` for each `c`. Then there are invertible matrices `h^m_{bc}`
+  such that every `θ_m`, in path bases, is conjugation by the products of the `h` along paths. The
+  proof is Skolem–Noether for each matrix block and the commutant of `A_{m−1}` in `A_m`. The
+  matrices are unrestricted at a vertex `b` that no path of length `m − 1` reaches.
+- **Comparison on generating morphisms.** Let `C` and `D` be `R`-linear monoidal categories as in
+  2.2, with simple families `S` and `S'` over the same `ι` and the same unit index, and let `V`, `W`
+  be objects such that `− ⊗ V` and `− ⊗ W` have the same multiplicity matrices. Let `𝒮` be a set of
+  morphisms between powers of `V` that, with the identities, generates all morphisms between powers
+  of `V` under composition, linear combination and tensoring with `𝟙_V` on either side. Let `s ↦ s'`
+  assign to each `s ∈ 𝒮` a morphism between the same powers of `W`. If, for one choice of edge bases
+  on each side, `S_a ◁ s` and `S'_a ◁ s'` have equal matrices for all `a` and all `s ∈ 𝒮`, then
+  there is a unique `R`-linear monoidal equivalence between the full subcategories on the powers of
+  `V` and of `W` that sends `V` to `W` and each `s` to `s'`. The proof uses "Last edges" and "First
+  edges" for words in `𝒮`, faithfulness of the matrices, and equality of the ranks of the Hom
+  modules.
+- **Idempotents.** Suppose `x : End(T_n ⋯ T₁ S_a)` acts on `Hom(−, S_c)` by a scalar `t_c` for every
+  `c` that a path reaches, and the differences of distinct `t_c` are units. Then the Lagrange
+  polynomial of a value `t`, evaluated at `x`, is the sum of the central idempotents of the `c` with
+  `t_c = t`. It separates `c` from `c'` only if `t_c ≠ t_{c'}`; when they coincide, a second central
+  element with different scalars separates them.
+
+*Needs:* §2.2; PivotalSpherical §3.3; Mathlib `Lagrange.basis`, `Matrix.GeneralLinearGroup`.
+
+**Checks.**
+
+- For Fibonacci data and `T_k = − ⊗ S_τ`, the numbers of paths from `u` to `u` of length
+  `0, 1, 2, 3, 4` are `1, 0, 1, 1, 2`.
+- Conjugate matrices are not enough in the comparisons. For paths of length two through two
+  different middle vertices, with all multiplicities one, edge changes are diagonal, and
+  `diag(1, 0)` and `½ [[1, 1], [1, 1]]` are conjugate idempotents that no edge change relates.
+- For `ι = ℤ/2` and `T₁ = T₂ = − ⊗ S_1`, there is one path `0, 1, 0` and none from `0` to `1`; the
+  matrix in "Two edges" is `(1)` at `f = 0`.
+- For `FDRep ℂ A₄` and `T₁ = − ⊗ S_3`, there are two parallel edges from `3` to `3`. An edge basis
+  change there is an arbitrary element of `GL₂(ℂ)`, so the comparison cannot be stated with scalars
+  on edges.
 
 ### Examples
 
@@ -500,6 +627,123 @@ The analogue of 1.4. The statements and proofs are this roadmap's own.
   hexagon sets detects every corruption of `R` that breaks a hexagon. The corruptions tried are a
   changed entry, a scaled block and a random block.
 
+### 4.5 The reversed braiding and splitting bases
+
+The statements are the index forms of standard facts about the reversed braiding ([EGNO] §8.1).
+
+- **Reversal.** For `X : RSymbols P`, define `X.reverse : RSymbols P` with matrices
+  `R^{rev,ab}_c = (R^{ba}_c)⁻¹` and inverses `R^{ba}_c`. Each hexagon of `X.reverse` is the inverse
+  of the other hexagon of `X`. Then `X.reverse.reverse = X`, and reversal commutes with `map`,
+  `reindex` and gauges. The braiding of 4.1 for `X.reverse` is Mathlib's
+  `CategoryTheory.reverseBraiding` of the braiding for `X`, with `β^rev_{X,Y} = (β_{Y,X})⁻¹`.
+- **Splitting bases.** With the notation of 2.5, there is exactly one matrix `B^{ab}_c` with
+  `ψ^{ab→c}_i ≫ (β_ a b).hom = Σ_j B^{ab}_c[i,j] • ψ^{ba→c}_j`, and `B^{ab}_c = ((R^{ab}_c)⁻¹)ᵀ`.
+  These matrices are R-symbols for `P.contragredient`; for the extracted data they are those of
+  `Cᵒᵖ` with the braiding `((β_ X Y).inv).op`.
+- **Gauges.** `(g • P).contragredient = g' • P.contragredient`, where `g'` is the inverse transpose
+  of the gauge `g`.
+- **Matrices of the braiding.** In fusion bases,
+  `(β_ a b).hom ≫ φ^{ba→c}_j = Σ_i (R^{ab}_c)⁻¹[j,i] • φ^{ab→c}_i`. A table that records the
+  braiding in this form, or its transpose in splitting bases, determines `R` through the inverse.
+
+*Needs:* §§2.5, 3.1, 4.2; Mathlib `CategoryTheory.reverseBraiding`.
+
+**Checks.**
+
+- For the semion data over `ℤ[i]` with `R^{11}_0 = i`, the reversed value is `−i` and
+  `B^{11}_0 = −i`. Reading `B` as `R` therefore gives the reversed braiding, while for
+  `R^{11}_0 = ±1` it changes nothing.
+- The semion does not detect a missing transpose. A block with multiplicity two does: for
+  `FDRep ℂ A₄` the block `R^{33}_3 = diag(1, −1)` becomes `[[1, −2], [0, −1]]` under the gauge
+  `g^{33}_3 = [[1, 1], [0, 1]]`; it is its own inverse and is not symmetric.
+- For `ι = ℤ/3`, `F = 1` and `R^{ab}_{a+b} = ζ^{a(a+b)}`, with `ζ` a primitive cube root of unity,
+  the hexagons fail; for `R^{ab}_{a+b} = ζ^{ab}` they hold, and the reversed data are `ζ^{−ab}`.
+
+### 4.6 Braidings are determined on generators
+
+The statements and proofs are this roadmap's own.
+
+- **Categories.** Let `β` and `β'` be braidings on a monoidal category `C`. For a fixed object `X`,
+  the objects `Y` with `β_{X,Y} = β'_{X,Y}` contain the unit and are closed under tensor products
+  and retracts, and, when `C` is monoidal preadditive, under finite biproducts. The same holds in
+  the first variable. Hence if `β_{V,W} = β'_{V,W}` for all `V, W` in a set `𝒢` of objects, then
+  `β_{X,Y} = β'_{X,Y}` for all retracts `X`, `Y` of tensor words in `𝒢`, the empty word included.
+  For one object `V`, the hypothesis is `β_{V,V} = β'_{V,V}`.
+- **R-symbols.** Let `S(G) ∪ {u} = ι` and `X Y : RSymbols P`. If `X.R v w c = Y.R v w c` for all
+  `v, w ∈ G` and all `c`, then `X = Y`. Lean: `RSymbols.ext_of_generators`. The proof solves
+  `hexagon_forward` for `R^{af}_d`, `N_{bc}^f ≠ 0`, and `hexagon_reverse` for `R^{ec}_d`,
+  `N_{ab}^e ≠ 0`, with the invertible F-matrices, and uses `R^{au}_a = R^{ua}_a = 1`.
+
+*Needs:* §§1.4, 4.2; Mathlib `BraidedCategory`.
+
+**Checks.**
+
+- All pairs of generators are needed. For `ι = ℤ/2 × ℤ/2`, `F = 1` over `ℤ` and
+  `G = {(1,0), (0,1)}`, the R-symbols `1` and `(−1)^{a₁b₂}` agree at `(v,v)` for both `v ∈ G`, and
+  differ at `((1,0),(0,1))`.
+- For `ι = ℤ/2` with `F^{111}_1 = −1` over `ℤ[i]`, the entry `R^{11}_0 ∈ {i, −i}` determines the
+  braiding.
+
+### 4.7 Braid-reversing equivalences
+
+An `R`-linear monoidal equivalence `E : C ≌ D` of braided categories is **braid-reversing** if it is
+braided for the braiding of `C` and the reversed braiding of `D`; equivalently, for the reversed
+braiding of `C` and the braiding of `D`.
+
+- For nontrivial `R`, `X : RSymbols P` and `Y : RSymbols Q`, there is a braid-reversing `R`-linear
+  equivalence `Model P ≌ Model Q` iff there are `σ` and `g` with
+  `(Q, Y.reverse) = g • (P, X).reindex σ`. Up to monoidal natural isomorphism the equivalences
+  correspond to such pairs `(σ, g)` modulo the gauges `∂η` of 3.3.
+- The composite of two braid-reversing equivalences is braided. The composite of a braid-reversing
+  and a braided equivalence, in either order, is braid-reversing. The inverse of a braid-reversing
+  equivalence is braid-reversing.
+- The braided and the braid-reversing autoequivalences of `Model P`, up to monoidal natural
+  isomorphism, together form a group. The braided ones are a normal subgroup of index at most two.
+  The identity is braid-reversing iff the braiding is symmetric.
+
+*Needs:* §§4.3, 4.5.
+
+**Checks.**
+
+- The semion model over `ℤ[i]` with `R^{11}_0 = i` has no braid-reversing autoequivalence, since
+  `σ = id` is the only relabeling and gauges do not change `R^{11}_0`.
+- For `ι = ℤ/5`, `F = 1` and `R^{ab}_{a+b} = ζ^{ab}` with `ζ` a primitive fifth root of unity, the
+  relabeling `a ↦ 2a` is braid-reversing, because `2² = −1` in `ℤ/5`; it is not braided.
+
+### 4.8 Comparison of braided categories on generators
+
+The statement is this roadmap's own. Let `R` and `R'` be nontrivial, and let `C` over `R` and `D`
+over `R'` be braided categories as in 4.2, with split simple families `S` and `T` indexed by the
+same `ι`, the same unit index, the same multiplicities `N`, and normalized fusion bases. Let
+`G : Set ι` with `S(G) ∪ {u} = ι`, and let `σ : R →+* R'`. Suppose that
+
+- `F_D{}^{abv}_d = σ(F_C{}^{abv}_d)` for all `a b d` and `v ∈ G`, and
+- `R_D{}^{vw}_c = σ(R_C{}^{vw}_c)` for all `v, w ∈ G` and all `c`.
+
+Then all F- and R-symbols of `D` are the images under `σ` of those of `C`: this is 1.5 for the
+F-symbols and then 4.6 for the R-symbols. There is an `R'`-linear braided monoidal equivalence from
+the model of the base-changed data of `C` to `D` that sends `simple a` to `T_a`. For `R = R'` and
+`σ = id` this is an `R`-linear braided equivalence `C ≌ D` sending `S_a` to `T_a`. For a ring
+isomorphism `σ` it is an equivalence `C ≌ D` that is linear along `σ`. Conversely, an `R`-linear
+braided equivalence sending each `S_a` to an object isomorphic to `T_a` carries a normalized fusion
+basis of `C` to one of `D` with the same F- and R-symbols.
+
+The two conditions concern one choice of bases in each category; agreement of the F-matrices and of
+the R-matrices, each for its own choice, is not enough. Neither rigidity nor a pivotal structure is
+used, and twists are not compared. Both categories are given. The theorem does not construct a
+category from matrices with a generator in the third slot. Changing the fusion bases of `D` by a
+gauge is allowed before the comparison, so it is enough that the equations hold after some gauge.
+
+*Needs:* §§0.2, 1.5, 2.3, 3.1, 4.2, 4.6.
+
+**Checks.**
+
+- For `ι = ℤ/2` and `G = {1}`, the comparison uses only `F^{111}_1` and `R^{11}_0`. It distinguishes
+  the four braided categories with `(F^{111}_1, R^{11}_0) ∈ {(1, 1), (1, −1), (−1, i), (−1, −i)}`
+  over `ℤ[i]`; complex conjugation `σ` identifies the last two semilinearly.
+- The fusion rules alone do not suffice: Fibonacci and Yang–Lee data have the same `N` and different
+  `F^{τττ}_τ`.
+
 ### Examples
 
 - For `ι = ℤ/2` and `F = 1`, the two R-symbols `R^{11}_0 = ±1` give the symmetric categories of
@@ -586,6 +830,69 @@ The duality-convention Checks of the Conventions section, and:
 Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.rightDim`,
 `TauCeti.SphericalCategory`.
 
+## Layer 7: twists and the S-matrix
+
+Take `P : FSymbols R N` and `X : RSymbols P` over a nontrivial `R`, with the involution `a ↦ ā` of
+5.2, and a spherical structure as in 6.3. Write `d_a = leftDim (simple a) = rightDim (simple a)`, a
+unit of `R` by 6.2, and `R̄^{ab}_c` for the inverse of `R^{ab}_c`. The twist `θ` is that of
+`TauCeti.balancedOfBraidedPivotal`, so that `θ_{X⊗Y} = (θ_X ⊗ θ_Y) ≫ β_{X,Y} ≫ β_{Y,X}`; it acts on
+`simple a` by a unit `θ_a`. The formulas are standard over `ℂ` ([Kitaev] §E.3; [EGNO] §§8.10 and
+8.13). Over a ring they are deductions from 4.5 and additivity of the traces.
+
+### 7.1 The twist
+
+- **Trace on a product.** For `f : End (simple a ⊗ simple b)`, let `M_c(f)` be its matrix on
+  `Hom(simple a ⊗ simple b, simple c)`, given by `f ≫ φ^{ab→c}_i = Σ_j M_c(f)[i,j] • φ^{ab→c}_j`.
+  Then the left and the right trace of `f` are both `Σ_c d_c tr M_c(f)`.
+- **Double braiding.** `(β_ a b).hom ≫ (β_ b a).hom` has `M_c = R̄^{ba}_c R̄^{ab}_c`, and
+  `R̄^{ba}_c R̄^{ab}_c = θ_c θ_a⁻¹ θ_b⁻¹ • 1`.
+- **Formula for the twist.** `θ_a d_a = Σ_c d_c tr(R̄^{aa}_c)`, the trace of `β_{a,a}`. Hence
+  `θ_u = 1`, and `θ_a` is determined by the data.
+- **Ribbon.** `θ_ā = θ_a`, so the model is ribbon over `R`. The two partial traces of `β_{a,a}` are
+  `θ_a` and `θ_ā` times the identity, and their traces agree because the structure is spherical.
+- **Reversal.** Replacing `X` by `X.reverse` replaces `θ_a` by `θ_a⁻¹`.
+
+*Needs:* §§4.1, 4.5, 6.2, 6.3; Tau Ceti `TauCeti.balancedOfBraidedPivotal`,
+`TauCeti.leftTrace_leftPartialTrace`.
+
+**Checks.**
+
+- `ι = ℤ/3`, `F = 1`, `R^{ab}_{a+b} = ζ^{ab}`, `d_a = 1`: `θ_a = ζ^{−a²}`, and the double braiding
+  at `(1,1)` is `ζ^{−2} = θ_2 θ_1⁻²`. With `R` in place of `R̄` in the formula for the twist only,
+  the last equality fails.
+- Fibonacci over a ring containing `φ` and a primitive fifth root of unity `ζ` with `φ = −ζ² − ζ³`,
+  and the R-symbols `R^{ττ}_u = ζ⁻²`, `R^{ττ}_τ = −ζ⁻¹`, `d_τ = φ`: the formula reads
+  `θ_τ φ = ζ² − φ ζ`, which gives `θ_τ = ζ³`.
+
+### 7.2 The S-matrix and transparency
+
+- **Formula.** Put `S_ab = Σ_c d_c tr(R̄^{ba}_c R̄^{ab}_c)`, the trace of the double braiding of
+  `simple a` and `simple b`. Then `S_ab = θ_a⁻¹ θ_b⁻¹ Σ_c N_{ab}^c θ_c d_c`, `S_ab = S_ba`,
+  `S_ua = d_a` and `S_āb = S_ab̄`.
+- **Comparison.** Over a field, under the identification of `SimpleClasses (Model P)` with `ι` of
+  2.4, this is `TauCeti.sMatrix`.
+- **Transparency.** `simple a` has trivial double braiding with every object iff
+  `R̄^{ba}_c R̄^{ab}_c = 1` for all `b` and `c`, and iff `θ_c = θ_a θ_b` in `R` whenever
+  `N_{ab}^c ≠ 0`. For `f : R →+* R'` injective, `a` is transparent for `X` iff it is for `X.map f`.
+- **Base change.** For `f : R →+* R'` with `R'` nontrivial, the scalars `d_a`, `θ_a` and `S_ab` of
+  the base-changed data are the images of the original ones.
+- **Gauge and relabeling.** `θ` and `S` are unchanged by gauges and are permuted by relabelings.
+
+*Needs:* §§0.2, 2.4, 3.1, 7.1; Tau Ceti `TauCeti.sMatrix`.
+
+**Checks.**
+
+- `ι = ℤ/3` as in 7.1: `S_ab = ζ^{−2ab}`. With `R` in place of `R̄` the sum is `S_ab̄`, not `S_ab`;
+  examples in which every label is self-dual do not distinguish the two.
+- Semion data over `ℤ[i]` with `R^{11}_0 = −i` and `d_1 = 1`: `θ_1 = i` and `S = [[1, 1], [1, −1]]`.
+- `ι = ℤ/2`, `F = 1`, `R^{11}_0 = 1` and `d_1 = 1`: every entry of `S` is `1`, and both simples are
+  transparent.
+- Fibonacci as in 7.1: `S = [[1, φ], [φ, −1]]`.
+
+### Dependencies
+
+Layers 0 to 6; Tau Ceti `TauCeti.balancedOfBraidedPivotal`, `TauCeti.sMatrix`.
+
 ## Downstream consumers
 
 - The [Ocneanu rigidity roadmap](../OcneanuRigidity/README.md), Layers 5–8, consumes Layers 0–6,
@@ -609,6 +916,9 @@ Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.
   prime needs. Only the comparison with
   [PivotalSpherical](../PivotalSpherical/README.md)'s abelian, field-based definitions (Layer 2)
   needs a field.
+- **Modular identities are not built here.** Layer 7 gives the twist, the S-matrix and transparency
+  in terms of the data. [BraidedFusionAndModularData](../BraidedFusionAndModularData/README.md) owns
+  centralizers, nondegeneracy, the relations between `S` and `T`, and the Verlinde formula.
 - **Fusion-category infrastructure is not built here.** [PivotalSpherical](../PivotalSpherical/README.md)
   owns finite semisimple categories, simple classes, fusion coefficients, the Grothendieck ring,
   pivotal and spherical structures, `Vec^ω_G`, and dual bases for split simple families over a
