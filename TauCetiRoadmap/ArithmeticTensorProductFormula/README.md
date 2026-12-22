@@ -375,7 +375,7 @@ ArithmeticTensorPrices §8.3 requires a nonarchimedean absolute value; Arithmeti
 
 *Needs:* §§2.2 and 2.3; ArithmeticTensorPrices §§8.1, 8.4 and 8.6; SpectralPointsOfPlacedTensors §§1.1 and 1.3; Tau Ceti `TauCeti.CoordTensor`, `Matrix.kroneckerPi`; Mathlib `Fintype.equivFin`.
 
-Locators: OAI26lib HeckeWeil/T/Defs.lean (Tariff.F, Tariff.op, and Price with the flag on). The manuscript has no archimedean case.
+Locators: OAI26lib HeckeWeil/T/Defs.lean (Tariff.F, Tariff.op, and Price with the flag on). OAI26RHE Section 3.10 works at the trivial valuation; the remark after its Definition 3.151 (p. 304) gives, for the archimedean functional of scale λ, a wire of dimension d from the origin to (J, 0) the value (J + λ/2)·ln d, which is the correction c_C = λ/2 of 2.1.
 
 *Status:* T1.
 
@@ -766,7 +766,7 @@ In Suggested.lean the view V_J is `hubData`, the real hub price hub°_P(r, g, J)
 
 *Needs:* §§1.4, 3.3 and 5.1; Mathlib `Filter.limUnder`.
 
-Locators: OAI26RHE Definition 3.151 (p. 304), which puts the rows at (J, 0) and the columns on a line of the plane, with the trivial valuation and J·ln d subtracted; OAI26lib HeckeWeil/T/Generator.lean (Site, hub, cloud, hubPrice, vol, total).
+Locators: OAI26RHE Definition 3.151 (p. 304), which puts the rows at (J, 0) and the columns on a line of the plane, with the trivial valuation and J·ln d, the value of a wire of dimension d from the origin to (J, 0), subtracted; the remark after it gives that wire the value (J + λ/2)·ln d for the archimedean functional of scale λ, whence (J + c_C) here; OAI26lib HeckeWeil/T/Generator.lean (Site, hub, cloud, hubPrice, vol, total).
 
 *Status:* definition.
 
@@ -875,7 +875,7 @@ For every field K, full tariff C, r ∈ ℝ, finite s₀ ⊆ ℝ² and finite R,
 - λ·ln|a| + s_g(x_i) ≤ s_h(y_i) + c;
 - T_g(·, x_i) = a·T_h(·, y_i);
 - the range of x contains every column where T_g is nonzero;
-- every column j with T_h(·, j) ≠ 0 whose data at every point are those of some y_z lies in the range of y.
+- every column j with T_h(·, j) ≠ 0 such that, at every point p, some y_z, which may depend on p, has the data of j at p, lies in the range of y.
 
 Then g ← h (c). Corollaries:
 - g ≅ h gives g ← h (0);
@@ -1377,7 +1377,7 @@ Locators: OAI26lib HeckeWeil/Prism/Feature.lean (Feature and its operations, sal
 
 A *route* from F to G with fee φ at a point p, along f, g and c : I → K, requires:
 - f is injective;
-- every word of F of nonzero value whose data at every point are those of some f(i) is some f(i);
+- every word x of F of nonzero value such that, at every point b, some f(i), which may depend on b, has the data of x at b, is some f(i);
 - f(i) ~_b f(j) implies g(i) ~_b g(j) at every b;
 - f(i) ~_p f(j) implies c(i) = c(j);
 - for every word y of G, finitely many i have g(i) = y, c(i) ≠ 0 and F(f(i)) ≠ 0, and G(y) = Σ_(g(i)=y) c(i)·F(f(i));
@@ -1392,6 +1392,7 @@ Locators: OAI26lib HeckeWeil/Prism/FeatureAPI.lean (shade, MatchFeatures, Routes
 **Checks.**
 
 - The identity maps match every feature with itself. The identity route with c = 1 has fee 0.
+- *The cover clause is asked point by point.* Take the cut price of 2.3 on S = {a, b} across {a}, with g = 1, at the cold tariff; F with words {0, 1}², a seeing the first letter and b the second, score 0 and values 1; G = F cut to {00, 11}; and the inclusion f, the identity of {00, 11} and c ≡ 1. The word 01 has the data of 00 at a and of 11 at b, so the cover clause asks it to be some f(i), and this is no route. Asked of one f(i) at all points, the clause would hold, since by separation that f(i) is the word itself, and 10.3(2) would fail: every box of a power of F's view is the product of its two projections, so P̂(F) = 0, while the box {00, 11} of G gives P̂(G) ≥ ln 2, the logarithm of the rank of the 2 × 2 identity matrix.
 
 ### 10.3 Laws of feature prices
 
@@ -1812,7 +1813,7 @@ The switch at a = b = 0 and with one row (13.1).
 
 ## Downstream consumers
 
-A citation of the form §k(x) in the planned parts refers to Layer k here, and to its clause (x) in the section of Layer k that states it.
+A planned part cites a clause of this roadmap by the section that states it and its label, as ArithmeticTensorProductFormula §5.4(c) for the laws of 5.4, and not by the number of its layer with the label, since a layer's number is no section's. Labels are unique within a layer (Conventions), so the clause (x) of Layer k is in the one section of Layer k that carries the label (x).
 
 - *ArithmeticTensorProductFormulaPartII* uses:
   - the Gaussian width (Layer 1);
