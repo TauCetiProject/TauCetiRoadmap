@@ -42,7 +42,10 @@ Consume the typed framed ribbon-link category and evaluation functor of
 DiagrammaticCoherence §§7.1, 8.1–8.2. Read its closed-link evaluation through
 End(𝟙_C)≅k. Extend multilinearly to formal colors by finite sums, and prove
 independence of simple representatives and invariance under framed isotopy and permutation
-of components. Reuse DiagrammaticCoherence §8.2’s closure/trace and orientation/dual comparisons.
+of components. Reuse DiagrammaticCoherence §8.2’s closure/trace and
+orientation/dual comparisons. Reorienting a surgery component dualizes its
+simple label; use d_(i*)=d_i and reindex the finite Ω sum to prove
+independence of the chosen surgery-component orientations.
 Prove disjoint-union multiplicativity and the values of zero-, positive-
 and negative-one-framed unknots colored by Ω: Dim(C), Δ+ and Δ−.
 
@@ -86,12 +89,18 @@ every prescribed diffeomorphism on the nose. Combine this result with
 GeometricTopology §5.2's Lickorish–Wallace theorem to obtain surgery
 presentations of all closed connected oriented smooth 3-manifolds.
 
-Use Kirby's four-dimensional route. Glue W_L to −W_L′ along an oriented
+Use Kirby's four-dimensional route (Theorem 1, p. 36; §2, pp. 36–37,
+and §3, pp. 37–46). Glue W_L to −W_L′ along an oriented
 boundary identification, equalize the signatures using the ±CP²
 stabilizations of FourManifolds §1.4, and use the integral, geometric
 signature isomorphism σ:Ω₄^SO ≅ ℤ with [CP²] ↦ 1 from
 TangentialBordism §8.4 to obtain an oriented five-dimensional bordism.
-Carry its handle reductions back to framed diagrams, using CerfTheory
+Replace the bordism’s index-one/four critical points by index-three/two
+ones as in Kirby §2. Compare the resulting simply connected four-dimensional
+handlebodies after S²×S² or twisted S²-bundle stabilizations. Kirby §4,
+Proposition 2 and its corollary (p. 48), reduce these stabilizations to the
+supplied Kirby moves. Carry the remaining handle reductions back to framed
+diagrams, using CerfTheory
 §3.5's handle-move theorem and §§6.1–6.2's four-dimensional three-/four-handle
 comparisons. Prove the reduction to the displayed Kirby moves and the
 compatibility with the actual filling bridge here. A rational bordism
@@ -109,7 +118,8 @@ The matrix/filling comparison is required; the cokernel theorem and the
 inertia theory themselves remain with their suppliers.
 
 Source: Kirby, *A calculus for framed links in S³*, Inventiones
-Mathematicae 45 (1978), 35–56; Sözer–Virelizier §4.1.
+Mathematicae 45 (1978), Theorem 1, p. 36, proof §§2–3, pp. 36–46,
+and §4, Proposition 2, p. 48; Sözer–Virelizier §4.1, p. 8.
 
 *Needs:* §0.1; FourManifolds §§1.4–1.5; GeometricTopology §5.2;
 DiagrammaticCoherence §7.1; CerfTheory §3.5 and §§6.1–6.2;
@@ -137,7 +147,7 @@ not only an equation postulated for every pair of links.
 DiagrammaticCoherence §7.1; native finite simple decompositions and
 categorical traces.
 
-Source: Sözer–Virelizier §2.8 and Theorem 4.1.
+Source: Sözer–Virelizier §2.8, pp. 6–7, and Theorem 4.1, p. 8.
 
 **Check.** For Vec, encircling is identity. In a modular category the
 encircling operator annihilates every nonunit simple; this is not the
@@ -171,8 +181,9 @@ No complex conjugation is asserted without a compatible unitary structure.
 *Needs:* §§0.1–0.2, 1.1; DiagrammaticCoherence §8.2;
 BraidedFusionAndModularData §3.3; Mathlib scalar inverses and integer powers.
 
-Source: Sözer–Virelizier Theorem 4.1 and §4.2; the original construction is
-Reshetikhin–Turaev (1991).
+Source: Sözer–Virelizier Theorem 4.1 and §4.2, p. 8; §6, p. 13,
+records the mirror/orientation comparison for τ. The original construction
+is Reshetikhin–Turaev (1991).
 
 **Checks.** Both ±1 surgeries on the unknot give 1. Zero surgery gives
 Dim(C), since the zero eigenvalue contributes to neither e+ nor e−.
@@ -218,15 +229,27 @@ components. Conversely, each allowed move induces an oriented
 identification of the filled decorated pairs.
 
 For existence, isotope K away from the surgery solid-torus cores and
-pull it back into the exterior of a Lickorish–Wallace presentation.
-For completeness, carry the §0.2 handle argument relative to collared
-tubular neighborhoods of the decorated link, using the frozen-region
-form of CerfTheory §3.5. Prove that the additional relative diagram move
-is precisely a decorated component sliding over a surgery component and
-that all comparisons preserve its framing and label. Construct this
-relative reduction here; the undecorated converse alone does not supply
-it. Sözer–Virelizier §4.3 supplies the colored invariant formula, not
-this relative completeness theorem.
+pull it back into the exterior of a Lickorish–Wallace presentation,
+using GeometricTopology §3.3's isotopy extension. For completeness,
+record the decorated strands throughout §0.2's handle comparison, using
+CerfTheory §3.5 and §§6.1–6.2 for the handle events. Prove a local lifting
+lemma: a generic framed isotopy through a filling solid torus is represented
+in the exterior by isotopies and decorated-over-surgery band slides, with
+its normal framing transported. Prove that the handle comparison for a
+chosen decorated-pair identification has no further diagram events, and
+that its final decorated link agrees up to framed colored isotopy. This
+realization and event analysis are additional targets here; the absolute
+converse does not realize a prescribed pair identification by itself.
+
+Kirby §5, Remark 4 (p. 53), explicitly rejects a relative version fixing a
+common surgery sublink, and its non-simply-connected obstruction prevents
+an automatic deduction by freezing a sublink in the handle argument.
+The present target permits decorated strands to move and to slide over
+surgery components; it does not fix a common surgery sublink. Establish
+the displayed relative reduction rather than assuming the absolute
+Theorem 1 or a frozen-region Cerf theorem proves it. Sözer–Virelizier
+§4.2, p. 8, supplies the colored invariant formula, not a theorem of
+relative completeness.
 
 Define
 
@@ -240,12 +263,15 @@ multilinearity and disjoint-union multiplicativity concern split link
 evaluation in S³, not arbitrary two sublinks in the same manifold.
 The normalized colored extension uses the same D^(−b₁(M)−1) factor.
 
-Source: Sözer–Virelizier §§4.2–4.3; Turaev–Virelizier §11.1 for the
-anomaly-free surgery formula and §13.2, Lemma 13.1, for the general TQFT
-surgery formula.
+Source: Sözer–Virelizier §§4.2–4.3, pp. 8–9; Turaev–Virelizier
+arXiv:1006.3501v4, §11.1, p. 34, for the anomaly-free surgery formula
+with D=Δ+=Δ− (hence κ=1), and §13.2, Lemma 13.1, p. 55, for a
+genuine 3-dimensional TQFT and its canonical torus vector. The latter
+lemma is not the anomaly-free categorical formula or a relative
+Kirby-completeness theorem.
 
 *Needs:* §§0.1–0.2, 1.1–1.2; FourManifolds §§1.4–1.5;
-GeometricTopology §5.2; CerfTheory §3.5 and §§6.1–6.2;
+GeometricTopology §§3.3, 5.2; CerfTheory §3.5 and §§6.1–6.2;
 TangentialBordism §8.4; DiagrammaticCoherence §§7.1, 8.2;
 Mathlib scalar integer powers and finite sums.
 
@@ -261,13 +287,12 @@ S/Gauss identities. FourManifolds owns framed-link handlebodies, linking
 matrices, Kirby moves, oriented boundary diffeomorphisms and the boundary
 homology computation; TangentialBordism owns geometric oriented bordism
 and its integral degree-four signature classification; CerfTheory owns
-the handle-move and three-/four-handle comparisons. Their implementations and specified constructions
-are reused at their existing generality.
+the handle-move and three-/four-handle comparisons. Their implementations and specified
+constructions are reused at their existing generality.
 
 General surface state spaces, mapping-class actions, gluing, Maslov/weight
 anomaly corrections and a full modular functor/TQFT are outside this scope.
-No genuine TQFT is
-asserted for an arbitrary anomalous modular category. Turaev–Viro state
+No genuine TQFT is asserted for an arbitrary anomalous modular category. Turaev–Viro state
 sums, their comparison with RT of the center, nonsemisimple invariants,
 homotopy TQFTs and knot homology are outside this scope.
 TensorProductAlgebrasAndKnotHomology specifies Webster’s categorified
@@ -284,7 +309,8 @@ with geometric surgery presentations.
 
 ### From GeometricTopology
 
-Use §5.2 for smooth links, solid-torus neighborhoods, Dehn filling and
+Use §3.3 for isotopy extension and §5.2 for smooth links, solid-torus
+neighborhoods, Dehn filling and
 Lickorish–Wallace surgery presentations. Section 0.2 compares its actual
 fillings with FourManifolds' boundary model and deduces Kirby completeness;
 §2.1 constructs and proves the relative decorated-pair comparison.
@@ -300,8 +326,10 @@ moves, boundary invariance or H₁.
 
 ### From CerfTheory and TangentialBordism
 
-Use CerfTheory §3.5 for the absolute and frozen-region relative handle-move
-theorem and §§6.1–6.2 for handles of index three and four in dimension four.
+Use CerfTheory §3.5 for the handle-move theorem on its stated compact
+triads and §§6.1–6.2 for handles of index three and four in dimension four.
+Its relative handle theorem does not by itself supply §2.1’s decorated
+Kirby completeness; the realization and diagram-event analysis remain here.
 Use TangentialBordism §8.4 for the actual geometric oriented coefficient
 group Ω₄^SO≅ℤ with signature and CP² generator, including integral
 injectivity and geometric nullbordism witnesses. These inputs enter
@@ -335,12 +363,13 @@ the actual filling, and no second inertia or homology library.
 ## References
 
 - Sözer and Virelizier, [3d TQFTs and 3-manifold invariants](https://arxiv.org/html/2401.10587v1),
-  §§2.8, 4.1–4.3 and Theorem 4.1.
+  §§2.5, 2.8, 4.1–4.3 and Theorem 4.1, pp. 4, 6–9; §6, p. 13.
 - Reshetikhin and Turaev, *Invariants of 3-manifolds via link polynomials
   and quantum groups*, Inventiones Mathematicae 103 (1991), 547–597.
 - Kirby, *A calculus for framed links in S³*, Inventiones Mathematicae 45
-  (1978), 35–56.
-- Turaev and Virelizier, [On two approaches to 3-dimensional TQFTs](https://arxiv.org/html/1006.3501v5),
-  §11.1 and §13.2, Lemma 13.1; §§10–11 and 13.3.
+  (1978), Theorem 1, p. 36; §§2–3, pp. 36–46; §4, Proposition 2,
+  p. 48; §5, Remark 4, p. 53.
+- Turaev and Virelizier, [On two approaches to 3-dimensional TQFTs](https://arxiv.org/abs/1006.3501v4),
+  arXiv:1006.3501v4, §11.1, p. 34, and §13.2, Lemma 13.1, p. 55.
 - Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories*, AMS, 2015,
   §8.27.9 (survey).
