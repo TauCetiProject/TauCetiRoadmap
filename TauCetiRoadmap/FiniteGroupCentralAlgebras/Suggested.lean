@@ -20,8 +20,12 @@ The centre/double dictionary and simple-character orthogonality are consumed
 from QuasiHopfAlgebrasAndTwists 4.2–4.3 at trivial associator; this file does not
 construct another centre category. The native commutative algebra carrier on
 that graded centre, its separability and connectedness comparisons, and the
-classification of 1.1–1.2 are not stated here. They require that supplier's
-graded-centre realization and this roadmap's algebra-coordinate construction.
+classification of 1.1–1.2 are not stated here. `TauCeti.TwistedGradedObject`
+at the pin gives graded objects with twisted monoidal structure; it does not
+by itself specify the finite-support, finite-dimensional graded subcategory,
+its centre/double realization, or the separability/connectedness coordinate
+comparisons needed here. These require that supplier's finite graded-centre
+realization and this roadmap's algebra-coordinate construction.
 The local-module equivalences and trivializing criterion also require the
 local right-module category and braided relative tensor product constructed in
 TensorGroupActionsAndEquivariantization 0.3. Those are not provided by merely
