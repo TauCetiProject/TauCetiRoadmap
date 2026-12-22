@@ -70,7 +70,8 @@ Define `IsRieszBasis` (Conventions). Prove `isRieszBasis_iff`: in a Hilbert spac
 family `f : ι → E` is a Riesz basis if and only if the closure of its span is `E` and there are
 `A > 0` and `B` with `A ∑_{i ∈ s} |cᵢ|² ≤ ‖∑_{i ∈ s} cᵢ fᵢ‖² ≤ B ∑_{i ∈ s} |cᵢ|²` for every finite
 `s` and every `c`. Heil states this for sequences ([H, Theorem 11.9, (a) ⇔ (d), pp. 75–76]); the
-statement here allows any index type, with the same route.
+statement here allows any index type, with the same route. PaperLib proves this equivalence for
+its definition of Riesz bases by the two bounds and a dense span (Prior formalization).
 
 Route. (⇒) Let `f = T ∘ b`. For finite `s`, `∑ cᵢ fᵢ = T(∑ cᵢ bᵢ)` and `‖∑ cᵢ bᵢ‖² = ∑ |cᵢ|²` by
 orthonormality (`HilbertBasis.orthonormal`), so `‖T⁻¹‖⁻² ∑ |cᵢ|² ≤ ‖∑ cᵢ fᵢ‖² ≤ ‖T‖² ∑ |cᵢ|²`;
@@ -112,7 +113,8 @@ continuous linear equivalence `T` of `X` with `T(xᵢ) = yᵢ` for every `i`, `�
 `‖T⁻¹‖ ≤ (1 − r)⁻¹` ([AA, Theorem A.1, p. 8], which assumes that `x` is a basis and concludes that
 `y` is one, and for Riesz constants `A`, `B` of `x` gives `(1 − r)² A` and `(1 + r)² B` for `y`;
 Paley and Wiener's theorem). The hypothesis here is only that the span of `x` is dense.
-(Proved here.)
+(Proved here.) PaperLib proves the Riesz-basis consequence in a Hilbert space, starting from a
+Riesz basis `x` (Prior formalization).
 
 Route. Let `D` be the span of `x`. Define `S₀ : D → X` by `S₀(∑ cᵢ xᵢ) = ∑ cᵢ (xᵢ − yᵢ)`. It is
 well defined: if two finite combinations of the `xᵢ` are equal, their difference, a finite
@@ -173,6 +175,10 @@ for an even, continuous, integrable `G` with integrable transform `Ĝ`: expand `
 `Continuous.fourierInv_fourier_eq`) and evenness. Transforms of convolutions of integrable
 functions are products (`Real.fourier_mul_convolution_eq`), and `(h′)^(ξ) = 2πiξ ĥ(ξ)` by
 integration by parts, as `h(±1/2) = 0`.
+
+Ingham-type inequalities with other constants are proved in PaperLib, hgt and
+countably-infinite-dimension-meyer-spaces (Prior formalization); the constants of 2.1 and 2.2 are
+new here.
 
 ### 2.1 Ingham's upper inequality
 
@@ -248,7 +254,7 @@ and every `c`, `‖∑_{n ∈ s} cₙ (e_n − e_{λₙ})‖ ≤ (1 − cos πL 
 ([AA, Appendix A, proof of Theorem 1.2, pp. 8–10], which carries out Kadec's argument on intervals
 of length `2k`; the interval `(−π, π)` is the same computation with `2k = 1` after `t = 2πx`). The
 source states the estimate for `L < 1/4`; the route below covers `L = 1/4`, where the constant is
-`1`.
+`1`. For `L < 1/4` the estimate is proved in PaperLib (Prior formalization).
 
 Route. For real `δ` with `|δ| < 1/2` and `t ∈ [−π, π]`:
 
@@ -318,6 +324,8 @@ Riesz basis of `L²(−π, π)` and, for every finite `s` and every `c`,
 `(2 − cos πL + sin πL)²`; the substitution `t = 2πx − π` multiplies each coefficient by a
 unimodular factor and squared norms by `2π`, and turns them into the bounds here;
 [B, Theorem 6.2 with d = 1, p. 16], for the normalised exponentials `(2π)^{−1/2} e_{λₙ}`).
+PaperLib proves this theorem with the same bounds, and lean-CKMA proves the Riesz basis property
+without explicit bounds (Prior formalization).
 
 Route. (1) `(2π)^{−1/2} e_n`, `n ∈ ℤ`, is a Hilbert basis of `L²(−π, π)`: transport Mathlib's
 `fourierBasis` on `AddCircle (2π)` along the measure-preserving map of `(−π, π]` onto the circle
@@ -347,7 +355,8 @@ Prove `not_isRieszBasis_quarter`: for `λₙ = n + sign(n)/4` (so `λ₀ = 0` an
 `‖∑ cₙ e_{λₙ}‖² < ε`; hence `(e_{λₙ})` is not a Riesz basis of `L²(−π, π)` ([AA, Remark after the
 proof of Theorem 1.3, pp. 7–8], on `L²(−1/2, 1/2)` with `exp(2πiλₙx)`; at the start of that
 proof, p. 5, the source says that its counterexample for unions of intervals is motivated by the
-classical one, citing Levinson and Redheffer–Young).
+classical one, citing Levinson and Redheffer–Young). lean-CKMA proves the failure for every
+constant above `1/4` (Prior formalization); the family here has constant exactly `1/4`.
 
 Route. For `N ≥ 1` let `cₙ = sign(n) (−1)^n / (2|n| H_N)^{1/2}` for `1 ≤ |n| ≤ N` and `cₙ = 0`
 otherwise; `∑ |cₙ|² = 2 ∑_{n ≤ N} 1/(2n H_N) = 1`. Then
@@ -487,21 +496,50 @@ exponential type, Levinson's completeness theorem and other completeness results
 non-harmonic exponentials, frames of exponentials and oversampling, and the necessity of
 `T > π/γ` in 2.2 (Ingham's example, [JS, Proposition 2.4]).
 
-**Prior formalization.** Three public Lean developments contain definitions or statements of this
-roadmap. One of them proves Ingham-type inequalities with other constants (below); none proves
-Kadec's estimate or theorem, its sharpness, 1.1, or the Paley–Wiener stability theorem in the
-form of 1.2.
+**Prior formalization.** Six public Lean developments contain definitions or statements of this
+roadmap. PaperLib proves 1.1, Kadec's estimate for `L < 1/4` (3.1) and Kadec's theorem with the
+bounds of 3.2, and a Hilbert-space form of 1.2; lean-CKMA proves Kadec's theorem without explicit
+bounds and its failure for every constant above `1/4`; three prove Ingham-type inequalities with
+other constants. New here are the Paley–Wiener theorem in the Banach-space form of 1.2, Ingham's
+inequalities with the constants of Layer 2, Kadec's estimate at `L = 1/4`, the failure at
+`L = 1/4` itself (3.3), and the sampling and interpolation theorems of Layer 4.
 
-- lean-CKMA by Bastiaan Braams (`bjbraams/lean-CKMA`, Apache-2.0, read at commit `a3d5c53`).
+- PaperLib (`google-deepmind/formal-papers`, Apache-2.0, no `sorry`).
+  `PaperLib/Analysis/SeipSamplingInterpolation/HilbertFrame.lean` defines `IsRieszBasis 𝕜 v A B`
+  by the two-sided finite-sum bounds and density of the span, and
+  `PaperLib/Analysis/InnerProductSpace/ExactSystem.lean` proves, as
+  `exists_isRieszBasis_iff_exists_hilbertBasis_equiv`, that such bounds exist exactly when `v` is
+  the image of a Hilbert basis under a continuous linear equivalence: this is 1.1.
+  `PaperLib/Analysis/InnerProductSpace/MinimalFrame.lean` proves, as
+  IsRieszBasis.of_perturbation_synthesis_bound, that a perturbation `w` of an `(A, B)`-Riesz basis
+  `v` of a Hilbert space with `‖∑ cᵢ (vᵢ − wᵢ)‖ ≤ λ ‖∑ cᵢ vᵢ‖ + μ (∑ |cᵢ|²)^{1/2}` and
+  `λ + μ/√A < 1` is a Riesz basis with explicit bounds; with `μ = 0` this is the Riesz-basis
+  consequence of 1.2, where 1.2 assumes only a dense span in a Banach space and produces the
+  operator `T`. `PaperLib/Analysis/Fourier/KadecQuarter.lean` works with the exponentials in
+  `L²` of Lebesgue measure on `[−π, π]` (the same space as here, the endpoints being null) and
+  proves `kadec_synthesis_perturbation_bound`, which for the integer frequencies is 3.1 for
+  `0 ≤ L < 1/4`, and isRieszBasis_kadec_quarter, which is 3.2 with the same bounds.
+  `PaperLib/Analysis/Fourier/Ingham/Basic.lean` proves, on `[0, 2T]`, Ingham's theorem with lower
+  constant `(4T/π)(1 − π²/(γT)²)` (`exists_isRieszSequence_expIccZeroLp_explicit`) and the upper
+  bound `(4√2/π)(4T + 4π/γ)` (`norm_sum_expIccZeroLp_sq_le_of_sep`); translating `[0, 2T]` to
+  `(−T, T)` multiplies each coefficient by a unimodular factor, and the exponentials there are
+  `exp(−iξt)`, so with `ξ = −μₖ` these are 2.2 and 2.1 with other constants (the upper one larger than that of 2.1 by the factor `4√2/π`).
+- formal-papers-2024 (`google-deepmind/formal-papers-2024`, Apache-2.0).
+  `arxiv/2406.14260/Papers/arxiv_2406_14260/UnitInterval.lean` transfers PaperLib's Kadec theorem
+  to `L²(0, 1)` with the bounds of [AA, Theorem 1.1] (isRieszBasis_expUnitLp_kadec_quarter).
+- lean-CKMA by Bastiaan Braams (`bjbraams/lean-CKMA`, Apache-2.0).
   `CKMA/Analysis/InnerProductSpace/L2FunctionFamilies.lean` defines Riesz sequences and Riesz bases
   of function families in `L²(μ)` by the two-sided bounds and completeness (`IsL2RieszSequence`,
   `IsL2RieszBasis`), the right-hand side of 1.1 taken as a definition, and proves that a Riesz
   basis is a frame (`IsL2RieszBasis.isL2FrameFamily`), the step (b) of 4.1;
   `CKMA/Analysis/InnerProductSpace/Frame.lean` proves the basic theory of Bessel sequences, frames
-  and canonical duals. `CKMA/Analysis/Fourier/NonuniformSampling.lean` states, with `sorry`,
-  Kadec's theorem for normalised exponentials on `[−B, B]` (`kadec_oneQuarter`), the failure for
-  every constant above `1/4` (`kadec_oneQuarter_sharp`) and Landau's density bounds.
-- atlas-lean (`facebookresearch/atlas-lean`, under its own licence, read at commit `f99a5a5dc`).
+  and canonical duals. `CKMA/Analysis/Fourier/NonuniformSampling/Kadec.lean` proves Kadec's theorem
+  for the normalised exponentials on `[−B, B]` (`kadec_oneQuarter`: a Riesz basis, with bounds
+  not made explicit), and `CKMA/Analysis/Fourier/NonuniformSampling.lean` proves that for every
+  `c > 1/4` some frequencies with `|λₖ − k| < c` give no Riesz basis (`kadec_oneQuarter_sharp`);
+  3.3 shows the failure at `L = 1/4` itself. Landau's density bounds are stated there with
+  `sorry`.
+- atlas-lean (`facebookresearch/atlas-lean`, under its own licence).
   `MathlibExt/Analysis/InnerProductSpace/RieszBasis.lean` defines `IsRieszBasis b f` as the image
   of a given Hilbert basis `b` under a continuous linear equivalence and proves linear
   independence, density of the span and the existence of a biorthogonal dual with reconstruction;
@@ -509,7 +547,7 @@ form of 1.2.
   isRieszBasis_of_tsum_norm_sq_lt_one, `∑ ‖fᵢ − bᵢ‖² < 1` for a Hilbert basis `b` makes `f` a
   Riesz basis, a consequence of 1.2 with `x = b` and `r = (∑ ‖fᵢ − bᵢ‖²)^{1/2}`.
 - countably-infinite-dimension-meyer-spaces by Jamie Martin and Li Shen
-  (`balancedscorpion/countably-infinite-dimension-meyer-spaces`, MIT, read at commit `0de6196`;
+  (`balancedscorpion/countably-infinite-dimension-meyer-spaces`, MIT;
   no `sorry` outside its intentional `Challenge.lean` placeholder), a formalization about
   crystalline measures. `MeyerGeneralProblem/Sampling/CosineIngham.lean` proves, as
   `finite_cosineIngham`, for finitely many real frequencies at mutual distance at least `d` and
@@ -521,8 +559,12 @@ form of 1.2.
   (`integral_norm_sq_le_unitIntervalLargeSieveConstant`), a special case of the form of 2.1 with
   another constant, and `MeyerGeneralProblem/Atomic/RieszSynthesis.lean` defines `IsRieszBasis v`
   as the image of the unit vectors of `ℓ²(ι, ℂ)` under a continuous linear equivalence.
+- hgt (`michael-haufschild-gib/hgt`, no licence file).
+  `formal/GaloisForLFunctions/SquareRootThreshold/InghamInequalityForSeparatedSpectra.lean` proves,
+  as `ingham_inequality`, the lower inequality of 2.2 on `(−T, T)` for `γT > π` with the constant
+  `(4T/π)(1 − ∑_{n ≥ 1} 2/(b²n² − 1))`, `b = 2γT/π`, in place of the constant of 2.2.
 
-The definitions here are stated independently of all three: `IsRieszBasis` quantifies over a
+The definitions here are stated independently of all of these: `IsRieszBasis` quantifies over a
 Hilbert basis of the space itself, and the exponentials are elements of `L²(−π, π)`.
 
 ## Exact supplier contracts
