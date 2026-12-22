@@ -27,6 +27,11 @@ interval spectra; the min–max principle for a complete family of eigenfunction
 maps (extension by zero, restriction, rigid and linear changes of variables) the routes use.
 Mathlib supplies the lattice-point count in dilated convex bodies.
 
+Weyl's law in both forms (3.1, 3.2) is already proved in Lean for another definition of the
+min–max eigenvalues, with bracketing from inside and the Dirichlet spectrum of boxes; Pólya's
+inequalities (2.4, 3.3) and the Neumann spectrum of boxes (2.2) were not found in Lean (Scope,
+Prior formalization).
+
 Layer 1 proves the invariance of the min–max values under rigid motions and their scaling under
 dilations, and bracketing from inside. Layer 2 computes the Dirichlet and Neumann spectra of
 boxes, proves bracketing from outside by Neumann boxes, and proves Pólya's inequalities and
@@ -138,6 +143,9 @@ Neither statement assumes anything of `Ω` or `Γ`; with `Γ = frontier Ω`,
 `λ_k(g(Ω)) = λ_k(Ω)` and `λ_k(tΩ) = λ_k(Ω)/t²`, and the same for the counting functions:
 `N_D(g(Ω), λ) = N_D(Ω, λ)` and `N_D(tΩ, λ) = N_D(Ω, t²λ)`.
 
+Prior work: PaperLib proves both identities for the Dirichlet and the Neumann case, `Γ` the
+whole frontier or empty, for its own min–max eigenvalues and dilations by `t > 0` (Scope).
+
 *Route.* Rigid motions: Tau Ceti `W1p.compAffineIsometryEquivL g` (with `Ω = g⁻¹(Ω')`) maps
 `W^{1,2}(Ω')` to `W^{1,2}(Ω)` by `v ↦ v ∘ g`, with value `v ∘ g` and gradient
 `g_lin⁻¹((∇v) ∘ g)` almost everywhere (`W1p.value_compAffineIsometryEquivL_ae`,
@@ -174,6 +182,9 @@ here.)
 
 `sum_dirichletCount_le`: for a bounded open `Ω`, finitely many pairwise disjoint open
 `U_i ⊆ Ω` and every real `λ`, `Σ_i N_D(U_i, λ) ≤ N_D(Ω, λ)`.
+
+Prior work: PaperLib proves this inequality for its own Dirichlet counting function, with
+`d ≥ 1` and nonempty `U_i` (Scope).
 
 *Route.* Let `N_i = N_D(U_i, λ)` and `N = Σ_i N_i`; if `N = 0` there is nothing to prove, so let
 some `U_i` be nonempty, whence `Ω` is nonempty. For nonempty `U_i` (bounded, as a subset of `Ω`),
@@ -229,6 +240,9 @@ Throughout, `Q = boxDomain a b` with `aᵢ < bᵢ` and `Lᵢ = bᵢ − aᵢ`, a
 ### 2.1 The Dirichlet count of a box
 
 `dirichletCount_boxDomain`: `N_D(Q, λ) = #{m ∈ ℕ^d | every mᵢ ≥ 1, κ_m ≤ λ}` for every real `λ`.
+
+Prior work: PaperLib enumerates the Dirichlet min–max eigenvalues of an open box as the
+values `κ_m` in nondecreasing order, which gives this count (Scope).
 
 *Route.* Tau Ceti supplies the sine modes of the box: for every `m` with every `mᵢ ≥ 1`,
 `boxSineMode a b m (x) = ∏ᵢ sin(π mᵢ (xᵢ − aᵢ)/Lᵢ)` is the value of some `u_m ∈ H¹₀(Q)` with
@@ -301,6 +315,10 @@ Source: Laugesen, p. 17 (Neumann eigenfunctions of the rectangle, `d = 2`). (Pro
 `dirichletCount_le_sum_neumannCount`: if finitely many pairwise disjoint open boxes `Q_i` cover
 the open set `Ω` up to a null set, `|Ω \ ⋃ Q_i| = 0`, then `N_D(Ω, λ) ≤ Σ_i N_N(Q_i, λ)` for
 every real `λ`.
+
+Prior work: PaperLib proves the eigenvalue form of this inequality for covers by grid cubes of
+one side length, with the Neumann count written as a lattice count, and Neumann subadditivity
+only under a compact-embedding hypothesis on `Ω` (Scope).
 
 *Route.* Empty boxes contribute `0` on the right (Convention 4) and cover nothing, so let every
 `Q_i` be nonempty. `Ω \ closure(⋃ Q_i)` is open and null, hence empty, so `Ω` is bounded. If
@@ -375,6 +393,9 @@ examples). (Proved here.)
 `tendsto_count_boxDomain`: `N_D(Q, λ)/√λ^d` and `N_N(Q, λ)/√λ^d` both tend to
 `ω_d |Q| / (2π)^d` as `λ → ∞`.
 
+Prior work: the Dirichlet half is the case of a box of PaperLib's Weyl law (3.1); the Neumann
+half was not found outside (Scope).
+
 *Route.* Mathlib `ZLattice.covolume.tendsto_card_le_div` on `Fin d → ℝ` with the lattice `ℤ^d`
 (covolume `1`, `ZLattice.covolume_eq_det` with the standard basis), the cone
 `X = {y | every yᵢ > 0}` (respectively `≥ 0`), stable under positive dilations, and
@@ -419,6 +440,9 @@ Write `C_d = ω_d / (2π)^d`.
 `tendsto_dirichletCount`: for a bounded open `Ω` with `|frontier Ω| = 0`,
 `N_D(Ω, λ)/√λ^d → C_d |Ω|` as `λ → ∞`.
 
+Prior work: PaperLib proves this theorem, with the same hypotheses, for its own min–max
+eigenvalues (Scope).
+
 *Route.* For `j ∈ ℕ` let `h = 2^(−j)` and let the grid cubes be the open boxes
 `Q_z = ∏ (h zᵢ, h(zᵢ + 1))`, `z ∈ ℤ^d`, pairwise disjoint. Let `I_j` be the finite set of `z`
 with `Q_z ⊆ Ω` and `O_j` the finite set of `z` with `Q_z ∩ Ω ≠ ∅`, with unions `A_j` and `B_j`.
@@ -459,6 +483,9 @@ regularity is used. (Proved here.)
 
 `tendsto_dirichletEigenvalue`: for a nonempty bounded open `Ω` with `|frontier Ω| = 0`,
 `λ_k(Ω)/(k + 1)^(2/d) → 4π² / (ω_d |Ω|)^(2/d)` as `k → ∞`.
+
+Prior work: PaperLib proves this theorem, with the same hypotheses and an arbitrary index
+shift, for its own min–max eigenvalues (Scope).
 
 *Route.* `c = C_d |Ω| > 0` since a nonempty open set has positive volume. Fix `ε ∈ (0, 1)`. By
 3.1 there is `Λ` with `(1 − ε) c √λ^d < N_D(Ω, λ) < (1 + ε) c √λ^d` for `λ ≥ Λ`, and by
@@ -593,8 +620,36 @@ in its own encoding, the content of the Tau Ceti theorems of Convention 3, which
 uses. The personal repository 486ben/LEAN (commit `e2a50a48a`, file `Wey Law lean 4`) sketches
 Weyl's law for rectangles, finite unions of rectangles and bounded planar domains with
 placeholder definitions (the rectangle counting function is defined as `0`) and `sorry` proofs.
-The eigenvalues here are Tau Ceti's, and the definitions of this roadmap are not taken from any
-of these.
+google-deepmind/formal-papers (PaperLib; Apache-2.0), in its directory
+PaperLib/Analysis/Spectral/DirichletMaxMin/ (no `sorry` there), defines max–min Dirichlet
+eigenvalues on `H¹₀(Ω)` of every open `Ω ⊆ ℝ^d` (dirichletVariationalEigenvalue, indexed from
+`1`), a counting function and Neumann eigenvalues, and proves, for these:
+
+- Weyl's law, 3.1, for a bounded open `Ω` with null frontier (tendsto_dirichletCountingLe_div_rpow
+  in WeylLaw.lean), and its eigenvalue form, 3.2, for nonempty such `Ω` and every index shift
+  (tendsto_dirichletVariationalEigenvalue_div_rpow_offset);
+- bracketing from inside, 1.4, for nonempty pieces and `d ≥ 1`
+  (sum_dirichletCountingLe_le_of_pairwiseDisjoint in Polya.lean);
+- invariance under affine isometries and scaling by `t > 0` of the Dirichlet eigenvalues and of
+  the Dirichlet and Neumann counting functions (Scaling.lean): 1.3 for `Γ` the whole frontier
+  and for `Γ` empty, not for other boundary parts;
+- the Dirichlet spectrum of an open box enumerated in nondecreasing order
+  (exists_openBox_variationalEigenvalue_eq in WeylBounds.lean), equivalent to 2.1;
+- bracketing from outside: for a cover of `Ω` up to a null set by `K` grid cubes of side `r`,
+  `λ` is at most the eigenvalue of index `K · M(λ) + 1` (numbered from `1`), where `M(λ)` counts
+  the `m ∈ ℕ^d` with `π² Σ mᵢ² < λ r²`
+  (le_dirichletVariationalEigenvalue_of_scaledUnitOpenCube_cover in WeylBracketing.lean), and
+  `N_D ≤ N_N` and Neumann subadditivity under a compact-embedding hypothesis (Polya.lean): part
+  of 2.3, for grid cubes;
+- Pólya's inequality only as a transfer (SatisfiesPolyaDirichlet.of_isCongruentOpenTiling): if
+  `Ω` satisfies it and finitely many congruent copies of `Ω'` tile `Ω`, then `Ω'` satisfies it.
+
+Not found there or elsewhere: Pólya's inequalities for boxes (2.4) and for tiles of `ℝ^d` (3.3),
+the Neumann spectrum of boxes (2.2) and the Neumann half of 2.5, and 1.3 for general `Γ`.
+google-deepmind/formal-papers-2022 (Apache-2.0), directory arxiv/2203.07696/, proves Pólya's
+inequalities for balls and for some sectors and spherical cones (Filonov, Levitin, Polterovich
+and Sher), sets that are not tiles of `ℝ^d` and are outside this roadmap. The eigenvalues here
+are Tau Ceti's, and the definitions of this roadmap are not taken from any of these.
 
 ## Exact supplier contracts
 
