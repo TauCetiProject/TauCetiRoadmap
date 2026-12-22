@@ -55,8 +55,10 @@ make it possible to state. Several are stated here and proved
 elsewhere. The Smale conjecture, Hatcher's theorem, says that the inclusion of the orthogonal
 group O(4) into the diffeomorphism group of `S³` is a homotopy equivalence;
 DiffeomorphismGroupsOfThreeManifolds proves it. GeometricTopology, Part II starts where this
-roadmap stops, and proves the JSJ theorem from the statements made here. The Poincaré conjecture,
-that every closed simply connected
+roadmap stops, and proves the JSJ theorem from the statements made here.
+DehnSurgeryIntersectionGraphs proves the Gordon–Luecke theorem, that nontrivial surgery on a
+nontrivial knot is never `S³`, and, with the Poincaré conjecture, Property P. The Poincaré
+conjecture, that every closed simply connected
 three-manifold is homeomorphic to `S³`, is stated with geometrization; their proofs by Ricci flow
 belong to RicciFlow and Poincare3D. `Suggested.lean` states the headline theorems in Lean.
 
@@ -638,20 +640,19 @@ A PL manifold is a charted space `M` with `HasGroupoid M (TauCeti.PLGroupoid I)`
 Euclidean or half-space model; a PL map is the pinned `TauCeti.IsPLMap`, piecewise affine in
 charts of the maximal PL atlases. The pin has the compact comparison on coordinate spaces
 (`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`: a map PL on a compact subset of `ι → ℝ` is
-piecewise affine there with finitely many cells), products of PL manifolds
-(`TauCeti.hasGroupoid_PLGroupoid_prod`), open subsets (Mathlib's
+piecewise affine there with finitely many cells) and on finite-dimensional real normed spaces
+(`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional`: for `f : E → F` and a
+compact `K ⊆ E`, `TauCeti.IsPLOn f K` implies `TauCeti.IsPiecewiseAffineOn f K`), products of PL
+manifolds (`TauCeti.hasGroupoid_PLGroupoid_prod`), open subsets (Mathlib's
 `TopologicalSpace.Opens.instHasGroupoid` with the pinned closure of `TauCeti.PLGroupoid I` under
-restriction), composition of PL maps (`TauCeti.IsPLMap.comp`) and the inverse criterion for maps
-affine on the simplices of a finite cover
-(`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`). Prove what it lacks: the compact
-comparison for finite-dimensional real normed spaces `E, F`, a map `f : E → F` and a compact
-`K ⊆ E`, that `TauCeti.IsPLOn f K` implies `TauCeti.IsPiecewiseAffineOn f K`, by transport along
-continuous linear equivalences with coordinate spaces, which carry convex polyhedra to convex
-polyhedra and affine maps to affine maps (Rourke–Sanderson, Chapter 2, local and finite
-polyhedral descriptions); that boundaries of PL manifolds are PL; that a PL homeomorphism between
-PL manifolds has a PL inverse (finite polyhedral neighbourhoods in charts, inversion on their
-image cells by the pinned criterion); and that gluing along a PL homeomorphism of boundaries with
-PL collars produces a PL manifold, parallel to Layer 1.3.
+restriction), the PL structure on the boundary of a PL manifold with boundary
+(`TauCeti.hasGroupoid_PLGroupoid_boundary`), composition of PL maps (`TauCeti.IsPLMap.comp`), PL
+inverses of PL homeomorphisms between PL manifolds whose model has convex polyhedral range
+(`TauCeti.IsPLMap.symm`, which covers the Euclidean and half-space models) and the inverse
+criterion for maps affine on the simplices of a finite cover
+(`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`). Prove what it lacks: that gluing
+along a PL homeomorphism of boundaries with PL collars produces a PL manifold, parallel to Layer
+1.3.
 
 - The forgetful map from PL to topological manifolds is
   `TauCeti.PLGroupoid_le_continuousGroupoid`.
@@ -707,6 +708,8 @@ PL collars produces a PL manifold, parallel to Layer 1.3.
 
 *Needs:* Tau Ceti `TauCeti.PLGroupoid`, `TauCeti.IsPLOn`, `TauCeti.IsPiecewiseAffineOn`,
 `TauCeti.IsPLMap`, `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`,
+`TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact_of_finiteDimensional`,
+`TauCeti.hasGroupoid_PLGroupoid_boundary`, `TauCeti.IsPLMap.symm`,
 `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`; Mathlib `HasGroupoid`,
 `ContinuousLinearEquiv`, finite-dimensional compactness.
 
@@ -987,12 +990,9 @@ composition with open embeddings and products, prove:
 
 - **Composition.** If `f : N → M` is locally flat with model `F × F'` and `g : M → P` is
   locally flat with model `(F × F') × G'`, then `g ∘ f` is locally flat with model
-  `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. Route: a slice chart `ψ` of
-  `P` for `g` at `g(f(x))`, shrunk so that its target is `V × B` with `0 ∈ B`, restricts along
-  `V × {0}` to a chart `θ` of `M` with source `g⁻¹(ψ⁻¹(V × B))`; for any slice chart `φ` of `M`
-  for `f` at `f(x)`, `((φ ∘ θ⁻¹) × id_B) ∘ ψ`, on the points whose first coordinate lies in
-  `θ(θ.source ∩ φ.source)`, is a slice chart of `P` for `g ∘ f`; so the chart-compatibility
-  hypothesis of the pinned `TauCeti.IsLocallyFlat.comp` is derivable.
+  `F × (F' × G')`, with no further hypothesis on `N`, `M` or `P`. This is the pinned
+  `TauCeti.IsLocallyFlat.comp`, which assumes no compatibility between the flattening charts of
+  `f` and `g`.
 - **Codimension-one collaring.** A locally flat embedding of an `(n−1)`-manifold into an
   `n`-manifold is locally bicollared (`TauCeti.IsLocallyBicollared`), and a two-sided locally
   flat closed hypersurface is globally bicollared (Brown, *Locally flat imbeddings of
@@ -1073,13 +1073,15 @@ composition with open embeddings and products, prove:
   `TauCeti.BrownBicollaring n`, proved as `TauCeti.brownBicollaring` for every `n` through
   Jordan–Brouwer separation, so that a locally flat `n`-sphere in `Sⁿ⁺¹` is bicollared in every
   dimension, `n = 0` included; and the collar theorem for compact boundaries
-  `TauCeti.IsLocallyCollared.isCollared`. Prove the remaining general statements of Brown,
-  *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorems 1 and 2:
-  a locally flat embedding of a closed connected `(n−1)`-manifold `N` into a connected
-  `n`-manifold `M` whose image separates `M` is bicollared, with the two sides of the bicollar in
-  the two complementary components; and the boundary of every topological manifold with compact
-  boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem). *Needs:* Mathlib
-  `Topology.IsEmbedding`, `IsPreconnected`.
+  `TauCeti.IsLocallyCollared.isCollared`, with its manifold form
+  `TauCeti.isCollared_subtypeVal_boundary`: the boundary of a Hausdorff manifold with compact
+  boundary has a collar `∂M × [0, 1) → M` (the topological collar theorem, Brown, *Locally flat
+  imbeddings of topological manifolds*, Ann. of Math. 75 (1962), Theorem 2). Prove Brown's
+  Theorem 1 in the language of local flatness: a locally flat embedding of a closed connected
+  `(n−1)`-manifold `N` into a connected `n`-manifold `M` whose image separates `M` is bicollared,
+  with the two sides of the bicollar in the two complementary components, by the pinned
+  equivalence with local bicollaring and `TauCeti.IsLocallyBicollared.exists_isBicollar`.
+  *Needs:* Mathlib `Topology.IsEmbedding`, `IsPreconnected`.
 
 **Checks.**
 - *Composite of axes.* For the `90°` rotation of the axis `ℝ × {0} ⊂ ℝ²` and `ℝ² × {0} ⊂ ℝ³`, the
@@ -6711,7 +6713,7 @@ pairs of slopes, `TauCeti.IsSolidTorusNeighborhood.IsPurelyCosmetic` and
 `TauCeti.CosmeticSurgeryConjecture` (open, not asserted; Kirby's Problem 1.81), and Mathieu's
 case `k = 0` below as the proposition `TauCeti.MathieuChirallyCosmeticTheorem`. State the
 Gordon–Luecke corollary that the only slope on a nontrivial knot whose filling is `S³` is `∞`
-(Layer 8.1; its proof is GeometricTopology, Part II's). Prove Mathieu's theorem: for the
+(Layer 8.1; its proof is DehnSurgeryIntersectionGraphs §6.2). Prove Mathieu's theorem: for the
 right-handed trefoil and every `k ≥ 0`, the fillings along `(18k + 9)/(3k + 1)` and
 `(18k + 9)/(3k + 2)` in the preferred framing are orientation-reversingly homeomorphic Seifert
 fibred spaces (Mathieu, *Closed 3-manifolds unchanged by Dehn surgery*, J. Knot Theory
@@ -6730,13 +6732,15 @@ nontrivial, the `+1`-surgery admits a nontrivial homomorphism `π₁ → SO(3)`,
 1, that `S³_{+1}(K)` is not a homotopy sphere, holds; `−1` follows by mirroring, and every other
 slope through the cyclic surgery theorem of Culler–Gordon–Luecke–Shalen, Ann. of Math. 125
 (1987), and Moser's torus-knot surgeries, 5.4), or the Poincaré conjecture (Layer 8.6) together
-with the Gordon–Luecke theorem. Property R, `property_R`, concludes `IsEmpty (Y ≃ₜ S¹ × S²)` for
-every slope; Gabai's form, the filling along the longitude of the preferred framing (5.1), is its
+with the Gordon–Luecke theorem, the route DehnSurgeryIntersectionGraphs §6.5 proves. Property R,
+`property_R`, concludes `IsEmpty (Y ≃ₜ S¹ × S²)` for every slope; Gabai's form, the filling along
+the longitude of the preferred framing (5.1), is its
 case `s = 0`. `Suggested.lean` states the Gordon–Luecke theorem in the same form as
 `gordon_luecke_theorem`: for `K` and `Φ` as above and `s` other than the meridian,
 `IsEmpty (Y ≃ₜ S³)` (Gordon–Luecke, *Knots are determined by their complements*, J. Amer. Math.
-Soc. 2 (1989)); its corollary, that knots with homeomorphic complements are carried onto each
-other by a homeomorphism of `S³`, is Layer 8.1's `gordon_luecke`.
+Soc. 2 (1989)), whose proof is DehnSurgeryIntersectionGraphs §6.2; its corollary, that knots
+with homeomorphic complements are carried onto each other by a homeomorphism of `S³`, is Layer
+8.1's `gordon_luecke`.
 
 **Cosmetic pairs.** On the exterior of a knot in a space oriented by
 `o : TauCeti.HomologicalOrientation`, two slopes are purely cosmetic
@@ -8470,9 +8474,9 @@ homeomorphism of `S³`, hence are equivalent up to mirror image and reversal (Go
 
 `Suggested.lean` states Alexander's theorem as `alexander_sphere_bounds_ball`, the knot-group
 theorem as `smoothAmbientIsotopic_unknot_of_knotGroup` and the Gordon–Luecke theorem as
-`gordon_luecke`; the proofs of the first two are targets of this layer, and the proof of the
-third, through the cyclic surgery theorem stated in Layer 5.4 and the analysis of reducible
-fillings, is GeometricTopology, Part II's. It states the sphere theorem as `sphere_theorem`: for a
+`gordon_luecke`; the proofs of the first two are targets of this layer, and the third is
+deduced below from the Gordon–Luecke filling theorem, whose proof is DehnSurgeryIntersectionGraphs
+§6.2. It states the sphere theorem as `sphere_theorem`: for a
 smooth orientable `3`-manifold without boundary whose `π₂` (Mathlib's `HomotopyGroup`) at some
 base point is nontrivial, there is a locally flat closed embedding of `S²` (`TauCeti.IsLocallyFlat`,
 the shape `TauCeti.IsSphereBoundsBall` tests) homotopic to no constant map. Orientability is the
@@ -8486,13 +8490,34 @@ generality by Layer 11.2, and two-sidedness is automatic. Its proof is a target 
 for every nontrivial tame knot K in `S³` and every slope r on its compact exterior,
 `X_K(r) ≅ S³` implies `r = μ_K`, with no primality hypothesis; the meridian filling gives the
 converse. Its proof (punctured planar surfaces, filling caps, intersection graphs) is
-GeometricTopology, Part II's, and it is consumed here as stated; the cyclic-surgery distance bound
-alone does not give it. Assuming it, prove the extension theorem: for nontrivial K, J and a
+DehnSurgeryIntersectionGraphs §6.2, and it is consumed here as stated; the cyclic-surgery distance
+bound alone does not give it. Assuming it, prove the extension theorem: for nontrivial K, J and a
 homeomorphism `h : X_K ≃ₜ X_J` of exteriors, `X_J(h_*μ_K) ≅ S³` by transport, so
 `h_*μ_K = μ_J`, and this `h` itself extends, by 5.2's marked solid-torus extension after adjusting collars, to a homeomorphism
 of `S³` carrying one core knot onto the other, with its orientation and core-parametrization
 laws. The filling and slope comparisons are 5.2's. The unknot has other `S³` fillings, so
-nontriviality cannot be dropped. The proof does not use 8.5.2. Reference: [Gordon–Luecke,
+nontriviality cannot be dropped. The proof does not use 8.5.2.
+
+Prove the passage from complements to exteriors, which with the extension theorem gives
+`gordon_luecke`: if `S³ ∖ K ≅ S³ ∖ J` for tame knots K and J, their knot groups are isomorphic,
+so by the knot-group theorem either both knots are trivial, and are then carried onto each other
+by a homeomorphism of `S³`, or both are nontrivial, and then `X_K ≅ X_J`. Route in the nontrivial
+case: take the homeomorphism `g : S³ ∖ K ≃ₜ S³ ∖ J` to be a diffeomorphism (11.2) and the tube of
+J thin enough to miss the compact set `g(X_K)` (5.1's independence of the neighbourhood). The
+torus `T = g⁻¹(∂X_J)` then lies in `int ν(K) ∖ K ≅ T² × (0, 1)`, where `X_K = S³ ∖ int ν(K)`,
+and separates its two ends. It is incompressible there, since `∂X_J` is incompressible in
+`S³ ∖ J`, which deformation retracts onto `X_J` (5.1): otherwise the loop theorem gives a
+compressing disc in the irreducible `X_J`, making
+it a solid torus, which the exterior of a nontrivial knot is not (5.1). By the product theorem
+below, T and `∂X_K` cobound a product `T² × [0, 1]`, so `g⁻¹(X_J)`, which is `X_K` with that
+product attached along `∂X_K`, is homeomorphic to `X_K` (1.1's collars). Prove the product
+theorem: a closed incompressible torus in the interior of `T² × [0, 1]` cobounds with `T² × {0}` a
+region homeomorphic to `T² × [0, 1]`. Route: `T² × [0, 1]` is irreducible, the universal cover of
+its interior being `ℝ³`, and, viewed as a circle bundle over an annulus, its closed
+incompressible tori are isotopic to vertical tori over essential circles of the annulus
+(Hatcher, *Notes on Basic 3-Manifold Topology*, the remark after Proposition 1.6, p. 9, and the
+proof of Lemma 2.7, p. 37). This is the product case of 8.4's essential-surface theorem, proved
+here because 8.4 rests on this layer. Reference: [Gordon–Luecke,
 *Knots are determined by their complements*, J. Amer. Math. Soc. 2 (1989),
 371–415](https://doi.org/10.1090/S0894-0347-1989-0965210-7).
 
@@ -8512,7 +8537,9 @@ nontriviality cannot be dropped. The proof does not use 8.5.2. Reference: [Gordo
   `y₁ ↦ −y₁` gives an oriented atlas. The hypothesis asks that some oriented atlas exist (by
   evaluation).
 
-*Needs:* Layer 11.2 (PL structures in dimension three), Layer 5.1, Layer 4.4; Tau Ceti
+*Needs:* Layer 11.2 (PL structures in dimension three), Layer 5.1, Layer 5.2 (slopes, fillings
+and the marked solid-torus extension), Layer 4.4, Layer 1.1 (collars), Layer 1.7 (circles in an
+annulus); Tau Ceti
 `TauCeti.IsSphereBoundsBall`, `TauCeti.IsIncompressible`, `TauCeti.IsLocallyFlat`,
 `TauCeti.Orientable`, `TauCeti.IsOrientedAtlas`, `TauCeti.IsOrientedAtlas.orientable`; Mathlib
 `FundamentalGroup`, `HomotopyGroup`.
@@ -8915,7 +8942,7 @@ Applying 8.3.1's group-to-pair realization to ψ gives the exterior homeomorphis
 basepoint comparison; it need not realize the original isomorphism.
 
 **Knot equivalence and sharp scope.** Assuming in addition 8.1's Gordon–Luecke filling theorem
-(proved in GeometricTopology, Part II), the chosen exterior homeomorphism sends the source
+(proved in DehnSurgeryIntersectionGraphs §6.2), the chosen exterior homeomorphism sends the source
 meridian to the target meridian (8.1's meridian uniqueness), and 8.1's extension theorem
 extends it over the meridional fillings, so K and J are carried onto each other by a homeomorphism
 of `S³`, allowing reflection and reversal of the knot orientation; conversely such a homeomorphism
@@ -10129,6 +10156,158 @@ restriction, cone and glued-homotopy facts of `Realization/`,
 `PreAbstractSimplicialComplex`, `Topology.IsClosedEmbedding`, `CompactSpace`,
 `CompactlyGeneratedSpace`, `Topology.CWComplex`, `Topology.RelCWComplex`, `LinearOrder`.
 
+### 11.1a Finite polyhedra, projections and general position
+
+A *finite polyhedral family* in a finite-dimensional real vector space `E` is a finite family of
+bounded convex polytopes `P i ⊆ E`. Prove that the union `⋃ i, P i` is the carrier of a finite
+geometric simplicial complex `K` such that every `P i` is the carrier of a subcomplex of `K`
+(Rourke–Sanderson, Chapter 2, Theorem 2.11 and Addendum 2.12). For a linear map `π : E → F` to a
+finite-dimensional space, prove the projection form: there are finite complexes `K` on
+`⋃ i, P i` and `L` on `π (⋃ i, P i)`, each `P i` and each `π (P i)` the carrier of a subcomplex,
+with `π` simplexwise linear from `K` to `L`: every simplex of `K` maps linearly onto a simplex of
+`L`. Construct them in four steps (Rourke–Sanderson, Chapter 2, Theorem 2.14). Triangulate the
+`P i` by a finite complex `K₁` (the first statement). Triangulate the finite polyhedral family of
+the images `π σ`, for `σ ∈ K₁`, by a finite complex `L₁`. The cells `σ ∩ π⁻¹(ρ)`, for `σ ∈ K₁` and
+`ρ ∈ L₁` with `ρ ⊆ π σ`, form a cell complex subdividing `K₁`, and `π` maps each of them linearly
+onto the simplex `ρ`. Let `L` be the derived subdivision of `L₁` from a point `b ρ` of the open
+simplex of each `ρ ∈ L₁`, and `K` the derived subdivision of this cell complex whose point in each
+cell `C` lies over `b (π C)`, built by coning each cell from its point in order of dimension, as
+`Geometry.SimplicialComplex.exists_subdivision` does with prescribed points. The third step pulls
+`L₁` back along `π`; as the dimension of a simplex may drop under `π`, it is not the injective
+pullback of `Analysis/Convex/SimplicialComplex/Subdivision/Map.lean`.
+
+*General position.* A finite abstract simplicial complex of dimension `d` has a geometric
+realization in `ℝ^(2d+1)` that is a PL embedding, by placing its vertices on the moment curve
+`t ↦ (t, t², …, t^(2d+1))` at distinct parameters: any `2d + 2` such points are affinely
+independent (Matoušek, *Using the Borsuk–Ulam theorem*, Section 1.6). For a finite geometric
+complex `K` in `ℝ^m` and finitely many polynomials in the vertex coordinates that do not vanish
+identically, prove that the vertex positions at which none of them vanishes are dense: their
+product is a nonzero polynomial, and a nonzero real polynomial vanishes on no nonempty open set,
+since such a set contains a box with infinite sides (Mathlib `MvPolynomial.funext_set`). So
+arbitrarily small vertex perturbations keep every simplex affinely independent and avoid the
+conditions. Prove the relative version fixing the vertices of a subcomplex `K₀`, for polynomials
+that do not vanish identically on the positions extending the fixed ones, by the same argument in
+the coordinates of the other vertices.
+
+*Needs:* §11.1; Tau Ceti `Geometry.SimplicialComplex.IsSubdivision`,
+`Geometry.SimplicialComplex.exists_subdivision`,
+`Geometry.SimplicialComplex.exists_space_eq_union`,
+`Geometry.SimplicialComplex.exists_isSubdivision_convexHull_subset_of_inter_nonempty`,
+`Geometry.SimplicialComplex.exists_finite_isSubdivision_isSubdivision`,
+`Geometry.SimplicialComplex.IsSubdivision.exists_finite_extension`; Mathlib
+`Geometry.SimplicialComplex`, `AffineIndependent`, `Convex`, `MvPolynomial`,
+`MvPolynomial.funext_set`, `Matrix.det_vandermonde_ne_zero_iff`.
+
+**Checks.**
+
+- Two triangles in `ℝ²` meeting in a segment contained in an edge of each: every triangulation
+  respecting both has the segment's endpoints as vertices.
+- *A tetrahedron onto a square.* Let `π(x, y, z) = (y, z)` and take the tetrahedron with
+  vertices `A = (1, 1, 1)`, `B = (1, −1, −1)`, `C = (−1, 1, −1)`, `D = (−1, −1, 1)`. Its image is
+  the square with corners `(±1, ±1)`, and the edges `AB` and `CD` project onto its two diagonals,
+  which cross at the origin. In every pair `K`, `L` of the projection form, `L` has the four
+  corners and the origin among its vertices, so the triangulation of the square by one diagonal
+  admits no `K`, and both `AB` and `CD` are subdivided in `K`, at `(1, 0, 0)` and `(−1, 0, 0)`.
+- *A dimension drop.* The projection of a triangle onto a line through one of its edges sends the
+  triangle onto a segment; `K` subdivides the triangle so that each simplex maps linearly onto a
+  vertex or an edge of `L`.
+- The complete graph `K₅` and the complete bipartite graph `K₃,₃` (dimension `1`) embed in `ℝ³` by
+  the moment curve.
+
+### 11.1b Order complexes of finite posets
+
+For a partial order `P`, the pin has the order complex `AbstractSimplicialComplex.orderComplex P`,
+whose faces are the finite nonempty chains of `P`, and for a monotone map `f : P →o Q` the
+simplicial map `AbstractSimplicialComplex.orderComplexMap f`. Write `|Δ P|` for the realization of
+the order complex. This section builds the cell structure of `|Δ P|` indexed by `P` and the
+piecewise-linear comparisons of these realizations that respect it.
+
+*Dual cells.* The support of a point `x ∈ |Δ P|` is a finite nonempty chain, so it has a least
+element, the *least vertex* of `x`. The *dual cell* of `p ∈ P` is the set of points whose least
+vertex is `p`, the union of the open simplices of the chains with least element `p`. Prove that the
+dual cells partition `|Δ P|` and that the dual cell of `p` contains the vertex `p`, so that a set
+`A ⊆ P` is recovered from the union of the dual cells of its elements. For an upper set `A`, prove
+that this union is the realization of the full subcomplex on `A`, the points whose support lies in
+`A`, hence closed, and compact when `P` is finite; for a lower set `A` it is open. Prove that the
+closure of the dual cell of `p` is the realization of the full subcomplex on `Ici p`. For the face
+poset of a simplicial complex ordered by inclusion, `|Δ P|` is the barycentric subdivision and the
+dual cell of a face `σ` is its dual cell in the classical sense, the union of the open simplices of
+the barycentric subdivision whose least face is `σ` (Rourke–Sanderson, *Introduction to
+Piecewise-Linear Topology*, Chapter 2, derived subdivisions); ordered by reverse inclusion, it is
+the open simplex of `σ`.
+
+*Monotone maps.* For `f : P →o Q`, the realization of `orderComplexMap f` pushes barycentric weights
+forward along `f`, adding the weights of vertices with one image. Prove that it sends the least
+vertex of `x` to `f` of the least vertex, so it carries the dual cell of `p` into that of `f p`
+and the dual cells of `f⁻¹ A` into those of `A`. For finite `P` and `Q` it is the restriction of a
+continuous linear map `(P → ℝ) → (Q → ℝ)`, hence PL in ambient barycentric coordinates
+(`TauCeti.IsPLOn`, as in the pinned `PreAbstractSimplicialComplex.PLHomeomorphic`); an order
+isomorphism realizes to a homeomorphism that is PL in both directions and carries cells along it.
+
+*PL comparisons.* For finite posets `P` and `Q`, call a homeomorphism `H : |Δ P| ≃ₜ |Δ Q|`
+*bi-PL* when `H` and `H.symm` agree on the realizations with ambient maps that are PL on the
+coordinate images, the relation of `PLHomeomorphic`, and say that `H` *carries cells along*
+`f : P → Q` when the least vertex of `H x` is `f` of the least vertex of `x`. Prove that both
+notions are closed under identity, inverse (for a bijective `f`, along `f⁻¹`) and composition,
+and that for finite posets a homeomorphism whose forward map is PL is bi-PL, by the pinned inverse
+criterion for maps affine on the simplices of a finite cover.
+
+*Common subdivisions.* Let `B` and `C` be finite posets and `H : |Δ B| ≃ₜ |Δ C|` a bi-PL
+homeomorphism carrying cells along `f : B → C`. Prove that there are a finite poset `R`, a monotone
+`r : R →o B`, a bi-PL homeomorphism `A : |Δ R| ≃ₜ |Δ B|` carrying cells along `r`, and continuous
+linear maps `a : (R → ℝ) → (B → ℝ)` and `d : (R → ℝ) → (C → ℝ)` with `A` the restriction of `a` and
+`H ∘ A` the restriction of `d`; then `H ∘ A` carries cells along `f ∘ r`. Construct `R` from a
+finite subdivision `J` of the coordinate complex of `Δ B` on whose simplices `H` is affine
+(`TauCeti.IsPLOn.exists_isSubdivision_eqOn`): `R` is the face poset of `J` ordered by reverse
+inclusion, `|Δ R|` is the realization of the barycentric subdivision of `J`
+(`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`), and `r` sends a face to
+the least vertex of the carrier of its barycentre. This replaces a PL comparison by two maps linear
+in barycentric coordinates, the base case of the invariance of realizations of truss bundles under
+coarsening (Y. Wei, *Framed combinatorial constructions of embedded manifolds*, transfer thesis,
+Lemma 3.10).
+
+*Linear embeddings with one image.* For finite posets `P` and `Q`, a finite-dimensional real normed
+space `V` and continuous linear maps `φ : (P → ℝ) → V` and `ψ : (Q → ℝ) → V`, injective on the
+coordinates of `|Δ P|` and of `|Δ Q|` and with the same image there, prove that `ψ⁻¹ ∘ φ` is a
+bi-PL homeomorphism `|Δ P| ≃ₜ |Δ Q|`: `ψ` is a closed embedding of the compact realization, and
+the inverse of an injective PL map of a compact polyhedron is PL. It carries cells along `f` when
+any two points with one image have least vertices related by `f`. The statement holds for any two
+precomplexes with finitely many faces on finite vertex types, as `PLHomeomorphic`; it is the
+comparison step of the PL lift through a closed `1`-truss layer (Wei, *loc. cit.*).
+
+**Checks.**
+- *An edge.* For `P = {0 < 1}`, `|Δ P|` is an edge; the dual cell of `1` is the vertex `1` and that
+  of `0` is the edge without the vertex `1`, whose closure is the whole edge, the full subcomplex
+  on `Ici 0 = P`. The lower set `{0}` has open cells and the upper set `{1}` closed ones.
+- *A triangle.* For the face poset of a triangle `t` ordered by inclusion, the dual cell of `t` is
+  its barycentre, the dual cell of an edge `e` is the segment from the barycentre of `e` to that of
+  `t` without its endpoint at `t`, and the dual cell of a vertex `v` is its open star in the
+  barycentric subdivision, the quadrilateral with vertices `v`, the barycentres of the two edges at
+  `v` and that of `t`, without its two sides through the barycentre of `t`; ordered by reverse
+  inclusion, the dual cell of `t` is the open triangle.
+- *Monotonicity is needed.* For `P = {0 < 1}` and the two-element antichain `{a, b}`, the map
+  `0 ↦ a`, `1 ↦ b` sends the chain `{0, 1}` to `{a, b}`, which is not a chain, so it induces no
+  map of order complexes. Collapsing `P` to a point is monotone and sends both dual cells into the
+  one dual cell of the point.
+- *Bi-PL without carrying cells.* For `P = Q = {0 < 1}`, `ψ` the identity of `ℝ²` and `φ` the swap
+  of coordinates, the images agree and `ψ⁻¹ ∘ φ` is the flip of the edge. It is bi-PL but carries
+  cells along no map `f`: the vertices force `f 0 = 1` and `f 1 = 0`, the midpoint `f 0 = 0`.
+- *A non-linear comparison.* The PL homeomorphism `H` of the edge `|Δ {0 < 1}|` that fixes its
+  vertices and sends the midpoint to the point of weight `1/3` on `0` carries cells along the
+  identity but is not linear in barycentric coordinates. Subdividing at the midpoint `m`, `R` has
+  five elements, the vertices `0`, `m`, `1` and the edges `[0, m]`, `[m, 1]` of the subdivided edge,
+  each edge below its vertices, and `r` sends the vertex `1` to `1` and every other element to `0`.
+
+*Needs:* §1.6, §11.1; Tau Ceti `AbstractSimplicialComplex.orderComplex`,
+`AbstractSimplicialComplex.orderComplexMap`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
+`PreAbstractSimplicialComplex.PLHomeomorphic`, `TauCeti.IsPLOn`,
+`TauCeti.IsPLOn.exists_isSubdivision_eqOn`,
+`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`,
+`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`,
+`AbstractSimplicialComplex.isClosedEmbedding_restrictInclusion_realizationMap`; Mathlib
+`IsChain`, `IsUpperSet`, `IsLowerSet`, `closure`, `ContinuousLinearMap`.
+
 ### 11.2 Triangulations and PL structures in dimension three
 
 Prove Moise's theorems: every topological `3`-manifold is triangulable, `TauCeti.IsTriangulable`,
@@ -10626,6 +10805,9 @@ Part II, and is no input of this layer.
   `3`-manifolds (its Layer 13) and on Mathlib's
   `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (its target 15.2), which 8.6 does
   not restate.
+- **DehnSurgeryIntersectionGraphs** consumes Layers 1.5, 1.7.2, 2.1, 3.3, 4.11, 5.1–5.4, 8.1–8.4,
+  11.2 and 11.2.1, and proves the Gordon–Luecke filling theorem that 5.3 and 8.1 state and
+  Property P (5.3), as *Scope and ownership* records.
 - **GeometricTopology, Part II** consumes the foundational layers needed by each of its
   developments and owns the developments listed under *Scope and ownership*.
 - **InverseGaloisAndArithmeticFundamentalGroupsPartII** consumes Layer 3.12's weak
@@ -10891,7 +11073,10 @@ This roadmap leaves the following to other roadmaps.
   roadmap, owns the Ricci-surgery proof of the Poincaré theorem and states its smooth forms,
   including Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3` (Layer 8.6).
   CerfTheory §5.3 proves Cerf's theorem and DiffeomorphismGroupsOfThreeManifolds Layer 3 the
-  Smale conjecture, both as Layer 3.4 states them. The proof of Freedman's theorem is
+  Smale conjecture, both as Layer 3.4 states them. DehnSurgeryIntersectionGraphs, which
+  consumes this roadmap, proves the Gordon–Luecke filling theorem stated in Layers 5.3 and 8.1
+  (its §6.2, by intersection graphs of planar surfaces in thin position) and Property P stated in
+  Layer 5.3 (its §6.5, from §6.2 and the Poincaré conjecture). The proof of Freedman's theorem is
   the disc embedding theorem in dimension four (FourManifolds), which also owns the
   dimension-four case of the annulus theorem and the existence of normal bundles for
   locally flat surfaces in topological four-manifolds stated in Layer 2.1. Manolescu's theorem is proved by
@@ -10909,8 +11094,7 @@ This roadmap leaves the following to other roadmaps.
   surfaces at ideal points of the character variety), Thurston's hyperbolic Dehn surgery theorem
   stated in Layer 7.3 (from Layers 5.2 and 7.1–7.3, through the deformation space of the holonomy
   of the compact core near the complete structure, Thurston, Theorem 5.6 and Lemma 5.8.1, and
-  Mostow–Prasad rigidity), the Gordon–Luecke theorem with its
-  corollary on `S³` fillings (from Layers 5 and 8.1), and the JSJ theorem, including its
+  Mostow–Prasad rigidity), and the JSJ theorem, including its
   compact torus-boundary relative extension stated in Layer 8.5.1 (from Layers 8.1–8.4 and
   11.2). It also owns the developments that consume roadmaps downstream of this one: the Lee
   deformation of Khovanov
@@ -10957,8 +11141,12 @@ This roadmap leaves the following to other roadmaps.
   no obstruction class (Layers 1.6, 11.2 and 11.3: dimension at most three, through Moise's
   theorem); Part II does not take up the torus trick, topological microbundles, the
   Kirby–Siebenmann obstruction, the TOP/PL comparison or the smoothing of PL discs in smooth
-  `4`-manifolds, so FourManifolds' contract
-  `gap:tangent-microbundle-stable-classifier`, addressed to this roadmap, is met by neither.
+  `4`-manifolds. So neither supplies what FourManifolds asks of this roadmap for a topological
+  `n`-manifold: its tangent microbundle as an `ℝⁿ`-bundle with structure group `TOP(n)` and its
+  stable classifying map to `BTOP`, the map `BPL → BTOP` with the Kirby–Siebenmann class as the
+  obstruction to a stable PL reduction, and a proper locally flat embedding in some Euclidean
+  space with a stable normal microbundle, unique up to stable isomorphism. TopologicalManifolds,
+  which consumes this roadmap, owns them (its §§1.2, 1.3, 1.5, 2.2 and 5.2).
 - **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
@@ -11035,6 +11223,10 @@ This roadmap leaves the following to other roadmaps.
   (`Mathlib/Algebra/Quandle.lean`), `PresentedGroup`, `Group.rank` for finitely generated groups
   (`Mathlib/GroupTheory/Rank.lean`), `Group.IsPerfect`, `commutator`, `ZMod`.
   `Group.rank` needs `[Group.FG G]`; also `Matrix.det` and `PresentedMonoid`.
+  For Layer 11.1a: `AffineIndependent`, `Convex`, `MvPolynomial` with `MvPolynomial.funext_set`
+  (a multivariate polynomial over a domain that vanishes on a box with infinite sides is zero) and
+  `Matrix.det_vandermonde_ne_zero_iff` (a Vandermonde determinant over a domain is nonzero exactly
+  when the nodes are distinct).
 - Graphs: `SimpleGraph` and `SimpleGraph.Connected`, for the curve graph and the pants graph of
   Layer 9.3.
 
@@ -11789,6 +11981,9 @@ unit disc, where the gauge is the norm.
   combinatorial manifolds, collapse). Hatcher, *Algebraic Topology*, also: Section 2.2 and Theorem
   2.35 (cellular chains), Corollary 3.45 (Alexander duality, from the relative form Theorem 3.44),
   Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6).
+- J. Matoušek, *Using the Borsuk–Ulam Theorem*, Universitext, Springer (2003; corrected printing
+  2008), Section 1.6 (geometric realization of a `d`-dimensional complex in `ℝ^(2d+1)` by the
+  moment curve, for Layer 11.1a).
 - M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
   74–76; *Locally flat imbeddings of topological manifolds*, Ann. of Math. 75 (1962), 331–341.
   R. Kirby, *Stable homeomorphisms and the annulus conjecture*, Ann. of Math. 89 (1969),
