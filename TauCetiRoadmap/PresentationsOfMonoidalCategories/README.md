@@ -428,7 +428,8 @@ Cohomologous cocycles are gauge equivalent. *Needs:* 3.1; PivotalSpherical 8.1.
 Let `M` be a commutative group, written multiplicatively, and `A` a `t × s` integer matrix. For
 `c ∈ M^s` consider the equations `∏_l x_l^{A_{lj}} = c_j`, `1 ≤ j ≤ s`, in `x ∈ M^t`. The columns of
 `A` are the exponent vectors. Let `P ∈ GL_t(ℤ)` and `Q ∈ GL_s(ℤ)` with `PAQ = D` in Smith normal
-form, with positive diagonal entries `d_1 ∣ ⋯ ∣ d_r` and all other entries zero.
+form, with positive diagonal entries `d_1 ∣ ⋯ ∣ d_r` and all other entries zero. No source is cited for
+(a)–(c); the gauge in (b) and (c) is that of the Conventions ([Kitaev] §E.6.1, (239)–(242), pp. 90–91).
 
 (a) Solutions. Put `c'_j = ∏_k c_k^{Q_{kj}}`. The substitution `x_l = ∏_i y_i^{P_{il}}` turns the
 equations into `y_j^{d_j} = c'_j` for `j ≤ r` and `1 = c'_j` for `j > r`. Hence there is a solution in
@@ -479,7 +480,8 @@ of `A`. For (b), `G_L` and `G_R` are diagonal when all multiplicities are at mos
 
 ### 3.6 Invariants of diagonal gauges
 
-Suppose every `N_{ab}^c ≤ 1`, so that all matrices `G_L`, `G_R` are diagonal.
+Suppose every `N_{ab}^c ≤ 1`, so that all matrices `G_L`, `G_R` are diagonal. No source is cited for
+(a)–(c).
 
 (a) For each block `F = F^{abc}_d`, the products `p[x,y] = F[x,y] F̄[y,x]` are gauge invariant, and
 `Σ_y p[x,y] = 1` for every `x`, `Σ_x p[x,y] = 1` for every `y`. More generally, for `x_1, …, x_n` in `Left` and
@@ -519,13 +521,14 @@ equations.
 An automorphism of `N` is a permutation `σ` of `ι` with `σ(u) = u` and
 `N_{σa,σb}^{σc} = N_{ab}^c` for all `a, b, c`. These form a finite group `Aut(N)`. If `N` is associative, as it is when
 F-symbols over a nontrivial ring exist (0.3), then `⊕_a ℤa` is a ring with product `ab = Σ_c N_{ab}^c c`, and `Aut(N)` is the group
-of its automorphisms that permute the basis.
+of its automorphisms that permute the basis. No source is cited for (a) and (b); for `Vec^ω_G` see the Checks.
 
-(a) Enumeration. Fix an ordering of `ι`. Extend injective partial maps one label at a time,
-starting with `u ↦ u`, and discard a partial map as soon as an equality `N_{σa,σb}^{σc} = N_{ab}^c`
-between assigned labels fails. The maps defined on all of `ι` that remain are exactly the elements of
-`Aut(N)`, each listed once. One may also discard a map that does not preserve a function on `ι` known to be
-invariant under `Aut(N)`. The completeness of the list is a theorem.
+(a) Invariants. For `a ∈ ι` let `N_a` be the matrix `(N_{ab}^c)_{b,c}`, with rows and columns indexed by `ι`.
+For `σ ∈ Aut(N)`, `N_{σa}[σb,σc] = N_a[b,c]`: `N_{σa}` is `N_a` with its rows and its columns permuted by `σ`.
+Hence every function of square matrices indexed by `ι` that is unchanged when the rows and the columns are permuted
+by one permutation, such as the trace, the characteristic polynomial and the sum of the entries, takes the same
+value at `N_a` and at `N_{σa}`. If `ā` is the only `b` with `N_{ab}^u ≠ 0`, then `σ(ā)` is the only `b` with
+`N_{σa,b}^u ≠ 0`.
 
 (b) Realization. For `σ ∈ Aut(N)`, the model of `P` has an `R`-linear monoidal autoequivalence that
 induces `σ` on simple objects if and only if `P.reindex σ` and `P` are gauge equivalent, for nontrivial `R`. The
@@ -535,18 +538,19 @@ also form a subgroup. By 4.3 these are the `σ` induced by braided
 autoequivalences. When multiplicities are at most one and entries are zero or units, 3.5 reduces the condition to support,
 equality and power-membership tests.
 
-*Proof sketch.* For (a), an automorphism restricts to a partial map that is never discarded, and a
-total map that is not discarded satisfies all equalities. (b) is 3.2 applied to `P` and its relabeling. The
+*Proof sketch.* For (a), `N_{σa}[σb,σc] = N_{σa,σb}^{σc} = N_{ab}^c`, and `σ(u) = u` gives
+`N_{σa,σb}^u = N_{ab}^u`. (b) is 3.2 applied to `P` and its relabeling. The
 subgroups are images of stabilizers in the group of relabelings and gauges of 3.1.
 
 **Checks.**
 
 - For labels `u, a, b` with `a² = b`, `ba = a`, `ab = b² = 0` and the unit laws, `(aa)a = a` and `a(aa) = 0`. The unit laws of 0.1 do
-  not give a ring; (a) applies to these rules.
+  not give a ring; (a) applies to these rules: `N_a` has trace 0 and `N_b` has trace 1, so `Aut(N)` is trivial.
 - `Aut(N)` is trivial for Fibonacci, and is the symmetric group on three letters for `ℤ/2 × ℤ/2`.
 - For the group rules of `ℤ/5`, `Aut(N) ≅ (ℤ/5)ˣ`. Let `R` be a field that contains a primitive fifth root of
   unity and let `ω` generate `H³(ℤ/5, Rˣ) ≅ ℤ/5`. Pullback along multiplication by 2 sends `[ω]` to `4[ω]`, so this
-  automorphism is not realized on `Vec^ω`, while multiplication by `−1` is.
+  automorphism is not realized on `Vec^ω`, while multiplication by `−1` is ([EGNO] §2.6, (2.31), p. 33, and
+  Prop. 2.6.1 (iii) and Ex. 2.6.4, p. 34, over `ℂ`).
 - For `ω = 1` every automorphism of the group is realized: the condition in (b) depends on the F-symbols
   and not only on `N`.
 
@@ -554,8 +558,10 @@ subgroups are images of stabilizers in the group of relabelings and gauges of 3.
 
 ### 3.8 Unitary gauges
 
-Let `k` be a field with an automorphism `x ↦ x^*` of order at most 2, and write `M^*` for the conjugate
-transpose of a matrix. Let `F` be F-symbols over `k`, with any multiplicities.
+([EGNO] Remark 9.4.7, pp. 283–284, over `ℂ`: a Hermitian fusion category carries nondegenerate Hermitian
+forms on its morphism spaces, and is unitary when they are positive definite. No source is cited for the
+statements over `k` below.) Let `k` be a field with an automorphism `x ↦ x^*` of order at most 2, and
+write `M^*` for the conjugate transpose of a matrix. Let `F` be F-symbols over `k`, with any multiplicities.
 
 (a) Compatible forms. A **form family** `H` consists of invertible Hermitian matrices `H^{ab}_c` of size
 `N_{ab}^c`, with `H^{ua}_a = H^{au}_a = 1`. It gives block diagonal Hermitian matrices on the two tree bases,
@@ -813,6 +819,9 @@ Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.
   `RigidCategory`, `rigidCategoryOfEquivalence`.
 - **Mathlib, rigid structure:** `ExactPairing.tensor`, the exact pairing of `X₁ ⊗ X₂` with
   `Y₂ ⊗ Y₁`.
+- **Mathlib, Hermitian forms (3.8):** `StarRing`, for the involution `x ↦ x^*` of `k`;
+  `Matrix.conjTranspose`, `Matrix.IsHermitian` and `Matrix.PosDef`, for the conjugate transpose, the
+  Hermitian matrices `H^{ab}_c` and their positivity after an embedding into `ℂ`.
 
 ### From Tau Ceti
 
@@ -831,6 +840,18 @@ Layers 3 and 5; Tau Ceti `TauCeti.PivotalCategory`, `TauCeti.leftDim`, `TauCeti.
   freeness of the Hom modules into and out of each member, the perfect composition pairing, dual
   bases (`IsSplitSimpleFamily.exists_homDual`), and the completeness relation.
 - Layer 8.1, `Vec^ω_G`: `VecTwisted R G ω` for a normalized 3-cocycle `ω` with values in `Rˣ`.
+
+### From ClassicalArithmeticCompletion
+
+Used by 3.5 for the monomial equations, and through 3.5 by 3.6 and 3.7.
+
+- §3.40, *Smith normal form of a rectangular integer matrix*: every `t × s` integer matrix `A` has
+  `P A Q = D` with `P ∈ GL_t(ℤ)`, `Q ∈ GL_s(ℤ)` and `D` zero except for positive diagonal entries
+  `d_1 ∣ ⋯ ∣ d_r`, with no square or nonsingularity hypothesis.
+- §3.22, *Uniqueness of the Smith normal form of a rectangular integer matrix*: `r` and the `d_i` do
+  not depend on the decomposition.
+- §3.24, *The cokernel of an integer matrix from its Smith normal form*: `ℤ^t / A ℤ^s` is isomorphic
+  to `ℤ/d_1 ⊕ ⋯ ⊕ ℤ/d_r ⊕ ℤ^{t−r}`, by the isomorphism induced by `P`.
 
 ## References
 
