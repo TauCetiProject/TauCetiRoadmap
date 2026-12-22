@@ -1,0 +1,103 @@
+[[section]]
+key = "IntegralLattices.Layer0"
+from_fp = "79193d8c5253"
+to_fp = "c8b18a86f65b"
+fp_rule = 1
+kind = "editorial"
+note = "Dependencies cites no undefined id"
+
+[[section]]
+key = "PadicHodgeTheory.4.4"
+from_fp = "e997fb01c699"
+to_fp = "800aa55a206c"
+fp_rule = 1
+kind = "editorial"
+note = "states its inputs in a Needs line"
+
+[[section]]
+key = "PadicLocalLanglandsForGL2Qp.0.5"
+from_fp = "8e62d4fa9f59"
+to_fp = "61fa410ce620"
+fp_rule = 1
+kind = "editorial"
+note = "states its inputs in a Needs line"
+
+[[section]]
+key = "QuadraticFormInvariants.7B"
+from_fp = "23fb044705a4"
+to_fp = "e76aa5f0f79f"
+fp_rule = 1
+kind = "editorial"
+note = "a milestone of the section cited by its own numbering"
+
+[[section]]
+key = "Rank24LatticeConstructions.3.1"
+from_fp = "38ec379919f2"
+to_fp = "eace73d3ad32"
+fp_rule = 1
+kind = "editorial"
+note = "names the route through §2.1"
+
+[[section]]
+key = "ReductiveGroups.9A"
+from_fp = "27ec26932640"
+to_fp = "c5f18a1cce09"
+fp_rule = 1
+kind = "editorial"
+note = "items 1–5 labelled 9A.1–9A.5"
+
+[[section]]
+key = "ReductiveGroups.9A.1"
+from_fp = "1adcf07fb14d"
+to_fp = "bedf54e16ae8"
+fp_rule = 1
+kind = "editorial"
+note = "a citation of item 3 renumbered"
+
+[[section]]
+key = "ReductiveGroups.9A.1c"
+from_fp = "2e6da99cee6f"
+to_fp = "20aef7b58339"
+fp_rule = 1
+kind = "editorial"
+note = "states its inputs; items 2–5 no longer read as part of it"
+
+[[section]]
+key = "ReductiveGroups.9A.2"
+from_fp = "9b8159a96334"
+to_fp = "8e3144c96993"
+fp_rule = 1
+kind = "editorial"
+note = "labelled; states its inputs"
+
+[[section]]
+key = "ReductiveGroups.9A.3"
+from_fp = "799e61bba1b6"
+to_fp = "2ede36aea968"
+fp_rule = 1
+kind = "editorial"
+note = "labelled; states its inputs"
+
+[[section]]
+key = "ReductiveGroups.9A.4"
+from_fp = "5379ae0c00b1"
+to_fp = "673a6cdeaa01"
+fp_rule = 1
+kind = "editorial"
+note = "labelled; states its inputs; its Checks now read as its own"
+
+[[section]]
+key = "ReductiveGroups.9A.5"
+from_fp = "1b10cfe56321"
+to_fp = "e5c7f9445d2b"
+fp_rule = 1
+kind = "strengthened"
+note = "the split-field producer and the lattice proofs, read as part of 9A.1c before, are now its own text"
+
+[[section]]
+key = "ZerosOfLFunctions.8.7"
+from_fp = "f5eb285c7ef2"
+to_fp = "c395b9bfffdb"
+fp_rule = 1
+kind = "editorial"
+note = "target (4b) of 6.4 cited through 6.4"

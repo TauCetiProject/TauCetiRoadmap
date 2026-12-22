@@ -4645,7 +4645,7 @@ the rational Lie algebra and its root vectors are constructed below. Use the act
 lattices X and Y. They need not be respectively the full abstract weight lattice
 and coroot lattice. In particular do not discard the central torus, assume that
 Y splits integrally into central and coroot summands, or replace a reductive Lie
-algebra by its Killing-semisimple part.
+algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
 
 1. Construct the rational pinned Lie algebra and its integral Chevalley lattice
    `Y ⊕ ⨁_(α∈Φ) ℤ e_α`, with `H_y` additive in y,
@@ -4660,7 +4660,7 @@ algebra by its Killing-semisimple part.
    toral and root directions. Its equations are `[H_y,H_z]=0`, the root-weight and opposite-root
    equations above, `[e_α,e_β]=±(p+1)e_(α+β)` with pinned signs when `α+β∈Φ`, where p is the
    largest integer with `β−pα∈Φ`, and `[e_α,e_β]=0` when `α+β∉Φ∪{0}`. The frame is data
-   satisfying these equations, not a hypothesis asserting the integral PBW theorem of item 3.
+   satisfying these equations, not a hypothesis asserting the integral PBW theorem of 9A.3.
 
    **Checks.**
    - With no roots and `Y=0` the Lie algebra is zero and the frame basis is empty. With no roots
@@ -5132,6 +5132,10 @@ algebra by its Killing-semisimple part.
    folded fixed-Lie constructions of 9A.1a–9A.1b remain separate constructions, with their actual
    comparison maps and characteristic restrictions.
 
+   *Needs:* 9A.1's full-Y integral Lie lattice; LieHighestWeight Layer 7's split-field Serre
+   presentation; Tau Ceti's Geck construction, numbered root data and `TauCeti.IsChevalleySystem`
+   (supplier contracts).
+
    **Checks.**
    - In A₁ the Geck frame is e, f, h with `[e,f]=h`, `[h,e]=2e`, `[h,f]=−2f`. The involution
      normalization is the signed one of `TauCeti.DynkinType.chevalleyInvolution`, `e↦−f`,
@@ -5146,10 +5150,9 @@ algebra by its Killing-semisimple part.
      `x_(α₁+α₂)` is `[x_(α₁),x_(α₂)]` with coefficient `ε(α₁,α₂)=1`. Rescaling one root vector
      by 2 is a Lie isomorphism over ℚ that does not preserve the integral lattice.
 
-
-2. In the native `UniversalEnvelopingAlgebra ℚ` of this rational Lie algebra,
-   use `TauCeti.UniversalEnvelopingAlgebra.kostantForm` with **all** root
-   vectors and `H_(y_j)` for a chosen ℤ-basis `(y_j)` of the full Y. Thus its
+**9A.2. The Kostant form over the full Y.** In the native `UniversalEnvelopingAlgebra ℚ` of
+   9A.1's rational Lie algebra, use `TauCeti.UniversalEnvelopingAlgebra.kostantForm` with
+   **all** root vectors and `H_(y_j)` for a chosen ℤ-basis `(y_j)` of the full Y. Thus its
    generators are `e_α^(m)/m!` and `Ring.choose H_(y_j) m`, including m=0.
    Use the existing native divided-power, Cartan integer-translate, subring
    functoriality, invariant-lattice and rational-base-change APIs. The native
@@ -5157,7 +5160,12 @@ algebra by its Killing-semisimple part.
    compare it only after checking the actual toral lattice. Rational spanning
    is not the integral PBW theorem. Each toral binomial `binom(H_y,m)` acts on a weight space of
    weight λ∈X by the integer `binom(⟨λ,y⟩,m)`, central weights included.
-3. Fix orders on Φ⁻ and Φ⁺ and construct the actual ordered basis
+
+   *Needs:* 9A.1's rational Lie algebra and full Chevalley frame; Tau Ceti's Kostant form
+   (supplier contracts).
+
+**9A.3. The integral divided-power basis and its straightening.** Fix orders on Φ⁻ and Φ⁺ and
+   construct the actual ordered basis
    `F^(a) · Π_j binom(H_(y_j),b_j) · E^(c)`, indexed by nonnegative root and
    toral multi-indices. Prove integral spanning by a terminating straightening
    procedure and independence by the rational PBW leading terms (J. E. Humphreys,
@@ -5180,7 +5188,12 @@ algebra by its Killing-semisimple part.
    over a+b=m, counit zero for m>0 and one for m=0; antipode sends a root
    divided power to `(−1)^m` times itself and `binom(H_y,m)` to
    `binom(−H_y,m)`. Use Layer 0's left-factor-first Hopf coproduct convention throughout.
-4. Prove invariance under a change of ℤ-basis of Y by the integral binomial
+
+   *Needs:* 9A.2's Kostant form; 9A.1's root-string constants; Layer 0's Hopf coproduct
+   convention; Tau Ceti's PBW basis and Kostant Hopf structure (supplier contracts).
+
+**9A.4. Change of basis, order and coefficients.** Prove invariance under a change of ℤ-basis
+   of Y by the integral binomial
    identities for arbitrary integer linear combinations, and compare admissible
    root orders/pinning changes by explicit integral maps. Central isogenies use
    their actual maps on X,Y: a rational Lie isomorphism need not identify the
@@ -5191,6 +5204,8 @@ algebra by its Killing-semisimple part.
    structure on A. The associated graded order algebra is the divided-power
    algebra on the integral Lie lattice; it becomes the usual symmetric/PBW
    algebra after rational comparison, not an unqualified symmetric algebra over ℤ.
+
+   *Needs:* 9A.2's Kostant form; 9A.3's integral basis and straightening.
 
    **Checks.**
    - In A₁ the Cartan translate at `m=r=1` reads `HE=E(H+2)`, that is `[H,E]=2E` with
@@ -5211,7 +5226,8 @@ algebra by its Killing-semisimple part.
      so straightening terminates with integer coefficients and the prescribed order matters even
      though both orders span rationally.
 
-5. Before 9B's matrix construction, consume the characteristic-zero split Lie
+**9A.5. Admissible lattices and the split-field producer.** Before 9B's matrix
+   construction, consume the characteristic-zero split Lie
    highest-module and finite-dimensionality construction of
    [LieHighestWeight Layers 3–4](../RepresentationTheory/LieHighestWeight/README.md).
    Supply its rational split-Chevalley descent and extend the derived action by
@@ -5250,6 +5266,11 @@ algebra by its Killing-semisimple part.
    with σ; the weights of these modules generate X. Root-free components use the characters of
    the torus directly. This requires no integral splitting of Y into central and coroot
    summands. An empty root set with nonzero X gives `D(X)`, and `X=0` gives the trivial group.
+
+   *Needs:* 9A.1's rational Lie algebra; 9A.3's divided-power straightening; LieHighestWeight
+   Layers 3 and 7 (enveloping algebra and Verma modules; the split-field Serre presentation,
+   for the anti-involution); Tau Ceti's Verma quotients and highest-weight classification
+   (supplier contracts).
 
    **Checks.**
    - For SL₂ the lattice `U_ℤv⁺` of the standard module is `ℤv⁺⊕ℤFv⁺` with `F^(2)v⁺=0`; the

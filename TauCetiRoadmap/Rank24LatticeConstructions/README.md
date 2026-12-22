@@ -485,10 +485,11 @@ isotropic subgroup `H_r` (§2.4) through the inverse of the discriminant isometr
 Prove `isUnimodular_lattice`: for every row `r`, `N_r` is unimodular, `N_r = N_r^∨` (Niemeier
 1973; Conway–Sloane, *SPLAG*, Chapter 16 §1). Together with evenness, positive definiteness and
 rank, every `N_r` is an even unimodular positive-definite lattice of rank 24. The route: a glued
-lattice is unimodular exactly when its glue subgroup is Lagrangian, or exactly when `|H|² = |A_R|`
-(`RootfulNiemeierType.isUnimodular_lattice_iff`), and §2.1 or §2.2 supplies this.
+lattice is unimodular exactly when its glue subgroup is Lagrangian, or exactly when `|H|² = |A_R|`;
+`RootfulNiemeierType.isUnimodular_lattice_iff` states the second criterion, as `|H_r|` being the
+displayed order, and §2.1 supplies this.
 
-*Needs:* §2.1 or §2.2; Tau Ceti `RootfulNiemeierType.isUnimodular_lattice_iff`.
+*Needs:* §2.1; Tau Ceti `RootfulNiemeierType.isUnimodular_lattice_iff`.
 
 **Checks.**
 

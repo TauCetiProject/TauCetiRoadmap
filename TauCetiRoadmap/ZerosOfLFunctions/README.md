@@ -2267,7 +2267,8 @@ is `TauCeti.primeCount ℚ` of the set of primes of `𝓞 ℚ` whose absolute no
 `gcd(a, q) = 1` is `IsUnit (a : ZMod q)` (`ZMod.isUnit_iff_coprime`); so discarding the error
 recovers `NumberField.Chebotarev.primeCount_primesCongruent_isEquivalent_logIntegral`.
 
-*Needs:* 8.5, 8.6, 6.3, 6.4 (`heckeLFunction_zeroFreeRegion`, for the width), 6.4b, 4.5;
+*Needs:* 8.5, 8.6, 6.3, 6.4 (`heckeLFunction_zeroFreeRegion`, for the width, and its
+target on imprimitive characters), 4.5;
 L-functions Layers 2, 5 `partialZeta_eq_sum_heckeLFunctionC`, `PrimitiveRayClassCharacter.of`;
 Global Number Fields Layers 2, 3E, 9 `RayClassGroup`,
 `idealClass`, `integralIdealsPrimeTo`, `rayClassIdealMainTerm_eq`, `RayClassCharacter`;

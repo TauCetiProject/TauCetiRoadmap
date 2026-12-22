@@ -2103,7 +2103,7 @@ The crossed-product theory and the comparison built from it are Tau Ceti's
   (`TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`). Hence `(a) ∪ (b) = 0` if and
   only if `b` is a norm from `L`. The case where `a` is a square is separate and trivial.
 
-  *Needs:* milestone 2.8; Layer 7A.
+  *Needs:* milestone 2 (its inflation theorem); Layer 7A.
 
 Surjectivity holds on both sides, `TauCeti.BrauerGroup.exists_galoisCocycle_brauerClass_eq` for
 Brauer classes and `TauCeti.exists_galoisCocycle_inflateClass` for cohomology classes, and the two
