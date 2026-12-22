@@ -1049,6 +1049,12 @@ RiemannHypothesisStatementsAndConsequences §9.3 and GeneralizedRiemannHypothesi
 - Explicit formulas with tent test functions for other L-function records (Dirichlet, Hecke and
   automorphic L-functions) use 5.2 and 5.3.
 - Effective Sato–Tate estimates that assume the Riemann hypothesis for every symmetric power use 6.3.
+- A derivation of the tent hypothesis, of 4.1 for `E` and of 6.3 for `Sym^m E`, uses 4.2 and 6.3 to
+  turn it into the statements on zeros: every zero of `Λ(E, s)` has real part `1` (2.2), and, under the
+  continuation hypothesis `(CFE_m)` of 6.2, every zero of `Λ(Sym^m E, s)/Λ_0(s − m/2)^(e_m)` has real
+  part `(m + 1)/2`. Roadmaps of the family restating the formal library OAI26lib that accompanies
+  OAI26RHE, among them ArithmeticTensorProductFormula, name the statement on zeros of 2.2 among the end
+  results of their programme, reached from inputs they name. This roadmap relies on none of them.
 
 ## Scope and ownership
 
