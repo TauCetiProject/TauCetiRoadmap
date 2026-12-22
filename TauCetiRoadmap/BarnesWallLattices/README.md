@@ -61,7 +61,9 @@ its symmetries and the `E₈` case, Layer 3 the list-decoding bounds.
 This is Grigorescu–Peikert's recursive Definition 1.1 (p. 2). The generators used here are the
 rows of their Kronecker power `[[1, 1], [0, φ]]^⊗n`, which they say generate `BW_n` (p. 2,
 after Definition 1.1); the definition is also their Lemma 1.7 (the multilinear-polynomial form,
-p. 5) without its summand `φⁿ ℤ[i]^N`, which 3.4's route shows lies in the span.
+p. 5) without its summand `φⁿ ℤ[i]^N`, which 3.4's route shows lies in the span. The statement
+is proved, for the same lattice on recursively indexed coordinates, in google-deepmind's
+formal-papers-2026 (`mem_barnesWallLattice_succ_iff`; Scope and ownership).
 
 Route (proved here). Write `S ⊆ Fin (n+1)` as `succ '' S'` or `insert 0 (succ '' S')`. In the
 first case `bwGenerator (n+1) S (Fin.cons b y) = bwGenerator n S' y` for both `b`, so the generator
@@ -107,7 +109,9 @@ Checks.
 `dvd_inner_and_norm_barnesWall`: for `w, z ∈ BW_n`, `φⁿ` divides `h(w, z)` in `ℤ[i]`; and for
 `n ≥ 1`, `2^(⌊n/2⌋ + 1)` divides `‖w‖²`.
 
-So `2^(−⌊n/2⌋) Re h` is an even integral form on `BW_n` for `n ≥ 1`.
+So `2^(−⌊n/2⌋) Re h` is an even integral form on `BW_n` for `n ≥ 1`. The first claim is proved
+in a rescaled model in google-deepmind's formal-papers-2025
+(`one_sub_I_pow_mul_inner_mem_gaussianInt`; Scope and ownership); the norm claim is not.
 
 Route (proved here). Induction on `n` with 1.1; for `n = 0` the first claim is trivial (`φ⁰ = 1`).
 For `w = (u, u + φv)` and `z = (u', u' + φv')` with `u, v, u', v' ∈ BW_n`,
@@ -132,7 +136,8 @@ Checks.
 `isLeast_norm_barnesWall`: the least squared norm of a nonzero vector of `BW_n` is `2ⁿ`.
 
 Grigorescu–Peikert, p. 3 ("a simple induction proves that the minimum distance of `BW_n` is
-`√N`").
+`√N`"). Both bounds are proved in formal-papers-2026, and the lower bound in a rescaled model in
+formal-papers-2025 (Scope and ownership).
 
 Route (proved here). `‖𝟙‖² = 2ⁿ` and `𝟙 ∈ BW_n`. Lower bound by induction: a nonzero Gaussian
 integer has norm at least `1`. For `w = (u, u + φv) ≠ 0`: if `v = 0`, `u ≠ 0` and
@@ -150,6 +155,9 @@ integer has norm at least `1`. For `w = (u, u + φv) ≠ 0`: if `v = 0`, `u ≠ 
 So for even `n` the form `2^(−n/2) Re h` makes `BW_n` unimodular, and for odd `n` the dual for
 `2^(−(n−1)/2) Re h` is `φ⁻¹ BW_n`, the image of `BW_n` under a similarity halving that form:
 `BW_n` is `2`-modular.
+
+formal-papers-2025 proves this statement in a rescaled model with the Hermitian `ℤ[i]`-dual in
+place of the real one (`mem_barnesWallLattice_iff_dual`; Scope and ownership).
 
 Route (proved here). If `φⁿ y = w'` with `w' ∈ BW_n`, then `h(y, w) = φ⁻ⁿ h(w', w) ∈ ℤ[i]`
 by 1.3, so its real part is an integer. Conversely let `b_1, …, b_{2N}` be the basis of 1.2 and
@@ -417,26 +425,64 @@ symmetries of 2.1 are treated; the identification of `BW_n` with the real Barnes
 `n ≠ 2`, in particular of `BW_3` with `Λ₁₆`; Reed–Muller codes and the construction of `BW_n`
 from them; bounded-distance and list-decoding algorithms and their running times.
 
-**Prior formalization.** One public Lean development proves statements about Barnes–Wall
-lattices, in another model: bases, the dual and the modularity of the real lattices, and the even
-unimodularity of the one of rank `8`. It does not have the minimum, the Gram determinant
-`2^(n·2ⁿ)`, an isometry with `E₈`, the affine symmetries or the list-size bounds. The definitions
-here are in Grigorescu–Peikert's Gaussian-integer shape and none coincides with its definitions.
+**Prior formalization.** Four public Lean developments prove statements about Barnes–Wall lattices,
+none with `sorry`. Two use the Gaussian-integer lattice of this roadmap, up to the indexing of
+coordinates and a scaling, and prove the squaring construction 1.1, the minimum 1.4, the dual 1.5
+and the divisibility of Hermitian products in 1.3. The other two treat real Barnes–Wall lattices in
+other models. The first two do not have the Gram determinant `2^(n·2ⁿ)` of 1.2 or the norm
+divisibility of 1.3, and none of the four has the affine symmetries of 2.1, an isometry of `BW_2`
+with `E₈` or the list-size bounds of Layer 3. These are new here, as is Layer 1 for the lattice
+indexed by `𝔽₂ⁿ` with the real inner product `Re h`. The definitions here are in
+Grigorescu–Peikert's shape and none coincides with the definitions of these developments.
 
-- [formal-math](https://github.com/anthropics/formal-math) by Anthropic (Apache-2.0, Lean 4.34.1;
-  read at commit `487d55985d`), files `lattices/proof/QL/P01/Twostep/BarnesWall.lean` and
-  `BWGroup.lean`, with no `sorry` in either. It treats the real Barnes–Wall lattices
-  `L_l ⊆ L'_l ⊆   ℚ^(2^l)` of rank `2^l` (the rank `2^(n+1)` of `BW_n` here is `l = n + 1`), the
-  rational parts of Nebe–Rains–Sloane's balanced lattice over `ℤ[√2]`, with bases `2^⌈|S|/2⌉ u_S`
-  and `2^⌊|S|/2⌋ u_S` built from the Kronecker power of `[[1, 1], [1, 0]]` (`isBasis_lat`,
-  `isBasis_lat'`). `BarnesWall.lean` proves the inclusion of `L_l` in `L'_l` and its index
-  (`bw_parts`), the action of a group `E` and an element `𝖩` (`bw_group`), and the dual of `L_l`,
-  which is `L'_l` or `L_l` according to the parity of `l` (`sharp_lat`), the analogue of 1.5.
+- [formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026) by Google DeepMind
+  (Apache-2.0), files `arxiv/2608.00601/Papers/arxiv_2608_00601/LatticeEquivalence.lean`,
+  `DualDistance.lean` and `CodeDistance.lean`. It defines the lattice as the image of
+  `ℤ[i]^(2ⁿ)` under the matrix `B_{n+1} = [[B_n, 0], [B_n, (1 + i) B_n]]`, `B_0 = 1`, on an index
+  type built by iterated sums (`barnesWallGenerator`, `barnesWallLattice`). Matching the left
+  summand with first coordinate `0`, this is `BW_n`. It proves 1.1 in that indexing
+  (`mem_barnesWallLattice_succ_iff`) and 1.4
+  (`two_pow_le_gaussianVecNormSq_of_mem_barnesWallLattice`,
+  `exists_mem_barnesWallLattice_gaussianVecNormSq_eq_two_pow`). It also proves that its dual
+  lattice is the dual for the real part of the Hermitian product (`mem_barnesWallDualLattice_iff`)
+  and equals the lattice mapped by `2^(−n/2)` times some unitary map
+  (`barnesWallDualLattice_eq_scaled_unitary_image`). That is weaker than 1.5, where the map is
+  multiplication by `φ⁻ⁿ`.
+- [formal-papers-2025](https://github.com/google-deepmind/formal-papers-2025) by Google DeepMind
+  (Apache-2.0), file `arxiv/2503.04101/Papers/arxiv_2503_04101/BarnesWall.lean`, definitions in
+  `Defs.lean`. Its lattice (`barnesWallLattice`) in `ℂ^(2ⁿ)` is the `ℤ[i]`-span of the tensor
+  products of `|0⟩` and `(1 + i)⁻¹(|0⟩ + |1⟩)`, which is `φ⁻ⁿ BW_n` after complementing every
+  coordinate. It proves 1.5 in this model: a vector lies in the lattice if and only if its
+  Hermitian product with every vector of `(1 + i)ⁿ` times the lattice is in `ℤ[i]`
+  (`mem_barnesWallLattice_iff_dual`). This is the Hermitian `ℤ[i]`-dual, which equals the dual for
+  `Re h` because `Re h(iy, w) = −Im h(y, w)`. It proves the first claim of 1.3
+  (`one_sub_I_pow_mul_inner_mem_gaussianInt`), the lower bound of 1.4
+  (`norm_ge_one_of_mem_barnesWallLattice`) and the `ℂ`-linear independence of the generators
+  (`ketTilde_linearIndependent`), which gives the independence half of 1.2. It also proves that the
+  group generated by the gates `S`, `e^(−iπ/4) H` and `CX` preserves the lattice
+  (`bwCliffordGroup_mapsTo_barnesWallLattice`). The `CX` gates permute coordinates linearly, but
+  that every affine permutation of 2.1 lies in this group is not proved there.
+- [trureturing](https://github.com/the-omega-institute/trureturing) by the Omega Institute
+  (Apache-2.0), files `D5/S3/VertexAlgebra/TwistedGround/BarnesWall/TensorGram.lean`,
+  `TensorGramDet.lean` and `Rank128Lattice.lean`. It takes a rational basis of the real
+  Barnes–Wall lattice of rank `2^l`, built from tensor products of `(1, 0)` and `(1, 1)` scaled by
+  powers of `2` (after Keller, Roberts and Roberts). For odd `l` it proves that the normalized Gram
+  matrix is an integer matrix of determinant `1` (`gram_det_one`), with even diagonal for `l ≥ 3`
+  (`gram_diagonal_even`). With `l = n + 1`, this is the even unimodularity for even `n ≥ 2` that
+  follows from 1.3 and 1.5 here, in another model.
+- [formal-math](https://github.com/anthropics/formal-math) by Anthropic (Apache-2.0, Lean 4.34.1),
+  files `lattices/proof/QL/P01/Twostep/BarnesWall.lean` and `BWGroup.lean`. It treats the real
+  Barnes–Wall lattices `L_l ⊆ L'_l ⊆ ℚ^(2^l)` of rank `2^l` (the rank `2^(n+1)` of `BW_n` here is `l
+  = n + 1`), the rational parts of Nebe–Rains–Sloane's balanced lattice over `ℤ[√2]`, with bases
+  `2^⌈|S|/2⌉ u_S` and `2^⌊|S|/2⌋ u_S` built from the Kronecker power of `[[1, 1], [1, 0]]`
+  (`isBasis_lat`, `isBasis_lat'`). `BarnesWall.lean` proves the inclusion of `L_l` in `L'_l` and its
+  index (`bw_parts`), the action of a group `E` and an element `𝖩` (`bw_group`), and the dual of
+  `L_l`, which is `L'_l` or `L_l` according to the parity of `l` (`sharp_lat`), the analogue of 1.5.
   `BWGroup.lean` proves that `E` is an extraspecial `2`-group (`isExtraspecial_pauli`), the
   `2`-modularity of the lattices of rank `4^j`, suitably scaled (`two_modular`), the unimodularity
   of `L_l` for odd `l` (`unimodular`), and that `L_3` is even and unimodular of rank `8`
-  (`even_unimodular_three`). With Tau Ceti's classification the last gives an isometry of `L_3`
-  with `E₈` in that model; 2.2 is the corresponding statement for `BW_2`.
+  (`even_unimodular_three`). With Tau Ceti's classification the last gives an isometry of `L_3` with
+  `E₈` in that model; 2.2 is the corresponding statement for `BW_2`.
 - Reed–Muller codes are defined in `facebookresearch/atlas-lean`
   (`CSLibExt/Coding/ReedMuller.lean`) and in `cslib-community/cslib-frontier`
   (`CslibFrontier/Foundations/Data/Code/ReedMuller.lean`), and atlas-lean proves the `q`-ary
