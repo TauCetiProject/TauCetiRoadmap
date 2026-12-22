@@ -261,9 +261,10 @@ twisted obstruction target.
 State the lifting classification with its data. Let (X,x₀) be a pointed
 CW complex, n∈{2,3} with P₃BB=BB, and f:X→Pₙ₋₁BB a based map. Write f*πₙ for the local system of §1.4 pulled back along f. The
 set of lifts of f to PₙBB, up to homotopy over f and relative to x₀, is
-empty when f*kₙ₊₁≠0 in Hⁿ⁺¹(X,x₀;f*πₙ), and otherwise is a torsor
-under Hⁿ(X,x₀;f*πₙ), acting by the normalized difference-cochain
-construction. Keep f and its homotopies fixed when asserting a torsor;
+empty when f*kₙ₊₁≠0 in Hⁿ⁺¹(X,x₀;f*πₙ). When f*kₙ₊₁=0 a lift exists,
+and for any chosen lift g the difference class d(g,−) is a bijection
+from this set onto Hⁿ(X,x₀;f*πₙ), making it a torsor under that group
+by the normalized difference-cochain construction. Keep f and its homotopies fixed when asserting a torsor;
 quotienting by all self-homotopies of f can produce an orbit set
 instead. This classification is this roadmap's target, derived from
 AlgebraicTopology §8.9 applied to the fibration PₙBB→Pₙ₋₁BB, whose fibre
