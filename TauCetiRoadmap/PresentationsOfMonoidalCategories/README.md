@@ -55,7 +55,7 @@ and the gauge action.
 Layer 0 defines the data. Layer 1 builds the model, and reduces the pentagon equation to the
 pentagons with a generating object in one slot, so that F-symbols computed for a large category
 can be verified from a small part of the equations. Layer 2 proves extraction and
-reconstruction. Layer 3 proves the classification, decides gauge equivalence, and treats unitary data. Layers 4 to 6 treat braidings, with the same
+reconstruction. Layer 3 proves the classification, reduces gauge equivalence without multiplicities to power tests for units, and treats unitary data. Layers 4 to 6 treat braidings, with the same
 reduction for the hexagons, rigidity, and pivotal and spherical structures.
 
 Suggested home: `TauCeti/CategoryTheory/Monoidal/FSymbols/`. Topic: `math.QA`.
@@ -443,7 +443,8 @@ nonzero entries have a solution. These are equations as in (a) with `M = Rˣ`, o
 `g^{ab}_c` for each `N_{ab}^c = 1` with `a, b ≠ u`, and `c_j` the quotient of the entry of `F'` by that of `F`. The
 same holds for data `(F, R)`, with the equations `R'^{ab}_c = g^{ab}_c R^{ab}_c (g^{ba}_c)⁻¹` added.
 Equivalence of the models is the disjunction of these conditions over the finitely many
-relabelings, by 3.2.
+relabelings, by 3.2, and by 4.3 for braided models. By (a) this is a finite reduction to tests of equality and of membership in
+the subgroups `(Rˣ)^d`. It is an algorithm when these tests are effective in `R`.
 
 (c) Normal forms. Let `S` be a set of nonzero entries and `A_S` the matrix of the corresponding
 columns. If the columns of `A_S` form a basis of a direct summand of `ℤ^t`, that is, all `d_i = 1` and
@@ -464,11 +465,16 @@ of `A`. For (b), `G_L` and `G_R` are diagonal when all multiplicities are at mos
   although the solution scheme `μ₂` is not trivial there.
 - For `ι = ℤ/2` the entry `F^{111}_1` has exponent vector 0. So `F^{111}_1 = 1` and `F^{111}_1 = −1` are
   gauge equivalent only if `1 = −1` in `R`.
+- Let `G = C₂ × C₂` with coordinates `x, y : G → {0, 1}`, let `t(g, h) = x(g)y(h) ∈ ℤ`, and let `c ∈ Rˣ`. All values of
+  `(δt)(g, h, l) = t(h, l) − t(gh, l) + t(g, hl) − t(g, h)` are even, and `ω = c^{δt/2}` is a normalized 3-cocycle. Its data as in 3.4 are
+  gauge equivalent to those of `ω = 1` if and only if `c` is a square in `Rˣ`. If `c = s²`, then `ω` is the coboundary of
+  `s^t`. Conversely `ω(g, g, h) ω(g, h, g)⁻¹ ω(h, g, g)` is `c` for the generators `g`, `h` with `x(g) = y(h) = 1`, `y(g) = x(h) = 0`, and
+  is a square for every coboundary. So the power tests cannot be avoided.
 - For Fibonacci the entry `F^{τττ}_τ[(1,0,0),(τ,0,0)]` is multiplied by `g^{ττ}_1 (g^{ττ}_τ)⁻²`. The exponent
   vector `(1, −2)` is primitive, so the entry can be made 1 without adjoining a square root.
   Making `F^{τττ}_τ` symmetric requires a square root of `φ⁻¹`.
 
-*Needs:* 3.1, 3.2; [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md)
+*Needs:* 3.1, 3.2, 3.4, 4.3; [ClassicalArithmeticCompletion](../ClassicalArithmeticCompletion/README.md)
 §§3.22, 3.24, 3.40.
 
 ### 3.6 Invariants of diagonal gauges
@@ -480,14 +486,14 @@ Suppose every `N_{ab}^c ≤ 1`, so that all matrices `G_L`, `G_R` are diagonal.
 `y_1, …, y_n` in `Right`, with `x_{n+1} = x_1`, the product `∏_i F[x_i,y_i] F̄[y_i,x_{i+1}]` is gauge invariant.
 Under a relabeling `σ` these functions are permuted by `σ`.
 
-(b) Over a field, let `F` and `F'` be two invertible matrices of the same shape. There are invertible diagonal
+(b) Over a field, let `F` and `F'` be two matrices of the same shape. There are invertible diagonal
 matrices `G`, `H` with `F' = G F H⁻¹` if and only if `F` and `F'` have the same zero entries and equal
 products `∏_i F[x_i,y_i] F[x_{i+1},y_i]⁻¹` for all closed walks `x_1, y_1, x_2, …, y_n, x_1` along nonzero entries.
 This concerns one block with independent `G` and `H`. The blocks of a system of F-symbols share the
-variables `g^{ab}_c`, and gauge equivalence of the system is decided by 3.5.
+variables `g^{ab}_c`, and 3.5 reduces gauge equivalence of the system to power tests.
 
 (c) Pivots. The set of nonzero entries of `F` and of `F̄` is gauge invariant. A rule that selects
-entries as a function of these sets alone selects the same positions for gauge equivalent data. A set
+entries as a function of these sets and a fixed order of the labels selects the same positions for gauge equivalent data. A set
 `S` as in 3.5 (c) selected by such a rule gives a normal form that depends only on the gauge
 class, when the group `Hom(coker A_S, Rˣ)` acts trivially.
 
@@ -510,8 +516,9 @@ equations.
 ### 3.7 Automorphisms of the fusion rules
 
 An automorphism of `N` is a permutation `σ` of `ι` with `σ(u) = u` and
-`N_{σa,σb}^{σc} = N_{ab}^c` for all `a, b, c`. These form a finite group `Aut(N)`, isomorphic to the group of
-automorphisms of the based ring `⊕_a ℤa` that permute the basis.
+`N_{σa,σb}^{σc} = N_{ab}^c` for all `a, b, c`. These form a finite group `Aut(N)`. If `N` is associative, as it is when
+F-symbols over a nontrivial ring exist (0.3), then `⊕_a ℤa` is a ring with product `ab = Σ_c N_{ab}^c c`, and `Aut(N)` is the group
+of its automorphisms that permute the basis.
 
 (a) Enumeration. Fix an ordering of `ι`. Extend injective partial maps one label at a time,
 starting with `u ↦ u`, and discard a partial map as soon as an equality `N_{σa,σb}^{σc} = N_{ab}^c`
@@ -523,7 +530,9 @@ invariant under `Aut(N)`. The completeness of the list is a theorem.
 induces `σ` on simple objects if and only if `P.reindex σ` and `P` are gauge equivalent, for nontrivial `R`. The
 automorphisms with this property form a subgroup, the image of the group of autoequivalences of 3.3. For a
 pair `(F, R)`, the `σ` for which one gauge relates both the F-symbols and the R-symbols to their relabelings
-also form a subgroup. When multiplicities are at most one and entries are zero or units, 3.5 decides the condition.
+also form a subgroup. By 4.3 these are the `σ` induced by braided
+autoequivalences. When multiplicities are at most one and entries are zero or units, 3.5 reduces the condition to power tests
+for units.
 
 *Proof sketch.* For (a), an automorphism restricts to a partial map that is never discarded, and a
 total map that is not discarded satisfies all equalities. (b) is 3.2 applied to `P` and its relabeling. The
@@ -531,6 +540,8 @@ subgroups are images of stabilizers in the group of relabelings and gauges of 3.
 
 **Checks.**
 
+- For labels `u, a, b` with `a² = b`, `ba = a`, `ab = b² = 0` and the unit laws, `(aa)a = a` and `a(aa) = 0`. The unit laws of 0.1 do
+  not give a ring; (a) applies to these rules.
 - `Aut(N)` is trivial for Fibonacci, and is the symmetric group on three letters for `ℤ/2 × ℤ/2`.
 - For the group rules of `ℤ/5`, `Aut(N) ≅ (ℤ/5)ˣ`. Let `R` be a field that contains a primitive fifth root of
   unity and let `ω` generate `H³(ℤ/5, Rˣ) ≅ ℤ/5`. Pullback along multiplication by 2 sends `[ω]` to `4[ω]`, so this
@@ -538,7 +549,7 @@ subgroups are images of stabilizers in the group of relabelings and gauges of 3.
 - For `ω = 1` every automorphism of the group is realized: the condition in (b) depends on the F-symbols
   and not only on `N`.
 
-*Needs:* 3.1, 3.2, 3.3, 3.4, 3.5.
+*Needs:* 0.3, 3.1, 3.2, 3.3, 3.4, 3.5, 4.3.
 
 ### 3.8 Unitary gauges
 
@@ -605,7 +616,7 @@ principal minors do not vanish, which gives the factorization.
 
 ### Dependencies
 
-Layers 1 and 2; PivotalSpherical Layer 8.1; ClassicalArithmeticCompletion §§3.22, 3.24, 3.40.
+Layers 1 and 2; 4.3 for the braided statements of 3.5 and 3.7; PivotalSpherical Layer 8.1; ClassicalArithmeticCompletion §§3.22, 3.24, 3.40.
 
 ## Layer 4: braidings
 
