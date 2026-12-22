@@ -18,8 +18,8 @@ The headline theorems are these.
   constructibility* `V = L`, that holds in a transitive set satisfying KP exactly when the set is
   a level `L_α`, and in an inner model exactly when the model is `L`. It holds in `L`.
 - **Choice.** `L` has a well-order, definable uniformly over its limit levels, in which every set
-  has a set of predecessors. So `L` satisfies ZFC, and every level `L_α` with `α` infinite is in
-  bijection with `α` by a function in `L`.
+  has a set of predecessors. So `L` satisfies ZFC, and every level `L_α` with `α` infinite is the
+  image of `α` under a function in `L`.
 - **The generalized continuum hypothesis.** Every constructible subset of an infinite ordinal `α`
   lies in `L_{|α|⁺}`. The same argument run inside `L` shows that for every infinite cardinal `κ`
   of `L`, `L` contains a bijection between its set of subsets of `κ` and the next cardinal of
@@ -402,7 +402,7 @@ Assume `∀ x, x ∈ constructibleUniverse`. Prove that for every regular uncoun
 `X ∩ Set.Iio α = A α` is stationary in `Set.Iio κ.ord` (Mathlib's `IsStationary`).
 
 Prove the lemma on hulls it uses, without the hypothesis `V = L`: for a regular uncountable `κ`, a
-limit ordinal `δ > κ` with `L_δ` admissible and `p ∈ L_δ`, the set of `α < κ` with
+limit ordinal `δ > κ` and `p ∈ L_δ`, the set of `α < κ` with
 `Hull_δ(α ∪ {p}) ∩ κ.toZFSet = α.toZFSet` includes a closed unbounded subset of `κ`.
 
 Route (Jensen; Jech, Chapter 13, for `κ = ω₁`). Define `(A α, C α)` for `α ∈ S` by recursion: the
