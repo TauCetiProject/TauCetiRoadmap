@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"EllipticSurfacesAndUniruledness","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515","ts":"2026-12-22T04:43:58Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"define smooth projective varieties, P_m, h^(p,0), p_g, q, χ(O_S); Serre duality identities, char-0 Hodge symmetry, coherent Künneth","state":"untouched"},{"id":"Layer 1","remaining":"pullback of forms along rational maps, birational invariance of P_m, h^(p,0), q, χ; vanishing along P¹-families; separably unirational surfaces are rational","state":"untouched"},{"id":"Layer 2","remaining":"uniruledness predicates, P_m = 0 on separably uniruled varieties, char-0 agreement and generic-point rigidity","state":"untouched"},{"id":"Layer 3","remaining":"Jacobian surfaces and 𝕃, Weierstrass data on general curves, models, invariants, Ogg's formula, local j pole orders, sectionless case","state":"partial"},{"id":"Layer 4","remaining":"deg j \u003e 12m ⇒ χ ≥ m + 1 and p_g ≥ m, non-uniruledness, and the rational/K3 cases over P¹","state":"untouched"}],"readme_sha":"05ab40bbcefef0e1b1698a754d12f27e92809b96174ed75475f2b956ce41f869","roadmap":"EllipticSurfacesAndUniruledness","to_sha":"1bdd5e16ef6a897e8ad9b7de873fcd610f6d9515"}-->
+# Status: EllipticSurfacesAndUniruledness
+
+This file documents the status of the EllipticSurfacesAndUniruledness roadmap up until `1bdd5e1` (2026-12-22T04:43:58Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Neither headline theorem has begun. The plurigenera, uniruledness and every other definition of Layers 0–2 are absent from the tree. The only work so far is the polynomial piece of Layer 3: Weierstrass equations of weight d over P¹, their chart at infinity, and the bound 12d on the degrees of the discriminant and of the functional j-invariant. Layer 4 is untouched.
+
+### Named results
+
+- **The j-degree bound over P¹** — if a Weierstrass equation over K[t] of weight at most d defines an elliptic curve over K(t), its j-invariant has map degree at most 12d, so the j-map P¹ → P¹ has degree at most 12d ([`WeierstrassCurve.HasWeightAtMost.mapDegree_j_le`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/PolynomialWeight.html#WeierstrassCurve.HasWeightAtMost.mapDegree_j_le)). This is the polynomial form of §3.6's bound. It is an inequality only.
+- **The discriminant degree bound** — for weight at most d the discriminant has degree at most 12d, the polynomial shadow of Δ being a section of O(12d) ([`WeierstrassCurve.HasWeightAtMost.natDegree_Δ_le`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/PolynomialWeight.html#WeierstrassCurve.HasWeightAtMost.natDegree_Δ_le)). On the chart at infinity it is the reflection s^(12d) Δ(1/s) ([`reflect_Δ`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/PolynomialWeight.html#WeierstrassCurve.HasWeightAtMost.reflect_Δ)).
+- **Map degree as field degree** — the map degree of a rational function f is the degree of the extension k(t)/k(f) ([`RatFunc.finrank_eq_mapDegree`](https://taucetiproject.org/docs/TauCeti/FieldTheory/RatFunc/Degree.html#RatFunc.finrank_eq_mapDegree)). This justifies reading Convention 10's `max(deg num, deg denom)` as the degree of a morphism of P¹.
+- **Gluing of the two charts** — over the Laurent polynomials, the chart at infinity of a weight-d equation is obtained from the affine chart by T ↦ T⁻¹ followed by the change of variables with u = T^(−d) ([`WeierstrassCurve.HasWeightAtMost.map_toLaurent_reflect`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/PolynomialWeight.html#WeierstrassCurve.HasWeightAtMost.map_toLaurent_reflect)).
+
+### Notable definitions and infrastructure
+
+- **Weight of a Weierstrass equation** — [`WeierstrassCurve.HasWeightAtMost`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/PolynomialWeight.html#WeierstrassCurve.HasWeightAtMost), with the chart at infinity [`WeierstrassCurve.reflect`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/PolynomialWeight.html#WeierstrassCurve.reflect), which is an involution and preserves the weight. This is §3.2's split Weierstrass data over P¹ with 𝕃 = O(d), in usable form.
+- **Map degree of a rational function** — [`RatFunc.mapDegree`](https://taucetiproject.org/docs/TauCeti/FieldTheory/RatFunc/Degree.html#RatFunc.mapDegree), the degree that Layer 4's hypotheses "deg j > 12" and "deg j > 24" are about.
+- **Forms and their pullback, from elsewhere in Tau Ceti** — the sheaves Ωᵖ ([`FiniteLocallyFreeSheaf.differentialForms`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Differentials/Forms/Basic.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.differentialForms), of rank n choose p), the canonical bundle and the pullback of global p-forms along morphisms ([`differentialFormsPullback`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/Differentials/Forms/Pullback.html#TauCeti.AlgebraicGeometry.differentialFormsPullback)) already exist. Layers 0 and 1 can build on them.
+
+### Roadmap coverage
+
+Layers 0, 1, 2 and 4 are untouched. A search of the index finds no smooth-projective-variety predicate, no plurigenus, Hodge number h^(p,0), geometric genus, irregularity or χ(O_S) in this roadmap's sense, no uniruledness predicate, no pullback of forms along rational maps, and no statement of either headline. Layer 3 is partial. The P¹ polynomial part of §3.2 is done, through the bounds deg c₄ ≤ 4d and deg Δ ≤ 12d. So is the polynomial inequality of §3.6. Still missing are the Jacobian elliptic surface and its fundamental line bundle (§3.1), Weierstrass data on a general curve and the short form, the Weierstrass model, the invariants q, p_g and P_n, Ogg's formula, the pole-order and equality statements for j, and fibrations without a section.
+
+## The frontier
+
+- **Layer 0 definitions** — define `IsSmoothProjectiveVariety`, the plurigenera P_m, h^(p,0), p_g, q and χ(O_S) on top of the existing forms and canonical-bundle API. Nothing in Layers 1, 2 or 4 can be stated without them.
+- **Local j-invariant theory (§3.6)** — prove that the pole order of j at p is at most ord_p Δ, and that deg j = 12d exactly when every singular fibre has type Iₙ. Only the global inequality over k[t] exists. Tate's algorithm and its [`ReductionSymbol`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/TateAlgorithm/Reduction/Symbol.html#TauCeti.ReductionSymbol) are available for the fibre-type side.
+- **Weierstrass data on an arbitrary curve (§3.2)** — the glued local equations with aᵢ local sections of 𝕃^(⊗i), splitting over P¹, and the short form when char k ∉ {2, 3}. The weight-d theory over P¹ is the special case already done.
+- **Pullback of forms along rational maps (§1.1)** — pullback along morphisms exists. What remains is extension across a codimension-two complement, which needs SchemeAndStackFoundations' reflexive extension theorem, and then the injectivity of §1.2.
+- **The second headline (§4.1)** — this needs §3.7's inequalities deg j ≤ 12χ and p_g ≥ χ − 1 over P¹, which rest on the genus-one fibration carrier of NeronModelsAndSemistableAbelianVarietiesPartII. It also needs Layers 1–2 for the non-uniruledness conclusion.
