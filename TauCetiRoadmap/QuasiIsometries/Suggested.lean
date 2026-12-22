@@ -10,9 +10,15 @@ import TauCeti.Topology.MetricSpace.Length
 It states the roadmap's main definitions and headline theorems against the pinned Mathlib and
 Tau Ceti, each theorem with `sorry`; the forms are suggestions.
 
-Stated here: quasi-isometric embeddings, quasi-isometries and quasi-inverses (§§1.1–1.5); chains
-and coarsely geodesic spaces (§2.1); the Cayley graph of a generating family and its distance
-(§3.2); change of generators (§3.3); Lipschitz maps out of a group (§3.4); metrically proper and
+CoarseGeometryOfGroupsDictionary owns quasi-isometries, word metrics, the Cayley-graph distance,
+the change of finite generating families, and metrically proper and cobounded actions. The
+definitions of these notions here are the forms of the README that the theorems below need, with
+constants in `ℝ≥0` and quasi-dense range in place of a coarse inverse; the theorems about them that
+the dictionary states are not repeated.
+
+Stated here: the definitions of quasi-isometric embeddings and quasi-isometries (§§1.1, 1.3–1.5);
+chains and coarsely geodesic spaces (§2.1); change of generators for families of any size with
+uniformly bounded lengths (§3.3); Lipschitz maps out of a group (§3.4); metrically proper and
 cobounded actions, the Milnor–Schwarz lemma and its topological form (§§4.1–4.4); quasi-isometry
 of groups (§5.1); finite-index subgroups and finite kernels (§5.2); `ℤⁿ` in Euclidean space
 (§5.3); free groups of rank at least `2` (§5.4).
@@ -26,19 +32,21 @@ Mathlib's definition `Group.Generators.normedGroup` passed explicitly; that metr
 
 Not stated here: virtual isomorphism (§5.2), which combines the two statements of §5.2 through
 the relation of §5.1; the relation form of §5.3, which the map form stated here gives at once.
-The quasi-isometry group (§1.6), length spaces (§2.2) and quasi-geodesics (§2.3) are specified in
-`README.md` only.
+Completions, products and quasi-dense subspaces (§§1.4–1.5), the quasi-isometry group (§1.6),
+length spaces (§2.2), quasi-geodesics (§2.3), and walks and words in the Cayley graph (§3.2) are
+specified in `README.md` only.
 -/
 
 namespace TauCetiRoadmap.QuasiIsometries
 
 open scoped NNReal Pointwise
 
-variable {X Y Z : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace Z]
+variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
 
 /-! ## Layer 1: quasi-isometries -/
 
-/-- `f` expands distances by at most `L * · + C` (§1.1). -/
+/-- `f` expands distances by at most `L * · + C` (§1.1). For `L ≥ 1` this is an `(L, C)`-coarse
+Lipschitz map of CoarseGeometryOfGroupsDictionary §1.2. -/
 def CoarseLipschitzWith (L C : ℝ≥0) (f : X → Y) : Prop :=
   ∀ x x', dist (f x) (f x') ≤ L * dist x x' + C
 
@@ -46,12 +54,9 @@ def CoarseLipschitzWith (L C : ℝ≥0) (f : X → Y) : Prop :=
 def CoarseAntilipschitzWith (L C : ℝ≥0) (f : X → Y) : Prop :=
   ∀ x x', dist x x' ≤ L * dist (f x) (f x') + C
 
-/-- Two maps into `Y` at bounded distance from each other (§1.2). -/
-def HasFiniteDist {ι : Type*} (f g : ι → Y) : Prop :=
-  ∃ C : ℝ≥0, ∀ i, dist (f i) (g i) ≤ C
-
 /-- A `(c, b)`-quasi-isometric embedding:
-`dist x x' / c - b ≤ dist (f x) (f x') ≤ c * dist x x' + b` (§1.3). -/
+`dist x x' / c - b ≤ dist (f x) (f x') ≤ c * dist x x' + b` (§1.3). For `c ≥ 1` this is that of
+CoarseGeometryOfGroupsDictionary §1.2. -/
 structure IsQuasiIsometricEmbeddingWith (c b : ℝ≥0) (f : X → Y) : Prop where
   coarseLipschitzWith : CoarseLipschitzWith c b f
   /-- The lower bound, written without division. -/
@@ -65,57 +70,16 @@ def IsQuasiIsometricEmbedding (f : X → Y) : Prop :=
 def QuasiDenseRange {ι : Type*} (f : ι → Y) : Prop :=
   ∃ C : ℝ≥0, ∀ y, ∃ i, dist (f i) y ≤ C
 
-/-- A quasi-isometry: a quasi-isometric embedding with quasi-dense range (§1.4). -/
+/-- A quasi-isometry: a quasi-isometric embedding with quasi-dense range (§1.4).
+CoarseGeometryOfGroupsDictionary §1.2 translates between this form and a map with a coarse
+inverse. -/
 structure IsQuasiIsometry (f : X → Y) : Prop where
   isQuasiIsometricEmbedding : IsQuasiIsometricEmbedding f
   quasiDenseRange : QuasiDenseRange f
 
-/-- Two pseudometric spaces are quasi-isometric (§1.5). -/
+/-- Two pseudometric spaces are quasi-isometric (§1.5; CoarseGeometryOfGroupsDictionary §1.2). -/
 def QuasiIsometric (X Y : Type*) [PseudoMetricSpace X] [PseudoMetricSpace Y] : Prop :=
   ∃ f : X → Y, IsQuasiIsometry f
-
-/-- An isometry is a `(1, 0)`-quasi-isometric embedding: a sanity check of the definition of
-§1.3. -/
-theorem _root_.Isometry.isQuasiIsometricEmbeddingWith {f : X → Y} (hf : Isometry f) :
-    IsQuasiIsometricEmbeddingWith 1 0 f := by
-  sorry
-
-/-- A composition of quasi-isometries is a quasi-isometry (§1.4). -/
-theorem IsQuasiIsometry.comp {f : X → Y} {g : Y → Z} (hg : IsQuasiIsometry g)
-    (hf : IsQuasiIsometry f) : IsQuasiIsometry (g ∘ f) := by
-  sorry
-
-/-- A quasi-isometry has a quasi-inverse, which is a quasi-isometry (§1.4). -/
-theorem IsQuasiIsometry.exists_quasiInverse {f : X → Y} (hf : IsQuasiIsometry f) :
-    ∃ g : Y → X, IsQuasiIsometry g ∧ HasFiniteDist (g ∘ f) id ∧ HasFiniteDist (f ∘ g) id := by
-  sorry
-
-/-- A map is a quasi-isometry iff it is a quasi-isometric embedding with a quasi-inverse
-(§1.4). -/
-theorem isQuasiIsometry_iff_exists_quasiInverse {f : X → Y} :
-    IsQuasiIsometry f ↔ IsQuasiIsometricEmbedding f ∧ ∃ g : Y → X,
-      IsQuasiIsometricEmbedding g ∧ HasFiniteDist (g ∘ f) id ∧ HasFiniteDist (f ∘ g) id := by
-  sorry
-
-/-- Coarse Lipschitz maps that are inverse to each other up to finite distance are
-quasi-isometries (§1.4). -/
-theorem CoarseLipschitzWith.isQuasiIsometry {L₁ C₁ L₂ C₂ : ℝ≥0} {f : X → Y} {g : Y → X}
-    (hf : CoarseLipschitzWith L₁ C₁ f) (hg : CoarseLipschitzWith L₂ C₂ g)
-    (hgf : HasFiniteDist (g ∘ f) id) (hfg : HasFiniteDist (f ∘ g) id) : IsQuasiIsometry f := by
-  sorry
-
-/-- Being quasi-isometric is reflexive (§1.5). -/
-theorem QuasiIsometric.refl (X : Type*) [PseudoMetricSpace X] : QuasiIsometric X X := by
-  sorry
-
-/-- Being quasi-isometric is symmetric (§1.5). -/
-theorem QuasiIsometric.symm (h : QuasiIsometric X Y) : QuasiIsometric Y X := by
-  sorry
-
-/-- Being quasi-isometric is transitive (§1.5). -/
-theorem QuasiIsometric.trans (h₁ : QuasiIsometric X Y) (h₂ : QuasiIsometric Y Z) :
-    QuasiIsometric X Z := by
-  sorry
 
 /-! ## Layer 2: coarsely geodesic spaces -/
 
@@ -139,29 +103,15 @@ theorem IsCoarselyGeodesicSpaceWith.coarseLipschitzWith {r L C K : ℝ≥0}
     CoarseLipschitzWith (K * L) (K * C) f := by
   sorry
 
-/-! ## Layer 3: the word metric and the Cayley graph -/
+/-! ## Layer 3: the word metric -/
 
 variable {G ι κ : Type*} [Group G]
 
-/-- The Cayley graph of a generating family: `g` is joined to `g * P.val i` (§3.2). -/
-def cayleySimpleGraph (P : Group.Generators G ι) : SimpleGraph G :=
-  SimpleGraph.mulCayley (Set.range P.val)
-
-/-- The distance in the Cayley graph is the word length of `g⁻¹ * h` (§3.2). -/
-theorem dist_cayleySimpleGraph (P : Group.Generators G ι) (g h : G) :
-    (cayleySimpleGraph P).dist g h = P.wordLength (g⁻¹ * h) := by
-  sorry
-
-/-- Change of generators (§3.3). -/
+/-- Change of generators for families of any size (§3.3): the bound `K` replaces the finiteness
+assumed in CoarseGeometryOfGroupsDictionary §1.4. -/
 theorem wordLength_le_mul_wordLength (P : Group.Generators G ι) (Q : Group.Generators G κ)
     {K : ℕ} (hK : ∀ i, Q.wordLength (P.val i) ≤ K) (g : G) :
     Q.wordLength g ≤ K * P.wordLength g := by
-  sorry
-
-/-- For a finite generating family, the word length of any other family is bounded by a multiple
-of it (§3.3). -/
-theorem exists_wordLength_le_mul_wordLength [Finite ι] (P : Group.Generators G ι)
-    (Q : Group.Generators G κ) : ∃ K : ℕ, ∀ g, Q.wordLength g ≤ K * P.wordLength g := by
   sorry
 
 /-- A map that moves each `g` and `g * P.val i` at most `K` apart is `K`-Lipschitz for the word
@@ -173,12 +123,14 @@ theorem dist_le_mul_wordLength (P : Group.Generators G ι) {φ : G → X} {K : �
 
 /-! ## Layer 4: the Milnor–Schwarz lemma -/
 
-/-- Every bounded set meets only finitely many of its translates (§4.1). -/
+/-- Every bounded set meets only finitely many of its translates (§4.1): the metrically proper
+actions of CoarseGeometryOfGroupsDictionary §2.2, as a class. -/
 class IsMetricallyProperSMul (G X : Type*) [SMul G X] [Bornology X] : Prop where
   finite_setOf_smul_inter_nonempty :
     ∀ s : Set X, Bornology.IsBounded s → {g : G | (g • s ∩ s).Nonempty}.Finite
 
-/-- The translates of some bounded set cover the space (§4.1). -/
+/-- The translates of some bounded set cover the space (§4.1): the cobounded actions of
+CoarseGeometryOfGroupsDictionary §2.1, as a class. -/
 class IsCoboundedSMul (G X : Type*) [SMul G X] [Bornology X] : Prop where
   exists_isBounded_iUnion_smul_eq_univ :
     ∃ s : Set X, Bornology.IsBounded s ∧ ⋃ g : G, g • s = Set.univ
@@ -224,7 +176,8 @@ theorem Group.Generators.isQuasiIsometry_smul_const_of_properlyDiscontinuousSMul
 /-! ## Layer 5: consequences -/
 
 /-- Two groups are quasi-isometric: they have finite generating families whose word metrics,
-those of `Group.Generators.normedGroup`, are quasi-isometric (§5.1). -/
+those of `Group.Generators.normedGroup`, are quasi-isometric (§5.1;
+CoarseGeometryOfGroupsDictionary §1.4). -/
 def Group.QuasiIsometric (G H : Type*) [Group G] [Group H] : Prop :=
   ∃ (k l : ℕ) (P : Group.Generators G (Fin k)) (Q : Group.Generators H (Fin l)),
     @QuasiIsometries.QuasiIsometric G H P.normedGroup.toPseudoMetricSpace
