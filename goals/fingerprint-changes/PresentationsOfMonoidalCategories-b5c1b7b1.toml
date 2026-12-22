@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "PresentationsOfMonoidalCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 34
+digest = "b5c1b7b1304fd587f3ddea367fdcd3f4b5d13e9294c393970e91e69986bb4870"
+note = "The overview's layer guide names the new Layer 7; what the existing sections require is unchanged."
