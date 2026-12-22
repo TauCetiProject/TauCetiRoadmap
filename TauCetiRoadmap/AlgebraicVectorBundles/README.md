@@ -791,8 +791,8 @@ these structures under the affine hypothesis.
   module `ℤ/2`: the tensor product of quasi-coherent sheaves is right exact and not exact.
 - On `Spec k[t]`, the ideal sheaf of `(t)` is a nonzero proper quasi-coherent subobject of the
   unit, so the unit is not simple.
-- On `ℙ¹_k`, `Γ(𝒪(−1)) = 0` and `Γ(𝒪) = k` (Stacks Project, Lemma 30.8.1, Tag 01XS),
-  while `𝒪(1) ⊗ 𝒪(−1) ≅ 𝒪` by the degree-one charts and Lemma 27.10.2 (Tag 01MM).
+- On `ℙ¹_k`, `Γ(𝒪(−1)) = 0` and `Γ(𝒪) = k` (Stacks Project, Lemma 30.8.1, Tag 01XT),
+  while `𝒪(1) ⊗ 𝒪(−1) ≅ 𝒪` by the degree-one charts and Lemma 27.10.2 (Tag 01MS).
   Thus `𝒪(−1)` is nonzero but global sections send it to zero, so global sections are not an
   equivalence; their tensor comparison on `𝒪(1)` and `𝒪(−1)` is the map `0 → k`, so they are
   not strong monoidal on this scheme.

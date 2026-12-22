@@ -8,6 +8,8 @@ import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Class
 import TauCeti.AlgebraicGeometry.RelativeSpec.UniversalProperty
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
+import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Affine
+import TauCeti.AlgebraicGeometry.Modules.Tilde.Monoidal
 
 /-!
 # Algebraic vector bundles: target signatures
@@ -52,11 +54,14 @@ Headline theorems of the roadmap that are not statable at the pins:
 * the recognition of linear schemes as the module schemes over `𝔸¹_X` whose coordinate algebra
   is free in degree one (Layer 4): the grading of the coordinate algebra of an affine scheme over
   `X` induced by an action of the multiplicative monoid `𝔸¹_X`, and the category of such module
-  schemes, are missing;
-* the monoidal structures on the affine equivalences of quasi-coherent, finitely presented and
-  finite locally free sheaves with modules, the localization formula for the tensor comparison,
-  and the monoidal and dual compatibilities of these equivalences (Layer 5): monoidal structures
-  and natural isomorphisms are data.
+  schemes, are missing.
+
+The Layer 5 headline, that the affine equivalence `ModuleCat A ≌ QuasicoherentSheaf (Spec A)` is
+symmetric monoidal with the associated-sheaf comparisons, is stated as the existence of the
+native braided structure with those comparison maps. Its inverse, global sections, is then
+monoidal by `Equivalence.inverseMonoidal`, and the unit and counit are monoidal by Mathlib's
+instance for that structure, so that clause is not restated. The remaining Layer 5 items are
+compatibilities of this structure and are not stated separately.
 -/
 
 namespace TauCetiRoadmap.AlgebraicVectorBundles
@@ -219,5 +224,20 @@ isomorphism. README §4.2. -/
 theorem isIso_unit_app_iff_isAffineHom {X : Scheme.{u}}
     (adj : (qcqsFunctions X).rightOp ⊣ relativeSpecQcqs X) (T : QcqsOver X) :
     IsIso (adj.unit.app T) ↔ IsAffineHom T.hom := sorry
+
+open Functor.LaxMonoidal in
+/-- **The affine tensor equivalence is symmetric monoidal**: for a commutative ring `A`, the
+functor `M ↦ M~` of Mathlib's `AlgebraicGeometry.tildeEquiv A : ModuleCat A ≌
+QuasicoherentSheaf (Spec A)` carries a braided (hence, between symmetric categories, symmetric)
+monoidal structure whose tensor and unit comparisons are, as morphisms of sheaves, Tau Ceti's
+`μ (tilde.functor A) M N : M~ ⊗ N~ → (M ⊗_A N)~` and `ε (tilde.functor A) : 𝒪 → A~` (Stacks
+Project, Tags 01I8 and 01IB). On `Spec ℤ`, tensoring `2 : ℤ → ℤ` with `ℤ/2` gives the zero map of
+`ℤ/2`, so the tensor product is not exact. README §5.1, item 1. -/
+theorem exists_braided_tildeEquiv_functor (A : CommRingCat.{u}) :
+    ∃ h : (AlgebraicGeometry.tildeEquiv (R := A)).functor.Braided,
+      letI := h.toMonoidal
+      (∀ M N, (μ (AlgebraicGeometry.tildeEquiv (R := A)).functor M N).hom =
+        μ (tilde.functor A) M N) ∧
+      (ε (AlgebraicGeometry.tildeEquiv (R := A)).functor).hom = ε (tilde.functor A) := sorry
 
 end TauCetiRoadmap.AlgebraicVectorBundles
