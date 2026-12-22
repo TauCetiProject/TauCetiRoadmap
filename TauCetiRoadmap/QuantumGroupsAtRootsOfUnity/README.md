@@ -1205,9 +1205,21 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
 
 (`char k = 0`, Sawin's bound.) `T(λ)` is non-negligible if and only if `λ ∈ C_ℓ`.
 
-- Route: Andersen 1992; Sawin, Theorem 2. Weights on walls have dimension `0` by 7.3. Every other
-  alcove meeting `X⁺` has a lower wall carrying a dominant weight `λ`, and
-  `T(λ + σγ) ∣ T(λ) ⊗ T(γ)` (Sawin, Lemma 11, for `γ ∈ C_ℓ`).
+- Route: Andersen 1992; Sawin, Theorem 2. Reduce first to simply connected simple factors by 1.7, as
+  in 9.5: for `PGL₂` at `ℓ = 4` no wall carries a weight of `X`. Weights on walls have dimension `0`
+  by 7.3. For a simply connected simple factor, except `E₈` at `ℓ = 30`, every other alcove meeting
+  `X⁺` has a lower wall whose open facet contains `λ + ρ` for some `λ ∈ X⁺`. For each `ν ∈ X⁺` with
+  `ν + ρ` in that alcove, `T(ν) ∣ T(λ) ⊗ T(γ)`, where `γ ∈ X⁺` is the `W`-conjugate of `ν − λ`: this
+  is translation off the wall (7.2, 8.2). Here `γ` need not lie in `C_ℓ` (Sawin's Lemma 11 is for
+  `γ ∈ C_ℓ`, which gives only `γ = 0` when `C_ℓ = {0}`).
+- The exception: for `E₈` at `ℓ = 30` the bound holds and `C_ℓ = {0}`, but the only lower wall of the
+  alcove of `θ + ρ` is `⟨x, θ^∨⟩ = 30`, and it carries no `λ + ρ` with `λ ∈ X⁺`. There
+  `T(ω₁), …, T(ω₇)` (Bourbaki numbering, `θ = ω₈`) are negligible by the route above. In the
+  contravariant form on `Δ(θ)₀` the Gram matrix is, up to units, the quantum Cartan matrix, of
+  determinant `v⁻⁸Φ₆₀(v)`; it has corank one at `q`, so the radical of `Δ(θ)` is `L(0)`. Hence
+  `dim Ext¹(Δ(0), Δ(θ)) = 1`, `T(θ)` has Weyl factors `Δ(θ)` and `Δ(0)`, and
+  `quantumDim T(θ) = −1 + 1 = 0`. For `0 ≠ λ ∈ X⁺`, `T(λ)` is a summand of a tensor product of
+  `T(ωᵢ)`'s, so it is negligible (9.1).
 - Sawin's proofs of Theorem 2 and Lemma 10 use his Corollary 3 for the closure of tilting modules
   under `⊗`. That corollary rests on his Proposition 3, which is false as stated (Layer 4), so here
   tensor closure is taken from 8.2.
@@ -1239,7 +1251,9 @@ objects are the `T(λ)` with `quantumDim T(λ) ≠ 0`, for every `ℓ` and every
   - for `λ ∉ C_ℓ` regular, `T(λ)` is a summand of the translation, onto the orbit of `λ`, of a
     tilting module in a wall block (Andersen 1992, §5, the argument cited in the proof of
     Andersen's Theorem 3.3); translation is `pr ∘ (− ⊗ Δ(ν))` on tilting modules (7.2, 8.2), and
-    negligible modules form a thick tensor ideal (9.1), so `T(λ)` is negligible.
+    negligible modules form a thick tensor ideal (9.1), so `T(λ)` is negligible. This is applied
+    after the reduction to simply connected simple factors; for `E₈` at `ℓ = 30` use the argument
+    for that exception above, which holds over every field.
   Andersen states the alcove for simple `𝔤` according to the parity of `ord(q)`; the alcove here is
   the `C_ℓ` of 0.3, which agrees with it for odd `ord(q)` (prime to `3` in type `G₂`), and every
   root datum reduces to simply connected simple factors by 1.7, factor by factor as in 9.5. The
