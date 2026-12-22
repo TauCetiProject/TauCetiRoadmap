@@ -1,0 +1,9 @@
+# aided by Claude Opus 5.6
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.5"
+from_fp = "051c82485213"
+to_fp = "2aaf94d651b6"
+fp_rule = 1
+kind = "strengthened"
+note = "New section, the quasi-minuscule tensor rule. The earlier fingerprint belongs to a supplier-contract bullet about TemperleyLieb 3.5, which is unchanged."
