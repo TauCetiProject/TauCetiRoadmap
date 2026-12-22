@@ -34,15 +34,17 @@ the density of an invariant tensor on an arc, and the formula for the path entri
 endomorphism.
 
 The roadmap builds on [CategoricalOperatorAlgebras](../CategoricalOperatorAlgebras/README.md), which
-supplies unitary multitensor categories with their balanced duals.
+supplies unitary multitensor categories with their balanced duals, and on
+[MultitensorFusionGraphs](../MultitensorFusionGraphs/README.md), which supplies the multiplicities, fusion
+matrices and fusion graphs of semisimple multitensor categories without a unitary structure.
 [TemperleyLieb](../TemperleyLieb/README.md) and
 [TemperleyLiebOperatorAlgebras](../TemperleyLiebOperatorAlgebras/README.md) supply the universal
 property of the Temperley–Lieb category and its unitary fusion rules.
 [Subfactors](../Subfactors/README.md) supplies the standard invariant and the principal graphs of an
 inclusion, which the last layer identifies with the ones here.
 
-Layer 1 treats multiplicities, the unnormalised trace and bending. Layer 2 introduces the generator,
-its alternating words, the two graphs and their fusion matrices. Layer 3 treats the Jones–Wenzl
+Layer 1 treats orthogonal decompositions, the unnormalised trace and bending. Layer 2 introduces the
+generator, its alternating words and the two graphs. Layer 3 treats the Jones–Wenzl
 objects, the first discrepancy and the return formula. Layer 4 builds path bases and proves the
 marginal theorem with its consequences; it uses Layers 1 and 2 and, for one consequence, Layer 3.
 Layer 5 instantiates the theory from subfactors and planar algebras.
@@ -93,53 +95,39 @@ Layer 5 instantiates the theory from subfactors and planar algebras.
 
 ## Layer 1: multiplicities, trace and bending
 
-### 1.1 Homogeneous objects and multiplicities
+### 1.1 Orthogonal decompositions
 
-Develop the type decomposition of the Conventions: the orthogonal decomposition of every object into
-homogeneous parts, the vanishing of `Hom(a, b)` between homogeneous objects of different types, the
-vanishing of incompatible products, and `ā` of type `(j, i)` when a has type `(i, j)` (the component
-subcategories of a multitensor category: Etingof–Gelaki–Nikshych–Ostrik, Remark 4.3.4, p. 69). For
-homogeneous nonzero a and b with matching inner unit, prove `ab ≠ 0`; route: `ā a` contains `1_j`
-through `R_ā`, so `ā(ab) ≅ (ā a)b` contains `b ≠ 0`.
+Prove that the category underlying C is a semisimple multitensor category over ℂ in the sense of
+MultitensorFusionGraphs, and that the conjugate ā is isomorphic to the right dual `a*` used there. So the types
+of objects, the rules for products and all statements there about multiplicities, fusion matrices and
+fusion graphs hold in C, with ā for `a*`. In particular, for homogeneous nonzero a and b with matching inner
+unit `ab ≠ 0`; for all objects `[ab : c] = [a : c b̄] = [b : ā c]` and `[ā : b̄] = [a : b] = [b : a]`; and for a
+simple of type `(i, j)`, `1_i` has multiplicity one in `a ā`, and `1_j` in `ā a`. This section adds the
+compatibility with the dagger.
 
-For every object a, construct a finite family of simple objects z, pairwise non-isomorphic, and
-isometries `v_(z,i) : z → a`, `1 ≤ i ≤ [a : z]`, with
+Prove that the decomposition of an object into its homogeneous parts is orthogonal. For every object a,
+construct a finite family of simple objects z, pairwise non-isomorphic, and isometries
+`v_(z,i) : z → a`, `1 ≤ i ≤ [a : z]`, with
 
 `v_(z,i)* v_(w,j) = 0` unless `(z,i) = (w,j)`, and `Σ_(z,i) v_(z,i) v_(z,i)* = 1_a`.
 
 Prove that the `v_(z,i)` for fixed z form an orthonormal basis of `Hom(z, a)` for the scalar inner
-product, and that every orthonormal basis arises this way. Being semisimple, C is abelian, and for
-simple z the number `[a : z]` is the multiplicity of the class of z in a:
-`TauCeti.finrank_hom_simple_eq_simpleMultiplicities`. That `[a : z]` depends only on the isomorphism
-classes and is additive in each variable is `TauCeti.simpleMultiplicities_eq_of_iso`,
-`TauCeti.simpleMultiplicities_biprod`, `TauCeti.finrank_hom_biprod` and `TauCeti.finrank_homTo_biprod`.
-Frobenius reciprocity on each side, `[ab : c] = [a : c b̄] = [b : ā c]` for all a, b, c, is the count
-of dimensions across the linear isomorphisms `TauCeti.tensorRightHomLinearEquiv` and
-`TauCeti.tensorLeftHomLinearEquiv` for the duals of CategoricalOperatorAlgebras CA2a (Longo–Roberts,
-Lemma 2.1). Prove the following.
+product, and that every orthonormal basis arises this way. Prove that `T ↦ (v_(z,i)* T v_(z,j))_(i,j)` is an
+isomorphism of *-algebras `End(a) ≅ ∏_z M_([a:z])(ℂ)`.
 
-- `dim Hom(b, a) = Σ_z [a : z][b : z] = [b : a]`, a finite sum over simple classes.
-- `End(a) ≅ ∏_z M_([a:z])(ℂ)` as a *-algebra, through `T ↦ (v_(z,i)* T v_(z,j))_(i,j)`. In
-  particular a is simple exactly when `dim End(a) = 1`.
-- Duality: `[ā : z̄] = [a : z]`.
-- For a simple a of type `(i, j)`, `1_i` has multiplicity one in `a ā`, and `1_j` in `ā a`; route:
-  `Hom(1_i, a ā) ≅ End(a)` by reciprocity (Longo–Roberts, the remark after Lemma 2.1).
+The decomposition by isometries and these statements are this roadmap's, from semisimplicity; the
+comparison of ā with `a*` is the uniqueness of duals. In a C*-tensor category reciprocity and duality of
+multiplicities are Longo–Roberts, Lemmas 2.1 and 2.3.
 
-The decomposition by isometries and these statements are this roadmap's, from semisimplicity and the
-reciprocity above; duality uses the antilinear conjugation of morphisms (Longo–Roberts, Lemma 2.3).
-
-*Needs:* CategoricalOperatorAlgebras §§CA1a, CA2a; Tau Ceti `TauCeti.simpleMultiplicities`,
-`TauCeti.SimpleClasses`, `TauCeti.HasUnitarySplittings`,
-`TauCeti.finrank_hom_simple_eq_simpleMultiplicities`, `TauCeti.simpleMultiplicities_eq_of_iso`,
-`TauCeti.simpleMultiplicities_biprod`, `TauCeti.finrank_hom_biprod`, `TauCeti.finrank_homTo_biprod`,
-`TauCeti.tensorRightHomLinearEquiv`, `TauCeti.tensorLeftHomLinearEquiv`.
+*Needs:* CategoricalOperatorAlgebras §§CA1a, CA2a; MultitensorFusionGraphs §§1.1–1.3; Tau Ceti
+`TauCeti.HasUnitarySplittings`, `TauCeti.IsFiniteSemisimpleCategory`.
 
 **Checks.**
 
-- For the category of the finite-dimensional Hilbert spaces, `[ℂ³ : ℂ] = 3` and
-  `dim Hom(ℂ², ℂ³) = 6 = 3·2`.
+- For the category of the finite-dimensional Hilbert spaces, `[ℂ³ : ℂ] = 3`, and an orthonormal basis of
+  `Hom(ℂ, ℂ³)` for the scalar inner product is an orthonormal basis of `ℂ³`.
 - In the 2-by-2 matrix category `End†(Hilb_fd ⊕ Hilb_fd)`, the off-diagonal simple object `e_12` has
-  `e_12 e_12 = 0` and `e_12 e_21 ≅ 1_1`, so a product of simple objects can vanish.
+  `e_12 e_12 = 0` and `e_12 ē_12 ≅ 1_1`, where `ē_12 ≅ e_21`.
 
 ### 1.2 The unnormalised trace and its inner product
 
@@ -217,7 +205,7 @@ conjugate equations of the Conventions with `R̄_a = R_ā`.
 
 ### Dependencies
 
-CategoricalOperatorAlgebras §§CA1a and CA2a. No other layer of this roadmap.
+CategoricalOperatorAlgebras §§CA1a and CA2a; MultitensorFusionGraphs Layer 1. No other layer of this roadmap.
 
 ## Layer 2: the generator and its two graphs
 
@@ -249,40 +237,32 @@ with `E = 1_ε` it is `1_ε Y^(⊗j)`.
   dimension ratio `t ≠ 1` the two values are different and there is no single loop value.
 - `X ⊗ X = 0`, while `Y ⊗ Y ≅ X X̄ ⊕ X̄ X`.
 
-### 2.2 The two rooted graphs
+### 2.2 The two principal graphs
 
-Fix a sign σ, the source. Let `V_σ` be the set of classes of simple objects occurring in some
-`W_(σ,j)`. Define the graph `Γ_σ` with vertex set `V_σ`, root `1_σ`, and `[x Y : y]` edges from x to y;
-for x of target τ this number is `[x X_τ : y]`. The graphs `Γ_+` and `Γ_−` are the principal and dual
-principal graphs. Prove the following.
+Fix a sign σ, the source. Define `Γ_σ` as the fusion graph of `Y = X ⊕ X̄` seen from `1_σ`: in the notation of
+MultitensorFusionGraphs §3.2 it is `Γ(Y, 1_σ)`, with vertex set `V_σ = V(Y, 1_σ)` and root `1_σ`. The graphs `Γ_+` and
+`Γ_−` are the principal and dual principal graphs. Since Y is self-dual and is the sum of an off-diagonal object and
+its dual, MultitensorFusionGraphs §§3.1–3.3 apply. Translate them to the words of 2.1 as follows.
 
-- The number of edges from x to y equals the number from y to x, and edges join vertices of
-  different target. So `Γ_σ` is an undirected bipartite multigraph, the parity of x being even when
-  its target is σ.
-- `Γ_σ` is connected, every vertex has finitely many edges, and `V_σ` is countable.
-- `[W_(σ,j) : x]` is the number of paths of length j from the root to x, parallel edges being
-  distinguished.
-- The distance from the root to x, called its depth, is the least j with `[W_(σ,j) : x] ≠ 0`. At that j
-  the multiplicity counts geodesics. If x occurs in `W_(σ,j)`, it occurs in `W_(σ,j+2)`.
-- If x lies in `V_σ` and z is a simple constituent of a word with source the target of x, every simple
-  constituent of xz lies in `V_σ`.
-- Conjugation is a depth-preserving bijection from the odd vertices of `Γ_σ` to those of `Γ_(−σ)`, and
-  a depth-preserving involution of the even vertices of each graph.
-- The following are equivalent: `V_+` is finite; `V_−` is finite; the depths of the vertices of `Γ_+` are
-  bounded; those of `Γ_−` are bounded. The generator then has finite depth, and the maximal depths of
-  the two graphs differ by at most one.
+- `V_σ` is the set of classes of simple objects occurring in some `W_(σ,j)`. For x of target τ the number of edges
+  from x to y is `[x X_τ : y]`. `Γ_σ` is a connected, locally finite, countable, undirected bipartite multigraph, the
+  parity of x being even when its target is σ.
+- `[W_(σ,j) : x]` is the number of paths of length j from the root to x, parallel edges being distinguished. The depth
+  of x is the least j for which it is nonzero, and at that j it counts the geodesics.
+- If x lies in `V_σ` and z is a simple constituent of a word with source the target of x, every simple constituent
+  of xz lies in `V_σ`.
+- Conjugation is a depth-preserving bijection from the odd vertices of `Γ_σ` to those of `Γ_(−σ)`, and a
+  depth-preserving involution of the even vertices of each graph.
+- `V_+` is finite exactly when `V_−` is, and exactly when the depths in either graph are bounded. The generator then
+  has finite depth, and the maximal depths of the two graphs differ by at most one, since `1_+ Y 1_− = X ≠ 0`.
 
 For a subfactor planar algebra these are the principal graphs whose loops index bases of the box
 spaces, and the odd vertices of the two graphs are matched by the contragredient map (Jones, Planar
 algebras I, Theorem 3.1.3; Jones, Quadratic tangles, §2.6, facts (iii), (iv) and (vi);
-Morrison–Penneys–Peters–Snyder, §2.2, the duality of a graph pair). Here the graphs are built in C
-with no finiteness assumed, and the statements are this roadmap's. Routes: the edge symmetry is
-Frobenius reciprocity (1.1; Longo–Roberts, Lemma 2.1) for the self-dual Y; the path count follows from
-1.1 by induction on j; the matching of odd vertices is conjugation (1.1), and the bound on the maximal
-depths follows from it, since every even vertex other than the root is adjacent to an odd vertex one
-step nearer the root.
+Morrison–Penneys–Peters–Snyder, §2.2, the duality of a graph pair). The translation is this roadmap's, through the
+unitary `1_σ Y^(⊗j) ≅ W_(σ,j)` of 2.1.
 
-*Needs:* §§1.1, 2.1.
+*Needs:* §§1.1, 2.1; MultitensorFusionGraphs §§3.1–3.3.
 
 **Checks.**
 
@@ -293,34 +273,28 @@ step nearer the root.
 - In the same example `[W_(−,2) : ρ] = 2` for the 2-dimensional ρ: two geodesics, through the two
   parallel edges.
 
-### 2.3 Fusion matrices
+### 2.3 Adjacency, dimensions and left multiplication
 
-For an object z define `N_z(x, y) = [xz : y]` for `x, y ∈ V_σ`. For z a finite sum of constituents of
-alternating words, prove that rows and columns have finite support, and prove the following identities,
-in which every matrix product is a finite sum in each entry.
+For a finite sum z of constituents of alternating words let `N_z` be the restriction to `V_σ` of the right fusion matrix
+`R_z` of MultitensorFusionGraphs §2.1, so `N_z(x, y) = [xz : y]`. The algebra of these matrices is
+MultitensorFusionGraphs §§2.2 and 3.3: `N_a N_b = N_(ab)`, `N_(a⊕b) = N_a + N_b` and `N_z̄ = N_zᵀ`. Prove what the generator
+and the dimensions of 1.2 add.
 
-- `N_(a⊕b) = N_a + N_b`, `N_z^T = N_z̄`, and `N_a N_b = N_(ab) = Σ_z [ab : z] N_z`.
-- `N_𝟙 = 1`, and `N_(1_ε)` is the diagonal projection onto the vertices of target ε.
 - `G = N_Y = N_(X_+) + N_(X_−)` is the adjacency matrix of `Γ_σ`. It is symmetric.
-- `Σ_y G(x, y) d_y = δ d_x`, and `Σ_y N_z(x, y) d_y = d_x d_z` for z homogeneous with source the target
-  of x. Both sums are finite.
-
-**Left multiplication.** For `A = X_σ X̄_σ` and an odd vertex b of `Γ_σ`, prove that Ab is a sum of odd
-vertices of `Γ_σ` and that for every odd c
-
-`[Ab : c] = [b̄ A : c̄] = Σ_w G′(b̄, w) G′(w, c̄)`,
-
-where G′ is the adjacency matrix of `Γ_(−σ)`. So left multiplication by A on the odd vertices of one
-graph is two-step right adjacency on the other. More generally, prove `[zb : c] = [b̄ z̄ : c̄]` for every z
-of type `(σ, σ)`. No isomorphism between the two graphs is assumed.
+- The dimension d of 1.2 is a dimension function in the sense of MultitensorFusionGraphs §2.3, with values in the
+  non-negative reals and `d_z̄ = d_z`. So `Σ_y N_z(x, y) d_y = d_x d_z` for z homogeneous with source the target of x, and
+  `Σ_y G(x, y) d_y = δ d_x`.
+- **Left multiplication.** For `A = X_σ X̄_σ` and odd vertices b and c of `Γ_σ`,
+  `[Ab : c] = [b̄ A : c̄] = Σ_w G′(b̄, w) G′(w, c̄)`, where G′ is the adjacency matrix of `Γ_(−σ)`. So left
+  multiplication by A on the odd vertices of one graph is two-step right adjacency on the other. No isomorphism
+  between the two graphs is assumed.
 
 The eigenvector relation is the dimension function of a graph pair, normalised at the root
 (Morrison–Penneys–Peters–Snyder, Definition 2.2; Jones, Quadratic tangles, §2.6(vii)). Here the
-statements of this section are this roadmap's. Routes: the matrix identities are 1.1 applied entry by
-entry; the eigenvector relation is `d_(xz) = d_x d_z` from 1.2; for left multiplication, conjugation (1.1)
-gives `[Ab : c] = [b̄ Ā : c̄]` with `Ā ≅ A`, and `b̄ A = b̄ X_σ X̄_σ` is read letter by letter on `Γ_(−σ)`.
+statements of this section are this roadmap's. Route for left multiplication: MultitensorFusionGraphs §3.3 gives
+`[Ab : c] = [b̄ Ā : c̄]`, with `Ā ≅ A`, and `b̄ A = b̄ X_σ X̄_σ` is read letter by letter on `Γ_(−σ)`.
 
-*Needs:* §§1.2, 2.1–2.2.
+*Needs:* §§1.2, 2.1–2.2; MultitensorFusionGraphs §§2.1–2.3, 3.3.
 
 **Checks.**
 
@@ -330,7 +304,7 @@ gives `[Ab : c] = [b̄ Ā : c̄]` with `Ā ≅ A`, and `b̄ A = b̄ X_σ X̄_σ`
 
 ### Dependencies
 
-Layer 1.
+Layer 1; MultitensorFusionGraphs Layers 2 and 3.
 
 ## Layer 3: Jones–Wenzl objects and the first discrepancy
 
@@ -770,10 +744,10 @@ Layers 1 to 3; Subfactors Layers 2, 3, 5 and 6; CategoricalOperatorAlgebras §§
 
 This roadmap owns:
 
-- multiplicities, the unnormalised trace, partial traces and bending isometries for unitary multitensor
-  categories (Layer 1);
-- shaded generators in such categories, their two graphs and the fusion matrices on them, at finite and
-  infinite depth (Layer 2);
+- orthogonal decompositions, the unnormalised trace, partial traces and bending isometries for unitary
+  multitensor categories (Layer 1);
+- shaded generators in such categories, their words and their two principal graphs, at finite and infinite
+  depth (Layer 2);
 - the Jones–Wenzl objects in a category with a shaded generator, the first discrepancy and the return
   formula (Layer 3);
 - edge and path bases in unitary multitensor categories, and the marginal, rotation, density and
@@ -782,6 +756,8 @@ This roadmap owns:
 
 It leaves the following to named roadmaps.
 
+- The component categories, multiplicities, fusion matrices and fusion graphs of semisimple multitensor
+  categories, with no unitary structure and for arbitrary objects, belong to MultitensorFusionGraphs.
 - C*-tensor categories, balanced duals, the equal-weight functional on the unit and the planar algebra
   correspondence belong to CategoricalOperatorAlgebras.
 - The Temperley–Lieb category, its universal property and the Jones–Wenzl projections as elements of the
@@ -812,12 +788,8 @@ for principal graphs.
 
 - Dagger and C*-categories: `TauCeti.DaggerCategory`, `TauCeti.DaggerMonoidalCategory`,
   `TauCeti.CStarCategory`, `TauCeti.HasUnitarySplittings`, `TauCeti.IsSignedCup`.
-- Semisimple categories, for the abelian structure of the semisimple category C: `TauCeti.SimpleClasses`,
-  `TauCeti.simpleMultiplicities`, `TauCeti.finrank_hom_simple_eq_simpleMultiplicities`,
-  `TauCeti.simpleMultiplicities_eq_of_iso`, `TauCeti.simpleMultiplicities_biprod`; and, for the
-  finite-dimensional morphism spaces of C, `TauCeti.finrank_hom_biprod`, `TauCeti.finrank_homTo_biprod`.
-- Frobenius reciprocity as linear isomorphisms: `TauCeti.tensorRightHomLinearEquiv`,
-  `TauCeti.tensorLeftHomLinearEquiv`.
+- Semisimple categories, for the abelian structure of the semisimple category C:
+  `TauCeti.IsFiniteSemisimpleCategory`.
 - Traces: `TauCeti.leftTrace`, `TauCeti.rightTrace`, and their partial-trace decompositions
   `TauCeti.leftTrace_tensorObj`, `TauCeti.rightTrace_tensorObj` for a `TauCeti.PivotalCategory`.
 - Temperley–Lieb: `TauCeti.TemperleyLieb.jonesWenzl` with its characterisation, `TauCeti.qInt`.
@@ -829,6 +801,12 @@ for principal graphs.
 - CA2a: unitary multitensor categories, balanced solutions of the conjugate equations, and the equality of
   the left and right traces under the equal-weight functional.
 - CA2b: the category and generator of a shaded planar algebra, for 5.2.
+
+### From MultitensorFusionGraphs
+
+- 1.1–1.3: component categories, nonzero products, and additivity, reciprocity and duality of multiplicities.
+- 2.1–2.3: fusion matrices of arbitrary objects, their algebra, and dimension functions.
+- 3.1–3.3: fusion graphs, path counts, the graph seen from a vertex, and its duality and depth for a self-dual object.
 
 ### From TemperleyLieb and TemperleyLiebOperatorAlgebras
 
@@ -848,8 +826,6 @@ for principal graphs.
   whose numbering is cited. Standard solutions, dimension and trace.
 - D. Penneys, *Unitary dual functors for unitary multitensor categories*, Higher Structures 4 (2020), 22–56;
   arXiv:1808.00323, whose numbering is cited.
-- P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, Mathematical Surveys and Monographs
-  205, American Mathematical Society, 2015. Component subcategories of a multitensor category.
 - V. F. R. Jones, *Planar algebras I*, arXiv:math/9909027.
 - V. F. R. Jones, *The annular structure of subfactors*, in Essays on geometry and related topics, Monogr.
   Enseign. Math. 38 (2001), 401–463; arXiv:math/0105071, whose numbering is cited. New elements killed by
