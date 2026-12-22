@@ -1,0 +1,7 @@
+[[section]]
+key = "TemperleyLieb.8.3"
+from_fp = "6ec3151f0bdf"
+to_fp = "1332f675df04"
+fp_rule = 1
+kind = "strengthened"
+note = "State the double braiding of the twisted braiding, which decides when it is symmetric; the old text said it never is, which fails for z = 1."
