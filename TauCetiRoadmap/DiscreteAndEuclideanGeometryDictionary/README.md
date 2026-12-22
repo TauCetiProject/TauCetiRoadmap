@@ -647,8 +647,9 @@ A set P ⊆ ℝᵈ, with points written in coordinates as in LatticePackingsAndP
 affinely Voronoi if α(P) = `voronoiCell A` for some positive definite d × d matrix A (Mathlib
 `Matrix.PosDef`) and some affine bijection α of ℝᵈ (Mathlib `AffineEquiv`). Voronoi's conjecture,
 that every parallelohedron is affinely Voronoi, is not part of the definition (Gar25, §1, p. 3,
-where a parallelohedron is affinely Voronoi when it is an affine image of the Dirichlet–Voronoi cell
-of a lattice).
+which states the conjecture with the Dirichlet–Voronoi cell of a lattice and says that a
+parallelohedron with this property satisfies the Voronoi conjecture; the name affinely Voronoi is
+this roadmap's).
 
 *Needs:* §3.2; LatticePackingsAndPerfectForms §3.1; Mathlib `Matrix.PosDef`, `AffineEquiv`,
 `IsZLattice`.
