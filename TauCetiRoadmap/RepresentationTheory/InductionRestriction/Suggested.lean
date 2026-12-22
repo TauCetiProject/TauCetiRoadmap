@@ -1,5 +1,7 @@
 import Mathlib
 import TauCeti.RepresentationTheory.Invariants
+import TauCeti.RepresentationTheory.Semisimple.Restriction
+import TauCeti.RepresentationTheory.RelativeNorm
 import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
 import TauCeti.RepresentationTheory.Induction.Clifford.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Equivalence
@@ -27,10 +29,9 @@ The headline theorems are those of the README's overview:
   (`FDRep.cliffordMultiplicityFunctor_map_bijective`); the statement here,
   `exists_cliffordMultiplicityFunctor_obj_iso`, is that every finite-dimensional module is in its
   essential image;
-* finite-index semisimplicity transfer (README §5.4): ascent over any field with invertible
-  subgroup index, finite-dimensional restriction with invertible normal-core relative index,
-  and their characteristic-zero equivalence. The native normal-core and Clifford examples at
-  the end of the file exhibit the supplied inputs; the three target statements are admitted.
+* the supplied relative Maschke theorem, normal-core restriction and relative norm
+  (README §5.4), recorded by `#check` references. Their characteristic-zero equivalence is a
+  direct consequence; the normalized intertwining-map interface is specified in the README.
 
 The compatibility of that description with restriction and induction between intermediate
 subgroups `N ≤ T' ≤ T` (README §7.8) is not stated: the pins define the multiplicity functor only
@@ -151,46 +152,17 @@ theorem clifford_correspondence {k : Type u} {G : Type u} [Field k] [Group G]
         Nonempty (TauCeti.indFDRep U ≅ TauCeti.indFDRep U') → Nonempty (U ≅ U')) := by
   sorry
 
-section FiniteIndexSemisimplicity
+/-! ## Layer 5.4: supplied finite-index semisimplicity and relative norm -/
 
-variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
-
-/-- Mathlib already supplies finite index of the normal core. -/
-example (H : Subgroup G) [H.FiniteIndex] : H.normalCore.FiniteIndex := inferInstance
-
-/-- Tau Ceti already supplies the simple finite-dimensional normal-restriction input. -/
-example (ρ : Representation k G V) (N : Subgroup G) [N.Normal]
-    [ρ.IsIrreducible] [FiniteDimensional k V] :
-    Representation.IsSemisimpleRepresentation (ρ.comp N.subtype) :=
-  Representation.isSemisimpleRepresentation_comp_subtype_of_isIrreducible ρ
-
-/-- README §5.4: average a retraction over left cosets. Neither G nor V need be finite. -/
-theorem semisimple_of_finite_index_restriction
-    (ρ : Representation k G V) (H : Subgroup G) [H.FiniteIndex]
-    (hindex : IsUnit (H.index : k))
-    (hres : Representation.IsSemisimpleRepresentation (ρ.comp H.subtype)) :
-    Representation.IsSemisimpleRepresentation ρ := by
-  sorry
-
-/-- README §5.4: normal restriction followed by ascent from the core inside H.
-Invertibility of [G:H] alone does not suffice for this direction. -/
-theorem semisimple_restriction_of_normalCore_index
-    (ρ : Representation k G V) (H : Subgroup G) [H.FiniteIndex]
-    [FiniteDimensional k V]
-    (hcore : IsUnit (H.normalCore.relIndex H : k))
-    (hρ : Representation.IsSemisimpleRepresentation ρ) :
-    Representation.IsSemisimpleRepresentation (ρ.comp H.subtype) := by
-  sorry
-
-/-- README §5.4: in characteristic zero both finite indices are invertible. -/
-theorem semisimple_iff_finite_index_restriction [CharZero k]
-    (ρ : Representation k G V) (H : Subgroup G) [H.FiniteIndex]
-    [FiniteDimensional k V] :
-    Representation.IsSemisimpleRepresentation ρ ↔
-      Representation.IsSemisimpleRepresentation (ρ.comp H.subtype) := by
-  sorry
-
-end FiniteIndexSemisimplicity
+#check Subgroup.finiteIndex_normalCore
+#check Representation.isSemisimpleRepresentation_of_comp_subtype
+#check Representation.isSemisimpleRepresentation_comp_subtype
+#check Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le
+#check Representation.relNorm
+#check Representation.relNormInvariants
+#check Representation.relNorm_linHom_apply_comm
+#check Representation.relNorm_apply_of_forall_apply_eq
+#check Representation.isProj_inv_index_smul_relNorm_linHom
 
 end TauCetiRoadmap.RepresentationTheory.InductionRestriction
 
@@ -352,17 +324,16 @@ theorem cliffordObstruction_eq_zero_iff {N : Subgroup G} [N.Normal]
   sorry
 
 /-- Over an algebraically closed field the scalar obstruction is Tau Ceti's
-`TauCeti.cliffordObstruction`. -/
+`TauCeti.cliffordObstruction`. The binder `[Nontrivial V]`, which `Simple V` implies
+(`FDRep.isIrreducible_of_simple`), is the hypothesis Tau Ceti's definition carries. -/
 theorem cliffordObstruction_eq_native [IsAlgClosed k] {N : Subgroup G} [N.Normal]
-    (V : FDRep k N) [Simple V]
+    (V : FDRep k N) [Simple V] [Nontrivial V]
     (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
-    letI : Nontrivial V := (FDRep.isIrreducible_of_simple V).nontrivial
     cliffordObstruction V hScalar =
-      TauCeti.cliffordObstruction V (fun f => (hScalar f).imp fun c hc => hc.symm) := by
-  letI : Nontrivial V := (FDRep.isIrreducible_of_simple V).nontrivial
+      TauCeti.cliffordObstruction V (fun f => (hScalar f).imp fun _ hc => hc.symm) := by
   unfold cliffordObstruction
   exact TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction
-    (fun f => (hScalar f).imp fun c hc => hc.symm)
+    (fun f => (hScalar f).imp fun _ hc => hc.symm)
     (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec
 
 end Projective

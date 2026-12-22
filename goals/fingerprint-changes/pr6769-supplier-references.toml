@@ -1,0 +1,15 @@
+[[section]]
+key = "InductionRestriction.5.2"
+from_fp = "b846fdbee030"
+to_fp = "54ee18d4e15d"
+fp_rule = 1
+kind = "editorial"
+note = "Correct supplier names and reuse the existing translation action; the required statements and hypotheses are unchanged."
+
+[[section]]
+key = "InductionRestriction.5.3"
+from_fp = "fe8d6bb99450"
+to_fp = "f4f2e0941733"
+fp_rule = 1
+kind = "editorial"
+note = "Correct supplier names and reuse the existing translation action; the required statements and hypotheses are unchanged."

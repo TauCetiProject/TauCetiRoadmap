@@ -30,11 +30,6 @@ The headline theorems are these.
   algebra, a crossed system of T/N on D governs the extension, and the representations of T whose
   restriction to N is a sum of copies of V are the modules over its crossed-product algebra.
 
-- *Semisimplicity through finite-index subgroups.* For an arbitrary group G and a subgroup H of
-  finite index invertible in k, semisimplicity of the restriction to H implies semisimplicity over
-  G, without a dimension hypothesis. Over a field of characteristic zero, a finite-dimensional
-  representation of G is semisimple exactly when its restriction to H is semisimple.
-
 Mathlib supplies the categorical spine (induction, restriction, coinduction, both adjunctions,
 characters, group cohomology, group extensions), and Tau Ceti's induction, Clifford and
 projective-representation library supplies the theorems the targets generalize and most inputs of
@@ -51,11 +46,11 @@ nonconjugate almost-conjugate pair in S₁₆ (Layer 2.2). Layer 3 is Mackey's f
 isomorphism of representations and a finite biproduct (Layer 3a) and as a character identity
 (Layer 3b). Layer 4 is the Hom-space decomposition, intertwining numbers and Mackey's
 irreducibility criterion, with a simple induced representation over ℝ for which the criterion's
-disjointness condition fails. Layer 5 is Clifford theory over every field and semisimplicity
-transfer through finite-index subgroups; Layer 6 the
-virtual-character ring, the induction theorems of Artin and Brauer and the lattice over a field of
-characteristic zero; Layer 7 universal central extensions, projective representations, Schur
-multipliers, the scalar Clifford obstruction and division crossed systems.
+disjointness condition fails. Layer 5 is Clifford theory over every field; Layer 6 the
+virtual-character ring, the induction theorems of Artin and Brauer, the lattice over a field of
+characteristic zero and Brauer's theorem in degree zero; Layer 7 universal central extensions,
+projective representations, Schur multipliers, the scalar Clifford obstruction and division
+crossed systems.
 
 ## Conventions
 
@@ -71,9 +66,7 @@ multipliers, the scalar Clifford obstruction and division crossed systems.
    commutative ring `k`. (ii) Statements about traces and characters are over a field; the
    induced character is a sum over coset representatives with no division by `|S|`, and the
    averaged form carries `IsUnit (Nat.card S : k)`. (iii) Normalized pairings and semisimplicity
-   arguments for finite G carry `hG : IsUnit (Nat.card G : k)`. Section 5.4 uses the subgroup index,
-   rather than the order of an infinite group, and states the two directions separately;
-   criteria that need endomorphisms of simple
+   arguments carry `hG : IsUnit (Nat.card G : k)`; criteria that need endomorphisms of simple
    objects to be scalars carry that hypothesis explicitly (item 7).
 3. **Spine and mirror.** Representations are Mathlib's `Rep k G`; characters are traces on
    `FDRep k G` (`FDRep.character`). Finite-dimensional induction from a subgroup of finite index is
@@ -251,7 +244,7 @@ indexed by the right cosets of `S`, and, through `Sg ↦ g⁻¹S`, the free left
 with value `a` corrected by the right-coset factor of `g`, and `x : G` moves the value at a coset
 `q` to the coset `x q`, corrected by an element of `S`. The two carriers are not definitionally
 equal.
-*In Tau Ceti:* `TauCeti.Rep.finiteDimensional_ind`, `TauCeti.Rep.finrank_ind`, `TauCeti.Rep.indSubtypeEquivPi`, `Rep.indLeftCosetCoinvariantEquiv`, `Rep.indLeftCosetCoinvariantEquiv_mk`, `Rep.indLeftCosetCoinvariantEquiv_ρ_apply`, `TauCeti.indFDRep`, `TauCeti.indFDRepFunctor`, `TauCeti.indFDRepForgetEquiv`, `TauCeti.indFDRepForgetIso`, `TauCeti.indFDRepForgetNatIso`, `TauCeti.finrank_indFDRep`.
+*In Tau Ceti:* `TauCeti.Rep.finiteDimensional_ind`, `Representation.finrank_indV`, `Representation.indVEquivPi`, `Rep.indLeftCosetCoinvariantEquiv`, `Rep.indLeftCosetCoinvariantEquiv_mk`, `Rep.indLeftCosetCoinvariantEquiv_ρ_apply`, `TauCeti.indFDRep`, `TauCeti.indFDRepFunctor`, `TauCeti.indFDRepForgetEquiv`, `TauCeti.indFDRepForgetIso`, `TauCeti.indFDRepForgetNatIso`, `TauCeti.finrank_indFDRep`.
 
 **The induced-character formula.** For a field `k`, `S` of finite index, `A : FDRep k S` and
 `g : G`, the induced character is the sum over the chosen representatives `t` of the left cosets
@@ -753,9 +746,9 @@ API:
   `FDRep.cliffordSum`;
 - `e` is the number of copies of `V` in `Res_N W`; when `V` has scalar endomorphisms it is
   `finrank k (V ⟶ Res_N W)`, and in general that dimension is `e · finrank k (V ⟶ V)`.
-- the action behind the orbit statement: package `TauCeti.Representation.conjSubrep` as an action
+- the action behind the orbit statement: use `Representation.conjSubrepHom` for the action
   of `G` on the `N`-subrepresentations of `Res_N W` by order automorphisms, with value
-  `TauCeti.Representation.conjSubrepOrderIso g` at `g` (laws `conjSubrep_one` and
+  `Representation.conjSubrepOrderIso g` at `g` (laws `conjSubrep_one` and
   `conjSubrep_conjSubrep`), and the induced action `g · c = ρ(g)(c)` on the isotypic components of
   `Res_N W`. Prove first that `ρ(g)` carries the isotypic component of a simple
   `N`-subrepresentation `τ` onto that of `conjSubrep ρ g τ`, so that `ρ(g)(c)` is again a
@@ -763,20 +756,21 @@ API:
   component of a simple constituent `σ` is `TauCeti.inertia` of `σ`, and that
   `Representation.isotypicComponentsEquivQuotientInertia` is `G`-equivariant for left
   multiplication on `G ⧸ T`, hence is the orbit–stabilizer bijection
-  `MulAction.orbitEquivQuotientStabilizer`. *Needs:* `TauCeti.Representation.isAtom_conjSubrep_iff`,
-  `TauCeti.Representation.isotypicComponents_eq_range` (transitivity),
+  `MulAction.orbitEquivQuotientStabilizer`. *Needs:* `Representation.isAtom_conjSubrep_iff`,
+  `Representation.isotypicComponents_eq_range` (transitivity),
   `Representation.conjSubrepIsotypicComponent_eq_iff` or
   `Representation.mem_inertia_fdRepOf_toRepresentation_iff` (stabilizer),
   `Representation.isotypicComponentsEquivQuotientInertia_conjSubrepIsotypicComponent`
   (equivariance). *Check:* over `ℂ`, the
   two-dimensional simple representation of `S₃` restricts to `A₃` as `λ ⊕ λ²`; a transposition
   swaps the two components, so `T = A₃` and `G ⧸ T` has two elements.
+  *In Tau Ceti:* `Representation.conjSubrepHom`, `Representation.isotypicComponentsMulAction`, `Representation.conjSubmoduleHom_isotypicComponent`, `Representation.isPretransitive_isotypicComponents`, `Representation.stabilizer_conjSubrepIsotypicComponent_one`, `Representation.isotypicComponentsEquivQuotientInertia_smul`.
 
 *Route.* Tau Ceti proves over every field that the isotypic components of `Res_N W` form one orbit
-under `G` (`TauCeti.Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`), that
+under `G` (`Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`), that
 they are indexed by `G ⧸ T` (`Representation.isotypicComponentsEquivQuotientInertia`), and that
 the Hom dimension into each is the same (`Representation.exists_forall_finrank_linearMap_eq`);
-semisimplicity of `Res_N W` is `TauCeti.Representation.isSemisimpleRepresentation_comp_subtype`.
+semisimplicity of `Res_N W` is `Representation.isSemisimpleRepresentation_comp_subtype`.
 Dividing the Hom dimension by `finrank k (V ⟶ V)`
 (`LinearEquiv.finrank_linearMap_eq_natCard_mul_finrank_end`) gives the number of copies, and
 assembling the components gives the isomorphism with `V.cliffordSum e`. Over an algebraically
@@ -832,7 +826,7 @@ scalar endomorphisms (§7.5); for a division algebra of endomorphisms it is the 
 theory of §7.6–§7.7. Neither enters the proof of the correspondence.
 *Needs:* Tau Ceti `TauCeti.inertia`, `TauCeti.le_inertia`, `TauCeti.indFDRep`,
 `TauCeti.finrank_indFDRep`, `FDRep.LiesOver`, `FDRep.indResFDRepHomEquiv`,
-`TauCeti.Representation.isSemisimpleRepresentation_comp_subtype`,
+`Representation.isSemisimpleRepresentation_comp_subtype`,
 `FDRep.liesOver_indFDRep_of_inertia`,
 `FDRep.nonempty_iso_of_liesOver_inertia_of_nonempty_iso_indFDRep`; Mathlib `isotypicComponent`;
 §5.2.
@@ -851,52 +845,68 @@ theory of §7.6–§7.7. Neither enters the proof of the correspondence.
 ### 5.4 Semisimplicity through finite-index subgroups
 
 Let k be a field, G an arbitrary group, H a subgroup of finite index, and V a k-linear
-representation of G. Use Mathlib's `Representation k G V`, `ρ.comp H.subtype`,
+representation of G. The index hypotheses below are the semisimplicity assumptions for this
+section. Use Mathlib's `Representation k G V`, `ρ.comp H.subtype`,
 `Representation.IsSemisimpleRepresentation`, `Subgroup.FiniteIndex`, `H.index` and
 `H.normalCore`. Semisimplicity means every invariant subspace has an invariant complement;
 it does not require finitely many simple summands or finite dimension.
 
-**The averaging operator.** For G-representations V and W, construct the linear map
-from H-equivariant maps V → W to G-equivariant maps V → W, assuming
-`hindex : IsUnit (H.index : k)`. Writing d = [G:H], its underlying map is
+**Supplied semisimplicity theorems.** Tau Ceti's
+[`Representation.isSemisimpleRepresentation_of_comp_subtype`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Subrepresentation/RelativeMaschke.lean#L50)
+is the relative Maschke theorem: with `[NeZero (H.index : k)]`, semisimplicity of
+`ρ.comp H.subtype` implies semisimplicity of ρ, without normality of H or finite dimension of V.
+The explicit assumption `IsUnit (H.index : k)` supplies that instance by `⟨hindex.ne_zero⟩`.
 
-`Av_H^G(p) = d⁻¹ ∑_{rH ∈ G/H} ρ_W(r) ∘ p ∘ ρ_V(r⁻¹)`.
+For a normal subgroup N ≤ H, Tau Ceti's
+[`Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/Semisimple/Restriction.lean#L73)
+supplies restriction to H when V is finite-dimensional and semisimple over G and
+`[NeZero ((N.subgroupOf H).index : k)]`. Take N = `H.normalCore`, with inclusion
+`H.normalCore_le`; the required index is `H.normalCore.relIndex H`. This theorem already
+combines normal restriction with relative Maschke ascent inside H. Normal restriction itself is
+`Representation.isSemisimpleRepresentation_comp_subtype`, with no index-invertibility assumption.
 
-The quotient is by left cosets rH. Prove independence of representatives: replacing r by rh
-leaves the summand unchanged because p is H-equivariant. Left multiplication permutes the cosets,
-so the average is G-equivariant. Prove linearity in p, that averaging a G-equivariant map returns
-it, and compatibility with precomposition and postcomposition by G-equivariant maps. In
-particular, if i : U → V is a G-equivariant inclusion and p ∘ i = id, then Av(p) ∘ i = id.
-Construct this on native intertwining maps; do not introduce a second representation category or
-an assumption that G itself is finite.
+**Characteristic-zero consequence.** For `[CharZero k]` and finite-dimensional V,
+ρ is semisimple if and only if `ρ.comp H.subtype` is semisimple. The two directions are direct
+applications of the supplied theorems above: Mathlib's `Subgroup.finiteIndex_normalCore` and
+finite relative index give positive indices for H in G and `H.normalCore.subgroupOf H` in H;
+`Nat.cast_ne_zero` makes their casts nonzero in k. This detects objects of the full subcategory
+of semisimple finite-dimensional representations. It does not assert that restriction is an
+equivalence of representation categories.
 
-**Ascent.** Prove `semisimple_of_finite_index_restriction`: if `ρ.comp H.subtype` is semisimple
-and `IsUnit (H.index : k)`, then ρ is semisimple. For any G-invariant U, semisimplicity over H
-provides an H-equivariant retraction p : V → U. Average p as above to obtain a G-equivariant
-retraction, whose kernel complements U. Translate between retractions and complemented native
-subrepresentations, including the zero representation. Neither normality of H nor finite
-dimension of V is used.
+**Normalized averaging on intertwining maps.** The construction to add is a native k-linear map
+from `Representation.IntertwiningMap (ρ.comp H.subtype) (σ.comp H.subtype)` to
+`Representation.IntertwiningMap ρ σ`, for G-representations ρ and σ and
+`hindex : IsUnit (H.index : k)`. With d = [G:H], its underlying linear map is
 
-**Restriction through the normal core.** Suppose V is finite-dimensional and semisimple over G.
-Put K = `H.normalCore`. Clifford's normal-restriction theorem (§5.2) makes Res_K V semisimple:
-apply the theorem to the simple summands of V and preserve semisimplicity under their finite
-direct sum. Mathlib supplies `[K.Normal]`, K ≤ H, and `[K.FiniteIndex]`. Regard K as
-`K.subgroupOf H` when working inside H; its index in H is `K.relIndex H`.
-If `IsUnit (H.normalCore.relIndex H : k)`, apply ascent to K ≤ H to prove
-`semisimple_restriction_of_normalCore_index`. Prove the restriction comparison along
-`Subgroup.inclusion H.normalCore_le` and `H.subtype`, rather than treating the two actions as
-unrelated representations. For normal H, K = H and this core-relative index is 1, so normal
-restriction needs no index-invertibility assumption. Finite dimension here is the hypothesis of
-the supplied Clifford theorem; the ascent theorem remains unrestricted in dimension.
+`Av_H^G(p) = d⁻¹ • Representation.relNorm (Representation.linHom ρ σ) H p`.
 
-**Characteristic-zero equivalence.** For `[CharZero k]` and finite-dimensional V, prove
-`semisimple_iff_finite_index_restriction`: ρ is semisimple if and only if Res_H V is semisimple.
-Derive the two unit hypotheses from positive finite indices. Show that restriction preserves
-and reflects membership in the full subcategory of semisimple finite-dimensional representations;
-this is a criterion for objects, not a claim that restriction is an equivalence of representation
-categories. State the criterion for a monodromy representation without assuming
-its image or its source group finite. This is the finite-cover input for local-system descent and
-for comparing pure braid and full braid actions.
+The native relative norm is the sum over left cosets rH of
+`σ(r) ∘ p ∘ ρ(r⁻¹)`. Its G-equivariance is supplied by
+[`Representation.relNorm_linHom_apply_comm`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/RepresentationTheory/RelativeNorm.lean#L268);
+`Representation.relNormInvariants` supplies the linear map on invariant spaces. Package the
+normalized map on native intertwining maps, with underlying-map and evaluation formulas,
+zero, addition and scalar-multiplication laws, and its value on an already G-equivariant map.
+For G-equivariant maps a : V′ → V and b : W → W′, prove
+`Av(b ∘ p ∘ a) = b ∘ Av(p) ∘ a`. In particular, for a G-equivariant inclusion i : U → V and
+an H-equivariant retraction p with p ∘ i = id, prove Av(p) ∘ i = id.
+The projection statement is supplied at the linear-map level by
+`Representation.isProj_inv_index_smul_relNorm_linHom`. These constructions use the native
+representation and intertwining-map types; G itself and the carriers can be infinite.
+
+The characteristic-zero consequence applies to monodromy representations and, given the
+normal inclusion Pₙ ◁ Bₙ with quotient Sₙ, to pure/full braid semisimplicity comparisons.
+Those are consumers of the criterion; constructing the groups and any geometric descent
+belong to their respective roadmaps.
+
+*Needs:* §5.2; Tau Ceti `Representation.isSemisimpleRepresentation_of_comp_subtype`,
+`Representation.isSemisimpleRepresentation_comp_subtype`,
+`Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le`, `Representation.relNorm`,
+`Representation.relNormInvariants`, `Representation.relNorm_linHom_apply_comm`,
+`Representation.relNorm_apply_of_forall_apply_eq`,
+`Representation.isProj_inv_index_smul_relNorm_linHom`; Mathlib `Representation`,
+`Representation.IntertwiningMap`, `Representation.IsSemisimpleRepresentation`,
+`Subgroup.FiniteIndex`, `Subgroup.index`, `Subgroup.relIndex`, `Subgroup.normalCore`,
+`Subgroup.finiteIndex_normalCore` and finite sums on the coset quotient.
 
 **Checks.**
 
@@ -914,11 +924,6 @@ for comparing pure braid and full braid actions.
   restriction is semisimple. The braid groups need not be finite. This statement assumes the
   group/quotient identification as input; constructing braid groups belongs to their roadmap.
 
-*Needs:* §5.2 (finite-dimensional normal restriction and simple decomposition); Mathlib
-`Representation`, `Representation.IsSemisimpleRepresentation`, native intertwining maps and
-subrepresentations, `Subgroup.FiniteIndex`, `Subgroup.index`, `Subgroup.relIndex`,
-`Subgroup.normalCore`, `Subgroup.finiteIndex_normalCore`, and finite sums on the coset quotient.
-
 ### Examples
 
 - For `A₄ ◁ S₄` over `ℂ`, the two nontrivial linear characters of `A₄` (through `A₄ / V₄ ≅ C₃`) form
@@ -931,17 +936,16 @@ subrepresentations, `Subgroup.FiniteIndex`, `Subgroup.index`, `Subgroup.relIndex
 
 Layer 1's conjugation action for the inertia group; §5.2 for §5.3; Tau Ceti's orbit, inertia and
 multiplicity results, and its finite-dimensional induction and reciprocity for §5.3. Layer 4's
-criterion does not enter the proofs of §§5.2–5.3. Section 5.4 uses §5.2 and Mathlib's normal core
-and finite-index APIs; it does not use the Clifford correspondence or any geometric descent
-theorem.
+criterion does not enter the proofs of §§5.2–5.3.
 
 ## Layer 6: the virtual-character ring, Artin and Brauer induction
 
 `G` is finite and `k` a field. The induction theorems are over an algebraically closed field of
 characteristic zero (`ℂ`, for instance); the description of the virtual-character lattice in §6.1
-is over any field of characteristic zero. This layer connects to the
-[character-theory roadmap](../CharacterTheory/README.md), whose virtual characters are the lattice
-built here.
+is over any field of characteristic zero, and Brauer's theorem in degree zero (§6.2) over any field
+of characteristic zero containing a primitive root of unity of order the exponent of `G`. This
+layer connects to the [character-theory roadmap](../CharacterTheory/README.md), whose virtual
+characters are the lattice built here.
 
 **The representation ring and the character map.** The representation ring `R(G)` of `FDRep k G`
 (classes of finite-dimensional representations, with sum the direct sum, product the tensor
@@ -1027,7 +1031,7 @@ representations are linearly independent, so that they form a basis of the latti
 character map identifies the representation ring with it (over `ℂ`: Serre, Part II, §9–10). For
 an algebraically closed field these are Tau Ceti's
 `TauCeti.virtualCharacters_eq_closure_irreducibleCharacters` and
-`TauCeti.ClassFunction.linearIndependent_character_fdRep`; the target removes algebraic closure.
+`TauCeti.ClassFunction.linearIndependent_ofFDRep`; the target removes algebraic closure.
 *Route.* By Maschke's theorem every character is a natural-number combination of irreducible
 characters; the characters of pairwise non-isomorphic simple representations are orthogonal for
 the pairing (`TauCeti.ClassFunction.characterPairing_ofFDRep_eq_zero`), with
@@ -1045,6 +1049,55 @@ Mathlib Maschke's theorem.
   `(1, 1, 1) + (2, 0, −1)`; the class function `(1, 0, 0)` is not in the lattice, although six times
   it, the regular character, is.
 
+### 6.2 Brauer's theorem in degree zero
+
+Let `G` be finite, `e` its exponent, and `k` a field of characteristic zero containing a primitive
+`e`-th root of unity (`ℚ(ζ_e)`, or an algebraically closed field of characteristic zero such as
+`ℂ`). Prove that for a finite-dimensional representation `ρ` of `G` over `k` the virtual character
+`tr ρ − dim ρ`, of degree zero, is an integral combination of differences `Ind_H^G χ − Ind_H^G 1`,
+with `H` an elementary subgroup of `G` (Layer 6, `TauCeti.IsElementary`) and `χ` a linear character
+of `H` with values in `kˣ`. In the notation of Layer 6: for `V : FDRep k G`, the class function
+`V.character − finrank k V` (the second term constant) lies in the `ℤ`-span of the class functions
+`indClassFun χ − indClassFun 1`, over the elementary subgroups `H ≤ G` and the homomorphisms
+`χ : H →* kˣ`. This is Deligne's form of Brauer's induction theorem (Deligne, Proposition 1.5 and
+Scholie 1.6, p. 510). For an algebraically closed `k`, with `H` running over all subgroups of `G`,
+it is Tau Ceti's `FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt`, whose span is
+`TauCeti.ClassFunction.indLinearCharacterDiffSpanInt k G`; the target restricts `H` to elementary
+subgroups and asks of `k` only a primitive `e`-th root of unity.
+*Route.* Over an algebraically closed `k`, Deligne's reduction to elementary groups, with Tau Ceti's
+theorem on each: by Brauer's induction theorem for the trivial representation, `1` is an integral
+combination of characters `Ind_E^G ψ`, with `E` elementary and `ψ` the character of a
+representation `W` of `E`. For `f = tr ρ − dim ρ` the projection formula (Layer 0) gives
+`f · Ind_E^G ψ = Ind_E^G (f|_E · ψ)`, and `f|_E · ψ` is
+`(tr(ρ|_E ⊗ W) − dim(ρ|_E ⊗ W)) − dim ρ · (tr W − dim W)`. By
+`FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt` for the group `E`, both terms are
+integral combinations of `Ind_L^E χ − Ind_L^E 1` over subgroups `L ≤ E`, which are elementary
+(`TauCeti.IsElementary.subgroup`), and transitivity of induction carries these to
+`Ind_L^G χ − Ind_L^G 1` (as in `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt`). For
+general `k`, extend scalars to an algebraic
+closure `k̄`, where the character of `k̄ ⊗ V` is the image of that of `V`: a linear character of a
+subgroup of `G` takes its values in the `e`-th roots of unity of `k̄`, which are the images of those
+of `k`, and `k → k̄` is injective and commutes with induction of class functions, so the identity
+over `k̄` gives the one over `k`.
+*Needs:* Layer 6's Brauer induction theorem, the elementary-subgroup predicates,
+`Subgroup.indClassFun` and the virtual-character lattice; Layer 0's projection formula and
+transitivity of induction; Layer 2's induced characters; Tau Ceti
+`FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt` (the algebraically closed case,
+over all subgroups), `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt` (its span is stable
+under induction), `TauCeti.IsElementary.subgroup` (elementarity passes to subgroups) and
+`FDRep.character_baseChange` (the character of a scalar extension); Mathlib `AlgebraicClosure`.
+
+**Checks.**
+- On `S₃`, with values on the classes of `1`, the transpositions and the 3-cycles, and `ω` a linear
+  character of order 3 of `A₃`, the character `ψ = (2, 0, −1)` of the two-dimensional simple
+  representation gives `ψ − 2 = (0, −2, −3)`, which is
+  `Ind_{A₃}(ω − 1) + Ind_{⟨(1 2)⟩}(sign − 1) = (0, 0, −3) + (0, −2, 0)`.
+- The hypothesis on roots of unity cannot be dropped. Over `ℚ`, which has no primitive cube root of
+  unity, `ψ` is still the character of a representation of `S₃`, but the only linear characters
+  over `ℚ` of the elementary subgroups `1`, `⟨(1 2)⟩` and its conjugates, and `A₃` are the trivial
+  ones and the signs of the subgroups of order 2; every difference `Ind_H^G χ − Ind_H^G 1` is then
+  `0` or `(0, −2, 0)`, which vanish on the 3-cycles, where `ψ − 2` is `−3`.
+
 ### Examples
 
 - For `C₃` over `ℚ`, which does not split it, the lattice is spanned by `1` and the character
@@ -1056,7 +1109,11 @@ Mathlib Maschke's theorem.
 Layer 2's induced-character formula, to define induction on `R(G)`, and Layer 0's projection
 formula, for the `R(G)`-module structure; Tau Ceti's virtual-character lattice, representation
 ring and linear independence of characters; Mathlib's Maschke theorem. The cyclotomic splitting
-field rests on character fields and Schur indices, not on Brauer induction alone.
+field rests on character fields and Schur indices, not on Brauer induction alone. §6.2 needs
+Brauer's induction theorem and the elementary-subgroup predicates above, Layer 0's projection
+formula and transitivity of induction, Layer 2's induced characters, and Tau Ceti's theorem in
+degree zero over an algebraically closed field, closure of elementarity under subgroups and
+characters of scalar extensions.
 
 ## Layer 7: projective representations, factor sets, and the Schur multiplier
 
@@ -1515,7 +1572,8 @@ generator formulas of induction in stages (§0.1); the restriction and quotient-
 decomposition, the change of double-coset representative, the conjugate-representation form of
 disjointness and the real `Q₈` example (§§4.1–4.4); the isotypic decomposition in `FDRep`,
 Clifford's theorem over every field and the Clifford correspondence over every field (§§5.1–5.3);
-the virtual-character lattice over a field of characteristic zero (§6.1); abstract universal
+the virtual-character lattice over a field of characteristic zero (§6.1); Brauer's theorem in
+degree zero (§6.2); abstract universal
 central extensions (§7.1); the class of a homomorphism to `PGL` and coordinates on the twisted group
 algebra (§§7.2–7.3); the scalar Clifford obstruction over an arbitrary field (§7.5); and the
 operator presentation and equivalence of division crossed systems, the isotypic-category
@@ -1582,7 +1640,7 @@ minimal degree is made.
   `groupCohomology.H2π`, `groupCohomology.coboundaries₂`, `groupCohomology.IsMulCoboundary₂`,
   `Matrix.ProjGenLinGroup.mk`, `Equiv.Perm.cycleType` (which omits fixed points),
   `Equiv.Perm.isConj_iff_cycleType_eq`, `LinearEquiv.charpoly_conj`, `MulAction.toPermHom`,
-  `Fintype.equivFinOfCardEq`.
+  `Fintype.equivFinOfCardEq`, `AlgebraicClosure`.
 
 ### From Tau Ceti
 
@@ -1605,15 +1663,20 @@ consume the following.
   `TauCeti.finrank_hom_res_mackeyToH_mul_left_mul_right`.
 - *Layer 5* (`RepresentationTheory/Induction/Clifford/`, `RepresentationTheory/Induction/LiesOver.lean`):
   `FDRep.cliffordSum` and `FDRep.finrank_cliffordSum`; `FDRep.LiesOver`;
-  `TauCeti.Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`,
+  `Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`,
   `Representation.isotypicComponentsEquivQuotientInertia`,
-  `TauCeti.Representation.conjSubrepOrderIso`, `conjSubrep_one`, `conjSubrep_conjSubrep`,
+  `Representation.conjSubrepOrderIso`, `conjSubrep_one`, `conjSubrep_conjSubrep`,
   `isAtom_conjSubrep_iff`, `isotypicComponents_eq_range`,
   `Representation.mem_inertia_fdRepOf_toRepresentation_iff`,
   `Representation.conjSubrepIsotypicComponent_eq_iff`,
   `Representation.isotypicComponentsEquivQuotientInertia_conjSubrepIsotypicComponent`,
+  `Representation.conjSubrepHom`, `Representation.isotypicComponentsMulAction`,
+  `Representation.conjSubmoduleHom_isotypicComponent`,
+  `Representation.isPretransitive_isotypicComponents`,
+  `Representation.stabilizer_conjSubrepIsotypicComponent_one`,
+  `Representation.isotypicComponentsEquivQuotientInertia_smul`,
   `Representation.exists_forall_finrank_linearMap_eq` and
-  `TauCeti.Representation.isSemisimpleRepresentation_comp_subtype` (every field);
+  `Representation.isSemisimpleRepresentation_comp_subtype` (every field);
   `Subgroup.resFDRep`; `FDRep.clifford_restrict_iso` (algebraically closed),
   `TauCeti.clifford_restrict_character` (finite `G`, algebraically closed, `hG`) and
   `FDRep.cliffordCorrespondence` (finite `G`, algebraically closed, characteristic zero);
@@ -1624,10 +1687,30 @@ consume the following.
   `LinearEquiv.finrank_linearMap_eq_natCard_mul_finrank_end` and
   `TauCeti.finrank_linearMap_pos_iff_exists_nonempty_linearEquiv` (every field)
   (`RingTheory/SimpleModule/Isotypic.lean`, `RingTheory/Semisimple/Multiplicity.lean`).
+- *Layer 5, finite-index transfer* (`RepresentationTheory/Subrepresentation/RelativeMaschke.lean`,
+  `RepresentationTheory/Semisimple/Restriction.lean`, `RepresentationTheory/RelativeNorm.lean`):
+  `Representation.isSemisimpleRepresentation_of_comp_subtype` (every field, invertible subgroup
+  index, no dimension hypothesis); `Representation.isSemisimpleRepresentation_comp_subtype` and
+  `Representation.isSemisimpleRepresentation_comp_subtype_iff` (normal subgroup, finite-dimensional,
+  with invertible index for the equivalence);
+  `Representation.isSemisimpleRepresentation_comp_subtype_of_normal_le` (normal N ≤ H,
+  finite-dimensional, invertible index of N in H); `Representation.relNorm`,
+  `Representation.relNormInvariants`, `Representation.relNorm_linHom_apply_comm`,
+  `Representation.relNorm_apply_of_forall_apply_eq` and
+  `Representation.isProj_inv_index_smul_relNorm_linHom` (the relative norm, equivariance,
+  scalar-on-invariants formula and normalized projection).
 - *Layer 6* (`RepresentationTheory/CharacterTable/`, `RepresentationTheory/RepresentationRing/`):
   `TauCeti.irreducibleCharacters`, `TauCeti.irreducibleCharacters_subset_range` and
-  `TauCeti.ClassFunction.linearIndependent_character_fdRep` (algebraically closed, invertible
-  `|G|`).
+  `TauCeti.ClassFunction.linearIndependent_ofFDRep` (algebraically closed, invertible
+  `|G|`); for §6.2, `FDRep.character_sub_finrank_mem_indLinearCharacterDiffSpanInt`,
+  `TauCeti.ClassFunction.indLinearCharacterDiffSpanInt` and
+  `Subgroup.indClassFun_mem_indLinearCharacterDiffSpanInt`
+  (`RepresentationTheory/Induction/Brauer/DegreeZero.lean`, Brauer's theorem in degree zero with
+  `H` over all subgroups: finite `G`, algebraically closed, characteristic zero; the span is stable
+  under induction from a subgroup), `TauCeti.IsElementary.subgroup` (`GroupTheory/Elementary.lean`,
+  elementarity passes to subgroups) and `FDRep.character_baseChange`
+  (`RepresentationTheory/BaseChange.lean`, the character of a scalar extension is the image of the
+  character; both fields in one universe).
 - *Layer 7*: `TauCeti.trivialMulDistribMulAction`; `TauCeti.FactorSet`,
   `TauCeti.FactorSet.cohomologyClass_eq_iff`;
   `TauCeti.exists_finite_stem_factorSet_bijective_characterTransgression` and
@@ -1652,17 +1735,14 @@ consume the following.
 
 ## References
 
-- C. Simpson, [*Local systems on proper algebraic V-manifolds*](https://arxiv.org/abs/1010.3363),
-  §8, Lemma 8.2: characteristic-zero semisimplicity and finite-index subgroups. Section 5.4
-  separates the averaging and normal-core steps and their field hypotheses.
-- P. Godfard, [*Semisimplicity of conformal blocks*](https://arxiv.org/abs/2507.06318),
-  §3.4 and the proof of Theorem 1.1, for the downstream finite-cover and pure-braid applications.
-  Those geometric results are consumers of §5.4, not assumptions of its algebraic proof.
 - J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977). Part II, §7
   (induced representations, the induced character), §7.2 (the reciprocity formula), and the
   Mackey irreducibility criterion (§7.4). Part II, §§9–12 (the ring `R(G)` and Artin's theorem
   in Ch. 9, Brauer's theorem in Ch. 10, Brauer's characterization of characters in §11.1,
   realizability over cyclotomic fields in §12.3), for Layer 6.
+- P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular Functions
+  of One Variable II*, Springer Lecture Notes in Math. 349 (1973), 501–597. Proposition 1.5 and
+  Scholie 1.6, p. 510 (Brauer's theorem in degree zero, with `H` elementary), for §6.2.
 - I. M. Isaacs, *Character Theory of Finite Groups*, Academic Press (1976), reprinted as AMS
   Chelsea Publishing vol. 359. Ch. 5 (induced characters, Frobenius reciprocity), Ch. 6 (Clifford
   theory, the inertia group, the Clifford correspondence), and Ch. 11 (projective
