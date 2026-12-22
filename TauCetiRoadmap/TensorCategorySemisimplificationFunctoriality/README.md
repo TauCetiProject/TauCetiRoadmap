@@ -24,15 +24,17 @@ split or commute with other tensor-categorical operations.
 - In this roadmap, a tensor functor has the exactness convention of EGNO. The
   semisimplification functor itself is monoidal but in general not exact, so
   it must not be silently used as a tensor functor in this narrower sense.
-- A splitting of `S:C⥤C̄` is a monoidal functor `S*:C̄⥤C` with a
-  monoidal natural isomorphism `S* ⋙ S ≅ 𝟭 C̄`; `⋙` means apply the left
+- A splitting of `S:C⥤C̄` is an additive (`k`-linear) monoidal functor
+  `S*:C̄⥤C` with a monoidal natural isomorphism `S* ⋙ S ≅ 𝟭 C̄`; `⋙` means apply the left
   functor first. The reverse composite `S ⋙ S*` is an endofunctor of `C`
   and need not be its identity. A representative-preserving splitting also
   has `S*(S(X))≅X` for each nonzero-dimensional indecomposable `X`;
   this extra property is required by §2.2 and is not inferred from a section.
 - The categorical radical `rad(C)(X,Y)` is the intersection of the Jacobson
-  radical of `End(X⊕Y)` with `Hom_C(X,Y)`. Equality `N(C)=rad(C)` is stronger
-  than the assertion that negligible objects vanish in the quotient.
+  radical of `End(X⊕Y)` with `Hom_C(X,Y)`; it is the morphism ideal
+  `TauCeti.jacobsonRadicalIdeal` of RepresentationTheory/ArtinAlgebras §0.6.
+  Equality `N(C)=rad(C)` is stronger than the assertion that negligible
+  objects vanish in the quotient.
 - Every assertion involving a categorical dimension uses the chosen pivotal
   or spherical structure. A group action must preserve that structure before
   traces can be averaged.
@@ -56,14 +58,27 @@ functors with that square. Do not infer ideal preservation merely from
 mapping negligible objects to negligible objects: negligible morphisms need
 not be exactly the morphisms factoring through negligible objects.
 
+The descended functor and its commuting square are a corollary of pinned
+declarations: the lift of an additive functor through a morphism ideal
+(`TauCeti.MorphismIdeal.lift`, `CategoryTheory.Functor.kerIdeal`,
+`TauCeti.MorphismIdeal.quotientFunctor_map_eq_zero_iff`) and the monoidal
+structure of that lift (`CategoryTheory.Quotient.liftMonoidal`). The uniqueness
+statement and the stability under monoidal natural isomorphism are this
+section's own.
+
 *Needs:* Tau Ceti `MonoidalIdeal`, `MonoidalQuotient` and
-`toMonoidalQuotient`; `QuantumGroupsAtRootsOfUnity` §9.1. Source: [EO] §§2.1,
-3.2--3.3.
+`toMonoidalQuotient`, `TauCeti.MorphismIdeal.lift`,
+`CategoryTheory.Functor.kerIdeal` and `CategoryTheory.Quotient.liftMonoidal`;
+`QuantumGroupsAtRootsOfUnity` §9.1. Source: [EO] §§2.1, 3.2--3.3.
 
 ### 0.2 Monoidal splittings
 
-Define a monoidal splitting of `S:C⥤C̄` to be a monoidal functor
-`S*:C̄⥤C` and a monoidal natural isomorphism `S*⋙S≅Id_C̄`. Separate a section
+Define a monoidal splitting of `S:C⥤C̄` to be an additive (`k`-linear)
+monoidal functor `S*:C̄⥤C` and a monoidal natural isomorphism `S*⋙S≅Id_C̄`.
+Additivity is part of the definition: it is used in the reverse implication of
+§2.2, and it does not follow from monoidality (`X ↦ X⊗X` on a symmetric
+category is monoidal and not additive). The sections of [AK] 12.1.1 and 13.2.1
+are functors of `K`-linear categories, so §2.1 provides it. Separate a section
 from an equivalence: `S*` need not make `C` semisimple and the reverse
 composite need not be the identity. Prove transport under monoidal
 equivalences of source and target.
@@ -75,8 +90,10 @@ Source: [EO] §3.1.
 
 ### 1.1 Tannakian splitting in characteristic zero
 
-Let `C=Rep_k(G)` for an affine proalgebraic group over a characteristic-zero
-field. Prove that its semisimplification functor admits a splitting `S*` which
+Let `C=Rep_k(G)` for an affine proalgebraic group over an algebraically closed
+field `k` of characteristic zero. The semisimplification of QuantumGroupsAtRootsOfUnity
+§9.1 needs indecomposables with residue field `k`; this fails over `ℚ`, where the
+two-dimensional irreducible representation of `ℤ/3` has endomorphism ring `ℚ(ζ₃)`. Prove that its semisimplification functor admits a splitting `S*` which
 is a surjective symmetric tensor functor, sends the image of each
 indecomposable back to that indecomposable, and satisfies `S*⋙S≅Id` with the
 formal composition convention of §0.2.
@@ -86,7 +103,10 @@ fail because `Ver_p` has nonintegral Frobenius--Perron dimensions. For
 `Rep(GL(n|1))`, a symmetric splitting can fail because a nonzero negligible
 exterior power is killed by semisimplification.
 
-*Needs:* 0.2; TannakianCategories §§1.2, 2.2;
+The monoidal section is §2.1 applied to `Rep_k(G)`, where `N = rad` because
+dimensions are positive integers.
+
+*Needs:* 0.2, 2.1; TannakianCategories §§1.2, 2.2;
 NonsymmetricTannakaReconstruction §§1.1, 2.1–2.3;
 QuantumGroupsAtRootsOfUnity §9.1. Source: [EO] Theorem 3.1 and
 Remark 3.9(1); [AK] Theorems 1–2.
@@ -139,8 +159,10 @@ Source: [EO] Example 3.5 and Proposition 3.6.
 
 ### 2.1 Negligible ideal versus categorical radical
 
-Let `C` be a `k`-linear, Hom-finite, idempotent-complete additive rigid
-pivotal category. Assume the hypotheses of QuantumGroupsAtRootsOfUnity §9.1:
+Let `k` be an algebraically closed field and `C` a `k`-linear, Hom-finite,
+idempotent-complete additive rigid pivotal category with `End(𝟙)=k`, as in
+[AK] Théorème 2(b) of the introduction. Assume the hypotheses of
+QuantumGroupsAtRootsOfUnity §9.1:
 Krull–Schmidt decompositions, local endomorphism rings of indecomposables
 with residue field `k`, vanishing left trace on nilpotent endomorphisms, and
 `leftDim X=0 ↔ rightDim X=0` for indecomposable `X`.
@@ -152,13 +174,17 @@ identity-on-objects construction in [AK] Theorem 13.2.1, so the isomorphism
 being merely a section.
 
 Keep the equality of morphism ideals explicit. It cannot be replaced by the
-weaker assertion that every zero-dimensional object becomes zero.
+weaker assertion that every zero-dimensional object becomes zero. This section
+owns only the comparison `N(C)=rad(C)` under the zero-dimension hypothesis:
+compare the characterization of negligible morphisms of [EO] Lemma 2.2 with the
+matrix description of the radical in RepresentationTheory/ArtinAlgebras §0.6.
 
-*Needs:* 0.2; QuantumGroupsAtRootsOfUnity §9.1; ArtinAlgebras §§0.2–0.3
-(Krull–Schmidt decompositions and uniqueness). Construct the categorical radical here from
-the Jacobson radical of `End(X⊕Y)` and prove its componentwise criterion
-on indecomposables; this local radical adapter belongs to §2.1. Source: [EO] Theorem 3.10; [AK]
-Theorems 12.1.1 and 13.2.1.
+*Needs:* 0.2; QuantumGroupsAtRootsOfUnity §9.1;
+RepresentationTheory/ArtinAlgebras §§0.2–0.3 and 0.6 (Krull–Schmidt
+decompositions, uniqueness, and the radical ideal `TauCeti.jacobsonRadicalIdeal`
+with `TauCeti.mem_jacobsonRadical_iff_not_isIso` and
+`TauCeti.mem_jacobsonRadical_iff_forall_not_isIso`). Source: [EO] Theorem 3.10
+and Lemma 2.2; [AK] Theorems 12.1.1 and 13.2.1.
 
 ### 2.2 Closure criterion for nonzero-dimensional indecomposables
 
@@ -176,23 +202,33 @@ negligible ideal is its radical, and §2.1 gives the representative-preserving
 section; compare its quotient with `C̄` and include it into `C`.
 For (2) ⇒ (1), decompose `X⊗Y≅T_good⊕T_bad` by Krull–Schmidt, with every
 summand of `T_good` nonzero-dimensional and every summand of `T_bad`
-zero-dimensional. The quotient kills `T_bad`. Applying the section and its
-representative-preservation witnesses gives `X⊗Y≅T_good`. Cancellation
+zero-dimensional. The quotient kills `T_bad`. Applying the section, which is
+additive, and its representative-preservation witnesses gives `X⊗Y≅T_good`. Cancellation
 then forces `T_bad` to be zero. A plain monoidal section does not supply
 these witnesses, and no equivalence for that weaker notion is asserted.
 
-*Needs:* 2.1; QuantumGroupsAtRootsOfUnity §9.1; ArtinAlgebras §§0.2–0.3.
+*Needs:* 2.1; QuantumGroupsAtRootsOfUnity §9.1; RepresentationTheory/ArtinAlgebras §§0.2–0.3.
 Source: [EO] Corollary 3.11, with the representative-preservation used in
 its reverse proof made explicit; [AK] Theorem 13.2.1 through §2.1.
 
 ### 2.3 Universal cosemisimple Hopf envelope
 
-Let `H` be a Hopf algebra whose squared antipode is conjugation by a character,
-giving a pivotal structure on finite-dimensional `H`-comodules, and assume
-there are no nonzero zero-dimensional indecomposable comodules. Construct a
-cosemisimple Hopf algebra `H̄` and a surjection `H̄→H` universal among maps
-from cosemisimple Hopf algebras. Identify `Corep(H̄)` with the
-semisimplification of `Corep(H)`.
+Let `H` be a Hopf algebra over an algebraically closed field `k` whose squared
+antipode is conjugation by a character, giving a pivotal structure on
+finite-dimensional `H`-comodules, and assume that no nonzero indecomposable
+comodule has vanishing left or right dimension. Both are needed: condition (2)
+of [EO] Theorem 2.6 can fail for comodules over an infinite-dimensional Hopf
+algebra ([EO] Remark 2.9(1)), so §2.1 applies only under this assumption.
+Construct a cosemisimple Hopf algebra `H̄` and a surjection `s:H̄→H`, and
+identify `Corep(H̄)` with the semisimplification of `Corep(H)`. Prove that
+every Hopf algebra map `H'→H` from a cosemisimple Hopf algebra factors through
+`s`, and that the factorization is unique in the form of §1.2: the induced
+tensor functor `Corep(H')⥤Corep(H̄)` is determined up to monoidal isomorphism
+(it is `S` composed with the functor induced by `H'→H`), and `(H̄,s)` up to the
+corresponding conjugacy. The factorizing map itself is not unique: for
+`H=O(G_a)` over `ℂ`, `H̄=O(SL₂)` by §1.3, and for `H'=O(SL₂)` both the identity
+and `Ad(u)*` with `u` upper unipotent factor `s`. [EO] Proposition 3.12 states
+unique factorization; that is corrected here.
 
 The map `s:H̄→H` induces `Corep(H̄)⥤Corep(H)` by corestriction,
 `ρ↦(id⊗s)∘ρ`, and this covariant functor is the splitting. The
@@ -201,8 +237,9 @@ Hopf-algebra map. Construct the pivotal structure from the specified
 character and squared-antipode identity in this section; do not import
 representation-category variance into the comodule carrier.
 
-*Needs:* 2.1; NonsymmetricTannakaReconstruction §§0.1–0.2, 1.1–1.2,
-2.1–2.4 (finite-dimensional comodules, reconstruction and duals). Source: [EO] Proposition 3.12.
+*Needs:* 1.2, 2.1; NonsymmetricTannakaReconstruction §§0.1–0.2, 1.1–1.2,
+2.1–2.4 (finite-dimensional comodules, reconstruction and duals). Source: [EO]
+Proposition 3.12, with the uniqueness corrected as above.
 
 ## Layer 3: finite-group equivariantization
 
@@ -217,7 +254,7 @@ coherent action on the quotient. Construction of the comparison functor
 Track the spherical-preservation witness; a merely monoidal action need not
 preserve the trace pairing. *Needs:* 0.1; QuantumGroupsAtRootsOfUnity §9.1;
 TensorGroupActionsAndEquivariantization §1.1; Tau Ceti spherical traces. Source: [EO]
-§3.2 before Lemma 3.14.
+§3.2, between Lemma 3.14 and Proposition 3.15.
 
 ### 3.2 Semisimplification commutes with equivariantization
 
@@ -243,7 +280,7 @@ the regular representation has negligible identity in `Rep_k(L)` but its
 underlying identity on `k^p` is not negligible in `Vec_k`. Thus the
 comparison is not scheduled without the order hypothesis.
 
-*Needs:* 3.1; QuantumGroupsAtRootsOfUnity §9.1;
+*Needs:* 3.1, 4.5; QuantumGroupsAtRootsOfUnity §9.1;
 TensorGroupActionsAndEquivariantization §§1.1–1.2;
 CohomologyOfGroups Layer 6; RepresentationTheory/InductionRestriction Layer 7. Source: [EO] Proposition 3.15.
 
@@ -266,7 +303,8 @@ TensorGroupActionsAndEquivariantization §1.1b. Source: [EO] Lemma 3.14 and Coro
 ### 4.1 Index and a dimension-scaling right adjoint
 
 Let `F:C⥤D` be a surjective tensor functor between finite spherical tensor
-categories and `I:D⥤C` its right adjoint. Define the index
+categories over an algebraically closed field `k`, as in [EO] §§2.2 and 3.3, and
+`I:D⥤C` its right adjoint. Define the index
 `d=dim(I(𝟙))`. Say that `I` is dimension-scaling when
 `dim(I(V))=d·dim(V)` for every `V`.
 
@@ -292,13 +330,14 @@ negligible. Apply §0.1 to construct the descended tensor functor
 The conclusion is about every negligible morphism, not only negligible
 endomorphisms or zero-dimensional objects.
 
-**Check.** In `Vec_(ℤ/2)` with standard spherical structure on `C` and the
+**Check.** Over a field of characteristic not 2, in `Vec_(ℤ/2)` with standard
+spherical structure on `C` and the
 sign-twisted structure on `D`, `F=I=Id` has index one but is not
 dimension-scaling. The odd line has dimensions `1` and `−1`; neither
 dimension nor trace preservation follows from the nonzero index alone.
 
-*Needs:* 0.1 and 4.1; QuantumGroupsAtRootsOfUnity §9.1
-(trace vanishing for nilpotents); FiniteTensorAndExactModuleCategories §§0.3, 0.5. Source: [EO] Proposition 3.20(ii), Lemma 3.21 and
+*Needs:* 0.1, 4.1 and 4.5 (trace vanishing for nilpotents);
+QuantumGroupsAtRootsOfUnity §9.1; FiniteTensorAndExactModuleCategories §§0.3, 0.5. Source: [EO] Proposition 3.20(ii), Lemma 3.21 and
 Corollary 3.22.
 
 ### 4.3 Restriction along an involutive Hopf subalgebra
@@ -319,15 +358,45 @@ by `d`. If `d≠0` in the field, deduce a tensor functor
 
 State separately that restriction is surjective in the tensor-category sense;
 it is not generally essentially surjective on underlying module categories.
-*Needs:* 4.2; the Nichols–Zoeller freeness target of this section;
-FiniteTensorAndExactModuleCategories §§0.1, 0.3, 0.5;
-NonsymmetricTannakaReconstruction §1.3 (finite dual comparison). Source:
-[EO] Corollary 3.23.
+*Needs:* 4.2, 4.4; the Nichols–Zoeller freeness target of this section;
+Tau Ceti `Subalgebra.IsHopfSubalgebra`; FiniteTensorAndExactModuleCategories
+§§0.3, 0.5; NonsymmetricTannakaReconstruction §1.3 (finite dual comparison).
+Source: [EO] Corollary 3.23.
+
+### 4.4 Representation categories of finite-dimensional Hopf algebras
+
+For a finite-dimensional Hopf algebra `H` over a field `k`, prove that
+`Rep(H)` of finite-dimensional modules is a finite tensor category, that a
+grouplike `g` with `gxg⁻¹=S²(x)` gives a pivotal structure with
+`dim^L X=Tr_X(g)` and `dim^R X=Tr_X(g⁻¹)`, and that for involutive `H`
+(`S²=id`, `g=1`) this structure is spherical with the ordinary dimensions,
+projected to `k`. For a Hopf subalgebra `K≤H`, prove that restriction
+`Rep(H)⥤Rep(K)` is an exact monoidal functor preserving these pivotal
+structures, with right adjoint `V ↦ Hom_K(H,V)`. No roadmap on main states
+these facts, and the pinned libraries do not have them.
+
+*Needs:* FiniteTensorAndExactModuleCategories §§0.1, 0.3; Tau Ceti
+`Subalgebra.IsHopfSubalgebra`; Mathlib Hopf algebras and module categories.
+Source: [EO] Remark 2.9(1) and the paragraph before Corollary 3.23.
+
+### 4.5 Traces of nilpotent endomorphisms
+
+In an abelian rigid pivotal category over `k` with exact tensor product,
+prove that the left trace of a nilpotent endomorphism vanishes, by additivity of
+the trace on exact sequences applied to the kernel filtration of the
+endomorphism. Deduce that a category admitting a pivotal monoidal functor to
+such a category satisfies the nilpotent-trace hypothesis of
+QuantumGroupsAtRootsOfUnity §9.1. This supplies that hypothesis for `Rep(H)`
+(§4.4), `Rep_k(G)` and `C^L` before §9.1 is applied to them in §§3.2, 4.2
+and 4.3.
+
+*Needs:* Tau Ceti pivotal traces; FiniteTensorAndExactModuleCategories §0.1.
+Source: [EO] Remark 2.9(2), citing [EGNO] Proposition 4.7.5.
 
 ## Dependency order and completion criterion
 
-The critical path is 0.1 and 4.1 → 4.2 → 4.3. The independent splitting path is
-0.2 → 1.1 → 1.2 and 2.1 → 2.3. The equivariantization path is 3.1 → 3.2 →
+The critical path is 0.1, 4.1 and 4.5 → 4.2 → 4.3, with 4.4 → 4.3. The
+splitting path is 0.2 → 2.1 → 1.1 → 1.2 → 2.3, with 2.1 → 2.2. The equivariantization path is 3.1 → 3.2 →
 3.3. The roadmap is complete only when the comparison equivalences and
 descended functors are constructed on the native quotient categories, not
 merely asserted on Grothendieck rings or on isomorphism classes of objects.
@@ -335,17 +404,26 @@ merely asserted on Grothendieck rings or on isomorphism classes of objects.
 ## Exact prerequisite contracts
 
 - QuantumGroupsAtRootsOfUnity §9.1 supplies the negligible tensor ideal,
-  native quotient, split-simple correspondence and nilpotent-trace input.
-- ArtinAlgebras §§0.2–0.3 supply Krull–Schmidt decomposition, uniqueness and cancellation;
-  §2.1 here owns the categorical-radical comparison and §2.2 its good-summand adapter.
+  native quotient and split-simple correspondence; vanishing of traces of
+  nilpotents is a hypothesis there, supplied here by §4.5.
+- RepresentationTheory/ArtinAlgebras §§0.2–0.3 supply Krull–Schmidt
+  decomposition, uniqueness and cancellation, and §0.6 the radical ideal
+  `TauCeti.jacobsonRadicalIdeal` with its matrix description. §2.1 here owns
+  only the comparison `N(C)=rad(C)` and §2.2 its good-summand adapter.
 - TannakianCategories §§1.2, 2.2 supply symmetric reconstruction;
   NonsymmetricTannakaReconstruction §§0.1–0.2, 1.1–1.2, 2.1–2.4 supply
-  comodule carriers, coends, reconstruction and duals.
+  comodule carriers, coends, reconstruction and duals, and §1.3 the finite case
+  `C ≃ End(ω)-mod` used in §4.3.
 - TensorGroupActionsAndEquivariantization §§1.1, 1.1b, 1.2 supply coherent
   actions, the finite-extension equivalence and projective stabilizer data.
   §3.2 here owns the averaging and twisted-stabilizer lemmas needed by the comparison.
-- FiniteTensorAndExactModuleCategories §§0.1, 0.3, 0.5 supply finite Hopf
-  representation carriers and chosen adjoints. §4.3 here owns Nichols–Zoeller freeness.
+- CohomologyOfGroups Layer 6 supplies group cochains and factor sets, and
+  RepresentationTheory/InductionRestriction Layer 7 projective representations
+  and twisted group algebras, for the stabilizer cocycles of §3.2.
+- FiniteTensorAndExactModuleCategories §§0.1, 0.3, 0.5 supply the progenerator
+  model of a finite category and chosen adjoints. It has no Hopf representation
+  carrier; §4.4 here owns `Rep(H)` with its pivotal structure and restriction,
+  and §4.3 Nichols–Zoeller freeness.
 - The complex unipotent/logarithm adapter in §1.3 consumes the triple form
   of NilpotentOrbits §2.1 and the `SL₂` representation comparison of
   QuantumGroupsAtRootsOfUnity §10.5.
