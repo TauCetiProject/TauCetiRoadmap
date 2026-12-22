@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "TensorGroupActionsAndEquivariantization"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "fe8c558f30732a0b77d78299d7e22d3850153d0fc689ab289d3c536af381fe01"
+note = "The overview and the conventions name the new Layer 5 and its base fields; what the existing sections require is unchanged."
