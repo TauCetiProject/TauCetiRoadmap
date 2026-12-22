@@ -426,11 +426,14 @@ Route for Lemma 3.12. Let `π : J_κ̄ → X`; as `κ ⊄ X`, `π` has a critica
 
 Route for Corollary 3.13. Induction on `κ`. Every `X ≺₁ J_κ` is `Σ₁`-elementary in
 `J_{sup(X ∩ On)}`, and suitable there when suitable for `κ`, so assume `sup(X ∩ On) = κ`. If
-`κ ⊆ X` then `X = J_κ`, by the `Σ₁` surjection of `κ` onto `J_κ` (FineStructureOfL §1.3, Lemma
-1.17). Otherwise Lemma 3.12 and the induction hypothesis for `X ∩ J_ρ` give `X ∈ L`.
+`κ ⊆ X` then `X = J_κ`, the union of the `S_ξ` for `ξ < κ` (FineStructureOfL §0.3): by induction
+on `ξ`, if `S_ξ ⊆ X` then `S_ξ ∈ X`, because `ξ ∈ X` and "`x = S_ξ`" is uniformly `Σ₁`
+(FineStructureOfL §1.2, Lemma 1.10), so `X` contains every `F_i(a, b)` with `a, b ∈ S_ξ ∪ {S_ξ}`,
+each `F_i` of FineStructureOfL §0.1 having a `Δ₀` graph, that is, all of `S_{ξ+1}`. Otherwise
+Lemma 3.12 and the induction hypothesis for `X ∩ J_ρ` give `X ∈ L`.
 
-*Needs:* MeasurableCardinalsAndUltrapowers §3.1; FineStructureOfL §§1.3–1.4, 2.1, 2.3, 5.1;
-ConstructibleUniverse §§0.3, 1.3–1.4, 2.2; §§2.1, 3.1.
+*Needs:* MeasurableCardinalsAndUltrapowers §3.1; FineStructureOfL §§0.1, 0.3, 1.2–1.4, 2.1, 2.3,
+5.1; ConstructibleUniverse §§0.3, 1.3–1.4, 2.2; §§2.1, 3.1.
 
 ### 3.3 Countably closed sets
 
@@ -507,8 +510,8 @@ when it meets every closed unbounded subset. Prove:
 
 ### Dependencies
 
-Layer 3 uses §2.1, MeasurableCardinalsAndUltrapowers §3.1, FineStructureOfL §§1.3–1.4, 2.1,
-2.3–2.5, 3.2, 4.2, 4.4, 5.1, ConstructibleUniverse §§0.3, 1.3–1.4, 2.2 and
+Layer 3 uses §2.1, MeasurableCardinalsAndUltrapowers §3.1, FineStructureOfL §§0.1, 0.3, 1.2–1.4,
+2.1, 2.3–2.5, 3.2, 4.2, 4.4, 5.1, ConstructibleUniverse §§0.3, 1.3–1.4, 2.2 and
 TransitiveModelsAndAbsoluteness §§0.4, 3.3.
 
 ## Layer 4: consequences for cardinals
@@ -607,7 +610,8 @@ Outside this roadmap:
 
 ### From FineStructureOfL
 
-- §1.3 (the `Σ₁` Skolem function and Lemma 1.17), §1.4 (condensation), §2.1 (a projectum below
+- §0.1 (the functions `F_0`–`F_14`), §0.3 (the hierarchy `S_ξ`), §1.2 (Lemma 1.10: "`x = S_ξ`"
+  is uniformly `Σ₁`), §1.3 (the `Σ₁` Skolem function), §1.4 (condensation), §2.1 (a projectum below
   the height is a cardinal, Lemma 2.2), §2.3 (projecta and soundness), §2.4 (the reducts
   `J_α^n`), §2.5 (`rΣ_{n+1}` elementary maps), §3.2 (upward extension and the term model), §4.2
   (fine ultrapowers), §4.4 (completeness and well-foundedness), §5.1 (soundness of every `J_α`).
