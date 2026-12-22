@@ -379,9 +379,10 @@ it to:
 
 Prove, for a hyperbolic group `G` (Conventions) and a generating family `P` with finite index
 type:
-- `(Set.range P.cone).Finite` (`finite_range_cone_of_fourPoint`; Cannon);
+- `(Set.range P.cone).Finite` (`finite_range_cone_of_fourPoint`; calegari13,
+  Lemma 3.2.1, after cannon84, Lemma 7.1);
 - the language of the geodesic words that are least, in the lexicographic order induced by a
-  linear order on `ι × Bool`, among the geodesic words with the same product is regular;
+  linear order on `ι × Bool`, among the geodesic words with the same product is regular (calegari13, Theorem 3.2.2);
 - hence the image of `P.growthSeries` in `ℚ⟦X⟧` is rational
   (`isRational_growthSeries_of_fourPoint`).
 
@@ -393,7 +394,8 @@ proves that it does not depend on the family.
 
 *Proof sketch.* Fix `k` large in terms of the hyperbolicity constant. The cone of `g` is
 determined by the *`k`-tail* of `g`, the set of `h` with `P.wordLength h ≤ k` and
-`P.wordLength (g * h) < P.wordLength g`, and there are finitely many `k`-tails (cannon84;
+`P.wordLength (g * h) < P.wordLength g`, and there are finitely many `k`-tails (calegari13,
+Lemma 3.2.1, where the `k`-tail is called the `k`-level; cannon84, Lemma 7.1;
 bridsonHaefliger99, Chapter III.Γ, Theorem 2.18). Two geodesic words with the same product stay
 within `k` of each other, prefix by prefix. So whether a geodesic word is least is decided by
 an automaton whose state, after a prefix `l`, is the set of `h` with `P.wordLength h ≤ k` such
@@ -504,8 +506,12 @@ Layers 1–2; ClassicalArithmeticCompletion §2.26; CoarseGeometryOfGroupsDictio
   §§12.1–12.2, Theorems 12.1 and 12.2, Exercises 2 and 4–8.
 - **bridsonHaefliger99.** M. Bridson and A. Haefliger, *Metric Spaces of Non-Positive Curvature*,
   Springer (1999), Chapter III.Γ, Section 2.
+- **calegari13.** D. Calegari, *The ergodic theory of hyperbolic groups*, Contemp. Math. 597
+  (2013), 15–52; arXiv:1111.0029v2, whose numbering is used: §3.2, Lemma 3.2.1 and
+  Theorem 3.2.2.
 - **cannon84.** J. W. Cannon, *The combinatorial structure of cocompact discrete hyperbolic
-  groups*, Geom. Dedicata 16 (1984), 123–148.
+  groups*, Geom. Dedicata 16 (1984), 123–148: Lemma 7.1, p. 139, a locator taken from
+  calegari13, Lemma 3.2.1.
 - **epsteinEtAl92.** D. B. A. Epstein, J. W. Cannon, D. F. Holt, S. V. F. Levy, M. S. Paterson
   and W. P. Thurston, *Word Processing in Groups*, Jones and Bartlett (1992), Chapters 2 and 3.
 - **neumannShapiro95.** W. D. Neumann and M. Shapiro, *Automatic structures, rational growth, and
