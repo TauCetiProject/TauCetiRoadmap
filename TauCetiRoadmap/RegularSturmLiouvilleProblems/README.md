@@ -90,7 +90,9 @@ and the crossing property: if `θ(x) ≥ k π` for an integer `k`, then `θ(y) >
 `y ∈ (x, b]`.
 
 Source: Teschl §5.5, (5.81)–(5.87), pp. 166–167; the differential equation is his Problem 5.24.
-(Proved here.)
+(Proved here.) Prior work: Prüfer angles with this equation and the crossing property are in
+MathGenome (for `p` continuously differentiable, the solution with `u(a) = 0`) and in PaperLib (for
+`p = 1`) (Scope, Prior formalization).
 
 Route.
 - *Positivity of `ρ`.* The system is `Y′ = M(x) Y` with `Y = (u, w)` and
@@ -180,7 +182,8 @@ equation of `Cⱼ` at `λⱼ` with Prüfer angle `θⱼ`, and let `c ∈ [a, b]`
 Source: Teschl Lemma 5.19, p. 170, whose proof refers to his Theorem 1.3, for `c ∈ (a, b)`. There
 the third part reads `p₁ = p₀` and `λ₀ r₀ − q₀ = λ₁ r₁ − q₁` on `(c, d)`; the first Check below is
 a case where the angles agree and `p₁ ≠ p₀`. The third part here is what subtracting the two angle
-equations gives, as in his proof. (Proved here.)
+equations gives, as in his proof. (Proved here.) Prior work: PaperLib proves the first part for
+`p₀ = p₁ = 1` and `c = a` (Scope, Prior formalization).
 
 Route. Write `Fⱼ(x, ϑ) = cos² ϑ / pⱼ(x) + (λⱼ rⱼ(x) − qⱼ(x)) sin² ϑ`, so `θⱼ′ = Fⱼ(x, θⱼ)` (1.1).
 By the hypotheses `F₁(x, ϑ) ≥ F₀(x, ϑ)` for all `x ∈ [a, b]` and `ϑ ∈ ℝ`, and
@@ -273,8 +276,8 @@ logarithm, monotonicity from the derivative, the intermediate value theorem.
 Throughout, `P` is a `RegularSLProblem a b`. For `μ ∈ ℝ`, `(u_μ, w_μ)` denotes the solution of the
 homogeneous equation at `μ` with `(u_μ(a), w_μ(a)) = (sin α, cos α)`, and `θ_μ` its Prüfer angle
 with `θ_μ(a) = α`; `Θ(μ) = θ_μ(b)`. Existence of `(u_μ, w_μ)`: Tau Ceti's
-`TauCeti.exists_continuousOn_eq_forall_mem_Icc_eq_picard` solves the integral form of
-`Y′ = M(x) Y` (1.1) on `[a, b]`, `M` continuous hence bounded and measurable, and the fundamental
+`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard` solves the integral form of
+`Y′ = M(x) Y` (1.1) on `[a, b]` with `t₀ = a`, `M` continuous hence integrable, and the fundamental
 theorem of calculus (`intervalIntegral.integral_hasDerivWithinAt_right`) turns it into
 `IsSolution`. Uniqueness of a solution with given data at `a` is the argument of 1.1, and two
 Prüfer angles of one solution with the same value at `a` are equal (their difference is
@@ -348,7 +351,7 @@ Route. By uniqueness `(u, w) = (u_λ, w_λ)` and `θ = θ_λ`.
   `k²` with `k > 0` and `tan(π k) = 1/k` (there is none `≤ 0`): `E₀ ≈ 0.1470` (`k ≈ 0.3834`) and
   `E₁ ≈ 1.4853` (`k ≈ 1.2187`).
 
-*Needs:* 1.1, 1.3; Tau Ceti `TauCeti.exists_continuousOn_eq_forall_mem_Icc_eq_picard`; Mathlib
+*Needs:* 1.1, 1.3; Tau Ceti `TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`; Mathlib
 `intervalIntegral.integral_hasDerivWithinAt_right`, `ODE_solution_unique_of_mem_Icc_right`,
 `norm_le_gronwallBound_of_norm_deriv_right_le`, `intermediate_value_Icc`.
 
@@ -364,7 +367,9 @@ Route. By uniqueness `(u, w) = (u_λ, w_λ)` and `θ = θ_λ`.
   number of zeros in `(a, b)` of the solution with `(u(a), w(a)) = (sin α, cos α)`.
 
 Source: Teschl Theorems 5.17 and 5.18, p. 169, and Theorem 5.11, p. 160 (simplicity).
-(Proved here.)
+(Proved here.) Prior work: MathGenome proves the first four items for Dirichlet conditions at
+both ends, and PaperLib the second to fourth items and strict monotonicity for `p = 1` (Scope,
+Prior formalization).
 
 Route. Notation of 2.1.
 - *`Θ → ∞`.* For `μ > 0` large, `m = μ r_m − q_M > 0`. Compare with the constant coefficients
@@ -499,7 +504,9 @@ on `[a, b]²` and symmetric there, such that:
 - there is a compact, symmetric bounded operator `R` on `L²([a, b], r dx)` with
   `R g = ∫ₐᵇ G(·, t) g(t) r(t) dt` almost everywhere for every `g ∈ L²`.
 
-Source: Teschl (5.59)–(5.69) and Lemmas 5.9–5.10, pp. 157–160. (Proved here.)
+Source: Teschl (5.59)–(5.69) and Lemmas 5.9–5.10, pp. 157–160. (Proved here.) Prior work:
+MathGenome has the Green kernel and a compact symmetric Green operator for Dirichlet conditions
+and `λ` far below the spectrum (Scope, Prior formalization).
 
 Route. Let `(u_a, w_a)` be the solution at `λ` with `(u_a, w_a)(a) = (sin α, cos α)` and
 `(u_b, w_b)` the one with `(u_b, w_b)(b) = (sin β, cos β)` (the existence of 2.1, for `u_b` on the
@@ -542,7 +549,8 @@ integrand `|G| |f(t)| |g(x)| r(t) r(x)` is integrable) and `G(x, t) = G(t, x)`.
 `L²([a, b], r dx)` and eigenfunctions `(uₙ, wₙ)` for `Eₙ` with `Bₙ = uₙ` almost everywhere. Every
 `f ∈ L²` is the norm limit of `∑ₙ ⟨Bₙ, f⟩ Bₙ`.
 
-Source: Teschl Theorem 5.11, p. 160. (Proved here.)
+Source: Teschl Theorem 5.11, p. 160. (Proved here.) Prior work: MathGenome proves this for
+Dirichlet conditions, and PaperLib for `p = r = 1` (Scope, Prior formalization).
 
 Route. `λ₀ = E₀ − 1` is not an eigenvalue (2.2); let `R` and `G` be as in 3.1 for `λ₀`.
 - *`ker R = 0`.* If `R g = 0`, the continuous function `F = (u_b A + u_a B)/W` of 3.1 (with
@@ -667,11 +675,56 @@ and the form domain (Teschl Lemmas 5.12–5.13), periodic boundary conditions an
 (Teschl §5.6; Hill's equation is SpecialFunctionsMathieu's), inverse problems (Borg, Ambarzumian),
 and Courant's nodal domain theorem.
 
-**Prior formalization.** Several public Lean developments prove special cases or neighbours of
-targets here. Among those read, none has a Prüfer angle, the oscillation theorem beyond
-`p = r = 1` with Dirichlet or Neumann conditions, Weyl's asymptotics, or the expansion theorem
-for a general regular problem.
+**Prior formalization.** Several public Lean developments prove special cases of targets here.
+Two of them, MathGenome and PaperLib, have Prüfer angles, the oscillation theorem and the
+expansion theorem for weighted regular problems: MathGenome for a general leading coefficient
+with Dirichlet conditions only, PaperLib for leading coefficient `1` with separated conditions
+(its expansion theorem also with weight `1`). None of those read has the comparison theorem 1.4
+with two leading coefficients and Wronskian end conditions, the Dirichlet count of 2.2 beyond
+`p = r = 1`, interlacing (2.3), Weyl's asymptotics (2.4), the Green
+function or the eigenbasis for separated conditions with general `p` and `r` (3.1–3.2), or the
+uniform convergence of 3.3. These remain new here, as does the quasi-derivative setting with `p`
+only continuous.
 
+- [MathGenome](https://github.com/Xuanxuan-Zhao/MathGenome) (Apache-2.0), files
+  `MathGenome/Internal/ODEDynamics/D13Unified/Ch10/` with statements in
+  `MathGenome/Internal/ODEDynamics/Specs/D13Unified/Ch10/`, for `−(p y′)′ + q y = λ w y` on
+  `[a, b]` with `p` continuously differentiable and positive, `q`, `w` continuous, `w > 0`, and
+  classical `C²` solutions. `Prufer.lean` constructs the Prüfer angle of the solution with
+  `y(a) = 0`, `(p y′)(a) = 1`, with the angle equation of 1.1 and upward crossings, and its strict
+  monotonicity in `λ` at `b` (1.3 at `b`, in strict form, for one equation and `λ₀ < λ₁`). With
+  Dirichlet
+  conditions at both ends, `Oscillation.lean` proves that the eigenvalues form an increasing
+  sequence tending to `∞` and that the eigenfunction for the `j`-th of them has `j − 1` zeros in
+  `(a, b)` (`oscillation_count`), part of 2.2; `Comparison.lean` proves that a solution at
+  `μ > λ` vanishes between consecutive zeros of a solution at `λ` (`comparison`), the case of 1.4
+  with one equation and zeros of `u₀` at both ends; `GreenKernel.lean` and `GreenOperator.lean`
+  build the Dirichlet Green kernel and a compact self-adjoint Green operator at `λ = −c` for
+  shifts `c` with `q + c w ≥ 1` (3.1 for Dirichlet conditions and such `λ`); and `Spectrum.lean`
+  proves that normalised eigenfunctions form a Hilbert basis of the complex space
+  `L²([a, b], w dx)`, with simple eigenvalues (`spectrum`), which is 3.2 for Dirichlet conditions.
+- [PaperLib](https://github.com/google-deepmind/formal-papers) (Apache-2.0). In
+  `PaperLib/Analysis/ODE/SturmLiouvilleNodal/`, for `−y″ + q y = λ w y` on `[a, b]` with `q`, `w`
+  integrable, `w` bounded below by a positive constant, and separated conditions
+  `y(a) cos γ + y′(a) sin γ = 0`, `y(b) cos δ + y′(b) sin δ = 0`: `SeparatedBoundary.lean` has the
+  Prüfer phase with any initial angle and upward crossings (1.1 for `p = 1`), and the count of
+  interior zeros when the phase at `b` meets the condition at `b` (the eigenfunction case of 1.2);
+  `SeparatedPruferSpectral.lean` proves the comparison of Prüfer
+  phases for two equations (`weightedSLPruferPhase_le_weightedSLPruferPhase`), the first part of
+  1.3 for `p₀ = p₁ = 1`, and the limits of the phase at `b` as `λ → ±∞`; `SeparatedSpectrum.lean`
+  defines the `n`-th eigenvalue by the phase at `b` and proves that `λ` is the `n`-th eigenvalue
+  iff some eigenfunction for `λ` has exactly `n` zeros in `(a, b)`
+  (`eq_slSeparatedEigenvalue_iff_exists_separated_ncard`), that every eigenvalue is one of
+  these, with strict monotonicity in `n` and one-dimensional eigenspaces: the eigenvalue criterion
+  of 2.1 and 2.2 for `p = 1`, apart from the limit `Eₙ → ∞` (not stated there, though it follows
+  from the limit of the phase) and the Dirichlet count. The substitution `t = ∫ₐˣ 1/p` turns the
+  homogeneous equation of Conventions 1 into this one with potential `p q` and weight `p r`, and
+  `du/dt` is the quasi-derivative `p u′`; so these parts of 2.2 for continuous `p` follow from
+  these files by a change of variable that they do not contain.
+  `PaperLib/Analysis/SturmLiouville/Basic.lean` gives, for `−u″ + q u` with `q ∈ L²(a, b)` and
+  separated conditions, a Hilbert basis of `L²(a, b)` of eigenfunctions of the weak problem with
+  eigenvalues tending to `∞` (`eigenBasis`, `tendsto_eigval_atTop`), which is 3.2 for
+  `p = r = 1`.
 - [lean-DLMF](https://github.com/bjbraams/lean-DLMF) by Bastiaan Braams (Apache-2.0; read at
   commit 621d29d). In `DLMFMathlib/Analysis/ODE/`: `SturmOscillation.lean` proves the oscillation
   theorem for `w″ = (V − h) w` on `[0, L]` with `V` continuous and bounded and Dirichlet or Neumann
@@ -734,10 +787,10 @@ for a general regular problem.
 
 ### From Tau Ceti
 
-- `TauCeti.exists_continuousOn_eq_forall_mem_Icc_eq_picard`
-  (`TauCeti/Analysis/ODE/Caratheodory.lean`): for `M : ℝ → E →L[ℝ] E` a.e. strongly measurable
-  and essentially bounded on `(a, b)`, `F` integrable, and `x₀ : E`, a curve continuous on
-  `[a, b]` with `x a = x₀` solving `x = x₀ + ∫ₐ (M x + F)` on `[a, b]`.
+- `TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`
+  (`TauCeti/Analysis/ODE/Caratheodory.lean`): for `M : ℝ → E →L[ℝ] E` and `F : ℝ → E`
+  integrable on `[a, b]`, `t₀ ∈ [a, b]` and `x₀ : E`, a curve `x` continuous on `[a, b]` with
+  `x t = x₀ + ∫_{t₀}^t (M x + F)` for every `t ∈ [a, b]` (stated with `ODE.picard`).
 - `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector_ne_zero`
   (`TauCeti/Analysis/InnerProductSpace/Spectrum.lean`): a compact symmetric injective operator on
   a Hilbert space has a Hilbert basis, indexed by a set of vectors, of eigenvectors with nonzero
