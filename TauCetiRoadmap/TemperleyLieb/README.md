@@ -1512,9 +1512,9 @@ Mathlib `MonoidalCategory`, `BraidedCategory`, `SymmetricCategory`, `Invertible`
 
 **Checks.**
 
-- In `TL(R, δ)^z` the original pair `(cup, cap)` satisfies the snakes only up to the sign `−1`; the
-  pair `(cup, −cap)` satisfies them, with circle `−δ`. Without the twist, `(cup, −cap)` has circle
-  `−δ` but fails both snakes.
+- For `R` nontrivial, in `TL(R, δ)^z` the original pair `(cup, cap)` satisfies the snakes only up to
+  the sign `−1`; the pair `(cup, −cap)` satisfies them, with circle `−δ`. Without the twist,
+  `(cup, −cap)` has circle `−δ` but fails both snakes.
 - `e_i ↦ −e_i` respects `e_i² = δ e_i` at `δ` and `−δ` (`(−e)² = e² = δ e = (−δ)(−e)`) and
   `e_i e_(i±1) e_i = e_i` (three signs), so the restriction to `End(of n)` is an algebra map.
 - `β^s` on `V ⊗ V` with `V` odd is `−β`, and `(β^s)² = 1`; `β^i` on `V ⊗ V` is `i β`, with square
@@ -1539,7 +1539,7 @@ sent to the super braiding `β^s` of §8.3. *Needs:* §§3.1a, 3.5, 3.6, 8.2, 8.
 
 - `ω(η) = ω(e₁, e₀) − ω(e₀, e₁) = −1 − 1 = −2`, and the snake
   `(𝟙 ⊗ ω)(η ⊗ 𝟙)(e₀) = ω(e₀, e₀) e₁ − ω(e₁, e₀) e₀ = e₀`. With `η' = e₀ ⊗ e₁ − e₁ ⊗ e₀` the circle
-  would be `+2`, but the snake gives `−1`: no rescaling of an `SL₂`-invariant self-duality of `V`
+  would be `+2`, but the snake gives `−1`, which is not `1` when `2 ≠ 0` in `R`: no rescaling of an `SL₂`-invariant self-duality of `V`
   changes the circle `−2`.
 - `1 + η ∘ ω` sends `e₀ ⊗ e₁` to `e₀ ⊗ e₁ + (e₁ ⊗ e₀ − e₀ ⊗ e₁) = e₁ ⊗ e₀` and fixes `e₀ ⊗ e₀`: it
   is the flip.
@@ -1617,14 +1617,14 @@ on it, and `Γ` sends it into the full subcategory of `Rep(SL₂)` on which the 
 
 - `Hom((2, 0), (0, 0)) = 0` in TLDetCat R δ, matching `Hom_GL₂(V ⊗ V, 𝟙) = 0` (`ω` is
   `det`-equivariant, not invariant), while `Hom((2, 0), (0, 1))` is spanned by the cap.
-- `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` restrict to the same `SL₂`-module: restriction is not
-  injective on objects, which is why the grading by `a` is kept in the objects.
+- For `R` nontrivial and `a ≠ b`, `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` are not isomorphic but
+  restrict to the same `SL₂`-module: restriction is not injective on objects, which is why the grading by `a` is kept in the objects.
 - The even part of `TL(R, δ)` contains no diagram with an odd number of boundary points, and its
-  envelope contains no summand of `of 1`.
+  envelope contains no nonzero summand of `of 1`.
 
 ### Examples
 
-- `Γ(e₁) = η ∘ ω` on `V ⊗ V` has rank one and trace `−2`; `1 + Γ(e₁)` is the flip (§8.4), and
+- For `R` nontrivial, `Γ(e₁) = η ∘ ω` on `V ⊗ V` has rank one and trace `−2`; `1 + Γ(e₁)` is the flip (§8.4), and
   `−1 − Γ(e₁)`, the image of the Kauffman braiding at `A = −1`, is minus the flip, the super
   braiding of `V ⊗ V` with `V` odd.
 - `Ψ` sends the cap `(2, 0) → (0, 1)` to `ω : V ⊗ V → D_1`, and the circle on `(0, 0)`, the cup
