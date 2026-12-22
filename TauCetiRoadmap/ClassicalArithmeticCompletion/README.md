@@ -11254,12 +11254,12 @@ where `U → Cl_𝔪(K)` sends the image of `α` to the class of the principal i
 they are also in bijection with the subgroups of order `d` of the group of complex characters of `Cl_𝔪(K)`, a subgroup of characters corresponding to its common kernel. From a presentation with diagonal relation matrix this set is listed by a finite search, and completeness of the list is a theorem. The conductor equals `𝔪` exactly when
 the index-`d` subgroup does not contain the kernel of `Cl_𝔪(K) → Cl_𝔫(K)` for any proper divisor `𝔫` of `𝔪`.
 
-The hypotheses in (a) are theorems about the data, and there are three of them.
+The presentation of `U` and the equalities `∏ I_i^{R_{k,i}} = (α_k)` of fractional ideals are verified directly. The class-group and unit data require three completeness checks.
 
 - Generation. The classes of the `I_i` generate `Cl(K)`. This is separate from the statements on relations and units, whose certificates in §§5.11a and 5.22 assume it. By §5.1 it suffices to give, for every prime ideal `𝔭` of norm at most the Minkowski bound, integers `e_i` and an
 element `β ∈ K^×` with `𝔭 ∏ I_i^{e_i} = (β)`.
-- Relations. The `R_k` generate the whole relation lattice, by §5.11a or §5.22.
-- Units. The `ε_i` generate `𝓞_K^×`, by §5.3 or §5.22. The certificate of §5.3a treats one prime at a time: it proves completeness only if it is given for every prime that can divide the index, and an independent bound for the index excludes the others.
+- Relations. The `R_k` generate the whole relation lattice, by §5.11a or §5.22, after the hypotheses of the certificate used are verified.
+- Units. The `ε_i` generate `𝓞_K^×`, by §5.3 or §5.22, after the hypotheses of the certificate used are verified. The certificate of §5.3a treats one prime at a time: it proves completeness only if every prime divisor of the index that is not tested is ruled out. An upper bound for the index is one way to do this.
 
 A family of units of finite index, or a relation lattice of finite index, does not suffice.
 
@@ -11271,6 +11271,7 @@ consequence of the relations of `U` and the images of the `ε_i`. For (b), Class
 - For `K = ℚ` and `𝔪 = (5)`, `U` has order 4 and `−1` has image of order 2, so the group has order 2, with field `ℚ(√5)`. For `𝔪 = (5)∞` the group has order 4, with field `ℚ(ζ_5)`: the real places of the modulus matter.
 - For `K = ℚ` and `𝔪 = (8)∞` the group is `C_2 × C_2`. It has three subgroups of index 2, giving `ℚ(i)`, `ℚ(√2)`, `ℚ(√−2)`, and one of index 4, giving `ℚ(ζ_8)`. No single character has order 4, so degree 4 is found by subgroups of characters and not by single characters.
 - Two characters of order `d > 2` that generate the same subgroup define the same extension.
+- For `K = ℚ`, `𝔪 = (5)`, `I_1 = (2)`, `R_1 = (1)` and `ε_1 = −1` the three completeness checks hold. With `α_1 = 1` the equality `(2) = (α_1)` fails, so the equalities of ideals must be verified separately.
 - For `K = ℚ(√−14)` and the empty family of ideals the relation lattice is `0` and complete, while `Cl(K)` has order 4: completeness of the relations does not give generation.
 - For `𝔪 = 1` the presentation is that of `Cl(K)` in §5.2.
 

@@ -845,8 +845,8 @@ embeddings `K →+* ℂ`. Let `S` be a finite set of rational primes that split 
 
 (d) Candidates. The reductions at `S` alone do not determine an element of `K`. Let `β` be an element with these reductions whose coordinates are integers of absolute value less than `P/2`, as in (b), or are
 fractions as in (c), with numerators and denominators within the bounds `M` and `D` and denominators prime to `P`, if such a candidate exists. If an element `α` with the same reductions satisfies the bounds of (b), respectively (c), in every coordinate, then `α = β`.
-Independently of how `β` was found, §0.13 (c) proves that `β` satisfies a given finite system of polynomial equations, provided that for each polynomial the strict inequality of §0.13 (c) is verified with a
-denominator and conjugate bounds of `β` itself, and that all its reductions at `S` vanish. Without a bound, agreement at a further prime ideal proves only a congruence at that ideal.
+Independently of how `β` was found, §0.13 (c) proves that `β` satisfies a given finite system of polynomial equations, provided that for each polynomial `g` of the system the strict inequality of §0.13 (c) is verified with a
+denominator and conjugate bounds of `β` itself, and `g(β)` reduces to zero at every prime above every `p ∈ S`, using a common denominator for the coordinates prime to `P`. Without a bound, agreement at a further prime ideal proves only a congruence at that ideal.
 
 The interface includes the coordinate bound (a), invertibility of the reduction matrix, uniqueness of the integral lift in (b), uniqueness in (c), and the comparison in (d).
 
