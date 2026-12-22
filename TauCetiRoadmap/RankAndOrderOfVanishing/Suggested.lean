@@ -31,8 +31,9 @@ Stated here:
 * the rank equality from the two joint statements and `P(1/2)` (6.3 (c)).
 
 The joint statements (5.3, 5.4) are propositions defined here; they enter the last theorem as
-hypotheses and are proved nowhere. Every headline of the roadmap is statable at the pins. The
-form 6.3 (b) of the rank equality, without `P(1/2)` among its hypotheses, is 6.3 (c) together with
+hypotheses, and the roadmap does not prove them. Every headline of the roadmap is statable at the
+pins. The form 6.3 (b) of the rank equality, without `P(1/2)` among its hypotheses, is 6.3 (c)
+together with
 4.1 (c), which obtains `P(1/2)` from 4.1 (b) and the theorem `RiemannHypothesis` of
 GeneralizedRiemannHypothesisFromWindowBounds §5.2; it is stated in the README only. The
 weak assertion of EllipticCurvePeriodsAndModularParametrizations §3.7, which 2.4 and 6.3 also

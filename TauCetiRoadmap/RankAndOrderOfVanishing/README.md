@@ -39,10 +39,11 @@ The headline theorems are these.
 The roadmap proves no unconditional rank statement. Its two joint statements are the formal
 library's, here under further hypotheses and with the zero-free clause of the first in an
 equivalent form; the first contains the Riemann hypothesis for `L(E, s)` and
-`rank ≤ order`, the second `order ≤ rank`, and the only proof known of either is the manuscript's.
-Otherwise both inequalities are known in general only in analytic rank at most one (Gross, Zagier
-and Kolyvagin), and for single curves of higher analytic rank, such as 389a1 and 5077a1, curve by
-curve; the Riemann hypothesis for `L(E, s)` is known for no `E`.
+`rank ≤ order`, the second `order ≤ rank`. The manuscript and a companion manuscript assert them;
+this roadmap assumes them as hypotheses of its rank equality and proves neither, so the Riemann
+hypothesis for `L(E, s)` enters it only through the first. Its Checks use the rank equality where
+the literature proves it: in analytic rank at most one, by the theorem of Gross, Zagier and
+Kolyvagin, and for single curves of higher analytic rank, such as 389a1 and 5077a1, curve by curve.
 
 It rests on EllipticCurveModularity (the attached newform, every local factor, the entire completed
 L-function), on EllipticCurvePeriodsAndModularParametrizations (the Euler product over the primes of
@@ -92,9 +93,9 @@ radial bound and the two joint statements, from which Layer 6 deduces the rank e
   Ceti's `WeierstrassCurve.shortCurve` at `(A : ℚ)` and `(B : ℚ)`; it is elliptic exactly when
   `4A³ + 27B² ≠ 0`. `E` is *carried to* `W_(A,B)` when `u • E = W_(A,B)` for
   some `u : WeierstrassCurve.VariableChange ℚ` (Mathlib's action).
-- **Joint statements.** A joint statement is a proposition defined here whose only known proof is the
-  manuscript's. Wherever a joint statement enters a theorem of this roadmap, it enters as a
-  hypothesis; it is proved nowhere.
+- **Joint statements.** A joint statement is a proposition defined here that the manuscript and its
+  companion assert and that the formal library assembles (5.3, 5.4). This roadmap does not prove a
+  joint statement: wherever one enters a theorem of this roadmap, it enters as a hypothesis.
 - **Formal statements.** `Suggested.lean` states the headline theorems: the bridge (1.2), its
   elliptic instance (2.4 (b)–(d)), modularity in coefficient form (3.2), the prime count (4.1 (a))
   and the rank equality (6.3 (c)), with the definitions they need (the three readings of 1.2,
@@ -358,7 +359,9 @@ Define the following statements.
   over every number field, and `WeierstrassCurve.Affine.Rat.weakBSD`, the assertion over `ℚ`.)
 - **The internal rank statement** `RI(E)`: `E` has exactly one L-function, and for every L-function
   `L` of `E` there is `r ∈ ℕ` with `ord(L, 1) = r` and `rk(E) = r`. Write `RI` for "`RI(E)` for every
-  `E`". (OAI26BSD Theorem 1.1, p. 1; OAI26lib, `BSD/Statement.lean`, `MainStatement`.)
+  `E`". `RI` is the rank part of the conjecture of Birch and Swinnerton-Dyer (BSD65, p. 79,
+  conjecture (A), with the zeta function of p. 82, (2.2)). (OAI26BSD Theorem 1.1, p. 1; OAI26lib,
+  `BSD/Statement.lean`, `MainStatement`.)
 - **The upper statement** `Upper(E)`: `E` has exactly one L-function, and every L-function `L` of `E`
   is nonzero on `Re s > 3/2` and has `ord(L, 1) = r ∈ ℕ` with `rk(E) ≤ r`. (OAI26BSD Theorem 1.2,
   p. 2; OAI26lib, `EllipticRank/Statement.lean`, `Upper`.)
@@ -436,8 +439,9 @@ the solution of the statement file.)
   convex continuation, and over a number field other than `ℚ` no continuation is claimed, so only (a)
   is stated there.
 - For 11a1 and 37a1 the internal and meromorphic statements, the weak predicate and the assertion of
-  EllipticCurvePeriodsAndModularParametrizations §3.7 all hold, with ranks `0` and `1` (Gross, Zagier
-  and Kolyvagin; ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
+  EllipticCurvePeriodsAndModularParametrizations §3.7 all hold, with ranks `0` and `1` (the theorem of
+  Gross, Zagier and Kolyvagin: GZ86, Theorems (6.3) and (7.3), and Zhang14, pp. 193–195;
+  ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
 
 *Needs:* §§1.1, 1.2, 2.2 and 2.3; EllipticCurvePeriodsAndModularParametrizations §§3.3, 3.4 and 3.7;
 EllipticCurves Layer 6 and EllipticCurves §7.3; EllipticCurveModularity Layer R29.6 (*Continuation and
@@ -596,7 +600,8 @@ manuscript's formal library. Prove:
   `y^σ (1 + log y)² ≥ 1`, and `log² y ≤ (1 + log y)²`.
 - **(b)** `RiemannHypothesis` implies `P(1/2)`: RiemannHypothesisStatementsAndConsequences §9.9 under
   the Riemann hypothesis, with the bound on `[1, y₀]` and the comparison `log² y ≤ (1 + log y)²` of
-  the route of (a) for one constant on `[1, ∞)`.
+  the route of (a) for one constant on `[1, ∞)`. Under the Riemann hypothesis the classical bound
+  is explicit: `abs(θ(y) − y) < √y·log² y/(8π)` for `y > 599` (Schoenfeld76, Theorem 10, (6.3)).
 - **(c)** `P(1/2)` holds: (b), with `RiemannHypothesis` as a theorem
   (GeneralizedRiemannHypothesisFromWindowBounds §5.2).
 - **(d)** `P(σ)` implies `P(σ′)` for `σ ≤ σ′`, and `P(1)` holds by Chebyshev's bound
@@ -720,7 +725,7 @@ By 5.1 it is equivalent to "if `P(1/2)`, then `Rad(E)` for every `E`", and by 5.
 hypothesis for `L(E, s)`. It is a joint statement: the manuscript asserts its rank bound
 (OAI26BSD Theorem 1.2, p. 2, taking the order of vanishing from OAI26RHE Corollary 1.4, p. 3, as it
 says on p. 4), the companion manuscript its zero-free clause (OAI26RHE Theorem 1.1, p. 1), and the
-formal library assembles the three clauses; no other proof is known. The formal library states the
+formal library assembles the three clauses. The formal library states the
 zero-free clause as the Riemann hypothesis for the completed function; here it is `ZF(E)` in the form
 of 5.1, equivalent to the library's by 5.2.
 
@@ -732,8 +737,11 @@ Lean: `ArithmeticJointStatement`.
 **Checks.**
 
 - For a curve of analytic rank at most `1`, given modularity, the rank bound is the theorem of Gross,
-  Zagier and Kolyvagin (ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*): for 11a1 it reads
-  `0 ≤ 0`, for 37a1 `1 ≤ 1`. The zero-free clause is open for every single curve.
+  Zagier and Kolyvagin (GZ86, Theorems (6.3) and (7.3); Zhang14, pp. 193–195;
+  ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*): for 11a1 it reads `0 ≤ 0`, for 37a1
+  `1 ≤ 1`. That theorem concerns the order at the centre only and gives no zero-free clause: in this
+  roadmap `ZF(E)`, for 11a1 and 37a1 as for every curve, enters only through the arithmetic joint
+  statement.
 
 *Needs:* §§2.2, 4.1, 5.1 and 5.2; for a Check only, ArithmeticStatisticsPartVI Layer 4 (*Heegner
 logarithm and low rank*).
@@ -748,7 +756,7 @@ independent points.
 
 It is a joint statement: its conclusion follows from the manuscript's Theorem 1.3 (p. 2), proved
 through its criterion for extracting points (Theorem 15.1, p. 873), applied to `E` and carried to
-`W_(A,B)`; the formal library states that conclusion with no hypothesis; no other proof is known.
+`W_(A,B)`; the formal library states that conclusion with no hypothesis.
 
 Lean: `ShortModelJointStatement`, with `W_(A,B)` written as Tau Ceti's `WeierstrassCurve.shortCurve`.
 
@@ -760,7 +768,8 @@ Lean: `ShortModelJointStatement`, with `W_(A,B)` written as Tau Ceti's `Weierstr
 - 37a1, `y² + y = x³ − x`, is carried to `y² = x³ − 16x + 16` by `X = 4x`, `Y = 8y + 4`, with
   `4·(−16)³ + 27·16² = −9472 ≠ 0`; its L-function has order `1`, and the point `(0, 4)`, the image of
   the generator `(0, 0)`, has infinite order, so the conclusion at `a = 1` holds, as Gross, Zagier and
-  Kolyvagin give for analytic rank `1` (ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*).
+  Kolyvagin give for analytic rank `1` (GZ86, Theorem (7.3); ArithmeticStatisticsPartVI, *Heegner
+  logarithm and low rank*).
 - Independence is not nonvanishing: on 11a1 the nonzero point `(5, 5)` is torsion (Conventions).
 
 *Needs:* §§2.2, 3.1, 4.1 and 5.3; Tau Ceti `WeierstrassCurve.shortCurve`; for a Check only,
@@ -855,8 +864,9 @@ and without the assertion of EllipticCurvePeriodsAndModularParametrizations §3.
 
 - The ranks and analytic ranks `0, 0` for 11a1, `1, 1` for 37a1, `2, 2` for 389a1 and `3, 3` for 5077a1
   (EllipticCurvePeriodsAndModularParametrizations §3.4 and worked examples `389.a1` and `5077.a1`) agree
-  with `RI`; the last two lie outside analytic rank at most `1`, where no general theorem gives
-  `RI(E)`, and for them the equality is verified curve by curve.
+  with `RI`; the last two lie outside analytic rank at most `1`, the range of the theorem of Gross,
+  Zagier and Kolyvagin (Zhang14, pp. 193–195), and for them the equality is verified curve by curve:
+  for 5077a1, the rank is BGZ85, §2, pp. 475–476, and the triple zero BGZ85, p. 479.
 
 *Needs:* §§2.3, 2.4, 3.2, 4.1, 5.3, 5.4, 6.1 and 6.2; for a Check only,
 EllipticCurvePeriodsAndModularParametrizations §3.4 and its worked examples `389.a1` and `5077.a1`.
@@ -887,7 +897,9 @@ examples `389.a1` and `5077.a1` of EllipticCurvePeriodsAndModularParametrization
   through EllipticCurvePeriodsAndModularParametrizations §3.7 or through a meromorphic continuation use
   the bridge of 1.2 and 2.4 to pass between the three.
 - Applications of the rank equality (weighted counts of prime powers, ranks of quadratic twists,
-  Tunnell's criterion for congruent numbers) can be stated given `RI` (6.3).
+  Tunnell's criterion for congruent numbers) can be stated given `RI` (6.3). Tunnell83 proves one
+  direction of the criterion and derives the other from the conjecture of Birch and Swinnerton-Dyer
+  (Theorem 4 and the conjecture after it, p. 330).
 
 ## Scope and ownership
 
@@ -901,7 +913,6 @@ with one constant on `[1, ∞)`, in the formal library's form (4.1;
 RiemannHypothesisStatementsAndConsequences §9.9 has the `O`-bounds for large `y`); the rank bound, the
 zero-free statement, the radial bound and the two joint statements (Layer 5); and the deduction of the
 rank equality (Layer 6).
-No other roadmap states these.
 
 Stated by other roadmaps or already in the library, and used above:
 
@@ -925,7 +936,8 @@ Stated by other roadmaps or already in the library, and used above:
 - The theorem of Gross, Zagier and Kolyvagin in analytic rank at most one, named only in Checks:
   ArithmeticStatisticsPartVI, *Heegner logarithm and low rank*.
 
-Not planned in any roadmap: proofs of the two joint statements. The manuscript OAI26BSD proves the
+This roadmap does not prove the two joint statements; they enter its theorems as hypotheses
+(Conventions). The manuscript OAI26BSD proves the
 rank bound in its Part I, taking the order of vanishing from OAI26RHE, and the short-model statement
 in its Part II (through Theorems 12.1, 13.6, 14.3 and 15.1, pp. 756–873); its formal library closes
 both through its own form of modularity and its own statements on the zeros of zeta functions of
@@ -1068,3 +1080,17 @@ equivalence of 5.2, is outside this roadmap. The manuscript's applications
   `BSD/RADCOM/`, `EllipticRank/`, `RankCircuits/` and `Transcendence/MixedTate/Modular/Newform.lean`.
 - [OAI26CC] OpenAI, comparator statement file `lean/ComparatorChallenges/BSD.lean` with `BSD.json`
   (same repository and commit).
+- [BGZ85] J. P. Buhler, B. H. Gross and D. B. Zagier, *On the conjecture of Birch and Swinnerton-Dyer
+  for an elliptic curve of rank 3*, Math. Comp. 44 (1985), 473–481. §2 (pp. 475–476), the rank of
+  5077a1; p. 479, its triple zero at `1`.
+- [BSD65] B. J. Birch and H. P. F. Swinnerton-Dyer, *Notes on elliptic curves. II*, J. reine angew.
+  Math. 218 (1965), 79–108. Conjecture (A) (p. 79); the zeta function (2.2) (p. 82).
+- [GZ86] B. H. Gross and D. B. Zagier, *Heegner points and derivatives of L-series*, Invent. Math. 84
+  (1986), 225–320. Theorem (6.3) (p. 230); Theorem (7.3) (p. 231).
+- [Schoenfeld76] L. Schoenfeld, *Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II*,
+  Math. Comp. 30 (1976), 337–360. Theorem 10, (6.3) (p. 337).
+- [Tunnell83] J. B. Tunnell, *A classical Diophantine problem and modular forms of weight 3/2*,
+  Invent. Math. 72 (1983), 323–334. Theorem 4 and the conjecture after it (p. 330).
+- [Zhang14] W. Zhang, *Selmer groups and the indivisibility of Heegner points*, Cambridge J. Math. 2
+  (2014), 191–253. Pp. 193–195, the theorem of Gross, Zagier and Kolyvagin in analytic rank at most
+  one, cited by the locator OAI26BSD gives (p. 2).
