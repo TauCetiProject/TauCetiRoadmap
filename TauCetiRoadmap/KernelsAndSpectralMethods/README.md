@@ -399,7 +399,7 @@ Layer 1.
   `‖xᵢ - xⱼ‖²` and centre). Conversely MSS-A06 factors `B = AᵀA` with `A` of `p` rows; the columns
   of `A` realize `Δ`, since `Bᵢᵢ + Bⱼⱼ - 2Bᵢⱼ = Δᵢⱼ²` by `H Δ∘Δ H` and the zero diagonal.
 
-*Needs:* MSS-A05 to MSS-A07, MSS-A09; Mathlib `Matrix.PosSemidef`, `Matrix.rank`.
+*Needs:* MatrixSpectralStatistics §A2, §A3; Mathlib `Matrix.PosSemidef`, `Matrix.rank`.
 
 ### 5.2 Best positive semidefinite approximation of bounded rank
 
@@ -1331,7 +1331,7 @@ are:
   `TauCeti.exists_finset_isCover_of_subset_closedBall`
   (`TauCeti/Analysis/Normed/Module/CoveringNumber.lean`).
 - `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` (McDiarmid,
-  `TauCeti/Probability/McDiarmid.lean`).
+  `TauCeti/Probability/McDiarmid/Basic.lean`).
 - `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance.lean`) and
   `TauCeti.Probability.empiricalFiniteMeasure`
   (`TauCeti/Probability/Process/EmpiricalMeasure.lean`).

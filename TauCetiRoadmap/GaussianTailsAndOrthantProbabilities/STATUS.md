@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"GaussianTailsAndOrthantProbabilities","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"Plackett's identity stated as the rho-derivative of bivariateNormalCdf (2.2); strict monotonicity in rho and the Frechet endpoint values (2.3)","state":"partial"}],"readme_sha":"c209510e3c16ecb4fb1bb4f043186e2df22b81efc94e30f10d3731b0f0f7c69e","roadmap":"GaussianTailsAndOrthantProbabilities","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: GaussianTailsAndOrthantProbabilities
+
+This file documents the status of the GaussianTailsAndOrthantProbabilities roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done: the Mills ratio and the Gaussian hazard rate have all their whole-line shape theorems. Most of Layer 2 is done too: Sheppard's quadrant formula, the trivariate and equicorrelated orthant formulas, the bivariate distribution function and Owen's formula. Two targets remain. Plackett's identity has not yet been stated for `Φ₂` itself, and strict monotonicity in `ρ` with the Fréchet endpoints has not begun.
+
+### Named results
+
+- **Shape of the Mills ratio**: `R = (1 − Φ)/φ` is strictly decreasing ([`strictAnti_millsRatio`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/MillsRatio.html#TauCeti.Probability.strictAnti_millsRatio)) and strictly convex ([`strictConvexOn_millsRatio`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/MillsRatio.html#TauCeti.Probability.strictConvexOn_millsRatio)) on all of `ℝ`, not just on the half-line.
+- **The hazard-rate derivative bounds**: the hazard rate `λ = φ/(1 − Φ)` has derivative `λ(x)(λ(x) − x)`, which lies strictly between `0` and `1` at every real `x` ([`gaussianHazard_mul_sub_lt_one`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/MillsRatio.html#TauCeti.Probability.gaussianHazard_mul_sub_lt_one)). Consequently both `Φ` and `1 − Φ` are strictly log-concave ([`strictConcaveOn_log_one_sub_cdf_gaussianReal`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/MillsRatio.html#TauCeti.Probability.strictConcaveOn_log_one_sub_cdf_gaussianReal)).
+- **Sheppard's quadrant formula**: a centred normal pair with unit variances and correlation `ρ`, `|ρ| ≤ 1`, has both coordinates positive with probability `1/4 + arcsin ρ/(2π)` ([`measureReal_quadrant_multivariateGaussian`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/Basic.html#TauCeti.Probability.measureReal_quadrant_multivariateGaussian)).
+- **The trivariate orthant formula**: for any positive semidefinite `3 × 3` correlation matrix `C`, singular or not, all three coordinates are positive with probability `1/8 + (arcsin C₀₁ + arcsin C₀₂ + arcsin C₁₂)/(4π)` ([`measureReal_orthant_multivariateGaussian_fin_three`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Trivariate.html#TauCeti.Probability.measureReal_orthant_multivariateGaussian_fin_three)).
+- **The equicorrelated orthant**: with all correlations `1/2`, the positive orthant in `n` dimensions has probability `1/(n + 1)` ([`measureReal_orthant_multivariateGaussian_equicorr_half`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Orthant.html#TauCeti.Probability.measureReal_orthant_multivariateGaussian_equicorr_half)). The proof uses the general fact that each point of an i.i.d. sample with null singletons is the strict maximum with equal probability.
+
+### Notable definitions and infrastructure
+
+- **The bivariate distribution function** `Φ₂(h, k; ρ)` ([`bivariateNormalCdf`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/Basic.html#TauCeti.Probability.bivariateNormalCdf)) is defined on Mathlib's multivariate Gaussian. For `|ρ| < 1` it equals `∫_(−∞)^h φ(x) Φ((k − ρx)/√(1 − ρ²)) dx` ([`bivariateNormalCdf_eq_integral`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/Basic.html#TauCeti.Probability.bivariateNormalCdf_eq_integral)), the representation that Owen's formula and Plackett's identity both start from.
+- **Plackett's identity in integral form**: differentiating that integral in `ρ`, for `|ρ| < 1`, gives the bivariate normal density at `(h, k)` ([`hasDerivAt_integral_Iic_gaussianPDFReal_mul_cdf_gaussianReal`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/Plackett.html#TauCeti.Probability.hasDerivAt_integral_Iic_gaussianPDFReal_mul_cdf_gaussianReal)). The [density](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/PDF.html#TauCeti.Probability.bivariateNormalPDFReal) is [positive exactly for nonsingular correlations](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/PDF.html#TauCeti.Probability.bivariateNormalPDFReal_pos_iff), which is the input that strict monotonicity in `ρ` needs.
+- **The Mills-ratio comparison lemma**: a strict subsolution of `R′ = xR − 1` that is bounded above lies below `R` ([`lt_millsRatio_of_hasDerivAt`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/MillsRatio.html#TauCeti.Probability.lt_millsRatio_of_hasDerivAt)). It yields the strict whole-line bounds `R(x) > x/(1 + x²)` and the Birnbaum–Komatu bound `R(x) > (√(x² + 4) − x)/2`.
+
+### Roadmap coverage
+
+Layer 1 is done: §1.0 (both definitions and the comparison bounds), §1.1 and §1.2 are all in the tree, with each two-part target stated as separate theorems. Layer 2 is partial. §2.0 is done: the correlation matrix, `Φ₂`, the density and the integral formula. §2.1 ([Owen's formula on `k = 0`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Bivariate/Basic.html#TauCeti.Probability.bivariateNormalCdf_zero_right_eq_owensT)), §2.4, §2.5 and §2.6 are done. §2.2 is done only in integral form. A search of the tree index finds no `ρ`-derivative of `bivariateNormalCdf`, and nothing for §2.3's strict monotonicity in `ρ` or its Fréchet endpoint values.
+
+## The frontier
+
+- **Plackett's identity for `Φ₂` (§2.2)**: restate the integral-form identity as the derivative of `r ↦ bivariateNormalCdf r h k` at `ρ`. The integral formula holds on the open set `|r| < 1`, so this only transfers the derivative across a local equality.
+- **Concordance ordering and Fréchet endpoints (§2.3)**: prove that `Φ₂(h, k; ±1)` equals `max(Φ(h) + Φ(k) − 1, 0)` and `Φ(min(h, k))`, that `ρ ↦ Φ₂` is continuous on `[−1, 1]` (via the library's continuity of Gaussian laws and the portmanteau theorem), and that it is strictly increasing. Strict increase needs the §2.2 restatement above together with positivity of the density.

@@ -186,6 +186,8 @@ PH3.2 in their own right, so no target waits for the library:
   Hölder spaces `C^{k,α}`. Lane A states these in prose without Lean names. Higher-order
   extension, change of variables and local compactness on planar domains and half-discs are PH1
   targets.
+  For PH5.2's boundary charts: §4.2 (D17), the Dirichlet problem with boundary data for a
+  bounded coercive form, and §5.1 (E20), the global `Hᵏ` estimates on smooth bounded domains.
 - [CharacteristicClasses](../CharacteristicClasses/README.md) C2.3 (the diagonal trace
   comparison with the alternating Betti sum) and C3.0 (`c₁` of a line defined as the Euler class
   `e`, `c₁(E) = c₁(det E)`, the signed zero count, and the tensor and Whitney formulas evaluated
@@ -320,7 +322,7 @@ Prove the higher orders by induction on `k` from them.
   sends `ℝ` to `ℝ`, so it is admissible on half-discs, while `z ↦ iz` is not: it does not
   preserve `ℝ`.
 
-*Needs:* PH1.1; Tau Ceti `W1p` files `Morrey`, `HolderEmbedding`, `ChainRule`,
+*Needs:* §1.1; Tau Ceti `W1p` files `Morrey`, `HolderEmbedding`, `ChainRule`,
 `Multiplication` and `SupercriticalMultiplication`; PDE Lane A item 4 and item 7.
 
 ### 1.3 Local compactness
@@ -340,7 +342,7 @@ Prove local Rellich for these classes: a sequence bounded in `W^{k+1,p}` on comp
   uniformly to `0`, while `Du_m = cos(mt)` has no convergent subsequence: convergence is in
   `W^{k,p}`, not `W^{k+1,p}`.
 
-*Needs:* PH1.1, PH1.2; PDE Lane A item 6's Rellich–Kondrachov; Tau Ceti `W1p.LocalCompactness`.
+*Needs:* §1.1, §1.2; PDE Lane A item 6's Rellich–Kondrachov; Tau Ceti `W1p.LocalCompactness`.
 
 ### Examples
 
@@ -422,7 +424,7 @@ subsets of `L`.
   so the conclusion does not depend on the sign of `J`.
 
 *Needs:* Mathlib `IsSmoothEmbedding`, `mfderiv`; Tau Ceti `IsMaximalTotallyReal` and the
-Lagrangian/totally real comparison; PH2.1.
+Lagrangian/totally real comparison; §2.1.
 
 ### 2.3 Adapted coordinates along a totally real submanifold
 
@@ -457,7 +459,7 @@ derivative of `J`, which is why the boundary statements of PH5 need `ℓ ≥ 2`.
   At `ℓ = 1` the pushed-forward structure is only continuous, which is why PH5.1's boundary
   case starts at `ℓ = 2`.
 
-*Needs:* PH2.1, PH2.2; Mathlib's inverse function theorem; Tau Ceti `IsMaximalTotallyReal`.
+*Needs:* §2.1, §2.2; Mathlib's inverse function theorem; Tau Ceti `IsMaximalTotallyReal`.
 
 ### 2.4 Isothermal coordinates and bordered Riemann surfaces
 
@@ -514,7 +516,7 @@ charts.
   one circle and two circles respectively. A gluing by `z ↦ −z̄` instead of `z ↦ z̄` on the
   boundary charts would not match the induced structures across `ℝ`.
 
-*Needs:* PH2.1; PH3.1's Cauchy and Beurling operators on Hölder spaces; Mathlib
+*Needs:* §2.1; §3.1's Cauchy and Beurling operators on Hölder spaces; Mathlib
 `ModelWithCorners`, `𝓡∂ 2`, `StructureGroupoid`, `HasGroupoid` and analytic charted spaces.
 
 ### Examples
@@ -575,7 +577,7 @@ licence requirements.
   circle (`∂Tf` jumps from `0` to `−1/w²`); for the `C^{0,α}` function `f(z) = |z|^α χ(z)`,
   `Tf` is `C^{1,α}` near `0`, one derivative better.
 
-*Needs:* PH1.1; Tau Ceti's Cauchy–Pompeiu and Calderón–Zygmund files at `333c9e49`, until then
+*Needs:* §1.1; Tau Ceti's Cauchy–Pompeiu and Calderón–Zygmund files at `333c9e49`, until then
 their statements as targets here; PDE Lane A item 7's Hölder spaces; Mathlib's Cauchy integral
 formula.
 
@@ -618,8 +620,8 @@ For `1 < q < ∞`, `k ≥ 0` and compact `K ⊆ Ω`:
   `ξ ∈ W^{1,r}` holds exactly for `r < 2`: the statement is consistent at every `r`, and
   nothing is claimed at `r = 2`, where `f ∉ L²`.
 
-*Needs:* PH3.1; Tau Ceti `WeaklyHarmonicOn`, `WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq` and
-the mean value property at `333c9e49`, until then Weyl's lemma as a target here; PH1.1–PH1.2.
+*Needs:* §3.1; Tau Ceti `WeaklyHarmonicOn`, `WeaklyHarmonicOn.exists_harmonicOnNhd_ae_eq` and
+the mean value property at `333c9e49`, until then Weyl's lemma as a target here; §§1.1–1.2.
 
 ### 3.3 Interior estimates with Sobolev coefficients
 
@@ -680,7 +682,7 @@ Prove it in three lemmas, following McDuff–Salamon §B.4.
   constant must grow, since `ξ = e^{−ms}` has `Dξ = 0` with `‖ξ‖_{W^{1,q}} / ‖ξ‖_{L^q}` of
   order `m`.
 
-*Needs:* PH1.2's mixed-exponent products; PH3.2's divergence-form Laplace regularity; the
+*Needs:* §1.2's mixed-exponent products; §3.2's divergence-form Laplace regularity; the
 Morrey embedding of PDE Lane A item 4.
 
 ### 3.4 Totally real boundary conditions on the half-disc
@@ -734,7 +736,7 @@ trivializations. For nonlinear boundary conditions, use PH2.3's adapted charts.
   `s + i|t|`, which is not holomorphic for `t < 0`, so the conjugation is what makes the doubled
   function a solution.
 
-*Needs:* PH1.1's half-disc classes and reflection; PH3.3; PDE Lane A item 6's trace; Tau Ceti's
+*Needs:* §1.1's half-disc classes and reflection; §3.3; PDE Lane A item 6's trace; Tau Ceti's
 totally real Schwarz reflection (`Reflection/TotallyReal`).
 
 ### 3.5 Similarity principle and unique continuation
@@ -783,7 +785,7 @@ holomorphic `σ` with `σ(z₀) = 0` and `ξ = Φσ` on the disc.
 - Order of zeros: `ξ = z²` has a zero of order `2` at `0`, isolated, and the orders of the
   zeros of `ξ = Φσ` are those of the holomorphic `σ`, since `Φ` is invertible.
 
-*Needs:* PH1.1–PH1.2; PH3.1's Cauchy operator; PH3.4's reflection for the boundary version; Tau
+*Needs:* §§1.1–1.2; §3.1's Cauchy operator; §3.4's reflection for the boundary version; Tau
 Ceti's scalar similarity principle at `333c9e49` for the `n = 1` comparison, until then a
 target here.
 
@@ -836,7 +838,7 @@ isothermal chart `φ` of PH2.4 and every chart `ψ` of `M`, on the open part of 
   agrees with `mfderiv` since `u` is smooth; a definition reading `du` off `∂̄u` alone would
   lose the `∂u` component.
 
-*Needs:* PH1.1, PH1.2; PH2.4's isothermal charts; Mathlib `mfderiv`.
+*Needs:* §1.1, §1.2; §2.4's isothermal charts; Mathlib `mfderiv`.
 
 ### 4.2 The weak pseudoholomorphic equation
 
@@ -880,7 +882,7 @@ class.
   equation with `η(z, x) = J_t(x) X_t(x)`, the coordinate form of `2ν(∂_s)` for the `ν` of the
   Conventions: `2 · ½ J_t X_t = J_t X_t`.
 
-*Needs:* PH1.1, PH2.1, PH2.2, PH4.1; Tau Ceti `IsPseudoholomorphic` and
+*Needs:* §1.1, §2.1, §2.2, §4.1; Tau Ceti `IsPseudoholomorphic` and
 `isPseudoholomorphicAt_iff_isJHolomorphicAt`.
 
 ### Examples
@@ -968,8 +970,8 @@ fact that a `C¹` map is `W^{1,p}_loc` for every `p`.
 - Holomorphic maps: `u = z` on `Ω = D_1` with `J = i`, `η = 0` satisfies every conclusion with
   every `ℓ`; `u = z̄` satisfies none, since it fails the hypothesis.
 
-*Needs:* PH1.2's composition and products; PH2.3's adapted charts; PH3.3 with `S = 0`; PH3.4;
-PH4.1, PH4.2.
+*Needs:* §1.2's composition and products; PH2.3's adapted charts; §3.3 with `S = 0`; §3.4;
+§4.1, §4.2.
 
 ### 5.2 Uniform estimates
 
@@ -1006,6 +1008,48 @@ equation exist with `D^k u_{φ(m)} → D^k v` locally uniformly on `Ω` for ever
 is smooth on `Ω` by PH5.1, so `du_m` is its classical derivative; the gradient bound gives the
 `W^{1,p}` bound on compact subsets that the uniform estimate above needs.
 
+**Charts for varying `j_m`.** The fixed-`j` estimates of PH3.3 and PH3.4 reach
+`(j_m, J_m, ν_m)` through charts in which `j_m = i` that converge as `m → ∞`. McDuff–Salamon's
+proof of Theorem B.4.2 (p. 572) assumes such charts without comment; prove that they exist.
+Every point of `Σ` has a neighbourhood `V` such that for all large `m` there are isothermal
+charts `φ_m` for `j_m` on `V`, interior or bordered as the point is, converging in `C^∞` to an
+isothermal chart `φ` for `j`.
+
+- *Interior.* Run PH2.4's Beltrami construction on the Beltrami coefficients `μ_m → μ` of
+  `j_m`, with one cutoff scale `ε` for all large `m`. The real-linear normalization depends
+  continuously on `μ_m(0)`, and the fixed point of `h = μ_{m,ε}(1 + Bh)` depends continuously
+  on `μ_{m,ε}` because the contraction constant is uniform, so `φ_m → φ` in `C^{ℓ+1,α}` for
+  each `ℓ`. The charts built at levels `1` and `ℓ` differ by holomorphic maps that converge in
+  `C¹`, hence in `C^∞` on compact subsets, so `φ_m → φ` in `C^∞`. Wendl's Corollary 2.110
+  (pp. 80–81) states this case for the inverse maps, holomorphic embeddings of the unit disc
+  into `(Σ, j_m)`.
+- *Boundary.* Take a bordered isothermal chart for `j` onto a half-disc, so that `j = i` and
+  `j_m → i` in `C^∞` there, and fix a smooth bounded simply connected domain `Ω` whose closure
+  lies in that half-disc and whose boundary contains `[−r, r]`. Let `v_m` solve
+  `d(dv_m ∘ j_m) = 0` on `Ω` with `v_m = t` on `∂Ω`. This is a divergence-form equation
+  `div(A_m ∇v_m) = 0` with `A_m` symmetric positive definite and `A_m → 1` in `C^∞(Ω̄)`, so
+  PDE §4.2 gives `v_m`. PDE §5.1's global `Hᵏ` estimates give `v_m → t` in every `Hᵏ(Ω)`, with
+  constants uniform in `m`: `v_m − t ∈ H¹₀(Ω)` tends to `0` in `H¹` by §4.2's a priori bound
+  and solves `Δ(v_m − t) = −div((A_m − 1)(∇t + ∇(v_m − t)))`, so the estimate for `Δ` applies
+  and absorbs the term in `∇(v_m − t)` for large `m`, since `A_m → 1` in `C^∞(Ω̄)`. PDE §1.4's
+  embeddings then give `v_m → t` in `C^∞(Ω̄)`. So `v_m = 0` on `[−r, r]` and `∂_t v_m ≠ 0`
+  near `0` for large `m`. The form `dv_m ∘ j_m` is closed and `Ω` is simply connected, so it
+  has a primitive `w_m` with `w_m(0) = 0`, and `w_m → s`. The map `φ_m = w_m + i v_m`
+  satisfies `dφ_m ∘ j_m = i dφ_m`, sends `[−r, r]` into `ℝ` and converges to the identity in
+  `C^∞(Ω̄)`. To apply the inverse function theorem at the boundary point `0`, fix `ρ ≤ r` with
+  `D⁺_ρ ⊆ Ω̄` and let `ψ_m` be the identity plus the extension of `φ_m − id` from `D⁺_ρ` to
+  `D_ρ` by PH1.1's reflection of order `2`. Then `ψ_m` is `C¹` and tends to the identity in
+  `C¹(D_ρ)`, and it sends points with `t > 0`, `t = 0` and `t < 0` to points whose imaginary
+  part has the same sign, since `v_m = 0` on `[−r, r]` and `∂_t v_m → 1`. By the inverse
+  function theorem with uniform constants on the open disc `D_ρ`, for all large `m` the map
+  `ψ_m` is a homeomorphism onto an open set containing a fixed smaller disc, so its restriction
+  `φ_m` to `D⁺_ρ` is a bordered isothermal chart for `j_m` onto a relatively open subset of
+  `ℍ̄` containing a fixed smaller half-disc.
+- *Pulling back.* `u_m ∘ φ_m⁻¹` satisfies the weak equation for `i`, `J_m(φ_m⁻¹(z), ·)` and
+  the pushforward of `ν_m`, which converge in `C^ℓ` on compact subsets. The `Lᵖ` bounds on
+  `du_m` and the conclusions transfer through `φ_m` with constants uniform in `m`, so the
+  fixed-`j` estimates hold uniformly along `j_m → j`.
+
 **Checks.**
 
 - Closedness of `ι(L)` is used: for `L = (0, 1) ⊆ ℝ ⊆ ℂ` the constant maps
@@ -1026,7 +1070,9 @@ is smooth on `Ω` by PH5.1, so `du_m` is its classical derivative; the gradient 
   but not in `C^{ℓ+1}`, and the conclusion asserts `C^ℓ` convergence of the solutions, not
   `C^{ℓ+1}`; the `W^{ℓ+1,p}` bound depends on the `C^ℓ` norms of the data only.
 
-*Needs:* PH1.3; PH3.3's uniformity clause and PH3.4; PH5.1; Mathlib's Arzelà–Ascoli.
+*Needs:* §1.3; §2.4; §3.3's uniformity clause and §3.4; §5.1; §1.1's reflection, PDE
+§1.4, §4.2 and §5.1 and Mathlib's inverse function theorem for the boundary charts; Mathlib's
+Arzelà–Ascoli.
 
 ### Examples
 
@@ -1038,8 +1084,8 @@ is smooth on `Ω` by PH5.1, so `du_m` is its classical derivative; the gradient 
 
 ### Dependencies
 
-PH1.2 and PH1.3; PH2.3; PH3.3 and PH3.4; PH4.1 and PH4.2; Mathlib's Arzelà–Ascoli. Nothing
-from PH6 or PH7.
+§§1.1–1.3; PH2.3 and §2.4; §3.3 and §3.4; §4.1 and §4.2; PDE §1.4, §4.2 and
+§5.1; Mathlib's inverse function theorem and Arzelà–Ascoli. Nothing from PH6 or PH7.
 
 ## Layer 6: real Cauchy–Riemann operators on bundles over compact surfaces (PH6)
 
@@ -1078,8 +1124,8 @@ closed subspace of sections with boundary values in `F`. Construct the target sp
   function `log log(2/|1 − z|)` is in `W^{1,2}` and has no continuous boundary value at `1`,
   so `W^{1,2}_F` is defined through PDE Lane A item 6's trace, as PH6.2 says.
 
-*Needs:* PH1.1–PH1.3; PH2.4's isothermal charts and bordered atlases; PseudodifferentialOperators
-P5.2 for the boundaryless case; PDE Lane A item 6's trace; Mathlib `VectorBundle`.
+*Needs:* §§1.1–1.3; §2.4's isothermal charts and bordered atlases; PseudodifferentialOperators
+§5.2 for the boundaryless case; PDE Lane A item 6's trace; Mathlib `VectorBundle`.
 
 ### 6.2 Real Cauchy–Riemann operators
 
@@ -1124,7 +1170,7 @@ when `kq ≤ 2`.
   `1/q − 1/2`, this needs `1/p < 1/2`, that is `p > 2`; at `p = 2` the strict room is gone and
   the argument fails, which is why `p > 2` is required.
 
-*Needs:* PH6.1; PH3.3 and PH3.4 for the estimate; PH1.2's products; Mathlib `VectorBundle`.
+*Needs:* §6.1; §3.3 and §3.4 for the estimate; §1.2's products; Mathlib `VectorBundle`.
 
 ### 6.3 Fredholm property, kernel and cokernel
 
@@ -1180,7 +1226,7 @@ order:
   unbounded zeroth-order terms, `∂̄ + t/(1 − t)`, is not continuous in `W^{ℓ−1,p}` at `t = 1`
   and the statement does not apply.
 
-*Needs:* PH6.1, PH6.2; PH3.3–PH3.5; Mathlib `ContinuousLinearMap.IsFredholm`,
+*Needs:* §6.1, §6.2; §§3.3–3.5; Mathlib `ContinuousLinearMap.IsFredholm`,
 `IsFredholm.comp`, `IsFredholm.eventually_nhds_index_eq` and `index_continuousOn_isFredholm`;
 Tau Ceti `ContinuousLinearMap.index_comp` and the compact-perturbation files under
 `Analysis/Fredholm`.
@@ -1201,8 +1247,8 @@ P6's realization `H^{s+1} → H^s` of the same operator. Hence the indices agree
 - A rough operator `∂̄ + α` with `α ∈ L^p` not smooth has no P6 realization at all, so the
   agreement is asserted only for smooth coefficients, as stated.
 
-*Needs:* PH6.2, PH6.3; PseudodifferentialOperators P6 (its `H^{s+1} → H^s` realization and
-elliptic regularity); PH3.3's weak regularity at every exponent.
+*Needs:* §6.2, §6.3; PseudodifferentialOperators P6 (its `H^{s+1} → H^s` realization and
+elliptic regularity); §3.3's weak regularity at every exponent.
 
 ### Examples
 
@@ -1265,7 +1311,7 @@ Theorem C.3.6.
   computes from the factors, and the composition axiom on the annulus with matching data
   gives `0 + 0 = 0` for `(ℂ, ℝ)` on both circles, PH7.2's third example.
 
-*Needs:* PH2.4's Schottky double; CharacteristicClasses C3.0's `c₁`; Tau Ceti
+*Needs:* §2.4's Schottky double; CharacteristicClasses C3.0's `c₁`; Tau Ceti
 `TotallyRealLoop.maslovIndex`, `maslovIndex_map`, `maslovIndex_prod` and
 `maslovIndex_rotation`; Mathlib `VectorBundle`.
 
@@ -1374,10 +1420,10 @@ case by doubling, as McDuff–Salamon do in their proof of (iii) (p. 603).
   `𝒪(1)` is global, with one simple zero, and `c₁(𝒪(1))[S²] = 1` agrees with the sum of
   orders.
 
-*Needs:* PH6.3; PH7.1; PH3.5's zero orders; Tau Ceti's Morse–Sard theorem
+*Needs:* §6.3; §7.1; §3.5's zero orders; Tau Ceti's Morse–Sard theorem
 `ContDiff.addHaar_image_criticalPoints_eq_zero`; CharacteristicClasses C2.3 and C3.0;
 AlgebraicTopology Stage 6 item 5, Stage 7.1 and Stage 8.7; ModularForms Layer 10B (iv)–(v);
-FuchsianOrbifolds Layer 5's `RiemannSurface.genus`; PH2.4's comparison with analytic charted
+FuchsianOrbifolds Layer 5's `RiemannSurface.genus`; §2.4's comparison with analytic charted
 spaces; Mathlib's Fourier series on `AddCircle` for step 8.
 
 ### Examples
@@ -1416,7 +1462,8 @@ Riemann–Roch from HeegaardFloer F1.2 and F1.5 reach these targets through it.
   1011.1690v2 (open access): Theorem 2.62 (Calderón–Zygmund, PH3.1), Theorem 2.73 (weak
   regularity of `∂̄`, PH3.2), Theorem 2.78 (the similarity principle with an `L^∞` zeroth-order
   term, the case `J = i` of PH3.5), Theorem 2.89 (interior bootstrapping `W^{m+1,p}` for `C^m`
-  structures, PH5.1), Theorem 3.22 (closed Riemann–Roch, PH7.2).
+  structures, PH5.1), Corollary 2.110 (pp. 80–81, the interior charts for varying `j_m`,
+  PH5.2), Theorem 3.22 (closed Riemann–Roch, PH7.2).
 - D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
   Colloquium Publications 52, 2012, cited by locator (not openly available). Printed page
   numbers:

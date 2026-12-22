@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.Matrix.SpectralMeasure
+import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 
 /-!
 # Dyson Brownian motion: target signatures
