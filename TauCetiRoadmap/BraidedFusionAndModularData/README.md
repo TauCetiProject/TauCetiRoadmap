@@ -260,7 +260,7 @@ with nonzero simple objects and surjective scalar endomorphism maps,
 
 ### 3.4 Nondegenerate subcategory factorization
 
-*Needs:* §§0.1, 0.2, 1.2; FiniteTensorAndExactModuleCategories §0.5;
+*Needs:* §§0.1, 0.2, 1.2, 2.3; FiniteTensorAndExactModuleCategories §0.5;
 PivotalSpherical §§6.4, 11.6; TensorMoritaAndCentres §§1.1, 3.1;
 OcneanuRigidity §1.1.
 
@@ -287,25 +287,47 @@ them. Construct the relative centre Z_D(C) of the inclusion D → C —
 objects of C with a half-braiding against D only, which is the
 relative centre of OcneanuRigidity §1.1 taken at that inclusion — and
 identify it with the dual of D ⊠ C^op acting on C, the dual tensor
-category of TensorMoritaAndCentres §1.1. Prove
-FPdim Z_D(C) = FPdim(D) FPdim(C) from Morita-dual FP invariance,
-TensorMoritaAndCentres §3.1, together with FPdim Z(C) = FPdim(C)²
-from PivotalSpherical §11.6. Prove that the restriction
-Z(C) → Z_D(C) is dominant in the subquotient sense of
+category of TensorMoritaAndCentres §1.1. Prove that Z_D(C) is a
+fusion category: TensorMoritaAndCentres §1.1 gives only a finite
+multitensor category, the module category C is semisimple, so the
+dual is multifusion in characteristic zero ([EGNO] Corollary 9.3.3),
+and C is already indecomposable over C^op, so the unit is simple
+([EGNO] Definition 7.12.2 and the sentence after it). Prove
+FPdim Z_D(C) = FPdim(D ⊠ C^op) = FPdim(D) FPdim(C) from Morita-dual
+FP invariance, TensorMoritaAndCentres §3.1, and the product formula
+of FiniteTensorAndExactModuleCategories §0.5. Prove that the
+restriction Z(C) → Z_D(C) is dominant in the subquotient sense of
 TensorMoritaAndCentres §3.1, which states dominance for the forgetful
 functor Z(C) → C only. Prove the join formula
 FPdim(A) FPdim(B) = FPdim(A ∨ B) FPdim(A ∩ B) for fusion
-subcategories A, B of C whose simple objects commute up to
-isomorphism ([DGNO] Lemma 3.38), and keep that hypothesis explicit.
-The FP-dimension identity then follows by combining these with the
-factorization equivalence of §1.2.
+subcategories A, B of a fusion category E, not assumed braided, whose
+simple objects commute up to isomorphism ([DGNO] Lemma 3.38), and keep
+that hypothesis explicit.
+
+First prove the identity when C is nondegenerate. The two embeddings
+`X ↦ (X, c_{X,−})` and `X ↦ (X, c_{−,X}⁻¹)` of C into Z_D(C) have images
+C₊ and C₋ with C₊ ∩ C₋ = D′; their simple objects commute, and
+C₊ ∨ C₋ = Z_D(C) because the equivalence C ⊠ C^op ≃ Z(C) of §1.2
+followed by the dominant restriction covers Z_D(C). The join formula
+in E = Z_D(C) then gives FPdim(D) FPdim(D′) = FPdim(C) ([DGNO] (57)).
+For arbitrary C, embed C in Z(C), which is nondegenerate by §2.3, and
+write D≀, C≀ for centralizers taken in Z(C); then D′ = D≀ ∩ C and
+D ∩ C≀ = D ∩ C′. The nondegenerate case in Z(C), with
+FPdim Z(C) = FPdim(C)² from PivotalSpherical §11.6, gives
+FPdim(C≀) = FPdim(C), and with the equal-FP-dimension criterion of
+§1.2 it gives C≀≀ = C, so (D ∨ C≀)≀ = D≀ ∩ C = D′. Compute
+FPdim(D ∨ C≀) twice: by the join formula in E = Z(C) it is
+FPdim(D) FPdim(C) / FPdim(D ∩ C′), and by the nondegenerate case it
+is FPdim(C)² / FPdim(D′) ([DGNO] (58), (59)). Comparing the two gives
+the identity.
 
 For D″ = D ∨ C′ no further input is needed: D ∨ C′ and D″ both
 contain C′, so applying the identity to each gives
 FPdim(D ∨ C′) = FPdim(D″), and the inclusion D ∨ C′ ⊆ D″ with the
 equal-FP-dimension criterion of §1.2 gives equality. Prove it this
-way rather than through the categorical-dimension argument of
-[DGNO] Theorem 3.10, which assumes a pivotal structure.
+way rather than through the argument of [DGNO] Theorem 3.10 and
+Corollary 3.11, which uses categorical dimensions, the sums of squared
+norms of [DGNO] §2.4.2, where this section uses FP dimensions.
 
 **Checks for 3.4.**
 
@@ -320,13 +342,16 @@ way rather than through the categorical-dimension argument of
   `FPdim(D ∩ C′) = 2` would make it `4 = 2`. A proof that omits the
   intersection factor is detected here, and `D` is degenerate, so the
   factorization equivalence must not be concluded.
-- The same `Rep(C₂)` has `D″ = D ∨ C′ = Rep(C₂)` while
-  `D ∨ C′ = D` only because `C′ = C = D`; a proof of `D″ = D ∨ C′`
-  that silently uses `C′ ≃ Vec_k` is detected here.
+- In the same `C = Rep(C₂)` take `D = Vec_k`: `D′ = C` and
+  `D″ = C′ = C = D ∨ C′`, of FP dimension 2, while `D` has FP
+  dimension 1. A proof of `D″ = D ∨ C′` that silently uses
+  `C′ ≃ Vec_k` and concludes `D″ = D` is detected here.
 
-References: [DGNO] Theorem 3.4 and Corollaries 3.5 and 3.11,
-Theorems 3.10, 3.13 and 3.14, Lemma 3.38 and §3.6; the assumptions are
-braided fusion and characteristic zero, with no pivotal hypothesis.
+References: [DGNO] Theorem 3.4 and Corollaries 3.5, 3.9 and 3.11,
+Theorems 3.10, 3.13 and 3.14, Lemma 3.38 and §3.6 with equations
+(57)–(59); the assumptions are braided fusion and characteristic zero,
+with no pivotal hypothesis. [EGNO] Definition 7.12.2 and Corollary
+9.3.3 for the fusion property of Z_D(C).
 
 ## Checks
 
@@ -361,7 +386,8 @@ classification, nonsemisimple factorizability or congruence results.
 Squared norms, characteristic-zero nonvanishing, ribbon compatibility and
 centre fusion/global-dimension statements are used under their specified
 hypotheses. Section 11.6 supplies the pivot-free fusion centre FP-dimension
-square for 1.2; 11.4's squared-norm/categorical formula is different.
+square for 1.2 and for the general case of 3.4; 11.4's
+squared-norm/categorical formula is different.
 The FP formula uses the induction and positive-character comparisons
 of 11.1/11.6, independently of module-dual FP invariance.
 
@@ -381,10 +407,12 @@ Deligne products and their FP-dimension formula. TensorMoritaAndCentres
 The braided Deligne refinement and the equal-FP-dimension fully faithful
 equivalence criterion are constructed in 0.2 and 1.2 here.
 For 3.4, TensorMoritaAndCentres §1.1 supplies the dual tensor category
-`Fun_C(M,M)` and §3.1 supplies Morita-dual FP invariance and the
-subquotient sense of dominance; §3.1 states dominance for the forgetful
-functor `Z(C) → C` only, so the dominance of `Z(C) → Z_D(C)` is a target
-of 3.4.
+`Fun_C(M,M)` as a finite multitensor category and §3.1 supplies
+Morita-dual FP invariance and the subquotient sense of dominance;
+FiniteTensorAndExactModuleCategories §0.5 supplies the product formula
+for `FPdim(D ⊠ C^op)`. Section 3.1 there states dominance for the
+forgetful functor `Z(C) → C` only, so the dominance of `Z(C) → Z_D(C)`,
+and the fusion property of `Z_D(C)`, are targets of 3.4.
 
 ### From Mathlib and Tau Ceti
 
@@ -427,8 +455,12 @@ Verlinde argument.
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
 Mathematical Surveys and Monographs 205, AMS, 2015, §§8.6, 8.13–8.16,
 8.19–8.20, especially Proposition 8.14.2, Corollary 8.14.4,
-Theorem 8.16.1 and Proposition 8.20.12.
+Theorem 8.16.1 and Proposition 8.20.12; for 3.4, Definition 7.12.2
+(p. 155) and Corollary 9.3.3 (p. 279).
 
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7
-  for the pivot-free general characteristic-zero criterion.
+  for the pivot-free general characteristic-zero criterion. For 3.4,
+  arXiv:0906.0620v3 §3.2 (Theorems 3.4, 3.10, 3.13 and 3.14,
+  Corollaries 3.5, 3.9 and 3.11) and §3.6 (Lemma 3.38 and the proof
+  of Theorem 3.14).

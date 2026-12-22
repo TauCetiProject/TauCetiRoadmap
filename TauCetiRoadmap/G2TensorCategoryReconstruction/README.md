@@ -16,8 +16,11 @@ and finite quantum categories; CubicBraidAlgebrasAndPathRigidity for
 cubic quotients, exceptional B₄ modules and AB₂ matrix rigidity;
 SpidersAndWebs for graph
 presentations; BraidedFusionAndModularData for centralizers and product
-decomposition; and PivotalSpherical for norms and Deligne products.
-Each comparison uses their native objects and maps.
+decomposition; PivotalSpherical for norms and Deligne products;
+PresentationsOfMonoidalCategories for the F- and R-symbol models of
+the rank-two categories; and BMWAlgebras for the BMW algebra of the
+rank-three extension. Each comparison uses their native objects and
+maps.
 
 Layer 0 constructs based rings and coherent power/Karoubi models;
 Layer 1 constructs quantum categories and channel data. Layer 2 proves
@@ -51,10 +54,13 @@ all of its finite exceptional ones. The label-set formulas below
 return a set at k≤−3 as well — the empty set at k=−3, {0,Λ₁} at
 k=−4 and {0} at k=−5 — but a label set without a seven-dimensional
 V is not a marked G₂ type in the sense fixed above, and no layer
-below claims those levels: at k=−3 and k=−5 the weight Λ₁ does not
-survive, and at k=−4 the surviving pair {0,Λ₁} is a rank-two label
-set in which 2Λ₁ and Λ₂ are both absent, so the marked G₂
-hypothesis of the Conventions fails at each of them. The
+below claims those levels. At k=−3 and k=−5 the weight Λ₁ does not
+survive. At k=−4 the surviving pair {0,Λ₁} is the same label set as
+at k=3, so the label set alone does not exclude it; what does is the
+range k≥−2 of [G] §1.5 and the multiplication, V⊗V=1 at k=−4
+against V⊗V=1+V at k=3, so that at k=−4 the ring is that of ℤ/2
+and not a Fibonacci-type ring. The level k=0, where V is absent, is
+inside that range and is treated in §4.4. The
 finite label sets are
 3(a+2b)≤k for 3|k, and 2a+3b≤k+6 otherwise.
 At k=0 the category is Vec and V is absent.
@@ -62,8 +68,8 @@ Use q for the quantum parameter and Q=q²; finite Q has order k+12.
 Generic Q is not a root of unity. Record all braiding conventions
 before matching the eigenvalues Q,−1,−Q⁻³,Q⁻⁶ on the respective
 2Λ₁,Λ₂,Λ₁,0 channels when they exist. This is the channel order
-specified in MW, Section 3 and its ribbon-eigenvalue proposition;
-the seven-dimensional V channel has eigenvalue −Q⁻³, not −1.
+of [G], Proposition 3.9; the seven-dimensional V channel has
+eigenvalue −Q⁻³, not −1.
 
 Use the native braid generators with source indices shifted by one.
 A change of path basis is an explicit invertible diagonal matrix.
@@ -142,11 +148,15 @@ References: [P], §4.11; [G], §§6.2–6.3.
 *Needs:* §0.1;
 QuantumGroupsAtRootsOfUnity §§1.1, 2.2, 2.3, 3.1–3.4, 8.1–8.4, 9.1–9.5.
 
-Construct the native generic representation category and finite
-semisimplified tilting quotient for G₂, their marked simple families,
-rigidity and ribbon structures. Prove agreement of their based rings
-with §0.1. Retain the distinction between the nonsemisimple tilting
-category and its negligible quotient.
+The categories are QuantumGroupsAtRootsOfUnity's, instantiated at the
+G₂ root datum of §0.1 and consumed rather than constructed again:
+`Rep_q(G)` of its §1.1 with the braiding and ribbon structure of
+§§2.2, 2.3 at generic q, and the semisimplified tilting quotient
+C(G,q) of its §9.2, with the fusion hypotheses of §9.4, at the finite
+levels. Construct here their marked simple families and prove
+agreement of their based rings with §0.1. Retain the distinction
+between the nonsemisimple tilting category and its negligible
+quotient.
 
 Construct the native seven-dimensional highest-weight module, when
 non-negligible, its duality maps and the decomposition of its square.
@@ -330,21 +340,38 @@ References: [G], Theorem 6.4(b), with the corrected small-level separation.
 
 *Needs:* §1.3;
 QuantumGroupsAtRootsOfUnity §§10.1, 10.2;
+PresentationsOfMonoidalCategories §§1.1, 1.2, 2.2, 2.3, 3.2, 4.1, 4.2,
+5.1, 5.2;
 PivotalSpherical §§6.1, 6.2;
 TensorMoritaAndCentres §§0.2, 1.1, 3.1;
 BraidedFusionAndModularData §§2.3, 3.1, 3.3.
 
-Construct the two rank-two nonpointed fusion models with X²=1+X.
-Use the finite split matrix category with multiplicity-vector objects
-and the native matrix Hom spaces. Construct its tensor product,
-associator, unitors and duality; the nontrivial F matrix is
-[[a,1],[a,−a]], with a²+a=1.
-Prove the pentagon and hexagon equations in the actual models,
-and extract the gauge-normal form from any such marked category.
+The model category of a system of F-symbols, with graded finite sets
+as objects and grade-wise matrices as morphisms, its monoidal
+structure, the extraction of F-symbols from a category with a split
+simple family and the equivalence with the model, the classification
+up to relabeling and gauge, braidings from R-symbols and their
+extraction, and the standard duals of the simples are
+PresentationsOfMonoidalCategories §§1.1, 1.2, 2.2, 2.3, 3.2, 4.1, 4.2
+and 5.1–5.2. At the pins the model and the extraction are
+`TauCeti.FSymbols.Model` and `TauCeti.FusionBasis.existsUnique_fSymbols`.
+They are consumed here and not constructed again; this section states
+what is special to rank two in that roadmap's conventions.
+
+For the fusion rules X²=1+X, prove that the F-symbols are, up to
+gauge, exactly those whose only nontrivial block `F^{XXX}_X` is
+[[a,1],[a,−a]] with a²+a=1, Ostrik's matrix
+(`exists_rankTwo_fSymbols` in Suggested.lean states existence). The
+Fibonacci entry of that roadmap's Conventions, [[a,a],[1,−a]] with
+a=φ⁻¹, is its transpose; both have diagonal a,−a and product a of the
+off-diagonal entries, the gauge invariant of this block, so they are
+gauge equivalent. The two roots of a²+a=1 are Galois conjugate and
+give two models that are not gauge equivalent, by §3.2 there.
 
 Construct Fibonacci and Yang–Lee, their allowed braidings, canonical
 ribbon structures and dimensions φ and 1−φ.
-In the chosen F basis, write r₁=λ² and r_X=λ, with
+In the chosen F basis, write the R-symbols of PresentationsOfMonoidalCategories
+§4.1 as r₁=λ² and r_X=λ, with
 λ²+aλ+1=0. Prove the hexagons and the converse, and derive
 λ⁴−λ³+λ²−λ+1=0: the four primitive tenth roots give the
 two braidings on each of the two associator models. The twist is λ⁻².
@@ -391,6 +418,11 @@ Do not assume B centralizes A merely from the multiplication table.
 Classify the products of the two rank-two factor models, including
 equal factors, with their actual braiding/ribbon choices and possible
 exchange of A,B. Construct all examples and the comparison maps.
+The braiding, twist and squared norms of each product are the
+componentwise ones on the Deligne model of PivotalSpherical §6.4,
+transported to the braided Deligne product by
+BraidedFusionAndModularData §0.2; they are consumed, not constructed
+here.
 For Fib⊠Fib the failure of the B₂ map to generate End(V²) and the
 value 5+5φ are the cubic supplier's §5.2 and are cited, not proved
 again. For the quantum quotients prove their squared-norm global
@@ -405,7 +437,8 @@ References: [O], §2.5; [D], Theorem 3.13;
 ### 4.3 Even-label recognition through a rank-three extension
 
 *Needs:* §§0.3, 1.3; QuantumGroupsAtRootsOfUnity §§10.1, 10.2;
-PivotalSpherical §6.4; CubicBraidAlgebrasAndPathRigidity §0.1.
+PivotalSpherical §6.4; CubicBraidAlgebrasAndPathRigidity §0.1;
+BMWAlgebras §1.1.
 
 For the even-label fusion rings at ℓ=9 and ℓ=11, construct the
 product of an abstract category with Rep(C₂) and the marked generator
@@ -414,10 +447,17 @@ tensor rules, including the determinant object ε and its transparent
 bosonic braiding. Do not identify SO(3) directly with the full O(3)
 category of [T].
 
-Construct the native rank-three BMW quotient of the braid-group algebra:
-Tᵢ−Tᵢ⁻¹=(q_B−q_B⁻¹)(1−Eᵢ),
-EᵢTᵢ=r⁻¹Eᵢ and EᵢTᵢ₋₁^±¹Eᵢ=r^±¹Eᵢ.
-Give its universal action, Markov trace, trace-radical quotient,
+The Birman–Murakami–Wenzl algebra BW_n(S), with its presentation,
+universal property, map from `TauCeti.BraidGroup n`, base change and
+tower maps, is BMWAlgebras §1.1, and is consumed here at
+λ=r⁻¹, z=q_B−q_B⁻¹ and δ=1+(r−r⁻¹)/(q_B−q_B⁻¹), the value its ring
+Λ forces. This section defines only its quotient at these parameters.
+Identify [T]'s algebra D_n(r,q_B), given by the braid relations,
+EᵢTᵢ=r⁻¹Eᵢ, EᵢTᵢ₋₁^±¹Eᵢ=r^±¹Eᵢ and Eᵢ defined by
+Tᵢ−Tᵢ⁻¹=(q_B−q_B⁻¹)(1−Eᵢ), with BW_n(S) at these parameters over a
+ring in which q_B−q_B⁻¹ is invertible, with Tᵢ=gᵢ and Eᵢ=eᵢ; that
+comparison of presentations is a target here.
+Construct the Markov trace, trace-radical quotient,
 permissible Young-diagram basis and tensor embeddings for the exact
 rank-three finite cutoff. Match q_B with the native even-label quantum
 parameter, and derive the admissible parameter locus from the complete
@@ -436,13 +476,21 @@ last paragraph of §4 and Corollary 4.9 to Θ=±1. Establish that
 condition for this rank-three extension before rescaling. Retain the
 actual unit embeddings and normalized retractions of Theorem 4.8.
 
-References: [T], §§4, 6–9 and the appended erratum.
+References: [T], §§4, 6–9, in particular the algebra D_n(r,q) of
+§7.2 with its relations (R1), (R2) and (D), and the appended erratum.
 
 ### 4.4 The remaining levels −1,0,3,6
 
 *Needs:* §§1.3, 4.1, 4.3;
 QuantumGroupsAtRootsOfUnity §§10.1, 10.2;
 TemperleyLieb §§7.5, 8.1.
+
+Throughout this section the abstract category is ribbon, as in the
+Conventions, and an ordinary recognition theorem is the
+classification up to tensor equivalence obtained by forgetting the
+braiding. Its use of [T] Theorem 4.8 is the case that [T]'s erratum,
+Remark 0.2, covers: the diagonal category is that of a ribbon
+category.
 
 At k=0 construct the ribbon equivalence with Vec.
 At k=3 use the complete rank-two theorem.
@@ -488,7 +536,7 @@ Theorem 6.10; [S], §§2–3, polynomial G₂ recognition.
 
 ### 5.2 Markings and ordinary versus ribbon comparison
 
-*Needs:* §§3.2, 3.3, 4.2, 4.4, 5.1.
+*Needs:* §§0.1, 1.2, 3.2, 3.3, 4.2, 4.4, 5.1.
 
 Construct the comparison maps for parameter inversion, braiding
 reversal, quantum scalar/root choices and changes of simple marking.
@@ -509,24 +557,59 @@ nontrivial automorphism.
 
 Determine the automorphism group of the finite marked fusion ring at
 each level, and settle the unmarked classification where it is not
-trivial. At k=9, where Q is a primitive 21st root, the fusion ring on
+trivial. For 3|k the ring is the affine G₂ fusion ring at level k/3,
+and [Gn], Theorem 3.G2, gives nontrivial automorphisms only at
+affine levels 3 and 4, that is k=9 and k=12. At k=9, where Q is a
+primitive 21st root, the fusion ring on
 0,Λ₁,Λ₂,Λ₁+Λ₂,2Λ₁,3Λ₁ has the order-three automorphism
 Λ₁→Λ₂→3Λ₁→Λ₁; prove the resulting identifications
-C(Q) ≃ C(Q⁻⁵) ≃ C(Q⁴), obtained by taking V_{Λ₂} as the generator and
-reading its braiding eigenvalue on the 2Λ₁ channel, so that the
-twelve primitive 21st roots give two monoidal classes and not six
-([G3], Lemma 6.8 and Theorem 6.9). At k=12 the corresponding
-order-two automorphism is realised by a braided autoequivalence and
-yields no new identification; prove that. These two are not the only
-levels with a nontrivial automorphism: in the range −2 ≤ k ≤ 30 the
-others are k=1, 2 and 4, each of order two, together with k=−2,
-whose order-two automorphism is the exchange of the two Fibonacci
-factors of §4.2, and every remaining level in that range has only
-the identity automorphism. For k=1, 2 and 4 decide, by the channel
-eigenvalues of the image of Λ₁ under the automorphism, whether it is
-realised by a monoidal equivalence, and state the resulting unmarked
-count. Prove that no level outside this list has a nontrivial
-automorphism, so that for every other level the marked and unmarked
+C(Q) ≃ C(Q⁻⁵) ≃ C(Q⁴), obtained by taking the simple object of
+weight Λ₂ as the generator and reading its braiding eigenvalue on the
+2Λ₁ channel, so that the twelve primitive 21st roots give two
+monoidal classes and not six ([G3], Lemma 6.8 and Theorem 6.9). At
+k=12 the corresponding order-two automorphism is realised by a
+braided autoequivalence and yields no new identification; prove that.
+
+For 3∤k no cited source determines the automorphism group: [Gn]
+covers only the affine rings, and the proof of [G3] Theorem 6.9,
+which attributes "only k=9 and k=12" to it, does not apply at these
+levels. Recomputed from the root datum by the Kac–Walton formula, the
+group is trivial at every 3∤k with −2 ≤ k ≤ 30 except four levels,
+each with an automorphism of order two: k=−2, the exchange of the two
+Fibonacci factors of §4.2; k=1, Λ₁↔2Λ₁+Λ₂; k=2, Λ₁↔4Λ₁,
+Λ₂↔2Λ₂, 2Λ₁+Λ₂↔3Λ₁; and k=4, Λ₁↔3Λ₂, 2Λ₁↔2Λ₂,
+Λ₁+Λ₂↔3Λ₁+Λ₂. That computation is a check, not a proof. Prove as a
+target of this section, which no cited source proves, that the group
+is trivial for every 3∤k with k≥5. One route: an automorphism
+preserves Frobenius–Perron dimensions; the finite ring is a quotient
+of the generic ring of §0.1, which is generated by V and the simple
+object of weight Λ₂; and V⊗V=1+V+[Λ₂]+[2Λ₁] at every k≥1 other
+than 3. So it suffices to prove that V is the only simple object of
+dimension FPdim(V) and that FPdim[Λ₂] ≠ FPdim[2Λ₁]. Both hold at
+every 3∤k with 5 ≤ k ≤ 30 in the computation above; the general
+level needs an estimate of the kind [Gn] Proposition 4.1 proves for
+the affine rings. The FP dimensions at 3∤k are in general not the
+quantum dimensions at Q=exp(2πi/(k+12)): at k=4 the simple object of
+weight 3Λ₂ has quantum dimension about −0.0824 there.
+
+At k=1, 2 and 4 the automorphism is realised, by the argument of
+[G3] Lemma 6.8. Let X be the image of V and ν the image of 2Λ₁, and
+write c_λ=(λ,λ+2ρ). By [G] Proposition 1.6 the braiding of X⊗X acts
+on ν by ±Q^((c_ν−2c_X)/4), which is ±Q at k=1 (ν=2Λ₁, c_X=64),
+±Q⁻¹ at k=2 (ν=2Λ₁, c_X=72) and ±Q⁹=∓Q at k=4 (ν=2Λ₂, c_X=108).
+The sign is fixed by requiring that the quantum dimension of X at Q,
+[G] Eq. (1.7), equal that of V at Q′, with Q′ a primitive (k+12)th
+root: Q′=Q, Q⁻¹ and Q⁹=−Q respectively, with
+common values about 0.5647, 1.1099 and −0.0824 at Q=exp(2πi/(k+12)).
+Since the category re-marked by X satisfies the hypotheses of §3.3,
+prove: at k=1 a braided autoequivalence of C(Q), and no new
+identification; at k=2 a braided equivalence C(Q)≃C(Q⁻¹), so the six
+primitive 14th roots give three monoidal classes, as before, but
+three braided classes rather than six; at k=4 a braided equivalence
+C(Q)≃C(−Q), so the eight primitive 16th roots give two monoidal
+classes and four braided ones. The k=4 identification contradicts
+[G3] Theorem 6.9 as printed. With these, prove for every level whose
+automorphism group is trivial that the marked and unmarked
 classifications agree.
 
 Establish uniqueness of the pivotal structure from the trivial
@@ -540,7 +623,12 @@ characters of `TauCeti.universalGradingGroup C`, applied to the
 grading group computed from the marked fusion ring; at the levels
 where that group is trivial the character group is trivial and the
 pivotal structure is unique. Compute the universal grading group of
-each marked ring here rather than asserting its triviality.
+each marked ring here rather than asserting its triviality. The
+hypotheses of that declaration (an abelian `k`-linear monoidal
+category over an algebraically closed field, `IsFiniteSemisimpleCategory`,
+finite-dimensional endomorphisms of simple objects and a simple unit)
+do not require finitely many simple classes, so it applies to the
+generic family as well as to the finite levels.
 
 Enumerate the small-level factor permutations separately. A Galois
 conjugate quantum parameter is not automatically an equivalent
@@ -556,7 +644,9 @@ by actual equivalences. Use the complete factor classification to
 prove that no additional identifications occur.
 
 References: [G3], Lemmas 6.7 and 6.8 and Theorem 6.9, in that
-version's numbering; [P], §4.11; [O], §2.5, the two distinct rank-two
+version's numbering, with the corrections above at 3∤k; [G],
+Proposition 1.6 and Eq. (1.7); [Gn], Definition 2.1, Theorem 3.G2
+and Proposition 4.1; [P], §4.11; [O], §2.5, the two distinct rank-two
 categories.
 
 ## Exact supplier contracts
@@ -588,13 +678,36 @@ with. The G₂ root datum, label sets and based rings are built here in
 
 PivotalSpherical §§6.1, 6.2 supply squared norms and their
 characteristic-zero nonvanishing, and §6.4 the Deligne product used for
-the rank-two factor products. BraidedFusionAndModularData §§0.1, 0.2
+the rank-two factor products, with its componentwise braiding, twist
+and squared norms; §4.2 consumes those and does not construct them.
+BraidedFusionAndModularData §§0.1, 0.2
 supply transparent centres and the braided Deligne functor, §3.4 the
 nondegenerate-subcategory factorization that §4.2 applies to the
 rank-two subcategory generated by A, and §§2.3, 3.1, 3.3 the modular
 data and Gauss sums used in §4.1. TensorMoritaAndCentres §§0.2, 1.1, 3.1
 supply the dual tensor category and the finite centre for the canonical
 algebra of §4.1.
+
+### From PresentationsOfMonoidalCategories
+
+Sections 1.1, 1.2, 2.2, 2.3, 3.2, 4.1, 4.2, 5.1 and 5.2 supply the model
+category of a system of F-symbols and its monoidal structure, extraction
+of F-symbols from a split simple family and the equivalence with the
+model, classification up to relabeling and gauge, braidings from
+R-symbols and their extraction, and the standard duals; at the pins
+these are realized in part by `TauCeti.FSymbols`, `TauCeti.FSymbols.Model`
+and `TauCeti.FusionBasis.existsUnique_fSymbols`. Section 4.1 here
+consumes them and adds only the rank-two solutions a²+a=1, the four
+braidings, completeness and Ostrik's nonexistence for n≥2.
+
+### From BMWAlgebras
+
+Section 1.1 supplies the algebra BW_n(S) with its presentation, universal
+property, map from `TauCeti.BraidGroup n`, base change and tower maps.
+Section 4.3 here consumes it at λ=r⁻¹, z=q_B−q_B⁻¹,
+δ=1+(r−r⁻¹)/(q_B−q_B⁻¹), and adds the comparison with [T]'s
+presentation, the Markov trace, the trace-radical quotient, the
+rank-three cutoff and the comparison with the even-label category.
 
 ### From SpidersAndWebs, TemperleyLieb and Tau Ceti
 
@@ -622,7 +735,16 @@ automorphisms of the identity functor by characters of that group.
   numbering is independent of `[G]`: the surjectivity theorem is 5.5,
   the reconstruction theorem 6.6, the spider corollary 6.12, and the
   equivalence criteria of §5.2 here are its Lemmas 6.7 and 6.8 with
-  Theorem 6.9.
+  Theorem 6.9 (pp. 36–37). The proof of Theorem 6.9 attributes the
+  absence of automorphisms outside k=9, 12 to [Gn], which covers only
+  3|k; §5.2 here records the automorphisms at k=1, 2, 4 and the
+  resulting identification at k=4 that the printed theorem omits.
+- [Gn] T. Gannon,
+  [*The automorphisms of affine fusion rings*,
+  arXiv:math/0002044v1](https://arxiv.org/abs/math/0002044v1),
+  Adv. Math. 165 (2002), 165–193; Definition 2.1, §3.9 with
+  Theorem 3.G2, and Proposition 4.1(g2). Its level is k/3 in the
+  notation here.
 - [P] L. Martirosyan and H. Wenzl,
   [*Braid Rigidity for Path Algebras*,
   arXiv:2001.11440v1](https://arxiv.org/abs/2001.11440v1).
@@ -631,7 +753,9 @@ automorphisms of the identity functor by characters of that group.
   arXiv:2510.09928v1](https://arxiv.org/html/2510.09928v1).
 - [D] V. Drinfeld, S. Gelaki, D. Nikshych and V. Ostrik,
   [*On braided fusion categories I*,
-  arXiv:0906.0620](https://arxiv.org/abs/0906.0620), Theorems 3.13–3.14.
+  arXiv:0906.0620v3](https://arxiv.org/abs/0906.0620v3), Theorems 3.13–3.14;
+  braided fusion categories in characteristic zero, with no pivotal
+  hypothesis.
 - [O] V. Ostrik, [*Fusion categories of rank 2*,
   arXiv:math/0203255](https://arxiv.org/abs/math/0203255).
 - [R] E. C. Rowell, [*Unitarizability of premodular categories*,
@@ -648,7 +772,5 @@ automorphisms of the identity functor by characters of that group.
 - [Q] QuantumGroupsAtRootsOfUnity: §§0.1–0.4, 1.1, 2.2, 2.3, 3.1–3.4,
   8.1–8.4, 9.1–9.5, 10.1, 10.2, as named section by section in the
   `*Needs:*` lines above.
-- P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
-  *Tensor Categories*, AMS 2015, §§4.7, 8.2, 8.20.
 
 Author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
