@@ -5,6 +5,7 @@ import TauCeti.CategoryTheory.Monoidal.Pivotal.Balanced
 import TauCeti.CategoryTheory.Monoidal.Pivotal.GlobalDim
 import TauCeti.CategoryTheory.Monoidal.Braided.Ribbon
 import TauCeti.CategoryTheory.Monoidal.Center.Abelian
+import TauCeti.CategoryTheory.Monoidal.Center.Induction.Basic
 import TauCeti.CategoryTheory.Monoidal.Center.Pivotal
 import TauCeti.CategoryTheory.Monoidal.Center.Rigid
 import TauCeti.CategoryTheory.Semisimple.Basic
@@ -36,8 +37,7 @@ Not stated here, because the carrier is a construction that does not exist at th
   Frobenius–Schur indicators of the `δ_g`; and the Layer 9 statement `U(Vec^ω_G) = G`.
 * Layer 6: the Deligne product, the canonical algebra and the pivotalization (6.4–6.8), which are
   constructions.
-* Layer 11: the induction functor `C ⥤ Center C` and its two adjunctions, and the averaging
-  identity, which are stated about that functor.
+* Layer 11: the two adjunctions of the induction functor `C ⥤ Center C` and the averaging identity.
 -/
 
 namespace TauCetiRoadmap.PivotalSpherical
@@ -273,6 +273,16 @@ theorem frobeniusPerronGlobalDim_center [IsFiniteSemisimpleCategory (Center C)]
     [Fintype (SimpleClasses (Center C))] [EssentiallySmall.{w} (Center C)] :
     frobeniusPerronGlobalDim.{w} k (Center C) = (frobeniusPerronGlobalDim.{w} k C) ^ 2 := by
   sorry
+
+/-- **Higher Frobenius–Schur indicators from the twist of the centre** (11.7; Ng–Schauenburg,
+*Frobenius–Schur indicators and exponents of spherical categories*, Theorem 4.1):
+`dim C · ν_n(V) = Tr(θ_{I V} ^ n)`, with `I` the induction functor and `θ` the twist of the centre
+induced by its braiding and pivotal structure. The exponent is `n`, not `-n`. -/
+theorem frobeniusSchurIndicator_smul_globalDim [PivotalCategory C] [SphericalCategory C] (V : C)
+    (n : ℕ+) :
+    frobeniusSchurIndicator k V n • globalDim C =
+      (leftTrace (End.of ((balancedOfBraidedPivotal (Center C)).twist.hom.app
+        ((Center.induction k C).obj V)) ^ (n : ℕ)).asHom).f := sorry
 
 end CenterFusion
 

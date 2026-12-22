@@ -753,6 +753,95 @@ full-faithfulness proof. TensorMoritaAndCentres states a separate general
 finite-tensor statement; it is a consumer of existing fusion comparisons,
 not a prerequisite of this fusion induction proof.
 
+### 11.7 Frobenius–Schur indicators from the twist of the centre
+
+Let `C` be a spherical fusion category over an algebraically closed field `k` of characteristic
+zero, `I : C ⥤ Center C` the induction functor of 11.1, and `θ` the twist
+`TauCeti.balancedOfBraidedPivotal` of `Center C`. For every `V` in `C` and `n ≥ 1`,
+
+    dim C · ν_n(V) = Tr(θ_{I V}ⁿ),
+
+where `ν_n` is `TauCeti.frobeniusSchurIndicator` and `Tr` is the pivotal trace of `Center C`, read
+in `k`. With `θ_X` also denoting the scalar by which the twist acts on a simple `X`, this reads
+
+    ν_n(V) = (dim C)⁻¹ ∑_X θ_Xⁿ · dim X · dim_k Hom_C(X, V),
+
+the sum over the simple classes of `Center C`, with `Hom_C` and `dim X` taken on underlying
+objects. Dividing is allowed by `TauCeti.globalDim_ne_zero`. For the inverse rotation,
+`Tr((E_V^{(n)})⁻¹)` is given by the same formulas with `θ⁻ⁿ`; for general `C` it differs from
+`ν_n(V)`. Consequently `ν_n(V)` depends only on `n` modulo any `N ≥ 1` with `θ_{I V}^N = 𝟙`, and
+`ν_n(V) = dim V` when `N` divides `n`. Lean: `frobeniusSchurIndicator_smul_globalDim`.
+
+**The sign of the exponent.** It is `+n` for the following three conventions, and changing any one
+of them alone changes it to `−n`.
+
+- A half-braiding is `β_U : X ⊗ U ≅ U ⊗ X`, and the braiding of `Center C` at `(X, Y)` is that of
+  `X` at `Y` (Mathlib `CategoryTheory.HalfBraiding`).
+- The twist is `θ_X = φ_X ≫ u_X⁻¹`, with `φ` the pivotal structure and `u` the Drinfeld isomorphism.
+- `TauCeti.pivotalRotate` carries `𝟙 ⟶ V ⊗ Y` to `𝟙 ⟶ Y ⊗ V`: it moves the first factor to the end.
+
+[NS07] Theorem 4.1, preprint p. 10, over `ℂ`, has the same conventions. Its left centre has
+half-braidings `V ⊗ (–) → (–) ⊗ V`, and its twist is `u⁻¹j` ([NS07] §2, p. 5). Its Drinfeld
+isomorphism is written with `c_{V,Vᘁᘁ}⁻¹`, and Tau Ceti's with `β_{V,Vᘁ}`; the two agree by
+naturality of the braiding at the coevaluation `𝟙 ⟶ Vᘁ ⊗ Vᘁᘁ`. Its rotation is [NS] Definition 3.1.
+For the right centre, or for the inverse braiding, the twist is inverted and the exponent is `−n`
+([NS07] Remark 4.3, p. 10). The first two Checks do not detect the sign, and the third does.
+
+**Derivation.** The argument below works over `k`; the proof in [NS07] uses complex conjugation.
+Write `F` for `Center.forget C`, `q : V ⟶ F (I V)` for the unit of `I ⊣ F`, and `p : F (I V) ⟶ V`
+for the counit of `F ⊣ I`, so that `q ≫ p = 𝟙 V`.
+
+1. *Averaging and traces.* For `Z` in `Center C` and `g : F Z ⟶ F Z`, let `av(g)` be the composite
+   `Z ⟶ I (F Z) ⟶ I (F Z) ⟶ Z` of the unit of `F ⊣ I`, `I g` and the counit of `I ⊣ F`. Then
+   `Tr(av(g)) = dim C · Tr(g)`. In the summand of a simple `S`, the closed strand `S` slides off the
+   closed diagram of `g` by naturality of the half-braiding and sphericality, and contributes the
+   squared norm of `S`. For `g = 𝟙` this is the trace of 11.2.
+2. *Reduction to `V`.* By the two triangle identities `av(p ≫ q) = 𝟙`. For `h : I V ⟶ I V`,
+   naturality gives `h = av(p ≫ q ≫ F h)`, so by 1 and cyclicity `Tr(h) = dim C · Tr(q ≫ F h ≫ p)`.
+3. *Powers of the twist.* Let `f_α` be a basis of `Hom(𝟙, V^{⊗n})` and `g_α` the dual basis of
+   `Hom(V^{⊗n}, 𝟙)`. Then `q ≫ F(θ_{I V}ⁿ) ≫ p` is the sum over `α` of
+   `V ≅ 𝟙 ⊗ V ⟶ V^{⊗n} ⊗ V ≅ V ⊗ V^{⊗n} ⟶ V ⊗ 𝟙 ≅ V`, formed from `f_α ▷ V`, the associativity
+   constraint and `V ◁ g_α`. Prove by induction on `n` that the component of `q ≫ F(θ_{I V}ⁿ)` in
+   the summand `S ⊗ V ⊗ Sᘁ` is the analogous sum over a basis of `Hom(𝟙, V^{⊗n} ⊗ S)` and its dual
+   basis. The step inserts the half-braiding of 11.1, whose components use bases of
+   `Hom(S, V ⊗ T)`, and 3.3 identifies the composites as a basis of `Hom(𝟙, V^{⊗(n+1)} ⊗ T)`.
+   Compare [NS07] Lemma 3.1, p. 8, in the tube algebra.
+4. *Closing up.* The trace of the sum in 3 joins the first factor of `f_α` to the last factor of
+   `g_α`. It is therefore `∑_α ⟨E_V^{(n)} f_α, g_α⟩ = ν_n(V)`, with `E_V^{(n)}` the operator
+   `TauCeti.frobeniusSchurEnd`. With 2 for `h = θ_{I V}ⁿ` this is the first formula.
+5. *Simple objects.* By 11.3 and `F ⊣ I`, the multiplicity of a simple `X` in `I V` is
+   `dim_k Hom_C(F X, V)`, and `θ` is natural. This gives the second formula.
+
+Indicators with coefficients in an object of the centre, their modular-group action and the
+Frobenius–Schur exponent are treated in
+[ModularCategoryCongruenceAndGalois](../ModularCategoryCongruenceAndGalois/README.md) 0.3.
+
+*Needs:* 3.3, 11.1, 11.2, 11.3; Tau Ceti `TauCeti.frobeniusSchurIndicator`,
+`TauCeti.frobeniusSchurEnd`, `TauCeti.pivotalRotate`, `TauCeti.balancedOfBraidedPivotal`,
+`TauCeti.globalDim_ne_zero`, `CategoryTheory.Center.induction`,
+`CategoryTheory.Center.forgetInductionAdjunction`,
+`CategoryTheory.Center.inductionForgetAdjunction`,
+`CategoryTheory.Center.pivotalCategory`, `CategoryTheory.Center.leftTrace_f`.
+
+**Checks.** For `Vec^ω_G` with `G` finite cyclic, a simple object of the centre over `δ_g` is a
+function `β : G → kˣ` with `β(hl) = β(h) β(l) ω(h,g,l) / (ω(g,h,l) ω(h,l,g))`. With the pivotal
+structure twisted by `χ`, its twist is `χ(g) β(g)` and its dimension is `χ(g)`. If `gⁿ = 1`, the
+recursion gives `β(g)ⁿ = ∏_{r=1}^{n-1} ω(g, gʳ, g)`, in agreement with 8.4.
+
+- `G = ℤ/2`, `V = δ_1`, `χ = 1`, `n = 2`. For trivial `ω` the two twists are `±1`, and
+  `ν₂ = (1 + 1)/2 = 1`. For the nontrivial `ω`, with `ω(1,1,1) = −1`, they are `±i`, and
+  `ν₂ = (−1 − 1)/2 = −1`.
+- Fibonacci over `ℂ`, `V = τ`, `d = φ = (1+√5)/2`, `dim C = 1 + φ²`. Three simple objects of the
+  centre contain `τ`, each once, with twists `e^{4πi/5}`, `e^{−4πi/5}`, `1` and dimensions
+  `φ, φ, φ²`. So `ν_n(τ) = (2φ cos(4πn/5) + φ²) / (1 + φ²)`, which gives `ν₁ = 0`, `ν₂ = 1`,
+  `ν₃ = 1`, `ν₄ = 0` and `ν₅ = φ = d`. Here `Hom(𝟙, τ^{⊗5})` has dimension `3`, and the rotation has
+  eigenvalues `1, e^{2πi/5}, e^{−2πi/5}`, with sum `φ`.
+- `G = ℤ/3`, `V = δ_1`, `n = 3`. For trivial `ω` the twists are the three cube roots of unity and
+  `ν₃ = 1`. For the `ω` of the Examples of Layer 8 they are `ζ₉, ζ₉⁴, ζ₉⁷`, so
+  `ν₃ = ζ₉³ = e^{2πi/3}`, the value found there from `TauCeti.pivotalRotate`. The exponent `−3`
+  would give `e^{−2πi/3}`.
+- `n = 1`, `V = 𝟙`: `ν₁(𝟙) = 1`, so the simple objects `X` of the centre satisfy
+  `∑_X θ_X · dim X · dim_k Hom_C(X, 𝟙) = dim C`.
 
 ### Examples
 
@@ -793,7 +882,8 @@ contracts supply the character and global dimension used in 11.6.
   instance arguments on each statement. There is no bundled fusion-category class.
 - **Owned here.** Everything in the Summary, including the dual-basis API for split simple
   families over a commutative ring and the pivot-free fusion foundations of Layer 6 (bidual traces,
-  squared norms, `normGlobalDim`, the Radford isomorphism, the pivotalization and nonvanishing).
+  squared norms, `normGlobalDim`, the Radford isomorphism, the pivotalization and nonvanishing),
+  and the formula for the higher indicators through the twist of the centre (11.7).
   OcneanuRigidity cites 6.1, 6.2, 6.9, 11.1 and 11.2, and keeps only its
   relative-centre and deformation extensions.
 - **Not owned here.** Presentations of monoidal categories by F- and R-matrices
@@ -893,6 +983,10 @@ Each item is implemented at the pin and is consumed, not rebuilt.
   (`Monoidal/Center/Preadditive.lean`, for Hom-finite `C` over a division ring) and the simple unit
   `CategoryTheory.Center.instSimpleUnit` (`Monoidal/Center/Simple.lean`, when `𝟙_ C` is simple and
   the forgetful functor preserves monomorphisms).
+- **Induction to the centre** (Layer 11): `CategoryTheory.Center.induction`, with
+  `CategoryTheory.Center.forgetInductionAdjunction` and
+  `CategoryTheory.Center.inductionForgetAdjunction`; traces in the centre
+  `CategoryTheory.Center.leftTrace_f`.
 
 ### From presentations of monoidal categories
 
@@ -925,3 +1019,6 @@ squared norms and the field-embedding argument on top of those contracts.
   braided tensor categories*, arXiv:1509.02937: Proposition A.4.
 - [NS] S.-H. Ng, P. Schauenburg, *Higher Frobenius–Schur indicators for pivotal categories*, in
   *Hopf algebras and generalizations*, Contemp. Math. 441 (2007): Definition 3.1.
+- [NS07] S.-H. Ng, P. Schauenburg, *Frobenius–Schur indicators and exponents of spherical
+  categories*, Adv. Math. 211 (2007), 34–71, arXiv:math/0601012v3: §2, pp. 3–7 (conventions for
+  duals, the centre and the twist); Lemmas 3.1 and 3.2, pp. 8–9; Theorem 4.1 and Remark 4.3, p. 10.
