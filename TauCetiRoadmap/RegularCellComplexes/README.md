@@ -388,12 +388,14 @@ equivalence up to relabeling (`Subdivision/Stellar/*`); GeometricTopology §11.3
   Chapter III: regular complexes are normal, and the triangulation of regular complexes.
 - C. P. Rourke and B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
   Chapters 1–3.
-- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, book version, cited by its
-  chapter.section.item numbering (arXiv:2112.14700 is an earlier version, numbered differently):
-  §1.3 with Definition 1.3.13 and Proposition 1.3.15 (regular cell complexes and cellular posets,
-  for the fundamental poset, in the entrance order), and Lemma 3.3.23 with Proposition 3.3.19 and
+- C. Dorn and C. L. Douglas, *Framed combinatorial topology*, Mathematical Surveys and Monographs,
+  American Mathematical Society (2026), cited by its chapter.section.item numbering: §1.3 with
+  Definition 1.3.13 and Proposition 1.3.15 (regular cell complexes and cellular posets, for the
+  fundamental poset, in the entrance order), and Lemma 3.3.23 with Proposition 3.3.19 and
   Terminologies 3.3.20–3.3.22 (use of thin shellable face posets, with the unaugmented thinness
-  condition).
+  condition). The earlier version arXiv:2112.14700v1 is numbered differently: there these results
+  are Definition 1.204, Proposition 1.206, Lemma 3.27, Proposition 3.28 and Terminology 3.29, and
+  the fundamental poset is called the entrance path poset.
 - A. Björner, *Shellable and Cohen–Macaulay partially ordered sets*, Trans. Amer. Math. Soc. 260
   (1980), 159–183: shellability of order complexes and its behaviour under links and joins.
 - M. L. Wachs, *Poset topology: tools and applications*, IAS/Park City Mathematics Institute
