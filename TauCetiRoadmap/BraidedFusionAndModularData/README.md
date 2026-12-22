@@ -113,10 +113,10 @@ For any monoidal category `C`, with the centre and half-braidings of Mathlib's
 maps included. The braiding `β` gives `X ↦ (X, β_(X,-))`, and `s` gives the braiding whose component
 at `(X,Y)` is the half-braiding of `s(X)` at `Y`. One hexagon is the half-braiding axiom, the other
 is monoidality of `s`, and the two naturality conditions are naturality of the half-braiding and
-functoriality of `s`. The section of the reversed braiding is `X ↦ (X, (β_(-,X))⁻¹)`. The two
-sections are the restrictions of the functor of 0.2 to its two factors. No linearity, semisimplicity
-or field is assumed for the bijection. The bijection and its proof are an unwinding of the
-definition of the centre in [EGNO] §§7.13 and 8.5.
+functoriality of `s`. The section of the reversed braiding is `X ↦ (X, (β_(-,X))⁻¹)`. When `C` is a
+braided fusion category as in 0.2, the two sections are the restrictions of the functor of 0.2 to
+its two factors. No linearity, semisimplicity or field is assumed for the bijection. The bijection
+and its proof are an unwinding of the definition of the centre in [EGNO] §§7.13 and 8.5.
 
 *Needs:* 0.2; Mathlib `CategoryTheory.Center`, `CategoryTheory.Center.ofBraided`,
 `CategoryTheory.reverseBraiding`.
@@ -126,9 +126,10 @@ definition of the centre in [EGNO] §§7.13 and 8.5.
 - For the category with one object and one morphism there is one braiding and one section.
 - For `Vec_ℂ(C₂)` with the trivial associator, the centre has four simple objects, two over each
   grade. There are two sections, for the symmetric braiding and the super braiding.
-- Equality with the identity, not only an isomorphism to it, is needed for a bijection. Conjugating
-  a section by a family of automorphisms `η_X` that is not monoidal changes the tensor comparison
-  maps.
+- Equality with the identity, not only an isomorphism to it, is needed for a bijection. Let `η` be a
+  natural automorphism of the identity functor of `C` that is not monoidal. Changing the unit and
+  tensor comparison maps of a section by `η` gives a different monoidal functor, isomorphic to the
+  section, with the same half-braidings.
 
 ### 1.4 Categories with exactly two braidings
 
@@ -343,23 +344,26 @@ nonvanishing and invertibility pass back because `k → K` is injective, and a `
 
 Prove also the version of 1.4 over `k`: if in addition the unit is the only transparent simple
 class, `C` is not equivalent to `Vec_k`, and no product of two simples not isomorphic to the unit is
-simple, then the monoidal category `C` has exactly two braidings. Two braidings of `C` with the same
-image over `K` have the same R-symbols, so they are equal.
+simple, then the monoidal category `C` has exactly two braidings. By 1.4 the image over `K` of a
+braiding of `C` is the given braiding of `C_K` or its reverse, and reversal commutes with base
+change. Two braidings of `C` with the same image over `K` have the same R-symbols, so they are
+equal. The given braiding and its reverse differ over `k` because they differ over `K`.
 
 The condition on `k` concerns `C` only. It does not pass to `Z(C)`, so §§1.2 and 2.3 are not
 asserted over such `k`.
 
-*Needs:* 1.4, 3.3; PresentationsOfMonoidalCategories §§0.2, 2.2–2.4, 4.1–4.2, 5.2–5.3, 6.1–6.3,
+*Needs:* 1.4, 3.3; PresentationsOfMonoidalCategories §§0.2, 2.2–2.4, 4.1–4.2, 4.5, 5.2–5.3, 6.1–6.3,
 7.1–7.2.
 
 **Checks.**
 
 - For the Fibonacci category over `ℚ(ζ)`, `ζ` a primitive fifth root of unity, `φ = −ζ² − ζ³` and
   `S = [[1, φ], [φ, −1]]`, so `S² = (1 + φ²) I`. The field `ℚ(ζ)` contains no square root of
-  `1 + φ² = √5 φ`.
-- For pointed `C₃` over `ℚ(z)`, `z` a primitive cube root of unity, `S_ab = z^(−2ab)` and
-  `θ_a = z^(−a²)`. With `T = diag(θ_a⁻¹)` one has `(S T)³ = τ- S²`; with `diag(θ_a)` the cube is
-  `τ+ D I`.
+  `1 + φ² = √5 φ`, with `√5 = 2φ − 1`: since `(ζ − ζ⁻¹)² = −(1 + φ²)`, it would contain a square
+  root of `−1`, and `ℚ(ζ)` has only the roots of unity `±ζ^j`.
+- For pointed `C₃` over `ℚ(z)`, `z` a primitive cube root of unity, with `F = 1`,
+  `R^{ab}_{a+b} = z^{ab}` and all `d_a = 1`, `S_ab = z^(−2ab)` and `θ_a = z^(−a²)`. With
+  `T = diag(θ_a⁻¹)` one has `(S T)³ = τ- S²`; with `diag(θ_a)` the cube is `τ+ D I`.
 - The splitting condition is needed. `Rep(C₃)` over `ℚ` has a simple object with endomorphism field
   `ℚ(z)`.
 - `Vec(C₃)` over `ℚ` satisfies the condition, and its centre does not: a half-braiding on a graded
