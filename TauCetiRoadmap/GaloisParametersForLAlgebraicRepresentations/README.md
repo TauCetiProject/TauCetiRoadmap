@@ -157,9 +157,9 @@ Require that `B_dR(C_k) ⊗_{ℚ_p} V` have a basis over the period field consis
 
 At each place `v | p`, require that `ρ_v` be de Rham and that for **every** label inducing `v` the Hodge–Tate cocharacter of `ρ_v` and the infinitesimal character of `π_w` give the same conjugacy class of cocharacters of the connected dual group.
 
-$$
-[\mu_j]=[\lambda_\sigma]\qquad\text{up to }\widehat G(C_k)\text{-conjugacy}.
-$$
+```text
+[μ_j] = [λ_σ]  up to Ĝ(C_k)-conjugacy.
+```
 
 Use the compatible diagrams of §1.3 for the label `b`. They determine the embeddings `j` and `σ` and the prolongation used to form `ρ_v`. Transport the integral class `λ_σ` of §2.2 from the infinite place through the absolute character lattice to the place above p. Read it as a dual cocharacter class by the dual root datum. Use `i : ℚ̄_p → C_k`, the inverse of `j` followed by completion, for extension of scalars. [BG, §2.4 and corrected Remark 3.2.3.]
 
@@ -258,7 +258,7 @@ For the real places we use the following calculation. For a discrete series para
 
 ### A classical newform over ℚ
 
-Let f be a normalized cuspidal newform of weight k ≥ 2, level N and nebentypus ε. Take Deligne’s representation r with **arithmetic** Frobenius roots α and β at `q ∤ Np`, the roots of `X² − a_q X + ε(q) q^(k−1)`. This is the convention of the [Lean statement in AlgebraicModularFormsAndSerreWeights §6.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/655598261dc1b0ea694a544e8050fc6246259934/TauCetiRoadmap/AlgebraicModularFormsAndSerreWeights/Suggested.lean#L96-L126). Normalize the unitary representation u by the Satake roots `α q^((1−k)/2), β q^((1−k)/2)`. Use
+Let f be a normalized cuspidal newform of weight k ≥ 2, level N and nebentypus ε. Take Deligne’s representation r with **arithmetic** Frobenius roots α and β at `q ∤ Np`, the roots of `X² − a_q X + ε(q) q^(k−1)`. This is the convention of the [Lean statement in AlgebraicModularFormsAndSerreWeights §6.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModularFormsAndSerreWeights/Suggested.lean). Normalize the unitary representation u by the Satake roots `α q^((1−k)/2), β q^((1−k)/2)`. Use
 
 ```text
 π = u^∨ ⊗ |det|^((k−1)/2),     ρ = r.
@@ -310,11 +310,12 @@ For the non-CM case take the weight-(4,3) eigenpacket over F of [DLP, §7] with 
 
 Thus each automorphic constituent of the restriction to `G*` has integral infinitesimal character. The finite level divides the prime `(5−3√2)` of norm 7. A CM inducing extension would give a totally odd quadratic character of conductor dividing that prime by the conductor formula for induction. The nontrivial quadratic residue character there is odd on −1, whereas the two real signs have product +1 on −1. With trivial finite part the unit `1+√2` gives a contradiction.
 
-- [DLP, Theorem 3.5 and Proposition 3.6] give the section over ℚ and the unramified match by descent from auxiliary quadratic fields. At split good primes take the image of the two Satake matrices. At inert good primes take the image of `(s_v,1)` with the factor swap. Its square has matrix pair `(s_v,s_v)`. Here `s_v` is the geometric Satake matrix over F. These are classes in the full L-group, as required in §3.2.
+- Take the section over ℚ of [DLP, Theorem 3.5 and Proposition 3.6], constructed by descent from auxiliary quadratic fields. Use the unramified match up to Frobenius semisimplification. [DLP, Theorem 3.2] states its split-place input in terms of conjugacy. The equality of local L-factors in [BR, Theorem 2.6.1(ii)] determines the semisimple classes. To deduce §3.2 from this equality one also needs semisimplicity of Frobenius in the finite form at all but finitely many good primes.
+- At split good primes take the image of the two Satake matrices. At inert good primes take the image of `(s_v,1)` with the factor swap. Its square has matrix pair `(s_v,s_v)`. Here `s_v` is the geometric Satake matrix over F. These are classes in the full L-group, as required in §3.2.
 - At p one still needs de Rhamness in a faithful test of the finite form and the labelled class of `(0,−3;0,−2)`. The tensor product of the two standard representations, with Gal(F/ℚ) swapping factors, is faithful on the finite form for F/ℚ. Restrict this test to the local finite form at p. Its predicted weights are `0,−2,−3,−5`. Check the actual grading up to **connected** dual conjugacy, keeping the factors in the order specified by each label. A multiset alone loses that order.
 - Complex conjugation fixes F. The real calculation predicts the image of `(diag(1,−1),diag(1,−1))`. On the Galois side one needs both projections to PGL₂ to be nontrivial at complex conjugation. Indeed a lift of the involution has scalar squares with product 1. If both factors are nonscalar their eigenvalues are opposite pairs, and the central quotient and conjugation give the predicted class.
 
-For this last example, the p-adic and real checks specify the additional input to §6.1 beyond the unramified attachment of [DLP].
+Thus to verify §6.1 starting from the section and its local L-factors, check Frobenius semisimplicity at almost all good primes, the labelled de Rham comparison at p and the involution at infinity.
 
 ## Scope and ownership
 
@@ -372,8 +373,9 @@ Use §§3.3 and 4.6 in the comparison for Hodge–Tate descent, de Rham stabilit
 
 - [BG] K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and Galois representations](https://doi.org/10.1017/CBO9781107446335.006), in *Automorphic Forms and Galois Representations*, vol. 1, London Mathematical Society Lecture Note Series 414, Cambridge University Press (2014), 135–187. Section numbers refer to [arXiv:1009.0785v3](https://arxiv.org/abs/1009.0785v3), §§2.1–2.4 and 3.1–3.3. Use the corrected transport of weights in [Remark 3.2.3 of arXiv v3](https://arxiv.org/pdf/1009.0785v3#page=19).
 - [B] K. Buzzard, [An example of a non-paritious Hilbert modular form](https://www.ma.imperial.ac.uk/~buzzard/maths/research/notes/non-paritious_hmf_example.pdf#page=3), §2.
+- [BR] D. Blasius and J. D. Rogawski, [Motives for Hilbert modular forms](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0114/PPN356556735_0114.pdf#page=80), Invent. Math. 114 (1993), 55–87, Theorem 2.6.1(ii).
 - [CE] R. F. Coleman and B. Edixhoven, [On the semi-simplicity of the Uₚ-operator on modular forms](https://arxiv.org/abs/alg-geom/9611013), Theorem 2.1.
 - [Car] H. Carayol, [Sur les représentations ℓ-adiques associées aux formes modulaires de Hilbert](https://numdam.org/item/ASENS_1986_4_19_3_409_0/), Ann. Sci. École Norm. Sup. (4) 19 (1986), 409–468, §§0.4–0.5, 2.2–2.3.
-- [DLP] L. Dembélé, D. Loeffler and A. Pacetti, [Non-paritious Hilbert modular forms](https://doi.org/10.1007/s00209-019-02229-5), Math. Z. 292 (2019), 361–385. Section numbers follow [arXiv:1612.06625](https://arxiv.org/abs/1612.06625), especially Propositions 2.6 and 2.8, Theorem 3.5, Proposition 3.6 and §7.
+- [DLP] L. Dembélé, D. Loeffler and A. Pacetti, [Non-paritious Hilbert modular forms](https://doi.org/10.1007/s00209-019-02229-5), Math. Z. 292 (2019), 361–385. Section numbers follow [arXiv:1612.06625](https://arxiv.org/abs/1612.06625), especially Propositions 2.6 and 2.8, Theorems 3.2 and 3.5, Proposition 3.6 and §7.
 - [AV] J. Adams and D. A. Vogan, Jr., [Contragredient representations and characterizing the local Langlands correspondence](https://arxiv.org/abs/1201.0496), §§3, 4 and 6, especially Proposition 4.6 and Definitions 4.10, 6.6 and 6.15.
 - [Shin] S. W. Shin, [Weak transfer from classical groups to general linear groups](https://math.berkeley.edu/~swshin/weak_transfer.pdf), §1.4 and [Conjecture 3.1.2 and Remark 3.1.3](https://math.berkeley.edu/~swshin/weak_transfer.pdf#page=22).

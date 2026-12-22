@@ -35,7 +35,7 @@ yet be expressed on those carriers.
   `TauCeti.GKModule.IsHarishChandraModule`. The packet relation still needs real
   parabolic induction and the real L-parameter of the group with its involution
   from the parameter dictionary.
-* **§7.4, labelled Hodge–Tate comparison.** The pin supplies
+* **§7.4, construction of the Hodge–Tate cocharacter by Sen theory.** The pin supplies
   `Representation.periodComparison_surjective_iff_exists_basis` for a regular
   period ring. The comparison also needs the de Rham and Hodge–Tate realizations
   for the finite forms of §5.1, the Sen cocharacter in the algebraic image and
