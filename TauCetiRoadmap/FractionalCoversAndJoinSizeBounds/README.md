@@ -87,7 +87,9 @@ index lies in some `F e`, then
 
 `H(X) ≤ ∑ e, x e * H(X_(F e))`.
 
-(Madiman and Tetali, Proposition II, upper bound, p. 6.)
+(Madiman and Tetali, Proposition II, upper bound, p. 6.) Prior work: HuggingMath/TheoremOS proves
+this inequality for labels on a finite weighted space, and gokhanmergen/agentic-information-theory
+for polymatroids (Prior formalization).
 
 Route (proved here, following the proof of Madiman and Tetali's Corollary I, p. 4). For an edge
 `F e`, telescoping along the indices of `F e` in the order of the enumeration and (E0) give
@@ -214,7 +216,8 @@ relations `R e`
 `|naturalJoin F R| ≤ ∏ e, |R e| ^ x e`.
 
 (Ngo, Corollary 4.2, p. 10, attributed there to Atserias, Grohe and Marx; Ngo, Ré and Rudra,
-inequality (6), §3.1.)
+inequality (6), §3.1.) Prior work: zariuq/MeTTapedia proves this bound with one finite domain for
+all vertices (Prior formalization).
 
 Route (proved here). Apply 2.1 with `w = 1`. Every factor `1 ^ x e` is `1`, so the left side is
 the `finsum` of `1` over the join, which is its `Set.ncard` (Mathlib `finsum_one`, cast to `ℝ`),
@@ -365,7 +368,9 @@ join.
 (Abiteboul, Hull and Vianu, Theorem 6.4.5, p. 132, (3) implies (1), for schemas without repeated
 edges and with join trees in the path form, which is equivalent to the connectivity form here;
 the proof there sketches (4) ⇒ (2) ⇒ (1) through ear removal and full reducers and leaves the
-equivalence of (3) and (4) as Exercise 6.30.)
+equivalence of (3) and (4) as Exercise 6.30.) Prior work: facebookresearch/atlas-lean proves this
+implication for relations with values in the natural numbers and distinct nonempty edges (Prior
+formalization).
 
 Route (proved here), by induction on the number of edges, for the join taken on the union `U` of
 the edges (under the covering hypothesis `U` is all of `V`). For one edge the join is `R e`.
@@ -408,6 +413,9 @@ The definition of the join (2.1); Mathlib simple graphs and trees.
 ## Scope and ownership
 
 This roadmap owns the eight theorems above and the definitions `naturalJoin` and `IsJoinTree`.
+Outside Lean developments prove 1.1, 2.2 and 4.1 in other settings (Prior formalization below);
+the packing bound 1.2, Friedgut's weighted inequality 2.1, the characterization 2.3 and the
+tightness theorems 3.1–3.2 are new here.
 
 Already in the library and used here:
 
@@ -436,10 +444,31 @@ algorithms, and continuous inequalities (Loomis–Whitney, Bollobás–Thomason,
 `MeasureTheory.lintegral_prod_lintegral_pow_le` is a Loomis–Whitney-type inequality for a
 nonnegative function on a finite product of σ-finite measure spaces.
 
-**Prior formalization.** Integer forms of 1.1 and 2.2, Han's inequality, discrete Loomis–Whitney
-inequalities, and definitions and partial results for acyclic schemas exist in the public Lean
-developments below; none of them proves a fractional or weighted inequality, the packing bound,
-a tightness statement or the consistency theorem of this roadmap.
+**Prior formalization.** Four public Lean developments below prove targets of this roadmap,
+without `sorry` and in other settings: TheoremOS and agentic-information-theory the fractional
+inequality 1.1, MeTTapedia the join bound 2.2, and atlas-lean the consistency theorem 4.1.
+Integer forms of 1.1 and 2.2, Han's inequality and discrete Loomis–Whitney inequalities are also
+there. None of them proves Friedgut's weighted inequality 2.1, the packing bound 1.2, the
+characterization 2.3 or a tightness statement, and nothing is taken from any of them.
+
+- HuggingMath/TheoremOS (licence notice "All rights reserved", no open licence; cited only).
+  `data/proofs/openai_triangle_face/Submission/Library/TheoremOS/InformationTheory/Shearer.lean`
+  proves 1.1 (`jointEntropy_fractional_shearer`) for labels `X i : Ω → β i` on a finite space with
+  weights `p` forming a distribution, for the labels in any finite set `U` of indices covered by
+  the weights; the same file is repeated in other submission folders of the repository.
+- gokhanmergen/agentic-information-theory (Apache-2.0 and CC BY 4.0).
+  `lean/InfoTheory/Bridge/ContinuityAndShearer.lean` proves the weighted Shearer inequality for
+  any polymatroid on `Fin n` and weights covering every index with total at least `k`
+  (`polymatroid_shearer_weighted`), and `lean/InfoTheory/Known/EntropyRegion.lean` proves that
+  the entropy vector of a distribution on `Fin n → Fin k` is a polymatroid
+  (`entropic_isPolymatroid`); together they give 1.1 for labels with a common finite value type.
+- zariuq/MeTTapedia (MIT). `lean/mettapedia/Mettapedia/Languages/ProcessCalculi/
+  ConstraintMultisetRewriting/SpecSpecimens/WCOJOptimality.lean` proves 2.2 (`agm_bound`, with
+  `agm_bound_subset` for the join on a subset of the vertices), for relations given as predicates
+  on assignments `V → Dom` that depend only on the vertices of their edge, with one finite domain
+  `Dom` for all vertices and the size of each relation counted on its edge. Its Hölder step
+  (`sum_prod_rpow_le`, weights with sum at least `1`) is the inequality of step 3 of the route of
+  2.1, over the reals; 2.1 itself is not stated there.
 
 - cslib-community/cslib-frontier (Apache-2.0, S. Schlesinger; read at commit 2fa0fb67).
   `CslibFrontier/Probability/Shearer.lean` proves, for the entropy of a `PMF` on a product,
@@ -460,10 +489,13 @@ a tightness statement or the consistency theorem of this roadmap.
   proves that a full semijoin reducer gives global consistency of pairwise consistent instances
   (`globallyConsistent_of_hasFullReducer`) and that some run of ear removals reaches a family
   without ears (`exists_terminal_earRemoval`).
-  `WantedExt/ComputerScience/AcyclicDatabaseSchemasWanted.lean`
-  states the equivalence of these conditions (`acyclicSchema_characterizations`), which contains
-  4.1, as a wanted theorem without proof. `CSLibExt/Databases/ConjunctiveQueries.lean` proves the
-  Chandra–Merlin containment theorem (`contained_iff_hom`), outside this roadmap.
+  A later version adds `CSLibExt/ComputerScience/AcyclicDatabaseSchemas.lean`, which proves the
+  equivalence of these conditions for distinct nonempty schemes
+  (`acyclicSchema_characterizations`); its implication from a join tree to global consistency of
+  pairwise consistent instances is 4.1, with values in the natural numbers, a finite type of
+  attributes and join trees in the path form.
+  `CSLibExt/Databases/ConjunctiveQueries.lean` proves the Chandra–Merlin containment theorem
+  (`contained_iff_hom`), outside this roadmap.
 - math-proof/lemma (read at commit eb705e14d) contains files derived from the Shearer and
   Loomis–Whitney files of the `v1` part of atlas-lean.
 - tejasvi/u1-wilson-area-law-lean (read at commit 9f8ec8a), `U1/Geometry/LoomisWhitney.lean`,
