@@ -339,7 +339,7 @@ orthogonal when `w(π)` is even, and that `ε(π × π′) = 1` for self-dual `�
 the sign is computed by the first formula, and may be `−1`.
 
 *Needs:* §§1.1, 1.4 and 1.6; AutomorphicLFunctionsAndLocalFactors §§AL.1.4 and AL.3.6.2 for the
-root-number formula; ModularityAndLanglandsExtensions §§3.4 and 3.33 for the two premised assertions.
+root-number formula; ModularityAndLanglandsExtensions §§3.4, 3.17a and 3.33 for the two premised assertions.
 
 **Checks.**
 

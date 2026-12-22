@@ -2824,7 +2824,7 @@ The local Hom-side adapters and the finite-slope critical constructions remain t
 | Supplied by LocallyAnalyticDistributions | §§0.0, 0.1, 0.3, 1.2, 1.4, 2.1, 2.3, 3.3, 4.1–4.2, 4.7–4.8 and 4.14–4.16: analytic coefficients, admissibility, Mellin transform and finite-slope families | roadmap in this series | Layers 2–4 |
 | Supplied by ModularCurvesPartII | §§14.1–14.4a, 14.8, 14.11–14.12: geometric coefficients, Betti–étale and symbol comparisons, Hecke and pairings; §§7.1, 9.1–9.3 and 11.1: ordinary modular geometry | roadmap in this series | §§0.6, 0.8 and 3.0 |
 | Supplied by LocalGaloisDeformationRings | §§F.1.1–F.1.10 and 1.15: deformation functors and characteristic-zero Artinian coefficients | roadmap in this series | §3.0, refined deformation functor |
-| Supplied by AutomorphicLFunctionsAndLocalFactors | AL.5.2.2, The complex stabilization coefficient; AL.5.4.1, The ordinary `GL₂` interpolation factor | roadmap in this series | §§1.3 and 4.1 |
+| Supplied by AutomorphicLFunctionsAndLocalFactors | §AL.5.2.2, The complex stabilization coefficient; §AL.5.4.1, The ordinary `GL₂` interpolation factor | roadmap in this series | §1.3 for §AL.5.2.2, and §§2.5 and 4.1 for §AL.5.4.1 |
 | Supplied by AlgebraicModularFormsAndSerreWeights | R15.5A.2: classical higher-weight Galois attachment with coefficient field and stable lattice | roadmap in this series | §3.0, Galois adapter and decency |
 | Supplied by PadicPeriodRings | §§3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4: topological period rings, crystalline structures and invariant functors | roadmap in this series | §3.0, crystalline periods and de Rham kernel |
 

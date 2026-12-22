@@ -133,6 +133,13 @@ sections = 171
 digest = "2d116de84706e787673bd4eddfb6ada57c30d4677fb46e9bb0822ad320ae1caf"
 
 [[roadmap]]
+roadmap = "LevelOneAutomorphicFormsForClassicalGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "93c34c543592444779508a45da5ccd42151fc61f09b6726585b039e292794516"
+
+[[roadmap]]
 roadmap = "LocalFactorsOfTwistsAndTypes"
 kind = "editorial"
 fp_rule = 1
@@ -172,7 +179,7 @@ roadmap = "ModularityAndLanglandsExtensions"
 kind = "editorial"
 fp_rule = 1
 sections = 154
-digest = "3234dca7f76be21c2456ac34af30a1fe511ff5ea84ed702759124e32fad5b808"
+digest = "1b91f66f0ff65207ce1c2f9a331835bd0916ad0838692f98f3ce80134b0ff81f"
 
 [[roadmap]]
 roadmap = "NonordinaryCMSpecialValues"
@@ -228,4 +235,4 @@ roadmap = "TwistedAutomorphicDescents"
 kind = "editorial"
 fp_rule = 1
 sections = 25
-digest = "9ab1d70b19d4642d6a8f4719dd27f315e1d24745cb712579e22a074edab63cdc"
+digest = "4c2300dd5e05421082c3a5614bfeee54025beb50efd38d3edaeb0bfa1049c66d"

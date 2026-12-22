@@ -1403,6 +1403,11 @@ The type is independent of the finite admissible S: the finitely many changed lo
 - The pole condition is independent of the finite admissible set S.
 
 Proof route: use the simple pole of the self Rankin–Selberg product, the square factorization and boundary nonvanishing.
+Belt, Theorem 6.2, as cited in §3.3, gives holomorphy of the partial exterior-square L-function in odd rank.
+In even rank, Belt, Theorem 5.2, gives holomorphy when the central character is nontrivial on the norm-one ideles.
+Self-duality gives `ω_π² = 1`. A character trivial on the norm-one ideles factors through the positive real
+idele norm, so a character of order dividing two with this property is trivial. Thus an exterior-square
+pole at 1 forces even rank and `ω_π = 1`.
 
 **Checks.**
 
@@ -1506,7 +1511,7 @@ For `SO₃≅PGL₂`, `1⊠ν₂` is discrete with trivial-representation packet
 
 ([Arthur], §1.4, (1.4.3)–(1.4.9), pp. 30–35; §1.5, (1.5.6)–(1.5.7), pp. 46–47 (2011 manuscript); [Mok15], §2.3, p. 15.)
 
-*Needs:* §3.4; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing); SR §SR.5.2.
+*Needs:* §3.4; AutomorphicLFunctionsAndLocalFactors §AL.3.7.2 (strong multiplicity one for isobaric sums); AutomorphicLFunctionsAndLocalFactors §AL.3.6.3 (Rankin–Selberg boundary nonvanishing); SmoothRepresentationsOfLocalGroups §SR.5.2.
 
 ### 3.9 Discrete automorphic representations of `GSp₄`: symplectic type, general type and transfer
 
