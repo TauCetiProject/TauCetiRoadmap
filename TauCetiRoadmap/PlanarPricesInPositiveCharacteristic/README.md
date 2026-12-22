@@ -623,7 +623,7 @@ Stated elsewhere and used here, not restated:
 - ArithmeticTensorPrices: square terms as contractions of tables (5.1), soft maxima, block families, flexible, local and geometric prices (8.1–8.5), the laws and price systems of local prices for the trivial absolute value (9.2, 9.3), and price systems as local prices for the trivial absolute value (9.4), the converse of 9.3(b).
 - AsymptoticSpectra: spectral points of tensors (3.1) and flattening ranks (3.2).
 
-Not in this roadmap, and owned by no roadmap:
+Not in this roadmap:
 
 - whether every price system over a number field is a dual-test price (1.3, Checks);
 - spectral flats of dimension at least 3 and Euclidean prices on infinite-dimensional Hilbert spaces, which OAI26 claims by another route (its Theorems 1.1 and 1.2); the route here rests on ArithmeticTensorPricesPartII §6.2(a), which is planar.
