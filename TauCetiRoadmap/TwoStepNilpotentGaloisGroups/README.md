@@ -39,9 +39,11 @@ Layer 1 shows that `G_K^2(ℓ)` is a weakly Rado group for odd `ℓ`, Layer 2 do
 ## Conventions
 
 - **Source and numbering.** "KP" is Koymans–Pagano, *Two-step nilpotent extensions are not
-  anabelian*, Math. Z. 306 (2024), art. 31; numbers such as "KP Prop. 6.3" and page numbers refer
-  to the printed version. Where the printed statement needs repair, the section states the repaired
-  form and says what was repaired.
+  anabelian*, Math. Z. 306 (2024), art. 31, and its arXiv version arXiv:2301.10342v1. Locators are
+  section and statement numbers ("KP Prop. 6.3", "KP §1.5"), which are the same in both versions;
+  their page numbers differ, and pages are not cited. Unnumbered passages are located by the nearest
+  numbered statement. Where KP's statement needs repair, the section states the repaired form and
+  says what was repaired.
 - **Fields and hypotheses.** `K` is an imaginary quadratic number field: `[Field K] [NumberField K]`,
   `finrank ℚ K = 2`, `[IsTotallyComplex K]`. `h = #Cl(K)`. `K` is **admissible at `ℓ`** (`IsAdmissible ℓ K`)
   if `ℓ ∤ h`, and moreover `2` is inert in `K` when `ℓ = 2` (the ideal `2𝒪_K` is prime), and
@@ -52,7 +54,7 @@ Layer 1 shows that `G_K^2(ℓ)` is a weakly Rado group for odd `ℓ`, Layer 2 do
   profinite group `G`, KP's closed lower central series `γ̄_1 = G`, `γ̄_{k+1} = closure[γ̄_k, G]` is
   1-based; Tau Ceti's `TauCeti.pLowerCentralSeries 0 G k` is 0-based, `γ̄_{k+1} = λ_k`. So
   `G^2 := G / λ_2` (`classTwoQuotient G`), and `G^2(ℓ)` is `TauCeti.maximalProPQuotient ℓ (G^2)`
-  (`classTwoProP ℓ G`). `G(ℓ)` is `TauCeti.maximalProPQuotient ℓ G`.
+  (`classTwoProP G ℓ`). `G(ℓ)` is `TauCeti.maximalProPQuotient ℓ G`.
 - **Commutators and Frobenius.** `[a, b] = a b a⁻¹ b⁻¹`. `Frob_w` is an arithmetic Frobenius at `w`
   (ClassFieldTheory, Conventions C.6), defined up to conjugacy and inertia; for a place `𝔚` above `w`
   of a finite Galois extension unramified at `w`, `Frob_𝔚` is the element. `σ_w` is a generator of the
@@ -81,15 +83,15 @@ Layer 1 shows that `G_K^2(ℓ)` is a weakly Rado group for odd `ℓ`, Layer 2 do
 
 ### 0.1 The class-two quotients
 
-For a profinite group `G`: `λ_2 = TauCeti.pLowerCentralSeries 0 G 2` is a closed normal subgroup, and
-`G^2 = G/λ_2` is a profinite group of class at most `2`, through which every continuous homomorphism
-from `G` to a topological group of class at most `2` factors uniquely. `G^2(ℓ)` is pro-`ℓ` of
-class at most `2` and has the same universal property for pro-`ℓ` targets of class at most `2`; it
-is also `G(ℓ)/λ_2(G(ℓ))` (`nonempty_classTwoProP_equiv`), since both are universal for the same
-targets. Both constructions are functorial for continuous homomorphisms, and isomorphisms of
-topological groups induce isomorphisms. For a field `K`, the fixed field `K^2` of `λ_2(G_K)` is the
-compositum of the finite Galois extensions of `K` with Galois group of class at most `2`, and
-`Gal(K^2/K) ≅ G_K^2` (Mathlib's `InfiniteGalois` correspondence).
+For a profinite group `G`: `λ_2 = TauCeti.pLowerCentralSeries 0 G 2` is a closed normal subgroup,
+and `G^2 = G/λ_2` is a profinite group of class at most `2`, through which every continuous
+homomorphism from `G` to a Hausdorff topological group of class at most `2` factors uniquely.
+`G^2(ℓ)` is pro-`ℓ` of class at most `2` and has the same universal property for pro-`ℓ` targets
+of class at most `2`; it is also `G(ℓ)/λ_2(G(ℓ))` (`nonempty_classTwoProP_equiv`), since both are
+universal for the same targets. Both constructions are functorial for continuous homomorphisms,
+and isomorphisms of topological groups induce isomorphisms. For a field `K`, the fixed field `K^2`
+of `λ_2(G_K)` is the compositum of the finite Galois extensions of `K` with Galois group of class
+at most `2`, and `Gal(K^2/K) ≅ G_K^2` (Mathlib's `InfiniteGalois` correspondence).
 
 *Needs:* Tau Ceti `TauCeti.pLowerCentralSeries`, `TauCeti.maximalProPQuotient`,
 `TauCeti.existsUnique_continuousMonoidHom_maximalProPQuotient`; Mathlib `InfiniteGalois`.
@@ -247,9 +249,9 @@ side is `λ(x, w)` by the normalization of `θ_w`. With `x = v_ℓ(1)` this is (
 
 ### 1.5 The auxiliary fields `K(S₀, m)` and their Galois groups
 
-[KP §6, pp. 32–33, repaired]. Fix `m ≥ 1`, a finite `S₀ ⊆ Ω_fin`, `k_s = min(m, f(s))`, the root of unity
-`ζ` of order `ℓ^{2m}`, and for `s ∈ S₀` a generator `α_s` of `𝔭_s^h` and `β_s ∈ K̄` with
-`β_s^{ℓ^{k_s}} = α_s`. Let
+[KP §6, between the proof of Prop. 6.4 and Cor. 6.5, repaired]. Fix `m ≥ 1`, a finite
+`S₀ ⊆ Ω_fin`, `k_s = min(m, f(s))`, the root of unity `ζ` of order `ℓ^{2m}`, and for `s ∈ S₀` a
+generator `α_s` of `𝔭_s^h` and `β_s ∈ K̄` with `β_s^{ℓ^{k_s}} = α_s`. Let
 
 ```text
 P(S₀, m) = (∏_{s∈S₀} ℤ/ℓ^{k_s})_κ × (∏_{s∈S₀} ℤ/ℓ^{k_s})_ρ ⋊ ((ℤ/ℓ^{2m})^× × ℤ/ℓ^m),
@@ -279,11 +281,11 @@ power in `K(ζ_ℓ)` (its valuation at some `s` is `h a_s`, prime to `ℓ`, and 
 nontrivial since `ζ_ℓ ∉ K`. Comparing orders gives the theorem.
 
 KP states that `π(S₀, m)` is an isomorphism onto `P(S₀, m)` for the compositum of
-`K(red_{ℓ^{2m}} ∘ π_{v_ℓ(1)})`, `K(red_{ℓ^m} ∘ π_{v_ℓ(2)})`, `K(α_s^{1/ℓ^{k_s}})` and `K(π_s)`. As printed, the
-first field does not contain `ζ_{ℓ^{2m}}`, which the coordinate `π_fcyc mod ℓ^{2m}` needs, the fourth has
-degree `ℓ^{f(s)}` while only `π_s mod ℓ^{k_s}` is recorded, and the map is not onto when
-`K ⊆ ℚ(ζ_ℓ)`. Defining `K(S₀, m)` as the fixed field of the kernel and computing the image repairs all
-three.
+`K(red_{ℓ^{2m}} ∘ π_{v_ℓ(1)})`, `K(red_{ℓ^m} ∘ π_{v_ℓ(2)})`, `K(α_s^{1/ℓ^{k_s}})` and `K(π_s)`.
+As stated there, the first field does not contain `ζ_{ℓ^{2m}}`, which the coordinate
+`π_fcyc mod ℓ^{2m}` needs, the fourth has degree `ℓ^{f(s)}` while only `π_s mod ℓ^{k_s}` is
+recorded, and the map is not onto when `K ⊆ ℚ(ζ_ℓ)`. Defining `K(S₀, m)` as the fixed field of the
+kernel and computing the image repairs all three.
 
 *Needs:* §§1.1, 1.2; ProfiniteCohomology §9.6; ClassFieldTheory §13.1.
 
@@ -506,7 +508,7 @@ Proof.
 The conjugacy class of `x = (κ, ρ, c, b) ∈ H(S₀, m)` with `c ≡ 1 mod 2^m` (a condition only for `m ≥ 2`)
 is `{(uκ, ρ, c, b) : u ∈ (ℤ/2^N)^×}`, the conjugation scaling, and lies in `H(S₀, m)`.
 
-Compared with the printed construction of §6 read at `ℓ = 2`, the target `P(S₀, m)` is too large by the
+Compared with KP's construction in §6 read at `ℓ = 2`, the target `P(S₀, m)` is too large by the
 factor `2^{1+|S₀|}`, and the cyclotomic coordinate is taken modulo `2^{2m+1}` rather than `2^{2m}`: at
 `m = 1` a request (DecoratedRadoGroups §1.4) prescribes `λ(v₂(1), v) ∈ ℤ/2` freely for `f(v) = 1`, and
 `λ(v₂(1), v) = log₂(−q(v)) mod 2 = [q(v) ≡ 3 mod 8]` needs `q(v) mod 8`.
@@ -665,24 +667,29 @@ does. Over `K`, `χ₋₁ ∪ χ₋₁ = (−1, −1)` is trivial everywhere: at
 KP state two conjectures, which are open and are not targets of this or any Tau Ceti roadmap:
 Conjecture 1.6, that the maximal pronilpotent quotients of `G_K` and `G_L` are isomorphic for `K, L` among
 the five fields of 3.2, and Conjecture 1.7, that `G_K(ℓ) ≅ G_L(ℓ)` for `K, L` as in Thm. 1.2. Their formal
-home is google-deepmind/formal-conjectures. Shimizu (arXiv:2303.02931, Conjecture 7.12 with Remark 7.15
-(i)) predicts, for the class of finite `ℓ`-groups and fields with a complex place, that every isomorphism
-`G_K(ℓ) ≅ G_L(ℓ)` comes from a field isomorphism; this contradicts Conjecture 1.7, and hence Conjecture
-1.6, for the five fields. AnabLab/kb (`relative-pronilpotent-neukirch-uchida`) records that an
-isomorphism of pronilpotent quotients compatible with restriction to `Gal(ℚ^ab/ℚ)` forces `K ≅ L`.
+home is google-deepmind/formal-conjectures. Shimizu (arXiv:2303.02931, Conjecture 7.12 with
+Remark 7.15 (i)) predicts, for the class of finite `ℓ`-groups and fields with a complex place, that
+every isomorphism `G_K(ℓ) ≅ G_L(ℓ)` comes from a field isomorphism; this contradicts Conjecture 1.7
+(Shimizu, Remark 7.15 (iii)), and hence Conjecture 1.6, for the five fields. Shimizu proves the
+relative form (Thm. 7.11): if `ℓ = 2` or `K` or `L` has a complex place, an isomorphism
+`G_K(ℓ) ≅ G_L(ℓ)` compatible with the restrictions to the maximal abelian pro-`ℓ` quotient of `G_ℚ`
+is induced by a unique isomorphism `L(ℓ)/L ≅ K(ℓ)/K`; Shimizu states it for maximal pro-`𝒞`
+quotients, `𝒞` a full class of finite groups. Applied at one `ℓ`, it shows that an isomorphism of
+the pronilpotent quotients of `G_K` and `G_L` compatible with the restrictions to `Gal(ℚ^ab/ℚ)`
+forces `K ≅ L`.
 
 ## Beyond this roadmap
 
 This section is a roadmap for a roadmap. Do not implement it; it describes directions for future
 roadmaps only.
 
-- The decorated hypergraphs that would describe the class-`3` and higher quotients (KP pp. 6–7), whose
-  pseudo-randomness Chebotarev's theorem does not control.
+- The decorated hypergraphs that would describe the class-`3` and higher quotients (KP §1.5, on
+  Question 2 and after Conj. 1.7), whose pseudo-randomness Chebotarev's theorem does not control.
 - KP's reproof of the class-`2` case of the minimal ramification theorem (Plans; Kisilevsky–Sonn), whose
   details the authors leave to the reader.
 - `G_ℚ^2` (KP Question 1; Berrevoets).
 - Whether every isomorphism of the groups of 3.1 shuffles places (KP §1.5).
-- The two-step solvable analogue (KP p. 3).
+- The two-step solvable analogue (KP §1.3).
 
 ## Downstream consumers
 
@@ -779,11 +786,13 @@ It does not own:
 ## References
 
 - P. Koymans and C. Pagano, *Two-step nilpotent extensions are not anabelian*, Math. Z. **306**
-  (2024), art. 31; arXiv:2301.10342 — §1 (Thms. 1.1, 1.2, 1.4, Cors. 1.3, 1.5, Conjs. 1.6, 1.7), §6
-  (Props. 6.1–6.4, Cor. 6.5, Thm. 6.6), §7 (Props. 7.1, 7.2, Lemma 7.3, Props. 7.4–7.7, Cors. 7.8, 7.9,
-  Thm. 7.10), §8 (Thm. 8.1).
+  (2024), art. 31; arXiv:2301.10342v1, with the same numbering — §1 (Thms. 1.1, 1.2, 1.4,
+  Cors. 1.3, 1.5, Conjs. 1.6, 1.7), §6 (Props. 6.1–6.4, Cor. 6.5, Thm. 6.6), §7 (Props. 7.1, 7.2,
+  Lemma 7.3, Props. 7.4–7.7, Cors. 7.8, 7.9, Thm. 7.10), §8 (Thm. 8.1).
 - J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren 323,
   Springer, 2008 — Thm. 7.5.11, Cor. 9.1.10, as cited by KP; used through the suppliers above.
 - K. Miyake and H. Opolka, *On nilpotent extensions of algebraic number fields I*, Nagoya Math. J.
   **125** (1992), 1–14 — Thm. 2 (i).
-- K. Shimizu, arXiv:2303.02931 — Conjecture 7.12 and Remark 7.15.
+- R. Shimizu, *The pro-𝒞 anabelian geometry of number fields*, arXiv:2303.02931 — Thm. 7.11,
+  Conjecture 7.12, Remark 7.15 (i), (iii), numbered as in v2 (2026). In v1 (2023) Thm. 7.11 is
+  Cor. 7.11 and Remark 7.15 (iii) is absent; Conjecture 7.12 and Remark 7.15 (i) are the same.

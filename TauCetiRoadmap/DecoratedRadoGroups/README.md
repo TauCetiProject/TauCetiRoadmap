@@ -711,10 +711,11 @@ ProfiniteCohomology §§2.1, 8.1.
 
 TwoStepNilpotentGaloisGroups, the arithmetic part of KP (§§6–8), applies Layer 5: the
 Galois groups `G_K^2(ℓ)` of imaginary quadratic fields `K` with `Cl(K)[ℓ] = 0`, `2` inert in `K` if
-`ℓ = 2`, and `K ⊗ ℚ₃ ≇ ℚ₃(ζ₃)` if `ℓ = 3` (KP Thm. 1.2), are weakly Rado groups. The condition at
-`2` cannot be dropped: `ℚ(√−7)` meets the others at every `ℓ` and is distinguished (KP Cor. 1.5). With 5.9 this gives
-the isomorphism of the maximal two-step nilpotent quotients of the absolute Galois groups of
-the five fields `ℚ(√−p)`, `p ∈ {11, 19, 43, 67, 163}`.
+`ℓ = 2`, and `K ⊗ ℚ₃ ≇ ℚ₃(ζ₃)` if `ℓ = 3` (KP Thm. 1.2), are weakly Rado groups. With 5.9 this
+gives the isomorphism of the maximal two-step nilpotent quotients of the absolute Galois groups of
+the five fields `ℚ(√−p)`, `p ∈ {11, 19, 43, 67, 163}`. The condition at `2` cannot be dropped:
+`ℚ(√−7)` has class number `1` and `2` splits in it, and its group `G^2_{ℚ(√−7)}` is isomorphic to
+none of those of the five fields (KP Cor. 1.5).
 
 ## Scope and ownership
 
