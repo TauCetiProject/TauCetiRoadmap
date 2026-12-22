@@ -1591,8 +1591,10 @@ component group and the central element `[−Id]`), agreement Check of §6.2.
 ## References
 
 - K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and
-  Galois representations](https://arxiv.org/abs/1009.0785v3), arXiv:1009.0785v3,
-  Definition 2.3.1 and Lemma 2.3.2, pp. 12–13.
+  Galois representations](https://doi.org/10.1017/CBO9781107446335.006), in *Automorphic Forms
+  and Galois Representations*, vol. 1, London Mathematical Society Lecture Note Series 414,
+  Cambridge University Press (2014), 135–187. See Definition 2.3.1 and Lemma 2.3.2,
+  pp. 12–13 of [arXiv:1009.0785v3](https://arxiv.org/abs/1009.0785v3).
 - T. Kaletha, *Rigid inner forms of real and p-adic groups*, Ann. of Math. 184 (2016); arXiv
   1304.3292v5; the page numbers cited are those of the arXiv version.
 - T. Kaletha, *Rigid inner forms vs isocrystals*, J. Eur. Math. Soc. (2018); arXiv 1502.00650v2;

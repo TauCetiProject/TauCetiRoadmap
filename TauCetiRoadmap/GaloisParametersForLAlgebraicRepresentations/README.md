@@ -2,7 +2,7 @@
 
 **Summary.** Let G be a connected reductive group over a number field F, let π be an L-algebraic automorphic representation of G, and let p be a prime. Fix a field isomorphism ι from ℂ to ℚ̄_p. In [Conjecture 3.2.1 (arXiv:1009.0785)](https://arxiv.org/abs/1009.0785), Buzzard and Gee predict that there is a continuous Galois representation `ρ : Gal(F̄/F) → ᴸG(ℚ̄_p)` associated to π. Its composite with the projection to `Gal(F̄/F)` must be the identity. This roadmap defines the three local conditions that ρ must satisfy in terms of π. At almost every finite place v away from p, the restriction of ρ to the local Weil group must agree up to dual-group conjugacy with the unramified parameter of π_v transported by ι. At every place above p, ρ must be de Rham. Each labelled Hodge–Tate cocharacter of ρ must agree with the corresponding infinitesimal character of π at infinity under the identification given by the dual root datum. At each real place v, the Langlands parameter of π_v determines the conjugacy class of the image under ρ of complex conjugation at v.
 
-We give tests for all three conditions. The finite test uses sums over cosets and one geometric Frobenius. The real test uses membership in an explicit real packet followed by evaluation on the diagonal of the complexified Deligne torus. The p-adic test compares a full grading under conjugation by the connected dual group. The later comparison targets prove the equivalences with the corresponding intrinsic descriptions and the invariance of these tests under changes of choices. The existence of a global parameter satisfying them is a conjecture outside this roadmap.
+We give tests for all three conditions. The finite test uses sums over cosets and one geometric Frobenius. The real test uses membership in an explicit real packet followed by evaluation on the diagonal of the complexified Deligne torus. The p-adic test equates two cocharacter classes in the connected dual group. We also give an equivalent test on the labelled Hodge–Tate spaces. The later comparison targets prove the equivalences with the corresponding intrinsic descriptions and the invariance of these tests under changes of choices. The existence of a global parameter satisfying them is a conjecture outside this roadmap.
 
 ReductiveGroupsPartII supplies based root data, the pinned dual and its Galois action. AutomorphicFormsOnReductiveGroups supplies the representation spaces and the infinitesimal character. SmoothRepresentationsOfLocalGroups supplies the level Hecke action and normalized Satake theory. LanglandsParametersAndPacketsDictionary supplies parameters over the Galois and Weil groups and the real-parameter involution. PadicPeriodRings supplies the completed coefficient fields and period rings.
 
@@ -14,7 +14,7 @@ Write `Γ_K` for the absolute Galois group. For each number field `F` choose an 
 
 Fix an embedding `a : ℚ̄ → ℂ`, a prime `p`, and an abstract field isomorphism `ι : ℂ ≃ ℚ̄_p`. Write `a_p = ι ∘ a`. Transport points of the dual group using this coefficient convention. No continuity of `ι` is assumed. Local reciprocity sends a uniformizer to geometric Frobenius.
 
-**Hodge–Tate weights.** We give the p-adic cyclotomic character `χ_cyc` weight **+1**, following [BG, §2.4] and Tau Ceti’s p-adic Hodge theory. Thus `ℚ_p(r)` has weight `r`, and the multiplicity of weight `m` in a de Rham representation is the dimension of `gr^(−m) D_dR`. The comparison in [BG, corrected Remark 3.2.3] reads `μ_j = λ_σ` after the transport of §1.3. To compare with [Shin, Remark 3.1.3], negate the weights, or equivalently precompose the cocharacter with inversion. This change of notation leaves the representation and Frobenius convention unchanged.
+**Hodge–Tate weights.** We give the p-adic cyclotomic character `χ_cyc` weight **+1**, following [BG, §2.4] and Tau Ceti’s p-adic Hodge theory. Thus `ℚ_p(r)` has weight `r`, and the multiplicity of weight `m` in a de Rham representation is the dimension of `gr^(−m) D_dR`. The comparison in [BG, corrected Remark 3.2.3] reads `[μ_j] = [λ_σ]` after the transport of §1.3. To compare with [Shin, Remark 3.1.3], negate the weights, or equivalently precompose the cocharacter with inversion. This change of notation leaves the representation and Frobenius convention unchanged.
 
 ## Layer 1: L-groups, localizations and labels
 
@@ -153,9 +153,17 @@ Require that `B_dR(C_k) ⊗_{ℚ_p} V` have a basis over the period field consis
 
 **Checks.** The trivial representation has a fixed basis. If the splitting group acts nontrivially on the dual group, retaining just the first coordinate need not give a linear representation of `Γ_k`.
 
-### 5.2 Matching a labelled cocharacter by its graded spaces
+### 5.2 Equality of the labelled cocharacter classes
 
-Use the compatible diagrams of §1.3. For a label `b` giving `v`, take test data as in §5.1 for the corresponding localization. Put `i : ℚ̄_p → C_k` equal to the inverse of `j` followed by completion. Use the projection
+At each place `v | p`, require that `ρ_v` be de Rham and that for **every** label inducing `v` the Hodge–Tate cocharacter of `ρ_v` and the infinitesimal character of `π_w` give the same conjugacy class of cocharacters of the connected dual group.
+
+$$
+[\mu_j]=[\lambda_\sigma]\qquad\text{up to }\widehat G(C_k)\text{-conjugacy}.
+$$
+
+Use the compatible diagrams of §1.3 for the label `b`. They determine the embeddings `j` and `σ` and the prolongation used to form `ρ_v`. Transport the integral class `λ_σ` of §2.2 from the infinite place through the absolute character lattice to the place above p. Read it as a dual cocharacter class by the dual root datum. Use `i : ℚ̄_p → C_k`, the inverse of `j` followed by completion, for extension of scalars. [BG, §2.4 and corrected Remark 3.2.3.]
+
+**The Hodge–Tate cocharacter of the section.** For test data as in §5.1, define what it means for an algebraic cocharacter `μ_j : 𝔾_m → Ĝ` over `C_k` to be the Hodge–Tate cocharacter of `ρ_v` at `j`. This definition uses only the Galois representation and the label. Use the projection
 `q_i : C_k ⊗_{ℚ_p} V → C_k ⊗_{E,i} V`.
 For every integer `m`, form the subspace
 
@@ -164,26 +172,26 @@ D_m(i) = span over C_k of
   {q_i(x) | x ∈ C_k ⊗_{ℚ_p} V,  γx = χ_cyc(γ)^m x for every γ ∈ Γ_k}.
 ```
 
-The action is diagonal on `C_k ⊗_{ℚ_p} V`. The exponent is `m` because `C_k(m)` has weight `m`. Equivalently, the vectors satisfying this eigencondition are the invariants after twisting by `−m`. Take the eigencondition **before** projection. The group need not preserve the factor defined by `i|E`.
+The action is diagonal on `C_k ⊗_{ℚ_p} V`. Take the eigencondition **before** projection. The group need not preserve the factor defined by `i|E`. The exponent is `m` because `C_k(m)` has weight `m`. Equivalently, take invariants after twisting by `−m`.
 
-Use §2.2 with the complex embedding `σ` belonging to this label. Transport its integral class `λ_σ` through the absolute lattice as in §1.3. Choose a representative `λ` of the transported class and extend it to `C_k` via `i`. The predicted Hodge–Tate class is represented by `λ`. Require a **single** `h ∈ Ĝ(C_k)` for which, simultaneously for all integers `m`,
+Require the weight-`m` space of `s ∘ μ_j` to be `D_m(i)` for every `m`. Prove that these spaces give a full grading when such a cocharacter exists. Prove uniqueness of the cocharacter itself for fixed test data, using faithfulness of `s`. In the matching predicate, require for each label the existence of compatible diagrams, test data satisfying the de Rham condition and a Hodge–Tate cocharacter satisfying the displayed class equality. This formulation makes existence part of the assertion even before the general construction of the cocharacter.
+
+**Equivalent test on graded spaces.** Choose a representative `λ` of the transported class `λ_σ`. Prove that the cocharacter condition for fixed data is equivalent to the existence of a **single** `h ∈ Ĝ(C_k)` such that for every integer `m`,
 
 ```text
 D_m(i) = {x ∈ C_k ⊗_{E,i} V |
           s(h λ(t) h⁻¹) x = t^m x for every t ∈ C_kˣ}.
 ```
 
-All algebraic maps in this formula are base changed via `i`. Prove that the equalities imply a full grading and are unchanged by the choice of representative in the dual Weyl orbit, simultaneous transport of the diagrams, and change of basis. For fixed test data, two cocharacters inducing these very subspaces are equal by faithfulness. Replacing `j` by `j ∘ γ` replaces the class by the inverse Galois translate, as in [BG, Lemma 2.4.1].
+All algebraic maps here are base changed via `i`. Prove invariance under change of representative in the dual Weyl orbit, simultaneous transport of the diagrams and change of basis. Replacing `j` by `j ∘ γ` replaces the class by the inverse Galois translate, as in [BG, Lemma 2.4.1]. Prove that every place over p admits labels and that one can equivalently use any fixed compatible diagrams with the corresponding transport of the labels.
 
-Define matching at `v | p` by requiring, for every label inducing this place, existence of compatible diagrams and test data satisfying both the de Rham test and all the displayed equalities. Prove that every such place admits labels. Include the full dependence of `ρ_v` on the chosen prolongation. Prove the equivalent formulation using any fixed compatible diagrams and transport of the labels. [BG, §2.4 and corrected Remark 3.2.3.]
-
-In the Lean docstrings for the labelled subspaces and the matching predicate, state `HT(χ_cyc) = +1` and give both the eigencondition and the filtration index. Distinguish the weight `m` from the twist `−m` used to take invariants.
+In the Lean docstrings for the labelled subspaces, the Hodge–Tate cocharacter and the matching predicate, state `HT(χ_cyc) = +1` and give both the eigencondition and the filtration index `−m`. Distinguish weight `m` from the twist `−m` used to take invariants.
 
 *Needs:* §§1.3, 2.2, 5.1. PadicPeriodRings §2.1. ArithmeticGaloisRepresentations §1.2.
 
 **Checks.**
 
-- The Lean examples in `Suggested.lean` prove that the eigencondition on `ℂ_p(r)` has a nonzero solution exactly when `m = r` and that `PadicComplex.hodgeTateJump` at index `−m` on `ℤ_p(1)` gives multiplicity one for `m = 1` and zero otherwise.
+- On `ℂ_p(r)` the weight-`m` eigencondition has a nonzero solution exactly when `m = r`. On `ℤ_p(1)` the multiplicity at filtration index `−m` is one for `m = 1` and zero otherwise.
 - For the adelic norm on `GL₁`, the infinitesimal character is `1`. The cyclotomic character gives `q⁻¹` on geometric Frobenius away from p, as required by §3.2. At p its line has weight `+1` and filtration jump `−1`, so `μ_j(t) = t`. The inverse norm has weight `−1` and cocharacter `t ↦ t⁻¹`.
 - In a split diagonal two-torus, the two cocharacters `(t,1)` and `(1,t)` have identical multisets of weights in the standard faithful representation. Only one gives a prescribed ordered pair of distinct weight lines. Conjugacy in the torus preserves those lines.
 - For a quadratic norm-one torus the nontrivial component exchanges a cocharacter with its negative. Check the effect on the two labels.
@@ -230,17 +238,83 @@ Identify the packet relation in §4.2 with the construction of [AV, §§4 and 6]
 
 **Check.** The split GL₁ characters `1`, `sgn`, and `|·|` have respective dual involution coordinates `1, −1, −1`.
 
-### 7.4 Comparison with the intrinsic Hodge–Tate class
+### 7.4 Construction of the Hodge–Tate cocharacter by Sen theory
 
 Compare the fixed-basis test with de Rham admissibility by the period comparison map. Use closure under tensor operations, subquotients and scalar extensions, and generation by a faithful representation and its dual, to prove independence of the faithful representation and coefficient descent. Handle enlargement of the splitting extension by its finite kernel, passing to a common finite extension of the local base and using descent of de Rham admissibility.
 
 Prove the generation assertion for **each** closed immersion `s : H → GL_n` over the coefficient field. The pullback on coordinate rings is surjective. The entries of the standard representation and its dual generate the coordinate ring of `GL_n`, since the inverse determinant is the determinant of the inverse matrix. Thus the coefficients of tensor words in `s` and its dual span the coordinate ring of `H`. Use the matrix coefficient criterion to exhibit every finite-dimensional representation as a subquotient of a finite direct sum of these words. This strengthens the existence of some tensor generator for the purpose of comparing two choices of `s`.
 
-Apply PadicHodgeTheory §4.6 to the rational representation. Its cocharacter `μ_Sen(t) = t^Θ` takes values in the Zariski closure of the image inside the restriction of scalars of the descended finite form. Project `μ_Sen(t)` to the `i|E` factor over `C_k` to obtain `μ_j(t)` in the connected dual group. Prove that its weight-`m` space in the test representation is `D_m(i)` of §5.2. Deduce that the simultaneous subspace equalities there are equivalent to `μ_j = λ_σ` as `Ĝ`-conjugacy classes after transport. Identify the class over `ℚ̄_p` via the absolute Weyl quotient. Prove independence of all test data and recover [BG, Lemma 2.4.1 and corrected Remark 3.2.3]. Document in Lean that the cocharacter acts by `t^m` on the Sen eigenspace of eigenvalue `m`.
+Apply PadicHodgeTheory §4.6 to the rational representation. Its cocharacter `μ_Sen(t) = t^Θ` takes values in the Zariski closure of the image inside the restriction of scalars of the descended finite form. Project `μ_Sen(t)` to the `i|E` factor over `C_k` to obtain a cocharacter in the connected dual group. Prove that its weight-`m` space in the test representation is `D_m(i)` of §5.2. Thus every de Rham section admits the Hodge–Tate cocharacter of §5.2, and uniqueness identifies it with this projection. Identify the class over `ℚ̄_p` via the absolute Weyl quotient. Prove independence of all test data and recover [BG, Lemma 2.4.1 and corrected Remark 3.2.3]. Document in Lean that the cocharacter acts by `t^m` on the Sen eigenspace of eigenvalue `m`.
 
 *Needs:* §5.2. PadicPeriodRings §7.3. PadicHodgeTheory §§3.3, 4.6. Tau Ceti `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_tensorObj` and `TauCeti.FGComoduleCat.matrixCoefficientSubmodule_le_iSup_iff_exists_mono_epi`.
 
 **Check.** For a finite-image representation the cocharacter is trivial. For `ℚ_p ⊕ ℚ_p(1)`, check that `μ_Sen(t) = diag(1,t)` gives `μ_j(t) = diag(1,t)` in the same ordered basis.
+
+## Worked examples
+
+These examples test §6.1. We take the cited constructions of automorphic and Galois representations as inputs. We suppress ι on coefficients. For a trivial pinned action we display the matrix coordinate of the section. At good finite places away from p, inertia has trivial dual coordinate. If the displayed geometric Frobenius matrix is T, the full Weil parameter sends w to `(T^(n(w)), w)`, with w in the second coordinate denoting its Galois image. In the nonsplit case take powers in the semidirect product as in §3.2.
+
+For the real places we use the following calculation. For a discrete series parameter with integral exponents `(a,b)`, its restriction to `ℂˣ` has characters `z^a z̄^b` and `z^b z̄^a`. The matrix J of the Weil lift interchanges the two lines and has square `(−1)^(a+b) I`. Hence `A(i,i) J = i^(a+b) J` is a trace-zero involution, conjugate to `diag(1,−1)`. This calculation also applies to the inner form in the same packet.
+
+### A classical newform over ℚ
+
+Let f be a normalized cuspidal newform of weight k ≥ 2, level N and nebentypus ε. Take Deligne’s representation r with **arithmetic** Frobenius roots α and β at `q ∤ Np`, the roots of `X² − a_q X + ε(q) q^(k−1)`. This is the convention of the [Lean statement in AlgebraicModularFormsAndSerreWeights §6.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/655598261dc1b0ea694a544e8050fc6246259934/TauCetiRoadmap/AlgebraicModularFormsAndSerreWeights/Suggested.lean#L96-L126). Normalize the unitary representation u by the Satake roots `α q^((1−k)/2), β q^((1−k)/2)`. Use
+
+```text
+π = u^∨ ⊗ |det|^((k−1)/2),     ρ = r.
+```
+
+- The Satake roots become `α⁻¹, β⁻¹`, exactly the geometric Frobenius roots. To conclude §3.2 one needs semisimplicity of Frobenius at all but finitely many good primes. Global semisimplicity in the attachment statement alone does not give this.
+- The infinitesimal character is `(k−1,0)`. Use the de Rham comparison for r at p, including when p divides N. The labelled weights are `k−1,0`, so the cocharacter class is represented by `diag(t^(k−1),1)`.
+- At infinity `det r(c) = ε(−1)(−1)^(k−1) = −1`. Thus r(c) has the two eigenvalues computed above.
+
+Take [the weight-two newform of level 11](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/). Its character is trivial, so π is `u ⊗ |det|^(1/2)`, the representation at `s = 1/2` in [BG, §3.3]. Here r is the rational p-adic Tate module of the associated elliptic curve. The good roots are distinct by [CE, Theorem 2.1], and the curve gives the de Rham comparison with weights 1 and 0. For `p ≠ 2`, the coefficient `a₂ = −2` gives geometric polynomial `X² + X + 1/2`.
+
+### A nonparallel paritious Hilbert form
+
+Let `F = ℚ(√2)`, `K = ℚ(ζ₈)`, and `τ(ζ₈) = ζ₈³`. Label the complex places of K by 1 and τ as in [B, §2]. Take the character ψ₀ there with infinity types `z/|z|` and 1. With the normalized idèle norm on K put
+
+```text
+θ = ψ₀³ (ψ₀ ∘ τ) |·|_K^(3/2).
+```
+
+The two infinity types are `z³` and `z² z̄`. Use normalized quadratic automorphic induction of θ to GL₂/F and Galois induction of its p-adic character, with uniformizers going to geometric Frobenius. Since θ differs from its conjugate by the nonidentity element of Gal(K/F), the induction is cuspidal. The Hilbert weights are 4 and 2. The infinitesimal characters are `(3,0)` and `(2,1)`, so no further twist is needed.
+
+- At good split v the matrix is diagonal with the two values of θ on uniformizers above v. At good inert v it is conjugate to `[[0,θ(ϖ_w)],[1,0]]` for the unique w above v. Indeed Frobenius exchanges the lines and its square acts by `θ(ϖ_w)`. This gives the same Weil induction on both sides.
+- At every v above p, use the de Rham comparison for algebraic Hecke characters and finite extension descent. After restriction to K the two lines are conjugate. The two labels of F give `diag(t³,1)` and `diag(t²,t)` respectively. For instance, 3 is inert in F, so for `p = 3` both labels occur at one place. Interchanging them would preserve the combined multiset and fail §5.2.
+- Both real conjugations exchange the induced lines and square to 1. Each has the required trace-zero class.
+
+For the general Hilbert normalizations see [AutomorphicGaloisRepresentations §§3.10–3.12 and 4.3–4.4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AutomorphicGaloisRepresentations/README.md#310-the-unrestricted-hilbert-constructor). The induced example gives individual Frobenius matrices, including at inert primes.
+
+### A quaternionic Shimura curve
+
+Over the same F take B ramified at the second real place and the prime above 11. Base change the unitary level-11 representation above to F. It stays cuspidal and is Steinberg up to unramified twist above 11. Take its Jacquet–Langlands transfer U to `Bˣ`. The group over F is an inner form of GL₂ with trivial pinned action. Use `π = U ⊗ |nrd|^(1/2)` and `ρ = r|Γ_F`.
+
+The Shimura curve X for the first real place has reflex field F via that embedding. With sufficiently small level C and a splitting field E of p-adic coefficients, take `Hom_Hecke(U_f^C, H¹_ét(X_F̄,E))`. The cohomological comparison [Car] identifies this two-dimensional space with `ρ^∨`, so dualize it for our normalization. The whole isotypic space also has the factor `U_f^C`. See [HilbertModularVarietiesAndShimuraCurves §§R18.4.24–R18.4.27](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/HilbertModularVarietiesAndShimuraCurves/README.md#r18424-early-quaternionic-jacquetlanglands-bridge).
+
+- Away from the bad primes, local transfer and base change take geometric Frobenius to the residue-degree power of the matrix in the first example. Restriction of r does the same.
+- Restriction preserves the de Rham property. At every label the cocharacter is `diag(t,1)`, as predicted by the twisted weight-two packet.
+- At the split real place U is discrete series. At the ramified real place it is the trivial representation of the Hamilton quaternions’ multiplicative group. The local transfer puts both in the weight-two packet, with the same twist. At each place `iJ` has eigenvalues 1 and −1, as does the restriction of r on complex conjugation.
+
+### Mixed parity and the rational determinant group
+
+First use `ψ₂ = ψ₀ |·|_K^(1/2)` of [B, §2]. Its induced exponents are `(1,0)` and `(1/2,1/2)`. No common norm twist of the determinant makes both pairs integral. Thus the weight-(2,1) example fails the L-algebraicity hypothesis for GL₂/F. Squaring ψ₂ gives the paritious weights 3 and 1.
+
+Now take `G* = Res_{F/ℚ} GL₂ ×_{Res_{F/ℚ} 𝔾_m} 𝔾_m` using determinant and the diagonal inclusion. Its connected dual is the quotient of `GL₂ × GL₂` by `{(zI,z⁻¹I)}`. Exponent pairs modulo `(u,u;−u,−u)` can be integral even if the original pairs are not. Twisting the induction of ψ₂ by `|det|^(−1/4)` gives `(3/4,−1/4;1/4,1/4)`, the class of `(1,0;0,0)`. This is a CM example, outside the non-CM hypothesis of [DLP, Theorem 3.5].
+
+For the non-CM case take the weight-(4,3) eigenpacket over F of [DLP, §7] with `t = (−7/4,−5/4)`. Apply the `|nrd|^(−1/2)` twist of [DLP, §7.4] and transfer to GL₂. The two exponents at each place now have sum `k_σ + 2t_σ − 3 = −5/2` and difference `k_σ − 1`. Thus
+
+```text
+(1/4,−11/4;−1/4,−9/4) ≡ (0,−3;0,−2).
+```
+
+Thus each automorphic constituent of the restriction to `G*` has integral infinitesimal character. The finite level divides the prime `(5−3√2)` of norm 7. A CM inducing extension would give a totally odd quadratic character of conductor dividing that prime by the conductor formula for induction. The nontrivial quadratic residue character there is odd on −1, whereas the two real signs have product +1 on −1. With trivial finite part the unit `1+√2` gives a contradiction.
+
+- [DLP, Theorem 3.5 and Proposition 3.6] give the section over ℚ and the unramified match by descent from auxiliary quadratic fields. At split good primes take the image of the two Satake matrices. At inert good primes take the image of `(s_v,1)` with the factor swap. Its square has matrix pair `(s_v,s_v)`. Here `s_v` is the geometric Satake matrix over F. These are classes in the full L-group, as required in §3.2.
+- At p one still needs de Rhamness in a faithful test of the finite form and the labelled class of `(0,−3;0,−2)`. The tensor product of the two standard representations, with Gal(F/ℚ) swapping factors, is faithful on the finite form for F/ℚ. Restrict this test to the local finite form at p. Its predicted weights are `0,−2,−3,−5`. Check the actual grading up to **connected** dual conjugacy, keeping the factors in the order specified by each label. A multiset alone loses that order.
+- Complex conjugation fixes F. The real calculation predicts the image of `(diag(1,−1),diag(1,−1))`. On the Galois side one needs both projections to PGL₂ to be nontrivial at complex conjugation. Indeed a lift of the involution has scalar squares with product 1. If both factors are nonscalar their eigenvalues are opposite pairs, and the central quotient and conjugation give the predicted class.
+
+For this last example, the p-adic and real checks specify the additional input to §6.1 beyond the unramified attachment of [DLP].
 
 ## Scope and ownership
 
@@ -296,6 +370,10 @@ Use §§3.3 and 4.6 in the comparison for Hodge–Tate descent, de Rham stabilit
 
 ## References
 
-- [BG] K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and Galois representations](https://arxiv.org/abs/1009.0785v3), §§2.1–2.4, 3.1 and 3.2. Use the [corrected transport of weights](https://arxiv.org/pdf/1009.0785#page=19).
+- [BG] K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and Galois representations](https://doi.org/10.1017/CBO9781107446335.006), in *Automorphic Forms and Galois Representations*, vol. 1, London Mathematical Society Lecture Note Series 414, Cambridge University Press (2014), 135–187. Section numbers refer to [arXiv:1009.0785v3](https://arxiv.org/abs/1009.0785v3), §§2.1–2.4 and 3.1–3.3. Use the corrected transport of weights in [Remark 3.2.3 of arXiv v3](https://arxiv.org/pdf/1009.0785v3#page=19).
+- [B] K. Buzzard, [An example of a non-paritious Hilbert modular form](https://www.ma.imperial.ac.uk/~buzzard/maths/research/notes/non-paritious_hmf_example.pdf#page=3), §2.
+- [CE] R. F. Coleman and B. Edixhoven, [On the semi-simplicity of the Uₚ-operator on modular forms](https://arxiv.org/abs/alg-geom/9611013), Theorem 2.1.
+- [Car] H. Carayol, [Sur les représentations ℓ-adiques associées aux formes modulaires de Hilbert](https://numdam.org/item/ASENS_1986_4_19_3_409_0/), Ann. Sci. École Norm. Sup. (4) 19 (1986), 409–468, §§0.4–0.5, 2.2–2.3.
+- [DLP] L. Dembélé, D. Loeffler and A. Pacetti, [Non-paritious Hilbert modular forms](https://doi.org/10.1007/s00209-019-02229-5), Math. Z. 292 (2019), 361–385. Section numbers follow [arXiv:1612.06625](https://arxiv.org/abs/1612.06625), especially Propositions 2.6 and 2.8, Theorem 3.5, Proposition 3.6 and §7.
 - [AV] J. Adams and D. A. Vogan, Jr., [Contragredient representations and characterizing the local Langlands correspondence](https://arxiv.org/abs/1201.0496), §§3, 4 and 6, especially Proposition 4.6 and Definitions 4.10, 6.6 and 6.15.
 - [Shin] S. W. Shin, [Weak transfer from classical groups to general linear groups](https://math.berkeley.edu/~swshin/weak_transfer.pdf), §1.4 and [Conjecture 3.1.2 and Remark 3.1.3](https://math.berkeley.edu/~swshin/weak_transfer.pdf#page=22).
