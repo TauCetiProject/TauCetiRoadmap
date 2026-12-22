@@ -979,10 +979,10 @@ Stated elsewhere and used here, not restated:
 - 1.1: grouping along maps of party types, and flattenings and flattening ranks of grouped tensors, used in the Conventions, 3.4 and 12.1.
 - 1.2: labels Δ_S(q), wires E_ab(q), their flattening ranks, Δ_S(q) ≤ Δ_S′(q) and E_ac(q) ≤ E_ab(q) ⊗ E_bc(q), used in 3.4, 9.2 and 9.3.
 - 1.3: placed tensors, grouped tensors, products and powers, used in Layers 7–12.
-- 1.4: the restriction calculus, with moving a leg (b) and ordinary sums (c), used in 4.1, 9.2 and 9.4.
-- 4.1: prices on a finite party set, and the Check that log₂ of a flattening rank is a price, used in 4.2, 9.3 and 9.4.
-- 4.2: the normalisation lemma, used in 9.3 and 9.4.
-- 5.1: price systems on pseudometric spaces, used in 9.3 and 9.4.
+- 1.4: the restriction calculus, with moving a leg (b) and ordinary sums (c), used in 4.1 and 9.2. Also used in 9.4.
+- 4.1: prices on a finite party set, and the Check that log₂ of a flattening rank is a price, used in 4.2 and 9.3. Also used in 9.4.
+- 4.2: the normalisation lemma, used in 9.3. Also used in 9.4.
+- 5.1: price systems on pseudometric spaces, used in 9.3. Also used in 9.4.
 - 6.1: wire systems, supplies and the upper price UP, used in 6.1 and Layer 7.
 - 6.2: rules (R1), (R3) and (R4), used in 6.1 and 7.1.
 - 6.4: rule (R10), UP = d(a, b)·log₂ rank on two sites, used in 7.2.
