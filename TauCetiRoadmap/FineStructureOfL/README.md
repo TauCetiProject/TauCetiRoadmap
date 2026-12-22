@@ -607,10 +607,11 @@ acceptable and sound (`isAcceptable_jensen` states acceptability). Route: simult
 on `α`, using soundness of `J_α` to prove acceptability of `J_{α+ω}`, with condensation (§1.4) and
 downward extension (§3.1).
 
-Prove that every `J_α` is *solid*: `n`-solid (§2.6) for every `n > 0`. Schindler–Zeman's proof of
-Theorem 9.5 uses this when it puts the standard witnesses of the reducts `J_α^k` into the range of a
-hull. Route, given the soundness of `J_α`: first, `p_1(J_α^k) = p_{k+1}(J_α)(k)`, by the minimality
-of the standard parameters and Corollary 6.5. Let `N = J_α^k` and `ν ∈ p_1(N)`. By condensation
+Prove that every `J_α` is *solid*: `n`-solid (§2.6) for every `n > 0`. Schindler–Zeman do not state
+it; their proof of Theorem 9.5 uses it when it puts the standard witnesses of the reducts `J_α^k`
+into the range of a hull. The route, given the soundness of `J_α`, is this roadmap's own derivation
+from the results it cites: first, `p_1(J_α^k) = p_{k+1}(J_α)(k)`, by the minimality of the
+standard parameters and Corollary 6.5. Let `N = J_α^k` and `ν ∈ p_1(N)`. By condensation
 (§1.4) and downward extension (§3.1, Lemmas 5.8–5.10), `W^{ν,p_1(N)}_N = J_ᾱ^{k,p̄}` for a limit
 `ᾱ ≤ α` and some `p̄ ∈ R^k_{J_ᾱ}`, with a `Σ₁`-elementary `σ̃ : J_ᾱ → J_α` sending `p̄` to
 `p_k(J_α)`. If `ᾱ < α`, the witness is in `J_α`, of cardinality `|ν| < ρ_k(J_α)` there, so it is in
