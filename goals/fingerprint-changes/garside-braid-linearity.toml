@@ -1,7 +1,15 @@
+[[section]]
+key = "GeometricTopology.Layer11"
+from_fp = "c87395cc858c"
+to_fp = "b8f14af0c36b"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 11 gains §11.6 (topological microbundles, the stable tangent classifier and the Kirby–Siebenmann class under (KS) as a hypothesis), and its introduction and Dependencies now name it, so the layer as a whole states more than before."
+
 [[roadmap]]
 roadmap = "GeometricTopology"
 kind = "editorial"
 fp_rule = 1
-sections = 103
-digest = "7606abf1871c94f788852f7a63a67ca2056f492262058ea5a0faac10a3a07c90"
-note = "The Layer 4 Dependencies name GarsideTheory and write the TypeAHeckeAlgebras locator as Layers 1 and 2; 4.12 states the same Garside results for the braid groups and now takes them from GarsideTheory as type A instances; the ownership paragraphs say so. No statement changes."
+sections = 247
+digest = "7098744f25c865c978753e9e7764470f55ab43a9a375f6d3265e42629bfafa0a"
+note = "The opening anchor list, the ownership and supplier-contract paragraphs, Layers 11.2 and 11.3 and the Downstream consumers now point at the new §11.6 instead of saying the Kirby–Siebenmann carriers lie outside the roadmap; Layer 4's Dependencies name GarsideTheory and write the TypeAHeckeAlgebras locator as Layers 1 and 2; 4.12 states the same Garside results for the braid groups and takes them from GarsideTheory as type A instances. No existing statement changes."
