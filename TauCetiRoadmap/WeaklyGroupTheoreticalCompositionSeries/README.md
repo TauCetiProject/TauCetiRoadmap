@@ -178,9 +178,8 @@ given `D`, is not used as an existence theorem for an unspecified `D₀`.
 
 When `C` is weakly group-theoretical, prove `C′` is weakly group-theoretical
 by Morita invariance and `D₀` is weakly group-theoretical by fusion-subcategory
-closure from `FusionArithmeticAndLifting` §0.2. Construct a composition
-series for `D₀` using §0.3. These witnesses supply the common smaller
-category and its series in §2.1.
+closure from `FusionArithmeticAndLifting` §0.2. These witnesses supply the
+common smaller category of §2.1.
 
 Construct both directions, not merely an equality of FP dimensions. In the
 forward direction with `C` itself a `G`-extension, produce these data in
@@ -524,7 +523,7 @@ For twisted doubles, prove that a braided equivalence
 factors with multiplicity and the same length.  State this as a necessary
 condition only; no converse is asserted.
 
-*Needs:* §§2.2–2.3; PivotalSpherical §§6.4, 11.1–11.4;
+*Needs:* FusionArithmeticAndLifting §0.2; §§2.2–2.3; PivotalSpherical §§6.4, 11.1–11.4;
 TensorMoritaAndCentres §§3.1–3.3; QuasiHopfAlgebrasAndTwists §4.2.
 
 Source: Deligne-product additivity in the opening of [Natale] §5.4;
@@ -606,7 +605,7 @@ hypotheses remain in the numbered sections above.
   extension components, crossed extensions and crossed products.
 - `FusionArithmeticAndLifting` §§0.1–0.2 supplies
   extension towers and weakly-group-theoretical, nilpotent and solvable
-  predicates with closure. Consumed by §§0.1–0.4, 2.2–2.3 and 3.1.
+  predicates with closure. Consumed by §§0.1–0.4, 2.2–2.3, 3.1 and 3.3.
 - `ExactSequencesOfTensorCategories` §§0.1–0.2, 1.1
   supplies normal tensor functors and tensor kernels; §1.3 supplies normal
   Hopf-subalgebra, normal Hopf-ideal, quotient/cokernel and exact-sequence
