@@ -448,10 +448,14 @@ the roles of the two data exchanged.
   the torus `X̄`. `Rep_q(G̃)` is the category of finitely supported `X̄`-graded objects of
   `Rep_q(G_sc)`, with the graded tensor product and, when braided, the braiding of `G_sc` times the
   bicharacter `q^((x̄, ȳ))` of the form on `X^W_ℚ`.
-- Hence every statement about `Rep_q(G)` that is a statement about each coset factor (characters,
-  filtrations, linkage, tilting multiplicities, the double-braiding scalars) follows from the same
-  statement for `G_sc`, and conversely each statement below proved directly for `G` specializes to
-  `G_sc`.
+- Hence every statement about `Rep_q(G)` that is a statement about each coset factor and does not
+  involve the braiding (characters, filtrations, linkage, tilting multiplicities) follows from the
+  same statement for `G_sc`, and conversely each statement below proved directly for `G` specializes
+  to `G_sc`.
+- The twist and the double-braiding scalars follow in the same way if `k` contains `s̃` with
+  `s̃^L̃ = q` and `s = s̃^(L̃/L)`, where `L̃` is the integer `L` of `G̃` (a multiple of `L`, since
+  `X ⊆ X̃`). Such an `s̃` need not lie in `k`. It exists in a finite extension of `k`, and extending
+  `k` changes neither the characters of the `Δ(λ)` nor these scalars, so the reduction is made there.
 
 *Needs:* 1.1, 1.3–1.5 (and 2.2–2.3 for the braided statement, which is used only from Layer 3
 on); QuantumEnvelopingAlgebras 0.1 (maps of data), 5.3 (the presentation of `U̇_A`).
@@ -467,6 +471,9 @@ on); QuantumEnvelopingAlgebras 0.1 (maps of data), 5.3 (the presentation of `U̇
   determinant `Δ(ε₁ + ε₂)` is the trivial module in degree `2`.
 - `SL₂ × 𝔾_m` and `GL₂` have the same `G̃`, but `X(GL₂)` is a proper sublattice of
   `ℤω ⊕ ℤζ` of index `2`.
+- Over `k = ℚ(v)` with `q = v`, `GL₂` with the trace form has `L = 1`, and its braiding is defined
+  over `k`. Here `(ω, ω) = 1/2`, so `SL₂` has `L = 2`, and `v` has no square root in `k`: no
+  bicharacter `β : ℤω × ℤω → kˣ` has `β(2ω, ω) = q`, since `β(2ω, ω) = β(ω, ω)²`.
 
 ### 1.8 The comparison at `q = 1`
 

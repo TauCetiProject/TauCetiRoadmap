@@ -1,0 +1,7 @@
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.7"
+from_fp = "1ff4a2a84eb2"
+to_fp = "9a42a08a7f13"
+fp_rule = 1
+kind = "strengthened"
+note = "the reduction of the twist and the double-braiding scalars to the simply connected cover needs a further root of q, and is made after extending the field"
