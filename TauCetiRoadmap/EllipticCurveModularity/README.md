@@ -494,25 +494,20 @@ whose cross-level theorem (Miyake, Theorem 4.6.19) is the pinned
 `Newform.level_eq_and_coe_eq_of_forall_notMem_prime_eigenvalue_eq` of the supplier
 contracts, applied with both characters trivial.
 
-The defining predicate has three Checks:
+The defining predicate has two Checks:
 
 * The form `f_(11)` is attached both to 11a1
   and to 11a3, `y²+y=x³-x²`, which is ℚ-isogenous to it.
-* No newform of level 11 is
-  attached to `37a1:y²+y=x³-x`. At 3 its trace is `-3`, while
-  `f_(11)` has coefficient `-1`. That single discrepancy alone
-  does not disprove an almost-all-primes condition. The theorem in
-  R29.4 giving the exact conductor, or the Tate comparison and
-  isogeny criterion, supplies the decisive obstruction: the
-  conductors 37 and 11 differ. In particular, the two good-prime
-  sequences cannot agree outside a finite set.
 * A weight-two newform
   with nontrivial character is attached to no `E/ℚ`.
   This test follows from the explicit character clause, regardless
   of any sample coefficient agreement.
 
+That no newform of level 11 is attached to 37a1 rests on the exact conductor and is a Check
+of §R29.4.3.
+
 *Needs:* ModularForms Layer 5; Tau Ceti `HeckeRing.GL2.Newform`; Mathlib
-`WeierstrassCurve.LFunction`; R29.4, used by the 37a1 Check only.
+`WeierstrassCurve.LFunction`.
 
 *In Tau Ceti:* `WeierstrassCurve.IsNewformOf`, `WeierstrassCurve.IsNewformOf.level_eq_and_coe_eq`, `WeierstrassCurve.IsNewformOf.qExpansion_coeff_eq`, `WeierstrassCurve.IsNewformOf.eq`, `WeierstrassCurve.isNewformOf_congr`.
 
@@ -555,7 +550,7 @@ for newforms and cuspidal representations of `GL₂(𝔸_ℚ)`; AutomorphicGaloi
 
 *Needs:* §R29.3.2; EllipticCurveModularityTotallyReal §§4.2, 4.4;
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2; AutomorphicGaloisRepresentations
-§3.10; R29.4, **Conductor specialization**, for `N_E` (it uses nothing of R29.3);
+§3.10; §R29.4.2 for `N_E`;
 NeronModelsAndSemistableAbelianVarieties §5.3a.
 
 ### R29.3.4 Rationality of the whole coefficient field
@@ -651,13 +646,12 @@ residual characteristics.
 
 ### Dependencies
 
-*Needs:* EllipticCurveModularityTotallyReal §§4.2 and 4.4,
+*Needs:* §R29.4.2 (which uses nothing of R29.3), EllipticCurveModularityTotallyReal §§4.2 and 4.4,
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2,
-AutomorphicGaloisRepresentations §3.10, R29.4, **Conductor specialization** (which uses
-nothing of R29.3), and NeronModelsAndSemistableAbelianVarieties §5.3a, for existence;
+AutomorphicGaloisRepresentations §3.10, and
+NeronModelsAndSemistableAbelianVarieties §5.3a, for existence;
 ModularForms Layers 4, 5 and §8.2; Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
-Attachment uniqueness and rationality use only the attached-form hypothesis; R29.4 enters
-§R29.3.2 only through its 37a1 Check.
+Attachment uniqueness and rationality use only the attached-form hypothesis.
 
 ## Layer R29.4: Tate modules, exact conductor and every Euler factor
 
@@ -667,7 +661,7 @@ are integers by R29.3, so its Galois representations can be compared with `V_r(E
 `ℚ_r`. The comparison is global first, then local, with the bad-place monodromy
 retained.
 
-### The rational Tate-module comparison
+### R29.4.1 The rational Tate-module comparison
 
 For every prime `r`, prove an isomorphism of
 `ℚ_r[G_(ℚ)]`-modules
@@ -697,20 +691,20 @@ those structures from scratch.
 *Sources and prerequisites.* Serre, §4.6, p. 208, uses the comparison after (4.6.4).
 Faltings, §5, Satz 3, p. 360, and Korollar 2, p. 361, give the semisimplicity and
 recognition framework. The direct inputs are attachment and rational coefficients in
-R29.3; ArithmeticGaloisRepresentations **§5.3** for Chebotarev/Brauer–Nesbitt and
-**§§6.1–6.3** for `E`; FaltingsFinitenessAndIsogenyTheorems
-**§R28.6.2** and
-**§§R28.4.5–R28.4.6**;
-AutomorphicGaloisRepresentations **§1.5** and
-**§6.1**; and ModularCurvesPartII
-**§16.3**.
+R29.3; ArithmeticGaloisRepresentations **§5.3** for Chebotarev/Brauer–Nesbitt and **§§6.1–6.3**
+for `E`; FaltingsFinitenessAndIsogenyTheorems **§R28.6.2** and **§§R28.4.5–R28.4.6**;
+AutomorphicGaloisRepresentations **§1.5** and **§6.1**; and ModularCurvesPartII **§16.3**.
 
 As an acceptance condition, the comparison must be available for each auxiliary prime
 `r`, not just for one chosen prime. Its proof may choose its finite exceptional
 Frobenius set separately for each `r`. The next assertions require an auxiliary prime
 different from each local place, which this quantification supplies.
 
-### The conductor and its semistable comparison
+*Needs:* §§R29.3.2 and R29.3.4; ArithmeticGaloisRepresentations §§5.3 and 6.1–6.3;
+FaltingsFinitenessAndIsogenyTheorems §§R28.4.5–R28.4.6 and R28.6.2;
+AutomorphicGaloisRepresentations §§1.5 and 6.1; ModularCurvesPartII §16.3.
+
+### R29.4.2 The conductor and its semistable comparison
 
 **Conductor specialization.** For every elliptic E over ℚ, define N_E to be the
 positive generator of the conductor ideal of NeronModelsAndSemistableAbelianVarieties
@@ -742,7 +736,11 @@ Darmon–Diamond–Taylor, §2.2, Proposition 2.12, p. 57.
 - For `y²=x³−x`, the Artin conductor is 32. The bad-prime product is 2 and cannot
   replace it: this curve is additive at 2 and fails the semistability hypothesis.
 
-### The level is the conductor
+*Needs:* NeronModelsAndSemistableAbelianVarieties §§5.3a and 5.3g;
+ArithmeticGaloisRepresentations §§2.1 and 3.3; EllipticCurves Layers 4 and 4.5a and
+EllipticCurves §8.4 for the semistable comparison.
+
+### R29.4.3 The level is the conductor
 
 Prove that every attached newform has
 
@@ -764,17 +762,25 @@ integers `M` and `N_E`.
 *Source and prerequisites.* Carayol, §0.8, Corollaire, p. 411, asserts the conductor
 identity for the curve attached to a rational newform; its proof invokes Theorem `A`,
 §0.7, pp. 410–411, and the elliptic conductor comparison. Here the direct inputs are the
-Tate isomorphism just obtained, AutomorphicGaloisRepresentations
-**§6.4**, and ArithmeticGaloisRepresentations
-**§§6.1–6.3**. The local representation must be transported between Carayol's cohomological
+Tate isomorphism just obtained, AutomorphicGaloisRepresentations **§6.4**, and
+ArithmeticGaloisRepresentations **§§6.1–6.3**. The local representation must be transported between Carayol's cohomological
 normalization and the homological arithmetic-Frobenius convention fixed above.
 
 The level-11/level-22 oldform example tests the primitive-form hypothesis: an old
 eigenform at 22 with good traces of 11a1 would not satisfy the conclusion if it were
-admitted as a newform. The 37a1 non-example tests the almost-all-primes input in the
-other direction: its conductor forces an attached form's level to be 37.
+admitted as a newform.
 
-### The bad factors and all Dirichlet coefficients
+**Check.** No newform of level 11 is attached to `37a1:y²+y=x³-x`. At 3 its trace is `-3`,
+while `f_(11)` has coefficient `-1`. That single discrepancy alone does not disprove an
+almost-all-primes condition. The theorem of this section, or the Tate comparison and isogeny
+criterion, supplies the decisive obstruction: the conductors 37 and 11 differ, so an attached
+form has level 37. In particular, the two good-prime sequences cannot agree outside a finite
+set.
+
+*Needs:* §§R29.4.1–R29.4.2; AutomorphicGaloisRepresentations §6.4;
+ArithmeticGaloisRepresentations §§6.1–6.3.
+
+### R29.4.4 The bad factors and all Dirichlet coefficients
 
 The headline statement `IsNewformOf.localPolynomial_eq` in `Suggested.lean`
 identifies, for every rational prime ℓ, Mathlib's local
@@ -849,8 +855,7 @@ does not simply rename equality of good traces.
 *Sources and prerequisites.* Carayol, §0.8, Corollaire, p. 411, gives the
 all-local-factor identity. The coefficient recurrences are Cremona, §2.6,
 (2.6.1)–(2.6.2), p. 25. Direct inputs are the Tate comparison and exact conductor in
-this layer, AutomorphicGaloisRepresentations
-**§6.4**, Mathlib
+this layer, AutomorphicGaloisRepresentations **§6.4**, Mathlib
 `WeierstrassCurve.localPolynomial`, EllipticCurves Layer 4 for local reduction, and
 ModularForms Layer 4 for the bad-prime eigenvalues and newform coefficient recurrences.
 
@@ -861,6 +866,11 @@ the CM test curve `y²=x³-x` at 2 the additive polynomial is 1. These three cas
 the removal of the quadratic term and the split sign. They also show why dropping all
 bad places from the Euler product would lose information needed for equality of L-series
 and conductors.
+
+*Needs:* §§R29.3.4, R29.4.1 and R29.4.3; AutomorphicGaloisRepresentations §6.4;
+NeronModelsAndSemistableAbelianVarieties §5.3i; EllipticCurves Layer 4; ModularForms Layer 4;
+Mathlib `WeierstrassCurve.localPolynomial`, `Rat.HeightOneSpectrum.adicCompletion.padicEquiv`
+and `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv`.
 
 ### Examples
 
