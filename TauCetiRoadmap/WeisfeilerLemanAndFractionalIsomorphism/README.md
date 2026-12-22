@@ -101,7 +101,8 @@ Cai–Fürer–Immerman construction) is not treated here; Scope says where it i
 colouring with colours in `ℕ`.
 
 Source: [GKMS, Theorems 4.1 and 5.2] for matrices; [GKMS, abstract] and [AKRV, §1] attribute
-the graph case to Tinhofer, Ramana–Scheinerman–Ullman and Godsil. (Proved here.)
+the graph case to Tinhofer, Ramana–Scheinerman–Ullman and Godsil. (Proved here. Prior work:
+formal-papers-2021 proves it for graphs encoded as relational structures; see Scope.)
 
 Route. (⇐) Write `n_c` for the number of `χ`-vertices of colour `c` (equal to the number of
 `ψ`-vertices) and set `X v w = 1/n_{χ v}` for `v ∈ V`, `w ∈ W` if `χ v = ψ w` and `0`
@@ -132,7 +133,9 @@ This is the neighbour condition. For the class sizes, the entries of `X` in the 
 **Theorem** (`fractionallyIsomorphic_iff_refinementIndistinguishable`). Two finite graphs are
 fractionally isomorphic if and only if colour refinement does not distinguish them.
 
-Source: [DGR, Theorem 1, (ii) ⇔ (iii)], due to Tinhofer; [AKRV, §1]. (Proved here, from 1.1.)
+Source: [DGR, Theorem 1, (ii) ⇔ (iii)], due to Tinhofer; [AKRV, §1]. (Proved here, from 1.1.
+Prior work: formal-papers-2021 proves it with iterated degree sequences of relational
+structures; see Scope.)
 
 Route. By 1.1 it suffices to compare `RefinementIndistinguishable G H` with common equitable
 colourings. (Colourings ⇒ refinement.) If `χ ψ` is a common equitable colouring and
@@ -238,7 +241,8 @@ and only if `hom(T, G) = hom(T, H)` for every finite tree `T`. (The one-vertex t
 
 Source: [DGR, Theorem 1, (i) ⇔ (iii)], proved in [DGR, §3]; [DJR, introduction] notes that it is
 also the case `k = 1` of a theorem of Dvořák (2010) relating homomorphism counts from graphs of
-tree width at most `k` to the `k`-dimensional Weisfeiler–Leman algorithm.
+tree width at most `k` to the `k`-dimensional Weisfeiler–Leman algorithm. Prior work:
+formal-papers-2021 proves it with oriented trees as relational structures; see Scope.
 
 Route. By 1.2 it suffices to compare tree counts with `RefinementIndistinguishable G H`. Write
 `≈ₖ` for the relation of the route of 1.2 on `V ⊕ W` (an equivalence relation), and, for a
@@ -324,7 +328,8 @@ graphs `G` and `H` satisfy `hom(F, G) = hom(F, H)` for every graph `F` with at m
 if and only if they satisfy `inj(F, G) = inj(F, H)` for every such `F`.
 
 Source: the key step of Lovász's proof as described in [DJR, §3, "Generic and degenerate
-elements"]. (Proved here.)
+elements"]. (Proved here. Prior work: formal-papers-2022 proves it for Mathlib simple graphs;
+see Scope.)
 
 Route. Every homomorphism `f : F → G` factors uniquely through the partition `π` of `V(F)` into
 the fibres of `f`, as an injective homomorphism from the quotient graph `F/π` (vertices the
@@ -346,7 +351,9 @@ are invariant under isomorphism of `F`, so each `F/π` may be relabelled by some
 isomorphic if and only if `hom(F, G) = hom(F, H)` for every graph `F` with at most
 `max(|V(G)|, |V(H)|)` vertices.
 
-Source: [DGR, §1], attributing the theorem to Lovász (1967). (Proved here.)
+Source: [DGR, §1], attributing the theorem to Lovász (1967). (Proved here. Prior work:
+formal-papers-2022 proves the nontrivial direction for nonempty Mathlib simple graphs; see
+Scope.)
 
 Route. (⇒) Composition with an isomorphism is a bijection of homomorphism sets. (⇐) By 2.3 with
 `k = max(|V(G)|, |V(H)|)`, `inj(F, G) = inj(F, H)` for every `F` with at most `k` vertices. Take
@@ -493,10 +500,47 @@ bounded tree width; compact graphs and Birkhoff-type integrality of fractional a
 polytopes; the theorem of Babai, Erdős and Selkow that colour refinement separates the vertices
 of almost every graph; algorithms and running times.
 
-**Prior formalization.** Colour refinement and the Weisfeiler–Leman algorithm are formalized in
-Lean in cslib-frontier, and message-passing networks with their Weisfeiler–Leman bound in
-atlas-lean; none of the repositories below states fractional isomorphism, a homomorphism-count
-characterisation, Lovász's theorem, or the identification of forests.
+**Prior formalization.** Five of the ten theorems are already proved in Lean, in other
+encodings or for other test classes: 1.1, 1.2 and 2.1 in formal-papers-2021, 2.3 and 2.4 in
+formal-papers-2022 (both google-deepmind, Apache-2.0, AI-generated formalizations of published
+papers, without `sorry`). No repository read for this roadmap proves 1.3, 1.4, 2.2, 3.1 or 3.2.
+Nothing is taken from these developments; the definitions here are stated directly on Mathlib's
+`SimpleGraph`.
+
+- [formal-papers-2021](https://github.com/google-deepmind/formal-papers-2021) (Apache-2.0),
+  `other/lipics-mfcs-2021-27/`, a formalization of Butti and Dalmau's MFCS 2021 paper on
+  fractional isomorphism of relational structures. `theorem_2_graph` (in `FTreeEquitable.lean`)
+  proves, for finite symmetric irreflexive binary relational structures (`IsGraphStructure`),
+  that fractional isomorphism, equal iterated degree sequences, a common equitable partition,
+  equal homomorphism counts from every finite ftree, and a doubly stochastic `X` with
+  `X A = B X` are equivalent. These are 1.1, 1.2 and 2.1 in another encoding: fractional
+  isomorphism and common equitable partitions are defined on the factor graph (vertices together
+  with the directed edge tuples), iterated degrees are computed there rather than by bijections
+  of neighbourhoods as in `RefinementIndist`, and the test structures of 2.1 are ftrees (one
+  tuple per edge, so oriented trees) rather than Mathlib trees. The directory
+  `arxiv/2107.02956/` of the same repository formalizes the arXiv version of the paper
+  (`fractionalIso_iff_commonEquitablePartition`, `fractionalIso_iff_graphAdjComm`). Passing
+  between that encoding and `SimpleGraph` is not done there.
+- [formal-papers-2022](https://github.com/google-deepmind/formal-papers-2022) (Apache-2.0),
+  `other/lipics-mfcs-2022-32/…/MorphismEquiv.lean`, a formalization of Chen, Flum, Liu and Xun's
+  MFCS 2022 paper on homomorphism counts, works with Mathlib simple graphs. It proves 2.3
+  (`embCount_eq_of_forall_homCount_eq`, `homCount_eq_of_forall_embCount_eq`, test graphs on
+  `Fin n` with `n > 0`, injective homomorphisms counted as Mathlib's `G.Copy H`), and
+  `lovasz_isomorphism_theorem`: nonempty finite `G` and `H` with equal counts from every
+  nonempty graph with at most `min(|V(G)|, |V(H)|)` vertices are isomorphic, a stronger bound
+  than the maximum in 2.4. The converse and the cases with an empty vertex type are what 2.4
+  adds.
+- [formal-papers](https://github.com/google-deepmind/formal-papers) (PaperLib, Apache-2.0)
+  defines `SimpleGraph.AreFractionallyIsomorphic` with the same matrix conditions as
+  `FractionallyIsomorphic` here and proves one direction of 1.1 for an equitable partition with
+  a common quotient matrix (`AreFractionallyIsomorphic.of_isEquitablePartition`,
+  `Combinatorics/DenseGraphLimits/FractionalIsomorphism/Equitable.lean`). Its tree
+  characterisation (`TreeMoments.lean`) is for graphons.
+
+Colour refinement and the Weisfeiler–Leman algorithm are also formalized in Lean in
+cslib-frontier, and message-passing networks with their Weisfeiler–Leman bound in atlas-lean;
+these repositories do not state fractional isomorphism, a homomorphism-count characterisation,
+Lovász's theorem, or the identification of forests.
 
 - [cslib-frontier](https://github.com/cslib-community/cslib-frontier) (Apache-2.0; read at commit
   2fa0fb67). `CslibFrontier/Foundations/Combinatorics/SimpleGraph/ColorRefinement.lean` (Samuel
