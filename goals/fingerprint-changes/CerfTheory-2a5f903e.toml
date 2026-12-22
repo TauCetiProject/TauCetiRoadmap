@@ -1,0 +1,7 @@
+[[section]]
+key = "CerfTheory.S"
+from_fp = "0e1ebd084e46"
+to_fp = "43b7cd23fae6"
+fp_rule = 1
+kind = "editorial"
+note = "the roadmap's own text gains the SphereSystemsInThreeManifolds consumer line, the Mathlib and Tau Ceti names the new §6.3 uses, and Laudenbach references for §6.3; nothing it states changes"
