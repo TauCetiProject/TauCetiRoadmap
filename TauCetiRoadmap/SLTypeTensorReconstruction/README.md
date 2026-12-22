@@ -1,8 +1,6 @@
-# General SL_N-type tensor reconstruction
+# Roadmap: general SL_N-type tensor reconstruction
 
-## Summary
-
-Classify semisimple rigid complex-linear tensor categories with the
+**Summary.** Classify semisimple rigid complex-linear tensor categories with the
 infinite based semiring of finite-dimensional SL_N representations,
 without assuming a C*-structure, a pivotal structure or an input
 braiding. Construct the actual Hecke actions, determinant arrows and
@@ -17,13 +15,23 @@ The infinite representation semiring is not the finite Verlinde ring.
 An isomorphism of rings or tensor-power End algebras alone is not the
 required tensor equivalence.
 
-## Conventions and ownership
+Layer 0 builds the marking and tensor words; Layer 1 extracts the
+Hecke action and its kernels; Layer 2 constructs determinant transport,
+cyclic twists and mixed Hom spaces; Layer 3 reconstructs the category
+and its braidings; Layer 4 compares conventions and unitary models.
+
+## Conventions
 
 Fix N≥2. C is essentially small, additive, idempotent complete,
 semisimple, rigid and complex-linear, with finite-dimensional Hom
 spaces, simple unit and finite decompositions of every object. The
 simple classes can be infinite. A marking is an isomorphism of based
 semirings K₀⁺(C)≅K₀⁺(Rep(SL_N)) and its specified fundamental object X.
+Use `TauCeti.SplitK0.simpleBasis` and `TauCeti.fusionCoeff` from
+`TauCeti/CategoryTheory/Semisimple/GrothendieckRing.lean`, with the
+duality of `TauCeti/CategoryTheory/Semisimple/Rigid.lean`, for the
+positive cone and simple basis of K₀. The model marking against its
+dominant weights and actual tensor-multiplicity spaces is built in §0.1.
 Keep actual simple representatives and inclusion/retraction maps;
 isomorphic tensor words are not definitionally equal.
 
@@ -41,16 +49,8 @@ The preferred Hecke action fixes a statistics convention as in [PR].
 Define δ using the preferred source h-word, after its typed convention
 comparison: (π⊗id_X)η(h_N⋯h_1)(id_X⊗ν)=δ id_X.
 Let λ=(π⊗π)η(h-block-crossing)(ν⊗ν). The actual corrected relation
-is δ^N=λ=q^{N(N−1)}, not λ=1. Keep δ distinct from the
-Jordans determinant scalar of SUTypeUnitaryReconstruction.
-
-GenericQuantumGroupTensorCategories owns generic modules, their
-highest-weight comparisons and the new complex type-A determinant
-model in §0.3. TypeAHeckeAlgebras owns native algebras, trace radicals
-and finite-colour operators. This roadmap owns reconstruction from an
-arbitrary category. SUTypeUnitaryReconstruction owns the C*-specialization;
-TypeAFusionReconstruction owns truncated fusion rings; FiniteTypeAVOARealization
-owns finite VOA realization. None substitutes for this general scope.
+is δ^N=λ=q^(N(N−1)), not λ=1. Keep δ distinct from
+Jordans's determinant scalar of SUTypeUnitaryReconstruction.
 
 ## Layer 0: marked infinite tensor data
 
@@ -68,6 +68,7 @@ includes the determinant removal needed for duals.
 
 *Needs:* SchurWeyl §8.1; QuantumGroupsAtRootsOfUnity §§1.8, 3.3;
 GenericQuantumGroupTensorCategories §§0.2–0.3;
+Tau Ceti `TauCeti.SplitK0.simpleBasis`, `TauCeti.fusionCoeff`;
 Mathlib finite supports, root data and monoidal categories.
 
 ### 0.2 Tensor words, splittings and degree-support laws
@@ -95,7 +96,8 @@ here, not an assumed Prop field. Treat N=2's missing exterior-cube
 block explicitly. The complementary symmetric channel must not be
 mistaken for the exterior channel. No self-adjointness or positive
 range argument is available. Source: [KW] Proposition 4.2 as discussed
-in [J] §5 and [PR]'s final section.
+in [J] §5, and [PR] §8, printed p. 20; [KW] itself has not been
+independently read.
 
 *Needs:* §§0.1–0.2; Mathlib finite matrix blocks, scalar multiplication
 and rigid tensor-category duality.
@@ -110,7 +112,9 @@ unit/tower maps and tensor juxtaposition. Construct h_i=qT_i⁻¹ and
 prove its reversed-sign quadratic relation and source operator formula.
 Transport each source
 idempotent and generator convention explicitly. The action on positive
-tensor powers is constructed without an input braiding on C.
+tensor powers is constructed without an input braiding on C. The
+extraction is the result attributed to [KW] Theorem 4.1 in [J]
+Theorem 5.10 and its proof, printed p. 18.
 
 The source's final-section introductory expression for its generator
 must be compared with the explicit relation and operator in §3;
@@ -129,9 +133,15 @@ with the complex finite-colour representation. Use native Ocneanu
 trace uniqueness and multiplication-pairing radicals, not tr(h†h).
 Prove equality of the actual kernels and surjectivity onto End(X^n)
 in every degree, including all simple multiplicity blocks. Supply the
-algebraic nondegeneracy needed to compare those kernels. [PR]'s
-discussion of quasiequivalence and [KW]'s commutant theorem are the
-source targets; a C*-trace argument does not prove them here.
+algebraic nondegeneracy needed to compare those kernels. For the
+concrete model at general complex q, construct the full-block
+commutant comparison beyond the supplied positive-real and ℚ(s)
+instances of GenericQuantumGroupTensorCategories §0.3; identify
+these instances by their actual generator and module maps. [PR]'s
+discussion of quasiequivalence (§8, p. 21) and [KW] Theorem 4.1,
+as located by [J] Theorem 5.10 and its proof (p. 18), are the
+source targets. The trace values are attributed there to [KW]
+Proposition 3.1. A C*-trace argument does not prove them here.
 
 *Needs:* §§0.2, 1.2; GenericQuantumGroupTensorCategories §0.3;
 TypeAHeckeAlgebras §§1.2–1.3, 2.1–2.2, 2.4;
@@ -147,6 +157,9 @@ the square-root choice so the concrete q model is generic or q=1,
 and construct the comparison for any alternate allowed choice.
 Quantum factorials are invertible on the generic fibre; at q=1 use
 their classical integer values, not a quotient with denominator q−1.
+The exclusion is attributed to [KW] Theorem 4.1 by [J] Theorem 5.10
+and its proof, p. 18, rather than established by the positive argument
+in that C*-specialization.
 
 *Needs:* §§0.1, 1.2–1.3; TypeAHeckeAlgebras §§1.2–1.4, 2.2;
 Mathlib roots of unity and finite branching combinatorics.
@@ -155,17 +168,27 @@ Mathlib roots of unity and finite branching combinatorics.
 
 ### 2.1 Exterior idempotents and determinant normalization
 
-Identify the native normalized height-r antisymmetrizers with the
-exterior-channel projectors for r≤N, and prove the height-(N+1)
-kernel relation. Construct ν,π with πν=1 and νπ=η(E_N), retaining
-all quantum factorials and source letter reversals. Compute tensor
-padding, cups/caps and the algebraic contraction formulas in the
-concrete model using bases and dual bases. A dual-basis contraction
-does not introduce a Hermitian adjoint. Compare ν rescaling with π's
-inverse rescaling and prove all invariant composites unchanged.
+For the native generators define
+
+    A_r=Σ_(w∈S_r) (−q⁻¹)^ℓ(w) T_w,
+    D_r=Σ_(w∈S_r) q^(−2ℓ(w))=[r]!_(q⁻²),
+    E_r=D_r⁻¹ A_r.
+
+Use `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum` at −q⁻¹ on
+the full parabolic subgroup, including its quasi-idempotent formula.
+Section 1.4 makes D_r≠0; at q=1 use D_r=r! over ℂ.
+In particular E_2=(1−q⁻¹T_1)/(1+q⁻²) is the exterior p of
+the conventions. Identify E_r with the exterior-channel projector for
+r≤N and prove the strand-image kernel relation for E_(N+1).
+Construct ν,π with πν=1 and νπ=η(E_N), retaining all quantum
+factorials and source letter reversals. Compute tensor padding,
+cups/caps and both snake identities with the chosen coherences in the
+concrete model using bases and dual bases; no Hermitian adjoint is
+introduced. Compare ν rescaling with π's inverse rescaling and prove
+all invariant composites unchanged.
 
 *Needs:* §§0.2, 1.3–1.4; GenericQuantumGroupTensorCategories §0.3;
-TypeAHeckeAlgebras §§1.2–1.3, 2.4;
+Tau Ceti `TauCeti.TypeAHeckeAlgebra.parabolicEigenSum`;
 Mathlib dual bases and finite tensor products.
 
 ### 2.2 The corrected block scalar and phase relation
@@ -173,29 +196,51 @@ Mathlib dual bases and finite tensor products.
 Construct the N-by-N block crossing from the actual Hecke generators
 and prove it preserves the determinant line. Compute λ in the
 concrete vector-space model and transport it through the full
-commutant comparison: λ=q^{N(N−1)}. Prove δ≠0 and δ^N=λ by
+commutant comparison: λ=q^(N(N−1)). Prove δ≠0 and δ^N=λ by
 the typed determinant transport equations. If a scalar normalization
 z with z^(N²)=λ is used, track the N² crossings and δ/z^N;
 do not declare the unnormalized δ an N-th root of unity. Put
 w=δ/q^(N−1), prove w^N=1 and compare the source cyclic phase
-ζ=w⁻¹. Source: [PR], final-section Lemma 8.1 and its preceding
-normalization argument; [NY], introduction.
+ζ=w⁻¹. Source: [PR], §8, (8.1) and Lemma 8.1, printed pp. 20–21,
+and its preceding normalization argument; [NY], introduction, p. 1
+and footnote 1. These report the correction of [KW] Proposition 5.1
+and p. 135. NY's footnote points to [PR] §7 in its later version;
+the v2 cited here has §8 and the explicit Lemma 8.1. Keep the
+version and locator together.
 
 *Needs:* §§1.3–1.4, 2.1; Mathlib scalar powers, roots and tensor coherence.
 
 ### 2.3 Full cyclic associator twists and gauge maps
 
-On the central degree define φ_ζ(a,b,c)=ζ^{carry_N(a,b)c}, with
-carry_N(a,b)=⌊(a+b)/N⌋−⌊a/N⌋−⌊b/N⌋. Prove independence
-of lifts, normalized cocycle, pentagon and unit equations. Construct
-the twisted category on all finite sums and retracts with its actual
-tensor, associator, dual evaluations and rigidity. Prove the cochain
-gauge equivalence and compute the change of δ on determinant
-transport, fixing the inverse phase convention. Scalar cocycles on
-positive powers alone do not define the whole category.
+On the central degree define `φ_ζ(a,b,c)=ζ^(carry_N(a,b)·c)`,
+with carry_N(a,b)=⌊(a+b)/N⌋−⌊a/N⌋−⌊b/N⌋. Compare integer
+lifts and prove that this supplies `TauCeti.GradedObject.TwistingCocycle`
+on ℤ/Nℤ. SUTypeUnitaryReconstruction §2.1 states the same cocycle
+laws in its dagger setting; keep the present central-degree model
+comparison and use those laws rather than another cyclic cocycle theory.
+Present all finite sums and retracts of the supplied model as graded
+objects by central degree. Apply
+`TauCeti.TwistedGradedObject.instMonoidalCategory` from
+`TauCeti/CategoryTheory/GradedObject/Twisted/Basic.lean` for the
+monoidal structure and its pentagon/unit laws. Supply the finite
+central-degree coproduct and tensor-coherence hypotheses of that API
+from finite biproducts of C, and compare with the model's tensor
+product. Use `Gauge`, its
+`equivalence` and `nonempty_gauge_iff_isMulCoboundary₃` from
+`TauCeti/CategoryTheory/GradedObject/Twisted/Equivalence.lean` for
+the cochain gauge equivalences. Prove that the model comparison is
+monoidal, construct both duals and prove rigidity of this twist.
+Compute its change of δ on determinant transport, with the inverse
+phase convention. TemperleyLieb §8.3 is the N=2, ζ=−1 comparison;
+PivotalSpherical §8.1 supplies the Vec^ω_G and coboundary-gauge
+special case. Scalar cocycles on positive powers alone do not give
+this graded presentation of the entire model category.
 
-*Needs:* §§0.1–0.2, 2.1–2.2; CohomologyOfGroups §6.1;
-Mathlib finite cyclic groups and monoidal coherence.
+*Needs:* §§0.1–0.2, 2.1–2.2;
+TauCetiRoadmap.SUTypeUnitaryReconstruction §2.1; TemperleyLieb §8.3;
+PivotalSpherical §8.1; Tau Ceti `TauCeti.GradedObject.TwistingCocycle`,
+`TauCeti.TwistedGradedObject.instMonoidalCategory`, `Gauge.equivalence`,
+`nonempty_gauge_iff_isMulCoboundary₃`; Mathlib finite cyclic groups.
 
 ### 2.4 Mixed Hom spaces and determinant-word reduction
 
@@ -206,7 +251,10 @@ relations that move determinant arrows across Hecke words and
 reduce insertion/removal pairs. Prove spanning, linear independence,
 composition and tensor-product compatibility, including cups/caps
 and zero-degree maps. Do not replace π by ν†. This construction
-extends the End comparison of §1.3 to every mixed Hom.
+extends the End comparison of §1.3 to every mixed Hom. This is the
+reconstruction step attributed to [KW] Theorem 4.1 in [J] Theorem 5.10
+and its proof, p. 18; [PR] §8, p. 21, fixes its Hecke convention using
+[KW] Proposition 3.1 and the corollary to Lemma 4.7.
 
 *Needs:* §§0.2, 1.3, 2.1–2.3;
 Mathlib idempotent corners, finite matrices and tensor coherence.
@@ -222,7 +270,9 @@ diagrams. Extend through finite sums and Karoubi completion and
 prove full faithfulness and essential surjectivity by the marked simple
 family. Compare both duals and the original inclusions/retractions.
 Every object is a finite sum even though there are infinitely many
-simple classes. No C*-completion or finite-fusion reconstruction is used.
+simple classes. No C*-completion or finite-fusion reconstruction is used. The general
+classification is the corrected restatement in [NY], introduction p. 1;
+[KW] Theorem 4.1 is located through [J] Theorem 5.10, p. 18.
 
 *Needs:* §§0.1–0.2, 1.3–1.4, 2.3–2.4;
 GenericQuantumGroupTensorCategories §§0.1–0.3;
@@ -239,10 +289,13 @@ source Hecke/statistics convention. Compare equivalences and
 markings before identifying parameter pairs. Do not apply an
 unproved positive-real normalization to arbitrary complex q.
 The parameter assertion follows the explicit restatement in [NY];
-the original [KW] classification is the reconstruction source.
+the original [KW] classification is the reconstruction source, located
+through [J] Theorem 5.10 and its proof (p. 18) and [PR] §8,
+Lemma 8.1 (p. 21), not a claim that the original KW volume was read.
 
-*Needs:* §§1.2–1.4, 2.2–2.3, 3.1;
-Mathlib based semiring isomorphisms and monoidal equivalences.
+*Needs:* §§0.1, 1.2–1.4, 2.2–2.3, 3.1;
+Tau Ceti `TauCeti.SplitK0.simpleBasis`, `TauCeti.fusionCoeff`;
+Mathlib monoidal equivalences.
 
 ### 3.3 Ordinary braiding and the squared cyclic obstruction
 
@@ -289,8 +342,8 @@ For C with a specified C*-structure compare the general construction
 with SUTypeUnitaryReconstruction's normalized q>0 model, standard
 duals and actual unitary tensor equivalence. Compare the compact
 realizations via their chosen fibre functors and central cochains,
-retaining Θ(τ)=∏ τ_i^(−i). For ζ≠±1 the compact realization
-can be unbraided. Do not extend its positivity or compact group
+retaining Θ(τ)=∏ τ_i^(−i). For ζ≠±1 the realized category
+admits no braiding (§3.3). Do not extend its positivity or compact group
 construction to every complex parameter. The full unitary classification
 and realization remain owned by the cited roadmap; this section
 proves compatibility of the two reconstructions.
@@ -313,6 +366,11 @@ Mathlib root-datum automorphisms and monoidal natural isomorphisms.
 
 ## Checks
 
+The `inverse_generator_quadratic` (§§1.2, 4.1) and
+`normalized_determinant_phase` (§2.2) interfaces in `Suggested.lean`
+are sanity checks of the algebraic convention adapter, not the Hecke
+extraction or reconstruction theorems.
+
 - At q=1 the determinant-block scalar is 1; at N=2,q=2 it is 4,
   so declaring the unnormalized δ a second root of unity fails.
 - For N=3,q=2,w=1, κ=4, δ=4 and δ³=κ³=64.
@@ -327,6 +385,58 @@ Mathlib root-datum automorphisms and monoidal natural isomorphisms.
 - A primitive third cyclic phase has a compact realization but no
   ordinary braiding in the compact specialization.
 
+## Scope and ownership
+
+This roadmap owns reconstruction from an arbitrary marked semisimple
+rigid complex-linear category, its SL_N central-degree presentation,
+specific cyclic-cocycle and determinant adapters, mixed Hom comparison,
+parameter transport and braiding criterion. It consumes the monoidal
+and gauge infrastructure for twisted graded objects.
+GenericQuantumGroupTensorCategories supplies the generic modules,
+highest-weight comparisons and type-A model of §0.3.
+TypeAHeckeAlgebras supplies native algebras, trace radicals and
+finite-colour operators. SUTypeUnitaryReconstruction owns the full
+C*-classification and compact realizations; §4.2 here compares the
+entire unitary construction with the general reconstruction.
+TypeAFusionReconstruction owns truncated fusion rings and
+FiniteTypeAVOARealization owns finite VOA realization.
+
+## Exact supplier contracts
+
+### From GenericQuantumGroupTensorCategories
+
+Sections 0.1–0.3 give the actual generic/classical type-A carriers,
+tensor multiplicities and determinant arrows. Section 0.3 consumes
+the commutant in its positive-real and ℚ(s) instances for the concrete
+mixed Hom comparison; §1.3 here supplies the remaining general
+complex full-block comparison. Sections 1.1 and 2.2 give the untwisted locally finite
+R action and its representative-function interpretation used in §3.3.
+
+### From TypeAHeckeAlgebras and SchurWeyl
+
+TypeAHeckeAlgebras §§1.1–1.4, 2.1–2.2 and 2.4 supply the native
+Hecke tower, finite blocks, trace comparisons and finite-colour action.
+SchurWeyl §8.1 supplies the characteristic-zero classical decomposition.
+The native `parabolicEigenSum` and its quasi-idempotence give A_r;
+this roadmap supplies the exterior normalization and determinant adapter.
+
+### From SUTypeUnitaryReconstruction
+
+Section 2.1 is the dagger counterpart of the cyclic cocycle and
+its determinant phase. Sections 0.2, 2.1–2.2, 3.1 and 4.1 supply
+all unitary models, Hom reconstruction, braiding comparison and
+compact realizations used in §§4.1–4.2. Their positivity hypotheses
+remain part of that specialization.
+
+### From twisted graded objects and their specializations
+
+Tau Ceti's `TwistingCocycle`, `TwistedGradedObject` and `Gauge`
+supply the associator, monoidal laws and cochain equivalences.
+Section 2.3 provides only the SL_N central-degree application,
+rigidity and determinant transport. TemperleyLieb §8.3 supplies the
+N=2 sign-twist comparison; PivotalSpherical §8.1 supplies the
+finitely supported Vec^ω_G comparison.
+
 ## References
 
 - [KW] Kazhdan–Wenzl, *Reconstructing monoidal categories*,
@@ -338,12 +448,10 @@ Mathlib root-datum automorphisms and monoidal natural isomorphisms.
   restatement, inverse-sign realization and braiding obstruction.
 - [PR] Pinzari–Roberts,
   [*A rigidity result for extensions of braided tensor C*-categories derived from compact matrix quantum groups*](https://arxiv.org/abs/1007.4480v2),
-  final section *On the characterization of Rep(S_μU(d))*: general
-  determinant normalization, printed Lemma 8.1 and dual-basis calculation;
+  §8, *On the characterization of Rep(S_μU(d))*: (8.1),
+  Lemma 8.1, printed pp. 20–21, and the dual-basis calculation;
   the subsequent star-category relations have separate hypotheses.
 - [J] Jordans, *A classification of SU(d)-type C*-tensor categories*,
-  arXiv:1404.4204, §§5–7, for the idempotent convention and comparison.
-- EGNO, *Tensor Categories*, AMS 2015, §8.27.5.
-
-Prepared aided by Muse Spark and Codex.
-
+  [arXiv:1404.4204v2](https://arxiv.org/abs/1404.4204v2), §§5–7, especially Theorem 5.10 and its proof,
+  printed p. 18, for the idempotent convention, KW locators and
+  C*-comparison. Its positive trace argument is not the general proof.
