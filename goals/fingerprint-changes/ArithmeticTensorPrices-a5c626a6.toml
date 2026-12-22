@@ -1,0 +1,47 @@
+[[section]]
+key = "ArithmeticTensorPrices.8.1"
+from_fp = "feaf097b65f8"
+to_fp = "3f0873294527"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 gains the sections 8.6 (archimedean local prices) and 8.7 (soft maxima at large width and countable soft maxima); 8.1 to 8.5 change only through the layer's Dependencies paragraph, which gains the sentences for 8.6 and 8.7."
+
+[[section]]
+key = "ArithmeticTensorPrices.8.2"
+from_fp = "b5eef83b9a0f"
+to_fp = "5287a6d08bc6"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 gains the sections 8.6 (archimedean local prices) and 8.7 (soft maxima at large width and countable soft maxima); 8.1 to 8.5 change only through the layer's Dependencies paragraph, which gains the sentences for 8.6 and 8.7."
+
+[[section]]
+key = "ArithmeticTensorPrices.8.3"
+from_fp = "4e70b400ce89"
+to_fp = "f75c2e0d4397"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 gains the sections 8.6 (archimedean local prices) and 8.7 (soft maxima at large width and countable soft maxima); 8.1 to 8.5 change only through the layer's Dependencies paragraph, which gains the sentences for 8.6 and 8.7."
+
+[[section]]
+key = "ArithmeticTensorPrices.8.4"
+from_fp = "61b449681787"
+to_fp = "974322183192"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 gains the sections 8.6 (archimedean local prices) and 8.7 (soft maxima at large width and countable soft maxima); 8.1 to 8.5 change only through the layer's Dependencies paragraph, which gains the sentences for 8.6 and 8.7."
+
+[[section]]
+key = "ArithmeticTensorPrices.8.5"
+from_fp = "9803d6ce3895"
+to_fp = "47aa7c0c9669"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 gains the sections 8.6 (archimedean local prices) and 8.7 (soft maxima at large width and countable soft maxima); 8.1 to 8.5 change only through the layer's Dependencies paragraph, which gains the sentences for 8.6 and 8.7."
+
+[[section]]
+key = "ArithmeticTensorPrices.Layer8"
+from_fp = "731e29addb64"
+to_fp = "f9c12db664a8"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 8 gains the sections 8.6 (archimedean local prices) and 8.7 (soft maxima at large width and countable soft maxima); 8.1 to 8.5 change only through the layer's Dependencies paragraph, which gains the sentences for 8.6 and 8.7."
