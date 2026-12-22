@@ -162,9 +162,8 @@ def IsDominantIntegral (x : M) : Prop := ∀ i ∈ b.support, ∃ n : ℕ, P.cor
 
 /-- **The level-`ℓ` alcove** `C_ℓ` (README 0.3), in its explicit form:
 `{λ ∈ X⁺ : (λ+ρ, θ) < ℓ}` if `m ∣ ℓ`, and `{λ ∈ X⁺ : ⟨λ+ρ, θ_s^∨⟩ < ℓ}` if `m ∤ ℓ`. Here
-`(λ+ρ, θ) = m ⟨λ+ρ, θ^∨⟩` because `θ` is long. README 0.3 defines `C_ℓ` through the fundamental
-alcove of the level-`ℓ` pairing `P_ℓ` of 0.1 and proves this description; `P_ℓ` is not built
-here. -/
+`(λ+ρ, θ) = m ⟨λ+ρ, θ^∨⟩` because `θ` is long. README 0.3 defines `C_ℓ` by the bounds
+`⟨λ+ρ, β^∨⟩ < ℓ_β` for all positive roots `β` and proves this description. -/
 def alcove (ℓ : ℕ) : Set M :=
   {x | IsDominantIntegral b x ∧
     ((lacingNumber b ∣ (ℓ : ℤ) ∧

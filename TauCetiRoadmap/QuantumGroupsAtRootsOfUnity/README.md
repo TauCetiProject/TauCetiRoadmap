@@ -254,8 +254,12 @@ On `X_ℚ`, `P_ℓ` has roots `x ↦ ⟨x, β^∨⟩/ℓ_β` and coroots `ℓ_β
 
 ### 0.3 The alcove
 
-`C_ℓ := {λ ∈ X⁺ : λ + ρ ∈ fundamentalAlcove P_ℓ}`.
+`C_ℓ := {λ ∈ X⁺ : ⟨λ+ρ, β^∨⟩ < ℓ_β for every positive root β}`.
 
+- For irreducible `Φ` this says that `λ + ρ` lies in `fundamentalAlcove P_ℓ`. In general it is that
+  condition on each simple factor. Tau Ceti's `fundamentalAlcove` bounds a single root of maximal
+  height, so for several simple factors it must not be applied to `P_ℓ` itself: for `SL₂ × SL₂` and
+  `ℓ ≥ 2` it leaves one of the two coordinates of `λ` unbounded.
 - Explicitly, `C_ℓ` is the set of `λ ∈ X⁺` such that, for every simple factor `I_c`,
   `⟨λ+ρ, θ_c^∨⟩ < ℓ/m_c` if `m_c ∣ ℓ`, and `⟨λ+ρ, θ_(s,c)^∨⟩ < ℓ` if `m_c ∤ ℓ`. These conditions
   only see the pairing of `λ` with coroots, so `C_ℓ + X^W = C_ℓ`.
@@ -268,13 +272,16 @@ On `X_ℚ`, `P_ℓ` has roots `x ↦ ⟨x, β^∨⟩/ℓ_β` and coroots `ℓ_β
 - Every regular `W_ℓ`-dot orbit in `X` meets `C_ℓ` exactly once.
 
 *Needs:* 0.2; Tau Ceti `RootPairing.fundamentalAlcove`,
-`RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`.
+`RootPairing.mem_fundamentalAlcove_iff_forall_isPos`,
+`RootPairing.existsUnique_mem_affineWeylGroup_preimage_fundamentalAlcove_eq`, each for irreducible
+pairings and so applied to one simple factor at a time.
 
 **Checks.**
 
 - `SL₂`: `C_ℓ = {0, …, ℓ−2}` (as multiples of `ω`). `PGL₂`: `C_ℓ = {aα : 0 ≤ 2a ≤ ℓ − 2}`, the
   even part. `GL₂`: `C_ℓ = {(a, b) ∈ ℤ² : 0 ≤ a − b ≤ ℓ − 2}`, infinite, stable under the
   determinant `(1, 1)`.
+- `SL₂ × SL₂`: `C_ℓ = {0, …, ℓ−2}²`, with `(ℓ−1)²` elements for `ℓ ≥ 1`.
 - `GL_n`: `C_ℓ = {λ ∈ ℤⁿ : λ₁ ≥ ⋯ ≥ λ_n, λ₁ − λ_n ≤ ℓ − n}`, empty for `ℓ < n` (Andersen–Stroppel,
   §3.1, arXiv numbering, for odd `ord(q)`). For `GL₃` at `ℓ = 2` it is empty, hence finite,
   although `GL₃` is not semisimple: the finiteness criterion needs `C_ℓ ≠ ∅`.
@@ -1089,8 +1096,9 @@ For `λ, μ ∈ X`, `μ` is strongly linked to `λ`, written `μ ↑ λ`, if the
 
 ### 7.3 Consequences
 
-For every field and every `ℓ` finite. Let `C̄_ℓ := {λ ∈ X⁺ : λ + ρ ∈ closedFundamentalAlcove P_ℓ}`,
-the dominant `λ` with `⟨λ+ρ, β^∨⟩ ≤ ℓ_β` for every positive root `β`.
+For every field and every `ℓ` finite. Let
+`C̄_ℓ := {λ ∈ X⁺ : ⟨λ+ρ, β^∨⟩ ≤ ℓ_β for every positive root β}`; on each simple factor this says
+that `λ + ρ` lies in `closedFundamentalAlcove` of its level-`ℓ` pairing.
 
 - `Δ(λ) = L(λ) = ∇(λ)` for `λ ∈ C̄_ℓ`, since no `μ ∈ X⁺` other than `λ` satisfies `μ ↑ λ`
   (Andersen 2003, Corollaries 4.4 and 4.6, as restated for odd `ord(q)` in

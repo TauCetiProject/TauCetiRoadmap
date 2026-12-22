@@ -1,0 +1,15 @@
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.0.3"
+from_fp = "7049db33373d"
+to_fp = "232020e5f522"
+fp_rule = 1
+kind = "strengthened"
+note = "the alcove is defined by all positive roots; for several simple factors the former definition bounded only one of them"
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.3"
+from_fp = "75df141aac8c"
+to_fp = "893bba995892"
+fp_rule = 1
+kind = "editorial"
+note = "the closed alcove is defined by the bounds that the section already stated"
