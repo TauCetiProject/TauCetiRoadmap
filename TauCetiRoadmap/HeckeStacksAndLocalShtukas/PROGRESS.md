@@ -1,0 +1,12 @@
+# Progress log: HeckeStacksAndLocalShtukas
+
+An append-only record of what landed on the HeckeStacksAndLocalShtukas roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"7d2646724fcfb1950884e3c77e38e2bd6727f357","prs":[63087],"roadmap":"HeckeStacksAndLocalShtukas","to_sha":"59c6e4584d9d4582b7963d3556b436844110024f"}-->
+## HeckeStacksAndLocalShtukas: 2026-12-20 to 2026-12-21 (`7d26467` to `59c6e45`)
+
+This window added one small piece of group-theoretic groundwork. None of the roadmap's own geometry has landed yet. For a group acting on a set and a subgroup `H`, translation by `g` identifies the `H`-orbits with the orbits of the conjugate `gHg⁻¹` ([the translation equivalence](https://taucetiproject.org/docs/TauCeti/Algebra/GroupAction/OrbitRelQuotient.html#TauCeti.MulAction.orbitRelQuotientSMulEquiv) was already in the tree). TauCeti#63087 adds its basic properties: [translating by `g` and then by `k` is translating by `kg`](https://taucetiproject.org/docs/TauCeti/Algebra/GroupAction/OrbitRelQuotient.html#TauCeti.MulAction.orbitRelQuotientSMulEquiv_trans), [translation by `1` is the identity](https://taucetiproject.org/docs/TauCeti/Algebra/GroupAction/OrbitRelQuotient.html#TauCeti.MulAction.orbitRelQuotientSMulEquiv_one) and [the inverse is translation by `g⁻¹`](https://taucetiproject.org/docs/TauCeti/Algebra/GroupAction/OrbitRelQuotient.html#TauCeti.MulAction.orbitRelQuotientSMulEquiv_symm). Translation is also [natural in passing from `H` to a larger subgroup](https://taucetiproject.org/docs/TauCeti/Algebra/GroupAction/OrbitRelQuotient.html#TauCeti.MulAction.map_of_le_orbitRelQuotientSMulEquiv), and it [commutes with any second action that commutes with the first](https://taucetiproject.org/docs/TauCeti/Algebra/GroupAction/OrbitRelQuotient.html#TauCeti.MulAction.orbitRelQuotientSMulEquiv_smul).
+
+These are the set-level forms of what HS2.6 asks of the level isomorphisms `Sht_K ≅ Sht_{gKg⁻¹}`: compatibility with transition maps, with composition in `G(E)`, and with the commuting `J_b(E)`-action. On the no-leg tower with `b = 1`, whose points are the cosets `hK`, this window's lemmas give exactly the bookkeeping that HS2.6's check describes. The towers themselves are still missing. So are the stack of `G`-bundles, the Hecke stacks, the Satake kernels and the Kottwitz set that the rest of the roadmap is built on.

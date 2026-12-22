@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"FourierTransformPositivityInversionAndClassicalPairs","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a","ts":"2026-12-19T06:57:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.2: integrability of a nonnegative transform with integral f(0), and inversion at continuity points","state":"partial"},{"id":"Layer 2","remaining":"Bochner–Riesz pair, n-dimensional exponential and Poisson kernel with semigroup law, ratio pair; triangle only as a scaled Tauberian lemma","state":"partial"},{"id":"Layer 3","remaining":"3.1 ball truncation and Abel damping on L², and 3.2 Heisenberg's inequality with centres and its equality case","state":"partial"},{"id":"Layer 4","remaining":"4.1: convergence and continuity of lattice periodizations under (1+|x|)^(-n-δ) decay","state":"untouched"}],"readme_sha":"d9c6afc8640bbf56a10fc5f4e3e6c4020182b53a855cc1e40774ef70ee62a45a","roadmap":"FourierTransformPositivityInversionAndClassicalPairs","to_sha":"9c8134debbbd9deaa4c9e0b0bf056a122a438d8a"}-->
+# Status: FourierTransformPositivityInversionAndClassicalPairs
+
+This file documents the status of the FourierTransformPositivityInversionAndClassicalPairs roadmap up until `9c8134d` (2026-12-19T06:57:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two sections are done: the `L¹ → C₀` operator with its norm (1.1), and the compact-support results of 3.3, the entire extension and the theorem that `f` and `𝓕 f` are not both compactly supported. Integrability of nonnegative transforms, the classical pairs (apart from a scaled triangle proved elsewhere), the `L²` truncations, Heisenberg's inequality and periodization under decay have not begun.
+
+### Named results
+
+- **Not both compactly supported**: on a space of positive dimension, an integrable function whose Fourier transform also has compact support vanishes almost everywhere ([`ae_eq_zero_of_hasCompactSupport_fourier`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CompactSupport.html#TauCeti.ae_eq_zero_of_hasCompactSupport_fourier)).
+- **Vanishing on an open set**: a stronger form of the same fact, in which the transform of a compactly supported integrable function vanishes near one point and the function is then zero almost everywhere ([`Integrable.ae_eq_zero_of_fourier_eventuallyEq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CompactSupport.html#MeasureTheory.Integrable.ae_eq_zero_of_fourier_eventuallyEq_zero)).
+- **The entire extension of the Fourier transform**: the transform of an integrable compactly supported function on `ℝⁿ` is the restriction of an entire function on `ℂⁿ` ([`exists_differentiable_fourier_of_hasCompactSupport`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CompactSupport.html#TauCeti.exists_differentiable_fourier_of_hasCompactSupport)). On a general space it is proved as complex differentiability in the real-linear functional ([`Integrable.differentiable_integral_cexp_smul_of_hasCompactSupport`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CompactSupport.html#MeasureTheory.Integrable.differentiable_integral_cexp_smul_of_hasCompactSupport)).
+- **The Fourier transform on `L¹` has norm one**: the bound `‖𝓕 f‖_∞ ≤ ‖f‖₁` is attained for a nontrivial target ([`norm_fourierL1ToC0`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZeroAtInfty.html#TauCeti.norm_fourierL1ToC0)).
+
+### Notable definitions and infrastructure
+
+- **The operator `L¹ → C₀`** ([`fourierL1ToC0`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZeroAtInfty.html#TauCeti.fourierL1ToC0)): the Riemann–Lebesgue lemma as a continuous linear map. Its value at a class is the Fourier integral of any representative, and it [agrees with Mathlib's map into bounded continuous functions](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZeroAtInfty.html#TauCeti.toBCF_fourierL1ToC0). The uniform continuity of `𝓕 f` and `𝓕⁻ f` ([`Real.uniformContinuous_fourier`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZeroAtInfty.html#Real.uniformContinuous_fourier)) comes out of it.
+- **Differentiation of exponential integrals** ([`hasFDerivAt_integral_exp_apply_smul`](https://taucetiproject.org/docs/TauCeti/Analysis/Analytic/ExponentialIntegral.html#TauCeti.hasFDerivAt_integral_exp_apply_smul)): differentiating `∫ e^{Φ x ζ} v x` under the integral sign for an a.e. bounded family of functionals. It feeds the entire extension and is available for other Laplace-type integrals.
+
+### Roadmap coverage
+
+Layer 1 is partial: 1.1 is complete, but 1.2, integrability of a nonnegative transform with integral `f(0)`, is absent. The index has only the positive-definite variant `integrable_fourier_of_posSemidef`, which the README says has a different hypothesis. Section 1.3 is consumed from other roadmaps. Layer 2 is partial. None of its owned targets (the Bochner–Riesz pair, the `n`-dimensional exponential and Poisson kernel with its semigroup law, the ratio pair) appears in the index. The triangle of 2.3 exists only as a scaled lemma in the Tauberian development, [`HigherPoleTauberian.fourier_triangle`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/HigherPole/SquaredSinc.html#TauCeti.HigherPoleTauberian.fourier_triangle), whose clipped triangle `max 0 (1 − |y|/(2λ))` gives the roadmap's triangle at `λ = 1/2`. Layer 3 is partial: 3.3 is done and 3.1 and 3.2 are absent. Layer 4 is untouched. The index has continuity of lattice periodizations only for Schwartz functions ([`ZLattice.continuous_tsum_poisson_left`](https://taucetiproject.org/docs/TauCeti/Analysis/Distribution/SchwartzSpace/ZLattice.html#ZLattice.continuous_tsum_poisson_left)), not under the decay `(1 + ‖x‖)^{−n−δ}`.
+
+## The frontier
+
+- **Nonnegative transforms (1.2)**: for `f` integrable, continuous at `0` and with `𝓕 f ≥ 0`, prove `𝓕 f` integrable with `∫ 𝓕 f = f(0)` by Gaussian damping and monotone convergence. Every ingredient named in the README is in Mathlib.
+- **Periodization under decay (4.1)**: absolute convergence and continuity of `Σ_ℓ f(v + ℓ)` for `‖f(x)‖ ≤ C(1 + ‖x‖)^{−n−δ}`. The lattice summability [`ZLattice.summable_one_add_norm_rpow`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Summable.html#ZLattice.summable_one_add_norm_rpow) is already in the tree, so what remains is Peetre's inequality and the Weierstrass test.
+- **`L²` truncation and Abel damping (3.1)**: both reduce to Plancherel and dominated convergence through Tau Ceti's comparison of the two transforms on `L¹ ∩ L²`.
+- **The exponential, Poisson kernel and semigroup law (2.2)**: in dimension `n`, via subordination to Gaussians. This needs SpecialFunctionsBessel §5.1 for the subordination identity, and RealVariableHarmonicAnalysis's `poissonKernel` to be the definition used.
+- **Heisenberg's inequality with centres and its equality case (3.2)**: for Schwartz functions in every dimension. The inequality is a Cauchy–Schwarz argument. The equality case, which must solve `∇f = −2Bxf` along rays, is the harder half.
