@@ -1,0 +1,14 @@
+# Progress log: CoarseGeometryOfGroupsDictionary
+
+An append-only record of what landed on the CoarseGeometryOfGroupsDictionary roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"60d7c1a0efaee59000c2a4b98f2db6881a775cec","prs":[63930,64216,64419,64472],"roadmap":"CoarseGeometryOfGroupsDictionary","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+## CoarseGeometryOfGroupsDictionary: 2026-12-21 to 2026-12-21 (`60d7c1a` to `02914fb`)
+
+The roadmap's first window landed one of its headline statements, the characterisation of geometric actions: on a nonempty proper pseudometric space, an isometric action is geometric (metrically proper and cobounded) exactly when it is properly discontinuous and cocompact ([`isGeometricAction_iff`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/GroupAction/Geometric.html#TauCeti.isGeometricAction_iff), TauCeti#64472). On the way it shows that metric properness and proper discontinuity agree on proper spaces, that metrically proper actions have [finite point stabilisers](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/GroupAction/Geometric.html#TauCeti.IsMetricallyProperAction.finite_stabilizer), and that for actions by homeomorphisms on weakly locally compact spaces [cocompactness is compactness of the orbit space](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/GroupAction/Cocompact.html#TauCeti.isCocompactAction_iff_compactSpace_orbitRelQuotient). Cellular actions on CW complexes and finite-index subgroups are not covered yet.
+
+Word metrics now sit on a type synonym of the group, with a proper-space instance for finite generating families. Two of the roadmap's word-metric statements are proved for arbitrary families: the [Cayley-graph distance](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Cayley/WordMetric.html#Group.Generators.dist_cayleySimpleGraph) from g to h is the word length of g⁻¹h, and [change of generators](https://taucetiproject.org/docs/TauCeti/Geometry/Group/WordMetric/Basic.html#Group.Generators.wordLength_le_iSup_mul_wordLength) bounds the length for one family by a constant times the length for a finite one. So two finite generating families give bi-Lipschitz word metrics, and homomorphisms are Lipschitz for them. Everything also has an additive version.
+
+The coarse vocabulary also started: [close maps](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/Coarse/Close.html#Metric.CloseWith), with closeness shown to be an equivalence relation and the README's checks against x + sin x and doubling, and [coarse Lipschitz maps](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/Coarse/Lipschitz.html#Metric.CoarseLipschitzWith), which compose and preserve closeness. Quasi-isometries themselves are not defined yet.
