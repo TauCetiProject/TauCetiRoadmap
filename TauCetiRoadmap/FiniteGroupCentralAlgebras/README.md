@@ -46,6 +46,10 @@ group examples which test the coordinate conventions.
   Connected means dim Hom_C_G(𝟙,A) = 1. Prove its equivalence to the
   indecomposability condition used in the classification. An arbitrary
   nondegenerate Frobenius pairing is not the definition of separability.
+  [D], pp. 5–6, uses a nondegenerate Frobenius form in its separability
+  convention. Establish the normalized special-Frobenius/bimodule-splitting
+  comparison for these algebras before using its graded-pairing arguments;
+  do not infer a splitting from an arbitrary Frobenius form.
 - Use right modules and the native local-module condition that the
   action is unchanged by double braiding. “Trivializing” means that
   the category of local modules over ℂ is tensor equivalent to Vec_ℂ.
@@ -85,6 +89,12 @@ is allowed only after extending the character by zero on noncommuting
 pairs. Consume its conjugacy transport of the centralizer representation,
 not just a list of pairs with duplicate simple labels.
 
+*Source:* [D], Proposition 3.1.1, pp. 11–12, and the character and
+Hom-pairing formulas on p. 14. The printed v1 pairing conjugates its second
+factor; the conjugate-first convention above gives the same Hom dimension.
+Its twist acts by f⁻¹ on V_f, so the ribbon comparison must retain that
+convention rather than copying T entries without a comparison.
+
 *Needs:* ConcreteFusionCategories §0.1; QuasiHopfAlgebrasAndTwists
 §§4.2–4.3; Mathlib finite-dimensional representations, traces and finite
 sums; PivotalSpherical §§2.1, 3.1–3.4.
@@ -120,6 +130,15 @@ for g' = gh:
 Products in different cosets are zero. Prove that this formula descends
 through the relations. A Kronecker delta on arbitrary representatives
 g,g' does not describe this product.
+
+*Source:* [D], Theorem 3.3.2, pp. 15–16; Remark 3.3.4, p. 16;
+Corollary 3.3.5, p. 17; and the coordinates preceding Theorem 3.5.1,
+p. 19. The local-module proof uses right modules despite the theorem's
+left-module label; use the right-module convention here with its explicit
+braiding comparison. The p. 19 representative delta is replaced by the
+transported coset product above. Proposition 2.3.2, pp. 6–7, supplies the
+source's algebra/local-module transport, subject to the separability
+comparison in the Conventions and the ℂ restriction here.
 
 *Needs:* §0.1; TensorGroupActionsAndEquivariantization §0.3;
 TensorMoritaAndCentres §0.1; Mathlib finite cosets, function algebras
@@ -161,6 +180,13 @@ be equal; for the diagonal map e_f ↦ c(f)e'_f derive both conditions
 Prove identity/composition and equivalence with the native algebra
 isomorphism. Retain the support equality in the theorem. When F = H,
 prove ε_h(f) = γ(h,f)/γ(hfh⁻¹,h), so the action is determined by γ.
+
+*Source:* [D], Proposition 3.2.2, p. 15, and Lemma 3.4.1, p. 17,
+for the graded nondegenerate pairings and support; Proposition 3.4.2,
+p. 18, equations (8)–(10); and Lemma 3.4.3, p. 18. The latter's proof
+requires F = F′ and the printed second gauge equation ends with ε′_h(g);
+the equivariance calculation requires ε′_h(f), as stated above. The
+converse includes an actual splitting, not only the source's Frobenius form.
 
 *Needs:* §§0.1–0.2; Mathlib multiplicative cocycles and coboundaries with trivial coefficient action; Mathlib finite groups,
 graded algebra components and finite-dimensional linear algebra.
@@ -208,6 +234,14 @@ classes over ℂ are the conjugacy/gauge classes of pairs (H,[γ]), H ≤ G,
 [γ] ∈ H²(H,ℂˣ). Their underlying dimension is |G| and their twist
 is trivial. Prove both assertions from the coordinates.
 
+*Source:* [D], Lemma 3.3.1 and Theorem 3.3.2, pp. 15–16;
+Corollary 3.3.5, p. 17; Theorem 3.4.4 and its proof, pp. 18–19;
+Theorems 3.5.1 and 3.5.3, and Remark 3.5.2, p. 20. The source's
+indecomposable algebras are compared with native connected algebras through
+the transitive primitive-idempotent action. Its classification is refined
+here into explicit conjugation/gauge maps on the full parameter pair;
+the local-module statements retain the ℂ supplier hypotheses.
+
 *Needs:* §§0.2, 1.1; TensorGroupActionsAndEquivariantization §0.3;
 CohomologyOfGroups §1.1; Mathlib multiplicative cocycles and coboundaries
 with trivial coefficient action; Mathlib finite commutative semisimple
@@ -244,6 +278,15 @@ abelian subgroup gives the same commuting-pair character as the
 trivial class, while §1.2 distinguishes their algebras. State the
 conditional theorem with an actual such class as its input; do not
 assert existence for every G.
+
+*Source:* [D], Proposition 4.1.1, pp. 24–25; Corollary 4.1.2,
+p. 25; and Lemma 4.1.3, p. 26. Use the consistent t-conjugation
+direction in the displayed induction sum. Corollary 4.1.2's proof prints
+ε_x(y) and the inverse cocycle ratio; the action on e_x requires ε_y(x)
+and γ(y,x)/γ(x,y). Lemma 4.1.3 gives a sufficient central-extension
+construction of a nonzero class trivial on commuting pairs. The conditional
+target here takes the actual class as input and does not assert existence
+for every group.
 
 *Needs:* §§0.1, 1.1–1.2; Mathlib multiplicative cocycles and coboundaries with trivial coefficient action; Mathlib traces of
 permuted finite direct sums and finite character sums.
@@ -283,6 +326,15 @@ calculation. Construct the product-group coefficient arrays for
 chosen U,γ from §2.1; do not identify a character-table entry with a
 unique algebra class or use an unproved list of numerical matrices as
 an exhaustion theorem.
+
+*Source:* [D], Proposition 3.1.3, p. 13, and Remark 3.5.4,
+p. 20, for products; §4.2, p. 27, for the eight algebra classes,
+four displayed characters and remaining local-module families. Correct
+the repeated π₀ in the source's C₃ simple-label list to π₂. For the
+class A₃ ⊃ {e}, each χ_i, i = 2,3,4,5, is the character of two
+distinct simple local modules; character equality does not identify them.
+The source's S/T conventions require the ribbon and mirror comparisons
+specified above.
 
 *Needs:* §§0.1–0.2, 1.1–1.2, 2.1; PivotalSpherical §6.4;
 QuasiHopfAlgebrasAndTwists §§4.2–4.3; Mathlib finite-group subgroup
@@ -381,16 +433,13 @@ not surrogate implementations of these structures.
 ## References
 
 - [D] Alexei Davydov,
-  [Modular invariants for group-theoretical modular data I](https://arxiv.org/abs/0908.1044),
-  §3.1 (graded-action model and character theory), §§3.2–3.4
-  (induction, the quadruple classification and local modules),
-  §4.1 (induced characters and character non-faithfulness),
-  §4.2 (S₃). Derive the coset product and trace ratio from the stated
-  actions as above, with all representatives and indices explicit.
-- [W] Simon Willerton,
-  [The twisted Drinfeld double of a finite group via gerbes and finite groupoids](https://arxiv.org/abs/math/0503266),
-  finite-double representation and character constructions, specialized
-  to the trivial cocycle.
-- [EGNO] Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
-  [Tensor Categories](https://bookstore.ams.org/surv-205), AMS 2015,
-  §§7.12–7.16, §§8.20–8.21 and §8.27.11.
+  [Modular invariants for group-theoretical modular data. I](https://arxiv.org/abs/0908.1044v1),
+  arXiv:0908.1044v1, 7 August 2009. All locators here use the printed
+  page numbers of this version: §§3.1–3.2, pp. 11–15 (coordinates and
+  characters); §§3.3–3.4, pp. 15–19 (transfer, degree-e case and local
+  modules); §3.5, pp. 19–20 (quadruple classification and trivializing
+  criterion); §4.1, pp. 24–26 (induced characters and non-faithfulness);
+  §4.2, p. 27 (the S₃ algebra/local-module table). The source paragraphs
+  in each layer specify the exact statements and convention corrections.
+  These locators and corrections concern v1; later versions are not
+  implicitly identified with it.
