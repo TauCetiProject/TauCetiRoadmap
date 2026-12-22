@@ -1,5 +1,5 @@
 import Mathlib.Algebra.DirectSum.Internal
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.Tactic.Group
@@ -58,8 +58,8 @@ def homogeneousAction (d : G → Submodule ℂ V) (ρ : Representation ℂ G V)
     (hρ : PreservesConjugateGrades d ρ) (x y : G)
     (h : y * x * y⁻¹ = x) : Module.End ℂ (d x) where
   toFun v := ⟨ρ y v, by simpa only [h] using hρ y x v v.property⟩
-  map_add' u v := Subtype.ext (map_add (ρ y) u v)
-  map_smul' c v := Subtype.ext (map_smul (ρ y) c v)
+  map_add' u v := Subtype.ext (map_add (ρ y) (u : V) (v : V))
+  map_smul' c v := Subtype.ext (map_smul (ρ y) c (v : V))
 
 /-- Trace on a homogeneous piece, extended by zero off commuting pairs. -/
 def character (d : G → Submodule ℂ V) (ρ : Representation ℂ G V)
@@ -111,18 +111,18 @@ def inducedPiece (H : Subgroup G) (d : H → Submodule ℂ V)
   zero_mem' := by simp
   add_mem' := by
     intro a b ha hb
-    exact ⟨fun g h => by simpa only [Pi.add_apply, ha.1 g h, hb.1 g h, map_add],
+    exact ⟨fun g h => by simp only [Pi.add_apply, ha.1 g h, hb.1 g h, map_add],
       fun g => (extendedGrade H d _).add_mem (ha.2 g) (hb.2 g)⟩
   smul_mem' := by
     intro c a ha
-    exact ⟨fun g h => by simpa only [Pi.smul_apply, ha.1 g h, map_smul],
+    exact ⟨fun g h => by simp only [Pi.smul_apply, ha.1 g h, map_smul],
       fun g => (extendedGrade H d _).smul_mem c (ha.2 g)⟩
 
 /-- Left translation on the actual induced homogeneous function space. -/
 def inducedHomogeneousAction (H : Subgroup G) (d : H → Submodule ℂ V)
     (ρ : Representation ℂ H V) (x y : G) (h : y * x * y⁻¹ = x) :
     Module.End ℂ (inducedPiece H d ρ x) where
-  toFun a := ⟨fun g => a (y⁻¹ * g), by
+  toFun a := ⟨fun g => a.val (y⁻¹ * g), by
     constructor
     · intro g k
       simpa only [mul_assoc] using a.property.1 (y⁻¹ * g) k
