@@ -6708,7 +6708,11 @@ to `c₁(L) ∈ H²(X_ét, μ_n)` and induces on `brauer_kummer_sequence` the pr
 
 Now let `ℓ` be a prime invertible on `X`. Put `H^i(X, ℤ_ℓ(1)) := lim_n H^i(X_ét, μ_(ℓⁿ))`, the plain
 inverse limit along the maps induced by `ζ ↦ ζ^ℓ`, a module over Mathlib's `PadicInt`, and
-`H^i(X, ℚ_ℓ(1)) := ℚ_ℓ ⊗ H^i(X, ℤ_ℓ(1))` with `ℚ_ℓ` Mathlib's `Padic`. By `kummer_transition` the
+`H^i(X, ℚ_ℓ(1)) := ℚ_ℓ ⊗ H^i(X, ℤ_ℓ(1))` with `ℚ_ℓ` Mathlib's `Padic`. The natural map from the
+`i`-th cohomology of the derived limit `R lim_n RΓ(X_ét, μ_(ℓⁿ))`, along the same maps, onto the
+plain limit has kernel `lim¹_n H^(i−1)(X_ét, μ_(ℓⁿ))`, so the two agree when that `lim¹` vanishes,
+for instance when the groups `H^(i−1)(X_ét, μ_(ℓⁿ))` are finite; every statement below is about
+the plain limit. By `kummer_transition` the
 classes `c₁(L)` at the levels `ℓⁿ` form an element `c₁(L)` of `H²(X, ℤ_ℓ(1))`. Let `T_ℓ Br′(X)` be
 `lim_n Br′(X)[ℓⁿ]` along multiplication by `ℓ`, Tau Ceti's `TauCeti.TateModule`, a torsion-free
 `ℤ_ℓ`-module (`TauCeti.TateModule.instIsTorsionFreePadicInt`), `V_ℓ Br′(X) := ℚ_ℓ ⊗ T_ℓ Br′(X)`, and
